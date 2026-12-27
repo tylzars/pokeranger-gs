@@ -1468,7 +1468,7 @@ _ZN19CEnvEffectEncounterD1Ev kind:function(arm,size=0x14) addr:0x0202bd58
 _ZN19CEnvEffectEncounterD0Ev kind:function(arm,size=0x1c) addr:0x0202bd6c
 _ZN19CEnvEffectLenzFlareC1Ev kind:function(arm,size=0x34) addr:0x0202bd88
 _ZN19CEnvEffectLenzFlare5ResetEv kind:function(arm,size=0x68) addr:0x0202bdbc
-_ZN19CEnvEffectLenzFlare8func_v27Ei kind:function(arm,size=0x1ac) addr:0x0202be24
+_ZN19CEnvEffectLenzFlare13InitParticlesEi kind:function(arm,size=0x1ac) addr:0x0202be24
 _ZN19CEnvEffectLenzFlare5SetupEPv kind:function(arm,size=0x218) addr:0x0202bfd0
 _ZN19CEnvEffectLenzFlare7ReleaseEv kind:function(arm,size=0x28) addr:0x0202c1e8
 _ZN19CEnvEffectLenzFlare6UpdateEj kind:function(arm,size=0x5d4) addr:0x0202c210
@@ -1485,7 +1485,7 @@ _ZN19CEnvEffectLenzFlare9SetAngleZEi kind:function(arm,size=0x8) addr:0x0202cc68
 _ZN19CEnvEffectLenzFlare9SetAngleYEi kind:function(arm,size=0x1c) addr:0x0202cc70
 _ZN19CEnvEffectLenzFlare9SetAngleXEi kind:function(arm,size=0x14) addr:0x0202cc8c
 _ZN19CEnvEffectLenzFlare7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x0202cca0
-_ZN19CEnvEffectLenzFlare8func_v29Ev kind:function(arm,size=0x4) addr:0x0202ccac
+_ZN19CEnvEffectLenzFlare7AdvanceEv kind:function(arm,size=0x4) addr:0x0202ccac
 _ZN19CEnvEffectLenzFlareD1Ev kind:function(arm,size=0x14) addr:0x0202ccb0
 _ZN19CEnvEffectLenzFlareD0Ev kind:function(arm,size=0x1c) addr:0x0202ccc4
 _ZN14CEnvEffectRainC1Ev kind:function(arm,size=0x2c) addr:0x0202cce0
@@ -1494,9 +1494,9 @@ _ZN14CEnvEffectRain5SetupEPv kind:function(arm,size=0x128) addr:0x0202cd98
 _ZN14CEnvEffectRain7ReleaseEv kind:function(arm,size=0x78) addr:0x0202cec0
 _ZN14CEnvEffectRain6UpdateEj kind:function(arm,size=0x34) addr:0x0202cf38
 .L_0202cf68 kind:label(arm) addr:0x0202cf68
-_ZN14CEnvEffectRain8func_v29Ev kind:function(arm,size=0x308) addr:0x0202cf6c
+_ZN14CEnvEffectRain7AdvanceEv kind:function(arm,size=0x308) addr:0x0202cf6c
 _ZN14CEnvEffectRain7func_v3EP17IDrawableListener kind:function(arm,size=0x228) addr:0x0202d274
-_ZN14CEnvEffectRain8func_v27Ei kind:function(arm,size=0x32c) addr:0x0202d49c
+_ZN14CEnvEffectRain13InitParticlesEi kind:function(arm,size=0x32c) addr:0x0202d49c
 _ZN14CEnvEffectRain8func_v28Ev kind:function(arm,size=0x5c) addr:0x0202d7c8
 _ZN14CEnvEffectRain7func_v2EiP11Unk020031ac kind:function(arm,size=0xac) addr:0x0202d824
 _ZN14CEnvEffectRain13func_0202d8d0Eii kind:function(arm,size=0xa0) addr:0x0202d8d0
@@ -1591,31 +1591,31 @@ _ZN11Unk02030fe413func_02031148Ev kind:function(arm,size=0xec) addr:0x02031148
 _Z13func_02031234P11Unk02031304P11Unk020031acS2_ii kind:function(arm,size=0xd0) addr:0x02031234
 _ZN11Unk0203130413func_02031304Ei kind:function(arm,size=0x58) addr:0x02031304
 _ZN19CEnvEffectAvalancheC1Ev kind:function(arm,size=0x20) addr:0x0203135c
-_ZN19CEnvEffectAvalanche8func_v27Ev kind:function(arm,size=0x14) addr:0x0203137c
+_ZN19CEnvEffectAvalanche12ResetWrapperEv kind:function(arm,size=0x14) addr:0x0203137c
 _ZN19CEnvEffectAvalanche5ResetEv kind:function(arm,size=0xb4) addr:0x02031390
 _ZN19CEnvEffectAvalanche5SetupEPv kind:function(arm,size=0x318) addr:0x02031444
 _ZN19CEnvEffectAvalanche7ReleaseEv kind:function(arm,size=0x78) addr:0x0203175c
 _ZN19CEnvEffectAvalanche6UpdateEj kind:function(arm,size=0x118) addr:0x020317d4
-_ZN19CEnvEffectAvalanche13func_020318ecEii kind:function(arm,size=0xc0) addr:0x020318ec
-_ZN19CEnvEffectAvalanche13func_020319acEv kind:function(arm,size=0x150) addr:0x020319ac
+_ZN19CEnvEffectAvalanche13DrawParticlesEii kind:function(arm,size=0xc0) addr:0x020318ec
+_ZN19CEnvEffectAvalanche10DrawTrailsEv kind:function(arm,size=0x150) addr:0x020319ac
 _ZN19CEnvEffectAvalanche7func_v3EP17IDrawableListener kind:function(arm,size=0x108) addr:0x02031afc
 _ZN19CEnvEffectAvalanche5StartEv kind:function(arm,size=0x3c) addr:0x02031c04
 _ZN19CEnvEffectAvalanche4StopEv kind:function(arm,size=0x2c) addr:0x02031c40
-_ZN19CEnvEffectAvalanche13func_02031c6cEv kind:function(arm,size=0x44c) addr:0x02031c6c
-_ZN19CEnvEffectAvalanche13func_020320b8Ev kind:function(arm,size=0x25c) addr:0x020320b8
-_ZN19CEnvEffectAvalanche13func_02032314Eiii kind:function(arm,size=0x108) addr:0x02032314
+_ZN19CEnvEffectAvalanche22InitParticlesAndTrailsEv kind:function(arm,size=0x44c) addr:0x02031c6c
+_ZN19CEnvEffectAvalanche25AdvanceParticlesAndTrailsEv kind:function(arm,size=0x25c) addr:0x020320b8
+_ZN19CEnvEffectAvalanche8AddTrailEiii kind:function(arm,size=0x108) addr:0x02032314
 _ZN19CEnvEffectAvalanche7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x0203241c
 _ZN19CEnvEffectAvalancheD1Ev kind:function(arm,size=0x14) addr:0x02032428
 _ZN19CEnvEffectAvalancheD0Ev kind:function(arm,size=0x1c) addr:0x0203243c
 _ZN21CEnvEffectGimickStormC1Ev kind:function(arm,size=0x28) addr:0x02032458
-_ZN21CEnvEffectGimickStorm8func_v27Ei kind:function(arm,size=0x18) addr:0x02032480
+_ZN21CEnvEffectGimickStorm17ResetWithEffectIdEi kind:function(arm,size=0x18) addr:0x02032480
 _ZN21CEnvEffectGimickStorm5ResetEv kind:function(arm,size=0x7c) addr:0x02032498
 _ZN21CEnvEffectGimickStorm5SetupEPv kind:function(arm,size=0x1c0) addr:0x02032514
 _ZN21CEnvEffectGimickStorm7ReleaseEv kind:function(arm,size=0x48) addr:0x020326d4
-_ZN21CEnvEffectGimickStorm13func_0203271cEv kind:function(arm,size=0x2bc) addr:0x0203271c
+_ZN21CEnvEffectGimickStorm16AdvanceParticlesEv kind:function(arm,size=0x2bc) addr:0x0203271c
 _ZN21CEnvEffectGimickStorm6UpdateEj kind:function(arm,size=0x88) addr:0x020329d8
 _ZN21CEnvEffectGimickStorm7func_v3EP17IDrawableListener kind:function(arm,size=0x114) addr:0x02032a60
-_ZN21CEnvEffectGimickStorm13func_02032b74Ei kind:function(arm,size=0x144) addr:0x02032b74
+_ZN21CEnvEffectGimickStorm13InitParticlesEi kind:function(arm,size=0x144) addr:0x02032b74
 _ZN21CEnvEffectGimickStorm7func_v2EiP11Unk020031ac kind:function(arm,size=0x90) addr:0x02032cb8
 _ZN21CEnvEffectGimickStorm5StartEv kind:function(arm,size=0x38) addr:0x02032d48
 _ZN21CEnvEffectGimickStorm4StopEv kind:function(arm,size=0x2c) addr:0x02032d80
@@ -1623,15 +1623,15 @@ _ZN21CEnvEffectGimickStorm11SetEffectIdEi kind:function(arm,size=0x8) addr:0x020
 _ZN21CEnvEffectGimickStormD1Ev kind:function(arm,size=0x14) addr:0x02032db4
 _ZN21CEnvEffectGimickStormD0Ev kind:function(arm,size=0x1c) addr:0x02032dc8
 _ZN19CEnvEffMassPrimBaseC2Ev kind:function(arm,size=0x38) addr:0x02032de4
-_ZN19CEnvEffMassPrimBase13func_02032e1cEP20EnvEffectParamRecord kind:function(arm,size=0xbc) addr:0x02032e1c
-_ZN19CEnvEffMassPrimBase13func_02032ed8Eiiih kind:function(arm,size=0xb4) addr:0x02032ed8
-_ZN19CEnvEffMassPrimBase13func_02032f8cEiP8CTextureP14TexturePalette kind:function(arm,size=0x5c) addr:0x02032f8c
-_ZN19CEnvEffMassPrimBase13func_02032fe8EiP20EnvEffectParamRecord kind:function(arm,size=0xd0) addr:0x02032fe8
-_ZN19CEnvEffMassPrimBase13func_020330b8Eii kind:function(arm,size=0x10c) addr:0x020330b8
-_ZN19CEnvEffMassPrimBase13func_020331c4Ev kind:function(arm,size=0x50) addr:0x020331c4
-_ZN19CEnvEffMassPrimBase13func_02033214Ev kind:function(arm,size=0x14) addr:0x02033214
+_ZN19CEnvEffMassPrimBase19InitMaterialAndQuadEP20EnvEffectParamRecord kind:function(arm,size=0xbc) addr:0x02032e1c
+_ZN19CEnvEffMassPrimBase19SetPartSizeAndPivotEiiih kind:function(arm,size=0xb4) addr:0x02032ed8
+_ZN19CEnvEffMassPrimBase14SetPartTextureEiP8CTextureP14TexturePalette kind:function(arm,size=0x5c) addr:0x02032f8c
+_ZN19CEnvEffMassPrimBase23InitPartMaterialAndQuadEiP20EnvEffectParamRecord kind:function(arm,size=0xd0) addr:0x02032fe8
+_ZN19CEnvEffMassPrimBase9StartFadeEii kind:function(arm,size=0x10c) addr:0x020330b8
+_ZN19CEnvEffMassPrimBase11AdvanceFadeEv kind:function(arm,size=0x50) addr:0x020331c4
+_ZN19CEnvEffMassPrimBase9ResetFadeEv kind:function(arm,size=0x14) addr:0x02033214
 _ZN19CEnvEffMassPrimBase7ReleaseEv kind:function(arm,size=0x40) addr:0x02033228
-_ZN19CEnvEffMassPrimBase8func_v27Ei kind:function(arm,size=0x4) addr:0x02033268
+_ZN19CEnvEffMassPrimBase13InitParticlesEi kind:function(arm,size=0x4) addr:0x02033268
 _ZN19CEnvEffMassPrimBaseD1Ev kind:function(arm,size=0x14) addr:0x0203326c weak
 _ZN19CEnvEffMassPrimBaseD0Ev kind:function(arm,size=0x1c) addr:0x02033280 weak
 _ZN17CEnvEffectPrimTriC2Ev kind:function(arm,size=0x30) addr:0x0203329c
@@ -1643,9 +1643,9 @@ _ZN17CEnvEffectPrimTri6UpdateEj kind:function(arm,size=0x230) addr:0x020336f0
 _ZN17CEnvEffectPrimTri5StartEv kind:function(arm,size=0x4) addr:0x02033920
 _ZN17CEnvEffectPrimTri4StopEv kind:function(arm,size=0x5c) addr:0x02033924
 _ZN17CEnvEffectPrimTri7func_v3EP17IDrawableListener kind:function(arm,size=0xb0) addr:0x02033980
-_ZN17CEnvEffectPrimTri8func_v27Ev kind:function(arm,size=0x1f8) addr:0x02033a30
-_ZN17CEnvEffectPrimTri13func_02033c28Ev kind:function(arm,size=0x10) addr:0x02033c28
-_ZN17CEnvEffectPrimTri13func_02033c38Ei kind:function(arm,size=0x14) addr:0x02033c38
+_ZN17CEnvEffectPrimTri20AdvanceTextureScrollEv kind:function(arm,size=0x1f8) addr:0x02033a30
+_ZN17CEnvEffectPrimTri21ResetScrollDelayTimerEv kind:function(arm,size=0x10) addr:0x02033c28
+_ZN17CEnvEffectPrimTri19GetTextureSizeShiftEi kind:function(arm,size=0x14) addr:0x02033c38
 _ZN17CEnvEffectPrimTri6FadeInEi kind:function(arm,size=0x48) addr:0x02033c4c
 _ZN17CEnvEffectPrimTri7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x02033c94
 _ZN17CEnvEffectPrimTriD1Ev kind:function(arm,size=0x14) addr:0x02033ca0 weak
@@ -1654,20 +1654,20 @@ _ZN20CEnvEffectFilterBaseC2Ev kind:function(arm,size=0x30) addr:0x02033cd0
 _ZN20CEnvEffectFilterBase7func_v3EP17IDrawableListener kind:function(arm,size=0x94) addr:0x02033d00
 _ZN20CEnvEffectFilterBase6UpdateEj kind:function(arm,size=0x40) addr:0x02033d94
 .L_02033dd0 kind:label(arm) addr:0x02033dd0
-_ZN20CEnvEffectFilterBase8func_v27Ev kind:function(arm,size=0x4) addr:0x02033dd4
-_ZN20CEnvEffectFilterBase8func_v28EP12Unk02033dd8B kind:function(arm,size=0xd8) addr:0x02033dd8
-_ZN20CEnvEffectFilterBase13func_02033eb0Eii kind:function(arm,size=0x110) addr:0x02033eb0
+_ZN20CEnvEffectFilterBase7AdvanceEv kind:function(arm,size=0x4) addr:0x02033dd4
+_ZN20CEnvEffectFilterBase11SetupFilterEP12Unk02033dd8B kind:function(arm,size=0xd8) addr:0x02033dd8
+_ZN20CEnvEffectFilterBase9StartFadeEii kind:function(arm,size=0x110) addr:0x02033eb0
 _ZN20CEnvEffectFilterBase6FadeInEi kind:function(arm,size=0x1c) addr:0x02033fc0
 _ZN20CEnvEffectFilterBase7FadeOutEi kind:function(arm,size=0x1c) addr:0x02033fdc
-_ZN20CEnvEffectFilterBase13func_02033ff8Ev kind:function(arm,size=0x50) addr:0x02033ff8
-_ZN20CEnvEffectFilterBase13func_02034048Ev kind:function(arm,size=0x14) addr:0x02034048
+_ZN20CEnvEffectFilterBase11AdvanceFadeEv kind:function(arm,size=0x50) addr:0x02033ff8
+_ZN20CEnvEffectFilterBase9ResetFadeEv kind:function(arm,size=0x14) addr:0x02034048
 _ZN20CEnvEffectFilterBaseD1Ev kind:function(arm,size=0x14) addr:0x0203405c weak
 _ZN20CEnvEffectFilterBaseD0Ev kind:function(arm,size=0x1c) addr:0x02034070 weak
 _ZN16CEnvEffectFilterC1Ev kind:function(arm,size=0x20) addr:0x0203408c
 _ZN16CEnvEffectFilter5SetupEPv kind:function(arm,size=0xec) addr:0x020340ac
 _ZN16CEnvEffectFilter6UpdateEj kind:function(arm,size=0x34) addr:0x02034198
 .L_020341c8 kind:label(arm) addr:0x020341c8
-_ZN16CEnvEffectFilter8func_v27Ev kind:function(arm,size=0x80) addr:0x020341cc
+_ZN16CEnvEffectFilter7AdvanceEv kind:function(arm,size=0x80) addr:0x020341cc
 _ZN16CEnvEffectFilter4StopEv kind:function(arm,size=0x24) addr:0x0203424c
 _ZN16CEnvEffectFilter7FadeOutEi kind:function(arm,size=0x14) addr:0x02034270
 _ZN16CEnvEffectFilter6FadeInEi kind:function(arm,size=0x14) addr:0x02034284
@@ -1677,7 +1677,7 @@ _ZN16CEnvEffectFilterD1Ev kind:function(arm,size=0x14) addr:0x020342b0
 _ZN16CEnvEffectFilterD0Ev kind:function(arm,size=0x1c) addr:0x020342c4
 _ZN14CEnvEffectSpotC1Ev kind:function(arm,size=0x30) addr:0x020342e0
 _ZN14CEnvEffectSpot5ResetEv kind:function(arm,size=0x4c) addr:0x02034310
-_ZN14CEnvEffectSpot13func_0203435cEiiii kind:function(arm,size=0x38) addr:0x0203435c
+_ZN14CEnvEffectSpot21SetRectAndCenterPivotEiiii kind:function(arm,size=0x38) addr:0x0203435c
 _ZN14CEnvEffectSpot11SetPositionEP11Unk020031aci kind:function(arm,size=0x1c) addr:0x02034394
 _ZN14CEnvEffectSpot8SetScaleEP11Unk020031aci kind:function(arm,size=0x50) addr:0x020343b0
 _ZN14CEnvEffectSpot5SetupEPv kind:function(arm,size=0x140) addr:0x02034400
@@ -1689,15 +1689,15 @@ _ZN14CEnvEffectSpot11GetEffectIdEv kind:function(arm,size=0x8) addr:0x02034798
 _ZN14CEnvEffectSpotD1Ev kind:function(arm,size=0x14) addr:0x020347a0
 _ZN14CEnvEffectSpotD0Ev kind:function(arm,size=0x1c) addr:0x020347b4
 _ZN14CEnvEffectSnowC1Ev kind:function(arm,size=0x38) addr:0x020347d0
-_ZN14CEnvEffectSnow8func_v30Ei kind:function(arm,size=0x18) addr:0x02034808
+_ZN14CEnvEffectSnow17ResetWithEffectIdEi kind:function(arm,size=0x18) addr:0x02034808
 _ZN14CEnvEffectSnow5ResetEv kind:function(arm,size=0x7c) addr:0x02034820
 _ZN14CEnvEffectSnow5SetupEPv kind:function(arm,size=0x154) addr:0x0203489c
 _ZN14CEnvEffectSnow7ReleaseEv kind:function(arm,size=0x78) addr:0x020349f0
 _ZN14CEnvEffectSnow6UpdateEj kind:function(arm,size=0x34) addr:0x02034a68
 .L_02034a98 kind:label(arm) addr:0x02034a98
-_ZN14CEnvEffectSnow8func_v29Ev kind:function(arm,size=0x2ac) addr:0x02034a9c
+_ZN14CEnvEffectSnow7AdvanceEv kind:function(arm,size=0x2ac) addr:0x02034a9c
 _ZN14CEnvEffectSnow7func_v3EP17IDrawableListener kind:function(arm,size=0x144) addr:0x02034d48
-_ZN14CEnvEffectSnow8func_v27Ei kind:function(arm,size=0x578) addr:0x02034e8c
+_ZN14CEnvEffectSnow13InitParticlesEi kind:function(arm,size=0x578) addr:0x02034e8c
 _ZN14CEnvEffectSnow7func_v2EiP11Unk020031ac kind:function(arm,size=0xac) addr:0x02035404
 _ZN14CEnvEffectSnow7FadeOutEi kind:function(arm,size=0x14) addr:0x020354b0
 _ZN14CEnvEffectSnow6FadeInEi kind:function(arm,size=0x14) addr:0x020354c4
@@ -1711,11 +1711,11 @@ _ZN17CEnvEffectVolcano5SetupEPv kind:function(arm,size=0x12c) addr:0x020355d8
 _ZN17CEnvEffectVolcano7ReleaseEv kind:function(arm,size=0x78) addr:0x02035704
 _ZN17CEnvEffectVolcano6UpdateEj kind:function(arm,size=0x34) addr:0x0203577c
 .L_020357ac kind:label(arm) addr:0x020357ac
-_ZN17CEnvEffectVolcano8func_v29Ev kind:function(arm,size=0x274) addr:0x020357b0
+_ZN17CEnvEffectVolcano7AdvanceEv kind:function(arm,size=0x274) addr:0x020357b0
 _ZN17CEnvEffectVolcano7func_v3EP17IDrawableListener kind:function(arm,size=0x140) addr:0x02035a24
 _ZN17CEnvEffectVolcano5StartEv kind:function(arm,size=0x4) addr:0x02035b64
 _ZN17CEnvEffectVolcano4StopEv kind:function(arm,size=0x10) addr:0x02035b68
-_ZN17CEnvEffectVolcano8func_v27Ei kind:function(arm,size=0x254) addr:0x02035b78
+_ZN17CEnvEffectVolcano13InitParticlesEi kind:function(arm,size=0x254) addr:0x02035b78
 _ZN17CEnvEffectVolcano13func_02035dccEP13Unk02035dcc_2i kind:function(arm,size=0xdc) addr:0x02035dcc
 _ZN17CEnvEffectVolcano7func_v2EiP11Unk020031ac kind:function(arm,size=0xcc) addr:0x02035ea8
 _ZN17CEnvEffectVolcano8func_v28Ev kind:function(arm,size=0x4) addr:0x02035f74
@@ -1725,7 +1725,7 @@ _ZN17CEnvEffectVolcanoD1Ev kind:function(arm,size=0x14) addr:0x02035fa0
 _ZN17CEnvEffectVolcanoD0Ev kind:function(arm,size=0x1c) addr:0x02035fb4
 _ZN27CEnvEffectRuinThunderFilterC1Ev kind:function(arm,size=0x20) addr:0x02035fd0
 _ZN27CEnvEffectRuinThunderFilter5SetupEPv kind:function(arm,size=0x58) addr:0x02035ff0
-_ZN27CEnvEffectRuinThunderFilter8func_v27Ev kind:function(arm,size=0x1d0) addr:0x02036048
+_ZN27CEnvEffectRuinThunderFilter7AdvanceEv kind:function(arm,size=0x1d0) addr:0x02036048
 _ZN27CEnvEffectRuinThunderFilter5StartEv kind:function(arm,size=0x14) addr:0x02036218
 _ZN27CEnvEffectRuinThunderFilter7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x0203622c
 _ZN27CEnvEffectRuinThunderFilter7func_v3EP17IDrawableListener kind:function(arm,size=0xc) addr:0x02036238
@@ -1733,7 +1733,7 @@ _ZN27CEnvEffectRuinThunderFilterD1Ev kind:function(arm,size=0x14) addr:0x0203624
 _ZN27CEnvEffectRuinThunderFilterD0Ev kind:function(arm,size=0x1c) addr:0x02036258
 _ZN23CEnvEffectVolcanoFilterC1Ev kind:function(arm,size=0x20) addr:0x02036274
 _ZN23CEnvEffectVolcanoFilter5SetupEPv kind:function(arm,size=0x8c) addr:0x02036294
-_ZN23CEnvEffectVolcanoFilter8func_v27Ev kind:function(arm,size=0x10) addr:0x02036320
+_ZN23CEnvEffectVolcanoFilter7AdvanceEv kind:function(arm,size=0x10) addr:0x02036320
 _ZN23CEnvEffectVolcanoFilter7func_v3EP17IDrawableListener kind:function(arm,size=0xfc) addr:0x02036330
 _ZN23CEnvEffectVolcanoFilter7FadeOutEi kind:function(arm,size=0x14) addr:0x0203642c
 _ZN23CEnvEffectVolcanoFilter6FadeInEi kind:function(arm,size=0x14) addr:0x02036440
@@ -1742,7 +1742,7 @@ _ZN23CEnvEffectVolcanoFilterD1Ev kind:function(arm,size=0x14) addr:0x02036460
 _ZN23CEnvEffectVolcanoFilterD0Ev kind:function(arm,size=0x1c) addr:0x02036474
 _ZN20CEnvEffectSnowFilterC1Ev kind:function(arm,size=0x20) addr:0x02036490
 _ZN20CEnvEffectSnowFilter5SetupEPv kind:function(arm,size=0x8c) addr:0x020364b0
-_ZN20CEnvEffectSnowFilter8func_v27Ev kind:function(arm,size=0x10) addr:0x0203653c
+_ZN20CEnvEffectSnowFilter7AdvanceEv kind:function(arm,size=0x10) addr:0x0203653c
 _ZN20CEnvEffectSnowFilter7func_v3EP17IDrawableListener kind:function(arm,size=0x100) addr:0x0203654c
 _ZN20CEnvEffectSnowFilter7FadeOutEi kind:function(arm,size=0x14) addr:0x0203664c
 _ZN20CEnvEffectSnowFilter6FadeInEi kind:function(arm,size=0x14) addr:0x02036660
@@ -1751,7 +1751,7 @@ _ZN20CEnvEffectSnowFilterD1Ev kind:function(arm,size=0x14) addr:0x02036680
 _ZN20CEnvEffectSnowFilterD0Ev kind:function(arm,size=0x1c) addr:0x02036694
 _ZN18CEnvEvRecollectionC1Ev kind:function(arm,size=0x20) addr:0x020366b0
 _ZN18CEnvEvRecollection5SetupEPv kind:function(arm,size=0x10c) addr:0x020366d0
-_ZN18CEnvEvRecollection8func_v27Ev kind:function(arm,size=0x98) addr:0x020367dc
+_ZN18CEnvEvRecollection7AdvanceEv kind:function(arm,size=0x98) addr:0x020367dc
 _ZN18CEnvEvRecollection7func_v3EP17IDrawableListener kind:function(arm,size=0x18c) addr:0x02036874
 _ZN18CEnvEvRecollection4StopEv kind:function(arm,size=0x4) addr:0x02036a00
 _ZN18CEnvEvRecollection7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x02036a04
@@ -1775,12 +1775,12 @@ _ZN18CEnvEffMassEmitter5SetupEPv kind:function(arm,size=0x140) addr:0x02036cfc
 _ZN18CEnvEffMassEmitter7ReleaseEv kind:function(arm,size=0x6c) addr:0x02036e3c
 _ZN18CEnvEffMassEmitter6UpdateEj kind:function(arm,size=0x40) addr:0x02036ea8
 .L_02036ee4 kind:label(arm) addr:0x02036ee4
-_ZN18CEnvEffMassEmitter8func_v29Ev kind:function(arm,size=0x16c) addr:0x02036ee8
+_ZN18CEnvEffMassEmitter7AdvanceEv kind:function(arm,size=0x16c) addr:0x02036ee8
 _ZN18CEnvEffMassEmitter7func_v3EP17IDrawableListener kind:function(arm,size=0x1b8) addr:0x02037054
 _ZN18CEnvEffMassEmitter5StartEv kind:function(arm,size=0x38) addr:0x0203720c
 _ZN18CEnvEffMassEmitter4StopEv kind:function(arm,size=0x2a4) addr:0x02037244
 _ZN18CEnvEffMassEmitter13func_020374e8EP12Unk020374e8B kind:function(arm,size=0x4f8) addr:0x020374e8
-_ZN18CEnvEffMassEmitter8func_v27Ei kind:function(arm,size=0x14c) addr:0x020379e0
+_ZN18CEnvEffMassEmitter13InitParticlesEi kind:function(arm,size=0x14c) addr:0x020379e0
 _ZN18CEnvEffMassEmitter7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x02037b2c
 _ZN18CEnvEffMassEmitter13func_02037b38EiP20EnvEffectParamRecord kind:function(arm,size=0x140) addr:0x02037b38
 _Z13func_02037c78P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x2bc) addr:0x02037c78
@@ -1807,7 +1807,7 @@ _ZN25CEnvEffectWaterGameFilterC1Ev kind:function(arm,size=0x20) addr:0x0203a4d8
 _ZN25CEnvEffectWaterGameFilter5SetupEPv kind:function(arm,size=0xa0) addr:0x0203a4f8
 _ZN25CEnvEffectWaterGameFilter6UpdateEj kind:function(arm,size=0x34) addr:0x0203a598
 .L_0203a5c8 kind:label(arm) addr:0x0203a5c8
-_ZN25CEnvEffectWaterGameFilter8func_v27Ev kind:function(arm,size=0xc8) addr:0x0203a5cc
+_ZN25CEnvEffectWaterGameFilter7AdvanceEv kind:function(arm,size=0xc8) addr:0x0203a5cc
 _ZN25CEnvEffectWaterGameFilter7func_v3EP17IDrawableListener kind:function(arm,size=0xbc) addr:0x0203a694
 _ZN25CEnvEffectWaterGameFilter5StartEv kind:function(arm,size=0x40) addr:0x0203a750
 _ZN25CEnvEffectWaterGameFilter4StopEv kind:function(arm,size=0x24) addr:0x0203a790
@@ -1819,10 +1819,10 @@ _ZN19CEnvEffectEventSign5ResetEv kind:function(arm,size=0x74) addr:0x0203a810
 _ZN19CEnvEffectEventSign5SetupEPv kind:function(arm,size=0x110) addr:0x0203a884
 _ZN19CEnvEffectEventSign6UpdateEj kind:function(arm,size=0x34) addr:0x0203a994
 .L_0203a9c4 kind:label(arm) addr:0x0203a9c4
-_ZN19CEnvEffectEventSign8func_v29Ev kind:function(arm,size=0x1c8) addr:0x0203a9c8
+_ZN19CEnvEffectEventSign7AdvanceEv kind:function(arm,size=0x1c8) addr:0x0203a9c8
 _ZN19CEnvEffectEventSign7func_v3EP17IDrawableListener kind:function(arm,size=0x134) addr:0x0203ab90
 _ZN19CEnvEffectEventSign4StopEv kind:function(arm,size=0x7c) addr:0x0203acc4
-_ZN19CEnvEffectEventSign8func_v27Ei kind:function(arm,size=0x6c) addr:0x0203ad40
+_ZN19CEnvEffectEventSign13InitParticlesEi kind:function(arm,size=0x6c) addr:0x0203ad40
 _ZN19CEnvEffectEventSign7func_v2EiP11Unk020031ac kind:function(arm,size=0x1c) addr:0x0203adac
 _ZN19CEnvEffectEventSign8func_v28Ev kind:function(arm,size=0x4) addr:0x0203adc8
 _ZN19CEnvEffectEventSign7ReleaseEv kind:function(arm,size=0x40) addr:0x0203adcc
@@ -1833,10 +1833,10 @@ _ZN25CEnvEffectPokemonTeleport5ResetEv kind:function(arm,size=0x74) addr:0x0203a
 _ZN25CEnvEffectPokemonTeleport5SetupEPv kind:function(arm,size=0x11c) addr:0x0203aed0
 _ZN25CEnvEffectPokemonTeleport6UpdateEj kind:function(arm,size=0x34) addr:0x0203afec
 .L_0203b01c kind:label(arm) addr:0x0203b01c
-_ZN25CEnvEffectPokemonTeleport8func_v29Ev kind:function(arm,size=0x18c) addr:0x0203b020
+_ZN25CEnvEffectPokemonTeleport7AdvanceEv kind:function(arm,size=0x18c) addr:0x0203b020
 _ZN25CEnvEffectPokemonTeleport7func_v3EP17IDrawableListener kind:function(arm,size=0x1d4) addr:0x0203b1ac
 _ZN25CEnvEffectPokemonTeleport4StopEv kind:function(arm,size=0xc) addr:0x0203b380
-_ZN25CEnvEffectPokemonTeleport8func_v27Ei kind:function(arm,size=0xfc) addr:0x0203b38c
+_ZN25CEnvEffectPokemonTeleport13InitParticlesEi kind:function(arm,size=0xfc) addr:0x0203b38c
 _ZN25CEnvEffectPokemonTeleport7func_v2EiP11Unk020031ac kind:function(arm,size=0x1c) addr:0x0203b488
 _ZN25CEnvEffectPokemonTeleport8func_v28Ev kind:function(arm,size=0x4) addr:0x0203b4a4
 _ZN25CEnvEffectPokemonTeleport7ReleaseEv kind:function(arm,size=0x40) addr:0x0203b4a8
@@ -1863,10 +1863,10 @@ _ZN14CEnvEffectRoar5SetupEPv kind:function(arm,size=0x128) addr:0x0203c058
 _ZN14CEnvEffectRoar7ReleaseEv kind:function(arm,size=0x70) addr:0x0203c180
 _ZN14CEnvEffectRoar6UpdateEj kind:function(arm,size=0x34) addr:0x0203c1f0
 .L_0203c220 kind:label(arm) addr:0x0203c220
-_ZN14CEnvEffectRoar8func_v29Ev kind:function(arm,size=0xd8) addr:0x0203c224
+_ZN14CEnvEffectRoar7AdvanceEv kind:function(arm,size=0xd8) addr:0x0203c224
 _ZN14CEnvEffectRoar7func_v3EP17IDrawableListener kind:function(arm,size=0x320) addr:0x0203c2fc
 _ZN14CEnvEffectRoar13func_0203c61cEiii kind:function(arm,size=0x198) addr:0x0203c61c
-_ZN14CEnvEffectRoar8func_v27Ei kind:function(arm,size=0x4) addr:0x0203c7b4
+_ZN14CEnvEffectRoar13InitParticlesEi kind:function(arm,size=0x4) addr:0x0203c7b4
 _ZN14CEnvEffectRoar8func_v28Ev kind:function(arm,size=0x4) addr:0x0203c7b8
 _ZN14CEnvEffectRoar7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x0203c7bc
 _ZN14CEnvEffectRoarD1Ev kind:function(arm,size=0x14) addr:0x0203c7c8
@@ -4847,17 +4847,17 @@ data_0209c01c kind:data(byte[10]) addr:0x0209c01c
 data_0209c026 kind:data(any) addr:0x0209c026
 data_0209c03a kind:data(any) addr:0x0209c03a
 data_0209c076 kind:data(byte[70]) addr:0x0209c076
-data_0209c0bc kind:data(byte[10]) addr:0x0209c0bc
-data_0209c0c8 kind:data(byte[10]) addr:0x0209c0c8 local
-data_0209c0d2 kind:data(byte[10]) addr:0x0209c0d2
-data_0209c0dc kind:data(byte[10]) addr:0x0209c0dc local
-data_0209c0e6 kind:data(byte[10]) addr:0x0209c0e6
-data_0209c0f0 kind:data(byte[10]) addr:0x0209c0f0
-data_0209c0fa kind:data(byte[14]) addr:0x0209c0fa
-data_0209c108 kind:data(byte[10]) addr:0x0209c108 local
-data_0209c112 kind:data(byte[10]) addr:0x0209c112 local
-data_0209c11c kind:data(byte[10]) addr:0x0209c11c local
-data_0209c126 kind:data(byte[10]) addr:0x0209c126 local
+gAvalancheFadeOutRamp kind:data(byte[10]) addr:0x0209c0bc
+gGimickStormFadeOutRamp kind:data(byte[10]) addr:0x0209c0c8 local
+gGimickStormFadeInRamp kind:data(byte[10]) addr:0x0209c0d2
+gPrimTriFadeOutRamp kind:data(byte[10]) addr:0x0209c0dc local
+gPrimTriFadeInRamp kind:data(byte[10]) addr:0x0209c0e6
+gPrimTriStopRamp kind:data(byte[10]) addr:0x0209c0f0
+gTextureSizeShifts kind:data(byte[14]) addr:0x0209c0fa
+gFilterPulseRamp kind:data(byte[10]) addr:0x0209c108 local
+gFilterFadeInRamp kind:data(byte[10]) addr:0x0209c112 local
+gFilterStopRamp kind:data(byte[10]) addr:0x0209c11c local
+gFilterSlowFadeInRamp kind:data(byte[10]) addr:0x0209c126 local
 data_0209c130 kind:data(byte[10]) addr:0x0209c130
 data_0209c13c kind:data(byte[10]) addr:0x0209c13c local
 data_0209c146 kind:data(byte[10]) addr:0x0209c146 local
@@ -5238,7 +5238,7 @@ _ZTV17CEnvEffectEmitter kind:data(any) addr:0x020a380c
 _ZTI15CEnvEfParamPrim kind:data(any) addr:0x020a3860 weak
 _ZTS15CEnvEfParamPrim kind:data(byte[18]) addr:0x020a386c weak
 _ZTV15CEnvEfParamPrim kind:data(any) addr:0x020a3880
-data_020a38f4 kind:data(any) addr:0x020a38f4
+gZeroVector kind:data(any) addr:0x020a38f4
 _ZTI19CEnvEffectAvalanche kind:data(any) addr:0x020a38fc weak
 _ZTS19CEnvEffectAvalanche kind:data(byte[22]) addr:0x020a3908 weak
 _ZTV19CEnvEffectAvalanche kind:data(any) addr:0x020a3920

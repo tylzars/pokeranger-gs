@@ -73,7 +73,7 @@ void CEnvEffectPrimTriSurfaceWater::Update(u32 a1) {
             BuildMaterial(&mMaterial);
             break;
     }
-    CEnvEffectPrimTri::func_v27();
+    CEnvEffectPrimTri::AdvanceTextureScroll();
 }
 
 void CEnvEffectPrimTriSurfaceWater::Start() {

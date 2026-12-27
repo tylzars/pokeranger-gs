@@ -35,20 +35,20 @@ CEnvEffectRuinThunderFilter::CEnvEffectRuinThunderFilter() {}
 void CEnvEffectRuinThunderFilter::Setup(void *p) {
     struct Unk02033dd8B *a1 = (struct Unk02033dd8B *) p;
     mEffectId = a1->mUnk_28;
-    func_02030dc8(&data_0209c13c, &mUnk_130);
+    func_02030dc8(&data_0209c13c, &mAlphaRamp);
     mMaterial.mAlpha = 1;
     mMaterial.mColor = 0x7fff;
-    CEnvEffectFilterBase::func_v28(a1);
+    CEnvEffectFilterBase::SetupFilter(a1);
     if (a1->mUnk_24 == 5) {
-        mUnk_e8 = 3;
+        mState = 3;
     } else {
-        mUnk_e8 = 0;
+        mState = 0;
     }
 }
 
 extern const struct Unk0209bdb8 data_0209c146;
 
-void CEnvEffectRuinThunderFilter::func_v27() {
+void CEnvEffectRuinThunderFilter::Advance() {
     CEnvEffectRuinThunderFilter *a0 = this;
     s32 v1;
     u32 v2;
@@ -57,57 +57,57 @@ void CEnvEffectRuinThunderFilter::func_v27() {
     u16 v5;
 
     a0->CEnvEffectBase::SetVisible(1, -1);
-    v1 = a0->mUnk_e8;
+    v1 = a0->mState;
     switch (v1) {
         case 3:
             a0->mUnk_14c = 0x100;
             a0->mMaterial.mAlpha = 8;
             a0->mMaterial.mColor = 0;
-            a0->mUnk_e8 = 4;
+            a0->mState = 4;
             break;
         case 4:
             if (a0->mUnk_14c == 0) {
-                func_02030dc8(&data_0209c146, &a0->mUnk_130);
+                func_02030dc8(&data_0209c146, &a0->mAlphaRamp);
                 a0->mMaterial.mColor = 0x7fff;
-                a0->mMaterial.mAlpha = a0->mUnk_130.mAlpha;
-                a0->mUnk_e8 = 5;
+                a0->mMaterial.mAlpha = a0->mAlphaRamp.mAlpha;
+                a0->mState = 5;
             }
             break;
         case 5:
-            if (a0->mUnk_130.func_02030e3c(0) == 1) {
-                a0->mMaterial.mAlpha = a0->mUnk_130.mAlpha;
-                a0->mUnk_e8 = 3;
+            if (a0->mAlphaRamp.func_02030e3c(0) == 1) {
+                a0->mMaterial.mAlpha = a0->mAlphaRamp.mAlpha;
+                a0->mState = 3;
             }
             break;
         case 0:
             a0->mMaterial.mAlpha = 0x10;
             a0->mMaterial.mColor = 0;
             a0->mUnk_14c = (MATH_Rand16_i(&gRandContext, 0x2) + 2) * 0x1e;
-            a0->mUnk_e8 = 1;
+            a0->mState = 1;
             break;
         case 1:
             v3 = a0->mUnk_14c;
             if (v3 != 0) {
                 a0->mUnk_14c = v3 - 1;
             } else {
-                func_02030dc8(&data_0209c13c, &a0->mUnk_130);
+                func_02030dc8(&data_0209c13c, &a0->mAlphaRamp);
                 a0->mMaterial.mColor = 0x7fff;
-                a0->mMaterial.mAlpha = a0->mUnk_130.mAlpha;
-                a0->mUnk_e8 = 2;
+                a0->mMaterial.mAlpha = a0->mAlphaRamp.mAlpha;
+                a0->mState = 2;
             }
             break;
         case 2:
-            if (a0->mUnk_130.func_02030e3c(0) == 1) {
+            if (a0->mAlphaRamp.func_02030e3c(0) == 1) {
                 v4 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
                 v5 = (v4 >> 0x10) * 0x20 >> 0x10;
                 gRandContext.mValue = v4;
                 if (v5 == 0x19) {
-                    a0->mUnk_e8 = 1;
+                    a0->mState = 1;
                 } else {
-                    a0->mUnk_e8 = 0;
+                    a0->mState = 0;
                 }
             } else {
-                a0->mMaterial.mAlpha = a0->mUnk_130.mAlpha;
+                a0->mMaterial.mAlpha = a0->mAlphaRamp.mAlpha;
             }
             break;
     }
@@ -116,7 +116,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
 
 void CEnvEffectRuinThunderFilter::Start() {
     mUnk_14c = 0;
-    mUnk_e8 = 4;
+    mState = 4;
 }
 
 s32 CEnvEffectRuinThunderFilter::func_v2(s32 a1, struct Unk020031ac *a2) {

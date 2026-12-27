@@ -36,53 +36,53 @@ typedef s32 (*FN)(...);
 
 CEnvEffectFilterBase::CEnvEffectFilterBase() {
     CEnvEffectBase::Reset();
-    func_02034048();
+    ResetFade();
 }
 
-void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
-    CEnvEffectFilterBase *a0 = this;
-    s32 v1;
+void CEnvEffectFilterBase::func_v3(IDrawableListener *listener) {
+    CEnvEffectFilterBase *self = this;
+    s32 y;
 
-    MI_SendGXCommand(3, a0->mMaterialList, a0->mMaterialListSize);
+    MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    v1 = a0->mY;
-    G3_Translate(a0->mX, v1, 0);
-    MI_SendGXCommand(3, a0->mQuadLists[0], a0->mQuadListSizes[0]);
+    y = self->mY;
+    G3_Translate(self->mX, y, 0);
+    MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CEnvEffectFilterBase::Update(u32 a1) {
-    CEnvEffectFilterBase *a0 = this;
-    s32 b1 = a1;
-    s32 v1;
+void CEnvEffectFilterBase::Update(u32 frameCount) {
+    CEnvEffectFilterBase *self = this;
+    s32 count = frameCount;
+    s32 i;
 
-    v1 = 0;
+    i = 0;
     for (;;) {
-        if (v1 == b1) {
+        if (i == count) {
             break;
         }
-        a0->func_v27();
-        a0->mAlpha = a0->func_02033ff8();
-        v1++;
+        self->Advance();
+        self->mAlpha = self->AdvanceFade();
+        i++;
     }
 }
 
-void CEnvEffectFilterBase::func_v27() {}
+void CEnvEffectFilterBase::Advance() {}
 
-void CEnvEffectFilterBase::func_v28(struct Unk02033dd8B *a1) {
-    s32 v1 __attribute__((aligned(4)));
+void CEnvEffectFilterBase::SetupFilter(struct Unk02033dd8B *setup) {
+    s32 height __attribute__((aligned(4)));
 
-    v1 = a1->mUnk_14;
-    SetRectAndPivot(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10, v1, ENV_PIVOT_CENTER);
-    SetTexture(a1->mUnk_00, a1->mUnk_04);
+    height = setup->mUnk_14;
+    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10, height, ENV_PIVOT_CENTER);
+    SetTexture(setup->mUnk_00, setup->mUnk_04);
     mMaterial.mTexture = (mTexture);
     mMaterial.mTexturePalette = (mTexturePalette);
     mMaterial.mPolygonId = 0x3f;
@@ -92,83 +92,83 @@ void CEnvEffectFilterBase::func_v28(struct Unk02033dd8B *a1) {
     mMaterial.mAlpha = mMaterial.mAlpha;
     mMaterial.mPolygonFlags = 0;
     InitMaterial(&mMaterial);
-    mUnk_cc.mUnk_00 = 0;
-    mUnk_cc.mUnk_02 = 2;
-    mUnk_cc.mBufferSize = 0x70;
-    mUnk_cc.mTexS = 0;
-    mUnk_cc.mTexT = 0;
-    mUnk_cc.mUnk_14 = 0;
-    mUnk_cc.mUnk_18 = 0;
-    mUnk_cc.mWidth = mWidth;
-    mUnk_cc.mHeight = mWidth;
-    mUnk_cc.mTextureWidth = mTextureWidth;
-    mUnk_cc.mTextureHeight = mTextureHeight;
-    InitQuad(&mUnk_cc, 0);
+    mQuad.mUnk_00 = 0;
+    mQuad.mUnk_02 = 2;
+    mQuad.mBufferSize = 0x70;
+    mQuad.mTexS = 0;
+    mQuad.mTexT = 0;
+    mQuad.mUnk_14 = 0;
+    mQuad.mUnk_18 = 0;
+    mQuad.mWidth = mWidth;
+    mQuad.mHeight = mWidth;
+    mQuad.mTextureWidth = mTextureWidth;
+    mQuad.mTextureHeight = mTextureHeight;
+    InitQuad(&mQuad, 0);
 }
 
-void CEnvEffectFilterBase::func_02033eb0(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    Unk0209bdb8 sp0;
+void CEnvEffectFilterBase::StartFade(s32 isFadeIn, s32 frameCount) {
+    s32 frames;
+    s32 levelStart;
+    s32 fixedMaxAlpha;
+    s32 goalLevel;
+    s32 fadeOutMaxAlpha;
+    Unk0209bdb8 ramp;
 
-    if (a2 > 1) {
-        v1 = a2 << 0xc;
+    if (frameCount > 1) {
+        frames = frameCount << 0xc;
         mAlpha = mMaxAlpha;
-        sp0.mUnk_06 = (0x1000000 / (s64) v1);
-        if (a1 == 1) {
-            sp0.mUnk_00 = 1;
-            v2 = 0;
-            v3 = mMaxAlpha << 0xc;
-            v4 = (((s64) v3 << 0xc) / (v2 << 32 | 0x1f000));
+        ramp.mUnk_06 = (0x1000000 / (s64) frames);
+        if (isFadeIn == TRUE) {
+            ramp.mUnk_00 = 1;
+            levelStart = 0;
+            fixedMaxAlpha = mMaxAlpha << 0xc;
+            goalLevel = (((s64) fixedMaxAlpha << 0xc) / (levelStart << 32 | 0x1f000));
         } else {
-            sp0.mUnk_00 = 2;
-            sp0.mUnk_06 = -sp0.mUnk_06;
-            v6 = mMaxAlpha << 0xc;
-            v2 = (((s64) v6 << 0xc) / 0x1f000);
-            v4 = 0;
+            ramp.mUnk_00 = 2;
+            ramp.mUnk_06 = -ramp.mUnk_06;
+            fadeOutMaxAlpha = mMaxAlpha << 0xc;
+            levelStart = (((s64) fadeOutMaxAlpha << 0xc) / 0x1f000);
+            goalLevel = 0;
         }
-        sp0.mUnk_08 = v4;
-        sp0.mUnk_04 = v2;
-        func_02030dc8(&sp0, &mUnk_13c);
+        ramp.mUnk_08 = goalLevel;
+        ramp.mUnk_04 = levelStart;
+        func_02030dc8(&ramp, &mFade);
         return;
     }
-    if (a1 == 1) {
+    if (isFadeIn == TRUE) {
         mAlpha = mMaxAlpha;
-        CEnvEffectBase::SetVisible(1, -1);
+        CEnvEffectBase::SetVisible(TRUE, -1);
         return;
     }
     mAlpha = 1;
-    CEnvEffectBase::SetVisible(0, -1);
+    CEnvEffectBase::SetVisible(FALSE, -1);
 }
 
-void CEnvEffectFilterBase::FadeIn(s32 a1) {
+void CEnvEffectFilterBase::FadeIn(s32 frameCount) {
     mAlpha = mMaxAlpha;
-    CEnvEffectBase::SetVisible(1, -1);
+    CEnvEffectBase::SetVisible(TRUE, -1);
 }
 
-void CEnvEffectFilterBase::FadeOut(s32 a1) {
+void CEnvEffectFilterBase::FadeOut(s32 frameCount) {
     mAlpha = 1;
-    CEnvEffectBase::SetVisible(0, -1);
+    CEnvEffectBase::SetVisible(FALSE, -1);
 }
 
-s32 CEnvEffectFilterBase::func_02033ff8() {
-    u32 v1;
+s32 CEnvEffectFilterBase::AdvanceFade() {
+    u32 alpha;
 
-    mUnk_13c.func_02030e3c(0);
-    v1 = mUnk_13c.mAlpha;
-    if (v1 > 1) {
-        CEnvEffectBase::SetVisible(1, -1);
+    mFade.func_02030e3c(0);
+    alpha = mFade.mAlpha;
+    if (alpha > 1) {
+        CEnvEffectBase::SetVisible(TRUE, -1);
     } else {
-        CEnvEffectBase::SetVisible(0, -1);
+        CEnvEffectBase::SetVisible(FALSE, -1);
     }
-    return v1;
+    return alpha;
 }
 
-void CEnvEffectFilterBase::func_02034048() {
-    func_02030a88(0x1000, &mUnk_13c);
+void CEnvEffectFilterBase::ResetFade() {
+    func_02030a88(0x1000, &mFade);
 }
 
 typedef s32 (*FN)(...);

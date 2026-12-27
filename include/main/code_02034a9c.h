@@ -38,9 +38,9 @@ public:
     virtual void Stop();
     virtual void FadeIn(s32 a1);
     virtual void FadeOut(s32 a1);
-    virtual void func_v27(s32 a1);
+    virtual void InitParticles(s32 a1);
     virtual void func_v28();
-    virtual void func_v29();
+    virtual void Advance();
     virtual void func_v30(s32 a1);
     void func_02035dcc(struct Unk02035dcc_2 *a1, s32 a2);
 

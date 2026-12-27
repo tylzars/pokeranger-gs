@@ -57,8 +57,8 @@ void CEnvEffMassEmitter::Reset() {
 
     CEnvEffectBase::Reset();
     for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_104[v1] = 0;
-        mUnk_114[v1] = 0;
+        mParamRecords[v1] = 0;
+        mAnimRecords[v1] = 0;
     }
     mEnabled = 1;
     mAlpha = 0x1f;
@@ -78,7 +78,7 @@ void CEnvEffMassEmitter::func_02036c80() {
     }
     mUnk_418 = mUnk_428;
     mUnk_41c = mUnk_438;
-    mDepthCount = mUnk_174;
+    mDepthCount = mParticleCount;
 }
 
 void CEnvEffMassEmitter::Setup(void *a1) {
@@ -88,22 +88,22 @@ void CEnvEffMassEmitter::Setup(void *a1) {
     s32 v8;
 
     v1 = 0;
-    mUnk_174 = b1->mUnk_68;
+    mParticleCount = b1->mUnk_68;
     while (v1 < 4) {
         mUnk_3dc[v1] = b1->mUnk_69;
         (&mUnk_3ec)[v1] = b1->mUnk_68;
-        mUnk_104[v1] = b1->mUnk_1c[v1];
-        mUnk_114[v1] = b1->mUnk_2c[v1];
+        mParamRecords[v1] = b1->mUnk_1c[v1];
+        mAnimRecords[v1] = b1->mUnk_2c[v1];
         mTextures[v1] = b1->mUnk_40[v1];
         mTexturePalettes[v1] = b1->mUnk_50[v1];
         v1++;
     }
     func_02036c80();
     for (v4 = 0; v4 < 4; v4++) {
-        if (mUnk_104[v4]) {
-            func_02032ed8(v4, mUnk_104[v4]->mWidth, mUnk_104[v4]->mHeight, mUnk_104[v4]->mUnk_12);
-            func_02032f8c(v4, mTextures[v4], mTexturePalettes[v4]);
-            func_02037b38(v4, mUnk_104[v4]);
+        if (mParamRecords[v4]) {
+            SetPartSizeAndPivot(v4, mParamRecords[v4]->mWidth, mParamRecords[v4]->mHeight, mParamRecords[v4]->mUnk_12);
+            SetPartTexture(v4, mTextures[v4], mTexturePalettes[v4]);
+            func_02037b38(v4, mParamRecords[v4]);
         }
     }
     v8 = b1->mUnk_88;
@@ -116,7 +116,7 @@ void CEnvEffMassEmitter::Setup(void *a1) {
     mUnk_400 = 1;
     mUnk_404 = 1;
     mUnk_3d9 = 2;
-    mUnk_f4 = 0;
+    mUpdateFrames = 0;
     mVisible = 1;
 }
 
@@ -149,7 +149,7 @@ void CEnvEffMassEmitter::Update(u32 a1) {
             return;
         }
         if (mEnabled == 1) {
-            func_v29();
+            Advance();
         }
     }
 }
@@ -192,7 +192,7 @@ const struct Unk0209bdd8 data_0209c210 = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x
 const struct Unk0209bdd8 data_0209c238 = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
 
 typedef void (CEnvEffMassEmitter::*Pmf6ee8)(Unk020398bcC *, Unk02037244X *);
-void CEnvEffMassEmitter::func_v29() {
+void CEnvEffMassEmitter::Advance() {
     s32 v18;
     struct Unk02037244X *p = mUnk_438;
     mUnk_41c = p;
@@ -201,12 +201,12 @@ void CEnvEffMassEmitter::func_v29() {
     for (s32 i = 0; i < mUnk_3ec; i++) {
         (this->*((Pmf6ee8 *) data_020a4238)[q->mUnk_41])(&mUnk_418[i], &mUnk_41c[i]);
         q++;
-        p->mUnk_10 = -(MUL_FIXED12_ROUNDED(mUnk_254[0], p->mUnk_58.mUnk_00.mUnk_0c) >> 12);
-        p->mUnk_14 = -(MUL_FIXED12_ROUNDED(mUnk_268[0], p->mUnk_58.mUnk_00.mUnk_10) >> 12);
+        p->mUnk_10 = -(MUL_FIXED12_ROUNDED(mFixedPivotXs[0], p->mUnk_58.mUnk_00.mUnk_0c) >> 12);
+        p->mUnk_14 = -(MUL_FIXED12_ROUNDED(mFixedPivotYs[0], p->mUnk_58.mUnk_00.mUnk_10) >> 12);
         Unk020031ac v = p->mUnk_38;
         p->mUnk_08 = v.mUnk_00 >> 12;
         p->mUnk_0c = v.mUnk_04 >> 12;
-        if (mUnk_f4 % mUnk_3d9 == 0) {
+        if (mUpdateFrames % mUnk_3d9 == 0) {
             p->mUnk_48.func_02031148();
         }
         p++;
@@ -222,7 +222,7 @@ void CEnvEffMassEmitter::func_v29() {
             mIsDone = 1;
             break;
     }
-    mUnk_f4++;
+    mUpdateFrames++;
 }
 
 typedef s32 (*FN)(...);
@@ -331,7 +331,7 @@ void CEnvEffMassEmitter::Stop() {
                 v1->mUnk_44 = v2 % 4 << 1;
                 v1->mUnk_41 = 0x11;
                 v1->mUnk_40 = 0;
-                mUnk_f4 = 0;
+                mUpdateFrames = 0;
                 break;
             case 0x13:
                 mAlpha = 0xe;
@@ -519,7 +519,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
             v4++;
         }
     }
-    func_v27(0);
+    InitParticles(0);
 }
 
 static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020031ac p) {
@@ -527,7 +527,7 @@ static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020031ac p) 
     v3->mUnk_0c = p.mUnk_04 >> 0xc;
 }
 
-void CEnvEffMassEmitter::func_v27(s32 a1) {
+void CEnvEffMassEmitter::InitParticles(s32 a1) {
     struct Unk02037244X *v3;
     struct Unk020398bcC *v5;
     s32 v4;
@@ -567,12 +567,12 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
         p.mUnk_04 = v5->mUnk_04 + v5->mUnk_14;
         v3->mUnk_38 = p;
         func_020379e0_inline(v3, v3->mUnk_38);
-        mUnk_104[0]->func_02030fe4(&v3->mUnk_48);
+        mParamRecords[0]->func_02030fe4(&v3->mUnk_48);
         func_02031054(&v3->mUnk_48, 0x10);
-        mUnk_114[0]->func_020305c4(&v3->mUnk_58);
+        mAnimRecords[0]->func_020305c4(&v3->mUnk_58);
         v3->mUnk_58.func_0203068c(0x100);
         v3->mUnk_58.mUnk_00.mUnk_00 = 1;
-        mUnk_104[0]->func_02030ad0(&v3->mUnk_98, 0);
+        mParamRecords[0]->func_02030ad0(&v3->mUnk_98, 0);
         v3->mUnk_30 = v1;
         v3->mUnk_34 = v2;
         v3->mUnk_06 = 0;

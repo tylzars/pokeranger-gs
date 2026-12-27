@@ -31,228 +31,228 @@
 #include "main/code_0202f9c8.h"
 
 #pragma explicit_zero_data on
-const Unk020a38f4 data_020a38f4;
+const ZeroVector gZeroVector;
 
 #pragma explicit_zero_data reset
 
-const struct Unk0209bdb8 data_0209c0bc = {2, {0, 0}, 0xf00, -64, 0};
+const struct Unk0209bdb8 gAvalancheFadeOutRamp = {2, {0, 0}, 0xf00, -64, 0};
 
 CEnvEffectAvalanche::CEnvEffectAvalanche() {}
 
-void CEnvEffectAvalanche::func_v27() {
+void CEnvEffectAvalanche::ResetWrapper() {
     Reset();
 }
 
 void CEnvEffectAvalanche::Reset() {
-    s32 v1;
+    s32 i;
 
     CEnvEffectBase::Reset();
-    v1 = 0;
+    i = 0;
     mEffectId = 0x32;
-    mInstanceIndex = v1;
-    mUnk_108 = v1;
-    for (; v1 < 4; v1++) {
-        mUnk_10c[v1] = 0;
-        mUnk_11c[v1] = 0;
+    mInstanceIndex = i;
+    mUnk_108 = i;
+    for (; i < 4; i++) {
+        mParamRecords[i] = NULL;
+        mAnimRecords[i] = NULL;
     }
-    mUnk_268 = 0;
-    mUnk_26c = 0;
-    mDepthCount = mUnk_1dc = 0x40;
-    mUnk_1e0 = (struct Unk020320b8 *) AllocMemory(mUnk_1dc * 0x8c, 4);
-    mUnk_268 = (struct Unk02032314 *) AllocMemory(mUnk_1dc * 0x8c, 4);
-    mUnk_1e4 = (struct Unk020320b8B *) AllocMemory(mUnk_1dc * 0x2c, 4);
-    mUnk_26c = (struct Unk020320b8B *) AllocMemory(mUnk_1dc * 0x2c, 4);
+    mTrails = NULL;
+    mTrailSprites = NULL;
+    mDepthCount = mParticleCount = 0x40;
+    mParticles = (struct AvalancheParticle *) AllocMemory(mParticleCount * 0x8c, 4);
+    mTrails = (struct AvalancheTrail *) AllocMemory(mParticleCount * 0x8c, 4);
+    mParticleSprites = (struct AvalancheSprite *) AllocMemory(mParticleCount * 0x2c, 4);
+    mTrailSprites = (struct AvalancheSprite *) AllocMemory(mParticleCount * 0x2c, 4);
 }
 
-static inline s32 func_02031444_size(s32 count) {
+static inline s32 GetQuadBufferSize(s32 count) {
     return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
 }
 
-void CEnvEffectAvalanche::Setup(void *a1) {
-    struct AvalancheSetup *p1 = (struct AvalancheSetup *) a1;
+void CEnvEffectAvalanche::Setup(void *data) {
+    struct AvalancheSetup *setup = (struct AvalancheSetup *) data;
     s32 i;
     i = 0;
     while (i < 2) {
-        mUnk_10c[i] = p1->mParamRecords[i];
-        mUnk_11c[i] = p1->mAnimRecords[i];
-        mUnk_12c[i] = p1->mTextures[i];
-        mUnk_13c[i] = p1->mTexturePalettes[i];
+        mParamRecords[i] = setup->mParamRecords[i];
+        mAnimRecords[i] = setup->mAnimRecords[i];
+        mTextures[i] = setup->mTextures[i];
+        mTexturePalettes[i] = setup->mTexturePalettes[i];
         i++;
     }
-    SetRectAndPivot(p1->mX, p1->mY, mUnk_10c[0]->mWidth, mUnk_10c[0]->mHeight, ENV_PIVOT_CENTER);
-    mUnk_10c[0]->func_02030fe4(&mUnk_18c);
-    func_02031054(&mUnk_18c, 0x100);
-    SetTexture(p1->mTexture, p1->mTexturePalette);
+    SetRectAndPivot(setup->mX, setup->mY, mParamRecords[0]->mWidth, mParamRecords[0]->mHeight, ENV_PIVOT_CENTER);
+    mParamRecords[0]->func_02030fe4(&mTexAnim);
+    func_02031054(&mTexAnim, 0x100);
+    SetTexture(setup->mTexture, setup->mTexturePalette);
     mDepthCount = 4;
     s32 count __attribute__((aligned(4))) = 0x10;
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = 0x30;
-    s32 v1 = 0;
-    mMaterial.mRepeatMode = v1;
-    mMaterial.mFlipMode = v1;
-    mMaterial.mPaletteIndex = v1;
+    s32 zero = 0;
+    mMaterial.mRepeatMode = zero;
+    mMaterial.mFlipMode = zero;
+    mMaterial.mPaletteIndex = zero;
     mMaterial.mAlpha = 0x1e;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     InitMaterial(&mMaterial);
-    mUnk_cc.mUnk_00 = 0;
-    mUnk_cc.mUnk_02 = 2;
-    mUnk_cc.mBufferSize = func_02031444_size(count);
-    mUnk_cc.mTexS = 0;
-    mUnk_cc.mTexT = 0;
-    mUnk_cc.mUnk_14 = 0;
-    mUnk_cc.mUnk_18 = 0;
-    mUnk_cc.mWidth = mWidth;
-    mUnk_cc.mHeight = mHeight;
-    mUnk_cc.mTextureWidth = mTextureWidth;
-    mUnk_cc.mTextureHeight = mTextureHeight;
-    InitQuad(&mUnk_cc, 0);
-    mUnk_1e8.mTexture = mMaterial.mTexture;
-    mUnk_1e8.mTexturePalette = mMaterial.mTexturePalette;
-    mUnk_1e8.mRepeatMode = mMaterial.mRepeatMode;
-    mUnk_1e8.mFlipMode = mMaterial.mFlipMode;
-    mUnk_1e8.mPaletteIndex = mMaterial.mPaletteIndex;
-    mUnk_1e8.mPolygonId = mMaterial.mPolygonId;
-    mUnk_1e8.mAlpha = mMaterial.mAlpha;
-    mUnk_1e8.mPolygonFlags = mMaterial.mPolygonFlags;
-    mUnk_1e8.mColor = mMaterial.mColor;
-    mUnk_1e8.mTexture = 0;
-    mUnk_1e8.mTexturePalette = 0;
-    mUnk_1e8.mAlpha = 0x1f;
-    mUnk_1e8.mColor = 0x7fff;
+    mQuad.mUnk_00 = 0;
+    mQuad.mUnk_02 = 2;
+    mQuad.mBufferSize = GetQuadBufferSize(count);
+    mQuad.mTexS = 0;
+    mQuad.mTexT = 0;
+    mQuad.mUnk_14 = 0;
+    mQuad.mUnk_18 = 0;
+    mQuad.mWidth = mWidth;
+    mQuad.mHeight = mHeight;
+    mQuad.mTextureWidth = mTextureWidth;
+    mQuad.mTextureHeight = mTextureHeight;
+    InitQuad(&mQuad, 0);
+    mUntexturedMaterial.mTexture = mMaterial.mTexture;
+    mUntexturedMaterial.mTexturePalette = mMaterial.mTexturePalette;
+    mUntexturedMaterial.mRepeatMode = mMaterial.mRepeatMode;
+    mUntexturedMaterial.mFlipMode = mMaterial.mFlipMode;
+    mUntexturedMaterial.mPaletteIndex = mMaterial.mPaletteIndex;
+    mUntexturedMaterial.mPolygonId = mMaterial.mPolygonId;
+    mUntexturedMaterial.mAlpha = mMaterial.mAlpha;
+    mUntexturedMaterial.mPolygonFlags = mMaterial.mPolygonFlags;
+    mUntexturedMaterial.mColor = mMaterial.mColor;
+    mUntexturedMaterial.mTexture = NULL;
+    mUntexturedMaterial.mTexturePalette = NULL;
+    mUntexturedMaterial.mAlpha = 0x1f;
+    mUntexturedMaterial.mColor = 0x7fff;
     mMaterial.mPolygonId = 0x20;
-    mUnk_20c.mUnk_00 = 0;
-    mUnk_20c.mUnk_02 = 2;
-    mUnk_20c.mBufferSize = func_02031444_size(count);
-    mUnk_20c.mTexS = 0;
-    mUnk_20c.mTexT = 0;
-    mUnk_20c.mUnk_14 = 0;
-    mUnk_20c.mUnk_18 = 0;
-    mUnk_20c.mWidth = 0x100;
-    mUnk_20c.mHeight = 0xc0;
-    mUnk_20c.mTextureWidth = 0x10;
-    mUnk_20c.mTextureHeight = 0x10;
-    InitQuad(&mUnk_20c, 1);
-    mUnk_228.mTexture = mMaterial.mTexture;
-    mUnk_228.mTexturePalette = mMaterial.mTexturePalette;
-    mUnk_228.mRepeatMode = mMaterial.mRepeatMode;
-    mUnk_228.mFlipMode = mMaterial.mFlipMode;
-    mUnk_228.mPaletteIndex = mMaterial.mPaletteIndex;
-    mUnk_228.mPolygonId = mMaterial.mPolygonId;
-    mUnk_228.mAlpha = mMaterial.mAlpha;
-    mUnk_228.mPolygonFlags = mMaterial.mPolygonFlags;
-    mUnk_228.mColor = mMaterial.mColor;
-    mUnk_228.mTexture = mUnk_12c[1];
-    mUnk_228.mTexturePalette = mUnk_13c[1];
-    mUnk_228.mPolygonId = 0x1f;
-    mUnk_228.mColor = 0x7fff;
-    mUnk_20c.mUnk_00 = 0;
-    mUnk_24c.mUnk_02 = 2;
-    mUnk_24c.mBufferSize = func_02031444_size(count);
-    mUnk_24c.mTexS = 0;
-    mUnk_24c.mTexT = 0;
-    mUnk_24c.mUnk_14 = 0;
-    mUnk_24c.mUnk_18 = 0;
-    mUnk_24c.mWidth = 0x100;
-    mUnk_24c.mHeight = 0x40;
-    mUnk_24c.mTextureWidth = 0x100;
-    mUnk_24c.mTextureHeight = 0x40;
-    InitQuad(&mUnk_24c, 2);
-    func_02031c6c();
-    mUnk_f8 = 0;
-    mUnk_fc = 0;
-    CEnvEffectBase::SetVisible(0, -1);
+    mUntexturedQuad.mUnk_00 = 0;
+    mUntexturedQuad.mUnk_02 = 2;
+    mUntexturedQuad.mBufferSize = GetQuadBufferSize(count);
+    mUntexturedQuad.mTexS = 0;
+    mUntexturedQuad.mTexT = 0;
+    mUntexturedQuad.mUnk_14 = 0;
+    mUntexturedQuad.mUnk_18 = 0;
+    mUntexturedQuad.mWidth = 0x100;
+    mUntexturedQuad.mHeight = 0xc0;
+    mUntexturedQuad.mTextureWidth = 0x10;
+    mUntexturedQuad.mTextureHeight = 0x10;
+    InitQuad(&mUntexturedQuad, 1);
+    mTrailMaterial.mTexture = mMaterial.mTexture;
+    mTrailMaterial.mTexturePalette = mMaterial.mTexturePalette;
+    mTrailMaterial.mRepeatMode = mMaterial.mRepeatMode;
+    mTrailMaterial.mFlipMode = mMaterial.mFlipMode;
+    mTrailMaterial.mPaletteIndex = mMaterial.mPaletteIndex;
+    mTrailMaterial.mPolygonId = mMaterial.mPolygonId;
+    mTrailMaterial.mAlpha = mMaterial.mAlpha;
+    mTrailMaterial.mPolygonFlags = mMaterial.mPolygonFlags;
+    mTrailMaterial.mColor = mMaterial.mColor;
+    mTrailMaterial.mTexture = mTextures[1];
+    mTrailMaterial.mTexturePalette = mTexturePalettes[1];
+    mTrailMaterial.mPolygonId = 0x1f;
+    mTrailMaterial.mColor = 0x7fff;
+    mUntexturedQuad.mUnk_00 = 0;
+    mTrailQuad.mUnk_02 = 2;
+    mTrailQuad.mBufferSize = GetQuadBufferSize(count);
+    mTrailQuad.mTexS = 0;
+    mTrailQuad.mTexT = 0;
+    mTrailQuad.mUnk_14 = 0;
+    mTrailQuad.mUnk_18 = 0;
+    mTrailQuad.mWidth = 0x100;
+    mTrailQuad.mHeight = 0x40;
+    mTrailQuad.mTextureWidth = 0x100;
+    mTrailQuad.mTextureHeight = 0x40;
+    InitQuad(&mTrailQuad, 2);
+    InitParticlesAndTrails();
+    mState = AVALANCHE_STATE_IDLE;
+    mUpdateFrames = 0;
+    CEnvEffectBase::SetVisible(FALSE, -1);
 }
 
 void CEnvEffectAvalanche::Release() {
     CEnvEffectBase::Release();
-    if (mUnk_1e0 != 0) {
-        delete mUnk_1e0;
-        mUnk_1e0 = 0;
+    if (mParticles != NULL) {
+        delete mParticles;
+        mParticles = NULL;
     }
-    if (mUnk_268 != 0) {
-        delete mUnk_268;
-        mUnk_268 = 0;
+    if (mTrails != NULL) {
+        delete mTrails;
+        mTrails = NULL;
     }
-    if (mUnk_1e4 != 0) {
-        delete mUnk_1e4;
-        mUnk_1e4 = 0;
+    if (mParticleSprites != NULL) {
+        delete mParticleSprites;
+        mParticleSprites = NULL;
     }
-    if (mUnk_26c != 0) {
-        delete mUnk_26c;
-        mUnk_26c = 0;
+    if (mTrailSprites != NULL) {
+        delete mTrailSprites;
+        mTrailSprites = NULL;
     }
     mCounter = 0;
 }
 
-void CEnvEffectAvalanche::Update(u32 a1) {
-    s32 v1;
-    s32 v2;
-    struct Unk020320b8 *v3;
-    s32 v4;
+void CEnvEffectAvalanche::Update(u32 frameCount) {
+    s32 state;
+    s32 speed;
+    struct AvalancheParticle *particle;
+    s32 i;
 
-    v1 = mUnk_f8;
-    switch (v1) {
-        case 1:
-            CEnvEffectBase::SetVisible(1, -1);
-            func_02030dc8(&data_0209c0bc, &mUnk_1cc);
-            mUnk_ec = 0;
-            mUnk_f0 = 0x800;
-            mUnk_f8 = 2;
+    state = mState;
+    switch (state) {
+        case AVALANCHE_STATE_START:
+            CEnvEffectBase::SetVisible(TRUE, -1);
+            func_02030dc8(&gAvalancheFadeOutRamp, &mFade);
+            mFallDistance = 0;
+            mFallSpeed = 0x800;
+            mState = AVALANCHE_STATE_FALL;
             break;
-        case 2:
-            if (mUnk_ec < 0x300000) {
-                func_020320b8();
-                mUnk_ec = mUnk_ec + mUnk_f0;
-                v2 = mUnk_f0 + 0x40;
-                mUnk_f0 = v2;
-                if (v2 >= 0x2800) {
-                    mUnk_f0 = 0x2800;
+        case AVALANCHE_STATE_FALL:
+            if (mFallDistance < 0x300000) {
+                AdvanceParticlesAndTrails();
+                mFallDistance = mFallDistance + mFallSpeed;
+                speed = mFallSpeed + 0x40;
+                mFallSpeed = speed;
+                if (speed >= 0x2800) {
+                    mFallSpeed = 0x2800;
                 }
             } else {
-                mUnk_f8 = 3;
+                mState = AVALANCHE_STATE_FALL_DONE;
             }
             break;
-        case 4:
-            mUnk_f8 = 5;
-        case 5:
-            if (mUnk_1cc.func_02030e3c(0) == 1) {
-                CEnvEffectBase::SetVisible(0, -1);
-                mUnk_f8 = 6;
+        case AVALANCHE_STATE_STOP:
+            mState = AVALANCHE_STATE_FADE_OUT;
+        case AVALANCHE_STATE_FADE_OUT:
+            if (mFade.func_02030e3c(0) == 1) {
+                CEnvEffectBase::SetVisible(FALSE, -1);
+                mState = AVALANCHE_STATE_DONE;
             }
             break;
-        case 6:
+        case AVALANCHE_STATE_DONE:
             break;
     }
-    v3 = mUnk_1e0;
-    v4 = 0;
+    particle = mParticles;
+    i = 0;
     do {
-        v3->mUnk_30.func_02031148();
-        v4++;
-        v3++;
-    } while (v4 < 0x40);
-    mUnk_fc = mUnk_fc + 1;
+        particle->mTexAnim.func_02031148();
+        i++;
+        particle++;
+    } while (i < 0x40);
+    mUpdateFrames = mUpdateFrames + 1;
 }
 
-void CEnvEffectAvalanche::func_020318ec(s32 a1, s32 a2) {
-    s32 v1;
-    struct Unk020320b8B *v2;
-    s32 v3;
-    s32 v4;
+void CEnvEffectAvalanche::DrawParticles(s32 first, s32 end) {
+    s32 i;
+    struct AvalancheSprite *sprite;
+    s32 translateY;
+    s32 scaleY;
 
-    v1 = a1;
-    v2 = &mUnk_1e4[v1];
-    while (v1 < a2) {
+    i = first;
+    sprite = &mParticleSprites[i];
+    while (i < end) {
         G3_PushMtx();
         MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-        v3 = v2->mUnk_10;
-        G3_Translate(v2->mUnk_0c, v3, 0);
-        v4 = v2->mUnk_18;
-        G3_Scale(v2->mUnk_14, v4, 0x1000);
+        translateY = sprite->mY;
+        G3_Translate(sprite->mX, translateY, 0);
+        scaleY = sprite->mScaleY;
+        G3_Scale(sprite->mScaleX, scaleY, 0x1000);
         MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
-        v2++;
-        v1++;
+        sprite++;
+        i++;
         G3_PopMtx(1);
     }
     G3_MtxMode(3);
@@ -260,271 +260,271 @@ void CEnvEffectAvalanche::func_020318ec(s32 a1, s32 a2) {
     G3_MtxMode(1);
 }
 
-void CEnvEffectAvalanche::func_020319ac() {
-    struct Unk020320b8B *v1 = mUnk_26c;
+void CEnvEffectAvalanche::DrawTrails() {
+    struct AvalancheSprite *sprite = mTrailSprites;
     s32 i __attribute__((aligned(4)));
 
-    BuildQuad(&mUnk_24c, 2);
-    for (i = 0; i < mUnk_1dc; i++) {
-        mUnk_228.mAlpha = v1->mUnk_08;
-        mUnk_228.mPolygonId = v1->mUnk_04;
-        BuildMaterial(&mUnk_228);
+    BuildQuad(&mTrailQuad, 2);
+    for (i = 0; i < mParticleCount; i++) {
+        mTrailMaterial.mAlpha = sprite->mAlpha;
+        mTrailMaterial.mPolygonId = sprite->mPolygonId;
+        BuildMaterial(&mTrailMaterial);
         G3_PushMtx();
-        if (v1->mUnk_00 == 1) {
+        if (sprite->mPresent == TRUE) {
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             s32 w = 0x80000;
             s32 h = 0x20000;
-            s32 x = MUL_FIXED12_ROUNDED(w, v1->mUnk_14) >> 0xc;
-            s32 y = MUL_FIXED12_ROUNDED(h, v1->mUnk_18) >> 0xc;
-            G3_Translate(v1->mUnk_0c, v1->mUnk_10, 0);
+            s32 x = MUL_FIXED12_ROUNDED(w, sprite->mScaleX) >> 0xc;
+            s32 y = MUL_FIXED12_ROUNDED(h, sprite->mScaleY) >> 0xc;
+            G3_Translate(sprite->mX, sprite->mY, 0);
             G3_Translate(-x, -y, 0);
-            G3_Scale(v1->mUnk_14, v1->mUnk_18, 0x1000);
+            G3_Scale(sprite->mScaleX, sprite->mScaleY, 0x1000);
             MI_SendGXCommand(3, mQuadLists[2], mQuadListSizes[2]);
         }
         G3_PopMtx(1);
-        v1++;
+        sprite++;
     }
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
 }
 
-void CEnvEffectAvalanche::func_v3(IDrawableListener *a1) {
-    struct Unk020320b8 *v1;
-    s32 v2;
+void CEnvEffectAvalanche::func_v3(IDrawableListener *listener) {
+    struct AvalancheParticle *particle;
+    s32 alpha;
 
-    v1 = mUnk_1e0;
-    if (mQuadListSizes[0] != 0 && mVisible == 1) {
-        v2 = mUnk_1cc.mAlpha;
-        mUnk_1e8.mAlpha = v2;
-        mMaterial.mAlpha = v2;
-        BuildMaterial(&mUnk_1e8);
-        BuildQuad(&mUnk_20c, 0);
-        func_020318ec(8, 9);
+    particle = mParticles;
+    if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
+        alpha = mFade.mAlpha;
+        mUntexturedMaterial.mAlpha = alpha;
+        mMaterial.mAlpha = alpha;
+        BuildMaterial(&mUntexturedMaterial);
+        BuildQuad(&mUntexturedQuad, 0);
+        DrawParticles(8, 9);
         BuildMaterial(&mMaterial);
-        mUnk_cc.mTexS = v1->mUnk_30.mUnk_08;
-        mUnk_cc.mTexT = v1->mUnk_30.mUnk_0a;
-        BuildQuad(&mUnk_cc, 0);
-        func_020318ec(0, 8);
+        mQuad.mTexS = particle->mTexAnim.mUnk_08;
+        mQuad.mTexT = particle->mTexAnim.mUnk_0a;
+        BuildQuad(&mQuad, 0);
+        DrawParticles(0, 8);
         BuildMaterial(&mMaterial);
-        mUnk_cc.mTexS = v1->mUnk_30.mUnk_08;
-        mUnk_cc.mTexT = v1->mUnk_30.mUnk_0a;
-        BuildQuad(&mUnk_cc, 0);
-        func_020318ec(0xa, 0x2a);
-        BuildMaterial(&mUnk_228);
-        func_020319ac();
+        mQuad.mTexS = particle->mTexAnim.mUnk_08;
+        mQuad.mTexT = particle->mTexAnim.mUnk_0a;
+        BuildQuad(&mQuad, 0);
+        DrawParticles(0xa, 0x2a);
+        BuildMaterial(&mTrailMaterial);
+        DrawTrails();
     }
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
 void CEnvEffectAvalanche::Start() {
-    func_02031c6c();
-    CEnvEffectBase::SetVisible(1, -1);
+    InitParticlesAndTrails();
+    CEnvEffectBase::SetVisible(TRUE, -1);
     gSoundManager.StartSeqArc(0x1e7);
-    mUnk_f8 = 1;
+    mState = AVALANCHE_STATE_START;
 }
 
 void CEnvEffectAvalanche::Stop() {
     gSoundManager.StopSeqArc(0x1e7, 0x3c);
-    mUnk_f8 = 4;
+    mState = AVALANCHE_STATE_STOP;
 }
 
 // non-matching: regs
-void CEnvEffectAvalanche::func_02031c6c() {
+void CEnvEffectAvalanche::InitParticlesAndTrails() {
     u16 angle;
-    struct Unk020320b8B *b = mUnk_1e4;
-    struct Unk020320b8 *c = mUnk_1e0;
+    struct AvalancheSprite *b = mParticleSprites;
+    struct AvalancheParticle *c = mParticles;
     s32 i;
 
     angle = data_020c20bc_inline(0x10) << 0xd;
     for (i = 0; i < 0x40; i++) {
-        b->mUnk_08 = 0x1f;
+        b->mAlpha = 0x1f;
         b->mUnk_0a = 0x7fff;
-        b->mUnk_14 = 0x1000;
-        b->mUnk_18 = 0x1000;
-        c->mUnk_20.mUnk_00 = data_020a38f4.mUnk_00;
-        c->mUnk_20.mUnk_04 = data_020a38f4.mUnk_04;
-        c->mUnk_28.mUnk_00 = data_020a38f4.mUnk_00;
-        c->mUnk_28.mUnk_04 = data_020a38f4.mUnk_04;
-        c->mUnk_00 = 0;
+        b->mScaleX = 0x1000;
+        b->mScaleY = 0x1000;
+        c->mVelocity.mUnk_00 = gZeroVector.mX;
+        c->mVelocity.mUnk_04 = gZeroVector.mY;
+        c->mAcceleration.mUnk_00 = gZeroVector.mX;
+        c->mAcceleration.mUnk_04 = gZeroVector.mY;
+        c->mStartDelayTimer = 0;
         if (i < 8) {
-            b->mUnk_0c = i % 8 * 0x20 - 0x20;
-            b->mUnk_10 = (MUL_FIXED12_ROUNDED(FX_SinCosTable_[angle >> 4 << 1], 0x10000) >> 12) - 0x80;
+            b->mX = i % 8 * 0x20 - 0x20;
+            b->mY = (MUL_FIXED12_ROUNDED(FX_SinCosTable_[angle >> 4 << 1], 0x10000) >> 12) - 0x80;
             angle += 0x2800;
-            c->mUnk_14 = 0x280000;
-            c->mUnk_10 = 0;
-            c->mUnk_20.mUnk_04 = 0x1400;
-            c->mUnk_28.mUnk_04 = 0x40;
+            c->mFallDistanceLimit = 0x280000;
+            c->mFallDistance = 0;
+            c->mVelocity.mUnk_04 = 0x1400;
+            c->mAcceleration.mUnk_04 = 0x40;
         } else if (i < 0xa) {
-            b->mUnk_0c = 0;
-            b->mUnk_10 = -0x180;
-            b->mUnk_14 = 0x1800;
-            b->mUnk_18 = 0x1800;
-            c->mUnk_14 = 0x180000;
-            c->mUnk_10 = 0;
+            b->mX = 0;
+            b->mY = -0x180;
+            b->mScaleX = 0x1800;
+            b->mScaleY = 0x1800;
+            c->mFallDistanceLimit = 0x180000;
+            c->mFallDistance = 0;
             c->mUnk_0c = 0x1000;
-            c->mUnk_20.mUnk_04 = 0x1400;
-            c->mUnk_28.mUnk_04 = 0x40;
+            c->mVelocity.mUnk_04 = 0x1400;
+            c->mAcceleration.mUnk_04 = 0x40;
         } else {
             s32 n = i - 8;
-            c->mUnk_00 = n / 4 * 0xc + 0x30 + data_020c20bc_inline(0x20);
-            b->mUnk_0c = n > 0x10 ? n % 3 * 0x18 + 0x40 : n % 4 * 0x40 - 0x20;
-            b->mUnk_10 = n / 4 * -8 - 0x40;
-            c->mUnk_14 = 0x1c0000;
-            c->mUnk_10 = 0;
+            c->mStartDelayTimer = n / 4 * 0xc + 0x30 + data_020c20bc_inline(0x20);
+            b->mX = n > 0x10 ? n % 3 * 0x18 + 0x40 : n % 4 * 0x40 - 0x20;
+            b->mY = n / 4 * -8 - 0x40;
+            c->mFallDistanceLimit = 0x1c0000;
+            c->mFallDistance = 0;
             c->mUnk_0c = 0;
             u16 dir = data_020c20bc_inline(0x20) * 0x40 + 0x3c00;
             s64 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
             s64 sin = FX_SinCosTable_[dir >> 4 << 1];
-            c->mUnk_20.mUnk_00 = MUL_FIXED12_ROUNDED(0x1400, cos);
-            c->mUnk_20.mUnk_04 = MUL_FIXED12_ROUNDED(0x1400, sin);
+            c->mVelocity.mUnk_00 = MUL_FIXED12_ROUNDED(0x1400, cos);
+            c->mVelocity.mUnk_04 = MUL_FIXED12_ROUNDED(0x1400, sin);
             s32 speed = MUL_FIXED12_ROUNDED((data_020c20bc_inline(0) & 0x7fff) >> 3, 0x200) + 0x40;
-            c->mUnk_28.mUnk_00 = MUL_FIXED12_ROUNDED(cos, speed);
-            c->mUnk_28.mUnk_04 = MUL_FIXED12_ROUNDED(sin, speed);
+            c->mAcceleration.mUnk_00 = MUL_FIXED12_ROUNDED(cos, speed);
+            c->mAcceleration.mUnk_04 = MUL_FIXED12_ROUNDED(sin, speed);
         }
-        c->mUnk_08 = data_020c20bc_inline(0x40);
-        b->mUnk_1c.mUnk_00 = b->mUnk_0c << 0xc;
-        b->mUnk_1c.mUnk_04 = b->mUnk_10 << 0xc;
+        c->mTrailFrames = data_020c20bc_inline(0x40);
+        b->mPosition.mUnk_00 = b->mX << 0xc;
+        b->mPosition.mUnk_04 = b->mY << 0xc;
         b++;
-        mUnk_10c[0]->func_02030fe4(&c->mUnk_30);
-        func_02031054(&c->mUnk_30, 0x100);
+        mParamRecords[0]->func_02030fe4(&c->mTexAnim);
+        func_02031054(&c->mTexAnim, 0x100);
         c++;
     }
-    func_02030a88(0x1000, &mUnk_1cc);
+    func_02030a88(0x1000, &mFade);
 
-    struct Unk020320b8B *d = mUnk_26c;
-    struct Unk02032314 *e = mUnk_268;
+    struct AvalancheSprite *d = mTrailSprites;
+    struct AvalancheTrail *e = mTrails;
     data_020c20bc_inline(0);
     for (i = 0; i < 0x40; i++) {
-        d->mUnk_08 = 0x1f;
+        d->mAlpha = 0x1f;
         d->mUnk_0a = 0x7fff;
-        d->mUnk_14 = 0x1000;
-        d->mUnk_18 = 0x1000;
-        d->mUnk_00 = 0;
-        d->mUnk_04 = i % 0x10 + 0x1f;
-        e->mUnk_04 = 0;
-        mUnk_11c[1]->func_020305c4(&e->mUnk_4c);
+        d->mScaleX = 0x1000;
+        d->mScaleY = 0x1000;
+        d->mPresent = FALSE;
+        d->mPolygonId = i % 0x10 + 0x1f;
+        e->mFadeDelayTimer = 0;
+        mAnimRecords[1]->func_020305c4(&e->mScaleAnim);
         d++;
         e++;
     }
 }
 
-static inline void func_020320b8_inline(struct Unk020031ac *a, const struct Unk020031ac &b) {
+static inline void AdvanceParticlesAndTrails_inline(struct Unk020031ac *a, const struct Unk020031ac &b) {
     s32 x = a->mUnk_00 + b.mUnk_00;
     s32 y = a->mUnk_04 + b.mUnk_04;
     a->mUnk_00 = x;
     a->mUnk_04 = y;
 }
 
-void CEnvEffectAvalanche::func_020320b8() {
-    struct Unk020320b8B *v1;
-    struct Unk020320b8 *v2;
+void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
+    struct AvalancheSprite *sprite;
+    struct AvalancheParticle *particle;
     s32 j;
     s32 i;
-    struct Unk020320b8B *v3;
-    struct Unk02032314 *v4;
+    struct AvalancheSprite *trailSprite;
+    struct AvalancheTrail *trail;
 
-    v1 = mUnk_1e4;
-    v2 = mUnk_1e0;
-    for (i = 0; i < 0x2a; i++, v2++, v1++) {
-        if (v2->mUnk_00 != 0) {
-            v2->mUnk_00--;
+    sprite = mParticleSprites;
+    particle = mParticles;
+    for (i = 0; i < 0x2a; i++, particle++, sprite++) {
+        if (particle->mStartDelayTimer != 0) {
+            particle->mStartDelayTimer--;
         } else {
-            struct Unk020031ac pos = v1->mUnk_1c;
-            if (v2->mUnk_10 < v2->mUnk_14) {
-                func_020320b8_inline(&pos, v2->mUnk_20);
-                v2->mUnk_10 += v2->mUnk_20.mUnk_04;
-                func_020320b8_inline(&v2->mUnk_20, v2->mUnk_28);
-                if (v2->mUnk_20.mUnk_04 >= 0x2800) {
-                    v2->mUnk_20.mUnk_04 = 0x2800;
+            struct Unk020031ac pos = sprite->mPosition;
+            if (particle->mFallDistance < particle->mFallDistanceLimit) {
+                AdvanceParticlesAndTrails_inline(&pos, particle->mVelocity);
+                particle->mFallDistance += particle->mVelocity.mUnk_04;
+                AdvanceParticlesAndTrails_inline(&particle->mVelocity, particle->mAcceleration);
+                if (particle->mVelocity.mUnk_04 >= 0x2800) {
+                    particle->mVelocity.mUnk_04 = 0x2800;
                 }
                 if (i < 8) {
-                    if (v2->mUnk_08 % 0x20 == 0) {
-                        func_02032314(i, v1->mUnk_0c + 0x40, v1->mUnk_10 + 0x20);
+                    if (particle->mTrailFrames % 0x20 == 0) {
+                        AddTrail(i, sprite->mX + 0x40, sprite->mY + 0x20);
                     }
                 } else {
-                    if (v2->mUnk_08 % 0x60 == 0) {
-                        func_02032314(i, v1->mUnk_0c + 0x40, v1->mUnk_10 + 0x20);
+                    if (particle->mTrailFrames % 0x60 == 0) {
+                        AddTrail(i, sprite->mX + 0x40, sprite->mY + 0x20);
                     }
                 }
-                v2->mUnk_08++;
+                particle->mTrailFrames++;
             }
-            v1->mUnk_1c = pos;
-            v1->mUnk_0c = pos.mUnk_00 >> 0xc;
-            v1->mUnk_10 = pos.mUnk_04 >> 0xc;
+            sprite->mPosition = pos;
+            sprite->mX = pos.mUnk_00 >> 0xc;
+            sprite->mY = pos.mUnk_04 >> 0xc;
         }
     }
-    v3 = mUnk_26c;
-    v4 = mUnk_268;
-    for (j = 0; j < mUnk_1dc; j++, v4++, v3++) {
-        if (v4->mUnk_04 != 0) {
-            v4->mUnk_04--;
-        } else if (v4->mUnk_40.func_02030e3c(0) == 1) {
-            v3->mUnk_00 = 0;
+    trailSprite = mTrailSprites;
+    trail = mTrails;
+    for (j = 0; j < mParticleCount; j++, trail++, trailSprite++) {
+        if (trail->mFadeDelayTimer != 0) {
+            trail->mFadeDelayTimer--;
+        } else if (trail->mFade.func_02030e3c(0) == 1) {
+            trailSprite->mPresent = FALSE;
         } else {
-            v3->mUnk_08 = v4->mUnk_40.mAlpha;
+            trailSprite->mAlpha = trail->mFade.mAlpha;
         }
-        struct Unk020031ac pos = v3->mUnk_1c;
-        func_020320b8_inline(&pos, v4->mUnk_20);
-        v3->mUnk_1c = pos;
-        v3->mUnk_0c = pos.mUnk_00 >> 0xc;
-        v3->mUnk_10 = pos.mUnk_04 >> 0xc;
-        func_020320b8_inline(&v4->mUnk_20, v4->mUnk_28);
-        if (v4->mUnk_20.mUnk_04 >= 0x2800) {
-            v4->mUnk_20.mUnk_04 = 0x2800;
+        struct Unk020031ac pos = trailSprite->mPosition;
+        AdvanceParticlesAndTrails_inline(&pos, trail->mVelocity);
+        trailSprite->mPosition = pos;
+        trailSprite->mX = pos.mUnk_00 >> 0xc;
+        trailSprite->mY = pos.mUnk_04 >> 0xc;
+        AdvanceParticlesAndTrails_inline(&trail->mVelocity, trail->mAcceleration);
+        if (trail->mVelocity.mUnk_04 >= 0x2800) {
+            trail->mVelocity.mUnk_04 = 0x2800;
         }
-        v4->mUnk_4c.func_020307c4(1);
-        v3->mUnk_14 = v4->mUnk_4c.mUnk_00.mUnk_0c;
-        v3->mUnk_18 = v4->mUnk_4c.mUnk_00.mUnk_10;
+        trail->mScaleAnim.func_020307c4(1);
+        trailSprite->mScaleX = trail->mScaleAnim.mUnk_00.mUnk_0c;
+        trailSprite->mScaleY = trail->mScaleAnim.mUnk_00.mUnk_10;
     }
 }
 
-s32 CEnvEffectAvalanche::func_02032314(s32 a1, s32 a2, s32 a3) {
-    struct Unk020320b8 *v1;
-    struct Unk020320b8B *v2;
-    struct Unk02032314 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+s32 CEnvEffectAvalanche::AddTrail(s32 particleIndex, s32 x, s32 y) {
+    struct AvalancheParticle *particle;
+    struct AvalancheSprite *trailSprite;
+    struct AvalancheTrail *trail;
+    s32 i;
+    s32 present;
+    s32 velocityX;
+    s32 velocityY;
 
-    v1 = &mUnk_1e0[a1];
-    v2 = mUnk_26c;
-    v3 = mUnk_268;
-    v4 = 0;
+    particle = &mParticles[particleIndex];
+    trailSprite = mTrailSprites;
+    trail = mTrails;
+    i = 0;
     do {
-        v5 = v2->mUnk_00;
-        if (v5 == 0) {
-            v2->mUnk_00 = 1;
-            v2->mUnk_1c.mUnk_00 = a2 << 0xc;
-            v2->mUnk_1c.mUnk_04 = a3 << 0xc;
-            v2->mUnk_0c = v2->mUnk_10 = -0x40;
-            v3->mUnk_04 = 0x18;
-            v6 = v1->mUnk_20.mUnk_00;
-            v3->mUnk_20.mUnk_00 = (((s64) v6 << 0xc) / 0x4000);
-            v7 = v1->mUnk_20.mUnk_04;
-            v3->mUnk_20.mUnk_04 = (((s64) v7 << 0xc) / 0x4000);
-            v3->mUnk_28.mUnk_00 = data_020a38f4.mUnk_00;
-            v3->mUnk_28.mUnk_04 = data_020a38f4.mUnk_04;
-            mUnk_11c[1]->func_020305c4(&v3->mUnk_4c);
-            v2->mUnk_14 = v3->mUnk_4c.mUnk_00.mUnk_0c;
-            v2->mUnk_18 = v3->mUnk_4c.mUnk_00.mUnk_10;
-            mUnk_10c[1]->func_02030ad0(&v3->mUnk_40, 0);
-            v2->mUnk_08 = 0x10;
+        present = trailSprite->mPresent;
+        if (present == 0) {
+            trailSprite->mPresent = TRUE;
+            trailSprite->mPosition.mUnk_00 = x << 0xc;
+            trailSprite->mPosition.mUnk_04 = y << 0xc;
+            trailSprite->mX = trailSprite->mY = -0x40;
+            trail->mFadeDelayTimer = 0x18;
+            velocityX = particle->mVelocity.mUnk_00;
+            trail->mVelocity.mUnk_00 = (((s64) velocityX << 0xc) / 0x4000);
+            velocityY = particle->mVelocity.mUnk_04;
+            trail->mVelocity.mUnk_04 = (((s64) velocityY << 0xc) / 0x4000);
+            trail->mAcceleration.mUnk_00 = gZeroVector.mX;
+            trail->mAcceleration.mUnk_04 = gZeroVector.mY;
+            mAnimRecords[1]->func_020305c4(&trail->mScaleAnim);
+            trailSprite->mScaleX = trail->mScaleAnim.mUnk_00.mUnk_0c;
+            trailSprite->mScaleY = trail->mScaleAnim.mUnk_00.mUnk_10;
+            mParamRecords[1]->func_02030ad0(&trail->mFade, 0);
+            trailSprite->mAlpha = 0x10;
             return 0x10;
         }
-        v4++;
-        v3++;
-        v2++;
-    } while (v4 < 0x18);
-    return v5;
+        i++;
+        trail++;
+        trailSprite++;
+    } while (i < 0x18);
+    return present;
 }
 
-s32 CEnvEffectAvalanche::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectAvalanche::func_v2(s32 depth, struct Unk020031ac *camera) {
+    CEnvEffectBase::func_v2(depth, camera);
 }
 
 CEnvEffectAvalanche::~CEnvEffectAvalanche() {}

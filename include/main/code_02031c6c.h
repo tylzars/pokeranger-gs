@@ -12,21 +12,27 @@ struct Unk020305c4;
 struct Unk020305c4B;
 struct EnvEffectParamRecord;
 struct AlphaRamp;
-struct Unk020320b8;
+struct AvalancheParticle;
 struct Unk02032b74;
 struct Unk02032b74B;
-struct Unk020a38f4;
+struct ZeroVector;
 
-struct Unk020a38f4 {
-    Unk020a38f4() : mUnk_00(0), mUnk_04(0) {}
+struct ZeroVector {
+    ZeroVector() : mX(0), mY(0) {}
 
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
 };
 
+// CEnvEffectGimickStorm.mState
+#define GIMICK_STORM_STATE_IDLE 0
+#define GIMICK_STORM_STATE_START 1
+#define GIMICK_STORM_STATE_RUN 2
+#define GIMICK_STORM_STATE_FADE_OUT 3
+#define GIMICK_STORM_STATE_DONE 4
 class CEnvEffectGimickStorm : public CEnvEffectBase {
 public:
-    void func_02032b74(s32 a1);
+    void InitParticles(s32 a1);
     CEnvEffectGimickStorm();
     virtual ~CEnvEffectGimickStorm();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
@@ -38,30 +44,30 @@ public:
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    virtual void func_v27(s32 a1);
-    s32 func_0203271c();
+    virtual void ResetWithEffectId(s32 a1);
+    BOOL AdvanceParticles();
 
-    /* 0cc */ struct EnvEffectQuad mUnk_cc;
+    /* 0cc */ struct EnvEffectQuad mQuad;
     /* 0e8 */ u8 pad_e8[0x4];
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ struct EnvEffectParamRecord *mUnk_f4;
-    /* 0f8 */ struct Unk020305c4 *mUnk_f8;
+    /* 0ec */ s32 mState;
+    /* 0f0 */ s32 mUpdateFrames;
+    /* 0f4 */ struct EnvEffectParamRecord *mParamRecord;
+    /* 0f8 */ struct Unk020305c4 *mAnimRecord;
     /* 0fc */ s32 mUnk_fc;
-    /* 100 */ struct EnvEffectParamRecord *mUnk_100[4];
-    /* 110 */ struct Unk020305c4 *mUnk_110[4];
-    /* 120 */ struct Unk020305c4B mUnk_120;
-    /* 160 */ struct AlphaRamp mUnk_160;
-    /* 16c */ struct AlphaRamp mUnk_16c;
+    /* 100 */ struct EnvEffectParamRecord *mParamRecords[4];
+    /* 110 */ struct Unk020305c4 *mAnimRecords[4];
+    /* 120 */ struct Unk020305c4B mScaleAnim;
+    /* 160 */ struct AlphaRamp mFadeInRamp;
+    /* 16c */ struct AlphaRamp mFadeOutRamp;
     /* 178 */ u8 pad_178[0x4];
-    /* 17c */ s32 mUnk_17c;
+    /* 17c */ s32 mParticleCount;
     /* 180 */ s32 mUnk_180;
-    /* 184 */ s32 mUnk_184;
+    /* 184 */ s32 mWrapCheckFrames;
     /* 188 */ u8 pad_188[0x8];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ struct Unk02032b74 *mUnk_198;
-    /* 19c */ struct Unk02032b74B *mUnk_19c;
+    /* 190 */ s32 mViewX;
+    /* 194 */ s32 mViewY;
+    /* 198 */ struct Unk02032b74 *mParticles;
+    /* 19c */ struct Unk02032b74B *mParticleSprites;
 };
 
-extern const struct Unk020a38f4 data_020a38f4;
+extern const struct ZeroVector gZeroVector;

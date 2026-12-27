@@ -76,8 +76,8 @@ void CEnvEffectMorpthPrimTri::Setup(void *arg) {
     s16 i = func_0203c828_inline(c);
     s32 e = mUnk_ec;
     s32 f = mUnk_f0;
-    s32 g = func_02033c38(mTexture->mWidthCode);
-    s32 h = func_02033c38(mTexture->mHeightCode);
+    s32 g = GetTextureSizeShift(mTexture->mWidthCode);
+    s32 h = GetTextureSizeShift(mTexture->mHeightCode);
     mQuadLists[1] = AllocMemory(i, 4);
     struct Unk0203d030B *d = a1->mUnk_48->mUnk_10;
     struct CommandListWriter b __attribute__((aligned(4)));
@@ -112,8 +112,8 @@ void CEnvEffectMorpthPrimTri::Setup(void *arg) {
     mUnk_154.mUnk_00 = p;
     mUnk_154.mUnk_18 = mUnk_ec;
     mUnk_154.mUnk_1c = mUnk_f0;
-    mUnk_154.mUnk_10 = func_02033c38(mTexture->mWidthCode);
-    mUnk_154.mUnk_14 = func_02033c38(mTexture->mHeightCode);
+    mUnk_154.mUnk_10 = GetTextureSizeShift(mTexture->mWidthCode);
+    mUnk_154.mUnk_14 = GetTextureSizeShift(mTexture->mHeightCode);
     mUnk_154.mUnk_58 = AllocMemory(p, 4);
     mUnk_154.mUnk_44 = a1->mUnk_48;
     s32 k = mUnk_154.mUnk_04 * sizeof(struct Unk0203d030B);

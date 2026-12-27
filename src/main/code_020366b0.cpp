@@ -47,7 +47,7 @@ void CEnvEvRecollection::Setup(void *a1) {
     struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
     s32 v1 __attribute__((aligned(4)));
 
-    mUnk_e8 = b1->mUnk_24;
+    mState = b1->mUnk_24;
     mEffectId = b1->mUnk_28;
     mUnk_15c = b1->mUnk_2c;
     mUnk_160 = b1->mUnk_30;
@@ -57,7 +57,7 @@ void CEnvEvRecollection::Setup(void *a1) {
     mUnk_16c[1] = b1->mUnk_3c;
     mMaterial.mColor = b1->mUnk_34;
     mMaterial.mAlpha = b1->mUnk_20;
-    CEnvEffectFilterBase::func_v28(b1);
+    CEnvEffectFilterBase::SetupFilter(b1);
     mMaterial.mTexture = mUnk_164[1];
     mMaterial.mTexturePalette = mUnk_16c[1];
     mMaterial.mRepeatMode = 3;
@@ -77,7 +77,7 @@ void CEnvEvRecollection::Setup(void *a1) {
     }
 }
 
-void CEnvEvRecollection::func_v27() {
+void CEnvEvRecollection::Advance() {
     s32 i __attribute__((aligned(4))) = 0;
 
     while (i < 2) {

@@ -19,7 +19,7 @@ public:
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
-    virtual void func_v27(s32 a1);
+    virtual void InitParticles(s32 a1);
     virtual void func_v28();
-    virtual void func_v29();
+    virtual void Advance();
 };

@@ -58,15 +58,15 @@ void CEnvEffectWaterGameFilter::Setup(void *a1) {
     mUnk_14c = b1->mUnk_30;
     mMaterial.mColor = b1->mUnk_34;
     mMaterial.mAlpha = b1->mUnk_20;
-    CEnvEffectFilterBase::func_v28(b1);
+    CEnvEffectFilterBase::SetupFilter(b1);
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 0;
     BuildMaterial(&mMaterial);
-    mUnk_e8 = 0;
+    mState = 0;
     CEnvEffectBase::SetVisible(0, -1);
-    func_02030cc8(1, &mUnk_130);
-    func_02030a88(1, &mUnk_13c);
-    mUnk_ec = 0;
+    func_02030cc8(1, &mAlphaRamp);
+    func_02030a88(1, &mFade);
+    mUpdateFrames = 0;
     mUnk_150 = 0;
     mUnk_148 = b1->mUnk_2c;
     mUnk_14c = b1->mUnk_30;
@@ -79,37 +79,37 @@ void CEnvEffectWaterGameFilter::Update(u32 a1) {
         if (v1 == a1) {
             return;
         }
-        func_v27();
+        Advance();
     }
 }
 
-void CEnvEffectWaterGameFilter::func_v27() {
+void CEnvEffectWaterGameFilter::Advance() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = mUnk_e8;
-    if (v1 != 0 && (v1 == 1 || v1 == 2) && mUnk_130.func_02030e3c(0) == 1) {
-        if (mUnk_e8 == 2) {
+    v1 = mState;
+    if (v1 != 0 && (v1 == 1 || v1 == 2) && mAlphaRamp.func_02030e3c(0) == 1) {
+        if (mState == 2) {
             CEnvEffectBase::SetVisible(0, -1);
-            mUnk_13c.mAlpha = 0;
+            mFade.mAlpha = 0;
         }
-        mUnk_e8 = 0;
+        mState = 0;
     }
-    mMaterial.mAlpha = mUnk_130.mAlpha;
+    mMaterial.mAlpha = mAlphaRamp.mAlpha;
     BuildMaterial(&mMaterial);
-    v2 = mUnk_ec + 1;
+    v2 = mUpdateFrames + 1;
     v3 = v2 << 0xc;
     s32 k = 0x80000;
     v4 = FX_Mul(v3, k);
-    mUnk_ec = v2;
+    mUpdateFrames = v2;
     mUnk_150 = v4;
     if (v4 <= 0x1000000 && v4 >= -0x1000000) {
         return;
     }
     mUnk_150 = 0;
-    mUnk_ec = 0;
+    mUpdateFrames = 0;
 }
 
 void CEnvEffectWaterGameFilter::func_v3(IDrawableListener *a1) {
@@ -136,15 +136,15 @@ void CEnvEffectWaterGameFilter::func_v3(IDrawableListener *a1) {
 }
 
 void CEnvEffectWaterGameFilter::Start() {
-    func_02030dc8(&data_0209c260, &mUnk_130);
-    mUnk_13c.mAlpha = 0x1f;
+    func_02030dc8(&data_0209c260, &mAlphaRamp);
+    mFade.mAlpha = 0x1f;
     CEnvEffectBase::SetVisible(1, -1);
-    mUnk_e8 = 1;
+    mState = 1;
 }
 
 void CEnvEffectWaterGameFilter::Stop() {
-    func_02030dc8(&data_0209c26a, &mUnk_130);
-    mUnk_e8 = 2;
+    func_02030dc8(&data_0209c26a, &mAlphaRamp);
+    mState = 2;
 }
 
 s32 CEnvEffectWaterGameFilter::func_v2(s32 a1, struct Unk020031ac *a2) {

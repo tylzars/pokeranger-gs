@@ -33,92 +33,92 @@
 #include "registers.h"
 #include "main/code_0202bfd0.h"
 
-const struct Unk0209bdb8 data_0209c126 = {1, {0, 0}, 1, 0x30, 0xc00};
-const struct Unk0209bdb8 data_0209c108 = {3, {0, 0}, 0, 0x40, 0x800};
-const struct Unk0209bdb8 data_0209c11c = {2, {0, 0}, 0x1000, -0x800, 0};
-const struct Unk0209bdb8 data_0209c112 = {1, {0, 0}, 1, 0x800, 0x1000};
+const struct Unk0209bdb8 gFilterSlowFadeInRamp = {1, {0, 0}, 1, 0x30, 0xc00};
+const struct Unk0209bdb8 gFilterPulseRamp = {3, {0, 0}, 0, 0x40, 0x800};
+const struct Unk0209bdb8 gFilterStopRamp = {2, {0, 0}, 0x1000, -0x800, 0};
+const struct Unk0209bdb8 gFilterFadeInRamp = {1, {0, 0}, 1, 0x800, 0x1000};
 
 typedef s32 (*FN)(...);
 
 CEnvEffectFilter::CEnvEffectFilter() {}
 
-void CEnvEffectFilter::Setup(void *a1) {
-    struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
-    s32 v1;
+void CEnvEffectFilter::Setup(void *data) {
+    struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
+    s32 state;
 
-    mUnk_e8 = b1->mUnk_24;
-    mEffectId = b1->mUnk_28;
-    v1 = mUnk_e8;
-    if (v1 == 1) {
-        func_02030dc8(&data_0209c112, &mUnk_130);
+    mState = setup->mUnk_24;
+    mEffectId = setup->mUnk_28;
+    state = mState;
+    if (state == 1) {
+        func_02030dc8(&gFilterFadeInRamp, &mAlphaRamp);
         mMaterial.mColor = 0;
         mMaterial.mAlpha = 1;
-    } else if (v1 == 3) {
-        func_02030dc8(&data_0209c108, &mUnk_130);
+    } else if (state == 3) {
+        func_02030dc8(&gFilterPulseRamp, &mAlphaRamp);
         mMaterial.mColor = 0x109f;
         mMaterial.mAlpha = 1;
-    } else if (v1 == 4) {
+    } else if (state == 4) {
         mMaterial.mColor = 0x211f;
-        mMaterial.mAlpha = b1->mUnk_20;
-    } else if (v1 == 7) {
-        func_02030dc8(&data_0209c126, &mUnk_130);
-        mMaterial.mColor = b1->mUnk_34;
-        mMaterial.mAlpha = b1->mUnk_20;
+        mMaterial.mAlpha = setup->mUnk_20;
+    } else if (state == 7) {
+        func_02030dc8(&gFilterSlowFadeInRamp, &mAlphaRamp);
+        mMaterial.mColor = setup->mUnk_34;
+        mMaterial.mAlpha = setup->mUnk_20;
     } else {
         mMaterial.mColor = 0x7fff;
         mMaterial.mAlpha = 0x1e;
     }
-    CEnvEffectFilterBase::func_v28(b1);
+    CEnvEffectFilterBase::SetupFilter(setup);
 }
 
-void CEnvEffectFilter::Update(u32 a1) {
-    s32 v1;
+void CEnvEffectFilter::Update(u32 frameCount) {
+    s32 i;
 
-    v1 = 0;
+    i = 0;
     while (TRUE) {
-        if (v1 == a1) {
+        if (i == frameCount) {
             return;
         }
-        func_v27();
-        v1++;
+        Advance();
+        i++;
     }
 }
 
-void CEnvEffectFilter::func_v27() {
-    s32 v1;
+void CEnvEffectFilter::Advance() {
+    s32 state;
 
-    v1 = mUnk_e8;
-    if (v1 == 1 || v1 == 3 || v1 == 7 || v1 == 2) {
-        CEnvEffectBase::SetVisible(1, -1);
-        mUnk_130.func_02030e3c(0);
-        mMaterial.mAlpha = mUnk_130.mAlpha;
+    state = mState;
+    if (state == 1 || state == 3 || state == 7 || state == 2) {
+        CEnvEffectBase::SetVisible(TRUE, -1);
+        mAlphaRamp.func_02030e3c(0);
+        mMaterial.mAlpha = mAlphaRamp.mAlpha;
         BuildMaterial(&mMaterial);
-        if (mUnk_e8 == 2 && mMaterial.mAlpha <= 1) {
-            mIsDone = 1;
+        if (mState == 2 && mMaterial.mAlpha <= 1) {
+            mIsDone = TRUE;
         }
     }
-    mUnk_ec = mUnk_ec + 1;
+    mUpdateFrames = mUpdateFrames + 1;
 }
 
 void CEnvEffectFilter::Stop() {
-    func_02030dc8(&data_0209c11c, &mUnk_130);
-    mUnk_e8 = 2;
+    func_02030dc8(&gFilterStopRamp, &mAlphaRamp);
+    mState = 2;
 }
 
-void CEnvEffectFilter::FadeOut(s32 a1) {
-    func_02033eb0(0, a1);
+void CEnvEffectFilter::FadeOut(s32 frameCount) {
+    StartFade(FALSE, frameCount);
 }
 
-void CEnvEffectFilter::FadeIn(s32 a1) {
-    func_02033eb0(1, a1);
+void CEnvEffectFilter::FadeIn(s32 frameCount) {
+    StartFade(TRUE, frameCount);
 }
 
-s32 CEnvEffectFilter::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectFilter::func_v2(s32 depth, struct Unk020031ac *camera) {
+    CEnvEffectBase::func_v2(depth, camera);
 }
 
-void CEnvEffectFilter::func_v3(IDrawableListener *a1) {
-    CEnvEffectFilterBase::func_v3(a1);
+void CEnvEffectFilter::func_v3(IDrawableListener *listener) {
+    CEnvEffectFilterBase::func_v3(listener);
 }
 
 CEnvEffectFilter::~CEnvEffectFilter() {}

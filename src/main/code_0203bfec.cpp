@@ -60,22 +60,22 @@ void CEnvEffectRoar::Setup(void *a1) {
     EnvEffectParamRecord *v2;
     s32 v3;
 
-    mUnk_f8 = p1->mUnk_10;
-    mUnk_fc = p1->mUnk_14;
+    mParamRecord = p1->mUnk_10;
+    mAnimRecord = p1->mUnk_14;
     SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     SetTexture(p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c(p1->mUnk_10);
+    InitMaterialAndQuad(p1->mUnk_10);
     for (v1 = 0; v1 < 4; v1++) {
         v2 = p1->mUnk_2c[v1];
         if (v2) {
-            mUnk_104[v1] = v2;
-            mUnk_114[v1] = p1->mUnk_3c[v1];
+            mParamRecords[v1] = v2;
+            mAnimRecords[v1] = p1->mUnk_3c[v1];
             mTextures[v1] = (p1->mUnk_50[v1]);
             mTexturePalettes[v1] = p1->mUnk_60[v1];
-            v3 = mUnk_104[v1]->mUnk_12;
-            func_02032ed8(v1, mUnk_104[v1]->mWidth, mUnk_104[v1]->mHeight, v3);
-            func_02032f8c(v1, mTextures[v1], mTexturePalettes[v1]);
-            func_02032fe8(v1, mUnk_104[v1]);
+            v3 = mParamRecords[v1]->mUnk_12;
+            SetPartSizeAndPivot(v1, mParamRecords[v1]->mWidth, mParamRecords[v1]->mHeight, v3);
+            SetPartTexture(v1, mTextures[v1], mTexturePalettes[v1]);
+            InitPartMaterialAndQuad(v1, mParamRecords[v1]);
         }
     }
     func_0203c61c(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_82);
@@ -85,13 +85,13 @@ void CEnvEffectRoar::Setup(void *a1) {
 
 void CEnvEffectRoar::Release() {
     CEnvEffectBase::Release();
-    if (mUnk_198 != 0) {
-        delete mUnk_198;
-        mUnk_198 = 0;
+    if (mParticles != 0) {
+        delete mParticles;
+        mParticles = 0;
     }
-    if (mUnk_19c != 0) {
-        delete mUnk_19c;
-        mUnk_19c = 0;
+    if (mParticleSprites != 0) {
+        delete mParticleSprites;
+        mParticleSprites = 0;
     }
     if (mUnk_3c8.mUnk_00 != 0) {
         delete (struct Unk0203c61c *) mUnk_3c8.mUnk_00;
@@ -112,7 +112,7 @@ void CEnvEffectRoar::Update(u32 a1) {
         if (v1 == a1) {
             break;
         }
-        func_v29();
+        Advance();
         v1++;
     }
 }
@@ -122,7 +122,7 @@ const struct Unk0209bdb8 data_0209c2de = {1, {0, 0}, 4, 0x100, 0x1000};
 const struct Unk0209bdd8 data_0209c2f4 = {0x1000, 0x1000, 0, 0x666, 0x18000, 0x1000, 0x18000, 0x1000, 0, 0};
 const struct Unk0209bdd8 data_0209c31c = {0x1000, 0x1000, 0, 0xa3, 0x2666, 0x1000, 0x2666, 0x1000, 0, 0};
 
-void CEnvEffectRoar::func_v29() {
+void CEnvEffectRoar::Advance() {
     struct Unk0203c61c *v1;
     s32 v2;
     s32 v3;
@@ -194,8 +194,8 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
                 BuildQuad(&mQuads[0], 0);
                 G3_Translate(v1->mUnk_0c, v1->mUnk_10, 0);
                 {
-                    s32 p0 = mUnk_254[0];
-                    s32 q = mUnk_268[0];
+                    s32 p0 = mFixedPivotXs[0];
+                    s32 q = mFixedPivotYs[0];
                     mPivotXs[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_50.mUnk_00.mUnk_0c) >> 0xc;
                     mPivotYs[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mUnk_00.mUnk_10) >> 0xc;
                 }
@@ -218,8 +218,8 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
                 v1->mUnk_30 += v1->mUnk_28;
                 G3_Translate(v1->mUnk_0c + (v1->mUnk_2c >> 0xc), v1->mUnk_10 + (v1->mUnk_30 >> 0xc), 0);
                 {
-                    s32 p1 = mUnk_254[1];
-                    s32 q = mUnk_268[1];
+                    s32 p1 = mFixedPivotXs[1];
+                    s32 q = mFixedPivotYs[1];
                     mPivotXs[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_50.mUnk_00.mUnk_0c) >> 0xc;
                     mPivotYs[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mUnk_00.mUnk_10) >> 0xc;
                 }
@@ -291,7 +291,7 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
     return v14;
 }
 
-void CEnvEffectRoar::func_v27(s32 a1) {}
+void CEnvEffectRoar::InitParticles(s32 a1) {}
 
 void CEnvEffectRoar::func_v28() {}
 

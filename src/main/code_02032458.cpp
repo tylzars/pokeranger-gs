@@ -35,280 +35,280 @@
 typedef s32 (*FN)(...);
 
 CEnvEffectGimickStorm::CEnvEffectGimickStorm() {
-    mUnk_19c = 0;
+    mParticleSprites = NULL;
 }
 
-void CEnvEffectGimickStorm::func_v27(s32 a1) {
+void CEnvEffectGimickStorm::ResetWithEffectId(s32 a1) {
     mEffectId = a1;
     Reset();
 }
 
 void CEnvEffectGimickStorm::Reset() {
-    s32 v1;
+    s32 i;
 
     CEnvEffectBase::Reset();
-    v1 = 0;
+    i = 0;
     mEffectId = 0x37;
-    mInstanceIndex = v1;
-    mUnk_fc = v1;
+    mInstanceIndex = i;
+    mUnk_fc = i;
     do {
-        mUnk_100[v1] = 0;
-        mUnk_110[v1] = 0;
-        v1++;
-    } while (v1 < 4);
-    mUnk_17c = 0xa;
+        mParamRecords[i] = NULL;
+        mAnimRecords[i] = NULL;
+        i++;
+    } while (i < 4);
+    mParticleCount = 0xa;
     mDepthCount = 0xa;
-    mUnk_198 = (struct Unk02032b74 *) AllocMemory(mUnk_17c * 0x54, 4);
-    mUnk_19c = (struct Unk02032b74B *) AllocMemory(mUnk_17c * 0x24, 4);
+    mParticles = (struct Unk02032b74 *) AllocMemory(mParticleCount * 0x54, 4);
+    mParticleSprites = (struct Unk02032b74B *) AllocMemory(mParticleCount * 0x24, 4);
 }
 
-void CEnvEffectGimickStorm::Setup(void *a1) {
-    struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
-    s32 v1 __attribute__((aligned(4)));
-    struct EnvEffectParamRecord *v4;
-    CTexture *v5;
-    struct EnvEffectParamRecord *v6;
+void CEnvEffectGimickStorm::Setup(void *data) {
+    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    s32 i __attribute__((aligned(4)));
+    struct EnvEffectParamRecord *record;
+    CTexture *texture;
+    struct EnvEffectParamRecord *materialRecord;
 
-    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    v1 = 0;
-    mUnk_fc = p1->mUnk_28;
-    while (v1 < 4) {
-        mUnk_100[v1] = p1->mUnk_2c[v1];
-        mUnk_110[v1] = p1->mUnk_3c[v1];
-        v1++;
+    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    i = 0;
+    mUnk_fc = setup->mUnk_28;
+    while (i < 4) {
+        mParamRecords[i] = setup->mUnk_2c[i];
+        mAnimRecords[i] = setup->mUnk_3c[i];
+        i++;
     }
-    v4 = p1->mUnk_10;
-    mUnk_f4 = v4;
-    mTimer = v4->mUnk_06;
-    mUnk_f8 = p1->mUnk_14;
-    v5 = p1->mUnk_00;
-    if (v5) {
-        mTexture = v5;
-        mTexturePalette = p1->mUnk_04;
+    record = setup->mUnk_10;
+    mParamRecord = record;
+    mTimer = record->mUnk_06;
+    mAnimRecord = setup->mUnk_14;
+    texture = setup->mUnk_00;
+    if (texture) {
+        mTexture = texture;
+        mTexturePalette = setup->mUnk_04;
         mTextureWidth = 8 << mTexture->mWidthCode;
         mTextureHeight = 8 << mTexture->mHeightCode;
     } else {
         mTextureHeight = 0x10;
         mTextureWidth = 0x10;
     }
-    v6 = p1->mUnk_10;
+    materialRecord = setup->mUnk_10;
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = 0x10;
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
-    mMaterial.mAlpha = v6->mAlpha;
+    mMaterial.mAlpha = materialRecord->mAlpha;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     InitMaterial(&mMaterial);
-    mUnk_cc.mUnk_00 = 0;
-    mUnk_cc.mUnk_02 = 0;
-    mUnk_cc.mBufferSize = 0x38;
-    mUnk_cc.mUnk_14 = 0;
-    mUnk_cc.mUnk_18 = 0;
-    mUnk_cc.mTexS = v6->mTexS;
-    mUnk_cc.mTexT = v6->mTexT;
-    mUnk_cc.mWidth = mWidth;
-    mUnk_cc.mHeight = mHeight;
-    mUnk_cc.mTextureWidth = mTextureWidth;
-    mUnk_cc.mTextureHeight = mTextureHeight;
-    InitQuad(&mUnk_cc, 0);
-    func_02032b74(0);
+    mQuad.mUnk_00 = 0;
+    mQuad.mUnk_02 = 0;
+    mQuad.mBufferSize = 0x38;
+    mQuad.mUnk_14 = 0;
+    mQuad.mUnk_18 = 0;
+    mQuad.mTexS = materialRecord->mTexS;
+    mQuad.mTexT = materialRecord->mTexT;
+    mQuad.mWidth = mWidth;
+    mQuad.mHeight = mHeight;
+    mQuad.mTextureWidth = mTextureWidth;
+    mQuad.mTextureHeight = mTextureHeight;
+    InitQuad(&mQuad, 0);
+    InitParticles(0);
     mUnk_180 = 1;
-    mUnk_184 = 1;
-    mUnk_f8->func_020305c4(&mUnk_120);
-    mUnk_f4->func_02030ad0(&mUnk_160, 1);
-    mUnk_ec = 0;
-    mUnk_f0 = 0;
-    mVisible = 0;
+    mWrapCheckFrames = 1;
+    mAnimRecord->func_020305c4(&mScaleAnim);
+    mParamRecord->func_02030ad0(&mFadeInRamp, 1);
+    mState = GIMICK_STORM_STATE_IDLE;
+    mUpdateFrames = 0;
+    mVisible = FALSE;
 }
 
 void CEnvEffectGimickStorm::Release() {
     CEnvEffectBase::Release();
-    if (mUnk_198 != 0) {
-        delete mUnk_198;
-        mUnk_198 = 0;
+    if (mParticles != NULL) {
+        delete mParticles;
+        mParticles = NULL;
     }
-    if (mUnk_19c != 0) {
-        delete mUnk_19c;
-        mUnk_19c = 0;
+    if (mParticleSprites != NULL) {
+        delete mParticleSprites;
+        mParticleSprites = NULL;
     }
     mCounter = 0;
 }
 
-const struct Unk0209bdb8 data_0209c0c8 = {2, {0, 0}, 0x800, -32, 0};
-const struct Unk0209bdb8 data_0209c0d2 = {1, {0, 0}, 0x200, 0x20, 0x800};
+const struct Unk0209bdb8 gGimickStormFadeOutRamp = {2, {0, 0}, 0x800, -32, 0};
+const struct Unk0209bdb8 gGimickStormFadeInRamp = {1, {0, 0}, 0x200, 0x20, 0x800};
 
-static inline s32 func_0203271c_inline(void) {
+static inline s32 AdvanceParticles_inline(void) {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
 }
 
-s32 CEnvEffectGimickStorm::func_0203271c() {
-    s32 res = 0;
-    s32 n = 0;
-    s32 phase = mUnk_184 % 8;
-    s32 v7 = mUnk_190;
-    s32 v8 = mUnk_194;
-    struct Unk02032b74B *v9 = mUnk_19c;
-    struct Unk02032b74 *v10 = mUnk_198;
+BOOL CEnvEffectGimickStorm::AdvanceParticles() {
+    BOOL allGone = FALSE;
+    s32 goneCount = 0;
+    s32 phase = mWrapCheckFrames % 8;
+    s32 viewX = mViewX;
+    s32 viewY = mViewY;
+    struct Unk02032b74B *sprite = mParticleSprites;
+    struct Unk02032b74 *particle = mParticles;
 
-    for (s32 i = 0; i < mUnk_17c; i++) {
-        if (v10->mUnk_00 == 0) {
-            v9++;
-            n++;
-            v10++;
+    for (s32 i = 0; i < mParticleCount; i++) {
+        if (particle->mUnk_00 == FALSE) {
+            sprite++;
+            goneCount++;
+            particle++;
             continue;
         }
-        s32 out = 0;
-        Unk020031ac p __attribute__((aligned(4)));
-        p.mUnk_00 = v9->mUnk_14 + v9->mUnk_1c;
-        p.mUnk_04 = v9->mUnk_18 + v9->mUnk_20;
-        v9->mUnk_14 = p.mUnk_00;
-        v9->mUnk_18 = p.mUnk_04;
-        v9->mUnk_04 = (v9->mUnk_14 >> 0xc) - v7;
-        v9->mUnk_08 = (v9->mUnk_18 >> 0xc) - v8;
+        BOOL wrapped = FALSE;
+        Unk020031ac position __attribute__((aligned(4)));
+        position.mUnk_00 = sprite->mUnk_14 + sprite->mUnk_1c;
+        position.mUnk_04 = sprite->mUnk_18 + sprite->mUnk_20;
+        sprite->mUnk_14 = position.mUnk_00;
+        sprite->mUnk_18 = position.mUnk_04;
+        sprite->mUnk_04 = (sprite->mUnk_14 >> 0xc) - viewX;
+        sprite->mUnk_08 = (sprite->mUnk_18 >> 0xc) - viewY;
         if (i % 8 == phase) {
-            if (v9->mUnk_08 < -0x60) {
-                v9->mUnk_18 = v8 + (func_0203271c_inline() % 16 + 0xf0) << 0xc;
-                out = 1;
-            } else if (v9->mUnk_08 > 0x120) {
-                v9->mUnk_18 = v8 + (-0x30 - func_0203271c_inline() % 16) << 0xc;
-                out = 1;
+            if (sprite->mUnk_08 < -0x60) {
+                sprite->mUnk_18 = viewY + (AdvanceParticles_inline() % 16 + 0xf0) << 0xc;
+                wrapped = TRUE;
+            } else if (sprite->mUnk_08 > 0x120) {
+                sprite->mUnk_18 = viewY + (-0x30 - AdvanceParticles_inline() % 16) << 0xc;
+                wrapped = TRUE;
             }
-            if (v9->mUnk_04 < -0x20) {
-                v9->mUnk_14 = v7 + (func_0203271c_inline() % 16 + 0x120) << 0xc;
-                out = 1;
-            } else if (v9->mUnk_04 > 0x120) {
-                v9->mUnk_14 = v7 + (-0x20 - func_0203271c_inline() % 16) << 0xc;
-                out = 1;
+            if (sprite->mUnk_04 < -0x20) {
+                sprite->mUnk_14 = viewX + (AdvanceParticles_inline() % 16 + 0x120) << 0xc;
+                wrapped = TRUE;
+            } else if (sprite->mUnk_04 > 0x120) {
+                sprite->mUnk_14 = viewX + (-0x20 - AdvanceParticles_inline() % 16) << 0xc;
+                wrapped = TRUE;
             }
         }
-        if (out == 1) {
-            if (mEnabled == 0) {
-                v10->mUnk_00 = 0;
+        if (wrapped == TRUE) {
+            if (mEnabled == FALSE) {
+                particle->mUnk_00 = FALSE;
             }
-            func_02030dc8(&data_0209c0d2, &v10->mUnk_08);
-            mUnk_f8->func_020305c4(&v10->mUnk_14);
+            func_02030dc8(&gGimickStormFadeInRamp, &particle->mUnk_08);
+            mAnimRecord->func_020305c4(&particle->mUnk_14);
         } else {
-            v10->mUnk_08.func_02030e3c(0);
-            v10->mUnk_14.func_020307c4(1);
+            particle->mUnk_08.func_02030e3c(0);
+            particle->mUnk_14.func_020307c4(1);
         }
-        v9->mUnk_00 = v10->mUnk_08.mAlpha;
-        v9->mUnk_0c = v10->mUnk_14.mUnk_00.mUnk_0c;
-        v9->mUnk_10 = v10->mUnk_14.mUnk_00.mUnk_10;
-        v10++;
-        v9++;
+        sprite->mUnk_00 = particle->mUnk_08.mAlpha;
+        sprite->mUnk_0c = particle->mUnk_14.mUnk_00.mUnk_0c;
+        sprite->mUnk_10 = particle->mUnk_14.mUnk_00.mUnk_10;
+        particle++;
+        sprite++;
     }
-    mUnk_184++;
-    if (n == mUnk_17c) {
-        res = 1;
+    mWrapCheckFrames++;
+    if (goneCount == mParticleCount) {
+        allGone = TRUE;
     }
-    return res;
+    return allGone;
 }
 
-void CEnvEffectGimickStorm::Update(u32 a1) {
-    s32 v1;
+void CEnvEffectGimickStorm::Update(u32 frameCount) {
+    s32 state;
 
-    v1 = mUnk_ec;
-    switch (v1) {
-        case 1:
+    state = mState;
+    switch (state) {
+        case GIMICK_STORM_STATE_START:
             Start();
             break;
-        case 2:
-            func_0203271c();
+        case GIMICK_STORM_STATE_RUN:
+            AdvanceParticles();
             break;
-        case 3:
-            func_0203271c();
-            if (mUnk_16c.func_02030e3c(0) == 1) {
-                mUnk_ec = 4;
+        case GIMICK_STORM_STATE_FADE_OUT:
+            AdvanceParticles();
+            if (mFadeOutRamp.func_02030e3c(0) == 1) {
+                mState = GIMICK_STORM_STATE_DONE;
             }
-            mAlpha = mUnk_16c.mAlpha;
+            mAlpha = mFadeOutRamp.mAlpha;
             break;
-        case 4:
-            mUnk_ec = 0;
+        case GIMICK_STORM_STATE_DONE:
+            mState = GIMICK_STORM_STATE_IDLE;
             break;
     }
-    mUnk_f0 = mUnk_f0 + 1;
+    mUpdateFrames = mUpdateFrames + 1;
 }
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
-    IDrawableListener *v1 __attribute__((aligned(4)));
-    struct Unk02032b74B *v3;
-    s32 v2;
-    u32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    IDrawableListener *v8;
+void CEnvEffectGimickStorm::func_v3(IDrawableListener *listener) {
+    IDrawableListener *keptListener __attribute__((aligned(4)));
+    struct Unk02032b74B *sprite;
+    s32 i;
+    u32 spriteAlpha;
+    u32 alphaLimit;
+    s32 translateY;
+    s32 scaleY;
+    IDrawableListener *doneListener;
 
-    v1 = a1;
-    if (mQuadListSizes[0] != 0 && mVisible == 1) {
-        v2 = 0;
+    keptListener = listener;
+    if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
+        i = 0;
         G3_MtxMode(3);
-        reg_G3_MTX_IDENTITY = v2;
+        reg_G3_MTX_IDENTITY = i;
         G3_MtxMode(1);
-        v3 = mUnk_19c;
-        while (v2 < mUnk_17c) {
+        sprite = mParticleSprites;
+        while (i < mParticleCount) {
             G3_PushMtx();
-            v4 = v3->mUnk_00;
-            v5 = mAlpha;
-            if (v4 > v5) {
-                mMaterial.mAlpha = v5;
+            spriteAlpha = sprite->mUnk_00;
+            alphaLimit = mAlpha;
+            if (spriteAlpha > alphaLimit) {
+                mMaterial.mAlpha = alphaLimit;
             } else {
-                mMaterial.mAlpha = v4;
+                mMaterial.mAlpha = spriteAlpha;
             }
             BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-            v6 = v3->mUnk_08;
-            G3_Translate(v3->mUnk_04, v6, 0);
-            v7 = v3->mUnk_10;
-            G3_Scale(v3->mUnk_0c, v7, 0x1000);
+            translateY = sprite->mUnk_08;
+            G3_Translate(sprite->mUnk_04, translateY, 0);
+            scaleY = sprite->mUnk_10;
+            G3_Scale(sprite->mUnk_0c, scaleY, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
-            v3++;
-            v2++;
+            sprite++;
+            i++;
         }
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
     }
-    v8 = v1;
-    if (!v8) {
+    doneListener = keptListener;
+    if (!doneListener) {
         return;
     }
-    v8->OnDrawDone();
+    doneListener->OnDrawDone();
 }
 
-void CEnvEffectGimickStorm::func_02032b74(s32 a1) {
-    struct Unk02032b74B *v2;
-    struct Unk02032b74 *v3;
+void CEnvEffectGimickStorm::InitParticles(s32 a1) {
+    struct Unk02032b74B *sprite;
+    struct Unk02032b74 *particle;
     u32 v4;
-    s32 v5;
+    s32 randomX;
     u32 v6;
-    s32 v7;
+    s32 randomSpeed;
 
-    s32 v1 __attribute__((aligned(4))) = 0;
-    v2 = mUnk_19c;
-    v3 = mUnk_198;
-    while (v1 < mUnk_17c) {
-        v2->mUnk_00 = 0x10;
-        v2->mUnk_02 = 0x7fff;
-        v2->mUnk_04 = v1 % 0xa * 0x24 + ((v5 = 0x7fff & MATH_Rand16_i(&gRandContext, 0)) % 0x10 - 8);
-        v2->mUnk_08 = ((v1 & 0xfff0) >> 4) * 0xc - 0x100;
-        v2->mUnk_14 = v2->mUnk_04 + mUnk_190 << 0xc;
-        v2->mUnk_18 = v2->mUnk_08 + mUnk_194 << 0xc;
-        v2->mUnk_1c = 0;
-        v7 = 0x7fff & MATH_Rand16_i(&gRandContext, 0);
-        v2->mUnk_20 = (v7 % 8 << 0xa) + 0x4000;
-        v2++;
-        func_02030dc8(&data_0209c0d2, &v3->mUnk_08);
-        mUnk_f8->func_020305c4(&v3->mUnk_14);
-        v3->mUnk_00 = 1;
-        v3++;
-        v1++;
+    s32 i __attribute__((aligned(4))) = 0;
+    sprite = mParticleSprites;
+    particle = mParticles;
+    while (i < mParticleCount) {
+        sprite->mUnk_00 = 0x10;
+        sprite->mUnk_02 = 0x7fff;
+        sprite->mUnk_04 = i % 0xa * 0x24 + ((randomX = 0x7fff & MATH_Rand16_i(&gRandContext, 0)) % 0x10 - 8);
+        sprite->mUnk_08 = ((i & 0xfff0) >> 4) * 0xc - 0x100;
+        sprite->mUnk_14 = sprite->mUnk_04 + mViewX << 0xc;
+        sprite->mUnk_18 = sprite->mUnk_08 + mViewY << 0xc;
+        sprite->mUnk_1c = 0;
+        randomSpeed = 0x7fff & MATH_Rand16_i(&gRandContext, 0);
+        sprite->mUnk_20 = (randomSpeed % 8 << 0xa) + 0x4000;
+        sprite++;
+        func_02030dc8(&gGimickStormFadeInRamp, &particle->mUnk_08);
+        mAnimRecord->func_020305c4(&particle->mUnk_14);
+        particle->mUnk_00 = TRUE;
+        particle++;
+        i++;
     }
 }
 
@@ -316,72 +316,72 @@ struct Unk02032cb8P : public Unk020031ac {
     ~Unk02032cb8P() {}
 };
 
-s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct Unk020031ac *a2) {
-    Unk02032cb8P v1;
+s32 CEnvEffectGimickStorm::func_v2(s32 depth, struct Unk020031ac *camera) {
+    Unk02032cb8P position;
 
     G3_RestoreMtx(0);
-    v1.mUnk_00 = a2->mUnk_00 >> 0xc;
-    v1.mUnk_04 = a2->mUnk_04 >> 0xc;
-    mUnk_190 = v1.mUnk_00 - 0x80;
-    mUnk_194 = v1.mUnk_04 - 0x60;
-    v1.mUnk_00 -= 0x80;
-    v1.mUnk_04 -= 0x60;
-    G3_Translate(v1.mUnk_00, v1.mUnk_04, a1 + mDepthCount);
-    if (mVisible == 0) {
-        CEnvEffectBase::SetVisible(1, -1);
-        func_02032b74(0);
+    position.mUnk_00 = camera->mUnk_00 >> 0xc;
+    position.mUnk_04 = camera->mUnk_04 >> 0xc;
+    mViewX = position.mUnk_00 - 0x80;
+    mViewY = position.mUnk_04 - 0x60;
+    position.mUnk_00 -= 0x80;
+    position.mUnk_04 -= 0x60;
+    G3_Translate(position.mUnk_00, position.mUnk_04, depth + mDepthCount);
+    if (mVisible == FALSE) {
+        CEnvEffectBase::SetVisible(TRUE, -1);
+        InitParticles(0);
     }
     return mDepthCount;
 }
 
-extern const struct Unk0209bdb8 data_0209c0c8;
+extern const struct Unk0209bdb8 gGimickStormFadeOutRamp;
 
 void CEnvEffectGimickStorm::Start() {
-    if (mUnk_ec == 0) {
-        func_02032b74(0);
+    if (mState == GIMICK_STORM_STATE_IDLE) {
+        InitParticles(0);
         mAlpha = 0x1f;
     }
-    mUnk_ec = 2;
-    mEnabled = 1;
+    mState = GIMICK_STORM_STATE_RUN;
+    mEnabled = TRUE;
 }
 
 void CEnvEffectGimickStorm::Stop() {
-    func_02030dc8(&data_0209c0c8, &mUnk_16c);
-    mUnk_ec = 3;
-    mEnabled = 0;
+    func_02030dc8(&gGimickStormFadeOutRamp, &mFadeOutRamp);
+    mState = GIMICK_STORM_STATE_FADE_OUT;
+    mEnabled = FALSE;
 }
 
-void CEnvEffectGimickStorm::SetEffectId(s32 a1) {
-    mEffectId = a1;
+void CEnvEffectGimickStorm::SetEffectId(s32 effectId) {
+    mEffectId = effectId;
 }
 
 CEnvEffectGimickStorm::~CEnvEffectGimickStorm() {}
 
 CEnvEffMassPrimBase::CEnvEffMassPrimBase() {
-    mUnk_198 = 0;
-    mUnk_19c = 0;
-    mUnk_170 = 0;
-    mIsFadedIn = 1;
+    mParticles = NULL;
+    mParticleSprites = NULL;
+    mIsPlaced = FALSE;
+    mIsFadedIn = TRUE;
 }
 
-void CEnvEffMassPrimBase::func_02032e1c(struct EnvEffectParamRecord *a1) {
+void CEnvEffMassPrimBase::InitMaterialAndQuad(struct EnvEffectParamRecord *record) {
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = 0x10;
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
-    mMaterial.mAlpha = a1->mAlpha;
+    mMaterial.mAlpha = record->mAlpha;
     mMaterial.mPolygonFlags = 0;
-    mMaterial.mColor = a1->mRed | (a1->mGreen << 5) | (a1->mBlue << 0xa);
+    mMaterial.mColor = record->mRed | (record->mGreen << 5) | (record->mBlue << 0xa);
     InitMaterial(&mMaterial);
     mQuad.mUnk_00 = 0;
     mQuad.mUnk_02 = 0;
     mQuad.mBufferSize = 0x38;
     mQuad.mUnk_14 = 0;
     mQuad.mUnk_18 = 0;
-    mQuad.mTexS = a1->mTexS;
-    mQuad.mTexT = a1->mTexT;
+    mQuad.mTexS = record->mTexS;
+    mQuad.mTexT = record->mTexT;
     mQuad.mWidth = mWidth;
     mQuad.mHeight = mHeight;
     mQuad.mTextureWidth = mTextureWidth;
@@ -389,45 +389,45 @@ void CEnvEffMassPrimBase::func_02032e1c(struct EnvEffectParamRecord *a1) {
     InitQuad(&mQuad, 0);
 }
 
-void CEnvEffMassPrimBase::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
-    s32 v1;
-    s32 v3;
+void CEnvEffMassPrimBase::SetPartSizeAndPivot(s32 part, s32 width, s32 height, u8 pivotMode) {
+    s32 partWidth;
+    s32 partHeight;
 
-    mWidths[a1] = a2;
-    mHeights[a1] = a3;
-    if (a4 == ENV_PIVOT_TOP) {
-        v1 = mWidths[a1];
-        mPivotXs[a1] = v1 / 2;
-        mPivotYs[a1] = 0;
+    mWidths[part] = width;
+    mHeights[part] = height;
+    if (pivotMode == ENV_PIVOT_TOP) {
+        partWidth = mWidths[part];
+        mPivotXs[part] = partWidth / 2;
+        mPivotYs[part] = 0;
     } else {
-        if (a4 == ENV_PIVOT_BOTTOM) {
-            mPivotXs[a1] = mWidths[a1] / 2;
-            mPivotYs[a1] = mHeights[a1];
+        if (pivotMode == ENV_PIVOT_BOTTOM) {
+            mPivotXs[part] = mWidths[part] / 2;
+            mPivotYs[part] = mHeights[part];
         } else {
-            mPivotXs[a1] = mWidths[a1] / 2;
-            v3 = mHeights[a1];
-            mPivotYs[a1] = v3 / 2;
+            mPivotXs[part] = mWidths[part] / 2;
+            partHeight = mHeights[part];
+            mPivotYs[part] = partHeight / 2;
         }
     }
-    mUnk_254[a1] = mPivotXs[a1] << 0xc;
-    mUnk_268[a1] = mPivotYs[a1] << 0xc;
+    mFixedPivotXs[part] = mPivotXs[part] << 0xc;
+    mFixedPivotYs[part] = mPivotYs[part] << 0xc;
 }
 
-void CEnvEffMassPrimBase::func_02032f8c(s32 a1, CTexture *a2, struct TexturePalette *a3) {
-    if (a2) {
-        mTextures[a1] = a2;
-        mTexturePalettes[a1] = a3;
-        mTextureWidths[a1] = 8 << mTextures[a1]->mWidthCode;
-        mTextureHeights[a1] = 8 << mTextures[a1]->mHeightCode;
+void CEnvEffMassPrimBase::SetPartTexture(s32 part, CTexture *texture, struct TexturePalette *texturePalette) {
+    if (texture) {
+        mTextures[part] = texture;
+        mTexturePalettes[part] = texturePalette;
+        mTextureWidths[part] = 8 << mTextures[part]->mWidthCode;
+        mTextureHeights[part] = 8 << mTextures[part]->mHeightCode;
         return;
     }
-    mTextures[a1] = 0;
-    mTexturePalettes[a1] = 0;
-    mTextureWidths[a1] = mTextureHeights[a1] = 0x10;
+    mTextures[part] = NULL;
+    mTexturePalettes[part] = NULL;
+    mTextureWidths[part] = mTextureHeights[part] = 0x10;
 }
 
-void CEnvEffMassPrimBase::func_02032fe8(s32 a1, struct EnvEffectParamRecord *a2) {
-    s32 index __attribute__((aligned(4))) = a1;
+void CEnvEffMassPrimBase::InitPartMaterialAndQuad(s32 part, struct EnvEffectParamRecord *record) {
+    s32 index __attribute__((aligned(4))) = part;
 
     mMaterials[index].mTexture = mTextures[index];
     mMaterials[index].mTexturePalette = mTexturePalettes[index];
@@ -435,92 +435,92 @@ void CEnvEffMassPrimBase::func_02032fe8(s32 a1, struct EnvEffectParamRecord *a2)
     mMaterials[index].mRepeatMode = 0;
     mMaterials[index].mFlipMode = 0;
     mMaterials[index].mPaletteIndex = 0;
-    mMaterials[index].mAlpha = a2->mAlpha;
+    mMaterials[index].mAlpha = record->mAlpha;
     mMaterials[index].mPolygonFlags = 0;
-    mMaterials[index].mColor = a2->mRed | (a2->mGreen << 5) | (a2->mBlue << 0xa);
+    mMaterials[index].mColor = record->mRed | (record->mGreen << 5) | (record->mBlue << 0xa);
     mQuads[index].mUnk_00 = 0;
     mQuads[index].mUnk_02 = 0;
     mQuads[index].mBufferSize = 0x38;
     mQuads[index].mUnk_14 = 0;
     mQuads[index].mUnk_18 = 0;
-    mQuads[index].mTexS = a2->mTexS;
-    mQuads[index].mTexT = a2->mTexT;
+    mQuads[index].mTexS = record->mTexS;
+    mQuads[index].mTexT = record->mTexT;
     mQuads[index].mWidth = mWidths[index];
     mQuads[index].mHeight = mHeights[index];
     mQuads[index].mTextureWidth = mTextureWidths[index];
     mQuads[index].mTextureHeight = mTextureHeights[index];
-    InitQuad(&mQuads[index], a1 + 1);
+    InitQuad(&mQuads[index], part + 1);
 }
 
-void CEnvEffMassPrimBase::func_020330b8(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    Unk0209bdb8 sp0;
+void CEnvEffMassPrimBase::StartFade(s32 isFadeIn, s32 frameCount) {
+    s32 frames;
+    s32 levelStart;
+    s32 fixedMaxAlpha;
+    s32 goalLevel;
+    s32 fadeOutMaxAlpha;
+    Unk0209bdb8 ramp;
 
-    if (a2 > 1) {
-        v1 = a2 << 0xc;
-        sp0.mUnk_06 = (0x1000000 / (s64) v1);
-        if (a1 == 1) {
-            sp0.mUnk_00 = 1;
-            v2 = 0;
-            sp0.mUnk_08 = mMaxAlpha;
-            v3 = mMaxAlpha << 0xc;
-            v4 = ((v2 << 32 | 0x1f000000) / (s64) v3);
+    if (frameCount > 1) {
+        frames = frameCount << 0xc;
+        ramp.mUnk_06 = (0x1000000 / (s64) frames);
+        if (isFadeIn == TRUE) {
+            ramp.mUnk_00 = 1;
+            levelStart = 0;
+            ramp.mUnk_08 = mMaxAlpha;
+            fixedMaxAlpha = mMaxAlpha << 0xc;
+            goalLevel = ((levelStart << 32 | 0x1f000000) / (s64) fixedMaxAlpha);
         } else {
-            sp0.mUnk_00 = 2;
-            sp0.mUnk_08 = 0;
-            sp0.mUnk_06 = -sp0.mUnk_06;
-            v6 = mMaxAlpha << 0xc;
-            v2 = (0x1f000000 / (s64) v6);
-            v4 = 0;
+            ramp.mUnk_00 = 2;
+            ramp.mUnk_08 = 0;
+            ramp.mUnk_06 = -ramp.mUnk_06;
+            fadeOutMaxAlpha = mMaxAlpha << 0xc;
+            levelStart = (0x1f000000 / (s64) fadeOutMaxAlpha);
+            goalLevel = 0;
         }
-        sp0.mUnk_08 = v4;
-        sp0.mUnk_04 = v2;
-        func_02030dc8(&sp0, &mFade);
+        ramp.mUnk_08 = goalLevel;
+        ramp.mUnk_04 = levelStart;
+        func_02030dc8(&ramp, &mFade);
         return;
     }
-    if (a1 == 1) {
+    if (isFadeIn == TRUE) {
         mAlpha = mMaxAlpha;
-        CEnvEffectBase::SetVisible(1, -1);
-        mIsFadedIn = 1;
+        CEnvEffectBase::SetVisible(TRUE, -1);
+        mIsFadedIn = TRUE;
         return;
     }
     mAlpha = 1;
-    CEnvEffectBase::SetVisible(0, -1);
-    mIsFadedIn = 0;
+    CEnvEffectBase::SetVisible(FALSE, -1);
+    mIsFadedIn = FALSE;
 }
 
-s32 CEnvEffMassPrimBase::func_020331c4() {
-    u32 v1;
+s32 CEnvEffMassPrimBase::AdvanceFade() {
+    u32 alpha;
 
     mFade.func_02030e3c(0);
-    v1 = mFade.mAlpha;
-    if (v1 > 1) {
-        CEnvEffectBase::SetVisible(1, -1);
+    alpha = mFade.mAlpha;
+    if (alpha > 1) {
+        CEnvEffectBase::SetVisible(TRUE, -1);
     } else {
-        CEnvEffectBase::SetVisible(0, -1);
+        CEnvEffectBase::SetVisible(FALSE, -1);
     }
-    return v1;
+    return alpha;
 }
 
-void CEnvEffMassPrimBase::func_02033214() {
+void CEnvEffMassPrimBase::ResetFade() {
     func_02030a88(0x1000, &mFade);
 }
 
 void CEnvEffMassPrimBase::Release() {
     CEnvEffectBase::Release();
-    if (mUnk_198 != 0) {
-        delete mUnk_198;
-        mUnk_198 = 0;
+    if (mParticles != NULL) {
+        delete mParticles;
+        mParticles = NULL;
     }
-    if (mUnk_19c == 0) {
+    if (mParticleSprites == NULL) {
         return;
     }
-    delete mUnk_19c;
-    mUnk_19c = 0;
+    delete mParticleSprites;
+    mParticleSprites = NULL;
 }
 
-void CEnvEffMassPrimBase::func_v27(s32 a1) {}
+void CEnvEffMassPrimBase::InitParticles(s32 a1) {}

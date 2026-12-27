@@ -37,14 +37,14 @@ void CEnvEffectSnowFilter::Setup(void *p) {
     struct Unk02033dd8B *a1 = (struct Unk02033dd8B *) p;
     s32 v1;
 
-    mUnk_e8 = a1->mUnk_24;
+    mState = a1->mUnk_24;
     mEffectId = a1->mUnk_28;
     mUnk_14c = a1->mUnk_2c;
     mUnk_150 = a1->mUnk_30;
     mMaterial.mColor = a1->mUnk_34;
     v1 = a1->mUnk_20;
     mMaxAlpha = mMaterial.mAlpha = v1;
-    CEnvEffectFilterBase::func_v28(a1);
+    CEnvEffectFilterBase::SetupFilter(a1);
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 0;
     BuildMaterial(&mMaterial);
@@ -54,7 +54,7 @@ void CEnvEffectSnowFilter::Setup(void *p) {
     this->CEnvEffectBase::SetVisible(1, -1);
 }
 
-void CEnvEffectSnowFilter::func_v27() {
+void CEnvEffectSnowFilter::Advance() {
     mUnk_148 = mUnk_148 + 0x10;
 }
 
@@ -100,11 +100,11 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
 }
 
 void CEnvEffectSnowFilter::FadeOut(s32 a1) {
-    func_02033eb0(0, a1);
+    StartFade(0, a1);
 }
 
 void CEnvEffectSnowFilter::FadeIn(s32 a1) {
-    func_02033eb0(1, a1);
+    StartFade(1, a1);
 }
 
 s32 CEnvEffectSnowFilter::func_v2(s32 a1, struct Unk020031ac *a2) {

@@ -47,89 +47,89 @@ void CEnvEffectSpot::Reset() {
     mTextureWidth = 0;
     mTextureHeight = 0;
     mUnk_f0 = 0;
-    func_0203435c(-0x40, -0x40, 0x80, 0x80);
+    SetRectAndCenterPivot(-0x40, -0x40, 0x80, 0x80);
 }
 
-void CEnvEffectSpot::func_0203435c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
+void CEnvEffectSpot::SetRectAndCenterPivot(s32 x, s32 y, s32 width, s32 height) {
+    s32 rectWidth;
+    s32 rectHeight;
 
-    mX = a1;
-    mY = a2;
-    mWidth = a3;
-    mHeight = a4;
-    v1 = mWidth;
-    mPivotX = v1 / 2;
-    v2 = mHeight;
-    mPivotY = v2 / 2;
+    mX = x;
+    mY = y;
+    mWidth = width;
+    mHeight = height;
+    rectWidth = mWidth;
+    mPivotX = rectWidth / 2;
+    rectHeight = mHeight;
+    mPivotY = rectHeight / 2;
 }
 
-void CEnvEffectSpot::SetPosition(struct Unk020031ac *a1, s32 a2) {
-    mX = a1->mUnk_00 >> 0xc;
-    mY = a1->mUnk_04 >> 0xc;
+void CEnvEffectSpot::SetPosition(struct Unk020031ac *position, s32 a2) {
+    mX = position->mUnk_00 >> 0xc;
+    mY = position->mUnk_04 >> 0xc;
 }
 
-void CEnvEffectSpot::SetScale(struct Unk020031ac *a1, s32 a2) {
-    s32 v1;
+void CEnvEffectSpot::SetScale(struct Unk020031ac *scale, s32 a2) {
+    s32 newScale;
 
-    v1 = ((s64) a1->mUnk_00 & -0x1000) / mWidth;
-    mUnk_ec = v1;
-    mUnk_e8 = MUL_FIXED12_ROUNDED(v1, 2);
+    newScale = ((s64) scale->mUnk_00 & -0x1000) / mWidth;
+    mUnk_ec = newScale;
+    mUnk_e8 = MUL_FIXED12_ROUNDED(newScale, 2);
 }
 
-static inline void SetUnkF0_02034400(CEnvEffectSpot *a0, s32 x) {
+static inline void SetUnkF0_02034400(CEnvEffectSpot *spot, s32 x) {
     if (!x) {
-        a0->mUnk_f0 = 0;
+        spot->mUnk_f0 = 0;
     } else {
-        a0->mUnk_f0 = 1;
+        spot->mUnk_f0 = 1;
     }
 }
 
 #pragma opt_propagation off
-void CEnvEffectSpot::Setup(void *a1) {
-    struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
+void CEnvEffectSpot::Setup(void *data) {
+    struct Unk02034400 *setup = (struct Unk02034400 *) data;
     s32 v1;
-    CTexture *v2;
-    struct TexturePalette *v3;
-    struct EnvEffectQuad sp4;
+    CTexture *texture;
+    struct TexturePalette *texturePalette;
+    struct EnvEffectQuad quad;
     s32 n;
 
-    func_0203435c(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10, p1->mUnk_14);
-    SetUnkF0_02034400(this, p1->mUnk_18);
+    SetRectAndCenterPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10, setup->mUnk_14);
+    SetUnkF0_02034400(this, setup->mUnk_18);
     n = 8;
-    v2 = p1->mUnk_00;
-    v3 = p1->mUnk_04;
-    mUnk_f8[1] = v2;
-    mUnk_100[1] = v3;
-    mUnk_f8[0] = p1->mUnk_24;
-    mUnk_100[0] = p1->mUnk_28;
-    mTextureWidth = n << v2->mWidthCode;
-    mTextureHeight = n << v2->mHeightCode;
+    texture = setup->mUnk_00;
+    texturePalette = setup->mUnk_04;
+    mUnk_f8[1] = texture;
+    mUnk_100[1] = texturePalette;
+    mUnk_f8[0] = setup->mUnk_24;
+    mUnk_100[0] = setup->mUnk_28;
+    mTextureWidth = n << texture->mWidthCode;
+    mTextureHeight = n << texture->mHeightCode;
     mUnk_ec = 0x1000;
     mUnk_e8 = 0x800;
     mUnk_f4 = 0x3f;
-    mMaterial.mTexture = v2;
-    mMaterial.mTexturePalette = v3;
+    mMaterial.mTexture = texture;
+    mMaterial.mTexturePalette = texturePalette;
     mMaterial.mPolygonId = mUnk_f4;
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
-    mMaterial.mAlpha = p1->mUnk_20;
+    mMaterial.mAlpha = setup->mUnk_20;
     mMaterial.mPolygonFlags = 0x800;
     mMaterial.mColor = 0x7ed6;
     InitMaterial(&mMaterial);
-    sp4.mUnk_02 = 2;
-    sp4.mUnk_00 = 0;
-    sp4.mTexS = 0;
-    sp4.mTexT = 0;
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
-    sp4.mBufferSize = ((n * 2 + 3) & ~3) + n * 8 + 32;
-    sp4.mWidth = mWidth;
-    sp4.mHeight = mWidth;
-    sp4.mTextureWidth = mTextureWidth;
-    sp4.mTextureHeight = mTextureHeight;
-    InitQuad(&sp4, 0);
+    quad.mUnk_02 = 2;
+    quad.mUnk_00 = 0;
+    quad.mTexS = 0;
+    quad.mTexT = 0;
+    quad.mUnk_14 = 0;
+    quad.mUnk_18 = 0;
+    quad.mBufferSize = ((n * 2 + 3) & ~3) + n * 8 + 32;
+    quad.mWidth = mWidth;
+    quad.mHeight = mWidth;
+    quad.mTextureWidth = mTextureWidth;
+    quad.mTextureHeight = mTextureHeight;
+    InitQuad(&quad, 0);
 }
 
 #pragma opt_propagation reset
@@ -147,29 +147,29 @@ void CEnvEffectSpot::Update(u32 a1) {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
-    IDrawableListener *v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v11;
-    IDrawableListener *v12;
+void CEnvEffectSpot::func_v3(IDrawableListener *listener) {
+    IDrawableListener *keptListener __attribute__((aligned(4)));
+    s32 i;
+    s32 scale;
+    s32 pivotX;
+    s32 pivotY;
+    s32 sine;
+    s32 scaledX;
+    s32 scaledY;
+    s32 offsetY;
+    s32 offsetX;
+    IDrawableListener *doneListener;
 
-    v1 = a1;
-    if (mVisible == 1) {
+    keptListener = listener;
+    if (mVisible == TRUE) {
         if (mQuadListSizes[0] != 0) {
-            for (v2 = 0; v2 < 2; v2++) {
+            for (i = 0; i < 2; i++) {
                 G3_MtxMode(3);
                 G3_Identity();
                 G3_MtxMode(1);
-                mMaterial.mTexture = (mUnk_f8[v2]);
-                mMaterial.mTexturePalette = (mUnk_100[v2]);
-                if (v2 == 0) {
+                mMaterial.mTexture = (mUnk_f8[i]);
+                mMaterial.mTexturePalette = (mUnk_100[i]);
+                if (i == 0) {
                     mMaterial.mAlpha = 0x1f;
                     mMaterial.mPolygonFlags = 0;
                 } else {
@@ -180,22 +180,22 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                 DC_FlushRange(mMaterialList, mMaterialListSize);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                 G3_PushMtx();
-                v3 = mUnk_ec;
-                v4 = mPivotX << 0xc;
-                v5 = mPivotY << 0xc;
-                if (v2 == 0) {
-                    v11 = v3 + mUnk_e8;
-                    v6 = FX_SinCosTable_[((u16) (mCounter << 8) >> 4) * 2];
-                    v3 = v11 + (MUL_FIXED12_ROUNDED(v6, 0x114) + 0x114);
+                scale = mUnk_ec;
+                pivotX = mPivotX << 0xc;
+                pivotY = mPivotY << 0xc;
+                if (i == 0) {
+                    offsetX = scale + mUnk_e8;
+                    sine = FX_SinCosTable_[((u16) (mCounter << 8) >> 4) * 2];
+                    scale = offsetX + (MUL_FIXED12_ROUNDED(sine, 0x114) + 0x114);
                 }
-                v7 = MUL_FIXED12_ROUNDED(v4, v3);
-                v8 = MUL_FIXED12_ROUNDED(v5, v3);
-                v11 = v7 >> 0xc;
-                v9 = v8 >> 0xc;
-                G3_Translate(mX - v11, mY - v9, 0);
-                G3_Translate(v11, v9, 0);
-                G3_Translate(-v11, -v9, 0);
-                G3_Scale(v3, v3, 0x1000);
+                scaledX = MUL_FIXED12_ROUNDED(pivotX, scale);
+                scaledY = MUL_FIXED12_ROUNDED(pivotY, scale);
+                offsetX = scaledX >> 0xc;
+                offsetY = scaledY >> 0xc;
+                G3_Translate(mX - offsetX, mY - offsetY, 0);
+                G3_Translate(offsetX, offsetY, 0);
+                G3_Translate(-offsetX, -offsetY, 0);
+                G3_Scale(scale, scale, 0x1000);
                 MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                 G3_PopMtx(1);
             }
@@ -204,15 +204,15 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
         G3_Identity();
         G3_MtxMode(1);
     }
-    v12 = v1;
-    if (!v12) {
+    doneListener = keptListener;
+    if (!doneListener) {
         return;
     }
-    v12->OnDrawDone();
+    doneListener->OnDrawDone();
 }
 
-s32 CEnvEffectSpot::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectSpot::func_v2(s32 depth, struct Unk020031ac *camera) {
+    CEnvEffectBase::func_v2(depth, camera);
 }
 
 s32 CEnvEffectSpot::GetEffectId() {

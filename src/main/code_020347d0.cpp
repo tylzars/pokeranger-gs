@@ -41,14 +41,14 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CEnvEffectSnow::CEnvEffectSnow() {
-    mUnk_3d0 = 0;
-    mUnk_3d4 = 0;
-    mUnk_170 = 0;
-    mIsFadedIn = 1;
+    mUnk_3d0 = NULL;
+    mUnk_3d4 = NULL;
+    mIsPlaced = FALSE;
+    mIsFadedIn = TRUE;
 }
 
-void CEnvEffectSnow::func_v30(s32 a1) {
-    mEffectId = a1;
+void CEnvEffectSnow::ResetWithEffectId(s32 effectId) {
+    mEffectId = effectId;
     Reset();
 }
 
@@ -56,89 +56,89 @@ void CEnvEffectSnow::Reset() {
     s32 i;
 
     CEnvEffectBase::Reset();
-    mUnk_170 = 0;
+    mIsPlaced = FALSE;
     mInstanceIndex = 0;
     mUnk_100 = 0;
     for (i = 0; i < 4; i++) {
-        mUnk_104[i] = 0;
-        mUnk_114[i] = 0;
+        mParamRecords[i] = NULL;
+        mAnimRecords[i] = NULL;
     }
     mUnk_3c8.mUnk_04 = 8;
-    mDepthCount = mUnk_174 = 0x90;
+    mDepthCount = mParticleCount = 0x90;
     mUnk_3d0 = (struct Unk02034e8cB *) AllocMemory(mUnk_3c8.mUnk_04 * 0x8, 4);
-    mUnk_3d4 = (struct Unk02034e8c *) AllocMemory(mUnk_174 * 0x38, 4);
+    mUnk_3d4 = (struct Unk02034e8c *) AllocMemory(mParticleCount * 0x38, 4);
 }
 
-void CEnvEffectSnow::Setup(void *a1) {
-    struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v4;
+void CEnvEffectSnow::Setup(void *data) {
+    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    s32 i __attribute__((aligned(4)));
+    s32 effectId;
 
-    mUnk_100 = p1->mUnk_28;
-    v1 = 0;
-    while (v1 < 4) {
-        mUnk_104[v1] = p1->mUnk_2c[v1];
-        mUnk_114[v1] = p1->mUnk_3c[v1];
-        v1++;
+    mUnk_100 = setup->mUnk_28;
+    i = 0;
+    while (i < 4) {
+        mParamRecords[i] = setup->mUnk_2c[i];
+        mAnimRecords[i] = setup->mUnk_3c[i];
+        i++;
     }
-    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    mUnk_f8 = p1->mUnk_10;
-    mUnk_fc = p1->mUnk_14;
-    mTimer = mUnk_f8->mUnk_06;
-    SetTexture(p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c(p1->mUnk_10);
-    func_v27(0);
-    mUnk_170 = 0;
-    mUnk_184 = 1;
-    mUnk_fc->func_020305c4(&mUnk_124);
-    v4 = mEffectId;
-    if (v4 == 0x14) {
-        mUnk_124.mUnk_00.mUnk_0c = 0x1400;
-        mUnk_124.mUnk_00.mUnk_10 = 0x2000;
-    } else if (v4 == 0x1b) {
-        mUnk_124.mUnk_00.mUnk_0c = 0x1000;
-        mUnk_124.mUnk_00.mUnk_10 = 0x1400;
-    } else if (v4 == 0x1c) {
-        mUnk_124.mUnk_00.mUnk_0c = 0x1400;
-        mUnk_124.mUnk_00.mUnk_10 = 0x1800;
+    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    mParamRecord = setup->mUnk_10;
+    mAnimRecord = setup->mUnk_14;
+    mTimer = mParamRecord->mUnk_06;
+    SetTexture(setup->mUnk_00, setup->mUnk_04);
+    InitMaterialAndQuad(setup->mUnk_10);
+    InitParticles(0);
+    mIsPlaced = FALSE;
+    mWrapCheckFrames = 1;
+    mAnimRecord->func_020305c4(&mScaleAnim);
+    effectId = mEffectId;
+    if (effectId == 0x14) {
+        mScaleAnim.mUnk_00.mUnk_0c = 0x1400;
+        mScaleAnim.mUnk_00.mUnk_10 = 0x2000;
+    } else if (effectId == 0x1b) {
+        mScaleAnim.mUnk_00.mUnk_0c = 0x1000;
+        mScaleAnim.mUnk_00.mUnk_10 = 0x1400;
+    } else if (effectId == 0x1c) {
+        mScaleAnim.mUnk_00.mUnk_0c = 0x1400;
+        mScaleAnim.mUnk_00.mUnk_10 = 0x1800;
     }
-    mUnk_f0 = 0;
-    mUnk_f4 = 0;
-    func_02033214();
-    CEnvEffectBase::SetVisible(0, -1);
+    mState = 0;
+    mUpdateFrames = 0;
+    ResetFade();
+    CEnvEffectBase::SetVisible(FALSE, -1);
 }
 
 void CEnvEffectSnow::Release() {
     CEnvEffectBase::Release();
-    if (mUnk_198 != 0) {
-        delete mUnk_198;
-        mUnk_198 = 0;
+    if (mParticles != NULL) {
+        delete mParticles;
+        mParticles = NULL;
     }
-    if (mUnk_19c != 0) {
-        delete mUnk_19c;
-        mUnk_19c = 0;
+    if (mParticleSprites != NULL) {
+        delete mParticleSprites;
+        mParticleSprites = NULL;
     }
-    if (mUnk_3d0 != 0) {
+    if (mUnk_3d0 != NULL) {
         delete mUnk_3d0;
-        mUnk_3d0 = 0;
+        mUnk_3d0 = NULL;
     }
-    if (mUnk_3d4 != 0) {
+    if (mUnk_3d4 != NULL) {
         delete mUnk_3d4;
-        mUnk_3d4 = 0;
+        mUnk_3d4 = NULL;
     }
     mCounter = 0;
 }
 
-void CEnvEffectSnow::Update(u32 a1) {
-    s32 v1;
+void CEnvEffectSnow::Update(u32 frameCount) {
+    s32 i;
 
-    v1 = 0;
+    i = 0;
     while (TRUE) {
-        if (v1 == a1) {
+        if (i == frameCount) {
             return;
         }
-        func_v29();
-        v1++;
+        Advance();
+        i++;
     }
 }
 
@@ -146,138 +146,138 @@ static inline s32 func_02034a9c_inline() {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
 }
 
-void CEnvEffectSnow::func_v29() {
-    struct Unk02034e8cB *w = mUnk_3d0;
-    for (s32 k = 0; k < mUnk_3c8.mUnk_04; k++, w++) {
-        w->mUnk_00 = w->mUnk_00 + w->mUnk_02;
-        s32 v3 = mEffectId;
-        if (!(v3 != 0x14 && (u32) (v3 - 0x1a) > 2)) {
-            w->mUnk_04 = FX_SinCosTable_[(w->mUnk_00 >> 4) * 2];
-        } else if (v3 == 0x13) {
-            w->mUnk_04 = (((s64) FX_SinCosTable_[(w->mUnk_00 >> 4) * 2] << 0xc) / (k + 2 << 0xc));
+void CEnvEffectSnow::Advance() {
+    struct Unk02034e8cB *sway = mUnk_3d0;
+    for (s32 k = 0; k < mUnk_3c8.mUnk_04; k++, sway++) {
+        sway->mUnk_00 = sway->mUnk_00 + sway->mUnk_02;
+        s32 effectId = mEffectId;
+        if (!(effectId != 0x14 && (u32) (effectId - 0x1a) > 2)) {
+            sway->mUnk_04 = FX_SinCosTable_[(sway->mUnk_00 >> 4) * 2];
+        } else if (effectId == 0x13) {
+            sway->mUnk_04 = (((s64) FX_SinCosTable_[(sway->mUnk_00 >> 4) * 2] << 0xc) / (k + 2 << 0xc));
         }
     }
-    s32 f;
-    struct Unk02034e8cB *w3;
-    struct Unk02034e8c *p;
+    s32 phase;
+    struct Unk02034e8cB *sways;
+    struct Unk02034e8c *particle;
     s32 i;
     s32 x;
     s32 y;
-    f = mUnk_184 % 8;
-    x = mUnk_190;
-    y = mUnk_194;
-    w3 = mUnk_3d0;
-    p = mUnk_3d4;
-    for (i = 0; i < mUnk_174; i++, p++) {
-        s32 a = p->mUnk_18 + p->mUnk_20;
-        s32 b = p->mUnk_1c + p->mUnk_24;
-        p->mUnk_18 = a;
-        p->mUnk_1c = b;
-        p->mUnk_18 += w3[p->mUnk_00].mUnk_04;
-        p->mUnk_08 = (p->mUnk_18 >> 0xc) - x;
-        p->mUnk_0c = (p->mUnk_1c >> 0xc) - y;
-        if (i % 8 == f) {
-            if (p->mUnk_0c < -0x20) {
-                p->mUnk_1c = y + (func_02034a9c_inline() % 16 + 0xc8) << 0xc;
-            } else if (p->mUnk_0c > 0xe0) {
-                p->mUnk_1c = y + (-8 - func_02034a9c_inline() % 16) << 0xc;
+    phase = mWrapCheckFrames % 8;
+    x = mViewX;
+    y = mViewY;
+    sways = mUnk_3d0;
+    particle = mUnk_3d4;
+    for (i = 0; i < mParticleCount; i++, particle++) {
+        s32 nextX = particle->mUnk_18 + particle->mUnk_20;
+        s32 nextY = particle->mUnk_1c + particle->mUnk_24;
+        particle->mUnk_18 = nextX;
+        particle->mUnk_1c = nextY;
+        particle->mUnk_18 += sways[particle->mUnk_00].mUnk_04;
+        particle->mUnk_08 = (particle->mUnk_18 >> 0xc) - x;
+        particle->mUnk_0c = (particle->mUnk_1c >> 0xc) - y;
+        if (i % 8 == phase) {
+            if (particle->mUnk_0c < -0x20) {
+                particle->mUnk_1c = y + (func_02034a9c_inline() % 16 + 0xc8) << 0xc;
+            } else if (particle->mUnk_0c > 0xe0) {
+                particle->mUnk_1c = y + (-8 - func_02034a9c_inline() % 16) << 0xc;
             }
-            if (p->mUnk_08 < -0x20) {
-                p->mUnk_18 = x + (func_02034a9c_inline() % 16 + 0x108) << 0xc;
-            } else if (p->mUnk_08 > 0x120) {
-                p->mUnk_18 = x + (-8 - func_02034a9c_inline() % 16) << 0xc;
+            if (particle->mUnk_08 < -0x20) {
+                particle->mUnk_18 = x + (func_02034a9c_inline() % 16 + 0x108) << 0xc;
+            } else if (particle->mUnk_08 > 0x120) {
+                particle->mUnk_18 = x + (-8 - func_02034a9c_inline() % 16) << 0xc;
             }
         }
     }
-    mAlpha = func_020331c4();
-    mUnk_184 = mUnk_184 + 1;
-    mUnk_f4 = mUnk_f4 + 1;
+    mAlpha = AdvanceFade();
+    mWrapCheckFrames = mWrapCheckFrames + 1;
+    mUpdateFrames = mUpdateFrames + 1;
 }
 
-void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
-    IDrawableListener *v1 __attribute__((aligned(4)));
-    struct Unk02034e8c *v3;
-    s32 v2;
-    u32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    IDrawableListener *v8;
+void CEnvEffectSnow::func_v3(IDrawableListener *listener) {
+    IDrawableListener *keptListener __attribute__((aligned(4)));
+    struct Unk02034e8c *particle;
+    s32 i;
+    u32 particleAlpha;
+    u32 alphaLimit;
+    s32 translateY;
+    s32 scaleY;
+    IDrawableListener *doneListener;
 
-    v1 = a1;
-    if (mQuadListSizes[0] != 0 && mVisible == 1) {
-        v2 = 0;
+    keptListener = listener;
+    if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
+        i = 0;
         G3_MtxMode(3);
-        reg_G3_MTX_IDENTITY = v2;
+        reg_G3_MTX_IDENTITY = i;
         G3_MtxMode(1);
-        v3 = mUnk_3d4;
-        while (v2 < mUnk_174) {
+        particle = mUnk_3d4;
+        while (i < mParticleCount) {
             G3_PushMtx();
-            mQuad.mTexS = v3->mUnk_28.mUnk_08;
-            mQuad.mTexT = v3->mUnk_28.mUnk_0a;
+            mQuad.mTexS = particle->mUnk_28.mUnk_08;
+            mQuad.mTexT = particle->mUnk_28.mUnk_0a;
             BuildQuad(&mQuad, 0);
-            v4 = v3->mUnk_02;
-            v5 = mAlpha;
-            if (v4 > v5) {
-                mMaterial.mAlpha = v5;
+            particleAlpha = particle->mUnk_02;
+            alphaLimit = mAlpha;
+            if (particleAlpha > alphaLimit) {
+                mMaterial.mAlpha = alphaLimit;
             } else {
-                mMaterial.mAlpha = v4;
+                mMaterial.mAlpha = particleAlpha;
             }
             BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-            v6 = v3->mUnk_0c;
-            G3_Translate(v3->mUnk_08, v6, 0);
-            G3_RotZ(v3->mUnk_10, v3->mUnk_14);
-            v7 = mUnk_124.mUnk_00.mUnk_10;
-            G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v7, 0x1000);
+            translateY = particle->mUnk_0c;
+            G3_Translate(particle->mUnk_08, translateY, 0);
+            G3_RotZ(particle->mUnk_10, particle->mUnk_14);
+            scaleY = mScaleAnim.mUnk_00.mUnk_10;
+            G3_Scale(mScaleAnim.mUnk_00.mUnk_0c, scaleY, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
-            v3++;
-            v2++;
+            particle++;
+            i++;
         }
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
     }
-    v8 = v1;
-    if (!v8) {
+    doneListener = keptListener;
+    if (!doneListener) {
         return;
     }
-    v8->OnDrawDone();
+    doneListener->OnDrawDone();
 }
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectSnow::func_v27(s32 a1) {
+void CEnvEffectSnow::InitParticles(s32 a1) {
     switch (mEffectId) {
         case 0x19:
-            mUnk_174 = 0x28;
+            mParticleCount = 0x28;
             break;
         case 0x13:
-            mUnk_174 = 0x60;
+            mParticleCount = 0x60;
             break;
         case 0x1a:
-            mUnk_174 = 0x30;
+            mParticleCount = 0x30;
             break;
         case 0x1b:
-            mUnk_174 = 0x40;
+            mParticleCount = 0x40;
             break;
         case 0x1c:
-            mUnk_174 = 0x70;
+            mParticleCount = 0x70;
             break;
         case 0x14:
-            mUnk_174 = 0x88;
+            mParticleCount = 0x88;
             break;
         default:
-            mUnk_174 = 0x60;
+            mParticleCount = 0x60;
             break;
     }
     struct Unk02034e8c *b = mUnk_3d4;
-    for (s32 i = 0; i < mUnk_174; i++, b++) {
+    for (s32 i = 0; i < mParticleCount; i++, b++) {
         if (mEffectId == 0x13 || mEffectId == 0x19 || mEffectId == 0x1a || mEffectId == 0x1b || mEffectId == 0x1c ||
             mEffectId == 0x14) {
             mMaxAlpha = 0x1f;
-            mUnk_104[data_020c20bc_inline(3)]->func_02030fe4(&b->mUnk_28);
+            mParamRecords[data_020c20bc_inline(3)]->func_02030fe4(&b->mUnk_28);
             b->mUnk_00 = i % 8;
         } else {
             mMaxAlpha = 0x10;
@@ -290,8 +290,8 @@ void CEnvEffectSnow::func_v27(s32 a1) {
         } else {
             b->mUnk_0c = ((i & 0xfff0) >> 4) * 0x18;
         }
-        b->mUnk_18 = (b->mUnk_08 + mUnk_190) << 0xc;
-        b->mUnk_1c = (b->mUnk_0c + mUnk_194) << 0xc;
+        b->mUnk_18 = (b->mUnk_08 + mViewX) << 0xc;
+        b->mUnk_1c = (b->mUnk_0c + mViewY) << 0xc;
         s32 c;
         if (mEffectId == 0x14) {
             c = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x4000;
@@ -360,21 +360,21 @@ void CEnvEffectSnow::func_v27(s32 a1) {
     }
     s32 f = data_020c20bc_inline(0x10) + 0x80;
     for (s32 i = 0; i < f; i++) {
-        func_v29();
+        Advance();
     }
-    mUnk_170 = 1;
+    mIsPlaced = TRUE;
 }
 
-s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CEnvEffectSnow::func_v2(s32 depth, struct Unk020031ac *camera) {
     G3_RestoreMtx(0);
     volatile Unk020031ac origin;
-    s32 px = a2->mUnk_00 >> 12;
-    s32 py = a2->mUnk_04 >> 12;
+    s32 px = camera->mUnk_00 >> 12;
+    s32 py = camera->mUnk_04 >> 12;
     s32 x = px - 128;
     s32 y = py - 96;
-    mUnk_190 = x;
-    mUnk_194 = y;
-    s32 z = a1 + mDepthCount;
+    mViewX = x;
+    mViewY = y;
+    s32 z = depth + mDepthCount;
     origin.mUnk_00 = px;
     reg_G3_MTX_TRANS = x;
     origin.mUnk_04 = py;
@@ -382,23 +382,23 @@ s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020031ac *a2) {
     reg_G3_MTX_TRANS = z;
     origin.mUnk_00 = x;
     origin.mUnk_04 = y;
-    if (mUnk_170 == 0) {
-        if (mUnk_f4 <= 2) {
-            mUnk_f4++;
+    if (mIsPlaced == FALSE) {
+        if (mUpdateFrames <= 2) {
+            mUpdateFrames++;
         } else {
             CEnvEffectBase::SetVisible(mIsFadedIn, -1);
-            func_v27(0);
+            InitParticles(0);
         }
     }
     return mDepthCount;
 }
 
-void CEnvEffectSnow::FadeOut(s32 a1) {
-    func_020330b8(0, a1);
+void CEnvEffectSnow::FadeOut(s32 frameCount) {
+    StartFade(FALSE, frameCount);
 }
 
-void CEnvEffectSnow::FadeIn(s32 a1) {
-    func_020330b8(1, a1);
+void CEnvEffectSnow::FadeIn(s32 frameCount) {
+    StartFade(TRUE, frameCount);
 }
 
 void CEnvEffectSnow::func_v28() {}

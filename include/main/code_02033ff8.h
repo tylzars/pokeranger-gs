@@ -24,12 +24,12 @@ public:
     virtual void Stop();
     virtual void FadeIn(s32 a1);
     virtual void FadeOut(s32 a1);
-    virtual void func_v27();
+    virtual void Advance();
 };
 
 class CEnvEffectSpot : public CEnvEffectBase {
 public:
-    void func_0203435c(s32 a1, s32 a2, s32 a3, s32 a4);
+    void SetRectAndCenterPivot(s32 a1, s32 a2, s32 a3, s32 a4);
     CEnvEffectSpot();
     virtual ~CEnvEffectSpot();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
@@ -80,10 +80,10 @@ public:
     virtual void Release();
     virtual void FadeIn(s32 a1);
     virtual void FadeOut(s32 a1);
-    virtual void func_v27(s32 a1);
+    virtual void InitParticles(s32 a1);
     virtual void func_v28();
-    virtual void func_v29();
-    virtual void func_v30(s32 a1);
+    virtual void Advance();
+    virtual void ResetWithEffectId(s32 a1);
 
     /* 3d0 */ struct Unk02034e8cB *mUnk_3d0;
     /* 3d4 */ struct Unk02034e8c *mUnk_3d4;

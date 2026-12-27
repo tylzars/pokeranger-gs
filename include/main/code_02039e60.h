@@ -27,7 +27,7 @@ public:
     virtual void Update(u32 a1);
     virtual void Start();
     virtual void Stop();
-    virtual void func_v27();
+    virtual void Advance();
 
     /* 148 */ s32 mUnk_148;
     /* 14c */ s32 mUnk_14c;
@@ -45,9 +45,9 @@ public:
     virtual void Update(u32 a1);
     virtual void Release();
     virtual void Stop();
-    virtual void func_v27(s32 a1);
+    virtual void InitParticles(s32 a1);
     virtual void func_v28();
-    virtual void func_v29();
+    virtual void Advance();
 };
 
 extern const struct Unk0209bdb8 data_0209c1f2;

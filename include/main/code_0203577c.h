@@ -17,7 +17,7 @@ public:
     virtual void func_v3(IDrawableListener *a1);
     virtual void Setup(void *a1);
     virtual void Start();
-    virtual void func_v27();
+    virtual void Advance();
 
     /* 148 */ u8 pad_148[0x4];
     /* 14c */ s32 mUnk_14c;
@@ -32,7 +32,7 @@ public:
     virtual void Setup(void *a1);
     virtual void FadeIn(s32 a1);
     virtual void FadeOut(s32 a1);
-    virtual void func_v27();
+    virtual void Advance();
 
     /* 148 */ s32 mUnk_148;
     /* 14c */ s32 mUnk_14c;

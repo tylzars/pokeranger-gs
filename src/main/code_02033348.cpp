@@ -33,8 +33,8 @@
 #include "registers.h"
 #include "main/code_0202bfd0.h"
 
-const struct Unk0209bdb8 data_0209c0dc = {2, {0, 0}, 0x1000, -0x100, 0};
-const u16 data_0209c0fa[7] = {3, 4, 5, 6, 7, 8, 0};
+const struct Unk0209bdb8 gPrimTriFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
+const u16 gTextureSizeShifts[7] = {3, 4, 5, 6, 7, 8, 0};
 
 static inline u16 func_02033348_inline(s32 a0) {
     return DEG_TO_ANGLE(a0 << 0xc);
@@ -56,29 +56,29 @@ void CEnvEffectPrimTri::Reset() {
     SetRectAndPivot(0x40, 0x40, 0x80, 0x80, ENV_PIVOT_CENTER);
 }
 
-void CEnvEffectPrimTri::Setup(void *p) {
-    struct Unk02033348B *a1 = (struct Unk02033348B *) p;
-    CTexture *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unk02033348E *v7;
-    s16 v8;
-    struct TexturePalette *v9;
+void CEnvEffectPrimTri::Setup(void *data) {
+    struct Unk02033348B *setup = (struct Unk02033348B *) data;
+    CTexture *texture;
+    s32 sShift;
+    s32 tShift;
+    s32 triangleCount;
+    s32 width;
+    s32 height;
+    struct Unk02033348E *triangle;
+    s16 bufferSize;
+    struct TexturePalette *texturePalette;
     s32 i;
-    struct CommandListWriter b0 __attribute__((aligned(4)));
+    struct CommandListWriter writer __attribute__((aligned(4)));
 
-    mUnk_ec = a1->mUnk_20;
-    mUnk_f0 = a1->mUnk_24;
-    SetEffectId(a1->mUnk_28);
-    mUnk_144 = a1->mUnk_44;
-    mUnk_f4 = a1->mUnk_2c;
-    mUnk_f8 = a1->mUnk_30;
-    mUnk_114 = func_02033348_inline(a1->mUnk_38);
-    mUnk_116 = a1->mUnk_3a << 1;
-    mUnk_118 = FX_Mul(a1->mUnk_3a, 0x2000);
+    mUnk_ec = setup->mUnk_20;
+    mUnk_f0 = setup->mUnk_24;
+    SetEffectId(setup->mUnk_28);
+    mUnk_144 = setup->mUnk_44;
+    mUnk_f4 = setup->mUnk_2c;
+    mUnk_f8 = setup->mUnk_30;
+    mUnk_114 = func_02033348_inline(setup->mUnk_38);
+    mUnk_116 = setup->mUnk_3a << 1;
+    mUnk_118 = FX_Mul(setup->mUnk_3a, 0x2000);
     mUnk_fc = 0;
     mUnk_100 = 0;
     mUnk_104 = 0x1000000000LL / mUnk_f4;
@@ -88,59 +88,59 @@ void CEnvEffectPrimTri::Setup(void *p) {
     mUnk_138 = 0;
     mUnk_13c = 1;
     mUnk_140 = 0;
-    mUnk_124.mUnk_00 = a1->mUnk_40;
-    mUnk_124.mUnk_04 = a1->mUnk_41;
-    mUnk_124.mUnk_08 = a1->mUnk_42;
+    mUnk_124.mUnk_00 = setup->mUnk_40;
+    mUnk_124.mUnk_04 = setup->mUnk_41;
+    mUnk_124.mUnk_08 = setup->mUnk_42;
     mUnk_124.mUnk_06 = 0;
     mUnk_124.mUnk_02 = 0;
-    mUnk_11c = a1->mUnk_3c;
-    mUnk_120 = a1->mUnk_3e;
-    v1 = a1->mUnk_00;
-    v9 = a1->mUnk_04;
-    mTexture = v1;
-    mTexturePalette = v9;
-    mTextureWidth = 8 << v1->mWidthCode;
-    mTextureHeight = 8 << v1->mHeightCode;
-    v2 = func_02033c38(v1->mWidthCode);
-    v3 = func_02033c38(v1->mHeightCode);
-    struct EnvEffectMaterial *b = &mMaterial;
-    b->mTexture = mTexture;
-    b->mTexturePalette = mTexturePalette;
-    b->mPolygonId = a1->mUnk_18;
-    b->mRepeatMode = 3;
-    b->mFlipMode = 0;
-    b->mPaletteIndex = 0;
-    b->mAlpha = a1->mUnk_1c;
-    b->mPolygonFlags = 0;
-    b->mColor = 0x7fff;
-    func_02030cc8(a1->mUnk_1c, &mUnk_148);
+    mUnk_11c = setup->mUnk_3c;
+    mUnk_120 = setup->mUnk_3e;
+    texture = setup->mUnk_00;
+    texturePalette = setup->mUnk_04;
+    mTexture = texture;
+    mTexturePalette = texturePalette;
+    mTextureWidth = 8 << texture->mWidthCode;
+    mTextureHeight = 8 << texture->mHeightCode;
+    sShift = GetTextureSizeShift(texture->mWidthCode);
+    tShift = GetTextureSizeShift(texture->mHeightCode);
+    struct EnvEffectMaterial *material = &mMaterial;
+    material->mTexture = mTexture;
+    material->mTexturePalette = mTexturePalette;
+    material->mPolygonId = setup->mUnk_18;
+    material->mRepeatMode = 3;
+    material->mFlipMode = 0;
+    material->mPaletteIndex = 0;
+    material->mAlpha = setup->mUnk_1c;
+    material->mPolygonFlags = 0;
+    material->mColor = 0x7fff;
+    func_02030cc8(setup->mUnk_1c, &mUnk_148);
     InitMaterial(&mMaterial);
-    v4 = a1->mUnk_0c;
-    v5 = mUnk_ec;
-    v6 = mUnk_f0;
-    v8 = ((v4 * 2 + 3) & ~3) + v4 * 0x20 + 0x20;
-    mQuadLists[0] = AllocMemory(v8, 4);
-    struct Unk02033348D *d = a1->mUnk_08;
-    v7 = &d->mUnk_10;
-    InitCommandList(&b0, mQuadLists[0], v8);
-    AddCommandListBegin(&b0, 0);
-    for (i = 0; i < v4; i++) {
-        AddCommandListTexCoord(&b0, v7->mUnk_0c << v2, v7->mUnk_0e << v3);
-        AddCommandListVertex(&b0, (s16) (v7->mUnk_00 + v5 / 2), v7->mUnk_02 + v6 / 2, 0);
-        AddCommandListTexCoord(&b0, v7->mUnk_10 << v2, v7->mUnk_12 << v3);
-        AddCommandListVertexXy(&b0, v7->mUnk_04 + v5 / 2, v7->mUnk_06 + v6 / 2);
-        AddCommandListTexCoord(&b0, v7->mUnk_14 << v2, v7->mUnk_16 << v3);
-        AddCommandListVertexXy(&b0, v7->mUnk_08 + v5 / 2, v7->mUnk_0a + v6 / 2);
-        v7++;
+    triangleCount = setup->mUnk_0c;
+    width = mUnk_ec;
+    height = mUnk_f0;
+    bufferSize = ((triangleCount * 2 + 3) & ~3) + triangleCount * 0x20 + 0x20;
+    mQuadLists[0] = AllocMemory(bufferSize, 4);
+    struct Unk02033348D *modelFile = setup->mUnk_08;
+    triangle = &modelFile->mUnk_10;
+    InitCommandList(&writer, mQuadLists[0], bufferSize);
+    AddCommandListBegin(&writer, 0);
+    for (i = 0; i < triangleCount; i++) {
+        AddCommandListTexCoord(&writer, triangle->mUnk_0c << sShift, triangle->mUnk_0e << tShift);
+        AddCommandListVertex(&writer, (s16) (triangle->mUnk_00 + width / 2), triangle->mUnk_02 + height / 2, 0);
+        AddCommandListTexCoord(&writer, triangle->mUnk_10 << sShift, triangle->mUnk_12 << tShift);
+        AddCommandListVertexXy(&writer, triangle->mUnk_04 + width / 2, triangle->mUnk_06 + height / 2);
+        AddCommandListTexCoord(&writer, triangle->mUnk_14 << sShift, triangle->mUnk_16 << tShift);
+        AddCommandListVertexXy(&writer, triangle->mUnk_08 + width / 2, triangle->mUnk_0a + height / 2);
+        triangle++;
     }
-    AddCommandListEnd(&b0);
-    mQuadListSizes[0] = FinishCommandList(&b0);
-    func_02033c28();
+    AddCommandListEnd(&writer);
+    mQuadListSizes[0] = FinishCommandList(&writer);
+    ResetScrollDelayTimer();
     mUnk_e8 = 0;
 }
 
-extern const struct Unk0209bdb8 data_0209c0dc;
-extern const struct Unk0209bdb8 data_0209c0f0;
+extern const struct Unk0209bdb8 gPrimTriFadeOutRamp;
+extern const struct Unk0209bdb8 gPrimTriStopRamp;
 
 void CEnvEffectPrimTri::Release() {
     CEnvEffectBase::Release();
@@ -149,71 +149,71 @@ void CEnvEffectPrimTri::Release() {
     mTextureHeight = 0;
 }
 
-void CEnvEffectPrimTri::Update(u32 a1) {
-    CEnvEffectPrimTri *a0 = this;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
+void CEnvEffectPrimTri::Update(u32 frameCount) {
+    CEnvEffectPrimTri *self = this;
+    s32 state __attribute__((aligned(4)));
+    s32 fadeFrames;
+    s32 i;
 
-    v1 = a0->mUnk_e8;
-    switch (v1) {
+    state = self->mUnk_e8;
+    switch (state) {
         case 0:
-            if (a0->GetEffectId() >= 0xa7 && a0->GetEffectId() <= 0xad) {
-                a0->CEnvEffectBase::SetVisible(0, -1);
-                a0->mUnk_e8 = 2;
+            if (self->GetEffectId() >= 0xa7 && self->GetEffectId() <= 0xad) {
+                self->CEnvEffectBase::SetVisible(FALSE, -1);
+                self->mUnk_e8 = 2;
             } else {
-                a0->CEnvEffectBase::SetVisible(1, -1);
-                a0->mUnk_e8 = 1;
+                self->CEnvEffectBase::SetVisible(TRUE, -1);
+                self->mUnk_e8 = 1;
             }
             break;
         case 2:
-            a0->CEnvEffectBase::SetVisible(0, -1);
-            a0->mUnk_e8 = 2;
+            self->CEnvEffectBase::SetVisible(FALSE, -1);
+            self->mUnk_e8 = 2;
             break;
         case 3:
-            func_02030d34(&data_0209c0f0, &a0->mUnk_148, a0->mMaterial.mAlpha);
-            a0->mUnk_e8 = 4;
+            func_02030d34(&gPrimTriStopRamp, &self->mUnk_148, self->mMaterial.mAlpha);
+            self->mUnk_e8 = 4;
         case 4:
-            if (a0->mUnk_148.func_02030e3c(0) == 1) {
-                a0->mUnk_e8 = 2;
+            if (self->mUnk_148.func_02030e3c(0) == 1) {
+                self->mUnk_e8 = 2;
             } else {
-                a0->mMaterial.mAlpha = a0->mUnk_148.mAlpha;
-                a0->BuildMaterial(&a0->mMaterial);
+                self->mMaterial.mAlpha = self->mUnk_148.mAlpha;
+                self->BuildMaterial(&self->mMaterial);
             }
-            v2 = a0->mUnk_138;
-            a0->mUnk_13c = v2 / 0x10 + 1;
-            a0->mUnk_140 = a0->mUnk_140 + 1;
-            a0->mUnk_138 = a0->mUnk_138 + 1;
+            fadeFrames = self->mUnk_138;
+            self->mUnk_13c = fadeFrames / 0x10 + 1;
+            self->mUnk_140 = self->mUnk_140 + 1;
+            self->mUnk_138 = self->mUnk_138 + 1;
             break;
         case 6:
-            if (a0->mTimer != 0) {
-                a0->mUnk_148.func_02030e3c(0);
-                a0->mMaterial.mAlpha = a0->mUnk_148.mAlpha;
-                a0->BuildMaterial(&a0->mMaterial);
-                a0->mTimer = a0->mTimer - 1;
+            if (self->mTimer != 0) {
+                self->mUnk_148.func_02030e3c(0);
+                self->mMaterial.mAlpha = self->mUnk_148.mAlpha;
+                self->BuildMaterial(&self->mMaterial);
+                self->mTimer = self->mTimer - 1;
             } else {
-                func_02030dc8(&data_0209c0dc, &a0->mUnk_148);
-                a0->mUnk_e8 = 7;
+                func_02030dc8(&gPrimTriFadeOutRamp, &self->mUnk_148);
+                self->mUnk_e8 = 7;
             }
             break;
         case 7:
-            if (a0->mUnk_148.func_02030e3c(0) == 1) {
-                a0->mUnk_e8 = 5;
-                a0->CEnvEffectBase::SetVisible(0, -1);
+            if (self->mUnk_148.func_02030e3c(0) == 1) {
+                self->mUnk_e8 = 5;
+                self->CEnvEffectBase::SetVisible(FALSE, -1);
             } else {
-                a0->mMaterial.mAlpha = a0->mUnk_148.mAlpha;
-                a0->BuildMaterial(&a0->mMaterial);
+                self->mMaterial.mAlpha = self->mUnk_148.mAlpha;
+                self->BuildMaterial(&self->mMaterial);
             }
             break;
     }
-    for (v3 = 0;; v3++) {
-        if (a1 == v3) {
+    for (i = 0;; i++) {
+        if (frameCount == i) {
             break;
         }
-        if (a0->mUnk_146 != 0) {
-            a0->mUnk_146--;
+        if (self->mUnk_146 != 0) {
+            self->mUnk_146--;
         } else {
-            a0->func_v27();
+            self->AdvanceTextureScroll();
         }
     }
 }
@@ -221,152 +221,152 @@ void CEnvEffectPrimTri::Update(u32 a1) {
 void CEnvEffectPrimTri::Start() {}
 
 void CEnvEffectPrimTri::Stop() {
-    CEnvEffectPrimTri *a0 = this;
-    s32 v1;
+    CEnvEffectPrimTri *self = this;
+    s32 effectId;
 
-    v1 = a0->GetEffectId();
-    if (v1 == 0xb0 || v1 == 0xb1 || v1 == 0xb2 || v1 == 0xa6) {
-        if (a0->mUnk_e8 != 3) {
-            a0->mUnk_e8 = 3;
+    effectId = self->GetEffectId();
+    if (effectId == 0xb0 || effectId == 0xb1 || effectId == 0xb2 || effectId == 0xa6) {
+        if (self->mUnk_e8 != 3) {
+            self->mUnk_e8 = 3;
             return;
         }
-        a0->CEnvEffectBase::SetVisible(0, -1);
+        self->CEnvEffectBase::SetVisible(FALSE, -1);
         return;
     }
-    a0->mUnk_e8 = 2;
+    self->mUnk_e8 = 2;
 }
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectPrimTri::func_v3(IDrawableListener *a1) {
-    CEnvEffectPrimTri *a0 = this;
-    s32 v1;
-    s32 v2;
+void CEnvEffectPrimTri::func_v3(IDrawableListener *listener) {
+    CEnvEffectPrimTri *self = this;
+    s32 scaleY;
+    s32 translateY;
 
-    if (a0->mQuadListSizes[0] == 0) {
+    if (self->mQuadListSizes[0] == 0) {
         return;
     }
-    if (a0->mVisible != 1) {
+    if (self->mVisible != TRUE) {
         return;
     }
     G3_MtxMode(1);
-    MI_SendGXCommand(3, a0->mMaterialList, a0->mMaterialListSize);
+    MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
     G3_MtxMode(3);
     G3_Identity();
-    v1 = a0->mUnk_f8;
-    G3_Scale(a0->mUnk_f4, v1, 0);
-    v2 = a0->mUnk_100;
-    G3_Translate(a0->mUnk_fc, v2, 0);
+    scaleY = self->mUnk_f8;
+    G3_Scale(self->mUnk_f4, scaleY, 0);
+    translateY = self->mUnk_100;
+    G3_Translate(self->mUnk_fc, translateY, 0);
     G3_MtxMode(1);
-    MI_SendGXCommand(3, a0->mQuadLists[0], a0->mQuadListSizes[0]);
-    if (!a1) {
+    MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CEnvEffectPrimTri::func_v27() {
-    CEnvEffectPrimTri *a0 = this;
-    Unk02033a30Z *v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Unk02033a30Z *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
+void CEnvEffectPrimTri::AdvanceTextureScroll() {
+    CEnvEffectPrimTri *self = this;
+    Unk02033a30Z *anim;
+    s32 speed;
+    s32 angleIndex;
+    s32 cosine;
+    s32 sine;
+    Unk02033a30Z *frameAnim;
+    s32 speedX;
+    s32 speedY;
+    s32 textureWidth;
+    s32 frameWidth;
+    s32 fixedTextureWidth;
+    s32 quarterFrameWidth;
+    s32 offsetPerFrameX;
+    s32 frameX;
+    s32 fixedCounterX;
+    s32 offsetX;
+    s32 offsetPerFrameY;
+    s32 frameY;
+    s32 fixedCounterY;
+    s32 offsetY;
 
-    v1 = &a0->mUnk_124;
-    if (v1->mUnk_08 == v1->mUnk_06) {
-        v1->mUnk_06 = 0;
-        v1->mUnk_02 = v1->mUnk_02 + 1;
-        if (v1->mUnk_04 == v1->mUnk_02) {
-            v1->mUnk_02 = 0;
+    anim = &self->mUnk_124;
+    if (anim->mUnk_08 == anim->mUnk_06) {
+        anim->mUnk_06 = 0;
+        anim->mUnk_02 = anim->mUnk_02 + 1;
+        if (anim->mUnk_04 == anim->mUnk_02) {
+            anim->mUnk_02 = 0;
         }
     } else {
-        v1->mUnk_06++;
+        anim->mUnk_06++;
     }
-    v3 = a0->mUnk_118;
-    v4 = a0->mUnk_114 >> 4 << 1;
-    v5 = FX_SinCosTable_[v4 + 1];
-    v6 = FX_SinCosTable_[v4];
-    v7 = &a0->mUnk_124;
-    v8 = FX_Mul(v3, v5);
-    v9 = FX_Mul(v3, v6);
-    if (a0->mUnk_140 % a0->mUnk_13c == 0) {
-        a0->mCounter = a0->mCounter + 1;
+    speed = self->mUnk_118;
+    angleIndex = self->mUnk_114 >> 4 << 1;
+    cosine = FX_SinCosTable_[angleIndex + 1];
+    sine = FX_SinCosTable_[angleIndex];
+    frameAnim = &self->mUnk_124;
+    speedX = FX_Mul(speed, cosine);
+    speedY = FX_Mul(speed, sine);
+    if (self->mUnk_140 % self->mUnk_13c == 0) {
+        self->mCounter = self->mCounter + 1;
     }
-    if (v7->mUnk_00 == 1) {
-        v10 = a0->mTextureWidth;
-        v11 = v10 / v7->mUnk_04;
-        v12 = v10 * 0x1000;
-        v13 = v11 / 4 * 0x1000;
-        v14 = FX_Mul(v12, v13);
-        v15 = v7->mUnk_02 * 0x1000;
-        a0->mUnk_fc = FX_Mul(v14, v15);
+    if (frameAnim->mUnk_00 == 1) {
+        textureWidth = self->mTextureWidth;
+        frameWidth = textureWidth / frameAnim->mUnk_04;
+        fixedTextureWidth = textureWidth * 0x1000;
+        quarterFrameWidth = frameWidth / 4 * 0x1000;
+        offsetPerFrameX = FX_Mul(fixedTextureWidth, quarterFrameWidth);
+        frameX = frameAnim->mUnk_02 * 0x1000;
+        self->mUnk_fc = FX_Mul(offsetPerFrameX, frameX);
     } else {
-        v16 = a0->mCounter * 0x1000;
-        v17 = FX_Mul(v16, v8);
-        a0->mUnk_fc = v17;
-        if (a0->mUnk_104 < v17 || a0->mUnk_108 > v17) {
-            a0->mUnk_fc = 0;
-            a0->mCounter = 0;
+        fixedCounterX = self->mCounter * 0x1000;
+        offsetX = FX_Mul(fixedCounterX, speedX);
+        self->mUnk_fc = offsetX;
+        if (self->mUnk_104 < offsetX || self->mUnk_108 > offsetX) {
+            self->mUnk_fc = 0;
+            self->mCounter = 0;
         }
     }
-    if (v7->mUnk_00 == 2) {
-        v18 = a0->mTextureWidth * v7->mUnk_04 << 0xc;
-        v19 = v7->mUnk_02 << 0xc;
-        a0->mUnk_100 = FX_Mul(v18, v19);
+    if (frameAnim->mUnk_00 == 2) {
+        offsetPerFrameY = self->mTextureWidth * frameAnim->mUnk_04 << 0xc;
+        frameY = frameAnim->mUnk_02 << 0xc;
+        self->mUnk_100 = FX_Mul(offsetPerFrameY, frameY);
         return;
     }
-    v20 = a0->mCounter << 0xc;
-    v21 = FX_Mul(v20, v9);
-    a0->mUnk_100 = v21;
-    if (a0->mUnk_10c >= v21 && a0->mUnk_110 <= v21) {
+    fixedCounterY = self->mCounter << 0xc;
+    offsetY = FX_Mul(fixedCounterY, speedY);
+    self->mUnk_100 = offsetY;
+    if (self->mUnk_10c >= offsetY && self->mUnk_110 <= offsetY) {
         return;
     }
-    a0->mUnk_100 = 0;
-    a0->mCounter = 0;
+    self->mUnk_100 = 0;
+    self->mCounter = 0;
 }
 
-void CEnvEffectPrimTri::func_02033c28() {
+void CEnvEffectPrimTri::ResetScrollDelayTimer() {
     mUnk_146 = mUnk_144;
 }
 
-s32 CEnvEffectPrimTri::func_02033c38(s32 a1) {
-    return data_0209c0fa[a1];
+s32 CEnvEffectPrimTri::GetTextureSizeShift(s32 sizeCode) {
+    return gTextureSizeShifts[sizeCode];
 }
 
-extern const struct Unk0209bdb8 data_0209c0e6;
+extern const struct Unk0209bdb8 gPrimTriFadeInRamp;
 
-void CEnvEffectPrimTri::FadeIn(s32 a1) {
-    CEnvEffectPrimTri *a0 = this;
-    if (a0->mUnk_e8 != 5) {
+void CEnvEffectPrimTri::FadeIn(s32 holdFrames) {
+    CEnvEffectPrimTri *self = this;
+    if (self->mUnk_e8 != 5) {
         return;
     }
-    func_02030dc8(&data_0209c0e6, &a0->mUnk_148);
-    a0->CEnvEffectBase::SetVisible(1, -1);
-    a0->mTimer = a1;
-    a0->mUnk_e8 = 6;
+    func_02030dc8(&gPrimTriFadeInRamp, &self->mUnk_148);
+    self->CEnvEffectBase::SetVisible(TRUE, -1);
+    self->mTimer = holdFrames;
+    self->mUnk_e8 = 6;
 }
 
-s32 CEnvEffectPrimTri::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectPrimTri::func_v2(s32 depth, struct Unk020031ac *camera) {
+    CEnvEffectBase::func_v2(depth, camera);
 }
 
-const struct Unk0209bdb8 data_0209c0f0 = {2, {0, 0}, 0x1000, -16, 0};
-const struct Unk0209bdb8 data_0209c0e6 = {1, {0, 0}, 0, 0x400, 0x1000};
+const struct Unk0209bdb8 gPrimTriStopRamp = {2, {0, 0}, 0x1000, -16, 0};
+const struct Unk0209bdb8 gPrimTriFadeInRamp = {1, {0, 0}, 0, 0x400, 0x1000};
 
 typedef s32 (*FN)(...);

@@ -55,14 +55,14 @@ void CEnvEffectEventSign::Reset() {
     mInstanceIndex = v1;
     mUnk_100 = v1;
     do {
-        mUnk_104[v1] = 0;
-        mUnk_114[v1] = 0;
+        mParamRecords[v1] = 0;
+        mAnimRecords[v1] = 0;
         v1++;
     } while (v1 < 4);
-    mUnk_174 = 1;
+    mParticleCount = 1;
     mDepthCount = 1;
-    mUnk_198 = (struct Unk0203b020Z *) (AllocMemory(mUnk_174 * 0x60, 4));
-    mUnk_19c = (struct Unk0203ad40B *) (AllocMemory(mUnk_174 * 0x60, 4));
+    mParticles = (struct Unk0203b020Z *) (AllocMemory(mParticleCount * 0x60, 4));
+    mParticleSprites = (struct Unk0203ad40B *) (AllocMemory(mParticleCount * 0x60, 4));
 }
 
 void CEnvEffectEventSign::Setup(void *a1) {
@@ -72,24 +72,24 @@ void CEnvEffectEventSign::Setup(void *a1) {
     mUnk_100 = p1->mUnk_28;
     v1 = 0;
     while (v1 < 4) {
-        mUnk_104[v1] = p1->mUnk_2c[v1];
-        mUnk_114[v1] = p1->mUnk_3c[v1];
+        mParamRecords[v1] = p1->mUnk_2c[v1];
+        mAnimRecords[v1] = p1->mUnk_3c[v1];
         v1++;
     }
     SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    mUnk_f8 = p1->mUnk_10;
-    mUnk_fc = p1->mUnk_14;
-    mTimer = mUnk_f8->mUnk_06;
+    mParamRecord = p1->mUnk_10;
+    mAnimRecord = p1->mUnk_14;
+    mTimer = mParamRecord->mUnk_06;
     SetEffectId(p1->mUnk_74);
     SetTexture(p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c(p1->mUnk_10);
-    mUnk_fc->func_020305c4(&mUnk_124);
-    mUnk_f8->func_02030ad0(&mUnk_164, 1);
-    mUnk_f0 = 0;
-    mUnk_f4 = 0;
+    InitMaterialAndQuad(p1->mUnk_10);
+    mAnimRecord->func_020305c4(&mScaleAnim);
+    mParamRecord->func_02030ad0(&mAlphaRamp, 1);
+    mState = 0;
+    mUpdateFrames = 0;
     SetFollowsCamera(TRUE);
     mMaterial.mPolygonId = 0x30;
-    func_v27(0);
+    InitParticles(0);
 }
 
 void CEnvEffectEventSign::Update(u32 a1) {
@@ -99,11 +99,11 @@ void CEnvEffectEventSign::Update(u32 a1) {
         if (v1 == a1) {
             return;
         }
-        func_v29();
+        Advance();
     }
 }
 
-void CEnvEffectEventSign::func_v29() {
+void CEnvEffectEventSign::Advance() {
     struct Unk0203ad40B *v2;
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
@@ -117,23 +117,23 @@ void CEnvEffectEventSign::func_v29() {
 
     CEnvEffectBase::SetVisible(1, -1);
     v1 = 0;
-    v2 = mUnk_19c;
-    while (v1 < mUnk_174) {
+    v2 = mParticleSprites;
+    while (v1 < mParticleCount) {
         v2->mUnk_54.func_02030e3c(0);
         v1++;
         v2->mUnk_00 = v2->mUnk_54.mAlpha;
         v2++;
     }
-    v3 = mUnk_f0;
+    v3 = mState;
     if (v3 == 0) {
         gEnvEffectManage.AddEffect(0x7d);
-        mUnk_f0 = 1;
-        mUnk_f4 = 0;
+        mState = 1;
+        mUpdateFrames = 0;
     } else if (v3 == 1) {
-        mUnk_164.func_02030e3c(0);
-        mMaterial.mAlpha = mUnk_164.mAlpha;
+        mAlphaRamp.func_02030e3c(0);
+        mMaterial.mAlpha = mAlphaRamp.mAlpha;
         BuildMaterial(&mMaterial);
-        if (mUnk_f4 == 2) {
+        if (mUpdateFrames == 2) {
             EnvEffectParams sp8c;
             Unk020031acB sp8(*&mUnk_3c8);
             sp8.mUnk_00 = sp8.mUnk_00;
@@ -149,7 +149,7 @@ void CEnvEffectEventSign::func_v29() {
             sp8c.mPolygonId = 0x3c;
             gEnvEffectManage.SpawnEffect(&sp8c);
         }
-        if (mUnk_f4 % 0x30 == 0) {
+        if (mUpdateFrames % 0x30 == 0) {
             EnvEffectParams sp10;
             Unk020031acB sp0(*&mUnk_3c8);
             v12 = GetEffectId() + 1;
@@ -163,7 +163,7 @@ void CEnvEffectEventSign::func_v29() {
             gEnvEffectManage.SpawnEffect(&sp10);
         }
     }
-    mUnk_f4 = mUnk_f4 + 1;
+    mUpdateFrames = mUpdateFrames + 1;
 }
 
 void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
@@ -182,8 +182,8 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
         G3_MtxMode(3);
         reg_G3_MTX_IDENTITY = v2;
         G3_MtxMode(1);
-        v3 = mUnk_19c;
-        while (v2 < mUnk_174) {
+        v3 = mParticleSprites;
+        while (v2 < mParticleCount) {
             G3_PushMtx();
             v4 = v3->mUnk_00;
             v5 = mAlpha;
@@ -199,8 +199,8 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
             BuildQuad(&mQuad, 0);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
-            v7 = mUnk_124.mUnk_00.mUnk_10;
-            G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v7, 0x1000);
+            v7 = mScaleAnim.mUnk_00.mUnk_10;
+            G3_Scale(mScaleAnim.mUnk_00.mUnk_0c, v7, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             v3++;
@@ -225,19 +225,19 @@ void CEnvEffectEventSign::Stop() {
     mIsDone = 1;
 }
 
-void CEnvEffectEventSign::func_v27(s32 a1) {
+void CEnvEffectEventSign::InitParticles(s32 a1) {
     struct Unk0203ad40B *v1;
     s32 v2;
     s32 v3;
 
-    v1 = mUnk_19c;
-    v1->mUnk_54.mUnk_00 = mUnk_164.mUnk_00;
-    v1->mUnk_54.mMode = mUnk_164.mMode;
-    v1->mUnk_54.mUnk_02 = mUnk_164.mUnk_02;
-    v1->mUnk_54.mAlpha = mUnk_164.mAlpha;
-    v1->mUnk_54.mGoalLevel = mUnk_164.mGoalLevel;
-    v1->mUnk_54.mLevel = mUnk_164.mLevel;
-    v1->mUnk_54.mLevelPerFrame = mUnk_164.mLevelPerFrame;
+    v1 = mParticleSprites;
+    v1->mUnk_54.mUnk_00 = mAlphaRamp.mUnk_00;
+    v1->mUnk_54.mMode = mAlphaRamp.mMode;
+    v1->mUnk_54.mUnk_02 = mAlphaRamp.mUnk_02;
+    v1->mUnk_54.mAlpha = mAlphaRamp.mAlpha;
+    v1->mUnk_54.mGoalLevel = mAlphaRamp.mGoalLevel;
+    v1->mUnk_54.mLevel = mAlphaRamp.mLevel;
+    v1->mUnk_54.mLevelPerFrame = mAlphaRamp.mLevelPerFrame;
     v2 = mWidth;
     v1->mUnk_04 = 0x80 - v2 / 2;
     v3 = mHeight;
@@ -257,15 +257,15 @@ void CEnvEffectEventSign::Release() {
     void *v2;
 
     CEnvEffectBase::Release();
-    if (mUnk_198 != 0) {
-        delete mUnk_198;
-        mUnk_198 = 0;
+    if (mParticles != 0) {
+        delete mParticles;
+        mParticles = 0;
     }
-    if (mUnk_19c == 0) {
+    if (mParticleSprites == 0) {
         return;
     }
-    delete mUnk_19c;
-    mUnk_19c = 0;
+    delete mParticleSprites;
+    mParticleSprites = 0;
 }
 
 CEnvEffectEventSign::~CEnvEffectEventSign() {}

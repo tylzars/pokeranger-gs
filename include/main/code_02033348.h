@@ -18,18 +18,18 @@ public:
     virtual void Update(u32 a1);
     virtual void FadeIn(s32 a1);
     virtual void FadeOut(s32 a1);
-    virtual void func_v27();
-    virtual void func_v28(struct Unk02033dd8B *a1);
-    s32 func_02033ff8();
-    void func_02034048();
-    void func_02033eb0(s32 a1, s32 a2);
+    virtual void Advance();
+    virtual void SetupFilter(struct Unk02033dd8B *a1);
+    s32 AdvanceFade();
+    void ResetFade();
+    void StartFade(s32 a1, s32 a2);
 
-    /* 0cc */ struct EnvEffectQuad mUnk_cc;
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
+    /* 0cc */ struct EnvEffectQuad mQuad;
+    /* 0e8 */ s32 mState;
+    /* 0ec */ s32 mUpdateFrames;
     /* 0f0 */ u8 pad_f0[0x40];
-    /* 130 */ struct AlphaRamp mUnk_130;
-    /* 13c */ struct AlphaRamp mUnk_13c;
+    /* 130 */ struct AlphaRamp mAlphaRamp;
+    /* 13c */ struct AlphaRamp mFade;
 };
 
-extern const u16 data_0209c0fa[];
+extern const u16 gTextureSizeShifts[];

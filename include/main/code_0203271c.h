@@ -36,4 +36,4 @@ struct Unk02032b74B {
     /* 20 */ s32 mUnk_20;
 };
 
-extern const struct Unk0209bdb8 data_0209c0d2;
+extern const struct Unk0209bdb8 gGimickStormFadeInRamp;

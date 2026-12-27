@@ -64,7 +64,7 @@ void CEnvEffectLenzFlare::Reset() {
     mUnk_454 = 0;
     mUnk_458 = 0;
     mUnk_41c = mUnk_41e = mUnk_420 = 0x1f;
-    func_02032ed8(0x40, 0x40, 0x80, 0x80);
+    SetPartSizeAndPivot(0x40, 0x40, 0x80, 0x80);
 }
 
 const struct Unk0209bdb8 gLenzFlareAlphaRamps[3] = {
@@ -81,7 +81,7 @@ const struct Unk0209bdd8 gSingleFlareScaleAnim = {0x1000, 0x1000, 0, 0xcc, 0x119
 
 const s16 gLenzFlareDistances[11] = {0x18, 0x1e, 0x26, 0x2e, 0x48, 0x5c, 0x64, 0x70, 0x82, 0x94, 0xa0};
 
-void CEnvEffectLenzFlare::func_v27(s32 unused) {
+void CEnvEffectLenzFlare::InitParticles(s32 unused) {
     s32 i;
     struct Unk0202cadcE *flare;
     s32 offsetX;
@@ -162,28 +162,28 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
     SetEffectId(0xeb);
     mUnk_440 = 0xe66;
     mUnk_444 = 0xe66;
-    mUnk_f8 = setup->mUnk_10;
-    mUnk_fc = setup->mUnk_14;
+    mParamRecord = setup->mUnk_10;
+    mAnimRecord = setup->mUnk_14;
     SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     SetTexture(setup->mUnk_00, setup->mUnk_04);
-    func_02032e1c(setup->mUnk_10);
+    InitMaterialAndQuad(setup->mUnk_10);
     for (i = 0; i < 4; i++) {
         record = setup->mUnk_2c[i];
         if (record != NULL) {
-            mUnk_104[i] = record;
-            mUnk_114[i] = setup->mUnk_3c[i];
+            mParamRecords[i] = record;
+            mAnimRecords[i] = setup->mUnk_3c[i];
             mTextures[i] = setup->mUnk_50[i];
             mTexturePalettes[i] = setup->mUnk_60[i];
-            func_02032ed8(i, mUnk_104[i]->mWidth, mUnk_104[i]->mHeight, mUnk_104[i]->mUnk_12);
-            func_02032f8c(i, mTextures[i], mTexturePalettes[i]);
-            func_02032fe8(i, mUnk_104[i]);
+            SetPartSizeAndPivot(i, mParamRecords[i]->mWidth, mParamRecords[i]->mHeight, mParamRecords[i]->mUnk_12);
+            SetPartTexture(i, mTextures[i], mTexturePalettes[i]);
+            InitPartMaterialAndQuad(i, mParamRecords[i]);
         }
     }
-    func_v27(0);
+    InitParticles(0);
     mUnk_3c8.mUnk_00 = 0;
     mCounter = 0;
     mAlpha = 0x1e;
-    func_02033214();
+    ResetFade();
     SetEnabled(TRUE);
     SetVisible(FALSE, -1);
 }
@@ -418,8 +418,8 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *listener) {
                     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                     BuildQuad(&mQuads[materialIndex], 0);
                     G3_PushMtx();
-                    pivotX = func_0202c7e4_mul(mUnk_254[materialIndex], flare->mUnk_34);
-                    pivotY = func_0202c7e4_mul(mUnk_268[materialIndex], flare->mUnk_34);
+                    pivotX = func_0202c7e4_mul(mFixedPivotXs[materialIndex], flare->mUnk_34);
+                    pivotY = func_0202c7e4_mul(mFixedPivotYs[materialIndex], flare->mUnk_34);
                     G3_Translate(flare->mUnk_2c, flare->mUnk_30, 0);
                     s32 offsetX = pivotX >> 0xc;
                     s32 offsetY = pivotY >> 0xc;
@@ -545,7 +545,7 @@ s32 CEnvEffectLenzFlare::func_v2(s32 depth, struct Unk020031ac *camera) {
     CEnvEffectBase::func_v2(depth, camera);
 }
 
-void CEnvEffectLenzFlare::func_v29() {}
+void CEnvEffectLenzFlare::Advance() {}
 
 CEnvEffectLenzFlare::~CEnvEffectLenzFlare() {}
 

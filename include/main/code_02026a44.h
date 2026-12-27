@@ -183,7 +183,7 @@ struct Unk0203d128B {
 
 class CEnvEffectPrimTri : public CEnvEffectBase {
 public:
-    void func_02033c28();
+    void ResetScrollDelayTimer();
     CEnvEffectPrimTri();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
@@ -194,8 +194,8 @@ public:
     virtual void Start();
     virtual void Stop();
     virtual void FadeIn(s32 a1);
-    virtual void func_v27();
-    s32 func_02033c38(s32 a1);
+    virtual void AdvanceTextureScroll();
+    s32 GetTextureSizeShift(s32 a1);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
