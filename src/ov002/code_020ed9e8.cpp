@@ -411,7 +411,7 @@ void CFieldTargetObject::func_v4(CFieldContext *a1, s32 a2, s32 a3) {
     if (v1 == 2 || v1 == 6) {
         return;
     }
-    func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 1, this);
+    func_ov002_020dabcc(& a1->mUnk_1df8, 1, this);
 }
 
 void CFieldTargetObject::func_v5(CFieldContext *a1, s32 a2, s32 a3) {

@@ -335,5 +335,5 @@ void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
         return;
     }
     v12->mUnk_1f20 = a2;
-    func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 0, this);
+    func_ov002_020dabcc(& a1->mUnk_1df8, 0, this);
 }

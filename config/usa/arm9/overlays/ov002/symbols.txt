@@ -144,7 +144,7 @@ _ZN13CFieldContext8func_v12Ei kind:function(arm,size=0x8) addr:0x020da7c0
 _ZN13CFieldContextD1Ev kind:function(arm,size=0x154) addr:0x020da7c8 weak
 _ZN14CFieldContextPD1Ev kind:function(arm,size=0x154) addr:0x020da91c weak
 _ZN14CFieldContextPD0Ev kind:function(arm,size=0x15c) addr:0x020daa70 weak
-_Z19func_ov002_020dabccPPPPFizEiPv kind:function(arm,size=0x20) addr:0x020dabcc
+_Z19func_ov002_020dabccPP25IFieldSystemEventListeneriPv kind:function(arm,size=0x20) addr:0x020dabcc
 _ZN17CFieldColorFilterC1Ev kind:function(arm,size=0x38) addr:0x020dabec
 _ZN17CFieldColorFilter19func_ov002_020dac24Ei kind:function(arm,size=0x7c) addr:0x020dac24
 _ZN17CFieldColorFilter19func_ov002_020daca0Ev kind:function(arm,size=0x24) addr:0x020daca0
@@ -252,7 +252,7 @@ _ZN22CFieldTargetClearState19func_ov002_020df0e4EP18Unkov002_020dbab8A kind:func
 _ZN22CFieldTargetClearState19func_ov002_020df30cEi11Unk020031aci kind:function(arm,size=0xa0) addr:0x020df30c
 _ZN22CFieldTargetClearState19func_ov002_020df3acEv kind:function(arm,size=0x74) addr:0x020df3ac
 _ZN22CFieldTargetClearState19func_ov002_020df420Ev kind:function(arm,size=0x30) addr:0x020df420
-_ZN22CFieldTargetClearState19func_ov002_020df450Eii kind:function(arm,size=0x1e4) addr:0x020df450
+_ZN22CFieldTargetClearState19func_ov002_020df450EiP11Unk020031ac kind:function(arm,size=0x1e4) addr:0x020df450
 _ZN22CFieldTargetClearState19func_ov002_020df634Ei kind:function(arm,size=0x4c) addr:0x020df634
 _ZN22CFieldTargetClearStateD0Ev kind:function(arm,size=0x5c) addr:0x020df680 weak
 _ZN22CFieldTargetClearStateD1Ev kind:function(arm,size=0x54) addr:0x020df6dc weak

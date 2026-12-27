@@ -92,17 +92,11 @@ CFieldTargetClearState::CFieldTargetClearState()
       mUnk_7a8(0), mUnk_7ac(0) {}
 
 void CFieldTargetClearState::func_v0(CFieldContext *a1) {
-    CFieldTargetClearState *v1;
-
     func_ov002_020dd878();
     data_020bd2c4.func_02056818();
     mUnk_7a8 = a1->mUnk_1f20;
     mUnk_574 = 0;
-    v1 = this;
-    if (this != 0) {
-        v1 = (CFieldTargetClearState *) ((s32) this + 4);
-    }
-    a1->mUnk_1df8 = v1;
+    a1->mUnk_1df8 = this;
     func_ov002_020de528();
     a1->mUnk_1f64 = 0x1cbeff;
 }
@@ -122,7 +116,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
         } else {
             if (mUnk_578 == 1) {
                 if (mUnk_7ac != 0 && mUnk_57c == 0) {
-                    data_020bd32c.func_0205c4b0(0, (s16) * (s32 *) ((u8 *) mUnk_7ac + 0x870));
+                    data_020bd32c.func_0205c4b0(0, (s16) mUnk_7ac->mUnk_870);
                     a1->mUnk_1f48->mUnk_18 = 1;
                     a1->mUnk_1f48->func_ov002_021068a8(2, 0, 1, 0);
                     mUnk_57c = 1;
@@ -156,7 +150,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             if (mUnk_7a8 == 0) {
                 return;
             }
-            func_ov002_020dbcd4_inline((s32 *) mUnk_7a8->func_v11());
+            func_ov002_020dbcd4_inline(mUnk_7a8->func_v11());
             break;
         case 1:
             if (mUnk_7a8 == 0) {
@@ -167,9 +161,9 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
                 func_ov002_020dea04();
                 mUnk_4c = 5;
             } else {
-                s32 *v2 = (s32 *) mUnk_7a8->func_v11();
-                mUnk_7b0.mUnk_04 = v2[0];
-                mUnk_7b0.mUnk_08 = v2[1];
+                Unk020031ac *v2 = mUnk_7a8->func_v11();
+                mUnk_7b0.mUnk_04 = v2->mUnk_00;
+                mUnk_7b0.mUnk_08 = v2->mUnk_04;
             }
             break;
         case 2:
@@ -254,12 +248,8 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
                     mUnk_7a8 = a1->mUnk_1f20;
                     if (mUnk_5c != 0) {
                         if (func_ov002_020dea6c(mUnk_7a8) == 0) {
-                            CFieldTargetClearState *v5 = this;
-                            if (this != 0) {
-                                v5 = (CFieldTargetClearState *) ((s32) this + 4);
-                            }
-                            a1->mUnk_1df8 = v5;
-                            func_ov002_020dbcd4_inline((s32 *) mUnk_7a8->func_v11());
+                            a1->mUnk_1df8 = this;
+                            func_ov002_020dbcd4_inline(mUnk_7a8->func_v11());
                             mUnk_7a8->func_ov002_020f7764(0x7fca, -1);
                             data_020b617c.func_0202208c(4);
                             mUnk_4c = 1;
@@ -358,7 +348,7 @@ void CFieldTargetClearState::func_ov002_020dc588() {
         v2 = mUnk_78[v1];
         if (v2 != 0) {
             v2->mUnk_148.func_02011558();
-            ((CActorIcon *) (((u8 *) mUnk_78[v1] + 0x1d8)))->func_0204f508();
+            mUnk_78[v1]->mUnk_1d8.func_0204f508();
         }
     }
     v3 = mUnk_7a8;
@@ -670,8 +660,8 @@ char data_ov002_02120ef4[] = "target_clear";
 char data_ov002_02120ed0[] = "terminate";
 char data_ov002_02120ec4[] = "after_act";
 
-s8 *data_ov002_02120f04[5] = {(s8 *) data_ov002_02120eb4, (s8 *) data_ov002_02120edc, (s8 *) data_ov002_02120ef4,
-                              (s8 *) data_ov002_02120ec4, (s8 *) data_ov002_02120ed0};
+char *data_ov002_02120f04[5] = {data_ov002_02120eb4, data_ov002_02120edc, data_ov002_02120ef4, data_ov002_02120ec4,
+                                data_ov002_02120ed0};
 
 s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
     s32 v1;
@@ -1307,7 +1297,7 @@ void CFieldTargetClearState::func_ov002_020de014() {
             if (v6 != 0 && v3->func_020109d8(v6)) {
                 func_ov002_020ddd6c(i, v6);
                 if (v1->mUnk_00 == 1 && v3->mUnk_20.mUnk_0c == 0) {
-                    v1->mUnk_06 = *((u8 *) v2->mUnk_838 + 0x54);
+                    v1->mUnk_06 = v2->mUnk_838->mUnk_54;
                 }
             } else {
                 v4 = 1;
@@ -1557,7 +1547,7 @@ void CFieldTargetClearState::func_ov002_020de7f0() {
                     if (b->mUnk_80[j]) {
                         found = 1;
                         Unk020031acB pos __attribute__((aligned(4))) = *b->mUnk_80[j]->func_v11();
-                        func_ov002_020df450(i, (s32) &pos);
+                        func_ov002_020df450(i, &pos);
                     }
                 }
                 if (!found) {
@@ -1784,8 +1774,8 @@ void CFieldTargetClearState::func_ov002_020dedd4(CFieldContext *a1) {
     if (mUnk_350.mUnk_00 != 0) {
         return;
     }
-    mUnk_350.mUnk_10.mUnk_00 = *(s32 *) ((u8 *) a1 + 0x120);
-    mUnk_350.mUnk_10.mUnk_04 = *(s32 *) ((u8 *) a1 + 0x124);
+    mUnk_350.mUnk_10.mUnk_00 = a1->mUnk_b0.mUnk_70.mUnk_00;
+    mUnk_350.mUnk_10.mUnk_04 = a1->mUnk_b0.mUnk_70.mUnk_04;
 }
 
 void CFieldTargetClearState::func_ov002_020dedf4() {
@@ -2042,49 +2032,21 @@ extern const struct func_ov002_020df450_pair data_ov002_0211fa48[];
 
 const struct func_ov002_020df450_pair data_ov002_0211fa48[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf},
                                                                 {5, 0xd0}, {3, 0xd1}, {7, 0xce}};
-struct func_ov002_020df450_entry {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0xe];
-};
-
-struct func_ov002_020df450_range {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ s8 mUnk_01;
-};
-
-struct func_ov002_020df450_sub {
-    /* 000 */ u8 pad_000[0x70];
-    /* 070 */ struct Unk020031ac mUnk_70[3][5];
-    /* 0e8 */ u8 pad_0e8[0x8];
-    /* 0f0 */ struct func_ov002_020df450_entry mUnk_f0[6];
-    /* 198 */ u8 pad_198[0x1b];
-    /* 1b3 */ u8 mUnk_1b3;
-    /* 1b4 */ u8 pad_1b4[0x60];
-    /* 214 */ struct func_ov002_020df450_range mUnk_214;
-};
-
-void CFieldTargetClearState::func_ov002_020df450(s32 a1, s32 a2) {
-    struct func_ov002_020df450_sub *sub = (struct func_ov002_020df450_sub *) ((s32) this + 0x350);
+void CFieldTargetClearState::func_ov002_020df450(s32 a1, struct Unk020031ac *a2) {
+    Unkov002_020ddbd0V_2 *sub = &mUnk_350;
 
     if (sub->mUnk_f0[a1].mUnk_0c < sub->mUnk_f0[a1].mUnk_0d) {
-        u8 id = *((u8 *) *(s32 *) (*(s32 *) ((u8 *) this + 0x7ac) + 0x920) + 0x13);
+        u8 id = mUnk_7ac->mUnk_920->mUnk_13;
         s32 i;
         for (i = 0; i < 6; i++) {
             if (id == data_ov002_0211fa48[i].mUnk_00) {
-                Unk020031acB pos = sub->mUnk_70[a1][0];
+                Unk020031acB pos = sub->mUnk_50[a1].mUnk_20;
 
                 if (a2 == 0) {
                     struct Unk020031ac off __attribute__((aligned(4)));
                     off.mUnk_00 = 0;
                     off.mUnk_04 = 0;
-                    struct func_ov002_020df450_range *r = &sub->mUnk_214;
+                    struct Unkov002_02126750 *r = &sub->mUnk_160.mUnk_b4;
                     if (r->mUnk_01 != 0 && sub->mUnk_f0[a1].mUnk_0c == 0) {
                         s8 dx = func_ov002_020df634(r->mUnk_01);
                         s8 dy = func_ov002_020df634(r->mUnk_01);
@@ -2101,13 +2063,13 @@ void CFieldTargetClearState::func_ov002_020df450(s32 a1, s32 a2) {
                     pos.mUnk_00 += off.mUnk_00;
                     pos.mUnk_04 += off.mUnk_04;
                 } else {
-                    *(struct Unk020031ac *) &pos = *(struct Unk020031ac *) a2;
+                    *(struct Unk020031ac *) &pos = *a2;
                 }
                 func_ov002_020df30c(data_ov002_0211fa48[i].mUnk_02, *(struct Unk020031ac *) &pos, 0);
             }
         }
-        sub->mUnk_1b3 = 2;
-        *((u8 *) this + 0x502) = 1;
+        sub->mUnk_160.mUnk_53 = 2;
+        mUnk_350.mUnk_160.mUnk_52 = 1;
     } else if (sub->mUnk_f0[a1].mUnk_04 != 0x10) {
         sub->mUnk_f0[a1].mUnk_02 = 0;
         sub->mUnk_f0[a1].mUnk_04 = 0x10;

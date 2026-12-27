@@ -133,14 +133,13 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_02101bac.h"
 
-void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2) {
-    s32 (***v1)(...);
+void func_ov002_020dabcc(IFieldSystemEventListener **a0, s32 a1, void *a2) {
+    IFieldSystemEventListener *v1 = *a0;
 
-    v1 = *a0;
     if (!v1) {
         return;
     }
-    (*(*v1))(v1, a1, a2);
+    v1->func_v0(a1, (s32) a2);
 }
 
 CFieldColorFilter::CFieldColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {

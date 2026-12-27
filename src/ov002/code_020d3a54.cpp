@@ -119,7 +119,7 @@ s32 CFieldTargetLineHandle::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
 
 s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     mUnk_a8 = 0;
-    func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 3, this);
+    func_ov002_020dabcc(& a1->mUnk_1df8, 3, this);
     return 1;
 }
 

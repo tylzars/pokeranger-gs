@@ -54,7 +54,7 @@ CCommuFieldTargetClearState::CCommuFieldTargetClearState() {}
 void CCommuFieldTargetClearState::func_v0(CFieldContext *a1) {
     func_ov002_021123ac();
     mUnk_08 = a1->mUnk_1f20;
-    *(IFieldSystemEventListener **) &a1->mUnk_1df8 = this;
+    a1->mUnk_1df8 = this;
     func_ov002_021123dc();
 }
 

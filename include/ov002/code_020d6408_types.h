@@ -864,7 +864,7 @@ public:
     /* 0c50 */ struct CLargeBmpMapBase mUnk_c50;
     /* 1dcc */ CFieldColorFilter mUnk_1dcc;
     /* 1df4 */ struct UnkStruct_020f8854 *mUnk_1df4;
-    /* 1df8 */ class CFieldTargetClearState *mUnk_1df8;
+    /* 1df8 */ class IFieldSystemEventListener *mUnk_1df8;
     /* 1dfc */ struct CActorDataManage mUnk_1dfc;
     /* 1e34 */ struct CActorDataManage mUnk_1e34;
     /* 1e6c */ struct CActorDataManage mUnk_1e6c;
