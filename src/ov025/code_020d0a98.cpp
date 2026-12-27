@@ -2,6 +2,7 @@
 #include "ov025/code_020d00c0_ov025.h"
 #include "ov002/code_020e6f90.h"
 #include "main/code_0206149c.h"
+#include "main/scene_ids.h"
 
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0) {
     return (CDoubleScreenObject *) data_ov025_020d2b10.mUnk_12c.mUnk_1c->FindActor(a0 | 0x10000000);
@@ -67,7 +68,7 @@ s32 func_ov025_020d0ba8(s32 *a0) {
     s32 v1;
 
     v1 = *a0;
-    data_ov025_020d2b10.mUnk_12c.mUnk_10 = 0x1a;
+    data_ov025_020d2b10.mUnk_12c.mUnk_10 = SCENE_ID_SKY_TO_FIELD;
     (*&data_020bd518) = v1;
     return 0;
 }

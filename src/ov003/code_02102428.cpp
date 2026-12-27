@@ -44,6 +44,7 @@
 #include "ov002/code_020d2f50.h"
 #include "ov003/code_021198c8.h"
 #include "fx_mtx44.h"
+#include "main/scene_ids.h"
 
 Unk020c20cc data_ov003_0211c9c8[241] = {
     (Unk020c20cc) func_ov003_0210229c,
@@ -309,7 +310,7 @@ s32 func_ov003_02102428(s32 *a0) {
 
     v2 = a0[0];
     v1 = data_ov003_02123148;
-    v1->mUnk_e50 = 0x18;
+    v1->mUnk_e50 = SCENE_ID_SKY_GAME;
     sp0.mUnk_00 = ((Unkov003_02102428Y *) data_ov003_02122cd8[0].mUnk_104)->mUnk_00;
     v4 = *(s32 *) (&sp0) + 0x1100000;
     v3 = *(s32 *) ((u8 *) &sp0 + 8) + 0xcc0000;
@@ -331,7 +332,7 @@ s32 func_ov003_021024f0(s32 *a0) {
 
     v1 = *a0;
     v2 = (data_ov003_02123148);
-    v2->mUnk_e50 = 0x1a;
+    v2->mUnk_e50 = SCENE_ID_SKY_TO_FIELD;
     data_020bd518 = v1;
     v2->mUnk_e44 = 6;
     return 0;

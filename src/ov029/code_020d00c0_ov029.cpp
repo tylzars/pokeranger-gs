@@ -42,6 +42,7 @@
 #include "code_02074f54.h"
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 // each quest's list of the quests it needs; the first quest needs none and nothing reads its list
 s32 gFirstQuestList[1] = {-1};
@@ -303,7 +304,7 @@ s32 CMultiPlayToFieldScene::func_v2() {
             break;
         case 1:
             if (gScreenFaders.IsFading(0) == 0) {
-                return 1;
+                return SCENE_ID_FIELD;
             }
             break;
     }

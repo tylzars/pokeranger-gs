@@ -39,6 +39,7 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
+#include "main/scene_ids.h"
 
 void CCommuFieldGameOverState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
@@ -120,7 +121,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
             if (j >= 4) {
                 gCommuData.mSyncSteps[v2->GetAid()] = 0;
                 if (a1->mUnk_1f2c < 0) {
-                    a1->mUnk_1f2c = 0x2f;
+                    a1->mUnk_1f2c = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
                 }
                 mUnk_10 = 6;
             } else {
@@ -138,7 +139,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
             gCommuData.mSyncSteps[v1->GetAid()] = 0;
             gCommuData.mFailReason = 0xa;
             if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = 0x2f;
+                a1->mUnk_1f2c = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
             }
             mUnk_10 = 6;
             break;

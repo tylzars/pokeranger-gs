@@ -51,6 +51,7 @@
 #include "ov005/code_020d00c0_ov005.h"
 #include "main/code_0201ab68.h"
 #include "main/code_020218b4.h"
+#include "main/scene_ids.h"
 
 extern s32 data_ov026_020e6d60;
 
@@ -145,14 +146,14 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dafbc(s32 a1) {
             mUnk_10.SetButtonAnimation(0, 1, 1);
             mUnk_10.SetButtonAnimation(0, 2, 0);
             mUnk_10.SetComponentPosition(0, 7, 0x36, 0x27);
-            func_v27(0x20);
+            func_v27(SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK);
             break;
         case 2:
             func_020624f8(5);
             mUnk_10.SetButtonAnimation(0, v1, 0);
             mUnk_10.SetButtonAnimation(0, 2, v1);
             mUnk_10.SetComponentPosition(0, 7, 0x36, 0x57);
-            func_v27(0x23);
+            func_v27(SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER);
             break;
         case 0:
             func_020624f8(6);

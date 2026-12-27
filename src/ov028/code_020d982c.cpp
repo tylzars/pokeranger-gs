@@ -78,6 +78,7 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "main/scene_ids.h"
 
 CDemoGameTitleState::CDemoGameTitleState() {}
 
@@ -116,7 +117,7 @@ void CDemoGameTitleState::func_v1(CDemoContext *a1, s32 a2) {
     v1 = a1->mUnk_1d4;
     v2 = a1->mUnk_1d0;
     if (v1 < 0) {
-        v1 = 0x25;
+        v1 = SCENE_ID_DEMO;
     }
     if (v2 < 0) {
         a1->mUnk_1d0 = v1;

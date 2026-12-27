@@ -54,12 +54,13 @@
 #include "unk_virtuals.h"
 #include "registers.h"
 #include "main/code_0205b768.h"
+#include "main/scene_ids.h"
 
 s32 gLoadedOverlayId = -1;
 BOOL gIsWifiOverlayLoaded;
 
 void CreateSceneWithCaptureToFieldP(s32 sceneId) {
-    if (sceneId == 0x1b) {
+    if (sceneId == SCENE_ID_CAPTURE_TO_FIELD) {
         new CCaptureToFieldSceneP;
         return;
     }
@@ -127,233 +128,233 @@ s32 LoadOverlayAndGetHeapRange(s32 overlayId, void **heapStart, void **heapEnd, 
 }
 
 s32 CStartScene::GetSceneId() {
-    return 0;
+    return SCENE_ID_START;
 }
 
 s32 CFieldScene::GetSceneId() {
-    return 1;
+    return SCENE_ID_FIELD;
 }
 
 s32 CCaptureScene::GetSceneId() {
-    return 2;
+    return SCENE_ID_CAPTURE;
 }
 
 s32 CCommuWirelessScene::GetSceneId() {
-    return 3;
+    return SCENE_ID_COMMU_WIRELESS;
 }
 
 s32 CCommuCaptureScene::GetSceneId() {
-    return 4;
+    return SCENE_ID_COMMU_CAPTURE;
 }
 
 s32 CCommuField::GetSceneId() {
-    return 5;
+    return SCENE_ID_COMMU_FIELD;
 }
 
 s32 CCommuAreaChangeScene::GetSceneId() {
-    return 6;
+    return SCENE_ID_COMMU_AREA_CHANGE;
 }
 
 s32 CSignScene::GetSceneId() {
-    return 7;
+    return SCENE_ID_SIGN;
 }
 
 s32 CBrowserScene::GetSceneId() {
-    return 8;
+    return SCENE_ID_BROWSER;
 }
 
 s32 CDictionaryScene::GetSceneId() {
-    return 9;
+    return SCENE_ID_DICTIONARY;
 }
 
 s32 CMapScene::GetSceneId() {
-    return 0xa;
+    return SCENE_ID_MAP;
 }
 
 s32 CSubMap001Scene::GetSceneId() {
-    return 0xb;
+    return SCENE_ID_SUB_MAP_001;
 }
 
 s32 CSubMap002Scene::GetSceneId() {
-    return 0xc;
+    return SCENE_ID_SUB_MAP_002;
 }
 
 s32 CSubMap003Scene::GetSceneId() {
-    return 0xd;
+    return SCENE_ID_SUB_MAP_003;
 }
 
 s32 CMissionScene::GetSceneId() {
-    return 0xe;
+    return SCENE_ID_MISSION;
 }
 
 s32 CQuestScene::GetSceneId() {
-    return 0xf;
+    return SCENE_ID_QUEST;
 }
 
 s32 CPlayerStatusScene::GetSceneId() {
-    return 0x10;
+    return SCENE_ID_PLAYER_STATUS;
 }
 
 s32 CStylerCustomScene::GetSceneId() {
-    return 0x11;
+    return SCENE_ID_STYLER_CUSTOM;
 }
 
 s32 CSCustomTutoScene::GetSceneId() {
-    return 0x12;
+    return SCENE_ID_S_CUSTOM_TUTO;
 }
 
 s32 CReleaseScene::GetSceneId() {
-    return 0x13;
+    return SCENE_ID_RELEASE;
 }
 
 s32 CFieldMenuScene::GetSceneId() {
-    return 0x14;
+    return SCENE_ID_FIELD_MENU;
 }
 
 s32 CFieldMenuSuspendScene::GetSceneId() {
-    return 0x15;
+    return SCENE_ID_FIELD_MENU_SUSPEND;
 }
 
 s32 CWaterScene::GetSceneId() {
-    return 0x16;
+    return SCENE_ID_WATER;
 }
 
 s32 CSkyScene::GetSceneId() {
-    return 0x17;
+    return SCENE_ID_SKY;
 }
 
 s32 CSkyGameScene::GetSceneId() {
-    return 0x18;
+    return SCENE_ID_SKY_GAME;
 }
 
 s32 CDoubleScreenScene::GetSceneId() {
-    return 0x19;
+    return SCENE_ID_DOUBLE_SCREEN;
 }
 
 s32 CSkyToFieldScene::GetSceneId() {
-    return 0x1a;
+    return SCENE_ID_SKY_TO_FIELD;
 }
 
 s32 CCaptureToFieldScene::GetSceneId() {
-    return 0x1b;
+    return SCENE_ID_CAPTURE_TO_FIELD;
 }
 
 s32 CPlayerSelectScene::GetSceneId() {
-    return 0x1c;
+    return SCENE_ID_PLAYER_SELECT;
 }
 
 s32 CNameEntryScene::GetSceneId() {
-    return 0x1d;
+    return SCENE_ID_NAME_ENTRY;
 }
 
 s32 CNameEntryUsScene::GetSceneId() {
-    return 0x1e;
+    return SCENE_ID_NAME_ENTRY_US;
 }
 
 s32 CStaffrollScene::GetSceneId() {
-    return 0x1f;
+    return SCENE_ID_STAFFROLL;
 }
 
 s32 CMultiPlayDeokisisCheckScene::GetSceneId() {
-    return 0x20;
+    return SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK;
 }
 
 s32 CMultiPlayModeSelectScene::GetSceneId() {
-    return 0x21;
+    return SCENE_ID_MULTI_PLAY_MODE_SELECT;
 }
 
 s32 CMultiPlayQuestSelectLeaderScene::GetSceneId() {
-    return 0x22;
+    return SCENE_ID_MULTI_PLAY_QUEST_SELECT_LEADER;
 }
 
 s32 CMultiPlayQuestSelectMemberScene::GetSceneId() {
-    return 0x23;
+    return SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER;
 }
 
 s32 CMultiPlayPartnerSelectScene::GetSceneId() {
-    return 0x24;
+    return SCENE_ID_MULTI_PLAY_PARTNER_SELECT;
 }
 
 s32 CDemoScene::GetSceneId() {
-    return 0x25;
+    return SCENE_ID_DEMO;
 }
 
 s32 CMultiPlayLevelUpScene::GetSceneId() {
-    return 0x26;
+    return SCENE_ID_MULTI_PLAY_LEVEL_UP;
 }
 
 s32 CMultiPlayQuestResultScene::GetSceneId() {
-    return 0x27;
+    return SCENE_ID_MULTI_PLAY_QUEST_RESULT;
 }
 
 s32 CMultiPlayTradeScene::GetSceneId() {
-    return 0x28;
+    return SCENE_ID_MULTI_PLAY_TRADE;
 }
 
 s32 CBossProduceScene::GetSceneId() {
-    return 0x29;
+    return SCENE_ID_BOSS_PRODUCE;
 }
 
 s32 CMultiPlayQuestDictionaryScene::GetSceneId() {
-    return 0x2a;
+    return SCENE_ID_MULTI_PLAY_QUEST_DICTIONARY;
 }
 
 s32 CRangerNetScene::GetSceneId() {
-    return 0x2b;
+    return SCENE_ID_RANGER_NET;
 }
 
 s32 CGameTitleScene::GetSceneId() {
-    return 0x2c;
+    return SCENE_ID_GAME_TITLE;
 }
 
 s32 CCommuWaitingRoom::GetSceneId() {
-    return 0x2d;
+    return SCENE_ID_COMMU_WAITING_ROOM;
 }
 
 s32 CMultiPlayQuestStartScene::GetSceneId() {
-    return 0x2e;
+    return SCENE_ID_MULTI_PLAY_QUEST_START;
 }
 
 s32 CMultiPlayQuestFailureScene::GetSceneId() {
-    return 0x2f;
+    return SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
 }
 
 s32 CMultiPlayToFieldScene::GetSceneId() {
-    return 0x30;
+    return SCENE_ID_MULTI_PLAY_TO_FIELD;
 }
 
 s32 CSignMemoScene::GetSceneId() {
-    return 0x31;
+    return SCENE_ID_SIGN_MEMO;
 }
 
 s32 CSignListScene::GetSceneId() {
-    return 0x32;
+    return SCENE_ID_SIGN_LIST;
 }
 
 s32 CSaveBetweenChaptersScene::GetSceneId() {
-    return 0x33;
+    return SCENE_ID_SAVE_BETWEEN_CHAPTERS;
 }
 
 s32 CSignRegisterScene::GetSceneId() {
-    return 0x34;
+    return SCENE_ID_SIGN_REGISTER;
 }
 
 s32 CDownloadMissionStartScene::GetSceneId() {
-    return 0x35;
+    return SCENE_ID_DOWNLOAD_MISSION_START;
 }
 
 s32 CDownloadMissionRestartScene::GetSceneId() {
-    return 0x36;
+    return SCENE_ID_DOWNLOAD_MISSION_RESTART;
 }
 
 s32 CDownloadMissionEndScene::GetSceneId() {
-    return 0x37;
+    return SCENE_ID_DOWNLOAD_MISSION_END;
 }
 
 s32 CCommuErrorMessageScene::GetSceneId() {
-    return 0x38;
+    return SCENE_ID_COMMU_ERROR_MESSAGE;
 }
 
 s32 CRetryScene::GetSceneId() {
-    return 0x39;
+    return SCENE_ID_RETRY;
 }

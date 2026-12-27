@@ -91,6 +91,7 @@
 #include "ov003/code_020d0c58.h"
 #include "code_02069274.h"
 #include "registers.h"
+#include "main/scene_ids.h"
 
 PaletteCrossFade::PaletteCrossFade() {}
 
@@ -252,7 +253,7 @@ s32 func_ov003_021023c8(s32 *a0) {
     s32 v4 = a0[2];
     CSkyContext *v1 = data_ov003_02123148;
 
-    v1->mUnk_e50 = 0x17;
+    v1->mUnk_e50 = SCENE_ID_SKY;
     func_ov003_021023c8_inline_j(v2, v3, v4, v5);
     v1->mUnk_e44 = 6;
     return 0;

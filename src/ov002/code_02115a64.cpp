@@ -5,6 +5,7 @@
 #include "ov002/code_020db61c.h"
 #include "main/code_02003060.h"
 #include "main/code_02005e20.h"
+#include "main/scene_ids.h"
 
 typedef s32 (*FN)(...);
 
@@ -105,7 +106,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
     if (!func_ov002_02115b1c_inline((Vec3 *) v2->GetPosition())) {
         return 0;
     }
-    func_ov002_02116240(0x2d);
+    func_ov002_02116240(SCENE_ID_COMMU_WAITING_ROOM);
     return 1;
 }
 
@@ -152,7 +153,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115e64(CFieldContext *a1, CCommuDataMan
         gCommuData.mStartMemberMask = a2->GetConnectedMask();
         gMessageWindow.CloseMessageWindow();
         v2[v1] = 1;
-        func_ov002_02116240(6);
+        func_ov002_02116240(SCENE_ID_COMMU_AREA_CHANGE);
         return 1;
     }
     if (!gCommuData.mIsStartRequested) {
@@ -173,7 +174,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115f34(void *a1, CCommuDataManager *a2)
     if (v1 < 4) {
         return 0;
     }
-    func_ov002_02116240(6);
+    func_ov002_02116240(SCENE_ID_COMMU_AREA_CHANGE);
     return 1;
 }
 
@@ -183,7 +184,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115fa8(CFieldContext *a1) {
         return 0;
     }
     gMessageWindow.CloseMessageWindow();
-    func_ov002_02116240(0x2d);
+    func_ov002_02116240(SCENE_ID_COMMU_WAITING_ROOM);
     return 1;
 }
 
@@ -196,7 +197,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115ffc(CFieldContext *a1, CCommuDataMan
     if (v1->IsFading(0) || v1->IsFading(1)) {
         return 0;
     }
-    if (mUnk_94 != 0x2d && mUnk_94 != 0x2f) {
+    if (mUnk_94 != SCENE_ID_COMMU_WAITING_ROOM && mUnk_94 != SCENE_ID_MULTI_PLAY_QUEST_FAILURE) {
         if (a2->IsDisconnected()) {
             gCommuData.mExitKind = 1;
         } else if (!a2->GetAid() && a2->CountConnected() <= 1) {
@@ -224,7 +225,7 @@ s32 CCommuWaitingRoomState::func_ov002_021160d8(CFieldContext *a1, CCommuDataMan
         return 0;
     }
     v1 = mUnk_94;
-    if (v1 != 0x2d && v1 != 0x2f) {
+    if (v1 != SCENE_ID_COMMU_WAITING_ROOM && v1 != SCENE_ID_MULTI_PLAY_QUEST_FAILURE) {
         gCommuData.mUseWireless = 0;
         SetPowerManageMode(POWER_MANAGE_SLEEP);
     }

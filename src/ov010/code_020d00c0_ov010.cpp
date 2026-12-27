@@ -40,6 +40,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
 #include "ov010/code_020d12d4.h"
+#include "main/scene_ids.h"
 
 CMapScene::CMapScene() {
     gSoundManager.func_02021d7c();
@@ -374,9 +375,9 @@ s32 CMapScene::func_v2() {
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             if (mUnk_2458 == 0) {
-                mUnk_2454 = 0x14;
+                mUnk_2454 = SCENE_ID_FIELD_MENU;
             } else {
-                mUnk_2454 = 8;
+                mUnk_2454 = SCENE_ID_BROWSER;
             }
             return -2;
         }
@@ -387,15 +388,15 @@ s32 CMapScene::func_v2() {
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             if (mUnk_2458 == 0) {
-                mUnk_2454 = 0x14;
+                mUnk_2454 = SCENE_ID_FIELD_MENU;
             } else {
-                mUnk_2454 = 8;
+                mUnk_2454 = SCENE_ID_BROWSER;
             }
             return -2;
         }
     }
     if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
-        if (mUnk_2454 == 0x14) {
+        if (mUnk_2454 == SCENE_ID_FIELD_MENU) {
             data_020bd32c.func_0205c4b0(0, 6);
         }
         return mUnk_2454;
@@ -436,7 +437,7 @@ s32 CMapScene::func_ov010_020d12d4() {
                 gScreenFaders.StartFadeOut(1, 30, 1);
                 mUnk_10 = 5;
                 v1->StartSeqArc(230);
-                mUnk_2454 = 11;
+                mUnk_2454 = SCENE_ID_SUB_MAP_001;
             }
             break;
         case 1:
@@ -453,7 +454,7 @@ s32 CMapScene::func_ov010_020d12d4() {
                 gScreenFaders.StartFadeOut(1, 30, 1);
                 mUnk_10 = 5;
                 v1->StartSeqArc(230);
-                mUnk_2454 = 12;
+                mUnk_2454 = SCENE_ID_SUB_MAP_002;
             }
             break;
         case 2:
@@ -478,7 +479,7 @@ s32 CMapScene::func_ov010_020d12d4() {
                 gScreenFaders.StartFadeOut(1, 30, 1);
                 mUnk_10 = 5;
                 v1->StartSeqArc(230);
-                mUnk_2454 = 13;
+                mUnk_2454 = SCENE_ID_SUB_MAP_003;
             }
             break;
         case 4:

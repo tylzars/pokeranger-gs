@@ -78,6 +78,7 @@
 #include "ov026/code_020e1f38.h"
 #include "ov026/code_020e2a08_ov026.h"
 #include "main/code_0201ab68.h"
+#include "main/scene_ids.h"
 
 CMultiPlayQuestResultScene::CMultiPlayQuestResultScene()
     : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_23c8(0), mUnk_23dc(0), mUnk_23e0(0), mUnk_23e4(0), mUnk_23e8(1),
@@ -650,7 +651,7 @@ void CMultiPlayQuestResultScene::func_v24() {
                     if (gCommuDataManager != NULL && gCommuDataManager->IsDisconnected()) {
                         gCommuData.mExitKind = 3;
                     }
-                    func_v27(40);
+                    func_v27(SCENE_ID_MULTI_PLAY_TRADE);
                 } else {
                     func_v27(-3);
                 }

@@ -28,6 +28,7 @@
 #include "main/code_0202271c.h"
 #include "main/code_020218b4.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 CWaterInfoState data_ov023_020dafe8;
 
@@ -144,7 +145,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
                     GXS_SetVisiblePlane(8);
                     a1->mUnk_1850 = 2;
                 } else if (a1->mUnk_1858 < 0) {
-                    a1->mUnk_1858 = 0x1a;
+                    a1->mUnk_1858 = SCENE_ID_SKY_TO_FIELD;
                 }
             }
             break;

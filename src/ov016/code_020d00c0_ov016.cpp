@@ -52,6 +52,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_0201c47c.h"
 #include "main/code_02062d28.h"
+#include "main/scene_ids.h"
 
 CFieldMenuScene::CFieldMenuScene() {
     SoundManager *v1 = &gSoundManager;
@@ -292,7 +293,7 @@ s32 CFieldMenuScene::func_v2() {
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 2, 1, 2);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                 t->StartSeqArc(0xe6);
-                mUnk_24e4 = 16;
+                mUnk_24e4 = SCENE_ID_PLAYER_STATUS;
                 break;
             case 1:
                 mUnk_14.QueueScreenCopy(0, 3);
@@ -301,7 +302,7 @@ s32 CFieldMenuScene::func_v2() {
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 3, 1, 2);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                 t->StartSeqArc(0xe6);
-                mUnk_24e4 = 19;
+                mUnk_24e4 = SCENE_ID_RELEASE;
                 break;
             case 2:
                 if (mUnk_24e8) {
@@ -312,7 +313,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->StartSeqArc(0xe6);
                     data_020bd32c.func_0205c43c(0x21, 0);
-                    mUnk_24e4 = 17;
+                    mUnk_24e4 = SCENE_ID_STYLER_CUSTOM;
                 } else {
                     t->StartSeqArc(0xe1);
                 }
@@ -325,7 +326,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 5, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->StartSeqArc(0xe6);
-                    mUnk_24e4 = 49;
+                    mUnk_24e4 = SCENE_ID_SIGN_MEMO;
                 } else {
                     t->StartSeqArc(0xe1);
                 }
@@ -338,7 +339,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 6, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->StartSeqArc(0xe6);
-                    mUnk_24e4 = 15;
+                    mUnk_24e4 = SCENE_ID_QUEST;
                 } else {
                     t->StartSeqArc(0xe1);
                 }
@@ -352,7 +353,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     data_020bd32c.func_0205c4b0(0, 0);
                     t->StartSeqArc(0xe6);
-                    mUnk_24e4 = 8;
+                    mUnk_24e4 = SCENE_ID_BROWSER;
                 } else {
                     t->StartSeqArc(0xe1);
                 }
@@ -366,7 +367,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     data_020bd32c.func_0205c4b0(0, 0);
                     t->StartSeqArc(0xe6);
-                    mUnk_24e4 = 10;
+                    mUnk_24e4 = SCENE_ID_MAP;
                 } else {
                     t->StartSeqArc(0xe1);
                 }
@@ -379,7 +380,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 9, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->StartSeqArc(0xe6);
-                    mUnk_24e4 = 9;
+                    mUnk_24e4 = SCENE_ID_DICTIONARY;
                 } else {
                     t->StartSeqArc(0xe1);
                 }
@@ -391,17 +392,17 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.PrintLabelText(0, 19, r->GetMessage(0x010000e5, 8), 41, 7, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline3(0, 10, 0, 1);
                     t->StartSeqArc(0xe6);
-                    mUnk_24e4 = 21;
+                    mUnk_24e4 = SCENE_ID_FIELD_MENU_SUSPEND;
                 }
                 break;
             case 9:
                 t->StartSeqArc(0xe7);
                 mUnk_14.SetButtonAnimation(0, 0, 1);
-                mUnk_24e4 = 1;
+                mUnk_24e4 = SCENE_ID_FIELD;
                 break;
         }
         if (mUnk_24e4 != -2) {
-            if (mUnk_24e4 == 1) {
+            if (mUnk_24e4 == SCENE_ID_FIELD) {
                 t->StopSeq(30);
             }
             gScreenFaders.StartFadeOut(0, 30, 1);

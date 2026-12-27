@@ -51,6 +51,7 @@
 #include "ov002/code_020e18b4.h"
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408_types.h"
+#include "main/scene_ids.h"
 
 CFieldToEventSkyState data_ov002_02129024;
 
@@ -62,7 +63,7 @@ void CFieldToEventSkyState::func_v4(CFieldContext *a1) {}
 
 void CFieldToEventSkyState::Proc(CFieldContext *a1, s32 a2) {
     if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = 0x18;
+        a1->mUnk_1f2c = SCENE_ID_SKY_GAME;
     }
 }
 

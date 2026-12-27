@@ -66,6 +66,7 @@
 #include "ov002/code_020db61c.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
+#include "main/scene_ids.h"
 
 void CCommuFieldToCaptureState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
@@ -131,7 +132,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = 4;
+                a1->mUnk_1f2c = SCENE_ID_COMMU_CAPTURE;
             }
             mUnk_10 = 5;
             break;
@@ -140,7 +141,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = 4;
+                a1->mUnk_1f2c = SCENE_ID_COMMU_CAPTURE;
             }
             mUnk_10 = 5;
             break;

@@ -46,6 +46,7 @@
 #include "ov002/code_020db61c.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
+#include "main/scene_ids.h"
 
 CCommuFieldAreaChangeState data_ov002_0212c8e0;
 
@@ -87,7 +88,7 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 8;
         case 8:
             if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = 6;
+                a1->mUnk_1f2c = SCENE_ID_COMMU_AREA_CHANGE;
             }
             break;
     }

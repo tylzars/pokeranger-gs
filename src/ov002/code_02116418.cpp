@@ -100,6 +100,7 @@
 #include "main/code_02022000.h"
 #include "ov002/code_0211bfe4.h"
 #include "main/code_02062d28.h"
+#include "main/scene_ids.h"
 
 typedef s32 (*FN)(...);
 
@@ -349,10 +350,10 @@ s32 CReleaseScene::func_v2() {
     }
     if (mUnk_10 == 5 && !gScreenFaders.IsFading(0)) {
         if (mUnk_18 == 8) {
-            return 1;
+            return SCENE_ID_FIELD;
         }
         data_020bd32c.func_0205c4b0(0, 1);
-        return 20;
+        return SCENE_ID_FIELD_MENU;
     }
     return -2;
 }

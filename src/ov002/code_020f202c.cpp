@@ -37,6 +37,7 @@
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
+#include "main/scene_ids.h"
 
 static inline s32 has020f1a(ActorIterator *p) {
     return p->mIndex >= 0;
@@ -116,7 +117,7 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     CCommuDataManager *v7;
 
     v1 = CFieldTargetObject::func_v33(0);
-    if (v1 != 0 && gGameSystem.GetSceneId() == 3 && (v2 = data_ov002_021260e0)) {
+    if (v1 != 0 && gGameSystem.GetSceneId() == SCENE_ID_COMMU_WIRELESS && (v2 = data_ov002_021260e0)) {
         v3 = GetPosition();
         v4 = v2;
         v5 = v4->func_v11(-1);

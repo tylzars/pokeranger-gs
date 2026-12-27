@@ -7,187 +7,188 @@
 #include "main/code_02047974.h"
 #include "ov016/code_020d00c0_ov016.h"
 #include "ov020/code_020d11f0.h"
+#include "main/scene_ids.h"
 
 CScene *CreateScene(s32 sceneId) {
     CScene *scene = NULL;
 
     switch (sceneId) {
-        case 0:
+        case SCENE_ID_START:
             scene = new CStartScene();
             break;
-        case 1:
+        case SCENE_ID_FIELD:
             scene = new CFieldScene();
             break;
-        case 2:
+        case SCENE_ID_CAPTURE:
             scene = new CCaptureScene();
             break;
-        case 3: {
+        case SCENE_ID_COMMU_WIRELESS: {
             s32 previousHeap = GetCurrentHeap();
             SetCurrentHeap(1);
             scene = new CCommuWirelessScene();
             SetCurrentHeap(previousHeap);
             break;
         }
-        case 4:
+        case SCENE_ID_COMMU_CAPTURE:
             scene = new CCommuCaptureScene();
             break;
-        case 5:
+        case SCENE_ID_COMMU_FIELD:
             scene = new CCommuField();
             break;
-        case 6:
+        case SCENE_ID_COMMU_AREA_CHANGE:
             scene = new CCommuAreaChangeScene();
             break;
-        case 7:
+        case SCENE_ID_SIGN:
             scene = new CSignScene();
             break;
-        case 8:
+        case SCENE_ID_BROWSER:
             scene = new CBrowserScene();
             break;
-        case 9:
+        case SCENE_ID_DICTIONARY:
             scene = new CDictionaryScene();
             break;
-        case 0xa:
+        case SCENE_ID_MAP:
             scene = new CMapScene();
             break;
-        case 0xb:
+        case SCENE_ID_SUB_MAP_001:
             scene = new CSubMap001Scene();
             break;
-        case 0xc:
+        case SCENE_ID_SUB_MAP_002:
             scene = new CSubMap002Scene();
             break;
-        case 0xd:
+        case SCENE_ID_SUB_MAP_003:
             scene = new CSubMap003Scene();
             break;
-        case 0xe:
+        case SCENE_ID_MISSION:
             scene = new CMissionScene();
             break;
-        case 0xf:
+        case SCENE_ID_QUEST:
             scene = new CQuestScene();
             break;
-        case 0x10:
+        case SCENE_ID_PLAYER_STATUS:
             scene = new CPlayerStatusScene();
             break;
-        case 0x11:
+        case SCENE_ID_STYLER_CUSTOM:
             scene = new CStylerCustomScene();
             break;
-        case 0x12:
+        case SCENE_ID_S_CUSTOM_TUTO:
             scene = new CSCustomTutoScene();
             break;
-        case 0x13:
+        case SCENE_ID_RELEASE:
             scene = new CReleaseScene();
             break;
-        case 0x14:
+        case SCENE_ID_FIELD_MENU:
             scene = new CFieldMenuScene();
             break;
-        case 0x15:
+        case SCENE_ID_FIELD_MENU_SUSPEND:
             scene = new CFieldMenuSuspendScene();
             break;
-        case 0x16:
+        case SCENE_ID_WATER:
             scene = new CWaterScene();
             break;
-        case 0x17:
+        case SCENE_ID_SKY:
             scene = new CSkyScene();
             break;
-        case 0x18:
+        case SCENE_ID_SKY_GAME:
             scene = new CSkyGameScene();
             break;
-        case 0x19:
+        case SCENE_ID_DOUBLE_SCREEN:
             scene = new CDoubleScreenScene();
             break;
-        case 0x1a:
+        case SCENE_ID_SKY_TO_FIELD:
             scene = new CSkyToFieldScene();
             break;
-        case 0x1b:
+        case SCENE_ID_CAPTURE_TO_FIELD:
             scene = new CCaptureToFieldScene();
             break;
-        case 0x1c:
+        case SCENE_ID_PLAYER_SELECT:
             scene = new CPlayerSelectScene();
             break;
-        case 0x1d:
+        case SCENE_ID_NAME_ENTRY:
             scene = new CNameEntryScene();
             break;
-        case 0x1e:
+        case SCENE_ID_NAME_ENTRY_US:
             scene = new CNameEntryUsScene();
             break;
-        case 0x1f:
+        case SCENE_ID_STAFFROLL:
             scene = new CStaffrollScene();
             break;
-        case 0x20:
+        case SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK:
             scene = new CMultiPlayDeokisisCheckScene();
             break;
-        case 0x21:
+        case SCENE_ID_MULTI_PLAY_MODE_SELECT:
             scene = new CMultiPlayModeSelectScene();
             break;
-        case 0x22:
+        case SCENE_ID_MULTI_PLAY_QUEST_SELECT_LEADER:
             scene = new CMultiPlayQuestSelectLeaderScene();
             break;
-        case 0x23:
+        case SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER:
             scene = new CMultiPlayQuestSelectMemberScene();
             break;
-        case 0x24:
+        case SCENE_ID_MULTI_PLAY_PARTNER_SELECT:
             scene = new CMultiPlayPartnerSelectScene();
             break;
-        case 0x25:
+        case SCENE_ID_DEMO:
             scene = new CDemoScene();
             break;
-        case 0x26:
+        case SCENE_ID_MULTI_PLAY_LEVEL_UP:
             scene = new CMultiPlayLevelUpScene();
             break;
-        case 0x27:
+        case SCENE_ID_MULTI_PLAY_QUEST_RESULT:
             scene = new CMultiPlayQuestResultScene();
             break;
-        case 0x28:
+        case SCENE_ID_MULTI_PLAY_TRADE:
             scene = new CMultiPlayTradeScene();
             break;
-        case 0x29:
+        case SCENE_ID_BOSS_PRODUCE:
             scene = new CBossProduceScene();
             break;
-        case 0x2a:
+        case SCENE_ID_MULTI_PLAY_QUEST_DICTIONARY:
             scene = new CMultiPlayQuestDictionaryScene();
             break;
-        case 0x2b:
+        case SCENE_ID_RANGER_NET:
             scene = new CRangerNetScene();
             break;
-        case 0x2c:
+        case SCENE_ID_GAME_TITLE:
             scene = new CGameTitleScene();
             break;
-        case 0x2d:
+        case SCENE_ID_COMMU_WAITING_ROOM:
             scene = new CCommuWaitingRoom();
             break;
-        case 0x2e:
+        case SCENE_ID_MULTI_PLAY_QUEST_START:
             scene = new CMultiPlayQuestStartScene();
             break;
-        case 0x2f:
+        case SCENE_ID_MULTI_PLAY_QUEST_FAILURE:
             scene = new CMultiPlayQuestFailureScene();
             break;
-        case 0x30:
+        case SCENE_ID_MULTI_PLAY_TO_FIELD:
             scene = new CMultiPlayToFieldScene();
             break;
-        case 0x31:
+        case SCENE_ID_SIGN_MEMO:
             scene = new CSignMemoScene();
             break;
-        case 0x32:
+        case SCENE_ID_SIGN_LIST:
             scene = new CSignListScene();
             break;
-        case 0x33:
+        case SCENE_ID_SAVE_BETWEEN_CHAPTERS:
             scene = new CSaveBetweenChaptersScene();
             break;
-        case 0x34:
+        case SCENE_ID_SIGN_REGISTER:
             scene = new CSignRegisterScene();
             break;
-        case 0x35:
+        case SCENE_ID_DOWNLOAD_MISSION_START:
             scene = new CDownloadMissionStartScene();
             break;
-        case 0x36:
+        case SCENE_ID_DOWNLOAD_MISSION_RESTART:
             scene = new CDownloadMissionRestartScene();
             break;
-        case 0x37:
+        case SCENE_ID_DOWNLOAD_MISSION_END:
             scene = new CDownloadMissionEndScene();
             break;
-        case 0x38:
+        case SCENE_ID_COMMU_ERROR_MESSAGE:
             scene = new CCommuErrorMessageScene();
             break;
-        case 0x39:
+        case SCENE_ID_RETRY:
             scene = new CRetryScene();
             break;
     }

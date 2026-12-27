@@ -31,6 +31,7 @@
 #include "code_02074f54.h"
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 void CRetryScene::LoadResource() {
     CRetryScene *a0 = this;
@@ -63,7 +64,7 @@ void CRetryScene::LoadResource() {
     b0.UnloadPaletteFile();
     v2 = v1 != 0 ? 5 : 0;
     a0->mUnk_10 = v2;
-    a0->mUnk_14 = 0x25;
+    a0->mUnk_14 = SCENE_ID_DEMO;
     a0->mUnk_18 = 0;
 }
 
@@ -119,9 +120,9 @@ s32 CRetryScene::func_v2() {
         case 3:
             if (v1->IsMessageActive() == 0 && v1->UpdateChoice() == 0) {
                 if (v1->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    mUnk_14 = 1;
+                    mUnk_14 = SCENE_ID_FIELD;
                 } else {
-                    mUnk_14 = 0x25;
+                    mUnk_14 = SCENE_ID_DEMO;
                 }
                 v1->CloseMessageWindow();
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
@@ -131,7 +132,7 @@ s32 CRetryScene::func_v2() {
             break;
         case 5:
             if (gScreenFaders.IsFading(0) == 0 && gScreenFaders.IsFading(1) == 0) {
-                if (mUnk_14 == 1) {
+                if (mUnk_14 == SCENE_ID_FIELD) {
                     data_020bd32c.func_0205e8b0();
                 }
                 return mUnk_14;
@@ -160,7 +161,7 @@ s32 CRetryScene::func_v2() {
                 if (mUnk_18 <= 1) {
                     mUnk_10 = 0;
                 } else {
-                    mUnk_14 = 0x25;
+                    mUnk_14 = SCENE_ID_DEMO;
                     gScreenFaders.StartFadeOut(0, 0x1e, 1);
                     gScreenFaders.StartFadeOut(1, 0x1e, 1);
                     mUnk_10 = 5;

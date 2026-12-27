@@ -78,6 +78,7 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "main/scene_ids.h"
 
 CDemoContinueState::CDemoContinueState() {}
 
@@ -178,7 +179,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
                     if (param_1->mUnk_664 != 0) {
                         param_1->mUnk_1c4 = 9;
                     } else if (param_1->mUnk_1d0 < 0) {
-                        param_1->mUnk_1d0 = 0x36;
+                        param_1->mUnk_1d0 = SCENE_ID_DOWNLOAD_MISSION_RESTART;
                     }
                 } else {
                     param_1->mUnk_1c4 = 2;

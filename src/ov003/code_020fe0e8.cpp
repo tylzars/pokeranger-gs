@@ -58,6 +58,7 @@
 #include "ov003/code_021198c8.h"
 #include "ov003/code_020feb94.h"
 #include "main/code_0200ce30.h"
+#include "main/scene_ids.h"
 
 struct Unkov003_0212281c {
     Unkov003_0212281c() {}
@@ -418,9 +419,9 @@ s32 CCommuCaptureScene::func_v2() {
             func_ov003_020feb84();
             gCommuData.mUnk_f94 = v8;
         }
-        return 5;
+        return SCENE_ID_COMMU_FIELD;
     }
-    if (v1 == 1) {
+    if (v1 == SCENE_ID_FIELD) {
         func_ov003_020feb84();
         ((s32(*)(s32, s32))(s32) SetRequest)(1, 0);
         v10 = func_ov003_020feb84()->GetAid();

@@ -51,6 +51,7 @@
 #include "ov002/code_020e18b4.h"
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408_types.h"
+#include "main/scene_ids.h"
 
 CFieldRestartState data_ov002_02129040;
 
@@ -78,7 +79,7 @@ void CFieldRestartState::Proc(CFieldContext *a1, s32 a2) {
         return;
     }
     if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = 1;
+        a1->mUnk_1f2c = SCENE_ID_FIELD;
     }
 }
 

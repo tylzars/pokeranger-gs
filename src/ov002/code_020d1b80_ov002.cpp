@@ -69,6 +69,7 @@
 #include "ov002/code_0211d97c.h"
 #include "ov002/code_0211e628.h"
 #include "ov002/code_0211f2f8.h"
+#include "main/scene_ids.h"
 
 extern "C" void _ZN12Unk02064f0cZC1Ev(void *self);
 
@@ -173,7 +174,7 @@ void CFieldScene::LoadResource() {
         mUnk_14->func_ov002_020d8568(f, h, 0);
         func_ov002_020d1cec_inline(7);
         e->func_0205c5c8();
-    } else if (mPrevSceneId == 7) {
+    } else if (mPrevSceneId == SCENE_ID_SIGN) {
         s32 v;
         switch (data_020bd2ac.func_0204efd4()) {
             case 0:
@@ -285,10 +286,10 @@ void CFieldScene::LoadResource() {
         e->mUnk_08_0 = 0;
     }
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_3) {
-        mUnk_14->func_ov002_020d9f5c(mPrevSceneId == 26);
+        mUnk_14->func_ov002_020d9f5c(mPrevSceneId == SCENE_ID_SKY_TO_FIELD);
     }
-    if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_3 || mPrevSceneId == 26 || mPrevSceneId == 48 ||
-        data_020bd32c.func_0205c3a4_inline()->mUnk_00_11) {
+    if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_3 || mPrevSceneId == SCENE_ID_SKY_TO_FIELD ||
+        mPrevSceneId == SCENE_ID_MULTI_PLAY_TO_FIELD || data_020bd32c.func_0205c3a4_inline()->mUnk_00_11) {
         e->func_0205c668();
         mUnk_14->mUnk_2048.func_ov002_02105abc();
         data_020bd32c.func_0205c3a4_inline()->mUnk_00_3 = 1;
@@ -397,7 +398,7 @@ void CFieldScene::ReleaseResource() {
     mUnk_14->func_v3();
     mUnk_14 = 0;
     func_0206515c();
-    if (data_ov002_021260e0->mUnk_1f2c != 0x29) {
+    if (data_ov002_021260e0->mUnk_1f2c != SCENE_ID_BOSS_PRODUCE) {
         gSoundManager.StopSeq(0x14);
     }
     gMessageWindow.ReleaseMessageWindow();
@@ -439,7 +440,7 @@ s32 CFieldScene::func_v2() {
             func_0205cfc8(d, i, e->GetPosition());
         }
     }
-    if (r == 3) {
+    if (r == SCENE_ID_COMMU_WIRELESS) {
         _ZN12Unk02064f0cZC1Ev(&data_020c1c74);
     }
     if (r != -2) {

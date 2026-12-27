@@ -56,6 +56,7 @@
 #include "main/code_0200ab40.h"
 #include "ov008/code_020d3f9c_ov008.h"
 #include "main/code_020218b4.h"
+#include "main/scene_ids.h"
 
 CBrowserScene::CBrowserScene() {
     gSoundManager.func_02021d7c();
@@ -368,7 +369,7 @@ s32 CBrowserScene::func_v2() {
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 5;
-                mUnk_2bd4 = 0x14;
+                mUnk_2bd4 = SCENE_ID_FIELD_MENU;
                 mUnk_2c.SetScrollListEnabled(0);
                 return -2;
         }
@@ -379,7 +380,7 @@ s32 CBrowserScene::func_v2() {
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
-            mUnk_2bd4 = 0x14;
+            mUnk_2bd4 = SCENE_ID_FIELD_MENU;
             mUnk_2c.SetScrollListEnabled(0);
             return -2;
         }
@@ -429,7 +430,7 @@ s32 CBrowserScene::func_v2() {
         }
     }
     if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
-        if (mUnk_2bd4 == 0x14) {
+        if (mUnk_2bd4 == SCENE_ID_FIELD_MENU) {
             data_020bd32c.func_0205c4b0(0, 5);
         } else {
             data_020bd32c.func_0205c4b0(0, (s16) (mUnk_2b94 + 1));
@@ -1298,7 +1299,7 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 5;
-                mUnk_2bd4 = 0xa;
+                mUnk_2bd4 = SCENE_ID_MAP;
                 mUnk_2c.SetScrollListEnabled(0);
                 return 1;
             }
@@ -1311,7 +1312,7 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
-            mUnk_2bd4 = 0xa;
+            mUnk_2bd4 = SCENE_ID_MAP;
             mUnk_2c.SetScrollListEnabled(0);
             return 1;
         }

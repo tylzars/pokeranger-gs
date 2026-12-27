@@ -39,6 +39,7 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
+#include "main/scene_ids.h"
 
 void CCommuFieldClearState::func_v0(CFieldContext *a1) {
     if (gCommuData.mExitKind == 2) {
@@ -105,7 +106,7 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             gCommuData.mSyncSteps[v1->GetAid()] = 0;
             if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = 0x27;
+                a1->mUnk_1f2c = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
             mUnk_10 = 8;
             break;
@@ -121,7 +122,7 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             gCommuData.mSyncSteps[v1->GetAid()] = 0;
             if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = 0x27;
+                a1->mUnk_1f2c = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
             mUnk_10 = 8;
             break;

@@ -100,6 +100,7 @@ const struct Unk0209c53c data_0209c53c[59] = {{8, 0x280, 0xc0, "sGetOffFly"},
 s32 data_020bd518;
 
 #include "main/code_0205c3a4.h"
+#include "main/scene_ids.h"
 s32 CSkyToFieldScene::func_v2() {
     const struct Unk0209c53c *e = &data_0209c53c[*&data_020bd518];
     data_020bd32c.func_0205c3a4_inline()->mUnk_2c = e->mUnk_00;
@@ -113,5 +114,5 @@ s32 CSkyToFieldScene::func_v2() {
     } else {
         data_020bd32c.func_0205c5c8();
     }
-    return 1;
+    return SCENE_ID_FIELD;
 }

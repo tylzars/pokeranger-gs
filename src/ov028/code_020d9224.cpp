@@ -78,6 +78,7 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "main/scene_ids.h"
 
 CDemoMenuState::CDemoMenuState() {}
 
@@ -186,7 +187,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
                     switch (mUnk_0c.mUnk_28c) {
                         case 0:
                             if (a1->mUnk_1d0 < 0) {
-                                a1->mUnk_1d0 = 1;
+                                a1->mUnk_1d0 = SCENE_ID_FIELD;
                             }
                             data_020bd32c.func_0205eb48();
                             break;
@@ -194,13 +195,13 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
                             data_020bd32c.func_0205bd10();
                             gSoundManager.ResetSavedStates();
                             if (a1->mUnk_1d0 < 0) {
-                                a1->mUnk_1d0 = 0x1c;
+                                a1->mUnk_1d0 = SCENE_ID_PLAYER_SELECT;
                             }
                             data_020bd32c.func_0205eb48();
                             break;
                         case 2:
                             if (a1->mUnk_1d0 < 0) {
-                                a1->mUnk_1d0 = 0x2b;
+                                a1->mUnk_1d0 = SCENE_ID_RANGER_NET;
                             }
                             break;
                     }

@@ -9,6 +9,7 @@
 #include "fixed_vector_operations.h"
 #include "fx_vec.h"
 #include "code_0207112c.h"
+#include "main/scene_ids.h"
 
 void Unkov028_020dd714::func_ov028_020d2e74(s32 a1, Vec3 *a2) {
     mUnk_00 = mUnk_00 | 1;
@@ -175,7 +176,7 @@ s32 func_ov028_020d3354(s32 *a0) {
     s32 v1;
 
     v1 = *a0;
-    data_ov028_020dd700->mUnk_1d4 = 0x1a;
+    data_ov028_020dd700->mUnk_1d4 = SCENE_ID_SKY_TO_FIELD;
     *&data_020bd518 = v1;
     return 0;
 }

@@ -38,6 +38,7 @@
 #include "main/code_02004398.h"
 #include "main/code_0205b768.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 void CDownloadMissionEndScene::LoadResource() {
     Unk020bd32c *v2 = &data_020bd32c;
@@ -198,7 +199,7 @@ s32 CDownloadMissionEndScene::func_v2() {
             break;
         case 5:
             if (gScreenFaders.IsFading(0) == 0) {
-                return 0x25;
+                return SCENE_ID_DEMO;
             }
             break;
         case 6:
@@ -228,7 +229,7 @@ s32 CDownloadMissionEndScene::func_v2() {
             break;
         case 11:
             if (gScreenFaders.IsFading(0) == 0 && gScreenFaders.IsFading(1) == 0) {
-                return 0x25;
+                return SCENE_ID_DEMO;
             }
             break;
     }

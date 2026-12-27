@@ -1,5 +1,6 @@
 #include "main/code_0203d9bc.h"
 #include "main/code_0203e6e4.h"
+#include "main/scene_ids.h"
 
 extern "C" char SDK_OVERLAY_OV001_ID[];
 extern "C" char SDK_OVERLAY_OV002_ID[];
@@ -39,178 +40,178 @@ s32 LoadSceneOverlayAndGetHeapRange(s32 sceneId, void **heapStart, void **heapEn
 
     v1 = 0;
     switch (sceneId) {
-        case 0:
+        case SCENE_ID_START:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV001_ID, heapStart, heapEnd, v1);
             break;
-        case 1:
+        case SCENE_ID_FIELD:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV002_ID, heapStart, heapEnd, v1);
             break;
-        case 2:
+        case SCENE_ID_CAPTURE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV003_ID, heapStart, heapEnd, v1);
             break;
-        case 3:
+        case SCENE_ID_COMMU_WIRELESS:
             v1 = LoadOverlayAndGetHeapRange(v1 - 1, heapStart, heapEnd, v1);
             break;
-        case 4:
+        case SCENE_ID_COMMU_CAPTURE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV003_ID, heapStart, heapEnd, v1);
             break;
-        case 5:
+        case SCENE_ID_COMMU_FIELD:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV002_ID, heapStart, heapEnd, v1);
             break;
-        case 6:
+        case SCENE_ID_COMMU_AREA_CHANGE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV005_ID, heapStart, heapEnd, v1);
             break;
-        case 7:
+        case SCENE_ID_SIGN:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV007_ID, heapStart, heapEnd, v1);
             break;
-        case 8:
+        case SCENE_ID_BROWSER:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV008_ID, heapStart, heapEnd, v1);
             break;
-        case 9:
+        case SCENE_ID_DICTIONARY:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV009_ID, heapStart, heapEnd, v1);
             break;
-        case 0xa:
+        case SCENE_ID_MAP:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV010_ID, heapStart, heapEnd, v1);
             break;
-        case 0xb:
+        case SCENE_ID_SUB_MAP_001:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV011_ID, heapStart, heapEnd, v1);
             break;
-        case 0xc:
+        case SCENE_ID_SUB_MAP_002:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV012_ID, heapStart, heapEnd, v1);
             break;
-        case 0xd:
+        case SCENE_ID_SUB_MAP_003:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV013_ID, heapStart, heapEnd, v1);
             break;
-        case 0xe:
+        case SCENE_ID_MISSION:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV014_ID, heapStart, heapEnd, v1);
             break;
-        case 0xf:
+        case SCENE_ID_QUEST:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV015_ID, heapStart, heapEnd, v1);
             break;
-        case 0x10:
+        case SCENE_ID_PLAYER_STATUS:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV017_ID, heapStart, heapEnd, v1);
             break;
-        case 0x11:
+        case SCENE_ID_STYLER_CUSTOM:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV018_ID, heapStart, heapEnd, v1);
             break;
-        case 0x12:
+        case SCENE_ID_S_CUSTOM_TUTO:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV019_ID, heapStart, heapEnd, v1);
             break;
-        case 0x13:
+        case SCENE_ID_RELEASE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV002_ID, heapStart, heapEnd, v1);
             break;
-        case 0x14:
+        case SCENE_ID_FIELD_MENU:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV016_ID, heapStart, heapEnd, v1);
             break;
-        case 0x15:
+        case SCENE_ID_FIELD_MENU_SUSPEND:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV016_ID, heapStart, heapEnd, v1);
             break;
-        case 0x16:
+        case SCENE_ID_WATER:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV023_ID, heapStart, heapEnd, v1);
             break;
-        case 0x17:
+        case SCENE_ID_SKY:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV003_ID, heapStart, heapEnd, v1);
             break;
-        case 0x18:
+        case SCENE_ID_SKY_GAME:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV003_ID, heapStart, heapEnd, v1);
             break;
-        case 0x19:
+        case SCENE_ID_DOUBLE_SCREEN:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV025_ID, heapStart, heapEnd, v1);
             break;
-        case 0x1a:
+        case SCENE_ID_SKY_TO_FIELD:
             v1 = LoadOverlayAndGetHeapRange(v1 - 1, heapStart, heapEnd, v1);
             break;
-        case 0x1b:
+        case SCENE_ID_CAPTURE_TO_FIELD:
             v1 = LoadOverlayAndGetHeapRange(v1 - 1, heapStart, heapEnd, v1);
             break;
-        case 0x1c:
+        case SCENE_ID_PLAYER_SELECT:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV024_ID, heapStart, heapEnd, v1);
             break;
-        case 0x1d:
+        case SCENE_ID_NAME_ENTRY:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV020_ID, heapStart, heapEnd, v1);
             break;
-        case 0x1e:
+        case SCENE_ID_NAME_ENTRY_US:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV021_ID, heapStart, heapEnd, v1);
             break;
-        case 0x1f:
+        case SCENE_ID_STAFFROLL:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV003_ID, heapStart, heapEnd, v1);
             break;
-        case 0x20:
+        case SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x21:
+        case SCENE_ID_MULTI_PLAY_MODE_SELECT:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x22:
+        case SCENE_ID_MULTI_PLAY_QUEST_SELECT_LEADER:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x23:
+        case SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x24:
+        case SCENE_ID_MULTI_PLAY_PARTNER_SELECT:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x25:
+        case SCENE_ID_DEMO:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV028_ID, heapStart, heapEnd, v1);
             break;
-        case 0x26:
+        case SCENE_ID_MULTI_PLAY_LEVEL_UP:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x27:
+        case SCENE_ID_MULTI_PLAY_QUEST_RESULT:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x28:
+        case SCENE_ID_MULTI_PLAY_TRADE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x29:
+        case SCENE_ID_BOSS_PRODUCE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV022_ID, heapStart, heapEnd, v1);
             break;
-        case 0x2a:
+        case SCENE_ID_MULTI_PLAY_QUEST_DICTIONARY:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x2b:
+        case SCENE_ID_RANGER_NET:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV027_ID, heapStart, heapEnd, TRUE);
             break;
-        case 0x2c:
+        case SCENE_ID_GAME_TITLE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV028_ID, heapStart, heapEnd, v1);
             break;
-        case 0x2d:
+        case SCENE_ID_COMMU_WAITING_ROOM:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV002_ID, heapStart, heapEnd, v1);
             break;
-        case 0x2e:
+        case SCENE_ID_MULTI_PLAY_QUEST_START:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x2f:
+        case SCENE_ID_MULTI_PLAY_QUEST_FAILURE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV026_ID, heapStart, heapEnd, v1);
             break;
-        case 0x30:
+        case SCENE_ID_MULTI_PLAY_TO_FIELD:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV029_ID, heapStart, heapEnd, v1);
             break;
-        case 0x31:
+        case SCENE_ID_SIGN_MEMO:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV030_ID, heapStart, heapEnd, v1);
             break;
-        case 0x32:
+        case SCENE_ID_SIGN_LIST:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV030_ID, heapStart, heapEnd, v1);
             break;
-        case 0x33:
+        case SCENE_ID_SAVE_BETWEEN_CHAPTERS:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV031_ID, heapStart, heapEnd, v1);
             break;
-        case 0x34:
+        case SCENE_ID_SIGN_REGISTER:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV030_ID, heapStart, heapEnd, v1);
             break;
-        case 0x35:
+        case SCENE_ID_DOWNLOAD_MISSION_START:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV032_ID, heapStart, heapEnd, v1);
             break;
-        case 0x36:
+        case SCENE_ID_DOWNLOAD_MISSION_RESTART:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV032_ID, heapStart, heapEnd, v1);
             break;
-        case 0x37:
+        case SCENE_ID_DOWNLOAD_MISSION_END:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV032_ID, heapStart, heapEnd, v1);
             break;
-        case 0x38:
+        case SCENE_ID_COMMU_ERROR_MESSAGE:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV006_ID, heapStart, heapEnd, v1);
             break;
-        case 0x39:
+        case SCENE_ID_RETRY:
             v1 = LoadOverlayAndGetHeapRange((s32) SDK_OVERLAY_OV033_ID, heapStart, heapEnd, v1);
             break;
     }

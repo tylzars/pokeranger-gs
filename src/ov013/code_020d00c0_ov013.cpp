@@ -39,6 +39,7 @@
 #include "main/code_0205c43c.h"
 #include "main/code_0200148c.h"
 #include "main/code_020218b4.h"
+#include "main/scene_ids.h"
 
 CSubMap003Scene::CSubMap003Scene() {
     gSoundManager.func_02021d7c();
@@ -279,7 +280,7 @@ s32 CSubMap003Scene::func_v2() {
         }
     }
     if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
-        return 0xa;
+        return SCENE_ID_MAP;
     }
     return -2;
 }

@@ -28,6 +28,7 @@
 #include "main/code_0202271c.h"
 #include "main/code_020218b4.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 struct Unkov023_020d10d0 {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
@@ -101,7 +102,7 @@ void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
                 return;
             }
             if (param_1->mUnk_1858 < 0) {
-                param_1->mUnk_1858 = 0x39;
+                param_1->mUnk_1858 = SCENE_ID_RETRY;
             }
             break;
     }

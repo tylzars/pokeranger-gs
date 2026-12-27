@@ -77,6 +77,7 @@
 #include "ov002/code_020fa5ac.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020f99b4.h"
+#include "main/scene_ids.h"
 
 CCommuContext::~CCommuContext() {
     if (mUnk_5698) {
@@ -204,7 +205,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         if (v4 == i) {
             mUnk_128 = p;
             p->mUnk_7c0 = &mUnk_b0;
-            if (gCommuField != NULL && *v10 == 0 && gCommuField->mPrevSceneId == 4) {
+            if (gCommuField != NULL && *v10 == 0 && gCommuField->mPrevSceneId == SCENE_ID_COMMU_CAPTURE) {
                 p->mUnk_848 = 120;
             }
         } else {
@@ -1181,7 +1182,7 @@ void CCommuContext::func_ov002_0210fc08() {
         if (gCommuData.mQuestState == 2) {
             SetLocalCommand(v2, 0, 0);
         } else if (mUnk_1f2c < 0) {
-            mUnk_1f2c = 4;
+            mUnk_1f2c = SCENE_ID_COMMU_CAPTURE;
         }
         return;
     }

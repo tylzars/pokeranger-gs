@@ -38,6 +38,7 @@
 #include "ov003/code_021018e4.h"
 #include "ov002/code_0211bfe4.h"
 #include "ov002/code_0211d97c.h"
+#include "main/scene_ids.h"
 
 Unk020c20cc data_ov002_02125d3c[78] = {
     (Unk020c20cc) func_ov002_0211cc28, (Unk020c20cc) func_ov002_0211cc70, (Unk020c20cc) func_ov002_0211ccb8,
@@ -332,7 +333,7 @@ s32 func_ov002_0211d118(s32 *a0) {
     data_020bd504.mUnk_00 = *a0;
     if (v1) {
         if (v1->mUnk_1f2c < 0) {
-            v1->mUnk_1f2c = 0x16;
+            v1->mUnk_1f2c = SCENE_ID_WATER;
         }
     }
     return 0;
@@ -707,7 +708,7 @@ s32 func_ov002_0211d91c(s32 *a0) {
     if (v2) {
         gSoloQuestId = v1;
         if (v2->mUnk_1f2c < 0) {
-            v2->mUnk_1f2c = 3;
+            v2->mUnk_1f2c = SCENE_ID_COMMU_WIRELESS;
         }
     }
     return 0;

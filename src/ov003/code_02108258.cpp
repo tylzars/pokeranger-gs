@@ -47,6 +47,7 @@
 #include "unk_virtuals.h"
 #include "ov003/code_02107494.h"
 #include "ov003/code_020f37b8.h"
+#include "main/scene_ids.h"
 
 CSkyExitState data_ov003_021258bc;
 
@@ -64,7 +65,7 @@ void CSkyExitState::Proc(CSkyContext *a1, s32 a2) {
     }
     v1 = a1->mUnk_e50;
     if (v1 < 0) {
-        v1 = 0x39;
+        v1 = SCENE_ID_RETRY;
     }
     a1->func_ov003_02101ba4();
     if (a1->mUnk_e4c < 0) {

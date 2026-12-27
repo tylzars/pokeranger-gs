@@ -53,6 +53,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_0201c47c.h"
 #include "main/code_02062d28.h"
+#include "main/scene_ids.h"
 
 CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
     mUnk_2398.func_0205f6d4(&mUnk_10);
@@ -131,7 +132,7 @@ s32 CFieldMenuSuspendScene::func_v2() {
         }
         if (v1 == 2 && gScreenFaders.IsFading(0) == 0) {
             data_020bd32c.func_0205c4b0(0, 8);
-            return 0x14;
+            return SCENE_ID_FIELD_MENU;
         }
     }
     return -2;

@@ -84,6 +84,7 @@
 #include "main/code_0204e55c.h"
 #include "main/code_0205d0e8.h"
 #include "ov002/code_020db61c.h"
+#include "main/scene_ids.h"
 
 CFieldToCaptureState data_ov002_02128ae0;
 CFieldToCaptureStateP data_ov002_02128ae8;
@@ -113,7 +114,7 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     v1 = a1;
     v1->mUnk_1f64 = 0xcbaff;
     v2 = &gCaptureData.mSetup;
-    v2->mUnk_08 = 0x1b;
+    v2->mUnk_08 = SCENE_ID_CAPTURE_TO_FIELD;
     v4 = &data_020bd32c;
     v6 = &gCaptureData;
     if (v2->mUnk_02 == 0xffff) {
@@ -188,7 +189,7 @@ void CFieldToCaptureState::func_v4(CFieldContext *a1) {}
 
 void CFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = 0x29;
+        a1->mUnk_1f2c = SCENE_ID_BOSS_PRODUCE;
     }
 }
 

@@ -61,6 +61,7 @@
 #include "main/code_02019e94.h"
 #include "main/code_0201a78c.h"
 #include "main/code_02016d6c.h"
+#include "main/scene_ids.h"
 
 u8 data_ov007_020d24fc[16] = "LoadResource";
 
@@ -425,7 +426,7 @@ s32 CSignScene::func_v2() {
                 return mUnk_5a5c;
             }
             data_020bd32c.func_0205c43c(31, 1);
-            return 50;
+            return SCENE_ID_SIGN_LIST;
         }
     }
     if (func_ov007_020d12a4() == -2) {

@@ -41,6 +41,7 @@
 #include "main/code_0202271c.h"
 #include "main/code_0205c43c.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 CPlayerStatusScene::CPlayerStatusScene() {
     gSoundManager.func_02021d7c();
@@ -416,7 +417,7 @@ s32 CPlayerStatusScene::func_v2() {
         func_ov017_020d1b34();
     } else if (v2 == 5 && gScreenFaders.IsFading(0) == 0) {
         data_020bd32c.func_0205c4b0(0, 0);
-        return 0x14;
+        return SCENE_ID_FIELD_MENU;
     }
     return -2;
 }

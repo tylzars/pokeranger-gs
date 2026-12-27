@@ -38,6 +38,7 @@
 #include "code_02079c48.h"
 #include "main/code_0201ab68.h"
 #include "unk_virtuals.h"
+#include "main/scene_ids.h"
 
 struct Unk02022610;
 s32 IsFading(Unk02022610 *a0, s32 a1);
@@ -238,7 +239,7 @@ s32 CDictionaryScene::func_v2() {
     }
     if (v3 == 5 && gScreenFaders.IsFading(0) == 0) {
         data_020bd32c.func_0205c4b0(0, 7);
-        return 0x14;
+        return SCENE_ID_FIELD_MENU;
     }
     return -2;
 }

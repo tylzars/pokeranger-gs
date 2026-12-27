@@ -37,6 +37,7 @@
 #include "main/code_02009000.h"
 #include "unk_virtuals.h"
 #include "unk_plain_types.h"
+#include "main/scene_ids.h"
 
 static inline s32 func_02061940_inline(s32 a) {
     switch (a) {
@@ -108,9 +109,9 @@ s32 CCaptureToFieldScene::func_v2() {
         }
         d->func_0205d3ac(s->mUnk_05);
         Set3e(s->mUnk_07);
-        return d->func_0205cbb4(func_02061940_inline(v1)) >= 8 ? 0x13 : 1;
+        return d->func_0205cbb4(func_02061940_inline(v1)) >= 8 ? SCENE_ID_RELEASE : SCENE_ID_FIELD;
     }
-    return 1;
+    return SCENE_ID_FIELD;
 }
 
 s32 CCaptureToFieldSceneP::func_v2() {
@@ -146,5 +147,5 @@ s32 CCaptureToFieldSceneP::func_v2() {
         v6 = &data_020bd32c;
         v6->mUnk_00->mUnk_3e[v6->mUnk_04].mUnk_00 = 0;
     }
-    return 1;
+    return SCENE_ID_FIELD;
 }

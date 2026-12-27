@@ -29,6 +29,7 @@
 #include "ov003/code_02105720.h"
 #include "ov003/code_0210c32c.h"
 #include "ov003/code_02114138.h"
+#include "main/scene_ids.h"
 
 void CSkyPlayerControl::func_v0(CSkyContext *a1) {
     s32 v1;
@@ -233,7 +234,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         data_020bd518 = b->mUnk_cdc;
         gSoundManager.StartSeqArc(0x1c8);
         a1->mUnk_222c &= 0x7fffffff;
-        a1->mUnk_e50 = 0x1a;
+        a1->mUnk_e50 = SCENE_ID_SKY_TO_FIELD;
         a1->mUnk_1fd0.func_ov003_0210576c("descent");
     } else if (func_ov003_0210e3a4_inline(b, 0x1000) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {

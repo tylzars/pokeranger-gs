@@ -51,6 +51,7 @@
 #include "ov002/code_020e18b4.h"
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408_types.h"
+#include "main/scene_ids.h"
 
 CFieldToSignState data_ov002_02128fc0;
 
@@ -142,7 +143,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             data_ov002_02126138.func_v5(mUnk_10);
             a1->mUnk_1ea4.DeleteAllData();
             if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = 7;
+                a1->mUnk_1f2c = SCENE_ID_SIGN;
             }
             break;
     }

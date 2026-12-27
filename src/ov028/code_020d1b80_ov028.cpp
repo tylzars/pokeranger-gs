@@ -11,6 +11,7 @@
 #include "gx_inlines.h"
 #include "code_02094ec4.h"
 #include "main/code_0206149c.h"
+#include "main/scene_ids.h"
 
 s32 func_ov028_020d1b80(s32 (*a0)()) {
     if (a0 != 0) {
@@ -155,7 +156,7 @@ s32 CDemoScene::func_ov028_020d20b8(CDemoContext *a1, s32 a2) {
     v8 = a1->mUnk_1d0;
     if (v8 >= 0) {
         v2 = v8;
-        if (v8 == 1 || v8 == 0x1c || v8 == 0x36) {
+        if (v8 == SCENE_ID_FIELD || v8 == SCENE_ID_PLAYER_SELECT || v8 == SCENE_ID_DOWNLOAD_MISSION_RESTART) {
             data_020bd32c.func_0205e8b0();
         }
     }

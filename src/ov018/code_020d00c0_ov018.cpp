@@ -48,6 +48,7 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0201c000.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 CStylerCustomScene::CStylerCustomScene() {
     mUnk_23b8 = &gSoundManager;
@@ -268,10 +269,10 @@ s32 CStylerCustomScene::func_v2() {
                     data_020bd32c.func_0205d734(5, mUnk_244c);
                     data_020bd32c.func_0205d734(6, mUnk_2450);
                     data_020bd32c.func_0205d448(mUnk_2454);
-                    return 1;
+                    return SCENE_ID_FIELD;
                 }
                 data_020bd32c.func_0205c4b0(0, 2);
-                return 0x14;
+                return SCENE_ID_FIELD_MENU;
             }
             break;
     }

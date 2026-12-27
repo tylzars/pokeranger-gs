@@ -4,6 +4,7 @@
 #include "main/code_0200df78.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02000b98.h"
+#include "main/scene_ids.h"
 
 CSCustomTutoScene::CSCustomTutoScene() {}
 
@@ -16,7 +17,7 @@ void CSCustomTutoScene::LoadResource() {}
 void CSCustomTutoScene::ReleaseResource() {}
 
 s32 CSCustomTutoScene::func_v2() {
-    return 1;
+    return SCENE_ID_FIELD;
 }
 
 void CSCustomTutoScene::func_v3() {}

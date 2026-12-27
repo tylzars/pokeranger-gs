@@ -82,6 +82,7 @@
 #include "ov002/code_021160d8.h"
 #include "main/code_0203e000.h"
 #include "main/code_02008470.h"
+#include "main/scene_ids.h"
 
 CSignMemoListState data_ov030_020d5eec;
 
@@ -248,10 +249,10 @@ void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
                 if (v6 == 1) {
                     data_020bd32c.func_0205c4b0(0, 3);
                     if (a1->mUnk_60 < 0) {
-                        a1->mUnk_60 = 0x14;
+                        a1->mUnk_60 = SCENE_ID_FIELD_MENU;
                     }
                 } else if (a1->mUnk_60 < 0) {
-                    a1->mUnk_60 = 7;
+                    a1->mUnk_60 = SCENE_ID_SIGN;
                 }
             }
             break;

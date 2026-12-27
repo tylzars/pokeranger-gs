@@ -34,6 +34,7 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 static inline void setPosition(Vec2 *pos, s32 x, s32 y) {
     pos->mX = x;
@@ -71,7 +72,7 @@ void CDownloadMissionStartScene::LoadResource() {
 void CDownloadMissionStartScene::ReleaseResource() {}
 
 s32 CDownloadMissionStartScene::func_v2() {
-    return 1;
+    return SCENE_ID_FIELD;
 }
 
 void CDownloadMissionStartScene::func_v3() {}

@@ -6,6 +6,7 @@
 #include "main/code_0201cfa4.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0200148c.h"
+#include "main/scene_ids.h"
 
 CMissionScene::CMissionScene() {}
 
@@ -18,7 +19,7 @@ void CMissionScene::LoadResource() {}
 void CMissionScene::ReleaseResource() {}
 
 s32 CMissionScene::func_v2() {
-    return (u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0 ? 1 : -2;
+    return (u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0 ? SCENE_ID_FIELD : -2;
 }
 
 void CMissionScene::func_v3() {}

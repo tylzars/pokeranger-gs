@@ -67,6 +67,7 @@
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "ov026/code_020e606c.h"
+#include "main/scene_ids.h"
 
 CMultiPlayLevelUpScene::CMultiPlayLevelUpScene() : CMultiPlayMenuScene(1), mUnk_23c4(-1), mUnk_23c8(0) {
     mUnk_2434 = 4;
@@ -113,7 +114,7 @@ void CMultiPlayLevelUpScene::func_v14(s32 a1) {
             s32 v5 = a0->mUnk_23cc.func_ov026_020d7c08();
             data_020bd32c.func_0205c3a4_inline()->mUnk_18c6 = v5;
             data_ov026_020e6d60 = 0;
-            a0->func_v27(1);
+            a0->func_v27(SCENE_ID_FIELD);
             break;
         case 3:
             if (a0->mUnk_24a0 == 0) {

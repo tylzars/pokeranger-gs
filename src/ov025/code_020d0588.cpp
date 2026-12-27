@@ -43,6 +43,7 @@
 #include "main/code_02006ae4.h"
 #include "main/code_0206149c.h"
 #include "unk_virtuals.h"
+#include "main/scene_ids.h"
 
 class CDoubleScreenContext *data_ov025_020d2b00;
 
@@ -105,7 +106,7 @@ void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
         v1 = mUnk_12c.mUnk_10;
         v2 = mUnk_12c.mUnk_0c;
         if (v1 < 0) {
-            v1 = 0x25;
+            v1 = SCENE_ID_DEMO;
         }
         if (v2 < 0) {
             mUnk_12c.mUnk_0c = v1;

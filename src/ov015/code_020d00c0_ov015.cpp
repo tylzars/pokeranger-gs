@@ -40,6 +40,7 @@
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
+#include "main/scene_ids.h"
 
 CQuestScene::CQuestScene() {
     gSoundManager.func_02021d7c();
@@ -324,7 +325,7 @@ s32 CQuestScene::func_v2() {
     }
     if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
         data_020bd32c.func_0205c4b0(0, 4);
-        return 0x14;
+        return SCENE_ID_FIELD_MENU;
     }
     return -2;
 }

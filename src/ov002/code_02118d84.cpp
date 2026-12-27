@@ -93,6 +93,7 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 #include "main/code_02010000.h"
+#include "main/scene_ids.h"
 
 Unk020c20cc data_ov002_02125860[296] = {
     (Unk020c20cc) func_ov002_02118680,         (Unk020c20cc) func_ov002_0211869c, (Unk020c20cc) func_ov002_021186bc,
@@ -1572,7 +1573,7 @@ s32 func_ov002_0211a8c4(s32 *a0) {
         v4->func_0205c3a4_inline()->mUnk_32 = v1;
         v4->func_0205c4b0(0, (s16) v3);
         if (v2->mUnk_1f2c < 0) {
-            v2->mUnk_1f2c = 0x33;
+            v2->mUnk_1f2c = SCENE_ID_SAVE_BETWEEN_CHAPTERS;
         }
     }
     return 0;
@@ -1887,7 +1888,7 @@ s32 func_ov002_0211b32c(char **a0) {
     data_020bd2ac.func_0204efdc(v1->func_v20());
     v2 = data_ov002_021260e0;
     if (v2->mUnk_1f2c < 0) {
-        v2->mUnk_1f2c = 7;
+        v2->mUnk_1f2c = SCENE_ID_SIGN;
     }
     return 0;
 }
@@ -1901,7 +1902,7 @@ s32 func_ov002_0211b390(char **a0) {
     data_020bd2ac.func_0204efdc(v1->func_v20());
     v2 = data_ov002_021260e0;
     if (v2->mUnk_1f2c < 0) {
-        v2->mUnk_1f2c = 7;
+        v2->mUnk_1f2c = SCENE_ID_SIGN;
     }
     return 0;
 }
@@ -1944,7 +1945,7 @@ s32 func_ov002_0211b4ac(s32 *a0) {
     v1 = data_ov002_021260e0;
     data_020bd51c.mUnk_00 = *a0;
     if (v1->mUnk_1f2c < 0) {
-        v1->mUnk_1f2c = 0x19;
+        v1->mUnk_1f2c = SCENE_ID_DOUBLE_SCREEN;
     }
     return 0;
 }
@@ -1956,7 +1957,7 @@ s32 func_ov002_0211b4e4(char **a0) {
     data_020bd32c.func_0205c43c(0x21, 1);
     v1 = data_ov002_021260e0;
     if (v1->mUnk_1f2c < 0) {
-        v1->mUnk_1f2c = 0x11;
+        v1->mUnk_1f2c = SCENE_ID_STYLER_CUSTOM;
     }
     return 0;
 }
@@ -1967,7 +1968,7 @@ s32 func_ov002_0211b534(char **a0) {
     data_020bd32c.func_0205c4d4(*a0, 1);
     v1 = data_ov002_021260e0;
     if (v1->mUnk_1f2c < 0) {
-        v1->mUnk_1f2c = 0x1e;
+        v1->mUnk_1f2c = SCENE_ID_NAME_ENTRY_US;
     }
     return 0;
 }
@@ -2052,7 +2053,7 @@ s32 func_ov002_0211b700(struct Unkov002_0211b700 *a0) {
     data_020bd2ac.func_0204efdc(v2->func_v20());
     v3 = data_ov002_021260e0;
     if (v3->mUnk_1f2c < 0) {
-        v3->mUnk_1f2c = 0x34;
+        v3->mUnk_1f2c = SCENE_ID_SIGN_REGISTER;
     }
     return 0;
 }
@@ -2069,7 +2070,7 @@ s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0) {
     data_020bd2ac.func_0204efdc(v2->func_v20());
     v3 = data_ov002_021260e0;
     if (v3->mUnk_1f2c < 0) {
-        v3->mUnk_1f2c = 0x34;
+        v3->mUnk_1f2c = SCENE_ID_SIGN_REGISTER;
     }
     return 0;
 }

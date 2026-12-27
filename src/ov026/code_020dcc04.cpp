@@ -87,6 +87,7 @@
 #include "main/code_0206149c.h"
 #include "code_0206ac44.h"
 #include "main/code_02060010.h"
+#include "main/scene_ids.h"
 
 CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
     : CMultiPlayTransmissionMenuScene(1), mUnk_23c8(0xa), mUnk_23cc(0), mUnk_23d0(0), mUnk_2420(0), mUnk_2422(0),
@@ -364,7 +365,7 @@ void CMultiPlayQuestStartScene::func_v24() {
                     gCommuData.mRequestArg = 0;
                 } else {
                     gCommuData.mHeaders[0].mPacketCounter = 0;
-                    func_v27(5);
+                    func_v27(SCENE_ID_COMMU_FIELD);
                 }
             } else {
                 mUnk_248c++;

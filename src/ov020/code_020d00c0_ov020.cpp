@@ -44,6 +44,7 @@
 #include "main/code_02004398.h"
 #include "code_02076ecc.h"
 #include "registers.h"
+#include "main/scene_ids.h"
 
 CNameEntryScene::CNameEntryScene() {
     gSoundManager.func_02021d7c();
@@ -361,7 +362,7 @@ s32 CNameEntryScene::func_v2() {
                 break;
         }
     } else if (mUnk_10 == 5 && !gScreenFaders.IsFading(0)) {
-        return 1;
+        return SCENE_ID_FIELD;
     }
     return -2;
 }

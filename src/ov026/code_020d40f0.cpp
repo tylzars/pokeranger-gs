@@ -63,6 +63,7 @@
 #include "ov026/code_020d70c8.h"
 #include "main/code_02019218.h"
 #include "fx_mtx44.h"
+#include "main/scene_ids.h"
 
 CMultiPlayPartnerSelectScene::CMultiPlayPartnerSelectScene()
     : CMultiPlayScrollMenuScene(0), mUnk_23dc(0), mUnk_23e0(0), mUnk_23e4(0), mUnk_23e8(0), mUnk_23ec(0), mUnk_23f0(-1),
@@ -451,7 +452,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
         data_020bd32c.func_0205c4b0(3, (s16) mUnk_23f0);
         data_020bd32c.func_0205c4b0(4, (s16) mUnk_23f4);
         data_020bd32c.func_0205c4b0(5, (s16) mUnk_23dc);
-        func_v27(0x26);
+        func_v27(SCENE_ID_MULTI_PLAY_LEVEL_UP);
     } else if (a1 == 1) {
         if (mUnk_23e8 <= 0) {
             return;
@@ -461,7 +462,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
         mUnk_10.SetComponentPosition(0, 0x11, 0xa0, 0xa9);
         data_020bd32c.func_0205e2f0(func_02062858(mUnk_23e0[mUnk_23dc]));
         func_ov026_020d664c();
-        func_v27(1);
+        func_v27(SCENE_ID_FIELD);
     } else if (a1 >= 2 && a1 <= 0xb) {
         if (a1 > 0xa) {
             return;

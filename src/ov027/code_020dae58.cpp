@@ -86,6 +86,7 @@
 #include "main/code_0201071c.h"
 #include "unk_virtuals.h"
 #include "fx_mtx44.h"
+#include "main/scene_ids.h"
 
 CRangerNetScene::CRangerNetScene()
     : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_23c8(0x1d), mUnk_23cc(0), mUnk_23e8(0), mUnk_23ec(0), mUnk_23f0(0),
@@ -1004,7 +1005,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 146:
         case 147:
             data_020bd32c.func_0205c3a4_inline()->mUnk_32 = a - 97;
-            func_v27(53);
+            func_v27(SCENE_ID_DOWNLOAD_MISSION_START);
             return;
         case 148:
         case 149:

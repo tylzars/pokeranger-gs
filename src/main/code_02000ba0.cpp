@@ -27,6 +27,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
 #include "card_rom_backup_access.h"
+#include "main/scene_ids.h"
 
 // The list of the blocks do_autoload copies and clears; the image has it behind the static data.
 extern u8 gAutoloadList[];
@@ -67,7 +68,7 @@ int main(void) {
     InitGameSystemParams();
     gGameSystemSetup.mGameSystem->InitSystem(&gGameSystemSetup.mParams);
     SetCurrentHeap(0);
-    gGameSystemSetup.mGameSystem->SetSceneCreatorAndFirstScene(CreateScene, 0);
+    gGameSystemSetup.mGameSystem->SetSceneCreatorAndFirstScene(CreateScene, SCENE_ID_START);
     gGameSystemSetup.mGameSystem->SetSceneHeapCallback(LoadSceneOverlayAndGetHeapRange);
     func_0205f0d0(data_020bd36c);
     SetCurrentHeap(2);

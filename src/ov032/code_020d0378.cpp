@@ -35,6 +35,7 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 void CDownloadMissionRestartScene::LoadResource() {
     u32 v1;
@@ -85,7 +86,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
     s32 v4;
 
     if (mUnk_14 < 0) {
-        return 1;
+        return SCENE_ID_FIELD;
     }
     v1 = &gMessageWindow;
     v1->Update();
@@ -124,7 +125,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             break;
         case 2:
             data_020bd32c.func_0205e8b0();
-            return 1;
+            return SCENE_ID_FIELD;
         case 3:
             GetBackupScript()->StartErase(mUnk_14 + 2);
             v1->StartMessage(0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
@@ -160,7 +161,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             break;
         case 0xa:
             if (gScreenFaders.IsFading(0) == 0 && gScreenFaders.IsFading(1) == 0) {
-                return 0x25;
+                return SCENE_ID_DEMO;
             }
             break;
     }

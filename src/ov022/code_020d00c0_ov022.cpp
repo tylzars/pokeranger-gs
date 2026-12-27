@@ -24,6 +24,7 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 CBossProduceScene::CBossProduceScene() {}
 
@@ -224,7 +225,7 @@ s32 CBossProduceScene::func_v2() {
             }
             case 5:
                 if (v1->IsStreamPlaying() == 0) {
-                    return 2;
+                    return SCENE_ID_CAPTURE;
                 }
                 break;
         }
@@ -273,10 +274,10 @@ s32 CBossProduceScene::func_v2() {
                 }
                 if (mUnk_18 == 35) {
                     if (mUnk_24 < 0) {
-                        return 2;
+                        return SCENE_ID_CAPTURE;
                     }
                     data_020bd32c.func_0205c4b0(0, (s16) mUnk_24);
-                    return 0x29;
+                    return SCENE_ID_BOSS_PRODUCE;
                 }
                 break;
             }

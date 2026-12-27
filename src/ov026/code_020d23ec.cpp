@@ -52,6 +52,7 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 #include "main/code_02008470.h"
+#include "main/scene_ids.h"
 
 CMultiPlayQuestDictionaryScene::CMultiPlayQuestDictionaryScene()
     : CMultiPlayScrollMenuScene(0), mUnk_23c8(3), mUnk_23cc(3), mUnk_23d8(0), mUnk_23ec(0), mUnk_23f0(0), mUnk_23f4(0),
@@ -477,7 +478,7 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3530(s32 a1) {
             func_020624f8(0xe7);
             mUnk_10.SetButtonAnimation(0, 0, 1);
             if (mUnk_23c8 == 0) {
-                func_v27(1);
+                func_v27(SCENE_ID_FIELD);
             } else {
                 func_ov026_020d3668(0);
             }

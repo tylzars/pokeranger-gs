@@ -52,6 +52,7 @@
 #include "ov005/code_020d00c0_ov005.h"
 #include "main/code_0201ab68.h"
 #include "main/code_020218b4.h"
+#include "main/scene_ids.h"
 
 extern s32 data_ov026_020e6d60;
 
@@ -189,7 +190,7 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
-            func_v27(0x22);
+            func_v27(SCENE_ID_MULTI_PLAY_QUEST_SELECT_LEADER);
             func_ov026_020daad0(10);
             break;
         case 10:

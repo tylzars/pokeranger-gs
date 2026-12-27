@@ -48,6 +48,7 @@
 #include "main/code_0200148c.h"
 #include "gx_inlines.h"
 #include "main/code_02010668.h"
+#include "main/scene_ids.h"
 
 extern u8 data_ov024_020d1230[];
 
@@ -305,7 +306,7 @@ s32 CPlayerSelectScene::func_v2() {
             if (gScreenFaders.IsFading(0) == 0) {
                 data_020bd32c.func_0205c3a4_inline()->mUnk_32 = 1;
                 data_020bd508.func_ov024_020d077c_inline(0, mUnk_68 * 2 + 1, 0x80, 0x60, 1);
-                return 0x18;
+                return SCENE_ID_SKY_GAME;
             }
             break;
     }

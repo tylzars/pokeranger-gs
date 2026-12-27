@@ -32,6 +32,7 @@
 
 #include "main/code_0202271c.h"
 #include "main/code_02003ca0.h"
+#include "main/scene_ids.h"
 
 extern class UnkStruct_020bd3f4 data_020bd3f4;
 static inline void Set31_(struct Vec2 *p, s32 a, s32 b) {
@@ -85,9 +86,9 @@ void CSaveBetweenChaptersScene::LoadResource() {
     gScreenFaders.StartFadeIn(1, 0, 1);
     mUnk_10 = 0;
     if (v1 == 0x2a && data_020bd32c.func_0205c418(0) == 0) {
-        mUnk_14 = 0x25;
+        mUnk_14 = SCENE_ID_DEMO;
     } else {
-        mUnk_14 = 1;
+        mUnk_14 = SCENE_ID_FIELD;
     }
 }
 

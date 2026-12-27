@@ -1,5 +1,6 @@
 #include "main/code_0204123c.h"
 #include "main/code_0206149c.h"
+#include "main/scene_ids.h"
 
 struct CaptureData gCaptureData;
 
@@ -18,7 +19,7 @@ void InitCaptureData(struct CaptureData *data) {
     data->mSetup.mTutorialIndex = i;
     data->mSetup.mMessageIndex = 1;
     data->mOutcome.mResult = i;
-    data->mSetup.mUnk_08 = 1;
+    data->mSetup.mUnk_08 = SCENE_ID_FIELD;
     for (; i < 4; i++) {
         data->mPlayers[i].mLevel = 1;
         data->mPlayers[i].mLevelPoints = 1;

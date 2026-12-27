@@ -29,6 +29,7 @@
 #include "main/code_0205ea50.h"
 #include "ov002/code_0210e584.h"
 #include "ov005/code_020d0f4c_ov005.h"
+#include "main/scene_ids.h"
 
 CCommuAreaChangeScene::CCommuAreaChangeScene() {
     mUnk_10 = 0;
@@ -405,7 +406,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
         case 12:
             gCommuData.mHeaders[0].mPacketCounter = 0;
             gCommuData.mIsTimerStarted = 0;
-            return 46;
+            return SCENE_ID_MULTI_PLAY_QUEST_START;
     }
     return -2;
 }
