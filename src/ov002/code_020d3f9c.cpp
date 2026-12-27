@@ -1639,8 +1639,8 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     } else if (mUnk_1f48 != NULL) {
         mUnk_1f48->func_ov002_021068a8(5, 0, 1, 1);
     }
-    func_0200c704((s32) &data_020ab014.mUnk_0c);
-    func_0200cdcc((s32) &data_020ab234.mUnk_0c);
+    func_0200c704(&data_020ab014.mUnk_0c);
+    func_0200cdcc(&data_020ab234.mUnk_0c);
 }
 
 void CFieldTargetObject::func_v6() {

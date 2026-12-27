@@ -263,7 +263,7 @@ void Unk0200cd78::func_0200cd94(s32 a1) {
     NNS_GfdInitLnkPlttVramManager(v1, this, mUnk_200, 1);
 }
 
-void func_0200cdcc(s32 a0) {
+void func_0200cdcc(struct Unk0200cd78 *a0) {
     SumPlttVramBlockSizes();
 }
 

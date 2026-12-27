@@ -56,7 +56,7 @@ void Unk0200c6a8::func_0200c6c0(s32 a1) {
     NNS_GfdInitLnkTexVramManager(v1, 0, this, mUnk_200, 1);
 }
 
-void func_0200c704(s32 a0) {
+void func_0200c704(struct Unk0200c6a8 *a0) {
     SumTexVramBlockSizes();
 }
 

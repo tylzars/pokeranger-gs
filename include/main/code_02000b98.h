@@ -224,6 +224,7 @@ struct HeapSet {
     BOOL ReleaseHeap(s32 a1);
     BOOL CreateHeap(s32 a1, s32 a2, s32 a3);
     s32 func_02001068();
+    void NopHeapSet(s32 a1);
     s32 GetFreeSize(s32 a1);
     CHeap *GetHeap(s32 a1);
     void *Alloc(s32 a1, s32 a2);
@@ -255,7 +256,6 @@ const void *OSi_ReferSymbol(const void *symbol);
 }
 #endif
 void InitGameSystemParams(void);
-void NopHeapSet(s32 heaps, s32 index);
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -288,7 +288,7 @@ s32 UnkStruct_020601cc::func_02060444() {
     }
 }
 
-void func_0206063c(s32 a0, s32 a1) {}
+void func_0206063c(UnkStruct_020601cc *a0, s32 a1) {}
 
 void UnkStruct_020601cc::func_02060640() {
     mUnk_08 = mUnk_00->func_02018cb0(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 1);

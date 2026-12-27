@@ -99,7 +99,7 @@ void Unkov003_020ea56cV::func_ov003_020eafa0() {
     mUnk_f8.func_v9(0, 0xf0000);
     if (data_ov003_0211e224->func_ov003_020d40cc()) {
         func_ov003_020ea4ec();
-        NopHeapSet((s32) &gHeaps, 3);
+        gHeaps.NopHeapSet(3);
         gHeaps.SetCurrent(2);
     }
     mUnk_22 = 0;

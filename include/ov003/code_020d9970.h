@@ -21,6 +21,7 @@ public:
     /* 14c */ struct Unk02009064 *mUnk_14c;
     /* 150 */ struct Unk02009064 *mUnk_150;
 
+    void func_ov003_020d9b80();
     s32 func_ov003_020d9cf8();
 };
 

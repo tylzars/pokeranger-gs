@@ -1388,7 +1388,7 @@ void CCapturePokemon::func_ov003_020f741c() {
     data_ov003_0211e4dc.func_0200e920(mUnk_1c);
     func_02010668(0, 0);
     data_020ab014.func_0200c530();
-    NopHeapSet((s32) &gHeaps, 3);
+    gHeaps.NopHeapSet(3);
     v3 = mUnk_250;
     v4 = 0;
     do {

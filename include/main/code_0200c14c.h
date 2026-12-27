@@ -92,8 +92,8 @@ struct Unk0200cdd8 : public CommandListWriter {
 
 extern struct Unkov002_02113460Y *data_020ab224;
 
-void func_0200c704(s32 a0);
+void func_0200c704(struct Unk0200c6a8 *a0);
 void func_0200c710(struct Unkov002_02113460Y *a0, NNSG2dPaletteData *a1);
 void func_0200c738(struct Unkov002_02113460Y *a0, void *a1, s32 a2, s32 a3, s32 a4);
 void func_0200cd74(void *a0);
-void func_0200cdcc(s32 a0);
+void func_0200cdcc(struct Unk0200cd78 *a0);
