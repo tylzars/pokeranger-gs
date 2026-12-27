@@ -513,7 +513,7 @@ void OS_YieldThread(void) {
     OS_RestoreInterrupts(savedInterrupts);
 }
 
-void func_020778d4(OSThread *thread, s32 offset) {
+void OS_SetThreadStackWarningOffset(OSThread *thread, s32 offset) {
     thread->mStackWarningOffset = offset;
     if (offset != 0) {
         *(s32 *) ((u8 *) thread->mStackBottom + offset) = 0x597dfbd9;

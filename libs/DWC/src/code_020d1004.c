@@ -1,36 +1,36 @@
 #include "code_020d1004.h"
 #include "code_020d5334.h"
 
-s32 func_ov027_020d52f0(void);
-s32 func_ov027_020d4c34(s32 a0, u8 *a1, s32 a2);
-s32 func_ov027_020d503c(s32 a0);
+s32 GetOwnAid(void);
+s32 QueueParentCommandCopy(s32 a0, u8 *a1, s32 a2);
+s32 IsAidConnected(s32 a0);
 
-void func_ov027_020d1004(s32 a0) {
+void ReceiveCommandTableClearRequest(s32 aid) {
     s32 i;
 
-    if (func_ov027_020d52f0() != 0) {
+    if (GetOwnAid() != 0) {
         return;
     }
-    data_ov027_020eac8c->mReported[a0] = 1;
+    data_ov027_020eac8c->mReported[aid] = 1;
     for (i = 0; i < 8; i++) {
-        if (func_ov027_020d503c((u16) i) != 0 && data_ov027_020eac8c->mReported[i] == 0) {
+        if (IsAidConnected((u16) i) != 0 && data_ov027_020eac8c->mReported[i] == 0) {
             return;
         }
     }
-    func_ov027_020d4c34(0xe, 0, 0);
+    QueueParentCommandCopy(0xe, 0, 0);
 }
 
-void func_ov027_020d107c(s32 a0, s32 a1, u8 *a2) {
+void ReceiveCommandTableClearOrder(s32 aid, s32 size, u8 *data) {
     data_ov027_020eac8c->mTable = 0;
     data_ov027_020eac8c->mTableCount = 0;
     data_ov027_020eac8c->mContext = 0;
     data_ov027_020eac8c->mUnk_14 = 1;
-    func_ov027_020d5334(0xf, a2);
+    QueueFixedCommand(0xf, data);
 }
 
-void func_ov027_020d10c0(s32 a0) {
-    if (func_ov027_020d52f0() != 0) {
+void ReceiveCommandTableClearReply(s32 aid) {
+    if (GetOwnAid() != 0) {
         return;
     }
-    data_ov027_020eac8c->mReported[a0] = 0;
+    data_ov027_020eac8c->mReported[aid] = 0;
 }

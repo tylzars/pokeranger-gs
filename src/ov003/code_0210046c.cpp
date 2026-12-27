@@ -176,8 +176,8 @@ void Unkov003_02122cd8::func_ov003_021005cc() {
     mUnk_3c.x = FX_Mul(sinRoll, cosTurn);
     mUnk_3c.y = cosRoll;
     mUnk_3c.z = -FX_Mul(sinRoll, sinTurn);
-    func_0207182c(&mUnk_24, &mUnk_3c, mUnk_104, &mUnk_a4);
-    func_0207112c(&mUnk_a4, &mUnk_d4);
+    MTX_LookAt(&mUnk_24, &mUnk_3c, mUnk_104, &mUnk_a4);
+    MTX_Inverse43(&mUnk_a4, &mUnk_d4);
     VEC_Subtract(mUnk_104, &mUnk_24, &mUnk_48);
     VEC_Normalize(&mUnk_48, &mUnk_108);
 }

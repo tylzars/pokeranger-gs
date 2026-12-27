@@ -2,7 +2,7 @@
 #include "fixed_vector_operations.h"
 #include "fx_vec.h"
 
-void func_0207182c(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2, MtxFx43 *a3) {
+void MTX_LookAt(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2, MtxFx43 *a3) {
     Vec3 *v1;
     Vec3 *v2;
     Vec3 b24;

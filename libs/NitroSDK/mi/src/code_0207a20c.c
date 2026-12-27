@@ -29,7 +29,7 @@ void func_0207a280(RunLengthDecompressionState *context, u8 *dest, const MICompr
     context->mDestTmpCnt = 0;
 }
 
-void func_0207a2a8(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header) {
+void MI_InitUncompContextLZ(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header) {
     s32 v1;
 
     context->mDestp = dest;
@@ -120,7 +120,7 @@ save:
 
 // Unpacks the next r2 bytes of LZ77 data at r1. r0 = the state: 0x0 the target, 0x4 bytes left, 0x8 the copy length,
 // 0xf the flag bits, 0x10 their count, 0x11 the step in a token, 0x12 the long form. Returns the bytes left.
-asm s32 func_0207a3ec(MIUncompContextLZ *context, u8 *data, s32 len) {
+asm s32 MI_ReadUncompLZ8(MIUncompContextLZ *context, u8 *data, s32 len) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11}
     ldr r3, [r0]
     ldr r4, [r0, #4]

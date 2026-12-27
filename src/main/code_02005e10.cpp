@@ -145,7 +145,7 @@ void Unk02005fc4Z::func_02005fc4() {
     mUnk_a0 = NNS_SndHeapCreate(mUnk_00, 0x50000);
     mUnk_a4 = NNS_SndHeapCreate(mUnk_04, 0x1b800);
     mUnk_a8 = NNS_SndHeapCreate(mUnk_08, 0xf000);
-    func_0206dc58((NNSSndArc *) mUnk_0c, data_020a2048, mUnk_a8, 0);
+    NNS_SndArcInit((NNSSndArc *) mUnk_0c, data_020a2048, mUnk_a8, 0);
     InitStrmPlayers(0xa, (s32) mUnk_a8);
     InitStrmHandle((u8 *) &mUnk_ac);
     NNS_SndHandleInit(&mUnk_b0);
@@ -266,7 +266,7 @@ void Unk02005fc4Z::func_02006294(s32 a1) {
     if (v1 > 0x7f) {
         v1 = 0x7f;
     }
-    func_0206ccec(&mUnk_b4, 0xffff, v1);
+    NNS_SndPlayerSetTrackVolume(&mUnk_b4, 0xffff, v1);
 }
 
 void Unk02005fc4Z::func_020062bc(s32 a1, s32 a2) {
@@ -303,12 +303,12 @@ void Unk02005fc4Z::func_0200635c(s32 a1) {
 }
 
 void Unk02005fc4Z::func_02006390() {
-    func_0206e734((s32) mUnk_a4);
+    GetSndHeapSize((s32) mUnk_a4);
     func_0206e744((s32) mUnk_a4);
 }
 
 void Unk02005fc4Z::func_020063ac() {
-    func_0206e734((s32) mUnk_a0);
+    GetSndHeapSize((s32) mUnk_a0);
     func_0206e744((s32) mUnk_a0);
 }
 

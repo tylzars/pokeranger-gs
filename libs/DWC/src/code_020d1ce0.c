@@ -3,58 +3,58 @@
 #include "code_020d1a78.h"
 #include "code_020d1600.h"
 
-s32 func_ov027_020d5eec(void);
-s32 func_ov027_020d5f50(void);
+s32 WhGetAidBits(void);
+s32 WhGetSysState(void);
 
-void func_ov027_020d1ce0(u16 a0) {
+void UpdateLinkIfCreated(u16 connectedBitmap) {
     if (data_ov027_020eac94.mWork == 0) {
         return;
     }
-    func_ov027_020d1a78(a0);
+    UpdateLinkState(connectedBitmap);
 }
 
-s32 func_ov027_020d1d00(s32 a0) {
+s32 IsLinkAidConnected(s32 aid) {
     if (data_ov027_020eac94.mWork == 0) {
         return 0;
     }
-    if (func_ov027_020d5f50() != 4) {
+    if (WhGetSysState() != 4) {
         return 0;
     }
-    return (func_ov027_020d5eec() & (1 << a0)) ? 1 : 0;
+    return (WhGetAidBits() & (1 << aid)) ? 1 : 0;
 }
 
-s32 func_ov027_020d1d48(void) {
+s32 CountLinkConnectedAids(void) {
     u16 v1;
     u16 v2;
 
     v1 = 0;
     for (v2 = 0; v2 < 8; v2++) {
-        if (func_ov027_020d1d00(v2) != 0) {
+        if (IsLinkAidConnected(v2) != 0) {
             v1++;
         }
     }
     return v1;
 }
 
-s32 func_ov027_020d1d88(void) {
+s32 IsLinkWorkCreated(void) {
     return data_ov027_020eac94.mWork != 0;
 }
 
-s32 func_ov027_020d1da4(void) {
+s32 GetLinkChildAidBits(void) {
     if (data_ov027_020eac94.mWork == 0) {
         return 0;
     }
-    return func_ov027_020d5eec() & 0xfffe;
+    return WhGetAidBits() & 0xfffe;
 }
 
-u16 func_ov027_020d1dd4(u16 a0) {
+u16 GetBeaconPeriodForMode(u16 mode) {
     u16 v1;
 
     v1 = WM_GetDispersionBeaconPeriod();
-    if (a0 == 0xa) {
+    if (mode == 0xa) {
         return v1 >> 2;
     }
-    if (a0 == 9 || a0 == 0xd) {
+    if (mode == 9 || mode == 0xd) {
         v1 >>= 2;
     }
     return v1;

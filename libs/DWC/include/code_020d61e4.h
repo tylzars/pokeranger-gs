@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d61e4(void);
-s32 func_ov027_020d6228(u16 a0);
-s32 func_ov027_020d6318(void);
+s32 WhDecideChannel(void);
+s32 PickRandomChannel(u16 mask);
+s32 WhAllocWorkAndInitialize(void);
 
 #ifdef __cplusplus
 }

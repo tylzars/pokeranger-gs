@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020714b8(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2);
+void MTX_Concat43(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2);
 
 #ifdef __cplusplus
 }

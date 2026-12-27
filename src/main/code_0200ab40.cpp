@@ -115,7 +115,7 @@ s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, str
     }
     v3 = a3;
     if (v2 != 0 &&
-        (v1 = func_0206a700(v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
+        (v1 = NNS_G2dMakeCellToOams(v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
                             0, (const s32 *) a5, 0, 0)) != 0) {
         func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = mUnk_70;
@@ -206,7 +206,7 @@ s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, str
     }
     v3 = a3;
     if (v2 != 0 &&
-        (v1 = func_0206a700(v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
+        (v1 = NNS_G2dMakeCellToOams(v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
                             a6, (const s32 *) a5, a7, a8)) != 0) {
         func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = mUnk_70;

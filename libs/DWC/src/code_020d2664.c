@@ -1,93 +1,93 @@
 #include "code_020d2664.h"
 #include "code_02079d64.h"
 
-void func_ov027_020d5480(void);
+void SetTransferError(void);
 void func_02001124(void *a0);
 
-void func_ov027_020d2664(struct SendQueue *a0) {
-    MI_CpuFill8(a0->mItems, 0, a0->mItemCount << 4);
-    a0->mHead = 0;
-    a0->mTail = 0;
-    a0->mSecondHead = 0;
-    a0->mSecondTail = 0;
-    a0->mUnfinishedItem = 0;
+void ClearCommandQueue(struct SendQueue *queue) {
+    MI_CpuFill8(queue->mItems, 0, queue->mItemCount << 4);
+    queue->mHead = 0;
+    queue->mTail = 0;
+    queue->mSecondHead = 0;
+    queue->mSecondTail = 0;
+    queue->mUnfinishedItem = 0;
 }
 
-void func_ov027_020d269c(struct SendQueue *a0) {
-    if (a0->mItems != 0) {
-        func_02001124(a0->mItems);
-        a0->mItems = 0;
+void ReleaseCommandQueue(struct SendQueue *queue) {
+    if (queue->mItems != 0) {
+        func_02001124(queue->mItems);
+        queue->mItems = 0;
     }
 }
 
-void func_ov027_020d26c0(struct RingBuffer *a0, u8 *a1, s32 a2) {
-    a0->mData = a1;
-    a0->mSize = a2;
-    a0->mReadPos = 0;
-    a0->mReadEnd = 0;
-    a0->mWritePos = 0;
+void InitRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size) {
+    ring->mData = buf;
+    ring->mSize = size;
+    ring->mReadPos = 0;
+    ring->mReadEnd = 0;
+    ring->mWritePos = 0;
 }
 
-void func_ov027_020d26dc(struct RingBuffer *a0, u8 *a1, s32 a2, s32 a3) {
+void WriteRingBuffer(struct RingBuffer *ring, u8 *data, s32 size, s32 a3) {
     s32 v1;
     s32 i;
 
-    if (func_ov027_020d2844(a0) <= a2) {
-        func_ov027_020d5480();
+    if (GetRingFreeSize(ring) <= size) {
+        SetTransferError();
         return;
     }
-    v1 = a0->mWritePos;
-    for (i = 0; v1 < a0->mWritePos + a2; v1++, i++) {
-        a0->mData[func_ov027_020d285c(a0, v1)] = a1[i];
+    v1 = ring->mWritePos;
+    for (i = 0; v1 < ring->mWritePos + size; v1++, i++) {
+        ring->mData[WrapRingPosition(ring, v1)] = data[i];
     }
-    a0->mWritePos = func_ov027_020d285c(a0, v1);
+    ring->mWritePos = WrapRingPosition(ring, v1);
 }
 
-s32 func_ov027_020d275c(struct RingBuffer *a0, void *a1, s32 a2) {
+s32 ReadRingBuffer(struct RingBuffer *ring, void *buf, s32 size) {
     s32 v1;
 
-    v1 = func_ov027_020d27a0(a0, a1, a2);
-    a0->mReadPos = func_ov027_020d285c(a0, a0->mReadPos + v1);
+    v1 = PeekRingBuffer(ring, buf, size);
+    ring->mReadPos = WrapRingPosition(ring, ring->mReadPos + v1);
     return v1;
 }
 
-s32 func_ov027_020d2788(struct RingBuffer *a0) {
+s32 ReadRingByte(struct RingBuffer *ring) {
     u8 v1;
 
-    func_ov027_020d275c(a0, &v1, 1);
+    ReadRingBuffer(ring, &v1, 1);
     return v1;
 }
 
-s32 func_ov027_020d27a0(struct RingBuffer *a0, u8 *a1, s32 a2) {
+s32 PeekRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size) {
     s32 v1;
     s32 i;
 
-    for (v1 = a0->mReadPos, i = 0; v1 < a0->mReadPos + a2; v1++, i++) {
-        if (a0->mReadEnd == func_ov027_020d285c(a0, v1)) {
+    for (v1 = ring->mReadPos, i = 0; v1 < ring->mReadPos + size; v1++, i++) {
+        if (ring->mReadEnd == WrapRingPosition(ring, v1)) {
             return i;
         }
-        a1[i] = a0->mData[func_ov027_020d285c(a0, v1)];
+        buf[i] = ring->mData[WrapRingPosition(ring, v1)];
     }
     return i;
 }
 
-s32 func_ov027_020d2818(struct RingBuffer *a0) {
-    s32 v1 = a0->mReadPos;
+s32 GetRingDataSize(struct RingBuffer *ring) {
+    s32 v1 = ring->mReadPos;
 
-    if (v1 > a0->mReadEnd) {
-        return a0->mSize + a0->mReadEnd - v1;
+    if (v1 > ring->mReadEnd) {
+        return ring->mSize + ring->mReadEnd - v1;
     }
-    return a0->mReadEnd - v1;
+    return ring->mReadEnd - v1;
 }
 
-s32 func_ov027_020d2844(struct RingBuffer *a0) {
-    return a0->mSize - func_ov027_020d2818(a0);
+s32 GetRingFreeSize(struct RingBuffer *ring) {
+    return ring->mSize - GetRingDataSize(ring);
 }
 
-s32 func_ov027_020d285c(struct RingBuffer *a0, s32 a1) {
-    return a1 % a0->mSize;
+s32 WrapRingPosition(struct RingBuffer *ring, s32 pos) {
+    return pos % ring->mSize;
 }
 
-void func_ov027_020d2878(struct RingBuffer *a0) {
-    a0->mReadEnd = a0->mWritePos;
+void CommitRingWrite(struct RingBuffer *ring) {
+    ring->mReadEnd = ring->mWritePos;
 }

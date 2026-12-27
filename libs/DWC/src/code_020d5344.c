@@ -4,49 +4,49 @@
 #include "code_020d2f00.h"
 
 RTCResult RTC_GetDate(RTCDate *date);
-void func_ov027_020d1e70(void);
-s32 func_ov027_020d52f0(void);
-s32 func_ov027_020d1e48(void);
-s32 func_ov027_020d37dc(void);
+void RequestLinkWorkEnd(void);
+s32 GetOwnAid(void);
+s32 IsLinkWorkEndRequested(void);
+s32 GetRelayState(void);
 u32 GetModeMaxEntry(u16 a0);
 
-s32 func_ov027_020d5344(u16 a0) {
-    if (GetModeMaxEntry(a0) >= 5) {
+s32 GetChildDataSize(u16 mode) {
+    if (GetModeMaxEntry(mode) >= 5) {
         return 0xc;
     }
-    return func_ov027_020d37dc() == 0 ? 0xc : 0x26;
+    return GetRelayState() == 0 ? 0xc : 0x26;
 }
 
-s32 func_ov027_020d536c(void) {
+s32 IsAlone(void) {
     struct SessionCommWork *v1;
 
     v1 = data_ov027_020eaca8.mWork;
     return v1 ? v1->mAlone : 0;
 }
 
-void func_ov027_020d5388(void) {
+void ReceiveEndRequest(void) {
     u8 b0[4];
 
-    if (func_ov027_020d1e48() == 0 && func_ov027_020d52f0() == 0) {
-        func_ov027_020d4d08(2, b0);
+    if (IsLinkWorkEndRequested() == 0 && GetOwnAid() == 0) {
+        QueueFixedParentCommand(2, b0);
     }
-    func_ov027_020d1e70();
+    RequestLinkWorkEnd();
 }
 
-void func_ov027_020d53b8(MATHRandContext32 *a0) {
+void SeedRandomFromClock(MATHRandContext32 *rand) {
     RTCDate v1;
     RTCTime v2;
 
     RTC_GetDate(&v1);
     RTC_GetTime(&v2);
-    a0->mX =
+    rand->mX =
         (((((((((u32) v1.month + ((u64) (u32) v1.year << 4)) << 5) + (u32) v1.day) << 5) + v2.mHour) << 6) + v2.mMinute)
          << 6) +
         (v2.mSecond + 37);
-    a0->mMul = 0x5d588b656c078965ULL;
-    a0->mAdd = 0x269ec3;
+    rand->mMul = 0x5d588b656c078965ULL;
+    rand->mAdd = 0x269ec3;
 }
 
-void func_ov027_020d5480(void) {
+void SetTransferError(void) {
     data_ov027_020eaca8.mWork->mHasError = 1;
 }

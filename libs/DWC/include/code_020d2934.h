@@ -29,11 +29,11 @@ struct SessionControlWork {
 extern "C" {
 #endif
 
-void func_ov027_020d2934(void);
-void func_ov027_020d2974(s32 a0);
-void func_ov027_020d29b4(void);
-void func_ov027_020d29e0(void);
-void func_ov027_020d2a08(void (*a0)(void), s32 a1);
+void ReleaseSessionWork(void);
+void StartSession(s32 mode);
+void EndSession(void);
+void UpdateSession(void);
+void SetSessionUpdateFunc(void (*updateFunc)(void), s32 waitTimer);
 
 #ifdef __cplusplus
 }

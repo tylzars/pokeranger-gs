@@ -143,7 +143,7 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     func_02005f98(func_0200da20);
     OS_CreateThread(&data_020ab4c8, (void (*)(void *)) func_0200dec4, &data_020ab588, (u8 *) data_020ab4b8 + 0x200,
                     0x200, 2);
-    func_020778d4(&data_020ab4c8, 0x40);
+    OS_SetThreadStackWarningOffset(&data_020ab4c8, 0x40);
 }
 
 void func_0200da20(void) {

@@ -572,10 +572,10 @@ s32 func_02074474(void) {
     return gVramBankMasks.mBg;
 }
 
-u32 func_02074484(void) {
+u32 GetObjVramBanks(void) {
     return gVramBankMasks.mObj;
 }
 
-s32 func_02074494(void) {
+s32 GetBgExtPlttVramBanks(void) {
     return gVramBankMasks.mBgExtPltt;
 }

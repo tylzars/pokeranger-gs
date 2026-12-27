@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov027_020d1654(void);
+void TerminateWvr(void);
 
 #ifdef __cplusplus
 }

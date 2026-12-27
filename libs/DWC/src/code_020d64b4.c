@@ -2,20 +2,20 @@
 #include "code_02085048.h"
 #include "code_020d56fc.h"
 
-void func_ov027_020d5e0c(struct WirelessMessage *a0);
+void WhPortCallback(struct WirelessMessage *a0);
 
-s32 func_ov027_020d64b4(s32 a0, s32 a1, s32 a2, u32 a3, u16 a4, s32 a5) {
+s32 WhConnectAsParent(s32 mode, s32 tgid, s32 channel, u32 maxEntry, u16 beaconPeriod, s32 entryFlag) {
     data_ov027_020eacb4.mWork->mReceiveBufferSize = 0x1c0;
     data_ov027_020eacb4.mWork->mSendBufferSize = 0xe0;
-    data_ov027_020eacb4.mWork->mConnectMode = a0;
-    func_ov027_020d5740(3);
-    data_ov027_020eacb4.mWork->mParentParam.mTgid = a1;
-    data_ov027_020eacb4.mWork->mParentParam.mChannel = a2;
-    data_ov027_020eacb4.mWork->mParentParam.mBeaconPeriod = a4;
-    switch (a0) {
+    data_ov027_020eacb4.mWork->mConnectMode = mode;
+    WhSetSysState(3);
+    data_ov027_020eacb4.mWork->mParentParam.mTgid = tgid;
+    data_ov027_020eacb4.mWork->mParentParam.mChannel = channel;
+    data_ov027_020eacb4.mWork->mParentParam.mBeaconPeriod = beaconPeriod;
+    switch (mode) {
         case 0:
             data_ov027_020eacb4.mWork->mParentParam.mParentMaxSize = 0xc0;
-            if (a3 >= 5) {
+            if (maxEntry >= 5) {
                 data_ov027_020eacb4.mWork->mParentParam.mChildMaxSize = 0xc;
             } else {
                 data_ov027_020eacb4.mWork->mParentParam.mChildMaxSize = 0x26;
@@ -26,26 +26,26 @@ s32 func_ov027_020d64b4(s32 a0, s32 a1, s32 a2, u32 a3, u16 a4, s32 a5) {
             data_ov027_020eacb4.mWork->mParentParam.mChildMaxSize = 0xc;
             break;
     }
-    data_ov027_020eacb4.mWork->mParentParam.mMaxEntry = a3;
+    data_ov027_020eacb4.mWork->mParentParam.mMaxEntry = maxEntry;
     data_ov027_020eacb4.mWork->mParentParam.mCsFlag = 0;
     data_ov027_020eacb4.mWork->mParentParam.mMultiBootFlag = 0;
-    data_ov027_020eacb4.mWork->mParentParam.mEntryFlag = a5;
-    data_ov027_020eacb4.mWork->mParentParam.mKsFlag = a0 == 2 ? 1 : 0;
-    switch (a0) {
+    data_ov027_020eacb4.mWork->mParentParam.mEntryFlag = entryFlag;
+    data_ov027_020eacb4.mWork->mParentParam.mKsFlag = mode == 2 ? 1 : 0;
+    switch (mode) {
         case 0:
         case 2:
         case 4:
-            return func_ov027_020d577c();
+            return WhSetParentParam();
     }
     return 0;
 }
 
-void func_ov027_020d6614(void (*a0)(s32 a0, u8 *a1, s32 a2), s32 a1) {
-    data_ov027_020eacb4.mWork->mReceiveFunc = a0;
-    if (WM_SetPortCallback((u16) a1, func_ov027_020d5e0c, 0) == 0) {
+void WhSetReceiveFunc(void (*receiveFunc)(s32 receiveFunc, u8 *port, s32 a2), s32 port) {
+    data_ov027_020eacb4.mWork->mReceiveFunc = receiveFunc;
+    if (WM_SetPortCallback((u16) port, WhPortCallback, 0) == 0) {
         return;
     }
-    func_ov027_020d5740(9);
+    WhSetSysState(9);
     for (;;) {
     }
 }

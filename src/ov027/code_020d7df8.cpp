@@ -49,10 +49,10 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
     switch (mUnk_0c) {
         case 0:
             mUnk_0c = 1;
-            func_ov027_020d1600();
+            StartWvr();
             break;
         case 1:
-            if (func_ov027_020d08a4(mUnk_08, (void (*)(s32)) func_ov027_020d7f98, (u32) mUnk_04) == 0) {
+            if (StartBeaconDownload(mUnk_08, (void (*)(s32)) func_ov027_020d7f98, (u32) mUnk_04) == 0) {
                 mUnk_0c = 0x19;
             } else {
                 mUnk_0c = 3;
@@ -73,7 +73,7 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
             }
             break;
         case 0x19:
-            func_ov027_020d07e8();
+            StopBeaconDownload();
             mUnk_0c = 0x18;
             break;
         case 0x18:
@@ -81,7 +81,7 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
                 case 4:
                 case 5:
                 case 6:
-                    func_ov027_020d1654();
+                    TerminateWvr();
                     mUnk_0c = 0x1a;
                     break;
             }
@@ -167,7 +167,7 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
         mUnk_3c0 = 0;
         mUnk_00->mUnk_1ac4 = 0xe;
     }
-    func_ov027_020d39d8();
+    UpdateCommunication();
     switch (mUnk_00->mUnk_1ac4) {
         case 0:
             break;
@@ -177,10 +177,10 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
             mUnk_3b0 = 0x1c20;
             break;
         case 2:
-            if (func_ov027_020d503c(0) != 0) {
-                func_ov027_020d1eb8(mUnk_04);
+            if (IsAidConnected(0) != 0) {
+                SetLinkBeaconData(mUnk_04);
                 if (func_ov027_020d8840(v1) > 0) {
-                    mUnk_3b4 = func_ov027_020d1484(1);
+                    mUnk_3b4 = GetPlayerData(1);
                     mUnk_00->mUnk_1ac4 = 4;
                     mUnk_3b0 = 0x1c20;
                     func_ov027_020d8940();
@@ -196,11 +196,11 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
             break;
         case 4:
             mUnk_3b0--;
-            if (func_ov027_020d503c(0) != 0) {
-                func_ov027_020d1eb8(mUnk_04);
+            if (IsAidConnected(0) != 0) {
+                SetLinkBeaconData(mUnk_04);
                 if (func_ov027_020d8840(v1) > 0) {
                     if (mUnk_3c8 == 0) {
-                        mUnk_3b4 = func_ov027_020d1484(1);
+                        mUnk_3b4 = GetPlayerData(1);
                         mUnk_00->mUnk_1ac4 = 4;
                         mUnk_00->mUnk_1ac4 = 3;
                         mUnk_3b8->func_ov027_020db608(0xc9, 0);
@@ -212,11 +212,11 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
             mUnk_00->mUnk_1ac4 = 0xb;
             break;
         case 3:
-            if (func_ov027_020d503c(0) != 0) {
-                func_ov027_020d1eb8(mUnk_04);
+            if (IsAidConnected(0) != 0) {
+                SetLinkBeaconData(mUnk_04);
                 if (func_ov027_020d8840(v1) > 0) {
                     if (mUnk_3c8 == 0) {
-                        func_ov027_020d5634(0xab);
+                        RequestSync(0xab);
                         v1->mUnk_1abc = 1;
                         mUnk_00->mUnk_1ac4 = 5;
                         mUnk_3b8->func_ov027_020de0ac();
@@ -231,31 +231,31 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
         case 5:
             if (mUnk_3b8->func_ov027_020de128() & 0x80) {
                 mUnk_00->mUnk_1ac4 = 0xd;
-                func_ov027_020d20f4();
-            } else if (func_ov027_020d503c(0) != 0 && mUnk_3c8 == 0) {
+                EndShare();
+            } else if (IsAidConnected(0) != 0 && mUnk_3c8 == 0) {
                 func_ov027_020d8860(mUnk_04, v1->mUnk_1ac8);
-                func_ov027_020d2084(v1->mUnk_1ac8, 0x358);
+                SendShareData(v1->mUnk_1ac8, 0x358);
                 mUnk_00->mUnk_1ac4 = 6;
                 mUnk_3b0 = 0x1c20;
                 mUnk_3b8->func_ov027_020db608(0xd0, 0);
             }
             break;
         case 6:
-            if (func_ov027_020d503c(0) != 0) {
+            if (IsAidConnected(0) != 0) {
                 v2 = mUnk_3b8->func_ov027_020de128();
                 if (v2 == 2) {
-                    func_ov027_020d5634(0x93);
+                    RequestSync(0x93);
                     mUnk_00->mUnk_1ac4 = 7;
                 } else if (v2 & 0x80) {
                     mUnk_00->mUnk_1ac4 = 0xd;
-                    func_ov027_020d20f4();
+                    EndShare();
                 }
             }
             break;
         case 7:
             if (func_ov027_020d8840(v1) == 0) {
                 mUnk_00->mUnk_1ac4 = 0xc;
-            } else if (func_ov027_020d56a0(0x93) == 1) {
+            } else if (IsSyncValueReached(0x93) == 1) {
                 mUnk_00->mUnk_1ac4 = 8;
                 mUnk_3b8->func_ov027_020de13c();
             }
@@ -265,10 +265,10 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
             if (v2 != 0) {
                 if (v2 & 0x80) {
                     mUnk_00->mUnk_1ac4 = 0xd;
-                    func_ov027_020d20f4();
+                    EndShare();
                 } else {
                     mUnk_00->mUnk_1ac4 = 9;
-                    func_ov027_020d20f4();
+                    EndShare();
                 }
             }
             break;
@@ -276,23 +276,23 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
             func_ov027_020d8694(0xd4);
             break;
         case 0xa:
-            func_ov027_020d20f4();
+            EndShare();
             func_ov027_020d8694(0xb8);
             break;
         case 0xb:
-            func_ov027_020d20f4();
+            EndShare();
             func_ov027_020d8694(0xbf);
             break;
         case 0xc:
-            func_ov027_020d20f4();
+            EndShare();
             func_ov027_020d8694(0xd1);
             break;
         case 0xd:
-            func_ov027_020d20f4();
+            EndShare();
             func_ov027_020d8694(0xd2);
             break;
         case 0xe:
-            func_ov027_020d20f4();
+            EndShare();
             func_ov027_020d8694(mUnk_3c4);
             break;
         case 0x10:
@@ -371,7 +371,7 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d871c(Unkov027_020d8090Z *a1, s32 a2
         v1 = mUnk_3b8->func_ov027_020db43c();
     }
     func_ov027_020d876c(data_ov027_020eaa1c[a2 + v1]);
-    func_ov027_020d2048((u8 *) a1 + 4, 0xf);
+    StartShare((u8 *) a1 + 4, 0xf);
     return 0;
 }
 
@@ -398,7 +398,7 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8840(Unkov027_020d8090Z *a1) {
     s32 v1;
 
     v1 = 0;
-    if (func_ov027_020d1484(1) != 0) {
+    if (GetPlayerData(1) != 0) {
         v1++;
     }
     return v1;

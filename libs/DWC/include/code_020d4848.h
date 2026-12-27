@@ -8,8 +8,8 @@ struct ParentPacket;
 extern "C" {
 #endif
 
-s32 func_ov027_020d4848(u8 *a0);
-void func_ov027_020d4980(struct ParentPacket *a0);
+s32 BuildChildPacket(u8 *sendBuf);
+void BuildParentPacket(struct ParentPacket *packet);
 
 #ifdef __cplusplus
 }

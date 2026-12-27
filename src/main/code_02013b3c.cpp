@@ -977,7 +977,7 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *p2) {
         v3 = &mUnk_b8;
         func_02070fdc(v3, v3, 0x80000, 0x60000, 0);
         v4 = &mUnk_b8;
-        func_020714b8(&spc, v4, v4);
+        MTX_Concat43(&spc, v4, v4);
         v5 = &mUnk_b8;
         func_02070fdc(v5, v5, -((rp.mUnk_00 >> 0xc) % mUnk_e8 + 0x80 << 0xc),
                       -((rp.mUnk_04 >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);

@@ -13,21 +13,21 @@
 
 struct PlayerProfile;
 
-void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3);
-s32 func_ov027_020d0ea0(s32 a0);
-s32 func_ov027_020d0f30(s32 a0);
-s32 func_ov027_020d0fec(void);
-s32 func_ov027_020d0ff4(void);
-s32 func_ov027_020d0ffc(void);
-void func_ov027_020d10f0(s32 a0);
-void func_ov027_020d110c(void);
+void RunCommandHandler(s32 aid, s32 command, s32 size, void *data);
+s32 GetCommandSize(s32 command);
+s32 HasCommandBuffer(s32 command);
+s32 GetZeroCommandSize(void);
+s32 GetOneByteCommandSize(void);
+s32 GetTwoByteCommandSize(void);
+void CreateShareCommandTable(s32 a0);
+void CreatePlayerTable(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct PlayerProfile *func_ov027_020d1484(s32 a0);
+struct PlayerProfile *GetPlayerData(s32 aid);
 #ifdef __cplusplus
 }
 #endif
 u32 GetModeMaxEntry(u16 a0);
-void func_ov027_020d15ec(void);
-void func_ov027_020d1960(void);
+void TerminateWvrCallback(void);
+void BuildLinkGameInfo(void);

@@ -15,7 +15,7 @@ void Unk02002ea8Z::func_02002ea8(FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s3
     mUnk_0c = v1;
     switch (v1) {
         case 0x10:
-            func_0207a2a8(&mContext.mLz, (u8 *) mUnk_04, &mHeader);
+            MI_InitUncompContextLZ(&mContext.mLz, (u8 *) mUnk_04, &mHeader);
             break;
         case 0x20:
             func_0207a2f0(&mContext.mHuffman, (u8 *) mUnk_04, &mHeader);
@@ -34,7 +34,7 @@ void Unk02002ea8Z::func_02002f38() {
     if (v1 <= 0) {
         mUnk_230 = 0;
     }
-    if (func_0207a3ec(&mContext.mLz, (u8 *) (&data_020aa2e0), v1) == 0) {
+    if (MI_ReadUncompLZ8(&mContext.mLz, (u8 *) (&data_020aa2e0), v1) == 0) {
         mUnk_230 = 2;
     }
 }

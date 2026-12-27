@@ -228,7 +228,7 @@ void Unk020bd32c::func_0205c4d4(char *a1, s32 a2) {
     struct Unk020bd320A *v1;
 
     if (a1 != 0) {
-        func_0208cf78((u8 *) func_0205c3a4_inline7()->mUnk_49, (s8 *) a1, 0x20);
+        STD_CopyLStringZeroFill((u8 *) func_0205c3a4_inline7()->mUnk_49, (s8 *) a1, 0x20);
         v1 = func_0205c3a4_inline7();
         v1->mUnk_00_2 = a2;
         for (u32 v3 = 0; v3 < 0x20; v3++) {
@@ -467,7 +467,7 @@ void Unk020bd32c::func_0205cd84(s32 a1, s32 a2, s32 a3, s8 *ba4) {
     const char *a4 = (const char *) ba4;
     func_0205c3a4_inline7()->mUnk_15c[a1] = a2;
     func_0205c3a4_inline7()->mUnk_160[a1] = a3;
-    func_0208cf78((u8 *) func_0205c3a4_inline7()->mUnk_168[a1], (s8 *) a4, 0x20);
+    STD_CopyLStringZeroFill((u8 *) func_0205c3a4_inline7()->mUnk_168[a1], (s8 *) a4, 0x20);
 }
 
 s32 Unk020bd32c::func_0205cde0(s32 a1) {

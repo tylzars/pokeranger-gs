@@ -8,10 +8,10 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d4a3c(s32 a0, u8 *a1, s32 a2);
-s32 func_ov027_020d4ad4(s32 a0, u8 *a1, s32 a2);
-s32 func_ov027_020d4b68(s32 a0, u8 *a1, s32 a2);
-s32 func_ov027_020d4c34(s32 a0, u8 *a1, s32 a2);
+s32 QueueCommand(s32 command, u8 *data, s32 size);
+s32 QueueCommandCopy(s32 command, u8 *data, s32 size);
+s32 QueueParentCommand(s32 command, u8 *data, s32 size);
+s32 QueueParentCommandCopy(s32 command, u8 *data, s32 size);
 
 #ifdef __cplusplus
 }

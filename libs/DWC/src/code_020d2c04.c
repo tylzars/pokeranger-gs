@@ -3,40 +3,40 @@
 struct SessionOpenData;
 #include "code_020d2934.h"
 
-void func_ov027_020d37cc(void);
+void RequestRelayEnable(void);
 s32 func_ov027_020d36c0(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_ov027_020d1530(struct SessionOpenData *a0);
-void func_ov027_020d2a08(void (*a0)(void), s32 a1);
-void func_ov027_020d110c(void);
-s32 func_ov027_020d5118(void);
-void func_ov027_020d2a24(void);
-s32 func_ov027_020d52f0(void);
-s32 func_ov027_020d503c(s32 a0);
+void SetSessionUpdateFunc(void (*a0)(void), s32 a1);
+void CreatePlayerTable(void);
+s32 IsLinkActive(void);
+void ReleaseInactiveSession(void);
+s32 GetOwnAid(void);
+s32 IsAidConnected(s32 a0);
 
-void func_ov027_020d2c04(void) {
-    if (func_ov027_020d503c(func_ov027_020d52f0()) != 0) {
-        func_ov027_020d2a08(func_ov027_020d2c2c, 0);
+void WaitSessionConnection(void) {
+    if (IsAidConnected(GetOwnAid()) != 0) {
+        SetSessionUpdateFunc(WaitSessionDisconnection, 0);
     }
 }
 
-void func_ov027_020d2c2c(void) {
-    if (func_ov027_020d5118() == 0) {
-        func_ov027_020d2a08(func_ov027_020d2a24, 0);
+void WaitSessionDisconnection(void) {
+    if (IsLinkActive() == 0) {
+        SetSessionUpdateFunc(ReleaseInactiveSession, 0);
     }
 }
 
-void func_ov027_020d2c50(void) {
-    if (func_ov027_020d1638() != 0) {
+void UpdateSessionStart(void) {
+    if (IsWvrStarted() != 0) {
         func_ov027_020d1530(data_ov027_020eaca4->mUnk_24);
-        func_ov027_020d110c();
+        CreatePlayerTable();
         if (func_ov027_020d36c0(1, 1, 0x200, 1) != 0) {
-            func_ov027_020d37cc();
-            func_ov027_020d2a08(func_ov027_020d2c04, 0);
+            RequestRelayEnable();
+            SetSessionUpdateFunc(WaitSessionConnection, 0);
         }
     }
 }
 
-s32 func_ov027_020d2cac(void) {
+s32 GetSessionMode(void) {
     return data_ov027_020eaca4 != 0 ? data_ov027_020eaca4->mMode : 1;
 }
 

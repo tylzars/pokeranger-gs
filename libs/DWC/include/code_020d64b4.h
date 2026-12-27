@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d64b4(s32 a0, s32 a1, s32 a2, u32 a3, u16 a4, s32 a5);
-void func_ov027_020d6614(void (*a0)(s32 a0, u8 *a1, s32 a2), s32 a1);
+s32 WhConnectAsParent(s32 mode, s32 tgid, s32 channel, u32 maxEntry, u16 beaconPeriod, s32 entryFlag);
+void WhSetReceiveFunc(void (*receiveFunc)(s32 receiveFunc, u8 *port, s32 a2), s32 port);
 
 #ifdef __cplusplus
 }

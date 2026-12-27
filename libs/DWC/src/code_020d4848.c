@@ -12,39 +12,39 @@ u32 GetModeMaxEntry(u16 a0);
 
 #pragma push
 #pragma opt_propagation off
-s32 func_ov027_020d4848(u8 *a0) {
+s32 BuildChildPacket(u8 *sendBuf) {
     struct PacketCursor v1;
     s32 v2;
     struct SendQueue *v3;
     struct SessionCommGlobals *work;
 
-    v2 = func_ov027_020d5344(func_ov027_020d2cac());
-    GetModeMaxEntry(func_ov027_020d2cac());
+    v2 = GetChildDataSize(GetSessionMode());
+    GetModeMaxEntry(GetSessionMode());
     if (data_ov027_020eaca8.mWork->mSendSplit == 0) {
-        *a0 = 0;
+        *sendBuf = 0;
     } else {
-        *a0 = 1;
+        *sendBuf = 1;
     }
-    if (func_ov027_020d37dc() == 0) {
-        func_ov027_020d4738(a0);
+    if (GetRelayState() == 0) {
+        WritePacketHeaderBits(sendBuf);
     }
     data_ov027_020eaca8.mWork->mSendSplit = 0;
-    if (func_ov027_020d215c(&data_ov027_020eaca8.mWork->mSendQueue) != 0) {
-        *a0 |= 2;
-        if (*a0 == 2) {
+    if (IsQueueEmpty(&data_ov027_020eaca8.mWork->mSendQueue) != 0) {
+        *sendBuf |= 2;
+        if (*sendBuf == 2) {
             return 0;
         }
     } else {
         work = &data_ov027_020eaca8;
         v3 = &work->mWork->mSendQueue;
         v1.mRemaining = v2 - 1;
-        v1.mCursor = a0 + 1;
-        if (func_ov027_020d2544(v3, &v1, 1) == 0) {
+        v1.mCursor = sendBuf + 1;
+        if (FillPacketFromQueue(v3, &v1, 1) == 0) {
             data_ov027_020eaca8.mWork->mSendSplit = 1;
         }
-        if (func_ov027_020d37dc() == 1) {
+        if (GetRelayState() == 1) {
             data_ov027_020eaca8.mWork->mSendCount++;
-            *a0 |= (data_ov027_020eaca8.mWork->mSendCount << 4) & 0xf0;
+            *sendBuf |= (data_ov027_020eaca8.mWork->mSendCount << 4) & 0xf0;
         }
     }
     return 1;
@@ -53,29 +53,29 @@ s32 func_ov027_020d4848(u8 *a0) {
 
 #pragma push
 #pragma opt_propagation off
-void func_ov027_020d4980(struct ParentPacket *a0) {
+void BuildParentPacket(struct ParentPacket *packet) {
     struct PacketCursor v1;
     s32 v2;
     struct SendQueue *v3;
 
-    a0->mKind = 0xb;
+    packet->mKind = 0xb;
     if (data_ov027_020eaca8.mWork->mParentSendSplit == 0) {
-        a0->mIsSplit = 0;
+        packet->mIsSplit = 0;
     } else {
-        a0->mIsSplit = 1;
+        packet->mIsSplit = 1;
     }
-    v2 = func_ov027_020d5eec();
-    a0->mAidBitmapHigh = v2 >> 8;
-    a0->mAidBitmapLow = v2;
+    v2 = WhGetAidBits();
+    packet->mAidBitmapHigh = v2 >> 8;
+    packet->mAidBitmapLow = v2;
     v3 = &data_ov027_020eaca8.mWork->mParentSendQueue;
     v1.mRemaining = 0xbb;
-    v1.mCursor = a0->mData;
-    if (func_ov027_020d2544(v3, &v1, 0) != 0) {
+    v1.mCursor = packet->mData;
+    if (FillPacketFromQueue(v3, &v1, 0) != 0) {
         data_ov027_020eaca8.mWork->mParentSendSplit = 0;
-        a0->mSize = 0xbb - v1.mRemaining;
+        packet->mSize = 0xbb - v1.mRemaining;
     } else {
         data_ov027_020eaca8.mWork->mParentSendSplit = 1;
-        a0->mSize = 0xbb;
+        packet->mSize = 0xbb;
     }
 }
 #pragma pop

@@ -9,7 +9,7 @@
 #include "rtc.h"
 #include "code_020781a8.h"
 
-s32 func_020809c0(RTCDate *a0, RTCTime *a1, s32 (*a2)(...), s32 a3) {
+s32 GetDateAndTimeAsync(RTCDate *a0, RTCTime *a1, s32 (*a2)(...), s32 a3) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -31,7 +31,7 @@ s32 func_020809c0(RTCDate *a0, RTCTime *a1, s32 (*a2)(...), s32 a3) {
 s32 GetDateAndTime(RTCDate *a0, RTCTime *a1) {
     s32 v1;
 
-    v1 = func_020809c0(a0, a1, (s32(*)(...)) func_02081034, 0);
+    v1 = GetDateAndTimeAsync(a0, a1, (s32(*)(...)) RtcGetResultCallback, 0);
     gClockRequest.mUnk_2c = v1;
     if (v1 == 0) {
         MicWaitBusy();

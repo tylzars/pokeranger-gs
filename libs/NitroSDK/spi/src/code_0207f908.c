@@ -301,7 +301,7 @@ int PM_SetBackLight(u32 a0, u32 a1) {
     return replyCode;
 }
 
-s32 func_0207fee4(s32 (*a0)(...), s32 *a1) {
+s32 PM_ForceToPowerOffAsync(s32 (*a0)(...), s32 *a1) {
     s32 (*v1)(...);
 
     v1 = data_020a9b1c[0];
@@ -315,7 +315,7 @@ s32 func_0207ff38(void) {
     s32 r;
     s32 v;
 
-    r = func_0207fee4((s32(*)(...)) PMi_DummyCallback, &v);
+    r = PM_ForceToPowerOffAsync((s32(*)(...)) PMi_DummyCallback, &v);
     if (r != 0) {
         return r;
     }

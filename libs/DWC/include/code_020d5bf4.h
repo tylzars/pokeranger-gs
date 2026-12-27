@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d5bf4(void);
+s32 WhEndScan(void);
 
 #ifdef __cplusplus
 }

@@ -304,7 +304,7 @@ BOOL ReadApInfo(struct ApInfo *apInfo) {
     if (func_ov004_02275e44() != 4) {
         return FALSE;
     }
-    apInfo->mApType = func_ov004_0226c4f4();
+    apInfo->mApType = GetApType();
     if (apInfo->mApType == 0xff || apInfo->mApType > 99) {
         apInfo->mApType = 99;
         return FALSE;
@@ -342,7 +342,7 @@ BOOL ReportIfDisconnected(void) {
 
     func_ov004_02275d28();
     if (func_ov004_02276168() != 0) {
-        apType = func_ov004_0226c4f4();
+        apType = GetApType();
         if (apType == 0xff || apType > 0x63) {
             apType = 0x63;
         }

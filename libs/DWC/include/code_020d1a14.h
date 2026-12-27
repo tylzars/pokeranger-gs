@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_ov027_020d1a14(void);
+void UpdateLinkConnectedCount(void);
 
 #ifdef __cplusplus
 }

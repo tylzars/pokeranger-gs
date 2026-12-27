@@ -9,15 +9,15 @@
 extern "C" {
 #endif
 
-void func_ov027_020d0848(WirelessMessage *a0);
-s32 func_ov027_020d08a4(u8 *a0, void (*a1)(s32), u32 a2);
-void func_ov027_020d093c(UserGameInfo *a0);
-s32 func_ov027_020d0a0c(UserGameInfo *a0);
-s32 func_ov027_020d0c00(void);
-s32 func_ov027_020d0c18(void);
-s32 func_ov027_020d0c30(void);
-s32 func_ov027_020d0c48(void);
-char *func_ov027_020d0c50(void);
+void ReceiveBeaconResetReply(WirelessMessage *message);
+s32 StartBeaconDownload(u8 *dataBuffer, void (*eventCallback)(s32), u32 workMemory);
+void ResetBeaconDownload(UserGameInfo *info);
+s32 StoreBeaconChunk(UserGameInfo *info);
+s32 GetReceivedChunkCount(void);
+s32 GetDownloadChunkCount(void);
+s32 GetBeaconLinkLevel(void);
+s32 GetBeaconDownloadWorkSize(void);
+char *GetBeaconInfoChunk(void);
 
 #ifdef __cplusplus
 }

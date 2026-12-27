@@ -15,14 +15,14 @@ struct PacketCursor {
 extern "C" {
 #endif
 
-struct SendItem *func_ov027_020d2124(struct SendQueue *a0);
-s32 func_ov027_020d215c(struct SendQueue *a0);
-s32 func_ov027_020d2198(struct SendItem **a0);
-s32 func_ov027_020d21d8(struct PacketCursor *a0, u8 a1);
-s32 func_ov027_020d2204(struct SendItem *a0, struct PacketCursor *a1);
-s32 func_ov027_020d22c0(struct SendItem *a0, struct PacketCursor *a1, struct RingBuffer *a2,
-                        s32 a3);
-s32 func_ov027_020d241c(struct SendQueue *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5);
+struct SendItem *FindFreeQueueItem(struct SendQueue *queue);
+s32 IsQueueEmpty(struct SendQueue *queue);
+s32 PopListHead(struct SendItem **list);
+s32 WriteByte(struct PacketCursor *writer, u8 value);
+s32 WriteCommandHeader(struct SendItem *item, struct PacketCursor *writer);
+s32 WriteQueueItem(struct SendItem *item, struct PacketCursor *writer, struct RingBuffer *ring,
+                        s32 allowSplit);
+s32 AddQueueCommand(struct SendQueue *queue, s32 command, u8 *data, s32 size, s32 a4, s32 copyToRing);
 
 #ifdef __cplusplus
 }

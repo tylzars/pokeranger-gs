@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_0208cf78(u8 *a0, s8 *a1, s32 a2);
+void STD_CopyLStringZeroFill(u8 *a0, s8 *a1, s32 a2);
 
 #ifdef __cplusplus
 }

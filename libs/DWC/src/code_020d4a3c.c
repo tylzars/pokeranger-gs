@@ -1,75 +1,75 @@
 #include "code_020d4a3c.h"
 #include "code_020d2f00.h"
 
-s32 func_ov027_020d241c(struct SendQueue *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5);
-s32 func_ov027_020d52f0(void);
-void func_ov027_020d5480(void);
-s32 func_ov027_020d536c(void);
-s32 func_ov027_020d503c(s32 a0);
-s32 func_ov027_020d2cac(void);
-s32 func_ov027_020d37dc(void);
+s32 AddQueueCommand(struct SendQueue *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5);
+s32 GetOwnAid(void);
+void SetTransferError(void);
+s32 IsAlone(void);
+s32 IsAidConnected(s32 a0);
+s32 GetSessionMode(void);
+s32 GetRelayState(void);
 
-s32 func_ov027_020d4a3c(s32 a0, u8 *a1, s32 a2) {
-    if (func_ov027_020d503c(func_ov027_020d52f0()) == 0 && func_ov027_020d536c() == 0) {
+s32 QueueCommand(s32 command, u8 *data, s32 size) {
+    if (IsAidConnected(GetOwnAid()) == 0 && IsAlone() == 0) {
         return 0;
     }
-    if (func_ov027_020d241c(&data_ov027_020eaca8.mWork->mSendQueue, a0, a1, a2, 1, 0) != 0) {
+    if (AddQueueCommand(&data_ov027_020eaca8.mWork->mSendQueue, command, data, size, 1, 0) != 0) {
         return 1;
     }
-    if (func_ov027_020d2cac() == 0xa) {
-        func_ov027_020d5480();
+    if (GetSessionMode() == 0xa) {
+        SetTransferError();
     }
     return 0;
 }
 
-s32 func_ov027_020d4ad4(s32 a0, u8 *a1, s32 a2) {
-    if (func_ov027_020d503c(func_ov027_020d52f0()) == 0 && func_ov027_020d536c() == 0) {
+s32 QueueCommandCopy(s32 command, u8 *data, s32 size) {
+    if (IsAidConnected(GetOwnAid()) == 0 && IsAlone() == 0) {
         return 0;
     }
-    if (func_ov027_020d241c(&data_ov027_020eaca8.mWork->mSendQueue, a0, a1, a2, 1, 1) != 0) {
+    if (AddQueueCommand(&data_ov027_020eaca8.mWork->mSendQueue, command, data, size, 1, 1) != 0) {
         return 1;
     }
-    if (func_ov027_020d2cac() == 0xa) {
-        func_ov027_020d5480();
+    if (GetSessionMode() == 0xa) {
+        SetTransferError();
     }
     return 0;
 }
 
-s32 func_ov027_020d4b68(s32 a0, u8 *a1, s32 a2) {
-    if (func_ov027_020d52f0() != 0) {
+s32 QueueParentCommand(s32 command, u8 *data, s32 size) {
+    if (GetOwnAid() != 0) {
         return 0;
     }
-    if (func_ov027_020d503c(0) == 0 && func_ov027_020d536c() == 0) {
+    if (IsAidConnected(0) == 0 && IsAlone() == 0) {
         return 0;
     }
-    if (func_ov027_020d37dc() == 1) {
-        return func_ov027_020d4a3c(a0, a1, a2);
+    if (GetRelayState() == 1) {
+        return QueueCommand(command, data, size);
     }
-    if (func_ov027_020d241c(&data_ov027_020eaca8.mWork->mParentSendQueue, a0, a1, a2, 1, 0) != 0) {
+    if (AddQueueCommand(&data_ov027_020eaca8.mWork->mParentSendQueue, command, data, size, 1, 0) != 0) {
         return 1;
     }
-    if (func_ov027_020d2cac() == 0xa) {
-        func_ov027_020d5480();
+    if (GetSessionMode() == 0xa) {
+        SetTransferError();
     }
     return 0;
 }
 
-s32 func_ov027_020d4c34(s32 a0, u8 *a1, s32 a2) {
-    if (func_ov027_020d52f0() != 0) {
-        func_ov027_020d5480();
+s32 QueueParentCommandCopy(s32 command, u8 *data, s32 size) {
+    if (GetOwnAid() != 0) {
+        SetTransferError();
         return 0;
     }
-    if (func_ov027_020d503c(0) == 0 && func_ov027_020d536c() == 0) {
+    if (IsAidConnected(0) == 0 && IsAlone() == 0) {
         return 0;
     }
-    if (func_ov027_020d37dc() == 1) {
-        return func_ov027_020d4ad4(a0, a1, a2);
+    if (GetRelayState() == 1) {
+        return QueueCommandCopy(command, data, size);
     }
-    if (func_ov027_020d241c(&data_ov027_020eaca8.mWork->mParentSendQueue, a0, a1, a2, 1, 1) != 0) {
+    if (AddQueueCommand(&data_ov027_020eaca8.mWork->mParentSendQueue, command, data, size, 1, 1) != 0) {
         return 1;
     }
-    if (func_ov027_020d2cac() == 0xa) {
-        func_ov027_020d5480();
+    if (GetSessionMode() == 0xa) {
+        SetTransferError();
     }
     return 0;
 }

@@ -16,7 +16,7 @@ s32 func_ov027_020d2ce4(s32 a0) {
 
 void *func_020010ec(s32 a0, s32 a1);
 
-s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
+s32 CreateTransferWork(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
     struct SessionCommWork *v3;
@@ -29,11 +29,11 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     v1 = 0;
     data_ov027_020eaca8.mUpdated = v1;
     if (a0 != 0) {
-        v2 = GetModeMaxEntry((u16) func_ov027_020d2cac()) + 1;
+        v2 = GetModeMaxEntry((u16) GetSessionMode()) + 1;
         if (data_ov027_020eaca8.mWork) {
             return 1;
         }
-        func_ov027_020d54a0(v1);
+        CreateSyncWork(v1);
         v3 = func_020010ec(0x688, 4);
         data_ov027_020eaca8.mWork = v3;
         MI_CpuFill8(v3, v1, 0x688);
@@ -44,16 +44,16 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
         data_ov027_020eaca8.mWork->mCommandBuf = func_020010ec(data_ov027_020eaca8.mWork->mRingSize, 4);
         data_ov027_020eaca8.mWork->mRecvRingData = func_020010ec(v2 * data_ov027_020eaca8.mWork->mRingSize, 4);
         data_ov027_020eaca8.mWork->mRelayRingData = func_020010ec(v2 * data_ov027_020eaca8.mWork->mRingSize, 4);
-        if (func_ov027_020d2cac() == 0xa) {
+        if (GetSessionMode() == 0xa) {
             v4 = data_ov027_020eaca8.mWork;
-            func_ov027_020d261c(&v4->mSendQueue, 0x64, &v4->mSendRing);
+            InitCommandQueue(&v4->mSendQueue, 0x64, &v4->mSendRing);
             v5 = data_ov027_020eaca8.mWork;
-            func_ov027_020d261c(&v5->mParentSendQueue, 0x320, &v5->mParentSendRing);
+            InitCommandQueue(&v5->mParentSendQueue, 0x320, &v5->mParentSendRing);
         } else {
             v6 = data_ov027_020eaca8.mWork;
-            func_ov027_020d261c(&v6->mSendQueue, 0x14, &v6->mSendRing);
+            InitCommandQueue(&v6->mSendQueue, 0x14, &v6->mSendRing);
             v7 = data_ov027_020eaca8.mWork;
-            func_ov027_020d261c(&v7->mParentSendQueue, 0x118, &v7->mParentSendRing);
+            InitCommandQueue(&v7->mParentSendQueue, 0x118, &v7->mParentSendRing);
         }
     } else {
         v1 = 1;
@@ -67,7 +67,7 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     if (v1 == 0) {
         func_ov027_020d2f00();
     }
-    func_ov027_020d53b8(&data_ov027_020eaca8.mWork->mRand);
+    SeedRandomFromClock(&data_ov027_020eaca8.mWork->mRand);
     data_ov027_020eaca8.mWork->mUnk_683 = 0;
     return 1;
 }

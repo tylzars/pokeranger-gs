@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_02079010(s32 a0);
+s32 StopDmaSendPxiThenWaitForReset(s32 a0);
 
 #ifdef __cplusplus
 }

@@ -7,12 +7,12 @@
 extern "C" {
 #endif
 
-void func_ov027_020d1ce0(u16 a0);
-s32 func_ov027_020d1d00(s32 a0);
-s32 func_ov027_020d1d48(void);
-s32 func_ov027_020d1d88(void);
-s32 func_ov027_020d1da4(void);
-u16 func_ov027_020d1dd4(u16 a0);
+void UpdateLinkIfCreated(u16 connectedBitmap);
+s32 IsLinkAidConnected(s32 aid);
+s32 CountLinkConnectedAids(void);
+s32 IsLinkWorkCreated(void);
+s32 GetLinkChildAidBits(void);
+u16 GetBeaconPeriodForMode(u16 mode);
 
 #ifdef __cplusplus
 }

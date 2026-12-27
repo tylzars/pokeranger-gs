@@ -66,7 +66,7 @@ UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0() {
 s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
     switch (mUnk_00) {
         case 1:
-            func_ov004_0226c0a4(mUnk_8ec);
+            ResetInetConnect(mUnk_8ec);
             mUnk_00 = 2;
             mUnk_8b4 = 0;
             break;
@@ -77,7 +77,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
                 mUnk_8d4 = 0;
                 break;
             }
-            mUnk_8e0 = func_ov004_0226c0b0(mUnk_8ec);
+            mUnk_8e0 = UpdateInetConnect(mUnk_8ec);
             if (mUnk_8e0 == 3) {
                 break;
             }

@@ -184,8 +184,8 @@ u32 disableBankForX_(u16 *group);
 extern "C" {
 #endif
 
-u32 func_02074484(void);
-s32 func_02074494(void);
+u32 GetObjVramBanks(void);
+s32 GetBgExtPlttVramBanks(void);
 
 #ifdef __cplusplus
 }

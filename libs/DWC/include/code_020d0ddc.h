@@ -10,7 +10,7 @@ void func_02001124(void *a0);
 }
 #endif
 
-static inline void func_ov027_020d0ddc_inline(void *a0) {
+static inline void ReleaseCommandTable_inline(void *a0) {
     if (a0 != 0) {
         func_02001124(a0);
     }
@@ -20,7 +20,7 @@ static inline void func_ov027_020d0ddc_inline(void *a0) {
 extern "C" {
 #endif
 
-void func_ov027_020d0ddc(void);
+void ReleaseCommandTable(void);
 
 #ifdef __cplusplus
 }

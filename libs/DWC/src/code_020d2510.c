@@ -1,53 +1,53 @@
 #include "code_020d2510.h"
 #include "code_02079d64.h"
 
-struct SendItem *func_ov027_020d24e0(struct SendQueue *a0) {
-    if (a0->mUnfinishedItem != 0) {
-        return a0->mUnfinishedItem;
+struct SendItem *GetNextQueueItem(struct SendQueue *queue) {
+    if (queue->mUnfinishedItem != 0) {
+        return queue->mUnfinishedItem;
     }
-    if (a0->mHead != 0) {
-        return a0->mHead;
+    if (queue->mHead != 0) {
+        return queue->mHead;
     }
-    if (a0->mSecondHead != 0) {
-        return a0->mSecondHead;
+    if (queue->mSecondHead != 0) {
+        return queue->mSecondHead;
     }
     return 0;
 }
 
-void func_ov027_020d2510(struct SendQueue *a0) {
-    if (a0->mUnfinishedItem != 0) {
-        a0->mUnfinishedItem = 0;
-    } else if (func_ov027_020d2198(&a0->mHead) == 0) {
-        func_ov027_020d2198(&a0->mSecondHead);
+void RemoveNextQueueItem(struct SendQueue *queue) {
+    if (queue->mUnfinishedItem != 0) {
+        queue->mUnfinishedItem = 0;
+    } else if (PopListHead(&queue->mHead) == 0) {
+        PopListHead(&queue->mSecondHead);
     }
 }
 
-s32 func_ov027_020d2544(struct SendQueue *a0, struct PacketCursor *a1, s32 a2) {
+s32 FillPacketFromQueue(struct SendQueue *queue, struct PacketCursor *writer, s32 allowSplitNext) {
     struct SendItem *v1;
     s32 v2;
     s32 i;
 
     v2 = 1;
-    while (a1->mRemaining > 0) {
-        v1 = func_ov027_020d24e0(a0);
+    while (writer->mRemaining > 0) {
+        v1 = GetNextQueueItem(queue);
         if (v1 == 0) {
             break;
         }
-        func_ov027_020d2510(a0);
-        if (func_ov027_020d22c0(v1, a1, a0->mRing, v2) == 0) {
-            a0->mUnfinishedItem = v1;
+        RemoveNextQueueItem(queue);
+        if (WriteQueueItem(v1, writer, queue->mRing, v2) == 0) {
+            queue->mUnfinishedItem = v1;
             break;
         }
-        if (a1->mRemaining == -1) {
-            a0->mUnfinishedItem = v1;
+        if (writer->mRemaining == -1) {
+            queue->mUnfinishedItem = v1;
             return 0;
         }
         MI_CpuFill8(v1, 0, 0x10);
-        v2 = a2;
+        v2 = allowSplitNext;
     }
-    for (i = 0; i < a1->mRemaining; i++) {
-        *a1->mCursor = 0xee;
-        a1->mCursor++;
+    for (i = 0; i < writer->mRemaining; i++) {
+        *writer->mCursor = 0xee;
+        writer->mCursor++;
     }
     return 1;
 }

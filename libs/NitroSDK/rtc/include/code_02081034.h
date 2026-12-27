@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_02081034(s32 a0);
+void RtcGetResultCallback(s32 a0);
 
 #ifdef __cplusplus
 }

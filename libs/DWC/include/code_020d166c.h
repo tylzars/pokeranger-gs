@@ -8,11 +8,11 @@
 extern "C" {
 #endif
 
-void func_ov027_020d166c(WirelessMessage *a0);
-void func_ov027_020d1694(void);
-void func_ov027_020d16d0(s32 a0);
-void func_ov027_020d16f8(void);
-s32 func_ov027_020d1758(s32 a0, s32 a1, s32 a2);
+void LinkWmIndicationCallback(WirelessMessage *message);
+void InitLinkWireless(void);
+void SetLinkIncrementsTgid(s32 isTgidCounted);
+void ResetLinkFlags(void);
+s32 StartLinkConnection(s32 a0, s32 isTgidCounted, s32 entryFlag);
 
 #ifdef __cplusplus
 }

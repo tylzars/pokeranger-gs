@@ -40,9 +40,9 @@ struct BeaconDownloadControl {
 extern "C" {
 #endif
 
-void func_ov027_020d05fc(WirelessMessage *a0);
-s32 func_ov027_020d0648(void);
-void func_ov027_020d067c(WirelessMessage *a0);
+void ReceiveBeaconEndReply(WirelessMessage *message);
+s32 StartBeaconRadio(void);
+void ReceiveBeaconIndication(WirelessMessage *message);
 
 #ifdef __cplusplus
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_ov027_020d63f8(WirelessMessage *a0);
+void WhWmIndicationCallback(WirelessMessage *message);
 
 #ifdef __cplusplus
 }

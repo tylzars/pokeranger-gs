@@ -12,11 +12,11 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d5344(u16 a0);
-s32 func_ov027_020d536c(void);
-void func_ov027_020d5388(void);
-void func_ov027_020d53b8(MATHRandContext32 *a0);
-void func_ov027_020d5480(void);
+s32 GetChildDataSize(u16 mode);
+s32 IsAlone(void);
+void ReceiveEndRequest(void);
+void SeedRandomFromClock(MATHRandContext32 *rand);
+void SetTransferError(void);
 
 #ifdef __cplusplus
 }

@@ -2,97 +2,97 @@
 #include "ov027/code_020d0e0c.h"
 #include "code_020d1004.h"
 
-s32 func_ov027_020d5480();
+s32 SetTransferError();
 
-s32 func_ov027_020d1240();
+s32 GetPlayerRecordSize();
 s32 func_ov027_020d1248();
-s32 func_ov027_020d1264();
-s32 func_ov027_020d1310();
-s32 func_ov027_020d2a94();
-s32 func_ov027_020d2b30();
-s32 func_ov027_020d2bfc();
-s32 func_ov027_020d5238();
-s32 func_ov027_020d5270();
-s32 func_ov027_020d52a8();
-s32 func_ov027_020d5388();
-s32 func_ov027_020d5550();
-s32 func_ov027_020d55fc();
-s32 func_ov027_020d561c();
+s32 ReceivePlayerRecordForAid();
+s32 ReceivePlayerRecord();
+s32 ReceiveJoinRequest();
+s32 ReceiveJoinReply();
+s32 GetJoinMessageSize();
+s32 ReceiveRelayRequest();
+s32 ReceiveRelayOrder();
+s32 ReceiveRelayReply();
+s32 ReceiveEndRequest();
+s32 ReceiveSyncRequest();
+s32 ReceiveAidSyncValue();
+s32 ReceiveSyncedValue();
 s32 func_ov027_020d56cc();
 s32 func_ov027_020d56f4();
-s32 func_ov027_020d56fc();
-s32 func_ov027_020d5738();
-s32 func_ov027_020d0fec(void);
-s32 func_ov027_020d0ff4(void);
-s32 func_ov027_020d0ffc(void);
+s32 ReceiveSyncPlayerData();
+s32 GetSyncPlayerDataSize();
+s32 GetZeroCommandSize(void);
+s32 GetOneByteCommandSize(void);
+s32 GetTwoByteCommandSize(void);
 
-const struct CommandHandler data_ov027_020e9e80[21] = {{0, func_ov027_020d0fec, 0},
-                                                          {0, func_ov027_020d0fec, 0},
-                                                          {func_ov027_020d5388, func_ov027_020d0fec, 0},
-                                                          {func_ov027_020d1310, func_ov027_020d1240, 0},
-                                                          {func_ov027_020d1264, func_ov027_020d1240, 0},
-                                                          {func_ov027_020d1248, func_ov027_020d0fec, 0},
-                                                          {func_ov027_020d2a94, func_ov027_020d2bfc, 0},
-                                                          {func_ov027_020d2b30, func_ov027_020d2bfc, 0},
+const struct CommandHandler data_ov027_020e9e80[21] = {{0, GetZeroCommandSize, 0},
+                                                          {0, GetZeroCommandSize, 0},
+                                                          {ReceiveEndRequest, GetZeroCommandSize, 0},
+                                                          {ReceivePlayerRecord, GetPlayerRecordSize, 0},
+                                                          {ReceivePlayerRecordForAid, GetPlayerRecordSize, 0},
+                                                          {func_ov027_020d1248, GetZeroCommandSize, 0},
+                                                          {ReceiveJoinRequest, GetJoinMessageSize, 0},
+                                                          {ReceiveJoinReply, GetJoinMessageSize, 0},
                                                           {0, 0, 0},
                                                           {0, 0, 0},
-                                                          {func_ov027_020d5238, func_ov027_020d0ff4, 0},
-                                                          {func_ov027_020d5270, func_ov027_020d0ff4, 0},
-                                                          {func_ov027_020d52a8, func_ov027_020d0ff4, 0},
-                                                          {(s32(*)()) func_ov027_020d1004, func_ov027_020d0fec, 0},
-                                                          {(s32(*)()) func_ov027_020d107c, func_ov027_020d0fec, 0},
-                                                          {(s32(*)()) func_ov027_020d10c0, func_ov027_020d0fec, 0},
-                                                          {func_ov027_020d5550, func_ov027_020d0ff4, 0},
-                                                          {func_ov027_020d561c, func_ov027_020d0ff4, 0},
-                                                          {func_ov027_020d55fc, func_ov027_020d0ffc, 0},
+                                                          {ReceiveRelayRequest, GetOneByteCommandSize, 0},
+                                                          {ReceiveRelayOrder, GetOneByteCommandSize, 0},
+                                                          {ReceiveRelayReply, GetOneByteCommandSize, 0},
+                                                          {(s32(*)()) ReceiveCommandTableClearRequest, GetZeroCommandSize, 0},
+                                                          {(s32(*)()) ReceiveCommandTableClearOrder, GetZeroCommandSize, 0},
+                                                          {(s32(*)()) ReceiveCommandTableClearReply, GetZeroCommandSize, 0},
+                                                          {ReceiveSyncRequest, GetOneByteCommandSize, 0},
+                                                          {ReceiveSyncedValue, GetOneByteCommandSize, 0},
+                                                          {ReceiveAidSyncValue, GetTwoByteCommandSize, 0},
                                                           {func_ov027_020d56cc, func_ov027_020d56f4, 0},
-                                                          {func_ov027_020d56fc, func_ov027_020d5738, 0}};
+                                                          {ReceiveSyncPlayerData, GetSyncPlayerDataSize, 0}};
 
-void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3) {
+void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
     s32 (*v1)();
     struct CommandDispatcher *v2;
     struct CommandDispatcher *v3;
 
-    if (a1 < 0x16) {
-        v1 = data_ov027_020e9e80[a1].mUnk_00;
+    if (command < 0x16) {
+        v1 = data_ov027_020e9e80[command].mUnk_00;
     } else {
         v2 = data_ov027_020eac8c;
-        if (a1 > v2->mTableCount + 0x16) {
-            func_ov027_020d5480();
+        if (command > v2->mTableCount + 0x16) {
+            SetTransferError();
             return;
         }
-        v1 = v2->mTable[a1 - 0x16].mUnk_00;
+        v1 = v2->mTable[command - 0x16].mUnk_00;
     }
     if (v1 == 0) {
         return;
     }
     v3 = data_ov027_020eac8c;
     if (v3) {
-        v1(a0, a2, a3, v3->mContext);
+        v1(aid, size, data, v3->mContext);
         return;
     }
-    v1(a0, a2, a3, 0);
+    v1(aid, size, data, 0);
 }
 
-s32 func_ov027_020d0ea0(s32 a0) {
+s32 GetCommandSize(s32 command) {
     s32 v1;
     s32 (*v2)();
     struct CommandDispatcher *v3;
 
     v1 = 0;
-    if (a0 < 0x16) {
-        v2 = data_ov027_020e9e80[a0].mUnk_04;
+    if (command < 0x16) {
+        v2 = data_ov027_020e9e80[command].mUnk_04;
     } else {
         v3 = data_ov027_020eac8c;
         if (!v3) {
-            func_ov027_020d5480();
+            SetTransferError();
             return 0;
         }
-        if (a0 > v3->mTableCount + 0x16) {
-            func_ov027_020d5480();
+        if (command > v3->mTableCount + 0x16) {
+            SetTransferError();
             return 0;
         }
-        v2 = v3->mTable[a0 - 0x16].mUnk_04;
+        v2 = v3->mTable[command - 0x16].mUnk_04;
     }
     if (v2 != 0) {
         v1 = v2();
@@ -100,31 +100,31 @@ s32 func_ov027_020d0ea0(s32 a0) {
     return v1;
 }
 
-s32 func_ov027_020d0f30(s32 a0) {
-    if (a0 < 0x16) {
-        return data_ov027_020e9e80[a0].mUnk_08 != 0;
+s32 HasCommandBuffer(s32 command) {
+    if (command < 0x16) {
+        return data_ov027_020e9e80[command].mUnk_08 != 0;
     }
-    return data_ov027_020eac8c->mTable[a0 - 0x16].mUnk_08 != 0;
+    return data_ov027_020eac8c->mTable[command - 0x16].mUnk_08 != 0;
 }
 
-s32 func_ov027_020d0f8c(s32 a0, s32 a1, s32 a2) {
+s32 GetCommandBuffer(s32 command, s32 aid, s32 size) {
     struct CommandDispatcher *v1;
 
-    if (a0 < 0x16) {
-        return data_ov027_020e9e80[a0].mUnk_08(a1, 0, a2);
+    if (command < 0x16) {
+        return data_ov027_020e9e80[command].mUnk_08(aid, 0, size);
     }
     v1 = data_ov027_020eac8c;
-    return v1->mTable[a0 - 0x16].mUnk_08(a1, v1->mContext, a2);
+    return v1->mTable[command - 0x16].mUnk_08(aid, v1->mContext, size);
 }
 
-s32 func_ov027_020d0fec(void) {
+s32 GetZeroCommandSize(void) {
     return 0;
 }
 
-s32 func_ov027_020d0ff4(void) {
+s32 GetOneByteCommandSize(void) {
     return 1;
 }
 
-s32 func_ov027_020d0ffc(void) {
+s32 GetTwoByteCommandSize(void) {
     return 2;
 }

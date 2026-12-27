@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d0164(void);
+s32 StartBeaconSearch(void);
 
 #ifdef __cplusplus
 }

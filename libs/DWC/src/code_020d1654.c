@@ -4,6 +4,6 @@
 
 s32 WVR_TerminateAsync();
 
-void func_ov027_020d1654(void) {
-    WVR_TerminateAsync(func_ov027_020d15ec, 0);
+void TerminateWvr(void) {
+    WVR_TerminateAsync(TerminateWvrCallback, 0);
 }

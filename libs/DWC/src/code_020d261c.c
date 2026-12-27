@@ -5,7 +5,7 @@
 
 struct SendItem *func_020010ec();
 
-void func_ov027_020d261c(struct SendQueue *a0, s32 a1, struct RingBuffer *a2) {
+void InitCommandQueue(struct SendQueue *a0, s32 a1, struct RingBuffer *a2) {
     s32 v1;
     struct SendItem *v2;
 

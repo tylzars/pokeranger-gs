@@ -407,7 +407,7 @@ void CMultiPlayMenuScene::func_020626e8(s32 a1) {
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     func_02005f88(0);
-    func_02079010(0);
+    StopDmaSendPxiThenWaitForReset(0);
 }
 
 s32 func_02062760(s32 a0) {

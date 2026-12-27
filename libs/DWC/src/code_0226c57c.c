@@ -88,7 +88,7 @@ void *DWCi_AC_Alloc(u8 name, u32 size) {
 
 void *DWCi_AC_GetMemPtr(u32 name);
 
-void func_ov004_0226c740(s32 a0, s32 a1, s32 a2) {
+void DWCi_AC_Free(s32 a0, s32 a1, s32 a2) {
     ACHOLD *v1;
     s32 v2;
 

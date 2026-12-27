@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void func_ov027_020d00c0(s32 a0);
-void func_ov027_020d0140(s32 a0);
+void SetBeaconState(s32 a0);
+void SetBeaconError(s32 errorCode);
 
 #ifdef __cplusplus
 }

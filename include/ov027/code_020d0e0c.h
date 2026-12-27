@@ -10,7 +10,7 @@ extern "C" {
 extern const struct CommandHandler data_ov027_020e9e80[21];
 extern const struct CommandHandler data_ov027_020e9f7c[2];
 
-s32 func_ov027_020d0f8c(s32 a0, s32 a1, s32 a2);
+s32 GetCommandBuffer(s32 command, s32 aid, s32 size);
 
 #ifdef __cplusplus
 }

@@ -127,7 +127,7 @@ extern "C" {
 #endif
 
 int PM_SetBackLight(u32 a0, u32 a1);
-s32 func_0207fee4(s32 (*a0)(...), s32 *a1);
+s32 PM_ForceToPowerOffAsync(s32 (*a0)(...), s32 *a1);
 s32 func_0207ff38(void);
 
 #ifdef __cplusplus

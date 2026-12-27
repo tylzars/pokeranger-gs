@@ -158,9 +158,9 @@ void CFieldScene::LoadResource() {
     BOOL h = u->mUnk_00_2;
     if (u->func_ov002_020d1cec_inline4() == 0 && !e->mUnk_08_3) {
         if (c->mUnk_05 == 1 || (u->mUnk_2e == 2 && u->mUnk_00_7)) {
-            func_0208cf78((u8 *) f, (s8 *) "sGameOverSea", 32);
+            STD_CopyLStringZeroFill((u8 *) f, (s8 *) "sGameOverSea", 32);
         } else {
-            func_0208cf78((u8 *) f, (s8 *) "sGameOver", 32);
+            STD_CopyLStringZeroFill((u8 *) f, (s8 *) "sGameOver", 32);
             data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
         }
         h = TRUE;

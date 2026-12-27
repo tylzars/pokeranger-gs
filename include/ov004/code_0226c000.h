@@ -36,10 +36,10 @@ extern struct AutoConnectMemoryBlocks data_ov004_022ef340;
 void DWCi_AC_FreeAll(void);
 
 s32 func_ov004_0226c040(void *a0);
-s32 func_ov004_0226c0b0(struct InetConnect *a0);
-void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2);
-void func_ov004_0226c1c0(s32 a0, struct Unk02000e68 *a1);
-void func_ov004_0226c1d4(struct InetConnect *a0);
+s32 UpdateInetConnect(struct InetConnect *a0);
+void *AllocDwcMemory(s32 a0, s32 a1, s32 a2);
+void FreeDwcMemory(s32 a0, struct Unk02000e68 *a1);
+void RunMainLoopWithBuffer(struct InetConnect *a0);
 s32 func_ov004_0226c208(void);
 
 #ifdef __cplusplus

@@ -658,7 +658,7 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *a2) {
     if (p2->mUnk_10 != 0) {
         MTX_RotZ43_(spc, p2->mUnk_08, p2->mUnk_0c);
         func_02070fdc(&mUnk_d130, &mUnk_d130, 0x80000, 0x60000, 0);
-        func_020714b8((const MtxFx43 *) spc, &mUnk_d130, &mUnk_d130);
+        MTX_Concat43((const MtxFx43 *) spc, &mUnk_d130, &mUnk_d130);
         func_02070fdc(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 + 0x80 << 0xc),
                       -((rp.mUnk_04 >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
     } else {

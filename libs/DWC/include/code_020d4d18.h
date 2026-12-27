@@ -8,19 +8,19 @@
 extern "C" {
 #endif
 
-void func_ov027_020d4d18(s32 a0, s32 a1, s32 a2, void *a3, struct RecvCommand *a4);
-void func_ov027_020d4d48(struct RingBuffer *a0, s32 a1, void *a2, s32 a3, struct RecvCommand *a4);
-void func_ov027_020d4ef4(void);
-void func_ov027_020d4f64(void);
-s32 func_ov027_020d503c(s32 a0);
-s32 func_ov027_020d50e4(void);
-s32 func_ov027_020d5118(void);
+void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCommand *recvCommand);
+void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 a3, struct RecvCommand *recvCommand);
+void ReadParentRecvRing(void);
+void ReadRecvRings(void);
+s32 IsAidConnected(s32 aid);
+s32 CountConnectedAids(void);
+s32 IsLinkActive(void);
 s32 func_ov027_020d5148(void);
-void func_ov027_020d5170(void);
-void func_ov027_020d5238(s32 a0, s32 a1, u8 *a2);
-void func_ov027_020d5270(s32 a0, s32 a1, u8 *a2);
-void func_ov027_020d52a8(s32 a0, s32 a1, u8 *a2);
-s32 func_ov027_020d52f0(void);
+void UpdateRelayRequest(void);
+void ReceiveRelayRequest(s32 aid, s32 size, u8 *data);
+void ReceiveRelayOrder(s32 aid, s32 size, u8 *data);
+void ReceiveRelayReply(s32 aid, s32 size, u8 *data);
+s32 GetOwnAid(void);
 
 #ifdef __cplusplus
 }

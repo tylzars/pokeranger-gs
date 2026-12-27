@@ -82,7 +82,7 @@ s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
         v10++;
         v9++;
     } while (v10 < 6);
-    v11 = func_ov004_0226c4f4();
+    v11 = GetApType();
     if (v11 == 0xff || v11 > 0x63) {
         v11 = 0x63;
     }

@@ -18,23 +18,23 @@ struct ParentPacket {
 extern "C" {
 #endif
 
-s32 func_ov027_020d37dc(void);
-void func_ov027_020d3804(void);
-void func_ov027_020d3940(void);
-void func_ov027_020d39a0(void);
-s32 func_ov027_020d39d8(void);
-void func_ov027_020d3ae0(void);
-s32 func_ov027_020d3c00(s32 a0);
-void func_ov027_020d3cf4(void);
-void func_ov027_020d3f28(void);
-void func_ov027_020d4070(s32 a0, u8 *a1, s32 a2);
-void func_ov027_020d425c(s32 a0, u8 *a1, s32 a2);
-void func_ov027_020d42ac(s32 a0, u8 *a1, s32 a2);
-void func_ov027_020d43fc(s32 a0);
-void func_ov027_020d441c(s32 a0);
-void func_ov027_020d443c(void);
-s32 func_ov027_020d4650(u8 *a0, s32 a1);
-s32 func_ov027_020d4738(u8 *a0);
+s32 GetRelayState(void);
+void ReleaseTransfer(void);
+void SendTransferData(void);
+void ReleaseTransferIfEndRequested(void);
+s32 UpdateCommunication(void);
+void UpdateChildSend(void);
+s32 BuildRelayParentPacket(s32 bufIndex);
+void SendParentData(void);
+void UpdateParentSend(void);
+void ReceiveParentData(s32 aid, u8 *data, s32 size);
+void ReceiveChildPortData(s32 aid, u8 *data, s32 size);
+void ReceiveChildData(s32 aid, u8 *data, s32 size);
+void ChildSendDoneCallback(s32 succeeded);
+void ParentSendDoneCallback(s32 succeeded);
+void SendChildData(void);
+s32 ReadPacketHeaderBits(u8 *data, s32 aid);
+s32 WritePacketHeaderBits(u8 *header);
 
 #ifdef __cplusplus
 }

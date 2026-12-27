@@ -5,67 +5,67 @@
 #include "code_02085d68.h"
 #include "code_020d6668.h"
 
-s32 func_ov027_020d5c28(void) {
+s32 WhEndChildMp(void) {
     s32 v1;
 
-    func_ov027_020d5740(3);
-    v1 = WM_EndMP((WirelessMessageCallback) func_ov027_020d5c58);
+    WhSetSysState(3);
+    v1 = WM_EndMP((WirelessMessageCallback) WhEndChildMpCallback);
     if (v1 == 2) {
         return 1;
     }
-    func_ov027_020d5758(v1);
+    WhSetError(v1);
     return 0;
 }
 
-void func_ov027_020d5c58(struct Unkov027_020d5c58 *a0) {
-    if (a0->mUnk_02 != 0) {
-        func_ov027_020d5758(a0->mUnk_02);
-        func_ov027_020d66a4();
+void WhEndChildMpCallback(struct Unkov027_020d5c58 *message) {
+    if (message->mUnk_02 != 0) {
+        WhSetError(message->mUnk_02);
+        WhFinalize();
         return;
     }
-    if (func_ov027_020d5c8c() == 0) {
-        func_ov027_020d5740(9);
+    if (WhEndChild() == 0) {
+        WhSetSysState(9);
     }
 }
 
-s32 func_ov027_020d5c8c(void) {
+s32 WhEndChild(void) {
     s32 v1;
 
-    func_ov027_020d5740(3);
-    v1 = WM_Disconnect((WirelessMessageCallback) func_ov027_020d5cc4, 0);
+    WhSetSysState(3);
+    v1 = WM_Disconnect((WirelessMessageCallback) WhEndChildCallback, 0);
     if (v1 == 2) {
         return 1;
     }
-    func_ov027_020d5758(v1);
-    func_ov027_020d6668();
+    WhSetError(v1);
+    WhShutDownOrFail();
     return 0;
 }
 
-void func_ov027_020d5cc4(struct Unkov027_020d5cc4 *a0) {
-    if (a0->mUnk_02 != 0) {
-        func_ov027_020d5758(a0->mUnk_02);
+void WhEndChildCallback(struct Unkov027_020d5cc4 *message) {
+    if (message->mUnk_02 != 0) {
+        WhSetError(message->mUnk_02);
         return;
     }
-    func_ov027_020d5740(1);
+    WhSetSysState(1);
 }
 
-s32 func_ov027_020d5ce8(void) {
+s32 WhStartShutDown(void) {
     s32 v1;
 
-    func_ov027_020d5740(3);
-    v1 = WM_Reset((WirelessMessageCallback) func_ov027_020d5d18);
+    WhSetSysState(3);
+    v1 = WM_Reset((WirelessMessageCallback) WhShutDownCallback);
     if (v1 == 2) {
         return 1;
     }
-    func_ov027_020d5758(v1);
+    WhSetError(v1);
     return 0;
 }
 
-void func_ov027_020d5d18(struct Unkov027_020d5d18 *a0) {
-    if (a0->mUnk_02 != 0) {
-        func_ov027_020d5740(9);
-        func_ov027_020d5758(a0->mUnk_02);
+void WhShutDownCallback(struct Unkov027_020d5d18 *message) {
+    if (message->mUnk_02 != 0) {
+        WhSetSysState(9);
+        WhSetError(message->mUnk_02);
         return;
     }
-    func_ov027_020d5740(1);
+    WhSetSysState(1);
 }

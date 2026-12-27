@@ -59,8 +59,8 @@ struct ConnectionGlobals {
 extern "C" {
 #endif
 
-void func_ov027_020d1600(void);
-s32 func_ov027_020d1638(void);
+void StartWvr(void);
+s32 IsWvrStarted(void);
 
 #ifdef __cplusplus
 }

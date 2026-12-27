@@ -11,7 +11,7 @@ struct SessionControlWork *func_020010ec();
 u8 data_ov027_020ea9a8[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-void func_ov027_020d2884(s32 a0) {
+void CreateSessionWork(s32 a0) {
     struct SessionControlWork *v1;
 
     if (data_ov027_020eaca4) {
@@ -27,8 +27,8 @@ void func_ov027_020d2884(s32 a0) {
     data_ov027_020eaca4->mParentReply = 0;
     data_ov027_020eaca4->mUnk_3c = 0;
     data_ov027_020eaca4->mMode = a0;
-    func_ov027_020d53b8(&data_ov027_020eaca4->mRand);
-    func_ov027_020d0d58(0, 0, 0);
+    SeedRandomFromClock(&data_ov027_020eaca4->mRand);
+    CreateCommandTable(0, 0, 0);
 }
 
 struct SessionControlWork *data_ov027_020eaca4;

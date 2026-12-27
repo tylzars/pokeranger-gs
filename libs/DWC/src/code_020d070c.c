@@ -3,38 +3,38 @@
 #include "code_02085048.h"
 #include "code_020858dc.h"
 
-s32 func_ov027_020d0818(void);
+s32 ResetBeaconRadio(void);
 extern struct BeaconDownloadControl data_ov027_020eac80;
-void func_ov027_020d00c0(s32 a0);
-s32 func_ov027_020d0164(void);
-void func_ov027_020d0140(s32 a0);
+void SetBeaconState(s32 a0);
+s32 StartBeaconSearch(void);
+void SetBeaconError(s32 a0);
 
-void func_ov027_020d070c(struct WirelessMessage *a0) {
+void ReceiveBeaconInitReply(struct WirelessMessage *message) {
     s32 v1;
 
-    if (a0->mResultCode != 0) {
-        func_ov027_020d0140(a0->mResultCode);
-        func_ov027_020d00c0(0xa);
+    if (message->mResultCode != 0) {
+        SetBeaconError(message->mResultCode);
+        SetBeaconState(0xa);
         return;
     }
-    v1 = WM_SetIndCallback(func_ov027_020d067c);
+    v1 = WM_SetIndCallback(ReceiveBeaconIndication);
     if (v1 != 0) {
-        func_ov027_020d0140(v1);
-        func_ov027_020d00c0(0xa);
+        SetBeaconError(v1);
+        SetBeaconState(0xa);
         return;
     }
-    func_ov027_020d00c0(1);
+    SetBeaconState(1);
     data_ov027_020eac80.mRadioInitialized = 1;
-    func_ov027_020d0164();
+    StartBeaconSearch();
 }
 
-s32 func_ov027_020d0770(void) {
+s32 StopBeaconRadio(void) {
     if (data_ov027_020eac80.mBeaconDownload->mState != 1) {
         OS_Terminate();
     }
-    func_ov027_020d00c0(3);
-    if (WM_End(func_ov027_020d05fc) != 2) {
-        func_ov027_020d00c0(9);
+    SetBeaconState(3);
+    if (WM_End(ReceiveBeaconEndReply) != 2) {
+        SetBeaconState(9);
         if (data_ov027_020eac80.mBeaconDownload->mEventCallback != NULL) {
             data_ov027_020eac80.mBeaconDownload->mEventCallback(4);
         }
@@ -43,9 +43,9 @@ s32 func_ov027_020d0770(void) {
     return 1;
 }
 
-s32 func_ov027_020d07e8(void) {
+s32 StopBeaconDownload(void) {
     if (data_ov027_020eac80.mBeaconDownload->mState == 1) {
-        return func_ov027_020d0770();
+        return StopBeaconRadio();
     }
-    return func_ov027_020d0818();
+    return ResetBeaconRadio();
 }

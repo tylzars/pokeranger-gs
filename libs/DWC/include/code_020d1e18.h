@@ -7,11 +7,11 @@
 extern "C" {
 #endif
 
-void func_ov027_020d1e18(void *a0, s32 a1);
-s32 func_ov027_020d1e48(void);
-void func_ov027_020d1e70(void);
-void func_ov027_020d1e90(void);
-void func_ov027_020d1eb8(void *a0);
+void SetLinkMacAddress(void *macAddress, s32 aid);
+s32 IsLinkWorkEndRequested(void);
+void RequestLinkWorkEnd(void);
+void UpdateLinkGameInfo(void);
+void SetLinkBeaconData(void *beaconData);
 
 #ifdef __cplusplus
 }

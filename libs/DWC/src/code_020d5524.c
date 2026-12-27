@@ -2,66 +2,66 @@
 #include "code_020d4d08.h"
 #include "code_020d5334.h"
 
-s32 func_ov027_020d52f0(void);
-s32 func_ov027_020d503c(s32 a0);
+s32 GetOwnAid(void);
+s32 IsAidConnected(s32 a0);
 void func_02001124(void *a0);
 
-void func_ov027_020d5524(void) {
+void ReleaseSyncWork(void) {
     if (data_ov027_020eacb0 != 0) {
         func_02001124(data_ov027_020eacb0);
     }
     data_ov027_020eacb0 = 0;
 }
 
-void func_ov027_020d5550(s32 a0, s32 a1, u8 *a2) {
+void ReceiveSyncRequest(s32 aid, s32 size, u8 *data) {
     u8 b0;
     u8 b1[2];
     u16 i;
 
-    b0 = *a2;
-    if (func_ov027_020d52f0() != 0) {
+    b0 = *data;
+    if (GetOwnAid() != 0) {
         return;
     }
-    b1[0] = a0;
+    b1[0] = aid;
     b1[1] = b0;
-    func_ov027_020d4d08(0x12, b1);
-    data_ov027_020eacb0->mAidSyncValue[a0] = b0;
+    QueueFixedParentCommand(0x12, b1);
+    data_ov027_020eacb0->mAidSyncValue[aid] = b0;
     for (i = 0; i < 8; i++) {
-        if (func_ov027_020d503c(i) != 0 && b0 != data_ov027_020eacb0->mAidSyncValue[i]) {
+        if (IsAidConnected(i) != 0 && b0 != data_ov027_020eacb0->mAidSyncValue[i]) {
             return;
         }
     }
-    func_ov027_020d4d08(0x11, &b0);
+    QueueFixedParentCommand(0x11, &b0);
 }
 
-void func_ov027_020d55fc(s32 a0, s32 a1, u8 *a2) {
-    data_ov027_020eacb0->mAidSyncValue[a2[0]] = a2[1];
+void ReceiveAidSyncValue(s32 aid, s32 size, u8 *data) {
+    data_ov027_020eacb0->mAidSyncValue[data[0]] = data[1];
 }
 
-void func_ov027_020d561c(s32 a0, s32 a1, u8 *a2) {
-    data_ov027_020eacb0->mSyncedValue = *a2;
+void ReceiveSyncedValue(s32 aid, s32 size, u8 *data) {
+    data_ov027_020eacb0->mSyncedValue = *data;
 }
 
-void func_ov027_020d5634(s32 a0) {
-    data_ov027_020eacb0->mSyncValue = a0;
+void RequestSync(s32 syncValue) {
+    data_ov027_020eacb0->mSyncValue = syncValue;
     data_ov027_020eacb0->mSyncPending = 1;
 }
 
-void func_ov027_020d5654(void) {
+void SendPendingSync(void) {
     if (data_ov027_020eacb0 == 0 || data_ov027_020eacb0->mSyncPending == 0) {
         return;
     }
-    if (func_ov027_020d5334(0x10, &data_ov027_020eacb0->mSyncValue) == 0) {
+    if (QueueFixedCommand(0x10, &data_ov027_020eacb0->mSyncValue) == 0) {
         return;
     }
     data_ov027_020eacb0->mSyncPending = 0;
 }
 
-s32 func_ov027_020d56a0(s32 a0) {
+s32 IsSyncValueReached(s32 syncValue) {
     if (data_ov027_020eacb0 == 0) {
         return 1;
     }
-    return data_ov027_020eacb0->mSyncedValue == a0;
+    return data_ov027_020eacb0->mSyncedValue == syncValue;
 }
 
 void func_ov027_020d56cc(s32 a0, s32 a1, u8 *a2) {

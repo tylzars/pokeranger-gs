@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov027_020d1a78(u32 a0);
+void UpdateLinkState(u32 a0);
 
 #ifdef __cplusplus
 }

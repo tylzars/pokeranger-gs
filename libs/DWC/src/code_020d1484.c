@@ -2,15 +2,15 @@
 #include "ov027/code_020d0d58.h"
 #include "code_020d11a0.h"
 
-struct PlayerProfile *func_ov027_020d1484(s32 a0) {
+struct PlayerProfile *GetPlayerData(s32 aid) {
     if (data_ov027_020eac90 == 0) {
         return 0;
     }
-    switch (data_ov027_020eac90->mPlayerState[a0]) {
+    switch (data_ov027_020eac90->mPlayerState[aid]) {
         case 1:
         case 2:
         case 3:
-            return data_ov027_020eac90->mPlayerData[a0];
+            return data_ov027_020eac90->mPlayerData[aid];
     }
     return 0;
 }

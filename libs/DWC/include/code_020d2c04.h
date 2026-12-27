@@ -8,10 +8,10 @@
 extern "C" {
 #endif
 
-void func_ov027_020d2c04(void);
-void func_ov027_020d2c2c(void);
-void func_ov027_020d2c50(void);
-s32 func_ov027_020d2cac(void);
+void WaitSessionConnection(void);
+void WaitSessionDisconnection(void);
+void UpdateSessionStart(void);
+s32 GetSessionMode(void);
 s32 func_ov027_020d2cc8(void);
 
 #ifdef __cplusplus

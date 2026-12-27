@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_ov027_020d0c84(void *a0, void *a1);
+void DecryptBeaconData(void *source, void *dest);
 
 #ifdef __cplusplus
 }

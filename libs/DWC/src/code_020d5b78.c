@@ -1,22 +1,22 @@
 #include "code_020d5b78.h"
 
-void func_ov027_020d6668(void);
-s32 func_ov027_020d5ba8(void);
-s32 func_ov027_020d5758(s32 a0);
+void WhShutDownOrFail(void);
+s32 WhEndParent(void);
+s32 WhSetError(s32 a0);
 
-void func_ov027_020d5b78(struct WirelessMessage *a0) {
+void WhEndParentMpCallback(struct WirelessMessage *message) {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mResultCode;
+    v1 = message->mResultCode;
     if (v1 != 0) {
-        func_ov027_020d5758(v1);
-        func_ov027_020d6668();
+        WhSetError(v1);
+        WhShutDownOrFail();
         return;
     }
-    v2 = func_ov027_020d5ba8();
+    v2 = WhEndParent();
     if (v2 != 0) {
         return;
     }
-    func_ov027_020d6668();
+    WhShutDownOrFail();
 }

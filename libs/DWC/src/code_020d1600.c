@@ -5,13 +5,13 @@
 
 void func_ov027_020d15c8(s32 a0, s32 a1);
 
-void func_ov027_020d1600(void) {
+void StartWvr(void) {
     data_ov027_020eac94.mWvrState = 1;
     if (WVR_StartUpAsync(4, (s32(*)()) func_ov027_020d15c8, 0) != 1) {
         OS_Terminate();
     }
 }
 
-s32 func_ov027_020d1638(void) {
+s32 IsWvrStarted(void) {
     return data_ov027_020eac94.mWvrState == 2;
 }

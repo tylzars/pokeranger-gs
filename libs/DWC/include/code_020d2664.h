@@ -44,17 +44,17 @@ struct SendQueue;
 extern "C" {
 #endif
 
-void func_ov027_020d2664(struct SendQueue *a0);
-void func_ov027_020d269c(struct SendQueue *a0);
-void func_ov027_020d26c0(struct RingBuffer *a0, u8 *a1, s32 a2);
-void func_ov027_020d26dc(struct RingBuffer *a0, u8 *a1, s32 a2, s32 a3);
-s32 func_ov027_020d275c(struct RingBuffer *a0, void *a1, s32 a2);
-s32 func_ov027_020d2788(struct RingBuffer *a0);
-s32 func_ov027_020d27a0(struct RingBuffer *a0, u8 *a1, s32 a2);
-s32 func_ov027_020d2818(struct RingBuffer *a0);
-s32 func_ov027_020d2844(struct RingBuffer *a0);
-s32 func_ov027_020d285c(struct RingBuffer *a0, s32 a1);
-void func_ov027_020d2878(struct RingBuffer *a0);
+void ClearCommandQueue(struct SendQueue *queue);
+void ReleaseCommandQueue(struct SendQueue *queue);
+void InitRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size);
+void WriteRingBuffer(struct RingBuffer *ring, u8 *data, s32 size, s32 a3);
+s32 ReadRingBuffer(struct RingBuffer *ring, void *buf, s32 size);
+s32 ReadRingByte(struct RingBuffer *ring);
+s32 PeekRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size);
+s32 GetRingDataSize(struct RingBuffer *ring);
+s32 GetRingFreeSize(struct RingBuffer *ring);
+s32 WrapRingPosition(struct RingBuffer *ring, s32 pos);
+void CommitRingWrite(struct RingBuffer *ring);
 
 #ifdef __cplusplus
 }

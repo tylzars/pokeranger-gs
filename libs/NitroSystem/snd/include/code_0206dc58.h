@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void func_0206dc58(NNSSndArc *a0, void *a1, void *a2, s32 a3);
+void NNS_SndArcInit(NNSSndArc *a0, void *a1, void *a2, s32 a3);
 
 #ifdef __cplusplus
 }

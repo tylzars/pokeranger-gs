@@ -6,32 +6,32 @@
 #include "code_02085854.h"
 #include "ov027/code_020d57fc.h"
 
-s32 func_ov027_020d641c(void) {
+s32 WhStartInitialize(void) {
     s32 v1;
 
-    func_ov027_020d5740(3);
-    v1 = ((s32(*)()) WM_Initialize)(data_ov027_020eacb4.mWork, func_ov027_020d6464, 2);
+    WhSetSysState(3);
+    v1 = ((s32(*)()) WM_Initialize)(data_ov027_020eacb4.mWork, WhStartInitializeCallback, 2);
     if (v1 == 2) {
         return 1;
     }
-    func_ov027_020d5758(v1);
-    func_ov027_020d5740(0xa);
+    WhSetError(v1);
+    WhSetSysState(0xa);
     return 0;
 }
 
-void func_ov027_020d6464(struct Unkov027_020d6464 *a0) {
+void WhStartInitializeCallback(struct Unkov027_020d6464 *message) {
     s32 v1;
 
-    if (a0->mUnk_02 != 0) {
-        func_ov027_020d5758(a0->mUnk_02);
-        func_ov027_020d5740(0xa);
+    if (message->mUnk_02 != 0) {
+        WhSetError(message->mUnk_02);
+        WhSetSysState(0xa);
         return;
     }
-    v1 = WM_SetIndCallback(func_ov027_020d63f8);
+    v1 = WM_SetIndCallback(WhWmIndicationCallback);
     if (v1 != 0) {
-        func_ov027_020d5758(v1);
-        func_ov027_020d5740(0xa);
+        WhSetError(v1);
+        WhSetSysState(0xa);
         return;
     }
-    func_ov027_020d5740(1);
+    WhSetSysState(1);
 }

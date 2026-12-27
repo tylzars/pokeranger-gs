@@ -8,9 +8,9 @@
 extern "C" {
 #endif
 
-void func_ov027_020d070c(WirelessMessage *a0);
-s32 func_ov027_020d0770(void);
-s32 func_ov027_020d07e8(void);
+void ReceiveBeaconInitReply(WirelessMessage *message);
+s32 StopBeaconRadio(void);
+s32 StopBeaconDownload(void);
 
 #ifdef __cplusplus
 }

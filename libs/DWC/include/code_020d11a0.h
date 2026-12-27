@@ -40,14 +40,14 @@ struct PlayerTable {
 extern "C" {
 #endif
 
-void func_ov027_020d11a0(void);
-void func_ov027_020d11fc(void);
-s32 func_ov027_020d1240(void);
+void ReleasePlayerTable(void);
+void SendOwnPlayerRecord(void);
+s32 GetPlayerRecordSize(void);
 void func_ov027_020d1248(void);
-void func_ov027_020d1264(s32 a0, s32 a1, struct PlayerEntry *a2);
-void func_ov027_020d1310(s32 a0, s32 a1, struct PlayerEntry *a2);
-void func_ov027_020d13c8(s32 a0);
-void func_ov027_020d1400(void);
+void ReceivePlayerRecordForAid(s32 aid, s32 size, struct PlayerEntry *player);
+void ReceivePlayerRecord(s32 aid, s32 size, struct PlayerEntry *player);
+void ResetPlayerSlot(s32 aid);
+void ResetDisconnectedPlayerSlots(void);
 
 #ifdef __cplusplus
 }

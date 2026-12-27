@@ -3,9 +3,9 @@
 #include "code_0208e2f0.h"
 #include "code_020d56fc.h"
 
-s32 func_ov027_020d5a2c(void);
-s32 func_ov027_020d5f04(void);
-s32 func_ov027_020d2cac(void);
+s32 WhStartParentMp(void);
+s32 WhCountAids(void);
+s32 GetSessionMode(void);
 
 void func_ov027_020d5894(struct WirelessMessage *a0) {
     s32 v1;
@@ -16,8 +16,8 @@ void func_ov027_020d5894(struct WirelessMessage *a0) {
     v1 = a0->mResultCode;
     v2 = 1 << a0->mLength;
     if (v1 != 0) {
-        func_ov027_020d5758(v1);
-        func_ov027_020d5740(9);
+        WhSetError(v1);
+        WhSetSysState(9);
         return;
     }
     switch (a0->mReplyState) {
@@ -26,14 +26,14 @@ void func_ov027_020d5894(struct WirelessMessage *a0) {
             return;
         case 7:
             if (data_ov027_020eacb4.mWork->mUnk_135f == 1 || data_ov027_020eacb4.mWork->mUnk_135e == 1 ||
-                func_ov027_020d5f04() >= data_ov027_020eacb4.mWork->mMaxAidCount || a0->mPeerBytes[0] != func_ov027_020d2cac() ||
+                WhCountAids() >= data_ov027_020eacb4.mWork->mMaxAidCount || a0->mPeerBytes[0] != GetSessionMode() ||
                 memcmp("DP", &a0->mPeerBytes[1], 3) != 0) {
                 v12 = WM_Disconnect(0, a0->mLength);
                 if (v12 == 2) {
                     return;
                 }
-                func_ov027_020d5758(v12);
-                func_ov027_020d5740(9);
+                WhSetError(v12);
+                WhSetSysState(9);
                 return;
             }
             data_ov027_020eacb4.mWork->mAidBits |= v2;
@@ -47,10 +47,10 @@ void func_ov027_020d5894(struct WirelessMessage *a0) {
             v5(a0->mLength);
             return;
         case 0:
-            if (func_ov027_020d5a2c() != 0) {
+            if (WhStartParentMp() != 0) {
                 return;
             }
-            func_ov027_020d5740(9);
+            WhSetSysState(9);
             return;
         case 0x1a:
             break;

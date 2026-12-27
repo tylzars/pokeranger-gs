@@ -6,7 +6,7 @@
 
 extern "C" void MI_Copy48B(const void *a0, void *a1);
 
-s32 func_0207112c(const MtxFx43 *src, MtxFx43 *dst) {
+s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     MtxFx43 resultBuffer;
     MtxFx43 *out;
     s32 det;
@@ -75,7 +75,7 @@ s32 func_0207112c(const MtxFx43 *src, MtxFx43 *dst) {
     return 0;
 }
 
-void func_020714b8(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2) {
+void MTX_Concat43(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2) {
     MtxFx43 b;
     MtxFx43 *p;
     s32 x0, x1, x2;

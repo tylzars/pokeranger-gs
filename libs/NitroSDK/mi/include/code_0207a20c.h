@@ -36,7 +36,7 @@ typedef struct RunLengthDecompressionState {
     /* 0c */ u16 mLength;
 } RunLengthDecompressionState;
 
-// State of an LZ expansion done in steps (func_0207a3ec).
+// State of an LZ expansion done in steps (MI_ReadUncompLZ8).
 typedef struct MIUncompContextLZ {
     /* 00 */ u8 *mDestp;
     /* 04 */ s32 mDestCount;
@@ -71,10 +71,10 @@ extern "C" {
 #endif
 
 void func_0207a280(RunLengthDecompressionState *context, u8 *dest, const MICompressionHeader *header);
-void func_0207a2a8(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header);
+void MI_InitUncompContextLZ(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header);
 void func_0207a2f0(HuffmanDecompressionState *context, u8 *dest, const MICompressionHeader *header);
 s32 func_0207a338(RunLengthDecompressionState *context, struct Unk020aa2e0 *data, s32 len);
-s32 func_0207a3ec(MIUncompContextLZ *context, u8 *data, s32 len);
+s32 MI_ReadUncompLZ8(MIUncompContextLZ *context, u8 *data, s32 len);
 s32 func_0207a570(HuffmanDecompressionState *context, void *data, s32 len);
 
 #ifdef __cplusplus

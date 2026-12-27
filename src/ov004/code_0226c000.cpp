@@ -38,6 +38,6 @@ s32 func_ov004_0226c040(void *a0) {
         func_02001124(v1);
     }
     _ZN5CHeap7func_v0EPhi(&data_ov004_022b32b8, &data_ov004_022b3340, 0x3c000);
-    DWC_SetMemFunc((void *(*) (u32, u32, s32)) func_ov004_0226c184, (void (*)(u32, void *, u32)) func_ov004_0226c1c0);
+    DWC_SetMemFunc((void *(*) (u32, u32, s32)) AllocDwcMemory, (void (*)(u32, void *, u32)) FreeDwcMemory);
     return v2;
 }

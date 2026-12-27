@@ -25,13 +25,13 @@ struct AidSyncWork {
 extern "C" {
 #endif
 
-void func_ov027_020d5524(void);
-void func_ov027_020d5550(s32 a0, s32 a1, u8 *a2);
-void func_ov027_020d55fc(s32 a0, s32 a1, u8 *a2);
-void func_ov027_020d561c(s32 a0, s32 a1, u8 *a2);
-void func_ov027_020d5634(s32 a0);
-void func_ov027_020d5654(void);
-s32 func_ov027_020d56a0(s32 a0);
+void ReleaseSyncWork(void);
+void ReceiveSyncRequest(s32 aid, s32 size, u8 *data);
+void ReceiveAidSyncValue(s32 aid, s32 size, u8 *data);
+void ReceiveSyncedValue(s32 aid, s32 size, u8 *data);
+void RequestSync(s32 syncValue);
+void SendPendingSync(void);
+s32 IsSyncValueReached(s32 syncValue);
 void func_ov027_020d56cc(s32 a0, s32 a1, u8 *a2);
 
 #ifdef __cplusplus

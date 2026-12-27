@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_020d2934.h"
 
-static inline s32 func_ov027_020d2a94_inline(u8 *a, u8 *b) {
+static inline s32 ReceiveJoinRequest_inline(u8 *a, u8 *b) {
     s32 v1 = 1;
     u32 i;
 
@@ -20,9 +20,9 @@ static inline s32 func_ov027_020d2a94_inline(u8 *a, u8 *b) {
 extern "C" {
 #endif
 
-void func_ov027_020d2a3c(void);
-void func_ov027_020d2a94(s32 a0, s32 a1, u8 *a2);
-void func_ov027_020d2b30(s32 a0, s32 a1, u8 *a2);
+void UpdateSessionShutDown(void);
+void ReceiveJoinRequest(s32 aid, s32 size, u8 *data);
+void ReceiveJoinReply(s32 aid, s32 size, u8 *data);
 
 #ifdef __cplusplus
 }

@@ -13,7 +13,7 @@
 
 struct AutoConnectMemoryBlocks data_ov004_022ef340;
 
-s32 func_ov004_0226c0b0(struct InetConnect *a0) {
+s32 UpdateInetConnect(struct InetConnect *a0) {
     struct ApInfo apInfo;
 
     switch (a0->mState) {
@@ -54,7 +54,7 @@ void *func_020010ec();
 void func_02001124();
 s32 RunMainLoop();
 
-void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2) {
+void *AllocDwcMemory(s32 a0, s32 a1, s32 a2) {
     OSIntrMode v1;
     void *v2;
 
@@ -64,11 +64,11 @@ void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2) {
     return v2;
 }
 
-void func_ov004_0226c1c0(s32 a0, struct Unk02000e68 *a1) {
+void FreeDwcMemory(s32 a0, struct Unk02000e68 *a1) {
     _ZN5CHeap13func_02000e38EPv(&data_ov004_022b32b8, a1);
 }
 
-void func_ov004_0226c1d4(struct InetConnect *a0) {
+void RunMainLoopWithBuffer(struct InetConnect *a0) {
     void *v1;
 
     v1 = func_020010ec(0x40000, 4);

@@ -3,33 +3,33 @@
 #include "code_02087184.h"
 #include "code_020d56fc.h"
 
-void func_ov027_020d5e84(struct WirelessMessage *a0);
-s32 func_ov027_020d5c28(void);
-s32 func_ov027_020d5b48(void);
-s32 func_ov027_020d5ce8(void);
+void WhEndCallback(struct WirelessMessage *a0);
+s32 WhEndChildMp(void);
+s32 WhEndParentMp(void);
+s32 WhStartShutDown(void);
 
-void func_ov027_020d6668(void) {
+void WhShutDownOrFail(void) {
     if (data_ov027_020eacb4.mWork->mSysState == 2) {
         for (;;) {
         }
     }
-    if (func_ov027_020d5ce8() != 0) {
+    if (WhStartShutDown() != 0) {
         return;
     }
-    func_ov027_020d5740(0xa);
+    WhSetSysState(0xa);
 }
 
-void func_ov027_020d66a4(void) {
+void WhFinalize(void) {
     if (data_ov027_020eacb4.mWork->mSysState == 1) {
         return;
     }
     if (data_ov027_020eacb4.mWork->mSysState != 6 && data_ov027_020eacb4.mWork->mSysState != 5 &&
         data_ov027_020eacb4.mWork->mSysState != 4) {
-        func_ov027_020d5740(3);
-        func_ov027_020d6668();
+        WhSetSysState(3);
+        WhShutDownOrFail();
         return;
     }
-    func_ov027_020d5740(3);
+    WhSetSysState(3);
     switch (data_ov027_020eacb4.mWork->mConnectMode) {
         case 3:
             break;
@@ -37,45 +37,45 @@ void func_ov027_020d66a4(void) {
             break;
         case 1:
         case 5:
-            if (func_ov027_020d5c28() == 0) {
-                func_ov027_020d6668();
+            if (WhEndChildMp() == 0) {
+                WhShutDownOrFail();
             }
             break;
         case 0:
         case 4:
-            if (func_ov027_020d5b48() == 0) {
-                func_ov027_020d6668();
+            if (WhEndParentMp() == 0) {
+                WhShutDownOrFail();
             }
             break;
     }
 }
 
-s32 func_ov027_020d6744(void) {
-    func_ov027_020d5740(3);
-    if (WM_End(func_ov027_020d5e84) == 2) {
+s32 WhEnd(void) {
+    WhSetSysState(3);
+    if (WM_End(WhEndCallback) == 2) {
         return 1;
     }
-    func_ov027_020d5740(9);
+    WhSetSysState(9);
     return 0;
 }
 
-s32 func_ov027_020d6778(void) {
+s32 WhGetAid(void) {
     return data_ov027_020eacb4.mWork->mAid;
 }
 
-s32 func_ov027_020d6790(void) {
+s32 WhIsIdle(void) {
     return data_ov027_020eacb4.mWork->mSysState == 1;
 }
 
-s32 func_ov027_020d67b4(void) {
+s32 WhIsBusy(void) {
     return data_ov027_020eacb4.mWork->mSysState == 3;
 }
 
-s32 func_ov027_020d67d8(void) {
+s32 WhIsError(void) {
     return data_ov027_020eacb4.mWork->mSysState == 9;
 }
 
-s32 func_ov027_020d67fc(void) {
+s32 WhIsScanning(void) {
     struct WirelessHelperWork *v1;
 
     v1 = data_ov027_020eacb4.mWork;
@@ -85,14 +85,14 @@ s32 func_ov027_020d67fc(void) {
     return 0;
 }
 
-void func_ov027_020d6830(void *a0, s32 a1, s32 a2, s32 a3) {
+void WhSetGameInfo(void *userGameInfo, s32 userGameInfoSize, s32 ggid, s32 tgid) {
     if (data_ov027_020eacb4.mWork->mSysState != 4) {
         return;
     }
-    WM_SetGameInfo(0, a0, a1, a2, a3, 1);
+    WM_SetGameInfo(0, userGameInfo, userGameInfoSize, ggid, tgid, 1);
 }
 
-void func_ov027_020d688c(void) {
+void WhClearBeaconSentCount(void) {
     data_ov027_020eacb4.mWork->mBeaconSentCount = 0;
 }
 

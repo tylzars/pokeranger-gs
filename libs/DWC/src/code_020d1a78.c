@@ -14,7 +14,7 @@
 #include "code_020d1a78.h"
 #include "code_020d1600.h"
 
-void func_ov027_020d1a78(u32 a0) {
+void UpdateLinkState(u32 a0) {
     s32 v1;
     struct ConnectionWork *v2;
     struct ConnectionWork *v4;
@@ -29,10 +29,10 @@ void func_ov027_020d1a78(u32 a0) {
     s32 v14;
     struct ConnectionWork *v15;
 
-    v1 = func_ov027_020d5f50();
-    func_ov027_020d1400();
-    func_ov027_020d1a14();
-    if (func_ov027_020d6778() == 0 && func_ov027_020d1da4() == 0) {
+    v1 = WhGetSysState();
+    ResetDisconnectedPlayerSlots();
+    UpdateLinkConnectedCount();
+    if (WhGetAid() == 0 && GetLinkChildAidBits() == 0) {
         v2 = data_ov027_020eac94.mWork;
         if (v2->mUnk_da1_2) {
             v2->mUnk_da1_0 = 1;
@@ -46,7 +46,7 @@ void func_ov027_020d1a78(u32 a0) {
     if (v5->mUnk_da1_1 && v5->mInitialConnectedBitmap > a0) {
         v5->mUnk_da1_0 = 1;
     }
-    if (func_ov027_020d5f68() == 0x19) {
+    if (WhGetError() == 0x19) {
         func_ov027_020d2ce4(0);
     }
     switch (v1) {
@@ -54,7 +54,7 @@ void func_ov027_020d1a78(u32 a0) {
             v7 = data_ov027_020eac94.mWork;
             v8 = v7->mEndState;
             if (v8 == 1) {
-                func_ov027_020d190c();
+                ReleaseLinkWork();
                 break;
             }
             if (v8 == 2) {
@@ -62,10 +62,10 @@ void func_ov027_020d1a78(u32 a0) {
             }
             break;
         case 1:
-            if (data_ov027_020eac94.mWork->mEndState == 1 && func_ov027_020d6744() != 0) {
+            if (data_ov027_020eac94.mWork->mEndState == 1 && WhEnd() != 0) {
                 break;
             }
-            if (data_ov027_020eac94.mWork->mEndState == 2 && func_ov027_020d6744() != 0) {
+            if (data_ov027_020eac94.mWork->mEndState == 2 && WhEnd() != 0) {
                 break;
             }
             return;
@@ -78,7 +78,7 @@ void func_ov027_020d1a78(u32 a0) {
             v15->mUnk_da1_0 = 1;
             break;
         case 7:
-            v9 = func_ov027_020d61e4();
+            v9 = WhDecideChannel();
             v10 = data_ov027_020eac94.mWork;
             v11 = v10->mChannelTimer;
             if (v11 != 0) {
@@ -92,10 +92,10 @@ void func_ov027_020d1a78(u32 a0) {
             if (v12->mIncrementsTgid) {
                 data_ov027_020eac94.mTgid = WM_GetNextTgid();
             }
-            func_ov027_020d1960();
-            v14 = GetModeMaxEntry((u16) func_ov027_020d2cac());
-            func_ov027_020d64b4(0, data_ov027_020eac94.mTgid, v13, v14,
-                                func_ov027_020d1dd4((u16) func_ov027_020d2cac()),
+            BuildLinkGameInfo();
+            v14 = GetModeMaxEntry((u16) GetSessionMode());
+            WhConnectAsParent(0, data_ov027_020eac94.mTgid, v13, v14,
+                                GetBeaconPeriodForMode((u16) GetSessionMode()),
                                 data_ov027_020eac94.mWork->mEntryFlag);
             data_ov027_020eac94.mWork->mConnectChannel = v13;
             break;

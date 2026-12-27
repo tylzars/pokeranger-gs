@@ -423,7 +423,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 15:
             func_ov027_020de150(56);
             mUnk_23f4->func_ov027_020e2c8c(1);
-            func_ov027_020d1600();
+            StartWvr();
             mUnk_241c->func_ov027_020e931c();
             func_ov027_020df73c(1);
             mUnk_23ec->func_ov027_020e3770(2, 17);
@@ -547,7 +547,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
             func_ov027_020df474(9);
             return;
         case 32:
-            func_ov027_020d1654();
+            TerminateWvr();
             mUnk_241c->func_ov027_020e92e0();
             func_ov027_020df73c(0);
             mUnk_23ec->func_ov027_020e381c();
@@ -742,7 +742,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 75:
             func_ov027_020de150(56);
             mUnk_23f4->func_ov027_020e2c8c(38);
-            func_ov027_020d1600();
+            StartWvr();
             mUnk_2420->func_ov027_020d74e8(2);
             func_ov027_020df73c(3);
             mUnk_23ec->func_ov027_020e3770(2, 76);
@@ -777,7 +777,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
             func_ov027_020df474(13);
             return;
         case 81:
-            func_ov027_020d1654();
+            TerminateWvr();
             func_ov027_020df73c(0);
             mUnk_23ec->func_ov027_020e381c();
             mUnk_23f4->func_ov027_020e2c8c(0);
@@ -1123,7 +1123,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 175:
             func_ov027_020de150(56);
             func_ov027_020db608(0, 0);
-            func_ov027_020d1600();
+            StartWvr();
             mUnk_2420->func_ov027_020d74e8(14);
             func_ov027_020df73c(2);
             mUnk_240c->func_ov027_020e839c();
@@ -1140,7 +1140,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
 
             func_ov027_020de150(56);
             func_ov027_020db608(0, 0);
-            func_ov027_020d1600();
+            StartWvr();
             v0 = a - 176;
             mUnk_2424->func_ov027_020d80dc(v0);
             func_ov027_020df73c(2);
@@ -1618,7 +1618,7 @@ void CRangerNetScene::func_v23() {
         delete mUnk_2424;
         mUnk_2424 = 0;
     }
-    func_ov027_020d1654();
+    TerminateWvr();
 }
 
 void CMultiPlayMenuScene::func_ov027_020deae8() {
@@ -1706,16 +1706,16 @@ void CRangerNetScene::func_v24() {
                 TP_RequestAutoSamplingStopAsync();
                 TP_WaitBusy(4);
                 TP_CheckError(4);
-                func_ov027_020d1600();
+                StartWvr();
                 OS_InitAlarm();
                 OSIrqMask b = reg_OS_IE;
                 OS_SetIrqMask(0);
-                func_ov004_0226c1d4(&data_ov004_022b32c4);
+                RunMainLoopWithBuffer(&data_ov004_022b32c4);
                 OS_SetIrqMask(b);
                 u16 c = reg_OS_IME;
                 reg_OS_IME = 1;
                 func_02005f88(0);
-                func_02079010(0);
+                StopDmaSendPxiThenWaitForReset(0);
             }
             break;
         case 8:

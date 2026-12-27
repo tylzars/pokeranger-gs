@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d5a2c(void);
-void func_ov027_020d5ac4(WirelessMessage *a0);
+s32 WhStartParentMp(void);
+void WhStartParentMpCallback(WirelessMessage *message);
 
 #ifdef __cplusplus
 }

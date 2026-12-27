@@ -26,17 +26,17 @@ struct PlayerExchangeWork {
 extern "C" {
 #endif
 
-void func_ov027_020d1f44(void (*a0)(void), s32 a1);
-void func_ov027_020d1f60(void);
-void func_ov027_020d1fb4(void);
-void func_ov027_020d2014(void);
-void func_ov027_020d2048(void *a0, s32 a1);
-void func_ov027_020d2084(void *a0, s32 a1);
-void func_ov027_020d209c(s32 a0);
-s32 func_ov027_020d20bc(void);
-u8 *func_ov027_020d20c4(void);
+void SetShareUpdateFunc(void (*updateFunc)(void), s32 a1);
+void UpdateShareConnect(void);
+void UpdateSharePlayerData(void);
+void UpdateShare(void);
+void StartShare(void *context, s32 mode);
+void SendShareData(void *data, s32 size);
+void ReceiveShareData(s32 aid);
+s32 GetShareBufferSize(void);
+u8 *GetShareBuffer(void);
 void func_ov027_020d20d8(s32 a0);
-void func_ov027_020d20f4(void);
+void EndShare(void);
 
 #ifdef __cplusplus
 }

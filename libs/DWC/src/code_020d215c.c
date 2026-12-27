@@ -1,14 +1,14 @@
 #include "code_020d215c.h"
 #include "code_02079d64.h"
 
-s32 func_ov027_020d0ea0(s32 a0);
+s32 GetCommandSize(s32 a0);
 
-struct SendItem *func_ov027_020d2124(struct SendQueue *a0) {
+struct SendItem *FindFreeQueueItem(struct SendQueue *queue) {
     s32 i;
     struct SendItem *v1;
 
-    v1 = a0->mItems;
-    for (i = 0; i < a0->mItemCount; i++, v1++) {
+    v1 = queue->mItems;
+    for (i = 0; i < queue->mItemCount; i++, v1++) {
         if (v1->mCommand == 0) {
             return v1;
         }
@@ -16,12 +16,12 @@ struct SendItem *func_ov027_020d2124(struct SendQueue *a0) {
     return 0;
 }
 
-s32 func_ov027_020d215c(struct SendQueue *a0) {
+s32 IsQueueEmpty(struct SendQueue *queue) {
     struct SendItem *v1;
     s32 i;
 
-    v1 = a0->mItems;
-    for (i = 0; i < a0->mItemCount; i++, v1++) {
+    v1 = queue->mItems;
+    for (i = 0; i < queue->mItemCount; i++, v1++) {
         if (v1->mCommand != 0) {
             return 0;
         }
@@ -29,120 +29,120 @@ s32 func_ov027_020d215c(struct SendQueue *a0) {
     return 1;
 }
 
-s32 func_ov027_020d2198(struct SendItem **a0) {
+s32 PopListHead(struct SendItem **list) {
     struct SendItem *v1;
 
-    if (a0[0] != 0) {
-        v1 = a0[0]->mNext;
+    if (list[0] != 0) {
+        v1 = list[0]->mNext;
         if (v1 != 0) {
-            a0[0] = v1;
+            list[0] = v1;
             v1->mPrev = 0;
         } else {
-            a0[0] = 0;
-            a0[1] = 0;
+            list[0] = 0;
+            list[1] = 0;
         }
         return 1;
     }
     return 0;
 }
 
-s32 func_ov027_020d21d8(struct PacketCursor *a0, u8 a1) {
-    *a0->mCursor = a1;
-    a0->mCursor++;
-    return --a0->mRemaining == 0;
+s32 WriteByte(struct PacketCursor *writer, u8 value) {
+    *writer->mCursor = value;
+    writer->mCursor++;
+    return --writer->mRemaining == 0;
 }
 
-s32 func_ov027_020d2204(struct SendItem *a0, struct PacketCursor *a1) {
+s32 WriteCommandHeader(struct SendItem *item, struct PacketCursor *writer) {
     s32 v1;
 
-    v1 = func_ov027_020d0ea0(a0->mCommand);
+    v1 = GetCommandSize(item->mCommand);
     if (v1 == 0xffff) {
-        if (a1->mRemaining < 3) {
-            a0->mHeaderWritten = 0;
+        if (writer->mRemaining < 3) {
+            item->mHeaderWritten = 0;
             return 1;
         }
-    } else if (a1->mRemaining < 1) {
-        a0->mHeaderWritten = 0;
+    } else if (writer->mRemaining < 1) {
+        item->mHeaderWritten = 0;
         return 1;
     }
-    func_ov027_020d21d8(a1, a0->mCommand);
+    WriteByte(writer, item->mCommand);
     if (v1 != 0xffff) {
-        a0->mSize = v1;
+        item->mSize = v1;
     } else {
-        func_ov027_020d21d8(a1, (a0->mSize >> 8) & 0xff);
-        func_ov027_020d21d8(a1, a0->mSize & 0xff);
+        WriteByte(writer, (item->mSize >> 8) & 0xff);
+        WriteByte(writer, item->mSize & 0xff);
     }
-    a0->mHeaderWritten = 1;
+    item->mHeaderWritten = 1;
     return 0;
 }
 
-s32 func_ov027_020d22c0(struct SendItem *a0, struct PacketCursor *a1, struct RingBuffer *a2,
-                        s32 a3) {
+s32 WriteQueueItem(struct SendItem *item, struct PacketCursor *writer, struct RingBuffer *ring,
+                        s32 allowSplit) {
     s32 v1;
     s32 i;
 
-    v1 = func_ov027_020d0ea0(a0->mCommand) == 0xffff ? 3 : 1;
-    if (a1->mRemaining < a0->mSize + v1 && a3 == 0) {
+    v1 = GetCommandSize(item->mCommand) == 0xffff ? 3 : 1;
+    if (writer->mRemaining < item->mSize + v1 && allowSplit == 0) {
         return 0;
     }
-    if (a0->mHeaderWritten != 1) {
-        if (func_ov027_020d2204(a0, a1) != 0) {
+    if (item->mHeaderWritten != 1) {
+        if (WriteCommandHeader(item, writer) != 0) {
             return 0;
         }
     }
-    if (a1->mRemaining < a0->mSize) {
-        if (a0->mInRing) {
-            func_ov027_020d275c(a2, a1->mCursor, a1->mRemaining);
+    if (writer->mRemaining < item->mSize) {
+        if (item->mInRing) {
+            ReadRingBuffer(ring, writer->mCursor, writer->mRemaining);
         } else {
-            for (i = 0; i < a1->mRemaining; i++) {
-                a1->mCursor[i] = a0->mData[i];
+            for (i = 0; i < writer->mRemaining; i++) {
+                writer->mCursor[i] = item->mData[i];
             }
         }
-        a0->mData += a1->mRemaining;
-        a0->mSize -= a1->mRemaining;
-        a1->mRemaining = -1;
+        item->mData += writer->mRemaining;
+        item->mSize -= writer->mRemaining;
+        writer->mRemaining = -1;
         return 1;
     } else {
-        if (a0->mInRing) {
-            func_ov027_020d275c(a2, a1->mCursor, a0->mSize);
+        if (item->mInRing) {
+            ReadRingBuffer(ring, writer->mCursor, item->mSize);
         } else {
-            MI_CpuCopy8(a0->mData, a1->mCursor, a0->mSize);
+            MI_CpuCopy8(item->mData, writer->mCursor, item->mSize);
         }
-        a1->mCursor += a0->mSize;
-        a1->mRemaining -= a0->mSize;
+        writer->mCursor += item->mSize;
+        writer->mRemaining -= item->mSize;
         return 1;
     }
 }
 
-s32 func_ov027_020d241c(struct SendQueue *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5) {
+s32 AddQueueCommand(struct SendQueue *queue, s32 command, u8 *data, s32 size, s32 a4, s32 copyToRing) {
     struct SendItem *v1;
     s32 v2;
 
-    v1 = func_ov027_020d2124(a0);
+    v1 = FindFreeQueueItem(queue);
     if (v1 == 0) {
         return 0;
     }
-    v2 = func_ov027_020d0ea0(a1);
+    v2 = GetCommandSize(command);
     if (v2 == 0xffff) {
-        v2 = a3;
+        v2 = size;
     }
-    if (a5 != 0) {
-        if (v2 + 3 >= func_ov027_020d2844(a0->mRing)) {
+    if (copyToRing != 0) {
+        if (v2 + 3 >= GetRingFreeSize(queue->mRing)) {
             return 0;
         }
-        func_ov027_020d26dc(a0->mRing, a2, v2, 0x108);
-        func_ov027_020d2878(a0->mRing);
+        WriteRingBuffer(queue->mRing, data, v2, 0x108);
+        CommitRingWrite(queue->mRing);
         v1->mInRing = 1;
     }
     v1->mSize = v2;
-    v1->mCommand = a1;
-    v1->mData = a2;
-    if (a0->mTail == 0) {
-        a0->mHead = a0->mTail = v1;
+    v1->mCommand = command;
+    v1->mData = data;
+    if (queue->mTail == 0) {
+        queue->mHead = queue->mTail = v1;
     } else {
-        a0->mTail->mNext = v1;
-        v1->mPrev = a0->mTail;
-        a0->mTail = v1;
+        queue->mTail->mNext = v1;
+        v1->mPrev = queue->mTail;
+        queue->mTail = v1;
     }
     return 1;
 }

@@ -4,7 +4,7 @@
 #include "code_02079d64.h"
 #include "code_0226c980.h"
 
-s32 func_ov004_0226c4f4(void) {
+s32 GetApType(void) {
     s32 v1;
     u32 v2;
 

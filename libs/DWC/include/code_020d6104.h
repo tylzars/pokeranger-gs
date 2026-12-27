@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void func_ov027_020d6104(WirelessMessage *a0);
+void MeasureChannelCallback(WirelessMessage *message);
 
 #ifdef __cplusplus
 }

@@ -40,10 +40,10 @@ s32 NNS_SndHeapGetCurrentLevel(NNSSndHeap *heap) {
     return heap->mSectionList.mCount - 1;
 }
 
-s32 func_0206e734(s32 a0) {
+s32 GetSndHeapSize(s32 heap) {
     s32 v1;
 
-    v1 = *(s32 *) (a0);
+    v1 = *(s32 *) (heap);
     return *(s32 *) ((u8 *) v1 + 0x1c) - v1;
 }
 

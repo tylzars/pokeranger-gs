@@ -26,9 +26,9 @@ struct CommandDispatcher {
 extern "C" {
 #endif
 
-void func_ov027_020d1004(s32 a0);
-void func_ov027_020d107c(s32 a0, s32 a1, u8 *a2);
-void func_ov027_020d10c0(s32 a0);
+void ReceiveCommandTableClearRequest(s32 aid);
+void ReceiveCommandTableClearOrder(s32 aid, s32 size, u8 *data);
+void ReceiveCommandTableClearReply(s32 aid);
 
 #ifdef __cplusplus
 }

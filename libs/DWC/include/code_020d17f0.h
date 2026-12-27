@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d17f0(void);
-s32 func_ov027_020d18cc(void);
+s32 UpdateLinkShutDown(void);
+s32 EndLink(void);
 
 #ifdef __cplusplus
 }

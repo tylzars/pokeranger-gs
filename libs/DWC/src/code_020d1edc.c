@@ -7,19 +7,19 @@
 
 struct PlayerExchangeWork *func_020010ec();
 
-void func_ov027_020d1edc(s32 a0) {
+void CreateShareWork(s32 a0) {
     struct PlayerExchangeWork *v1;
 
     if (data_ov027_020eaca0) {
         return;
     }
-    func_ov027_020d10f0(a0);
+    CreateShareCommandTable(a0);
     v1 = func_020010ec(0x3d0, 4);
     data_ov027_020eaca0 = v1;
     MI_CpuFill8(v1, 0, 0x3d0);
     data_ov027_020eaca0->mUnk_20 = 0x32;
     data_ov027_020eaca0->mContext = a0;
-    ((s32(*)()) func_ov027_020d53b8)(&data_ov027_020eaca0->mRand);
+    ((s32(*)()) SeedRandomFromClock)(&data_ov027_020eaca0->mRand);
 }
 
 struct PlayerExchangeWork *data_ov027_020eaca0;

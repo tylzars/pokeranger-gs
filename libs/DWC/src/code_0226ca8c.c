@@ -6,11 +6,11 @@
 #include "code_0226cde0.h"
 #include "code_0226c980.h"
 
-s32 func_ov004_0226c740();
+s32 DWCi_AC_Free();
 
 void FreeDisused(void) {
-    func_ov004_0226c740(8, data_ov004_022ef340.mNetcheckParam, 0xc);
-    func_ov004_0226c740(0x10, data_ov004_022ef340.mWork, 0xd18);
+    DWCi_AC_Free(8, data_ov004_022ef340.mNetcheckParam, 0xc);
+    DWCi_AC_Free(0x10, data_ov004_022ef340.mWork, 0xd18);
 }
 
 s32 CheckDuplicate(void) {

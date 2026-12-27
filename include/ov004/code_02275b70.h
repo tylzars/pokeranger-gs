@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0226c4f4(void);
+s32 GetApType(void);
 s32 func_ov004_0226c524(u8 *a0);
 s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov004_0226f7c0(UsbApResult *a0, s32 a1);

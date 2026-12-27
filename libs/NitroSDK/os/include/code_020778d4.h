@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void func_020778d4(OSThread *thread, s32 offset);
+void OS_SetThreadStackWarningOffset(OSThread *thread, s32 offset);
 
 #ifdef __cplusplus
 }

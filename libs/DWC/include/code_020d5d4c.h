@@ -10,17 +10,17 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d5d4c(void *a0, u16 a1, s32 a2, void *a3);
-void func_ov027_020d5dcc(struct PortSendCallbackMessage *a0);
-void func_ov027_020d5e0c(WirelessMessage *a0);
-void func_ov027_020d5e84(WirelessMessage *a0);
-void func_ov027_020d5eb8(s32 a0);
-void func_ov027_020d5ecc(void *a0, s32 a1);
-s32 func_ov027_020d5eec(void);
-s32 func_ov027_020d5f04(void);
-s32 func_ov027_020d5f50(void);
-s32 func_ov027_020d5f68(void);
-s32 func_ov027_020d5f80(void);
+s32 WhSendData(void *data, u16 size, s32 port, void *sendCallback);
+void WhSendDataCallback(struct PortSendCallbackMessage *message);
+void WhPortCallback(WirelessMessage *message);
+void WhEndCallback(WirelessMessage *message);
+void WhSetGgid(s32 ggid);
+void WhSetUserGameInfo(void *userGameInfo, s32 userGameInfoLength);
+s32 WhGetAidBits(void);
+s32 WhCountAids(void);
+s32 WhGetSysState(void);
+s32 WhGetError(void);
+s32 TryStartChannelMeasure(void);
 
 #ifdef __cplusplus
 }

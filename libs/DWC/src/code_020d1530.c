@@ -5,8 +5,8 @@
 
 void *func_020010ec(s32 a0, s32 a1);
 
-s32 func_ov027_020d63ec(void);
-void func_ov027_020d1694(void);
+s32 WhGetWorkSize(void);
+void InitLinkWireless(void);
 
 void func_ov027_020d1530(struct SessionOpenData *a0) {
     if (data_ov027_020eac94.mWork != 0) {
@@ -14,11 +14,11 @@ void func_ov027_020d1530(struct SessionOpenData *a0) {
     }
     data_ov027_020eac94.mWork = func_020010ec(sizeof(struct ConnectionWork), 0x20);
     MI_CpuFill8(data_ov027_020eac94.mWork, 0, sizeof(struct ConnectionWork));
-    data_ov027_020eac94.mWork->mUnk_d84 = func_020010ec(func_ov027_020d63ec(), 0x20);
-    MI_CpuFill8(data_ov027_020eac94.mWork->mUnk_d84, 0, func_ov027_020d63ec());
+    data_ov027_020eac94.mWork->mUnk_d84 = func_020010ec(WhGetWorkSize(), 0x20);
+    MI_CpuFill8(data_ov027_020eac94.mWork->mUnk_d84, 0, WhGetWorkSize());
     data_ov027_020eac94.mWork->mGgid = 0x333;
     data_ov027_020eac94.mWork->mUnk_d90 = a0;
-    func_ov027_020d1694();
+    InitLinkWireless();
 }
 
 void func_ov027_020d15c8(s32 a0, s32 a1) {

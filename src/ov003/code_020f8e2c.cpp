@@ -257,7 +257,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     }
     mUnk_68 = GX_GetVisiblePlane();
     mUnk_60 = func_02074474();
-    mUnk_64 = func_02074484();
+    mUnk_64 = GetObjVramBanks();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_SetBankForBG(0x10);

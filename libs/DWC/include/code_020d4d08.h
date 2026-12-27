@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020d4d08(s32 a0, void *a1);
+s32 QueueFixedParentCommand(s32 a0, void *a1);
 
 #ifdef __cplusplus
 }

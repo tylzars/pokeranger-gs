@@ -5,7 +5,7 @@
 #include "sound_archive_load.h"
 #include "code_0206dc58.h"
 
-void func_0206dc58(NNSSndArc *a0, void *a1, void *a2, s32 a3) {
+void NNS_SndArcInit(NNSSndArc *a0, void *a1, void *a2, s32 a3) {
     a0->mInfo = 0;
     a0->mFat = 0;
     a0->mSymbol = 0;

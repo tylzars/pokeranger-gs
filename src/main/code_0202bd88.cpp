@@ -249,11 +249,11 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
     MTX_Identity43_(&mUnk_45c);
     v2 = mUnk_428 >> 4 << 1;
     MTX_RotY43_(&mUnk_45c, (FX_SinCosTable_)[v2], (FX_SinCosTable_)[v2 + 1]);
-    func_020714b8(&b124, &mUnk_45c, &mUnk_45c);
+    MTX_Concat43(&b124, &mUnk_45c, &mUnk_45c);
     MTX_Identity43_(&b124);
     v4 = mUnk_42c >> 4 << 1;
     MTX_RotX43_(&b124, (FX_SinCosTable_)[v4], (FX_SinCosTable_)[v4 + 1]);
-    func_020714b8(&b124, &mUnk_45c, &mUnk_45c);
+    MTX_Concat43(&b124, &mUnk_45c, &mUnk_45c);
     v6 = 0;
     if (mUnk_3f4 > 0) {
         b28 = data_0209be58;

@@ -183,7 +183,7 @@ void Unkov025_020d1fc8::func_ov025_020d21f8(s32 a1, s32 a2, s32 a3) {
     b0.mUnk_00 = a1 | (a3 << 2);
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
-    if (v1 == 1 && func_02074494() != 0) {
+    if (v1 == 1 && GetBgExtPlttVramBanks() != 0) {
         func_0200aab8((struct Unk0200aa80 *) &b0, 0, 0);
     } else {
         b0.func_0200aa00(0, 0, 0);

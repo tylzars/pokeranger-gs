@@ -4,16 +4,16 @@
 #include "code_02085854.h"
 #include "code_020d070c.h"
 
-s32 func_ov027_020d06c0(void) {
+s32 InitBeaconRadio(void) {
     s32 v1;
 
-    func_ov027_020d00c0(3);
-    v1 = ((s32(*)()) func_02085864)(data_ov027_020eac80.mBeaconDownload, func_ov027_020d070c,
+    SetBeaconState(3);
+    v1 = ((s32(*)()) func_02085864)(data_ov027_020eac80.mBeaconDownload, ReceiveBeaconInitReply,
                                     2, 0);
     if (v1 == 2) {
         return 1;
     }
-    func_ov027_020d0140(v1);
-    func_ov027_020d00c0(0xa);
+    SetBeaconError(v1);
+    SetBeaconState(0xa);
     return 0;
 }

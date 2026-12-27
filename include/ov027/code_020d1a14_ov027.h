@@ -12,4 +12,4 @@
 
 struct PlayerProfile;
 
-void func_ov027_020d1edc(s32 a0);
+void CreateShareWork(s32 a0);

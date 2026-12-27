@@ -31,7 +31,7 @@ UnkStruct_ov027_020d68c0::UnkStruct_ov027_020d68c0(CRangerNetScene *a1) {
     mUnk_28 = (u8 *) operator new[](GetLinkWorkSize());
     mUnk_2c = new Unkov027_020d7130B;
     mUnk_30 = new Unkov027_020d7130B;
-    mUnk_18 = new u8[func_ov027_020d0c48()];
+    mUnk_18 = new u8[GetBeaconDownloadWorkSize()];
     mUnk_1c = new u8[0xf000];
     func_ov027_020d74e8(0);
 }
@@ -64,7 +64,7 @@ s32 UnkStruct_ov027_020d68c0::func_ov027_020d69b4() {
 }
 
 s32 UnkStruct_ov027_020d68c0::func_ov027_020d69bc() {
-    return func_ov027_020d0c30();
+    return GetBeaconLinkLevel();
 }
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d69c8() {
@@ -84,7 +84,7 @@ s32 UnkStruct_ov027_020d68c0::func_ov027_020d69e0() {
             case 2:
             case 3:
             case 4:
-                func_ov027_020d07e8();
+                StopBeaconDownload();
                 func_ov027_020d74e8(0x14);
                 break;
             default:
@@ -660,7 +660,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
             mUnk_10 = 0;
             return;
         case 1:
-            if (func_ov027_020d08a4(mUnk_1c, func_ov027_020d7cfc, (u32) mUnk_18) == 0) {
+            if (StartBeaconDownload(mUnk_1c, func_ov027_020d7cfc, (u32) mUnk_18) == 0) {
                 func_ov027_020d7d80(0);
                 return;
             }
@@ -668,14 +668,14 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
             mUnk_110 = 0x1c20;
             return;
         case 3:
-            if (func_ov027_020d0c74() == 0) {
+            if (IsBeaconRadioInitialized() == 0) {
                 return;
             }
             mUnk_11e = 4;
         case 4:
             v2 = data_ov027_020eacbc.mUnk_04;
             if (v2 == 2 || v2 == 4) {
-                if (func_ov027_020d0c50() == 0) {
+                if (GetBeaconInfoChunk() == 0) {
                     return;
                 }
                 func_ov027_020d74e8(3);
@@ -694,7 +694,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
             return;
         case 0xc:
             mUnk_11e = 0x19;
-            func_ov027_020d07e8();
+            StopBeaconDownload();
             return;
         case 0x14:
             func_ov027_020d74e8(8);
@@ -705,7 +705,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
 }
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d7834() {
-    const char *chapter = func_ov027_020d0c50();
+    const char *chapter = GetBeaconInfoChunk();
     char name[100];
     s32 i;
 
@@ -766,9 +766,9 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d79bc() {
             mUnk_11e = 4;
             break;
         case 4:
-            if (func_ov027_020d0c00() == func_ov027_020d0c18() && data_ov027_020eacbc.mUnk_04 == 3) {
+            if (GetReceivedChunkCount() == GetDownloadChunkCount() && data_ov027_020eacbc.mUnk_04 == 3) {
                 mUnk_11e = 0xb;
-                func_ov027_020d07e8();
+                StopBeaconDownload();
                 break;
             }
             if (data_ov027_020eacbc.mUnk_04 == 5 || mUnk_14 == 0) {
@@ -792,7 +792,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d79bc() {
         case 0xb: {
             s32 state = data_ov027_020eacbc.mUnk_04;
             if (state == 4 || state == 6) {
-                func_ov027_020d0c84(mUnk_1c, mUnk_1c);
+                DecryptBeaconData(mUnk_1c, mUnk_1c);
                 mUnk_00->func_ov027_020db608(0x62, 0);
                 func_ov027_020d74e8(7);
             }
@@ -884,14 +884,14 @@ void func_ov027_020d7cfc(s32 a0) {
 }
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d7d80(s32 a1) {
-    func_ov027_020d07e8();
+    StopBeaconDownload();
     mUnk_11e = 0x14;
     mUnk_00->func_ov027_020db608(a1 != 0 ? 0x71 : 0x70, 0);
 }
 
 UnkStruct_ov027_020d7db4::UnkStruct_ov027_020d7db4(CRangerNetScene *a1) {
     mUnk_00 = a1;
-    mUnk_04 = new u8[func_ov027_020d0c48()];
+    mUnk_04 = new u8[GetBeaconDownloadWorkSize()];
     mUnk_08 = new u8[0xf000];
     mUnk_0c = 0;
     data_ov027_020eacbc.mUnk_00 = 0;

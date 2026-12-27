@@ -50,11 +50,11 @@ struct WirelessHelperGlobals {
 extern "C" {
 #endif
 
-void func_ov027_020d56fc(s32 a0, s32 a1, u8 *a2);
-s32 func_ov027_020d5738(void);
-s32 func_ov027_020d5740(s32 a0);
-s32 func_ov027_020d5758(s32 a0);
-s32 func_ov027_020d577c(void);
+void ReceiveSyncPlayerData(s32 aid, s32 size, u8 *data);
+s32 GetSyncPlayerDataSize(void);
+s32 WhSetSysState(s32 state);
+s32 WhSetError(s32 error);
+s32 WhSetParentParam(void);
 
 #ifdef __cplusplus
 }

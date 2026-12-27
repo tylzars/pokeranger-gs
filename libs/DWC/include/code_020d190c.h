@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov027_020d190c(void);
+void ReleaseLinkWork(void);
 
 #ifdef __cplusplus
 }

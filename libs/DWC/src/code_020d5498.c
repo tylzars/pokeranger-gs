@@ -9,7 +9,7 @@ s32 func_ov027_020d5498(void) {
 
 struct AidSyncWork *func_020010ec();
 
-void func_ov027_020d54a0(s32 a0) {
+void CreateSyncWork(s32 a0) {
     struct AidSyncWork *v1;
     s32 v2;
 

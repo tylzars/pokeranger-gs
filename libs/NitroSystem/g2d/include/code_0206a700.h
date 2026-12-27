@@ -33,7 +33,7 @@ typedef struct GXOamAttr {
 extern "C" {
 #endif
 
-u16 func_0206a700(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell, const MtxFx22 *pMtxSR,
+u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell, const MtxFx22 *pMtxSR,
                   const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine);
 
 #ifdef __cplusplus

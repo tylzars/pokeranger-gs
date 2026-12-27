@@ -14,7 +14,7 @@ static inline BOOL IsBootedFromMultiboot(void) {
 }
 
 // Stops everything that runs, tells the other processor and starts the game again with a parameter.
-s32 func_02079010(s32 a0) {
+s32 StopDmaSendPxiThenWaitForReset(s32 a0) {
     if (IsBootedFromMultiboot()) {
         OS_Terminate();
     }
