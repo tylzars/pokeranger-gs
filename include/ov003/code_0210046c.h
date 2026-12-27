@@ -5,5 +5,5 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unkov003_02122cd8;
+struct SkyCamera;
 class CSkyContext;

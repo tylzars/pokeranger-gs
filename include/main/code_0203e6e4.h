@@ -916,9 +916,9 @@ public:
 class CSkyScene : public CScene {
 public:
     CSkyScene();
-    void func_ov003_02100078();
-    s32 func_ov003_02100174(class CSkyContext *a1, s32 a2);
-    void func_ov003_0210029c();
+    void InitContext();
+    s32 UpdateContext(class CSkyContext *a1, s32 a2);
+    void DrawSkyGraphics();
     virtual ~CSkyScene();
     virtual s32 Update();
     virtual void Draw();

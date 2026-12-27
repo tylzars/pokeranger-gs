@@ -14,20 +14,20 @@ struct Unkov003_020fefb4B {
 
     /* 0 */ u8 pad_00[0x2];
     /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04[0x10];
+    /* 3 */ u8 mPointCount;
+    /* 4 */ u8 mPoints[0x10];
 };
 
 class CCommuCaptureContext : public CCaptureContext {
 public:
-    CCommuCaptureContext() : mUnk_204(0), mUnk_208(0), mUnk_20c(0), mUnk_210(0), mUnk_218(0) {}
-    void func_ov003_020fedd4();
-    void func_ov003_020fee4c(struct CaptureParentSnapshot *a1, s32 a2);
-    void func_ov003_020feef4();
-    s32 func_ov003_020ff4b8();
-    void func_ov003_020ff8a8(s32 a1);
-    s32 func_ov003_020ff918();
-    void func_ov003_020ff9c4();
+    CCommuCaptureContext() : mCommuIcon(NULL), mTouchData(NULL), mUnused20C(0), mIsCapturing(FALSE), mUnused218(0) {}
+    void RestartCapture();
+    void LoadCapture(struct CaptureParentSnapshot *a1, s32 a2);
+    void SetupMemberPlayers();
+    BOOL UpdateOwnCommand();
+    void AddMember(s32 a1);
+    BOOL AddJoinedMembers();
+    void AdvanceUnusedState();
     virtual ~CCommuCaptureContext() {}
     virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
@@ -42,28 +42,28 @@ public:
     virtual s32 GetFrameCounter();
     virtual s32 IsTimeUp();
     virtual s32 IsCaptureLoaded() {
-        return mUnk_214;
+        return mIsCaptureLoaded;
     }
 
     virtual struct CaptureParentSnapshot *GetParentInfo();
     virtual s32 GetParentInfoSize();
 
-    /* 204 */ CCommuIcon *mUnk_204;
-    /* 208 */ struct Unkov003_020fefb4B *mUnk_208;
-    /* 20c */ s32 mUnk_20c;
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 mUnk_214;
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 mUnk_224;
+    /* 204 */ CCommuIcon *mCommuIcon;
+    /* 208 */ struct Unkov003_020fefb4B *mTouchData;
+    /* 20c */ s32 mUnused20C;
+    /* 210 */ BOOL mIsCapturing;
+    /* 214 */ BOOL mIsCaptureLoaded;
+    /* 218 */ s32 mUnused218;
+    /* 21c */ s32 mUnusedState;
+    /* 220 */ s32 mCountedMemberMask;
+    /* 224 */ s32 mUnusedMemberCount;
     /* 228 */ u8 pad_228[0x4];
-    /* 22c */ s32 mUnk_22c;
+    /* 22c */ s32 mPrevTimeLeft;
 };
 
 extern struct CaptureParentInfo gCaptureParentInfo;
 
-s32 func_ov003_020ff4a0(s32 a0);
+s32 GetPlayerCommandArg(s32 aid);
 
 #include "ov003/code_020f4420.h"
 #include "main/code_0200ce30.h"
@@ -79,11 +79,11 @@ s32 func_ov003_020ff4a0(s32 a0);
 
 class CCaptureContext;
 class CCapturePokemon;
-struct Unkov003_02122cd8;
+struct SkyCamera;
 struct Unk01ff8050B;
 struct Camera;
 class CStaffrollContext;
-struct Unkov003_020ffa44;
+struct CommuDataManagerView;
 class CSkyContext;
 struct Vec3;
 
@@ -116,64 +116,70 @@ public:
 
 class CSkyState {
 public:
-    virtual void func_v0(CStaffrollContext *a1) = 0;
-    virtual void Proc(class CSkyContext *a1, s32 a2) = 0;
-    virtual void func_v2(class CSkyContext *a1, s32 a2) {}
+    virtual void Enter(CStaffrollContext *context) = 0;
+    virtual void Proc(class CSkyContext *context, s32 frames) = 0;
+    virtual void func_v2(class CSkyContext *context, s32 frames) {}
     virtual void Draw() = 0;
-    virtual void func_v4() {}
-    virtual void func_v5(class CSkyContext *a1) = 0;
-    virtual void func_v6(class CSkyContext *a1, s32 a2) {}
+    virtual void UpdateAfterVBlank() {}
+    virtual void Leave(class CSkyContext *a1) = 0;
+    virtual void UpdateBeforeProc(class CSkyContext *context, s32 frames) {}
 };
 
-struct Unkov003_020ffa44 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
+struct CommuDataManagerView {
+    /* 000 */ struct Unk01ff8050B *mVtable;
     /* 004 */ u8 pad_04[0xfb];
     /* 0ff */ u8 mUnk_ff;
     /* 100 */ u8 pad_100[0x4];
     /* 104 */ s32 mUnk_104;
 };
 
-struct Unkov003_02122cd8 {
-    void func_ov003_02100394(s32 a1);
-    Unkov003_02122cd8();
-    ~Unkov003_02122cd8();
-    void func_ov003_0210046c(s32 a1, struct Vec3 *a2);
-    void func_ov003_02100508(s32 a1);
-    void func_ov003_021005cc();
-    s32 func_ov003_021007a8(struct Vec3 *a1, s32 *a2, s32 *a3);
-    void func_ov003_021008d8(struct Vec2 *a1, s32 a2, struct Vec3 *a3);
-    s32 func_ov003_02100968(struct Vec3 *a1);
-    s32 func_ov003_02100998(struct Vec3 *a1);
-    void func_ov003_021009ec(s32 a1, s32 a2);
-    void func_ov003_02100378(s32 a1, s32 a2, struct Vec3 *a3);
+// SkyCamera.mFlags
+#define SKY_CAMERA_ON 1
+#define SKY_CAMERA_FOLLOW_PITCH 2
+#define SKY_CAMERA_FOLLOW_YAW 4
+#define SKY_CAMERA_FOLLOW_ROLL 8
+// The camera of the sky scene: looks at mTarget from mDistance away at the angles mAngles (x pitch, y yaw, z roll)
+struct SkyCamera {
+    void UpdateCameras(s32 a1);
+    SkyCamera();
+    ~SkyCamera();
+    void Init(s32 a1, struct Vec3 *a2);
+    void Update(s32 a1);
+    void UpdateMatrices();
+    BOOL ProjectToScreen(struct Vec3 *a1, s32 *a2, s32 *a3);
+    void ScreenToWorld(struct Vec2 *a1, s32 a2, struct Vec3 *a3);
+    s32 GetViewDepth(struct Vec3 *a1);
+    s32 GetFlatDepthFromTarget(struct Vec3 *a1);
+    void StartPitchChange(s32 a1, s32 a2);
+    void InitCamera(s32 a1, s32 a2, struct Vec3 *a3);
 
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Camera mUnk_04;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ struct Vec3 mUnk_24;
-    /* 030 */ struct Vec3 mUnk_30;
-    /* 03c */ struct Vec3 mUnk_3c;
-    /* 048 */ struct Vec3 mUnk_48;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ struct Vec3 mUnk_58;
-    /* 064 */ MtxFx44 mUnk_64;
-    /* 0a4 */ MtxFx43 mUnk_a4;
-    /* 0d4 */ MtxFx43 mUnk_d4;
-    /* 104 */ struct Vec3 *mUnk_104;
-    /* 108 */ struct Vec3 mUnk_108;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
+    /* 000 */ s32 mFlags;
+    /* 004 */ struct Camera mUnused04;
+    /* 018 */ s32 mUnused18;
+    /* 01c */ s32 mPitchFrames;
+    /* 020 */ s32 mPitchFrameCount;
+    /* 024 */ struct Vec3 mPosition;
+    /* 030 */ struct Vec3 mDefaultTarget;
+    /* 03c */ struct Vec3 mUp;
+    /* 048 */ struct Vec3 mToTarget;
+    /* 054 */ s32 mDistance;
+    /* 058 */ struct Vec3 mAngles;
+    /* 064 */ MtxFx44 mProjectionMtx;
+    /* 0a4 */ MtxFx43 mViewMtx;
+    /* 0d4 */ MtxFx43 mInverseViewMtx;
+    /* 104 */ struct Vec3 *mTarget;
+    /* 108 */ struct Vec3 mViewDirection;
+    /* 114 */ s32 mStartPitch;
+    /* 118 */ s32 mGoalPitch;
 };
 
 class CSkyContext;
-extern CSkyContext data_ov003_02123158;
+extern CSkyContext gSkyContextObject;
 
-struct Unkov003_02100448 {
-    ~Unkov003_02100448() {}
+struct SkyCameraSet {
+    ~SkyCameraSet() {}
 
-    /* 000 */ struct Unkov003_02122cd8 mUnk_00[4];
+    /* 000 */ struct SkyCamera mCameras[4];
 };
 
-class CCommuDataManager *func_ov003_020ffa44(CCaptureContext *a0);
+class CCommuDataManager *GetCommuDataManagerOtherTwin(CCaptureContext *context);

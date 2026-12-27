@@ -32,77 +32,77 @@
 #include "main/code_02008470.h"
 #include "gx_inlines.h"
 
-void CStaffrollContext::func_v5() {
+void CStaffrollContext::Term() {
     s32 v4;
 
-    mUnk_e54->ReleaseActors();
-    mUnk_e58->ReleaseActors();
-    mUnk_e5c->ReleaseActors();
-    mUnk_e08.Release();
-    mUnk_d24.func_ov003_0210bc7c();
-    mUnk_1fd0.func_ov003_02105708();
+    mEnvEffectManage->ReleaseActors();
+    mEnemyObjectManage->ReleaseActors();
+    mShotObjectManage->ReleaseActors();
+    mActorDataManage.Release();
+    mBackground.func_ov003_0210bc7c();
+    mScriptPlayer.func_ov003_02105708();
     gEnvEffectManage.ReleaseAll();
-    mUnk_23d0.func_ov003_021193dc();
-    for (v4 = 0; v4 < mUnk_2274; v4++) {
-        gMessageFiles.Unload(mUnk_2254[v4]);
+    mRollText.func_ov003_021193dc();
+    for (v4 = 0; v4 < mMessageFileCount; v4++) {
+        gMessageFiles.Unload(mMessageFileIds[v4]);
     }
-    data_ov003_02123148 = 0;
+    gCurrentSkyContext = 0;
 }
 
 static inline s32 func_ov003_02118cf8_inline(CActorDataManage *a0) {
     return a0->mRequestCount != 0 || a0->mPendingFreeData != 0;
 }
 
-void CStaffrollContext::func_v1(s32 a1) {
-    if (mUnk_e48 & 1) {
-        if (mUnk_222c & 0x10) {
-            mUnk_e58->UpdateActors(a1);
+void CStaffrollContext::Update(s32 a1) {
+    if (mFlags & 1) {
+        if (mEnableFlags & 0x10) {
+            mEnemyObjectManage->UpdateActors(a1);
         }
-        if (mUnk_222c & 4) {
-            mUnk_e5c->UpdateActors(a1);
+        if (mEnableFlags & 4) {
+            mShotObjectManage->UpdateActors(a1);
         }
-        if (mUnk_222c & 0x40) {
-            mUnk_e54->UpdateActors(a1);
+        if (mEnableFlags & 0x40) {
+            mEnvEffectManage->UpdateActors(a1);
         }
         gEnvEffectManage.Update(a1);
-        mUnk_d24.func_ov003_0210bc98(a1);
-        mUnk_23d0.func_ov003_021193f4(a1);
-        data_ov003_02122cd8->func_ov003_02100394(a1);
+        mBackground.func_ov003_0210bc98(a1);
+        mRollText.func_ov003_021193f4(a1);
+        gSkyCameras->UpdateCameras(a1);
     }
-    mUnk_cfc.func_ov003_02101e64(a1);
-    if (mUnk_2278 != 0 && mUnk_2278->TryFinishLoad() == 1) {
-        mUnk_2278 = 0;
+    mColorFilter.UpdateFade(a1);
+    if (mLoadingMessageFile != 0 && mLoadingMessageFile->TryFinishLoad() == 1) {
+        mLoadingMessageFile = 0;
     }
-    CActorDataManage *v1 = &mUnk_e08;
+    CActorDataManage *v1 = &mActorDataManage;
     if (func_ov003_02118cf8_inline(v1)) {
-        mUnk_e08.UpdateRequests();
+        mActorDataManage.UpdateRequests();
     }
 }
 
-void CStaffrollContext::func_v2() {
+void CStaffrollContext::Draw() {
     gEnvEffectManage.AddDrawables();
-    func_v7();
+    DrawObjects();
 }
 
-void CStaffrollContext::func_v7() {
+void CStaffrollContext::DrawObjects() {
 
-    if ((mUnk_222c & 0x80) != 0) {
-        mUnk_e54->Draw();
+    if ((mEnableFlags & 0x80) != 0) {
+        mEnvEffectManage->Draw();
     }
-    if ((mUnk_222c & 0x20) != 0) {
-        mUnk_e58->Draw();
+    if ((mEnableFlags & 0x20) != 0) {
+        mEnemyObjectManage->Draw();
     }
-    if ((mUnk_222c & 8) != 0) {
-        mUnk_e5c->Draw();
+    if ((mEnableFlags & 8) != 0) {
+        mShotObjectManage->Draw();
     }
-    mUnk_cfc.func_ov003_02101ef8();
+    mColorFilter.AddToRenderer();
 }
 
-void CStaffrollContext::func_v3() {}
+void CStaffrollContext::UpdateAfterDraw() {}
 
-void CStaffrollContext::func_v4() {
-    mUnk_d24.func_ov003_0210bcb4();
-    mUnk_23d0.func_ov003_02119588();
+void CStaffrollContext::UpdateAfterVBlank() {
+    mBackground.func_ov003_0210bcb4();
+    mRollText.func_ov003_02119588();
 }
 
 extern u8 data_ov003_0211dd6c[];
@@ -113,19 +113,19 @@ void CStaffrollContext::InitBase(CScene *a1) {
     u32 v4;
 
     gEnvEffectManage.func_02022f5c();
-    mUnk_d24.func_ov003_0210bb3c();
-    v3 = &mUnk_e08;
-    mUnk_e54->func_ov003_0210ec64(v3);
-    mUnk_23d0.func_ov003_0211929c(func_ov003_021019e8(0x25d8));
-    data_ov003_02122cd8->func_ov003_02100378(3, 0, 0);
-    struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
-    v5->mUnk_00 |= 0xa;
-    mUnk_e58->func_ov003_0210f6e0(v5);
-    mUnk_e5c->func_ov003_02111d68();
-    mUnk_2330 = 0;
-    mUnk_1fd0.func_ov003_021056ac(0x536);
-    mUnk_1fd0.func_ov003_02105720();
-    mUnk_e54->func_ov003_0210f150();
+    mBackground.func_ov003_0210bb3c();
+    v3 = &mActorDataManage;
+    mEnvEffectManage->func_ov003_0210ec64(v3);
+    mRollText.func_ov003_0211929c(LoadMessageFile(0x25d8));
+    gSkyCameras->InitCamera(3, 0, 0);
+    struct SkyCamera *v5 = &gSkyCameras[3];
+    v5->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
+    mEnemyObjectManage->func_ov003_0210f6e0(v5);
+    mShotObjectManage->func_ov003_02111d68();
+    mMapFileId = 0;
+    mScriptPlayer.func_ov003_021056ac(0x536);
+    mScriptPlayer.func_ov003_02105720();
+    mEnvEffectManage->func_ov003_0210f150();
     {
         struct BgFiles v2;
         v2.mBg = 4;
@@ -160,8 +160,8 @@ void CStaffrollContext::InitBase(CScene *a1) {
     for (v1 = 0; v1 <= 0xa; v1++) {
         RequestActorData(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    for (v1 = 0; v1 < mUnk_2304; v1++) {
-        RequestActorData(v3, mUnk_2284[v1], -1, 5, 0, 0, 0, 0, 0, 0);
+    for (v1 = 0; v1 < mActorDataIdCount; v1++) {
+        RequestActorData(v3, mActorDataIds[v1], -1, 5, 0, 0, 0, 0, 0, 0);
     }
 }
 

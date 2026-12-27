@@ -75,21 +75,21 @@
 #include "ov002/code_020e2f54.h"
 #include "ov003/code_021198c8.h"
 
-extern CCommuCaptureCommandManage data_ov003_02122ae0;
+extern CCommuCaptureCommandManage gCommuCaptureCommandManageObject;
 
 CCommuCapturePokemonNormalState::CCommuCapturePokemonNormalState() {}
 
-void CCommuCapturePokemonNormalState::Update(s32 a1, CCapturePokemon *a2) {
-    CCommuDataManager *v1;
-    s32 v2;
-    struct CaptureCommand sp0;
+void CCommuCapturePokemonNormalState::Update(s32 frames, CCapturePokemon *pokemon) {
+    CCommuDataManager *commuData;
+    s32 commandId;
+    struct CaptureCommand command;
 
-    v1 = gCommuDataManager;
-    v2 = gCommuData.mPlayerCommands[v1->GetAid()].mCommand;
-    switch (v2) {
+    commuData = gCommuDataManager;
+    commandId = gCommuData.mPlayerCommands[commuData->GetAid()].mCommand;
+    switch (commandId) {
         case 5:
-            sp0.mCommand = 0;
-            RunCapturePokemonScripts(this, a2, &data_ov003_02122ae0, &sp0);
+            command.mCommand = 0;
+            RunCapturePokemonScripts(this, pokemon, &gCommuCaptureCommandManageObject, &command);
             break;
         case 10:
             break;

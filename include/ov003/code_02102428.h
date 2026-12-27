@@ -9,10 +9,10 @@
 #include "ov003/code_0210046c.h"
 #include "ov003/code_021018e4.h"
 
-struct Unkov003_02122cd8;
+struct SkyCamera;
 
 extern s32 data_ov003_0211c9c0[];
-extern struct Unkov003_02122cd8 data_ov003_02122cd8[4];
+extern struct SkyCamera gSkyCameras[4];
 
 s32 func_ov003_02102548(struct UnkS32x7 *a0);
 s32 func_ov003_02102570(struct UnkS32x7 *a0);

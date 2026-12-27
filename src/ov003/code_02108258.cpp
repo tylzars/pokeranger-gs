@@ -53,8 +53,8 @@ CSkyExitState data_ov003_021258bc;
 
 CSkyExitState::CSkyExitState() {}
 
-void CSkyExitState::func_v0(CStaffrollContext *a1) {
-    a1->mUnk_e48 = a1->mUnk_e48 & ~1;
+void CSkyExitState::Enter(CStaffrollContext *a1) {
+    a1->mFlags = a1->mFlags & ~1;
 }
 
 void CSkyExitState::Proc(CSkyContext *a1, s32 a2) {
@@ -63,16 +63,16 @@ void CSkyExitState::Proc(CSkyContext *a1, s32 a2) {
     if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
-    v1 = a1->mUnk_e50;
+    v1 = a1->mExitSceneId;
     if (v1 < 0) {
         v1 = SCENE_ID_RETRY;
     }
-    a1->func_ov003_02101ba4();
-    if (a1->mUnk_e4c < 0) {
-        a1->mUnk_e4c = v1;
+    a1->StoreGaugeValue();
+    if (a1->mNextSceneId < 0) {
+        a1->mNextSceneId = v1;
     }
 }
 
-void CSkyExitState::func_v5(CSkyContext *a1) {}
+void CSkyExitState::Leave(CSkyContext *a1) {}
 
 void CSkyExitState::Draw() {}

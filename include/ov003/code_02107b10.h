@@ -20,16 +20,16 @@ class CStaffrollContext;
 class CSkyContext;
 class CSkyEnemyObject;
 struct CapturePokemonSkillManage;
-struct Unkov003_02122cd8;
+struct SkyCamera;
 
 class CSkyCaptureAfterState : public CSkyState {
 public:
     CSkyCaptureAfterState();
     ~CSkyCaptureAfterState() {}
-    virtual void func_v0(CStaffrollContext *a1);
+    virtual void Enter(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void Draw();
-    virtual void func_v5(class CSkyContext *a1);
+    virtual void Leave(class CSkyContext *a1);
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -38,10 +38,10 @@ public:
 class CSkyEventFlightState : public CSkyState, public CDrawable {
 public:
     CSkyEventFlightState();
-    virtual void func_v0(CStaffrollContext *a1);
+    virtual void Enter(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void Draw();
-    virtual void func_v5(class CSkyContext *a1);
+    virtual void Leave(class CSkyContext *a1);
     virtual ~CSkyEventFlightState();
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
@@ -54,10 +54,10 @@ class CSkyExitState : public CSkyState {
 public:
     CSkyExitState();
     ~CSkyExitState() {}
-    virtual void func_v0(CStaffrollContext *a1);
+    virtual void Enter(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void Draw();
-    virtual void func_v5(class CSkyContext *a1);
+    virtual void Leave(class CSkyContext *a1);
 
     /* 4 */ u8 pad_04[0x4];
 };
@@ -67,11 +67,11 @@ public:
     CSkyMenuState();
     ~CSkyMenuState() {}
     void func_ov003_02108ee0();
-    virtual void func_v0(CStaffrollContext *a1);
+    virtual void Enter(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void Draw();
-    virtual void func_v4();
-    virtual void func_v5(class CSkyContext *a1);
+    virtual void UpdateAfterVBlank();
+    virtual void Leave(class CSkyContext *a1);
     s32 func_ov003_02108580();
     s32 func_ov003_02109000();
     void func_ov003_02108424();

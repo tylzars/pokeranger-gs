@@ -71,12 +71,12 @@ s32 CSkyUpperEventFlight::LoadScreen() {
             func_ov003_02113810();
             mUnk_174[0].mUnk_00 = 1;
             setup02113940(&mUnk_174[0].mUnk_04, &mUnk_0c[0]);
-            CSkyContext *data = data_ov003_02123148;
-            Vec2 pos = data->mUnk_2308;
+            CSkyContext *data = gCurrentSkyContext;
+            Vec2 pos = data->mFirstMarkerPos;
             mUnk_174[0].mUnk_8c = pos;
             for (s32 i = 0; i < 4; i++) {
                 setup02113940(&mUnk_174[i + 3].mUnk_04, &mUnk_0c[2]);
-                Vec2 next = data->mUnk_2310[i];
+                Vec2 next = data->mMarkerPositions[i];
                 mUnk_174[i + 3].mUnk_8c = next;
                 if (mUnk_174[i + 3].mUnk_8c.mX > 0) {
                     mUnk_174[i + 3].mUnk_00 = 1;

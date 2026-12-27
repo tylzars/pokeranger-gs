@@ -343,7 +343,7 @@ void CSkyActorIcon::func_ov003_0210b358() {
     }
 }
 
-void CSkyActorIcon::func_ov003_0210b3a8(Unkov003_02122cd8 *a1) {
+void CSkyActorIcon::func_ov003_0210b3a8(SkyCamera *a1) {
     for (s32 i = 0; i < 2; i++) {
         mUnk_04[i].mUnk_1d8 = a1;
     }

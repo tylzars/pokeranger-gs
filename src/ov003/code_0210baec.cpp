@@ -93,7 +93,7 @@ void Unkov003_0210baec::func_ov003_0210bb3c() {
     s32 v3;
     u32 pl0;
 
-    v1 = data_ov003_02123148->mUnk_2334;
+    v1 = gCurrentSkyContext->mBackgroundFileId;
     mUnk_04.mBg = 1;
     mUnk_04.LoadFile(&mUnk_04.mCharFile, v1, 0);
     mUnk_04.LoadFile(&mUnk_04.mPaletteFile, v1 + 1, 0);
@@ -110,7 +110,7 @@ void Unkov003_0210baec::func_ov003_0210bb3c() {
     mUnk_04.UploadPalette(0, 0, 0);
     mUnk_04.UnloadCharFile();
     mUnk_04.UnloadScreenFile();
-    mUnk_5c.func_ov003_021021f4(mUnk_04.mPaletteFile.GetRawData(), 0);
+    mUnk_5c.Init(mUnk_04.mPaletteFile.GetRawData(), 0);
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
 }
@@ -124,12 +124,12 @@ void Unkov003_0210baec::func_ov003_0210bc88() {
 }
 
 void Unkov003_0210baec::func_ov003_0210bc98(s32 a1) {
-    mUnk_5c.func_ov003_02102004(a1);
+    mUnk_5c.Update(a1);
     func_ov003_0210bdd8();
 }
 
 void Unkov003_0210baec::func_ov003_0210bcb4() {
-    Unkov003_02122cd8 *v1;
+    SkyCamera *v1;
     s32 v2;
     s32 v3;
     u32 v4;
@@ -141,15 +141,15 @@ void Unkov003_0210baec::func_ov003_0210bcb4() {
 
     v1 = mUnk_00;
     if (v1) {
-        v2 = (u16) v1->mUnk_58.y * 0x600;
+        v2 = (u16) v1->mAngles.y * 0x600;
         v3 = v2 / 0x10000;
-        s32 w = (u16) (v1->mUnk_58.x + 0xaaa);
+        s32 w = (u16) (v1->mAngles.x + 0xaaa);
         if (w > 0x3555) {
             w = 0;
         }
-        v7 = data_ov003_02123148;
-        v9 = (w << 7) / 0x3555 + v7->mUnk_227e;
-        v8 = v7->mUnk_227c + v3;
+        v7 = gCurrentSkyContext;
+        v9 = (w << 7) / 0x3555 + v7->mShakeY;
+        v8 = v7->mShakeX + v3;
         if (v9 < 0) {
             v9 = 0;
         } else if (v9 > 0x80) {

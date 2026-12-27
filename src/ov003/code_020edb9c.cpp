@@ -1059,7 +1059,7 @@ void CCapturePokemon::SetBigSize(s32 isBig) {
     SetSizeScale(0x2000);
 }
 
-class CCommuDataManager *func_ov003_020ffa44(CCaptureContext *a0);
+class CCommuDataManager *GetCommuDataManagerOtherTwin(CCaptureContext *context);
 
 void CCapturePokemon::SetGuardState(s32 guardState, s32 skipsOnEffect) {
     s32 prevState;
@@ -1305,12 +1305,12 @@ void CCapturePokemon::StartCapture() {
         gEnvEffectManage.SetSlotPosition(0xa4, effectSlot, &position);
         gEnvEffectManage.SetSlotDrawOrder(0xa4, effectSlot, 0x845);
         if (gCurrentCaptureContext->IsSinglePlay() == 0) {
-            func_ov003_020ffa44(gCurrentCaptureContext);
+            GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
             gCommuData.mIsTimerRunning = 0;
         }
     }
     if (gCurrentCaptureContext->IsSinglePlay() == 0) {
-        func_ov003_020ffa44(gCurrentCaptureContext);
+        GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
         gCommuData.mBonusPoints += mCaptureParam->mEarnedPoints;
         gCapturePokemonManage->mLastEarnedPoints = mCaptureParam->mEarnedPoints;
         gCaptureData.mOutcome.mResult = 1;

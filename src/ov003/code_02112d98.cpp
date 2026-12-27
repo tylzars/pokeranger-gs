@@ -52,7 +52,7 @@
 #include "gx_inlines.h"
 
 CSkyUpperFreeFlight::CSkyUpperFreeFlight() {
-    mUnk_08 = data_ov003_02122cd8;
+    mUnk_08 = gSkyCameras;
 }
 
 UnkStruct_ov003_02112f08::UnkStruct_ov003_02112f08() {}
@@ -103,11 +103,11 @@ s32 CSkyUpperFreeFlight::LoadScreen() {
                 mUnk_174[1].mUnk_04.SetAnimation(0, 0x1000, 0);
                 mUnk_174[2].mUnk_04.mFiles = &mUnk_0c[1];
                 mUnk_174[2].mUnk_04.SetAnimation(0, 0x1000, 0);
-                CSkyContext *d = data_ov003_02123148;
+                CSkyContext *d = gCurrentSkyContext;
                 for (s32 i = 0; i < 4; i++) {
                     mUnk_174[3 + i].mUnk_04.mFiles = &mUnk_0c[2];
                     mUnk_174[3 + i].mUnk_04.SetAnimation(0, 0x1000, 0);
-                    Vec2 p = d->mUnk_2310[i];
+                    Vec2 p = d->mMarkerPositions[i];
                     mUnk_174[3 + i].mUnk_8c = p;
                     if (mUnk_174[3 + i].mUnk_8c.mX > 0) {
                         mUnk_174[3 + i].mUnk_00 = 1;
@@ -148,13 +148,13 @@ s32 CSkyUpperFreeFlight::UpdateScreen() {
     s32 v9;
     s32 v11;
 
-    v1 = (data_ov003_02123148);
-    if (v1->mUnk_23b4 >= 0) {
+    v1 = (gCurrentSkyContext);
+    if (v1->mSelectedPlaceId >= 0) {
         if (mUnk_174[1].mUnk_04.mSourceKind == CELL_SOURCE_ANIM) {
             mUnk_174[1].mUnk_04.SetCell(0);
             mUnk_174[2].mUnk_00 = 1;
         }
-        v3 = func_ov003_0210beb8(&data_ov003_02126308, (u16) v1->mUnk_23b4);
+        v3 = func_ov003_0210beb8(&data_ov003_02126308, (u16) v1->mSelectedPlaceId);
         v4 = v3->mUnk_04;
         mUnk_174[2].mUnk_8c.mX = v3->mUnk_02 << 0xc;
         mUnk_174[2].mUnk_8c.mY = v4 << 0xc;
@@ -162,7 +162,7 @@ s32 CSkyUpperFreeFlight::UpdateScreen() {
         mUnk_174[1].mUnk_04.SetAnimation(0, 0x1000, 0);
         mUnk_174[2].mUnk_00 = 0;
     }
-    v5 = mUnk_08->mUnk_104;
+    v5 = mUnk_08->mTarget;
     v6 = v5->z;
     v7 = v5->x;
     v8 = (v7 / 0x2200 << 8) + 0x80000;
@@ -174,7 +174,7 @@ s32 CSkyUpperFreeFlight::UpdateScreen() {
     for (v11 = 0; v11 < 7; v11++) {
         mUnk_174[v11].mUnk_04.AdvanceAnimation();
     }
-    mUnk_174[0].mUnk_04.SetAnimation((((mUnk_08->mUnk_58.y + 0x800) & 0xf000) >> 0xc) + 1, 0x1000, 0);
+    mUnk_174[0].mUnk_04.SetAnimation((((mUnk_08->mAngles.y + 0x800) & 0xf000) >> 0xc) + 1, 0x1000, 0);
     return 0;
 }
 

@@ -78,7 +78,7 @@
 
 CSkyEnemyObject::CSkyEnemyObject() {}
 
-void CSkyEnemyObject::func_ov003_0210fc8c(Unkov003_02122cd8 *a1) {
+void CSkyEnemyObject::func_ov003_0210fc8c(SkyCamera *a1) {
     u32 v1;
 
     mUnk_1d4 = 0;
@@ -86,7 +86,7 @@ void CSkyEnemyObject::func_ov003_0210fc8c(Unkov003_02122cd8 *a1) {
     mUnk_780 = 0;
     mUnk_77c = 0x16c;
     mUnk_1d8 = a1;
-    mUnk_258.func_ov003_0210aba8(&data_ov003_02123148->mUnk_e08, this, 0, 0, 0x20000);
+    mUnk_258.func_ov003_0210aba8(&gCurrentSkyContext->mActorDataManage, this, 0, 0, 0x20000);
     mUnk_258.func_ov003_0210b3a8(a1);
     mUnk_788 = 0;
     mUnk_78c = MATH_Rand16_i(&gRandContext, 0xf0);
@@ -128,7 +128,7 @@ void CSkyEnemyObject::Update(s32 a1) {
             Vec3 a = mUnk_1dc;
 
             if (a.z > -0xf000 && a.z < 0x5000 && func_ov003_02111650() == 1) {
-                data_ov003_02123148->mUnk_18.func_ov003_0210d4b4(0, 0, 0x3c, 5);
+                gCurrentSkyContext->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, 5);
             }
             a.z += mUnk_76c;
             func_ov003_0210fd6c_inline(this, a);
@@ -314,7 +314,7 @@ static inline void set478(Vec3 *d, Vec3 v) {
 }
 s32 CSkyEnemyObject::func_ov003_02110478() {
     s32 v1;
-    Unkov003_02122cd8 *v2;
+    SkyCamera *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -326,15 +326,15 @@ s32 CSkyEnemyObject::func_ov003_02110478() {
     s32 v11;
     Vec3 sp10;
 
-    v1 = mUnk_1d8->mUnk_20 != 0;
+    v1 = mUnk_1d8->mPitchFrameCount != 0;
     if (v1 != 0) {
         return v1;
     }
     mUnk_1e8 = mUnk_1e8 | 0x1000;
     v2 = mUnk_1d8;
-    struct P478 d = {mUnk_740.x - v2->mUnk_24.x, mUnk_740.z - v2->mUnk_24.z};
+    struct P478 d = {mUnk_740.x - v2->mPosition.x, mUnk_740.z - v2->mPosition.z};
     v9 = len478(d);
-    v10 = (s16) ((s16) FX_Atan2Idx(-d.x, -d.y) - mUnk_1d8->mUnk_58.y);
+    v10 = (s16) ((s16) FX_Atan2Idx(-d.x, -d.y) - mUnk_1d8->mAngles.y);
     if (v10 < 0) {
         v10 = -v10;
     }
@@ -365,7 +365,7 @@ void CSkyEnemyObject::func_ov003_021105c4() {
     mUnk_74c.y = mUnk_1dc.y;
     mUnk_74c.z = mUnk_1dc.z;
     v1 = mUnk_76c * 0x1e;
-    v2 = (u16) data_ov003_02123148->mUnk_18.mUnk_262 >> 4 << 1;
+    v2 = (u16) gCurrentSkyContext->mPlayer.mUnk_262 >> 4 << 1;
     mUnk_758.x = mUnk_1dc.x - MUL_FIXED12_ROUNDED(v1, FX_SinCosTable_[v2]);
     mUnk_758.y = mUnk_1dc.y - 0x80000;
     mUnk_758.z = mUnk_1dc.z - MUL_FIXED12_ROUNDED(v1, FX_SinCosTable_[v2 + 1]);
@@ -422,7 +422,7 @@ void CSkyEnemyObject::func_ov003_021106e4() {
                 mUnk_c90 = gEnvEffectManage.AddEffect(0xf7);
             }
             mUnk_1e8 = mUnk_1e8 & 0x7dffff7f;
-            mFixedSortKey = (mUnk_1d8->func_ov003_02100968(&mUnk_1dc) >> 0xc) - 0x400;
+            mFixedSortKey = (mUnk_1d8->GetViewDepth(&mUnk_1dc) >> 0xc) - 0x400;
         }
     }
     v6 = mUnk_c90;
@@ -431,7 +431,7 @@ void CSkyEnemyObject::func_ov003_021106e4() {
     }
     v7 = &gEnvEffectManage;
     if (v7->IsSlotDone(0xf7, v6) == 0) {
-        mUnk_1d8->func_ov003_021007a8(&mUnk_c94, &sp10, &spc);
+        mUnk_1d8->ProjectToScreen(&mUnk_c94, &sp10, &spc);
         v8 = spc << 0xc;
         sp4.mX = sp10 << 0xc;
         sp4.mY = v8;
@@ -726,7 +726,7 @@ void CSkyEnemyObject::func_ov003_02110f5c() {
         return;
     }
     mUnk_79c = func_ov003_0210a658(&mUnk_1dc);
-    if (data_ov003_02123148->mUnk_2250 == 0) {
+    if (gCurrentSkyContext->mMode == SKY_MODE_SKY) {
         v2 = mUnk_79c >> 0xc;
         if (mUnk_79c < 0) {
             mFixedSortKey = 0xc00 - v2;
@@ -842,7 +842,7 @@ void CSkyEnemyObject::func_ov003_021112fc(Vec2 *a1, s32 a2, s32 a3) {
     Vec2 d;
 
     func_ov003_0210a74c(&b, &d);
-    (data_ov003_02123148->mUnk_e5c)->func_ov003_02111e4c(d, *a1, func_ov003_0210a67c(&mUnk_1dc), a3);
+    (gCurrentSkyContext->mShotObjectManage)->func_ov003_02111e4c(d, *a1, func_ov003_0210a67c(&mUnk_1dc), a3);
 }
 
 void CSkyActor::func_ov003_021113a4() {
@@ -937,19 +937,19 @@ s32 CSkyEnemyObject::func_ov003_02111650() {
     s32 sp0[4];
 
     if ((mUnk_1e8 & 6) != 0) {
-        v1 = (CSkyContext *) (void *) data_ov003_02123148;
-        if ((v1->mUnk_e48 & 0x80) != 0) {
-            v3 = v1->mUnk_18.GetPosition();
+        v1 = (CSkyContext *) (void *) gCurrentSkyContext;
+        if ((v1->mFlags & 0x80) != 0) {
+            v3 = v1->mPlayer.GetPosition();
             v4 = v3->mX - mUnk_1ec;
             v5 = v3->mY - mUnk_1f0;
-            v6 = mUnk_20c - 0x4000 - mUnk_1d8->mUnk_58.z;
+            v6 = mUnk_20c - 0x4000 - mUnk_1d8->mAngles.z;
             if (v6 != 0) {
                 func_02070dfc(sp0, FX_SinCosTable_[(u16) -v6 >> 4 << 1], FX_SinCosTable_[((u16) -v6 >> 4 << 1) + 1]);
                 v7 = sp0[0];
                 v8 = sp0[2];
                 v4 = FX_Mul(v7, v4) + FX_Mul(v8, v5);
             }
-            v9 = mUnk_1f4 + v1->mUnk_18.mUnk_1f4;
+            v9 = mUnk_1f4 + v1->mPlayer.mUnk_1f4;
             if (-v9 < v4 && v4 < v9) {
                 return 1;
             }
@@ -967,22 +967,22 @@ void CSkyEnemyObject::func_ov003_0211175c() {
     if ((mUnk_1e8 & 0x48002000) != 0) {
         return;
     }
-    v1 = (CSkyContext *) (void *) data_ov003_02123148;
-    v2 = v1->mUnk_18.mUnk_2bc;
+    v1 = (CSkyContext *) (void *) gCurrentSkyContext;
+    v2 = v1->mPlayer.mUnk_2bc;
     if (v2 == this) {
-        v1->mUnk_18.func_ov003_0210d978(this);
+        v1->mPlayer.func_ov003_0210d978(this);
         mUnk_1e8 = mUnk_1e8 & ~0x200000;
     }
     Vec3 pos = mUnk_1dc;
     s32 z = pos.z;
-    s32 dir = FX_Atan2Idx(-(pos.x - mUnk_1d8->mUnk_24.x), -(z - mUnk_1d8->mUnk_24.z));
-    s32 v7 = (s16) ((s16) dir - mUnk_1d8->mUnk_58.y);
+    s32 dir = FX_Atan2Idx(-(pos.x - mUnk_1d8->mPosition.x), -(z - mUnk_1d8->mPosition.z));
+    s32 v7 = (s16) ((s16) dir - mUnk_1d8->mAngles.y);
     if (pos.x < -0x1100000 || pos.x > 0x1100000 || z < -0xcc0000 || z > 0xcc0000) {
         mUnk_1e8 = mUnk_1e8 | 0x400000;
         func_ov003_021105c4();
         return;
     }
-    v8 = mUnk_1d8->mUnk_104;
+    v8 = mUnk_1d8->mTarget;
     v9 = ComputeApproxLength(pos.x - v8->x, z - v8->z);
     if (v7 < 0) {
         v7 = -v7;
@@ -990,7 +990,7 @@ void CSkyEnemyObject::func_ov003_0211175c() {
     if (v7 >= 0x4000 || v9 >= 0x10000) {
         return;
     }
-    if (v1->mUnk_18.func_ov003_0210d938(this, v9) != 1) {
+    if (v1->mPlayer.func_ov003_0210d938(this, v9) != 1) {
         return;
     }
     if (v2 && v2 != this) {
@@ -1017,34 +1017,34 @@ void CSkyEnemyObject::func_ov003_021118c8() {
         return;
     }
     b0 = *(Unkov003_021118c8Z *) &mUnk_1dc;
-    v2 = mUnk_1d8->mUnk_104;
+    v2 = mUnk_1d8->mTarget;
     v3 = b0.mUnk_00[0] - v2->x;
     v4 = b0.mUnk_00[2] - v2->z;
-    v5 = data_ov003_02123148;
+    v5 = gCurrentSkyContext;
     if (ComputeApproxLength(v3, v4) >= 0x60000) {
         return;
     }
-    v6 = (s16) FX_Atan2Idx(-v3, -v4) - mUnk_1d8->mUnk_58.y;
+    v6 = (s16) FX_Atan2Idx(-v3, -v4) - mUnk_1d8->mAngles.y;
     if (v6 > 0x4000) {
-        if (v5->mUnk_18.mUnk_25c > 0) {
-            if (v5->mUnk_18.mUnk_89c == 0) {
-                v5->mUnk_18.mUnk_89c = 1;
+        if (v5->mPlayer.mUnk_25c > 0) {
+            if (v5->mPlayer.mUnk_89c == 0) {
+                v5->mPlayer.mUnk_89c = 1;
             }
             return;
         }
-        v5->mUnk_18.mUnk_89c = 0;
+        v5->mPlayer.mUnk_89c = 0;
         return;
     }
     if (v6 >= -0x4000) {
         return;
     }
-    if (v5->mUnk_18.mUnk_25c > 0) {
-        if (v5->mUnk_18.mUnk_89c == 0) {
-            v5->mUnk_18.mUnk_89c = 2;
+    if (v5->mPlayer.mUnk_25c > 0) {
+        if (v5->mPlayer.mUnk_89c == 0) {
+            v5->mPlayer.mUnk_89c = 2;
         }
         return;
     }
-    v5->mUnk_18.mUnk_89c = 0;
+    v5->mPlayer.mUnk_89c = 0;
 }
 
 void CSkyEnemyObject::func_ov003_021119ec(void *a1) {
@@ -1057,10 +1057,10 @@ void CSkyEnemyObject::func_ov003_021119ec(void *a1) {
 void CSkyEnemyObject::func_ov003_02111a40() {
     CSkyContext *v1;
 
-    v1 = data_ov003_02123148;
+    v1 = gCurrentSkyContext;
     mUnk_7a0.Init(mUnk_7c4, 0x80);
     mUnk_7a0.Reset();
-    mUnk_7a0.StartNamedFunction(v1->mUnk_1fd0.mUnk_00.GetScriptBlock(), mUnk_9c8);
+    mUnk_7a0.StartNamedFunction(v1->mScriptPlayer.mUnk_00.GetScriptBlock(), mUnk_9c8);
 }
 
 void CSkyEnemyObject::func_ov003_02111a94(s32 a1, s32 a2) {

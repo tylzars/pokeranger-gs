@@ -27,7 +27,7 @@
 #include "gx_inlines.h"
 
 CSkyUpperFreeMap::CSkyUpperFreeMap() {
-    mUnk_64 = data_ov003_02123148->mUnk_2330;
+    mUnk_64 = gCurrentSkyContext->mMapFileId;
 }
 
 CSkyUpperFreeMap::~CSkyUpperFreeMap() {}
@@ -133,7 +133,7 @@ static inline BOOL func_ov003_02113f94_inline(UnkStruct_02113da0 *a0) {
 }
 
 void UnkStruct_02113da0::func_ov003_02113f94(s32 a1) {
-    UnkStruct_ov003_02114138 *b = &data_ov003_02123148->mUnk_128c;
+    UnkStruct_ov003_02114138 *b = &gCurrentSkyContext->mControls;
     Vec2 p = *mUnk_1d4.GetPosition();
 
     if (!func_ov003_02113f94_inline(this)) {

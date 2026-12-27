@@ -30,8 +30,8 @@ void CSkyPlayerControl::func_ov003_0210e2d0(CSkyContext *a1) {
 
     a0->mUnk_10 = 0;
     a0->mUnk_0c = 0;
-    a0->mUnk_04 = &a1->mUnk_18;
-    a0->mUnk_08 = data_ov003_02122cd8;
+    a0->mUnk_04 = &a1->mPlayer;
+    a0->mUnk_08 = gSkyCameras;
     a0->mUnk_04->func_ov003_0210d99c();
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0;
@@ -44,7 +44,7 @@ void CSkyPlayerControl::func_ov003_0210e2d0(CSkyContext *a1) {
             v1 = 0x2000;
         }
         a0->mUnk_24 = v1;
-        a1->mUnk_128c.mUnk_cd4 = a1->mUnk_128c.mUnk_cd4 | 0x4000;
+        a1->mControls.mUnk_cd4 = a1->mControls.mUnk_cd4 | 0x4000;
     } else {
         a0->mUnk_20 = 0x1800;
     }

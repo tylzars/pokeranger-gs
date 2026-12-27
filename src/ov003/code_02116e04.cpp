@@ -142,8 +142,8 @@ void CSkyCaptureContext::Update(s32 a1) {
     s32 v10;
     s32 v11;
 
-    v1 = data_ov003_02123148;
-    s32 v2 = v1->mUnk_222c;
+    v1 = gCurrentSkyContext;
+    s32 v2 = v1->mEnableFlags;
     v3 = v2 & 0x1000000;
     if (v3 != 0) {
         gCaptureCommandManage->StorePokemonRecords();
@@ -166,8 +166,8 @@ void CSkyCaptureContext::Update(s32 a1) {
     v8 = gCaptureActorDataManage.mRequestCount != 0 || gCaptureActorDataManage.mPendingFreeData != 0;
     if (v8 != 0) {
         gCaptureActorDataManage.UpdateRequests();
-    } else if ((v1->mUnk_e48 & 2) != 0) {
-        Clr_((u32 *) &v1->mUnk_e48, 2);
+    } else if ((v1->mFlags & 2) != 0) {
+        Clr_((u32 *) &v1->mFlags, 2);
         LoadOwnPlayer();
     }
     v11 = mUnk_564.mRequestCount != 0 || mUnk_564.mPendingFreeData != 0;
@@ -178,7 +178,7 @@ void CSkyCaptureContext::Update(s32 a1) {
 }
 
 void CSkyCaptureContext::Draw() {
-    s32 a = data_ov003_02123148->mUnk_222c;
+    s32 a = gCurrentSkyContext->mEnableFlags;
 
     if (a & 0x80000) {
         gCapturePlayerManage->Draw();

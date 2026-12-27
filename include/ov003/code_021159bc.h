@@ -7,11 +7,11 @@
 
 class CSkyContext;
 
-struct Unkov003_02115bac;
+struct SkyObjMessageView;
 
 struct Unkov003_02115f94 {
     /* 0 */ u8 pad_00[0xc];
-    /* c */ struct Unkov003_02115bac *mUnk_0c;
+    /* c */ struct SkyObjMessageView *mUnk_0c;
 };
 
 struct Unkov003_0211644c {

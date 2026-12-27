@@ -26,7 +26,7 @@ struct SkyStartParams {
     /* 2 */ u16 mPlayerKind;
     /* 4 */ s32 mStartX;
     /* 8 */ s32 mStartY;
-// 1 runs the script function start (read only when the sky context has mUnk_2250 == 0)
+// 1 runs the script function start (read only when the sky context mode is SKY_MODE_SKY)
     /* c */ s32 mRunsStartFunction;
 };
 

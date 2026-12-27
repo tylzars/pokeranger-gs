@@ -95,199 +95,199 @@
 #include "ov003/code_021062ac.h"
 #include "ov003/code_0210919c.h"
 
-CSkyContext *data_ov003_02123148;
-CSkyContext data_ov003_02123158;
+CSkyContext *gCurrentSkyContext;
+CSkyContext gSkyContextObject;
 
-void Unkov003_02122cd8::func_ov003_0210046c(s32 a1, Vec3 *a2) {
-    mUnk_00 = mUnk_00 | 1;
-    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mUnk_64);
-    mUnk_30.x = 0;
-    mUnk_30.y = 0;
-    mUnk_30.z = 0;
-    if (a2) {
-        mUnk_104 = a2;
+void SkyCamera::Init(s32 pitch, Vec3 *target) {
+    mFlags = mFlags | SKY_CAMERA_ON;
+    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mProjectionMtx);
+    mDefaultTarget.x = 0;
+    mDefaultTarget.y = 0;
+    mDefaultTarget.z = 0;
+    if (target) {
+        mTarget = target;
     } else {
-        mUnk_104 = &mUnk_30;
+        mTarget = &mDefaultTarget;
     }
-    mUnk_58.x = a1;
-    mUnk_58.y = 0;
-    mUnk_58.z = 0;
-    mUnk_54 = 0xa646e;
-    func_ov003_021005cc();
+    mAngles.x = pitch;
+    mAngles.y = 0;
+    mAngles.z = 0;
+    mDistance = 0xa646e;
+    UpdateMatrices();
 }
 
-void Unkov003_02122cd8::func_ov003_02100508(s32 a1) {
-    u32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void SkyCamera::Update(s32 frames) {
+    u32 elapsed;
+    u32 frameCount;
+    s32 weighted;
+    s32 pitch;
+    s32 roll;
+    s32 raisedRoll;
+    s32 loweredRoll;
 
-    if ((mUnk_00 & 1) == 0) {
+    if ((mFlags & SKY_CAMERA_ON) == 0) {
         return;
     }
-    if (mUnk_20 != 0) {
-        v1 = mUnk_1c + 1;
-        mUnk_1c = v1;
-        v2 = mUnk_20;
-        if (v1 >= v2) {
-            mUnk_20 = 0;
-            mUnk_58.x = mUnk_118;
+    if (mPitchFrameCount != 0) {
+        elapsed = mPitchFrames + 1;
+        mPitchFrames = elapsed;
+        frameCount = mPitchFrameCount;
+        if (elapsed >= frameCount) {
+            mPitchFrameCount = 0;
+            mAngles.x = mGoalPitch;
         } else {
-            v3 = mUnk_114 * (v2 - v1) + mUnk_118 * v1;
-            v4 = v3 < 0 ? -(-v3 / v2) : v3 / v2;
-            mUnk_58.x = v4;
+            weighted = mStartPitch * (frameCount - elapsed) + mGoalPitch * elapsed;
+            pitch = weighted < 0 ? -(-weighted / frameCount) : weighted / frameCount;
+            mAngles.x = pitch;
         }
-        v5 = mUnk_58.z;
-        if (v5 > 0) {
-            v7 = v5 - 0x16c;
-            mUnk_58.z = v7;
-            if (v7 < 0) {
-                mUnk_58.z = 0;
+        roll = mAngles.z;
+        if (roll > 0) {
+            loweredRoll = roll - 0x16c;
+            mAngles.z = loweredRoll;
+            if (loweredRoll < 0) {
+                mAngles.z = 0;
             }
-        } else if (v5 < 0) {
-            v6 = v5 + 0x16c;
-            mUnk_58.z = v6;
-            if (v6 > 0) {
-                mUnk_58.z = 0;
+        } else if (roll < 0) {
+            raisedRoll = roll + 0x16c;
+            mAngles.z = raisedRoll;
+            if (raisedRoll > 0) {
+                mAngles.z = 0;
             }
         }
     }
-    func_ov003_021005cc();
+    UpdateMatrices();
 }
 
-void Unkov003_02122cd8::func_ov003_021005cc() {
-    Vec3 center = *mUnk_104;
-    u16 yaw = mUnk_58.x;
-    u16 turn = mUnk_58.y;
-    u16 roll = mUnk_58.z;
-    mUnk_24.x = FX_Mul(FX_CosIdx(yaw), mUnk_54);
-    mUnk_24.y = FX_Mul(FX_SinIdx(yaw), mUnk_54);
-    s32 sinTurn = FX_SinIdx(turn);
-    mUnk_24.z = FX_Mul(FX_CosIdx(yaw), mUnk_54);
-    mUnk_24.x = center.x + FX_Mul(mUnk_24.x, sinTurn);
-    mUnk_24.y += center.y;
+void SkyCamera::UpdateMatrices() {
+    Vec3 center = *mTarget;
+    u16 pitch = mAngles.x;
+    u16 yaw = mAngles.y;
+    u16 roll = mAngles.z;
+    mPosition.x = FX_Mul(FX_CosIdx(pitch), mDistance);
+    mPosition.y = FX_Mul(FX_SinIdx(pitch), mDistance);
+    s32 sinYaw = FX_SinIdx(yaw);
+    mPosition.z = FX_Mul(FX_CosIdx(pitch), mDistance);
+    mPosition.x = center.x + FX_Mul(mPosition.x, sinYaw);
+    mPosition.y += center.y;
     s32 sinRoll = FX_SinIdx(roll);
-    s32 cosTurn = FX_CosIdx(turn);
+    s32 cosYaw = FX_CosIdx(yaw);
     s32 cosRoll = FX_CosIdx(roll);
-    mUnk_24.z = center.z + FX_Mul(mUnk_24.z, cosTurn);
-    mUnk_3c.x = FX_Mul(sinRoll, cosTurn);
-    mUnk_3c.y = cosRoll;
-    mUnk_3c.z = -FX_Mul(sinRoll, sinTurn);
-    MTX_LookAt(&mUnk_24, &mUnk_3c, mUnk_104, &mUnk_a4);
-    MTX_Inverse43(&mUnk_a4, &mUnk_d4);
-    VEC_Subtract(mUnk_104, &mUnk_24, &mUnk_48);
-    VEC_Normalize(&mUnk_48, &mUnk_108);
+    mPosition.z = center.z + FX_Mul(mPosition.z, cosYaw);
+    mUp.x = FX_Mul(sinRoll, cosYaw);
+    mUp.y = cosRoll;
+    mUp.z = -FX_Mul(sinRoll, sinYaw);
+    MTX_LookAt(&mPosition, &mUp, mTarget, &mViewMtx);
+    MTX_Inverse43(&mViewMtx, &mInverseViewMtx);
+    VEC_Subtract(mTarget, &mPosition, &mToTarget);
+    VEC_Normalize(&mToTarget, &mViewDirection);
 }
 
-s32 Unkov003_02122cd8::func_ov003_021007a8(Vec3 *a1, s32 *a2, s32 *a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s64 v18;
-    s64 v19;
-    s32 v20;
-    s64 v21;
-    struct UnkS32x3 sp0;
-    s32 q5;
+BOOL SkyCamera::ProjectToScreen(Vec3 *point, s32 *screenX, s32 *screenY) {
+    s32 viewY;
+    s32 proj7;
+    s32 viewX;
+    s32 proj3;
+    s32 viewZ;
+    s32 proj11;
+    s32 camY;
+    s32 proj4;
+    s32 camX;
+    s32 proj5;
+    s32 camZ;
+    s32 proj0;
+    s32 proj8;
+    s32 clipX;
+    s32 proj1;
+    s32 proj9;
+    s32 clipY;
+    s64 inverseW;
+    s64 scaledX;
+    s32 halfX;
+    s64 scaledY;
+    struct UnkS32x3 viewPos;
+    s32 temp;
 
-    MTX_MultVec43(a1, &mUnk_a4, (Vec3 *) &sp0);
-    v1 = sp0.mUnk_04;
-    v2 = mUnk_64._[7];
-    v3 = sp0.mUnk_00;
-    v4 = mUnk_64._[3];
-    v5 = sp0.mUnk_08;
-    v6 = mUnk_64._[11];
-    s32 w = (((s64) v3 * v4 + (s64) v1 * v2) + (s64) v5 * v6) >> 12;
-    FX_InvAsync(w + mUnk_64._[15]);
-    v7 = sp0.mUnk_04;
-    v8 = mUnk_64._[4];
-    v9 = sp0.mUnk_00;
-    v10 = mUnk_64._[5];
-    v11 = sp0.mUnk_08;
-    v12 = mUnk_64._[0];
-    v13 = mUnk_64._[8];
-    q5 = (s32) ((((s64) v9 * v12 + (s64) v7 * v8) + (s64) v11 * v13) >> 12);
-    v14 = q5 + mUnk_64._[12];
-    v15 = mUnk_64._[1];
-    v16 = mUnk_64._[9];
-    q5 = (s32) ((((s64) v9 * v15 + (s64) v7 * v10) + (s64) v11 * v16) >> 12);
-    v17 = q5 + mUnk_64._[13];
-    v18 = FX_GetDivResultFx64c();
-    v19 = v18 * v14 + 0x80000000;
-    q5 = v19 >> 32;
-    v20 = q5 + 0x1000 >> 1;
-    *a2 = (v20 << 8) - v20 + 0x800 >> 0xc;
-    v21 = (v18 * v17 + 0x80000000);
-    q5 = 0xbf;
-    *a3 = q5 - (((s32) (v21 >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
-    return 1;
+    MTX_MultVec43(point, &mViewMtx, (Vec3 *) &viewPos);
+    viewY = viewPos.mUnk_04;
+    proj7 = mProjectionMtx._[7];
+    viewX = viewPos.mUnk_00;
+    proj3 = mProjectionMtx._[3];
+    viewZ = viewPos.mUnk_08;
+    proj11 = mProjectionMtx._[11];
+    s32 depthW = (((s64) viewX * proj3 + (s64) viewY * proj7) + (s64) viewZ * proj11) >> 12;
+    FX_InvAsync(depthW + mProjectionMtx._[15]);
+    camY = viewPos.mUnk_04;
+    proj4 = mProjectionMtx._[4];
+    camX = viewPos.mUnk_00;
+    proj5 = mProjectionMtx._[5];
+    camZ = viewPos.mUnk_08;
+    proj0 = mProjectionMtx._[0];
+    proj8 = mProjectionMtx._[8];
+    temp = (s32) ((((s64) camX * proj0 + (s64) camY * proj4) + (s64) camZ * proj8) >> 12);
+    clipX = temp + mProjectionMtx._[12];
+    proj1 = mProjectionMtx._[1];
+    proj9 = mProjectionMtx._[9];
+    temp = (s32) ((((s64) camX * proj1 + (s64) camY * proj5) + (s64) camZ * proj9) >> 12);
+    clipY = temp + mProjectionMtx._[13];
+    inverseW = FX_GetDivResultFx64c();
+    scaledX = inverseW * clipX + 0x80000000;
+    temp = scaledX >> 32;
+    halfX = temp + 0x1000 >> 1;
+    *screenX = (halfX << 8) - halfX + 0x800 >> 0xc;
+    scaledY = (inverseW * clipY + 0x80000000);
+    temp = 0xbf;
+    *screenY = temp - (((s32) (scaledY >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
+    return TRUE;
 }
 
-void Unkov003_02122cd8::func_ov003_021008d8(Vec2 *a1, s32 a2, Vec3 *a3) {
-    struct Vec3 b24;
-    struct Vec3 b12;
-    struct Vec3 b0;
+void SkyCamera::ScreenToWorld(Vec2 *screenPos, s32 depth, Vec3 *outPoint) {
+    struct Vec3 viewPoint;
+    struct Vec3 worldPoint;
+    struct Vec3 ray;
 
-    b24.x = a1->mX - 0x80000;
-    b24.y = 0x60000 - a1->mY;
-    b24.z = 0xfff59b92;
-    MTX_MultVec43(&b24, &mUnk_d4, &b12);
-    VEC_Subtract(&b12, &mUnk_24, &b0);
-    VEC_MultAdd((((s64) a2 << 0xc) / 0xa646e), &b0, &mUnk_24, a3);
+    viewPoint.x = screenPos->mX - 0x80000;
+    viewPoint.y = 0x60000 - screenPos->mY;
+    viewPoint.z = 0xfff59b92;
+    MTX_MultVec43(&viewPoint, &mInverseViewMtx, &worldPoint);
+    VEC_Subtract(&worldPoint, &mPosition, &ray);
+    VEC_MultAdd((((s64) depth << 0xc) / 0xa646e), &ray, &mPosition, outPoint);
 }
 
-s32 Unkov003_02122cd8::func_ov003_02100968(Vec3 *a1) {
-    struct Vec3 b0;
+s32 SkyCamera::GetViewDepth(Vec3 *point) {
+    struct Vec3 offset;
 
-    VEC_Subtract(a1, &mUnk_24, &b0);
-    return VEC_DotProduct(&mUnk_108, &b0);
+    VEC_Subtract(point, &mPosition, &offset);
+    return VEC_DotProduct(&mViewDirection, &offset);
 }
 
-s32 Unkov003_02122cd8::func_ov003_02100998(Vec3 *a1) {
-    struct Vec2 b8;
-    struct Vec2 b0;
+s32 SkyCamera::GetFlatDepthFromTarget(Vec3 *point) {
+    struct Vec2 offset;
+    struct Vec2 direction;
 
-    b8.mX = a1->x - mUnk_104->x;
-    b8.mY = a1->z - mUnk_104->z;
-    b0.mX = mUnk_108.x;
-    b0.mY = mUnk_108.z;
-    return DotVectors(&b0, &b8);
+    offset.mX = point->x - mTarget->x;
+    offset.mY = point->z - mTarget->z;
+    direction.mX = mViewDirection.x;
+    direction.mY = mViewDirection.z;
+    return DotVectors(&direction, &offset);
 }
 
-void Unkov003_02122cd8::func_ov003_021009ec(s32 a1, s32 a2) {
-    s32 v1;
+void SkyCamera::StartPitchChange(s32 goalPitch, s32 frameCount) {
+    s32 difference;
 
-    mUnk_1c = 0;
-    mUnk_20 = a2;
-    if (a2 == 0) {
-        mUnk_58.x = a1;
+    mPitchFrames = 0;
+    mPitchFrameCount = frameCount;
+    if (frameCount == 0) {
+        mAngles.x = goalPitch;
         return;
     }
-    mUnk_114 = (u16) mUnk_58.x;
-    mUnk_118 = a1;
-    v1 = a1 - mUnk_114;
-    if (v1 < 0) {
-        v1 = -v1;
+    mStartPitch = (u16) mAngles.x;
+    mGoalPitch = goalPitch;
+    difference = goalPitch - mStartPitch;
+    if (difference < 0) {
+        difference = -difference;
     }
-    if (v1 > 0x8000) {
-        mUnk_114 = mUnk_114 - 0x10000;
+    if (difference > 0x8000) {
+        mStartPitch = mStartPitch - 0x10000;
     }
 }
 
@@ -296,462 +296,462 @@ extern CSkyEnemyObjectManage data_ov003_021263fc;
 extern CSkyShotObjectManage data_ov003_02126420;
 extern Unkov003_0211617c data_ov003_0212653c;
 
-void CSkyContext::func_v0(CScene *a1) {
-    CSkyEnvEffectManage *v1 __attribute__((aligned(4)));
-    CSkyEnemyObjectManage *v2;
-    CSkyShotObjectManage *v3;
-    u32 v4;
+void CSkyContext::Init(CScene *scene) {
+    CSkyEnvEffectManage *envEffects __attribute__((aligned(4)));
+    CSkyEnemyObjectManage *enemies;
+    CSkyShotObjectManage *shots;
+    u32 index;
 
     SetSyscallPage(7, data_ov003_0211c9c8);
     gSoundManager.func_02021c8c();
     gSoundManager.StopSeq(0);
-    mUnk_e54 = &data_ov003_02126334;
-    mUnk_e58 = &data_ov003_021263fc;
-    mUnk_e5c = &data_ov003_02126420;
-    mUnk_2228 = &data_ov003_0212653c;
-    func_ov003_021019cc();
-    (*&data_ov003_02123148) = this;
-    mUnk_e08.Init(0x80);
-    v1 = mUnk_e54;
-    v1->InitActors(0x80);
-    v2 = mUnk_e58;
-    v2->InitActors(0x20);
-    v3 = mUnk_e5c;
-    v3->InitActors(0x20);
-    mUnk_e48 = 0x4bd;
-    mUnk_cfc.mUnk_04 = -1;
-    mUnk_e4c = -1;
-    mUnk_e50 = -1;
-    v4 = 0;
-    mUnk_2274 = v4;
-    mUnk_2304 = v4;
-    mUnk_222c = v4;
-    mUnk_2278 = 0;
-    mUnk_2334 = 0x2531;
-    mUnk_23b4 = -1;
-    mUnk_23b8 = 0x12345678;
-    mUnk_23bc = v4;
-    mUnk_23c0 = 0x6c078965;
-    mUnk_23c4 = 0x5d588b65;
-    mUnk_23c8 = 0x269ec3;
-    mUnk_23cc = v4;
+    mEnvEffectManage = &data_ov003_02126334;
+    mEnemyObjectManage = &data_ov003_021263fc;
+    mShotObjectManage = &data_ov003_02126420;
+    mAreaTriggers = &data_ov003_0212653c;
+    ClearUnusedString();
+    (*&gCurrentSkyContext) = this;
+    mActorDataManage.Init(0x80);
+    envEffects = mEnvEffectManage;
+    envEffects->InitActors(0x80);
+    enemies = mEnemyObjectManage;
+    enemies->InitActors(0x20);
+    shots = mShotObjectManage;
+    shots->InitActors(0x20);
+    mFlags = 0x4bd;
+    mColorFilter.mUnk_04 = -1;
+    mNextSceneId = -1;
+    mExitSceneId = -1;
+    index = 0;
+    mMessageFileCount = index;
+    mActorDataIdCount = index;
+    mEnableFlags = index;
+    mLoadingMessageFile = NULL;
+    mBackgroundFileId = 0x2531;
+    mSelectedPlaceId = -1;
+    mUnused23B8 = 0x12345678;
+    mUnused23BC = index;
+    mUnused23C0 = 0x6c078965;
+    mUnused23C4 = 0x5d588b65;
+    mUnused23C8 = 0x269ec3;
+    mUnused23CC = index;
     do {
-        mUnk_2310[v4].mX = 0;
-        mUnk_2310[v4].mY = 0;
-        v4++;
-    } while (v4 < 4);
-    data_ov003_02122cd8[0].func_ov003_02100378(0, 0x38e, &mUnk_18.mUnk_280);
-    data_ov003_02122cd8[0].func_ov003_02100378(1, 0, 0);
-    data_ov003_02122cd8[1].mUnk_00 = data_ov003_02122cd8[1].mUnk_00 | 0xa;
-    this->InitBase(a1);
-    data_ov003_02122cd8[0].func_ov003_02100394(1);
+        mMarkerPositions[index].mX = 0;
+        mMarkerPositions[index].mY = 0;
+        index++;
+    } while (index < 4);
+    gSkyCameras[0].InitCamera(0, 0x38e, &mPlayer.mUnk_280);
+    gSkyCameras[0].InitCamera(1, 0, NULL);
+    gSkyCameras[1].mFlags = gSkyCameras[1].mFlags | (SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL);
+    this->InitBase(scene);
+    gSkyCameras[0].UpdateCameras(1);
 }
 
-void CSkyContext::func_v5() {
-    CSkyState *v1;
-    CSkyUpper *v5;
-    CSkyCaptureContext *v6;
-    CSkyCaptureContext *v7;
-    s32 v8;
+void CSkyContext::Term() {
+    CSkyState *state;
+    CSkyUpper *upper;
+    CSkyCaptureContext *captureContext;
+    CSkyCaptureContext *deletedContext;
+    s32 i;
 
-    v1 = func_v6(mUnk_e40);
-    if (v1) {
-        v1->func_v5(this);
+    state = GetState(mState);
+    if (state) {
+        state->Leave(this);
     }
-    mUnk_e54->ReleaseActors();
-    mUnk_e58->ReleaseActors();
-    mUnk_e5c->ReleaseActors();
-    mUnk_e08.Release();
-    mUnk_d24.func_ov003_0210bc7c();
-    v5 = &mUnk_df4;
-    v5->func_v9();
-    func_ov003_02113f74(&mUnk_e60);
-    func_ov003_02114aac(&mUnk_128c);
-    func_ov003_021156d8(&mUnk_1f70);
+    mEnvEffectManage->ReleaseActors();
+    mEnemyObjectManage->ReleaseActors();
+    mShotObjectManage->ReleaseActors();
+    mActorDataManage.Release();
+    mBackground.func_ov003_0210bc7c();
+    upper = &mUpper;
+    upper->func_v9();
+    func_ov003_02113f74(&mAreaMessage);
+    func_ov003_02114aac(&mControls);
+    func_ov003_021156d8(&mCaption);
     gPlayerGauge->Release();
     DeletePlayerGauge();
     gPokemonSkillDataTables.ReleaseExtraSkillTable();
-    mUnk_1fd0.func_ov003_02105708();
+    mScriptPlayer.func_ov003_02105708();
     gEnvEffectManage.ReleaseAll();
-    mUnk_2228->func_ov003_0211621c();
-    v6 = mUnk_23b0;
-    if (v6) {
-        v6->Term();
-        v7 = mUnk_23b0;
-        if (v7) {
-            delete v7;
-            mUnk_23b0 = 0;
+    mAreaTriggers->func_ov003_0211621c();
+    captureContext = mCaptureContext;
+    if (captureContext) {
+        captureContext->Term();
+        deletedContext = mCaptureContext;
+        if (deletedContext) {
+            delete deletedContext;
+            mCaptureContext = NULL;
         }
     }
-    for (v8 = 0; v8 < mUnk_2274; v8++) {
-        gMessageFiles.Unload(mUnk_2254[v8]);
+    for (i = 0; i < mMessageFileCount; i++) {
+        gMessageFiles.Unload(mMessageFileIds[i]);
     }
-    func_ov003_02101c50();
+    UnloadObjFiles();
     gTutorialManage.ReleaseTutorial();
     func_ov003_0210bea8(&data_ov003_02126308);
-    data_ov003_02123148 = 0;
+    gCurrentSkyContext = NULL;
 }
 
 static inline BOOL func_ov003_02100de4_inline(CActorDataManage *a0) {
     return a0->mRequestCount || a0->mPendingFreeData;
 }
 
-void CSkyContext::func_v1(s32 a1) {
-    if (mUnk_e48 & 1) {
-        ((CTutorialManage *) &gTutorialManage)->UpdateActors(a1);
-        data_ov003_02122cd8[0].func_ov003_02100394(a1);
-        if (mUnk_222c & 1) {
-            mUnk_18.Update(a1);
+void CSkyContext::Update(s32 frames) {
+    if (mFlags & 1) {
+        ((CTutorialManage *) &gTutorialManage)->UpdateActors(frames);
+        gSkyCameras[0].UpdateCameras(frames);
+        if (mEnableFlags & 1) {
+            mPlayer.Update(frames);
         }
-        if (mUnk_222c & 0x10) {
-            mUnk_e58->UpdateActors(a1);
+        if (mEnableFlags & 0x10) {
+            mEnemyObjectManage->UpdateActors(frames);
         }
-        if (mUnk_222c & 4) {
-            mUnk_e5c->UpdateActors(a1);
+        if (mEnableFlags & 4) {
+            mShotObjectManage->UpdateActors(frames);
         }
-        if (mUnk_222c & 0x10000) {
-            func_ov003_02115748(&mUnk_1f70, a1);
+        if (mEnableFlags & 0x10000) {
+            func_ov003_02115748(&mCaption, frames);
         }
-        if (mUnk_222c & 0x80000000) {
-            mUnk_2228->func_ov003_02116228(this);
+        if (mEnableFlags & 0x80000000) {
+            mAreaTriggers->func_ov003_02116228(this);
         }
-        if (mUnk_222c & 0x40) {
-            mUnk_e54->UpdateActors(a1);
+        if (mEnableFlags & 0x40) {
+            mEnvEffectManage->UpdateActors(frames);
         }
-        if (mUnk_23b0) {
-            mUnk_23b0->Update(a1);
+        if (mCaptureContext) {
+            mCaptureContext->Update(frames);
         }
-        mUnk_d24.func_ov003_0210bc98(a1);
+        mBackground.func_ov003_0210bc98(frames);
     }
-    gEnvEffectManage.Update(a1);
-    mUnk_df4.func_v5();
-    if (mUnk_222c & 0x1000) {
-        mUnk_e60.func_ov003_02113f94(a1);
+    gEnvEffectManage.Update(frames);
+    mUpper.func_v5();
+    if (mEnableFlags & 0x1000) {
+        mAreaMessage.func_ov003_02113f94(frames);
     }
-    if (mUnk_222c & 0x4000) {
-        mUnk_128c.func_ov003_02114dc4(a1);
+    if (mEnableFlags & 0x4000) {
+        mControls.func_ov003_02114dc4(frames);
     }
-    if ((mUnk_222c & 0x100) && (mUnk_e48 & 4)) {
-        gPlayerGauge->UpdateGauge(a1);
+    if ((mEnableFlags & 0x100) && (mFlags & 4)) {
+        gPlayerGauge->UpdateGauge(frames);
     }
-    mUnk_cfc.func_ov003_02101e64(a1);
-    func_ov003_02101a88();
-    if (mUnk_2278 && mUnk_2278->TryFinishLoad() == 1) {
-        mUnk_2278 = 0;
+    mColorFilter.UpdateFade(frames);
+    UpdateShake();
+    if (mLoadingMessageFile && mLoadingMessageFile->TryFinishLoad() == 1) {
+        mLoadingMessageFile = NULL;
     }
-    CActorDataManage *v1 = &mUnk_e08;
-    if (v1->TrySetupPlayer_inline()) {
-        mUnk_e08.UpdateRequests();
+    CActorDataManage *dataManage = &mActorDataManage;
+    if (dataManage->TrySetupPlayer_inline()) {
+        mActorDataManage.UpdateRequests();
     }
 }
 
-void CSkyContext::func_v2() {
-    if (mUnk_222c & 2) {
-        mUnk_18.Draw();
+void CSkyContext::Draw() {
+    if (mEnableFlags & 2) {
+        mPlayer.Draw();
     }
-    if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
+    if ((mEnableFlags & 0x200) && (mFlags & 4)) {
         gPlayerGauge->Draw();
     }
     gEnvEffectManage.AddDrawables();
     ((CTutorialManage *) &gTutorialManage)->Draw();
-    func_v7();
+    DrawObjects();
 }
 
-void CSkyContext::func_v7() {
-    CSkyCaptureContext *v4;
+void CSkyContext::DrawObjects() {
+    CSkyCaptureContext *captureContext;
 
-    if ((mUnk_222c & 0x80) != 0) {
-        mUnk_e54->Draw();
+    if ((mEnableFlags & 0x80) != 0) {
+        mEnvEffectManage->Draw();
     }
-    if ((mUnk_222c & 0x20) != 0) {
-        mUnk_e58->Draw();
+    if ((mEnableFlags & 0x20) != 0) {
+        mEnemyObjectManage->Draw();
     }
-    if ((mUnk_222c & 8) != 0) {
-        mUnk_e5c->Draw();
+    if ((mEnableFlags & 8) != 0) {
+        mShotObjectManage->Draw();
     }
-    if ((mUnk_222c & 0x8000) != 0) {
-        mUnk_128c.func_ov003_02115114();
+    if ((mEnableFlags & 0x8000) != 0) {
+        mControls.func_ov003_02115114();
     }
-    if ((mUnk_222c & 0x2000) != 0) {
-        mUnk_e60.func_ov003_02114090();
+    if ((mEnableFlags & 0x2000) != 0) {
+        mAreaMessage.func_ov003_02114090();
     }
-    v4 = mUnk_23b0;
-    if (v4) {
-        v4->Draw();
+    captureContext = mCaptureContext;
+    if (captureContext) {
+        captureContext->Draw();
     }
-    mUnk_cfc.func_ov003_02101ef8();
+    mColorFilter.AddToRenderer();
 }
 
-void CSkyContext::func_v3() {
-    CSkyUpper *v1 = &mUnk_df4;
+void CSkyContext::UpdateAfterDraw() {
+    CSkyUpper *upper = &mUpper;
 
-    v1->func_v6();
+    upper->func_v6();
 }
 
-void CSkyContext::func_v4() {
-    CSkyUpper *v1;
+void CSkyContext::UpdateAfterVBlank() {
+    CSkyUpper *upper;
 
-    if ((mUnk_222c & 0x2000) != 0) {
-        func_ov003_021140a8(&mUnk_e60);
+    if ((mEnableFlags & 0x2000) != 0) {
+        func_ov003_021140a8(&mAreaMessage);
     }
-    mUnk_d24.func_ov003_0210bcb4();
-    v1 = &mUnk_df4;
-    v1->func_v8();
+    mBackground.func_ov003_0210bcb4();
+    upper = &mUpper;
+    upper->func_v8();
 }
 
-const s32 data_ov003_02119788[2] = {0x18dd, 0x252c};
-const s32 data_ov003_02119790[2] = {0x100011b, 0x18d7};
-void CSkyContext::InitBase(CScene *a1) {
+const s32 gSkyInitActorDataIds[2] = {0x18dd, 0x252c};
+const s32 gSkyRequestActorDataIds[2] = {0x100011b, 0x18d7};
+void CSkyContext::InitBase(CScene *scene) {
     CreatePlayerGauge(NULL);
     gPokemonSkillDataTables.LoadCaptureSkillTable();
-    mUnk_23b0 = new CSkyCaptureContext();
-    mUnk_23b0->Init((struct Unk01ff8050B **) a1);
+    mCaptureContext = new CSkyCaptureContext();
+    mCaptureContext->Init((struct Unk01ff8050B **) scene);
     gEnvEffectManage.func_02022f5c();
     ((CTutorialManage *) &gTutorialManage)->Setup();
-    mUnk_d24.mUnk_00 = data_ov003_02122cd8;
-    CActorDataManage *v5 = &mUnk_e08;
-    mUnk_e54->func_ov003_0210ec64(v5);
-    gPlayerGauge->Init(1, &mUnk_e08, 0);
+    mBackground.mUnk_00 = gSkyCameras;
+    CActorDataManage *dataManage = &mActorDataManage;
+    mEnvEffectManage->func_ov003_0210ec64(dataManage);
+    gPlayerGauge->Init(1, &mActorDataManage, 0);
     gPlayerGauge->StartLoad();
     gPlayerGauge->SetPosition(0, 0);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
-    CPlayerGauge *v2 = gPlayerGauge;
-    s32 v4 = mUnk_18.mUnk_2b0;
-    v2->mGaugeMax = v4;
-    v2->mMaxDigits.SetNumber(v4, TRUE);
-    gPlayerGauge->SetGaugeValue(mUnk_18.mUnk_2ac, FALSE);
-    CPlayerGauge *v6 = gPlayerGauge;
-    v6->mSecondGaugeMax = mUnk_18.mUnk_2b8;
-    SetSecondGaugeValue(gPlayerGauge, mUnk_18.mUnk_2b4);
-    CPlayerGauge *v3 = gPlayerGauge;
-    v3->mStateFrames = 0;
-    v3->SetState(PLAYER_GAUGE_STATE_SHOWN);
-    v3->SetSmall(TRUE);
+    CPlayerGauge *gauge = gPlayerGauge;
+    s32 gaugeMax = mPlayer.mUnk_2b0;
+    gauge->mGaugeMax = gaugeMax;
+    gauge->mMaxDigits.SetNumber(gaugeMax, TRUE);
+    gPlayerGauge->SetGaugeValue(mPlayer.mUnk_2ac, FALSE);
+    CPlayerGauge *secondMaxGauge = gPlayerGauge;
+    secondMaxGauge->mSecondGaugeMax = mPlayer.mUnk_2b8;
+    SetSecondGaugeValue(gPlayerGauge, mPlayer.mUnk_2b4);
+    CPlayerGauge *shownGauge = gPlayerGauge;
+    shownGauge->mStateFrames = 0;
+    shownGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    shownGauge->SetSmall(TRUE);
     gPlayerGauge->SetSortKey(0x2000);
-    func_ov003_02101bc8();
-    func_ov003_02101c00();
+    LoadObjFiles();
+    UploadObjFiles();
     func_ov003_0210be70(&data_ov003_02126308);
     for (u32 i = 0; i < 2; i++) {
-        v5->FindOrLoadData(data_ov003_02119788[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        dataManage->FindOrLoadData(gSkyInitActorDataIds[i], -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    if (mUnk_2250 == 0) {
-        func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[0], &mUnk_e08);
-        mUnk_e58->func_ov003_0210f6e0(&data_ov003_02122cd8[0]);
-        mUnk_e60.func_ov003_02113f38();
-        mUnk_e60.func_ov003_02113f84(&mUnk_e08);
-        mUnk_128c.func_ov003_02114a88();
-        mUnk_128c.func_ov003_02114ab0(0x1f, &mUnk_e08);
+    if (mMode == SKY_MODE_SKY) {
+        func_ov003_0210d70c(&mPlayer, &gSkyCameras[0], &mActorDataManage);
+        mEnemyObjectManage->func_ov003_0210f6e0(&gSkyCameras[0]);
+        mAreaMessage.func_ov003_02113f38();
+        mAreaMessage.func_ov003_02113f84(&mActorDataManage);
+        mControls.func_ov003_02114a88();
+        mControls.func_ov003_02114ab0(0x1f, &mActorDataManage);
         gEnvEffectManage.AddEffect(5);
         gEnvEffectManage.StartEffect(5, -1);
         gEnvEffectManage.SetEffectAngleX(5, 0, -1);
         gEnvEffectManage.SetEffectAngleY(5, 0, -1);
         gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
-        mUnk_2228->func_ov003_021161a0(0x40);
-        mUnk_1fd0.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x533);
-        mUnk_1fd0.func_ov003_02105720();
+        mAreaTriggers->func_ov003_021161a0(0x40);
+        mScriptPlayer.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x533);
+        mScriptPlayer.func_ov003_02105720();
         if (gSkyStartParams.mRunsStartFunction == 1) {
-            mUnk_1fd0.func_ov003_0210576c("start");
+            mScriptPlayer.func_ov003_0210576c("start");
         }
-        mUnk_e54->func_ov003_0210f150();
-        mUnk_df4.func_v2();
-        mUnk_df4.func_v3();
-        mUnk_df4.func_ov003_02112be4(1);
+        mEnvEffectManage->func_ov003_0210f150();
+        mUpper.func_v2();
+        mUpper.func_v3();
+        mUpper.func_ov003_02112be4(1);
     } else {
-        data_ov003_02122cd8->func_ov003_02100378(2, 0, 0);
-        func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[2], &mUnk_e08);
-        data_ov003_02122cd8->func_ov003_02100378(3, 0, 0);
-        struct Unkov003_02122cd8 *v2 = &data_ov003_02122cd8[3];
-        v2->mUnk_00 |= 0xa;
-        mUnk_e58->func_ov003_0210f6e0(v2);
-        mUnk_e5c->func_ov003_02111d68();
-        func_ov003_021156e8(&mUnk_1f70);
-        mUnk_2330 = 0;
-        if (mUnk_2250 == 1) {
-            mUnk_1fd0.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x514);
+        gSkyCameras->InitCamera(2, 0, NULL);
+        func_ov003_0210d70c(&mPlayer, &gSkyCameras[2], &mActorDataManage);
+        gSkyCameras->InitCamera(3, 0, NULL);
+        struct SkyCamera *followCamera = &gSkyCameras[3];
+        followCamera->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
+        mEnemyObjectManage->func_ov003_0210f6e0(followCamera);
+        mShotObjectManage->func_ov003_02111d68();
+        func_ov003_021156e8(&mCaption);
+        mMapFileId = 0;
+        if (mMode == SKY_MODE_GAME) {
+            mScriptPlayer.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x514);
         } else {
-            mUnk_1fd0.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x534);
+            mScriptPlayer.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x534);
         }
-        mUnk_1fd0.func_ov003_02105720();
-        mUnk_e54->func_ov003_0210f150();
-        if (mUnk_2330 != 0) {
-            mUnk_df4.func_ov003_02112be4(3);
+        mScriptPlayer.func_ov003_02105720();
+        mEnvEffectManage->func_ov003_0210f150();
+        if (mMapFileId != 0) {
+            mUpper.func_ov003_02112be4(3);
         } else {
-            mUnk_df4.func_ov003_02112be4(2);
+            mUpper.func_ov003_02112be4(2);
         }
         gEnvEffectManage.AddEffect(7);
         gEnvEffectManage.AddEffect(0xb);
     }
-    mUnk_d24.func_ov003_0210bb3c();
+    mBackground.func_ov003_0210bb3c();
     gBinaryFileLoadManage->SetAsync(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
     for (s32 i = 0; i <= 10; i++) {
-        RequestActorData(v5, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(dataManage, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     for (u32 i = 0; i < 2; i++) {
-        func_ov003_02101b48(data_ov003_02119790[i]);
+        AddActorDataId(gSkyRequestActorDataIds[i]);
     }
-    for (s32 i = 0; i < mUnk_2304; i++) {
-        RequestActorData(v5, mUnk_2284[i], -1, 5, 0, 0, 0, 0, 0, 0);
+    for (s32 i = 0; i < mActorDataIdCount; i++) {
+        RequestActorData(dataManage, mActorDataIds[i], -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    if (mUnk_23b0 != NULL) {
-        mUnk_23b0->func_ov003_02117150();
-        mUnk_e48 |= 2;
+    if (mCaptureContext != NULL) {
+        mCaptureContext->func_ov003_02117150();
+        mFlags |= 2;
     }
-    mUnk_e48 |= 0x100;
+    mFlags |= 0x100;
 }
 
-class CSkyState *CSkyContext::func_v6(s32 a1) {
-    switch (a1) {
-        case 1:
+class CSkyState *CSkyContext::GetState(s32 stateId) {
+    switch (stateId) {
+        case SKY_STATE_NORMAL:
             return &data_ov003_02125534;
-        case 5:
+        case SKY_STATE_EVENT_FLIGHT:
             return &data_ov003_02125870;
-        case 3:
+        case SKY_STATE_CAPTURE_BEFORE:
             return &data_ov003_021255cc;
-        case 4:
-            mUnk_23b0->StoreRecordUpdate();
+        case SKY_STATE_CAPTURE_AFTER:
+            mCaptureContext->StoreRecordUpdate();
             return &data_ov003_02125858;
-        case 2:
-            mUnk_23b0->mUpdateFrames = 0;
+        case SKY_STATE_CAPTURE:
+            mCaptureContext->mUpdateFrames = 0;
             return &data_ov003_02125564;
-        case 6:
+        case SKY_STATE_EXIT:
             return &data_ov003_021258bc;
-        case 7:
+        case SKY_STATE_MENU:
             return &data_ov003_021258dc;
-        case 8:
+        case SKY_STATE_CAPTURE_ADD_BROWSER:
             return &data_ov003_02126264;
     }
-    return 0;
+    return NULL;
 }
 
-void CSkyContext::func_ov003_0210199c(void *a1) {
-    func_ov003_021019cc();
-    MI_CpuCopy8(a1, mUnk_2230, GetStringLength(a1));
+void CSkyContext::SetUnusedString(void *text) {
+    ClearUnusedString();
+    MI_CpuCopy8(text, mUnusedString, GetStringLength(text));
 }
 
-void CSkyContext::func_ov003_021019cc() {
-    MI_CpuFill8(mUnk_2230, 0, 0x20);
+void CSkyContext::ClearUnusedString() {
+    MI_CpuFill8(mUnusedString, 0, 0x20);
 }
 
-struct LoadedMessageFile *CStaffrollContext::func_ov003_021019e8(s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct LoadedMessageFile *v3;
+struct LoadedMessageFile *CStaffrollContext::LoadMessageFile(s32 fileId) {
+    s32 count;
+    s32 i;
+    struct LoadedMessageFile *file;
 
-    v1 = mUnk_2274;
-    if (v1 < 8 && !mUnk_2278) {
-        for (v2 = 0; v2 < v1; v2++) {
-            if (a1 == mUnk_2254[v2]) {
-                return 0;
+    count = mMessageFileCount;
+    if (count < 8 && !mLoadingMessageFile) {
+        for (i = 0; i < count; i++) {
+            if (fileId == mMessageFileIds[i]) {
+                return NULL;
             }
         }
-        mUnk_2274 = mUnk_2274 + 1;
-        mUnk_2254[v1] = a1;
-        v3 = gMessageFiles.FindOrLoad(a1);
-        if (v3->TryFinishLoad() == 1) {
-            return v3;
+        mMessageFileCount = mMessageFileCount + 1;
+        mMessageFileIds[count] = fileId;
+        file = gMessageFiles.FindOrLoad(fileId);
+        if (file->TryFinishLoad() == 1) {
+            return file;
         }
-        mUnk_2278 = v3;
+        mLoadingMessageFile = file;
     }
-    return 0;
+    return NULL;
 }
 
 static inline u16 rand02101a88(s32 a) {
     return data_020c20bc_inline(a);
 }
-void CSkyContext::func_ov003_02101a88() {
-    if ((mUnk_e48 & 0x40) != 0) {
-        mUnk_227c = rand02101a88(mUnk_2280 + 1) - (mUnk_2280 >> 1);
-        mUnk_227e = rand02101a88(mUnk_2280 + 1) - (mUnk_2280 >> 1);
+void CSkyContext::UpdateShake() {
+    if ((mFlags & 0x40) != 0) {
+        mShakeX = rand02101a88(mShakeRange + 1) - (mShakeRange >> 1);
+        mShakeY = rand02101a88(mShakeRange + 1) - (mShakeRange >> 1);
         return;
     }
-    mUnk_227c = 0;
-    mUnk_227e = 0;
+    mShakeX = 0;
+    mShakeY = 0;
 }
 
-void CSkyContext::func_ov003_02101b48(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CSkyContext::AddActorDataId(s32 dataId) {
+    s32 count;
+    s32 i;
 
-    v1 = mUnk_2304;
-    for (v2 = 0; v2 < v1; v2++) {
-        if (a1 == mUnk_2284[v2]) {
+    count = mActorDataIdCount;
+    for (i = 0; i < count; i++) {
+        if (dataId == mActorDataIds[i]) {
             return;
         }
     }
-    if ((u32) v1 >= 0x20) {
+    if ((u32) count >= 0x20) {
         return;
     }
-    mUnk_2304 = mUnk_2304 + 1;
-    mUnk_2284[v1] = a1;
+    mActorDataIdCount = mActorDataIdCount + 1;
+    mActorDataIds[count] = dataId;
 }
 
-void CSkyContext::func_ov003_02101ba4() {
-    s32 v1;
+void CSkyContext::StoreGaugeValue() {
+    s32 value;
 
-    v1 = mUnk_18.mUnk_2ac;
-    if (v1 <= 0) {
+    value = mPlayer.mUnk_2ac;
+    if (value <= 0) {
         return;
     }
-    gSaveData.SetGaugeValue(v1 & 0xff);
+    gSaveData.SetGaugeValue(value & 0xff);
 }
 
-void CSkyContext::func_ov003_02101bc8() {
-    LoadBinaryFile(&mUnk_2338, 0x1000165);
-    LoadBinaryFile(&mUnk_2338.mPaletteFile, 0x1000166);
+void CSkyContext::LoadObjFiles() {
+    LoadBinaryFile(&mObjFiles, 0x1000165);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1000166);
     DC_StoreAll();
 }
 
-void CSkyContext::func_ov003_02101c00() {
-    mUnk_2338.UploadChars(0, 0, 0, 0);
-    mUnk_2338.UploadPalette(0, 0, 0, 0x60);
+void CSkyContext::UploadObjFiles() {
+    mObjFiles.UploadChars(0, 0, 0, 0);
+    mObjFiles.UploadPalette(0, 0, 0, 0x60);
 }
 
-void CSkyContext::func_ov003_02101c50() {
-    mUnk_2338.UnloadCharFile();
-    mUnk_2338.UnloadPaletteFile();
+void CSkyContext::UnloadObjFiles() {
+    mObjFiles.UnloadCharFile();
+    mObjFiles.UnloadPaletteFile();
 }
 
-void CStaffrollContext::func_ov003_02101c74() {
-    CPlayerGauge *v1;
+void CStaffrollContext::ShowControls() {
+    CPlayerGauge *gauge;
 
-    v1 = gPlayerGauge;
-    if (v1->mState == PLAYER_GAUGE_STATE_HIDDEN) {
-        v1->mSlideOffset.mY = 0x20000;
-        v1->mStateFrames = 0xa;
-        v1->SetSmall(TRUE);
-        v1->SetState(PLAYER_GAUGE_STATE_HIDING);
-        v1->mSwapsWithSmall = TRUE;
+    gauge = gPlayerGauge;
+    if (gauge->mState == PLAYER_GAUGE_STATE_HIDDEN) {
+        gauge->mSlideOffset.mY = 0x20000;
+        gauge->mStateFrames = 0xa;
+        gauge->SetSmall(TRUE);
+        gauge->SetState(PLAYER_GAUGE_STATE_HIDING);
+        gauge->mSwapsWithSmall = TRUE;
     }
-    mUnk_128c.mUnk_cd0 |= 0x10000;
+    mControls.mUnk_cd0 |= 0x10000;
 }
 
-void CStaffrollContext::func_ov003_02101ce0() {
-    CPlayerGauge *v1;
+void CStaffrollContext::HideControls() {
+    CPlayerGauge *gauge;
 
-    v1 = gPlayerGauge;
-    if (v1->IsValueEffectPlaying() == 0) {
-        v1->mStateFrames = 0;
-        v1->SetState(PLAYER_GAUGE_STATE_HIDING);
-        v1->mSwapsWithSmall = FALSE;
+    gauge = gPlayerGauge;
+    if (gauge->IsValueEffectPlaying() == 0) {
+        gauge->mStateFrames = 0;
+        gauge->SetState(PLAYER_GAUGE_STATE_HIDING);
+        gauge->mSwapsWithSmall = FALSE;
     }
-    mUnk_128c.mUnk_cd0 &= ~0x10800;
-    mUnk_e60.mUnk_420 |= 2;
+    mControls.mUnk_cd0 &= ~0x10800;
+    mAreaMessage.mUnk_420 |= 2;
 }
 
-void CSkyContext::func_ov003_02101d48(s32 a1) {
-    struct ActorData *v1;
+void CSkyContext::DeleteActorData(s32 dataId) {
+    struct ActorData *data;
 
-    v1 = mUnk_e08.FindData(a1, 0, 5);
-    if (v1 == 0) {
+    data = mActorDataManage.FindData(dataId, 0, 5);
+    if (data == NULL) {
         return;
     }
-    mUnk_e08.DeleteData(v1);
+    mActorDataManage.DeleteData(data);
 }
 
 inline CSkyContext::~CSkyContext() {}
 
-static inline void func_ov003_021023c8_inline(u16 a1, s32 a3, s32 a4, s32 a5) {
+static inline void RequestSkySceneSyscall_inline(u16 a1, s32 a3, s32 a4, s32 a5) {
     struct SkyStartParams *p = &gSkyStartParams;
     u16 v1 = p->mPlayerKind;
 

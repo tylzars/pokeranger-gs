@@ -56,28 +56,28 @@ s32 func_ov003_02104a44(s32 *a0) {
     b0.x = (a0[0] * 0x2200 / 0x100 - 0x1100) << 0xc;
     b0.y = 0;
     b0.z = (a0[1] * 0x1980 / 0xc0 - 0xcc0) << 0xc;
-    CSkyContext *v3 = data_ov003_02123148;
-    v3->mUnk_18.mUnk_280.x = b0.x;
-    v3->mUnk_18.mUnk_280.y = b0.y;
-    v3->mUnk_18.mUnk_280.z = b0.z;
+    CSkyContext *v3 = gCurrentSkyContext;
+    v3->mPlayer.mUnk_280.x = b0.x;
+    v3->mPlayer.mUnk_280.y = b0.y;
+    v3->mPlayer.mUnk_280.z = b0.z;
     struct Vec3 b1 = b0;
-    v3->mUnk_18.mUnk_1dc.x = b1.x;
-    v3->mUnk_18.mUnk_1dc.y = b1.y;
-    v3->mUnk_18.mUnk_1dc.z = b1.z;
+    v3->mPlayer.mUnk_1dc.x = b1.x;
+    v3->mPlayer.mUnk_1dc.y = b1.y;
+    v3->mPlayer.mUnk_1dc.z = b1.z;
     return 0;
 }
 
 s32 func_ov003_02104af0(void) {
     s32 v1;
 
-    v1 = data_ov003_02123148->mUnk_18.mUnk_280.x + 0x1100000;
+    v1 = gCurrentSkyContext->mPlayer.mUnk_280.x + 0x1100000;
     return v1 / 0x2200 << 8 >> 0xc;
 }
 
 s32 func_ov003_02104b24(void) {
     s32 v1;
 
-    v1 = data_ov003_02123148->mUnk_18.mUnk_280.z + 0xcc0000;
+    v1 = gCurrentSkyContext->mPlayer.mUnk_280.z + 0xcc0000;
     return v1 / 0x1980 * 0xc0 >> 0xc;
 }
 
@@ -87,7 +87,7 @@ s32 func_ov003_02104b60(s32 *a0) {
     Unkov003_0211644c *v3;
 
     v1 = *a0;
-    v2 = data_ov003_02123148->mUnk_2228;
+    v2 = gCurrentSkyContext->mAreaTriggers;
     v3 = v1 < v2->mUnk_00 ? &v2->mUnk_04[v1] : 0;
     if (v3) {
         v3->mUnk_10 = 1;
@@ -101,7 +101,7 @@ s32 func_ov003_02104ba8(s32 *a0) {
     Unkov003_0211644c *v3;
 
     v1 = *a0;
-    v2 = data_ov003_02123148->mUnk_2228;
+    v2 = gCurrentSkyContext->mAreaTriggers;
     v3 = v1 < v2->mUnk_00 ? &v2->mUnk_04[v1] : 0;
     if (v3) {
         v3->mUnk_10 = 0;
@@ -124,7 +124,7 @@ s32 func_ov003_02104bf0(S02104bf0 *a0) {
     struct S02104bf0 *t = a0;
     RectS32 r;
     func_ov003_02104bf0_inline(&r, t->mUnk_04, t->mUnk_08, t->mUnk_0c, t->mUnk_10);
-    data_ov003_02123148->mUnk_2228->func_ov003_021162cc(t->mUnk_00, r, t->mUnk_14, t->mUnk_18);
+    gCurrentSkyContext->mAreaTriggers->func_ov003_021162cc(t->mUnk_00, r, t->mUnk_14, t->mUnk_18);
     return 0;
 }
 
@@ -134,7 +134,7 @@ s32 func_ov003_02104c68(s32 *a0) {
     Unkov003_0211644c *v3;
 
     v1 = *a0;
-    v2 = data_ov003_02123148->mUnk_2228;
+    v2 = gCurrentSkyContext->mAreaTriggers;
     v3 = v1 < v2->mUnk_00 ? &v2->mUnk_04[v1] : 0;
     if (v3) {
         if ((*(u32 *) &v3->mUnk_258 & 1) != 0) {
@@ -152,7 +152,7 @@ s32 func_ov003_02104cc8(s32 *a0) {
     Unkov003_0211644c *v3;
 
     v1 = *a0;
-    v2 = data_ov003_02123148->mUnk_2228;
+    v2 = gCurrentSkyContext->mAreaTriggers;
     v3 = v1 < v2->mUnk_00 ? &v2->mUnk_04[v1] : 0;
     return v3 ? v3->mUnk_258 : 0;
 }
@@ -170,7 +170,7 @@ static inline void func_ov003_02104d0c_inline(s32 a0, s32 a1, s32 a2, s32 a3, s3
     b0.x = a1;
     b0.y = a2;
     b0.z = a3;
-    data_ov003_02123148->mUnk_2228->func_ov003_02116348(a0, b0, a4, a5);
+    gCurrentSkyContext->mAreaTriggers->func_ov003_02116348(a0, b0, a4, a5);
 }
 
 static inline void func_ov003_02104d0c_inline_j(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -179,7 +179,7 @@ static inline void func_ov003_02104d0c_inline_j(s32 a0, s32 a1, s32 a2, s32 a3, 
     b0.x = a1;
     b0.y = a2;
     b0.z = a3;
-    data_ov003_02123148->mUnk_2228->func_ov003_02116348(a0, b0, a4, a5);
+    gCurrentSkyContext->mAreaTriggers->func_ov003_02116348(a0, b0, a4, a5);
 }
 
 s32 func_ov003_02104d0c(Unkov003_02104d0cA *a0) {
@@ -188,7 +188,7 @@ s32 func_ov003_02104d0c(Unkov003_02104d0cA *a0) {
 }
 
 s32 func_ov003_02104d7c(s32 *args) {
-    data_ov003_02123148->mUnk_2228->func_ov003_021163c4(args[0], args[1], args[2]);
+    gCurrentSkyContext->mAreaTriggers->func_ov003_021163c4(args[0], args[1], args[2]);
     return 0;
 }
 
@@ -197,17 +197,17 @@ s32 func_ov003_02104da8(s32 *args) {
     CSkyContext *v2;
 
     v1 = args[1];
-    v2 = data_ov003_02123148;
+    v2 = gCurrentSkyContext;
     if (args[0] == 0) {
-        v2->mUnk_2334 = v1;
+        v2->mBackgroundFileId = v1;
     } else {
-        v2->mUnk_2330 = v1;
+        v2->mMapFileId = v1;
     }
     return 0;
 }
 
 s32 func_ov003_02104dd4(void) {
-    data_ov003_02123148->mUnk_d24.mUnk_00 = 0;
+    gCurrentSkyContext->mBackground.mUnk_00 = 0;
     return 0;
 }
 
@@ -228,7 +228,7 @@ s32 func_ov003_02104e24(s32 *a0) {
 }
 
 s32 func_ov003_02104e5c(s32 *args) {
-    data_ov003_02123148->mUnk_d24.func_ov003_0210be38(args[0], args[1]);
+    gCurrentSkyContext->mBackground.func_ov003_0210be38(args[0], args[1]);
     return 0;
 }
 
@@ -314,7 +314,7 @@ s32 func_ov003_02105070(UnkS32x7 *a0) {
 s32 func_ov003_021050b0(UnkS32x7 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(a0->mUnk_00);
+    v1 = FindSkyEnemyObject(a0->mUnk_00);
     if (v1 != 0) {
         v1->mDrawImp.SetOutline(0x3f9);
     }
@@ -334,7 +334,7 @@ s32 func_ov003_02105124(void) {
 s32 func_ov003_0210513c(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1 != 0) {
         v1->mDrawImp.ClearOutline();
     }
@@ -390,12 +390,12 @@ void func_ov003_0210523c(void) {
 }
 
 s32 func_ov003_02105250(s32 *args) {
-    ((CStaffrollContext *) data_ov003_02123148)->func_ov003_021019e8(args[0]);
+    ((CStaffrollContext *) gCurrentSkyContext)->LoadMessageFile(args[0]);
     return 0;
 }
 
 s32 func_ov003_02105274(void) {
-    return data_ov003_02123148->mUnk_2278 != 0;
+    return gCurrentSkyContext->mLoadingMessageFile != 0;
 }
 
 s32 func_ov003_02105298(void) {
@@ -439,14 +439,14 @@ s32 func_ov003_02105384(Vec2 *a0) {
 }
 
 s32 func_ov003_021053b0(s32 *a0) {
-    ((CStaffrollContext *) data_ov003_02123148)->mUnk_23d0.mUnk_ac = *a0;
+    ((CStaffrollContext *) gCurrentSkyContext)->mRollText.mUnk_ac = *a0;
     return 0;
 }
 
 s32 func_ov003_021053d0(void) {
     CSkyCaptureContext *v1;
 
-    v1 = data_ov003_02123148->mUnk_23b0;
+    v1 = gCurrentSkyContext->mCaptureContext;
     v1->mUnk_388.mUnk_1d4 = v1->mUnk_388.mUnk_1d4 | 8;
     return 0;
 }
@@ -506,7 +506,7 @@ s32 func_ov003_0210553c(UnkS32x4 *a0) {
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
     v3 = a0->mUnk_0c;
-    v4 = func_ov003_0210227c(a0->mUnk_00);
+    v4 = FindSkyEnemyObject(a0->mUnk_00);
     if (v4) {
         pD->AddEffectAt(v1, v2, v3, v4, -1);
     }

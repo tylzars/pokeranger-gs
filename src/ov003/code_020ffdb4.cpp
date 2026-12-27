@@ -112,30 +112,30 @@ void CSkyScene::InitGraphics() {
 
 void CSkyScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "SkyScene.cpp", 0x98, __FUNCTION__);
-    mUnk_14 = &data_ov003_02123158;
-    mUnk_10 = mUnk_14->func_v6(1);
-    mUnk_14->mUnk_e40 = 1;
+    mUnk_14 = &gSkyContextObject;
+    mUnk_10 = mUnk_14->GetState(SKY_STATE_NORMAL);
+    mUnk_14->mState = SKY_STATE_NORMAL;
     gMessageWindow.Init(2, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
-    func_ov003_02100078();
+    InitContext();
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
 }
 
-void CSkyScene::func_ov003_02100078() {
-    mUnk_14->mUnk_2250 = 0;
-    mUnk_14->func_v0(this);
-    mUnk_10->func_v0((CStaffrollContext *) mUnk_14);
-    mUnk_14->mUnk_e44 = 0;
+void CSkyScene::InitContext() {
+    mUnk_14->mMode = SKY_MODE_SKY;
+    mUnk_14->Init(this);
+    mUnk_10->Enter((CStaffrollContext *) mUnk_14);
+    mUnk_14->mNextState = SKY_STATE_NONE;
 }
 
 void CSkyScene::ReleaseResource() {
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "SkyScene.cpp", 0xcf, __FUNCTION__);
-    mUnk_14->func_v5();
-    mUnk_14 = 0;
+    mUnk_14->Term();
+    mUnk_14 = NULL;
     NopRandom();
     gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
@@ -143,133 +143,133 @@ void CSkyScene::ReleaseResource() {
 
 s32 CSkyScene::Update() {
     gMessageWindow.Update();
-    func_ov003_02100174(mUnk_14, 0);
+    UpdateContext(mUnk_14, 0);
 }
 
-s32 CSkyScene::func_ov003_02100174(CSkyContext *a1, s32 a2) {
-    CSkyState *v1;
-    s32 v2;
-    CSkyState *v3;
-    CSkyState *v4;
-    CSkyState *v6;
-    CSkyState *v7;
-    CSkyState *v8;
-    s32 v9;
+s32 CSkyScene::UpdateContext(CSkyContext *context, s32 unused) {
+    CSkyState *actState;
+    s32 nextSceneId;
+    CSkyState *procState;
+    CSkyState *afterState;
+    CSkyState *nextState;
+    CSkyState *oldState;
+    CSkyState *newState;
+    s32 sceneId;
 
-    v1 = mUnk_10;
-    v2 = -2;
-    if (v1) {
-        v1->func_v6(a1, 1);
+    actState = mUnk_10;
+    nextSceneId = -2;
+    if (actState) {
+        actState->UpdateBeforeProc(context, 1);
     }
-    v3 = mUnk_10;
-    if (v3) {
-        v3->Proc(a1, 1);
+    procState = mUnk_10;
+    if (procState) {
+        procState->Proc(context, 1);
     }
-    a1->func_v1(1);
-    v4 = mUnk_10;
-    if (v4) {
-        v4->func_v2(a1, 1);
+    context->Update(1);
+    afterState = mUnk_10;
+    if (afterState) {
+        afterState->func_v2(context, 1);
     }
-    s32 v5 = a1->mUnk_e44;
-    if (v5 != 0) {
-        v6 = a1->func_v6(v5);
-        v7 = mUnk_10;
-        if (v6 != v7) {
-            if (v7) {
-                v7->func_v5(a1);
+    s32 stateId = context->mNextState;
+    if (stateId != SKY_STATE_NONE) {
+        nextState = context->GetState(stateId);
+        oldState = mUnk_10;
+        if (nextState != oldState) {
+            if (oldState) {
+                oldState->Leave(context);
             }
-            mUnk_10 = v6;
-            a1->mUnk_e40 = v5;
-            v8 = mUnk_10;
-            if (v8) {
-                ((UnkVirtuals *) v8)->func_v0(a1);
+            mUnk_10 = nextState;
+            context->mState = stateId;
+            newState = mUnk_10;
+            if (newState) {
+                ((UnkVirtuals *) newState)->func_v0(context);
             }
         }
-        a1->mUnk_e44 = 0;
+        context->mNextState = SKY_STATE_NONE;
     }
-    v9 = a1->mUnk_e4c;
-    if (v9 >= 0) {
-        v2 = v9;
+    sceneId = context->mNextSceneId;
+    if (sceneId >= 0) {
+        nextSceneId = sceneId;
     }
-    return v2;
+    return nextSceneId;
 }
 
 void CSkyScene::Draw() {
-    func_ov003_0210029c();
+    DrawSkyGraphics();
     gMessageWindow.Draw();
 }
 
-void CSkyScene::func_ov003_0210029c() {
-    CRenderer *v1;
-    CSkyContext *v2;
-    CSkyState *v3;
+void CSkyScene::DrawSkyGraphics() {
+    CRenderer *renderer;
+    CSkyContext *context;
+    CSkyState *state;
 
-    v1 = (&gRenderer);
-    v2 = mUnk_14;
+    renderer = (&gRenderer);
+    context = mUnk_14;
     G3X_Reset();
-    v1->Reset();
-    v1->SetCamera(&v2->mUnk_04);
-    v2->func_v2();
-    v3 = mUnk_10;
-    if (v3) {
-        v3->Draw();
+    renderer->Reset();
+    renderer->SetCamera(&context->mCamera);
+    context->Draw();
+    state = mUnk_10;
+    if (state) {
+        state->Draw();
     }
-    v1->SetupMatrices();
-    v1->Draw();
+    renderer->SetupMatrices();
+    renderer->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CSkyScene::UpdateAfterDraw() {
-    mUnk_14->func_v3();
+    mUnk_14->UpdateAfterDraw();
 }
 
-void CSkyScene::UpdateAfterVBlank(s32 a1) {
+void CSkyScene::UpdateAfterVBlank(s32 frames) {
     gMessageWindow.ArrangeText();
-    if (mUnk_14 != 0) {
-        mUnk_14->func_v4();
+    if (mUnk_14 != NULL) {
+        mUnk_14->UpdateAfterVBlank();
     }
-    if (mUnk_10 == 0) {
+    if (mUnk_10 == NULL) {
         return;
     }
-    mUnk_10->func_v4();
+    mUnk_10->UpdateAfterVBlank();
 }
 
-void Unkov003_02122cd8::func_ov003_02100378(s32 a1, s32 a2, Vec3 *a3) {
-    this[a1].func_ov003_0210046c(a2, a3);
+void SkyCamera::InitCamera(s32 index, s32 pitch, Vec3 *target) {
+    this[index].Init(pitch, target);
 }
 
 #pragma opt_propagation off
-void Unkov003_02122cd8::func_ov003_02100394(s32 a1) {
-    Unkov003_02122cd8 *p = this;
-    s32 v5;
-    struct Vec3 sp0 = p->mUnk_58;
-    s32 v2 = sp0.x;
-    s32 v3 = sp0.y;
-    s32 v4 = sp0.z;
+void SkyCamera::UpdateCameras(s32 frames) {
+    SkyCamera *camera = this;
+    s32 index;
+    struct Vec3 angles = camera->mAngles;
+    s32 pitch = angles.x;
+    s32 yaw = angles.y;
+    s32 roll = angles.z;
 
-    v5 = 0;
+    index = 0;
     do {
-        if ((p->mUnk_00 & 1) != 0) {
-            if (v5 != 0) {
-                if ((p->mUnk_00 & 2) != 0) {
-                    p->mUnk_58.x = v2;
+        if ((camera->mFlags & SKY_CAMERA_ON) != 0) {
+            if (index != 0) {
+                if ((camera->mFlags & SKY_CAMERA_FOLLOW_PITCH) != 0) {
+                    camera->mAngles.x = pitch;
                 }
-                if ((p->mUnk_00 & 4) != 0) {
-                    p->mUnk_58.y = v3;
+                if ((camera->mFlags & SKY_CAMERA_FOLLOW_YAW) != 0) {
+                    camera->mAngles.y = yaw;
                 }
-                if ((p->mUnk_00 & 8) != 0) {
-                    p->mUnk_58.z = v4;
+                if ((camera->mFlags & SKY_CAMERA_FOLLOW_ROLL) != 0) {
+                    camera->mAngles.z = roll;
                 }
             }
-            p->func_ov003_02100508(a1);
+            camera->Update(frames);
         }
-        v5++;
-        p++;
-    } while (v5 < 4);
+        index++;
+        camera++;
+    } while (index < 4);
 }
 
 #pragma opt_propagation reset
 
-Unkov003_02122cd8::Unkov003_02122cd8() : mUnk_00(0), mUnk_18(0) {}
+SkyCamera::SkyCamera() : mFlags(0), mUnused18(0) {}
 
-Unkov003_02122cd8::~Unkov003_02122cd8() {}
+SkyCamera::~SkyCamera() {}

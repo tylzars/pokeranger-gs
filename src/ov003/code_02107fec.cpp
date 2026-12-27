@@ -55,14 +55,14 @@ CSkyEventFlightState data_ov003_02125870;
 
 CSkyEventFlightState::CSkyEventFlightState() {}
 
-void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
+void CSkyEventFlightState::Enter(CStaffrollContext *a1) {
     CSkyContext *v2 = a1;
     SoundManager *v1;
 
-    mUnk_14.func_ov003_02118014(&v2->mUnk_18, data_ov003_02122cd8);
+    mUnk_14.func_ov003_02118014(&v2->mPlayer, gSkyCameras);
     v1 = &gSoundManager;
-    if (v2->mUnk_18.mUnk_2ac > 0) {
-        if (v2->mUnk_222c == 0xf3) {
+    if (v2->mPlayer.mUnk_2ac > 0) {
+        if (v2->mEnableFlags == 0xf3) {
             v1->LoadSeqGroupOtherTwin(0x1d);
             v1->StartSeq(0x1c, 0);
         }
@@ -84,25 +84,25 @@ void CSkyEventFlightState::Proc(CSkyContext *a1, s32 a2) {
     v1 = state->mUnk_10;
     switch (v1) {
         case 0:
-            ctx->mUnk_222c = 0xfff;
+            ctx->mEnableFlags = 0xfff;
             state->mUnk_10 = 1;
         case 1:
-            if (ctx->mUnk_18.mUnk_2ac <= 0) {
-                ctx->mUnk_1fd0.func_ov003_0210576c("gameover");
+            if (ctx->mPlayer.mUnk_2ac <= 0) {
+                ctx->mScriptPlayer.func_ov003_0210576c("gameover");
                 state->mUnk_10 = 2;
             }
             break;
         case 2:
             break;
     }
-    if (ctx->mUnk_1fd0.func_ov003_02105838() == 2) {
-        ctx->mUnk_e44 = 6;
+    if (ctx->mScriptPlayer.func_ov003_02105838() == 2) {
+        ctx->mNextState = SKY_STATE_EXIT;
     }
     v2 = &state->mUnk_14;
     v2->func_v0(a1);
 }
 
-void CSkyEventFlightState::func_v5(CSkyContext *a1) {}
+void CSkyEventFlightState::Leave(CSkyContext *a1) {}
 
 void CSkyEventFlightState::Draw() {
     gRenderer.AddDrawable(this);

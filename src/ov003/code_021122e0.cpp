@@ -69,7 +69,7 @@ void CSkyShotObject::func_ov003_02112390() {
     mUnk_1dc.x = sp8.x;
     mUnk_1dc.y = sp8.y;
     mUnk_1dc.z = sp8.z;
-    mUnk_22c = mUnk_1d8->func_ov003_02100968(&mUnk_1dc);
+    mUnk_22c = mUnk_1d8->GetViewDepth(&mUnk_1dc);
     s32 v3 = 0xa646e000 / (s64) mUnk_22c;
     if (mUnk_278.z > 0 && sp14.z < 0) {
         s32 v5 = mUnk_264.z;
@@ -86,11 +86,11 @@ void CSkyShotObject::func_ov003_02112390() {
     }
     mDrawImp.mScaleX = v3;
     mDrawImp.mScaleY = v3;
-    s32 v8 = mUnk_1d8->func_ov003_02100998(&sp14);
+    s32 v8 = mUnk_1d8->GetFlatDepthFromTarget(&sp14);
     mFixedSortKey = 0xc00 - (v8 >> 0xc);
     s32 sp4;
     s32 sp0;
-    mUnk_1d8->func_ov003_021007a8(&sp14, &sp4, &sp0);
+    mUnk_1d8->ProjectToScreen(&sp14, &sp4, &sp0);
     SetPositionXY(sp4 << 0xc, sp0 << 0xc);
     if (v3 >= 0) {
         if (v8 < 0) {
@@ -112,12 +112,12 @@ void CSkyShotObject::func_ov003_02112524() {
     if (v2 <= mUnk_294) {
         return;
     }
-    CSkyContext *v3 = data_ov003_02123148;
+    CSkyContext *v3 = gCurrentSkyContext;
 
-    if (func_ov003_021126e8(&v3->mUnk_18) != 1) {
+    if (func_ov003_021126e8(&v3->mPlayer) != 1) {
         return;
     }
-    v3->mUnk_18.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
+    v3->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
 }
 
 void func_ov003_0211259c(void) {}
@@ -127,7 +127,7 @@ void CSkyShotObject::func_ov003_021125a0() {
     mUnk_1e8 = 0;
     mUnk_1e8 |= 0x100;
     mUnk_290 = 0;
-    mUnk_2a4.func_ov003_0210b448(this, &data_ov003_02122cd8[1]);
+    mUnk_2a4.func_ov003_0210b448(this, &gSkyCameras[1]);
     mUnk_2a4.mUnk_1e8 = mUnk_2a4.mUnk_1e8 | 0x80000000;
     mUnk_2a4.func_ov003_0210b4e0(0x20);
 }
@@ -143,23 +143,23 @@ void CSkyShotObject::func_ov003_021125ec() {
     }
     struct Vec3 spc = mUnk_1dc;
     v2 = spc.z;
-    v3 = data_ov003_02123148;
+    v3 = gCurrentSkyContext;
     if (v2 <= -0x5000) {
         return;
     }
     if (v2 >= 0x5000) {
         return;
     }
-    mUnk_1d8->func_ov003_021007a8(&spc, &sp8, &sp4);
+    mUnk_1d8->ProjectToScreen(&spc, &sp8, &sp4);
     SetPositionXY(sp8 << 0xc, sp4 << 0xc);
-    if ((v3->mUnk_e48 & 0x80) == 0) {
+    if ((v3->mFlags & 0x80) == 0) {
         return;
     }
-    if (func_ov003_021126e8(&v3->mUnk_18) != 1) {
+    if (func_ov003_021126e8(&v3->mPlayer) != 1) {
         return;
     }
     mUnk_1e8 = (mUnk_1e8 | 0x80000000) & ~2;
-    v3->mUnk_18.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
+    v3->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
     Disable();
 }
 

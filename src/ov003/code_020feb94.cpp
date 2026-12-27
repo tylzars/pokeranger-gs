@@ -80,55 +80,55 @@ CCommuCaptureContext gCommuCaptureContextObject;
 
 extern u8 gCaptureTouchData[];
 
-extern CCommuCaptureCommandManage data_ov003_02122ae0;
+extern CCommuCaptureCommandManage gCommuCaptureCommandManageObject;
 
 extern struct CaptureParentInfo gCaptureParentInfo;
 
-void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
-    CCommuDataManager *v1;
-    CPlayerMapLocation *v2;
-    CCommuDataManager *v3;
-    s32 v4;
-    s32 v5;
-    CCommuDataManager *v8;
-    CActorManage *v9;
-    s32 v10;
+void CCommuCaptureContext::Init(struct Unk01ff8050B **scene) {
+    CCommuDataManager *commuData;
+    CPlayerMapLocation *mapLocation;
+    CCommuDataManager *aidCommuData;
+    s32 ownAid;
+    s32 commandId;
+    CCommuDataManager *kindCommuData;
+    CActorManage *pokemonManage;
+    s32 unused;
 
-    mScene = a1;
-    mUnk_210 = 0;
+    mScene = scene;
+    mIsCapturing = FALSE;
     mUnk_c8 = 0;
-    mUnk_22c = 0x69780;
+    mPrevTimeLeft = 0x69780;
     gHeaps.func_02001068();
     InitManagers();
-    mUnk_220 = 0;
-    mUnk_224 = 0;
-    mUnk_21c = 0;
-    mUnk_214 = 0;
+    mCountedMemberMask = 0;
+    mUnusedMemberCount = 0;
+    mUnusedState = 0;
+    mIsCaptureLoaded = FALSE;
     gSoundManager.func_02021e1c();
-    mUnk_208 = (struct Unkov003_020fefb4B *) gCaptureTouchData;
+    mTouchData = (struct Unkov003_020fefb4B *) gCaptureTouchData;
     InitResources();
-    v1 = func_ov003_020ffa44(this);
-    v2 = gPlayerGauge->mMapLocation;
-    if (v2 && func_ov003_020d40fc() == 0) {
-        v2->mVisible = TRUE;
-        v2->mAreaCount = v1->mAreaMap.mAreaCount;
-        v2->mOwnAid = v1->GetAid();
-        v2->mLockedExitArea = v1->mAreaMap.mLockedExitArea;
+    commuData = GetCommuDataManagerOtherTwin(this);
+    mapLocation = gPlayerGauge->mMapLocation;
+    if (mapLocation && func_ov003_020d40fc() == 0) {
+        mapLocation->mVisible = TRUE;
+        mapLocation->mAreaCount = commuData->mAreaMap.mAreaCount;
+        mapLocation->mOwnAid = commuData->GetAid();
+        mapLocation->mLockedExitArea = commuData->mAreaMap.mLockedExitArea;
     }
     if (func_ov003_020d40fc() != 0) {
         gCommuData.mIsTimerRunning = 1;
     }
-    v3 = func_ov003_020ffa44(this);
-    v4 = v3->GetAid();
-    func_ov003_020ffa44(this);
-    v5 = GetPlayerCommandId(v4);
-    switch (v5) {
+    aidCommuData = GetCommuDataManagerOtherTwin(this);
+    ownAid = aidCommuData->GetAid();
+    GetCommuDataManagerOtherTwin(this);
+    commandId = GetPlayerCommandId(ownAid);
+    switch (commandId) {
         case 6:
             StorePokemonInfo();
             GetParentInfo();
-            v4 = (func_ov003_020ffa44(this))->GetAid();
-            v8 = func_ov003_020ffa44(this);
-            SetMemberKind(v4, v8->GetAid());
+            ownAid = (GetCommuDataManagerOtherTwin(this))->GetAid();
+            kindCommuData = GetCommuDataManagerOtherTwin(this);
+            SetMemberKind(ownAid, kindCommuData->GetAid());
             break;
         case 11:
             break;
@@ -137,67 +137,67 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     gCaptureActorDataManage.Init(0x80);
     gCapturePokemonSkillActorDataManage.Init(0x40);
     gCaptureBeforeEventActorDataManage.Init(0x80);
-    v9 = gCapturePokemonManage;
-    v9->InitActors(1);
-    switch (v5) {
+    pokemonManage = gCapturePokemonManage;
+    pokemonManage->InitActors(1);
+    switch (commandId) {
         case 6:
             SetupCapture();
             break;
         case 11:
             break;
     }
-    mUnk_204 = new CCommuIcon;
-    mUnk_204->Init(&gCaptureActorDataManage);
-    mUnk_204->CreateActors();
-    mUnk_204->RestoreShownIcons();
-    mUnk_21c = 1;
+    mCommuIcon = new CCommuIcon;
+    mCommuIcon->Init(&gCaptureActorDataManage);
+    mCommuIcon->CreateActors();
+    mCommuIcon->RestoreShownIcons();
+    mUnusedState = 1;
     mIsPaused = TRUE;
 }
 
-void CCommuCaptureContext::func_ov003_020fedd4() {
+void CCommuCaptureContext::RestartCapture() {
     ResetCapture();
-    (this)->func_ov003_020feef4();
-    mUnk_210 = 0;
+    (this)->SetupMemberPlayers();
+    mIsCapturing = FALSE;
 }
 
 void CCommuCaptureContext::SetupCapture() {
-    func_ov003_020fee4c(GetParentInfo(), TRUE);
+    LoadCapture(GetParentInfo(), TRUE);
 }
 
 void CCommuCaptureContext::SetupAsJoiner() {
-    func_ov003_020fee4c(GetParentInfo(), FALSE);
+    LoadCapture(GetParentInfo(), FALSE);
 }
 
-void CCommuCaptureContext::func_ov003_020fee4c(struct CaptureParentSnapshot *a1, s32 a2) {
-    s32 v1;
-    u32 v3;
-    CCapturePokemonState *v4;
-    CCapturePokemonState *v5;
+void CCommuCaptureContext::LoadCapture(struct CaptureParentSnapshot *info, s32 isHost) {
+    s32 i;
+    u32 index;
+    CCapturePokemonState *unused;
+    CCapturePokemonState *state;
 
     LoadGraphics();
-    gCapturePlayerManage->Init(a1->mPlayerCount, a2, this);
-    for (v1 = 0; v1 < 4; v1++) {
-        LoadPlayer(this, v1);
+    gCapturePlayerManage->Init(info->mPlayerCount, isHost, this);
+    for (i = 0; i < 4; i++) {
+        LoadPlayer(this, i);
     }
-    struct CaptureParentPokemon *v2 = &a1->mPokemon[0];
-    v3 = 0;
-    for (; v3 < a1->mPokemonCount; v3++) {
-        v5 = new CCommuCapturePokemonNormalState;
-        SpawnInfoPokemon(v2, v5);
-        v2++;
+    struct CaptureParentPokemon *pokemon = &info->mPokemon[0];
+    index = 0;
+    for (; index < info->mPokemonCount; index++) {
+        state = new CCommuCapturePokemonNormalState;
+        SpawnInfoPokemon(pokemon, state);
+        pokemon++;
     }
-    mUnk_214 = 1;
+    mIsCaptureLoaded = TRUE;
 }
 
-void CCommuCaptureContext::func_ov003_020feef4() {
-    CCommuDataManager *v3;
+void CCommuCaptureContext::SetupMemberPlayers() {
+    CCommuDataManager *commuData;
 
-    struct CaptureParentSnapshot *v1 = GetParentInfo();
-    for (s32 v2 = 0; v2 < 4; v2++) {
-        if (v1->mPlayers[v2].mKind != 0) {
-            v3 = func_ov003_020ffa44(this);
-            SetMemberKind(v2, v3->GetAid());
-            SetupMemberPlayer(v2);
+    struct CaptureParentSnapshot *info = GetParentInfo();
+    for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (info->mPlayers[playerIndex].mKind != 0) {
+            commuData = GetCommuDataManagerOtherTwin(this);
+            SetMemberKind(playerIndex, commuData->GetAid());
+            SetupMemberPlayer(playerIndex);
         }
     }
 }
@@ -207,133 +207,133 @@ struct CaptureParentSnapshot *CCommuCaptureContext::GetParentInfo() {
 }
 
 void CCommuCaptureContext::Term() {
-    if (mUnk_204 != 0) {
-        delete mUnk_204;
-        mUnk_204 = 0;
+    if (mCommuIcon != NULL) {
+        delete mCommuIcon;
+        mCommuIcon = NULL;
     }
     CCaptureContext::Term();
     NopPrint("TERM_END!\n");
 }
 
 static inline CCommuDataManager *func_ov003_020fefb4_inline(CCommuCaptureContext *a0) {
-    return func_ov003_020ffa44(a0);
+    return GetCommuDataManagerOtherTwin(a0);
 }
 
-void CCommuCaptureContext::Update(s32 a1) {
-    if (func_ov003_020ff4b8() != 0 && (mEnableFlags & 2) != 0) {
-        CTouchPanel *a = gTouchInput.GetTouchPanel();
+void CCommuCaptureContext::Update(s32 frames) {
+    if (UpdateOwnCommand() != FALSE && (mEnableFlags & 2) != 0) {
+        CTouchPanel *panel = gTouchInput.GetTouchPanel();
 
-        BOOL d;
-        u8 *p = (u8 *) &gCommuData.mCapturePlayers[0].mUnk_08.mUnk_08;
-        for (s32 i = 0; i < 4; i++, p += sizeof(struct Unk020b9404)) {
+        BOOL isPartner;
+        u8 *touchData = (u8 *) &gCommuData.mCapturePlayers[0].mUnk_08.mUnk_08;
+        for (s32 i = 0; i < 4; i++, touchData += sizeof(struct Unk020b9404)) {
             if (gCapturePlayerManage->mPlayers[i]->mKind == 1) {
-                u8 b[16];
-                u8 c = a->mPointCounts[a->mReadIndex];
+                u8 points[16];
+                u8 pointCount = panel->mPointCounts[panel->mReadIndex];
 
-                if (c != 0) {
-                    for (s32 j = 0; j < c; j++) {
-                        b[j * 2] = a->mPoints[a->mReadIndex][j].mUnk_00;
-                        b[j * 2 + 1] = a->mPoints[a->mReadIndex][j].mUnk_02;
+                if (pointCount != 0) {
+                    for (s32 j = 0; j < pointCount; j++) {
+                        points[j * 2] = panel->mPoints[panel->mReadIndex][j].mUnk_00;
+                        points[j * 2 + 1] = panel->mPoints[panel->mReadIndex][j].mUnk_02;
                     }
                 } else {
-                    b[1] = 0xff;
-                    c = 1;
+                    points[1] = 0xff;
+                    pointCount = 1;
                 }
-                SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct UnkU8x2 *) b, c);
-                if (mUnk_208 != NULL) {
-                    for (s32 j = 0; j < c * 2; j++) {
-                        mUnk_208->mUnk_04[j] = b[j];
-                        mUnk_208->mUnk_03 = c;
+                SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct UnkU8x2 *) points, pointCount);
+                if (mTouchData != NULL) {
+                    for (s32 j = 0; j < pointCount * 2; j++) {
+                        mTouchData->mPoints[j] = points[j];
+                        mTouchData->mPointCount = pointCount;
                     }
                 }
             } else {
-                d = FALSE;
-                s32 e = func_ov003_020fefb4_inline(this)->GetAid();
+                isPartner = FALSE;
+                s32 ownAid = func_ov003_020fefb4_inline(this)->GetAid();
                 func_ov003_020fefb4_inline(this);
-                s32 f = GetPlayerCommandId(e);
+                s32 ownCommandId = GetPlayerCommandId(ownAid);
                 func_ov003_020fefb4_inline(this);
-                s32 g = func_ov003_020ff4a0(e);
+                s32 ownArg = GetPlayerCommandArg(ownAid);
                 func_ov003_020fefb4_inline(this);
-                s32 h = GetPlayerCommandId(i);
+                s32 otherCommandId = GetPlayerCommandId(i);
                 func_ov003_020fefb4_inline(this);
-                s32 k = func_ov003_020ff4a0(i);
+                s32 otherArg = GetPlayerCommandArg(i);
 
-                switch (f) {
+                switch (ownCommandId) {
                     case 10:
-                        switch (h) {
+                        switch (otherCommandId) {
                             case 10:
-                                if (k == g) {
-                                    d = TRUE;
+                                if (otherArg == ownArg) {
+                                    isPartner = TRUE;
                                 }
                                 break;
                             case 5:
-                                if ((u8) g == i) {
-                                    d = TRUE;
+                                if ((u8) ownArg == i) {
+                                    isPartner = TRUE;
                                 }
                                 break;
                         }
                         break;
                     case 5:
-                        switch (h) {
+                        switch (otherCommandId) {
                             case 10:
-                                if ((u8) k == e) {
-                                    d = TRUE;
+                                if ((u8) otherArg == ownAid) {
+                                    isPartner = TRUE;
                                 }
                                 break;
                         }
                         break;
                 }
-                if (d) {
+                if (isPartner) {
                     func_ov003_020fefb4_inline(this);
                     func_ov003_020fefb4_inline(this);
-                    SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct UnkU8x2 *) (p + 4), p[3]);
+                    SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct UnkU8x2 *) (touchData + 4), touchData[3]);
                 }
             }
         }
     }
     if (mProgress != 0) {
-        NopCommuUpdate(a1);
-        UpdateFrame(a1);
-        if (mUnk_22c < func_ov003_020fefb4_inline(this)->GetTimeLeft()) {
+        NopCommuUpdate(frames);
+        UpdateFrame(frames);
+        if (mPrevTimeLeft < func_ov003_020fefb4_inline(this)->GetTimeLeft()) {
             gPlayerGauge->StartTimeIcon();
         }
-        mUnk_22c = func_ov003_020fefb4_inline(this)->GetTimeLeft();
-        CPlayerGauge *r = gPlayerGauge;
-        r->SetTimeLeft(func_ov003_020fefb4_inline(this)->GetTimeLeft());
+        mPrevTimeLeft = func_ov003_020fefb4_inline(this)->GetTimeLeft();
+        CPlayerGauge *gauge = gPlayerGauge;
+        gauge->SetTimeLeft(func_ov003_020fefb4_inline(this)->GetTimeLeft());
         s32 i;
-        CPlayerMapLocation *l = gPlayerGauge->mMapLocation;
+        CPlayerMapLocation *mapLocation = gPlayerGauge->mMapLocation;
         for (i = 0; i < 4; i++) {
             if (func_ov003_020fefb4_inline(this)->IsConnected(i) != 0) {
                 func_ov003_020fefb4_inline(this);
-                u8 *p = (u8 *) &gCommuData.mPlayers[i].mPlayerState;
-                l->func_ov003_020fefb4_inline(i, p[1] & 0xf);
+                u8 *stateBytes = (u8 *) &gCommuData.mPlayers[i].mPlayerState;
+                mapLocation->func_ov003_020fefb4_inline(i, stateBytes[1] & 0xf);
             }
         }
-        if (mUnk_204 != 0) {
-            mUnk_204->SetPosition(0, 0);
-            mUnk_204->Update(a1);
+        if (mCommuIcon != NULL) {
+            mCommuIcon->SetPosition(0, 0);
+            mCommuIcon->Update(frames);
         }
     }
     if (IsCaptureHost() != 0) {
-        u8 m = IsCaptureOngoing();
-        s32 n = func_ov003_020fefb4_inline(this)->GetAid();
+        u8 isOngoing = IsCaptureOngoing();
+        s32 aid = func_ov003_020fefb4_inline(this)->GetAid();
         func_ov003_020fefb4_inline(this);
-        struct CommuPacketHeader *s = &gCommuData.mHeaders[n];
-        s->mUnk_04 = (s->mUnk_04 & 0xf) | (m << 4 & 0xf0);
-        n = func_ov003_020fefb4_inline(this)->GetAid();
+        struct CommuPacketHeader *header = &gCommuData.mHeaders[aid];
+        header->mUnk_04 = (header->mUnk_04 & 0xf) | (isOngoing << 4 & 0xf0);
+        aid = func_ov003_020fefb4_inline(this)->GetAid();
         func_ov003_020fefb4_inline(this);
-        s = &gCommuData.mHeaders[n];
-        if ((u8) (s->mUnk_04 >> 4 & 0xf) == 0 && gCaptureData.mOutcome.mResult == 1) {
-            n = func_ov003_020fefb4_inline(this)->GetAid();
+        header = &gCommuData.mHeaders[aid];
+        if ((u8) (header->mUnk_04 >> 4 & 0xf) == 0 && gCaptureData.mOutcome.mResult == 1) {
+            aid = func_ov003_020fefb4_inline(this)->GetAid();
             func_ov003_020fefb4_inline(this);
-            s32 o = gCommuData.mSharedMasks.mCaptureTargets[n];
+            s32 target = gCommuData.mSharedMasks.mCaptureTargets[aid];
 
-            if (o != -1) {
-                n = func_ov003_020fefb4_inline(this)->GetAid();
+            if (target != -1) {
+                aid = func_ov003_020fefb4_inline(this)->GetAid();
                 func_ov003_020fefb4_inline(this);
-                struct CommuPlayerStatus *t = &gCommuData.mPlayerStatuses[n];
-                t->mKindAndTime = (t->mKindAndTime & -0xff000001) | 0x5000000;
-                t->mArg = 1 << o;
+                struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
+                status->mKindAndTime = (status->mKindAndTime & -0xff000001) | 0x5000000;
+                status->mArg = 1 << target;
             }
         }
     }
@@ -343,129 +343,129 @@ void CCommuCaptureContext::Update(s32 a1) {
         gCommuData.mQuestState = 2;
     }
     func_ov003_020fefb4_inline(this);
-    struct CommuQuest *q = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
-    CountAndFindNewCatch(func_ov003_020fefb4_inline(this), q->mTargetPokemonId);
+    struct CommuQuest *quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+    CountAndFindNewCatch(func_ov003_020fefb4_inline(this), quest->mTargetPokemonId);
 }
 
-s32 func_ov003_020ff4a0(s32 a0) {
-    struct CommuPlayerCommand *v1;
+s32 GetPlayerCommandArg(s32 aid) {
+    struct CommuPlayerCommand *command;
 
-    v1 = &gCommuData.mPlayerCommands[a0];
-    return v1->mArg;
+    command = &gCommuData.mPlayerCommands[aid];
+    return command->mArg;
 }
 
-s32 CCommuCaptureContext::func_ov003_020ff4b8() {
-    CCommuDataManager *v1;
-    CCommuDataManager *v2;
-    s32 v5;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v3;
-    u8 v8;
-    struct CommuPlayerCommand *v9;
-    CCommuDataManager *v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    struct CaptureParentSnapshot *v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
+BOOL CCommuCaptureContext::UpdateOwnCommand() {
+    CCommuDataManager *commuData;
+    CCommuDataManager *commuDataCopy;
+    s32 memberMask;
+    s32 newMask;
+    s32 newCount;
+    s32 playerIndex;
+    s32 ownAid;
+    u8 command;
+    struct CommuPlayerCommand *ownCommand;
+    CCommuDataManager *loopCommuData;
+    s32 sourceAid;
+    s32 unused;
+    s32 size;
+    struct CaptureParentSnapshot *info;
+    s32 playerMask;
+    s32 memberIndex;
+    s32 kind;
 
-    mUnk_210 = 0;
-    v1 = func_ov003_020ffa44(this);
-    v2 = v1;
-    v3 = v1->GetAid();
-    v9 = &gCommuData.mPlayerCommands[v3];
-    v4 = 0;
-    v5 = 1 << v3;
-    v6 = 0;
-    v8 = v9->mCommand;
-    for (v7 = 0; v7 < 4; v7++) {
-        if (v7 != v3) {
-            v10 = v2;
-            if (v10->IsConnected(v7) != 0 &&
-                gCommuData.mSharedMasks.mCaptureTargets[v7] == gCommuData.mSharedMasks.mCaptureTargets[v3]) {
-                v5 |= 1 << v7;
-                if ((mUnk_220 & (1 << v7)) == 0) {
-                    v4 |= 1 << v7;
-                    v6++;
+    mIsCapturing = FALSE;
+    commuData = GetCommuDataManagerOtherTwin(this);
+    commuDataCopy = commuData;
+    ownAid = commuData->GetAid();
+    ownCommand = &gCommuData.mPlayerCommands[ownAid];
+    newMask = 0;
+    memberMask = 1 << ownAid;
+    newCount = 0;
+    command = ownCommand->mCommand;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (playerIndex != ownAid) {
+            loopCommuData = commuDataCopy;
+            if (loopCommuData->IsConnected(playerIndex) != 0 && gCommuData.mSharedMasks.mCaptureTargets[playerIndex] ==
+                                                                    gCommuData.mSharedMasks.mCaptureTargets[ownAid]) {
+                memberMask |= 1 << playerIndex;
+                if ((mCountedMemberMask & (1 << playerIndex)) == 0) {
+                    newMask |= 1 << playerIndex;
+                    newCount++;
                 }
             }
         }
     }
-    mMemberMask = v5;
-    if (v6 > 0) {
-        mUnk_220 = mUnk_220 | v4;
-        mUnk_224 = v6;
-        mNewMemberCount = v6;
-        mNewMemberMask = v4;
-        return 0;
+    mMemberMask = memberMask;
+    if (newCount > 0) {
+        mCountedMemberMask = mCountedMemberMask | newMask;
+        mUnusedMemberCount = newCount;
+        mNewMemberCount = newCount;
+        mNewMemberMask = newMask;
+        return FALSE;
     }
-    mNewMemberCount = v6;
-    mNewMemberMask = v4;
-    switch (v8) {
+    mNewMemberCount = newCount;
+    mNewMemberMask = newMask;
+    switch (command) {
         case 6:
-            func_ov003_020ff9c4();
-            func_ov003_020ff918();
-            func_ov003_020fedd4();
-            SetLocalCommand(v3, 7, 0);
-            return 0;
+            AdvanceUnusedState();
+            AddJoinedMembers();
+            RestartCapture();
+            SetLocalCommand(ownAid, 7, 0);
+            return FALSE;
         case 7:
-            func_ov003_020ff918();
+            AddJoinedMembers();
             break;
         case 8:
             StoreParentInfo();
             mUnk_44 = 1;
             mIsPaused = FALSE;
-            SetLocalCommand(v3, 9, 0);
-            mUnk_210 = 1;
+            SetLocalCommand(ownAid, 9, 0);
+            mIsCapturing = TRUE;
             break;
         case 9:
-            mUnk_210 = 1;
+            mIsCapturing = TRUE;
             break;
         case 0xb:
-            func_ov003_020ff9c4();
-            v11 = v9->mArg & 0xff;
-            u8 t = gCommuData.mPlayerCommands[v11].mCommand;
-            switch (t) {
+            AdvanceUnusedState();
+            sourceAid = ownCommand->mArg & 0xff;
+            u8 sourceCommandId = gCommuData.mPlayerCommands[sourceAid].mCommand;
+            switch (sourceCommandId) {
                 case 6:
                 case 7:
                 case 8: {
-                    v13 = GetParentInfoSize();
-                    MIi_CpuCopyFast(&gCommuData.mUnk_d98[v11], GetParentInfo(), v13);
-                    v14 = GetParentInfo();
-                    v15 = 0;
-                    for (v16 = 0; v16 < 4; v16++) {
-                        v17 = v14->mPlayers[v16].mKind;
-                        if (v17 != 0) {
-                            v15 |= (u8) (1 << v16);
+                    size = GetParentInfoSize();
+                    MIi_CpuCopyFast(&gCommuData.mUnk_d98[sourceAid], GetParentInfo(), size);
+                    info = GetParentInfo();
+                    playerMask = 0;
+                    for (memberIndex = 0; memberIndex < 4; memberIndex++) {
+                        kind = info->mPlayers[memberIndex].mKind;
+                        if (kind != 0) {
+                            playerMask |= (u8) (1 << memberIndex);
                         }
                     }
-                    if (v15 == (u8) ((v9->mArg & 0xff00) >> 8)) {
-                        SetLocalCommand(v3, 0xc, 0);
+                    if (playerMask == (u8) ((ownCommand->mArg & 0xff00) >> 8)) {
+                        SetLocalCommand(ownAid, 0xc, 0);
                     }
                 } break;
             }
             break;
         case 5:
-            mUnk_210 = 1;
+            mIsCapturing = TRUE;
             break;
         case 0xd:
-            if (mUnk_214 == 0) {
+            if (mIsCaptureLoaded == FALSE) {
                 SetupAsJoiner();
             }
-            func_ov003_020fedd4();
-            SetLocalCommand(v3, 0xa, 1);
+            RestartCapture();
+            SetLocalCommand(ownAid, 0xa, 1);
             mUnk_44 = 1;
             mIsPaused = FALSE;
             break;
         case 0xa:
-            mUnk_210 = 1;
+            mIsCapturing = TRUE;
             break;
     }
-    return mUnk_210;
+    return mIsCapturing;
 }
 
 s32 CCommuCaptureContext::GetParentInfoSize() {
@@ -476,8 +476,8 @@ void CCommuCaptureContext::Draw() {
     CCommuIcon *v1;
 
     CCaptureContext::Draw();
-    v1 = mUnk_204;
-    if (v1 == 0) {
+    v1 = mCommuIcon;
+    if (v1 == NULL) {
         return;
     }
     DrawCommuIcons(v1);
@@ -489,7 +489,7 @@ void CCommuCaptureContext::InitManagers() {
     gCapturePlayerManage = &gCapturePlayerManageObject;
     gCapturePokemonManage = &gCapturePokemonManageObject;
     gCapturePokemonSkillManage = &gCapturePokemonSkillManageObject;
-    gCaptureCommandManage = &data_ov003_02122ae0;
+    gCaptureCommandManage = &gCommuCaptureCommandManageObject;
     for (v2 = 0; v2 < 4; v2++) {
         gCapturePlayerManage->SetPlayer(v2, new CCommuCapturePlayer);
     }
@@ -497,102 +497,102 @@ void CCommuCaptureContext::InitManagers() {
     gCurrentCaptureContext = (this);
 }
 
-void CCommuCaptureContext::func_ov003_020ff8a8(s32 a1) {
-    struct Unkov003_020ffa44 *v1;
-    struct Unkov003_020ffa44 *v2;
+void CCommuCaptureContext::AddMember(s32 memberIndex) {
+    struct CommuDataManagerView *view;
+    struct CommuDataManagerView *ownView;
 
     NopPrint("Add Child!! no:%d\n");
-    v1 = (Unkov003_020ffa44 *) func_ov003_020ffa44(this);
-    SetMemberKind(a1, v1->mUnk_00->mUnk_74(v1));
-    func_ov003_020ffa44(this);
-    v2 = (Unkov003_020ffa44 *) func_ov003_020ffa44(this);
-    SetLocalCommand(v2->mUnk_00->mUnk_74(v2), 6, 0);
-    mUnk_210 = 0;
+    view = (CommuDataManagerView *) GetCommuDataManagerOtherTwin(this);
+    SetMemberKind(memberIndex, view->mVtable->mUnk_74(view));
+    GetCommuDataManagerOtherTwin(this);
+    ownView = (CommuDataManagerView *) GetCommuDataManagerOtherTwin(this);
+    SetLocalCommand(ownView->mVtable->mUnk_74(ownView), 6, 0);
+    mIsCapturing = FALSE;
 }
 
-s32 CCommuCaptureContext::func_ov003_020ff918() {
-    CCommuDataManager *v1;
-    s32 v4;
-    s32 v3;
-    u32 v2;
-    u8 v5;
-    struct CaptureParentSnapshot *v6;
+BOOL CCommuCaptureContext::AddJoinedMembers() {
+    CCommuDataManager *commuData;
+    s32 playerIndex;
+    BOOL added;
+    u32 ownAid;
+    u8 joinedBits;
+    struct CaptureParentSnapshot *info;
 
-    v2 = (v1 = func_ov003_020ffa44(this))->GetAid();
-    v3 = 0;
-    v4 = 0;
-    struct CommuPlayerCommand *v7 = &gCommuData.mPlayerCommands[v2];
-    v5 = (v7->mArg >> 8) & 0xff;
-    for (; v4 < 4; v4++) {
-        s32 self = v2;
-        if (v4 != self) {
-            v6 = GetParentInfo();
-            if ((v5 & ((1 << v4) & 0xff)) != 0 && v6->mPlayers[v4].mKind == 0) {
-                func_ov003_020ff8a8(v4);
-                v3 = 1;
+    ownAid = (commuData = GetCommuDataManagerOtherTwin(this))->GetAid();
+    added = FALSE;
+    playerIndex = 0;
+    struct CommuPlayerCommand *command = &gCommuData.mPlayerCommands[ownAid];
+    joinedBits = (command->mArg >> 8) & 0xff;
+    for (; playerIndex < 4; playerIndex++) {
+        s32 self = ownAid;
+        if (playerIndex != self) {
+            info = GetParentInfo();
+            if ((joinedBits & ((1 << playerIndex) & 0xff)) != 0 && info->mPlayers[playerIndex].mKind == 0) {
+                AddMember(playerIndex);
+                added = TRUE;
             }
         }
     }
-    return v3;
+    return added;
 }
 
-void CCommuCaptureContext::func_ov003_020ff9c4() {
-    if (mUnk_21c == 1) {
-        mUnk_21c = 2;
+void CCommuCaptureContext::AdvanceUnusedState() {
+    if (mUnusedState == 1) {
+        mUnusedState = 2;
     }
 }
 
 s32 CCommuCaptureContext::IsTimeUp() {
-    s32 v1;
-    s32 v2;
+    BOOL isUp;
+    BOOL hasSignal;
 
-    v1 = 1;
-    func_ov003_020ffa44(this);
-    v2 = (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
-    if (v2 == 0) {
-        if ((func_ov003_020ffa44(this))->GetTimeLeft() > 0) {
-            v1 = 0;
+    isUp = TRUE;
+    GetCommuDataManagerOtherTwin(this);
+    hasSignal = (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
+    if (hasSignal == FALSE) {
+        if ((GetCommuDataManagerOtherTwin(this))->GetTimeLeft() > 0) {
+            isUp = FALSE;
         }
     }
-    return v1;
+    return isUp;
 }
 
 s32 CCommuCaptureContext::GetFrameCounter() {
-    return !func_ov003_020ffa44(this) ? 0 : gCommuData.mHeaders[0].mPacketCounter;
+    return !GetCommuDataManagerOtherTwin(this) ? 0 : gCommuData.mHeaders[0].mPacketCounter;
 }
 
-class CCommuDataManager *func_ov003_020ffa44(CCaptureContext *a0) {
+class CCommuDataManager *GetCommuDataManagerOtherTwin(CCaptureContext *context) {
     return gCommuDataManager;
 }
 
 s32 CCommuCaptureContext::IsHostInCapture() {
-    CapturePlayerManage *v1;
-    s32 v2;
+    CapturePlayerManage *playerManage;
+    s32 hostIndex;
 
-    v1 = gCapturePlayerManage;
-    if (!v1) {
+    playerManage = gCapturePlayerManage;
+    if (!playerManage) {
         return 1;
     }
-    v2 = v1->mHostPlayerIndex;
-    if (v2 == 0xff) {
+    hostIndex = playerManage->mHostPlayerIndex;
+    if (hostIndex == 0xff) {
         return 0;
     }
-    return (func_ov003_020ffa44(this))->GetPlayerCommandGroup(v2) == 3;
+    return (GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3;
 }
 
 s32 CCommuCaptureContext::IsHostCapturing() {
-    CapturePlayerManage *v1;
-    s32 v2;
+    CapturePlayerManage *playerManage;
+    s32 hostIndex;
 
-    v1 = gCapturePlayerManage;
-    if (!v1) {
+    playerManage = gCapturePlayerManage;
+    if (!playerManage) {
         return 0;
     }
-    v2 = v1->mHostPlayerIndex;
-    if (v2 == 0xff) {
+    hostIndex = playerManage->mHostPlayerIndex;
+    if (hostIndex == 0xff) {
         return 0;
     }
-    if ((func_ov003_020ffa44(this))->GetPlayerCommandGroup(v2) == 3 &&
+    if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3 &&
         GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) == 5) {
         return 1;
     }
@@ -600,18 +600,18 @@ s32 CCommuCaptureContext::IsHostCapturing() {
 }
 
 s32 CCommuCaptureContext::IsHostAddingPlayer() {
-    CapturePlayerManage *v1;
-    s32 v2;
+    CapturePlayerManage *playerManage;
+    s32 hostIndex;
 
-    v1 = gCapturePlayerManage;
-    if (!v1) {
+    playerManage = gCapturePlayerManage;
+    if (!playerManage) {
         return 0;
     }
-    v2 = v1->mHostPlayerIndex;
-    if (v2 == 0xff) {
+    hostIndex = playerManage->mHostPlayerIndex;
+    if (hostIndex == 0xff) {
         return 0;
     }
-    if ((func_ov003_020ffa44(this))->GetPlayerCommandGroup(v2) == 3 &&
+    if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3 &&
         (u32) (GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) - 6) <= 1) {
         return 1;
     }

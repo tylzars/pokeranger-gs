@@ -35,7 +35,7 @@ void CSkyEnvEffect::Update(s32 a1) {
 }
 
 static inline BOOL func_ov003_0210f248_flag(CSkyContext *a0) {
-    return (a0->mUnk_e48 & 0x2000) != 0;
+    return (a0->mFlags & 0x2000) != 0;
 }
 
 static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
@@ -46,9 +46,9 @@ static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct UnkS32x3
 
 void CSkyEnvEffect::func_ov003_0210f248() {
     s32 v14;
-    CSkyContext *v1 = data_ov003_02123148;
+    CSkyContext *v1 = gCurrentSkyContext;
     struct UnkS32x3 pos __attribute__((aligned(4))) = *(UnkS32x3 *) &mUnk_1e4;
-    u16 angle = v1->mUnk_e54->mAngle;
+    u16 angle = v1->mEnvEffectManage->mAngle;
 
     if (angle != 0) {
         s32 z;
@@ -66,7 +66,7 @@ void CSkyEnvEffect::func_ov003_0210f248() {
             pos.mUnk_00 += limit * 2;
         }
     }
-    CSkyEnvEffectManage *v2 = v1->mUnk_e54;
+    CSkyEnvEffectManage *v2 = v1->mEnvEffectManage;
     pos.mUnk_08 += v2->mSpeed;
     pos.mUnk_04 = mUnk_1d8 + v2->mOffsetY;
     func_ov003_0210f248_inline(this, pos);
@@ -74,7 +74,7 @@ void CSkyEnvEffect::func_ov003_0210f248() {
         Disable();
         return;
     }
-    v14 = mUnk_1e0->func_ov003_02100968(&mUnk_1e4);
+    v14 = mUnk_1e0->GetViewDepth(&mUnk_1e4);
     if (v14 > 0x40000) {
         s32 v15;
 
@@ -92,7 +92,7 @@ void CSkyEnvEffect::func_ov003_0210f248() {
         } else {
             mAlpha = 0x1e;
         }
-        if (v1->mUnk_2250 != 0 && !func_ov003_0210f248_flag(v1)) {
+        if (v1->mMode != SKY_MODE_SKY && !func_ov003_0210f248_flag(v1)) {
             return;
         }
         if (AbsValue(pos.mUnk_00) - 0x20000 > v14) {
@@ -139,10 +139,10 @@ void CSkyEnvEffect::Draw() {
     if (v7 <= 0) {
         return;
     }
-    mDrawImp.mAngle = -mUnk_1e0->mUnk_58.z;
+    mDrawImp.mAngle = -mUnk_1e0->mAngles.z;
     mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
     mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
-    mUnk_1e0->func_ov003_021007a8(&mUnk_1e4, &sp10, &spc);
+    mUnk_1e0->ProjectToScreen(&mUnk_1e4, &sp10, &spc);
     mDrawImp.UpdateDrawParams(sp10, spc, CActor::GetSortKey(), v4, v5, 1);
     mUnk_1f4.func_ov003_0210f5f0(sp10, spc, v7, CActor::GetSortKey(), v4, 0);
     gRenderer.AddDrawable(&mUnk_1f4);
@@ -151,7 +151,7 @@ void CSkyEnvEffect::Draw() {
 s32 CSkyEnvEffect::func_ov003_0210f5c8(Vec3 *a1) {
     s32 v1;
 
-    v1 = mUnk_1e0->func_ov003_02100968(a1);
+    v1 = mUnk_1e0->GetViewDepth(a1);
     return (0xa646e000 / (s64) v1);
 }
 

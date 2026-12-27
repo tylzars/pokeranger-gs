@@ -124,7 +124,7 @@ class CSkyShotObject;
 class CSkyShotObjectManage;
 class CSkyUpper;
 struct Unkov003_02109db8A;
-struct Unkov003_02122cd8;
+struct SkyCamera;
 
 class CSkyUpper {
 public:

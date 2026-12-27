@@ -95,8 +95,8 @@ CSkyMenuState data_ov003_021258dc;
 
 CSkyMenuState::CSkyMenuState() {}
 
-void CSkyMenuState::func_v0(CStaffrollContext *a1) {
-    a1->func_ov003_02101ce0();
+void CSkyMenuState::Enter(CStaffrollContext *a1) {
+    a1->HideControls();
     MIi_CpuClear16(0, mUnk_364, 0x600);
     mUnk_360 = 0;
     mUnk_968 = 0;
@@ -104,15 +104,15 @@ void CSkyMenuState::func_v0(CStaffrollContext *a1) {
     mUnk_96c = 0;
     mUnk_970 = 0;
     func_ov003_02108424();
-    a1->mUnk_e48 &= ~1;
+    a1->mFlags &= ~1;
     func_ov003_02108ee0();
-    a1->mUnk_23b4 = mUnk_10[0].mUnk_00;
-    a1->func_ov003_021019e8(0x100010e);
+    a1->mSelectedPlaceId = mUnk_10[0].mUnk_00;
+    a1->LoadMessageFile(0x100010e);
     mUnk_fc = 0;
     mUnk_974 = (mUnk_0c << 4) + 0x20 >> 1;
     mUnk_358.mX = 0x38000;
     mUnk_358.mY = 0xf000;
-    a1->mUnk_cfc.func_ov003_02101e2c(0, 0x18, 0xc, 0x10000);
+    a1->mColorFilter.StartFade(0, 0x18, 0xc, 0x10000);
     G3X_SetClearColor(0, 1, 0x7fff, 0x3f, 0);
     mUnk_04 = 0;
 }
@@ -239,12 +239,12 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
             if (mUnk_fc != b) {
                 gSoundManager.StartSeqArc(0x1c);
             }
-            p1->mUnk_23b4 = mUnk_10[mUnk_fc].mUnk_00;
+            p1->mSelectedPlaceId = mUnk_10[mUnk_fc].mUnk_00;
             break;
         case 5:
             mUnk_978--;
             if (mUnk_978 <= 0) {
-                p1->mUnk_cfc.func_ov003_02101e2c(0x18, 0, 10, 0x10000);
+                p1->mColorFilter.StartFade(0x18, 0, 10, 0x10000);
                 gSoundManager.StartSeqArc(3);
                 mUnk_968 = 0;
                 mUnk_04 = 6;
@@ -254,18 +254,18 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
             if (func_ov003_0210919c(mUnk_0c << 4, 0, 10) == 1) {
                 mUnk_b0.ClearBox(0, 0);
                 mUnk_08 &= ~6;
-                p1->mUnk_23b4 = -1;
+                p1->mSelectedPlaceId = -1;
                 mUnk_04 = 3;
             }
             break;
         case 3:
-            p1->mUnk_e48 |= 1;
-            p1->mUnk_e48 |= 0x200;
-            p1->mUnk_e44 = 1;
+            p1->mFlags |= 1;
+            p1->mFlags |= 0x200;
+            p1->mNextState = SKY_STATE_NORMAL;
             break;
         case 4:
-            if (p1->mUnk_1fd0.func_ov003_02105838() == 2) {
-                p1->mUnk_e44 = 6;
+            if (p1->mScriptPlayer.func_ov003_02105838() == 2) {
+                p1->mNextState = SKY_STATE_EXIT;
             }
             break;
         case 7:
@@ -284,8 +284,8 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
                 if (a->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     gSkyToFieldIndex = mUnk_10[mUnk_fc].mUnk_08;
                     gSoundManager.StartSeqArc(0x1c8);
-                    p1->mUnk_e50 = SCENE_ID_SKY_TO_FIELD;
-                    p1->mUnk_1fd0.func_ov003_0210576c("descent");
+                    p1->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
+                    p1->mScriptPlayer.func_ov003_0210576c("descent");
                     mUnk_04 = 4;
                 } else {
                     mUnk_b0.PrintText(0, 0, mUnk_fc * 16 + 1, 1,
@@ -318,7 +318,7 @@ static inline s32 func_ov003_02108d38_inline() {
     return reg_GX_DISPCNT & 0x300010;
 }
 
-void CSkyMenuState::func_v5(CSkyContext *a1) {
+void CSkyMenuState::Leave(CSkyContext *a1) {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     MI_StopDma(2);
     reg_G2_BG3OFS = 0;
@@ -348,7 +348,7 @@ static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
     reg_G2_WIN0H = ((x1 << 8) & 0xff00) | (x2 & 0xff);
     reg_G2_WIN0V = ((y1 << 8) & 0xff00) | (y2 & 0xff);
 }
-void CSkyMenuState::func_v4() {
+void CSkyMenuState::UpdateAfterVBlank() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -390,7 +390,7 @@ enum Unkov003_02108ee0Stage {
 };
 
 void CSkyMenuState::func_ov003_02108ee0() {
-    Unkov003_0211617c *a = data_ov003_02123148->mUnk_2228;
+    Unkov003_0211617c *a = gCurrentSkyContext->mAreaTriggers;
 
     SaveData *d = &gSaveData;
 

@@ -6,7 +6,7 @@
 struct Unk01ff8050B;
 class CActorDataManage;
 class CSkyActorIcon;
-struct Unkov003_02122cd8;
+struct SkyCamera;
 
 class CSkyActorIcon {
 public:
@@ -25,7 +25,7 @@ public:
     void func_ov003_0210acc8();
     void func_ov003_0210b0e4(s32 a1);
     void func_ov003_0210b358();
-    void func_ov003_0210b3a8(class Unkov003_02122cd8 *a1);
+    void func_ov003_0210b3a8(class SkyCamera *a1);
     void func_ov003_0210b3c4(s32 a1);
 
     /* 004 */ CSkyActor mUnk_04[2];
@@ -46,7 +46,7 @@ public:
     CSkyShadow();
     virtual ~CSkyShadow();
     virtual void Update(s32 a1);
-    void func_ov003_0210b448(class CSkyActor *a1, struct Unkov003_02122cd8 *a2);
+    void func_ov003_0210b448(class CSkyActor *a1, struct SkyCamera *a2);
     void func_ov003_0210b4e0(s32 a1);
 
     /* 258 */ CSkyActor *mUnk_258;

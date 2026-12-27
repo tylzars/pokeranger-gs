@@ -97,7 +97,7 @@ PaletteCrossFade::PaletteCrossFade() {}
 
 PaletteCrossFade::~PaletteCrossFade() {}
 
-void PaletteCrossFade::func_ov003_02102004(s32 a1) {
+void PaletteCrossFade::Update(s32 frames) {
     if ((mFlags & 1) == 0) {
         return;
     }
@@ -106,133 +106,133 @@ void PaletteCrossFade::func_ov003_02102004(s32 a1) {
         MIi_CpuCopy16(mGoalColors, mColors, 0x20);
     } else {
         for (s32 i = 0; i < 0x10; i++) {
-            union PaletteColor c2, c1, out;
-            c2.raw = mStartColors[i].raw;
-            c1.raw = mGoalColors[i].raw;
-            out.bits.r = mFadeFrames * (c1.bits.r - c2.bits.r) / mFadeFrameCount + c2.bits.r;
-            out.bits.g = mFadeFrames * (c1.bits.g - c2.bits.g) / mFadeFrameCount + c2.bits.g;
-            out.bits.b = mFadeFrames * (c1.bits.b - c2.bits.b) / mFadeFrameCount + c2.bits.b;
-            out.raw &= 0x7fff;
-            mColors[i].raw = out.raw;
+            union PaletteColor startColor, goalColor, color;
+            startColor.raw = mStartColors[i].raw;
+            goalColor.raw = mGoalColors[i].raw;
+            color.bits.r = mFadeFrames * (goalColor.bits.r - startColor.bits.r) / mFadeFrameCount + startColor.bits.r;
+            color.bits.g = mFadeFrames * (goalColor.bits.g - startColor.bits.g) / mFadeFrameCount + startColor.bits.g;
+            color.bits.b = mFadeFrames * (goalColor.bits.b - startColor.bits.b) / mFadeFrameCount + startColor.bits.b;
+            color.raw &= 0x7fff;
+            mColors[i].raw = color.raw;
         }
     }
-    func_ov003_02102248();
+    Transfer();
 }
 
-void PaletteCrossFade::func_ov003_02102180(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+void PaletteCrossFade::StartFade(s32 fromIndex, s32 toIndex, s32 frameCount) {
+    s32 flags;
 
-    if (mPaletteIndex == a2) {
+    if (mPaletteIndex == toIndex) {
         return;
     }
-    v1 = mFlags;
-    if ((v1 & 1) == 0) {
-        mFlags = v1 | 1;
-        MIi_CpuCopy16(mPalettes + (a1 << 5), mStartColors, 0x20);
+    flags = mFlags;
+    if ((flags & 1) == 0) {
+        mFlags = flags | 1;
+        MIi_CpuCopy16(mPalettes + (fromIndex << 5), mStartColors, 0x20);
     } else {
         MIi_CpuCopy16(mColors, mStartColors, 0x20);
     }
-    mPaletteIndex = a2;
-    mGoalColors = (union PaletteColor *) (mPalettes + (a2 << 5));
+    mPaletteIndex = toIndex;
+    mGoalColors = (union PaletteColor *) (mPalettes + (toIndex << 5));
     mFadeFrames = 0;
-    mFadeFrameCount = a3;
+    mFadeFrameCount = frameCount;
 }
 
-void PaletteCrossFade::func_ov003_021021f4(const u8 *a1, s32 a2) {
+void PaletteCrossFade::Init(const u8 *palettes, s32 index) {
     mTransferKind = 1;
     mFlags = 0;
-    mVramOffset = a2 << 5;
-    mPalettes = a1;
-    mPaletteIndex = a2;
+    mVramOffset = index << 5;
+    mPalettes = palettes;
+    mPaletteIndex = index;
 }
 
-struct Unkov003_02102218B {
+struct TexturePaletteView {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ const u8 *mUnk_08;
+    /* 04 */ s32 mVramKey;
+    /* 08 */ const u8 *mData;
 };
 
-void PaletteCrossFade::func_ov003_02102218(Unkov003_02102218B *a1, s32 a2) {
+void PaletteCrossFade::InitFromTexturePalette(TexturePaletteView *palette, s32 index) {
     mTransferKind = 0;
     mFlags = 0;
-    mVramOffset = ((u16) a1->mUnk_04 * 0x8) + (a2 << 5);
-    mPalettes = a1->mUnk_08;
-    mPaletteIndex = a2;
+    mVramOffset = ((u16) palette->mVramKey * 0x8) + (index << 5);
+    mPalettes = palette->mData;
+    mPaletteIndex = index;
 }
 
-void PaletteCrossFade::func_ov003_02102248() {
-    void *v2;
+void PaletteCrossFade::Transfer() {
+    void *colors;
 
-    v2 = mColors;
+    colors = mColors;
     if (mTransferKind == 1) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, mVramOffset, v2, 0x20);
+        NNS_GfdRegisterNewVramTransferTask(0xf, mVramOffset, colors, 0x20);
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(1, mVramOffset, v2, 0x20);
+    NNS_GfdRegisterNewVramTransferTask(1, mVramOffset, colors, 0x20);
 }
 
-CSkyEnemyObject *func_ov003_0210227c(s32 a0) {
-    return (CSkyEnemyObject *) data_ov003_02123148->mUnk_e58->FindActor(a0 | 0x10000000);
+CSkyEnemyObject *FindSkyEnemyObject(s32 enemyId) {
+    return (CSkyEnemyObject *) gCurrentSkyContext->mEnemyObjectManage->FindActor(enemyId | 0x10000000);
 }
 
-s32 func_ov003_0210229c(s32 *a0) {
-    u32 v1;
-    u16 v3;
-    s32 v4;
+s32 GetRandomSyscallTwin(s32 *args) {
+    u32 unused;
+    u16 range;
+    s32 result;
 
-    v3 = *a0;
-    v4 = MATH_Rand16_i(&gRandContext, v3);
-    return v4;
+    range = *args;
+    result = MATH_Rand16_i(&gRandContext, range);
+    return result;
 }
 
-s32 func_ov003_021022d4(UnkS32x7 *a0) {
-    gScreenFaders.StartFadeIn(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+s32 StartSkyFadeInSyscall(UnkS32x7 *args) {
+    gScreenFaders.StartFadeIn(args->mUnk_00, args->mUnk_04, args->mUnk_08);
     return 0;
 }
 
-s32 func_ov003_021022f0(UnkS32x7 *a0) {
-    gScreenFaders.StartFadeOut(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+s32 StartSkyFadeOutSyscall(UnkS32x7 *args) {
+    gScreenFaders.StartFadeOut(args->mUnk_00, args->mUnk_04, args->mUnk_08);
     return 0;
 }
 
-s32 func_ov003_0210230c(s32 *a0) {
-    class ScreenFaders *v1;
+s32 IsFadingSyscallTwin(s32 *args) {
+    class ScreenFaders *faders;
 
-    v1 = &gScreenFaders;
-    if (!v1) {
+    faders = &gScreenFaders;
+    if (!faders) {
         return 0;
     }
-    return v1->IsFading(*a0);
+    return faders->IsFading(*args);
 }
 
-s32 func_ov003_02102334(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CSkyColorFilter *v4;
+s32 StartColorFilterFadeSyscall(UnkS32x7 *args) {
+    s32 startAlpha;
+    s32 goalAlpha;
+    s32 frameCount;
+    CSkyColorFilter *filter;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = &data_ov003_02123148->mUnk_cfc;
-    if (v4 != 0) {
-        v4->func_ov003_02101e2c(v1, v2, v3, 0x10000);
+    startAlpha = args->mUnk_00;
+    goalAlpha = args->mUnk_04;
+    frameCount = args->mUnk_08;
+    filter = &gCurrentSkyContext->mColorFilter;
+    if (filter != NULL) {
+        filter->StartFade(startAlpha, goalAlpha, frameCount, 0x10000);
     }
     return 0;
 }
 
-s32 func_ov003_02102370(void) {
-    CSkyColorFilter *v1;
+s32 IsColorFilterFadingSyscall(void) {
+    CSkyColorFilter *filter;
 
-    v1 = &data_ov003_02123148->mUnk_cfc;
-    if (v1 != 0) {
-        return (v1->mUnk_0c & 2) == 0;
+    filter = &gCurrentSkyContext->mColorFilter;
+    if (filter != NULL) {
+        return (filter->mFlags & SKY_FILTER_FADE_DONE) == 0;
     }
     return 0;
 }
 
-s32 func_ov003_021023a4(UnkS32x7 *a0) {
-    data_ov003_02123148->func_ov003_0210199c((void *) a0->mUnk_00);
+s32 SetUnusedStringSyscall(UnkS32x7 *args) {
+    gCurrentSkyContext->SetUnusedString((void *) args->mUnk_00);
     return 0;
 }
 
@@ -246,15 +246,15 @@ static inline void func_ov003_021023c8_inline_j(u16 a1, s32 a3, s32 a4, s32 a5) 
     p->func_ov024_020d077c_inline(a1, p->mPlayerKind, a3, a4, a5);
 }
 
-s32 func_ov003_021023c8(s32 *a0) {
-    u16 v2 = a0[0];
-    s32 v5 = a0[3];
-    s32 v3 = a0[1];
-    s32 v4 = a0[2];
-    CSkyContext *v1 = data_ov003_02123148;
+s32 RequestSkySceneSyscall(s32 *args) {
+    u16 scriptIndex = args[0];
+    s32 runsStartFunction = args[3];
+    s32 startX = args[1];
+    s32 startY = args[2];
+    CSkyContext *context = gCurrentSkyContext;
 
-    v1->mUnk_e50 = SCENE_ID_SKY;
-    func_ov003_021023c8_inline_j(v2, v3, v4, v5);
-    v1->mUnk_e44 = 6;
+    context->mExitSceneId = SCENE_ID_SKY;
+    func_ov003_021023c8_inline_j(scriptIndex, startX, startY, runsStartFunction);
+    context->mNextState = SKY_STATE_EXIT;
     return 0;
 }

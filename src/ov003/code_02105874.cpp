@@ -66,25 +66,25 @@ CSkyNormalState data_ov003_02125534;
 
 CSkyNormalState::CSkyNormalState() {}
 
-void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
+void CSkyNormalState::Enter(CStaffrollContext *param_1) {
     CSkyNormalState *a0 = this;
     CStaffrollContext *a1 = param_1;
     class SoundManager *v1;
 
     a0->mUnk_08.func_ov003_0210e2d0(a1);
-    a1->mUnk_128c.func_ov003_02114a94();
+    a1->mControls.func_ov003_02114a94();
     data_ov003_02126550.func_ov003_0211671c();
     v1 = &gSoundManager;
-    if (a1->mUnk_18.mUnk_2ac > 0 && v1->IsSeqPlaying(0x1b) == 0) {
+    if (a1->mPlayer.mUnk_2ac > 0 && v1->IsSeqPlaying(0x1b) == 0) {
         v1->LoadSeqGroupOtherTwin(0x1c);
         v1->StartSeq(0x1b, 0);
     }
-    if ((a1->mUnk_e48 & 0x200) == 0) {
+    if ((a1->mFlags & 0x200) == 0) {
         v1->func_02021c8c();
         v1->LoadGroup(0x1a9);
         v1->func_02021e8c();
     }
-    a1->mUnk_e48 = a1->mUnk_e48 & ~0x200;
+    a1->mFlags = a1->mFlags & ~0x200;
     a0->mUnk_04 = 0;
 }
 
@@ -92,23 +92,23 @@ void CSkyNormalState::Proc(CSkyContext *param_1, s32 a2) {
     CSkyContext *a1 = param_1;
     switch (mUnk_04) {
         case 0:
-            a1->mUnk_222c = 0x8000ffff;
+            a1->mEnableFlags = 0x8000ffff;
             mUnk_04 = 1;
         case 1:
-            if (a1->mUnk_1fd0.func_ov003_02105838() == 2) {
-                a1->mUnk_e44 = 6;
+            if (a1->mScriptPlayer.func_ov003_02105838() == 2) {
+                a1->mNextState = SKY_STATE_EXIT;
             }
             break;
     }
-    a1->mUnk_e54->mSpeed = a1->mUnk_18.mUnk_25c * 5 + 0x199;
+    a1->mEnvEffectManage->mSpeed = a1->mPlayer.mUnk_25c * 5 + 0x199;
     mUnk_08.func_v0(a1);
 
-    struct Vec3 b0 = *(Vec3 *) &data_ov003_02122cd8[0].mUnk_58.x;
+    struct Vec3 b0 = *(Vec3 *) &gSkyCameras[0].mAngles.x;
     gEnvEffectManage.SetEffectAngleX(5, (u16) b0.x, -1);
     gEnvEffectManage.SetEffectAngleY(5, (u16) b0.y, -1);
     gEnvEffectManage.SetEffectAngleZ(5, (u16) b0.z, -1);
 }
 
-void CSkyNormalState::func_v5(CSkyContext *a1) {}
+void CSkyNormalState::Leave(CSkyContext *a1) {}
 
 void CSkyNormalState::Draw() {}

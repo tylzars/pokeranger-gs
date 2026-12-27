@@ -46,7 +46,7 @@ CActor *CSkyEnemyObjectManage::CreateActor() {
     return new CSkyEnemyObject;
 }
 
-void CSkyEnemyObjectManage::func_ov003_0210f6e0(Unkov003_02122cd8 *a1) {
+void CSkyEnemyObjectManage::func_ov003_0210f6e0(SkyCamera *a1) {
     s32 v1;
     u32 v2;
     CSkyEnemyObject *v3;
@@ -114,15 +114,15 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
 
     v1 = (CSkyEnemyObject *) GetActor(a1);
     if (v1) {
-        v2 = data_ov003_02123148;
-        v1->func_ov003_0210a90c(&v2->mUnk_e08, a2, a7, 5);
+        v2 = gCurrentSkyContext;
+        v1->func_ov003_0210a90c(&v2->mActorDataManage, a2, a7, 5);
         v1->mUnk_1e8 = 0;
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x88 | 0x2000000;
         v1->SetAnim(1, 0);
         v1->Disable();
         v1->mUnk_76c = 0;
         v1->mUnk_a00 = 0xb00;
-        if (v2->mUnk_2250 == 0) {
+        if (v2->mMode == SKY_MODE_SKY) {
             v3 = (a5 >> 0xc) * 0x1980;
             sp10.mUnk_00 = a3 / 0x100 * 0x2200 - 0x1100000;
             sp10.mUnk_04 = a4;
@@ -138,7 +138,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
         v1->mUnk_740.y = sp10.mUnk_04;
         v1->mUnk_740.z = sp10.mUnk_08;
         func_ov003_0210f810_inline_b(v1, sp10);
-        v1->mUnk_22c = v1->mUnk_1d8->func_ov003_02100968((Vec3 *) &sp10);
+        v1->mUnk_22c = v1->mUnk_1d8->GetViewDepth((Vec3 *) &sp10);
         switch (a6) {
             case 0:
                 v1->mUnk_1e8 = v1->mUnk_1e8 | 1;

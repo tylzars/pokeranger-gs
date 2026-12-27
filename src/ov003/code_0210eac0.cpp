@@ -52,7 +52,7 @@ void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
         return;
     }
     v1 = a1->FindOrLoadData(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
-    mPaletteFade.func_ov003_02102218((Unkov003_02102218B *) v1->mPalette.mPalette, 0);
+    mPaletteFade.InitFromTexturePalette((TexturePaletteView *) v1->mPalette.mPalette, 0);
     v2 = 0;
     for (; v2 < mCapacity; v2++) {
         AddActor(0, 1);
@@ -63,7 +63,7 @@ void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
         v3->mDrawImp.mPolygonId = 3;
         v3->Disable();
         v3->mUnk_08 = v2 | 0x30000000;
-        v3->mUnk_1e0 = &data_ov003_02122cd8[1];
+        v3->mUnk_1e0 = &gSkyCameras[1];
         v3->mDrawImp.mScaleX = 0x2000;
         v3->mDrawImp.mScaleY = 0x2000;
     }
@@ -87,7 +87,7 @@ void CSkyEnvEffectManage::UpdateActors(s32 a1) {
     }
     CActorManage::UpdateActors(a1);
     mAngle = 0;
-    mPaletteFade.func_ov003_02102004(a1);
+    mPaletteFade.Update(a1);
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ee24() {
@@ -153,7 +153,7 @@ static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct UnkS32
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ef20() {
-    CSkyContext *v1 = data_ov003_02123148;
+    CSkyContext *v1 = gCurrentSkyContext;
     CSkyEnvEffect *v2 = func_ov003_0210eee4();
     s32 x = data_020c20bc_inline(0x41) - 0x20;
     struct UnkS32x3 pos;
@@ -186,7 +186,7 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
         }
     }
     mSpawnX += mSpawnXPerSpawn;
-    if (v1->mUnk_2250 == 1) {
+    if (v1->mMode == SKY_MODE_GAME) {
         if (mSpawnX >= 0x100000) {
             mSpawnXPerSpawn = -0x80000;
         } else if (mSpawnX <= -0x100000) {
@@ -225,6 +225,6 @@ void CSkyEnvEffectManage::func_ov003_0210f194(s32 a1, s32 a2, s32 a3) {
 void CSkyEnvEffectManage::func_ov003_0210f1c0() {
     s32 v1;
 
-    v1 = data_ov003_02123148->mUnk_2250 == 1 ? 0xf : 0xa;
+    v1 = gCurrentSkyContext->mMode == SKY_MODE_GAME ? 0xf : 0xa;
     mSpawnSpacing = v1;
 }

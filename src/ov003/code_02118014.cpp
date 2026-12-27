@@ -112,7 +112,7 @@
 #include "registers.h"
 #include "ov002/code_020e2f54.h"
 
-void CSkyGamePlayerControl::func_ov003_02118014(CSkyPlayer *a1, Unkov003_02122cd8 *a2) {
+void CSkyGamePlayerControl::func_ov003_02118014(CSkyPlayer *a1, SkyCamera *a2) {
     class CSkyPlayer *v1;
 
     mUnk_04 = a1;
@@ -134,7 +134,7 @@ void CSkyGamePlayerControl::func_v0(CSkyContext *a1) {
     s32 v1;
 
     v1 = 0;
-    if (a1->mUnk_18.mUnk_258 == 0xc) {
+    if (a1->mPlayer.mUnk_258 == 0xc) {
         if ((mUnk_04->mUnk_1e8 & 0x4000000) == 0) {
             v1 = func_ov003_021184d4();
             if (v1 == 0) {
@@ -190,10 +190,10 @@ void CSkyGamePlayerControl::func_ov003_021180d4(CSkyContext *a1, s32 a2) {
 }
 
 void CSkyGamePlayerControl::func_ov003_021181a0(CSkyContext *a1, s32 a2) {
-    struct Unkov003_02122cd8 *p = data_ov003_02122cd8;
-    s32 v1 = p->mUnk_58.x;
-    s32 v2 = p->mUnk_58.y;
-    s32 v3 = p->mUnk_58.z;
+    struct SkyCamera *p = gSkyCameras;
+    s32 v1 = p->mAngles.x;
+    s32 v2 = p->mAngles.y;
+    s32 v3 = p->mAngles.z;
 
     if (a2 != 0) {
         mUnk_1c++;
@@ -207,7 +207,7 @@ void CSkyGamePlayerControl::func_ov003_021181a0(CSkyContext *a1, s32 a2) {
         mUnk_2a = 0x38e;
         mUnk_2c = v2;
     }
-    s32 v4 = a1->mUnk_e48;
+    s32 v4 = a1->mFlags;
 
     if (v4 & 0x10) {
         s16 v5 = mUnk_2c;
@@ -254,9 +254,9 @@ void CSkyGamePlayerControl::func_ov003_021181a0(CSkyContext *a1, s32 a2) {
             v1 = v7;
         }
     }
-    p->mUnk_58.x = v1;
-    p->mUnk_58.y = v2;
-    p->mUnk_58.z = v3;
+    p->mAngles.x = v1;
+    p->mAngles.y = v2;
+    p->mAngles.z = v3;
 }
 
 s32 CSkyGamePlayerControl::func_ov003_02118410() {

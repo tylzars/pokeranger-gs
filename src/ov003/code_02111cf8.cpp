@@ -95,7 +95,7 @@ s32 CSkyShotObjectManage::func_ov003_02111d68() {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 2;
         v4->Disable();
         v4->mUnk_08 = v3 | 0x20000000;
-        v4->mUnk_1d8 = &data_ov003_02122cd8[2];
+        v4->mUnk_1d8 = &gSkyCameras[2];
         v5 = mCapacity;
         v3++;
     } while (v3 < v5);
@@ -155,7 +155,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Vec2 a1, Vec2 a2, s32 
             v5 = (CSkyShotObject *) mActors[v4];
             if (v5 && !v5->mEnabled) {
                 v6 = &mUnk_18[a4];
-                v5->func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);
+                v5->func_ov003_0210a90c(&gCurrentSkyContext->mActorDataManage, v6->mUnk_08, -1, 5);
                 v5->SetAnim(1, 0);
                 v5->func_ov003_021125a0();
                 v5->mUnk_1e8 = v5->mUnk_1e8 | 0x80;
@@ -166,7 +166,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Vec2 a1, Vec2 a2, s32 
                 v5->SetPosition(&a1);
                 v5->mUnk_1d4 = 2;
                 v5->Enable();
-                data_ov003_02122cd8[2].func_ov003_021008d8(&a1, a3, &sp4c);
+                gSkyCameras[2].ScreenToWorld(&a1, a3, &sp4c);
                 v5->mUnk_22c = a3;
                 s32 v8 = 0x60000 - a2.mY;
                 s32 v9 = a2.mX - 0x80000;
@@ -196,15 +196,15 @@ void CSkyShotObjectManage::func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s
     UnkS32x8 *v3;
 
     v1 = mUnk_18;
-    v2 = data_ov003_02123148;
+    v2 = gCurrentSkyContext;
     v3 = &v1[a1];
     v3->mUnk_08 = a2;
     v1[a1].mUnk_00 = 0;
-    v2->func_ov003_02101b48(a2);
+    v2->AddActorDataId(a2);
     v3->mUnk_0c = a3;
     v3->mUnk_04 = 0;
     if (a3 >= 0) {
-        v2->func_ov003_02101b48(a3);
+        v2->AddActorDataId(a3);
     }
     v3->mUnk_10 = a4;
     v3->mUnk_14 = a5;

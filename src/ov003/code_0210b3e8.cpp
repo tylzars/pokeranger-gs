@@ -22,9 +22,9 @@ CSkyShadow::CSkyShadow() : mUnk_258(0), mUnk_25c(0x1000) {}
 
 CSkyShadow::~CSkyShadow() {}
 
-void CSkyShadow::func_ov003_0210b448(CSkyActor *a1, struct Unkov003_02122cd8 *a2) {
+void CSkyShadow::func_ov003_0210b448(CSkyActor *a1, struct SkyCamera *a2) {
     mUnk_258 = a1;
-    func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, 0x18dd, -1, 5);
+    func_ov003_0210a90c(&gCurrentSkyContext->mActorDataManage, 0x18dd, -1, 5);
     SetAnim(1, 0);
     mAlpha = 0x10;
     mDrawImp.mPolygonId = 6;
@@ -62,7 +62,7 @@ void CSkyShadow::Update(s32 a1) {
     }
     if (v1->mAlpha != 0) {
         if ((mUnk_1e8 & 0x80000000) != 0) {
-            mUnk_1d8->func_ov003_021008d8(v1->GetPosition(), v1->mUnk_22c, &sp0);
+            mUnk_1d8->ScreenToWorld(v1->GetPosition(), v1->mUnk_22c, &sp0);
         } else {
             sp0.x = v1->mUnk_1dc.x;
             sp0.y = v1->mUnk_1dc.y;
@@ -72,7 +72,7 @@ void CSkyShadow::Update(s32 a1) {
         mUnk_1dc.x = sp0.x;
         mUnk_1dc.y = -0x50000;
         mUnk_1dc.z = v2;
-        v3 = mUnk_1d8->func_ov003_02100998(&sp0);
+        v3 = mUnk_1d8->GetFlatDepthFromTarget(&sp0);
         if (v3 > 0x180000) {
             mAlpha = 0;
         } else if (v3 <= 0) {
@@ -95,7 +95,7 @@ void CSkyShadow::Update(s32 a1) {
         v10 = FX_Mul(v8, v9);
         mDrawImp.mScaleX = v10;
         mDrawImp.mScaleY = v10;
-        v11 = data_ov003_02123148->mUnk_e54->mSpeed;
+        v11 = gCurrentSkyContext->mEnvEffectManage->mSpeed;
         if (v11 > 0x1000) {
             v11 = 0x1000;
         }

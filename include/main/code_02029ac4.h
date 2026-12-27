@@ -85,11 +85,11 @@ union PaletteColor {
 struct PaletteCrossFade {
     PaletteCrossFade();
     ~PaletteCrossFade();
-    void func_ov003_02102004(s32 a1);
-    void func_ov003_02102180(s32 a1, s32 a2, s32 a3);
-    void func_ov003_021021f4(const u8 *a1, s32 a2);
-    void func_ov003_02102218(struct Unkov003_02102218B *a1, s32 a2);
-    void func_ov003_02102248();
+    void Update(s32 a1);
+    void StartFade(s32 a1, s32 a2, s32 a3);
+    void Init(const u8 *a1, s32 a2);
+    void InitFromTexturePalette(struct TexturePaletteView *a1, s32 a2);
+    void Transfer();
 
     /* 00 */ s32 mFlags;
     /* 04 */ s32 mVramOffset;

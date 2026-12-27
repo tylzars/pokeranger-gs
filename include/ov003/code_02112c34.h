@@ -8,7 +8,7 @@
 
 class CSkyUpper;
 
-struct Unkov003_02122cd8;
+struct SkyCamera;
 
 struct UnkStruct_ov003_02112f08 {
     UnkStruct_ov003_02112f08();
@@ -39,7 +39,7 @@ public:
     virtual void UpdateAfterVBlank();
     void func_ov003_02113450(s32 a1);
 
-    /* 008 */ struct Unkov003_02122cd8 *mUnk_08;
+    /* 008 */ struct SkyCamera *mUnk_08;
     /* 00c */ ObjFiles mUnk_0c[3];
     /* 174 */ UnkStruct_ov003_02112f08 mUnk_174[7];
     /* 580 */ BgFiles mUnk_580[2];

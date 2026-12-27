@@ -422,8 +422,8 @@ void func_ov003_02115914(void) {
     CSkyContext *v1;
     u32 v3;
 
-    v1 = data_ov003_02123148;
-    v1->mUnk_222c = v1->mUnk_222c | 0x10000;
+    v1 = gCurrentSkyContext;
+    v1->mEnableFlags = v1->mEnableFlags | 0x10000;
     v3 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(v3 | 8);
 }
@@ -432,8 +432,8 @@ void func_ov003_02115958(void) {
     CSkyContext *v1;
     u32 v3;
 
-    v1 = data_ov003_02123148;
-    v1->mUnk_222c = v1->mUnk_222c & ~0x10000;
+    v1 = gCurrentSkyContext;
+    v1->mEnableFlags = v1->mEnableFlags & ~0x10000;
     v3 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(v3 & ~8);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);

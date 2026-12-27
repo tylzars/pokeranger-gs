@@ -47,14 +47,14 @@
 #include "main/scene_ids.h"
 
 ScriptSyscallFunc data_ov003_0211c9c8[241] = {
-    (ScriptSyscallFunc) func_ov003_0210229c,
-    (ScriptSyscallFunc) func_ov003_021022d4,
-    (ScriptSyscallFunc) func_ov003_021022f0,
-    (ScriptSyscallFunc) func_ov003_0210230c,
-    (ScriptSyscallFunc) func_ov003_02102334,
-    (ScriptSyscallFunc) func_ov003_02102370,
-    (ScriptSyscallFunc) func_ov003_021023a4,
-    (ScriptSyscallFunc) func_ov003_021023c8,
+    (ScriptSyscallFunc) GetRandomSyscallTwin,
+    (ScriptSyscallFunc) StartSkyFadeInSyscall,
+    (ScriptSyscallFunc) StartSkyFadeOutSyscall,
+    (ScriptSyscallFunc) IsFadingSyscallTwin,
+    (ScriptSyscallFunc) StartColorFilterFadeSyscall,
+    (ScriptSyscallFunc) IsColorFilterFadingSyscall,
+    (ScriptSyscallFunc) SetUnusedStringSyscall,
+    (ScriptSyscallFunc) RequestSkySceneSyscall,
     (ScriptSyscallFunc) func_ov003_02102428,
     (ScriptSyscallFunc) func_ov003_021024f0,
     (ScriptSyscallFunc) func_ov003_02102524,
@@ -309,9 +309,9 @@ s32 func_ov003_02102428(s32 *a0) {
     struct Unkov003_02102428Y sp0;
 
     v2 = a0[0];
-    v1 = data_ov003_02123148;
-    v1->mUnk_e50 = SCENE_ID_SKY_GAME;
-    sp0.mUnk_00 = ((Unkov003_02102428Y *) data_ov003_02122cd8[0].mUnk_104)->mUnk_00;
+    v1 = gCurrentSkyContext;
+    v1->mExitSceneId = SCENE_ID_SKY_GAME;
+    sp0.mUnk_00 = ((Unkov003_02102428Y *) gSkyCameras[0].mTarget)->mUnk_00;
     v4 = *(s32 *) (&sp0) + 0x1100000;
     v3 = *(s32 *) ((u8 *) &sp0 + 8) + 0xcc0000;
     v5 = gSkyStartParams.mPlayerKind;
@@ -322,7 +322,7 @@ s32 func_ov003_02102428(s32 *a0) {
     *(s32 *) ((u8 *) &sp0 + 8) = v3;
     gSkyStartParams.mStartY = v3 / 0x1980 * 0xc0 >> 0xc;
     gSkyStartParams.mRunsStartFunction = 1;
-    v1->mUnk_e44 = 6;
+    v1->mNextState = SKY_STATE_EXIT;
     return 0;
 }
 
@@ -331,10 +331,10 @@ s32 func_ov003_021024f0(s32 *a0) {
     CSkyContext *v2;
 
     v1 = *a0;
-    v2 = (data_ov003_02123148);
-    v2->mUnk_e50 = SCENE_ID_SKY_TO_FIELD;
+    v2 = (gCurrentSkyContext);
+    v2->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
     gSkyToFieldIndex = v1;
-    v2->mUnk_e44 = 6;
+    v2->mNextState = SKY_STATE_EXIT;
     return 0;
 }
 
@@ -343,12 +343,12 @@ s32 func_ov003_02102524(void) {
 }
 
 s32 func_ov003_02102548(UnkS32x7 *a0) {
-    data_ov003_02123148->mUnk_1fd0.func_ov003_0210579c((const char *) a0->mUnk_00);
+    gCurrentSkyContext->mScriptPlayer.func_ov003_0210579c((const char *) a0->mUnk_00);
     return 0;
 }
 
 s32 func_ov003_02102570(UnkS32x7 *a0) {
-    data_ov003_02123148->mUnk_1fd0.func_ov003_021057f0((const char *) a0->mUnk_00);
+    gCurrentSkyContext->mScriptPlayer.func_ov003_021057f0((const char *) a0->mUnk_00);
     return 0;
 }
 
@@ -375,17 +375,17 @@ s32 func_ov003_021025fc(UnkS32x7 *a0) {
 }
 
 s32 func_ov003_02102668(UnkS32x7 *a0) {
-    data_ov003_02123148->mUnk_e08.FindOrLoadData(a0->mUnk_00, -1, 5, 0, 0, 0, 0, 0, 0);
+    gCurrentSkyContext->mActorDataManage.FindOrLoadData(a0->mUnk_00, -1, 5, 0, 0, 0, 0, 0, 0);
     return 0;
 }
 
 s32 func_ov003_021026bc(void) {
-    data_ov003_02123148->mUnk_e44 = 3;
+    gCurrentSkyContext->mNextState = SKY_STATE_CAPTURE_BEFORE;
     return 0;
 }
 
 s32 func_ov003_021026d8(void) {
-    return data_ov003_02123148->mUnk_e44 == 3;
+    return gCurrentSkyContext->mNextState == SKY_STATE_CAPTURE_BEFORE;
 }
 
 s32 func_ov003_021026f8(UnkS32x5 *a0) {
@@ -408,7 +408,7 @@ s32 func_ov003_02102758(UnkS32x7 *a0) {
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = a0->mUnk_0c;
-    v5 = &data_ov003_02123148->mUnk_1f70;
+    v5 = &gCurrentSkyContext->mCaption;
     if (v5 != 0) {
         v5->func_ov003_02115828(v1, v2, v3, v4);
     }
@@ -416,14 +416,14 @@ s32 func_ov003_02102758(UnkS32x7 *a0) {
 }
 
 s32 func_ov003_02102794(void) {
-    if (&data_ov003_02123148->mUnk_1f70 != 0) {
+    if (&gCurrentSkyContext->mCaption != 0) {
         func_ov003_02115914();
     }
     return 0;
 }
 
 s32 func_ov003_021027bc(void) {
-    if (&data_ov003_02123148->mUnk_1f70 != 0) {
+    if (&gCurrentSkyContext->mCaption != 0) {
         func_ov003_02115958();
     }
     return 0;
@@ -436,7 +436,7 @@ s32 func_ov003_021027e4(UnkS32x7 *a0) {
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
-    v3 = &data_ov003_02123148->mUnk_1f70;
+    v3 = &gCurrentSkyContext->mCaption;
     if (v3 != 0) {
         v3->func_ov003_02115754(v1, v2);
     }
@@ -461,7 +461,7 @@ s32 func_ov003_02102850(UnkS32x7 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
-    v4 = data_ov003_02123148->mUnk_e54;
+    v4 = gCurrentSkyContext->mEnvEffectManage;
     if (v4 != 0) {
         v4->func_ov003_0210f194(v1, v2, v3);
     }
@@ -473,7 +473,7 @@ s32 func_ov003_0210287c(UnkS32x7 *a0) {
     class CSkyEnvEffectManage *v2;
 
     v1 = a0->mUnk_00 << 0xc;
-    v2 = data_ov003_02123148->mUnk_e54;
+    v2 = gCurrentSkyContext->mEnvEffectManage;
     if (v2 != 0) {
         v2->mSpawnY = v1;
     }
@@ -485,7 +485,7 @@ s32 func_ov003_021028a4(UnkS32x7 *a0) {
     class CSkyEnvEffectManage *v2;
 
     v1 = a0->mUnk_00 << 0xc;
-    v2 = data_ov003_02123148->mUnk_e54;
+    v2 = gCurrentSkyContext->mEnvEffectManage;
     if (v2 != 0) {
         v2->mSecondSpawnY = v1;
     }
@@ -497,7 +497,7 @@ s32 func_ov003_021028cc(UnkS32x7 *a0) {
     class CSkyEnvEffectManage *v2;
 
     v1 = a0->mUnk_00 << 0xc;
-    v2 = data_ov003_02123148->mUnk_e54;
+    v2 = gCurrentSkyContext->mEnvEffectManage;
     if (v2 != 0) {
         v2->mOffsetY = v1;
     }
@@ -507,7 +507,7 @@ s32 func_ov003_021028cc(UnkS32x7 *a0) {
 s32 func_ov003_021028f4(void) {
     class CSkyEnvEffectManage *v1;
 
-    v1 = data_ov003_02123148->mUnk_e54;
+    v1 = gCurrentSkyContext->mEnvEffectManage;
     if (v1 != 0) {
         v1->mFlags |= SKY_ENV_SECOND_SPAWN;
     }
@@ -534,9 +534,9 @@ s32 func_ov003_02102998(s32 *a0) {
     CSkyContext *v1;
     s32 v3;
 
-    v1 = (data_ov003_02123148);
-    v3 = *a0 != 0 ? v1->mUnk_e48 | 4 : v1->mUnk_e48 & ~4;
-    v1->mUnk_e48 = v3;
+    v1 = (gCurrentSkyContext);
+    v3 = *a0 != 0 ? v1->mFlags | 4 : v1->mFlags & ~4;
+    v1->mFlags = v3;
     return 0;
 }
 
@@ -555,18 +555,18 @@ s32 func_ov003_021029c4(UnkS32x7 *a0) {
 s32 func_ov003_021029f0(s32 *a0) {
     s32 v2 = (a0[1] << 0x10) / 0x168;
     s32 v3 = (a0[2] << 0x10) / 0x168;
-    struct Unkov003_02122cd8 *p = &data_ov003_02122cd8[1];
+    struct SkyCamera *p = &gSkyCameras[1];
     s32 v1 = (a0[0] << 0x10) / 0x168;
 
-    p->mUnk_00 &= ~0xe;
-    p->mUnk_58.x = v1;
-    p->mUnk_58.y = v2;
-    p->mUnk_58.z = v3;
-    struct Unkov003_02122cd8 *q = &data_ov003_02122cd8[3];
-    q->mUnk_58.x = v1;
-    q->mUnk_58.y = 0;
-    q->mUnk_58.z = v3;
-    q->mUnk_00 &= ~0xe;
+    p->mFlags &= ~(SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_YAW | SKY_CAMERA_FOLLOW_ROLL);
+    p->mAngles.x = v1;
+    p->mAngles.y = v2;
+    p->mAngles.z = v3;
+    struct SkyCamera *q = &gSkyCameras[3];
+    q->mAngles.x = v1;
+    q->mAngles.y = 0;
+    q->mAngles.z = v3;
+    q->mFlags &= ~(SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_YAW | SKY_CAMERA_FOLLOW_ROLL);
     return 0;
 }
 
@@ -605,12 +605,12 @@ s32 func_ov003_02102b2c(void) {
 }
 
 s32 func_ov003_02102b44(UnkS32x7 *a0) {
-    data_ov003_02122cd8->func_ov003_021009ec(a0->mUnk_00, a0->mUnk_04);
+    gSkyCameras->StartPitchChange(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov003_02102b60(void) {
-    return data_ov003_02122cd8[0].mUnk_20 != 0;
+    return gSkyCameras[0].mPitchFrameCount != 0;
 }
 
 s32 func_ov003_02102b7c(UnkS32x7 *a0) {
@@ -624,14 +624,14 @@ s32 func_ov003_02102b7c(UnkS32x7 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
-    v4 = data_ov003_02123148;
-    v5 = &v4->mUnk_d24;
+    v4 = gCurrentSkyContext;
+    v5 = &v4->mBackground;
     if (v5 != 0) {
-        v5->mUnk_5c.func_ov003_02102180(v1, v2, v3);
+        v5->mUnk_5c.StartFade(v1, v2, v3);
     }
-    v6 = v4->mUnk_e54;
+    v6 = v4->mEnvEffectManage;
     if (v6 != 0) {
-        v6->mPaletteFade.func_ov003_02102180(v1, v2, v3);
+        v6->mPaletteFade.StartFade(v1, v2, v3);
     }
     gEnvEffectManage.SetLensFlareKind(v2, v3);
     return 0;
@@ -640,7 +640,7 @@ s32 func_ov003_02102b7c(UnkS32x7 *a0) {
 s32 func_ov003_02102bec(Vec2 *a0) {
     s32 to = a0->mX << 0xc;
     s32 frames = a0->mY;
-    CSkyEnvEffectManage *v1 = data_ov003_02123148->mUnk_e54;
+    CSkyEnvEffectManage *v1 = gCurrentSkyContext->mEnvEffectManage;
     v1->mOffsetYFrames = 0;
     v1->mOffsetYFrameCount = frames;
     v1->mStartOffsetY = v1->mOffsetY;
@@ -649,54 +649,54 @@ s32 func_ov003_02102bec(Vec2 *a0) {
 }
 
 s32 func_ov003_02102c24(void) {
-    return data_ov003_02123148->mUnk_e54->mOffsetYFrameCount;
+    return gCurrentSkyContext->mEnvEffectManage->mOffsetYFrameCount;
 }
 
 s32 func_ov003_02102c3c(void) {
     CSkyContext *v1;
 
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 & ~8;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags & ~8;
     return 0;
 }
 
 s32 func_ov003_02102c5c(void) {
     CSkyContext *v1;
 
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 & ~0x10;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags & ~0x10;
     return 0;
 }
 
 s32 func_ov003_02102c7c(void) {
     CSkyContext *v1;
 
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 & ~0x20;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags & ~0x20;
     return 0;
 }
 
 s32 func_ov003_02102c9c(void) {
     CSkyContext *v1;
 
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 | 8;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags | 8;
     return 0;
 }
 
 s32 func_ov003_02102cbc(void) {
     CSkyContext *v1;
 
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 | 0x10;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags | 0x10;
     return 0;
 }
 
 s32 func_ov003_02102cdc(void) {
     CSkyContext *v1;
 
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 | 0x20;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags | 0x20;
     return 0;
 }
 
@@ -705,17 +705,17 @@ s32 func_ov003_02102cfc(s32 *a0) {
     s32 v2;
 
     v2 = *a0;
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 | 0x40;
-    v1->mUnk_2280 = v2;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags | 0x40;
+    v1->mShakeRange = v2;
     return 0;
 }
 
 s32 func_ov003_02102d28(void) {
     CSkyContext *v1;
 
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 & ~0x40;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags & ~0x40;
     return 0;
 }
 
@@ -731,9 +731,9 @@ s32 func_ov003_02102d48(Vec2 *a0) {
         v1 = rp.mX << 0xc;
         v2 = rp.mY << 0xc;
     }
-    v7 = data_ov003_02123148;
-    v7->mUnk_2308.mX = v1 - 0x8000;
-    v7->mUnk_2308.mY = v2 - 0x8000;
+    v7 = gCurrentSkyContext;
+    v7->mFirstMarkerPos.mX = v1 - 0x8000;
+    v7->mFirstMarkerPos.mY = v2 - 0x8000;
     return 0;
 }
 
@@ -770,16 +770,16 @@ s32 func_ov003_02102e44(s32 *a0) {
     CSkyContext *v1;
 
     gTutorialManage.LoadScript(*a0);
-    v1 = data_ov003_02123148;
-    v1->mUnk_e48 = v1->mUnk_e48 | 0x800;
+    v1 = gCurrentSkyContext;
+    v1->mFlags = v1->mFlags | 0x800;
     return 0;
 }
 
 s32 func_ov003_02102e78(void) {
     CSkyContext *v1;
 
-    v1 = (data_ov003_02123148);
-    v1->mUnk_e48 = v1->mUnk_e48 & ~0x400;
+    v1 = (gCurrentSkyContext);
+    v1->mFlags = v1->mFlags & ~0x400;
     return 0;
 }
 
@@ -789,7 +789,7 @@ s32 func_ov003_02102e98(s32 *a0) {
 }
 
 s32 func_ov003_02102eb0(void) {
-    return (data_ov003_02123148->mUnk_e48 & 0x2000) != 0;
+    return (gCurrentSkyContext->mFlags & 0x2000) != 0;
 }
 
 s32 func_ov003_02102ed0(void) {
@@ -823,16 +823,16 @@ s32 func_ov003_02102f1c(UnkS32x7 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04 - 5 << 0xc;
     v3 = a0->mUnk_08 - 5 << 0xc;
-    v4 = data_ov003_02123148;
+    v4 = gCurrentSkyContext;
     if (v1 < 4) {
-        v4->mUnk_2310[v1].mX = v2;
-        v4->mUnk_2310[v1].mY = v3;
+        v4->mMarkerPositions[v1].mX = v2;
+        v4->mMarkerPositions[v1].mY = v3;
     }
     return 0;
 }
 
 s32 func_ov003_02102f64(UnkS32x7 *a0) {
-    data_ov003_02123148->func_ov003_02101d48(a0->mUnk_00);
+    gCurrentSkyContext->DeleteActorData(a0->mUnk_00);
     return 0;
 }
 
@@ -842,7 +842,7 @@ s32 func_ov003_02102f88(UnkS32x7 *a0) {
     struct Vec3 b0;
 
     v1 = a0->mUnk_0c;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         b0.x = a0->mUnk_04 << 0xc;
         b0.y = a0->mUnk_08 << 0xc;
@@ -858,7 +858,7 @@ s32 func_ov003_02102fe0(UnkS32x5 *a0) {
     struct UnkS32x3 sp0;
 
     v1 = a0->mUnk_10;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         if ((v2->mUnk_1e8 & 1) != 0) {
             sp0.mUnk_00 = (a0->mUnk_04 << 0xc) - 0x80000;
@@ -881,7 +881,7 @@ s32 func_ov003_02103068(UnkS32x7 *a0) {
 
     v1 = a0->mUnk_0c << 0xc;
     v2 = a0->mUnk_10;
-    v3 = func_ov003_0210227c(a0->mUnk_00);
+    v3 = FindSkyEnemyObject(a0->mUnk_00);
     if (v3) {
         b0.x = a0->mUnk_04 << 0xc;
         b0.y = a0->mUnk_08 << 0xc;

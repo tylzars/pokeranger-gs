@@ -205,7 +205,7 @@ struct Unkov003_0210baec {
     void func_ov003_0210bdd8();
     void func_ov003_0210be38(s32 a1, s32 a2);
 
-    /* 00 */ struct Unkov003_02122cd8 *mUnk_00;
+    /* 00 */ struct SkyCamera *mUnk_00;
     /* 04 */ struct BgFiles mUnk_04;
     /* 5c */ struct PaletteCrossFade mUnk_5c;
     /* bc */ s32 mUnk_bc;

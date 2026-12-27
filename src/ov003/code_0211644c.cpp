@@ -124,10 +124,10 @@ s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Vec2 *a2) {
             v13 = 0;
             if (v7 == 1) {
                 if (mUnk_14 == 1) {
-                    a1->mUnk_e60.func_ov003_021140b8(mUnk_20, mUnk_24);
+                    a1->mAreaMessage.func_ov003_021140b8(mUnk_20, mUnk_24);
                 } else {
                     mUnk_2c.Init(mUnk_50, 0x80);
-                    mUnk_2c.StartNamedFunction(a1->mUnk_1fd0.mUnk_00.GetScriptBlock(), (void *) mUnk_254);
+                    mUnk_2c.StartNamedFunction(a1->mScriptPlayer.mUnk_00.GetScriptBlock(), (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;
                 }
@@ -253,7 +253,7 @@ s32 CSkyCapturePlayer::CheckGaugeButtons() {
     s32 v5;
 
     if (mKind == 1 && mTouchPointCount != 0) {
-        v1 = data_ov003_02123148->mUnk_23b0;
+        v1 = gCurrentSkyContext->mCaptureContext;
         if (IsTouching() == FALSE) {
             if (mTouchStateFrames >= 0xa) {
                 v4 = mGauge;
@@ -302,7 +302,7 @@ s32 CSkyCapturePlayer::CheckAssistButton() {
     if (gCapturePokemonManage->HasPokemonLeft() == FALSE) {
         return 0;
     }
-    v2 = data_ov003_02123148->mUnk_23b0;
+    v2 = gCurrentSkyContext->mCaptureContext;
     if (mPokeAssist.mActiveAssist == 0 && v2->mUnk_388.func_ov003_02117930() == 1) {
         v2->mUnk_388.mUnk_1d4 = v2->mUnk_388.mUnk_1d4 & ~8;
         v2->mUnk_388.func_ov003_021178d4();

@@ -14,7 +14,7 @@ struct Unkov003_02104950Z;
 class CSkyEnemyObject : public CSkyActor {
 public:
     CSkyEnemyObject();
-    void func_ov003_0210fc8c(struct Unkov003_02122cd8 *a1);
+    void func_ov003_0210fc8c(struct SkyCamera *a1);
     void func_ov003_0211019c();
     void func_ov003_02110380();
     s32 func_ov003_02110478();

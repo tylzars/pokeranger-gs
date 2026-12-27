@@ -47,7 +47,7 @@ class CommuMessageBar;
 class CFieldContext;
 struct Unkov002_02126138;
 struct Unkov003_020fc6b8B;
-struct Unkov003_02122cd8;
+struct SkyCamera;
 struct Unkov003_02126334;
 struct Unkov003_0211617c;
 struct Unkov004_0229f5a0B;
@@ -64,7 +64,7 @@ struct Unk020064c4 {
 
 struct Unkov023_020d5a7c {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unkov003_02122cd8 *mUnk_04;
+    /* 4 */ struct SkyCamera *mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
 

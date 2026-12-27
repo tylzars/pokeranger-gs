@@ -18,7 +18,7 @@ struct Unkov002_020d4140D;
 struct Unkov002_020dcee0;
 struct Unkov002_020ea54cB;
 struct Unkov002_02126138;
-struct Unkov003_02122cd8;
+struct SkyCamera;
 class CDoubleDigitCounter;
 struct CFieldActorManage;
 struct Unkov026_020d099cA;

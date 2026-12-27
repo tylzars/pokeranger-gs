@@ -83,7 +83,7 @@ void CSkyActor::Draw() {
     }
     s32 f = mUnk_20c;
     if (mUnk_1d8 != 0 && (mUnk_1e8 & 8) != 0) {
-        f -= mUnk_1d8->mUnk_58.z;
+        f -= mUnk_1d8->mAngles.z;
     }
     if (mDrawImp.mScaleX < 0) {
         mDrawImp.func_ov003_0210a200_inline(-f);
@@ -108,7 +108,7 @@ void CSkyActor::Draw() {
     s32 l = (mMover.mPosition.mY + MUL_FIXED12_ROUNDED(m[1], i) + MUL_FIXED12_ROUNDED(m[3], j)) >> 0xc;
     mDrawImp.UpdateDrawParams(k, l, CActor::GetSortKey(), c, d, 1);
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8 != 0) {
-        mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &k, &l);
+        mUnk_1d8->ProjectToScreen(&mUnk_1dc, &k, &l);
         s32 n = func_ov003_0210a634(&mUnk_1dc);
         if (n <= 0) {
             return;
@@ -146,14 +146,14 @@ s32 CSkyEnemyObject::func_ov003_0210a658(Vec3 *a1) {
     if ((mUnk_1e8 & 0x100) != 0) {
         return -a1->z;
     }
-    return mUnk_1d8->func_ov003_02100998(a1);
+    return mUnk_1d8->GetFlatDepthFromTarget(a1);
 }
 
 s32 CSkyActor::func_ov003_0210a67c(Vec3 *a1) {
     if ((mUnk_1e8 & 0x100) != 0) {
         return 0xa646e - a1->z;
     }
-    return mUnk_1d8->func_ov003_02100968(a1);
+    return mUnk_1d8->GetViewDepth(a1);
 }
 
 void CSkyActor::func_ov003_0210a6ac(s32 a1, s32 a2) {
@@ -170,7 +170,7 @@ void CSkyActor::func_ov003_0210a704() {
     s32 sp4;
     s32 sp0;
 
-    mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &sp4, &sp0);
+    mUnk_1d8->ProjectToScreen(&mUnk_1dc, &sp4, &sp0);
     SetPositionXY(sp4 << 0xc, sp0 << 0xc);
 }
 
@@ -183,7 +183,7 @@ void CSkyActor::func_ov003_0210a74c(Vec2 *a1, Vec2 *a2) {
     s32 v6;
     s32 v7;
     s32 v2;
-    Unkov003_02122cd8 *v1;
+    SkyCamera *v1;
     struct UnkS32x4 sp8;
     s32 sp4;
     s32 sp0;
@@ -191,7 +191,7 @@ void CSkyActor::func_ov003_0210a74c(Vec2 *a1, Vec2 *a2) {
     v1 = mUnk_1d8;
     v2 = mUnk_20c;
     if (v1 && (mUnk_1e8 & 8) != 0) {
-        v2 -= v1->mUnk_58.z;
+        v2 -= v1->mAngles.z;
     }
     func_02070dfc(&sp8, FX_SinCosTable_[(u16) v2 >> 4 << 1], FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
     v6 = mUnk_200 + mAnimPlayer.mOffset.mX;
@@ -199,7 +199,7 @@ void CSkyActor::func_ov003_0210a74c(Vec2 *a1, Vec2 *a2) {
     v6 += a1->mX;
     v7 += a1->mY;
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8) {
-        mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &sp4, &sp0);
+        mUnk_1d8->ProjectToScreen(&mUnk_1dc, &sp4, &sp0);
         a2->mX = sp4 << 0xc;
         a2->mY = sp0 << 0xc;
         v8 = func_ov003_0210a634(&mUnk_1dc);
@@ -272,7 +272,7 @@ s32 CSkyActor::CDrawPers::func_v2(s32 a1, Vec2 *a2) {
     v8 = mUnk_1c;
     G3_Scale(v8, v8, 0x1000);
     v9 = (CSkyActor *) mUnk_0c;
-    if ((v9->mUnk_1e8 & 0x40) != 0 && (v10 = (u16) (0x2aaa - v9->mUnk_1d8->mUnk_58.x)) != 0) {
+    if ((v9->mUnk_1e8 & 0x40) != 0 && (v10 = (u16) (0x2aaa - v9->mUnk_1d8->mAngles.x)) != 0) {
         MultRotationX(FX_SinCosTable_[v10 >> 4 << 1], FX_SinCosTable_[(v10 >> 4 << 1) + 1]);
     }
     return v4;

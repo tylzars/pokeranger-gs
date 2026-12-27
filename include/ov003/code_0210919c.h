@@ -24,11 +24,11 @@ public:
         mUnk_17 = a1;
         mUnk_14 = 0;
     }
-    virtual void func_v0(CStaffrollContext *a1);
+    virtual void Enter(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void Draw();
-    virtual void func_v4();
-    virtual void func_v5(class CSkyContext *a1);
+    virtual void UpdateAfterVBlank();
+    virtual void Leave(class CSkyContext *a1);
     s32 func_ov003_02109744(CSkyContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
 
     /* 04 */ struct LoadedMessageFile *mUnk_04;

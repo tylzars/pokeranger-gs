@@ -26,7 +26,7 @@
 #include "ov003/code_02118c30.h"
 
 class IDrawableListener;
-struct Unkov003_02102218B;
+struct TexturePaletteView;
 struct Unk020b617c_52;
 struct Unk01ff8050B;
 struct LoadedMessageFile;
@@ -35,34 +35,37 @@ class CSkyContext;
 class CStaffrollContext;
 class CSkyCaptureContext;
 class CSkyEnemyObject;
-struct Unkov003_02115bac;
+struct SkyObjMessageView;
 struct Unkov003_0211617c;
-struct Unkov003_02122cd8;
+struct SkyCamera;
 
 class CSkyEnvEffectManage;
 class CSkyShotObjectManage;
 
+// CSkyColorFilter.mFlags
+#define SKY_FILTER_ON 1
+#define SKY_FILTER_FADE_DONE 2
 class CSkyColorFilter : public CDrawable {
 public:
     CSkyColorFilter();
     virtual ~CSkyColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_ov003_02101e2c(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov003_02101e64(s32 a1);
-    void func_ov003_02101ef8();
+    void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
+    void UpdateFade(s32 a1);
+    void AddToRenderer();
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 0c */ s32 mFlags;
+    /* 10 */ u16 mColor;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 14 */ s32 mAlpha;
+    /* 18 */ s32 mStartAlpha;
+    /* 1c */ s32 mGoalAlpha;
+    /* 20 */ s32 mFadeFrameCount;
+    /* 24 */ s32 mFadeFrames;
 };
 
-struct Unkov003_02115bac {
+struct SkyObjMessageView {
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ u8 pad_04[0xac];
     /* 0b0 */ s32 mUnk_b0;
@@ -88,92 +91,113 @@ struct Unkov003_02115bac {
     /* 230 */ s32 mUnk_230;
 };
 
+// CSkyContext.mState and mNextState
+#define SKY_STATE_NONE 0
+#define SKY_STATE_NORMAL 1
+#define SKY_STATE_CAPTURE 2
+#define SKY_STATE_CAPTURE_BEFORE 3
+#define SKY_STATE_CAPTURE_AFTER 4
+#define SKY_STATE_EVENT_FLIGHT 5
+#define SKY_STATE_EXIT 6
+#define SKY_STATE_MENU 7
+#define SKY_STATE_CAPTURE_ADD_BROWSER 8
+// CSkyContext.mMode
+#define SKY_MODE_SKY 0
+#define SKY_MODE_GAME 1
+#define SKY_MODE_STAFFROLL 2
 class CSkyContext {
 public:
-    void func_ov003_02101ba4();
-    CSkyContext() : mUnk_e40(0), mUnk_e44(0), mUnk_e48(0x4bd), mUnk_e4c(-1), mUnk_e50(-1), mUnk_2274(0), mUnk_23b0(0) {}
+    void StoreGaugeValue();
+    CSkyContext()
+        : mState(SKY_STATE_NONE), mNextState(SKY_STATE_NONE), mFlags(0x4bd), mNextSceneId(-1), mExitSceneId(-1),
+          mMessageFileCount(0), mCaptureContext(NULL) {}
     ~CSkyContext();
-    void func_ov003_02101a88();
-    virtual void func_v0(class CScene *a1);
-    virtual void func_v1(s32 a1);
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual class CSkyState *func_v6(s32 a1);
-    virtual void func_v7();
+    void UpdateShake();
+    virtual void Init(class CScene *a1);
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void UpdateAfterDraw();
+    virtual void UpdateAfterVBlank();
+    virtual void Term();
+    virtual class CSkyState *GetState(s32 a1);
+    virtual void DrawObjects();
     virtual void InitBase(class CScene *a1);
-    void func_ov003_0210199c(void *a1);
-    void func_ov003_021019cc();
-    void func_ov003_02101b48(s32 a1);
-    void func_ov003_02101bc8();
-    void func_ov003_02101c00();
-    void func_ov003_02101c50();
-    void func_ov003_02101d48(s32 a1);
+    void SetUnusedString(void *a1);
+    void ClearUnusedString();
+    void AddActorDataId(s32 a1);
+    void LoadObjFiles();
+    void UploadObjFiles();
+    void UnloadObjFiles();
+    void DeleteActorData(s32 a1);
 
-    /* 0004 */ struct Camera mUnk_04;
-    /* 0018 */ CSkyPlayer mUnk_18;
-    /* 0cfc */ CSkyColorFilter mUnk_cfc;
-    /* 0d24 */ struct Unkov003_0210baec mUnk_d24;
-    /* 0df4 */ CSkyUpper mUnk_df4;
-    /* 0e08 */ CActorDataManage mUnk_e08;
-    /* 0e40 */ s32 mUnk_e40;
-    /* 0e44 */ s32 mUnk_e44;
-    /* 0e48 */ s32 mUnk_e48;
-    /* 0e4c */ s32 mUnk_e4c;
-    /* 0e50 */ s32 mUnk_e50;
-    /* 0e54 */ class CSkyEnvEffectManage *mUnk_e54;
-    /* 0e58 */ class CSkyEnemyObjectManage *mUnk_e58;
-    /* 0e5c */ class CSkyShotObjectManage *mUnk_e5c;
-    /* 0e60 */ UnkStruct_02113da0 mUnk_e60;
-    /* 128c */ UnkStruct_ov003_02114138 mUnk_128c;
-    /* 1f70 */ struct Unkov003_02115698 mUnk_1f70;
-    /* 1fd0 */ struct Unkov003_0210566c mUnk_1fd0;
-    /* 2228 */ struct Unkov003_0211617c *mUnk_2228;
-    /* 222c */ s32 mUnk_222c;
-    /* 2230 */ u8 mUnk_2230[0x20];
-    /* 2250 */ s32 mUnk_2250;
-    /* 2254 */ s32 mUnk_2254[8];
-    /* 2274 */ s32 mUnk_2274;
-    /* 2278 */ struct LoadedMessageFile *mUnk_2278;
-    /* 227c */ s16 mUnk_227c;
-    /* 227e */ s16 mUnk_227e;
-    /* 2280 */ s32 mUnk_2280;
-    /* 2284 */ s32 mUnk_2284[32];
-    /* 2304 */ s32 mUnk_2304;
-    /* 2308 */ Vec2 mUnk_2308;
-    /* 2310 */ Vec2 mUnk_2310[4];
-    /* 2330 */ s32 mUnk_2330;
-    /* 2334 */ s32 mUnk_2334;
-    /* 2338 */ ObjFiles mUnk_2338;
-    /* 23b0 */ CSkyCaptureContext *mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ s32 mUnk_23cc;
+    /* 0004 */ struct Camera mCamera;
+    /* 0018 */ CSkyPlayer mPlayer;
+    /* 0cfc */ CSkyColorFilter mColorFilter;
+    /* 0d24 */ struct Unkov003_0210baec mBackground;
+    /* 0df4 */ CSkyUpper mUpper;
+    /* 0e08 */ CActorDataManage mActorDataManage;
+    /* 0e40 */ s32 mState;
+    /* 0e44 */ s32 mNextState;
+// Bits: 1 parts update, 2 own player not loaded yet, 4 gauge shown, 0x40 shake, 0x200 next normal state keeps the
+    // sounds 8 / 0x10 the sky game control moves the camera pitch / yaw, 0x20 it also rolls in a turn, 0x80 player can
+// be hit
+    /* 0e48 */ s32 mFlags;
+    /* 0e4c */ s32 mNextSceneId;
+    /* 0e50 */ s32 mExitSceneId;
+    /* 0e54 */ class CSkyEnvEffectManage *mEnvEffectManage;
+    /* 0e58 */ class CSkyEnemyObjectManage *mEnemyObjectManage;
+    /* 0e5c */ class CSkyShotObjectManage *mShotObjectManage;
+    /* 0e60 */ UnkStruct_02113da0 mAreaMessage;
+    /* 128c */ UnkStruct_ov003_02114138 mControls;
+    /* 1f70 */ struct Unkov003_02115698 mCaption;
+    /* 1fd0 */ struct Unkov003_0210566c mScriptPlayer;
+    /* 2228 */ struct Unkov003_0211617c *mAreaTriggers;
+// Bits, update / draw: 1 / 2 player, 0x10 / 0x20 enemies, 4 / 8 shots, 0x40 / 0x80 effects, 0x100 / 0x200 gauge,
+// 0x1000 / 0x2000 area message, 0x4000 / 0x8000 controls; update only: 0x10000 caption, 0x80000000 area triggers
+    /* 222c */ s32 mEnableFlags;
+    /* 2230 */ u8 mUnusedString[0x20];
+    /* 2250 */ s32 mMode;
+    /* 2254 */ s32 mMessageFileIds[8];
+    /* 2274 */ s32 mMessageFileCount;
+    /* 2278 */ struct LoadedMessageFile *mLoadingMessageFile;
+    /* 227c */ s16 mShakeX;
+    /* 227e */ s16 mShakeY;
+    /* 2280 */ s32 mShakeRange;
+    /* 2284 */ s32 mActorDataIds[32];
+    /* 2304 */ s32 mActorDataIdCount;
+    /* 2308 */ Vec2 mFirstMarkerPos;
+    /* 2310 */ Vec2 mMarkerPositions[4];
+    /* 2330 */ s32 mMapFileId;
+    /* 2334 */ s32 mBackgroundFileId;
+    /* 2338 */ ObjFiles mObjFiles;
+    /* 23b0 */ CSkyCaptureContext *mCaptureContext;
+    /* 23b4 */ s32 mSelectedPlaceId;
+    /* 23b8 */ s32 mUnused23B8;
+    /* 23bc */ s32 mUnused23BC;
+    /* 23c0 */ s32 mUnused23C0;
+    /* 23c4 */ s32 mUnused23C4;
+    /* 23c8 */ s32 mUnused23C8;
+    /* 23cc */ s32 mUnused23CC;
 };
 
 class CStaffrollContext : public CSkyContext {
 public:
     CStaffrollContext() {}
-    virtual void func_v1(s32 a1);
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v7();
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void UpdateAfterDraw();
+    virtual void UpdateAfterVBlank();
+    virtual void Term();
+    virtual void DrawObjects();
     virtual void InitBase(class CScene *a1);
-    void func_ov003_02101c74();
-    void func_ov003_02101ce0();
-    struct LoadedMessageFile *func_ov003_021019e8(s32 a1);
+    void ShowControls();
+    void HideControls();
+    struct LoadedMessageFile *LoadMessageFile(s32 a1);
 
-    /* 23d0 */ struct Unkov003_02119264 mUnk_23d0;
+    /* 23d0 */ struct Unkov003_02119264 mRollText;
 };
 
-extern CSkyContext *data_ov003_02123148;
+extern CSkyContext *gCurrentSkyContext;
 class CSkyNormalState;
 extern class CSkyNormalState data_ov003_02125534;
 class CSkyCaptureState;
@@ -191,12 +215,12 @@ extern class CSkyMenuState data_ov003_021258dc;
 class CSkyCaptureAddBrowserState;
 extern class CSkyCaptureAddBrowserState data_ov003_02126264;
 
-CSkyEnemyObject *func_ov003_0210227c(s32 a0);
-s32 func_ov003_021022d4(struct UnkS32x7 *a0);
-s32 func_ov003_021022f0(struct UnkS32x7 *a0);
-s32 func_ov003_0210230c(s32 *a0);
-s32 func_ov003_02102334(struct UnkS32x7 *a0);
-s32 func_ov003_02102370(void);
-s32 func_ov003_021023a4(struct UnkS32x7 *a0);
-s32 func_ov003_0210229c(s32 *a0);
-s32 func_ov003_021023c8(s32 *a0);
+CSkyEnemyObject *FindSkyEnemyObject(s32 enemyId);
+s32 StartSkyFadeInSyscall(struct UnkS32x7 *args);
+s32 StartSkyFadeOutSyscall(struct UnkS32x7 *args);
+s32 IsFadingSyscallTwin(s32 *args);
+s32 StartColorFilterFadeSyscall(struct UnkS32x7 *args);
+s32 IsColorFilterFadingSyscall(void);
+s32 SetUnusedStringSyscall(struct UnkS32x7 *args);
+s32 GetRandomSyscallTwin(s32 *args);
+s32 RequestSkySceneSyscall(s32 *args);

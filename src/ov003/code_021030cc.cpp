@@ -41,7 +41,7 @@ s32 func_ov003_021030cc(UnkS32x7 *a0) {
 
     v1 = a0->mUnk_10 << 0xc;
     v2 = a0->mUnk_14;
-    v3 = func_ov003_0210227c(a0->mUnk_00);
+    v3 = FindSkyEnemyObject(a0->mUnk_00);
     if (v3) {
         b0.x = a0->mUnk_04 << 0xc;
         b0.y = a0->mUnk_08 << 0xc;
@@ -54,7 +54,7 @@ s32 func_ov003_021030cc(UnkS32x7 *a0) {
 s32 func_ov003_02103138(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1d4 = 1;
     }
@@ -64,7 +64,7 @@ s32 func_ov003_02103138(s32 *a0) {
 s32 func_ov003_02103158(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         return v1->mUnk_1d4 != 1;
     }
@@ -76,7 +76,7 @@ s32 func_ov003_02103188(UnkS32x7 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         v2->mUnk_76c = v1;
     }
@@ -110,7 +110,7 @@ s32 func_ov003_021031a8(struct UnkS32x7 *a0) {
     v1 = a0->mUnk_04 * 0x1000;
     v2 = a0->mUnk_08 * 0x1000;
     v3 = -(a0->mUnk_0c * 0x1000);
-    v4 = (func_ov003_0210227c(a0->mUnk_00));
+    v4 = (FindSkyEnemyObject(a0->mUnk_00));
     if (v4) {
         v4->SetPositionXY(v1, v2);
         v4->func_ov003_021031a8_setPos(v4->func_ov003_021031a8_pos(v1 - 0x80000, 0x60000 - v2, v3));
@@ -130,7 +130,7 @@ s32 func_ov003_021031a8(struct UnkS32x7 *a0) {
 s32 func_ov003_0210329c(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         if ((v1->mUnk_1e8 & 1) != 0) {
             return (v1->mUnk_1dc.x >> 0xc) + 0x80;
@@ -143,7 +143,7 @@ s32 func_ov003_0210329c(s32 *a0) {
 s32 func_ov003_021032ec(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         if ((v1->mUnk_1e8 & 1) != 0) {
             return 0x60 - (v1->mUnk_1dc.y >> 0xc);
@@ -156,9 +156,9 @@ s32 func_ov003_021032ec(s32 *a0) {
 s32 func_ov003_0210333c(s32 *a0) {
     CSkyActor *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
-        if (data_ov003_02123148->mUnk_2250 != 0) {
+        if (gCurrentSkyContext->mMode != SKY_MODE_SKY) {
             return -v1->mUnk_1dc.z >> 0xc;
         }
         return v1->mUnk_1dc.z >> 0xc;
@@ -171,7 +171,7 @@ s32 func_ov003_02103380(Vec2 *a0) {
     CSkyActor *v2;
 
     v1 = a0->mY;
-    v2 = (func_ov003_0210227c(a0->mX));
+    v2 = (FindSkyEnemyObject(a0->mX));
     if (v2) {
         v2->SetAnim(v1, 1);
     }
@@ -186,7 +186,7 @@ void CSkyActor::SetAnim(s32 a1, s32 a2) {
 s32 func_ov003_021033c4(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         if (v1->mAnimPlayer.mLoops == TRUE) {
             return v1->mAnimPlayer.mLooped;
@@ -197,8 +197,8 @@ s32 func_ov003_021033c4(s32 *a0) {
 }
 
 s32 func_ov003_02103404(UnkS32x7 *a0) {
-    data_ov003_02123148->mUnk_e58->func_ov003_0210f810(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc,
-                                                       a0->mUnk_10 << 0xc, a0->mUnk_14, -1);
+    gCurrentSkyContext->mEnemyObjectManage->func_ov003_0210f810(
+        a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10 << 0xc, a0->mUnk_14, -1);
     return 0;
 }
 
@@ -207,7 +207,7 @@ s32 func_ov003_02103460(Unkov003_02103460 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         v2->func_ov003_021119ec(v1);
     }
@@ -215,13 +215,13 @@ s32 func_ov003_02103460(Unkov003_02103460 *a0) {
 }
 
 s32 func_ov003_02103488(void) {
-    return data_ov003_02123148->mUnk_e58->mUnk_14;
+    return gCurrentSkyContext->mEnemyObjectManage->mUnk_14;
 }
 
 s32 func_ov003_021034a0(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->Enable();
     }
@@ -231,11 +231,11 @@ s32 func_ov003_021034a0(s32 *a0) {
 s32 func_ov003_021034c8(UnkS32x7 *a0, s32 a1) {
     CSkyActor *v1;
 
-    v1 = func_ov003_0210227c(a0->mUnk_00);
+    v1 = FindSkyEnemyObject(a0->mUnk_00);
     if (!v1) {
         return 0;
     }
-    struct Vec3 b0 = *data_ov003_02122cd8[0].mUnk_104;
+    struct Vec3 b0 = *gSkyCameras[0].mTarget;
     struct Vec3 b1 = v1->mUnk_1dc;
     return ComputeApproxLength(b0.x - b1.x, b0.z - b1.z) >> 0xc;
 }
@@ -243,7 +243,7 @@ s32 func_ov003_021034c8(UnkS32x7 *a0, s32 a1) {
 s32 func_ov003_02103538(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->Disable();
     }
@@ -253,7 +253,7 @@ s32 func_ov003_02103538(s32 *a0) {
 s32 func_ov003_02103560(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x10000000;
     }
@@ -263,7 +263,7 @@ s32 func_ov003_02103560(s32 *a0) {
 s32 func_ov003_02103584(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 & ~0x10000000;
     }
@@ -275,7 +275,7 @@ s32 func_ov003_021035a8(Vec2 *a0) {
     class CActor *v2;
 
     v1 = a0->mY;
-    v2 = func_ov003_0210227c(a0->mX);
+    v2 = FindSkyEnemyObject(a0->mX);
     if (v2 != 0) {
         v2->SetFacingAngle(v1);
     }
@@ -285,7 +285,7 @@ s32 func_ov003_021035a8(Vec2 *a0) {
 s32 func_ov003_021035d8(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1 && (v1->mUnk_1e8 & 1) != 0) {
         v1->func_ov003_021113a4();
         v1->mUnk_1d4 = 1;
@@ -303,7 +303,7 @@ s32 func_ov003_0210360c(UnkS32x3 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
-    v4 = (func_ov003_0210227c(v1));
+    v4 = (FindSkyEnemyObject(v1));
     if (v4) {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 0x8000000;
         v5 = (v4->GetPosition());
@@ -319,7 +319,7 @@ s32 func_ov003_02103694(Vec2 *a0) {
     class CSkyEnemyObject *v2;
 
     v1 = a0->mY;
-    v2 = func_ov003_0210227c(a0->mX);
+    v2 = FindSkyEnemyObject(a0->mX);
     if (v2 != 0) {
         v2->func_ov003_02111268(v1);
     }
@@ -329,7 +329,7 @@ s32 func_ov003_02103694(Vec2 *a0) {
 s32 func_ov003_021036bc(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->func_ov003_021112d4();
     }
@@ -341,7 +341,7 @@ s32 func_ov003_021036dc(UnkS32x7 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         v2->func_ov003_02111a94(v1, 0);
     }
@@ -353,7 +353,7 @@ s32 func_ov003_02103708(UnkS32x7 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         v2->mUnk_20c = v1;
     }
@@ -363,7 +363,7 @@ s32 func_ov003_02103708(UnkS32x7 *a0) {
 s32 func_ov003_02103730(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (!v1) {
         return 0;
     }
@@ -381,7 +381,7 @@ s32 func_ov003_02103758(struct UnkS32x7 *a0) {
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08 * 0x1000;
     v3 = a0->mUnk_0c;
-    v4 = (func_ov003_0210227c(a0->mUnk_00));
+    v4 = (FindSkyEnemyObject(a0->mUnk_00));
     if (v4) {
         v5 = v1 * 0x2200;
         spc.x = v5 / 0x100 - 0x1100 << 0xc;
@@ -399,7 +399,7 @@ s32 func_ov003_02103800(UnkS32x7 *a0) {
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
-    v3 = func_ov003_0210227c(a0->mUnk_00);
+    v3 = FindSkyEnemyObject(a0->mUnk_00);
     if (v3) {
         v3->func_ov003_02111a94(v1, v2);
     }
@@ -413,7 +413,7 @@ s32 func_ov003_02103828(UnkS32x7 *a0) {
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
-    v3 = func_ov003_0210227c(a0->mUnk_00);
+    v3 = FindSkyEnemyObject(a0->mUnk_00);
     if (v3) {
         v3->func_ov003_02111b78(v1, v2);
     }
@@ -423,7 +423,7 @@ s32 func_ov003_02103828(UnkS32x7 *a0) {
 s32 func_ov003_02103860(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x2000000;
     }
@@ -439,7 +439,7 @@ s32 func_ov003_02103884(UnkS32x7 *a0) {
     v1 = a0->mUnk_08;
     v2 = a0->mUnk_0c;
     v3 = a0->mUnk_04 << 0xc;
-    v4 = func_ov003_0210227c(a0->mUnk_00);
+    v4 = FindSkyEnemyObject(a0->mUnk_00);
     if (v4) {
         v4->func_ov003_02110c40(v3, v1, v2);
     }
@@ -449,7 +449,7 @@ s32 func_ov003_02103884(UnkS32x7 *a0) {
 s32 func_ov003_021038b4(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->func_ov003_02110c84();
     }
@@ -459,7 +459,7 @@ s32 func_ov003_021038b4(s32 *a0) {
 s32 func_ov003_021038d4(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 & ~0x180000;
     }
@@ -481,7 +481,7 @@ s32 func_ov003_021038f8(UnkS32x7 *a0) {
     v4 = a0->mUnk_04 << 0xc;
     v5 = (v1 << 0x10) / 0x168;
     v6 = (v2 << 0x10) / 0x168;
-    v7 = func_ov003_0210227c(a0->mUnk_00);
+    v7 = FindSkyEnemyObject(a0->mUnk_00);
     if (v7) {
         v7->func_ov003_02110cb4(v4, v3, v5, v6);
     }
@@ -495,7 +495,7 @@ s32 func_ov003_02103974(UnkS32x7 *a0) {
 
     v1 = a0->mUnk_08;
     v2 = a0->mUnk_04 << 0xc;
-    v3 = func_ov003_0210227c(a0->mUnk_00);
+    v3 = FindSkyEnemyObject(a0->mUnk_00);
     if (v3) {
         v3->func_ov003_02110ce8(v2, v1);
     }
@@ -505,7 +505,7 @@ s32 func_ov003_02103974(UnkS32x7 *a0) {
 s32 func_ov003_021039a0(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         return (v1->mUnk_1e8 & 0x20000) == 0;
     }
@@ -521,7 +521,7 @@ s32 func_ov003_021039d0(UnkS32x7 *a0) {
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
     v3 = (v1 << 0x10) / 0x168;
-    v4 = func_ov003_0210227c(a0->mUnk_00);
+    v4 = FindSkyEnemyObject(a0->mUnk_00);
     if (v4) {
         v4->func_ov003_02110dac(v3, v2);
     }
@@ -531,7 +531,7 @@ s32 func_ov003_021039d0(UnkS32x7 *a0) {
 s32 func_ov003_02103a1c(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (!v1) {
         return 0;
     }
@@ -543,7 +543,7 @@ s32 func_ov003_02103a48(UnkS32x7 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         v2->mAnimSpeed = v1;
     }
@@ -553,7 +553,7 @@ s32 func_ov003_02103a48(UnkS32x7 *a0) {
 s32 func_ov003_02103a68(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x4000000;
     }
@@ -563,7 +563,7 @@ s32 func_ov003_02103a68(s32 *a0) {
 s32 func_ov003_02103a8c(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 & ~0x4000000;
         v1->func_ov003_02110dac(0, 0x3c);
@@ -574,7 +574,7 @@ s32 func_ov003_02103a8c(s32 *a0) {
 s32 func_ov003_02103ac0(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 & ~0x40000000;
     }
@@ -584,7 +584,7 @@ s32 func_ov003_02103ac0(s32 *a0) {
 s32 func_ov003_02103ae4(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x40000000;
     }
@@ -596,7 +596,7 @@ s32 func_ov003_02103b08(UnkS32x7 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         v2->SetSolidColor(v1);
     }
@@ -606,7 +606,7 @@ s32 func_ov003_02103b08(UnkS32x7 *a0) {
 s32 func_ov003_02103b40(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->ClearSolidColor();
     }
@@ -616,7 +616,7 @@ s32 func_ov003_02103b40(s32 *a0) {
 s32 func_ov003_02103b68(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 & ~8;
     }
@@ -626,7 +626,7 @@ s32 func_ov003_02103b68(s32 *a0) {
 s32 func_ov003_02103b8c(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->func_ov003_021113a4();
         v1->mUnk_1d4 = 1;
@@ -638,7 +638,7 @@ s32 func_ov003_02103b8c(s32 *a0) {
 s32 func_ov003_02103bc4(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x80;
     }
@@ -648,7 +648,7 @@ s32 func_ov003_02103bc4(s32 *a0) {
 s32 func_ov003_02103be8(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 & ~0x80;
     }
@@ -660,7 +660,7 @@ s32 func_ov003_02103c0c(UnkS32x7 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         (((&v2->mUnk_a30)))->func_ov003_0210b4e0(v1);
     }
@@ -680,17 +680,17 @@ s32 func_ov003_02103c38(struct UnkS32x7 *a0) {
     sp0.mX = a0->mUnk_04 << 0xc;
     sp0.mY = v2;
     v3 = a0->mUnk_0c;
-    v4 = func_ov003_0210227c(v1);
+    v4 = FindSkyEnemyObject(v1);
     if (v4) {
-        v4->mUnk_1d8->func_ov003_021008d8(&sp0, v3, &sp14);
+        v4->mUnk_1d8->ScreenToWorld(&sp0, v3, &sp14);
         v4->func_ov003_021031a8_setPos(sp14);
     }
     return 0;
 }
 
 s32 func_ov003_02103cb4(UnkS32x7 *a0) {
-    data_ov003_02123148->mUnk_e58->func_ov003_0210f810(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc,
-                                                       a0->mUnk_10 << 0xc, a0->mUnk_14, a0->mUnk_18);
+    gCurrentSkyContext->mEnemyObjectManage->func_ov003_0210f810(
+        a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10 << 0xc, a0->mUnk_14, a0->mUnk_18);
     return 0;
 }
 
@@ -699,7 +699,7 @@ s32 func_ov003_02103d10(UnkS32x7 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v2 = FindSkyEnemyObject(a0->mUnk_00);
     if (v2) {
         v2->mUnk_1e8 = v2->mUnk_1e8 & ~0x2000000;
         v2->mFixedSortKey = v1;
@@ -710,7 +710,7 @@ s32 func_ov003_02103d10(UnkS32x7 *a0) {
 s32 func_ov003_02103d40(s32 *a0) {
     CSkyEnemyObject *v1;
 
-    v1 = func_ov003_0210227c(*a0);
+    v1 = FindSkyEnemyObject(*a0);
     if (v1) {
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x4000;
     }

@@ -34,7 +34,7 @@
 void CSkyPlayerControl::func_v0(CSkyContext *a1) {
     s32 v1;
 
-    v1 = a1->mUnk_18.mUnk_258;
+    v1 = a1->mPlayer.mUnk_258;
     if (v1 != 1 && v1 != 7 && v1 != 8) {
         return;
     }
@@ -48,12 +48,12 @@ static inline BOOL func_ov003_0210e3a4_inline(UnkStruct_ov003_02114138 *a0, s32 
 void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
     s32 d;
     s32 e;
-    struct Unkov003_02122cd8 *j;
+    struct SkyCamera *j;
     s32 c;
     UnkStruct_ov003_02114138 *b;
-    b = &a1->mUnk_128c;
+    b = &a1->mControls;
 
-    if ((a1->mUnk_18.mUnk_258 == 1 || a1->mUnk_18.mUnk_258 == 7) && mUnk_04->mUnk_2bc != 0) {
+    if ((a1->mPlayer.mUnk_258 == 1 || a1->mPlayer.mUnk_258 == 7) && mUnk_04->mUnk_2bc != 0) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             gEnvEffectManage.StopEffect(0xef, -1);
         }
@@ -113,8 +113,8 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
     }
     d = 0;
     e = 0;
-    j = data_ov003_02122cd8;
-    c = j->mUnk_58.z;
+    j = gSkyCameras;
+    c = j->mAngles.z;
     mUnk_04->mUnk_898 = 0;
     if (func_ov003_0210e3a4_inline(b, 8) == TRUE) {
         s32 f = b->mUnk_ce0;
@@ -126,7 +126,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         }
         h += g;
         mUnk_04->mUnk_262 = h;
-        mUnk_08->mUnk_58.y = h;
+        mUnk_08->mAngles.y = h;
         if (mUnk_04->mUnk_25c != 0) {
             if (mUnk_0c >= 0) {
                 s32 i = f * 0x11c7 / 100 + 0x38e;
@@ -152,7 +152,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
             }
         } else {
             mUnk_04->mUnk_898 = 1;
-            a1->mUnk_e54->mAngle = g;
+            a1->mEnvEffectManage->mAngle = g;
         }
     } else if (func_ov003_0210e3a4_inline(b, 0x10) == TRUE) {
         s32 f = b->mUnk_ce0;
@@ -164,7 +164,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         }
         h += g;
         mUnk_04->mUnk_262 = h;
-        mUnk_08->mUnk_58.y = h;
+        mUnk_08->mAngles.y = h;
         if (mUnk_04->mUnk_25c != 0) {
             if (mUnk_0c <= 0) {
                 s32 i = f * 0x11c7 / 100 + 0x38e;
@@ -190,7 +190,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
             }
         } else {
             mUnk_04->mUnk_898 = 2;
-            a1->mUnk_e54->mAngle = g;
+            a1->mEnvEffectManage->mAngle = g;
         }
     }
     if (d == 0) {
@@ -220,7 +220,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         }
     }
     mUnk_04->mUnk_20c = (u16) -mUnk_0c;
-    j->mUnk_58.z = c;
+    j->mAngles.z = c;
     if (func_ov003_0210e3a4_inline(b, 2) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;
@@ -233,9 +233,9 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         }
         gSkyToFieldIndex = b->mUnk_cdc;
         gSoundManager.StartSeqArc(0x1c8);
-        a1->mUnk_222c &= 0x7fffffff;
-        a1->mUnk_e50 = SCENE_ID_SKY_TO_FIELD;
-        a1->mUnk_1fd0.func_ov003_0210576c("descent");
+        a1->mEnableFlags &= 0x7fffffff;
+        a1->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
+        a1->mScriptPlayer.func_ov003_0210576c("descent");
     } else if (func_ov003_0210e3a4_inline(b, 0x1000) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;
@@ -245,12 +245,12 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         mUnk_1c = mUnk_20;
         mUnk_04->mUnk_25c = 0;
         mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
-        a1->mUnk_222c &= 0x7fffffff;
+        a1->mEnableFlags &= 0x7fffffff;
         if (mUnk_04->mUnk_258 == 7) {
             mUnk_04->mUnk_258 = 1;
         }
         if (func_ov003_0210e3a4_inline(b, 0x20000) == FALSE) {
-            a1->mUnk_e44 = 7;
+            a1->mNextState = SKY_STATE_MENU;
         }
     }
 }

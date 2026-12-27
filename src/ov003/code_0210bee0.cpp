@@ -133,7 +133,7 @@ void CSkyPlayer::Update(s32 a1) {
 }
 
 void CSkyPlayer::func_ov003_0210c2e8(s32 a1) {
-    if (mUnk_894 == 0) {
+    if (mUnk_894 == SKY_MODE_SKY) {
         func_ov003_0210c3ec();
     } else {
         func_ov003_0210c32c();
@@ -185,7 +185,7 @@ void CSkyPlayer::func_ov003_0210c32c() {
             }
             break;
         case 0xc:
-            ((CStaffrollContext *) data_ov003_02123148)->func_ov003_02101c74();
+            ((CStaffrollContext *) gCurrentSkyContext)->ShowControls();
             break;
         case 0xb:
             func_ov003_0210d338();
@@ -204,7 +204,7 @@ void CSkyPlayer::func_ov003_0210c32c() {
         case 9:
         case 0xa:
         default:
-            ((CStaffrollContext *) data_ov003_02123148)->func_ov003_02101ce0();
+            ((CStaffrollContext *) gCurrentSkyContext)->HideControls();
             break;
     }
     func_ov003_0210dea8();
@@ -217,10 +217,10 @@ void CSkyPlayer::func_ov003_0210c3ec() {
     CStaffrollContext *v2;
 
     v1 = mUnk_258;
-    v2 = (CStaffrollContext *) data_ov003_02123148;
+    v2 = (CStaffrollContext *) gCurrentSkyContext;
     switch (v1) {
         case 1:
-            v2->func_ov003_02101c74();
+            v2->ShowControls();
             func_ov003_0210c91c();
             func_ov003_0210ccd8();
             func_ov003_0210c5ac();
@@ -237,7 +237,7 @@ void CSkyPlayer::func_ov003_0210c3ec() {
                 mUnk_258 = 0;
                 mUnk_2bc->mUnk_1d4 = 7;
                 mUnk_25c = 0;
-                v2->mUnk_e44 = 3;
+                v2->mNextState = SKY_STATE_CAPTURE_BEFORE;
             }
             break;
         case 2:
@@ -254,7 +254,7 @@ void CSkyPlayer::func_ov003_0210c3ec() {
             if (func_ov003_0210d9d8(mUnk_2a8) == 1) {
                 mUnk_258 = 0;
             } else {
-                v2->mUnk_e54->mAngle = mUnk_278;
+                v2->mEnvEffectManage->mAngle = mUnk_278;
             }
             break;
         case 0xa:
@@ -266,7 +266,7 @@ void CSkyPlayer::func_ov003_0210c3ec() {
         case 3:
         case 4:
         default:
-            v2->func_ov003_02101ce0();
+            v2->HideControls();
             break;
     }
     func_ov003_0210c534();
@@ -550,8 +550,8 @@ void CSkyPlayer::func_ov003_0210caf0() {
     mUnk_2a8 = 0x14;
     mUnk_2a4 = 0;
     mUnk_258 = 5;
-    v2 = data_ov003_02123148;
-    v2->mUnk_222c = v2->mUnk_222c & -0x80000001;
+    v2 = gCurrentSkyContext;
+    v2->mEnableFlags = v2->mEnableFlags & -0x80000001;
 }
 
 s32 CSkyPlayer::func_ov003_0210cbb4() {
@@ -651,7 +651,7 @@ void CSkyPlayer::func_ov003_0210ce88() {
     }
     Vec3 a;
 
-    mUnk_1d8->func_ov003_021008d8(GetPosition(), mUnk_22c, &a);
+    mUnk_1d8->ScreenToWorld(GetPosition(), mUnk_22c, &a);
     Vec3 b = a;
 
     mUnk_1dc.x = b.x;
@@ -850,12 +850,12 @@ s32 CSkyPlayer::func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (mUnk_2ac != 0 && mUnk_27c == 0) {
         mUnk_27c = 0x46;
         mUnk_1e8 = mUnk_1e8 | 0x4000000;
-        v1 = (data_ov003_02123148);
-        if ((v1->mUnk_e48 & 0x40) != 0) {
+        v1 = (gCurrentSkyContext);
+        if ((v1->mFlags & 0x40) != 0) {
             mUnk_1e8 = (mUnk_1e8 | 0x10000000);
         } else {
-            *(u32 *) &v1->mUnk_e48 = *(u32 *) &v1->mUnk_e48 | 0x40;
-            v1->mUnk_2280 = 8;
+            *(u32 *) &v1->mFlags = *(u32 *) &v1->mFlags | 0x40;
+            v1->mShakeRange = 8;
             mUnk_1e8 = (mUnk_1e8 & ~0x10000000);
         }
         func_ov003_0210de04();
@@ -940,7 +940,7 @@ static inline CActor *GetIconActor(CActorIcon *icon, s32 i) {
     return i < 2 ? &icon->mIcons[i] : 0;
 }
 
-void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CActorDataManage *a2) {
+void func_ov003_0210d70c(CSkyPlayer *actor, SkyCamera *a1, CActorDataManage *a2) {
     s32 v3;
     CSkyContext *v2;
 
@@ -952,10 +952,10 @@ void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CActorDataMan
     actor->mUnk_20c = 0;
     actor->SetPositionXY(0x80000, 0x78000);
     actor->Enable();
-    v2 = data_ov003_02123148;
-    v3 = v2->mUnk_2250;
+    v2 = gCurrentSkyContext;
+    v3 = v2->mMode;
     actor->mUnk_894 = v3;
-    if (v3 == 0) {
+    if (v3 == SKY_MODE_SKY) {
         struct P2_ p = *(P2_ *) &gSkyStartParams.mStartX;
         actor->mUnk_280.x = p.x * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mUnk_280.y = 0;
@@ -965,12 +965,12 @@ void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CActorDataMan
         actor->mUnk_280.x = 0;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = 0;
-        actor->mUnk_8b4.func_ov003_0210b448(actor, &data_ov003_02122cd8[1]);
+        actor->mUnk_8b4.func_ov003_0210b448(actor, &gSkyCameras[1]);
         actor->mUnk_8b4.mUnk_1e8 |= 0x80000000;
     }
     actor->mUnk_8b4.func_ov003_0210b4e0(0x20);
     actor->mUnk_1e8 |= 0x80;
-    actor->mUnk_2c0.Setup(&v2->mUnk_e08, actor, 0, 0, 0x20000);
+    actor->mUnk_2c0.Setup(&v2->mActorDataManage, actor, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = GetIconActor(&actor->mUnk_2c0, i);
         p->mUsesFixedSortKey = 1;
@@ -1042,7 +1042,7 @@ s32 CSkyPlayer::func_ov003_0210d9d8(s32 a1) {
         mUnk_262 -= a1;
         mUnk_278 = -a1;
     }
-    mUnk_1d8->mUnk_58.y = mUnk_262;
+    mUnk_1d8->mAngles.y = mUnk_262;
     return v1;
 }
 
@@ -1079,7 +1079,7 @@ void CSkyPlayer::func_ov003_0210dae4(s32 a1, s32 a2) {
         return;
     }
     mUnk_262 = a1 + mUnk_262;
-    mUnk_1d8->mUnk_58.y = mUnk_262;
+    mUnk_1d8->mAngles.y = mUnk_262;
 }
 
 void CSkyPlayer::func_ov003_0210db94(s32 a1, s32 a2) {
@@ -1174,12 +1174,12 @@ void CSkyPlayer::func_ov003_0210dd68() {
     if (v1 == 0) {
         return;
     }
-    v2 = data_ov003_02123148;
+    v2 = gCurrentSkyContext;
     v3 = v1 - 1;
     mUnk_27c = v3;
     if (v3 == 0x3c) {
         if ((mUnk_1e8 & 0x10000000) == 0) {
-            v2->mUnk_e48 = v2->mUnk_e48 & ~0x40;
+            v2->mFlags = v2->mFlags & ~0x40;
         }
         mUnk_1e8 = mUnk_1e8 & ~0x4000000;
     }
@@ -1201,7 +1201,7 @@ void CSkyPlayer::func_ov003_0210dd68() {
 void CSkyPlayer::func_ov003_0210de04() {
     struct ActorData *v1;
 
-    v1 = data_ov003_02123148->mUnk_e08.FindData(0x18d7, -1, 5);
+    v1 = gCurrentSkyContext->mActorDataManage.FindData(0x18d7, -1, 5);
     if (v1 == 0) {
         return;
     }
@@ -1326,7 +1326,7 @@ void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
     for (i = mUnk_198 - 1; i >= 1; i--) {
         if (mUnk_10[i].mUnk_04 != 0) {
             G3_RestoreMtx(0);
-            mUnk_0c->mUnk_1d8->func_ov003_021007a8(&mUnk_10[i].mUnk_08, &sp4, &sp0);
+            mUnk_0c->mUnk_1d8->ProjectToScreen(&mUnk_10[i].mUnk_08, &sp4, &sp0);
             G3_Translate(sp4, sp0, mUnk_1a4);
             v8 = (u16) mUnk_10[i].mUnk_14 >> 4;
             G3_RotZ(FX_SinCosTable_[v8 << 1], FX_SinCosTable_[(v8 << 1) + 1]);

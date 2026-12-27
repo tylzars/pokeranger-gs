@@ -72,7 +72,7 @@ void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     if (!mUnk_04) {
         return;
     }
-    Vec3 sp8 = a1->mUnk_18.mUnk_280;
+    Vec3 sp8 = a1->mPlayer.mUnk_280;
     sp0.mX = sp8.x;
     sp0.mY = sp8.z;
     for (v2 = 0; v2 < mUnk_00; v2++) {

@@ -93,67 +93,67 @@
 #include "registers.h"
 #include "g3_inlines.h"
 
-CSkyColorFilter::CSkyColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+CSkyColorFilter::CSkyColorFilter() : mFlags(0), mColor(0), mAlpha(0) {
     mUnk_04 = -0x80000001;
 }
 
-void CSkyColorFilter::func_ov003_02101e2c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_24 = 0;
-    mUnk_20 = a3;
-    mUnk_18 = a1 << 0xc;
-    mUnk_1c = a2 << 0xc;
-    mUnk_04 = a4;
-    mUnk_0c = (mUnk_0c | 1) & ~2;
+void CSkyColorFilter::StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey) {
+    mFadeFrames = 0;
+    mFadeFrameCount = frameCount;
+    mStartAlpha = startAlpha << 0xc;
+    mGoalAlpha = goalAlpha << 0xc;
+    mUnk_04 = sortKey;
+    mFlags = (mFlags | SKY_FILTER_ON) & ~SKY_FILTER_FADE_DONE;
 }
 
-void CSkyColorFilter::func_ov003_02101e64(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CSkyColorFilter::UpdateFade(s32 frames) {
+    s32 frameCount;
+    s32 startAlpha;
+    s32 fadeFrames;
 
-    if ((mUnk_0c & 1) == 0) {
+    if ((mFlags & SKY_FILTER_ON) == 0) {
         return;
     }
-    v1 = mUnk_20;
-    if (v1 != 0) {
-        v2 = mUnk_18;
-        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
+    frameCount = mFadeFrameCount;
+    if (frameCount != 0) {
+        startAlpha = mStartAlpha;
+        mAlpha = startAlpha + mFadeFrames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    v3 = mUnk_24 + a1;
-    mUnk_24 = v3;
-    if (v3 < mUnk_20) {
+    fadeFrames = mFadeFrames + frames;
+    mFadeFrames = fadeFrames;
+    if (fadeFrames < mFadeFrameCount) {
         return;
     }
-    mUnk_24 = 0;
-    mUnk_20 = 0;
-    mUnk_14 = mUnk_1c;
-    mUnk_0c = mUnk_0c | 2;
-    if (mUnk_14 <= 0) {
-        mUnk_0c = mUnk_0c & ~1;
+    mFadeFrames = 0;
+    mFadeFrameCount = 0;
+    mAlpha = mGoalAlpha;
+    mFlags = mFlags | SKY_FILTER_FADE_DONE;
+    if (mAlpha <= 0) {
+        mFlags = mFlags & ~SKY_FILTER_ON;
     }
 }
 
-void CSkyColorFilter::func_ov003_02101ef8() {
-    if ((mUnk_0c & 1) == 0) {
+void CSkyColorFilter::AddToRenderer() {
+    if ((mFlags & SKY_FILTER_ON) == 0) {
         return;
     }
     gRenderer.AddDrawable(this);
 }
 
-s32 CSkyColorFilter::func_v2(s32 a1, Vec2 *a2) {
+s32 CSkyColorFilter::func_v2(s32 depth, Vec2 *unused) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CSkyColorFilter::func_v3(IDrawableListener *a1) {
-    if (mUnk_14 >> 0xc == 0) {
+void CSkyColorFilter::func_v3(IDrawableListener *listener) {
+    if (mAlpha >> 0xc == 0) {
         return;
     }
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = (mUnk_14 >> 0xc << 0x10) | 0xc0;
-    G3_Color(mUnk_10);
+    reg_G3_POLYGON_ATTR = (mAlpha >> 0xc << 0x10) | 0xc0;
+    G3_Color(mColor);
     G3_Begin(1);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0xc0);
@@ -161,8 +161,8 @@ void CSkyColorFilter::func_v3(IDrawableListener *a1) {
     G3_VtxXY(0x100, 0);
     G3_End();
     G3_RestoreMtx(0);
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }

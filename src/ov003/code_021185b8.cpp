@@ -97,16 +97,16 @@ void CStaffrollScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
     v1 = new CStaffrollContext;
     mUnk_14 = v1;
-    mUnk_10 = v1->func_v6(5);
-    mUnk_14->mUnk_e40 = 5;
+    mUnk_10 = v1->GetState(SKY_STATE_EVENT_FLIGHT);
+    mUnk_14->mState = SKY_STATE_EVENT_FLIGHT;
     func_ov003_02118914();
 }
 
 void CStaffrollScene::func_ov003_02118914() {
-    mUnk_14->mUnk_2250 = 2;
-    mUnk_14->func_v0(this);
-    mUnk_10->func_v0(mUnk_14);
-    mUnk_14->mUnk_e44 = 5;
+    mUnk_14->mMode = SKY_MODE_STAFFROLL;
+    mUnk_14->Init(this);
+    mUnk_10->Enter(mUnk_14);
+    mUnk_14->mNextState = SKY_STATE_EVENT_FLIGHT;
 }
 
 void CStaffrollScene::ReleaseResource() {
@@ -114,7 +114,7 @@ void CStaffrollScene::ReleaseResource() {
 
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "StaffrollScene.cpp", 0xc0, __FUNCTION__);
-    mUnk_14->func_v5();
+    mUnk_14->Term();
     v2 = mUnk_14;
     if (v2 != 0) {
         delete v2;
@@ -142,35 +142,35 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
     v1 = mUnk_10;
     v2 = -2;
     if (v1) {
-        v1->func_v6(a1, 1);
+        v1->UpdateBeforeProc(a1, 1);
     }
     v3 = mUnk_10;
     if (v3) {
         v3->Proc(a1, 1);
     }
-    a1->func_v1(1);
+    a1->Update(1);
     v4 = mUnk_10;
     if (v4) {
         v4->func_v2(a1, 1);
     }
-    s32 v5 = a1->mUnk_e44;
-    if (v5 != 0) {
-        v6 = a1->func_v6(v5);
+    s32 v5 = a1->mNextState;
+    if (v5 != SKY_STATE_NONE) {
+        v6 = a1->GetState(v5);
         v7 = mUnk_10;
         if (v6 != v7) {
             if (v7) {
-                v7->func_v5(a1);
+                v7->Leave(a1);
             }
             mUnk_10 = v6;
-            a1->mUnk_e40 = v5;
+            a1->mState = v5;
             v8 = mUnk_10;
             if (v8) {
-                v8->func_v0(a1);
+                v8->Enter(a1);
             }
         }
-        a1->mUnk_e44 = 0;
+        a1->mNextState = SKY_STATE_NONE;
     }
-    v9 = a1->mUnk_e4c;
+    v9 = a1->mNextSceneId;
     if (v9 >= 0) {
         v2 = v9;
     }
@@ -188,8 +188,8 @@ void CStaffrollScene::func_ov003_02118b80() {
     v1 = &gRenderer;
     G3X_Reset();
     v1->Reset();
-    v1->SetCamera(&mUnk_14->mUnk_04);
-    mUnk_14->func_v2();
+    v1->SetCamera(&mUnk_14->mCamera);
+    mUnk_14->Draw();
     v3 = mUnk_10;
     if (v3) {
         v3->Draw();
@@ -200,12 +200,12 @@ void CStaffrollScene::func_ov003_02118b80() {
 }
 
 void CStaffrollScene::UpdateAfterDraw() {
-    mUnk_14->func_v3();
+    mUnk_14->UpdateAfterDraw();
 }
 
 void CStaffrollScene::UpdateAfterVBlank(s32 a1) {
     if (!mUnk_14) {
         return;
     }
-    mUnk_14->func_v4();
+    mUnk_14->UpdateAfterVBlank();
 }

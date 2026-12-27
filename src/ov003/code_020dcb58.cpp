@@ -502,7 +502,7 @@ s32 CCapturePlayer::InitMultiPlayValues() {
     mLevel = 1;
     mLevelRow = gLevelTable.GetEntry(1);
     mMaxChargeLevel = 1;
-    func_ov003_020ffa44(gCurrentCaptureContext);
+    GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
     rank = gCommuData.mUnk_10a0[mPlayerIndex].mUnk_02;
     mPower = gMultiPlayLevelTable.GetPower(rank);
     mDamageCutUpgrade = gMultiPlayLevelTable.func_0205f678(rank);
@@ -747,7 +747,7 @@ s32 CCapturePlayer::UpdateBoostBits() {
     if (isSinglePlay) {
         return isSinglePlay;
     }
-    func_ov003_020ffa44(gCurrentCaptureContext);
+    GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
     bits = 0;
     iconBits = gCommuData.mIconBits;
     hasCut = (iconBits & 2) != 0;
@@ -1698,7 +1698,7 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     mParty[mPartyCount].mMaxUses = capturePokemon->mAssistUses;
     mParty[mPartyCount].mRechargeLeft = 0;
     mParty[mPartyCount].mIsRefilling = FALSE;
-    record = func_ov003_020ffa44(gCurrentCaptureContext);
+    record = GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
     rowCount = gMultiPartnerTable.mUnk_00.GetRowCount();
     for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
         row = (struct Unkov003_020dcb58T *) gMultiPartnerTable.GetEntry(rowIndex);

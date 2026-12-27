@@ -15,7 +15,7 @@ class CActorDataManage;
 #include "main/code_02012fcc.h"
 
 class IDrawableListener;
-struct Unkov003_02122cd8;
+struct SkyCamera;
 struct Unk01ff8050B;
 struct ActorData;
 class CActorDLCell;
@@ -49,7 +49,7 @@ public:
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ struct Unkov003_02122cd8 *mUnk_1e0;
+    /* 1e0 */ struct SkyCamera *mUnk_1e0;
     /* 1e4 */ struct Vec3 mUnk_1e4;
     /* 1f0 */ s32 mUnk_1f0;
     /* 1f4 */ CDrawPers mUnk_1f4;
@@ -62,7 +62,7 @@ public:
     virtual ~CSkyEnemyObjectManage() {}
     virtual void UpdateActors(s32 a1);
     virtual CActor *CreateActor();
-    void func_ov003_0210f6e0(struct Unkov003_02122cd8 *a1);
+    void func_ov003_0210f6e0(struct SkyCamera *a1);
     class CSkyEnemyObject *func_ov003_0210f810(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
     /* 14 */ s32 mUnk_14;

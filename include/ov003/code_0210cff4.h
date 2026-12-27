@@ -9,9 +9,9 @@
 class CSkyPlayer;
 struct Vec2;
 
-struct Unkov003_02122cd8;
+struct SkyCamera;
 class CActorDataManage;
 
-void func_ov003_0210d70c(CSkyPlayer *a0, Unkov003_02122cd8 *a1, CActorDataManage *a2);
+void func_ov003_0210d70c(CSkyPlayer *a0, SkyCamera *a1, CActorDataManage *a2);
 
 struct Unkov003_021044a0B;

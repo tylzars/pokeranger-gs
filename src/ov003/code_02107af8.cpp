@@ -70,20 +70,20 @@ static inline ActorAnim *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *
     return &v1[a2];
 }
 
-void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
-    param_1->mUnk_128c.func_ov003_02114a94();
+void CSkyCaptureAfterState::Enter(CStaffrollContext *param_1) {
+    param_1->mControls.func_ov003_02114a94();
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
     gCapturePokemonManage->RemoveAllPokemon();
-    param_1->mUnk_23b0->func_ov003_02117324();
-    param_1->mUnk_23b0->func_ov003_021173fc();
-    UnkStruct_02113da0 *sub = &param_1->mUnk_e60;
-    param_1->mUnk_18.mUnk_20c = 0;
+    param_1->mCaptureContext->func_ov003_02117324();
+    param_1->mCaptureContext->func_ov003_021173fc();
+    UnkStruct_02113da0 *sub = &param_1->mAreaMessage;
+    param_1->mPlayer.mUnk_20c = 0;
     CActor *actor = &sub->mUnk_1d4;
     sub->mUnk_1d4.SetPositionXY(actor->GetPosition()->mX, -0x12000);
     sub->mUnk_424 = -1;
-    param_1->mUnk_e48 |= 0x400;
-    param_1->mUnk_e48 &= ~0x2000;
+    param_1->mFlags |= 0x400;
+    param_1->mFlags &= ~0x2000;
     struct CaptureOutcome *save = &gCaptureData.mOutcome;
     SaveData *player = &gSaveData;
     Unkov003_02126550 *table = &data_ov003_02126550;
@@ -102,8 +102,8 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
         player->SetLevel(save->mRecordUpdate.mUnk_04);
         player->SetLevelPoints(save->mRecordUpdate.mUnk_00);
         player->func_0205db34(save->mRecordUpdate.mUnk_0a);
-        if (param_1->mUnk_2250 == 0) {
-            CSkyEnemyObject *partner = param_1->mUnk_18.mUnk_2bc;
+        if (param_1->mMode == SKY_MODE_SKY) {
+            CSkyEnemyObject *partner = param_1->mPlayer.mUnk_2bc;
             partner->Disable();
             player->AddPokePortId(partner->mUnk_9c4 & 0xff);
         }
@@ -118,9 +118,9 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
             }
         }
     }
-    param_1->mUnk_18.mUnk_2b0 = save->mRecordUpdate.mUnk_06;
-    param_1->mUnk_18.mUnk_2ac = save->mRecordUpdate.mUnk_05;
-    param_1->mUnk_18.func_ov003_0210d978(0);
+    param_1->mPlayer.mUnk_2b0 = save->mRecordUpdate.mUnk_06;
+    param_1->mPlayer.mUnk_2ac = save->mRecordUpdate.mUnk_05;
+    param_1->mPlayer.func_ov003_0210d978(0);
     func_ov003_02107e10()->StopSkills();
     mUnk_04 = 0;
     mUnk_08 = 0;
@@ -145,43 +145,43 @@ void CSkyCaptureAfterState::Proc(CSkyContext *param_1, s32 a2) {
             v2->SetState(PLAYER_GAUGE_STATE_SHOWN);
             v2->SetSmall(TRUE);
             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
-            ctx->mUnk_222c = 0xf3;
+            ctx->mEnableFlags = 0xf3;
         case 1: {
-            Unk020031acB pos(ctx->mUnk_18.mUnk_698);
-            Unk020031acB vel(ctx->mUnk_18.mUnk_6a0);
-            CSkyUpper *upper = &ctx->mUnk_df4;
-            if (ctx->mUnk_2250 == 0) {
+            Unk020031acB pos(ctx->mPlayer.mUnk_698);
+            Unk020031acB vel(ctx->mPlayer.mUnk_6a0);
+            CSkyUpper *upper = &ctx->mUpper;
+            if (ctx->mMode == SKY_MODE_SKY) {
                 pos.mX = 0x80000;
                 pos.mY = 0x78000;
                 upper->func_ov003_02112b74(1);
             } else {
-                *(Vec2 *) &pos = ctx->mUnk_18.mUnk_698;
-                if (ctx->mUnk_2330 != 0) {
+                *(Vec2 *) &pos = ctx->mPlayer.mUnk_698;
+                if (ctx->mMapFileId != 0) {
                     upper->func_ov003_02112b74(3);
                 } else {
                     upper->func_ov003_02112b74(2);
                 }
             }
-            ctx->mUnk_18.func_ov003_0210cff4(pos, vel, -0x3c);
-            data_ov003_02122cd8->func_ov003_021009ec(0x38e, 0x3c);
+            ctx->mPlayer.func_ov003_0210cff4(pos, vel, -0x3c);
+            gSkyCameras->StartPitchChange(0x38e, 0x3c);
             mUnk_04 = 2;
             break;
         }
         case 2:
-            v3 = data_ov003_02122cd8[0].mUnk_20 != 0;
+            v3 = gSkyCameras[0].mPitchFrameCount != 0;
             if (v3 != 0) {
                 return;
             }
-            ctx->func_ov003_02101c00();
-            if (ctx->mUnk_2250 == 0) {
-                ctx->mUnk_e44 = 1;
+            ctx->UploadObjFiles();
+            if (ctx->mMode == SKY_MODE_SKY) {
+                ctx->mNextState = SKY_STATE_NORMAL;
             } else {
-                ctx->mUnk_e44 = 5;
+                ctx->mNextState = SKY_STATE_EVENT_FLIGHT;
             }
             break;
     }
 }
 
-void CSkyCaptureAfterState::func_v5(CSkyContext *a1) {}
+void CSkyCaptureAfterState::Leave(CSkyContext *a1) {}
 
 void CSkyCaptureAfterState::Draw() {}
