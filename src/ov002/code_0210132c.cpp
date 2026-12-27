@@ -91,7 +91,7 @@ s32 CFieldPlayerControl::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     struct RideJumpPoint *v7;
     struct RideJumpPoint *v8;
 
-    data_ov002_021298b0.func_ov002_020ecc30(&mUnk_10);
+    gFieldTouchManage.SetExclusiveTouchable(&mUnk_10);
     if (a1->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
         if (a1->GetPlayer(-1)->mUnk_7f4 != 0) {
             v3 = a2 - mUnk_08->GetPosition()->mX;
@@ -138,7 +138,7 @@ s32 CFieldPlayerControl::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
 
 s32 CFieldPlayerControl::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     mUnk_24.mUnk_10 = 0;
-    data_ov002_021298b0.func_ov002_020ecc30(0);
+    gFieldTouchManage.SetExclusiveTouchable(0);
     mUnk_60 = 0;
     if (mUnk_5c >= 0x14) {
         mUnk_64 = 0;
@@ -148,7 +148,7 @@ s32 CFieldPlayerControl::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
 }
 
 void CFieldPlayerControl::func_ov002_02101680() {
-    data_ov002_021298b0.func_ov002_020ec880(&mUnk_10, 1);
+    gFieldTouchManage.Add(&mUnk_10, TRUE);
 }
 
 u16 CFieldPlayerControl::func_v0(u16 a1) {
@@ -228,11 +228,11 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
             CFieldTargetObject *o = NULL;
             for (u32 i = 0; i < n->mActorCount; i++) {
                 CFieldTargetObject *j = n->GetActor(i);
-                if (j->mEnabled && j->func_ov002_020ee90c() > 0) {
+                if (j->mEnabled && j->GetTouchRadius() > 0) {
                     Vec2 k;
                     func_ov002_0210173c_inline(k, *j->GetPosition(), b);
                     s32 l = func_ov002_0210173c_inline2(k);
-                    if (l < p && l <= f + j->func_ov002_020ee90c()) {
+                    if (l < p && l <= f + j->GetTouchRadius()) {
                         u16 m = FX_Atan2Idx(k.mY, k.mX) - g;
                         if (m <= 0x2000 || m >= 0xe000) {
                             o = j;
@@ -242,7 +242,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                 }
             }
             if (o != NULL) {
-                o->func_ov002_020ee93c(a1);
+                o->TryStartTouch(a1);
                 return 1;
             }
         }
@@ -273,7 +273,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
 }
 
 void CFieldPlayerControl::func_ov002_02101b8c(CFieldContext *a1) {
-    data_ov002_021298dc.func_ov002_020eccf0(&mUnk_24, 1);
+    gFieldButtonManage.Add(&mUnk_24, TRUE);
 }
 
 static inline s32 func_ov002_02101bac_inline3(s32 a, s32 b, s32 c) {

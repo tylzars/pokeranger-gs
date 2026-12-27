@@ -132,7 +132,7 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
         if (v2->mUnk_7f4 != 3) {
             v9 = mUnk_864;
             if (v2->func_v34(v6, v7, 0x14, v9, 0x1e, 0x10) != 0) {
-                func_ov002_020ee218(0x1d);
+                StartSeqArcByDistance(0x1d);
             }
         }
         return 1;

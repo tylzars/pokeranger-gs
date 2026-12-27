@@ -105,13 +105,13 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Vec2 *a1) {
         v4->func_ov002_020fb074();
         v4->SetPosition(a1);
         if (v5) {
-            v5->mUnk_14.mUnk_100 = 0;
-            v5->mUnk_14.func_ov002_020ec2b4(a1);
+            v5->mUnk_14.mPointCount = 0;
+            v5->mUnk_14.AddPoint(a1);
             v6 = (v5->mUnk_130 & 4) != 0;
             if (v6 == 0) {
                 v5->mUnk_130 = v5->mUnk_130 | 8;
-                sp0.mX = a1->mX + v5->mUnk_14.mUnk_110.mX;
-                sp0.mY = a1->mY + v5->mUnk_14.mUnk_110.mY;
+                sp0.mX = a1->mX + v5->mUnk_14.mLeaderOffset.mX;
+                sp0.mY = a1->mY + v5->mUnk_14.mLeaderOffset.mY;
                 v4->StartMoveBySpeed((&sp0), 0x1ccc);
                 v4->func_v5(2, 0);
             }
@@ -432,9 +432,9 @@ void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
                     v5->mUnk_12c = mUnk_18;
                     v5->mUnk_130 = 0;
                     if (mUnk_18 == 0) {
-                        v5->mUnk_14.mUnk_100 = 0;
+                        v5->mUnk_14.mPointCount = 0;
                         v4->Enable();
-                        v6 = v5->mUnk_14.mUnk_108;
+                        v6 = v5->mUnk_14.mLeader;
                         v4->SetPosition(v6->GetPosition());
                         v4->func_ov002_020fb074();
                     }
@@ -463,7 +463,7 @@ void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
         return;
     }
     v8->Enable();
-    v10 = v9->mUnk_14.mUnk_108;
+    v10 = v9->mUnk_14.mLeader;
     v8->SetPosition(v10->GetPosition());
 }
 

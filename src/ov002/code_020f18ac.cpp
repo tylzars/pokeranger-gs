@@ -33,7 +33,7 @@ void CFieldTargetObjectPokeSwitch::func_v2(s32 a1) {
 s32 CFieldTargetObjectPokeSwitch::func_v30(s32 a1) {
     func_ov002_020f1cb8();
     if (CFieldTargetObject::func_v30(a1) != 0) {
-        func_ov002_020ee218(0);
+        StartSeqArcByDistance(0);
         if (mEnabled) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }

@@ -77,7 +77,7 @@ s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
             pos.mX = -0x1000;
         }
         if (v1->func_v34(pos.mX, pos.mY, 0x14, mUnk_864, 0x1e, 0x10) != 0) {
-            func_ov002_020ee218(0x1d);
+            StartSeqArcByDistance(0x1d);
         }
         return 1;
     }

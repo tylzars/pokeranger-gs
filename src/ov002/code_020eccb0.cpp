@@ -58,120 +58,120 @@
 #include "main/code_020667e0.h"
 #include "main/code_02062d28.h"
 
-void Unkov002_020ecc38::func_ov002_020eccb0() {
-    if (mUnk_00 == 0) {
+void FieldButtonManage::Release() {
+    if (mButtonables == NULL) {
         return;
     }
-    delete[] mUnk_00;
-    mUnk_00 = 0;
+    delete[] mButtonables;
+    mButtonables = NULL;
 }
 
-void Unkov002_020ecc38::func_ov002_020eccd4() {
-    mUnk_08 = 0;
-    mUnk_0c = mUnk_04 - 1;
-    mUnk_10 = 0;
+void FieldButtonManage::Reset() {
+    mFrontCount = 0;
+    mBackIndex = mCapacity - 1;
+    mListHead = NULL;
 }
 
-s32 Unkov002_020ecc38::func_ov002_020eccf0(CFieldButtonable *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldButtonable *v4;
-    CFieldButtonable *v5;
+s32 FieldButtonManage::Add(CFieldButtonable *buttonable, BOOL isFront) {
+    BOOL isAdded;
+    s32 frontIndex;
+    s32 backIndex;
+    CFieldButtonable *nextNode;
+    CFieldButtonable *previousNode;
 
-    v1 = 0;
-    if (a2 != 0) {
-        v2 = mUnk_08;
-        if (v2 <= mUnk_0c) {
-            mUnk_08 = v2 + 1;
-            v1 = 1;
-            mUnk_00[v2] = a1;
+    isAdded = FALSE;
+    if (isFront != 0) {
+        frontIndex = mFrontCount;
+        if (frontIndex <= mBackIndex) {
+            mFrontCount = frontIndex + 1;
+            isAdded = TRUE;
+            mButtonables[frontIndex] = buttonable;
         }
     } else {
-        v3 = mUnk_0c;
-        if (v3 >= mUnk_08) {
-            mUnk_0c = v3 - 1;
-            v1 = 1;
-            mUnk_00[v3] = a1;
+        backIndex = mBackIndex;
+        if (backIndex >= mFrontCount) {
+            mBackIndex = backIndex - 1;
+            isAdded = TRUE;
+            mButtonables[backIndex] = buttonable;
         }
     }
-    if (v1 != 0) {
-        v4 = mUnk_10;
-        v5 = 0;
-        for (; v4; v4 = v4->mUnk_08) {
-            if (v4->mUnk_0c <= a1->mUnk_0c) {
+    if (isAdded != 0) {
+        nextNode = mListHead;
+        previousNode = NULL;
+        for (; nextNode; nextNode = nextNode->mUnk_08) {
+            if (nextNode->mUnk_0c <= buttonable->mUnk_0c) {
                 break;
             }
-            v5 = v4;
+            previousNode = nextNode;
         }
-        a1->mUnk_08 = v4;
-        if (!v5) {
-            mUnk_10 = a1;
+        buttonable->mUnk_08 = nextNode;
+        if (!previousNode) {
+            mListHead = buttonable;
         } else {
-            v5->mUnk_08 = a1;
+            previousNode->mUnk_08 = buttonable;
         }
     }
     return 0;
 }
 
-void Unkov002_020ecc38::func_ov002_020ecd9c(CFieldContext *a1) {
-    Unkov002_020ecc38 *v1 __attribute__((aligned(4)));
-    CPadKey *v2;
-    u16 v3;
+void FieldButtonManage::Update(CFieldContext *context) {
+    FieldButtonManage *self __attribute__((aligned(4)));
+    CPadKey *padKey;
+    u16 pressedKeys;
     u32 v4;
     u32 v5;
     u32 v6;
-    u16 v7;
-    u16 v8;
-    u16 v9;
-    u16 v10;
-    CFieldButtonable *v11;
-    IFieldButtonInputListener *v12;
-    s32 v13;
-    Unkov002_020ecc38 *v14;
+    u16 downKeys;
+    u16 releasedKeys;
+    u16 repeatKeys;
+    u16 activeKeys;
+    CFieldButtonable *buttonable;
+    IFieldButtonInputListener *listener;
+    s32 wantedKeys;
+    FieldButtonManage *manage;
 
-    v1 = this;
-    v2 = gKeyInput.GetPadKey();
-    v3 = v2->mPressed & 0x2fff;
-    v7 = v2->mDown & 0x2fff;
-    v8 = v2->mReleased & 0x2fff;
-    v9 = v2->mRepeat & 0x2fff;
-    v10 = v3 | v7 | v8 | v9;
-    if (v10 != 0) {
-        for (v11 = v1->mUnk_10; v11 && v10 != 0; v11 = v11->mUnk_08) {
-            v12 = v11->mUnk_04;
-            if (v12) {
-                v13 = v12->func_v0(v10);
-                if (v13 != 0) {
-                    if ((v3 & v13) != 0) {
-                        v3 &= ~v12->func_v1(a1, v3);
+    self = this;
+    padKey = gKeyInput.GetPadKey();
+    pressedKeys = padKey->mPressed & 0x2fff;
+    downKeys = padKey->mDown & 0x2fff;
+    releasedKeys = padKey->mReleased & 0x2fff;
+    repeatKeys = padKey->mRepeat & 0x2fff;
+    activeKeys = pressedKeys | downKeys | releasedKeys | repeatKeys;
+    if (activeKeys != 0) {
+        for (buttonable = self->mListHead; buttonable && activeKeys != 0; buttonable = buttonable->mUnk_08) {
+            listener = buttonable->mUnk_04;
+            if (listener) {
+                wantedKeys = listener->func_v0(activeKeys);
+                if (wantedKeys != 0) {
+                    if ((pressedKeys & wantedKeys) != 0) {
+                        pressedKeys &= ~listener->func_v1(context, pressedKeys);
                     }
-                    if ((v7 & v13) != 0) {
-                        v7 = (v7 & ~v12->func_v2(a1, v7));
+                    if ((downKeys & wantedKeys) != 0) {
+                        downKeys = (downKeys & ~listener->func_v2(context, downKeys));
                     }
-                    if ((v8 & v13) != 0) {
-                        v12->func_v3(a1, v7);
-                        v8 = v8 & ~v13;
+                    if ((releasedKeys & wantedKeys) != 0) {
+                        listener->func_v3(context, downKeys);
+                        releasedKeys = releasedKeys & ~wantedKeys;
                     }
-                    if ((v9 & v13) != 0) {
-                        v9 = (v9 & ~v12->func_v4(a1, v7));
+                    if ((repeatKeys & wantedKeys) != 0) {
+                        repeatKeys = (repeatKeys & ~listener->func_v4(context, downKeys));
                     }
                 }
-                v10 = v3 | v7 | v8 | v9;
+                activeKeys = pressedKeys | downKeys | releasedKeys | repeatKeys;
             }
         }
     }
-    v14 = v1;
-    v14->mUnk_08 = 0;
-    v14->mUnk_10 = 0;
+    manage = self;
+    manage->mFrontCount = 0;
+    manage->mListHead = NULL;
 }
 
 CActor *CFieldTargetObjectManage::func_v8() {
     return new CFieldTargetObject();
 }
 
-CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ecf5c(s32 a1) {
-    switch (a1) {
+CFieldTargetObject *CFieldTargetObjectManage::CreateTargetObject(s32 kind) {
+    switch (kind) {
         case 0:
         case 32:
             return new CFieldTargetObject();
@@ -243,113 +243,113 @@ CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ecf5c(s32 a1) {
     }
 }
 
-CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ed510(s32 a1) {
-    CFieldTargetObject *v1 = 0;
+CFieldTargetObject *CFieldTargetObjectManage::AddTargetObject(s32 kind) {
+    CFieldTargetObject *object = NULL;
 
-    if (mActors != 0) {
+    if (mActors != NULL) {
         for (u32 i = 0; i < mCapacity; i++) {
-            if (mActors[i] == 0) {
-                mActors[i] = func_ov002_020ecf5c(a1);
-                v1 = GetUnk08(i);
+            if (mActors[i] == NULL) {
+                mActors[i] = CreateTargetObject(kind);
+                object = GetUnk08(i);
                 mActorCount++;
                 break;
             }
         }
     }
-    return v1;
+    return object;
 }
 
-void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
-    s32 v1;
-    u32 v2;
-    CFieldTargetObject *v4;
-    u16 v5;
-    s32 v6;
-    struct CommuMapMarker *v7;
-    struct CommuMapMarker *v8;
-    s32 v9;
+void CFieldTargetObjectManage::RestoreStatesAndMarkers(CCommuDataManager *commuData) {
+    s32 markerCount;
+    u32 i;
+    CFieldTargetObject *object;
+    u16 objectId;
+    s32 kind;
+    struct CommuMapMarker *markerForX;
+    struct CommuMapMarker *markerForY;
+    s32 markerIndex;
 
     if (!mActors) {
         return;
     }
-    v1 = 0;
-    v2 = 0;
-    CCommuFieldUpper *v3 = gCommuFieldUpper;
-    for (; v2 < mCapacity; v2++) {
-        v4 = (CFieldTargetObject *) mActors[v2];
-        if (v4 && v4->mEnabled != 0) {
-            v5 = v4->mUnk_08;
-            v4->func_v29(a1->GetActorState(v5));
-            v6 = v4->mUnk_876;
-            if (v6 == 3 || v6 == 0x20) {
-                v7 = v3->GetObjectMarker(v1);
-                v7->mX = v4->GetPosition()->mX >> 0xc;
-                v8 = v3->GetObjectMarker(v1);
-                v8->mY = v4->GetPosition()->mY >> 0xc;
-                v9 = v1;
-                if (v4->mUnk_876 == 0x20) {
-                    v3->GetObjectMarker(v9)->mKind = COMMU_MARKER_ALWAYS_SHOWN;
+    markerCount = 0;
+    i = 0;
+    CCommuFieldUpper *upper = gCommuFieldUpper;
+    for (; i < mCapacity; i++) {
+        object = (CFieldTargetObject *) mActors[i];
+        if (object && object->mEnabled != 0) {
+            objectId = object->mUnk_08;
+            object->func_v29(commuData->GetActorState(objectId));
+            kind = object->mUnk_876;
+            if (kind == 3 || kind == 0x20) {
+                markerForX = upper->GetObjectMarker(markerCount);
+                markerForX->mX = object->GetPosition()->mX >> 0xc;
+                markerForY = upper->GetObjectMarker(markerCount);
+                markerForY->mY = object->GetPosition()->mY >> 0xc;
+                markerIndex = markerCount;
+                if (object->mUnk_876 == 0x20) {
+                    upper->GetObjectMarker(markerIndex)->mKind = COMMU_MARKER_ALWAYS_SHOWN;
                 } else {
-                    v3->GetObjectMarker(v9)->mKind = v5;
+                    upper->GetObjectMarker(markerIndex)->mKind = objectId;
                 }
-                v1++;
+                markerCount++;
             }
         }
     }
-    v3->SetObjectMarkerCount(v1);
+    upper->SetObjectMarkerCount(markerCount);
 }
 
-void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, CFieldContext *a2, CCommuDataManager *a3) {
-    u32 v1;
-    CFieldTargetObject *v2;
+void CFieldTargetObjectManage::UpdateLocally(s32 frames, CFieldContext *context, CCommuDataManager *commuData) {
+    u32 i;
+    CFieldTargetObject *object;
 
     if (mActors) {
-        for (v1 = 0; v1 < mCapacity; v1++) {
-            v2 = GetUnk08(v1);
-            if (v2 && v2->mEnabled != 0) {
-                v2->func_v49(a2, a3);
+        for (i = 0; i < mCapacity; i++) {
+            object = GetUnk08(i);
+            if (object && object->mEnabled != 0) {
+                object->func_v49(context, commuData);
             }
         }
     }
-    func_v6(a1);
+    func_v6(frames);
 }
 
-void CFieldTargetObject::func_v49(CFieldContext *a1, CCommuDataManager *a2) {}
+void CFieldTargetObject::func_v49(CFieldContext *context, CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, CFieldContext *a2, CCommuDataManager *a3) {
-    u32 v1;
-    CFieldTargetObject *v2;
+void CFieldTargetObjectManage::UpdateFromCommuStates(s32 frames, CFieldContext *context, CCommuDataManager *commuData) {
+    u32 i;
+    CFieldTargetObject *object;
 
     if (mActors) {
-        for (v1 = 0; v1 < mCapacity; v1++) {
-            v2 = GetUnk08(v1);
-            if (v2 && v2->mEnabled != 0) {
-                v2->func_v50(a2, a3->GetActorState((u16) v2->mUnk_08), a3);
+        for (i = 0; i < mCapacity; i++) {
+            object = GetUnk08(i);
+            if (object && object->mEnabled != 0) {
+                object->func_v50(context, commuData->GetActorState((u16) object->mUnk_08), commuData);
             }
         }
     }
-    func_v6(a1);
+    func_v6(frames);
 }
 
-void CFieldTargetObject::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObject::func_v50(CFieldContext *context, s32 commuState, CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectManage::func_ov002_020ed7fc(struct FieldCamera *a1) {
-    u32 v1;
-    CFieldTargetObject *v2;
+void CFieldTargetObjectManage::SetFieldCamera(struct FieldCamera *camera) {
+    u32 i;
+    CFieldTargetObject *object;
 
     if (!mActors) {
         return;
     }
-    v1 = 0;
-    while (v1 < mCapacity) {
-        v2 = GetUnk08(v1);
-        v1++;
-        if (v2) {
-            v2->mUnk_7c0 = a1;
+    i = 0;
+    while (i < mCapacity) {
+        object = GetUnk08(i);
+        i++;
+        if (object) {
+            object->mUnk_7c0 = camera;
         }
     }
 }
 
 void CFieldTargetObject::func_v51() {}
 
-CFieldTargetObjectManage data_ov002_021298fc;
+CFieldTargetObjectManage gFieldTargetObjectManage;

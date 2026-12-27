@@ -234,8 +234,8 @@ CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
 
 void CCommuFieldPlayerGauge::UpdateGauge(s32 a1) {
     CPlayerGauge::UpdateGauge(a1);
-    data_ov002_021298b0.func_ov002_020ec880(&mUnk_2dcc, 1);
-    data_ov002_021298dc.func_ov002_020eccf0(&mUnk_2de0, 1);
+    gFieldTouchManage.Add(&mUnk_2dcc, TRUE);
+    gFieldButtonManage.Add(&mUnk_2de0, TRUE);
 }
 
 s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {

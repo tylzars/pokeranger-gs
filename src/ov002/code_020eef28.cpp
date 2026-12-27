@@ -62,60 +62,60 @@
 
 CFieldTargetObjectSwitchOnce::CFieldTargetObjectSwitchOnce() {}
 
-void CFieldTargetObjectSwitchOnce::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    func_v30(a1);
+void CFieldTargetObjectSwitchOnce::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    func_v30(frames);
 }
 
-s32 CFieldTargetObjectSwitchOnce::func_v30(s32 a1) {
-    if (this->CFieldTargetObject::func_v30(a1) != 0) {
+s32 CFieldTargetObjectSwitchOnce::func_v30(s32 frames) {
+    if (this->CFieldTargetObject::func_v30(frames) != 0) {
         if (mEnabled) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
-        mUnk_874_0 = 0;
+        mUnk_874_0 = FALSE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectSwitchOnce::func_v33(s32 a1) {
+s32 CFieldTargetObjectSwitchOnce::func_v33(s32 seqArcIndex) {
     if (this->CFieldTargetObject::func_v33(0x1e8) != 0) {
         if (mEnabled) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
-        mUnk_874_0 = 1;
+        mUnk_874_0 = TRUE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectSwitchOnce::func_v34(s32 a1) {
+s32 CFieldTargetObjectSwitchOnce::func_v34(s32 seqArcIndex) {
     if (this->CFieldTargetObject::func_v34(-1) != 0) {
         if (mEnabled) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
-        mUnk_874_0 = 1;
+        mUnk_874_0 = TRUE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectSwitchOnce::func_v35(s32 a1) {
+s32 CFieldTargetObjectSwitchOnce::func_v35(s32 seqArcIndex) {
     if (this->CFieldTargetObject::func_v35(-1) != 0) {
         if (mEnabled) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
-        mUnk_874_0 = 1;
+        mUnk_874_0 = TRUE;
         return 1;
     }
     return 0;
 }
 
-void CFieldTargetObjectSwitchOnce::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
-    if (a2 == func_v52()) {
+void CFieldTargetObjectSwitchOnce::func_v50(CFieldContext *context, s32 commuState, CCommuDataManager *commuData) {
+    if (commuState == func_v52()) {
         return;
     }
-    switch (a2) {
+    switch (commuState) {
         case 0:
             func_v35(-1);
             break;
@@ -128,8 +128,8 @@ void CFieldTargetObjectSwitchOnce::func_v50(CFieldContext *a1, s32 a2, CCommuDat
     }
 }
 
-void CFieldTargetObjectSwitchOnce::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    func_ov002_020ef150(a1);
+void CFieldTargetObjectSwitchOnce::func_v49(CFieldContext *context, CCommuDataManager *commuData) {
+    CheckPressed(context);
 }
 
 static inline s32 func_ov002_020ef150_dist(CActor *a0, CActor *obj) {
@@ -144,33 +144,33 @@ static inline BOOL func_ov002_020ef150_valid(ActorIterator *it) {
     return it->mIndex >= 0;
 }
 
-void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(CFieldContext *ctx) {
+void CFieldTargetObjectSwitchOnce::CheckPressed(CFieldContext *context) {
     CFieldTargetObject *obj = this;
     if (obj->func_v37() != 0) {
         return;
     }
-    BOOL v2 = 0;
-    if (ctx->mCommuPlayerManage != 0) {
-        ActorIterator sp18;
-        sp18.Init(ctx->mCommuPlayerManage);
-        while (func_ov002_020ef150_valid(&sp18)) {
-            CActor *v5 = sp18.Next();
-            if (v5 && v5->mEnabled && func_ov002_020ef150_dist(obj, v5) <= 0xc000) {
-                v2 = 1;
+    BOOL isPressed = FALSE;
+    if (context->mCommuPlayerManage != NULL) {
+        ActorIterator iterator;
+        iterator.Init(context->mCommuPlayerManage);
+        while (func_ov002_020ef150_valid(&iterator)) {
+            CActor *player = iterator.Next();
+            if (player && player->mEnabled && func_ov002_020ef150_dist(obj, player) <= 0xc000) {
+                isPressed = TRUE;
                 break;
             }
         }
     } else {
-        if (func_ov002_020ef150_dist(obj, ctx->GetPlayer(v2 - 1)) <= 0xc000) {
-            v2 = 1;
+        if (func_ov002_020ef150_dist(obj, context->GetPlayer(isPressed - 1)) <= 0xc000) {
+            isPressed = TRUE;
         } else {
-            CActor *v26 = ctx->GetCompanions(-1)->mFollowers[0];
-            if (v26 && v26->mEnabled && func_ov002_020ef150_dist(obj, v26) <= 0xc000) {
-                v2 = 1;
+            CActor *companion = context->GetCompanions(-1)->mFollowers[0];
+            if (companion && companion->mEnabled && func_ov002_020ef150_dist(obj, companion) <= 0xc000) {
+                isPressed = TRUE;
             }
         }
     }
-    if (v2 == 0) {
+    if (isPressed == FALSE) {
         return;
     }
     obj->func_v33(-1);

@@ -19,42 +19,43 @@
 
 CFieldTargetObjectDoorCoupledWithSwitch::CFieldTargetObjectDoorCoupledWithSwitch() {}
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v2(s32 a1) {
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v2(s32 frames) {
     CFieldTargetObject *obj = this;
-    obj->CFieldActor::func_v2(a1);
-    obj->func_v30(a1);
+    obj->CFieldActor::func_v2(frames);
+    obj->func_v30(frames);
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 a1) {
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 frames) {
     CFieldTargetObject *obj = this;
-    if (obj->CFieldTargetObject::func_v30(a1) != 0) {
+    if (obj->CFieldTargetObject::func_v30(frames) != 0) {
         if (obj->mEnabled != 0) {
             obj->mUnk_838.mUnk_18 = obj->mUnk_838.mUnk_18 & ~2;
         }
-        obj->mUnk_874_1 = 0;
+        obj->mUnk_874_1 = FALSE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v33(s32 a1) {
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v33(s32 seqArcIndex) {
     return this->CFieldTargetObject::func_v33(0x1e9) != 0;
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v34(s32 a1) {
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v34(s32 seqArcIndex) {
     return this->CFieldTargetObject::func_v34(-1) != 0;
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v35(s32 a1) {
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v35(s32 seqArcIndex) {
     return this->CFieldTargetObject::func_v35(-1) != 0;
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(CFieldContext *context, s32 commuState,
+                                                       CCommuDataManager *commuData) {
     CFieldTargetObject *obj = this;
-    if (a2 == obj->func_v52()) {
+    if (commuState == obj->func_v52()) {
         return;
     }
-    switch (a2) {
+    switch (commuState) {
         case 0:
             obj->func_v35(-1);
             break;
@@ -67,8 +68,8 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(CFieldContext *a1, s32 a2
     }
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    func_ov002_020efa18(a1);
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v49(CFieldContext *context, CCommuDataManager *commuData) {
+    CheckCoupledSwitches(context);
 }
 
 static inline s32 id020efa18(CFieldTargetObject *target, s32 index) {
@@ -78,124 +79,125 @@ static inline s32 base020efa18(CFieldTargetObjectManage *list) {
     return list->mUnk_14;
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_ov002_020efa18(CFieldContext *a1) {
+void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext *context) {
     CFieldTargetObject *obj = this;
-    s16 v1 __attribute__((aligned(4)));
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    CFieldTargetObject *v7;
-    s32 v8;
-    s32 v9;
-    CFieldTargetObject *v10;
+    s16 linkCount __attribute__((aligned(4)));
+    s32 i;
+    s32 onCount;
+    s32 hasNext;
+    CFieldTargetObject *object;
+    s32 hasMore;
+    s32 j;
+    CFieldTargetObject *linkedSwitch;
 
     if (obj->func_v37() != 0) {
         return;
     }
-    v1 = obj->mUnk_85c;
-    CFieldTargetObjectManage *v2 = a1->mTargetObjectManage;
-    if (v1 <= 0) {
+    linkCount = obj->mUnk_85c;
+    CFieldTargetObjectManage *manage = context->mTargetObjectManage;
+    if (linkCount <= 0) {
         return;
     }
-    if (!v2) {
+    if (!manage) {
         return;
     }
-    v3 = 0;
-    v4 = 0;
-    if (v1 > 0) {
+    i = 0;
+    onCount = 0;
+    if (linkCount > 0) {
         do {
-            ActorIterator sp4;
-            sp4.Init(v2);
-            v6 = sp4.mIndex >= 0;
-            if (v6 != 0) {
+            ActorIterator iterator;
+            iterator.Init(manage);
+            hasNext = iterator.mIndex >= 0;
+            if (hasNext != 0) {
                 do {
-                    v7 = CFieldTargetObjectManage::Next(&sp4);
-                    if (v7) {
-                        s32 a = v7->mUnk_08;
-                        if (a == id020efa18(obj, v3) + base020efa18(v2)) {
-                            if (v7->func_v37() != 0) {
-                                v4++;
+                    object = CFieldTargetObjectManage::Next(&iterator);
+                    if (object) {
+                        s32 objectId = object->mUnk_08;
+                        if (objectId == id020efa18(obj, i) + base020efa18(manage)) {
+                            if (object->func_v37() != 0) {
+                                onCount++;
                                 break;
                             }
                             break;
                         }
                     }
-                    v8 = sp4.mIndex >= 0;
-                } while (v8 != 0);
+                    hasMore = iterator.mIndex >= 0;
+                } while (hasMore != 0);
             }
-            v3++;
-        } while (v3 < v1);
+            i++;
+        } while (i < linkCount);
     }
-    if (v4 != v1) {
+    if (onCount != linkCount) {
         return;
     }
     obj->func_v33(-1);
-    v9 = 0;
-    if (v1 <= 0) {
+    j = 0;
+    if (linkCount <= 0) {
         return;
     }
     do {
-        v10 = v2->FindActor(id020efa18(obj, v9) + base020efa18(v2));
-        if (v10) {
-            v10->func_v34(-1);
+        linkedSwitch = manage->FindActor(id020efa18(obj, j) + base020efa18(manage));
+        if (linkedSwitch) {
+            linkedSwitch->func_v34(-1);
         }
-        v9++;
-    } while (v9 < v1);
+        j++;
+    } while (j < linkCount);
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
+                                                       u16 value5) {
     CFieldTargetObject *obj = this;
-    CActor *v1;
-    CActor *v2;
+    CActor *shadow;
+    CActor *otherShadow;
 
-    obj->CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    obj->CFieldTargetObject::func_v48(kind, value1, value2, value3, value4, value5);
     if (obj->mEnabled != 0) {
         obj->mUnk_838.mUnk_18 = obj->mUnk_838.mUnk_18 | 2;
     }
-    obj->mUnk_874_1 = 1;
+    obj->mUnk_874_1 = TRUE;
     if (obj->mEnabled != 0) {
         obj->mUnk_818.mUnk_18 = obj->mUnk_818.mUnk_18 & ~2;
     }
-    obj->mUnk_874_0 = 0;
-    if (a1 != 0x21) {
+    obj->mUnk_874_0 = FALSE;
+    if (kind != 0x21) {
         obj->mSortOffsetY = -0x200;
-        v1 = &obj->mUnk_5e0;
-        v1->Disable();
+        shadow = &obj->mUnk_5e0;
+        shadow->Disable();
         return;
     }
-    v2 = &obj->mUnk_5e0;
-    v2->Disable();
+    otherShadow = &obj->mUnk_5e0;
+    otherShadow->Disable();
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 a1, s32 a2) {
-    s32 v1;
-    CActor *v3;
-    CActor *v4;
-    CActor *v5;
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 newState, s32 seqArcIndex) {
+    s32 state;
+    CActor *shadow;
+    CActor *enabledShadow;
+    CActor *disabledShadow;
 
-    if (CFieldTargetObject::func_v53(a1, a2) != 0) {
-        v1 = mUnk_858;
-        if (v1 == 2 || v1 == 4) {
+    if (CFieldTargetObject::func_v53(newState, seqArcIndex) != 0) {
+        state = mUnk_858;
+        if (state == 2 || state == 4) {
             if (mEnabled != 0) {
                 mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
             }
-            mUnk_874_1 = 0;
+            mUnk_874_1 = FALSE;
             if (mUnk_876 == 0x21) {
                 mSortOffsetY = -0x200;
-                v3 = &mUnk_5e0;
-                v3->Disable();
+                shadow = &mUnk_5e0;
+                shadow->Disable();
             }
         } else {
             if (mEnabled != 0) {
                 mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
             }
-            mUnk_874_1 = 1;
+            mUnk_874_1 = TRUE;
             if (mUnk_876 == 0x21) {
                 mSortOffsetY = 0;
-                v4 = &mUnk_5e0;
-                v4->Enable();
-                v5 = &mUnk_5e0;
-                v5->Disable();
+                enabledShadow = &mUnk_5e0;
+                enabledShadow->Enable();
+                disabledShadow = &mUnk_5e0;
+                disabledShadow->Disable();
             }
         }
         return 1;

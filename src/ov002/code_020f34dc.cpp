@@ -120,7 +120,7 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
         if (v5->mUnk_7f4 != 3) {
             v11 = mUnk_864;
             if (v5->func_v34(v8, v9, 0x14, v11, 0x1e, 0x10) != 0) {
-                func_ov002_020ee218(0x1d);
+                StartSeqArcByDistance(0x1d);
             }
         }
         return 1;

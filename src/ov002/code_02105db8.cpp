@@ -142,7 +142,7 @@ void CFieldNpc::func_v2(s32 a1) {
     if (AbsValue(p.mY - GetPosition()->mY) >= 0xa0000) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ec880(&mTouchable, 1);
+    gFieldTouchManage.Add(&mTouchable, TRUE);
 }
 
 void CFieldNpc::SetTouchRect(s32 a1, s32 a2, s16 a3, s16 a4) {

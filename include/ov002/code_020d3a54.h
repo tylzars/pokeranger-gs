@@ -69,12 +69,12 @@ public:
 struct Unkov002_020ec7a8 {
     Unkov002_020ec7a8();
     ~Unkov002_020ec7a8();
-    void func_ov002_020ec7d0(s32 a1);
-    void func_ov002_020ec834();
-    void func_ov002_020ec858();
-    s32 func_ov002_020ec880(CFieldTouchable *a1, s32 a2);
-    void func_ov002_020ec92c(CFieldContext *a1);
-    void func_ov002_020ecc30(CFieldTouchable *a1);
+    void Init(s32 a1);
+    void Release();
+    void Reset();
+    s32 Add(CFieldTouchable *a1, BOOL a2);
+    void Update(CFieldContext *a1);
+    void SetExclusiveTouchable(CFieldTouchable *a1);
 
     /* 00 */ CFieldTouchable **mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -124,6 +124,6 @@ public:
     /* a8 */ s32 mUnk_a8;
 };
 
-extern struct Unkov002_020ec7a8 data_ov002_021298b0;
+extern struct Unkov002_020ec7a8 gFieldTouchManage;
 
 void DeleteFieldContext(void);

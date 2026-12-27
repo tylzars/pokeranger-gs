@@ -128,7 +128,7 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 
         }
         if (v2->func_v34(0, 0, v1, 2, v1, 0x800) != 0) {
             if (a1->GetGauge(-1) != 0) {
-                func_ov002_020ee218(0x1df);
+                StartSeqArcByDistance(0x1df);
                 mUnk_930 = 1;
             }
         }

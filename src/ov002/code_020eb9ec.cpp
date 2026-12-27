@@ -34,11 +34,11 @@
 #include "ov002/code_020d6408_types.h"
 
 CFieldPartyNpc::CFieldPartyNpc() {
-    mFollowTrail.mUnk_100 = 0;
-    mFollowTrail.mUnk_108 = 0;
-    mFollowTrail.mUnk_10c = 0;
-    mFollowTrail.mUnk_110.mX = 0;
-    mFollowTrail.mUnk_110.mY = 0;
+    mFollowTrail.mPointCount = 0;
+    mFollowTrail.mLeader = NULL;
+    mFollowTrail.mFollowedActor = NULL;
+    mFollowTrail.mLeaderOffset.mX = 0;
+    mFollowTrail.mLeaderOffset.mY = 0;
     mUnk_a1c = 0;
     mUnk_a20 = 0;
     mUnk_a24 = 0;
@@ -48,49 +48,50 @@ static inline Unk020031acB CFieldPartyNpc_func_v2_delta(const Vec2 &a0, const Ve
     return Unk020031acB((a0.mX >> 0xc) - (a1.mX >> 0xc), (a0.mY >> 0xc) - (a1.mY >> 0xc));
 }
 
-void CFieldPartyNpc::func_v2(s32 a1) {
-    CFieldContext *v1;
-    s32 v2;
-    Vec2 *v3;
-    Vec2 *v4;
-    s32 v5;
-    s32 v6;
-    s32 v8;
-    CFieldPlayer *v9;
-    struct Vec2 *v12;
-    CFieldContext *v13;
-    s32 v14;
+void CFieldPartyNpc::func_v2(s32 frames) {
+    CFieldContext *context;
+    BOOL isStanding;
+    Vec2 *position;
+    Vec2 *leaderPosition;
+    s32 reach;
+    s32 distanceY;
+    s32 flags;
+    CFieldPlayer *player;
+    struct Vec2 *followedPosition;
+    CFieldContext *fieldContext;
+    s32 playerSpeed;
 
-    v1 = gFieldContext;
+    context = gFieldContext;
     mUnk_a20 = mUnk_a20 & ~3;
-    v2 = 0;
+    isStanding = FALSE;
     if (mUnk_a1c == 1) {
         mUnk_a20 = mUnk_a20 & ~4;
-        v3 = GetPosition();
-        v4 = mFollowTrail.func_ov002_020ec5a4(mFollowTrail.mUnk_108);
-        v5 = a1 + (a1 << 1);
-        v6 = v3->mY - v4->mY;
-        if (AbsValue(v3->mX - v4->mX) < (u32) (v5 << 0xc) && AbsValue(v6) < (u32) (v5 << 0xc)) {
+        position = GetPosition();
+        leaderPosition = mFollowTrail.GetActorPosition(mFollowTrail.mLeader);
+        reach = frames + (frames << 1);
+        distanceY = position->mY - leaderPosition->mY;
+        if (AbsValue(position->mX - leaderPosition->mX) < (u32) (reach << 0xc) &&
+            AbsValue(distanceY) < (u32) (reach << 0xc)) {
             Disable();
             mUnk_a20 = mUnk_a20 | 2;
         } else {
-            StartMoveBySpeed(v4, 0x3000);
+            StartMoveBySpeed(leaderPosition, 0x3000);
         }
     } else {
-        if (v1 && v1->mStateId != 7) {
-            if (mFollowTrail.mUnk_108 == 0) {
+        if (context && context->mStateId != 7) {
+            if (mFollowTrail.mLeader == NULL) {
                 data_ov002_02129858.func_ov002_020eb798(this);
             }
-            if (mFollowTrail.func_ov002_020ec788() == 0) {
-                if (mFollowTrail.func_ov002_020ec5d8(this, 0x1ccc) == 1) {
-                    v2 = 1;
-                    v8 = mUnk_a20 | 1;
-                    mUnk_a20 = v8;
-                    if ((v8 & 4) != 0) {
+            if (mFollowTrail.IsLeaderMoving() == 0) {
+                if (mFollowTrail.MoveTowardLeader(this, 0x1ccc) == TRUE) {
+                    isStanding = TRUE;
+                    flags = mUnk_a20 | 1;
+                    mUnk_a20 = flags;
+                    if ((flags & 4) != 0) {
                         mUnk_a20 = mUnk_a20 & ~4;
-                        v9 = v1->GetPlayer(v2 - 2);
-                        if (v9) {
-                            SetFacingAngle(v9->mFacingAngle);
+                        player = context->GetPlayer(isStanding - 2);
+                        if (player) {
+                            SetFacingAngle(player->mFacingAngle);
                         }
                     }
                 } else {
@@ -98,71 +99,74 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 }
             } else {
                 mUnk_a20 = mUnk_a20 & ~4;
-                Unk020031acB sp14 = *GetPosition();
-                Vec2 spc;
-                v12 = mFollowTrail.func_ov002_020ec5a4(mFollowTrail.mUnk_10c);
-                mFollowTrail.func_ov002_020ec2b4(v12);
-                if (ComputeApproxLength(v12->mX - sp14.mX, v12->mY - sp14.mY) > 0x1f800) {
-                    v13 = gFieldContext;
-                    v14 = v13->GetPlayer(-1)->mUnk_7f8;
-                    if (v14 == 0) {
-                        v14 = 0x1ccc;
+                Unk020031acB startPosition = *GetPosition();
+                Vec2 nextPosition;
+                followedPosition = mFollowTrail.GetActorPosition(mFollowTrail.mFollowedActor);
+                mFollowTrail.AddPoint(followedPosition);
+                if (ComputeApproxLength(followedPosition->mX - startPosition.mX,
+                                        followedPosition->mY - startPosition.mY) > 0x1f800) {
+                    fieldContext = gFieldContext;
+                    playerSpeed = fieldContext->GetPlayer(-1)->mUnk_7f8;
+                    if (playerSpeed == 0) {
+                        playerSpeed = 0x1ccc;
                     }
-                    mFollowTrail.func_ov002_020ebfe0(&sp14, v12, &spc, 0x20000, (v14 + 0x800) * a1, 1);
-                    Unk020031acB delta = CFieldPartyNpc_func_v2_delta(spc, sp14);
+                    mFollowTrail.ComputeNextPosition(&startPosition, followedPosition, &nextPosition, 0x20000,
+                                                     (playerSpeed + 0x800) * frames, TRUE);
+                    Unk020031acB delta = CFieldPartyNpc_func_v2_delta(nextPosition, startPosition);
                     if (delta.mX != 0 || delta.mY != 0) {
-                        mMover.CFieldPartyNpc_func_v2_inline(spc.mX, spc.mY);
+                        mMover.CFieldPartyNpc_func_v2_inline(nextPosition.mX, nextPosition.mY);
                     }
                     func_v5(2, 0);
                 } else {
-                    v2 = 1;
+                    isStanding = TRUE;
                 }
             }
         } else {
-            mFollowTrail.mUnk_100 = 0;
+            mFollowTrail.mPointCount = 0;
         }
     }
-    if (v2 != 0) {
+    if (isStanding != 0) {
         func_v5(1, 0);
     }
-    CFieldActor::func_v2(a1);
+    CFieldActor::func_v2(frames);
     if (gFieldContext->mStateId != 1) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ec880(&mTouchable, 1);
+    gFieldTouchManage.Add(&mTouchable, TRUE);
 }
 
 void CFieldNpc::Disable() {
-    CActorEffect *v2;
+    CActorEffect *effect;
 
     mUnk_81c.mUnk_18 = mUnk_81c.mUnk_18 & ~2;
-    mEnabled = 0;
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        v2 = mUnk_5b0[v1];
-        if (v2) {
-            v2->StopEffect(0);
+    mEnabled = FALSE;
+    for (s32 i = 0; i < 4; i++) {
+        effect = mUnk_5b0[i];
+        if (effect) {
+            effect->StopEffect(0);
         }
     }
 }
 
-s32 CFieldPartyNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPartyNpc::func_v1(CFieldContext *context, s32 x, s32 y) {
     if (mUnk_a1c == 1) {
         return 1;
     }
-    if (a1->mStateId == 1 && a1->mNextStateId == 0) {
-        if (a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 || a1->GetPlayer(-1)->mUnk_7f4 == 2) {
-            if (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0) {
-                a1->SetScriptFunction(mTouchFunction, 0, 0);
-                a1->mNextStateId = 7;
-                a1->mNextStateArg = 0;
+    if (context->mStateId == 1 && context->mNextStateId == 0) {
+        if (context->GetPlayer(-1)->mUnk_7f4 == 0 || context->GetPlayer(-1)->mUnk_7f4 == 1 ||
+            context->GetPlayer(-1)->mUnk_7f4 == 2) {
+            if (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mUnk_870 == 0) {
+                context->SetScriptFunction(mTouchFunction, 0, 0);
+                context->mNextStateId = 7;
+                context->mNextStateArg = 0;
             }
         }
     }
     return 1;
 }
 
-void CFieldActor::func_ov002_020ebef0(char *a1) {
-    CopyStringUpToSize((char *) this + 0x8e4, a1, 0x20);
+void CFieldActor::SetTouchFunction(char *name) {
+    CopyStringUpToSize((char *) this + 0x8e4, name, 0x20);
 }
 
 void CFieldPartyNpc::func_v4() {

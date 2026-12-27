@@ -75,12 +75,12 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
         }
         if (mUnk_92c != 0) {
             if (g->GetPlayer(-1)->func_v34(v.mX, v.mY, 20, 5, 30, 16) != 0) {
-                func_ov002_020ee218(29);
+                StartSeqArcByDistance(29);
             }
             return;
         }
         if (g->GetPlayer(-1)->func_v34(0, 0, 60, 5, 30, 16) != 0) {
-            func_ov002_020ee218(29);
+            StartSeqArcByDistance(29);
         }
         g->func_ov002_020f09e0_inline(g->mMapId, -1, g->GetReturnPointX(), g->GetReturnPointY(),
                                       g->GetPlayer(-1)->mFacingAngle);

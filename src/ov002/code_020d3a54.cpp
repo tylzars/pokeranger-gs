@@ -144,7 +144,7 @@ void CFieldTargetLineHandle::DrawFrom(Vec2 *start) {
 }
 
 void CFieldTargetLineHandle::AddTouchable() {
-    data_ov002_021298b0.func_ov002_020ec880(&mUnk_94, 1);
+    gFieldTouchManage.Add(&mUnk_94, TRUE);
 }
 
 void CFieldTargetLineHandle::UpdateActors() {

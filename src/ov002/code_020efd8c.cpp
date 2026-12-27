@@ -29,7 +29,7 @@ CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 
 void CFieldTargetObjectBossZone::func_v2(s32 a1) {
     CActor::func_v2(a1);
-    data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
+    gFieldTouchManage.Add(&mUnk_804, TRUE);
 }
 
 s32 CFieldTargetObjectBossZone::func_v30(s32 a1) {

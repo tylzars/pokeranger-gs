@@ -30,11 +30,11 @@ public:
         mUnk_08 = -0x8000;
         mUnk_0c = -0x8000;
         mUnk_10 = 0x8000;
-        mUnk_14.mUnk_100 = 0;
-        mUnk_14.mUnk_108 = 0;
-        mUnk_14.mUnk_10c = 0;
-        mUnk_14.mUnk_110.mX = 0;
-        mUnk_14.mUnk_110.mY = 0;
+        mUnk_14.mPointCount = 0;
+        mUnk_14.mLeader = 0;
+        mUnk_14.mFollowedActor = 0;
+        mUnk_14.mLeaderOffset.mX = 0;
+        mUnk_14.mLeaderOffset.mY = 0;
         mUnk_12c = 0;
         mUnk_130 = 0;
     }
@@ -47,8 +47,8 @@ public:
         mUnk_0c = b;
     }
     void func_ov002_020eab28_inline(s32 a, s32 b) {
-        mUnk_14.mUnk_110.mX = a;
-        mUnk_14.mUnk_110.mY = b;
+        mUnk_14.mLeaderOffset.mX = a;
+        mUnk_14.mLeaderOffset.mY = b;
     }
     virtual void func_v0();
     virtual void func_v1(s32 a1, class CFieldPokemon *a2);

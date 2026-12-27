@@ -57,7 +57,7 @@ public:
         return (s8) mUnk_7b8;
     }
 
-    void func_ov002_020ebef0(char *a1);
+    void SetTouchFunction(char *a1);
     void func_ov002_020f7724(s32 a1, s32 a2);
     void func_ov002_020f7764(s32 a1, s32 a2);
     void func_ov002_020f79e4(s32 a1, s32 a2);
@@ -134,12 +134,12 @@ public:
     class CFieldTargetObject *GetUnk08(s32 i) {
         return (class CFieldTargetObject *) mActors[i];
     }
-    void func_ov002_020ed57c(class CCommuDataManager *a1);
-    void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
-    void func_ov002_020ed750(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
-    void func_ov002_020ed7fc(struct FieldCamera *a1);
-    CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
-    CFieldTargetObject *func_ov002_020ed510(s32 a1);
+    void RestoreStatesAndMarkers(class CCommuDataManager *a1);
+    void UpdateLocally(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
+    void UpdateFromCommuStates(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
+    void SetFieldCamera(struct FieldCamera *a1);
+    CFieldTargetObject *CreateTargetObject(s32 a1);
+    CFieldTargetObject *AddTargetObject(s32 a1);
 
     /* 14 */ s32 mUnk_14;
 };

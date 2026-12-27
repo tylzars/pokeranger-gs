@@ -13,7 +13,7 @@
 #include "ov002/code_02105590.h"
 #include "ov002/code_0211192c.h"
 
-extern CFieldTargetObjectManage data_ov002_021298fc;
+extern CFieldTargetObjectManage gFieldTargetObjectManage;
 extern CFieldNpcManage data_ov002_02129960;
 extern CCommuPokemonManage data_ov002_0212c590;
 extern CCommuWarpPointManage data_ov002_0212c968;

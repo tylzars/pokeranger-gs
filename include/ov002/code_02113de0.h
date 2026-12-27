@@ -10,7 +10,7 @@
 
 class CCommuWaitingRoom;
 
-extern class CFieldTargetObjectManage data_ov002_021298fc;
+extern class CFieldTargetObjectManage gFieldTargetObjectManage;
 extern CFieldNpcManage data_ov002_02129960;
 extern CCommuWarpPointManage data_ov002_0212c968;
 

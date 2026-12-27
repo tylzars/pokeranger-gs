@@ -79,8 +79,8 @@ void CFieldPartyNpcManage::func_v6(s32 a1) {
 CFieldPartyNpcManage data_ov002_02129858;
 
 static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
-    npc->mFollowTrail.mUnk_110.mX = x;
-    npc->mFollowTrail.mUnk_110.mY = y;
+    npc->mFollowTrail.mLeaderOffset.mX = x;
+    npc->mFollowTrail.mLeaderOffset.mY = y;
 }
 s32 CFieldPartyNpcManage::func_ov002_020eb56c(Vec2 *a1) {
     static Unk020031acB offsets[7] = {
@@ -116,8 +116,8 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Vec2 *a1) {
     do {
         v15 = (CFieldPartyNpc *) spc.Next();
         v14 = 0;
-        v15->mFollowTrail.mUnk_110.mX = v14;
-        v15->mFollowTrail.mUnk_110.mY = v14;
+        v15->mFollowTrail.mLeaderOffset.mX = v14;
+        v15->mFollowTrail.mLeaderOffset.mY = v14;
         v17 = v14 - 1;
         do {
             if ((v10 & (1 << v14)) != 0) {
@@ -144,13 +144,13 @@ void CFieldPartyNpcManage::func_ov002_020eb798(CFieldPartyNpc *a1) {
     s32 v3;
 
     v2 = gFieldContext->GetPlayer(-1);
-    a1->mFollowTrail.mUnk_108 = v2;
+    a1->mFollowTrail.mLeader = v2;
     v3 = (u16) a1->mUnk_08 - 1;
     if (v3 >= 0) {
         v2 = (CFieldPlayer *) FindActor(gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[v3]);
     }
-    a1->mFollowTrail.mUnk_10c = v2;
-    a1->mFollowTrail.mUnk_100 = 0;
+    a1->mFollowTrail.mFollowedActor = v2;
+    a1->mFollowTrail.mPointCount = 0;
 }
 
 s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
@@ -171,10 +171,10 @@ s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
         v3->mUnk_a20 = 0;
         if (a1 == 0) {
             v3->Enable();
-            if (!v3->mFollowTrail.mUnk_108) {
+            if (!v3->mFollowTrail.mLeader) {
                 func_ov002_020eb798(v3);
             }
-            v4 = v3->mFollowTrail.mUnk_108;
+            v4 = v3->mFollowTrail.mLeader;
             if (v4) {
                 v3->SetPosition(v4->GetPosition());
             }

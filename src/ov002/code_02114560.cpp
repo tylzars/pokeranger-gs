@@ -141,7 +141,7 @@ void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *a1) {
     mPlayer = 0;
     mUnk_2434 = gCommuFieldUpper;
     mWildPokemonManage = &data_ov002_0212c590;
-    mTargetObjectManage = &data_ov002_021298fc;
+    mTargetObjectManage = &gFieldTargetObjectManage;
     mCommuPlayerManage = &data_ov002_0212c838;
     mUnk_237c = &data_ov002_0212c968;
     mNpcManage = &data_ov002_02129960;
@@ -260,7 +260,7 @@ void CCommuWaitingRoomContext::UpdateField(s32 a1, CCommuDataManager *param_2) {
     }
     func_ov002_021157f8();
     if ((mUpdateFlags & 1) != 0) {
-        data_ov002_021298b0.func_ov002_020ec92c(this);
+        gFieldTouchManage.Update(this);
     }
     if ((mUpdateFlags & 2) != 0) {
         CCommuPlayerManage *m = &data_ov002_0212c838;

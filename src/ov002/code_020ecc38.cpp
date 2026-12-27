@@ -15,28 +15,28 @@
 #include "ov002/code_020eb434.h"
 #include "ov002/code_020e457c.h"
 
-Unkov002_020ecc38::Unkov002_020ecc38() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
+FieldButtonManage::FieldButtonManage() {
+    mButtonables = NULL;
+    mCapacity = 0;
+    mFrontCount = 0;
+    mBackIndex = 0;
+    mListHead = NULL;
 }
 
-Unkov002_020ecc38::~Unkov002_020ecc38() {}
+FieldButtonManage::~FieldButtonManage() {}
 
-void Unkov002_020ecc38::func_ov002_020ecc58(s32 a1) {
-    if (mUnk_00 != 0) {
-        delete[] mUnk_00;
-        mUnk_00 = 0;
+void FieldButtonManage::Init(s32 capacity) {
+    if (mButtonables != NULL) {
+        delete[] mButtonables;
+        mButtonables = NULL;
     }
-    mUnk_04 = a1;
-    if (a1 != 0) {
-        mUnk_00 = new CFieldButtonable *[a1];
-        mUnk_08 = 0;
-        mUnk_0c = a1 - 1;
+    mCapacity = capacity;
+    if (capacity != 0) {
+        mButtonables = new CFieldButtonable *[capacity];
+        mFrontCount = 0;
+        mBackIndex = capacity - 1;
     }
-    mUnk_10 = 0;
+    mListHead = NULL;
 }
 
-Unkov002_020ecc38 data_ov002_021298dc;
+FieldButtonManage gFieldButtonManage;

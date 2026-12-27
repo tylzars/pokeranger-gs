@@ -49,7 +49,7 @@ s32 CFieldTargetObjectMine::func_v30(s32 a1) {
             }
             break;
     }
-    data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
+    gFieldTouchManage.Add(&mUnk_804, TRUE);
     return v1 != mUnk_858;
 }
 
@@ -164,7 +164,7 @@ void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     if (v2->func_v34(spc.mX, spc.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
-    func_ov002_020ee218(0x1d);
+    StartSeqArcByDistance(0x1d);
 }
 
 s32 CFieldTargetObjectMine::func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFieldPlayer *a3) {

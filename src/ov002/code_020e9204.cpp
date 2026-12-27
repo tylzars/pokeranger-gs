@@ -71,7 +71,7 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
     mUnk_130 &= ~3;
     if (mUnk_12c == 1) {
         Vec2 *v2 = a2->GetPosition();
-        Vec2 *v3 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
+        Vec2 *v3 = mUnk_14.GetActorPosition(mUnk_14.mLeader);
         s32 v4 = a1 * 3;
         s32 v5 = v2->mX - v3->mX;
         s32 v6 = v2->mY - v3->mY;
@@ -93,8 +93,8 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
         mUnk_130 &= ~8;
         return;
     }
-    if (!mUnk_14.func_ov002_020ec788()) {
-        if (mUnk_14.func_ov002_020ec5d8(a2, 0x1ccc) == 1) {
+    if (!mUnk_14.IsLeaderMoving()) {
+        if (mUnk_14.MoveTowardLeader(a2, 0x1ccc) == TRUE) {
             struct PokeParam *v8;
             s32 v7;
 
@@ -106,7 +106,7 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
                 func_ov002_020e986c(a2, 1);
             }
             Vec2 *v9 = a2->GetPosition();
-            Vec2 *v10 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
+            Vec2 *v10 = mUnk_14.GetActorPosition(mUnk_14.mLeader);
             s32 v11 = FX_Atan2Idx(v10->mY - v9->mY, v10->mX - v9->mX);
 
             if (!a2->mIsPartner) {
@@ -118,7 +118,7 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
         func_ov002_020e986c(a2, 2);
         return;
     }
-    if (mUnk_14.mUnk_108 == mUnk_14.mUnk_10c) {
+    if (mUnk_14.mLeader == mUnk_14.mFollowedActor) {
         func_ov002_020e946c(a2, a1);
     } else {
         func_ov002_020e96cc(a2, a1);
@@ -132,11 +132,11 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
     s32 v13;
     s32 v15;
 
-    v3 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
-    mUnk_14.func_ov002_020ec2b4(v3);
+    v3 = mUnk_14.GetActorPosition(mUnk_14.mFollowedActor);
+    mUnk_14.AddPoint(v3);
     v4 = ComputeApproxLength(mUnk_08, mUnk_0c);
     if (ComputeApproxLength(v3->mX - a1->mMover.mPosition.mX, v3->mY - a1->mMover.mPosition.mY) > v4) {
-        v5 = mUnk_14.mUnk_10c;
+        v5 = mUnk_14.mFollowedActor;
         Vec2 dir = v5->mMoveDirection;
         Vec2 sp10;
         s32 x = FX_Mul(mUnk_08, dir.mX) - FX_Mul(mUnk_0c, dir.mY);
@@ -146,16 +146,16 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
         v13 = 1;
         if (data_ov002_0212981c.func_ov002_020eaec8((Vec2 *) &a1->mMover.mPosition.mX, &sp10, 0x7000, 0, v13) == 0 &&
             data_ov002_0212981c.func_ov002_020eaec8(v3, &sp10, 0x7000, 0, v13) == 0) {
-            mUnk_14.mUnk_100 = 0;
-            mUnk_14.func_ov002_020ec2b4(&sp10);
-            mUnk_14.func_ov002_020ec2b4(v3);
+            mUnk_14.mPointCount = 0;
+            mUnk_14.AddPoint(&sp10);
+            mUnk_14.AddPoint(v3);
             v13 = 0;
         }
         v15 = gFieldContext->GetPlayer(-1)->mUnk_7f8;
         if (v15 == 0) {
             v15 = 0x1ccc;
         }
-        mUnk_14.func_ov002_020ebfe0(&a1->mMover.mPosition, v3, &sp10, v4, (v15 + 0x800) * a2, v13);
+        mUnk_14.ComputeNextPosition(&a1->mMover.mPosition, v3, &sp10, v4, (v15 + 0x800) * a2, v13);
         s32 dx = (sp10.mX >> 0xc) - (a1->mMover.mPosition.mX >> 0xc);
         s32 dy = (sp10.mY >> 0xc) - (a1->mMover.mPosition.mY >> 0xc);
         if (dx != 0 || dy != 0) {
@@ -185,11 +185,11 @@ void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
     s32 v8;
     Vec2 spc;
 
-    Vec2 *v1 __attribute__((aligned(4))) = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
-    mUnk_14.func_ov002_020ec2b4(v1);
+    Vec2 *v1 __attribute__((aligned(4))) = mUnk_14.GetActorPosition(mUnk_14.mFollowedActor);
+    mUnk_14.AddPoint(v1);
     v2 = ComputeApproxLength(v1->mX - a1->mMover.mPosition.mX, v1->mY - a1->mMover.mPosition.mY);
     if (a1->mAnimId == 1) {
-        v3 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
+        v3 = mUnk_14.GetActorPosition(mUnk_14.mLeader);
         if (ComputeApproxLength(v3->mX - a1->mMover.mPosition.mX, v3->mY - a1->mMover.mPosition.mY) < v2) {
             func_ov002_020e986c(a1, 1);
             return;
@@ -202,7 +202,7 @@ void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
         if (v5 == 0) {
             v5 = 0x1ccc;
         }
-        mUnk_14.func_ov002_020ebfe0(&a1->mMover.mPosition, v1, v6, 0x1c000, (v5 + 0x800) * a2, 1);
+        mUnk_14.ComputeNextPosition(&a1->mMover.mPosition, v1, v6, 0x1c000, (v5 + 0x800) * a2, TRUE);
         s32 dy = (spc.mY >> 0xc) - (a1->mMover.mPosition.mY >> 0xc);
         s32 dx = (spc.mX >> 0xc) - (a1->mMover.mPosition.mX >> 0xc);
         if (dx != 0 || dy != 0) {

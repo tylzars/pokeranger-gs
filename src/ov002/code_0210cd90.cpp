@@ -105,7 +105,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
     mUpper = NULL;
     mUnk_2434 = gCommuFieldUpper;
     mWildPokemonManage = &data_ov002_0212c590;
-    mTargetObjectManage = &data_ov002_021298fc;
+    mTargetObjectManage = &gFieldTargetObjectManage;
     mCommuPlayerManage = &data_ov002_0212c838;
     mUnk_237c = &data_ov002_0212c968;
     mNpcManage = &data_ov002_02129960;
@@ -164,7 +164,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
         p->mUnk_8aa = i;
         p->func_ov002_0210b994(i);
         if (mUnk_5698 != NULL) {
-            CFieldTargetObject *o = mUnk_5698->func_ov002_020ed510(27);
+            CFieldTargetObject *o = mUnk_5698->AddTargetObject(27);
             o->SetData(v6, 0);
             o->Disable();
             o->SetFacingAngle(0);
@@ -239,8 +239,8 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
 }
 
 void CFieldContext::func_ov002_0210dc4c(CCommuDataManager *a1) {
-    mTargetObjectManage->func_ov002_020ed57c(a1);
-    mTargetObjectManage->func_ov002_020ed7fc(&mCamera);
+    mTargetObjectManage->RestoreStatesAndMarkers(a1);
+    mTargetObjectManage->SetFieldCamera(&mCamera);
 }
 
 void CCommuContext::ReleaseField() {
@@ -386,7 +386,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
         }
     }
     if (mUpdateFlags & 1) {
-        data_ov002_021298b0.func_ov002_020ec92c(this);
+        gFieldTouchManage.Update(this);
     }
     if (mUpdateFlags & 2) {
         func_ov002_0210dccc_inlinePlayer(&data_ov002_0212c838, a, b);
@@ -417,7 +417,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
         }
         u32 i = 0;
         if (v2) {
-            mTargetObjectManage->func_ov002_020ed6c0(a, this, b);
+            mTargetObjectManage->UpdateLocally(a, this, b);
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
                 if (p->mUnk_876 == 26) {
@@ -427,7 +427,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
                 b->SetActorState(k, (u8) p->func_v52());
             }
         } else {
-            mTargetObjectManage->func_ov002_020ed750(a, this, b);
+            mTargetObjectManage->UpdateFromCommuStates(a, this, b);
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
                 if (p->mUnk_876 == 26) {
@@ -591,8 +591,8 @@ void CCommuContext::JumpToStartPoint(s32 a1, s32 a2, CCommuDataManager *a3) {
     CommuArea *v1;
     Unk02113de0 sp0;
 
-    data_ov002_021298b0.func_ov002_020ec858();
-    data_ov002_021298dc.func_ov002_020eccd4();
+    gFieldTouchManage.Reset();
+    gFieldButtonManage.Reset();
     UnloadMap();
     MIi_CpuClearFast(0, &sp0, sizeof(sp0));
     sp0.mUnk_7c = a3;
@@ -799,7 +799,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
 
     for (s32 i = 0; i < m; i++) {
         if (a->mUnk_54 == gCommuData.mAreaObjects[i].mArea) {
-            CFieldTargetObject *p = o->func_ov002_020ed510(26);
+            CFieldTargetObject *p = o->AddTargetObject(26);
             p->mUnk_08 = x;
             x++;
             p->SetData(r, 0);
@@ -817,7 +817,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
             p->mUnk_875 = 0;
             p->mUnk_875 |= d->mFlags;
             p->mUnk_920 = d;
-            p->func_ov002_020edf6c(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
+            p->InitAreaCollision(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
             p->mUnk_870 = 0x10c;
             p->SetFacingAngle(0);
             p->func_v48(26, 0, 0, 0, 0, 7);

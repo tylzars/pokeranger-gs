@@ -105,7 +105,7 @@ s32 CFieldTargetObjectSplinterFloor::func_ov002_020f2584(CFieldContext *a1) {
             d.mX = -0x1000;
         }
         if (v1->func_v34(d.mX, d.mY, 0x14, 8, 0x1e, 0x10) != 0) {
-            func_ov002_020ee218(0x1d);
+            StartSeqArcByDistance(0x1d);
         }
         return 1;
     }

@@ -145,7 +145,7 @@ s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
             v16 = -v16;
         }
         if (v1->func_v34(v16, v17, 0x14, mUnk_94c, 0x1e, 0x10) != 0) {
-            func_ov002_020ee218(0x1d);
+            StartSeqArcByDistance(0x1d);
         }
         return 1;
     }
@@ -173,7 +173,7 @@ void CFieldTargetObjectSpout::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u
 s32 CFieldTargetObjectSpout::func_v53(s32 a1, s32 a2) {
     if (mUnk_858 != a1) {
         mUnk_858 = a1;
-        func_ov002_020ee218(a2);
+        StartSeqArcByDistance(a2);
     }
     return 0;
 }

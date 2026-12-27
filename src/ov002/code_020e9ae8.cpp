@@ -84,26 +84,26 @@ void CFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     } else if (mUnk_144 == 0) {
         mUnk_144 = 1;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(&a2->mTouchable);
+    gFieldTouchManage.SetExclusiveTouchable(&a2->mTouchable);
 }
 
 void CFieldPartnerPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {
-    if (data_ov002_021298b0.mUnk_14 != &a2->mTouchable) {
+    if (gFieldTouchManage.mUnk_14 != &a2->mTouchable) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(0);
+    gFieldTouchManage.SetExclusiveTouchable(0);
 }
 
 void CFieldPartnerPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
-    if (data_ov002_021298b0.mUnk_14 != &a2->mTouchable) {
+    if (gFieldTouchManage.mUnk_14 != &a2->mTouchable) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(0);
+    gFieldTouchManage.SetExclusiveTouchable(0);
 }
 
 void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
-    if (mUnk_14.mUnk_108->mMoveDirection.mX == 0 && mUnk_14.mUnk_108->mMoveDirection.mY == 0) {
-        func_ov002_020e9fd8(mUnk_14.mUnk_108->GetPosition());
+    if (mUnk_14.mLeader->mMoveDirection.mX == 0 && mUnk_14.mLeader->mMoveDirection.mY == 0) {
+        func_ov002_020e9fd8(mUnk_14.mLeader->GetPosition());
     }
     CFieldCompanionState::func_v1(a1, a2);
     if (a2->func_ov002_020e9be0_inline(4)) {
@@ -181,8 +181,8 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
         mUnk_134 = 0;
         mUnk_144 = 0;
     }
-    if (mUnk_14.mUnk_108->mMoveDirection.mX == 0 && mUnk_14.mUnk_108->mMoveDirection.mY == 0) {
-        a2->SetFacingAngle(mUnk_14.mUnk_108->mFacingAngle);
+    if (mUnk_14.mLeader->mMoveDirection.mX == 0 && mUnk_14.mLeader->mMoveDirection.mY == 0) {
+        a2->SetFacingAngle(mUnk_14.mLeader->mFacingAngle);
     }
 }
 
@@ -209,8 +209,8 @@ void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct Vec2 *a1) {
     Vec2 sp8;
 
     v10 = 0;
-    mUnk_14.mUnk_110.mX = v10;
-    mUnk_14.mUnk_110.mY = v10;
+    mUnk_14.mLeaderOffset.mX = v10;
+    mUnk_14.mLeaderOffset.mY = v10;
     for (; v10 < 8; v10++) {
         v12 = data_ov002_021297d0[v10].mUnk_00;
         v13 = mUnk_138;
@@ -221,8 +221,8 @@ void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct Vec2 *a1) {
         sp8.mX = a1->mX + v14;
         sp8.mY = a1->mY + v17;
         if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp8, mUnk_140, 0, 1) == 0) {
-            mUnk_14.mUnk_110.mX = v14;
-            mUnk_14.mUnk_110.mY = v17;
+            mUnk_14.mLeaderOffset.mX = v14;
+            mUnk_14.mLeaderOffset.mY = v17;
             return;
         }
     }
@@ -256,15 +256,15 @@ void FieldCompanionManage::Init(CFieldPlayer *a1, CFieldCompanionState *a2) {
     }
     v1 = mPartnerState;
     v1->func_v0();
-    mPartnerState->mUnk_14.mUnk_10c = a1;
-    mPartnerState->mUnk_14.mUnk_108 = a1;
+    mPartnerState->mUnk_14.mFollowedActor = a1;
+    mPartnerState->mUnk_14.mLeader = a1;
     mPartnerState->mUnk_10 = 0x8000;
     v2 = mPartnerState;
     v2->mUnk_08 = -0x14000;
     v2->mUnk_0c = -0x10000;
     v3 = mPartnerState;
-    v3->mUnk_14.mUnk_110.mX = 0x14000;
-    v3->mUnk_14.mUnk_110.mY = -0x6000;
+    v3->mUnk_14.mLeaderOffset.mX = 0x14000;
+    v3->mUnk_14.mLeaderOffset.mY = -0x6000;
     v4 = mPartnerState;
     v4->mUnk_130 = v4->mUnk_130 | 4;
     mFollowerCount = 0;
@@ -296,8 +296,8 @@ void FieldCompanionManage::AddFollower(CFieldPokemon *a) {
     }
     v1->func_v0();
     a->mState = v1;
-    v1->mUnk_14.mUnk_10c = (CFieldActor *) (mFollowerCount < 2 ? mLeader : (mFollowers + mFollowerCount)[-2]);
-    v1->mUnk_14.mUnk_108 = (CFieldPlayer *) mLeader;
+    v1->mUnk_14.mFollowedActor = (CFieldActor *) (mFollowerCount < 2 ? mLeader : (mFollowers + mFollowerCount)[-2]);
+    v1->mUnk_14.mLeader = (CFieldPlayer *) mLeader;
     switch (mFollowerCount) {
         case 0:
             v1->mUnk_08 = -0x14000;
@@ -322,8 +322,8 @@ void FieldCompanionManage::AddFollower(CFieldPokemon *a) {
                           Unk020031acB(-0x20000, 0x4000),   Unk020031acB(0x34000, 0x4000)};
     for (u32 i = 1; i < mFollowerCount; i++) {
         mFollowers[i]->mState->mUnk_10 = 0x8000;
-        v1->mUnk_14.mUnk_110.mX = v2[i].mX;
-        v1->mUnk_14.mUnk_110.mY = v2[i].mY;
+        v1->mUnk_14.mLeaderOffset.mX = v2[i].mX;
+        v1->mUnk_14.mLeaderOffset.mY = v2[i].mY;
     }
     data_ov002_0212981c.mUnk_14 = 0;
 }
@@ -363,9 +363,9 @@ void FieldCompanionManage::RemoveFollower(CFieldPokemon *a1) {
                 q->mUnk_08 = -0x24000;
                 q->mUnk_0c = 0x10000;
             }
-            q->mUnk_14.mUnk_10c = (CFieldActor *) mLeader;
+            q->mUnk_14.mFollowedActor = (CFieldActor *) mLeader;
         } else {
-            q->mUnk_14.mUnk_10c = mFollowers[k - 2];
+            q->mUnk_14.mFollowedActor = mFollowers[k - 2];
         }
     }
     (mFollowers + mFollowerCount)[-1] = 0;

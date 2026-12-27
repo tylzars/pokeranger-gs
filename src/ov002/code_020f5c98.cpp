@@ -74,7 +74,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
                 return;
             }
             mUnk_818.mUnk_18 |= 2;
-            func_ov002_020ee218(0xa1);
+            StartSeqArcByDistance(0xa1);
             break;
         }
         case 2: {
@@ -107,7 +107,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             if (a1->GetPlayer(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
-            func_ov002_020ee218(0x1d);
+            StartSeqArcByDistance(0x1d);
             break;
         }
     }

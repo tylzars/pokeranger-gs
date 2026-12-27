@@ -82,7 +82,7 @@ void CFieldPlayer::func_v2(s32 a1) {
         }
     }
     if (gFieldContext->mStateId == 1) {
-        data_ov002_021298b0.func_ov002_020ec880(&mTouchable, 1);
+        gFieldTouchManage.Add(&mTouchable, TRUE);
     }
     if (mUnk_880 > 0) {
         mUnk_880 -= a1;

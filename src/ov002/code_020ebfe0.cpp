@@ -17,375 +17,378 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "fx_mtx44.h"
 
-Unkov002_020ec7a8 data_ov002_021298b0;
+Unkov002_020ec7a8 gFieldTouchManage;
 
-void CFieldFollowTrail::func_ov002_020ebfe0(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3, s32 a4, s32 a5, s32 a6) {
-    struct Vec2 b8;
+void CFieldFollowTrail::ComputeNextPosition(struct Vec2 *position, struct Vec2 *followedPosition,
+                                            struct Vec2 *outPosition, s32 minGap, s32 maxStep, BOOL keepsGap) {
+    struct Vec2 nextPoint;
 
-    func_ov002_020ec3c4(a1, a2, &b8);
-    s32 v2, v1;
-    v1 = b8.mX - a1->mX;
-    v2 = b8.mY - a1->mY;
-    s32 v3 = ComputeApproxLength(v1, v2);
-    if (a6 == 1 && v3 < a5) {
-        struct Vec2 b0 = b8;
-        func_ov002_020ec3c4(&b0, a2, &b8);
-        v1 = b8.mX - a1->mX;
-        v2 = b8.mY - a1->mY;
-        v3 = ComputeApproxLength(v1, v2);
+    AdvanceNextPoint(position, followedPosition, &nextPoint);
+    s32 diffY, diffX;
+    diffX = nextPoint.mX - position->mX;
+    diffY = nextPoint.mY - position->mY;
+    s32 distance = ComputeApproxLength(diffX, diffY);
+    if (keepsGap == TRUE && distance < maxStep) {
+        struct Vec2 point = nextPoint;
+        AdvanceNextPoint(&point, followedPosition, &nextPoint);
+        diffX = nextPoint.mX - position->mX;
+        diffY = nextPoint.mY - position->mY;
+        distance = ComputeApproxLength(diffX, diffY);
     }
-    if (v3 > a5) {
-        u16 angle = FX_Atan2Idx(v2, v1);
-        s32 y = FX_Mul(FX_SinIdx(angle), a5);
-        s32 x = FX_Mul(FX_CosIdx(angle), a5);
-        if (x == 0 && v1 != 0) {
-            x = v1;
+    if (distance > maxStep) {
+        u16 angle = FX_Atan2Idx(diffY, diffX);
+        s32 y = FX_Mul(FX_SinIdx(angle), maxStep);
+        s32 x = FX_Mul(FX_CosIdx(angle), maxStep);
+        if (x == 0 && diffX != 0) {
+            x = diffX;
         }
-        if (y == 0 && v2 != 0) {
-            y = v2;
+        if (y == 0 && diffY != 0) {
+            y = diffY;
         }
-        *&b8 = Unk020031acB(a1->mX + x, a1->mY + y);
+        *&nextPoint = Unk020031acB(position->mX + x, position->mY + y);
     }
-    if (a6 == 1 && ComputeApproxLength(b8.mX - a2->mX, b8.mY - a2->mY) < a4) {
-        s32 distX = b8.mX;
-        distX -= a1->mX;
-        s32 distY = b8.mY;
-        distY -= a1->mY;
+    if (keepsGap == TRUE &&
+        ComputeApproxLength(nextPoint.mX - followedPosition->mX, nextPoint.mY - followedPosition->mY) < minGap) {
+        s32 distX = nextPoint.mX;
+        distX -= position->mX;
+        s32 distY = nextPoint.mY;
+        distY -= position->mY;
         u16 angle = FX_Atan2Idx(distY, distX);
         u16 inv = -angle;
         s32 sin = FX_SinIdx(inv);
         s32 cos = FX_CosIdx(inv);
-        Unk020031acB d(a2->mX - a1->mX, a2->mY - a1->mY);
-        s32 px = FX_Mul(cos, d.mX) - FX_Mul(sin, d.mY);
-        s32 py = FX_Mul(sin, d.mX) + FX_Mul(cos, d.mY);
-        s32 h = FX_Sqrt(FX_Mul(a4, a4) - FX_Mul(py, py));
-        s32 r = px - h;
-        b8.mX = a1->mX + FX_Mul(r, FX_CosIdx(angle));
-        b8.mY = a1->mY + FX_Mul(r, FX_SinIdx(angle));
+        Unk020031acB followedOffset(followedPosition->mX - position->mX, followedPosition->mY - position->mY);
+        s32 rotatedX = FX_Mul(cos, followedOffset.mX) - FX_Mul(sin, followedOffset.mY);
+        s32 rotatedY = FX_Mul(sin, followedOffset.mX) + FX_Mul(cos, followedOffset.mY);
+        s32 halfChord = FX_Sqrt(FX_Mul(minGap, minGap) - FX_Mul(rotatedY, rotatedY));
+        s32 stopDistance = rotatedX - halfChord;
+        nextPoint.mX = position->mX + FX_Mul(stopDistance, FX_CosIdx(angle));
+        nextPoint.mY = position->mY + FX_Mul(stopDistance, FX_SinIdx(angle));
     }
-    a3->mX = b8.mX;
-    a3->mY = b8.mY;
+    outPosition->mX = nextPoint.mX;
+    outPosition->mY = nextPoint.mY;
 }
 
-static inline void func_ov002_020ec2b4_inline(CFieldFollowTrail *a0, struct Vec2 *p, s32 i) {
-    Vec2 *d = &a0->mUnk_00[i];
+static inline void AddPoint_inline(CFieldFollowTrail *a0, struct Vec2 *p, s32 i) {
+    Vec2 *d = &a0->mPoints[i];
     d->mX = p->mX;
     d->mY = p->mY;
-    a0->mUnk_100++;
+    a0->mPointCount++;
 }
-void CFieldFollowTrail::func_ov002_020ec2b4(struct Vec2 *a1) {
-    s32 v5;
-    s32 v6;
+void CFieldFollowTrail::AddPoint(struct Vec2 *point) {
+    s32 index;
+    s32 droppedCount;
     u32 v7 __attribute__((aligned(4)));
-    s32 v3;
-    s32 v2;
-    s32 v1;
-    s32 v4;
+    s32 cellX;
+    s32 cellY;
+    s32 count;
+    s32 endIndex;
 
-    v1 = mUnk_100;
-    v2 = a1->mY & ~0x7fff;
-    v3 = a1->mX & ~0x7fff;
-    if (v1 != 0) {
-        v4 = mUnk_104 + v1;
-        v5 = (v4 - 1) & 0x1f;
-        if (v3 == (mUnk_00[v5].mX & ~0x7fff) && v2 == (mUnk_00[v5].mY & ~0x7fff)) {
+    count = mPointCount;
+    cellY = point->mY & ~0x7fff;
+    cellX = point->mX & ~0x7fff;
+    if (count != 0) {
+        endIndex = mFirstPointIndex + count;
+        index = (endIndex - 1) & 0x1f;
+        if (cellX == (mPoints[index].mX & ~0x7fff) && cellY == (mPoints[index].mY & ~0x7fff)) {
             return;
         }
-        v6 = 0;
-        if (v1 > 0) {
+        droppedCount = 0;
+        if (count > 0) {
             do {
-                if (v3 == (mUnk_00[v5].mX & ~0x7fff) && v2 == (mUnk_00[v5].mY & ~0x7fff)) {
-                    mUnk_100 = mUnk_100 - v6;
+                if (cellX == (mPoints[index].mX & ~0x7fff) && cellY == (mPoints[index].mY & ~0x7fff)) {
+                    mPointCount = mPointCount - droppedCount;
                     return;
                 }
-                v5 = (v5 - 1) & 0x1f;
-                v6++;
-            } while (v6 < v1);
+                index = (index - 1) & 0x1f;
+                droppedCount++;
+            } while (droppedCount < count);
         }
-        if ((u32) v1 >= 0x20) {
+        if ((u32) count >= 0x20) {
             return;
         }
-        mUnk_00[v4 & 0x1f] = *a1;
-        mUnk_100 = mUnk_100 + 1;
+        mPoints[endIndex & 0x1f] = *point;
+        mPointCount = mPointCount + 1;
         return;
     }
-    mUnk_104 = 0;
-    func_ov002_020ec2b4_inline(this, a1, mUnk_104);
+    mFirstPointIndex = 0;
+    AddPoint_inline(this, point, mFirstPointIndex);
 }
 
-void CFieldFollowTrail::func_ov002_020ec3c4(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3) {
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+void CFieldFollowTrail::AdvanceNextPoint(struct Vec2 *position, struct Vec2 *goalPosition, struct Vec2 *outPoint) {
+    s32 goalAngle;
+    s32 angleDiff;
+    s32 count;
+    s32 index;
+    s32 i;
+    s32 loopAngleDiff;
 
-    s32 x = a1->mX >> 0xc;
-    s32 y = a1->mY >> 0xc;
-    if (x == mUnk_00[mUnk_104].mX >> 0xc && y == mUnk_00[mUnk_104].mY >> 0xc && mUnk_100 > 1) {
-        mUnk_104 = (mUnk_104 + 1) & 0x1f;
-        mUnk_100 = mUnk_100 - 1;
+    s32 x = position->mX >> 0xc;
+    s32 y = position->mY >> 0xc;
+    if (x == mPoints[mFirstPointIndex].mX >> 0xc && y == mPoints[mFirstPointIndex].mY >> 0xc && mPointCount > 1) {
+        mFirstPointIndex = (mFirstPointIndex + 1) & 0x1f;
+        mPointCount = mPointCount - 1;
     }
-    a3->mX = mUnk_00[mUnk_104].mX;
-    a3->mY = mUnk_00[mUnk_104].mY;
-    v8 = FX_Atan2Idx(a2->mY - a1->mY, a2->mX - a1->mX) << 0x10;
-    Vec2 *next = &mUnk_00[mUnk_104];
-    s32 v6 = next->mX - a1->mX;
-    s32 v7 = next->mY - a1->mY;
-    v9 = (s16) ((v8 >> 0x10) - (s16) FX_Atan2Idx(v7, v6));
-    if (v9 < 0) {
-        v9 = -v9;
+    outPoint->mX = mPoints[mFirstPointIndex].mX;
+    outPoint->mY = mPoints[mFirstPointIndex].mY;
+    goalAngle = FX_Atan2Idx(goalPosition->mY - position->mY, goalPosition->mX - position->mX) << 0x10;
+    Vec2 *firstPoint = &mPoints[mFirstPointIndex];
+    s32 diffX = firstPoint->mX - position->mX;
+    s32 diffY = firstPoint->mY - position->mY;
+    angleDiff = (s16) ((goalAngle >> 0x10) - (s16) FX_Atan2Idx(diffY, diffX));
+    if (angleDiff < 0) {
+        angleDiff = -angleDiff;
     }
-    if (v9 <= 0x4000) {
+    if (angleDiff <= 0x4000) {
         return;
     }
-    v10 = mUnk_100;
-    v11 = (mUnk_104 + v10 - 1) & 0x1f;
-    v12 = 1;
-    for (; v12 < mUnk_100; v12++) {
-        v13 = (s16) ((v8 >> 0x10) - (s16) FX_Atan2Idx(v7, v6));
-        if (v13 < 0) {
-            v13 = -v13;
+    count = mPointCount;
+    index = (mFirstPointIndex + count - 1) & 0x1f;
+    i = 1;
+    for (; i < mPointCount; i++) {
+        loopAngleDiff = (s16) ((goalAngle >> 0x10) - (s16) FX_Atan2Idx(diffY, diffX));
+        if (loopAngleDiff < 0) {
+            loopAngleDiff = -loopAngleDiff;
         }
-        if (v13 > 0x4000) {
-            Unk020031acB sp10 = mUnk_00[v11];
-            Vec2 sp8;
-            if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp10, 0x7000, &sp8, 1) == 0) {
-                mUnk_100 = mUnk_100 - ((v11 - mUnk_104 + 0x20) & 0x1f);
-                mUnk_104 = v11;
-                a3->mX = mUnk_00[v11].mX;
-                a3->mY = mUnk_00[mUnk_104].mY;
+        if (loopAngleDiff > 0x4000) {
+            Unk020031acB point = mPoints[index];
+            Vec2 hitPosition;
+            if (data_ov002_0212981c.func_ov002_020eaec8(position, &point, 0x7000, &hitPosition, 1) == 0) {
+                mPointCount = mPointCount - ((index - mFirstPointIndex + 0x20) & 0x1f);
+                mFirstPointIndex = index;
+                outPoint->mX = mPoints[index].mX;
+                outPoint->mY = mPoints[mFirstPointIndex].mY;
                 return;
             }
         }
-        v11 = (v11 - 1) & 0x1f;
+        index = (index - 1) & 0x1f;
     }
 }
 
-Vec2 *CFieldFollowTrail::func_ov002_020ec5a4(CFieldActor *a1) {
-    switch ((((u32) a1->mUnk_08 >> 0x1c) & 0xf)) {
+Vec2 *CFieldFollowTrail::GetActorPosition(CFieldActor *actor) {
+    switch ((((u32) actor->mUnk_08 >> 0x1c) & 0xf)) {
         case 1:
-            return &a1->mMover.mPosition;
+            return &actor->mMover.mPosition;
     }
-    return a1->GetPosition();
+    return actor->GetPosition();
 }
 
-static inline Unk020031acB func_ov002_020ec5d8_inline(const Vec2 &a, const Vec2 &b) {
+static inline Unk020031acB MoveTowardLeader_inline(const Vec2 &a, const Vec2 &b) {
     return Unk020031acB(a.mX - b.mX, a.mY - b.mY);
 }
 
-s32 CFieldFollowTrail::func_ov002_020ec5d8(CFieldActor *a1, s32 a2) {
-    Vec2 v1 = *func_ov002_020ec5a4(mUnk_108);
-    Vec2 v2 = *func_ov002_020ec5a4(mUnk_10c);
-    Vec2 v3;
-    v3.mX = v1.mX + mUnk_110.mX;
-    v3.mY = v1.mY + mUnk_110.mY;
-    Vec2 v4 = *func_ov002_020ec5a4(a1);
-    Unk020031acB v5 = func_ov002_020ec5d8_inline(v3, v4);
-    if (v5.mX == 0 && v5.mY == 0) {
-        mUnk_100 = 0;
-        return 1;
+BOOL CFieldFollowTrail::MoveTowardLeader(CFieldActor *follower, s32 speed) {
+    Vec2 leaderPosition = *GetActorPosition(mLeader);
+    Vec2 followedPosition = *GetActorPosition(mFollowedActor);
+    Vec2 destination;
+    destination.mX = leaderPosition.mX + mLeaderOffset.mX;
+    destination.mY = leaderPosition.mY + mLeaderOffset.mY;
+    Vec2 position = *GetActorPosition(follower);
+    Unk020031acB remaining = MoveTowardLeader_inline(destination, position);
+    if (remaining.mX == 0 && remaining.mY == 0) {
+        mPointCount = 0;
+        return TRUE;
     }
-    if (v3.mX != mUnk_00[mUnk_104].mX || v3.mY != mUnk_00[mUnk_104].mY) {
-        if (data_ov002_0212981c.func_ov002_020eaec8(&v4, &v3, 0x7000, 0, 1) == 0) {
-            mUnk_100 = 0;
-            func_ov002_020ec2b4(&v3);
+    if (destination.mX != mPoints[mFirstPointIndex].mX || destination.mY != mPoints[mFirstPointIndex].mY) {
+        if (data_ov002_0212981c.func_ov002_020eaec8(&position, &destination, 0x7000, NULL, 1) == 0) {
+            mPointCount = 0;
+            AddPoint(&destination);
         } else {
-            func_ov002_020ec2b4(&v2);
-            func_ov002_020ec3c4(&v4, &v2, &v3);
-            if (v4.mX == v3.mX && v4.mY == v3.mY) {
-                v3 = Unk020031acB(v1.mX + mUnk_110.mX, v1.mY + mUnk_110.mY);
-                mUnk_100 = 0;
-                func_ov002_020ec2b4(&v3);
+            AddPoint(&followedPosition);
+            AdvanceNextPoint(&position, &followedPosition, &destination);
+            if (position.mX == destination.mX && position.mY == destination.mY) {
+                destination = Unk020031acB(leaderPosition.mX + mLeaderOffset.mX, leaderPosition.mY + mLeaderOffset.mY);
+                mPointCount = 0;
+                AddPoint(&destination);
             }
         }
     }
-    a1->StartMoveBySpeed(&v3, a2);
-    return 0;
+    follower->StartMoveBySpeed(&destination, speed);
+    return FALSE;
 }
 
-s32 CFieldFollowTrail::func_ov002_020ec788() {
-    CFieldActor *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+BOOL CFieldFollowTrail::IsLeaderMoving() {
+    CFieldActor *leader;
+    BOOL isMoving;
+    s32 directionX;
+    s32 directionY;
 
-    v1 = mUnk_108;
-    v2 = 1;
-    v3 = v1->mMoveDirection.mX;
-    if (v3 == 0) {
-        v4 = v1->mMoveDirection.mY;
-        if (v4 == 0) {
-            v2 = 0;
+    leader = mLeader;
+    isMoving = TRUE;
+    directionX = leader->mMoveDirection.mX;
+    if (directionX == 0) {
+        directionY = leader->mMoveDirection.mY;
+        if (directionY == 0) {
+            isMoving = FALSE;
         }
     }
-    return v2;
+    return isMoving;
 }
 
 Unkov002_020ec7a8::Unkov002_020ec7a8() {
-    mUnk_00 = 0;
+    mUnk_00 = NULL;
     mUnk_04 = 0;
     mUnk_08 = 0;
     mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
+    mUnk_10 = NULL;
+    mUnk_18 = NULL;
+    mUnk_1c = FALSE;
 }
 
 Unkov002_020ec7a8::~Unkov002_020ec7a8() {}
 
-void Unkov002_020ec7a8::func_ov002_020ec7d0(s32 a1) {
-    if (mUnk_00 != 0) {
+void Unkov002_020ec7a8::Init(s32 capacity) {
+    if (mUnk_00 != NULL) {
         delete[] mUnk_00;
-        mUnk_00 = 0;
+        mUnk_00 = NULL;
     }
-    mUnk_04 = a1;
-    if (a1 != 0) {
-        mUnk_00 = new CFieldTouchable *[a1];
+    mUnk_04 = capacity;
+    if (capacity != 0) {
+        mUnk_00 = new CFieldTouchable *[capacity];
         mUnk_08 = 0;
-        mUnk_0c = a1 - 1;
+        mUnk_0c = capacity - 1;
     }
-    mUnk_10 = 0;
-    mUnk_18 = 0;
-    mUnk_14 = 0;
-    mUnk_1c = 0;
+    mUnk_10 = NULL;
+    mUnk_18 = NULL;
+    mUnk_14 = NULL;
+    mUnk_1c = FALSE;
 }
 
-void Unkov002_020ec7a8::func_ov002_020ec834() {
-    if (mUnk_00 == 0) {
+void Unkov002_020ec7a8::Release() {
+    if (mUnk_00 == NULL) {
         return;
     }
     delete[] mUnk_00;
-    mUnk_00 = 0;
+    mUnk_00 = NULL;
 }
 
-void Unkov002_020ec7a8::func_ov002_020ec858() {
+void Unkov002_020ec7a8::Reset() {
     mUnk_08 = 0;
     mUnk_0c = mUnk_04 - 1;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
+    mUnk_10 = NULL;
+    mUnk_14 = NULL;
+    mUnk_18 = NULL;
+    mUnk_1c = FALSE;
 }
 
-s32 Unkov002_020ec7a8::func_ov002_020ec880(CFieldTouchable *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldTouchable *v4;
-    CFieldTouchable *v5;
+s32 Unkov002_020ec7a8::Add(CFieldTouchable *touchable, BOOL isFront) {
+    BOOL isAdded;
+    s32 frontIndex;
+    s32 backIndex;
+    CFieldTouchable *nextNode;
+    CFieldTouchable *previousNode;
 
-    v1 = 0;
-    if (a2 != 0) {
-        v2 = mUnk_08;
-        if (v2 <= mUnk_0c) {
-            mUnk_08 = v2 + 1;
-            v1 = 1;
-            mUnk_00[v2] = a1;
+    isAdded = FALSE;
+    if (isFront != 0) {
+        frontIndex = mUnk_08;
+        if (frontIndex <= mUnk_0c) {
+            mUnk_08 = frontIndex + 1;
+            isAdded = TRUE;
+            mUnk_00[frontIndex] = touchable;
         }
     } else {
-        v3 = mUnk_0c;
-        if (v3 >= mUnk_08) {
-            mUnk_0c = v3 - 1;
-            v1 = 1;
-            mUnk_00[v3] = a1;
+        backIndex = mUnk_0c;
+        if (backIndex >= mUnk_08) {
+            mUnk_0c = backIndex - 1;
+            isAdded = TRUE;
+            mUnk_00[backIndex] = touchable;
         }
     }
-    if (v1 != 0) {
-        v4 = mUnk_10;
-        v5 = 0;
-        for (; v4; v4 = v4->mUnk_08) {
-            if (v4->mUnk_0c <= a1->mUnk_0c) {
+    if (isAdded != 0) {
+        nextNode = mUnk_10;
+        previousNode = NULL;
+        for (; nextNode; nextNode = nextNode->mUnk_08) {
+            if (nextNode->mUnk_0c <= touchable->mUnk_0c) {
                 break;
             }
-            v5 = v4;
+            previousNode = nextNode;
         }
-        a1->mUnk_08 = v4;
-        if (!v5) {
-            mUnk_10 = a1;
+        touchable->mUnk_08 = nextNode;
+        if (!previousNode) {
+            mUnk_10 = touchable;
         } else {
-            v5->mUnk_08 = a1;
+            previousNode->mUnk_08 = touchable;
         }
     }
     return 0;
 }
 
-void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
-    CTouchPanel *v1 = gTouchInput.GetTouchPanel();
-    s32 v3 = 0;
-    if (v1->mPressed != 0 || v1->mDown != 0) {
-        mUnk_1c = 1;
+void Unkov002_020ec7a8::Update(CFieldContext *context) {
+    CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
+    BOOL isLifted = FALSE;
+    if (touchPanel->mPressed != 0 || touchPanel->mDown != 0) {
+        mUnk_1c = TRUE;
     } else if (mUnk_1c != 0) {
-        mUnk_1c = v3;
-        v3 = 1;
+        mUnk_1c = isLifted;
+        isLifted = TRUE;
     }
-    if (v1->mPressed != 0 || v1->mDown != 0 || v1->mReleased != 0 || v3 != 0) {
-        Vec2 spc;
-        Vec2 sp4;
-        s32 v9 = v1->mY << 0xc;
-        spc.mX = v1->mX << 0xc;
-        spc.mY = v9;
-        ScreenToWorld(&a1->mCamera.mCamera.mPos, &spc, &sp4);
-        s32 x = sp4.mX;
-        s32 y = sp4.mY;
+    if (touchPanel->mPressed != 0 || touchPanel->mDown != 0 || touchPanel->mReleased != 0 || isLifted != 0) {
+        Vec2 screenPosition;
+        Vec2 worldPosition;
+        s32 screenY = touchPanel->mY << 0xc;
+        screenPosition.mX = touchPanel->mX << 0xc;
+        screenPosition.mY = screenY;
+        ScreenToWorld(&context->mCamera.mCamera.mPos, &screenPosition, &worldPosition);
+        s32 x = worldPosition.mX;
+        s32 y = worldPosition.mY;
         if (mUnk_14) {
-            IFieldTouchInputListener *o = mUnk_14->mUnk_04;
-            if (o) {
-                if (v1->mPressed != 0) {
-                    o->func_v1(a1, x, y);
-                } else if (v1->mDown != 0) {
-                    o->func_v2(a1, x, y);
-                } else if (v1->mReleased != 0 || v3 != 0) {
-                    o->func_v3(a1, x, y);
+            IFieldTouchInputListener *listener = mUnk_14->mUnk_04;
+            if (listener) {
+                if (touchPanel->mPressed != 0) {
+                    listener->func_v1(context, x, y);
+                } else if (touchPanel->mDown != 0) {
+                    listener->func_v2(context, x, y);
+                } else if (touchPanel->mReleased != 0 || isLifted != 0) {
+                    listener->func_v3(context, x, y);
                 }
             }
             mUnk_18 = mUnk_14;
         } else {
-            CFieldTouchable *v16 = mUnk_10;
-            CFieldTouchable *v17 = 0;
-            while (v16) {
-                IFieldTouchInputListener *o = v16->mUnk_04;
-                if (o) {
-                    if (o->func_v0(x, y) != 0) {
-                        s32 r = 0;
-                        if (o) {
-                            if (v1->mPressed != 0 && !v1->mHeldSinceReset) {
-                                r = o->func_v1(a1, x, y);
-                            } else if (v1->mDown != 0 && (!v1->mHeldSinceReset || v16->mUnk_10 != 0)) {
-                                r = o->func_v2(a1, x, y);
-                                if (v17 == 0 || r != 0) {
-                                    v17 = v16;
+            CFieldTouchable *touchable = mUnk_10;
+            CFieldTouchable *hovered = NULL;
+            while (touchable) {
+                IFieldTouchInputListener *listener = touchable->mUnk_04;
+                if (listener) {
+                    if (listener->func_v0(x, y) != 0) {
+                        s32 result = 0;
+                        if (listener) {
+                            if (touchPanel->mPressed != 0 && !touchPanel->mHeldSinceReset) {
+                                result = listener->func_v1(context, x, y);
+                            } else if (touchPanel->mDown != 0 &&
+                                       (!touchPanel->mHeldSinceReset || touchable->mUnk_10 != 0)) {
+                                result = listener->func_v2(context, x, y);
+                                if (hovered == NULL || result != 0) {
+                                    hovered = touchable;
                                 }
-                            } else if ((v1->mReleased != 0 || v3 != 0) && !v1->mHeldSinceReset) {
-                                r = o->func_v3(a1, x, y);
-                                if (v16 == mUnk_18) {
-                                    mUnk_18 = 0;
+                            } else if ((touchPanel->mReleased != 0 || isLifted != 0) && !touchPanel->mHeldSinceReset) {
+                                result = listener->func_v3(context, x, y);
+                                if (touchable == mUnk_18) {
+                                    mUnk_18 = NULL;
                                 }
                             }
                         }
-                        if (r != 0) {
+                        if (result != 0) {
                             break;
                         }
                     }
                 }
-                v16 = v16->mUnk_08;
+                touchable = touchable->mUnk_08;
             }
-            if (v17 != mUnk_18) {
+            if (hovered != mUnk_18) {
                 if (mUnk_18) {
-                    mUnk_18->mUnk_04->func_v5(a1, x, y);
+                    mUnk_18->mUnk_04->func_v5(context, x, y);
                 }
-                mUnk_18 = v17;
-                if (v17) {
-                    v17->mUnk_04->func_v4(a1, x, y);
+                mUnk_18 = hovered;
+                if (hovered) {
+                    hovered->mUnk_04->func_v4(context, x, y);
                 }
             }
         }
     }
     mUnk_08 = 0;
-    mUnk_10 = 0;
+    mUnk_10 = NULL;
 }
 
-void Unkov002_020ec7a8::func_ov002_020ecc30(CFieldTouchable *a1) {
-    mUnk_14 = a1;
+void Unkov002_020ec7a8::SetExclusiveTouchable(CFieldTouchable *touchable) {
+    mUnk_14 = touchable;
 }

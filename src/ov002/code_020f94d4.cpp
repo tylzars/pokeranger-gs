@@ -249,7 +249,7 @@ void CFieldPokemon::func_v2(s32 a1) {
         v5 = gFieldContext;
         Vec2 p = *&v5->mCamera.mCenter;
         if (AbsValue(p.mX - GetPosition()->mX) < 0xc0000 && AbsValue(p.mY - GetPosition()->mY) < 0xa0000) {
-            data_ov002_021298b0.func_ov002_020ec880(&mTouchable, 1);
+            gFieldTouchManage.Add(&mTouchable, TRUE);
         }
     }
     if (mUnk_5e0.mEnabled == 0) {

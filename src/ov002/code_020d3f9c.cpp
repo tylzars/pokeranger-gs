@@ -233,7 +233,7 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
         mUpper->func_v3();
     }
     mWildPokemonManage = &data_ov002_0212992c;
-    mTargetObjectManage = &data_ov002_021298fc;
+    mTargetObjectManage = &gFieldTargetObjectManage;
     mCommuPlayerManage = NULL;
     mNpcManage = &data_ov002_02129960;
     {
@@ -344,8 +344,8 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     mStateDataManage.Init(info->mCapacities[3]);
     mMapActorDataManage.Init(info->mCapacities[4]);
     mSkillDataManage.Init(info->mCapacities[11]);
-    data_ov002_021298b0.func_ov002_020ec7d0(info->mCapacities[6]);
-    data_ov002_021298dc.func_ov002_020ecc58(info->mCapacities[7]);
+    gFieldTouchManage.Init(info->mCapacities[6]);
+    gFieldButtonManage.Init(info->mCapacities[7]);
     wildPokemons = mWildPokemonManage;
     wildPokemons->func_v3(info->mCapacities[8]);
     targetObjects = mTargetObjectManage;
@@ -499,8 +499,8 @@ void CFieldContext::ReleaseManagers() {
     if (npcs) {
         npcs->ReleaseActors();
     }
-    data_ov002_021298b0.func_ov002_020ec834();
-    data_ov002_021298dc.func_ov002_020eccb0();
+    gFieldTouchManage.Release();
+    gFieldButtonManage.Release();
     UnloadChapterFiles();
     data_ov002_0212981c.ReleaseActors();
     data_ov002_02129858.ReleaseActors();
@@ -537,8 +537,8 @@ void CFieldContext::UpdateTouchManagers(s32 frames) {
     if ((mUpdateFlags & 1) == 0) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ec92c(this);
-    data_ov002_021298dc.func_ov002_020ecd9c(this);
+    gFieldTouchManage.Update(this);
+    gFieldButtonManage.Update(this);
 }
 
 static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
@@ -591,7 +591,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             mWildPokemonManage->func_v6(frames);
         }
         if (GetActiveFlags() & 0x100) {
-            mTargetObjectManage->func_ov002_020ed6c0(frames, this, NULL);
+            mTargetObjectManage->UpdateLocally(frames, this, NULL);
         } else {
             mTargetObjectManage->func_v6(frames);
         }
@@ -1272,7 +1272,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                     loadFlags |= 0x40;
                 }
                 r = dataManage->FindOrLoadData(d->mActorNumber + 0x89a, kindMask | 0x1f, loadFlags, 0, 0, 0, 0, 0, 0);
-                p = manage->func_ov002_020ed510(d->mKind);
+                p = manage->AddTargetObject(d->mKind);
                 p->SetPositionXY(e->mUnk_00 << 12, e->mUnk_02 << 12);
                 p->SetData(r, NULL);
                 p->Enable();
@@ -1287,7 +1287,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->mUnk_7cc.mY = y1;
                 p->mUnk_875 = 0;
                 p->mUnk_875 |= d->mFlags;
-                p->func_ov002_020edf6c(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
+                p->InitAreaCollision(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
                 p->mUnk_870 = e->mUnk_06;
                 p->func_v48(d->mKind, e->mUnk_0e, e->mUnk_10, e->mUnk_12, e->mUnk_14, e->mUnk_16);
                 p->mUnk_920 = d;
@@ -1720,8 +1720,8 @@ void CFieldContext::PrepareMapChange(s32 mapId) {
     s32 party;
     s32 i;
 
-    data_ov002_021298b0.func_ov002_020ec858();
-    data_ov002_021298dc.func_ov002_020eccd4();
+    gFieldTouchManage.Reset();
+    gFieldButtonManage.Reset();
     mMapEventScript.func_ov002_02105b6c();
     UnloadMap();
     saveData = &gSaveData;
@@ -1770,8 +1770,8 @@ void CFieldContext::FinishMapChange() {
     } else {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
-    data_ov002_021298b0.func_ov002_020ec858();
-    data_ov002_021298dc.func_ov002_020eccd4();
+    gFieldTouchManage.Reset();
+    gFieldButtonManage.Reset();
 }
 
 void CFieldContext::JumpToStartPoint(s32 mapId, s32 startPoint, CCommuDataManager *commuData) {
@@ -2226,7 +2226,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             }
             p->SetData(r, GetPartyNpcVramBlock(i));
             p->mUnk_08 = gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[i];
-            p->func_ov002_020ebef0(gSaveData.GetSaveValue_inline()->mPartyNpcNames[i]);
+            p->SetTouchFunction(gSaveData.GetSaveValue_inline()->mPartyNpcNames[i]);
             p->Enable();
             p->SetPosition(GetPlayer(-1)->GetPosition());
             p->func_v5(1, 0);
@@ -2397,7 +2397,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 struct ActorData *b = mPartyLoader.mData;
                 a->SetData(b, GetPartyNpcVramBlock(mPartyLoadIndex));
                 a->mUnk_08 = gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[mPartyLoadIndex];
-                a->func_ov002_020ebef0(gSaveData.GetSaveValue_inline()->mPartyNpcNames[mPartyLoadIndex]);
+                a->SetTouchFunction(gSaveData.GetSaveValue_inline()->mPartyNpcNames[mPartyLoadIndex]);
                 CFieldPlayer *c = GetPlayer(-1);
                 a->SetPosition(c->GetPosition());
                 a->func_v5(1, 0);

@@ -19,88 +19,88 @@ CFieldTargetObject::CFieldTargetObject() : mUnk_858(0), mUnk_875(0) {
     mUnk_838.mUnk_04 = this;
     mUnk_7dc &= ~8;
     mUnk_87c.Init(mUnk_8a0, 0x20);
-    mUnk_874_0 = 0;
-    mUnk_874_1 = 0;
+    mUnk_874_0 = FALSE;
+    mUnk_874_1 = FALSE;
 }
 
-void CFieldTargetObject::func_v2(s32 a1) {
-    CFieldActor::func_v2(a1);
-    func_v30(a1);
+void CFieldTargetObject::func_v2(s32 frames) {
+    CFieldActor::func_v2(frames);
+    func_v30(frames);
 }
 
-s32 CFieldTargetObject::func_v30(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct TargetObjectParam *v4;
-    s32 v6;
-    s32 v5;
-    s32 v10;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    CFieldContext *v15;
+s32 CFieldTargetObject::func_v30(s32 frames) {
+    s32 oldState;
+    BOOL isOnAnimDone;
+    BOOL isOffAnimDone;
+    struct TargetObjectParam *param;
+    s32 areaWidth;
+    s32 areaHeight;
+    s32 areaTop;
+    s32 areaLeft;
+    s32 isEllipse;
+    s32 isEllipseForSecond;
+    CFieldContext *context;
 
-    v1 = mUnk_858;
-    if (v1 == 1) {
-        v2 = mAnimPlayer.mCommandPos == 0;
-        if (v2 != 0) {
+    oldState = mUnk_858;
+    if (oldState == 1) {
+        isOnAnimDone = mAnimPlayer.mCommandPos == NULL;
+        if (isOnAnimDone != 0) {
             func_v53(2, -1);
         }
     }
     if (mUnk_858 == 3) {
-        v3 = mAnimPlayer.mCommandPos == 0;
-        if (v3 != 0) {
+        isOffAnimDone = mAnimPlayer.mCommandPos == NULL;
+        if (isOffAnimDone != 0) {
             func_v53(4, -1);
         }
     }
-    v4 = mUnk_920;
-    v5 = v4->mAreaHeight << 0xc;
-    v6 = v4->mAreaWidth << 0xc;
-    v10 = GetPosition()->mY + (v4->mAreaY << 0xc) - v4->mAreaHeight * 0x1000 / 2;
-    v12 = GetPosition()->mX + (mUnk_920->mAreaX << 0xc) - (mUnk_920->mAreaWidth << 0xc) / 2;
-    v13 = mUnk_920->mIsEllipse;
-    mUnk_818.mUnk_08.mUnk_00 = v12;
-    mUnk_818.mUnk_08.mUnk_04 = v10;
-    mUnk_818.mUnk_08.mUnk_08 = v6;
-    mUnk_818.mUnk_08.mUnk_0c = v5;
-    mUnk_818.mUnk_1c = v13;
-    v14 = mUnk_920->mIsEllipse;
-    mUnk_838.mUnk_08.mUnk_00 = v12;
-    mUnk_838.mUnk_08.mUnk_04 = v10;
-    mUnk_838.mUnk_08.mUnk_08 = v6;
-    mUnk_838.mUnk_08.mUnk_0c = v5;
-    mUnk_838.mUnk_1c = v14;
-    v15 = gFieldContext;
-    Vec2 p = v15->mCamera.mCenter;
-    if (AbsValue(p.mX - GetPosition()->mX) < 0xc0000) {
-        if (AbsValue(p.mY - GetPosition()->mY) < 0xa0000) {
-            data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
+    param = mUnk_920;
+    areaHeight = param->mAreaHeight << 0xc;
+    areaWidth = param->mAreaWidth << 0xc;
+    areaTop = GetPosition()->mY + (param->mAreaY << 0xc) - param->mAreaHeight * 0x1000 / 2;
+    areaLeft = GetPosition()->mX + (mUnk_920->mAreaX << 0xc) - (mUnk_920->mAreaWidth << 0xc) / 2;
+    isEllipse = mUnk_920->mIsEllipse;
+    mUnk_818.mUnk_08.mUnk_00 = areaLeft;
+    mUnk_818.mUnk_08.mUnk_04 = areaTop;
+    mUnk_818.mUnk_08.mUnk_08 = areaWidth;
+    mUnk_818.mUnk_08.mUnk_0c = areaHeight;
+    mUnk_818.mUnk_1c = isEllipse;
+    isEllipseForSecond = mUnk_920->mIsEllipse;
+    mUnk_838.mUnk_08.mUnk_00 = areaLeft;
+    mUnk_838.mUnk_08.mUnk_04 = areaTop;
+    mUnk_838.mUnk_08.mUnk_08 = areaWidth;
+    mUnk_838.mUnk_08.mUnk_0c = areaHeight;
+    mUnk_838.mUnk_1c = isEllipseForSecond;
+    context = gFieldContext;
+    Vec2 cameraCenter = context->mCamera.mCenter;
+    if (AbsValue(cameraCenter.mX - GetPosition()->mX) < 0xc0000) {
+        if (AbsValue(cameraCenter.mY - GetPosition()->mY) < 0xa0000) {
+            gFieldTouchManage.Add(&mUnk_804, TRUE);
         }
     }
-    return v1 != mUnk_858;
+    return oldState != mUnk_858;
 }
 
 void CFieldTargetObject::func_v3() {
     CFieldActor::func_v3();
 }
 
-s32 CFieldTargetObject::func_v33(s32 a1) {
+s32 CFieldTargetObject::func_v33(s32 seqArcIndex) {
     if (func_v52() == 1) {
         return 0;
     }
-    return func_v53(1, a1);
+    return func_v53(1, seqArcIndex);
 }
 
-s32 CFieldTargetObject::func_v34(s32 a1) {
+s32 CFieldTargetObject::func_v34(s32 seqArcIndex) {
     if (func_v52() == 2) {
         return 0;
     }
-    return func_v53(3, a1);
+    return func_v53(3, seqArcIndex);
 }
 
-s32 CFieldTargetObject::func_v35(s32 a1) {
-    return func_v53(0, a1);
+s32 CFieldTargetObject::func_v35(s32 seqArcIndex) {
+    return func_v53(0, seqArcIndex);
 }
 
 void CFieldTargetObject::func_v39() {
@@ -111,69 +111,69 @@ void CFieldTargetObject::func_v40() {
     func_v53(4, -1);
 }
 
-void CFieldTargetObject::func_v29(s32 a1) {
-    s32 v1;
+void CFieldTargetObject::func_v29(s32 commuState) {
+    s32 state;
 
-    switch (a1) {
+    switch (commuState) {
         case 0:
         default:
-            v1 = 0;
+            state = 0;
             break;
         case 1:
-            v1 = 2;
+            state = 2;
             break;
         case 2:
-            v1 = 4;
+            state = 4;
             break;
     }
-    func_v53(v1, -1);
+    func_v53(state, -1);
 }
 
-void CFieldTargetObject::func_v31(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+void CFieldTargetObject::func_v31(s32 x, s32 y, s32 radius) {
+    s32 size;
 
-    mUnk_7f4.mUnk_00 = a1 - a3 << 0xc;
-    mUnk_7f4.mUnk_04 = a2 - a3 << 0xc;
-    v1 = a3 << 0xd;
-    mUnk_7f4.mUnk_08 = v1;
-    mUnk_7f4.mUnk_0c = v1;
+    mUnk_7f4.mUnk_00 = x - radius << 0xc;
+    mUnk_7f4.mUnk_04 = y - radius << 0xc;
+    size = radius << 0xd;
+    mUnk_7f4.mUnk_08 = size;
+    mUnk_7f4.mUnk_0c = size;
 }
 
-void CFieldTargetObject::func_v32(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
+void CFieldTargetObject::func_v32(s32 x, s32 y, s32 width, s32 height) {
+    s32 fixedWidth;
 
-    v1 = a3 << 0xc;
-    mUnk_7f4.mUnk_00 = (a1 << 0xc) - v1 / 2;
-    mUnk_7f4.mUnk_04 = (a2 << 0xc) - (a4 << 0xc) / 2;
-    mUnk_7f4.mUnk_08 = v1;
-    mUnk_7f4.mUnk_0c = (a4 << 0xc);
+    fixedWidth = width << 0xc;
+    mUnk_7f4.mUnk_00 = (x << 0xc) - fixedWidth / 2;
+    mUnk_7f4.mUnk_04 = (y << 0xc) - (height << 0xc) / 2;
+    mUnk_7f4.mUnk_08 = fixedWidth;
+    mUnk_7f4.mUnk_0c = (height << 0xc);
 }
 
-void CFieldTargetObject::func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void CFieldTargetObject::InitAreaCollision(s32 offsetX, s32 offsetY, s32 width, s32 height, BOOL isEllipse) {
     s32 y;
-    s32 w;
+    s32 fixedWidth;
     s32 x;
-    s32 h = a4 << 0xc;
-    y = GetPosition()->mY + (a2 << 0xc) - FX_Mul(h, 0x800);
-    w = a3 << 0xc;
-    x = GetPosition()->mX + (a1 << 0xc) - FX_Mul(w, 0x800);
+    s32 fixedHeight = height << 0xc;
+    y = GetPosition()->mY + (offsetY << 0xc) - FX_Mul(fixedHeight, 0x800);
+    fixedWidth = width << 0xc;
+    x = GetPosition()->mX + (offsetX << 0xc) - FX_Mul(fixedWidth, 0x800);
 
     mUnk_818.mUnk_08.mUnk_00 = x;
     mUnk_818.mUnk_08.mUnk_04 = y;
-    mUnk_818.mUnk_08.mUnk_08 = w;
-    mUnk_818.mUnk_08.mUnk_0c = h;
-    mUnk_818.mUnk_1c = a5;
+    mUnk_818.mUnk_08.mUnk_08 = fixedWidth;
+    mUnk_818.mUnk_08.mUnk_0c = fixedHeight;
+    mUnk_818.mUnk_1c = isEllipse;
     mUnk_838.mUnk_08.mUnk_00 = x;
     mUnk_838.mUnk_08.mUnk_04 = y;
-    mUnk_838.mUnk_08.mUnk_08 = w;
-    mUnk_838.mUnk_08.mUnk_0c = h;
-    mUnk_838.mUnk_1c = a5;
+    mUnk_838.mUnk_08.mUnk_08 = fixedWidth;
+    mUnk_838.mUnk_08.mUnk_0c = fixedHeight;
+    mUnk_838.mUnk_1c = isEllipse;
     ((UnkStruct_020f80d0 *) &data_ov002_02129918)->func_ov002_020f80bc(&mUnk_818);
     data_ov002_02129914.func_ov002_020f80bc(&mUnk_838);
 }
 
-s32 CFieldTargetObject::func_v36(s32 a1) {
-    return a1 == 2 || a1 == 4;
+s32 CFieldTargetObject::func_v36(s32 state) {
+    return state == 2 || state == 4;
 }
 
 s32 CFieldTargetObject::func_v37() {
@@ -185,10 +185,10 @@ s32 CFieldTargetObject::func_v38() {
 }
 
 s32 CFieldTargetObject::func_v52() {
-    s32 v1;
+    s32 state;
 
-    v1 = mUnk_858;
-    switch (v1) {
+    state = mUnk_858;
+    switch (state) {
         case 0:
             return 0;
         case 1:
@@ -202,76 +202,76 @@ s32 CFieldTargetObject::func_v52() {
     }
 }
 
-void CFieldTargetObject::func_v0(CFieldActor *a1, s32 a2) {
-    a1->func_v0(this, a2);
+void CFieldTargetObject::func_v0(CFieldActor *other, s32 arg) {
+    other->func_v0(this, arg);
 }
 
-void CFieldTargetObject::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v1;
-    CActor *v2;
-    s32 v3;
-    CActor *v4;
+void CFieldTargetObject::func_v48(s32 kind, s32 a2, s32 value2, u16 value3, u16 value4, u16 value5) {
+    s32 flags;
+    CActor *shadow;
+    s32 secondFlags;
+    CActor *secondShadow;
 
-    mUnk_876 = a1;
+    mUnk_876 = kind;
     mUnk_85c = a2;
-    mUnk_860 = a3;
-    mUnk_864 = a4;
-    mUnk_868 = a5;
-    mUnk_86c = a6;
+    mUnk_860 = value2;
+    mUnk_864 = value3;
+    mUnk_868 = value4;
+    mUnk_86c = value5;
     a2 = (mUnk_875 & 1) != 0;
     if (mEnabled != 0) {
-        v1 = mUnk_818.mUnk_18;
+        flags = mUnk_818.mUnk_18;
         if (a2 != 0) {
-            mUnk_818.mUnk_18 = v1 | 2;
+            mUnk_818.mUnk_18 = flags | 2;
         } else {
-            mUnk_818.mUnk_18 = v1 & ~2;
+            mUnk_818.mUnk_18 = flags & ~2;
         }
     }
     mUnk_874_0 = a2;
     if ((mUnk_875 & 2) != 0) {
         mSortOffsetY = -0x200;
-        v2 = &mUnk_5e0;
-        v2->Disable();
+        shadow = &mUnk_5e0;
+        shadow->Disable();
     }
     a2 = (mUnk_875 & 4) != 0;
     if (mEnabled != 0) {
-        v3 = mUnk_838.mUnk_18;
+        secondFlags = mUnk_838.mUnk_18;
         if (a2 != 0) {
-            mUnk_838.mUnk_18 = v3 | 2;
+            mUnk_838.mUnk_18 = secondFlags | 2;
         } else {
-            mUnk_838.mUnk_18 = v3 & ~2;
+            mUnk_838.mUnk_18 = secondFlags & ~2;
         }
     }
     mUnk_874_1 = a2;
     if ((mUnk_875 & 8) == 0) {
         return;
     }
-    v4 = &mUnk_5e0;
-    v4->Disable();
+    secondShadow = &mUnk_5e0;
+    secondShadow->Disable();
 }
 
-void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
-    CFieldContext *v1;
-    s32 v2;
+void CFieldTargetObject::StartSeqArcByDistance(s32 seqArcIndex) {
+    CFieldContext *context;
+    s32 volume;
 
-    if (a1 < 0) {
+    if (seqArcIndex < 0) {
         return;
     }
-    if (mUnk_7c0 == 0) {
-        gSoundManager.StartSeqArc(a1);
+    if (mUnk_7c0 == NULL) {
+        gSoundManager.StartSeqArc(seqArcIndex);
         return;
     }
-    v1 = gFieldContext;
-    v2 = v1->ComputeDistanceVolume(GetPosition(), 0x30, 0x60, 0x260);
-    if (v2 <= 0) {
+    context = gFieldContext;
+    volume = context->ComputeDistanceVolume(GetPosition(), 0x30, 0x60, 0x260);
+    if (volume <= 0) {
         return;
     }
-    gSoundManager.StartSeqArcWithVolume(a1, v2);
+    gSoundManager.StartSeqArcWithVolume(seqArcIndex, volume);
 }
 
-s32 CFieldTargetObject::func_v53(s32 a1, s32 a2) {
-    if (mUnk_858 != a1) {
-        switch (a1) {
+s32 CFieldTargetObject::func_v53(s32 state, s32 seqArcIndex) {
+    if (mUnk_858 != state) {
+        switch (state) {
             case 0:
                 if (HasAnim(1) != 0) {
                     func_v5(1, 0);
@@ -312,77 +312,78 @@ s32 CFieldTargetObject::func_v53(s32 a1, s32 a2) {
                 }
                 break;
         }
-        mUnk_858 = a1;
-        func_ov002_020ee218(a2);
+        mUnk_858 = state;
+        StartSeqArcByDistance(seqArcIndex);
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObject::func_v0(s32 a1, s32 a2) {
-    s32 v1 = 0;
-    s32 v2 = 0;
-    s32 v3 = 0;
-    s32 v4 = mUnk_7f4.mUnk_00;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+s32 CFieldTargetObject::func_v0(s32 x, s32 y) {
+    BOOL isInside = FALSE;
+    BOOL isBelowTop = FALSE;
+    BOOL isInsideX = FALSE;
+    s32 left = mUnk_7f4.mUnk_00;
+    s32 right;
+    s32 top;
+    s32 bottom;
 
-    if (a1 >= v4 + GetPosition()->mX) {
-        v5 = mUnk_7f4.mUnk_00 + mUnk_7f4.mUnk_08;
-        if (a1 < v5 + GetPosition()->mX) {
-            v3 = 1;
+    if (x >= left + GetPosition()->mX) {
+        right = mUnk_7f4.mUnk_00 + mUnk_7f4.mUnk_08;
+        if (x < right + GetPosition()->mX) {
+            isInsideX = TRUE;
         }
     }
-    if (v3 != 0) {
-        v6 = mUnk_7f4.mUnk_04;
-        if (a2 >= v6 + GetPosition()->mY) {
-            v2 = 1;
+    if (isInsideX != 0) {
+        top = mUnk_7f4.mUnk_04;
+        if (y >= top + GetPosition()->mY) {
+            isBelowTop = TRUE;
         }
     }
-    if (v2 != 0) {
-        v7 = mUnk_7f4.mUnk_04 + mUnk_7f4.mUnk_0c;
-        if (a2 < v7 + GetPosition()->mY) {
-            v1 = 1;
+    if (isBelowTop != 0) {
+        bottom = mUnk_7f4.mUnk_04 + mUnk_7f4.mUnk_0c;
+        if (y < bottom + GetPosition()->mY) {
+            isInside = TRUE;
         }
     }
-    return v1;
+    return isInside;
 }
 
-s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
-    if (a1->mStateId == 1 && a1->mNextStateId == 0 &&
-        (a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 || a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
-        (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0)) {
-        struct Vec2 v1;
+s32 CFieldTargetObject::func_v1(CFieldContext *context, s32 x, s32 y) {
+    if (context->mStateId == 1 && context->mNextStateId == 0 &&
+        (context->GetPlayer(-1)->mUnk_7f4 == 0 || context->GetPlayer(-1)->mUnk_7f4 == 1 ||
+         context->GetPlayer(-1)->mUnk_7f4 == 2) &&
+        (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mUnk_870 == 0)) {
+        struct Vec2 screenPosition;
 
-        WorldToScreen(&a1->mCamera.mCamera.mPos, GetPosition(), &v1);
-        struct UnkS32x4 v3 = mUnk_7f4;
-        v3.mUnk_00 += v1.mX;
-        v3.mUnk_04 += v1.mY;
-        struct UnkS32x4 v2;
-        v2.mUnk_00 = 0x10000;
-        v2.mUnk_04 = 0x18000;
-        v2.mUnk_08 = 0xe0000;
-        v2.mUnk_0c = 0x98000;
-        if (DoRectsOverlap(&v3, &v2) != 0) {
+        WorldToScreen(&context->mCamera.mCamera.mPos, GetPosition(), &screenPosition);
+        struct UnkS32x4 touchRect = mUnk_7f4;
+        touchRect.mUnk_00 += screenPosition.mX;
+        touchRect.mUnk_04 += screenPosition.mY;
+        struct UnkS32x4 screenBounds;
+        screenBounds.mUnk_00 = 0x10000;
+        screenBounds.mUnk_04 = 0x18000;
+        screenBounds.mUnk_08 = 0xe0000;
+        screenBounds.mUnk_0c = 0x98000;
+        if (DoRectsOverlap(&touchRect, &screenBounds) != 0) {
             if (mUnk_878 == 0) {
                 if (mUnk_858 == 0) {
-                    a1->ClearActorOutlines();
+                    context->ClearActorOutlines();
                     gSaveData.SetSceneArg(0, (s16) mUnk_870);
-                    a1->mUpper->mUsesFade = TRUE;
-                    a1->mUpper->ChangeScreen(2, 1, 1, 0);
+                    context->mUpper->mUsesFade = TRUE;
+                    context->mUpper->ChangeScreen(2, 1, 1, 0);
                     func_ov002_020f7764(0x3f0, 0xb4);
                     gSoundManager.StartSeqArc(4);
-                    data_ov002_021298b0.func_ov002_020ecc30(&mUnk_804);
+                    gFieldTouchManage.SetExclusiveTouchable(&mUnk_804);
                 }
             } else {
-                struct ScriptBlock *v5 = gFieldContext->mTargetObjectScript.GetScriptBlock();
-                if (v5 != 0) {
-                    char v4[32];
+                struct ScriptBlock *script = gFieldContext->mTargetObjectScript.GetScriptBlock();
+                if (script != NULL) {
+                    char funcName[32];
 
                     *--mUnk_87c.mStackTop = mUnk_08;
-                    OS_SPrintf(v4, "Touch%03d", mUnk_878);
-                    mUnk_87c.RunNamedFunction(v5, v4, 1);
+                    OS_SPrintf(funcName, "Touch%03d", mUnk_878);
+                    mUnk_87c.RunNamedFunction(script, funcName, 1);
                 }
             }
         }
@@ -391,94 +392,94 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-s32 CFieldTargetObject::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
-    struct TargetObjectParam *v1;
-    CFieldPokemon *v2;
-    struct PokeParam *v3;
+s32 CFieldTargetObject::func_v2(CFieldContext *context, s32 a2, s32 a3) {
+    struct TargetObjectParam *param;
+    CFieldPokemon *pokemon;
+    struct PokeParam *pokeParam;
 
-    if (a1->mStateId == 2 && mEnabled && mUnk_858 != 2 && (v1 = mUnk_920) != 0 &&
-        (v2 = gFieldTargetClearState.mSelectedPokemon) != 0 && (v3 = v2->mPokeParam) != 0 &&
-        v3->mFieldMoveKind == v1->mFieldMoveKind && v3->mFieldMoveLevel >= v1->mFieldMoveLevel) {
+    if (context->mStateId == 2 && mEnabled && mUnk_858 != 2 && (param = mUnk_920) != NULL &&
+        (pokemon = gFieldTargetClearState.mSelectedPokemon) != NULL && (pokeParam = pokemon->mPokeParam) != NULL &&
+        pokeParam->mFieldMoveKind == param->mFieldMoveKind && pokeParam->mFieldMoveLevel >= param->mFieldMoveLevel) {
         return 1;
     }
     return 0;
 }
 
-void CFieldTargetObject::func_v4(CFieldContext *a1, s32 a2, s32 a3) {
-    s32 v1;
+void CFieldTargetObject::func_v4(CFieldContext *context, s32 x, s32 y) {
+    s32 state;
 
-    v1 = mUnk_858;
-    if (v1 == 2 || v1 == 6) {
+    state = mUnk_858;
+    if (state == 2 || state == 6) {
         return;
     }
-    ReportFieldEvent(&a1->mEventListener, 1, this);
+    ReportFieldEvent(&context->mEventListener, 1, this);
 }
 
-void CFieldTargetObject::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
-    if (data_ov002_021298b0.mUnk_14 != &mUnk_804) {
+void CFieldTargetObject::func_v5(CFieldContext *context, s32 x, s32 y) {
+    if (gFieldTouchManage.mUnk_14 != &mUnk_804) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(0);
+    gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
-s32 CFieldTargetObject::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
-    if (data_ov002_021298b0.mUnk_14 != &mUnk_804) {
+s32 CFieldTargetObject::func_v3(CFieldContext *context, s32 x, s32 y) {
+    if (gFieldTouchManage.mUnk_14 != &mUnk_804) {
         return 0;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(0);
+    gFieldTouchManage.SetExclusiveTouchable(NULL);
     return 1;
 }
 
-s32 CFieldTargetObject::func_ov002_020ee90c() {
-    s32 v1 = mUnk_7f4.mUnk_08;
-    if (v1) {
-        s32 v2 = mUnk_7f4.mUnk_0c;
-        if (v2) {
-            if (v1 <= v2) {
-                v1 = v2;
+s32 CFieldTargetObject::GetTouchRadius() {
+    s32 longerSide = mUnk_7f4.mUnk_08;
+    if (longerSide) {
+        s32 height = mUnk_7f4.mUnk_0c;
+        if (height) {
+            if (longerSide <= height) {
+                longerSide = height;
             }
-            return v1 / 2;
+            return longerSide / 2;
         }
     }
     return 0;
 }
 
-s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
-    s32 v1;
-    s32 v2;
-    ScriptBlock *v3;
-    char sp4[32];
+BOOL CFieldTargetObject::TryStartTouch(CFieldContext *context) {
+    s32 stateId;
+    s32 nextStateId;
+    ScriptBlock *script;
+    char funcName[32];
 
-    v1 = a1->mStateId;
-    if (v1 == 1) {
-        v2 = a1->mNextStateId;
-        if (v2 == 0) {
-            if ((a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 ||
-                 a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
-                (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0)) {
+    stateId = context->mStateId;
+    if (stateId == 1) {
+        nextStateId = context->mNextStateId;
+        if (nextStateId == 0) {
+            if ((context->GetPlayer(-1)->mUnk_7f4 == 0 || context->GetPlayer(-1)->mUnk_7f4 == 1 ||
+                 context->GetPlayer(-1)->mUnk_7f4 == 2) &&
+                (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mUnk_870 == 0)) {
                 if (mUnk_878 == 0) {
                     if (mUnk_858 == 0) {
-                        a1->ClearActorOutlines();
+                        context->ClearActorOutlines();
                         gSaveData.SetSceneArg(0, (s16) mUnk_870);
-                        a1->mUpper->mUsesFade = TRUE;
-                        a1->mUpper->ChangeScreen(2, 1, 1, 0);
+                        context->mUpper->mUsesFade = TRUE;
+                        context->mUpper->ChangeScreen(2, 1, 1, 0);
                         func_ov002_020f7764(0x3f0, 0xb4);
                         gSoundManager.StartSeqArc(4);
                     }
                 } else {
-                    v3 = gFieldContext->mTargetObjectScript.GetScriptBlock();
-                    if (v3 != 0) {
+                    script = gFieldContext->mTargetObjectScript.GetScriptBlock();
+                    if (script != NULL) {
                         mUnk_87c.mStackTop = (mUnk_87c.mStackTop - 1);
                         *mUnk_87c.mStackTop = mUnk_08;
-                        OS_SPrintf(sp4, "Touch%03d", mUnk_878);
-                        mUnk_87c.RunNamedFunction(v3, sp4, 1);
+                        OS_SPrintf(funcName, "Touch%03d", mUnk_878);
+                        mUnk_87c.RunNamedFunction(script, funcName, 1);
                     }
                 }
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 struct func_ov002_020eeb10_R {
@@ -512,83 +513,83 @@ static inline void func_ov002_020eeb10_inline2(CFieldTargetObject *a0, struct fu
     r->v[3] = h;
 }
 
-void CFieldTargetObject::SetPositionAndHeight(s32 a1, s32 a2, s32 a3) {
-    CFieldTargetObject *a0 = this;
-    s32 v2;
-    s32 v3;
-    struct func_ov002_020eeb10_R sp0;
+void CFieldTargetObject::SetPositionAndHeight(s32 x, s32 y, s32 height) {
+    CFieldTargetObject *object = this;
+    s32 areaX;
+    s32 areaY;
+    struct func_ov002_020eeb10_R rect;
 
-    a0->CFieldActor::SetPositionAndHeight(a1, a2, a3);
-    TargetObjectParam *v1 = a0->mUnk_920;
-    v2 = 0;
-    v3 = 0;
-    if (v1) {
-        v2 = v1->mAreaX;
-        v3 = v1->mAreaY;
+    object->CFieldActor::SetPositionAndHeight(x, y, height);
+    TargetObjectParam *param = object->mUnk_920;
+    areaX = 0;
+    areaY = 0;
+    if (param) {
+        areaX = param->mAreaX;
+        areaY = param->mAreaY;
     }
-    sp0 = ((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08)->r;
-    func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08), &sp0);
-    sp0.v[0] = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[0];
-    sp0.v[1] = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[1];
-    s32 w = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[2];
-    sp0.v[2] = w;
-    s32 h = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[3];
-    sp0.v[3] = h;
-    func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08), &sp0);
+    rect = ((struct func_ov002_020eeb10_M *) &object->mUnk_818.mUnk_08)->r;
+    func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mUnk_818.mUnk_08), &rect);
+    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[0];
+    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[1];
+    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[2];
+    rect.v[2] = rectWidth;
+    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[3];
+    rect.v[3] = rectHeight;
+    func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08), &rect);
 }
 
-void CFieldTargetObject::SetPositionXY(s32 a1, s32 a2) {
-    CFieldTargetObject *a0 = this;
-    s32 v2;
-    s32 v3;
-    struct func_ov002_020eeb10_R sp0;
+void CFieldTargetObject::SetPositionXY(s32 x, s32 y) {
+    CFieldTargetObject *object = this;
+    s32 areaX;
+    s32 areaY;
+    struct func_ov002_020eeb10_R rect;
 
-    a0->CFieldActor::SetPositionXY(a1, a2);
-    TargetObjectParam *v1 = a0->mUnk_920;
-    v2 = 0;
-    v3 = 0;
-    if (v1) {
-        v2 = v1->mAreaX;
-        v3 = v1->mAreaY;
+    object->CFieldActor::SetPositionXY(x, y);
+    TargetObjectParam *param = object->mUnk_920;
+    areaX = 0;
+    areaY = 0;
+    if (param) {
+        areaX = param->mAreaX;
+        areaY = param->mAreaY;
     }
-    sp0 = ((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08)->r;
-    func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08), &sp0);
-    sp0.v[0] = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[0];
-    sp0.v[1] = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[1];
-    s32 w = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[2];
-    sp0.v[2] = w;
-    s32 h = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[3];
-    sp0.v[3] = h;
-    func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08), &sp0);
+    rect = ((struct func_ov002_020eeb10_M *) &object->mUnk_818.mUnk_08)->r;
+    func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mUnk_818.mUnk_08), &rect);
+    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[0];
+    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[1];
+    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[2];
+    rect.v[2] = rectWidth;
+    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[3];
+    rect.v[3] = rectHeight;
+    func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08), &rect);
 }
 
-void CFieldTargetObject::SetPosition(struct Vec2 *a1) {
-    CFieldTargetObject *a0 = this;
-    s32 v2;
-    s32 v3;
-    struct func_ov002_020eeb10_R sp0;
+void CFieldTargetObject::SetPosition(struct Vec2 *position) {
+    CFieldTargetObject *object = this;
+    s32 areaX;
+    s32 areaY;
+    struct func_ov002_020eeb10_R rect;
 
-    a0->CFieldActor::SetPosition(a1);
-    TargetObjectParam *v1 = a0->mUnk_920;
-    v2 = 0;
-    v3 = 0;
-    if (v1) {
-        v2 = v1->mAreaX;
-        v3 = v1->mAreaY;
+    object->CFieldActor::SetPosition(position);
+    TargetObjectParam *param = object->mUnk_920;
+    areaX = 0;
+    areaY = 0;
+    if (param) {
+        areaX = param->mAreaX;
+        areaY = param->mAreaY;
     }
-    sp0 = ((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08)->r;
-    func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08), &sp0);
-    sp0.v[0] = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[0];
-    sp0.v[1] = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[1];
-    s32 w = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[2];
-    sp0.v[2] = w;
-    s32 h = ((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08)->r.v[3];
-    sp0.v[3] = h;
-    func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &a0->mUnk_838.mUnk_08), &sp0);
+    rect = ((struct func_ov002_020eeb10_M *) &object->mUnk_818.mUnk_08)->r;
+    func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mUnk_818.mUnk_08), &rect);
+    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[0];
+    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[1];
+    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[2];
+    rect.v[2] = rectWidth;
+    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08)->r.v[3];
+    rect.v[3] = rectHeight;
+    func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mUnk_838.mUnk_08), &rect);
 }

@@ -8,20 +8,21 @@
 
 class CFieldPartyNpc;
 
-struct Unkov002_020ecc38;
+struct FieldButtonManage;
 
-struct Unkov002_020ecc38 {
-    Unkov002_020ecc38();
-    ~Unkov002_020ecc38();
-    void func_ov002_020ecc58(s32 a1);
-    void func_ov002_020eccb0();
-    void func_ov002_020eccd4();
-    s32 func_ov002_020eccf0(class CFieldButtonable *a1, s32 a2);
-    void func_ov002_020ecd9c(class CFieldContext *a1);
+// The buttonable objects added this frame; Update hands the keys to their listeners in priority order
+struct FieldButtonManage {
+    FieldButtonManage();
+    ~FieldButtonManage();
+    void Init(s32 a1);
+    void Release();
+    void Reset();
+    s32 Add(class CFieldButtonable *a1, BOOL a2);
+    void Update(class CFieldContext *a1);
 
-    /* 00 */ class CFieldButtonable **mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ class CFieldButtonable *mUnk_10;
+    /* 00 */ class CFieldButtonable **mButtonables;
+    /* 04 */ s32 mCapacity;
+    /* 08 */ s32 mFrontCount;
+    /* 0c */ s32 mBackIndex;
+    /* 10 */ class CFieldButtonable *mListHead;
 };

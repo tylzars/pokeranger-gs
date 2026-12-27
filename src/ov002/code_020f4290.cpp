@@ -143,7 +143,7 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     struct Vec2 pos = gFieldContext->mCamera.mCenter;
     if (AbsValue(pos.mX - GetPosition()->mX) < 0xc0000) {
         if (AbsValue(pos.mY - GetPosition()->mY) < 0xa0000) {
-            data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
+            gFieldTouchManage.Add(&mUnk_804, TRUE);
         }
     }
     if (v1 != mUnk_858) {
@@ -429,7 +429,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 break;
         }
         mUnk_858 = a1;
-        (this)->func_ov002_020ee218(a2);
+        (this)->StartSeqArcByDistance(a2);
         return 1;
     }
     return 0;
@@ -629,7 +629,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             if (c->mUnk_2434 != NULL) {
                 c->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(15);
             }
-            func_ov002_020ee218(0x1f2);
+            StartSeqArcByDistance(0x1f2);
             return;
         case 4:
         case 5:
@@ -647,7 +647,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             if (c->mUnk_2434 != NULL) {
                 c->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(16);
             }
-            func_ov002_020ee218(0x1f2);
+            StartSeqArcByDistance(0x1f2);
             return;
         }
         case 7:
@@ -656,7 +656,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             ((CCommuPlayer *) d)->func_ov002_0210ba14(4);
             gCommuData.mOwnPokemonIds[gCommuData.mOwnPokemonCount] = mUnk_928;
             gCommuData.mOwnPokemonCount++;
-            func_ov002_020ee218(0x1f2);
+            StartSeqArcByDistance(0x1f2);
             return;
         case 10:
         case 11:
@@ -687,7 +687,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
                 gCommuData.mPlayerIconBits[l] |= (u8) k;
                 gCommuData.mIconAreas[l][e - 10] = n;
             }
-            func_ov002_020ee218(0x1f2);
+            StartSeqArcByDistance(0x1f2);
             return;
         }
     }

@@ -16,8 +16,8 @@ class CFieldTargetObject : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
     CFieldTargetObject();
-    s32 func_ov002_020ee90c();
-    s32 func_ov002_020ee93c(CFieldContext *a1);
+    s32 GetTouchRadius();
+    BOOL TryStartTouch(CFieldContext *a1);
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void Enable();
@@ -50,8 +50,8 @@ public:
     virtual void func_v51();
     virtual s32 func_v52();
     virtual s32 func_v53(s32 a1, s32 a2);
-    void func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_ov002_020ee218(s32 a1);
+    void InitAreaCollision(s32 a1, s32 a2, s32 a3, s32 a4, BOOL a5);
+    void StartSeqArcByDistance(s32 a1);
     void func_ov002_020f1a90(CFieldContext *a1);
     s32 func_ov002_020f162c_in(Vec2 *p);
 

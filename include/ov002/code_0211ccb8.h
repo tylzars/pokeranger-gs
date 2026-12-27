@@ -32,7 +32,7 @@ struct Unkov002_0211ccb8 {
 };
 
 extern struct Unk020bd508 data_020bd508;
-extern class CFieldTargetObjectManage data_ov002_021298fc;
+extern class CFieldTargetObjectManage gFieldTargetObjectManage;
 
 s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0);
 s32 func_ov002_0211cd10(struct Unkov002_0211ccb8 *a0);

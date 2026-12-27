@@ -304,7 +304,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->func_v5(1, 0);
                         s->SetFacingAngle(0);
                         s->SetFacingMode(1, NULL);
-                        s->func_ov002_020ebef0((char *) mPartyNpcNames[i]);
+                        s->SetTouchFunction((char *) mPartyNpcNames[i]);
                         s->mDrawImp.mPolygonId = 3;
                         if (a1->mMapKind == 1) {
                             s->mUnk_5e0.Disable();
@@ -489,7 +489,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s->func_v5(1, 0);
                     s->SetFacingAngle(0);
                     s->SetFacingMode(1, NULL);
-                    s->func_ov002_020ebef0((char *) mPartyNpcNames[i]);
+                    s->SetTouchFunction((char *) mPartyNpcNames[i]);
                     s->mDrawImp.mPolygonId = 3;
                     mState = 4;
                     if (a1->mMapKind == 1) {

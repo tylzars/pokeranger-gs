@@ -119,7 +119,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     if (v20->func_v34(p.mX, p.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
-    func_ov002_020ee218(0x1d);
+    StartSeqArcByDistance(0x1d);
 }
 
 void CFieldTargetObjectFallIcicle::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {

@@ -59,8 +59,8 @@ CFieldPlayerGauge::CFieldPlayerGauge() {
 
 void CFieldPlayerGauge::UpdateGauge(s32 a1) {
     CPlayerGauge::UpdateGauge(a1);
-    data_ov002_021298b0.func_ov002_020ec880(&mTouchable, 1);
-    data_ov002_021298dc.func_ov002_020eccf0(&mButtonable, 1);
+    gFieldTouchManage.Add(&mTouchable, TRUE);
+    gFieldButtonManage.Add(&mButtonable, TRUE);
 }
 
 static inline BOOL func_ov002_021051b4_inline(CFieldContext *a1) {

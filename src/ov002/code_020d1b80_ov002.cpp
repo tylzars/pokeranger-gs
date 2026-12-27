@@ -521,8 +521,8 @@ s32 CFieldScene::UpdateContext(CFieldContext *context, CCommuDataManager *commuD
         }
         context->mNextStateId = 0;
         context->mNextStateArg = 0;
-        data_ov002_021298b0.func_ov002_020ec858();
-        data_ov002_021298dc.func_ov002_020eccd4();
+        gFieldTouchManage.Reset();
+        gFieldButtonManage.Reset();
     }
     sceneId = context->mNextSceneId;
     if (sceneId >= 0) {

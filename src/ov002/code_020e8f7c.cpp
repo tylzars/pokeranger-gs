@@ -125,7 +125,7 @@ void CFieldEnemyPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     gSaveData.SetBrowserState((gPokeParamTable.GetEntry(a2->mPokemonId))->mBrowserNumber, 1, 0);
     a2->func_ov002_020f7764(0x21f, 0xb4);
     gSoundManager.StartSeqArc(4);
-    data_ov002_021298b0.func_ov002_020ecc30(&a2->mTouchable);
+    gFieldTouchManage.SetExclusiveTouchable(&a2->mTouchable);
 }
 
 s32 CFieldPokemon::func_v38() {
@@ -133,17 +133,17 @@ s32 CFieldPokemon::func_v38() {
 }
 
 void CFieldEnemyPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {
-    if (data_ov002_021298b0.mUnk_14 != &a2->mTouchable) {
+    if (gFieldTouchManage.mUnk_14 != &a2->mTouchable) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(0);
+    gFieldTouchManage.SetExclusiveTouchable(0);
 }
 
 void CFieldEnemyPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
-    if (data_ov002_021298b0.mUnk_14 != &a2->mTouchable) {
+    if (gFieldTouchManage.mUnk_14 != &a2->mTouchable) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(0);
+    gFieldTouchManage.SetExclusiveTouchable(0);
 }
 
 void CFieldEnemyPokemonState::func_v7(s32 a1, CFieldPokemon *a2) {

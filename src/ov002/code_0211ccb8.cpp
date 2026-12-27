@@ -461,7 +461,7 @@ s32 func_ov002_0211d34c(s32 *a0) {
 s32 func_ov002_0211d3ac(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021298fc.FindActor(*a0);
+    v1 = gFieldTargetObjectManage.FindActor(*a0);
     if (!v1) {
         return 0;
     }
@@ -489,7 +489,7 @@ s32 func_ov002_0211d434(void) {
 s32 func_ov002_0211d454(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021298fc.FindActor(*a0);
+    v1 = gFieldTargetObjectManage.FindActor(*a0);
     if (!v1) {
         return 0;
     }
@@ -499,7 +499,7 @@ s32 func_ov002_0211d454(s32 *a0) {
 s32 func_ov002_0211d488(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021298fc.FindActor(*a0);
+    v1 = gFieldTargetObjectManage.FindActor(*a0);
     if (!v1) {
         return 0;
     }
@@ -509,7 +509,7 @@ s32 func_ov002_0211d488(s32 *a0) {
 s32 func_ov002_0211d4bc(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021298fc.FindActor(*a0);
+    v1 = gFieldTargetObjectManage.FindActor(*a0);
     if (!v1) {
         return 0;
     }

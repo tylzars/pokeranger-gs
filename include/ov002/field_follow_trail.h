@@ -7,21 +7,22 @@ class CFieldActor;
 struct Vec2;
 struct UnkS32x4;
 
-// The ring of points a follower walks, with its target, its leader and the offset from the target
+// The ring of points a follower walks, with its leader, the actor whose positions it records and the offset from the
+// leader
 class CFieldFollowTrail {
 public:
     ~CFieldFollowTrail() {}
-    void func_ov002_020ebfe0(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3, s32 a4, s32 a5, s32 a6);
-    void func_ov002_020ec2b4(struct Vec2 *a1);
-    void func_ov002_020ec3c4(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3);
-    Vec2 *func_ov002_020ec5a4(CFieldActor *a1);
-    s32 func_ov002_020ec5d8(CFieldActor *a1, s32 a2);
-    s32 func_ov002_020ec788();
+    void ComputeNextPosition(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3, s32 a4, s32 a5, BOOL a6);
+    void AddPoint(struct Vec2 *a1);
+    void AdvanceNextPoint(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3);
+    Vec2 *GetActorPosition(CFieldActor *a1);
+    BOOL MoveTowardLeader(CFieldActor *a1, s32 a2);
+    BOOL IsLeaderMoving();
 
-    /* 000 */ Vec2 mUnk_00[32];
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ CFieldActor *mUnk_108;
-    /* 10c */ CFieldActor *mUnk_10c;
-    /* 110 */ Vec2 mUnk_110;
+    /* 000 */ Vec2 mPoints[32];
+    /* 100 */ s32 mPointCount;
+    /* 104 */ s32 mFirstPointIndex;
+    /* 108 */ CFieldActor *mLeader;
+    /* 10c */ CFieldActor *mFollowedActor;
+    /* 110 */ Vec2 mLeaderOffset;
 };

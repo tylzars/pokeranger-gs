@@ -13,7 +13,7 @@
 void *operator new(unsigned long a);
 
 extern class CFieldStationedActorDataManage gFieldStationedActorDataManage;
-extern class CFieldTargetObjectManage data_ov002_021298fc;
+extern class CFieldTargetObjectManage gFieldTargetObjectManage;
 extern CFieldWildPokemonManage data_ov002_0212992c;
 extern CFieldNpcManage data_ov002_02129960;
 extern struct CFieldUpper data_ov002_02129980;

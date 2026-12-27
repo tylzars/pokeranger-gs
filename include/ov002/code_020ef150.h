@@ -17,7 +17,7 @@ public:
     virtual s32 func_v35(s32 a1);
     virtual void func_v49(class CFieldContext *a1, class CCommuDataManager *a2);
     virtual void func_v50(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    void func_ov002_020ef5f8(class CFieldContext *a1);
+    void UpdatePressed(class CFieldContext *a1);
 };
 
 class CFieldTargetObjectDoorCoupledWithSwitch : private CFieldTargetObject {
@@ -33,7 +33,7 @@ public:
     virtual void func_v49(class CFieldContext *a1, class CCommuDataManager *a2);
     virtual void func_v50(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     virtual s32 func_v53(s32 a1, s32 a2);
-    void func_ov002_020efa18(class CFieldContext *a1);
+    void CheckCoupledSwitches(class CFieldContext *a1);
 };
 
 class CFieldTargetObjectBossZone : private CFieldTargetObject {
