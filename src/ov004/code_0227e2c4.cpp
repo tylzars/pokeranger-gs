@@ -575,12 +575,12 @@ void UpdateEditKeyboardPad(void) {
     }
 }
 
-static inline void SetEditKeyboardRowY_inline3(s32 j, s32 x, s32 y) {
+static inline void PlaceEditKeyboardKey(s32 j, s32 x, s32 y) {
     ClearOamAffine(gEditKeyboard->mKeys[j]);
     SetOamPosition(gEditKeyboard->mKeys[j], x, y);
 }
 
-static inline void SetEditKeyboardRowY_inline4(s32 j, s32 x, s32 y) {
+static inline void PlaceEditKeyboardExtraKey(s32 j, s32 x, s32 y) {
     ClearOamAffine(gEditKeyboard->mExtraKeys[j]);
     SetOamPosition(gEditKeyboard->mExtraKeys[j], x, y);
 }
@@ -595,7 +595,7 @@ void SetEditKeyboardRowY(u32 page, s32 rowIndex, u32 yPos) {
 
     j = firstKeyIndex;
     for (i = 0; i < keyCounts.mCounts[rowIndex]; i++, j++) {
-        SetEditKeyboardRowY_inline3(j, gEditKeyboardKeyPositions[j].mX, yPos);
+        PlaceEditKeyboardKey(j, gEditKeyboardKeyPositions[j].mX, yPos);
     }
     if (rowIndex < 4) {
         ArrangeObjTextCanvasRange(gEditKeyboard->mRowTexts[page][rowIndex], gEditKeyboardKeyPositions[firstKeyIndex].mX,
@@ -603,7 +603,7 @@ void SetEditKeyboardRowY(u32 page, s32 rowIndex, u32 yPos) {
     }
     j = FX_ModS32(rowIndex + 3, 4);
     for (i = 0; i < extraKeyCounts.mCounts[rowIndex]; i++) {
-        SetEditKeyboardRowY_inline4(j, gEditKeyboardExtraKeyPositions[j].mX, yPos);
+        PlaceEditKeyboardExtraKey(j, gEditKeyboardExtraKeyPositions[j].mX, yPos);
     }
     for (i = 0; i < row4KeyCounts.mCounts[rowIndex]; i++) {
         SetOamRangeEffect(gEditKeyboard->mRow4Keys[i], OAM_RANGE_ALL_ENTRIES, 0, 0);

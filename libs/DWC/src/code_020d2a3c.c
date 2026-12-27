@@ -27,7 +27,7 @@ void ReceiveJoinRequest(s32 aid, s32 size, u8 *data) {
     if (GetOwnAid() != 0) {
         return;
     }
-    if (ReceiveJoinRequest_inline(gJoinRequestText, data) != 0 && gSessionWork->mIsJoinClosed == 0) {
+    if (IsSameSixBytes(gJoinRequestText, data) != 0 && gSessionWork->mIsJoinClosed == 0) {
         gJoinAcceptText[0] = aid;
         QueueFixedParentCommand(7, gJoinAcceptText);
     } else {

@@ -5,8 +5,8 @@
 #include "code_020680f0.h"
 #include "code_020689cc.h"
 
-static inline void func_02056940_inline(s32 a, void *b, u32 c) {
-    MIi_CpuClear32(a, b, c);
+static inline void CpuClear32Wrapper(s32 data, void *dest, u32 size) {
+    MIi_CpuClear32(data, dest, size);
 }
 
 #ifdef __cplusplus

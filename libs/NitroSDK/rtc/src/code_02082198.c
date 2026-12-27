@@ -197,15 +197,15 @@ s32 ResampleStrokesNone(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxS
     return *countPtr > 0;
 }
 
-static inline BOOL ResampleStrokesByDistance_inline(const struct StrokePoint *a0) {
-    return a0->mX == -1;
+static inline BOOL IsStrokeEndMarker(const struct StrokePoint *point) {
+    return point->mX == -1;
 }
 
-static inline s32 ResampleStrokesByDistance_inline2(s32 v) {
-    if (v < 0) {
-        v = -v;
+static inline s32 AbsInt(s32 value) {
+    if (value < 0) {
+        value = -value;
     }
-    return v;
+    return value;
 }
 
 s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
@@ -226,15 +226,15 @@ s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s3
     i = 0;
     isNew = 1;
     while (i < count && n < maxPointCount) {
-        if (!ResampleStrokesByDistance_inline(point)) {
+        if (!IsStrokeEndMarker(point)) {
             if (isNew) {
                 indices[n] = i;
                 n++;
                 length = 0;
                 isNew = 0;
             } else {
-                s32 dy = ResampleStrokesByDistance_inline2(point->mY - prev.mY);
-                s32 dx = ResampleStrokesByDistance_inline2(point->mX - prev.mX);
+                s32 dy = AbsInt(point->mY - prev.mY);
+                s32 dx = AbsInt(point->mX - prev.mX);
 
                 length += dx + dy;
                 if (length >= threshold) {
@@ -275,8 +275,9 @@ s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s3
     return *countPtr > 0;
 }
 
-static inline s32 ResampleStrokesByAngle_inline(struct StrokePoint *a0, s32 a1, s32 a2) {
-    return (a0->mX - a1 >= 0 ? a0->mX - a1 : -(a0->mX - a1)) + (a0->mY - a2 >= 0 ? a0->mY - a2 : -(a0->mY - a2));
+static inline s32 CalcAxisDistanceSum(struct StrokePoint *point, s32 x, s32 y) {
+    return (point->mX - x >= 0 ? point->mX - x : -(point->mX - x)) +
+           (point->mY - y >= 0 ? point->mY - y : -(point->mY - y));
 }
 
 s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
@@ -298,7 +299,7 @@ s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 m
     i = 0;
     isNew = 1;
     while (i < count && n < maxPointCount) {
-        if (!ResampleStrokesByDistance_inline(point)) {
+        if (!IsStrokeEndMarker(point)) {
             if (isNew) {
                 indices[n] = i;
                 n++;
@@ -312,12 +313,12 @@ s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 m
                 s16 x0 = prev.mX;
                 s16 y0 = prev.mY;
 
-                if (ResampleStrokesByAngle_inline(point, x0, y0) >= 6) {
+                if (CalcAxisDistanceSum(point, x0, y0) >= 6) {
                     if (isFirst) {
-                        if (i + 1 < count && !ResampleStrokesByDistance_inline(&point[1])) {
+                        if (i + 1 < count && !IsStrokeEndMarker(&point[1])) {
                             s16 turn =
                                 angle - FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
-                            if (ResampleStrokesByDistance_inline2(turn) >= threshold) {
+                            if (AbsInt(turn) >= threshold) {
                                 angle = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
                                 indices[n] = i;
                                 n++;
@@ -327,7 +328,7 @@ s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 m
                     } else {
                         s32 next = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
                         s16 turn = angle - next;
-                        if (ResampleStrokesByDistance_inline2(turn) >= threshold) {
+                        if (AbsInt(turn) >= threshold) {
                             angle = next;
                             indices[n] = i;
                             n++;

@@ -3,12 +3,12 @@
 #include "types.h"
 #include "code_020d2934.h"
 
-static inline s32 ReceiveJoinRequest_inline(u8 *a, u8 *b) {
+static inline s32 IsSameSixBytes(u8 *first, u8 *second) {
     s32 v1 = 1;
     u32 i;
 
     for (i = 0; i < 6; i++) {
-        if (a[i] != b[i]) {
+        if (first[i] != second[i]) {
             v1 = 0;
             break;
         }

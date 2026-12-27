@@ -28,11 +28,11 @@ void FreeFunc_SOCL(void *memory) {
 
 s32 SOC_Startup(const SOCConfig *config) {
     gSocketLibraryWork.mSoclConfig.mUseDhcp = config->mFlag == 1;
-    gSocketLibraryWork.mSoclConfig.mMyIp = SOC_Startup_inline(config->mAddr);
-    gSocketLibraryWork.mSoclConfig.mNetMask = SOC_Startup_inline(config->mNetmask);
-    gSocketLibraryWork.mSoclConfig.mGatewayIp = SOC_Startup_inline(config->mRouter);
-    gSocketLibraryWork.mSoclConfig.mDnsFirstIp = SOC_Startup_inline(config->mDns1);
-    gSocketLibraryWork.mSoclConfig.mDnsSecondIp = SOC_Startup_inline(config->mDns2);
+    gSocketLibraryWork.mSoclConfig.mMyIp = SwapWordBytes(config->mAddr);
+    gSocketLibraryWork.mSoclConfig.mNetMask = SwapWordBytes(config->mNetmask);
+    gSocketLibraryWork.mSoclConfig.mGatewayIp = SwapWordBytes(config->mRouter);
+    gSocketLibraryWork.mSoclConfig.mDnsFirstIp = SwapWordBytes(config->mDns1);
+    gSocketLibraryWork.mSoclConfig.mDnsSecondIp = SwapWordBytes(config->mDns2);
     gSocketLibraryWork.mSoclConfig.mAlloc = AllocFunc_SOCL;
     gSocketLibraryWork.mSoclConfig.mFree = FreeFunc_SOCL;
     gSocketLibraryWork.mAlloc = config->mAlloc;

@@ -109,7 +109,7 @@ u8 GetOamRangeEntryCount(OamRange *range) {
     return range->mEntryCount;
 }
 
-static inline u32 SetOamRangeEffect_inline(u32 attr01, u32 effect) {
+static inline u32 ReplaceOamEffectBits(u32 attr01, u32 effect) {
     attr01 &= OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK;
     return attr01 | effect;
 }
@@ -120,17 +120,17 @@ void SetOamRangeEffect(OamRange *range, s32 index, u32 effect, u32 affineIndex) 
 
     if (index >= 0) {
         if (effect != OAM_ENTRY_EFFECT_AFFINE && effect != OAM_ENTRY_EFFECT_AFFINE_BOTH_BITS) {
-            entries[index].mAttr01 = SetOamRangeEffect_inline(entries[index].mAttr01, effect);
+            entries[index].mAttr01 = ReplaceOamEffectBits(entries[index].mAttr01, effect);
         } else {
-            entries[index].mAttr01 = SetOamRangeEffect_inline(entries[index].mAttr01, effect) | (affineIndex << 25);
+            entries[index].mAttr01 = ReplaceOamEffectBits(entries[index].mAttr01, effect) | (affineIndex << 25);
         }
     } else {
         for (entryIndex = 0; entryIndex < range->mEntryCount; entryIndex++) {
             if (effect != OAM_ENTRY_EFFECT_AFFINE && effect != OAM_ENTRY_EFFECT_AFFINE_BOTH_BITS) {
-                entries[entryIndex].mAttr01 = SetOamRangeEffect_inline(entries[entryIndex].mAttr01, effect);
+                entries[entryIndex].mAttr01 = ReplaceOamEffectBits(entries[entryIndex].mAttr01, effect);
             } else {
                 entries[entryIndex].mAttr01 =
-                    SetOamRangeEffect_inline(entries[entryIndex].mAttr01, effect) | (affineIndex << 25);
+                    ReplaceOamEffectBits(entries[entryIndex].mAttr01, effect) | (affineIndex << 25);
             }
         }
     }

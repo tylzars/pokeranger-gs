@@ -210,7 +210,7 @@ s32 fwide(FILE *stream, s32 mode) {
     if (!stream || stream->mKind == 0) {
         return 0;
     }
-    return fwide_inline(stream, mode);
+    return SetStreamWideMode(stream, mode);
 }
 
 // Number of u16 elements before the 0 terminator.
@@ -662,8 +662,8 @@ const u8 gUpperCaseMap[128] = {
     0x5f, 0x60, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51,
     0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f};
 
-static inline s32 CompareStringsIgnoreCase_inline(s32 c) {
-    return (c < 0 || c >= 0x80) ? c : gLowerCaseMap[c];
+static inline s32 GetLowerChar(s32 character) {
+    return (character < 0 || character >= 0x80) ? character : gLowerCaseMap[character];
 }
 s32 CompareStringsIgnoreCase(u8 *lhs, u8 *rhs) {
     s32 unusedFirst;
@@ -672,8 +672,8 @@ s32 CompareStringsIgnoreCase(u8 *lhs, u8 *rhs) {
     u32 rhsChar;
 
     do {
-        lhsChar = CompareStringsIgnoreCase_inline(*lhs++) & 0xff;
-        rhsChar = CompareStringsIgnoreCase_inline(*rhs++) & 0xff;
+        lhsChar = GetLowerChar(*lhs++) & 0xff;
+        rhsChar = GetLowerChar(*rhs++) & 0xff;
         if (lhsChar < rhsChar) {
             return -1;
         }

@@ -29,8 +29,8 @@ union AnimContent {
     NNSG2dAnimDataT mTrans;
 };
 
-static inline BOOL ApplyCurrentAnimResult__inline(const struct NNSG2dCellAnimation *a0) {
-    return a0->mCellTransferStateHandle != -1;
+static inline BOOL NNSi_G2dIsCellAnimVramTransferHandleValid(const struct NNSG2dCellAnimation *cellAnim) {
+    return cellAnim->mCellTransferStateHandle != -1;
 }
 
 #ifdef __cplusplus
@@ -39,7 +39,8 @@ extern "C" {
 
 void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl);
 void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *cellAnim);
-void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq, NNSG2dCellDataBank *cellDataBank);
+void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq,
+                              NNSG2dCellDataBank *cellDataBank);
 
 #ifdef __cplusplus
 }

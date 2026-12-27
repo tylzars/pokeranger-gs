@@ -3,8 +3,8 @@
 
 s32 _u32_div_f(s32 a, s32 b);
 
-static inline s32 func_0208921c_inline(MB_CommPWork *p) {
-    return p->mBlockSizeMax;
+static inline s32 GetBlockSizeMax(MB_CommPWork *work) {
+    return work->mBlockSizeMax;
 }
 
 BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MBDownloadFileInfo *info) {
@@ -27,7 +27,7 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MBDownloadFileInfo *info) 
     i = 0;
     do {
         s = &info->mSeg[i];
-        v = h[i] + (u16) _u32_div_f((sum = s->mSize) + func_0208921c_inline(mbc) - 1, mbc->mBlockSizeMax);
+        v = h[i] + (u16) _u32_div_f((sum = s->mSize) + GetBlockSizeMax(mbc) - 1, mbc->mBlockSizeMax);
         if (IsAbleToLoad(i, s->mLoadAddr, sum) == 0) {
             return FALSE;
         }

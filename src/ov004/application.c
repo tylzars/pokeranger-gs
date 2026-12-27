@@ -120,7 +120,7 @@ void InitApplication(void) {
     FreeExpHeapBlockAndClearPointer(&work);
 }
 
-static inline void InitGraphics_inline2(s32 windowMask) {
+static inline void SetVisibleWindowMask(s32 windowMask) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | (windowMask << 13);
 }
 
@@ -130,7 +130,7 @@ s32 InitGraphics(void) {
     GX_SetBankForOBJ(2);
     GX_SetGraphicsMode(1, 0, 0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
-    InitGraphics_inline2(0);
+    SetVisibleWindowMask(0);
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10 | 0x200000;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;

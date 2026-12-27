@@ -56,7 +56,7 @@ void StartMultiBootParentFromIdle(MBGameRegistry *gameRegistry, u16 channel) {
     }
 }
 
-static inline void AcceptMultiBootChildRequest_inline(s32 childAid) {
+static inline void ClearMultiBootChildMasks(s32 childAid) {
     u16 keepMask;
     OSIntrMode interrupts;
 
@@ -106,7 +106,7 @@ void AcceptMultiBootChildRequest(s32 aid) {
     if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_ACCEPT) != 0) {
         return;
     }
-    AcceptMultiBootChildRequest_inline(aid);
+    ClearMultiBootChildMasks(aid);
     MB_DisconnectChild(aid);
 }
 
@@ -114,7 +114,7 @@ void KickMultiBootChild(s32 aid) {
     OSIntrMode savedInterrupts;
 
     if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_REFUSE) == 0) {
-        AcceptMultiBootChildRequest_inline(aid);
+        ClearMultiBootChildMasks(aid);
         MB_DisconnectChild(aid);
     } else {
         savedInterrupts = OS_DisableInterrupts();
@@ -128,7 +128,7 @@ void StartMultiBootChildDownload(s32 aid) {
     OSIntrMode savedInterrupts;
 
     if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_SEND) == 0) {
-        AcceptMultiBootChildRequest_inline(aid);
+        ClearMultiBootChildMasks(aid);
         MB_DisconnectChild(aid);
     } else {
         savedInterrupts = OS_DisableInterrupts();
@@ -146,7 +146,7 @@ void StartMultiBootDownloads(void) {
         if ((gMultiBootParent->mConnectedMask & (1 << aid)) != 0) {
             if ((gMultiBootParent->mRequestedMask & (1 << aid)) == 0) {
                 if ((gMultiBootParent->mDownloadPendingMask & (1 << aid)) == 0) {
-                    AcceptMultiBootChildRequest_inline(aid);
+                    ClearMultiBootChildMasks(aid);
                     MB_DisconnectChild(aid);
                 } else {
                     StartMultiBootChildDownload(aid);
@@ -182,7 +182,7 @@ void StartMultiBootBootRequests(void) {
     for (aid = 1; aid < 0x10; aid++) {
         if ((gMultiBootParent->mSendCompleteMask & (baseBit << aid)) != 0) {
             if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_BOOT) == 0) {
-                AcceptMultiBootChildRequest_inline(aid);
+                ClearMultiBootChildMasks(aid);
                 MB_DisconnectChild(aid);
             } else {
                 requestedMask |= baseBit << aid;
@@ -255,7 +255,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             if (GetMultiBootChildState(aid) == MULTIBOOT_CHILD_STATE_BOOTED) {
                 return;
             }
-            AcceptMultiBootChildRequest_inline(aid);
+            ClearMultiBootChildMasks(aid);
             FinishMultiBootIfAllBooted();
             return;
         case MULTIBOOT_PARENT_CHILD_REQUESTED:

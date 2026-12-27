@@ -392,7 +392,7 @@ s32 SkipHttpHeaderSpaces(struct HttpResponse *response, s32 pos, s32 end) {
     return -1;
 }
 
-static inline s32 CompareHttpHeaderText_inline(s32 chr) {
+static inline s32 IsAsciiUpper(s32 chr) {
     s32 isUpper;
 
     isUpper = 0;
@@ -402,11 +402,11 @@ static inline s32 CompareHttpHeaderText_inline(s32 chr) {
     return isUpper;
 }
 
-static inline s32 CompareHttpHeaderText_inline2(s32 chr) {
-    return CompareHttpHeaderText_inline(chr) ? chr + 0x20 : chr;
+static inline s32 GetAsciiLower(s32 chr) {
+    return IsAsciiUpper(chr) ? chr + 0x20 : chr;
 }
 
-static inline s32 CompareHttpHeaderText_inline3(s32 chr) {
+static inline s32 GetAsciiLowerDirect(s32 chr) {
     if (chr >= 'A' && chr <= 'Z') {
         chr += 0x20;
     }
@@ -423,8 +423,7 @@ s32 CompareHttpHeaderText(struct HttpResponse *response, s32 pos, s32 end, const
     if (pos < end) {
         SeekHttpHeader(response, pos, &block, &offset);
         chr = ReadHttpHeaderChar(response, &block, &offset);
-        while (textChr = *text, lower = CompareHttpHeaderText_inline2(textChr),
-               chr = CompareHttpHeaderText_inline3(chr), chr == lower) {
+        while (textChr = *text, lower = GetAsciiLower(textChr), chr = GetAsciiLowerDirect(chr), chr == lower) {
             if (textChr == 0 || textChr == ' ' || textChr == delimiter || pos == end - 1) {
                 return 0;
             }

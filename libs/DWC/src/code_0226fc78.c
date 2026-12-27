@@ -197,7 +197,7 @@ void DWCi_Auth_Thread(void *authAddress) {
     OSTick t;
 
     while (1) {
-        DWCi_Auth_Thread_inline(gAuthGlobals.mAuth->mHttp);
+        JoinHttpThread(gAuthGlobals.mAuth->mHttp);
         if (gAuthGlobals.mAuth->mHttp->mResult != 8) {
             gAuthGlobals.mAuth->mReturncode = 0x4e84;
             r = gAuthGlobals.mAuth->mHttp->mResult;
@@ -370,34 +370,34 @@ s32 DWCi_Auth_FillResult(void) {
     return 0;
 }
 
-s32 DWCi_Auth_Prepare_FirstPost(struct Http *a0, char *a1, u16 *a2) {
-    struct AuthPostData b0;
+s32 DWCi_Auth_Prepare_FirstPost(struct Http *http, char *gsbrcd, u16 *ingamesn) {
+    struct AuthPostData postData;
 
     if (gAuthGlobals.mWiFiInfo.mAttestedUserId == 0) {
-        if (DWC_Http_Add_PostBase64Item(a0, "action", "acctcreate", strlen("acctcreate")) != 0) {
+        if (DWC_Http_Add_PostBase64Item(http, "action", "acctcreate", strlen("acctcreate")) != 0) {
             return 8;
         }
     } else {
-        if (DWC_Http_Add_PostBase64Item(a0, "action", "login", strlen("login")) != 0) {
+        if (DWC_Http_Add_PostBase64Item(http, "action", "login", strlen("login")) != 0) {
             return 8;
         }
-        if (DWC_Http_Add_PostBase64Item(a0, "gsbrcd", a1, strlen(a1)) != 0) {
+        if (DWC_Http_Add_PostBase64Item(http, "gsbrcd", gsbrcd, strlen(gsbrcd)) != 0) {
             return 8;
         }
     }
-    if (FillAuthPostData(&b0, &gAuthGlobals.mWiFiInfo) == 0) {
+    if (FillAuthPostData(&postData, &gAuthGlobals.mWiFiInfo) == 0) {
         return 5;
     }
-    if (AddAuthPostItems(a0, &b0, gNetcheckRedirected) == 0) {
+    if (AddAuthPostItems(http, &postData, gNetcheckRedirected) == 0) {
         return 8;
     }
     if (gAuthGlobals.mIsWfc == 1) {
-        if (DWC_Http_Add_PostBase64Item(a0, "iswfc", "Y", strlen("Y")) != 0) {
+        if (DWC_Http_Add_PostBase64Item(http, "iswfc", "Y", strlen("Y")) != 0) {
             return 8;
         }
     }
-    if (wcslen(a2) != 0) {
-        if (DWC_Http_Add_PostBase64Item(a0, "ingamesn", a2, wcslen(a2) * 2) != 0) {
+    if (wcslen(ingamesn) != 0) {
+        if (DWC_Http_Add_PostBase64Item(http, "ingamesn", ingamesn, wcslen(ingamesn) * 2) != 0) {
             return 8;
         }
     }

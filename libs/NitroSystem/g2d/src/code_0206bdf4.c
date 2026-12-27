@@ -17,7 +17,8 @@ struct OamEntry;
 
 extern const u8 gObjSizes[4][4][2];
 
-s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32 originX, s32 originY, s32 color, s32 charName, s32 vramMode) {
+s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32 originX, s32 originY, s32 color,
+                        s32 charName, s32 vramMode) {
     OamEntry *obj;
     const u8 *sizeEntry;
     s32 heightLog;
@@ -44,12 +45,12 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32
     if (areaWidth >= 8) {
         widthLog = 3;
     } else {
-        widthLog = 31 - GetCharIndex1D_inline(areaWidth);
+        widthLog = 31 - CountLeadingZeros(areaWidth);
     }
     if (areaHeight >= 8) {
         heightLog = 3;
     } else {
-        heightLog = 31 - GetCharIndex1D_inline(areaHeight);
+        heightLog = 31 - CountLeadingZeros(areaHeight);
     }
     sizeEntry = gObjSizes[heightLog][widthLog];
     widthShift = sizeEntry[0];
@@ -89,13 +90,16 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32
     }
     if (alignedHeight < areaHeight) {
         remainder = areaHeight - alignedHeight;
-        rest = NNS_G2dArrangeOBJ1D(obj, alignedWidth, remainder, originX, originY + alignedHeight * 8, color, charName, vramMode);
+        rest = NNS_G2dArrangeOBJ1D(obj, alignedWidth, remainder, originX, originY + alignedHeight * 8, color, charName,
+                                   vramMode);
         obj += rest;
         charName += (nameUnit * alignedWidth * remainder) >> vramMode;
         objCount += rest;
     }
     if (alignedWidth < areaWidth && alignedHeight < areaHeight) {
-        objCount += NNS_G2dArrangeOBJ1D(obj, areaWidth - alignedWidth, areaHeight - alignedHeight, originX + alignedWidth * 8, originY + alignedHeight * 8, color, charName, vramMode);
+        objCount +=
+            NNS_G2dArrangeOBJ1D(obj, areaWidth - alignedWidth, areaHeight - alignedHeight, originX + alignedWidth * 8,
+                                originY + alignedHeight * 8, color, charName, vramMode);
     }
     return objCount;
 }
@@ -177,21 +181,22 @@ void NNSi_G2dTextCanvasDrawTextAlign(TextCanvas *txn, s32 drawX, s32 drawY, s32 
     } while (pos != 0);
 }
 
-static inline NNSG2dTextRect NNSi_G2dTextCanvasDrawText_inline(TextCanvas *a0, u8 *a1) {
+static inline NNSG2dTextRect GetFontTextRect(TextCanvas *txn, u8 *txt) {
     NNSG2dTextRect v1;
 
-    NNSi_G2dFontGetTextRect(&v1, a0->mFont, a0->mCharSpacing, a0->mLineSpacing, a1);
+    NNSi_G2dFontGetTextRect(&v1, txn->mFont, txn->mCharSpacing, txn->mLineSpacing, txt);
     return v1;
 }
 
-static inline NNSG2dTextRect NNSi_G2dTextCanvasDrawText_inline2(TextCanvas *a0, u8 *a1) {
-    return NNSi_G2dTextCanvasDrawText_inline(a0, a1);
+static inline NNSG2dTextRect GetCanvasTextRect(TextCanvas *txn, u8 *txt) {
+    return GetFontTextRect(txn, txt);
 }
 
 #pragma optimization_level 2
 
-void NNSi_G2dTextCanvasDrawText(TextCanvas *txn, s32 drawX, s32 drawY, s32 color, u32 flags, u8 *txt, TextDirection direction) {
-    NNSG2dTextRect rect = NNSi_G2dTextCanvasDrawText_inline2(txn, txt);
+void NNSi_G2dTextCanvasDrawText(TextCanvas *txn, s32 drawX, s32 drawY, s32 color, u32 flags, u8 *txt,
+                                TextDirection direction) {
+    NNSG2dTextRect rect = GetCanvasTextRect(txn, txt);
     s32 offset;
 
     if (flags & 0x10) {
@@ -241,8 +246,8 @@ s32 NNSi_G2dGetUnpackedFont(NNSG2dBinaryFileHeader *file, NNSG2dFontInformation 
     NNSG2dBinaryBlockHeader *part;
 
     versionIndex = 0;
-    if (!NNSi_G2dGetUnpackedFont_inline3(file, 0x4e465452, 0x101)) {
-        if (!NNSi_G2dGetUnpackedFont_inline3(file, 0x4e465452, 0x100)) {
+    if (!IsBinFileValid(file, 0x4e465452, 0x101)) {
+        if (!IsBinFileValid(file, 0x4e465452, 0x100)) {
             OS_Terminate();
         }
         versionIndex = 1;

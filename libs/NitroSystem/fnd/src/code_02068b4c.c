@@ -36,7 +36,7 @@ u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, s32 alignment) 
     u32 f;
     u8 *g;
     c = 0;
-    c = (u32) (c + func_020567f4_inline(alignment));
+    c = (u32) (c + AbsWrapper(alignment));
     c -= 1;
     e = (NNSiFndFrmHeapHead *) (heap + 1);
     g = e->mHeadAllocator;

@@ -79,7 +79,7 @@ extern const u8 gUsbApKeyBytes[];
 extern u8 gUsbApScanWork[];
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
 
-static inline BOOL UsbApScanCallback_inline(WMBssDesc *entry) {
+static inline BOOL IsTgidRecorded(WMBssDesc *entry) {
     volatile struct UsbApScanWork *work = *(struct UsbApScanWork *volatile *) gUsbApScanWork;
     u16 id;
     BOOL found = 0;
@@ -111,8 +111,7 @@ void UsbApScanCallback(WMStartScanExCallback *scanResult) {
         for (i = 0; i < scanResult->mBssDescCount; i++) {
             WMBssDesc *entry = scanResult->mBssDesc[i];
 
-            if (entry->mGameInfo.mMagicNumber == 1 && entry->mGameInfo.mGgid == 0x857 &&
-                UsbApScanCallback_inline(entry) != 1) {
+            if (entry->mGameInfo.mMagicNumber == 1 && entry->mGameInfo.mGgid == 0x857 && IsTgidRecorded(entry) != 1) {
                 u8 mac[4];
                 u8 key[4];
                 u16 *data;
@@ -261,7 +260,7 @@ s32 InitUsbApSearch(struct UsbApResult *resultInfo, s32 omitFlag) {
     gUsbApSearchGlobals.mWork = work;
     MI_CpuFill8(work, 0, 0x794);
     gUsbApSearchGlobals.mWork->mResult = resultInfo;
-    gUsbApSearchGlobals.mWork->mDmaNo = omitFlag;
+    gUsbApSearchGlobals.mWork->mOmitFlag = omitFlag;
     gUsbApSearchGlobals.mState = 0;
     return 1;
 }
@@ -292,7 +291,7 @@ s32 UpdateUsbApSearch(void) {
     switch (state) {
         case 0:
             gUsbApSearchGlobals.mState = status;
-            if (StartUsbApScanWireless(scanWork, UsbApInitCallback, 0, work->mDmaNo) != 0) {
+            if (StartUsbApScanWireless(scanWork, UsbApInitCallback, 0, work->mOmitFlag) != 0) {
                 gUsbApSearchGlobals.mState = 0xb;
             }
             break;

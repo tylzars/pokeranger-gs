@@ -3,8 +3,8 @@
 #include "types.h"
 #include "code_0206ca58.h"
 
-static inline BOOL NNS_SndPlayerSetSeqNo_inline(NNSSndSeqPlayer *const *a0) {
-    return *a0 != 0;
+static inline BOOL IsSeqPlayerHandleSet(NNSSndSeqPlayer *const *handle) {
+    return *handle != 0;
 }
 
 #ifdef __cplusplus

@@ -43,8 +43,8 @@ typedef struct NNSSndArcWaveArcInfo {
     /* 03 */ u32 mFlags : 8;
 } NNSSndArcWaveArcInfo;
 
-static inline void *func_0205d034_inline(const void *a0, u32 a1) {
-    return a1 == 0 ? 0 : (u8 *) a0 + a1;
+static inline void *GetOffsetAddress(const void *base, u32 offset) {
+    return offset == 0 ? 0 : (u8 *) base + offset;
 }
 
 #ifdef __cplusplus

@@ -91,7 +91,7 @@ struct TexVramSlotSizes {
 
 NNS_GfdLnkTexVramManager gTexVramManager;
 
-static inline void NNS_GfdResetLnkTexVramState_inline(void *mgr, void *list, u32 offset, u32 szByte) {
+static inline void AddFreeBlockIfSized(void *mgr, void *list, u32 offset, u32 szByte) {
     if (szByte != 0) {
         NNSi_GfdAddNewFreeBlock(mgr, list, offset, szByte);
     }
@@ -136,18 +136,14 @@ void NNS_GfdResetLnkTexVramState(void) {
     NNSi_GfdInitLnkVramMan(&gTexVramManager.mMgr4x4);
     gTexVramManager.mBlockList =
         (void *) NNSi_GfdInitLnkVramBlockPool(gTexVramManager.mWorkHead, gTexVramManager.mSzByteManagementWork >> 4);
-    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0,
-                                       t.mSlots[0].mSzByte4x4);
-    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mSlots[0].mSzByte4x4,
-                                       t.mSlots[0].mSzByteNrm);
-    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0x40000,
-                                       t.mSlots[2].mSzByte4x4);
-    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList,
-                                       t.mSlots[2].mSzByte4x4 + 0x40000, t.mSlots[2].mSzByteNrm);
-    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, 0x60000,
-                                       t.mSlots[3].mSzByteNrm);
-    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, h + 0x20000,
-                                       t.mSlots[1].mSzByteNrm);
+    AddFreeBlockIfSized(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0, t.mSlots[0].mSzByte4x4);
+    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mSlots[0].mSzByte4x4,
+                        t.mSlots[0].mSzByteNrm);
+    AddFreeBlockIfSized(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0x40000, t.mSlots[2].mSzByte4x4);
+    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mSlots[2].mSzByte4x4 + 0x40000,
+                        t.mSlots[2].mSzByteNrm);
+    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, 0x60000, t.mSlots[3].mSzByteNrm);
+    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, h + 0x20000, t.mSlots[1].mSzByteNrm);
     MergeFreeVramBlocks(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList);
     MergeFreeVramBlocks(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList);
 }

@@ -1133,7 +1133,7 @@ BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *
     return result;
 }
 
-static inline u16 SwapBytes16_inline(u16 value) {
+static inline u16 SwapHalfwordBytes(u16 value) {
     return (u8) (value >> 8) | (0xff00 & (value << 8));
 }
 
@@ -1313,13 +1313,13 @@ u8 *ReadExchangePacketAndCheckSum(u8 *packet, s32 *kind, s32 *length) {
     u8 *cursor;
 
     sum = 0;
-    *kind = SwapBytes16_inline(((struct BlockHeader *) packet)->mType);
-    *length = SwapBytes16_inline(((struct BlockHeader *) packet)->mLength);
+    *kind = SwapHalfwordBytes(((struct BlockHeader *) packet)->mType);
+    *length = SwapHalfwordBytes(((struct BlockHeader *) packet)->mLength);
     end = packet + 6 + *length;
     for (cursor = packet; cursor < end; cursor++) {
         sum += *cursor;
     }
-    if ((u16) sum != SwapBytes16_inline(*(u16 *) end)) {
+    if ((u16) sum != SwapHalfwordBytes(*(u16 *) end)) {
         return NULL;
     }
     return packet + 6;
@@ -1333,10 +1333,10 @@ u8 *ReadNextItem(u8 **cursor, u8 *end, s32 *type, s32 *length) {
     if (item >= end) {
         return NULL;
     }
-    *type = SwapBytes16_inline(((struct BlockHeader *) item)->mType);
+    *type = SwapHalfwordBytes(((struct BlockHeader *) item)->mType);
     rawLength = ((struct BlockHeader *) item)->mLength;
     item += 4;
-    *length = SwapBytes16_inline(rawLength);
+    *length = SwapHalfwordBytes(rawLength);
     *cursor = item + (((*length + 0xb) & ~7) - 4);
     return item;
 }
@@ -1349,7 +1349,7 @@ u8 *ReadFirstItem(u8 *body, s32 *type, s32 *length) {
     items = body + 8;
     cursor = items;
     rawBodyLength = ((struct BlockHeader *) body)->mType;
-    return ReadNextItem(&cursor, items + SwapBytes16_inline(rawBodyLength), type, length);
+    return ReadNextItem(&cursor, items + SwapHalfwordBytes(rawBodyLength), type, length);
 }
 
 s32 BuildExchangePacket(u8 *packet, s32 kind, u8 *body, s32 length, void *key) {
@@ -1369,7 +1369,7 @@ s32 BuildExchangePacket(u8 *packet, s32 kind, u8 *body, s32 length, void *key) {
     body[6] = 0;
     body[7] = 0;
     end = packet;
-    *(u16 *) body = SwapBytes16_inline(bodyLength);
+    *(u16 *) body = SwapHalfwordBytes(bodyLength);
     if (key != NULL) {
         TransformBodyWithKey(packet + 6, body, length, key, 0x10);
         length += 8;
@@ -1382,14 +1382,14 @@ s32 BuildExchangePacket(u8 *packet, s32 kind, u8 *body, s32 length, void *key) {
     packet[3] = 0;
     packet[4] = 0;
     packet[5] = 0;
-    ((struct BlockHeader *) packet)->mType = SwapBytes16_inline(kind);
-    ((struct BlockHeader *) packet)->mLength = SwapBytes16_inline(length);
+    ((struct BlockHeader *) packet)->mType = SwapHalfwordBytes(kind);
+    ((struct BlockHeader *) packet)->mLength = SwapHalfwordBytes(length);
     end += 6;
     end += length;
     for (cursor = packet; cursor < end; cursor++) {
         sum += *cursor;
     }
-    *(u16 *) end = SwapBytes16_inline(sum);
+    *(u16 *) end = SwapHalfwordBytes(sum);
     return end + 2 - packet;
 }
 
@@ -1400,9 +1400,9 @@ u8 *AppendItem(u8 *out, s32 type, void *value, s32 length) {
     out[1] = 0;
     out[2] = 0;
     out[3] = 0;
-    ((struct BlockHeader *) out)->mType = SwapBytes16_inline(type);
+    ((struct BlockHeader *) out)->mType = SwapHalfwordBytes(type);
     paddedSize = ((length + 0xb) & ~7) - 4;
-    ((struct BlockHeader *) out)->mLength = SwapBytes16_inline(length);
+    ((struct BlockHeader *) out)->mLength = SwapHalfwordBytes(length);
     out = (u8 *) &((struct BlockHeader *) out)[1];
     memset(out, 0, paddedSize);
     memcpy(out, value, length);
@@ -1456,13 +1456,13 @@ BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) 
     while ((item = ReadNextItem(&cursor, payload + payloadLength, &type, &itemLength)) != NULL) {
         switch (type) {
             case 1:
-                item1Value = SwapBytes16_inline(*(u16 *) item);
+                item1Value = SwapHalfwordBytes(*(u16 *) item);
                 break;
             case 2:
-                item2Value = SwapBytes16_inline(*(u16 *) item);
+                item2Value = SwapHalfwordBytes(*(u16 *) item);
                 break;
             case 5:
-                item5Value = SwapBytes16_inline(*(u16 *) item);
+                item5Value = SwapHalfwordBytes(*(u16 *) item);
                 break;
         }
     }
@@ -1561,7 +1561,7 @@ s32 ParseExchangeResultPacketItems(u8 *body) {
     items = body + 8;
     cursor = items;
     found = 0;
-    bodyLength = SwapBytes16_inline(((struct BlockHeader *) body)->mType);
+    bodyLength = SwapHalfwordBytes(((struct BlockHeader *) body)->mType);
     while ((value = ReadNextItem(&cursor, items + bodyLength, &type, &length)) != NULL) {
         switch (type) {
             case 0x201:
@@ -1570,13 +1570,13 @@ s32 ParseExchangeResultPacketItems(u8 *body) {
                 found = 1;
                 break;
             case 0x202:
-                gExchangeResultItems.mRecord.mItem202Value = SwapBytes16_inline(*(u16 *) value);
+                gExchangeResultItems.mRecord.mItem202Value = SwapHalfwordBytes(*(u16 *) value);
                 break;
             case 0x203: {
                 u16 rawValue = *(u16 *) value;
 
                 for (index = 0; index < 4; index++) {
-                    gExchangeResultItems.mValues[index].mStoreAsHex = SwapBytes16_inline(rawValue);
+                    gExchangeResultItems.mValues[index].mStoreAsHex = SwapHalfwordBytes(rawValue);
                 }
                 break;
             }
@@ -1584,12 +1584,12 @@ s32 ParseExchangeResultPacketItems(u8 *body) {
                 u16 rawValue = *(u16 *) value;
 
                 for (index = 0; index < 4; index++) {
-                    gExchangeResultItems.mValues[index].mItem204Value = SwapBytes16_inline(rawValue);
+                    gExchangeResultItems.mValues[index].mItem204Value = SwapHalfwordBytes(rawValue);
                 }
                 break;
             }
             case 0x205:
-                gExchangeResultItems.mRecord.mItem205Value = SwapBytes16_inline(*(u16 *) value);
+                gExchangeResultItems.mRecord.mItem205Value = SwapHalfwordBytes(*(u16 *) value);
                 break;
             case 0x206:
             case 0x207:
@@ -1928,7 +1928,7 @@ void RunExchangeThread(void *unused) {
     CallStatusCallback();
 }
 
-static inline u64 TransformBodyWithKey_inline(u64 value) {
+static inline u64 SwapEndian64(u64 value) {
     return ((value & 0x00000000000000ffULL) << 56) | ((value & 0x000000000000ff00ULL) << 40) |
            ((value & 0x0000000000ff0000ULL) << 24) | ((value & 0x00000000ff000000ULL) << 8) |
            ((value & 0x000000ff00000000ULL) >> 8) | ((value & 0x0000ff0000000000ULL) >> 24) |
@@ -1970,7 +1970,7 @@ BOOL TransformBodyWithKey(u8 *output, u8 *input, u32 inputLength, void *key, u32
             cursor = output + (u32) blockIndex * 8;
             __memcpy(workBuffer + 8, cursor, 8);
             TransformBlock(keyWords, lastGroup, workBuffer, workBuffer);
-            counterBytes = TransformBodyWithKey_inline((u64) blockCount * pass + blockIndex);
+            counterBytes = SwapEndian64((u64) blockCount * pass + blockIndex);
             XorEightBytes(workBuffer, (u8 *) &counterBytes, workBuffer);
             __memcpy(cursor, workBuffer + 8, 8);
         }
@@ -2013,7 +2013,7 @@ BOOL TransformBodyReversedWithKey(u8 *output, u8 *input, u32 inputLength, void *
     memcpy(output, input + 8, inputLength - 1);
     for (pass = 5; pass >= 0; pass--) {
         for (blockIndex = blockCount; blockIndex > 0; blockIndex--) {
-            counterBytes = TransformBodyWithKey_inline((u64) blockCount * pass + blockIndex);
+            counterBytes = SwapEndian64((u64) blockCount * pass + blockIndex);
             XorEightBytes(workBuffer, (u8 *) &counterBytes, workBuffer);
             cursor = output + (blockIndex - 1) * 8;
             __memcpy(workBuffer + 8, cursor, 8);
@@ -2347,32 +2347,32 @@ void FinishHash(u8 *digest, HashContext *context) {
     FillBytesWithLoop(context, 0, sizeof(HashContext));
 }
 
-static inline u32 ProcessHashBlock_inline(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
-                                          u32 constant) {
+static inline u32 ApplyHashRound1Step(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
+                                      u32 constant) {
     wordA += ((wordB & wordC) | (~wordB & wordD)) + blockWord + constant;
     u32 rotated = (wordA << shift) | (wordA >> (32 - shift));
 
     return rotated + wordB;
 }
 
-static inline u32 ProcessHashBlock_inline2(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
-                                           u32 constant) {
+static inline u32 ApplyHashRound2Step(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
+                                      u32 constant) {
     wordA += ((wordB & wordD) | (wordC & ~wordD)) + blockWord + constant;
     u32 rotated = (wordA << shift) | (wordA >> (32 - shift));
 
     return rotated + wordB;
 }
 
-static inline u32 ProcessHashBlock_inline3(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
-                                           u32 constant) {
+static inline u32 ApplyHashRound3Step(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
+                                      u32 constant) {
     wordA += (wordB ^ wordC ^ wordD) + blockWord + constant;
     u32 rotated = (wordA << shift) | (wordA >> (32 - shift));
 
     return rotated + wordB;
 }
 
-static inline u32 ProcessHashBlock_inline4(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
-                                           u32 constant) {
+static inline u32 ApplyHashRound4Step(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
+                                      u32 constant) {
     wordA += (wordC ^ (wordB | ~wordD)) + blockWord + constant;
     wordA = (wordA << shift) | (wordA >> (32 - shift));
     return wordA + wordB;
@@ -2390,70 +2390,70 @@ void ProcessHashBlock(HashContext *context, u8 *block) {
     hashC = context->mHashWords[2];
     hashD = context->mHashWords[3];
     CopyBytesToWordsLittleEndian(&words, block, 0x40);
-    hashA = ProcessHashBlock_inline(hashA, hashB, hashC, hashD, words.mWords[0], 7, 0xd76aa478);
-    hashD = ProcessHashBlock_inline(hashD, hashA, hashB, hashC, words.mWords[1], 12, 0xe8c7b756);
-    hashC = ProcessHashBlock_inline(hashC, hashD, hashA, hashB, words.mWords[2], 17, 0x242070db);
-    hashB = ProcessHashBlock_inline(hashB, hashC, hashD, hashA, words.mWords[3], 22, 0xc1bdceee);
-    hashA = ProcessHashBlock_inline(hashA, hashB, hashC, hashD, words.mWords[4], 7, 0xf57c0faf);
-    hashD = ProcessHashBlock_inline(hashD, hashA, hashB, hashC, words.mWords[5], 12, 0x4787c62a);
-    hashC = ProcessHashBlock_inline(hashC, hashD, hashA, hashB, words.mWords[6], 17, 0xa8304613);
-    hashB = ProcessHashBlock_inline(hashB, hashC, hashD, hashA, words.mWords[7], 22, 0xfd469501);
-    hashA = ProcessHashBlock_inline(hashA, hashB, hashC, hashD, words.mWords[8], 7, 0x698098d8);
-    hashD = ProcessHashBlock_inline(hashD, hashA, hashB, hashC, words.mWords[9], 12, 0x8b44f7af);
-    hashC = ProcessHashBlock_inline(hashC, hashD, hashA, hashB, words.mWords[10], 17, 0xffff5bb1);
-    hashB = ProcessHashBlock_inline(hashB, hashC, hashD, hashA, words.mWords[11], 22, 0x895cd7be);
-    hashA = ProcessHashBlock_inline(hashA, hashB, hashC, hashD, words.mWords[12], 7, 0x6b901122);
-    hashD = ProcessHashBlock_inline(hashD, hashA, hashB, hashC, words.mWords[13], 12, 0xfd987193);
-    hashC = ProcessHashBlock_inline(hashC, hashD, hashA, hashB, words.mWords[14], 17, 0xa679438e);
-    hashB = ProcessHashBlock_inline(hashB, hashC, hashD, hashA, words.mWords[15], 22, 0x49b40821);
-    hashA = ProcessHashBlock_inline2(hashA, hashB, hashC, hashD, words.mWords[1], 5, 0xf61e2562);
-    hashD = ProcessHashBlock_inline2(hashD, hashA, hashB, hashC, words.mWords[6], 9, 0xc040b340);
-    hashC = ProcessHashBlock_inline2(hashC, hashD, hashA, hashB, words.mWords[11], 14, 0x265e5a51);
-    hashB = ProcessHashBlock_inline2(hashB, hashC, hashD, hashA, words.mWords[0], 20, 0xe9b6c7aa);
-    hashA = ProcessHashBlock_inline2(hashA, hashB, hashC, hashD, words.mWords[5], 5, 0xd62f105d);
-    hashD = ProcessHashBlock_inline2(hashD, hashA, hashB, hashC, words.mWords[10], 9, 0x02441453);
-    hashC = ProcessHashBlock_inline2(hashC, hashD, hashA, hashB, words.mWords[15], 14, 0xd8a1e681);
-    hashB = ProcessHashBlock_inline2(hashB, hashC, hashD, hashA, words.mWords[4], 20, 0xe7d3fbc8);
-    hashA = ProcessHashBlock_inline2(hashA, hashB, hashC, hashD, words.mWords[9], 5, 0x21e1cde6);
-    hashD = ProcessHashBlock_inline2(hashD, hashA, hashB, hashC, words.mWords[14], 9, 0xc33707d6);
-    hashC = ProcessHashBlock_inline2(hashC, hashD, hashA, hashB, words.mWords[3], 14, 0xf4d50d87);
-    hashB = ProcessHashBlock_inline2(hashB, hashC, hashD, hashA, words.mWords[8], 20, 0x455a14ed);
-    hashA = ProcessHashBlock_inline2(hashA, hashB, hashC, hashD, words.mWords[13], 5, 0xa9e3e905);
-    hashD = ProcessHashBlock_inline2(hashD, hashA, hashB, hashC, words.mWords[2], 9, 0xfcefa3f8);
-    hashC = ProcessHashBlock_inline2(hashC, hashD, hashA, hashB, words.mWords[7], 14, 0x676f02d9);
-    hashB = ProcessHashBlock_inline2(hashB, hashC, hashD, hashA, words.mWords[12], 20, 0x8d2a4c8a);
-    hashA = ProcessHashBlock_inline3(hashA, hashB, hashC, hashD, words.mWords[5], 4, 0xfffa3942);
-    hashD = ProcessHashBlock_inline3(hashD, hashA, hashB, hashC, words.mWords[8], 11, 0x8771f681);
-    hashC = ProcessHashBlock_inline3(hashC, hashD, hashA, hashB, words.mWords[11], 16, 0x6d9d6122);
-    hashB = ProcessHashBlock_inline3(hashB, hashC, hashD, hashA, words.mWords[14], 23, 0xfde5380c);
-    hashA = ProcessHashBlock_inline3(hashA, hashB, hashC, hashD, words.mWords[1], 4, 0xa4beea44);
-    hashD = ProcessHashBlock_inline3(hashD, hashA, hashB, hashC, words.mWords[4], 11, 0x4bdecfa9);
-    hashC = ProcessHashBlock_inline3(hashC, hashD, hashA, hashB, words.mWords[7], 16, 0xf6bb4b60);
-    hashB = ProcessHashBlock_inline3(hashB, hashC, hashD, hashA, words.mWords[10], 23, 0xbebfbc70);
-    hashA = ProcessHashBlock_inline3(hashA, hashB, hashC, hashD, words.mWords[13], 4, 0x289b7ec6);
-    hashD = ProcessHashBlock_inline3(hashD, hashA, hashB, hashC, words.mWords[0], 11, 0xeaa127fa);
-    hashC = ProcessHashBlock_inline3(hashC, hashD, hashA, hashB, words.mWords[3], 16, 0xd4ef3085);
-    hashB = ProcessHashBlock_inline3(hashB, hashC, hashD, hashA, words.mWords[6], 23, 0x04881d05);
-    hashA = ProcessHashBlock_inline3(hashA, hashB, hashC, hashD, words.mWords[9], 4, 0xd9d4d039);
-    hashD = ProcessHashBlock_inline3(hashD, hashA, hashB, hashC, words.mWords[12], 11, 0xe6db99e5);
-    hashC = ProcessHashBlock_inline3(hashC, hashD, hashA, hashB, words.mWords[15], 16, 0x1fa27cf8);
-    hashB = ProcessHashBlock_inline3(hashB, hashC, hashD, hashA, words.mWords[2], 23, 0xc4ac5665);
-    hashA = ProcessHashBlock_inline4(hashA, hashB, hashC, hashD, words.mWords[0], 6, 0xf4292244);
-    hashD = ProcessHashBlock_inline4(hashD, hashA, hashB, hashC, words.mWords[7], 10, 0x432aff97);
-    hashC = ProcessHashBlock_inline4(hashC, hashD, hashA, hashB, words.mWords[14], 15, 0xab9423a7);
-    hashB = ProcessHashBlock_inline4(hashB, hashC, hashD, hashA, words.mWords[5], 21, 0xfc93a039);
-    hashA = ProcessHashBlock_inline4(hashA, hashB, hashC, hashD, words.mWords[12], 6, 0x655b59c3);
-    hashD = ProcessHashBlock_inline4(hashD, hashA, hashB, hashC, words.mWords[3], 10, 0x8f0ccc92);
-    hashC = ProcessHashBlock_inline4(hashC, hashD, hashA, hashB, words.mWords[10], 15, 0xffeff47d);
-    hashB = ProcessHashBlock_inline4(hashB, hashC, hashD, hashA, words.mWords[1], 21, 0x85845dd1);
-    hashA = ProcessHashBlock_inline4(hashA, hashB, hashC, hashD, words.mWords[8], 6, 0x6fa87e4f);
-    hashD = ProcessHashBlock_inline4(hashD, hashA, hashB, hashC, words.mWords[15], 10, 0xfe2ce6e0);
-    hashC = ProcessHashBlock_inline4(hashC, hashD, hashA, hashB, words.mWords[6], 15, 0xa3014314);
-    hashB = ProcessHashBlock_inline4(hashB, hashC, hashD, hashA, words.mWords[13], 21, 0x4e0811a1);
-    hashA = ProcessHashBlock_inline4(hashA, hashB, hashC, hashD, words.mWords[4], 6, 0xf7537e82);
-    hashD = ProcessHashBlock_inline4(hashD, hashA, hashB, hashC, words.mWords[11], 10, 0xbd3af235);
-    hashC = ProcessHashBlock_inline4(hashC, hashD, hashA, hashB, words.mWords[2], 15, 0x2ad7d2bb);
-    hashB = ProcessHashBlock_inline4(hashB, hashC, hashD, hashA, words.mWords[9], 21, 0xeb86d391);
+    hashA = ApplyHashRound1Step(hashA, hashB, hashC, hashD, words.mWords[0], 7, 0xd76aa478);
+    hashD = ApplyHashRound1Step(hashD, hashA, hashB, hashC, words.mWords[1], 12, 0xe8c7b756);
+    hashC = ApplyHashRound1Step(hashC, hashD, hashA, hashB, words.mWords[2], 17, 0x242070db);
+    hashB = ApplyHashRound1Step(hashB, hashC, hashD, hashA, words.mWords[3], 22, 0xc1bdceee);
+    hashA = ApplyHashRound1Step(hashA, hashB, hashC, hashD, words.mWords[4], 7, 0xf57c0faf);
+    hashD = ApplyHashRound1Step(hashD, hashA, hashB, hashC, words.mWords[5], 12, 0x4787c62a);
+    hashC = ApplyHashRound1Step(hashC, hashD, hashA, hashB, words.mWords[6], 17, 0xa8304613);
+    hashB = ApplyHashRound1Step(hashB, hashC, hashD, hashA, words.mWords[7], 22, 0xfd469501);
+    hashA = ApplyHashRound1Step(hashA, hashB, hashC, hashD, words.mWords[8], 7, 0x698098d8);
+    hashD = ApplyHashRound1Step(hashD, hashA, hashB, hashC, words.mWords[9], 12, 0x8b44f7af);
+    hashC = ApplyHashRound1Step(hashC, hashD, hashA, hashB, words.mWords[10], 17, 0xffff5bb1);
+    hashB = ApplyHashRound1Step(hashB, hashC, hashD, hashA, words.mWords[11], 22, 0x895cd7be);
+    hashA = ApplyHashRound1Step(hashA, hashB, hashC, hashD, words.mWords[12], 7, 0x6b901122);
+    hashD = ApplyHashRound1Step(hashD, hashA, hashB, hashC, words.mWords[13], 12, 0xfd987193);
+    hashC = ApplyHashRound1Step(hashC, hashD, hashA, hashB, words.mWords[14], 17, 0xa679438e);
+    hashB = ApplyHashRound1Step(hashB, hashC, hashD, hashA, words.mWords[15], 22, 0x49b40821);
+    hashA = ApplyHashRound2Step(hashA, hashB, hashC, hashD, words.mWords[1], 5, 0xf61e2562);
+    hashD = ApplyHashRound2Step(hashD, hashA, hashB, hashC, words.mWords[6], 9, 0xc040b340);
+    hashC = ApplyHashRound2Step(hashC, hashD, hashA, hashB, words.mWords[11], 14, 0x265e5a51);
+    hashB = ApplyHashRound2Step(hashB, hashC, hashD, hashA, words.mWords[0], 20, 0xe9b6c7aa);
+    hashA = ApplyHashRound2Step(hashA, hashB, hashC, hashD, words.mWords[5], 5, 0xd62f105d);
+    hashD = ApplyHashRound2Step(hashD, hashA, hashB, hashC, words.mWords[10], 9, 0x02441453);
+    hashC = ApplyHashRound2Step(hashC, hashD, hashA, hashB, words.mWords[15], 14, 0xd8a1e681);
+    hashB = ApplyHashRound2Step(hashB, hashC, hashD, hashA, words.mWords[4], 20, 0xe7d3fbc8);
+    hashA = ApplyHashRound2Step(hashA, hashB, hashC, hashD, words.mWords[9], 5, 0x21e1cde6);
+    hashD = ApplyHashRound2Step(hashD, hashA, hashB, hashC, words.mWords[14], 9, 0xc33707d6);
+    hashC = ApplyHashRound2Step(hashC, hashD, hashA, hashB, words.mWords[3], 14, 0xf4d50d87);
+    hashB = ApplyHashRound2Step(hashB, hashC, hashD, hashA, words.mWords[8], 20, 0x455a14ed);
+    hashA = ApplyHashRound2Step(hashA, hashB, hashC, hashD, words.mWords[13], 5, 0xa9e3e905);
+    hashD = ApplyHashRound2Step(hashD, hashA, hashB, hashC, words.mWords[2], 9, 0xfcefa3f8);
+    hashC = ApplyHashRound2Step(hashC, hashD, hashA, hashB, words.mWords[7], 14, 0x676f02d9);
+    hashB = ApplyHashRound2Step(hashB, hashC, hashD, hashA, words.mWords[12], 20, 0x8d2a4c8a);
+    hashA = ApplyHashRound3Step(hashA, hashB, hashC, hashD, words.mWords[5], 4, 0xfffa3942);
+    hashD = ApplyHashRound3Step(hashD, hashA, hashB, hashC, words.mWords[8], 11, 0x8771f681);
+    hashC = ApplyHashRound3Step(hashC, hashD, hashA, hashB, words.mWords[11], 16, 0x6d9d6122);
+    hashB = ApplyHashRound3Step(hashB, hashC, hashD, hashA, words.mWords[14], 23, 0xfde5380c);
+    hashA = ApplyHashRound3Step(hashA, hashB, hashC, hashD, words.mWords[1], 4, 0xa4beea44);
+    hashD = ApplyHashRound3Step(hashD, hashA, hashB, hashC, words.mWords[4], 11, 0x4bdecfa9);
+    hashC = ApplyHashRound3Step(hashC, hashD, hashA, hashB, words.mWords[7], 16, 0xf6bb4b60);
+    hashB = ApplyHashRound3Step(hashB, hashC, hashD, hashA, words.mWords[10], 23, 0xbebfbc70);
+    hashA = ApplyHashRound3Step(hashA, hashB, hashC, hashD, words.mWords[13], 4, 0x289b7ec6);
+    hashD = ApplyHashRound3Step(hashD, hashA, hashB, hashC, words.mWords[0], 11, 0xeaa127fa);
+    hashC = ApplyHashRound3Step(hashC, hashD, hashA, hashB, words.mWords[3], 16, 0xd4ef3085);
+    hashB = ApplyHashRound3Step(hashB, hashC, hashD, hashA, words.mWords[6], 23, 0x04881d05);
+    hashA = ApplyHashRound3Step(hashA, hashB, hashC, hashD, words.mWords[9], 4, 0xd9d4d039);
+    hashD = ApplyHashRound3Step(hashD, hashA, hashB, hashC, words.mWords[12], 11, 0xe6db99e5);
+    hashC = ApplyHashRound3Step(hashC, hashD, hashA, hashB, words.mWords[15], 16, 0x1fa27cf8);
+    hashB = ApplyHashRound3Step(hashB, hashC, hashD, hashA, words.mWords[2], 23, 0xc4ac5665);
+    hashA = ApplyHashRound4Step(hashA, hashB, hashC, hashD, words.mWords[0], 6, 0xf4292244);
+    hashD = ApplyHashRound4Step(hashD, hashA, hashB, hashC, words.mWords[7], 10, 0x432aff97);
+    hashC = ApplyHashRound4Step(hashC, hashD, hashA, hashB, words.mWords[14], 15, 0xab9423a7);
+    hashB = ApplyHashRound4Step(hashB, hashC, hashD, hashA, words.mWords[5], 21, 0xfc93a039);
+    hashA = ApplyHashRound4Step(hashA, hashB, hashC, hashD, words.mWords[12], 6, 0x655b59c3);
+    hashD = ApplyHashRound4Step(hashD, hashA, hashB, hashC, words.mWords[3], 10, 0x8f0ccc92);
+    hashC = ApplyHashRound4Step(hashC, hashD, hashA, hashB, words.mWords[10], 15, 0xffeff47d);
+    hashB = ApplyHashRound4Step(hashB, hashC, hashD, hashA, words.mWords[1], 21, 0x85845dd1);
+    hashA = ApplyHashRound4Step(hashA, hashB, hashC, hashD, words.mWords[8], 6, 0x6fa87e4f);
+    hashD = ApplyHashRound4Step(hashD, hashA, hashB, hashC, words.mWords[15], 10, 0xfe2ce6e0);
+    hashC = ApplyHashRound4Step(hashC, hashD, hashA, hashB, words.mWords[6], 15, 0xa3014314);
+    hashB = ApplyHashRound4Step(hashB, hashC, hashD, hashA, words.mWords[13], 21, 0x4e0811a1);
+    hashA = ApplyHashRound4Step(hashA, hashB, hashC, hashD, words.mWords[4], 6, 0xf7537e82);
+    hashD = ApplyHashRound4Step(hashD, hashA, hashB, hashC, words.mWords[11], 10, 0xbd3af235);
+    hashC = ApplyHashRound4Step(hashC, hashD, hashA, hashB, words.mWords[2], 15, 0x2ad7d2bb);
+    hashB = ApplyHashRound4Step(hashB, hashC, hashD, hashA, words.mWords[9], 21, 0xeb86d391);
     context->mHashWords[0] += hashA;
     context->mHashWords[1] += hashB;
     context->mHashWords[2] += hashC;

@@ -40,8 +40,8 @@ struct SocketLibraryWork {
     /* 40 */ SOCLConfig mSoclConfig;
 };
 
-static inline u32 SOC_Startup_inline(u32 a0) {
-    return (a0 << 0x18) & 0xff000000 | ((a0 << 8) & 0xff0000 | ((a0 >> 0x18) & 0xff | (a0 >> 8) & 0xff00));
+static inline u32 SwapWordBytes(u32 word) {
+    return (word << 0x18) & 0xff000000 | ((word << 8) & 0xff0000 | ((word >> 0x18) & 0xff | (word >> 8) & 0xff00));
 }
 
 #ifdef __cplusplus

@@ -457,12 +457,12 @@ void AdvanceEditAddrKeyboardKeys(void) {
     }
 }
 
-static inline void SetEditAddrKeyboardRowY_inline3(s32 j, s32 x, s32 y) {
+static inline void PlaceEditAddrKeyboardDigitKey(s32 j, s32 x, s32 y) {
     ClearOamAffine(gEditAddrKeyboard->mDigitKeys[j]);
     SetOamPosition(gEditAddrKeyboard->mDigitKeys[j], x, y);
 }
 
-static inline void SetEditAddrKeyboardRowY_inline4(s32 j, s32 x, s32 y) {
+static inline void PlaceEditAddrKeyboardExtraKey(s32 j, s32 x, s32 y) {
     ClearOamAffine(gEditAddrKeyboard->mExtraKeys[j]);
     SetOamPosition(gEditAddrKeyboard->mExtraKeys[j], x, y);
 }
@@ -476,14 +476,14 @@ void SetEditAddrKeyboardRowY(int row, u32 yPos) {
 
     j = row * 3;
     for (i = 0; i < digitKeyCounts.mCounts[row]; i++, j++) {
-        SetEditAddrKeyboardRowY_inline3(j, gEditAddrKeyboardDigitKeyPositions[j].mX, yPos);
+        PlaceEditAddrKeyboardDigitKey(j, gEditAddrKeyboardDigitKeyPositions[j].mX, yPos);
     }
     if (row < 4) {
         ArrangeObjTextCanvasRange(gEditAddrKeyboard->mRowTexts[row], gEditAddrKeyboardDigitKeyPositions[row * 3].mX,
                                   yPos, gEditAddrKeyboard->mRowTextRanges[row], 2);
     }
     for (i = 0; i < extraKeyCounts.mCounts[row]; i++) {
-        SetEditAddrKeyboardRowY_inline4(i, gEditAddrKeyboardExtraKeyPositions[i].mX, yPos);
+        PlaceEditAddrKeyboardExtraKey(i, gEditAddrKeyboardExtraKeyPositions[i].mX, yPos);
     }
     for (i = 0; i < row4KeyCounts.mCounts[row]; i++) {
         SetOamRangeEffect(gEditAddrKeyboard->mRow4Keys[i], OAM_RANGE_ALL_ENTRIES, 0, 0);
@@ -492,7 +492,7 @@ void SetEditAddrKeyboardRowY(int row, u32 yPos) {
     }
 }
 
-static inline void SetEditAddrKeyboardKeyHighlight_inline(OamEntry *oam, int paletteNumber) {
+static inline void SetOamNormalModeAndPalette(OamEntry *oam, int paletteNumber) {
     oam->mAttr01 = oam->mAttr01 & ~0xc00;
     oam->mAttr2 = (oam->mAttr2 & ~0xf000) | (paletteNumber << 12);
 }
@@ -502,13 +502,12 @@ void SetEditAddrKeyboardKeyHighlight(int keyIndex, int highlight) {
         return;
     }
     if (keyIndex < EDIT_ADDR_KEY_REMOVE_CHAR) {
-        SetEditAddrKeyboardKeyHighlight_inline(gEditAddrKeyboard->mDigitKeys[keyIndex],
-                                               gEditAddrKeyboardKeyPalettes[highlight]);
+        SetOamNormalModeAndPalette(gEditAddrKeyboard->mDigitKeys[keyIndex], gEditAddrKeyboardKeyPalettes[highlight]);
         return;
     }
     if (keyIndex - EDIT_ADDR_KEY_REMOVE_CHAR < 2) {
-        SetEditAddrKeyboardKeyHighlight_inline(gEditAddrKeyboard->mExtraKeys[keyIndex - EDIT_ADDR_KEY_REMOVE_CHAR],
-                                               gEditAddrKeyboardKeyPalettes[highlight]);
+        SetOamNormalModeAndPalette(gEditAddrKeyboard->mExtraKeys[keyIndex - EDIT_ADDR_KEY_REMOVE_CHAR],
+                                   gEditAddrKeyboardKeyPalettes[highlight]);
         return;
     }
     SetOamRangeMode(gEditAddrKeyboard->mRow4Keys[keyIndex - EDIT_ADDR_KEY_CANCEL], OAM_RANGE_ALL_ENTRIES, 0,

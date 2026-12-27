@@ -43,36 +43,36 @@ void CPS_TcpClose(void);
 u32 DWCi_Http_CPSCallback(u32 flags, struct HttpsState *httpsState, s32 itemIndex);
 s32 gHttpIgnoreCa;
 
-s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1) {
-    void *(*v1)(char *, s32) = a1->mAlloc;
+s32 DWC_Http_Create(struct Http *http, struct DWCHttpParam *param) {
+    void *(*alloc)(char *, s32) = param->mAlloc;
 
-    MI_CpuFill8(a0, 0, sizeof(struct Http));
-    a0->mContentLength = -1;
-    a0->mReceivedBodyLength = -1;
-    a0->mHttpParam = *a1;
-    a0->mLowReceiveBuffer = v1("ALLOC http->lowrecvbuf", 0xb68);
-    if (!a0->mLowReceiveBuffer) {
-        a0->mResult = 1;
+    MI_CpuFill8(http, 0, sizeof(struct Http));
+    http->mContentLength = -1;
+    http->mReceivedBodyLength = -1;
+    http->mHttpParam = *param;
+    http->mLowReceiveBuffer = alloc("ALLOC http->lowrecvbuf", 0xb68);
+    if (!http->mLowReceiveBuffer) {
+        http->mResult = 1;
         return 1;
     }
-    a0->mLowSendBuffer = v1("ALLOC http->lowsendbuf", 0x5ea);
-    if (!a0->mLowSendBuffer) {
-        a0->mResult = 1;
+    http->mLowSendBuffer = alloc("ALLOC http->lowsendbuf", 0x5ea);
+    if (!http->mLowSendBuffer) {
+        http->mResult = 1;
         return 1;
     }
-    if (!InitHttpBuffer(a0, &a0->mReceiveBuffer, a0->mHttpParam.mReceiveBufferSize)) {
-        a0->mResult = 1;
+    if (!InitHttpBuffer(http, &http->mReceiveBuffer, http->mHttpParam.mReceiveBufferSize)) {
+        http->mResult = 1;
         return 1;
     }
-    if (!DWCi_Http_SetHostinfo(a0, a1->mUrl)) {
-        a0->mResult = 1;
+    if (!DWCi_Http_SetHostinfo(http, param->mUrl)) {
+        http->mResult = 1;
         return 1;
     }
-    a0->mResult = DWCi_Http_WriteBasicHeader(a0);
-    if (a0->mResult == 0) {
-        a0->mInitFlag = 0xff;
+    http->mResult = DWCi_Http_WriteBasicHeader(http);
+    if (http->mResult == 0) {
+        http->mInitFlag = 0xff;
     }
-    return a0->mResult;
+    return http->mResult;
 }
 
 s32 DWC_Http_FinishHeader(struct Http *http) {
@@ -479,45 +479,45 @@ s32 GrowHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 addedSi
     return 1;
 }
 
-s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1) {
-    char *v1;
-    char *v2 = NULL;
+s32 DWCi_Http_SetHostinfo(struct Http *http, const char *url) {
+    char *found;
+    char *portText = NULL;
 
-    if (strlen(a1) >= 0x100) {
+    if (strlen(url) >= 0x100) {
         return 0;
     }
-    strncpy(a0->mUrl, a1, 0x100);
-    if (strlen(a1) != strlen(a0->mUrl)) {
+    strncpy(http->mUrl, url, 0x100);
+    if (strlen(url) != strlen(http->mUrl)) {
         return 0;
     }
-    v1 = strstr(a0->mUrl, "http://");
-    if (v1 != NULL) {
-        a0->mHost = a0->mUrl + 7;
-        a0->mUseHttps = 0;
-        a0->mPort = 0x50;
+    found = strstr(http->mUrl, "http://");
+    if (found != NULL) {
+        http->mHost = http->mUrl + 7;
+        http->mUseHttps = 0;
+        http->mPort = 0x50;
     } else {
-        v1 = strstr(a0->mUrl, "https://");
-        if (v1 == NULL) {
+        found = strstr(http->mUrl, "https://");
+        if (found == NULL) {
             return 0;
         }
-        a0->mHost = v1 + 8;
-        a0->mUseHttps = 1;
-        a0->mPort = 0x1bb;
+        http->mHost = found + 8;
+        http->mUseHttps = 1;
+        http->mPort = 0x1bb;
     }
-    v1 = strstr(a0->mHost, ":");
-    if (v1 != NULL) {
-        *v1 = 0;
-        v2 = v1 + 1;
+    found = strstr(http->mHost, ":");
+    if (found != NULL) {
+        *found = 0;
+        portText = found + 1;
     }
-    v1 = strstr(a0->mHost, "/");
-    if (v1 == NULL) {
-        a0->mPath = NULL;
+    found = strstr(http->mHost, "/");
+    if (found == NULL) {
+        http->mPath = NULL;
     } else {
-        *v1 = 0;
-        a0->mPath = v1 + 1;
+        *found = 0;
+        http->mPath = found + 1;
     }
-    if (v2 != NULL) {
-        a0->mPort = StrtolBase10(v2);
+    if (portText != NULL) {
+        http->mPort = StrtolBase10(portText);
     }
     return 1;
 }

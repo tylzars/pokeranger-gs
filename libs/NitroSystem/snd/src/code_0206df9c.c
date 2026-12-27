@@ -10,7 +10,7 @@ NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo) {
     NNSSndArc *arc = sCurrent;
     NNSSndArcOffsetTable *table;
 
-    table = func_0205d034_inline(arc->mInfo, arc->mInfo->mSeqOffset);
+    table = GetOffsetAddress(arc->mInfo, arc->mInfo->mSeqOffset);
     if (table == 0) {
         return 0;
     }
@@ -20,14 +20,14 @@ NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo) {
     if (seqNo >= table->mCount) {
         return 0;
     }
-    return func_0205d034_inline(arc->mInfo, table->mOffset[seqNo]);
+    return GetOffsetAddress(arc->mInfo, table->mOffset[seqNo]);
 }
 
 NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo) {
     NNSSndArc *arc = sCurrent;
     NNSSndArcOffsetTable *table;
 
-    table = func_0205d034_inline(arc->mInfo, arc->mInfo->mSeqArcOffset);
+    table = GetOffsetAddress(arc->mInfo, arc->mInfo->mSeqArcOffset);
     if (table == 0) {
         return 0;
     }
@@ -37,14 +37,14 @@ NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo) {
     if (seqArcNo >= table->mCount) {
         return 0;
     }
-    return func_0205d034_inline(arc->mInfo, table->mOffset[seqArcNo]);
+    return GetOffsetAddress(arc->mInfo, table->mOffset[seqArcNo]);
 }
 
 NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo) {
     NNSSndArc *arc = sCurrent;
     NNSSndArcOffsetTable *table;
 
-    table = func_0205d034_inline(arc->mInfo, arc->mInfo->mBankOffset);
+    table = GetOffsetAddress(arc->mInfo, arc->mInfo->mBankOffset);
     if (table == 0) {
         return 0;
     }
@@ -54,14 +54,14 @@ NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo) {
     if (bankNo >= table->mCount) {
         return 0;
     }
-    return func_0205d034_inline(arc->mInfo, table->mOffset[bankNo]);
+    return GetOffsetAddress(arc->mInfo, table->mOffset[bankNo]);
 }
 
 NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
     NNSSndArc *arc = sCurrent;
     NNSSndArcOffsetTable *table;
 
-    table = func_0205d034_inline(arc->mInfo, arc->mInfo->mWaveArcOffset);
+    table = GetOffsetAddress(arc->mInfo, arc->mInfo->mWaveArcOffset);
     if (table == 0) {
         return 0;
     }
@@ -71,14 +71,14 @@ NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
     if (waveArcNo >= table->mCount) {
         return 0;
     }
-    return func_0205d034_inline(arc->mInfo, table->mOffset[waveArcNo]);
+    return GetOffsetAddress(arc->mInfo, table->mOffset[waveArcNo]);
 }
 
 StrmInfo *GetStrmInfo(s32 strmNo) {
     NNSSndArc *a = sCurrent;
     NNSSndArcOffsetTable *t;
 
-    t = func_0205d034_inline(a->mInfo, a->mInfo->mStrmInfoOffset);
+    t = GetOffsetAddress(a->mInfo, a->mInfo->mStrmInfoOffset);
     if (t == 0) {
         return 0;
     }
@@ -88,14 +88,14 @@ StrmInfo *GetStrmInfo(s32 strmNo) {
     if (strmNo >= t->mCount) {
         return 0;
     }
-    return func_0205d034_inline(a->mInfo, t->mOffset[strmNo]);
+    return GetOffsetAddress(a->mInfo, t->mOffset[strmNo]);
 }
 
 NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
     NNSSndArc *arc = sCurrent;
     NNSSndArcOffsetTable *table;
 
-    table = func_0205d034_inline(arc->mInfo, arc->mInfo->mPlayerInfoOffset);
+    table = GetOffsetAddress(arc->mInfo, arc->mInfo->mPlayerInfoOffset);
     if (table == 0) {
         return 0;
     }
@@ -105,14 +105,14 @@ NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
     if (playerNo >= table->mCount) {
         return 0;
     }
-    return func_0205d034_inline(arc->mInfo, table->mOffset[playerNo]);
+    return GetOffsetAddress(arc->mInfo, table->mOffset[playerNo]);
 }
 
 void *GetStrmPlayerInfo(s32 playerNo) {
     NNSSndArc *arc = sCurrent;
     NNSSndArcOffsetTable *table;
 
-    table = func_0205d034_inline(arc->mInfo, arc->mInfo->mStrmPlayerInfoOffset);
+    table = GetOffsetAddress(arc->mInfo, arc->mInfo->mStrmPlayerInfoOffset);
     if (table == 0) {
         return 0;
     }
@@ -122,14 +122,14 @@ void *GetStrmPlayerInfo(s32 playerNo) {
     if (playerNo >= table->mCount) {
         return 0;
     }
-    return func_0205d034_inline(arc->mInfo, table->mOffset[playerNo]);
+    return GetOffsetAddress(arc->mInfo, table->mOffset[playerNo]);
 }
 
 NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
     NNSSndArc *arc = sCurrent;
     NNSSndArcOffsetTable *table;
 
-    table = func_0205d034_inline(arc->mInfo, arc->mInfo->mGroupInfoOffset);
+    table = GetOffsetAddress(arc->mInfo, arc->mInfo->mGroupInfoOffset);
     if (table == 0) {
         return 0;
     }
@@ -139,7 +139,7 @@ NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
     if (groupNo >= table->mCount) {
         return 0;
     }
-    return func_0205d034_inline(arc->mInfo, table->mOffset[groupNo]);
+    return GetOffsetAddress(arc->mInfo, table->mOffset[groupNo]);
 }
 
 u32 _Z16GetArcFileOffsetj(u32 fileId) {

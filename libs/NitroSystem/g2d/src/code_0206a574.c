@@ -48,15 +48,17 @@ void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *cellAnim) {
     if (valid == 0) {
         return;
     }
-    valid = ApplyCurrentAnimResult__inline(cellAnim);
+    valid = NNSi_G2dIsCellAnimVramTransferHandleValid(cellAnim);
     if (valid == 0) {
         return;
     }
     transferData = vramData->mPCellTransferDataArray + animResult->mSrt.mIndex;
-    NNS_G2dSetCellTransferStateRequested(cellAnim->mCellTransferStateHandle, transferData->mSrcDataOffset, transferData->mSzByte);
+    NNS_G2dSetCellTransferStateRequested(cellAnim->mCellTransferStateHandle, transferData->mSrcDataOffset,
+                                         transferData->mSzByte);
 }
 
-void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq, NNSG2dCellDataBank *cellDataBank) {
+void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq,
+                              NNSG2dCellDataBank *cellDataBank) {
     cellAnim->mPCellDataBank = cellDataBank;
     cellAnim->mCellTransferStateHandle = -1;
     NNSi_G2dSrtcInitControl(&cellAnim->mSrtCtrl, 1);
@@ -95,7 +97,7 @@ static inline void MulMtx22(const MtxFx22 *mtx, const s32 *pSrc, s32 *pDst) {
 }
 
 u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell, const MtxFx22 *pMtxSR,
-                  const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine) {
+                          const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine) {
     u32 effect;
     u16 oamIndex;
     u16 numAttrs;

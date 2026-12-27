@@ -70,12 +70,12 @@ s32 GetCharIndex1D(u32 charX, u32 charY, s32 areaWidth, s32 areaHeight, s32 objW
         if (areaWidth >= 8) {
             h = 3;
         } else {
-            h = 31 - GetCharIndex1D_inline(areaWidth);
+            h = 31 - CountLeadingZeros(areaWidth);
         }
         if (areaHeight >= 8) {
             w = 3;
         } else {
-            w = 31 - GetCharIndex1D_inline(areaHeight);
+            w = 31 - CountLeadingZeros(areaHeight);
         }
         p = gObjSizes[w][h];
         objWidthShift = w = p[0];
@@ -699,7 +699,8 @@ void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s3
     InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &gBgCharCanvasVtable, areaWidth);
 }
 
-void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode) {
+void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight,
+                                   s32 colorMode) {
     union ObjSizeShifts objSizeWord;
     const u8 *objSize;
     s32 heightIndex;
@@ -708,12 +709,12 @@ void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s3
     if (areaWidth >= 8) {
         widthIndex = 3;
     } else {
-        widthIndex = 31 - GetCharIndex1D_inline(areaWidth);
+        widthIndex = 31 - CountLeadingZeros(areaWidth);
     }
     if (areaHeight >= 8) {
         heightIndex = 3;
     } else {
-        heightIndex = 31 - GetCharIndex1D_inline(areaHeight);
+        heightIndex = 31 - CountLeadingZeros(areaHeight);
     }
     objSize = gObjSizes[heightIndex][widthIndex];
     objSizeWord.mShifts.mWidthShift = objSize[0];

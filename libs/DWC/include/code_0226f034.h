@@ -77,7 +77,7 @@ struct UsbApSearchWork {
     /* 004 */ u64 mStartTick;
     /* 00c */ struct UsbApEntry mEntries[0x10];
     /* 78c */ s32 mBestIndex;
-    /* 790 */ s32 mDmaNo;
+    /* 790 */ s32 mOmitFlag;
 };
 
 struct UsbApSearchGlobals {

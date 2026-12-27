@@ -10,9 +10,9 @@ void FreeMemory(void *block);
 }
 #endif
 
-static inline void ReleaseCommandTable_inline(void *a0) {
-    if (a0 != 0) {
-        FreeMemory(a0);
+static inline void FreeIfSet(void *block) {
+    if (block != 0) {
+        FreeMemory(block);
     }
 }
 

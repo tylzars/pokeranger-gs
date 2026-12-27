@@ -36,7 +36,7 @@ s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
         if (cpsLength - consumed > 0) {
             break;
         }
-        if (SOCLi_ReadCallBack_inline(sockObj) != 0 && sockObj->mCps.mState != 4) {
+        if (SOCL_SocketIsTCP(sockObj) != 0 && sockObj->mCps.mState != 4) {
             cpsData = 0;
             break;
         }
@@ -130,7 +130,7 @@ s32 SOCLi_ReadUdpBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remoteP
             break;
         }
         OS_SleepThread(&inPipe->mUdpDataWaiting);
-        if (SOCL_SocketIsInvalid(socket) != 0 || SOCLi_ReadUdpBuffer_inline(socket) == 0) {
+        if (SOCL_SocketIsInvalid(socket) != 0 || SOCL_SocketIsCreated(socket) == 0) {
             result = -0x38;
             break;
         }

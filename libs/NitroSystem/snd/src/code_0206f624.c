@@ -62,7 +62,7 @@ BOOL PrepareStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strm
 }
 
 void StartPreparedStrm(NNSSndStrmPlayer **handle) {
-    if (GetStrmPlayPositionMs_inline(handle)) {
+    if (IsStrmHandleValid(handle)) {
         (*handle)->mStartFlag = 1;
     }
 }
@@ -76,13 +76,13 @@ BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo
 }
 
 void StopStrmHandle(NNSSndStrmPlayer **handle, s32 fadeSteps) {
-    if (GetStrmPlayPositionMs_inline(handle)) {
+    if (IsStrmHandleValid(handle)) {
         StopStrmPlayer(*handle, fadeSteps);
     }
 }
 
 void SetStrmHandleChannelPan(NNSSndStrmPlayer **handle, s32 channel, s32 pan) {
-    if (GetStrmPlayPositionMs_inline(handle)) {
+    if (IsStrmHandleValid(handle)) {
         SetStrmChannelPan(&(*handle)->mStream, channel, pan);
     }
 }
@@ -106,7 +106,7 @@ s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **handle) {
     NNSSndStrmPlayer *player;
     u64 position;
 
-    if (!GetStrmPlayPositionMs_inline(handle)) {
+    if (!IsStrmHandleValid(handle)) {
         return 0;
     }
     player = *handle;
@@ -189,8 +189,9 @@ void NNSi_SndFaderInit(NNSSndFader *fader);
 BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,
                NNSSndStrmCallback callback, void *callbackArg);
 
-BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs, void (*callback)(...), s32 callbackArg,
-                   s32 (*nextCallback)(s32 a, void *b, void *c, s32 d), s32 nextArg) {
+BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs,
+                   void (*callback)(...), s32 callbackArg, s32 (*nextCallback)(s32 a, void *b, void *c, s32 d),
+                   s32 nextArg) {
     NNSSndStrmPlayer *player;
     s32 format;
     s32 channelCount;
@@ -249,7 +250,8 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
         FreePlayer(player);
         return FALSE;
     }
-    if (!SetupStrm(&player->mStream, format, player->mBuffer, player->mBufferSize * channelCount / player->mChannelCapacity, player->mChannelTimer, 4,
+    if (!SetupStrm(&player->mStream, format, player->mBuffer,
+                   player->mBufferSize * channelCount / player->mChannelCapacity, player->mChannelTimer, 4,
                    QueueLoadCommand, player)) {
         FreeChannel(player);
         player->mCloseFunc(player);

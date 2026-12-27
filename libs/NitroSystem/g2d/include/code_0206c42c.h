@@ -6,27 +6,27 @@
 #include "code_0206c660.h"
 #include "screen_data_unpack.h"
 
-static inline BOOL NNSi_G2dGetUnpackedFont_inline(NNSG2dBinaryFileHeader *a0, u32 a1) {
-    if (a0 != 0 && a0->mSignature == a1) {
+static inline BOOL IsBinFileSignatureValid(NNSG2dBinaryFileHeader *file, u32 signature) {
+    if (file != 0 && file->mSignature == signature) {
         return 1;
     }
     return 0;
 }
 
-static inline BOOL NNSi_G2dGetUnpackedFont_inline2(NNSG2dBinaryFileHeader *a0, u32 a1) {
-    if (a0 != 0 && a0->mVersion >= a1) {
+static inline BOOL IsBinFileVersionAtLeast(NNSG2dBinaryFileHeader *file, u32 version) {
+    if (file != 0 && file->mVersion >= version) {
         return 1;
     }
     return 0;
 }
 
-static inline BOOL NNSi_G2dGetUnpackedFont_inline3(NNSG2dBinaryFileHeader *a0, u32 a1, u32 a2) {
+static inline BOOL IsBinFileValid(NNSG2dBinaryFileHeader *file, u32 signature, u32 version) {
     BOOL r;
 
-    if (a0 != 0) {
-        r = NNSi_G2dGetUnpackedFont_inline(a0, a1) ? 1 : 0;
+    if (file != 0) {
+        r = IsBinFileSignatureValid(file, signature) ? 1 : 0;
         if (r) {
-            r = NNSi_G2dGetUnpackedFont_inline2(a0, a2) ? 1 : 0;
+            r = IsBinFileVersionAtLeast(file, version) ? 1 : 0;
         }
     } else {
         r = 0;

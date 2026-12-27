@@ -201,9 +201,9 @@ s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringI
 
 void CPS_TcpClose(void);
 
-static inline s32 SOCLi_WriteCallBack_inline(SOCLSocket *a0) {
+static inline s32 IsWriteSocketTCP(SOCLSocket *socket) {
     BOOL v1 = TRUE;
-    if (a0->mFlagMode != 0 && a0->mFlagMode != 4) {
+    if (socket->mFlagMode != 0 && socket->mFlagMode != 4) {
         v1 = FALSE;
     }
     return v1;
@@ -218,11 +218,11 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
     s32 written = 0;
     s32 sendCapacity;
     s32 chunkLength;
-    if (SOCLi_WriteCallBack_inline(sockObj) == 0 || (sockObj->mStatusFlags & 4) != 0) {
+    if (IsWriteSocketTCP(sockObj) == 0 || (sockObj->mStatusFlags & 4) != 0) {
         if (command->mRemoteIp != 0) {
             CPS_SocBind(command->mLocalPort, command->mRemotePort, command->mRemoteIp);
         }
-        if (SOCLi_WriteCallBack_inline(sockObj) != 0) {
+        if (IsWriteSocketTCP(sockObj) != 0) {
             headerSize = 0x36;
         } else {
             headerSize = 0x2a;
@@ -240,7 +240,7 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
             }
             chunkLength = CPS_SocWrite(sendBuffer, chunkLength);
             if (chunkLength <= 0) {
-                if (SOCLi_WriteCallBack_inline(sockObj) != 0) {
+                if (IsWriteSocketTCP(sockObj) != 0) {
                     sockObj->mStatusFlags &= ~0xe;
                     sockObj->mStatusFlags |= 0x80;
                     CPS_TcpClose();

@@ -6,8 +6,8 @@
 #include "fixed_arctangent.h"
 #include "fixed_vector_math.h"
 
-static inline BOOL BuildInputPattern_inline(const struct StrokePoint *a0) {
-    return a0->mX == -1;
+static inline BOOL IsStrokeEndMarker(const struct StrokePoint *point) {
+    return point->mX == -1;
 }
 
 s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *strokes, s32 maxPointCount,
@@ -65,7 +65,7 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
         sourceCount = strokes->mCount;
         scanPoint = strokes->mPoints;
         for (scanIndex = 0; scanIndex < sourceCount; scanIndex++, scanPoint++) {
-            if (!BuildInputPattern_inline(scanPoint)) {
+            if (!IsStrokeEndMarker(scanPoint)) {
                 pointX = scanPoint->mX;
                 if (pointX < minX) {
                     minX = pointX;
@@ -133,7 +133,7 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
             for (i = 0; i < b40; i++) {
                 point = &sourcePoints[indices[i]];
 
-                if (indices[i] == 0xffff || BuildInputPattern_inline(point)) {
+                if (indices[i] == 0xffff || IsStrokeEndMarker(point)) {
                     if (runLength >= 2) {
                         destPoint->mX = b36.mX = -1;
                         destPoint->mY = b36.mY = -1;
@@ -164,7 +164,7 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
             for (sampleIndex = 0; sampleIndex < b40; sampleIndex++) {
                 unscaledPoint = &sourcePoints[indices[sampleIndex]];
 
-                if (indices[sampleIndex] == 0xffff || BuildInputPattern_inline(unscaledPoint)) {
+                if (indices[sampleIndex] == 0xffff || IsStrokeEndMarker(unscaledPoint)) {
                     if (runLength >= 2) {
                         destPoint->mX = b36.mX = -1;
                         destPoint->mY = b36.mY = -1;

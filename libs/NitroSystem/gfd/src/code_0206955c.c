@@ -103,10 +103,10 @@ void MergeFreeVramBlocks(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock
     } while (block);
 }
 
-static inline NNSiGfdLnkVramBlock *NNSi_GfdFreeLnkVram_inline(NNSiGfdLnkVramBlock **p) {
-    NNSiGfdLnkVramBlock *v = *p;
+static inline NNSiGfdLnkVramBlock *PopVramBlock(NNSiGfdLnkVramBlock **listHead) {
+    NNSiGfdLnkVramBlock *v = *listHead;
     if (v) {
-        *p = v->mPBlkNext;
+        *listHead = v->mPBlkNext;
     }
     return v;
 }
@@ -118,7 +118,7 @@ s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock 
     range.mStart = addr;
     range.mEnd = addr + size;
     MergeAdjacentVramBlocks(freeListHead, spareListHead, &range);
-    block = NNSi_GfdFreeLnkVram_inline(spareListHead);
+    block = PopVramBlock(spareListHead);
     if (!block) {
         return 0;
     }

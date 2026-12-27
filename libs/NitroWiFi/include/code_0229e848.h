@@ -5,10 +5,10 @@
 #include "code_0229db68.h"
 #include "socket_runtime.h"
 
-static inline s32 SOCLi_ReadCallBack_inline(SOCLSocket *a0) {
+static inline s32 SOCL_SocketIsTCP(SOCLSocket *socket) {
     s32 v1 = 1;
 
-    if (a0->mFlagMode != 0 && a0->mFlagMode != 4) {
+    if (socket->mFlagMode != 0 && socket->mFlagMode != 4) {
         v1 = 0;
     }
     return v1;

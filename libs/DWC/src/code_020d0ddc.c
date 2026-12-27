@@ -3,7 +3,7 @@
 
 void ReleaseCommandTable(void) {
     if (gCommandTable != 0) {
-        ReleaseCommandTable_inline(gCommandTable);
+        FreeIfSet(gCommandTable);
         gCommandTable = 0;
     }
 }

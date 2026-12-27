@@ -4,19 +4,19 @@
 #include "mi_memory.h"
 #include "code_020680f0.h"
 
-static inline void AllocUsedBlockFromFreeBlock_inline(u16 *a0, int a1, int a2, u32 a3) {
+static inline void SetBitField(u16 *attribute, int shift, int width, u32 bits) {
     u32 v1;
 
-    v1 = (1 << a2) - 1;
-    a3 &= v1;
-    v1 <<= a1;
-    *a0 &= ~v1;
-    *a0 |= a3 << a1;
+    v1 = (1 << width) - 1;
+    bits &= v1;
+    v1 <<= shift;
+    *attribute &= ~v1;
+    *attribute |= bits << shift;
 }
 
-static inline void AllocUsedBlockFromFreeBlock_inline2(NNSiFndHeapHead *a0, void *a1, u32 a2) {
-    if (((u16) (a0->mAttribute & 0xff) & 1) != 0) {
-        MIi_CpuClear32(0, a1, a2);
+static inline void ClearMemoryIfRequested(NNSiFndHeapHead *heap, void *start, u32 size) {
+    if (((u16) (heap->mAttribute & 0xff) & 1) != 0) {
+        MIi_CpuClear32(0, start, size);
     }
 }
 
@@ -24,7 +24,8 @@ static inline void AllocUsedBlockFromFreeBlock_inline2(NNSiFndHeapHead *a0, void
 extern "C" {
 #endif
 
-void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock, u32 size, u16 direction);
+void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
+                                  u32 size, u16 direction);
 
 #ifdef __cplusplus
 }

@@ -1,7 +1,7 @@
 #include "code_0206cd5c.h"
 
 void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number) {
-    if (!NNS_SndPlayerSetSeqNo_inline(&handle->mPlayer)) {
+    if (!IsSeqPlayerHandleSet(&handle->mPlayer)) {
         return;
     }
     handle->mPlayer->mSeqType = 1;
@@ -9,7 +9,7 @@ void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number) {
 }
 
 void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 index) {
-    if (!NNS_SndPlayerSetSeqNo_inline(&handle->mPlayer)) {
+    if (!IsSeqPlayerHandleSet(&handle->mPlayer)) {
         return;
     }
     handle->mPlayer->mSeqType = SOUND_SEQ_TYPE_ARCHIVE;

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-static inline u32 GetCharIndex1D_inline(u32 a0) {
-    asm { clz a0, a0 }
-    return a0;
+static inline u32 CountLeadingZeros(u32 value) {
+    asm { clz value, value }
+    return value;
 }

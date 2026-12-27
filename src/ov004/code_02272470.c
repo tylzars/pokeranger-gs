@@ -109,9 +109,8 @@ void DWCi_Netcheck_StartThread(void) {
     OS_WakeupThreadDirect(&gNetcheckGlobals.mNetcheck->mThread);
 }
 
-static inline void DWCi_Netcheck_Thread_inline(char *url, s32 action, s32 receiveBufferSize,
-                                               void *(*allocFunc)(char *, s32), void (*freeFunc)(char *, void *, s32),
-                                               u32 timeoutMillis) {
+static inline void SetNetcheckHttpParam(char *url, s32 action, s32 receiveBufferSize, void *(*allocFunc)(char *, s32),
+                                        void (*freeFunc)(char *, void *, s32), u32 timeoutMillis) {
     gNetcheckGlobals.mHttpParam.mUrl = url;
     gNetcheckGlobals.mHttpParam.mAction = action;
     gNetcheckGlobals.mHttpParam.mReceiveBufferSize = receiveBufferSize;
@@ -120,13 +119,13 @@ static inline void DWCi_Netcheck_Thread_inline(char *url, s32 action, s32 receiv
     gNetcheckGlobals.mHttpParam.mTimeoutMillis = timeoutMillis;
 }
 
-static inline void DWCi_Netcheck_Thread_inline2(struct Http *http) {
+static inline void JoinHttpThread(struct Http *http) {
     if (http->mThread.mId != 0) {
         OS_JoinThread(&http->mThread);
     }
 }
 
-static inline s32 DWCi_Netcheck_Thread_inline3(char *response) {
+static inline s32 AddHotSpotResponseItem(char *response) {
     return DWC_Http_Add_PostBase64Item(gNetcheckGlobals.mHttp, "HotSpotResponse", response, strlen(response));
 }
 
@@ -159,7 +158,7 @@ void DWCi_Netcheck_Thread(void *unused) {
 
     waitText = bodyData = urlText = NULL;
     for (;;) {
-        DWCi_Netcheck_Thread_inline(gConnectionTestUrl, 1, 0x1000, allocFunc, freeFunc, timeoutMillis / 2);
+        SetNetcheckHttpParam(gConnectionTestUrl, 1, 0x1000, allocFunc, freeFunc, timeoutMillis / 2);
         gNetcheckGlobals.mNetcheck->mReturnCode = -2;
         if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
             ReleaseHttp(gNetcheckGlobals.mHttp);
@@ -172,7 +171,7 @@ void DWCi_Netcheck_Thread(void *unused) {
             break;
         }
         DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-        DWCi_Netcheck_Thread_inline2(gNetcheckGlobals.mHttp);
+        JoinHttpThread(gNetcheckGlobals.mHttp);
         switch (gNetcheckGlobals.mHttp->mResult) {
             case 2:
                 gNetcheckGlobals.mNetcheck->mReturnCode = -1;
@@ -202,7 +201,7 @@ void DWCi_Netcheck_Thread(void *unused) {
                 if (gNetcheckGlobals.mNetcheck->mBodyWayport != NULL) {
                     gNetcheckGlobals.mNetcheck->mReturnCode = -6;
                     ReleaseHttp(gNetcheckGlobals.mHttp);
-                    DWCi_Netcheck_Thread_inline(gAuthHttpParam.mUrl, 0, 0x200, allocFunc, freeFunc, 20000);
+                    SetNetcheckHttpParam(gAuthHttpParam.mUrl, 0, 0x200, allocFunc, freeFunc, 20000);
                     if (strcmp(gNetcheckGlobals.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
                         gNetcheckGlobals.mHttpParam.mIgnoreCa = 1;
                     }
@@ -218,7 +217,7 @@ void DWCi_Netcheck_Thread(void *unused) {
                         goto end;
                     }
                     if (DWC_Http_Add_PostBase64Item(gNetcheckGlobals.mHttp, "action", "message", 7) != 0 ||
-                        DWCi_Netcheck_Thread_inline3(gNetcheckGlobals.mNetcheck->mBodyWayport) != 0) {
+                        AddHotSpotResponseItem(gNetcheckGlobals.mNetcheck->mBodyWayport) != 0) {
                         ReleaseHttp(gNetcheckGlobals.mHttp);
                         DWCi_Netcheck_SetError(8);
                         goto end;
@@ -232,7 +231,7 @@ void DWCi_Netcheck_Thread(void *unused) {
                     }
                     DWC_Http_StartThread(gNetcheckGlobals.mHttp,
                                          OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-                    DWCi_Netcheck_Thread_inline2(gNetcheckGlobals.mHttp);
+                    JoinHttpThread(gNetcheckGlobals.mHttp);
                     switch (gNetcheckGlobals.mHttp->mResult) {
                         case 2:
                             gNetcheckGlobals.mNetcheck->mReturnCode = -1;
@@ -305,7 +304,7 @@ void DWCi_Netcheck_Thread(void *unused) {
             break;
         }
         gNetcheckGlobals.mNetcheck->mReturnCode = -4;
-        DWCi_Netcheck_Thread_inline(gAuthHttpParam.mUrl, 0, 0x1000, allocFunc, freeFunc, 40000);
+        SetNetcheckHttpParam(gAuthHttpParam.mUrl, 0, 0x1000, allocFunc, freeFunc, 40000);
         if (strcmp(gNetcheckGlobals.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
             gNetcheckGlobals.mHttpParam.mIgnoreCa = 1;
         }
@@ -335,7 +334,7 @@ void DWCi_Netcheck_Thread(void *unused) {
             break;
         }
         DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-        DWCi_Netcheck_Thread_inline2(gNetcheckGlobals.mHttp);
+        JoinHttpThread(gNetcheckGlobals.mHttp);
         switch (gNetcheckGlobals.mHttp->mResult) {
             case 3:
                 ReleaseHttp(gNetcheckGlobals.mHttp);
@@ -466,7 +465,7 @@ void DWCi_Netcheck_Thread(void *unused) {
         }
         ReleaseHttp(gNetcheckGlobals.mHttp);
         gNetcheckGlobals.mNetcheck->mReturnCode = -5;
-        DWCi_Netcheck_Thread_inline(urlText, 0, 0x1000, allocFunc, freeFunc, 120000);
+        SetNetcheckHttpParam(urlText, 0, 0x1000, allocFunc, freeFunc, 120000);
         if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
             ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
@@ -483,7 +482,7 @@ void DWCi_Netcheck_Thread(void *unused) {
             break;
         }
         DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-        DWCi_Netcheck_Thread_inline2(gNetcheckGlobals.mHttp);
+        JoinHttpThread(gNetcheckGlobals.mHttp);
         switch (gNetcheckGlobals.mHttp->mResult) {
             case 2:
                 gNetcheckGlobals.mNetcheck->mReturnCode = -1;

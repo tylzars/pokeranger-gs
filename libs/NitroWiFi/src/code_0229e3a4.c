@@ -158,7 +158,7 @@ s32 SOCLi_CopyCPSBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remoteP
             if (length > readSize) {
                 length = readSize;
             }
-            if (SOCLi_CopyCPSBuffer_inline(socket) != 0) {
+            if (SOCL_SocketIsTCP(socket) != 0) {
                 readSize = length;
             }
             MI_CpuCopy8(source, buffer, length);

@@ -8,9 +8,9 @@
 #include "code_020788a0.h"
 #include "code_02068e10.h"
 
-static inline void DWCi_Auth_Thread_inline(struct Http *a0) {
-    if (a0->mThread.mId != 0) {
-        OS_JoinThread(&a0->mThread);
+static inline void JoinHttpThread(struct Http *http) {
+    if (http->mThread.mId != 0) {
+        OS_JoinThread(&http->mThread);
     }
 }
 

@@ -43,7 +43,7 @@ s32 EncodeUrlChar(char *out, s32 chr) {
     return 3;
 }
 
-static inline BOOL CompareHttpFieldName_inline(s32 chr) {
+static inline BOOL IsCapitalLetter(s32 chr) {
     BOOL isUpper = FALSE;
 
     if (chr >= 0x41 && chr <= 0x5a) {
@@ -52,8 +52,8 @@ static inline BOOL CompareHttpFieldName_inline(s32 chr) {
     return isUpper;
 }
 
-static inline u32 CompareHttpFieldName_inline3(char chr) {
-    BOOL isUpper = CompareHttpFieldName_inline(chr);
+static inline u32 GetAsciiLowerChar(char chr) {
+    BOOL isUpper = IsCapitalLetter(chr);
 
     if (isUpper) {
         return chr + 0x20;
@@ -77,7 +77,7 @@ s32 ReadHexNumber(char *str, s32 length) {
     value = 0;
     started = FALSE;
     for (; pos < length; pos++) {
-        chr = CompareHttpFieldName_inline3(str[pos]);
+        chr = GetAsciiLowerChar(str[pos]);
         if (chr >= 0x30 && chr <= 0x39) {
             started = TRUE;
             value = chr + (value << 4) - 0x30;
@@ -163,8 +163,7 @@ s32 CompareHttpFieldName(char *first, char *second) {
     u32 secondChr;
     u32 firstChr;
 
-    while (secondChr = CompareHttpFieldName_inline3(*second), firstChr = CompareHttpFieldName_inline3(*first),
-           firstChr == secondChr) {
+    while (secondChr = GetAsciiLowerChar(*second), firstChr = GetAsciiLowerChar(*first), firstChr == secondChr) {
         if (*first == 0 || *first == ' ') {
             return 0;
         }

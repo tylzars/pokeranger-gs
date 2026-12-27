@@ -5,8 +5,8 @@
 #include "code_020952a0.h"
 #include "exception_frame_record_parse.h"
 
-static inline u32 RunUnwindActions_inline(const u8 *a) {
-    return a[0] | (a[1] << 8) | (a[2] << 0x10) | (a[3] << 0x18);
+static inline u32 ReadUnalignedU32(const u8 *bytes) {
+    return bytes[0] | (bytes[1] << 8) | (bytes[2] << 0x10) | (bytes[3] << 0x18);
 }
 
 void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
@@ -45,7 +45,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
 
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
-                ((void (*)(void *, s32)) RunUnwindActions_inline(s))(a->mFramePointer + b0, -1);
+                ((void (*)(void *, s32)) ReadUnalignedU32(s))(a->mFramePointer + b0, -1);
                 b->mAction = s + 4;
                 break;
             }
@@ -54,7 +54,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x40;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 if ((e ? (u8) a->mFrame.mRegisters[b0] : *(a->mFramePointer + b0)) != 0) {
                     ((void (*)(void *, s32)) f)(a->mFramePointer + b1, -1);
@@ -66,10 +66,9 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
-                ((void (*)(void *, s32)) f)(e ? a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0),
-                                            -1);
+                ((void (*)(void *, s32)) f)(e ? a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0), -1);
                 b->mAction = p;
                 break;
             }
@@ -79,7 +78,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 s = ReadUnsignedVariableLengthValue(
                     ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 q = a->mFramePointer + b0 + b1 * b2;
                 for (n = b1; n > 0; n--) {
@@ -94,7 +93,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, s32)) f)(q + b1, 0);
@@ -106,7 +105,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, s32)) f)(q + b1, -1);
@@ -120,7 +119,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 g = d & 0x20;
                 s = ReadSignedVariableLengthValue(
                     ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 if (((d & 0x40) ? (s16) a->mFrame.mRegisters[b0] : *(s16 *) (a->mFramePointer + b0)) != 0) {
                     q = g ? a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
@@ -140,7 +139,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                     ReadUnsignedVariableLengthValue(
                         ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2),
                     &b3);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 if (e) {
                     q = (u8 *) a->mFrame.mRegisters[b0] + b1;
@@ -159,7 +158,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 ((void (*)(void *)) f)(e ? a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0));
                 b->mAction = p;
@@ -171,7 +170,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 g = d & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 if (((d & 0x40) ? (u8) a->mFrame.mRegisters[b0] : *(a->mFramePointer + b0)) != 0) {
                     ((void (*)(void *)) f)(g ? a->mFrame.mRegisters[b1] : *(void **) (a->mFramePointer + b1));
@@ -224,9 +223,9 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                b3 = RunUnwindActions_inline(s);
+                b3 = ReadUnalignedU32(s);
                 s = ReadSignedVariableLengthValue(s + 4, &b2);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, u32)) f)(q + b1, b3 + b2);
@@ -242,7 +241,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b2);
                 g = *s++ & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(s, &b1), &b3);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 u8 *r = g ? a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
@@ -259,7 +258,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
                 g = *s++ & 0x20;
                 s = ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(s, &b1), &b2);
-                f = RunUnwindActions_inline(s);
+                f = ReadUnalignedU32(s);
                 p = s + 4;
                 if (e) {
                     q = (u8 *) a->mFrame.mRegisters[b0];

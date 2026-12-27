@@ -6,11 +6,11 @@
 #include "code_02274d3c_types.h"
 #include "code_0229db68.h"
 
-static inline s32 SOCLi_ReadUdpBuffer_inline(SOCLSocket *a0) {
+static inline s32 SOCL_SocketIsCreated(SOCLSocket *socket) {
     s32 v1 = 0;
 
-    if (a0 != 0) {
-        v1 = (a0->mStatusFlags & 1) != 0;
+    if (socket != 0) {
+        v1 = (socket->mStatusFlags & 1) != 0;
     }
     return v1;
 }

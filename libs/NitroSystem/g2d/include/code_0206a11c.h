@@ -20,21 +20,21 @@ struct NNSG2dAnimController {
     /* 20 */ NNSG2dCallBackFunctor mCallbackFunctor;
 };
 
-static inline BOOL NNS_G2dTickAnimCtrl_inline(struct NNSG2dAnimController *a0) {
-    if (a0->mActive != 0 && a0->mCurrentTime >= a0->mPCurrent->mFrames << 12) {
+static inline BOOL ShouldAnmCtrlMoveNext_(struct NNSG2dAnimController *animCtrl) {
+    if (animCtrl->mActive != 0 && animCtrl->mCurrentTime >= animCtrl->mPCurrent->mFrames << 12) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL NNS_G2dTickAnimCtrl_inline2(struct NNSG2dAnimController *a0) {
+static inline BOOL IsAnimPastEnd(struct NNSG2dAnimController *animCtrl) {
     NNSG2dAnimFrameData *v1;
 
-    v1 = a0->mPCurrent;
-    if (((a0->mSpeed > 0) ^ a0->mReverse) != 0) {
-        return v1 >= a0->mPAnimSequence->mPAnmFrameArray + a0->mPAnimSequence->mNumFrames;
+    v1 = animCtrl->mPCurrent;
+    if (((animCtrl->mSpeed > 0) ^ animCtrl->mReverse) != 0) {
+        return v1 >= animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mNumFrames;
     }
-    return v1 <= a0->mPAnimSequence->mPAnmFrameArray + a0->mPAnimSequence->mLoopStartFrameIdx - 1;
+    return v1 <= animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mLoopStartFrameIdx - 1;
 }
 
 #ifdef __cplusplus

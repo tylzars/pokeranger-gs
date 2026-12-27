@@ -89,7 +89,7 @@ s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *animCtrl, s32 frames) {
         return FALSE;
     }
     animCtrl->mCurrentTime += Abs((s32) (((s64) animCtrl->mSpeed * frames + 0x800) >> 12));
-    while (NNS_G2dTickAnimCtrl_inline(animCtrl)) {
+    while (ShouldAnmCtrlMoveNext_(animCtrl)) {
         changedFrame = TRUE;
         animCtrl->mCurrentTime -= animCtrl->mPCurrent->mFrames << 12;
         if (((animCtrl->mSpeed > 0) ^ animCtrl->mReverse) != 0) {
@@ -97,7 +97,7 @@ s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *animCtrl, s32 frames) {
         } else {
             animCtrl->mPCurrent--;
         }
-        if (NNS_G2dTickAnimCtrl_inline2(animCtrl)) {
+        if (IsAnimPastEnd(animCtrl)) {
             SequenceEdgeHandle_(animCtrl);
         }
         if (animCtrl->mPCurrent->mFrames != 0) {

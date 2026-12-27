@@ -23,23 +23,23 @@ long StrtolBase10(const char *string);
 
 #include "print_memory_multibyte_write.h"
 
-static inline s32 fwide_inline(FILE *a0, s32 a1) {
-    switch (a0->mWideMode) {
+static inline s32 SetStreamWideMode(FILE *file, s32 mode) {
+    switch (file->mWideMode) {
         case 0:
-            if (a1 > 0) {
-                a0->mWideMode = 2;
-            } else if (a1 < 0) {
-                a0->mWideMode = 1;
+            if (mode > 0) {
+                file->mWideMode = 2;
+            } else if (mode < 0) {
+                file->mWideMode = 1;
             }
-            return a1;
+            return mode;
         case 1:
-            a1 = -1;
+            mode = -1;
             break;
         case 2:
-            a1 = 1;
+            mode = 1;
             break;
     }
-    return a1;
+    return mode;
 }
 
 #ifdef __cplusplus

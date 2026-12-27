@@ -64,15 +64,15 @@ void ReleaseTextCanvases(void) {
     FreeExpHeapBlockAndClearPointer(&gTextCanvases);
 }
 
-static inline void CreateObjTextCanvas_inline(struct ObjTextCanvas *canvas, struct ObjTextCanvas *charCanvasOwner,
-                                              NNSG2dFont *font, s32 charSpacing, s32 lineSpacing) {
+static inline void SetObjTextCanvasFont(struct ObjTextCanvas *canvas, struct ObjTextCanvas *charCanvasOwner,
+                                        NNSG2dFont *font, s32 charSpacing, s32 lineSpacing) {
     canvas->mCanvas.mTextCanvas.mCharCanvas = &charCanvasOwner->mCanvas.mCharCanvas;
     canvas->mCanvas.mTextCanvas.mFont = font;
     canvas->mCanvas.mTextCanvas.mCharSpacing = charSpacing;
     canvas->mCanvas.mTextCanvas.mLineSpacing = lineSpacing;
 }
 
-static inline void *CreateObjTextCanvas_inline2(s32 screen, s32 charName) {
+static inline void *GetObjCharVramAddress(s32 screen, s32 charName) {
     return (void *) ((screen == 1 ? HW_DB_OBJ_VRAM : HW_OBJ_VRAM) + (charName << 7));
 }
 
@@ -87,10 +87,10 @@ struct ObjTextCanvas *CreateObjTextCanvas(s32 screen, s32 areaWidth, s32 areaHei
     canvas->mCharRange = CreateObjCharRange(screen, areaWidth * areaHeight, fromFront, &charName);
     canvas->mCharName = charName;
     *entryCount = NNSi_G2dCalcRequiredOBJ(areaWidth, areaHeight);
-    NNS_G2dCharCanvasInitForOBJ1D(&canvas->mCanvas.mCharCanvas, CreateObjTextCanvas_inline2(screen, charName),
-                                  areaWidth, areaHeight, 4);
+    NNS_G2dCharCanvasInitForOBJ1D(&canvas->mCanvas.mCharCanvas, GetObjCharVramAddress(screen, charName), areaWidth,
+                                  areaHeight, 4);
     canvas->mCanvas.mCharCanvas.mVtable->mPClear(&canvas->mCanvas.mCharCanvas, 0);
-    CreateObjTextCanvas_inline(canvas, canvas, &gTextCanvases->mFonts[fontIndex], 1, 1);
+    SetObjTextCanvasFont(canvas, canvas, &gTextCanvases->mFonts[fontIndex], 1, 1);
     return canvas;
 }
 
@@ -162,7 +162,7 @@ void ReleaseBgTextCanvasOfScreen(u32 screen) {
     ReleaseBgTextCanvas(&gTextCanvases->mBgTextCanvases[screen]);
 }
 
-static inline TextDirection DrawCanvasText_inline(NNSG2dFont *font) {
+static inline TextDirection GetFontTextDirection(NNSG2dFont *font) {
     TextDirection direction = {0, 0};
 
     switch (font->mPRes->mPGlyph->mFlags) {
@@ -188,7 +188,7 @@ static inline TextDirection DrawCanvasText_inline(NNSG2dFont *font) {
 
 void DrawCanvasText(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, s32 flags, u8 *text) {
     NNSi_G2dTextCanvasDrawText(&canvas->mCanvas.mTextCanvas, xPos, yPos, color, flags, text,
-                               DrawCanvasText_inline(canvas->mCanvas.mTextCanvas.mFont));
+                               GetFontTextDirection(canvas->mCanvas.mTextCanvas.mFont));
 }
 
 void DrawCanvasChar(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, u16 charCode, s32 fontIndex) {
@@ -215,7 +215,7 @@ void DrawCharsCentered(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 colo
 void DrawCanvasTextRect(struct CharTextCanvas *canvas, s32 xPos, s32 yPos, s32 width, s32 height, s32 color, s32 flags,
                         void *text) {
     NNSi_G2dTextCanvasDrawTextRect(&canvas->mTextCanvas, xPos, yPos, width, height, color, flags, (u8 *) text,
-                                   DrawCanvasText_inline(canvas->mTextCanvas.mFont));
+                                   GetFontTextDirection(canvas->mTextCanvas.mFont));
 }
 
 void ClearBgTextCanvas(struct BgTextCanvas *canvas, s32 color) {
