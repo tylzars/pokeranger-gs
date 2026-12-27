@@ -1956,8 +1956,8 @@ _ZN17Unkov003_0211926419func_ov003_02119588Ev kind:function(arm,size=0x30) addr:
 @8438 kind:data(any) addr:0x021195d0 local
 data_ov003_021195e0 kind:data(any) addr:0x021195e0
 data_ov003_021195e8 kind:data(any) addr:0x021195e8
-@9179 kind:data(any) addr:0x02119628 local
-@9146 kind:data(any) addr:0x02119638 local
+@9180 kind:data(any) addr:0x02119628 local
+@9147 kind:data(any) addr:0x02119638 local
 data_ov003_02119654 kind:data(any) addr:0x02119654 local
 data_ov003_0211966c kind:data(any) addr:0x0211966c
 data_ov003_02119688 kind:data(any) addr:0x02119688
@@ -2268,8 +2268,8 @@ _ZTV18CCommuCaptureScene kind:data(any) addr:0x0211c6a0
 _ZTI20CCommuCaptureContext kind:data(any) addr:0x0211c6f4 weak
 _ZTS20CCommuCaptureContext kind:data(byte[23]) addr:0x0211c700 weak
 _ZTV20CCommuCaptureContext kind:data(any) addr:0x0211c718
-@8427 kind:data(byte[11]) addr:0x0211c778 local
-@8652 kind:data(byte[19]) addr:0x0211c784 local
+@8432 kind:data(byte[11]) addr:0x0211c778 local
+@8657 kind:data(byte[19]) addr:0x0211c784 local
 _ZTI31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c798
 _ZTV31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c7a4
 _ZTS31CCommuCapturePokemonNormalState kind:data(byte[34]) addr:0x0211c7b8
@@ -2324,7 +2324,7 @@ _ZTV21CSkyCaptureAfterState kind:data(any) addr:0x0211cf64
 _ZTS20CSkyEventFlightState kind:data(byte[23]) addr:0x0211cf88 weak
 _ZTI20CSkyEventFlightState kind:data(any) addr:0x0211cfa0 weak
 _ZTV20CSkyEventFlightState kind:data(any) addr:0x0211cfc0
-@7481 kind:data(byte[9]) addr:0x0211d00c local
+@7563 kind:data(byte[9]) addr:0x0211d00c local
 _ZTI13CSkyExitState kind:data(any) addr:0x0211d018 weak
 _ZTS13CSkyExitState kind:data(any) addr:0x0211d024 weak
 _ZTV13CSkyExitState kind:data(any) addr:0x0211d034
@@ -2519,7 +2519,7 @@ data_ov003_02125564 kind:bss(size=0x5c) addr:0x02125564
 data_ov003_021255cc kind:bss(size=0x280) addr:0x021255cc
 @7469 kind:bss addr:0x0212584c local
 data_ov003_02125858 kind:bss(size=0xc) addr:0x02125858
-@7376 kind:bss addr:0x02125864 local
+@7458 kind:bss addr:0x02125864 local
 data_ov003_02125870 kind:bss(size=0x4c) addr:0x02125870
 data_ov003_021258bc kind:bss addr:0x021258bc
 @7376 kind:bss(size=0xc) addr:0x021258c4 local

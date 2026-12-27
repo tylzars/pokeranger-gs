@@ -5167,8 +5167,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@8437 kind:data(byte[17]) addr:0x020a2a98 local
-@8520 kind:data(any) addr:0x020a2aac local
+@8443 kind:data(byte[17]) addr:0x020a2a98 local
+@8530 kind:data(any) addr:0x020a2aac local
 data_020a2ab8 kind:data(any) addr:0x020a2ab8
 data_020a2bec kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5381,8 +5381,8 @@ data_020a4c40 kind:data(any) addr:0x020a4c40
 data_020a4c6c kind:data(any) addr:0x020a4c6c
 data_020a4ca0 kind:data(any) addr:0x020a4ca0
 _ZTV17CCommuDataManager kind:data(any) addr:0x020a4cd4
-@6302 kind:data(byte[14]) addr:0x020a4d68 local
-@6303 kind:data(byte[27]) addr:0x020a4d78 local
+@6308 kind:data(byte[14]) addr:0x020a4d68 local
+@6309 kind:data(byte[27]) addr:0x020a4d78 local
 _ZTI10CCommuMenu kind:data(any) addr:0x020a4d94 weak
 _ZTS10CCommuMenu kind:data(byte[13]) addr:0x020a4d9c weak
 _ZTV10CCommuMenu kind:data(any) addr:0x020a4dac
@@ -5393,8 +5393,8 @@ _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
 __FUNCTION__$6266 kind:data(byte[13]) addr:0x020a4e38 local
 _ZTS11CCommuScene kind:data(byte[14]) addr:0x020a4e48 weak
 _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
-@7534 kind:data(byte[15]) addr:0x020a4e9c local
-@7605 kind:data(byte[14]) addr:0x020a4eac local
+@7540 kind:data(byte[15]) addr:0x020a4e9c local
+@7611 kind:data(byte[14]) addr:0x020a4eac local
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
@@ -5744,9 +5744,9 @@ mbi_life_frame kind:data(byte[2]) addr:0x020a9b64 local
 mbi_life_cam kind:data(byte[2]) addr:0x020a9b66 local
 mbi_life_mp kind:data(byte[2]) addr:0x020a9b68 local
 mbi_life_table_no kind:data(byte[2]) addr:0x020a9b6a local
-gameNameCursor$586 kind:data(any) addr:0x020a9b6c local
+gameNameCursor$587 kind:data(any) addr:0x020a9b6c local
 mbi_power_save_mode kind:data(any) addr:0x020a9b70 local
-@587 kind:data(any) addr:0x020a9b74 local
+@588 kind:data(any) addr:0x020a9b74 local
 gStdioFiles kind:data(any) addr:0x020a9b88
 @17 kind:data(byte[1]) addr:0x020a9c6c local
 sTimeFormat kind:data(byte[3]) addr:0x020a9c70

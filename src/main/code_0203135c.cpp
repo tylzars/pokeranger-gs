@@ -244,24 +244,20 @@ void CEnvEffectAvalanche::func_020318ec(s32 a1, s32 a2) {
     v1 = a1;
     v2 = &mUnk_1e4[v1];
     while (v1 < a2) {
-        reg_G3_MTX_PUSH = 0;
+        G3_PushMtx();
         MI_SendGXCommand(3, mUnk_1c, mUnk_24);
         v3 = v2->mUnk_10;
-        reg_G3_MTX_TRANS = v2->mUnk_0c;
-        reg_G3_MTX_TRANS = v3;
-        reg_G3_MTX_TRANS = 0;
+        G3_Translate(v2->mUnk_0c, v3, 0);
         v4 = v2->mUnk_18;
-        reg_G3_MTX_SCALE = v2->mUnk_14;
-        reg_G3_MTX_SCALE = v4;
-        reg_G3_MTX_SCALE = 0x1000;
+        G3_Scale(v2->mUnk_14, v4, 0x1000);
         MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
         v2++;
         v1++;
-        reg_G3_MTX_POP = 1;
+        G3_PopMtx(1);
     }
-    reg_G3_MTX_MODE = 3;
-    reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_MODE = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
 }
 
 void CEnvEffectAvalanche::func_020319ac() {

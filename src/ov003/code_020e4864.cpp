@@ -1057,10 +1057,8 @@ void func_ov003_020e60dc(s32 a0) {
 s32 CCaptureStylerLine::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
 
-    reg_G3_MTX_RESTORE = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = a1 + 1;
+    G3_RestoreMtx(0);
+    G3_Translate(0, 0, a1 + 1);
     if (mUnk_48 == 0) {
         v1 = CLineBase::mUnk_08 - 1;
         if (v1 <= 1) {
