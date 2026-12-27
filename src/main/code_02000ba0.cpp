@@ -72,7 +72,7 @@ int main(void) {
     gGameSystemSetup.mGameSystem->SetSceneHeapCallback(LoadSceneOverlayAndGetHeapRange);
     func_0205f0d0(data_020bd36c);
     SetCurrentHeap(2);
-    data_020bd32c.func_0205bd10();
+    gSaveData.ResetSaveData();
     for (;;) {
         gGameSystemSetup.mGameSystem->Update();
     }

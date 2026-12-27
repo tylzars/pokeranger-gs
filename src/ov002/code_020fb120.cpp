@@ -1222,7 +1222,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
             Vec2 v6;
             Vec2 *v7;
 
-            v3 = data_020bd32c.func_0205c3a4_inline()->mUnk_2e == -1 ? 0x64000 : 0x96000;
+            v3 = gSaveData.GetSaveValue_inline()->mUnk_2e == -1 ? 0x64000 : 0x96000;
             v4 = v1->mFacingAngle;
             func_02070dfc(&v5, FX_SinIdx(v4), FX_CosIdx(v4));
             v6.mX = 0;

@@ -1588,9 +1588,8 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
             mUnk_33ac->func_ov003_020ec24c(mUnk_20[mUnk_1e].mUnk_00, 0);
         }
     } else {
-        s32 v3 = data_020bd32c.func_0205e3d8();
-        struct Unkov003_020dfe24V &v =
-            ((struct Unkov003_020dfe24V *) data_020bd32c.func_0205c3a4_inline()->mUnk_18d0)[v3];
+        s32 v3 = gSaveData.GetMultiPartnerIndex();
+        struct Unkov003_020dfe24V &v = ((struct Unkov003_020dfe24V *) gSaveData.GetSaveValue_inline()->mUnk_18d0)[v3];
         u32 v6 = v.mUnk_00_4;
         u32 v7 = v.mUnk_00_8;
         u32 v8 = v.mUnk_00_12;

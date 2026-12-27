@@ -47,615 +47,615 @@
 #include "main/code_02060000.h"
 #include "main/code_0205f000.h"
 
-Unk020bd32c data_020bd32c;
+SaveData gSaveData;
 
-static inline struct Unk020bd320A *func_0205bd10_inline2(void) {
-    return (struct Unk020bd320A *) ((data_020bd32c.mUnk_04 << 2) + (s32) data_020bd32c.mUnk_00);
+static inline struct Unk020bd320A *ResetSaveData_inline2(void) {
+    return (struct Unk020bd320A *) ((gSaveData.mWordOffset << 2) + (s32) gSaveData.mBlock);
 }
 
-s8 *data_020a8890[2] = {(s8 *) data_0209c530, (s8 *) data_0209c524};
+s8 *gDefaultNames[2] = {(s8 *) gDefaultNameNatsuya, (s8 *) gDefaultNameNatsumi};
 
-s32 func_0205bcd4(void) {
-    s32 v1;
-    s32 v2;
+s32 AllocSaveData(void) {
+    s32 random;
+    s32 offset;
 
-    v1 = RandomBelow(0x20);
-    data_020bd32c.mUnk_00 = (Unkov026_020df464 *) AllocMemory(0x8b9c, 4);
-    v2 = ~v1 & 0x1f;
-    data_020bd32c.mUnk_04 = v2;
-    return v2;
+    random = RandomBelow(0x20);
+    gSaveData.mBlock = (Unkov026_020df464 *) AllocMemory(0x8b9c, 4);
+    offset = ~random & 0x1f;
+    gSaveData.mWordOffset = offset;
+    return offset;
 }
 
-void Unk020bd32c::func_0205bd10() {
-    u32 n;
+void SaveData::ResetSaveData() {
+    u32 index;
     s32 i;
     s32 j;
     s32 k;
 
-    MI_CpuFill8(mUnk_00, 0, 0x8b9c);
-    mUnk_04 = ~RandomBelow(0x20) & 0x1f;
-    func_0205c3a4_inline7()->mUnk_2c = 0;
-    struct Unk020bd320A *b = func_0205c3a4_inline7();
-    b->mUnk_24.mX = 0x166000;
-    b->mUnk_24.mY = 0x164000;
-    func_0205c3a4_inline7()->mUnk_2e = -1;
-    func_0205c3a4_inline7()->mUnk_32 = 0;
-    func_0205c3a4_inline7()->mUnk_34 = 0;
-    func_0205c3a4_inline7()->mUnk_1dc8 = 0;
-    func_0205c3a4_inline7()->mUnk_3c = 1;
-    func_0205c3a4_inline7()->mUnk_1dee = 0;
-    func_0205c3a4_inline7()->mUnk_3d = 0xa;
-    func_0205c3a4_inline7()->mUnk_1ded = 0;
-    func_0205c3a4_inline7()->mUnk_3e = 0;
-    func_0205c3a4_inline7()->mUnk_3f = 0;
-    func_0205c3a4_inline7()->mUnk_00_3 = 0;
-    for (n = 0; n < 0x20; n++) {
-        func_0205c3a4_inline7()->mUnk_49[n] = 0;
-        func_0205c3a4_inline7()->mUnk_1dcc[n] = 0;
+    MI_CpuFill8(mBlock, 0, 0x8b9c);
+    mWordOffset = ~RandomBelow(0x20) & 0x1f;
+    GetSaveValue_inline7()->mUnk_2c = 0;
+    struct Unk020bd320A *record = GetSaveValue_inline7();
+    record->mUnk_24.mX = 0x166000;
+    record->mUnk_24.mY = 0x164000;
+    GetSaveValue_inline7()->mUnk_2e = -1;
+    GetSaveValue_inline7()->mUnk_32 = 0;
+    GetSaveValue_inline7()->mUnk_34 = 0;
+    GetSaveValue_inline7()->mUnk_1dc8 = 0;
+    GetSaveValue_inline7()->mUnk_3c = 1;
+    GetSaveValue_inline7()->mUnk_1dee = 0;
+    GetSaveValue_inline7()->mUnk_3d = 0xa;
+    GetSaveValue_inline7()->mUnk_1ded = 0;
+    GetSaveValue_inline7()->mUnk_3e = 0;
+    GetSaveValue_inline7()->mUnk_3f = 0;
+    GetSaveValue_inline7()->mUnk_00_3 = 0;
+    for (index = 0; index < 0x20; index++) {
+        GetSaveValue_inline7()->mUnk_49[index] = 0;
+        GetSaveValue_inline7()->mUnk_1dcc[index] = 0;
     }
-    func_0205c3a4_inline7()->mUnk_00_2 = 1;
+    GetSaveValue_inline7()->mUnk_00_2 = 1;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 0xa; j++) {
-            func_0205c3a4_inline7()->mUnk_6a[i][j] = -1;
-            func_0205c3a4_inline7()->mUnk_bc[i][j] = 0;
+            GetSaveValue_inline7()->mUnk_6a[i][j] = -1;
+            GetSaveValue_inline7()->mUnk_bc[i][j] = 0;
         }
     }
     for (k = 0; k < 2; k++) {
-        func_0205c3a4_inline7()->mUnk_15c[k] = -1;
-        func_0205c3a4_inline7()->mUnk_160[k] = 0;
-        func_0205c3a4_inline7()->mUnk_168[k][0] = 0;
+        GetSaveValue_inline7()->mUnk_15c[k] = -1;
+        GetSaveValue_inline7()->mUnk_160[k] = 0;
+        GetSaveValue_inline7()->mUnk_168[k][0] = 0;
     }
-    func_0205c3a4_inline7()->mUnk_1ce8 = 0;
-    func_0205c3a4_inline7()->mUnk_1cec = 0;
-    func_0205c3a4_inline7()->mUnk_1df0 = -1;
-    func_0205c2d8();
-    func_0205c310();
-    func_0205c348();
-    func_0205c3a4_inline7()->mUnk_1dfc = 0;
-    func_0205c3a4_inline7()->mUnk_1e00 = 0;
-    func_0205c3a4_inline7()->mUnk_1e04 = 0xb33;
-    func_0205c3a4_inline7()->mUnk_1e08 = 0x2000;
-    func_0205c3a4_inline7()->mUnk_00_1 = 1;
+    GetSaveValue_inline7()->mUnk_1ce8 = 0;
+    GetSaveValue_inline7()->mUnk_1cec = 0;
+    GetSaveValue_inline7()->mUnk_1df0 = -1;
+    ClearSaveValues();
+    ClearChapterValues();
+    ClearQuestValues();
+    GetSaveValue_inline7()->mUnk_1dfc = 0;
+    GetSaveValue_inline7()->mUnk_1e00 = 0;
+    GetSaveValue_inline7()->mUnk_1e04 = 0xb33;
+    GetSaveValue_inline7()->mUnk_1e08 = 0x2000;
+    GetSaveValue_inline7()->mUnk_00_1 = 1;
     for (i = 0; i < 4; i++) {
-        func_0205c3a4_inline7()->mUnk_04[i] = 0x30;
+        GetSaveValue_inline7()->mUnk_04[i] = 0x30;
     }
-    func_0205c3a4_inline7()->mUnk_04[4] = 0;
-    mUnk_08 |= 2;
+    GetSaveValue_inline7()->mUnk_04[4] = 0;
+    mFlags |= 2;
     for (i = 0; i < 7; i++) {
-        func_0205c3a4_inline7()->mUnk_18bc[i] = 0xff;
+        GetSaveValue_inline7()->mUnk_18bc[i] = 0xff;
     }
-    func_0205c3a4_inline7()->mUnk_18c3 = 0;
-    func_0205df18(0, 1);
-    func_0205e2f0(0);
-    func_0205e164(1, 1, 0);
-    func_0205c3a4_inline7()->mUnk_1af0 = 0;
-    func_0205c3a4_inline7()->mUnk_1dc0 = 0;
-    func_0205c3a4_inline7()->mUnk_1af8 = 1;
-    func_0205c3a4_inline7()->mUnk_1db8 = 0;
-    func_0205c3a4_inline7()->mUnk_1af4 = 0;
-    func_0205c3a4_inline7()->mUnk_1dbc = 0;
-    func_0205c3a4_inline7()->mUnk_18c6 = 0xf;
-    MI_CpuFill8(func_0205c3a4_inline7()->mUnk_5d2b, 0, 0x1e);
-    MI_CpuFill8(func_0205c3a4_inline7()->mUnk_5d49, 0, 0x14);
-    func_0205c3a4_inline7()->mUnk_00_6 = 0;
-    for (n = 0; n < 0x1f; n++) {
-        func_0205c3a4_inline7()->mUnk_5d0c[n] = 0;
+    GetSaveValue_inline7()->mUnk_18c3 = 0;
+    SetMultiPartnerUnlocked(0, 1);
+    SetMultiPartner(0);
+    SetMultiQuestState(1, 1, 0);
+    GetSaveValue_inline7()->mUnk_1af0 = 0;
+    GetSaveValue_inline7()->mUnk_1dc0 = 0;
+    GetSaveValue_inline7()->mUnk_1af8 = 1;
+    GetSaveValue_inline7()->mUnk_1db8 = 0;
+    GetSaveValue_inline7()->mUnk_1af4 = 0;
+    GetSaveValue_inline7()->mUnk_1dbc = 0;
+    GetSaveValue_inline7()->mUnk_18c6 = 0xf;
+    MI_CpuFill8(GetSaveValue_inline7()->mUnk_5d2b, 0, 0x1e);
+    MI_CpuFill8(GetSaveValue_inline7()->mUnk_5d49, 0, 0x14);
+    GetSaveValue_inline7()->mUnk_00_6 = 0;
+    for (index = 0; index < 0x1f; index++) {
+        GetSaveValue_inline7()->mUnk_5d0c[index] = 0;
     }
-    mUnk_18 = 0;
-    mUnk_14 = 0;
-    mUnk_08 &= ~1;
+    mLastDay = 0;
+    mLastMonth = 0;
+    mFlags &= ~1;
     mUnk_0c = 0;
-    mUnk_08 &= ~4;
-    mUnk_08 &= ~8;
-    func_0205c3a4_inline7()->mUnk_5d5d = 0;
-    func_0205c3a4_inline7()->mUnk_5d60 = -1;
+    mFlags &= ~4;
+    mFlags &= ~8;
+    GetSaveValue_inline7()->mUnk_5d5d = 0;
+    GetSaveValue_inline7()->mUnk_5d60 = -1;
 }
 
 // non-matching: regs, sched
-void Unk020bd32c::func_0205c260(s32 a1) {
+void SaveData::SetPlayerSexAndDefaultName(s32 a1) {
     struct Unk020bd320A *v1;
     s8 *v3;
 
-    v1 = func_0205c3a4_inline7();
-    v3 = data_020a8890[a1];
+    v1 = GetSaveValue_inline7();
+    v3 = gDefaultNames[a1];
     v1->mUnk_00_0 = a1;
     for (u32 v4 = 0; v4 < 9; v4++) {
-        func_0205c3a4_inline7()->mUnk_04[v4] = *v3++;
+        GetSaveValue_inline7()->mUnk_04[v4] = *v3++;
     }
-    func_0205c3a4_inline7()->mUnk_04[9] = 0;
+    GetSaveValue_inline7()->mUnk_04[9] = 0;
 }
 
-void Unk020bd32c::func_0205c2d8() {
+void SaveData::ClearSaveValues() {
 
-    for (s32 v1 = 0; v1 < 0x32; v1++) {
-        func_0205c3a4_inline7()->mUnk_1b04[v1] = 0;
-    }
-}
-
-void Unk020bd32c::func_0205c310() {
-
-    for (s32 v1 = 0; v1 < 0x28; v1++) {
-        func_0205c3a4_inline7()->mUnk_1b36[v1] = 0;
+    for (s32 i = 0; i < 0x32; i++) {
+        GetSaveValue_inline7()->mUnk_1b04[i] = 0;
     }
 }
 
-void Unk020bd32c::func_0205c348() {
-    s32 v1;
+void SaveData::ClearChapterValues() {
 
-    for (v1 = 0; v1 < 0x3c; v1++) {
-        for (s32 v2 = 0; v2 < 5; v2++) {
-            func_0205c3a4_inline7()->mUnk_1b5e[v1][v2] = 0;
+    for (s32 i = 0; i < 0x28; i++) {
+        GetSaveValue_inline7()->mUnk_1b36[i] = 0;
+    }
+}
+
+void SaveData::ClearQuestValues() {
+    s32 i;
+
+    for (i = 0; i < 0x3c; i++) {
+        for (s32 j = 0; j < 5; j++) {
+            GetSaveValue_inline7()->mUnk_1b5e[i][j] = 0;
         }
     }
 }
 
-s32 Unk020bd32c::func_0205c3a4(s32 a1) {
-    return func_0205c3a4_inline7()->mUnk_1b04[a1];
+s32 SaveData::GetSaveValue(s32 index) {
+    return GetSaveValue_inline7()->mUnk_1b04[index];
 }
 
-s32 Unk020bd32c::func_0205c3c8(s32 a1) {
-    return func_0205c3a4_inline7()->mUnk_1b36[a1];
+s32 SaveData::GetChapterValue(s32 index) {
+    return GetSaveValue_inline7()->mUnk_1b36[index];
 }
 
-s32 Unk020bd32c::func_0205c3ec(s32 a1, s32 a2) {
-    return func_0205c3a4_inline7()->mUnk_1b5e[a1][a2];
+s32 SaveData::GetQuestValue(s32 quest, s32 field) {
+    return GetSaveValue_inline7()->mUnk_1b5e[quest][field];
 }
 
-s32 Unk020bd32c::func_0205c418(s32 a1) {
-    return func_0205c3a4_inline7()->mUnk_1c8a[a1];
+s32 SaveData::GetSceneArg(s32 index) {
+    return GetSaveValue_inline7()->mUnk_1c8a[index];
 }
 
-const s8 data_0209c524[0xc] = {-29, -125, -118, -29, -125, -124, -29, -125, -97, 0, 0, 0};
-const s8 data_0209c530[0xc] = {-29, -125, -118, -29, -125, -124, -29, -125, -92, 0, 0, 0};
+const s8 gDefaultNameNatsumi[0xc] = {-29, -125, -118, -29, -125, -124, -29, -125, -97, 0, 0, 0};
+const s8 gDefaultNameNatsuya[0xc] = {-29, -125, -118, -29, -125, -124, -29, -125, -92, 0, 0, 0};
 
-void Unk020bd32c::func_0205c43c(s32 a1, s32 a2) {
-    func_0205c3a4_inline7()->mUnk_1b04[a1] = a2;
+void SaveData::SetSaveValue(s32 index, s32 value) {
+    GetSaveValue_inline7()->mUnk_1b04[index] = value;
 }
 
-void Unk020bd32c::func_0205c460(s32 a1, s32 a2) {
-    func_0205c3a4_inline7()->mUnk_1b36[a1] = a2;
+void SaveData::SetChapterValue(s32 index, s32 value) {
+    GetSaveValue_inline7()->mUnk_1b36[index] = value;
 }
 
-void Unk020bd32c::func_0205c484(s32 a1, s32 a2, s32 a3) {
-    func_0205c3a4_inline7()->mUnk_1b5e[a1][a2] = a3;
+void SaveData::SetQuestValue(s32 quest, s32 field, s32 value) {
+    GetSaveValue_inline7()->mUnk_1b5e[quest][field] = value;
 }
 
-void Unk020bd32c::func_0205c4b0(s32 a1, s32 a2) {
-    func_0205c3a4_inline7()->mUnk_1c8a[a1] = a2;
+void SaveData::SetSceneArg(s32 index, s32 value) {
+    GetSaveValue_inline7()->mUnk_1c8a[index] = value;
 }
 
-void Unk020bd32c::func_0205c4d4(char *a1, s32 a2) {
-    struct Unk020bd320A *v1;
+void SaveData::SetNextScriptFunction(char *name, s32 flag) {
+    struct Unk020bd320A *record;
 
-    if (a1 != 0) {
-        STD_CopyLStringZeroFill((u8 *) func_0205c3a4_inline7()->mUnk_49, (s8 *) a1, 0x20);
-        v1 = func_0205c3a4_inline7();
-        v1->mUnk_00_2 = a2;
-        for (u32 v3 = 0; v3 < 0x20; v3++) {
-            func_0205c3a4_inline7()->mUnk_1dcc[v3] = RandomBelow(0xff);
-            func_0205c3a4_inline7()->mUnk_49[v3] ^= func_0205c3a4_inline7()->mUnk_1dcc[v3];
+    if (name != NULL) {
+        STD_CopyLStringZeroFill((u8 *) GetSaveValue_inline7()->mUnk_49, (s8 *) name, 0x20);
+        record = GetSaveValue_inline7();
+        record->mUnk_00_2 = flag;
+        for (u32 i = 0; i < 0x20; i++) {
+            GetSaveValue_inline7()->mUnk_1dcc[i] = RandomBelow(0xff);
+            GetSaveValue_inline7()->mUnk_49[i] ^= GetSaveValue_inline7()->mUnk_1dcc[i];
         }
         return;
     }
-    func_0205c5c8();
+    ClearNextScriptFunction();
 }
 
-void Unk020bd32c::func_0205c588(char *a1) {
-    s32 v1;
+void SaveData::GetNextScriptFunction(char *name) {
+    s32 i;
 
-    for (v1 = 0; v1 < 0x20; v1++) {
-        a1[v1] = func_0205c3a4_inline7()->mUnk_49[v1] ^ func_0205c3a4_inline7()->mUnk_1dcc[v1];
+    for (i = 0; i < 0x20; i++) {
+        name[i] = GetSaveValue_inline7()->mUnk_49[i] ^ GetSaveValue_inline7()->mUnk_1dcc[i];
     }
 }
 
-void Unk020bd32c::func_0205c5c8() {
+void SaveData::ClearNextScriptFunction() {
 
-    MI_CpuFill8(func_0205c3a4_inline7()->mUnk_49, 0, 0x20);
-    for (u32 v1 = 0; v1 < 0x20; v1++) {
-        func_0205c3a4_inline7()->mUnk_1dcc[v1] = RandomBelow(0xff);
-        func_0205c3a4_inline7()->mUnk_49[v1] ^= func_0205c3a4_inline7()->mUnk_1dcc[v1];
+    MI_CpuFill8(GetSaveValue_inline7()->mUnk_49, 0, 0x20);
+    for (u32 i = 0; i < 0x20; i++) {
+        GetSaveValue_inline7()->mUnk_1dcc[i] = RandomBelow(0xff);
+        GetSaveValue_inline7()->mUnk_49[i] ^= GetSaveValue_inline7()->mUnk_1dcc[i];
     }
-    func_0205c3a4_inline7()->mUnk_00_2 = 1;
+    GetSaveValue_inline7()->mUnk_00_2 = 1;
 }
 
-void Unk020bd32c::func_0205c668() {
-    func_0205c3a4_inline7()->mUnk_1ce8 = 0;
-    func_0205c3a4_inline7()->mUnk_1cec = 0;
-    func_0205c3a4_inline7()->mUnk_1df0 = -1;
-    func_0205c3a4_inline7()->mUnk_1df4 = 0;
-    func_0205c3a4_inline7()->mUnk_1df8.x = 0;
-    func_0205c3a4_inline7()->mUnk_1df8.y = 0;
-    func_0205c3a4_inline7()->mUnk_00_13 = 0;
-    func_0205c3a4_inline7()->mUnk_1dfc = 0;
-    func_0205c3a4_inline7()->mUnk_1e00 = 0;
-    func_0205c3a4_inline7()->mUnk_1e04 = 0xb33;
-    func_0205c3a4_inline7()->mUnk_1e08 = 0x2000;
-    func_0205c3a4_inline7()->mUnk_00_13 = 0;
-    func_0205c3a4_inline7()->mUnk_00_14 = 0;
+void SaveData::ResetMapState() {
+    GetSaveValue_inline7()->mUnk_1ce8 = 0;
+    GetSaveValue_inline7()->mUnk_1cec = 0;
+    GetSaveValue_inline7()->mUnk_1df0 = -1;
+    GetSaveValue_inline7()->mUnk_1df4 = 0;
+    GetSaveValue_inline7()->mUnk_1df8.x = 0;
+    GetSaveValue_inline7()->mUnk_1df8.y = 0;
+    GetSaveValue_inline7()->mUnk_00_13 = 0;
+    GetSaveValue_inline7()->mUnk_1dfc = 0;
+    GetSaveValue_inline7()->mUnk_1e00 = 0;
+    GetSaveValue_inline7()->mUnk_1e04 = 0xb33;
+    GetSaveValue_inline7()->mUnk_1e08 = 0x2000;
+    GetSaveValue_inline7()->mUnk_00_13 = 0;
+    GetSaveValue_inline7()->mUnk_00_14 = 0;
 }
 
-static inline s32 func_0205c790_inline(s32 a1, s32 a2) {
-    return func_0205c3a4_inline7()->mUnk_6a[a1][a2];
+static inline s32 AddPartyPokemon_inline(s32 a1, s32 a2) {
+    return GetSaveValue_inline7()->mUnk_6a[a1][a2];
 }
 
-s32 Unk020bd32c::func_0205c790(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 SaveData::AddPartyPokemon(s32 pokemonId, s32 objectId, s32 party) {
+    s32 i;
+    s32 mapKind;
+    s32 j;
 
-    if (a3 < 0) {
-        v2 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
-        switch (v2) {
+    if (party < 0) {
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mUnk_2c)->mUnk_05;
+        switch (mapKind) {
             case 1:
-                a3 = 1;
+                party = 1;
                 break;
             case 7:
-                a3 = 2;
+                party = 2;
                 break;
             case 0xa:
-                a3 = 3;
+                party = 3;
                 break;
             default:
-                a3 = 0;
+                party = 0;
                 break;
         }
     }
-    for (v1 = 0; v1 < 9; v1++) {
-        if (func_0205c790_inline(a3, v1) < 0) {
-            func_0205c3a4_inline7()->mUnk_6a[a3][v1] = a1;
-            func_0205c3a4_inline7()->mUnk_bc[a3][v1] = a2;
-            return v1 + 1;
+    for (i = 0; i < 9; i++) {
+        if (AddPartyPokemon_inline(party, i) < 0) {
+            GetSaveValue_inline7()->mUnk_6a[party][i] = pokemonId;
+            GetSaveValue_inline7()->mUnk_bc[party][i] = objectId;
+            return i + 1;
         }
     }
-    for (v3 = 0; v3 < 8; v3++) {
-        func_0205c3a4_inline7()->mUnk_6a[a3][v3] = func_0205c3a4_inline7()->mUnk_6a[a3][v3 + 1];
-        func_0205c3a4_inline7()->mUnk_bc[a3][v3] = func_0205c3a4_inline7()->mUnk_bc[a3][v3 + 1];
+    for (j = 0; j < 8; j++) {
+        GetSaveValue_inline7()->mUnk_6a[party][j] = GetSaveValue_inline7()->mUnk_6a[party][j + 1];
+        GetSaveValue_inline7()->mUnk_bc[party][j] = GetSaveValue_inline7()->mUnk_bc[party][j + 1];
     }
-    func_0205c3a4_inline7()->mUnk_6a[a3][8] = a1;
-    func_0205c3a4_inline7()->mUnk_bc[a3][8] = a2;
+    GetSaveValue_inline7()->mUnk_6a[party][8] = pokemonId;
+    GetSaveValue_inline7()->mUnk_bc[party][8] = objectId;
     return 9;
 }
 
-s32 func_0205c90c(void *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+BOOL RemovePartyPokemonAt(void *save, s32 position, s32 party) {
+    s32 slot;
+    s32 mapKind;
 
-    v1 = a1;
-    if (a2 < 0) {
-        v2 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
-        switch (v2) {
+    slot = position;
+    if (party < 0) {
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mUnk_2c)->mUnk_05;
+        switch (mapKind) {
             case 1:
-                a2 = 1;
+                party = 1;
                 break;
             case 7:
-                a2 = 2;
+                party = 2;
                 break;
             case 0xa:
-                a2 = 3;
+                party = 3;
                 break;
             default:
-                a2 = 0;
+                party = 0;
                 break;
         }
     }
-    if (v1 >= 0 && v1 < 9) {
-        while (v1 < 8) {
-            func_0205c3a4_inline7()->mUnk_6a[a2][v1] = func_0205c3a4_inline7()->mUnk_6a[a2][v1 + 1];
-            func_0205c3a4_inline7()->mUnk_bc[a2][v1] = func_0205c3a4_inline7()->mUnk_bc[a2][v1 + 1];
-            v1++;
+    if (slot >= 0 && slot < 9) {
+        while (slot < 8) {
+            GetSaveValue_inline7()->mUnk_6a[party][slot] = GetSaveValue_inline7()->mUnk_6a[party][slot + 1];
+            GetSaveValue_inline7()->mUnk_bc[party][slot] = GetSaveValue_inline7()->mUnk_bc[party][slot + 1];
+            slot++;
         }
-        func_0205c3a4_inline7()->mUnk_6a[a2][8] = -1;
-        func_0205c3a4_inline7()->mUnk_bc[a2][8] = 0;
-        return 1;
+        GetSaveValue_inline7()->mUnk_6a[party][8] = -1;
+        GetSaveValue_inline7()->mUnk_bc[party][8] = 0;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 Unk020bd32c::func_0205ca38(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+BOOL SaveData::RemovePartyPokemon(s32 objectId) {
+    s32 party;
+    s32 slot;
+    s32 isFound;
 
-    v3 = 0;
-    for (v1 = 0; v1 < 4; v1++) {
-        for (v2 = 0; v2 < 9; v2++) {
-            if (a1 == func_0205c3a4_inline7()->mUnk_bc[v1][v2]) {
-                v3 = 1;
+    isFound = FALSE;
+    for (party = 0; party < 4; party++) {
+        for (slot = 0; slot < 9; slot++) {
+            if (objectId == GetSaveValue_inline7()->mUnk_bc[party][slot]) {
+                isFound = TRUE;
             }
-            if (v3 != 0) {
-                for (; v2 < 8; v2++) {
-                    func_0205c3a4_inline7()->mUnk_bc[v1][v2] = func_0205c3a4_inline7()->mUnk_bc[v1][v2 + 1];
-                    func_0205c3a4_inline7()->mUnk_6a[v1][v2] = func_0205c3a4_inline7()->mUnk_6a[v1][v2 + 1];
+            if (isFound != 0) {
+                for (; slot < 8; slot++) {
+                    GetSaveValue_inline7()->mUnk_bc[party][slot] = GetSaveValue_inline7()->mUnk_bc[party][slot + 1];
+                    GetSaveValue_inline7()->mUnk_6a[party][slot] = GetSaveValue_inline7()->mUnk_6a[party][slot + 1];
                 }
-                func_0205c3a4_inline7()->mUnk_bc[v1][8] = 0;
-                func_0205c3a4_inline7()->mUnk_6a[v1][8] = -1;
-                return 1;
+                GetSaveValue_inline7()->mUnk_bc[party][8] = 0;
+                GetSaveValue_inline7()->mUnk_6a[party][8] = -1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void Unk020bd32c::func_0205cb44(s32 a1) {
-    s32 v1;
+void SaveData::ClearParty(s32 party) {
+    s32 i;
 
-    if (a1 < 0) {
+    if (party < 0) {
         return;
     }
-    for (v1 = 0; v1 < 0xa; v1++) {
-        func_0205c3a4_inline7()->mUnk_6a[a1][v1] = -1;
-        func_0205c3a4_inline7()->mUnk_bc[a1][v1] = 0;
+    for (i = 0; i < 0xa; i++) {
+        GetSaveValue_inline7()->mUnk_6a[party][i] = -1;
+        GetSaveValue_inline7()->mUnk_bc[party][i] = 0;
     }
 }
 
-s32 Unk020bd32c::func_0205cbb4(s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 SaveData::GetPartyCount(s32 party) {
+    s32 mapKind;
+    s32 i;
 
-    if (a1 < 0) {
-        v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
-        switch (v1) {
+    if (party < 0) {
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mUnk_2c)->mUnk_05;
+        switch (mapKind) {
             case 1:
-                a1 = 1;
+                party = 1;
                 break;
             case 7:
-                a1 = 2;
+                party = 2;
                 break;
             case 0xa:
-                a1 = 3;
+                party = 3;
                 break;
             default:
-                a1 = 0;
+                party = 0;
                 break;
         }
     }
-    for (v2 = 0; v2 < 9; v2++) {
-        if (func_0205c3a4_inline7()->mUnk_6a[a1][v2] < 0) {
-            return v2;
+    for (i = 0; i < 9; i++) {
+        if (GetSaveValue_inline7()->mUnk_6a[party][i] < 0) {
+            return i;
         }
     }
-    return v2;
+    return i;
 }
 
-s32 Unk020bd32c::func_0205cc5c(s32 a1, s32 a2) {
-    s32 v1;
+s32 SaveData::GetPartyPokemonId(s32 index, s32 party) {
+    s32 mapKind;
 
-    if (a2 < 0) {
-        v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
-        switch (v1) {
+    if (party < 0) {
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mUnk_2c)->mUnk_05;
+        switch (mapKind) {
             case 1:
-                a2 = 1;
+                party = 1;
                 break;
             case 7:
-                a2 = 2;
+                party = 2;
                 break;
             case 0xa:
-                a2 = 3;
+                party = 3;
                 break;
             default:
-                a2 = 0;
+                party = 0;
                 break;
         }
     }
-    return func_0205c3a4_inline7()->mUnk_6a[a2][a1];
+    return GetSaveValue_inline7()->mUnk_6a[party][index];
 }
 
-u32 Unk020bd32c::func_0205ccf0(s32 a1, s32 a2) {
-    s32 v1;
+u32 SaveData::GetPartyObjectId(s32 index, s32 party) {
+    s32 mapKind;
 
-    if (a2 < 0) {
-        v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
-        switch (v1) {
+    if (party < 0) {
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mUnk_2c)->mUnk_05;
+        switch (mapKind) {
             case 1:
-                a2 = 1;
+                party = 1;
                 break;
             case 7:
-                a2 = 2;
+                party = 2;
                 break;
             case 0xa:
-                a2 = 3;
+                party = 3;
                 break;
             default:
-                a2 = 0;
+                party = 0;
                 break;
         }
     }
-    return func_0205c3a4_inline7()->mUnk_bc[a2][a1];
+    return GetSaveValue_inline7()->mUnk_bc[party][index];
 }
 
-void Unk020bd32c::func_0205cd84(s32 a1, s32 a2, s32 a3, s8 *ba4) {
-    const char *a4 = (const char *) ba4;
-    func_0205c3a4_inline7()->mUnk_15c[a1] = a2;
-    func_0205c3a4_inline7()->mUnk_160[a1] = a3;
-    STD_CopyLStringZeroFill((u8 *) func_0205c3a4_inline7()->mUnk_168[a1], (s8 *) a4, 0x20);
+void SaveData::SetPartyNpc(s32 index, s32 npcRow, s32 objectId, s8 *nameBytes) {
+    const char *name = (const char *) nameBytes;
+    GetSaveValue_inline7()->mUnk_15c[index] = npcRow;
+    GetSaveValue_inline7()->mUnk_160[index] = objectId;
+    STD_CopyLStringZeroFill((u8 *) GetSaveValue_inline7()->mUnk_168[index], (s8 *) name, 0x20);
 }
 
-s32 Unk020bd32c::func_0205cde0(s32 a1) {
-    if (a1 >= 0 && a1 < 2) {
-        while (a1 < 2) {
-            func_0205c3a4_inline7()->mUnk_15c[a1] = func_0205c3a4_inline7()->mUnk_15c[a1 + 1];
-            func_0205c3a4_inline7()->mUnk_160[a1] = func_0205c3a4_inline7()->mUnk_160[a1 + 1];
-            a1++;
+BOOL SaveData::RemovePartyNpcAt(s32 index) {
+    if (index >= 0 && index < 2) {
+        while (index < 2) {
+            GetSaveValue_inline7()->mUnk_15c[index] = GetSaveValue_inline7()->mUnk_15c[index + 1];
+            GetSaveValue_inline7()->mUnk_160[index] = GetSaveValue_inline7()->mUnk_160[index + 1];
+            index++;
         }
-        func_0205c3a4_inline7()->mUnk_15c[1] = -1;
-        func_0205c3a4_inline7()->mUnk_160[1] = 0;
-        return 1;
+        GetSaveValue_inline7()->mUnk_15c[1] = -1;
+        GetSaveValue_inline7()->mUnk_160[1] = 0;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0205ce7c(Unk020bd32c *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+BOOL RemovePartyNpc(SaveData *save, s32 objectId) {
+    s32 isFound;
+    s32 i;
+    s32 j;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 2; v2++) {
-        if (a1 == func_0205c3a4_inline7()->mUnk_160[v2]) {
-            v1 = 1;
+    isFound = FALSE;
+    for (i = 0; i < 2; i++) {
+        if (objectId == GetSaveValue_inline7()->mUnk_160[i]) {
+            isFound = TRUE;
         }
-        if (v1 != 0) {
-            for (v3 = v2; v3 < 1; v3++) {
-                func_0205c3a4_inline7()->mUnk_160[v3] = func_0205c3a4_inline7()->mUnk_160[v3 + 1];
-                func_0205c3a4_inline7()->mUnk_15c[v3] = func_0205c3a4_inline7()->mUnk_15c[v3 + 1];
-                CopyStringUpToSize(func_0205c3a4_inline7()->mUnk_168[v3], func_0205c3a4_inline7()->mUnk_168[v3 + 1],
-                                   0x20);
+        if (isFound != 0) {
+            for (j = i; j < 1; j++) {
+                GetSaveValue_inline7()->mUnk_160[j] = GetSaveValue_inline7()->mUnk_160[j + 1];
+                GetSaveValue_inline7()->mUnk_15c[j] = GetSaveValue_inline7()->mUnk_15c[j + 1];
+                CopyStringUpToSize(GetSaveValue_inline7()->mUnk_168[j], GetSaveValue_inline7()->mUnk_168[j + 1], 0x20);
             }
-            func_0205c3a4_inline7()->mUnk_160[1] = 0;
-            func_0205c3a4_inline7()->mUnk_15c[1] = -1;
-            func_0205c3a4_inline7()->mUnk_168[1][0] = 0;
+            GetSaveValue_inline7()->mUnk_160[1] = 0;
+            GetSaveValue_inline7()->mUnk_15c[1] = -1;
+            GetSaveValue_inline7()->mUnk_168[1][0] = 0;
         }
     }
-    return v1;
+    return isFound;
 }
 
-s32 Unk020bd32c::func_0205cf8c() {
-    s32 v1;
+s32 SaveData::GetPartyNpcCount() {
+    s32 i;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        if (func_0205c3a4_inline7()->mUnk_15c[v1] < 0) {
-            return v1;
+    for (i = 0; i < 2; i++) {
+        if (GetSaveValue_inline7()->mUnk_15c[i] < 0) {
+            return i;
         }
     }
-    return v1;
+    return i;
 }
 
-void func_0205cfc8(Unk020bd32c *a0, s32 a1, const struct Vec2 *a2) {
-    func_0205c3a4_inline7()->mUnk_1e0c[a1] = *a2;
+void SetStoredTargetObjectPosition(SaveData *save, s32 index, const struct Vec2 *position) {
+    GetSaveValue_inline7()->mUnk_1e0c[index] = *position;
 }
 
-struct Vec2 *Unk020bd32c::func_0205cffc(s32 a1) {
-    return &func_0205c3a4_inline7()->mUnk_1e0c[a1];
+struct Vec2 *SaveData::GetStoredTargetObjectPosition(s32 index) {
+    return &GetSaveValue_inline7()->mUnk_1e0c[index];
 }
 
-void Unk020bd32c::func_0205d020() {
-    func_0205c3a4_inline7()->mUnk_1a8 = 0;
-    func_0205c3a4_inline7()->mUnk_1ac = 0;
-    func_0205c3a4_inline7()->mUnk_1b0 = 0;
+void SaveData::ClearScriptTimer() {
+    GetSaveValue_inline7()->mUnk_1a8 = 0;
+    GetSaveValue_inline7()->mUnk_1ac = 0;
+    GetSaveValue_inline7()->mUnk_1b0 = 0;
 }
 
-void Unk020bd32c::func_0205d060(s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1a8 = a1;
-    func_0205c3a4_inline7()->mUnk_1ac = 1;
-    func_0205c3a4_inline7()->mUnk_1b0 = a1;
+void SaveData::StartScriptCountdown(s32 frames) {
+    GetSaveValue_inline7()->mUnk_1a8 = frames;
+    GetSaveValue_inline7()->mUnk_1ac = SCRIPT_TIMER_MODE_DOWN;
+    GetSaveValue_inline7()->mUnk_1b0 = frames;
 }
 
-void Unk020bd32c::func_0205d0a0(s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1a8 = 0;
-    func_0205c3a4_inline7()->mUnk_1ac = 2;
-    func_0205c3a4_inline7()->mUnk_1b0 = a1;
+void SaveData::StartScriptCountUp(s32 frames) {
+    GetSaveValue_inline7()->mUnk_1a8 = 0;
+    GetSaveValue_inline7()->mUnk_1ac = SCRIPT_TIMER_MODE_UP;
+    GetSaveValue_inline7()->mUnk_1b0 = frames;
 }
 
-const u8 data_0209c51c[8] = {0xa, 0xa, 4, 3, 2, 2, 2, 0};
+const u8 gCustomUpgradeLimits[8] = {0xa, 0xa, 4, 3, 2, 2, 2, 0};
 
-void Unk020bd32c::func_0205d0e8(s32 a1) {
-    switch (func_0205c3a4_inline7()->mUnk_1ac) {
-        case 1:
-            func_0205c3a4_inline7()->mUnk_1a8 -= a1;
-            if (func_0205c3a4_inline7()->mUnk_1a8 < 0) {
-                func_0205c3a4_inline7()->mUnk_1a8 = 0;
-            }
-            break;
-        case 2:
-            func_0205c3a4_inline7()->mUnk_1a8 += a1;
-            if (func_0205c3a4_inline7()->mUnk_1a8 > func_0205c3a4_inline7()->mUnk_1b0) {
-                func_0205c3a4_inline7()->mUnk_1a8 = func_0205c3a4_inline7()->mUnk_1b0;
+void SaveData::AdvanceScriptTimer(s32 frames) {
+    switch (GetSaveValue_inline7()->mUnk_1ac) {
+        case SCRIPT_TIMER_MODE_DOWN:
+            GetSaveValue_inline7()->mUnk_1a8 -= frames;
+            if (GetSaveValue_inline7()->mUnk_1a8 < 0) {
+                GetSaveValue_inline7()->mUnk_1a8 = 0;
             }
             break;
+        case SCRIPT_TIMER_MODE_UP:
+            GetSaveValue_inline7()->mUnk_1a8 += frames;
+            if (GetSaveValue_inline7()->mUnk_1a8 > GetSaveValue_inline7()->mUnk_1b0) {
+                GetSaveValue_inline7()->mUnk_1a8 = GetSaveValue_inline7()->mUnk_1b0;
+            }
+            break;
     }
 }
 
-s32 Unk020bd32c::func_0205d16c() {
-    switch (func_0205c3a4_inline7()->mUnk_1ac) {
-        case 1:
-            return func_0205c3a4_inline7()->mUnk_1a8 > 0 ? 1 : 3;
-        case 2:
-            return func_0205c3a4_inline7()->mUnk_1a8 < func_0205c3a4_inline7()->mUnk_1b0 ? 2 : 4;
+s32 SaveData::GetScriptTimerStatus() {
+    switch (GetSaveValue_inline7()->mUnk_1ac) {
+        case SCRIPT_TIMER_MODE_DOWN:
+            return GetSaveValue_inline7()->mUnk_1a8 > 0 ? SCRIPT_TIMER_COUNTING_DOWN : SCRIPT_TIMER_COUNTDOWN_ENDED;
+        case SCRIPT_TIMER_MODE_UP:
+            return GetSaveValue_inline7()->mUnk_1a8 < GetSaveValue_inline7()->mUnk_1b0 ? SCRIPT_TIMER_COUNTING_UP
+                                                                                       : SCRIPT_TIMER_COUNT_UP_ENDED;
         default:
-            return 0;
+            return SCRIPT_TIMER_NONE;
     }
 }
 
-void func_0205d1cc(Unk020bd32c *a0, s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1414[a1 >> 3] |= 1 << (a1 & 7);
+void SetMapStateStored(SaveData *save, s32 mapId) {
+    GetSaveValue_inline7()->mUnk_1414[mapId >> 3] |= 1 << (mapId & 7);
 }
 
-s32 Unk020bd32c::func_0205d200(s32 a1) {
+BOOL SaveData::IsMapStateStored(s32 mapId) {
+    s32 isStored;
+
+    isStored = 1;
+    if ((GetSaveValue_inline7()->mUnk_1414[mapId >> 3] & (isStored << (mapId & 7))) == 0) {
+        isStored = 0;
+    }
+    return isStored;
+}
+
+void SetTargetObjectState(SaveData *save, s32 mapId, s32 target, s32 state) {
+    s32 shift;
+
+    if (mapId >= 0x188 || target >= 0x20) {
+        return;
+    }
+    shift = (u32) (target << 0x1e) >> 0x1d;
+    GetSaveValue_inline7()->mUnk_1b4[mapId][target >> 2] &= ~(3 << shift);
+    GetSaveValue_inline7()->mUnk_1b4[mapId][target >> 2] |= (state & 3) << shift;
+}
+
+s32 SaveData::GetTargetObjectState(s32 mapId, s32 target) {
+    s32 state = 0;
+    if (mapId < 0x188 && target < 0x20) {
+        state = (GetSaveValue_inline7()->mUnk_1b4[mapId][target >> 2] >> ((u32) (target << 0x1e) >> 0x1d)) & 3;
+    }
+    return state;
+}
+
+void SaveData::SetTargetObjectDisabled(s32 mapId, s32 target, s32 isDisabled) {
+    s32 bit;
+
+    if (mapId >= 0x188 || target >= 0x20) {
+        return;
+    }
+    bit = target & 7;
+    GetSaveValue_inline7()->mUnk_df4[mapId][target >> 3] &= ~(1 << bit);
+    GetSaveValue_inline7()->mUnk_df4[mapId][target >> 3] |= (isDisabled & 1) << bit;
+}
+
+static inline s32 IsTargetObjectDisabled_inline(s32 a0, s32 a1) {
     s32 v1;
 
     v1 = 1;
-    if ((func_0205c3a4_inline7()->mUnk_1414[a1 >> 3] & (v1 << (a1 & 7))) == 0) {
+    if ((GetSaveValue_inline7()->mUnk_df4[a0][a1 >> 3] & (v1 << (a1 & 7))) == 0) {
         v1 = 0;
     }
     return v1;
 }
 
-void func_0205d234(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+BOOL SaveData::IsTargetObjectDisabled(s32 mapId, s32 target) {
+    s32 isDisabled;
 
-    if (a1 >= 0x188 || a2 >= 0x20) {
-        return;
+    isDisabled = 0;
+    if (mapId < 0x188 && target < 0x20) {
+        isDisabled = IsTargetObjectDisabled_inline(mapId, target);
     }
-    v1 = (u32) (a2 << 0x1e) >> 0x1d;
-    func_0205c3a4_inline7()->mUnk_1b4[a1][a2 >> 2] &= ~(3 << v1);
-    func_0205c3a4_inline7()->mUnk_1b4[a1][a2 >> 2] |= (a3 & 3) << v1;
+    return isDisabled;
 }
 
-s32 Unk020bd32c::func_0205d2a4(s32 a1, s32 a2) {
-    s32 r = 0;
-    if (a1 < 0x188 && a2 < 0x20) {
-        r = (func_0205c3a4_inline7()->mUnk_1b4[a1][a2 >> 2] >> ((u32) (a2 << 0x1e) >> 0x1d)) & 3;
-    }
-    return r;
-}
-
-void Unk020bd32c::func_0205d2ec(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-
-    if (a1 >= 0x188 || a2 >= 0x20) {
-        return;
-    }
-    v1 = a2 & 7;
-    func_0205c3a4_inline7()->mUnk_df4[a1][a2 >> 3] &= ~(1 << v1);
-    func_0205c3a4_inline7()->mUnk_df4[a1][a2 >> 3] |= (a3 & 1) << v1;
-}
-
-static inline s32 func_0205d360_inline(s32 a0, s32 a1) {
-    s32 v1;
-
-    v1 = 1;
-    if ((func_0205c3a4_inline7()->mUnk_df4[a0][a1 >> 3] & (v1 << (a1 & 7))) == 0) {
-        v1 = 0;
-    }
-    return v1;
-}
-
-s32 Unk020bd32c::func_0205d360(s32 a1, s32 a2) {
-    s32 v1;
-
-    v1 = 0;
-    if (a1 < 0x188 && a2 < 0x20) {
-        v1 = func_0205d360_inline(a1, a2);
-    }
-    return v1;
-}
-
-static inline s32 func_0205d3ac_inline(Unk020bd32c *a0, s32 a1) {
-    if (a1 > a0->func_0205d7a0()) {
-        a1 = a0->func_0205d7a0();
+static inline s32 SetGaugeValue_inline(SaveData *a0, s32 a1) {
+    if (a1 > a0->GetGaugeMax()) {
+        a1 = a0->GetGaugeMax();
     } else if (a1 < 0) {
         a1 = 0;
     }
     return a1;
 }
 
-s32 Unk020bd32c::func_0205d3ac(s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1ded = RandomBelow(0xff);
-    func_0205c3a4_inline7()->mUnk_3d = func_0205c3a4_inline7()->mUnk_1ded ^ func_0205d3ac_inline(this, a1);
-    return (u8) (func_0205c3a4_inline7()->mUnk_3d ^ func_0205c3a4_inline7()->mUnk_1ded);
+s32 SaveData::SetGaugeValue(s32 value) {
+    GetSaveValue_inline7()->mUnk_1ded = RandomBelow(0xff);
+    GetSaveValue_inline7()->mUnk_3d = GetSaveValue_inline7()->mUnk_1ded ^ SetGaugeValue_inline(this, value);
+    return (u8) (GetSaveValue_inline7()->mUnk_3d ^ GetSaveValue_inline7()->mUnk_1ded);
 }
 
-static inline s32 func_0205d448_inline(s32 a0) {
+static inline s32 SetCustomPoints_inline(s32 a0) {
     if (a0 > 0x1869f) {
         a0 = 0x1869f;
     } else if (a0 < 0) {
@@ -664,497 +664,497 @@ static inline s32 func_0205d448_inline(s32 a0) {
     return a0;
 }
 
-s32 Unk020bd32c::func_0205d448(s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1dc4 = RandomBelow(-1);
-    func_0205c3a4_inline7()->mUnk_38 = func_0205c3a4_inline7()->mUnk_1dc4 ^ func_0205d448_inline(a1);
-    return func_0205c3a4_inline7()->mUnk_38 ^ func_0205c3a4_inline7()->mUnk_1dc4;
+s32 SaveData::SetCustomPoints(s32 points) {
+    GetSaveValue_inline7()->mUnk_1dc4 = RandomBelow(-1);
+    GetSaveValue_inline7()->mUnk_38 = GetSaveValue_inline7()->mUnk_1dc4 ^ SetCustomPoints_inline(points);
+    return GetSaveValue_inline7()->mUnk_38 ^ GetSaveValue_inline7()->mUnk_1dc4;
 }
 
-void Unk020bd32c::func_0205d4d0(s32 a1) {
-    func_0205d448(a1 + (func_0205c3a4_inline7()->mUnk_38 ^ func_0205c3a4_inline7()->mUnk_1dc4));
+void SaveData::AddCustomPoints(s32 points) {
+    SetCustomPoints(points + (GetSaveValue_inline7()->mUnk_38 ^ GetSaveValue_inline7()->mUnk_1dc4));
 }
 
-s32 Unk020bd32c::func_0205d504(s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1dc0 = RandomBelow(-1);
-    func_0205c3a4_inline7()->mUnk_1af0 = func_0205c3a4_inline7()->mUnk_1dc0 ^ func_0205d448_inline(a1);
-    return func_0205c3a4_inline7()->mUnk_1af0 ^ func_0205c3a4_inline7()->mUnk_1dc0;
+s32 SaveData::SetMultiPlayPoints(s32 points) {
+    GetSaveValue_inline7()->mUnk_1dc0 = RandomBelow(-1);
+    GetSaveValue_inline7()->mUnk_1af0 = GetSaveValue_inline7()->mUnk_1dc0 ^ SetCustomPoints_inline(points);
+    return GetSaveValue_inline7()->mUnk_1af0 ^ GetSaveValue_inline7()->mUnk_1dc0;
 }
 
-void Unk020bd32c::func_0205d58c(s32 a1, s32 a2) {
-    s32 v1;
+void SaveData::SetDictionaryQuestState(s32 quest, s32 state) {
+    s32 shift;
 
-    if (a1 < 0) {
+    if (quest < 0) {
         return;
     }
-    if (a1 >= 0x3c) {
+    if (quest >= 0x3c) {
         return;
     }
-    if (a2 < 0) {
+    if (state < 0) {
         return;
     }
-    if (a2 >= 3) {
+    if (state >= 3) {
         return;
     }
-    v1 = (u32) (a1 << 0x1f) >> 0x1d;
-    func_0205c3a4_inline7()->mUnk_5d2b[a1 >> 1] &= ~(0xf << v1);
-    func_0205c3a4_inline7()->mUnk_5d2b[a1 >> 1] |= a2 << v1 & 0xff;
+    shift = (u32) (quest << 0x1f) >> 0x1d;
+    GetSaveValue_inline7()->mUnk_5d2b[quest >> 1] &= ~(0xf << shift);
+    GetSaveValue_inline7()->mUnk_5d2b[quest >> 1] |= state << shift & 0xff;
 }
 
-s32 Unk020bd32c::func_0205d614(s32 a1) {
-    if (a1 < 0 || a1 >= 0x3c) {
+s32 SaveData::GetDictionaryQuestState(s32 quest) {
+    if (quest < 0 || quest >= 0x3c) {
         return 0;
     }
-    return (func_0205c3a4_inline7()->mUnk_5d2b[a1 >> 1] >> ((u32) (a1 << 0x1f) >> 0x1d)) & 0xf;
+    return (GetSaveValue_inline7()->mUnk_5d2b[quest >> 1] >> ((u32) (quest << 0x1f) >> 0x1d)) & 0xf;
 }
 
-void Unk020bd32c::func_0205d660(s32 a1, s32 a2) {
-    s32 v1;
+void SaveData::SetDictionaryEntryState(s32 entry, s32 state) {
+    s32 shift;
 
-    if (a1 < 0) {
+    if (entry < 0) {
         return;
     }
-    if (a1 >= 0x28) {
+    if (entry >= 0x28) {
         return;
     }
-    if (a2 < 0) {
+    if (state < 0) {
         return;
     }
-    if (a2 >= 3) {
+    if (state >= 3) {
         return;
     }
-    v1 = (u32) (a1 << 0x1f) >> 0x1d;
-    func_0205c3a4_inline7()->mUnk_5d49[a1 >> 1] &= ~(0xf << v1);
-    func_0205c3a4_inline7()->mUnk_5d49[a1 >> 1] |= a2 << v1 & 0xff;
+    shift = (u32) (entry << 0x1f) >> 0x1d;
+    GetSaveValue_inline7()->mUnk_5d49[entry >> 1] &= ~(0xf << shift);
+    GetSaveValue_inline7()->mUnk_5d49[entry >> 1] |= state << shift & 0xff;
 }
 
-s32 Unk020bd32c::func_0205d6e8(s32 a1) {
-    if (a1 < 0 || a1 >= 0x28) {
+s32 SaveData::GetDictionaryEntryState(s32 entry) {
+    if (entry < 0 || entry >= 0x28) {
         return 0;
     }
-    return (func_0205c3a4_inline7()->mUnk_5d49[a1 >> 1] >> ((u32) (a1 << 0x1f) >> 0x1d)) & 0xf;
+    return (GetSaveValue_inline7()->mUnk_5d49[entry >> 1] >> ((u32) (entry << 0x1f) >> 0x1d)) & 0xf;
 }
 
-s32 Unk020bd32c::func_0205d734(s32 a1, s32 a2) {
-    s32 v1;
+s32 SaveData::SetCustomUpgradeLevel(s32 upgrade, s32 level) {
+    s32 clamped;
 
-    if (a1 >= 0 && a1 < 7) {
-        v1 = data_0209c51c[a1];
-        if (a2 <= v1) {
-            if (a2 < 0) {
-                a2 = 0;
+    if (upgrade >= 0 && upgrade < 7) {
+        clamped = gCustomUpgradeLimits[upgrade];
+        if (level <= clamped) {
+            if (level < 0) {
+                level = 0;
             }
-            v1 = a2;
+            clamped = level;
         }
-        func_0205c3a4_inline7()->mUnk_40[a1] = v1;
-        return func_0205c3a4_inline7()->mUnk_40[a1];
+        GetSaveValue_inline7()->mUnk_40[upgrade] = clamped;
+        return GetSaveValue_inline7()->mUnk_40[upgrade];
     }
     return 0;
 }
 
-s32 Unk020bd32c::func_0205d7a0() {
-    s32 v1;
+s32 SaveData::GetGaugeMax() {
+    s32 base;
 
-    v1 = data_020bd41c.func_0205f3c4((func_0205c3a4_inline7()->mUnk_3c ^ func_0205c3a4_inline7()->mUnk_1dee) & 0xff)
-             ->mUnk_04;
-    return v1 + func_0205c3a4_inline7()->mUnk_40[0] * 5;
+    base = data_020bd41c.func_0205f3c4((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)
+               ->mGaugeMax;
+    return base + GetSaveValue_inline7()->mUnk_40[0] * 5;
 }
 
-s32 Unk020bd32c::func_0205d7fc() {
+s32 SaveData::GetSecondGaugeMax() {
     return 0;
 }
 
-s32 Unk020bd32c::func_0205d804() {
-    s32 v1;
+s32 SaveData::func_0205d804() {
+    s32 base;
 
-    v1 = data_020bd41c.func_0205f3c4((func_0205c3a4_inline7()->mUnk_3c ^ func_0205c3a4_inline7()->mUnk_1dee) & 0xff)
-             ->mUnk_06;
-    return v1 + func_0205c3a4_inline7()->mUnk_40[1] * 5;
+    base = data_020bd41c.func_0205f3c4((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)
+               ->mUnk_06;
+    return base + GetSaveValue_inline7()->mUnk_40[1] * 5;
 }
 
-s32 Unk020bd32c::func_0205d860() {
-    return (func_0205c3a4_inline7()->mUnk_40[2] << 4) + 0x1c0;
+s32 SaveData::func_0205d860() {
+    return (GetSaveValue_inline7()->mUnk_40[2] << 4) + 0x1c0;
 }
 
-s32 Unk020bd32c::func_0205d884() {
-    return data_020bd41c.func_0205f3c4((func_0205c3a4_inline7()->mUnk_3c ^ func_0205c3a4_inline7()->mUnk_1dee) & 0xff)
-        ->mUnk_00;
+s32 SaveData::GetLevelPointsNeeded() {
+    return data_020bd41c.func_0205f3c4((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)
+        ->mPointsNeeded;
 }
 
-s32 Unk020bd32c::func_0205d8c4() {
-    struct Unkov003_020e2fa4X *v1;
+s32 SaveData::GetLevelPointsRemaining() {
+    struct LevelRow *row;
 
-    v1 = data_020bd41c.func_0205f3c4((func_0205c3a4_inline7()->mUnk_3c ^ func_0205c3a4_inline7()->mUnk_1dee) & 0xff);
-    if ((u8) (func_0205c3a4_inline7()->mUnk_3c ^ func_0205c3a4_inline7()->mUnk_1dee) >= 0x63) {
+    row = data_020bd41c.func_0205f3c4((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff);
+    if ((u8) (GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) >= 0x63) {
         return 0;
     }
-    return v1->mUnk_00 - (func_0205c3a4_inline7()->mUnk_34 ^ func_0205c3a4_inline7()->mUnk_1dc8);
+    return row->mPointsNeeded - (GetSaveValue_inline7()->mUnk_34 ^ GetSaveValue_inline7()->mUnk_1dc8);
 }
 
-s32 Unk020bd32c::func_0205d944() {
-    struct Unk0203f478 *v1;
+s32 SaveData::GetMapSeqGroup() {
+    struct Unk0203f478 *row;
 
-    v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c);
-    return v1 != 0 ? v1->mUnk_22 + 1 : 0;
+    row = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mUnk_2c);
+    return row != NULL ? row->mUnk_22 + 1 : 0;
 }
 
-s32 Unk020bd32c::func_0205d980() {
-    struct Unk0203f478 *v1;
+s32 SaveData::GetMapSeqNumber() {
+    struct Unk0203f478 *row;
 
-    v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c);
-    return v1 != 0 ? v1->mUnk_22 : 0;
+    row = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mUnk_2c);
+    return row != NULL ? row->mUnk_22 : 0;
 }
 
-struct UnkU8x2 *Unk020bd32c::func_0205d9b8(s32 ba1) {
-    u32 a1 = ba1;
-    if (a1 >= 0x1f4) {
+struct UnkU8x2 *SaveData::GetBrowserEntry(s32 numberArg) {
+    u32 number = numberArg;
+    if (number >= 0x1f4) {
+        return NULL;
+    }
+    return &GetSaveValue_inline7()->mUnk_1445[number];
+}
+
+s32 GetCaptureCount(SaveData *save, u32 number) {
+    if (number >= 0x1f4) {
         return 0;
     }
-    return &func_0205c3a4_inline7()->mUnk_1445[a1];
+    return GetSaveValue_inline7()->mUnk_1445[number].mUnk_01;
 }
 
-s32 func_0205d9e8(Unk020bd32c *a0, u32 a1) {
-    if (a1 >= 0x1f4) {
-        return 0;
-    }
-    return func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_01;
-}
-
-void func_0205da18(Unk020bd32c *a0, u32 a1, s32 a2) {
-    if (a1 >= 0x1f4) {
+void SetCaptureCount(SaveData *save, u32 number, s32 count) {
+    if (number >= 0x1f4) {
         return;
     }
-    if (a2 > 0x64) {
-        a2 = 0x64;
-    } else if (a2 < 0) {
-        a2 = 0;
+    if (count > 0x64) {
+        count = 0x64;
+    } else if (count < 0) {
+        count = 0;
     }
-    func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_01 = a2;
+    GetSaveValue_inline7()->mUnk_1445[number].mUnk_01 = count;
 }
 
-s32 Unk020bd32c::func_0205da58(u32 a1, s32 a2) {
-    s32 v2;
+s32 SaveData::AddCaptureCount(u32 number, s32 amount) {
+    s32 count;
 
-    if (a1 < 0x1f4) {
-        v2 = a2 + func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_01;
-        if (v2 > 0x64) {
-            v2 = 0x64;
-        } else if (v2 < 0) {
-            v2 = 0;
+    if (number < 0x1f4) {
+        count = amount + GetSaveValue_inline7()->mUnk_1445[number].mUnk_01;
+        if (count > 0x64) {
+            count = 0x64;
+        } else if (count < 0) {
+            count = 0;
         }
-        func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_01 = v2;
-        return func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_01;
+        GetSaveValue_inline7()->mUnk_1445[number].mUnk_01 = count;
+        return GetSaveValue_inline7()->mUnk_1445[number].mUnk_01;
     }
     return 0;
 }
 
-s32 Unk020bd32c::func_0205dac4(u32 a1) {
-    if (a1 >= 0x1f4) {
+s32 SaveData::GetBrowserState(u32 number) {
+    if (number >= 0x1f4) {
         return 0;
     }
-    return func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_00;
+    return GetSaveValue_inline7()->mUnk_1445[number].mUnk_00;
 }
 
-void Unk020bd32c::func_0205daf4(s32 ba1, s32 a2, s32 a3) {
-    u32 a1 = ba1;
-    if (a1 >= 0x1f4) {
+void SaveData::SetBrowserState(s32 numberArg, s32 state, s32 isForced) {
+    u32 number = numberArg;
+    if (number >= 0x1f4) {
         return;
     }
-    if (a2 > func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_00 || a3 != 0) {
-        func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_00 = a2;
+    if (state > GetSaveValue_inline7()->mUnk_1445[number].mUnk_00 || isForced != 0) {
+        GetSaveValue_inline7()->mUnk_1445[number].mUnk_00 = state;
     }
 }
 
-void Unk020bd32c::func_0205db34(s32 a1) {
-    if (a1 > 2) {
-        a1 = 2;
-    } else if (a1 < 0) {
-        a1 = 0;
+void SaveData::func_0205db34(s32 value) {
+    if (value > 2) {
+        value = 2;
+    } else if (value < 0) {
+        value = 0;
     }
-    mUnk_0c = a1;
+    mUnk_0c = value;
 }
 
-s32 Unk020bd32c::func_0205db50(s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 SaveData::AddPokePortId(s32 pokePortId) {
+    s32 i;
+    s32 j;
 
-    for (v1 = 0; v1 < func_0205c3a4_inline7()->mUnk_18c3; v1++) {
-        if (a1 == func_0205c3a4_inline7()->mUnk_18bc[v1]) {
-            return func_0205c3a4_inline7()->mUnk_18c3;
+    for (i = 0; i < GetSaveValue_inline7()->mUnk_18c3; i++) {
+        if (pokePortId == GetSaveValue_inline7()->mUnk_18bc[i]) {
+            return GetSaveValue_inline7()->mUnk_18c3;
         }
     }
-    if (func_0205c3a4_inline7()->mUnk_18c3 < 7) {
-        func_0205c3a4_inline7()->mUnk_18bc[func_0205c3a4_inline7()->mUnk_18c3] = a1;
-        func_0205c3a4_inline7()->mUnk_18c3++;
+    if (GetSaveValue_inline7()->mUnk_18c3 < 7) {
+        GetSaveValue_inline7()->mUnk_18bc[GetSaveValue_inline7()->mUnk_18c3] = pokePortId;
+        GetSaveValue_inline7()->mUnk_18c3++;
     } else {
-        for (v2 = 0; v2 < 6; v2++) {
-            func_0205c3a4_inline7()->mUnk_18bc[v2] = func_0205c3a4_inline7()->mUnk_18bc[v2 + 1];
+        for (j = 0; j < 6; j++) {
+            GetSaveValue_inline7()->mUnk_18bc[j] = GetSaveValue_inline7()->mUnk_18bc[j + 1];
         }
-        func_0205c3a4_inline7()->mUnk_18bc[6] = a1;
+        GetSaveValue_inline7()->mUnk_18bc[6] = pokePortId;
     }
-    return func_0205c3a4_inline7()->mUnk_18c3;
+    return GetSaveValue_inline7()->mUnk_18c3;
 }
 
-s32 Unk020bd32c::func_0205dc50(s32 a1) {
-    s32 v1;
+BOOL SaveData::RemovePokePortId(s32 pokePortId) {
+    s32 i;
 
-    for (v1 = 0; v1 < func_0205c3a4_inline7()->mUnk_18c3; v1++) {
-        if (a1 == func_0205c3a4_inline7()->mUnk_18bc[v1]) {
-            for (; v1 < func_0205c3a4_inline7()->mUnk_18c3 - 1; v1++) {
-                func_0205c3a4_inline7()->mUnk_18bc[v1] = func_0205c3a4_inline7()->mUnk_18bc[v1 + 1];
+    for (i = 0; i < GetSaveValue_inline7()->mUnk_18c3; i++) {
+        if (pokePortId == GetSaveValue_inline7()->mUnk_18bc[i]) {
+            for (; i < GetSaveValue_inline7()->mUnk_18c3 - 1; i++) {
+                GetSaveValue_inline7()->mUnk_18bc[i] = GetSaveValue_inline7()->mUnk_18bc[i + 1];
             }
-            func_0205c3a4_inline7()->mUnk_18bc[func_0205c3a4_inline7()->mUnk_18c3 - 1] = 0xff;
-            func_0205c3a4_inline7()->mUnk_18c3--;
-            return 1;
+            GetSaveValue_inline7()->mUnk_18bc[GetSaveValue_inline7()->mUnk_18c3 - 1] = 0xff;
+            GetSaveValue_inline7()->mUnk_18c3--;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 Unk020bd32c::func_0205dd38() {
-    return func_0205c3a4_inline7()->mUnk_18c3;
+s32 SaveData::GetPokePortIdCount() {
+    return GetSaveValue_inline7()->mUnk_18c3;
 }
 
-s32 Unk020bd32c::func_0205dd58(s32 a1) {
-    if (a1 >= 0) {
-        if (a1 < func_0205c3a4_inline7()->mUnk_18c3) {
-            return func_0205c3a4_inline7()->mUnk_18bc[a1];
+s32 SaveData::GetPokePortId(s32 index) {
+    if (index >= 0) {
+        if (index < GetSaveValue_inline7()->mUnk_18c3) {
+            return GetSaveValue_inline7()->mUnk_18bc[index];
         }
     }
     return 0xff;
 }
 
-s32 Unk020bd32c::func_0205dd9c() {
-    s32 v1;
-    s32 v2;
+s32 SaveData::GetAllPokePortIdCount() {
+    s32 count;
+    s32 i;
 
-    v1 = func_0205dd38();
-    v2 = 0;
-    if (func_0205cbb4(v2) > 0) {
+    count = GetPokePortIdCount();
+    i = 0;
+    if (GetPartyCount(i) > 0) {
         do {
-            if ((0xfff & (func_0205ccf0(v2, 0) >> 0x10)) == 0x800) {
-                v1++;
+            if ((0xfff & (GetPartyObjectId(i, 0) >> 0x10)) == 0x800) {
+                count++;
             }
-            v2++;
-        } while (v2 < func_0205cbb4(0));
+            i++;
+        } while (i < GetPartyCount(0));
     }
-    return v1;
+    return count;
 }
 
-s32 Unk020bd32c::func_0205de10(s32 a1) {
-    s32 v1;
-    s32 v3;
-    s32 v2;
-    u32 v4;
+s32 SaveData::GetAllPokePortId(s32 index) {
+    s32 listCount;
+    s32 remaining;
+    s32 i;
+    u32 objectId;
 
-    v1 = func_0205c3a4_inline7()->mUnk_18c3;
-    if (a1 < v1) {
-        return func_0205dd58(a1);
+    listCount = GetSaveValue_inline7()->mUnk_18c3;
+    if (index < listCount) {
+        return GetPokePortId(index);
     }
-    v2 = 0;
-    v3 = a1 - v1;
-    if (func_0205cbb4(v2) > 0) {
+    i = 0;
+    remaining = index - listCount;
+    if (GetPartyCount(i) > 0) {
         do {
-            v4 = func_0205ccf0(v2, 0);
-            if ((0xfff & (v4 >> 0x10)) == 0x800) {
-                if (v3 > 0) {
-                    v3--;
+            objectId = GetPartyObjectId(i, 0);
+            if ((0xfff & (objectId >> 0x10)) == 0x800) {
+                if (remaining > 0) {
+                    remaining--;
                 } else {
-                    return (u16) v4 & 0xff;
+                    return (u16) objectId & 0xff;
                 }
             }
-            v2++;
-        } while (v2 < func_0205cbb4(0));
+            i++;
+        } while (i < GetPartyCount(0));
     }
     return 0xff;
 }
 
-void Unk020bd32c::func_0205dec4() {
+void SaveData::ClearPokePortIds() {
 
-    for (s32 v1 = 0; v1 < 7; v1++) {
-        func_0205c3a4_inline7()->mUnk_18bc[v1] = 0xff;
+    for (s32 i = 0; i < 7; i++) {
+        GetSaveValue_inline7()->mUnk_18bc[i] = 0xff;
     }
-    func_0205c3a4_inline7()->mUnk_18c3 = 0;
+    GetSaveValue_inline7()->mUnk_18c3 = 0;
 }
 
-void Unk020bd32c::func_0205df18(s32 a1, s32 a2) {
-    if (a2 != 0) {
-        if (func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_0 != 0) {
+void SaveData::SetMultiPartnerUnlocked(s32 partner, s32 isUnlocked) {
+    if (isUnlocked != 0) {
+        if (GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_0 != 0) {
             return;
         }
-        func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_0 = 1;
-        func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_4 = 1;
-        func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_8 = 1;
-        func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_12 = 1;
+        GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_0 = 1;
+        GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_4 = 1;
+        GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_8 = 1;
+        GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_12 = 1;
         return;
     }
-    func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_0 = 0;
+    GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_0 = 0;
 }
 
-s32 Unk020bd32c::func_0205dff8(s32 a1) {
-    return func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_0 != 0;
+BOOL SaveData::IsMultiPartnerUnlocked(s32 partner) {
+    return GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_0 != 0;
 }
 
-void Unk020bd32c::func_0205e02c(s32 a1, s32 a2) {
-    func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_4 = (u8) a2;
+void SaveData::SetMultiPartnerFirstLevel(s32 partner, s32 level) {
+    GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_4 = (u8) level;
 }
 
-s32 Unk020bd32c::func_0205e068(s32 a1) {
-    return func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_4;
+s32 SaveData::GetMultiPartnerFirstLevel(s32 partner) {
+    return GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_4;
 }
 
-void Unk020bd32c::func_0205e094(s32 a1, s32 a2) {
-    func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_8 = (u8) a2;
+void SaveData::SetMultiPartnerSecondLevel(s32 partner, s32 level) {
+    GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_8 = (u8) level;
 }
 
-s32 Unk020bd32c::func_0205e0d0(s32 a1) {
-    return func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_8;
+s32 SaveData::GetMultiPartnerSecondLevel(s32 partner) {
+    return GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_8;
 }
 
-void Unk020bd32c::func_0205e0fc(s32 a1, s32 a2) {
-    func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_12 = (u8) a2;
+void SaveData::SetMultiPartnerThirdLevel(s32 partner, s32 level) {
+    GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_12 = (u8) level;
 }
 
-s32 Unk020bd32c::func_0205e138(s32 a1) {
-    return func_0205c3a4_inline7()->mUnk_18d0[a1].mUnk_00_12;
+s32 SaveData::GetMultiPartnerThirdLevel(s32 partner) {
+    return GetSaveValue_inline7()->mUnk_18d0[partner].mUnk_00_12;
 }
 
-void Unk020bd32c::func_0205e164(s32 a1, s32 a2, s32 a3) {
-    s32 v2;
+void SaveData::SetMultiQuestState(s32 quest, s32 state, s32 isForced) {
+    s32 flags;
 
-    v2 = func_0205bd10_inline2()->mUnk_1ad0[a1];
-    if ((v2 & 0xf) >= a2 && a3 == 0) {
+    flags = ResetSaveData_inline2()->mUnk_1ad0[quest];
+    if ((flags & 0xf) >= state && isForced == 0) {
         return;
     }
-    func_0205bd10_inline2()->mUnk_1ad0[a1] = a2 & 0xff | (v2 & 0xf0);
+    ResetSaveData_inline2()->mUnk_1ad0[quest] = state & 0xff | (flags & 0xf0);
 }
 
-s32 Unk020bd32c::func_0205e1b0(s32 a1) {
-    return func_0205c3a4_inline7()->mUnk_1ad0[a1] & 0xf;
+s32 SaveData::GetMultiQuestState(s32 quest) {
+    return GetSaveValue_inline7()->mUnk_1ad0[quest] & 0xf;
 }
 
-void Unk020bd32c::func_0205e1d8(s32 a1, s32 a2) {
-    if (a2 != 0) {
-        func_0205c3a4_inline7()->mUnk_1ad0[a1] |= 0x80;
+void SaveData::func_0205e1d8(s32 quest, s32 isSet) {
+    if (isSet != 0) {
+        GetSaveValue_inline7()->mUnk_1ad0[quest] |= 0x80;
         return;
     }
-    func_0205c3a4_inline7()->mUnk_1ad0[a1] &= ~0x80;
+    GetSaveValue_inline7()->mUnk_1ad0[quest] &= ~0x80;
 }
 
-s32 Unk020bd32c::func_0205e234(s32 a1) {
-    return (func_0205c3a4_inline7()->mUnk_1ad0[a1] & 0x40) != 0;
+BOOL SaveData::func_0205e234(s32 quest) {
+    return (GetSaveValue_inline7()->mUnk_1ad0[quest] & 0x40) != 0;
 }
 
-void Unk020bd32c::func_0205e264(s32 a1, s32 a2) {
-    if (a2 != 0) {
-        func_0205c3a4_inline7()->mUnk_1ad0[a1] |= 0x40;
+void SaveData::func_0205e264(s32 quest, s32 isSet) {
+    if (isSet != 0) {
+        GetSaveValue_inline7()->mUnk_1ad0[quest] |= 0x40;
         return;
     }
-    func_0205c3a4_inline7()->mUnk_1ad0[a1] &= ~0x40;
+    GetSaveValue_inline7()->mUnk_1ad0[quest] &= ~0x40;
 }
 
-s32 Unk020bd32c::func_0205e2c0(s32 a1) {
-    return (func_0205c3a4_inline7()->mUnk_1ad0[a1] & 0x80) != 0;
+BOOL SaveData::func_0205e2c0(s32 quest) {
+    return (GetSaveValue_inline7()->mUnk_1ad0[quest] & 0x80) != 0;
 }
 
-void Unk020bd32c::func_0205e2f0(s32 a1) {
-    s32 v1;
+void SaveData::SetMultiPartner(s32 partner) {
+    s32 i;
 
-    func_0205cb44(3);
-    func_0205c3a4_inline7()->mUnk_18cf = a1;
-    for (v1 = 0; v1 < func_0205cbb4(0); v1++) {
-        if (func_0205ccf0(v1, 0) == 0x58010fff) {
-            if (func_0205cc5c(v1, 0) != func_02062810(a1)) {
-                func_0205ca38(0x58010fff);
+    ClearParty(3);
+    GetSaveValue_inline7()->mUnk_18cf = partner;
+    for (i = 0; i < GetPartyCount(0); i++) {
+        if (GetPartyObjectId(i, 0) == 0x58010fff) {
+            if (GetPartyPokemonId(i, 0) != func_02062810(partner)) {
+                RemovePartyPokemon(0x58010fff);
             }
             return;
         }
     }
 }
 
-s32 Unk020bd32c::func_0205e3b0() {
-    return func_02062810(func_0205c3a4_inline7()->mUnk_18cf);
+s32 SaveData::GetMultiPartnerPokemonId() {
+    return func_02062810(GetSaveValue_inline7()->mUnk_18cf);
 }
 
-s32 Unk020bd32c::func_0205e3d8() {
-    return func_0205c3a4_inline7()->mUnk_18cf;
+s32 SaveData::GetMultiPartnerIndex() {
+    return GetSaveValue_inline7()->mUnk_18cf;
 }
 
-s32 Unk020bd32c::func_0205e3f8() {
-    s32 v1;
+BOOL SaveData::func_0205e3f8() {
+    s32 value;
 
-    v1 = func_0205c3a4_inline7()->mUnk_2e;
-    if (v1 < 0) {
-        return 0;
+    value = GetSaveValue_inline7()->mUnk_2e;
+    if (value < 0) {
+        return FALSE;
     }
-    if (v1 > 3) {
-        return 0;
+    if (value > 3) {
+        return FALSE;
     }
-    return func_0205c3a4_inline7()->mUnk_30 >= 0x3e8;
+    return GetSaveValue_inline7()->mUnk_30 >= 0x3e8;
 }
 
-void Unk020bd32c::func_0205e43c(RTCTime *a1, RTCDate *a2) {
-    RTCTime b36;
-    RTCDate b20;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void SaveData::AddElapsedPlayTime(RTCTime *time, RTCDate *date) {
+    RTCTime timeNow;
+    RTCDate dateNow;
+    s32 years;
+    s32 months;
+    s32 days;
+    s32 hours;
+    s32 minutes;
+    s32 seconds;
     s32 i;
-    s32 v8;
-    s32 v9;
-    s32 v7;
+    s32 lastMonth;
+    s32 month;
+    s32 year;
 
-    if (mUnk_08 << 0x1d >> 0x1f == 0) {
+    if (mFlags << 0x1d >> 0x1f == 0) {
         return;
     }
-    if (mUnk_18 == 0 || mUnk_14 == 0) {
+    if (mLastDay == 0 || mLastMonth == 0) {
         return;
     }
-    if (!a1) {
-        RTC_GetTime(&b36);
-        a1 = &b36;
+    if (!time) {
+        RTC_GetTime(&timeNow);
+        time = &timeNow;
     }
-    if (!a2) {
-        RTC_GetDate(&b20);
-        a2 = &b20;
+    if (!date) {
+        RTC_GetDate(&dateNow);
+        date = &dateNow;
     }
-    if (func_0205c3a4_inline7()->mUnk_18ce == 0) {
-        v7 = mUnk_10;
-        v8 = mUnk_14;
-        v1 = a2->year - v7;
-        v2 = a2->month - v8;
-        v3 = a2->day - mUnk_18;
-        v4 = a1->mHour - mUnk_20;
-        v5 = a1->mMinute - mUnk_24;
-        v6 = a1->mSecond - mUnk_28;
-        while (v1 < 0) {
-            v1 += 100;
+    if (GetSaveValue_inline7()->mUnk_18ce == 0) {
+        year = mLastYear;
+        lastMonth = mLastMonth;
+        years = date->year - year;
+        months = date->month - lastMonth;
+        days = date->day - mLastDay;
+        hours = time->mHour - mLastHour;
+        minutes = time->mMinute - mLastMinute;
+        seconds = time->mSecond - mLastSecond;
+        while (years < 0) {
+            years += 100;
         }
-        while (v6 < 0) {
-            v5--;
-            v6 += 60;
+        while (seconds < 0) {
+            minutes--;
+            seconds += 60;
         }
-        while (v6 >= 60) {
-            v5++;
-            v6 -= 60;
+        while (seconds >= 60) {
+            minutes++;
+            seconds -= 60;
         }
-        while (v5 < 0) {
-            v4--;
-            v5 += 60;
+        while (minutes < 0) {
+            hours--;
+            minutes += 60;
         }
-        if (v5 >= 60) {
-            v4++;
-            v5 -= 60;
+        if (minutes >= 60) {
+            hours++;
+            minutes -= 60;
         }
-        if (v1 > 0) {
-            v2 += v1 * 12;
+        if (years > 0) {
+            months += years * 12;
         }
-        if (v2 > 0) {
-            for (i = 0; i < v2; i++) {
-                v9 = (u32) (v8 - 1 + i) % 12 + 1;
-                switch (v9) {
+        if (months > 0) {
+            for (i = 0; i < months; i++) {
+                month = (u32) (lastMonth - 1 + i) % 12 + 1;
+                switch (month) {
                     case 1:
                     case 3:
                     case 5:
@@ -1162,134 +1162,134 @@ void Unk020bd32c::func_0205e43c(RTCTime *a1, RTCDate *a2) {
                     case 8:
                     case 10:
                     case 12:
-                        v3 += 31;
+                        days += 31;
                         break;
                     case 4:
                     case 6:
                     case 9:
                     case 11:
-                        v3 += 30;
+                        days += 30;
                         break;
                     case 2:
-                        if (v7 % 400 == 0) {
-                            v3 += 29;
-                        } else if (v7 % 100 == 0) {
-                            v3 += 28;
-                        } else if (v7 % 4 == 0) {
-                            v3 += 29;
+                        if (year % 400 == 0) {
+                            days += 29;
+                        } else if (year % 100 == 0) {
+                            days += 28;
+                        } else if (year % 4 == 0) {
+                            days += 29;
                         } else {
-                            v3 += 28;
+                            days += 28;
                         }
                         break;
                 }
-                if (v9 == 12) {
-                    v7++;
+                if (month == 12) {
+                    year++;
                 }
             }
         }
-        v4 += v3 * 24;
-        if (v4 >= 0) {
-            func_0205c3a4_inline7()->mUnk_18c8 += v4;
-            func_0205c3a4_inline7()->mUnk_18cc += v5;
-            func_0205c3a4_inline7()->mUnk_18cd += v6;
-            while (func_0205c3a4_inline7()->mUnk_18cd >= 60) {
-                func_0205c3a4_inline7()->mUnk_18cc++;
-                func_0205c3a4_inline7()->mUnk_18cd -= 60;
+        hours += days * 24;
+        if (hours >= 0) {
+            GetSaveValue_inline7()->mUnk_18c8 += hours;
+            GetSaveValue_inline7()->mUnk_18cc += minutes;
+            GetSaveValue_inline7()->mUnk_18cd += seconds;
+            while (GetSaveValue_inline7()->mUnk_18cd >= 60) {
+                GetSaveValue_inline7()->mUnk_18cc++;
+                GetSaveValue_inline7()->mUnk_18cd -= 60;
             }
-            while (func_0205c3a4_inline7()->mUnk_18cc >= 60) {
-                func_0205c3a4_inline7()->mUnk_18c8++;
-                func_0205c3a4_inline7()->mUnk_18cc -= 60;
+            while (GetSaveValue_inline7()->mUnk_18cc >= 60) {
+                GetSaveValue_inline7()->mUnk_18c8++;
+                GetSaveValue_inline7()->mUnk_18cc -= 60;
             }
-            if (func_0205c3a4_inline7()->mUnk_18c8 >= 1000) {
-                func_0205c3a4_inline7()->mUnk_18ce = 1;
-                func_0205c3a4_inline7()->mUnk_18c8 = 999;
-                func_0205c3a4_inline7()->mUnk_18cc = 59;
-                func_0205c3a4_inline7()->mUnk_18cd = 59;
+            if (GetSaveValue_inline7()->mUnk_18c8 >= 1000) {
+                GetSaveValue_inline7()->mUnk_18ce = 1;
+                GetSaveValue_inline7()->mUnk_18c8 = 999;
+                GetSaveValue_inline7()->mUnk_18cc = 59;
+                GetSaveValue_inline7()->mUnk_18cd = 59;
             }
         }
     } else {
-        func_0205c3a4_inline7()->mUnk_18c8 = 999;
-        func_0205c3a4_inline7()->mUnk_18cc = 59;
-        func_0205c3a4_inline7()->mUnk_18cd = 59;
+        GetSaveValue_inline7()->mUnk_18c8 = 999;
+        GetSaveValue_inline7()->mUnk_18cc = 59;
+        GetSaveValue_inline7()->mUnk_18cd = 59;
     }
-    mUnk_20 = a1->mHour;
-    mUnk_24 = a1->mMinute;
-    mUnk_28 = a1->mSecond;
-    mUnk_10 = a2->year;
-    mUnk_14 = a2->month;
-    mUnk_18 = a2->day;
-    mUnk_1c = a2->week;
+    mLastHour = time->mHour;
+    mLastMinute = time->mMinute;
+    mLastSecond = time->mSecond;
+    mLastYear = date->year;
+    mLastMonth = date->month;
+    mLastDay = date->day;
+    mLastWeek = date->week;
 }
 
-void Unk020bd32c::func_0205e8b0() {
-    RTCTime b16;
-    RTCDate b0;
+void SaveData::StartPlayTime() {
+    RTCTime time;
+    RTCDate date;
 
-    RTC_GetTime(&b16);
-    RTC_GetDate(&b0);
-    if (mUnk_08 << 0x1d >> 0x1f == 0) {
-        mUnk_08 |= 4;
-        mUnk_20 = b16.mHour;
-        mUnk_24 = b16.mMinute;
-        mUnk_28 = b16.mSecond;
-        mUnk_10 = b0.year;
-        mUnk_14 = b0.month;
-        mUnk_18 = b0.day;
-        mUnk_1c = b0.week;
+    RTC_GetTime(&time);
+    RTC_GetDate(&date);
+    if (mFlags << 0x1d >> 0x1f == 0) {
+        mFlags |= 4;
+        mLastHour = time.mHour;
+        mLastMinute = time.mMinute;
+        mLastSecond = time.mSecond;
+        mLastYear = date.year;
+        mLastMonth = date.month;
+        mLastDay = date.day;
+        mLastWeek = date.week;
         return;
     }
-    func_0205e43c(&b16, &b0);
+    AddElapsedPlayTime(&time, &date);
 }
 
-void Unk020bd32c::func_0205e93c() {
-    if (mUnk_08 << 0x1d >> 0x1f == 0) {
+void SaveData::StopPlayTime() {
+    if (mFlags << 0x1d >> 0x1f == 0) {
         return;
     }
-    func_0205e43c(0, 0);
-    mUnk_08 = mUnk_08 & ~4;
+    AddElapsedPlayTime(NULL, NULL);
+    mFlags = mFlags & ~4;
 }
 
-s32 Unk020bd32c::func_0205e970() {
-    s32 v3;
-    u32 v4;
-    s32 v5;
+s32 SaveData::func_0205e970() {
+    s32 i;
+    u32 objectId;
+    s32 kind;
 
-    for (v3 = 0; v3 < 0xa; v3++) {
-        v4 = func_0205c3a4_inline7()->mUnk_bc[0][v3];
-        if (v4 != 0 && func_0205c3a4_inline7()->mUnk_6a[0][v3] >= 0 &&
-            ((v5 = 0xfff & (v4 >> 0x10)) == 0x801 || v5 == 0x803)) {
-            return func_0205c3a4_inline7()->mUnk_bc[0][v3];
+    for (i = 0; i < 0xa; i++) {
+        objectId = GetSaveValue_inline7()->mUnk_bc[0][i];
+        if (objectId != 0 && GetSaveValue_inline7()->mUnk_6a[0][i] >= 0 &&
+            ((kind = 0xfff & (objectId >> 0x10)) == 0x801 || kind == 0x803)) {
+            return GetSaveValue_inline7()->mUnk_bc[0][i];
         }
     }
     return 0;
 }
 
-struct Unk020628b4 *Unk020bd32c::func_0205e9f4() {
+struct Unk020628b4 *SaveData::func_0205e9f4() {
     return &data_020bd52c;
 }
 
-void func_0205ea00(Unk020bd32c *a0, s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1db8 = RandomBelow(-1);
-    func_0205c3a4_inline7()->mUnk_1af8 = a1 ^ func_0205c3a4_inline7()->mUnk_1db8;
+void SetMultiPlayLevel(SaveData *save, s32 level) {
+    GetSaveValue_inline7()->mUnk_1db8 = RandomBelow(-1);
+    GetSaveValue_inline7()->mUnk_1af8 = level ^ GetSaveValue_inline7()->mUnk_1db8;
 }
 
-void func_0205ea50(Unk020bd32c *a0, s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1dbc = RandomBelow(-1);
-    func_0205c3a4_inline7()->mUnk_1af4 = a1 ^ func_0205c3a4_inline7()->mUnk_1dbc;
+void SetMultiPlayLevelPoints(SaveData *save, s32 points) {
+    GetSaveValue_inline7()->mUnk_1dbc = RandomBelow(-1);
+    GetSaveValue_inline7()->mUnk_1af4 = points ^ GetSaveValue_inline7()->mUnk_1dbc;
 }
 
-void Unk020bd32c::func_0205eaa0(s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1dc8 = RandomBelow(-1);
-    func_0205c3a4_inline7()->mUnk_34 = a1 ^ func_0205c3a4_inline7()->mUnk_1dc8;
+void SaveData::SetLevelPoints(s32 points) {
+    GetSaveValue_inline7()->mUnk_1dc8 = RandomBelow(-1);
+    GetSaveValue_inline7()->mUnk_34 = points ^ GetSaveValue_inline7()->mUnk_1dc8;
 }
 
-void Unk020bd32c::func_0205eaf0(s32 a1) {
-    func_0205c3a4_inline7()->mUnk_1dee = RandomBelow(0xff);
-    func_0205c3a4_inline7()->mUnk_3c = a1 ^ func_0205c3a4_inline7()->mUnk_1dee;
+void SaveData::SetLevel(s32 level) {
+    GetSaveValue_inline7()->mUnk_1dee = RandomBelow(0xff);
+    GetSaveValue_inline7()->mUnk_3c = level ^ GetSaveValue_inline7()->mUnk_1dee;
 }
 
-s32 Unk020bd32c::func_0205eb40() {
+s32 SaveData::GetLanguage() {
     return 1;
 }
 
-void Unk020bd32c::func_0205eb48() {}
+void SaveData::NopSaveData() {}

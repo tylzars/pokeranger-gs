@@ -172,13 +172,13 @@ void CReleaseScene::LoadResource() {
         gMessageWindow.StartMessage(0x10000e3, 3, 0, 1, 0, 0, 1, 0);
     }
     for (s32 v3 = 0; v3 < 8; v3++) {
-        v4 = data_020bd32c.func_0205cc5c(v3, -1);
+        v4 = gSaveData.GetPartyPokemonId(v3, -1);
         mUnk_44[v3] = v4;
     }
     mUnk_64.Init(1, 0);
     mUnk_23ec.func_0205f88c();
-    v6 = data_020bd32c.func_0205c3a4_inline4();
-    v7 = data_020bd32c.func_0205d7a0();
+    v6 = gSaveData.GetSaveValue_inline4();
+    v7 = gSaveData.GetGaugeMax();
     CreatePlayerGauge(NULL);
     gPlayerGauge->Init(0, &mUnk_257c, 0);
     gPlayerGauge->StartLoad();
@@ -243,8 +243,8 @@ s32 CReleaseScene::func_v2() {
                     a = 1;
                 }
             }
-            s32 b = data_020bd32c.func_0205c3a4_inline4();
-            s32 c = data_020bd32c.func_0205d7a0();
+            s32 b = gSaveData.GetSaveValue_inline4();
+            s32 c = gSaveData.GetGaugeMax();
             if (a == 1 && b < c) {
                 gMessageWindow.StartMessage(0x010000e3, 2, 0, 1, 0, 0, 1, 0);
                 mUnk_10 = 2;
@@ -259,8 +259,8 @@ s32 CReleaseScene::func_v2() {
         if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
             gMessageWindow.CloseMessageWindow();
             gPlayerGauge->func_ov002_02116a40_inline();
-            s32 a = data_020bd32c.func_0205c3a4_inline4();
-            s32 b = data_020bd32c.func_0205d7a0();
+            s32 a = gSaveData.GetSaveValue_inline4();
+            s32 b = gSaveData.GetGaugeMax();
             s32 c = 0;
             for (s32 i = 0; i < mUnk_18; i++) {
                 if (mUnk_24[i] > 0) {
@@ -277,7 +277,7 @@ s32 CReleaseScene::func_v2() {
             if (a > b) {
                 a = b;
             }
-            data_020bd32c.func_0205d3ac(a);
+            gSaveData.SetGaugeValue(a);
             gPlayerGauge->SetGaugeValueWithEffect(0, a);
             for (s32 i = 8; i < 16; i++) {
                 mUnk_25fc[i].mUnk_00->Disable();
@@ -326,7 +326,7 @@ s32 CReleaseScene::func_v2() {
         if (mUnk_14 == 0) {
             for (s32 i = 0; i < mUnk_18; i++) {
                 if (mUnk_24[i] > 0) {
-                    data_020bd32c.func_0205ca38(mUnk_24[i]);
+                    gSaveData.RemovePartyPokemon(mUnk_24[i]);
                     mUnk_24[i] = -1;
                     mUnk_44[i] = -1;
                     mUnk_25fc[i].mUnk_00->Disable();
@@ -352,7 +352,7 @@ s32 CReleaseScene::func_v2() {
         if (mUnk_18 == 8) {
             return SCENE_ID_FIELD;
         }
-        data_020bd32c.func_0205c4b0(0, 1);
+        gSaveData.SetSceneArg(0, 1);
         return SCENE_ID_FIELD_MENU;
     }
     return -2;
@@ -414,8 +414,8 @@ void CReleaseScene::func_ov002_0211734c() {
         return;
     }
     do {
-        v3 = data_020bd32c.func_0205cc5c(v2, -1);
-        data_020bd32c.func_0205ccf0(v2, -1);
+        v3 = gSaveData.GetPartyPokemonId(v2, -1);
+        gSaveData.GetPartyObjectId(v2, -1);
         if (v3 < 0) {
             return;
         }
@@ -431,7 +431,7 @@ void CReleaseScene::func_ov002_021173e8() {
     v1 = 0;
     mUnk_1c = v1;
     do {
-        if (data_020bd32c.func_0205cc5c(v1, -1) < 0) {
+        if (gSaveData.GetPartyPokemonId(v1, -1) < 0) {
             return;
         }
         v1++;
@@ -518,7 +518,7 @@ void CReleaseScene::func_ov002_021175d4() {
                 mUnk_20++;
                 func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);
                 b1->StartSeqArc(0xde);
-                mUnk_24[v3] = data_020bd32c.func_0205ccf0(v5, -1);
+                mUnk_24[v3] = gSaveData.GetPartyObjectId(v5, -1);
                 mUnk_25fc[v3 + 8].mUnk_00->Enable();
                 mUnk_25fc[16].mUnk_00->Enable();
                 func_ov002_02117838_inline(this, 0);

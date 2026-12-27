@@ -189,15 +189,15 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
                             if (a1->mUnk_1d0 < 0) {
                                 a1->mUnk_1d0 = SCENE_ID_FIELD;
                             }
-                            data_020bd32c.func_0205eb48();
+                            gSaveData.NopSaveData();
                             break;
                         case 1:
-                            data_020bd32c.func_0205bd10();
+                            gSaveData.ResetSaveData();
                             gSoundManager.ResetSavedStates();
                             if (a1->mUnk_1d0 < 0) {
                                 a1->mUnk_1d0 = SCENE_ID_PLAYER_SELECT;
                             }
-                            data_020bd32c.func_0205eb48();
+                            gSaveData.NopSaveData();
                             break;
                         case 2:
                             if (a1->mUnk_1d0 < 0) {

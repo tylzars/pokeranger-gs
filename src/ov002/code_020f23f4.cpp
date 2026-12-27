@@ -51,7 +51,7 @@ void CFieldTargetObjectSplinterFloor::func_ov002_020f246c(CFieldContext *a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 0:
-            v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;
+            v2 = gSaveData.GetSaveValue_inline()->mUnk_1df4;
             if (v2 < mUnk_864) {
                 return;
             }
@@ -68,14 +68,14 @@ void CFieldTargetObjectSplinterFloor::func_ov002_020f246c(CFieldContext *a1) {
             if (func_ov002_020f255c() < mUnk_92c) {
                 return;
             }
-            mUnk_924 = data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;
+            mUnk_924 = gSaveData.GetSaveValue_inline()->mUnk_1df4;
             func_v53(1, 0x1e0);
             return;
     }
 }
 
 s32 CFieldTargetObjectSplinterFloor::func_ov002_020f255c() {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 - mUnk_924;
+    return gSaveData.GetSaveValue_inline()->mUnk_1df4 - mUnk_924;
 }
 
 static inline BOOL func_ov002_020f2584_inline(CFieldTargetObject *a0, Vec2 *p) {
@@ -129,7 +129,7 @@ void CFieldTargetObjectSplinterFloor::func_v39() {
 s32 CFieldTargetObjectSplinterFloor::func_ov002_020f2734() {
     u32 v1, v2, v3;
     v1 = mUnk_864;
-    v2 = data_020bd32c.func_0205c3a4_inline8()->mUnk_1df4;
+    v2 = gSaveData.GetSaveValue_inline8()->mUnk_1df4;
     if (v2 > v1) {
         v3 = (v2 - v1) % mUnk_92c;
         mUnk_924 = v2 - v3;

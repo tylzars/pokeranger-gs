@@ -197,13 +197,13 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d29ec() {
 }
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d2b34() {
-    Unk020bd32c *gd32c = &data_020bd32c;
+    SaveData *gd32c = &gSaveData;
     s32 v1;
 
     v1 = 0;
     mUnk_23e8 = v1;
     for (; v1 < mUnk_23e0; v1++) {
-        if (gd32c->func_0205e1b0(v1) >= 3) {
+        if (gd32c->GetMultiQuestState(v1) >= 3) {
             mUnk_23d8[1][mUnk_23e8] = v1;
             *(&mUnk_23e8) = *(&mUnk_23e8) + 1;
         }
@@ -219,7 +219,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2ba4() {
         return;
     }
     do {
-        if (data_020bd32c.func_0205d6e8(v1) != 0) {
+        if (gSaveData.GetDictionaryEntryState(v1) != 0) {
             mUnk_23d8[0][mUnk_23e4[0]] = v1;
             *(&mUnk_23e4[0]) = *(&mUnk_23e4[0]) + 1;
         }
@@ -229,7 +229,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2ba4() {
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
     s32 v1;
-    class Unk020bd32c *v2;
+    class SaveData *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -237,12 +237,12 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
 
     mUnk_10.ClearLabelArea(0, 0xb, 0, 0, a1 << 4, 0xb0, 0x10);
     v1 = mUnk_23cc;
-    v2 = &data_020bd32c;
+    v2 = &gSaveData;
     if (a2 < mUnk_23e4[v1]) {
         switch (v1) {
             case 0:
                 v3 = mUnk_23d8[v1][a2];
-                v4 = v2->func_0205d6e8(v3) == 2;
+                v4 = v2->GetDictionaryEntryState(v3) == 2;
                 if (v4 != 0) {
                     mUnk_10.QueueScreenCopy(0, a1);
                 } else {
@@ -252,7 +252,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
                 break;
             case 1:
                 v5 = mUnk_23d8[v1][a2];
-                v6 = v2->func_0205d614(v5) == 2;
+                v6 = v2->GetDictionaryQuestState(v5) == 2;
                 if (v6 != 0) {
                     mUnk_10.QueueScreenCopy(0, a1);
                 } else {
@@ -551,10 +551,10 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3668(s32 a1) {
             mUnk_23f4 = mUnk_23d8[v3][mUnk_23d0[v3]];
             func_ov026_020d38ac();
             if (mUnk_23cc == 0) {
-                data_020bd32c.func_0205d660(mUnk_23f4, 2);
+                gSaveData.SetDictionaryEntryState(mUnk_23f4, 2);
                 return;
             }
-            data_020bd32c.func_0205d58c(mUnk_23f4, 2);
+            gSaveData.SetDictionaryQuestState(mUnk_23f4, 2);
             break;
     }
 }

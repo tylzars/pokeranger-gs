@@ -42,8 +42,8 @@ void CSignMemoRegisterState::func_v0(CSignMemoContext *param_1) {
     CActor *v2;
 
     CSignMemoInputState::func_v0(param_1);
-    param_1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
-    data_020bd32c.func_0205c43c(0xf, data_ov030_020d5ed0.func_ov030_020d0a58(param_1->mUnk_9c));
+    param_1->mUnk_9c = gSaveData.GetSaveValue(0x1d);
+    gSaveData.SetSaveValue(0xf, data_ov030_020d5ed0.func_ov030_020d0a58(param_1->mUnk_9c));
     v2 = mUnk_10.GetActor(1);
     v2->Disable();
     func_ov030_020d4cf4();

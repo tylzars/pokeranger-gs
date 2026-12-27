@@ -240,7 +240,7 @@ void CDemoContext::func_ov028_020d2924(s32 a1, s32 a2, s32 a3) {
     if (a2 == 1) {
         v1->StartErase(a1);
     } else {
-        data_020bd32c.func_0205bd10();
+        gSaveData.ResetSaveData();
         gSoundManager.ResetSavedStates();
         v1->StartFullLoad(a1);
     }

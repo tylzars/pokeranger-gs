@@ -82,7 +82,7 @@ void SignRecognizer::Update() {
         mIsDrawing = TRUE;
         mPatternIndex = -1;
         mScore = 0;
-        if (data_020bd32c.func_0205c3a4(9) != 0 && mIsMemoMode == FALSE) {
+        if (gSaveData.GetSaveValue(9) != 0 && mIsMemoMode == FALSE) {
             mHoldStatus = SIGN_HOLD_COUNTING;
             mHoldFrames = 0;
         }
@@ -262,13 +262,13 @@ void SignRecognizer::RejectDisallowedPattern() {
     s32 fifthMask;
     s32 patternIndex;
 
-    firstMask = data_020bd32c.func_0205c3a4(0xb);
-    secondMask = data_020bd32c.func_0205c3a4(0x11);
-    saveValue = data_020bd32c.func_0205c3a4(0xf);
-    otherValue = data_020bd32c.func_0205c3a4(0x10);
-    thirdMask = data_020bd32c.func_0205c3a4(0x12);
-    fourthMask = data_020bd32c.func_0205c3a4(0x13);
-    fifthMask = data_020bd32c.func_0205c3a4(0x1e);
+    firstMask = gSaveData.GetSaveValue(0xb);
+    secondMask = gSaveData.GetSaveValue(0x11);
+    saveValue = gSaveData.GetSaveValue(0xf);
+    otherValue = gSaveData.GetSaveValue(0x10);
+    thirdMask = gSaveData.GetSaveValue(0x12);
+    fourthMask = gSaveData.GetSaveValue(0x13);
+    fifthMask = gSaveData.GetSaveValue(0x1e);
     patternIndex = mPatternIndex;
     if (patternIndex == -1) {
         return;

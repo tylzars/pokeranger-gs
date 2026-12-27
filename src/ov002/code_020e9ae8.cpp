@@ -76,7 +76,7 @@ void CFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     if ((mUnk_130 & 1) == 0) {
         return;
     }
-    if (a2->mUnk_85c == 0x6b && data_020bd32c.func_0205c3a4_inline()->mUnk_00_1 != 0) {
+    if (a2->mUnk_85c == 0x6b && gSaveData.GetSaveValue_inline()->mUnk_00_1 != 0) {
         if (mUnk_134 < 0x1fa) {
             mUnk_134 = 0x1fa;
             a2->func_ov002_020fa110();

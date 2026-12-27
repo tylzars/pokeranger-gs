@@ -217,7 +217,7 @@ void CMultiPlayQuestFailureScene::func_v22() {
             }
             v4 = v1->GetPlayerName(v3);
             v5 = mUnk_2398->GetMessage(0x10000ef, 1);
-            switch (data_020bd32c.func_0205eb40()) {
+            switch (gSaveData.GetLanguage()) {
                 case 2:
                 case 4:
                 case 5:

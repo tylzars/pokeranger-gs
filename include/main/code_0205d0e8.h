@@ -2,20 +2,20 @@
 
 #include "types.h"
 
-class Unk020bd32c;
-struct Unkov003_020e2fa4X;
+class SaveData;
+struct LevelRow;
 
-struct Unkov003_020e2fa4X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
+struct LevelRow {
+    /* 0 */ s32 mPointsNeeded;
+    /* 4 */ u16 mGaugeMax;
     /* 6 */ u16 mUnk_06;
     /* 8 */ s32 pad_08[9];
 };
 
-extern const u8 data_0209c51c[];
+extern const u8 gCustomUpgradeLimits[];
 extern class UnkStruct_020bd41c data_020bd41c;
 
-void func_0205d1cc(Unk020bd32c *a0, s32 a1);
-void func_0205d234(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3);
-s32 func_0205d9e8(Unk020bd32c *a0, u32 a1);
-void func_0205da18(Unk020bd32c *a0, u32 a1, s32 a2);
+void SetMapStateStored(SaveData *save, s32 mapId);
+void SetTargetObjectState(SaveData *save, s32 mapId, s32 target, s32 state);
+s32 GetCaptureCount(SaveData *save, u32 number);
+void SetCaptureCount(SaveData *save, u32 number, s32 count);

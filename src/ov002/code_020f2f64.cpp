@@ -59,7 +59,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 0:
-            v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;
+            v2 = gSaveData.GetSaveValue_inline()->mUnk_1df4;
             if (v2 < mUnk_864) {
                 return;
             }
@@ -88,7 +88,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
             if (func_ov002_020f3160() < mUnk_92c) {
                 return;
             }
-            mUnk_924 = data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;
+            mUnk_924 = gSaveData.GetSaveValue_inline()->mUnk_1df4;
             func_ov002_020f331c(0x2c, 0x1e);
             func_v53(1, -1);
             break;
@@ -96,7 +96,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
 }
 
 s32 CFieldTargetObjectElectricFloor::func_ov002_020f3160() {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 - mUnk_924;
+    return gSaveData.GetSaveValue_inline()->mUnk_1df4 - mUnk_924;
 }
 
 struct RRect_150 {
@@ -188,7 +188,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f33a4() {
     u32 v4;
 
     v1 = mUnk_864;
-    v2 = data_020bd32c.func_0205c3a4_inline8()->mUnk_1df4;
+    v2 = gSaveData.GetSaveValue_inline8()->mUnk_1df4;
     if (v2 > v1) {
         v3 = (v2 - v1) % mUnk_92c;
         mUnk_924 = v2 - v3;

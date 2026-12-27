@@ -4,10 +4,10 @@
 #include "types.h"
 
 class CFieldMapDataManage;
-class Unk020bd32c;
+class SaveData;
 
 extern CFieldMapDataManage gFieldMapDataManage;
 
-s32 func_0205c90c(void *a0, s32 a1, s32 a2);
-s32 func_0205ce7c(Unk020bd32c *a0, s32 a1);
-void func_0205cfc8(Unk020bd32c *a0, s32 a1, const struct Vec2 *a2);
+BOOL RemovePartyPokemonAt(void *save, s32 position, s32 party);
+BOOL RemovePartyNpc(SaveData *save, s32 objectId);
+void SetStoredTargetObjectPosition(SaveData *save, s32 index, const struct Vec2 *position);

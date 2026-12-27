@@ -43,7 +43,7 @@ void UnkStruct_0206003c::func_0205f88c() {
         mUnk_04[i] = -1;
     }
     for (s32 i = 0; i < 8; i++) {
-        mUnk_24[i] = data_020bd32c.func_0205cc5c(i, -1);
+        mUnk_24[i] = gSaveData.GetPartyPokemonId(i, -1);
         if (mUnk_24[i] < 0) {
             break;
         }
@@ -53,9 +53,9 @@ void UnkStruct_0206003c::func_0205f88c() {
         mUnk_64[i] = w->mUnk_30;
         mUnk_84[i] = w->mUnk_31;
         mUnk_a4[i] = w->mUnk_32;
-        if (data_020bd32c.func_0205ccf0(i, -1) == 0x58010fff ||
-            ((data_020bd32c.func_0205ccf0(i, -1) >> 16) & 0xfff) == 0x801 ||
-            ((data_020bd32c.func_0205ccf0(i, -1) >> 16) & 0xfff) == 0x803) {
+        if (gSaveData.GetPartyObjectId(i, -1) == 0x58010fff ||
+            ((gSaveData.GetPartyObjectId(i, -1) >> 16) & 0xfff) == 0x801 ||
+            ((gSaveData.GetPartyObjectId(i, -1) >> 16) & 0xfff) == 0x803) {
             mUnk_c4[i] = 1;
         } else {
             mUnk_c4[i] = 0;
@@ -241,7 +241,7 @@ void UnkStruct_020601cc::func_0206038c() {
         func_02060bfc();
         return;
     }
-    mUnk_14 = data_020bd32c.func_0205c418(0);
+    mUnk_14 = gSaveData.GetSceneArg(0);
     func_02060b20();
     mUnk_00->StartLoadMenu(1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
     mUnk_04 = 0;

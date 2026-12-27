@@ -55,7 +55,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
         case 0:
             gSoundManager.func_02021d3c(0xe7);
             mUnk_58 = 0x761;
-            v6 = data_020bd32c.func_0205c3a4_inline2() != 0 ? 0x6ae : 0x6a3;
+            v6 = gSaveData.GetSaveValue_inline2() != 0 ? 0x6ae : 0x6a3;
             mUnk_5c = v6;
             mUnk_60 = 0x9de;
             mUnk_69 = 0x12;
@@ -67,7 +67,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
         case 1:
             gSoundManager.func_02021d3c(0xe6);
             mUnk_58 = 0x766;
-            v8 = data_020bd32c.func_0205c3a4_inline2() != 0 ? 0x6af : 0x6a4;
+            v8 = gSaveData.GetSaveValue_inline2() != 0 ? 0x6af : 0x6a4;
             mUnk_5c = v8;
             mUnk_60 = 0x9df;
             mUnk_69 = 6;
@@ -78,7 +78,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
         case 2:
             gSoundManager.func_02021d3c(0xe8);
             mUnk_58 = 0x767;
-            v9 = data_020bd32c.func_0205c3a4_inline2() != 0 ? 0x6b0 : 0x6a5;
+            v9 = gSaveData.GetSaveValue_inline2() != 0 ? 0x6b0 : 0x6a5;
             mUnk_5c = v9;
             mUnk_60 = 0x9e0;
             mUnk_69 = 0xa;
@@ -99,9 +99,9 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
     v10 = v7->mUnk_4e << 0xc;
     mUnk_64 = v10 / 0x40;
     param_1->func_v11(-1)->mUnk_83c = v3;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2e = v3;
+    gSaveData.GetSaveValue_inline()->mUnk_2e = v3;
     param_1->func_v11(-1)->mUnk_844 = v5;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_30 = v5;
+    gSaveData.GetSaveValue_inline()->mUnk_30 = v5;
 }
 
 void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {

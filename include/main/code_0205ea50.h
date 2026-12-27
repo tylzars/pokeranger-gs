@@ -5,10 +5,10 @@
 #include "types.h"
 struct Unk020bd358;
 
-class Unk020bd32c;
+class SaveData;
 struct Unk0205f4b0;
 class MenuManager;
-struct Unkov003_020e2fa4X;
+struct LevelRow;
 
 struct Unk0205f2b4 {
     /* 00 */ u16 mUnk_00;
@@ -55,7 +55,7 @@ extern u8 data_020a8c80[];
 extern class UnkStruct_020bd3f4 data_020bd3f4;
 extern class UnkStruct_020bd4e8 data_020bd4e8;
 
-void func_0205ea50(Unk020bd32c *a0, s32 a1);
+void SetMultiPlayLevelPoints(SaveData *save, s32 points);
 void func_0205eb50(void);
 s32 func_0205eb90(void);
 void func_0205f0d0(u8 *a0);

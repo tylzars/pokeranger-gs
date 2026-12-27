@@ -633,24 +633,24 @@ void CFieldWildPokemon::func_v36(s32 a1) {
 }
 
 s32 CFieldWildPokemon::func_ov002_020ff2dc() {
-    Unk020bd32c *v1;
+    SaveData *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = (&data_020bd32c);
+    v1 = (&gSaveData);
     v2 = mUnk_08;
     v3 = 1;
-    if ((v1->mUnk_00->mUnk_1ce8[v1->mUnk_04] & (1 << (u16) v2)) == 0) {
+    if ((v1->mBlock->mUnk_1ce8[v1->mWordOffset] & (1 << (u16) v2)) == 0) {
         v3 = 0;
     }
     if (v3 != 0) {
         return 1;
     }
     for (v4 = 0; v4 < 4; v4++) {
-        for (v5 = 0; v5 < v1->func_0205cbb4(v4); v5++) {
-            if (v2 == v1->func_0205ccf0(v5, v4)) {
+        for (v5 = 0; v5 < v1->GetPartyCount(v4); v5++) {
+            if (v2 == v1->GetPartyObjectId(v5, v4)) {
                 return 1;
             }
         }
@@ -666,7 +666,7 @@ void CFieldWildPokemon::func_ov002_020ff388() {
         return;
     }
     v1->Disable();
-    data_020bd32c.func_0205d2ec(((u32) v1->mUnk_08 >> 16) & 0xfff, (u16) v1->mUnk_08, 1);
+    gSaveData.SetTargetObjectDisabled(((u32) v1->mUnk_08 >> 16) & 0xfff, (u16) v1->mUnk_08, 1);
 }
 
 void CFieldWildPokemon::func_ov002_020ff3d0() {
@@ -681,7 +681,7 @@ void CFieldWildPokemon::func_ov002_020ff3d0() {
     }
     v1->Enable();
     v1->SetPosition(GetPosition());
-    data_020bd32c.func_0205d2ec(((u32) v1->mUnk_08 >> 16) & 0xfff, (u16) v1->mUnk_08, 0);
+    gSaveData.SetTargetObjectDisabled(((u32) v1->mUnk_08 >> 16) & 0xfff, (u16) v1->mUnk_08, 0);
 }
 
 static inline u32 IndexOf020ff450(CFieldActorManage *m, CActor *a) {

@@ -110,10 +110,10 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     v1 = func_ov003_020ffa44(this);
     v2 = gPlayerGauge->mMapLocation;
     if (v2 && func_ov003_020d40fc() == 0) {
-        v2->mUnk_520 = 1;
-        v2->mUnk_51c = v1->mAreaMap.mAreaCount;
-        v2->mUnk_51d = v1->GetAid();
-        v2->mUnk_521 = v1->mAreaMap.mLockedExitArea;
+        v2->mVisible = TRUE;
+        v2->mAreaCount = v1->mAreaMap.mAreaCount;
+        v2->mOwnAid = v1->GetAid();
+        v2->mLockedExitArea = v1->mAreaMap.mLockedExitArea;
     }
     if (func_ov003_020d40fc() != 0) {
         gCommuData.mIsTimerRunning = 1;

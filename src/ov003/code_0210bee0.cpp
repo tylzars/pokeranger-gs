@@ -84,13 +84,13 @@ CSkyPlayer::CSkyPlayer()
     mUnk_27c = 0;
     mDrawImp.mPolygonId = 1;
     mUnk_1f4 = 0x7000;
-    mUnk_2b0 = data_020bd32c.func_0205d7a0();
-    mUnk_2ac = data_020bd32c.func_0205c3a4_inline4();
+    mUnk_2b0 = gSaveData.GetGaugeMax();
+    mUnk_2ac = gSaveData.GetSaveValue_inline4();
     if (mUnk_2ac > mUnk_2b0) {
         mUnk_2ac = mUnk_2b0;
     }
-    mUnk_2b4 = data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
-    mUnk_2b8 = data_020bd32c.func_0205d7fc();
+    mUnk_2b4 = gSaveData.GetSaveValue_inline()->mUnk_3e;
+    mUnk_2b8 = gSaveData.GetSecondGaugeMax();
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0xc00;
     mUnk_280.x = 0;

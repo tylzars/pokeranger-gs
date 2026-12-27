@@ -693,7 +693,7 @@ void CSkyContext::func_ov003_02101ba4() {
     if (v1 <= 0) {
         return;
     }
-    data_020bd32c.func_0205d3ac(v1 & 0xff);
+    gSaveData.SetGaugeValue(v1 & 0xff);
 }
 
 void CSkyContext::func_ov003_02101bc8() {

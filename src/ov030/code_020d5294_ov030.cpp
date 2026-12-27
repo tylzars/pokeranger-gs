@@ -34,7 +34,7 @@ void CSignMemoWindow::func_ov030_020d5294(s32 a1, s32 a2, s32 a3) {
 
     v1 = data_ov030_020d5ed0.func_ov030_020d0968(a3);
     if (v1 == 0) {
-        v1 = data_020bd32c.func_0205e3b0();
+        v1 = gSaveData.GetMultiPartnerPokemonId();
     }
     v2 = data_020bd37c.func_0205f25c(v1);
     mUnk_c3c = a3;

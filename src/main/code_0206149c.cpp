@@ -103,16 +103,16 @@ s32 data_020bd518;
 #include "main/scene_ids.h"
 s32 CSkyToFieldScene::func_v2() {
     const struct Unk0209c53c *e = &data_0209c53c[*&data_020bd518];
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = e->mUnk_00;
+    gSaveData.GetSaveValue_inline()->mUnk_2c = e->mUnk_00;
     Vec2 p;
     p.mX = e->mUnk_04 << 0xc;
     p.mY = e->mUnk_08 << 0xc;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_24 = p;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
+    gSaveData.GetSaveValue_inline()->mUnk_24 = p;
+    gSaveData.GetSaveValue_inline()->mUnk_2f = 0;
     if (e->mUnk_0c != 0) {
-        data_020bd32c.func_0205c4d4((char *) e->mUnk_0c, 1);
+        gSaveData.SetNextScriptFunction((char *) e->mUnk_0c, 1);
     } else {
-        data_020bd32c.func_0205c5c8();
+        gSaveData.ClearNextScriptFunction();
     }
     return SCENE_ID_FIELD;
 }

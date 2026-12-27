@@ -339,7 +339,7 @@ s32 func_ov003_021024f0(s32 *a0) {
 }
 
 s32 func_ov003_02102524(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 & 0xff;
+    return gSaveData.GetSaveValue_inline()->mUnk_00_0 & 0xff;
 }
 
 s32 func_ov003_02102548(UnkS32x7 *a0) {
@@ -738,19 +738,19 @@ s32 func_ov003_02102d48(Vec2 *a0) {
 }
 
 s32 func_ov003_02102dac(s32 *a0) {
-    data_020bd32c.func_0205db50(*a0 & 0xff);
+    gSaveData.AddPokePortId(*a0 & 0xff);
     return 0;
 }
 
 s32 func_ov003_02102dcc(s32 *a0) {
     s32 v1;
-    Unk020bd32c *v2;
+    SaveData *v2;
     s32 v3;
 
     v1 = *a0 & 0xff;
-    v2 = &data_020bd32c;
-    for (v3 = 0; v3 < v2->func_0205dd9c(); v3++) {
-        if (v1 == v2->func_0205de10(v3)) {
+    v2 = &gSaveData;
+    for (v3 = 0; v3 < v2->GetAllPokePortIdCount(); v3++) {
+        if (v1 == v2->GetAllPokePortId(v3)) {
             return 1;
         }
     }

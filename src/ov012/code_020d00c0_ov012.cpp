@@ -44,7 +44,7 @@
 
 CSubMap002Scene::CSubMap002Scene() {
     gSoundManager.func_02021d7c();
-    mUnk_2454 = data_020bd32c.func_0205c418(0);
+    mUnk_2454 = gSaveData.GetSceneArg(0);
     if (mUnk_2454 == 0) {
         func_020612e0(&mUnk_2474, &mUnk_14);
     } else {
@@ -130,12 +130,12 @@ void CSubMap002Scene::LoadResource() {
     v1->FindOrLoad(0x100010a);
     mUnk_14.Init(1, 0);
     mUnk_14.StartLoadMenu(0, 0x137c, 0x2220, 0x3000, 0, 1, 0);
-    mUnk_23b8 = data_020bd32c.func_0205c3a4(1);
-    mUnk_23bc = data_020bd32c.func_0205c3a4(2);
-    mUnk_23c0 = data_020bd32c.func_0205c3a4(3);
-    mUnk_23c4 = data_020bd32c.func_0205c3a4(4);
+    mUnk_23b8 = gSaveData.GetSaveValue(1);
+    mUnk_23bc = gSaveData.GetSaveValue(2);
+    mUnk_23c0 = gSaveData.GetSaveValue(3);
+    mUnk_23c4 = gSaveData.GetSaveValue(4);
     for (s32 v2 = 0; v2 < 35; v2++) {
-        mUnk_23c8[v2] = data_020bd32c.func_0205c3a4_inline()->mUnk_1830[v2];
+        mUnk_23c8[v2] = gSaveData.GetSaveValue_inline()->mUnk_1830[v2];
     }
     s32 v3[7] = {2, 6, 4, 6, 4, 6, 6};
     for (s32 v4 = 0; v4 < 7; v4++) {
@@ -154,7 +154,7 @@ void CSubMap002Scene::LoadResource() {
     mUnk_14.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
     s32 v8[7] = {4, 5, 6, 8, 7, 9, 10};
-    u16 v9 = data_020bd32c.func_0205c3a4_inline()->mUnk_2c;
+    u16 v9 = gSaveData.GetSaveValue_inline()->mUnk_2c;
     s32 v10 = gFieldMapDataManage.GetRow(v9)->mUnk_1c;
     s32 v16 = gFieldMapDataManage.GetRow(v9)->mUnk_1a;
     if (v10 >= 21 && v10 <= 27) {
@@ -163,7 +163,7 @@ void CSubMap002Scene::LoadResource() {
         s32 v19 = mUnk_14.GetComponentY(0, v17);
         mUnk_14.SetComponentPosition(0, 14, v18, v19);
         mUnk_14.SetButtonVisible(0, 14, 1);
-        if (data_020bd32c.func_0205c3a4_inline2() == 1) {
+        if (gSaveData.GetSaveValue_inline2() == 1) {
             mUnk_14.SetButtonAnimation(0, 14, 1);
         }
         mUnk_14.PrintLabelText(0, 12, v1->GetMessage(0x100010a, v16), 52, 6, 7, 1, 0);
@@ -178,7 +178,7 @@ void CSubMap002Scene::LoadResource() {
         mUnk_2474.func_0206149c(1);
     } else {
         data_020bd444.func_0205f40c();
-        if (data_020bd32c.func_0205c3a4(37) == 1) {
+        if (gSaveData.GetSaveValue(37) == 1) {
             data_020bd444.func_0205f41c(0x9b6);
         } else {
             data_020bd444.func_0205f41c(0x9b5);
@@ -190,7 +190,7 @@ void CSubMap002Scene::LoadResource() {
         v1->FindOrLoad(0x1000109);
         v1->FindOrLoad(0x100003d);
         mUnk_2514.func_0206038c();
-        s32 v11 = data_020bd32c.func_0205c418(5);
+        s32 v11 = gSaveData.GetSceneArg(5);
         mUnk_2514.func_02060640();
         mUnk_2514.func_02060750(v11);
         mUnk_2514.func_0206084c();

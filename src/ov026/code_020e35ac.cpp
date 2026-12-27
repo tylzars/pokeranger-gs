@@ -456,7 +456,7 @@ void CMultiPlayTradeScene::func_ov026_020e4974() {
     v1 = 0;
     if (func_ov026_020d1f34(&mUnk_24b8) > 0) {
         do {
-            v3 = data_020bd32c.func_0205dff8(func_02062858(func_ov026_020d1f3c(&mUnk_24b8, v1))) == 0;
+            v3 = gSaveData.IsMultiPartnerUnlocked(func_02062858(func_ov026_020d1f3c(&mUnk_24b8, v1))) == 0;
             mUnk_10.SetButtonVisible(0, v1 + 0x2c, v3);
             v1++;
         } while (v1 < func_ov026_020d1f34(&mUnk_24b8));

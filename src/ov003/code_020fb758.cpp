@@ -57,9 +57,9 @@ void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     COBJText *v2;
 
     mUnk_0c = &p1->mUnk_8c;
-    data_020bd32c.func_0205c4b0(0, (s16) mUnk_0c->mUnk_00[0]);
-    data_020bd32c.func_0205c4b0(1, -0x100);
-    data_020bd32c.func_0205c4b0(2, (s16) (u16) p1->mUnk_60.func_ov003_020d52bc());
+    gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[0]);
+    gSaveData.SetSceneArg(1, -0x100);
+    gSaveData.SetSceneArg(2, (s16) (u16) p1->mUnk_60.func_ov003_020d52bc());
     p1->mUnk_08->func_ov003_020d5c00(4);
     LoadBinaryFile(&mUnk_1c.mCellFile, 0xa55);
     LoadBinaryFile(&mUnk_1c.mAnimFile, 0xa56);
@@ -129,9 +129,9 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
         case 3:
             if (gMessageWindow.IsMessageActive() == 0) {
                 if (mUnk_10 < mUnk_0c->mUnk_20) {
-                    data_020bd32c.func_0205c4b0(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
-                    data_020bd32c.func_0205c4b0(1, -0x100);
-                    data_020bd32c.func_0205c4b0(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
+                    gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
+                    gSaveData.SetSceneArg(1, -0x100);
+                    gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
                     a1->mUnk_08->func_ov003_020d5c54(4);
                     mUnk_10++;
                     func_ov003_020fb8a8_inline(4);
@@ -151,9 +151,9 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 }
                 if (a1->func_ov003_020d4110() != 0) {
                     if (mUnk_10 < mUnk_0c->mUnk_20) {
-                        data_020bd32c.func_0205c4b0(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
-                        data_020bd32c.func_0205c4b0(1, -0x100);
-                        data_020bd32c.func_0205c4b0(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
+                        gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
+                        gSaveData.SetSceneArg(1, -0x100);
+                        gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
                         a1->mUnk_08->func_ov003_020d5c54(4);
                         mUnk_14 = 0;
                         mUnk_10++;

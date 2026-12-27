@@ -115,7 +115,7 @@ void CCommuWaitingRoom::InitGraphics() {
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     v1 = gCommuDataManager;
-    v1->SetPlayerName(v1->GetAid(), data_020bd32c.func_0205c3a4_inline()->mUnk_04);
+    v1->SetPlayerName(v1->GetAid(), gSaveData.GetSaveValue_inline()->mUnk_04);
     gCommuData.mClearTimeLeft = -1;
 }
 

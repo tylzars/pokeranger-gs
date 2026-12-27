@@ -392,7 +392,7 @@ enum Unkov003_02108ee0Stage {
 void CSkyMenuState::func_ov003_02108ee0() {
     Unkov003_0211617c *a = data_ov003_02123148->mUnk_2228;
 
-    Unk020bd32c *d = &data_020bd32c;
+    SaveData *d = &gSaveData;
 
     mUnk_0c = 0;
     for (s32 i = 0; i < a->mUnk_00; i++) {
@@ -404,9 +404,9 @@ void CSkyMenuState::func_ov003_02108ee0() {
 
             c = func_ov003_0210beb8(&data_ov003_02126308, b);
 
-            if (c->mUnk_0a != 0x20 || d->func_0205c3a4(0x24)) {
+            if (c->mUnk_0a != 0x20 || d->GetSaveValue(0x24)) {
                 Unkov003_02108ee0Stage k = (Unkov003_02108ee0Stage) c->mUnk_0a;
-                if (d->func_0205c3a4_inline()->mUnk_1830[k] == 1) {
+                if (d->GetSaveValue_inline()->mUnk_1830[k] == 1) {
                     mUnk_10[mUnk_0c].mUnk_00 = b;
                     mUnk_10[mUnk_0c].mUnk_04 = c->mUnk_00;
                     mUnk_10[mUnk_0c].mUnk_08 = e->mUnk_24;

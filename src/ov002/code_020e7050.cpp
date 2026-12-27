@@ -69,7 +69,7 @@
 #include "ov002/code_021006d4.h"
 
 void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
-    Unk020bd32c *v1;
+    SaveData *v1;
     s32 v2;
     s32 v3;
     CFieldPlayer *v4;
@@ -77,18 +77,18 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
     Vec2 *v6;
 
     func_ov002_020f6224(&mUnk_0c);
-    v1 = &data_020bd32c;
-    mUnk_50 = v1->func_0205e3b0();
+    v1 = &gSaveData;
+    mUnk_50 = v1->GetMultiPartnerPokemonId();
     v2 = 0;
     v3 = 0;
-    if (v1->func_0205cbb4(v2) > 0) {
+    if (v1->GetPartyCount(v2) > 0) {
         do {
-            if (v1->func_0205ccf0(v3, 0) == 0x58010fff) {
+            if (v1->GetPartyObjectId(v3, 0) == 0x58010fff) {
                 v2 = 1;
                 break;
             }
             v3++;
-        } while (v3 < v1->func_0205cbb4(0));
+        } while (v3 < v1->GetPartyCount(0));
     }
     param_1->mUnk_1f64 = 0x4bac7;
     mUnk_04 = 2;
@@ -96,7 +96,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
         mUnk_70 = 0;
     } else if (v1->func_0205e970() != 0) {
         mUnk_70 = 2;
-    } else if (data_020bd32c.func_0205cbb4(-1) >= 7) {
+    } else if (gSaveData.GetPartyCount(-1) >= 7) {
         mUnk_70 = 1;
     } else {
         mUnk_70 = 3;
@@ -137,9 +137,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_64 = a->func_ov002_020da32c();
             if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1e34, c->mUnk_00 + 0x6b7, 3, 12, a->func_ov002_020da130(mUnk_64),
                                             a->func_ov002_020da178(), 0, 0, 0, 0)) {
-                data_020bd32c.func_0205c790(mUnk_50, 0x58010fff, -1);
+                gSaveData.AddPartyPokemon(mUnk_50, 0x58010fff, -1);
                 BOOL e = gSignSceneData.GetSignScore() == 1000;
-                data_020bd32c.func_0205c3a4_inline()->mUnk_00_12 = e;
+                gSaveData.GetSaveValue_inline()->mUnk_00_12 = e;
             }
             mUnk_04 = 1;
             return;
@@ -590,7 +590,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
         case 30:
             a->mUnk_1f18 = 1;
             a->mUnk_1f1c = 0;
-            if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
+            if (gSaveData.GetSaveValue_inline()->mUnk_00_8) {
                 data_ov002_0212981c.func_ov002_020eb058(0, 6);
             } else {
                 data_ov002_0212981c.func_ov002_020eb058(0, 7);

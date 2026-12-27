@@ -62,7 +62,7 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
     v2 = p1->mUnk_21bc;
     switch (v1) {
         case 0:
-            if ((u32) data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 <= mUnk_85c) {
+            if ((u32) gSaveData.GetSaveValue_inline()->mUnk_1df4 <= mUnk_85c) {
                 return;
             }
             mUnk_924 = 0;

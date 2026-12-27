@@ -130,8 +130,8 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
     a1->func_ov002_020da5d4();
 }
 
-static inline u8 func_ov002_020e18b4_inline2(Unk020bd32c *a) {
-    return a->func_0205c3a4_inline()->mUnk_00_0;
+static inline u8 func_ov002_020e18b4_inline2(SaveData *a) {
+    return a->GetSaveValue_inline()->mUnk_00_0;
 }
 
 static inline s32 func_ov002_020e18b4_inline3(CBinaryFileLoadManage *a) {
@@ -144,9 +144,9 @@ static inline s32 func_ov002_020e18b4_inline4(CFieldContext *a, s32 b) {
 
 static inline void func_ov002_020e18b4_inline5(s32 a) {
     if (a) {
-        data_020bd32c.mUnk_08_1 = 1;
+        gSaveData.mUpperPlayerIconVisible = TRUE;
     } else {
-        data_020bd32c.mUnk_08_1 = 0;
+        gSaveData.mUpperPlayerIconVisible = FALSE;
     }
     const CFieldUpper *p = &data_ov002_02129980;
     if (p->mUnk_04 == 1 && p->mUnk_0c) {
@@ -163,8 +163,8 @@ static inline void func_ov002_020e18b4_inline7(s32 a) {
     gBinaryFileLoadManage->SetAsync(a, "BinaryFileLoadManage.h", 0x18a, "");
 }
 
-static inline void func_ov002_020e18b4_inline8(Unk020bd32c *a, u32 b) {
-    a->func_0205c3a4_inline()->mUnk_00_12 = b;
+static inline void func_ov002_020e18b4_inline8(SaveData *a, u32 b) {
+    a->GetSaveValue_inline()->mUnk_00_12 = b;
 }
 
 static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
@@ -172,7 +172,7 @@ static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
     if (a != 0x7fff) {
         *b = p->func_0205f30c(a)->mUnk_00 + 0x82c;
         *c = 3;
-    } else if (!func_ov002_020e18b4_inline2(&data_020bd32c)) {
+    } else if (!func_ov002_020e18b4_inline2(&gSaveData)) {
         *b = 0x6ac;
         *c = 3;
     } else {
@@ -217,7 +217,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 a1->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
                 data_ov002_0212981c.func_ov002_020ea78c(a1->func_v11(-1)->GetPosition());
                 data_ov002_02129858.func_ov002_020eb454(a1->func_v11(-1)->GetPosition());
-                data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
+                gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
                 *&a1->func_v11(-1)->mUnk_83c = -1;
             }
             a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
@@ -288,12 +288,12 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             d = data_020bd3cc.func_0205f30c(mUnk_d0[i])->mUnk_00 + 0x82c;
                             c = 3;
                         } else {
-                            d = func_ov002_020e18b4_inline2(&data_020bd32c) == 0 ? 0x6ac : 0x6a1;
+                            d = func_ov002_020e18b4_inline2(&gSaveData) == 0 ? 0x6ac : 0x6a1;
                             c = 3;
                         }
                         struct ActorData *r = a1->mUnk_1e34.FindOrLoadData(d, c, 12, a1->func_ov002_020da150(i),
                                                                            a1->func_ov002_020da180(i), 0, 0, 0, 0);
-                        data_020bd32c.func_0205cd84(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
+                        gSaveData.SetPartyNpc(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
                         CFieldActor *s = a1->func_ov002_020da1b0(i);
                         s->func_v4();
                         s = (CFieldActor *) data_ov002_02129858.AddActor(s, 0);
@@ -322,7 +322,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         struct ActorData *r =
                             a1->mUnk_1e34.FindOrLoadData(d->mUnk_00 + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
                                                          a1->func_ov002_020da178(), 0, 0, 0, 0);
-                        data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
+                        gSaveData.AddPartyPokemon(mUnk_120[i], mUnk_148[i], -1);
                         CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
                                                ->CActorManage::AddActor(a1->func_ov002_020da190(n), 0);
                         s->func_ov002_020f99b4();
@@ -333,7 +333,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         mUnk_120[i] = -1;
                         mUnk_170 = n << 4 | 0x2000 | i;
                         if (((u32) mUnk_148[i] >> 16 & 0xfff) == 0x803) {
-                            func_ov002_020e18b4_inline8(&data_020bd32c, gSignSceneData.GetSignScore() == 1000);
+                            func_ov002_020e18b4_inline8(&gSaveData, gSignSceneData.GetSignScore() == 1000);
                         }
                         s->SetData(r, a1->func_ov002_020da3fc(n));
                         s->Enable();
@@ -380,7 +380,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         func_ov002_020e18b4_inline9(mUnk_d0[i], &d, &c);
                         mUnk_04.func_ov002_020f6258(&a1->mUnk_1e34, d, c, 12, a1->func_ov002_020da150(i),
                                                     a1->func_ov002_020da180(i), 0, 0, 0, 0);
-                        data_020bd32c.func_0205cd84(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
+                        gSaveData.SetPartyNpc(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
                         mUnk_d0[i] = -1;
                         mUnk_cc = 5;
                         mUnk_170 = i | 0x1000;
@@ -397,7 +397,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             s32 u = a1->func_ov002_020da130(n);
                             mUnk_04.func_ov002_020f6258(&a1->mUnk_1e34, d->mUnk_00 + 0x6b7, 3, 12, u,
                                                         a1->func_ov002_020da178(), 0, 0, 0, 0);
-                            data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
+                            gSaveData.AddPartyPokemon(mUnk_120[i], mUnk_148[i], -1);
                             CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
                                                    ->CActorManage::AddActor(a1->func_ov002_020da190(n), 0);
                             s->func_ov002_020f99b4();
@@ -410,7 +410,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             b = 1;
                             mUnk_170 = n << 4 | 0x2000 | i;
                             if (((u32) mUnk_148[i] >> 16 & 0xfff) == 0x803) {
-                                func_ov002_020e18b4_inline8(&data_020bd32c, gSignSceneData.GetSignScore() == 1000);
+                                func_ov002_020e18b4_inline8(&gSaveData, gSignSceneData.GetSignScore() == 1000);
                             }
                             mUnk_178 = 1;
                             break;
@@ -523,7 +523,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             a1->mUnk_1f64 = 0xc8aff;
             func_ov002_020e18b4_inline5(1);
-            if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
+            if (!gSaveData.GetSaveValue_inline()->mUnk_00_8) {
                 data_ov002_0212981c.func_ov002_020eb058(0, 1);
             }
             return;
@@ -571,15 +571,15 @@ void CFieldAuthoringEventState::func_v3() {}
 
 void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
-    Unk020bd32c *v3;
+    SaveData *v3;
     s32 v4;
-    Unk020bd32c *v6;
+    SaveData *v6;
     s32 v8;
-    Unk020bd32c *v9;
+    SaveData *v9;
     s32 v11;
-    Unk020bd32c *v12;
+    SaveData *v12;
     s32 v14;
-    Unk020bd32c *v16;
+    SaveData *v16;
     s32 v17;
     CUpperScreenBase *v18;
 
@@ -591,29 +591,28 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     a1->mUnk_1ea4.DeleteAllData();
     (a1->func_v11(-1))->SetFacingMode(0, 0);
     a1->mUnk_1f44->func_ov002_02105cac();
-    if ((data_020bd32c.func_0205c3a4(0xb) != 0 || data_020bd32c.func_0205c3a4(0x12) != 0 ||
-         data_020bd32c.func_0205c3a4(0x13) != 0) &&
-        !data_020bd32c.func_0205c3a4_inline()->mUnk_00_5 && *&a1->mUnk_22b8 == 0 &&
-        !data_020bd32c.func_0205c3a4_inline()->mUnk_00_7) {
+    if ((gSaveData.GetSaveValue(0xb) != 0 || gSaveData.GetSaveValue(0x12) != 0 || gSaveData.GetSaveValue(0x13) != 0) &&
+        !gSaveData.GetSaveValue_inline()->mUnk_00_5 && *&a1->mUnk_22b8 == 0 &&
+        !gSaveData.GetSaveValue_inline()->mUnk_00_7) {
         a1->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         a1->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     if (mUnk_3a0_0 != 0) {
-        data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 1;
+        gSaveData.GetSaveValue_inline()->mUnk_00_9 = 1;
     }
     if (mUnk_3a0_1 != 0) {
-        data_020bd32c.func_0205c3a4_inline()->mUnk_00_15 = 1;
+        gSaveData.GetSaveValue_inline()->mUnk_00_15 = 1;
     }
     if (mUnk_3a0_2 != 0) {
-        data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 = 1;
+        gSaveData.GetSaveValue_inline()->mUnk_00_16 = 1;
     }
     CFieldUpper *p = &data_ov002_02129980;
     p->func_ov002_02106860();
-    if (data_020bd32c.mUnk_08 << 0x1e >> 0x1f != 0) {
+    if (gSaveData.mFlags << 0x1e >> 0x1f != 0) {
         return;
     }
-    data_020bd32c.mUnk_08 |= 2;
+    gSaveData.mFlags |= 2;
     if (!p) {
         return;
     }

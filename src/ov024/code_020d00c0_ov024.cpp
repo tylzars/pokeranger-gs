@@ -292,7 +292,7 @@ s32 CPlayerSelectScene::func_v2() {
             break;
         case 8:
             if (GetActor(mUnk_68 + 7)->mAnimPlayer.func_ov003_020efebc_inline() == TRUE) {
-                data_020bd32c.func_0205c260((u8) mUnk_68);
+                gSaveData.SetPlayerSexAndDefaultName((u8) mUnk_68);
                 mUnk_6c = 9;
             }
             break;
@@ -304,7 +304,7 @@ s32 CPlayerSelectScene::func_v2() {
             break;
         case 10:
             if (gScreenFaders.IsFading(0) == 0) {
-                data_020bd32c.func_0205c3a4_inline()->mUnk_32 = 1;
+                gSaveData.GetSaveValue_inline()->mUnk_32 = 1;
                 data_020bd508.func_ov024_020d077c_inline(0, mUnk_68 * 2 + 1, 0x80, 0x60, 1);
                 return SCENE_ID_SKY_GAME;
             }

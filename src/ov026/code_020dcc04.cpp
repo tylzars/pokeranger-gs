@@ -422,7 +422,7 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
         v4 = data_020bd37c.func_0205f25c(a3)->mUnk_3c << 2;
         mUnk_10.ReloadObjFiles(0, mUnk_2488, v4 + 0xe7a, v4 + 0xe79, v4 + 0xe7b, v4 + 0xe7c, 1);
     }
-    switch (data_020bd32c.func_0205eb40()) {
+    switch (gSaveData.GetLanguage()) {
         case 0:
             break;
         case 1:

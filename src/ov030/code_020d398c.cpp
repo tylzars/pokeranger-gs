@@ -88,7 +88,7 @@ void CSignMemoNewState::func_v0(CSignMemoContext *param_1) {
     GX_SetBankForSubOBJ(8);
     GXS_SetVisiblePlane(0x10);
     a0->CSignMemoInputState::func_v0(param_1);
-    data_020bd32c.func_0205c43c(0xf, 0);
+    gSaveData.SetSaveValue(0xf, 0);
     gScreenFaders.StartFadeIn(0, 0xf, 1);
     gScreenFaders.StartFadeIn(1, 0xf, 1);
     a0->mUnk_04 = 1;
@@ -199,7 +199,7 @@ s32 CSignMemoNewState::func_v8(CSignMemoContext *a1) {
 
     a0->mUnk_0c->GetScore();
     v1 = a0->mUnk_3c;
-    v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[v1] != 0;
+    v2 = gSaveData.GetSaveValue_inline()->mUnk_5d0c[v1] != 0;
     if (v2 == 0 && data_ov030_020d5ed0.func_ov030_020d0968(v1) >= 0) {
         return 1;
     }
@@ -245,7 +245,7 @@ void CSignMemoNewState::func_ov030_020d3fa0() {
     v1 = 0;
     v2 = &data_ov030_020d5e30;
     for (v4 = 0; v4 < 0x1f; v4++) {
-        v5 = data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[v4] != 0;
+        v5 = gSaveData.GetSaveValue_inline()->mUnk_5d0c[v4] != 0;
         if (v5 == 1 && data_ov030_020d5ed0.func_ov030_020d0968(v4) >= 0) {
             v1++;
         }

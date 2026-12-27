@@ -93,18 +93,18 @@ void Unkov003_020d4fc0::func_ov003_020d4fc0() {
     if (x >= 1) {
         a0->mUnk_00[4] = 20;
     }
-    Unk020bd32c *d = &data_020bd32c;
+    SaveData *d = &gSaveData;
     s32 n = 0;
     for (s32 i = 0; i < 8; i++) {
         struct Vec2 *e = &p->mUnk_98.mUnk_00[i];
         if (e->mX == 0) {
             break;
         }
-        s32 t = e->mY + func_0205d9e8(d, e->mX);
-        if (func_0205d9e8(d, e->mX) < 100 && t >= 100) {
+        s32 t = e->mY + GetCaptureCount(d, e->mX);
+        if (GetCaptureCount(d, e->mX) < 100 && t >= 100) {
             n = 2;
         }
-        if (func_0205d9e8(d, e->mX) < 10 && t >= 10 && n != 2) {
+        if (GetCaptureCount(d, e->mX) < 10 && t >= 10 && n != 2) {
             n = 1;
         }
     }
@@ -138,7 +138,7 @@ void Unkov003_020d4fc0::func_ov003_020d4fc0() {
         if (e->mX == 0) {
             break;
         }
-        if (data_020bd32c.func_0205dac4(e->mX) != 6) {
+        if (gSaveData.GetBrowserState(e->mX) != 6) {
             a0->mUnk_29++;
         }
     }

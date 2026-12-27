@@ -107,8 +107,8 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     if (mUnk_4c >= 1) {
         if (mUnk_574 == 1) {
             if (mUnk_7a8 != 0) {
-                data_020bd32c.func_0205c4b0(0, (s16) mUnk_7a8->mUnk_85c);
-                data_020bd32c.func_0205c4b0(1, 0);
+                gSaveData.SetSceneArg(0, (s16) mUnk_7a8->mUnk_85c);
+                gSaveData.SetSceneArg(1, 0);
                 a1->mUnk_1f48->mUnk_18 = 1;
                 a1->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
                 mUnk_574 = 0;
@@ -116,7 +116,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
         } else {
             if (mUnk_578 == 1) {
                 if (mUnk_7ac != 0 && mUnk_57c == 0) {
-                    data_020bd32c.func_0205c4b0(0, (s16) mUnk_7ac->mUnk_870);
+                    gSaveData.SetSceneArg(0, (s16) mUnk_7ac->mUnk_870);
                     a1->mUnk_1f48->mUnk_18 = 1;
                     a1->mUnk_1f48->func_ov002_021068a8(2, 0, 1, 0);
                     mUnk_57c = 1;
@@ -905,7 +905,7 @@ void CFieldTargetClearState::func_ov002_020dd59c(CFieldContext *a1) {
         if (v3) {
             v4 = v3->mData;
             a1->func_v13(-1)->func_ov002_020ea54c(v3);
-            data_020bd32c.func_0205ca38(mUnk_78[v1]->mUnk_08);
+            gSaveData.RemovePartyPokemon(mUnk_78[v1]->mUnk_08);
             CActorManage *v2 = &data_ov002_0212981c;
             v2->func_v5(mUnk_78[v1]);
             a1->mUnk_1e34.DeleteData(v4);
@@ -1578,7 +1578,7 @@ s32 CFieldTargetClearState::func_ov002_020de99c(CActor *a1) {
     v1 = a1->mUnk_08;
     v2 = 0;
     for (; v2 < 8;) {
-        if (!(v1 != data_020bd32c.func_0205ccf0(v2, -1))) {
+        if (!(v1 != gSaveData.GetPartyObjectId(v2, -1))) {
             break;
         }
         v2++;

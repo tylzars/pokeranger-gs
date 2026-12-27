@@ -80,7 +80,7 @@ void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
             break;
     }
     mUnk_60 = (v3->mUnk_4e << 12) / 64;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
+    gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
     a1->func_v11(-1)->mUnk_83c = -1;
     mUnk_64 = 0;
     Vec2 b20 = *a1->func_v11(-1)->GetPosition();

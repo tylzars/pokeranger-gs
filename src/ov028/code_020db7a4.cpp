@@ -274,8 +274,8 @@ void Unkov028_020db9d8::func_ov028_020dbf40(char *a1) {
     s32 v1;
     s32 v2;
 
-    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_18c8;
-    v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc;
+    v1 = gSaveData.GetSaveValue_inline()->mUnk_18c8;
+    v2 = gSaveData.GetSaveValue_inline()->mUnk_18cc;
     if (v1 > 0x3e7) {
         v1 = 0x3e7;
         v2 = 0x3b;
@@ -319,7 +319,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
         mUnk_04[1].UnloadCharFile();
         mUnk_04[1].UnloadPaletteFile();
         mUnk_f4[1].mUnk_04.mFiles = &mUnk_04[1];
-        mUnk_f4[1].mUnk_04.SetAnimation(data_020bd32c.func_0205c3a4_inline2(), 0x1000, 0);
+        mUnk_f4[1].mUnk_04.SetAnimation(gSaveData.GetSaveValue_inline2(), 0x1000, 0);
         mUnk_f4[1].mUnk_00 = 1;
         mUnk_f4[1].mUnk_8c = 0x50000;
         mUnk_f4[1].mUnk_90 = 0x20000;

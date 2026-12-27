@@ -57,7 +57,7 @@ void CFieldPokePortState::func_v0(CFieldContext *a1) {
     CFieldActor *v2;
     CFieldPlayer *v3;
 
-    mUnk_0c = data_020bd32c.func_0205dd38();
+    mUnk_0c = gSaveData.GetPokePortIdCount();
     v1 = (CFieldActor *) a1->mUnk_1f44->FindActor(0x30d10002);
     mUnk_70 = v1;
     mUnk_6c = v1;
@@ -183,7 +183,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
         case 10: {
             gBinaryFileLoadManage->SetAsync(0, "FieldPokePortState.cpp", 0xdc, __FUNCTION__);
             for (s32 i = 0; i < mUnk_0c; i++) {
-                s32 k = data_020bd32c.func_0205dd58(i);
+                s32 k = gSaveData.GetPokePortId(i);
                 s32 m = data_020bd494.func_0205f518(k)->mUnk_04;
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
                 struct ActorData *r = a1->mUnk_1ea4.FindOrLoadData(d->mUnk_00 + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
@@ -294,8 +294,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 if (mUnk_18[i].mUnk_00 && func_ov002_020e58f0_inline3(&mUnk_18[i].mUnk_04, &w)) {
                     mUnk_1c = i;
                     mUnk_20 = data_ov002_02126138.FindActor(i + 0x80);
-                    data_020bd32c.func_0205c4b0(0, mUnk_18[mUnk_1c].mUnk_16);
-                    data_020bd32c.func_0205c4b0(1, 0);
+                    gSaveData.SetSceneArg(0, mUnk_18[mUnk_1c].mUnk_16);
+                    gSaveData.SetSceneArg(1, 0);
                     a1->mUnk_1f48->mUnk_18 = 1;
                     a1->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
                     mUnk_08 = 18;
@@ -365,7 +365,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_08 = 25;
                 return;
             }
-            if (mUnk_0c - mUnk_10 + data_020bd32c.func_0205cbb4(-1) >= 7) {
+            if (mUnk_0c - mUnk_10 + gSaveData.GetPartyCount(-1) >= 7) {
                 mUnk_08 = 23;
                 return;
             }
@@ -425,8 +425,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                             s32 m = mUnk_18[j].mUnk_16;
                             s32 k = mUnk_18[j].mUnk_14 | 0x58000000;
                             Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
-                            data_020bd32c.func_0205c790(m, k, -1);
-                            data_020bd32c.func_0205daf4(d->mUnk_2e, 3, 0);
+                            gSaveData.AddPartyPokemon(m, k, -1);
+                            gSaveData.SetBrowserState(d->mUnk_2e, 3, 0);
                             break;
                         }
                     }
@@ -461,8 +461,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                                 func_ov002_020e58f0_inline4(s, (d->mUnk_4e << 12) / 64);
                                 s->func_ov002_020f6cf8();
                             }
-                            data_020bd32c.func_0205c790(m, k, -1);
-                            data_020bd32c.func_0205daf4(d->mUnk_2e, 3, 0);
+                            gSaveData.AddPartyPokemon(m, k, -1);
+                            gSaveData.SetBrowserState(d->mUnk_2e, 3, 0);
                             break;
                         }
                     }
@@ -509,7 +509,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             return;
         case 35:
             a1->mUnk_1f64 = 0xffefcfff;
-            if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && !data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
+            if (!gSaveData.GetSaveValue_inline()->mUnk_00_9 && !gSaveData.GetSaveValue_inline()->mUnk_00_8) {
                 data_ov002_0212981c.func_ov002_020eb058(0, 7);
             }
             a1->mUnk_1f18 = 1;
@@ -531,7 +531,7 @@ void CFieldPokePortState::func_v4(CFieldContext *a1) {
         v2 = mUnk_18;
         v3 = &v2[v1];
         if (v2[v1].mUnk_00 == 0) {
-            data_020bd32c.func_0205dc50(v3->mUnk_14 & 0xff);
+            gSaveData.RemovePokePortId(v3->mUnk_14 & 0xff);
         }
     }
     v4 = mUnk_18;

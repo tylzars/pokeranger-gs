@@ -471,7 +471,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     if (b->func_ov003_020f3c0c() > 1) {
         e = g->GetMessage(0x100010c, 0x1f0);
     }
-    switch (data_020bd32c.func_0205eb40()) {
+    switch (gSaveData.GetLanguage()) {
         case 1:
             if (b->func_ov003_020f3c0c() > 1) {
                 OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->GetMessage(0x1000000, 0x10));
@@ -553,9 +553,9 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     func_ov003_020f9fd4_inline(1)->SetPositionXY(0xa8000, 0x88000);
     func_ov003_020f9fd4_inline(1)->SetSolidColor(0x7fff);
     if (a1->func_ov003_020d40e0() != 0) {
-        d = !data_020bd32c.func_0205c3a4_inline2() ? 0x2559 : 0x255a;
+        d = !gSaveData.GetSaveValue_inline2() ? 0x2559 : 0x255a;
     } else {
-        d = !data_020bd32c.func_0205c3a4_inline2() ? 0x2557 : 0x2558;
+        d = !gSaveData.GetSaveValue_inline2() ? 0x2557 : 0x2558;
     }
     b = mUnk_28.FindOrLoadData(d, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(2)->SetData(b, 0);

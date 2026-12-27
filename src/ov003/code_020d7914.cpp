@@ -823,7 +823,7 @@ void CCaptureUpperResultScreen::func_ov003_020d9594() {
         return;
     }
     mUnk_23a4 = v1 | 0x10;
-    data_020bd32c.func_0205eb40();
+    gSaveData.GetLanguage();
     mUnk_08.PrintLabelText(0, 9, pD->GetMessage(0x10000e9, 0x22), 2, 1, 3, 0, 0);
 }
 

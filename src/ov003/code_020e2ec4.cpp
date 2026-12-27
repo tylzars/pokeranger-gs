@@ -137,8 +137,8 @@ void CCapturePlayer::func_ov003_020e2f94(s32 a1) {
 
 void CCapturePlayer::func_ov003_020e2fa4() {
     s32 v2;
-    struct Unkov003_020e2fa4X *v3;
-    struct Unkov003_020e2fa4X *v4;
+    struct LevelRow *v3;
+    struct LevelRow *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -160,9 +160,9 @@ void CCapturePlayer::func_ov003_020e2fa4() {
     }
     v2 = mUnk_ec + mUnk_04;
     v3 = data_020bd41c.func_0205f3c4(v1);
-    mUnk_130 = func_v4() - v3->mUnk_04;
+    mUnk_130 = func_v4() - v3->mGaugeMax;
     v4 = data_020bd41c.func_0205f3c4(v1);
-    v5 = v4->mUnk_00;
+    v5 = v4->mPointsNeeded;
     v6 = 0;
     while (v2 >= v5) {
         v6 = 1;
@@ -174,18 +174,18 @@ void CCapturePlayer::func_ov003_020e2fa4() {
             v2 = 0;
             break;
         }
-        v5 = v4->mUnk_00;
+        v5 = v4->mPointsNeeded;
     }
     mUnk_fc = mUnk_ec;
     mUnk_10c = v1;
     mUnk_100 = v2;
     mUnk_104 = v5;
     mUnk_108 = v4->mUnk_06 - v3->mUnk_06;
-    mUnk_10a = v4->mUnk_04 - v3->mUnk_04;
+    mUnk_10a = v4->mGaugeMax - v3->mGaugeMax;
     mUnk_f8 = v6;
     mUnk_10e = 0;
     mUnk_110 = 0;
-    mUnk_114 = v3->mUnk_00;
+    mUnk_114 = v3->mPointsNeeded;
     mUnk_118 = 0;
     mUnk_11a = 0;
     mUnk_120 = mUnk_04 * 0x1000;
@@ -204,7 +204,7 @@ void CCapturePlayer::func_ov003_020e2fa4() {
 }
 
 void CCapturePlayer::func_ov003_020e3164() {
-    struct Unkov003_020e2fa4X *v1;
+    struct LevelRow *v1;
     CPlayerGauge *v2;
     s32 v3;
     s32 v4;
@@ -216,7 +216,7 @@ void CCapturePlayer::func_ov003_020e3164() {
     mUnk_04 = mUnk_100;
     v1 = data_020bd41c.func_0205f3c4(mUnk_08);
     if (mUnk_f8 != 0) {
-        func_v5((v1->mUnk_04 + mUnk_130) & 0xff);
+        func_v5((v1->mGaugeMax + mUnk_130) & 0xff);
         v3 = func_v4();
         v2 = mUnk_44bc;
         v2->mGaugeMax = v3;
@@ -240,14 +240,14 @@ void CCapturePlayer::func_ov003_020e3164() {
 s32 CCapturePlayer::func_ov003_020e3298() {
     s32 v1;
     s32 v2;
-    struct Unkov003_020e2fa4X *v3;
+    struct LevelRow *v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
     s32 v9;
-    struct Unkov003_020e2fa4X *v10;
+    struct LevelRow *v10;
     s32 v11;
     CPlayerGauge *v12;
     u32 v13;
@@ -281,16 +281,16 @@ s32 CCapturePlayer::func_ov003_020e3298() {
             v9 = mUnk_08 + 1;
             mUnk_08 = v9;
             v10 = data_020bd41c.func_0205f3c4(v9 & 0xff);
-            func_v5((v10->mUnk_04 + mUnk_130) & 0xff);
+            func_v5((v10->mGaugeMax + mUnk_130) & 0xff);
             v11 = func_v4();
             v12 = mUnk_44bc;
             v12->mGaugeMax = v11;
             v12->mMaxDigits.SetNumber(v11, v2);
             func_ov003_020df8bc(func_v4());
             mUnk_10e = mUnk_10e + 1;
-            mUnk_114 = v10->mUnk_00;
+            mUnk_114 = v10->mPointsNeeded;
             mUnk_118 = mUnk_118 + (u16) (v10->mUnk_06 - v3->mUnk_06);
-            mUnk_11a = mUnk_11a + (u16) (v10->mUnk_04 - v3->mUnk_04);
+            mUnk_11a = mUnk_11a + (u16) (v10->mGaugeMax - v3->mGaugeMax);
             v13 = mUnk_12c;
             mUnk_ec = v13;
             v14 = mUnk_114;

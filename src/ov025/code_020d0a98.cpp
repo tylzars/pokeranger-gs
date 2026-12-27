@@ -74,7 +74,7 @@ s32 func_ov025_020d0ba8(s32 *a0) {
 }
 
 s32 func_ov025_020d0bd0(void) {
-    return data_020bd32c.func_0205c3a4_inline2();
+    return gSaveData.GetSaveValue_inline2();
 }
 
 s32 func_ov025_020d0bf4(s32 *a0) {

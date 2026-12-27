@@ -256,7 +256,7 @@ void StartSaveSyscall(s32 *args) {
 
     tableIndex = *args;
     if (tableIndex <= 1) {
-        data_020bd32c.func_0205e43c(NULL, NULL);
+        gSaveData.AddElapsedPlayTime(NULL, NULL);
     }
     GetBackupScript()->StartSave(tableIndex);
 }
@@ -282,7 +282,7 @@ void StartSaveScriptSyscall(s32 *args) {
 
     scriptArg = *args;
     if (scriptArg <= 1) {
-        data_020bd32c.func_0205e43c(NULL, NULL);
+        gSaveData.AddElapsedPlayTime(NULL, NULL);
     }
     GetBackupScript()->StartSaveScript(scriptArg);
 }

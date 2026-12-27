@@ -84,7 +84,7 @@ void CFieldToFreeSkyState::Proc(CFieldContext *a1, s32 a2) {
     if (v5 != 1) {
         return;
     }
-    data_020bd32c.func_0205ca38(a1->mUnk_22fc.mUnk_34);
+    gSaveData.RemovePartyPokemon(a1->mUnk_22fc.mUnk_34);
 }
 
 void CFieldToFreeSkyState::func_v3() {}

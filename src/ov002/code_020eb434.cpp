@@ -147,7 +147,7 @@ void CFieldPartyNpcManage::func_ov002_020eb798(CFieldPartyNpc *a1) {
     a1->mUnk_904.mUnk_108 = v2;
     v3 = (u16) a1->mUnk_08 - 1;
     if (v3 >= 0) {
-        v2 = (CFieldPlayer *) FindActor(data_020bd32c.func_0205c3a4_inline()->mUnk_160[v3]);
+        v2 = (CFieldPlayer *) FindActor(gSaveData.GetSaveValue_inline()->mUnk_160[v3]);
     }
     a1->mUnk_904.mUnk_10c = v2;
     a1->mUnk_904.mUnk_100 = 0;

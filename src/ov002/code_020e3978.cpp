@@ -93,8 +93,8 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
         v7 = 1;
     }
     mUnk_04 = v7;
-    data_020bd32c.func_0205c4b0(0, (s16) mUnk_64->mUnk_85c);
-    data_020bd32c.func_0205c4b0(1, 0);
+    gSaveData.SetSceneArg(0, (s16) mUnk_64->mUnk_85c);
+    gSaveData.SetSceneArg(1, 0);
     a1->mUnk_1f48->mUnk_18 = 1;
     a1->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
     v9 = a1->mUnk_2184;
@@ -113,7 +113,7 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
     if (mUnk_64 && mUnk_0c != 0) {
         ActorData *v3 = mUnk_64->mData;
         param_1->func_v13(-1)->func_ov002_020ea54c(mUnk_64);
-        data_020bd32c.func_0205ca38(mUnk_64->mUnk_08);
+        gSaveData.RemovePartyPokemon(mUnk_64->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5(mUnk_64);
         param_1->mUnk_1e34.DeleteData(v3);

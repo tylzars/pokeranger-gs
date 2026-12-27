@@ -293,7 +293,7 @@ s32 func_ov002_0211f850(s32 *a0) {
     v2 = 0;
     if (func_ov002_0211eb58(v1)) {
         v3 = 1;
-        if ((data_020bd32c.mUnk_00->mUnk_1ce8[data_020bd32c.mUnk_04] & (1 << (u16) v1)) == 0) {
+        if ((gSaveData.mBlock->mUnk_1ce8[gSaveData.mWordOffset] & (1 << (u16) v1)) == 0) {
             v3 = 0;
         }
         if (v3 != 0) {

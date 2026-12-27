@@ -249,7 +249,7 @@ public:
     /* 428c */ UnkStruct_020dce30 mUnk_428c;
     /* 4490 */ CCaptureDeltaChargePoint mUnk_4490;
     /* 44b0 */ struct NumberActors *mUnk_44b0;
-    /* 44b4 */ struct Unkov003_020e2fa4X *mUnk_44b4;
+    /* 44b4 */ struct LevelRow *mUnk_44b4;
     /* 44b8 */ u8 mUnk_44b8;
     /* 44b9 */ u8 mUnk_44b9;
     /* 44ba */ u8 mUnk_44ba;

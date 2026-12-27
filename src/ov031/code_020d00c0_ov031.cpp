@@ -51,7 +51,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     gMessageFiles.FindOrLoad(0x10000eb);
     gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
-    data_020bd32c.func_0205e43c(0, 0);
+    gSaveData.AddElapsedPlayTime(NULL, NULL);
     struct BgFiles b0;
     b0.Unload();
     b0.mBg = 4;
@@ -65,18 +65,18 @@ void CSaveBetweenChaptersScene::LoadResource() {
     b0.UnloadCharFile();
     b0.UnloadScreenFile();
     b0.UnloadPaletteFile();
-    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
+    v1 = gSaveData.GetSaveValue_inline()->mUnk_32;
     v2 = data_020bd3f4.func_0205f364(v1);
-    data_020bd32c.func_0205c310();
-    data_020bd32c.func_0205c668();
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = v2->mMapId;
-    Set31_(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, v2->mX << 0xc, v2->mY << 0xc);
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
+    gSaveData.ClearChapterValues();
+    gSaveData.ResetMapState();
+    gSaveData.GetSaveValue_inline()->mUnk_2c = v2->mMapId;
+    Set31_(&gSaveData.GetSaveValue_inline()->mUnk_24, v2->mX << 0xc, v2->mY << 0xc);
+    gSaveData.GetSaveValue_inline()->mUnk_2f = 0;
     OS_SPrintf(sp0, "c%03d_start", v2->mStartNo);
-    data_020bd32c.func_0205c4d4(sp0, 1);
+    gSaveData.SetNextScriptFunction(sp0, 1);
     v4 = 0;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
-    if (data_020bd32c.func_0205c418(v4) == 0) {
+    gSaveData.GetSaveValue_inline()->mUnk_00_11 = 1;
+    if (gSaveData.GetSceneArg(v4) == 0) {
         v4 |= 0x80;
     }
     GetBackupScript()->StartSaveScript(v4);
@@ -85,7 +85,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     gScreenFaders.StartFadeIn(0, 0, 1);
     gScreenFaders.StartFadeIn(1, 0, 1);
     mUnk_10 = 0;
-    if (v1 == 0x2a && data_020bd32c.func_0205c418(0) == 0) {
+    if (v1 == 0x2a && gSaveData.GetSceneArg(0) == 0) {
         mUnk_14 = SCENE_ID_DEMO;
     } else {
         mUnk_14 = SCENE_ID_FIELD;

@@ -49,7 +49,7 @@ UnkStruct_020d0958::UnkStruct_020d0958() {
 }
 
 static inline u8 func_ov030_020d0968_inline(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_00_0;
+    return gSaveData.GetSaveValue_inline()->mUnk_00_0;
 }
 
 s32 UnkStruct_020d0958::func_ov030_020d0968(s32 a1) {

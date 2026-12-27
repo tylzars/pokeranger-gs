@@ -118,12 +118,12 @@ void CFieldMenuScene::LoadResource() {
     CFieldMenuScene *a0 = this;
     MessageFiles *v1;
     s32 v2;
-    Unk020bd32c *v3;
-    Unk020bd32c *v4;
+    SaveData *v3;
+    SaveData *v4;
 
     gBinaryFileLoadManage->SetAsync(0, "FieldMenuScene.cpp", 0xa1, __FUNCTION__);
     v1 = &gMessageFiles;
-    v2 = data_020bd32c.func_0205c3a4(0xa);
+    v2 = gSaveData.GetSaveValue(0xa);
     a0->mUnk_24e8 = v2 & 1;
     a0->mUnk_24ec = v2 & 0x40;
     a0->mUnk_24f0 = v2 & 2;
@@ -136,8 +136,8 @@ void CFieldMenuScene::LoadResource() {
     a0->mUnk_2504 = -1;
     a0->mUnk_14.Init(1, 0);
     a0->mUnk_14.StartLoadMenu(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
-    a0->mUnk_14.SetButtonAnimation(0, 1, data_020bd32c.func_0205c3a4_inline2());
-    a0->mUnk_14.SetButtonVisible(0, 2, data_020bd32c.func_0205c3a4_inline()->mUnk_00_1);
+    a0->mUnk_14.SetButtonAnimation(0, 1, gSaveData.GetSaveValue_inline2());
+    a0->mUnk_14.SetButtonVisible(0, 2, gSaveData.GetSaveValue_inline()->mUnk_00_1);
     if (a0->mUnk_24e8 == 0) {
         a0->mUnk_14.SetButtonVisible(0, 4, 0);
         a0->mUnk_14.QueueScreenCopy(0, 0x12);
@@ -200,7 +200,7 @@ void CFieldMenuScene::LoadResource() {
     }
     a0->mUnk_14.PrintLabelText(0, 0x14, v1->GetMessage(0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
     a0->mUnk_250c = -1;
-    a0->mUnk_2508 = data_020bd32c.func_0205c418(0);
+    a0->mUnk_2508 = gSaveData.GetSceneArg(0);
     (a0)->func_ov016_020d19e0();
     a0->mUnk_239c.func_0205f88c();
     gScreenFaders.SetMinBrightness(0);
@@ -312,7 +312,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 4, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->StartSeqArc(0xe6);
-                    data_020bd32c.func_0205c43c(0x21, 0);
+                    gSaveData.SetSaveValue(0x21, 0);
                     mUnk_24e4 = SCENE_ID_STYLER_CUSTOM;
                 } else {
                     t->StartSeqArc(0xe1);
@@ -351,7 +351,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.PrintLabelText(0, 16, r->GetMessage(0x010000e5, 5), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 7, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    data_020bd32c.func_0205c4b0(0, 0);
+                    gSaveData.SetSceneArg(0, 0);
                     t->StartSeqArc(0xe6);
                     mUnk_24e4 = SCENE_ID_BROWSER;
                 } else {
@@ -365,7 +365,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.PrintLabelText(0, 17, r->GetMessage(0x010000e5, 6), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 8, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    data_020bd32c.func_0205c4b0(0, 0);
+                    gSaveData.SetSceneArg(0, 0);
                     t->StartSeqArc(0xe6);
                     mUnk_24e4 = SCENE_ID_MAP;
                 } else {

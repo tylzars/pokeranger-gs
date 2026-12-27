@@ -196,7 +196,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de66c() {
     mUnk_04->ReloadObjFiles(1, mUnk_8c[0], v4 + 0xe02, v4 + 0xe01, v4 + 0xe03, v4 + 0xe04, -2);
     mUnk_04->PrintLabelText(1, 3, mUnk_08->GetMessage(0x100010c, v2->mUnk_2e), 3, 1, 1, 0, 1);
     mUnk_04->PrintLabelText(1, 0xc, mUnk_08->GetMessage(0x10000f6, 0x12), 9, 1, 1, 0, 0);
-    v5 = data_020bd32c.func_0205dff8(v1);
+    v5 = gSaveData.IsMultiPartnerUnlocked(v1);
     mUnk_04->SetButtonVisible(1, 0x27, v5 == 0);
     v6 = mUnk_64;
     mUnk_04->QueueScreenCopy(1, v6 + (v6 << 3) + 0x24);
@@ -242,7 +242,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
                 mUnk_04->ReloadObjFiles(1, mUnk_8c[v3], v11 + 0xe02, v11 + 0xe01, v11 + 0xe03, v11 + 0xe04, -2);
                 mUnk_04->PrintLabelText(1, v3 + 3, mUnk_08->GetMessage(0x100010c, v9->mUnk_2e), 3, 1, 1, 0, 1);
                 mUnk_04->PrintLabelText(1, v3 + 0xc, gCommuDataManager->GetPlayerName(v6), 9, 1, 1, 0, 0);
-                v12 = data_020bd32c.func_0205dff8(v8);
+                v12 = gSaveData.IsMultiPartnerUnlocked(v8);
                 mUnk_04->SetButtonVisible(1, v3 + 0x27, v12 == 0);
                 mUnk_04->QueueScreenCopy(1, v3 + (v6 == mUnk_64 ? v6 * 9 + 0x24 : v6 * 9));
             } else {

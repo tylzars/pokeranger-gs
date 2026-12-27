@@ -262,18 +262,18 @@ void CFieldCaptureLine::StorePoints(s32 slot, s32 overwrite) {
         return;
     }
     if (overwrite == 0) {
-        isFilled = func_0205c3a4_inline7()->mUnk_5d0c.mUnk_00[slot] != FALSE;
+        isFilled = GetSaveValue_inline7()->mUnk_5d0c.mUnk_00[slot] != FALSE;
         if (isFilled == TRUE) {
             return;
         }
     }
     i = 0;
-    func_0205c3a4_inline7()->mUnk_5d0c.mUnk_00[slot] = count - 1;
+    GetSaveValue_inline7()->mUnk_5d0c.mUnk_00[slot] = count - 1;
     if (i >= mPointCount) {
         return;
     }
     for (; i < mPointCount; i++) {
-        func_0205c3a4_inline7()->mUnk_1f0c[slot][i * 2] = mPoints[i].mX >> 0xc;
-        func_0205c3a4_inline7()->mUnk_1f0c[slot][i * 2 + 1] = mPoints[i].mY >> 0xc;
+        GetSaveValue_inline7()->mUnk_1f0c[slot][i * 2] = mPoints[i].mX >> 0xc;
+        GetSaveValue_inline7()->mUnk_1f0c[slot][i * 2 + 1] = mPoints[i].mY >> 0xc;
     }
 }

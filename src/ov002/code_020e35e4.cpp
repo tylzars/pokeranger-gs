@@ -77,7 +77,7 @@ void CFieldMenuState::Proc(CFieldContext *param_1, s32 a2) {
     if (gScreenFaders.IsFading(1) != 0) {
         return;
     }
-    data_020bd32c.func_0205c4b0(0, 0);
+    gSaveData.SetSceneArg(0, 0);
     if (param_1->mUnk_1f2c < 0) {
         param_1->mUnk_1f2c = SCENE_ID_FIELD_MENU;
     }

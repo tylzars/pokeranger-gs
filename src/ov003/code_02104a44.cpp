@@ -399,42 +399,42 @@ s32 func_ov003_02105274(void) {
 }
 
 s32 func_ov003_02105298(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_32;
+    return gSaveData.GetSaveValue_inline()->mUnk_32;
 }
 
 void func_ov003_021052b4(s32 *a0) {
-    data_020bd32c.func_0205c3c8(*a0);
+    gSaveData.GetChapterValue(*a0);
 }
 
 s32 func_ov003_021052cc(UnkS32x7 *a0) {
-    data_020bd32c.func_0205c460(a0->mUnk_00, a0->mUnk_04 & 0xff);
+    gSaveData.SetChapterValue(a0->mUnk_00, a0->mUnk_04 & 0xff);
     return 0;
 }
 
 void func_ov003_021052ec(UnkS32x7 *a0) {
-    data_020bd32c.func_0205c3ec(a0->mUnk_00, a0->mUnk_04);
+    gSaveData.GetQuestValue(a0->mUnk_00, a0->mUnk_04);
 }
 
 s32 func_ov003_02105304(UnkS32x7 *a0) {
-    data_020bd32c.func_0205c484(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 & 0xff);
+    gSaveData.SetQuestValue(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 & 0xff);
     return 0;
 }
 
 void func_ov003_02105324(s32 *a0) {
-    data_020bd32c.func_0205c3a4(*a0);
+    gSaveData.GetSaveValue(*a0);
 }
 
 s32 func_ov003_0210533c(UnkS32x7 *a0) {
-    data_020bd32c.func_0205c43c(a0->mUnk_00, a0->mUnk_04 & 0xff);
+    gSaveData.SetSaveValue(a0->mUnk_00, a0->mUnk_04 & 0xff);
     return 0;
 }
 
 s32 func_ov003_0210535c(s32 *a0) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[*a0];
+    return gSaveData.GetSaveValue_inline()->mUnk_1c96[*a0];
 }
 
 s32 func_ov003_02105384(Vec2 *a0) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[a0->mX] = a0->mY;
+    gSaveData.GetSaveValue_inline()->mUnk_1c96[a0->mX] = a0->mY;
     return 0;
 }
 

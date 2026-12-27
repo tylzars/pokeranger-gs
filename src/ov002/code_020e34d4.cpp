@@ -70,7 +70,7 @@ void CFieldToTitleState::func_v0(CFieldContext *a1) {
 }
 
 void CFieldToTitleState::func_v4(CFieldContext *a1) {
-    data_020bd32c.func_0205e93c();
+    gSaveData.StopPlayTime();
 }
 
 void CFieldToTitleState::Proc(CFieldContext *a1, s32 a2) {

@@ -120,7 +120,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
         v1 = mUnk_2414[a2];
         v2 = func_02062760(v1);
         func_ov026_020dbc54(v2, a1);
-        v3 = data_020bd32c.func_0205e1b0(v1) > 2;
+        v3 = gSaveData.GetMultiQuestState(v1) > 2;
         if (v3 != 0) {
             func_ov026_020dbcc0(v2, a1);
         }
@@ -147,7 +147,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v36() {
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
-    Unk020bd32c *gd32c = &data_020bd32c;
+    SaveData *gd32c = &gSaveData;
     s32 v1;
     s32 v3;
     s8 *flag;
@@ -163,7 +163,7 @@ void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
         if (v1 == 0x18) {
             data_020bd52c.func_020629b8();
             v3 = *flag == 1;
-        } else if (gd32c->func_0205e1b0(v1) != 0) {
+        } else if (gd32c->GetMultiQuestState(v1) != 0) {
             v3 = 1;
         }
         if (v3 != 0) {

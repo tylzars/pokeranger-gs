@@ -69,7 +69,7 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
     iconSpace = "            ";
     goalText = targetPokemonId == 0 ? messages->GetMessage(0x1000112, targetKind + 5)
                                     : messages->GetMessage(0x1000112, targetKind + 2);
-    switch (data_020bd32c.func_0205eb40()) {
+    switch (gSaveData.GetLanguage()) {
         case 1:
         case 3:
             if (targetPokemonId == 0) {

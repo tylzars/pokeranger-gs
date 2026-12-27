@@ -55,14 +55,14 @@ void UnkStruct_020601cc::func_02060b20() {
     mUnk_20 = v1->mUnk_30;
     mUnk_24 = v1->mUnk_31;
     mUnk_2c = v1->mUnk_3e;
-    if ((u16) data_020bd32c.func_0205c418(1) == 0xff00) {
-        mUnk_30 = data_020bd32c.func_0205c418(2);
-        data_020bd32c.func_0205c4b0(1, -1);
-        data_020bd32c.func_0205c4b0(2, -1);
+    if ((u16) gSaveData.GetSceneArg(1) == 0xff00) {
+        mUnk_30 = gSaveData.GetSceneArg(2);
+        gSaveData.SetSceneArg(1, -1);
+        gSaveData.SetSceneArg(2, -1);
     } else if (mUnk_14 >= 0x1f4) {
         mUnk_30 = 7;
     } else {
-        mUnk_30 = *(u8 *) data_020bd32c.func_0205d9b8(v1->mUnk_2e);
+        mUnk_30 = *(u8 *) gSaveData.GetBrowserEntry(v1->mUnk_2e);
     }
     mUnk_28 = v1->mUnk_32;
 }
@@ -105,7 +105,7 @@ void UnkStruct_020601cc::func_02060e54() {
     }
     v2 = func_02060aa8(mUnk_14);
     if (mUnk_14 >= 0x1f4) {
-        v2 = data_020bd32c.func_0205e3d8() + 1;
+        v2 = gSaveData.GetMultiPartnerIndex() + 1;
         if (v2 == 0xdf) {
             v2 = 1;
             mUnk_00->PrintLabelText(v2, 7, v1->GetMessage(0x10000e4, 0x10), 0xe, 0, 7, 0, 0);
@@ -208,12 +208,12 @@ void UnkStruct_0206149c::func_0206149c(s32 a1) {
     s32 v3;
     s32 v4;
 
-    mUnk_04 = data_020bd32c.func_0205c3a4(1);
-    mUnk_08 = data_020bd32c.func_0205c3a4(2);
-    mUnk_0c = data_020bd32c.func_0205c3a4(3);
-    mUnk_10 = data_020bd32c.func_0205c3a4(4);
+    mUnk_04 = gSaveData.GetSaveValue(1);
+    mUnk_08 = gSaveData.GetSaveValue(2);
+    mUnk_0c = gSaveData.GetSaveValue(3);
+    mUnk_10 = gSaveData.GetSaveValue(4);
     for (v1 = 0; v1 < 35; v1++) {
-        mUnk_14[v1] = func_0205c3a4_inline7()->mUnk_1830[v1];
+        mUnk_14[v1] = GetSaveValue_inline7()->mUnk_1830[v1];
     }
     mUnk_00->StartLoadMenu(1, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
     if (mUnk_04 == 1) {
@@ -260,13 +260,13 @@ void UnkStruct_0206149c::func_0206149c(s32 a1) {
     mUnk_00->SetButtonVisible(1, 9, 0);
     mUnk_00->SetButtonVisible(1, 11, 0);
     mUnk_00->SetButtonVisible(1, a1, 1);
-    v2 = func_0205c3a4_inline7()->mUnk_2c;
+    v2 = GetSaveValue_inline7()->mUnk_2c;
     v3 = gFieldMapDataManage.GetRow(v2)->mUnk_1c * 2;
     v4 = data_020a8c90[v3];
     if (v4 != 0) {
         mUnk_00->SetComponentPosition(1, 10, v4 - 8, data_020a8c90[v3 + 1] - 16);
         mUnk_00->SetButtonVisible(1, 10, 1);
-        if (func_0206149c_inline(func_0205c3a4_inline7()) == 1) {
+        if (func_0206149c_inline(GetSaveValue_inline7()) == 1) {
             mUnk_00->SetButtonAnimation(1, 10, 1);
         }
     } else {

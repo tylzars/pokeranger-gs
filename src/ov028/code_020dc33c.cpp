@@ -96,10 +96,10 @@ s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020
     for (s32 v8 = 0; v8 < a3; v8++) {
         v9 = e[v8].mUnk_04;
         if (v9 == -1) {
-            v10 = func_0205c3a4_inline7();
+            v10 = GetSaveValue_inline7();
             v11 = v10->mUnk_04;
             if (v10->mUnk_32 == 2) {
-                switch (data_020bd32c.func_0205eb40()) {
+                switch (gSaveData.GetLanguage()) {
                     case 1:
                         v11 = names.m[0];
                         break;

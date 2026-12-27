@@ -57,16 +57,16 @@ Unk020c20cc data_ov002_02125e74[90] = {
 };
 
 s32 func_ov002_0211d97c(s32 *a0) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_1dfe = *a0;
+    gSaveData.GetSaveValue_inline()->mUnk_1dfe = *a0;
     return 0;
 }
 
 s32 func_ov002_0211d9a4(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_1dff;
+    return gSaveData.GetSaveValue_inline()->mUnk_1dff;
 }
 
 s32 func_ov002_0211d9c4(s32 *a0) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_1dff = *a0;
+    gSaveData.GetSaveValue_inline()->mUnk_1dff = *a0;
     return 0;
 }
 
@@ -74,23 +74,23 @@ s32 func_ov002_0211d9ec(void) {
     struct Unkov026_020df464 *v1;
     s32 v2;
 
-    v1 = data_020bd32c.mUnk_00;
-    v2 = data_020bd32c.mUnk_04;
+    v1 = gSaveData.mBlock;
+    v2 = gSaveData.mWordOffset;
     v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~0x80;
     return 0;
 }
 
 s32 func_ov002_0211da10(s32 *a0) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_18c4 = *a0;
+    gSaveData.GetSaveValue_inline()->mUnk_18c4 = *a0;
     return 0;
 }
 
 s32 func_ov002_0211da38(void) {
-    return data_020bd32c.mUnk_00->mUnk_18c4[data_020bd32c.mUnk_04].mUnk_00;
+    return gSaveData.mBlock->mUnk_18c4[gSaveData.mWordOffset].mUnk_00;
 }
 
 s32 func_ov002_0211da58(void) {
-    return data_020bd32c.mUnk_00->mUnk_1def[data_020bd32c.mUnk_04].mUnk_00;
+    return gSaveData.mBlock->mUnk_1def[gSaveData.mWordOffset].mUnk_00;
 }
 
 s32 func_ov002_0211da78(void) {
@@ -550,7 +550,7 @@ void func_ov002_0211e47c(CFieldWildPokemon **a0) {
 }
 
 void func_ov002_0211e4b0(void) {
-    data_020bd32c.func_0205e3f8();
+    gSaveData.func_0205e3f8();
 }
 
 s32 func_ov002_0211e4c4(struct Unkov002_0211de58 *a0) {

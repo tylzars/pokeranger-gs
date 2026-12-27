@@ -36,7 +36,7 @@ void CSkyPlayerControl::func_ov003_0210e2d0(CSkyContext *a1) {
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0;
     if (a0->mUnk_04->mUnk_890 == 0) {
-        if (!(func_0205c3a4_inline7()->mUnk_30 < 0x3e8)) {
+        if (!(GetSaveValue_inline7()->mUnk_30 < 0x3e8)) {
             a0->mUnk_20 = 0x1800;
             v1 = 0x2800;
         } else {

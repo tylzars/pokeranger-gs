@@ -202,10 +202,10 @@ void CQuestScene::LoadResource() {
     OS_SPrintf(v5, "%02d", mUnk_2498);
     mUnk_18.PrintLabelText(0, 12, v5, 12, 3, 5, 1, 0);
     func_ov015_020d145c(mUnk_14);
-    if (data_020bd32c.func_0205c3a4(1) == 1) {
+    if (gSaveData.GetSaveValue(1) == 1) {
         mUnk_18.QueueScreenCopy(1, 2);
     }
-    if (data_020bd32c.func_0205c3a4(3) == 1) {
+    if (gSaveData.GetSaveValue(3) == 1) {
         mUnk_18.QueueScreenCopy(1, 18);
     }
     func_ov015_020d1380(0);
@@ -324,7 +324,7 @@ s32 CQuestScene::func_v2() {
         }
     }
     if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
-        data_020bd32c.func_0205c4b0(0, 4);
+        gSaveData.SetSceneArg(0, 4);
         return SCENE_ID_FIELD_MENU;
     }
     return -2;
@@ -371,7 +371,7 @@ void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {
     mUnk_18.ClearLabelArea(0, 0xe, 0, 0, a1 << 4, 0xb0, 0x10);
     mUnk_18.QueueScreenCopy(0, a1);
     if (mUnk_2490 > a1) {
-        if (data_020bd32c.func_0205c3ec(v1, 0) == 6) {
+        if (gSaveData.GetQuestValue(v1, 0) == 6) {
             mUnk_18.QueueScreenCopy(0, a1 + 0x10);
         } else {
             mUnk_18.QueueScreenCopy(0, a1);
@@ -415,7 +415,7 @@ void CQuestScene::func_ov015_020d1198(s32 a1) {
     }
     mUnk_18.ResetPressedId();
     for (i = 0; i < 0x3c; i++) {
-        v = data_020bd32c.func_0205c3ec(i, 0);
+        v = gSaveData.GetQuestValue(i, 0);
         if (v > 1 && v < 6) {
             mUnk_2494++;
         } else if (v == 6) {
@@ -425,7 +425,7 @@ void CQuestScene::func_ov015_020d1198(s32 a1) {
     switch (a1) {
         case 0:
             for (i = 0; i < 0x3c; i++) {
-                if (data_020bd32c.func_0205c3ec(i, 0) > 1) {
+                if (gSaveData.GetQuestValue(i, 0) > 1) {
                     mUnk_23a0[mUnk_2490] = i;
                     mUnk_2490++;
                 }
@@ -433,7 +433,7 @@ void CQuestScene::func_ov015_020d1198(s32 a1) {
             break;
         case 1:
             for (i = 0; i < 0x3c; i++) {
-                v = data_020bd32c.func_0205c3ec(i, 0);
+                v = gSaveData.GetQuestValue(i, 0);
                 if (v > 1 && v < 6) {
                     mUnk_23a0[mUnk_2490] = i;
                     mUnk_2490++;
@@ -442,7 +442,7 @@ void CQuestScene::func_ov015_020d1198(s32 a1) {
             break;
         case 2:
             for (i = 0; i < 0x3c; i++) {
-                if (data_020bd32c.func_0205c3ec(i, 0) == 6) {
+                if (gSaveData.GetQuestValue(i, 0) == 6) {
                     mUnk_23a0[mUnk_2490] = i;
                     mUnk_2490++;
                 }
@@ -591,7 +591,7 @@ void CQuestScene::func_ov015_020d1800() {
     }
     v1 = &gMessageFiles;
     v2 = func_0205f3e4(mUnk_249c);
-    v3 = data_020bd32c.func_0205c3ec(mUnk_249c, 0) - 2;
+    v3 = gSaveData.GetQuestValue(mUnk_249c, 0) - 2;
     if (v3 < 0) {
         return;
     }

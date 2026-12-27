@@ -54,7 +54,7 @@ void CSignMemoOverwriteState::func_v0(CSignMemoContext *a1) {
     GXS_SetVisiblePlane(0x10);
     CSignMemoInputState::func_v0(a1);
     mUnk_c84 = 2;
-    data_020bd32c.func_0205c43c(0xf, data_ov030_020d5ed0.func_ov030_020d0a58(a1->mUnk_9c));
+    gSaveData.SetSaveValue(0xf, data_ov030_020d5ed0.func_ov030_020d0a58(a1->mUnk_9c));
     gScreenFaders.StartFadeIn(0, 0xf, 1);
     gScreenFaders.StartFadeIn(1, 0xf, 1);
     mUnk_04 = 1;
@@ -179,8 +179,8 @@ void CSignMemoOverwriteState::func_v11(CSignMemoContext *a1) {
     mUnk_c90.mUnk_c2c = 0x40000;
     mUnk_c90.mUnk_c30 = 0x67000;
     v2 = a1->mUnk_9c;
-    mUnk_c90.func_ov030_020d5038(data_020bd32c.func_0205c3a4_inline()->mUnk_1f0c[v2],
-                                 data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[v2]);
+    mUnk_c90.func_ov030_020d5038(gSaveData.GetSaveValue_inline()->mUnk_1f0c[v2],
+                                 gSaveData.GetSaveValue_inline()->mUnk_5d0c[v2]);
     mUnk_c90.func_ov030_020d5088();
     mUnk_40.func_ov030_020d4fa0();
     mUnk_40.SetData(v1);

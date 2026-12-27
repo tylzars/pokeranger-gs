@@ -143,7 +143,7 @@ void CFieldTargetObjectFallIcicle::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_928 = 0;
-    if (data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 <= (u32) mUnk_85c) {
+    if (gSaveData.GetSaveValue_inline()->mUnk_1df4 <= (u32) mUnk_85c) {
         mUnk_924 = mUnk_860;
     } else {
         mUnk_924 = 0;

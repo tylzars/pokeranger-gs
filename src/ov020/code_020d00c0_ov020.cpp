@@ -207,7 +207,7 @@ void CNameEntryScene::LoadResource() {
     mUnk_14.InitLabelTextBox(0, 0x52, 0, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(0, 0x53, 1, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(0, 0x54, 2, 0x1000115, -1, -1);
-    if (data_020bd32c.func_0205c3a4_inline2() == 1) {
+    if (gSaveData.GetSaveValue_inline2() == 1) {
         mUnk_14.SetButtonAnimation(0, 0, 1);
     }
     func_ov020_020d2100();
@@ -867,7 +867,7 @@ void CNameEntryScene::func_ov020_020d2178() {
     MessageFiles *pD = &gMessageFiles;
 
     if (mUnk_23b0[0].mX == -1) {
-        if (data_020bd32c.func_0205c3a4_inline2() == 0) {
+        if (gSaveData.GetSaveValue_inline2() == 0) {
             struct Unkov020_020d2178Z b60 = {1, 1, 1, 5, 28, 8};
             for (s32 i = 0; i < 3; i++) {
                 func_ov020_020d1fe4(i, b60.mUnk_00[i], b60.mUnk_00[i + 3]);
@@ -902,7 +902,7 @@ void CNameEntryScene::func_ov020_020d2178() {
             v5++;
         } while (v5 < mUnk_23a0);
     }
-    CopyStringUpToSize(data_020bd32c.func_0205c3a4_inline()->mUnk_04, b4, 0x1f);
+    CopyStringUpToSize(gSaveData.GetSaveValue_inline()->mUnk_04, b4, 0x1f);
 }
 
 void CNameEntryScene::func_ov020_020d2328() {
@@ -912,7 +912,7 @@ void CNameEntryScene::func_ov020_020d2328() {
     s32 v4;
     s32 v5;
     s32 v6;
-    Unk020bd32c *v7;
+    SaveData *v7;
     Unk020bd320A *v8;
     char sp14[52];
 
@@ -943,9 +943,9 @@ void CNameEntryScene::func_ov020_020d2328() {
         mUnk_27c0 = 0xf;
         mUnk_14.QueueScreenCopy(0, 2);
         mUnk_14.QueueScreenCopy(0, 4);
-        v7 = &data_020bd32c;
+        v7 = &gSaveData;
         GX_SetVisiblePlane(0x1f);
-        v8 = v7->func_0205c3a4_inline();
+        v8 = v7->GetSaveValue_inline();
         OS_SPrintf(sp14, "%s%s", v8->mUnk_04, v3->GetMessage(0x10000ff, 0xe));
         mUnk_14.PrintLabelText(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);
         mUnk_14.PrintLabelText(0, 0x53, v3->GetMessage(0x10000ff, 0xf), 0x20, 2, 1, 1, 0);

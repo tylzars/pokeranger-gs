@@ -217,11 +217,11 @@ void *func_020042cc(void) {
 }
 
 void *func_020042dc(void) {
-    return &data_020bd32c.mUnk_04;
+    return &gSaveData.mWordOffset;
 }
 
 void *func_020042e8(void) {
-    return data_020bd32c.mUnk_00;
+    return gSaveData.mBlock;
 }
 
 void *func_020042f8(void) {

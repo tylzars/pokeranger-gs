@@ -99,27 +99,27 @@ struct Unkov003_020f26f4B;
 
 CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mUnk_1c(0) {}
 
-static inline struct Unk020bd320A *func_v0_inline(Unk020bd32c *a) {
-    return (struct Unk020bd320A *) &((s32 *) a->mUnk_00)[a->mUnk_04];
+static inline struct Unk020bd320A *func_v0_inline(SaveData *a) {
+    return (struct Unk020bd320A *) &((s32 *) a->mBlock)[a->mWordOffset];
 }
 
-static inline s32 func_v0_inline2(Unk020bd32c *a) {
+static inline s32 func_v0_inline2(SaveData *a) {
     return func_v0_inline(a)->mUnk_34 ^ func_v0_inline(a)->mUnk_1dc8;
 }
 
-static inline u8 func_v0_inline3(Unk020bd32c *a) {
+static inline u8 func_v0_inline3(SaveData *a) {
     return func_v0_inline(a)->mUnk_3c ^ func_v0_inline(a)->mUnk_1dee;
 }
 
-static inline u8 func_v0_inline4(Unk020bd32c *a) {
+static inline u8 func_v0_inline4(SaveData *a) {
     return func_v0_inline(a)->mUnk_3e;
 }
 
-static inline u8 func_v0_inline5(Unk020bd32c *a) {
+static inline u8 func_v0_inline5(SaveData *a) {
     return func_v0_inline(a)->mUnk_3f;
 }
 
-static inline u8 func_v0_inline6(Unk020bd32c *a, s32 b) {
+static inline u8 func_v0_inline6(SaveData *a, s32 b) {
     return func_v0_inline(a)->mUnk_40[b];
 }
 
@@ -165,7 +165,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     d->mDrawImp.mScaleY = 0x3000;
     GetActor(0)->SetSolidColor(0x7fff);
 
-    Unk020bd32c *h = &data_020bd32c;
+    SaveData *h = &gSaveData;
     struct CapturePlayerEntry *e = gCaptureData.mPlayers;
     e->mLevelPoints = func_v0_inline2(h);
     e->mUnk_04 = h->func_0205d804();
@@ -174,7 +174,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     e->mGaugeValue = a->mUnk_18.mUnk_2ac;
     e->mGaugeMax = a->mUnk_18.mUnk_2b0;
     e->mSecondGaugeValue = func_v0_inline4(h);
-    e->mSecondGaugeMax = h->func_0205d7fc();
+    e->mSecondGaugeMax = h->GetSecondGaugeMax();
     e->mUnk_0d = func_v0_inline5(h);
     struct Unk020bd320A *w = func_v0_inline(h);
     for (s32 j = 0; j < 7; j++) {
@@ -494,7 +494,7 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
     if (v1->mUnk_14[0].mUnk_00 > 1) {
         v5 = v3->GetMessage(0x100010c, 0x1f0);
     }
-    switch (data_020bd32c.func_0205eb40()) {
+    switch (gSaveData.GetLanguage()) {
         case 1:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
                 OS_SPrintf(b12, "%s%s%s%s%s", v4, " ", v5, " ", v3->GetMessage(0x1000000, 0x10));

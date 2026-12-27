@@ -190,7 +190,7 @@ void CMultiPlayQuestSelectScene::func_ov026_020db858(s32 a1) {
     s32 v8;
     s32 v10;
 
-    v1 = data_020bd32c.func_0205e1b0(a1);
+    v1 = gSaveData.GetMultiQuestState(a1);
     v2 = 0;
     switch (v1) {
         case 0:

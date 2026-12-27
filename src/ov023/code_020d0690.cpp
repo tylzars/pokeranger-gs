@@ -42,7 +42,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_1858 = -1;
     mUnk_1874 = -1;
     v4 = 0x6aa;
-    if (data_020bd32c.func_0205c3a4_inline2() != 0) {
+    if (gSaveData.GetSaveValue_inline2() != 0) {
         v4 += 0xb;
     }
     mUnk_18.SetData(mUnk_1814.FindOrLoadData(v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
@@ -57,7 +57,7 @@ void CWaterContext::func_ov023_020d0690() {
     v6->func_ov002_020d4140_inline(v7);
     mUnk_1870->SetGaugeValue(mUnk_18.mUnk_72c, FALSE);
     mUnk_1870->SetPosition(0, -0xa8000);
-    SetSecondGaugeValue(mUnk_1870, data_020bd32c.mUnk_00->mUnk_3e[data_020bd32c.mUnk_04].mUnk_00);
+    SetSecondGaugeValue(mUnk_1870, gSaveData.mBlock->mUnk_3e[gSaveData.mWordOffset].mUnk_00);
     v8 = mUnk_1870;
     v8->mStateFrames = 0;
     v8->SetState(PLAYER_GAUGE_STATE_SHOWN);
@@ -299,5 +299,5 @@ void CWaterContext::func_ov023_020d0ff8() {
     if (v1 <= 0) {
         return;
     }
-    data_020bd32c.func_0205d3ac(v1 & 0xff);
+    gSaveData.SetGaugeValue(v1 & 0xff);
 }

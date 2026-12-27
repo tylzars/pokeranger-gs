@@ -54,8 +54,8 @@ void UnkStruct_020bd41c::func_0205f390(s32 a1) {
     gBinaryFileLoadManage->Load(this, a1, 0, 0);
 }
 
-struct Unkov003_020e2fa4X *UnkStruct_020bd41c::func_0205f3c4(s32 a1) {
-    return (struct Unkov003_020e2fa4X *) mUnk_00.GetRow(a1);
+struct LevelRow *UnkStruct_020bd41c::func_0205f3c4(s32 a1) {
+    return (struct LevelRow *) mUnk_00.GetRow(a1);
 }
 
 UnkStruct_020bd41c::~UnkStruct_020bd41c() {}

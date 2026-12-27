@@ -75,17 +75,17 @@ void CPowerManage::Update() {
         mode = mMode;
         switch (mode) {
             case POWER_MANAGE_SLEEP:
-                data_020bd32c.func_0205e43c(NULL, NULL);
+                gSaveData.AddElapsedPlayTime(NULL, NULL);
                 PM_GoSleepMode(0xc, 0, 0);
                 RTC_GetTime(&time);
                 RTC_GetDate(&date);
-                data_020bd32c.mUnk_20 = time.mHour;
-                data_020bd32c.mUnk_24 = time.mMinute;
-                data_020bd32c.mUnk_28 = time.mSecond;
-                data_020bd32c.mUnk_10 = date.year;
-                data_020bd32c.mUnk_14 = date.month;
-                data_020bd32c.mUnk_18 = date.day;
-                data_020bd32c.mUnk_1c = date.week;
+                gSaveData.mLastHour = time.mHour;
+                gSaveData.mLastMinute = time.mMinute;
+                gSaveData.mLastSecond = time.mSecond;
+                gSaveData.mLastYear = date.year;
+                gSaveData.mLastMonth = date.month;
+                gSaveData.mLastDay = date.day;
+                gSaveData.mLastWeek = date.week;
                 sleepCallback = mWakeCallback;
                 if (sleepCallback == NULL) {
                     return;

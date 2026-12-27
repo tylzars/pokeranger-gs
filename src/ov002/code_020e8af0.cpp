@@ -49,15 +49,15 @@ void CFieldPartyAbsorbState::func_v0(CFieldContext *param_1) {
     mUnk_04 = 0;
     mUnk_0c = 0;
     param_1->mUnk_1f64 = 0xcbaff;
-    if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_8 == 0) {
+    if (gSaveData.GetSaveValue_inline()->mUnk_00_8 == 0) {
         data_ov002_0212981c.func_ov002_020eb058(1, 1);
         mUnk_08 = 0;
         return;
     }
     data_ov002_0212981c.func_ov002_020eb058(0, 1);
     mUnk_08 = 1;
-    v1 = (data_020bd32c.mUnk_00);
-    v2 = data_020bd32c.mUnk_04;
+    v1 = (gSaveData.mBlock);
+    v2 = gSaveData.mWordOffset;
     v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~0x100;
     param_1->mUnk_1f64 = param_1->func_v16() & ~0x20;
     param_1->mUnk_1f64 = param_1->func_v16() | 0x10;
@@ -81,8 +81,8 @@ void CFieldPartyAbsorbState::Proc(CFieldContext *param_1, s32 a2) {
     if (mUnk_08 != 0) {
         return;
     }
-    v2 = (data_020bd32c.mUnk_00);
-    v3 = data_020bd32c.mUnk_04;
+    v2 = (gSaveData.mBlock);
+    v3 = gSaveData.mWordOffset;
     v2->mUnk_00[v3] = v2->mUnk_00[v3] | 0x100;
 }
 

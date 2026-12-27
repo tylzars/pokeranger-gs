@@ -112,8 +112,8 @@ void CFieldUpperSingle::func_v3() {
 
 void CFieldUpperSingle::func_v4() {
     mUnk_2390 = 0;
-    mUnk_2394 = data_020bd32c.func_0205c418(0);
-    mUnk_2398 = data_020bd32c.func_0205c418(1) - 1;
+    mUnk_2394 = gSaveData.GetSceneArg(0);
+    mUnk_2398 = gSaveData.GetSceneArg(1) - 1;
     mUnk_239c = 0;
     if (mUnk_2394 >= 0xf) {
         mUnk_2394 = 1;
@@ -134,30 +134,30 @@ s32 CFieldUpperSingle::func_v5() {
             if (mUnk_08.AdvanceMenuLoad() != 0) {
                 if (mUnk_2394 == 6) {
                     mUnk_23a0 = 0;
-                    v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
+                    v2 = gSaveData.GetSaveValue_inline()->mUnk_32;
                     if (v2 == 0x21) {
                         mUnk_08.SetButtonVisible(1, 0, 1);
                         mUnk_08.SetButtonVisible(1, 1, 1);
                         mUnk_08.SetButtonVisible(1, 2, 1);
                         mUnk_08.SetButtonVisible(1, 3, 1);
                         mUnk_08.SetButtonVisible(1, 4, 1);
-                        if (data_020bd32c.func_0205c3c8(0) == 1) {
+                        if (gSaveData.GetChapterValue(0) == 1) {
                             mUnk_08.SetButtonAnimation(1, 0, 2);
                             mUnk_23a0 |= 1;
                         }
-                        if (data_020bd32c.func_0205c3c8(1) == 1) {
+                        if (gSaveData.GetChapterValue(1) == 1) {
                             mUnk_08.SetButtonAnimation(1, 1, 2);
                             mUnk_23a0 |= 2;
                         }
-                        if (data_020bd32c.func_0205c3c8(2) == 1) {
+                        if (gSaveData.GetChapterValue(2) == 1) {
                             mUnk_08.SetButtonAnimation(1, 2, 2);
                             mUnk_23a0 |= 4;
                         }
-                        if (data_020bd32c.func_0205c3c8(4) == 1) {
+                        if (gSaveData.GetChapterValue(4) == 1) {
                             mUnk_08.SetButtonAnimation(1, 3, 2);
                             mUnk_23a0 |= 8;
                         }
-                        if (data_020bd32c.func_0205c3c8(5) == 5) {
+                        if (gSaveData.GetChapterValue(5) == 5) {
                             mUnk_08.SetButtonAnimation(1, 4, 2);
                             mUnk_23a0 |= 0x10;
                         }

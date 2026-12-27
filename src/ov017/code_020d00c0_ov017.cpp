@@ -151,7 +151,7 @@ void CPlayerStatusScene::InitGraphics() {
 
 void CPlayerStatusScene::LoadResource() {
     data_020bd444.func_0205f40c();
-    if (data_020bd32c.func_0205c3a4(0x25) == 1) {
+    if (gSaveData.GetSaveValue(0x25) == 1) {
         data_020bd444.func_0205f41c(0x9b6);
     } else {
         data_020bd444.func_0205f41c(0x9b5);
@@ -161,8 +161,8 @@ void CPlayerStatusScene::LoadResource() {
     v1->FindOrLoad(0x100010c);
     v1->FindOrLoad(0x100010b);
     mUnk_10 = 0;
-    s32 v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
-    s32 v3 = data_020bd32c.func_0205c3a4(12);
+    s32 v2 = gSaveData.GetSaveValue_inline()->mUnk_32;
+    s32 v3 = gSaveData.GetSaveValue(12);
     if (v2 >= 51) {
         v2 = 0;
     }
@@ -184,7 +184,7 @@ void CPlayerStatusScene::LoadResource() {
     mUnk_14.SetButtonPriority(0, 1, 3);
     mUnk_14.SetButtonPriority(0, 0, 3);
     mUnk_14.InitLabelTextBox(0, 2, 0, 0x1000115, -1, -1);
-    if (data_020bd32c.func_0205c3a4_inline2() == 0) {
+    if (gSaveData.GetSaveValue_inline2() == 0) {
         mUnk_14.SetLabelInsertId(0, 2, 0, 16);
         mUnk_14.SetLabelInsertId(0, 2, 1, 0x17d);
     } else {
@@ -203,7 +203,7 @@ void CPlayerStatusScene::LoadResource() {
         mUnk_14.SetButtonVisible(0, 0, 0);
     }
     mUnk_14.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    if (data_020bd32c.func_0205c3a4_inline2() == 0) {
+    if (gSaveData.GetSaveValue_inline2() == 0) {
         mUnk_14.SetLabelInsertId(0, 5, 0, 16);
         mUnk_14.SetLabelInsertId(0, 5, 1, 0x17d);
     } else {
@@ -212,24 +212,24 @@ void CPlayerStatusScene::LoadResource() {
     }
     mUnk_14.PrintLabelText(0, 5, v1->GetMessage(0x10000e6, func_ov017_020d1e34(mUnk_23b0, mUnk_23b8)), 0, 6, 11, 0, 0);
     mUnk_14.StartLoadMenu(1, 0x1371, 0xe40, 0x2c00, 0, 1, 0);
-    s32 v4 = data_020bd32c.func_0205c3a4_inline2();
-    s32 v5 = data_020bd32c.func_0205c3a4_inline3();
-    s32 v6 = data_020bd32c.func_0205c3a4_inline4();
-    s32 v7 = data_020bd32c.func_0205d7a0();
+    s32 v4 = gSaveData.GetSaveValue_inline2();
+    s32 v5 = gSaveData.GetSaveValue_inline3();
+    s32 v6 = gSaveData.GetSaveValue_inline4();
+    s32 v7 = gSaveData.GetGaugeMax();
     if (v6 > v7) {
         v6 = v7;
     }
-    s32 v8 = data_020bd32c.func_0205d804();
-    s32 v9 = data_020bd32c.func_0205c3a4_inline()->mUnk_3f;
-    s32 v10 = data_020bd32c.func_0205c3a4_inline5();
-    s32 v11 = data_020bd32c.func_0205d884();
-    s32 v12 = data_020bd32c.func_0205d8c4();
+    s32 v8 = gSaveData.func_0205d804();
+    s32 v9 = gSaveData.GetSaveValue_inline()->mUnk_3f;
+    s32 v10 = gSaveData.GetSaveValue_inline5();
+    s32 v11 = gSaveData.GetLevelPointsNeeded();
+    s32 v12 = gSaveData.GetLevelPointsRemaining();
     if (v5 >= 99) {
         v10 = 100;
         v11 = 100;
         v12 = 0;
     }
-    s32 v13 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_1;
+    s32 v13 = gSaveData.GetSaveValue_inline()->mUnk_00_1;
     mUnk_14.QueueScreenCopy(1, v4 * 2);
     mUnk_14.QueueScreenCopy(1, v4 * 2 + 1);
     mUnk_14.QueueScreenCopy(1, v4 + 4);
@@ -296,7 +296,7 @@ void CPlayerStatusScene::LoadResource() {
     for (; v22 < 17; v22++) {
         func_ov017_020d17c8(1, 3, 0, 30, 1, 1, v15[0] + v22, v15[1]);
     }
-    s32 v24 = data_020bd32c.func_0205c3a4(13);
+    s32 v24 = gSaveData.GetSaveValue(13);
     mUnk_14.SetButtonVisible(1, 3, 0);
     mUnk_14.SetButtonVisible(1, 4, 0);
     mUnk_14.SetButtonVisible(1, 5, 0);
@@ -304,8 +304,7 @@ void CPlayerStatusScene::LoadResource() {
     mUnk_14.SetButtonVisible(1, 7, 0);
     s32 v25 = 0;
     for (s32 v26 = 0; v26 < 301; v26++) {
-        if (data_020bd32c
-                .func_0205d9b8(data_020bd37c.func_0205f25c(data_020bd444.func_0205f450(v26)->mUnk_02)->mUnk_2e)
+        if (gSaveData.GetBrowserEntry(data_020bd37c.func_0205f25c(data_020bd444.func_0205f450(v26)->mUnk_02)->mUnk_2e)
                 ->mUnk_00 == 6) {
             v25++;
         }
@@ -331,7 +330,7 @@ void CPlayerStatusScene::LoadResource() {
     mUnk_14.InitLabelTextBox(1, 28, 3, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(1, 29, 4, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(1, 30, 0, 0x1000115, -1, -1);
-    mUnk_14.PrintLabelText(1, 25, data_020bd32c.func_0205c3a4_inline()->mUnk_04, 37, 2, 1, 1, 0);
+    mUnk_14.PrintLabelText(1, 25, gSaveData.GetSaveValue_inline()->mUnk_04, 37, 2, 1, 1, 0);
     mUnk_14.PrintLabelText(1, 26, v1->GetMessage(0x10000e6, 1), 2, 3, 3, 0, 0);
     mUnk_14.PrintLabelText(1, 27, v1->GetMessage(0x10000e6, 3), 2, 0, 3, 0, 0);
     mUnk_14.PrintLabelText(1, 28, v1->GetMessage(0x10000e6, 4), 2, 3, 3, 0, 0);
@@ -416,7 +415,7 @@ s32 CPlayerStatusScene::func_v2() {
     } else if (v2 == 4) {
         func_ov017_020d1b34();
     } else if (v2 == 5 && gScreenFaders.IsFading(0) == 0) {
-        data_020bd32c.func_0205c4b0(0, 0);
+        gSaveData.SetSceneArg(0, 0);
         return SCENE_ID_FIELD_MENU;
     }
     return -2;

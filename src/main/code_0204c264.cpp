@@ -479,7 +479,7 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 a1, s32 a2) {
         return;
     }
     s32 v11;
-    switch (data_020bd32c.func_0205eb40()) {
+    switch (gSaveData.GetLanguage()) {
         case 1:
             v11 = 0;
             break;

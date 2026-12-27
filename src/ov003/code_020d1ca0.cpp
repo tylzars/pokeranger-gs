@@ -1131,7 +1131,7 @@ s32 CCaptureContext::func_ov003_020d3c10(s32 a1) {
     s32 v4;
 
     v1 = (data_020bd37c.func_0205f25c(a1))->mUnk_2e;
-    v2 = data_020bd32c.func_0205d9b8(v1)->mUnk_00;
+    v2 = gSaveData.GetBrowserEntry(v1)->mUnk_00;
     if (v2 >= 3) {
         return 0;
     }

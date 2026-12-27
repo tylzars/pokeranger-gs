@@ -139,10 +139,10 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         mUnk_2184->SetButtonMask(0);
     }
     CPlayerMapLocation *v3 = mUnk_2184->mMapLocation;
-    v3->mUnk_520 = 0;
-    v3->mUnk_51c = b->mAreaMap.mAreaCount;
-    v3->mUnk_51d = b->GetAid();
-    v3->mUnk_521 = b->mAreaMap.mLockedExitArea;
+    v3->mVisible = FALSE;
+    v3->mAreaCount = b->mAreaMap.mAreaCount;
+    v3->mOwnAid = b->GetAid();
+    v3->mLockedExitArea = b->mAreaMap.mLockedExitArea;
     mUnk_1f30 = a->mUnk_54;
     mUnk_1f34 = a->mUnk_50;
     func_ov002_020d4ae8(&v1);
@@ -281,8 +281,8 @@ static inline void func_ov002_0210dccc_inlinePlayer(CCommuPlayerManage *a, s32 b
 }
 
 static inline void func_ov002_0210dccc_inline6(CPlayerMapLocation *a, s32 b, u8 c) {
-    a->mUnk_51f |= 1 << b;
-    a->mUnk_518[b] = c;
+    a->mPlayerMask |= 1 << b;
+    a->mPlayerAreas[b] = c;
 }
 
 static inline BOOL func_ov002_0210dccc_inline7(u64 a) {
@@ -460,7 +460,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
     s32 k;
     CPlayerMapLocation *v10 = mUnk_2184->mMapLocation;
     if (!func_ov002_0210dccc_inline7((u64) 1 << 49)) {
-        v10->mUnk_520 = 1;
+        v10->mVisible = TRUE;
         for (k = 0; k < 4; k++) {
             struct CommuPlayerState *q = &gCommuData.mPlayers[k].mPlayerState;
             if (b->IsConnected(k)) {
@@ -468,7 +468,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
             }
         }
     } else {
-        v10->mUnk_520 = 0;
+        v10->mVisible = FALSE;
     }
     func_v42(b, v1);
     b->ClearReceivedFlags();

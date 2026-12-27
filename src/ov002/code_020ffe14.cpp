@@ -295,7 +295,7 @@ s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
 s32 CFieldPlayer::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if (mUnk_83c < 0) {
-            if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
+            if (!gSaveData.GetSaveValue_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
                 a1->mUnk_22b8 != 11 && data_ov002_0212981c.mActorCount != 0) {
                 switch (mUnk_7f4) {
                     case 0:
@@ -332,7 +332,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     if (mUnk_7f4 != 3 && mUnk_7f4 != 6 && g->func_v22(-1) != 0 && !func_ov002_02100890_inline(mUnk_848) &&
         (mUnk_83c != 2 || mUnk_840 == 0)) {
         if (mUnk_83c >= 0 && mUnk_840 != 0) {
-            Unk020bd320A *h = data_020bd32c.func_0205c3a4_inline();
+            Unk020bd320A *h = gSaveData.GetSaveValue_inline();
             if (!h->mUnk_00_5 && g->mUnk_22b8 == 0 && !h->mUnk_00_7) {
                 g->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
             }

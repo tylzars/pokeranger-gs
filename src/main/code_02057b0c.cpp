@@ -258,7 +258,7 @@ void CPlayerGauge::func_v0(s32 frames) {
         mTimeIcon->func_v2(frames);
     }
     if (mMapLocation != NULL) {
-        mMapLocation->func_0205b620(frames);
+        mMapLocation->NopUpdate(frames);
     }
     ArrangeParts();
 }
@@ -594,15 +594,15 @@ void CPlayerGauge::ArrangeParts() {
             case 2: {
                 s32 x = mPosition.mX;
                 s32 y = mPosition.mY;
-                mapLocation->mUnk_510 = x;
-                mapLocation->mUnk_514 = y;
+                mapLocation->mOffsetX = x;
+                mapLocation->mOffsetY = y;
                 break;
             }
             case 1: {
                 s32 x = mPosition.mX;
                 s32 y = mPosition.mY - FX_Mul(mSlideOffset.mY, 0x1800);
-                mapLocation->mUnk_510 = x;
-                mapLocation->mUnk_514 = y;
+                mapLocation->mOffsetX = x;
+                mapLocation->mOffsetY = y;
                 break;
             }
         }
@@ -622,7 +622,7 @@ void CPlayerGauge::Draw() {
         }
     }
     if (mMapLocation != NULL && (mKind == 0 || mKind == 2)) {
-        mMapLocation->func_0205b624();
+        mMapLocation->Draw();
     }
     if (mState == PLAYER_GAUGE_STATE_HIDDEN) {
         return;
@@ -662,7 +662,7 @@ void CPlayerGauge::Draw() {
         mValueDigits.Draw();
         mMaxDigits.Draw();
         if (mMapLocation != NULL && mKind == 1) {
-            mMapLocation->func_0205b624();
+            mMapLocation->Draw();
         }
     } else {
         mParts[0].func_v3();

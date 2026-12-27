@@ -202,7 +202,7 @@ public:
     ~UnkStruct_020bd41c();
     void func_0205f384();
     void func_0205f390(s32 a1);
-    struct Unkov003_020e2fa4X *func_0205f3c4(s32 a1);
+    struct LevelRow *func_0205f3c4(s32 a1);
 
     /* 00 */ CCsv2BinData mUnk_00;
 };

@@ -174,7 +174,7 @@ s32 CFieldUpperLobby::func_v5() {
             mUnk_08.InitLabelTextBox(1, 0x28, 6, 0x1000115, -1, -1);
             mUnk_08.InitLabelTextBox(1, 0x29, 7, 0x1000115, -1, -1);
             mUnk_08.InitLabelTextBox(1, 0x2a, 8, 0x1000115, -1, -1);
-            mUnk_08.PrintLabelText(1, 0x22, data_020bd32c.func_0205c3a4_inline()->mUnk_04, 0x24, 0, 7, 1, 0);
+            mUnk_08.PrintLabelText(1, 0x22, gSaveData.GetSaveValue_inline()->mUnk_04, 0x24, 0, 7, 1, 0);
             mUnk_08.PrintLabelText(1, 0x23, a->GetMessage(0x10000e4, 10), 2, 1, 1, 0, 0);
             mUnk_08.PrintLabelText(1, 0x24, a->GetMessage(0x10000e4, 11), 2, 1, 1, 0, 0);
             mUnk_08.PrintLabelText(1, 0x25, a->GetMessage(0x10000e4, 12), 2, 0, 3, 0, 0);
@@ -183,7 +183,7 @@ s32 CFieldUpperLobby::func_v5() {
             mUnk_08.PrintLabelText(1, 0x28, a->GetMessage(0x10000e4, 14), 0x29, 6, 1, 1, 0);
             mUnk_08.PrintLabelText(1, 0x29, a->GetMessage(0x10000e4, 15), 0x29, 6, 1, 1, 0);
             mUnk_08.PrintLabelText(1, 0x2a, a->GetMessage(0x100010c, mUnk_23c0), 0x21, 3, 1, 1, 1);
-            mUnk_08.QueueScreenCopy(1, func_ov002_02109980_inline2(data_020bd32c.func_0205c3a4_inline()));
+            mUnk_08.QueueScreenCopy(1, func_ov002_02109980_inline2(gSaveData.GetSaveValue_inline()));
             mUnk_08.SetButtonAnimation(1, 2, mUnk_23f0 / 10000 % 10);
             mUnk_08.SetButtonAnimation(1, 3, mUnk_23f0 / 1000 % 10);
             mUnk_08.SetButtonAnimation(1, 4, mUnk_23f0 / 100 % 10);
@@ -284,7 +284,7 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     struct Unkov002_0210a808B *v5;
     struct Unkov026_020d7d48 *v6;
 
-    v2 = data_020bd32c.func_0205e3b0();
+    v2 = gSaveData.GetMultiPartnerPokemonId();
     v3 = data_020bd37c.func_0205f25c(v2);
     v4 = v3->mUnk_40;
     if (v4 == 0xffff) {
@@ -294,11 +294,11 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     mUnk_23b8 = v3->mUnk_32;
     mUnk_23bc = v3->mUnk_30;
     mUnk_23c0 = v3->mUnk_2e;
-    mUnk_23d8 = data_020bd32c.func_0205c3a4_inline()->mUnk_1af8 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1db8;
+    mUnk_23d8 = gSaveData.GetSaveValue_inline()->mUnk_1af8 ^ gSaveData.GetSaveValue_inline()->mUnk_1db8;
     mUnk_23dc = data_020bd4e8.func_0205f640(mUnk_23d8);
     mUnk_23e0 = data_020bd4e8.func_0205f660(mUnk_23d8);
     mUnk_23e4 = data_020bd4e8.func_0205f698(mUnk_23d8);
-    mUnk_23e8 = data_020bd32c.func_0205c3a4_inline()->mUnk_1af4 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1dbc;
+    mUnk_23e8 = gSaveData.GetSaveValue_inline()->mUnk_1af4 ^ gSaveData.GetSaveValue_inline()->mUnk_1dbc;
     if (mUnk_23e8 >= mUnk_23e4) {
         mUnk_23e8 = mUnk_23e4 > 0 ? mUnk_23e4 - 1 : 0;
     }
@@ -308,14 +308,14 @@ void CFieldUpperLobby::func_ov002_0210a808() {
         mUnk_23e8 = 100;
         mUnk_23ec = 0;
     }
-    mUnk_23f0 = data_020bd32c.func_0205c3a4_inline()->mUnk_1af0 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1dc0;
-    v4 = data_020bd32c.func_0205e3d8();
-    v5 = (struct Unkov002_0210a808B *) data_020bd32c.func_0205c3a4_inline()->mUnk_18d0;
+    mUnk_23f0 = gSaveData.GetSaveValue_inline()->mUnk_1af0 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc0;
+    v4 = gSaveData.GetMultiPartnerIndex();
+    v5 = (struct Unkov002_0210a808B *) gSaveData.GetSaveValue_inline()->mUnk_18d0;
     mUnk_23c4 = v5[v4].mUnk_00_4;
     mUnk_23c8 = v5[v4].mUnk_00_8;
     mUnk_23cc = v5[v4].mUnk_00_c;
     v6 = data_020bd4c0.func_0205f578(func_02062858(v2));
-    mUnk_23d0 = data_020bd32c.func_0205c3a4_inline()->mUnk_18c6;
+    mUnk_23d0 = gSaveData.GetSaveValue_inline()->mUnk_18c6;
     mUnk_23d4 = func_ov002_0210aa40(v6, mUnk_23c8) * 100 / 60;
     if (mUnk_23d4 > 999) {
         mUnk_23d4 = 999;

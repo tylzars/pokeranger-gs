@@ -97,8 +97,8 @@ static inline BOOL func_ov002_020df760_inline2(u16 a0, s32 a1) {
 
 void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     CFieldContext *v1;
-    Unk020bd32c *v10;
-    Unk020bd32c *v4;
+    SaveData *v10;
+    SaveData *v4;
     s32 j;
     s32 v5;
     struct CaptureData *v6;
@@ -115,31 +115,31 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     v1->mUnk_1f64 = 0xcbaff;
     v2 = &gCaptureData.mSetup;
     v2->mUnk_08 = SCENE_ID_CAPTURE_TO_FIELD;
-    v4 = &data_020bd32c;
+    v4 = &gSaveData;
     v6 = &gCaptureData;
     if (v2->mUnk_02 == 0xffff) {
         v2->mUnk_02 = v1->func_v20();
     }
     gSignSceneData.SetCaptureBgIndex(v2->mUnk_02);
     v2->mUnk_10 = v1->mUnk_22b8;
-    v6->mPlayers[0].mLevelPoints = data_020bd32c.func_0205c3a4_inline5();
+    v6->mPlayers[0].mLevelPoints = gSaveData.GetSaveValue_inline5();
     v3 = &v6->mPlayers[0];
     v3->mUnk_04 = v4->func_0205d804();
     v3->mUnk_06 = v4->func_0205d860();
-    v3->mLevel = data_020bd32c.func_0205c3a4_inline3();
-    v3->mGaugeValue = data_020bd32c.func_0205c3a4_inline4();
-    v3->mGaugeMax = v4->func_0205d7a0();
-    v3->mSecondGaugeValue = data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
-    v3->mSecondGaugeMax = v4->func_0205d7fc();
-    v3->mUnk_0d = data_020bd32c.func_0205c3a4_inline()->mUnk_3f;
+    v3->mLevel = gSaveData.GetSaveValue_inline3();
+    v3->mGaugeValue = gSaveData.GetSaveValue_inline4();
+    v3->mGaugeMax = v4->GetGaugeMax();
+    v3->mSecondGaugeValue = gSaveData.GetSaveValue_inline()->mUnk_3e;
+    v3->mSecondGaugeMax = v4->GetSecondGaugeMax();
+    v3->mUnk_0d = gSaveData.GetSaveValue_inline()->mUnk_3f;
     v3->mUnk_18 = v4->mUnk_0c;
     for (i = 0; i < 7; i++) {
-        v3->mUnk_11[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[i];
+        v3->mUnk_11[i] = gSaveData.GetSaveValue_inline()->mUnk_40[i];
     }
     m = v1->mUnk_22b8;
     v9 = FALSE;
     v7 = FALSE;
-    if (func_ov002_020df760_inline2(m, 1) && data_020bd32c.func_0205c3a4_inline()->mUnk_00_1) {
+    if (func_ov002_020df760_inline2(m, 1) && gSaveData.GetSaveValue_inline()->mUnk_00_1) {
         v7 = TRUE;
     }
     if (v7 && func_ov002_020df760_inline2(m, 10)) {
@@ -147,13 +147,13 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     }
     v2->mUnk_0c = v9;
     if (v2->mUnk_0c) {
-        v3->mUnk_19 = data_020bd32c.func_0205c3a4_inline()->mUnk_47;
-        v3->mUnk_1a = data_020bd32c.func_0205c3a4_inline()->mUnk_48;
+        v3->mUnk_19 = gSaveData.GetSaveValue_inline()->mUnk_47;
+        v3->mUnk_1a = gSaveData.GetSaveValue_inline()->mUnk_48;
     }
     v3->mUnk_1b = 0xff;
     v3->mUnk_1c = 0xff;
     v3->mUnk_1d = 0;
-    v10 = &data_020bd32c;
+    v10 = &gSaveData;
     v5 = 0;
     switch (v1->mUnk_22b8) {
         case 1:
@@ -166,9 +166,9 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
             v5 = 3;
             break;
     }
-    for (j = 0; j < v10->func_0205cbb4(v5); j++) {
-        v3->mPartyPokemonIds[j] = v10->func_0205cc5c(j, v5);
-        v8 = v10->func_0205ccf0(j, v5);
+    for (j = 0; j < v10->GetPartyCount(v5); j++) {
+        v3->mPartyPokemonIds[j] = v10->GetPartyPokemonId(j, v5);
+        v8 = v10->GetPartyObjectId(j, v5);
         v11 = 0;
         if (v8 == 0x58010fff) {
             v11 = 1;
@@ -178,10 +178,10 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
             v3->mUnk_1c = j;
         }
         if (v11) {
-            v3->mUnk_1d = data_020bd32c.func_0205c3a4_inline()->mUnk_00_12;
+            v3->mUnk_1d = gSaveData.GetSaveValue_inline()->mUnk_00_12;
         }
     }
-    v3->mPartyCount = v10->func_0205cbb4(v5);
+    v3->mPartyCount = v10->GetPartyCount(v5);
     mUnk_04 = 0;
 }
 

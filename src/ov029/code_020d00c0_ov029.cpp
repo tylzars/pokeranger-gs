@@ -101,7 +101,7 @@ struct Unkov029_020d0af0 data_ov029_020d0af0[25] = {
     {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}};
 
 static inline Unk020bd320A *func_ov029_020d00c0_inline3() {
-    return data_020bd32c.func_0205c3a4_inline();
+    return gSaveData.GetSaveValue_inline();
 }
 
 static inline void func_ov029_020d00c0_inline5(s32 a0, s32 a1) {
@@ -110,7 +110,7 @@ static inline void func_ov029_020d00c0_inline5(s32 a0, s32 a1) {
     v1->mUnk_24.mY = a1 << 12;
 }
 
-static inline void func_ov029_020d00c0_inline2(Unk020bd32c *a0, const struct Unkov029_020d0af0 *a1, u32 a2, BOOL *a3) {
+static inline void func_ov029_020d00c0_inline2(SaveData *a0, const struct Unkov029_020d0af0 *a1, u32 a2, BOOL *a3) {
     if (a2 < 25) {
         const struct Unkov029_020d0af0 *v1 = &a1[a2];
         if (v1->mUnk_00 >= 0 && v1->mUnk_0c != NULL) {
@@ -120,7 +120,7 @@ static inline void func_ov029_020d00c0_inline2(Unk020bd32c *a0, const struct Unk
                 func_ov029_020d00c0_inline5(v1->mUnk_04, v1->mUnk_08);
                 func_ov029_020d00c0_inline3()->mUnk_2f = 0;
             }
-            a0->func_0205c4d4(v1->mUnk_0c, 1);
+            a0->SetNextScriptFunction(v1->mUnk_0c, 1);
         }
     }
 }
@@ -131,29 +131,29 @@ static inline s32 func_ov029_020d00c0_inline4() {
 }
 
 void CMultiPlayToFieldScene::LoadResource() {
-    Unk020bd32c *v1 = &data_020bd32c;
+    SaveData *v1 = &gSaveData;
     struct Unk02064f0cZ *v10 = &data_020c1c74;
     BOOL v2 = FALSE;
 
     func_ov029_020d00c0_inline3()->mUnk_00_11 = 1;
     func_ov029_020d00c0_inline3()->mUnk_1def = v10->mUnk_04;
     if (v10->mUnk_00 >= 0) {
-        s32 v3 = v1->func_0205e1b0(v10->mUnk_00);
+        s32 v3 = v1->GetMultiQuestState(v10->mUnk_00);
         if (v10->mUnk_00 == 24 && v10->mUnk_30 != 0 && v3 < 1) {
             v3 = 1;
         }
         if (v3 >= 1) {
-            v1->func_0205e164(v10->mUnk_00, v10->mUnk_04, 0);
+            v1->SetMultiQuestState(v10->mUnk_00, v10->mUnk_04, 0);
         }
         for (s32 i = 0; i < 9; i++) {
             if (v10->mUnk_08[i] < 0) {
                 break;
             }
-            v1->func_0205df18(data_020bd4c0.func_0205f584(v10->mUnk_08[i]), 1);
+            v1->SetMultiPartnerUnlocked(data_020bd4c0.func_0205f584(v10->mUnk_08[i]), 1);
         }
         s32 v12 = func_ov029_020d00c0_inline4();
         v12 += v10->mUnk_2c;
-        v1->func_0205d504(v12);
+        v1->SetMultiPlayPoints(v12);
         Unk020bd320A *v4 = func_ov029_020d00c0_inline3();
         s32 v6 = v4->mUnk_1af4 ^ v4->mUnk_1dbc;
         v6 += v10->mUnk_2c;
@@ -167,8 +167,8 @@ void CMultiPlayToFieldScene::LoadResource() {
         if (v7->mUnk_00 <= 0) {
             v6 = 0;
         }
-        func_0205ea50(v1, v6);
-        func_0205ea00(v1, v5);
+        SetMultiPlayLevelPoints(v1, v6);
+        SetMultiPlayLevel(v1, v5);
         if (v10->mUnk_04 == 2) {
             func_ov029_020d00c0_inline2(v1, data_ov029_020d0af0, v10->mUnk_00, &v2);
         } else if (v10->mUnk_04 >= 3) {
@@ -182,13 +182,13 @@ void CMultiPlayToFieldScene::LoadResource() {
                         if (data_ov029_020d0ce4[i].mUnk_10 != NULL) {
                             BOOL v8 = TRUE;
                             for (s32 j = 0; data_ov029_020d0ce4[i].mUnk_10[j] >= 0; j++) {
-                                if (v1->func_0205e1b0(data_ov029_020d0ce4[i].mUnk_10[j]) <= 2) {
+                                if (v1->GetMultiQuestState(data_ov029_020d0ce4[i].mUnk_10[j]) <= 2) {
                                     v8 = FALSE;
                                     break;
                                 }
                             }
                             if (v8) {
-                                v1->func_0205e164(i, 1, 0);
+                                v1->SetMultiQuestState(i, 1, 0);
                             }
                         }
                     }
@@ -219,7 +219,7 @@ void CMultiPlayToFieldScene::LoadResource() {
         func_ov029_020d00c0_inline5(300, 330);
         func_ov029_020d00c0_inline3()->mUnk_2f = 0xc0;
     }
-    if (v1->func_0205e1b0(23) >= 3) {
+    if (v1->GetMultiQuestState(23) >= 3) {
         Unk020bd320A *v9 = func_ov029_020d00c0_inline3();
         if (v9->mUnk_2c == 0x161) {
             v9->mUnk_2c = 0x165;
@@ -246,7 +246,7 @@ void CMultiPlayToFieldScene::LoadResource() {
     gMessageFiles.FindOrLoad(0x10000eb);
     gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
-    data_020bd32c.func_0205e43c(NULL, NULL);
+    gSaveData.AddElapsedPlayTime(NULL, NULL);
     GetBackupScript()->StartSaveScript(0x80);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);

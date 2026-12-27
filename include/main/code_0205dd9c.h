@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class Unk020bd32c;
+class SaveData;
 struct Vec3;
 
-void func_0205ea00(Unk020bd32c *a0, s32 a1);
+void SetMultiPlayLevel(SaveData *save, s32 level);

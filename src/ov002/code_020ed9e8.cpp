@@ -368,7 +368,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             if (mUnk_878 == 0) {
                 if (mUnk_858 == 0) {
                     a1->func_ov002_020da430();
-                    data_020bd32c.func_0205c4b0(0, (s16) mUnk_870);
+                    gSaveData.SetSceneArg(0, (s16) mUnk_870);
                     a1->mUnk_1f48->mUnk_18 = 1;
                     a1->mUnk_1f48->func_ov002_021068a8(2, 1, 1, 0);
                     func_ov002_020f7764(0x3f0, 0xb4);
@@ -459,7 +459,7 @@ s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
                 if (mUnk_878 == 0) {
                     if (mUnk_858 == 0) {
                         a1->func_ov002_020da430();
-                        data_020bd32c.func_0205c4b0(0, (s16) mUnk_870);
+                        gSaveData.SetSceneArg(0, (s16) mUnk_870);
                         a1->mUnk_1f48->mUnk_18 = 1;
                         a1->mUnk_1f48->func_ov002_021068a8(2, 1, 1, 0);
                         func_ov002_020f7764(0x3f0, 0xb4);

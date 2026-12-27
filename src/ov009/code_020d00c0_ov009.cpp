@@ -238,7 +238,7 @@ s32 CDictionaryScene::func_v2() {
         return func_ov009_020d1764();
     }
     if (v3 == 5 && gScreenFaders.IsFading(0) == 0) {
-        data_020bd32c.func_0205c4b0(0, 7);
+        gSaveData.SetSceneArg(0, 7);
         return SCENE_ID_FIELD_MENU;
     }
     return -2;
@@ -275,7 +275,7 @@ void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
 
     v1 = mUnk_23ec[a2];
     if (mUnk_252c > a1) {
-        if (data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[v1 - 1] == 1) {
+        if (gSaveData.GetSaveValue_inline()->mUnk_1c96[v1 - 1] == 1) {
             mUnk_20.QueueScreenCopy(0, a1 + 0x10);
             return;
         }
@@ -312,7 +312,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
     switch (a1) {
         case 0:
             for (i = 0; i < 0x50; i++) {
-                if (i + 1 <= 0x19 && data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i] != 0) {
+                if (i + 1 <= 0x19 && gSaveData.GetSaveValue_inline()->GetSaveValue_inline9()[i] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 1;
                     mUnk_252c++;
                 }
@@ -320,7 +320,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
             break;
         case 1:
             for (i = 0; i < 0x50; i++) {
-                if (i + 0x1a <= 0x2d && data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i + 0x19] != 0) {
+                if (i + 0x1a <= 0x2d && gSaveData.GetSaveValue_inline()->GetSaveValue_inline9()[i + 0x19] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 0x1a;
                     mUnk_252c++;
                 }
@@ -328,7 +328,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
             break;
         case 2:
             for (i = 0; i < 0x50; i++) {
-                if (i + 0x2e <= 0x3d && data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i + 0x2d] != 0) {
+                if (i + 0x2e <= 0x3d && gSaveData.GetSaveValue_inline()->GetSaveValue_inline9()[i + 0x2d] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 0x2e;
                     mUnk_252c++;
                 }
@@ -867,7 +867,7 @@ void CDictionaryScene::func_ov009_020d2580() {
     mUnk_20.SetScrollListEnabled(0);
     v1 = mUnk_23ec[mUnk_20.GetScrollSelectedIndex()];
     mUnk_2530 = v1;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[mUnk_2530 - 1] = 2;
+    gSaveData.GetSaveValue_inline()->mUnk_1c96[mUnk_2530 - 1] = 2;
     mUnk_2534 = data_ov009_020d33c0[mUnk_2530 << 1];
     mUnk_20.SetButtonVisible(0, 1, 0);
     mUnk_20.SetButtonVisible(0, 2, 0);

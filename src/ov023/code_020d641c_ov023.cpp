@@ -316,8 +316,8 @@ void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
     SetFacingAngle(0x2000);
     SetPositionXY(a1, a2);
     mUnk_728 = 0;
-    mUnk_72c = data_020bd32c.func_0205c3a4_inline4() & 0xff;
-    mUnk_730 = data_020bd32c.func_0205d7a0();
+    mUnk_72c = gSaveData.GetSaveValue_inline4() & 0xff;
+    mUnk_730 = gSaveData.GetGaugeMax();
     mDrawImp.mPolygonId = 1;
     mUnk_1dc.mUnk_08 = 0x7000;
     mUsesFixedSortKey = 1;

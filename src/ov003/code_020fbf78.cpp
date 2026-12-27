@@ -85,9 +85,9 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     CActorManage *v1;
 
     mUnk_14 = gCaptureData.mPokemon[0].mPokemonId;
-    data_020bd32c.func_0205c4b0(0, mUnk_14);
-    data_020bd32c.func_0205c4b0(1, -0x100);
-    data_020bd32c.func_0205c4b0(2, 3);
+    gSaveData.SetSceneArg(0, mUnk_14);
+    gSaveData.SetSceneArg(1, -0x100);
+    gSaveData.SetSceneArg(2, 3);
     p1->mUnk_08->func_ov003_020d5c00(5);
     data_ov003_0211e228->func_ov003_020f833c();
     data_ov003_0211e46c.Release();
@@ -299,7 +299,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 mUnk_34->SetPositionXY(v17->mX, mUnk_30->GetPosition()->mY);
                 mUnk_34->Enable();
                 v3->func_v3(v11 & 0xff);
-                data_020bd32c.func_0205d3ac(v11);
+                gSaveData.SetGaugeValue(v11);
                 gPlayerGauge->SetGaugeValueWithEffect(0, v11);
                 gMessageWindow.SetMessageParam(0, mUnk_3c->mUnk_2e);
                 gSoundManager.StartSeqArc(0x11c);

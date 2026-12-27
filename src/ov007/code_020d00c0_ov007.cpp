@@ -148,11 +148,11 @@ void CSignScene::LoadResource() {
     mUnk_58f8 = -1;
     mUnk_5900 = 0;
     mUnk_5904 = 0x1e;
-    mUnk_5910 = data_020bd32c.func_0205c3a4(0xb);
-    mUnk_5914 = data_020bd32c.func_0205c3a4(0x11);
-    mUnk_591c = data_020bd32c.func_0205c3a4(0xf);
-    mUnk_5920 = data_020bd32c.func_0205c3a4(0x10);
-    if (data_020bd32c.func_0205c3a4(0x1f) == 0) {
+    mUnk_5910 = gSaveData.GetSaveValue(0xb);
+    mUnk_5914 = gSaveData.GetSaveValue(0x11);
+    mUnk_591c = gSaveData.GetSaveValue(0xf);
+    mUnk_5920 = gSaveData.GetSaveValue(0x10);
+    if (gSaveData.GetSaveValue(0x1f) == 0) {
         SoundManager *a = &gSoundManager;
         if ((u32) (mUnk_591c - 1) <= 2) {
             a->LoadSeqGroupTwin(0x4c);
@@ -227,15 +227,15 @@ void CSignScene::LoadResource() {
     mUnk_5a6c = 0;
     func_ov007_020d1dd8();
     gMessageWindow.Init(1, 1, 0);
-    s32 c = data_020bd32c.func_0205c3a4(0xe);
+    s32 c = gSaveData.GetSaveValue(0xe);
     s32 d = mPrevSceneId;
-    if (data_020bd32c.func_0205c3a4(0x1f) == 0) {
+    if (gSaveData.GetSaveValue(0x1f) == 0) {
         mUnk_5a5c = d;
     } else {
         mUnk_5a5c = c;
     }
-    data_020bd32c.func_0205c43c(0xe, mUnk_5a5c & 0xff);
-    data_020bd32c.func_0205c43c(0x1f, 0);
+    gSaveData.SetSaveValue(0xe, mUnk_5a5c & 0xff);
+    gSaveData.SetSaveValue(0x1f, 0);
     gScreenFaders.SetMaxBrightness(0);
     gScreenFaders.SetMaxBrightness(1);
     gScreenFaders.StartFadeIn(0, 0x1e, 2);
@@ -382,12 +382,12 @@ s32 CSignScene::func_v2() {
             };
             s32 e = mUnk_58f8;
             if (e == 3) {
-                e += data_020bd32c.func_0205c3a4_inline2();
+                e += gSaveData.GetSaveValue_inline2();
             }
             if (d[e] > 0) {
                 q->StartStreamTwin(d[e], 64);
             } else {
-                q->StartStreamTwin(data_020bd37c.func_0205f25c(data_020bd32c.func_0205e3b0())->mUnk_2e, 64);
+                q->StartStreamTwin(data_020bd37c.func_0205f25c(gSaveData.GetMultiPartnerPokemonId())->mUnk_2e, 64);
             }
         }
         if (mUnk_5904 > 110 && mUnk_58fc == 1000 && mUnk_5924 == 0) {
@@ -409,7 +409,7 @@ s32 CSignScene::func_v2() {
         }
         if (mUnk_5904 == 210) {
             if (mUnk_58f8 <= 3) {
-                data_020bd32c.func_0205c43c(31, 1);
+                gSaveData.SetSaveValue(31, 1);
             }
             gScreenFaders.StartFadeOut(0, 10, 2);
             gScreenFaders.StartFadeOut(1, 10, 2);
@@ -425,7 +425,7 @@ s32 CSignScene::func_v2() {
             if (mUnk_58f4 == 0) {
                 return mUnk_5a5c;
             }
-            data_020bd32c.func_0205c43c(31, 1);
+            gSaveData.SetSaveValue(31, 1);
             return SCENE_ID_SIGN_LIST;
         }
     }
@@ -553,7 +553,7 @@ void CSignScene::func_ov007_020d1554() {
     }
     mUnk_58f8 = b;
     mUnk_58fc = c;
-    if (mUnk_58f8 >= 0 && !data_020bd32c.func_0205c3a4_inline6(mUnk_58f8) && mUnk_58f8 != 4) {
+    if (mUnk_58f8 >= 0 && !gSaveData.GetSaveValue_inline6(mUnk_58f8) && mUnk_58f8 != 4) {
         a->DiscardStroke();
         mUnk_58f8 = -1;
     }
@@ -609,7 +609,7 @@ s32 CSignScene::func_ov007_020d1898(s32 a1) {
     v1 = a1;
     mUnk_5924 = 0;
     if (v1 == 3) {
-        v1 += data_020bd32c.func_0205c3a4_inline2();
+        v1 += gSaveData.GetSaveValue_inline2();
     } else {
         if (v1 == 4) {
             return -1;
@@ -791,7 +791,7 @@ void CSignScene::func_ov007_020d1ebc() {
             s32 a = 1;
             mUnk_5918 = 0x1370;
             mUnk_3558.StartLoadMenu(1, mUnk_5918, 0, 0x6000, 0, 1, 0);
-            u16 b = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
+            u16 b = gSaveData.GetSaveValue_inline()->mUnk_32;
             if (b == 0x21) {
                 mUnk_3558.SetButtonVisible(1, 0, 1);
                 mUnk_3558.SetButtonVisible(1, 1, 1);
@@ -799,19 +799,19 @@ void CSignScene::func_ov007_020d1ebc() {
                 mUnk_3558.SetButtonVisible(1, 3, 1);
                 mUnk_3558.SetButtonVisible(1, 4, 1);
                 mUnk_3558.SetButtonAnimation(1, 0, 2);
-                if (data_020bd32c.func_0205c3c8(1) == 1) {
+                if (gSaveData.GetChapterValue(1) == 1) {
                     mUnk_3558.SetButtonAnimation(1, 1, 2);
                     a |= 2;
                 }
-                if (data_020bd32c.func_0205c3c8(2) == 1) {
+                if (gSaveData.GetChapterValue(2) == 1) {
                     mUnk_3558.SetButtonAnimation(1, 2, 2);
                     a |= 4;
                 }
-                if (data_020bd32c.func_0205c3c8(4) == 1) {
+                if (gSaveData.GetChapterValue(4) == 1) {
                     mUnk_3558.SetButtonAnimation(1, 3, 2);
                     a |= 8;
                 }
-                if (data_020bd32c.func_0205c3c8(5) == 5) {
+                if (gSaveData.GetChapterValue(5) == 5) {
                     mUnk_3558.SetButtonAnimation(1, 4, 2);
                     a |= 0x10;
                 }

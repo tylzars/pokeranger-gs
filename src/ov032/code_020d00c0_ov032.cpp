@@ -42,31 +42,31 @@ static inline void setPosition(Vec2 *pos, s32 x, s32 y) {
 }
 
 void CDownloadMissionStartScene::LoadResource() {
-    Unk020bd32c *player = &data_020bd32c;
-    mUnk_14 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
+    SaveData *player = &gSaveData;
+    mUnk_14 = gSaveData.GetSaveValue_inline()->mUnk_32 - 0x2d;
+    gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
     for (s32 i = 0; i < 4; i++) {
-        player->func_0205cb44(i);
+        player->ClearParty(i);
     }
     for (s32 i = 0; i < 2; i++) {
-        player->func_0205cde0(0);
+        player->RemovePartyNpcAt(0);
     }
-    player->func_0205d3ac(player->func_0205d7a0());
-    data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
-    data_020bd32c.func_0205e8b0();
+    player->SetGaugeValue(player->GetGaugeMax());
+    gSaveData.GetSaveValue_inline()->mUnk_00_11 = 1;
+    gSaveData.StartPlayTime();
     struct ChapterStartRow *info = data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
     char name[32];
     OS_SPrintf(name, "c%03d_start", info->mStartNo);
-    player->func_0205c4d4(name, 1);
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = info->mMapId;
-    setPosition(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, info->mX << 0xc, info->mY << 0xc);
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
-    player->func_0205d3ac(0xff);
-    data_020bd32c.func_0205c3a4_inline()->mUnk_00_6 = 1;
-    data_020bd32c.func_0205c43c(6, 0);
-    data_020bd32c.func_0205c43c(7, 0);
-    data_020bd32c.func_0205c43c(8, 0);
-    data_020bd32c.func_0205c43c(0x1a, 0);
+    player->SetNextScriptFunction(name, 1);
+    gSaveData.GetSaveValue_inline()->mUnk_2c = info->mMapId;
+    setPosition(&gSaveData.GetSaveValue_inline()->mUnk_24, info->mX << 0xc, info->mY << 0xc);
+    gSaveData.GetSaveValue_inline()->mUnk_2f = 0;
+    player->SetGaugeValue(0xff);
+    gSaveData.GetSaveValue_inline()->mUnk_00_6 = 1;
+    gSaveData.SetSaveValue(6, 0);
+    gSaveData.SetSaveValue(7, 0);
+    gSaveData.SetSaveValue(8, 0);
+    gSaveData.SetSaveValue(0x1a, 0);
 }
 
 void CDownloadMissionStartScene::ReleaseResource() {}

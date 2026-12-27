@@ -41,7 +41,7 @@ void CDownloadMissionRestartScene::LoadResource() {
     u32 v1;
 
     mUnk_10 = 0;
-    v1 = data_020bd32c.mUnk_00->mUnk_32[data_020bd32c.mUnk_04].mUnk_00;
+    v1 = gSaveData.mBlock->mUnk_32[gSaveData.mWordOffset].mUnk_00;
     if (v1 >= 0x2d && v1 <= 0x32) {
         mUnk_14 = v1 - 0x2d;
     } else {
@@ -124,7 +124,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             }
             break;
         case 2:
-            data_020bd32c.func_0205e8b0();
+            gSaveData.StartPlayTime();
             return SCENE_ID_FIELD;
         case 3:
             GetBackupScript()->StartErase(mUnk_14 + 2);

@@ -132,7 +132,7 @@ void CBrowserScene::LoadResource() {
     char v8[4];
 
     data_020bd444.func_0205f40c();
-    if (data_020bd32c.func_0205c3a4(0x25) == 1) {
+    if (gSaveData.GetSaveValue(0x25) == 1) {
         data_020bd444.func_0205f41c(0x9b6);
     } else {
         data_020bd444.func_0205f41c(0x9b5);
@@ -196,11 +196,11 @@ void CBrowserScene::LoadResource() {
     mUnk_2c.SetComponentPosition(0, 26, mUnk_2c.GetComponentX(0, 26), mUnk_2c.GetComponentY(0, 26) - 2);
     mUnk_2c.SetComponentPosition(0, 27, mUnk_2c.GetComponentX(0, 27), mUnk_2c.GetComponentY(0, 27) - 2);
     mUnk_2c.SetComponentPosition(0, 28, mUnk_2c.GetComponentX(0, 28), mUnk_2c.GetComponentY(0, 28) - 2);
-    v3 = data_020bd32c.func_0205c418(0);
-    v4 = data_020bd32c.func_0205c418(1);
-    v5 = data_020bd32c.func_0205c418(2);
-    v6 = data_020bd32c.func_0205c418(3);
-    v7 = data_020bd32c.func_0205c418(4);
+    v3 = gSaveData.GetSceneArg(0);
+    v4 = gSaveData.GetSceneArg(1);
+    v5 = gSaveData.GetSceneArg(2);
+    v6 = gSaveData.GetSceneArg(3);
+    v7 = gSaveData.GetSceneArg(4);
     if (v3 == 0) {
         mUnk_2b94 = 0;
     } else {
@@ -232,7 +232,7 @@ void CBrowserScene::LoadResource() {
     mUnk_2c.SetButtonPriority(0, 10, 1);
     func_ov008_020d3024();
     func_ov008_020d30ac();
-    data_020bd32c.func_0205c4b0(1, -1);
+    gSaveData.SetSceneArg(1, -1);
     mUnk_2b98.func_0206038c();
     mUnk_2b98.func_02060640();
     mUnk_2b98.func_02060750(mUnk_23b4[0]);
@@ -431,14 +431,14 @@ s32 CBrowserScene::func_v2() {
     }
     if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
         if (mUnk_2bd4 == SCENE_ID_FIELD_MENU) {
-            data_020bd32c.func_0205c4b0(0, 5);
+            gSaveData.SetSceneArg(0, 5);
         } else {
-            data_020bd32c.func_0205c4b0(0, (s16) (mUnk_2b94 + 1));
-            data_020bd32c.func_0205c4b0(1, (s16) mUnk_14);
-            data_020bd32c.func_0205c4b0(2, (s16) mUnk_18);
-            data_020bd32c.func_0205c4b0(3, (s16) mUnk_2c.GetListScroll());
-            data_020bd32c.func_0205c4b0(4, (s16) mUnk_2c.GetListRow());
-            data_020bd32c.func_0205c4b0(5, (s16) mUnk_23b4[mUnk_2c.GetScrollSelectedIndex()]);
+            gSaveData.SetSceneArg(0, (s16) (mUnk_2b94 + 1));
+            gSaveData.SetSceneArg(1, (s16) mUnk_14);
+            gSaveData.SetSceneArg(2, (s16) mUnk_18);
+            gSaveData.SetSceneArg(3, (s16) mUnk_2c.GetListScroll());
+            gSaveData.SetSceneArg(4, (s16) mUnk_2c.GetListRow());
+            gSaveData.SetSceneArg(5, (s16) mUnk_23b4[mUnk_2c.GetScrollSelectedIndex()]);
         }
         return mUnk_2bd4;
     }
@@ -811,7 +811,7 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     OS_SPrintf(v3, "%03d", v5);
     mUnk_2c.PrintLabelText(0, 0x1d, v3, 0x13, v6, 1, 0, 0);
     v7 = data_020bd37c.func_0205f25c(v1);
-    s32 v8 = data_020bd32c.func_0205d9b8(v7->mUnk_2e)->mUnk_00;
+    s32 v8 = gSaveData.GetBrowserEntry(v7->mUnk_2e)->mUnk_00;
     v8 > 0 ? mUnk_2c.PrintLabelText(0, 0x1e, v2->GetMessage(0x100010c, v7->mUnk_2e), 3, v6, 1, 0, 1)
            : mUnk_2c.PrintLabelText(0, 0x1e, v2->GetMessage(0x100010c, 0), 3, v6, 1, 0, 0);
     if (v8 <= 2) {
@@ -875,7 +875,7 @@ void CBrowserScene::func_ov008_020d2a84(s32 a1) {
     s32 v1 = 0;
     for (s32 i = 0; i < mUnk_2b84; i++) {
         Unk0205f450 *v5 = data_020bd444.func_0205f450(i);
-        s32 v6 = data_020bd32c.func_0205d9b8((data_020bd37c.func_0205f25c(v5->mUnk_02))->mUnk_2e)->mUnk_00;
+        s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v5->mUnk_02))->mUnk_2e)->mUnk_00;
         mUnk_23b4[mUnk_2b88] = v5->mUnk_02;
         mUnk_2b88++;
         if (v6 > 0) {
@@ -892,9 +892,9 @@ void CBrowserScene::func_ov008_020d2a84(s32 a1) {
 void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
         struct Unk0205f4b0 *v4 = data_020bd46c.func_0205f4b0(v1);
-        switch (data_020bd32c.func_0205eb40()) {
+        switch (gSaveData.GetLanguage()) {
             case 1: {
-                s32 v6 = data_020bd32c.func_0205d9b8((data_020bd37c.func_0205f25c(v4->mUnk_00))->mUnk_2e)->mUnk_00;
+                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_00))->mUnk_2e)->mUnk_00;
                 if (v6 > 0 && a1 == v4->mUnk_02) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_00;
                     mUnk_2b88++;
@@ -903,7 +903,7 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
                 break;
             }
             case 2: {
-                s32 v6 = data_020bd32c.func_0205d9b8((data_020bd37c.func_0205f25c(v4->mUnk_04))->mUnk_2e)->mUnk_00;
+                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_04))->mUnk_2e)->mUnk_00;
                 if (v6 > 0 && a1 == v4->mUnk_06) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_04;
                     mUnk_2b88++;
@@ -912,7 +912,7 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
                 break;
             }
             case 3: {
-                s32 v6 = data_020bd32c.func_0205d9b8((data_020bd37c.func_0205f25c(v4->mUnk_08))->mUnk_2e)->mUnk_00;
+                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_08))->mUnk_2e)->mUnk_00;
                 if (v6 > 0 && a1 == v4->mUnk_0a) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_08;
                     mUnk_2b88++;
@@ -921,7 +921,7 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
                 break;
             }
             case 4: {
-                s32 v6 = data_020bd32c.func_0205d9b8((data_020bd37c.func_0205f25c(v4->mUnk_0c))->mUnk_2e)->mUnk_00;
+                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_0c))->mUnk_2e)->mUnk_00;
                 if (v6 > 0 && a1 == v4->mUnk_0e) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_0c;
                     mUnk_2b88++;
@@ -930,7 +930,7 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
                 break;
             }
             case 5: {
-                s32 v6 = data_020bd32c.func_0205d9b8((data_020bd37c.func_0205f25c(v4->mUnk_10))->mUnk_2e)->mUnk_00;
+                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_10))->mUnk_2e)->mUnk_00;
                 if (v6 > 0 && a1 == v4->mUnk_12) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_10;
                     mUnk_2b88++;
@@ -946,7 +946,7 @@ void CBrowserScene::func_ov008_020d2db8(s32 a1) {
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
         Unk0205f450 *v4 = data_020bd444.func_0205f450(v1);
         Unk0205f25c *v5 = data_020bd37c.func_0205f25c(v4->mUnk_02);
-        s32 v6 = data_020bd32c.func_0205d9b8(v5->mUnk_2e)->mUnk_00;
+        s32 v6 = gSaveData.GetBrowserEntry(v5->mUnk_2e)->mUnk_00;
         if (v6 > 2 && a1 == v5->mUnk_32) {
             mUnk_23b4[mUnk_2b88] = v4->mUnk_02;
             mUnk_2b88++;
@@ -961,7 +961,7 @@ void CBrowserScene::func_ov008_020d2e78(s32 a1) {
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
         Unk0205f450 *v5 = data_020bd444.func_0205f450(v1);
         Unk0205f25c *v6 = data_020bd37c.func_0205f25c(v5->mUnk_02);
-        s32 v7 = data_020bd32c.func_0205d9b8(v6->mUnk_2e)->mUnk_00;
+        s32 v7 = gSaveData.GetBrowserEntry(v6->mUnk_2e)->mUnk_00;
         if (v7 > 2 && a1 == v6->mUnk_30) {
             s32 v8 = v6->mUnk_31;
             ids[v8][count[v8]] = v5->mUnk_02;
@@ -1255,7 +1255,7 @@ void CBrowserScene::func_ov008_020d3e74() {
         mUnk_2c.QueueScreenCopy(0, 0xa0);
         return;
     }
-    if (data_020bd32c.func_0205d9b8(v1->mUnk_2e)->mUnk_00 == 0) {
+    if (gSaveData.GetBrowserEntry(v1->mUnk_2e)->mUnk_00 == 0) {
         mUnk_2bd0 = 0;
         mUnk_2c.ClearLabel(0, 0x12, 0);
         mUnk_2c.QueueScreenCopy(0, 0xa0);

@@ -257,7 +257,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                     mUnk_08->func_ov002_021012a4(-1);
                     return 0x800;
                 }
-            } else if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
+            } else if (!gSaveData.GetSaveValue_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
                        a1->mUnk_22b8 != 11 && data_ov002_0212981c.mActorCount != 0) {
                 switch (c->mUnk_7f4) {
                     case 0:
@@ -475,8 +475,8 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
             }
             if (h != NULL) {
                 s32 q = h->GetTile(h->GetTileIndexAtPosition(mUnk_08->GetPosition()));
-                s32 s = data_020bd32c.func_0205c3a4_inline()->mUnk_1e08;
-                s32 r = data_020bd32c.func_0205c3a4_inline()->mUnk_1e04;
+                s32 s = gSaveData.GetSaveValue_inline()->mUnk_1e08;
+                s32 r = gSaveData.GetSaveValue_inline()->mUnk_1e04;
                 switch (q) {
                     case 15:
                         k.mY -= r;
@@ -607,7 +607,7 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
                         break;
                 }
             }
-            Unk020bd320A *y = data_020bd32c.func_0205c3a4_inline();
+            Unk020bd320A *y = gSaveData.GetSaveValue_inline();
             s32 t = y->mUnk_1e00;
             if (t != 0) {
                 s32 u = y->mUnk_1dfc >> 4;
@@ -771,7 +771,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
     if (mUnk_68 != 0 && mUnk_08->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && mUnk_08->mUnk_7f4 != 0 &&
         (mUnk_08->mUnk_870 == 0 || mUnk_08->mUnk_870 == 4)) {
         mUnk_08->mUnk_870 = 1;
-        if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_7 == 0) {
+        if (gSaveData.GetSaveValue_inline()->mUnk_00_7 == 0) {
             a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
@@ -835,7 +835,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
                     len = ComputeApproxLength(mUnk_4c.mX, mUnk_4c.mY);
                     mUnk_08->mUnk_878 = (func_ov002_02102f0c_inline3(len, 0x4800) >> 12) + 1;
                     mUnk_08->mUnk_87c = 1;
-                    data_020bd32c.func_0205c3a4_inline()->mUnk_00_7 = e->mUnk_04_1;
+                    gSaveData.GetSaveValue_inline()->mUnk_00_7 = e->mUnk_04_1;
                     if (len > 0x100000) {
                         mUnk_6c = 0x30000;
                         sound = 0xf;
@@ -894,7 +894,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
                 mUnk_08->mUnk_870 = 0;
                 mUnk_08->mUnk_840 = 0;
                 mUnk_08->mDrawImp.StopAfterimages(1);
-                if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_7 == 0) {
+                if (gSaveData.GetSaveValue_inline()->mUnk_00_7 == 0) {
                     a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
@@ -1010,12 +1010,12 @@ static inline s32 func_ov002_02103b98_inline2(s32 a, s32 t, s32 n) {
 void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
     s32 step = a2->mUnk_21bc;
     Vec2 d;
-    Unk020bd32c *b = &data_020bd32c;
+    SaveData *b = &gSaveData;
 
     if (mUnk_68 != 0 && mUnk_08->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && mUnk_08->mUnk_7f4 != 0 &&
         (mUnk_08->mUnk_870 == 0 || mUnk_08->mUnk_870 == 4)) {
         mUnk_08->mUnk_870 = 1;
-        if (b->func_0205c3a4_inline()->mUnk_00_7 == 0) {
+        if (b->GetSaveValue_inline()->mUnk_00_7 == 0) {
             a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
@@ -1078,7 +1078,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *
                     len = ComputeApproxLength(mUnk_4c.mX, mUnk_4c.mY);
                     mUnk_08->mUnk_878 = (func_ov002_02102f0c_inline3(len, 0x4000) >> 12) + 1;
                     mUnk_08->mUnk_87c = 1;
-                    data_020bd32c.func_0205c3a4_inline()->mUnk_00_7 = e->mUnk_04_1;
+                    gSaveData.GetSaveValue_inline()->mUnk_00_7 = e->mUnk_04_1;
                     mUnk_6c = 0x1c000;
                     mUnk_74 = 1;
                     mUnk_78.mX = x;
@@ -1128,7 +1128,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *
                 mUnk_08->mUnk_870 = 0;
                 mUnk_08->mUnk_840 = 0;
                 mUnk_08->mDrawImp.StopAfterimages(1);
-                if (b->func_0205c3a4_inline()->mUnk_00_7 == 0) {
+                if (b->GetSaveValue_inline()->mUnk_00_7 == 0) {
                     a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
@@ -1383,14 +1383,14 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
                 return;
             }
             mUnk_08->func_ov002_021005e0();
-            if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
+            if (gSaveData.GetSaveValue_inline()->mUnk_00_8) {
                 data_ov002_0212981c.func_ov002_020eb058(0, 6);
             } else {
                 data_ov002_0212981c.func_ov002_020eb058(0, 7);
             }
-            data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 0;
-            data_020bd32c.func_0205c3a4_inline()->mUnk_00_15 = 0;
-            data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 = 0;
+            gSaveData.GetSaveValue_inline()->mUnk_00_9 = 0;
+            gSaveData.GetSaveValue_inline()->mUnk_00_15 = 0;
+            gSaveData.GetSaveValue_inline()->mUnk_00_16 = 0;
             return;
     }
 }

@@ -6,155 +6,164 @@
 #include "main/code_0201071c.h"
 #include "types.h"
 #include "main/code_0205b768.h"
+// GetScriptTimerStatus
+#define SCRIPT_TIMER_NONE 0
+#define SCRIPT_TIMER_COUNTING_DOWN 1
+#define SCRIPT_TIMER_COUNTING_UP 2
+#define SCRIPT_TIMER_COUNTDOWN_ENDED 3
+#define SCRIPT_TIMER_COUNT_UP_ENDED 4
+// which way the script timer runs
+#define SCRIPT_TIMER_MODE_DOWN 1
+#define SCRIPT_TIMER_MODE_UP 2
 
 struct Unk020628b4;
 struct Unk020bd320A;
 
 struct Unkov026_020df464;
-class Unk020bd32c {
+class SaveData {
 public:
-    ~Unk020bd32c() {}
-    void func_0205c260(s32 a1);
-    s32 func_0205c3a4(s32 a1);
-    s32 func_0205c3c8(s32 a1);
-    s32 func_0205c418(s32 a1);
-    void func_0205c43c(s32 a1, s32 a2);
-    void func_0205c4b0(s32 a1, s32 a2);
-    s32 func_0205cbb4(s32 a1);
-    s32 func_0205cc5c(s32 a1, s32 a2);
-    s32 func_0205cf8c();
-    s32 func_0205d7a0();
+    ~SaveData() {}
+    void SetPlayerSexAndDefaultName(s32 a1);
+    s32 GetSaveValue(s32 a1);
+    s32 GetChapterValue(s32 a1);
+    s32 GetSceneArg(s32 a1);
+    void SetSaveValue(s32 a1, s32 a2);
+    void SetSceneArg(s32 a1, s32 a2);
+    s32 GetPartyCount(s32 a1);
+    s32 GetPartyPokemonId(s32 a1, s32 a2);
+    s32 GetPartyNpcCount();
+    s32 GetGaugeMax();
     s32 func_0205d804();
     s32 func_0205d860();
-    s32 func_0205d884();
-    s32 func_0205d8c4();
-    struct UnkU8x2 *func_0205d9b8(s32 a1);
-    s32 func_0205e068(s32 a1);
-    s32 func_0205e0d0(s32 a1);
-    s32 func_0205e138(s32 a1);
-    s32 func_0205e3b0();
+    s32 GetLevelPointsNeeded();
+    s32 GetLevelPointsRemaining();
+    struct UnkU8x2 *GetBrowserEntry(s32 a1);
+    s32 GetMultiPartnerFirstLevel(s32 a1);
+    s32 GetMultiPartnerSecondLevel(s32 a1);
+    s32 GetMultiPartnerThirdLevel(s32 a1);
+    s32 GetMultiPartnerPokemonId();
 
     // the same view with the slot added first, as some readers build the address
-    Unk020bd320A *func_0205c3a4_inline8() {
-        return (Unk020bd320A *) ((mUnk_04 << 2) + (s32) mUnk_00);
+    Unk020bd320A *GetSaveValue_inline8() {
+        return (Unk020bd320A *) ((mWordOffset << 2) + (s32) mBlock);
     }
-    Unk020bd320A *func_0205c3a4_inline() {
-        return (Unk020bd320A *) ((s32 *) mUnk_00 + mUnk_04);
+    Unk020bd320A *GetSaveValue_inline() {
+        return (Unk020bd320A *) ((s32 *) mBlock + mWordOffset);
     }
-    u8 func_0205c3a4_inline2() {
-        return func_0205c3a4_inline()->mUnk_00_0;
+    u8 GetSaveValue_inline2() {
+        return GetSaveValue_inline()->mUnk_00_0;
     }
-    u8 func_0205c3a4_inline3() {
-        return func_0205c3a4_inline()->mUnk_3c ^ func_0205c3a4_inline()->mUnk_1dee;
+    u8 GetSaveValue_inline3() {
+        return GetSaveValue_inline()->mUnk_3c ^ GetSaveValue_inline()->mUnk_1dee;
     }
-    u8 func_0205c3a4_inline4() {
-        return func_0205c3a4_inline()->mUnk_3d ^ func_0205c3a4_inline()->mUnk_1ded;
+    u8 GetSaveValue_inline4() {
+        return GetSaveValue_inline()->mUnk_3d ^ GetSaveValue_inline()->mUnk_1ded;
     }
-    s32 func_0205c3a4_inline5() {
-        return func_0205c3a4_inline()->mUnk_34 ^ func_0205c3a4_inline()->mUnk_1dc8;
+    s32 GetSaveValue_inline5() {
+        return GetSaveValue_inline()->mUnk_34 ^ GetSaveValue_inline()->mUnk_1dc8;
     }
-    BOOL func_0205c3a4_inline6(s32 a) {
-        return func_0205c3a4_inline()->mUnk_5d0c[a] != 0;
+    BOOL GetSaveValue_inline6(s32 a) {
+        return GetSaveValue_inline()->mUnk_5d0c[a] != 0;
     }
-    void func_0205c588(char *a1);
-    void func_0205c5c8();
-    void func_0205c668();
-    s32 func_0205c790(s32 a1, s32 a2, s32 a3);
-    s32 func_0205ca38(s32 a1);
-    s32 func_0205d3ac(s32 a1);
-    u32 func_0205ccf0(s32 a1, s32 a2);
-    void func_0205cd84(s32 a1, s32 a2, s32 a3, s8 *a4);
-    struct Vec2 *func_0205cffc(s32 a1);
-    void func_0205daf4(s32 a1, s32 a2, s32 a3);
-    s32 func_0205dd58(s32 a1);
-    void func_0205bd10();
-    void func_0205c2d8();
-    void func_0205c310();
-    void func_0205c348();
-    s32 func_0205c3ec(s32 a1, s32 a2);
-    void func_0205c460(s32 a1, s32 a2);
-    void func_0205c484(s32 a1, s32 a2, s32 a3);
-    void func_0205c4d4(char *a1, s32 a2);
-    void func_0205cb44(s32 a1);
-    s32 func_0205cde0(s32 a1);
-    void func_0205d020();
-    void func_0205d060(s32 a1);
-    void func_0205d0a0(s32 a1);
-    void func_0205d0e8(s32 a1);
-    s32 func_0205d16c();
-    void func_0205d2ec(s32 a1, s32 a2, s32 a3);
-    s32 func_0205d360(s32 a1, s32 a2);
-    s32 func_0205d448(s32 a1);
-    void func_0205d4d0(s32 a1);
-    s32 func_0205d504(s32 a1);
-    void func_0205d58c(s32 a1, s32 a2);
-    s32 func_0205d614(s32 a1);
-    void func_0205d660(s32 a1, s32 a2);
-    s32 func_0205d6e8(s32 a1);
-    s32 func_0205d734(s32 a1, s32 a2);
-    s32 func_0205d7fc();
-    s32 func_0205d944();
-    s32 func_0205d980();
-    s32 func_0205da58(u32 a1, s32 a2);
-    s32 func_0205dac4(u32 a1);
+    void GetNextScriptFunction(char *a1);
+    void ClearNextScriptFunction();
+    void ResetMapState();
+    s32 AddPartyPokemon(s32 a1, s32 a2, s32 a3);
+    BOOL RemovePartyPokemon(s32 a1);
+    s32 SetGaugeValue(s32 a1);
+    u32 GetPartyObjectId(s32 a1, s32 a2);
+    void SetPartyNpc(s32 a1, s32 a2, s32 a3, s8 *a4);
+    struct Vec2 *GetStoredTargetObjectPosition(s32 a1);
+    void SetBrowserState(s32 a1, s32 a2, s32 a3);
+    s32 GetPokePortId(s32 a1);
+    void ResetSaveData();
+    void ClearSaveValues();
+    void ClearChapterValues();
+    void ClearQuestValues();
+    s32 GetQuestValue(s32 a1, s32 a2);
+    void SetChapterValue(s32 a1, s32 a2);
+    void SetQuestValue(s32 a1, s32 a2, s32 a3);
+    void SetNextScriptFunction(char *a1, s32 a2);
+    void ClearParty(s32 a1);
+    BOOL RemovePartyNpcAt(s32 a1);
+    void ClearScriptTimer();
+    void StartScriptCountdown(s32 a1);
+    void StartScriptCountUp(s32 a1);
+    void AdvanceScriptTimer(s32 a1);
+    s32 GetScriptTimerStatus();
+    void SetTargetObjectDisabled(s32 a1, s32 a2, s32 a3);
+    BOOL IsTargetObjectDisabled(s32 a1, s32 a2);
+    s32 SetCustomPoints(s32 a1);
+    void AddCustomPoints(s32 a1);
+    s32 SetMultiPlayPoints(s32 a1);
+    void SetDictionaryQuestState(s32 a1, s32 a2);
+    s32 GetDictionaryQuestState(s32 a1);
+    void SetDictionaryEntryState(s32 a1, s32 a2);
+    s32 GetDictionaryEntryState(s32 a1);
+    s32 SetCustomUpgradeLevel(s32 a1, s32 a2);
+    s32 GetSecondGaugeMax();
+    s32 GetMapSeqGroup();
+    s32 GetMapSeqNumber();
+    s32 AddCaptureCount(u32 a1, s32 a2);
+    s32 GetBrowserState(u32 a1);
     void func_0205db34(s32 a1);
-    s32 func_0205db50(s32 a1);
-    s32 func_0205dc50(s32 a1);
-    s32 func_0205dd38();
-    s32 func_0205dd9c();
-    s32 func_0205de10(s32 a1);
-    void func_0205dec4();
-    void func_0205df18(s32 a1, s32 a2);
-    s32 func_0205dff8(s32 a1);
-    void func_0205e02c(s32 a1, s32 a2);
-    void func_0205e094(s32 a1, s32 a2);
-    void func_0205e0fc(s32 a1, s32 a2);
-    void func_0205e164(s32 a1, s32 a2, s32 a3);
-    s32 func_0205e1b0(s32 a1);
+    s32 AddPokePortId(s32 a1);
+    BOOL RemovePokePortId(s32 a1);
+    s32 GetPokePortIdCount();
+    s32 GetAllPokePortIdCount();
+    s32 GetAllPokePortId(s32 a1);
+    void ClearPokePortIds();
+    void SetMultiPartnerUnlocked(s32 a1, s32 a2);
+    BOOL IsMultiPartnerUnlocked(s32 a1);
+    void SetMultiPartnerFirstLevel(s32 a1, s32 a2);
+    void SetMultiPartnerSecondLevel(s32 a1, s32 a2);
+    void SetMultiPartnerThirdLevel(s32 a1, s32 a2);
+    void SetMultiQuestState(s32 a1, s32 a2, s32 a3);
+    s32 GetMultiQuestState(s32 a1);
     void func_0205e1d8(s32 a1, s32 a2);
-    s32 func_0205e234(s32 a1);
+    BOOL func_0205e234(s32 a1);
     void func_0205e264(s32 a1, s32 a2);
-    s32 func_0205e2c0(s32 a1);
-    void func_0205e2f0(s32 a1);
-    s32 func_0205e3d8();
-    s32 func_0205e3f8();
-    void func_0205e43c(struct RTCTime *a1, RTCDate *a2);
-    void func_0205e8b0();
-    void func_0205e93c();
+    BOOL func_0205e2c0(s32 a1);
+    void SetMultiPartner(s32 a1);
+    s32 GetMultiPartnerIndex();
+    BOOL func_0205e3f8();
+    void AddElapsedPlayTime(struct RTCTime *a1, RTCDate *a2);
+    void StartPlayTime();
+    void StopPlayTime();
     s32 func_0205e970();
     struct Unk020628b4 *func_0205e9f4();
-    void func_0205eaa0(s32 a1);
-    void func_0205eaf0(s32 a1);
-    s32 func_0205eb40();
-    s32 func_0205d200(s32 a1);
-    s32 func_0205d2a4(s32 a1, s32 a2);
-    void func_0205eb48();
+    void SetLevelPoints(s32 a1);
+    void SetLevel(s32 a1);
+    s32 GetLanguage();
+    BOOL IsMapStateStored(s32 a1);
+    s32 GetTargetObjectState(s32 a1, s32 a2);
+    void NopSaveData();
 
-    /* 00 */ struct Unkov026_020df464 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ struct Unkov026_020df464 *mBlock;
+    /* 04 */ s32 mWordOffset;
     union {
-        /* 08 */ s32 mUnk_08;
+        /* 08 */ s32 mFlags;
         struct {
-            /* 08 */ s32 mUnk_08_0 : 1;
-            /* 08 */ s32 mUnk_08_1 : 1;
-            /* 08 */ s32 mUnk_08_2 : 1;
-            /* 08 */ s32 mUnk_08_3 : 1;
+            /* 08 */ s32 mIsCaptureFailed : 1;
+            /* 08 */ s32 mUpperPlayerIconVisible : 1;
+            /* 08 */ s32 mIsPlayTimeRunning : 1;
+            /* 08 */ s32 mIsGameOverSkipped : 1;
             /* 08 */ s32 mUnk_08_4 : 28;
         };
     };
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 pad_0d[0x3];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 10 */ s32 mLastYear;
+    /* 14 */ s32 mLastMonth;
+    /* 18 */ s32 mLastDay;
+    /* 1c */ s32 mLastWeek;
+    /* 20 */ s32 mLastHour;
+    /* 24 */ s32 mLastMinute;
+    /* 28 */ s32 mLastSecond;
 };
 
-extern Unk020bd32c data_020bd32c;
+extern SaveData gSaveData;
 
-static inline struct Unk020bd320A *func_0205c3a4_inline7(void) {
-    return (struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
+static inline struct Unk020bd320A *GetSaveValue_inline7(void) {
+    return (struct Unk020bd320A *) ((s32) gSaveData.mBlock + (gSaveData.mWordOffset << 2));
 }

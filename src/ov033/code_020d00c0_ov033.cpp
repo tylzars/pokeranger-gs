@@ -38,8 +38,8 @@ void CRetryScene::LoadResource() {
     s32 v1;
     s32 v2;
 
-    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_6;
-    data_020bd32c.func_0205bd10();
+    v1 = gSaveData.GetSaveValue_inline()->mUnk_00_6;
+    gSaveData.ResetSaveData();
     gSoundManager.ResetSavedStates();
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
@@ -133,7 +133,7 @@ s32 CRetryScene::func_v2() {
         case 5:
             if (gScreenFaders.IsFading(0) == 0 && gScreenFaders.IsFading(1) == 0) {
                 if (mUnk_14 == SCENE_ID_FIELD) {
-                    data_020bd32c.func_0205e8b0();
+                    gSaveData.StartPlayTime();
                 }
                 return mUnk_14;
             }

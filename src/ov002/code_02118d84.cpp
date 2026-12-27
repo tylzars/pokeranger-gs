@@ -286,71 +286,71 @@ s32 func_ov002_02118f44(void) {
 }
 
 void func_ov002_02118f5c(s32 *a0) {
-    data_020bd32c.func_0205c3a4(*a0);
+    gSaveData.GetSaveValue(*a0);
 }
 
 s32 func_ov002_02118f74(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c43c(a0->mUnk_00, a0->mUnk_04 & 0xff);
+    gSaveData.SetSaveValue(a0->mUnk_00, a0->mUnk_04 & 0xff);
     return 0;
 }
 
 void func_ov002_02118f94(s32 *a0) {
-    data_020bd32c.func_0205c3c8(*a0);
+    gSaveData.GetChapterValue(*a0);
 }
 
 s32 func_ov002_02118fac(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c460(a0->mUnk_00, a0->mUnk_04 & 0xff);
+    gSaveData.SetChapterValue(a0->mUnk_00, a0->mUnk_04 & 0xff);
     return 0;
 }
 
 void func_ov002_02118fcc(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c3ec(a0->mUnk_00, a0->mUnk_04);
+    gSaveData.GetQuestValue(a0->mUnk_00, a0->mUnk_04);
 }
 
 s32 func_ov002_02118fe4(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c484(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 & 0xff);
+    gSaveData.SetQuestValue(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 & 0xff);
     return 0;
 }
 
 void func_ov002_02119004(s32 *a0) {
-    data_020bd32c.func_0205c418(*a0);
+    gSaveData.GetSceneArg(*a0);
 }
 
 s32 func_ov002_0211901c(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c4b0(a0->mUnk_00, (s16) a0->mUnk_04);
+    gSaveData.SetSceneArg(a0->mUnk_00, (s16) a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_02119040(s32 *a0) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[*a0];
+    return gSaveData.GetSaveValue_inline()->mUnk_1c96[*a0];
 }
 
 s32 func_ov002_02119068(struct Vec2 *a0) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[a0->mX] = a0->mY;
+    gSaveData.GetSaveValue_inline()->mUnk_1c96[a0->mX] = a0->mY;
     return 0;
 }
 
 s32 func_ov002_02119094(s32 *a0) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_47 = *a0;
+    gSaveData.GetSaveValue_inline()->mUnk_47 = *a0;
     return 0;
 }
 
 s32 func_ov002_021190b8(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205d58c(a0->mUnk_00, a0->mUnk_04);
+    gSaveData.SetDictionaryQuestState(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 void func_ov002_021190d4(s32 *a0) {
-    data_020bd32c.func_0205d614(*a0);
+    gSaveData.GetDictionaryQuestState(*a0);
 }
 
 s32 func_ov002_021190ec(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205d660(a0->mUnk_00, a0->mUnk_04);
+    gSaveData.SetDictionaryEntryState(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 void func_ov002_02119108(s32 *a0) {
-    data_020bd32c.func_0205d6e8(*a0);
+    gSaveData.GetDictionaryEntryState(*a0);
 }
 
 s32 func_ov002_02119120(struct UnkS32x3 *a0) {
@@ -927,7 +927,7 @@ s32 func_ov002_02119bec(s32 *a0) {
             v5->mUnk_1e34.DeleteData(v4);
         }
     }
-    func_0205ce7c(&data_020bd32c, v1);
+    RemovePartyNpc(&gSaveData, v1);
     return 0;
 }
 
@@ -1116,7 +1116,7 @@ s32 func_ov002_02119f40(s32 *a0) {
     v1 = *a0;
     v2 = v1;
     if (((v1 >> 0x1c) & 0xf) == 1 && (v3 = func_ov002_02118414(v1, 0)) != 0) {
-        data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 &= ~(1 << v2);
+        gSaveData.GetSaveValue_inline()->mUnk_1ce8 &= ~(1 << v2);
         if (v3->mEnabled == 0) {
             v3->Enable();
         }
@@ -1310,12 +1310,12 @@ s32 func_ov002_0211a2fc(struct UnkS32x4 *a0) {
 }
 
 s32 func_ov002_0211a358(char **a0) {
-    data_020bd32c.func_0205c4d4(*a0, 1);
+    gSaveData.SetNextScriptFunction(*a0, 1);
     return 0;
 }
 
 s32 func_ov002_0211a378(char **a0) {
-    data_020bd32c.func_0205c4d4(*a0, 0);
+    gSaveData.SetNextScriptFunction(*a0, 0);
     return 0;
 }
 
@@ -1325,7 +1325,7 @@ s32 func_ov002_0211a398(void) {
         u8 pad[32];
     } sp0;
 
-    data_020bd32c.func_0205c588((char *) &sp0.v);
+    gSaveData.GetNextScriptFunction((char *) &sp0.v);
     return sp0.v != 0;
 }
 
@@ -1397,7 +1397,7 @@ s32 func_ov002_0211a4c0(void) {
 }
 
 s32 func_ov002_0211a4e0(s32 *a0) {
-    *(s32 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + (*a0 << 2) + 0x1830) = 1;
+    *(s32 *) ((s32) gSaveData.mBlock + (gSaveData.mWordOffset << 2) + (*a0 << 2) + 0x1830) = 1;
     return 0;
 }
 
@@ -1427,12 +1427,12 @@ s32 func_ov002_0211a56c(void) {
 }
 
 s32 func_ov002_0211a584(char **a0) {
-    data_020bd32c.func_0205c4d4(*a0, 1);
+    gSaveData.SetNextScriptFunction(*a0, 1);
     return 0;
 }
 
 s32 func_ov002_0211a5a4(char **a0) {
-    data_020bd32c.func_0205c4d4(*a0, 0);
+    gSaveData.SetNextScriptFunction(*a0, 0);
     return 0;
 }
 
@@ -1481,8 +1481,8 @@ s32 func_ov002_0211a6bc(void) {
 
     v1 = data_ov002_021260e0;
     if (v1) {
-        data_020bd32c.func_0205c4b0(0, -1);
-        data_020bd32c.func_0205c4b0(1, -1);
+        gSaveData.SetSceneArg(0, -1);
+        gSaveData.SetSceneArg(1, -1);
         data_ov002_02128c10.func_ov002_020e2fb0();
         v1->mUnk_1f24 = v1->mUnk_1f24 & ~3;
         v1->mUnk_22fc.mUnk_30 = -1;
@@ -1492,14 +1492,14 @@ s32 func_ov002_0211a6bc(void) {
 
 s32 func_ov002_0211a728(s32 *a0) {
     CFieldContext *v2;
-    Unk020bd32c *v3;
+    SaveData *v3;
 
     v2 = data_ov002_021260e0;
     gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 1;
-    v3 = ((&data_020bd32c));
+    v3 = ((&gSaveData));
     if (v2) {
-        v3->func_0205c4b0(0, -1);
-        v3->func_0205c4b0(1, (s16) *a0);
+        v3->SetSceneArg(0, -1);
+        v3->SetSceneArg(1, (s16) *a0);
         data_ov002_02128c10.func_ov002_020e2fb0();
         v2->mUnk_1f24 = v2->mUnk_1f24 & ~3;
         v2->mUnk_22fc.mUnk_30 = *a0;
@@ -1527,7 +1527,7 @@ s32 func_ov002_0211a7f8(void) {
 }
 
 s32 func_ov002_0211a814(void) {
-    data_020bd32c.mUnk_08 = data_020bd32c.mUnk_08 | 8;
+    gSaveData.mFlags = gSaveData.mFlags | 8;
     return 0;
 }
 
@@ -1552,7 +1552,7 @@ s32 func_ov002_0211a878(s32 *a0) {
     v1 = a0[0];
     v2 = data_ov002_021260e0;
     if (v2 != 0) {
-        data_020bd32c.func_0205c3a4_inline()->mUnk_32 = v1;
+        gSaveData.GetSaveValue_inline()->mUnk_32 = v1;
         v2->mUnk_1f18 = 0x10;
         v2->mUnk_1f1c = 0;
     }
@@ -1563,15 +1563,15 @@ s32 func_ov002_0211a8c4(s32 *a0) {
     s32 v1;
     CFieldContext *v2;
     s32 v3;
-    Unk020bd32c *v4;
+    SaveData *v4;
 
     v1 = a0[0];
     v2 = data_ov002_021260e0;
     v3 = a0[1];
-    v4 = &data_020bd32c;
+    v4 = &gSaveData;
     if (v2) {
-        v4->func_0205c3a4_inline()->mUnk_32 = v1;
-        v4->func_0205c4b0(0, (s16) v3);
+        v4->GetSaveValue_inline()->mUnk_32 = v1;
+        v4->SetSceneArg(0, (s16) v3);
         if (v2->mUnk_1f2c < 0) {
             v2->mUnk_1f2c = SCENE_ID_SAVE_BETWEEN_CHAPTERS;
         }
@@ -1580,7 +1580,7 @@ s32 func_ov002_0211a8c4(s32 *a0) {
 }
 
 s32 func_ov002_0211a928(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_32;
+    return gSaveData.GetSaveValue_inline()->mUnk_32;
 }
 
 s32 func_ov002_0211a944(void) {
@@ -1596,7 +1596,7 @@ s32 func_ov002_0211a954(void) {
 }
 
 s32 func_ov002_0211a95c(void) {
-    return data_020bd32c.func_0205c3a4_inline2();
+    return gSaveData.GetSaveValue_inline2();
 }
 
 s32 func_ov002_0211a980(void) {
@@ -1604,7 +1604,7 @@ s32 func_ov002_0211a980(void) {
 }
 
 s32 func_ov002_0211a988(void) {
-    return data_020bd32c.func_0205c3a4_inline3();
+    return gSaveData.GetSaveValue_inline3();
 }
 
 s32 func_ov002_0211a9b4(s32 *a0) {
@@ -1639,7 +1639,7 @@ s32 func_ov002_0211aa78(s32 *a0) {
         v1 = data_ov002_021260e0->func_v21(-1);
     }
     data_ov002_021260e0->mUnk_2184->SetGaugeValueWithEffect(1, v1);
-    data_020bd32c.func_0205d3ac(v1);
+    gSaveData.SetGaugeValue(v1);
     return 0;
 }
 
@@ -1650,7 +1650,7 @@ void func_ov002_0211aadc(void) {
 s32 func_ov002_0211aafc(void) {
     s32 v1;
 
-    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_2e;
+    v1 = gSaveData.GetSaveValue_inline()->mUnk_2e;
     return v1 >= 0 ? v1 + 1 : 0;
 }
 
@@ -1661,10 +1661,10 @@ s32 func_ov002_0211ab24(void) {
     CFieldPokemon *v4;
     CFieldPlayer *v5;
 
-    if (data_020bd32c.func_0205c3a4_inline()->mUnk_2e >= 0) {
+    if (gSaveData.GetSaveValue_inline()->mUnk_2e >= 0) {
         v1 = data_ov002_021260e0;
         v2 = v1->func_v11(-1);
-        data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
+        gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
         v2->mUnk_83c = -1;
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
@@ -1718,10 +1718,10 @@ s32 func_ov002_0211ad20(void) {
     CFieldPokemon *v8;
     CFieldPlayer *v9;
 
-    if (data_020bd32c.func_0205c3a4_inline()->mUnk_2e >= 0) {
+    if (gSaveData.GetSaveValue_inline()->mUnk_2e >= 0) {
         CFieldContext *v1 = data_ov002_021260e0;
         v2 = v1->func_v11(-1);
-        data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
+        gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
         v2->mUnk_83c = -1;
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
@@ -1824,20 +1824,20 @@ s32 func_ov002_0211b184(void) {
 }
 
 s32 func_ov002_0211b18c(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_38 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1dc4;
+    return gSaveData.GetSaveValue_inline()->mUnk_38 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc4;
 }
 
 void func_ov002_0211b1b4(s32 *a0) {
-    data_020bd32c.func_0205d4d0(*a0);
+    gSaveData.AddCustomPoints(*a0);
 }
 
 s32 func_ov002_0211b1cc(s32 *a0) {
-    data_020bd32c.func_0205d448(*a0);
+    gSaveData.SetCustomPoints(*a0);
     return 0;
 }
 
 s32 func_ov002_0211b1e8(s32 *a0) {
-    data_020bd32c.func_0205c4b0(0, (s16) *a0);
+    gSaveData.SetSceneArg(0, (s16) *a0);
     data_ov002_02129980.func_ov002_021068a8(4, 0, 1, 0);
     return 0;
 }
@@ -1871,19 +1871,19 @@ s32 func_ov002_0211b2d4(void) {
 }
 
 s32 func_ov002_0211b2ec(s32 *a0) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_3f = *a0;
+    gSaveData.GetSaveValue_inline()->mUnk_3f = *a0;
     return 0;
 }
 
 s32 func_ov002_0211b310(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_3f;
+    return gSaveData.GetSaveValue_inline()->mUnk_3f;
 }
 
 s32 func_ov002_0211b32c(char **a0) {
     CFieldContext *v1;
     CFieldContext *v2;
 
-    data_020bd32c.func_0205c4d4(*a0, 1);
+    gSaveData.SetNextScriptFunction(*a0, 1);
     v1 = data_ov002_021260e0;
     gSignSceneData.SetCaptureBgIndex(v1->func_v20());
     v2 = data_ov002_021260e0;
@@ -1897,7 +1897,7 @@ s32 func_ov002_0211b390(char **a0) {
     CFieldContext *v1;
     CFieldContext *v2;
 
-    data_020bd32c.func_0205c4d4(*a0, 0);
+    gSaveData.SetNextScriptFunction(*a0, 0);
     v1 = data_ov002_021260e0;
     gSignSceneData.SetCaptureBgIndex(v1->func_v20());
     v2 = data_ov002_021260e0;
@@ -1919,7 +1919,7 @@ s32 func_ov002_0211b41c(void) {
     CUpperScreenBase *v2;
     CFieldUpper *upper;
 
-    data_020bd32c.mUnk_08 |= 2;
+    gSaveData.mFlags |= 2;
     upper = &data_ov002_02129980;
     if (upper->mUnk_04 == 1 && (v2 = upper->mUnk_0c)) {
         ((CFieldUpperNormal *) v2)->func_ov002_0210779c(1);
@@ -1931,7 +1931,7 @@ s32 func_ov002_0211b464(void) {
     CUpperScreenBase *v2;
     CFieldUpper *upper;
 
-    data_020bd32c.mUnk_08 &= ~2;
+    gSaveData.mFlags &= ~2;
     upper = &data_ov002_02129980;
     if (upper->mUnk_04 == 1 && (v2 = upper->mUnk_0c)) {
         ((CFieldUpperNormal *) v2)->func_ov002_0210779c(0);
@@ -1953,8 +1953,8 @@ s32 func_ov002_0211b4ac(s32 *a0) {
 s32 func_ov002_0211b4e4(char **a0) {
     CFieldContext *v1;
 
-    data_020bd32c.func_0205c4d4(*a0, 1);
-    data_020bd32c.func_0205c43c(0x21, 1);
+    gSaveData.SetNextScriptFunction(*a0, 1);
+    gSaveData.SetSaveValue(0x21, 1);
     v1 = data_ov002_021260e0;
     if (v1->mUnk_1f2c < 0) {
         v1->mUnk_1f2c = SCENE_ID_STYLER_CUSTOM;
@@ -1965,7 +1965,7 @@ s32 func_ov002_0211b4e4(char **a0) {
 s32 func_ov002_0211b534(char **a0) {
     CFieldContext *v1;
 
-    data_020bd32c.func_0205c4d4(*a0, 1);
+    gSaveData.SetNextScriptFunction(*a0, 1);
     v1 = data_ov002_021260e0;
     if (v1->mUnk_1f2c < 0) {
         v1->mUnk_1f2c = SCENE_ID_NAME_ENTRY_US;
@@ -1986,8 +1986,8 @@ s32 func_ov002_0211b590(void) {
     v1 = 0;
     v2 = 0;
     do {
-        v3 = data_020bd32c
-                 .func_0205d9b8((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
+        v3 = gSaveData
+                 .GetBrowserEntry((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
                  ->mUnk_00;
         v2++;
         if (v3 >= 3) {
@@ -2005,7 +2005,7 @@ s32 func_ov002_0211b618(void) {
 
     v1 = 0;
     for (s32 v2 = 0; v2 < 0x3c; v2++) {
-        if (data_020bd32c.func_0205c3ec(v2, 0) == 6) {
+        if (gSaveData.GetQuestValue(v2, 0) == 6) {
             v1++;
         }
     }
@@ -2027,8 +2027,8 @@ s32 func_ov002_0211b678(void) {
     v1 = 0;
     v2 = 0;
     do {
-        v3 = data_020bd32c
-                 .func_0205d9b8((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
+        v3 = gSaveData
+                 .GetBrowserEntry((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
                  ->mUnk_00;
         v2++;
         if (v3 == 6) {
@@ -2047,8 +2047,8 @@ s32 func_ov002_0211b700(struct Unkov002_0211b700 *a0) {
     CFieldContext *v3;
 
     v1 = a0->mUnk_04;
-    data_020bd32c.func_0205c4d4(a0->mUnk_00, 1);
-    data_020bd32c.func_0205c43c(0x1d, v1 & 0xff);
+    gSaveData.SetNextScriptFunction(a0->mUnk_00, 1);
+    gSaveData.SetSaveValue(0x1d, v1 & 0xff);
     v2 = data_ov002_021260e0;
     gSignSceneData.SetCaptureBgIndex(v2->func_v20());
     v3 = data_ov002_021260e0;
@@ -2064,8 +2064,8 @@ s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0) {
     CFieldContext *v3;
 
     v1 = a0->mUnk_04;
-    data_020bd32c.func_0205c4d4(a0->mUnk_00, 0);
-    data_020bd32c.func_0205c43c(0x1d, v1 & 0xff);
+    gSaveData.SetNextScriptFunction(a0->mUnk_00, 0);
+    gSaveData.SetSaveValue(0x1d, v1 & 0xff);
     v2 = data_ov002_021260e0;
     gSignSceneData.SetCaptureBgIndex(v2->func_v20());
     v3 = data_ov002_021260e0;
@@ -2076,8 +2076,8 @@ s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0) {
 }
 
 s32 func_ov002_0211b7f0(s32 *a0) {
-    data_020bd32c.func_0205c4b0(0, (s16) *a0);
-    data_020bd32c.func_0205c4b0(1, 0);
+    gSaveData.SetSceneArg(0, (s16) *a0);
+    gSaveData.SetSceneArg(1, 0);
     data_ov002_021260e0->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
     return 0;
 }
@@ -2107,7 +2107,7 @@ s32 func_ov002_0211b88c(void) {
         v4 = v1->func_v11(-1);
         v3->SetPosition(v4->GetPosition());
     }
-    data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 0;
+    gSaveData.GetSaveValue_inline()->mUnk_00_9 = 0;
     data_ov002_02128c10.mUnk_3a0 = data_ov002_02128c10.mUnk_3a0 & ~1;
     return 0;
 }
@@ -2118,12 +2118,12 @@ s32 func_ov002_0211b954(s32 *a0) {
     s32 v4;
     Unkov026_020df464 *v3;
     s32 v2;
-    Unk020bd32c *v1 __attribute__((aligned(4)));
+    SaveData *v1 __attribute__((aligned(4)));
 
-    v1 = &data_020bd32c;
+    v1 = &gSaveData;
     v2 = *a0;
-    v3 = v1->mUnk_00;
-    v4 = v1->mUnk_04;
+    v3 = v1->mBlock;
+    v4 = v1->mWordOffset;
     v5 = v2;
     v7 = &data_ov002_02128c10;
     if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v7->mUnk_3a0_0 != 0) {
@@ -2149,15 +2149,15 @@ s32 func_ov002_0211b954(s32 *a0) {
 }
 
 s32 func_ov002_0211ba40(void) {
-    Unk020bd32c *v1 __attribute__((aligned(4)));
+    SaveData *v1 __attribute__((aligned(4)));
     CFieldAuthoringEventState *v2;
     s32 v4;
     s32 v5;
 
-    v1 = &data_020bd32c;
+    v1 = &gSaveData;
     v2 = &data_ov002_02128c10;
-    Unkov026_020df464 *v3 = v1->mUnk_00;
-    v4 = v1->mUnk_04;
+    Unkov026_020df464 *v3 = v1->mBlock;
+    v4 = v1->mWordOffset;
     v5 = 7;
     if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v2->mUnk_3a0_0 != 0) {
         v5 &= ~1;
@@ -2178,15 +2178,15 @@ void func_ov002_0211bb00(void) {
 }
 
 s32 func_ov002_0211bb14(s32 *a0) {
-    Unk020bd32c *v1 __attribute__((aligned(4)));
+    SaveData *v1 __attribute__((aligned(4)));
     s32 v4;
     s32 v5;
     CFieldAuthoringEventState *v7;
 
-    v1 = &data_020bd32c;
+    v1 = &gSaveData;
     s32 v2 = *a0;
-    Unkov026_020df464 *v3 = v1->mUnk_00;
-    v4 = v1->mUnk_04;
+    Unkov026_020df464 *v3 = v1->mBlock;
+    v4 = v1->mWordOffset;
     v5 = v2;
     v7 = &data_ov002_02128c10;
     if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || (v3->mUnk_00F[v4].mUnk_00_9 == 0 && v7->mUnk_3a0_0 == 0)) {
@@ -2201,15 +2201,15 @@ s32 func_ov002_0211bb14(s32 *a0) {
     data_ov002_0212981c.func_ov002_020eb058(0, v5);
     if ((v2 & 1) != 0) {
         v7->mUnk_3a0 &= ~1;
-        data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 0;
+        gSaveData.GetSaveValue_inline()->mUnk_00_9 = 0;
     }
     if ((v2 & 4) != 0) {
         v7->mUnk_3a0 &= ~2;
-        data_020bd32c.func_0205c3a4_inline()->mUnk_00_15 = 0;
+        gSaveData.GetSaveValue_inline()->mUnk_00_15 = 0;
     }
     if ((v2 & 2) != 0) {
         v7->mUnk_3a0 &= ~4;
-        data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 = 0;
+        gSaveData.GetSaveValue_inline()->mUnk_00_16 = 0;
     }
     return 0;
 }
@@ -2231,7 +2231,7 @@ s32 func_ov002_0211bc5c(void) {
 }
 
 void func_ov002_0211bc64(void) {
-    data_020bd32c.func_0205cbb4(-1);
+    gSaveData.GetPartyCount(-1);
 }
 
 s32 func_ov002_0211bc7c(s32 *a0) {
@@ -2242,13 +2242,13 @@ s32 func_ov002_0211bc7c(s32 *a0) {
     v1 = 0;
     v2 = *a0;
     v3 = 0;
-    if (data_020bd32c.func_0205cbb4(v1 - 1) > 0) {
+    if (gSaveData.GetPartyCount(v1 - 1) > 0) {
         do {
-            if (v2 == data_020bd32c.func_0205cc5c(v3, -1)) {
+            if (v2 == gSaveData.GetPartyPokemonId(v3, -1)) {
                 v1++;
             }
             v3++;
-        } while (v3 < data_020bd32c.func_0205cbb4(-1));
+        } while (v3 < gSaveData.GetPartyCount(-1));
     }
     return v1;
 }
@@ -2265,18 +2265,18 @@ s32 func_ov002_0211bce4(s32 *a0) {
     v3 = 0xfff & (v1 >> 0x10);
     v2 = 0;
     v4 = v1 << 0x10;
-    if (data_020bd32c.func_0205cbb4(v2 - 1) > 0) {
+    if (gSaveData.GetPartyCount(v2 - 1) > 0) {
         v5 = v3 << 0x10;
         v6 = v5 | 0x50000000 | (v4 >> 0x10);
         do {
-            if (v6 == data_020bd32c.func_0205ccf0(v2, -1)) {
+            if (v6 == gSaveData.GetPartyObjectId(v2, -1)) {
                 return 1;
             }
-            if ((v5 | 0x10000000 | (v4 >> 0x10)) == data_020bd32c.func_0205ccf0(v2, -1)) {
+            if ((v5 | 0x10000000 | (v4 >> 0x10)) == gSaveData.GetPartyObjectId(v2, -1)) {
                 return 1;
             }
             v2++;
-        } while (v2 < data_020bd32c.func_0205cbb4(-1));
+        } while (v2 < gSaveData.GetPartyCount(-1));
     }
     return 0;
 }
@@ -2286,7 +2286,7 @@ s32 func_ov002_0211bd8c(void) {
 }
 
 s32 func_ov002_0211bd94(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_00_1;
+    return gSaveData.GetSaveValue_inline()->mUnk_00_1;
 }
 
 s32 func_ov002_0211bdb4(struct Vec2 *a0) {
@@ -2297,16 +2297,16 @@ s32 func_ov002_0211bdb4(struct Vec2 *a0) {
     v1 = 0;
     v2 = a0->mX;
     v3 = a0->mY;
-    if (data_020bd32c.func_0205cbb4(v1 - 1) > 0) {
+    if (gSaveData.GetPartyCount(v1 - 1) > 0) {
         do {
-            if (v2 == data_020bd32c.func_0205cc5c(v1, -1)) {
+            if (v2 == gSaveData.GetPartyPokemonId(v1, -1)) {
                 if (v3 <= 0) {
-                    return data_020bd32c.func_0205ccf0(v1, -1);
+                    return gSaveData.GetPartyObjectId(v1, -1);
                 }
                 v3--;
             }
             v1++;
-        } while (v1 < data_020bd32c.func_0205cbb4(-1));
+        } while (v1 < gSaveData.GetPartyCount(-1));
     }
     return -1;
 }
@@ -2323,8 +2323,8 @@ s32 func_ov002_0211be48(void) {
     struct Unkov026_020df464 *v1;
     s32 v2;
 
-    v1 = data_020bd32c.mUnk_00;
-    v2 = data_020bd32c.mUnk_04;
+    v1 = gSaveData.mBlock;
+    v2 = gSaveData.mWordOffset;
     v1->mUnk_00[v2] = v1->mUnk_00[v2] | 2;
     return 0;
 }
@@ -2389,8 +2389,8 @@ s32 func_ov002_0211bf7c(void) {
     struct Unkov026_020df464 *v1;
     s32 v2;
 
-    v1 = data_020bd32c.mUnk_00;
-    v2 = data_020bd32c.mUnk_04;
+    v1 = gSaveData.mBlock;
+    v2 = gSaveData.mWordOffset;
     v1->mUnk_00[v2] = v1->mUnk_00[v2] | 2;
     return 0;
 }
@@ -2399,14 +2399,14 @@ s32 func_ov002_0211bfa0(void) {
     struct Unkov026_020df464 *v1;
     s32 v2;
 
-    v1 = data_020bd32c.mUnk_00;
-    v2 = data_020bd32c.mUnk_04;
+    v1 = gSaveData.mBlock;
+    v2 = gSaveData.mWordOffset;
     v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~2;
     return 0;
 }
 
 s32 func_ov002_0211bfc4(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_00_1;
+    return gSaveData.GetSaveValue_inline()->mUnk_00_1;
 }
 
 s32 func_ov002_0211bfe4(struct Vec2 *a0) {
@@ -2427,16 +2427,16 @@ s32 func_ov002_0211bfe4(struct Vec2 *a0) {
             v6 = data_ov002_021260e0;
             v7 = v5->mData;
             v6->func_v13(-1)->func_ov002_020ea54c(v5);
-            data_020bd32c.func_0205ca38(v4);
+            gSaveData.RemovePartyPokemon(v4);
             v1->func_v5(v5);
             data_ov002_021260e0->mUnk_1e34.DeleteData(v7);
             return 1;
         }
     } else {
-        for (v8 = 0; v8 < data_020bd32c.func_0205cbb4(-1); v8++) {
-            if (v2 == data_020bd32c.func_0205cc5c(v8, -1)) {
+        for (v8 = 0; v8 < gSaveData.GetPartyCount(-1); v8++) {
+            if (v2 == gSaveData.GetPartyPokemonId(v8, -1)) {
                 if (v3 <= 0) {
-                    func_0205c90c(&data_020bd32c, v8, -1);
+                    RemovePartyPokemonAt(&gSaveData, v8, -1);
                     return 1;
                 }
                 v3--;
@@ -2461,20 +2461,20 @@ s32 func_ov002_0211c11c(s32 *a0) {
                 v4 = data_ov002_021260e0;
                 v5 = v3->mData;
                 v4->func_v13(-1)->func_ov002_020ea54c(v3);
-                data_020bd32c.func_0205ca38(v1);
+                gSaveData.RemovePartyPokemon(v1);
                 v2->func_v5(v3);
                 data_ov002_021260e0->mUnk_1e34.DeleteData(v5);
                 return 1;
             }
-        } else if (data_020bd32c.func_0205cbb4(-1) != 0) {
-            return data_020bd32c.func_0205ca38(v1);
+        } else if (gSaveData.GetPartyCount(-1) != 0) {
+            return gSaveData.RemovePartyPokemon(v1);
         }
     }
     return 0;
 }
 
 s32 func_ov002_0211c1ec(void) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_00_8;
+    return gSaveData.GetSaveValue_inline()->mUnk_00_8;
 }
 
 s32 func_ov002_0211c20c(void) {
@@ -2482,23 +2482,23 @@ s32 func_ov002_0211c20c(void) {
     Unkov026_020df464 *v2;
     s32 v3;
 
-    v1 = data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04];
+    v1 = gSaveData.mBlock->mUnk_00[gSaveData.mWordOffset];
     if (((struct {
              u32 p : 8;
              u32 f : 1;
-         } *) &(*&data_020bd32c)
-             .mUnk_00->mUnk_00[data_020bd32c.mUnk_04])
+         } *) &(*&gSaveData)
+             .mBlock->mUnk_00[gSaveData.mWordOffset])
             ->f != 0) {
         if (((struct {
                  u32 p : 9;
                  u32 f : 1;
-             } *) &(*&data_020bd32c)
-                 .mUnk_00->mUnk_00[data_020bd32c.mUnk_04])
+             } *) &(*&gSaveData)
+                 .mBlock->mUnk_00[gSaveData.mWordOffset])
                 ->f == 0) {
             data_ov002_0212981c.func_ov002_020eb058(0, 1);
         }
-        v2 = (data_020bd32c.mUnk_00);
-        v3 = data_020bd32c.mUnk_04;
+        v2 = (gSaveData.mBlock);
+        v3 = gSaveData.mWordOffset;
         v2->mUnk_00[v3] = v2->mUnk_00[v3] & ~0x100;
     }
     return 0;
@@ -2848,7 +2848,7 @@ s32 func_ov002_0211caf8(s32 *a0) {
 }
 
 void func_ov002_0211cb58(void) {
-    data_020bd32c.func_0205dd38();
+    gSaveData.GetPokePortIdCount();
 }
 
 s32 func_ov002_0211cb6c(struct Unkov002_02119644 *a0) {

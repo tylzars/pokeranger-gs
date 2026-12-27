@@ -54,7 +54,7 @@ CStylerCustomScene::CStylerCustomScene() {
     mUnk_23b8 = &gSoundManager;
     mUnk_23bc = &gMessageFiles;
     mUnk_23b8->func_02021d7c();
-    if (data_020bd32c.func_0205c3a4(0x21) == 0) {
+    if (gSaveData.GetSaveValue(0x21) == 0) {
         mUnk_2428 = 0;
         mUnk_242c = 0;
         mUnk_2430 = 0;
@@ -182,16 +182,16 @@ void CStylerCustomScene::LoadResource() {
     mUnk_10 = 0;
     mUnk_14 = -1;
     mUnk_18 = -1;
-    mUnk_1c = data_020bd32c.func_0205c3a4_inline()->mUnk_38 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1dc4;
+    mUnk_1c = gSaveData.GetSaveValue_inline()->mUnk_38 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc4;
     mUnk_20 = 0;
-    mUnk_24 = data_020bd32c.func_0205c3a4(9);
-    mUnk_23c0[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[0];
-    mUnk_23c0[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[1];
-    mUnk_23c0[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[2];
-    mUnk_23c0[3] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[3];
-    mUnk_23c0[4] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[4];
-    mUnk_23c0[5] = func_0205c3a4_inline7()->mUnk_40.mUnk_00[5];
-    mUnk_23c0[6] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[6];
+    mUnk_24 = gSaveData.GetSaveValue(9);
+    mUnk_23c0[0] = gSaveData.GetSaveValue_inline()->mUnk_40[0];
+    mUnk_23c0[1] = gSaveData.GetSaveValue_inline()->mUnk_40[1];
+    mUnk_23c0[2] = gSaveData.GetSaveValue_inline()->mUnk_40[2];
+    mUnk_23c0[3] = gSaveData.GetSaveValue_inline()->mUnk_40[3];
+    mUnk_23c0[4] = gSaveData.GetSaveValue_inline()->mUnk_40[4];
+    mUnk_23c0[5] = GetSaveValue_inline7()->mUnk_40.mUnk_00[5];
+    mUnk_23c0[6] = gSaveData.GetSaveValue_inline()->mUnk_40[6];
     mUnk_23dc[0] = mUnk_23c0[0];
     mUnk_23dc[1] = mUnk_23c0[1];
     mUnk_23dc[2] = mUnk_23c0[2];
@@ -261,17 +261,17 @@ s32 CStylerCustomScene::func_v2() {
         case 5:
             if (gScreenFaders.IsFading(0) == 0) {
                 if (mUnk_2428 == 1) {
-                    data_020bd32c.func_0205d734(0, mUnk_2438);
-                    data_020bd32c.func_0205d734(1, mUnk_243c);
-                    data_020bd32c.func_0205d734(2, mUnk_2440);
-                    data_020bd32c.func_0205d734(3, mUnk_2444);
-                    data_020bd32c.func_0205d734(4, mUnk_2448);
-                    data_020bd32c.func_0205d734(5, mUnk_244c);
-                    data_020bd32c.func_0205d734(6, mUnk_2450);
-                    data_020bd32c.func_0205d448(mUnk_2454);
+                    gSaveData.SetCustomUpgradeLevel(0, mUnk_2438);
+                    gSaveData.SetCustomUpgradeLevel(1, mUnk_243c);
+                    gSaveData.SetCustomUpgradeLevel(2, mUnk_2440);
+                    gSaveData.SetCustomUpgradeLevel(3, mUnk_2444);
+                    gSaveData.SetCustomUpgradeLevel(4, mUnk_2448);
+                    gSaveData.SetCustomUpgradeLevel(5, mUnk_244c);
+                    gSaveData.SetCustomUpgradeLevel(6, mUnk_2450);
+                    gSaveData.SetCustomPoints(mUnk_2454);
                     return SCENE_ID_FIELD;
                 }
-                data_020bd32c.func_0205c4b0(0, 2);
+                gSaveData.SetSceneArg(0, 2);
                 return SCENE_ID_FIELD_MENU;
             }
             break;
@@ -1062,14 +1062,14 @@ void CStylerCustomScene::func_ov018_020d2fe8() {
     func_ov018_020d0f68();
     func_ov018_020d190c(0, 0);
     func_ov018_020d2b80();
-    data_020bd32c.func_0205d734(0, mUnk_23c0[0]);
-    data_020bd32c.func_0205d734(1, mUnk_23c0[1]);
-    data_020bd32c.func_0205d734(2, mUnk_23c0[2]);
-    data_020bd32c.func_0205d734(3, mUnk_23c0[3]);
-    data_020bd32c.func_0205d734(4, mUnk_23c0[4]);
-    data_020bd32c.func_0205d734(5, mUnk_23c0[5]);
-    data_020bd32c.func_0205d734(6, mUnk_23c0[6]);
-    data_020bd32c.func_0205d448(mUnk_1c);
+    gSaveData.SetCustomUpgradeLevel(0, mUnk_23c0[0]);
+    gSaveData.SetCustomUpgradeLevel(1, mUnk_23c0[1]);
+    gSaveData.SetCustomUpgradeLevel(2, mUnk_23c0[2]);
+    gSaveData.SetCustomUpgradeLevel(3, mUnk_23c0[3]);
+    gSaveData.SetCustomUpgradeLevel(4, mUnk_23c0[4]);
+    gSaveData.SetCustomUpgradeLevel(5, mUnk_23c0[5]);
+    gSaveData.SetCustomUpgradeLevel(6, mUnk_23c0[6]);
+    gSaveData.SetCustomPoints(mUnk_1c);
     func_ov018_020d3fcc();
     func_ov018_020d3898();
     func_ov018_020d34bc();
@@ -1115,7 +1115,7 @@ void CStylerCustomScene::func_ov018_020d34bc() {
     s32 v9;
     s32 v11;
 
-    v1 = data_020bd32c.func_0205d7a0();
+    v1 = gSaveData.GetGaugeMax();
     if (v1 < 0x64) {
         mUnk_30.SetButtonVisible(1, 0, 0);
     } else {
@@ -1125,7 +1125,7 @@ void CStylerCustomScene::func_ov018_020d34bc() {
     v2 = v1 / 0xa;
     mUnk_30.SetButtonAnimation(1, 1, v2 % 0xa);
     mUnk_30.SetButtonAnimation(1, 2, v1 % 0xa);
-    v3 = data_020bd32c.func_0205d804();
+    v3 = gSaveData.func_0205d804();
     if (v3 < 0x64) {
         mUnk_30.SetButtonVisible(1, 3, 0);
     } else {
@@ -1135,9 +1135,9 @@ void CStylerCustomScene::func_ov018_020d34bc() {
     v4 = v3 / 0xa;
     mUnk_30.SetButtonAnimation(1, 4, v4 % 0xa);
     mUnk_30.SetButtonAnimation(1, 5, v3 % 0xa);
-    mUnk_30.SetButtonAnimation(1, 7, data_020bd32c.func_0205c3a4_inline()->mUnk_40[2]);
+    mUnk_30.SetButtonAnimation(1, 7, gSaveData.GetSaveValue_inline()->mUnk_40[2]);
     struct Unkov018_020d34bcZ sp18 = {0, 20, 40, 50};
-    v6 = sp18.mUnk_00[data_020bd32c.func_0205c3a4_inline()->mUnk_40[3]];
+    v6 = sp18.mUnk_00[gSaveData.GetSaveValue_inline()->mUnk_40[3]];
     if (v6 < 0xa) {
         mUnk_30.SetButtonVisible(1, 8, 0);
     } else {
@@ -1146,14 +1146,14 @@ void CStylerCustomScene::func_ov018_020d34bc() {
     }
     mUnk_30.SetButtonAnimation(1, 9, v6 % 0xa);
     struct Unkov018_020d34bcY spc = {166, 133, 100};
-    v8 = spc.mUnk_00[data_020bd32c.func_0205c3a4_inline()->mUnk_40[4]];
+    v8 = spc.mUnk_00[gSaveData.GetSaveValue_inline()->mUnk_40[4]];
     mUnk_30.SetButtonAnimation(1, 0xb, v8 / 0x64);
     v9 = v8 / 0xa;
     mUnk_30.SetButtonAnimation(1, 0xd, v9 % 0xa + 0xe);
     mUnk_30.SetButtonAnimation(1, 0xe, v8 % 0xa + 0xe);
-    mUnk_30.SetButtonAnimation(1, 0xf, data_020bd32c.func_0205c3a4_inline()->mUnk_40[5]);
+    mUnk_30.SetButtonAnimation(1, 0xf, gSaveData.GetSaveValue_inline()->mUnk_40[5]);
     struct Unkov018_020d34bcY sp0 = {0, 20, 40};
-    v11 = sp0.mUnk_00[data_020bd32c.func_0205c3a4_inline()->mUnk_40[6]];
+    v11 = sp0.mUnk_00[gSaveData.GetSaveValue_inline()->mUnk_40[6]];
     if (v11 < 0xa) {
         mUnk_30.SetButtonVisible(1, 0x10, 0);
     } else {

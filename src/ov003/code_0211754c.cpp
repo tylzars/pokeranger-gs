@@ -206,7 +206,7 @@ s32 CSkyRatiButton::func_ov003_02117930() {
                 v4 = 0;
             }
             if (v4 == 1) {
-                if (data_020bd32c.func_0205c3a4_inline2() != 0) {
+                if (gSaveData.GetSaveValue_inline2() != 0) {
                     v5 = 0xfb;
                 } else {
                     v5 = 0xfd;

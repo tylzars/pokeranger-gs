@@ -14,36 +14,36 @@ struct Unk020bd31c;
 class CPlayerMapLocation : public CDrawable {
 public:
     CPlayerMapLocation();
-    void func_0205b5f8();
+    void ResetMapLocation();
     virtual ~CPlayerMapLocation();
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_0205b620(s32 a1);
-    void func_0205b624();
-    void func_0205b680();
-    void func_0205b79c(struct CommandListWriter *a1);
-    void func_0205b924(struct CommandListWriter *a1, s32 a2);
-    void func_0205ba6c(struct CommandListWriter *a1, s32 a2);
-    s32 func_0205bcb8();
+    void NopUpdate(s32 a1);
+    void Draw();
+    void BuildMapCommandList();
+    void AddFrame(struct CommandListWriter *a1);
+    void AddAreaBox(struct CommandListWriter *a1, s32 a2);
+    void AddPlayerMarker(struct CommandListWriter *a1, s32 a2);
+    s32 GetLeftX();
     void func_ov003_020fefb4_inline(s32 a1, u8 a2) {
-        mUnk_51f |= 1 << a1;
-        mUnk_518[a1] = a2;
+        mPlayerMask |= 1 << a1;
+        mPlayerAreas[a1] = a2;
     }
 
-    /* 00c */ u8 mUnk_0c[0x500];
-    /* 50c */ s32 mUnk_50c;
-    /* 510 */ s32 mUnk_510;
-    /* 514 */ s32 mUnk_514;
-    /* 518 */ u8 mUnk_518[4];
-    /* 51c */ u8 mUnk_51c;
-    /* 51d */ u8 mUnk_51d;
+    /* 00c */ u8 mCommandList[0x500];
+    /* 50c */ s32 mCommandListSize;
+    /* 510 */ s32 mOffsetX;
+    /* 514 */ s32 mOffsetY;
+    /* 518 */ u8 mPlayerAreas[4];
+    /* 51c */ u8 mAreaCount;
+    /* 51d */ u8 mOwnAid;
     /* 51e */ u8 pad_51e[0x1];
-    /* 51f */ u8 mUnk_51f;
-    /* 520 */ u8 mUnk_520;
-    /* 521 */ u8 mUnk_521;
+    /* 51f */ u8 mPlayerMask;
+    /* 520 */ u8 mVisible;
+    /* 521 */ u8 mLockedExitArea;
     /* 522 */ u8 mUnk_522;
     /* 523 */ u8 pad_523[0x1];
 };
 
 void AddCommandListRect(struct CommandListWriter *writer, s16 x, s16 y, s16 width, s16 height);
-void func_0205b61c(void);
+void NopPlayerMapLocation(void);

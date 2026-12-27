@@ -93,9 +93,9 @@ void SoundManager::Init() {
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    data_020bd32c.func_0205c43c(6, 0);
-    data_020bd32c.func_0205c43c(7, 0);
-    data_020bd32c.func_0205c43c(8, 0);
+    gSaveData.SetSaveValue(6, 0);
+    gSaveData.SetSaveValue(7, 0);
+    gSaveData.SetSaveValue(8, 0);
     mSavedSeqGroup = -1;
     mSavedSeqNumber = -1;
 }
@@ -126,7 +126,7 @@ void SoundManager::LoadMapSeqGroup() {
     if (func_02021c0c() != 0) {
         return;
     }
-    seqGroup = data_020bd32c.func_0205d944();
+    seqGroup = gSaveData.GetMapSeqGroup();
     soundSystem = mSoundSystem;
     if (seqGroup == soundSystem->mSeqGroup) {
         return;
@@ -139,7 +139,7 @@ void SoundManager::LoadMapSeqGroup() {
 void SoundManager::RestoreMapSeqGroup() {
     s32 seqGroup;
 
-    seqGroup = data_020bd32c.func_0205d944();
+    seqGroup = gSaveData.GetMapSeqGroup();
     ClearStoredSeq();
     func_02021bb4();
     mSoundSystem->StopSeq(0);
@@ -150,10 +150,10 @@ void SoundManager::RestoreMapSeqGroup() {
 void SoundManager::StartMapSeq(s32 fadeFrames) {
     s32 seqNumber;
 
-    if (data_020bd32c.func_0205c3a4(6) != 0) {
+    if (gSaveData.GetSaveValue(6) != 0) {
         return;
     }
-    seqNumber = data_020bd32c.func_0205d980();
+    seqNumber = gSaveData.GetMapSeqNumber();
     if (seqNumber == mSoundSystem->mSeqNumber && IsSeqPlaying(seqNumber) != 0) {
         return;
     }
@@ -210,15 +210,15 @@ BOOL SoundManager::HasSavedSeq() {
 void SoundManager::LoadStoredSeqGroup() {
     mSoundSystem->StopSeq(0);
     mSoundSystem->ClearSeqHeap();
-    mSoundSystem->LoadSeqGroup(data_020bd32c.func_0205c3a4(7));
+    mSoundSystem->LoadSeqGroup(gSaveData.GetSaveValue(7));
 }
 
 void SoundManager::StartStoredSeq(s32 fadeFrames) {
-    mSoundSystem->StartSeq(data_020bd32c.func_0205c3a4(8), fadeFrames);
+    mSoundSystem->StartSeq(gSaveData.GetSaveValue(8), fadeFrames);
 }
 
 BOOL SoundManager::HasStoredSeq() {
-    return data_020bd32c.func_0205c3a4(6) == 1;
+    return gSaveData.GetSaveValue(6) == 1;
 }
 
 void SoundManager::StartSeq(s32 seqNumber, s32 fadeFrames) {
@@ -226,21 +226,21 @@ void SoundManager::StartSeq(s32 seqNumber, s32 fadeFrames) {
 }
 
 void SoundManager::StoreSeq() {
-    data_020bd32c.func_0205c43c(6, 1);
-    data_020bd32c.func_0205c43c(7, mSoundSystem->mSeqGroup & 0xff);
-    data_020bd32c.func_0205c43c(8, mSoundSystem->mSeqNumber & 0xff);
+    gSaveData.SetSaveValue(6, 1);
+    gSaveData.SetSaveValue(7, mSoundSystem->mSeqGroup & 0xff);
+    gSaveData.SetSaveValue(8, mSoundSystem->mSeqNumber & 0xff);
 }
 
 void SoundManager::ClearStoredSeq() {
-    data_020bd32c.func_0205c43c(6, 0);
+    gSaveData.SetSaveValue(6, 0);
 }
 
 void SoundManager::func_02021b98() {
-    data_020bd32c.func_0205c43c(0x1a, 1);
+    gSaveData.SetSaveValue(0x1a, 1);
 }
 
 void SoundManager::func_02021bb4() {
-    data_020bd32c.func_0205c43c(0x1a, 0);
+    gSaveData.SetSaveValue(0x1a, 0);
 }
 
 void SoundManager::func_02021bd0(s32 unused) {
@@ -251,7 +251,7 @@ void SoundManager::func_02021bd0(s32 unused) {
 }
 
 BOOL SoundManager::func_02021c0c() {
-    return data_020bd32c.func_0205c3a4(0x1a) == 1;
+    return gSaveData.GetSaveValue(0x1a) == 1;
 }
 
 void SoundManager::StopSeq(s32 fadeFrames) {

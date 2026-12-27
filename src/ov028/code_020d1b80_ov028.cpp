@@ -157,7 +157,7 @@ s32 CDemoScene::func_ov028_020d20b8(CDemoContext *a1, s32 a2) {
     if (v8 >= 0) {
         v2 = v8;
         if (v8 == SCENE_ID_FIELD || v8 == SCENE_ID_PLAYER_SELECT || v8 == SCENE_ID_DOWNLOAD_MISSION_RESTART) {
-            data_020bd32c.func_0205e8b0();
+            gSaveData.StartPlayTime();
         }
     }
     return v2;

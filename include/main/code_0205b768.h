@@ -6,7 +6,7 @@
 
 struct CommandListWriter;
 
-class Unk020bd32c;
+class SaveData;
 struct Unk020bd320A;
 struct Unk020bd320B;
 
@@ -51,7 +51,7 @@ struct Unk020bd320A {
     BOOL func_ov002_020d1cec_inline3(s32 a) {
         return (mUnk_1cec & (1 << a)) != 0;
     }
-    u8 *func_0205c3a4_inline9() {
+    u8 *GetSaveValue_inline9() {
         return mUnk_1c96;
     }
     u8 func_ov002_020d1cec_inline4() {
@@ -174,12 +174,12 @@ struct Unk020bd320A {
     /* 8b1c */ u8 pad_8b1c[0x4];
 };
 
-extern const s8 data_0209c524[0xc];
-extern const s8 data_0209c530[0xc];
-extern s8 *data_020a8890[2];
+extern const s8 gDefaultNameNatsumi[0xc];
+extern const s8 gDefaultNameNatsuya[0xc];
+extern s8 *gDefaultNames[2];
 
 static inline u8 func_0206149c_inline(struct Unk020bd320A *a) {
     return a->mUnk_00_0;
 }
 
-s32 func_0205bcd4(void);
+s32 AllocSaveData(void);

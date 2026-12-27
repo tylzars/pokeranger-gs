@@ -65,7 +65,7 @@ void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 0:
-            v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;
+            v2 = gSaveData.GetSaveValue_inline()->mUnk_1df4;
             if (v2 < mUnk_864) {
                 return;
             }
@@ -86,7 +86,7 @@ void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
             if (func_ov002_020f3d9c() < mUnk_928) {
                 return;
             }
-            mUnk_944 = data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;
+            mUnk_944 = gSaveData.GetSaveValue_inline()->mUnk_1df4;
             func_ov002_020f40bc(mUnk_924);
             func_v53(1, mUnk_930);
             return;
@@ -94,7 +94,7 @@ void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
 }
 
 s32 CFieldTargetObjectSpout::func_ov002_020f3d9c() {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 - mUnk_944;
+    return gSaveData.GetSaveValue_inline()->mUnk_1df4 - mUnk_944;
 }
 
 struct Unkov002_020f3dc4Pt {
@@ -223,7 +223,7 @@ void CFieldTargetObjectSpout::func_ov002_020f4190() {
     u32 v4;
 
     v1 = mUnk_864;
-    v2 = data_020bd32c.func_0205c3a4_inline8()->mUnk_1df4;
+    v2 = gSaveData.GetSaveValue_inline8()->mUnk_1df4;
     if (v2 > v1) {
         v3 = (v2 - v1) % mUnk_928;
         mUnk_944 = v2 - v3;

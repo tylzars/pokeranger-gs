@@ -128,7 +128,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     }
     gBinaryFileLoadManage->SetAsync(0, "GameSystem.cpp", 0x145, __FUNCTION__);
     gHeaps.SetCurrent(0);
-    func_0205bcd4();
+    AllocSaveData();
     func_0205eb50();
     gSoundManager.Init();
     gFonts.InitFonts(3);

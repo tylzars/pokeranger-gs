@@ -101,8 +101,8 @@ void CBossProduceScene::LoadResource() {
     struct UnkS32x4 sp10;
 
     a0->mUnk_10 = 0;
-    a0->mUnk_20 = data_020bd32c.func_0205c418(0);
-    a0->mUnk_24 = data_020bd32c.func_0205c418(1);
+    a0->mUnk_20 = gSaveData.GetSceneArg(0);
+    a0->mUnk_24 = gSaveData.GetSceneArg(1);
     a0->mUnk_28.Init(1, 0);
     if (a0->mUnk_20 >= 0) {
         gSoundManager.func_02021d7c();
@@ -276,7 +276,7 @@ s32 CBossProduceScene::func_v2() {
                     if (mUnk_24 < 0) {
                         return SCENE_ID_CAPTURE;
                     }
-                    data_020bd32c.func_0205c4b0(0, (s16) mUnk_24);
+                    gSaveData.SetSceneArg(0, (s16) mUnk_24);
                     return SCENE_ID_BOSS_PRODUCE;
                 }
                 break;

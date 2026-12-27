@@ -68,7 +68,7 @@ CFieldTeleportState data_ov002_021290c4;
 struct UnkS16x3 *func_ov002_020e4224(s32 a0) {
     struct UnkS16x3 *v1 = 0;
 
-    if (data_020bd32c.mUnk_00->mUnk_32[data_020bd32c.mUnk_04].mUnk_00 >= 0x2a && a0 == 0x21) {
+    if (gSaveData.mBlock->mUnk_32[gSaveData.mWordOffset].mUnk_00 >= 0x2a && a0 == 0x21) {
         v1 = &data_ov002_02121444[9];
     } else {
         for (u32 i = 0; i < 0xa; i++) {
@@ -122,8 +122,8 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
         d->StartMessage(0x100010e, 0x11, 0, 1, 0, 1, 1, 0);
         mUnk_04 = 0;
     }
-    data_020bd32c.func_0205c4b0(0, (s16) mUnk_58->mUnk_85c);
-    data_020bd32c.func_0205c4b0(1, 0);
+    gSaveData.SetSceneArg(0, (s16) mUnk_58->mUnk_85c);
+    gSaveData.SetSceneArg(1, 0);
     a1->mUnk_1f48->mUnk_18 = 1;
     a1->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
     a1->func_v11(-1)->func_v35();
@@ -134,7 +134,7 @@ void CFieldTeleportState::func_v4(CFieldContext *a1) {
     if (mUnk_58 && mUnk_08 != 0) {
         ActorData *v3 = mUnk_58->mData;
         a1->func_v13(-1)->func_ov002_020ea54c(mUnk_58);
-        data_020bd32c.func_0205ca38(mUnk_58->mUnk_08);
+        gSaveData.RemovePartyPokemon(mUnk_58->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5(mUnk_58);
         a1->mUnk_1e34.DeleteData(v3);
@@ -150,7 +150,7 @@ void CFieldTeleportState::func_v4(CFieldContext *a1) {
 }
 
 static inline void func_ov002_020e457c_inline(s32 a) {
-    if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_1) {
+    if (gSaveData.GetSaveValue_inline()->mUnk_00_1) {
         data_ov002_0212981c.func_ov002_020eb058(a, 7);
     } else {
         data_ov002_0212981c.func_ov002_020eb058(a, 3);

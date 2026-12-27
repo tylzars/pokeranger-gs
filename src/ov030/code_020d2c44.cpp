@@ -114,7 +114,7 @@ void CSignMemoInputState::func_v0(CSignMemoContext *a1) {
     a1->func_ov030_020d08a8(0x1000104);
     gMessageWindow.StartMessage(0x1000104, 0x21, 0, 1, 0, 1, 1, 0);
     mUnk_c8c = 1;
-    mUnk_c88 = data_020bd32c.func_0205c3a4(0xf);
+    mUnk_c88 = gSaveData.GetSaveValue(0xf);
     mUnk_04 = 1;
 }
 
@@ -199,7 +199,7 @@ void CSignMemoInputState::func_v5(CSignMemoContext *a1) {
     v2->ReleaseActors();
     a1->mUnk_18.DeleteData(mUnk_c80);
     gMessageWindow.ReleaseMessageWindow();
-    data_020bd32c.func_0205c43c(0xf, mUnk_c88);
+    gSaveData.SetSaveValue(0xf, mUnk_c88);
 }
 
 void CSignMemoInputState::func_v3() {

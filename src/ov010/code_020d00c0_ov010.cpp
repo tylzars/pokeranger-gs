@@ -45,7 +45,7 @@
 CMapScene::CMapScene() {
     gSoundManager.func_02021d7c();
 
-    s32 v1 = data_020bd32c.func_0205c418(0);
+    s32 v1 = gSaveData.GetSceneArg(0);
     mUnk_2458 = v1;
     if (v1 != 0) {
         mUnk_2458 = 1;
@@ -181,12 +181,12 @@ void CMapScene::LoadResource() {
     mUnk_14.SetButtonPriority(0, 9, 2);
     mUnk_14.SetButtonPriority(0, 10, 2);
     mUnk_14.SetButtonPriority(0, 14, 2);
-    mUnk_23b8 = data_020bd32c.func_0205c3a4(1);
-    mUnk_23bc = data_020bd32c.func_0205c3a4(2);
-    mUnk_23c0 = data_020bd32c.func_0205c3a4(3);
-    mUnk_23c4 = data_020bd32c.func_0205c3a4(4);
+    mUnk_23b8 = gSaveData.GetSaveValue(1);
+    mUnk_23bc = gSaveData.GetSaveValue(2);
+    mUnk_23c0 = gSaveData.GetSaveValue(3);
+    mUnk_23c4 = gSaveData.GetSaveValue(4);
     for (s32 v2 = 0; v2 < 35; v2++) {
-        mUnk_23c8[v2] = data_020bd32c.func_0205c3a4_inline()->mUnk_1830[v2];
+        mUnk_23c8[v2] = gSaveData.GetSaveValue_inline()->mUnk_1830[v2];
     }
     if (mUnk_23b8 == 1) {
         mUnk_14.QueueScreenCopy(0, 0);
@@ -233,12 +233,12 @@ void CMapScene::LoadResource() {
     mUnk_14.SetButtonVisible(0, 7, 0);
     mUnk_14.SetButtonVisible(0, 8, 0);
     mUnk_14.SetButtonVisible(0, 9, 0);
-    u16 v3 = data_020bd32c.func_0205c3a4_inline()->mUnk_2c;
+    u16 v3 = gSaveData.GetSaveValue_inline()->mUnk_2c;
     s32 v4 = gFieldMapDataManage.GetRow(v3)->mUnk_1c;
     if (data_ov010_020d1b08[v4 * 2] != 0) {
         mUnk_14.SetComponentPosition(0, 10, data_ov010_020d1b08[v4 * 2] - 8, data_ov010_020d1b08[v4 * 2 + 1] - 16);
         mUnk_14.SetButtonVisible(0, 10, 1);
-        if (data_020bd32c.func_0205c3a4_inline2() == 1) {
+        if (gSaveData.GetSaveValue_inline2() == 1) {
             mUnk_14.SetButtonAnimation(0, 10, 1);
         }
     } else {
@@ -256,7 +256,7 @@ void CMapScene::LoadResource() {
         mUnk_245c = 1;
     } else {
         data_020bd444.func_0205f40c();
-        if (data_020bd32c.func_0205c3a4(37) == 1) {
+        if (gSaveData.GetSaveValue(37) == 1) {
             data_020bd444.func_0205f41c(0x9b6);
         } else {
             data_020bd444.func_0205f41c(0x9b5);
@@ -268,7 +268,7 @@ void CMapScene::LoadResource() {
         v1->FindOrLoad(0x1000109);
         v1->FindOrLoad(0x100003d);
         mUnk_2460.func_0206038c();
-        s32 v11 = data_020bd32c.func_0205c418(5);
+        s32 v11 = gSaveData.GetSceneArg(5);
         mUnk_2460.func_02060640();
         mUnk_2460.func_02060750(v11);
         mUnk_2460.func_0206084c();
@@ -397,7 +397,7 @@ s32 CMapScene::func_v2() {
     }
     if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
         if (mUnk_2454 == SCENE_ID_FIELD_MENU) {
-            data_020bd32c.func_0205c4b0(0, 6);
+            gSaveData.SetSceneArg(0, 6);
         }
         return mUnk_2454;
     }

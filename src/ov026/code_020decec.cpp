@@ -253,7 +253,7 @@ void CMultiPlayQuestExperience::func_ov026_020df3c4() {
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df464() {
-    Unk020bd32c *v1;
+    SaveData *v1;
     UnkStruct_020bd4e8 *v2;
     s32 v3;
     s32 v4;
@@ -271,9 +271,9 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
     s32 v17;
     s32 v18;
 
-    v1 = (&data_020bd32c);
+    v1 = (&gSaveData);
     v2 = &data_020bd4e8;
-    Unk020bd320A *b = v1->func_0205c3a4_inline();
+    Unk020bd320A *b = v1->GetSaveValue_inline();
     v3 = b->mUnk_1af4 ^ b->mUnk_1dbc;
     v4 = b->mUnk_1af8 ^ b->mUnk_1db8;
     v5 = v2->func_0205f698(v4);

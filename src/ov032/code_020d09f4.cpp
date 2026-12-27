@@ -41,34 +41,34 @@
 #include "main/scene_ids.h"
 
 void CDownloadMissionEndScene::LoadResource() {
-    Unk020bd32c *v2 = &data_020bd32c;
+    SaveData *v2 = &gSaveData;
 
-    mUnk_14 = v2->func_0205c3a4_inline5();
-    mUnk_18 = v2->func_0205c3a4_inline()->mUnk_38 ^ v2->func_0205c3a4_inline()->mUnk_1dc4;
-    mUnk_1a = v2->func_0205c3a4_inline3();
+    mUnk_14 = v2->GetSaveValue_inline5();
+    mUnk_18 = v2->GetSaveValue_inline()->mUnk_38 ^ v2->GetSaveValue_inline()->mUnk_1dc4;
+    mUnk_1a = v2->GetSaveValue_inline3();
     for (s32 i = 0; i < 7; i++) {
-        mUnk_1b[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[i];
+        mUnk_1b[i] = gSaveData.GetSaveValue_inline()->mUnk_40[i];
     }
-    mUnk_22 = data_020bd32c.func_0205c3a4_inline()->mUnk_47;
-    mUnk_23 = data_020bd32c.func_0205c3a4_inline()->mUnk_48;
+    mUnk_22 = gSaveData.GetSaveValue_inline()->mUnk_47;
+    mUnk_23 = gSaveData.GetSaveValue_inline()->mUnk_48;
     for (s32 i = 0; i < 500; i++) {
-        struct UnkU8x2 *v1 = v2->func_0205d9b8(i);
+        struct UnkU8x2 *v1 = v2->GetBrowserEntry(i);
 
         mUnk_24[i].mUnk_00 = v1->mUnk_00;
         mUnk_24[i].mUnk_01 = v1->mUnk_01;
     }
     for (s32 i = 0; i < 31; i++) {
         for (s32 j = 0; j < 0x200; j++) {
-            mUnk_40c[i][j] = data_020bd32c.func_0205c3a4_inline()->mUnk_1f0c[i][j];
+            mUnk_40c[i][j] = gSaveData.GetSaveValue_inline()->mUnk_1f0c[i][j];
         }
-        mUnk_420c[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[i];
+        mUnk_420c[i] = gSaveData.GetSaveValue_inline()->mUnk_5d0c[i];
     }
-    v2->func_0205e93c();
-    mUnk_422c = data_020bd32c.func_0205c3a4_inline()->mUnk_18c8;
-    mUnk_4230[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc;
-    mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cd;
-    mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18ce;
-    mUnk_4234 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
+    v2->StopPlayTime();
+    mUnk_422c = gSaveData.GetSaveValue_inline()->mUnk_18c8;
+    mUnk_4230[0] = gSaveData.GetSaveValue_inline()->mUnk_18cc;
+    mUnk_4230[1] = gSaveData.GetSaveValue_inline()->mUnk_18cd;
+    mUnk_4230[2] = gSaveData.GetSaveValue_inline()->mUnk_18ce;
+    mUnk_4234 = gSaveData.GetSaveValue_inline()->mUnk_32 - 0x2d;
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
@@ -99,7 +99,7 @@ void CDownloadMissionEndScene::ReleaseResource() {
 }
 
 static inline struct Unk020bd320A *func_ov032_020d0d84_inline() {
-    return data_020bd32c.func_0205c3a4_inline();
+    return gSaveData.GetSaveValue_inline();
 }
 
 s32 CDownloadMissionEndScene::func_v2() {
@@ -141,19 +141,19 @@ s32 CDownloadMissionEndScene::func_v2() {
         }
         case 2: {
             s32 v4;
-            Unk020bd32c *v3 = &data_020bd32c;
+            SaveData *v3 = &gSaveData;
 
-            v3->func_0205eaa0(mUnk_14);
-            v3->func_0205d448(mUnk_18);
-            v3->func_0205eaf0(mUnk_1a);
+            v3->SetLevelPoints(mUnk_14);
+            v3->SetCustomPoints(mUnk_18);
+            v3->SetLevel(mUnk_1a);
             for (v4 = 0; v4 < 7; v4++) {
-                v3->func_0205d734(v4, mUnk_1b[v4]);
+                v3->SetCustomUpgradeLevel(v4, mUnk_1b[v4]);
             }
             func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
             for (v4 = 0; v4 < 0x1f4; v4++) {
-                func_0205da18(v3, v4, mUnk_24[v4].mUnk_01);
-                v3->func_0205daf4(v4, mUnk_24[v4].mUnk_00, 0);
+                SetCaptureCount(v3, v4, mUnk_24[v4].mUnk_01);
+                v3->SetBrowserState(v4, mUnk_24[v4].mUnk_00, 0);
             }
             for (s32 v6 = 0; v6 < 0x1f; v6++) {
                 for (s32 v7 = 0; v7 < 0x200; v7++) {

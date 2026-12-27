@@ -92,7 +92,7 @@ void CFieldMenuSuspendScene::LoadResource() {
     gDisplaySystem.EnableDisplays();
     mUnk_10.Init(1, 0);
     mUnk_2398.func_0205f88c();
-    data_020bd32c.func_0205e43c(0, 0);
+    gSaveData.AddElapsedPlayTime(NULL, NULL);
     GetBackupScript()->StartSaveScript(0x41);
     ((gBinaryFileLoadManage))->SetAsync(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
     gScreenFaders.SetMinBrightness(0);
@@ -131,7 +131,7 @@ s32 CFieldMenuSuspendScene::func_v2() {
             return -2;
         }
         if (v1 == 2 && gScreenFaders.IsFading(0) == 0) {
-            data_020bd32c.func_0205c4b0(0, 8);
+            gSaveData.SetSceneArg(0, 8);
             return SCENE_ID_FIELD_MENU;
         }
     }

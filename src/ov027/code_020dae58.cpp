@@ -138,7 +138,7 @@ s32 CRangerNetScene::func_ov027_020db0a8(s32 a1) {
 s32 CRangerNetScene::func_ov027_020db0c4(s32 a1) {
     s32 v1;
 
-    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_18c4;
+    v1 = gSaveData.GetSaveValue_inline()->mUnk_18c4;
     if (v1 == 2) {
         return 1;
     }
@@ -1004,7 +1004,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 145:
         case 146:
         case 147:
-            data_020bd32c.func_0205c3a4_inline()->mUnk_32 = a - 97;
+            gSaveData.GetSaveValue_inline()->mUnk_32 = a - 97;
             func_v27(SCENE_ID_DOWNLOAD_MISSION_START);
             return;
         case 148:
@@ -2533,8 +2533,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, MenuMana
     gRenderer.SetCamera(&mUnk_08);
     func_ov027_020e2194();
     mUnk_1c.Init(8);
-    v2 =
-        mUnk_1c.FindOrLoadData(data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
+    v2 = mUnk_1c.FindOrLoadData(gSaveData.GetSaveValue_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
     mUnk_54 = new CActor();
     mUnk_54->SetData(v2, 0);
     for (v1 = 0; v1 < 7; v1++) {

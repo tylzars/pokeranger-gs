@@ -248,26 +248,26 @@ s32 CSkyUpperFreeFlight::func_ov003_02113568() {
 }
 
 void CSkyUpperFreeFlight::func_ov003_02113688() {
-    Unk020bd32c *v1;
+    SaveData *v1;
 
     mUnk_580[0].mScreenFile.GetRawData();
-    v1 = &data_020bd32c;
-    if (v1->func_0205c3a4(1) == 0) {
+    v1 = &gSaveData;
+    if (v1->GetSaveValue(1) == 0) {
         func_ov003_021137b0(9, 0x13, 3, 3);
     }
-    if (v1->func_0205c3a4(2) == 0) {
+    if (v1->GetSaveValue(2) == 0) {
         func_ov003_021137b0(0x18, 4, 4, 4);
     }
-    if (v1->func_0205c3a4(3) == 0) {
+    if (v1->GetSaveValue(3) == 0) {
         func_ov003_021137b0(3, 0x10, 2, 2);
     }
-    if (v1->func_0205c3a4(4) == 0) {
+    if (v1->GetSaveValue(4) == 0) {
         func_ov003_021137b0(0xf, 0xb, 1, 1);
     }
-    if (v1->func_0205c3a4(0x1b) == 0) {
+    if (v1->GetSaveValue(0x1b) == 0) {
         func_ov003_021137b0(8, 6, 2, 2);
     }
-    if (v1->func_0205c3a4(0x1c) != 0) {
+    if (v1->GetSaveValue(0x1c) != 0) {
         return;
     }
     func_ov003_021137b0(8, 0xa, 2, 1);

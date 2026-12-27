@@ -152,7 +152,7 @@ void func_ov002_020d3fac(void) {
 CFieldContext *data_ov002_021260e0;
 
 void CFieldContext::func_v2(Unk0203f4a8 *a) {
-    Unk020bd32c *m;
+    SaveData *m;
     CActorManage *p;
     struct ActorData *k;
     struct CPlayerGauge *q;
@@ -189,16 +189,16 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     mUnk_2374 = (struct Unk0200bb78 **) AllocMemory(0x9000, 4);
     mUnk_2378 = new LoadedMessageFile();
     {
-        s32 e = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
+        s32 e = gSaveData.GetSaveValue_inline()->mUnk_32;
 
-        if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_6) {
+        if (gSaveData.GetSaveValue_inline()->mUnk_00_6) {
             func_ov002_020d8698(e);
         } else {
             func_ov002_020d85e8(e);
         }
     }
     n = gBinaryFileLoadManage;
-    m = &data_020bd32c;
+    m = &gSaveData;
     if (mUnk_128 != NULL) {
         delete mUnk_128;
         mUnk_128 = NULL;
@@ -244,13 +244,11 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     p = &data_ov002_02126138;
     p->func_v3(16);
     if (a->mUnk_72 != 1) {
-        k = mUnk_1dfc.FindOrLoadData(data_020bd32c.func_0205c3a4_inline2() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0, 0, 0, 0, 0,
-                                     0);
+        k = mUnk_1dfc.FindOrLoadData(gSaveData.GetSaveValue_inline2() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0, 0, 0, 0, 0, 0);
         mUnk_128->func_ov002_020f7724(0x1cc, 24);
         mUnk_128->func_ov002_020d4140_inline(0, 0);
     } else {
-        k = mUnk_1dfc.FindOrLoadData(data_020bd32c.func_0205c3a4_inline2() ? 0x6ad : 0x6a2, 0x40b9b, 12, 0, 0, 0, 0, 0,
-                                     0);
+        k = mUnk_1dfc.FindOrLoadData(gSaveData.GetSaveValue_inline2() ? 0x6ad : 0x6a2, 0x40b9b, 12, 0, 0, 0, 0, 0, 0);
         mUnk_128->func_ov002_020f7724(0x1cc, 64);
         mUnk_128->func_ov002_020d4140_inline(0, -24);
     }
@@ -268,8 +266,8 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     {
         u16 f;
 
-        d = data_020bd32c.func_0205c3a4_inline()->mUnk_2e;
-        f = data_020bd32c.func_0205c3a4_inline()->mUnk_30;
+        d = gSaveData.GetSaveValue_inline()->mUnk_2e;
+        f = gSaveData.GetSaveValue_inline()->mUnk_30;
 
         if (d >= 0) {
             b = -1;
@@ -311,9 +309,8 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     mUnk_128->mDrawImp.mPolygonId = 0;
     mUnk_130.func_ov002_020ea29c(mUnk_128, 0);
     mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
-    if ((m->func_0205c3a4(11) || m->func_0205c3a4(18) || m->func_0205c3a4(19)) &&
-        !data_020bd32c.func_0205c3a4_inline()->mUnk_00_5 && a->mUnk_72 == 0 &&
-        !data_020bd32c.func_0205c3a4_inline()->mUnk_00_7) {
+    if ((m->GetSaveValue(11) || m->GetSaveValue(18) || m->GetSaveValue(19)) &&
+        !gSaveData.GetSaveValue_inline()->mUnk_00_5 && a->mUnk_72 == 0 && !gSaveData.GetSaveValue_inline()->mUnk_00_7) {
         mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -561,8 +558,8 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
     active = !active;
     mUnk_2264 = 0;
     mUnk_22a8 = 0;
-    Unk020bd32c *g = &data_020bd32c;
-    g->func_0205c3a4_inline()->mUnk_00_14 = 0;
+    SaveData *g = &gSaveData;
+    g->GetSaveValue_inline()->mUnk_00_14 = 0;
     if (mUnk_1f24 & 2) {
         if ((func_v16() & 1) && mUnk_128->mEnabled) {
             if (mUnk_1f14 == 1) {
@@ -572,17 +569,16 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
             }
         }
         if ((func_v16() & 4) && mUnk_12c != NULL && mUnk_12c->mEnabled &&
-            !data_020bd32c.func_0205c3a4_inline()->mUnk_00_15 && active) {
-            mUnk_12c->mUnk_860_2 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_1;
+            !gSaveData.GetSaveValue_inline()->mUnk_00_15 && active) {
+            mUnk_12c->mUnk_860_2 = gSaveData.GetSaveValue_inline()->mUnk_00_1;
             mUnk_12c->func_v2(a);
         }
         if ((func_v16() & 0x10) && mUnk_22b8 != 6 && mUnk_22b8 != 5 && mUnk_22b8 != 0xb &&
-            !data_020bd32c.func_0205c3a4_inline()->mUnk_00_8 && !data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 &&
-            active) {
+            !gSaveData.GetSaveValue_inline()->mUnk_00_8 && !gSaveData.GetSaveValue_inline()->mUnk_00_9 && active) {
             CActorManage *v1 = &data_ov002_0212981c;
             v1->func_v6(a);
         }
-        if ((func_v16() & 0x40000) && !data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 && active) {
+        if ((func_v16() & 0x40000) && !gSaveData.GetSaveValue_inline()->mUnk_00_16 && active) {
             CActorManage *v2 = &data_ov002_02129858;
             v2->func_v6(a);
         }
@@ -598,11 +594,11 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
             CFieldTargetObject *p = mUnk_1f3c->GetActor(i);
 
             if (p != NULL) {
-                func_0205d234(g, mUnk_1f30, i, p->func_v52());
-                g->func_0205d2ec(mUnk_1f30, i, !p->mEnabled);
+                SetTargetObjectState(g, mUnk_1f30, i, p->func_v52());
+                g->SetTargetObjectDisabled(mUnk_1f30, i, !p->mEnabled);
             }
         }
-        func_0205d1cc(g, mUnk_1f30);
+        SetMapStateStored(g, mUnk_1f30);
         if (mUnk_1f44 != NULL && (func_v16() & 0x40)) {
             mUnk_1f44->func_v6(a);
         }
@@ -611,9 +607,9 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
 
             if (p != NULL) {
                 if (p->mEnabled) {
-                    data_020bd32c.func_0205c3a4_inline()->mUnk_1df0 |= 1 << i;
+                    gSaveData.GetSaveValue_inline()->mUnk_1df0 |= 1 << i;
                 } else {
-                    data_020bd32c.func_0205c3a4_inline()->mUnk_1df0 &= ~(1 << i);
+                    gSaveData.GetSaveValue_inline()->mUnk_1df0 &= ~(1 << i);
                 }
             }
         }
@@ -646,7 +642,7 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
 
         InitCaptureData(q);
         n = mUnk_1f28->mUnk_85f;
-        if (data_020bd32c.func_0205e3f8()) {
+        if (gSaveData.func_0205e3f8()) {
             n = 2;
         }
         p = mUnk_1f28;
@@ -656,8 +652,8 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
         func_ov002_020d8568("sToCapture", 0, 0);
         func_ov002_020dfacc_inline(7, 0);
         mUnk_22fc.mUnk_30 = -1;
-        data_020bd32c.func_0205c4b0(0, -1);
-        data_020bd32c.func_0205c4b0(1, -1);
+        gSaveData.SetSceneArg(0, -1);
+        gSaveData.SetSceneArg(1, -1);
         mUnk_1f24 &= ~3;
         mUnk_1f24 &= ~3;
     }
@@ -666,8 +662,8 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
         mUnk_22ac = 1;
     }
     if (mUnk_1f14 == 1) {
-        data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 += a;
-        g->func_0205d0e8(a);
+        gSaveData.GetSaveValue_inline()->mUnk_1df4 += a;
+        g->AdvanceScriptTimer(a);
     }
     CActorManage *v3 = &data_020c15a8;
     v3->func_v6(a);
@@ -770,19 +766,19 @@ void CFieldContext::func_ov002_020d5b44() {
     CFieldActorEffectManage *v9;
 
     if ((func_v16() & 8) != 0) {
-        Unk020bd320A *k = data_020bd32c.func_0205c3a4_inline();
+        Unk020bd320A *k = gSaveData.GetSaveValue_inline();
         if ((k->mUnk_00_1 != 0 || mUnk_22b8 == 0xa) && (v3 = mUnk_12c) && v3->mEnabled != 0 && k->mUnk_00_15 == 0) {
             v3->func_v3();
         }
     }
     v4 = func_v16();
     if ((v4 & 0x20) != 0 && (v4 = mUnk_22b8) != 6 && v4 != 5 && v4 != 0xb) {
-        Unk020bd320A *q = data_020bd32c.func_0205c3a4_inline();
+        Unk020bd320A *q = gSaveData.GetSaveValue_inline();
         if (q->mUnk_00_8 == 0 && q->mUnk_00_9 == 0) {
             data_ov002_0212981c.func_v3();
         }
     }
-    if ((func_v16() & 0x80000) != 0 && data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 == 0) {
+    if ((func_v16() & 0x80000) != 0 && gSaveData.GetSaveValue_inline()->mUnk_00_16 == 0) {
         data_ov002_02129858.func_v3();
     }
     if ((func_v16() & 0x800) != 0) {
@@ -931,7 +927,7 @@ void CFieldContext::func_v9(Unk0203f4a8 *a1) {
                 case 1:
                     break;
                 case 0xa:
-                    v8 = data_020bd32c.func_0205e3b0();
+                    v8 = gSaveData.GetMultiPartnerPokemonId();
                     break;
                 default:
                     v8 = 0x6b;
@@ -956,9 +952,9 @@ void CFieldContext::func_v9(Unk0203f4a8 *a1) {
             mUnk_21b8 = 0;
         }
     }
-    v11 = a1->mUnk_72 != 1 ? (data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 & 0xff) != 0 ? 0x6ac : 0x6a1
-          : (data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 & 0xff) != 0 ? 0x6ad
-                                                                          : 0x6a2;
+    v11 = a1->mUnk_72 != 1 ? (gSaveData.GetSaveValue_inline()->mUnk_00_0 & 0xff) != 0 ? 0x6ac : 0x6a1
+          : (gSaveData.GetSaveValue_inline()->mUnk_00_0 & 0xff) != 0 ? 0x6ad
+                                                                     : 0x6a2;
     v12 = mUnk_128->mUnk_81c;
     if (v12) {
         v13 = v12->mFileId;
@@ -1036,14 +1032,14 @@ void CFieldContext::func_v9(Unk0203f4a8 *a1) {
                     v28->func_v5(0x40000, 0);
                     v29 = mUnk_128;
                     v29->mUnk_7dc = v29->mUnk_7dc | 4;
-                    v30 = data_020bd32c.mUnk_00;
-                    v31 = data_020bd32c.mUnk_04;
+                    v30 = gSaveData.mBlock;
+                    v31 = gSaveData.mWordOffset;
                     v30->mUnk_00[v31] = v30->mUnk_00[v31] | 0x200;
-                    v32 = data_020bd32c.mUnk_00;
-                    v33 = data_020bd32c.mUnk_04;
+                    v32 = gSaveData.mBlock;
+                    v33 = gSaveData.mWordOffset;
                     v32->mUnk_00[v33] = v32->mUnk_00[v33] | 0x8000;
-                    v34 = data_020bd32c.mUnk_00;
-                    v35 = data_020bd32c.mUnk_04;
+                    v34 = gSaveData.mBlock;
+                    v35 = gSaveData.mWordOffset;
                     v34->mUnk_00[v35] = v34->mUnk_00[v35] | 0x10000;
                 }
             }
@@ -1712,7 +1708,7 @@ void CFieldContext::func_v10() {
 
 void CFieldContext::func_ov002_020d7ed8(s32 a1) {
     u32 v4;
-    Unk020bd32c *v1;
+    SaveData *v1;
     s32 v2;
     s32 v3;
 
@@ -1720,17 +1716,17 @@ void CFieldContext::func_ov002_020d7ed8(s32 a1) {
     data_ov002_021298dc.func_ov002_020eccd4();
     mUnk_2048.func_ov002_02105b6c();
     func_v10();
-    v1 = &data_020bd32c;
-    v1->func_0205c668();
+    v1 = &gSaveData;
+    v1->ResetMapState();
     for (v2 = 0; v2 < 4; v2++) {
-        for (v3 = 0; v3 < v1->func_0205cbb4(v2); v3++) {
-            v4 = v1->func_0205ccf0(v3, v2);
+        for (v3 = 0; v3 < v1->GetPartyCount(v2); v3++) {
+            v4 = v1->GetPartyObjectId(v3, v2);
             if (a1 == (0xfff & (v4 >> 0x10))) {
-                data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 |= 1 << (u16) v4;
+                gSaveData.GetSaveValue_inline()->mUnk_1ce8 |= 1 << (u16) v4;
             }
         }
     }
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = a1;
+    gSaveData.GetSaveValue_inline()->mUnk_2c = a1;
 }
 
 typedef s32 (*FN)(...);
@@ -1740,7 +1736,7 @@ void CFieldContext::func_ov002_020d7fd4() {
     s32 i;
 
     for (i = 0; i < 0x20; i++) {
-        if (data_020bd32c.func_0205c3a4_inline()->func_ov002_020d1cec_inline2(i)) {
+        if (gSaveData.GetSaveValue_inline()->func_ov002_020d1cec_inline2(i)) {
             v1 = mUnk_1f38->GetActor(i);
             if (v1) {
                 v1->Disable();
@@ -1759,9 +1755,8 @@ void CFieldContext::func_ov002_020d7fd4() {
         gSoundManager.StartMapSeq(0);
     }
     mUnk_2048.func_ov002_02105abc();
-    if ((data_020bd32c.func_0205c3a4(11) || data_020bd32c.func_0205c3a4(18) || data_020bd32c.func_0205c3a4(19)) &&
-        !data_020bd32c.func_0205c3a4_inline()->mUnk_00_5 && mUnk_22b8 == 0 &&
-        !data_020bd32c.func_0205c3a4_inline()->mUnk_00_7) {
+    if ((gSaveData.GetSaveValue(11) || gSaveData.GetSaveValue(18) || gSaveData.GetSaveValue(19)) &&
+        !gSaveData.GetSaveValue_inline()->mUnk_00_5 && mUnk_22b8 == 0 && !gSaveData.GetSaveValue_inline()->mUnk_00_7) {
         mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -1911,8 +1906,8 @@ void CFieldContext::func_ov002_020d8698(s32 a1) {
 
     mUnk_22b0 = a1;
     v1 = data_020bd3f4.func_0205f364(a1);
-    v2 = data_020bd32c.func_0205e9f4()->mUnk_00 >> 8;
-    func_02079fa8(data_020bd32c.func_0205e9f4(), mUnk_2370);
+    v2 = gSaveData.func_0205e9f4()->mUnk_00 >> 8;
+    func_02079fa8(gSaveData.func_0205e9f4(), mUnk_2370);
     mUnk_1fd0.SetData(mUnk_2370, v2, 1);
     mUnk_2378->Load(v1->mUnk_03 + 0x1000003, mUnk_2374);
     gMessageFiles.Add(mUnk_2378);
@@ -1968,19 +1963,19 @@ void CFieldContext::func_ov002_020d8870() {
 }
 
 s32 CFieldContext::func_v21(s32 a1) {
-    return data_020bd32c.func_0205d7a0() & 0xff;
+    return gSaveData.GetGaugeMax() & 0xff;
 }
 
 s32 CFieldContext::func_v22(s32 a1) {
-    return (data_020bd32c.func_0205c3a4_inline()->mUnk_3d ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1ded) & 0xff;
+    return (gSaveData.GetSaveValue_inline()->mUnk_3d ^ gSaveData.GetSaveValue_inline()->mUnk_1ded) & 0xff;
 }
 
 s32 CFieldContext::func_v23(s32 a) {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
+    return gSaveData.GetSaveValue_inline()->mUnk_3e;
 }
 
 s32 CFieldContext::func_v24(s32 a) {
-    return data_020bd32c.func_0205d7fc() & 0xff;
+    return gSaveData.GetSecondGaugeMax() & 0xff;
 }
 
 void CFieldContext::func_v25(s32 a1, s32 a2) {
@@ -1988,18 +1983,18 @@ void CFieldContext::func_v25(s32 a1, s32 a2) {
 }
 
 void CFieldContext::func_v26(s32 a1, s32 a2) {
-    data_020bd32c.func_0205d3ac(a1);
+    gSaveData.SetGaugeValue(a1);
     mUnk_2184->SetGaugeValue(a1, TRUE);
 }
 
 void CFieldContext::func_v27(s32 a1) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_3e = a1;
+    gSaveData.GetSaveValue_inline()->mUnk_3e = a1;
 }
 
 void CFieldContext::func_v28() {}
 
 s32 CFieldContext::func_v30() {
-    return data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;
+    return gSaveData.GetSaveValue_inline()->mUnk_1df4;
 }
 
 s32 CFieldContext::func_v20() {
@@ -2057,15 +2052,15 @@ s32 CFieldContext::func_ov002_020d8a9c(struct Vec2 *a1, s32 a2, s32 a3, s32 a4) 
 }
 
 void CFieldContext::func_ov002_020d8b24(s32 a1, s32 a2) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.Set(a1, a2);
+    gSaveData.GetSaveValue_inline()->mUnk_1df8.Set(a1, a2);
 }
 
 s32 CFieldContext::func_ov002_020d8b50() {
-    return (s16) data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.x;
+    return (s16) gSaveData.GetSaveValue_inline()->mUnk_1df8.x;
 }
 
 s32 CFieldContext::func_ov002_020d8b70() {
-    return (s16) data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.y;
+    return (s16) gSaveData.GetSaveValue_inline()->mUnk_1df8.y;
 }
 
 s32 CFieldContext::func_v16() {
@@ -2169,13 +2164,13 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
     }
 
     CFieldPokemon *p;
-    s32 n = data_020bd32c.func_0205cbb4(a);
+    s32 n = gSaveData.GetPartyCount(a);
     for (s32 i = 0; i < n; i++) {
         s32 k = func_ov002_020da32c();
         p = (CFieldPokemon *) data_ov002_0212981c.AddActor(func_ov002_020da190(k), 0);
 
         if (p != NULL) {
-            s32 d = data_020bd32c.func_0205cc5c(i, a);
+            s32 d = gSaveData.GetPartyPokemonId(i, a);
             Unk0205f25c *c = data_020bd37c.func_0205f25c(d);
 
             p->func_ov002_020f99b4();
@@ -2183,7 +2178,7 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             struct ActorData *r =
                 mUnk_1e34.FindOrLoadData(c->mUnk_00 + 0x6b7, 3, 12, func_ov002_020da130(k), 0xac00, 0, 0, 0, 0);
             p->SetData(r, func_ov002_020da3fc(k));
-            p->mUnk_08 = data_020bd32c.func_0205ccf0(i, a);
+            p->mUnk_08 = gSaveData.GetPartyObjectId(i, a);
             p->mUnk_838 = c;
             p->Enable();
             p->SetPosition(func_v11(-1)->GetPosition());
@@ -2203,24 +2198,24 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
         return;
     }
 
-    n = data_020bd32c.func_0205cf8c();
+    n = gSaveData.GetPartyNpcCount();
     for (s32 i = 0; i < n; i++) {
         p = (CFieldPokemon *) data_ov002_02129858.AddActor(func_ov002_020da1b0(i), 0);
 
         if (p != NULL) {
             struct ActorData *r;
 
-            if (data_020bd32c.func_0205c3a4_inline()->mUnk_15c[i] != 0x7fff) {
-                Unk0205f30c *c = data_020bd3cc.func_0205f30c(data_020bd32c.func_0205c3a4_inline()->mUnk_15c[i]);
+            if (gSaveData.GetSaveValue_inline()->mUnk_15c[i] != 0x7fff) {
+                Unk0205f30c *c = data_020bd3cc.func_0205f30c(gSaveData.GetSaveValue_inline()->mUnk_15c[i]);
                 r = mUnk_1e34.FindOrLoadData(c->mUnk_00 + 0x82c, 3, 12, func_ov002_020da150(i), func_ov002_020da180(i),
                                              0, 0, 0, 0);
             } else {
-                s32 e = data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6ac : 0x6a1;
+                s32 e = gSaveData.GetSaveValue_inline2() == 0 ? 0x6ac : 0x6a1;
                 r = mUnk_1e34.FindOrLoadData(e, 3, 12, func_ov002_020da150(i), func_ov002_020da180(i), 0, 0, 0, 0);
             }
             p->SetData(r, func_ov002_020da418(i));
-            p->mUnk_08 = data_020bd32c.func_0205c3a4_inline()->mUnk_160[i];
-            p->func_ov002_020ebef0(data_020bd32c.func_0205c3a4_inline()->mUnk_168[i]);
+            p->mUnk_08 = gSaveData.GetSaveValue_inline()->mUnk_160[i];
+            p->func_ov002_020ebef0(gSaveData.GetSaveValue_inline()->mUnk_168[i]);
             p->Enable();
             p->SetPosition(func_v11(-1)->GetPosition());
             p->func_v5(1, 0);
@@ -2319,9 +2314,9 @@ s32 CFieldContext::func_ov002_020d94d0() {
             }
             break;
         case 3:
-            if (mUnk_21cc < data_020bd32c.func_0205cbb4(mUnk_21d0)) {
+            if (mUnk_21cc < gSaveData.GetPartyCount(mUnk_21d0)) {
                 mUnk_21d8 = func_ov002_020da32c();
-                Unk0205f25c *a = data_020bd37c.func_0205f25c(data_020bd32c.func_0205cc5c(mUnk_21cc, mUnk_21d0));
+                Unk0205f25c *a = data_020bd37c.func_0205f25c(gSaveData.GetPartyPokemonId(mUnk_21cc, mUnk_21d0));
                 mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mUnk_00 + 0x6b7, 3, 12, func_ov002_020da130(mUnk_21d8),
                                               0xac00, 0, 0, 0, 0);
                 mUnk_21c8 = 4;
@@ -2334,14 +2329,14 @@ s32 CFieldContext::func_ov002_020d94d0() {
             break;
         case 4:
             if (mUnk_21e0.func_ov002_020f62f8()) {
-                s32 a = data_020bd32c.func_0205cc5c(mUnk_21cc, mUnk_21d0);
+                s32 a = gSaveData.GetPartyPokemonId(mUnk_21cc, mUnk_21d0);
                 Unk0205f25c *b = data_020bd37c.func_0205f25c(a);
                 struct ActorData *c = mUnk_21e0.mUnk_24;
                 CFieldPokemon *d = data_ov002_0212981c.AddActor(func_ov002_020da190(mUnk_21d8), 0);
                 d->func_ov002_020f99b4();
                 d->mUnk_860_1 = 1;
                 d->SetData(c, func_ov002_020da3fc(mUnk_21d8));
-                d->mUnk_08 = data_020bd32c.func_0205ccf0(mUnk_21cc, mUnk_21d0);
+                d->mUnk_08 = gSaveData.GetPartyObjectId(mUnk_21cc, mUnk_21d0);
                 d->mUnk_838 = b;
                 d->SetPosition(func_v11(-1)->GetPosition());
                 d->mHeightMotion.mBaseHeight = b->mUnk_53 << 12;
@@ -2366,8 +2361,8 @@ s32 CFieldContext::func_ov002_020d94d0() {
             break;
         case 5: {
             s32 a = mUnk_21cc;
-            if (a < data_020bd32c.func_0205cf8c()) {
-                Unk020bd320A *b = data_020bd32c.func_0205c3a4_inline();
+            if (a < gSaveData.GetPartyNpcCount()) {
+                Unk020bd320A *b = gSaveData.GetSaveValue_inline();
                 if (b->mUnk_15c[a] != 0x7fff) {
                     Unk0205f30c *c = data_020bd3cc.func_0205f30c(b->mUnk_15c[a]);
                     s32 d = func_ov002_020da150(mUnk_21cc);
@@ -2389,8 +2384,8 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 CFieldActor *a = (CFieldActor *) data_ov002_02129858.AddActor(func_ov002_020da1b0(mUnk_21cc), 0);
                 struct ActorData *b = mUnk_21e0.mUnk_24;
                 a->SetData(b, func_ov002_020da418(mUnk_21cc));
-                a->mUnk_08 = data_020bd32c.func_0205c3a4_inline()->mUnk_160[mUnk_21cc];
-                a->func_ov002_020ebef0(data_020bd32c.func_0205c3a4_inline()->mUnk_168[mUnk_21cc]);
+                a->mUnk_08 = gSaveData.GetSaveValue_inline()->mUnk_160[mUnk_21cc];
+                a->func_ov002_020ebef0(gSaveData.GetSaveValue_inline()->mUnk_168[mUnk_21cc]);
                 CFieldPlayer *c = func_v11(-1);
                 a->SetPosition(c->GetPosition());
                 a->func_v5(1, 0);
@@ -2434,8 +2429,8 @@ s32 CFieldContext::func_ov002_020d9ef4() {
 
     v2 = 0x58;
     s32 v1 = 0;
-    while (v1 < data_020bd32c.func_0205cbb4(-1)) {
-        if ((u32) (data_020bd32c.func_0205cc5c(v1, -1) - 0x69) <= 1) {
+    while (v1 < gSaveData.GetPartyCount(-1)) {
+        if ((u32) (gSaveData.GetPartyPokemonId(v1, -1) - 0x69) <= 1) {
             v2 += 0x20;
         }
         v1++;
@@ -2444,14 +2439,14 @@ s32 CFieldContext::func_ov002_020d9ef4() {
 }
 
 void CFieldContext::func_ov002_020d9f5c(BOOL a1) {
-    Unk020bd32c *v1;
+    SaveData *v1;
     CFieldTargetObjectManage *v2;
     s32 v3;
     CFieldTargetObject *v4;
     s32 v5;
 
-    v1 = &data_020bd32c;
-    if (v1->func_0205d200(mUnk_1f30) == 0) {
+    v1 = &gSaveData;
+    if (v1->IsMapStateStored(mUnk_1f30) == 0) {
         return;
     }
     v2 = mUnk_1f3c;
@@ -2459,7 +2454,7 @@ void CFieldContext::func_ov002_020d9f5c(BOOL a1) {
     for (; v3 < v2->mActorCount; v3++) {
         v4 = v2->GetActor(v3);
         if (v4 && (a1 == 0 || (v4->mUnk_920->mUnk_12 & 0x20) == 0)) {
-            v5 = v1->func_0205d2a4(mUnk_1f30, v3);
+            v5 = v1->GetTargetObjectState(mUnk_1f30, v3);
             switch (v5) {
                 case 0:
                 default:
@@ -2472,7 +2467,7 @@ void CFieldContext::func_ov002_020d9f5c(BOOL a1) {
                     v4->func_v40();
                     break;
             }
-            if (v1->func_0205d360(mUnk_1f30, v3) != 0) {
+            if (v1->IsTargetObjectDisabled(mUnk_1f30, v3) != 0) {
                 v4->Disable();
             } else {
                 v4->Enable();
@@ -2571,7 +2566,7 @@ void CFieldContext::func_ov002_020da1d0() {
     if (v1 != 1) {
         switch (v1) {
             case 0xa:
-                v2 = data_020bd32c.func_0205e3b0();
+                v2 = gSaveData.GetMultiPartnerPokemonId();
                 break;
             default:
                 v2 = 0x6b;
@@ -2610,7 +2605,7 @@ void CFieldContext::func_ov002_020da258() {
     if (v1 != 1) {
         switch (v1) {
             case 0xa:
-                v2 = data_020bd32c.func_0205e3b0();
+                v2 = gSaveData.GetMultiPartnerPokemonId();
                 break;
             default:
                 v2 = 0x6b;
@@ -2783,11 +2778,11 @@ void CFieldContext::func_ov002_020da5d4() {
     for (v2 = 0; v2 < v3; v2++) {
         v4 = v1->GetActor(v2);
         if (v4 != 0) {
-            v4->SaveState(&data_020bd32c.func_0205c3a4_inline()->mUnk_5d64[v2].mUnk_00);
+            v4->SaveState(&gSaveData.GetSaveValue_inline()->mUnk_5d64[v2].mUnk_00);
         }
     }
-    data_020bd32c.func_0205c3a4_inline()->mUnk_5d60 = mUnk_1f30;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_5d5d = 1;
+    gSaveData.GetSaveValue_inline()->mUnk_5d60 = mUnk_1f30;
+    gSaveData.GetSaveValue_inline()->mUnk_5d5d = 1;
 }
 
 void CFieldContext::func_ov002_020da68c() {
@@ -2797,9 +2792,9 @@ void CFieldContext::func_ov002_020da68c() {
     CActor *v5;
 
     CFieldActorManage *v1 = mUnk_1f38;
-    if (data_020bd32c.func_0205c3a4_inline()->mUnk_5d5d != 0) {
+    if (gSaveData.GetSaveValue_inline()->mUnk_5d5d != 0) {
         v2 = mUnk_1f30;
-        data_020bd32c.func_0205c3a4_inline()->mUnk_5d60 = v2;
+        gSaveData.GetSaveValue_inline()->mUnk_5d60 = v2;
         if (v2 != 0) {
             v3 = v1->mActorCount;
             if (v3 > 0x16) {
@@ -2808,13 +2803,13 @@ void CFieldContext::func_ov002_020da68c() {
             for (v4 = 0; v4 < v3; v4++) {
                 v5 = v1->GetActor(v4);
                 if (v5 != 0) {
-                    v5->RestoreState(&data_020bd32c.func_0205c3a4_inline()->mUnk_5d64[v4].mUnk_00);
+                    v5->RestoreState(&gSaveData.GetSaveValue_inline()->mUnk_5d64[v4].mUnk_00);
                 }
             }
         }
     }
-    data_020bd32c.func_0205c3a4_inline()->mUnk_5d60 = -1;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_5d5d = 0;
+    gSaveData.GetSaveValue_inline()->mUnk_5d60 = -1;
+    gSaveData.GetSaveValue_inline()->mUnk_5d5d = 0;
 }
 
 void *CFieldContextP::func_v14(s32 a1) {

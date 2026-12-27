@@ -94,8 +94,8 @@ static inline u8 *CSignMemoListState_func_v0_inline4(Unk020bd320A *a, s32 b) {
     return &a->mUnk_5d0c[b];
 }
 
-static inline BOOL CSignMemoListState_func_v0_inline5(Unk020bd32c &a, s32 b) {
-    return *CSignMemoListState_func_v0_inline4(a.func_0205c3a4_inline(), b) != 0;
+static inline BOOL CSignMemoListState_func_v0_inline5(SaveData &a, s32 b) {
+    return *CSignMemoListState_func_v0_inline4(a.GetSaveValue_inline(), b) != 0;
 }
 
 static inline void CSignMemoListState_func_v0_inline(CSignMemoWindow *a, s32 b) {
@@ -143,13 +143,13 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
     v2 = 3;
     v3 = 0x2000;
     for (s32 i = 0; i < 31; i++) {
-        if (CSignMemoListState_func_v0_inline5(data_020bd32c, i) == TRUE &&
+        if (CSignMemoListState_func_v0_inline5(gSaveData, i) == TRUE &&
             data_ov030_020d5ed0.func_ov030_020d0968(i) >= 0) {
             mUnk_c50[mUnk_1b1ec].func_ov030_020d51a8();
             mUnk_c50[mUnk_1b1ec].SetData(v1);
             mUnk_c50[mUnk_1b1ec].mUnk_c28 = 0x2aa;
             CSignMemoListState_func_v0_inline(&mUnk_c50[mUnk_1b1ec], mUnk_1b1ec);
-            Unk020bd320A *v4 = data_020bd32c.func_0205c3a4_inline();
+            Unk020bd320A *v4 = gSaveData.GetSaveValue_inline();
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5038(v4->mUnk_1f0c[i], v4->mUnk_5d0c[i]);
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5088();
             mUnk_c50[mUnk_1b1ec].mUnk_cc8 = v2;
@@ -180,7 +180,7 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
     mUnk_10.func_ov030_020d4fa0();
     mUnk_10.SetData(v1);
     mUnk_10.mUnk_c28 = 0x1000;
-    if (data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[mUnk_c50[mUnk_1b1f0].mUnk_c3c] != 0) {
+    if (gSaveData.GetSaveValue_inline()->mUnk_5d0c[mUnk_c50[mUnk_1b1f0].mUnk_c3c] != 0) {
         func_ov030_020d21e8();
     }
     func_ov030_020d1f18(mUnk_1b1f0);
@@ -247,7 +247,7 @@ void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
             if (v1->IsFading(0) == 0) {
                 s32 v6 = (a1->mUnk_58 & 8) != 0;
                 if (v6 == 1) {
-                    data_020bd32c.func_0205c4b0(0, 3);
+                    gSaveData.SetSceneArg(0, 3);
                     if (a1->mUnk_60 < 0) {
                         a1->mUnk_60 = SCENE_ID_FIELD_MENU;
                     }
@@ -553,7 +553,7 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
         v3 = mUnk_c50[mUnk_1b1f0].mUnk_c3c;
         v4 = data_ov030_020d5ed0.func_ov030_020d0968(v3);
         if (v4 == 0) {
-            v4 = data_020bd32c.func_0205e3b0();
+            v4 = gSaveData.GetMultiPartnerPokemonId();
         }
         v2 = v1->GetMessage(0x100010c, (data_020bd37c.func_0205f25c(v4))->mUnk_2e);
         mUnk_1ad0c.ClearBox(2, 0);
@@ -598,7 +598,7 @@ void CSignMemoListState::func_ov030_020d21e8() {
     slot = v2->mUnk_c3c;
     Vec2 pos = *&v2->mUnk_c34;
     mUnk_10.mUnk_c34 = pos;
-    LoadMemoImage(&mUnk_10, data_020bd32c.func_0205c3a4_inline(), slot, pos);
+    LoadMemoImage(&mUnk_10, gSaveData.GetSaveValue_inline(), slot, pos);
 }
 
 const struct UnkS16x4 data_ov030_020d5738[12] = {

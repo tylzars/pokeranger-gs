@@ -47,7 +47,7 @@ s32 CFieldUpperSingle::func_v7() {
                 mUnk_08.SetButtonAnimation(1, mUnk_2398, 2);
             }
             mUnk_23a0 = mUnk_23a0 | (1 << mUnk_2398);
-            v3 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
+            v3 = gSaveData.GetSaveValue_inline()->mUnk_32;
             if (v3 == 0x21) {
                 v4 = mUnk_23a0;
                 if ((v4 & 0x1f) == 0x1f) {

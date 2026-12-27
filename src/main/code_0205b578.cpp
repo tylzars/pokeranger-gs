@@ -82,158 +82,157 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CPlayerMapLocation::CPlayerMapLocation() {
-    func_0205b5f8();
+    ResetMapLocation();
 }
 
 CPlayerMapLocation::~CPlayerMapLocation() {
-    func_0205b61c();
+    NopPlayerMapLocation();
 }
 
-void CPlayerMapLocation::func_0205b5f8() {
-    mUnk_51c = 0;
-    mUnk_521 = 0;
+void CPlayerMapLocation::ResetMapLocation() {
+    mAreaCount = 0;
+    mLockedExitArea = 0;
     mUnk_522 = 0;
-    mUnk_51f = 0;
-    mUnk_520 = 0;
-    mUnk_510 = 0;
-    mUnk_514 = 0;
+    mPlayerMask = 0;
+    mVisible = FALSE;
+    mOffsetX = 0;
+    mOffsetY = 0;
 }
 
-void func_0205b61c(void) {}
+void NopPlayerMapLocation(void) {}
 
-void CPlayerMapLocation::func_0205b620(s32 a1) {}
+void CPlayerMapLocation::NopUpdate(s32 frames) {}
 
-void CPlayerMapLocation::func_0205b624() {
-    if (mUnk_520 == 0) {
-        mUnk_51f = 0;
+void CPlayerMapLocation::Draw() {
+    if (mVisible == 0) {
+        mPlayerMask = 0;
         return;
     }
-    func_0205b680();
+    BuildMapCommandList();
     gRenderer.AddDrawable(this);
 }
 
-s32 CPlayerMapLocation::func_v2(s32 a1, struct Vec2 *a2) {
+s32 CPlayerMapLocation::func_v2(s32 depth, struct Vec2 *position) {
     G3_RestoreMtx(0);
-    G3_Translate(0, 0, a1 + 1);
-    return mUnk_51c;
+    G3_Translate(0, 0, depth + 1);
+    return mAreaCount;
 }
 
-void CPlayerMapLocation::func_0205b680() {
-    s32 v2;
-    struct CommandListWriter *v3;
-    struct CommandListWriter sp14;
+void CPlayerMapLocation::BuildMapCommandList() {
+    s32 areaCount;
+    struct CommandListWriter *writerPointer;
+    struct CommandListWriter writer;
 
-    InitCommandList(&sp14, mUnk_0c, 0x500);
-    AddCommandListTexImage(&sp14, 0, 1, 0, 0, 0, 0, 0, 0);
-    func_0205b79c(&sp14);
-    s32 v1 = 0;
-    v2 = mUnk_51c;
-    if (v2 > 0) {
-        v3 = &sp14;
+    InitCommandList(&writer, mCommandList, 0x500);
+    AddCommandListTexImage(&writer, 0, 1, 0, 0, 0, 0, 0, 0);
+    AddFrame(&writer);
+    s32 i = 0;
+    areaCount = mAreaCount;
+    if (areaCount > 0) {
+        writerPointer = &writer;
         do {
-            func_0205b924(v3, v1);
-            v1++;
-        } while (v1 < mUnk_51c);
+            AddAreaBox(writerPointer, i);
+            i++;
+        } while (i < mAreaCount);
     }
-    for (s32 v4 = 0; v4 < 4; v4++) {
-        if ((mUnk_51f & (1 << v4)) != 0) {
-            func_0205ba6c(&sp14, v4);
+    for (s32 player = 0; player < 4; player++) {
+        if ((mPlayerMask & (1 << player)) != 0) {
+            AddPlayerMarker(&writer, player);
         }
     }
-    mUnk_51f = 0;
-    AddCommandListMtxPop(&sp14, 0);
-    mUnk_50c = FinishCommandList(&sp14);
-    DC_StoreRange(mUnk_0c, mUnk_50c);
+    mPlayerMask = 0;
+    AddCommandListMtxPop(&writer, 0);
+    mCommandListSize = FinishCommandList(&writer);
+    DC_StoreRange(mCommandList, mCommandListSize);
 }
 
-void CPlayerMapLocation::func_v3(IDrawableListener *a1) {
-    MI_SendGXCommand(3, mUnk_0c, mUnk_50c);
-    if (a1 != 0) {
-        a1->OnDrawDone();
+void CPlayerMapLocation::func_v3(IDrawableListener *listener) {
+    MI_SendGXCommand(3, mCommandList, mCommandListSize);
+    if (listener != NULL) {
+        listener->OnDrawDone();
     }
 }
 
-void CPlayerMapLocation::func_0205b79c(struct CommandListWriter *a1) {
+void CPlayerMapLocation::AddFrame(struct CommandListWriter *writer) {
     s16 x __attribute__((aligned(4)));
     s16 y;
-    s32 x2;
-    s32 y2;
+    s32 left;
+    s32 bottom;
 
-    x = func_0205bcb8() + (mUnk_510 >> 0xc);
-    y = (mUnk_514 >> 0xc) + 0xb;
-    AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x12, 0);
-    AddCommandListColor(a1, 0x421);
-    x2 = x - 1;
-    AddCommandListRect(a1, x2, y, 1, 7);
-    AddCommandListRect(a1, x2, (y - 1), ((mUnk_51c - 1) * 0xa + 1), 1);
-    y2 = y + 7;
-    AddCommandListRect(a1, x2, y2, ((mUnk_51c - 1) * 0xa + 1), 1);
-    AddCommandListRect(a1, ((mUnk_51c - 1) * 0xa + x), (y - 2), 0xa, 2);
-    AddCommandListRect(a1, ((mUnk_51c - 1) * 0xa + x), y2, 0xa, 2);
+    x = GetLeftX() + (mOffsetX >> 0xc);
+    y = (mOffsetY >> 0xc) + 0xb;
+    AddCommandListPolygonAttr(writer, 0, 0, 3, 0x27, 0x12, 0);
+    AddCommandListColor(writer, 0x421);
+    left = x - 1;
+    AddCommandListRect(writer, left, y, 1, 7);
+    AddCommandListRect(writer, left, (y - 1), ((mAreaCount - 1) * 0xa + 1), 1);
+    bottom = y + 7;
+    AddCommandListRect(writer, left, bottom, ((mAreaCount - 1) * 0xa + 1), 1);
+    AddCommandListRect(writer, ((mAreaCount - 1) * 0xa + x), (y - 2), 0xa, 2);
+    AddCommandListRect(writer, ((mAreaCount - 1) * 0xa + x), bottom, 0xa, 2);
 }
 
-void CPlayerMapLocation::func_0205b924(struct CommandListWriter *a1, s32 a2) {
-    s32 v2;
-    s16 v3;
-    s16 v1;
+void CPlayerMapLocation::AddAreaBox(struct CommandListWriter *writer, s32 area) {
+    s32 lockedArea;
+    s16 x;
+    s16 y;
     // Unused here: the read-only data holds this table twice, and only the second copy is read.
     u16 colors[4] = {0x7fe0, 0x1f, 0x3a3, 0xbbf};
 
-    v3 = a2 * 0xa + (func_0205bcb8() + (mUnk_510 >> 0xc));
-    v1 = (mUnk_514 >> 0xc) + 0xb;
-    v2 = mUnk_521;
-    if (a2 == v2 || a2 == mUnk_51c - 1) {
-        AddCommandListPolygonAttr(a1, 0, 0, 3, 0x26, 0x12, 0);
-        AddCommandListColor(a1, 0x80c);
+    x = area * 0xa + (GetLeftX() + (mOffsetX >> 0xc));
+    y = (mOffsetY >> 0xc) + 0xb;
+    lockedArea = mLockedExitArea;
+    if (area == lockedArea || area == mAreaCount - 1) {
+        AddCommandListPolygonAttr(writer, 0, 0, 3, 0x26, 0x12, 0);
+        AddCommandListColor(writer, 0x80c);
     } else {
-        AddCommandListPolygonAttr(a1, 0, 0, 3, 0x26, 0x12, 0);
-        AddCommandListColor(a1, 0x2108);
+        AddCommandListPolygonAttr(writer, 0, 0, 3, 0x26, 0x12, 0);
+        AddCommandListColor(writer, 0x2108);
     }
-    AddCommandListRect(a1, v3, v1, 9, 7);
-    AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x12, 0);
-    AddCommandListColor(a1, 0x421);
-    AddCommandListRect(a1, (v3 + 9), v1, 1, 7);
+    AddCommandListRect(writer, x, y, 9, 7);
+    AddCommandListPolygonAttr(writer, 0, 0, 3, 0x27, 0x12, 0);
+    AddCommandListColor(writer, 0x421);
+    AddCommandListRect(writer, (x + 9), y, 1, 7);
 }
 
-static inline void func_0205ba6c_inline(struct CommandListWriter *a0, s32 x, s32 y, s32 h) {
+static inline void AddPlayerMarker_inline(struct CommandListWriter *a0, s32 x, s32 y, s32 h) {
     AddCommandListRect(a0, x - 1, y - h, 0xb, h);
     AddCommandListRect(a0, x - 1, y + 7, 0xb, h);
 }
 
-struct Unk0205ba6cPoint {
-    Unk0205ba6cPoint(s32 a0, s32 a1) : x(a0), y(a1) {}
+struct MarkerOffset {
+    MarkerOffset(s32 a0, s32 a1) : x(a0), y(a1) {}
 
     /* 0 */ s32 x;
     /* 4 */ s32 y;
 };
 
-void CPlayerMapLocation::func_0205ba6c(struct CommandListWriter *a1, s32 a2) {
-    u8 *v1 = mUnk_518;
-    s16 x = v1[a2] * 0xa + (func_0205bcb8() + (mUnk_510 >> 0xc));
-    s16 y = (mUnk_514 >> 0xc) + 0xb;
+void CPlayerMapLocation::AddPlayerMarker(struct CommandListWriter *writer, s32 player) {
+    u8 *areas = mPlayerAreas;
+    s16 x = areas[player] * 0xa + (GetLeftX() + (mOffsetX >> 0xc));
+    s16 y = (mOffsetY >> 0xc) + 0xb;
     u16 colors[4] = {0x7fe0, 0x1f, 0x3a3, 0xbbf};
-    Unk0205ba6cPoint pos[4] = {Unk0205ba6cPoint(1, 1), Unk0205ba6cPoint(5, 1), Unk0205ba6cPoint(1, 4),
-                               Unk0205ba6cPoint(5, 4)};
+    MarkerOffset pos[4] = {MarkerOffset(1, 1), MarkerOffset(5, 1), MarkerOffset(1, 4), MarkerOffset(5, 4)};
 
-    AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x1f, 0);
-    AddCommandListColor(a1, colors[a2]);
-    AddCommandListRect(a1, pos[a2].x + x, pos[a2].y + y, 3, 2);
-    if (a2 != mUnk_51d) {
+    AddCommandListPolygonAttr(writer, 0, 0, 3, 0x27, 0x1f, 0);
+    AddCommandListColor(writer, colors[player]);
+    AddCommandListRect(writer, pos[player].x + x, pos[player].y + y, 3, 2);
+    if (player != mOwnAid) {
         return;
     }
-    AddCommandListColor(a1, 0x77bd);
-    AddCommandListRect(a1, x - 1, y, 1, 7);
-    AddCommandListRect(a1, x + 9, y, 1, 7);
-    if (mUnk_51c - 1 == v1[a2]) {
-        func_0205ba6c_inline(a1, x, y, 2);
+    AddCommandListColor(writer, 0x77bd);
+    AddCommandListRect(writer, x - 1, y, 1, 7);
+    AddCommandListRect(writer, x + 9, y, 1, 7);
+    if (mAreaCount - 1 == areas[player]) {
+        AddPlayerMarker_inline(writer, x, y, 2);
     } else {
-        func_0205ba6c_inline(a1, x, y, 1);
+        AddPlayerMarker_inline(writer, x, y, 1);
     }
 }
 
-s32 CPlayerMapLocation::func_0205bcb8() {
-    s32 v1;
+s32 CPlayerMapLocation::GetLeftX() {
+    s32 width;
 
-    v1 = mUnk_51c * 0xa;
-    return 0x80 - v1 / 2;
+    width = mAreaCount * 0xa;
+    return 0x80 - width / 2;
 }
