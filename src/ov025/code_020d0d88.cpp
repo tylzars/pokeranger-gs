@@ -53,409 +53,409 @@
 
 class ScriptRunner;
 
-s32 func_ov025_020d0d88(UnkS32x5 *a0) {
-    u16 v1;
-    s32 v2;
-    CDoubleScreenObject *v3;
+s32 StartDoubleScreenObjectSwaySyscall(UnkS32x5 *args) {
+    u16 anglePerCall;
+    s32 radius;
+    CDoubleScreenObject *object;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08 << 0xc;
-    v3 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v3) {
-        v3->func_ov025_020d1d0c(v1, v2);
+    anglePerCall = args->mUnk_04;
+    radius = args->mUnk_08 << 0xc;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        object->StartSway(anglePerCall, radius);
     }
     return 0;
 }
 
-s32 func_ov025_020d0dbc(s32 *a0) {
-    CDoubleScreenObject *v1;
+s32 StopDoubleScreenObjectSyscall(s32 *args) {
+    CDoubleScreenObject *object;
 
-    v1 = func_ov025_020d0a98(*a0);
-    if (v1 != 0) {
-        v1->func_ov025_020d1f4c(2);
+    object = FindDoubleScreenObject(*args);
+    if (object != NULL) {
+        object->StopWithAnim(2);
     }
     return 0;
 }
 
-s32 func_ov025_020d0de0(s32 *a0) {
-    CDoubleScreenObject *v1;
+s32 IsDoubleScreenObjectBusySyscall(s32 *args) {
+    CDoubleScreenObject *object;
 
-    v1 = func_ov025_020d0a98(*a0);
-    if (v1) {
-        return v1->mUnk_1d4 != 1;
+    object = FindDoubleScreenObject(*args);
+    if (object) {
+        return object->mState != DOUBLE_SCREEN_STATE_IDLE;
     }
     return -1;
 }
 
-s32 func_ov025_020d0e10(UnkS32x5 *a0) {
-    s32 v1;
-    CDoubleScreenObject *v2;
+s32 SetDoubleScreenObjectSpeedSyscall(UnkS32x5 *args) {
+    s32 speed;
+    CDoubleScreenObject *object;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v2) {
-        v2->mUnk_1dc = v1;
+    speed = args->mUnk_04;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        object->mSpeed = speed;
     }
     return 0;
 }
 
-struct Unkov025_020d0e30 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct DoubleScreenPositionSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
 };
 
-s32 func_ov025_020d0e30(Unkov025_020d0e30 *a0) {
-    s32 v1;
-    s32 v2;
-    CDoubleScreenObject *v3;
+s32 SetDoubleScreenObjectPositionSyscall(DoubleScreenPositionSyscallArgs *args) {
+    s32 x;
+    s32 y;
+    CDoubleScreenObject *object;
 
-    v1 = a0->mUnk_04 << 0xc;
-    v2 = a0->mUnk_08 << 0xc;
-    v3 = (func_ov025_020d0a98(a0->mUnk_00));
-    if (v3) {
-        v3->SetPositionXY(v1, v2);
+    x = args->mX << 0xc;
+    y = args->mY << 0xc;
+    object = (FindDoubleScreenObject(args->mObjectId));
+    if (object) {
+        object->SetPositionXY(x, y);
     }
     return 0;
 }
 
-s32 func_ov025_020d0e70(s32 *a0) {
-    CDoubleScreenObject *v1;
-    Vec2 *v2;
+s32 GetDoubleScreenObjectXSyscall(s32 *args) {
+    CDoubleScreenObject *object;
+    Vec2 *position;
 
-    v1 = (func_ov025_020d0a98(*a0));
-    if (!v1) {
+    object = (FindDoubleScreenObject(*args));
+    if (!object) {
         return 0;
     }
-    v2 = v1->GetPosition();
-    struct Vec2 w = *v2;
-    return w.mX >> 0xc;
+    position = object->GetPosition();
+    struct Vec2 current = *position;
+    return current.mX >> 0xc;
 }
 
-s32 func_ov025_020d0eb8(s32 *a0) {
-    CDoubleScreenObject *v1;
-    Vec2 *v2;
+s32 GetDoubleScreenObjectYSyscall(s32 *args) {
+    CDoubleScreenObject *object;
+    Vec2 *position;
 
-    v1 = (func_ov025_020d0a98(*a0));
-    if (!v1) {
+    object = (FindDoubleScreenObject(*args));
+    if (!object) {
         return 0;
     }
-    v2 = v1->GetPosition();
-    struct Vec2 w = *v2;
-    return w.mY >> 0xc;
+    position = object->GetPosition();
+    struct Vec2 current = *position;
+    return current.mY >> 0xc;
 }
 
-struct Unkov025_020d0f00 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct DoubleScreenAnimSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mAnimId;
 };
 
-s32 func_ov025_020d0f00(Unkov025_020d0f00 *a0) {
-    s32 v1;
-    CDoubleScreenObject *v2;
+s32 SetDoubleScreenObjectAnimSyscall(DoubleScreenAnimSyscallArgs *args) {
+    s32 animId;
+    CDoubleScreenObject *object;
 
-    v1 = a0->mUnk_04;
-    v2 = (func_ov025_020d0a98(a0->mUnk_00));
-    if (v2) {
-        v2->SetAnim(v1, 0);
+    animId = args->mAnimId;
+    object = (FindDoubleScreenObject(args->mObjectId));
+    if (object) {
+        object->SetAnim(animId, 0);
     }
     return 0;
 }
 
-s32 func_ov025_020d0f34(s32 *a0) {
-    CDoubleScreenObject *v1;
-    s32 v2;
+BOOL IsDoubleScreenAnimUnfinishedSyscall(s32 *args) {
+    CDoubleScreenObject *object;
+    BOOL isEnded;
 
-    v1 = (func_ov025_020d0a98(*a0));
-    if (v1) {
-        v2 = v1->mAnimPlayer.mCommandPos == 0;
-        return v2 != 1;
+    object = (FindDoubleScreenObject(*args));
+    if (object) {
+        isEnded = object->mAnimPlayer.mCommandPos == 0;
+        return isEnded != TRUE;
+    }
+    return FALSE;
+}
+
+s32 SpawnDoubleScreenObjectSyscall(UnkS32x5 *args) {
+    s32 sortKey;
+    CDoubleScreenObject *object;
+
+    sortKey = args->mUnk_08;
+    object = gDoubleScreenContextObject.mSceneControl.mObjectManage->SpawnObject(args->mUnk_00, args->mUnk_04);
+    if (object != NULL) {
+        object->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 func_ov025_020d0f70(UnkS32x5 *a0) {
-    s32 v1;
-    CDoubleScreenObject *v2;
+s32 GetUpdatingDoubleScreenObjectIdSyscall(void) {
+    return gDoubleScreenContextObject.mSceneControl.mObjectManage->mUpdatingObjectId;
+}
 
-    v1 = a0->mUnk_08;
-    v2 = data_ov025_020d2b10.mUnk_12c.mUnk_1c->func_ov025_020d1520(a0->mUnk_00, a0->mUnk_04);
-    if (v2 != 0) {
-        v2->mFixedSortKey = v1;
+s32 StartDoubleScreenObjectScriptSyscall(DoubleScreenObjectScriptSyscallArgs *args) {
+    void *functionName;
+    CDoubleScreenObject *object;
+    struct ScriptBlock *scriptBlock;
+
+    functionName = args->mFunctionName;
+    object = FindDoubleScreenObject(args->mObjectId);
+    if (object != NULL) {
+        scriptBlock = ((CScriptData *) &gDoubleScreenContextObject.mScriptPlayer)->GetScriptBlock();
+        object->mScriptRunner.Init(object->mScriptStack, 0x80);
+        object->mScriptRunner.Reset();
+        object->mScriptRunner.StartNamedFunction(scriptBlock, functionName);
     }
     return 0;
 }
 
-s32 func_ov025_020d0f9c(void) {
-    return data_ov025_020d2b10.mUnk_12c.mUnk_1c->mUnk_14;
-}
+s32 ResumeDoubleScreenObjectScriptSyscall(s32 *args) {
+    CDoubleScreenObject *object;
 
-s32 func_ov025_020d0fb0(Unkov025_020d0fb0Z *a0) {
-    void *v1;
-    CDoubleScreenObject *v2;
-    struct ScriptBlock *v3;
-
-    v1 = a0->mUnk_04;
-    v2 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v2 != 0) {
-        v3 = ((CScriptData *) &data_ov025_020d2b10.mUnk_150)->GetScriptBlock();
-        v2->mUnk_5e4.Init(v2->mUnk_608, 0x80);
-        v2->mUnk_5e4.Reset();
-        v2->mUnk_5e4.StartNamedFunction(v3, v1);
+    object = FindDoubleScreenObject(*args);
+    if (object) {
+        object->mFlags = object->mFlags | DOUBLE_SCREEN_OBJECT_SCRIPT_RUNNING;
     }
     return 0;
 }
 
-s32 func_ov025_020d1018(s32 *a0) {
-    CDoubleScreenObject *v1;
+s32 SuspendDoubleScreenObjectScriptSyscall(s32 *args) {
+    CDoubleScreenObject *object;
 
-    v1 = func_ov025_020d0a98(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 | 0x20000000;
+    object = FindDoubleScreenObject(*args);
+    if (object) {
+        object->mFlags = object->mFlags & ~DOUBLE_SCREEN_OBJECT_SCRIPT_RUNNING;
     }
     return 0;
 }
 
-s32 func_ov025_020d103c(s32 *a0) {
-    CDoubleScreenObject *v1;
+s32 EnableDoubleScreenObjectSyscall(s32 *args) {
+    CDoubleScreenObject *object;
 
-    v1 = func_ov025_020d0a98(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 & ~0x20000000;
+    object = FindDoubleScreenObject(*args);
+    if (object) {
+        object->Enable();
     }
     return 0;
 }
 
-s32 func_ov025_020d1060(s32 *a0) {
-    CDoubleScreenObject *v1;
+s32 DisableDoubleScreenObjectSyscall(s32 *args) {
+    CDoubleScreenObject *object;
 
-    v1 = func_ov025_020d0a98(*a0);
-    if (v1) {
-        v1->Enable();
+    object = FindDoubleScreenObject(*args);
+    if (object) {
+        object->Disable();
     }
     return 0;
 }
 
-s32 func_ov025_020d1088(s32 *a0) {
-    CDoubleScreenObject *v1;
+s32 SetDoubleScreenFacingAngleSyscall(Vec2 *args) {
+    u16 angle;
+    CDoubleScreenObject *object;
 
-    v1 = func_ov025_020d0a98(*a0);
-    if (v1) {
-        v1->Disable();
+    angle = args->mY;
+    object = FindDoubleScreenObject(args->mX);
+    if (object != NULL) {
+        object->SetFacingAngle(angle);
     }
     return 0;
 }
 
-s32 func_ov025_020d10b0(Vec2 *a0) {
-    u16 v1;
-    CDoubleScreenObject *v2;
+s32 StartDoubleScreenSpeedChangeSyscall(UnkS32x5 *args) {
+    s32 goalSpeed;
+    s32 frames;
+    CDoubleScreenObject *object;
 
-    v1 = a0->mY;
-    v2 = func_ov025_020d0a98(a0->mX);
-    if (v2 != 0) {
-        v2->SetFacingAngle(v1);
+    goalSpeed = args->mUnk_04;
+    frames = args->mUnk_08;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        object->StartSpeedChange(goalSpeed, frames);
     }
     return 0;
 }
 
-s32 func_ov025_020d10e0(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    CDoubleScreenObject *v3;
+s32 NopDoubleScreenSyscall31(s32 *args) {
+    FindDoubleScreenObject(*args);
+    return 0;
+}
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v3) {
-        v3->func_ov025_020d1d50(v1, v2);
+s32 StartDoubleScreenScaleChangeSyscall(UnkS32x5 *args) {
+    s32 goalScale;
+    s32 frames;
+    CDoubleScreenObject *object;
+
+    goalScale = args->mUnk_04;
+    frames = args->mUnk_08;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        object->StartScaleChange(goalScale, frames);
     }
     return 0;
 }
 
-s32 func_ov025_020d1108(s32 *a0) {
-    func_ov025_020d0a98(*a0);
-    return 0;
-}
+s32 StartDoubleScreenAlphaChangeSyscall(UnkS32x5 *args) {
+    s16 goalAlpha;
+    s16 frames;
+    CDoubleScreenObject *object;
 
-s32 func_ov025_020d111c(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    CDoubleScreenObject *v3;
-
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v3) {
-        v3->func_ov025_020d1dd4(v1, v2);
+    goalAlpha = args->mUnk_04;
+    frames = args->mUnk_08;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        object->StartAlphaChange(goalAlpha, frames);
     }
     return 0;
 }
 
-s32 func_ov025_020d1144(UnkS32x5 *a0) {
-    s16 v1;
-    s16 v2;
-    CDoubleScreenObject *v3;
+s32 SetDoubleScreenObjectSortKeySyscall(UnkS32x5 *args) {
+    s32 sortKey;
+    CDoubleScreenObject *object;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v3) {
-        v3->func_ov025_020d1e60(v1, v2);
+    sortKey = args->mUnk_04;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        object->mUsesFixedSortKey = TRUE;
+        object->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 func_ov025_020d117c(UnkS32x5 *a0) {
-    s32 v1;
-    CDoubleScreenObject *v2;
+s32 SetDoubleScreenSolidColorSyscall(UnkS32x5 *args) {
+    u16 color;
+    CDoubleScreenObject *object;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v2) {
-        v2->mUsesFixedSortKey = 1;
-        v2->mFixedSortKey = v1;
+    color = args->mUnk_04;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        object->SetSolidColor(color);
     }
     return 0;
 }
 
-s32 func_ov025_020d11a4(UnkS32x5 *a0) {
-    u16 v1;
-    CDoubleScreenObject *v2;
+s32 ClearDoubleScreenSolidColorSyscall(s32 *args) {
+    CDoubleScreenObject *object;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v2) {
-        v2->SetSolidColor(v1);
+    object = FindDoubleScreenObject(*args);
+    if (object) {
+        object->ClearSolidColor();
     }
     return 0;
 }
 
-s32 func_ov025_020d11dc(s32 *a0) {
-    CDoubleScreenObject *v1;
+s32 SetDoubleScreenObjectAnimSpeedSyscall(UnkS32x5 *args) {
+    s32 animSpeed;
+    CDoubleScreenObject *object;
 
-    v1 = func_ov025_020d0a98(*a0);
-    if (v1) {
-        v1->ClearSolidColor();
+    animSpeed = args->mUnk_04;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        object->mAnimSpeed = animSpeed;
     }
     return 0;
 }
 
-s32 func_ov025_020d1204(UnkS32x5 *a0) {
-    s32 v1;
-    CDoubleScreenObject *v2;
+s32 LoadDoubleScreenBgSyscall(UnkS32x5 *args) {
+    s32 bgPlane;
+    s32 fileId;
+    struct DoubleScreenBackground *background;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v2) {
-        v2->mAnimSpeed = v1;
+    bgPlane = args->mUnk_00;
+    fileId = args->mUnk_04;
+    background = &gDoubleScreenContextObject.mBackground;
+    if (background) {
+        background->LoadBg(bgPlane, fileId, 0);
     }
     return 0;
 }
 
-s32 func_ov025_020d1224(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unkov025_020d1fc8 *v3;
+s32 SetDoubleScreenBgScrollSpeedSyscall(UnkS32x5 *args) {
+    s32 bgPlane;
+    s32 speedX;
+    s32 speedY;
+    struct DoubleScreenBackground *background;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = &data_ov025_020d2b10.mUnk_40;
-    if (v3) {
-        v3->func_ov025_020d21f8(v1, v2, 0);
+    bgPlane = args->mUnk_00;
+    speedX = args->mUnk_04;
+    speedY = args->mUnk_08;
+    background = &gDoubleScreenContextObject.mBackground;
+    if (background) {
+        background->SetScrollSpeed(bgPlane, speedX, speedY);
     }
     return 0;
 }
 
-s32 func_ov025_020d124c(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Unkov025_020d1fc8 *v4;
+s32 StartDoubleScreenBgScrollChangeSyscall(UnkS32x5 *args) {
+    s32 bgPlane;
+    s32 speedX;
+    s32 speedY;
+    s32 frames;
+    struct DoubleScreenBackground *background;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = &data_ov025_020d2b10.mUnk_40;
-    if (v4) {
-        v4->func_ov025_020d2454(v1, v2, v3);
+    bgPlane = args->mUnk_00;
+    speedX = args->mUnk_04;
+    speedY = args->mUnk_08;
+    frames = args->mUnk_0c;
+    background = &gDoubleScreenContextObject.mBackground;
+    if (background) {
+        background->StartScrollSpeedChange(bgPlane, speedX, speedY, frames);
     }
     return 0;
 }
 
-s32 func_ov025_020d1270(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov025_020d1fc8 *v5;
-
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = a0->mUnk_0c;
-    v5 = &data_ov025_020d2b10.mUnk_40;
-    if (v5) {
-        v5->func_ov025_020d2470(v1, v2, v3, v4);
-    }
+s32 LoadDoubleScreenSeqGroupSyscall(UnkS32x5 *args) {
+    gSoundManager.LoadSeqGroupOtherTwin(args->mUnk_00);
     return 0;
 }
 
-s32 func_ov025_020d1298(UnkS32x5 *a0) {
-    gSoundManager.LoadSeqGroupOtherTwin(a0->mUnk_00);
+s32 StartDoubleScreenSeqSyscall(UnkS32x5 *args) {
+    gSoundManager.StartSeq(args->mUnk_00, args->mUnk_04);
     return 0;
 }
 
-s32 func_ov025_020d12b4(UnkS32x5 *a0) {
-    gSoundManager.StartSeq(a0->mUnk_00, a0->mUnk_04);
+s32 StopDoubleScreenSeqSyscall(UnkS32x5 *args) {
+    gSoundManager.StopSeq(args->mUnk_00);
     return 0;
 }
 
-s32 func_ov025_020d12d0(UnkS32x5 *a0) {
-    gSoundManager.StopSeq(a0->mUnk_00);
+void IsDoubleScreenSeqPlayingSyscall(UnkS32x5 *args) {
+    gSoundManager.IsSeqPlaying(args->mUnk_00);
+}
+
+s32 SetDoubleScreenSeqTempoRatioSyscall(UnkS32x5 *args) {
+    gSoundManager.SetSeqTempoRatio(args->mUnk_00);
     return 0;
 }
 
-void func_ov025_020d12ec(UnkS32x5 *a0) {
-    gSoundManager.IsSeqPlaying(a0->mUnk_00);
-}
-
-s32 func_ov025_020d1304(UnkS32x5 *a0) {
-    gSoundManager.SetSeqTempoRatio(a0->mUnk_00);
+s32 SetDoubleScreenSeqVolumeSyscall(UnkS32x5 *args) {
+    gSoundManager.SetSeqVolume(args->mUnk_00);
     return 0;
 }
 
-s32 func_ov025_020d1320(UnkS32x5 *a0) {
-    gSoundManager.SetSeqVolume(a0->mUnk_00);
+s32 LoadDoubleScreenSoundGroupSyscall(UnkS32x5 *args) {
+    gSoundManager.LoadGroup(args->mUnk_00);
     return 0;
 }
 
-s32 func_ov025_020d133c(UnkS32x5 *a0) {
-    gSoundManager.LoadGroup(a0->mUnk_00);
+s32 StartDoubleScreenSeqArcSyscall(UnkS32x5 *args) {
+    gSoundManager.StartSeqArc(args->mUnk_00);
     return 0;
 }
 
-s32 func_ov025_020d1358(UnkS32x5 *a0) {
-    gSoundManager.StartSeqArc(a0->mUnk_00);
+s32 StartDoubleScreenSeqArcVolumeSyscall(UnkS32x5 *args) {
+    gSoundManager.StartSeqArcWithVolume(args->mUnk_00, args->mUnk_04);
     return 0;
 }
 
-s32 func_ov025_020d1374(UnkS32x5 *a0) {
-    gSoundManager.StartSeqArcWithVolume(a0->mUnk_00, a0->mUnk_04);
+s32 StopDoubleScreenSeqArcSyscall(UnkS32x5 *args) {
+    gSoundManager.StopSeqArc(args->mUnk_00, args->mUnk_04);
     return 0;
 }
 
-s32 func_ov025_020d1390(UnkS32x5 *a0) {
-    gSoundManager.StopSeqArc(a0->mUnk_00, a0->mUnk_04);
+s32 StartDoubleScreenStreamSyscall(UnkS32x5 *args) {
+    gSoundManager.StartStreamTwin(args->mUnk_00, 0x40);
     return 0;
 }
 
-s32 func_ov025_020d13ac(UnkS32x5 *a0) {
-    gSoundManager.StartStreamTwin(a0->mUnk_00, 0x40);
-    return 0;
-}
-
-s32 func_ov025_020d13cc(UnkS32x5 *a0) {
-    gSoundManager.StopStream(a0->mUnk_00);
+s32 StopDoubleScreenStreamSyscall(UnkS32x5 *args) {
+    gSoundManager.StopStream(args->mUnk_00);
     return 0;
 }
 
@@ -464,23 +464,23 @@ CActor *CDoubleScreenObjectManage::CreateActor() {
 }
 
 // non-matching: size
-void CDoubleScreenObjectManage::func_ov025_020d1404() {
+void CDoubleScreenObjectManage::InitObjects() {
     u32 v2;
     CDoubleScreenObject *v3;
 
-    if (mActors == 0) {
+    if (mActors == NULL) {
         return;
     }
     s32 v1 = 1;
     v2 = 0;
     while (v2 < mCapacity) {
-        v3 = (CDoubleScreenObject *) AddActor(0, 1);
-        v3->func_ov025_020d17a8();
+        v3 = (CDoubleScreenObject *) AddActor(NULL, 1);
+        v3->SetupIcon();
         v3->Disable();
         v3->mUnk_08 = 0;
-        v3->mUnk_08 |= v2 | 0x10000000;
+        v3->mUnk_08 |= v2 | DOUBLE_SCREEN_OBJECT_ID_FLAG;
         v3->mDrawImp.mPolygonId = v1;
-        v3->mUsesFixedSortKey = 1;
+        v3->mUsesFixedSortKey = TRUE;
         v1++;
         v2++;
         if (v1 >= 0x20) {
@@ -489,39 +489,40 @@ void CDoubleScreenObjectManage::func_ov025_020d1404() {
     }
 }
 
-void CDoubleScreenObjectManage::UpdateActors(s32 a1) {
-    u32 v1;
-    CActor *v2;
-    CActor *v3;
+void CDoubleScreenObjectManage::UpdateActors(s32 frames) {
+    u32 i;
+    CActor *actor;
+    CActor *updatedActor;
 
     if (mActors) {
-        for (v1 = 0; v1 < mCapacity; v1++) {
-            v2 = mActors[v1];
-            if (v2 && v2->mEnabled != 0) {
-                mUnk_14 = (u16) v2->mUnk_08;
-                v3 = mActors[v1];
-                v3->Update(1);
+        for (i = 0; i < mCapacity; i++) {
+            actor = mActors[i];
+            if (actor && actor->mEnabled != FALSE) {
+                mUpdatingObjectId = (u16) actor->mUnk_08;
+                updatedActor = mActors[i];
+                updatedActor->Update(1);
             }
         }
     }
-    mUnk_14 = -1;
+    mUpdatingObjectId = -1;
 }
 
-CDoubleScreenObject *CDoubleScreenObjectManage::func_ov025_020d1520(s32 a1, s32 a2) {
-    CDoubleScreenObject *v1;
+CDoubleScreenObject *CDoubleScreenObjectManage::SpawnObject(s32 objectIndex, s32 fileId) {
+    CDoubleScreenObject *object;
 
-    v1 = (CDoubleScreenObject *) GetActor(a1);
-    if (v1) {
-        v1->SetData(data_ov025_020d2b10.mUnk_f4.FindOrLoadData(a2, -1, 5, 0, 0, 0, 0, 0, 0), 0);
-        v1->Enable();
-        v1->SetAnim(1, 0);
-        v1->mUnk_1d4 = 1;
-        v1->mUnk_1d8 = 0;
-        v1->SetFacingMode(0, 0);
+    object = (CDoubleScreenObject *) GetActor(objectIndex);
+    if (object) {
+        object->SetData(gDoubleScreenContextObject.mActorDataManage.FindOrLoadData(fileId, -1, 5, 0, 0, 0, 0, 0, 0),
+                        NULL);
+        object->Enable();
+        object->SetAnim(1, 0);
+        object->mState = DOUBLE_SCREEN_STATE_IDLE;
+        object->mFlags = 0;
+        object->SetFacingMode(0, NULL);
     }
-    return v1;
+    return object;
 }
 
-CDoubleScreenObjectManage data_ov025_020d2f1c;
+CDoubleScreenObjectManage gDoubleScreenObjectManage;
 
 class ScriptRunner;

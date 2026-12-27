@@ -382,7 +382,7 @@ s32 RequestWaterSceneSyscall(s32 *args) {
     CFieldContext *context;
 
     context = gFieldContext;
-    data_020bd504.mUnk_00 = *args;
+    gWaterSceneParams.mCourse = *args;
     if (context) {
         if (context->mNextSceneId < 0) {
             context->mNextSceneId = SCENE_ID_WATER;

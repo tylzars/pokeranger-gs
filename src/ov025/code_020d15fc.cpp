@@ -53,287 +53,288 @@
 
 class ScriptRunner;
 
-CDoubleScreenObject::CDoubleScreenObject() : mUnk_5e0(0), mUnk_5e2(0), mUnk_81c(0), mUnk_82a(0) {}
+CDoubleScreenObject::CDoubleScreenObject()
+    : mSwayAngle(0), mSwayAnglePerCall(0), mScaleFrameCount(0), mAlphaFrameCount(0) {}
 
-void CDoubleScreenObject::func_ov025_020d17a8() {
-    mUnk_200.Setup(&data_ov025_020d2b00->mUnk_f4, this, 0, 0, 0x20000);
+void CDoubleScreenObject::SetupIcon() {
+    mIcon.Setup(&gCurrentDoubleScreenContext->mActorDataManage, this, 0, 0, 0x20000);
 }
 
-void CDoubleScreenObject::Update(s32 a1) {
-    CActorIcon *v1;
-    s32 v2;
-    s32 v3;
+void CDoubleScreenObject::Update(s32 frames) {
+    CActorIcon *icon;
+    s32 isMoving;
+    s32 moveKind;
 
-    if (mUnk_1d8 & 0x20000000) {
-        mUnk_5e4.ExecInstructions(0xfffff);
+    if (mFlags & DOUBLE_SCREEN_OBJECT_SCRIPT_RUNNING) {
+        mScriptRunner.ExecInstructions(0xfffff);
     }
-    switch (mUnk_1d4) {
-        case 4:
-            v2 = 0;
-            v3 = mMover.mMoveKind;
-            if (v3 != MOVER_KIND_NONE && v3 != 6) {
-                v2 = 1;
+    switch (mState) {
+        case DOUBLE_SCREEN_STATE_MOVE:
+            isMoving = 0;
+            moveKind = mMover.mMoveKind;
+            if (moveKind != MOVER_KIND_NONE && moveKind != 6) {
+                isMoving = 1;
             }
-            if (v2 == 0) {
-                mUnk_1d4 = 1;
+            if (isMoving == 0) {
+                mState = DOUBLE_SCREEN_STATE_IDLE;
             }
             break;
-        case 9:
-            func_ov025_020d1ad0();
+        case DOUBLE_SCREEN_STATE_MOVE_BY_SPEED:
+            UpdateMoveBySpeed();
             break;
-        case 7:
-            func_ov025_020d18c8();
+        case DOUBLE_SCREEN_STATE_ARC_MOVE:
+            UpdateArcMove();
             break;
-        case 8:
-            func_ov025_020d1a34();
+        case DOUBLE_SCREEN_STATE_SWAY:
+            UpdateSway();
             break;
     }
-    CActor::Update(a1);
-    v1 = &mUnk_200;
-    v1->Update(a1);
-    func_ov025_020d1d78();
-    func_ov025_020d1e00();
-    func_ov025_020d1e8c();
+    CActor::Update(frames);
+    icon = &mIcon;
+    icon->Update(frames);
+    UpdateSpeedChange();
+    UpdateScaleChange();
+    UpdateAlphaChange();
 }
 
-static inline void Unk020d18c8_SetPosition(CDoubleScreenObject *a0, s32 x, s32 y) {
-    a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a0->mMover.mGoal.mX = x;
-    a0->mMover.mGoal.mY = y;
+static inline void StartDoubleScreenInstantMove(CDoubleScreenObject *object, s32 x, s32 y) {
+    object->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    object->mMover.mGoal.mX = x;
+    object->mMover.mGoal.mY = y;
 }
 
-void CDoubleScreenObject::func_ov025_020d18c8() {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v14;
-    s32 v15;
-    MtxFx22 sp0;
+void CDoubleScreenObject::UpdateArcMove() {
+    s32 moveFrames;
+    s32 frameCount;
+    u32 angleIndex;
+    s32 cosine;
+    s32 halfLength;
+    s32 sine;
+    s32 arcHeight;
+    s32 along;
+    s32 across;
+    s32 directionIndex;
+    s32 x;
+    s32 y;
+    MtxFx22 rotation;
 
-    v1 = mUnk_1ec + 1;
-    mUnk_1ec = v1;
-    v2 = mUnk_1e0;
-    if (v1 >= v2) {
-        mUnk_1ec = v2;
-        mUnk_1d4 = 1;
+    moveFrames = mMoveFrames + 1;
+    mMoveFrames = moveFrames;
+    frameCount = mMoveFrameCount;
+    if (moveFrames >= frameCount) {
+        mMoveFrames = frameCount;
+        mState = DOUBLE_SCREEN_STATE_IDLE;
     }
-    v3 = (u16) ((mUnk_1ec << 0xf) / mUnk_1e0) >> 4 << 1;
-    v4 = FX_SinCosTable_[v3 + 1];
-    v5 = mUnk_5d8;
-    v6 = FX_SinCosTable_[v3];
-    v7 = mUnk_5dc;
-    v8 = FX_Mul(v4, v5);
-    v9 = FX_Mul(v6, v7);
-    v10 = FX_Atan2Idx(mUnk_1fc - mUnk_1f4, mUnk_1f8 - mUnk_1f0) >> 4 << 1;
-    func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = mUnk_1f0;
-    v15 = mUnk_1f4;
-    v14 += FX_Mul(sp0._[0], v8) + FX_Mul(sp0._[2], v9);
-    v15 += FX_Mul(sp0._[1], v8) + FX_Mul(sp0._[3], v9);
-    Unk020d18c8_SetPosition(this, v14, v15);
+    angleIndex = (u16) ((mMoveFrames << 0xf) / mMoveFrameCount) >> 4 << 1;
+    cosine = FX_SinCosTable_[angleIndex + 1];
+    halfLength = mArcHalfLength;
+    sine = FX_SinCosTable_[angleIndex];
+    arcHeight = mArcHeight;
+    along = FX_Mul(cosine, halfLength);
+    across = FX_Mul(sine, arcHeight);
+    directionIndex = FX_Atan2Idx(mArcGoalY - mMoveCenterY, mArcGoalX - mMoveCenterX) >> 4 << 1;
+    func_02070dfc(&rotation, FX_SinCosTable_[directionIndex], FX_SinCosTable_[directionIndex + 1]);
+    x = mMoveCenterX;
+    y = mMoveCenterY;
+    x += FX_Mul(rotation._[0], along) + FX_Mul(rotation._[2], across);
+    y += FX_Mul(rotation._[1], along) + FX_Mul(rotation._[3], across);
+    StartDoubleScreenInstantMove(this, x, y);
 }
 
-void CDoubleScreenObject::func_ov025_020d1a34() {
-    Vec2 v1 = *GetPosition();
+void CDoubleScreenObject::UpdateSway() {
+    Vec2 position = *GetPosition();
 
-    mUnk_5e0 += mUnk_5e2;
-    v1.mX = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_5d8, FX_SinCosTable_[(mUnk_5e0 >> 4) * 2]);
-    v1.mY += mUnk_1dc;
-    mMover.func_ov025_020d1a34_inline(&v1);
+    mSwayAngle += mSwayAnglePerCall;
+    position.mX = mMoveCenterX + MUL_FIXED12_ROUNDED(mArcHalfLength, FX_SinCosTable_[(mSwayAngle >> 4) * 2]);
+    position.mY += mSpeed;
+    mMover.StartInstantMoveTo(&position);
 }
 
-static inline s32 len_(const Vec2 v) {
-    return ComputeApproxLength(v.mX, v.mY);
+static inline s32 len_(const Vec2 delta) {
+    return ComputeApproxLength(delta.mX, delta.mY);
 }
-void CDoubleScreenObject::func_ov025_020d1ad0() {
-    Vec2 v1 = *GetPosition();
-    Vec2 d;
-    d.mX = mUnk_1e4.mX - v1.mX;
-    d.mY = mUnk_1e4.mY - v1.mY;
-    if (len_(d) <= mUnk_1dc) {
-        v1 = *&mUnk_1e4;
-        mUnk_1d4 = 1;
+void CDoubleScreenObject::UpdateMoveBySpeed() {
+    Vec2 position = *GetPosition();
+    Vec2 delta;
+    delta.mX = mGoal.mX - position.mX;
+    delta.mY = mGoal.mY - position.mY;
+    if (len_(delta) <= mSpeed) {
+        position = *&mGoal;
+        mState = DOUBLE_SCREEN_STATE_IDLE;
     } else {
-        s32 v8 = FX_Atan2Idx(d.mY, d.mX) >> 4 << 1;
-        v1.mX += FX_Mul(mUnk_1dc, FX_SinCosTable_[v8 + 1]);
-        v1.mY += FX_Mul(mUnk_1dc, FX_SinCosTable_[v8]);
+        s32 angleIndex = FX_Atan2Idx(delta.mY, delta.mX) >> 4 << 1;
+        position.mX += FX_Mul(mSpeed, FX_SinCosTable_[angleIndex + 1]);
+        position.mY += FX_Mul(mSpeed, FX_SinCosTable_[angleIndex]);
     }
-    SetPosition(&v1);
+    SetPosition(&position);
 }
 
 class ScriptRunner;
 
 void CDoubleScreenObject::Draw() {
-    mUnk_200.Draw();
+    mIcon.Draw();
     CActor::Draw();
 }
 
-void CDoubleScreenObject::func_ov025_020d1bf4(Vec2 *a1, s32 a2, s32 a3) {
-    Vec2 *v1;
-    s32 v2;
-    s32 v3;
+void CDoubleScreenObject::StartArcMove(Vec2 *goal, s32 arcHeight, s32 frames) {
+    Vec2 *position;
+    s32 deltaX;
+    s32 deltaY;
 
-    v1 = GetPosition();
-    v2 = a1->mX - v1->mX;
-    v3 = a1->mY - v1->mY;
-    mUnk_1f0 = GetPosition()->mX + (v2 >> 1);
-    mUnk_1f4 = GetPosition()->mY + (v3 >> 1);
-    mUnk_5d8 = -ComputeApproxLength(v2, v3) >> 1;
-    mUnk_5dc = -a2;
-    mUnk_1f8 = a1->mX;
-    mUnk_1fc = a1->mY;
-    mUnk_1e0 = a3;
-    mUnk_1ec = 0;
-    mUnk_1d4 = 7;
+    position = GetPosition();
+    deltaX = goal->mX - position->mX;
+    deltaY = goal->mY - position->mY;
+    mMoveCenterX = GetPosition()->mX + (deltaX >> 1);
+    mMoveCenterY = GetPosition()->mY + (deltaY >> 1);
+    mArcHalfLength = -ComputeApproxLength(deltaX, deltaY) >> 1;
+    mArcHeight = -arcHeight;
+    mArcGoalX = goal->mX;
+    mArcGoalY = goal->mY;
+    mMoveFrameCount = frames;
+    mMoveFrames = 0;
+    mState = DOUBLE_SCREEN_STATE_ARC_MOVE;
 }
 
-void CDoubleScreenObject::StartMoveBySpeed(struct Vec2 *a1, s32 a2) {
-    Vec2 *v1;
-    u16 v2;
+void CDoubleScreenObject::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
+    Vec2 *position;
+    u16 angle;
 
-    mUnk_1e4.mX = a1->mX;
-    mUnk_1e4.mY = a1->mY;
-    v1 = GetPosition();
-    v2 = FX_Atan2Idx(a1->mY - v1->mY, a1->mX - v1->mX);
-    mUnk_1dc = a2;
-    mMover.StartAngleMove(v2, a2);
-    mUnk_1d4 = 9;
+    mGoal.mX = goal->mX;
+    mGoal.mY = goal->mY;
+    position = GetPosition();
+    angle = FX_Atan2Idx(goal->mY - position->mY, goal->mX - position->mX);
+    mSpeed = speed;
+    mMover.StartAngleMove(angle, speed);
+    mState = DOUBLE_SCREEN_STATE_MOVE_BY_SPEED;
 }
 
-void CDoubleScreenObject::func_ov025_020d1d0c(s32 a1, s32 a2) {
-    Vec2 *v1;
+void CDoubleScreenObject::StartSway(s32 anglePerCall, s32 radius) {
+    Vec2 *position;
 
-    mUnk_5e0 = 0;
-    mUnk_5e2 = a1;
-    mUnk_5d8 = a2;
-    v1 = GetPosition();
-    mUnk_1f0 = v1->mX;
-    mUnk_1f4 = v1->mY;
-    mUnk_1d4 = 8;
+    mSwayAngle = 0;
+    mSwayAnglePerCall = anglePerCall;
+    mArcHalfLength = radius;
+    position = GetPosition();
+    mMoveCenterX = position->mX;
+    mMoveCenterY = position->mY;
+    mState = DOUBLE_SCREEN_STATE_SWAY;
 }
 
-void CDoubleScreenObject::func_ov025_020d1d50(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mUnk_1dc = a1;
+void CDoubleScreenObject::StartSpeedChange(s32 goalSpeed, s32 frames) {
+    if (frames == 0) {
+        mSpeed = goalSpeed;
         return;
     }
-    mUnk_808 = 0;
-    mUnk_80c = a2;
-    mUnk_810 = mUnk_1dc;
-    mUnk_814 = a1;
+    mSpeedFrames = 0;
+    mSpeedFrameCount = frames;
+    mStartSpeed = mSpeed;
+    mGoalSpeed = goalSpeed;
 }
 
-void CDoubleScreenObject::func_ov025_020d1d78() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CDoubleScreenObject::UpdateSpeedChange() {
+    s32 speedFrames;
+    s32 frameCount;
+    s32 speed;
+    s32 startSpeed;
 
-    if (mUnk_80c == 0) {
+    if (mSpeedFrameCount == 0) {
         return;
     }
-    v1 = mUnk_808 + 1;
-    mUnk_808 = v1;
-    v2 = mUnk_80c;
-    if (v1 >= v2) {
-        v3 = mUnk_814;
-        mUnk_80c = 0;
+    speedFrames = mSpeedFrames + 1;
+    mSpeedFrames = speedFrames;
+    frameCount = mSpeedFrameCount;
+    if (speedFrames >= frameCount) {
+        speed = mGoalSpeed;
+        mSpeedFrameCount = 0;
     } else {
-        v4 = mUnk_810;
-        v3 = v4 + v1 * (mUnk_814 - v4) / v2;
+        startSpeed = mStartSpeed;
+        speed = startSpeed + speedFrames * (mGoalSpeed - startSpeed) / frameCount;
     }
-    mUnk_1dc = v3;
+    mSpeed = speed;
 }
 
-void CDoubleScreenObject::func_ov025_020d1dd4(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mDrawImp.mScaleX = a1;
-        mDrawImp.mScaleY = a1;
+void CDoubleScreenObject::StartScaleChange(s32 goalScale, s32 frames) {
+    if (frames == 0) {
+        mDrawImp.mScaleX = goalScale;
+        mDrawImp.mScaleY = goalScale;
         return;
     }
-    mUnk_818 = 0;
-    mUnk_81c = a2;
-    mUnk_820 = mDrawImp.mScaleX;
-    mUnk_824 = a1;
+    mScaleFrames = 0;
+    mScaleFrameCount = frames;
+    mStartScale = mDrawImp.mScaleX;
+    mGoalScale = goalScale;
 }
 
-void CDoubleScreenObject::func_ov025_020d1e00() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CDoubleScreenObject::UpdateScaleChange() {
+    s32 scaleFrames;
+    s32 frameCount;
+    s32 scale;
+    s32 startScale;
 
-    if (mUnk_81c == 0) {
+    if (mScaleFrameCount == 0) {
         return;
     }
-    v1 = mUnk_818 + 1;
-    mUnk_818 = v1;
-    v2 = mUnk_81c;
-    if (v1 >= v2) {
-        v3 = mUnk_824;
-        mUnk_81c = 0;
+    scaleFrames = mScaleFrames + 1;
+    mScaleFrames = scaleFrames;
+    frameCount = mScaleFrameCount;
+    if (scaleFrames >= frameCount) {
+        scale = mGoalScale;
+        mScaleFrameCount = 0;
     } else {
-        v4 = mUnk_820;
-        v3 = v4 + v1 * (mUnk_824 - v4) / v2;
+        startScale = mStartScale;
+        scale = startScale + scaleFrames * (mGoalScale - startScale) / frameCount;
     }
-    mDrawImp.mScaleX = v3;
-    mDrawImp.mScaleY = v3;
+    mDrawImp.mScaleX = scale;
+    mDrawImp.mScaleY = scale;
 }
 
-void CDoubleScreenObject::func_ov025_020d1e60(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mAlpha = a1;
+void CDoubleScreenObject::StartAlphaChange(s32 goalAlpha, s32 frames) {
+    if (frames == 0) {
+        mAlpha = goalAlpha;
         return;
     }
-    mUnk_828 = 0;
-    mUnk_82a = a2;
-    mUnk_82c = mAlpha;
-    mUnk_82e = a1;
+    mAlphaFrames = 0;
+    mAlphaFrameCount = frames;
+    mStartAlpha = mAlpha;
+    mGoalAlpha = goalAlpha;
 }
 
-void CDoubleScreenObject::func_ov025_020d1e8c() {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    s32 v4;
+void CDoubleScreenObject::UpdateAlphaChange() {
+    s32 frameCount;
+    s32 alphaFrames;
+    s16 alpha;
+    s32 startAlpha;
 
-    if (mUnk_82a == 0) {
+    if (mAlphaFrameCount == 0) {
         return;
     }
-    mUnk_828 = mUnk_828 + 1;
-    v1 = mUnk_82a;
-    v2 = mUnk_828;
-    if (v2 >= v1) {
-        v3 = mUnk_82e;
-        mUnk_82a = 0;
+    mAlphaFrames = mAlphaFrames + 1;
+    frameCount = mAlphaFrameCount;
+    alphaFrames = mAlphaFrames;
+    if (alphaFrames >= frameCount) {
+        alpha = mGoalAlpha;
+        mAlphaFrameCount = 0;
     } else {
-        v4 = mUnk_82c;
-        v3 = v4 + v2 * (mUnk_82e - v4) / v1;
+        startAlpha = mStartAlpha;
+        alpha = startAlpha + alphaFrames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    mAlpha = v3;
+    mAlpha = alpha;
 }
 
 CDoubleScreenObject::~CDoubleScreenObject() {}
 
-void CDoubleScreenActor::Update(s32 a1) {
-    CActor::Update(a1);
+void CDoubleScreenActor::Update(s32 frames) {
+    CActor::Update(frames);
 }
 
-void CDoubleScreenObject::func_ov025_020d1f4c(s32 a1) {
-    s32 v1;
+void CDoubleScreenObject::StopWithAnim(s32 animId) {
+    s32 angle;
 
-    v1 = mFacingAngle;
-    SetAnim(a1, 0);
-    SetFacingAngle(v1);
+    angle = mFacingAngle;
+    SetAnim(animId, 0);
+    SetFacingAngle(angle);
     mMover.mMoveKind = 6;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
-    mUnk_1d4 = 1;
+    mState = DOUBLE_SCREEN_STATE_IDLE;
 }

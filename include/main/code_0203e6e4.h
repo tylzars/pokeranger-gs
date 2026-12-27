@@ -1388,7 +1388,7 @@ public:
 class CDoubleScreenScene : public CScene {
 public:
     CDoubleScreenScene();
-    void func_ov025_020d0310();
+    void InitContext();
     virtual ~CDoubleScreenScene();
     virtual s32 Update();
     virtual void Draw();
@@ -1398,12 +1398,12 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2);
-    void func_ov025_020d03f4();
+    s32 UpdateContext(CDoubleScreenContext *a1, s32 a2);
+    void DrawDoubleScreenGraphics();
 
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ CDoubleScreenContext *mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ CDoubleScreenContext *mContext;
+    /* 18 */ BOOL mShowsLowerHalf;
 };
 
 class CMultiPlayQuestSelectLeaderScene : public CMultiPlayQuestSelectScene {

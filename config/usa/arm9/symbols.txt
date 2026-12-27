@@ -5959,10 +5959,10 @@ gPokePortTable kind:bss(size=0x20) addr:0x020bd494
 gMultiPartnerTable kind:bss(size=0x1c) addr:0x020bd4c0
 @4121 kind:bss addr:0x020bd4dc local
 gMultiPlayLevelTable kind:bss(size=0x1c) addr:0x020bd4e8
-data_020bd504 kind:bss(size=0x4) addr:0x020bd504
+gWaterSceneParams kind:bss(size=0x4) addr:0x020bd504
 gSkyStartParams kind:bss(size=0x10) addr:0x020bd508
 gSkyToFieldIndex kind:bss(size=0x4) addr:0x020bd518
-data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
+gDoubleScreenSceneParams kind:bss(size=0x2) addr:0x020bd51c
 @6108 kind:bss addr:0x020bd520 local
 gBackupSlotBuffer kind:bss addr:0x020bd52c
 gChapterArchive kind:bss(size=0x68) addr:0x020c1534

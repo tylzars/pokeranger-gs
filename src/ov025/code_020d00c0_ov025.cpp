@@ -45,7 +45,7 @@
 #include "unk_virtuals.h"
 #include "gx_inlines.h"
 
-extern CDoubleScreenContext data_ov025_020d2b10;
+extern CDoubleScreenContext gDoubleScreenContextObject;
 
 CDoubleScreenScene::CDoubleScreenScene() {}
 
@@ -82,90 +82,90 @@ void CDoubleScreenScene::InitGraphics() {
 
 void CDoubleScreenScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "DoubleScreenScene.cpp", 0x81, __FUNCTION__);
-    mUnk_14 = &data_ov025_020d2b10;
-    func_ov025_020d0310();
+    mContext = &gDoubleScreenContextObject;
+    InitContext();
     gScreenFaders.StartFadeIn(0, 0x1e, 0);
     gScreenFaders.StartFadeIn(1, 0x1e, 0);
 }
 
-void CDoubleScreenScene::func_ov025_020d0310() {
-    SetSyscallPage(0xc, data_ov025_020d28a8);
+void CDoubleScreenScene::InitContext() {
+    SetSyscallPage(0xc, gDoubleScreenSyscalls);
     gSoundManager.func_02021c8c();
-    mUnk_14->func_ov025_020d0588();
-    mUnk_14->func_ov025_020d05e4();
+    mContext->Init();
+    mContext->LoadResources();
 }
 
 void CDoubleScreenScene::ReleaseResource() {
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "DoubleScreenScene.cpp", 0xb2, __FUNCTION__);
-    mUnk_14->func_ov025_020d06a0();
-    mUnk_14 = 0;
+    mContext->Term();
+    mContext = NULL;
     NopRandom();
 }
 
 s32 CDoubleScreenScene::Update() {
-    func_ov025_020d03bc(mUnk_14, 0);
+    UpdateContext(mContext, 0);
 }
 
-s32 CDoubleScreenScene::func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+s32 CDoubleScreenScene::UpdateContext(CDoubleScreenContext *context, s32 unused) {
+    s32 nextSceneId;
+    s32 requestedSceneId;
 
-    v1 = -2;
-    a1->func_ov025_020d0728(1);
-    v2 = a1->mUnk_12c.mUnk_0c;
-    if (v2 >= 0) {
-        v1 = v2;
+    nextSceneId = -2;
+    context->Update(1);
+    requestedSceneId = context->mSceneControl.mNextSceneId;
+    if (requestedSceneId >= 0) {
+        nextSceneId = requestedSceneId;
     }
-    return v1;
+    return nextSceneId;
 }
 
 void CDoubleScreenScene::Draw() {
-    func_ov025_020d03f4();
+    DrawDoubleScreenGraphics();
 }
 
-void CDoubleScreenScene::func_ov025_020d03f4() {
-    class CRenderer *v1;
-    CDoubleScreenContext *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void CDoubleScreenScene::DrawDoubleScreenGraphics() {
+    class CRenderer *renderer;
+    CDoubleScreenContext *context;
+    s32 unused1;
+    s32 unused2;
+    s32 unused3;
+    s32 unused4;
+    s32 unused5;
+    s32 unused6;
+    s32 unused7;
+    s32 unused8;
 
-    v1 = &gRenderer;
-    v2 = mUnk_14;
+    renderer = &gRenderer;
+    context = mContext;
     G3X_Reset();
-    v1->Reset();
-    v1->SetCamera(&v2->mUnk_04);
-    v2->func_ov025_020d0788();
-    Vec2 old = v2->mUnk_04.mPos;
+    renderer->Reset();
+    renderer->SetCamera(&context->mCamera);
+    context->Draw();
+    Vec2 old = context->mCamera.mPos;
     Vec2 tmp = old;
-    if (mUnk_18 != 0) {
+    if (mShowsLowerHalf != FALSE) {
         tmp.mY -= 0xc0000;
     }
-    v2->mUnk_04.mPos = tmp;
-    v1->SetupMatrices();
-    v2->mUnk_04.mPos = old;
-    v1->Draw();
+    context->mCamera.mPos = tmp;
+    renderer->SetupMatrices();
+    context->mCamera.mPos = old;
+    renderer->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CDoubleScreenScene::UpdateAfterDraw() {
-    mUnk_14->func_ov025_020d07b8();
+    mContext->UpdateAfterDraw();
 }
 
-void CDoubleScreenScene::UpdateAfterVBlank(s32 a1) {
-    s32 v1;
-    CDoubleScreenContext *v2;
-    CDoubleScreenContext *v3;
+void CDoubleScreenScene::UpdateAfterVBlank(s32 frames) {
+    BOOL showsLowerHalf;
+    CDoubleScreenContext *context;
+    CDoubleScreenContext *currentContext;
 
-    v1 = mUnk_18 ^ 1;
-    mUnk_18 = v1;
-    if (v1 != 0) {
+    showsLowerHalf = mShowsLowerHalf ^ TRUE;
+    mShowsLowerHalf = showsLowerHalf;
+    if (showsLowerHalf != FALSE) {
         GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
         GX_ResetBankForSubBG();
         GX_SetBankForSubOBJ(8);
@@ -180,11 +180,11 @@ void CDoubleScreenScene::UpdateAfterVBlank(s32 a1) {
         reg_GX_DISPCAPCNT = 0x80330010;
         GXS_SetVisiblePlane(4);
     }
-    v2 = mUnk_14;
-    if (!v2) {
+    context = mContext;
+    if (!context) {
         return;
     }
-    v2->mUnk_3dc = mUnk_18;
-    v3 = mUnk_14;
-    v3->func_v0();
+    context->mShowsLowerHalf = mShowsLowerHalf;
+    currentContext = mContext;
+    currentContext->UpdateAfterVBlank();
 }

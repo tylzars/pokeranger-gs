@@ -2144,7 +2144,7 @@ s32 RequestDoubleScreenSceneSyscall(s32 *args) {
     CFieldContext *context;
 
     context = gFieldContext;
-    data_020bd51c.mUnk_00 = *args;
+    gDoubleScreenSceneParams.mScriptIndex = *args;
     if (context->mNextSceneId < 0) {
         context->mNextSceneId = SCENE_ID_DOUBLE_SCREEN;
     }

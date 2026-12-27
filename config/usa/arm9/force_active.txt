@@ -19,7 +19,7 @@ data_ov002_02124f30
 _ZTV26CDownloadMissionStartScene
 _ZTV28CDownloadMissionRestartScene
 _ZTV24CDownloadMissionEndScene
-data_ov025_020d2ef0
+gUnusedDoubleScreenWords
 data_ov027_020e9fc8
 data_020c9b10
 data_ov003_021227dc

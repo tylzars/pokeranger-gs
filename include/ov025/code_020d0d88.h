@@ -8,72 +8,72 @@ struct Unk01ff8050B;
 class CSkyCapturePokemon;
 class CFieldPartyNpc;
 class CDoubleScreenObject;
-struct Unkov025_020d1fc8;
-struct Unkov025_020d25f8;
+struct DoubleScreenBackground;
+struct DoubleScreenScriptPlayer;
 class CDoubleScreenContext;
-struct Unkov025_020d0fb0Z;
+struct DoubleScreenObjectScriptSyscallArgs;
 
 class CDoubleScreenObjectManage : public CActorManage {
 public:
-    CDoubleScreenObjectManage() : mUnk_14(-1) {}
+    CDoubleScreenObjectManage() : mUpdatingObjectId(-1) {}
     virtual ~CDoubleScreenObjectManage() {}
     virtual void UpdateActors(s32 a1);
     virtual CActor *CreateActor();
-    void func_ov025_020d1404();
-    CDoubleScreenObject *func_ov025_020d1520(s32 a1, s32 a2);
+    void InitObjects();
+    CDoubleScreenObject *SpawnObject(s32 a1, s32 a2);
 
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mUpdatingObjectId;
 };
 
-struct Unkov025_020d0fb0Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
+struct DoubleScreenObjectScriptSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ void *mFunctionName;
 };
 
-extern class CDoubleScreenContext *data_ov025_020d2b00;
+extern class CDoubleScreenContext *gCurrentDoubleScreenContext;
 
-s32 func_ov025_020d0d88(struct UnkS32x5 *a0);
-s32 func_ov025_020d0dbc(s32 *a0);
-s32 func_ov025_020d0de0(s32 *a0);
-s32 func_ov025_020d0e10(struct UnkS32x5 *a0);
-s32 func_ov025_020d0f70(struct UnkS32x5 *a0);
-s32 func_ov025_020d0f9c(void);
-s32 func_ov025_020d0fb0(struct Unkov025_020d0fb0Z *a0);
-s32 func_ov025_020d1018(s32 *a0);
-s32 func_ov025_020d103c(s32 *a0);
-s32 func_ov025_020d1060(s32 *a0);
-s32 func_ov025_020d1088(s32 *a0);
-s32 func_ov025_020d10b0(struct Vec2 *a0);
-s32 func_ov025_020d10e0(struct UnkS32x5 *a0);
-s32 func_ov025_020d1108(s32 *a0);
-s32 func_ov025_020d111c(struct UnkS32x5 *a0);
-s32 func_ov025_020d1144(struct UnkS32x5 *a0);
-s32 func_ov025_020d117c(struct UnkS32x5 *a0);
-s32 func_ov025_020d11a4(struct UnkS32x5 *a0);
-s32 func_ov025_020d11dc(s32 *a0);
-s32 func_ov025_020d1204(struct UnkS32x5 *a0);
-s32 func_ov025_020d1224(struct UnkS32x5 *a0);
-s32 func_ov025_020d124c(struct UnkS32x5 *a0);
-s32 func_ov025_020d1270(struct UnkS32x5 *a0);
-s32 func_ov025_020d1298(struct UnkS32x5 *a0);
-s32 func_ov025_020d12b4(struct UnkS32x5 *a0);
-s32 func_ov025_020d12d0(struct UnkS32x5 *a0);
-void func_ov025_020d12ec(struct UnkS32x5 *a0);
-s32 func_ov025_020d1304(struct UnkS32x5 *a0);
-s32 func_ov025_020d1320(struct UnkS32x5 *a0);
-s32 func_ov025_020d133c(struct UnkS32x5 *a0);
-s32 func_ov025_020d1358(struct UnkS32x5 *a0);
-s32 func_ov025_020d1374(struct UnkS32x5 *a0);
-s32 func_ov025_020d1390(struct UnkS32x5 *a0);
-s32 func_ov025_020d13ac(struct UnkS32x5 *a0);
-s32 func_ov025_020d13cc(struct UnkS32x5 *a0);
+s32 StartDoubleScreenObjectSwaySyscall(struct UnkS32x5 *args);
+s32 StopDoubleScreenObjectSyscall(s32 *args);
+s32 IsDoubleScreenObjectBusySyscall(s32 *args);
+s32 SetDoubleScreenObjectSpeedSyscall(struct UnkS32x5 *args);
+s32 SpawnDoubleScreenObjectSyscall(struct UnkS32x5 *args);
+s32 GetUpdatingDoubleScreenObjectIdSyscall(void);
+s32 StartDoubleScreenObjectScriptSyscall(struct DoubleScreenObjectScriptSyscallArgs *args);
+s32 ResumeDoubleScreenObjectScriptSyscall(s32 *args);
+s32 SuspendDoubleScreenObjectScriptSyscall(s32 *args);
+s32 EnableDoubleScreenObjectSyscall(s32 *args);
+s32 DisableDoubleScreenObjectSyscall(s32 *args);
+s32 SetDoubleScreenFacingAngleSyscall(struct Vec2 *args);
+s32 StartDoubleScreenSpeedChangeSyscall(struct UnkS32x5 *args);
+s32 NopDoubleScreenSyscall31(s32 *args);
+s32 StartDoubleScreenScaleChangeSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenAlphaChangeSyscall(struct UnkS32x5 *args);
+s32 SetDoubleScreenObjectSortKeySyscall(struct UnkS32x5 *args);
+s32 SetDoubleScreenSolidColorSyscall(struct UnkS32x5 *args);
+s32 ClearDoubleScreenSolidColorSyscall(s32 *args);
+s32 SetDoubleScreenObjectAnimSpeedSyscall(struct UnkS32x5 *args);
+s32 LoadDoubleScreenBgSyscall(struct UnkS32x5 *args);
+s32 SetDoubleScreenBgScrollSpeedSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenBgScrollChangeSyscall(struct UnkS32x5 *args);
+s32 LoadDoubleScreenSeqGroupSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenSeqSyscall(struct UnkS32x5 *args);
+s32 StopDoubleScreenSeqSyscall(struct UnkS32x5 *args);
+void IsDoubleScreenSeqPlayingSyscall(struct UnkS32x5 *args);
+s32 SetDoubleScreenSeqTempoRatioSyscall(struct UnkS32x5 *args);
+s32 SetDoubleScreenSeqVolumeSyscall(struct UnkS32x5 *args);
+s32 LoadDoubleScreenSoundGroupSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenSeqArcSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenSeqArcVolumeSyscall(struct UnkS32x5 *args);
+s32 StopDoubleScreenSeqArcSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenStreamSyscall(struct UnkS32x5 *args);
+s32 StopDoubleScreenStreamSyscall(struct UnkS32x5 *args);
 
-struct Unkov025_020d0e30;
-struct Unkov025_020d0f00;
+struct DoubleScreenPositionSyscallArgs;
+struct DoubleScreenAnimSyscallArgs;
 
 /* script system calls */
-s32 func_ov025_020d0e30(struct Unkov025_020d0e30 *a0);
-s32 func_ov025_020d0e70(s32 *a0);
-s32 func_ov025_020d0eb8(s32 *a0);
-s32 func_ov025_020d0f00(struct Unkov025_020d0f00 *a0);
-s32 func_ov025_020d0f34(s32 *a0);
+s32 SetDoubleScreenObjectPositionSyscall(struct DoubleScreenPositionSyscallArgs *args);
+s32 GetDoubleScreenObjectXSyscall(s32 *args);
+s32 GetDoubleScreenObjectYSyscall(s32 *args);
+s32 SetDoubleScreenObjectAnimSyscall(struct DoubleScreenAnimSyscallArgs *args);
+BOOL IsDoubleScreenAnimUnfinishedSyscall(s32 *args);

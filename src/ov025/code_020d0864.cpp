@@ -46,69 +46,69 @@
 #include "g3_inlines.h"
 
 // Nothing reads this.
-u32 data_ov025_020d2ef0[8];
+u32 gUnusedDoubleScreenWords[8];
 
-CDoubleScreenColorFilter::CDoubleScreenColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+CDoubleScreenColorFilter::CDoubleScreenColorFilter() : mFlags(0), mColor(0), mAlpha(0) {
     mUnk_04 = 0x7fffffff;
 }
 
-void CDoubleScreenColorFilter::func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_24 = 0;
-    mUnk_20 = a3;
-    mUnk_18 = a1 << 0xc;
-    mUnk_1c = a2 << 0xc;
-    mUnk_04 = a4;
-    mUnk_0c = (mUnk_0c | 1) & ~2;
+void CDoubleScreenColorFilter::StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey) {
+    mFadeFrames = 0;
+    mFadeFrameCount = frameCount;
+    mStartAlpha = startAlpha << 0xc;
+    mGoalAlpha = goalAlpha << 0xc;
+    mUnk_04 = sortKey;
+    mFlags = (mFlags | DOUBLE_SCREEN_FILTER_ON) & ~DOUBLE_SCREEN_FILTER_FADE_DONE;
 }
 
-void CDoubleScreenColorFilter::func_ov025_020d0900(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CDoubleScreenColorFilter::UpdateFade(s32 frames) {
+    s32 frameCount;
+    s32 startAlpha;
+    s32 fadeFrames;
 
-    if ((mUnk_0c & 1) == 0) {
+    if ((mFlags & DOUBLE_SCREEN_FILTER_ON) == 0) {
         return;
     }
-    v1 = mUnk_20;
-    if (v1 != 0) {
-        v2 = mUnk_18;
-        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
+    frameCount = mFadeFrameCount;
+    if (frameCount != 0) {
+        startAlpha = mStartAlpha;
+        mAlpha = startAlpha + mFadeFrames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    v3 = mUnk_24 + a1;
-    mUnk_24 = v3;
-    if (v3 < mUnk_20) {
+    fadeFrames = mFadeFrames + frames;
+    mFadeFrames = fadeFrames;
+    if (fadeFrames < mFadeFrameCount) {
         return;
     }
-    mUnk_24 = 0;
-    mUnk_20 = 0;
-    mUnk_14 = mUnk_1c;
-    mUnk_0c = mUnk_0c | 2;
-    if (mUnk_14 <= 0) {
-        mUnk_0c = mUnk_0c & ~1;
+    mFadeFrames = 0;
+    mFadeFrameCount = 0;
+    mAlpha = mGoalAlpha;
+    mFlags = mFlags | DOUBLE_SCREEN_FILTER_FADE_DONE;
+    if (mAlpha <= 0) {
+        mFlags = mFlags & ~DOUBLE_SCREEN_FILTER_ON;
     }
 }
 
-void CDoubleScreenColorFilter::func_ov025_020d0994() {
-    if ((mUnk_0c & 1) == 0) {
+void CDoubleScreenColorFilter::AddToRenderer() {
+    if ((mFlags & DOUBLE_SCREEN_FILTER_ON) == 0) {
         return;
     }
     gRenderer.AddDrawable(this);
 }
 
-s32 CDoubleScreenColorFilter::func_v2(s32 a1, Vec2 *a2) {
+s32 CDoubleScreenColorFilter::func_v2(s32 depth, Vec2 *unused) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CDoubleScreenColorFilter::func_v3(IDrawableListener *a1) {
-    if (mUnk_14 >> 0xc == 0) {
+void CDoubleScreenColorFilter::func_v3(IDrawableListener *listener) {
+    if (mAlpha >> 0xc == 0) {
         return;
     }
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = (mUnk_14 >> 0xc << 0x10) | 0xc0;
-    G3_Color(mUnk_10);
+    reg_G3_POLYGON_ATTR = (mAlpha >> 0xc << 0x10) | 0xc0;
+    G3_Color(mColor);
     G3_Begin(1);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0xc0);
@@ -116,38 +116,65 @@ void CDoubleScreenColorFilter::func_v3(IDrawableListener *a1) {
     G3_VtxXY(0x100, 0);
     G3_End();
     G3_RestoreMtx(0);
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-ScriptSyscallFunc data_ov025_020d28a8[54] = {
-    (ScriptSyscallFunc) func_ov025_020d0ab8, (ScriptSyscallFunc) func_ov025_020d0af0,
-    (ScriptSyscallFunc) func_ov025_020d0b0c, (ScriptSyscallFunc) func_ov025_020d0b28,
-    (ScriptSyscallFunc) func_ov025_020d0b50, (ScriptSyscallFunc) func_ov025_020d0b7c,
-    (ScriptSyscallFunc) func_ov025_020d0ba8, (ScriptSyscallFunc) func_ov025_020d0bd0,
-    (ScriptSyscallFunc) func_ov025_020d0bf4, (ScriptSyscallFunc) func_ov025_020d0c44,
-    (ScriptSyscallFunc) func_ov025_020d0c84, (ScriptSyscallFunc) func_ov025_020d0cdc,
-    (ScriptSyscallFunc) func_ov025_020d0d30, (ScriptSyscallFunc) func_ov025_020d0d88,
-    (ScriptSyscallFunc) func_ov025_020d0dbc, (ScriptSyscallFunc) func_ov025_020d0de0,
-    (ScriptSyscallFunc) func_ov025_020d0e10, (ScriptSyscallFunc) func_ov025_020d0e30,
-    (ScriptSyscallFunc) func_ov025_020d0e70, (ScriptSyscallFunc) func_ov025_020d0eb8,
-    (ScriptSyscallFunc) func_ov025_020d0f00, (ScriptSyscallFunc) func_ov025_020d0f34,
-    (ScriptSyscallFunc) func_ov025_020d0f70, (ScriptSyscallFunc) func_ov025_020d0f9c,
-    (ScriptSyscallFunc) func_ov025_020d0fb0, (ScriptSyscallFunc) func_ov025_020d1018,
-    (ScriptSyscallFunc) func_ov025_020d103c, (ScriptSyscallFunc) func_ov025_020d1060,
-    (ScriptSyscallFunc) func_ov025_020d1088, (ScriptSyscallFunc) func_ov025_020d10b0,
-    (ScriptSyscallFunc) func_ov025_020d10e0, (ScriptSyscallFunc) func_ov025_020d1108,
-    (ScriptSyscallFunc) func_ov025_020d111c, (ScriptSyscallFunc) func_ov025_020d1144,
-    (ScriptSyscallFunc) func_ov025_020d117c, (ScriptSyscallFunc) func_ov025_020d11a4,
-    (ScriptSyscallFunc) func_ov025_020d11dc, (ScriptSyscallFunc) func_ov025_020d1204,
-    (ScriptSyscallFunc) func_ov025_020d1224, (ScriptSyscallFunc) func_ov025_020d124c,
-    (ScriptSyscallFunc) func_ov025_020d1270, (ScriptSyscallFunc) func_ov025_020d1298,
-    (ScriptSyscallFunc) func_ov025_020d12b4, (ScriptSyscallFunc) func_ov025_020d12d0,
-    (ScriptSyscallFunc) func_ov025_020d12ec, (ScriptSyscallFunc) func_ov025_020d1304,
-    (ScriptSyscallFunc) func_ov025_020d1320, (ScriptSyscallFunc) func_ov025_020d133c,
-    (ScriptSyscallFunc) func_ov025_020d1358, (ScriptSyscallFunc) func_ov025_020d1374,
-    (ScriptSyscallFunc) func_ov025_020d1390, (ScriptSyscallFunc) func_ov025_020d13ac,
-    (ScriptSyscallFunc) func_ov025_020d13cc, NULL,
+ScriptSyscallFunc gDoubleScreenSyscalls[54] = {
+    (ScriptSyscallFunc) GetDoubleScreenRandomSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenFadeInSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenFadeOutSyscall,
+    (ScriptSyscallFunc) IsDoubleScreenFadingSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenFilterFadeSyscall,
+    (ScriptSyscallFunc) IsDoubleScreenFilterFadingSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenToFieldIndexSyscall,
+    (ScriptSyscallFunc) GetDoubleScreenPlayerSexSyscall,
+    (ScriptSyscallFunc) LoadDoubleScreenActorDataSyscall,
+    (ScriptSyscallFunc) MoveDoubleScreenByDistanceSyscall,
+    (ScriptSyscallFunc) MoveDoubleScreenObjectSyscall,
+    (ScriptSyscallFunc) MoveDoubleScreenObjectBySpeedSyscall,
+    (ScriptSyscallFunc) MoveDoubleScreenObjectInArcSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenObjectSwaySyscall,
+    (ScriptSyscallFunc) StopDoubleScreenObjectSyscall,
+    (ScriptSyscallFunc) IsDoubleScreenObjectBusySyscall,
+    (ScriptSyscallFunc) SetDoubleScreenObjectSpeedSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenObjectPositionSyscall,
+    (ScriptSyscallFunc) GetDoubleScreenObjectXSyscall,
+    (ScriptSyscallFunc) GetDoubleScreenObjectYSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenObjectAnimSyscall,
+    (ScriptSyscallFunc) IsDoubleScreenAnimUnfinishedSyscall,
+    (ScriptSyscallFunc) SpawnDoubleScreenObjectSyscall,
+    (ScriptSyscallFunc) GetUpdatingDoubleScreenObjectIdSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenObjectScriptSyscall,
+    (ScriptSyscallFunc) ResumeDoubleScreenObjectScriptSyscall,
+    (ScriptSyscallFunc) SuspendDoubleScreenObjectScriptSyscall,
+    (ScriptSyscallFunc) EnableDoubleScreenObjectSyscall,
+    (ScriptSyscallFunc) DisableDoubleScreenObjectSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenFacingAngleSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenSpeedChangeSyscall,
+    (ScriptSyscallFunc) NopDoubleScreenSyscall31,
+    (ScriptSyscallFunc) StartDoubleScreenScaleChangeSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenAlphaChangeSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenObjectSortKeySyscall,
+    (ScriptSyscallFunc) SetDoubleScreenSolidColorSyscall,
+    (ScriptSyscallFunc) ClearDoubleScreenSolidColorSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenObjectAnimSpeedSyscall,
+    (ScriptSyscallFunc) LoadDoubleScreenBgSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenBgScrollSpeedSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenBgScrollChangeSyscall,
+    (ScriptSyscallFunc) LoadDoubleScreenSeqGroupSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenSeqSyscall,
+    (ScriptSyscallFunc) StopDoubleScreenSeqSyscall,
+    (ScriptSyscallFunc) IsDoubleScreenSeqPlayingSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenSeqTempoRatioSyscall,
+    (ScriptSyscallFunc) SetDoubleScreenSeqVolumeSyscall,
+    (ScriptSyscallFunc) LoadDoubleScreenSoundGroupSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenSeqArcSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenSeqArcVolumeSyscall,
+    (ScriptSyscallFunc) StopDoubleScreenSeqArcSyscall,
+    (ScriptSyscallFunc) StartDoubleScreenStreamSyscall,
+    (ScriptSyscallFunc) StopDoubleScreenStreamSyscall,
+    NULL,
 };

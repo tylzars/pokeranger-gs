@@ -79,7 +79,7 @@ void CWaterContext::LoadResources() {
     mEnemyObjectManage->InitEnemies();
     mShotObjectManage->InitShots();
     mEnvEffectManage->InitEffects(dataManage);
-    course = data_020bd504.mUnk_00;
+    course = gWaterSceneParams.mCourse;
     mScriptPlayer.Load(course + 0x508);
     LoadMessageFile(0x100010f);
     mInfoText.mMessageId = gWaterInfoMessageIds[course];
@@ -244,7 +244,7 @@ void CWaterContext::ClearEventFunctionName() {
 }
 
 void CWaterContext::StartClearEvent() {
-    data_020bd504.mUnk_02 = 0;
+    gWaterSceneParams.mIsGameOver = FALSE;
     SetEventFunctionName("clear");
     mProgress = WATER_PROGRESS_CLEAR;
     mNextState = WATER_STATE_EVENT;
@@ -253,7 +253,7 @@ void CWaterContext::StartClearEvent() {
 }
 
 void CWaterContext::StartGameOverEvent() {
-    data_020bd504.mUnk_02 = 1;
+    gWaterSceneParams.mIsGameOver = TRUE;
     SetEventFunctionName("gameover");
     mProgress = WATER_PROGRESS_GAME_OVER;
     mNextState = WATER_STATE_EVENT;

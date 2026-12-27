@@ -39,7 +39,7 @@ public:
         mMoveFrameCount = 0;
     }
 
-    void func_ov025_020d1a34_inline(const Vec2 *goal) {
+    void StartInstantMoveTo(const Vec2 *goal) {
         mMoveKind = MOVER_KIND_INSTANT;
         mGoal.mX = goal->mX;
         mGoal.mY = goal->mY;

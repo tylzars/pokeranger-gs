@@ -45,110 +45,110 @@
 #include "unk_virtuals.h"
 #include "main/scene_ids.h"
 
-class CDoubleScreenContext *data_ov025_020d2b00;
+class CDoubleScreenContext *gCurrentDoubleScreenContext;
 
-CDoubleScreenContext data_ov025_020d2b10;
+CDoubleScreenContext gDoubleScreenContextObject;
 
-extern CDoubleScreenObjectManage data_ov025_020d2f1c;
+extern CDoubleScreenObjectManage gDoubleScreenObjectManage;
 
-void CDoubleScreenContext::func_ov025_020d0588() {
-    CDoubleScreenObjectManage *v1;
+void CDoubleScreenContext::Init() {
+    CDoubleScreenObjectManage *objectManage;
 
-    mUnk_12c.mUnk_1c = &data_ov025_020d2f1c;
-    (*&data_ov025_020d2b00) = this;
-    mUnk_f4.Init(0x40);
-    v1 = mUnk_12c.mUnk_1c;
-    v1->InitActors(0x80);
-    mUnk_40.func_ov025_020d1ff0();
-    mUnk_18.mUnk_04 = -1;
-    mUnk_12c.mUnk_0c = -1;
-    mUnk_12c.mUnk_20 = -1;
+    mSceneControl.mObjectManage = &gDoubleScreenObjectManage;
+    (*&gCurrentDoubleScreenContext) = this;
+    mActorDataManage.Init(0x40);
+    objectManage = mSceneControl.mObjectManage;
+    objectManage->InitActors(0x80);
+    mBackground.Reset();
+    mColorFilter.mUnk_04 = -1;
+    mSceneControl.mNextSceneId = -1;
+    mSceneControl.mEnableFlags = -1;
 }
 
-void CDoubleScreenContext::func_ov025_020d05e4() {
-    s32 v1;
+void CDoubleScreenContext::LoadResources() {
+    s32 i;
 
-    for (v1 = 0; v1 <= 0xa; v1++) {
-        mUnk_f4.FindOrLoadData(v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+    for (i = 0; i <= 0xa; i++) {
+        mActorDataManage.FindOrLoadData(i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    mUnk_f4.FindOrLoadData(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
-    mUnk_12c.mUnk_1c->func_ov025_020d1404();
-    func_ov025_020d253c(&mUnk_150, data_020bd51c.mUnk_00 + 0x69a);
-    mUnk_150.func_ov025_020d257c();
+    mActorDataManage.FindOrLoadData(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
+    mSceneControl.mObjectManage->InitObjects();
+    LoadBinaryFileTwin(&mScriptPlayer, gDoubleScreenSceneParams.mScriptIndex + 0x69a);
+    mScriptPlayer.Start();
 }
 
-void CDoubleScreenContext::func_ov025_020d06a0() {
-    CDoubleScreenObjectManage *v1;
-    s32 v2;
+void CDoubleScreenContext::Term() {
+    CDoubleScreenObjectManage *objectManage;
+    s32 i;
 
-    v1 = mUnk_12c.mUnk_1c;
-    v1->ReleaseActors();
-    mUnk_f4.Release();
-    mUnk_150.func_ov025_020d2570();
-    mUnk_40.func_ov025_020d2028();
-    v2 = 0;
-    (*(s32 *) &data_ov025_020d2b00) = v2;
-    if (mUnk_3d8 > 0) {
+    objectManage = mSceneControl.mObjectManage;
+    objectManage->ReleaseActors();
+    mActorDataManage.Release();
+    mScriptPlayer.Unload();
+    mBackground.Release();
+    i = 0;
+    (*(s32 *) &gCurrentDoubleScreenContext) = i;
+    if (mMessageFileCount > 0) {
         do {
-            gMessageFiles.Unload(mUnk_3b8[v2]);
-            v2++;
-        } while (v2 < mUnk_3d8);
+            gMessageFiles.Unload(mMessageFileIds[i]);
+            i++;
+        } while (i < mMessageFileCount);
     }
     reg_G2_BLDCNT = 0;
 }
 
-void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
-    CActorManage *v3;
-    s32 v2;
-    s32 v1;
+void CDoubleScreenContext::Update(s32 frames) {
+    CActorManage *objectManage;
+    s32 nextSceneId;
+    s32 exitSceneId;
 
-    if (mUnk_150.func_ov025_020d25f8() == 2) {
-        v1 = mUnk_12c.mUnk_10;
-        v2 = mUnk_12c.mUnk_0c;
-        if (v1 < 0) {
-            v1 = SCENE_ID_DEMO;
+    if (mScriptPlayer.Update() == 2) {
+        exitSceneId = mSceneControl.mExitSceneId;
+        nextSceneId = mSceneControl.mNextSceneId;
+        if (exitSceneId < 0) {
+            exitSceneId = SCENE_ID_DEMO;
         }
-        if (v2 < 0) {
-            mUnk_12c.mUnk_0c = v1;
+        if (nextSceneId < 0) {
+            mSceneControl.mNextSceneId = exitSceneId;
         }
     }
-    v3 = mUnk_12c.mUnk_1c;
-    v3->UpdateActors(a1);
-    mUnk_40.func_ov025_020d2060();
-    mUnk_18.func_ov025_020d0900(a1);
+    objectManage = mSceneControl.mObjectManage;
+    objectManage->UpdateActors(frames);
+    mBackground.UpdateScroll();
+    mColorFilter.UpdateFade(frames);
 }
 
-void CDoubleScreenContext::func_ov025_020d0788() {
-    CActorManage *v1;
+void CDoubleScreenContext::Draw() {
+    CActorManage *objectManage;
 
-    if ((mUnk_12c.mUnk_20 & 0x20) != 0) {
-        v1 = mUnk_12c.mUnk_1c;
-        v1->Draw();
+    if ((mSceneControl.mEnableFlags & DOUBLE_SCREEN_DRAW_OBJECTS) != 0) {
+        objectManage = mSceneControl.mObjectManage;
+        objectManage->Draw();
     }
-    mUnk_18.func_ov025_020d0994();
+    mColorFilter.AddToRenderer();
 }
 
-void CDoubleScreenContext::func_ov025_020d07b8() {
-    func_ov025_020d07c4();
+void CDoubleScreenContext::UpdateAfterDraw() {
+    SetupCaptureOamsTwin();
 }
 
-void func_ov025_020d07c4(void) {
-    struct Unk020aa7d4 *v1;
-    s32 n;
-    s32 i;
-    s32 j;
+void SetupCaptureOamsTwin(void) {
+    struct Unk020aa7d4 *entries;
+    s32 count;
+    s32 y;
+    s32 x;
 
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
-    v1 = (Unk020aa7d4 *) &gScreenOamBuffers[1];
-    n = 0;
-    for (i = 0; i < 0xc0; i += 0x40) {
-        for (j = 0; j < 0x100; j += 0x40, n++) {
-            v1[n].mUnk_00 = 0xc0000c00 | (i & 0xff) | ((j & 0x1ff) << 16);
-            v1[n].mUnk_04 = (j / 8 + i / 8 * 32) | 0xf000;
+    entries = (Unk020aa7d4 *) &gScreenOamBuffers[1];
+    count = 0;
+    for (y = 0; y < 0xc0; y += 0x40) {
+        for (x = 0; x < 0x100; x += 0x40, count++) {
+            entries[count].mUnk_00 = 0xc0000c00 | (y & 0xff) | ((x & 0x1ff) << 16);
+            entries[count].mUnk_04 = (x / 8 + y / 8 * 32) | 0xf000;
         }
     }
 }
 
-void CDoubleScreenContext::func_v0() {
-    mUnk_40.func_ov025_020d2168();
+void CDoubleScreenContext::UpdateAfterVBlank() {
+    mBackground.UpdateAfterVBlank();
 }

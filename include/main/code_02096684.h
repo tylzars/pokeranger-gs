@@ -2,18 +2,18 @@
 
 #include "types.h"
 
-struct Unk020bd504 {
-    Unk020bd504() {}
+struct WaterSceneParams {
+    WaterSceneParams() {}
 
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+    /* 0 */ u16 mCourse;
+    /* 2 */ u16 mIsGameOver;
 };
 
-struct Unk020bd51c {
-    Unk020bd51c() {}
+struct DoubleScreenSceneParams {
+    DoubleScreenSceneParams() {}
 
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ u16 mScriptIndex;
 };
 
-extern Unk020bd504 data_020bd504;
-extern Unk020bd51c data_020bd51c;
+extern WaterSceneParams gWaterSceneParams;
+extern DoubleScreenSceneParams gDoubleScreenSceneParams;

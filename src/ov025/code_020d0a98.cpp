@@ -4,171 +4,172 @@
 #include "main/code_0206149c.h"
 #include "main/scene_ids.h"
 
-CDoubleScreenObject *func_ov025_020d0a98(s32 a0) {
-    return (CDoubleScreenObject *) data_ov025_020d2b10.mUnk_12c.mUnk_1c->FindActor(a0 | 0x10000000);
+CDoubleScreenObject *FindDoubleScreenObject(s32 objectIndex) {
+    return (CDoubleScreenObject *) gDoubleScreenContextObject.mSceneControl.mObjectManage->FindActor(
+        objectIndex | DOUBLE_SCREEN_OBJECT_ID_FLAG);
 }
 
-s32 func_ov025_020d0ab8(s32 *a0) {
-    u32 v1;
-    u16 v3;
-    s32 v4;
+s32 GetDoubleScreenRandomSyscall(s32 *args) {
+    u32 unused;
+    u16 range;
+    s32 value;
 
-    v3 = *a0;
-    v4 = MATH_Rand16_i(&gRandContext, v3);
-    return v4;
+    range = *args;
+    value = MATH_Rand16_i(&gRandContext, range);
+    return value;
 }
 
-s32 func_ov025_020d0af0(UnkS32x5 *a0) {
-    gScreenFaders.StartFadeIn(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+s32 StartDoubleScreenFadeInSyscall(UnkS32x5 *args) {
+    gScreenFaders.StartFadeIn(args->mUnk_00, args->mUnk_04, args->mUnk_08);
     return 0;
 }
 
-s32 func_ov025_020d0b0c(UnkS32x5 *a0) {
-    gScreenFaders.StartFadeOut(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+s32 StartDoubleScreenFadeOutSyscall(UnkS32x5 *args) {
+    gScreenFaders.StartFadeOut(args->mUnk_00, args->mUnk_04, args->mUnk_08);
     return 0;
 }
 
-s32 func_ov025_020d0b28(s32 *a0) {
-    class ScreenFaders *v1;
+s32 IsDoubleScreenFadingSyscall(s32 *args) {
+    class ScreenFaders *faders;
 
-    v1 = &gScreenFaders;
-    if (!v1) {
+    faders = &gScreenFaders;
+    if (!faders) {
         return 0;
     }
-    return v1->IsFading(*a0);
+    return faders->IsFading(*args);
 }
 
-s32 func_ov025_020d0b50(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    class CDoubleScreenColorFilter *v4;
+s32 StartDoubleScreenFilterFadeSyscall(UnkS32x5 *args) {
+    s32 startAlpha;
+    s32 goalAlpha;
+    s32 frameCount;
+    class CDoubleScreenColorFilter *filter;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = &data_ov025_020d2b10.mUnk_18;
-    if (v4) {
-        v4->func_ov025_020d08c8(v1, v2, v3, 0x10000);
+    startAlpha = args->mUnk_00;
+    goalAlpha = args->mUnk_04;
+    frameCount = args->mUnk_08;
+    filter = &gDoubleScreenContextObject.mColorFilter;
+    if (filter) {
+        filter->StartFade(startAlpha, goalAlpha, frameCount, 0x10000);
     }
     return 0;
 }
 
-s32 func_ov025_020d0b7c(void) {
-    CDoubleScreenColorFilter *v1;
+BOOL IsDoubleScreenFilterFadingSyscall(void) {
+    CDoubleScreenColorFilter *filter;
 
-    v1 = &data_ov025_020d2b10.mUnk_18;
-    if (v1) {
-        return (v1->mUnk_0c & 2) == 0;
+    filter = &gDoubleScreenContextObject.mColorFilter;
+    if (filter) {
+        return (filter->mFlags & DOUBLE_SCREEN_FILTER_FADE_DONE) == 0;
     }
+    return FALSE;
+}
+
+s32 SetDoubleScreenToFieldIndexSyscall(s32 *args) {
+    s32 index;
+
+    index = *args;
+    gDoubleScreenContextObject.mSceneControl.mExitSceneId = SCENE_ID_SKY_TO_FIELD;
+    (*&gSkyToFieldIndex) = index;
     return 0;
 }
 
-s32 func_ov025_020d0ba8(s32 *a0) {
-    s32 v1;
-
-    v1 = *a0;
-    data_ov025_020d2b10.mUnk_12c.mUnk_10 = SCENE_ID_SKY_TO_FIELD;
-    (*&gSkyToFieldIndex) = v1;
-    return 0;
-}
-
-s32 func_ov025_020d0bd0(void) {
+s32 GetDoubleScreenPlayerSexSyscall(void) {
     return gSaveData.GetSaveValue_inline2();
 }
 
-s32 func_ov025_020d0bf4(s32 *a0) {
-    s32 v1;
-    class CActorDataManage *v2;
+s32 LoadDoubleScreenActorDataSyscall(s32 *args) {
+    s32 fileId;
+    class CActorDataManage *dataManage;
 
-    v1 = *a0;
-    v2 = &data_ov025_020d2b10.mUnk_f4;
-    if (v2) {
-        v2->FindOrLoadData(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    fileId = *args;
+    dataManage = &gDoubleScreenContextObject.mActorDataManage;
+    if (dataManage) {
+        dataManage->FindOrLoadData(fileId, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }
 
-s32 func_ov025_020d0c44(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CDoubleScreenObject *v4;
+s32 MoveDoubleScreenByDistanceSyscall(UnkS32x5 *args) {
+    s32 frames;
+    s32 distance;
+    s32 angle;
+    CDoubleScreenObject *object;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v4) {
-        if (v3 == 0xc000) {
-            v2 = -v2;
+    frames = args->mUnk_04;
+    distance = args->mUnk_08;
+    angle = args->mUnk_0c;
+    object = FindDoubleScreenObject(args->mUnk_00);
+    if (object) {
+        if (angle == 0xc000) {
+            distance = -distance;
         }
-        v4->mUnk_1dc = v2 / v1;
-        v4->mUnk_1e0 = v1;
-        v4->mUnk_1d4 = 6;
+        object->mSpeed = distance / frames;
+        object->mMoveFrameCount = frames;
+        object->mState = DOUBLE_SCREEN_STATE_MOVE_BY_DISTANCE;
     }
     return 0;
 }
 
-s32 func_ov025_020d0c84(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CDoubleScreenObject *v4;
-    Vec2 b0;
+s32 MoveDoubleScreenObjectSyscall(UnkS32x5 *args) {
+    s32 objectIndex;
+    s32 y;
+    s32 frames;
+    CDoubleScreenObject *object;
+    Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    b0.mX = a0->mUnk_04 << 0xc;
-    b0.mY = v2;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov025_020d0a98(v1);
-    if (v4) {
-        v4->mMover.StartMoveByFrames(&b0, v3);
-        v4->mUnk_1d4 = 4;
+    objectIndex = args->mUnk_00;
+    y = args->mUnk_08 << 0xc;
+    goal.mX = args->mUnk_04 << 0xc;
+    goal.mY = y;
+    frames = args->mUnk_0c;
+    object = FindDoubleScreenObject(objectIndex);
+    if (object) {
+        object->mMover.StartMoveByFrames(&goal, frames);
+        object->mState = DOUBLE_SCREEN_STATE_MOVE;
     }
     return 0;
 }
 
-s32 func_ov025_020d0cdc(UnkS32x4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CDoubleScreenObject *v4;
-    struct Vec2 sp0;
+s32 MoveDoubleScreenObjectBySpeedSyscall(UnkS32x4 *args) {
+    s32 objectIndex;
+    s32 y;
+    s32 speed;
+    CDoubleScreenObject *object;
+    struct Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    sp0.mX = a0->mUnk_04 << 0xc;
-    sp0.mY = v2;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov025_020d0a98(v1);
-    if (v4) {
-        v4->StartMoveBySpeed(&sp0, v3);
+    objectIndex = args->mUnk_00;
+    y = args->mUnk_08 << 0xc;
+    goal.mX = args->mUnk_04 << 0xc;
+    goal.mY = y;
+    speed = args->mUnk_0c;
+    object = FindDoubleScreenObject(objectIndex);
+    if (object) {
+        object->StartMoveBySpeed(&goal, speed);
     }
     return 0;
 }
 
-s32 func_ov025_020d0d30(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    CDoubleScreenObject *v5;
-    Vec2 sp0;
-    s32 t0;
-    s32 t1;
+s32 MoveDoubleScreenObjectInArcSyscall(UnkS32x5 *args) {
+    s32 objectIndex;
+    s32 x;
+    s32 arcHeight;
+    CDoubleScreenObject *object;
+    Vec2 goal;
+    s32 goalY;
+    s32 goalX;
 
-    v2 = a0->mUnk_04 << 0xc;
-    v1 = a0->mUnk_00;
-    t0 = a0->mUnk_08 << 0xc;
-    t1 = v2;
-    sp0.mX = t1;
-    sp0.mY = t0;
-    s32 v3 = a0->mUnk_10;
-    v4 = a0->mUnk_0c << 0xc;
-    v5 = (func_ov025_020d0a98(v1));
-    if (v5) {
-        v5->func_ov025_020d1bf4(&sp0, v4, v3);
+    x = args->mUnk_04 << 0xc;
+    objectIndex = args->mUnk_00;
+    goalY = args->mUnk_08 << 0xc;
+    goalX = x;
+    goal.mX = goalX;
+    goal.mY = goalY;
+    s32 frames = args->mUnk_10;
+    arcHeight = args->mUnk_0c << 0xc;
+    object = (FindDoubleScreenObject(objectIndex));
+    if (object) {
+        object->StartArcMove(&goal, arcHeight, frames);
     }
     return 0;
 }

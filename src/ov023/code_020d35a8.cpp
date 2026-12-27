@@ -199,7 +199,7 @@ void CWaterEnemyObject::UpdateSway() {
     mSwayAngle += mSwayAnglePerCall;
     position.mX = mMoveCenter.mX + FX_Mul(mArcHalfLength, FX_SinIdx(mSwayAngle));
     position.mY += mSpeed;
-    mMover.func_ov025_020d1a34_inline(&position);
+    mMover.StartInstantMoveTo(&position);
 }
 
 void CWaterEnemyObject::Draw() {

@@ -51,75 +51,79 @@
 #include "main/code_02012214.h"
 #include "ov023/code_020d59f4.h"
 
+// LoadBg: BG 3 with a size from the square table
+#define DOUBLE_SCREEN_BG3_SQUARE 0x13
 class ScriptRunner;
 
 // The largest screen for each size setting: width, height and the setting.
-const WaterBackgroundScreenSize data_ov025_020d2634[4] = {
+const WaterBackgroundScreenSize gDoubleScreenBackgroundScreenSizes[4] = {
     {0x100, 0x100, 0}, {0x100, 0x200, 2}, {0x200, 0x100, 1}, {0x200, 0x200, 3}};
-const WaterBackgroundScreenSize data_ov025_020d264c[4] = {
+const WaterBackgroundScreenSize gDoubleScreenBackgroundSquareSizes[4] = {
     {0x80, 0x80, 0}, {0x100, 0x100, 1}, {0x200, 0x200, 2}, {0x400, 0x400, 3}};
 
 class ScriptRunner;
 
-Unkov025_020d1fc8::Unkov025_020d1fc8() {
-    func_ov025_020d1ff0();
+DoubleScreenBackground::DoubleScreenBackground() {
+    Reset();
 }
 
-Unkov025_020d1fc8::~Unkov025_020d1fc8() {
-    func_ov025_020d2028();
+DoubleScreenBackground::~DoubleScreenBackground() {
+    Release();
 }
 
-void Unkov025_020d1fc8::func_ov025_020d1ff0() {
+void DoubleScreenBackground::Reset() {
     MI_CpuFill8(this, 0, 0xb0);
-    mUnk_b0 = 1;
+    mNextCharBase = 1;
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
 }
 
-void Unkov025_020d1fc8::func_ov025_020d2028() {
+void DoubleScreenBackground::Release() {
     MI_StopDma(2);
-    func_ov025_020d205c();
+    NopDoubleScreenBackground();
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
 }
 
-void Unkov025_020d1fc8::func_ov025_020d205c() {}
+void DoubleScreenBackground::NopDoubleScreenBackground() {}
 
-void Unkov025_020d1fc8::func_ov025_020d2060() {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void DoubleScreenBackground::UpdateScroll() {
+    s32 i;
+    s32 speedFrames;
+    s32 frameCount;
+    s32 divisor;
+    s32 speedX;
+    s32 framesDone;
+    s32 unused1;
+    s32 unused2;
 
     struct BgLayerScroll *layer = &mLayers[1];
-    v2 = 1;
-    for (; v2 < 4; v2++) {
+    i = 1;
+    for (; i < 4; i++) {
         if (layer->mIsScrolling == TRUE) {
-            if (layer->mBlendFrameCount != 0) {
-                v3 = layer->mBlendFrame + 1;
-                layer->mBlendFrame = v3;
-                v4 = layer->mBlendFrameCount;
-                if (v3 >= v4) {
-                    layer->mBlendFrameCount = 0;
-                    layer->mSpeedX = layer->mEndSpeedX;
-                    layer->mSpeedY = layer->mEndSpeedY;
+            if (layer->mSpeedFrameCount != 0) {
+                speedFrames = layer->mSpeedFrames + 1;
+                layer->mSpeedFrames = speedFrames;
+                frameCount = layer->mSpeedFrameCount;
+                if (speedFrames >= frameCount) {
+                    layer->mSpeedFrameCount = 0;
+                    layer->mSpeedX = layer->mGoalSpeedX;
+                    layer->mSpeedY = layer->mGoalSpeedY;
                 } else {
-                    layer->mSpeedX = layer->mStartSpeedX * (v4 - v3) + layer->mEndSpeedX * v3;
-                    v6 = layer->mBlendFrameCount;
-                    v7 = layer->mSpeedX < 0 ? -(-layer->mSpeedX / v6) : layer->mSpeedX / v6;
-                    layer->mSpeedX = v7;
-                    v8 = layer->mBlendFrame;
-                    layer->mSpeedY = (layer->mBlendFrameCount - v8) * layer->mStartSpeedY + layer->mEndSpeedY * v8;
+                    layer->mSpeedX =
+                        layer->mStartSpeedX * (frameCount - speedFrames) + layer->mGoalSpeedX * speedFrames;
+                    divisor = layer->mSpeedFrameCount;
+                    speedX = layer->mSpeedX < 0 ? -(-layer->mSpeedX / divisor) : layer->mSpeedX / divisor;
+                    layer->mSpeedX = speedX;
+                    framesDone = layer->mSpeedFrames;
+                    layer->mSpeedY =
+                        (layer->mSpeedFrameCount - framesDone) * layer->mStartSpeedY + layer->mGoalSpeedY * framesDone;
                     if (layer->mSpeedY < 0) {
-                        layer->mSpeedY = -(-layer->mSpeedY / layer->mBlendFrameCount);
+                        layer->mSpeedY = -(-layer->mSpeedY / layer->mSpeedFrameCount);
                     } else {
-                        layer->mSpeedY = layer->mSpeedY / layer->mBlendFrameCount;
+                        layer->mSpeedY = layer->mSpeedY / layer->mSpeedFrameCount;
                     }
                 }
             }
@@ -130,147 +134,151 @@ void Unkov025_020d1fc8::func_ov025_020d2060() {
     }
 }
 
-void Unkov025_020d1fc8::func_ov025_020d2168() {
-    s32 v1;
+void DoubleScreenBackground::UpdateAfterVBlank() {
+    s32 offsetY;
 
-    v1 = 0;
-    if (data_ov025_020d2b10.mUnk_3dc != 0) {
-        v1 += 0xc0;
+    offsetY = 0;
+    if (gDoubleScreenContextObject.mShowsLowerHalf != FALSE) {
+        offsetY += 0xc0;
     }
-    reg_G2_BG1OFS = (0x1ff & (mLayers[1].mX >> 0xc)) | (0x1ff0000 & (v1 + (mLayers[1].mY >> 0xc) << 0x10));
-    reg_G2_BG2OFS = (0x1ff & (mLayers[2].mX >> 0xc)) | (0x1ff0000 & (v1 + (mLayers[2].mY >> 0xc) << 0x10));
-    reg_G2_BG3OFS = (0x1ff & (mLayers[3].mX >> 0xc)) | (0x1ff0000 & (v1 + (mLayers[3].mY >> 0xc) << 0x10));
+    reg_G2_BG1OFS = (0x1ff & (mLayers[1].mX >> 0xc)) | (0x1ff0000 & (offsetY + (mLayers[1].mY >> 0xc) << 0x10));
+    reg_G2_BG2OFS = (0x1ff & (mLayers[2].mX >> 0xc)) | (0x1ff0000 & (offsetY + (mLayers[2].mY >> 0xc) << 0x10));
+    reg_G2_BG3OFS = (0x1ff & (mLayers[3].mX >> 0xc)) | (0x1ff0000 & (offsetY + (mLayers[3].mY >> 0xc) << 0x10));
 }
 
-void Unkov025_020d1fc8::func_ov025_020d21f8(s32 a1, s32 a2, s32 a3) {
-    s32 v1 __attribute__((aligned(4)));
-    struct ScreenMapData *v2;
-    s32 v3;
-    s32 t5;
+void DoubleScreenBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
+    s32 idOrColorMode __attribute__((aligned(4)));
+    struct ScreenMapData *screenData;
+    s32 screenSize;
+    s32 planes;
 
-    struct BgFiles b0;
-    v1 = a2;
-    b0.LoadFile(&b0.mCharFile, v1, 0);
-    b0.LoadFile(&b0.mPaletteFile, v1 + 1, 0);
-    b0.LoadFile(&b0.mScreenFile, v1 + 2, 0);
+    struct BgFiles bgFiles;
+    idOrColorMode = fileId;
+    bgFiles.LoadFile(&bgFiles.mCharFile, idOrColorMode, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, idOrColorMode + 1, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, idOrColorMode + 2, NULL);
     DC_StoreAll();
-    v2 = b0.mScreenFile.mScreenData;
-    v1 = !v2->mColorMode ? 0 : 1;
-    v3 = func_ov025_020d24b4(data_ov025_020d2634, v2->mUnk_00, v2->mUnk_02);
-    switch (a1) {
+    screenData = bgFiles.mScreenFile.mScreenData;
+    idOrColorMode = !screenData->mColorMode ? 0 : 1;
+    screenSize = FindScreenSize(gDoubleScreenBackgroundScreenSizes, screenData->mUnk_00, screenData->mUnk_02);
+    switch (bgPlane) {
         case 1:
-            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x200 | (mUnk_b0 << 2) | 0x2000;
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (screenSize << 0xe) | (idOrColorMode << 7) | 0x200 |
+                            (mNextCharBase << 2) | 0x2000;
             break;
         case 2:
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x400 | (mUnk_b0 << 2);
+            reg_G2_BG2CNT =
+                (reg_G2_BG2CNT & 0x43) | (screenSize << 0xe) | (idOrColorMode << 7) | 0x400 | (mNextCharBase << 2);
             break;
         case 3:
-            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x600 | (mUnk_b0 << 2);
+            reg_G2_BG3CNT =
+                (reg_G2_BG3CNT & 0x43) | (screenSize << 0xe) | (idOrColorMode << 7) | 0x600 | (mNextCharBase << 2);
             break;
-        case 0x13:
-            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) |
-                            (func_ov025_020d24b4(data_ov025_020d264c, v2->mUnk_00, v2->mUnk_02) << 0xe) | 0x600 |
-                            (mUnk_b0 << 2);
+        case DOUBLE_SCREEN_BG3_SQUARE:
+            reg_G2_BG3CNT =
+                (reg_G2_BG3CNT & 0x43) |
+                (FindScreenSize(gDoubleScreenBackgroundSquareSizes, screenData->mUnk_00, screenData->mUnk_02) << 0xe) |
+                0x600 | (mNextCharBase << 2);
             break;
     }
-    mUnk_b0 = mUnk_b0 + (b0.mCharFile.GetDataSize() + 0x3fff >> 0xe);
-    a1 &= 3;
-    b0.mBg = a1 | (a3 << 2);
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    if (v1 == 1 && GetBgExtPlttVramBanks() != 0) {
-        UploadBgFilesExtPalette((struct BgFilesView *) &b0, 0, 0);
+    mNextCharBase = mNextCharBase + (bgFiles.mCharFile.GetDataSize() + 0x3fff >> 0xe);
+    bgPlane &= 3;
+    bgFiles.mBg = bgPlane | (screen << 2);
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    if (idOrColorMode == 1 && GetBgExtPlttVramBanks() != 0) {
+        UploadBgFilesExtPalette((struct BgFilesView *) &bgFiles, 0, 0);
     } else {
-        b0.UploadPalette(0, 0, 0);
+        bgFiles.UploadPalette(0, 0, 0);
     }
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
-    t5 = GX_GetVisiblePlane() | (1 << a1);
-    GX_SetVisiblePlane(t5);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
+    planes = GX_GetVisiblePlane() | (1 << bgPlane);
+    GX_SetVisiblePlane(planes);
 }
 
-void Unkov025_020d1fc8::func_ov025_020d2454(s32 a1, s32 a2, s32 a3) {
+void DoubleScreenBackground::SetScrollSpeed(s32 bgPlane, s32 speedX, s32 speedY) {
     struct BgLayerScroll *layer;
 
-    layer = &mLayers[a1];
-    layer->mSpeedX = a2;
-    layer->mSpeedY = a3;
+    layer = &mLayers[bgPlane];
+    layer->mSpeedX = speedX;
+    layer->mSpeedY = speedY;
     layer->mIsScrolling = TRUE;
 }
 
-void Unkov025_020d1fc8::func_ov025_020d2470(s32 a1, s32 a2, s32 a3, s32 a4) {
+void DoubleScreenBackground::StartScrollSpeedChange(s32 bgPlane, s32 speedX, s32 speedY, s32 frames) {
     struct BgLayerScroll *layer;
 
-    layer = &mLayers[a1];
-    layer->mBlendFrame = 0;
-    layer->mBlendFrameCount = a4;
-    if (a4 == 0) {
-        layer->mSpeedX = a2;
-        layer->mSpeedY = a3;
+    layer = &mLayers[bgPlane];
+    layer->mSpeedFrames = 0;
+    layer->mSpeedFrameCount = frames;
+    if (frames == 0) {
+        layer->mSpeedX = speedX;
+        layer->mSpeedY = speedY;
         return;
     }
     layer->mStartSpeedX = layer->mSpeedX;
     layer->mStartSpeedY = layer->mSpeedY;
-    layer->mEndSpeedX = a2;
-    layer->mEndSpeedY = a3;
+    layer->mGoalSpeedX = speedX;
+    layer->mGoalSpeedY = speedY;
 }
 
-s32 Unkov025_020d1fc8::func_ov025_020d24b4(const WaterBackgroundScreenSize *a1, s32 a2, s32 a3) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 DoubleScreenBackground::FindScreenSize(const WaterBackgroundScreenSize *table, s32 width, s32 height) {
+    s32 i;
+    s32 maxWidth;
+    s32 maxHeight;
 
-    v2 = 0;
-    for (; v2 < 4; v2++) {
-        v3 = a1[v2].mWidth;
-        if (a2 <= v3) {
-            v4 = a1[v2].mHeight;
-            if (a3 <= v4) {
-                return a1[v2].mScreenSize;
+    i = 0;
+    for (; i < 4; i++) {
+        maxWidth = table[i].mWidth;
+        if (width <= maxWidth) {
+            maxHeight = table[i].mHeight;
+            if (height <= maxHeight) {
+                return table[i].mScreenSize;
             }
         }
     }
-    return a1[3].mScreenSize;
+    return table[3].mScreenSize;
 }
 
-Unkov025_020d25f8::Unkov025_020d25f8() {}
+DoubleScreenScriptPlayer::DoubleScreenScriptPlayer() {}
 
-Unkov025_020d25f8::~Unkov025_020d25f8() {
-    func_ov025_020d2570();
+DoubleScreenScriptPlayer::~DoubleScreenScriptPlayer() {
+    Unload();
 }
 
-void func_ov025_020d253c(void *a0, s32 a1) {
-    CBinaryFileLoadManage *v1;
+void LoadBinaryFileTwin(void *file, s32 fileId) {
+    CBinaryFileLoadManage *loadManage;
 
-    v1 = *&gBinaryFileLoadManage;
-    v1->Load(a0, a1, 0, 0);
+    loadManage = *&gBinaryFileLoadManage;
+    loadManage->Load(file, fileId, NULL, 0);
 }
 
-void Unkov025_020d25f8::func_ov025_020d2570() {
+void DoubleScreenScriptPlayer::Unload() {
     mUnk_00.Unload();
 }
 
-void Unkov025_020d25f8::func_ov025_020d257c() {
+void DoubleScreenScriptPlayer::Start() {
     mUnk_30.Init(mUnk_54, 0x80);
     mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), "init", 0);
-    func_ov025_020d25c8((s8 *) "main");
+    StartFunction((s8 *) "main");
 }
 
-void Unkov025_020d25f8::func_ov025_020d25c8(s8 *a1) {
+void DoubleScreenScriptPlayer::StartFunction(s8 *name) {
     mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
 }
 
-s32 Unkov025_020d25f8::func_ov025_020d25f8() {
-    s32 v1;
-    s32 v2;
+s32 DoubleScreenScriptPlayer::Update() {
+    BOOL isLoaded;
+    s32 status;
 
-    v1 = mUnk_00.mFileLoadState == 5;
-    if (v1 == 0) {
+    isLoaded = mUnk_00.mFileLoadState == 5;
+    if (isLoaded == FALSE) {
         return 0;
     }
-    v2 = mUnk_30.ExecInstructions(0xfffff);
-    mUnk_254 = v2;
-    return v2;
+    status = mUnk_30.ExecInstructions(0xfffff);
+    mUnk_254 = status;
+    return status;
 }

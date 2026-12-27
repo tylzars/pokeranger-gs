@@ -20,83 +20,88 @@ class CDoubleScreenObject;
 class CDoubleScreenContext;
 class CDoubleScreenScene;
 
+// CDoubleScreenColorFilter.mFlags
+#define DOUBLE_SCREEN_FILTER_ON 1
+#define DOUBLE_SCREEN_FILTER_FADE_DONE 2
 class CDoubleScreenColorFilter : public CDrawable {
 public:
-    void func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a4);
+    void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
     CDoubleScreenColorFilter();
     virtual ~CDoubleScreenColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_ov025_020d0900(s32 a1);
-    void func_ov025_020d0994();
+    void UpdateFade(s32 a1);
+    void AddToRenderer();
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 0c */ s32 mFlags;
+    /* 10 */ u16 mColor;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 14 */ s32 mAlpha;
+    /* 18 */ s32 mStartAlpha;
+    /* 1c */ s32 mGoalAlpha;
+    /* 20 */ s32 mFadeFrameCount;
+    /* 24 */ s32 mFadeFrames;
 };
 
-struct Unkov025_020d2c3c {
-    Unkov025_020d2c3c() : mUnk_00(0), mUnk_04(0), mUnk_14(0), mUnk_1c(0) {
-        mUnk_08 = 7;
-        mUnk_0c = -1;
-        mUnk_10 = -1;
+// DoubleScreenSceneControl.mEnableFlags: the objects are drawn
+#define DOUBLE_SCREEN_DRAW_OBJECTS 0x20
+struct DoubleScreenSceneControl {
+    DoubleScreenSceneControl() : mUnused00(0), mUnused04(0), mUnused14(0), mObjectManage(NULL) {
+        mUnused08 = 7;
+        mNextSceneId = -1;
+        mExitSceneId = -1;
     }
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 00 */ s32 mUnused00;
+    /* 04 */ s32 mUnused04;
+    /* 08 */ s32 mUnused08;
+    /* 0c */ s32 mNextSceneId;
+    /* 10 */ s32 mExitSceneId;
+    /* 14 */ s32 mUnused14;
     /* 18 */ u8 pad_18[0x4];
-    /* 1c */ class CDoubleScreenObjectManage *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ class CDoubleScreenObjectManage *mObjectManage;
+    /* 20 */ s32 mEnableFlags;
 };
 
 class CDoubleScreenContext {
 public:
-    CDoubleScreenContext() : mUnk_3d8(0), mUnk_3dc(0) {}
-    virtual void func_v0();
-    void func_ov025_020d0728(s32 a1);
-    void func_ov025_020d0788();
-    void func_ov025_020d0588();
-    void func_ov025_020d05e4();
-    void func_ov025_020d06a0();
-    void func_ov025_020d07b8();
+    CDoubleScreenContext() : mMessageFileCount(0), mShowsLowerHalf(FALSE) {}
+    virtual void UpdateAfterVBlank();
+    void Update(s32 a1);
+    void Draw();
+    void Init();
+    void LoadResources();
+    void Term();
+    void UpdateAfterDraw();
 
-    /* 004 */ struct Camera mUnk_04;
-    /* 018 */ CDoubleScreenColorFilter mUnk_18;
-    /* 040 */ struct Unkov025_020d1fc8 mUnk_40;
-    /* 0f4 */ CActorDataManage mUnk_f4;
-    /* 12c */ struct Unkov025_020d2c3c mUnk_12c;
-    /* 150 */ struct Unkov025_020d25f8 mUnk_150;
-    /* 3b8 */ s32 mUnk_3b8[8];
-    /* 3d8 */ s32 mUnk_3d8;
-    /* 3dc */ s32 mUnk_3dc;
+    /* 004 */ struct Camera mCamera;
+    /* 018 */ CDoubleScreenColorFilter mColorFilter;
+    /* 040 */ struct DoubleScreenBackground mBackground;
+    /* 0f4 */ CActorDataManage mActorDataManage;
+    /* 12c */ struct DoubleScreenSceneControl mSceneControl;
+    /* 150 */ struct DoubleScreenScriptPlayer mScriptPlayer;
+    /* 3b8 */ s32 mMessageFileIds[8];
+    /* 3d8 */ s32 mMessageFileCount;
+    /* 3dc */ BOOL mShowsLowerHalf;
 };
 
-extern ScriptSyscallFunc data_ov025_020d28a8[54];
-extern CDoubleScreenContext data_ov025_020d2b10;
+extern ScriptSyscallFunc gDoubleScreenSyscalls[54];
+extern CDoubleScreenContext gDoubleScreenContextObject;
 
-void func_ov025_020d07c4(void);
-CDoubleScreenObject *func_ov025_020d0a98(s32 a0);
-s32 func_ov025_020d0af0(struct UnkS32x5 *a0);
-s32 func_ov025_020d0b0c(struct UnkS32x5 *a0);
-s32 func_ov025_020d0b28(s32 *a0);
-s32 func_ov025_020d0b50(struct UnkS32x5 *a0);
-s32 func_ov025_020d0bf4(s32 *a0);
-s32 func_ov025_020d0c44(struct UnkS32x5 *a0);
-s32 func_ov025_020d0c84(struct UnkS32x5 *a0);
+void SetupCaptureOamsTwin(void);
+CDoubleScreenObject *FindDoubleScreenObject(s32 objectIndex);
+s32 StartDoubleScreenFadeInSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenFadeOutSyscall(struct UnkS32x5 *args);
+s32 IsDoubleScreenFadingSyscall(s32 *args);
+s32 StartDoubleScreenFilterFadeSyscall(struct UnkS32x5 *args);
+s32 LoadDoubleScreenActorDataSyscall(s32 *args);
+s32 MoveDoubleScreenByDistanceSyscall(struct UnkS32x5 *args);
+s32 MoveDoubleScreenObjectSyscall(struct UnkS32x5 *args);
 
 /* script system calls */
-s32 func_ov025_020d0ab8(s32 *a0);
-s32 func_ov025_020d0b7c(void);
-s32 func_ov025_020d0ba8(s32 *a0);
-s32 func_ov025_020d0bd0(void);
-s32 func_ov025_020d0cdc(struct UnkS32x4 *a0);
-s32 func_ov025_020d0d30(struct UnkS32x5 *a0);
+s32 GetDoubleScreenRandomSyscall(s32 *args);
+BOOL IsDoubleScreenFilterFadingSyscall(void);
+s32 SetDoubleScreenToFieldIndexSyscall(s32 *args);
+s32 GetDoubleScreenPlayerSexSyscall(void);
+s32 MoveDoubleScreenObjectBySpeedSyscall(struct UnkS32x4 *args);
+s32 MoveDoubleScreenObjectInArcSyscall(struct UnkS32x5 *args);
