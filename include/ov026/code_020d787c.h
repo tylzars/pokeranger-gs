@@ -4,18 +4,18 @@
 
 class MenuManager;
 struct CMultiPlayPartnerInfo;
-struct Unkov026_020d7db0Z;
+struct PartnerListRow;
 
-struct Unkov026_020d7db0Z {
-    /* 0 */ u16 mUnk_00;
+struct PartnerListRow {
+    /* 0 */ u16 mPokemonId;
     /* 2 */ u8 pad_02[0x4];
-    /* 6 */ u8 mUnk_06;
+    /* 6 */ u8 mMessageIndex;
 };
 
-extern class UnkStruct_ov026_020e6d70 data_ov026_020e6d70;
+extern class PartnerListTable gPartnerListTable;
 
 class CMultiPlayLevelUpScene;
 
-extern s32 data_ov026_020e6d60;
+extern BOOL gRestoresPartnerList;
 
 class CMultiPlayLevelUpScene;

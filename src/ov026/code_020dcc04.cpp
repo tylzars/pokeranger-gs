@@ -113,11 +113,11 @@ CMultiPlayQuestStartScene::~CMultiPlayQuestStartScene() {}
 
 void CMultiPlayQuestStartScene::InitGraphics() {
     gDisplaySystem.ResetDisplayPartial(0);
-    func_v15();
-    func_v16();
-    func_v17();
-    func_v20();
-    func_v21();
+    SetGraphicsModes();
+    SetupVram();
+    SetMainBgControls();
+    SetBgPriorities();
+    SetVisiblePlanes();
     func_v19();
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
@@ -126,9 +126,9 @@ void CMultiPlayQuestStartScene::InitGraphics() {
 }
 
 void CMultiPlayQuestStartScene::ReleaseResource() {
-    mUnk_10.Release();
-    mUnk_2398->Unload(0x10000f4);
-    func_v23();
+    mMenuManager.Release();
+    mMessages->Unload(0x10000f4);
+    ReleaseMenuResource();
 }
 
 void CMultiPlayQuestStartScene::func_ov026_020dce70(s32 a1) {
@@ -168,11 +168,11 @@ void CMultiPlayQuestStartScene::func_ov026_020dcee8(s32 a1, s32 a2, s32 a3) {
     }
 }
 
-void CMultiPlayQuestStartScene::func_v15() {
+void CMultiPlayQuestStartScene::SetGraphicsModes() {
     GX_SetGraphicsMode(1, 0, 1);
 }
 
-void CMultiPlayQuestStartScene::func_v16() {
+void CMultiPlayQuestStartScene::SetupVram() {
     gDisplaySystem.InitTexturePool(1);
     gDisplaySystem.InitPalettePool(0x60);
     GX_SetBankForBG(2);
@@ -181,11 +181,11 @@ void CMultiPlayQuestStartScene::func_v16() {
     GX_SetOBJVRamModeChar(0x10);
 }
 
-void CMultiPlayQuestStartScene::func_v21() {
+void CMultiPlayQuestStartScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0x19);
 }
 
-void CMultiPlayQuestStartScene::func_v22() {
+void CMultiPlayQuestStartScene::LoadMenuResource() {
     char b28[128];
     s32 v1 = GetCurrentHeap();
     s32 a;
@@ -196,24 +196,24 @@ void CMultiPlayQuestStartScene::func_v22() {
     SetCurrentHeap(v1);
     LoadSoundGroup(0x111);
     LoadSoundGroup(0x112);
-    mUnk_2398->FindOrLoad(0x1000112);
-    mUnk_2398->FindOrLoad(0x10000f4);
-    mUnk_10.StartLoadMenu(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
+    mMessages->FindOrLoad(0x1000112);
+    mMessages->FindOrLoad(0x10000f4);
+    mMenuManager.StartLoadMenu(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
     a = ((GetMultiQuestKind(mUnk_23cc) << 1) * 4 << 2) + 0x5000000;
     MIi_CpuCopy32((void *) a, (void *) HW_BG_PLTT, 0x20);
-    mUnk_10.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
-    mUnk_10.SetComponentPosition(0, 5, 0x28, 0x39);
-    mUnk_10.PrintLabelText(0, 5, mUnk_2398->GetMessage(0x10000f4, mUnk_23cc), 0x58, 0, 1, 1, 0);
+    mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
+    mMenuManager.SetComponentPosition(0, 5, 0x28, 0x39);
+    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f4, mUnk_23cc), 0x58, 0, 1, 1, 0);
     s32 v2 = ((u16 *) gCommuQuestTable.GetQuest(mUnk_23cc))[3];
     s32 v3 = v2 / 100 * 60 + v2 % 100;
-    mUnk_2428 = new CAnimatedTimeCounter(&mUnk_10, 0, 0, 1, 0, 2, 3, 0, v3, 60);
+    mUnk_2428 = new CAnimatedTimeCounter(&mMenuManager, 0, 0, 1, 0, 2, 3, 0, v3, 60);
     mUnk_2428->Finish();
-    mUnk_10.SetButtonPriority(0, 0, 1);
-    mUnk_10.SetButtonPriority(0, 1, 1);
-    mUnk_10.SetButtonPriority(0, 2, 1);
-    mUnk_10.SetButtonPriority(0, 3, 1);
-    mUnk_10.SetButtonPriority(0, 4, 1);
+    mMenuManager.SetButtonPriority(0, 0, 1);
+    mMenuManager.SetButtonPriority(0, 1, 1);
+    mMenuManager.SetButtonPriority(0, 2, 1);
+    mMenuManager.SetButtonPriority(0, 3, 1);
+    mMenuManager.SetButtonPriority(0, 4, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -238,24 +238,24 @@ void CMultiPlayQuestStartScene::func_v22() {
         mUnk_2478[i]->SetPositionXY(v4[i] << 12, 0x30000);
         mUnk_2478[i]->mDrawImp.mPaletteNumber = mUnk_23d4[i];
     }
-    mUnk_2488 = mUnk_10.LoadObjFiles(0, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
-    mUnk_10.SetExtObjAnimation(0, 7, mUnk_2488, 0);
+    mUnk_2488 = mMenuManager.LoadObjFiles(0, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
+    mMenuManager.SetExtObjAnimation(0, 7, mUnk_2488, 0);
     func_ov026_020ddc3c(b28, mUnk_2420, mUnk_2422, mUnk_2424);
-    mUnk_10.ClearLabel(0, 6, 0);
-    mUnk_10.PrintLabelText(0, 6, b28, 0x78, 0, 0xb, 1, 0);
-    mUnk_10.SetButtonPriority(0, 8, 1);
-    mUnk_10.SetButtonPriority(0, 9, 1);
-    mUnk_10.StartComponentMove(0, 8, 0, 0xc0, 1);
-    mUnk_10.StartComponentMove(0, 6, 8, 0xc5, 1);
+    mMenuManager.ClearLabel(0, 6, 0);
+    mMenuManager.PrintLabelText(0, 6, b28, 0x78, 0, 0xb, 1, 0);
+    mMenuManager.SetButtonPriority(0, 8, 1);
+    mMenuManager.SetButtonPriority(0, 9, 1);
+    mMenuManager.StartComponentMove(0, 8, 0, 0xc0, 1);
+    mMenuManager.StartComponentMove(0, 6, 8, 0xc5, 1);
     func_ov026_020ddc28(0);
     if (mUnk_23d0 > 1) {
-        SetLinkLevelButton(0, 0xa, 0);
+        SetLinkLevelButton(0, 0xa, LINK_LEVEL_SOURCE_COMMU);
         return;
     }
-    mUnk_10.SetButtonVisible(0, 0xa, 0);
+    mMenuManager.SetButtonVisible(0, 0xa, 0);
 }
 
-void CMultiPlayQuestStartScene::func_v23() {
+void CMultiPlayQuestStartScene::ReleaseMenuResource() {
     CMultiPlayQuestStartScene *a0 = this;
     s32 i;
 
@@ -274,7 +274,7 @@ void CMultiPlayQuestStartScene::func_v23() {
 
 s32 data_ov026_020e69c4[7] = {0x42, 0x62, 0x62, 0x62, 0x62, 0x62, 0x62};
 
-void CMultiPlayQuestStartScene::func_v24() {
+void CMultiPlayQuestStartScene::UpdateMenu() {
     CCommuDataManager *v1;
     s32 v2;
     s32 v3;
@@ -329,12 +329,12 @@ void CMultiPlayQuestStartScene::func_v24() {
                 }
             }
             if (mUnk_248c == 0x77) {
-                mUnk_10.StartComponentMove(0, 6, 8, 0x9d, 8);
+                mMenuManager.StartComponentMove(0, 6, 8, 0x9d, 8);
             }
             if (mUnk_248c == 0x78) {
-                mUnk_10.StartComponentMove(0, 8, 0, 0x98, 8);
-                mUnk_10.StartComponentMove(0, 7, mUnk_241c, 0x9c, 8);
-                mUnk_10.StartComponentMove(0, 9, mUnk_241c, 0x9c, 8);
+                mMenuManager.StartComponentMove(0, 8, 0, 0x98, 8);
+                mMenuManager.StartComponentMove(0, 7, mUnk_241c, 0x9c, 8);
+                mMenuManager.StartComponentMove(0, 9, mUnk_241c, 0x9c, 8);
             }
             mUnk_248c++;
             break;
@@ -347,13 +347,13 @@ void CMultiPlayQuestStartScene::func_v24() {
             }
             break;
         case 6:
-            mUnk_10.StartComponentMove(0, 6, 8, 0x9d, 8);
+            mMenuManager.StartComponentMove(0, 6, 8, 0x9d, 8);
             func_ov026_020ddc28(7);
             break;
         case 7:
-            mUnk_10.StartComponentMove(0, 8, 0, 0x98, 8);
-            mUnk_10.StartComponentMove(0, 7, data_ov026_020e69c4[mUnk_2420], 0x9c, 8);
-            mUnk_10.StartComponentMove(0, 9, data_ov026_020e69c4[mUnk_2420], 0x9c, 8);
+            mMenuManager.StartComponentMove(0, 8, 0, 0x98, 8);
+            mMenuManager.StartComponentMove(0, 7, data_ov026_020e69c4[mUnk_2420], 0x9c, 8);
+            mMenuManager.StartComponentMove(0, 9, data_ov026_020e69c4[mUnk_2420], 0x9c, 8);
             func_ov026_020ddc28(8);
             break;
         case 8:
@@ -365,7 +365,7 @@ void CMultiPlayQuestStartScene::func_v24() {
                     gCommuData.mRequestArg = 0;
                 } else {
                     gCommuData.mHeaders[0].mPacketCounter = 0;
-                    func_v27(SCENE_ID_COMMU_FIELD);
+                    RequestScene(SCENE_ID_COMMU_FIELD);
                 }
             } else {
                 mUnk_248c++;
@@ -407,20 +407,20 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
     const char *v2;
     char *v3;
 
-    v2 = mUnk_2398->GetMessage(0x1000112, 8);
+    v2 = mMessages->GetMessage(0x1000112, 8);
     v3 = "            ";
     if (a3 == 0) {
-        v1 = mUnk_2398->GetMessage(0x1000112, a2 + 5);
-        mUnk_10.SetExtObjVisible(0, 7, 0);
-        mUnk_10.SetButtonVisible(0, 9, 0);
+        v1 = mMessages->GetMessage(0x1000112, a2 + 5);
+        mMenuManager.SetExtObjVisible(0, 7, 0);
+        mMenuManager.SetButtonVisible(0, 9, 0);
     } else {
         s32 v4;
 
-        v1 = mUnk_2398->GetMessage(0x1000112, a2 + 2);
-        mUnk_10.SetExtObjVisible(0, 7, 1);
-        mUnk_10.SetButtonVisible(0, 9, 1);
+        v1 = mMessages->GetMessage(0x1000112, a2 + 2);
+        mMenuManager.SetExtObjVisible(0, 7, 1);
+        mMenuManager.SetButtonVisible(0, 9, 1);
         v4 = gPokeParamTable.GetEntry(a3)->mIconNumber << 2;
-        mUnk_10.ReloadObjFiles(0, mUnk_2488, v4 + 0xe7a, v4 + 0xe79, v4 + 0xe7b, v4 + 0xe7c, 1);
+        mMenuManager.ReloadObjFiles(0, mUnk_2488, v4 + 0xe7a, v4 + 0xe79, v4 + 0xe7b, v4 + 0xe7c, 1);
     }
     switch (gSaveData.GetLanguage()) {
         case 0:
@@ -438,8 +438,8 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
                 }
                 mUnk_241c = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
-                mUnk_10.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
-                mUnk_10.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
                 OS_SPrintf(a1, "%s", b1);
             }
             break;
@@ -463,8 +463,8 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
                     mUnk_241c = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 }
-                mUnk_10.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
-                mUnk_10.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
                 OS_SPrintf(a1, "%s", b1);
             }
             break;
@@ -487,8 +487,8 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
                     mUnk_241c = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 }
-                mUnk_10.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
-                mUnk_10.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
                 OS_SPrintf(a1, "%s", b1);
             }
             break;

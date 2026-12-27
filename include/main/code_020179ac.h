@@ -219,6 +219,15 @@ struct ScrollList {
     /* fc */ s32 mPendingCopyIndex;
 };
 
+// CMultiPlayMenuScene::mFadeColor
+#define MENU_FADE_BLACK 1
+#define MENU_FADE_WHITE 2
+// CMultiPlayMenuScene::mLinkLevelSource
+#define LINK_LEVEL_SOURCE_COMMU 0
+#define LINK_LEVEL_SOURCE_WM 1
+#define LINK_LEVEL_SOURCE_WIFI 2
+#define LINK_LEVEL_SOURCE_SCENE 3
+#define LINK_LEVEL_SOURCE_NONE 5
 class CMultiPlayMenuScene : public CScene {
 public:
     void StopSeq(s32 a);
@@ -234,20 +243,20 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual void func_v14(s32 a1);
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v17();
-    virtual void func_v18();
+    virtual void OnPromptEvent(s32 a1);
+    virtual void SetGraphicsModes();
+    virtual void SetupVram();
+    virtual void SetMainBgControls();
+    virtual void SetSubBgControls();
     virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
-    virtual void func_v25();
-    virtual s32 func_v26();
-    virtual void func_v27(s32 a1);
+    virtual void SetBgPriorities();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
+    virtual void OnFirstUpdate();
+    virtual s32 GetSceneLinkLevel();
+    virtual void RequestScene(s32 a1);
     void InitRangerNetLabels();
     void ClearLinkLevelButton();
     void StartSeqIfStopped(s32 a1, s32 a2);
@@ -260,29 +269,29 @@ public:
     BOOL IsSceneChangeRequested();
     BOOL IsResourceLoaded();
 
-    /* 0010 */ MenuManager mUnk_10;
-    /* 2398 */ class MessageFiles *mUnk_2398;
-    /* 239c */ SoundManager *mUnk_239c;
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ s32 mUnk_23a8;
-    /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ s32 mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
+    /* 0010 */ MenuManager mMenuManager;
+    /* 2398 */ class MessageFiles *mMessages;
+    /* 239c */ SoundManager *mSoundManager;
+    /* 23a0 */ s32 mNextSceneId;
+    /* 23a4 */ BOOL mIsClosing;
+    /* 23a8 */ BOOL mIsResourceLoaded;
+    /* 23ac */ s32 mLinkLevelScreen;
+    /* 23b0 */ s32 mLinkLevelButtonId;
+    /* 23b4 */ s32 mLinkLevelSource;
+    /* 23b8 */ BOOL mUsesFade;
+    /* 23bc */ s32 mFadeColor;
+    /* 23c0 */ BOOL mIsStarted;
 };
 
 class CMultiPlayScrollMenuScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayScrollMenuScene(s32 a1);
     virtual ~CMultiPlayScrollMenuScene();
-    virtual void func_v20();
-    virtual void func_v25();
-    virtual void func_v27(s32 a1);
+    virtual void SetBgPriorities();
+    virtual void OnFirstUpdate();
+    virtual void RequestScene(s32 a1);
 
-    /* 23c4 */ s32 mUnk_23c4;
+    /* 23c4 */ s32 mPriorityLayout;
 };
 
 struct ObjFiles;
@@ -290,110 +299,127 @@ struct ObjFiles;
 struct CMultiPlayPartnerInfo {
     CMultiPlayPartnerInfo();
     virtual ~CMultiPlayPartnerInfo();
-    void func_ov026_020d70c8(s32 a1, s32 a2);
-    void func_ov026_020d7b70();
-    void func_ov026_020d7bb8(s32 a1);
-    void func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3);
-    void func_ov026_020d67a0(class MenuManager *a1, s32 a2);
-    void func_ov026_020d6ab8();
-    void func_ov026_020d6cb0();
-    s32 func_ov026_020d7c08();
-    s32 func_ov026_020d7db0(s32 a1);
-    void func_ov026_020d6ee4();
-    void func_ov026_020d6a10();
-    void func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ShowPartners(s32 a1, s32 a2);
+    void HideSelectedImages();
+    void HighlightRow(s32 a1);
+    void DrawLevelGauge(s32 a1, s32 a2, s32 a3);
+    void Init(class MenuManager *a1, s32 a2);
+    void InitTextBoxes();
+    void LoadImages();
+    s32 GetCurrentThirdValue();
+    s32 GetMessageIndex(s32 a1);
+    void PrintHeadings();
+    void Release();
+    void ShowLevels(s32 a1, s32 a2, s32 a3, s32 a4);
 
-    /* 04 */ class MenuManager *mUnk_04;
-    /* 08 */ class MessageFiles *mUnk_08;
-    /* 0c */ struct ObjFiles *mUnk_0c;
-    /* 10 */ struct ObjFiles *mUnk_10;
-    /* 14 */ struct ObjFiles *mUnk_14;
-    /* 18 */ struct ObjFiles *mUnk_18;
-    /* 1c */ struct ObjFiles *mUnk_1c;
-    /* 20 */ struct ObjFiles *mUnk_20;
-    /* 24 */ class CSingleDigitCounter *mUnk_24[3];
-    /* 30 */ class CTripleDigitCounter *mUnk_30;
-    /* 34 */ class CTripleDigitCounter *mUnk_34;
+    /* 04 */ class MenuManager *mMenuManager;
+    /* 08 */ class MessageFiles *mMessages;
+    /* 0c */ struct ObjFiles *mCurrentImageFiles;
+    /* 10 */ struct ObjFiles *mSelectedImageFiles;
+    /* 14 */ struct ObjFiles *mCurrentAssistFiles;
+    /* 18 */ struct ObjFiles *mSelectedAssistFiles;
+    /* 1c */ struct ObjFiles *mCurrentFieldMoveFiles;
+    /* 20 */ struct ObjFiles *mSelectedFieldMoveFiles;
+    /* 24 */ class CSingleDigitCounter *mLevelCounters[3];
+    /* 30 */ class CTripleDigitCounter *mThirdValueCounter;
+    /* 34 */ class CTripleDigitCounter *mSecondTimeCounter;
 };
 
+// CMultiPlayPartnerSelectScene::mViewKind
+#define PARTNER_VIEW_LIST 0
+#define PARTNER_VIEW_GROUP 1
+#define PARTNER_VIEW_FIELD_MOVE 2
+#define PARTNER_VIEW_ASSIST 3
+#define PARTNER_VIEW_CHOSEN 4
+#define PARTNER_VIEW_NONE 6
+// rect index of CMultiPlayPartnerSelectScene (mTouchRects, mCursorIndex)
+#define PARTNER_RECT_NONE 0x1f
 class CMultiPlayPartnerSelectScene : public CMultiPlayScrollMenuScene {
 public:
     CMultiPlayPartnerSelectScene();
-    void func_ov026_020d5314();
+    void InitListState();
     virtual ~CMultiPlayPartnerSelectScene();
     virtual s32 Update();
     virtual s32 GetSceneId();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
-    void func_ov026_020d4640();
-    s32 func_ov026_020d4b14();
-    void func_ov026_020d5658();
-    void func_ov026_020d6390();
-    void func_ov026_020d63c0();
-    void func_ov026_020d63dc(s32 a1);
-    void func_ov026_020d664c();
-    void func_ov026_020d5964();
-    void func_ov026_020d597c();
-    void func_ov026_020d5a04();
-    void func_ov026_020d5d18();
-    void func_ov026_020d5d28(s32 a1);
-    void func_ov026_020d5f54(s32 a1);
-    void func_ov026_020d6080(s32 a1);
-    void func_ov026_020d60a4(s32 a1);
-    s32 func_ov026_020d6128();
-    void func_ov026_020d6220();
-    void func_ov026_020d62a8();
-    void func_ov026_020d62d8();
-    void func_ov026_020d630c();
-    void func_ov026_020d633c();
-    void func_ov026_020d4430();
-    s32 func_ov026_020d453c();
-    s32 func_ov026_020d4f2c(s32 a1);
-    void func_ov026_020d50d8(s32 a1);
-    void func_ov026_020d54d0(s32 a1);
-    void func_ov026_020d56ac(s32 a1, s32 a2);
-    s32 func_ov026_020d5b9c(s32 a1);
-    void func_ov026_020d5f98(s32 a1);
-    void func_ov026_020d61a4(s32 a1);
-    void func_ov026_020d645c(s32 a1);
-    s32 func_ov026_020d6584(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5);
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
+    void InitTextBoxes();
+    BOOL UpdateKeyInput();
+    void RedrawRows();
+    void HideKindCells();
+    void ClearCellName();
+    void MoveGroupCursor(s32 a1);
+    void StorePartnerThirdValue();
+    void RefreshSelection();
+    void RequestInfoRedraw();
+    void RefreshChoiceButtons();
+    void ClearView();
+    void SetListShown(s32 a1);
+    void SetVisibleCellCursor(s32 a1);
+    void SetViewIcon(s32 a1);
+    void PrintViewTitle(s32 a1);
+    s32 GetPressedTabView();
+    void ShowGroupCells();
+    void HideGroupCells();
+    void ClearGroupNames();
+    void ShowAssistCells();
+    void ShowFieldMoveCells();
+    void InitTouchRects();
+    s32 GetTouchedRect();
+    BOOL OnButtonPressed(s32 a1);
+    void SelectRect(s32 a1);
+    void BuildList(s32 a1);
+    void DrawRow(s32 a1, s32 a2);
+    BOOL SetView(s32 a1);
+    void DrawView(s32 a1);
+    void SetViewTabs(s32 a1);
+    void MoveKindCursor(s32 a1);
+    s32 DrawLevelMark(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5);
 
-    /* 23c8 */ struct ScreenCopy mUnk_23c8;
-    /* 23dc */ s32 mUnk_23dc;
-    /* 23e0 */ s32 *mUnk_23e0;
-    /* 23e4 */ s32 mUnk_23e4;
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ s32 mUnk_23f0;
-    /* 23f4 */ s32 mUnk_23f4;
-    /* 23f8 */ s32 mUnk_23f8;
-    /* 23fc */ s32 mUnk_23fc;
-    /* 2400 */ s32 mUnk_2400;
-    /* 2404 */ struct UnkS32x4 mUnk_2404[30];
-    /* 25e4 */ s32 mUnk_25e4;
-    /* 25e8 */ s32 mUnk_25e8;
-    /* 25ec */ s32 mUnk_25ec;
-    /* 25f0 */ s32 mUnk_25f0;
-    /* 25f4 */ struct CMultiPlayPartnerInfo mUnk_25f4;
-    /* 262c */ s32 mUnk_262c;
-    /* 2630 */ s32 mUnk_2630;
-    /* 2634 */ s32 mUnk_2634;
-    /* 2638 */ s32 mUnk_2638;
+    /* 23c8 */ struct ScreenCopy mScreenCopy;
+    /* 23dc */ s32 mSelectedIndex;
+    /* 23e0 */ s32 *mListedPokemonIds;
+    /* 23e4 */ s32 mEntryCount;
+    /* 23e8 */ s32 mListedCount;
+    /* 23ec */ BOOL mIsListShown;
+    /* 23f0 */ s32 mFilterValue;
+    /* 23f4 */ s32 mListedViewKind;
+    /* 23f8 */ s32 mRestoreScroll;
+    /* 23fc */ s32 mRestoreRow;
+    /* 2400 */ s32 mViewKind;
+    /* 2404 */ struct UnkS32x4 mTouchRects[30];
+    /* 25e4 */ s32 mCursorIndex;
+    /* 25e8 */ s32 mChosenTimer;
+    /* 25ec */ BOOL mKeepsViewTabs;
+    /* 25f0 */ BOOL mCanChoose;
+    /* 25f4 */ struct CMultiPlayPartnerInfo mPartnerInfo;
+    /* 262c */ BOOL mNeedsPageRedraw;
+    /* 2630 */ BOOL mSkipsRowRedraw;
+    /* 2634 */ BOOL mNeedsInfoRedraw;
+    /* 2638 */ BOOL mShowsSelected;
 };
 
+// CQuestScene::mState
+#define QUEST_SCENE_STATE_FADE_IN -1
+#define QUEST_SCENE_STATE_INPUT 0
+#define QUEST_SCENE_STATE_FADE_OUT 5
+// CQuestScene::mListKind
+#define QUEST_LIST_ALL 0
+#define QUEST_LIST_ONGOING 1
+#define QUEST_LIST_DONE 2
 class CQuestScene : public CScene {
 public:
     CQuestScene();
-    void func_ov015_020d0f8c();
-    void func_ov015_020d0fc8();
-    void func_ov015_020d102c(s32 a1, s32 a2);
-    void func_ov015_020d1198(s32 a1);
-    void func_ov015_020d1380(s32 a1);
-    void func_ov015_020d13b0(s32 a1);
-    void func_ov015_020d13dc();
-    void func_ov015_020d1800();
+    void RequestListRebuild();
+    void RebuildList();
+    void DrawRow(s32 a1, s32 a2);
+    void BuildList(s32 a1);
+    void ShowQuest(s32 a1);
+    void SelectQuest(s32 a1);
+    void ReloadQuest();
+    void PrintQuestDetails();
     virtual ~CQuestScene();
     virtual s32 Update();
     virtual void Draw();
@@ -403,24 +429,24 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    void func_ov015_020d1144();
-    void func_ov015_020d145c(s32 a1);
-    void func_ov015_020d16e4();
-    void func_ov015_020d15f8();
+    void UpdateScrollRows();
+    void ShowListKind(s32 a1);
+    void ClearQuestDetails();
+    void DrawRegion();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ MenuManager mUnk_18;
-    /* 23a0 */ s32 mUnk_23a0[60];
-    /* 2490 */ s32 mUnk_2490;
-    /* 2494 */ s32 mUnk_2494;
-    /* 2498 */ s32 mUnk_2498;
-    /* 249c */ s32 mUnk_249c;
-    /* 24a0 */ s32 mUnk_24a0;
-    /* 24a4 */ s32 mUnk_24a4;
-    /* 24a8 */ ObjFiles *mUnk_24a8;
-    /* 24ac */ s32 mUnk_24ac;
-    /* 24b0 */ s32 mUnk_24b0;
+    /* 0010 */ s32 mState;
+    /* 0014 */ s32 mListKind;
+    /* 0018 */ MenuManager mMenuManager;
+    /* 23a0 */ s32 mListedQuests[60];
+    /* 2490 */ s32 mListedCount;
+    /* 2494 */ s32 mOngoingCount;
+    /* 2498 */ s32 mDoneCount;
+    /* 249c */ s32 mSelectedQuest;
+    /* 24a0 */ s32 mDrawnRegionNumber;
+    /* 24a4 */ s32 mRegionNumber;
+    /* 24a8 */ ObjFiles *mIconFiles;
+    /* 24ac */ BOOL mIsQuestReloadPending;
+    /* 24b0 */ BOOL mNeedsListRebuild;
 };
 
 struct BgFileSet {

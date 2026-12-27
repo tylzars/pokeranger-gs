@@ -226,13 +226,13 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual s32 GetSceneId();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v18();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
+    virtual void SetGraphicsModes();
+    virtual void SetupVram();
+    virtual void SetSubBgControls();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
     void InitLabelTextBoxes();
     BOOL HasPreviousPage();
     BOOL HasNextPage();
@@ -310,97 +310,123 @@ public:
     virtual void func_v15();
 };
 
+// CMultiPlayLevelUpScene::mPromptKind
+#define LEVEL_UP_PROMPT_APPLY 0
+#define LEVEL_UP_PROMPT_PARTNER 1
+#define LEVEL_UP_PROMPT_NONE 3
+// CMultiPlayLevelUpScene::mSelectedRow
+#define LEVEL_UP_ROW_NONE 4
+// CMultiPlayLevelUpScene::mCursorIndex
+#define LEVEL_UP_CURSOR_RESET 6
+#define LEVEL_UP_CURSOR_APPLY 7
+#define LEVEL_UP_CURSOR_NONE 9
+// bottom button of CMultiPlayLevelUpScene
+#define LEVEL_UP_BUTTON_RESET 0
+#define LEVEL_UP_BUTTON_APPLY 1
+#define LEVEL_UP_BUTTON_NONE 3
 class CMultiPlayLevelUpScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayLevelUpScene();
-    void func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov026_020d864c();
-    s32 func_ov026_020d8844();
-    s32 func_ov026_020d8c58(s32 a1);
-    void func_ov026_020d90ec();
-    void func_ov026_020d915c();
-    void func_ov026_020d9424();
-    void func_ov026_020d9584();
-    void func_ov026_020d9754();
-    void func_ov026_020d986c(s32 a1);
-    s32 func_ov026_020d98fc(s32 a1);
-    s32 func_ov026_020d99a0(s32 a1);
-    void func_ov026_020d9a24();
-    s32 func_ov026_020d9c14(s32 a1);
-    s32 func_ov026_020d9c58(s32 a1);
-    s32 func_ov026_020d9c9c(s32 a1);
-    void func_ov026_020d9ce0();
-    s32 func_ov026_020d9d1c();
-    s32 func_ov026_020d9dc4();
-    s32 func_ov026_020da01c();
-    void func_ov026_020da0ac();
-    void func_ov026_020da0e4();
+    void ShowLevels(s32 a1, s32 a2, s32 a3, s32 a4);
+    void PrintHeadings();
+    BOOL UpdateKeyInput();
+    BOOL OnButtonPressed(s32 a1);
+    void LoadSavedPointsAndLevels();
+    void RefreshValues();
+    void InitRowRects();
+    void RefreshRows();
+    void PrintGuide();
+    void PrintPromptMessage(s32 a1);
+    BOOL CanRaiseLevel(s32 a1);
+    BOOL CanLowerLevel(s32 a1);
+    void InitLevelButtonRects();
+    s32 GetFirstCost(s32 a1);
+    s32 GetSecondCost(s32 a1);
+    s32 GetThirdCost(s32 a1);
+    void InitBottomButtonRects();
+    s32 GetTouchedBottomButton();
+    BOOL HasSpentPoints();
+    BOOL UpdateBottomButtonTouch();
+    void PressReset();
+    void PressApply();
     virtual ~CMultiPlayLevelUpScene();
     virtual s32 GetSceneId();
-    virtual void func_v14(s32 a1);
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
-    void func_ov026_020d8524();
-    s32 func_ov026_020d9468();
-    s32 func_ov026_020d9500(s32 a1, s32 a2, s32 a3);
-    s32 func_ov026_020d9694();
-    void func_ov026_020d96c4();
-    void func_ov026_020d96e4();
-    void func_ov026_020da128();
-    void func_ov026_020d9714(s32 a1, s32 a2, s32 a3);
-    void func_ov026_020d9e00();
-    void func_ov026_020da188(s32 a1, s32 a2);
-    void func_ov026_020da380(s32 a1);
-    s32 func_ov026_020da038(s32 a1);
-    void func_ov026_020d9a88();
-    s32 func_ov026_020d9b04();
-    void func_ov026_020da338(s32 a1);
+    virtual void OnPromptEvent(s32 a1);
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
+    void InitTextBoxes();
+    s32 GetTouchedRow();
+    BOOL SelectRow(s32 a1, s32 a2, s32 a3);
+    BOOL UpdateRowTouch();
+    void ClearSelectedRow();
+    void ResetSelection();
+    void SavePointsAndLevels();
+    void SetRowButtonsVisible(s32 a1, s32 a2, s32 a3);
+    void RefreshBottomButtons();
+    void SetCursor(s32 a1, s32 a2);
+    void PressCursorButton(s32 a1);
+    BOOL OnBottomButtonPressed(s32 a1);
+    void UpdateButtonAnims();
+    s32 GetTouchedHiddenButton();
+    void SetCursorShape(s32 a1);
 
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ struct CMultiPlayPartnerInfo mUnk_23cc;
-    /* 2404 */ struct UnkS32x4 mUnk_2404[3];
-    /* 2434 */ s32 mUnk_2434;
-    /* 2438 */ struct RectS32 mUnk_2438[2];
-    /* 2458 */ s32 mUnk_2458;
-    /* 245c */ s32 mUnk_245c;
-    /* 2460 */ s32 mUnk_2460;
-    /* 2464 */ s32 mUnk_2464;
-    /* 2468 */ s32 mUnk_2468;
-    /* 246c */ class CQuintupleDigitCounter *mUnk_246c;
-    /* 2470 */ class CQuintupleDigitCounter *mUnk_2470;
-    /* 2474 */ class CQuadrupleDigitCounter *mUnk_2474[3];
-    /* 2480 */ class CSingleDigitCounter *mUnk_2480[3];
-    /* 248c */ s32 mUnk_248c;
-    /* 2490 */ s32 mUnk_2490;
-    /* 2494 */ s32 mUnk_2494;
-    /* 2498 */ s32 mUnk_2498;
-    /* 249c */ struct TwoButtonPrompt *mUnk_249c;
-    /* 24a0 */ s32 mUnk_24a0;
-    /* 24a4 */ s32 mUnk_24a4[6];
-    /* 24bc */ struct UnkS32x4 mUnk_24bc[6];
-    /* 251c */ s32 mUnk_251c;
-    /* 2520 */ s32 mUnk_2520;
+    /* 23c4 */ s32 mPokemonId;
+    /* 23c8 */ s32 mPartnerIndex;
+    /* 23cc */ struct CMultiPlayPartnerInfo mPartnerInfo;
+    /* 2404 */ struct UnkS32x4 mRowRects[3];
+    /* 2434 */ s32 mSelectedRow;
+    /* 2438 */ struct RectS32 mBottomButtonRects[2];
+    /* 2458 */ BOOL mIsResetPressed;
+    /* 245c */ BOOL mIsApplyPressed;
+    /* 2460 */ BOOL mDrawnResetPressed;
+    /* 2464 */ BOOL mDrawnApplyPressed;
+    /* 2468 */ BOOL mNeedsButtonRedraw;
+    /* 246c */ class CQuintupleDigitCounter *mPointsCounter;
+    /* 2470 */ class CQuintupleDigitCounter *mSpentPointsCounter;
+    /* 2474 */ class CQuadrupleDigitCounter *mCostCounters[3];
+    /* 2480 */ class CSingleDigitCounter *mNextLevelCounters[3];
+    /* 248c */ s32 mPointsRemaining;
+    /* 2490 */ s32 mFirstLevel;
+    /* 2494 */ s32 mSecondLevel;
+    /* 2498 */ s32 mThirdLevel;
+    /* 249c */ struct TwoButtonPrompt *mPrompt;
+    /* 24a0 */ s32 mPromptKind;
+    /* 24a4 */ s32 mButtonPressTimers[6];
+    /* 24bc */ struct UnkS32x4 mLevelButtonRects[6];
+    /* 251c */ s32 mCursorIndex;
+    /* 2520 */ s32 mResetTimer;
 };
 
+// CMultiPlayDeokisisCheckScene::mState
+#define DEOKISIS_STATE_CHECK_HEADER 0
+#define DEOKISIS_STATE_LOAD 1
+#define DEOKISIS_STATE_NO_DATA 2
+#define DEOKISIS_STATE_BAD_DATA 3
+#define DEOKISIS_STATE_WAIT_BAD_DATA 4
+#define DEOKISIS_STATE_ERASE 5
+#define DEOKISIS_STATE_ERASED 6
+#define DEOKISIS_STATE_WAIT_ERASED 7
+#define DEOKISIS_STATE_FADE_OUT 8
+#define DEOKISIS_STATE_NEXT_SCENE 9
+#define DEOKISIS_STATE_DONE 10
 class CMultiPlayDeokisisCheckScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayDeokisisCheckScene();
-    void func_ov026_020daad0(s32 a1);
+    void SetState(s32 a1);
     virtual ~CMultiPlayDeokisisCheckScene();
     virtual void Draw();
     virtual void UpdateAfterVBlank(s32 a1);
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
 
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ struct BgFiles mUnk_23c8;
+    /* 23c4 */ s32 mState;
+    /* 23c8 */ struct BgFiles mBgFiles;
 };
 
 class CMultiPlayModeSelectScene : public CMultiPlayMenuScene {
@@ -408,9 +434,9 @@ public:
     CMultiPlayModeSelectScene();
     virtual ~CMultiPlayModeSelectScene();
     virtual s32 GetSceneId();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v24();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void UpdateMenu();
     s32 func_ov026_020dafbc(s32 a1);
     s32 func_ov026_020dadc0();
 };
@@ -420,10 +446,10 @@ public:
     CMultiPlayQuestSelectScene();
     void func_ov026_020db6a4();
     virtual ~CMultiPlayQuestSelectScene();
-    virtual void func_v17();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v24();
+    virtual void SetMainBgControls();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void UpdateMenu();
     virtual s32 func_v28();
     virtual void func_v29() = 0;
     virtual void func_v30() = 0;
@@ -458,9 +484,9 @@ public:
     CMultiPlayQuestSelectMemberScene();
     virtual ~CMultiPlayQuestSelectMemberScene();
     virtual s32 GetSceneId();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v24();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void UpdateMenu();
     virtual void func_v29();
     virtual void func_v30();
     virtual void func_v31();
@@ -544,12 +570,12 @@ public:
     virtual void InitGraphics();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
+    virtual void SetGraphicsModes();
+    virtual void SetupVram();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
 
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
@@ -686,12 +712,12 @@ public:
     virtual void func_v5();
     virtual void UpdateAfterVBlank(s32 a1);
     virtual s32 GetSceneId();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
+    virtual void SetGraphicsModes();
+    virtual void SetupVram();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
     void func_ov026_020dfdc0(s32 a1);
     void func_ov026_020dfe38(s32 a1);
     void func_ov026_020dfe18(struct PlayerSexes a1);
@@ -751,14 +777,14 @@ public:
     virtual void func_v5();
     virtual void UpdateAfterVBlank(s32 a1);
     virtual s32 GetSceneId();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v18();
+    virtual void SetGraphicsModes();
+    virtual void SetupVram();
+    virtual void SetSubBgControls();
     virtual void func_v19();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
     void func_ov026_020e0fac(s32 a1);
     void func_ov026_020e0fc4(s32 a1);
     void func_ov026_020e0fdc(s32 a1);
@@ -845,12 +871,12 @@ public:
     virtual ~CMultiPlayTradeScene();
     virtual s32 Update();
     virtual s32 GetSceneId();
-    virtual void func_v17();
-    virtual void func_v18();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
+    virtual void SetMainBgControls();
+    virtual void SetSubBgControls();
+    virtual void SetVisiblePlanes();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
+    virtual void UpdateMenu();
     void func_ov026_020e4168();
     void func_ov026_020e4520();
     s32 func_ov026_020e5a1c(s32 a1);
@@ -1385,8 +1411,8 @@ public:
     CMultiPlayQuestSelectLeaderScene();
     virtual ~CMultiPlayQuestSelectLeaderScene();
     virtual s32 GetSceneId();
-    virtual void func_v22();
-    virtual void func_v23();
+    virtual void LoadMenuResource();
+    virtual void ReleaseMenuResource();
     virtual s32 func_v28();
     virtual void func_v29();
     virtual void func_v30();

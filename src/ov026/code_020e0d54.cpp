@@ -180,7 +180,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {
     mUnk_253c.func_ov026_020df85c(mUnk_23f0);
 }
 
-void CMultiPlayQuestResultScene::func_v18() {
+void CMultiPlayQuestResultScene::SetSubBgControls() {
     BgControl b28;
     struct BgControlParams b0;
 
@@ -219,12 +219,12 @@ void CMultiPlayQuestResultScene::func_v18() {
     b28.SetControl(&b0);
 }
 
-void CMultiPlayQuestResultScene::func_v15() {
+void CMultiPlayQuestResultScene::SetGraphicsModes() {
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
 }
 
-void CMultiPlayQuestResultScene::func_v16() {
+void CMultiPlayQuestResultScene::SetupVram() {
     gDisplaySystem.InitTexturePool(1);
     gDisplaySystem.InitPalettePool(0x60);
     GX_SetBankForBG(2);
@@ -236,7 +236,7 @@ void CMultiPlayQuestResultScene::func_v16() {
     GXS_SetOBJVRamModeChar(0x10);
 }
 
-void CMultiPlayQuestResultScene::func_v21() {
+void CMultiPlayQuestResultScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0x1d);
 }
 
@@ -246,7 +246,7 @@ void CMultiPlayQuestResultScene::func_v19() {
 
 extern "C" s32 _Znwm(...);
 
-void CMultiPlayQuestResultScene::func_v22() {
+void CMultiPlayQuestResultScene::LoadMenuResource() {
     CMultiPlayQuestResultScene *a0 = this;
     class MenuManager *v1;
     class CAnimatedDoubleDigitCounter *v2;
@@ -257,36 +257,36 @@ void CMultiPlayQuestResultScene::func_v22() {
     a0->mUnk_23c4 = v1;
     a0->mUnk_23c4->Init(1, 0);
     a0->LoadSoundGroup(0xd1);
-    a0->mUnk_2398->FindOrLoad(0x100010c);
-    a0->mUnk_2398->FindOrLoad(0x10000f5);
-    a0->mUnk_2398->FindOrLoad(0x10000f6);
-    a0->mUnk_10.StartLoadMenu(0, GetMultiQuestKind(a0->mUnk_23e4) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
+    a0->mMessages->FindOrLoad(0x100010c);
+    a0->mMessages->FindOrLoad(0x10000f5);
+    a0->mMessages->FindOrLoad(0x10000f6);
+    a0->mMenuManager.StartLoadMenu(0, GetMultiQuestKind(a0->mUnk_23e4) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
     a0->mUnk_253c.func_ov026_020ded98(a0, a0->mUnk_23c4, 1);
     a0->func_ov026_020e1730();
     func_ov026_020e1d1c(a0);
     func_ov026_020e1dcc(a0);
     a0->func_ov026_020e1dd0();
-    v2 = new CAnimatedDoubleDigitCounter(&a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
+    v2 = new CAnimatedDoubleDigitCounter(&a0->mMenuManager, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
     a0->mUnk_25c8 = v2;
-    v3 = new CAnimatedQuadrupleDigitCounter(&a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
+    v3 = new CAnimatedQuadrupleDigitCounter(&a0->mMenuManager, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
     a0->mUnk_25cc = v3;
-    v4 = new CAnimatedTimeCounter(&a0->mUnk_10, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, a0->mUnk_23dc, 0x3c);
+    v4 = new CAnimatedTimeCounter(&a0->mMenuManager, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, a0->mUnk_23dc, 0x3c);
     a0->mUnk_25d0 = v4;
-    a0->mUnk_10.SetButtonVisible(0, 0, 0);
+    a0->mMenuManager.SetButtonVisible(0, 0, 0);
     a0->mUnk_253c.func_ov026_020df794(0, 1);
-    a0->mUnk_10.SetButtonVisible(0, 0xe, 0);
+    a0->mMenuManager.SetButtonVisible(0, 0xe, 0);
     a0->mUnk_25c8->SetVisible(0);
     a0->mUnk_25cc->SetVisible(0);
     a0->mUnk_25d0->SetVisible(0);
     if (a0->mUnk_23c8 > 1) {
-        a0->SetLinkLevelButton(0, 0xb, 0);
+        a0->SetLinkLevelButton(0, 0xb, LINK_LEVEL_SOURCE_COMMU);
     } else {
-        a0->mUnk_10.SetButtonVisible(0, 0xb, 0);
+        a0->mMenuManager.SetButtonVisible(0, 0xb, 0);
     }
     a0->func_ov026_020e1cc4(0, 0, 0);
 }
 
-void CMultiPlayQuestResultScene::func_v23() {
+void CMultiPlayQuestResultScene::ReleaseMenuResource() {
     s32 v1;
 
     if (mUnk_25c8 != NULL) {
@@ -382,10 +382,10 @@ void CMultiPlayQuestResultScene::func_ov026_020e1cc4(s32 a1, s32 a2, s32 a3) {
 }
 
 void func_ov026_020e1d1c(CMultiPlayMenuScene *a0) {
-    a0->mUnk_10.InitLabelTextBox(0, 1, 0, 0x1000115, -1, -1);
-    a0->mUnk_10.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
-    a0->mUnk_10.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
-    a0->mUnk_10.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
+    a0->mMenuManager.InitLabelTextBox(0, 1, 0, 0x1000115, -1, -1);
+    a0->mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
+    a0->mMenuManager.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
+    a0->mMenuManager.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
 }
 
 void func_ov026_020e1dcc(void *a0) {}
@@ -402,13 +402,13 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
         v2 = mUnk_23ec;
         if (sel(v2, v1) != 0) {
             v3 = v2 == 6 ? 0x30 : 0x40;
-            mUnk_10.SetButtonVisible(0, v1 + 0x1d, 1);
-            mUnk_25d4 = new CButtonStamper(&mUnk_10, 0, v1 + 0x1d, 0xa, 0x3fc00000, v3, 0x38, 0);
+            mMenuManager.SetButtonVisible(0, v1 + 0x1d, 1);
+            mUnk_25d4 = new CButtonStamper(&mMenuManager, 0, v1 + 0x1d, 0xa, 0x3fc00000, v3, 0x38, 0);
         } else {
-            mUnk_10.SetButtonVisible(0, v1 + 0x1d, 0);
+            mMenuManager.SetButtonVisible(0, v1 + 0x1d, 0);
         }
     }
-    mUnk_10.PrintLabelText(0, 1, mUnk_2398->GetMessage(0x10000f5, mUnk_23e4), 0, 0, 0xb, 0, 0);
+    mMenuManager.PrintLabelText(0, 1, mMessages->GetMessage(0x10000f5, mUnk_23e4), 0, 0, 0xb, 0, 0);
 }
 
 s32 CMultiPlayQuestResultScene::Update() {
@@ -435,10 +435,10 @@ static inline u16 func_ov026_020e1f38_inline(CPadKey *a, u16 b) {
 }
 
 static inline MenuManager *func_ov026_020e1f38_inline2(CMultiPlayQuestResultScene *a) {
-    return &a->mUnk_10;
+    return &a->mMenuManager;
 }
 
-void CMultiPlayQuestResultScene::func_v24() {
+void CMultiPlayQuestResultScene::UpdateMenu() {
     if (mUnk_242c != NULL) {
         mUnk_242c->Update(1);
     }
@@ -651,9 +651,9 @@ void CMultiPlayQuestResultScene::func_v24() {
                     if (gCommuDataManager != NULL && gCommuDataManager->IsDisconnected()) {
                         gCommuData.mExitKind = 3;
                     }
-                    func_v27(SCENE_ID_MULTI_PLAY_TRADE);
+                    RequestScene(SCENE_ID_MULTI_PLAY_TRADE);
                 } else {
-                    func_v27(-3);
+                    RequestScene(-3);
                 }
             }
             break;
@@ -701,23 +701,23 @@ void CMultiPlayQuestResultScene::Draw() {
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a08() {
-    mUnk_10.SetButtonVisible(0, 0xe, 1);
+    mMenuManager.SetButtonVisible(0, 0xe, 1);
     mUnk_25d0->SetVisible(1);
-    mUnk_10.PrintLabelText(0, 6, mUnk_2398->GetMessage(0x10000f6, 1), 0, 0, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(0x10000f6, 1), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a84() {
     mUnk_25c8->SetVisible(1);
-    mUnk_10.PrintLabelText(0, 7, mUnk_2398->GetMessage(0x10000f6, 2), 0, 0, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 7, mMessages->GetMessage(0x10000f6, 2), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2aec() {
     mUnk_25cc->SetVisible(1);
-    mUnk_10.PrintLabelText(0, 8, mUnk_2398->GetMessage(0x10000f6, 0x11), 0, 0, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 8, mMessages->GetMessage(0x10000f6, 0x11), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2b54() {
-    mUnk_10.SetButtonAnimation(0, 0x20, 0);
+    mMenuManager.SetButtonAnimation(0, 0x20, 0);
 }
 
 class CCommuDataManager;

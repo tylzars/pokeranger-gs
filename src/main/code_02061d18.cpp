@@ -61,29 +61,29 @@
 #include "gx_inlines.h"
 
 CMultiPlayMenuScene::CMultiPlayMenuScene(s32 usesFade) {
-    mUnk_23a0 = -1;
-    mUnk_23a4 = 0;
-    mUnk_23a8 = 0;
-    mUnk_23ac = 0;
-    mUnk_23b0 = -1;
-    mUnk_23b4 = 5;
-    mUnk_23b8 = usesFade;
-    mUnk_23bc = 1;
-    mUnk_23c0 = 0;
-    mUnk_2398 = &gMessageFiles;
-    mUnk_239c = &gSoundManager;
+    mNextSceneId = -1;
+    mIsClosing = FALSE;
+    mIsResourceLoaded = FALSE;
+    mLinkLevelScreen = 0;
+    mLinkLevelButtonId = -1;
+    mLinkLevelSource = LINK_LEVEL_SOURCE_NONE;
+    mUsesFade = usesFade;
+    mFadeColor = MENU_FADE_BLACK;
+    mIsStarted = FALSE;
+    mMessages = &gMessageFiles;
+    mSoundManager = &gSoundManager;
 }
 
 CMultiPlayMenuScene::~CMultiPlayMenuScene() {}
 
 void CMultiPlayMenuScene::InitGraphics() {
     gDisplaySystem.ResetDisplayPartial(1);
-    func_v15();
-    func_v16();
-    func_v17();
-    func_v18();
-    func_v20();
-    func_v21();
+    SetGraphicsModes();
+    SetupVram();
+    SetMainBgControls();
+    SetSubBgControls();
+    SetBgPriorities();
+    SetVisiblePlanes();
     func_v19();
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
@@ -92,24 +92,24 @@ void CMultiPlayMenuScene::InitGraphics() {
 
 void CMultiPlayMenuScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
-    mUnk_10.Init(1, 0);
-    mUnk_239c->ResetHeap();
-    func_v22();
-    mUnk_23a8 = 1;
+    mMenuManager.Init(1, 0);
+    mSoundManager->ResetHeap();
+    LoadMenuResource();
+    mIsResourceLoaded = TRUE;
 }
 
 void CMultiPlayMenuScene::ReleaseResource() {
-    mUnk_10.Release();
-    mUnk_2398->UnloadAll();
-    func_v23();
+    mMenuManager.Release();
+    mMessages->UnloadAll();
+    ReleaseMenuResource();
 }
 
-void CMultiPlayMenuScene::func_v15() {
+void CMultiPlayMenuScene::SetGraphicsModes() {
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
 }
 
-void CMultiPlayMenuScene::func_v16() {
+void CMultiPlayMenuScene::SetupVram() {
     GX_SetBankForTex(0);
     GX_SetBankForTexPltt(0);
     GX_SetBankForBG(3);
@@ -121,7 +121,7 @@ void CMultiPlayMenuScene::func_v16() {
     GXS_SetOBJVRamModeChar(0x10);
 }
 
-void CMultiPlayMenuScene::func_v17() {
+void CMultiPlayMenuScene::SetMainBgControls() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -160,7 +160,7 @@ void CMultiPlayMenuScene::func_v17() {
     bgControl.SetControl(&bgParams);
 }
 
-void CMultiPlayMenuScene::func_v18() {
+void CMultiPlayMenuScene::SetSubBgControls() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -202,39 +202,39 @@ void CMultiPlayMenuScene::func_v18() {
 s32 CMultiPlayMenuScene::Update() {
     s32 linkLevel;
 
-    mUnk_10.Update(0x1000);
+    mMenuManager.Update(0x1000);
     if (IsFading()) {
         return -2;
     }
-    if (mUnk_23b0 != -1) {
+    if (mLinkLevelButtonId != -1) {
         linkLevel = 0;
-        switch (mUnk_23b4) {
-            case 0:
+        switch (mLinkLevelSource) {
+            case LINK_LEVEL_SOURCE_COMMU:
                 linkLevel = GetLinkLevel();
                 break;
-            case 1:
+            case LINK_LEVEL_SOURCE_WM:
                 linkLevel = WM_GetLinkLevel();
                 break;
-            case 2:
+            case LINK_LEVEL_SOURCE_WIFI:
                 linkLevel = 3 - func_ov004_02276194();
                 break;
-            case 3:
-                linkLevel = func_v26();
+            case LINK_LEVEL_SOURCE_SCENE:
+                linkLevel = GetSceneLinkLevel();
                 break;
         }
-        mUnk_10.SetButtonAnimation(mUnk_23ac, mUnk_23b0, linkLevel);
+        mMenuManager.SetButtonAnimation(mLinkLevelScreen, mLinkLevelButtonId, linkLevel);
     }
-    if (mUnk_23a4 == 0) {
-        if (mUnk_23c0 == 0) {
-            func_v25();
-            mUnk_23c0 = 1;
+    if (mIsClosing == FALSE) {
+        if (mIsStarted == FALSE) {
+            OnFirstUpdate();
+            mIsStarted = TRUE;
         }
-        func_v24();
+        UpdateMenu();
     }
-    if (mUnk_23a0 != -1 && !IsFading()) {
-        if (mUnk_23a4 != 0) {
-            if (mUnk_23a0 != -2) {
-                return mUnk_23a0;
+    if (mNextSceneId != -1 && !IsFading()) {
+        if (mIsClosing != FALSE) {
+            if (mNextSceneId != -2) {
+                return mNextSceneId;
             }
             ResetGame(-2);
         } else {
@@ -244,9 +244,9 @@ s32 CMultiPlayMenuScene::Update() {
     return -2;
 }
 
-void CMultiPlayMenuScene::func_v25() {}
+void CMultiPlayMenuScene::OnFirstUpdate() {}
 
-void CMultiPlayMenuScene::func_v20() {
+void CMultiPlayMenuScene::SetBgPriorities() {
     SetBgPriority(0, 0);
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
@@ -257,92 +257,92 @@ void CMultiPlayMenuScene::func_v20() {
     SetBgPriority(7, 3);
 }
 
-void CMultiPlayMenuScene::func_v21() {
+void CMultiPlayMenuScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
 }
 
-void CMultiPlayMenuScene::func_v22() {}
+void CMultiPlayMenuScene::LoadMenuResource() {}
 
-void CMultiPlayMenuScene::func_v23() {}
+void CMultiPlayMenuScene::ReleaseMenuResource() {}
 
-void CMultiPlayMenuScene::func_v24() {}
+void CMultiPlayMenuScene::UpdateMenu() {}
 
 void CMultiPlayMenuScene::SetLinkLevelButton(s32 screen, s32 buttonId, s32 source) {
-    mUnk_23ac = screen;
-    mUnk_23b0 = buttonId;
-    mUnk_23b4 = source;
+    mLinkLevelScreen = screen;
+    mLinkLevelButtonId = buttonId;
+    mLinkLevelSource = source;
 }
 
 void CMultiPlayMenuScene::ClearLinkLevelButton() {
-    mUnk_23ac = 0;
-    mUnk_23b0 = -1;
-    mUnk_23b4 = 5;
+    mLinkLevelScreen = 0;
+    mLinkLevelButtonId = -1;
+    mLinkLevelSource = LINK_LEVEL_SOURCE_NONE;
 }
 
-s32 CMultiPlayMenuScene::func_v26() {
+s32 CMultiPlayMenuScene::GetSceneLinkLevel() {
     return 0;
 }
 
-void CMultiPlayMenuScene::func_v27(s32 nextSceneId) {
+void CMultiPlayMenuScene::RequestScene(s32 nextSceneId) {
     ClearLinkLevelButton();
-    mUnk_23a0 = nextSceneId;
+    mNextSceneId = nextSceneId;
 }
 
 void CRangerNetScene::RequestReset() {
     ClearLinkLevelButton();
-    mUnk_23a0 = -2;
+    mNextSceneId = -2;
 }
 
 void CMultiPlayMenuScene::StartSeqIfStopped(s32 groupId, s32 seqIndex) {
     if (IsSeqPlaying(seqIndex) != 0) {
         return;
     }
-    mUnk_239c->LoadSeqGroupTwin(groupId);
-    mUnk_239c->StartSeq(seqIndex, 0);
+    mSoundManager->LoadSeqGroupTwin(groupId);
+    mSoundManager->StartSeq(seqIndex, 0);
 }
 
 BOOL CMultiPlayMenuScene::IsSeqPlaying(s32 seqIndex) {
-    return mUnk_239c->IsSeqPlaying(seqIndex);
+    return mSoundManager->IsSeqPlaying(seqIndex);
 }
 
 void CMultiPlayMenuScene::StopSeq(s32 seqIndex) {
-    mUnk_239c->StopSeq(seqIndex);
+    mSoundManager->StopSeq(seqIndex);
 }
 
 void CMultiPlayMenuScene::LoadSoundGroup(s32 groupId) {
-    mUnk_239c->LoadGroup(groupId);
+    mSoundManager->LoadGroup(groupId);
 }
 
 void CMultiPlayMenuScene::StartSeqArc(s32 seqArcIndex) {
-    mUnk_239c->StartSeqArc(seqArcIndex);
+    mSoundManager->StartSeqArc(seqArcIndex);
 }
 
 void CMultiPlayMenuScene::StopSeqArc(s32 seqArcIndex) {
-    mUnk_239c->StopSeqArc(seqArcIndex, 0);
+    mSoundManager->StopSeqArc(seqArcIndex, 0);
 }
 
 BOOL CMultiPlayMenuScene::IsSceneChangeRequested() {
-    return mUnk_23a0 != -1;
+    return mNextSceneId != -1;
 }
 
 BOOL CMultiPlayMenuScene::IsResourceLoaded() {
-    return mUnk_23a8;
+    return mIsResourceLoaded;
 }
 
 void CMultiPlayMenuScene::Draw() {
-    mUnk_10.Draw();
+    mMenuManager.Draw();
 }
 
 void CMultiPlayMenuScene::func_v5() {
-    mUnk_10.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
 void CMultiPlayMenuScene::UpdateAfterVBlank(s32 a1) {
-    mUnk_10.ArrangeText();
+    mMenuManager.ArrangeText();
 }
 
-void CMultiPlayMenuScene::func_v14(s32 a1) {}
+void CMultiPlayMenuScene::OnPromptEvent(s32 event) {}
 
 void CMultiPlayMenuScene::func_v19() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
@@ -351,18 +351,18 @@ void CMultiPlayMenuScene::func_v19() {
 void CRangerNetScene::SetUsesBlackFade(s32 isBlack) {
     s32 fadeType;
 
-    fadeType = isBlack != 0 ? 1 : 2;
-    mUnk_23bc = fadeType;
+    fadeType = isBlack != 0 ? MENU_FADE_BLACK : MENU_FADE_WHITE;
+    mFadeColor = fadeType;
 }
 
 void CMultiPlayMenuScene::StartFadeIn() {
     ScreenFaders *faders;
 
-    if (mUnk_23b8 == 0) {
+    if (mUsesFade == FALSE) {
         return;
     }
     faders = &gScreenFaders;
-    if (mUnk_23bc == 1) {
+    if (mFadeColor == MENU_FADE_BLACK) {
         faders->SetMinBrightness(0);
         faders->SetMinBrightness(1);
         faders->StartFadeIn(0, 0x1e, 1);
@@ -378,12 +378,12 @@ void CMultiPlayMenuScene::StartFadeIn() {
 void CMultiPlayMenuScene::StartFadeOut() {
     ScreenFaders *faders;
 
-    mUnk_23a4 = 1;
-    if (mUnk_23b8 == 0) {
+    mIsClosing = TRUE;
+    if (mUsesFade == FALSE) {
         return;
     }
     faders = &gScreenFaders;
-    if (mUnk_23bc == 1) {
+    if (mFadeColor == MENU_FADE_BLACK) {
         faders->StartFadeOut(0, 0x1e, 1);
         faders->StartFadeOut(1, 0x1e, 1);
         return;
@@ -396,11 +396,11 @@ BOOL CMultiPlayMenuScene::IsFading() {
     return gScreenFaders.IsFading(0);
 }
 
-void CMultiPlayMenuScene::ResetGame(s32 a1) {
+void CMultiPlayMenuScene::ResetGame(s32 nextSceneId) {
     s32 color;
     u16 colorValue;
 
-    color = mUnk_23bc == 1 ? 0 : 0xffff;
+    color = mFadeColor == MENU_FADE_BLACK ? 0 : 0xffff;
     colorValue = color;
     MIi_CpuCopy16(&colorValue, (void *) HW_BG_PLTT, 2);
     MIi_CpuCopy16(&colorValue, (void *) HW_DB_BG_PLTT, 2);

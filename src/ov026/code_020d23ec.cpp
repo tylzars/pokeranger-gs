@@ -79,12 +79,12 @@ CMultiPlayQuestDictionaryScene::CMultiPlayQuestDictionaryScene()
 
 CMultiPlayQuestDictionaryScene::~CMultiPlayQuestDictionaryScene() {}
 
-void CMultiPlayQuestDictionaryScene::func_v15() {
+void CMultiPlayQuestDictionaryScene::SetGraphicsModes() {
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(3);
 }
 
-void CMultiPlayQuestDictionaryScene::func_v16() {
+void CMultiPlayQuestDictionaryScene::SetupVram() {
     GX_SetBankForTex(0);
     GX_SetBankForTexPltt(0);
     GX_SetBankForBG(3);
@@ -96,7 +96,7 @@ void CMultiPlayQuestDictionaryScene::func_v16() {
     GXS_SetOBJVRamModeChar(0x10);
 }
 
-void CMultiPlayQuestDictionaryScene::func_v18() {
+void CMultiPlayQuestDictionaryScene::SetSubBgControls() {
     s32 sizeCode;
     s32 bgKind;
 
@@ -123,22 +123,22 @@ void CMultiPlayQuestDictionaryScene::func_v18() {
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) &affine, 0x80, 0x60, 0, 0);
 }
 
-void CMultiPlayQuestDictionaryScene::func_v21() {
+void CMultiPlayQuestDictionaryScene::SetVisiblePlanes() {
     GXS_SetVisiblePlane(0x18);
 }
 
-void CMultiPlayQuestDictionaryScene::func_v22() {
+void CMultiPlayQuestDictionaryScene::LoadMenuResource() {
     COBJText *pictureText;
 
     LoadSoundGroup(0xe5);
     LoadSoundGroup(0x1fb);
     StartSeqIfStopped(0x31, 0x30);
     mListedIds = new s32 *[2];
-    mUnk_2398->FindOrLoad(0x10000ec);
-    mUnk_2398->FindOrLoad(0x10000ed);
-    mUnk_2398->FindOrLoad(0x10000ee);
-    mUnk_2398->FindOrLoad(0x10000f4);
-    mUnk_10.StartLoadMenu(0, 0x1389, 0x3000, 0x800, 0, 1, 0);
+    mMessages->FindOrLoad(0x10000ec);
+    mMessages->FindOrLoad(0x10000ed);
+    mMessages->FindOrLoad(0x10000ee);
+    mMessages->FindOrLoad(0x10000f4);
+    mMenuManager.StartLoadMenu(0, 0x1389, 0x3000, 0x800, 0, 1, 0);
     pictureText = new COBJText();
     mPictureText = pictureText;
     mPictureText->InitBoxes(0xa);
@@ -146,15 +146,15 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     gPaletteFiles.UploadRowByFileId(1, 1, 0xf, 0x1000116);
     InitLabelTextBoxes();
     InitLists();
-    mUnk_10.SetButtonPriority(0, 0x17, 1);
-    mUnk_10.SetButtonPriority(0, 0x18, 1);
-    mUnk_10.SetButtonPriority(0, 0x15, 1);
-    mUnk_10.SetButtonPriority(0, 0x16, 1);
+    mMenuManager.SetButtonPriority(0, 0x17, 1);
+    mMenuManager.SetButtonPriority(0, 0x18, 1);
+    mMenuManager.SetButtonPriority(0, 0x15, 1);
+    mMenuManager.SetButtonPriority(0, 0x16, 1);
     SetState(DICTIONARY_STATE_LIST);
-    mUnk_10.SetScrollListEnabled(0);
+    mMenuManager.SetScrollListEnabled(0);
 }
 
-void CMultiPlayQuestDictionaryScene::func_v23() {
+void CMultiPlayQuestDictionaryScene::ReleaseMenuResource() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
@@ -175,14 +175,14 @@ void CMultiPlayQuestDictionaryScene::func_v23() {
 }
 
 void CMultiPlayQuestDictionaryScene::InitLabelTextBoxes() {
-    mUnk_10.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x19, 0, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x1a, 1, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x19, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1a, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
 }
 
 void CMultiPlayQuestDictionaryScene::InitLists() {
@@ -190,19 +190,19 @@ void CMultiPlayQuestDictionaryScene::InitLists() {
     s32 entryBytes;
     s32 questBytes;
 
-    entryCount = mUnk_2398->GetMessageCount(0x10000ee) - 1;
+    entryCount = mMessages->GetMessageCount(0x10000ee) - 1;
     entryBytes = entryCount << 2;
     mEntryCount = entryCount;
     mListedIds[DICTIONARY_LIST_ENTRY] = (s32 *) AllocMemory(entryBytes, 4);
     MIi_CpuClearFast(0, mListedIds[DICTIONARY_LIST_ENTRY], entryBytes);
     CollectListedEntries();
-    mQuestCount = mUnk_2398->GetMessageCount(0x10000f4);
+    mQuestCount = mMessages->GetMessageCount(0x10000f4);
     questBytes = mQuestCount << 2;
     mListedIds[DICTIONARY_LIST_QUEST] = (s32 *) AllocMemory(questBytes, 4);
     MIi_CpuClearFast(0, mListedIds[DICTIONARY_LIST_QUEST], questBytes);
     CollectListedQuests();
-    mUnk_10.CreateScrollList(8, mListedQuestCount, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
-    mUnk_10.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
+    mMenuManager.CreateScrollList(8, mListedQuestCount, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
+    mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
 }
 
 void CMultiPlayQuestDictionaryScene::CollectListedQuests() {
@@ -244,7 +244,7 @@ void CMultiPlayQuestDictionaryScene::PrintListRow(s32 row, s32 index) {
     s32 quest;
     BOOL isQuestOpened;
 
-    mUnk_10.ClearLabelArea(0, 0xb, 0, 0, row << 4, 0xb0, 0x10);
+    mMenuManager.ClearLabelArea(0, 0xb, 0, 0, row << 4, 0xb0, 0x10);
     listKind = mListKind;
     saveData = &gSaveData;
     if (index < mListedCounts[listKind]) {
@@ -253,26 +253,27 @@ void CMultiPlayQuestDictionaryScene::PrintListRow(s32 row, s32 index) {
                 entry = mListedIds[listKind][index];
                 isEntryOpened = saveData->GetDictionaryEntryState(entry) == 2;
                 if (isEntryOpened != FALSE) {
-                    mUnk_10.QueueScreenCopy(0, row);
+                    mMenuManager.QueueScreenCopy(0, row);
                 } else {
-                    mUnk_10.QueueScreenCopy(0, row + 0x10);
+                    mMenuManager.QueueScreenCopy(0, row + 0x10);
                 }
-                mUnk_10.PrintLabelText(0, 0xb, (mUnk_2398->GetMessage(0x10000ee, entry + 1)), 0, (row << 4) + 1, 1, 0,
-                                       0);
+                mMenuManager.PrintLabelText(0, 0xb, (mMessages->GetMessage(0x10000ee, entry + 1)), 0, (row << 4) + 1, 1,
+                                            0, 0);
                 break;
             case DICTIONARY_LIST_QUEST:
                 quest = mListedIds[listKind][index];
                 isQuestOpened = saveData->GetDictionaryQuestState(quest) == 2;
                 if (isQuestOpened != FALSE) {
-                    mUnk_10.QueueScreenCopy(0, row);
+                    mMenuManager.QueueScreenCopy(0, row);
                 } else {
-                    mUnk_10.QueueScreenCopy(0, row + 0x10);
+                    mMenuManager.QueueScreenCopy(0, row + 0x10);
                 }
-                mUnk_10.PrintLabelText(0, 0xb, mUnk_2398->GetMessage(0x10000f4, quest), 0, (row << 4) + 1, 1, 0, 0);
+                mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(0x10000f4, quest), 0, (row << 4) + 1, 1, 0,
+                                            0);
                 break;
         }
     } else {
-        mUnk_10.QueueScreenCopy(0, row);
+        mMenuManager.QueueScreenCopy(0, row);
     }
 }
 
@@ -285,21 +286,21 @@ BOOL CMultiPlayQuestDictionaryScene::SetListKind(s32 listKind, s32 resetsList) {
         mListKind = listKind;
         switch (listKind) {
             case DICTIONARY_LIST_ENTRY:
-                mUnk_10.SetButtonAnimation(0, 0x17, 5);
-                mUnk_10.SetButtonAnimation(0, 0x18, 4);
+                mMenuManager.SetButtonAnimation(0, 0x17, 5);
+                mMenuManager.SetButtonAnimation(0, 0x18, 4);
                 break;
             case DICTIONARY_LIST_QUEST:
-                mUnk_10.SetButtonAnimation(0, 0x17, 4);
-                mUnk_10.SetButtonAnimation(0, 0x18, 5);
+                mMenuManager.SetButtonAnimation(0, 0x17, 4);
+                mMenuManager.SetButtonAnimation(0, 0x18, 5);
                 break;
         }
-        mUnk_10.ResetPressedId();
+        mMenuManager.ResetPressedId();
         if (resetsList != 0) {
-            mUnk_10.ResetScrollList(mListedCounts[mListKind]);
+            mMenuManager.ResetScrollList(mListedCounts[mListKind]);
             for (row = 0; row < 8; row++) {
                 PrintListRow(row, row);
             }
-            mUnk_10.SetListScrollAndRow(mSavedListScroll, mSavedListRow);
+            mMenuManager.SetListScrollAndRow(mSavedListScroll, mSavedListRow);
             mSavedListScroll = 0;
             mSavedListRow = 0;
         }
@@ -316,35 +317,35 @@ void CMultiPlayQuestDictionaryScene::PrintStateLabels() {
     state = mState;
     switch (state) {
         case DICTIONARY_STATE_LIST:
-            mUnk_10.ClearLabel(0, 0xd, 0);
-            mUnk_10.ClearLabel(0, 0xe, 0);
-            mUnk_10.ClearLabel(0, 0xf, 0);
-            mUnk_10.ClearLabel(0, 0x10, 0);
-            mUnk_10.ClearLabel(0, 0x11, 0);
-            mUnk_10.ClearLabel(0, 0x19, 0);
-            mUnk_10.ClearLabel(0, 0x1a, 0);
+            mMenuManager.ClearLabel(0, 0xd, 0);
+            mMenuManager.ClearLabel(0, 0xe, 0);
+            mMenuManager.ClearLabel(0, 0xf, 0);
+            mMenuManager.ClearLabel(0, 0x10, 0);
+            mMenuManager.ClearLabel(0, 0x11, 0);
+            mMenuManager.ClearLabel(0, 0x19, 0);
+            mMenuManager.ClearLabel(0, 0x1a, 0);
             listKind = mListKind;
             switch (listKind) {
                 default:
                     return;
                 case DICTIONARY_LIST_ENTRY:
-                    mUnk_10.PrintLabelText(0, 0x19, mUnk_2398->GetMessage(0x10000ed, 5), 0x20, 0, 3, 1, 0);
-                    mUnk_10.PrintLabelText(0, 0x1a, mUnk_2398->GetMessage(0x10000ed, 1), 0x20, 0, 7, 1, 0);
+                    mMenuManager.PrintLabelText(0, 0x19, mMessages->GetMessage(0x10000ed, 5), 0x20, 0, 3, 1, 0);
+                    mMenuManager.PrintLabelText(0, 0x1a, mMessages->GetMessage(0x10000ed, 1), 0x20, 0, 7, 1, 0);
                     return;
                 case DICTIONARY_LIST_QUEST:
-                    mUnk_10.PrintLabelText(0, 0x19, mUnk_2398->GetMessage(0x10000ed, 5), 0x20, 0, 7, 1, 0);
-                    mUnk_10.PrintLabelText(0, 0x1a, mUnk_2398->GetMessage(0x10000ed, 1), 0x20, 0, 3, 1, 0);
+                    mMenuManager.PrintLabelText(0, 0x19, mMessages->GetMessage(0x10000ed, 5), 0x20, 0, 7, 1, 0);
+                    mMenuManager.PrintLabelText(0, 0x1a, mMessages->GetMessage(0x10000ed, 1), 0x20, 0, 3, 1, 0);
                     return;
             }
             break;
         case DICTIONARY_STATE_PAGE:
-            mUnk_10.ClearLabel(0, 0xd, 0);
-            mUnk_10.ClearLabel(0, 0xb, 0);
-            mUnk_10.ClearLabel(0, 0x19, 0);
-            mUnk_10.ClearLabel(0, 0x1a, 0);
-            title = mListKind == DICTIONARY_LIST_ENTRY ? mUnk_2398->GetMessage(0x10000ee, mOpenedId + 1)
-                                                       : mUnk_2398->GetMessage(0x10000f4, mOpenedId);
-            mUnk_10.PrintLabelText(0, 0xd, title, 0x60, 0, 3, 1, 0);
+            mMenuManager.ClearLabel(0, 0xd, 0);
+            mMenuManager.ClearLabel(0, 0xb, 0);
+            mMenuManager.ClearLabel(0, 0x19, 0);
+            mMenuManager.ClearLabel(0, 0x1a, 0);
+            title = mListKind == DICTIONARY_LIST_ENTRY ? mMessages->GetMessage(0x10000ee, mOpenedId + 1)
+                                                       : mMessages->GetMessage(0x10000f4, mOpenedId);
+            mMenuManager.PrintLabelText(0, 0xd, title, 0x60, 0, 3, 1, 0);
             PrintPage();
             break;
     }
@@ -392,7 +393,7 @@ void CMultiPlayQuestDictionaryScene::Draw() {
     CMultiPlayMenuScene::Draw();
 }
 
-void CMultiPlayQuestDictionaryScene::func_v24() {
+void CMultiPlayQuestDictionaryScene::UpdateMenu() {
     if (mNeedsRedraw != FALSE) {
         if (mState == DICTIONARY_STATE_LIST) {
             GX_SetVisiblePlane(0x17);
@@ -400,7 +401,7 @@ void CMultiPlayQuestDictionaryScene::func_v24() {
             GX_SetVisiblePlane(0x18);
         }
         PrintStateLabels();
-        mUnk_10.SetButtonAnimation(0, 0, 0);
+        mMenuManager.SetButtonAnimation(0, 0, 0);
         mNeedsRedraw = FALSE;
     }
     if (mNeedsButtonLabels != FALSE) {
@@ -409,7 +410,7 @@ void CMultiPlayQuestDictionaryScene::func_v24() {
     }
     UpdateScrollList();
     if (IsMenuScreenMoving(this) == FALSE && UpdateKeyInput() == FALSE) {
-        OnButtonPressed(mUnk_10.GetPressedButtonId(1));
+        OnButtonPressed(mMenuManager.GetPressedButtonId(1));
     }
     UpdatePageButtons();
 }
@@ -417,13 +418,13 @@ void CMultiPlayQuestDictionaryScene::func_v24() {
 void CMultiPlayQuestDictionaryScene::UpdateScrollList() {
     struct Vec2 *rowToRedraw;
 
-    if (mSelectedIndexes[mListKind] != mUnk_10.GetScrollSelectedIndex()) {
-        mSelectedIndexes[mListKind] = mUnk_10.GetScrollSelectedIndex();
+    if (mSelectedIndexes[mListKind] != mMenuManager.GetScrollSelectedIndex()) {
+        mSelectedIndexes[mListKind] = mMenuManager.GetScrollSelectedIndex();
         if (mSelectedIndexes[mListKind] < 0) {
             mSelectedIndexes[mListKind] = 0;
         }
     }
-    rowToRedraw = mUnk_10.GetScrollRowToRedraw();
+    rowToRedraw = mMenuManager.GetScrollRowToRedraw();
     if (!rowToRedraw) {
         return;
     }
@@ -431,7 +432,7 @@ void CMultiPlayQuestDictionaryScene::UpdateScrollList() {
         PrintListRow(rowToRedraw->mX, rowToRedraw->mY);
         rowToRedraw->mX = -1;
         rowToRedraw->mY = -1;
-        rowToRedraw = mUnk_10.GetScrollRowToRedraw();
+        rowToRedraw = mMenuManager.GetScrollRowToRedraw();
     } while (rowToRedraw);
 }
 
@@ -486,9 +487,9 @@ BOOL CMultiPlayQuestDictionaryScene::OnButtonPressed(s32 buttonId) {
             break;
         case 0:
             StartSeqArc(0xe7);
-            mUnk_10.SetButtonAnimation(0, 0, 1);
+            mMenuManager.SetButtonAnimation(0, 0, 1);
             if (mState == DICTIONARY_STATE_LIST) {
-                func_v27(SCENE_ID_FIELD);
+                RequestScene(SCENE_ID_FIELD);
             } else {
                 SetState(DICTIONARY_STATE_LIST);
             }
@@ -525,38 +526,38 @@ void CMultiPlayQuestDictionaryScene::SetState(s32 state) {
     newState = mState;
     switch (newState) {
         case DICTIONARY_STATE_LIST:
-            mUnk_10.SetButtonVisible(0, 1, 1);
-            mUnk_10.SetButtonVisible(0, 2, 1);
-            mUnk_10.SetButtonVisible(0, 3, 1);
-            mUnk_10.SetButtonVisible(0, 4, 1);
-            mUnk_10.SetButtonVisible(0, 0x17, 1);
-            mUnk_10.SetButtonVisible(0, 0x18, 1);
-            mUnk_10.SetButtonVisible(0, 0x15, 0);
-            mUnk_10.SetButtonVisible(0, 0x16, 0);
-            mUnk_10.SetScrollListEnabled(1);
+            mMenuManager.SetButtonVisible(0, 1, 1);
+            mMenuManager.SetButtonVisible(0, 2, 1);
+            mMenuManager.SetButtonVisible(0, 3, 1);
+            mMenuManager.SetButtonVisible(0, 4, 1);
+            mMenuManager.SetButtonVisible(0, 0x17, 1);
+            mMenuManager.SetButtonVisible(0, 0x18, 1);
+            mMenuManager.SetButtonVisible(0, 0x15, 0);
+            mMenuManager.SetButtonVisible(0, 0x16, 0);
+            mMenuManager.SetScrollListEnabled(1);
             listKind = mListKind;
             if (listKind == DICTIONARY_LIST_NONE) {
                 SetListKind(DICTIONARY_LIST_ENTRY, TRUE);
-                func_v24();
+                UpdateMenu();
             } else {
                 mListKind = DICTIONARY_LIST_NONE;
                 SetListKind(listKind, TRUE);
-                mUnk_10.Update(0x1000);
+                mMenuManager.Update(0x1000);
                 UpdateScrollList();
             }
             mPageIndex = 0;
             LoadPagePicture();
             break;
         case DICTIONARY_STATE_PAGE:
-            mUnk_10.SetButtonVisible(0, 1, 0);
-            mUnk_10.SetButtonVisible(0, 2, 0);
-            mUnk_10.SetButtonVisible(0, 3, 0);
-            mUnk_10.SetButtonVisible(0, 4, 0);
-            mUnk_10.SetButtonVisible(0, 0x17, 0);
-            mUnk_10.SetButtonVisible(0, 0x18, 0);
-            mUnk_10.SetScrollListEnabled(0);
-            mSavedListScroll = mUnk_10.GetListScroll();
-            mSavedListRow = mUnk_10.GetListRow();
+            mMenuManager.SetButtonVisible(0, 1, 0);
+            mMenuManager.SetButtonVisible(0, 2, 0);
+            mMenuManager.SetButtonVisible(0, 3, 0);
+            mMenuManager.SetButtonVisible(0, 4, 0);
+            mMenuManager.SetButtonVisible(0, 0x17, 0);
+            mMenuManager.SetButtonVisible(0, 0x18, 0);
+            mMenuManager.SetScrollListEnabled(0);
+            mSavedListScroll = mMenuManager.GetListScroll();
+            mSavedListRow = mMenuManager.GetListRow();
             openedList = mListKind;
             mOpenedId = mListedIds[openedList][mSelectedIndexes[openedList]];
             SetPageRange();
@@ -591,40 +592,40 @@ void CMultiPlayQuestDictionaryScene::PrintPage() {
     char numberText[24];
     s32 pageNumber;
 
-    mUnk_10.ClearLabel(0, 0x10, 0);
-    mUnk_10.PrintLabelText(0, 0x10, mUnk_2398->GetMessage(0x10000ec, mPageIndex), 0, 0, 0xb, 0, 0);
+    mMenuManager.ClearLabel(0, 0x10, 0);
+    mMenuManager.PrintLabelText(0, 0x10, mMessages->GetMessage(0x10000ec, mPageIndex), 0, 0, 0xb, 0, 0);
     if (HasPreviousPage() != FALSE) {
-        mUnk_10.SetButtonVisible(0, 0x15, 1);
+        mMenuManager.SetButtonVisible(0, 0x15, 1);
     } else {
-        mUnk_10.SetButtonVisible(0, 0x15, 0);
+        mMenuManager.SetButtonVisible(0, 0x15, 0);
     }
     if (HasNextPage() != FALSE) {
-        mUnk_10.SetButtonVisible(0, 0x16, 1);
+        mMenuManager.SetButtonVisible(0, 0x16, 1);
     } else {
-        mUnk_10.SetButtonVisible(0, 0x16, 0);
+        mMenuManager.SetButtonVisible(0, 0x16, 0);
     }
     firstPage = mFirstPageIndex;
     pageOffset = mPageIndex - firstPage;
     pageCount = mLastPageIndex - firstPage + 1;
     pageNumber = pageOffset + 1;
-    OS_SPrintf(numberText, "%d%s%d", pageNumber, mUnk_2398->GetMessage(0x10000ed, 4), pageCount);
-    mUnk_10.ClearLabel(0, 0x11, 0);
-    mUnk_10.PrintLabelText(0, 0x11, numberText, 0x10, 0, 1, 1, 0);
+    OS_SPrintf(numberText, "%d%s%d", pageNumber, mMessages->GetMessage(0x10000ed, 4), pageCount);
+    mMenuManager.ClearLabel(0, 0x11, 0);
+    mMenuManager.PrintLabelText(0, 0x11, numberText, 0x10, 0, 1, 1, 0);
     LoadPagePicture();
     mNeedsButtonLabels = TRUE;
 }
 
 void CMultiPlayQuestDictionaryScene::PrintPageButtonLabels() {
     if (HasPreviousPage() != FALSE) {
-        mUnk_10.PrintLabelText(0, 0xe, mUnk_2398->GetMessage(0x10000ed, 2), 0x34, 0, 1, 1, 0);
+        mMenuManager.PrintLabelText(0, 0xe, mMessages->GetMessage(0x10000ed, 2), 0x34, 0, 1, 1, 0);
     } else {
-        mUnk_10.ClearLabel(0, 0xe, 0);
+        mMenuManager.ClearLabel(0, 0xe, 0);
     }
     if (HasNextPage() != FALSE) {
-        mUnk_10.PrintLabelText(0, 0xf, mUnk_2398->GetMessage(0x10000ed, 3), 0x34, 0, 1, 1, 0);
+        mMenuManager.PrintLabelText(0, 0xf, mMessages->GetMessage(0x10000ed, 3), 0x34, 0, 1, 1, 0);
         return;
     }
-    mUnk_10.ClearLabel(0, 0xf, 0);
+    mMenuManager.ClearLabel(0, 0xf, 0);
 }
 
 BOOL CMultiPlayQuestDictionaryScene::HasPreviousPage() {
@@ -640,8 +641,8 @@ void CMultiPlayQuestDictionaryScene::ShowPreviousPage() {
         return;
     }
     StartSeqArc(0xf1);
-    mUnk_10.SetButtonAnimation(0, 0x15, 3);
-    mUnk_10.SetComponentPosition(0, 0xe, 0, 0xa7);
+    mMenuManager.SetButtonAnimation(0, 0x15, 3);
+    mMenuManager.SetComponentPosition(0, 0xe, 0, 0xa7);
     mPreviousPressTimer = 5;
     mPageIndex--;
     PrintPage();
@@ -652,8 +653,8 @@ void CMultiPlayQuestDictionaryScene::ShowNextPage() {
         return;
     }
     StartSeqArc(0xf1);
-    mUnk_10.SetButtonAnimation(0, 0x16, 1);
-    mUnk_10.SetComponentPosition(0, 0xf, 0x98, 0xa7);
+    mMenuManager.SetButtonAnimation(0, 0x16, 1);
+    mMenuManager.SetComponentPosition(0, 0xf, 0x98, 0xa7);
     mNextPressTimer = 5;
     mPageIndex++;
     PrintPage();
@@ -667,16 +668,16 @@ void CMultiPlayQuestDictionaryScene::UpdatePageButtons() {
     if (previousTimer > 0) {
         mPreviousPressTimer = previousTimer - 1;
     } else {
-        mUnk_10.SetButtonAnimation(0, 0x15, 2);
-        mUnk_10.SetComponentPosition(0, 0xe, 0, 0xa6);
+        mMenuManager.SetButtonAnimation(0, 0x15, 2);
+        mMenuManager.SetComponentPosition(0, 0xe, 0, 0xa6);
     }
     nextTimer = mNextPressTimer;
     if (nextTimer > 0) {
         mNextPressTimer = nextTimer - 1;
         return;
     }
-    mUnk_10.SetButtonAnimation(0, 0x16, 0);
-    mUnk_10.SetComponentPosition(0, 0xf, 0x98, 0xa6);
+    mMenuManager.SetButtonAnimation(0, 0x16, 0);
+    mMenuManager.SetComponentPosition(0, 0xf, 0x98, 0xa6);
 }
 
 void CMultiPlayQuestDictionaryScene::LoadPagePicture() {
@@ -710,7 +711,7 @@ void CMultiPlayQuestDictionaryScene::AddPictureLabels() {
         }
         if (fileId == mPictureFileId) {
             AddPictureLabel(gDictionaryPictureLabels[offset + 1], gDictionaryPictureLabels[offset + 2],
-                            (s32) mUnk_2398->GetMessage(0x10000ed, gDictionaryPictureLabels[offset + 3]),
+                            (s32) mMessages->GetMessage(0x10000ed, gDictionaryPictureLabels[offset + 3]),
                             gDictionaryPictureLabels[offset + 4], gDictionaryPictureLabels[offset + 5]);
         }
         offset += 6;

@@ -54,146 +54,146 @@
 #include "main/code_020218b4.h"
 #include "main/scene_ids.h"
 
-extern s32 data_ov026_020e6d60;
+extern BOOL gRestoresPartnerList;
 
-extern s32 data_ov026_020e6d60;
+extern BOOL gRestoresPartnerList;
 
-CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(0), mUnk_23c4(0xc) {}
+CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(0), mState(0xc) {}
 
 CMultiPlayDeokisisCheckScene::~CMultiPlayDeokisisCheckScene() {}
 
-void CMultiPlayDeokisisCheckScene::func_v21() {
+void CMultiPlayDeokisisCheckScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0x12);
     GXS_SetVisiblePlane(0x1);
 }
 
-void CMultiPlayDeokisisCheckScene::func_v22() {
-    CMultiPlayDeokisisCheckScene *a0 = this;
-    u16 sp0;
+void CMultiPlayDeokisisCheckScene::LoadMenuResource() {
+    CMultiPlayDeokisisCheckScene *self = this;
+    u16 black;
 
-    sp0 = 0;
-    MIi_CpuCopy16(&sp0, (void *) HW_BG_PLTT, 2);
-    MIi_CpuCopy16(&sp0, (void *) HW_DB_BG_PLTT, 2);
+    black = 0;
+    MIi_CpuCopy16(&black, (void *) HW_BG_PLTT, 2);
+    MIi_CpuCopy16(&black, (void *) HW_DB_BG_PLTT, 2);
     gMessageWindow.Init(1, 0, 1);
-    a0->mUnk_2398->FindOrLoad(0x10000e8);
-    a0->mUnk_2398->FindOrLoad(0x100010e);
+    self->mMessages->FindOrLoad(0x10000e8);
+    self->mMessages->FindOrLoad(0x100010e);
     gSoundManager.func_02021c8c();
-    a0->mUnk_23c8.Unload();
-    a0->mUnk_23c8.mBg = 4;
-    a0->mUnk_23c8.LoadFile(&a0->mUnk_23c8.mCharFile, 0xb72, 0);
-    a0->mUnk_23c8.LoadFile(&a0->mUnk_23c8.mScreenFile, 0xb71, 0);
-    a0->mUnk_23c8.LoadFile(&a0->mUnk_23c8.mPaletteFile, 0xb73, 0);
+    self->mBgFiles.Unload();
+    self->mBgFiles.mBg = 4;
+    self->mBgFiles.LoadFile(&self->mBgFiles.mCharFile, 0xb72, 0);
+    self->mBgFiles.LoadFile(&self->mBgFiles.mScreenFile, 0xb71, 0);
+    self->mBgFiles.LoadFile(&self->mBgFiles.mPaletteFile, 0xb73, 0);
     DC_StoreAll();
-    a0->mUnk_23c8.UploadChars(0, 0, 0);
-    a0->mUnk_23c8.UploadScreenMap(0, 0, 0);
-    a0->mUnk_23c8.UploadPalette(0, 0, 0);
-    a0->mUnk_23c8.UnloadCharFile();
-    a0->mUnk_23c8.UnloadScreenFile();
-    a0->mUnk_23c8.UnloadPaletteFile();
+    self->mBgFiles.UploadChars(0, 0, 0);
+    self->mBgFiles.UploadScreenMap(0, 0, 0);
+    self->mBgFiles.UploadPalette(0, 0, 0);
+    self->mBgFiles.UnloadCharFile();
+    self->mBgFiles.UnloadScreenFile();
+    self->mBgFiles.UnloadPaletteFile();
     gBackupSlotBuffer.Init();
     gBackupSlotBuffer.ResetState();
     gCommuData.mUnk_126a = 0;
-    a0->func_ov026_020daad0(0);
+    self->SetState(DEOKISIS_STATE_CHECK_HEADER);
 }
 
 void CMultiPlayDeokisisCheckScene::ReleaseResource() {
-    mUnk_10.Release();
+    mMenuManager.Release();
     gMessageWindow.ReleaseMessageWindow();
-    mUnk_2398->UnloadAll();
-    func_v23();
+    mMessages->UnloadAll();
+    ReleaseMenuResource();
 }
 
-void CMultiPlayDeokisisCheckScene::func_v23() {
+void CMultiPlayDeokisisCheckScene::ReleaseMenuResource() {
     gBackupSlotBuffer.Release();
 }
 
-void CMultiPlayDeokisisCheckScene::func_v24() {
-    s32 v1;
-    void *v2;
-    MessageWindow *v3 = &gMessageWindow;
+void CMultiPlayDeokisisCheckScene::UpdateMenu() {
+    s32 result;
+    void *data;
+    MessageWindow *messageWindow = &gMessageWindow;
 
-    v3->Update();
-    switch (mUnk_23c4) {
-        case 0:
-            v1 = gBackupSlotBuffer.UpdateHeaderCheck(6);
-            if (v1 == 0) {
+    messageWindow->Update();
+    switch (mState) {
+        case DEOKISIS_STATE_CHECK_HEADER:
+            result = gBackupSlotBuffer.UpdateHeaderCheck(6);
+            if (result == 0) {
                 return;
             }
-            if (v1 == BACKUP_SLOT_RESULT_DONE) {
-                func_ov026_020daad0(1);
-            } else if (v1 == BACKUP_SLOT_RESULT_NO_DATA) {
-                func_ov026_020daad0(2);
-            } else if (v1 == BACKUP_SLOT_RESULT_BAD_CHECKSUM) {
-                func_ov026_020daad0(1);
+            if (result == BACKUP_SLOT_RESULT_DONE) {
+                SetState(DEOKISIS_STATE_LOAD);
+            } else if (result == BACKUP_SLOT_RESULT_NO_DATA) {
+                SetState(DEOKISIS_STATE_NO_DATA);
+            } else if (result == BACKUP_SLOT_RESULT_BAD_CHECKSUM) {
+                SetState(DEOKISIS_STATE_LOAD);
             } else {
-                func_ov026_020daad0(9);
+                SetState(DEOKISIS_STATE_NEXT_SCENE);
             }
             break;
-        case 1:
-            switch (gBackupSlotBuffer.LoadEncrypted(&v2)) {
+        case DEOKISIS_STATE_LOAD:
+            switch (gBackupSlotBuffer.LoadEncrypted(&data)) {
                 case 0:
                     gCommuData.mUnk_126a = 1;
-                    MI_CpuCopy8(v2, gCommuData.mUnk_1254, 0x16);
-                    func_ov026_020daad0(9);
+                    MI_CpuCopy8(data, gCommuData.mUnk_1254, 0x16);
+                    SetState(DEOKISIS_STATE_NEXT_SCENE);
                     break;
                 case 1:
-                    func_ov026_020daad0(2);
+                    SetState(DEOKISIS_STATE_NO_DATA);
                     break;
                 case 2:
                 case 3:
                 case 4:
                 default:
-                    func_ov026_020daad0(3);
+                    SetState(DEOKISIS_STATE_BAD_DATA);
                     break;
             }
             break;
-        case 2:
+        case DEOKISIS_STATE_NO_DATA:
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
-            v3->StartMessage(0x10000e8, 0xd, 0, 1, 1, 1, 1, 0);
-            func_ov026_020daad0(10);
+            messageWindow->StartMessage(0x10000e8, 0xd, 0, 1, 1, 1, 1, 0);
+            SetState(DEOKISIS_STATE_DONE);
             break;
-        case 3:
+        case DEOKISIS_STATE_BAD_DATA:
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
-            v3->StartMessage(0x100010e, 0x3b, 0, 1, 1, 1, 1, 0);
-            func_ov026_020daad0(4);
+            messageWindow->StartMessage(0x100010e, 0x3b, 0, 1, 1, 1, 1, 0);
+            SetState(DEOKISIS_STATE_WAIT_BAD_DATA);
             break;
-        case 4:
-            if (v3->IsMessageActive() != 0) {
+        case DEOKISIS_STATE_WAIT_BAD_DATA:
+            if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
-            func_ov026_020daad0(5);
+            SetState(DEOKISIS_STATE_ERASE);
             break;
-        case 5:
+        case DEOKISIS_STATE_ERASE:
             if (gBackupSlotBuffer.UpdateErase(6) == 0) {
                 return;
             }
-            func_ov026_020daad0(6);
+            SetState(DEOKISIS_STATE_ERASED);
             break;
-        case 6:
-            v3->StartMessage(0x100010e, 0x3c, 0, 1, 1, 1, 1, 0);
-            func_ov026_020daad0(7);
+        case DEOKISIS_STATE_ERASED:
+            messageWindow->StartMessage(0x100010e, 0x3c, 0, 1, 1, 1, 1, 0);
+            SetState(DEOKISIS_STATE_WAIT_ERASED);
             break;
-        case 7:
-            if (v3->IsMessageActive() != 0) {
+        case DEOKISIS_STATE_WAIT_ERASED:
+            if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
-            func_ov026_020daad0(8);
+            SetState(DEOKISIS_STATE_FADE_OUT);
             break;
-        case 8:
+        case DEOKISIS_STATE_FADE_OUT:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            func_ov026_020daad0(9);
+            SetState(DEOKISIS_STATE_NEXT_SCENE);
             break;
-        case 9:
+        case DEOKISIS_STATE_NEXT_SCENE:
             if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
-            func_v27(SCENE_ID_MULTI_PLAY_QUEST_SELECT_LEADER);
-            func_ov026_020daad0(10);
+            RequestScene(SCENE_ID_MULTI_PLAY_QUEST_SELECT_LEADER);
+            SetState(DEOKISIS_STATE_DONE);
             break;
-        case 10:
+        case DEOKISIS_STATE_DONE:
             break;
     }
 }
@@ -208,6 +208,6 @@ void CMultiPlayDeokisisCheckScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }
 
-void CMultiPlayDeokisisCheckScene::func_ov026_020daad0(s32 a1) {
-    mUnk_23c4 = a1;
+void CMultiPlayDeokisisCheckScene::SetState(s32 state) {
+    mState = state;
 }

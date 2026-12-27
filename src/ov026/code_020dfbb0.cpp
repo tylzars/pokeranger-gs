@@ -149,12 +149,12 @@ void CMultiPlayQuestFailureScene::func_ov026_020dfe38(s32 a1) {
     mUnk_23c8.func_ov026_020df85c(a1);
 }
 
-void CMultiPlayQuestFailureScene::func_v15() {
+void CMultiPlayQuestFailureScene::SetGraphicsModes() {
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
 }
 
-void CMultiPlayQuestFailureScene::func_v16() {
+void CMultiPlayQuestFailureScene::SetupVram() {
     gDisplaySystem.InitTexturePool(1);
     gDisplaySystem.InitPalettePool(0x60);
     GX_SetBankForBG(2);
@@ -166,7 +166,7 @@ void CMultiPlayQuestFailureScene::func_v16() {
     GXS_SetOBJVRamModeChar(0x10);
 }
 
-void CMultiPlayQuestFailureScene::func_v21() {
+void CMultiPlayQuestFailureScene::SetVisiblePlanes() {
     GXS_SetVisiblePlane(0x18);
 }
 
@@ -186,25 +186,25 @@ static inline BOOL func_ov026_020dff28_inline4(u32 a) {
     return a == 9;
 }
 
-void CMultiPlayQuestFailureScene::func_v22() {
+void CMultiPlayQuestFailureScene::LoadMenuResource() {
     CCommuDataManager *v1;
     s32 v2;
 
     LoadSoundGroup(0xd1);
-    mUnk_2398->FindOrLoad(0x10000f6);
-    mUnk_2398->FindOrLoad(0x10000ef);
-    mUnk_10.StartLoadMenu(1, 0x13ae, 0x3000, 0x4000, 0, 1, 0);
-    mUnk_10.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(1, 3, 2, 0x1000115, -1, -1);
+    mMessages->FindOrLoad(0x10000f6);
+    mMessages->FindOrLoad(0x10000ef);
+    mMenuManager.StartLoadMenu(1, 0x13ae, 0x3000, 0x4000, 0, 1, 0);
+    mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 3, 2, 0x1000115, -1, -1);
     v1 = gCommuDataManager;
     v2 = gCommuData.mFailReason;
     if (v2 == 0xa) {
-        mUnk_10.PrintLabelText(1, 0, mUnk_2398->GetMessage(0x10000ef, 0x1c), 0, 0, 1, 0, 0);
-        mUnk_10.PrintLabelText(1, 1, mUnk_2398->GetMessage(0x10000ef, 0x1d), 0, 0, 1, 0, 0);
+        mMenuManager.PrintLabelText(1, 0, mMessages->GetMessage(0x10000ef, 0x1c), 0, 0, 1, 0, 0);
+        mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 0x1d), 0, 0, 1, 0, 0);
     } else {
         if (v2 == 4 || v2 == 9) {
-            mUnk_10.PrintLabelText(1, 1, mUnk_2398->GetMessage(0x10000ef, 3), 0, 0, 1, 0, 0);
+            mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 3), 0, 0, 1, 0, 0);
         } else {
             s32 v3;
             char *v4;
@@ -216,7 +216,7 @@ void CMultiPlayQuestFailureScene::func_v22() {
                 v3 = v2 - 5;
             }
             v4 = v1->GetPlayerName(v3);
-            v5 = mUnk_2398->GetMessage(0x10000ef, 1);
+            v5 = mMessages->GetMessage(0x10000ef, 1);
             switch (gSaveData.GetLanguage()) {
                 case 2:
                 case 4:
@@ -227,8 +227,8 @@ void CMultiPlayQuestFailureScene::func_v22() {
                     OS_SPrintf(b1, "%s%s%s", v4, " ", v5);
                     break;
             }
-            mUnk_10.PrintLabelText(1, 0, b1, 0, 0, 1, 0, 0);
-            mUnk_10.PrintLabelText(1, 1, mUnk_2398->GetMessage(0x10000ef, 2), 0, 0, 1, 0, 0);
+            mMenuManager.PrintLabelText(1, 0, b1, 0, 0, 1, 0, 0);
+            mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 2), 0, 0, 1, 0, 0);
         }
         BOOL v6 = func_ov026_020dff28_inline(v2);
         BOOL v7 = func_ov026_020dff28_inline2(v2);
@@ -244,9 +244,9 @@ void CMultiPlayQuestFailureScene::func_v22() {
         } else if (v9) {
             v10 = 0x6a;
         }
-        mUnk_10.PrintLabelText(1, 3, mUnk_2398->GetMessage(0x10000ef, v10 + mUnk_2454), 0, 0, 1, 0, 0);
+        mMenuManager.PrintLabelText(1, 3, mMessages->GetMessage(0x10000ef, v10 + mUnk_2454), 0, 0, 1, 0, 0);
     }
-    mUnk_10.SetButtonVisible(1, 4, 0);
+    mMenuManager.SetButtonVisible(1, 4, 0);
     mUnk_23c4 = new MenuManager();
     mUnk_23c4->Init(1, 0);
     mUnk_23c8.func_ov026_020ded98(this, mUnk_23c4, 0);
@@ -310,7 +310,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     mUnk_2508 = 1;
 }
 
-void CMultiPlayQuestFailureScene::func_v23() {
+void CMultiPlayQuestFailureScene::ReleaseMenuResource() {
     s32 v1;
 
     mUnk_24b8.Release();
@@ -327,7 +327,7 @@ void CMultiPlayQuestFailureScene::func_v23() {
     }
 }
 
-void CMultiPlayQuestFailureScene::func_v24() {
+void CMultiPlayQuestFailureScene::UpdateMenu() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -404,7 +404,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
             break;
         case 8:
             mUnk_23c4->SetButtonVisible(0, 0, 1);
-            mUnk_23c4->PrintLabelText(0, 1, mUnk_2398->GetMessage(0x10000f6, 7), 0x38, 0, 1, 1, 0);
+            mUnk_23c4->PrintLabelText(0, 1, mMessages->GetMessage(0x10000f6, 7), 0x38, 0, 1, 1, 0);
             func_ov026_020e0d40(9);
             break;
         case 9:
@@ -412,7 +412,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
                 StartSeqArc(0x16f);
                 mUnk_23c4->SetButtonAnimation(0, 0, 1);
                 mUnk_23c4->SetComponentPosition(0, 1, 0x48, 0xaa);
-                func_v27(-3);
+                RequestScene(-3);
             }
             break;
     }

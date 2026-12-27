@@ -352,7 +352,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 3:
             SetUsesBlackFade(0);
             StopSeq(25);
-            func_v27(-3);
+            RequestScene(-3);
             return;
         case 4:
             RequestAction(1, 0);
@@ -1005,7 +1005,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 146:
         case 147:
             gSaveData.GetSaveValue_inline()->mChapter = action - 97;
-            func_v27(SCENE_ID_DOWNLOAD_MISSION_START);
+            RequestScene(SCENE_ID_DOWNLOAD_MISSION_START);
             return;
         case 148:
         case 149:
@@ -1437,12 +1437,12 @@ void CRangerNetScene::StopSeqArcWrapper(s32 seqArcIndex) {
     StopSeqArc(seqArcIndex);
 }
 
-void CRangerNetScene::func_v15() {
+void CRangerNetScene::SetGraphicsModes() {
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
 }
 
-void CRangerNetScene::func_v16() {
+void CRangerNetScene::SetupVram() {
     gDisplaySystem.InitTexturePool(1);
     gDisplaySystem.InitPalettePool(0x60);
     GX_SetBankForBG(2);
@@ -1454,12 +1454,12 @@ void CRangerNetScene::func_v16() {
     GXS_SetOBJVRamModeChar(0x10);
 }
 
-void CRangerNetScene::func_v21() {
+void CRangerNetScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0x1f);
     GXS_SetVisiblePlane(0x8);
 }
 
-void CRangerNetScene::func_v22() {
+void CRangerNetScene::LoadMenuResource() {
     StartSeqIfStopped(0x33, 0x32);
     LoadSoundGroup(0x113);
     LoadSoundGroup(0x114);
@@ -1468,54 +1468,54 @@ void CRangerNetScene::func_v22() {
     LoadSoundGroup(0x17d);
     LoadSoundGroup(0xe5);
     LoadSoundGroup(0x1fb);
-    mUnk_2398->FindOrLoad(0x010000f7);
-    mUnk_2398->FindOrLoad(0x010000f8);
-    mUnk_2398->FindOrLoad(0x010000f9);
-    mUnk_2398->FindOrLoad(0x010000f0);
-    mUnk_2398->FindOrLoad(0x010000f1);
-    mUnk_2398->FindOrLoad(0x0100010b);
-    mUnk_2398->FindOrLoad(0x01000041);
-    mUnk_10.StartLoadMenu(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
-    mUnk_10.StartLoadMenu(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
+    mMessages->FindOrLoad(0x010000f7);
+    mMessages->FindOrLoad(0x010000f8);
+    mMessages->FindOrLoad(0x010000f9);
+    mMessages->FindOrLoad(0x010000f0);
+    mMessages->FindOrLoad(0x010000f1);
+    mMessages->FindOrLoad(0x0100010b);
+    mMessages->FindOrLoad(0x01000041);
+    mMenuManager.StartLoadMenu(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
     InitRangerNetLabels();
     InitBlendClearAndViewport();
     for (s32 i = 0; i < 4; i++) {
-        mUnk_10.SetButtonPriority(0, i, 3);
-        mUnk_10.SetButtonPriority(0, i + 10, 3);
-        mUnk_10.SetButtonPriority(0, i + 14, 3);
-        mUnk_10.SetButtonPriority(0, i + 18, 3);
+        mMenuManager.SetButtonPriority(0, i, 3);
+        mMenuManager.SetButtonPriority(0, i + 10, 3);
+        mMenuManager.SetButtonPriority(0, i + 14, 3);
+        mMenuManager.SetButtonPriority(0, i + 18, 3);
     }
-    mUnk_10.SetButtonVisible(0, 25, 0);
+    mMenuManager.SetButtonVisible(0, 25, 0);
     ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
     struct BackupManager *backupManager = new BackupManager(1);
     mBackupManager = backupManager;
     mPromptCursor = new RangerNetPromptCursor();
-    mPromptCursor->func_ov027_020e2994(&mUnk_10);
+    mPromptCursor->func_ov027_020e2994(&mMenuManager);
     mBackButton = new RangerNetBackButton();
-    mBackButton->func_ov027_020e3768(this, &mUnk_10);
+    mBackButton->func_ov027_020e3768(this, &mMenuManager);
     mBackButton->func_ov027_020e3864();
     mButtons = new RangerNetButtonGroup();
-    mButtons->func_ov027_020e53f0(this, &mUnk_10, mUnk_2398);
+    mButtons->func_ov027_020e53f0(this, &mMenuManager, mMessages);
     mMessageWindow = new RangerNetMessageWindow();
-    mMessageWindow->func_ov027_020e2bf0(this, &mUnk_10, mUnk_2398);
+    mMessageWindow->func_ov027_020e2bf0(this, &mMenuManager, mMessages);
     mTitle = new RangerNetTitle();
-    mTitle->func_ov027_020e2ae0(&mUnk_10, mUnk_2398);
+    mTitle->func_ov027_020e2ae0(&mMenuManager, mMessages);
     mPrompt = new RangerNetPrompt();
-    mPrompt->Init(this, &mUnk_10, mUnk_2398);
+    mPrompt->Init(this, &mMenuManager, mMessages);
     mPageButtons = new RangerNetPageButtons();
-    mPageButtons->func_ov027_020e348c(this, &mUnk_10);
+    mPageButtons->func_ov027_020e348c(this, &mMenuManager);
     mInfoPanel = new RangerNetInfoPanel();
-    mInfoPanel->func_ov027_020e84f8(&mUnk_10, mUnk_2398);
+    mInfoPanel->func_ov027_020e84f8(&mMenuManager, mMessages);
     mBanner = new RangerNetBanner();
-    mBanner->Init(this, &mUnk_10);
+    mBanner->Init(this, &mMenuManager);
     mWaitAnim = new RangerNetWaitAnim();
-    mWaitAnim->Init(&mUnk_10);
+    mWaitAnim->Init(&mMenuManager);
     mConfirmButton = new RangerNetConfirmButton();
-    mConfirmButton->func_ov027_020e8294(this, &mUnk_10, mUnk_2398);
+    mConfirmButton->func_ov027_020e8294(this, &mMenuManager, mMessages);
     mMissionDownload = new UnkStruct_ov027_020e8de0(this);
     mMissionDownload->func_ov027_020e92e0();
     mWireless = new RangerNetWireless(this);
-    mSendBinSender = new SendBinSender(this, mUnk_2398);
+    mSendBinSender = new SendBinSender(this, mMessages);
     s32 checkFailure = 0;
     struct BackupSlotBuffer *slotBuffer = &gBackupSlotBuffer;
     slotBuffer->Init();
@@ -1551,7 +1551,7 @@ void CRangerNetScene::func_v22() {
     mSkipsFirstResetCheck = TRUE;
 }
 
-void CRangerNetScene::func_v23() {
+void CRangerNetScene::ReleaseMenuResource() {
     struct BackupManager *backupManager;
 
     gBackupSlotBuffer.Release();
@@ -1624,13 +1624,13 @@ void CRangerNetScene::func_v23() {
 }
 
 void CMultiPlayMenuScene::InitRangerNetLabels() {
-    mUnk_10.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x1a, 4, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x16, 0, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1a, 4, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x16, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
 }
 
 void CRangerNetScene::InitBlendClearAndViewport() {
@@ -1643,7 +1643,7 @@ static inline BOOL func_ov027_020dec64_inline() {
     return gTouchInput.GetTouchPanel()->mPressed || gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1);
 }
 
-void CRangerNetScene::func_v24() {
+void CRangerNetScene::UpdateMenu() {
     mMessageWindow->func_ov027_020e2bf8();
     if (mActions.mSize != 0) {
         u32 head;
@@ -1704,7 +1704,7 @@ void CRangerNetScene::func_v24() {
             break;
         case 7:
             if (gScreenFaders.IsFading(0) == 0) {
-                func_v23();
+                ReleaseMenuResource();
                 TP_RequestAutoSamplingStopAsync();
                 TP_WaitBusy(4);
                 TP_CheckError(4);
@@ -1814,7 +1814,7 @@ void CRangerNetScene::func_v24() {
             break;
         case 23:
             UpdateSendByKind();
-            if (mUnk_10.GetPressedButtonId(1) != 4 && func_ov027_020dec64_inline()) {
+            if (mMenuManager.GetPressedButtonId(1) != 4 && func_ov027_020dec64_inline()) {
                 RequestAction(mSendKind + 0xc0, 0);
             }
             break;
@@ -1846,7 +1846,7 @@ void CRangerNetScene::func_v24() {
             if (mIsIdleTimeoutOn != FALSE) {
                 mIdleFrames++;
             }
-            if (UpdateKeyInput() || OnButtonPressed(mUnk_10.GetPressedButtonId(1))) {
+            if (UpdateKeyInput() || OnButtonPressed(mMenuManager.GetPressedButtonId(1))) {
                 mIdleFrames = 0;
             }
         }
@@ -1924,29 +1924,29 @@ s32 CRangerNetScene::OnButtonPressed(s32 buttonId) {
 void CRangerNetScene::ShowLinkLevelButton(s32 kind) {
     switch (kind) {
         case RANGER_NET_LINK_ICON_NONE:
-            mUnk_10.SetButtonVisible(0, 0x17, 0);
-            mUnk_10.SetButtonVisible(0, 0x18, 0);
+            mMenuManager.SetButtonVisible(0, 0x17, 0);
+            mMenuManager.SetButtonVisible(0, 0x18, 0);
             ClearLinkLevelButton();
             break;
         case RANGER_NET_LINK_ICON_WCM:
-            mUnk_10.SetButtonVisible(0, 0x17, 0);
-            mUnk_10.SetButtonVisible(0, 0x18, 1);
-            SetLinkLevelButton(0, 0x18, 2);
+            mMenuManager.SetButtonVisible(0, 0x17, 0);
+            mMenuManager.SetButtonVisible(0, 0x18, 1);
+            SetLinkLevelButton(0, 0x18, LINK_LEVEL_SOURCE_WIFI);
             break;
         case RANGER_NET_LINK_ICON_WM:
-            mUnk_10.SetButtonVisible(0, 0x17, 1);
-            mUnk_10.SetButtonVisible(0, 0x18, 0);
-            SetLinkLevelButton(0, 0x17, 1);
+            mMenuManager.SetButtonVisible(0, 0x17, 1);
+            mMenuManager.SetButtonVisible(0, 0x18, 0);
+            SetLinkLevelButton(0, 0x17, LINK_LEVEL_SOURCE_WM);
             break;
         case RANGER_NET_LINK_ICON_BEACON:
-            mUnk_10.SetButtonVisible(0, 0x17, 1);
-            mUnk_10.SetButtonVisible(0, 0x18, 0);
-            SetLinkLevelButton(0, 0x17, 3);
+            mMenuManager.SetButtonVisible(0, 0x17, 1);
+            mMenuManager.SetButtonVisible(0, 0x18, 0);
+            SetLinkLevelButton(0, 0x17, LINK_LEVEL_SOURCE_SCENE);
             break;
     }
 }
 
-s32 CRangerNetScene::func_v26() {
+s32 CRangerNetScene::GetSceneLinkLevel() {
     if (mWireless->GetLinkLevel() >= 0) {
         return;
     }

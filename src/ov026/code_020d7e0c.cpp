@@ -69,1020 +69,1023 @@
 #include "ov026/code_020e606c.h"
 #include "main/scene_ids.h"
 
-CMultiPlayLevelUpScene::CMultiPlayLevelUpScene() : CMultiPlayMenuScene(1), mUnk_23c4(-1), mUnk_23c8(0) {
-    mUnk_2434 = 4;
-    mUnk_2468 = 1;
-    mUnk_246c = 0;
-    mUnk_2470 = 0;
-    mUnk_248c = 0;
-    mUnk_249c = 0;
-    mUnk_24a0 = 3;
-    mUnk_251c = 9;
-    mUnk_2520 = 0;
-    MI_CpuFill8(&mUnk_2458, 0, 8);
-    MI_CpuFill8(&mUnk_2460, 0, 8);
-    MI_CpuFill8(mUnk_2474, 0, 0xc);
-    MI_CpuFill8(mUnk_2480, 0, 0xc);
-    MI_CpuFill8(&mUnk_2490, 0, 0xc);
-    MI_CpuFill8(mUnk_24a4, 0, 0x18);
+CMultiPlayLevelUpScene::CMultiPlayLevelUpScene() : CMultiPlayMenuScene(1), mPokemonId(-1), mPartnerIndex(0) {
+    mSelectedRow = LEVEL_UP_ROW_NONE;
+    mNeedsButtonRedraw = TRUE;
+    mPointsCounter = NULL;
+    mSpentPointsCounter = NULL;
+    mPointsRemaining = 0;
+    mPrompt = NULL;
+    mPromptKind = LEVEL_UP_PROMPT_NONE;
+    mCursorIndex = LEVEL_UP_CURSOR_NONE;
+    mResetTimer = 0;
+    MI_CpuFill8(&mIsResetPressed, 0, 8);
+    MI_CpuFill8(&mDrawnResetPressed, 0, 8);
+    MI_CpuFill8(mCostCounters, 0, 0xc);
+    MI_CpuFill8(mNextLevelCounters, 0, 0xc);
+    MI_CpuFill8(&mFirstLevel, 0, 0xc);
+    MI_CpuFill8(mButtonPressTimers, 0, 0x18);
 }
 
 CMultiPlayLevelUpScene::~CMultiPlayLevelUpScene() {}
 
-extern s32 data_ov026_020e6d60;
+extern BOOL gRestoresPartnerList;
 
-void CMultiPlayLevelUpScene::func_v14(s32 a1) {
-    CMultiPlayLevelUpScene *a0 = this;
-    switch (a1) {
+void CMultiPlayLevelUpScene::OnPromptEvent(s32 event) {
+    CMultiPlayLevelUpScene *self = this;
+    switch (event) {
         case TWO_BUTTON_EVENT_FIRST_CHOSEN:
-            a0->StartSeqArc(0xef);
+            self->StartSeqArc(0xef);
             break;
         case TWO_BUTTON_EVENT_SECOND_CHOSEN:
-            a0->StartSeqArc(6);
+            self->StartSeqArc(6);
             break;
         case TWO_BUTTON_EVENT_FIRST_CLOSED:
-            if (a0->mUnk_24a0 == 0) {
-                a0->func_ov026_020da128();
-                a0->mUnk_245c = 0;
-                a0->mUnk_2468 = 1;
-                a0->func_ov026_020d915c();
-                a0->func_ov026_020d9754();
-                a0->mUnk_23cc.func_ov026_020d70c8(1, a0->mUnk_23c4);
+            if (self->mPromptKind == LEVEL_UP_PROMPT_APPLY) {
+                self->SavePointsAndLevels();
+                self->mIsApplyPressed = FALSE;
+                self->mNeedsButtonRedraw = TRUE;
+                self->RefreshValues();
+                self->PrintGuide();
+                self->mPartnerInfo.ShowPartners(1, self->mPokemonId);
                 return;
             }
-            gSaveData.SetMultiPartner(a0->mUnk_23c8);
-            s32 v5 = a0->mUnk_23cc.func_ov026_020d7c08();
-            gSaveData.GetSaveValue_inline()->mUnk_18c6 = v5;
-            data_ov026_020e6d60 = 0;
-            a0->func_v27(SCENE_ID_FIELD);
+            gSaveData.SetMultiPartner(self->mPartnerIndex);
+            s32 thirdValue = self->mPartnerInfo.GetCurrentThirdValue();
+            gSaveData.GetSaveValue_inline()->mUnk_18c6 = thirdValue;
+            gRestoresPartnerList = FALSE;
+            self->RequestScene(SCENE_ID_FIELD);
             break;
         case TWO_BUTTON_EVENT_SECOND_CLOSED:
-            if (a0->mUnk_24a0 == 0) {
-                a0->mUnk_245c = 0;
-                a0->mUnk_2468 = 1;
-                a0->func_ov026_020d9e00();
-                a0->func_ov026_020d9754();
+            if (self->mPromptKind == LEVEL_UP_PROMPT_APPLY) {
+                self->mIsApplyPressed = FALSE;
+                self->mNeedsButtonRedraw = TRUE;
+                self->RefreshBottomButtons();
+                self->PrintGuide();
                 return;
             }
-            a0->func_v27(-3);
+            self->RequestScene(-3);
             break;
     }
 }
 
-void CMultiPlayLevelUpScene::func_v21() {
+void CMultiPlayLevelUpScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0x18);
 }
 
-extern s32 data_ov026_020e6d60;
+extern BOOL gRestoresPartnerList;
 
-void CMultiPlayLevelUpScene::func_v22() {
-    CMultiPlayLevelUpScene *a0 = this;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CQuadrupleDigitCounter *v4;
-    CQuintupleDigitCounter *v5;
-    CQuintupleDigitCounter *v6;
-    CSingleDigitCounter *v7;
-    CSingleDigitCounter *v8;
-    CSingleDigitCounter *v9;
+void CMultiPlayLevelUpScene::LoadMenuResource() {
+    CMultiPlayLevelUpScene *self = this;
+    s32 pokemonId;
+    s32 i;
+    s32 buttonId;
+    CQuadrupleDigitCounter *costCounter;
+    CQuintupleDigitCounter *pointsCounter;
+    CQuintupleDigitCounter *spentCounter;
+    CSingleDigitCounter *firstCounter;
+    CSingleDigitCounter *secondCounter;
+    CSingleDigitCounter *thirdCounter;
     s32 v10;
 
-    data_ov026_020e6d70.func_ov026_020da410();
-    data_ov026_020e6d70.func_ov026_020da420(0x100011a);
-    a0->LoadSoundGroup(0xe5);
-    a0->LoadSoundGroup(0x1fb);
-    a0->StartSeqIfStopped(0x31, 0x30);
-    a0->mUnk_2398->FindOrLoad(0x10000fe);
-    a0->mUnk_10.StartLoadMenu(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
-    v1 = gSaveData.GetSceneArg(0);
-    a0->mUnk_23c4 = v1;
-    a0->mUnk_23c8 = FindMultiPartnerIndex(v1);
-    a0->func_ov026_020d8524();
-    (a0)->func_ov026_020d9424();
-    a0->func_ov026_020d9ce0();
-    a0->func_ov026_020d9a24();
-    a0->mUnk_23cc.func_ov026_020d67a0(&a0->mUnk_10, 1);
-    a0->mUnk_23cc.func_ov026_020d70c8(1, a0->mUnk_23c4);
-    a0->func_ov026_020d864c();
-    v2 = 0;
-    v3 = 0xe;
+    gPartnerListTable.NopPartnerListTable();
+    gPartnerListTable.Load(0x100011a);
+    self->LoadSoundGroup(0xe5);
+    self->LoadSoundGroup(0x1fb);
+    self->StartSeqIfStopped(0x31, 0x30);
+    self->mMessages->FindOrLoad(0x10000fe);
+    self->mMenuManager.StartLoadMenu(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
+    pokemonId = gSaveData.GetSceneArg(0);
+    self->mPokemonId = pokemonId;
+    self->mPartnerIndex = FindMultiPartnerIndex(pokemonId);
+    self->InitTextBoxes();
+    (self)->InitRowRects();
+    self->InitBottomButtonRects();
+    self->InitLevelButtonRects();
+    self->mPartnerInfo.Init(&self->mMenuManager, 1);
+    self->mPartnerInfo.ShowPartners(1, self->mPokemonId);
+    self->PrintHeadings();
+    i = 0;
+    buttonId = 0xe;
     do {
-        v4 = new CQuadrupleDigitCounter();
-        a0->mUnk_2474[v2] = v4;
-        a0->mUnk_2474[v2]->Init(&a0->mUnk_10, 0, v3, v3 + 1, v3 + 2, v3 + 3, 0xe);
-        v2++;
-        v3 += 4;
-    } while (v2 < 3);
-    v5 = new CQuintupleDigitCounter();
-    a0->mUnk_246c = v5;
-    a0->mUnk_246c->Init(&a0->mUnk_10, 0, 9, 0xa, 0xb, 0xc, 0xd, 0);
-    v6 = new CQuintupleDigitCounter();
-    a0->mUnk_2470 = v6;
-    a0->mUnk_2470->Init(&a0->mUnk_10, 0, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0xe);
-    v7 = new CSingleDigitCounter();
-    a0->mUnk_2480[0] = v7;
-    a0->mUnk_2480[0]->Init(&a0->mUnk_10, 0, 0x1b, 0);
-    v8 = new CSingleDigitCounter();
-    a0->mUnk_2480[1] = v8;
-    a0->mUnk_2480[1]->Init(&a0->mUnk_10, 0, 0x1e, 0);
-    v9 = new CSingleDigitCounter();
-    a0->mUnk_2480[2] = v9;
-    a0->mUnk_2480[2]->Init(&a0->mUnk_10, 0, 0x21, 0);
-    a0->mUnk_249c = new TwoButtonPrompt;
-    a0->mUnk_249c->Init(a0, &a0->mUnk_10, 0, 0x2a, 0x2b);
-    a0->mUnk_10.SetButtonVisible(0, 8, 0);
-    a0->func_ov026_020d90ec();
-    a0->func_ov026_020d915c();
-    a0->func_ov026_020d96e4();
-    a0->func_ov026_020d9584();
-    a0->func_ov026_020d9754();
-    a0->func_ov026_020d9e00();
-    a0->mUnk_2468 = 1;
-    data_ov026_020e6d60 = 1;
+        costCounter = new CQuadrupleDigitCounter();
+        self->mCostCounters[i] = costCounter;
+        self->mCostCounters[i]->Init(&self->mMenuManager, 0, buttonId, buttonId + 1, buttonId + 2, buttonId + 3, 0xe);
+        i++;
+        buttonId += 4;
+    } while (i < 3);
+    pointsCounter = new CQuintupleDigitCounter();
+    self->mPointsCounter = pointsCounter;
+    self->mPointsCounter->Init(&self->mMenuManager, 0, 9, 0xa, 0xb, 0xc, 0xd, 0);
+    spentCounter = new CQuintupleDigitCounter();
+    self->mSpentPointsCounter = spentCounter;
+    self->mSpentPointsCounter->Init(&self->mMenuManager, 0, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0xe);
+    firstCounter = new CSingleDigitCounter();
+    self->mNextLevelCounters[0] = firstCounter;
+    self->mNextLevelCounters[0]->Init(&self->mMenuManager, 0, 0x1b, 0);
+    secondCounter = new CSingleDigitCounter();
+    self->mNextLevelCounters[1] = secondCounter;
+    self->mNextLevelCounters[1]->Init(&self->mMenuManager, 0, 0x1e, 0);
+    thirdCounter = new CSingleDigitCounter();
+    self->mNextLevelCounters[2] = thirdCounter;
+    self->mNextLevelCounters[2]->Init(&self->mMenuManager, 0, 0x21, 0);
+    self->mPrompt = new TwoButtonPrompt;
+    self->mPrompt->Init(self, &self->mMenuManager, 0, 0x2a, 0x2b);
+    self->mMenuManager.SetButtonVisible(0, 8, 0);
+    self->LoadSavedPointsAndLevels();
+    self->RefreshValues();
+    self->ResetSelection();
+    self->RefreshRows();
+    self->PrintGuide();
+    self->RefreshBottomButtons();
+    self->mNeedsButtonRedraw = TRUE;
+    gRestoresPartnerList = TRUE;
 }
 
-void CMultiPlayLevelUpScene::func_v23() {
-    CMultiPlayLevelUpScene *a0 = this;
-    s32 v3;
+void CMultiPlayLevelUpScene::ReleaseMenuResource() {
+    CMultiPlayLevelUpScene *self = this;
+    s32 i;
     s32 v8;
 
-    if (a0->mUnk_246c) {
-        delete a0->mUnk_246c;
-        a0->mUnk_246c = 0;
+    if (self->mPointsCounter) {
+        delete self->mPointsCounter;
+        self->mPointsCounter = NULL;
     }
-    if (a0->mUnk_2470) {
-        delete a0->mUnk_2470;
-        a0->mUnk_2470 = 0;
+    if (self->mSpentPointsCounter) {
+        delete self->mSpentPointsCounter;
+        self->mSpentPointsCounter = NULL;
     }
-    for (v3 = 0; v3 < 3; v3++) {
-        if (a0->mUnk_2474[v3]) {
-            delete a0->mUnk_2474[v3];
-            a0->mUnk_2474[v3] = 0;
+    for (i = 0; i < 3; i++) {
+        if (self->mCostCounters[i]) {
+            delete self->mCostCounters[i];
+            self->mCostCounters[i] = NULL;
         }
-        if (a0->mUnk_2480[v3]) {
-            delete a0->mUnk_2480[v3];
-            a0->mUnk_2480[v3] = 0;
+        if (self->mNextLevelCounters[i]) {
+            delete self->mNextLevelCounters[i];
+            self->mNextLevelCounters[i] = NULL;
         }
     }
-    a0->mUnk_23cc.func_ov026_020d6a10();
-    if (a0->mUnk_249c != 0) {
-        delete a0->mUnk_249c;
-        a0->mUnk_249c = 0;
+    self->mPartnerInfo.Release();
+    if (self->mPrompt != NULL) {
+        delete self->mPrompt;
+        self->mPrompt = NULL;
     }
-    data_ov026_020e6d70.func_ov026_020da414();
+    gPartnerListTable.Unload();
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d8524() {
-    mUnk_10.InitLabelTextBox(0, 0x23, 0, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x24, 1, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x25, 2, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x26, 3, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x27, 4, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x28, 5, 0x1000115, -1, -1);
-    mUnk_10.InitLabelTextBox(0, 0x29, 6, 0x1000115, -1, -1);
+void CMultiPlayLevelUpScene::InitTextBoxes() {
+    mMenuManager.InitLabelTextBox(0, 0x23, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x24, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x25, 2, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x26, 3, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x27, 4, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x28, 5, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x29, 6, 0x1000115, -1, -1);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d864c() {
-    mUnk_10.PrintLabelText(0, 0x23, mUnk_2398->GetMessage(0x10000fe, 0x20), 0, 0, 3, 0, 0);
-    mUnk_10.PrintLabelText(0, 0x24, mUnk_2398->GetMessage(0x10000fe, 2), 0, 0, 0xb, 0, 0);
-    mUnk_10.PrintLabelText(0, 0x25, mUnk_2398->GetMessage(0x10000fe, 5), 0, 0, 0xb, 0, 0);
-    mUnk_10.PrintLabelText(0, 0x26, mUnk_2398->GetMessage(0x10000fe, 4), 0, 0, 0xb, 0, 0);
+void CMultiPlayLevelUpScene::PrintHeadings() {
+    mMenuManager.PrintLabelText(0, 0x23, mMessages->GetMessage(0x10000fe, 0x20), 0, 0, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(0x10000fe, 2), 0, 0, 0xb, 0, 0);
+    mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000fe, 5), 0, 0, 0xb, 0, 0);
+    mMenuManager.PrintLabelText(0, 0x26, mMessages->GetMessage(0x10000fe, 4), 0, 0, 0xb, 0, 0);
 }
 
-void CMultiPlayLevelUpScene::func_v24() {
-    CMultiPlayLevelUpScene *a0 = this;
-    s32 v1;
-    s32 v2;
+void CMultiPlayLevelUpScene::UpdateMenu() {
+    CMultiPlayLevelUpScene *self = this;
+    s32 timer;
+    s32 remaining;
 
-    if (a0->mUnk_249c->IsOpen() != FALSE) {
-        a0->mUnk_249c->Update();
+    if (self->mPrompt->IsOpen() != FALSE) {
+        self->mPrompt->Update();
     } else {
-        v1 = a0->mUnk_2520;
-        if (v1 > 0) {
-            v2 = v1 - 1;
-            a0->mUnk_2520 = v2;
-            if (v2 == 0) {
-                a0->mUnk_2458 = 0;
-                a0->mUnk_2468 = 1;
-                a0->func_ov026_020d96e4();
-                a0->func_ov026_020d90ec();
-                a0->func_ov026_020d915c();
-                a0->func_ov026_020d9754();
+        timer = self->mResetTimer;
+        if (timer > 0) {
+            remaining = timer - 1;
+            self->mResetTimer = remaining;
+            if (remaining == 0) {
+                self->mIsResetPressed = FALSE;
+                self->mNeedsButtonRedraw = TRUE;
+                self->ResetSelection();
+                self->LoadSavedPointsAndLevels();
+                self->RefreshValues();
+                self->PrintGuide();
             }
-        } else if (a0->func_ov026_020d8844() == 0 && a0->func_ov026_020d8c58(a0->mUnk_10.GetPressedButtonId(1)) == 0 &&
-                   a0->func_ov026_020d9694() == 0 && a0->func_ov026_020da01c() == 0) {
-            func_ov026_020d9bbc(a0);
+        } else if (self->UpdateKeyInput() == FALSE &&
+                   self->OnButtonPressed(self->mMenuManager.GetPressedButtonId(1)) == FALSE &&
+                   self->UpdateRowTouch() == FALSE && self->UpdateBottomButtonTouch() == FALSE) {
+            UpdateHiddenButtonTouch(self);
         }
     }
-    a0->func_ov026_020d9a88();
+    self->UpdateButtonAnims();
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
-    s32 v1;
-    CPadKey *v2;
+BOOL CMultiPlayLevelUpScene::UpdateKeyInput() {
+    BOOL isHandled;
+    CPadKey *padKey;
 
-    v1 = 1;
-    v2 = gKeyInput.GetPadKey();
-    if ((u16) (v2->mPressed & 1)) {
-        if (mUnk_251c != 9) {
-            func_ov026_020da380(mUnk_251c);
+    isHandled = TRUE;
+    padKey = gKeyInput.GetPadKey();
+    if ((u16) (padKey->mPressed & 1)) {
+        if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
+            PressCursorButton(mCursorIndex);
         }
-    } else if ((u16) (v2->mPressed & 2)) {
-        func_ov026_020d8c58(6);
-    } else if ((u16) (v2->mPressed & 0x40) || (u16) (v2->mRepeat & 0x40)) {
-        if (mUnk_2434 == 4) {
-            if (mUnk_251c != 9) {
-                mUnk_10.SetButtonVisible(0, 8, 0);
+    } else if ((u16) (padKey->mPressed & 2)) {
+        OnButtonPressed(6);
+    } else if ((u16) (padKey->mPressed & 0x40) || (u16) (padKey->mRepeat & 0x40)) {
+        if (mSelectedRow == LEVEL_UP_ROW_NONE) {
+            if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
+                mMenuManager.SetButtonVisible(0, 8, 0);
             }
-            func_ov026_020da188(4, 1);
-            func_ov026_020d9500(2, 1, 0);
-        } else if (mUnk_2434 == 1) {
-            func_ov026_020d9500(0, 1, 0);
-            if (mUnk_251c != 9) {
-                func_ov026_020da188(mUnk_251c - 2, 1);
+            SetCursor(4, 1);
+            SelectRow(2, 1, 0);
+        } else if (mSelectedRow == 1) {
+            SelectRow(0, 1, 0);
+            if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
+                SetCursor(mCursorIndex - 2, 1);
             }
-        } else if (mUnk_2434 == 2) {
-            func_ov026_020d9500(1, 1, 0);
-            if (mUnk_251c != 9) {
-                func_ov026_020da188(mUnk_251c - 2, 1);
+        } else if (mSelectedRow == 2) {
+            SelectRow(1, 1, 0);
+            if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
+                SetCursor(mCursorIndex - 2, 1);
             }
         } else {
-            v1 = 0;
+            isHandled = FALSE;
         }
-    } else if ((u16) (v2->mPressed & 0x80) || (u16) (v2->mRepeat & 0x80)) {
-        if (mUnk_2434 == 4) {
-            if (mUnk_251c == 9) {
-                func_ov026_020d9500(0, 1, 0);
+    } else if ((u16) (padKey->mPressed & 0x80) || (u16) (padKey->mRepeat & 0x80)) {
+        if (mSelectedRow == LEVEL_UP_ROW_NONE) {
+            if (mCursorIndex == LEVEL_UP_CURSOR_NONE) {
+                SelectRow(0, 1, 0);
             }
-        } else if (mUnk_2434 == 0) {
-            func_ov026_020d9500(1, 1, 0);
-            if (mUnk_251c != 9) {
-                func_ov026_020da188(mUnk_251c + 2, 1);
+        } else if (mSelectedRow == 0) {
+            SelectRow(1, 1, 0);
+            if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
+                SetCursor(mCursorIndex + 2, 1);
             }
-        } else if (mUnk_2434 == 1) {
-            func_ov026_020d9500(2, 1, 0);
-            if (mUnk_251c != 9) {
-                func_ov026_020da188(mUnk_251c + 2, 1);
+        } else if (mSelectedRow == 1) {
+            SelectRow(2, 1, 0);
+            if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
+                SetCursor(mCursorIndex + 2, 1);
             }
-        } else if (mUnk_2434 == 2) {
-            if (func_ov026_020d9dc4() != 0) {
-                func_ov026_020d96c4();
-                func_ov026_020da188(7, 1);
-                func_ov026_020d9754();
-                func_ov026_020d915c();
+        } else if (mSelectedRow == 2) {
+            if (HasSpentPoints() != FALSE) {
+                ClearSelectedRow();
+                SetCursor(LEVEL_UP_CURSOR_APPLY, 1);
+                PrintGuide();
+                RefreshValues();
             }
         } else {
-            v1 = 0;
+            isHandled = FALSE;
         }
-    } else if ((u16) (v2->mPressed & 0x20)) {
-        if (mUnk_251c == 9) {
-            if (mUnk_2434 != 4) {
-                func_ov026_020da188(mUnk_2434 * 2 + 1, v1);
+    } else if ((u16) (padKey->mPressed & 0x20)) {
+        if (mCursorIndex == LEVEL_UP_CURSOR_NONE) {
+            if (mSelectedRow != LEVEL_UP_ROW_NONE) {
+                SetCursor(mSelectedRow * 2 + 1, isHandled);
             }
-        } else if (mUnk_251c == 7) {
-            func_ov026_020da188(6, v1);
-            func_ov026_020d9754();
-        } else if (mUnk_251c == 1) {
-            func_ov026_020da188(0, v1);
-        } else if (mUnk_251c == 3) {
-            func_ov026_020da188(2, v1);
-        } else if (mUnk_251c == 5) {
-            func_ov026_020da188(4, v1);
+        } else if (mCursorIndex == LEVEL_UP_CURSOR_APPLY) {
+            SetCursor(LEVEL_UP_CURSOR_RESET, isHandled);
+            PrintGuide();
+        } else if (mCursorIndex == 1) {
+            SetCursor(0, isHandled);
+        } else if (mCursorIndex == 3) {
+            SetCursor(2, isHandled);
+        } else if (mCursorIndex == 5) {
+            SetCursor(4, isHandled);
         } else {
-            v1 = 0;
+            isHandled = FALSE;
         }
-    } else if ((u16) (v2->mPressed & 0x10)) {
-        if (mUnk_251c == 9) {
-            if (mUnk_2434 != 4) {
-                func_ov026_020da188(mUnk_2434 * 2, v1);
+    } else if ((u16) (padKey->mPressed & 0x10)) {
+        if (mCursorIndex == LEVEL_UP_CURSOR_NONE) {
+            if (mSelectedRow != LEVEL_UP_ROW_NONE) {
+                SetCursor(mSelectedRow * 2, isHandled);
             }
-        } else if (mUnk_251c == 6) {
-            func_ov026_020da188(7, v1);
-            func_ov026_020d9754();
-        } else if (mUnk_251c == 0) {
-            func_ov026_020da188(1, v1);
-        } else if (mUnk_251c == 2) {
-            func_ov026_020da188(3, v1);
-        } else if (mUnk_251c == 4) {
-            func_ov026_020da188(5, v1);
+        } else if (mCursorIndex == LEVEL_UP_CURSOR_RESET) {
+            SetCursor(LEVEL_UP_CURSOR_APPLY, isHandled);
+            PrintGuide();
+        } else if (mCursorIndex == 0) {
+            SetCursor(1, isHandled);
+        } else if (mCursorIndex == 2) {
+            SetCursor(3, isHandled);
+        } else if (mCursorIndex == 4) {
+            SetCursor(5, isHandled);
         } else {
-            v1 = 0;
+            isHandled = FALSE;
         }
     } else {
-        v1 = 0;
+        isHandled = FALSE;
     }
-    return v1;
+    return isHandled;
 }
 
-s32 data_ov026_020e6570[3] = {2, 5, 4};
+s32 gLevelUpRowMessageIds[3] = {2, 5, 4};
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
-    s32 v1;
+BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
+    BOOL isHandled;
 
-    v1 = 1;
-    switch (a1) {
+    isHandled = TRUE;
+    switch (buttonId) {
         case 6:
-            if (func_ov026_020d9dc4() == 0) {
+            if (HasSpentPoints() == FALSE) {
                 StartSeqArc(6);
-                mUnk_10.SetButtonAnimation(0, 6, 1);
-                s32 v2 = mUnk_23c8 == gSaveData.GetMultiPartnerIndex();
-                if (v2 != 0) {
-                    func_v27(-3);
+                mMenuManager.SetButtonAnimation(0, 6, 1);
+                BOOL isCurrentPartner = mPartnerIndex == gSaveData.GetMultiPartnerIndex();
+                if (isCurrentPartner != FALSE) {
+                    RequestScene(-3);
                 } else {
-                    mUnk_249c->Open();
-                    func_ov026_020d986c(1);
+                    mPrompt->Open();
+                    PrintPromptMessage(LEVEL_UP_PROMPT_PARTNER);
                 }
             }
             break;
         case 0:
-            if (func_ov026_020d98fc(0)) {
+            if (CanRaiseLevel(0)) {
                 StartSeqArc(0xe6);
-                mUnk_248c -= func_ov026_020d9c14(mUnk_2490);
-                mUnk_2490++;
-                func_ov026_020d915c();
-                mUnk_10.SetButtonAnimation(0, 0, 1);
-                mUnk_24a4[0] = 5;
+                mPointsRemaining -= GetFirstCost(mFirstLevel);
+                mFirstLevel++;
+                RefreshValues();
+                mMenuManager.SetButtonAnimation(0, 0, 1);
+                mButtonPressTimers[0] = 5;
             } else {
                 StartSeqArc(0xe1);
             }
-            func_ov026_020da188(0, 0);
-            func_ov026_020d9500(0, 0, 0);
+            SetCursor(0, 0);
+            SelectRow(0, 0, 0);
             break;
         case 1:
-            if (func_ov026_020d99a0(0)) {
+            if (CanLowerLevel(0)) {
                 StartSeqArc(0xe7);
-                mUnk_2490--;
-                mUnk_248c += func_ov026_020d9c14(mUnk_2490);
-                func_ov026_020d915c();
-                mUnk_10.SetButtonAnimation(0, 1, 3);
-                mUnk_24a4[1] = 5;
+                mFirstLevel--;
+                mPointsRemaining += GetFirstCost(mFirstLevel);
+                RefreshValues();
+                mMenuManager.SetButtonAnimation(0, 1, 3);
+                mButtonPressTimers[1] = 5;
             } else {
                 StartSeqArc(0xe1);
             }
-            func_ov026_020da188(1, 0);
-            func_ov026_020d9500(0, 0, 0);
+            SetCursor(1, 0);
+            SelectRow(0, 0, 0);
             break;
         case 2:
-            if (func_ov026_020d98fc(1)) {
+            if (CanRaiseLevel(1)) {
                 StartSeqArc(0xe6);
-                mUnk_248c -= func_ov026_020d9c58(mUnk_2494);
-                mUnk_2494++;
-                func_ov026_020d915c();
-                mUnk_10.SetButtonAnimation(0, 2, 1);
-                mUnk_24a4[2] = 5;
+                mPointsRemaining -= GetSecondCost(mSecondLevel);
+                mSecondLevel++;
+                RefreshValues();
+                mMenuManager.SetButtonAnimation(0, 2, 1);
+                mButtonPressTimers[2] = 5;
             } else {
                 StartSeqArc(0xe1);
             }
-            func_ov026_020da188(2, 0);
-            func_ov026_020d9500(1, 0, 0);
+            SetCursor(2, 0);
+            SelectRow(1, 0, 0);
             break;
         case 3:
-            if (func_ov026_020d99a0(1)) {
+            if (CanLowerLevel(1)) {
                 StartSeqArc(0xe7);
-                mUnk_2494--;
-                mUnk_248c += func_ov026_020d9c58(mUnk_2494);
-                func_ov026_020d915c();
-                mUnk_10.SetButtonAnimation(0, 3, 3);
-                mUnk_24a4[3] = 5;
+                mSecondLevel--;
+                mPointsRemaining += GetSecondCost(mSecondLevel);
+                RefreshValues();
+                mMenuManager.SetButtonAnimation(0, 3, 3);
+                mButtonPressTimers[3] = 5;
             } else {
                 StartSeqArc(0xe1);
             }
-            func_ov026_020da188(3, 0);
-            func_ov026_020d9500(1, 0, 0);
+            SetCursor(3, 0);
+            SelectRow(1, 0, 0);
             break;
         case 4:
-            if (func_ov026_020d98fc(2)) {
+            if (CanRaiseLevel(2)) {
                 StartSeqArc(0xe6);
-                mUnk_248c -= func_ov026_020d9c9c(mUnk_2498);
-                mUnk_2498++;
-                func_ov026_020d915c();
-                mUnk_10.SetButtonAnimation(0, 4, 1);
-                mUnk_24a4[4] = 5;
+                mPointsRemaining -= GetThirdCost(mThirdLevel);
+                mThirdLevel++;
+                RefreshValues();
+                mMenuManager.SetButtonAnimation(0, 4, 1);
+                mButtonPressTimers[4] = 5;
             } else {
                 StartSeqArc(0xe1);
             }
-            func_ov026_020da188(4, 0);
-            func_ov026_020d9500(2, 0, 0);
+            SetCursor(4, 0);
+            SelectRow(2, 0, 0);
             break;
         case 5:
-            if (func_ov026_020d99a0(2)) {
+            if (CanLowerLevel(2)) {
                 StartSeqArc(0xe7);
-                mUnk_2498--;
-                mUnk_248c += func_ov026_020d9c9c(mUnk_2498);
-                func_ov026_020d915c();
-                mUnk_10.SetButtonAnimation(0, 5, 3);
-                mUnk_24a4[5] = 5;
+                mThirdLevel--;
+                mPointsRemaining += GetThirdCost(mThirdLevel);
+                RefreshValues();
+                mMenuManager.SetButtonAnimation(0, 5, 3);
+                mButtonPressTimers[5] = 5;
             } else {
                 StartSeqArc(0xe1);
             }
-            func_ov026_020da188(5, 0);
-            func_ov026_020d9500(2, 0, 0);
+            SetCursor(5, 0);
+            SelectRow(2, 0, 0);
             break;
         default:
-            v1 = 0;
+            isHandled = FALSE;
             break;
     }
-    return v1;
+    return isHandled;
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d90ec() {
-    mUnk_248c =
+void CMultiPlayLevelUpScene::LoadSavedPointsAndLevels() {
+    mPointsRemaining =
         gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
-    mUnk_2490 = gSaveData.GetMultiPartnerFirstLevel(mUnk_23c8);
-    mUnk_2494 = gSaveData.GetMultiPartnerSecondLevel(mUnk_23c8);
-    mUnk_2498 = gSaveData.GetMultiPartnerThirdLevel(mUnk_23c8);
+    mFirstLevel = gSaveData.GetMultiPartnerFirstLevel(mPartnerIndex);
+    mSecondLevel = gSaveData.GetMultiPartnerSecondLevel(mPartnerIndex);
+    mThirdLevel = gSaveData.GetMultiPartnerThirdLevel(mPartnerIndex);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d915c() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    MenuManager *v10;
-    MenuManager *v11;
-    MenuManager *v12;
+void CMultiPlayLevelUpScene::RefreshValues() {
+    s32 savedPoints;
+    s32 spentPoints;
+    s32 rest;
+    s32 markX;
+    s32 previous;
+    BOOL hasSpent;
+    s32 firstLevel;
+    s32 secondLevel;
+    s32 thirdLevel;
+    MenuManager *firstMenu;
+    MenuManager *secondMenu;
+    MenuManager *thirdMenu;
 
-    v1 = gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
-    mUnk_246c->SetValue(v1, 1);
-    v2 = v1 - mUnk_248c;
-    mUnk_2470->SetValue(v2, 1);
-    v3 = v2;
-    v4 = 0xd1;
-    if (v2 > 9) {
+    savedPoints =
+        gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
+    mPointsCounter->SetValue(savedPoints, 1);
+    spentPoints = savedPoints - mPointsRemaining;
+    mSpentPointsCounter->SetValue(spentPoints, 1);
+    rest = spentPoints;
+    markX = 0xd1;
+    if (spentPoints > 9) {
         do {
-            v5 = v3;
-            v3 = v5 / 0xa;
-            v4 -= 7;
-        } while (v3 > 9);
+            previous = rest;
+            rest = previous / 0xa;
+            markX -= 7;
+        } while (rest > 9);
     }
-    v6 = v2 > 0;
-    mUnk_10.SetButtonVisible(0, 0x32, v6);
-    mUnk_10.SetComponentPosition(0, 0x32, v4, 0x2f);
-    v7 = mUnk_2490;
-    if (v7 >= 5) {
-        mUnk_2474[0]->ShowAnimation(0x18);
+    hasSpent = spentPoints > 0;
+    mMenuManager.SetButtonVisible(0, 0x32, hasSpent);
+    mMenuManager.SetComponentPosition(0, 0x32, markX, 0x2f);
+    firstLevel = mFirstLevel;
+    if (firstLevel >= 5) {
+        mCostCounters[0]->ShowAnimation(0x18);
     } else {
-        (mUnk_2474[0])->SetValue(func_ov026_020d9c14(v7), 1);
+        (mCostCounters[0])->SetValue(GetFirstCost(firstLevel), 1);
     }
-    v8 = mUnk_2494;
-    if (v8 >= 5) {
-        mUnk_2474[1]->ShowAnimation(0x18);
+    secondLevel = mSecondLevel;
+    if (secondLevel >= 5) {
+        mCostCounters[1]->ShowAnimation(0x18);
     } else {
-        (mUnk_2474[1])->SetValue(func_ov026_020d9c58(v8), 1);
+        (mCostCounters[1])->SetValue(GetSecondCost(secondLevel), 1);
     }
-    v9 = mUnk_2498;
-    if (v9 >= 5) {
-        mUnk_2474[2]->ShowAnimation(0x18);
+    thirdLevel = mThirdLevel;
+    if (thirdLevel >= 5) {
+        mCostCounters[2]->ShowAnimation(0x18);
     } else {
-        (mUnk_2474[2])->SetValue(func_ov026_020d9c9c(v9), 1);
+        (mCostCounters[2])->SetValue(GetThirdCost(thirdLevel), 1);
     }
-    v10 = &mUnk_10;
-    if (v7 >= 5) {
-        v10->SetButtonAnimation(0, 0x1a, 0xb);
-        mUnk_2480[0]->SetVisible(0);
+    firstMenu = &mMenuManager;
+    if (firstLevel >= 5) {
+        firstMenu->SetButtonAnimation(0, 0x1a, 0xb);
+        mNextLevelCounters[0]->SetVisible(0);
     } else {
-        v10->SetButtonAnimation(0, 0x1a, 0xe);
-        mUnk_2480[0]->SetVisible(1);
-        mUnk_2480[0]->SetValue(v7 + 1);
+        firstMenu->SetButtonAnimation(0, 0x1a, 0xe);
+        mNextLevelCounters[0]->SetVisible(1);
+        mNextLevelCounters[0]->SetValue(firstLevel + 1);
     }
-    v11 = &mUnk_10;
-    if (v8 >= 5) {
-        v11->SetButtonAnimation(0, 0x1d, 0xb);
-        mUnk_2480[1]->SetVisible(0);
+    secondMenu = &mMenuManager;
+    if (secondLevel >= 5) {
+        secondMenu->SetButtonAnimation(0, 0x1d, 0xb);
+        mNextLevelCounters[1]->SetVisible(0);
     } else {
-        v11->SetButtonAnimation(0, 0x1d, 0xe);
-        mUnk_2480[1]->SetVisible(1);
-        mUnk_2480[1]->SetValue(v8 + 1);
+        secondMenu->SetButtonAnimation(0, 0x1d, 0xe);
+        mNextLevelCounters[1]->SetVisible(1);
+        mNextLevelCounters[1]->SetValue(secondLevel + 1);
     }
-    v12 = &mUnk_10;
-    if (v9 >= 5) {
-        v12->SetButtonAnimation(0, 0x20, 0xb);
-        mUnk_2480[2]->SetVisible(0);
+    thirdMenu = &mMenuManager;
+    if (thirdLevel >= 5) {
+        thirdMenu->SetButtonAnimation(0, 0x20, 0xb);
+        mNextLevelCounters[2]->SetVisible(0);
     } else {
-        v12->SetButtonAnimation(0, 0x20, 0xe);
-        mUnk_2480[2]->SetVisible(1);
-        mUnk_2480[2]->SetValue(v9 + 1);
+        thirdMenu->SetButtonAnimation(0, 0x20, 0xe);
+        mNextLevelCounters[2]->SetVisible(1);
+        mNextLevelCounters[2]->SetValue(thirdLevel + 1);
     }
-    func_ov026_020d9584();
-    func_ov026_020d9e00();
-    mUnk_23cc.func_ov026_020d787c(mUnk_23c4, mUnk_2490, mUnk_2494, mUnk_2498);
+    RefreshRows();
+    RefreshBottomButtons();
+    mPartnerInfo.ShowLevels(mPokemonId, mFirstLevel, mSecondLevel, mThirdLevel);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d9424() {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+void CMultiPlayLevelUpScene::InitRowRects() {
+    s32 i __attribute__((aligned(4)));
+    s32 y;
 
-    v1 = 0;
-    v2 = 0x40;
+    i = 0;
+    y = 0x40;
     do {
-        mUnk_2404[v1].mUnk_00 = 8;
-        mUnk_2404[v1].mUnk_04 = v2;
-        mUnk_2404[v1].mUnk_08 = 0xb8;
-        mUnk_2404[v1].mUnk_0c = 0x10;
-        v1++;
-        v2 += 0x10;
-    } while (v1 < 3);
+        mRowRects[i].mUnk_00 = 8;
+        mRowRects[i].mUnk_04 = y;
+        mRowRects[i].mUnk_08 = 0xb8;
+        mRowRects[i].mUnk_0c = 0x10;
+        i++;
+        y += 0x10;
+    } while (i < 3);
 }
 
-static inline s32 inRect(u16 x, u16 y, CMultiPlayLevelUpScene *o, s32 i) {
-    if (x >= o->mUnk_2404[i].mUnk_00 && x < o->mUnk_2404[i].mUnk_00 + o->mUnk_2404[i].mUnk_08) {
-        if (y >= o->mUnk_2404[i].mUnk_04 && y < o->mUnk_2404[i].mUnk_04 + o->mUnk_2404[i].mUnk_0c) {
+static inline s32 IsInRowRect(u16 x, u16 y, CMultiPlayLevelUpScene *scene, s32 i) {
+    if (x >= scene->mRowRects[i].mUnk_00 && x < scene->mRowRects[i].mUnk_00 + scene->mRowRects[i].mUnk_08) {
+        if (y >= scene->mRowRects[i].mUnk_04 && y < scene->mRowRects[i].mUnk_04 + scene->mRowRects[i].mUnk_0c) {
             return 1;
         }
     }
     return 0;
 }
-s32 CMultiPlayLevelUpScene::func_ov026_020d9468() {
-    CTouchPanel *v1;
-    s32 v4;
+s32 CMultiPlayLevelUpScene::GetTouchedRow() {
+    CTouchPanel *panel;
+    s32 i;
 
-    v1 = gTouchInput.GetTouchPanel();
-    if (v1->mPressed != 0) {
-        s32 v2 = v1->mX;
-        s32 v3 = v1->mY;
-        for (v4 = 0; v4 < 3; v4++) {
-            if (inRect(v2, v3, this, v4)) {
-                return v4;
+    panel = gTouchInput.GetTouchPanel();
+    if (panel->mPressed != 0) {
+        s32 touchX = panel->mX;
+        s32 touchY = panel->mY;
+        for (i = 0; i < 3; i++) {
+            if (IsInRowRect(touchX, touchY, this, i)) {
+                return i;
             }
         }
     }
-    return 4;
+    return LEVEL_UP_ROW_NONE;
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d9500(s32 a1, s32 a2, s32 a3) {
-    if (a1 != mUnk_2434) {
-        mUnk_2434 = a1;
-        if (a2 != 0) {
+BOOL CMultiPlayLevelUpScene::SelectRow(s32 row, s32 playsSound, s32 movesCursor) {
+    if (row != mSelectedRow) {
+        mSelectedRow = row;
+        if (playsSound != 0) {
             StartSeqArc(0xf2);
         }
-        if (a3 != 0) {
-            func_ov026_020da188(mUnk_2434 << 1, 0);
+        if (movesCursor != 0) {
+            SetCursor(mSelectedRow << 1, 0);
         }
-        mUnk_23cc.func_ov026_020d7bb8(a1);
-        func_ov026_020d9584();
-        func_ov026_020d9754();
-        return 1;
+        mPartnerInfo.HighlightRow(row);
+        RefreshRows();
+        PrintGuide();
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-extern s32 data_ov026_020e6570[];
+extern s32 gLevelUpRowMessageIds[];
 
-void CMultiPlayLevelUpScene::func_ov026_020d9584() {
-    s32 v1;
-    s32 v4;
+void CMultiPlayLevelUpScene::RefreshRows() {
+    s32 i;
+    BOOL canRaise;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        if (v1 == mUnk_2434) {
-            mUnk_10.PrintLabelText(0, v1 + 0x24, mUnk_2398->GetMessage(0x10000fe, data_ov026_020e6570[v1]), 0, 0, 5, 0,
-                                   0);
-            mUnk_10.QueueScreenCopy(0, v1 + 4);
+    for (i = 0; i < 3; i++) {
+        if (i == mSelectedRow) {
+            mMenuManager.PrintLabelText(0, i + 0x24, mMessages->GetMessage(0x10000fe, gLevelUpRowMessageIds[i]), 0, 0,
+                                        5, 0, 0);
+            mMenuManager.QueueScreenCopy(0, i + 4);
         } else {
-            mUnk_10.PrintLabelText(0, v1 + 0x24, mUnk_2398->GetMessage(0x10000fe, data_ov026_020e6570[v1]), 0, 0, 0xb,
-                                   0, 0);
-            mUnk_10.QueueScreenCopy(0, v1 + 7);
+            mMenuManager.PrintLabelText(0, i + 0x24, mMessages->GetMessage(0x10000fe, gLevelUpRowMessageIds[i]), 0, 0,
+                                        0xb, 0, 0);
+            mMenuManager.QueueScreenCopy(0, i + 7);
         }
-        v4 = func_ov026_020d98fc(v1);
-        func_ov026_020d9714(v1, v4, func_ov026_020d99a0(v1));
+        canRaise = CanRaiseLevel(i);
+        SetRowButtonsVisible(i, canRaise, CanLowerLevel(i));
     }
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d9694() {
-    s32 v1;
+BOOL CMultiPlayLevelUpScene::UpdateRowTouch() {
+    s32 row;
 
-    v1 = func_ov026_020d9468();
-    if (v1 == 4) {
-        return 0;
+    row = GetTouchedRow();
+    if (row == LEVEL_UP_ROW_NONE) {
+        return FALSE;
     }
-    return func_ov026_020d9500(v1, 1, 1);
+    return SelectRow(row, 1, 1);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d96c4() {
-    mUnk_2434 = 4;
-    mUnk_23cc.func_ov026_020d7bb8(4);
+void CMultiPlayLevelUpScene::ClearSelectedRow() {
+    mSelectedRow = LEVEL_UP_ROW_NONE;
+    mPartnerInfo.HighlightRow(LEVEL_UP_ROW_NONE);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d96e4() {
-    func_ov026_020da188(0, 0);
-    mUnk_2434 = 0;
-    mUnk_23cc.func_ov026_020d7bb8(0);
+void CMultiPlayLevelUpScene::ResetSelection() {
+    SetCursor(0, 0);
+    mSelectedRow = 0;
+    mPartnerInfo.HighlightRow(0);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d9714(s32 a1, s32 a2, s32 a3) {
-    mUnk_10.SetButtonVisible(0, a1 << 1, a2);
-    mUnk_10.SetButtonVisible(0, (a1 << 1) + 1, a3);
+void CMultiPlayLevelUpScene::SetRowButtonsVisible(s32 row, s32 canRaise, s32 canLower) {
+    mMenuManager.SetButtonVisible(0, row << 1, canRaise);
+    mMenuManager.SetButtonVisible(0, (row << 1) + 1, canLower);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d9754() {
-    s32 v1;
-    s32 v2;
+void CMultiPlayLevelUpScene::PrintGuide() {
+    s32 row;
+    s32 cursorIndex;
 
-    mUnk_10.ClearLabel(0, 0x29, 0);
-    v1 = mUnk_2434;
-    if (v1 == 4) {
-        v2 = mUnk_251c;
-        if (v2 == 6) {
-            mUnk_10.PrintLabelText(0, 0x29, mUnk_2398->GetMessage(0x10000fe, 0x24), 0, 0, 0xb, 0, 0);
-        } else if (v2 == 7) {
-            mUnk_10.PrintLabelText(0, 0x29, mUnk_2398->GetMessage(0x10000fe, 0x25), 0, 0, 0xb, 0, 0);
-        }
-    } else {
-        mUnk_10.PrintLabelText(0, 0x29, mUnk_2398->GetMessage(0x10000fe, v1 + 0x1d), 0, 0, 0xb, 0, 0);
-    }
-    mUnk_24a0 = 3;
-}
-
-void CMultiPlayLevelUpScene::func_ov026_020d986c(s32 a1) {
-    s32 v1;
-
-    mUnk_24a0 = a1;
-    mUnk_10.ClearLabel(0, 0x29, 0);
-    v1 = -1;
-    if (a1 != 0) {
-        if (a1 == 1) {
-            v1 = 0x21;
+    mMenuManager.ClearLabel(0, 0x29, 0);
+    row = mSelectedRow;
+    if (row == LEVEL_UP_ROW_NONE) {
+        cursorIndex = mCursorIndex;
+        if (cursorIndex == LEVEL_UP_CURSOR_RESET) {
+            mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(0x10000fe, 0x24), 0, 0, 0xb, 0, 0);
+        } else if (cursorIndex == LEVEL_UP_CURSOR_APPLY) {
+            mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(0x10000fe, 0x25), 0, 0, 0xb, 0, 0);
         }
     } else {
-        v1 = 0x23;
+        mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(0x10000fe, row + 0x1d), 0, 0, 0xb, 0, 0);
     }
-    mUnk_10.PrintLabelText(0, 0x29, mUnk_2398->GetMessage(0x10000fe, v1), 0, 0, 0xb, 0, 0);
+    mPromptKind = LEVEL_UP_PROMPT_NONE;
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CMultiPlayLevelUpScene::PrintPromptMessage(s32 promptKind) {
+    s32 messageIndex;
 
-    if (a1 == 0) {
-        v1 = mUnk_2490;
-        if (v1 < 5 && func_ov026_020d9c14(v1) <= mUnk_248c) {
-            return 1;
+    mPromptKind = promptKind;
+    mMenuManager.ClearLabel(0, 0x29, 0);
+    messageIndex = -1;
+    if (promptKind != LEVEL_UP_PROMPT_APPLY) {
+        if (promptKind == LEVEL_UP_PROMPT_PARTNER) {
+            messageIndex = 0x21;
         }
-        return 0;
+    } else {
+        messageIndex = 0x23;
     }
-    if (a1 == 1) {
-        v2 = mUnk_2494;
-        if (v2 < 5 && func_ov026_020d9c58(v2) <= mUnk_248c) {
-            return 1;
+    mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(0x10000fe, messageIndex), 0, 0, 0xb, 0, 0);
+}
+
+BOOL CMultiPlayLevelUpScene::CanRaiseLevel(s32 row) {
+    s32 firstLevel;
+    s32 secondLevel;
+    s32 thirdLevel;
+
+    if (row == 0) {
+        firstLevel = mFirstLevel;
+        if (firstLevel < 5 && GetFirstCost(firstLevel) <= mPointsRemaining) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    v3 = mUnk_2498;
-    if (v3 < 5 && func_ov026_020d9c9c(v3) <= mUnk_248c) {
-        return 1;
+    if (row == 1) {
+        secondLevel = mSecondLevel;
+        if (secondLevel < 5 && GetSecondCost(secondLevel) <= mPointsRemaining) {
+            return TRUE;
+        }
+        return FALSE;
     }
-    return 0;
+    thirdLevel = mThirdLevel;
+    if (thirdLevel < 5 && GetThirdCost(thirdLevel) <= mPointsRemaining) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d99a0(s32 a1) {
-    class SaveData *v1;
+BOOL CMultiPlayLevelUpScene::CanLowerLevel(s32 row) {
+    class SaveData *saveData;
 
-    v1 = &gSaveData;
-    if (a1 == 0) {
-        return v1->GetMultiPartnerFirstLevel(mUnk_23c8) < mUnk_2490;
+    saveData = &gSaveData;
+    if (row == 0) {
+        return saveData->GetMultiPartnerFirstLevel(mPartnerIndex) < mFirstLevel;
     }
-    if (a1 == 1) {
-        return v1->GetMultiPartnerSecondLevel(mUnk_23c8) < mUnk_2494;
+    if (row == 1) {
+        return saveData->GetMultiPartnerSecondLevel(mPartnerIndex) < mSecondLevel;
     }
-    return v1->GetMultiPartnerThirdLevel(mUnk_23c8) < mUnk_2498;
+    return saveData->GetMultiPartnerThirdLevel(mPartnerIndex) < mThirdLevel;
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d9a24() {
+void CMultiPlayLevelUpScene::InitLevelButtonRects() {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        mUnk_24bc[i].mUnk_00 = i % 2 == 0 ? 0xc0 : 0xdd;
-        mUnk_24bc[i].mUnk_04 = i / 2 * 16 + 0x40;
-        mUnk_24bc[i].mUnk_08 = 0x20;
-        mUnk_24bc[i].mUnk_0c = 0x10;
+        mLevelButtonRects[i].mUnk_00 = i % 2 == 0 ? 0xc0 : 0xdd;
+        mLevelButtonRects[i].mUnk_04 = i / 2 * 16 + 0x40;
+        mLevelButtonRects[i].mUnk_08 = 0x20;
+        mLevelButtonRects[i].mUnk_0c = 0x10;
     }
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d9a88() {
-    s32 v1;
+void CMultiPlayLevelUpScene::UpdateButtonAnims() {
+    s32 i;
     s32 v2;
     s32 *v3;
     s32 v4;
 
-    for (v1 = 0; v1 < 6; v1++) {
-        if (mUnk_24a4[v1] <= 0) {
-            mUnk_10.SetButtonAnimation(0, v1, v1 % 2 == 0 ? 0 : 2);
-            mUnk_24a4[v1] = 0;
+    for (i = 0; i < 6; i++) {
+        if (mButtonPressTimers[i] <= 0) {
+            mMenuManager.SetButtonAnimation(0, i, i % 2 == 0 ? 0 : 2);
+            mButtonPressTimers[i] = 0;
         } else {
-            mUnk_24a4[v1]--;
+            mButtonPressTimers[i]--;
         }
     }
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d9b04() {
-    CTouchPanel *v1;
-    s32 v5;
-    s32 v3;
-    s32 v4;
-    s32 v2;
-    s32 v7;
+s32 CMultiPlayLevelUpScene::GetTouchedHiddenButton() {
+    CTouchPanel *panel;
+    s32 left;
+    s32 i;
+    s32 touchX;
+    s32 touchY;
+    s32 isInside;
 
-    v1 = gTouchInput.GetTouchPanel();
-    if (v1->mPressed != 0) {
-        v2 = v1->mY;
-        v3 = 0;
-        v4 = v1->mX;
-        for (; v3 < 6; v3++) {
-            v5 = mUnk_24bc[v3].mUnk_00;
-            v7 = v4 >= v5 && v4 < v5 + mUnk_24bc[v3].mUnk_08 && v2 >= mUnk_24bc[v3].mUnk_04 &&
-                 v2 < mUnk_24bc[v3].mUnk_04 + mUnk_24bc[v3].mUnk_0c;
-            if (v7 != 0 && mUnk_10.IsButtonVisible(0, v3) == 0) {
-                return v3;
+    panel = gTouchInput.GetTouchPanel();
+    if (panel->mPressed != 0) {
+        touchY = panel->mY;
+        i = 0;
+        touchX = panel->mX;
+        for (; i < 6; i++) {
+            left = mLevelButtonRects[i].mUnk_00;
+            isInside = touchX >= left && touchX < left + mLevelButtonRects[i].mUnk_08 &&
+                       touchY >= mLevelButtonRects[i].mUnk_04 &&
+                       touchY < mLevelButtonRects[i].mUnk_04 + mLevelButtonRects[i].mUnk_0c;
+            if (isInside != 0 && mMenuManager.IsButtonVisible(0, i) == 0) {
+                return i;
             }
         }
     }
     return 7;
 }
 
-s32 func_ov026_020d9bbc(CMultiPlayLevelUpScene *a0) {
-    s32 v1;
+BOOL UpdateHiddenButtonTouch(CMultiPlayLevelUpScene *scene) {
+    s32 buttonIndex;
 
-    v1 = a0->func_ov026_020d9b04();
-    if (v1 == 7) {
-        return 0;
+    buttonIndex = scene->GetTouchedHiddenButton();
+    if (buttonIndex == 7) {
+        return FALSE;
     }
-    a0->StartSeqArc(0xe1);
-    a0->func_ov026_020da188(v1, 0);
-    a0->func_ov026_020d9500(v1 / 2, 0, 0);
-    return 1;
+    scene->StartSeqArc(0xe1);
+    scene->SetCursor(buttonIndex, 0);
+    scene->SelectRow(buttonIndex / 2, 0, 0);
+    return TRUE;
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d9c14(s32 a1) {
-    struct MultiPartnerParam *v1;
+s32 CMultiPlayLevelUpScene::GetFirstCost(s32 level) {
+    struct MultiPartnerParam *partnerParam;
 
-    v1 = gMultiPartnerTable.GetEntry(mUnk_23c8);
-    if (a1 == 1) {
-        return v1->mFirstCostLevel1;
+    partnerParam = gMultiPartnerTable.GetEntry(mPartnerIndex);
+    if (level == 1) {
+        return partnerParam->mFirstCostLevel1;
     }
-    if (a1 == 2) {
-        return v1->mFirstCostLevel2;
+    if (level == 2) {
+        return partnerParam->mFirstCostLevel2;
     }
-    return a1 == 3 ? v1->mFirstCostLevel3 : v1->mFirstCostLevel4;
+    return level == 3 ? partnerParam->mFirstCostLevel3 : partnerParam->mFirstCostLevel4;
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d9c58(s32 a1) {
-    struct MultiPartnerParam *v1;
+s32 CMultiPlayLevelUpScene::GetSecondCost(s32 level) {
+    struct MultiPartnerParam *partnerParam;
 
-    v1 = gMultiPartnerTable.GetEntry(mUnk_23c8);
-    if (a1 == 1) {
-        return v1->mSecondCostLevel1;
+    partnerParam = gMultiPartnerTable.GetEntry(mPartnerIndex);
+    if (level == 1) {
+        return partnerParam->mSecondCostLevel1;
     }
-    if (a1 == 2) {
-        return v1->mSecondCostLevel2;
+    if (level == 2) {
+        return partnerParam->mSecondCostLevel2;
     }
-    return a1 == 3 ? v1->mSecondCostLevel3 : v1->mSecondCostLevel4;
+    return level == 3 ? partnerParam->mSecondCostLevel3 : partnerParam->mSecondCostLevel4;
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d9c9c(s32 a1) {
-    struct MultiPartnerParam *v1;
+s32 CMultiPlayLevelUpScene::GetThirdCost(s32 level) {
+    struct MultiPartnerParam *partnerParam;
 
-    v1 = gMultiPartnerTable.GetEntry(mUnk_23c8);
-    if (a1 == 1) {
-        return v1->mThirdCostLevel1;
+    partnerParam = gMultiPartnerTable.GetEntry(mPartnerIndex);
+    if (level == 1) {
+        return partnerParam->mThirdCostLevel1;
     }
-    if (a1 == 2) {
-        return v1->mThirdCostLevel2;
+    if (level == 2) {
+        return partnerParam->mThirdCostLevel2;
     }
-    return a1 == 3 ? v1->mThirdCostLevel3 : v1->mThirdCostLevel4;
+    return level == 3 ? partnerParam->mThirdCostLevel3 : partnerParam->mThirdCostLevel4;
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d9ce0() {
-    mUnk_2438[0].x = 0x20;
-    mUnk_2438[0].y = 0x88;
-    mUnk_2438[0].w = 0x58;
-    mUnk_2438[0].h = 0x10;
-    mUnk_2438[1].x = 0x90;
-    mUnk_2438[1].y = 0x88;
-    mUnk_2438[1].w = 0x58;
-    mUnk_2438[1].h = 0x10;
+void CMultiPlayLevelUpScene::InitBottomButtonRects() {
+    mBottomButtonRects[0].x = 0x20;
+    mBottomButtonRects[0].y = 0x88;
+    mBottomButtonRects[0].w = 0x58;
+    mBottomButtonRects[0].h = 0x10;
+    mBottomButtonRects[1].x = 0x90;
+    mBottomButtonRects[1].y = 0x88;
+    mBottomButtonRects[1].w = 0x58;
+    mBottomButtonRects[1].h = 0x10;
 }
 
-struct P9d1c {
+struct TouchPosition {
     s32 x, y;
 };
-static inline s32 in9d1c(struct P9d1c *p, struct RectS32 *r) {
-    if (p->x >= r->x && p->x < r->x + r->w) {
-        if (p->y >= r->y && p->y < r->y + r->h) {
+static inline s32 IsInBottomButtonRect(struct TouchPosition *pos, struct RectS32 *rect) {
+    if (pos->x >= rect->x && pos->x < rect->x + rect->w) {
+        if (pos->y >= rect->y && pos->y < rect->y + rect->h) {
             return 1;
         }
     }
     return 0;
 }
-s32 CMultiPlayLevelUpScene::func_ov026_020d9d1c() {
-    CTouchPanel *v1;
+s32 CMultiPlayLevelUpScene::GetTouchedBottomButton() {
+    CTouchPanel *panel;
     s32 v2;
     s32 v3;
-    s32 v4;
+    s32 i;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
 
-    if (func_ov026_020d9dc4() == 0) {
-        return 3;
+    if (HasSpentPoints() == FALSE) {
+        return LEVEL_UP_BUTTON_NONE;
     }
-    v1 = gTouchInput.GetTouchPanel();
-    if (v1->mPressed != 0) {
-        struct P9d1c pos;
-        pos.x = v1->mX;
-        pos.y = v1->mY;
-        for (v4 = 0; v4 < 2; v4++) {
-            if (in9d1c(&pos, &mUnk_2438[v4])) {
-                return v4;
+    panel = gTouchInput.GetTouchPanel();
+    if (panel->mPressed != 0) {
+        struct TouchPosition pos;
+        pos.x = panel->mX;
+        pos.y = panel->mY;
+        for (i = 0; i < 2; i++) {
+            if (IsInBottomButtonRect(&pos, &mBottomButtonRects[i])) {
+                return i;
             }
         }
     }
-    return 3;
+    return LEVEL_UP_BUTTON_NONE;
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020d9dc4() {
-    return mUnk_248c !=
+BOOL CMultiPlayLevelUpScene::HasSpentPoints() {
+    return mPointsRemaining !=
            (gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020d9e00() {
+void CMultiPlayLevelUpScene::RefreshBottomButtons() {
     s32 v1;
-    s32 v4;
+    s32 resetTextY;
     s32 v5;
     s32 v6;
     s32 v7;
-    s32 v8;
-    MenuManager *v9;
+    s32 applyTextY;
+    MenuManager *menuManager;
 
-    if (func_ov026_020d9dc4() != 0) {
+    if (HasSpentPoints() != FALSE) {
         GX_SetVisiblePlane(0x1c);
-        if (mUnk_2468 != 0 || mUnk_2458 != mUnk_2460) {
-            mUnk_10.ClearLabel(0, 0x27, 0);
-            v4 = 0;
-            if (mUnk_2458 != 0) {
-                v4++;
-                mUnk_10.QueueScreenCopy(0, 1);
+        if (mNeedsButtonRedraw != FALSE || mIsResetPressed != mDrawnResetPressed) {
+            mMenuManager.ClearLabel(0, 0x27, 0);
+            resetTextY = 0;
+            if (mIsResetPressed != FALSE) {
+                resetTextY++;
+                mMenuManager.QueueScreenCopy(0, 1);
             } else {
-                mUnk_10.QueueScreenCopy(0, 0);
+                mMenuManager.QueueScreenCopy(0, 0);
             }
-            mUnk_10.PrintLabelText(0, 0x27, mUnk_2398->GetMessage(0x10000fe, 0x22), 0x28, v4, 1, 1, 0);
-            mUnk_2460 = mUnk_2458;
+            mMenuManager.PrintLabelText(0, 0x27, mMessages->GetMessage(0x10000fe, 0x22), 0x28, resetTextY, 1, 1, 0);
+            mDrawnResetPressed = mIsResetPressed;
         }
-        if (mUnk_2468 != 0 || mUnk_245c != mUnk_2464) {
-            mUnk_10.ClearLabel(0, 0x28, 0);
-            v8 = 0;
-            v9 = &mUnk_10;
-            if (mUnk_245c != 0) {
-                v8++;
-                v9->QueueScreenCopy(0, 3);
+        if (mNeedsButtonRedraw != FALSE || mIsApplyPressed != mDrawnApplyPressed) {
+            mMenuManager.ClearLabel(0, 0x28, 0);
+            applyTextY = 0;
+            menuManager = &mMenuManager;
+            if (mIsApplyPressed != FALSE) {
+                applyTextY++;
+                menuManager->QueueScreenCopy(0, 3);
             } else {
-                v9->QueueScreenCopy(0, 2);
+                menuManager->QueueScreenCopy(0, 2);
             }
-            mUnk_10.PrintLabelText(0, 0x28, mUnk_2398->GetMessage(0x10000fe, 0x17), 0x28, v8, 1, 1, 0);
-            mUnk_2464 = mUnk_245c;
+            mMenuManager.PrintLabelText(0, 0x28, mMessages->GetMessage(0x10000fe, 0x17), 0x28, applyTextY, 1, 1, 0);
+            mDrawnApplyPressed = mIsApplyPressed;
         }
-        mUnk_10.SetButtonVisible(0, 6, 0);
-        mUnk_2468 = 0;
+        mMenuManager.SetButtonVisible(0, 6, 0);
+        mNeedsButtonRedraw = FALSE;
         return;
     }
     GX_SetVisiblePlane(0x18);
-    mUnk_10.ClearLabel(0, 0x27, 0);
-    mUnk_10.ClearLabel(0, 0x28, 0);
-    mUnk_10.SetButtonVisible(0, 6, 1);
-    mUnk_2468 = 1;
+    mMenuManager.ClearLabel(0, 0x27, 0);
+    mMenuManager.ClearLabel(0, 0x28, 0);
+    mMenuManager.SetButtonVisible(0, 6, 1);
+    mNeedsButtonRedraw = TRUE;
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020da01c() {
-    return func_ov026_020da038(func_ov026_020d9d1c());
+BOOL CMultiPlayLevelUpScene::UpdateBottomButtonTouch() {
+    return OnBottomButtonPressed(GetTouchedBottomButton());
 }
 
-s32 CMultiPlayLevelUpScene::func_ov026_020da038(s32 a1) {
-    s32 v1;
+BOOL CMultiPlayLevelUpScene::OnBottomButtonPressed(s32 button) {
+    BOOL isHandled;
 
-    v1 = 1;
-    if (a1 == 0) {
-        func_ov026_020d96c4();
-        func_ov026_020d9584();
-        func_ov026_020da188(6, 0);
-        func_ov026_020da0ac();
-    } else if (a1 != 1) {
-        v1 = 0;
+    isHandled = TRUE;
+    if (button == LEVEL_UP_BUTTON_RESET) {
+        ClearSelectedRow();
+        RefreshRows();
+        SetCursor(LEVEL_UP_CURSOR_RESET, 0);
+        PressReset();
+    } else if (button != LEVEL_UP_BUTTON_APPLY) {
+        isHandled = FALSE;
     } else {
-        func_ov026_020d96c4();
-        func_ov026_020d9584();
-        func_ov026_020da188(7, 0);
-        func_ov026_020da0e4();
+        ClearSelectedRow();
+        RefreshRows();
+        SetCursor(LEVEL_UP_CURSOR_APPLY, 0);
+        PressApply();
     }
-    return v1;
+    return isHandled;
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020da0ac() {
+void CMultiPlayLevelUpScene::PressReset() {
     StartSeqArc(0xe2);
-    mUnk_2458 = 1;
-    mUnk_2468 = 1;
-    func_ov026_020d9e00();
-    mUnk_2520 = 0xa;
+    mIsResetPressed = TRUE;
+    mNeedsButtonRedraw = TRUE;
+    RefreshBottomButtons();
+    mResetTimer = 0xa;
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020da0e4() {
+void CMultiPlayLevelUpScene::PressApply() {
     StartSeqArc(4);
-    mUnk_245c = 1;
-    mUnk_2468 = 1;
-    func_ov026_020d9e00();
-    mUnk_249c->Open();
-    func_ov026_020d986c(0);
+    mIsApplyPressed = TRUE;
+    mNeedsButtonRedraw = TRUE;
+    RefreshBottomButtons();
+    mPrompt->Open();
+    PrintPromptMessage(LEVEL_UP_PROMPT_APPLY);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020da128() {
-    func_ov026_020d96e4();
-    gSaveData.SetMultiPlayPoints(mUnk_248c);
-    gSaveData.SetMultiPartnerFirstLevel(mUnk_23c8, mUnk_2490);
-    gSaveData.SetMultiPartnerSecondLevel(mUnk_23c8, mUnk_2494);
-    gSaveData.SetMultiPartnerThirdLevel(mUnk_23c8, mUnk_2498);
+void CMultiPlayLevelUpScene::SavePointsAndLevels() {
+    ResetSelection();
+    gSaveData.SetMultiPlayPoints(mPointsRemaining);
+    gSaveData.SetMultiPartnerFirstLevel(mPartnerIndex, mFirstLevel);
+    gSaveData.SetMultiPartnerSecondLevel(mPartnerIndex, mSecondLevel);
+    gSaveData.SetMultiPartnerThirdLevel(mPartnerIndex, mThirdLevel);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020da188(s32 a1, s32 a2) {
-    if (a2 != 0) {
+void CMultiPlayLevelUpScene::SetCursor(s32 cursorIndex, s32 playsSound) {
+    if (playsSound != 0) {
         StartSeqArc(0xf2);
     }
-    mUnk_251c = a1;
-    switch (a1) {
+    mCursorIndex = cursorIndex;
+    switch (cursorIndex) {
         case 0:
-            mUnk_10.SetComponentPosition(0, 7, 0xbe, 0x3f);
-            func_ov026_020da338(0);
+            mMenuManager.SetComponentPosition(0, 7, 0xbe, 0x3f);
+            SetCursorShape(0);
             break;
         case 1:
-            mUnk_10.SetComponentPosition(0, 7, 0xdb, 0x3f);
-            func_ov026_020da338(0);
+            mMenuManager.SetComponentPosition(0, 7, 0xdb, 0x3f);
+            SetCursorShape(0);
             break;
         case 2:
-            mUnk_10.SetComponentPosition(0, 7, 0xbe, 0x4f);
-            func_ov026_020da338(0);
+            mMenuManager.SetComponentPosition(0, 7, 0xbe, 0x4f);
+            SetCursorShape(0);
             break;
         case 3:
-            mUnk_10.SetComponentPosition(0, 7, 0xdb, 0x4f);
-            func_ov026_020da338(0);
+            mMenuManager.SetComponentPosition(0, 7, 0xdb, 0x4f);
+            SetCursorShape(0);
             break;
         case 4:
-            mUnk_10.SetComponentPosition(0, 7, 0xbe, 0x5f);
-            func_ov026_020da338(0);
+            mMenuManager.SetComponentPosition(0, 7, 0xbe, 0x5f);
+            SetCursorShape(0);
             break;
         case 5:
-            mUnk_10.SetComponentPosition(0, 7, 0xdb, 0x5f);
-            func_ov026_020da338(0);
+            mMenuManager.SetComponentPosition(0, 7, 0xdb, 0x5f);
+            SetCursorShape(0);
             break;
-        case 6:
-            mUnk_10.SetComponentPosition(0, 8, 0x1d, 0x86);
-            func_ov026_020da338(1);
+        case LEVEL_UP_CURSOR_RESET:
+            mMenuManager.SetComponentPosition(0, 8, 0x1d, 0x86);
+            SetCursorShape(1);
             break;
-        case 7:
-            mUnk_10.SetComponentPosition(0, 8, 0x8d, 0x86);
-            func_ov026_020da338(1);
+        case LEVEL_UP_CURSOR_APPLY:
+            mMenuManager.SetComponentPosition(0, 8, 0x8d, 0x86);
+            SetCursorShape(1);
             break;
     }
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020da338(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CMultiPlayLevelUpScene::SetCursorShape(s32 isWide) {
+    BOOL showsWide;
+    BOOL showsSmall;
 
-    v1 = a1 == 1;
-    v2 = v1 == 0;
-    mUnk_10.SetButtonVisible(0, 7, v2);
-    mUnk_10.SetButtonVisible(0, 8, v1);
+    showsWide = isWide == 1;
+    showsSmall = showsWide == FALSE;
+    mMenuManager.SetButtonVisible(0, 7, showsSmall);
+    mMenuManager.SetButtonVisible(0, 8, showsWide);
 }
 
-void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {
-    switch (a1) {
+void CMultiPlayLevelUpScene::PressCursorButton(s32 cursorIndex) {
+    switch (cursorIndex) {
         case 0:
-            func_ov026_020d8c58(0);
+            OnButtonPressed(0);
             break;
         case 1:
-            func_ov026_020d8c58(1);
+            OnButtonPressed(1);
             break;
         case 2:
-            func_ov026_020d8c58(2);
+            OnButtonPressed(2);
             break;
         case 3:
-            func_ov026_020d8c58(3);
+            OnButtonPressed(3);
             break;
         case 4:
-            func_ov026_020d8c58(4);
+            OnButtonPressed(4);
             break;
         case 5:
-            func_ov026_020d8c58(5);
+            OnButtonPressed(5);
             break;
-        case 6:
-            (this)->func_ov026_020da038(0);
+        case LEVEL_UP_CURSOR_RESET:
+            (this)->OnBottomButtonPressed(LEVEL_UP_BUTTON_RESET);
             break;
-        case 7:
-            (this)->func_ov026_020da038(1);
+        case LEVEL_UP_CURSOR_APPLY:
+            (this)->OnBottomButtonPressed(LEVEL_UP_BUTTON_APPLY);
             break;
     }
 }

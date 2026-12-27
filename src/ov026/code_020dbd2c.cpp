@@ -67,18 +67,18 @@ CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
 
 CMultiPlayQuestSelectLeaderScene::~CMultiPlayQuestSelectLeaderScene() {}
 
-void CMultiPlayQuestSelectLeaderScene::func_v22() {
+void CMultiPlayQuestSelectLeaderScene::LoadMenuResource() {
     gBackupSlotBuffer.Init();
-    CMultiPlayQuestSelectScene::func_v22();
+    CMultiPlayQuestSelectScene::LoadMenuResource();
 }
 
-void CMultiPlayQuestSelectLeaderScene::func_v23() {
+void CMultiPlayQuestSelectLeaderScene::ReleaseMenuResource() {
     gBackupSlotBuffer.Release();
     if (mUnk_2414 != 0) {
         delete[] mUnk_2414;
         mUnk_2414 = 0;
     }
-    CMultiPlayMenuScene::func_v23();
+    CMultiPlayMenuScene::ReleaseMenuResource();
 }
 
 s32 CMultiPlayQuestSelectLeaderScene::func_v28() {
@@ -90,24 +90,24 @@ void CMultiPlayQuestSelectLeaderScene::func_v29() {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_2398->GetMessageCount(0x10000f4);
+    v1 = a0->mMessages->GetMessageCount(0x10000f4);
     a0->mUnk_2418 = v1;
     v2 = v1 << 2;
     a0->mUnk_2414 = (s32 *) AllocMemory(v2, 4);
     MIi_CpuClearFast(0, a0->mUnk_2414, v2);
     a0->func_ov026_020dc144();
-    a0->mUnk_10.CreateScrollList(7, a0->mUnk_241c, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
-    a0->mUnk_10.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
+    a0->mMenuManager.CreateScrollList(7, a0->mUnk_241c, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
+    a0->mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v30() {
-    mUnk_10.SetButtonVisible(0, 2, 1);
-    mUnk_10.SetButtonVisible(1, 0x16, 0);
+    mMenuManager.SetButtonVisible(0, 2, 1);
+    mMenuManager.SetButtonVisible(1, 0x16, 0);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v31() {
-    mUnk_10.PrintLabelText(0, 4, mUnk_2398->GetMessage(0x10000f3, 5), 0x34, 0, 3, 1, 0);
-    mUnk_10.PrintLabelText(0, 5, mUnk_2398->GetMessage(0x10000f3, 6), 0x48, 0, 1, 1, 0);
+    mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 5), 0x34, 0, 3, 1, 0);
+    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f3, 6), 0x48, 0, 1, 1, 0);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
@@ -115,7 +115,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
 
-    mUnk_10.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
+    mMenuManager.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
     if (a2 < mUnk_241c) {
         v1 = mUnk_2414[a2];
         v2 = GetMultiQuestKind(v1);
@@ -124,7 +124,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
         if (v3 != 0) {
             func_ov026_020dbcc0(v2, a1);
         }
-        mUnk_10.PrintLabelText(0, 0xa, mUnk_2398->GetMessage(0x10000f4, v1), 3, (a1 << 4) + 1, 1, 0, 0);
+        mMenuManager.PrintLabelText(0, 0xa, mMessages->GetMessage(0x10000f4, v1), 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
     func_ov026_020dbc54(8, a1);
@@ -138,7 +138,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v36() {
     const char *v1;
     CCommuDataManager *v2;
 
-    v1 = mUnk_2398->GetMessage(0x10000f4, func_v28());
+    v1 = mMessages->GetMessage(0x10000f4, func_v28());
     v2 = gCommuDataManager;
     if (!v2) {
         return;

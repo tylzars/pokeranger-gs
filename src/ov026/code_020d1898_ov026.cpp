@@ -110,8 +110,8 @@ void TwoButtonPrompt::Update() {
             s32 firstX = mMenuManager->GetComponentX(mScreen, mFirstButtonId);
             s32 secondX = mMenuManager->GetComponentX(mScreen, mSecondButtonId);
             if (firstX == -0x68 && secondX == 0x100) {
-                mScene->func_v14(mChosenButtonId == mFirstButtonId ? TWO_BUTTON_EVENT_FIRST_CLOSED
-                                                                   : TWO_BUTTON_EVENT_SECOND_CLOSED);
+                mScene->OnPromptEvent(mChosenButtonId == mFirstButtonId ? TWO_BUTTON_EVENT_FIRST_CLOSED
+                                                                        : TWO_BUTTON_EVENT_SECOND_CLOSED);
                 SetState(TWO_BUTTON_STATE_CLOSED);
             }
             break;
@@ -129,12 +129,12 @@ void TwoButtonPrompt::Choose(s32 isFirst) {
         mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
         mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x100, mSecondButtonY, 0xa);
         mChosenButtonId = mFirstButtonId;
-        mScene->func_v14(TWO_BUTTON_EVENT_FIRST_CHOSEN);
+        mScene->OnPromptEvent(TWO_BUTTON_EVENT_FIRST_CHOSEN);
     } else {
         mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 3);
         mMenuManager->StartComponentMove(mScreen, mFirstButtonId, -0x68, mFirstButtonY, 0xa);
         mChosenButtonId = mSecondButtonId;
-        mScene->func_v14(TWO_BUTTON_EVENT_SECOND_CHOSEN);
+        mScene->OnPromptEvent(TWO_BUTTON_EVENT_SECOND_CHOSEN);
     }
     SetState(TWO_BUTTON_STATE_CHOSEN);
 }
