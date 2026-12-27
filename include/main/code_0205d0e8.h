@@ -15,7 +15,7 @@ struct Unkov003_020e2fa4X {
 extern const u8 data_0209c51c[];
 extern class UnkStruct_020bd41c data_020bd41c;
 
-void func_0205d1cc(class Unk020bd32c *a0, s32 a1);
-void func_0205d234(class Unk020bd32c *a0, s32 a1, s32 a2, s32 a3);
-s32 func_0205d9e8(class Unk020bd32c *a0, u32 a1);
+void func_0205d1cc(Unk020bd32c *a0, s32 a1);
+void func_0205d234(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3);
+s32 func_0205d9e8(Unk020bd32c *a0, u32 a1);
 void func_0205da18(Unk020bd32c *a0, u32 a1, s32 a2);
