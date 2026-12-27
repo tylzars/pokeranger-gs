@@ -338,7 +338,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1730() {
 
 void CMultiPlayQuestResultScene::func_ov026_020e17d4() {
     struct Unk02010668 *v1 =
-        mUnk_23f4.func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(mUnk_23e8) + 0x6b7, 1, 0xd, 0, 0, 0, 0, 0, 0);
+        mUnk_23f4.func_0200e724(data_020bd37c.func_0205f25c(mUnk_23e8)->mUnk_00 + 0x6b7, 1, 0xd, 0, 0, 0, 0, 0, 0);
     mUnk_242c = new CActor();
     mUnk_242c->func_02010668(v1, 0);
     mUnk_242c->func_v5(1, 0);

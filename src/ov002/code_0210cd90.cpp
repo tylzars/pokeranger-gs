@@ -821,7 +821,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             p->mUnk_870 = 0x10c;
             p->func_02010968(0);
             p->func_v48(26, 0, 0, 0, 0, 7);
-            *(s32 *) ((u8 *) p + 0x928) = data_020b874c.mUnk_f58[i].mUnk_04;
+            ((UnkStruct_020f51d0 *) p)->mUnk_928 = data_020b874c.mUnk_f58[i].mUnk_04;
         }
     }
     func_ov002_0210dc4c(g);
@@ -1047,7 +1047,7 @@ CCommuFieldPartnerPokemonState *CCommuContext::func_v41(s32 a1) {
 }
 
 struct Unk02010668 *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
-    return mUnk_1e34.func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
+    return mUnk_1e34.func_0200e724(data_020bd37c.func_0205f25c(a1)->mUnk_00 + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::func_v33() {
