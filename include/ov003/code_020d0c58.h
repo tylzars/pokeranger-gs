@@ -139,7 +139,7 @@ struct Unkov003_0211e134 {
     /* 6c */ struct Unkov003_020d18d8 mUnk_6c;
     /* 84 */ struct Unkov003_020d18d8 mUnk_84[4];
     /* e4 */ s32 mUnk_e4;
-    /* e8 */ s32 mUnk_e8;
+    /* e8 */ void *mUnk_e8;
     /* ec */ s32 mUnk_ec;
 };
 
