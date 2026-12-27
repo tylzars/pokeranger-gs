@@ -199,7 +199,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     mUnk_2398->func_0200910c(0x10000f4);
     mUnk_10.func_02018354(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
     a = ((func_02062760(mUnk_23cc) << 1) * 4 << 2) + 0x5000000;
-    MIi_CpuCopy32((void *) a, (void *) 0x5000000, 0x20);
+    MIi_CpuCopy32((void *) a, (void *) HW_BG_PLTT, 0x20);
     mUnk_10.func_02016704(0, 5, 0, 0x1000115, -1, -1);
     mUnk_10.func_02016704(0, 6, 1, 0x1000115, -1, -1);
     mUnk_10.func_0201734c(0, 5, 0x28, 0x39);

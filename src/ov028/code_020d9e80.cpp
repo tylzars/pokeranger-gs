@@ -104,8 +104,8 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     data_020b4da4.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     s32 v1 = 0;
-    *(vu16 *) 0x5000000 = v1;
-    *(vu16 *) 0x5000400 = v1;
+    *(vu16 *) HW_BG_PLTT = v1;
+    *(vu16 *) HW_DB_BG_PLTT = v1;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x18);
     GXS_SetVisiblePlane(0);

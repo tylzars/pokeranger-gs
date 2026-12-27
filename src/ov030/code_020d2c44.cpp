@@ -186,7 +186,7 @@ void CSignMemoInputState::func_v5(CSignMemoContext *a1) {
     UnkStruct_0201fa34 *v1;
     CActorManage *v2;
 
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     mUnk_0c->func_0201fd58();
     mUnk_0c->func_0201fcec();
     v1 = mUnk_0c;
@@ -217,7 +217,7 @@ void CSignMemoInputState::func_v3() {
         v4 = mUnk_08;
         v5 = v3 == 1 ? v4 & ~3 : v4 | 2;
         mUnk_08 = v5;
-        *(volatile s32 *) 0x4000064 = 0x80300010 | (mUnk_c84 << 0x10);
+        reg_GX_DISPCAPCNT = 0x80300010 | (mUnk_c84 << 0x10);
         mUnk_40.func_0203ed2c();
         return;
     }

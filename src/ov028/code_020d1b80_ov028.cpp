@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "graphics_hardware_startup.h"
 #include "ov028/code_020db7a4.h"
@@ -51,11 +52,11 @@ void CDemoScene::InitGraphics() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     GXS_SetVisiblePlane(0);
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 9, 0x2f, 0x1a, 6);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1a, 6);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    if (func_0207331c((vu16 *) 0x400006c) > 0) {
+    if (func_0207331c(&reg_GX_MASTER_BRIGHT) > 0) {
         data_020b61b0.func_020225d8(0);
         data_020b61b0.func_020225d8(1);
         return;

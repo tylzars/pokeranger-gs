@@ -110,7 +110,7 @@ void CMultiPlayQuestDictionaryScene::func_v18() {
     sp8.mUnk_08 = 0;
     sp8.mUnk_00 = 0x1000;
     sp8.mUnk_0c = 0x1000;
-    G2x_SetBGyAffine_((vu16 *) 0x4001030, (const s32 *) &sp8, 0x80, 0x60, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) &sp8, 0x80, 0x60, 0, 0);
 }
 
 void CMultiPlayQuestDictionaryScene::func_v21() {

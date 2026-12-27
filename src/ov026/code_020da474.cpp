@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "unk_plain_types.h"
 #include "ov026/code_020d787c.h"
 #include "main/code_02000b98.h"
@@ -70,8 +71,8 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     u16 sp0;
 
     sp0 = 0;
-    MIi_CpuCopy16(&sp0, (void *) 0x5000000, 2);
-    MIi_CpuCopy16(&sp0, (void *) 0x5000400, 2);
+    MIi_CpuCopy16(&sp0, (void *) HW_BG_PLTT, 2);
+    MIi_CpuCopy16(&sp0, (void *) HW_DB_BG_PLTT, 2);
     data_020b4da4.Init(1, 0, 1);
     a0->mUnk_2398->func_0200910c(0x10000e8);
     a0->mUnk_2398->func_0200910c(0x100010e);

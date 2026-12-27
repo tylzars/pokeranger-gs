@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "ov030/code_020d00c0_ov030.h"
 #include "graphics_hardware_startup.h"
 #include "main/code_020096fc.h"
@@ -84,7 +85,7 @@ void CSignMemoContext::func_ov030_020d0790() {
         GX_ResetBankForSubBG();
         GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
-        *(volatile s32 *) 0x4000064 = 0x80320010;
+        reg_GX_DISPCAPCNT = 0x80320010;
         GXS_SetVisiblePlane(0x10);
         return;
     }
@@ -92,7 +93,7 @@ void CSignMemoContext::func_ov030_020d0790() {
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
-    *(volatile s32 *) 0x4000064 = 0x80330010;
+    reg_GX_DISPCAPCNT = 0x80330010;
     GXS_SetVisiblePlane(0x4);
 }
 

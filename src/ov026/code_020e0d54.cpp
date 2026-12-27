@@ -325,7 +325,7 @@ void CMultiPlayQuestResultScene::func_v23() {
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e1730() {
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     mUnk_2470.mUnk_00.mUnk_00 = 0;

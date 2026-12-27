@@ -86,14 +86,14 @@ void CDemoLogoState::func_v0(CDemoContext *param_1) {
 
     func_ov028_020d8798(1, 0x2566, 0);
     func_ov028_020d8798(1, 0x2563, 1);
-    *(vu16 *) 0x5000000 = 0x7fff;
+    *(vu16 *) HW_BG_PLTT = 0x7fff;
     param_1->mUnk_65c = 0;
     param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
     GXS_SetVisiblePlane(0x2);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x3);
     param_1->func_ov028_020d2924(1, 0, 1);
-    v1 = func_0207331c((vu16 *) 0x400006c) > 0 ? 2 : 1;
+    v1 = func_0207331c(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;
     data_020b61b0.func_020224f0(0, 0x1e, v1);
     data_020b61b0.func_020224f0(1, 0x1e, v1);
     mUnk_04 = 1;
@@ -174,7 +174,7 @@ void CDemoLogoState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
         case 6:
-            v6 = func_0207331c((vu16 *) 0x400006c);
+            v6 = func_0207331c(&reg_GX_MASTER_BRIGHT);
             if (v6 < 0) {
                 v6 = -v6;
             }

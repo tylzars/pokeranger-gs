@@ -191,7 +191,7 @@ void CDownloadMissionRestartScene::InitGraphics() {
     GX_SetBankForSubBG(4);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     GX_SetVisiblePlane(0x12);
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;

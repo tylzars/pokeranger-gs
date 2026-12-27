@@ -115,8 +115,8 @@ void CBossProduceScene::LoadResource() {
         sp20.mUnk_08 = 0;
         sp20.mUnk_00 = 0x1000;
         sp20.mUnk_0c = 0x1000;
-        G2x_SetBGyAffine_((vu16 *) 0x4000020, (const s32 *) &sp20, 0x80, 0xa0, 0, a0->mUnk_14);
-        G2x_SetBGyAffine_((vu16 *) 0x4000030, (const s32 *) &sp20, 0x80, 0xa0, 0, 0x40);
+        G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &sp20, 0x80, 0xa0, 0, a0->mUnk_14);
+        G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &sp20, 0x80, 0xa0, 0, 0x40);
         data_020b61b0.func_020225a0(0);
         data_020b61b0.func_020225a0(1);
         data_020b61b0.func_020224f0(0, 0x1e, 1);
@@ -133,7 +133,7 @@ void CBossProduceScene::LoadResource() {
     sp10.mUnk_04 = 0;
     sp10.mUnk_08 = 0;
     sp10.mUnk_0c = a0->mUnk_1c;
-    G2x_SetBGyAffine_((vu16 *) 0x4000020, (const s32 *) &sp10, 0x80, 0x60, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &sp10, 0x80, 0x60, 0, 0);
     GX_SetVisiblePlane(0xc);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);

@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "unk_plain_types.h"
 #include "ov007/code_020d00c0_ov007.h"
 #include "code_02073038.h"
@@ -654,7 +655,7 @@ s32 CSignScene::func_ov007_020d1898(s32 a1) {
     sp8.mUnk_0c = 0x1000;
     sp8.mUnk_04 = 0;
     sp8.mUnk_08 = 0;
-    G2x_SetBGyAffine_((vu16 *) 0x4000030, (const s32 *) &sp8, 0x80, 0x60, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &sp8, 0x80, 0x60, 0, 0);
     return v1;
 }
 
@@ -741,7 +742,7 @@ void CSignScene::func_ov007_020d1dd8() {
     sp14.mUnk_0c = 0x1000;
     sp14.mUnk_04 = 0;
     sp14.mUnk_08 = 0;
-    G2x_SetBGyAffine_((vu16 *) 0x4000030, (const s32 *) &sp14, 0x80, 0x60, -(v2 - 1), 0);
+    G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &sp14, 0x80, 0x60, -(v2 - 1), 0);
     for (s32 v3 = 0; v3 < 0x15; v3++) {
         s32 v4;
         if (v2 > 8) {

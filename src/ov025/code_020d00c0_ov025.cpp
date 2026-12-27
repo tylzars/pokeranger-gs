@@ -74,7 +74,7 @@ void CDoubleScreenScene::InitGraphics() {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 1, 0xf, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
@@ -170,14 +170,14 @@ void CDoubleScreenScene::func_v7(s32 a1) {
         GX_ResetBankForSubBG();
         GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
-        *(volatile s32 *) 0x4000064 = 0x80320010;
+        reg_GX_DISPCAPCNT = 0x80320010;
         GXS_SetVisiblePlane(0x10);
     } else {
         reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
         GX_ResetBankForSubOBJ();
         GX_SetBankForSubBG(4);
         GX_SetBankForLCDC(8);
-        *(volatile s32 *) 0x4000064 = 0x80330010;
+        reg_GX_DISPCAPCNT = 0x80330010;
         GXS_SetVisiblePlane(4);
     }
     v2 = mUnk_14;

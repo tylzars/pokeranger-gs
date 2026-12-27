@@ -77,7 +77,7 @@ void CPlayerSelectScene::InitGraphics() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     GX_SetVisiblePlane(0x7);
     data_020b4da4.Init(1, 1, 1);
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 3, 0xd, 0x1d, 2);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 3, 0xd, 0x1d, 2);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
@@ -86,8 +86,8 @@ void CPlayerSelectScene::InitGraphics() {
     GXS_SetVisiblePlane(2);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
-    *(vu16 *) 0x5000000 = 0;
-    *(vu16 *) 0x5000400 = 0;
+    *(vu16 *) HW_BG_PLTT = 0;
+    *(vu16 *) HW_DB_BG_PLTT = 0;
 }
 
 void CPlayerSelectScene::LoadResource() {

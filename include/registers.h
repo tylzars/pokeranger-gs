@@ -28,6 +28,7 @@
 #define reg_G2_BLDCNT (*(vu16 *) 0x04000050)
 #define reg_G2_BLDALPHA (*(vu16 *) 0x04000052)
 #define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
+#define reg_GX_DISPCAPCNT (*(vu32 *) 0x04000064)
 #define reg_GX_MASTER_BRIGHT (*(vu16 *) 0x0400006c)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_PAD_KEYINPUT (*(const vu16 *) 0x04000130)

@@ -202,8 +202,8 @@ void func_ov023_020d83c8(s32 *a0) {
                 func_ov023_020d871c(a0, v2, v4, 8, 1, 0xa, func_ov023_020d871c(a0, v2, v4, 0x19, 0xd, *a0, 0x80)))));
     delete v2;
     delete v4;
-    *(vu16 *) 0x5000000 = 0;
-    *(vu16 *) 0x5000400 = 0;
+    *(vu16 *) HW_BG_PLTT = 0;
+    *(vu16 *) HW_DB_BG_PLTT = 0;
 }
 
 void func_ov023_020d8718(s32 a0) {}

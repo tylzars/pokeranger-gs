@@ -503,11 +503,11 @@ s32 CMultiPlayTradeScene::func_ov026_020e4a28(s32 a1, s32 a2) {
                 func_ov026_020e5ae0();
             }
             GX_SetVisiblePlane(0x1f);
-            G2x_SetBlendAlpha_((vu16 *) 0x4000050, 3, 0xe, 9, 7);
+            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 3, 0xe, 9, 7);
         } else {
             func_ov026_020e5660(v5);
             GX_SetVisiblePlane(0x1d);
-            G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
         }
         func_ov026_020e38c4(a2);
     }

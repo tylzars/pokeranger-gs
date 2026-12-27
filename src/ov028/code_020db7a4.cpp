@@ -111,7 +111,7 @@ void Unkov028_020db9d8::func_ov028_020db9e4() {
     func_ov028_020dbfbc();
     func_ov028_020dc1f0();
     func_ov028_020dc33c();
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 9, 0x2f, 0x1a, 6);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1a, 6);
 }
 
 void Unkov028_020db9d8::func_ov028_020dba64() {

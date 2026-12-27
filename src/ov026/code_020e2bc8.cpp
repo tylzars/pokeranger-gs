@@ -122,7 +122,7 @@ void CMultiPlaySealInfo::func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s3
     func_ov026_020e3294();
     func_ov026_020e335c();
     func_ov026_020e34a8();
-    G2x_SetBlendAlpha_((vu16 *) 0x4001050, 5, 0xe, 9, 7);
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 5, 0xe, 9, 7);
     mUnk_b0 = 1;
 }
 

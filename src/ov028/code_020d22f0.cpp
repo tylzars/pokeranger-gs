@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "graphics_hardware_startup.h"
 #include "code_0208d024.h"
@@ -146,7 +147,7 @@ void CDemoContext::func_ov028_020d2674() {
         GX_ResetBankForSubBG();
         GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
-        *(volatile s32 *) 0x4000064 = 0x80320010;
+        reg_GX_DISPCAPCNT = 0x80320010;
         GXS_SetVisiblePlane(0x10);
         return;
     }
@@ -154,7 +155,7 @@ void CDemoContext::func_ov028_020d2674() {
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
-    *(volatile s32 *) 0x4000064 = 0x80330010;
+    reg_GX_DISPCAPCNT = 0x80330010;
     GXS_SetVisiblePlane(0x4);
 }
 
