@@ -11,10 +11,10 @@ extern ScanParam gWhScanParam;
 extern WMBssDesc gWhBssDesc __attribute__((aligned(32)));
 extern WMDataSharing gWhKeySharing;
 
-s32 WhEndParentKeyShareAndMp(void);
-s32 WhEndParentMpTwin(void);
+BOOL WhEndParentKeyShareAndMp(void);
+BOOL WhEndParentMpTwin(void);
 void WhEndParentMpCallbackTwin(WirelessMessage *message);
-s32 WhEndParentTwin(void);
+BOOL WhEndParentTwin(void);
 void WhEndParentCallbackTwin(WirelessMessage *message);
-s32 WhStartScanForParent(void (*callback)(WMBssDesc *), struct UnkU16x3 *bssid, s32 channel);
-s32 WhStartScan(void);
+BOOL WhStartScanForParent(void (*callback)(WMBssDesc *), struct UnkU16x3 *bssid, s32 channel);
+BOOL WhStartScan(void);

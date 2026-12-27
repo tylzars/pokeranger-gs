@@ -140,7 +140,7 @@ void WhSetErrorTwin(int errorCode) {
     }
 }
 
-s32 WhSetParentParamTwin(void) {
+BOOL WhSetParentParamTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
@@ -175,7 +175,7 @@ void WhSetParentParamCallbackTwin(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 WhSetParentWepKey(void) {
+BOOL WhSetParentWepKey(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
@@ -204,7 +204,7 @@ void WhSetParentWepKeyCallback(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 WhStartParentTwin(void) {
+BOOL WhStartParentTwin(void) {
     s32 result;
 
     if ((u32) (gWhSysState - WH_SYSSTATE_CONNECTED) <= 2) {
@@ -297,7 +297,7 @@ void WhStartParentCallback(struct WhStartParentMessage *message) {
     }
 }
 
-s32 WhStartParentMpTwin(void) {
+BOOL WhStartParentMpTwin(void) {
     s32 sysState;
     s32 result;
 
@@ -396,7 +396,7 @@ BOOL WhStartParentKeyShare(void) {
     return FALSE;
 }
 
-s32 WhEndParentKeyShareAndMp(void) {
+BOOL WhEndParentKeyShareAndMp(void) {
     s32 result;
     s32 (*printFunc)(...);
 
@@ -416,7 +416,7 @@ s32 WhEndParentKeyShareAndMp(void) {
     return TRUE;
 }
 
-s32 WhEndParentMpTwin(void) {
+BOOL WhEndParentMpTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
@@ -448,7 +448,7 @@ void WhEndParentMpCallbackTwin(WirelessMessage *message) {
     WhShutDownOrFailTwin();
 }
 
-s32 WhEndParentTwin(void) {
+BOOL WhEndParentTwin(void) {
     s32 result;
 
     result = WM_EndParent((WirelessMessageCallback) WhEndParentCallbackTwin);
@@ -480,7 +480,7 @@ void PrintBufferSizes(void) {
     }
 }
 
-s32 WhStartScanForParent(void (*callback)(WMBssDesc *), struct UnkU16x3 *bssid, s32 channel) {
+BOOL WhStartScanForParent(void (*callback)(WMBssDesc *), struct UnkU16x3 *bssid, s32 channel) {
     gWhSysState == WH_SYSSTATE_IDLE || (OS_Terminate(), 0);
     WhSetSysStateTwin(WH_SYSSTATE_SCANNING);
     gWhScanCallback = callback;
@@ -497,7 +497,7 @@ s32 WhStartScanForParent(void (*callback)(WMBssDesc *), struct UnkU16x3 *bssid, 
     return FALSE;
 }
 
-s32 WhStartScan(void) {
+BOOL WhStartScan(void) {
     s32 allowedChannels;
     s32 channel;
     s32 result;
@@ -615,7 +615,7 @@ void WhStartScanCallback(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 WhRequestEndScan(void) {
+BOOL WhRequestEndScan(void) {
     if (gWhSysState != WH_SYSSTATE_SCANNING) {
         return FALSE;
     }
@@ -624,7 +624,7 @@ s32 WhRequestEndScan(void) {
     return TRUE;
 }
 
-s32 WhEndScanTwin(void) {
+BOOL WhEndScanTwin(void) {
     s32 result;
 
     result = WM_EndScan(WhEndScanCallback);
@@ -665,7 +665,7 @@ void WhEndScanCallback(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 WhSetChildWepKey(void) {
+BOOL WhSetChildWepKey(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
@@ -699,7 +699,7 @@ void WhSetChildWepKeyCallback(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 WhStartChild(void) {
+BOOL WhStartChild(void) {
     s32 sysState;
     s32 (*printFunc)(...);
     s32 isUsingKey;
@@ -798,7 +798,7 @@ void WhStartChildCallback(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 WhStartChildMp(void) {
+BOOL WhStartChildMp(void) {
     s32 result;
 
     result = WM_StartMP((WirelessMessageCallback) WhStartChildMpCallback, (u32) gWhRecvBuffer, (u16) gWhRecvBufferSize,
@@ -866,7 +866,7 @@ void WhStartChildMpCallback(WirelessMessage *message) {
     }
 }
 
-s32 WhStartChildKeyShare(void) {
+BOOL WhStartChildKeyShare(void) {
     s32 sysState;
     s32 result;
 
@@ -886,7 +886,7 @@ s32 WhStartChildKeyShare(void) {
     return FALSE;
 }
 
-s32 WhEndChildKeyShareAndMp(void) {
+BOOL WhEndChildKeyShareAndMp(void) {
     s32 result;
 
     if (gWhSysState != WH_SYSSTATE_KEYSHARING) {
@@ -901,7 +901,7 @@ s32 WhEndChildKeyShareAndMp(void) {
     return WhEndChildMpTwin() == FALSE ? FALSE : TRUE;
 }
 
-s32 WhEndChildMpTwin(void) {
+BOOL WhEndChildMpTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
@@ -928,7 +928,7 @@ void WhEndChildMpCallbackTwin(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 WhEndChildTwin(void) {
+BOOL WhEndChildTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
@@ -952,7 +952,7 @@ void WhEndChildCallbackTwin(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_IDLE);
 }
 
-s32 WhStartShutDownTwin(void) {
+BOOL WhStartShutDownTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
@@ -1004,7 +1004,7 @@ static inline u32 OS_GetVBlankCount(void) {
     return *(volatile u32 *) 0x27ffc3c;
 }
 
-s32 WhStartChannelSearch(void) {
+BOOL WhStartChannelSearch(void) {
     s32 result;
     struct Unk0204a9e0Z macAddress;
 
@@ -1142,7 +1142,7 @@ s32 WhPickChannel(u16 channelMask) {
     return 0;
 }
 
-s32 WhInitialize(void) {
+BOOL WhInitialize(void) {
     s32 result;
 
     if (gWhIsInitialized != 0) {
@@ -1182,7 +1182,7 @@ void WhIndicationCallbackTwin(WirelessMessage *message) {
     OS_Terminate();
 }
 
-s32 WhStartInitializeTwin(void) {
+BOOL WhStartInitializeTwin(void) {
     s32 result;
 
     result = WM_Init(gWhWmSystemBuffer, 2);
@@ -1198,7 +1198,7 @@ s32 WhStartInitializeTwin(void) {
     return FALSE;
 }
 
-s32 WhEnable(void) {
+BOOL WhEnable(void) {
     s32 result;
 
     result = WM_Enable(WhEnableCallback);
@@ -1225,7 +1225,7 @@ void WhEnableCallback(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_FATAL);
 }
 
-s32 WhPowerOn(void) {
+BOOL WhPowerOn(void) {
     s32 result;
 
     result = WM_PowerOn(WhPowerOnCallback);
@@ -1256,7 +1256,7 @@ void WhPowerOnCallback(WirelessMessage *message) {
     WhSetSysStateTwin(WH_SYSSTATE_IDLE);
 }
 
-s32 WhConnectAsParentTwin(s32 connectMode, s32 tgid, s32 channel) {
+BOOL WhConnectAsParentTwin(s32 connectMode, s32 tgid, s32 channel) {
     s32 (*printRecv)(...);
     s32 (*printSend)(...);
     s32 flag;
@@ -1300,7 +1300,7 @@ s32 WhConnectAsParentTwin(s32 connectMode, s32 tgid, s32 channel) {
     return FALSE;
 }
 
-s32 WhConnectAsChild(s32 connectMode, WMBssDesc *bssDesc) {
+BOOL WhConnectAsChild(s32 connectMode, WMBssDesc *bssDesc) {
     s32 (*printRecv)(...);
     s32 (*printSend)(...);
     s32 (*printUnknown)(...);
@@ -1343,7 +1343,7 @@ struct Unk0204b1b4 *WhGetSharedData(s32 aid) {
     return (struct Unk0204b1b4 *) WM_GetSharedDataAddress(&gWhDataSharing, &gWhDataSharingRecv, aid);
 }
 
-s32 WhUpdateDataSharing(void *sendData) {
+BOOL WhUpdateDataSharing(void *sendData) {
     s32 result;
 
     result = WM_StepDataSharing(&gWhDataSharing, sendData, &gWhDataSharingRecv);
@@ -1449,7 +1449,7 @@ void WhFinalizeTwin(void) {
     }
 }
 
-s32 WhEndTwin(void) {
+BOOL WhEndTwin(void) {
     if (gWhSysState != WH_SYSSTATE_IDLE) {
         OS_Terminate();
     }

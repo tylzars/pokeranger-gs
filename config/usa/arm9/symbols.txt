@@ -5368,13 +5368,13 @@ gCommandGroups kind:data(any) addr:0x020a4c40
 gCommandSubgroupStarts kind:data(any) addr:0x020a4c6c
 gCommandSubgroups kind:data(any) addr:0x020a4ca0
 _ZTV17CCommuDataManager kind:data(any) addr:0x020a4cd4
-@6388 kind:data(byte[14]) addr:0x020a4d68 local
-@6389 kind:data(byte[27]) addr:0x020a4d78 local
+@6423 kind:data(byte[14]) addr:0x020a4d68 local
+@6424 kind:data(byte[27]) addr:0x020a4d78 local
 _ZTI10CCommuMenu kind:data(any) addr:0x020a4d94 weak
 _ZTS10CCommuMenu kind:data(byte[13]) addr:0x020a4d9c weak
 _ZTV10CCommuMenu kind:data(any) addr:0x020a4dac
 _ZTV17CCommuConnectBase kind:data(any) addr:0x020a4dc0
-@2480 kind:data(byte[19]) addr:0x020a4e14 local
+@2489 kind:data(byte[19]) addr:0x020a4e14 local
 gSoloQuestId kind:data(any) addr:0x020a4e28
 _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
 __FUNCTION__$5754 kind:data(byte[13]) addr:0x020a4e38 local
