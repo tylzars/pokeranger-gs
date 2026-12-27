@@ -103,7 +103,7 @@ void CDoubleScreenScene::ReleaseResource() {
     NopRandom();
 }
 
-s32 CDoubleScreenScene::func_v2() {
+s32 CDoubleScreenScene::Update() {
     func_ov025_020d03bc(mUnk_14, 0);
 }
 
@@ -120,7 +120,7 @@ s32 CDoubleScreenScene::func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2) {
     return v1;
 }
 
-void CDoubleScreenScene::func_v3() {
+void CDoubleScreenScene::Draw() {
     func_ov025_020d03f4();
 }
 
@@ -154,11 +154,11 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CDoubleScreenScene::func_v4() {
+void CDoubleScreenScene::UpdateAfterDraw() {
     mUnk_14->func_ov025_020d07b8();
 }
 
-void CDoubleScreenScene::func_v7(s32 a1) {
+void CDoubleScreenScene::UpdateAfterVBlank(s32 a1) {
     s32 v1;
     CDoubleScreenContext *v2;
     CDoubleScreenContext *v3;

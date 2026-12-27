@@ -435,7 +435,7 @@ void CFieldActor::SetShadowScale(s32 width, s32 height) {
     mUnk_7c8 = fixedHeight / 0x20;
 }
 
-void CFieldActorManage::func_v3() {
+void CFieldActorManage::Draw() {
     CFieldContext *context = gFieldContext;
     Vec2 pos = *(Vec2 *) &context->mCamera.mCenter.mX;
     if (mActors == NULL) {

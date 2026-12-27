@@ -28,7 +28,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
 
     /* 08 */ PokemonDetail mPokemonDetail;
     /* 40 */ MenuManager mMenuManager;
@@ -46,7 +46,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     void SetMatchMarkerVisible(s32 a1, s32 a2);
     void SetPartyMemberMatched(s32 a1, s32 a2);
     void SetPartyButtonVisible(s32 a1, s32 a2);

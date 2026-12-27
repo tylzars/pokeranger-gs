@@ -75,7 +75,7 @@ void CRetryScene::ReleaseResource() {
     gScreenFaders.SetMinBrightness(1);
 }
 
-s32 CRetryScene::func_v2() {
+s32 CRetryScene::Update() {
     MessageWindow *v1 = &gMessageWindow;
     s32 v2;
 
@@ -178,11 +178,11 @@ s32 CRetryScene::func_v2() {
     return -2;
 }
 
-void CRetryScene::func_v3() {
+void CRetryScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CRetryScene::func_v7(s32 a1) {
+void CRetryScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }
 

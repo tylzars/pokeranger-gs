@@ -18,8 +18,8 @@ void CMissionScene::LoadResource() {}
 
 void CMissionScene::ReleaseResource() {}
 
-s32 CMissionScene::func_v2() {
+s32 CMissionScene::Update() {
     return (u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0 ? SCENE_ID_FIELD : -2;
 }
 
-void CMissionScene::func_v3() {}
+void CMissionScene::Draw() {}

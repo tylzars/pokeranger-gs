@@ -379,7 +379,7 @@ void CCommuFieldUpperNormal::DrawScreen() {
 
 void CCommuFieldUpperNormal::func_v9() {}
 
-void CCommuFieldUpperNormal::UpdateBeforeVBlank() {
+void CCommuFieldUpperNormal::UpdateAfterVBlank() {
     struct CommuMessageBar *messageBar;
     CFieldUpperMap *map;
 

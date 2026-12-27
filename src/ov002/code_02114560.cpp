@@ -292,10 +292,10 @@ void CCommuWaitingRoomContext::DrawField() {
     CCommuFieldUpper *upper;
 
     CCommuPlayerManage *manager = &gCommuPlayerManage;
-    manager->func_v3();
+    manager->Draw();
     for (i = 0; i < 4; i = (i + 1) & 0xff) {
         if (gCommuPlayerManage.GetActor(i)->mEnabled != 0) {
-            GetPlayerParty(i)->func_v3();
+            GetPlayerParty(i)->Draw();
         }
     }
     AddFieldDrawables();
@@ -303,10 +303,10 @@ void CCommuWaitingRoomContext::DrawField() {
     if (upper) {
         upper->Draw();
     }
-    mWarpPointManage->func_v3();
+    mWarpPointManage->Draw();
 }
 
-void CCommuWaitingRoomContext::UpdateFieldBeforeVBlank() {
+void CCommuWaitingRoomContext::UpdateFieldAfterVBlank() {
     s32 i;
     CActorDataManage *manage;
 
@@ -321,7 +321,7 @@ void CCommuWaitingRoomContext::UpdateFieldBeforeVBlank() {
     if (!upper) {
         return;
     }
-    upper->UpdateBeforeVBlank();
+    upper->UpdateAfterVBlank();
 }
 
 void CCommuWaitingRoomContext::WritePlayerState(CCommuDataManager *dataManager, s32 aid) {

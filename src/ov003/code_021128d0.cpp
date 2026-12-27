@@ -153,7 +153,7 @@ void CSkyUpper::func_v7() {
 
 void CSkyUpper::func_v8() {
     if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
-        mUnk_0c->UpdateBeforeVBlank();
+        mUnk_0c->UpdateAfterVBlank();
     }
     if (reg_G2_BLDCNT != 0) {
         return;

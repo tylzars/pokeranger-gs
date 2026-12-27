@@ -447,4 +447,4 @@ void CSkyCaptureState::func_ov003_021065f4(CSkyContext *a1) {
     v2->mUnk_388.mUnk_1d4 |= 8;
 }
 
-void CSkyCaptureState::func_v3() {}
+void CSkyCaptureState::Draw() {}

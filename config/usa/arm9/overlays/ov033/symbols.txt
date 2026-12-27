@@ -1,8 +1,8 @@
 _ZN11CRetryScene12LoadResourceEv kind:function(arm,size=0x19c) addr:0x020d00c0
 _ZN11CRetryScene15ReleaseResourceEv kind:function(arm,size=0x3c) addr:0x020d025c
-_ZN11CRetryScene7func_v2Ev kind:function(arm,size=0x3b8) addr:0x020d0298
-_ZN11CRetryScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d0650
-_ZN11CRetryScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d0664
+_ZN11CRetryScene6UpdateEv kind:function(arm,size=0x3b8) addr:0x020d0298
+_ZN11CRetryScene4DrawEv kind:function(arm,size=0x14) addr:0x020d0650
+_ZN11CRetryScene17UpdateAfterVBlankEi kind:function(arm,size=0x14) addr:0x020d0664
 _ZN11CRetryScene12InitGraphicsEv kind:function(arm,size=0x178) addr:0x020d0678
 _ZN11CRetrySceneD0Ev kind:function(arm,size=0x14) addr:0x020d07f0 weak
 _ZN11CRetrySceneD1Ev kind:function(arm,size=0x4) addr:0x020d0804 weak

@@ -112,8 +112,7 @@ public:
 };
 
 struct CFieldActorManage : public CActorManage {
-    using CActorManage::func_v3;
-    virtual void func_v3();
+    virtual void Draw();
     void HideQuestIcons();
     void ShowQuestIcons();
 };

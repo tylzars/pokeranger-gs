@@ -453,7 +453,7 @@ void CSkyContext::func_v2() {
         gPlayerGauge->Draw();
     }
     gEnvEffectManage.AddDrawables();
-    ((CTutorialManage *) &gTutorialManage)->func_v3();
+    ((CTutorialManage *) &gTutorialManage)->Draw();
     func_v7();
 }
 
@@ -461,13 +461,13 @@ void CSkyContext::func_v7() {
     CSkyCaptureContext *v4;
 
     if ((mUnk_222c & 0x80) != 0) {
-        mUnk_e54->func_v3();
+        mUnk_e54->Draw();
     }
     if ((mUnk_222c & 0x20) != 0) {
-        mUnk_e58->func_v3();
+        mUnk_e58->Draw();
     }
     if ((mUnk_222c & 8) != 0) {
-        mUnk_e5c->func_v3();
+        mUnk_e5c->Draw();
     }
     if ((mUnk_222c & 0x8000) != 0) {
         mUnk_128c.func_ov003_02115114();

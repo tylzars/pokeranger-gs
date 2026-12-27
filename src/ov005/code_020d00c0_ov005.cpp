@@ -41,11 +41,11 @@ void CCommuAreaChangeScene::LoadResource() {}
 
 void CCommuAreaChangeScene::ReleaseResource() {}
 
-s32 CCommuAreaChangeScene::func_v2() {
+s32 CCommuAreaChangeScene::Update() {
     FieldInit();
 }
 
-void CCommuAreaChangeScene::func_v3() {}
+void CCommuAreaChangeScene::Draw() {}
 
 static struct CommuPickEntry data_ov005_020d1040[32];
 static s8 data_ov005_020d11c0[10][48];

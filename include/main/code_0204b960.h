@@ -58,7 +58,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v7();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     void ScrollMapTo(s32 a1, s32 a2);
     void ReloadMapScreen();
     void ClearMarkers();
@@ -106,7 +106,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     virtual void SetupWindows();
     virtual void ScrollMap(s32 a1, s32 a2);
     virtual void LoadMapScreenFile(s32 a1);

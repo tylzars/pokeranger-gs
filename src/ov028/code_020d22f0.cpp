@@ -96,7 +96,7 @@ void CDemoContext::func_ov028_020d257c() {
 
     if ((mUnk_1dc & 2) != 0) {
         v1 = mUnk_1d8;
-        v1->func_v3();
+        v1->Draw();
     }
     if ((mUnk_1dc & 8) != 0) {
         mUnk_178->func_ov028_020da81c();

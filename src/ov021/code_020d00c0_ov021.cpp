@@ -245,7 +245,7 @@ void CNameEntryUsScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
 }
 
-s32 CNameEntryUsScene::func_v2() {
+s32 CNameEntryUsScene::Update() {
     SoundManager *t = &gSoundManager;
     MessageFiles *r = &gMessageFiles;
     CPadKey *p = gKeyInput.GetPadKey();
@@ -387,13 +387,13 @@ s32 CNameEntryUsScene::func_v2() {
     return -2;
 }
 
-void CNameEntryUsScene::func_v3() {
+void CNameEntryUsScene::Draw() {
     mUnk_14.Draw();
 }
 
 void CNameEntryUsScene::func_v5() {}
 
-void CNameEntryUsScene::func_v7(s32 a1) {
+void CNameEntryUsScene::UpdateAfterVBlank(s32 a1) {
     mUnk_14.ArrangeText();
 }
 

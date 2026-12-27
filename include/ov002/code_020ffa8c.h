@@ -14,9 +14,8 @@ struct CFieldPokemonScriptManage;
 
 class CFieldWildPokemonManage : public CFieldActorManage {
 public:
-    using CActorManage::func_v3;
     virtual ~CFieldWildPokemonManage() {}
-    virtual void func_v3();
+    virtual void Draw();
     class CFieldWildPokemon *AddActor(CActor *actor, s32 isOwned) {
         return (class CFieldWildPokemon *) CActorManage::AddActor(actor, isOwned);
     }

@@ -745,7 +745,7 @@ void CFieldContext::DrawField() {
         }
     }
     if ((GetActiveFlags() & 0x2000) != 0) {
-        gFieldEventActorManage.func_v3();
+        gFieldEventActorManage.Draw();
     }
     AddFieldDrawables();
 }
@@ -781,29 +781,29 @@ void CFieldContext::AddFieldDrawables() {
     if ((v4 & 0x20) != 0 && (v4 = mMapKind) != 6 && v4 != 5 && v4 != 0xb) {
         SaveBlock *q = gSaveData.GetSaveValue_inline();
         if (q->mIsPartyAbsorbed == 0 && q->mIsPartyHidden == 0) {
-            gFieldPartyManage.func_v3();
+            gFieldPartyManage.Draw();
         }
     }
     if ((GetActiveFlags() & 0x80000) != 0 && gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden == 0) {
-        gFieldPartyNpcManage.func_v3();
+        gFieldPartyNpcManage.Draw();
     }
     if ((GetActiveFlags() & 0x800) != 0) {
         v6 = mWildPokemonManage;
-        v6->func_v3();
+        v6->Draw();
     }
     if ((GetActiveFlags() & 0x200) != 0) {
         v7 = mTargetObjectManage;
-        v7->func_v3();
+        v7->Draw();
     }
     if (mNpcManage) {
         if ((GetActiveFlags() & 0x80) != 0) {
             v8 = mNpcManage;
-            v8->func_v3();
+            v8->Draw();
         }
     }
     mColorFilter.AddFilterDrawable();
     v9 = &mEffectManage;
-    v9->func_v3();
+    v9->Draw();
     if (mUpdatesEnvEffects != 0) {
         gEnvEffectManage.AddDrawables();
     }
@@ -813,14 +813,14 @@ void CFieldContext::AddFieldDrawables() {
     mPlayerGauge->Draw();
 }
 
-void CFieldContext::UpdateFieldBeforeVBlank() {
+void CFieldContext::UpdateFieldAfterVBlank() {
     CFieldUpper *upper;
 
     upper = mUpper;
     if (!upper) {
         return;
     }
-    upper->UpdateBeforeVBlank();
+    upper->UpdateAfterVBlank();
 }
 
 void CFieldContext::SetContactPokemon(CFieldPokemon *pokemon) {

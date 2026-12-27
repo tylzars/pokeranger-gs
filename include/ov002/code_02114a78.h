@@ -25,7 +25,7 @@ public:
     virtual void UpdateField(s32 a1, CCommuDataManager *a2);
     virtual void DrawField();
     virtual void SetupMap(Unk0203f4a8 *a1);
-    virtual void UpdateFieldBeforeVBlank();
+    virtual void UpdateFieldAfterVBlank();
     virtual void InitPlayerPartner(s32 a1, s32 a2);
     virtual void WritePlayerState(CCommuDataManager *a1, s32 a2);
     struct ActorData *LoadPartnerData(s32 a1, s32 a2, BOOL a3);

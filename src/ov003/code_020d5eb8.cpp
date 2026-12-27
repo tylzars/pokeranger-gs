@@ -292,7 +292,7 @@ struct Unkov003_0211ad9c gCaptureUpperRowComponents[4] = {
     {{4, 15}, 16, {38, 42, 46, 50}},
 };
 
-void CCaptureUpperNormalScreen::UpdateBeforeVBlank() {
+void CCaptureUpperNormalScreen::UpdateAfterVBlank() {
     s32 sinIndex;
     s32 sine;
     s32 cosine;

@@ -111,4 +111,4 @@ void CSkyNormalState::Proc(CSkyContext *param_1, s32 a2) {
 
 void CSkyNormalState::func_v5(CSkyContext *a1) {}
 
-void CSkyNormalState::func_v3() {}
+void CSkyNormalState::Draw() {}

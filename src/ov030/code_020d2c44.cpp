@@ -223,7 +223,7 @@ void CSignMemoInputState::func_v3() {
     }
     gMessageWindow.Draw();
     v6 = &mUnk_10;
-    v6->func_v3();
+    v6->Draw();
     gCaptureBG.Update();
     mUnk_0c->Draw();
     data_ov030_020d5e30.func_ov030_020d0700();

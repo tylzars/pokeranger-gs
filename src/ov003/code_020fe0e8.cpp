@@ -383,7 +383,7 @@ void CCommuCaptureScene::func_ov003_020fe888() {
 }
 
 #pragma opt_propagation off
-s32 CCommuCaptureScene::func_v2() {
+s32 CCommuCaptureScene::Update() {
     s32 v1;
     s32 v3;
     s32 v5;
@@ -438,8 +438,8 @@ s32 CCommuCaptureScene::func_v2() {
 }
 #pragma opt_propagation reset
 
-void CCommuCaptureScene::func_v3() {
-    CCaptureScene::func_v3();
+void CCommuCaptureScene::Draw() {
+    CCaptureScene::Draw();
     func_ov003_020feb84();
     if (!mUnk_18) {
         return;
@@ -447,17 +447,17 @@ void CCommuCaptureScene::func_v3() {
     mUnk_18->Draw();
 }
 
-void CCommuCaptureScene::func_v4() {
-    CCaptureScene::func_v4();
+void CCommuCaptureScene::UpdateAfterDraw() {
+    CCaptureScene::UpdateAfterDraw();
 }
 
-void CCommuCaptureScene::func_v7(s32 a1) {
+void CCommuCaptureScene::UpdateAfterVBlank(s32 a1) {
     class CCaptureState *v1;
     class CCaptureContext *v2;
 
     v1 = mUnk_14;
     if (v1 != 0) {
-        v1->func_v2();
+        v1->UpdateAfterVBlank();
     }
     v2 = gCaptureContext;
     v2->UpdateAfterVBlank();
@@ -465,7 +465,7 @@ void CCommuCaptureScene::func_v7(s32 a1) {
     if (v3 == 0) {
         return;
     }
-    v3->UpdateBeforeVBlank();
+    v3->UpdateAfterVBlank();
 }
 
 CCommuDataManager *func_ov003_020feb84(void) {

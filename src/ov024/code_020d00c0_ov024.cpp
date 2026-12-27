@@ -184,7 +184,7 @@ void CPlayerSelectScene::ReleaseResource() {
     gMessageWindow.ReleaseMessageWindow();
 }
 
-s32 CPlayerSelectScene::func_v2() {
+s32 CPlayerSelectScene::Update() {
     switch (mUnk_6c) {
         case 0:
             if (gScreenFaders.IsFading(0) == 0) {
@@ -315,19 +315,19 @@ s32 CPlayerSelectScene::func_v2() {
     return -2;
 }
 
-void CPlayerSelectScene::func_v3() {
+void CPlayerSelectScene::Draw() {
     G3X_Reset();
     gRenderer.Reset();
-    CActorManage::func_v3();
+    CActorManage::Draw();
     gMessageWindow.Draw();
     gRenderer.SetupMatrices();
     gRenderer.Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CPlayerSelectScene::func_v4() {}
+void CPlayerSelectScene::UpdateAfterDraw() {}
 
-void CPlayerSelectScene::func_v7(s32 a1) {
+void CPlayerSelectScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }
 

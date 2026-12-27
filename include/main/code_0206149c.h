@@ -116,7 +116,7 @@ struct CaptureData {
 
 class CCaptureToFieldSceneP : public CCaptureToFieldScene {
 public:
-    virtual s32 func_v2();
+    virtual s32 Update();
 };
 
 struct SkyToFieldEntry {

@@ -21,7 +21,7 @@ public:
     s32 func_ov003_020fc9fc();
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual void func_v3();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
 
     /* 08 */ struct LoadedMessageFile *mUnk_08;
@@ -47,8 +47,8 @@ public:
     s32 func_ov003_020fcd54(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual s32 func_v2();
-    virtual void func_v3();
+    virtual s32 UpdateAfterVBlank();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
     s32 func_ov003_020fd49c(class CCaptureContext *a1);
     s32 func_ov003_020fd4e0(class CCaptureContext *a1);

@@ -65,7 +65,7 @@ public:
     virtual class CActor *GetPlayerActor(s32 a1);
     virtual FieldCompanionManage *GetCompanions(s32 a1);
     virtual void *GetState(s32 a1);
-    virtual void UpdateFieldBeforeVBlank();
+    virtual void UpdateFieldAfterVBlank();
     virtual s32 GetPacketCounter();
     virtual s32 GetOwnAid();
     virtual s32 GetCaptureBgIndex();

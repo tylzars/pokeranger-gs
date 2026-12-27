@@ -819,7 +819,7 @@ void CCaptureContext::UpdateAfterVBlank() {
     s32 i;
 
     if (IsSinglePlay()) {
-        mUpper->UpdateBeforeVBlank();
+        mUpper->UpdateAfterVBlank();
         gMessageWindow.ArrangeText();
         gCapturePokemonSkillActorDataManage.UpdateRequests();
     }
@@ -850,7 +850,7 @@ void CCaptureContext::Draw() {
     BonusPointsDisplay *display;
 
     if (IsSinglePlay()) {
-        ((CTutorialManage *) &gTutorialManage)->func_v3();
+        ((CTutorialManage *) &gTutorialManage)->Draw();
         gMessageWindow.Draw();
     }
     isPaused = mIsPaused;
@@ -863,7 +863,7 @@ void CCaptureContext::Draw() {
                 mResultBG.Update();
             }
             gCapturePlayerManage->func_ov003_020e4948();
-            gCapturePokemonManage->func_v3();
+            gCapturePokemonManage->Draw();
             gCapturePokemonSkillManage->func_ov003_020f83a8();
             gPlayerGauge->Draw();
             display = mBonusPointsDisplay;

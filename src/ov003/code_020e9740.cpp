@@ -91,7 +91,7 @@ void Unkov003_020e92ac::func_ov003_020e9924() {
     struct Vec2 sp0;
 
     v1 = &mUnk_f4;
-    v1->func_v3();
+    v1->Draw();
     v2 = 0;
     if (mUnk_108 <= 0) {
         return;

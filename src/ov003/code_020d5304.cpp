@@ -260,9 +260,9 @@ void CCaptureUpper::func_v7() {
     }
 }
 
-void CCaptureUpper::UpdateBeforeVBlank() {
+void CCaptureUpper::UpdateAfterVBlank() {
     if (mSwitchState != CAPTURE_UPPER_SWITCH_LOAD && mScreen) {
-        mScreen->UpdateBeforeVBlank();
+        mScreen->UpdateAfterVBlank();
     }
 }
 

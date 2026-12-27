@@ -43,7 +43,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     virtual void func_v11();
     virtual void StartReload();
     virtual s32 TryFinishScreenLoad();
@@ -91,7 +91,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     void QueueScreenCopy(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
     void ReadMultiPlayData();
     s32 GetSecondFramesTwin(struct MultiPartnerParam *a1, s32 a2);
@@ -139,7 +139,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
 
     /* 0008 */ MenuManager mMenuManager;
     /* 2390 */ s32 mLoadStep;

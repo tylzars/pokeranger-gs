@@ -45,11 +45,11 @@
 
 CFieldWildPokemonManage gFieldWildPokemonManage;
 
-void CFieldWildPokemonManage::func_v3() {
+void CFieldWildPokemonManage::Draw() {
     u32 slot;
     CFieldWildPokemon *pokemon;
 
-    CFieldActorManage::func_v3();
+    CFieldActorManage::Draw();
     if (!mActors) {
         return;
     }

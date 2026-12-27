@@ -19,7 +19,7 @@ public:
     }
     virtual void DrawScreen() {}
     virtual void func_v9() {}
-    virtual void UpdateBeforeVBlank() {}
+    virtual void UpdateAfterVBlank() {}
     virtual void func_v11() {}
     virtual void StartReload() {}
     virtual s32 TryFinishScreenLoad() {

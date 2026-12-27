@@ -197,13 +197,13 @@ void CFieldUpper::func_v7() {
     screen->func_v9();
 }
 
-void CFieldUpper::UpdateBeforeVBlank() {
+void CFieldUpper::UpdateAfterVBlank() {
     CUpperScreenBase *screen;
 
     if (mSwitchState == FIELD_UPPER_SWITCH_LOAD || !((screen = mScreen))) {
         return;
     }
-    screen->UpdateBeforeVBlank();
+    screen->UpdateAfterVBlank();
 }
 
 void CFieldUpper::EnablePlayerFollow() {

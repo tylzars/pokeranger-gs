@@ -273,7 +273,7 @@ void CFieldUpperLobby::func_v9() {
     mMenuManager.NopMenuManager();
 }
 
-void CFieldUpperLobby::UpdateBeforeVBlank() {
+void CFieldUpperLobby::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

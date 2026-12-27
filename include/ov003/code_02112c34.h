@@ -36,7 +36,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     void func_ov003_02113450(s32 a1);
 
     /* 008 */ struct Unkov003_02122cd8 *mUnk_08;

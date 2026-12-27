@@ -113,7 +113,7 @@ void CDemoScene::ReleaseResource() {
     gSoundManager.StopSeq(0x14);
 }
 
-s32 CDemoScene::func_v2() {
+s32 CDemoScene::Update() {
     func_ov028_020d20b8(mUnk_14, 0);
 }
 
@@ -163,7 +163,7 @@ s32 CDemoScene::func_ov028_020d20b8(CDemoContext *a1, s32 a2) {
     return v2;
 }
 
-void CDemoScene::func_v3() {
+void CDemoScene::Draw() {
     func_ov028_020d21cc();
 }
 
@@ -193,11 +193,11 @@ void CDemoScene::func_ov028_020d21cc() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CDemoScene::func_v4() {
+void CDemoScene::UpdateAfterDraw() {
     mUnk_14->func_ov028_020d25c0();
 }
 
-void CDemoScene::func_v7(s32 a1) {
+void CDemoScene::UpdateAfterVBlank(s32 a1) {
     CDemoState *v1;
     CDemoContext *v2;
 

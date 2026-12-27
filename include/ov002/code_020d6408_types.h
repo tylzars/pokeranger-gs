@@ -398,7 +398,7 @@ public:
     virtual s32 UpdateUpper(s32 a1);
     virtual void Draw();
     virtual void func_v7();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     virtual void Reset();
     void ReleaseScreen();
     void CreateScreen(s32 a1);
@@ -696,7 +696,7 @@ public:
     virtual void InitActors(s32 a);
     virtual void ReleaseActors();
     virtual void UpdateActors(s32 a);
-    virtual void func_v3();
+    virtual void Draw();
     virtual CActorEffect *AddEffect(s32 a);
     void SetUpdating(CActorEffect *a1, s32 a2);
     void SetUpdatingOnce(CActorEffect *a1, s32 a2);
@@ -803,7 +803,7 @@ public:
     virtual void *GetState(s32 a);
     virtual CFieldWildPokemon *FindWildPokemonAtPlayer();
     virtual s32 GetActiveFlags();
-    virtual void UpdateFieldBeforeVBlank();
+    virtual void UpdateFieldAfterVBlank();
     virtual s32 GetPacketCounter();
     virtual s32 GetOwnAid();
     virtual s32 GetCaptureBgIndex();

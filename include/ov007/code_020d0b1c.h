@@ -21,10 +21,10 @@ public:
     void func_ov007_020d1dd8();
     void func_ov007_020d1ebc();
     virtual ~CSignScene();
-    virtual s32 func_v2();
-    virtual void func_v3();
+    virtual s32 Update();
+    virtual void Draw();
     virtual void func_v5();
-    virtual void func_v7(s32 a1);
+    virtual void UpdateAfterVBlank(s32 a1);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();

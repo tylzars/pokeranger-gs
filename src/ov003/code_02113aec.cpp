@@ -81,7 +81,7 @@ void CSkyUpperFreeMap::DrawScreen() {}
 
 void CSkyUpperFreeMap::func_v9() {}
 
-void CSkyUpperFreeMap::UpdateBeforeVBlank() {}
+void CSkyUpperFreeMap::UpdateAfterVBlank() {}
 
 s32 CSkyUpperFreeMap::func_ov003_02113ce4() {
     s32 v1;

@@ -69,7 +69,7 @@ void CSignMemoScene::ReleaseResource() {
     NopRandom();
 }
 
-s32 CSignMemoScene::func_v2() {
+s32 CSignMemoScene::Update() {
     func_v14(mUnk_14, 0);
 }
 
@@ -106,7 +106,7 @@ s32 CSignMemoScene::func_v14(CSignMemoContext *a1, s32 a2) {
     return v1;
 }
 
-void CSignMemoScene::func_v3() {
+void CSignMemoScene::Draw() {
     func_v16();
 }
 
@@ -126,11 +126,11 @@ void CSignMemoScene::func_v16() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CSignMemoScene::func_v4() {
+void CSignMemoScene::UpdateAfterDraw() {
     mUnk_14->func_ov030_020d06dc();
 }
 
-void CSignMemoScene::func_v7(s32 a1) {
+void CSignMemoScene::UpdateAfterVBlank(s32 a1) {
     CSignMemoContext *v2;
 
     if (mUnk_10) {

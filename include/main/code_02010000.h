@@ -405,7 +405,7 @@ public:
     virtual void ReleaseActors();
     virtual void RemoveActor(CActor *a1);
     virtual void UpdateActors(s32 a1);
-    virtual void func_v3();
+    virtual void Draw();
     virtual CActor *CreateActor();
     CActor *GetActor(u32 a1);
     CActor *FindActor(s32 a1);

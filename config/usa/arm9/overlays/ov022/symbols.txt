@@ -4,10 +4,10 @@ _ZN17CBossProduceSceneD0Ev kind:function(arm,size=0x2c) addr:0x020d0114
 _ZN17CBossProduceScene12InitGraphicsEv kind:function(arm,size=0x2a8) addr:0x020d0140
 _ZN17CBossProduceScene12LoadResourceEv kind:function(arm,size=0x294) addr:0x020d03e8
 _ZN17CBossProduceScene15ReleaseResourceEv kind:function(arm,size=0x10) addr:0x020d067c
-_ZN17CBossProduceScene7func_v2Ev kind:function(arm,size=0x4b0) addr:0x020d068c
-_ZN17CBossProduceScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d0b3c
+_ZN17CBossProduceScene6UpdateEv kind:function(arm,size=0x4b0) addr:0x020d068c
+_ZN17CBossProduceScene4DrawEv kind:function(arm,size=0x10) addr:0x020d0b3c
 _ZN17CBossProduceScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0b4c
-_ZN17CBossProduceScene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d0b50
+_ZN17CBossProduceScene17UpdateAfterVBlankEi kind:function(arm,size=0x10) addr:0x020d0b50
 @5238 kind:data(any) addr:0x020d0b60 local
 _ZTI17CBossProduceScene kind:data(any) addr:0x020d0be0 weak
 __FUNCTION__$5200 kind:data(byte[13]) addr:0x020d0bec local

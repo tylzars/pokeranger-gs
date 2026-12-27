@@ -12,7 +12,7 @@ CStartScene::~CStartScene() {}
 
 void CStartScene::LoadResource() {}
 
-s32 CStartScene::func_v2() {
+s32 CStartScene::Update() {
     s32 v1;
 
     v1 = mUnk_10;

@@ -32,11 +32,11 @@ CMultiPlayTransmissionMenuScene::CMultiPlayTransmissionMenuScene(s32 a1) : CMult
 
 CMultiPlayTransmissionMenuScene::~CMultiPlayTransmissionMenuScene() {}
 
-s32 CMultiPlayTransmissionMenuScene::func_v2() {
+s32 CMultiPlayTransmissionMenuScene::Update() {
     s32 v1;
     CCommuDataManager *v2;
 
-    v1 = CMultiPlayMenuScene::func_v2();
+    v1 = CMultiPlayMenuScene::Update();
     v2 = gCommuDataManager;
     if (v2 != 0 && v2->IsDisconnected() != 0) {
         gCommuData.mExitKind = mUnk_23c4;

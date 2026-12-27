@@ -215,7 +215,7 @@ void CFieldMenuScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
 }
 
-s32 CFieldMenuScene::func_v2() {
+s32 CFieldMenuScene::Update() {
     CTouchPanel *p = gTouchInput.GetTouchPanel();
     MessageFiles *r = &gMessageFiles;
     SoundManager *t = &gSoundManager;
@@ -423,7 +423,7 @@ struct Unk02022610;
 void SetMinBrightness(ScreenFaders *a0, s32 a1);
 s32 IsFading(Unk02022610 *a0, s32 a1);
 
-void CFieldMenuScene::func_v3() {
+void CFieldMenuScene::Draw() {
     mUnk_14.Draw();
 }
 
@@ -431,7 +431,7 @@ void CFieldMenuScene::func_v5() {
     mUnk_14.NopMenuManager();
 }
 
-void CFieldMenuScene::func_v7(s32 a1) {
+void CFieldMenuScene::UpdateAfterVBlank(s32 a1) {
     mUnk_14.ArrangeText();
 }
 

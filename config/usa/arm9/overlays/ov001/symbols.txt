@@ -2,7 +2,7 @@ _ZN11CStartSceneC1Ev kind:function(arm,size=0x18) addr:0x020d00c0
 _ZN11CStartSceneD1Ev kind:function(arm,size=0x4) addr:0x020d00d8
 _ZN11CStartSceneD0Ev kind:function(arm,size=0x14) addr:0x020d00dc
 _ZN11CStartScene12LoadResourceEv kind:function(arm,size=0x4) addr:0x020d00f0
-_ZN11CStartScene7func_v2Ev kind:function(arm,size=0x1c) addr:0x020d00f4
+_ZN11CStartScene6UpdateEv kind:function(arm,size=0x1c) addr:0x020d00f4
 _ZTI11CStartScene kind:data(any) addr:0x020d0120 weak
 _ZTS11CStartScene kind:data(byte[14]) addr:0x020d012c weak
 _ZTV11CStartScene kind:data(word[16]) addr:0x020d013c

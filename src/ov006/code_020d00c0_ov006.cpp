@@ -110,7 +110,7 @@ void CCommuErrorMessageScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
 }
 
-s32 CCommuErrorMessageScene::func_v2() {
+s32 CCommuErrorMessageScene::Update() {
     class MessageWindow *v1;
     ScreenFaders *v2;
     s32 v3;
@@ -145,10 +145,10 @@ s32 CCommuErrorMessageScene::func_v2() {
     return -2;
 }
 
-void CCommuErrorMessageScene::func_v3() {
+void CCommuErrorMessageScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CCommuErrorMessageScene::func_v7(s32 a1) {
+void CCommuErrorMessageScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }

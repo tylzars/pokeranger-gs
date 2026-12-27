@@ -190,4 +190,4 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
 
 void CCaptureNormalState::Leave(CCaptureContext *a1) {}
 
-void CCaptureNormalState::func_v3() {}
+void CCaptureNormalState::Draw() {}

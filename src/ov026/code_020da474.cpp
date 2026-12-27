@@ -198,13 +198,13 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
     }
 }
 
-void CMultiPlayDeokisisCheckScene::func_v3() {
-    CMultiPlayMenuScene::func_v3();
+void CMultiPlayDeokisisCheckScene::Draw() {
+    CMultiPlayMenuScene::Draw();
     gMessageWindow.Draw();
 }
 
-void CMultiPlayDeokisisCheckScene::func_v7(s32 a1) {
-    this->CMultiPlayMenuScene::func_v7(a1);
+void CMultiPlayDeokisisCheckScene::UpdateAfterVBlank(s32 a1) {
+    this->CMultiPlayMenuScene::UpdateAfterVBlank(a1);
     gMessageWindow.ArrangeText();
 }
 

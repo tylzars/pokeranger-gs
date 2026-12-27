@@ -613,7 +613,7 @@ s32 CDemoObject::GetSortKey() {
     CActor::GetSortKey();
 }
 
-void CDemoObjectManage::func_v3() {
+void CDemoObjectManage::Draw() {
     CDemoContext *v1;
     u32 v2;
     u32 v7;

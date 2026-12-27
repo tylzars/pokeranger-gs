@@ -104,7 +104,7 @@ void CSkyEventFlightState::Proc(CSkyContext *a1, s32 a2) {
 
 void CSkyEventFlightState::func_v5(CSkyContext *a1) {}
 
-void CSkyEventFlightState::func_v3() {
+void CSkyEventFlightState::Draw() {
     gRenderer.AddDrawable(this);
 }
 

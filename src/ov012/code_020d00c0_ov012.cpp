@@ -253,7 +253,7 @@ void CSubMap002Scene::ReleaseResource() {
     gBrowserTable.Unload();
 }
 
-s32 CSubMap002Scene::func_v2() {
+s32 CSubMap002Scene::Update() {
     class SoundManager *v1;
 
     v1 = &gSoundManager;
@@ -287,13 +287,13 @@ s32 CSubMap002Scene::func_v2() {
     return -2;
 }
 
-void CSubMap002Scene::func_v3() {
+void CSubMap002Scene::Draw() {
     mUnk_14.Draw();
 }
 
 void CSubMap002Scene::func_v5() {}
 
-void CSubMap002Scene::func_v7(s32 a1) {
+void CSubMap002Scene::UpdateAfterVBlank(s32 a1) {
     mUnk_14.ArrangeText();
 }
 

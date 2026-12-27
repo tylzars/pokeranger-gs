@@ -844,7 +844,7 @@ void CActorManage::UpdateActors(s32 elapsed) {
     }
 }
 
-void CActorManage::func_v3() {
+void CActorManage::Draw() {
     u32 i;
     CActor *v1;
 

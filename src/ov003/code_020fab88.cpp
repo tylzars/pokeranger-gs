@@ -98,6 +98,6 @@ s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureC
     return 0;
 }
 
-void CCaptureWinState::func_v3() {}
+void CCaptureWinState::Draw() {}
 
 void CCaptureWinState::Leave(CCaptureContext *a1) {}

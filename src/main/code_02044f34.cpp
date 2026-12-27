@@ -134,7 +134,7 @@ void CCommuScene::ReleaseResource() {
     SetPowerManageMode(POWER_MANAGE_SLEEP);
 }
 
-s32 CCommuScene::func_v2() {
+s32 CCommuScene::Update() {
     CCommuDataManager *manager;
     CCommuDataManager *ownManager;
     struct CommuPacketHeader *header;
@@ -288,7 +288,7 @@ s32 CCommuScene::UpdateSceneChange() {
     return -2;
 }
 
-void CCommuScene::func_v3() {
+void CCommuScene::Draw() {
     if (mIsSceneLoading != 0) {
         return;
     }
@@ -296,7 +296,7 @@ void CCommuScene::func_v3() {
     mSceneManage.func_0200e320();
 }
 
-void CCommuScene::func_v4() {
+void CCommuScene::UpdateAfterDraw() {
     if (mIsSceneLoading != 0) {
         return;
     }
@@ -309,7 +309,7 @@ void CCommuScene::func_v4() {
     mSceneManage.UpdateAfterDraw();
 }
 
-void CCommuScene::func_v6() {
+void CCommuScene::UpdateBeforeVBlank() {
     if (mIsSceneLoading != 0) {
         return;
     }
@@ -931,7 +931,7 @@ void CCommuScene::StartMemberSelect() {
     SetSysMode(COMMU_SYS_MODE_MEMBER_SELECT);
 }
 
-void CCommuScene::func_v7(s32 unused) {
+void CCommuScene::UpdateAfterVBlank(s32 unused) {
     UpdateSceneAfterVBlank(unused);
 }
 

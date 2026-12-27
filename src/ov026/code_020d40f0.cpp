@@ -222,14 +222,14 @@ void CMultiPlayPartnerSelectScene::func_v23() {
     data_ov026_020e6d70.func_ov026_020da414();
 }
 
-s32 CMultiPlayPartnerSelectScene::func_v2() {
+s32 CMultiPlayPartnerSelectScene::Update() {
     s32 v1;
 
     if (mUnk_2634 != 0) {
         mUnk_25f4.func_ov026_020d70c8(mUnk_2638, mUnk_23e0[mUnk_23dc]);
         mUnk_2634 = 0;
     }
-    v1 = CMultiPlayMenuScene::func_v2();
+    v1 = CMultiPlayMenuScene::Update();
     if (mUnk_2630 != 0) {
         mUnk_2630 = 0;
     } else {

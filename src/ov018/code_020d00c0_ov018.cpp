@@ -230,7 +230,7 @@ void CStylerCustomScene::ReleaseResource() {
     gMessageWindow.ReleaseMessageWindow();
 }
 
-s32 CStylerCustomScene::func_v2() {
+s32 CStylerCustomScene::Update() {
     s32 v1;
 
     if (mUnk_10 == 0 && gScreenFaders.IsFading(0) != 0) {
@@ -279,14 +279,14 @@ s32 CStylerCustomScene::func_v2() {
     return -2;
 }
 
-void CStylerCustomScene::func_v3() {
+void CStylerCustomScene::Draw() {
     mUnk_30.Draw();
     gMessageWindow.Draw();
 }
 
 void CStylerCustomScene::func_v5() {}
 
-void CStylerCustomScene::func_v7(s32 a1) {
+void CStylerCustomScene::UpdateAfterVBlank(s32 a1) {
     mUnk_30.ArrangeText();
     gMessageWindow.ArrangeText();
 }

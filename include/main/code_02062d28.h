@@ -320,7 +320,7 @@ public:
     virtual void Setup();
     virtual void ReleaseActors();
     virtual void UpdateActors(s32 a1);
-    virtual void func_v3();
+    virtual void Draw();
     s32 StartScriptFunction(const char *a1);
     void RunScriptFunction(const char *a1);
     class CTutorialObject *GetObject(s32 a1);

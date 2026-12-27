@@ -234,7 +234,7 @@ void CFieldUpperTarget::func_v9() {
     mMenuManager.NopMenuManager();
 }
 
-void CFieldUpperTarget::UpdateBeforeVBlank() {
+void CFieldUpperTarget::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

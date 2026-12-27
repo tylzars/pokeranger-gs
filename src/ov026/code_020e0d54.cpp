@@ -411,10 +411,10 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
     mUnk_10.PrintLabelText(0, 1, mUnk_2398->GetMessage(0x10000f5, mUnk_23e4), 0, 0, 0xb, 0, 0);
 }
 
-s32 CMultiPlayQuestResultScene::func_v2() {
+s32 CMultiPlayQuestResultScene::Update() {
     s32 v1;
 
-    v1 = CMultiPlayMenuScene::func_v2();
+    v1 = CMultiPlayMenuScene::Update();
     mUnk_23c4->Update(0x1000);
     return v1;
 }
@@ -425,8 +425,8 @@ void CMultiPlayQuestResultScene::func_v5() {
     a0->mUnk_23c4->NopMenuManager();
 }
 
-void CMultiPlayQuestResultScene::func_v7(s32 a1) {
-    this->CMultiPlayMenuScene::func_v7(a1);
+void CMultiPlayQuestResultScene::UpdateAfterVBlank(s32 a1) {
+    this->CMultiPlayMenuScene::UpdateAfterVBlank(a1);
     mUnk_23c4->ArrangeText();
 }
 
@@ -672,15 +672,15 @@ void CMultiPlayQuestResultScene::func_v24() {
     StartSeqIfStopped(54, 53);
 }
 
-extern "C" s32 _ZN19CMultiPlayMenuScene7func_v3Ev(void *self);
+extern "C" s32 _ZN19CMultiPlayMenuScene4DrawEv(void *self);
 
-void CMultiPlayQuestResultScene::func_v3() {
+void CMultiPlayQuestResultScene::Draw() {
     CRenderer *v1;
     CActor *v2;
     s32 v3;
     CActor *v4;
 
-    _ZN19CMultiPlayMenuScene7func_v3Ev(this);
+    _ZN19CMultiPlayMenuScene4DrawEv(this);
     mUnk_23c4->Draw();
     G3X_Reset();
     v1 = &gRenderer;

@@ -519,12 +519,12 @@ s32 CMultiPlayTradeScene::func_ov026_020e4a28(s32 a1, s32 a2) {
     return v7;
 }
 
-s32 CMultiPlayTradeScene::func_v2() {
+s32 CMultiPlayTradeScene::Update() {
     if (mUnk_264c != 0) {
         mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
         mUnk_264c = 0;
     }
-    CMultiPlayTransmissionMenuScene::func_v2();
+    CMultiPlayTransmissionMenuScene::Update();
 }
 
 void CMultiPlayTradeScene::func_v24() {

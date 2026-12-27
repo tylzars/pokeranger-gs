@@ -191,7 +191,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     void func_ov003_02113d3c();
 
     /* 08 */ BgFiles mUnk_08;

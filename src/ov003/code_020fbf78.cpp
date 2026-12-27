@@ -408,9 +408,9 @@ void CCaptureCheckReleaseState::Leave(CCaptureContext *a1) {
     v1->ReleaseActors();
 }
 
-void CCaptureCheckReleaseState::func_v3() {
+void CCaptureCheckReleaseState::Draw() {
     CActorManage *v1;
 
     v1 = &mUnk_1c;
-    v1->func_v3();
+    v1->Draw();
 }

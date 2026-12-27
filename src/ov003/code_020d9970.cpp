@@ -87,7 +87,7 @@ void CCaptureUpperPokemonScreen::func_v9() {
     mMenuManager.NopMenuManager();
 }
 
-void CCaptureUpperPokemonScreen::UpdateBeforeVBlank() {
+void CCaptureUpperPokemonScreen::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 
@@ -255,6 +255,6 @@ void CCaptureUpperPartyScreen::func_v9() {
     mMenuManager.NopMenuManager();
 }
 
-void CCaptureUpperPartyScreen::UpdateBeforeVBlank() {
+void CCaptureUpperPartyScreen::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }

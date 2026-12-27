@@ -349,7 +349,7 @@ void CPlayerStatusScene::ReleaseResource() {
     gBrowserTable.Unload();
 }
 
-s32 CPlayerStatusScene::func_v2() {
+s32 CPlayerStatusScene::Update() {
     SoundManager *v1;
     s32 v2;
     s32 v3;
@@ -422,13 +422,13 @@ s32 CPlayerStatusScene::func_v2() {
     return -2;
 }
 
-void CPlayerStatusScene::func_v3() {
+void CPlayerStatusScene::Draw() {
     mUnk_14.Draw();
 }
 
 void CPlayerStatusScene::func_v5() {}
 
-void CPlayerStatusScene::func_v7(s32 a1) {
+void CPlayerStatusScene::UpdateAfterVBlank(s32 a1) {
     mUnk_14.ArrangeText();
 }
 

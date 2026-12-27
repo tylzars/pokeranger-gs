@@ -239,13 +239,13 @@ CCommuFieldPartnerPokemonState::CCommuFieldPartnerPokemonState() : mCanStartTarg
 
 CCommuFieldPartnerPokemonState::~CCommuFieldPartnerPokemonState() {}
 
-BOOL CCommuField::func_v11() {
+BOOL CCommuField::Load() {
     LoadResource();
     mIsLoaded = TRUE;
     return TRUE;
 }
 
-s32 CCommuField::func_v2() {
+s32 CCommuField::Update() {
     s32 questState;
 
     if (mCommuDataManager->IsDisconnected() != 0) {
@@ -261,18 +261,18 @@ s32 CCommuField::func_v2() {
     return UpdateContext(mUnk_14, mCommuDataManager);
 }
 
-void CCommuField::func_v3() {
+void CCommuField::Draw() {
     DrawFieldGraphics();
     gMessageWindow.Draw();
 }
 
-void CCommuField::func_v4() {
-    CFieldScene::func_v4();
+void CCommuField::UpdateAfterDraw() {
+    CFieldScene::UpdateAfterDraw();
 }
 
-void CCommuField::func_v7(s32 unused) {
+void CCommuField::UpdateAfterVBlank(s32 unused) {
     CCommuField *field = this;
-    field->CFieldScene::func_v7(unused);
+    field->CFieldScene::UpdateAfterVBlank(unused);
     field->mUnk_14->mFramesPerUpdate = field->mCommuDataManager->mElapsedFrames;
     field->mCommuDataManager->mElapsedFrames = 0;
 }

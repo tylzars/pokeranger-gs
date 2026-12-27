@@ -314,7 +314,7 @@ void CFieldUpperNormal::DrawScreen() {
 
 void CFieldUpperNormal::func_v9() {}
 
-void CFieldUpperNormal::UpdateBeforeVBlank() {
+void CFieldUpperNormal::UpdateAfterVBlank() {
     CFieldUpperMap *map;
 
     map = mMap;

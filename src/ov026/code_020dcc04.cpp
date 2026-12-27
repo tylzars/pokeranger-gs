@@ -376,13 +376,13 @@ void CMultiPlayQuestStartScene::func_v24() {
 
 extern s32 data_ov026_020e69c4[];
 
-void CMultiPlayQuestStartScene::func_v3() {
+void CMultiPlayQuestStartScene::Draw() {
     CMultiPlayQuestStartScene *a0 = this;
     class CRenderer *v1;
     s32 v2;
     CActor *v3;
 
-    a0->CMultiPlayMenuScene::func_v3();
+    a0->CMultiPlayMenuScene::Draw();
     G3X_Reset();
     v1 = &gRenderer;
     v1->Reset();

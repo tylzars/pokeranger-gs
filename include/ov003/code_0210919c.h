@@ -26,7 +26,7 @@ public:
     }
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
-    virtual void func_v3();
+    virtual void Draw();
     virtual void func_v4();
     virtual void func_v5(class CSkyContext *a1);
     s32 func_ov003_02109744(CSkyContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);

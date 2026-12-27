@@ -340,13 +340,13 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2ee0() {
     }
 }
 
-s32 CMultiPlayQuestDictionaryScene::func_v2() {
+s32 CMultiPlayQuestDictionaryScene::Update() {
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_2480; v1++) {
         mUnk_2474->func_v9(v1);
     }
-    CMultiPlayMenuScene::func_v2();
+    CMultiPlayMenuScene::Update();
 }
 
 extern const s32 data_ov026_020e5d00[44];
@@ -373,13 +373,13 @@ const s32 data_ov026_020e5e78[125] = {
     16777562, 16777563, 5169,     16777565, 16777565, 5174,     5176,     16777567, 5152,     5175, 16777564, 5170,
     5171,     5172,     5172,     16777566, 5173};
 
-void CMultiPlayQuestDictionaryScene::func_v3() {
+void CMultiPlayQuestDictionaryScene::Draw() {
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_2480; v1++) {
         mUnk_2474->ArrangeBox(v1);
     }
-    CMultiPlayMenuScene::func_v3();
+    CMultiPlayMenuScene::Draw();
 }
 
 void CMultiPlayQuestDictionaryScene::func_v24() {

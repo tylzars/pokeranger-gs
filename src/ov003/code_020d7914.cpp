@@ -226,7 +226,7 @@ void CCaptureUpperResultScreen::func_v9() {
     mMenuManager.NopMenuManager();
 }
 
-void CCaptureUpperResultScreen::UpdateBeforeVBlank() {
+void CCaptureUpperResultScreen::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

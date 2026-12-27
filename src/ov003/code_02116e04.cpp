@@ -184,7 +184,7 @@ void CSkyCaptureContext::Draw() {
         gCapturePlayerManage->func_ov003_020e4948();
     }
     if (a & 0x200000) {
-        gCapturePokemonManage->func_v3();
+        gCapturePokemonManage->Draw();
         gCapturePokemonSkillManage->func_ov003_020f83a8();
     }
     mUnk_388.Draw();

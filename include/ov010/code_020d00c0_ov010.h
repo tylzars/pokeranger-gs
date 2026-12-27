@@ -12,10 +12,10 @@ public:
     CMapScene();
     s32 func_ov010_020d12d4();
     virtual ~CMapScene();
-    virtual s32 func_v2();
-    virtual void func_v3();
+    virtual s32 Update();
+    virtual void Draw();
     virtual void func_v5();
-    virtual void func_v7(s32 a1);
+    virtual void UpdateAfterVBlank(s32 a1);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();

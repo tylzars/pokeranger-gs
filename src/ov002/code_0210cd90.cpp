@@ -492,12 +492,12 @@ void CCommuContext::DrawField() {
     CFieldTargetObjectManage *treasureEffectManage;
     CActorManage *warpPointManage;
 
-    gCommuPlayerManage.func_v3();
+    gCommuPlayerManage.Draw();
     for (i = 0; i < 4; i = (i + 1) & 0xff) {
         player = GetPlayer(i);
         if (player && player->mEnabled != 0) {
             party = GetPlayerParty(i);
-            party->func_v3();
+            party->Draw();
         }
     }
     AddFieldDrawables();
@@ -510,19 +510,19 @@ void CCommuContext::DrawField() {
         DrawCommuIcons(commuIcon);
     }
     treasureEffectManage = mTreasureEffectManage;
-    treasureEffectManage->func_v3();
+    treasureEffectManage->Draw();
     warpPointManage = mWarpPointManage;
-    warpPointManage->func_v3();
+    warpPointManage->Draw();
 }
 
-void CCommuContext::UpdateFieldBeforeVBlank() {
+void CCommuContext::UpdateFieldAfterVBlank() {
     CCommuFieldUpper *commuUpper;
 
     commuUpper = mCommuUpper;
     if (!commuUpper) {
         return;
     }
-    commuUpper->UpdateBeforeVBlank();
+    commuUpper->UpdateAfterVBlank();
 }
 
 void CCommuContext::WritePlayerState(CCommuDataManager *commuData, s32 aid) {

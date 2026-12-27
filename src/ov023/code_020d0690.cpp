@@ -182,15 +182,15 @@ void CWaterContext::func_ov023_020d0ca8() {
     }
     if ((mUnk_1874 & 0x20) != 0) {
         v2 = mUnk_1864;
-        v2->func_v3();
+        v2->Draw();
     }
     if ((mUnk_1874 & 8) != 0) {
         v3 = mUnk_1868;
-        v3->func_v3();
+        v3->Draw();
     }
     if ((mUnk_1874 & 0x80) != 0) {
         v4 = mUnk_186c;
-        v4->func_v3();
+        v4->Draw();
     }
     if ((mUnk_1874 & 0x4000) != 0) {
         v5 = &mUnk_1638;

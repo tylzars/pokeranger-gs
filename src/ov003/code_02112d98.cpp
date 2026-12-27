@@ -189,7 +189,7 @@ void CSkyUpperFreeFlight::DrawScreen() {
 
 void CSkyUpperFreeFlight::func_v9() {}
 
-void CSkyUpperFreeFlight::UpdateBeforeVBlank() {}
+void CSkyUpperFreeFlight::UpdateAfterVBlank() {}
 
 void CSkyUpperFreeFlight::func_ov003_02113450(s32 a1) {
     mUnk_580[1].mBg = 5;

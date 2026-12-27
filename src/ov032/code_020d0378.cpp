@@ -79,7 +79,7 @@ void CDownloadMissionRestartScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
 }
 
-s32 CDownloadMissionRestartScene::func_v2() {
+s32 CDownloadMissionRestartScene::Update() {
     class MessageWindow *v1;
     s32 v2;
     s32 v3;
@@ -168,14 +168,14 @@ s32 CDownloadMissionRestartScene::func_v2() {
     return -2;
 }
 
-void CDownloadMissionRestartScene::func_v3() {
+void CDownloadMissionRestartScene::Draw() {
     if (mUnk_14 < 0) {
         return;
     }
     gMessageWindow.Draw();
 }
 
-void CDownloadMissionRestartScene::func_v7(s32 a1) {
+void CDownloadMissionRestartScene::UpdateAfterVBlank(s32 a1) {
     if (mUnk_14 < 0) {
         return;
     }

@@ -108,7 +108,7 @@ void CFieldMenuSuspendScene::ReleaseResource() {
     ReleasePartyList(&mUnk_2398);
 }
 
-s32 CFieldMenuSuspendScene::func_v2() {
+s32 CFieldMenuSuspendScene::Update() {
     s32 v1;
 
     mUnk_10.Update(0x1000);
@@ -138,18 +138,18 @@ s32 CFieldMenuSuspendScene::func_v2() {
     return -2;
 }
 
-void CFieldMenuSuspendScene::func_v3() {
+void CFieldMenuSuspendScene::Draw() {
     mUnk_10.Draw();
     gMessageWindow.Draw();
 }
 
-void CFieldMenuSuspendScene::func_v4() {}
+void CFieldMenuSuspendScene::UpdateAfterDraw() {}
 
 void CFieldMenuSuspendScene::func_v5() {
     mUnk_10.NopMenuManager();
 }
 
-void CFieldMenuSuspendScene::func_v7(s32 a1) {
+void CFieldMenuSuspendScene::UpdateAfterVBlank(s32 a1) {
     mUnk_10.ArrangeText();
     gMessageWindow.ArrangeText();
 }

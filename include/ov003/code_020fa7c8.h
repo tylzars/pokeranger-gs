@@ -17,7 +17,7 @@ public:
     s32 func_ov003_020fa820(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, s32 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual void func_v3();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
 
     /* 8 */ u16 mUnk_08;
@@ -29,7 +29,7 @@ public:
     s32 func_ov003_020fac58(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual void func_v3();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
     /* 08 */ s32 mUnk_08;
 };
@@ -41,7 +41,7 @@ public:
     s32 func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, CaptureCommand *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual void func_v3();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
 
     /* 08 */ u8 pad_08[0x4];
@@ -55,7 +55,7 @@ public:
     s32 func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, CaptureCommand *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual void func_v3();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
 
     /* 08 */ s32 mUnk_08;
@@ -67,7 +67,7 @@ public:
     s32 func_ov003_020fafd8(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual void func_v3();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -81,8 +81,8 @@ public:
     void func_ov003_020fb5f8(CCaptureContext *a1);
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual s32 func_v2();
-    virtual void func_v3();
+    virtual s32 UpdateAfterVBlank();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
     s32 ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, struct Unkov003_020fb218B *a4);
 

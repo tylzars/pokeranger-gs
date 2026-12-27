@@ -146,7 +146,7 @@ void CBossProduceScene::ReleaseResource() {
     mUnk_28.Release();
 }
 
-s32 CBossProduceScene::func_v2() {
+s32 CBossProduceScene::Update() {
     SoundManager *v1 = &gSoundManager;
 
     mUnk_28.Update(0x1000);
@@ -286,12 +286,12 @@ s32 CBossProduceScene::func_v2() {
     return -2;
 }
 
-void CBossProduceScene::func_v3() {
+void CBossProduceScene::Draw() {
     mUnk_28.Draw();
 }
 
 void CBossProduceScene::func_v5() {}
 
-void CBossProduceScene::func_v7(s32 a1) {
+void CBossProduceScene::UpdateAfterVBlank(s32 a1) {
     mUnk_28.ArrangeText();
 }

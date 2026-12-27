@@ -408,7 +408,7 @@ void CFieldScene::ReleaseResource() {
     gBrowserTable.Unload();
 }
 
-s32 CFieldScene::func_v2() {
+s32 CFieldScene::Update() {
     s32 nextSceneId;
     SaveData *saveData;
     CFieldContext *context;
@@ -531,7 +531,7 @@ s32 CFieldScene::UpdateContext(CFieldContext *context, CCommuDataManager *commuD
     return nextSceneId;
 }
 
-void CFieldScene::func_v3() {
+void CFieldScene::Draw() {
     CFieldContext *context;
     s32 frameCount;
     s32 showsTime;
@@ -539,7 +539,7 @@ void CFieldScene::func_v3() {
     s32 timerStatus;
     CActorManage *v6 = &gTutorialManage;
 
-    v6->func_v3();
+    v6->Draw();
     context = mUnk_14;
     if (context->mFramesPerUpdate != 1) {
         frameCount = context->mUpdateCount;
@@ -591,11 +591,11 @@ void CFieldScene::DrawFieldGraphics() {
     renderer->Draw();
 }
 
-void CFieldScene::func_v4() {
+void CFieldScene::UpdateAfterDraw() {
     mUnk_14->UpdateAfterSwap();
 }
 
-void CFieldScene::func_v7(s32 a1) {
+void CFieldScene::UpdateAfterVBlank(s32 a1) {
     CFieldContext *context;
 
     gMessageWindow.ArrangeText();
@@ -603,10 +603,10 @@ void CFieldScene::func_v7(s32 a1) {
     if (context == NULL) {
         return;
     }
-    context->UpdateFieldBeforeVBlank();
+    context->UpdateFieldAfterVBlank();
 }
 
-void CFieldScene::func_v6() {
+void CFieldScene::UpdateBeforeVBlank() {
     CFieldContext *context;
     s32 frameCount;
 

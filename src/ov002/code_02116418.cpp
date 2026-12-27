@@ -207,7 +207,7 @@ void CReleaseScene::ReleaseResource() {
     DeletePlayerGauge();
 }
 
-s32 CReleaseScene::func_v2() {
+s32 CReleaseScene::Update() {
     gKeyInput.GetPadKey();
     gTouchInput.GetTouchPanel();
     SoundManager *soundManager = &gSoundManager;
@@ -360,7 +360,7 @@ s32 CReleaseScene::func_v2() {
     return -2;
 }
 
-void CReleaseScene::func_v3() {
+void CReleaseScene::Draw() {
     CActorManage *actorManage;
 
     mMenuManager.Draw();
@@ -370,7 +370,7 @@ void CReleaseScene::func_v3() {
     gRenderer.SetupMatrices();
     G3_PushMtx();
     actorManage = &mActorManage;
-    actorManage->func_v3();
+    actorManage->Draw();
     gPlayerGauge->Draw();
     gCaptureBG.Update();
     gRenderer.DrawWrapper();
@@ -383,7 +383,7 @@ void CReleaseScene::func_v5() {
     mMenuManager.NopMenuManager();
 }
 
-void CReleaseScene::func_v7(s32 unused) {
+void CReleaseScene::UpdateAfterVBlank(s32 unused) {
     mMenuManager.ArrangeText();
     gMessageWindow.ArrangeText();
 }

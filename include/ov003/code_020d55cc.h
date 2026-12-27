@@ -35,7 +35,7 @@ public:
 
     virtual void DrawScreen() {}
     virtual void func_v9() {}
-    virtual void UpdateBeforeVBlank() {}
+    virtual void UpdateAfterVBlank() {}
 };
 
 // CaptureUpperRow.mState
@@ -69,7 +69,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     void InitTextBoxes();
     void InitRow(s32 a1);
     void CollectPokemonRows();

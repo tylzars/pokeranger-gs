@@ -20,7 +20,7 @@ public:
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
     virtual void func_v9();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
 
     /* 0008 */ struct LoadedMessageFile *mNameMessages;
     /* 000c */ struct LoadedMessageFile *mAssistKindMessages;

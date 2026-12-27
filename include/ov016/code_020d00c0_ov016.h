@@ -11,14 +11,14 @@ class CFieldMenuScene : public CScene {
 public:
     CFieldMenuScene();
     virtual ~CFieldMenuScene();
-    virtual s32 func_v2();
+    virtual s32 Update();
     virtual s32 GetSceneId();
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual void func_v3();
+    virtual void Draw();
     virtual void func_v5();
-    virtual void func_v7(s32 a1);
+    virtual void UpdateAfterVBlank(s32 a1);
     void func_ov016_020d19e0();
 
     /* 0010 */ s32 mUnk_10;

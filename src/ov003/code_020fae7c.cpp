@@ -90,4 +90,4 @@ s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCapt
 
 void CCaptureRunawayState::Leave(CCaptureContext *a1) {}
 
-void CCaptureRunawayState::func_v3() {}
+void CCaptureRunawayState::Draw() {}

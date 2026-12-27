@@ -99,10 +99,10 @@ CMultiPlayQuestFailureScene::CMultiPlayQuestFailureScene()
 
 CMultiPlayQuestFailureScene::~CMultiPlayQuestFailureScene() {}
 
-s32 CMultiPlayQuestFailureScene::func_v2() {
+s32 CMultiPlayQuestFailureScene::Update() {
     s32 v1;
 
-    v1 = CMultiPlayMenuScene::func_v2();
+    v1 = CMultiPlayMenuScene::Update();
     mUnk_23c4->Update(0x1000);
     return v1;
 }
@@ -112,8 +112,8 @@ void CMultiPlayQuestFailureScene::func_v5() {
     mUnk_23c4->NopMenuManager();
 }
 
-void CMultiPlayQuestFailureScene::func_v7(s32 a1) {
-    this->CMultiPlayMenuScene::func_v7(a1);
+void CMultiPlayQuestFailureScene::UpdateAfterVBlank(s32 a1) {
+    this->CMultiPlayMenuScene::UpdateAfterVBlank(a1);
     mUnk_23c4->ArrangeText();
 }
 
@@ -418,8 +418,8 @@ void CMultiPlayQuestFailureScene::func_v24() {
     }
 }
 
-void CMultiPlayQuestFailureScene::func_v3() {
-    CMultiPlayMenuScene::func_v3();
+void CMultiPlayQuestFailureScene::Draw() {
+    CMultiPlayMenuScene::Draw();
     mUnk_23c4->Draw();
     if (mUnk_2508 == 0) {
         return;

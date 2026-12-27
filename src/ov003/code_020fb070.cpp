@@ -232,7 +232,7 @@ void CCaptureResultState::func_ov003_020fb5f8(CCaptureContext *a1) {
     mState = 3;
 }
 
-s32 CCaptureResultState::func_v2() {
+s32 CCaptureResultState::UpdateAfterVBlank() {
     COBJText *v1;
 
     if (mState < 2) {
@@ -249,7 +249,7 @@ static inline s32 GetObjCharVramMode(void) {
     return (s32) (reg_GX_DISPCNT & 0x300010);
 }
 
-void CCaptureResultState::func_v3() {
+void CCaptureResultState::Draw() {
     Vec2 sp0;
     struct OamBuffer *pD = gScreenOamBuffers;
 

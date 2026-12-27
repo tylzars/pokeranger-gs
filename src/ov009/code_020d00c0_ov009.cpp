@@ -200,7 +200,7 @@ void CDictionaryScene::ReleaseResource() {
     mUnk_25a0 = 0;
 }
 
-s32 CDictionaryScene::func_v2() {
+s32 CDictionaryScene::Update() {
     s32 v1;
     COBJText *v2;
     s32 v3;
@@ -244,7 +244,7 @@ s32 CDictionaryScene::func_v2() {
     return -2;
 }
 
-void CDictionaryScene::func_v3() {
+void CDictionaryScene::Draw() {
     for (s32 i = 0; i < mUnk_259c; i++) {
         mUnk_25a0->ArrangeBox(i);
     }
@@ -253,7 +253,7 @@ void CDictionaryScene::func_v3() {
 
 void CDictionaryScene::func_v5() {}
 
-void CDictionaryScene::func_v7(s32 a1) {
+void CDictionaryScene::UpdateAfterVBlank(s32 a1) {
     mUnk_20.ArrangeText();
 }
 

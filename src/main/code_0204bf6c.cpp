@@ -67,13 +67,13 @@ void CCommuFieldUpper::func_v7() {
     mNormalScreen->func_v9();
 }
 
-void CCommuFieldUpper::UpdateBeforeVBlank() {
+void CCommuFieldUpper::UpdateAfterVBlank() {
     BOOL isLoaded;
 
     if (!mNormalScreen || (isLoaded = mIsLoaded) == FALSE) {
         return;
     }
-    mNormalScreen->UpdateBeforeVBlank();
+    mNormalScreen->UpdateAfterVBlank();
 }
 
 void CCommuFieldUpper::ScrollMapTo(s32 x, s32 y) {

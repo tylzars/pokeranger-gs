@@ -155,11 +155,11 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
     return 0;
 }
 
-s32 CCaptureIntrusionState::func_v2() {
+s32 CCaptureIntrusionState::UpdateAfterVBlank() {
     gCurrentCaptureContext->mCommuNotice->func_ov003_020f91e0();
 }
 
-void CCaptureIntrusionState::func_v3() {
+void CCaptureIntrusionState::Draw() {
     s32 v1;
 
     gCurrentCaptureContext->mCommuNotice->func_ov003_020f91dc();
@@ -376,6 +376,6 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
 
 void CCaptureDataChangeState::Leave(CCaptureContext *a1) {}
 
-void CCaptureDataChangeState::func_v3() {}
+void CCaptureDataChangeState::Draw() {}
 
 CCaptureDataChangeState data_ov003_02122810;

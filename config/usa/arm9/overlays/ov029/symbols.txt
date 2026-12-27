@@ -1,9 +1,9 @@
 _ZN22CMultiPlayToFieldScene12LoadResourceEv kind:function(arm,size=0x708) addr:0x020d00c0
 _ZN22CMultiPlayToFieldScene12InitGraphicsEv kind:function(arm,size=0x178) addr:0x020d07c8
 _ZN22CMultiPlayToFieldScene15ReleaseResourceEv kind:function(arm,size=0x20) addr:0x020d0940
-_ZN22CMultiPlayToFieldScene7func_v2Ev kind:function(arm,size=0x94) addr:0x020d0960
-_ZN22CMultiPlayToFieldScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d09f4
-_ZN22CMultiPlayToFieldScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d0a08
+_ZN22CMultiPlayToFieldScene6UpdateEv kind:function(arm,size=0x94) addr:0x020d0960
+_ZN22CMultiPlayToFieldScene4DrawEv kind:function(arm,size=0x14) addr:0x020d09f4
+_ZN22CMultiPlayToFieldScene17UpdateAfterVBlankEi kind:function(arm,size=0x14) addr:0x020d0a08
 _ZN22CMultiPlayToFieldSceneD0Ev kind:function(arm,size=0x20) addr:0x020d0a1c weak
 _ZN22CMultiPlayToFieldSceneD1Ev kind:function(arm,size=0x18) addr:0x020d0a3c weak
 data_ov029_020d0a60 kind:data(any) addr:0x020d0a60

@@ -102,7 +102,7 @@ static inline struct SaveBlock *func_ov032_020d0d84_inline() {
     return gSaveData.GetSaveValue_inline();
 }
 
-s32 CDownloadMissionEndScene::func_v2() {
+s32 CDownloadMissionEndScene::Update() {
     MessageWindow *v1 = &gMessageWindow;
 
     v1->Update();
@@ -236,11 +236,11 @@ s32 CDownloadMissionEndScene::func_v2() {
     return -2;
 }
 
-void CDownloadMissionEndScene::func_v3() {
+void CDownloadMissionEndScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CDownloadMissionEndScene::func_v7(s32 a1) {
+void CDownloadMissionEndScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }
 

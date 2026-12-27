@@ -178,8 +178,8 @@ void CTutorialManage::ReleaseTutorial() {
     self->mScript.Unload();
 }
 
-void CTutorialManage::func_v3() {
-    CActorManage::func_v3();
+void CTutorialManage::Draw() {
+    CActorManage::Draw();
 }
 
 void CTutorialManage::StartEmulation() {

@@ -91,4 +91,4 @@ s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, CCaptu
 
 void CCaptureRewardState::Leave(CCaptureContext *a1) {}
 
-void CCaptureRewardState::func_v3() {}
+void CCaptureRewardState::Draw() {}

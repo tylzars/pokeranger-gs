@@ -1853,8 +1853,8 @@ void CRangerNetScene::func_v24() {
     mUnk_2408->func_ov027_020e2544();
 }
 
-void CRangerNetScene::func_v3() {
-    CMultiPlayMenuScene::func_v3();
+void CRangerNetScene::Draw() {
+    CMultiPlayMenuScene::Draw();
     mUnk_2404->func_ov027_020e21cc();
 }
 

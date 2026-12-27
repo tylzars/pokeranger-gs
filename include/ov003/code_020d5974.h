@@ -32,7 +32,7 @@ public:
     virtual s32 UpdateUpper();
     virtual void Draw();
     virtual void func_v7();
-    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank();
     virtual void Reset();
 
     /* 04 */ s32 mScreenKind;

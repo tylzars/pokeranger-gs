@@ -170,7 +170,7 @@ void CCaptureScene::SetContext() {
     gCaptureContext = &gCaptureContextObject;
 }
 
-s32 CCaptureScene::func_v2() {
+s32 CCaptureScene::Update() {
     gCaptureCommandManage->StorePokemonRecords();
     UpdateCapture();
 }
@@ -271,7 +271,7 @@ void CCaptureScene::ChangeState() {
     gCaptureContext->mNextState = CAPTURE_STATE_NONE;
 }
 
-void CCaptureScene::func_v3() {
+void CCaptureScene::Draw() {
     class CRenderer *renderer;
 
     renderer = &gRenderer;
@@ -281,14 +281,14 @@ void CCaptureScene::func_v3() {
     renderer->SetupMatrices();
     gCaptureContext->Draw();
     if (mUnk_14) {
-        mUnk_14->func_v3();
+        mUnk_14->Draw();
     }
     renderer->DrawWrapper();
     renderer->NopRenderer();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CCaptureScene::func_v4() {
+void CCaptureScene::UpdateAfterDraw() {
     gCaptureContext->DrawUpper();
 }
 
@@ -296,12 +296,12 @@ void CCaptureScene::func_v5() {
     gCaptureContext->func_v6();
 }
 
-void CCaptureScene::func_v7(s32 a1) {
+void CCaptureScene::UpdateAfterVBlank(s32 a1) {
     CCaptureState *state;
 
     state = mUnk_14;
     if (state != NULL) {
-        state->func_v2();
+        state->UpdateAfterVBlank();
     }
     gCaptureContext->UpdateAfterVBlank();
 }

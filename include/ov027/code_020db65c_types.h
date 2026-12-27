@@ -488,7 +488,7 @@ public:
     void func_ov027_020df8f4();
     void func_ov027_020df908();
     virtual ~CRangerNetScene();
-    virtual void func_v3();
+    virtual void Draw();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();

@@ -402,14 +402,14 @@ void CCaptureBeforeState::Proc(CCaptureContext *a1, s32 a2) {
     CActorManage::UpdateActors(a2);
 }
 
-void CCaptureBeforeState::func_v3() {
+void CCaptureBeforeState::Draw() {
     if (mUnk_70 != 0) {
         gRenderer.AddDrawable(this);
     }
-    CActorManage::func_v3();
+    CActorManage::Draw();
 }
 
-s32 CCaptureBeforeState::func_v2() {
+s32 CCaptureBeforeState::UpdateAfterVBlank() {
     s32 v1;
     s32 v2;
 

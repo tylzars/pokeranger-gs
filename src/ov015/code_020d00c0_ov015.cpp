@@ -221,7 +221,7 @@ void CQuestScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
 }
 
-s32 CQuestScene::func_v2() {
+s32 CQuestScene::Update() {
     class SoundManager *v1;
     s32 v2;
     s32 v3;
@@ -330,13 +330,13 @@ s32 CQuestScene::func_v2() {
     return -2;
 }
 
-void CQuestScene::func_v3() {
+void CQuestScene::Draw() {
     mUnk_18.Draw();
 }
 
 void CQuestScene::func_v5() {}
 
-void CQuestScene::func_v7(s32 a1) {
+void CQuestScene::UpdateAfterVBlank(s32 a1) {
     mUnk_18.ArrangeText();
 }
 

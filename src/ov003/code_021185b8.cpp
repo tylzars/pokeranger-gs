@@ -125,7 +125,7 @@ void CStaffrollScene::ReleaseResource() {
     gSoundManager.StopSeq(0x14);
 }
 
-s32 CStaffrollScene::func_v2() {
+s32 CStaffrollScene::Update() {
     func_ov003_02118a6c(mUnk_14, 0);
 }
 
@@ -177,7 +177,7 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
     return v2;
 }
 
-void CStaffrollScene::func_v3() {
+void CStaffrollScene::Draw() {
     func_ov003_02118b80();
 }
 
@@ -192,18 +192,18 @@ void CStaffrollScene::func_ov003_02118b80() {
     mUnk_14->func_v2();
     v3 = mUnk_10;
     if (v3) {
-        v3->func_v3();
+        v3->Draw();
     }
     v1->SetupMatrices();
     v1->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CStaffrollScene::func_v4() {
+void CStaffrollScene::UpdateAfterDraw() {
     mUnk_14->func_v3();
 }
 
-void CStaffrollScene::func_v7(s32 a1) {
+void CStaffrollScene::UpdateAfterVBlank(s32 a1) {
     if (!mUnk_14) {
         return;
     }

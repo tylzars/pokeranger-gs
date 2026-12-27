@@ -16,12 +16,12 @@ void CSCustomTutoScene::LoadResource() {}
 
 void CSCustomTutoScene::ReleaseResource() {}
 
-s32 CSCustomTutoScene::func_v2() {
+s32 CSCustomTutoScene::Update() {
     return SCENE_ID_FIELD;
 }
 
-void CSCustomTutoScene::func_v3() {}
+void CSCustomTutoScene::Draw() {}
 
 void CSCustomTutoScene::func_v5() {}
 
-void CSCustomTutoScene::func_v7(s32 a1) {}
+void CSCustomTutoScene::UpdateAfterVBlank(s32 a1) {}

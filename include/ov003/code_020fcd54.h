@@ -17,7 +17,7 @@ public:
     CCaptureDataChangeState();
     virtual void Init(CCaptureContext *a1);
     virtual void Proc(CCaptureContext *a1, s32 a2);
-    virtual void func_v3();
+    virtual void Draw();
     virtual void Leave(class CCaptureContext *a1);
     s32 func_ov003_020fd550(CCaptureContext *a1);
 

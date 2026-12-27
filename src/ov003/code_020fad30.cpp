@@ -107,4 +107,4 @@ void CCaptureLoseState::Leave(CCaptureContext *a1) {
     gMessageFiles.Unload(0x10000e9);
 }
 
-void CCaptureLoseState::func_v3() {}
+void CCaptureLoseState::Draw() {}

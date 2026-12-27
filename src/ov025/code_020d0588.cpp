@@ -123,7 +123,7 @@ void CDoubleScreenContext::func_ov025_020d0788() {
 
     if ((mUnk_12c.mUnk_20 & 0x20) != 0) {
         v1 = mUnk_12c.mUnk_1c;
-        v1->func_v3();
+        v1->Draw();
     }
     mUnk_18.func_ov025_020d0994();
 }

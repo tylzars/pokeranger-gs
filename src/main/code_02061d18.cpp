@@ -199,7 +199,7 @@ void CMultiPlayMenuScene::func_v18() {
     bgControl.SetControl(&bgParams);
 }
 
-s32 CMultiPlayMenuScene::func_v2() {
+s32 CMultiPlayMenuScene::Update() {
     s32 linkLevel;
 
     mUnk_10.Update(0x1000);
@@ -330,7 +330,7 @@ BOOL CMultiPlayMenuScene::IsResourceLoaded() {
     return mUnk_23a8;
 }
 
-void CMultiPlayMenuScene::func_v3() {
+void CMultiPlayMenuScene::Draw() {
     mUnk_10.Draw();
 }
 
@@ -338,7 +338,7 @@ void CMultiPlayMenuScene::func_v5() {
     mUnk_10.NopMenuManager();
 }
 
-void CMultiPlayMenuScene::func_v7(s32 a1) {
+void CMultiPlayMenuScene::UpdateAfterVBlank(s32 a1) {
     mUnk_10.ArrangeText();
 }
 

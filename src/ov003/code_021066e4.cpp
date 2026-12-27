@@ -570,8 +570,8 @@ void CSkyCaptureBeforeState::func_v5(CSkyContext *a1) {
     mUnk_2c.func_ov003_02115c50();
 }
 
-void CSkyCaptureBeforeState::func_v3() {
-    CActorManage::func_v3();
+void CSkyCaptureBeforeState::Draw() {
+    CActorManage::Draw();
     mUnk_2c.Draw();
 }
 

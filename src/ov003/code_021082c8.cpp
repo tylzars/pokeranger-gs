@@ -332,7 +332,7 @@ void CSkyMenuState::func_v5(CSkyContext *a1) {
     }
 }
 
-void CSkyMenuState::func_v3() {
+void CSkyMenuState::Draw() {
     if ((mUnk_08 & 2) == 0 || (mUnk_08 & 4) != 0) {
         return;
     }

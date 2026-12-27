@@ -101,7 +101,7 @@ s32 gSkyToFieldIndex;
 
 #include "main/code_0205c3a4.h"
 #include "main/scene_ids.h"
-s32 CSkyToFieldScene::func_v2() {
+s32 CSkyToFieldScene::Update() {
     const struct SkyToFieldEntry *entry = &gSkyToFieldTable[*&gSkyToFieldIndex];
     gSaveData.GetSaveValue_inline()->mMapId = entry->mMapId;
     Vec2 position;

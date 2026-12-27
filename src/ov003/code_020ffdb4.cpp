@@ -141,7 +141,7 @@ void CSkyScene::ReleaseResource() {
     gMessageWindow.ReleaseMessageWindow();
 }
 
-s32 CSkyScene::func_v2() {
+s32 CSkyScene::Update() {
     gMessageWindow.Update();
     func_ov003_02100174(mUnk_14, 0);
 }
@@ -194,7 +194,7 @@ s32 CSkyScene::func_ov003_02100174(CSkyContext *a1, s32 a2) {
     return v2;
 }
 
-void CSkyScene::func_v3() {
+void CSkyScene::Draw() {
     func_ov003_0210029c();
     gMessageWindow.Draw();
 }
@@ -212,18 +212,18 @@ void CSkyScene::func_ov003_0210029c() {
     v2->func_v2();
     v3 = mUnk_10;
     if (v3) {
-        v3->func_v3();
+        v3->Draw();
     }
     v1->SetupMatrices();
     v1->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CSkyScene::func_v4() {
+void CSkyScene::UpdateAfterDraw() {
     mUnk_14->func_v3();
 }
 
-void CSkyScene::func_v7(s32 a1) {
+void CSkyScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
     if (mUnk_14 != 0) {
         mUnk_14->func_v4();

@@ -198,26 +198,26 @@ void CCommuWaitingRoom::LoadResource() {
     DisableScreenFaders();
 }
 
-BOOL CCommuWaitingRoom::func_v11() {
+BOOL CCommuWaitingRoom::Load() {
     LoadResource();
     mIsLoaded = TRUE;
     mCommuDataManager->mElapsedFrames = 1;
     return TRUE;
 }
 
-s32 CCommuWaitingRoom::func_v2() {
+s32 CCommuWaitingRoom::Update() {
     EnableScreenFaders();
     gMessageWindow.Update();
     UpdateContext(mUnk_14, mCommuDataManager);
 }
 
-void CCommuWaitingRoom::func_v3() {
+void CCommuWaitingRoom::Draw() {
     DrawFieldGraphics();
     gMessageWindow.Draw();
 }
 
-void CCommuWaitingRoom::func_v4() {
-    CFieldScene::func_v4();
+void CCommuWaitingRoom::UpdateAfterDraw() {
+    CFieldScene::UpdateAfterDraw();
 }
 
 void CCommuWaitingRoom::InitOwnPlayerState() {

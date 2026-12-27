@@ -433,7 +433,7 @@ void SignRecognizer::SetMemoMode() {
 }
 
 void SignRecognizer::Draw() {
-    mActorManage.func_v3();
+    mActorManage.Draw();
     if (mStatus == SIGN_STATUS_STOPPED) {
         return;
     }

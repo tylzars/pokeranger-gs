@@ -252,7 +252,7 @@ void CBrowserScene::ReleaseResource() {
     gBrowserNameOrderTable.Unload();
 }
 
-s32 CBrowserScene::func_v2() {
+s32 CBrowserScene::Update() {
     SoundManager *a = &gSoundManager;
     s32 b;
     s32 c;
@@ -771,13 +771,13 @@ s32 CBrowserScene::func_ov008_020d1d18() {
     return 0;
 }
 
-void CBrowserScene::func_v3() {
+void CBrowserScene::Draw() {
     mUnk_2c.Draw();
 }
 
 void CBrowserScene::func_v5() {}
 
-void CBrowserScene::func_v7(s32 a1) {
+void CBrowserScene::UpdateAfterVBlank(s32 a1) {
     mUnk_2c.ArrangeText();
 }
 

@@ -289,7 +289,7 @@ void CMultiPlayToFieldScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
 }
 
-s32 CMultiPlayToFieldScene::func_v2() {
+s32 CMultiPlayToFieldScene::Update() {
     s32 v1;
 
     gMessageWindow.Update();
@@ -311,10 +311,10 @@ s32 CMultiPlayToFieldScene::func_v2() {
     return -2;
 }
 
-void CMultiPlayToFieldScene::func_v3() {
+void CMultiPlayToFieldScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CMultiPlayToFieldScene::func_v7(s32 a1) {
+void CMultiPlayToFieldScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }

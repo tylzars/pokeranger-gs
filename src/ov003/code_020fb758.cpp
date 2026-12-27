@@ -206,7 +206,7 @@ void CCaptureAddBrowserState::Leave(CCaptureContext *a1) {
     gMessageFiles.Unload(0x10000e9);
 }
 
-s32 CCaptureAddBrowserState::func_v2() {
+s32 CCaptureAddBrowserState::UpdateAfterVBlank() {
     if (mState < 3) {
         return;
     }
@@ -216,7 +216,7 @@ s32 CCaptureAddBrowserState::func_v2() {
     mUnk_11c->ArrangeBox(0);
 }
 
-void CCaptureAddBrowserState::func_v3() {
+void CCaptureAddBrowserState::Draw() {
     Vec2 sp0;
     struct OamBuffer *pD = gScreenOamBuffers;
 

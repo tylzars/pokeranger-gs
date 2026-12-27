@@ -87,7 +87,7 @@ void CFieldUpperSingle::func_v9() {
     mMenuManager.NopMenuManager();
 }
 
-void CFieldUpperSingle::UpdateBeforeVBlank() {
+void CFieldUpperSingle::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 
@@ -129,6 +129,6 @@ void CFieldUpperPokemon::func_v9() {
     mMenuManager.NopMenuManager();
 }
 
-void CFieldUpperPokemon::UpdateBeforeVBlank() {
+void CFieldUpperPokemon::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }

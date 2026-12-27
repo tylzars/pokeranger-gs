@@ -103,7 +103,7 @@ void CFieldActorEffectManage::UpdateActors(s32 frames) {
     } while (clearIndex < ((mCapacity + 0x1f) >> 5));
 }
 
-void CFieldActorEffectManage::func_v3() {
+void CFieldActorEffectManage::Draw() {
     u32 capacity;
     s32 index;
     CActor *actor;

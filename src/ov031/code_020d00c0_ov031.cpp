@@ -126,7 +126,7 @@ void CSaveBetweenChaptersScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
 }
 
-s32 CSaveBetweenChaptersScene::func_v2() {
+s32 CSaveBetweenChaptersScene::Update() {
     s32 v1;
 
     gMessageWindow.Update();
@@ -148,10 +148,10 @@ s32 CSaveBetweenChaptersScene::func_v2() {
     return -2;
 }
 
-void CSaveBetweenChaptersScene::func_v3() {
+void CSaveBetweenChaptersScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CSaveBetweenChaptersScene::func_v7(s32 a1) {
+void CSaveBetweenChaptersScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }

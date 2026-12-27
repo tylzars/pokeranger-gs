@@ -173,7 +173,7 @@ void CDemoSignState::func_v5(CDemoContext *a1) {
 }
 
 void CDemoSignState::func_v3() {
-    ((CTutorialManage *) &gTutorialManage)->func_v3();
+    ((CTutorialManage *) &gTutorialManage)->Draw();
     mUnk_0c.func_ov028_020d7c40();
 }
 

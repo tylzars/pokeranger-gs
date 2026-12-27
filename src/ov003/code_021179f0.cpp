@@ -178,7 +178,7 @@ void CSkyGameScene::ReleaseResource() {
     gMessageWindow.ReleaseMessageWindow();
 }
 
-s32 CSkyGameScene::func_v2() {
+s32 CSkyGameScene::Update() {
     gMessageWindow.Update();
     func_ov003_02117db0(mUnk_14, 0);
 }
@@ -231,7 +231,7 @@ s32 CSkyGameScene::func_ov003_02117db0(CSkyContext *a1, s32 a2) {
     return v2;
 }
 
-void CSkyGameScene::func_v3() {
+void CSkyGameScene::Draw() {
     func_ov003_02117ed0();
     gMessageWindow.Draw();
 }
@@ -251,7 +251,7 @@ void CSkyGameScene::func_ov003_02117ed0() {
     v2->func_v2();
     v3 = mUnk_10;
     if (v3) {
-        v3->func_v3();
+        v3->Draw();
     }
     v1->SetupMatrices();
     v4 = v2->mUnk_227e << 0xc;
@@ -263,11 +263,11 @@ void CSkyGameScene::func_ov003_02117ed0() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CSkyGameScene::func_v4() {
+void CSkyGameScene::UpdateAfterDraw() {
     mUnk_14->func_v3();
 }
 
-void CSkyGameScene::func_v7(s32 a1) {
+void CSkyGameScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
     if (mUnk_14 != 0) {
         mUnk_14->func_v4();

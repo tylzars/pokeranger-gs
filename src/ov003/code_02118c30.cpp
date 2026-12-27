@@ -87,13 +87,13 @@ void CStaffrollContext::func_v2() {
 void CStaffrollContext::func_v7() {
 
     if ((mUnk_222c & 0x80) != 0) {
-        mUnk_e54->func_v3();
+        mUnk_e54->Draw();
     }
     if ((mUnk_222c & 0x20) != 0) {
-        mUnk_e58->func_v3();
+        mUnk_e58->Draw();
     }
     if ((mUnk_222c & 8) != 0) {
-        mUnk_e5c->func_v3();
+        mUnk_e5c->Draw();
     }
     mUnk_cfc.func_ov003_02101ef8();
 }

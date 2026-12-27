@@ -261,7 +261,7 @@ void CSignScene::ReleaseResource() {
     NopRandom();
 }
 
-s32 CSignScene::func_v2() {
+s32 CSignScene::Update() {
     CTouchPanel *p = gTouchInput.GetTouchPanel();
     SoundManager *q = &gSoundManager;
 
@@ -574,7 +574,7 @@ void CSignScene::func_ov007_020d1554() {
     gFieldCaptureLine.StorePoints(mUnk_58f8, 0);
 }
 
-void CSignScene::func_v3() {
+void CSignScene::Draw() {
     CActorManage *v1;
 
     gRenderer.Reset();
@@ -582,7 +582,7 @@ void CSignScene::func_v3() {
     gRenderer.SetupMatrices();
     G3_PushMtx();
     v1 = &mUnk_5a24;
-    v1->func_v3();
+    v1->Draw();
     mUnk_10.Draw();
     mUnk_3558.Draw();
     gMessageWindow.Draw();
@@ -595,7 +595,7 @@ void CSignScene::func_v3() {
 
 void CSignScene::func_v5() {}
 
-void CSignScene::func_v7(s32 a1) {
+void CSignScene::UpdateAfterVBlank(s32 a1) {
     mUnk_3558.ArrangeText();
     gMessageWindow.ArrangeText();
 }

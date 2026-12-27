@@ -5,9 +5,9 @@ _ZN23CCommuErrorMessageScene12InitGraphicsEv kind:function(arm,size=0x178) addr:
 _ZN23CCommuErrorMessageScene12LoadResourceEv kind:function(arm,size=0x18c) addr:0x020d02bc
 _ZN23CCommuErrorMessageScene19func_ov006_020d0448Ev kind:function(arm,size=0x14) addr:0x020d0448
 _ZN23CCommuErrorMessageScene15ReleaseResourceEv kind:function(arm,size=0x20) addr:0x020d045c
-_ZN23CCommuErrorMessageScene7func_v2Ev kind:function(arm,size=0x128) addr:0x020d047c
-_ZN23CCommuErrorMessageScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d05a4
-_ZN23CCommuErrorMessageScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d05b8
+_ZN23CCommuErrorMessageScene6UpdateEv kind:function(arm,size=0x128) addr:0x020d047c
+_ZN23CCommuErrorMessageScene4DrawEv kind:function(arm,size=0x14) addr:0x020d05a4
+_ZN23CCommuErrorMessageScene17UpdateAfterVBlankEi kind:function(arm,size=0x14) addr:0x020d05b8
 _ZTI23CCommuErrorMessageScene kind:data(any) addr:0x020d05e0 weak
 _ZTS23CCommuErrorMessageScene kind:data(byte[26]) addr:0x020d05ec weak
 _ZTV23CCommuErrorMessageScene kind:data(any) addr:0x020d0608

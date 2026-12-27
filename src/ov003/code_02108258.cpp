@@ -75,4 +75,4 @@ void CSkyExitState::Proc(CSkyContext *a1, s32 a2) {
 
 void CSkyExitState::func_v5(CSkyContext *a1) {}
 
-void CSkyExitState::func_v3() {}
+void CSkyExitState::Draw() {}

@@ -28,11 +28,11 @@ class CCommuScene : public CScene {
 public:
     CCommuScene();
     virtual ~CCommuScene();
-    virtual s32 func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v6();
-    virtual void func_v7(s32 unused);
+    virtual s32 Update();
+    virtual void Draw();
+    virtual void UpdateAfterDraw();
+    virtual void UpdateBeforeVBlank();
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();

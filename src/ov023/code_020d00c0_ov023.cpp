@@ -78,7 +78,7 @@ void CWaterScene::ReleaseResource() {
     gSoundManager.StopSeq(0x14);
 }
 
-s32 CWaterScene::func_v2() {
+s32 CWaterScene::Update() {
     func_ov023_020d0434(mUnk_14, 0);
 }
 
@@ -126,7 +126,7 @@ s32 CWaterScene::func_ov023_020d0434(CWaterContext *a1, s32 a2) {
     return v2;
 }
 
-void CWaterScene::func_v3() {
+void CWaterScene::Draw() {
     func_ov023_020d053c();
 }
 
@@ -165,11 +165,11 @@ void CWaterScene::func_ov023_020d053c() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CWaterScene::func_v4() {
+void CWaterScene::UpdateAfterDraw() {
     mUnk_14->func_ov023_020d0d94();
 }
 
-void CWaterScene::func_v7(s32 a1) {
+void CWaterScene::UpdateAfterVBlank(s32 a1) {
     CWaterContext *v1 = mUnk_14;
     if (!v1) {
         return;

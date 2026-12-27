@@ -63,7 +63,7 @@ static inline struct CapturePokemonEntry *func_02061940_inline2(struct CaptureDa
     return &v1[a1];
 }
 
-s32 CCaptureToFieldScene::func_v2() {
+s32 CCaptureToFieldScene::Update() {
     struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
     SaveData *saveData = &gSaveData;
     struct CaptureData *captureData = &gCaptureData;
@@ -118,7 +118,7 @@ s32 CCaptureToFieldScene::func_v2() {
     return SCENE_ID_FIELD;
 }
 
-s32 CCaptureToFieldSceneP::func_v2() {
+s32 CCaptureToFieldSceneP::Update() {
     CaptureData *captureData;
     SaveData *saveData;
     s32 position;

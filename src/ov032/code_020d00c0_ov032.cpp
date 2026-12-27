@@ -71,13 +71,13 @@ void CDownloadMissionStartScene::LoadResource() {
 
 void CDownloadMissionStartScene::ReleaseResource() {}
 
-s32 CDownloadMissionStartScene::func_v2() {
+s32 CDownloadMissionStartScene::Update() {
     return SCENE_ID_FIELD;
 }
 
-void CDownloadMissionStartScene::func_v3() {}
+void CDownloadMissionStartScene::Draw() {}
 
-void CDownloadMissionStartScene::func_v7(s32 a1) {}
+void CDownloadMissionStartScene::UpdateAfterVBlank(s32 a1) {}
 
 void CDownloadMissionStartScene::InitGraphics() {
     gDisplaySystem.ResetDisplay();

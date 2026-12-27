@@ -46,8 +46,8 @@ class CCaptureState {
 public:
     virtual void Init(CCaptureContext *a1) = 0;
     virtual void Proc(CCaptureContext *a1, s32 a2) = 0;
-    virtual s32 func_v2() {}
-    virtual void func_v3() = 0;
+    virtual s32 UpdateAfterVBlank() {}
+    virtual void Draw() = 0;
     virtual void Leave(class CCaptureContext *a1) = 0;
     virtual s32 func_v5() {
         return 1;
