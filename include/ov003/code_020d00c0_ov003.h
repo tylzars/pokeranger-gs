@@ -14,7 +14,6 @@ struct Unk020b7c7c;
 class CActor;
 class CCaptureContext;
 class CCaptureCommandManage;
-struct Unkov003_020e1c74;
 struct Unkov003_020f8eacT;
 struct Unkov003_0211de30;
 

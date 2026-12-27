@@ -291,21 +291,11 @@ s32 CSkyCapturePlayer::func_v15() {
     return 0;
 }
 
-struct Unkov003_02116990Z {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 pad_07[0x5];
-};
-
 s32 CSkyCapturePlayer::func_v16() {
     CCaptureCommandManage *v1;
     CSkyCaptureContext *v2;
     s32 v3;
-    struct Unkov003_02116990Z sp0;
+    struct Unkov003_020d1578B sp0;
 
     v1 = data_ov003_0211e234;
     if (data_ov003_0211e22c->func_ov003_020f3b38() == 0) {
@@ -317,9 +307,9 @@ s32 CSkyCapturePlayer::func_v16() {
         v2->mUnk_388.func_ov003_021178d4();
         v3 = mUnk_158;
         sp0.mUnk_01 = 0x85;
-        sp0.mUnk_04 = 0;
-        sp0.mUnk_05 = 0;
-        sp0.mUnk_06 = 0;
+        sp0.mUnk_04.mUnk_00_3[0] = 0;
+        sp0.mUnk_04.mUnk_00_3[1] = 0;
+        sp0.mUnk_04.mUnk_00_3[2] = 0;
         sp0.mUnk_00 = v3;
         v1->func_v2(&sp0, 1);
         return 1;

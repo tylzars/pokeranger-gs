@@ -7,11 +7,9 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020edb9c.h"
 
-struct Unkov003_020d11d4B;
 struct Unk01ff8050B;
 struct Unk0204f2c4;
 class CCaptureContext;
-struct Unkov003_020d0c58B;
 struct Unkov003_020d1578B;
 struct Unkov003_020d1634;
 struct Unkov003_020e498cY;
@@ -88,14 +86,6 @@ public:
     /* c */ u8 mUnk_0c;
     /* d */ u8 pad_0d[0x1];
     /* e */ s16 mUnk_0e;
-};
-
-struct Unkov003_020d0c58B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 pad_05[0x7];
 };
 
 struct Unkov003_020d1578B {

@@ -209,10 +209,10 @@ static inline void func_ov003_020d0c58_inline4(CCaptureCommandManage *a, s32 e, 
     if (g->mUnk_160 == 0 && h->mUnk_160 == 0) {
         if (g->mUnk_170.CLineBase::mUnk_08 != 0 && h->mUnk_170.CLineBase::mUnk_08 != 0 && k == g->mUnk_1c &&
             l == h->mUnk_1c) {
-            struct Unkov003_020d0c58B v;
+            struct Unkov003_020d1578B v;
             v.mUnk_01 = 0x84;
             v.mUnk_00 = i;
-            v.mUnk_04 = j;
+            v.mUnk_04.mUnk_00_3[0] = j;
             a->func_v3(&v, 1);
         } else if (e == i) {
             if (k == g->mUnk_1c && g->mUnk_170.CLineBase::mUnk_08 != 0) {
@@ -369,16 +369,8 @@ s32 CCaptureCommandManage::func_ov003_020d1188(s32 a1) {
     return 0;
 }
 
-struct Unkov003_020d11d4B {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 mUnk_04[4];
-    /* 08 */ u8 mUnk_08;
-};
-
 void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
-    struct Unkov003_020d11d4B *v1 = (Unkov003_020d11d4B *) a1;
+    struct Unkov003_020d1578B *v1 = (Unkov003_020d1578B *) a1;
     Unkov003_020d11d4D *v2;
     s32 v4;
     s32 v3;
@@ -395,7 +387,7 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
         v2->mUnk_0b |= v4;
         v2->mUnk_06 = v1->mUnk_01;
         for (v3 = 0; v3 < 8; v3++) {
-            v2->mUnk_0c.mUnk_00_3[v3] = v1->mUnk_04[v3];
+            v2->mUnk_0c.mUnk_00_3[v3] = v1->mUnk_04.mUnk_00_3[v3];
         }
         return;
     }
@@ -411,7 +403,7 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
             v8->mUnk_02 |= v4;
             v8->mUnk_00 = v1->mUnk_01;
             for (v3 = 0; v3 < 8; v3++) {
-                v8->mUnk_04[v3] = v1->mUnk_04[v3];
+                v8->mUnk_04[v3] = v1->mUnk_04.mUnk_00_3[v3];
             }
             return;
         }
@@ -421,7 +413,7 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
         }
         v8->mUnk_03 = 0;
         v8->mUnk_03 |= v4;
-        if (v1->mUnk_08 == 0) {
+        if (v1->mUnk_04.mUnk_00_3[4] == 0) {
             return;
         }
         v8->mUnk_03 |= 4;
@@ -563,30 +555,16 @@ void CCaptureCommandManage::func_v3(void *a1, s32 a2) {
     mUnk_dc->func_ov003_020d3f24((struct Unkov003_020d1578B *) a1);
 }
 
-struct Unkov003_020d15ccA {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 mUnk_07;
-};
-
-struct Unkov003_020d15cc {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 4 */ __attribute__((aligned(4))) Unkov003_020d15ccA mUnk_04;
-};
-
 void CCaptureCommandManage::func_ov003_020d15cc(s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u16 a6) {
-    struct Unkov003_020d15cc sp0;
+    struct Unkov003_020d1578B sp0;
 
     sp0.mUnk_01 = 0x8e;
-    Unkov003_020d15ccA *v1 = &sp0.mUnk_04;
+    union Unkov003_020f26f4 *v1 = &sp0.mUnk_04;
     sp0.mUnk_00 = a1;
-    v1->mUnk_00 = a2;
-    v1->mUnk_02 = a4;
-    v1->mUnk_07 = a5;
-    v1->mUnk_04 = a6;
-    v1->mUnk_06 = a3;
+    v1->mUnk_00_2[0] = a2;
+    v1->mUnk_00_2[1] = a4;
+    v1->mUnk_00_3[7] = a5;
+    v1->mUnk_00_2[2] = a6;
+    v1->mUnk_00_3[6] = a3;
     func_v2(&sp0, 1);
 }
