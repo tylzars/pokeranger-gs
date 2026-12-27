@@ -328,6 +328,7 @@ src/main/code_0200d554.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200d5ec.cpp:
+    complete
     .text       start:0x0200d5ec end:0x0200df14
     .init       start:0x02095d6c end:0x02095d98
     .ctor       start:0x020a1bac end:0x020a1bb0

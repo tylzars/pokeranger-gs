@@ -1974,9 +1974,9 @@ gApObjectPositions kind:data(any) addr:0x022afbda
 gApTouchRects kind:data(any) addr:0x022afbf2
 gApSelectionRects kind:data(byte[56]) addr:0x022afc2a
 gApMessageDigitColumns kind:data(any) addr:0x022afc64
-data_ov004_022afc6c kind:data(any) addr:0x022afc6c
-data_ov004_022afc70 kind:data(any) addr:0x022afc70
-gWayMoveTargets kind:data(any) addr:0x022afc86
+@666 kind:data(any) addr:0x022afc6c local
+@570 kind:data(byte[22]) addr:0x022afc70 local
+gWayMoveTargets kind:data(byte[32]) addr:0x022afc86
 gWayMessageDigitColumns kind:data(any) addr:0x022afca8
 gWayTouchRects kind:data(any) addr:0x022afcb0
 gWaySelectionRects kind:data(any) addr:0x022afcf0
@@ -2364,9 +2364,9 @@ gEditAddrZeroGroupText kind:data(any) addr:0x022b21c8
 @1004 kind:data(byte[21]) addr:0x022b240c local
 @1005 kind:data(byte[17]) addr:0x022b2424 local
 @1108 kind:data(byte[21]) addr:0x022b2438 local
-data_ov004_022b2450 kind:data(any) addr:0x022b2450
-data_ov004_022b2468 kind:data(any) addr:0x022b2468
-data_ov004_022b2480 kind:data(any) addr:0x022b2480
+@718 kind:data(byte[21]) addr:0x022b2450 local
+@719 kind:data(byte[21]) addr:0x022b2468 local
+@720 kind:data(byte[18]) addr:0x022b2480 local
 @807 kind:data(byte[21]) addr:0x022b2494 local
 @808 kind:data(byte[21]) addr:0x022b24ac local
 @809 kind:data(any) addr:0x022b24c4 local

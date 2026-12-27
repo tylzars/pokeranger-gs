@@ -776,7 +776,10 @@ src/ov004/ap_screen.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_0228d8e4.cpp:
+    complete
     .text       start:0x0228d8e4 end:0x0228e09c
+    .rodata     start:0x022afc6c end:0x022afd30
+    .data       start:0x022b2450 end:0x022b2494
     .bss        start:0x022f1a54 end:0x022f1a5c
 
 // provisional: file name and boundaries
