@@ -36,29 +36,29 @@
 #include "ov004/code_02276410.h"
 #include "gx_inlines.h"
 
-UnkStruct_ov027_020e537c::UnkStruct_ov027_020e537c() : mUnk_00(0), mUnk_04(0), mUnk_08(0) {}
+RangerNetButtonGroup::RangerNetButtonGroup() : mScene(0), mMenuManager(0), mMessageFiles(0) {}
 
-UnkStruct_ov027_020e537c::~UnkStruct_ov027_020e537c() {}
+RangerNetButtonGroup::~RangerNetButtonGroup() {}
 
-void UnkStruct_ov027_020e537c::func_ov027_020e53f0(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
+void RangerNetButtonGroup::func_ov027_020e53f0(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
     s32 v2;
 
-    mUnk_00 = a1;
-    mUnk_04 = a2;
-    mUnk_08 = a3;
+    mScene = a1;
+    mMenuManager = a2;
+    mMessageFiles = a3;
     for (v2 = 0; v2 < 4; v2++) {
-        mUnk_0c[v2].func_ov027_020e3a00(mUnk_00, mUnk_04, mUnk_08, v2);
+        mButtons[v2].func_ov027_020e3a00(mScene, mMenuManager, mMessageFiles, v2);
     }
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e5430() {
+void RangerNetButtonGroup::func_ov027_020e5430() {
     s32 v3;
     s32 v5;
     s32 v1;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v2;
+    RangerNetButton *v4;
+    RangerNetButton *v2;
 
-    v2 = mUnk_0c;
+    v2 = mButtons;
     v3 = 1;
     for (v1 = 0; v1 < 4; v1++) {
         v2->func_ov027_020e3ac0();
@@ -70,7 +70,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5430() {
     if (v3 == 0) {
         return;
     }
-    v4 = mUnk_0c;
+    v4 = mButtons;
     v5 = 0;
     do {
         v4->func_ov027_020e3be0();
@@ -79,9 +79,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5430() {
     } while (v5 < 4);
 }
 
-s32 UnkStruct_ov027_020e537c::func_ov027_020e549c(s32 a1) {
+s32 RangerNetButtonGroup::func_ov027_020e549c(s32 a1) {
     s32 v1;
-    UnkStruct_ov027_020e3984 *v2;
+    RangerNetButton *v2;
 
     v1 = 1;
     switch (a1) {
@@ -91,8 +91,8 @@ s32 UnkStruct_ov027_020e537c::func_ov027_020e549c(s32 a1) {
         case 3:
             v2 = func_ov027_020e5824(a1);
             if (v2->func_ov027_020e3d68() != 0 || v2->func_ov027_020e3d90() != 0) {
-                mUnk_00->func_ov027_020de150(5);
-                mUnk_00->func_ov027_020db608(v2->func_ov027_020e3bec(), 0);
+                mScene->StartSeqArcWrapper(5);
+                mScene->RequestAction(v2->func_ov027_020e3bec(), 0);
             }
             break;
         default:
@@ -102,15 +102,15 @@ s32 UnkStruct_ov027_020e537c::func_ov027_020e549c(s32 a1) {
     return v1;
 }
 
-UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e551c() {
+RangerNetButton *RangerNetButtonGroup::func_ov027_020e551c() {
     s32 v2;
-    UnkStruct_ov027_020e3984 *v1;
+    RangerNetButton *v1;
 
-    v1 = mUnk_0c;
+    v1 = mButtons;
     v2 = 0;
     do {
         if (v1->func_ov027_020e3bfc() != 0) {
-            return &mUnk_0c[v2];
+            return &mButtons[v2];
         }
         v2++;
         v1++;
@@ -118,13 +118,13 @@ UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e551c() {
     return 0;
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e5564(s32 a1) {
+void RangerNetButtonGroup::func_ov027_020e5564(s32 a1) {
     s32 v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
 
     v1 = 0;
-    v2 = mUnk_0c;
+    v2 = mButtons;
     do {
         v3 = v2;
         if (a1 == v2->func_ov027_020e3bec()) {
@@ -137,8 +137,8 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5564(s32 a1) {
     } while (v1 < 4);
 }
 
-s32 UnkStruct_ov027_020e537c::func_ov027_020e55c8() {
-    UnkStruct_ov027_020e3984 *v1;
+s32 RangerNetButtonGroup::func_ov027_020e55c8() {
+    RangerNetButton *v1;
 
     v1 = func_ov027_020e56ec();
     if (v1 == 0) {
@@ -147,11 +147,11 @@ s32 UnkStruct_ov027_020e537c::func_ov027_020e55c8() {
     return v1->func_ov027_020e3bf4();
 }
 
-s32 UnkStruct_ov027_020e537c::func_ov027_020e55e4() {
-    UnkStruct_ov027_020e3984 *v1;
+s32 RangerNetButtonGroup::func_ov027_020e55e4() {
+    RangerNetButton *v1;
     s32 v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e56ec();
     if (v1 == 0) {
@@ -175,11 +175,11 @@ s32 UnkStruct_ov027_020e537c::func_ov027_020e55e4() {
     return 1;
 }
 
-s32 UnkStruct_ov027_020e537c::func_ov027_020e5668() {
-    UnkStruct_ov027_020e3984 *v1;
+s32 RangerNetButtonGroup::func_ov027_020e5668() {
+    RangerNetButton *v1;
     s32 v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e56ec();
     if (v1 == 0) {
@@ -203,11 +203,11 @@ s32 UnkStruct_ov027_020e537c::func_ov027_020e5668() {
     return 1;
 }
 
-UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e56ec() {
+RangerNetButton *RangerNetButtonGroup::func_ov027_020e56ec() {
     s32 v2;
-    UnkStruct_ov027_020e3984 *v1;
+    RangerNetButton *v1;
 
-    v1 = mUnk_0c;
+    v1 = mButtons;
     v2 = 0;
     do {
         if (v1->func_ov027_020e3d90() != 0) {
@@ -219,11 +219,11 @@ UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e56ec() {
     return 0;
 }
 
-UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e5724(s32 a1) {
+RangerNetButton *RangerNetButtonGroup::func_ov027_020e5724(s32 a1) {
     s32 v2;
-    UnkStruct_ov027_020e3984 *v1;
+    RangerNetButton *v1;
 
-    v1 = mUnk_0c;
+    v1 = mButtons;
     v2 = 0;
     do {
         if (v1->func_ov027_020e3d68() != 0 && a1 == v1->func_ov027_020e3c40()) {
@@ -235,9 +235,9 @@ UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e5724(s32 a1) 
     return 0;
 }
 
-UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e5770() {
+RangerNetButton *RangerNetButtonGroup::func_ov027_020e5770() {
     s32 v1;
-    UnkStruct_ov027_020e3984 *v2;
+    RangerNetButton *v2;
 
     for (v1 = 8; v1 <= 0xb; v1++) {
         v2 = func_ov027_020e5724(v1);
@@ -248,9 +248,9 @@ UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e5770() {
     return 0;
 }
 
-UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e57a4() {
+RangerNetButton *RangerNetButtonGroup::func_ov027_020e57a4() {
     s32 v1;
-    UnkStruct_ov027_020e3984 *v2;
+    RangerNetButton *v2;
 
     for (v1 = 0xb; v1 >= 8; v1--) {
         v2 = func_ov027_020e5724(v1);
@@ -261,15 +261,15 @@ UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e57a4() {
     return 0;
 }
 
-UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e57d8(s32 a1) {
+RangerNetButton *RangerNetButtonGroup::func_ov027_020e57d8(s32 a1) {
     s32 v2;
-    UnkStruct_ov027_020e3984 *v1;
+    RangerNetButton *v1;
 
-    v1 = mUnk_0c;
+    v1 = mButtons;
     v2 = 0;
     do {
         if (a1 == v1->func_ov027_020e3bec()) {
-            return &mUnk_0c[v2];
+            return &mButtons[v2];
         }
         v2++;
         v1++;
@@ -277,15 +277,15 @@ UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e57d8(s32 a1) 
     return 0;
 }
 
-UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e5824(s32 a1) {
+RangerNetButton *RangerNetButtonGroup::func_ov027_020e5824(s32 a1) {
     s32 v2;
-    UnkStruct_ov027_020e3984 *v1;
+    RangerNetButton *v1;
 
-    v1 = mUnk_0c;
+    v1 = mButtons;
     v2 = 0;
     do {
         if (a1 == v1->func_ov027_020e3bf4()) {
-            return &mUnk_0c[v2];
+            return &mButtons[v2];
         }
         v2++;
         v1++;
@@ -293,20 +293,20 @@ UnkStruct_ov027_020e3984 *UnkStruct_ov027_020e537c::func_ov027_020e5824(s32 a1) 
     return 0;
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e5870() {
+void RangerNetButtonGroup::func_ov027_020e5870() {
     s32 v1;
     s32 v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v5;
-    UnkStruct_ov027_020e3984 *v6;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
+    RangerNetButton *v5;
+    RangerNetButton *v6;
     s32 v7;
     s32 v8;
     s32 v9;
     s32 v10;
 
-    v1 = mUnk_00->func_ov027_020dafc0();
-    v2 = mUnk_00->func_ov027_020db22c();
+    v1 = mScene->HasAnySlotData();
+    v2 = mScene->HasAnyResult();
     v3 = func_ov027_020e57d8(0xd9);
     v4 = func_ov027_020e57d8(0xda);
     v5 = func_ov027_020e57d8(0xdb);
@@ -321,9 +321,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5870() {
     v8 = 9;
     v4->func_ov027_020e3f70();
     v4->func_ov027_020e3eb8(v7);
-    v9 = mUnk_00->func_ov027_020db10c() != 0 ? 0 : 3;
+    v9 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
     v4->func_ov027_020e3de0(3, 5, v9);
-    if (v1 != 0) {
+    if (v1 != FALSE) {
         v4->func_ov027_020e3f00(9, 0xa);
         v7 = 6;
         v8 = 0xa;
@@ -331,11 +331,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5870() {
     v4->func_ov027_020e3e24();
     v5->func_ov027_020e3f70();
     v5->func_ov027_020e3eb8(v7);
-    v10 = mUnk_00->func_ov027_020db30c() != 0 ? 3 : 0;
+    v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
     v5->func_ov027_020e3de0(4, 6, v10);
-    if (v2 != 0) {
+    if (v2 != FALSE) {
         v5->func_ov027_020e3f00(v8, 0xa);
-        if (v1 != 0) {
+        if (v1 != FALSE) {
             v7 = 3;
             v8 = 0xb;
         } else {
@@ -352,17 +352,17 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5870() {
     v6->func_ov027_020e3ff8(0);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e5a3c() {
+void RangerNetButtonGroup::func_ov027_020e5a3c() {
     s32 v1;
     s32 v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v5;
-    UnkStruct_ov027_020e3984 *v6;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
+    RangerNetButton *v5;
+    RangerNetButton *v6;
     s32 v7;
 
-    v1 = mUnk_00->func_ov027_020dafc0();
-    v2 = mUnk_00->func_ov027_020db22c();
+    v1 = mScene->HasAnySlotData();
+    v2 = mScene->HasAnyResult();
     v3 = func_ov027_020e57d8(4);
     v4 = func_ov027_020e57d8(5);
     v5 = func_ov027_020e57d8(6);
@@ -372,16 +372,16 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5a3c() {
     v3->func_ov027_020e3e24();
     v3->func_ov027_020e3fa0();
     v7 = 1;
-    if (v1 != 0) {
+    if (v1 != FALSE) {
         v4->func_ov027_020e3f70();
         v4->func_ov027_020e3f00(v7, 0xa);
         v7 = 6;
     }
     v4->func_ov027_020e3e24();
-    if (v2 != 0) {
+    if (v2 != FALSE) {
         v5->func_ov027_020e3f70();
         v5->func_ov027_020e3f00(v7, 0xa);
-        v7 = v1 != 0 ? 3 : 6;
+        v7 = v1 != FALSE ? 3 : 6;
     }
     v5->func_ov027_020e3e24();
     v6->func_ov027_020e3f70();
@@ -390,11 +390,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5a3c() {
     v3->func_ov027_020e3ff8(0xd6);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e5b54() {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e5b54() {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e57d8(4);
     v2 = func_ov027_020e57d8(5);
@@ -409,7 +409,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5b54() {
     v2->func_ov027_020e3f90();
     v3->func_ov027_020e3eb8(0xd);
     v3->func_ov027_020e3de0(7, 0x4a, 1);
-    if (mUnk_00->func_ov027_020de078() != 0) {
+    if (mScene->IsBroadcastFound() != FALSE) {
         v3->func_ov027_020e3e6c(5);
         v3->func_ov027_020e3f00(0xa, 0xa);
     }
@@ -419,20 +419,20 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5b54() {
     v4->func_ov027_020e3ff8(0);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e5c74() {
+void RangerNetButtonGroup::func_ov027_020e5c74() {
     s32 v1;
     s32 v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v5;
-    UnkStruct_ov027_020e3984 *v6;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
+    RangerNetButton *v5;
+    RangerNetButton *v6;
     s32 v7;
     s32 v8;
     s32 v9;
     s32 v10;
 
-    v1 = mUnk_00->func_ov027_020dafc0();
-    v2 = mUnk_00->func_ov027_020db22c();
+    v1 = mScene->HasAnySlotData();
+    v2 = mScene->HasAnyResult();
     v3 = func_ov027_020e57d8(0xd9);
     v4 = func_ov027_020e57d8(0xe);
     v5 = func_ov027_020e57d8(0x4a);
@@ -443,7 +443,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5c74() {
     v4->func_ov027_020e3f70();
     v4->func_ov027_020e3f00(1, 0xa);
     v4->func_ov027_020e3e24();
-    if (mUnk_00->func_ov027_020de078() != 0) {
+    if (mScene->IsBroadcastFound() != FALSE) {
         v5->func_ov027_020e3f70();
         v5->func_ov027_020e3f00(6, 0xa);
     }
@@ -458,9 +458,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5c74() {
     v8 = 9;
     v4->func_ov027_020e3f70();
     v4->func_ov027_020e3eb8(v7);
-    v9 = mUnk_00->func_ov027_020db10c() != 0 ? 0 : 3;
+    v9 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
     v4->func_ov027_020e3de0(3, 5, v9);
-    if (v1 != 0) {
+    if (v1 != FALSE) {
         v4->func_ov027_020e3f00(9, 0xa);
         v7 = 6;
         v8 = 0xa;
@@ -468,11 +468,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5c74() {
     v4->func_ov027_020e3e24();
     v5->func_ov027_020e3f70();
     v5->func_ov027_020e3eb8(v7);
-    v10 = mUnk_00->func_ov027_020db30c() != 0 ? 3 : 0;
+    v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
     v5->func_ov027_020e3de0(4, 6, v10);
-    if (v2 != 0) {
+    if (v2 != FALSE) {
         v5->func_ov027_020e3f00(v8, 0xa);
-        if (v1 != 0) {
+        if (v1 != FALSE) {
             v7 = 3;
             v8 = 0xb;
         } else {
@@ -489,11 +489,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5c74() {
     v6->func_ov027_020e3ff8(0);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e5eb0() {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e5eb0() {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e57d8(0xd9);
     v2 = func_ov027_020e57d8(0xe);
@@ -505,7 +505,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5eb0() {
     v2->func_ov027_020e3e6c(0xa);
     v2->func_ov027_020e3f00(0xc, 0xa);
     v2->func_ov027_020e3e24();
-    if (mUnk_00->func_ov027_020de078() != 0) {
+    if (mScene->IsBroadcastFound() != FALSE) {
         v3->func_ov027_020e3f70();
         v3->func_ov027_020e3f00(6, 0xa);
     }
@@ -514,12 +514,12 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5eb0() {
     v4->func_ov027_020e3ff8(0xf);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e5f80(s32 *ba1, s32 a2, s32 a3) {
+void RangerNetButtonGroup::func_ov027_020e5f80(s32 *ba1, s32 a2, s32 a3) {
     struct UnkS32x3 *a1 = (struct UnkS32x3 *) ba1;
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -567,14 +567,14 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5f80(s32 *ba1, s32 a2, s32 a3) {
     v4->func_ov027_020e3ff8(a3);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6144(s32 a1) {
-    UnkStruct_ov027_020e3984 *v7;
+void RangerNetButtonGroup::func_ov027_020e6144(s32 a1) {
+    RangerNetButton *v7;
     s32 v6;
     s32 v5;
     s32 v4;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v1;
+    RangerNetButton *v3;
+    RangerNetButton *v2;
+    RangerNetButton *v1;
 
     v1 = func_ov027_020e57d8(0xd9);
     v2 = func_ov027_020e57d8(a1);
@@ -585,7 +585,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6144(s32 a1) {
     v2->func_ov027_020e3e6c(0xa);
     v2->func_ov027_020e3f00(0xc, 0xa);
     v2->func_ov027_020e3e24();
-    v3 = &mUnk_0c[1];
+    v3 = &mButtons[1];
     v4 = 4;
     v5 = 1;
     do {
@@ -606,12 +606,12 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6144(s32 a1) {
     } while (v5 < 4);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6238(s32 a1, s32 a2) {
-    UnkStruct_ov027_020e3984 *v5;
+void RangerNetButtonGroup::func_ov027_020e6238(s32 a1, s32 a2) {
+    RangerNetButton *v5;
     s32 v4;
-    UnkStruct_ov027_020e3984 *v3;
+    RangerNetButton *v3;
     s32 v2;
-    UnkStruct_ov027_020e3984 *v1;
+    RangerNetButton *v1;
 
     v1 = func_ov027_020e57d8(0xd9);
     if (a2 != 0) {
@@ -619,7 +619,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6238(s32 a1, s32 a2) {
     }
     v1->func_ov027_020e3e24();
     v2 = 4;
-    v3 = &mUnk_0c[1];
+    v3 = &mButtons[1];
     v4 = 1;
     do {
         v5 = v3;
@@ -640,11 +640,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6238(s32 a1, s32 a2) {
     (this)->func_ov027_020e62f8(a1);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e62f8(s32 a1) {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e62f8(s32 a1) {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e5824(0);
     v2 = func_ov027_020e5824(1);
@@ -657,11 +657,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e62f8(s32 a1) {
     v4->func_ov027_020e3ff8(a1);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e63a0() {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e63a0() {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e57d8(0xd9);
     v2 = func_ov027_020e57d8(0xe);
@@ -680,11 +680,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e63a0() {
     v4->func_ov027_020e3ff8(0x4b);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6460(s32 a1, s32 a2) {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e6460(s32 a1, s32 a2) {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e5824(0);
     v2 = func_ov027_020e5824(1);
@@ -706,11 +706,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6460(s32 a1, s32 a2) {
     v4->func_ov027_020e3e24();
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6554() {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e6554() {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e5824(0);
     v2 = func_ov027_020e5824(1);
@@ -727,11 +727,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6554() {
     v4->func_ov027_020e3e24();
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e65fc(s32 a1) {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e65fc(s32 a1) {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e5824(0);
     v2 = func_ov027_020e5824(1);
@@ -747,11 +747,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e65fc(s32 a1) {
     func_ov027_020e669c(a1);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e669c(s32 a1) {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e669c(s32 a1) {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e5824(0);
     v2 = func_ov027_020e5824(1);
@@ -768,15 +768,15 @@ void UnkStruct_ov027_020e537c::func_ov027_020e669c(s32 a1) {
     v4->func_ov027_020e3ff8(a1);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6764() {
+void RangerNetButtonGroup::func_ov027_020e6764() {
     s32 v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
+    RangerNetButton *v5;
     s32 v6;
 
-    v1 = mUnk_00->func_ov027_020db22c();
+    v1 = mScene->HasAnyResult();
     v2 = func_ov027_020e57d8(4);
     v3 = func_ov027_020e57d8(5);
     v4 = func_ov027_020e57d8(6);
@@ -790,7 +790,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6764() {
     v3->func_ov027_020e3fa0();
     v3->func_ov027_020e3e24();
     v6 = 6;
-    if (v1 != 0) {
+    if (v1 != FALSE) {
         v4->func_ov027_020e3f70();
         v4->func_ov027_020e3f00(v6, 0xa);
         v6 = 3;
@@ -801,11 +801,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6764() {
     v5->func_ov027_020e3e24();
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6860() {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e6860() {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -822,9 +822,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6860() {
     v6 = 0;
     v7 = 1;
     v1->func_ov027_020e3eb8(0xd);
-    v8 = mUnk_00->func_ov027_020db13c() != 0 ? 0 : 3;
+    v8 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
     v1->func_ov027_020e3de0(8, 0x75, v8);
-    if (mUnk_00->func_ov027_020daff4() != 0) {
+    if (mScene->HasAnyListedSlotData() != FALSE) {
         v1->func_ov027_020e3f00(9, 0xa);
         v1->func_ov027_020e3e24();
         v1->func_ov027_020e3f90();
@@ -835,9 +835,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6860() {
         v1->func_ov027_020e3e24();
     }
     v3->func_ov027_020e3eb8(0xd);
-    v9 = mUnk_00->func_ov027_020db19c() != 0 ? 0 : 3;
+    v9 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
     v3->func_ov027_020e3de0(9, 0x79, v9);
-    if (mUnk_00->func_ov027_020db058() != 0) {
+    if (mScene->HasAnyUnlistedSlotData() != FALSE) {
         v3->func_ov027_020e3e6c(v6);
         v3->func_ov027_020e3f00(v5, 0xa);
         v3->func_ov027_020e3e24();
@@ -852,19 +852,19 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6860() {
     v4->func_ov027_020e3ff8(0);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e69e8() {
+void RangerNetButtonGroup::func_ov027_020e69e8() {
     s32 v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
+    RangerNetButton *v5;
     s32 v6;
     s32 v7;
     s32 v8;
     s32 v9;
     s32 v10;
 
-    v1 = mUnk_00->func_ov027_020db22c();
+    v1 = mScene->HasAnyResult();
     v2 = func_ov027_020e57d8(0xd9);
     v3 = func_ov027_020e57d8(0x75);
     v4 = func_ov027_020e57d8(0x79);
@@ -874,13 +874,13 @@ void UnkStruct_ov027_020e537c::func_ov027_020e69e8() {
     v2->func_ov027_020e3f00(9, 0xa);
     v2->func_ov027_020e3e24();
     v6 = 1;
-    if (mUnk_00->func_ov027_020daff4() != 0) {
+    if (mScene->HasAnyListedSlotData() != FALSE) {
         v3->func_ov027_020e3f70();
         v3->func_ov027_020e3f00(v6, 0xa);
         v6 = 6;
     }
     v3->func_ov027_020e3e24();
-    if (mUnk_00->func_ov027_020db058() != 0) {
+    if (mScene->HasAnyUnlistedSlotData() != FALSE) {
         v4->func_ov027_020e3f70();
         v4->func_ov027_020e3f00(v6, 0xa);
     }
@@ -891,7 +891,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e69e8() {
     v3->func_ov027_020e3de0(2, 4, 0);
     v3->func_ov027_020e3f00(8, 0xa);
     v3->func_ov027_020e3e24();
-    v7 = mUnk_00->func_ov027_020db10c() != 0 ? 0 : 3;
+    v7 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
     v2->func_ov027_020e3de0(1, 5, v7);
     v2->func_ov027_020e3e6c(0xa);
     v2->func_ov027_020e3f90();
@@ -900,9 +900,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e69e8() {
     v9 = 0xa;
     v4->func_ov027_020e3f70();
     v4->func_ov027_020e3eb8(v8);
-    v10 = mUnk_00->func_ov027_020db30c() != 0 ? 3 : 0;
+    v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
     v4->func_ov027_020e3de0(4, 6, v10);
-    if (v1 != 0) {
+    if (v1 != FALSE) {
         v4->func_ov027_020e3f00(0xa, 0xa);
         v8 = 3;
         v9 = 0xb;
@@ -916,11 +916,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e69e8() {
     v5->func_ov027_020e3ff8(0);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6c10() {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e6c10() {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
 
     v1 = func_ov027_020e57d8(0xd9);
     v2 = func_ov027_020e57d8(0x75);
@@ -935,7 +935,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6c10() {
     v2->func_ov027_020e3f00(8, 0xa);
     v2->func_ov027_020e3fa0();
     v2->func_ov027_020e3e24();
-    if (mUnk_00->func_ov027_020db058() != 0) {
+    if (mScene->HasAnyUnlistedSlotData() != FALSE) {
         v3->func_ov027_020e3f70();
         v3->func_ov027_020e3f00(6, 0xa);
     }
@@ -943,18 +943,18 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6c10() {
     v4->func_ov027_020e3e24();
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6cf8(s32 *a1, s32 a2) {
+void RangerNetButtonGroup::func_ov027_020e6cf8(s32 *a1, s32 a2) {
     s32 *v1;
-    UnkStruct_ov027_020e3984 *v2;
+    RangerNetButton *v2;
     s32 v3;
     s32 v4;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v5;
     s32 v9;
     s32 v7;
     s32 v10;
     s32 v8;
     s32 v11;
-    UnkStruct_ov027_020e3984 *v12;
+    RangerNetButton *v12;
     s32 v13;
     struct Unkov027_020e6cf8X b4;
 
@@ -968,7 +968,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6cf8(s32 *a1, s32 a2) {
         v2 = func_ov027_020e57d8(0xdb);
         v3 = 0;
         v4 = 0;
-        v5 = mUnk_0c;
+        v5 = mButtons;
         do {
             v4++;
             if (v5 != v2) {
@@ -988,7 +988,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6cf8(s32 *a1, s32 a2) {
         v12 = b4.mUnk_00[v8];
         v12->func_ov027_020e3eb8(0xd);
         if (v11 != -1) {
-            v13 = mUnk_00->func_ov027_020db1e8(v11) != 0 ? 4 : 3;
+            v13 = mScene->IsSlotDone(v11) != FALSE ? 4 : 3;
             v12->func_ov027_020e3de0(v11 + 0x1a, v11 + 0x7b, v13);
             v12->func_ov027_020e3e6c(v7);
             v12->func_ov027_020e3f00(v9, 0xa);
@@ -1006,17 +1006,17 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6cf8(s32 *a1, s32 a2) {
     }
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
-    UnkStruct_ov027_020e3984 *v1;
+void RangerNetButtonGroup::func_ov027_020e6e70() {
+    RangerNetButton *v1;
     s32 v2;
     s32 v3;
-    UnkStruct_ov027_020e3984 *v4;
+    RangerNetButton *v4;
     s32 v6;
     s32 v7;
-    UnkStruct_ov027_020e3984 *v9;
+    RangerNetButton *v9;
     s32 v10;
-    UnkStruct_ov027_020e3984 *v11;
-    UnkStruct_ov027_020e3984 *v12;
+    RangerNetButton *v11;
+    RangerNetButton *v12;
     s32 v13;
     s32 v14;
     struct Unkov027_020e6cf8X b0;
@@ -1024,7 +1024,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
     v1 = func_ov027_020e57d8(0xdb);
     v2 = 0;
     v3 = 0;
-    v4 = mUnk_0c;
+    v4 = mButtons;
     do {
         v3++;
         if (v4 != v1) {
@@ -1059,14 +1059,14 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
     b0.mUnk_00[0]->func_ov027_020e3de0(3, 0xd9, 0);
     b0.mUnk_00[0]->func_ov027_020e3f00(8, 0xa);
     b0.mUnk_00[0]->func_ov027_020e3e24();
-    v13 = mUnk_00->func_ov027_020db13c() != 0 ? 0 : 3;
+    v13 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
     v1->func_ov027_020e3de0(1, 0x75, v13);
     v1->func_ov027_020e3f90();
     v1->func_ov027_020e3e24();
     v11->func_ov027_020e3eb8(2);
-    v14 = mUnk_00->func_ov027_020db19c() != 0 ? 0 : 3;
+    v14 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
     v11->func_ov027_020e3de0(9, 0x79, v14);
-    if (mUnk_00->func_ov027_020db058() != 0) {
+    if (mScene->HasAnyUnlistedSlotData() != FALSE) {
         v11->func_ov027_020e3f00(0xa, 0xa);
         v11->func_ov027_020e3e24();
     } else {
@@ -1077,12 +1077,12 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
     v12->func_ov027_020e3ff8(0);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e7060(s32 a1, s32 a2) {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
+void RangerNetButtonGroup::func_ov027_020e7060(s32 a1, s32 a2) {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
     s32 v3;
     s32 v4;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -1108,7 +1108,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7060(s32 a1, s32 a2) {
     }
     v3 = 0;
     v4 = 0;
-    v5 = mUnk_0c;
+    v5 = mButtons;
     do {
         if (v5 != v2 && v5 != v1) {
             v5->func_ov027_020e3f70();
@@ -1126,25 +1126,25 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7060(s32 a1, s32 a2) {
     } while (v4 < 4);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e71a0(s32 a1, s32 *a2) {
+void RangerNetButtonGroup::func_ov027_020e71a0(s32 a1, s32 *a2) {
     s32 *v1;
-    UnkStruct_ov027_020e3984 *v2;
+    RangerNetButton *v2;
     s32 v3;
     s32 v4;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v5;
     s32 v9;
     s32 v7;
     s32 v8;
     s32 v11;
-    UnkStruct_ov027_020e3984 *v12;
+    RangerNetButton *v12;
     s32 v13;
-    UnkStruct_ov027_020e3984 *b4[3];
+    RangerNetButton *b4[3];
 
     v1 = a2;
     v2 = func_ov027_020e57d8(0xdb);
     v3 = 0;
     v4 = 0;
-    v5 = mUnk_0c;
+    v5 = mButtons;
     do {
         v4++;
         if (v5 != v2) {
@@ -1165,7 +1165,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e71a0(s32 a1, s32 *a2) {
         v12->func_ov027_020e3eb8(0xd);
         v12->func_ov027_020e3f70();
         if (v11 != -1) {
-            v13 = mUnk_00->func_ov027_020db1e8(v11) != 0 ? 4 : 3;
+            v13 = mScene->IsSlotDone(v11) != FALSE ? 4 : 3;
             v12->func_ov027_020e3de0(v11 + 0x1a, v11 + 0x7b, v13);
             v12->func_ov027_020e3e6c(v7);
             v12->func_ov027_020e3f00(v9, 0xa);
@@ -1182,16 +1182,16 @@ void UnkStruct_ov027_020e537c::func_ov027_020e71a0(s32 a1, s32 *a2) {
     }
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e72f4() {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e72f4() {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    UnkStruct_ov027_020e3984 *v10;
+    RangerNetButton *v10;
     s32 v11;
     struct Unkov027_020e6cf8X b0;
 
@@ -1202,7 +1202,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e72f4() {
     v1->func_ov027_020e3f00(0, 0xa);
     v1->func_ov027_020e3f70();
     v1->func_ov027_020e3e24();
-    if (mUnk_00->func_ov027_020daff4() != 0) {
+    if (mScene->HasAnyListedSlotData() != FALSE) {
         v2->func_ov027_020e3f70();
         v2->func_ov027_020e3f00(5, 0xa);
     }
@@ -1225,9 +1225,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e72f4() {
     for (v8 = 0; v8 < 3; v8++) {
         v10 = b0.mUnk_00[v8];
         v10->func_ov027_020e3eb8(0xd);
-        v11 = mUnk_00->func_ov027_020db1e8(v8 + 3) != 0 ? 4 : 3;
+        v11 = mScene->IsSlotDone(v8 + 3) != FALSE ? 4 : 3;
         v10->func_ov027_020e3de0(v8 + 0x1d, v8 + 0x7e, v11);
-        if (mUnk_00->func_ov027_020db0a8(v8 + 3) != 0) {
+        if (mScene->HasSlotData(v8 + 3) != FALSE) {
             v10->func_ov027_020e3e6c(v7);
             v10->func_ov027_020e3f00(v6, 0xa);
             if (v5 == 0) {
@@ -1241,63 +1241,63 @@ void UnkStruct_ov027_020e537c::func_ov027_020e72f4() {
     }
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e74b4() {
+void RangerNetButtonGroup::func_ov027_020e74b4() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    UnkStruct_ov027_020e3984 *v5;
-    UnkStruct_ov027_020e3984 *v6;
-    UnkStruct_ov027_020e3984 *v7;
-    UnkStruct_ov027_020e3984 *v8;
+    RangerNetButton *v5;
+    RangerNetButton *v6;
+    RangerNetButton *v7;
+    RangerNetButton *v8;
     s32 v9;
     s32 v10;
     s32 v11;
     s32 v12;
     s32 v13;
 
-    v1 = mUnk_00->func_ov027_020daff4();
-    v2 = mUnk_00->func_ov027_020db0a8(3);
-    v3 = mUnk_00->func_ov027_020db0a8(4);
-    v4 = mUnk_00->func_ov027_020db0a8(5);
+    v1 = mScene->HasAnyListedSlotData();
+    v2 = mScene->HasSlotData(3);
+    v3 = mScene->HasSlotData(4);
+    v4 = mScene->HasSlotData(5);
     v5 = func_ov027_020e57d8(0xdb);
     v6 = func_ov027_020e57d8(0x7e);
     v7 = func_ov027_020e57d8(0x7f);
     v8 = func_ov027_020e57d8(0x80);
     v5->func_ov027_020e3e6c(0xa);
     v5->func_ov027_020e3f70();
-    v9 = v1 != 0 ? 0xa : 9;
+    v9 = v1 != FALSE ? 0xa : 9;
     v5->func_ov027_020e3f00(v9, 0xa);
     v5->func_ov027_020e3e24();
-    if (v2 != 0) {
+    if (v2 != FALSE) {
         v6->func_ov027_020e3f70();
         v6->func_ov027_020e3f00(1, 0xa);
     }
     v6->func_ov027_020e3e24();
-    if (v3 != 0) {
-        v10 = v2 != 0 ? 6 : 1;
+    if (v3 != FALSE) {
+        v10 = v2 != FALSE ? 6 : 1;
         v7->func_ov027_020e3f70();
         v7->func_ov027_020e3f00(v10, 0xa);
     }
     v7->func_ov027_020e3e24();
-    if (v4 != 0) {
-        v11 = v2 != 0 ? v3 != 0 ? 3 : 6 : v3 != 0 ? 6 : 1;
+    if (v4 != FALSE) {
+        v11 = v2 != FALSE ? v3 != FALSE ? 3 : 6 : v3 != FALSE ? 6 : 1;
         v8->func_ov027_020e3f70();
         v8->func_ov027_020e3f00(v11, 0xa);
     }
     v8->func_ov027_020e3e24();
     v5->func_ov027_020e3e24();
     v5->func_ov027_020e3f90();
-    v12 = mUnk_00->func_ov027_020db19c() != 0 ? 0 : 3;
+    v12 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
     v5->func_ov027_020e3de0(1, 0x79, v12);
     v6->func_ov027_020e3de0(3, 0xd9, 0);
     v6->func_ov027_020e3eb8(4);
     v6->func_ov027_020e3fa0();
     v6->func_ov027_020e3f00(8, 0xa);
     v6->func_ov027_020e3e24();
-    v13 = mUnk_00->func_ov027_020db13c() != 0 ? 0 : 3;
+    v13 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
     v7->func_ov027_020e3de0(8, 0x75, v13);
-    if (mUnk_00->func_ov027_020daff4() != 0) {
+    if (mScene->HasAnyListedSlotData() != FALSE) {
         v7->func_ov027_020e3eb8(1);
         v7->func_ov027_020e3f00(9, 0xa);
     }
@@ -1307,20 +1307,20 @@ void UnkStruct_ov027_020e537c::func_ov027_020e74b4() {
     v8->func_ov027_020e3ff8(0);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e7710(s32 a1) {
+void RangerNetButtonGroup::func_ov027_020e7710(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v4;
+    RangerNetButton *v5;
     s32 v6;
-    UnkStruct_ov027_020e3984 *v7;
+    RangerNetButton *v7;
     s32 v8;
     s32 v9;
 
-    v1 = mUnk_00->func_ov027_020db0a8(3);
-    v2 = mUnk_00->func_ov027_020db0a8(4);
-    v3 = mUnk_00->func_ov027_020db0a8(5);
+    v1 = mScene->HasSlotData(3);
+    v2 = mScene->HasSlotData(4);
+    v3 = mScene->HasSlotData(5);
     v4 = func_ov027_020e57d8(0xdb);
     v5 = func_ov027_020e57d8(a1);
     v4->func_ov027_020e3f00(0, 0xa);
@@ -1331,7 +1331,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7710(s32 a1) {
     v5->func_ov027_020e3f00(0xc, 0xa);
     v5->func_ov027_020e3e24();
     v5->func_ov027_020e3ff8(a1 + 7);
-    v7 = mUnk_0c;
+    v7 = mButtons;
     for (v6 = 0; v6 < 4; v6++) {
         if (v7 != v4 && v7 != v5) {
             v7->func_ov027_020e3f70();
@@ -1339,10 +1339,10 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7710(s32 a1) {
                 v8 = 5;
                 v9 = v1;
             } else if (v7->func_ov027_020e3bec() == 0x7f) {
-                v8 = a1 == 0x7e ? 6 : v1 != 0 ? 2 : 5;
+                v8 = a1 == 0x7e ? 6 : v1 != FALSE ? 2 : 5;
                 v9 = v2;
             } else {
-                v8 = v1 != 0 ? v2 != 0 ? 3 : 6 : v2 != 0 ? 6 : 1;
+                v8 = v1 != FALSE ? v2 != FALSE ? 3 : 6 : v2 != FALSE ? 6 : 1;
                 v9 = v3;
             }
             if (v9 != 0) {
@@ -1354,20 +1354,20 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7710(s32 a1) {
     }
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e7884(s32 a1) {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
+void RangerNetButtonGroup::func_ov027_020e7884(s32 a1) {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
     s32 v6;
     s32 v5;
     s32 v8;
-    UnkStruct_ov027_020e3984 *v10;
+    RangerNetButton *v10;
     struct Unkov027_020e6cf8X b0;
 
-    mUnk_00->func_ov027_020db0a8(3);
-    mUnk_00->func_ov027_020db0a8(4);
-    mUnk_00->func_ov027_020db0a8(5);
+    mScene->HasSlotData(3);
+    mScene->HasSlotData(4);
+    mScene->HasSlotData(5);
     v1 = func_ov027_020e57d8(0xdb);
     v2 = func_ov027_020e57d8(0x7e);
     v3 = func_ov027_020e57d8(0x7f);
@@ -1385,7 +1385,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7884(s32 a1) {
         v10 = b0.mUnk_00[v8];
         v10->func_ov027_020e3eb8(0xd);
         v10->func_ov027_020e3f70();
-        if (mUnk_00->func_ov027_020db0a8(v8 + 3) != 0) {
+        if (mScene->HasSlotData(v8 + 3) != FALSE) {
             v10->func_ov027_020e3e6c(v5);
             v10->func_ov027_020e3f00(v6, 0xa);
             if ((a1 - 0x19) == v10->func_ov027_020e3bec()) {
@@ -1398,15 +1398,15 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7884(s32 a1) {
     }
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e79d0() {
+void RangerNetButtonGroup::func_ov027_020e79d0() {
     s32 v1;
-    UnkStruct_ov027_020e3984 *v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v2;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
+    RangerNetButton *v5;
     s32 v6;
 
-    v1 = mUnk_00->func_ov027_020dafc0();
+    v1 = mScene->HasAnySlotData();
     v2 = func_ov027_020e57d8(4);
     v3 = func_ov027_020e57d8(5);
     v4 = func_ov027_020e57d8(6);
@@ -1415,7 +1415,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e79d0() {
     v2->func_ov027_020e3f00(0, 0xa);
     v2->func_ov027_020e3e24();
     v3->func_ov027_020e3f70();
-    if (v1 == 0) {
+    if (v1 == FALSE) {
         v6 = 6;
     } else {
         v3->func_ov027_020e3f00(5, 0xa);
@@ -1432,17 +1432,17 @@ void UnkStruct_ov027_020e537c::func_ov027_020e79d0() {
     v5->func_ov027_020e3e24();
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e7acc(s32 *a1, s32 a2) {
-    UnkStruct_ov027_020e3984 *v1;
+void RangerNetButtonGroup::func_ov027_020e7acc(s32 *a1, s32 a2) {
+    RangerNetButton *v1;
     s32 v2;
     s32 v3;
-    UnkStruct_ov027_020e3984 *v4;
+    RangerNetButton *v4;
     s32 v8;
     s32 v6;
     s32 v9;
     s32 v7;
     s32 v11;
-    UnkStruct_ov027_020e3984 *v10;
+    RangerNetButton *v10;
     s32 v12;
     struct Unkov027_020e6cf8X b0;
 
@@ -1455,7 +1455,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7acc(s32 *a1, s32 a2) {
         v1 = func_ov027_020e57d8(0xd9);
         v2 = 0;
         v3 = 0;
-        v4 = mUnk_0c;
+        v4 = mButtons;
         for (; v3 < 4; v4++) {
             v3++;
             if (v4 != v1) {
@@ -1475,7 +1475,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7acc(s32 *a1, s32 a2) {
         v10 = b0.mUnk_00[v7];
         v10->func_ov027_020e3eb8(0xd);
         if (v11 != 5) {
-            v12 = mUnk_00->func_ov027_020db370(v11) != 0 ? 3 : 0;
+            v12 = mScene->HasUnsentResult(v11) != FALSE ? 3 : 0;
             v10->func_ov027_020e3de0(v11 + 0xa, v11 + 0xa3, v12);
             v10->func_ov027_020e3e6c(v6);
             v10->func_ov027_020e3f00(v8, 0xa);
@@ -1508,29 +1508,29 @@ const s32 data_ov027_020ea594[25] = {0xd9d, 0xd9e, 0xd9f, 0xda0, 0xdf1, 0xdf2, 0
                                      0xdd6, 0xdd7, 0xdd8, 0xdd9, 0xdda, 0xddb, 0xddc, 0xde1, 0xde2,
                                      0xde3, 0xde4, 0xd95, 0xd96, 0xd97, 0xd98, 0x31};
 
-void UnkStruct_ov027_020e537c::func_ov027_020e7c50() {
+void RangerNetButtonGroup::func_ov027_020e7c50() {
     s32 v1;
-    UnkStruct_ov027_020e3984 *v2;
+    RangerNetButton *v2;
     s32 v3;
     s32 v4;
     struct Unkov027_020e6cf8X *v6;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v5;
     s32 v7;
     s32 v8;
-    UnkStruct_ov027_020e3984 *v10;
+    RangerNetButton *v10;
     s32 v11;
-    UnkStruct_ov027_020e3984 *v12;
-    UnkStruct_ov027_020e3984 *v13;
+    RangerNetButton *v12;
+    RangerNetButton *v13;
     s32 v14;
     s32 v15;
     s32 v16;
     s32 v17;
     struct Unkov027_020e6cf8X sp4;
 
-    v1 = mUnk_00->func_ov027_020dafc0();
+    v1 = mScene->HasAnySlotData();
     v2 = func_ov027_020e57d8(0xd9);
     v3 = 0;
-    v5 = &mUnk_0c[0];
+    v5 = &mButtons[0];
     for (v4 = 0; v4 < 4; v4++, v5++) {
         if (v5 != v2) {
             sp4.mUnk_00[v3] = v5;
@@ -1539,7 +1539,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7c50() {
     }
     v2->func_ov027_020e3e6c(0xa);
     v2->func_ov027_020e3f70();
-    if (v1 != 0) {
+    if (v1 != FALSE) {
         v2->func_ov027_020e3f00(0xa, 0xa);
     } else {
         v2->func_ov027_020e3f00(9, 0xa);
@@ -1569,9 +1569,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7c50() {
     sp4.mUnk_00[0]->func_ov027_020e3e24();
     v12->func_ov027_020e3f70();
     v12->func_ov027_020e3eb8(1);
-    v14 = mUnk_00->func_ov027_020db10c() != 0 ? 0 : 3;
+    v14 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
     v12->func_ov027_020e3de0(3, 5, v14);
-    if (v1 == 0) {
+    if (v1 == FALSE) {
         v15 = 2;
         v16 = 0xa;
     } else {
@@ -1580,7 +1580,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7c50() {
         v16 = 0xb;
     }
     v12->func_ov027_020e3e24();
-    v17 = mUnk_00->func_ov027_020db30c() != 0 ? 3 : 0;
+    v17 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
     v2->func_ov027_020e3de0(1, 6, v17);
     v2->func_ov027_020e3e6c(0xa);
     v2->func_ov027_020e3f90();
@@ -1593,12 +1593,12 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7c50() {
     v13->func_ov027_020e3ff8(0);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e7ea8(s32 a1, s32 a2) {
-    UnkStruct_ov027_020e3984 *v1;
-    UnkStruct_ov027_020e3984 *v2;
+void RangerNetButtonGroup::func_ov027_020e7ea8(s32 a1, s32 a2) {
+    RangerNetButton *v1;
+    RangerNetButton *v2;
     s32 v3;
     s32 v4;
-    UnkStruct_ov027_020e3984 *v5;
+    RangerNetButton *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -1624,7 +1624,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7ea8(s32 a1, s32 a2) {
     }
     v3 = 0;
     v4 = 0;
-    v5 = &mUnk_0c[0];
+    v5 = &mButtons[0];
     do {
         if (v5 != v2 && v5 != v1) {
             v5->func_ov027_020e3f70();
@@ -1642,22 +1642,22 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7ea8(s32 a1, s32 a2) {
     } while (v4 < 4);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e7fe0(s32 a1, s32 *a2) {
-    UnkStruct_ov027_020e3984 *v1;
+void RangerNetButtonGroup::func_ov027_020e7fe0(s32 a1, s32 *a2) {
+    RangerNetButton *v1;
     s32 v2;
     s32 v3;
-    UnkStruct_ov027_020e3984 *v4;
+    RangerNetButton *v4;
     s32 v8;
     s32 v6;
     s32 v7;
     s32 v11;
-    UnkStruct_ov027_020e3984 *v10;
-    UnkStruct_ov027_020e3984 *sp0[3];
+    RangerNetButton *v10;
+    RangerNetButton *sp0[3];
 
     v1 = func_ov027_020e57d8(0xd9);
     v2 = 0;
     v3 = 0;
-    v4 = &mUnk_0c[0];
+    v4 = &mButtons[0];
     do {
         v3++;
         if (v4 != v1) {
@@ -1678,7 +1678,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7fe0(s32 a1, s32 *a2) {
         v10->func_ov027_020e3eb8(0xd);
         v10->func_ov027_020e3f70();
         if (v11 != 5) {
-            v10->func_ov027_020e3de0(v11 + 0xa, v11 + 0xa3, (mUnk_00->func_ov027_020db370(v11) != 0 ? 3 : 0));
+            v10->func_ov027_020e3de0(v11 + 0xa, v11 + 0xa3, (mScene->HasUnsentResult(v11) != FALSE ? 3 : 0));
             v10->func_ov027_020e3e6c(v6);
             v10->func_ov027_020e3f00(v8, 0xa);
             v10->func_ov027_020e3e24();
@@ -1694,17 +1694,17 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7fe0(s32 a1, s32 *a2) {
     }
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e812c() {
+void RangerNetButtonGroup::func_ov027_020e812c() {
     s32 v1;
     s32 v2;
-    UnkStruct_ov027_020e3984 *v3;
-    UnkStruct_ov027_020e3984 *v4;
-    UnkStruct_ov027_020e3984 *v5;
-    UnkStruct_ov027_020e3984 *v6;
+    RangerNetButton *v3;
+    RangerNetButton *v4;
+    RangerNetButton *v5;
+    RangerNetButton *v6;
     s32 v7;
 
-    v1 = mUnk_00->func_ov027_020dafc0();
-    v2 = mUnk_00->func_ov027_020db22c();
+    v1 = mScene->HasAnySlotData();
+    v2 = mScene->HasAnyResult();
     v3 = func_ov027_020e57d8(4);
     v4 = func_ov027_020e57d8(5);
     v5 = func_ov027_020e57d8(6);
@@ -1713,13 +1713,13 @@ void UnkStruct_ov027_020e537c::func_ov027_020e812c() {
     v3->func_ov027_020e3f00(0, 0xa);
     v3->func_ov027_020e3e24();
     v7 = 5;
-    if (v1 != 0) {
+    if (v1 != FALSE) {
         v4->func_ov027_020e3f70();
         v4->func_ov027_020e3f00(v7, 0xa);
         v7 = 2;
     }
     v4->func_ov027_020e3e24();
-    if (v2 != 0) {
+    if (v2 != FALSE) {
         v5->func_ov027_020e3f70();
         v5->func_ov027_020e3f00(v7, 0xa);
     }
@@ -1731,11 +1731,11 @@ void UnkStruct_ov027_020e537c::func_ov027_020e812c() {
     v6->func_ov027_020e3ff8(0xd5);
 }
 
-void UnkStruct_ov027_020e537c::func_ov027_020e8240() {
+void RangerNetButtonGroup::func_ov027_020e8240() {
     s32 v2;
-    UnkStruct_ov027_020e3984 *v1;
+    RangerNetButton *v1;
 
-    v1 = mUnk_0c;
+    v1 = mButtons;
     v2 = 0;
     do {
         v1->func_ov027_020e4040();
@@ -1744,54 +1744,54 @@ void UnkStruct_ov027_020e537c::func_ov027_020e8240() {
     } while (v2 < 4);
 }
 
-UnkStruct_ov027_020e8268::UnkStruct_ov027_020e8268() {
-    mUnk_00 = 4;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0xd9;
+RangerNetConfirmButton::RangerNetConfirmButton() {
+    mState = 4;
+    mPressFrames = 0;
+    mScene = 0;
+    mMenuManager = 0;
+    mMessageFiles = 0;
+    mAction = 0xd9;
 }
 
-UnkStruct_ov027_020e8268::~UnkStruct_ov027_020e8268() {}
+RangerNetConfirmButton::~RangerNetConfirmButton() {}
 
-void UnkStruct_ov027_020e8268::func_ov027_020e8294(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
-    mUnk_08 = a1;
-    mUnk_0c = a2;
-    mUnk_10 = a3;
-    mUnk_0c->SetButtonPriority(0, 0x23, 1);
+void RangerNetConfirmButton::func_ov027_020e8294(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
+    mScene = a1;
+    mMenuManager = a2;
+    mMessageFiles = a3;
+    mMenuManager->SetButtonPriority(0, 0x23, 1);
     func_ov027_020e839c();
 }
 
 extern const s32 data_ov027_020ea464[];
 
-void UnkStruct_ov027_020e8268::func_ov027_020e82c8(s32 a1, s32 a2, s32 a3) {
-    mUnk_0c->SetButtonVisible(0, 0x23, 1);
-    mUnk_0c->SetButtonAnimation(0, 0x23, 0xa);
-    mUnk_0c->ClearLabel(0, 0x1a, 0);
-    mUnk_0c->PrintLabelText(0, 0x1a,
-                            ((mUnk_10->GetMessage(data_ov027_020ea464[a1 << 1], data_ov027_020ea464[(a1 << 1) + 1]))),
-                            0x5c, 0, 1, 1, 0);
-    mUnk_14 = a2;
+void RangerNetConfirmButton::func_ov027_020e82c8(s32 a1, s32 a2, s32 a3) {
+    mMenuManager->SetButtonVisible(0, 0x23, 1);
+    mMenuManager->SetButtonAnimation(0, 0x23, 0xa);
+    mMenuManager->ClearLabel(0, 0x1a, 0);
+    mMenuManager->PrintLabelText(
+        0, 0x1a, ((mMessageFiles->GetMessage(data_ov027_020ea464[a1 << 1], data_ov027_020ea464[(a1 << 1) + 1]))), 0x5c,
+        0, 1, 1, 0);
+    mAction = a2;
     if (a3 != 0) {
-        mUnk_0c->SetButtonVisible(0, 0x24, 1);
+        mMenuManager->SetButtonVisible(0, 0x24, 1);
     }
-    mUnk_00 = 0;
+    mState = 0;
 }
 
-void UnkStruct_ov027_020e8268::func_ov027_020e839c() {
-    mUnk_0c->SetButtonVisible(0, 0x23, 0);
-    mUnk_0c->SetButtonAnimation(0, 0x23, 0xa);
-    mUnk_0c->ClearLabel(0, 0x1a, 0);
-    mUnk_0c->SetButtonVisible(0, 0x24, 0);
-    mUnk_00 = 2;
+void RangerNetConfirmButton::func_ov027_020e839c() {
+    mMenuManager->SetButtonVisible(0, 0x23, 0);
+    mMenuManager->SetButtonAnimation(0, 0x23, 0xa);
+    mMenuManager->ClearLabel(0, 0x1a, 0);
+    mMenuManager->SetButtonVisible(0, 0x24, 0);
+    mState = 2;
 }
 
-s32 UnkStruct_ov027_020e8268::func_ov027_020e8400() {
-    return mUnk_00 != 2;
+s32 RangerNetConfirmButton::func_ov027_020e8400() {
+    return mState != 2;
 }
 
-s32 UnkStruct_ov027_020e8268::func_ov027_020e8414(s32 a1) {
+s32 RangerNetConfirmButton::func_ov027_020e8414(s32 a1) {
     s32 v1;
 
     if (func_ov027_020e8400() == 0) {
@@ -1800,11 +1800,11 @@ s32 UnkStruct_ov027_020e8268::func_ov027_020e8414(s32 a1) {
     v1 = 1;
     switch (a1) {
         case 0x23:
-            mUnk_08->func_ov027_020de150(5);
-            mUnk_08->func_ov027_020db608(v1, 0);
-            mUnk_0c->SetButtonAnimation(0, 0x23, 0xb);
-            mUnk_04 = 0;
-            mUnk_00 = v1;
+            mScene->StartSeqArcWrapper(5);
+            mScene->RequestAction(v1, 0);
+            mMenuManager->SetButtonAnimation(0, 0x23, 0xb);
+            mPressFrames = 0;
+            mState = v1;
             break;
         default:
             v1 = 0;
@@ -1813,22 +1813,22 @@ s32 UnkStruct_ov027_020e8268::func_ov027_020e8414(s32 a1) {
     return v1;
 }
 
-void UnkStruct_ov027_020e8268::func_ov027_020e848c() {
+void RangerNetConfirmButton::func_ov027_020e848c() {
     s32 v1;
     s32 v2;
 
-    v1 = mUnk_00;
+    v1 = mState;
     if (v1 == 0) {
         return;
     }
     switch (v1) {
         case 1:
-            v2 = mUnk_04;
+            v2 = mPressFrames;
             if (v2 < 0x1e) {
-                mUnk_04 = v2 + 1;
+                mPressFrames = v2 + 1;
                 return;
             }
-            mUnk_08->func_ov027_020db608(mUnk_14, 0);
+            mScene->RequestAction(mAction, 0);
             func_ov027_020e839c();
             break;
         case 2:
@@ -1836,24 +1836,24 @@ void UnkStruct_ov027_020e8268::func_ov027_020e848c() {
     }
 }
 
-UnkStruct_ov027_020e84e0::UnkStruct_ov027_020e84e0() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+RangerNetInfoPanel::RangerNetInfoPanel() {
+    mMenuManager = 0;
+    mMessageFiles = 0;
+    mObjFiles = 0;
 }
 
-UnkStruct_ov027_020e84e0::~UnkStruct_ov027_020e84e0() {}
+RangerNetInfoPanel::~RangerNetInfoPanel() {}
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e84f8(MenuManager *a1, MessageFiles *a2) {
-    mUnk_00 = a1;
-    mUnk_04 = a2;
+void RangerNetInfoPanel::func_ov027_020e84f8(MenuManager *a1, MessageFiles *a2) {
+    mMenuManager = a1;
+    mMessageFiles = a2;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 6, 8, 4, 0xc);
-    mUnk_08 = mUnk_00->LoadObjFiles(1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
-    mUnk_00->SetExtObjAnimation(1, 1, mUnk_08, 0);
+    mObjFiles = mMenuManager->LoadObjFiles(1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
+    mMenuManager->SetExtObjAnimation(1, 1, mObjFiles, 0);
     func_ov027_020e8c50(0);
 }
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e8588() {
+void RangerNetInfoPanel::func_ov027_020e8588() {
     func_ov027_020e8c50(0);
 }
 
@@ -1862,37 +1862,37 @@ extern const s32 data_ov027_020ea4c4[];
 extern const s32 data_ov027_020ea4f4[];
 extern const s32 data_ov027_020ea594[];
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e8598(s32 a1) {
+void RangerNetInfoPanel::func_ov027_020e8598(s32 a1) {
     s32 v1;
 
     func_ov027_020e8c50(3);
-    mUnk_00->ClearLabel(1, 0, 0);
+    mMenuManager->ClearLabel(1, 0, 0);
     v1 = (a1 << 1) + 1;
-    mUnk_00->PrintLabelText(1, 0, (mUnk_04->GetMessage(data_ov027_020ea4c4[a1 << 1], data_ov027_020ea4c4[v1])), 0x70, 1,
-                            3, 1, 0);
-    mUnk_00->ReloadObjFiles(1, mUnk_08, data_ov027_020ea594[(a1 << 2) + 1], data_ov027_020ea594[a1 << 2],
-                            data_ov027_020ea594[(a1 << 2) + 2], data_ov027_020ea594[(a1 << 2) + 3], 1);
-    mUnk_00->PrintLabelText(1, 0, (mUnk_04->GetMessage(data_ov027_020ea494[a1 << 1], data_ov027_020ea494[v1])), 0x80,
-                            0x21, 1, 1, 0);
-    mUnk_00->PrintLabelText(1, 0, (mUnk_04->GetMessage(data_ov027_020ea4f4[a1 << 1], data_ov027_020ea4f4[v1])), 8, 0x46,
-                            1, 0, 0);
+    mMenuManager->PrintLabelText(
+        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea4c4[a1 << 1], data_ov027_020ea4c4[v1])), 0x70, 1, 3, 1, 0);
+    mMenuManager->ReloadObjFiles(1, mObjFiles, data_ov027_020ea594[(a1 << 2) + 1], data_ov027_020ea594[a1 << 2],
+                                 data_ov027_020ea594[(a1 << 2) + 2], data_ov027_020ea594[(a1 << 2) + 3], 1);
+    mMenuManager->PrintLabelText(
+        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea494[a1 << 1], data_ov027_020ea494[v1])), 0x80, 0x21, 1, 1, 0);
+    mMenuManager->PrintLabelText(
+        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea4f4[a1 << 1], data_ov027_020ea4f4[v1])), 8, 0x46, 1, 0, 0);
 }
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e86f4(s32 a1) {
+void RangerNetInfoPanel::func_ov027_020e86f4(s32 a1) {
     func_ov027_020e8c50(1);
-    mUnk_00->ClearLabel(1, 0, 0);
-    mUnk_00->PrintLabelText(1, 0,
-                            (mUnk_04->GetMessage(data_ov027_020ea524[a1 << 1], data_ov027_020ea524[(a1 << 1) + 1])), 8,
-                            0x10, 1, 0, 0);
+    mMenuManager->ClearLabel(1, 0, 0);
+    mMenuManager->PrintLabelText(
+        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea524[a1 << 1], data_ov027_020ea524[(a1 << 1) + 1])), 8, 0x10, 1,
+        0, 0);
 }
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e8778(s32 a1) {
+void RangerNetInfoPanel::func_ov027_020e8778(s32 a1) {
     func_ov027_020e8c50(1);
-    mUnk_00->ClearLabel(1, 0, 0);
-    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0xc), 8, 4, 3, 0, 0);
-    mUnk_00->PrintLabelText(1, 0,
-                            (mUnk_04->GetMessage(data_ov027_020ea474[a1 << 1], data_ov027_020ea474[(a1 << 1) + 1])), 8,
-                            0x14, 1, 0, 0);
+    mMenuManager->ClearLabel(1, 0, 0);
+    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0xc), 8, 4, 3, 0, 0);
+    mMenuManager->PrintLabelText(
+        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea474[a1 << 1], data_ov027_020ea474[(a1 << 1) + 1])), 8, 0x14, 1,
+        0, 0);
 }
 
 const s32 data_ov027_020ea5f8[147] = {
@@ -1910,18 +1910,18 @@ const s32 data_ov027_020ea5f8[147] = {
 const s32 data_ov027_020ea55c[14] = {0x10000f9, 0x36,      0x10000f9, 0x37,      0x10000f9, 0x38,      0x10000f9,
                                      0x58,      0x10000f9, 0x57,      0x10000f9, 0x56,      0x10000f9, 0x55};
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e8844(s32 a1) {
+void RangerNetInfoPanel::func_ov027_020e8844(s32 a1) {
     class MessageFiles *v1;
 
     func_ov027_020e8c50(1);
-    mUnk_00->ClearLabel(1, 0, 0);
-    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0xc), 0x70, 4, 3, 1, 0);
-    mUnk_00->PrintLabelText(1, 0,
-                            (mUnk_04->GetMessage(data_ov027_020ea55c[a1 << 1], data_ov027_020ea55c[(a1 << 1) + 1])), 8,
-                            0x14, 1, 0, 0);
-    mUnk_04->GetMessage(0x10000f9, 0x4a);
-    mUnk_04->GetMessage(0x10000f9, 0x3c);
-    v1 = mUnk_04;
+    mMenuManager->ClearLabel(1, 0, 0);
+    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0xc), 0x70, 4, 3, 1, 0);
+    mMenuManager->PrintLabelText(
+        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea55c[a1 << 1], data_ov027_020ea55c[(a1 << 1) + 1])), 8, 0x14, 1,
+        0, 0);
+    mMessageFiles->GetMessage(0x10000f9, 0x4a);
+    mMessageFiles->GetMessage(0x10000f9, 0x3c);
+    v1 = mMessageFiles;
     if (a1 == 0) {
         v1->GetMessage(0x10000f9, 0x3b);
         return;
@@ -1929,65 +1929,65 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8844(s32 a1) {
     v1->GetMessage(0x10000f9, 0x3d);
 }
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {
+void RangerNetInfoPanel::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     char b20[100];
 
     v1 = func_ov027_020e8a70(a1);
-    OS_SPrintf(b20, "%s %04d%s%04d", mUnk_04->GetMessage(0x10000f9, 0x3b), a2, "-", a3);
-    mUnk_00->PrintLabelText(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
+    OS_SPrintf(b20, "%s %04d%s%04d", mMessageFiles->GetMessage(0x10000f9, 0x3b), a2, "-", a3);
+    mMenuManager->PrintLabelText(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
     func_ov027_020e8b88();
 }
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e89ec(s32 a1, char *ba2) {
+void RangerNetInfoPanel::func_ov027_020e89ec(s32 a1, char *ba2) {
     s32 v1;
     char b20[100];
 
     v1 = func_ov027_020e8a70(a1);
-    OS_SPrintf(b20, "%s %s", mUnk_04->GetMessage(0x10000f9, 0x3d), ba2);
-    mUnk_00->PrintLabelText(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
+    OS_SPrintf(b20, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), ba2);
+    mMenuManager->PrintLabelText(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
     func_ov027_020e8b88();
 }
 
-s32 UnkStruct_ov027_020e84e0::func_ov027_020e8a70(s32 a1) {
+s32 RangerNetInfoPanel::func_ov027_020e8a70(s32 a1) {
     char b20[52];
 
     func_ov027_020e8c50(2);
-    mUnk_00->ClearLabel(1, 0, 0);
-    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0x39), 0x70, 4, 3, 1, 0);
-    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0x3a), 8, 0x24, 1, 0, 0);
-    OS_SPrintf(b20, "%s %05d", mUnk_04->GetMessage(0x10000f9, 0x3c), a1);
-    mUnk_00->PrintLabelText(1, 0, b20, 8, 0x34, 1, 0, 0);
+    mMenuManager->ClearLabel(1, 0, 0);
+    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0x39), 0x70, 4, 3, 1, 0);
+    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0x3a), 8, 0x24, 1, 0, 0);
+    OS_SPrintf(b20, "%s %05d", mMessageFiles->GetMessage(0x10000f9, 0x3c), a1);
+    mMenuManager->PrintLabelText(1, 0, b20, 8, 0x34, 1, 0, 0);
     return 0x34;
 }
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e8b88() {
+void RangerNetInfoPanel::func_ov027_020e8b88() {
     char sp14[32];
 
-    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0x4c), 0x70, 0x64, 3, 1, 0);
-    OS_SPrintf(sp14, "%s %s", mUnk_04->GetMessage(0x10000f9, 0x3d), gSaveData.GetSaveValue_inline()->mPlayerName);
-    mUnk_00->PrintLabelText(1, 0, sp14, 8, 0x84, 1, 0, 0);
+    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0x4c), 0x70, 0x64, 3, 1, 0);
+    OS_SPrintf(sp14, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), gSaveData.GetSaveValue_inline()->mPlayerName);
+    mMenuManager->PrintLabelText(1, 0, sp14, 8, 0x84, 1, 0, 0);
 }
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e8c50(s32 a1) {
+void RangerNetInfoPanel::func_ov027_020e8c50(s32 a1) {
     switch (a1) {
         case 0:
             GXS_SetVisiblePlane(0x8);
-            (mUnk_00)->SetExtObjVisible(1, 1, 0);
+            (mMenuManager)->SetExtObjVisible(1, 1, 0);
             break;
         case 1:
             GXS_SetVisiblePlane(0x1c);
-            (mUnk_00)->QueueScreenCopy(1, 1);
-            (mUnk_00)->SetExtObjVisible(1, 1, 0);
+            (mMenuManager)->QueueScreenCopy(1, 1);
+            (mMenuManager)->SetExtObjVisible(1, 1, 0);
             break;
         case 2:
             GXS_SetVisiblePlane(0x1c);
-            (mUnk_00)->QueueScreenCopy(1, 0);
-            (mUnk_00)->SetExtObjVisible(1, 1, 0);
+            (mMenuManager)->QueueScreenCopy(1, 0);
+            (mMenuManager)->SetExtObjVisible(1, 1, 0);
             break;
         case 3:
             GXS_SetVisiblePlane(0x1a);
-            (mUnk_00)->SetExtObjVisible(1, 1, 1);
+            (mMenuManager)->SetExtObjVisible(1, 1, 1);
             break;
     }
 }

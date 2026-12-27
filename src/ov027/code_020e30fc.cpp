@@ -15,13 +15,13 @@
 #include "ov027/code_020db65c_types.h"
 #include "ov002/code_02108724.h"
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e30fc() {
+void RangerNetMessageWindow::func_ov027_020e30fc() {
     s32 v1;
     char b20[100];
 
-    v1 = func_ov027_020e3254(mUnk_14, 1);
-    OS_SPrintf(b20, "%s%04d%s%04d", mUnk_08->GetMessage(0x10000f9, 0x3b), mUnk_18, "-", mUnk_1c);
-    mUnk_04->PrintLabelText(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
+    v1 = func_ov027_020e3254(mPeerNumber, 1);
+    OS_SPrintf(b20, "%s%04d%s%04d", mMessageFiles->GetMessage(0x10000f9, 0x3b), mPeerIdLow, "-", mPeerIdHigh);
+    mMenuManager->PrintLabelText(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
     if (mUnk_20 != 0) {
         func_ov027_020e3384(5, 1);
         return;
@@ -29,37 +29,37 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e30fc() {
     func_ov027_020e3384(0, 1);
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e31c0() {
+void RangerNetMessageWindow::func_ov027_020e31c0() {
     s32 v1;
     char b20[100];
 
-    v1 = func_ov027_020e3254(mUnk_14, 0);
-    OS_SPrintf(b20, "%s %s", mUnk_08->GetMessage(0x10000f9, 0x3d), mUnk_24);
-    mUnk_04->PrintLabelText(0, 0x16, b20, 0x14, v1 + 0x10, 0xd, 0, 0);
-    func_ov027_020e3384(mUnk_28, 0);
+    v1 = func_ov027_020e3254(mPeerNumber, 0);
+    OS_SPrintf(b20, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), mNameText);
+    mMenuManager->PrintLabelText(0, 0x16, b20, 0x14, v1 + 0x10, 0xd, 0, 0);
+    func_ov027_020e3384(mFooterIndex, 0);
 }
 
-s32 UnkStruct_ov027_020e2ba8::func_ov027_020e3254(s32 a1, s32 a2) {
+s32 RangerNetMessageWindow::func_ov027_020e3254(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     MessageFiles *v3;
     char b20[52];
 
-    mUnk_04->ClearLabel(0, 0x16, 0);
+    mMenuManager->ClearLabel(0, 0x16, 0);
     v1 = a2 != 0 ? 2 : 0x14;
     v2 = 0x50;
-    v3 = mUnk_08;
+    v3 = mMessageFiles;
     if (a2 != 0) {
         v2 += 0x12;
     }
-    mUnk_04->PrintLabelText(0, 0x16, v3->GetMessage(0x10000f9, 0x39), v1 + v2, 5, 3, 1, 0);
-    mUnk_04->PrintLabelText(0, 0x16, mUnk_08->GetMessage(0x10000f9, 0x3a), v1, 0x15, 0xd, 0, 0);
-    OS_SPrintf(b20, "%s %05d", mUnk_08->GetMessage(0x10000f9, 0x3c), a1);
-    mUnk_04->PrintLabelText(0, 0x16, b20, v1, 0x25, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, v3->GetMessage(0x10000f9, 0x39), v1 + v2, 5, 3, 1, 0);
+    mMenuManager->PrintLabelText(0, 0x16, mMessageFiles->GetMessage(0x10000f9, 0x3a), v1, 0x15, 0xd, 0, 0);
+    OS_SPrintf(b20, "%s %05d", mMessageFiles->GetMessage(0x10000f9, 0x3c), a1);
+    mMenuManager->PrintLabelText(0, 0x16, b20, v1, 0x25, 0xd, 0, 0);
     return 0x25;
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e3384(s32 a1, s32 a2) {
+void RangerNetMessageWindow::func_ov027_020e3384(s32 a1, s32 a2) {
     s32 v1;
     const char *v2;
     class MessageFiles *v3;
@@ -69,33 +69,33 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e3384(s32 a1, s32 a2) {
         v1 = 2;
     }
     if (a1 == 0) {
-        v2 = mUnk_08->GetMessage(0x10000f9, 0x3e);
+        v2 = mMessageFiles->GetMessage(0x10000f9, 0x3e);
     } else if (a1 == 1) {
-        v2 = mUnk_08->GetMessage(0x10000f9, 0x3f);
+        v2 = mMessageFiles->GetMessage(0x10000f9, 0x3f);
     } else if (a1 == 2) {
-        v2 = mUnk_08->GetMessage(0x10000f9, 0x40);
+        v2 = mMessageFiles->GetMessage(0x10000f9, 0x40);
     } else {
-        v3 = mUnk_08;
+        v3 = mMessageFiles;
         v2 = a1 == 3 ? v3->GetMessage(0x10000f9, 0x54) : v3->GetMessage(0x10000f9, 0x41);
     }
-    mUnk_04->PrintLabelText(0, 0x16, v2, v1, 0x55, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, v2, v1, 0x55, 0xd, 0, 0);
 }
 
-UnkStruct_ov027_020e3460::UnkStruct_ov027_020e3460() {
-    mUnk_00 = 4;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0xd9;
+RangerNetPageButtons::RangerNetPageButtons() {
+    mState = 4;
+    mPressFrames = 0;
+    mScene = 0;
+    mMenuManager = 0;
+    mPageIndex = 0;
+    mAction = 0xd9;
 }
 
-UnkStruct_ov027_020e3460::~UnkStruct_ov027_020e3460() {}
+RangerNetPageButtons::~RangerNetPageButtons() {}
 
-void UnkStruct_ov027_020e3460::func_ov027_020e348c(CRangerNetScene *a1, MenuManager *a2) {
-    mUnk_08 = a1;
-    mUnk_0c = a2;
+void RangerNetPageButtons::func_ov027_020e348c(CRangerNetScene *a1, MenuManager *a2) {
+    mScene = a1;
+    mMenuManager = a2;
     a2->SetButtonPriority(0, 0x21, 1);
-    mUnk_0c->SetButtonPriority(0, 0x22, 1);
+    mMenuManager->SetButtonPriority(0, 0x22, 1);
     func_ov027_020e3550();
 }

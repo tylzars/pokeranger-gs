@@ -17,22 +17,22 @@ u32 data_ov027_020eacc8[5];
 struct WirelessLink gWirelessLink;
 
 void EndWirelessLink(void) {
-    WirelessLink *v2;
+    WirelessLink *link;
 
-    SetRequestedState(0xc);
+    SetRequestedState(LINK_STATE_ENDED);
     switch (GetWirelessState()) {
-        case 0:
-        case 1:
+        case LINK_STATE_INIT:
+        case LINK_STATE_DISABLED:
             WM_Finish();
-            SetWirelessFinished(1);
+            SetWirelessFinished(TRUE);
             break;
-        case 9:
-            if (IsWirelessConnected() != 0) {
+        case LINK_STATE_CONNECT_STARTED:
+            if (IsWirelessConnected() != FALSE) {
                 return;
             }
-            v2 = GetWirelessLink();
+            link = GetWirelessLink();
             RequestLinkReset();
-            v2->mResetRequested = 1;
+            link->mResetRequested = TRUE;
             break;
     }
 }
@@ -53,35 +53,35 @@ u32 GetWirelessState(void) {
     return GetWirelessLink()->mState;
 }
 
-WirelessLink *SetWirelessState(s32 a0) {
-    WirelessLink *v1;
+WirelessLink *SetWirelessState(s32 state) {
+    WirelessLink *link;
 
-    v1 = GetWirelessLink();
-    v1->mState = a0;
-    return v1;
+    link = GetWirelessLink();
+    link->mState = state;
+    return link;
 }
 
 u8 DWCi_GetConnectionAID(void) {
     return GetWirelessLink()->mRequestedState;
 }
 
-WirelessLink *SetRequestedState(s32 a0) {
-    WirelessLink *v1;
+WirelessLink *SetRequestedState(s32 state) {
+    WirelessLink *link;
 
-    v1 = GetWirelessLink();
-    v1->mRequestedState = a0;
-    return v1;
+    link = GetWirelessLink();
+    link->mRequestedState = state;
+    return link;
 }
 
 s32 GetWirelessRole(void) {
     return GetWirelessLink()->mRole;
 }
 
-struct WirelessLink *SetWirelessRole(s32 a0) {
-    struct WirelessLink *p = GetWirelessLink();
+struct WirelessLink *SetWirelessRole(s32 role) {
+    struct WirelessLink *link = GetWirelessLink();
 
-    p->mRole = a0;
-    return p;
+    link->mRole = role;
+    return link;
 }
 
 s32 GetDataPort(void) {
@@ -108,34 +108,34 @@ s32 GetRecvBuffer(void) {
     return GetWirelessLink()->mReceiveBuffer;
 }
 
-Unkov027_020da5a8 *GetBeaconBuffer(void) {
+LinkBssDesc *GetBeaconBuffer(void) {
     return (GetWirelessLink()->mScanBuf);
 }
 
-struct WirelessLink *SetOwnAid(s32 a0) {
-    struct WirelessLink *p = GetWirelessLink();
+struct WirelessLink *SetOwnAid(s32 aid) {
+    struct WirelessLink *link = GetWirelessLink();
 
-    p->mAid = a0;
-    return p;
+    link->mAid = aid;
+    return link;
 }
 
 s32 IsWirelessConnected(void) {
     return GetWirelessLink()->mConnected;
 }
 
-void SetWirelessConnected(s32 a0) {
-    GetWirelessLink()->mConnected = a0;
+void SetWirelessConnected(BOOL isConnected) {
+    GetWirelessLink()->mConnected = isConnected;
 }
 
-struct WirelessLink *SetWirelessWasDisconnected(s32 a0) {
-    struct WirelessLink *p = GetWirelessLink();
+struct WirelessLink *SetWirelessWasDisconnected(BOOL wasDisconnected) {
+    struct WirelessLink *link = GetWirelessLink();
 
-    p->mWasDisconnected = a0;
-    return p;
+    link->mWasDisconnected = wasDisconnected;
+    return link;
 }
 
-void SetWirelessFinished(s32 a0) {
-    GetWirelessLink()->mEnded = a0;
+void SetWirelessFinished(BOOL isFinished) {
+    GetWirelessLink()->mEnded = isFinished;
 }
 
 u8 *GetRoleTableArea(void) {
@@ -146,6 +146,6 @@ struct LinkChildWork *GetParentTable(void) {
     return (struct LinkChildWork *) GetRoleTableArea();
 }
 
-struct Unkov027_020d8b60Z *GetChildTable(void) {
-    return (struct Unkov027_020d8b60Z *) GetRoleTableArea();
+struct LinkParentWork *GetChildTable(void) {
+    return (struct LinkParentWork *) GetRoleTableArea();
 }

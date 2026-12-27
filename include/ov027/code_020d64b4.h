@@ -4,4 +4,4 @@
 #include "code_020d6668.h"
 
 class CRangerNetScene;
-class UnkStruct_ov027_020d68c0;
+class RangerNetWireless;

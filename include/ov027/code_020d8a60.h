@@ -6,9 +6,9 @@
 #include "code_02085794.h"
 
 struct LinkMember;
-struct Unkov027_020d8b60Z;
+struct LinkParentWork;
 struct FoundParent;
-struct Unkov027_020da5a8;
+struct LinkBssDesc;
 struct WirelessLink;
 
 struct LinkText {
@@ -24,11 +24,14 @@ struct LinkMember {
     /* a */ u8 mConnected;
 };
 
-struct Unkov027_020d8b60Z {
-    /* 00 */ struct LinkMember mUnk_00[1];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u16 mUnk_0e;
+// LinkParentWork::mStatus, progress of the parent start
+#define LINK_PARENT_STATUS_STARTING 1
+#define LINK_PARENT_STATUS_STARTED 2
+struct LinkParentWork {
+    /* 00 */ struct LinkMember mMembers[1];
+    /* 0c */ u8 mStatus;
+    /* 0d */ u8 mLowestBusyRatio;
+    /* 0e */ u16 mChannelMask;
     /* 10 */ u8 mBestChannel;
 };
 
@@ -48,7 +51,7 @@ struct LinkChildWork {
     /* 3b */ u8 mUnk_3b_4 : 4;
 };
 
-struct Unkov027_020da5a8 {
+struct LinkBssDesc {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u8 mBssid[0x6];
     /* 0a */ u8 pad_0a[0x3a];
@@ -60,6 +63,23 @@ struct Unkov027_020da5a8 {
     /* 70 */ struct LinkText mSecondWords;
 };
 
+#define LINK_STATE_REQUEST_SENT 3
+#define LINK_STATE_ERROR 4
+#define LINK_STATE_SCANNING 6
+#define LINK_STATE_SCAN_ENDED 7
+#define LINK_STATE_PARENT_STARTED 8
+#define LINK_STATE_CONNECT_STARTED 9
+#define LINK_STATE_PARENT_MP 0xa
+#define LINK_STATE_CHILD_MP 0xb
+#define LINK_STATE_ENDED 0xc
+// WirelessLink::mRole
+#define LINK_ROLE_NONE 0
+#define LINK_ROLE_CHILD 1
+#define LINK_ROLE_PARENT 2
+// WirelessLink::mState and mRequestedState
+#define LINK_STATE_INIT 0
+#define LINK_STATE_DISABLED 1
+#define LINK_STATE_ENABLED 2
 struct WirelessLink {
     /* 00 */ u8 mState;
     /* 01 */ u8 mRequestedState;
@@ -69,13 +89,13 @@ struct WirelessLink {
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ u16 mAid;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mIsCallbackSet;
-    /* 14 */ s32 mConnected;
-    /* 18 */ s32 mWasDisconnected;
-    /* 1c */ s32 mResetRequested;
-    /* 20 */ s32 mEnded;
+    /* 10 */ BOOL mIsCallbackSet;
+    /* 14 */ BOOL mConnected;
+    /* 18 */ BOOL mWasDisconnected;
+    /* 1c */ BOOL mResetRequested;
+    /* 20 */ BOOL mEnded;
     /* 24 */ ScanParam *mScanParam;
-    /* 28 */ struct Unkov027_020da5a8 *mScanBuf;
+    /* 28 */ struct LinkBssDesc *mScanBuf;
     /* 2c */ s32 mSendBufferSize;
     /* 30 */ s32 mReceiveBufferSize;
     /* 34 */ void *mWmBuffer;
@@ -98,9 +118,9 @@ extern "C" {
 #endif
 
 s32 ResetLinkOnError(void);
-s32 ReadMacAddressTail(u8 *a0);
+s32 ReadMacAddressTail(u8 *macAddress);
 s32 ResetLinkIfEndRequested(void);
-struct LinkMember *DisconnectLinkMember(s32 a0);
+struct LinkMember *DisconnectLinkMember(s32 aid);
 s32 TakeNextLinkChannel(void);
 s32 InitLinkChannelSearch(void);
 s32 InitLinkScanParam(void);

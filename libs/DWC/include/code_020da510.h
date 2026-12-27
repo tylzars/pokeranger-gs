@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct LinkChildWork;
-struct Unkov027_020d8b60Z;
+struct LinkParentWork;
 struct LinkTransfer;
 struct LinkPacket;
 struct WirelessLink;
@@ -13,14 +13,14 @@ extern "C" {
 #endif
 
 s32 GetWirelessRole(void);
-struct WirelessLink *SetWirelessRole(s32 a0);
-struct WirelessLink *SetOwnAid(s32 a0);
+struct WirelessLink *SetWirelessRole(s32 role);
+struct WirelessLink *SetOwnAid(s32 aid);
 s32 IsWirelessConnected(void);
-void SetWirelessConnected(s32 a0);
-struct WirelessLink *SetWirelessWasDisconnected(s32 a0);
-void SetWirelessFinished(s32 a0);
+void SetWirelessConnected(s32 isConnected);
+struct WirelessLink *SetWirelessWasDisconnected(s32 wasDisconnected);
+void SetWirelessFinished(s32 isFinished);
 struct LinkChildWork *GetParentTable(void);
-struct Unkov027_020d8b60Z *GetChildTable(void);
+struct LinkParentWork *GetChildTable(void);
 void ClearChildTable(void);
 struct LinkTransfer *GetTransfer(void);
 struct LinkTransfer *ClearTransferMode(void);

@@ -19,74 +19,74 @@
 #include "ov027/code_020d8ad8.h"
 
 void StartLinkByRole(void) {
-    s32 v1;
+    s32 role;
 
-    v1 = GetWirelessRole();
-    switch (v1) {
+    role = GetWirelessRole();
+    switch (role) {
         default:
             return;
-        case 2:
-            if (InitLinkChannelSearch() != 0 && RequestLinkMeasureChannel(TakeNextLinkChannel()) != 0) {
-                GetChildTable()->mUnk_0c = 1;
-                SetWirelessState(3);
+        case LINK_ROLE_PARENT:
+            if (InitLinkChannelSearch() != FALSE && RequestLinkMeasureChannel(TakeNextLinkChannel()) != 0) {
+                GetChildTable()->mStatus = LINK_PARENT_STATUS_STARTING;
+                SetWirelessState(LINK_STATE_REQUEST_SENT);
                 return;
             }
             ResetLinkOnError();
             return;
-        case 1:
+        case LINK_ROLE_CHILD:
             InitLinkScanParam();
             if (RequestLinkStartScan() == 0) {
                 ResetLinkOnError();
                 return;
             }
-            SetWirelessState(3);
+            SetWirelessState(LINK_STATE_REQUEST_SENT);
             return;
     }
 }
 
-void DisconnectLinkChildrenCallback(WirelessMessage *a0) {
-    u32 v3;
-    s32 v2;
+void DisconnectLinkChildrenCallback(WirelessMessage *message) {
+    u32 aid;
+    s32 bitmap;
 
-    if (a0->mResultCode == 0) {
-        v2 = a0->mAidBitmap;
-        for (v3 = 1; v3 < 0x10; v3++) {
-            if ((v2 & (1 << v3)) != 0) {
-                DisconnectLinkMember(v3);
+    if (message->mResultCode == 0) {
+        bitmap = message->mAidBitmap;
+        for (aid = 1; aid < 0x10; aid++) {
+            if ((bitmap & (1 << aid)) != 0) {
+                DisconnectLinkMember(aid);
             }
         }
-        if (ResetLinkIfEndRequested() != 0) {
+        if (ResetLinkIfEndRequested() != FALSE) {
             return;
         }
         return;
     }
-    NopLinkError(a0->mResultCode);
+    NopLinkError(message->mResultCode);
     ResetLinkOnError();
 }
 
-void StartLinkMPCallback(WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
+void StartLinkMPCallback(WirelessMessage *message) {
+    s32 result;
+    s32 role;
 
-    NopLinkState(a0->mState);
-    v1 = a0->mResultCode;
-    if (v1 == 0) {
-        if (a0->mCommand == 0xe && ResetLinkIfEndRequested() != 0) {
+    NopLinkState(message->mState);
+    result = message->mResultCode;
+    if (result == 0) {
+        if (message->mCommand == 0xe && ResetLinkIfEndRequested() != FALSE) {
             return;
         }
-        v2 = GetWirelessRole();
-        switch (v2) {
+        role = GetWirelessRole();
+        switch (role) {
             default:
                 return;
-            case 2:
-                SetWirelessState(0xa);
+            case LINK_ROLE_PARENT:
+                SetWirelessState(LINK_STATE_PARENT_MP);
                 return;
-            case 1:
-                SetWirelessState(0xb);
+            case LINK_ROLE_CHILD:
+                SetWirelessState(LINK_STATE_CHILD_MP);
                 return;
         }
     }
-    if (v1 == 9 || v1 == 0xd || v1 == 0xf) {
+    if (result == 9 || result == 0xd || result == 0xf) {
         return;
     }
     ResetLinkOnError();
@@ -94,261 +94,262 @@ void StartLinkMPCallback(WirelessMessage *a0) {
 
 enum func_ov027_020d95e0_inline_enum { func_ov027_020d95e0_inline_enum_0, func_ov027_020d95e0_inline_enum_1 };
 
-void ReceiveLinkReply(WirelessMessage *a0) {
-    struct LinkTransfer *v1;
-    struct LinkPacket *v2;
-    enum func_ov027_020d95e0_inline_enum a;
+void ReceiveLinkReply(WirelessMessage *message) {
+    struct LinkTransfer *transfer;
+    struct LinkPacket *packet;
+    enum func_ov027_020d95e0_inline_enum type;
 
-    v1 = GetTransfer();
-    if (v1->mState != 1) {
+    transfer = GetTransfer();
+    if (transfer->mState != LINK_TRANSFER_STATE_WAIT_REPLY) {
         return;
     }
-    v2 = v1->mReceivePacket;
-    DC_FlushRange(a0->mData, a0->mLength);
-    MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
-    if (GetLinkTagProtocolId() != v2->mHeader.mMagic) {
+    packet = transfer->mReceivePacket;
+    DC_FlushRange(message->mData, message->mLength);
+    MI_CpuCopy8(message->mData, transfer->mReceivePacket, message->mLength);
+    if (GetLinkTagProtocolId() != packet->mHeader.mMagic) {
         return;
     }
-    if (GetLinkTagVersion() < v2->mHeader.mVersion) {
+    if (GetLinkTagVersion() < packet->mHeader.mVersion) {
         return;
     }
-    UnscrambleWirelessPacket(v1->mReceivePacket);
-    a = (enum func_ov027_020d95e0_inline_enum) v2->mType;
-    if (v1->mPacketType != a) {
+    UnscrambleWirelessPacket(transfer->mReceivePacket);
+    type = (enum func_ov027_020d95e0_inline_enum) packet->mType;
+    if (transfer->mPacketType != type) {
         return;
     }
-    NopLinkPacket(v1->mReceivePacket);
-    if (IsPacketCrcOk(v1->mReceivePacket) != 0 && v2->mStatus != 1) {
-        v1->mState = 2;
+    NopLinkPacket(transfer->mReceivePacket);
+    if (IsPacketCrcOk(transfer->mReceivePacket) != 0 && packet->mStatus != LINK_PACKET_STATUS_RESEND) {
+        transfer->mState = LINK_TRANSFER_STATE_DONE;
         return;
     }
-    v1->mState = 0;
+    transfer->mState = LINK_TRANSFER_STATE_READY;
 }
 
-void ReceiveLinkNotice(WirelessMessage *a0) {
-    struct LinkMember *v7;
-    s32 v6;
-    struct LinkMember *v5;
-    s32 v4;
-    struct LinkMember *v3;
-    struct LinkPacket *v2;
-    struct LinkTransfer *v1;
+void ReceiveLinkNotice(WirelessMessage *message) {
+    struct LinkMember *sender;
+    s32 i;
+    struct LinkMember *member;
+    s32 aid;
+    struct LinkMember *members;
+    struct LinkPacket *packet;
+    struct LinkTransfer *transfer;
 
-    v1 = GetTransfer();
-    if (GetWirelessRole() != 2) {
+    transfer = GetTransfer();
+    if (GetWirelessRole() != LINK_ROLE_PARENT) {
         return;
     }
-    if (v1->mState == 2) {
+    if (transfer->mState == LINK_TRANSFER_STATE_DONE) {
         return;
     }
-    v2 = v1->mReceivePacket;
-    DC_FlushRange(a0->mData, a0->mLength);
-    MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
-    if (GetLinkTagProtocolId() != v2->mHeader.mMagic) {
+    packet = transfer->mReceivePacket;
+    DC_FlushRange(message->mData, message->mLength);
+    MI_CpuCopy8(message->mData, transfer->mReceivePacket, message->mLength);
+    if (GetLinkTagProtocolId() != packet->mHeader.mMagic) {
         return;
     }
-    if (GetLinkTagVersion() < v2->mHeader.mVersion) {
+    if (GetLinkTagVersion() < packet->mHeader.mVersion) {
         return;
     }
-    UnscrambleWirelessPacket(v1->mReceivePacket);
-    if (v2->mType != 0xfd) {
+    UnscrambleWirelessPacket(transfer->mReceivePacket);
+    if (packet->mType != LINK_PACKET_NOTICE) {
         return;
     }
-    v3 = GetChildTable()->mUnk_00;
-    v4 = a0->mAid;
-    v5 = v3;
-    for (v6 = 0; v6 < 1; v6++, v5++) {
-        if (v4 == v5->mAid) {
-            v7 = &v3[v6];
-            v7->mNoticeReceived = 1;
-            v7->mRepliesRemaining = 3;
-            v1->mTimer = 0xb4;
-            v1->mState = 0;
+    members = GetChildTable()->mMembers;
+    aid = message->mAid;
+    member = members;
+    for (i = 0; i < 1; i++, member++) {
+        if (aid == member->mAid) {
+            sender = &members[i];
+            sender->mNoticeReceived = 1;
+            sender->mRepliesRemaining = 3;
+            transfer->mTimer = 0xb4;
+            transfer->mState = LINK_TRANSFER_STATE_READY;
             return;
         }
     }
 }
 
-void ReceiveLinkData(WirelessMessage *a0) {
-    struct LinkTransfer *v1;
-    struct LinkPacket *v4;
+void ReceiveLinkData(WirelessMessage *message) {
+    struct LinkTransfer *transfer;
+    struct LinkPacket *packet;
 
-    v1 = GetTransfer();
-    if (v1->mPacketType == 0xfd) {
-        ReceiveLinkNotice(a0);
+    transfer = GetTransfer();
+    if (transfer->mPacketType == LINK_PACKET_NOTICE) {
+        ReceiveLinkNotice(message);
         return;
     }
-    if (v1->mState != 1 && *(volatile u8 *) &v1->mState != 3) {
+    if (transfer->mState != LINK_TRANSFER_STATE_WAIT_REPLY &&
+        *(volatile u8 *) &transfer->mState != LINK_TRANSFER_STATE_WAIT_DATA) {
         return;
     }
-    if (v1->mRepliesRemaining != 0) {
+    if (transfer->mRepliesRemaining != 0) {
         return;
     }
-    v4 = v1->mReceivePacket;
-    DC_FlushRange(a0->mData, a0->mLength);
-    MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
-    if (GetLinkTagProtocolId() != v4->mHeader.mMagic) {
+    packet = transfer->mReceivePacket;
+    DC_FlushRange(message->mData, message->mLength);
+    MI_CpuCopy8(message->mData, transfer->mReceivePacket, message->mLength);
+    if (GetLinkTagProtocolId() != packet->mHeader.mMagic) {
         return;
     }
-    if (GetLinkTagVersion() < v4->mHeader.mVersion) {
+    if (GetLinkTagVersion() < packet->mHeader.mVersion) {
         return;
     }
-    UnscrambleWirelessPacket(v1->mReceivePacket);
-    if (v4->mType != v1->mPacketType) {
+    UnscrambleWirelessPacket(transfer->mReceivePacket);
+    if (packet->mType != transfer->mPacketType) {
         return;
     }
-    NopLinkPacket(v1->mReceivePacket);
-    v1->mState = 0;
-    if (IsPacketCrcOk(v1->mReceivePacket) != 0) {
-        if (v4->mType == 0xfd) {
-            ReceiveLinkNotice(a0);
+    NopLinkPacket(transfer->mReceivePacket);
+    transfer->mState = LINK_TRANSFER_STATE_READY;
+    if (IsPacketCrcOk(transfer->mReceivePacket) != 0) {
+        if (packet->mType == LINK_PACKET_NOTICE) {
+            ReceiveLinkNotice(message);
         } else {
-            MI_CpuCopy8((u8 *) v1->mReceivePacket + v4->mHeaderSize, v1->mData, v4->mDataSize);
+            MI_CpuCopy8((u8 *) transfer->mReceivePacket + packet->mHeaderSize, transfer->mData, packet->mDataSize);
         }
-        v4->mStatus = 0;
-        v1->mRepliesRemaining = 4;
+        packet->mStatus = LINK_PACKET_STATUS_OK;
+        transfer->mRepliesRemaining = 4;
     } else {
-        v4->mStatus = 1;
+        packet->mStatus = LINK_PACKET_STATUS_RESEND;
     }
 }
 
-void LinkPortCallback(WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void LinkPortCallback(WirelessMessage *message) {
+    s32 event;
+    s32 state;
+    s32 direction;
+    s32 stateOnDisconnect;
 
-    NopLinkState(a0->mState);
-    if (a0->mResultCode != 0) {
+    NopLinkState(message->mState);
+    if (message->mResultCode != 0) {
         return;
     }
-    v1 = a0->mState;
-    switch (v1) {
+    event = message->mState;
+    switch (event) {
         default:
             return;
         case 0x15:
-            v2 = GetWirelessState();
-            if (v2 != 0xa && v2 != 0xb) {
+            state = GetWirelessState();
+            if (state != LINK_STATE_PARENT_MP && state != LINK_STATE_CHILD_MP) {
                 return;
             }
-            v3 = GetTransfer()->mDirection;
-            switch (v3) {
+            direction = GetTransfer()->mDirection;
+            switch (direction) {
                 default:
                     return;
-                case 1:
-                    ReceiveLinkReply(a0);
+                case LINK_TRANSFER_SEND:
+                    ReceiveLinkReply(message);
                     return;
-                case 2:
-                    ReceiveLinkData(a0);
+                case LINK_TRANSFER_RECEIVE:
+                    ReceiveLinkData(message);
                     return;
             }
             break;
         case 7:
-            SetWirelessConnected(1);
-            SetWirelessWasDisconnected(0);
+            SetWirelessConnected(TRUE);
+            SetWirelessWasDisconnected(FALSE);
             return;
         case 9:
             if (IsWirelessConnected()) {
-                SetWirelessWasDisconnected(1);
+                SetWirelessWasDisconnected(TRUE);
             }
-            v4 = GetWirelessState();
-            switch (v4) {
+            stateOnDisconnect = GetWirelessState();
+            switch (stateOnDisconnect) {
                 default:
                     return;
-                case 0xa:
-                    DisconnectLinkMember(a0->mAid);
+                case LINK_STATE_PARENT_MP:
+                    DisconnectLinkMember(message->mAid);
                     return;
-                case 0xb:
-                    SetWirelessConnected(0);
+                case LINK_STATE_CHILD_MP:
+                    SetWirelessConnected(FALSE);
                     return;
             }
             break;
     }
 }
 
-void PowerOnLinkCallback(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
-        if (ResetLinkIfEndRequested() == 0) {
+void PowerOnLinkCallback(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        if (ResetLinkIfEndRequested() == FALSE) {
             StartLinkByRole();
         }
         return;
     }
-    NopLinkError(a0->mResultCode);
-    SetWirelessState(4);
+    NopLinkError(message->mResultCode);
+    SetWirelessState(LINK_STATE_ERROR);
     OS_Terminate();
 }
 
-void PowerOffLinkCallback(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
+void PowerOffLinkCallback(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
         if (RequestLinkDisable() == 0) {
             OS_Terminate();
             return;
         }
-        SetWirelessState(2);
+        SetWirelessState(LINK_STATE_ENABLED);
         return;
     }
-    NopLinkError(a0->mResultCode);
+    NopLinkError(message->mResultCode);
     ResetLinkOnError();
 }
 
-void ResetLinkCallback(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
+void ResetLinkCallback(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
         SetOwnAid(0);
-        if (DWCi_GetConnectionAID() == 0xc) {
+        if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
             if (RequestLinkEnd() == 0) {
                 OS_Terminate();
                 return;
             }
-            SetWirelessState(3);
+            SetWirelessState(LINK_STATE_REQUEST_SENT);
             return;
         }
         if (RequestLinkPowerOff() == 0) {
             OS_Terminate();
             return;
         }
-        SetWirelessState(3);
+        SetWirelessState(LINK_STATE_REQUEST_SENT);
         return;
     }
-    NopLinkError(a0->mResultCode);
-    SetWirelessState(4);
+    NopLinkError(message->mResultCode);
+    SetWirelessState(LINK_STATE_ERROR);
     OS_Terminate();
 }
 
-void EndLinkCallback(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
-        SetWirelessState(0xc);
-        SetWirelessFinished(1);
+void EndLinkCallback(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        SetWirelessState(LINK_STATE_ENDED);
+        SetWirelessFinished(TRUE);
         return;
     }
-    NopLinkError(a0->mResultCode);
-    SetWirelessState(4);
+    NopLinkError(message->mResultCode);
+    SetWirelessState(LINK_STATE_ERROR);
     OS_Terminate();
 }
 
 s32 SetLinkIndicationCallback(void) {
     if (WM_SetIndCallback(LinkIndicationCallback) == 0) {
-        return 1;
+        return TRUE;
     }
-    SetWirelessState(4);
-    return 0;
+    SetWirelessState(LINK_STATE_ERROR);
+    return FALSE;
 }
 
 void EnableLink(void) {
     switch (GetWirelessState()) {
-        case 0:
-        case 1:
-        case 2:
+        case LINK_STATE_INIT:
+        case LINK_STATE_DISABLED:
+        case LINK_STATE_ENABLED:
             RequestLinkEnable();
             break;
     }
 }
 
-void SendLinkData(void *a0, u32 a1, u16 a2) {
-    if (a1 > GetLinkParentParameter()->mParentMaxSize) {
+void SendLinkData(void *data, u32 size, u16 destBitmap) {
+    if (size > GetLinkParentParameter()->mParentMaxSize) {
         return;
     }
-    DC_FlushRange(a0, a1);
-    RequestLinkSetData(a0, a1, a2);
+    DC_FlushRange(data, size);
+    RequestLinkSetData(data, size, destBitmap);
 }
 
 s32 GetLinkSendBufferSize(void) {
@@ -360,221 +361,221 @@ s32 GetLinkReceiveBufferSize(void) {
 }
 
 s32 GetLinkWorkSize(void) {
-    s32 v1;
+    s32 size;
 
-    v1 = 0xf00;
-    v1 += GetLinkSendBufferSize() << 1;
-    return v1 + (GetLinkReceiveBufferSize() << 1) + 0x100;
+    size = 0xf00;
+    size += GetLinkSendBufferSize() << 1;
+    return size + (GetLinkReceiveBufferSize() << 1) + 0x100;
 }
 
-void InitWirelessLink(struct LinkParams *a0, void *a1) {
-    s32 v1;
-    struct WirelessLink *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u32 v10;
+void InitWirelessLink(struct LinkParams *params, void *buffer) {
+    s32 address;
+    struct WirelessLink *link;
+    s32 misalign;
+    s32 bufferAddress;
+    s32 sendSize;
+    s32 receiveAddress;
+    s32 receiveSize;
+    s32 afterReceive;
+    s32 sendPacketAddress;
+    u32 i;
     s32 v11;
     s32 v12;
-    u16 *v13;
-    u16 *v14;
-    u8 b0[8];
+    u16 *firstWords;
+    u16 *secondWords;
+    u8 macAddress[8];
 
-    v1 = (s32) a1;
-    ((s32(*)(...)) GetLinkParentParameter)(v10);
-    v2 = GetWirelessLink();
-    v3 = v1 & 0x1f;
-    if (v3 != 0) {
-        v1 += 0x20 - v3;
+    address = (s32) buffer;
+    ((s32(*)(...)) GetLinkParentParameter)(i);
+    link = GetWirelessLink();
+    misalign = address & 0x1f;
+    if (misalign != 0) {
+        address += 0x20 - misalign;
     }
-    OS_GetMacAddress(b0);
-    v2->mState = 0;
-    v2->mRequestedState = 0;
-    v2->mRole = 0;
-    v2->mPort = 4;
-    v2->mGgid = 0x400131;
-    v2->mAid = 0;
-    v2->mWmBuffer = (void *) v1;
-    v4 = v1 + 0xf00;
-    v2->mSendBuffer = v4;
-    v5 = GetLinkSendBufferSize();
-    v2->mSendBufferSize = v5;
-    v4 += v5;
-    v6 = v4;
-    v2->mReceiveBuffer = v6;
-    v7 = GetLinkReceiveBufferSize();
-    v8 = v6 + v7;
-    v2->mReceiveBufferSize = v7;
-    v2->mScanBuf = (struct Unkov027_020da5a8 *) v8;
-    v2->mScanParam = (ScanParam *) (v8 + 0xc0);
-    v9 = v8 + 0xe0;
-    WM_Init(v2->mWmBuffer, 2);
-    v2->mIsCallbackSet = SetLinkIndicationCallback();
-    v10 = 0;
-    v2->mConnected = v10;
-    v2->mWasDisconnected = v10;
-    v2->mResetRequested = v10;
-    v2->mEnded = v10;
-    v2->mGameInfo.mFixedHeader.mMagic = 0xf;
-    v2->mGameInfo.mFixedHeader.mVersion = 1;
-    v2->mGameInfo.mFixedHeader.mScrambled = 1;
-    v2->mGameInfo.mCallerHeader.mMagic = a0->mHeader.mMagic;
-    v2->mGameInfo.mCallerHeader.mVersion = a0->mHeader.mVersion;
-    v2->mGameInfo.mCallerHeader.mScrambled = a0->mHeader.mScrambled;
-    v2->mGameInfo.mCallerHeader.mMatchId = a0->mHeader.mMatchId;
-    v13 = a0->mFirstWords;
-    v14 = a0->mSecondWords;
-    while (v13 && v10 < 0xc) {
-        v2->mFirstWords[v10] = *v13++;
-        v2->mSecondWords[v10] = *v14++;
-        v10++;
+    OS_GetMacAddress(macAddress);
+    link->mState = LINK_STATE_INIT;
+    link->mRequestedState = LINK_STATE_INIT;
+    link->mRole = LINK_ROLE_NONE;
+    link->mPort = 4;
+    link->mGgid = 0x400131;
+    link->mAid = 0;
+    link->mWmBuffer = (void *) address;
+    bufferAddress = address + 0xf00;
+    link->mSendBuffer = bufferAddress;
+    sendSize = GetLinkSendBufferSize();
+    link->mSendBufferSize = sendSize;
+    bufferAddress += sendSize;
+    receiveAddress = bufferAddress;
+    link->mReceiveBuffer = receiveAddress;
+    receiveSize = GetLinkReceiveBufferSize();
+    afterReceive = receiveAddress + receiveSize;
+    link->mReceiveBufferSize = receiveSize;
+    link->mScanBuf = (struct LinkBssDesc *) afterReceive;
+    link->mScanParam = (ScanParam *) (afterReceive + 0xc0);
+    sendPacketAddress = afterReceive + 0xe0;
+    WM_Init(link->mWmBuffer, 2);
+    link->mIsCallbackSet = SetLinkIndicationCallback();
+    i = 0;
+    link->mConnected = i;
+    link->mWasDisconnected = i;
+    link->mResetRequested = i;
+    link->mEnded = i;
+    link->mGameInfo.mFixedHeader.mMagic = 0xf;
+    link->mGameInfo.mFixedHeader.mVersion = 1;
+    link->mGameInfo.mFixedHeader.mScrambled = 1;
+    link->mGameInfo.mCallerHeader.mMagic = params->mHeader.mMagic;
+    link->mGameInfo.mCallerHeader.mVersion = params->mHeader.mVersion;
+    link->mGameInfo.mCallerHeader.mScrambled = params->mHeader.mScrambled;
+    link->mGameInfo.mCallerHeader.mMatchId = params->mHeader.mMatchId;
+    firstWords = params->mFirstWords;
+    secondWords = params->mSecondWords;
+    while (firstWords && i < 0xc) {
+        link->mFirstWords[i] = *firstWords++;
+        link->mSecondWords[i] = *secondWords++;
+        i++;
     }
-    v2->mSsid = v2->mGameInfo;
+    link->mSsid = link->mGameInfo;
     ClearTransferMode();
-    GetTransfer()->mSendPacket = (struct LinkPacket *) v9;
-    v9 += v2->mSendBufferSize;
-    GetTransfer()->mReceivePacket = (struct LinkPacket *) v9;
+    GetTransfer()->mSendPacket = (struct LinkPacket *) sendPacketAddress;
+    sendPacketAddress += link->mSendBufferSize;
+    GetTransfer()->mReceivePacket = (struct LinkPacket *) sendPacketAddress;
     WM_GetNextTgid();
 }
 
 void UpdateLinkSend(void) {
-    struct LinkTransfer *v1;
-    s32 v2;
-    s32 v3;
+    struct LinkTransfer *transfer;
+    s32 timer;
+    s32 size;
 
-    v1 = GetTransfer();
-    if (v1->mState == 1) {
-        v2 = v1->mTimer - 1;
-        v1->mTimer = v2;
-        if ((v2 & 0xff) != 0) {
+    transfer = GetTransfer();
+    if (transfer->mState == LINK_TRANSFER_STATE_WAIT_REPLY) {
+        timer = transfer->mTimer - 1;
+        transfer->mTimer = timer;
+        if ((timer & 0xff) != 0) {
             return;
         }
-        v1->mState = 0;
+        transfer->mState = LINK_TRANSFER_STATE_READY;
     }
-    if (v1->mState != 0) {
+    if (transfer->mState != LINK_TRANSFER_STATE_READY) {
         return;
     }
-    v3 = 0x40 - GetPacketHeaderSize();
-    BuildPacket(v1->mSendPacket, v1->mData, v3, 3, v1->mPacketType);
-    SendLinkData(v1->mSendPacket, v3 + GetPacketHeaderSize(), 0xffff);
-    v1->mState = 1;
-    v1->mTimer = 0x3c;
+    size = 0x40 - GetPacketHeaderSize();
+    BuildPacket(transfer->mSendPacket, transfer->mData, size, 3, transfer->mPacketType);
+    SendLinkData(transfer->mSendPacket, size + GetPacketHeaderSize(), 0xffff);
+    transfer->mState = LINK_TRANSFER_STATE_WAIT_REPLY;
+    transfer->mTimer = 0x3c;
 }
 
 void UpdateLinkReceive(void) {
-    struct LinkTransfer *v1;
-    s32 v2;
-    s32 v3;
-    struct Unkov027_020d8b60Z *v4;
-    s32 v6;
-    struct LinkMember *v5;
-    u16 v7;
-    s32 v9;
+    struct LinkTransfer *transfer;
+    s32 status;
+    s32 repliesRemaining;
+    struct LinkParentWork *work;
+    s32 i;
+    struct LinkMember *member;
+    u16 destBitmap;
+    s32 timer;
 
-    v1 = GetTransfer();
-    if (v1->mState != 0) {
+    transfer = GetTransfer();
+    if (transfer->mState != LINK_TRANSFER_STATE_READY) {
         return;
     }
-    if (v1->mPacketType == 0xfd) {
-        v4 = GetChildTable();
-        v5 = v4->mUnk_00;
-        v6 = 0;
+    if (transfer->mPacketType == LINK_PACKET_NOTICE) {
+        work = GetChildTable();
+        member = work->mMembers;
+        i = 0;
         do {
-            if (v5->mRepliesRemaining != 0) {
-                v7 = 1 << v4->mUnk_00[v6].mAid;
-                BuildPacket(v1->mSendPacket, v1->mData, 0, 0, 0xfd);
-                SendLinkData(v1->mSendPacket, GetPacketHeaderSize(), v7);
-                v4->mUnk_00[v6].mRepliesRemaining--;
+            if (member->mRepliesRemaining != 0) {
+                destBitmap = 1 << work->mMembers[i].mAid;
+                BuildPacket(transfer->mSendPacket, transfer->mData, 0, 0, LINK_PACKET_NOTICE);
+                SendLinkData(transfer->mSendPacket, GetPacketHeaderSize(), destBitmap);
+                work->mMembers[i].mRepliesRemaining--;
                 return;
             }
-            v6++;
-            v5++;
-        } while (v6 < 1);
-        v9 = v1->mTimer - 1;
-        v1->mTimer = v9;
-        if ((v9 & 0xff) == 0) {
-            v1->mState = 2;
+            i++;
+            member++;
+        } while (i < 1);
+        timer = transfer->mTimer - 1;
+        transfer->mTimer = timer;
+        if ((timer & 0xff) == 0) {
+            transfer->mState = LINK_TRANSFER_STATE_DONE;
         }
     } else {
         GetPacketHeaderSize();
         GetLinkSendBufferSize();
-        v2 = v1->mReceivePacket->mStatus;
-        if (v2 == 0) {
-            v3 = v1->mRepliesRemaining;
-            if (v3 == 0) {
-                v1->mState = 2;
+        status = transfer->mReceivePacket->mStatus;
+        if (status == LINK_PACKET_STATUS_OK) {
+            repliesRemaining = transfer->mRepliesRemaining;
+            if (repliesRemaining == 0) {
+                transfer->mState = LINK_TRANSFER_STATE_DONE;
                 return;
             }
-            v1->mRepliesRemaining = v3 - 1;
+            transfer->mRepliesRemaining = repliesRemaining - 1;
         }
-        BuildPacket(v1->mSendPacket, v1->mData, 0, v2, v1->mPacketType);
-        SendLinkData(v1->mSendPacket, GetPacketHeaderSize(), 0xffff);
+        BuildPacket(transfer->mSendPacket, transfer->mData, 0, status, transfer->mPacketType);
+        SendLinkData(transfer->mSendPacket, GetPacketHeaderSize(), 0xffff);
     }
 }
 
 void UpdateLinkTransfer(void) {
-    s32 v1;
+    s32 direction;
 
-    v1 = GetTransfer()->mDirection;
-    switch (v1) {
+    direction = GetTransfer()->mDirection;
+    switch (direction) {
         default:
             return;
-        case 1:
+        case LINK_TRANSFER_SEND:
             UpdateLinkSend();
             return;
-        case 2:
+        case LINK_TRANSFER_RECEIVE:
             UpdateLinkReceive();
             return;
     }
 }
 
 void UpdateLinkChild(void) {
-    struct LinkChildWork *v1;
-    s32 v2;
-    s32 v3;
+    struct LinkChildWork *work;
+    s32 state;
+    s32 timer;
 
-    v1 = GetParentTable();
-    v2 = GetWirelessState();
-    switch (v2) {
+    work = GetParentTable();
+    state = GetWirelessState();
+    switch (state) {
         default:
             return;
-        case 6:
-            v3 = v1->mScanTimer;
-            if (v3 != 0) {
-                v1->mScanTimer = v3 - 1;
+        case LINK_STATE_SCANNING:
+            timer = work->mScanTimer;
+            if (timer != 0) {
+                work->mScanTimer = timer - 1;
             }
             return;
-        case 0xb:
+        case LINK_STATE_CHILD_MP:
             UpdateLinkTransfer();
             return;
     }
 }
 
 void UpdateLinkParent(void) {
-    if (GetWirelessState() == 0xa) {
+    if (GetWirelessState() == LINK_STATE_PARENT_MP) {
         UpdateLinkTransfer();
     }
 }
 
 void UpdateWirelessLink(void) {
-    if (GetWirelessState() == 0xc) {
+    if (GetWirelessState() == LINK_STATE_ENDED) {
         return;
     }
-    if (DWCi_GetConnectionAID() == 0xc) {
-        if (GetWirelessState() == 7) {
+    if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
+        if (GetWirelessState() == LINK_STATE_SCAN_ENDED) {
             RequestLinkReset();
         }
         return;
     }
     switch (GetWirelessRole()) {
-        case 1:
+        case LINK_ROLE_CHILD:
             UpdateLinkChild();
             break;
-        case 2:
+        case LINK_ROLE_PARENT:
             UpdateLinkParent();
             break;
         default:
@@ -586,122 +587,122 @@ void UpdateWirelessLink(void) {
 
 void StartLinkParent(void) {
     ClearChildTable();
-    SetWirelessRole(2);
+    SetWirelessRole(LINK_ROLE_PARENT);
     EnableLink();
 }
 
 s32 CountFoundParents(void) {
-    s32 v1;
-    s32 v2;
-    struct LinkChildWork *v3;
+    s32 role;
+    s32 count;
+    struct LinkChildWork *work;
 
-    v1 = GetWirelessRole();
-    v2 = 0;
-    if (v1 != 1) {
+    role = GetWirelessRole();
+    count = 0;
+    if (role != LINK_ROLE_CHILD) {
         OS_Terminate();
     }
-    if (v1 == 1) {
-        v3 = GetParentTable();
-        if (v3->mUnk_3b_4 == 1 && v3->mParents[0].mMacAddressTail != 0) {
-            v2++;
+    if (role == LINK_ROLE_CHILD) {
+        work = GetParentTable();
+        if (work->mUnk_3b_4 == 1 && work->mParents[0].mMacAddressTail != 0) {
+            count++;
         }
     }
-    return v2;
+    return count;
 }
 
-s32 GetFoundParentMacTail(s32 a0) {
-    return GetParentTable()->mParents[a0].mMacAddressTail;
+s32 GetFoundParentMacTail(s32 index) {
+    return GetParentTable()->mParents[index].mMacAddressTail;
 }
 
 s32 CountConnectedMembers(void) {
-    s32 v1;
-    s32 v2;
-    struct Unkov027_020d8b60Z *v3;
-    s32 v4;
-    s32 v5;
+    s32 role;
+    s32 count;
+    struct LinkParentWork *work;
+    s32 macTail;
+    s32 connected;
 
-    v1 = GetWirelessRole();
-    v2 = 0;
-    if (v1 != 2) {
+    role = GetWirelessRole();
+    count = 0;
+    if (role != LINK_ROLE_PARENT) {
         OS_Terminate();
     }
-    if (v1 == 2) {
-        v3 = GetChildTable();
-        if (v3->mUnk_0c == 2) {
-            v4 = v3->mUnk_00[0].mMacAddressTail;
-            if (v4 != 0) {
-                v5 = v3->mUnk_00[0].mConnected;
-                if (v5 != 0) {
-                    v2++;
+    if (role == LINK_ROLE_PARENT) {
+        work = GetChildTable();
+        if (work->mStatus == LINK_PARENT_STATUS_STARTED) {
+            macTail = work->mMembers[0].mMacAddressTail;
+            if (macTail != 0) {
+                connected = work->mMembers[0].mConnected;
+                if (connected != 0) {
+                    count++;
                 }
             }
         }
     }
-    return v2;
+    return count;
 }
 
 s32 CountMembersWithNotice(void) {
-    s32 v1;
-    s32 v2;
-    struct Unkov027_020d8b60Z *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 role;
+    s32 count;
+    struct LinkParentWork *work;
+    s32 macTail;
+    s32 noticeReceived;
+    s32 connected;
 
-    v1 = GetWirelessRole();
-    v2 = 0;
-    if (v1 != 2) {
+    role = GetWirelessRole();
+    count = 0;
+    if (role != LINK_ROLE_PARENT) {
         OS_Terminate();
     }
-    if (v1 == 2) {
-        v3 = GetChildTable();
-        if (v3->mUnk_0c == 2) {
-            v4 = v3->mUnk_00[0].mMacAddressTail;
-            if (v4 != 0) {
-                v5 = v3->mUnk_00[0].mNoticeReceived;
-                if (v5 != 0) {
-                    v6 = v3->mUnk_00[0].mConnected;
-                    if (v6 != 0) {
-                        v2++;
+    if (role == LINK_ROLE_PARENT) {
+        work = GetChildTable();
+        if (work->mStatus == LINK_PARENT_STATUS_STARTED) {
+            macTail = work->mMembers[0].mMacAddressTail;
+            if (macTail != 0) {
+                noticeReceived = work->mMembers[0].mNoticeReceived;
+                if (noticeReceived != 0) {
+                    connected = work->mMembers[0].mConnected;
+                    if (connected != 0) {
+                        count++;
                     }
                 }
             }
         }
     }
-    return v2;
+    return count;
 }
 
-s32 FindMemberWithNotice(s32 a0) {
-    struct LinkMember *v1;
-    s32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+s32 FindMemberWithNotice(s32 index) {
+    struct LinkMember *member;
+    s32 found;
+    u32 i;
+    s32 macTail;
+    s32 noticeReceived;
+    s32 connected;
 
-    v1 = GetChildTable()->mUnk_00;
-    v2 = 0;
-    v3 = 0;
+    member = GetChildTable()->mMembers;
+    found = 0;
+    i = 0;
     do {
-        v4 = v1->mMacAddressTail;
-        if (v4 != 0) {
-            v5 = v1->mNoticeReceived;
-            if (v5 != 0) {
-                v6 = v1->mConnected;
-                if (v6 != 0) {
-                    if (v2 == a0) {
-                        return v3;
+        macTail = member->mMacAddressTail;
+        if (macTail != 0) {
+            noticeReceived = member->mNoticeReceived;
+            if (noticeReceived != 0) {
+                connected = member->mConnected;
+                if (connected != 0) {
+                    if (found == index) {
+                        return i;
                     }
-                    v2++;
+                    found++;
                 }
             }
         }
-        v3++;
-        v1++;
-    } while (v3 < 1);
+        i++;
+        member++;
+    } while (i < 1);
     return 0;
 }
 
-s32 GetLinkMemberMacTail(s32 a0) {
-    return GetChildTable()->mUnk_00[a0].mMacAddressTail;
+s32 GetLinkMemberMacTail(s32 index) {
+    return GetChildTable()->mMembers[index].mMacAddressTail;
 }

@@ -34,29 +34,29 @@ const s32 data_ov027_020ea064[162] = {
     0x10000f9, 0x47, 0x10000f9, 0x48, 0x10000f9, 0x52, 0x10000f9, 0x31, 0x10000f9, 0x32, 0x10000f9, 0x33,
     0x10000f9, 0x53, 0x10000f9, 0x35, 0x10000f9, 0x34, 0x10000f9, 0x35, 0x10000f9, 0x49, 0x10000f9, 0x42,
     0x10000f9, 0x45, 0x10000f9, 0x59, 0x10000f9, 0x43};
-s32 UnkStruct_ov027_020e2634::func_ov027_020e28a4(s32 a1) {
+s32 RangerNetPrompt::func_ov027_020e28a4(s32 a1) {
     s32 v1;
 
-    if (mUnk_00 != 0) {
+    if (mState != 0) {
         return 0;
     }
     v1 = 1;
     switch (a1) {
         case 0x1f:
-            mUnk_08->func_ov027_020de150(5);
-            mUnk_08->func_ov027_020db608(v1, 0);
-            mUnk_0c->SetButtonAnimation(0, 0x1f, 7);
-            mUnk_00 = 1;
-            mUnk_04 = 0;
-            mUnk_08->func_ov027_020de084(1);
+            mScene->StartSeqArcWrapper(5);
+            mScene->RequestAction(v1, 0);
+            mMenuManager->SetButtonAnimation(0, 0x1f, 7);
+            mState = 1;
+            mPressFrames = 0;
+            mScene->ShowPromptCursor(1);
             break;
         case 0x20:
-            mUnk_08->func_ov027_020de150(6);
-            mUnk_08->func_ov027_020db608(v1, 0);
-            mUnk_0c->SetButtonAnimation(0, 0x20, 9);
-            mUnk_00 = 2;
-            mUnk_04 = 0;
-            mUnk_08->func_ov027_020de084(0);
+            mScene->StartSeqArcWrapper(6);
+            mScene->RequestAction(v1, 0);
+            mMenuManager->SetButtonAnimation(0, 0x20, 9);
+            mState = 2;
+            mPressFrames = 0;
+            mScene->ShowPromptCursor(0);
             break;
         default:
             v1 = 0;
@@ -65,138 +65,138 @@ s32 UnkStruct_ov027_020e2634::func_ov027_020e28a4(s32 a1) {
     return v1;
 }
 
-UnkStruct_ov027_020e2978::UnkStruct_ov027_020e2978() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 3;
+RangerNetPromptCursor::RangerNetPromptCursor() {
+    mMenuManager = 0;
+    mIsShown = FALSE;
+    mSide = 3;
 }
 
-UnkStruct_ov027_020e2978::~UnkStruct_ov027_020e2978() {}
+RangerNetPromptCursor::~RangerNetPromptCursor() {}
 
-void UnkStruct_ov027_020e2978::func_ov027_020e2994(MenuManager *a1) {
-    mUnk_00 = a1;
+void RangerNetPromptCursor::func_ov027_020e2994(MenuManager *a1) {
+    mMenuManager = a1;
     func_ov027_020e29e0();
 }
 
-void UnkStruct_ov027_020e2978::func_ov027_020e29a4(s32 a1) {
-    mUnk_04 = 1;
+void RangerNetPromptCursor::func_ov027_020e29a4(s32 a1) {
+    mIsShown = TRUE;
     if (a1 != 0) {
         func_ov027_020e2a08();
     } else {
         func_ov027_020e2a58();
     }
-    mUnk_00->SetButtonVisible(0, 0x2e, 1);
+    mMenuManager->SetButtonVisible(0, 0x2e, 1);
 }
 
-void UnkStruct_ov027_020e2978::func_ov027_020e29e0() {
-    mUnk_00->SetButtonVisible(0, 0x2e, 0);
-    mUnk_04 = 0;
+void RangerNetPromptCursor::func_ov027_020e29e0() {
+    mMenuManager->SetButtonVisible(0, 0x2e, 0);
+    mIsShown = FALSE;
 }
 
-void UnkStruct_ov027_020e2978::func_ov027_020e2a08() {
-    if (mUnk_04 == 0) {
+void RangerNetPromptCursor::func_ov027_020e2a08() {
+    if (mIsShown == FALSE) {
         return;
     }
-    mUnk_00->StartComponentMove(0, 0x2e, 0x36, 0xa8, 1);
-    mUnk_08 = 0;
+    mMenuManager->StartComponentMove(0, 0x2e, 0x36, 0xa8, 1);
+    mSide = 0;
 }
 
-void UnkStruct_ov027_020e2978::func_ov027_020e2a58() {
-    if (mUnk_04 == 0) {
+void RangerNetPromptCursor::func_ov027_020e2a58() {
+    if (mIsShown == FALSE) {
         return;
     }
-    mUnk_00->StartComponentMove(0, 0x2e, 0x96, 0xa8, 1);
-    mUnk_08 = 1;
+    mMenuManager->StartComponentMove(0, 0x2e, 0x96, 0xa8, 1);
+    mSide = 1;
 }
 
-s32 UnkStruct_ov027_020e2978::func_ov027_020e2aa8() {
-    if (mUnk_04 != 0 && mUnk_08 == 0) {
+s32 RangerNetPromptCursor::func_ov027_020e2aa8() {
+    if (mIsShown != FALSE && mSide == 0) {
         return 1;
     }
     return 0;
 }
 
-UnkStruct_ov027_020e2acc::UnkStruct_ov027_020e2acc() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
+RangerNetTitle::RangerNetTitle() {
+    mMenuManager = 0;
+    mMessageFiles = 0;
 }
 
-UnkStruct_ov027_020e2acc::~UnkStruct_ov027_020e2acc() {}
+RangerNetTitle::~RangerNetTitle() {}
 
-void UnkStruct_ov027_020e2acc::func_ov027_020e2ae0(MenuManager *a1, MessageFiles *a2) {
-    mUnk_00 = a1;
-    mUnk_04 = a2;
+void RangerNetTitle::func_ov027_020e2ae0(MenuManager *a1, MessageFiles *a2) {
+    mMenuManager = a1;
+    mMessageFiles = a2;
 }
 
-void UnkStruct_ov027_020e2acc::func_ov027_020e2ae8(s32 a1) {
-    mUnk_00->ClearLabel(0, 0x1a, 0);
-    mUnk_00->PrintLabelText(0, 0x1a,
-                            (mUnk_04->GetMessage(data_ov027_020ea004[a1 << 1], data_ov027_020ea004[(a1 << 1) + 1])),
-                            0x5c, 1, 3, 1, 0);
-    mUnk_00->QueueScreenCopy(0, 0x51);
+void RangerNetTitle::func_ov027_020e2ae8(s32 a1) {
+    mMenuManager->ClearLabel(0, 0x1a, 0);
+    mMenuManager->PrintLabelText(
+        0, 0x1a, (mMessageFiles->GetMessage(data_ov027_020ea004[a1 << 1], data_ov027_020ea004[(a1 << 1) + 1])), 0x5c, 1,
+        3, 1, 0);
+    mMenuManager->QueueScreenCopy(0, 0x51);
 }
 
-void UnkStruct_ov027_020e2acc::func_ov027_020e2b78() {
-    mUnk_00->QueueScreenCopy(0, 0x50);
-    mUnk_00->ClearLabel(0, 0x1a, 0);
+void RangerNetTitle::func_ov027_020e2b78() {
+    mMenuManager->QueueScreenCopy(0, 0x50);
+    mMenuManager->ClearLabel(0, 0x1a, 0);
 }
 
-UnkStruct_ov027_020e2ba8::UnkStruct_ov027_020e2ba8() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0x52;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
+RangerNetMessageWindow::RangerNetMessageWindow() {
+    mScene = 0;
+    mMenuManager = 0;
+    mMessageFiles = 0;
+    mMessageIndex = 0x52;
+    mErrorCode = -1;
+    mPeerNumber = -1;
+    mPeerIdLow = 0;
+    mPeerIdHigh = 0;
     mUnk_20 = 0;
-    mUnk_24 = 0;
-    mUnk_28 = 0;
-    mUnk_2c = 5;
+    mNameText = 0;
+    mFooterIndex = 0;
+    mLayout = 5;
 }
 
-UnkStruct_ov027_020e2ba8::~UnkStruct_ov027_020e2ba8() {}
+RangerNetMessageWindow::~RangerNetMessageWindow() {}
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2bf0(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
-    mUnk_00 = a1;
-    mUnk_04 = a2;
-    mUnk_08 = a3;
+void RangerNetMessageWindow::func_ov027_020e2bf0(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
+    mScene = a1;
+    mMenuManager = a2;
+    mMessageFiles = a3;
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2bf8() {
+void RangerNetMessageWindow::func_ov027_020e2bf8() {
     s32 v1;
     s32 v2;
 
-    v1 = mUnk_0c;
+    v1 = mMessageIndex;
     if (v1 != 0x52) {
-        v2 = mUnk_10;
+        v2 = mErrorCode;
         if (v2 != -1) {
             func_ov027_020e3000(v1, v2);
         } else {
             func_ov027_020e2f6c(v1);
         }
     }
-    if (mUnk_14 != -1) {
-        if (mUnk_28 != 0) {
+    if (mPeerNumber != -1) {
+        if (mFooterIndex != 0) {
             func_ov027_020e31c0();
         } else {
             func_ov027_020e30fc();
         }
     }
-    mUnk_0c = 0x52;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
+    mMessageIndex = 0x52;
+    mErrorCode = -1;
+    mPeerNumber = -1;
+    mPeerIdLow = 0;
+    mPeerIdHigh = 0;
     mUnk_20 = 0;
-    mUnk_24 = 0;
-    mUnk_28 = 0;
-    mUnk_2c = 5;
+    mNameText = 0;
+    mFooterIndex = 0;
+    mLayout = 5;
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2c8c(s32 a1) {
-    mUnk_0c = a1;
+void RangerNetMessageWindow::func_ov027_020e2c8c(s32 a1) {
+    mMessageIndex = a1;
     switch (a1) {
         case 0:
         case 6:
@@ -290,14 +290,14 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e2c8c(s32 a1) {
     }
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2e14(s32 a1, s32 a2) {
+void RangerNetMessageWindow::func_ov027_020e2e14(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
-    mUnk_10 = a1;
+    mErrorCode = a1;
     v1 = func_ov027_020e8d48(a1, a2);
     v2 = v1 - 0x17;
-    mUnk_0c = v1;
+    mMessageIndex = v1;
     switch (v2) {
         case 0:
         case 1:
@@ -316,69 +316,69 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e2e14(s32 a1, s32 a2) {
     }
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2e80(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_14 = a1;
-    mUnk_18 = a2;
-    mUnk_1c = a3;
+void RangerNetMessageWindow::func_ov027_020e2e80(s32 a1, s32 a2, s32 a3, s32 a4) {
+    mPeerNumber = a1;
+    mPeerIdLow = a2;
+    mPeerIdHigh = a3;
     mUnk_20 = a4;
-    mUnk_28 = 0;
+    mFooterIndex = 0;
     func_ov027_020e2f2c(4);
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2eac(s32 a1, char *a2, s32 a3) {
+void RangerNetMessageWindow::func_ov027_020e2eac(s32 a1, char *a2, s32 a3) {
     u32 v1;
 
-    mUnk_14 = a1;
-    mUnk_24 = a2;
-    mUnk_28 = a3;
+    mPeerNumber = a1;
+    mNameText = a2;
+    mFooterIndex = a3;
     for (v1 = 0; v1 < strlen(a2); v1++) {
     }
     func_ov027_020e2f2c(4);
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2efc() {
+void RangerNetMessageWindow::func_ov027_020e2efc() {
     func_ov027_020e2f2c(5);
-    mUnk_0c = 0x52;
-    mUnk_04->ClearLabel(0, 0x16, 0);
+    mMessageIndex = 0x52;
+    mMenuManager->ClearLabel(0, 0x16, 0);
 }
 
 extern const s32 data_ov027_020ea01c[];
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2f2c(s32 a1) {
+void RangerNetMessageWindow::func_ov027_020e2f2c(s32 a1) {
     s32 v2;
 
     v2 = data_ov027_020ea01c[a1];
-    mUnk_2c = a1;
+    mLayout = a1;
     for (s32 v1 = 0; v1 < 0x10; v1++) {
-        mUnk_04->QueueScreenCopy(0, v2 + v1);
+        mMenuManager->QueueScreenCopy(0, v2 + v1);
     }
 }
 
 extern const s32 data_ov027_020ea034[];
 extern const s32 data_ov027_020ea064[];
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2f6c(s32 a1) {
+void RangerNetMessageWindow::func_ov027_020e2f6c(s32 a1) {
     s32 v1;
 
-    mUnk_04->ClearLabel(0, 0x16, 0);
-    v1 = mUnk_2c << 1;
-    mUnk_04->PrintLabelText(0, 0x16,
-                            (mUnk_08->GetMessage(data_ov027_020ea064[a1 << 1], data_ov027_020ea064[(a1 << 1) + 1])),
-                            data_ov027_020ea034[v1], data_ov027_020ea034[v1 + 1], 0xd, 0, 0);
+    mMenuManager->ClearLabel(0, 0x16, 0);
+    v1 = mLayout << 1;
+    mMenuManager->PrintLabelText(
+        0, 0x16, (mMessageFiles->GetMessage(data_ov027_020ea064[a1 << 1], data_ov027_020ea064[(a1 << 1) + 1])),
+        data_ov027_020ea034[v1], data_ov027_020ea034[v1 + 1], 0xd, 0, 0);
 }
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e3000(s32 a1, s32 a2) {
+void RangerNetMessageWindow::func_ov027_020e3000(s32 a1, s32 a2) {
     s32 v1;
     const char *v2;
     const char *v3;
     const char *v4;
     char sp14[512];
 
-    mUnk_04->ClearLabel(0, 0x16, 0);
-    v1 = mUnk_2c << 1;
-    v2 = mUnk_08->GetMessage((data_ov027_020ea064[a1 << 1]), data_ov027_020ea064[(a1 << 1) + 1]);
-    v3 = mUnk_08->GetMessage(0x10000f7, 0xc);
-    v4 = mUnk_08->GetMessage(0x10000f7, 0xd);
-    OS_SPrintf(sp14, "%s%s%s%05d%s", v2, v3, v4, a2, mUnk_08->GetMessage(0x10000f7, 0xe));
-    mUnk_04->PrintLabelText(0, 0x16, sp14, data_ov027_020ea034[v1], data_ov027_020ea034[v1 + 1], 0xd, 0, 0);
+    mMenuManager->ClearLabel(0, 0x16, 0);
+    v1 = mLayout << 1;
+    v2 = mMessageFiles->GetMessage((data_ov027_020ea064[a1 << 1]), data_ov027_020ea064[(a1 << 1) + 1]);
+    v3 = mMessageFiles->GetMessage(0x10000f7, 0xc);
+    v4 = mMessageFiles->GetMessage(0x10000f7, 0xd);
+    OS_SPrintf(sp14, "%s%s%s%05d%s", v2, v3, v4, a2, mMessageFiles->GetMessage(0x10000f7, 0xe));
+    mMenuManager->PrintLabelText(0, 0x16, sp14, data_ov027_020ea034[v1], data_ov027_020ea034[v1 + 1], 0xd, 0, 0);
 }

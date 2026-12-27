@@ -9,8 +9,8 @@
 #include "code_020da6f8.h"
 
 struct LinkChildWork;
-struct Unkov027_020d8b60Z;
-struct Unkov027_020da5a8;
+struct LinkParentWork;
+struct LinkBssDesc;
 struct LinkTransfer;
 struct LinkPacket;
 struct WirelessLink;
@@ -21,10 +21,10 @@ void EndWirelessLink(void);
 s32 IsLinkEnded(void);
 struct WirelessLink *GetWirelessLink(void);
 u32 GetWirelessState(void);
-WirelessLink *SetWirelessState(s32 a0);
-WirelessLink *SetRequestedState(s32 a0);
+WirelessLink *SetWirelessState(s32 state);
+WirelessLink *SetRequestedState(s32 state);
 ScanParam *GetScanParameter(void);
-extern "C" Unkov027_020da5a8 *GetBeaconBuffer(void);
+extern "C" LinkBssDesc *GetBeaconBuffer(void);
 u8 *GetRoleTableArea(void);
 extern "C" s32 GetBeaconGameInfoSize(void);
 extern "C" s32 GetConnectSsid(void);

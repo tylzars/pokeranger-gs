@@ -3,9 +3,9 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200910c.h"
-class UnkStruct_ov027_020e2ba8;
-class UnkStruct_ov027_020e2acc;
-class UnkStruct_ov027_020e2978;
+class RangerNetMessageWindow;
+class RangerNetTitle;
+class RangerNetPromptCursor;
 
 class MenuManager;
 

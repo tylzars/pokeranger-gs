@@ -14,121 +14,118 @@
 #include "ov027/code_020da640.h"
 #include "main/code_02049d54.h"
 
-struct LinkMember *DisconnectLinkMember(s32 a0) {
-    struct LinkMember *v1 = GetChildTable()->mUnk_00;
+struct LinkMember *DisconnectLinkMember(s32 aid) {
+    struct LinkMember *member = GetChildTable()->mMembers;
 
-    if (v1->mMacAddressTail != 0 && a0 == v1->mAid) {
-        v1->mNoticeReceived = 0;
-        v1->mConnected = 0;
+    if (member->mMacAddressTail != 0 && aid == member->mAid) {
+        member->mNoticeReceived = 0;
+        member->mConnected = 0;
     }
-    return v1;
+    return member;
 }
 
 s32 TakeNextLinkChannel(void) {
-    struct Unkov027_020d8b60Z *v1;
-    s32 v2;
+    struct LinkParentWork *work;
+    s32 mask;
 
-    v1 = GetChildTable();
-    v2 = v1->mUnk_0e;
-    if ((v2 & 1) != 0) {
-        v1->mUnk_0e = v2 & ~1;
+    work = GetChildTable();
+    mask = work->mChannelMask;
+    if ((mask & 1) != 0) {
+        work->mChannelMask = mask & ~1;
         return 1;
     }
-    if ((v2 & 0x40) != 0) {
-        v1->mUnk_0e = v2 & ~0x40;
+    if ((mask & 0x40) != 0) {
+        work->mChannelMask = mask & ~0x40;
         return 7;
     }
-    if (!((v2 & 0x1000) == 0)) {
-        v1->mUnk_0e = v2 & ~0x1000;
+    if (!((mask & 0x1000) == 0)) {
+        work->mChannelMask = mask & ~0x1000;
         return 0xd;
     }
     return 0;
 }
 
 s32 InitLinkChannelSearch(void) {
-    struct Unkov027_020d8b60Z *v1;
-    s32 v2;
+    struct LinkParentWork *work;
+    s32 mask;
 
-    v1 = (GetChildTable());
-    v1->mUnk_0c = 1;
-    v1->mUnk_0e = WM_GetAllowedChannel();
-    v2 = v1->mUnk_0e;
-    if (v2 == 0 || v2 == 0x8000) {
-        return 0;
+    work = (GetChildTable());
+    work->mStatus = LINK_PARENT_STATUS_STARTING;
+    work->mChannelMask = WM_GetAllowedChannel();
+    mask = work->mChannelMask;
+    if (mask == 0 || mask == 0x8000) {
+        return FALSE;
     }
-    v1->mUnk_0d = 0x66;
-    v1->mBestChannel = 0;
-    return 1;
+    work->mLowestBusyRatio = 0x66;
+    work->mBestChannel = 0;
+    return TRUE;
 }
 
-struct Unk0208a800C_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
 
 s32 SetLinkBeaconAndTgid(void) {
-    ParentParameter *v1;
-    s32 v2;
+    ParentParameter *param;
+    s32 tgid;
 
-    v1 = GetLinkParentParameter();
-    v1->mBeaconPeriod = WM_GetDispersionBeaconPeriod();
-    v2 = WM_GetNextTgid();
-    v1->mTgid = v2;
-    return v2;
+    param = GetLinkParentParameter();
+    param->mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    tgid = WM_GetNextTgid();
+    param->mTgid = tgid;
+    return tgid;
 }
 
 s32 InitLinkScanParam(void) {
-    ScanParam *v1;
+    ScanParam *param;
 
-    v1 = GetScanParameter();
-    v1->mScanBuf = GetBeaconBuffer();
-    v1->mChannel = GetLinkParentParameter()->mChannel;
-    v1->mMaxChannelTime = WM_GetDispersionScanPeriod();
-    v1->mBssid[0] = 0xff;
-    v1->mBssid[1] = 0xff;
-    v1->mBssid[2] = 0xff;
-    v1->mBssid[3] = 0xff;
-    v1->mBssid[4] = 0xff;
-    v1->mBssid[5] = 0xff;
+    param = GetScanParameter();
+    param->mScanBuf = GetBeaconBuffer();
+    param->mChannel = GetLinkParentParameter()->mChannel;
+    param->mMaxChannelTime = WM_GetDispersionScanPeriod();
+    param->mBssid[0] = 0xff;
+    param->mBssid[1] = 0xff;
+    param->mBssid[2] = 0xff;
+    param->mBssid[3] = 0xff;
+    param->mBssid[4] = 0xff;
+    param->mBssid[5] = 0xff;
     return 0xff;
 }
 
 s32 SetNextLinkScanChannel(void) {
-    ScanParam *v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    ScanParam *param;
+    s32 mask;
+    s32 i;
+    s32 bit;
+    s32 next;
+    s32 channel;
 
-    v1 = GetScanParameter();
-    v2 = WM_GetAllowedChannel();
-    if (v2 == 0) {
-        return v2;
+    param = GetScanParameter();
+    mask = WM_GetAllowedChannel();
+    if (mask == 0) {
+        return mask;
     }
-    v4 = 0;
-    v5 = v1->mChannel;
+    i = 0;
+    bit = param->mChannel;
     do {
-        if ((v2 & (1 << v5 % 0x10)) != 0) {
-            v6 = v1->mChannel + v4;
-            v7 = v6 % 0x10 + 1;
-            v1->mChannel = v7;
-            return v7;
+        if ((mask & (1 << bit % 0x10)) != 0) {
+            next = param->mChannel + i;
+            channel = next % 0x10 + 1;
+            param->mChannel = channel;
+            return channel;
         }
-        v4++;
-        v5++;
-    } while (v4 < 0x10);
-    return v2;
+        i++;
+        bit++;
+    } while (i < 0x10);
+    return mask;
 }
 
-void LinkIndicationCallback(WirelessMessage *a0) {
-    s32 v1;
+void LinkIndicationCallback(WirelessMessage *message) {
+    s32 resultCode;
 
-    NopLinkState(a0->mState);
-    v1 = a0->mResultCode;
-    if (v1 != 8) {
+    NopLinkState(message->mState);
+    resultCode = message->mResultCode;
+    if (resultCode != 8) {
         return;
     }
-    NopLinkError(v1);
+    NopLinkError(resultCode);
     ResetLinkOnError();
 }
 
@@ -139,15 +136,15 @@ struct Unkov027_020d8ca4 {
     /* 08 */ u16 mUnk_08;
 };
 
-void LinkSetDataCallback(Unkov027_020d8ca4 *a0) {
-    s32 v1;
+void LinkSetDataCallback(Unkov027_020d8ca4 *message) {
+    s32 resultCode;
 
-    NopLinkState(a0->mUnk_08);
-    v1 = a0->mUnk_02;
-    if (v1 == 0) {
+    NopLinkState(message->mUnk_08);
+    resultCode = message->mUnk_02;
+    if (resultCode == 0) {
         return;
     }
-    NopLinkError(v1);
+    NopLinkError(resultCode);
 }
 
 struct Unkov027_020d8cc8 {
@@ -155,44 +152,44 @@ struct Unkov027_020d8cc8 {
     /* 02 */ u16 mUnk_02;
 };
 
-void EnableLinkCallback(Unkov027_020d8cc8 *a0) {
-    s32 v1;
+void EnableLinkCallback(Unkov027_020d8cc8 *message) {
+    s32 resultCode;
 
-    v1 = a0->mUnk_02;
-    if (v1 == 0) {
-        SetWirelessState(2);
-        if (DWCi_GetConnectionAID() == 0xc) {
+    resultCode = message->mUnk_02;
+    if (resultCode == 0) {
+        SetWirelessState(LINK_STATE_ENABLED);
+        if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
             RequestLinkDisable();
-            SetWirelessState(2);
+            SetWirelessState(LINK_STATE_ENABLED);
             return;
         }
         if (RequestLinkPowerOn() != 0) {
             return;
         }
         RequestLinkDisable();
-        SetWirelessState(2);
+        SetWirelessState(LINK_STATE_ENABLED);
         return;
     }
-    NopLinkError(v1);
+    NopLinkError(resultCode);
     RequestLinkDisable();
 }
 
-void DisableLinkCallback(Unkov027_020d8cc8 *a0) {
-    s32 v1;
+void DisableLinkCallback(Unkov027_020d8cc8 *message) {
+    s32 resultCode;
 
-    v1 = a0->mUnk_02;
-    if (v1 == 0) {
-        if (DWCi_GetConnectionAID() == 0xc) {
+    resultCode = message->mUnk_02;
+    if (resultCode == 0) {
+        if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
             WM_Finish();
-            SetWirelessState(0xc);
-            SetWirelessFinished(1);
+            SetWirelessState(LINK_STATE_ENDED);
+            SetWirelessFinished(TRUE);
             return;
         }
-        SetWirelessState(1);
+        SetWirelessState(LINK_STATE_DISABLED);
         return;
     }
-    NopLinkError(v1);
-    SetWirelessState(4);
+    NopLinkError(resultCode);
+    SetWirelessState(LINK_STATE_ERROR);
     OS_Terminate();
 }
 
@@ -204,31 +201,31 @@ struct Unkov027_020d8d78 {
     /* 0a */ u16 mUnk_0a;
 };
 
-void MeasureLinkChannelCallback(Unkov027_020d8d78 *a0) {
-    s32 v1;
-    struct Unkov027_020d8b60Z *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void MeasureLinkChannelCallback(Unkov027_020d8d78 *message) {
+    s32 resultCode;
+    struct LinkParentWork *work;
+    s32 busyRatio;
+    s32 lowestRatio;
+    s32 channel;
 
-    v1 = a0->mUnk_02;
-    if (v1 == 0) {
-        v2 = GetChildTable();
-        v3 = a0->mUnk_0a;
-        v4 = v2->mUnk_0d;
-        if (v4 > v3) {
-            v2->mUnk_0d = v3;
-            v2->mBestChannel = a0->mUnk_08;
+    resultCode = message->mUnk_02;
+    if (resultCode == 0) {
+        work = GetChildTable();
+        busyRatio = message->mUnk_0a;
+        lowestRatio = work->mLowestBusyRatio;
+        if (lowestRatio > busyRatio) {
+            work->mLowestBusyRatio = busyRatio;
+            work->mBestChannel = message->mUnk_08;
         }
-        v5 = TakeNextLinkChannel();
-        if (v5 != 0) {
-            if (RequestLinkMeasureChannel(v5) != 0) {
+        channel = TakeNextLinkChannel();
+        if (channel != 0) {
+            if (RequestLinkMeasureChannel(channel) != 0) {
                 return;
             }
             ResetLinkOnError();
             return;
         }
-        if (v2->mUnk_0d < 0x66) {
+        if (work->mLowestBusyRatio < 0x66) {
             SetLinkBeaconAndTgid();
             if (RequestLinkSetParentParameter() != 0) {
                 return;
@@ -239,16 +236,16 @@ void MeasureLinkChannelCallback(Unkov027_020d8d78 *a0) {
         ResetLinkOnError();
         return;
     }
-    NopLinkError(v1);
+    NopLinkError(resultCode);
     ResetLinkOnError();
 }
 
-void LinkParentParameterCallback(Unkov027_020d8cc8 *a0) {
-    s32 v1;
+void LinkParentParameterCallback(Unkov027_020d8cc8 *message) {
+    s32 resultCode;
 
-    v1 = a0->mUnk_02;
-    if (v1 == 0) {
-        if (ResetLinkIfEndRequested() != 0) {
+    resultCode = message->mUnk_02;
+    if (resultCode == 0) {
+        if (ResetLinkIfEndRequested() != FALSE) {
             return;
         }
         if (RequestLinkStartParent() != 0) {
@@ -257,7 +254,7 @@ void LinkParentParameterCallback(Unkov027_020d8cc8 *a0) {
         ResetLinkOnError();
         return;
     }
-    NopLinkError(v1);
+    NopLinkError(resultCode);
     ResetLinkOnError();
 }
 
@@ -275,49 +272,49 @@ struct Unkov027_020d8e40 {
     /* 18 */ u32 mUnk_18;
 };
 
-struct Unk020d8e40G {
-    u32 mUnk_00;
+struct MacAddressTail {
+    u32 mValue;
 };
 
-struct Unk020d8e40H {
-    u16 mUnk_00;
+struct MacAddressHead {
+    u16 mValue;
 };
 
-static inline struct Unk020d8e40G StartLinkParentCallback_inline(u8 *a0) {
-    struct Unk020d8e40G v1;
+static inline struct MacAddressTail StartLinkParentCallback_inline(u8 *macAddress) {
+    struct MacAddressTail tail;
 
-    v1.mUnk_00 = ReadMacAddressTail(a0);
-    return v1;
+    tail.mValue = ReadMacAddressTail(macAddress);
+    return tail;
 }
 
-static inline struct Unk020d8e40H StartLinkParentCallback_inline2(u8 *a0) {
-    struct Unk020d8e40H v1;
+static inline struct MacAddressHead StartLinkParentCallback_inline2(u8 *macAddress) {
+    struct MacAddressHead head;
 
-    v1.mUnk_00 = ReadMacAddressHead(a0);
-    return v1;
+    head.mValue = ReadMacAddressHead(macAddress);
+    return head;
 }
 
 enum func_ov027_020d8e40_inline3_enum { func_ov027_020d8e40_inline3_enum_0, func_ov027_020d8e40_inline3_enum_1 };
 
-void StartLinkParentCallback(Unkov027_020d8e40 *a0) {
-    struct Unkov027_020d8b60Z *v1;
-    struct LinkMember *v2;
-    struct Unk020d8e40G v3;
-    struct Unk020d8e40H v4;
-    s32 v5;
-    enum func_ov027_020d8e40_inline3_enum b;
+void StartLinkParentCallback(Unkov027_020d8e40 *message) {
+    struct LinkParentWork *work;
+    struct LinkMember *members;
+    struct MacAddressTail tail;
+    struct MacAddressHead head;
+    s32 i;
+    enum func_ov027_020d8e40_inline3_enum memberTail;
 
-    NopLinkState(a0->mUnk_08);
-    if (a0->mUnk_02 == 0) {
-        v1 = GetChildTable();
-        SetWirelessState(8);
-        if (ResetLinkIfEndRequested() != 0) {
+    NopLinkState(message->mUnk_08);
+    if (message->mUnk_02 == 0) {
+        work = GetChildTable();
+        SetWirelessState(LINK_STATE_PARENT_STARTED);
+        if (ResetLinkIfEndRequested() != FALSE) {
             return;
         }
-        if (v1->mUnk_0c == 1) {
-            v1->mUnk_0c = 2;
+        if (work->mStatus == LINK_PARENT_STATUS_STARTING) {
+            work->mStatus = LINK_PARENT_STATUS_STARTED;
         }
-        switch (a0->mUnk_08) {
+        switch (message->mUnk_08) {
             case 0:
                 if (RequestLinkStartMP() == 0) {
                     ResetLinkOnError();
@@ -330,44 +327,44 @@ void StartLinkParentCallback(Unkov027_020d8e40 *a0) {
             case 7:
                 GetChildTable();
                 NopLinkParentEvent();
-                if (v1->mUnk_0c != 2) {
+                if (work->mStatus != LINK_PARENT_STATUS_STARTED) {
                     return;
                 }
-                if (GetLinkTagProtocolId() != a0->mUnk_14_0) {
+                if (GetLinkTagProtocolId() != message->mUnk_14_0) {
                     return;
                 }
-                if (GetLinkTagVersion() < a0->mUnk_14_8) {
+                if (GetLinkTagVersion() < message->mUnk_14_8) {
                     return;
                 }
-                if (GetGameTagMatchId() != a0->mUnk_18 >> 0x10) {
+                if (GetGameTagMatchId() != message->mUnk_18 >> 0x10) {
                     return;
                 }
-                v2 = GetChildTable()->mUnk_00;
-                v3 = StartLinkParentCallback_inline(a0->mUnk_0a);
-                v4 = StartLinkParentCallback_inline2(a0->mUnk_0a);
-                for (v5 = 0; v5 < 1; v5++) {
-                    b = (enum func_ov027_020d8e40_inline3_enum) v2[v5].mMacAddressTail;
-                    if (b == v3.mUnk_00) {
-                        v2[v5].mAid = a0->mUnk_10;
-                        v2[v5].mConnected = 1;
+                members = GetChildTable()->mMembers;
+                tail = StartLinkParentCallback_inline(message->mUnk_0a);
+                head = StartLinkParentCallback_inline2(message->mUnk_0a);
+                for (i = 0; i < 1; i++) {
+                    memberTail = (enum func_ov027_020d8e40_inline3_enum) members[i].mMacAddressTail;
+                    if (memberTail == tail.mValue) {
+                        members[i].mAid = message->mUnk_10;
+                        members[i].mConnected = 1;
                         return;
                     }
-                    if (v2[v5].mMacAddressTail == 0) {
-                        v2[v5].mMacAddressTail = v3.mUnk_00;
-                        v2[v5].mMacAddressHead = v4.mUnk_00;
-                        v2[v5].mAid = a0->mUnk_10;
-                        v2[v5].mConnected = 1;
+                    if (members[i].mMacAddressTail == 0) {
+                        members[i].mMacAddressTail = tail.mValue;
+                        members[i].mMacAddressHead = head.mValue;
+                        members[i].mAid = message->mUnk_10;
+                        members[i].mConnected = 1;
                         return;
                     }
                 }
                 return;
             case 9:
-                DisconnectLinkMember(a0->mUnk_10);
+                DisconnectLinkMember(message->mUnk_10);
                 return;
         }
         return;
     }
-    NopLinkError(a0->mUnk_02);
+    NopLinkError(message->mUnk_02);
     ResetLinkOnError();
 }
 
@@ -375,45 +372,45 @@ struct Unkov027_020d9030A {
     s32 mUnk_00;
 };
 
-static inline struct Unkov027_020d9030A AddFoundParent_inline(u8 *a0) {
-    struct Unkov027_020d9030A v1;
+static inline struct Unkov027_020d9030A AddFoundParent_inline(u8 *macAddress) {
+    struct Unkov027_020d9030A tail;
 
-    v1.mUnk_00 = ReadMacAddressTail(a0);
-    return v1;
+    tail.mUnk_00 = ReadMacAddressTail(macAddress);
+    return tail;
 }
 
-static inline struct Unk020d8e40H AddFoundParent_inline2(u8 *a0) {
-    struct Unk020d8e40H v1;
+static inline struct MacAddressHead AddFoundParent_inline2(u8 *macAddress) {
+    struct MacAddressHead head;
 
-    v1.mUnk_00 = ReadMacAddressHead(a0);
-    return v1;
+    head.mValue = ReadMacAddressHead(macAddress);
+    return head;
 }
 
-s32 AddFoundParent(WirelessMessage *a0, Unkov027_020da5a8 *a1) {
-    struct LinkChildWork *v1;
-    struct Unkov027_020d9030A v2;
-    struct Unk020d8e40H v3;
-    s32 v4;
-    struct FoundParent *e;
+s32 AddFoundParent(WirelessMessage *message, LinkBssDesc *bssDesc) {
+    struct LinkChildWork *work;
+    struct Unkov027_020d9030A tail;
+    struct MacAddressHead head;
+    s32 i;
+    struct FoundParent *parent;
 
-    v1 = GetParentTable();
-    v2 = AddFoundParent_inline(a1->mBssid);
-    v3 = AddFoundParent_inline2(a1->mBssid);
-    for (v4 = 0; v4 < 1; v4++) {
-        e = &v1->mParents[v4];
-        if (e->mMacAddressTail == v2.mUnk_00 && e->mMacAddressHead == v3.mUnk_00) {
-            return 1;
+    work = GetParentTable();
+    tail = AddFoundParent_inline(bssDesc->mBssid);
+    head = AddFoundParent_inline2(bssDesc->mBssid);
+    for (i = 0; i < 1; i++) {
+        parent = &work->mParents[i];
+        if (parent->mMacAddressTail == tail.mUnk_00 && parent->mMacAddressHead == head.mValue) {
+            return TRUE;
         }
-        if (v1->mParents[v4].mMacAddressTail == 0) {
-            v1->mParents[v4].mMacAddressTail = v2.mUnk_00;
-            v1->mParents[v4].mFirstWords = a1->mFirstWords;
-            v1->mParents[v4].mSecondWords = a1->mSecondWords;
-            v1->mParents[v4].mMacAddressHead = v3.mUnk_00;
-            v1->mParents[v4].mAid = a0->mAid;
-            return 1;
+        if (work->mParents[i].mMacAddressTail == 0) {
+            work->mParents[i].mMacAddressTail = tail.mUnk_00;
+            work->mParents[i].mFirstWords = bssDesc->mFirstWords;
+            work->mParents[i].mSecondWords = bssDesc->mSecondWords;
+            work->mParents[i].mMacAddressHead = head.mValue;
+            work->mParents[i].mAid = message->mAid;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void ScanNextLinkChannel(void) {
@@ -424,101 +421,102 @@ void ScanNextLinkChannel(void) {
     ResetLinkOnError();
 }
 
-s32 ProcessLinkScanResult(WirelessMessage *a0) {
-    struct Unkov027_020da5a8 *v1;
-    struct LinkChildWork *v2;
-    s32 v3;
-    s32 v4;
-    struct FoundParent *v5;
-    struct LinkChildWork *v6;
-    s32 v7;
+s32 ProcessLinkScanResult(WirelessMessage *message) {
+    struct LinkBssDesc *bssDesc;
+    struct LinkChildWork *work;
+    s32 found;
+    s32 i;
+    struct FoundParent *parent;
+    struct LinkChildWork *childWork;
+    s32 resultCount;
 
-    v1 = GetBeaconBuffer();
-    v2 = GetParentTable();
-    if (ResetLinkIfEndRequested() != 0) {
-        return 1;
+    bssDesc = GetBeaconBuffer();
+    work = GetParentTable();
+    if (ResetLinkIfEndRequested() != FALSE) {
+        return TRUE;
     }
-    v3 = 0;
-    v4 = 0;
-    v5 = v2->mParents;
-    for (; v4 < 1; v4++) {
-        if (v5->mMacAddressTail != 0) {
-            v3 = 1;
+    found = 0;
+    i = 0;
+    parent = work->mParents;
+    for (; i < 1; i++) {
+        if (parent->mMacAddressTail != 0) {
+            found = 1;
             break;
         }
-        v5++;
+        parent++;
     }
-    if (v3 != 0 && v2->mScanTimer == 0) {
+    if (found != 0 && work->mScanTimer == 0) {
         if (RequestLinkEndScan() == 0) {
             ResetLinkOnError();
         }
-        return 1;
+        return TRUE;
     }
-    DC_InvalidateRange(v1, 0xc0);
+    DC_InvalidateRange(bssDesc, 0xc0);
     GetParentTable();
     NopLinkScanResult();
-    if (a0->mGameInfoLength >= 8 && v1->mGgid == GetWirelessGgid() &&
-        GetLinkTagProtocolId() == v1->mFixedHeader.mMagic && GetLinkTagVersion() >= v1->mFixedHeader.mVersion &&
-        GetGameTagMatchId() == v1->mCallerHeader.mMatchId) {
-        if (AddFoundParent(a0, v1) != 0) {
-            v6 = GetParentTable();
-            v7 = v6->mAcceptedResultCount + 1;
-            v6->mAcceptedResultCount = v7;
-            if ((u32) (v7 & 0xff) > 0x1c && RequestLinkEndScan() == 0) {
+    if (message->mGameInfoLength >= 8 && bssDesc->mGgid == GetWirelessGgid() &&
+        GetLinkTagProtocolId() == bssDesc->mFixedHeader.mMagic &&
+        GetLinkTagVersion() >= bssDesc->mFixedHeader.mVersion &&
+        GetGameTagMatchId() == bssDesc->mCallerHeader.mMatchId) {
+        if (AddFoundParent(message, bssDesc) != FALSE) {
+            childWork = GetParentTable();
+            resultCount = childWork->mAcceptedResultCount + 1;
+            childWork->mAcceptedResultCount = resultCount;
+            if ((u32) (resultCount & 0xff) > 0x1c && RequestLinkEndScan() == 0) {
                 ResetLinkOnError();
-                return 1;
+                return TRUE;
             }
         } else {
             if (RequestLinkEndScan() == 0) {
                 ResetLinkOnError();
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void StartLinkScanCallback(WirelessMessage *a) {
-    WirelessMessage *a0 = a;
+void StartLinkScanCallback(WirelessMessage *callbackArg) {
+    WirelessMessage *message = callbackArg;
 
-    NopLinkState(a0->mReplyState);
-    if (a0->mResultCode == 0) {
+    NopLinkState(message->mReplyState);
+    if (message->mResultCode == 0) {
         InvalidateLinkScanBuffer(GetBeaconBuffer());
-        SetWirelessState(6);
-        if (ResetLinkIfEndRequested() != 0) {
+        SetWirelessState(LINK_STATE_SCANNING);
+        if (ResetLinkIfEndRequested() != FALSE) {
             return;
         }
-        if (GetWirelessRole() == 1) {
+        if (GetWirelessRole() == LINK_ROLE_CHILD) {
             GetParentTable()->mUnk_3b_4 = 1;
         }
-        switch (a0->mReplyState) {
+        switch (message->mReplyState) {
             case 5:
-                if (ProcessLinkScanResult(a0) != 0) {
+                if (ProcessLinkScanResult(message) != FALSE) {
                     return;
                 }
             case 4:
                 ScanNextLinkChannel();
                 return;
             default:
-                NopLinkError(a0->mResultCode);
+                NopLinkError(message->mResultCode);
                 ResetLinkOnError();
                 return;
         }
     }
-    NopLinkError(a0->mResultCode);
+    NopLinkError(message->mResultCode);
     ResetLinkOnError();
 }
 
-void EndLinkScanCallback(Unkov027_020d8cc8 *a0) {
-    s32 v1;
+void EndLinkScanCallback(Unkov027_020d8cc8 *message) {
+    s32 resultCode;
 
-    v1 = a0->mUnk_02;
-    if (v1 == 0) {
-        SetWirelessState(7);
-        if (ResetLinkIfEndRequested() != 0) {
+    resultCode = message->mUnk_02;
+    if (resultCode == 0) {
+        SetWirelessState(LINK_STATE_SCAN_ENDED);
+        if (ResetLinkIfEndRequested() != FALSE) {
             return;
         }
-        if (GetWirelessRole() != 1) {
+        if (GetWirelessRole() != LINK_ROLE_CHILD) {
             return;
         }
         if (GetParentTable()->mUnk_3b_4 != 2) {
@@ -528,31 +526,31 @@ void EndLinkScanCallback(Unkov027_020d8cc8 *a0) {
             ResetLinkOnError();
             return;
         }
-        SetWirelessState(3);
+        SetWirelessState(LINK_STATE_REQUEST_SENT);
         return;
     }
-    NopLinkError(v1);
+    NopLinkError(resultCode);
     ResetLinkOnError();
 }
 
 struct Unkov027_020d93cc;
 
-void ConnectLinkCallback(Unkov027_020d93cc *a) {
-    WirelessMessage *a0 = (WirelessMessage *) a;
+void ConnectLinkCallback(Unkov027_020d93cc *callbackArg) {
+    WirelessMessage *message = (WirelessMessage *) callbackArg;
 
-    NopLinkState(a0->mReplyState);
-    if (a0->mResultCode == 0) {
-        SetWirelessState(9);
-        if (ResetLinkIfEndRequested() != 0) {
+    NopLinkState(message->mReplyState);
+    if (message->mResultCode == 0) {
+        SetWirelessState(LINK_STATE_CONNECT_STARTED);
+        if (ResetLinkIfEndRequested() != FALSE) {
             return;
         }
-        switch (a0->mReplyState) {
+        switch (message->mReplyState) {
             case 6:
                 break;
             case 7:
-                SetOwnAid(a0->mOwnAid);
-                SetWirelessConnected(1);
-                SetWirelessWasDisconnected(0);
+                SetOwnAid(message->mOwnAid);
+                SetWirelessConnected(TRUE);
+                SetWirelessWasDisconnected(FALSE);
                 if (RequestLinkStartMP() == 0) {
                     ResetLinkOnError();
                 }
@@ -560,18 +558,18 @@ void ConnectLinkCallback(Unkov027_020d93cc *a) {
             case 8:
                 break;
             case 9:
-                if (IsWirelessConnected() != 0) {
-                    SetWirelessWasDisconnected(1);
+                if (IsWirelessConnected() != FALSE) {
+                    SetWirelessWasDisconnected(TRUE);
                 }
-                SetWirelessConnected(0);
+                SetWirelessConnected(FALSE);
                 return;
             default:
-                NopLinkError(a0->mResultCode);
+                NopLinkError(message->mResultCode);
                 ResetLinkOnError();
                 return;
         }
     } else {
-        NopLinkError(a0->mResultCode);
+        NopLinkError(message->mResultCode);
         ResetLinkOnError();
     }
 }

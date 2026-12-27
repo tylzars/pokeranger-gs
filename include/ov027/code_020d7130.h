@@ -3,18 +3,26 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-class UnkStruct_ov027_020d68c0;
+class RangerNetWireless;
 
 class CRangerNetScene;
-struct Unkov027_020d7130B;
+struct LinkTextAndNumber;
 
-struct Unkov027_020d7130B {
-    /* 00 */ u16 mUnk_00[12];
-    /* 18 */ u16 mUnk_18[8];
+struct LinkTextAndNumber {
+    /* 00 */ u16 mText[12];
+    /* 18 */ u16 mNumberText[8];
     /* 28 */ u8 pad_28[0x8];
 };
 
-extern struct Vec2 data_ov027_020eacbc;
+// gBroadcastStatus.mX and mY
+#define BROADCAST_STATUS_NONE 0
+#define BROADCAST_STATUS_SCANNING 1
+#define BROADCAST_STATUS_FOUND 2
+#define BROADCAST_STATUS_RECEIVED 3
+#define BROADCAST_STATUS_RECEIVED_END 4
+#define BROADCAST_STATUS_ERROR 5
+#define BROADCAST_STATUS_ENDED 6
+extern struct Vec2 gBroadcastStatus;
 
-void func_ov027_020d7658(u32 a0, s32 *a1, s32 *a2);
-void func_ov027_020d7cfc(s32 a0);
+void SplitNumberPair(u32 number, s32 *low, s32 *high);
+void BroadcastReceiveCallback(s32 event);

@@ -5,11 +5,11 @@
 
 class CRangerNetScene;
 struct Unkov027_020e6cf8X;
-class UnkStruct_ov027_020e3984;
-class UnkStruct_ov027_020e3984;
+class RangerNetButton;
+class RangerNetButton;
 
 struct Unkov027_020e6cf8X {
-    /* 000 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
-    /* 004 */ UnkStruct_ov027_020e3984 *mUnk_04;
-    /* 008 */ UnkStruct_ov027_020e3984 *mUnk_08;
+    /* 000 */ RangerNetButton *mUnk_00[1];
+    /* 004 */ RangerNetButton *mUnk_04;
+    /* 008 */ RangerNetButton *mUnk_08;
 };

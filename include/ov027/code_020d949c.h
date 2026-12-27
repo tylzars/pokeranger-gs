@@ -25,6 +25,15 @@ struct LinkHeaderPair {
     /* 04 */ struct LinkHeader mCallerHeader;
 };
 
+#define LINK_TRANSFER_SEND 1
+#define LINK_TRANSFER_RECEIVE 2
+// LinkTransfer::mState
+#define LINK_TRANSFER_STATE_READY 0
+#define LINK_TRANSFER_STATE_WAIT_REPLY 1
+#define LINK_TRANSFER_STATE_DONE 2
+#define LINK_TRANSFER_STATE_WAIT_DATA 3
+// LinkTransfer::mDirection
+#define LINK_TRANSFER_NONE 0
 struct LinkTransfer {
     /* 00 */ void *mBuffer;
     /* 04 */ void *mData;
@@ -39,6 +48,11 @@ struct LinkTransfer {
     /* 1c */ u8 mPacketType;
 };
 
+// packet type whose data is not read
+#define LINK_PACKET_NOTICE 0xfd
+// LinkPacket::mStatus of a reply
+#define LINK_PACKET_STATUS_OK 0
+#define LINK_PACKET_STATUS_RESEND 1
 struct LinkPacket {
     /* 00 */ struct LinkHeader mHeader;
     /* 04 */ struct LinkHeader mCallerHeader;
@@ -51,23 +65,23 @@ struct LinkPacket {
 };
 
 void StartLinkByRole(void);
-void DisconnectLinkChildrenCallback(struct WirelessMessage *a0);
-void StartLinkMPCallback(struct WirelessMessage *a0);
-void ReceiveLinkReply(struct WirelessMessage *a0);
-void ReceiveLinkNotice(struct WirelessMessage *a0);
-void ReceiveLinkData(struct WirelessMessage *a0);
-void LinkPortCallback(struct WirelessMessage *a0);
-void PowerOnLinkCallback(struct WirelessMessage *a0);
-void PowerOffLinkCallback(struct WirelessMessage *a0);
-void ResetLinkCallback(struct WirelessMessage *a0);
-void EndLinkCallback(struct WirelessMessage *a0);
+void DisconnectLinkChildrenCallback(struct WirelessMessage *message);
+void StartLinkMPCallback(struct WirelessMessage *message);
+void ReceiveLinkReply(struct WirelessMessage *message);
+void ReceiveLinkNotice(struct WirelessMessage *message);
+void ReceiveLinkData(struct WirelessMessage *message);
+void LinkPortCallback(struct WirelessMessage *message);
+void PowerOnLinkCallback(struct WirelessMessage *message);
+void PowerOffLinkCallback(struct WirelessMessage *message);
+void ResetLinkCallback(struct WirelessMessage *message);
+void EndLinkCallback(struct WirelessMessage *message);
 s32 SetLinkIndicationCallback(void);
 void EnableLink(void);
-void SendLinkData(void *a0, u32 a1, u16 a2);
+void SendLinkData(void *data, u32 size, u16 destBitmap);
 s32 GetLinkSendBufferSize(void);
 s32 GetLinkReceiveBufferSize(void);
 s32 GetLinkWorkSize(void);
-void InitWirelessLink(struct LinkParams *a0, void *a1);
+void InitWirelessLink(struct LinkParams *params, void *buffer);
 void UpdateLinkSend(void);
 void UpdateLinkReceive(void);
 void UpdateLinkTransfer(void);
@@ -76,8 +90,8 @@ void UpdateLinkParent(void);
 void UpdateWirelessLink(void);
 void StartLinkParent(void);
 s32 CountFoundParents(void);
-s32 GetFoundParentMacTail(s32 a0);
+s32 GetFoundParentMacTail(s32 index);
 s32 CountConnectedMembers(void);
 s32 CountMembersWithNotice(void);
-s32 FindMemberWithNotice(s32 a0);
-s32 GetLinkMemberMacTail(s32 a0);
+s32 FindMemberWithNotice(s32 index);
+s32 GetLinkMemberMacTail(s32 index);

@@ -31,348 +31,348 @@
 #include "code_0208e2dc.h"
 #include "main/code_02005188.h"
 
-UnkStruct_ov027_020d7db4::~UnkStruct_ov027_020d7db4() {
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+BroadcastSearch::~BroadcastSearch() {
+    if (mWork != NULL) {
+        delete[] mWork;
+        mWork = NULL;
     }
-    if (mUnk_08 != 0) {
-        delete[] mUnk_08;
-        mUnk_08 = 0;
+    if (mData != NULL) {
+        delete[] mData;
+        mData = NULL;
     }
 }
 
-s32 data_ov027_020eaa1c[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
-struct UnkU16x2 data_ov027_020eaa34[11] = {{1, 0x51},      {0x52, 0xa1},   {0xa2, 0xdf},  {0xe1, 0x111},
-                                           {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
+s32 gSendBinFileIds[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
+struct UnkU16x2 gRangerNetCharCodeRanges[11] = {{1, 0x51},      {0x52, 0xa1},   {0xa2, 0xdf},  {0xe1, 0x111},
+                                                {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
 
-s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
-    switch (mUnk_0c) {
-        case 0:
-            mUnk_0c = 1;
+s32 BroadcastSearch::Update() {
+    switch (mState) {
+        case BROADCAST_SEARCH_STATE_INIT:
+            mState = BROADCAST_SEARCH_STATE_START;
             StartWvr();
             break;
-        case 1:
-            if (StartBeaconDownload(mUnk_08, func_ov027_020d7f98, (u32) mUnk_04) == 0) {
-                mUnk_0c = 0x19;
+        case BROADCAST_SEARCH_STATE_START:
+            if (StartBeaconDownload(mData, BroadcastSearchCallback, (u32) mWork) == 0) {
+                mState = BROADCAST_SEARCH_STATE_STOP;
             } else {
-                mUnk_0c = 3;
-                mUnk_0e = 0x1e;
+                mState = BROADCAST_SEARCH_STATE_WAIT_SCAN;
+                mTimer = 0x1e;
             }
             break;
-        case 3:
-            if (data_ov027_020eacbc.mX != 1 && data_ov027_020eacbc.mX != 2) {
+        case BROADCAST_SEARCH_STATE_WAIT_SCAN:
+            if (gBroadcastStatus.mX != BROADCAST_STATUS_SCANNING && gBroadcastStatus.mX != BROADCAST_STATUS_FOUND) {
                 break;
             }
-            mUnk_0c = 4;
-        case 4:
-            if ((u32) (data_ov027_020eacbc.mX - 2) <= 1) {
-                mUnk_00->func_ov027_020db608(0xd7, 0);
-                mUnk_0c = 0x19;
-            } else if (data_ov027_020eacbc.mX == 5 || --mUnk_0e == 0) {
-                mUnk_0c = 0x19;
+            mState = BROADCAST_SEARCH_STATE_SEARCH;
+        case BROADCAST_SEARCH_STATE_SEARCH:
+            if ((u32) (gBroadcastStatus.mX - BROADCAST_STATUS_FOUND) <= 1) {
+                mScene->RequestAction(0xd7, 0);
+                mState = BROADCAST_SEARCH_STATE_STOP;
+            } else if (gBroadcastStatus.mX == BROADCAST_STATUS_ERROR || --mTimer == 0) {
+                mState = BROADCAST_SEARCH_STATE_STOP;
             }
             break;
-        case 0x19:
+        case BROADCAST_SEARCH_STATE_STOP:
             StopBeaconDownload();
-            mUnk_0c = 0x18;
+            mState = BROADCAST_SEARCH_STATE_WAIT_END;
             break;
-        case 0x18:
-            switch (data_ov027_020eacbc.mX) {
-                case 4:
-                case 5:
-                case 6:
+        case BROADCAST_SEARCH_STATE_WAIT_END:
+            switch (gBroadcastStatus.mX) {
+                case BROADCAST_STATUS_RECEIVED_END:
+                case BROADCAST_STATUS_ERROR:
+                case BROADCAST_STATUS_ENDED:
                     TerminateWvr();
-                    mUnk_0c = 0x1a;
+                    mState = BROADCAST_SEARCH_STATE_DONE;
                     break;
             }
             break;
-        case 0x1a:
+        case BROADCAST_SEARCH_STATE_DONE:
             return 0;
     }
     return 1;
 }
 
-void func_ov027_020d7f98(s32 a0) {
-    switch (a0) {
+void BroadcastSearchCallback(s32 event) {
+    switch (event) {
         case 0:
-            data_ov027_020eacbc.mX = 1;
+            gBroadcastStatus.mX = BROADCAST_STATUS_SCANNING;
             break;
         case 1:
-            data_ov027_020eacbc.mX = 2;
+            gBroadcastStatus.mX = BROADCAST_STATUS_FOUND;
             break;
         case 2:
-            data_ov027_020eacbc.mX = 3;
+            gBroadcastStatus.mX = BROADCAST_STATUS_RECEIVED;
             break;
         case 3:
-            if (data_ov027_020eacbc.mX == 3) {
-                data_ov027_020eacbc.mX = 4;
+            if (gBroadcastStatus.mX == BROADCAST_STATUS_RECEIVED) {
+                gBroadcastStatus.mX = BROADCAST_STATUS_RECEIVED_END;
             } else {
-                data_ov027_020eacbc.mX = 6;
+                gBroadcastStatus.mX = BROADCAST_STATUS_ENDED;
             }
             break;
         case 4:
-            data_ov027_020eacbc.mX = 5;
+            gBroadcastStatus.mX = BROADCAST_STATUS_ERROR;
             break;
     }
 }
 
-UnkStruct_ov027_020d801c::UnkStruct_ov027_020d801c(CRangerNetScene *a1, MessageFiles *a2) {
-    mUnk_3b8 = a1;
-    mUnk_3bc = a2;
-    mUnk_3c0 = 0;
-    mUnk_3c4 = 0xd9;
-    mUnk_3c8 = 0;
-    mUnk_3cc = 5;
-    mUnk_3d0 = 0xd9;
-    MI_CpuFill8(mUnk_3d4, 0, 0x33);
-    func_ov027_020d8090();
+SendBinSender::SendBinSender(CRangerNetScene *scene, MessageFiles *messageFiles) {
+    mScene = scene;
+    mMessageFiles = messageFiles;
+    mCancelRequested = FALSE;
+    mCancelAction = 0xd9;
+    mIsWaiting = FALSE;
+    mEndStep = SEND_BIN_END_STEP_NONE;
+    mEndAction = 0xd9;
+    MI_CpuFill8(mReceiverName, 0, 0x33);
+    InitWork();
 }
 
-UnkStruct_ov027_020d801c::~UnkStruct_ov027_020d801c() {
-    if (mUnk_00 != NULL) {
-        delete mUnk_00;
-        mUnk_00 = NULL;
+SendBinSender::~SendBinSender() {
+    if (mWork != NULL) {
+        delete mWork;
+        mWork = NULL;
     }
 }
 
-void UnkStruct_ov027_020d801c::func_ov027_020d8090() {
-    mUnk_00 = (Unkov027_020d8090Z *) AllocMemory(0x1e24, 4);
-    memset(mUnk_00, 0, 0x1e24);
-    mUnk_00->mUnk_1ac0 = 1;
-    mUnk_00->mUnk_1ac4 = 0;
+void SendBinSender::InitWork() {
+    mWork = (SendBinSenderWork *) AllocMemory(0x1e24, 4);
+    memset(mWork, 0, 0x1e24);
+    mWork->mUnk_1ac0 = 1;
+    mWork->mState = SEND_BIN_STATE_IDLE;
 }
 
-void UnkStruct_ov027_020d801c::func_ov027_020d80dc(s32 a1) {
-    mUnk_00->mUnk_1ac4 = 1;
-    mUnk_3ac = a1;
-    mUnk_3c0 = 0;
-    mUnk_3c8 = 0;
+void SendBinSender::Start(s32 sendBinIndex) {
+    mWork->mState = SEND_BIN_STATE_START_SESSION;
+    mSendBinIndex = sendBinIndex;
+    mCancelRequested = FALSE;
+    mIsWaiting = FALSE;
 }
 
-void UnkStruct_ov027_020d801c::func_ov027_020d8100(s32 a1) {
-    mUnk_3c0 = 1;
-    mUnk_3c4 = a1;
+void SendBinSender::RequestCancel(s32 action) {
+    mCancelRequested = TRUE;
+    mCancelAction = action;
 }
 
-s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
-    struct Unkov027_020d8090Z *v1;
-    s32 v2;
+s32 SendBinSender::Update() {
+    struct SendBinSenderWork *work;
+    s32 saveState;
 
-    v1 = mUnk_00;
-    if (v1 == NULL) {
-        func_ov027_020d8694(0xd9);
+    work = mWork;
+    if (work == NULL) {
+        StartEndLink(0xd9);
         return 0;
     }
-    if (mUnk_3c0 != 0) {
-        mUnk_3c0 = 0;
-        mUnk_00->mUnk_1ac4 = 0xe;
+    if (mCancelRequested != FALSE) {
+        mCancelRequested = FALSE;
+        mWork->mState = SEND_BIN_STATE_CANCEL;
     }
     UpdateCommunication();
-    switch (mUnk_00->mUnk_1ac4) {
-        case 0:
+    switch (mWork->mState) {
+        case SEND_BIN_STATE_IDLE:
             break;
-        case 1:
-            func_ov027_020d871c(v1, mUnk_3ac);
-            mUnk_00->mUnk_1ac4 = 2;
-            mUnk_3b0 = 0x1c20;
+        case SEND_BIN_STATE_START_SESSION:
+            StartSendBinSession(work, mSendBinIndex);
+            mWork->mState = SEND_BIN_STATE_WAIT_RECEIVER;
+            mTimer = 0x1c20;
             break;
-        case 2:
+        case SEND_BIN_STATE_WAIT_RECEIVER:
             if (IsAidConnected(0) != 0) {
-                SetLinkBeaconData(mUnk_04);
-                if (func_ov027_020d8840(v1) > 0) {
-                    mUnk_3b4 = GetPlayerData(1);
-                    mUnk_00->mUnk_1ac4 = 4;
-                    mUnk_3b0 = 0x1c20;
-                    func_ov027_020d8940();
-                    mUnk_3b8->func_ov027_020db608(0xba, 0);
-                    func_ov027_020d86e8();
+                SetLinkBeaconData(mSendBin);
+                if (CountSendBinReceivers(work) > 0) {
+                    mReceiver = GetPlayerData(1);
+                    mWork->mState = SEND_BIN_STATE_RECEIVER_FOUND;
+                    mTimer = 0x1c20;
+                    DecodeReceiverName();
+                    mScene->RequestAction(0xba, 0);
+                    SetWaiting();
                     break;
                 }
             }
-            mUnk_3b0--;
-            if (mUnk_3b0 <= 0) {
-                mUnk_00->mUnk_1ac4 = 0xa;
+            mTimer--;
+            if (mTimer <= 0) {
+                mWork->mState = SEND_BIN_STATE_NO_RECEIVER;
             }
             break;
-        case 4:
-            mUnk_3b0--;
+        case SEND_BIN_STATE_RECEIVER_FOUND:
+            mTimer--;
             if (IsAidConnected(0) != 0) {
-                SetLinkBeaconData(mUnk_04);
-                if (func_ov027_020d8840(v1) > 0) {
-                    if (mUnk_3c8 == 0) {
-                        mUnk_3b4 = GetPlayerData(1);
-                        mUnk_00->mUnk_1ac4 = 4;
-                        mUnk_00->mUnk_1ac4 = 3;
-                        mUnk_3b8->func_ov027_020db608(0xc9, 0);
-                        func_ov027_020d86e8();
+                SetLinkBeaconData(mSendBin);
+                if (CountSendBinReceivers(work) > 0) {
+                    if (mIsWaiting == FALSE) {
+                        mReceiver = GetPlayerData(1);
+                        mWork->mState = SEND_BIN_STATE_RECEIVER_FOUND;
+                        mWork->mState = SEND_BIN_STATE_WAIT_SYNC_START;
+                        mScene->RequestAction(0xc9, 0);
+                        SetWaiting();
                     }
                     break;
                 }
             }
-            mUnk_00->mUnk_1ac4 = 0xb;
+            mWork->mState = SEND_BIN_STATE_RECEIVER_LOST;
             break;
-        case 3:
+        case SEND_BIN_STATE_WAIT_SYNC_START:
             if (IsAidConnected(0) != 0) {
-                SetLinkBeaconData(mUnk_04);
-                if (func_ov027_020d8840(v1) > 0) {
-                    if (mUnk_3c8 == 0) {
+                SetLinkBeaconData(mSendBin);
+                if (CountSendBinReceivers(work) > 0) {
+                    if (mIsWaiting == FALSE) {
                         RequestSync(0xab);
-                        v1->mUnk_1abc = 1;
-                        mUnk_00->mUnk_1ac4 = 5;
-                        mUnk_3b8->func_ov027_020de0ac();
-                        mUnk_3b8->func_ov027_020db608(0xce, 0);
-                        func_ov027_020d86e8();
+                        work->mUnk_1abc = 1;
+                        mWork->mState = SEND_BIN_STATE_SEND_BODY;
+                        mScene->StartResultSave();
+                        mScene->RequestAction(0xce, 0);
+                        SetWaiting();
                     }
                     break;
                 }
             }
-            mUnk_00->mUnk_1ac4 = 0xb;
+            mWork->mState = SEND_BIN_STATE_RECEIVER_LOST;
             break;
-        case 5:
-            if (mUnk_3b8->func_ov027_020de128() & BACKUP_RESULT_ERROR) {
-                mUnk_00->mUnk_1ac4 = 0xd;
+        case SEND_BIN_STATE_SEND_BODY:
+            if (mScene->UpdateResultSave() & BACKUP_RESULT_ERROR) {
+                mWork->mState = SEND_BIN_STATE_SAVE_ERROR;
                 EndShare();
-            } else if (IsAidConnected(0) != 0 && mUnk_3c8 == 0) {
-                func_ov027_020d8860(mUnk_04, v1->mUnk_1ac8);
-                SendShareData(v1->mUnk_1ac8, 0x358);
-                mUnk_00->mUnk_1ac4 = 6;
-                mUnk_3b0 = 0x1c20;
-                mUnk_3b8->func_ov027_020db608(0xd0, 0);
+            } else if (IsAidConnected(0) != 0 && mIsWaiting == FALSE) {
+                EncryptSendBinBody(mSendBin, work->mEncryptedBody);
+                SendShareData(work->mEncryptedBody, 0x358);
+                mWork->mState = SEND_BIN_STATE_WAIT_SAVE_PAUSED;
+                mTimer = 0x1c20;
+                mScene->RequestAction(0xd0, 0);
             }
             break;
-        case 6:
+        case SEND_BIN_STATE_WAIT_SAVE_PAUSED:
             if (IsAidConnected(0) != 0) {
-                v2 = mUnk_3b8->func_ov027_020de128();
-                if (v2 == BACKUP_RESULT_PAUSED) {
+                saveState = mScene->UpdateResultSave();
+                if (saveState == BACKUP_RESULT_PAUSED) {
                     RequestSync(0x93);
-                    mUnk_00->mUnk_1ac4 = 7;
-                } else if (v2 & BACKUP_RESULT_ERROR) {
-                    mUnk_00->mUnk_1ac4 = 0xd;
+                    mWork->mState = SEND_BIN_STATE_WAIT_SYNC;
+                } else if (saveState & BACKUP_RESULT_ERROR) {
+                    mWork->mState = SEND_BIN_STATE_SAVE_ERROR;
                     EndShare();
                 }
             }
             break;
-        case 7:
-            if (func_ov027_020d8840(v1) == 0) {
-                mUnk_00->mUnk_1ac4 = 0xc;
+        case SEND_BIN_STATE_WAIT_SYNC:
+            if (CountSendBinReceivers(work) == 0) {
+                mWork->mState = SEND_BIN_STATE_RECEIVER_LOST_SAVING;
             } else if (IsSyncValueReached(0x93) == 1) {
-                mUnk_00->mUnk_1ac4 = 8;
-                mUnk_3b8->func_ov027_020de13c();
+                mWork->mState = SEND_BIN_STATE_FINISH_SAVE;
+                mScene->ContinueResultSave();
             }
             break;
-        case 8:
-            v2 = mUnk_3b8->func_ov027_020de128();
-            if (v2 != 0) {
-                if (v2 & BACKUP_RESULT_ERROR) {
-                    mUnk_00->mUnk_1ac4 = 0xd;
+        case SEND_BIN_STATE_FINISH_SAVE:
+            saveState = mScene->UpdateResultSave();
+            if (saveState != 0) {
+                if (saveState & BACKUP_RESULT_ERROR) {
+                    mWork->mState = SEND_BIN_STATE_SAVE_ERROR;
                     EndShare();
                 } else {
-                    mUnk_00->mUnk_1ac4 = 9;
+                    mWork->mState = SEND_BIN_STATE_DONE;
                     EndShare();
                 }
             }
             break;
-        case 9:
-            func_ov027_020d8694(0xd4);
+        case SEND_BIN_STATE_DONE:
+            StartEndLink(0xd4);
             break;
-        case 0xa:
+        case SEND_BIN_STATE_NO_RECEIVER:
             EndShare();
-            func_ov027_020d8694(0xb8);
+            StartEndLink(0xb8);
             break;
-        case 0xb:
+        case SEND_BIN_STATE_RECEIVER_LOST:
             EndShare();
-            func_ov027_020d8694(0xbf);
+            StartEndLink(0xbf);
             break;
-        case 0xc:
+        case SEND_BIN_STATE_RECEIVER_LOST_SAVING:
             EndShare();
-            func_ov027_020d8694(0xd1);
+            StartEndLink(0xd1);
             break;
-        case 0xd:
+        case SEND_BIN_STATE_SAVE_ERROR:
             EndShare();
-            func_ov027_020d8694(0xd2);
+            StartEndLink(0xd2);
             break;
-        case 0xe:
+        case SEND_BIN_STATE_CANCEL:
             EndShare();
-            func_ov027_020d8694(mUnk_3c4);
+            StartEndLink(mCancelAction);
             break;
-        case 0x10:
-            switch (mUnk_3cc) {
-                case 0:
-                    if (WM_Reset((WirelessMessageCallback) func_ov027_020d86c0) == 2) {
-                        mUnk_3cc = 1;
+        case SEND_BIN_STATE_END_LINK:
+            switch (mEndStep) {
+                case SEND_BIN_END_STEP_RESET:
+                    if (WM_Reset((WirelessMessageCallback) RangerNetResetCallback) == 2) {
+                        mEndStep = SEND_BIN_END_STEP_WAIT_RESET;
                     } else {
-                        if (WM_End((WirelessMessageCallback) func_ov027_020d86d4) != 2) {
-                            data_ov027_020eacc4 = 1;
+                        if (WM_End((WirelessMessageCallback) RangerNetEndCallback) != 2) {
+                            gRangerNetWirelessDone = 1;
                         }
-                        mUnk_3cc = 2;
+                        mEndStep = SEND_BIN_END_STEP_WAIT_END;
                     }
                     break;
-                case 1:
-                    if (data_ov027_020eacc4 != 0) {
-                        data_ov027_020eacc4 = 0;
-                        if (WM_End((WirelessMessageCallback) func_ov027_020d86d4) != 2) {
-                            data_ov027_020eacc4 = 1;
+                case SEND_BIN_END_STEP_WAIT_RESET:
+                    if (gRangerNetWirelessDone != 0) {
+                        gRangerNetWirelessDone = 0;
+                        if (WM_End((WirelessMessageCallback) RangerNetEndCallback) != 2) {
+                            gRangerNetWirelessDone = 1;
                         }
-                        mUnk_3cc = 2;
+                        mEndStep = SEND_BIN_END_STEP_WAIT_END;
                     }
                     break;
-                case 2:
-                    if (data_ov027_020eacc4 != 0) {
-                        mUnk_3cc = 3;
+                case SEND_BIN_END_STEP_WAIT_END:
+                    if (gRangerNetWirelessDone != 0) {
+                        mEndStep = SEND_BIN_END_STEP_DONE;
                     }
                     break;
-                case 3:
-                    mUnk_3b8->func_ov027_020db608(mUnk_3d0, 0);
+                case SEND_BIN_END_STEP_DONE:
+                    mScene->RequestAction(mEndAction, 0);
                     return 0;
             }
             break;
-        case 0x11:
+        case SEND_BIN_STATE_STOPPED:
             break;
     }
     return 1;
 }
 
-void UnkStruct_ov027_020d801c::func_ov027_020d8694(s32 a1) {
-    mUnk_00->mUnk_1ac4 = 0x10;
-    mUnk_3cc = 0;
-    mUnk_3d0 = a1;
-    data_ov027_020eacc4 = 0;
+void SendBinSender::StartEndLink(s32 action) {
+    mWork->mState = SEND_BIN_STATE_END_LINK;
+    mEndStep = SEND_BIN_END_STEP_RESET;
+    mEndAction = action;
+    gRangerNetWirelessDone = 0;
 }
 
-void func_ov027_020d86c0(void) {
-    data_ov027_020eacc4 = 1;
+void RangerNetResetCallback(void) {
+    gRangerNetWirelessDone = 1;
 }
 
-void func_ov027_020d86d4(void) {
-    data_ov027_020eacc4 = 1;
+void RangerNetEndCallback(void) {
+    gRangerNetWirelessDone = 1;
 }
 
-void UnkStruct_ov027_020d801c::func_ov027_020d86e8() {
-    mUnk_3c8 = 1;
+void SendBinSender::SetWaiting() {
+    mIsWaiting = TRUE;
 }
 
-void UnkStruct_ov027_020d801c::func_ov027_020d86f4() {
-    mUnk_3c8 = 0;
+void SendBinSender::ClearWaiting() {
+    mIsWaiting = FALSE;
 }
 
-char *UnkStruct_ov027_020d801c::func_ov027_020d8700() {
-    return mUnk_3d4;
+char *SendBinSender::GetReceiverName() {
+    return mReceiverName;
 }
 
-s32 UnkStruct_ov027_020d801c::func_ov027_020d8708() {
-    return (u16) mUnk_3b4->mNumber;
+s32 SendBinSender::GetReceiverNumber() {
+    return (u16) mReceiver->mNumber;
 }
 
-s32 UnkStruct_ov027_020d801c::func_ov027_020d871c(Unkov027_020d8090Z *a1, s32 a2) {
-    s32 v1;
+s32 SendBinSender::StartSendBinSession(SendBinSenderWork *work, s32 sendBinIndex) {
+    s32 variant;
 
-    v1 = 0;
-    if (a2 == 2) {
-        v1 = mUnk_3b8->func_ov027_020db43c();
+    variant = 0;
+    if (sendBinIndex == 2) {
+        variant = mScene->GetResultVariant();
     }
-    func_ov027_020d876c(data_ov027_020eaa1c[a2 + v1]);
-    StartShare((u8 *) a1 + 4, 0xf);
+    LoadSendBin(gSendBinFileIds[sendBinIndex + variant]);
+    StartShare((u8 *) work + 4, 0xf);
     return 0;
 }
 
@@ -380,29 +380,30 @@ struct Unkov027_020d876cZ {
     /* 00 */ u8 mUnk_00[0x10];
 };
 
-u8 *UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
-    u8 *v7;
-    Rc4State sp2c;
+u8 *SendBinSender::LoadSendBin(s32 fileId) {
+    u8 *data;
+    Rc4State rc4;
 
-    MI_CpuFill8(mUnk_04, 0, 0x3a8);
-    CBinaryFile sp14;
-    gBinaryFileLoadManage->Load(&sp14, a1, 0, 1);
-    memcpy(mUnk_04, sp14.mData, 0x3a8);
-    struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
-    sp2c.Init((const u8 *) &sp4, 0x10);
-    v7 = mUnk_04;
-    sp2c.Crypt(v7, 0x3a8, v7);
-    return mUnk_04;
+    MI_CpuFill8(mSendBin, 0, 0x3a8);
+    CBinaryFile file;
+    gBinaryFileLoadManage->Load(&file, fileId, NULL, 1);
+    memcpy(mSendBin, file.mData, 0x3a8);
+    struct Unkov027_020d876cZ rc4Key = {0x24, 5,    0x79, 0x11, 3, 0x85, 0x29, 6,
+                                        0x63, 0x10, 0x10, 0x75, 2, 8,    0x34, 0xab};
+    rc4.Init((const u8 *) &rc4Key, 0x10);
+    data = mSendBin;
+    rc4.Crypt(data, 0x3a8, data);
+    return mSendBin;
 }
 
-s32 UnkStruct_ov027_020d801c::func_ov027_020d8840(Unkov027_020d8090Z *a1) {
-    s32 v1;
+s32 SendBinSender::CountSendBinReceivers(SendBinSenderWork *work) {
+    s32 count;
 
-    v1 = 0;
-    if (GetPlayerData(1) != 0) {
-        v1++;
+    count = 0;
+    if (GetPlayerData(1) != NULL) {
+        count++;
     }
-    return v1;
+    return count;
 }
 
 struct Unkov027_020d8860Z {
@@ -412,42 +413,42 @@ struct Unkov027_020d8860Z {
     /* 06 */ u16 mUnk_06;
 };
 
-void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *a1, u8 *a2) {
-    u16 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    void *v7;
-    struct Unkov027_020d8860Z sp0;
+void SendBinSender::EncryptSendBinBody(u8 *data, u8 *out) {
+    u16 *crcTable;
+    s32 crc;
+    s32 mask;
+    s32 i;
+    s32 wordIndex;
+    void *rc4;
+    struct Unkov027_020d8860Z key;
 
-    v1 = (u16 *) AllocMemory(0x200, 4);
-    MATHi_CRC16InitTableRev(v1, 0xa001);
-    v2 = MATH_CalcCRC16(v1, a1, 0x50);
-    if (v1 != 0) {
-        FreeMemory(v1);
+    crcTable = (u16 *) AllocMemory(0x200, 4);
+    MATHi_CRC16InitTableRev(crcTable, 0xa001);
+    crc = MATH_CalcCRC16(crcTable, data, 0x50);
+    if (crcTable != NULL) {
+        FreeMemory(crcTable);
     }
-    OS_GetMacAddress(&sp0);
-    v3 = 0xd679;
-    v4 = 0;
-    sp0.mUnk_06 = sp0.mUnk_02;
-    sp0.mUnk_02 = v2;
+    OS_GetMacAddress(&key);
+    mask = 0xd679;
+    i = 0;
+    key.mUnk_06 = key.mUnk_02;
+    key.mUnk_02 = crc;
     do {
-        v6 = v4;
-        v4++;
-        ((u16 *) &sp0)[v6] = v3 ^ ((u16 *) &sp0)[v6];
-        v3 = ((u16 *) &sp0)[v6];
-    } while (v4 < 4);
-    v7 = AllocMemory(0x104, 4);
-    InitRc4ByteState((Rc4ByteState *) v7, (u8 *) &sp0, 8);
-    CryptRc4Bytes(v7, a1 + 0x50, 0x358, a2);
-    if (v7 == 0) {
+        wordIndex = i;
+        i++;
+        ((u16 *) &key)[wordIndex] = mask ^ ((u16 *) &key)[wordIndex];
+        mask = ((u16 *) &key)[wordIndex];
+    } while (i < 4);
+    rc4 = AllocMemory(0x104, 4);
+    InitRc4ByteState((Rc4ByteState *) rc4, (u8 *) &key, 8);
+    CryptRc4Bytes(rc4, data + 0x50, 0x358, out);
+    if (rc4 == NULL) {
         return;
     }
-    FreeMemory(v7);
+    FreeMemory(rc4);
 }
 
-void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
+void SendBinSender::DecodeReceiverName() {
     u16 *src;
     char *dst;
     u16 code;
@@ -455,19 +456,20 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
     s32 j;
     const s8 *ch;
 
-    MI_CpuFill8(mUnk_3d4, 0, 0x33);
-    src = (u16 *) mUnk_3b4;
+    MI_CpuFill8(mReceiverName, 0, 0x33);
+    src = (u16 *) mReceiver;
     if (!src) {
         return;
     }
-    dst = mUnk_3d4;
+    dst = mReceiverName;
     while (TRUE) {
         code = *src++;
         if (code == 0 || code == 0xffff) {
             break;
         }
         for (i = 0; i < 7; i++) {
-            if (code >= ((u16 *) data_ov027_020eaa34)[i * 2] && code <= ((u16 *) data_ov027_020eaa34)[i * 2 + 1]) {
+            if (code >= ((u16 *) gRangerNetCharCodeRanges)[i * 2] &&
+                code <= ((u16 *) gRangerNetCharCodeRanges)[i * 2 + 1]) {
                 break;
             }
         }
@@ -475,8 +477,8 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
             *dst++ = 0x20;
             continue;
         }
-        code -= data_ov027_020eaa34[i].mUnk_00;
-        ch = (const s8 *) mUnk_3bc->GetMessage(0x1000041, i);
+        code -= gRangerNetCharCodeRanges[i].mUnk_00;
+        ch = (const s8 *) mMessageFiles->GetMessage(0x1000041, i);
         for (j = 0; j < code; j++) {
             for (ch++; (*ch & 0xc0) == 0x80; ch++) {
             }
@@ -491,35 +493,35 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
 }
 
 s32 ResetLinkOnError(void) {
-    SetWirelessState(4);
+    SetWirelessState(LINK_STATE_ERROR);
     return RequestLinkReset();
 }
 
-s32 ReadMacAddressTail(u8 *a0) {
-    volatile s32 b0;
+s32 ReadMacAddressTail(u8 *macAddress) {
+    volatile s32 tail;
 
-    b0 = ReadMacTail(a0);
+    tail = ReadMacTail(macAddress);
 }
 
-s32 ReadMacAddressHead(u8 *a0) {
-    volatile s16 b0;
+s32 ReadMacAddressHead(u8 *macAddress) {
+    volatile s16 head;
 
-    b0 = ReadMacHead(a0);
-    return b0;
+    head = ReadMacHead(macAddress);
+    return head;
 }
 
 s32 ResetLinkIfEndRequested(void) {
-    struct WirelessLink *v1;
+    struct WirelessLink *link;
 
-    if (DWCi_GetConnectionAID() == 0xc) {
-        v1 = (GetWirelessLink());
-        if (v1->mResetRequested == 0) {
+    if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
+        link = (GetWirelessLink());
+        if (link->mResetRequested == FALSE) {
             RequestLinkReset();
-            v1->mResetRequested = 1;
+            link->mResetRequested = TRUE;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 data_ov027_020eacc4;
+s32 gRangerNetWirelessDone;

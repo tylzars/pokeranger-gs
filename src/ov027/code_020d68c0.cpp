@@ -20,134 +20,134 @@
 #include "main/code_020620e8.h"
 #include "main/code_02005188.h"
 
-UnkStruct_ov027_020d68c0::UnkStruct_ov027_020d68c0(CRangerNetScene *a1) {
-    mUnk_00 = a1;
-    mUnk_04 = 0;
-    mUnk_08 = 0xd9;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_160 = 0;
-    mUnk_164 = 0;
-    mUnk_168 = 0;
-    mUnk_28 = (u8 *) operator new[](GetLinkWorkSize());
-    mUnk_2c = new Unkov027_020d7130B;
-    mUnk_30 = new Unkov027_020d7130B;
-    mUnk_18 = new u8[GetBeaconDownloadWorkSize()];
-    mUnk_1c = new u8[0xf000];
-    func_ov027_020d74e8(0);
+RangerNetWireless::RangerNetWireless(CRangerNetScene *scene) {
+    mScene = scene;
+    mCancelRequested = FALSE;
+    mCancelAction = 0xd9;
+    mIsWaiting = FALSE;
+    mWeakLinkShown = FALSE;
+    mPeerIdLow = 0;
+    mPeerIdHigh = 0;
+    mPeerNumber = 0;
+    mLinkWork = (u8 *) operator new[](GetLinkWorkSize());
+    mReceiveData = new LinkTextAndNumber;
+    mSendData = new LinkTextAndNumber;
+    mBroadcastWork = new u8[GetBeaconDownloadWorkSize()];
+    mBroadcastData = new u8[0xf000];
+    SetState(WIRELESS_STATE_INIT);
 }
 
-UnkStruct_ov027_020d68c0::~UnkStruct_ov027_020d68c0() {
-    if (mUnk_28 != 0) {
-        delete[] mUnk_28;
+RangerNetWireless::~RangerNetWireless() {
+    if (mLinkWork != NULL) {
+        delete[] mLinkWork;
     }
-    if (mUnk_2c != 0) {
-        delete mUnk_2c;
+    if (mReceiveData != NULL) {
+        delete mReceiveData;
     }
-    if (mUnk_30 != 0) {
-        delete mUnk_30;
+    if (mSendData != NULL) {
+        delete mSendData;
     }
-    if (mUnk_1c != 0) {
-        delete[] mUnk_1c;
+    if (mBroadcastData != NULL) {
+        delete[] mBroadcastData;
     }
-    if (mUnk_18 != 0) {
-        delete[] mUnk_18;
+    if (mBroadcastWork != NULL) {
+        delete[] mBroadcastWork;
     }
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d69a4(s32 a1) {
-    mUnk_04 = 1;
-    mUnk_08 = a1;
+void RangerNetWireless::RequestCancel(s32 action) {
+    mCancelRequested = TRUE;
+    mCancelAction = action;
 }
 
-s32 UnkStruct_ov027_020d68c0::func_ov027_020d69b4() {
-    return mUnk_158;
+s32 RangerNetWireless::GetMissionIndex() {
+    return mMissionIndex;
 }
 
-s32 UnkStruct_ov027_020d68c0::func_ov027_020d69bc() {
+s32 RangerNetWireless::GetLinkLevel() {
     return GetBeaconLinkLevel();
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d69c8() {
-    mUnk_0c = 1;
+void RangerNetWireless::SetWaiting() {
+    mIsWaiting = TRUE;
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d69d4() {
-    mUnk_0c = 0;
+void RangerNetWireless::ClearWaiting() {
+    mIsWaiting = FALSE;
 }
 
-s32 UnkStruct_ov027_020d68c0::func_ov027_020d69e0() {
-    s32 v2;
+s32 RangerNetWireless::Update() {
+    s32 state;
 
-    if (mUnk_04 != 0) {
-        mUnk_04 = 0;
-        switch (mUnk_11c) {
-            case 2:
-            case 3:
-            case 4:
+    if (mCancelRequested != FALSE) {
+        mCancelRequested = FALSE;
+        switch (mState) {
+            case WIRELESS_STATE_SCAN:
+            case WIRELESS_STATE_CHOOSE:
+            case WIRELESS_STATE_RECEIVE:
                 StopBeaconDownload();
-                func_ov027_020d74e8(0x14);
+                SetState(WIRELESS_STATE_BROADCAST_CANCEL);
                 break;
             default:
-                if (mUnk_38 != 0) {
+                if (mLinkRunning != 0) {
                     EndWirelessLink();
                 }
-                func_ov027_020d74e8(0x12);
+                SetState(WIRELESS_STATE_LINK_CANCEL);
                 break;
         }
-        return mUnk_11c;
+        return mState;
     }
-    if (mUnk_38 != 0) {
+    if (mLinkRunning != 0) {
         UpdateWirelessLink();
-        if (IsLinkEnded() != 0) {
-            mUnk_38 = 0;
+        if (IsLinkEnded() != FALSE) {
+            mLinkRunning = 0;
         }
     }
-    v2 = mUnk_11c;
-    switch (v2) {
-        case 0xe:
-            func_ov027_020d6b70();
+    state = mState;
+    switch (state) {
+        case WIRELESS_STATE_LINK_CONNECT:
+            UpdateLinkParentConnect();
             break;
-        case 0x10:
-            func_ov027_020d6edc();
+        case WIRELESS_STATE_LINK_CONFIRM:
+            UpdateLinkParentConfirm();
             break;
-        case 0x11:
-            func_ov027_020d7130();
+        case WIRELESS_STATE_LINK_SEND:
+            UpdateLinkParentSend();
             break;
-        case 0x12:
-            if (mUnk_38 == 0 || IsLinkEnded() != 0) {
-                mUnk_00->func_ov027_020db608(mUnk_08, 0);
-                return 0xa;
+        case WIRELESS_STATE_LINK_CANCEL:
+            if (mLinkRunning == 0 || IsLinkEnded() != FALSE) {
+                mScene->RequestAction(mCancelAction, 0);
+                return WIRELESS_STATE_ENDED;
             }
             break;
-        case 2:
-            func_ov027_020d76c8();
+        case WIRELESS_STATE_SCAN:
+            UpdateBroadcastScanState();
             break;
-        case 3:
-            func_ov027_020d7834();
+        case WIRELESS_STATE_CHOOSE:
+            UpdateBroadcastChooseState();
             break;
-        case 4:
-            func_ov027_020d79bc();
+        case WIRELESS_STATE_RECEIVE:
+            UpdateBroadcastReceiveState();
             break;
-        case 7:
-            func_ov027_020d7b78();
+        case WIRELESS_STATE_SAVE:
+            UpdateBroadcastSaveState();
             break;
-        case 0x14:
-            mUnk_00->func_ov027_020db608(mUnk_08, 0);
-            return 0xa;
+        case WIRELESS_STATE_BROADCAST_CANCEL:
+            mScene->RequestAction(mCancelAction, 0);
+            return WIRELESS_STATE_ENDED;
     }
-    return mUnk_11c;
+    return mState;
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void RangerNetWireless::UpdateLinkParentConnect() {
+    s32 step;
+    s32 connectStep;
+    s32 noticeTimer;
+    s32 noPeerTimer;
+    s32 failTimer;
 
-    v1 = mUnk_11e;
-    switch (v1) {
+    step = mStep;
+    switch (step) {
         case 2:
             break;
         case 3:
@@ -155,71 +155,71 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
         case 9:
             break;
         case 0:
-            mUnk_04 = 0;
-            if (mUnk_11d == 0x10) {
-                mUnk_11e = 1;
+            mCancelRequested = FALSE;
+            if (mPrevState == WIRELESS_STATE_LINK_CONFIRM) {
+                mStep = 1;
                 return;
             }
-            mUnk_110 = 0x1e;
-            mUnk_11e = 4;
+            mTimer = 0x1e;
+            mStep = 4;
             break;
         case 1:
-            if (mUnk_38 == 0) {
-                mUnk_110 = 0xa;
-                mUnk_11e = 6;
+            if (mLinkRunning == 0) {
+                mTimer = 0xa;
+                mStep = 6;
                 break;
             }
         case 4:
-            mUnk_11e = 5;
+            mStep = 5;
             break;
         case 5:
-            mUnk_110 = 0xa;
-            mUnk_11e = 6;
+            mTimer = 0xa;
+            mStep = 6;
             break;
         case 6:
-            mUnk_110 = mUnk_110 - 1;
-            if (mUnk_110 != 0) {
+            mTimer = mTimer - 1;
+            if (mTimer != 0) {
                 return;
             }
-            mUnk_11e = 7;
-            mUnk_110 = 0x1c20;
-            mUnk_11f = 1;
-            func_ov027_020d7534();
+            mStep = 7;
+            mTimer = 0x1c20;
+            mConnectStep = RANGER_NET_CONNECT_WAIT_PEER;
+            InitLink();
             StartLinkParent();
-            mUnk_38 = 1;
+            mLinkRunning = 1;
             break;
         case 7:
-            v2 = mUnk_11f;
-            switch (v2) {
+            connectStep = mConnectStep;
+            switch (connectStep) {
                 case 0:
-                case 2:
+                case RANGER_NET_CONNECT_PEER_FOUND:
                 case 3:
                     break;
-                case 1:
+                case RANGER_NET_CONNECT_WAIT_PEER:
                     if (CountLinkPeers() != 0) {
-                        mUnk_11f = 2;
+                        mConnectStep = RANGER_NET_CONNECT_PEER_FOUND;
                         StartLinkNoticeWait();
-                        mUnk_110 = 0x1c20;
-                        mUnk_11f = 4;
+                        mTimer = 0x1c20;
+                        mConnectStep = RANGER_NET_CONNECT_WAIT_NOTICE;
                         return;
                     }
-                    mUnk_110 = mUnk_110 - 1;
-                    if (mUnk_110 != 0) {
+                    mTimer = mTimer - 1;
+                    if (mTimer != 0) {
                         return;
                     }
-                    mUnk_11f = 6;
-                    mUnk_110 = 0x3c;
-                    if (mUnk_38 == 0) {
+                    mConnectStep = RANGER_NET_CONNECT_NO_PEER;
+                    mTimer = 0x3c;
+                    if (mLinkRunning == 0) {
                         return;
                     }
                     EndWirelessLink();
                     return;
-                case 4:
-                    mUnk_110 = mUnk_110 - 1;
-                    if (mUnk_110 == 0 || IsLinkConnected() == 0) {
-                        mUnk_11f = 7;
-                        mUnk_110 = 0x3c;
-                        if (mUnk_38 == 0) {
+                case RANGER_NET_CONNECT_WAIT_NOTICE:
+                    mTimer = mTimer - 1;
+                    if (mTimer == 0 || IsLinkConnected() == FALSE) {
+                        mConnectStep = RANGER_NET_CONNECT_FAILED;
+                        mTimer = 0x3c;
+                        if (mLinkRunning == 0) {
                             return;
                         }
                         EndWirelessLink();
@@ -228,14 +228,14 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
                     if (CountMembersWithNoticeByRole() == 0) {
                         return;
                     }
-                    mUnk_110 = 0x1e;
-                    mUnk_11f = 5;
+                    mTimer = 0x1e;
+                    mConnectStep = RANGER_NET_CONNECT_NOTICE_RECEIVED;
                     return;
-                case 5:
-                    if (HasMemberWithNotice() != 0) {
-                        v3 = mUnk_110;
-                        if (v3 != 0) {
-                            mUnk_110 = v3 - 1;
+                case RANGER_NET_CONNECT_NOTICE_RECEIVED:
+                    if (HasMemberWithNotice() != FALSE) {
+                        noticeTimer = mTimer;
+                        if (noticeTimer != 0) {
+                            mTimer = noticeTimer - 1;
                             return;
                         }
                         if (CountMembersWithNoticeByRole() < 1) {
@@ -243,63 +243,63 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
                         }
                         mUnk_34 = 0;
                         DisconnectOtherLinkMembers(GetMacTailOfMemberWithNotice(0));
-                        mUnk_11e = 8;
-                        mUnk_00->func_ov027_020db608(0xba, 0);
-                        func_ov027_020d69c8();
+                        mStep = 8;
+                        mScene->RequestAction(0xba, 0);
+                        SetWaiting();
                         return;
                     }
-                    mUnk_11f = 7;
-                    mUnk_110 = 0x3c;
-                    if (mUnk_38 == 0) {
+                    mConnectStep = RANGER_NET_CONNECT_FAILED;
+                    mTimer = 0x3c;
+                    if (mLinkRunning == 0) {
                         return;
                     }
                     EndWirelessLink();
                     return;
-                case 6:
-                    v4 = mUnk_110;
-                    if (v4 != 0) {
-                        mUnk_110 = v4 - 1;
+                case RANGER_NET_CONNECT_NO_PEER:
+                    noPeerTimer = mTimer;
+                    if (noPeerTimer != 0) {
+                        mTimer = noPeerTimer - 1;
                         return;
                     }
-                    mUnk_00->func_ov027_020db608(0xb8, 0);
-                    mUnk_11e = 0xb;
+                    mScene->RequestAction(0xb8, 0);
+                    mStep = 0xb;
                     return;
-                case 7:
-                    v5 = mUnk_110;
-                    if (v5 != 0) {
-                        mUnk_110 = v5 - 1;
+                case RANGER_NET_CONNECT_FAILED:
+                    failTimer = mTimer;
+                    if (failTimer != 0) {
+                        mTimer = failTimer - 1;
                         return;
                     }
-                    mUnk_00->func_ov027_020db608(0xb9, 0);
-                    mUnk_11e = 0xb;
+                    mScene->RequestAction(0xb9, 0);
+                    mStep = 0xb;
                     return;
             }
             break;
         case 8:
-            if (mUnk_0c != 0) {
+            if (mIsWaiting != FALSE) {
                 return;
             }
-            MIi_CpuClear16(0, mUnk_2c, 4);
-            StartLinkReceive(mUnk_2c);
-            mUnk_11e = 0xa;
+            MIi_CpuClear16(0, mReceiveData, 4);
+            StartLinkReceive(mReceiveData);
+            mStep = 0xa;
             break;
         case 0xa:
-            func_ov027_020d74e8(0x10);
+            SetState(WIRELESS_STATE_LINK_CONFIRM);
             break;
         case 0xb:
-            mUnk_11e = 0xc;
+            mStep = 0xc;
             break;
         case 0xc:
-            func_ov027_020d750c();
+            Finish();
             break;
     }
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
-    s32 v1;
+void RangerNetWireless::UpdateLinkParentConfirm() {
+    s32 step;
 
-    v1 = mUnk_11e;
-    switch (v1) {
+    step = mStep;
+    switch (step) {
         case 2:
             break;
         case 3:
@@ -327,223 +327,223 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
         case 0x18:
             break;
         case 0:
-            mUnk_0c = 0;
-            mUnk_160 = 0;
-            mUnk_164 = 0;
-            mUnk_168 = 0;
-            if (HasMemberWithNotice() != 0) {
-                if (IsLinkReceiveDone() != 0) {
-                    mUnk_110 = 0x1e;
-                    mUnk_11e = 1;
+            mIsWaiting = FALSE;
+            mPeerIdLow = 0;
+            mPeerIdHigh = 0;
+            mPeerNumber = 0;
+            if (HasMemberWithNotice() != FALSE) {
+                if (IsLinkReceiveDone() != FALSE) {
+                    mTimer = 0x1e;
+                    mStep = 1;
                 }
             } else {
-                mUnk_11e = 0x14;
+                mStep = 0x14;
             }
             break;
         case 1:
-            mUnk_110 = mUnk_110 - 1;
-            if (mUnk_110 == 0) {
-                mUnk_11e = 4;
+            mTimer = mTimer - 1;
+            if (mTimer == 0) {
+                mStep = 4;
             }
             break;
         case 4:
-            if (HasMemberWithNotice() == 0) {
-                mUnk_11e = 0x14;
+            if (HasMemberWithNotice() == FALSE) {
+                mStep = 0x14;
             } else {
-                mUnk_11e = 5;
+                mStep = 5;
             }
             break;
         case 5:
-            mUnk_11e = 8;
-            SplitPeerId(GetMacTailOfMemberWithNotice(0), &mUnk_160, &mUnk_164);
-            mUnk_168 = func_ov027_020d76a0(mUnk_2c->mUnk_18);
-            mUnk_00->func_ov027_020db608(0xc4, 0);
-            func_ov027_020d69c8();
-            mUnk_110 = 0xe10;
+            mStep = 8;
+            SplitPeerId(GetMacTailOfMemberWithNotice(0), &mPeerIdLow, &mPeerIdHigh);
+            mPeerNumber = ParseDecimalText(mReceiveData->mNumberText);
+            mScene->RequestAction(0xc4, 0);
+            SetWaiting();
+            mTimer = 0xe10;
             break;
         case 0x14:
-            if (mUnk_38 != 0) {
+            if (mLinkRunning != 0) {
                 EndWirelessLink();
             }
-            mUnk_11e = 0x15;
+            mStep = 0x15;
             break;
         case 0x15:
-            mUnk_11e = 0x17;
+            mStep = 0x17;
             break;
         case 0x17:
-            mUnk_00->func_ov027_020db608(0xbf, 0);
-            mUnk_11e = 0x19;
+            mScene->RequestAction(0xbf, 0);
+            mStep = 0x19;
             break;
         case 8:
-            if (HasMemberWithNotice() == 0) {
-                mUnk_11e = 0x14;
+            if (HasMemberWithNotice() == FALSE) {
+                mStep = 0x14;
                 return;
             }
-            if (mUnk_0c != 0) {
+            if (mIsWaiting != FALSE) {
                 return;
             }
-            mUnk_11e = 9;
-            mUnk_110 = 0xe10;
-            mUnk_00->func_ov027_020db608(0xc9, 0);
-            func_ov027_020d69c8();
+            mStep = 9;
+            mTimer = 0xe10;
+            mScene->RequestAction(0xc9, 0);
+            SetWaiting();
             break;
         case 9:
-            if (HasMemberWithNotice() == 0) {
-                mUnk_11e = 0x14;
+            if (HasMemberWithNotice() == FALSE) {
+                mStep = 0x14;
                 return;
             }
-            if (mUnk_0c == 0) {
-                mUnk_11e = 0xa;
+            if (mIsWaiting == FALSE) {
+                mStep = 0xa;
             }
             break;
         case 0xa:
-            func_ov027_020d74e8(0x11);
+            SetState(WIRELESS_STATE_LINK_SEND);
             break;
         case 0xb:
-            if (mUnk_38 != 0) {
+            if (mLinkRunning != 0) {
                 EndWirelessLink();
             }
-            mUnk_11e = 0xc;
+            mStep = 0xc;
             break;
         case 0xc:
         case 0x19:
-            func_ov027_020d750c();
+            Finish();
             break;
     }
 }
 
-struct Vec2 data_ov027_020eacbc;
+struct Vec2 gBroadcastStatus;
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
-    s32 v1;
+void RangerNetWireless::UpdateLinkParentSend() {
+    s32 saveState;
     s32 i;
-    u32 v2;
+    u32 number;
 
-    switch (mUnk_11e) {
+    switch (mStep) {
         case 0:
-            mUnk_110 = 0x1e;
-            mUnk_11e = 1;
-            mUnk_00->func_ov027_020db608(0xce, 0);
-            func_ov027_020d69c8();
+            mTimer = 0x1e;
+            mStep = 1;
+            mScene->RequestAction(0xce, 0);
+            SetWaiting();
             break;
         case 1: {
-            const u16 *v3;
+            const u16 *kanaText;
 
-            if (mUnk_0c != 0) {
+            if (mIsWaiting != FALSE) {
                 return;
             }
-            MIi_CpuClear16(0, mUnk_30, 4);
-            v2 = 0x457;
+            MIi_CpuClear16(0, mSendData, 4);
+            number = 0x457;
             // the first five kana, a i u e o
-            v3 = (const u16 *) "\x82\xa0\x82\xa2\x82\xa4\x82\xa6\x82\xa8";
-            for (i = 0; v3[i] != 0; i++) {
-                mUnk_30->mUnk_00[i] = v3[i];
+            kanaText = (const u16 *) "\x82\xa0\x82\xa2\x82\xa4\x82\xa6\x82\xa8";
+            for (i = 0; kanaText[i] != 0; i++) {
+                mSendData->mText[i] = kanaText[i];
             }
             for (i = 0; i < 8; i++) {
-                mUnk_30->mUnk_18[7 - i] = v2 % 10 + 0xa2;
-                v2 /= 10;
+                mSendData->mNumberText[7 - i] = number % 10 + 0xa2;
+                number /= 10;
             }
-            StartLinkSend(mUnk_30, 4, 1);
-            mUnk_110 = 0xe10;
-            mUnk_11e = 4;
-            mUnk_00->func_ov027_020de0ac();
-            mUnk_00->func_ov027_020db608(0xd0, 0);
+            StartLinkSend(mSendData, 4, 1);
+            mTimer = 0xe10;
+            mStep = 4;
+            mScene->StartResultSave();
+            mScene->RequestAction(0xd0, 0);
             break;
         }
         case 4:
-            if ((mUnk_00->func_ov027_020de128() & BACKUP_RESULT_ERROR) != 0) {
-                mUnk_11e = 0x16;
+            if ((mScene->UpdateResultSave() & BACKUP_RESULT_ERROR) != 0) {
+                mStep = 0x16;
                 return;
             }
-            if (IsLinkSendDone() != 0) {
-                mUnk_11e = 0xd;
+            if (IsLinkSendDone() != FALSE) {
+                mStep = 0xd;
                 return;
             }
-            mUnk_110--;
-            if (mUnk_110 != 0 && HasMemberWithNotice() != 0) {
+            mTimer--;
+            if (mTimer != 0 && HasMemberWithNotice() != FALSE) {
                 return;
             }
-            if (mUnk_38 != 0) {
+            if (mLinkRunning != 0) {
                 EndWirelessLink();
             }
-            mUnk_11e = 0x14;
+            mStep = 0x14;
             break;
         case 0xd:
-            if ((mUnk_00->func_ov027_020de128() & BACKUP_RESULT_ERROR) != 0) {
-                mUnk_11e = 0x16;
+            if ((mScene->UpdateResultSave() & BACKUP_RESULT_ERROR) != 0) {
+                mStep = 0x16;
             } else {
-                mUnk_11e = 0x10;
+                mStep = 0x10;
             }
             break;
         case 0x10:
-            v1 = mUnk_00->func_ov027_020de128();
-            if (v1 == 0) {
+            saveState = mScene->UpdateResultSave();
+            if (saveState == 0) {
                 return;
             }
-            if (v1 == BACKUP_RESULT_PAUSED) {
-                StartLinkSend(mUnk_30, 4, 2);
-                mUnk_11e = 0x11;
-                mUnk_110 = 0xe10;
-            } else if ((v1 & BACKUP_RESULT_ERROR) != 0) {
-                mUnk_11e = 0x16;
+            if (saveState == BACKUP_RESULT_PAUSED) {
+                StartLinkSend(mSendData, 4, 2);
+                mStep = 0x11;
+                mTimer = 0xe10;
+            } else if ((saveState & BACKUP_RESULT_ERROR) != 0) {
+                mStep = 0x16;
             }
             break;
         case 0x11:
-            if (IsLinkSendDone() != 0) {
-                if (mUnk_38 != 0) {
+            if (IsLinkSendDone() != FALSE) {
+                if (mLinkRunning != 0) {
                     EndWirelessLink();
                 }
-                mUnk_11e = 0x12;
-                mUnk_00->func_ov027_020de13c();
+                mStep = 0x12;
+                mScene->ContinueResultSave();
                 return;
             }
-            mUnk_110--;
-            if (mUnk_110 != 0) {
+            mTimer--;
+            if (mTimer != 0) {
                 return;
             }
-            if (mUnk_38 != 0) {
+            if (mLinkRunning != 0) {
                 EndWirelessLink();
             }
-            mUnk_11e = 0x14;
+            mStep = 0x14;
             break;
         case 0x12:
-            v1 = mUnk_00->func_ov027_020de128();
-            if (v1 == 0) {
+            saveState = mScene->UpdateResultSave();
+            if (saveState == 0) {
                 return;
             }
-            if ((v1 & BACKUP_RESULT_ERROR) != 0) {
-                mUnk_11e = 0x16;
+            if ((saveState & BACKUP_RESULT_ERROR) != 0) {
+                mStep = 0x16;
                 return;
             }
-            mUnk_00->func_ov027_020db608(0xd4, 0);
-            mUnk_11e = 0xa;
-            mUnk_110 = 0x1e;
-            mUnk_11e = 0xb;
+            mScene->RequestAction(0xd4, 0);
+            mStep = 0xa;
+            mTimer = 0x1e;
+            mStep = 0xb;
             break;
         case 0x14:
-            mUnk_110 = 0x1e;
-            mUnk_11e = 0x15;
-            mUnk_00->func_ov027_020db608(0xd1, 0);
+            mTimer = 0x1e;
+            mStep = 0x15;
+            mScene->RequestAction(0xd1, 0);
             break;
         case 0x16:
-            mUnk_110 = 0x1e;
-            mUnk_11e = 0x15;
-            mUnk_00->func_ov027_020db608(0xd2, 0);
+            mTimer = 0x1e;
+            mStep = 0x15;
+            mScene->RequestAction(0xd2, 0);
             break;
         case 0x15:
-            mUnk_11e = 0x17;
+            mStep = 0x17;
             break;
         case 0x17:
-            mUnk_11e = 0xc;
+            mStep = 0xc;
             break;
         case 0xb:
-            mUnk_11e = 0x19;
+            mStep = 0x19;
             break;
         case 0xc:
-            func_ov027_020d750c();
+            Finish();
             break;
         case 0x19:
-            func_ov027_020d750c();
+            Finish();
             break;
         case 2:
         case 3:
@@ -561,28 +561,28 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
     }
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d74e8(s32 a1) {
-    mUnk_11d = mUnk_11c;
-    mUnk_11c = a1;
-    mUnk_11e = 0;
-    mUnk_110 = 0;
+void RangerNetWireless::SetState(s32 state) {
+    mPrevState = mState;
+    mState = state;
+    mStep = 0;
+    mTimer = 0;
     mUnk_112 = 0;
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d750c() {
-    func_ov027_020d74e8(8);
+void RangerNetWireless::Finish() {
+    SetState(WIRELESS_STATE_FINISHED);
 }
 
-s32 UnkStruct_ov027_020d68c0::func_ov027_020d751c() {
-    return mUnk_160;
+s32 RangerNetWireless::GetPeerIdLow() {
+    return mPeerIdLow;
 }
 
-s32 UnkStruct_ov027_020d68c0::func_ov027_020d7524() {
-    return mUnk_164;
+s32 RangerNetWireless::GetPeerIdHigh() {
+    return mPeerIdHigh;
 }
 
-s32 UnkStruct_ov027_020d68c0::func_ov027_020d752c() {
-    return mUnk_168;
+s32 RangerNetWireless::GetPeerNumber() {
+    return mPeerNumber;
 }
 
 struct Unkov027_020d7534V {
@@ -595,10 +595,10 @@ struct Unkov027_020d7534V {
 extern const s32 data_ov027_020e9fc8;
 const s32 data_ov027_020e9fc8 = 1;
 
-extern const struct Unkov027_020d7534V data_ov027_020e9fcc;
-const struct Unkov027_020d7534V data_ov027_020e9fcc = {1376534, 0, 0};
+extern const struct Unkov027_020d7534V gRangerNetLinkParams;
+const struct Unkov027_020d7534V gRangerNetLinkParams = {1376534, 0, 0};
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d7534() {
+void RangerNetWireless::InitLink() {
     u16 digits[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     u32 low;
     u32 high;
@@ -606,7 +606,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7534() {
 
     // the kana ka ki ku ke ko
     u8 *name = (u8 *) "\x82\xa9\x82\xab\x82\xad\x82\xaf\x82\xb1";
-    func_ov027_020d7658(0x458, (s32 *) &low, (s32 *) &high);
+    SplitNumberPair(0x458, (s32 *) &low, (s32 *) &high);
     for (i = 3; i >= 0; i--) {
         digits[i] = low % 10 + 0xa2;
         low /= 10;
@@ -616,284 +616,285 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7534() {
         digits[i + 5] = high % 10 + 0xa2;
         high /= 10;
     }
-    struct Unkov027_020d7534V params = data_ov027_020e9fcc;
+    struct Unkov027_020d7534V params = gRangerNetLinkParams;
     params.mUnk_04 = digits;
     params.mUnk_08 = name;
-    InitWirelessLink((struct LinkParams *) &params, mUnk_28);
+    InitWirelessLink((struct LinkParams *) &params, mLinkWork);
 }
 
-void func_ov027_020d7658(u32 a0, s32 *a1, s32 *a2) {
-    u32 v1;
+void SplitNumberPair(u32 number, s32 *low, s32 *high) {
+    u32 quotient;
 
-    v1 = a0 / 0x2710;
-    *a1 = a0 % 0x2710;
-    *a2 = v1 % 0x2710;
+    quotient = number / 0x2710;
+    *low = number % 0x2710;
+    *high = quotient % 0x2710;
 }
 
-s32 UnkStruct_ov027_020d68c0::func_ov027_020d76a0(u16 *a1) {
-    s32 v1;
-    u32 v2;
+s32 RangerNetWireless::ParseDecimalText(u16 *text) {
+    s32 value;
+    u32 digit;
 
-    v1 = 0;
+    value = 0;
     while (TRUE) {
-        v2 = *a1;
-        a1++;
-        if (v2 < 0x30) {
+        digit = *text;
+        text++;
+        if (digit < 0x30) {
             break;
         }
-        if (v2 <= 0x39) {
-            v1 = v1 * 0xa + (v2 - 0x30);
+        if (digit <= 0x39) {
+            value = value * 0xa + (digit - 0x30);
             continue;
         }
-        return v1;
+        return value;
     }
-    return v1;
+    return value;
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
-    s32 v2;
+void RangerNetWireless::UpdateBroadcastScanState() {
+    s32 status;
 
-    switch (mUnk_11e) {
+    switch (mStep) {
         case 0:
-            data_ov027_020eacbc.mY = 0;
-            mUnk_11e = 1;
-            mUnk_04 = 0;
-            mUnk_10 = 0;
+            gBroadcastStatus.mY = BROADCAST_STATUS_NONE;
+            mStep = 1;
+            mCancelRequested = FALSE;
+            mWeakLinkShown = FALSE;
             return;
         case 1:
-            if (StartBeaconDownload(mUnk_1c, func_ov027_020d7cfc, (u32) mUnk_18) == 0) {
-                func_ov027_020d7d80(0);
+            if (StartBeaconDownload(mBroadcastData, BroadcastReceiveCallback, (u32) mBroadcastWork) == 0) {
+                AbortBroadcastReceive(0);
                 return;
             }
-            mUnk_11e = 3;
-            mUnk_110 = 0x1c20;
+            mStep = 3;
+            mTimer = 0x1c20;
             return;
         case 3:
             if (IsBeaconRadioInitialized() == 0) {
                 return;
             }
-            mUnk_11e = 4;
+            mStep = 4;
         case 4:
-            v2 = data_ov027_020eacbc.mY;
-            if (v2 == 2 || v2 == 4) {
-                if (GetBeaconInfoChunk() == 0) {
+            status = gBroadcastStatus.mY;
+            if (status == BROADCAST_STATUS_FOUND || status == BROADCAST_STATUS_RECEIVED_END) {
+                if (GetBeaconInfoChunk() == NULL) {
                     return;
                 }
-                func_ov027_020d74e8(3);
+                SetState(WIRELESS_STATE_CHOOSE);
                 return;
             }
-            if (v2 != 5) {
-                mUnk_110 = mUnk_110 - 1;
-                if (mUnk_110 != 0) {
+            if (status != BROADCAST_STATUS_ERROR) {
+                mTimer = mTimer - 1;
+                if (mTimer != 0) {
                     return;
                 }
             }
-            func_ov027_020d7d80(0);
+            AbortBroadcastReceive(0);
             return;
         case 0xb:
-            mUnk_11e = 0xc;
+            mStep = 0xc;
             return;
         case 0xc:
-            mUnk_11e = 0x19;
+            mStep = 0x19;
             StopBeaconDownload();
             return;
         case 0x14:
-            func_ov027_020d74e8(8);
+            SetState(WIRELESS_STATE_FINISHED);
             return;
         case 0x19:
             return;
     }
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d7834() {
+void RangerNetWireless::UpdateBroadcastChooseState() {
     const char *chapter = GetBeaconInfoChunk();
     char name[100];
     s32 i;
 
-    switch (mUnk_11e) {
+    switch (mStep) {
         case 0:
-            mUnk_11e = 4;
+            mStep = 4;
             break;
         case 3:
-            mUnk_11e = 4;
+            mStep = 4;
             break;
         case 4:
-            mUnk_158 = -1;
+            mMissionIndex = -1;
             for (i = 0; i < 0xc; i++) {
                 OS_SPrintf(name, "chapter_archive_%02d.fsa", i + 1);
                 if (strcmp(name, chapter) == 0) {
-                    mUnk_158 = i;
+                    mMissionIndex = i;
                     break;
                 }
             }
             for (s32 j = 0; j < 0xc; j++) {
-                mUnk_128[j] = -1;
+                mMissionFlags[j] = -1;
             }
-            if (mUnk_158 < 0) {
-                mUnk_158 = 0xb;
+            if (mMissionIndex < 0) {
+                mMissionIndex = 0xb;
             }
-            mUnk_128[mUnk_158] = 1;
-            mUnk_00->func_ov027_020db608(0x52, 0);
-            mUnk_00->func_ov027_020db608(1, 1);
-            mUnk_11e = 5;
+            mMissionFlags[mMissionIndex] = 1;
+            mScene->RequestAction(0x52, 0);
+            mScene->RequestAction(1, 1);
+            mStep = 5;
             break;
         case 5:
-            mUnk_11e = 0xa;
+            mStep = 0xa;
             break;
         case 0xa:
-            mUnk_00->func_ov027_020db608(0x61, 0);
-            func_ov027_020d74e8(4);
+            mScene->RequestAction(0x61, 0);
+            SetState(WIRELESS_STATE_RECEIVE);
             break;
         case 0x14:
-            func_ov027_020d74e8(8);
+            SetState(WIRELESS_STATE_FINISHED);
             break;
         case 0x19:
             break;
     }
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d79bc() {
-    if (mUnk_14 != 0) {
-        mUnk_14--;
+void RangerNetWireless::UpdateBroadcastReceiveState() {
+    if (mReceiveTimer != 0) {
+        mReceiveTimer--;
     }
-    switch (mUnk_11e) {
+    switch (mStep) {
         case 0:
-            mUnk_14 = 0x1c20;
-            mUnk_11e = 4;
+            mReceiveTimer = 0x1c20;
+            mStep = 4;
             mUnk_120 = 0;
-            mUnk_110 = 0xf;
+            mTimer = 0xf;
             break;
         case 3:
-            mUnk_11e = 4;
+            mStep = 4;
             break;
         case 4:
-            if (GetReceivedChunkCount() == GetDownloadChunkCount() && data_ov027_020eacbc.mY == 3) {
-                mUnk_11e = 0xb;
+            if (GetReceivedChunkCount() == GetDownloadChunkCount() &&
+                gBroadcastStatus.mY == BROADCAST_STATUS_RECEIVED) {
+                mStep = 0xb;
                 StopBeaconDownload();
                 break;
             }
-            if (data_ov027_020eacbc.mY == 5 || mUnk_14 == 0) {
-                func_ov027_020d7d80(1);
+            if (gBroadcastStatus.mY == BROADCAST_STATUS_ERROR || mReceiveTimer == 0) {
+                AbortBroadcastReceive(1);
                 break;
             }
-            if (mUnk_10 != 0) {
-                if (func_ov027_020d69bc() <= 1) {
+            if (mWeakLinkShown != FALSE) {
+                if (GetLinkLevel() <= 1) {
                     break;
                 }
-                mUnk_00->func_ov027_020db608(0x73, 0);
-                mUnk_10 = 0;
+                mScene->RequestAction(0x73, 0);
+                mWeakLinkShown = FALSE;
             } else {
-                if (func_ov027_020d69bc() > 1) {
+                if (GetLinkLevel() > 1) {
                     break;
                 }
-                mUnk_00->func_ov027_020db608(0x74, 0);
-                mUnk_10 = 1;
+                mScene->RequestAction(0x74, 0);
+                mWeakLinkShown = TRUE;
             }
             break;
         case 0xb: {
-            s32 state = data_ov027_020eacbc.mY;
-            if (state == 4 || state == 6) {
-                DecryptBeaconData(mUnk_1c, mUnk_1c);
-                mUnk_00->func_ov027_020db608(0x62, 0);
-                func_ov027_020d74e8(7);
+            s32 state = gBroadcastStatus.mY;
+            if (state == BROADCAST_STATUS_RECEIVED_END || state == BROADCAST_STATUS_ENDED) {
+                DecryptBeaconData(mBroadcastData, mBroadcastData);
+                mScene->RequestAction(0x62, 0);
+                SetState(WIRELESS_STATE_SAVE);
             }
             break;
         }
         case 0xc:
             break;
         case 0x14:
-            func_ov027_020d74e8(8);
+            SetState(WIRELESS_STATE_FINISHED);
             break;
         case 0x19:
             break;
     }
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d7b78() {
-    switch (mUnk_11e) {
+void RangerNetWireless::UpdateBroadcastSaveState() {
+    switch (mStep) {
         case 0:
-            mUnk_110 = 0x78;
-            mUnk_11e = 0xd;
-            mUnk_15c = 0;
+            mTimer = 0x78;
+            mStep = 0xd;
+            mSlotIndex = 0;
             break;
         case 0xd:
-            mUnk_110--;
-            if (mUnk_110 != 0) {
+            mTimer--;
+            if (mTimer != 0) {
                 break;
             }
-            for (; mUnk_15c < 7; mUnk_15c++) {
+            for (; mSlotIndex < 7; mSlotIndex++) {
                 struct BackupSlotBuffer *list = &gBackupSlotBuffer;
-                if (ReadChapterExFile((s32) list, mUnk_15c, mUnk_1c) != 0) {
+                if (ReadChapterExFile((s32) list, mSlotIndex, mBroadcastData) != 0) {
                     list->ResetState();
-                    mUnk_11e = 0x10;
+                    mStep = 0x10;
                     break;
                 }
             }
-            if (mUnk_15c >= 7) {
-                mUnk_11e = 0x19;
+            if (mSlotIndex >= 7) {
+                mStep = 0x19;
             }
             break;
         case 0x10: {
-            s32 result = gBackupSlotBuffer.UpdateSave(mUnk_15c);
+            s32 result = gBackupSlotBuffer.UpdateSave(mSlotIndex);
             if (result == 0) {
                 break;
             }
             if (result != BACKUP_SLOT_RESULT_DONE) {
-                mUnk_11e = 0x13;
+                mStep = 0x13;
                 break;
             }
-            mUnk_15c++;
-            mUnk_11e = 0xd;
-            mUnk_110 = 1;
+            mSlotIndex++;
+            mStep = 0xd;
+            mTimer = 1;
             break;
         }
         case 0x19:
-            mUnk_00->func_ov027_020db608(mUnk_158 + 0x63, 0);
-            func_ov027_020d74e8(8);
+            mScene->RequestAction(mMissionIndex + 0x63, 0);
+            SetState(WIRELESS_STATE_FINISHED);
             break;
         case 0x14:
-            func_ov027_020d74e8(8);
+            SetState(WIRELESS_STATE_FINISHED);
             break;
         case 0x13:
-            mUnk_00->func_ov027_020db608(0x72, 0);
+            mScene->RequestAction(0x72, 0);
             break;
     }
 }
 
-void func_ov027_020d7cfc(s32 a0) {
-    switch (a0) {
+void BroadcastReceiveCallback(s32 event) {
+    switch (event) {
         case 0:
-            data_ov027_020eacbc.mY = 1;
+            gBroadcastStatus.mY = BROADCAST_STATUS_SCANNING;
             break;
         case 1:
-            data_ov027_020eacbc.mY = 2;
+            gBroadcastStatus.mY = BROADCAST_STATUS_FOUND;
             break;
         case 2:
-            data_ov027_020eacbc.mY = 3;
+            gBroadcastStatus.mY = BROADCAST_STATUS_RECEIVED;
             break;
         case 3:
-            if (data_ov027_020eacbc.mY == 3) {
-                data_ov027_020eacbc.mY = 4;
+            if (gBroadcastStatus.mY == BROADCAST_STATUS_RECEIVED) {
+                gBroadcastStatus.mY = BROADCAST_STATUS_RECEIVED_END;
             } else {
-                data_ov027_020eacbc.mY = 6;
+                gBroadcastStatus.mY = BROADCAST_STATUS_ENDED;
             }
             break;
         case 4:
-            data_ov027_020eacbc.mY = 5;
+            gBroadcastStatus.mY = BROADCAST_STATUS_ERROR;
             break;
     }
 }
 
-void UnkStruct_ov027_020d68c0::func_ov027_020d7d80(s32 a1) {
+void RangerNetWireless::AbortBroadcastReceive(s32 wasReceiving) {
     StopBeaconDownload();
-    mUnk_11e = 0x14;
-    mUnk_00->func_ov027_020db608(a1 != 0 ? 0x71 : 0x70, 0);
+    mStep = 0x14;
+    mScene->RequestAction(wasReceiving != 0 ? 0x71 : 0x70, 0);
 }
 
-UnkStruct_ov027_020d7db4::UnkStruct_ov027_020d7db4(CRangerNetScene *a1) {
-    mUnk_00 = a1;
-    mUnk_04 = new u8[GetBeaconDownloadWorkSize()];
-    mUnk_08 = new u8[0xf000];
-    mUnk_0c = 0;
-    data_ov027_020eacbc.mX = 0;
+BroadcastSearch::BroadcastSearch(CRangerNetScene *scene) {
+    mScene = scene;
+    mWork = new u8[GetBeaconDownloadWorkSize()];
+    mData = new u8[0xf000];
+    mState = BROADCAST_SEARCH_STATE_INIT;
+    gBroadcastStatus.mX = BROADCAST_STATUS_NONE;
 }

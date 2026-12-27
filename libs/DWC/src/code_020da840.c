@@ -18,8 +18,8 @@
 #include "ov027/code_020da640.h"
 #include "ov027/code_020d949c.h"
 
-struct Unkov027_020da5a8;
-struct Unkov027_020da5a8 *GetBeaconBuffer(void);
+struct LinkBssDesc;
+struct LinkBssDesc *GetBeaconBuffer(void);
 
 s32 MakeScrambleSeed();
 u32 GetCRC16();
@@ -84,7 +84,7 @@ void NopLinkScanResult(void) {}
 void NopLinkParentEvent(void) {}
 
 ParentParameter *_Z22GetLinkParentParameterv();
-struct Unkov027_020d8b60Z *GetChildTable();
+struct LinkParentWork *GetChildTable();
 s32 GetBeaconGameInfoSize();
 s32 _Z27LinkParentParameterCallbackP17Unkov027_020d8cc8();
 void _Z12NopLinkErrori();

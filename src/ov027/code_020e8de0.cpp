@@ -112,8 +112,8 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
                     mUnk_00 = 12;
                     break;
                 case 4:
-                    mUnk_8f0->func_ov027_020db608(0x33, 0);
-                    mUnk_8f0->func_ov027_020db608(1, 1);
+                    mUnk_8f0->RequestAction(0x33, 0);
+                    mUnk_8f0->RequestAction(1, 1);
                     mUnk_00 = 6;
                     mUnk_8c0 = 0;
                     break;
@@ -166,7 +166,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
                     if (mUnk_8b4 == 0) {
                         mUnk_00 = 11;
                     } else {
-                        mUnk_8f0->func_ov027_020db608(0x39, 0);
+                        mUnk_8f0->RequestAction(0x39, 0);
                         mUnk_8c0 = 120;
                         mUnk_00 = 11;
                     }
@@ -176,7 +176,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
                     mUnk_00 = 12;
                     break;
                 case 5:
-                    mUnk_8f0->func_ov027_020db608(0x32, 0);
+                    mUnk_8f0->RequestAction(0x32, 0);
                     mUnk_8c0 = 120;
                     mUnk_00 = 11;
                     break;
@@ -193,22 +193,22 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
         case 12:
             switch (data_ov027_020eac38) {
                 case 1:
-                    mUnk_8f0->func_ov027_020db608(0x48, 0);
+                    mUnk_8f0->RequestAction(0x48, 0);
                     break;
                 case 8:
                 case 9:
                     func_ov027_020e9e30();
-                    mUnk_8f0->func_ov027_020db608(0x47, 0);
+                    mUnk_8f0->RequestAction(0x47, 0);
                     break;
                 case 4:
                 case 5:
-                    mUnk_8f0->func_ov027_020db608(0x10, 0);
+                    mUnk_8f0->RequestAction(0x10, 0);
                     return 1;
                 case 7:
-                    mUnk_8f0->func_ov027_020db608(0x49, 0);
+                    mUnk_8f0->RequestAction(0x49, 0);
                     break;
                 case 6:
-                    mUnk_8f0->func_ov027_020db608(0x20, 0);
+                    mUnk_8f0->RequestAction(0x20, 0);
                     return 3;
                 default:
                     return 0;
@@ -462,8 +462,8 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             }
         }
         case 7:
-            mUnk_8f0->func_ov027_020db608(33, 0);
-            mUnk_8f0->func_ov027_020db608(1, 1);
+            mUnk_8f0->RequestAction(33, 0);
+            mUnk_8f0->RequestAction(1, 1);
             mUnk_8b2 = 7;
             mUnk_8b0 = 8;
             func_ov027_020e9d90();
@@ -515,7 +515,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             mUnk_8cc = 0;
             mUnk_8d0 = 0;
         case 11:
-            mUnk_8f0->func_ov027_020db608(54, 0);
+            mUnk_8f0->RequestAction(54, 0);
             mUnk_8b0 = 12;
             mUnk_8b2 = 11;
         case 12:
@@ -544,8 +544,8 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 }
                 break;
             }
-            mUnk_8f0->func_ov027_020db608(56, 0);
-            mUnk_8f0->func_ov027_020db608(1, 1);
+            mUnk_8f0->RequestAction(56, 0);
+            mUnk_8f0->RequestAction(1, 1);
             mUnk_8b0 = 15;
             mUnk_8c0 = 120;
             break;
@@ -580,7 +580,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 mUnk_8c0--;
                 break;
             }
-            mUnk_8f0->func_ov027_020db608(57, 0);
+            mUnk_8f0->RequestAction(57, 0);
             mUnk_8b0 = 19;
             mUnk_8c0 = 120;
             break;
@@ -589,7 +589,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
         case 19:
             mUnk_8c0--;
             if (mUnk_8c0 <= 0) {
-                mUnk_8f0->func_ov027_020db608(55, 0);
+                mUnk_8f0->RequestAction(55, 0);
                 mUnk_8b0 = 20;
                 mUnk_8c8 = 0;
             }
@@ -625,12 +625,12 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
         case 13:
             mUnk_8c0++;
             if (mUnk_8c0 >= 180) {
-                mUnk_8f0->func_ov027_020db608(mUnk_8dc + 58, 0);
+                mUnk_8f0->RequestAction(mUnk_8dc + 58, 0);
                 mUnk_8b0 = 14;
             }
             break;
         case 14:
-            mUnk_8f0->func_ov027_020db608(70, 0);
+            mUnk_8f0->RequestAction(70, 0);
             return 0;
         case 22:
             if (IsDownloadRequestDone() != 0) {

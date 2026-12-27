@@ -6,4 +6,4 @@
 
 
 s32 SetNextLinkScanChannel(void);
-void LinkIndicationCallback(struct WirelessMessage *a0);
+void LinkIndicationCallback(struct WirelessMessage *message);

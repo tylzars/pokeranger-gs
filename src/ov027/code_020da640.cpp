@@ -14,10 +14,10 @@ struct LinkTransfer *GetTransfer(void) {
 }
 
 struct LinkTransfer *ClearTransferMode(void) {
-    struct LinkTransfer *p = GetTransfer();
+    struct LinkTransfer *transfer = GetTransfer();
 
-    p->mDirection = 0;
-    return p;
+    transfer->mDirection = LINK_TRANSFER_NONE;
+    return transfer;
 }
 
 s32 GetWirelessGgid(void) {

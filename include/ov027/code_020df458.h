@@ -4,5 +4,5 @@
 #include "types.h"
 
 class CRangerNetScene;
-struct Unkov027_020dfe50;
+struct Deque;
 struct Unkov027_020df91cC;

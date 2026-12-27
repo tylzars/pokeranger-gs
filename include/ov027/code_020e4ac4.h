@@ -3,11 +3,11 @@
 #include "types.h"
 #include "ov027/code_020e03e4.h"
 
-struct Unkov027_020e12dc;
-class UnkStruct_ov027_020e537c;
+struct DequeMoveIterator;
+class RangerNetButtonGroup;
 class MenuManager;
 class MessageFiles;
 class CRangerNetScene;
 
-struct Unkov027_020e1298 func_ov027_020e5064(struct Unkov027_020e12dc a1, struct Unkov027_020e12dc a2,
-                                             struct Unkov027_020e1298 a3);
+struct CircularDequeIterator func_ov027_020e5064(struct DequeMoveIterator a1, struct DequeMoveIterator a2,
+                                                 struct CircularDequeIterator a3);

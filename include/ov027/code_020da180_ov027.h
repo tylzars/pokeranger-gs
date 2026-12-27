@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-void DisconnectOtherLinkMembers(s32 a0);
+void DisconnectOtherLinkMembers(s32 keptMacTail);
 s32 CountLinkPeers(void);
 s32 CountMembersWithNoticeByRole(void);
-s32 GetMacTailOfMemberWithNotice(s32 a0);
-void StartLinkSend(void *a0, s32 a1, s32 a2);
+s32 GetMacTailOfMemberWithNotice(s32 index);
+void StartLinkSend(void *data, s32 size, s32 packetType);
 void StartLinkNoticeWait(void);
-void StartLinkReceive(void*a0);
+void StartLinkReceive(void *buffer);
 s32 IsLinkSendDone(void);
 s32 IsLinkReceiveDone(void);
 s32 IsLinkConnected(void);

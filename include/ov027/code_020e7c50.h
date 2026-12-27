@@ -3,8 +3,8 @@
 #include "ov004/code_02285ce0_types.h"
 #include "types.h"
 
-class UnkStruct_ov027_020e8268;
-class UnkStruct_ov027_020e84e0;
+class RangerNetConfirmButton;
+class RangerNetInfoPanel;
 #include "main/code_0200910c.h"
 
 /* pairs of a message and the number that goes with it */

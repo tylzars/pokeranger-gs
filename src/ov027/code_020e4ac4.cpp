@@ -19,66 +19,65 @@
 #include "ov027/code_020e6460.h"
 #include "ov027/code_020e7060.h"
 
-void Unkov027_020dec64::func_ov027_020e4ac4(struct Unkov027_020e1298 a1, struct Unkov027_020e12dc a2,
-                                            struct Unkov027_020e12dc a3, struct Unkov027_020dfe50C a4) {
-    u32 v1 = func_ov027_020e03e4_inline2(a2, a3);
+void CircularDeque::func_ov027_020e4ac4(struct CircularDequeIterator a1, struct DequeMoveIterator a2,
+                                        struct DequeMoveIterator a3, struct DequeTag a4) {
+    u32 v1 = Insert_inline2(a2, a3);
 
     if (v1 == 0) {
         return;
     }
-    u32 v2 = func_ov027_020e03e4_inline3(a1.mUnk_00, mUnk_00 + mUnk_04, mUnk_0c);
+    u32 v2 = Insert_inline3(a1.mPtr, mBuffer + mHead, mSlotCount);
     u32 v3 = func_ov027_020dec64_inline5();
-    if (v1 <= v3 && mUnk_08 <= v3 - v1) {
-        Unkov027_020e1298 v4(mUnk_00 + mUnk_04, *this);
-        u32 v5 = mUnk_08 - v2;
+    if (v1 <= v3 && mCount <= v3 - v1) {
+        CircularDequeIterator v4(mBuffer + mHead, *this);
+        u32 v5 = mCount - v2;
         if (v2 < v5) {
-            Unkov027_020e1298 v6 = v4;
-            v4.func_ov027_020e1298(-v1);
-            mUnk_04 = v4.mUnk_00 - mUnk_00;
-            mUnk_08 += v1;
+            CircularDequeIterator v6 = v4;
+            v4.Advance(-v1);
+            mHead = v4.mPtr - mBuffer;
+            mCount += v1;
             if (v2 != 0) {
-                v4 = func_ov027_020e0ce8(v6, v6.func_ov027_020e1298_inline4(v2), v4);
+                v4 = MoveRange(v6, v6.Advance_inline4(v2), v4);
             }
         } else {
-            mUnk_08 += v1;
+            mCount += v1;
             v4 = func_ov027_020dec64_inline4();
             if (v5 != 0) {
-                v4 = func_ov027_020e0b54(v4.func_ov027_020e1298_inline4(-(v1 + v5)),
-                                         v4.func_ov027_020e1298_inline4(-v1), v4);
+                v4 = MoveRangeBackward(v4.Advance_inline4(-(v1 + v5)), v4.Advance_inline4(-v1), v4);
             }
-            v4.func_ov027_020e1298(-v1);
+            v4.Advance(-v1);
         }
         func_ov027_020e5064(a2, a3, v4);
     } else {
-        Unkov027_020e03e4 v4(&mUnk_0c);
-        u32 v5 = func_ov027_020e02bc(v1);
-        v4.func_ov027_020e0fc8(v5, Unkov027_020dfe50C(Unkov027_020dfe50C()));
-        s32 **v6 = v4.mUnk_00 + v2;
-        v4.mUnk_04 = v2;
-        for (; v1 != 0; --v1, ++v6, ++v4.mUnk_08, a2.mUnk_00.func_ov027_020e1298_inline()) {
-            s32 *v7 = func_ov027_020e0984_inline3(*a2.mUnk_00.mUnk_00);
+        CircularDequeBuffer v4(&mSlotCount);
+        u32 v5 = MeasureGrownCapacity(v1);
+        v4.AllocateBuffer(v5, DequeTag(DequeTag()));
+        s32 **v6 = v4.mBuffer + v2;
+        v4.mHead = v2;
+        for (; v1 != 0; --v1, ++v6, ++v4.mCount, a2.mBase.Advance_inline()) {
+            s32 *v7 = CopyRange_inline3(*a2.mBase.mPtr);
             if (v6 != 0) {
                 *v6 = v7;
             }
         }
-        func_ov027_020e1154_inline(&v4, a1, func_ov027_020dec64_inline4());
-        func_ov027_020e1048_inline(&v4, func_ov027_020dec64_inline3(), a1);
-        func_ov027_020e03e4_inline4(this);
+        AppendRange_inline(&v4, a1, func_ov027_020dec64_inline4());
+        PrependRange_inline(&v4, func_ov027_020dec64_inline3(), a1);
+        Insert_inline4(this);
         func_ov027_020dec64_inline14(v4);
-        v4.func_ov027_020e0f84();
+        v4.ReleaseTwin();
     }
 }
 
-struct Unkov027_020e1298 func_ov027_020e5064(struct Unkov027_020e12dc a1, struct Unkov027_020e12dc a2,
-                                             struct Unkov027_020e1298 a3) {
-    if (a1.mUnk_00.mUnk_00 != a2.mUnk_00.mUnk_00) {
-        s32 v1 = a2.mUnk_00.func_ov027_020e12dc(a1.mUnk_00);
+struct CircularDequeIterator func_ov027_020e5064(struct DequeMoveIterator a1, struct DequeMoveIterator a2,
+                                                 struct CircularDequeIterator a3) {
+    if (a1.mBase.mPtr != a2.mBase.mPtr) {
+        s32 v1 = a2.mBase.DistanceFrom(a1.mBase);
         while (TRUE) {
-            s32 v2 = func_ov027_020e0ce8_inline(v1, a3.mUnk_0c - a3.mUnk_00);
-            Unkov027_020e12dc v3 = a1.func_ov027_020e12dc_inline2(v2);
-            func_ov027_020e0984_inline(a1, v3, a3.mUnk_00);
+            s32 v2 = MoveRange_inline(v1, a3.mBufferEnd - a3.mPtr);
+            DequeMoveIterator v3 = a1.DistanceFrom_inline2(v2);
+            CopyRange_inline(a1, v3, a3.mPtr);
             v1 -= v2;
-            a3.func_ov027_020e1298_inline2(v2);
+            a3.Advance_inline2(v2);
             if (v1 == 0) {
                 break;
             }
@@ -88,25 +87,25 @@ struct Unkov027_020e1298 func_ov027_020e5064(struct Unkov027_020e12dc a1, struct
     return a3;
 }
 
-struct Unkov027_020dfe50 *Unkov027_020dfe50::func_ov027_020e5234() {
-    func_ov027_020dfe50_inline2(Unkov027_020dfe50C());
-    if (mUnk_08.mUnk_08 != 0) {
-        Unkov027_020e1298 v1 = mUnk_08.func_ov027_020dec64_inline4();
-        Unkov027_020e1298 v2 = mUnk_08.func_ov027_020dec64_inline3();
-        for (; v2.mUnk_00 != v1.mUnk_00; v2.func_ov027_020e1298_inline()) {
-            if (*v2.mUnk_00 != 0) {
-                operator delete(*v2.mUnk_00);
+struct Deque *Deque::func_ov027_020e5234() {
+    PopFront_inline2(DequeTag());
+    if (mBlocks.mCount != 0) {
+        CircularDequeIterator v1 = mBlocks.func_ov027_020dec64_inline4();
+        CircularDequeIterator v2 = mBlocks.func_ov027_020dec64_inline3();
+        for (; v2.mPtr != v1.mPtr; v2.Advance_inline()) {
+            if (*v2.mPtr != 0) {
+                operator delete(*v2.mPtr);
             }
         }
     }
-    mUnk_08.func_ov027_020e1254();
+    mBlocks.Release();
     return this;
 }
 
-struct Unkov027_020e4408Y Unkov027_020dfe50::func_ov027_020e52d0(u32 a1) {
-    a1 += mUnk_00;
-    Unkov027_020e1298 v1 = mUnk_08.func_ov027_020dec64_inline3().func_ov027_020e1298_inline5(a1 / 0x33);
-    Unkov027_020e1298 v2 = v1;
-    UnkS32x5 *v3 = mUnk_08.mUnk_08 == 0 ? 0 : (UnkS32x5 *) *v2.mUnk_00;
-    return Unkov027_020e4408Y(v2, v3 + a1 % 0x33);
+struct CommandDequeRef Deque::func_ov027_020e52d0(u32 a1) {
+    a1 += mStart;
+    CircularDequeIterator v1 = mBlocks.func_ov027_020dec64_inline3().Advance_inline5(a1 / 0x33);
+    CircularDequeIterator v2 = v1;
+    UnkS32x5 *v3 = mBlocks.mCount == 0 ? 0 : (UnkS32x5 *) *v2.mPtr;
+    return CommandDequeRef(v2, v3 + a1 % 0x33);
 }

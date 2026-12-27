@@ -57,7 +57,7 @@ struct Unkov027_020dec64C {
     /* 1ff4 */ s32 mUnk_1ff4;
     /* 1ff8 */ s32 mUnk_1ff8;
     /* 1ffc */ s32 mUnk_1ffc;
-    /* 2000 */ struct Unkov027_020dfe50 mUnk_2000;
+    /* 2000 */ struct Deque mUnk_2000;
 };
 
 struct Unkov026_020de274 {
@@ -248,7 +248,7 @@ public:
     virtual void func_v25();
     virtual s32 func_v26();
     virtual void func_v27(s32 a1);
-    void func_ov027_020deae8();
+    void InitRangerNetLabels();
     void ClearLinkLevelButton();
     void StartSeqIfStopped(s32 a1, s32 a2);
     BOOL IsSeqPlaying(s32 a1);

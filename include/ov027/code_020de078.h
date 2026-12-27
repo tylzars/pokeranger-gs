@@ -5,4 +5,4 @@
 class MenuManager;
 class CRangerNetScene;
 class CRangerNetScene;
-class UnkStruct_ov027_020e2978;
+class RangerNetPromptCursor;

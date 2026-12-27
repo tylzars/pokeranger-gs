@@ -3,11 +3,11 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov027/code_020e03e4.h"
-class UnkStruct_ov027_020e3984;
-class UnkStruct_ov027_020e3748;
-class UnkStruct_ov027_020e3460;
+class RangerNetButton;
+class RangerNetBackButton;
+class RangerNetPageButtons;
 class MenuManager;
 class SoundManager;
 
-class UnkStruct_ov027_020e3984;
-class UnkStruct_ov027_020e3984;
+class RangerNetButton;
+class RangerNetButton;

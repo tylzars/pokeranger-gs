@@ -26,4 +26,4 @@ extern const s32 data_ov027_020ea35c[66];
 extern u32 data_ov027_020eabdc;
 extern s32 data_ov027_020eadd4;
 
-void func_ov027_020e4408(struct Unkov027_020dfe50 *a0, struct UnkS32x5 *a1, s32 a2);
+void func_ov027_020e4408(struct Deque *a0, struct UnkS32x5 *a1, s32 a2);

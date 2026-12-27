@@ -89,12 +89,13 @@
 #include "main/scene_ids.h"
 
 CRangerNetScene::CRangerNetScene()
-    : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_23c8(0x1d), mUnk_23cc(0), mUnk_23e8(0), mUnk_23ec(0), mUnk_23f0(0),
-      mUnk_23f4(0), mUnk_23f8(0), mUnk_23fc(0), mUnk_2400(0), mUnk_2404(0), mUnk_2408(0), mUnk_240c(0), mUnk_2410(0),
-      mUnk_2414(0), mUnk_2418(0), mUnk_241c(0), mUnk_2420(0), mUnk_2424(0), mUnk_2428(5), mUnk_2448(-1), mUnk_244c(-1),
-      mUnk_2450(0), mUnk_2458(1), mUnk_245c(0), mUnk_2460(0), mUnk_2464(0), mUnk_2468(0xd9), mUnk_246c(1),
-      mUnk_2470(0) {
-    MI_CpuFill8(mUnk_242c, 0, 0x1c);
+    : CMultiPlayMenuScene(1), mBackupManager(NULL), mState(0x1d), mIsInputEnabled(FALSE), mPromptCursor(NULL),
+      mBackButton(NULL), mButtons(NULL), mMessageWindow(NULL), mTitle(NULL), mPrompt(NULL), mPageButtons(NULL),
+      mBanner(NULL), mWaitAnim(NULL), mConfirmButton(NULL), mInfoPanel(NULL), mBroadcastSearch(NULL),
+      mIsBroadcastFound(FALSE), mMissionDownload(NULL), mWireless(NULL), mSendBinSender(NULL), mSendKind(5),
+      mMissionIndex(-1), mSlotIndex(-1), mDelayTimer(0), mReturnsToPages(TRUE), mIsIdleTimeoutOn(FALSE), mIdleFrames(0),
+      mIdleLimit(0), mIdleAction(0xd9), mSkipsFirstResetCheck(TRUE), mIsEnding(FALSE) {
+    MI_CpuFill8(mSlotStates, RANGER_NET_SLOT_UNKNOWN, 0x1c);
 }
 
 CRangerNetScene::~CRangerNetScene() {}
@@ -109,245 +110,244 @@ void CRangerNetScene::ReleaseResource() {
     SetPowerManageMode(POWER_MANAGE_SLEEP);
 }
 
-s32 CRangerNetScene::func_ov027_020dafc0() {
-    if (func_ov027_020daff4() != 0 || func_ov027_020db058() != 0) {
-        return 1;
+s32 CRangerNetScene::HasAnySlotData() {
+    if (HasAnyListedSlotData() != FALSE || HasAnyUnlistedSlotData() != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020daff4() {
-    if (func_ov027_020db0a8(0) != 0 || func_ov027_020db0a8(1) != 0 || func_ov027_020db0a8(2) != 0 ||
-        func_ov027_020db0a8(6) != 0) {
-        return 1;
+s32 CRangerNetScene::HasAnyListedSlotData() {
+    if (HasSlotData(0) != FALSE || HasSlotData(1) != FALSE || HasSlotData(2) != FALSE || HasSlotData(6) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db058() {
-    if (func_ov027_020db0a8(3) != 0 || func_ov027_020db0a8(4) != 0 || func_ov027_020db0a8(5) != 0) {
-        return 1;
+s32 CRangerNetScene::HasAnyUnlistedSlotData() {
+    if (HasSlotData(3) != FALSE || HasSlotData(4) != FALSE || HasSlotData(5) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db0a8(s32 a1) {
-    return mUnk_242c[a1] == 1;
+s32 CRangerNetScene::HasSlotData(s32 slot) {
+    return mSlotStates[slot] == RANGER_NET_SLOT_HAS_DATA;
 }
 
-s32 CRangerNetScene::func_ov027_020db0c4(s32 a1) {
-    s32 v1;
+s32 CRangerNetScene::IsSlotUnlocked(s32 slot) {
+    s32 saveByte;
 
-    v1 = gSaveData.GetSaveValue_inline()->mUnk_18c4;
-    if (v1 == 2) {
-        return 1;
+    saveByte = gSaveData.GetSaveValue_inline()->mUnk_18c4;
+    if (saveByte == 2) {
+        return TRUE;
     }
-    if (v1 == 1) {
-        return a1 == 0;
+    if (saveByte == 1) {
+        return slot == 0;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db10c() {
-    if (func_ov027_020db13c() != 0 && func_ov027_020db19c() != 0) {
-        return 1;
+s32 CRangerNetScene::AreAllSlotsDone() {
+    if (AreAllListedSlotsDone() != FALSE && AreAllUnlistedSlotsDone() != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db13c() {
-    if (func_ov027_020db1e8(0) != 0 && func_ov027_020db1e8(1) != 0 && func_ov027_020db1e8(2) != 0 &&
-        func_ov027_020db1e8(6) != 0) {
-        return 1;
+s32 CRangerNetScene::AreAllListedSlotsDone() {
+    if (IsSlotDone(0) != FALSE && IsSlotDone(1) != FALSE && IsSlotDone(2) != FALSE && IsSlotDone(6) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db19c() {
-    if (func_ov027_020db1e8(3) != 0 && func_ov027_020db1e8(4) != 0 && func_ov027_020db1e8(5) != 0) {
-        return 1;
+s32 CRangerNetScene::AreAllUnlistedSlotsDone() {
+    if (IsSlotDone(3) != FALSE && IsSlotDone(4) != FALSE && IsSlotDone(5) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db1e8(s32 a1) {
-    if (gRangerNetMissionFlags.IsCompleted(a1) != 0 || func_ov027_020db0a8(a1) == 0) {
-        return 1;
+s32 CRangerNetScene::IsSlotDone(s32 slot) {
+    if (gRangerNetMissionFlags.IsCompleted(slot) != FALSE || HasSlotData(slot) == FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db22c() {
-    if (func_ov027_020db290(0) != 0 || func_ov027_020db290(1) != 0 || func_ov027_020db290(2) != 0 ||
-        func_ov027_020db290(3) != 0) {
-        return 1;
+s32 CRangerNetScene::HasAnyResult() {
+    if (HasResultOfKind(0) != FALSE || HasResultOfKind(1) != FALSE || HasResultOfKind(2) != FALSE ||
+        HasResultOfKind(3) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db290(s32 a1) {
-    struct RangerNetMissionFlags *v1;
+s32 CRangerNetScene::HasResultOfKind(s32 kind) {
+    struct RangerNetMissionFlags *flags;
 
-    v1 = &gRangerNetMissionFlags;
-    if (a1 == 3) {
-        if (v1->HasResult(3) != 0 || v1->HasResult(4) != 0 || v1->HasResult(5) != 0 || v1->HasResult(6) != 0) {
-            return 1;
+    flags = &gRangerNetMissionFlags;
+    if (kind == 3) {
+        if (flags->HasResult(3) != FALSE || flags->HasResult(4) != FALSE || flags->HasResult(5) != FALSE ||
+            flags->HasResult(6) != FALSE) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return v1->HasResult(a1);
+    return flags->HasResult(kind);
 }
 
-s32 CRangerNetScene::func_ov027_020db30c() {
-    if (func_ov027_020db370(0) != 0 || func_ov027_020db370(1) != 0 || func_ov027_020db370(2) != 0 ||
-        func_ov027_020db370(3) != 0) {
-        return 1;
+s32 CRangerNetScene::HasAnyUnsentResult() {
+    if (HasUnsentResult(0) != FALSE || HasUnsentResult(1) != FALSE || HasUnsentResult(2) != FALSE ||
+        HasUnsentResult(3) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db370(s32 a1) {
-    struct RangerNetMissionFlags *v1;
-    s32 v2;
+s32 CRangerNetScene::HasUnsentResult(s32 kind) {
+    struct RangerNetMissionFlags *flags;
+    s32 isSent;
 
-    v1 = &gRangerNetMissionFlags;
-    if (a1 == 3) {
-        v2 = v1->IsResultSent(3) != 0 || v1->IsResultSent(4) != 0 || v1->IsResultSent(5) != 0 ||
-             v1->IsResultSent(6) != 0;
-        if (v2 == 0 && func_ov027_020db290(3) != 0) {
-            return 1;
+    flags = &gRangerNetMissionFlags;
+    if (kind == 3) {
+        isSent = flags->IsResultSent(3) != FALSE || flags->IsResultSent(4) != FALSE ||
+                 flags->IsResultSent(5) != FALSE || flags->IsResultSent(6) != FALSE;
+        if (isSent == FALSE && HasResultOfKind(3) != FALSE) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    if (v1->IsResultSent(a1) == 0 && func_ov027_020db290(a1) != 0) {
-        return 1;
+    if (flags->IsResultSent(kind) == FALSE && HasResultOfKind(kind) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CRangerNetScene::func_ov027_020db43c() {
-    s32 v1;
-    s32 v2;
+s32 CRangerNetScene::GetResultVariant() {
+    s32 variant;
+    s32 result;
 
-    v1 = -1;
-    for (v2 = 3; v2 <= 6; v2++) {
-        if (gRangerNetMissionFlags.HasResult(v2) != 0) {
-            v1 = v2 - 3;
+    variant = -1;
+    for (result = 3; result <= 6; result++) {
+        if (gRangerNetMissionFlags.HasResult(result) != FALSE) {
+            variant = result - 3;
             break;
         }
     }
-    if (v1 < 0 || v1 > 3) {
-        v1 = 0;
+    if (variant < 0 || variant > 3) {
+        variant = 0;
     }
-    return v1;
+    return variant;
 }
 
-void CRangerNetScene::func_ov027_020db490(s32 *a1, s32 a2) {
-    s32 v4;
-    s32 v1;
-    s32 v3;
-    s32 v2;
+void CRangerNetScene::ListSlotsOnPage(s32 *slots, s32 page) {
+    s32 firstIndex;
+    s32 skipped;
+    s32 slot;
+    s32 filled;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0;
-    v4 = a2 + (a2 << 1);
-    while (v3 < 7 && v2 < 3) {
-        if ((v3 < 3 || v3 > 5) && func_ov027_020db0a8(v3) != 0) {
-            if (v1 < v4) {
-                v1++;
+    skipped = 0;
+    filled = 0;
+    slot = 0;
+    firstIndex = page + (page << 1);
+    while (slot < 7 && filled < 3) {
+        if ((slot < 3 || slot > 5) && HasSlotData(slot) != FALSE) {
+            if (skipped < firstIndex) {
+                skipped++;
             } else {
-                a1[v2] = v3;
-                v2++;
+                slots[filled] = slot;
+                filled++;
             }
         }
-        v3++;
+        slot++;
     }
-    if (v2 >= 3) {
+    if (filled >= 3) {
         return;
     }
-    for (; v2 < 3; v2++) {
-        a1[v2] = -1;
+    for (; filled < 3; filled++) {
+        slots[filled] = -1;
     }
 }
 
-s32 CRangerNetScene::func_ov027_020db514() {
-    s32 v1;
-    s32 v2;
+s32 CRangerNetScene::CountListedSlots() {
+    s32 count;
+    s32 slot;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 7; v2++) {
-        if ((v2 < 3 || v2 > 5) && func_ov027_020db0a8(v2) != 0) {
-            v1++;
+    count = 0;
+    for (slot = 0; slot < 7; slot++) {
+        if ((slot < 3 || slot > 5) && HasSlotData(slot) != FALSE) {
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
-void CRangerNetScene::func_ov027_020db55c(s32 *a1, s32 a2) {
-    s32 v4;
-    s32 v1;
-    s32 v3;
-    s32 v2;
+void CRangerNetScene::ListResultsOnPage(s32 *kinds, s32 page) {
+    s32 firstIndex;
+    s32 skipped;
+    s32 kind;
+    s32 filled;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0;
-    v4 = a2 + (a2 << 1);
-    while (v3 < 4 && v2 < 3) {
-        if (func_ov027_020db290(v3) != 0) {
-            if (v1 < v4) {
-                v1++;
+    skipped = 0;
+    filled = 0;
+    kind = 0;
+    firstIndex = page + (page << 1);
+    while (kind < 4 && filled < 3) {
+        if (HasResultOfKind(kind) != FALSE) {
+            if (skipped < firstIndex) {
+                skipped++;
             } else {
-                a1[v2] = v3;
-                v2++;
+                kinds[filled] = kind;
+                filled++;
             }
         }
-        v3++;
+        kind++;
     }
-    if (v2 >= 3) {
+    if (filled >= 3) {
         return;
     }
-    for (; v2 < 3; v2++) {
-        a1[v2] = 5;
+    for (; filled < 3; filled++) {
+        kinds[filled] = 5;
     }
 }
 
-s32 CRangerNetScene::func_ov027_020db5d0() {
-    s32 v1;
+s32 CRangerNetScene::CountResultKinds() {
+    s32 count;
 
-    v1 = 0;
-    for (s32 v2 = 0; v2 < 4; v2++) {
-        if (func_ov027_020db290(v2) != 0) {
-            v1++;
+    count = 0;
+    for (s32 kind = 0; kind < 4; kind++) {
+        if (HasResultOfKind(kind) != FALSE) {
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
-void CRangerNetScene::func_ov027_020db608(s32 a1, s32 a2) {
-    if (a2 != 0) {
-        func_ov027_020db65c(a1);
+void CRangerNetScene::RequestAction(s32 action, s32 isNow) {
+    if (isNow != 0) {
+        RunAction(action);
         return;
     }
-    mUnk_23d0.func_ov027_020df91c((struct Vec2 *) &a1, Unkov027_020df91cC());
+    mActions.PushBack((struct Vec2 *) &action, Unkov027_020df91cC());
 }
 
-void CRangerNetScene::func_ov027_020db65c(s32 a) {
-    switch (a) {
+void CRangerNetScene::RunAction(s32 action) {
+    switch (action) {
         case 0:
-            mUnk_23ec->func_ov027_020e3830();
-            mUnk_23cc = 1;
+            mBackButton->func_ov027_020e3830();
+            mIsInputEnabled = TRUE;
             return;
         case 1:
-            mUnk_23ec->func_ov027_020e3864();
-            mUnk_23cc = 0;
+            mBackButton->func_ov027_020e3864();
+            mIsInputEnabled = FALSE;
             return;
         case 2:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e5870();
-            mUnk_23ec->func_ov027_020e3770(1, 3);
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e5870();
+            mBackButton->func_ov027_020e3770(1, 3);
+            SetState(1);
             return;
         case 3:
             SetUsesBlackFade(0);
@@ -355,240 +355,240 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
             func_v27(-3);
             return;
         case 4:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e5a3c();
-            mUnk_23ec->func_ov027_020e3770(1, 8);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e5a3c();
+            mBackButton->func_ov027_020e3770(1, 8);
             return;
         case 5:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e6764();
-            mUnk_23f0->func_ov027_020e6860();
-            mUnk_23ec->func_ov027_020e3770(1, 9);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e6764();
+            mButtons->func_ov027_020e6860();
+            mBackButton->func_ov027_020e3770(1, 9);
             return;
         case 6: {
-            s32 v[3];
+            s32 entries[3];
 
-            func_ov027_020db608(1, 0);
-            mUnk_2400->func_ov027_020e34d0();
-            func_ov027_020db55c(v, mUnk_2400->func_ov027_020e34dc());
-            mUnk_23f0->func_ov027_020e79d0();
-            mUnk_23f0->func_ov027_020e7acc(v, 1);
-            mUnk_23ec->func_ov027_020e3770(1, 10);
+            RequestAction(1, 0);
+            mPageButtons->func_ov027_020e34d0();
+            ListResultsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            mButtons->func_ov027_020e79d0();
+            mButtons->func_ov027_020e7acc(entries, 1);
+            mBackButton->func_ov027_020e3770(1, 10);
             return;
         }
         case 7:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e812c();
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e812c();
             return;
         case 8:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e5c74();
-            mUnk_23ec->func_ov027_020e3770(1, 3);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e5c74();
+            mBackButton->func_ov027_020e3770(1, 3);
             return;
         case 9:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e69e8();
-            mUnk_23ec->func_ov027_020e3770(1, 3);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e69e8();
+            mBackButton->func_ov027_020e3770(1, 3);
             return;
         case 10:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e7c50();
-            mUnk_23ec->func_ov027_020e3770(1, 3);
-            mUnk_2400->func_ov027_020e3550();
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e7c50();
+            mBackButton->func_ov027_020e3770(1, 3);
+            mPageButtons->func_ov027_020e3550();
+            SetState(1);
             return;
         case 11:
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23f4->func_ov027_020e2c8c(61);
-            func_ov027_020df474(0);
+            mBackButton->func_ov027_020e381c();
+            mMessageWindow->func_ov027_020e2c8c(61);
+            SetState(0);
             return;
         case 12:
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23f4->func_ov027_020e2c8c(62);
-            mUnk_23f8->func_ov027_020e2ae8(0);
-            mUnk_2450 = 180;
-            mUnk_244c = 0;
-            func_ov027_020df474(6);
+            mBackButton->func_ov027_020e381c();
+            mMessageWindow->func_ov027_020e2c8c(62);
+            mTitle->func_ov027_020e2ae8(0);
+            mDelayTimer = 180;
+            mSlotIndex = 0;
+            SetState(6);
             return;
         case 13:
-            func_ov027_020db608(0, 0);
-            mUnk_23f4->func_ov027_020e2c8c(63);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            RequestAction(0, 0);
+            mMessageWindow->func_ov027_020e2c8c(63);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 14:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e5eb0();
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e5eb0();
             return;
         case 15:
-            func_ov027_020de150(56);
-            mUnk_23f4->func_ov027_020e2c8c(1);
+            StartSeqArcWrapper(56);
+            mMessageWindow->func_ov027_020e2c8c(1);
             StartWvr();
-            mUnk_241c->func_ov027_020e931c();
-            func_ov027_020df73c(1);
-            mUnk_23ec->func_ov027_020e3770(2, 17);
-            func_ov027_020df474(9);
-            func_ov027_020db608(0, 0);
+            mMissionDownload->func_ov027_020e931c();
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_WCM);
+            mBackButton->func_ov027_020e3770(2, 17);
+            SetState(9);
+            RequestAction(0, 0);
             return;
         case 16:
-            func_ov027_020de15c(56);
-            func_ov027_020db608(0, 0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f4->func_ov027_020e2c8c(8);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df73c(0);
-            func_ov027_020df474(2);
+            StopSeqArcWrapper(56);
+            RequestAction(0, 0);
+            mBackButton->func_ov027_020e381c();
+            mBanner->StopScroll();
+            mMessageWindow->func_ov027_020e2c8c(8);
+            mTitle->func_ov027_020e2ae8(1);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            SetState(2);
             return;
         case 17:
-            if (mUnk_2470 != 0) {
+            if (mIsEnding != FALSE) {
                 return;
             }
-            func_ov027_020de15c(56);
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23fc->func_ov027_020e26ac(18, 19);
-            mUnk_23f4->func_ov027_020e2c8c(2);
-            func_ov027_020df474(4);
+            StopSeqArcWrapper(56);
+            mTitle->func_ov027_020e2b78();
+            mBackButton->func_ov027_020e381c();
+            mPrompt->Show(18, 19);
+            mMessageWindow->func_ov027_020e2c8c(2);
+            SetState(4);
             return;
         case 18:
-            func_ov027_020db608(1, 0);
-            func_ov027_020db608(20, 0);
-            mUnk_23f4->func_ov027_020e2efc();
-            func_ov027_020df474(9);
+            RequestAction(1, 0);
+            RequestAction(20, 0);
+            mMessageWindow->func_ov027_020e2efc();
+            SetState(9);
             return;
         case 19:
-            func_ov027_020de150(56);
-            func_ov027_020db608(0, 0);
-            mUnk_23f4->func_ov027_020e2c8c(1);
-            mUnk_23ec->func_ov027_020e3770(2, 17);
-            func_ov027_020df474(9);
+            StartSeqArcWrapper(56);
+            RequestAction(0, 0);
+            mMessageWindow->func_ov027_020e2c8c(1);
+            mBackButton->func_ov027_020e3770(2, 17);
+            SetState(9);
             return;
         case 20:
-            func_ov027_020de15c(56);
-            func_ov027_020db608(1, 0);
-            mUnk_241c->func_ov027_020e9358();
+            StopSeqArcWrapper(56);
+            RequestAction(1, 0);
+            mMissionDownload->func_ov027_020e9358();
             return;
         case 21:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e6238(22, 1);
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e6238(22, 1);
+            SetState(1);
             return;
         case 22:
-            func_ov027_020db608(0, 0);
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_2400->func_ov027_020e3550();
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23fc->func_ov027_020e26ac(23, 24);
-            mUnk_23f4->func_ov027_020e2c8c(2);
-            func_ov027_020df474(11);
+            RequestAction(0, 0);
+            mTitle->func_ov027_020e2b78();
+            mPageButtons->func_ov027_020e3550();
+            mBackButton->func_ov027_020e381c();
+            mPrompt->Show(23, 24);
+            mMessageWindow->func_ov027_020e2c8c(2);
+            SetState(11);
             return;
         case 23:
-            func_ov027_020db608(25, 0);
+            RequestAction(25, 0);
             return;
         case 24: {
-            s32 v[3];
+            s32 entries[3];
 
-            func_ov027_020db608(1, 0);
-            mUnk_23f4->func_ov027_020e2efc();
-            mUnk_241c->func_ov027_020e93a4(v, mUnk_2400->func_ov027_020e34dc());
-            mUnk_23f0->func_ov027_020e5f80(v, 1, 34);
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mMessageWindow->func_ov027_020e2efc();
+            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->func_ov027_020e34dc());
+            mButtons->func_ov027_020e5f80(entries, 1, 34);
+            SetState(1);
             return;
         }
         case 25:
-            func_ov027_020de15c(56);
-            func_ov027_020db608(1, 0);
-            func_ov027_020db608(26, 0);
-            mUnk_241c->func_ov027_020e9358();
-            mUnk_241c->func_ov027_020e9d9c();
-            mUnk_2400->func_ov027_020e3550();
-            func_ov027_020df8b0();
-            func_ov027_020df474(1);
+            StopSeqArcWrapper(56);
+            RequestAction(1, 0);
+            RequestAction(26, 0);
+            mMissionDownload->func_ov027_020e9358();
+            mMissionDownload->func_ov027_020e9d9c();
+            mPageButtons->func_ov027_020e3550();
+            StopIdleTimeout();
+            SetState(1);
             return;
         case 27:
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_23fc->func_ov027_020e26ac(28, 29);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23f4->func_ov027_020e2c8c(2);
-            func_ov027_020df890(7200, 52);
-            mUnk_241c->func_ov027_020e9d90();
-            func_ov027_020df474(11);
+            mTitle->func_ov027_020e2b78();
+            mPrompt->Show(28, 29);
+            mBackButton->func_ov027_020e381c();
+            mMessageWindow->func_ov027_020e2c8c(2);
+            StartIdleTimeout(7200, 52);
+            mMissionDownload->func_ov027_020e9d90();
+            SetState(11);
             return;
         case 28:
-            func_ov027_020db608(30, 0);
-            mUnk_241c->func_ov027_020e9d9c();
-            func_ov027_020df8b0();
+            RequestAction(30, 0);
+            mMissionDownload->func_ov027_020e9d9c();
+            StopIdleTimeout();
             return;
         case 29:
-            func_ov027_020db608(0, 0);
-            mUnk_23ec->func_ov027_020e3770(2, 27);
-            mUnk_23f4->func_ov027_020e2c8c(3);
-            mUnk_23f8->func_ov027_020e2ae8(0);
-            mUnk_241c->func_ov027_020e9d9c();
-            func_ov027_020df8b0();
-            func_ov027_020df474(9);
+            RequestAction(0, 0);
+            mBackButton->func_ov027_020e3770(2, 27);
+            mMessageWindow->func_ov027_020e2c8c(3);
+            mTitle->func_ov027_020e2ae8(0);
+            mMissionDownload->func_ov027_020e9d9c();
+            StopIdleTimeout();
+            SetState(9);
             return;
         case 30:
-            func_ov027_020de15c(156);
-            func_ov027_020db608(1, 0);
-            mUnk_241c->func_ov027_020e9358();
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f0->func_ov027_020e62f8(31);
-            func_ov027_020df474(1);
+            StopSeqArcWrapper(156);
+            RequestAction(1, 0);
+            mMissionDownload->func_ov027_020e9358();
+            mTitle->func_ov027_020e2b78();
+            mBanner->StopScroll();
+            mButtons->func_ov027_020e62f8(31);
+            SetState(1);
             return;
         case 31:
-            mUnk_23f4->func_ov027_020e2c8c(5);
-            func_ov027_020df474(9);
+            mMessageWindow->func_ov027_020e2c8c(5);
+            SetState(9);
             return;
         case 26:
-            mUnk_23f4->func_ov027_020e2c8c(5);
-            func_ov027_020df474(9);
+            mMessageWindow->func_ov027_020e2c8c(5);
+            SetState(9);
             return;
         case 32:
             TerminateWvr();
-            mUnk_241c->func_ov027_020e92e0();
-            func_ov027_020df73c(0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23f4->func_ov027_020e2c8c(0);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            mMissionDownload->func_ov027_020e92e0();
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mBackButton->func_ov027_020e381c();
+            mMessageWindow->func_ov027_020e2c8c(0);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 33: {
-            s32 v[3];
+            s32 entries[3];
 
-            func_ov027_020de15c(56);
-            func_ov027_020de150(57);
-            func_ov027_020db608(1, 0);
-            mUnk_23f4->func_ov027_020e2efc();
-            mUnk_2400->func_ov027_020e34d0();
-            mUnk_241c->func_ov027_020e93a4(v, mUnk_2400->func_ov027_020e34dc());
-            mUnk_23f0->func_ov027_020e5f80(v, 1, 34);
-            func_ov027_020df474(1);
+            StopSeqArcWrapper(56);
+            StartSeqArcWrapper(57);
+            RequestAction(1, 0);
+            mMessageWindow->func_ov027_020e2efc();
+            mPageButtons->func_ov027_020e34d0();
+            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->func_ov027_020e34dc());
+            mButtons->func_ov027_020e5f80(entries, 1, 34);
+            SetState(1);
             return;
         }
         case 34: {
-            s32 v0;
-            s32 v1;
+            s32 missionCount;
+            s32 page;
 
-            mUnk_23ec->func_ov027_020e3770(2, 21);
-            v0 = mUnk_241c->func_ov027_020e9370();
-            v1 = mUnk_2400->func_ov027_020e34dc();
-            mUnk_2400->func_ov027_020e34e4(v1 > 0, v1 < (v0 - 1) / 3, 35);
-            func_ov027_020df890(7200, 48);
-            func_ov027_020df474(10);
-            func_ov027_020db608(0, 0);
+            mBackButton->func_ov027_020e3770(2, 21);
+            missionCount = mMissionDownload->func_ov027_020e9370();
+            page = mPageButtons->func_ov027_020e34dc();
+            mPageButtons->func_ov027_020e34e4(page > 0, page < (missionCount - 1) / 3, 35);
+            StartIdleTimeout(7200, 48);
+            SetState(10);
+            RequestAction(0, 0);
             return;
         }
         case 35: {
-            s32 v[3];
+            s32 entries[3];
 
-            mUnk_23f0->func_ov027_020e6238(217, 0);
-            mUnk_241c->func_ov027_020e93a4(v, mUnk_2400->func_ov027_020e34dc());
-            mUnk_23f0->func_ov027_020e5f80(v, 0, 34);
-            mUnk_2400->func_ov027_020e3550();
-            func_ov027_020df474(1);
+            mButtons->func_ov027_020e6238(217, 0);
+            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->func_ov027_020e34dc());
+            mButtons->func_ov027_020e5f80(entries, 0, 34);
+            mPageButtons->func_ov027_020e3550();
+            SetState(1);
             return;
         }
         case 36:
@@ -603,70 +603,70 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 45:
         case 46:
         case 47:
-            func_ov027_020db608(1, 0);
-            mUnk_23ec->func_ov027_020e3770(2, 27);
-            mUnk_2400->func_ov027_020e3550();
-            mUnk_241c->func_ov027_020e939c(a - 36);
-            mUnk_241c->func_ov027_020e9d9c();
-            mUnk_23f0->func_ov027_020e6144(a);
-            func_ov027_020df8b0();
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mBackButton->func_ov027_020e3770(2, 27);
+            mPageButtons->func_ov027_020e3550();
+            mMissionDownload->func_ov027_020e939c(action - 36);
+            mMissionDownload->func_ov027_020e9d9c();
+            mButtons->func_ov027_020e6144(action);
+            StopIdleTimeout();
+            SetState(1);
             return;
         case 48:
-            func_ov027_020db608(1, 0);
-            mUnk_241c->func_ov027_020e9364();
-            mUnk_241c->func_ov027_020e9d9c();
-            mUnk_23fc->func_ov027_020e27ac();
-            mUnk_2400->func_ov027_020e3550();
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23f0->func_ov027_020e6238(49, 1);
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mMissionDownload->func_ov027_020e9364();
+            mMissionDownload->func_ov027_020e9d9c();
+            mPrompt->Hide();
+            mPageButtons->func_ov027_020e3550();
+            mBackButton->func_ov027_020e381c();
+            mButtons->func_ov027_020e6238(49, 1);
+            SetState(1);
             return;
         case 49:
-            mUnk_23f4->func_ov027_020e2c8c(21);
-            func_ov027_020df474(9);
+            mMessageWindow->func_ov027_020e2c8c(21);
+            SetState(9);
             return;
         case 50:
-            mUnk_23f4->func_ov027_020e2c8c(6);
+            mMessageWindow->func_ov027_020e2c8c(6);
             return;
         case 51:
-            func_ov027_020db608(1, 0);
-            func_ov027_020de15c(156);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_23f4->func_ov027_020e2c8c(37);
+            RequestAction(1, 0);
+            StopSeqArcWrapper(156);
+            mBackButton->func_ov027_020e381c();
+            mBanner->StopScroll();
+            mTitle->func_ov027_020e2b78();
+            mMessageWindow->func_ov027_020e2c8c(37);
             return;
         case 52:
-            func_ov027_020de15c(156);
-            mUnk_241c->func_ov027_020e9364();
-            mUnk_241c->func_ov027_020e9d9c();
-            mUnk_23fc->func_ov027_020e27ac();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_23f4->func_ov027_020e2c8c(21);
-            func_ov027_020df474(9);
+            StopSeqArcWrapper(156);
+            mMissionDownload->func_ov027_020e9364();
+            mMissionDownload->func_ov027_020e9d9c();
+            mPrompt->Hide();
+            mBanner->StopScroll();
+            mTitle->func_ov027_020e2b78();
+            mMessageWindow->func_ov027_020e2c8c(21);
+            SetState(9);
             return;
         case 53:
-            func_ov027_020db608(0, 0);
-            func_ov027_020df474(9);
+            RequestAction(0, 0);
+            SetState(9);
             return;
         case 54:
-            func_ov027_020de150(156);
-            mUnk_2404->func_ov027_020e2260();
-            mUnk_23f8->func_ov027_020e2ae8(0);
-            mUnk_23f4->func_ov027_020e2c8c(3);
+            StartSeqArcWrapper(156);
+            mBanner->StartScroll();
+            mTitle->func_ov027_020e2ae8(0);
+            mMessageWindow->func_ov027_020e2c8c(3);
             return;
         case 55:
-            func_ov027_020df73c(0);
-            mUnk_23f4->func_ov027_020e2c8c(4);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mMessageWindow->func_ov027_020e2c8c(4);
             return;
         case 56:
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23f4->func_ov027_020e2c8c(5);
+            mBackButton->func_ov027_020e381c();
+            mMessageWindow->func_ov027_020e2c8c(5);
             return;
         case 57:
-            mUnk_23f4->func_ov027_020e2c8c(7);
+            mMessageWindow->func_ov027_020e2c8c(7);
             return;
         case 58:
         case 59:
@@ -680,122 +680,123 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 67:
         case 68:
         case 69:
-            mUnk_2404->func_ov027_020e22a0();
-            mUnk_2448 = a - 58;
-            func_ov027_020df474(12);
+            mBanner->RequestStop();
+            mMissionIndex = action - 58;
+            SetState(12);
             return;
         case 70:
-            func_ov027_020de15c(156);
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f4->func_ov027_020e2c8c(mUnk_2448 + 9);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            StopSeqArcWrapper(156);
+            mBanner->StopScroll();
+            mMessageWindow->func_ov027_020e2c8c(mMissionIndex + 9);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 71:
-            mUnk_2470 = 1;
-            func_ov027_020de15c(56);
-            func_ov027_020de15c(156);
-            func_ov027_020de150(163);
-            func_ov027_020df8b0();
-            func_ov027_020db608(0, 0);
-            mUnk_23f0->func_ov027_020e8240();
-            mUnk_23fc->func_ov027_020e27ac();
-            mUnk_2400->func_ov027_020e3550();
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df73c(0);
-            if (mUnk_241c->func_ov027_020e9da8() == 1) {
-                mUnk_23f4->func_ov027_020e2c8c(36);
+            mIsEnding = TRUE;
+            StopSeqArcWrapper(56);
+            StopSeqArcWrapper(156);
+            StartSeqArcWrapper(163);
+            StopIdleTimeout();
+            RequestAction(0, 0);
+            mButtons->func_ov027_020e8240();
+            mPrompt->Hide();
+            mPageButtons->func_ov027_020e3550();
+            mBackButton->func_ov027_020e381c();
+            mBanner->StopScroll();
+            mTitle->func_ov027_020e2ae8(1);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            if (mMissionDownload->func_ov027_020e9da8() == 1) {
+                mMessageWindow->func_ov027_020e2c8c(36);
             } else {
-                mUnk_23f4->func_ov027_020e2e14(mUnk_241c->func_ov027_020e9db0(), mUnk_241c->func_ov027_020e9db8());
+                mMessageWindow->func_ov027_020e2e14(mMissionDownload->func_ov027_020e9db0(),
+                                                    mMissionDownload->func_ov027_020e9db8());
             }
-            func_ov027_020df474(2);
+            SetState(2);
             return;
         case 72:
-            func_ov027_020de15c(56);
-            func_ov027_020de15c(156);
-            func_ov027_020de150(163);
-            func_ov027_020db608(0, 0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df73c(0);
-            mUnk_23f4->func_ov027_020e2c8c(22);
-            func_ov027_020df474(2);
+            StopSeqArcWrapper(56);
+            StopSeqArcWrapper(156);
+            StartSeqArcWrapper(163);
+            RequestAction(0, 0);
+            mBackButton->func_ov027_020e381c();
+            mBanner->StopScroll();
+            mTitle->func_ov027_020e2ae8(1);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mMessageWindow->func_ov027_020e2c8c(22);
+            SetState(2);
             return;
         case 73:
-            func_ov027_020de15c(56);
-            func_ov027_020de15c(156);
-            func_ov027_020de150(163);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f8->func_ov027_020e2b78();
-            func_ov027_020df73c(0);
-            mUnk_23f4->func_ov027_020e2c8c(35);
-            func_ov027_020df474(0);
+            StopSeqArcWrapper(56);
+            StopSeqArcWrapper(156);
+            StartSeqArcWrapper(163);
+            mBackButton->func_ov027_020e381c();
+            mBanner->StopScroll();
+            mTitle->func_ov027_020e2b78();
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mMessageWindow->func_ov027_020e2c8c(35);
+            SetState(0);
             return;
         case 74:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e63a0();
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e63a0();
             return;
         case 75:
-            func_ov027_020de150(56);
-            mUnk_23f4->func_ov027_020e2c8c(38);
+            StartSeqArcWrapper(56);
+            mMessageWindow->func_ov027_020e2c8c(38);
             StartWvr();
-            mUnk_2420->func_ov027_020d74e8(2);
-            func_ov027_020df73c(3);
-            mUnk_23ec->func_ov027_020e3770(2, 76);
-            func_ov027_020df474(13);
-            func_ov027_020db608(0, 0);
+            mWireless->SetState(WIRELESS_STATE_SCAN);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_BEACON);
+            mBackButton->func_ov027_020e3770(2, 76);
+            SetState(13);
+            RequestAction(0, 0);
             return;
         case 76:
-            func_ov027_020de15c(56);
-            func_ov027_020db608(1, 0);
-            mUnk_2420->func_ov027_020d69a4(81);
+            StopSeqArcWrapper(56);
+            RequestAction(1, 0);
+            mWireless->RequestCancel(81);
             return;
         case 77:
-            func_ov027_020de15c(56);
-            func_ov027_020db608(1, 0);
-            mUnk_2420->func_ov027_020d69a4(81);
-            mUnk_23f0->func_ov027_020e65fc(78);
-            func_ov027_020df474(1);
+            StopSeqArcWrapper(56);
+            RequestAction(1, 0);
+            mWireless->RequestCancel(81);
+            mButtons->func_ov027_020e65fc(78);
+            SetState(1);
             return;
         case 78:
-            func_ov027_020df474(13);
+            SetState(13);
             return;
         case 79:
-            func_ov027_020de15c(156);
-            func_ov027_020db608(1, 0);
-            mUnk_2420->func_ov027_020d69a4(81);
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f0->func_ov027_020e669c(80);
-            func_ov027_020df474(1);
+            StopSeqArcWrapper(156);
+            RequestAction(1, 0);
+            mWireless->RequestCancel(81);
+            mTitle->func_ov027_020e2b78();
+            mBanner->StopScroll();
+            mButtons->func_ov027_020e669c(80);
+            SetState(1);
             return;
         case 80:
-            func_ov027_020df474(13);
+            SetState(13);
             return;
         case 81:
             TerminateWvr();
-            func_ov027_020df73c(0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23f4->func_ov027_020e2c8c(0);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mBackButton->func_ov027_020e381c();
+            mMessageWindow->func_ov027_020e2c8c(0);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 82:
-            func_ov027_020de15c(56);
-            func_ov027_020de150(57);
-            func_ov027_020db608(1, 0);
-            mUnk_23f4->func_ov027_020e2efc();
-            mUnk_23f0->func_ov027_020e6460(mUnk_2420->func_ov027_020d69b4(), 83);
-            func_ov027_020df474(1);
+            StopSeqArcWrapper(56);
+            StartSeqArcWrapper(57);
+            RequestAction(1, 0);
+            mMessageWindow->func_ov027_020e2efc();
+            mButtons->func_ov027_020e6460(mWireless->GetMissionIndex(), 83);
+            SetState(1);
             return;
         case 83:
-            mUnk_23ec->func_ov027_020e3770(2, 77);
-            func_ov027_020df474(15);
-            func_ov027_020db608(0, 0);
+            mBackButton->func_ov027_020e3770(2, 77);
+            SetState(15);
+            RequestAction(0, 0);
             return;
         case 84:
         case 85:
@@ -809,25 +810,25 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 93:
         case 94:
         case 95:
-            func_ov027_020db608(1, 0);
-            mUnk_23ec->func_ov027_020e3770(2, 79);
-            mUnk_23f0->func_ov027_020e6554();
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mBackButton->func_ov027_020e3770(2, 79);
+            mButtons->func_ov027_020e6554();
+            SetState(1);
             return;
         case 96:
-            func_ov027_020db608(0, 0);
-            func_ov027_020df474(13);
+            RequestAction(0, 0);
+            SetState(13);
             return;
         case 97:
-            func_ov027_020de150(156);
-            mUnk_2404->func_ov027_020e2260();
-            mUnk_23f8->func_ov027_020e2ae8(0);
-            mUnk_23f4->func_ov027_020e2c8c(39);
+            StartSeqArcWrapper(156);
+            mBanner->StartScroll();
+            mTitle->func_ov027_020e2ae8(0);
+            mMessageWindow->func_ov027_020e2c8c(39);
             return;
         case 98:
-            func_ov027_020df73c(0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23f4->func_ov027_020e2c8c(40);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mBackButton->func_ov027_020e381c();
+            mMessageWindow->func_ov027_020e2c8c(40);
             return;
         case 99:
         case 100:
@@ -841,95 +842,95 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 108:
         case 109:
         case 110:
-            mUnk_2404->func_ov027_020e22a0();
-            mUnk_2448 = a - 99;
-            func_ov027_020df474(14);
+            mBanner->RequestStop();
+            mMissionIndex = action - 99;
+            SetState(14);
             return;
         case 111:
-            func_ov027_020de15c(156);
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f4->func_ov027_020e2c8c(mUnk_2448 + 41);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            StopSeqArcWrapper(156);
+            mBanner->StopScroll();
+            mMessageWindow->func_ov027_020e2c8c(mMissionIndex + 41);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 112:
         case 113:
-            func_ov027_020de15c(156);
-            func_ov027_020de150(163);
-            func_ov027_020db608(0, 0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df73c(0);
-            if (a == 113) {
-                mUnk_23f4->func_ov027_020e2c8c(54);
+            StopSeqArcWrapper(156);
+            StartSeqArcWrapper(163);
+            RequestAction(0, 0);
+            mBackButton->func_ov027_020e381c();
+            mBanner->StopScroll();
+            mTitle->func_ov027_020e2ae8(1);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            if (action == 113) {
+                mMessageWindow->func_ov027_020e2c8c(54);
             } else {
-                mUnk_23f4->func_ov027_020e2c8c(53);
+                mMessageWindow->func_ov027_020e2c8c(53);
             }
-            func_ov027_020df474(2);
+            SetState(2);
             return;
         case 114:
-            func_ov027_020de15c(156);
-            func_ov027_020de150(163);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2404->func_ov027_020e22c8();
-            mUnk_23f8->func_ov027_020e2b78();
-            func_ov027_020df73c(0);
-            mUnk_23f4->func_ov027_020e2c8c(55);
-            func_ov027_020df474(0);
+            StopSeqArcWrapper(156);
+            StartSeqArcWrapper(163);
+            mBackButton->func_ov027_020e381c();
+            mBanner->StopScroll();
+            mTitle->func_ov027_020e2b78();
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mMessageWindow->func_ov027_020e2c8c(55);
+            SetState(0);
             return;
         case 115:
-            mUnk_23f4->func_ov027_020e2c8c(39);
+            mMessageWindow->func_ov027_020e2c8c(39);
             return;
         case 116:
-            mUnk_23f4->func_ov027_020e2c8c(56);
+            mMessageWindow->func_ov027_020e2c8c(56);
             return;
         case 117: {
-            s32 v[3];
+            s32 entries[3];
 
-            func_ov027_020db608(1, 0);
-            mUnk_2400->func_ov027_020e34d0();
-            func_ov027_020db490(v, mUnk_2400->func_ov027_020e34dc());
-            mUnk_23f0->func_ov027_020e6c10();
-            mUnk_23f0->func_ov027_020e6cf8(v, 1);
-            mUnk_23ec->func_ov027_020e3770(1, 118);
+            RequestAction(1, 0);
+            mPageButtons->func_ov027_020e34d0();
+            ListSlotsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            mButtons->func_ov027_020e6c10();
+            mButtons->func_ov027_020e6cf8(entries, 1);
+            mBackButton->func_ov027_020e3770(1, 118);
             return;
         }
         case 118:
-            func_ov027_020db608(1, 0);
-            mUnk_2400->func_ov027_020e3550();
-            mUnk_23f0->func_ov027_020e6e70();
-            mUnk_23ec->func_ov027_020e3770(1, 9);
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mPageButtons->func_ov027_020e3550();
+            mButtons->func_ov027_020e6e70();
+            mBackButton->func_ov027_020e3770(1, 9);
+            SetState(1);
             return;
         case 119: {
-            s32 v0 = func_ov027_020db514();
-            s32 v1 = mUnk_2400->func_ov027_020e34dc();
+            s32 slotCount = CountListedSlots();
+            s32 slotPage = mPageButtons->func_ov027_020e34dc();
 
-            mUnk_2400->func_ov027_020e34e4(v1 > 0, v1 < (v0 - 1) / 3, 120);
-            func_ov027_020df474(3);
-            func_ov027_020db608(0, 0);
+            mPageButtons->func_ov027_020e34e4(slotPage > 0, slotPage < (slotCount - 1) / 3, 120);
+            SetState(3);
+            RequestAction(0, 0);
             return;
         }
         case 120: {
-            s32 v[3];
+            s32 entries[3];
 
-            mUnk_23f0->func_ov027_020e7060(217, 0);
-            func_ov027_020db490(v, mUnk_2400->func_ov027_020e34dc());
-            mUnk_23f0->func_ov027_020e6cf8(v, 0);
-            mUnk_2400->func_ov027_020e3550();
-            func_ov027_020df474(1);
+            mButtons->func_ov027_020e7060(217, 0);
+            ListSlotsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            mButtons->func_ov027_020e6cf8(entries, 0);
+            mPageButtons->func_ov027_020e3550();
+            SetState(1);
             return;
         }
         case 121:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e72f4();
-            mUnk_23ec->func_ov027_020e3770(1, 122);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e72f4();
+            mBackButton->func_ov027_020e3770(1, 122);
             return;
         case 122:
-            func_ov027_020db608(1, 0);
-            mUnk_23f0->func_ov027_020e74b4();
-            mUnk_23ec->func_ov027_020e3770(1, 9);
+            RequestAction(1, 0);
+            mButtons->func_ov027_020e74b4();
+            mBackButton->func_ov027_020e3770(1, 9);
             return;
         case 123:
         case 124:
@@ -938,34 +939,34 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 127:
         case 128:
         case 129: {
-            UnkStruct_ov027_020e3984 *v0;
-            s32 v1;
+            RangerNetButton *button;
+            s32 messageIndex;
 
-            func_ov027_020db608(1, 0);
-            mUnk_2400->func_ov027_020e3550();
-            if (func_ov027_020db0c4(a - 123) && a != 129) {
-                if (a >= 126) {
-                    mUnk_23f0->func_ov027_020e7710(a);
+            RequestAction(1, 0);
+            mPageButtons->func_ov027_020e3550();
+            if (IsSlotUnlocked(action - 123) && action != 129) {
+                if (action >= 126) {
+                    mButtons->func_ov027_020e7710(action);
                 } else {
-                    mUnk_23f0->func_ov027_020e7060(a, 1);
+                    mButtons->func_ov027_020e7060(action, 1);
                 }
-                func_ov027_020df474(1);
+                SetState(1);
                 return;
             }
-            v0 = mUnk_23f0->func_ov027_020e551c();
-            if (v0 != NULL) {
-                v0->func_ov027_020e42c0(0);
+            button = mButtons->func_ov027_020e551c();
+            if (button != NULL) {
+                button->func_ov027_020e42c0(0);
             }
-            v1 = 59;
-            if (a == 123) {
-                v1 = 58;
-            } else if (a == 129) {
-                v1 = 60;
+            messageIndex = 59;
+            if (action == 123) {
+                messageIndex = 58;
+            } else if (action == 129) {
+                messageIndex = 60;
             }
-            mUnk_23f4->func_ov027_020e2c8c(v1);
-            mUnk_23f0->func_ov027_020e5564(a);
-            mUnk_2458 = a < 126 || a > 128;
-            func_ov027_020df474(16);
+            mMessageWindow->func_ov027_020e2c8c(messageIndex);
+            mButtons->func_ov027_020e5564(action);
+            mReturnsToPages = action < 126 || action > 128;
+            SetState(16);
             return;
         }
         case 130:
@@ -974,14 +975,14 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 133:
         case 134:
         case 135: {
-            s32 v0;
+            s32 slot;
 
-            mUnk_23f4->func_ov027_020e2c8c(57);
-            v0 = a - 130;
-            mUnk_23fc->func_ov027_020e26ac(v0 + 136, v0 + 148);
-            mUnk_23ec->func_ov027_020e3770(1, v0 + 148);
-            mUnk_2410->func_ov027_020e8598(v0);
-            func_ov027_020df474(4);
+            mMessageWindow->func_ov027_020e2c8c(57);
+            slot = action - 130;
+            mPrompt->Show(slot + 136, slot + 148);
+            mBackButton->func_ov027_020e3770(1, slot + 148);
+            mInfoPanel->func_ov027_020e8598(slot);
+            SetState(4);
             return;
         }
         case 136:
@@ -990,12 +991,12 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 139:
         case 140:
         case 141:
-            func_ov027_020db608(1, 0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23fc->func_ov027_020e27ac();
-            mUnk_244c = a - 136;
+            RequestAction(1, 0);
+            mBackButton->func_ov027_020e381c();
+            mPrompt->Hide();
+            mSlotIndex = action - 136;
             gBackupSlotBuffer.ResetState();
-            func_ov027_020df474(17);
+            SetState(17);
             return;
         case 142:
         case 143:
@@ -1003,7 +1004,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 145:
         case 146:
         case 147:
-            gSaveData.GetSaveValue_inline()->mChapter = a - 97;
+            gSaveData.GetSaveValue_inline()->mChapter = action - 97;
             func_v27(SCENE_ID_DOWNLOAD_MISSION_START);
             return;
         case 148:
@@ -1012,21 +1013,21 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 151:
         case 152:
         case 153:
-            func_ov027_020db608(1, 0);
-            if (a >= 151) {
-                mUnk_23f0->func_ov027_020e7884(a);
-                mUnk_23ec->func_ov027_020e3770(1, 122);
+            RequestAction(1, 0);
+            if (action >= 151) {
+                mButtons->func_ov027_020e7884(action);
+                mBackButton->func_ov027_020e3770(1, 122);
             } else {
-                s32 v[3];
+                s32 entries[3];
 
-                func_ov027_020db490(v, mUnk_2400->func_ov027_020e34dc());
-                mUnk_23f0->func_ov027_020e71a0(a, v);
-                mUnk_23ec->func_ov027_020e3770(1, 118);
+                ListSlotsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+                mButtons->func_ov027_020e71a0(action, entries);
+                mBackButton->func_ov027_020e3770(1, 118);
             }
-            mUnk_23f4->func_ov027_020e2efc();
-            mUnk_23fc->func_ov027_020e27ac();
-            mUnk_2410->func_ov027_020e8588();
-            func_ov027_020df474(1);
+            mMessageWindow->func_ov027_020e2efc();
+            mPrompt->Hide();
+            mInfoPanel->func_ov027_020e8588();
+            SetState(1);
             return;
         case 154:
         case 155:
@@ -1034,353 +1035,354 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 157:
         case 158:
         case 159:
-            mUnk_244c = a - 154;
-            mUnk_2450 = 180;
+            mSlotIndex = action - 154;
+            mDelayTimer = 180;
             gBackupSlotBuffer.ResetState();
-            func_ov027_020df474(18);
+            SetState(18);
             return;
         case 160:
-            mUnk_2410->func_ov027_020e8588();
-            mUnk_23f4->func_ov027_020e2c8c(63);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            mInfoPanel->func_ov027_020e8588();
+            mMessageWindow->func_ov027_020e2c8c(63);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 161: {
-            s32 v0 = func_ov027_020db5d0();
-            s32 v1 = mUnk_2400->func_ov027_020e34dc();
+            s32 kindCount = CountResultKinds();
+            s32 kindPage = mPageButtons->func_ov027_020e34dc();
 
-            mUnk_2400->func_ov027_020e34e4(v1 > 0, v1 < (v0 - 1) / 3, 162);
-            func_ov027_020df474(3);
-            func_ov027_020db608(0, 0);
+            mPageButtons->func_ov027_020e34e4(kindPage > 0, kindPage < (kindCount - 1) / 3, 162);
+            SetState(3);
+            RequestAction(0, 0);
             return;
         }
         case 162: {
-            s32 v[3];
+            s32 entries[3];
 
-            mUnk_23f0->func_ov027_020e7ea8(217, 0);
-            func_ov027_020db55c(v, mUnk_2400->func_ov027_020e34dc());
-            mUnk_23f0->func_ov027_020e7acc(v, 0);
-            mUnk_2400->func_ov027_020e3550();
-            func_ov027_020df474(1);
+            mButtons->func_ov027_020e7ea8(217, 0);
+            ListResultsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            mButtons->func_ov027_020e7acc(entries, 0);
+            mPageButtons->func_ov027_020e3550();
+            SetState(1);
             return;
         }
         case 163:
         case 164:
         case 165:
         case 166: {
-            UnkStruct_ov027_020e3984 *v0;
+            RangerNetButton *sendButton;
 
-            mUnk_2428 = a - 163;
-            func_ov027_020db608(1, 0);
-            if (func_ov027_020db370(mUnk_2428)) {
-                mUnk_23f0->func_ov027_020e7ea8(a, 1);
-                mUnk_2400->func_ov027_020e3550();
-                func_ov027_020df474(1);
+            mSendKind = action - 163;
+            RequestAction(1, 0);
+            if (HasUnsentResult(mSendKind)) {
+                mButtons->func_ov027_020e7ea8(action, 1);
+                mPageButtons->func_ov027_020e3550();
+                SetState(1);
                 return;
             }
-            v0 = mUnk_23f0->func_ov027_020e551c();
-            if (v0 != NULL) {
-                v0->func_ov027_020e42c0(0);
+            sendButton = mButtons->func_ov027_020e551c();
+            if (sendButton != NULL) {
+                sendButton->func_ov027_020e42c0(0);
             }
-            mUnk_23f4->func_ov027_020e2c8c(64);
-            mUnk_23f0->func_ov027_020e5564(a);
-            func_ov027_020df474(19);
+            mMessageWindow->func_ov027_020e2c8c(64);
+            mButtons->func_ov027_020e5564(action);
+            SetState(19);
             return;
         }
         case 167:
         case 168:
         case 169:
         case 170: {
-            s32 v0;
+            s32 variant;
 
-            mUnk_23ec->func_ov027_020e3770(1, mUnk_2428 + 171);
-            mUnk_23f4->func_ov027_020e2c8c(mUnk_2428 + 65);
-            mUnk_240c->func_ov027_020e82c8(0, mUnk_2428 + 175, 1);
-            v0 = 0;
-            if (mUnk_2428 == 3) {
-                v0 = func_ov027_020db43c();
+            mBackButton->func_ov027_020e3770(1, mSendKind + 171);
+            mMessageWindow->func_ov027_020e2c8c(mSendKind + 65);
+            mConfirmButton->func_ov027_020e82c8(0, mSendKind + 175, 1);
+            variant = 0;
+            if (mSendKind == 3) {
+                variant = GetResultVariant();
             }
-            mUnk_2410->func_ov027_020e86f4(mUnk_2428 + v0);
-            func_ov027_020df474(20);
+            mInfoPanel->func_ov027_020e86f4(mSendKind + variant);
+            SetState(20);
             return;
         }
         case 171:
         case 172:
         case 173:
         case 174: {
-            s32 v[3];
+            s32 entries[3];
 
-            func_ov027_020db608(1, 0);
-            mUnk_23ec->func_ov027_020e3770(1, 10);
-            mUnk_23f4->func_ov027_020e2efc();
-            func_ov027_020db55c(v, mUnk_2400->func_ov027_020e34dc());
-            mUnk_23f0->func_ov027_020e7fe0(a, v);
-            mUnk_240c->func_ov027_020e839c();
-            mUnk_2410->func_ov027_020e8588();
-            func_ov027_020df474(1);
+            RequestAction(1, 0);
+            mBackButton->func_ov027_020e3770(1, 10);
+            mMessageWindow->func_ov027_020e2efc();
+            ListResultsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            mButtons->func_ov027_020e7fe0(action, entries);
+            mConfirmButton->func_ov027_020e839c();
+            mInfoPanel->func_ov027_020e8588();
+            SetState(1);
             return;
         }
         case 175:
-            func_ov027_020de150(56);
-            func_ov027_020db608(0, 0);
+            StartSeqArcWrapper(56);
+            RequestAction(0, 0);
             StartWvr();
-            mUnk_2420->func_ov027_020d74e8(14);
-            func_ov027_020df73c(2);
-            mUnk_240c->func_ov027_020e839c();
-            mUnk_23f4->func_ov027_020e2c8c(69);
-            mUnk_23ec->func_ov027_020e3770(2, 179);
-            mUnk_2408->func_ov027_020e24fc();
-            mUnk_2410->func_ov027_020e8778(0);
-            func_ov027_020df474(21);
+            mWireless->SetState(WIRELESS_STATE_LINK_CONNECT);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_WM);
+            mConfirmButton->func_ov027_020e839c();
+            mMessageWindow->func_ov027_020e2c8c(69);
+            mBackButton->func_ov027_020e3770(2, 179);
+            mWaitAnim->Start();
+            mInfoPanel->func_ov027_020e8778(0);
+            SetState(21);
             return;
         case 176:
         case 177:
         case 178: {
-            s32 v0;
+            s32 fileIndex;
 
-            func_ov027_020de150(56);
-            func_ov027_020db608(0, 0);
+            StartSeqArcWrapper(56);
+            RequestAction(0, 0);
             StartWvr();
-            v0 = a - 176;
-            mUnk_2424->func_ov027_020d80dc(v0);
-            func_ov027_020df73c(2);
-            mUnk_240c->func_ov027_020e839c();
-            mUnk_23f4->func_ov027_020e2c8c(v0 + 70);
-            mUnk_23ec->func_ov027_020e3770(2, v0 + 180);
-            mUnk_2408->func_ov027_020e24fc();
-            mUnk_2410->func_ov027_020e8778(mUnk_2428);
-            func_ov027_020df474(22);
+            fileIndex = action - 176;
+            mSendBinSender->Start(fileIndex);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_WM);
+            mConfirmButton->func_ov027_020e839c();
+            mMessageWindow->func_ov027_020e2c8c(fileIndex + 70);
+            mBackButton->func_ov027_020e3770(2, fileIndex + 180);
+            mWaitAnim->Start();
+            mInfoPanel->func_ov027_020e8778(mSendKind);
+            SetState(22);
             return;
         }
         case 179:
-            func_ov027_020de15c(56);
-            func_ov027_020db608(1, 0);
-            mUnk_2420->func_ov027_020d69a4(183);
+            StopSeqArcWrapper(56);
+            RequestAction(1, 0);
+            mWireless->RequestCancel(183);
             return;
         case 180:
         case 181:
         case 182:
-            func_ov027_020de15c(56);
-            func_ov027_020db608(1, 0);
-            mUnk_2424->func_ov027_020d8100(183);
+            StopSeqArcWrapper(56);
+            RequestAction(1, 0);
+            mSendBinSender->RequestCancel(183);
             return;
         case 183:
-            func_ov027_020db608(0, 0);
-            func_ov027_020df73c(0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2408->func_ov027_020e2528();
-            mUnk_2410->func_ov027_020e8588();
-            mUnk_23f4->func_ov027_020e2c8c(73);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            RequestAction(0, 0);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mBackButton->func_ov027_020e381c();
+            mWaitAnim->Stop();
+            mInfoPanel->func_ov027_020e8588();
+            mMessageWindow->func_ov027_020e2c8c(73);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 184:
         case 185:
-            func_ov027_020de15c(56);
-            func_ov027_020de150(163);
-            func_ov027_020df73c(0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_2408->func_ov027_020e2528();
-            mUnk_2410->func_ov027_020e8588();
-            mUnk_23f4->func_ov027_020e2c8c(75);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            StopSeqArcWrapper(56);
+            StartSeqArcWrapper(163);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mBackButton->func_ov027_020e381c();
+            mWaitAnim->Stop();
+            mInfoPanel->func_ov027_020e8588();
+            mMessageWindow->func_ov027_020e2c8c(75);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 186:
-            func_ov027_020de15c(56);
-            func_ov027_020de150(57);
-            mUnk_2408->func_ov027_020e2528();
-            mUnk_23ec->func_ov027_020e3770(2, mUnk_2428 + 187);
-            if (mUnk_2428 == 0) {
-                mUnk_23f4->func_ov027_020e2c8c(74);
-                mUnk_23f8->func_ov027_020e2ae8(2);
-                func_ov027_020df890(3600, mUnk_2428 + 187);
-                func_ov027_020df474(23);
+            StopSeqArcWrapper(56);
+            StartSeqArcWrapper(57);
+            mWaitAnim->Stop();
+            mBackButton->func_ov027_020e3770(2, mSendKind + 187);
+            if (mSendKind == 0) {
+                mMessageWindow->func_ov027_020e2c8c(74);
+                mTitle->func_ov027_020e2ae8(2);
+                StartIdleTimeout(3600, mSendKind + 187);
+                SetState(23);
                 return;
             }
-            func_ov027_020db65c(196);
+            RunAction(196);
             return;
         case 187:
-            func_ov027_020db608(1, 0);
-            mUnk_2420->func_ov027_020d69a4(191);
-            mUnk_23f8->func_ov027_020e2b78();
-            func_ov027_020df474(21);
+            RequestAction(1, 0);
+            mWireless->RequestCancel(191);
+            mTitle->func_ov027_020e2b78();
+            SetState(21);
             return;
         case 188:
         case 189:
         case 190:
-            func_ov027_020db608(1, 0);
-            mUnk_2424->func_ov027_020d8100(191);
-            mUnk_23f8->func_ov027_020e2b78();
-            func_ov027_020df474(22);
+            RequestAction(1, 0);
+            mSendBinSender->RequestCancel(191);
+            mTitle->func_ov027_020e2b78();
+            SetState(22);
             return;
         case 191:
-            func_ov027_020de15c(156);
-            func_ov027_020de150(163);
-            func_ov027_020db608(0, 0);
-            func_ov027_020df73c(0);
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23fc->func_ov027_020e27ac();
-            mUnk_240c->func_ov027_020e839c();
-            mUnk_2410->func_ov027_020e8588();
-            mUnk_23f4->func_ov027_020e2c8c(76);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            StopSeqArcWrapper(156);
+            StartSeqArcWrapper(163);
+            RequestAction(0, 0);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mBackButton->func_ov027_020e381c();
+            mPrompt->Hide();
+            mConfirmButton->func_ov027_020e839c();
+            mInfoPanel->func_ov027_020e8588();
+            mMessageWindow->func_ov027_020e2c8c(76);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 192:
-            mUnk_2420->func_ov027_020d69d4();
-            func_ov027_020df8b0();
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_23f4->func_ov027_020e2efc();
-            func_ov027_020df474(21);
+            mWireless->ClearWaiting();
+            StopIdleTimeout();
+            mTitle->func_ov027_020e2b78();
+            mMessageWindow->func_ov027_020e2efc();
+            SetState(21);
             return;
         case 193:
         case 194:
         case 195:
-            mUnk_2424->func_ov027_020d86f4();
-            func_ov027_020df8b0();
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_23f4->func_ov027_020e2efc();
-            func_ov027_020df474(22);
+            mSendBinSender->ClearWaiting();
+            StopIdleTimeout();
+            mTitle->func_ov027_020e2b78();
+            mMessageWindow->func_ov027_020e2efc();
+            SetState(22);
             return;
         case 196: {
-            s32 v0;
+            s32 infoVariant;
 
-            func_ov027_020df890(3600, mUnk_2428 + 187);
-            if (mUnk_2428 == 0) {
-                mUnk_23f4->func_ov027_020e2e80(mUnk_2420->func_ov027_020d752c(), mUnk_2420->func_ov027_020d751c(),
-                                               mUnk_2420->func_ov027_020d7524(), 0);
+            StartIdleTimeout(3600, mSendKind + 187);
+            if (mSendKind == 0) {
+                mMessageWindow->func_ov027_020e2e80(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
+                                                    mWireless->GetPeerIdHigh(), 0);
             } else {
-                s32 v1 = mUnk_2424->func_ov027_020d8708();
-                char *v2 = mUnk_2424->func_ov027_020d8700();
+                s32 peerNumber = mSendBinSender->GetReceiverNumber();
+                char *peerName = mSendBinSender->GetReceiverName();
 
-                mUnk_23f4->func_ov027_020e2eac(v1, v2, mUnk_2428);
+                mMessageWindow->func_ov027_020e2eac(peerNumber, peerName, mSendKind);
             }
-            mUnk_240c->func_ov027_020e82c8(1, mUnk_2428 + 197, 0);
-            v0 = 0;
-            if (mUnk_2428 == 3) {
-                v0 = func_ov027_020db43c();
+            mConfirmButton->func_ov027_020e82c8(1, mSendKind + 197, 0);
+            infoVariant = 0;
+            if (mSendKind == 3) {
+                infoVariant = GetResultVariant();
             }
-            mUnk_2410->func_ov027_020e8844(mUnk_2428 + v0);
-            func_ov027_020df474(24);
+            mInfoPanel->func_ov027_020e8844(mSendKind + infoVariant);
+            SetState(24);
             return;
         }
         case 197:
-            func_ov027_020df8b0();
-            mUnk_240c->func_ov027_020e839c();
-            mUnk_2420->func_ov027_020d69d4();
-            func_ov027_020df474(21);
+            StopIdleTimeout();
+            mConfirmButton->func_ov027_020e839c();
+            mWireless->ClearWaiting();
+            SetState(21);
             return;
         case 198:
         case 199:
         case 200:
-            func_ov027_020df8b0();
-            mUnk_240c->func_ov027_020e839c();
-            mUnk_2424->func_ov027_020d86f4();
-            func_ov027_020df474(22);
+            StopIdleTimeout();
+            mConfirmButton->func_ov027_020e839c();
+            mSendBinSender->ClearWaiting();
+            SetState(22);
             return;
         case 201:
-            func_ov027_020db608(0, 0);
-            func_ov027_020df890(3600, mUnk_2428 + 187);
-            if (mUnk_2428 == 0) {
-                mUnk_23f4->func_ov027_020e2e80(mUnk_2420->func_ov027_020d752c(), mUnk_2420->func_ov027_020d751c(),
-                                               mUnk_2420->func_ov027_020d7524(), 1);
+            RequestAction(0, 0);
+            StartIdleTimeout(3600, mSendKind + 187);
+            if (mSendKind == 0) {
+                mMessageWindow->func_ov027_020e2e80(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
+                                                    mWireless->GetPeerIdHigh(), 1);
             } else {
-                mUnk_23f4->func_ov027_020e2eac(mUnk_2424->func_ov027_020d8708(), mUnk_2424->func_ov027_020d8700(), 5);
+                mMessageWindow->func_ov027_020e2eac(mSendBinSender->GetReceiverNumber(),
+                                                    mSendBinSender->GetReceiverName(), 5);
             }
-            mUnk_23fc->func_ov027_020e26ac(mUnk_2428 + 202, mUnk_2428 + 187);
-            func_ov027_020df474(25);
+            mPrompt->Show(mSendKind + 202, mSendKind + 187);
+            SetState(25);
             return;
         case 202:
-            func_ov027_020df8b0();
-            mUnk_2420->func_ov027_020d69d4();
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23fc->func_ov027_020e27ac();
-            mUnk_23f4->func_ov027_020e2c8c(77);
-            mUnk_23f8->func_ov027_020e2ae8(0);
-            mUnk_2410->func_ov027_020e8958(mUnk_2420->func_ov027_020d752c(), mUnk_2420->func_ov027_020d751c(),
-                                           mUnk_2420->func_ov027_020d7524());
-            func_ov027_020df474(21);
+            StopIdleTimeout();
+            mWireless->ClearWaiting();
+            mBackButton->func_ov027_020e381c();
+            mPrompt->Hide();
+            mMessageWindow->func_ov027_020e2c8c(77);
+            mTitle->func_ov027_020e2ae8(0);
+            mInfoPanel->func_ov027_020e8958(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
+                                            mWireless->GetPeerIdHigh());
+            SetState(21);
             return;
         case 203:
         case 204:
         case 205:
-            func_ov027_020df8b0();
-            mUnk_2424->func_ov027_020d86f4();
-            mUnk_23ec->func_ov027_020e381c();
-            mUnk_23fc->func_ov027_020e27ac();
-            mUnk_23f4->func_ov027_020e2c8c(77);
-            mUnk_23f8->func_ov027_020e2ae8(0);
-            mUnk_2410->func_ov027_020e89ec(mUnk_2424->func_ov027_020d8708(), mUnk_2424->func_ov027_020d8700());
-            func_ov027_020df474(22);
+            StopIdleTimeout();
+            mSendBinSender->ClearWaiting();
+            mBackButton->func_ov027_020e381c();
+            mPrompt->Hide();
+            mMessageWindow->func_ov027_020e2c8c(77);
+            mTitle->func_ov027_020e2ae8(0);
+            mInfoPanel->func_ov027_020e89ec(mSendBinSender->GetReceiverNumber(), mSendBinSender->GetReceiverName());
+            SetState(22);
             return;
         case 206:
-            func_ov027_020de150(156);
-            mUnk_2404->func_ov027_020e22e4(mUnk_2428);
-            func_ov027_020df474(26);
+            StartSeqArcWrapper(156);
+            mBanner->StartBannerUp(mSendKind);
+            SetState(26);
             return;
         case 207:
-            func_ov027_020de15c(156);
-            if (mUnk_2428 == 0) {
-                mUnk_2420->func_ov027_020d69d4();
-                func_ov027_020df474(21);
+            StopSeqArcWrapper(156);
+            if (mSendKind == 0) {
+                mWireless->ClearWaiting();
+                SetState(21);
                 return;
             }
-            mUnk_2424->func_ov027_020d86f4();
-            func_ov027_020df474(22);
+            mSendBinSender->ClearWaiting();
+            SetState(22);
             return;
         case 208:
-            mUnk_2404->func_ov027_020e2448();
+            mBanner->ClearBanner();
             return;
         case 210:
-            func_ov027_020de150(163);
-            func_ov027_020de150(156);
-            func_ov027_020df73c(0);
-            mUnk_2404->func_ov027_020e2448();
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_23f4->func_ov027_020e2c8c(79);
-            func_ov027_020df474(0);
+            StartSeqArcWrapper(163);
+            StartSeqArcWrapper(156);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mBanner->ClearBanner();
+            mTitle->func_ov027_020e2b78();
+            mMessageWindow->func_ov027_020e2c8c(79);
+            SetState(0);
             return;
         case 209:
-            func_ov027_020de150(163);
-            func_ov027_020de150(156);
-            func_ov027_020df73c(0);
-            mUnk_2404->func_ov027_020e2388(mUnk_2428);
-            mUnk_23f4->func_ov027_020e2efc();
-            mUnk_23f8->func_ov027_020e2b78();
-            mUnk_23f4->func_ov027_020e2c8c(78);
-            func_ov027_020df474(27);
+            StartSeqArcWrapper(163);
+            StartSeqArcWrapper(156);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mBanner->StartBannerDown(mSendKind);
+            mMessageWindow->func_ov027_020e2efc();
+            mTitle->func_ov027_020e2b78();
+            mMessageWindow->func_ov027_020e2c8c(78);
+            SetState(27);
             return;
         case 211:
-            func_ov027_020de15c(156);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            StopSeqArcWrapper(156);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 212:
-            func_ov027_020de150(157);
-            func_ov027_020df73c(0);
-            mUnk_23f4->func_ov027_020e2c8c(80);
-            mUnk_23f8->func_ov027_020e2ae8(1);
-            func_ov027_020df474(2);
+            StartSeqArcWrapper(157);
+            ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+            mMessageWindow->func_ov027_020e2c8c(80);
+            mTitle->func_ov027_020e2ae8(1);
+            SetState(2);
             return;
         case 213:
-            func_ov027_020db608(1, 0);
+            RequestAction(1, 0);
             StopSeq(25);
             gScreenFaders.StartFadeOut(0, 10, 2);
             gScreenFaders.StartFadeOut(1, 10, 2);
-            func_ov027_020df474(7);
+            SetState(7);
             return;
         case 214:
-            mUnk_2418 = 0;
-            mUnk_2414 = new UnkStruct_ov027_020d7db4(this);
-            func_ov027_020df474(8);
+            mIsBroadcastFound = FALSE;
+            mBroadcastSearch = new BroadcastSearch(this);
+            SetState(8);
             return;
         case 215:
-            mUnk_2418 = 1;
+            mIsBroadcastFound = TRUE;
             return;
         case 216:
-            mUnk_23f0->func_ov027_020e5b54();
-            func_ov027_020df474(1);
+            mButtons->func_ov027_020e5b54();
+            SetState(1);
             return;
         case 217:
         case 218:
@@ -1390,49 +1392,49 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
     }
 }
 
-s32 CRangerNetScene::func_ov027_020de078() {
-    return mUnk_2418;
+s32 CRangerNetScene::IsBroadcastFound() {
+    return mIsBroadcastFound;
 }
 
-void CRangerNetScene::func_ov027_020de084(s32 a1) {
-    mUnk_23e8->func_ov027_020e29a4(a1);
+void CRangerNetScene::ShowPromptCursor(s32 isLeft) {
+    mPromptCursor->func_ov027_020e29a4(isLeft);
 }
 
-void CRangerNetScene::func_ov027_020de098() {
-    mUnk_23e8->func_ov027_020e29e0();
+void CRangerNetScene::HidePromptCursor() {
+    mPromptCursor->func_ov027_020e29e0();
 }
 
-void CRangerNetScene::func_ov027_020de0ac() {
-    s32 v1;
-    RangerNetMissionFlags *v2;
+void CRangerNetScene::StartResultSave() {
+    s32 sendKind;
+    RangerNetMissionFlags *flags;
 
-    mUnk_23c4->StartTwoStageSave(0);
-    v1 = mUnk_2428;
-    v2 = &gRangerNetMissionFlags;
-    if (v1 == 3) {
-        v2->SetResultSent(3, 1);
-        v2->SetResultSent(4, 1);
-        v2->SetResultSent(5, 1);
-        v2->SetResultSent(6, 1);
+    mBackupManager->StartTwoStageSave(0);
+    sendKind = mSendKind;
+    flags = &gRangerNetMissionFlags;
+    if (sendKind == 3) {
+        flags->SetResultSent(3, 1);
+        flags->SetResultSent(4, 1);
+        flags->SetResultSent(5, 1);
+        flags->SetResultSent(6, 1);
         return;
     }
-    v2->SetResultSent(v1, 1);
+    flags->SetResultSent(sendKind, 1);
 }
 
-s32 CRangerNetScene::func_ov027_020de128() {
-    return mUnk_23c4->UpdateTwoStageSave();
+s32 CRangerNetScene::UpdateResultSave() {
+    return mBackupManager->UpdateTwoStageSave();
 }
 
-void CRangerNetScene::func_ov027_020de13c() {
-    mUnk_23c4->ContinueTwoStageSave();
+void CRangerNetScene::ContinueResultSave() {
+    mBackupManager->ContinueTwoStageSave();
 }
 
-void CRangerNetScene::func_ov027_020de150(s32 a1) {
-    StartSeqArc(a1);
+void CRangerNetScene::StartSeqArcWrapper(s32 seqArcIndex) {
+    StartSeqArc(seqArcIndex);
 }
 
-void CRangerNetScene::func_ov027_020de15c(s32 a1) {
-    StopSeqArc(a1);
+void CRangerNetScene::StopSeqArcWrapper(s32 seqArcIndex) {
+    StopSeqArc(seqArcIndex);
 }
 
 void CRangerNetScene::func_v15() {
@@ -1475,153 +1477,153 @@ void CRangerNetScene::func_v22() {
     mUnk_2398->FindOrLoad(0x01000041);
     mUnk_10.StartLoadMenu(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
     mUnk_10.StartLoadMenu(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
-    func_ov027_020deae8();
-    func_ov027_020dec10();
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_10.SetButtonPriority(0, v1, 3);
-        mUnk_10.SetButtonPriority(0, v1 + 10, 3);
-        mUnk_10.SetButtonPriority(0, v1 + 14, 3);
-        mUnk_10.SetButtonPriority(0, v1 + 18, 3);
+    InitRangerNetLabels();
+    InitBlendClearAndViewport();
+    for (s32 i = 0; i < 4; i++) {
+        mUnk_10.SetButtonPriority(0, i, 3);
+        mUnk_10.SetButtonPriority(0, i + 10, 3);
+        mUnk_10.SetButtonPriority(0, i + 14, 3);
+        mUnk_10.SetButtonPriority(0, i + 18, 3);
     }
     mUnk_10.SetButtonVisible(0, 25, 0);
-    func_ov027_020df73c(0);
-    struct BackupManager *v2 = new BackupManager(1);
-    mUnk_23c4 = v2;
-    mUnk_23e8 = new UnkStruct_ov027_020e2978();
-    mUnk_23e8->func_ov027_020e2994(&mUnk_10);
-    mUnk_23ec = new UnkStruct_ov027_020e3748();
-    mUnk_23ec->func_ov027_020e3768(this, &mUnk_10);
-    mUnk_23ec->func_ov027_020e3864();
-    mUnk_23f0 = new UnkStruct_ov027_020e537c();
-    mUnk_23f0->func_ov027_020e53f0(this, &mUnk_10, mUnk_2398);
-    mUnk_23f4 = new UnkStruct_ov027_020e2ba8();
-    mUnk_23f4->func_ov027_020e2bf0(this, &mUnk_10, mUnk_2398);
-    mUnk_23f8 = new UnkStruct_ov027_020e2acc();
-    mUnk_23f8->func_ov027_020e2ae0(&mUnk_10, mUnk_2398);
-    mUnk_23fc = new UnkStruct_ov027_020e2634();
-    mUnk_23fc->func_ov027_020e2664(this, &mUnk_10, mUnk_2398);
-    mUnk_2400 = new UnkStruct_ov027_020e3460();
-    mUnk_2400->func_ov027_020e348c(this, &mUnk_10);
-    mUnk_2410 = new UnkStruct_ov027_020e84e0();
-    mUnk_2410->func_ov027_020e84f8(&mUnk_10, mUnk_2398);
-    mUnk_2404 = new UnkStruct_ov027_020e1754();
-    mUnk_2404->func_ov027_020e17ec(this, &mUnk_10);
-    mUnk_2408 = new UnkStruct_ov027_020e24d4();
-    mUnk_2408->func_ov027_020e24ec(&mUnk_10);
-    mUnk_240c = new UnkStruct_ov027_020e8268();
-    mUnk_240c->func_ov027_020e8294(this, &mUnk_10, mUnk_2398);
-    mUnk_241c = new UnkStruct_ov027_020e8de0(this);
-    mUnk_241c->func_ov027_020e92e0();
-    mUnk_2420 = new UnkStruct_ov027_020d68c0(this);
-    mUnk_2424 = new UnkStruct_ov027_020d801c(this, mUnk_2398);
-    s32 v17 = 0;
-    struct BackupSlotBuffer *v16 = &gBackupSlotBuffer;
-    v16->Init();
-    for (u32 v18 = 0; v18 < 7; v18++) {
-        s32 v19 = v16->UpdateHeaderCheck(v18);
-        while (v19 == 0) {
-            v19 = v16->UpdateHeaderCheck(v18);
+    ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
+    struct BackupManager *backupManager = new BackupManager(1);
+    mBackupManager = backupManager;
+    mPromptCursor = new RangerNetPromptCursor();
+    mPromptCursor->func_ov027_020e2994(&mUnk_10);
+    mBackButton = new RangerNetBackButton();
+    mBackButton->func_ov027_020e3768(this, &mUnk_10);
+    mBackButton->func_ov027_020e3864();
+    mButtons = new RangerNetButtonGroup();
+    mButtons->func_ov027_020e53f0(this, &mUnk_10, mUnk_2398);
+    mMessageWindow = new RangerNetMessageWindow();
+    mMessageWindow->func_ov027_020e2bf0(this, &mUnk_10, mUnk_2398);
+    mTitle = new RangerNetTitle();
+    mTitle->func_ov027_020e2ae0(&mUnk_10, mUnk_2398);
+    mPrompt = new RangerNetPrompt();
+    mPrompt->Init(this, &mUnk_10, mUnk_2398);
+    mPageButtons = new RangerNetPageButtons();
+    mPageButtons->func_ov027_020e348c(this, &mUnk_10);
+    mInfoPanel = new RangerNetInfoPanel();
+    mInfoPanel->func_ov027_020e84f8(&mUnk_10, mUnk_2398);
+    mBanner = new RangerNetBanner();
+    mBanner->Init(this, &mUnk_10);
+    mWaitAnim = new RangerNetWaitAnim();
+    mWaitAnim->Init(&mUnk_10);
+    mConfirmButton = new RangerNetConfirmButton();
+    mConfirmButton->func_ov027_020e8294(this, &mUnk_10, mUnk_2398);
+    mMissionDownload = new UnkStruct_ov027_020e8de0(this);
+    mMissionDownload->func_ov027_020e92e0();
+    mWireless = new RangerNetWireless(this);
+    mSendBinSender = new SendBinSender(this, mUnk_2398);
+    s32 checkFailure = 0;
+    struct BackupSlotBuffer *slotBuffer = &gBackupSlotBuffer;
+    slotBuffer->Init();
+    for (u32 slot = 0; slot < 7; slot++) {
+        s32 result = slotBuffer->UpdateHeaderCheck(slot);
+        while (result == 0) {
+            result = slotBuffer->UpdateHeaderCheck(slot);
         }
-        if (v19 == BACKUP_SLOT_RESULT_DONE) {
-            mUnk_242c[v18] = 1;
-        } else if (v19 == BACKUP_SLOT_RESULT_NO_DATA) {
-            mUnk_242c[v18] = 2;
-            v17 = 1;
+        if (result == BACKUP_SLOT_RESULT_DONE) {
+            mSlotStates[slot] = RANGER_NET_SLOT_HAS_DATA;
+        } else if (result == BACKUP_SLOT_RESULT_NO_DATA) {
+            mSlotStates[slot] = RANGER_NET_SLOT_NO_DATA;
+            checkFailure = 1;
             break;
-        } else if (v19 == BACKUP_SLOT_RESULT_BAD_CHECKSUM) {
-            mUnk_242c[v18] = 3;
-            v17 = 2;
+        } else if (result == BACKUP_SLOT_RESULT_BAD_CHECKSUM) {
+            mSlotStates[slot] = RANGER_NET_SLOT_BAD_CHECKSUM;
+            checkFailure = 2;
         } else {
-            mUnk_242c[v18] = 0;
+            mSlotStates[slot] = RANGER_NET_SLOT_UNKNOWN;
         }
     }
-    switch (v17) {
+    switch (checkFailure) {
         case 0:
-            func_ov027_020db608(2, 0);
+            RequestAction(2, 0);
             break;
         case 1:
-            func_ov027_020db608(11, 0);
+            RequestAction(11, 0);
             break;
         case 2:
-            func_ov027_020db608(12, 0);
+            RequestAction(12, 0);
             break;
     }
-    mUnk_246c = 1;
+    mSkipsFirstResetCheck = TRUE;
 }
 
 void CRangerNetScene::func_v23() {
-    struct BackupManager *v1;
+    struct BackupManager *backupManager;
 
     gBackupSlotBuffer.Release();
-    v1 = mUnk_23c4;
-    if (v1 != 0) {
-        delete v1;
-        mUnk_23c4 = 0;
+    backupManager = mBackupManager;
+    if (backupManager != NULL) {
+        delete backupManager;
+        mBackupManager = NULL;
     }
-    if (mUnk_23e8 != 0) {
-        delete mUnk_23e8;
-        mUnk_23e8 = 0;
+    if (mPromptCursor != NULL) {
+        delete mPromptCursor;
+        mPromptCursor = NULL;
     }
-    if (mUnk_23ec != 0) {
-        delete mUnk_23ec;
-        mUnk_23ec = 0;
+    if (mBackButton != NULL) {
+        delete mBackButton;
+        mBackButton = NULL;
     }
-    if (mUnk_23f0 != 0) {
-        delete mUnk_23f0;
-        mUnk_23f0 = 0;
+    if (mButtons != NULL) {
+        delete mButtons;
+        mButtons = NULL;
     }
-    if (mUnk_23f4 != 0) {
-        delete mUnk_23f4;
-        mUnk_23f4 = 0;
+    if (mMessageWindow != NULL) {
+        delete mMessageWindow;
+        mMessageWindow = NULL;
     }
-    if (mUnk_23f8 != 0) {
-        delete mUnk_23f8;
-        mUnk_23f8 = 0;
+    if (mTitle != NULL) {
+        delete mTitle;
+        mTitle = NULL;
     }
-    if (mUnk_23fc != 0) {
-        delete mUnk_23fc;
-        mUnk_23fc = 0;
+    if (mPrompt != NULL) {
+        delete mPrompt;
+        mPrompt = NULL;
     }
-    if (mUnk_2400 != 0) {
-        delete mUnk_2400;
-        mUnk_2400 = 0;
+    if (mPageButtons != NULL) {
+        delete mPageButtons;
+        mPageButtons = NULL;
     }
-    if (mUnk_2404 != 0) {
-        delete mUnk_2404;
-        mUnk_2404 = 0;
+    if (mBanner != NULL) {
+        delete mBanner;
+        mBanner = NULL;
     }
-    if (mUnk_2408 != 0) {
-        delete mUnk_2408;
-        mUnk_2408 = 0;
+    if (mWaitAnim != NULL) {
+        delete mWaitAnim;
+        mWaitAnim = NULL;
     }
-    if (mUnk_240c != 0) {
-        delete mUnk_240c;
-        mUnk_240c = 0;
+    if (mConfirmButton != NULL) {
+        delete mConfirmButton;
+        mConfirmButton = NULL;
     }
-    if (mUnk_2410 != 0) {
-        delete mUnk_2410;
-        mUnk_2410 = 0;
+    if (mInfoPanel != NULL) {
+        delete mInfoPanel;
+        mInfoPanel = NULL;
     }
-    if (mUnk_2414 != 0) {
-        delete mUnk_2414;
-        mUnk_2414 = 0;
+    if (mBroadcastSearch != NULL) {
+        delete mBroadcastSearch;
+        mBroadcastSearch = NULL;
     }
-    if (mUnk_241c != 0) {
-        delete mUnk_241c;
-        mUnk_241c = 0;
+    if (mMissionDownload != NULL) {
+        delete mMissionDownload;
+        mMissionDownload = NULL;
     }
-    if (mUnk_2420 != 0) {
-        delete mUnk_2420;
-        mUnk_2420 = 0;
+    if (mWireless != NULL) {
+        delete mWireless;
+        mWireless = NULL;
     }
-    if (mUnk_2424 != 0) {
-        delete mUnk_2424;
-        mUnk_2424 = 0;
+    if (mSendBinSender != NULL) {
+        delete mSendBinSender;
+        mSendBinSender = NULL;
     }
     TerminateWvr();
 }
 
-void CMultiPlayMenuScene::func_ov027_020deae8() {
+void CMultiPlayMenuScene::InitRangerNetLabels() {
     mUnk_10.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
     mUnk_10.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
     mUnk_10.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
@@ -1631,7 +1633,7 @@ void CMultiPlayMenuScene::func_ov027_020deae8() {
     mUnk_10.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
 }
 
-void CRangerNetScene::func_ov027_020dec10() {
+void CRangerNetScene::InitBlendClearAndViewport() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -1642,62 +1644,62 @@ static inline BOOL func_ov027_020dec64_inline() {
 }
 
 void CRangerNetScene::func_v24() {
-    mUnk_23f4->func_ov027_020e2bf8();
-    if (mUnk_23d0.mUnk_04 != 0) {
-        u32 f;
-        Unkov027_020dec64 *g = &mUnk_23d0.mUnk_08;
-        while (mUnk_23d0.mUnk_04 != 0) {
-            f = mUnk_23d0.mUnk_00;
-            s32 a = g->func_ov027_020dec64_inline(f >> 8)[f & 0xff];
-            mUnk_23d0.func_ov027_020dfe50_inline();
-            func_ov027_020db65c(a);
+    mMessageWindow->func_ov027_020e2bf8();
+    if (mActions.mSize != 0) {
+        u32 head;
+        CircularDeque *blocks = &mActions.mBlocks;
+        while (mActions.mSize != 0) {
+            head = mActions.mStart;
+            s32 action = blocks->func_ov027_020dec64_inline(head >> 8)[head & 0xff];
+            mActions.PopFront_inline();
+            RunAction(action);
         }
     }
-    switch (mUnk_23c8) {
+    switch (mState) {
         case 0:
         case 15:
             break;
         case 1:
-            mUnk_23f0->func_ov027_020e5430();
+            mButtons->func_ov027_020e5430();
             break;
         case 2:
-            if (mUnk_246c != 0) {
-                mUnk_246c = 0;
+            if (mSkipsFirstResetCheck != FALSE) {
+                mSkipsFirstResetCheck = FALSE;
             } else if (func_ov027_020dec64_inline()) {
                 StopSeq(0x19);
                 SetUsesBlackFade(0);
                 RequestReset();
-                func_ov027_020df474(1);
+                SetState(1);
             }
             break;
         case 3:
-            mUnk_2400->func_ov027_020e3600();
+            mPageButtons->func_ov027_020e3600();
             break;
         case 4:
-            mUnk_23fc->func_ov027_020e2840();
+            mPrompt->Update();
             break;
         case 5:
-            if (mUnk_2450 > 0) {
-                mUnk_2450--;
+            if (mDelayTimer > 0) {
+                mDelayTimer--;
             } else {
-                mUnk_2450 = 0;
-                func_ov027_020db608(mUnk_2454, 0);
-                func_ov027_020df474(1);
+                mDelayTimer = 0;
+                RequestAction(mDelayedAction, 0);
+                SetState(1);
             }
             break;
         case 6:
-            if (mUnk_244c < 7) {
-                if (mUnk_242c[mUnk_244c] == 3) {
-                    if (gBackupSlotBuffer.UpdateErase(mUnk_244c)) {
-                        mUnk_244c++;
+            if (mSlotIndex < 7) {
+                if (mSlotStates[mSlotIndex] == RANGER_NET_SLOT_BAD_CHECKSUM) {
+                    if (gBackupSlotBuffer.UpdateErase(mSlotIndex)) {
+                        mSlotIndex++;
                     } else {
-                        mUnk_2450--;
+                        mDelayTimer--;
                     }
                 } else {
-                    mUnk_244c++;
+                    mSlotIndex++;
                 }
             } else {
-                func_ov027_020df874(mUnk_2450, 0xd);
+                StartDelayedAction(mDelayTimer, 0xd);
             }
             break;
         case 7:
@@ -1708,235 +1710,235 @@ void CRangerNetScene::func_v24() {
                 TP_CheckError(4);
                 StartWvr();
                 OS_InitAlarm();
-                OSIrqMask b = reg_OS_IE;
+                OSIrqMask irqMask = reg_OS_IE;
                 OS_SetIrqMask(0);
                 RunMainLoopWithBuffer(&data_ov004_022b32c4);
-                OS_SetIrqMask(b);
-                u16 c = reg_OS_IME;
+                OS_SetIrqMask(irqMask);
+                u16 ime = reg_OS_IME;
                 reg_OS_IME = 1;
                 SetPowerManageMode(POWER_MANAGE_SLEEP);
                 StopDmaSendPxiThenWaitForReset(0);
             }
             break;
         case 8:
-            if (mUnk_2414->func_ov027_020d7e38() == 0) {
-                func_ov027_020db608(0xd8, 0);
-                if (mUnk_2414) {
-                    delete mUnk_2414;
-                    mUnk_2414 = NULL;
+            if (mBroadcastSearch->Update() == 0) {
+                RequestAction(0xd8, 0);
+                if (mBroadcastSearch) {
+                    delete mBroadcastSearch;
+                    mBroadcastSearch = NULL;
                 }
             }
             break;
         case 9:
-            mUnk_241c->func_ov027_020e8e48();
+            mMissionDownload->func_ov027_020e8e48();
             break;
         case 10:
-            mUnk_241c->func_ov027_020e8e48();
-            mUnk_2400->func_ov027_020e3600();
+            mMissionDownload->func_ov027_020e8e48();
+            mPageButtons->func_ov027_020e3600();
             break;
         case 11:
-            mUnk_241c->func_ov027_020e8e48();
-            mUnk_23fc->func_ov027_020e2840();
+            mMissionDownload->func_ov027_020e8e48();
+            mPrompt->Update();
             break;
         case 12:
-            if (mUnk_2404->func_ov027_020e22b0()) {
-                func_ov027_020df474(9);
+            if (mBanner->IsStopAnimDone()) {
+                SetState(9);
             }
             break;
         case 13:
-            func_ov027_020df8f4();
+            UpdateWireless();
             break;
         case 14:
-            if (mUnk_2404->func_ov027_020e22b0()) {
-                func_ov027_020db608(0x6f, 0);
+            if (mBanner->IsStopAnimDone()) {
+                RequestAction(0x6f, 0);
             }
             break;
         case 16:
             if (func_ov027_020dec64_inline()) {
-                UnkStruct_ov027_020e3984 *d = mUnk_23f0->func_ov027_020e551c();
-                if (d) {
-                    d->func_ov027_020e42c0(d->func_ov027_020e3bec() - 0x61);
+                RangerNetButton *button = mButtons->func_ov027_020e551c();
+                if (button) {
+                    button->func_ov027_020e42c0(button->func_ov027_020e3bec() - 0x61);
                 }
-                mUnk_23f4->func_ov027_020e2efc();
-                if (mUnk_2458) {
-                    func_ov027_020db608(0x77, 0);
+                mMessageWindow->func_ov027_020e2efc();
+                if (mReturnsToPages) {
+                    RequestAction(0x77, 0);
                 } else {
-                    func_ov027_020df474(1);
-                    func_ov027_020db608(0, 0);
+                    SetState(1);
+                    RequestAction(0, 0);
                 }
             }
             break;
         case 17: {
-            s32 e = gBackupSlotBuffer.UpdateLoad(mUnk_244c);
-            if (e == BACKUP_SLOT_RESULT_DONE) {
-                func_ov027_020db608(mUnk_244c + 0x8e, 0);
-                func_ov027_020df474(1);
-            } else if (e == BACKUP_SLOT_RESULT_NO_DATA) {
-                mUnk_23f4->func_ov027_020e2c8c(0x3d);
-                mUnk_23f8->func_ov027_020e2b78();
-                func_ov027_020df474(0);
-            } else if (e == BACKUP_SLOT_RESULT_ERROR) {
-                mUnk_23f4->func_ov027_020e2c8c(0x3e);
-                mUnk_23f8->func_ov027_020e2ae8(0);
-                func_ov027_020db608(mUnk_244c + 0x9a, 0);
-                func_ov027_020df474(1);
+            s32 loadResult = gBackupSlotBuffer.UpdateLoad(mSlotIndex);
+            if (loadResult == BACKUP_SLOT_RESULT_DONE) {
+                RequestAction(mSlotIndex + 0x8e, 0);
+                SetState(1);
+            } else if (loadResult == BACKUP_SLOT_RESULT_NO_DATA) {
+                mMessageWindow->func_ov027_020e2c8c(0x3d);
+                mTitle->func_ov027_020e2b78();
+                SetState(0);
+            } else if (loadResult == BACKUP_SLOT_RESULT_ERROR) {
+                mMessageWindow->func_ov027_020e2c8c(0x3e);
+                mTitle->func_ov027_020e2ae8(0);
+                RequestAction(mSlotIndex + 0x9a, 0);
+                SetState(1);
             }
             break;
         }
         case 18:
-            if (gBackupSlotBuffer.UpdateErase(mUnk_244c)) {
-                func_ov027_020df874(mUnk_2450, 0xa0);
+            if (gBackupSlotBuffer.UpdateErase(mSlotIndex)) {
+                StartDelayedAction(mDelayTimer, 0xa0);
             } else {
-                mUnk_2450--;
+                mDelayTimer--;
             }
             break;
         case 19:
             if (func_ov027_020dec64_inline()) {
-                UnkStruct_ov027_020e3984 *d = mUnk_23f0->func_ov027_020e551c();
-                if (d) {
-                    d->func_ov027_020e42c0(d->func_ov027_020e3bec() - 0x99);
+                RangerNetButton *sendButton = mButtons->func_ov027_020e551c();
+                if (sendButton) {
+                    sendButton->func_ov027_020e42c0(sendButton->func_ov027_020e3bec() - 0x99);
                 }
-                mUnk_23f4->func_ov027_020e2efc();
-                func_ov027_020df474(3);
-                func_ov027_020db608(0, 0);
+                mMessageWindow->func_ov027_020e2efc();
+                SetState(3);
+                RequestAction(0, 0);
             }
             break;
         case 20:
-            mUnk_240c->func_ov027_020e848c();
+            mConfirmButton->func_ov027_020e848c();
             break;
         case 21:
-            func_ov027_020df8f4();
+            UpdateWireless();
             break;
         case 22:
-            func_ov027_020df908();
+            UpdateSendBinSender();
             break;
         case 23:
-            func_ov027_020df8d0();
+            UpdateSendByKind();
             if (mUnk_10.GetPressedButtonId(1) != 4 && func_ov027_020dec64_inline()) {
-                func_ov027_020db608(mUnk_2428 + 0xc0, 0);
+                RequestAction(mSendKind + 0xc0, 0);
             }
             break;
         case 24:
-            mUnk_240c->func_ov027_020e848c();
-            func_ov027_020df8d0();
+            mConfirmButton->func_ov027_020e848c();
+            UpdateSendByKind();
             break;
         case 25:
-            mUnk_23fc->func_ov027_020e2840();
-            func_ov027_020df8d0();
+            mPrompt->Update();
+            UpdateSendByKind();
             break;
         case 26:
-            if (mUnk_2404->func_ov027_020e242c()) {
-                func_ov027_020db608(0xcf, 0);
+            if (mBanner->IsBannerDone()) {
+                RequestAction(0xcf, 0);
             }
-            func_ov027_020df8d0();
+            UpdateSendByKind();
             break;
         case 27:
-            if (mUnk_2404->func_ov027_020e242c()) {
-                func_ov027_020db608(0xd3, 0);
+            if (mBanner->IsBannerDone()) {
+                RequestAction(0xd3, 0);
             }
             break;
     }
-    if (mUnk_23cc != 0) {
-        if (mUnk_245c != 0 && mUnk_2460 >= mUnk_2464) {
-            func_ov027_020db608(mUnk_2468, 0);
-            func_ov027_020df8b0();
+    if (mIsInputEnabled != FALSE) {
+        if (mIsIdleTimeoutOn != FALSE && mIdleFrames >= mIdleLimit) {
+            RequestAction(mIdleAction, 0);
+            StopIdleTimeout();
         } else {
-            if (mUnk_245c != 0) {
-                mUnk_2460++;
+            if (mIsIdleTimeoutOn != FALSE) {
+                mIdleFrames++;
             }
-            if (func_ov027_020df480() || func_ov027_020df6ac(mUnk_10.GetPressedButtonId(1))) {
-                mUnk_2460 = 0;
+            if (UpdateKeyInput() || OnButtonPressed(mUnk_10.GetPressedButtonId(1))) {
+                mIdleFrames = 0;
             }
         }
     }
-    mUnk_2404->func_ov027_020e1c48();
-    mUnk_2408->func_ov027_020e2544();
+    mBanner->Update();
+    mWaitAnim->Update();
 }
 
 void CRangerNetScene::Draw() {
     CMultiPlayMenuScene::Draw();
-    mUnk_2404->func_ov027_020e21cc();
+    mBanner->Draw();
 }
 
-void CRangerNetScene::func_ov027_020df474(s32 a1) {
-    mUnk_23c8 = a1;
+void CRangerNetScene::SetState(s32 state) {
+    mState = state;
 }
 
-s32 CRangerNetScene::func_ov027_020df480() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CRangerNetScene::UpdateKeyInput() {
+    s32 isHandled;
+    s32 pressed;
+    s32 buttonId;
 
-    v1 = 1;
-    v2 = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (v2 & 2) != 0) {
-        func_ov027_020df6ac(4);
-    } else if ((u16) (v2 & 1) != 0) {
-        v3 = mUnk_23f0->func_ov027_020e55c8();
-        if (v3 != -1) {
-            func_ov027_020df6ac(v3);
-        } else if (mUnk_23fc->func_ov027_020e282c() != 0) {
-            if (mUnk_23e8->func_ov027_020e2aa8() != 0) {
-                mUnk_23fc->func_ov027_020e28a4(0x1f);
+    isHandled = 1;
+    pressed = gKeyInput.GetPadKey()->mPressed;
+    if ((u16) (pressed & 2) != 0) {
+        OnButtonPressed(4);
+    } else if ((u16) (pressed & 1) != 0) {
+        buttonId = mButtons->func_ov027_020e55c8();
+        if (buttonId != -1) {
+            OnButtonPressed(buttonId);
+        } else if (mPrompt->IsShown() != FALSE) {
+            if (mPromptCursor->func_ov027_020e2aa8() != 0) {
+                mPrompt->func_ov027_020e28a4(0x1f);
             } else {
-                mUnk_23fc->func_ov027_020e28a4(0x20);
+                mPrompt->func_ov027_020e28a4(0x20);
             }
-        } else if (mUnk_240c->func_ov027_020e8400() != 0) {
-            mUnk_240c->func_ov027_020e8414(0x23);
+        } else if (mConfirmButton->func_ov027_020e8400() != 0) {
+            mConfirmButton->func_ov027_020e8414(0x23);
         }
-    } else if ((u16) (v2 & 0x20) != 0) {
-        if (mUnk_23fc->func_ov027_020e282c() != 0) {
-            mUnk_23e8->func_ov027_020e2a08();
-        } else if (mUnk_2400->func_ov027_020e35bc() != 0 && mUnk_2400->func_ov027_020e35d0() != 0) {
-            mUnk_2400->func_ov027_020e3654(0x21);
+    } else if ((u16) (pressed & 0x20) != 0) {
+        if (mPrompt->IsShown() != FALSE) {
+            mPromptCursor->func_ov027_020e2a08();
+        } else if (mPageButtons->func_ov027_020e35bc() != 0 && mPageButtons->func_ov027_020e35d0() != 0) {
+            mPageButtons->func_ov027_020e3654(0x21);
         }
-    } else if ((u16) (v2 & 0x10) != 0) {
-        if (mUnk_23fc->func_ov027_020e282c() != 0) {
-            mUnk_23e8->func_ov027_020e2a58();
-        } else if (mUnk_2400->func_ov027_020e35bc() != 0 && mUnk_2400->func_ov027_020e35e8() != 0) {
-            mUnk_2400->func_ov027_020e3654(0x22);
+    } else if ((u16) (pressed & 0x10) != 0) {
+        if (mPrompt->IsShown() != FALSE) {
+            mPromptCursor->func_ov027_020e2a58();
+        } else if (mPageButtons->func_ov027_020e35bc() != 0 && mPageButtons->func_ov027_020e35e8() != 0) {
+            mPageButtons->func_ov027_020e3654(0x22);
         }
-    } else if ((u16) (v2 & 0x40) != 0) {
-        if (mUnk_23f0->func_ov027_020e55e4() != 0) {
-            func_ov027_020de150(0xf2);
+    } else if ((u16) (pressed & 0x40) != 0) {
+        if (mButtons->func_ov027_020e55e4() != 0) {
+            StartSeqArcWrapper(0xf2);
         }
-    } else if ((u16) (v2 & 0x80) != 0) {
-        if (mUnk_23f0->func_ov027_020e5668() != 0) {
-            func_ov027_020de150(0xf2);
+    } else if ((u16) (pressed & 0x80) != 0) {
+        if (mButtons->func_ov027_020e5668() != 0) {
+            StartSeqArcWrapper(0xf2);
         }
     } else {
-        v1 = 0;
+        isHandled = 0;
     }
-    return v1;
+    return isHandled;
 }
 
-s32 CRangerNetScene::func_ov027_020df6ac(s32 a1) {
-    if (mUnk_23ec->func_ov027_020e3898(a1) != 0 || mUnk_23f0->func_ov027_020e549c(a1) != 0 ||
-        mUnk_23fc->func_ov027_020e28a4(a1) != 0 || mUnk_2400->func_ov027_020e3654(a1) != 0 ||
-        mUnk_240c->func_ov027_020e8414(a1) != 0) {
+s32 CRangerNetScene::OnButtonPressed(s32 buttonId) {
+    if (mBackButton->func_ov027_020e3898(buttonId) != 0 || mButtons->func_ov027_020e549c(buttonId) != 0 ||
+        mPrompt->func_ov027_020e28a4(buttonId) != 0 || mPageButtons->func_ov027_020e3654(buttonId) != 0 ||
+        mConfirmButton->func_ov027_020e8414(buttonId) != 0) {
         return 1;
     }
     return 0;
 }
 
-void CRangerNetScene::func_ov027_020df73c(s32 a1) {
-    switch (a1) {
-        case 0:
+void CRangerNetScene::ShowLinkLevelButton(s32 kind) {
+    switch (kind) {
+        case RANGER_NET_LINK_ICON_NONE:
             mUnk_10.SetButtonVisible(0, 0x17, 0);
             mUnk_10.SetButtonVisible(0, 0x18, 0);
             ClearLinkLevelButton();
             break;
-        case 1:
+        case RANGER_NET_LINK_ICON_WCM:
             mUnk_10.SetButtonVisible(0, 0x17, 0);
             mUnk_10.SetButtonVisible(0, 0x18, 1);
             SetLinkLevelButton(0, 0x18, 2);
             break;
-        case 2:
+        case RANGER_NET_LINK_ICON_WM:
             mUnk_10.SetButtonVisible(0, 0x17, 1);
             mUnk_10.SetButtonVisible(0, 0x18, 0);
             SetLinkLevelButton(0, 0x17, 1);
             break;
-        case 3:
+        case RANGER_NET_LINK_ICON_BEACON:
             mUnk_10.SetButtonVisible(0, 0x17, 1);
             mUnk_10.SetButtonVisible(0, 0x18, 0);
             SetLinkLevelButton(0, 0x17, 3);
@@ -1945,165 +1947,162 @@ void CRangerNetScene::func_ov027_020df73c(s32 a1) {
 }
 
 s32 CRangerNetScene::func_v26() {
-    if (mUnk_2420->func_ov027_020d69bc() >= 0) {
+    if (mWireless->GetLinkLevel() >= 0) {
         return;
     }
     WM_GetLinkLevel();
 }
 
-void CRangerNetScene::func_ov027_020df874(s32 a1, s32 a2) {
-    mUnk_2450 = a1;
-    mUnk_2454 = a2;
-    func_ov027_020df474(5);
+void CRangerNetScene::StartDelayedAction(s32 frames, s32 action) {
+    mDelayTimer = frames;
+    mDelayedAction = action;
+    SetState(5);
 }
 
-void CRangerNetScene::func_ov027_020df890(s32 a1, s32 a2) {
-    mUnk_245c = 1;
-    mUnk_2460 = 0;
-    mUnk_2464 = a1;
-    mUnk_2468 = a2;
+void CRangerNetScene::StartIdleTimeout(s32 limit, s32 action) {
+    mIsIdleTimeoutOn = TRUE;
+    mIdleFrames = 0;
+    mIdleLimit = limit;
+    mIdleAction = action;
 }
 
-void CRangerNetScene::func_ov027_020df8b0() {
-    mUnk_245c = 0;
-    mUnk_2460 = 0;
-    mUnk_2464 = 0;
-    mUnk_2468 = 0xd9;
+void CRangerNetScene::StopIdleTimeout() {
+    mIsIdleTimeoutOn = FALSE;
+    mIdleFrames = 0;
+    mIdleLimit = 0;
+    mIdleAction = 0xd9;
 }
 
-void CRangerNetScene::func_ov027_020df8d0() {
-    if (mUnk_2428 == 0) {
-        func_ov027_020df8f4();
+void CRangerNetScene::UpdateSendByKind() {
+    if (mSendKind == 0) {
+        UpdateWireless();
         return;
     }
-    func_ov027_020df908();
+    UpdateSendBinSender();
 }
 
-void CRangerNetScene::func_ov027_020df8f4() {
-    mUnk_2420->func_ov027_020d69e0();
+void CRangerNetScene::UpdateWireless() {
+    mWireless->Update();
 }
 
-void CRangerNetScene::func_ov027_020df908() {
-    mUnk_2424->func_ov027_020d8110();
+void CRangerNetScene::UpdateSendBinSender() {
+    mSendBinSender->Update();
 }
 
-void Unkov027_020dfe50::func_ov027_020df91c(struct Vec2 *a1, struct Unkov027_020df91cC a2) {
-    s32 v1;
-    s32 v2;
+void Deque::PushBack(struct Vec2 *value, struct Unkov027_020df91cC tag) {
+    s32 blockCount;
+    s32 capacity;
 
-    v1 = mUnk_08.mUnk_08;
-    v2 = v1 == 0 ? 0 : v1 - 1 << 8;
-    if (v2 - (mUnk_00 + mUnk_04) == 0) {
-        func_ov027_020df994(1);
+    blockCount = mBlocks.mCount;
+    capacity = blockCount == 0 ? 0 : blockCount - 1 << 8;
+    if (capacity - (mStart + mSize) == 0) {
+        ReserveBack(1);
     }
-    s32 *v3 = func_ov027_020e0ef8(mUnk_04).mUnk_10;
-    if (v3) {
-        *v3 = a1->mX;
+    s32 *element = GetElementRef(mSize).mElement;
+    if (element) {
+        *element = value->mX;
     }
-    mUnk_04 = mUnk_04 + 1;
+    mSize = mSize + 1;
 }
 
-static inline void func_ov027_020df994_inline6(Unkov027_020dec64 *a, const Unkov027_020dec64 *b) {
-    a->func_ov027_020e03e4(
-        a->func_ov027_020dec64_inline3(), func_ov027_020df994_inline4(b->func_ov027_020dec64_inline3()),
-        func_ov027_020df994_inline4(b->func_ov027_020dec64_inline4().func_ov027_020e1298_inline5(-1)),
-        Unkov027_020dfe50C());
+static inline void ReserveBack_inline6(CircularDeque *a, const CircularDeque *b) {
+    a->Insert(a->func_ov027_020dec64_inline3(), ReserveBack_inline4(b->func_ov027_020dec64_inline3()),
+              ReserveBack_inline4(b->func_ov027_020dec64_inline4().Advance_inline5(-1)), DequeTag());
 }
 
 // non-matching: frame, regs, order
-void Unkov027_020dfe50::func_ov027_020df994(u32 a1) {
+void Deque::ReserveBack(u32 a1) {
     u32 v1 = a1 / 0x100 + (a1 % 0x100 ? 1 : 0);
 
-    for (; v1 != 0 && (u32) mUnk_00 >= 0x100; --v1, mUnk_00 -= 0x100) {
-        s32 *v2 = mUnk_08.mUnk_00[mUnk_08.mUnk_04];
-        mUnk_08.func_ov027_020dec64_inline13(Unkov027_020dfe50C());
-        mUnk_08.func_ov027_020dec64_inline12() = v2;
-        mUnk_08.func_ov027_020e00fc(0);
+    for (; v1 != 0 && (u32) mStart >= 0x100; --v1, mStart -= 0x100) {
+        s32 *v2 = mBlocks.mBuffer[mBlocks.mHead];
+        mBlocks.func_ov027_020dec64_inline13(DequeTag());
+        mBlocks.func_ov027_020dec64_inline12() = v2;
+        mBlocks.PushBack(NULL);
     }
     if (v1 == 0) {
         return;
     }
-    if (v1 * 0x100 > func_ov027_020df994_inline() ||
-        (mUnk_08.mUnk_08 == 0 ? 0 : (mUnk_08.mUnk_08 - 1) * 0x100) > func_ov027_020df994_inline() - v1 * 0x100) {
-        func_ov027_020dff90("deque:: length error");
+    if (v1 * 0x100 > ReserveBack_inline() ||
+        (mBlocks.mCount == 0 ? 0 : (mBlocks.mCount - 1) * 0x100) > ReserveBack_inline() - v1 * 0x100) {
+        AbortWithMessage("deque:: length error");
     }
-    u32 v3 = mUnk_08.func_ov027_020dec64_inline5();
-    if (v1 + mUnk_08.mUnk_08 <= v3) {
+    u32 v3 = mBlocks.func_ov027_020dec64_inline5();
+    if (v1 + mBlocks.mCount <= v3) {
         for (; v1 != 0; --v1) {
-            s32 *v4 = func_ov027_020df994_inline2();
-            mUnk_08.func_ov027_020dec64_inline12() = v4;
-            mUnk_08.func_ov027_020e00fc(0);
+            s32 *v4 = ReserveBack_inline2();
+            mBlocks.func_ov027_020dec64_inline12() = v4;
+            mBlocks.PushBack(NULL);
         }
         return;
     }
-    Unkov027_020dfe50 v5;
-    Unkov027_020dec64 &v7 = v5.mUnk_08;
-    v7.func_ov027_020dffa0(
-        func_ov027_020e02bc_inline(mUnk_08.func_ov027_020dec64_inline5() * 2, v1 + mUnk_08.mUnk_08 + 1));
-    v7.func_ov027_020e00fc(0);
+    Deque v5;
+    CircularDeque &v7 = v5.mBlocks;
+    v7.Reserve(MeasureGrownCapacity_inline(mBlocks.func_ov027_020dec64_inline5() * 2, v1 + mBlocks.mCount + 1));
+    v7.PushBack(NULL);
     for (; v1 != 0; --v1) {
-        s32 *v4 = func_ov027_020df994_inline2();
+        s32 *v4 = ReserveBack_inline2();
         v7.func_ov027_020dec64_inline12() = v4;
-        v7.func_ov027_020e00fc(0);
+        v7.PushBack(NULL);
     }
-    if (mUnk_08.mUnk_08 != 0) {
-        func_ov027_020df994_inline6(&v7, &mUnk_08);
+    if (mBlocks.mCount != 0) {
+        ReserveBack_inline6(&v7, &mBlocks);
     }
-    mUnk_08.func_ov027_020dec64_inline14(v7);
-    func_ov027_020df994_inline5(&v7);
-    v5.func_ov027_020e0e5c();
+    mBlocks.func_ov027_020dec64_inline14(v7);
+    ReserveBack_inline5(&v7);
+    v5.Release();
 }
 
-void Unkov027_020dfe50::func_ov027_020dfe50(s32 a1, Unkov027_020dfe50C a2) {
-    u32 v1;
-    u8 *v2;
-    s32 v3;
-    u32 v4;
-    u8 b0;
+void Deque::PopFront(s32 count, DequeTag tag) {
+    u32 start;
+    u8 *discard;
+    s32 head;
+    u32 newStart;
+    u8 discardByte;
 
-    if (a1 == 0) {
+    if (count == 0) {
         return;
     }
-    mUnk_04 = mUnk_04 - a1;
-    v1 = mUnk_00 + a1;
-    mUnk_00 = v1;
-    if (v1 >= 0x200) {
-        v2 = &b0;
+    mSize = mSize - count;
+    start = mStart + count;
+    mStart = start;
+    if (start >= 0x200) {
+        discard = &discardByte;
         do {
-            operator delete(mUnk_08.mUnk_00[mUnk_08.mUnk_04]);
-            *v2 = 0;
-            v3 = mUnk_08.mUnk_04 + 1;
-            mUnk_08.mUnk_04 = v3;
-            if (v3 == mUnk_08.mUnk_0c) {
-                mUnk_08.mUnk_04 = 0;
+            operator delete(mBlocks.mBuffer[mBlocks.mHead]);
+            *discard = 0;
+            head = mBlocks.mHead + 1;
+            mBlocks.mHead = head;
+            if (head == mBlocks.mSlotCount) {
+                mBlocks.mHead = 0;
             }
-            mUnk_08.mUnk_08 = mUnk_08.mUnk_08 - 1;
-            v4 = mUnk_00 - 0x100;
-            mUnk_00 = v4;
-        } while (v4 >= 0x200);
+            mBlocks.mCount = mBlocks.mCount - 1;
+            newStart = mStart - 0x100;
+            mStart = newStart;
+        } while (newStart >= 0x200);
     }
-    if (mUnk_04 == 0) {
-        mUnk_00 = 0x80;
+    if (mSize == 0) {
+        mStart = 0x80;
     }
 }
 
 struct Unkov027_020dfef4Tag {};
 
-static inline void func_ov027_020dfef4_inline(struct Unkov027_020dfef4 *v1, Unkov027_020dfef4Tag v2) {
-    v1->mUnk_04 = 0;
-    struct Unkov027_020dec64 *q = &v1->mUnk_08;
-    if (q->mUnk_08 != 0) {
+static inline void func_ov027_020dfef4_inline(struct ActionQueue *v1, Unkov027_020dfef4Tag v2) {
+    v1->mSize = 0;
+    struct CircularDeque *q = &v1->mBlocks;
+    if (q->mCount != 0) {
         u32 v3 = q->func_ov027_020dec64_inline2();
         s32 **v4;
         s32 **v5;
         s32 **p;
         s32 **v6;
-        v5 = q->mUnk_00;
+        v5 = q->mBuffer;
         v6 = &v5[v3];
-        v4 = &v5[q->mUnk_0c];
-        p = &v5[q->mUnk_04];
+        v4 = &v5[q->mSlotCount];
+        p = &v5[q->mHead];
         while (p != v6) {
-            if (*p != 0) {
+            if (*p != NULL) {
                 operator delete(*p);
             }
             p++;
@@ -2114,555 +2113,556 @@ static inline void func_ov027_020dfef4_inline(struct Unkov027_020dfef4 *v1, Unko
     }
 }
 
-Unkov027_020dfef4::~Unkov027_020dfef4() {
+ActionQueue::~ActionQueue() {
     func_ov027_020dfef4_inline(this, Unkov027_020dfef4Tag());
-    mUnk_08.func_ov027_020e1254();
+    mBlocks.Release();
 }
 
-void func_ov027_020dff90(const char *a0) {
-    printf(a0);
+void AbortWithMessage(const char *message) {
+    printf(message);
     abort();
 }
 
-void Unkov027_020dec64::func_ov027_020dffa0(u32 a1) {
-    if (a1 <= func_ov027_020dec64_inline5()) {
+void CircularDeque::Reserve(u32 capacity) {
+    if (capacity <= func_ov027_020dec64_inline5()) {
         return;
     }
-    Unkov027_020e03e4 v1(&func_ov027_020dec64_inline18());
-    v1.func_ov027_020e0fc8(a1, Unkov027_020dfe50C());
-    v1.func_ov027_020e1154(func_ov027_020dec64_inline3(), func_ov027_020dec64_inline4(), Unkov027_020dfe50C());
-    func_ov027_020dec64_inline17(Unkov027_020dfe50C());
-    func_ov027_020dec64_inline14(v1);
-    v1.func_ov027_020e0f84();
+    CircularDequeBuffer buffer(&func_ov027_020dec64_inline18());
+    buffer.AllocateBuffer(capacity, DequeTag());
+    buffer.AppendRange(func_ov027_020dec64_inline3(), func_ov027_020dec64_inline4(), DequeTag());
+    func_ov027_020dec64_inline17(DequeTag());
+    func_ov027_020dec64_inline14(buffer);
+    buffer.ReleaseTwin();
 }
 
-static inline void func_ov027_020e00fc_inline(Unkov027_020dec64 *a, u32 n,
-                                              Unkov027_020dfe50C b = Unkov027_020dfe50C()) {
-    a->func_ov027_020e0fc8(n, b);
+static inline void PushBack_inline(CircularDeque *a, u32 n, DequeTag b = DequeTag()) {
+    a->AllocateBuffer(n, b);
 }
 
-static inline void func_ov027_020e00fc_inline2(Unkov027_020dec64 *a, u32 n) {
-    func_ov027_020e00fc_inline(a, n);
+static inline void PushBack_inline2(CircularDeque *a, u32 n) {
+    PushBack_inline(a, n);
 }
 
-static inline void func_ov027_020e00fc_inline3(Unkov027_020dec64 *a, Unkov027_020e1298 b, Unkov027_020e1298 c) {
-    a->func_ov027_020e1048(b, c, Unkov027_020dfe50C());
+static inline void PushBack_inline3(CircularDeque *a, CircularDequeIterator b, CircularDequeIterator c) {
+    a->PrependRange(b, c, DequeTag());
 }
 
-static inline void func_ov027_020e00fc_inline4(Unkov027_020dec64 *a) {
-    a->func_ov027_020dec64_inline17(Unkov027_020dfe50C());
+static inline void PushBack_inline4(CircularDeque *a) {
+    a->func_ov027_020dec64_inline17(DequeTag());
 }
 
-void Unkov027_020dec64::func_ov027_020e00fc(s32 *const &a1) {
-    if (mUnk_08 + 1 < mUnk_0c) {
-        s32 **v2 = &mUnk_00[(mUnk_04 + mUnk_08) % mUnk_0c];
-        if (v2) {
-            *v2 = a1;
+void CircularDeque::PushBack(s32 *const &value) {
+    if (mCount + 1 < mSlotCount) {
+        s32 **slot = &mBuffer[(mHead + mCount) % mSlotCount];
+        if (slot) {
+            *slot = value;
         }
-        mUnk_08++;
+        mCount++;
         return;
     }
-    Unkov027_020e03e4 v1(&func_ov027_020dec64_inline18());
-    u32 v3 = func_ov027_020e02bc(1);
-    func_ov027_020e00fc_inline2(&v1, v3);
-    v1.mUnk_04 = mUnk_08;
-    s32 **v2 = &v1.mUnk_00[v1.mUnk_04];
-    if (v2) {
-        *v2 = a1;
+    CircularDequeBuffer buffer(&func_ov027_020dec64_inline18());
+    u32 capacity = MeasureGrownCapacity(1);
+    PushBack_inline2(&buffer, capacity);
+    buffer.mHead = mCount;
+    s32 **newSlot = &buffer.mBuffer[buffer.mHead];
+    if (newSlot) {
+        *newSlot = value;
     }
-    v1.mUnk_08++;
-    func_ov027_020e00fc_inline3(&v1, func_ov027_020dec64_inline3(), func_ov027_020dec64_inline4());
-    func_ov027_020e00fc_inline4(this);
-    func_ov027_020dec64_inline14(v1);
-    v1.func_ov027_020e0f84();
+    buffer.mCount++;
+    PushBack_inline3(&buffer, func_ov027_020dec64_inline3(), func_ov027_020dec64_inline4());
+    PushBack_inline4(this);
+    func_ov027_020dec64_inline14(buffer);
+    buffer.ReleaseTwin();
 }
 
-u32 Unkov027_020dec64::func_ov027_020e02bc(u32 a1) {
-    u32 v1 = func_ov027_020e02bc_inline2();
-    u32 v2 = func_ov027_020dec64_inline5();
+u32 CircularDeque::MeasureGrownCapacity(u32 extra) {
+    u32 maxCount = MeasureGrownCapacity_inline2();
+    u32 capacity = func_ov027_020dec64_inline5();
 
-    if (a1 > v1 - v2) {
-        func_ov027_020e03cc();
+    if (extra > maxCount - capacity) {
+        AbortDequeLength();
     }
-    if (v2 < v1 / 3) {
-        return v2 + func_ov027_020e02bc_inline((v2 + 1) * 3 / 5, a1);
+    if (capacity < maxCount / 3) {
+        return capacity + MeasureGrownCapacity_inline((capacity + 1) * 3 / 5, extra);
     }
-    if (v2 < v1 / 3 * 2) {
-        return v2 + func_ov027_020e02bc_inline((v2 + 1) / 2, a1);
+    if (capacity < maxCount / 3 * 2) {
+        return capacity + MeasureGrownCapacity_inline((capacity + 1) / 2, extra);
     }
-    return v1;
+    return maxCount;
 }
 
-void func_ov027_020e03cc(void) {
+void AbortDequeLength(void) {
     printf("cdeque length error");
     abort();
 }
 
-void Unkov027_020dec64::func_ov027_020e03e4(struct Unkov027_020e1298 a1, struct Unkov027_020e12dc a2,
-                                            struct Unkov027_020e12dc a3, struct Unkov027_020dfe50C a4) {
-    u32 v1 = func_ov027_020e03e4_inline2(a2, a3);
+void CircularDeque::Insert(struct CircularDequeIterator position, struct DequeMoveIterator first,
+                           struct DequeMoveIterator last, struct DequeTag tag) {
+    u32 count = Insert_inline2(first, last);
 
-    if (v1 == 0) {
+    if (count == 0) {
         return;
     }
-    u32 v2 = func_ov027_020e03e4_inline3(a1.mUnk_00, mUnk_00 + mUnk_04, mUnk_0c);
-    u32 v3 = func_ov027_020dec64_inline5();
-    if (v1 <= v3 && mUnk_08 <= v3 - v1) {
-        Unkov027_020e1298 v4(mUnk_00 + mUnk_04, *this);
-        u32 v5 = mUnk_08 - v2;
-        if (v2 < v5) {
-            Unkov027_020e1298 v6 = v4;
-            v4.func_ov027_020e1298(-v1);
-            mUnk_04 = v4.mUnk_00 - mUnk_00;
-            mUnk_08 += v1;
-            if (v2 != 0) {
-                v4 = func_ov027_020e0ce8(v6, v6.func_ov027_020e1298_inline4(v2), v4);
+    u32 offset = Insert_inline3(position.mPtr, mBuffer + mHead, mSlotCount);
+    u32 capacity = func_ov027_020dec64_inline5();
+    if (count <= capacity && mCount <= capacity - count) {
+        CircularDequeIterator end(mBuffer + mHead, *this);
+        u32 tailCount = mCount - offset;
+        if (offset < tailCount) {
+            CircularDequeIterator oldEnd = end;
+            end.Advance(-count);
+            mHead = end.mPtr - mBuffer;
+            mCount += count;
+            if (offset != 0) {
+                end = MoveRange(oldEnd, oldEnd.Advance_inline4(offset), end);
             }
         } else {
-            mUnk_08 += v1;
-            v4 = func_ov027_020dec64_inline4();
-            if (v5 != 0) {
-                v4 = func_ov027_020e0b54(v4.func_ov027_020e1298_inline4(-(v1 + v5)),
-                                         v4.func_ov027_020e1298_inline4(-v1), v4);
+            mCount += count;
+            end = func_ov027_020dec64_inline4();
+            if (tailCount != 0) {
+                end = MoveRangeBackward(end.Advance_inline4(-(count + tailCount)), end.Advance_inline4(-count), end);
             }
-            v4.func_ov027_020e1298(-v1);
+            end.Advance(-count);
         }
-        func_ov027_020e0984(a2, a3, v4);
+        CopyRange(first, last, end);
     } else {
-        Unkov027_020e03e4 v4(&mUnk_0c);
-        u32 v5 = func_ov027_020e02bc(v1);
-        v4.func_ov027_020e0fc8(v5, Unkov027_020dfe50C(Unkov027_020dfe50C()));
-        s32 **v6 = v4.mUnk_00 + v2;
-        v4.mUnk_04 = v2;
-        for (; v1 != 0; --v1, ++v6, ++v4.mUnk_08, a2.mUnk_00.func_ov027_020e1298_inline()) {
-            s32 *v7 = func_ov027_020e0984_inline3(*a2.mUnk_00.mUnk_00);
-            if (v6 != 0) {
-                *v6 = v7;
+        CircularDequeBuffer buffer(&mSlotCount);
+        u32 newCapacity = MeasureGrownCapacity(count);
+        buffer.AllocateBuffer(newCapacity, DequeTag(DequeTag()));
+        s32 **dest = buffer.mBuffer + offset;
+        buffer.mHead = offset;
+        for (; count != 0; --count, ++dest, ++buffer.mCount, first.mBase.Advance_inline()) {
+            s32 *value = CopyRange_inline3(*first.mBase.mPtr);
+            if (dest != NULL) {
+                *dest = value;
             }
         }
-        func_ov027_020e1154_inline(&v4, a1, func_ov027_020dec64_inline4());
-        func_ov027_020e1048_inline(&v4, func_ov027_020dec64_inline3(), a1);
-        func_ov027_020e03e4_inline4(this);
-        func_ov027_020dec64_inline14(v4);
-        v4.func_ov027_020e0f84();
+        AppendRange_inline(&buffer, position, func_ov027_020dec64_inline4());
+        PrependRange_inline(&buffer, func_ov027_020dec64_inline3(), position);
+        Insert_inline4(this);
+        func_ov027_020dec64_inline14(buffer);
+        buffer.ReleaseTwin();
     }
 }
 
-struct Unkov027_020e1298 func_ov027_020e0984(struct Unkov027_020e12dc a1, struct Unkov027_020e12dc a2,
-                                             struct Unkov027_020e1298 a3) {
-    if (a1.mUnk_00.mUnk_00 != a2.mUnk_00.mUnk_00) {
-        s32 v1 = a2.mUnk_00.func_ov027_020e12dc(a1.mUnk_00);
+struct CircularDequeIterator CopyRange(struct DequeMoveIterator first, struct DequeMoveIterator last,
+                                       struct CircularDequeIterator dest) {
+    if (first.mBase.mPtr != last.mBase.mPtr) {
+        s32 remaining = last.mBase.DistanceFrom(first.mBase);
         while (TRUE) {
-            s32 v2 = func_ov027_020e0ce8_inline(v1, a3.mUnk_0c - a3.mUnk_00);
-            Unkov027_020e12dc v3 = a1.func_ov027_020e12dc_inline2(v2);
-            func_ov027_020e0984_inline(a1, v3, a3.mUnk_00);
-            v1 -= v2;
-            a3.func_ov027_020e1298_inline2(v2);
-            if (v1 == 0) {
+            s32 chunk = MoveRange_inline(remaining, dest.mBufferEnd - dest.mPtr);
+            DequeMoveIterator next = first.DistanceFrom_inline2(chunk);
+            CopyRange_inline(first, next, dest.mPtr);
+            remaining -= chunk;
+            dest.Advance_inline2(chunk);
+            if (remaining == 0) {
                 break;
             }
-            a1 = v3;
+            first = next;
         }
     }
-    return a3;
+    return dest;
 }
 
-struct Unkov027_020e1298 func_ov027_020e0b54(struct Unkov027_020e1298 a1, struct Unkov027_020e1298 a2,
-                                             struct Unkov027_020e1298 a3) {
-    while (a1.mUnk_00 != a2.mUnk_00) {
-        a2.func_ov027_020e1298_inline3();
-        a3.func_ov027_020e1298_inline3();
-        s32 v1 = a3.mUnk_00 - (a3.mUnk_00 < a3.mUnk_08 ? a3.mUnk_04 : a3.mUnk_08);
-        s32 v2;
-        if ((a1.mUnk_00 >= a1.mUnk_08) == (a2.mUnk_00 >= a2.mUnk_08)) {
-            v2 = func_ov027_020e0ce8_inline(a2.mUnk_00 - a1.mUnk_00, v1);
+struct CircularDequeIterator MoveRangeBackward(struct CircularDequeIterator first, struct CircularDequeIterator last,
+                                               struct CircularDequeIterator dest) {
+    while (first.mPtr != last.mPtr) {
+        last.Advance_inline3();
+        dest.Advance_inline3();
+        s32 room = dest.mPtr - (dest.mPtr < dest.mHeadPtr ? dest.mBuffer : dest.mHeadPtr);
+        s32 chunk;
+        if ((first.mPtr >= first.mHeadPtr) == (last.mPtr >= last.mHeadPtr)) {
+            chunk = MoveRange_inline(last.mPtr - first.mPtr, room);
         } else {
-            v2 = func_ov027_020e0ce8_inline(a2.mUnk_00 - (a2.mUnk_00 < a2.mUnk_08 ? a2.mUnk_04 : a2.mUnk_08), v1);
+            chunk = MoveRange_inline(last.mPtr - (last.mPtr < last.mHeadPtr ? last.mBuffer : last.mHeadPtr), room);
         }
-        a2.mUnk_00 -= v2;
-        func_ov027_020e0b54_inline(a2.mUnk_00, a2.mUnk_00 + (v2 + 1), a3.mUnk_00 + 1);
-        a3.mUnk_00 -= v2;
+        last.mPtr -= chunk;
+        MoveRangeBackward_inline(last.mPtr, last.mPtr + (chunk + 1), dest.mPtr + 1);
+        dest.mPtr -= chunk;
     }
-    return a3;
+    return dest;
 }
 
-struct Unkov027_020e1298 func_ov027_020e0ce8(struct Unkov027_020e1298 a1, struct Unkov027_020e1298 a2,
-                                             struct Unkov027_020e1298 a3) {
-    while (a1.mUnk_00 != a2.mUnk_00) {
-        s32 v1 = a3.mUnk_0c - a3.mUnk_00;
-        s32 v2;
-        if ((a1.mUnk_00 >= a1.mUnk_08) == (a2.mUnk_00 >= a2.mUnk_08)) {
-            v2 = func_ov027_020e0ce8_inline(a2.mUnk_00 - a1.mUnk_00, v1);
+struct CircularDequeIterator MoveRange(struct CircularDequeIterator first, struct CircularDequeIterator last,
+                                       struct CircularDequeIterator dest) {
+    while (first.mPtr != last.mPtr) {
+        s32 room = dest.mBufferEnd - dest.mPtr;
+        s32 chunk;
+        if ((first.mPtr >= first.mHeadPtr) == (last.mPtr >= last.mHeadPtr)) {
+            chunk = MoveRange_inline(last.mPtr - first.mPtr, room);
         } else {
-            v2 = func_ov027_020e0ce8_inline(a1.mUnk_0c - a1.mUnk_00, v1);
+            chunk = MoveRange_inline(first.mBufferEnd - first.mPtr, room);
         }
-        func_ov027_020e0ce8_inline3(a1.mUnk_00, a1.mUnk_00 + v2, a3.mUnk_00);
-        a1.func_ov027_020e1298_inline2(v2);
-        a3.func_ov027_020e1298_inline2(v2);
+        MoveRange_inline3(first.mPtr, first.mPtr + chunk, dest.mPtr);
+        first.Advance_inline2(chunk);
+        dest.Advance_inline2(chunk);
     }
-    return a3;
+    return dest;
 }
 
-struct Unkov027_020dfe50 *Unkov027_020dfe50::func_ov027_020e0e5c() {
-    func_ov027_020dfe50_inline2(Unkov027_020dfe50C());
-    if (mUnk_08.mUnk_08 != 0) {
-        Unkov027_020e1298 v1 = mUnk_08.func_ov027_020dec64_inline4();
-        Unkov027_020e1298 v2 = mUnk_08.func_ov027_020dec64_inline3();
-        for (; v2.mUnk_00 != v1.mUnk_00; v2.func_ov027_020e1298_inline()) {
-            if (*v2.mUnk_00 != 0) {
-                operator delete(*v2.mUnk_00);
+struct Deque *Deque::Release() {
+    PopFront_inline2(DequeTag());
+    if (mBlocks.mCount != 0) {
+        CircularDequeIterator end = mBlocks.func_ov027_020dec64_inline4();
+        CircularDequeIterator block = mBlocks.func_ov027_020dec64_inline3();
+        for (; block.mPtr != end.mPtr; block.Advance_inline()) {
+            if (*block.mPtr != NULL) {
+                operator delete(*block.mPtr);
             }
         }
     }
-    mUnk_08.func_ov027_020e1254();
+    mBlocks.Release();
     return this;
 }
 
-struct Unkov027_020e0ef8 Unkov027_020dfe50::func_ov027_020e0ef8(s32 a1) {
-    a1 += mUnk_00;
-    Unkov027_020e1298 v1 = mUnk_08.func_ov027_020dec64_inline3().func_ov027_020e1298_inline5((u32) a1 >> 8);
-    Unkov027_020e1298 v2 = v1;
-    s32 *v3 = mUnk_08.mUnk_08 == 0 ? 0 : *v2.mUnk_00;
-    return Unkov027_020e0ef8(v2, v3 + (a1 & 0xff));
+struct DequeElementRef Deque::GetElementRef(s32 index) {
+    index += mStart;
+    CircularDequeIterator found = mBlocks.func_ov027_020dec64_inline3().Advance_inline5((u32) index >> 8);
+    CircularDequeIterator block = found;
+    s32 *data = mBlocks.mCount == 0 ? NULL : *block.mPtr;
+    return DequeElementRef(block, data + (index & 0xff));
 }
 
-struct Unkov027_020dec64 *Unkov027_020dec64::func_ov027_020e0f84() {
-    if (mUnk_00 != 0) {
-        u32 v1 = func_ov027_020dec64_inline6();
-        func_ov027_020dec64_inline7(v1, Unkov027_020dfe50C());
-        operator delete(mUnk_00);
+struct CircularDeque *CircularDeque::ReleaseTwin() {
+    if (mBuffer != NULL) {
+        u32 count = func_ov027_020dec64_inline6();
+        func_ov027_020dec64_inline7(count, DequeTag());
+        operator delete(mBuffer);
     }
     return this;
 }
 
-void Unkov027_020dec64::func_ov027_020e0fc8(u32 a1, struct Unkov027_020dfe50C a2) {
-    s32 **v2;
+void CircularDeque::AllocateBuffer(u32 capacity, struct DequeTag tag) {
+    s32 **slots;
 
-    if (a1 > func_ov027_020e0fc8_inline()) {
-        func_ov027_020e03cc();
+    if (capacity > AllocateBuffer_inline()) {
+        AbortDequeLength();
     }
-    v2 = func_ov027_020e0fc8_inline2(a1 + 1);
-    mUnk_00 = v2;
-    mUnk_0c = a1 + 1;
+    slots = AllocateBuffer_inline2(capacity + 1);
+    mBuffer = slots;
+    mSlotCount = capacity + 1;
 }
 
-const s32 data_ov027_020e9fe8[7] = {0x973, 0x81e, 0x824, 0x7ac, 0x7ad, 0x7ae, 0x7af};
+const s32 gRangerNetBannerActorIds[7] = {0x973, 0x81e, 0x824, 0x7ac, 0x7ad, 0x7ae, 0x7af};
 
-void Unkov027_020dec64::func_ov027_020e1048(const struct Unkov027_020e1298 &a1, const struct Unkov027_020e1298 &a2,
-                                            struct Unkov027_020dfe50C a3) {
-    s32 **v1 = mUnk_00 + mUnk_04;
+void CircularDeque::PrependRange(const struct CircularDequeIterator &first, const struct CircularDequeIterator &last,
+                                 struct DequeTag tag) {
+    s32 **dest = mBuffer + mHead;
 
-    if (a1.mUnk_00 <= a2.mUnk_00) {
-        func_ov027_020e0b54_inline(a1.mUnk_00, a2.mUnk_00, v1);
-        s32 v2 = a2.mUnk_00 - a1.mUnk_00;
-        mUnk_08 += v2;
-        mUnk_04 -= v2;
+    if (first.mPtr <= last.mPtr) {
+        MoveRangeBackward_inline(first.mPtr, last.mPtr, dest);
+        s32 count = last.mPtr - first.mPtr;
+        mCount += count;
+        mHead -= count;
     } else {
-        v1 = func_ov027_020e0b54_inline(a2.mUnk_04, a2.mUnk_00, v1);
-        func_ov027_020e0b54_inline(a1.mUnk_00, a1.mUnk_0c, v1);
-        s32 v2 = (a2.mUnk_00 - a2.mUnk_04) + (a1.mUnk_0c - a1.mUnk_00);
-        mUnk_04 -= v2;
-        mUnk_08 += v2;
+        dest = MoveRangeBackward_inline(last.mBuffer, last.mPtr, dest);
+        MoveRangeBackward_inline(first.mPtr, first.mBufferEnd, dest);
+        s32 wrappedCount = (last.mPtr - last.mBuffer) + (first.mBufferEnd - first.mPtr);
+        mHead -= wrappedCount;
+        mCount += wrappedCount;
     }
 }
 
-void Unkov027_020dec64::func_ov027_020e1154(const struct Unkov027_020e1298 &a1, const struct Unkov027_020e1298 &a2,
-                                            struct Unkov027_020dfe50C a3) {
-    s32 **v1 = mUnk_00 + (mUnk_04 + mUnk_08) % mUnk_0c;
+void CircularDeque::AppendRange(const struct CircularDequeIterator &first, const struct CircularDequeIterator &last,
+                                struct DequeTag tag) {
+    s32 **dest = mBuffer + (mHead + mCount) % mSlotCount;
 
-    if (a1.mUnk_00 <= a2.mUnk_00) {
-        func_ov027_020e0ce8_inline2(a1.mUnk_00, a2.mUnk_00, v1);
-        mUnk_08 += a2.mUnk_00 - a1.mUnk_00;
+    if (first.mPtr <= last.mPtr) {
+        MoveRange_inline2(first.mPtr, last.mPtr, dest);
+        mCount += last.mPtr - first.mPtr;
     } else {
-        v1 = func_ov027_020e0ce8_inline2(a1.mUnk_00, a1.mUnk_0c, v1);
-        func_ov027_020e0ce8_inline2(a2.mUnk_04, a2.mUnk_00, v1);
-        mUnk_08 += (a1.mUnk_0c - a1.mUnk_00) + (a2.mUnk_00 - a2.mUnk_04);
+        dest = MoveRange_inline2(first.mPtr, first.mBufferEnd, dest);
+        MoveRange_inline2(last.mBuffer, last.mPtr, dest);
+        mCount += (first.mBufferEnd - first.mPtr) + (last.mPtr - last.mBuffer);
     }
 }
 
-struct Unkov027_020dec64 *Unkov027_020dec64::func_ov027_020e1254() {
-    if (mUnk_00 != 0) {
-        u32 v1 = func_ov027_020dec64_inline6();
-        func_ov027_020dec64_inline7(v1, Unkov027_020dfe50C());
-        operator delete(mUnk_00);
+struct CircularDeque *CircularDeque::Release() {
+    if (mBuffer != NULL) {
+        u32 count = func_ov027_020dec64_inline6();
+        func_ov027_020dec64_inline7(count, DequeTag());
+        operator delete(mBuffer);
     }
     return this;
 }
 
-struct Unkov027_020e1298 &Unkov027_020e1298::func_ov027_020e1298(s32 a) {
-    s32 v1 = mUnk_0c - mUnk_04;
+struct CircularDequeIterator &CircularDequeIterator::Advance(s32 offset) {
+    s32 size = mBufferEnd - mBuffer;
 
-    a += mUnk_00 - mUnk_04;
-    if (a < 0) {
-        a += v1;
-    } else if (a >= v1) {
-        a -= v1;
+    offset += mPtr - mBuffer;
+    if (offset < 0) {
+        offset += size;
+    } else if (offset >= size) {
+        offset -= size;
     }
-    mUnk_00 = mUnk_04 + a;
+    mPtr = mBuffer + offset;
     return *this;
 }
 
-s32 Unkov027_020e1298::func_ov027_020e12dc(const Unkov027_020e1298 &a) const {
-    s32 **v1 = mUnk_08;
-    s32 v2 = mUnk_00 - a.mUnk_00;
+s32 CircularDequeIterator::DistanceFrom(const CircularDequeIterator &other) const {
+    s32 **headPtr = mHeadPtr;
+    s32 distance = mPtr - other.mPtr;
 
-    if (mUnk_00 >= v1) {
-        if (a.mUnk_00 < v1) {
-            v2 -= mUnk_0c - mUnk_04;
+    if (mPtr >= headPtr) {
+        if (other.mPtr < headPtr) {
+            distance -= mBufferEnd - mBuffer;
         }
-    } else if (a.mUnk_00 >= v1) {
-        v2 += mUnk_0c - mUnk_04;
+    } else if (other.mPtr >= headPtr) {
+        distance += mBufferEnd - mBuffer;
     }
-    return v2;
+    return distance;
 }
 
-static inline s32 func_ov027_020e1350_inline(struct Unkov027_020e16e0 a, struct Unkov027_020e16e0 b) {
-    return b.func_ov027_020e16e0(a);
+static inline s32 AssignRange_inline(struct CircularDequeConstIterator a, struct CircularDequeConstIterator b) {
+    return b.DistanceFrom(a);
 }
 
-static inline s32 func_ov027_020e1350_inline2(struct Unkov027_020e16e0 a, struct Unkov027_020e16e0 b) {
-    return func_ov027_020e1350_inline(a, b);
+static inline s32 AssignRange_inline2(struct CircularDequeConstIterator a, struct CircularDequeConstIterator b) {
+    return AssignRange_inline(a, b);
 }
 
-void Unkov027_020dec64::func_ov027_020e1350(struct Unkov027_020e16e0 a1, const struct Unkov027_020e16e0 &a2,
-                                            struct Unkov027_020dfe50C a3) {
-    s32 v1 = func_ov027_020e1350_inline2(a1, a2);
+void CircularDeque::AssignRange(struct CircularDequeConstIterator first, const struct CircularDequeConstIterator &last,
+                                struct DequeTag tag) {
+    s32 count = AssignRange_inline2(first, last);
 
-    if (v1 == 0) {
+    if (count == 0) {
         return;
     }
-    func_ov027_020e161c(v1, Unkov027_020dfe50C());
-    func_ov027_020e13f0(a1, a2, Unkov027_020dfe50C());
+    AllocateBufferTwin(count, DequeTag());
+    AppendConstRange(first, last, DequeTag());
 }
 
-static inline const s32 &func_ov027_020e13f0_inline(const s32 &a, const s32 &b) {
+static inline const s32 &AppendConstRange_inline(const s32 &a, const s32 &b) {
     return a < b ? a : b;
 }
 
-static inline Unkov027_020e16e0 func_ov027_020e13f0_inline2(const Unkov027_020e16e0 &a, s32 n) {
-    Unkov027_020e16e0 t = a;
-    return t.func_ov027_020e169c(n);
+static inline CircularDequeConstIterator AppendConstRange_inline2(const CircularDequeConstIterator &a, s32 n) {
+    CircularDequeConstIterator t = a;
+    return t.Advance(n);
 }
 
-void Unkov027_020dec64::func_ov027_020e13f0(const struct Unkov027_020e16e0 &a1, const struct Unkov027_020e16e0 &a2,
-                                            struct Unkov027_020dfe50C a3) {
-    const struct Unkov027_020e16e0 *v1;
-    if (mUnk_00 == 0) {
+void CircularDeque::AppendConstRange(const struct CircularDequeConstIterator &sourceFirst,
+                                     const struct CircularDequeConstIterator &sourceLast, struct DequeTag tag) {
+    const struct CircularDequeConstIterator *lastPtr;
+    if (mBuffer == NULL) {
         return;
     }
-    s32 **dst = mUnk_00 + (mUnk_04 + mUnk_08) % mUnk_0c;
-    s32 count = (v1 = &a2)->func_ov027_020e16e0(a1);
-    s32 first = mUnk_00 + mUnk_0c - dst;
-    first = func_ov027_020e13f0_inline(count, first);
-    mUnk_08 += count;
-    func_ov027_020e1568(a1, func_ov027_020e13f0_inline2(a1, first), dst);
+    s32 **dst = mBuffer + (mHead + mCount) % mSlotCount;
+    s32 count = (lastPtr = &sourceLast)->DistanceFrom(sourceFirst);
+    s32 first = mBuffer + mSlotCount - dst;
+    first = AppendConstRange_inline(count, first);
+    mCount += count;
+    CopyConstRange(sourceFirst, AppendConstRange_inline2(sourceFirst, first), dst);
     count -= first;
     if (count == 0) {
         return;
     }
-    func_ov027_020e1568(func_ov027_020e13f0_inline2(a1, first), a2, mUnk_00);
+    CopyConstRange(AppendConstRange_inline2(sourceFirst, first), sourceLast, mBuffer);
 }
 
 // non-matching: frame, regs, sched
-s32 **func_ov027_020e1568(struct Unkov027_020e16e0 a0, struct Unkov027_020e16e0 a1, s32 **a2) {
-    while (a0.mUnk_00 != a1.mUnk_00) {
-        s32 v1 = (a0.mUnk_00 >= a0.mUnk_08) == (a1.mUnk_00 >= a1.mUnk_08) ? a1.mUnk_00 - a0.mUnk_00
-                                                                          : a0.mUnk_0c - a0.mUnk_00;
-        a2 = func_ov027_020e0ce8_inline2(a0.mUnk_00, a0.mUnk_00 + v1, a2);
-        a0.func_ov027_020e16e0_inline2(v1);
+s32 **CopyConstRange(struct CircularDequeConstIterator a0, struct CircularDequeConstIterator a1, s32 **a2) {
+    while (a0.mPtr != a1.mPtr) {
+        s32 v1 = (a0.mPtr >= a0.mHeadPtr) == (a1.mPtr >= a1.mHeadPtr) ? a1.mPtr - a0.mPtr : a0.mBufferEnd - a0.mPtr;
+        a2 = MoveRange_inline2(a0.mPtr, a0.mPtr + v1, a2);
+        a0.DistanceFrom_inline2(v1);
     }
     return a2;
 }
 
-void Unkov027_020dec64::func_ov027_020e161c(u32 a1, struct Unkov027_020dfe50C a2) {
-    s32 **v2;
+void CircularDeque::AllocateBufferTwin(u32 capacity, struct DequeTag tag) {
+    s32 **slots;
 
-    if (a1 > func_ov027_020e02bc_inline2()) {
-        func_ov027_020e03cc();
+    if (capacity > MeasureGrownCapacity_inline2()) {
+        AbortDequeLength();
     }
-    v2 = func_ov027_020e0fc8_inline2(a1 + 1);
-    mUnk_00 = v2;
-    mUnk_0c = a1 + 1;
+    slots = AllocateBuffer_inline2(capacity + 1);
+    mBuffer = slots;
+    mSlotCount = capacity + 1;
 }
 
-struct Unkov027_020e16e0 &Unkov027_020e16e0::func_ov027_020e169c(s32 a) {
-    s32 v1 = mUnk_0c - mUnk_04;
+struct CircularDequeConstIterator &CircularDequeConstIterator::Advance(s32 offset) {
+    s32 size = mBufferEnd - mBuffer;
 
-    a += mUnk_00 - mUnk_04;
-    if (a < 0) {
-        a += v1;
-    } else if (a >= v1) {
-        a -= v1;
+    offset += mPtr - mBuffer;
+    if (offset < 0) {
+        offset += size;
+    } else if (offset >= size) {
+        offset -= size;
     }
-    mUnk_00 = mUnk_04 + a;
+    mPtr = mBuffer + offset;
     return *this;
 }
 
-s32 Unkov027_020e16e0::func_ov027_020e16e0(const Unkov027_020e16e0 &a) const {
-    s32 **v1 = mUnk_08;
-    s32 v2 = mUnk_00 - a.mUnk_00;
+s32 CircularDequeConstIterator::DistanceFrom(const CircularDequeConstIterator &other) const {
+    s32 **headPtr = mHeadPtr;
+    s32 distance = mPtr - other.mPtr;
 
-    if (mUnk_00 >= v1) {
-        if (a.mUnk_00 < v1) {
-            v2 -= mUnk_0c - mUnk_04;
+    if (mPtr >= headPtr) {
+        if (other.mPtr < headPtr) {
+            distance -= mBufferEnd - mBuffer;
         }
-    } else if (a.mUnk_00 >= v1) {
-        v2 += mUnk_0c - mUnk_04;
+    } else if (other.mPtr >= headPtr) {
+        distance += mBufferEnd - mBuffer;
     }
-    return v2;
+    return distance;
 }
 
-UnkStruct_ov027_020e1754::UnkStruct_ov027_020e1754()
-    : mUnk_00(0), mUnk_04(0), mUnk_54(0), mUnk_58(0), mUnk_78(0), mUnk_80(1), mUnk_84(0), mUnk_88(0) {
-    MI_CpuFill8(mUnk_5c, 0, 0x1c);
+RangerNetBanner::RangerNetBanner()
+    : mScene(NULL), mMenuManager(NULL), mScrollActor(NULL), mScrollFrames(0), mBannerActor(NULL), mIsRising(TRUE),
+      mScaleFrames(0), mFlags(0) {
+    MI_CpuFill8(mBannerActors, 0, 0x1c);
 }
 
-UnkStruct_ov027_020e1754::~UnkStruct_ov027_020e1754() {
-    func_ov027_020e1bd4();
+RangerNetBanner::~RangerNetBanner() {
+    Release();
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, MenuManager *a2) {
-    s32 v1;
-    struct ActorData *v2;
+void RangerNetBanner::Init(CRangerNetScene *scene, MenuManager *menuManager) {
+    s32 i;
+    struct ActorData *scrollData;
 
-    mUnk_00 = a1;
-    mUnk_04 = a2;
-    mUnk_08.mPos.mX = 0;
-    mUnk_08.mPos.mY = 0;
-    gRenderer.SetCamera(&mUnk_08);
-    func_ov027_020e2194();
-    mUnk_1c.Init(8);
-    v2 = mUnk_1c.FindOrLoadData(gSaveData.GetSaveValue_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
-    mUnk_54 = new CActor();
-    mUnk_54->SetData(v2, 0);
-    for (v1 = 0; v1 < 7; v1++) {
-        struct ActorData *v3 = mUnk_1c.FindOrLoadData(data_ov027_020e9fe8[v1], 1, 0xd, 0, 0, 0, 0, 0, 0);
-        mUnk_5c[v1] = new CActor();
-        mUnk_5c[v1]->SetData(v3, 0);
+    mScene = scene;
+    mMenuManager = menuManager;
+    mCamera.mPos.mX = 0;
+    mCamera.mPos.mY = 0;
+    gRenderer.SetCamera(&mCamera);
+    ClearScreen();
+    mActorData.Init(8);
+    scrollData =
+        mActorData.FindOrLoadData(gSaveData.GetSaveValue_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
+    mScrollActor = new CActor();
+    mScrollActor->SetData(scrollData, NULL);
+    for (i = 0; i < 7; i++) {
+        struct ActorData *bannerData = mActorData.FindOrLoadData(gRangerNetBannerActorIds[i], 1, 0xd, 0, 0, 0, 0, 0, 0);
+        mBannerActors[i] = new CActor();
+        mBannerActors[i]->SetData(bannerData, NULL);
     }
-    mUnk_04->SetButtonPriority(0, 0x2f, 3);
-    mUnk_04->SetButtonVisible(0, 0x2f, 0);
+    mMenuManager->SetButtonPriority(0, 0x2f, 3);
+    mMenuManager->SetButtonVisible(0, 0x2f, 0);
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e1bd4() {
-    s32 v1;
+void RangerNetBanner::Release() {
+    s32 i;
 
-    mUnk_1c.Release();
-    for (v1 = 0; v1 < 7; v1++) {
-        if (mUnk_5c[v1] != 0) {
-            delete mUnk_5c[v1];
-            mUnk_5c[v1] = 0;
+    mActorData.Release();
+    for (i = 0; i < 7; i++) {
+        if (mBannerActors[i] != NULL) {
+            delete mBannerActors[i];
+            mBannerActors[i] = NULL;
         }
     }
-    if (mUnk_54 == 0) {
+    if (mScrollActor == NULL) {
         return;
     }
-    delete mUnk_54;
-    mUnk_54 = 0;
+    delete mScrollActor;
+    mScrollActor = NULL;
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
-    s32 v1;
-    s32 v2;
+void RangerNetBanner::Update() {
+    s32 x;
+    s32 scale;
 
-    if (func_ov027_020e24ac(1)) {
-        if (func_ov027_020e24ac(2)) {
-            v1 = 140 - mUnk_58 * 280 / 240;
-            mUnk_54->SetPositionXY(v1 << 12, 0);
-            if (func_ov027_020e24ac(4) && v1 >= -100 && v1 <= 0) {
-                func_ov027_020e2498(6);
-                mUnk_00->func_ov027_020de150(0x9d);
-                mUnk_54->SetAnim(0x20, 0);
-                mUnk_54->SetFacingAngle(0x4000);
+    if (HasFlag(RANGER_NET_BANNER_ACTOR_SHOWN)) {
+        if (HasFlag(RANGER_NET_BANNER_ACTOR_MOVING)) {
+            x = 140 - mScrollFrames * 280 / 240;
+            mScrollActor->SetPositionXY(x << 12, 0);
+            if (HasFlag(RANGER_NET_BANNER_STOP_REQUESTED) && x >= -100 && x <= 0) {
+                ClearFlags(RANGER_NET_BANNER_ACTOR_MOVING | RANGER_NET_BANNER_STOP_REQUESTED);
+                mScene->StartSeqArcWrapper(0x9d);
+                mScrollActor->SetAnim(0x20, 0);
+                mScrollActor->SetFacingAngle(0x4000);
             }
-            if (++mUnk_58 >= 240) {
-                mUnk_58 = 0;
+            if (++mScrollFrames >= 240) {
+                mScrollFrames = 0;
             }
         }
-        mUnk_54->Update(1);
+        mScrollActor->Update(1);
     }
-    if (!func_ov027_020e24ac(8)) {
+    if (!HasFlag(RANGER_NET_BANNER_SHOWN)) {
         return;
     }
-    if (func_ov027_020e24ac(0x80)) {
-        if (mUnk_84 >= 60) {
-            mUnk_04->SetButtonScale(0, 0x2f, 0x1000, 0x1000);
-            func_ov027_020e2498(0x80);
-            if (mUnk_80 != 0) {
-                func_ov027_020e2488(0x110);
+    if (HasFlag(RANGER_NET_BANNER_GROWING)) {
+        if (mScaleFrames >= 60) {
+            mMenuManager->SetButtonScale(0, 0x2f, 0x1000, 0x1000);
+            ClearFlags(RANGER_NET_BANNER_GROWING);
+            if (mIsRising != FALSE) {
+                SetFlags(RANGER_NET_BANNER_SCROLL_UP | RANGER_NET_BANNER_PULSE_SHRINKING);
             } else {
-                func_ov027_020e2488(0x120);
+                SetFlags(RANGER_NET_BANNER_SCROLL_DOWN | RANGER_NET_BANNER_PULSE_SHRINKING);
             }
-            mUnk_84 = 0;
+            mScaleFrames = 0;
         } else {
-            v2 = ((s64) (mUnk_84 << 12) << 12) / 0x3c000;
-            if (v2 > 0) {
-                mUnk_04->SetButtonScale(0, 0x2f, v2, 0x1000);
+            scale = ((s64) (mScaleFrames << 12) << 12) / 0x3c000;
+            if (scale > 0) {
+                mMenuManager->SetButtonScale(0, 0x2f, scale, 0x1000);
             }
-            mUnk_84++;
+            mScaleFrames++;
         }
     }
-    if (func_ov027_020e24ac(0x100)) {
-        v2 = ((s64) (0xa000 - (mUnk_84 << 12)) << 12) / 0xa000;
-        v2 = FX_Mul(v2, 0x4cd) + 0xb33;
-        if (v2 <= 0xb33) {
-            mUnk_04->SetButtonScale(0, 0x2f, 0xb33, 0x1000);
-            func_ov027_020e2498(0x100);
-            func_ov027_020e2488(0x200);
-            mUnk_84 = 0;
+    if (HasFlag(RANGER_NET_BANNER_PULSE_SHRINKING)) {
+        scale = ((s64) (0xa000 - (mScaleFrames << 12)) << 12) / 0xa000;
+        scale = FX_Mul(scale, 0x4cd) + 0xb33;
+        if (scale <= 0xb33) {
+            mMenuManager->SetButtonScale(0, 0x2f, 0xb33, 0x1000);
+            ClearFlags(RANGER_NET_BANNER_PULSE_SHRINKING);
+            SetFlags(RANGER_NET_BANNER_PULSE_GROWING);
+            mScaleFrames = 0;
         } else {
-            mUnk_04->SetButtonScale(0, 0x2f, v2, 0x1000);
-            mUnk_84++;
+            mMenuManager->SetButtonScale(0, 0x2f, scale, 0x1000);
+            mScaleFrames++;
         }
-    } else if (func_ov027_020e24ac(0x200)) {
-        v2 = ((s64) (mUnk_84 << 12) << 12) / 0xa000;
-        v2 = FX_Mul(v2, 0x4cd) + 0xb33;
-        if (v2 >= 0x1000) {
-            mUnk_04->SetButtonScale(0, 0x2f, 0x1000, 0x1000);
-            func_ov027_020e2498(0x200);
-            func_ov027_020e2488(0x100);
-            mUnk_84 = 0;
+    } else if (HasFlag(RANGER_NET_BANNER_PULSE_GROWING)) {
+        scale = ((s64) (mScaleFrames << 12) << 12) / 0xa000;
+        scale = FX_Mul(scale, 0x4cd) + 0xb33;
+        if (scale >= 0x1000) {
+            mMenuManager->SetButtonScale(0, 0x2f, 0x1000, 0x1000);
+            ClearFlags(RANGER_NET_BANNER_PULSE_GROWING);
+            SetFlags(RANGER_NET_BANNER_PULSE_SHRINKING);
+            mScaleFrames = 0;
         } else {
-            mUnk_04->SetButtonScale(0, 0x2f, v2, 0x1000);
-            mUnk_84++;
+            mMenuManager->SetButtonScale(0, 0x2f, scale, 0x1000);
+            mScaleFrames++;
         }
     }
-    if (func_ov027_020e24ac(0x400)) {
-        if (mUnk_84 >= 30) {
-            mUnk_04->SetButtonVisible(0, 0x2f, 0);
-            func_ov027_020e2498(0x400);
+    if (HasFlag(RANGER_NET_BANNER_CLOSING)) {
+        if (mScaleFrames >= 30) {
+            mMenuManager->SetButtonVisible(0, 0x2f, 0);
+            ClearFlags(RANGER_NET_BANNER_CLOSING);
         } else {
-            v2 = ((s64) ((30 - mUnk_84) << 12) << 12) / 0x3c000;
-            if (v2 > 0) {
-                mUnk_04->SetButtonScale(0, 0x2f, v2, 0x1000);
+            scale = ((s64) ((30 - mScaleFrames) << 12) << 12) / 0x3c000;
+            if (scale > 0) {
+                mMenuManager->SetButtonScale(0, 0x2f, scale, 0x1000);
             }
-            mUnk_84++;
+            mScaleFrames++;
         }
     }
-    if (func_ov027_020e24ac(0x10)) {
-        mUnk_78->SetPositionXY(0, -(mUnk_7c * 128 / 120) << 12);
-        if (++mUnk_7c >= 120) {
-            mUnk_78->SetPositionXY(0, -0x80000);
-            func_ov027_020e2498(0x310);
-            func_ov027_020e2488(0x400);
-            mUnk_7c = 0;
-            mUnk_84 = 0;
+    if (HasFlag(RANGER_NET_BANNER_SCROLL_UP)) {
+        mBannerActor->SetPositionXY(0, -(mMoveFrames * 128 / 120) << 12);
+        if (++mMoveFrames >= 120) {
+            mBannerActor->SetPositionXY(0, -0x80000);
+            ClearFlags(RANGER_NET_BANNER_SCROLL_UP | RANGER_NET_BANNER_PULSE_SHRINKING |
+                       RANGER_NET_BANNER_PULSE_GROWING);
+            SetFlags(RANGER_NET_BANNER_CLOSING);
+            mMoveFrames = 0;
+            mScaleFrames = 0;
         }
     }
-    if (func_ov027_020e24ac(0x20)) {
-        mUnk_78->SetPositionXY(0, (mUnk_7c * 128 / 120 - 128) << 12);
-        if (++mUnk_7c >= 120) {
-            mUnk_78->SetPositionXY(0, 0);
-            func_ov027_020e2498(0x320);
-            func_ov027_020e2488(0x400);
-            mUnk_7c = 0;
-            mUnk_84 = 0;
+    if (HasFlag(RANGER_NET_BANNER_SCROLL_DOWN)) {
+        mBannerActor->SetPositionXY(0, (mMoveFrames * 128 / 120 - 128) << 12);
+        if (++mMoveFrames >= 120) {
+            mBannerActor->SetPositionXY(0, 0);
+            ClearFlags(RANGER_NET_BANNER_SCROLL_DOWN | RANGER_NET_BANNER_PULSE_SHRINKING |
+                       RANGER_NET_BANNER_PULSE_GROWING);
+            SetFlags(RANGER_NET_BANNER_CLOSING);
+            mMoveFrames = 0;
+            mScaleFrames = 0;
         }
     }
-    mUnk_78->Update(1);
+    mBannerActor->Update(1);
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e2194() {
+void RangerNetBanner::ClearScreen() {
     G3X_Reset();
     gRenderer.Reset();
     gRenderer.SetupMatrices();
@@ -2670,251 +2670,251 @@ void UnkStruct_ov027_020e1754::func_ov027_020e2194() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e21cc() {
-    if (!func_ov027_020e24c0()) {
+void RangerNetBanner::Draw() {
+    if (!HasAnyFlag()) {
         return;
     }
     G3X_Reset();
     ((CRenderer *) ((s32) &gRenderer))->Reset();
     gRenderer.SetupMatrices();
-    if (func_ov027_020e24ac(1)) {
-        mUnk_54->Draw();
+    if (HasFlag(RANGER_NET_BANNER_ACTOR_SHOWN)) {
+        mScrollActor->Draw();
     }
-    if (func_ov027_020e24ac(8)) {
-        mUnk_78->Draw();
+    if (HasFlag(RANGER_NET_BANNER_SHOWN)) {
+        mBannerActor->Draw();
     }
     ((CRenderer *) ((s32) &gRenderer))->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e2260() {
-    func_ov027_020e2488(3);
-    mUnk_54->SetAnim(2, 0);
-    mUnk_54->SetFacingAngle(0x8000);
-    mUnk_58 = 0;
+void RangerNetBanner::StartScroll() {
+    SetFlags(RANGER_NET_BANNER_ACTOR_SHOWN | RANGER_NET_BANNER_ACTOR_MOVING);
+    mScrollActor->SetAnim(2, 0);
+    mScrollActor->SetFacingAngle(0x8000);
+    mScrollFrames = 0;
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e22a0() {
-    func_ov027_020e2488(4);
+void RangerNetBanner::RequestStop() {
+    SetFlags(RANGER_NET_BANNER_STOP_REQUESTED);
 }
 
-s32 UnkStruct_ov027_020e1754::func_ov027_020e22b0() {
-    return mUnk_54->mAnimPlayer.mCommandPos == 0;
+s32 RangerNetBanner::IsStopAnimDone() {
+    return mScrollActor->mAnimPlayer.mCommandPos == NULL;
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e22c8() {
-    func_ov027_020e2498(3);
-    func_ov027_020e2194();
+void RangerNetBanner::StopScroll() {
+    ClearFlags(RANGER_NET_BANNER_ACTOR_SHOWN | RANGER_NET_BANNER_ACTOR_MOVING);
+    ClearScreen();
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e22e4(s32 a1) {
-    s32 v1;
-    CActor *v2;
-    CActor *v3;
+void RangerNetBanner::StartBannerUp(s32 kind) {
+    s32 index;
+    CActor *actor;
+    CActor *shownActor;
 
-    v1 = a1;
-    func_ov027_020e2488(0x88);
-    if (v1 == 3) {
-        v1 += mUnk_00->func_ov027_020db43c();
+    index = kind;
+    SetFlags(RANGER_NET_BANNER_SHOWN | RANGER_NET_BANNER_GROWING);
+    if (index == 3) {
+        index += mScene->GetResultVariant();
     }
-    v2 = mUnk_5c[v1];
-    mUnk_78 = v2;
-    v2->SetAnim(1, 0);
-    v3 = mUnk_78;
-    v3->SetPositionXY(0, 0);
-    mUnk_7c = 0;
-    mUnk_80 = 1;
-    mUnk_04->SetButtonVisible(0, 0x2f, 1);
-    mUnk_04->SetButtonScale(0, 0x2f, 0x32, 0x1000);
-    mUnk_84 = 0;
+    actor = mBannerActors[index];
+    mBannerActor = actor;
+    actor->SetAnim(1, 0);
+    shownActor = mBannerActor;
+    shownActor->SetPositionXY(0, 0);
+    mMoveFrames = 0;
+    mIsRising = TRUE;
+    mMenuManager->SetButtonVisible(0, 0x2f, 1);
+    mMenuManager->SetButtonScale(0, 0x2f, 0x32, 0x1000);
+    mScaleFrames = 0;
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e2388(s32 a1) {
-    s32 v1;
-    CActor *v2;
-    CActor *v3;
+void RangerNetBanner::StartBannerDown(s32 kind) {
+    s32 index;
+    CActor *actor;
+    CActor *shownActor;
 
-    v1 = a1;
-    func_ov027_020e2488(0x88);
-    if (v1 == 3) {
-        v1 += mUnk_00->func_ov027_020db43c();
+    index = kind;
+    SetFlags(RANGER_NET_BANNER_SHOWN | RANGER_NET_BANNER_GROWING);
+    if (index == 3) {
+        index += mScene->GetResultVariant();
     }
-    v2 = mUnk_5c[v1];
-    mUnk_78 = v2;
-    v2->SetAnim(1, 0);
-    v3 = mUnk_78;
-    v3->SetPositionXY(0, -0x80000);
-    mUnk_7c = 0;
-    mUnk_80 = 0;
-    mUnk_04->SetButtonVisible(0, 0x2f, 1);
-    mUnk_04->SetButtonScale(0, 0x2f, 0x32, 0x1000);
-    mUnk_84 = 0;
+    actor = mBannerActors[index];
+    mBannerActor = actor;
+    actor->SetAnim(1, 0);
+    shownActor = mBannerActor;
+    shownActor->SetPositionXY(0, -0x80000);
+    mMoveFrames = 0;
+    mIsRising = FALSE;
+    mMenuManager->SetButtonVisible(0, 0x2f, 1);
+    mMenuManager->SetButtonScale(0, 0x2f, 0x32, 0x1000);
+    mScaleFrames = 0;
 }
 
-s32 UnkStruct_ov027_020e1754::func_ov027_020e242c() {
-    return func_ov027_020e24ac(0x7b0) == 0;
+s32 RangerNetBanner::IsBannerDone() {
+    return HasFlag(RANGER_NET_BANNER_BUSY_FLAGS) == FALSE;
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e2448() {
-    func_ov027_020e2498(0x7b8);
-    mUnk_78 = 0;
-    mUnk_7c = 0;
-    mUnk_84 = 0;
-    mUnk_04->SetButtonVisible(0, 0x2f, 0);
-    func_ov027_020e2194();
+void RangerNetBanner::ClearBanner() {
+    ClearFlags(RANGER_NET_BANNER_ALL_FLAGS);
+    mBannerActor = NULL;
+    mMoveFrames = 0;
+    mScaleFrames = 0;
+    mMenuManager->SetButtonVisible(0, 0x2f, 0);
+    ClearScreen();
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e2488(s32 a1) {
-    mUnk_88 = mUnk_88 | a1;
+void RangerNetBanner::SetFlags(s32 flags) {
+    mFlags = mFlags | flags;
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e2498(s32 a1) {
-    mUnk_88 = mUnk_88 & ~a1;
+void RangerNetBanner::ClearFlags(s32 flags) {
+    mFlags = mFlags & ~flags;
 }
 
-s32 UnkStruct_ov027_020e1754::func_ov027_020e24ac(s32 a1) {
-    return (mUnk_88 & a1) != 0;
+s32 RangerNetBanner::HasFlag(s32 flags) {
+    return (mFlags & flags) != 0;
 }
 
-s32 UnkStruct_ov027_020e1754::func_ov027_020e24c0() {
-    return mUnk_88 != 0;
+s32 RangerNetBanner::HasAnyFlag() {
+    return mFlags != 0;
 }
 
-UnkStruct_ov027_020e24d4::UnkStruct_ov027_020e24d4() {
-    mUnk_00 = 0;
-    mUnk_04 = 5;
-    mUnk_08 = 0;
+RangerNetWaitAnim::RangerNetWaitAnim() {
+    mMenuManager = NULL;
+    mLitIndex = 5;
+    mLitFrames = 0;
 }
 
-UnkStruct_ov027_020e24d4::~UnkStruct_ov027_020e24d4() {}
+RangerNetWaitAnim::~RangerNetWaitAnim() {}
 
-void UnkStruct_ov027_020e24d4::func_ov027_020e24ec(MenuManager *a1) {
-    mUnk_00 = a1;
-    func_ov027_020e2528();
+void RangerNetWaitAnim::Init(MenuManager *menuManager) {
+    mMenuManager = menuManager;
+    Stop();
 }
 
-void UnkStruct_ov027_020e24d4::func_ov027_020e24fc() {
-    func_ov027_020e2584(1);
-    mUnk_08 = 0;
-    mUnk_04 = 3;
-    func_ov027_020e25d4();
+void RangerNetWaitAnim::Start() {
+    SetVisible(1);
+    mLitFrames = 0;
+    mLitIndex = 3;
+    ApplyAnimation();
 }
 
-void UnkStruct_ov027_020e24d4::func_ov027_020e2528() {
-    func_ov027_020e2584(0);
-    mUnk_04 = 5;
+void RangerNetWaitAnim::Stop() {
+    SetVisible(0);
+    mLitIndex = 5;
 }
 
-void UnkStruct_ov027_020e24d4::func_ov027_020e2544() {
-    s32 v1;
+void RangerNetWaitAnim::Update() {
+    s32 frames;
 
-    if (mUnk_04 == 5) {
+    if (mLitIndex == 5) {
         return;
     }
-    v1 = mUnk_08;
-    if (v1 < 0x3c) {
-        mUnk_08 = v1 + 1;
+    frames = mLitFrames;
+    if (frames < 0x3c) {
+        mLitFrames = frames + 1;
         return;
     }
-    mUnk_08 = 0;
-    func_ov027_020e25bc();
-    func_ov027_020e25d4();
+    mLitFrames = 0;
+    Advance();
+    ApplyAnimation();
 }
 
-void UnkStruct_ov027_020e24d4::func_ov027_020e2584(s32 a1) {
-    s32 v1;
+void RangerNetWaitAnim::SetVisible(s32 isVisible) {
+    s32 i;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        mUnk_00->SetButtonVisible(0, v1 + 0x2b, a1);
+    for (i = 0; i < 3; i++) {
+        mMenuManager->SetButtonVisible(0, i + 0x2b, isVisible);
     }
 }
 
-void UnkStruct_ov027_020e24d4::func_ov027_020e25bc() {
-    s32 v1;
+void RangerNetWaitAnim::Advance() {
+    s32 next;
 
-    v1 = mUnk_04 + 1;
-    if (v1 >= 4) {
-        v1 = 0;
+    next = mLitIndex + 1;
+    if (next >= 4) {
+        next = 0;
     }
-    mUnk_04 = v1;
+    mLitIndex = next;
 }
 
-void UnkStruct_ov027_020e24d4::func_ov027_020e25d4() {
-    s32 v1;
+void RangerNetWaitAnim::ApplyAnimation() {
+    s32 i;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        if (mUnk_04 == v1) {
-            mUnk_00->SetButtonAnimation(0, v1 + 0x2b, 0x11);
+    for (i = 0; i < 3; i++) {
+        if (mLitIndex == i) {
+            mMenuManager->SetButtonAnimation(0, i + 0x2b, 0x11);
         } else {
-            mUnk_00->SetButtonAnimation(0, v1 + 0x2b, 0x10);
+            mMenuManager->SetButtonAnimation(0, i + 0x2b, 0x10);
         }
     }
 }
 
-UnkStruct_ov027_020e2634::UnkStruct_ov027_020e2634() {
-    mUnk_00 = 5;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0xd9;
-    mUnk_18 = 0xd9;
+RangerNetPrompt::RangerNetPrompt() {
+    mState = 5;
+    mPressFrames = 0;
+    mScene = NULL;
+    mMenuManager = NULL;
+    mMessageFiles = NULL;
+    mFirstAction = 0xd9;
+    mSecondAction = 0xd9;
 }
 
-UnkStruct_ov027_020e2634::~UnkStruct_ov027_020e2634() {}
+RangerNetPrompt::~RangerNetPrompt() {}
 
-void UnkStruct_ov027_020e2634::func_ov027_020e2664(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
-    mUnk_08 = a1;
-    mUnk_0c = a2;
-    mUnk_10 = a3;
-    mUnk_0c->SetButtonPriority(0, 0x1f, 1);
-    mUnk_0c->SetButtonPriority(0, 0x20, 1);
-    func_ov027_020e27ac();
+void RangerNetPrompt::Init(CRangerNetScene *scene, MenuManager *menuManager, MessageFiles *messageFiles) {
+    mScene = scene;
+    mMenuManager = menuManager;
+    mMessageFiles = messageFiles;
+    mMenuManager->SetButtonPriority(0, 0x1f, 1);
+    mMenuManager->SetButtonPriority(0, 0x20, 1);
+    Hide();
 }
 
-void UnkStruct_ov027_020e2634::func_ov027_020e26ac(s32 a1, s32 a2) {
-    mUnk_14 = a1;
-    mUnk_18 = a2;
-    mUnk_0c->SetButtonVisible(0, 0x1f, 1);
-    mUnk_0c->SetButtonAnimation(0, 0x1f, 6);
-    mUnk_0c->PrintLabelText(0, 0x1a, mUnk_10->GetMessage(0x10000f9, 8), 0x2c, 0, 1, 1, 0);
-    mUnk_0c->SetButtonVisible(0, 0x20, 1);
-    mUnk_0c->SetButtonAnimation(0, 0x20, 8);
-    mUnk_0c->PrintLabelText(0, 0x1a, mUnk_10->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, 0);
-    mUnk_00 = 0;
-    mUnk_08->func_ov027_020de084(0);
+void RangerNetPrompt::Show(s32 firstAction, s32 secondAction) {
+    mFirstAction = firstAction;
+    mSecondAction = secondAction;
+    mMenuManager->SetButtonVisible(0, 0x1f, 1);
+    mMenuManager->SetButtonAnimation(0, 0x1f, 6);
+    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 8), 0x2c, 0, 1, 1, 0);
+    mMenuManager->SetButtonVisible(0, 0x20, 1);
+    mMenuManager->SetButtonAnimation(0, 0x20, 8);
+    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, 0);
+    mState = 0;
+    mScene->ShowPromptCursor(0);
 }
 
-void UnkStruct_ov027_020e2634::func_ov027_020e27ac() {
-    mUnk_0c->SetButtonVisible(0, 0x1f, 0);
-    mUnk_0c->SetButtonAnimation(0, 0x1f, 6);
-    mUnk_0c->SetButtonVisible(0, 0x20, 0);
-    mUnk_0c->SetButtonAnimation(0, 0x20, 8);
-    mUnk_0c->ClearLabel(0, 0x1a, 0);
-    mUnk_00 = 3;
-    mUnk_08->func_ov027_020de098();
+void RangerNetPrompt::Hide() {
+    mMenuManager->SetButtonVisible(0, 0x1f, 0);
+    mMenuManager->SetButtonAnimation(0, 0x1f, 6);
+    mMenuManager->SetButtonVisible(0, 0x20, 0);
+    mMenuManager->SetButtonAnimation(0, 0x20, 8);
+    mMenuManager->ClearLabel(0, 0x1a, 0);
+    mState = 3;
+    mScene->HidePromptCursor();
 }
 
-s32 UnkStruct_ov027_020e2634::func_ov027_020e282c() {
-    return mUnk_00 != 3;
+s32 RangerNetPrompt::IsShown() {
+    return mState != 3;
 }
 
-void UnkStruct_ov027_020e2634::func_ov027_020e2840() {
-    s32 v1;
-    s32 v2;
+void RangerNetPrompt::Update() {
+    s32 state;
+    s32 frames;
 
-    v1 = mUnk_00;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 1:
         case 2:
-            v2 = mUnk_04;
-            if (v2 >= 0x1e) {
-                v1 = v1 == 1 ? mUnk_14 : mUnk_18;
-                mUnk_08->func_ov027_020db608(v1, 0);
-                func_ov027_020e27ac();
+            frames = mPressFrames;
+            if (frames >= 0x1e) {
+                state = state == 1 ? mFirstAction : mSecondAction;
+                mScene->RequestAction(state, 0);
+                Hide();
                 return;
             }
-            mUnk_04 = v2 + 1;
+            mPressFrames = frames + 1;
             break;
         default:
             break;
