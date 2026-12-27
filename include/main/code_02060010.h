@@ -10,9 +10,9 @@ struct Unk0205f25c;
 
 extern class UnkStruct_020bd444 data_020bd444;
 
-void func_02060010(u8 *a0);
+void func_02060010(void *a0);
 void func_020601cc(void *a0);
 void func_020601d0(s32 a0);
-void func_020601d4(s32 *a0, void *a1);
-void func_020601dc(u8 *a0);
+void func_020601d4(class UnkStruct_020601cc *a0, class UnkStruct_02016094 *a1);
+void func_020601dc(class UnkStruct_020601cc *a0);
 void func_0206063c(s32 a0, s32 a1);

@@ -143,7 +143,7 @@ public:
     void func_ov028_020d6bec(s32 a1, s32 a2, s32 a3);
     void func_ov028_020d6cb0(struct Unk020031ac *a1);
     void func_ov028_020d5d20(void *a1);
-    void func_ov028_020d5e64(s32 a1);
+    void func_ov028_020d5e64(void *a1);
     void func_ov028_020d5ebc(void *a1);
     void func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_ov028_020d63a8();

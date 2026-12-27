@@ -59,7 +59,7 @@
 
 CBrowserScene::CBrowserScene() {
     data_020b617c.func_02021d7c();
-    func_020601d4((s32 *) &mUnk_2b98, &mUnk_2c);
+    func_020601d4(&mUnk_2b98, &mUnk_2c);
 }
 
 CBrowserScene::~CBrowserScene() {}
@@ -115,7 +115,7 @@ void CBrowserScene::InitGraphics() {
     func_020094f8(3, 3);
     GX_SetVisiblePlane(0x17);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    func_020601dc((u8 *) &mUnk_2b98);
+    func_020601dc(&mUnk_2b98);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
 }
@@ -820,17 +820,14 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
 }
 
 void CBrowserScene::func_ov008_020d286c() {
-    s32 a0 = (s32) this;
-    s32 v1;
     struct Unk020031ac *v2;
 
-    v1 = a0 + 0x2c;
     while (TRUE) {
-        v2 = ((UnkStruct_02016094 *) (a0 + 0x2c))->func_02017ca0();
+        v2 = mUnk_2c.func_02017ca0();
         if (!v2) {
             break;
         }
-        v1 = ((CBrowserScene *) a0)->func_ov008_020d260c(v2->mUnk_00, v2->mUnk_04);
+        func_ov008_020d260c(v2->mUnk_00, v2->mUnk_04);
         v2->mUnk_00 = -1;
         v2->mUnk_04 = -1;
     }

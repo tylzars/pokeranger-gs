@@ -57,12 +57,12 @@ void CDemoColorFilter::func_ov028_020d2cb4(s32 a1) {
     mUnk_18[1].mUnk_10 = mUnk_04;
 }
 
-void func_ov028_020d2d58(s32 *a0) {
-    if ((*a0 & 1) == 0) {
+void func_ov028_020d2d58(CDemoColorFilter *a0) {
+    if ((a0->mUnk_00 & 1) == 0) {
         return;
     }
-    data_020ab4a0.func_0200ce9c((CDrawable *) (a0 + 6));
-    data_020ab4a0.func_0200ce9c((CDrawable *) (a0 + 12));
+    data_020ab4a0.func_0200ce9c(&a0->mUnk_18[0]);
+    data_020ab4a0.func_0200ce9c(&a0->mUnk_18[1]);
 }
 
 s32 CDemoColorFilter::CDraw::func_v2(s32 a1, Unk020031ac *a2) {

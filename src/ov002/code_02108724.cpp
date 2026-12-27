@@ -92,7 +92,7 @@ void CFieldUpperSingle::func_v10() {
 }
 
 CFieldUpperPokemon::CFieldUpperPokemon() {
-    func_020601d4((s32 *) &mUnk_08, &mUnk_40);
+    func_020601d4(&mUnk_08, &mUnk_40);
 }
 
 CFieldUpperPokemon::~CFieldUpperPokemon() {}
@@ -100,7 +100,7 @@ CFieldUpperPokemon::~CFieldUpperPokemon() {}
 void CFieldUpperPokemon::func_v2() {}
 
 void CFieldUpperPokemon::func_v3() {
-    func_020601dc((u8 *) &mUnk_08);
+    func_020601dc(&mUnk_08);
 }
 
 void CFieldUpperPokemon::func_v4() {

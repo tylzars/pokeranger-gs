@@ -100,7 +100,7 @@ void CDemoContext::func_ov028_020d257c() {
     if ((mUnk_1dc & 8) != 0) {
         mUnk_178->func_ov028_020da81c();
     }
-    func_ov028_020d2d58((s32 *) &mUnk_120);
+    func_ov028_020d2d58(&mUnk_120);
 }
 
 CDemoContext *CDemoContext::func_ov028_020d25c0() {

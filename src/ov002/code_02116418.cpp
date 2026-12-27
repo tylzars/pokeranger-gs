@@ -200,7 +200,7 @@ void CReleaseScene::ReleaseResource() {
     data_020b7b38.func_02041adc();
     data_020b4da4.func_0201da34();
     mUnk_64.func_02017d5c();
-    func_02060010((u8 *) &mUnk_23ec);
+    func_02060010(&mUnk_23ec);
     data_020aa770.func_02009094();
     data_020bd31c->func_02058584();
     func_02057ad0();

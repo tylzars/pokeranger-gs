@@ -48,7 +48,7 @@ CMapScene::CMapScene() {
     mUnk_2458 = v1;
     if (v1 != 0) {
         mUnk_2458 = 1;
-        func_020601d4((s32 *) &mUnk_2460, &mUnk_14);
+        func_020601d4(&mUnk_2460, &mUnk_14);
     }
 }
 
@@ -143,7 +143,7 @@ void CMapScene::InitGraphics() {
         func_020094f8(7, 3);
         GXS_SetVisiblePlane(0x18);
     } else {
-        func_020601dc((u8 *) &mUnk_2460);
+        func_020601dc(&mUnk_2460);
     }
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();

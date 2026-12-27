@@ -133,7 +133,7 @@ void UnkStruct_0206003c::func_0205f88c() {
     }
 }
 
-void func_02060010(u8 *a0) {
+void func_02060010(void *a0) {
     data_020aa770.func_020091b0(0x10000e4);
     data_020aa770.func_020091b0(0x100010c);
 }
@@ -180,11 +180,11 @@ UnkStruct_020601cc::UnkStruct_020601cc() {}
 
 UnkStruct_020601cc::~UnkStruct_020601cc() {}
 
-void func_020601d4(s32 *a0, void *a1) {
-    *a0 = (s32) a1;
+void func_020601d4(UnkStruct_020601cc *a0, UnkStruct_02016094 *a1) {
+    a0->mUnk_00 = a1;
 }
 
-void func_020601dc(u8 *a0) {
+void func_020601dc(UnkStruct_020601cc *a0) {
     UnkStruct_02009e34 b32;
     struct Unk02009e6c b4;
 

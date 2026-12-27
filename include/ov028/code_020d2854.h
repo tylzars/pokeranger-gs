@@ -41,7 +41,7 @@ public:
 
 s32 func_ov028_020d28c0(s32 a0, s32 a1);
 
-void func_ov028_020d2d58(s32 *a0);
+void func_ov028_020d2d58(CDemoColorFilter *a0);
 void func_ov028_020d31b0(s32 a0);
 class CDemoObject *func_ov028_020d3228(s32 a0);
 s32 func_ov028_020d3280(struct UnkS32x5 *a0);

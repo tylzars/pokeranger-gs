@@ -151,11 +151,11 @@ UnkStruct_0206149c::UnkStruct_0206149c() {}
 
 UnkStruct_0206149c::~UnkStruct_0206149c() {}
 
-void func_020612e0(s32 *a0, u8 *a1) {
-    *a0 = (s32) a1;
+void func_020612e0(UnkStruct_0206149c *a0, UnkStruct_02016094 *a1) {
+    a0->mUnk_00 = a1;
 }
 
-void func_020612e8(u8 *a0) {
+void func_020612e8(UnkStruct_0206149c *a0) {
     UnkStruct_02009e34 b32;
     struct Unk02009e6c b4;
 

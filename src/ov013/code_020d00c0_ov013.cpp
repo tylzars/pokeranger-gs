@@ -44,9 +44,9 @@ CSubMap003Scene::CSubMap003Scene() {
     data_020b617c.func_02021d7c();
     mUnk_2454 = data_020bd32c.func_0205c418(0);
     if (mUnk_2454 == 0) {
-        func_020612e0((s32 *) &mUnk_2474, (u8 *) &mUnk_14);
+        func_020612e0(&mUnk_2474, &mUnk_14);
     } else {
-        func_020601d4((s32 *) &mUnk_2514, &mUnk_14);
+        func_020601d4(&mUnk_2514, &mUnk_14);
     }
 }
 
@@ -110,9 +110,9 @@ void CSubMap003Scene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     if (mUnk_2454 == 0) {
-        func_020612e8((u8 *) &mUnk_2474);
+        func_020612e8(&mUnk_2474);
     } else {
-        func_020601dc((u8 *) &mUnk_2514);
+        func_020601dc(&mUnk_2514);
     }
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();

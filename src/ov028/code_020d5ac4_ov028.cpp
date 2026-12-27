@@ -140,12 +140,12 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
         break;
     }
     FS_CloseFile(&b632);
-    func_ov028_020d5e64((s32) v6);
+    func_ov028_020d5e64(v6);
 }
 #pragma opt_propagation reset
 
-void CDemoLargeBmpMap::func_ov028_020d5e64(s32 a1) {
-    mUnk_e20c = (void *) a1;
+void CDemoLargeBmpMap::func_ov028_020d5e64(void *a1) {
+    mUnk_e20c = a1;
     mUnk_e210 = func_020010ec(func_ov028_020d7720(0), 4);
     func_ov028_020d776c(0, mUnk_e210);
     func_ov028_020d5ebc(mUnk_e210);
@@ -352,7 +352,7 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
     s32 v7;
     s32 v8;
     s32 v9;
-    s32 v10;
+    u8 *v10;
 
     v1 = mUnk_3c;
     v2 = a1 - 0xa0;
@@ -380,16 +380,16 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
     mUnk_e1cc = v7 << 5;
     if (mUnk_e20c != 0) {
         v9 = func_ov028_020d7720(1);
-        v10 = (s32) func_020010ec(v9, -4);
-        func_ov028_020d776c(1, (void *) v10);
-        DC_StoreRange((const void *) v10, v9);
+        v10 = (u8 *) func_020010ec(v9, -4);
+        func_ov028_020d776c(1, v10);
+        DC_StoreRange(v10, v9);
         GX_BeginLoadTexPltt();
-        GX_LoadTexPltt((const void *) (v10 + 0x10), mUnk_e1e4, mUnk_e1ec);
+        GX_LoadTexPltt(v10 + 0x10, mUnk_e1e4, mUnk_e1ec);
         GX_EndLoadTexPltt();
         if (v10 == 0) {
             return;
         }
-        func_02001124((void *) v10);
+        func_02001124(v10);
         return;
     }
     data_020aa2d4->func_v0(&mUnk_0c, 0x2000001, 0, 0);
@@ -611,7 +611,7 @@ void CDemoLargeBmpMap::func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Unk020031ac *a1) {
-    Unk020031ac rp = *(Unk020031ac *) &a1->mUnk_00;
+    Unk020031ac rp = *a1;
     rp.mUnk_00 -= 0xa0000;
     rp.mUnk_04 -= 0x100000;
     func_ov028_020d6ce4(rp.mUnk_00 >> 0xc, rp.mUnk_04 >> 0xc, rp.mUnk_04);
@@ -635,11 +635,11 @@ void CDemoLargeBmpMap::func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3) {
         v1++;
         v2 = (CDemoLargeBmpMap *) ((s32) v2 + sizeof(struct Unkov028_020d7404B));
     } while ((u32) v3 < 0xa0);
-    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xa8));
-    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd208));
-    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd22c));
-    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd250));
-    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd274));
+    data_020ab4a0.func_0200ce9c(&mUnk_a8);
+    data_020ab4a0.func_0200ce9c(&mUnk_d208[0]);
+    data_020ab4a0.func_0200ce9c(&mUnk_d208[1]);
+    data_020ab4a0.func_0200ce9c(&mUnk_d208[2]);
+    data_020ab4a0.func_0200ce9c(&mUnk_d208[3]);
     func_ov028_020d692c();
 }
 
