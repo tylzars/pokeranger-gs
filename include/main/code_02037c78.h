@@ -10,18 +10,14 @@
 #include "code_0207178c.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk02038614W;
-struct Unk02038614X;
-struct Unk02038614Y;
+struct Unk02037244X;
 struct Unk020305c4;
 struct Unk020305c4B;
 struct Unk02030ad0;
 struct Unk02030ad0B;
 struct Unk020382f0;
 struct Unk020382f0B;
-struct Unk020382f0C;
-struct Unk02038960C;
-struct Unk020392e4X;
+struct Unk02037244X;
 struct Unk0209bdb8;
 
 struct Unk020382f0 {
@@ -32,10 +28,8 @@ struct Unk020382f0 {
     /* 0a0 */ s32 pad_a0[21];
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 pad_f8[3];
-    /* 104 */ struct Unk02030ad0 *mUnk_104;
-    /* 108 */ s32 pad_108[3];
-    /* 114 */ struct Unk020305c4 *mUnk_114;
-    /* 118 */ struct Unk020305c4 *mUnk_118;
+    /* 104 */ struct Unk02030ad0 *mUnk_104[4];
+    /* 114 */ struct Unk020305c4 *mUnk_114[2];
     /* 11c */ s32 pad_11c[194];
     /* 424 */ struct UnkS16x2 *mUnk_424;
 };
@@ -80,51 +74,19 @@ struct Unk020382f0B {
     /* 70 */ s32 mUnk_70;
     /* 74 */ s16 mUnk_74;
     /* 76 */ u16 mUnk_76;
-};
-
-struct Unk020382f0C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2e];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unk020031ac mUnk_38;
-    /* 40 */ u8 pad_40[0x18];
-    /* 58 */ struct Unk020305c4B mUnk_58;
-    /* 98 */ struct Unk02030ad0B mUnk_98;
-};
-
-struct Unk02038960C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x4];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[10];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unk020031ac mUnk_38;
-    /* 40 */ s32 pad_40[2];
-    /* 48 */ struct Unk02030fe4 mUnk_48;
-    /* 58 */ struct Unk020305c4B mUnk_58;
-    /* 98 */ struct Unk02030ad0B mUnk_98;
-};
-
-struct Unk020392e4X {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2e];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unk020031ac mUnk_38;
-    /* 40 */ s32 pad_40[6];
-    /* 58 */ struct Unk020305c4B mUnk_58;
-    /* 98 */ struct Unk02030ad0B mUnk_98;
+    /* 78 */ s16 mUnk_78;
+    /* 7a */ s16 mUnk_7a;
+    /* 7c */ s16 mUnk_7c;
+    /* 7e */ s16 mUnk_7e;
 };
 
 extern const struct Unk0209bdb8 data_0209c206;
 
-void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);
-s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);
-void func_0203812c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2);
-void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020382f0C *a2);
-void func_02038614(struct Unk02038614Y *a0, struct Unk02038614X *a1, struct Unk02038614W *a2);
+void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
+s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
+void func_0203812c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
+void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
+void func_02038614(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
 
 // turns `a` by `b` degrees and adds the point of a1: the pair comes in by value (its copy is the dead 8 bytes on the
 // stack)

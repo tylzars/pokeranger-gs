@@ -13,15 +13,9 @@ struct Unk020305c4;
 struct Unk02030ad0;
 struct Unk020382f0;
 struct Unk020382f0B;
-struct Unk02038960C;
-struct Unk0203a14cZ;
+struct Unk02037244X;
+struct Unk020382f0;
 struct Unk0209bdb8;
-
-struct Unk0203a14cZ {
-    /* 000 */ s32 pad_00[65];
-    /* 104 */ struct Unk02030ad0 *mUnk_104[4];
-    /* 114 */ struct Unk020305c4 *mUnk_114[1];
-};
 
 class CEnvEffectWaterGameFilter : public CEnvEffectFilterBase {
 public:
@@ -58,5 +52,5 @@ public:
 
 extern const struct Unk0209bdb8 data_0209c1f2;
 
-void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);
-void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);
+void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
+void func_0203a14c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
