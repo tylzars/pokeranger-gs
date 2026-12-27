@@ -196,7 +196,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
 }
 
 void CCaptureResultState::func_ov003_020fb4a8() {
-    s32 v1;
+    const char *v1;
     COBJText *v2;
 
     DC_StoreAll();
@@ -210,9 +210,9 @@ void CCaptureResultState::func_ov003_020fb4a8() {
         func_020097c4(1, 0, 0);
     }
     func_02006de4(mUnk_110, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-    v1 = (s32) data_020aa770.func_0200918c(0x10000e9, 0x23);
+    v1 = data_020aa770.func_0200918c(0x10000e9, 0x23);
     v2 = mUnk_110;
-    v2->func_v3(0, 0x40, 0, 9, (const void *) v1, 1);
+    v2->func_v3(0, 0x40, 0, 9, v1, 1);
 }
 
 void CCaptureResultState::func_ov003_020fb5f8(CCaptureContext *a1) {

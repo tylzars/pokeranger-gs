@@ -86,20 +86,20 @@ void CCaptureCircle::func_ov003_020e7300() {
     obj->mUnk_34 = y1 - y0;
 }
 
-static inline BOOL func_ov003_020e7380_inline(s32 *a0, s32 *a1) {
-    if (a1[0] >= a0[0] && a1[0] < a0[0] + a0[2] && a1[1] >= a0[1] && a1[1] < a0[1] + a0[3]) {
+static inline BOOL func_ov003_020e7380_inline(s32 *a0, struct Unk020031ac *a1) {
+    if (a1->mUnk_00 >= a0[0] && a1->mUnk_00 < a0[0] + a0[2] && a1->mUnk_04 >= a0[1] && a1->mUnk_04 < a0[1] + a0[3]) {
         return 1;
     }
     return 0;
 }
 
 s32 CCaptureCircle::func_ov003_020e7380(struct Unk020031ac *a1) {
-    if (!func_ov003_020e7380_inline((s32 *) ((u8 *) this + 0x28), (s32 *) a1)) {
+    if (!func_ov003_020e7380_inline(&mUnk_28, a1)) {
         return 0;
     }
     s32 n = 0;
-    for (u32 i = 0; i < *(u32 *) ((u8 *) this + 0x18); i++) {
-        if (func_ov003_020e7130(*a1, (*(Unk020524c8C **) ((u8 *) this + 0x10))[i]) != 0) {
+    for (u32 i = 0; i < mUnk_18; i++) {
+        if (func_ov003_020e7130(*a1, mUnk_10[i]) != 0) {
             n++;
         }
     }

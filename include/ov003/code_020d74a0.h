@@ -51,7 +51,7 @@ public:
     void func_ov003_020d9744(s32 a1);
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
-    /* 2390 */ s32 mUnk_2390;
+    /* 2390 */ struct UnkStruct_0200ab40 *mUnk_2390;
     /* 2394 */ struct Unk02009064 *mUnk_2394;
     /* 2398 */ struct Unk02009064 *mUnk_2398;
     /* 239c */ s32 mUnk_239c;

@@ -564,7 +564,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                     v8 = 1;
                 }
                 if (v8 != 0 && v9->func_02056c28(0) != 0 && v9->mUnk_270 == 0) {
-                    struct UnkS32x3 sp18;
+                    Unkov003_020e16d0V sp18;
                     s32 y = v9->mUnk_21c;
                     s32 x = v9->mUnk_218;
                     sp18.mUnk_04 = y;
@@ -574,7 +574,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                         sp18.mUnk_04 -= 0x56000;
                         sp18.mUnk_04 += (s32) ((((s64) v9->mUnk_148.mUnk_18 * 0x50000) + 0x800) >> 12);
                     }
-                    s32 hit = v2->func_ov003_020f3c80((Unkov003_020e16d0V *) &sp18);
+                    s32 hit = v2->func_ov003_020f3c80(&sp18);
                     if (hit != 0) {
                         v9->mUnk_270 = 0x1e;
                         for (s32 k = 0; k < 8; k++) {

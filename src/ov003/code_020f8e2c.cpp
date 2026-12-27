@@ -94,7 +94,7 @@ Unkov003_020f8eacT::~Unkov003_020f8eacT() {}
 
 CCaptureBeforeState data_ov003_02122498;
 
-u8 data_ov003_0211c1b0[5] = "%s%s";
+char data_ov003_0211c1b0[5] = "%s%s";
 void Unkov003_020f8eacT::func_ov003_020f8eac() {
     s32 v2;
     s32 v3;
@@ -221,15 +221,15 @@ CG2DCell *Unkov003_020f8eacT::func_ov003_020f9294(s32 a1) {
     return &mUnk_78[a1];
 }
 
-extern u8 data_ov003_0211c1b0[];
+extern char data_ov003_0211c1b0[];
 
 void Unkov003_020f8eacT::func_ov003_020f92a4(s32 a1, s32 a2) {
     void *v1;
     COBJText *v2;
-    u8 spc[72];
+    char spc[72];
 
     v1 = data_020b99f8->func_020445fc(a2);
-    OS_SPrintf((char *) spc, (const char *) data_ov003_0211c1b0, v1, data_020aa770.func_0200918c(0x1000001, 1));
+    OS_SPrintf(spc, data_ov003_0211c1b0, v1, data_020aa770.func_0200918c(0x1000001, 1));
     v2 = &mUnk_210;
     v2->func_v3(a1, 0x70, 0, 1, spc, 1);
 }
