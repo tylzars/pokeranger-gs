@@ -100,6 +100,7 @@ public:
     s32 func_ov003_020d6da4();
     void func_ov003_020d7670();
     void func_ov003_020d7698(s32 a1);
+    void func_ov003_020d74a0(s32 a1);
     CCaptureUpperNormalScreen();
     void func_ov003_020d6fdc();
     virtual ~CCaptureUpperNormalScreen();

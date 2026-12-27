@@ -40,23 +40,10 @@
 #include "main/code_0203e6e4.h"
 #include "ov003/code_021198c8.h"
 
-struct Unkov003_020d74a0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-};
-
-struct Unkov003_020d74a0 {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ u8 mUnk_08[0x24b8];
-    /* 24c0 */ u16 mUnk_24c0[8];
-    /* 24d0 */ s32 mUnk_24d0[7];
-    /* 24ec */ struct Unkov003_020d74a0B mUnk_24ec;
-};
-
-void func_ov003_020d74a0(Unkov003_020d74a0 *a0, s32 a1) {
+void CCaptureUpperNormalScreen::func_ov003_020d74a0(s32 a1) {
     s32 v4;
     s32 v2;
-    struct Unkov003_020d74a0B *v3;
+    struct Unkov003_020d7698B *v3;
     struct Unkov003_0211ad9c *v1;
     s32 v5;
     s32 v6;
@@ -64,36 +51,36 @@ void func_ov003_020d74a0(Unkov003_020d74a0 *a0, s32 a1) {
 
     gp = &data_020aa770;
 
-    v4 = a0->mUnk_24c0[a1];
-    v2 = a0->mUnk_24d0[a1];
+    v4 = mUnk_24c0[a1];
+    v2 = mUnk_24d0[a1];
     v1 = &data_ov003_0211ad9c[a1];
-    v3 = &a0->mUnk_24ec;
+    v3 = mUnk_24ec;
     v3[a1].mUnk_00 = 0;
-    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016878(1, v1->mUnk_0c[3], 0);
+    mUnk_08.func_02016878(1, v1->mUnk_0c[3], 0);
     if (v4 != 0xffff && v2 > 0) {
-        ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, v1->mUnk_08, v2);
-        ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, v1->mUnk_00[0], 1);
-        ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016dfc(1, v1->mUnk_00[0], 1);
+        mUnk_08.func_02016c84(1, v1->mUnk_08, v2);
+        mUnk_08.func_02016c84(1, v1->mUnk_00[0], 1);
+        mUnk_08.func_02016dfc(1, v1->mUnk_00[0], 1);
         for (v5 = 1; v5 < 7; v5++) {
-            ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016d6c(1, v1->mUnk_00[v5], 1);
-            ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016fb8(1, v1->mUnk_00[v5], 1);
+            mUnk_08.func_02016d6c(1, v1->mUnk_00[v5], 1);
+            mUnk_08.func_02016fb8(1, v1->mUnk_00[v5], 1);
         }
-        ((UnkStruct_02016094 *) a0->mUnk_08)
-            ->func_02016750(
+        mUnk_08
+            .func_02016750(
                 1, v1->mUnk_0c[3],
                 (gp
                               ->func_0200918c(0x100010c, (data_020bd37c.func_0205f25c(
-                                                              a0->mUnk_24c0[a1]))
+                                                              mUnk_24c0[a1]))
                                                              ->mUnk_2e)),
                 0x20, 1, 1, 1, 1);
         v3[a1].mUnk_00 = 1;
         return;
     }
-    a0->mUnk_24c0[a1] = 0xffff;
-    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, v1->mUnk_00[0], 2);
+    mUnk_24c0[a1] = 0xffff;
+    mUnk_08.func_02016c84(1, v1->mUnk_00[0], 2);
     for (v6 = 1; v6 < 7; v6++) {
-        ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016d6c(1, v1->mUnk_00[v6], 0);
-        ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016fb8(1, v1->mUnk_00[v6], 0);
+        mUnk_08.func_02016d6c(1, v1->mUnk_00[v6], 0);
+        mUnk_08.func_02016fb8(1, v1->mUnk_00[v6], 0);
     }
 }
 
@@ -122,7 +109,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d7698(s32 a1) {
     v3 = &data_ov003_0211ad9c[a1];
     switch (v2) {
         case 0:
-            ((s32(*)(...)) func_ov003_020d74a0)(this, a1);
+            func_ov003_020d74a0(a1);
             v4 = v1->mUnk_06;
             v1->mUnk_06 = v4 - 1;
             if (v4 != 0) {

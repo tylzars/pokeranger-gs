@@ -1069,8 +1069,8 @@ s32 CCaptureStylerLine::func_v2(s32 a1, struct Unk020031ac *a2) {
     return 1;
 }
 
-const u8 data_ov003_02119654[24] = {0x1f, 0x42, 0x1f, 0x43, 0xff, 0x43, 0xf8, 0x43, 0xf0, 0x43, 0xf0, 0x63,
-                                    0xf0, 0x7f, 0x10, 0x7f, 0x10, 0x7e, 0x18, 0x7e, 0x1f, 0x7e, 0x1f, 0x62};
+const u16 data_ov003_02119654[12] = {0x421f, 0x431f, 0x43ff, 0x43f8, 0x43f0, 0x63f0,
+                                     0x7ff0, 0x7f10, 0x7e10, 0x7e18, 0x7e1f, 0x621f};
 
 void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
     s32 v1;
@@ -1243,7 +1243,7 @@ void CCaptureStylerLine::func_ov003_020e6200() {
     G3_End();
 }
 
-extern const u8 data_ov003_02119654[];
+extern const u16 data_ov003_02119654[];
 
 void CCaptureStylerLine::func_ov003_020e6550() {
     Trail6550 *p = (Trail6550 *) this;
@@ -1268,7 +1268,7 @@ void CCaptureStylerLine::func_ov003_020e6550() {
     Quad6550 *q = &p->mUnk_20[n];
     s32 hx = h->x;
     s32 hy = h->y;
-    G3_Color(((const u16 *) data_ov003_02119654)[col]);
+    G3_Color(data_ov003_02119654[col]);
     G3_Vtx((q->x0 + (hx << 1)) >> 12, (q->y0 - (hy << 1)) >> 12, 0);
     G3_VtxXY((q->x0 - (hx << 1)) >> 12, (q->y0 + (hy << 1)) >> 12);
     for (i = 0; i < (p->mUnk_08 - 1); i++) {
@@ -1284,7 +1284,7 @@ void CCaptureStylerLine::func_ov003_020e6550() {
         Half6550 *h2 = &p->mUnk_24[m];
         s32 ax = h2->x;
         s32 ay = h2->y;
-        G3_Color(((const u16 *) data_ov003_02119654)[col]);
+        G3_Color(data_ov003_02119654[col]);
         G3_VtxXY((q2->x1 + (ax << 1)) >> 12, (q2->y1 - (ay << 1)) >> 12);
         G3_VtxXY((q2->x1 - (ax << 1)) >> 12, (q2->y1 + (ay << 1)) >> 12);
     }
@@ -1314,7 +1314,7 @@ void CCaptureStylerLine::func_ov003_020e6774() {
     Quad6550 *q = &p->mUnk_20[n];
     s32 hx = h->x;
     s32 hy = h->y;
-    G3_Color(((const u16 *) data_ov003_02119654)[col]);
+    G3_Color(data_ov003_02119654[col]);
     G3_Vtx((q->x0 + (hx << 2)) >> 12, (q->y0 - (hy << 2)) >> 12, 0);
     G3_VtxXY((q->x0 - (hx << 2)) >> 12, (q->y0 + (hy << 2)) >> 12);
     for (i = 0; i < (p->mUnk_08 - 1); i++) {
@@ -1330,7 +1330,7 @@ void CCaptureStylerLine::func_ov003_020e6774() {
         Half6550 *h2 = &p->mUnk_24[m];
         s32 ax = h2->x;
         s32 ay = h2->y;
-        G3_Color(((const u16 *) data_ov003_02119654)[col]);
+        G3_Color(data_ov003_02119654[col]);
         G3_VtxXY((q2->x1 + (ax << 2)) >> 12, (q2->y1 - (ay << 2)) >> 12);
         G3_VtxXY((q2->x1 - (ax << 2)) >> 12, (q2->y1 + (ay << 2)) >> 12);
     }
