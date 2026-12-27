@@ -42,7 +42,7 @@ public:
     virtual void func_v28();
     virtual void Advance();
     virtual void ResetWithEffectId(s32 a1);
-    void InitParticleFade(struct VolcanoParticle *a1, s32 a2);
+    void InitParticleFade(struct VolcanoParticle *a1, BOOL a2);
 
     /* 3d0 */ u8 *mUnk_3d0;
     /* 3d4 */ struct VolcanoParticle *mVolcanoParticles;

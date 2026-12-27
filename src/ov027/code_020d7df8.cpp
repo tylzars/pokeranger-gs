@@ -67,7 +67,7 @@ s32 BroadcastSearch::Update() {
             mState = BROADCAST_SEARCH_STATE_SEARCH;
         case BROADCAST_SEARCH_STATE_SEARCH:
             if ((u32) (gBroadcastStatus.mX - BROADCAST_STATUS_FOUND) <= 1) {
-                mScene->RequestAction(0xd7, 0);
+                mScene->RequestAction(0xd7, FALSE);
                 mState = BROADCAST_SEARCH_STATE_STOP;
             } else if (gBroadcastStatus.mX == BROADCAST_STATUS_ERROR || --mTimer == 0) {
                 mState = BROADCAST_SEARCH_STATE_STOP;
@@ -185,7 +185,7 @@ s32 SendBinSender::Update() {
                     mWork->mState = SEND_BIN_STATE_RECEIVER_FOUND;
                     mTimer = 0x1c20;
                     DecodeReceiverName();
-                    mScene->RequestAction(0xba, 0);
+                    mScene->RequestAction(0xba, FALSE);
                     SetWaiting();
                     break;
                 }
@@ -204,7 +204,7 @@ s32 SendBinSender::Update() {
                         mReceiver = GetPlayerData(1);
                         mWork->mState = SEND_BIN_STATE_RECEIVER_FOUND;
                         mWork->mState = SEND_BIN_STATE_WAIT_SYNC_START;
-                        mScene->RequestAction(0xc9, 0);
+                        mScene->RequestAction(0xc9, FALSE);
                         SetWaiting();
                     }
                     break;
@@ -221,7 +221,7 @@ s32 SendBinSender::Update() {
                         work->mUnk_1abc = 1;
                         mWork->mState = SEND_BIN_STATE_SEND_BODY;
                         mScene->StartResultSave();
-                        mScene->RequestAction(0xce, 0);
+                        mScene->RequestAction(0xce, FALSE);
                         SetWaiting();
                     }
                     break;
@@ -238,7 +238,7 @@ s32 SendBinSender::Update() {
                 SendShareData(work->mEncryptedBody, 0x358);
                 mWork->mState = SEND_BIN_STATE_WAIT_SAVE_PAUSED;
                 mTimer = 0x1c20;
-                mScene->RequestAction(0xd0, 0);
+                mScene->RequestAction(0xd0, FALSE);
             }
             break;
         case SEND_BIN_STATE_WAIT_SAVE_PAUSED:
@@ -323,7 +323,7 @@ s32 SendBinSender::Update() {
                     }
                     break;
                 case SEND_BIN_END_STEP_DONE:
-                    mScene->RequestAction(mEndAction, 0);
+                    mScene->RequestAction(mEndAction, FALSE);
                     return 0;
             }
             break;

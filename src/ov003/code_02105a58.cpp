@@ -217,7 +217,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                 mStateFrames++;
             } else {
                 gMessageWindow.SetMessageParam(0, context->mCaptureContext->mResultBonus.mImprovedPokemonCount);
-                gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
+                gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, FALSE, 0, FALSE);
                 mState = SKY_CAPTURE_STATE_WAIT_MESSAGE;
             }
             break;

@@ -447,17 +447,17 @@ s32 SetTutorialMessageNameSyscall(struct Vec2 *args) {
 }
 
 s32 StartTutorialBottomMessageSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartTutorialBottomTwinSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 1, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 1, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartTutorialBottomOtherTwinSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 2, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 2, TRUE, 1, FALSE);
     return 0;
 }
 
@@ -527,6 +527,7 @@ s32 IsTutorialMessageFileLoadingSyscall(void) {
 }
 
 s32 StartTutorialMessageSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, args->mUnk_0c, args->mUnk_10, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, args->mUnk_0c, args->mUnk_10, TRUE, 1,
+                                FALSE);
     return 0;
 }

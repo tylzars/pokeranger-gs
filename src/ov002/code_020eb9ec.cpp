@@ -156,7 +156,7 @@ s32 CFieldPartyNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
         if (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
             context->GetPlayer(-1)->mMoveState == 2) {
             if (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0) {
-                context->SetScriptFunction(mTouchFunction, 0, 0);
+                context->SetScriptFunction(mTouchFunction, FALSE, 0);
                 context->mNextStateId = 7;
                 context->mNextStateArg = 0;
             }

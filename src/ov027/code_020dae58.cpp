@@ -89,7 +89,7 @@
 #include "main/scene_ids.h"
 
 CRangerNetScene::CRangerNetScene()
-    : CMultiPlayMenuScene(1), mBackupManager(NULL), mState(0x1d), mIsInputEnabled(FALSE), mPromptCursor(NULL),
+    : CMultiPlayMenuScene(TRUE), mBackupManager(NULL), mState(0x1d), mIsInputEnabled(FALSE), mPromptCursor(NULL),
       mBackButton(NULL), mButtons(NULL), mMessageWindow(NULL), mTitle(NULL), mPrompt(NULL), mPageButtons(NULL),
       mBanner(NULL), mWaitAnim(NULL), mConfirmButton(NULL), mInfoPanel(NULL), mBroadcastSearch(NULL),
       mIsBroadcastFound(FALSE), mMissionDownload(NULL), mWireless(NULL), mSendBinSender(NULL), mSendKind(5),
@@ -325,7 +325,7 @@ s32 CRangerNetScene::CountResultKinds() {
     return count;
 }
 
-void CRangerNetScene::RequestAction(s32 action, s32 isNow) {
+void CRangerNetScene::RequestAction(s32 action, BOOL isNow) {
     if (isNow != 0) {
         RunAction(action);
         return;
@@ -344,23 +344,23 @@ void CRangerNetScene::RunAction(s32 action) {
             mIsInputEnabled = FALSE;
             return;
         case 2:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->ShowTopMenu();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 3);
             SetState(1);
             return;
         case 3:
-            SetUsesBlackFade(0);
+            SetUsesBlackFade(FALSE);
             StopSeq(25);
             RequestScene(-3);
             return;
         case 4:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->LeaveTopMenuForDownload();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 8);
             return;
         case 5:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->LeaveTopMenuForSlots();
             mButtons->ShowSlotMenu();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 9);
@@ -368,7 +368,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 6: {
             s32 entries[3];
 
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mPageButtons->ResetPage();
             ListResultsOnPage(entries, mPageButtons->GetPage());
             mButtons->LeaveTopMenuForResults();
@@ -377,21 +377,21 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         }
         case 7:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->LeaveTopMenuForMainLoop();
             return;
         case 8:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->ReturnToTopMenuFromDownload();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 3);
             return;
         case 9:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->ReturnToTopMenuFromSlots();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 3);
             return;
         case 10:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->ReturnToTopMenuFromResults();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 3);
             mPageButtons->Hide();
@@ -411,13 +411,13 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(6);
             return;
         case 13:
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             mMessageWindow->RequestMessage(63);
             mTitle->Show(1);
             SetState(2);
             return;
         case 14:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->LeaveDownloadMenuForMissions();
             return;
         case 15:
@@ -428,11 +428,11 @@ void CRangerNetScene::RunAction(s32 action) {
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_WCM);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, 17);
             SetState(9);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             return;
         case 16:
             StopSeqArcWrapper(56);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             mBackButton->Hide();
             mBanner->StopScroll();
             mMessageWindow->RequestMessage(8);
@@ -452,30 +452,30 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(4);
             return;
         case 18:
-            RequestAction(1, 0);
-            RequestAction(20, 0);
+            RequestAction(1, FALSE);
+            RequestAction(20, FALSE);
             mMessageWindow->Hide();
             SetState(9);
             return;
         case 19:
             StartSeqArcWrapper(56);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             mMessageWindow->RequestMessage(1);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, 17);
             SetState(9);
             return;
         case 20:
             StopSeqArcWrapper(56);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mMissionDownload->RequestCancel();
             return;
         case 21:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->HideMissionPage(22, TRUE);
             SetState(1);
             return;
         case 22:
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             mTitle->Hide();
             mPageButtons->Hide();
             mBackButton->Hide();
@@ -484,12 +484,12 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(11);
             return;
         case 23:
-            RequestAction(25, 0);
+            RequestAction(25, FALSE);
             return;
         case 24: {
             s32 entries[3];
 
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mMessageWindow->Hide();
             mMissionDownload->ListMissionsOnPage(entries, mPageButtons->GetPage());
             mButtons->ShowMissionPage(entries, TRUE, 34);
@@ -498,8 +498,8 @@ void CRangerNetScene::RunAction(s32 action) {
         }
         case 25:
             StopSeqArcWrapper(56);
-            RequestAction(1, 0);
-            RequestAction(26, 0);
+            RequestAction(1, FALSE);
+            RequestAction(26, FALSE);
             mMissionDownload->RequestCancel();
             mMissionDownload->Resume();
             mPageButtons->Hide();
@@ -516,12 +516,12 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(11);
             return;
         case 28:
-            RequestAction(30, 0);
+            RequestAction(30, FALSE);
             mMissionDownload->Resume();
             StopIdleTimeout();
             return;
         case 29:
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, 27);
             mMessageWindow->RequestMessage(3);
             mTitle->Show(0);
@@ -531,7 +531,7 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case 30:
             StopSeqArcWrapper(156);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mMissionDownload->RequestCancel();
             mTitle->Hide();
             mBanner->StopScroll();
@@ -560,7 +560,7 @@ void CRangerNetScene::RunAction(s32 action) {
 
             StopSeqArcWrapper(56);
             StartSeqArcWrapper(57);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mMessageWindow->Hide();
             mPageButtons->ResetPage();
             mMissionDownload->ListMissionsOnPage(entries, mPageButtons->GetPage());
@@ -578,7 +578,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mPageButtons->Show(page > 0, page < (missionCount - 1) / 3, 35);
             StartIdleTimeout(7200, 48);
             SetState(10);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             return;
         }
         case 35: {
@@ -603,7 +603,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 45:
         case 46:
         case 47:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, 27);
             mPageButtons->Hide();
             mMissionDownload->SelectMission(action - 36);
@@ -613,7 +613,7 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(1);
             return;
         case 48:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mMissionDownload->SetInputTimedOut();
             mMissionDownload->Resume();
             mPrompt->Hide();
@@ -630,7 +630,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mMessageWindow->RequestMessage(6);
             return;
         case 51:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             StopSeqArcWrapper(156);
             mBackButton->Hide();
             mBanner->StopScroll();
@@ -648,7 +648,7 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(9);
             return;
         case 53:
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             SetState(9);
             return;
         case 54:
@@ -697,7 +697,7 @@ void CRangerNetScene::RunAction(s32 action) {
             StopSeqArcWrapper(156);
             StartSeqArcWrapper(163);
             StopIdleTimeout();
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             mButtons->Hide();
             mPrompt->Hide();
             mPageButtons->Hide();
@@ -717,7 +717,7 @@ void CRangerNetScene::RunAction(s32 action) {
             StopSeqArcWrapper(56);
             StopSeqArcWrapper(156);
             StartSeqArcWrapper(163);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             mBackButton->Hide();
             mBanner->StopScroll();
             mTitle->Show(1);
@@ -737,7 +737,7 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(0);
             return;
         case 74:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->LeaveDownloadMenuForBroadcast();
             return;
         case 75:
@@ -748,16 +748,16 @@ void CRangerNetScene::RunAction(s32 action) {
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_BEACON);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, 76);
             SetState(13);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             return;
         case 76:
             StopSeqArcWrapper(56);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mWireless->RequestCancel(81);
             return;
         case 77:
             StopSeqArcWrapper(56);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mWireless->RequestCancel(81);
             mButtons->HideBroadcastMission(78);
             SetState(1);
@@ -767,7 +767,7 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case 79:
             StopSeqArcWrapper(156);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mWireless->RequestCancel(81);
             mTitle->Hide();
             mBanner->StopScroll();
@@ -788,7 +788,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 82:
             StopSeqArcWrapper(56);
             StartSeqArcWrapper(57);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mMessageWindow->Hide();
             mButtons->ShowBroadcastMission(mWireless->GetMissionIndex(), 83);
             SetState(1);
@@ -796,7 +796,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 83:
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, 77);
             SetState(15);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             return;
         case 84:
         case 85:
@@ -810,13 +810,13 @@ void CRangerNetScene::RunAction(s32 action) {
         case 93:
         case 94:
         case 95:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, 79);
             mButtons->PickBroadcastMission();
             SetState(1);
             return;
         case 96:
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             SetState(13);
             return;
         case 97:
@@ -857,7 +857,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 113:
             StopSeqArcWrapper(156);
             StartSeqArcWrapper(163);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             mBackButton->Hide();
             mBanner->StopScroll();
             mTitle->Show(1);
@@ -888,7 +888,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 117: {
             s32 entries[3];
 
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mPageButtons->ResetPage();
             ListSlotsOnPage(entries, mPageButtons->GetPage());
             mButtons->LeaveSlotMenuForListedSlots();
@@ -897,7 +897,7 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         }
         case 118:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mPageButtons->Hide();
             mButtons->ReturnToSlotMenuFromListed();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 9);
@@ -909,7 +909,7 @@ void CRangerNetScene::RunAction(s32 action) {
 
             mPageButtons->Show(slotPage > 0, slotPage < (slotCount - 1) / 3, 120);
             SetState(3);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             return;
         }
         case 120: {
@@ -923,12 +923,12 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         }
         case 121:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->ShowUnlistedSlotPage();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 122);
             return;
         case 122:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mButtons->ReturnToSlotMenuFromUnlisted();
             mBackButton->Show(RANGER_NET_SHOW_BACK, 9);
             return;
@@ -942,7 +942,7 @@ void CRangerNetScene::RunAction(s32 action) {
             RangerNetButton *button;
             s32 messageIndex;
 
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mPageButtons->Hide();
             if (IsSlotUnlocked(action - 123) && action != 129) {
                 if (action >= 126) {
@@ -991,7 +991,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 139:
         case 140:
         case 141:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mBackButton->Hide();
             mPrompt->Hide();
             mSlotIndex = action - 136;
@@ -1013,7 +1013,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 151:
         case 152:
         case 153:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             if (action >= 151) {
                 mButtons->ReturnToUnlistedSlotPage(action);
                 mBackButton->Show(RANGER_NET_SHOW_BACK, 122);
@@ -1052,7 +1052,7 @@ void CRangerNetScene::RunAction(s32 action) {
 
             mPageButtons->Show(kindPage > 0, kindPage < (kindCount - 1) / 3, 162);
             SetState(3);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             return;
         }
         case 162: {
@@ -1072,7 +1072,7 @@ void CRangerNetScene::RunAction(s32 action) {
             RangerNetButton *sendButton;
 
             mSendKind = action - 163;
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             if (HasUnsentResult(mSendKind)) {
                 mButtons->HideResultPage(action, TRUE);
                 mPageButtons->Hide();
@@ -1111,7 +1111,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 174: {
             s32 entries[3];
 
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mBackButton->Show(RANGER_NET_SHOW_BACK, 10);
             mMessageWindow->Hide();
             ListResultsOnPage(entries, mPageButtons->GetPage());
@@ -1123,7 +1123,7 @@ void CRangerNetScene::RunAction(s32 action) {
         }
         case 175:
             StartSeqArcWrapper(56);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             StartWvr();
             mWireless->SetState(WIRELESS_STATE_LINK_CONNECT);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_WM);
@@ -1140,7 +1140,7 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 fileIndex;
 
             StartSeqArcWrapper(56);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             StartWvr();
             fileIndex = action - 176;
             mSendBinSender->Start(fileIndex);
@@ -1155,18 +1155,18 @@ void CRangerNetScene::RunAction(s32 action) {
         }
         case 179:
             StopSeqArcWrapper(56);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mWireless->RequestCancel(183);
             return;
         case 180:
         case 181:
         case 182:
             StopSeqArcWrapper(56);
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mSendBinSender->RequestCancel(183);
             return;
         case 183:
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             mBackButton->Hide();
             mWaitAnim->Stop();
@@ -1202,7 +1202,7 @@ void CRangerNetScene::RunAction(s32 action) {
             RunAction(196);
             return;
         case 187:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mWireless->RequestCancel(191);
             mTitle->Hide();
             SetState(21);
@@ -1210,7 +1210,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 188:
         case 189:
         case 190:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             mSendBinSender->RequestCancel(191);
             mTitle->Hide();
             SetState(22);
@@ -1218,7 +1218,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 191:
             StopSeqArcWrapper(156);
             StartSeqArcWrapper(163);
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             mBackButton->Hide();
             mPrompt->Hide();
@@ -1281,7 +1281,7 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(22);
             return;
         case 201:
-            RequestAction(0, 0);
+            RequestAction(0, FALSE);
             StartIdleTimeout(3600, mSendKind + 187);
             if (mSendKind == 0) {
                 mMessageWindow->RequestPeerId(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
@@ -1365,7 +1365,7 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(2);
             return;
         case 213:
-            RequestAction(1, 0);
+            RequestAction(1, FALSE);
             StopSeq(25);
             gScreenFaders.StartFadeOut(0, 10, 2);
             gScreenFaders.StartFadeOut(1, 10, 2);
@@ -1395,7 +1395,7 @@ BOOL CRangerNetScene::IsBroadcastFound() {
     return mIsBroadcastFound;
 }
 
-void CRangerNetScene::ShowPromptCursor(s32 isLeft) {
+void CRangerNetScene::ShowPromptCursor(BOOL isLeft) {
     mPromptCursor->Show(isLeft);
 }
 
@@ -1411,13 +1411,13 @@ void CRangerNetScene::StartResultSave() {
     sendKind = mSendKind;
     flags = &gRangerNetMissionFlags;
     if (sendKind == 3) {
-        flags->SetResultSent(3, 1);
-        flags->SetResultSent(4, 1);
-        flags->SetResultSent(5, 1);
-        flags->SetResultSent(6, 1);
+        flags->SetResultSent(3, TRUE);
+        flags->SetResultSent(4, TRUE);
+        flags->SetResultSent(5, TRUE);
+        flags->SetResultSent(6, TRUE);
         return;
     }
-    flags->SetResultSent(sendKind, 1);
+    flags->SetResultSent(sendKind, TRUE);
 }
 
 s32 CRangerNetScene::UpdateResultSave() {
@@ -1484,7 +1484,7 @@ void CRangerNetScene::LoadMenuResource() {
         mMenuManager.SetButtonPriority(0, i + 14, 3);
         mMenuManager.SetButtonPriority(0, i + 18, 3);
     }
-    mMenuManager.SetButtonVisible(0, 25, 0);
+    mMenuManager.SetButtonVisible(0, 25, FALSE);
     ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
     struct BackupManager *backupManager = new BackupManager(1);
     mBackupManager = backupManager;
@@ -1538,13 +1538,13 @@ void CRangerNetScene::LoadMenuResource() {
     }
     switch (checkFailure) {
         case 0:
-            RequestAction(2, 0);
+            RequestAction(2, FALSE);
             break;
         case 1:
-            RequestAction(11, 0);
+            RequestAction(11, FALSE);
             break;
         case 2:
-            RequestAction(12, 0);
+            RequestAction(12, FALSE);
             break;
     }
     mSkipsFirstResetCheck = TRUE;
@@ -1666,7 +1666,7 @@ void CRangerNetScene::UpdateMenu() {
                 mSkipsFirstResetCheck = FALSE;
             } else if (func_ov027_020dec64_inline()) {
                 StopSeq(0x19);
-                SetUsesBlackFade(0);
+                SetUsesBlackFade(FALSE);
                 RequestReset();
                 SetState(1);
             }
@@ -1682,7 +1682,7 @@ void CRangerNetScene::UpdateMenu() {
                 mDelayTimer--;
             } else {
                 mDelayTimer = 0;
-                RequestAction(mDelayedAction, 0);
+                RequestAction(mDelayedAction, FALSE);
                 SetState(1);
             }
             break;
@@ -1721,7 +1721,7 @@ void CRangerNetScene::UpdateMenu() {
             break;
         case 8:
             if (mBroadcastSearch->Update() == 0) {
-                RequestAction(0xd8, 0);
+                RequestAction(0xd8, FALSE);
                 if (mBroadcastSearch) {
                     delete mBroadcastSearch;
                     mBroadcastSearch = NULL;
@@ -1749,7 +1749,7 @@ void CRangerNetScene::UpdateMenu() {
             break;
         case 14:
             if (mBanner->IsStopAnimDone()) {
-                RequestAction(0x6f, 0);
+                RequestAction(0x6f, FALSE);
             }
             break;
         case 16:
@@ -1760,17 +1760,17 @@ void CRangerNetScene::UpdateMenu() {
                 }
                 mMessageWindow->Hide();
                 if (mReturnsToPages) {
-                    RequestAction(0x77, 0);
+                    RequestAction(0x77, FALSE);
                 } else {
                     SetState(1);
-                    RequestAction(0, 0);
+                    RequestAction(0, FALSE);
                 }
             }
             break;
         case 17: {
             s32 loadResult = gBackupSlotBuffer.UpdateLoad(mSlotIndex);
             if (loadResult == BACKUP_SLOT_RESULT_DONE) {
-                RequestAction(mSlotIndex + 0x8e, 0);
+                RequestAction(mSlotIndex + 0x8e, FALSE);
                 SetState(1);
             } else if (loadResult == BACKUP_SLOT_RESULT_NO_DATA) {
                 mMessageWindow->RequestMessage(0x3d);
@@ -1779,7 +1779,7 @@ void CRangerNetScene::UpdateMenu() {
             } else if (loadResult == BACKUP_SLOT_RESULT_ERROR) {
                 mMessageWindow->RequestMessage(0x3e);
                 mTitle->Show(0);
-                RequestAction(mSlotIndex + 0x9a, 0);
+                RequestAction(mSlotIndex + 0x9a, FALSE);
                 SetState(1);
             }
             break;
@@ -1799,7 +1799,7 @@ void CRangerNetScene::UpdateMenu() {
                 }
                 mMessageWindow->Hide();
                 SetState(3);
-                RequestAction(0, 0);
+                RequestAction(0, FALSE);
             }
             break;
         case 20:
@@ -1814,7 +1814,7 @@ void CRangerNetScene::UpdateMenu() {
         case 23:
             UpdateSendByKind();
             if (mMenuManager.GetPressedButtonId(1) != 4 && func_ov027_020dec64_inline()) {
-                RequestAction(mSendKind + 0xc0, 0);
+                RequestAction(mSendKind + 0xc0, FALSE);
             }
             break;
         case 24:
@@ -1827,19 +1827,19 @@ void CRangerNetScene::UpdateMenu() {
             break;
         case 26:
             if (mBanner->IsBannerDone()) {
-                RequestAction(0xcf, 0);
+                RequestAction(0xcf, FALSE);
             }
             UpdateSendByKind();
             break;
         case 27:
             if (mBanner->IsBannerDone()) {
-                RequestAction(0xd3, 0);
+                RequestAction(0xd3, FALSE);
             }
             break;
     }
     if (mIsInputEnabled != FALSE) {
         if (mIsIdleTimeoutOn != FALSE && mIdleFrames >= mIdleLimit) {
-            RequestAction(mIdleAction, 0);
+            RequestAction(mIdleAction, FALSE);
             StopIdleTimeout();
         } else {
             if (mIsIdleTimeoutOn != FALSE) {
@@ -1923,23 +1923,23 @@ s32 CRangerNetScene::OnButtonPressed(s32 buttonId) {
 void CRangerNetScene::ShowLinkLevelButton(s32 kind) {
     switch (kind) {
         case RANGER_NET_LINK_ICON_NONE:
-            mMenuManager.SetButtonVisible(0, 0x17, 0);
-            mMenuManager.SetButtonVisible(0, 0x18, 0);
+            mMenuManager.SetButtonVisible(0, 0x17, FALSE);
+            mMenuManager.SetButtonVisible(0, 0x18, FALSE);
             ClearLinkLevelButton();
             break;
         case RANGER_NET_LINK_ICON_WCM:
-            mMenuManager.SetButtonVisible(0, 0x17, 0);
-            mMenuManager.SetButtonVisible(0, 0x18, 1);
+            mMenuManager.SetButtonVisible(0, 0x17, FALSE);
+            mMenuManager.SetButtonVisible(0, 0x18, TRUE);
             SetLinkLevelButton(0, 0x18, LINK_LEVEL_SOURCE_WIFI);
             break;
         case RANGER_NET_LINK_ICON_WM:
-            mMenuManager.SetButtonVisible(0, 0x17, 1);
-            mMenuManager.SetButtonVisible(0, 0x18, 0);
+            mMenuManager.SetButtonVisible(0, 0x17, TRUE);
+            mMenuManager.SetButtonVisible(0, 0x18, FALSE);
             SetLinkLevelButton(0, 0x17, LINK_LEVEL_SOURCE_WM);
             break;
         case RANGER_NET_LINK_ICON_BEACON:
-            mMenuManager.SetButtonVisible(0, 0x17, 1);
-            mMenuManager.SetButtonVisible(0, 0x18, 0);
+            mMenuManager.SetButtonVisible(0, 0x17, TRUE);
+            mMenuManager.SetButtonVisible(0, 0x18, FALSE);
             SetLinkLevelButton(0, 0x17, LINK_LEVEL_SOURCE_SCENE);
             break;
     }
@@ -2538,7 +2538,7 @@ void RangerNetBanner::Init(CRangerNetScene *scene, MenuManager *menuManager) {
         mBannerActors[i]->SetData(bannerData, NULL);
     }
     mMenuManager->SetButtonPriority(0, 0x2f, 3);
-    mMenuManager->SetButtonVisible(0, 0x2f, 0);
+    mMenuManager->SetButtonVisible(0, 0x2f, FALSE);
 }
 
 void RangerNetBanner::Release() {
@@ -2626,7 +2626,7 @@ void RangerNetBanner::Update() {
     }
     if (HasFlag(RANGER_NET_BANNER_CLOSING)) {
         if (mScaleFrames >= 30) {
-            mMenuManager->SetButtonVisible(0, 0x2f, 0);
+            mMenuManager->SetButtonVisible(0, 0x2f, FALSE);
             ClearFlags(RANGER_NET_BANNER_CLOSING);
         } else {
             scale = ((s64) ((30 - mScaleFrames) << 12) << 12) / 0x3c000;
@@ -2723,7 +2723,7 @@ void RangerNetBanner::StartBannerUp(s32 kind) {
     shownActor->SetPositionXY(0, 0);
     mMoveFrames = 0;
     mIsRising = TRUE;
-    mMenuManager->SetButtonVisible(0, 0x2f, 1);
+    mMenuManager->SetButtonVisible(0, 0x2f, TRUE);
     mMenuManager->SetButtonScale(0, 0x2f, 0x32, 0x1000);
     mScaleFrames = 0;
 }
@@ -2745,7 +2745,7 @@ void RangerNetBanner::StartBannerDown(s32 kind) {
     shownActor->SetPositionXY(0, -0x80000);
     mMoveFrames = 0;
     mIsRising = FALSE;
-    mMenuManager->SetButtonVisible(0, 0x2f, 1);
+    mMenuManager->SetButtonVisible(0, 0x2f, TRUE);
     mMenuManager->SetButtonScale(0, 0x2f, 0x32, 0x1000);
     mScaleFrames = 0;
 }
@@ -2759,7 +2759,7 @@ void RangerNetBanner::ClearBanner() {
     mBannerActor = NULL;
     mMoveFrames = 0;
     mScaleFrames = 0;
-    mMenuManager->SetButtonVisible(0, 0x2f, 0);
+    mMenuManager->SetButtonVisible(0, 0x2f, FALSE);
     ClearScreen();
 }
 
@@ -2874,20 +2874,20 @@ void RangerNetPrompt::Init(CRangerNetScene *scene, MenuManager *menuManager, Mes
 void RangerNetPrompt::Show(s32 firstAction, s32 secondAction) {
     mFirstAction = firstAction;
     mSecondAction = secondAction;
-    mMenuManager->SetButtonVisible(0, 0x1f, 1);
+    mMenuManager->SetButtonVisible(0, 0x1f, TRUE);
     mMenuManager->SetButtonAnimation(0, 0x1f, 6);
-    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 8), 0x2c, 0, 1, 1, 0);
-    mMenuManager->SetButtonVisible(0, 0x20, 1);
+    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 8), 0x2c, 0, 1, 1, FALSE);
+    mMenuManager->SetButtonVisible(0, 0x20, TRUE);
     mMenuManager->SetButtonAnimation(0, 0x20, 8);
-    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, 0);
+    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, FALSE);
     mState = RANGER_NET_PROMPT_READY;
     mScene->ShowPromptCursor(FALSE);
 }
 
 void RangerNetPrompt::Hide() {
-    mMenuManager->SetButtonVisible(0, 0x1f, 0);
+    mMenuManager->SetButtonVisible(0, 0x1f, FALSE);
     mMenuManager->SetButtonAnimation(0, 0x1f, 6);
-    mMenuManager->SetButtonVisible(0, 0x20, 0);
+    mMenuManager->SetButtonVisible(0, 0x20, FALSE);
     mMenuManager->SetButtonAnimation(0, 0x20, 8);
     mMenuManager->ClearLabel(0, 0x1a, 0);
     mState = RANGER_NET_PROMPT_HIDDEN;
@@ -2909,7 +2909,7 @@ void RangerNetPrompt::Update() {
             frames = mPressFrames;
             if (frames >= 0x1e) {
                 state = state == RANGER_NET_PROMPT_FIRST_PRESSED ? mFirstAction : mSecondAction;
-                mScene->RequestAction(state, 0);
+                mScene->RequestAction(state, FALSE);
                 Hide();
                 return;
             }

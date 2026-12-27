@@ -255,7 +255,7 @@ void CFieldUpper::ChangeScreen(s32 screenKind, s32 isTimed, s32 isForced, s32 is
         heaps = &gHeaps;
         heapIndex = heaps->mCurrentIndex;
         heaps->SetCurrent(1);
-        LoadNextScreen(1);
+        LoadNextScreen(TRUE);
         gHeaps.SetCurrent(heapIndex);
         return;
     }
@@ -270,7 +270,7 @@ void CFieldUpper::ChangeScreen(s32 screenKind, s32 isTimed, s32 isForced, s32 is
     (faders)->StartFadeOut(1, 0xa, 1);
 }
 
-BOOL CFieldUpper::LoadNextScreen(s32 isBlocking) {
+BOOL CFieldUpper::LoadNextScreen(BOOL isBlocking) {
     __typeof__(gScreenFaders) &faders = gScreenFaders;
     s32 screenKind;
     CBinaryFileLoadManage *loadManage;
@@ -353,7 +353,7 @@ void CFieldUpper::UpdateScreenSwitch() {
             if (faders->IsFading(1) != 0) {
                 return;
             }
-            nextState = LoadNextScreen(0) != FALSE ? FIELD_UPPER_SWITCH_RELOAD : FIELD_UPPER_SWITCH_LOAD;
+            nextState = LoadNextScreen(FALSE) != FALSE ? FIELD_UPPER_SWITCH_RELOAD : FIELD_UPPER_SWITCH_LOAD;
             mSwitchState = nextState;
             mNextScreenKind = FIELD_UPPER_SCREEN_NONE;
             return;

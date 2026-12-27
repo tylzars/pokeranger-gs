@@ -147,7 +147,7 @@ s32 SkyAreaTrigger::Update(CSkyContext *context, Vec2 *position) {
     return 0;
 }
 
-void SkyAreaTrigger::SetupRect(s32 index, RectS32 rect, s32 isInverted, s32 functionName) {
+void SkyAreaTrigger::SetupRect(s32 index, RectS32 rect, BOOL isInverted, s32 functionName) {
     mIsEnabled = TRUE;
     mX = rect.x;
     mY = rect.y;
@@ -163,7 +163,7 @@ void SkyAreaTrigger::SetupRect(s32 index, RectS32 rect, s32 isInverted, s32 func
     mIsCircle = FALSE;
 }
 
-void SkyAreaTrigger::SetupCircle(s32 index, Vec3 circle, s32 isInverted, s32 functionName) {
+void SkyAreaTrigger::SetupCircle(s32 index, Vec3 circle, BOOL isInverted, s32 functionName) {
     mIsEnabled = TRUE;
     mX = circle.x;
     mY = circle.y;

@@ -474,7 +474,7 @@ void CDoubleScreenObjectManage::InitObjects() {
     s32 v1 = 1;
     v2 = 0;
     while (v2 < mCapacity) {
-        v3 = (CDoubleScreenObject *) AddActor(NULL, 1);
+        v3 = (CDoubleScreenObject *) AddActor(NULL, TRUE);
         v3->SetupIcon();
         v3->Disable();
         v3->mUnk_08 = 0;

@@ -165,11 +165,11 @@ void MenuManager::CreateMenuBgText(s32 screen, s32 charOffset, s32 scrBase, s32 
 
 void MenuManager::UploadObjTextPalettes(s32 screen) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        gPaletteFiles.UploadRowByFileId(1, screen, 0xe, 0x1000117);
-        gPaletteFiles.UploadRowByFileId(1, screen, 0xf, 0x1000116);
+        gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xe, 0x1000117);
+        gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xf, 0x1000116);
         return;
     }
-    gPaletteFiles.UploadRowByFileId(1, screen, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xe, 0x1000117);
 }
 
 BOOL MenuManager::AdvanceObjTextPalettes() {
@@ -180,7 +180,7 @@ BOOL MenuManager::AdvanceObjTextPalettes() {
         case MENU_PALETTE_FIRST_ROW:
             if (gPaletteFiles.IsReady() != 0) {
                 mTextPaletteState = MENU_PALETTE_SECOND_ROW;
-                gPaletteFiles.UploadRowByFileId(1, mLoadScreen, 0xf, 0x1000116);
+                gPaletteFiles.UploadRowByFileId(TRUE, mLoadScreen, 0xf, 0x1000116);
             }
             return FALSE;
         case MENU_PALETTE_SECOND_ROW:
@@ -196,11 +196,11 @@ BOOL MenuManager::AdvanceObjTextPalettes() {
 
 void MenuManager::UploadBgTextPalettes(s32 screen) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        gPaletteFiles.UploadRowByFileId(0, screen, 0xe, 0x1000117);
-        gPaletteFiles.UploadRowByFileId(0, screen, 0xf, 0x1000116);
+        gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xe, 0x1000117);
+        gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xf, 0x1000116);
         return;
     }
-    gPaletteFiles.UploadRowByFileId(0, screen, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xe, 0x1000117);
 }
 
 BOOL MenuManager::AdvanceBgTextPalettes() {
@@ -211,7 +211,7 @@ BOOL MenuManager::AdvanceBgTextPalettes() {
         case MENU_PALETTE_FIRST_ROW:
             if (gPaletteFiles.IsReady() != 0) {
                 mTextPaletteState = MENU_PALETTE_SECOND_ROW;
-                gPaletteFiles.UploadRowByFileId(0, mLoadScreen, 0xf, 0x1000116);
+                gPaletteFiles.UploadRowByFileId(FALSE, mLoadScreen, 0xf, 0x1000116);
             }
             return FALSE;
         case MENU_PALETTE_SECOND_ROW:
@@ -230,7 +230,7 @@ void MenuManager::InitLabelTextBox(s32 screen, s32 componentId, s32 boxIndex, s3
 }
 
 void MenuManager::PrintLabelText(s32 screen, s32 componentId, const void *text, s32 left, s32 top, s32 color,
-                                 s32 centered, s32 isUppercase) {
+                                 s32 centered, BOOL isUppercase) {
     (*mScreens[screen].mMenus)->FindLabel(componentId)->PrintText(text, left, top, color, centered, isUppercase);
 }
 
@@ -390,7 +390,7 @@ s32 MenuManager::GetButtonY(s32 screen, s32 componentId) {
     return -1;
 }
 
-void MenuManager::SetButtonsAndExtObjsVisible(s32 screen, s32 isVisible) {
+void MenuManager::SetButtonsAndExtObjsVisible(s32 screen, BOOL isVisible) {
     u32 count;
     u32 i;
     CMenuComponent *component;
@@ -470,7 +470,7 @@ void MenuManager::SetButtonScale(s32 screen, s32 componentId, s32 scaleX, s32 sc
     button->SetScale(scaleX, scaleY);
 }
 
-void MenuManager::SetButtonVisible(s32 screen, s32 componentId, s32 isVisible) {
+void MenuManager::SetButtonVisible(s32 screen, s32 componentId, BOOL isVisible) {
     CMenu *menu;
     CMenuButton *button;
 
@@ -609,7 +609,7 @@ void MenuManager::SetExtObjAnimation(s32 screen, s32 componentId, void *files, s
     extObj->SetCellAnimation((struct ObjFiles *) files, seqIndex);
 }
 
-void MenuManager::SetExtObjVisible(s32 screen, s32 componentId, s32 isVisible) {
+void MenuManager::SetExtObjVisible(s32 screen, s32 componentId, BOOL isVisible) {
     CMenu *menu;
     CMenuExtObj *extObj;
 
@@ -1108,7 +1108,7 @@ void MenuManager::SetScrollButtonAnimations(s32 upPressedAnim, s32 upAnim, s32 u
                                      downDisabledAnim);
 }
 
-void MenuManager::SetScrollListEnabled(s32 isEnabled) {
+void MenuManager::SetScrollListEnabled(BOOL isEnabled) {
     ResetPressedId();
     mScrollList->mEnabled = isEnabled;
 }

@@ -350,7 +350,7 @@ void CFieldUpperNormal::PlacePlayerIcon() {
     mMenuManager.SetComponentPosition(1, 0xa, x, y);
 }
 
-void CFieldUpperNormal::SetPlayerIconVisible(s32 isVisible) {
+void CFieldUpperNormal::SetPlayerIconVisible(BOOL isVisible) {
     mMenuManager.SetExtObjVisible(1, 0xa, isVisible);
 }
 
@@ -391,7 +391,7 @@ BOOL CFieldUpperNormal::TryFinishIconLoads() {
             SetupPartyRow(i, moveLevel, hasMarker);
         }
         while (i < 7) {
-            SetupPartyRow(i, -1, 0);
+            SetupPartyRow(i, -1, FALSE);
             i++;
         }
         return TRUE;
@@ -435,7 +435,7 @@ static inline CMenu *SetupPartyRow_inline(CFieldUpperNormal *a0) {
     return a0->mMenuManager.mScreens[1].mCurrentMenu;
 }
 
-void CFieldUpperNormal::SetupPartyRow(s32 row, s32 moveLevel, s32 hasMarker) {
+void CFieldUpperNormal::SetupPartyRow(s32 row, s32 moveLevel, BOOL hasMarker) {
     CMenu *menu;
     CMenuComponent *levelButton;
     CMenuComponent *rowComponent;
@@ -491,10 +491,11 @@ void CFieldUpperNormal::ShowAreaNamesAndMarker() {
     mMenuManager.ClearLabel(1, 0, 0);
     mMenuManager.ClearLabel(1, 1, 0);
     if (nameIndex != 0 && nameIndex >= 0) {
-        mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x100010a, nameIndex), 0x38, 0, 7, 1, 0);
+        mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x100010a, nameIndex), 0x38, 0, 7, 1, FALSE);
     }
     if (secondNameIndex != 0 && secondNameIndex >= 0) {
-        mMenuManager.PrintLabelText(1, 1, (messages->GetMessage(0x100010a, secondNameIndex + 0xd)), 0x38, 0, 1, 1, 0);
+        mMenuManager.PrintLabelText(1, 1, (messages->GetMessage(0x100010a, secondNameIndex + 0xd)), 0x38, 0, 1, 1,
+                                    FALSE);
     }
     PlaceAreaMarker();
 }

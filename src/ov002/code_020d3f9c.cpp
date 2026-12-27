@@ -166,9 +166,9 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
     mActorBuffer = AllocMemory(0x67800, 4);
     mPartyPokemons = new CFieldPokemon[7];
     mPartyNpcs = new CFieldPartyNpc[2];
-    mPlayerVramBlock = gTexturePool.CreateVramBlock(0xc00, 0, 1);
-    mPartnerVramBlock = gTexturePool.CreateVramBlock(0xc00, 0, 1);
-    mSharedVramBlock = gTexturePool.CreateVramBlock(0x5400, 0, 1);
+    mPlayerVramBlock = gTexturePool.CreateVramBlock(0xc00, 0, TRUE);
+    mPartnerVramBlock = gTexturePool.CreateVramBlock(0xc00, 0, TRUE);
+    mSharedVramBlock = gTexturePool.CreateVramBlock(0x5400, 0, TRUE);
     mPartyVramBlocks = new CTextureVramBlock[7];
     {
         u32 e = (mSharedVramBlock->mVramKey & 0xffff) << 3;
@@ -183,7 +183,7 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
     }
     mPartyNpcVramBlocks = (CTextureVramBlock **) AllocMemory(8, 4);
     for (s32 i = 0; i < 2; i++) {
-        mPartyNpcVramBlocks[i] = gTexturePool.CreateVramBlock(0xc00, 0, 1);
+        mPartyNpcVramBlocks[i] = gTexturePool.CreateVramBlock(0xc00, 0, TRUE);
     }
     mChapterScriptBuffer = (struct Unk0200bb78 **) AllocMemory(0xf000, 4);
     mChapterMessageBuffer = (struct Unk0200bb78 **) AllocMemory(0x9000, 4);
@@ -654,7 +654,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         q->AddPokemon(p->mPokemonId, p->mUnk_08, n, 0);
         gSoundManager.LoadSeqGroup(0x55);
         gSoundManager.StartSeq(0x54, 0);
-        SetScriptFunction("sToCapture", 0, 0);
+        SetScriptFunction("sToCapture", FALSE, 0);
         func_ov002_020dfacc_inline(7, 0);
         mEffectManage.mUnk_30 = -1;
         gSaveData.SetSceneArg(0, -1);
@@ -1012,7 +1012,7 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
     } else {
         gSoundManager.LoadGroupOtherTwin(0x1b5);
     }
-    LoadMapContents(params, 0, 0);
+    LoadMapContents(params, 0, FALSE);
     gSoundManager.func_02021d00();
     gSoundManager.func_02021d0c(-1);
     rideKind = GetPlayer(-1)->mRideKind;
@@ -1135,7 +1135,7 @@ static inline struct CFieldActorManage *LoadMapContents_inline15(CFieldContext *
     return a->mNpcManage;
 }
 
-void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMultiPlay) {
+void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMultiPlay) {
     struct Vec2 position;
     struct ActorData *shadowData;
     CBinaryFileLoadManage *loadManage;
@@ -1326,7 +1326,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
             for (s32 i = 0; i < l->mEntryCount; i++) {
                 struct Unk020400f8B *e = LoadMapContents_inline2(l, i);
                 PokeParam *d = gPokeParamTable.GetEntry(e->mUnk_06);
-                CFieldWildPokemon *p = (CFieldWildPokemon *) manage->AddActor(CreateWildPokemon(), 1);
+                CFieldWildPokemon *p = (CFieldWildPokemon *) manage->AddActor(CreateWildPokemon(), TRUE);
                 struct ActorData *r;
                 s32 loadFlags;
                 s32 j;
@@ -1580,7 +1580,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                     x = (d->mShadowScale << 12) / 64;
                     y = d->mBaseHeight << 12;
                 }
-                p = (CFieldNpc *) manage->AddActor(NULL, 1);
+                p = (CFieldNpc *) manage->AddActor(NULL, TRUE);
                 p->SetPositionAndHeight(e->mUnk_00 << 12, e->mUnk_02 << 12, y);
                 p->SetData(r, NULL);
                 p->Enable();
@@ -1638,7 +1638,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
         mEventRectManage.ReleaseRects();
     }
     if (mMapKind != 10) {
-        ShowNormalUpperScreen(1);
+        ShowNormalUpperScreen(TRUE);
     } else if (mUpper != NULL) {
         mUpper->ChangeScreen(FIELD_UPPER_SCREEN_LOBBY, 0, 1, 1);
     }
@@ -2177,7 +2177,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
     s32 n = gSaveData.GetPartyCount(party);
     for (s32 i = 0; i < n; i++) {
         s32 k = AllocPartySlot();
-        p = (CFieldPokemon *) gFieldPartyManage.AddActor(GetPartyPokemon(k), 0);
+        p = (CFieldPokemon *) gFieldPartyManage.AddActor(GetPartyPokemon(k), FALSE);
 
         if (p != NULL) {
             s32 d = gSaveData.GetPartyPokemonId(i, party);
@@ -2210,7 +2210,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
 
     n = gSaveData.GetPartyNpcCount();
     for (s32 i = 0; i < n; i++) {
-        p = (CFieldPokemon *) gFieldPartyNpcManage.AddActor(GetPartyNpc(i), 0);
+        p = (CFieldPokemon *) gFieldPartyNpcManage.AddActor(GetPartyNpc(i), FALSE);
 
         if (p != NULL) {
             struct ActorData *r;
@@ -2343,7 +2343,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 s32 a = gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty);
                 PokeParam *b = gPokeParamTable.GetEntry(a);
                 struct ActorData *c = mPartyLoader.mData;
-                CFieldPokemon *d = gFieldPartyManage.AddActor(GetPartyPokemon(mPartyLoadSlot), 0);
+                CFieldPokemon *d = gFieldPartyManage.AddActor(GetPartyPokemon(mPartyLoadSlot), FALSE);
                 d->ResetPokemonFields();
                 d->mIsPartyMember = 1;
                 d->SetData(c, GetPartyVramBlock(mPartyLoadSlot));
@@ -2392,7 +2392,7 @@ s32 CFieldContext::UpdatePartyLoad() {
         }
         case 6:
             if (mPartyLoader.UpdateLoad()) {
-                CFieldActor *a = (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), 0);
+                CFieldActor *a = (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), FALSE);
                 struct ActorData *b = mPartyLoader.mData;
                 a->SetData(b, GetPartyNpcVramBlock(mPartyLoadIndex));
                 a->mUnk_08 = gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[mPartyLoadIndex];
@@ -2509,7 +2509,7 @@ s32 CFieldContext::GetPlayerCount() {
     return !commuPlayers ? 1 : commuPlayers->mActorCount;
 }
 
-void CFieldContext::ShowNormalUpperScreen(s32 isImmediate) {
+void CFieldContext::ShowNormalUpperScreen(BOOL isImmediate) {
     CFieldUpper *upper;
 
     upper = mUpper;

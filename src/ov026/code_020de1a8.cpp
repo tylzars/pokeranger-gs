@@ -166,7 +166,7 @@ s32 CMultiPlayCaptureInfo::LoadIconObjects() {
 }
 
 void CMultiPlayCaptureInfo::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(0x10000f6, 5), 0x38, 4, 3, 1, 0);
+    mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(0x10000f6, 5), 0x38, 4, 3, 1, FALSE);
 }
 
 void CMultiPlayCaptureInfo::ShowFinalPokemon() {
@@ -189,8 +189,8 @@ void CMultiPlayCaptureInfo::ShowFinalPokemon() {
     assistOffset = pokeParam->mAssistKind << 2;
     mMenuManager->ReloadObjFiles(1, mAssistIconFiles[0], assistOffset + 0xe02, assistOffset + 0xe01,
                                  assistOffset + 0xe03, assistOffset + 0xe04, -2);
-    mMenuManager->PrintLabelText(1, 3, mMessages->GetMessage(0x100010c, pokeParam->mBrowserNumber), 3, 1, 1, 0, 1);
-    mMenuManager->PrintLabelText(1, 0xc, mMessages->GetMessage(0x10000f6, 0x12), 9, 1, 1, 0, 0);
+    mMenuManager->PrintLabelText(1, 3, mMessages->GetMessage(0x100010c, pokeParam->mBrowserNumber), 3, 1, 1, 0, TRUE);
+    mMenuManager->PrintLabelText(1, 0xc, mMessages->GetMessage(0x10000f6, 0x12), 9, 1, 1, 0, FALSE);
     isUnlocked = gSaveData.IsMultiPartnerUnlocked(partnerIndex);
     mMenuManager->SetButtonVisible(1, 0x27, isUnlocked == FALSE);
     aid = mOwnAid;
@@ -238,8 +238,8 @@ void CMultiPlayCaptureInfo::ShowCatches() {
                 mMenuManager->ReloadObjFiles(1, mAssistIconFiles[row], assistOffset + 0xe02, assistOffset + 0xe01,
                                              assistOffset + 0xe03, assistOffset + 0xe04, -2);
                 mMenuManager->PrintLabelText(1, row + 3, mMessages->GetMessage(0x100010c, pokeParam->mBrowserNumber), 3,
-                                             1, 1, 0, 1);
-                mMenuManager->PrintLabelText(1, row + 0xc, gCommuDataManager->GetPlayerName(aid), 9, 1, 1, 0, 0);
+                                             1, 1, 0, TRUE);
+                mMenuManager->PrintLabelText(1, row + 0xc, gCommuDataManager->GetPlayerName(aid), 9, 1, 1, 0, FALSE);
                 isUnlocked = gSaveData.IsMultiPartnerUnlocked(partnerIndex);
                 mMenuManager->SetButtonVisible(1, row + 0x27, isUnlocked == FALSE);
                 mMenuManager->QueueScreenCopy(1, row + (aid == mOwnAid ? aid * 9 + 0x24 : aid * 9));
@@ -288,12 +288,12 @@ void CMultiPlayCaptureInfo::PressNextButton() {
     ShowNextButton(TRUE, mHasTrade);
 }
 
-void CMultiPlayCaptureInfo::ShowNextButton(s32 isShown, s32 hasTrade) {
+void CMultiPlayCaptureInfo::ShowNextButton(BOOL isShown, BOOL hasTrade) {
     mHasTrade = hasTrade;
     if (isShown != FALSE) {
         mMenuManager->SetButtonVisible(1, 0, TRUE);
         mMenuManager->PrintLabelText(1, 2, mMessages->GetMessage(0x10000f6, hasTrade != FALSE ? 6 : 7), 0x38,
-                                     mNextLabelOffsetY + 3, 1, 1, 0);
+                                     mNextLabelOffsetY + 3, 1, 1, FALSE);
         return;
     }
     mMenuManager->SetButtonVisible(1, 0, FALSE);

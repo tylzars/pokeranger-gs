@@ -131,7 +131,7 @@ extern struct InetConnect data_ov004_022b32c4;
 extern const s32 gRangerNetSendConfirmMessages[14];
 extern s32 gMissionDownloadResult;
 
-s32 GetErrorMessageIndex(s32 errorCode, s32 isReverseLookup);
+s32 GetErrorMessageIndex(s32 errorCode, BOOL isReverseLookup);
 
 /* per row: first and last error code, then the message index */
 extern const s32 gRangerNetErrorCodeRanges[147];

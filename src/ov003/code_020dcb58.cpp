@@ -425,7 +425,7 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
             if (mContext->IsSinglePlay() == 0) {
                 if (!func_ov003_020ddbf0_inline(GetPartyMenu(this))) {
                     if (func_ov003_020ddbf0_inline2(this)) {
-                        GetPartyMenu(this)->AddItem(mParty[0].mPokemonId, 0);
+                        GetPartyMenu(this)->AddItem(mParty[0].mPokemonId, FALSE);
                         GetPartyMenu(this)->LoadFiles();
                     }
                 }
@@ -1315,7 +1315,7 @@ void CCapturePlayer::DrawPartyMenu() {
     NopPartyAssistMenu();
 }
 
-void CCapturePlayer::RecoverGauge(s32 amount, s32 isInstant, s32 effectArg) {
+void CCapturePlayer::RecoverGauge(s32 amount, BOOL isInstant, s32 effectArg) {
     if (mKind != 1) {
         return;
     }

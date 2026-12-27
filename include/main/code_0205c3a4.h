@@ -74,7 +74,7 @@ public:
     u32 GetPartyObjectId(s32 a1, s32 a2);
     void SetPartyNpc(s32 a1, s32 a2, s32 a3, s8 *a4);
     struct Vec2 *GetStoredTargetObjectPosition(s32 a1);
-    void SetBrowserState(s32 a1, s32 a2, s32 a3);
+    void SetBrowserState(s32 a1, s32 a2, BOOL a3);
     s32 GetPokePortId(s32 a1);
     void ResetSaveData();
     void ClearSaveValues();
@@ -91,7 +91,7 @@ public:
     void StartScriptCountUp(s32 a1);
     void AdvanceScriptTimer(s32 a1);
     s32 GetScriptTimerStatus();
-    void SetTargetObjectDisabled(s32 a1, s32 a2, s32 a3);
+    void SetTargetObjectDisabled(s32 a1, s32 a2, BOOL a3);
     BOOL IsTargetObjectDisabled(s32 a1, s32 a2);
     s32 SetCustomPoints(s32 a1);
     void AddCustomPoints(s32 a1);
@@ -113,16 +113,16 @@ public:
     s32 GetAllPokePortIdCount();
     s32 GetAllPokePortId(s32 a1);
     void ClearPokePortIds();
-    void SetMultiPartnerUnlocked(s32 a1, s32 a2);
+    void SetMultiPartnerUnlocked(s32 a1, BOOL a2);
     BOOL IsMultiPartnerUnlocked(s32 a1);
     void SetMultiPartnerFirstLevel(s32 a1, s32 a2);
     void SetMultiPartnerSecondLevel(s32 a1, s32 a2);
     void SetMultiPartnerThirdLevel(s32 a1, s32 a2);
-    void SetMultiQuestState(s32 a1, s32 a2, s32 a3);
+    void SetMultiQuestState(s32 a1, s32 a2, BOOL a3);
     s32 GetMultiQuestState(s32 a1);
-    void func_0205e1d8(s32 a1, s32 a2);
+    void func_0205e1d8(s32 a1, BOOL a2);
     BOOL func_0205e234(s32 a1);
-    void func_0205e264(s32 a1, s32 a2);
+    void func_0205e264(s32 a1, BOOL a2);
     BOOL func_0205e2c0(s32 a1);
     void SetMultiPartner(s32 a1);
     s32 GetMultiPartnerIndex();

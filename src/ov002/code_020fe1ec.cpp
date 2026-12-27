@@ -667,7 +667,7 @@ void CFieldWildPokemon::DisableLinkedTarget() {
         return;
     }
     target->Disable();
-    gSaveData.SetTargetObjectDisabled(((u32) target->mUnk_08 >> 16) & 0xfff, (u16) target->mUnk_08, 1);
+    gSaveData.SetTargetObjectDisabled(((u32) target->mUnk_08 >> 16) & 0xfff, (u16) target->mUnk_08, TRUE);
 }
 
 void CFieldWildPokemon::EnableLinkedTarget() {
@@ -682,7 +682,7 @@ void CFieldWildPokemon::EnableLinkedTarget() {
     }
     target->Enable();
     target->SetPosition(GetPosition());
-    gSaveData.SetTargetObjectDisabled(((u32) target->mUnk_08 >> 16) & 0xfff, (u16) target->mUnk_08, 0);
+    gSaveData.SetTargetObjectDisabled(((u32) target->mUnk_08 >> 16) & 0xfff, (u16) target->mUnk_08, FALSE);
 }
 
 static inline u32 IndexOf020ff450(CFieldActorManage *manage, CActor *actor) {

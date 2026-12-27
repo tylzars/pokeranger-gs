@@ -167,9 +167,9 @@ void CReleaseScene::LoadResource() {
     CreatePokemonActors();
     CreateUiActors();
     if (mPartyCount > 0) {
-        gMessageWindow.StartMessage(0x10000e3, 1, 0, 1, 0, 0, 1, 0);
+        gMessageWindow.StartMessage(0x10000e3, 1, 0, 1, 0, FALSE, 1, FALSE);
     } else {
-        gMessageWindow.StartMessage(0x10000e3, 3, 0, 1, 0, 0, 1, 0);
+        gMessageWindow.StartMessage(0x10000e3, 3, 0, 1, 0, FALSE, 1, FALSE);
     }
     for (s32 partySlot = 0; partySlot < 8; partySlot++) {
         pokemonId = gSaveData.GetPartyPokemonId(partySlot, -1);
@@ -247,7 +247,7 @@ s32 CReleaseScene::Update() {
             s32 gauge = gSaveData.GetSaveValue_inline4();
             s32 fullGauge = gSaveData.GetGaugeMax();
             if (hasRecover == TRUE && gauge < fullGauge) {
-                gMessageWindow.StartMessage(0x010000e3, 2, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x010000e3, 2, 0, 1, 0, FALSE, 1, FALSE);
                 mState = RELEASE_STATE_RECOVER_CHOICE;
             } else {
                 mState = RELEASE_STATE_START_LEAVING;
@@ -310,7 +310,7 @@ s32 CReleaseScene::Update() {
         mActors[16].mSlotActor->Disable();
         mState = RELEASE_STATE_LEAVING;
         if (mSelectedCount > 1) {
-            gMessageWindow.StartMessage(0x010000e3, 5, 0, 1, 0, 0, 1, 0);
+            gMessageWindow.StartMessage(0x010000e3, 5, 0, 1, 0, FALSE, 1, FALSE);
         } else {
             u16 browserNumber = 0;
             for (s32 i = 0; i < mSlotCount; i++) {
@@ -320,7 +320,7 @@ s32 CReleaseScene::Update() {
                 }
             }
             gMessageWindow.SetMessageParam(0, browserNumber);
-            gMessageWindow.StartMessage(0x010000e3, 4, 0, 1, 0, 0, 1, 0);
+            gMessageWindow.StartMessage(0x010000e3, 4, 0, 1, 0, FALSE, 1, FALSE);
         }
     }
     if (mState == RELEASE_STATE_LEAVING) {
@@ -452,7 +452,7 @@ void CReleaseScene::CreatePokemonActor(s32 slot, s32 fileId, PokeParam *param) {
         mActorData[slot] = FindOrLoadActorData(fileId, 3);
     }
     mActors[slot].mSlotAngle = 0x6000;
-    actor = mActorManage.AddActor(NULL, 1);
+    actor = mActorManage.AddActor(NULL, TRUE);
     if (actor) {
         actor->SetData(mActorData[slot], NULL);
         slotX = GetSlotX(slot);
@@ -658,7 +658,7 @@ void CReleaseScene::CreateUiActor(s32 dataIndex, s32 actorIndex, s32 animIndex, 
     if (actorIndex >= 0x14) {
         slot = actorIndex - 0x14;
     }
-    actor = mActorManage.AddActor(NULL, 1);
+    actor = mActorManage.AddActor(NULL, TRUE);
     if (actor != NULL) {
         actor->SetData(mActorData[dataIndex], NULL);
         if (slot > 7) {
@@ -1210,16 +1210,16 @@ s32 SetMessageNameTwinSyscall(struct Vec2 *args) {
 }
 
 s32 StartFieldBottomMessageSyscall(struct FieldSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartFieldBottomTwinSyscall(struct FieldSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 1, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 1, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartFieldBottomOtherTwinSyscall(struct FieldSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 2, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 2, TRUE, 1, FALSE);
     return 0;
 }

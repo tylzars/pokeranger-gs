@@ -64,7 +64,7 @@ public:
     void PrintPowerGain();
     void PrintGaugeMaxGain();
     void SetupBonusRows();
-    void SkipLevelUp(s32 a1);
+    void SkipLevelUp(BOOL a1);
 
     /* 0008 */ MenuManager mMenuManager;
     /* 2390 */ struct ObjFiles *mRankObjFiles;

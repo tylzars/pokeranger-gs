@@ -21,7 +21,7 @@ void RangerNetMessageWindow::PrintPeerIdForm() {
 
     headerY = PrintPeerHeader(mPeerNumber, TRUE);
     OS_SPrintf(text, "%s%04d%s%04d", mMessageFiles->GetMessage(0x10000f9, 0x3b), mPeerIdLow, "-", mPeerIdHigh);
-    mMenuManager->PrintLabelText(0, 0x16, text, 2, headerY + 0x10, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, text, 2, headerY + 0x10, 0xd, 0, FALSE);
     if (mIsConfirming != FALSE) {
         PrintFooter(5, TRUE);
         return;
@@ -35,7 +35,7 @@ void RangerNetMessageWindow::PrintPeerNameForm() {
 
     headerY = PrintPeerHeader(mPeerNumber, FALSE);
     OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), mNameText);
-    mMenuManager->PrintLabelText(0, 0x16, text, 0x14, headerY + 0x10, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, text, 0x14, headerY + 0x10, 0xd, 0, FALSE);
     PrintFooter(mFooterIndex, FALSE);
 }
 
@@ -52,14 +52,15 @@ s32 RangerNetMessageWindow::PrintPeerHeader(s32 peerNumber, s32 isIdForm) {
     if (isIdForm != 0) {
         headingOffset += 0x12;
     }
-    mMenuManager->PrintLabelText(0, 0x16, messageFiles->GetMessage(0x10000f9, 0x39), left + headingOffset, 5, 3, 1, 0);
-    mMenuManager->PrintLabelText(0, 0x16, mMessageFiles->GetMessage(0x10000f9, 0x3a), left, 0x15, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, messageFiles->GetMessage(0x10000f9, 0x39), left + headingOffset, 5, 3, 1,
+                                 FALSE);
+    mMenuManager->PrintLabelText(0, 0x16, mMessageFiles->GetMessage(0x10000f9, 0x3a), left, 0x15, 0xd, 0, FALSE);
     OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(0x10000f9, 0x3c), peerNumber);
-    mMenuManager->PrintLabelText(0, 0x16, text, left, 0x25, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, text, left, 0x25, 0xd, 0, FALSE);
     return 0x25;
 }
 
-void RangerNetMessageWindow::PrintFooter(s32 footerIndex, s32 isIdForm) {
+void RangerNetMessageWindow::PrintFooter(s32 footerIndex, BOOL isIdForm) {
     s32 left;
     const char *footer;
     class MessageFiles *messageFiles;
@@ -79,7 +80,7 @@ void RangerNetMessageWindow::PrintFooter(s32 footerIndex, s32 isIdForm) {
         footer =
             footerIndex == 3 ? messageFiles->GetMessage(0x10000f9, 0x54) : messageFiles->GetMessage(0x10000f9, 0x41);
     }
-    mMenuManager->PrintLabelText(0, 0x16, footer, left, 0x55, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, footer, left, 0x55, 0xd, 0, FALSE);
 }
 
 RangerNetPageButtons::RangerNetPageButtons() {

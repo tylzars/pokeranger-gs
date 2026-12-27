@@ -88,7 +88,7 @@ s32 CSkyShotObjectManage::InitShots() {
         return capacity;
     }
     do {
-        shot = (CSkyShotObject *) AddActor(NULL, 1);
+        shot = (CSkyShotObject *) AddActor(NULL, TRUE);
         shot->mUsesFixedSortKey = TRUE;
         shot->mFixedSortKey = 0xb80;
         shot->mDrawImp.mPolygonId = 2;

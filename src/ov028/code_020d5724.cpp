@@ -99,7 +99,7 @@ struct DemoTextureData *CDemoTextureDataManage::LoadData(s32 fileId) {
     fileLoadManage->Load(&textureData->mPaletteFile, fileId + 1, NULL, 0);
     DC_StoreAll();
     textureData->mTexture = gTexturePool.CreateTexture(textureData->mCharFile.mCharData, 0, 1);
-    textureData->mTexturePalette = gPalettePool.CreatePalette(textureData->mPaletteFile.mPaletteData, 1);
+    textureData->mTexturePalette = gPalettePool.CreatePalette(textureData->mPaletteFile.mPaletteData, TRUE);
     texture = textureData->mTexture;
     texture->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
     LoadPaletteVram(textureData->mTexturePalette, &gPalettePool.mVramManagerWork, 1, 0, 0);

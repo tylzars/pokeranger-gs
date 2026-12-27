@@ -119,7 +119,7 @@ struct CapturePokemonParam;
 struct Vec2 {
 #ifdef __cplusplus
     s32 LengthSquared();
-    BOOL PickMoveTarget(Vec2 *a1, CapturePokemonParam *a2, s32 a3, s32 a4, s32 a5);
+    BOOL PickMoveTarget(Vec2 *a1, CapturePokemonParam *a2, s32 a3, s32 a4, BOOL a5);
 #endif
 
     /* 0 */ s32 mX;

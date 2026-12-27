@@ -361,7 +361,7 @@ CActor *EnvEffectCache::TakeActor() {
         mUsedActorCount = usedCount + 1;
         return actor;
     }
-    return mActorManage.AddActor(NULL, 1);
+    return mActorManage.AddActor(NULL, TRUE);
 }
 
 s32 EnvEffectCache::FindSlot(s32 cacheKind, s32 fileId) {

@@ -356,7 +356,7 @@ void CCaptureUpperNormalScreen::InitTextBoxes() {
 
     boxIndex = 0;
     mMenuManager.InitLabelTextBox(1, 0x33, boxIndex++, 0x1000115, -1, -1);
-    mMenuManager.PrintLabelText(1, 0x33, gMessageFiles.GetMessage(0x10000ea, 1), 0x28, 1, 3, 1, 0);
+    mMenuManager.PrintLabelText(1, 0x33, gMessageFiles.GetMessage(0x10000ea, 1), 0x28, 1, 3, 1, FALSE);
     mMenuManager.SetButtonPriority(1, 0, 1);
     struct CaptureUpperRowComponents *components = gCaptureUpperRowComponents;
     row = 0;
@@ -384,7 +384,7 @@ void CCaptureUpperNormalScreen::PrintPokemonNames() {
             mMenuManager.PrintLabelText(
                 1, components->mRestComponentIds[3],
                 messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber), 0x20, 1, 1, 1,
-                1);
+                TRUE);
         }
         components++;
     }

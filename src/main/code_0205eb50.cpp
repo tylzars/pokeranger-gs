@@ -72,7 +72,7 @@ void RangerNetMissionFlags::Reset() {
     IsRangerNetMissionRecordValid_inline()->mCompletedBits = 0;
 }
 
-void RangerNetMissionFlags::SetHasResult(s32 mission, s32 isSet) {
+void RangerNetMissionFlags::SetHasResult(s32 mission, BOOL isSet) {
     struct RangerNetMissionRecord *groupRecord;
     struct RangerNetMissionRecord *record;
     struct RangerNetMissionRecord *clearRecord;
@@ -89,10 +89,10 @@ void RangerNetMissionFlags::SetHasResult(s32 mission, s32 isSet) {
                 case 6:
                     groupRecord = IsRangerNetMissionRecordValid_inline();
                     groupRecord->mResultBits = groupRecord->mResultBits & ~0x78;
-                    SetResultSent(3, 0);
-                    SetResultSent(4, 0);
-                    SetResultSent(5, 0);
-                    SetResultSent(6, 0);
+                    SetResultSent(3, FALSE);
+                    SetResultSent(4, FALSE);
+                    SetResultSent(5, FALSE);
+                    SetResultSent(6, FALSE);
                     break;
             }
             record = IsRangerNetMissionRecordValid_inline();
@@ -122,7 +122,7 @@ BOOL RangerNetMissionFlags::HasResult(s32 mission) {
     return FALSE;
 }
 
-void RangerNetMissionFlags::SetResultSent(s32 mission, s32 isSet) {
+void RangerNetMissionFlags::SetResultSent(s32 mission, BOOL isSet) {
     struct RangerNetMissionRecord *record;
     struct RangerNetMissionRecord *clearRecord;
 
@@ -158,7 +158,7 @@ BOOL RangerNetMissionFlags::IsResultSent(s32 mission) {
     return FALSE;
 }
 
-void RangerNetMissionFlags::SetCompleted(s32 mission, s32 isSet) {
+void RangerNetMissionFlags::SetCompleted(s32 mission, BOOL isSet) {
     if (IsRangerNetMissionRecordValid() == 0) {
         Reset();
     }

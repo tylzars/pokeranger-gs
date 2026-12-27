@@ -53,7 +53,7 @@ void CWaterEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
     }
     data = dataManage->FindOrLoadData(0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     for (index = 0; index < mCapacity; index++) {
-        AddActor(NULL, 1);
+        AddActor(NULL, TRUE);
         mActors[index]->SetData(data, NULL);
         mActors[index]->mUsesFixedSortKey = TRUE;
         mActors[index]->mFixedSortKey = 0x300;

@@ -177,16 +177,16 @@ void CMultiPlayPartnerInfo::LoadImages() {
 }
 
 void CMultiPlayPartnerInfo::PrintHeadings() {
-    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(0x10000fe, 0x19), 0x38, 0, 3, 1, 0);
-    mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(0x10000fe, 0x1a), 0x48, 0, 3, 1, 0);
-    mMenuManager->PrintLabelText(1, 4, mMessages->GetMessage(0x10000fe, 2), 0x28, 0, 1, 1, 0);
-    mMenuManager->PrintLabelText(1, 5, mMessages->GetMessage(0x10000fe, 5), 0x28, 0, 1, 1, 0);
-    mMenuManager->PrintLabelText(1, 6, mMessages->GetMessage(0x10000fe, 4), 0x28, 0, 1, 1, 0);
-    mMenuManager->PrintLabelText(1, 8, mMessages->GetMessage(0x10000fe, 1), 0x28, 0, 3, 1, 0);
-    mMenuManager->PrintLabelText(1, 0xa, mMessages->GetMessage(0x10000fe, 3), 0x28, 0, 3, 1, 0);
+    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(0x10000fe, 0x19), 0x38, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(0x10000fe, 0x1a), 0x48, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 4, mMessages->GetMessage(0x10000fe, 2), 0x28, 0, 1, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 5, mMessages->GetMessage(0x10000fe, 5), 0x28, 0, 1, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 6, mMessages->GetMessage(0x10000fe, 4), 0x28, 0, 1, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 8, mMessages->GetMessage(0x10000fe, 1), 0x28, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 0xa, mMessages->GetMessage(0x10000fe, 3), 0x28, 0, 3, 1, FALSE);
 }
 
-void CMultiPlayPartnerInfo::ShowPartners(s32 showsSelected, s32 pokemonId) {
+void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
     mMenuManager->ClearLabel(1, 2, 0);
     mMenuManager->ClearLabel(1, 3, 0);
     mMenuManager->ClearLabel(1, 7, 0);
@@ -197,7 +197,7 @@ void CMultiPlayPartnerInfo::ShowPartners(s32 showsSelected, s32 pokemonId) {
     PokeParam *current = paramTable->GetEntry(saveData->GetMultiPartnerPokemonId());
     s32 assistKind = current->mAssistKind;
     s32 fieldMoveKind = current->mFieldMoveKind;
-    mMenuManager->PrintLabelText(1, 2, mMessages->GetMessage(0x0100010c, current->mBrowserNumber), 32, 4, 1, 1, 1);
+    mMenuManager->PrintLabelText(1, 2, mMessages->GetMessage(0x0100010c, current->mBrowserNumber), 32, 4, 1, 1, TRUE);
     s32 imageIndex = current->mUnk_40;
     if (imageIndex == 0xffff) {
         imageIndex = 0;
@@ -213,7 +213,8 @@ void CMultiPlayPartnerInfo::ShowPartners(s32 showsSelected, s32 pokemonId) {
         s32 partnerIndex = FindMultiPartnerIndex(pokemonId);
         s32 selectedAssist = selected->mAssistKind;
         s32 selectedFieldMove = selected->mFieldMoveKind;
-        mMenuManager->PrintLabelText(1, 3, mMessages->GetMessage(0x0100010c, selected->mBrowserNumber), 32, 0, 1, 1, 1);
+        mMenuManager->PrintLabelText(1, 3, mMessages->GetMessage(0x0100010c, selected->mBrowserNumber), 32, 0, 1, 1,
+                                     TRUE);
         s32 selectedImage = selected->mUnk_40;
         if (selectedImage == 0xffff) {
             selectedImage = 0;
@@ -225,35 +226,36 @@ void CMultiPlayPartnerInfo::ShowPartners(s32 showsSelected, s32 pokemonId) {
         mMenuManager->ReloadObjFiles(1, mSelectedFieldMoveFiles, selectedFieldMove * 4 + 0xe4a,
                                      selectedFieldMove * 4 + 0xe49, selectedFieldMove * 4 + 0xe4b,
                                      selectedFieldMove * 4 + 0xe4c, -2);
-        mMenuManager->PrintLabelText(1, 7, mMessages->GetMessage(0x01000106, selectedAssist + 1), 40, 0, 1, 1, 0);
-        mMenuManager->PrintLabelText(1, 9, mMessages->GetMessage(0x01000108, selectedFieldMove + 1), 40, 0, 1, 1, 0);
+        mMenuManager->PrintLabelText(1, 7, mMessages->GetMessage(0x01000106, selectedAssist + 1), 40, 0, 1, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 9, mMessages->GetMessage(0x01000108, selectedFieldMove + 1), 40, 0, 1, 1,
+                                     FALSE);
         s32 firstLevel = saveData->GetMultiPartnerFirstLevel(partnerIndex);
         mLevelCounters[0]->SetValue(firstLevel);
         if (firstLevel == 5) {
-            mMenuManager->SetButtonVisible(1, 17, 0);
+            mMenuManager->SetButtonVisible(1, 17, FALSE);
             mMenuManager->SetComponentPosition(1, 18, 143, mMenuManager->GetComponentY(1, 18));
         } else {
-            mMenuManager->SetButtonVisible(1, 17, 1);
+            mMenuManager->SetButtonVisible(1, 17, TRUE);
             mMenuManager->SetComponentPosition(1, 18, 157, mMenuManager->GetComponentY(1, 18));
         }
         DrawLevelGauge(0, firstLevel, firstLevel);
         s32 secondLevel = saveData->GetMultiPartnerSecondLevel(partnerIndex);
         mLevelCounters[1]->SetValue(secondLevel);
         if (secondLevel == 5) {
-            mMenuManager->SetButtonVisible(1, 19, 0);
+            mMenuManager->SetButtonVisible(1, 19, FALSE);
             mMenuManager->SetComponentPosition(1, 20, 143, mMenuManager->GetComponentY(1, 20));
         } else {
-            mMenuManager->SetButtonVisible(1, 19, 1);
+            mMenuManager->SetButtonVisible(1, 19, TRUE);
             mMenuManager->SetComponentPosition(1, 20, 157, mMenuManager->GetComponentY(1, 20));
         }
         DrawLevelGauge(1, secondLevel, secondLevel);
         s32 thirdLevel = saveData->GetMultiPartnerThirdLevel(partnerIndex);
         mLevelCounters[2]->SetValue(thirdLevel);
         if (thirdLevel == 5) {
-            mMenuManager->SetButtonVisible(1, 21, 0);
+            mMenuManager->SetButtonVisible(1, 21, FALSE);
             mMenuManager->SetComponentPosition(1, 22, 143, mMenuManager->GetComponentY(1, 22));
         } else {
-            mMenuManager->SetButtonVisible(1, 21, 1);
+            mMenuManager->SetButtonVisible(1, 21, TRUE);
             mMenuManager->SetComponentPosition(1, 22, 157, mMenuManager->GetComponentY(1, 22));
         }
         DrawLevelGauge(2, thirdLevel, thirdLevel);
@@ -271,10 +273,10 @@ void CMultiPlayPartnerInfo::ShowPartners(s32 showsSelected, s32 pokemonId) {
         }
         mSecondTimeCounter->SetValue(hundredths, 0);
         mMenuManager->PrintLabelText(1, 32, mMessages->GetMessage(0x010000fd, GetMessageIndex(pokemonId)), 0, 0, 11, 0,
-                                     0);
+                                     FALSE);
     } else {
         for (s32 i = 0; i < 3; i++) {
-            mMenuManager->SetButtonVisible(1, i * 2 + 17, 1);
+            mMenuManager->SetButtonVisible(1, i * 2 + 17, TRUE);
             mMenuManager->SetComponentPosition(1, i * 2 + 18, 157, mMenuManager->GetComponentY(1, i * 2 + 18));
             DrawLevelGauge(i, 0, 0);
             mLevelCounters[i]->ShowAnimation(12);
@@ -302,28 +304,28 @@ void CMultiPlayPartnerInfo::ShowLevels(s32 pokemonId, s32 firstLevel, s32 second
     partnerIndex = FindMultiPartnerIndex(pokemonId);
     mLevelCounters[0]->SetValue(firstLevel);
     if (firstLevel == 5) {
-        mMenuManager->SetButtonVisible(1, 0x11, 0);
+        mMenuManager->SetButtonVisible(1, 0x11, FALSE);
         mMenuManager->SetComponentPosition(1, 0x12, 0x8f, mMenuManager->GetComponentY(1, 0x12));
     } else {
-        mMenuManager->SetButtonVisible(1, 0x11, 1);
+        mMenuManager->SetButtonVisible(1, 0x11, TRUE);
         mMenuManager->SetComponentPosition(1, 0x12, 0x9d, mMenuManager->GetComponentY(1, 0x12));
     }
     DrawLevelGauge(0, saveData->GetMultiPartnerFirstLevel(partnerIndex), firstLevel);
     mLevelCounters[1]->SetValue(secondLevel);
     if (secondLevel == 5) {
-        mMenuManager->SetButtonVisible(1, 0x13, 0);
+        mMenuManager->SetButtonVisible(1, 0x13, FALSE);
         mMenuManager->SetComponentPosition(1, 0x14, 0x8f, mMenuManager->GetComponentY(1, 0x14));
     } else {
-        mMenuManager->SetButtonVisible(1, 0x13, 1);
+        mMenuManager->SetButtonVisible(1, 0x13, TRUE);
         mMenuManager->SetComponentPosition(1, 0x14, 0x9d, mMenuManager->GetComponentY(1, 0x14));
     }
     DrawLevelGauge(1, saveData->GetMultiPartnerSecondLevel(partnerIndex), secondLevel);
     mLevelCounters[2]->SetValue(thirdLevel);
     if (thirdLevel == 5) {
-        mMenuManager->SetButtonVisible(1, 0x15, 0);
+        mMenuManager->SetButtonVisible(1, 0x15, FALSE);
         mMenuManager->SetComponentPosition(1, 0x16, 0x8f, mMenuManager->GetComponentY(1, 0x16));
     } else {
-        mMenuManager->SetButtonVisible(1, 0x15, 1);
+        mMenuManager->SetButtonVisible(1, 0x15, TRUE);
         mMenuManager->SetComponentPosition(1, 0x16, 0x9d, mMenuManager->GetComponentY(1, 0x16));
     }
     DrawLevelGauge(2, saveData->GetMultiPartnerThirdLevel(partnerIndex), thirdLevel);
@@ -345,9 +347,9 @@ void CMultiPlayPartnerInfo::ShowLevels(s32 pokemonId, s32 firstLevel, s32 second
 }
 
 void CMultiPlayPartnerInfo::HideSelectedImages() {
-    mMenuManager->SetExtObjVisible(1, 0xc, 0);
-    mMenuManager->SetExtObjVisible(1, 0xe, 0);
-    mMenuManager->SetExtObjVisible(1, 0x10, 0);
+    mMenuManager->SetExtObjVisible(1, 0xc, FALSE);
+    mMenuManager->SetExtObjVisible(1, 0xe, FALSE);
+    mMenuManager->SetExtObjVisible(1, 0x10, FALSE);
 }
 
 void CMultiPlayPartnerInfo::HighlightRow(s32 row) {

@@ -16,7 +16,7 @@ extern "C" void AddCommandListVertexDiff(struct CommandListWriter *a0, s16 a1, s
 
 void CActorManage::Setup() {}
 
-s32 MeasureCellCommandList(s32 oamCount, s32 hasTexture, s32 omitsPalette) {
+s32 MeasureCellCommandList(s32 oamCount, BOOL hasTexture, s32 omitsPalette) {
     s32 bytesPerOam;
 
     if (hasTexture != 0) {
@@ -112,7 +112,7 @@ static inline void BuildCellCommandList_inline6(struct CommandListWriter *list) 
 }
 
 s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, struct TexturePalette *palette,
-                         struct CommandListBuffer *list, s32 usesCharTransfers, s32 *oamStartWord) {
+                         struct CommandListBuffer *list, BOOL usesCharTransfers, s32 *oamStartWord) {
     if (cell != NULL && list != NULL) {
         list->InitWriter();
         if (texture == NULL) {

@@ -150,7 +150,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             struct ActorData *partnerData = mActorDataLoader.mData;
-            CFieldPokemon *partner = gFieldPartyManage.AddActor(context->GetPartyPokemon(mPartySlot), 0);
+            CFieldPokemon *partner = gFieldPartyManage.AddActor(context->GetPartyPokemon(mPartySlot), FALSE);
             partner->ResetPokemonFields();
             partner->mIsPartyMember = 1;
             partner->mUnk_08 = 0x58010fff;
@@ -213,7 +213,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             mActorData = mActorDataLoader.mData;
-            mPartnerActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mPartnerActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             struct Vec2 partnerPosition = *context->GetPlayer(-1)->GetPosition();
             switch (mSideIndex) {
                 case 0:
@@ -259,7 +259,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             mSecondActorData = mActorDataLoader.mData;
-            mSecondActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mSecondActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             struct Vec2 secondPosition = *context->GetPlayer(-1)->GetPosition();
             s32 spacing = ((partnerParam->mCollisionRadius / 2) << 12) + 0x10000;
             if (mAddResult != PARTNER_ADD_IN_PARTY) {
@@ -407,7 +407,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
-            messageWindow->StartMessage(0x100010e, 42, 0, 1, 0, 1, 1, 0);
+            messageWindow->StartMessage(0x100010e, 42, 0, 1, 0, TRUE, 1, FALSE);
             mState = 11;
             return;
         case 11: {
@@ -478,9 +478,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
             if (mAddResult == PARTNER_ADD_BLOCKED) {
-                messageWindow->StartMessage(0x100010e, 55, 0, 1, 0, 1, 1, 0);
+                messageWindow->StartMessage(0x100010e, 55, 0, 1, 0, TRUE, 1, FALSE);
             } else {
-                messageWindow->StartMessage(0x100010e, 41, 0, 1, 0, 1, 1, 0);
+                messageWindow->StartMessage(0x100010e, 41, 0, 1, 0, TRUE, 1, FALSE);
             }
             mState = 18;
             return;
@@ -561,7 +561,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
-            messageWindow->StartMessage(0x100010e, 40, 0, 1, 0, 1, 1, 0);
+            messageWindow->StartMessage(0x100010e, 40, 0, 1, 0, TRUE, 1, FALSE);
             mState = 27;
             return;
         case 27: {

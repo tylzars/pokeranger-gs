@@ -337,5 +337,5 @@ void CommuMessageBar::PrintText(const void *text) {
         }
     }
     mMenuManager->ClearLabel(1, 0x36, 0);
-    mMenuManager->PrintLabelText(1, 0x36, (void *) text, 0, 1, 1, 0, 0);
+    mMenuManager->PrintLabelText(1, 0x36, (void *) text, 0, 1, 1, 0, FALSE);
 }

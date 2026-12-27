@@ -70,7 +70,7 @@ void CFieldChapterJumpState::Proc(CFieldContext *context, s32 frameStep) {
     context->JumpToChapterStart(chapter);
     gBinaryFileLoadManage->SetAsync(TRUE, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
     OS_SPrintf(scriptName, "c%03d_start", chapterStart->mStartNo);
-    context->SetScriptFunction(scriptName, 1, 0);
+    context->SetScriptFunction(scriptName, TRUE, 0);
     context->mNextStateId = 7;
     context->mNextStateArg = 0;
 }

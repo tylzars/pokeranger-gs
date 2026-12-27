@@ -55,7 +55,7 @@ struct PartyAssistMenu {
     void Init();
     void Release();
     void LoadFiles();
-    void AddItem(s32 a1, s32 a2);
+    void AddItem(s32 a1, BOOL a2);
     BOOL UpdateSetup();
     void Update(s32 a1);
     void Draw();

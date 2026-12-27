@@ -161,7 +161,7 @@ public:
     virtual ~CMenuButton();
     void InitCell(s32 a1, s32 a2);
     void SetAnimation(s32 a1);
-    void SetTouchableAndDrawLayer(s32 a1, s32 a2);
+    void SetTouchableAndDrawLayer(BOOL a1, s32 a2);
     void SetScale(s32 a1, s32 a2);
     void func_0201a9a8();
     void func_0201a9b4();
@@ -311,17 +311,17 @@ public:
     ~MenuManager();
     void Init(u32 a1, s32 a2);
     void InitLabelTextBox(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void PrintLabelText(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    void PrintLabelText(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, BOOL a8);
     void SetLabelInsertId(s32 a1, s32 a2, s32 a3, s32 a4);
     void ClearLabel(s32 a1, s32 a2, s32 a3);
     void QueueScreenCopy(s32 a1, s32 a2);
     s32 GetPressedButtonId(s32 a1);
     void SetButtonAnimation(s32 a1, s32 a2, s32 a3);
-    void SetButtonVisible(s32 a1, s32 a2, s32 a3);
+    void SetButtonVisible(s32 a1, s32 a2, BOOL a3);
     void SetButtonPriority(s32 a1, s32 a2, s32 a3);
     void SetButtonSize(s32 a1, s32 a2, s32 a3, s32 a4);
     void SetExtObjAnimation(s32 a1, s32 a2, void *a3, s32 a4);
-    void SetExtObjVisible(s32 a1, s32 a2, s32 a3);
+    void SetExtObjVisible(s32 a1, s32 a2, BOOL a3);
     void SetComponentPosition(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 GetComponentX(s32 a1, s32 a2);
     s32 GetComponentY(s32 a1, s32 a2);
@@ -332,7 +332,7 @@ public:
                           s32 a12);
     void ResetScrollList(s32 a1);
     void SetScrollButtonAnimations(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void SetScrollListEnabled(s32 a1);
+    void SetScrollListEnabled(BOOL a1);
     s32 GetScrollSelectedIndex();
     s32 TakeScrollCopyIndex();
     void SetListScrollAndRow(s32 a1, s32 a2);
@@ -361,7 +361,7 @@ public:
     void SetButtonPosition(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 GetButtonX(s32 a1, s32 a2);
     s32 GetButtonY(s32 a1, s32 a2);
-    void SetButtonsAndExtObjsVisible(s32 a1, s32 a2);
+    void SetButtonsAndExtObjsVisible(s32 a1, BOOL a2);
     s32 GetButtonAnimation(s32 a1, s32 a2);
     void SetButtonScale(s32 a1, s32 a2, s32 a3, s32 a4);
     BOOL IsButtonVisible(s32 a1, s32 a2);

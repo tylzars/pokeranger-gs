@@ -176,7 +176,7 @@ void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *mapParams) {
     mapDataManage = &mMapActorDataManage;
     *playerDataManage = *mapDataManage;
     for (i = 0; i < 4; i++) {
-        playerManage->AddActor(NULL, 1);
+        playerManage->AddActor(NULL, TRUE);
         gCommuData.mIsPlayerReady[i] = FALSE;
     }
     ownPlayer = &gCommuData.mPlayers[aid];
@@ -369,7 +369,7 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *paramsArg) {
     gEnvEffectManage.LoadMapEffects(params);
     mMapId = params->mUnk_54;
     mMapScreenFileId = params->mUnk_50;
-    LoadMapContents(params, 0, 1);
+    LoadMapContents(params, 0, TRUE);
     dataManager = params->mUnk_7c;
     dataManager->mAreaMap.GetArea(params->mUnk_54);
     startLayer = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
@@ -384,7 +384,7 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *paramsArg) {
         }
         if (actorData != NULL &&
             (entry = (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, 0))) {
-            warpPoint = (CCommuWarpPoint *) mWarpPointManage->AddActor(NULL, 1);
+            warpPoint = (CCommuWarpPoint *) mWarpPointManage->AddActor(NULL, TRUE);
             warpPoint->mKind = 2;
             warpPoint->SetPositionXY(entry->mUnk_00 << 0xc, entry->mUnk_02 << 0xc);
             warpPoint->SetData(actorData, NULL);
@@ -430,7 +430,7 @@ void CCommuWaitingRoomContext::InitPlayerPartner(s32 aid, s32 pokemonId) {
     if (pokemonId < 0) {
         return;
     }
-    partner = party->AddActor(NULL, 1);
+    partner = party->AddActor(NULL, TRUE);
     if (partner) {
         GetCompanions(aid)->AddFollower(partner);
         GetCompanions(aid)->SetPartner(partner);

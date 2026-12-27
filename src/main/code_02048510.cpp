@@ -324,7 +324,7 @@ void CCommuWireless::StartScan(s32 a1) {
     SetConnectState(COMMU_CONNECT_STATE_SCAN);
 }
 
-void CCommuWireless::SetReceived(s32 aid, s32 isReceived) {
+void CCommuWireless::SetReceived(s32 aid, BOOL isReceived) {
     gIsReceived[aid] = isReceived;
 }
 

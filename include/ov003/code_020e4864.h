@@ -12,7 +12,7 @@ struct CaptureCommand;
 struct CapturePlayerManage;
 
 void ExecPlayerCommand(CCapturePlayer **players, struct CaptureCommand *command, s32 unused);
-void RecoverAllGauges(CCapturePlayer **players, s32 amount, s32 isInstant, s32 effectArg);
+void RecoverAllGauges(CCapturePlayer **players, s32 amount, BOOL isInstant, s32 effectArg);
 s32 CountPlayers(CCapturePlayer **players);
 BOOL IsAnyGaugeEmpty(CCapturePlayer **players);
 BOOL IsOwnLineDrawn(CCapturePlayer **players);

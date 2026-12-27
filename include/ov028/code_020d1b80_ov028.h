@@ -110,7 +110,7 @@ public:
     CDemoContext *UpdateAfterDraw();
     void UpdateAfterVBlank();
     BOOL LoadMessageFile(s32 fileId);
-    void StartBackup(s32 tableIndex, s32 isErase, s32 isAsync);
+    void StartBackup(s32 tableIndex, BOOL isErase, BOOL isAsync);
     void UpdateBackup();
     void UpdateLoopSounds();
     BOOL UpdateNoInputFrames();
@@ -164,12 +164,12 @@ public:
     CDemoLargeBmpMap();
     void ReleaseData();
     void SetupLayers(s32 polygonId, s32 alpha);
-    void LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuffer *buffer, s32 isDirect);
+    void LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuffer *buffer, BOOL isDirect);
     void SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3);
     virtual ~CDemoLargeBmpMap();
     virtual s32 func_v2(s32 depth, struct Vec2 *view);
     virtual void func_v3(IDrawableListener *listener);
-    void LoadBlockRow(s32 column, s32 row, s32 isDirect);
+    void LoadBlockRow(s32 column, s32 row, BOOL isDirect);
     void AddDrawablesAt(struct Vec2 *center);
     void LoadFile(void *name);
     void LoadMapData(void *archive);

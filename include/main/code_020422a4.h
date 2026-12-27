@@ -264,7 +264,7 @@ struct Unk020b874c {
     /* 0010 */ u8 pad_0010[4];
     /* 0014 */ BOOL mIsTimerStarted;
     /* 0018 */ s32 mAreaPokemonCount;
-    /* 001c */ s32 mUnk_1c;
+    /* 001c */ s32 mAreaPokemonGroupCount;
     /* 0020 */ u32 mQuestId;
     /* 0024 */ s32 mCommandLocks[4];
     /* 0034 */ struct CommuPlayerCommand mPlayerCommands[4];
@@ -286,7 +286,7 @@ struct Unk020b874c {
     /* 0f94 */ s32 mUnk_f94;
     /* 0f98 */ s16 mOwnPokemonIds[8];
     /* 0fa8 */ s32 mOwnPokemonCount;
-    /* 0fac */ s16 mUnk_fac[4];
+    /* 0fac */ s16 mRankPokemonIds[4];
     /* 0fb4 */ struct PokemonIdList mPlayerPokemon[4];
     /* 101c */ u8 mListChangeCounts[4];
     /* 1020 */ s32 mClearTimeLeft;
@@ -419,7 +419,7 @@ public:
     virtual void SetReceiveBufferIndex(s32 a1);
     virtual void SwapReceiveBuffer();
     virtual s32 GetAid();
-    virtual void SetReceived(s32 a1, s32 a2);
+    virtual void SetReceived(s32 a1, BOOL a2);
     virtual s32 HasReceived(s32 a1);
     virtual struct CommuPacket *GetReceivedPacket(s32 a1);
     virtual struct CommuPacket *GetSendPacket();
@@ -549,4 +549,4 @@ static inline s32 GetIsAcceptingEntry() {
     return gIsAcceptingEntry;
 }
 
-void SetLocalCommandArg(s32 a, u16 b, s32 c);
+void SetLocalCommandArg(s32 a, u16 b, BOOL c);

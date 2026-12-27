@@ -106,7 +106,7 @@ public:
     void UpdateFallAttack(s32 a1);
     void UpdateFlyByAttack(s32 a1);
     s32 UpdateRunaway(s32 a);
-    void FleeToRunawaySpot(s32 a1, s32 a2);
+    void FleeToRunawaySpot(s32 a1, BOOL a2);
     BOOL FindFleeTarget(struct Vec2 *a);
     BOOL TryKnockBackPlayer(s32 a1, s32 a2);
     BOOL IsActionDone();

@@ -18,8 +18,8 @@ void LoadDemoBlinkingMessage(DemoBlinkingMessage *message) {
     const char *text;
     s32 i;
 
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(0, 1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xe, 0x1000117);
     mainText = new CBGText();
     mainText->SetupBg(2, 2, 1);
     mainText->InitBoxes(1);

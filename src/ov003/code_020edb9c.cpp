@@ -885,7 +885,7 @@ void CCapturePokemon::Draw() {
             percent = points * 100 / GetMaxPoints();
             percentAfter = pointsAfter * 100 / GetMaxPoints();
             thresholdPoints = mGuardThresholds[mGuardThresholdIndex] * GetMaxPoints() / 100;
-            if (CheckGuardThreshold(percent, percentAfter, 0) != FALSE) {
+            if (CheckGuardThreshold(percent, percentAfter, FALSE) != FALSE) {
                 pointsAfter = thresholdPoints;
             }
             mHPDisplay.SetPoints((u16) (pointsAfter + mDelayedHitTimer * (mPoints - pointsAfter) / 70));
@@ -1034,7 +1034,7 @@ void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
     }
     ApplyExtraSkills();
     if (mPokemonId == 0x68 || mPokemonId == 0x1a0) {
-        SetBigSize(1);
+        SetBigSize(TRUE);
     }
 }
 
@@ -1051,7 +1051,7 @@ void CCapturePokemon::LoadScript() {
     mScriptManage.LoadScript(0, mScriptNumber);
 }
 
-void CCapturePokemon::SetBigSize(s32 isBig) {
+void CCapturePokemon::SetBigSize(BOOL isBig) {
     if (isBig == 0) {
         SetSizeScale(0x1000);
         return;
@@ -1061,7 +1061,7 @@ void CCapturePokemon::SetBigSize(s32 isBig) {
 
 class CCommuDataManager *GetCommuDataManagerOtherTwin(CCaptureContext *context);
 
-void CCapturePokemon::SetGuardState(s32 guardState, s32 skipsOnEffect) {
+void CCapturePokemon::SetGuardState(s32 guardState, BOOL skipsOnEffect) {
     s32 prevState;
     CCaptureActorDataManage *manage;
     s32 state;
@@ -1362,7 +1362,7 @@ void CCapturePokemon::FinishCapture() {
     }
 }
 
-BOOL CCapturePokemon::CheckGuardThreshold(s32 oldPercent, s32 newPercent, s32 startsGuard) {
+BOOL CCapturePokemon::CheckGuardThreshold(s32 oldPercent, s32 newPercent, BOOL startsGuard) {
     CCaptureContext *context;
     u32 index;
     s32 threshold;
@@ -1389,7 +1389,7 @@ BOOL CCapturePokemon::CheckGuardThreshold(s32 oldPercent, s32 newPercent, s32 st
     if (oldPercent >= threshold && newPercent < threshold) {
         if (startsGuard != 0) {
             mGuardThresholdIndex = index + 1;
-            SetGuardState(1, 0);
+            SetGuardState(1, FALSE);
         }
         return TRUE;
     }
@@ -1547,7 +1547,7 @@ s32 CCapturePokemon::TakeLineDamage(s32 damage, s32 combo, s32 chargeLevel) {
         newPercent = amount * 0x64 / GetMaxPoints();
         thresholdScaled = mGuardThresholds[mGuardThresholdIndex] * GetMaxPoints();
         thresholdPoints = thresholdScaled / 0x64;
-        if (CheckGuardThreshold(oldPercent, newPercent, 1) != FALSE) {
+        if (CheckGuardThreshold(oldPercent, newPercent, TRUE) != FALSE) {
             amount = thresholdPoints;
         }
         damage = mPoints - amount;
@@ -1562,7 +1562,7 @@ s32 CCapturePokemon::TakeLineDamage(s32 damage, s32 combo, s32 chargeLevel) {
         } else {
             amount = mGuardPoints;
             mGuardPoints = 0;
-            SetGuardState(0, 0);
+            SetGuardState(0, FALSE);
         }
         return amount;
     }
@@ -1595,7 +1595,7 @@ s32 CCapturePokemon::TakeSkillDamage(s32 damage, s32 status, s32 duration) {
         s32 percent = points * 0x64 / GetMaxPoints();
         percentAfter = amount * 0x64 / GetMaxPoints();
         thresholdPoints = mGuardThresholds[mGuardThresholdIndex] * GetMaxPoints() / 0x64;
-        if (CheckGuardThreshold(percent, percentAfter, 1) != FALSE) {
+        if (CheckGuardThreshold(percent, percentAfter, TRUE) != FALSE) {
             amount = thresholdPoints;
         }
         damage = mPoints - amount;
@@ -1608,7 +1608,7 @@ s32 CCapturePokemon::TakeSkillDamage(s32 damage, s32 status, s32 duration) {
             s32 absorbed = mGuardPoints;
             amount = absorbed;
             mGuardPoints = 0;
-            SetGuardState(0, 0);
+            SetGuardState(0, FALSE);
             mGuardIcon.Hide();
         }
         if (status != 0) {
@@ -1662,7 +1662,7 @@ s32 CCapturePokemon::ApplyDelayedHit() {
         percentAfter = amount * 0x64 / GetMaxPoints();
         thresholdScaled = mGuardThresholds[mGuardThresholdIndex] * GetMaxPoints();
         thresholdPoints = thresholdScaled / 0x64;
-        if (CheckGuardThreshold(percent, percentAfter, 1) != FALSE) {
+        if (CheckGuardThreshold(percent, percentAfter, TRUE) != FALSE) {
             amount = thresholdPoints;
         }
         taken = mPoints - amount;
@@ -1676,7 +1676,7 @@ s32 CCapturePokemon::ApplyDelayedHit() {
         } else {
             guardDamage = mGuardPoints;
             mGuardPoints = 0;
-            SetGuardState(0, 0);
+            SetGuardState(0, FALSE);
             mGuardIcon.Hide();
         }
         return guardDamage;

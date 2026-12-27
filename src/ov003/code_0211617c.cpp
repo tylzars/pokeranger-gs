@@ -83,7 +83,7 @@ void SkyAreaTriggerList::Update(CSkyContext *context) {
     }
 }
 
-s32 SkyAreaTriggerList::AddRect(s32 index, RectS32 rect, s32 isInverted, s32 functionName) {
+s32 SkyAreaTriggerList::AddRect(s32 index, RectS32 rect, BOOL isInverted, s32 functionName) {
     if (index >= mCount) {
         return -1;
     }
@@ -91,7 +91,7 @@ s32 SkyAreaTriggerList::AddRect(s32 index, RectS32 rect, s32 isInverted, s32 fun
     return index;
 }
 
-s32 SkyAreaTriggerList::AddCircle(s32 index, Vec3 circle, s32 isInverted, s32 functionName) {
+s32 SkyAreaTriggerList::AddCircle(s32 index, Vec3 circle, BOOL isInverted, s32 functionName) {
     if (index >= mCount) {
         return -1;
     }

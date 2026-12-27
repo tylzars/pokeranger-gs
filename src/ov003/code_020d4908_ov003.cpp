@@ -110,7 +110,7 @@ void CaptureComboCounter::Draw() {
     mSlidingActor.Draw();
 }
 
-void CaptureComboCounter::ShowCount(s32 count, s32 showsZeros) {
+void CaptureComboCounter::ShowCount(s32 count, BOOL showsZeros) {
     CActor *slidingActor;
     Vec2 slideTarget;
 

@@ -152,7 +152,7 @@ void ExecPlayerCommand(CCapturePlayer **players, struct CaptureCommand *command,
     player->ExecCommand(commandId, &command->mArgs);
 }
 
-void RecoverAllGauges(CCapturePlayer **players, s32 amount, s32 isInstant, s32 effectArg) {
+void RecoverAllGauges(CCapturePlayer **players, s32 amount, BOOL isInstant, s32 effectArg) {
     s32 index;
     CCapturePlayer *player;
     s32 kind;

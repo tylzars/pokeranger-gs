@@ -39,12 +39,12 @@
 s32 gStubSaveFrames;
 
 s32 StartBottomEndIconTwinSyscall(struct MessageSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 1, 1, 1, 1);
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 1, TRUE, 1, TRUE);
     return 0;
 }
 
 s32 StartBottomEndIconOtherTwinSyscall(struct MessageSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 2, 1, 1, 1);
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 2, TRUE, 1, TRUE);
     return 0;
 }
 

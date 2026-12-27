@@ -90,7 +90,7 @@ void CFieldTargetObjectTreasureBox::Update(s32 frames) {
     UpdateTargetObject(frames);
 }
 
-static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct RectS32 &box, s32 isEllipse) {
+static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct RectS32 &box, BOOL isEllipse) {
     *(struct RectS32 *) area = box;
     *depth = isEllipse;
 }

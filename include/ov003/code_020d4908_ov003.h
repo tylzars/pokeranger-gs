@@ -40,7 +40,7 @@ struct CaptureComboCounter {
     void UpdateWrapper(s32 a1);
     void Update(s32 a1);
     void Draw();
-    void ShowCount(s32 a1, s32 a2);
+    void ShowCount(s32 a1, BOOL a2);
     void StartHide(s32 a1);
     void Hide();
 

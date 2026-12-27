@@ -43,7 +43,7 @@ void CWaterGameOverState::Enter(CWaterContext *contextArg) {
     context->mEnableFlags = 0;
     context->mBackground.Reset();
     context->LoadMessageFile(0x100010f);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
     *(vu16 *) HW_BG_PLTT = 0;
     mText.SetupBg(2, 4, 6);
     mText.InitBoxes(1);

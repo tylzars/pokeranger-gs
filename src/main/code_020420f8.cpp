@@ -147,8 +147,8 @@ void CCommuDataManager::UnpackPackets() {
                     }
                     gCommuData.mHeaders[ownAid].mCommand = command;
                     gCommuData.mHeaders[ownAid].mCommandArg = arg;
-                    SetLocalCommand(ownAid, command, 0);
-                    SetLocalCommandArg(ownAid, arg, 0);
+                    SetLocalCommand(ownAid, command, FALSE);
+                    SetLocalCommandArg(ownAid, arg, FALSE);
                 }
             }
         }
@@ -450,7 +450,7 @@ void CCommuDataManager::UpdateCommands() {
             requestArgs[i] = -1;
             commands[i] = -1;
             args[i] = -1;
-            SetReceived(i, 0);
+            SetReceived(i, FALSE);
         } else {
             oldCommands[i] = gCommuData.mPlayerCommands[i].mCommand;
             oldArgs[i] = gCommuData.mPlayerCommands[i].mArg;
@@ -713,7 +713,7 @@ s32 CCommuConnectBase::GetConnectedMask() {
     return 0;
 }
 
-void CCommuDataManager::SetReceived(s32 aid, s32 isReceived) {}
+void CCommuDataManager::SetReceived(s32 aid, BOOL isReceived) {}
 
 static inline struct CommuPacketHeader *GetHeader(s32 aid) {
     return &gCommuData.mHeaders[aid];
@@ -829,7 +829,7 @@ void CCommuDataManager::SetActorState(s32 actorId, s32 state) {
     SetPackedValue(gCommuData.mActorStates, actorId, state);
 }
 
-void SetLocalCommand(s32 aid, u8 command, s32 isLocking) {
+void SetLocalCommand(s32 aid, u8 command, BOOL isLocking) {
     if (isLocking == 0) {
         if (gCommuData.mCommandLocks[aid] != 0) {
             return;
@@ -840,7 +840,7 @@ void SetLocalCommand(s32 aid, u8 command, s32 isLocking) {
     gCommuData.mPlayerCommands[aid].mCommand = command;
 }
 
-void SetLocalCommandArg(s32 aid, u16 arg, s32 isForced) {
+void SetLocalCommandArg(s32 aid, u16 arg, BOOL isForced) {
     if (isForced == 0 && gCommuData.mCommandLocks[aid] != 0) {
         return;
     }

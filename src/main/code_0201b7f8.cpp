@@ -23,18 +23,18 @@ void ScrollList::Reset(s32 itemCount) {
     visibleCount = mVisibleRowCount;
     mBarYPerRow = (visibleCount - 3 << 0x10) / (mItemCount - visibleCount);
     if (mItemCount <= mVisibleRowCount) {
-        mManager->SetButtonVisible(0, mBarButtonId, 0);
+        mManager->SetButtonVisible(0, mBarButtonId, FALSE);
         mManager->SetButtonAnimation(0, mUpButtonId, mUpDisabledAnim);
         mManager->SetButtonAnimation(0, mDownButtonId, mDownDisabledAnim);
     } else {
-        mManager->SetButtonVisible(0, mBarButtonId, 1);
+        mManager->SetButtonVisible(0, mBarButtonId, TRUE);
         mManager->SetButtonAnimation(0, mUpButtonId, mUpAnim);
         mManager->SetButtonAnimation(0, mDownButtonId, mDownAnim);
     }
     if (mItemCount == 0) {
-        mManager->SetButtonVisible(0, mCursorId, 0);
+        mManager->SetButtonVisible(0, mCursorId, FALSE);
     } else {
-        mManager->SetButtonVisible(0, mCursorId, 1);
+        mManager->SetButtonVisible(0, mCursorId, TRUE);
     }
     mManager->SetComponentPosition(0, mCursorId, mManager->GetComponentX(0, mCursorId), mCursorHomeY);
     for (i = 0; i < 0x10; i++) {

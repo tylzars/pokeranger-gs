@@ -161,7 +161,7 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     s8 *v12 = &gCommuData.mUnk_1199;
     for (s32 i = 0; i < 4; i++) {
         GetPlayerParty(i)->InitActors(1);
-        CCommuPlayer *commuPlayer = (CCommuPlayer *) gCommuPlayerManage.AddActor(NULL, 1);
+        CCommuPlayer *commuPlayer = (CCommuPlayer *) gCommuPlayerManage.AddActor(NULL, TRUE);
         commuPlayer->mAid = i;
         commuPlayer->SetPlayerName(i);
         if (mTreasureEffectManage != NULL) {
@@ -412,7 +412,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                         if (!func_ov002_0210dccc_inline8(gCommuData.mAreaObjects[i].mPokemonIndex)) {
                             mTargetObjectManage->GetActor(gCommuData.mAreaObjects[i].mActorIndex)->Disable();
                         } else if (commuData->GetActorState(gCommuData.mAreaObjects[i].mUnk_03) != 2) {
-                            PlaceTreasureBox(i, 1);
+                            PlaceTreasureBox(i, TRUE);
                         }
                     }
                 }
@@ -717,7 +717,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
     gEnvEffectManage.LoadMapEffects(mapParams);
     mMapId = params->mUnk_54;
     mMapScreenFileId = params->mUnk_50;
-    LoadMapContents(params, 0x1fffe0, 1);
+    LoadMapContents(params, 0x1fffe0, TRUE);
 
     CCommuDataManager *commuData = params->mUnk_7c;
     commuData->mAreaMap.GetArea(params->mUnk_54);
@@ -773,7 +773,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
             if (position == NULL) {
                 continue;
             }
-            CActor *warpPoint = mWarpPointManage->AddActor(NULL, 1);
+            CActor *warpPoint = mWarpPointManage->AddActor(NULL, TRUE);
             ((CCommuWarpPoint *) warpPoint)->mKind = type;
             warpPoint->SetPositionXY(position->mUnk_00 << 12, position->mUnk_02 << 12);
             warpPoint->SetData(markerData, NULL);
@@ -945,7 +945,7 @@ void CCommuContext::InitPlayerPartner(s32 playerIndex, s32 pokemonId) {
     if (pokemonId < 0) {
         return;
     }
-    CFieldPokemon *partner = (CFieldPokemon *) party->AddActor(NULL, 1);
+    CFieldPokemon *partner = (CFieldPokemon *) party->AddActor(NULL, TRUE);
     if (partner != NULL) {
         GetCompanions(playerIndex)->AddFollower(partner);
         GetCompanions(playerIndex)->SetPartner(partner);
@@ -1084,7 +1084,7 @@ static inline BOOL PlaceTreasureBox_inline(u32 n) {
     }
     return FALSE;
 }
-void CCommuContext::PlaceTreasureBox(s32 objectIndex, s32 enablesBox) {
+void CCommuContext::PlaceTreasureBox(s32 objectIndex, BOOL enablesBox) {
     CActor *box;
     s32 recordIndex;
     s32 actorId;
@@ -1187,7 +1187,7 @@ void CCommuContext::CheckStateChange() {
     commuData->GetPlayerCommandGroup(aid);
     if (commuData->GetPlayerMode(aid) == 2) {
         if (gCommuData.mQuestState == 2) {
-            SetLocalCommand(aid, 0, 0);
+            SetLocalCommand(aid, 0, FALSE);
         } else if (mNextSceneId < 0) {
             mNextSceneId = SCENE_ID_COMMU_CAPTURE;
         }
@@ -1236,7 +1236,7 @@ void CCommuContext::CheckStateChange() {
         }
         if (!CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 4) && mIsFinalRequested == FALSE &&
             !CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 8)) {
-            SetScriptFunction("endquest", 1, 0);
+            SetScriptFunction("endquest", TRUE, 0);
             mNextStateId = 0x19;
             mNextStateArg = 0;
             gCommuData.mClearTimeLeft = commuData->GetTimeLeft();
@@ -1252,7 +1252,7 @@ void CCommuContext::CheckStateChange() {
     }
     if (CheckStateChange_inline2(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {
         gCommuData.mQuestState = 1;
-        SetScriptFunction("main", 1, 0);
+        SetScriptFunction("main", TRUE, 0);
         mNextStateId = 0x19;
         mNextStateArg = 0;
     }

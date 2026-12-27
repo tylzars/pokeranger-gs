@@ -79,10 +79,10 @@ struct RangerNetMissionFlags {
     ~RangerNetMissionFlags();
     BOOL IsCompleted(s32 a1);
     BOOL HasResult(s32 a1);
-    void SetCompleted(s32 a1, s32 a2);
-    void SetHasResult(s32 a1, s32 a2);
+    void SetCompleted(s32 a1, BOOL a2);
+    void SetHasResult(s32 a1, BOOL a2);
     void Reset();
-    void SetResultSent(s32 a1, s32 a2);
+    void SetResultSent(s32 a1, BOOL a2);
     BOOL IsResultSent(s32 a1);
     /* 0 */ u32 *mBuffer;
     /* 4 */ s32 mRecordOffset;

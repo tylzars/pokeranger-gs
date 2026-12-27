@@ -148,8 +148,8 @@ s32 CapturePartyList::AdvanceLoad() {
                 mMenuManager->SetButtonPriority(1, 6, 3);
                 mMenuManager->SetButtonPriority(1, 7, 3);
                 for (s32 i = mPokemonCount; i < 8; i++) {
-                    mMenuManager->SetButtonVisible(1, i, 0);
-                    mMenuManager->SetButtonVisible(1, i + 8, 0);
+                    mMenuManager->SetButtonVisible(1, i, FALSE);
+                    mMenuManager->SetButtonVisible(1, i + 8, FALSE);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     fileBase = mIconIndices[i] * 4;
@@ -193,7 +193,7 @@ s32 CapturePartyList::AdvanceLoad() {
                 mMenuManager->InitLabelTextBox(1, 0x29, 0, 0x1000115, -1, -1);
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     mMenuManager->PrintLabelText(1, 0x29, messages->GetMessage(0x100010c, mBrowserNumbers[i]), 0x29,
-                                                 i * 0x16 - 1, 1, 1, 1);
+                                                 i * 0x16 - 1, 1, 1, TRUE);
                 }
                 if (mPokemonCount < 8) {
                     SetRowVisible(7, FALSE);

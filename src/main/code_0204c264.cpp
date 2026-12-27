@@ -429,11 +429,11 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 a1, s32 a2) {
             v3->QueueScreenCopy(gCommuEmptySlotCopies[a1 - 1]);
             s32 v4 = gCommuValueMarkIds[a1];
             for (s32 i = 0; i < 3; i++) {
-                mMenuManager->SetButtonVisible(1, v4 + i, 0);
+                mMenuManager->SetButtonVisible(1, v4 + i, FALSE);
             }
             v4 = gCommuLevelButtonIds[a1];
             for (s32 j = 0; j < 3; j++) {
-                mMenuManager->SetButtonVisible(1, v4 + j, 0);
+                mMenuManager->SetButtonVisible(1, v4 + j, FALSE);
             }
             return;
         }
@@ -494,7 +494,7 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 a1, s32 a2) {
     CCommuDataManager *v13 = mCommuDataManager;
     mMenuManager->ClearLabel(1, gCommuNameLabelIds[a1], 0);
     char *v14 = a1 == 0 ? v13->GetOwnName() : v13->GetPlayerName(v2);
-    mMenuManager->PrintLabelText(1, gCommuNameLabelIds[a1], v14, v11, v12, 0xb, 0, 0);
+    mMenuManager->PrintLabelText(1, gCommuNameLabelIds[a1], v14, v11, v12, 0xb, 0, FALSE);
 }
 
 static inline s32 data_020b974c_isFlag178() {
@@ -799,7 +799,7 @@ void CCommuFieldUpperNormal::SetSlotIcons(s32 slot, s32 aid) {
     pokemonFiles = mPokemonIconFiles[aid];
     if (pokemonFiles != NULL) {
         menuManager->SetExtObjAnimation(1, gCommuPokemonIconIds[slot], pokemonFiles, 0);
-        mMenuManager->SetExtObjVisible(1, gCommuPokemonIconIds[slot], 1);
+        mMenuManager->SetExtObjVisible(1, gCommuPokemonIconIds[slot], TRUE);
         mLoadedIconMask = mLoadedIconMask | (1 << aid);
     }
     kindFiles = mIconFiles[aid];
@@ -807,7 +807,7 @@ void CCommuFieldUpperNormal::SetSlotIcons(s32 slot, s32 aid) {
         return;
     }
     mMenuManager->SetExtObjAnimation(1, gCommuKindIconIds[slot], kindFiles, 0);
-    mMenuManager->SetExtObjVisible(1, gCommuKindIconIds[slot], 1);
+    mMenuManager->SetExtObjVisible(1, gCommuKindIconIds[slot], TRUE);
     mLoadedIconMask = mLoadedIconMask | (1 << aid);
 }
 
@@ -825,7 +825,7 @@ BOOL CCommuFieldUpperNormal::TryShowTargetIcon() {
         return FALSE;
     }
     mMenuManager->SetExtObjAnimation(1, 0x3a, mIconFiles[4], 0);
-    mMenuManager->SetExtObjVisible(1, 0x3a, 1);
+    mMenuManager->SetExtObjVisible(1, 0x3a, TRUE);
     mIconFiles[5] = (struct ObjFiles *) mMenuManager->GetExtObjX(1, 0x3a);
     return TRUE;
 }
@@ -1031,15 +1031,15 @@ s32 CCommuFieldUpperNormal::GetSlotAid(s32 slot) {
 void CCommuFieldUpperNormal::ShowPlayerLevel(s32 aid, s32 componentId, s32 animationBase) {
     s32 level;
 
-    mMenuManager->SetButtonVisible(1, componentId, 1);
+    mMenuManager->SetButtonVisible(1, componentId, TRUE);
     level = gCommuData.mUnk_10a0[aid].mUnk_02;
     if (level > 0x63) {
         level = 0x63;
     }
     mMenuManager->SetButtonAnimation(1, componentId + 1, level / 0xa + animationBase);
-    mMenuManager->SetButtonVisible(1, componentId + 1, 1);
+    mMenuManager->SetButtonVisible(1, componentId + 1, TRUE);
     mMenuManager->SetButtonAnimation(1, componentId + 2, level % 0xa + animationBase);
-    mMenuManager->SetButtonVisible(1, componentId + 2, 1);
+    mMenuManager->SetButtonVisible(1, componentId + 2, TRUE);
 }
 
 void CCommuFieldUpperNormal::PlacePlayerValueMarks(s32 aid, s32 componentId) {
@@ -1054,13 +1054,13 @@ void CCommuFieldUpperNormal::PlacePlayerValueMarks(s32 aid, s32 componentId) {
     homeX = mMenuManager->mScreens[1].mCurrentMenu->FindComponent(componentId)->mHomeX;
     mMenuManager->SetComponentPosition(1, componentId, homeX + (firstValue << 1),
                                        mMenuManager->GetComponentY(1, componentId));
-    mMenuManager->SetButtonVisible(1, componentId, 1);
+    mMenuManager->SetButtonVisible(1, componentId, TRUE);
     mMenuManager->SetComponentPosition(1, componentId + 1, homeX + (secondValue << 1),
                                        mMenuManager->GetComponentY(1, componentId + 1));
-    mMenuManager->SetButtonVisible(1, componentId + 1, 1);
+    mMenuManager->SetButtonVisible(1, componentId + 1, TRUE);
     mMenuManager->SetComponentPosition(1, componentId + 2, homeX + (thirdValue << 1),
                                        mMenuManager->GetComponentY(1, componentId + 2));
-    mMenuManager->SetButtonVisible(1, componentId + 2, 1);
+    mMenuManager->SetButtonVisible(1, componentId + 2, TRUE);
 }
 
 void CCommuFieldUpperNormal::UpdateObjectMarkers(CCommuDataManager *manager) {
@@ -1091,9 +1091,9 @@ void CCommuFieldUpperNormal::UpdateObjectMarkers(CCommuDataManager *manager) {
             mapY = gCommuMapCenterY + ((s16) mObjectMarkers[i].mY / scale - originY) - 4;
             if (!(mapX > gCommuMapLeft - 4 && mapX < gCommuMapRight && mapY > gCommuMapTop - 4 &&
                   mapY < gCommuMapBottom)) {
-                mMenuManager->SetButtonVisible(1, i + 0x2e, 0);
+                mMenuManager->SetButtonVisible(1, i + 0x2e, FALSE);
             } else {
-                mMenuManager->SetButtonVisible(1, i + 0x2e, 1);
+                mMenuManager->SetButtonVisible(1, i + 0x2e, TRUE);
                 mMenuManager->SetComponentPosition(1, i + 0x2e, mapX, mapY);
             }
         }
@@ -1107,7 +1107,7 @@ void CCommuFieldUpperNormal::UpdateSharedCaptureMarks(CCommuDataManager *manager
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        mMenuManager->SetButtonVisible(1, i + 0x2b, 0);
+        mMenuManager->SetButtonVisible(1, i + 0x2b, FALSE);
     }
     ownAid = manager->GetAid();
     if ((gCommuData.mPlayers[ownAid].mPlayerState.mState & 0x7f) != 4) {
@@ -1119,7 +1119,7 @@ void CCommuFieldUpperNormal::UpdateSharedCaptureMarks(CCommuDataManager *manager
     }
     for (i = 1; i < 4; i++) {
         if (target == manager->GetCaptureTarget(GetSlotAid(i))) {
-            mMenuManager->SetButtonVisible(1, i + 0x2a, 1);
+            mMenuManager->SetButtonVisible(1, i + 0x2a, TRUE);
         }
     }
 }

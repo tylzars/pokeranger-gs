@@ -184,7 +184,7 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
             if (player->mIsSkipRequested != FALSE) {
                 player->mIsSkipRequested = FALSE;
                 if (mStep < 2) {
-                    SkipLevelUp(0);
+                    SkipLevelUp(FALSE);
                 }
             }
             UpdateLevelUp();
@@ -289,7 +289,7 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
             mMenuManager.SetButtonPriority(1, row, 1);
             mMenuManager.InitLabelTextBox(1, row + 8, row, 0x1000115, -1, -1);
             mMenuManager.PrintLabelText(1, row + 8, gMessageFiles.GetMessage(0x10000e9, gResultBonusMessages[bonusId]),
-                                        2, 1, 5, 0, 0);
+                                        2, 1, 5, 0, FALSE);
             points = resultBonus->GetCategoryPoints(index);
             menu = &mMenuManager;
             component = row + 0x1c;
@@ -328,8 +328,8 @@ void CCaptureUpperResultScreen::InitTextBoxes() {
 }
 
 void CCaptureUpperResultScreen::PrintPanelLabels() {
-    mMenuManager.PrintLabelText(0, 6, gMessageFiles.GetMessage(0x10000e9, 0x1f), 2, 1, 3, 0, 0);
-    mMenuManager.PrintLabelText(0, 7, gMessageFiles.GetMessage(0x10000e9, 0x20), 2, 1, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 6, gMessageFiles.GetMessage(0x10000e9, 0x1f), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 7, gMessageFiles.GetMessage(0x10000e9, 0x20), 2, 1, 3, 0, FALSE);
 }
 
 #pragma opt_strength_reduction off
@@ -376,7 +376,7 @@ void CCaptureUpperResultScreen::InitSlideIn() {
 
 void CCaptureUpperResultScreen::InitPrompt() {
     mMenuManager.SetButtonsAndExtObjsVisible(0, FALSE);
-    mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
+    mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, FALSE);
 }
 
 void CCaptureUpperResultScreen::UpdateBonusPhase() {
@@ -421,7 +421,7 @@ void CCaptureUpperResultScreen::UpdateBonusPhase() {
             if (mIsBonusSkipped == FALSE) {
                 return;
             }
-            SkipLevelUp(1);
+            SkipLevelUp(TRUE);
             mIsBonusSkipped = FALSE;
             break;
     }
@@ -817,7 +817,7 @@ void CCaptureUpperResultScreen::PrintPowerGain() {
         return;
     }
     mFlags = flags | CAPTURE_RESULT_FLAG_POWER_GAIN;
-    mMenuManager.PrintLabelText(0, 8, messages->GetMessage(0x10000e9, 0x21), 2, 1, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 8, messages->GetMessage(0x10000e9, 0x21), 2, 1, 3, 0, FALSE);
 }
 
 void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
@@ -830,7 +830,7 @@ void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
     }
     mFlags = flags | CAPTURE_RESULT_FLAG_GAUGE_GAIN;
     gSaveData.GetLanguage();
-    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(0x10000e9, 0x22), 2, 1, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(0x10000e9, 0x22), 2, 1, 3, 0, FALSE);
 }
 
 void CCaptureUpperResultScreen::UpdatePrompt() {
@@ -838,7 +838,7 @@ void CCaptureUpperResultScreen::UpdatePrompt() {
         return;
     }
     if (mContext->IsBlinkLit() != 0) {
-        mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
+        mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, FALSE);
         mMenuManager.SetButtonVisible(0, 1, TRUE);
         return;
     }
@@ -858,7 +858,7 @@ void CCaptureUpperResultScreen::SkipBonusRows() {
     mFlags = mFlags | CAPTURE_RESULT_FLAG_TOTAL_SLIDE;
 }
 
-void CCaptureUpperResultScreen::SkipLevelUp(s32 isSilent) {
+void CCaptureUpperResultScreen::SkipLevelUp(BOOL isSilent) {
     CCapturePlayer *player;
     s32 oldLevel;
     BOOL hasRisen;

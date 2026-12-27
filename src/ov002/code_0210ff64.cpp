@@ -41,7 +41,7 @@
 #include "ov002/code_020ffa8c.h"
 #include "ov002/code_0211192c.h"
 
-s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, s32 isFinal) {
+s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL isFinal) {
     s32 isInvincible;
     s32 isSignaled;
     s32 bgIndex;
@@ -153,7 +153,7 @@ static inline BOOL UpdateWarpPoints_inline4(s32 a) {
     return a == 0;
 }
 
-void CCommuContext::ShowNormalUpperScreen(s32 isImmediate) {}
+void CCommuContext::ShowNormalUpperScreen(BOOL isImmediate) {}
 
 // non-matching: regs, order
 void CCommuContext::UpdateWarpPoints(s32 a1) {

@@ -86,10 +86,10 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
     gaugeMax = context->GetPlayerGaugeMax(-1);
     v6 = 1;
     if (gauge >= gaugeMax) {
-        messageWindow->StartMessage(0x100010e, 0x18, 0, v6, 0, 1, 1, 0);
+        messageWindow->StartMessage(0x100010e, 0x18, 0, v6, 0, TRUE, 1, FALSE);
         nextState = 0;
     } else {
-        messageWindow->StartMessage(0x100010e, 0x17, 0, v6, 0, 1, 1, 0);
+        messageWindow->StartMessage(0x100010e, 0x17, 0, v6, 0, TRUE, 1, FALSE);
         nextState = 1;
     }
     mState = nextState;
@@ -180,7 +180,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 4;
             break;
         case 4:
-            mActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mActor->SetPosition(mPokemon->GetPosition());
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
@@ -230,7 +230,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mPlayerGauge->IsValueEffectPlaying() != 0) {
                 return;
             }
-            messageWindow->StartMessage(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
+            messageWindow->StartMessage(0x100010e, 0x19, 0, 1, 0, TRUE, 1, FALSE);
             context->SetGauge((u8) (mNewGaugeValue > 0xff ? 0xff : mNewGaugeValue), -1);
             mPokemon->Enable();
             mActor->Disable();

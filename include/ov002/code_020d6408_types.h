@@ -403,7 +403,7 @@ public:
     void ReleaseScreen();
     void CreateScreen(s32 a1);
     void ChangeScreen(s32 a1, s32 a2, s32 a3, s32 a4);
-    BOOL LoadNextScreen(s32 a1);
+    BOOL LoadNextScreen(BOOL a1);
 
     /* 04 */ s32 mScreenKind;
     /* 08 */ s32 mNextScreenKind;
@@ -462,7 +462,7 @@ public:
     virtual ~CLargeBmpMapLayerPlane();
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void InitBuffers(s32 a1);
+    void InitBuffers(BOOL a1);
     void ReleaseBuffers();
     void BuildCommandLists(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     void SetTilePalette(s32 a1, s32 a2, s32 a3);
@@ -494,7 +494,7 @@ public:
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
-    void SetIsTall(s32 a1);
+    void SetIsTall(BOOL a1);
     void NopLargeBmpMapLayerObjects();
     void AddObject(struct LargeBmpMapObject *a1, s32 a2);
 
@@ -527,14 +527,14 @@ struct CLargeBmpMapBase : public CDrawable {
     void SetupLayers(s32 a1, s32 a2);
     void ScrollTo(s32 a1, s32 a2);
     void NopLargeBmpMap();
-    void LoadBlock(s32 a1, s32 a2, u8 **a3, s32 a4);
-    void LoadBlockColumn(s32 a1, s32 a2, s32 a3);
+    void LoadBlock(s32 a1, s32 a2, u8 **a3, BOOL a4);
+    void LoadBlockColumn(s32 a1, s32 a2, BOOL a3);
     void AddDrawablesAt(struct Vec2 *a1);
     void AddDrawables(s32 a1, s32 a2, s32 a3);
     s32 GetEntrySize(s32 a1);
     BOOL ReadEntry(s32 a1, void *a2);
     void LoadView(s32 a1, s32 a2);
-    void LoadBlockRow(s32 a1, s32 a2, s32 a3);
+    void LoadBlockRow(s32 a1, s32 a2, BOOL a3);
     void ScrollToCenter(s32 a1, s32 a2, s32 a3);
     void SetSortKeys(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
@@ -779,7 +779,7 @@ struct RideJumpPoint {
 class CFieldContext {
 public:
     CFieldContext();
-    void LoadMapContents(Unk0203f4a8 *a, s32 b, s32 c);
+    void LoadMapContents(Unk0203f4a8 *a, s32 b, BOOL c);
     void SetRide0JumpPoint(s32 a1, s32 a2, s32 a3, s32 a4);
     void ClearRide0JumpPoints();
     void SetRide2JumpPoint(s32 a1, s32 a2, s32 a3, s32 a4);
@@ -821,7 +821,7 @@ public:
     virtual class CActor *GetPartnerPokemon(s32 a);
     virtual s32 GetFramesPerUpdate();
     virtual CFieldWildPokemon *CreateWildPokemon();
-    virtual void ShowNormalUpperScreen(s32 a);
+    virtual void ShowNormalUpperScreen(BOOL a);
 
     void ClearPartySlots();
     void SetFieldContext();

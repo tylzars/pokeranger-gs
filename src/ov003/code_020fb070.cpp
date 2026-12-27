@@ -167,7 +167,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                 gMessageWindow.Init(1, 0, 1);
                 ((gBinaryFileLoadManage))->SetAsync(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
                 gMessageWindow.SetMessageParam(0, context->mResultBonus.mImprovedPokemonCount);
-                gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
+                gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, FALSE, 0, FALSE);
                 SetupBlinkingText();
                 context->SetBlinkMode(CAPTURE_BLINK_BLINKING);
                 mState = 2;

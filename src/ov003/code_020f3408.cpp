@@ -158,7 +158,7 @@ CCapturePokemon *CCapturePokemonManage::AddInfoPokemon(struct CaptureParentPokem
             break;
         }
     }
-    pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, 0);
+    pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, FALSE);
     pokemon->InitPokemon();
     pokemon->mPokemonId = info->mPokemonId;
     pokemon->mUnk_08 = info->mObjectId;
@@ -225,13 +225,13 @@ CCapturePokemon *CCapturePokemonManage::AddEntryPokemon(s32 index, s32 count, Ca
     s32 positionIndex;
 
     freeActor = AddEntryPokemon_inline();
-    pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, 0);
+    pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, FALSE);
     pokemon->InitPokemon();
     pokemon->mPokemonId = entry->mPokemonId;
     pokemon->mUnk_08 = index;
     pokemon->LoadPokemon(entry->mPokemonId);
     param = pokemon->mCaptureParam;
-    pokemon->SetGuardState(entry->mGuardState, 1);
+    pokemon->SetGuardState(entry->mGuardState, TRUE);
     pokemon->LoadScript();
     state->Reset();
     pokemon->SetPokemonState(state);
@@ -263,13 +263,13 @@ CCapturePokemon *CCapturePokemonManage::AddPokemonActor(s32 index, s32 count, Ca
     s32 i;
     s32 positionIndex;
 
-    pokemon = (CCapturePokemon *) CActorManage::AddActor(actor, 1);
+    pokemon = (CCapturePokemon *) CActorManage::AddActor(actor, TRUE);
     pokemon->InitPokemon();
     pokemon->mPokemonId = entry->mPokemonId;
     pokemon->mUnk_08 = index;
     pokemon->LoadPokemon(entry->mPokemonId);
     param = pokemon->mCaptureParam;
-    pokemon->SetGuardState(entry->mGuardState, 1);
+    pokemon->SetGuardState(entry->mGuardState, TRUE);
     pokemon->LoadScript();
     state->Reset();
     pokemon->SetPokemonState(state);

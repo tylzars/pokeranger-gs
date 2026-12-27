@@ -147,8 +147,8 @@ void CMultiPlayQuestSelectScene::InitTextBoxes() {
 }
 
 void CMultiPlayQuestSelectScene::PrintFixedLabels() {
-    mMenuManager.PrintLabelText(1, 5, mMessages->GetMessage(0x10000f3, 3), 0, 0, 3, 0, 0);
-    mMenuManager.PrintLabelText(1, 6, mMessages->GetMessage(0x10000f3, 4), 0, 0, 3, 0, 0);
+    mMenuManager.PrintLabelText(1, 5, mMessages->GetMessage(0x10000f3, 3), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, 6, mMessages->GetMessage(0x10000f3, 4), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestSelectScene::UpdateMenu() {
@@ -209,14 +209,14 @@ void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
             break;
     }
     mMenuManager.ClearLabel(1, 2, 0);
-    mMenuManager.PrintLabelText(1, 2, mMessages->GetMessage(0x10000f4, questId), 0, 0, 1, 0, 0);
+    mMenuManager.PrintLabelText(1, 2, mMessages->GetMessage(0x10000f4, questId), 0, 0, 1, 0, FALSE);
     textOffset = 0;
     menuManager = &mMenuManager;
     if (isCleared != FALSE) {
         textOffset = 0x19;
     }
     menuManager->ClearLabel(1, 4, 0);
-    mMenuManager.PrintLabelText(1, 4, (mMessages->GetMessage(0x10000f2, textOffset + questId)), 0, 0, 0xb, 0, 0);
+    mMenuManager.PrintLabelText(1, 4, (mMessages->GetMessage(0x10000f2, textOffset + questId)), 0, 0, 0xb, 0, FALSE);
     quest = gCommuQuestTable.GetQuest(questId);
     timeLimit = quest->mTimeLimit;
     mMinuteCounter.SetValue(timeLimit / 0x64, FALSE);

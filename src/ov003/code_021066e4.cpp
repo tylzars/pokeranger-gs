@@ -148,7 +148,7 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     ActorData *actorData = actorDataManage->FindData(0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *actor = new CSkyDirectionActor;
-        (&(CActorManage &) *this)->AddActor(actor, 1);
+        (&(CActorManage &) *this)->AddActor(actor, TRUE);
         actor->SetData(actorData, NULL);
         actor->SetAnim(1, 0);
         actor->mUsesFixedSortKey = TRUE;

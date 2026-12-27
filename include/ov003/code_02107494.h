@@ -39,9 +39,9 @@ public:
     void SetupActor(class CActorDataManage *a1);
     void ArrangeText();
     void PrintMessage(const u8 *a1, s32 a2);
-    void SetMessagePosition(s32 a1, s32 a2, s32 a3);
+    void SetMessagePosition(s32 a1, s32 a2, BOOL a3);
     void SetTextBoxPosition(Vec2 *a1);
-    void StartMessageMove(Vec2 *a1, s32 a2, s32 a3);
+    void StartMessageMove(Vec2 *a1, s32 a2, BOOL a3);
     s32 MeasureText(const u8 *a1);
     virtual ~CSkyObjMessage();
     virtual void Update(s32 a1);

@@ -111,16 +111,17 @@ void PartyListBase::Init() {
     }
     mMenuManager->InitLabelTextBox(1, 41, 0, 0x1000115, -1, -1);
     for (s32 i = 0; i < mPokemonCount; i++) {
-        mMenuManager->PrintLabelText(1, 41, messages->GetMessage(0x100010c, mBrowserNumbers[i]), 41, i * 22, 1, 1, 1);
+        mMenuManager->PrintLabelText(1, 41, messages->GetMessage(0x100010c, mBrowserNumbers[i]), 41, i * 22, 1, 1,
+                                     TRUE);
     }
     if (mPokemonCount < 8) {
         mMenuManager->InitLabelTextBox(1, 42, 0, 0x1000115, -1, -1);
         mMenuManager->InitLabelTextBox(1, 43, 1, 0x1000115, -1, -1);
         mMenuManager->InitLabelTextBox(1, 44, 2, 0x1000115, -1, -1);
         SetRowVisible(7, FALSE);
-        mMenuManager->PrintLabelText(1, 42, messages->GetMessage(0x10000e4, 6), 41, 1, 7, 1, 0);
-        mMenuManager->PrintLabelText(1, 43, messages->GetMessage(0x10000e4, 2), 41, 1, 11, 1, 0);
-        mMenuManager->PrintLabelText(1, 44, messages->GetMessage(0x10000e4, 4), 37, 1, 11, 1, 0);
+        mMenuManager->PrintLabelText(1, 42, messages->GetMessage(0x10000e4, 6), 41, 1, 7, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 43, messages->GetMessage(0x10000e4, 2), 41, 1, 11, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 44, messages->GetMessage(0x10000e4, 4), 37, 1, 11, 1, FALSE);
         s32 visiblePlanes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         GXS_SetVisiblePlane(visiblePlanes ^ 4);
     }

@@ -80,9 +80,9 @@ void PokemonDetail::InitTextBoxes() {
 }
 
 void PokemonDetail::PrintHeadings() {
-    mMenuManager->PrintLabelText(1, 0, gMessageFiles.GetMessage(0x10000e4, 3), 0, 1, 3, 0, 0);
-    mMenuManager->PrintLabelText(1, 2, gMessageFiles.GetMessage(0x10000e4, 4), 0, 1, 3, 0, 0);
-    mMenuManager->PrintLabelText(1, 4, gMessageFiles.GetMessage(0x10000e4, 2), 0, 1, 3, 0, 0);
+    mMenuManager->PrintLabelText(1, 0, gMessageFiles.GetMessage(0x10000e4, 3), 0, 1, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, 2, gMessageFiles.GetMessage(0x10000e4, 4), 0, 1, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, 4, gMessageFiles.GetMessage(0x10000e4, 2), 0, 1, 3, 0, FALSE);
 }
 
 void PokemonDetail::PrintPokemonText() {
@@ -92,42 +92,42 @@ void PokemonDetail::PrintPokemonText() {
 
     messages = &gMessageFiles;
     if (mBrowserState > 1) {
-        mMenuManager->PrintLabelText(1, 1, messages->GetMessage(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1, 0);
+        mMenuManager->PrintLabelText(1, 1, messages->GetMessage(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1, FALSE);
     }
     if (mBrowserState > 2) {
-        mMenuManager->PrintLabelText(1, 3, messages->GetMessage(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1, 0);
+        mMenuManager->PrintLabelText(1, 3, messages->GetMessage(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1, FALSE);
     }
     if (mBrowserState > 2) {
-        mMenuManager->PrintLabelText(1, 5, messages->GetMessage(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1, 0);
+        mMenuManager->PrintLabelText(1, 5, messages->GetMessage(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1, FALSE);
     }
     if (mBrowserState > 0) {
-        mMenuManager->PrintLabelText(1, 6, messages->GetMessage(0x100010c, mBrowserNumber), 0x22, 2, 1, 1, 1);
+        mMenuManager->PrintLabelText(1, 6, messages->GetMessage(0x100010c, mBrowserNumber), 0x22, 2, 1, 1, TRUE);
     }
     number = LookupShownNumber(mPokemonId);
     if (mPokemonId >= 0x1f4) {
         number = gSaveData.GetMultiPartnerIndex() + 1;
         if (number == 0xdf) {
             number = 1;
-            mMenuManager->PrintLabelText(number, 7, messages->GetMessage(0x10000e4, 0x10), 0xe, 0, 7, 0, 0);
+            mMenuManager->PrintLabelText(number, 7, messages->GetMessage(0x10000e4, 0x10), 0xe, 0, 7, 0, FALSE);
         } else {
-            mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 8), 0xe, 0, 7, 0, 0);
+            mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 8), 0xe, 0, 7, 0, FALSE);
         }
     } else if (number <= 0x12d) {
-        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 5), 0xe, 0, 7, 0, 0);
+        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 5), 0xe, 0, 7, 0, FALSE);
     } else {
         number -= 0x12d;
-        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 7), 0xe, 0, 7, 0, 0);
+        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 7), 0xe, 0, 7, 0, FALSE);
     }
     OS_SPrintf(numberText, sNumberFormat, number);
-    mMenuManager->PrintLabelText(1, 7, numberText, 0x1b, 0, 7, 0, 0);
+    mMenuManager->PrintLabelText(1, 7, numberText, 0x1b, 0, 7, 0, FALSE);
     if (mPokemonId >= 0x1f4) {
-        mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
+        mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, 0x1f1), 4, 1, 0xb, 0, FALSE);
         return;
     }
     if (mBrowserState <= 2) {
         return;
     }
-    mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, mBrowserNumber), 4, 1, 0xb, 0, 0);
+    mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, mBrowserNumber), 4, 1, 0xb, 0, FALSE);
 }
 
 void PokemonDetail::RefreshVisibility() {

@@ -272,7 +272,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             mWaitTimer--;
             if (mWaitTimer <= 0) {
                 messageWindow->SetMessageParam(0, mPlaces[mSelectedIndex].mUnk_04);
-                messageWindow->StartMessage(0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
+                messageWindow->StartMessage(0x100010e, 0x15, 0, 1, 0, TRUE, 1, FALSE);
                 mResizeFrames = 0;
                 mState = SKY_MENU_STATE_CONFIRM;
             }

@@ -85,8 +85,8 @@ CDemoLogoState::CDemoLogoState() {}
 void CDemoLogoState::func_v0(CDemoContext *context) {
     s32 fadeMode;
 
-    LoadLogoBg(1, 0x2566, 0);
-    LoadLogoBg(1, 0x2563, 1);
+    LoadLogoBg(1, 0x2566, FALSE);
+    LoadLogoBg(1, 0x2563, TRUE);
     *(vu16 *) HW_BG_PLTT = 0x7fff;
     context->mShowsLowerHalf = FALSE;
     context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
@@ -155,7 +155,7 @@ void CDemoLogoState::func_v1(CDemoContext *contextParam, s32 frames) {
             }
             gScreenFaders.StartFadeIn(0, 0x1e, 0);
             gScreenFaders.StartFadeIn(1, 0x1e, 0);
-            LoadLogoBg(1, 0x2569, 1);
+            LoadLogoBg(1, 0x2569, TRUE);
             GX_SetVisiblePlane(0);
             mStateFrames = 0;
             mState = DEMO_LOGO_STATE_SECOND_FADE_IN;
@@ -220,7 +220,7 @@ void CDemoLogoState::func_v3() {}
 
 void CDemoLogoState::func_v4() {}
 
-void CDemoLogoState::LoadLogoBg(s32 bgIndex, s32 fileId, s32 isSub) {
+void CDemoLogoState::LoadLogoBg(s32 bgIndex, s32 fileId, BOOL isSub) {
     struct BgFiles bgFiles;
 
     bgFiles.mBg = bgIndex | (isSub << 2);

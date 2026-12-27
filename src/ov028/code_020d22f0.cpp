@@ -233,7 +233,7 @@ BOOL PlaySoundIfInputPressed(CDemoContext *context, s32 keyMask) {
     return TRUE;
 }
 
-void CDemoContext::StartBackup(s32 tableIndex, s32 isErase, s32 isAsync) {
+void CDemoContext::StartBackup(s32 tableIndex, BOOL isErase, BOOL isAsync) {
     BackupScript *script;
     BOOL isPending;
 

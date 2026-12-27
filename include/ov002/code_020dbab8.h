@@ -160,7 +160,7 @@ public:
     BOOL UpdatePokemonMoves();
     void UpdatePendingFacings();
     void DisableShadow();
-    void SetSpotPos(s32 a1, s32 a2, s32 a3, s32 a4);
+    void SetSpotPos(s32 a1, s32 a2, s32 a3, BOOL a4);
     void StartPokemonMove(s32 a1, s32 a2);
     void SetPokemonAnim(s32 a1, s32 a2);
     void SetSkillTargetPos(s32 a1, s32 a2, s32 a3);
@@ -185,7 +185,7 @@ public:
     BOOL IsPokemonGathered(CActor *a1);
     void StartPokemonExit(s32 a1, s32 a2);
     BOOL UpdatePokemonExit();
-    void SetOtherActorsEnabled(s32 a1);
+    void SetOtherActorsEnabled(BOOL a1);
     BOOL AreAllExitsStarted();
     void UpdateExitViewPos(CFieldContext *a1);
     void SpawnPointEffects();

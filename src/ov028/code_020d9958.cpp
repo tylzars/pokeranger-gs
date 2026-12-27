@@ -117,7 +117,7 @@ void CDemoContinueState::func_v1(CDemoContext *context, s32 frames) {
     switch (state) {
         case DEMO_CONTINUE_STATE_FADE_IN:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                messageWindow->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
+                messageWindow->StartMessage(0x10000e8, 0xb, 0, 1, 0, TRUE, 1, FALSE);
                 mState = DEMO_CONTINUE_STATE_QUESTION;
             }
             break;
@@ -130,10 +130,10 @@ void CDemoContinueState::func_v1(CDemoContext *context, s32 frames) {
             if (messageWindow->UpdateChoice() == 0) {
                 if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     mChoiceFlags = mChoiceFlags | (DEMO_CONTINUE_CHOICE_DISCARD_SAVE | DEMO_CONTINUE_CHOICE_RESTART);
-                    messageWindow->StartMessage(0x10000e8, 0x13, 0, 1, 0, 1, 1, 0);
+                    messageWindow->StartMessage(0x10000e8, 0x13, 0, 1, 0, TRUE, 1, FALSE);
                     mState = DEMO_CONTINUE_STATE_ANSWER_MESSAGE;
                 } else {
-                    messageWindow->StartMessage(0x10000e8, 0xc, 0, 1, 0, 1, 1, 0);
+                    messageWindow->StartMessage(0x10000e8, 0xc, 0, 1, 0, TRUE, 1, FALSE);
                     mState = DEMO_CONTINUE_STATE_DISCARD_CHOICE;
                 }
             }
@@ -150,7 +150,7 @@ void CDemoContinueState::func_v1(CDemoContext *context, s32 frames) {
                     context->mSaveState = DEMO_SAVE_SECOND_EMPTY;
                     mState = DEMO_CONTINUE_STATE_FADE_OUT;
                 } else {
-                    messageWindow->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
+                    messageWindow->StartMessage(0x10000e8, 0xb, 0, 1, 0, TRUE, 1, FALSE);
                     mState = DEMO_CONTINUE_STATE_QUESTION;
                 }
             }

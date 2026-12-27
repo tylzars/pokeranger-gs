@@ -125,9 +125,9 @@ void SaveData::ResetSaveData() {
         GetSaveValue_inline7()->mPokePortIds[i] = 0xff;
     }
     GetSaveValue_inline7()->mPokePortIdCount = 0;
-    SetMultiPartnerUnlocked(0, 1);
+    SetMultiPartnerUnlocked(0, TRUE);
     SetMultiPartner(0);
-    SetMultiQuestState(1, 1, 0);
+    SetMultiQuestState(1, 1, FALSE);
     GetSaveValue_inline7()->mMultiPlayPoints = 0;
     GetSaveValue_inline7()->mMultiPlayPointsKey = 0;
     GetSaveValue_inline7()->mMultiPlayLevel = 1;
@@ -617,7 +617,7 @@ s32 SaveData::GetTargetObjectState(s32 mapId, s32 target) {
     return state;
 }
 
-void SaveData::SetTargetObjectDisabled(s32 mapId, s32 target, s32 isDisabled) {
+void SaveData::SetTargetObjectDisabled(s32 mapId, s32 target, BOOL isDisabled) {
     s32 bit;
 
     if (mapId >= 0x188 || target >= 0x20) {
@@ -861,7 +861,7 @@ s32 SaveData::GetBrowserState(u32 number) {
     return GetSaveValue_inline7()->mBrowserEntries[number].mUnk_00;
 }
 
-void SaveData::SetBrowserState(s32 numberArg, s32 state, s32 isForced) {
+void SaveData::SetBrowserState(s32 numberArg, s32 state, BOOL isForced) {
     u32 number = numberArg;
     if (number >= 0x1f4) {
         return;
@@ -983,7 +983,7 @@ void SaveData::ClearPokePortIds() {
     GetSaveValue_inline7()->mPokePortIdCount = 0;
 }
 
-void SaveData::SetMultiPartnerUnlocked(s32 partner, s32 isUnlocked) {
+void SaveData::SetMultiPartnerUnlocked(s32 partner, BOOL isUnlocked) {
     if (isUnlocked != 0) {
         if (GetSaveValue_inline7()->mMultiPartners[partner].mIsUnlocked != 0) {
             return;
@@ -1025,7 +1025,7 @@ s32 SaveData::GetMultiPartnerThirdLevel(s32 partner) {
     return GetSaveValue_inline7()->mMultiPartners[partner].mThirdLevel;
 }
 
-void SaveData::SetMultiQuestState(s32 quest, s32 state, s32 isForced) {
+void SaveData::SetMultiQuestState(s32 quest, s32 state, BOOL isForced) {
     s32 flags;
 
     flags = ResetSaveData_inline2()->mMultiQuestStates[quest];
@@ -1039,7 +1039,7 @@ s32 SaveData::GetMultiQuestState(s32 quest) {
     return GetSaveValue_inline7()->mMultiQuestStates[quest] & 0xf;
 }
 
-void SaveData::func_0205e1d8(s32 quest, s32 isSet) {
+void SaveData::func_0205e1d8(s32 quest, BOOL isSet) {
     if (isSet != 0) {
         GetSaveValue_inline7()->mMultiQuestStates[quest] |= 0x80;
         return;
@@ -1051,7 +1051,7 @@ BOOL SaveData::func_0205e234(s32 quest) {
     return (GetSaveValue_inline7()->mMultiQuestStates[quest] & 0x40) != 0;
 }
 
-void SaveData::func_0205e264(s32 quest, s32 isSet) {
+void SaveData::func_0205e264(s32 quest, BOOL isSet) {
     if (isSet != 0) {
         GetSaveValue_inline7()->mMultiQuestStates[quest] |= 0x40;
         return;

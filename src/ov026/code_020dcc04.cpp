@@ -215,7 +215,7 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
     mMenuManager.SetComponentPosition(0, 5, 0x28, 0x39);
-    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f4, mQuestId), 0x58, 0, 1, 1, 0);
+    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f4, mQuestId), 0x58, 0, 1, 1, FALSE);
     s32 timeLimit = gCommuQuestTable.GetQuest(mQuestId)->mTimeLimit;
     s32 seconds = timeLimit / 100 * 60 + timeLimit % 100;
     mTimeCounter = new CAnimatedTimeCounter(&mMenuManager, 0, 0, 1, 0, 2, 3, 0, seconds, 60);
@@ -253,7 +253,7 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     mMenuManager.SetExtObjAnimation(0, 7, mTargetIconFiles, 0);
     BuildTargetText(targetText, mTargetKind, mTargetPokemonId, mTargetCount);
     mMenuManager.ClearLabel(0, 6, 0);
-    mMenuManager.PrintLabelText(0, 6, targetText, 0x78, 0, 0xb, 1, 0);
+    mMenuManager.PrintLabelText(0, 6, targetText, 0x78, 0, 0xb, 1, FALSE);
     mMenuManager.SetButtonPriority(0, 8, 1);
     mMenuManager.SetButtonPriority(0, 9, 1);
     mMenuManager.StartComponentMove(0, 8, 0, 0xc0, 1);

@@ -88,7 +88,7 @@ void LoadChargePointGraphics(void) {
     fileManage->Load(&gChargePointNcgr, 0x1ab1, NULL, 0);
     fileManage->Load(&gChargePointNclr, 0x1ab2, NULL, 0);
     gChargePointGraphics.mUnk_04 = (&gTexturePool)->CreateTexture(gChargePointNcgr.mCharData, 0, 1);
-    gChargePointGraphics.mUnk_08 = gPalettePool.CreatePalette(gChargePointNclr.mPaletteData, 1);
+    gChargePointGraphics.mUnk_08 = gPalettePool.CreatePalette(gChargePointNclr.mPaletteData, TRUE);
     InitCommandList(&writer, gChargePointCommandList, 0x80);
     texture = gChargePointGraphics.mUnk_04;
     LoadChargePointGraphics_inline(&writer, texture->mFormat, 1, texture->mWidthCode, texture->mHeightCode, 0, 0,

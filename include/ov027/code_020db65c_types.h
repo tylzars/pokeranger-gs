@@ -44,7 +44,7 @@ public:
     s32 GetPositionIndex();
     BOOL IsNormal();
     BOOL IsSelected();
-    void SetSelected(s32 a1);
+    void SetSelected(BOOL a1);
     void QueueSetContent(s32 a1, s32 a2, s32 a3);
     void QueueWait();
     void QueueDelay(s32 a1);
@@ -127,7 +127,7 @@ public:
     void UpdateBroadcastChooseState();
     void UpdateBroadcastReceiveState();
     void UpdateBroadcastSaveState();
-    void AbortBroadcastReceive(s32 a1);
+    void AbortBroadcastReceive(BOOL a1);
     s32 ParseDecimalText(u16 *a1);
 
     /* 000 */ CRangerNetScene *mScene;
@@ -382,7 +382,7 @@ public:
     void Update();
     void RequestMessage(s32 a);
     void RequestErrorMessage(s32 a, s32 b);
-    void RequestPeerId(s32 a, s32 b, s32 c, s32 d);
+    void RequestPeerId(s32 a, s32 b, s32 c, BOOL d);
     void RequestPeerName(s32 a, char *b, s32 c);
     void Hide();
     void Init(CRangerNetScene *a1, class MenuManager *a2, class MessageFiles *a3);
@@ -392,7 +392,7 @@ public:
     void PrintPeerIdForm();
     void PrintPeerNameForm();
     s32 PrintPeerHeader(s32 a1, s32 a2);
-    void PrintFooter(s32 a1, s32 a2);
+    void PrintFooter(s32 a1, BOOL a2);
 
     /* 00 */ CRangerNetScene *mScene;
     /* 04 */ class MenuManager *mMenuManager;
@@ -470,9 +470,9 @@ public:
     void ShowDownloadMenu();
     void ReturnToTopMenuFromDownload();
     void LeaveDownloadMenuForMissions();
-    void ShowMissionPage(s32 *a, s32 b, s32 c);
+    void ShowMissionPage(s32 *a, BOOL b, s32 c);
     void PickMission(s32 a);
-    void HideMissionPage(s32 a, s32 b);
+    void HideMissionPage(s32 a, BOOL b);
     void SetDownloadMenuContent(s32 a);
     void LeaveDownloadMenuForBroadcast();
     void ShowBroadcastMission(s32 a, s32 b);
@@ -483,18 +483,18 @@ public:
     void ShowSlotMenu();
     void ReturnToTopMenuFromSlots();
     void LeaveSlotMenuForListedSlots();
-    void ShowListedSlotPage(s32 *a, s32 b);
+    void ShowListedSlotPage(s32 *a, BOOL b);
     void ReturnToSlotMenuFromListed();
-    void HideListedSlotPage(s32 a, s32 b);
+    void HideListedSlotPage(s32 a, BOOL b);
     void ReturnToListedSlotPage(s32 a, s32 *b);
     void ShowUnlistedSlotPage();
     void ReturnToSlotMenuFromUnlisted();
     void PickUnlistedSlot(s32 a);
     void ReturnToUnlistedSlotPage(s32 a);
     void LeaveTopMenuForResults();
-    void ShowResultPage(s32 *a, s32 b);
+    void ShowResultPage(s32 *a, BOOL b);
     void ReturnToTopMenuFromResults();
-    void HideResultPage(s32 a, s32 b);
+    void HideResultPage(s32 a, BOOL b);
     void ReturnToResultPage(s32 a, s32 *b);
     void LeaveTopMenuForMainLoop();
     void Hide();
@@ -570,7 +570,7 @@ class CRangerNetScene : public CMultiPlayMenuScene {
 public:
     CRangerNetScene();
     void RequestReset();
-    void SetUsesBlackFade(s32 a1);
+    void SetUsesBlackFade(BOOL a1);
     BOOL IsSlotUnlocked(s32 a);
     BOOL HasUnsentResult(s32 a);
     s32 GetResultVariant();
@@ -578,7 +578,7 @@ public:
     s32 CountListedSlots();
     void ListResultsOnPage(s32 *a, s32 b);
     s32 CountResultKinds();
-    void RequestAction(s32 a, s32 b);
+    void RequestAction(s32 a, BOOL b);
     void StartSeqArcWrapper(s32 a);
     void StopSeqArcWrapper(s32 a);
     void SetState(s32 a);
@@ -616,7 +616,7 @@ public:
     BOOL HasResultOfKind(s32 a1);
     BOOL HasAnyUnsentResult();
     BOOL IsBroadcastFound();
-    void ShowPromptCursor(s32 a1);
+    void ShowPromptCursor(BOOL a1);
     void HidePromptCursor();
     void StartResultSave();
     s32 UpdateResultSave();

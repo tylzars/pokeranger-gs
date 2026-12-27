@@ -133,7 +133,7 @@ void CaptureSkillVram::Alloc(s32 layout) {
     for (i = 0; i < 3; i++) {
         size = mSizes[i];
         if (size != 0) {
-            mBlocks[i] = gTexturePool.CreateVramBlock(size, 0, 1);
+            mBlocks[i] = gTexturePool.CreateVramBlock(size, 0, TRUE);
         }
     }
 }
@@ -219,7 +219,7 @@ void CaptureBuffers::Release() {
 
 void CaptureBuffers::AllocPokemonData() {
     mPokemonData.Alloc(0x32000);
-    mPokemonData.mVramBlock = gTexturePool.CreateVramBlock(0x4000, 0, 1);
+    mPokemonData.mVramBlock = gTexturePool.CreateVramBlock(0x4000, 0, TRUE);
 }
 
 void CaptureBuffers::AllocAssistData() {
@@ -233,7 +233,7 @@ void CaptureBuffers::AllocAssistData() {
         i++;
         buffer++;
     } while (i < 7);
-    mAssistVram.mVramBlock = gTexturePool.CreateVramBlock(0x4000, 0, 1);
+    mAssistVram.mVramBlock = gTexturePool.CreateVramBlock(0x4000, 0, TRUE);
 }
 
 void CaptureBuffers::Init(s32 hasExtra) {

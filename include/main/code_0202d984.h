@@ -160,7 +160,7 @@ public:
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
-    s32 AdvanceLevelRampTwin(struct AlphaRamp *a1, s32 a2);
+    s32 AdvanceLevelRampTwin(struct AlphaRamp *a1, BOOL a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ BOOL mIsFadingOut;

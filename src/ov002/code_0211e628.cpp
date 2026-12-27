@@ -696,7 +696,7 @@ s32 SetTargetClearMessageNameSyscall(struct Vec2 *args) {
 }
 
 s32 StartTargetClearMessageSyscall(struct UnkS32x3 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 

@@ -87,7 +87,7 @@ void CMenuButton::SetAnimation(s32 seqIndex) {
     mCell.SetAnimation(seqIndex, 0x1000, 0);
 }
 
-void CMenuButton::SetTouchableAndDrawLayer(s32 isTouchable, s32 drawLayer) {
+void CMenuButton::SetTouchableAndDrawLayer(BOOL isTouchable, s32 drawLayer) {
     mTouchable = isTouchable;
     mDrawLayer = drawLayer;
 }

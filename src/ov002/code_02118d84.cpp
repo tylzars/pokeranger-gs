@@ -401,7 +401,7 @@ s32 StartActorMessageSyscall(struct ActorMessageSyscallArgs *args) {
     if (actor != NULL) {
         actor->StartOutlineFlash(0x3f9, -1);
     }
-    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
@@ -3086,7 +3086,7 @@ s32 RunScriptFunctionSyscall(char **args) {
     name = *args;
     context = gFieldContext;
     if (context != NULL) {
-        context->SetScriptFunction(name, 1, 0);
+        context->SetScriptFunction(name, TRUE, 0);
         context->mNextStateId = 7;
         context->mNextStateArg = 0;
     }
@@ -3100,7 +3100,7 @@ s32 RunScriptFunctionNoFadeSyscall(char **args) {
     name = *args;
     context = gFieldContext;
     if (context != NULL) {
-        context->SetScriptFunction(name, 0, 0);
+        context->SetScriptFunction(name, FALSE, 0);
         context->mNextStateId = 7;
         context->mNextStateArg = 0;
     }

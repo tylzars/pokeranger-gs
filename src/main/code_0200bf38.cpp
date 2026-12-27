@@ -105,7 +105,7 @@ CTexture *TexturePool::CreateTexture(NNSG2dCharacterData *charData, s32 a2, s32 
     return texture;
 }
 
-CTexture1D *TexturePool::CreateTexture1D(NNSG2dCharacterData *charData, s32 a2, s32 isUpload) {
+CTexture1D *TexturePool::CreateTexture1D(NNSG2dCharacterData *charData, s32 a2, BOOL isUpload) {
     CTexture1D *texture;
     CTexture1D *newTexture;
     void *slot;
@@ -122,7 +122,7 @@ CTexture1D *TexturePool::CreateTexture1D(NNSG2dCharacterData *charData, s32 a2, 
     return texture;
 }
 
-CTextureVramBlock *TexturePool::CreateVramBlock(s32 size, s32 a2, s32 isAlloc) {
+CTextureVramBlock *TexturePool::CreateVramBlock(s32 size, s32 a2, BOOL isAlloc) {
     CTextureVramBlock *result;
     CTextureVramBlock *vramBlock;
     void *slot;

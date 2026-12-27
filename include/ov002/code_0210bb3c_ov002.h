@@ -47,11 +47,11 @@ public:
         return mTargetObjectManage;
     }
     s32 GetPlayerAid(s32 a1);
-    void PlaceTreasureBox(s32 a1, s32 a2);
+    void PlaceTreasureBox(s32 a1, BOOL a2);
     void UpdateQuestProgress();
     void UpdateWarpPoints(s32 a1);
     BOOL IsEveryPlayerNear(struct Vec2 a1, s32 a2, s32 a3);
-    s32 RequestCaptureStart(u16 a1, u16 a2, s32 a3);
+    s32 RequestCaptureStart(u16 a1, u16 a2, BOOL a3);
     virtual ~CCommuContext();
     virtual void InitField(Unk0203f4a8 *a1);
     virtual void ReleaseField();
@@ -81,7 +81,7 @@ public:
     virtual class CActor *GetPartnerPokemon(s32 a1);
     virtual s32 GetFramesPerUpdate();
     virtual CFieldWildPokemon *CreateWildPokemon();
-    virtual void ShowNormalUpperScreen(s32 a1);
+    virtual void ShowNormalUpperScreen(BOOL a1);
     virtual void SetCaptureBgIndex(s32 a1);
     virtual s32 GetCaptureSeqKind();
     virtual void SetCaptureSeqKind(s32 a1);

@@ -361,7 +361,7 @@ void EnvEffectCache::Setup(s32 initActors, s32 createActors) {
         return;
     }
     for (j = 0; j < 0x14; j++) {
-        mPreparedActors[mActorCount] = mActorManage.AddActor(NULL, 1);
+        mPreparedActors[mActorCount] = mActorManage.AddActor(NULL, TRUE);
         if (mPreparedActors[mActorCount] != NULL) {
             mActorCount++;
         }

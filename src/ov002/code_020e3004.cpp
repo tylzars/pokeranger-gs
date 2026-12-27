@@ -100,7 +100,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 2;
             break;
         case 2: {
-            mActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
 
             struct Vec2 *position = context->GetPlayer(-1)->GetPosition();
 

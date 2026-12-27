@@ -90,8 +90,8 @@
 #define QUEST_FAILURE_STATE_WAIT_BACK 9
 #define QUEST_FAILURE_STATE_NONE 0xb
 CMultiPlayQuestFailureScene::CMultiPlayQuestFailureScene()
-    : CMultiPlayMenuScene(1), mSecondMenuManager(NULL), mState(QUEST_FAILURE_STATE_NONE), mStateFrames(0), mQuestId(0),
-      mMemberCount(0) {
+    : CMultiPlayMenuScene(TRUE), mSecondMenuManager(NULL), mState(QUEST_FAILURE_STATE_NONE), mStateFrames(0),
+      mQuestId(0), mMemberCount(0) {
     mActorAlpha = 0;
     mIsSkippable = FALSE;
     mAreActorsVisible = FALSE;
@@ -213,11 +213,11 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
     commuDataManager = gCommuDataManager;
     failReason = gCommuData.mFailReason;
     if (failReason == 0xa) {
-        mMenuManager.PrintLabelText(1, 0, mMessages->GetMessage(0x10000ef, 0x1c), 0, 0, 1, 0, 0);
-        mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 0x1d), 0, 0, 1, 0, 0);
+        mMenuManager.PrintLabelText(1, 0, mMessages->GetMessage(0x10000ef, 0x1c), 0, 0, 1, 0, FALSE);
+        mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 0x1d), 0, 0, 1, 0, FALSE);
     } else {
         if (failReason == 4 || failReason == 9) {
-            mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 3), 0, 0, 1, 0, 0);
+            mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 3), 0, 0, 1, 0, FALSE);
         } else {
             s32 failedAid;
             char *playerName;
@@ -240,8 +240,8 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
                     OS_SPrintf(line, "%s%s%s", playerName, " ", outText);
                     break;
             }
-            mMenuManager.PrintLabelText(1, 0, line, 0, 0, 1, 0, 0);
-            mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 2), 0, 0, 1, 0, 0);
+            mMenuManager.PrintLabelText(1, 0, line, 0, 0, 1, 0, FALSE);
+            mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 2), 0, 0, 1, 0, FALSE);
         }
         BOOL isPlayerOut = func_ov026_020dff28_inline(failReason);
         BOOL isTimeOver = func_ov026_020dff28_inline2(failReason);
@@ -257,7 +257,7 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
         } else if (isTimeOverLate) {
             messageBase = 0x6a;
         }
-        mMenuManager.PrintLabelText(1, 3, mMessages->GetMessage(0x10000ef, messageBase + mQuestId), 0, 0, 1, 0, 0);
+        mMenuManager.PrintLabelText(1, 3, mMessages->GetMessage(0x10000ef, messageBase + mQuestId), 0, 0, 1, 0, FALSE);
     }
     mMenuManager.SetButtonVisible(1, 4, FALSE);
     mSecondMenuManager = new MenuManager();
@@ -417,7 +417,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
             break;
         case QUEST_FAILURE_STATE_SHOW_BACK:
             mSecondMenuManager->SetButtonVisible(0, 0, TRUE);
-            mSecondMenuManager->PrintLabelText(0, 1, mMessages->GetMessage(0x10000f6, 7), 0x38, 0, 1, 1, 0);
+            mSecondMenuManager->PrintLabelText(0, 1, mMessages->GetMessage(0x10000f6, 7), 0x38, 0, 1, 1, FALSE);
             SetState(QUEST_FAILURE_STATE_WAIT_BACK);
             break;
         case QUEST_FAILURE_STATE_WAIT_BACK:

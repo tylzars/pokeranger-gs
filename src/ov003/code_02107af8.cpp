@@ -95,7 +95,7 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
                 if (outcome->mRecordUpdate.mUnk_09 == 6 && saveData->GetBrowserState(pokemon->mBrowserNumber) != 6) {
                     saveData->AddCustomPoints(1);
                 }
-                saveData->SetBrowserState(pokemon->mBrowserNumber, outcome->mRecordUpdate.mUnk_09, 0);
+                saveData->SetBrowserState(pokemon->mBrowserNumber, outcome->mRecordUpdate.mUnk_09, FALSE);
             }
         }
         saveData->SetLevel(outcome->mRecordUpdate.mUnk_04);
@@ -111,7 +111,7 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mGroups[i].mPokemonCount; j++) {
                 saveData->SetBrowserState(
-                    gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind)->mBrowserNumber, 2, 0);
+                    gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind)->mBrowserNumber, 2, FALSE);
             }
         }
     }

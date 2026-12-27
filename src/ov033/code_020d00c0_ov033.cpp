@@ -114,7 +114,7 @@ s32 CRetryScene::Update() {
         case 2:
             gScreenFaders.StartFadeIn(0, 0, 0);
             gScreenFaders.StartFadeIn(1, 0, 0);
-            v1->StartMessage(0x100010e, 0x3f, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x100010e, 0x3f, 0, 1, 0, TRUE, 1, FALSE);
             mUnk_10 = 3;
             break;
         case 3:
@@ -148,9 +148,9 @@ s32 CRetryScene::Update() {
                 gScreenFaders.StartFadeIn(1, 0, 0);
                 mUnk_18++;
                 if (mUnk_18 <= 1) {
-                    v1->StartMessage(0x10000e8, 0xf, 0, 1, 0, 1, 1, 0);
+                    v1->StartMessage(0x10000e8, 0xf, 0, 1, 0, TRUE, 1, FALSE);
                 } else {
-                    v1->StartMessage(0x10000e8, 0x10, 0, 1, 0, 1, 1, 0);
+                    v1->StartMessage(0x10000e8, 0x10, 0, 1, 0, TRUE, 1, FALSE);
                 }
                 mUnk_10 = 0xa;
             }
@@ -171,7 +171,7 @@ s32 CRetryScene::Update() {
         case 6:
             gScreenFaders.StartFadeIn(0, 0, 0);
             gScreenFaders.StartFadeIn(1, 0, 0);
-            v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
             mUnk_10 = 7;
             break;
     }

@@ -248,8 +248,8 @@ void CMultiPlayQuestExperience::InitTextBoxes() {
 }
 
 void CMultiPlayQuestExperience::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(mScreen, 4, mMessages->GetMessage(0x10000e9, 0x1f), 0x40, 0, 3, 1, 0);
-    mMenuManager->PrintLabelText(mScreen, 5, mMessages->GetMessage(0x10000e9, 0x20), 0, 0, 3, 0, 0);
+    mMenuManager->PrintLabelText(mScreen, 4, mMessages->GetMessage(0x10000e9, 0x1f), 0x40, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(mScreen, 5, mMessages->GetMessage(0x10000e9, 0x20), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestExperience::CalcResult() {
@@ -376,7 +376,7 @@ void CMultiPlayQuestExperience::PressNextButton() {
     mMenuManager->SetComponentPosition(mScreen, 0x29, 0x48, 0xa5);
 }
 
-void CMultiPlayQuestExperience::ShowNextButton(s32 isShown, s32 isResultScene) {
+void CMultiPlayQuestExperience::ShowNextButton(BOOL isShown, BOOL isResultScene) {
     MessageFiles *messageFiles;
     const char *text;
 
@@ -385,7 +385,7 @@ void CMultiPlayQuestExperience::ShowNextButton(s32 isShown, s32 isResultScene) {
         text = isResultScene != FALSE ? messageFiles->GetMessage(0x10000f6, 0x13)
                                       : messageFiles->GetMessage(0x10000ef, 0x1e);
         mMenuManager->SetButtonVisible(mScreen, 0x28, TRUE);
-        mMenuManager->PrintLabelText(mScreen, 0x29, text, 0x38, 0, 1, 1, 0);
+        mMenuManager->PrintLabelText(mScreen, 0x29, text, 0x38, 0, 1, 1, FALSE);
         return;
     }
     mMenuManager->SetButtonVisible(mScreen, 0x28, FALSE);
@@ -426,7 +426,7 @@ void CMultiPlayQuestExperience::SetGaugeCells(s32 cellCount) {
     }
 }
 
-void CMultiPlayQuestExperience::ShowStatGains(s32 isShown, s32 gaugeMaxGain, s32 powerGain) {
+void CMultiPlayQuestExperience::ShowStatGains(BOOL isShown, s32 gaugeMaxGain, s32 powerGain) {
     mMenuManager->SetButtonVisible(mScreen, 1, isShown);
     mMenuManager->SetButtonVisible(mScreen, 2, isShown);
     mMenuManager->SetButtonVisible(mScreen, 0xf, isShown);
@@ -434,8 +434,8 @@ void CMultiPlayQuestExperience::ShowStatGains(s32 isShown, s32 gaugeMaxGain, s32
     mGaugeMaxGainCounter->SetVisible(isShown);
     mPowerGainCounter->SetVisible(isShown);
     if (isShown != FALSE) {
-        mMenuManager->PrintLabelText(mScreen, 6, mMessages->GetMessage(0x10000e9, 0x22), 0, 0, 3, 0, 0);
-        mMenuManager->PrintLabelText(mScreen, 7, mMessages->GetMessage(0x10000e9, 0x21), 0, 0, 3, 0, 0);
+        mMenuManager->PrintLabelText(mScreen, 6, mMessages->GetMessage(0x10000e9, 0x22), 0, 0, 3, 0, FALSE);
+        mMenuManager->PrintLabelText(mScreen, 7, mMessages->GetMessage(0x10000e9, 0x21), 0, 0, 3, 0, FALSE);
         mGaugeMaxGainCounter->SetValue(gaugeMaxGain, TRUE);
         mPowerGainCounter->SetValue(powerGain, TRUE);
         return;

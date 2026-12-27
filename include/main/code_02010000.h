@@ -409,7 +409,7 @@ public:
     virtual CActor *CreateActor();
     CActor *GetActor(u32 a1);
     CActor *FindActor(s32 a1);
-    CActor *AddActor(CActor *a1, s32 a2);
+    CActor *AddActor(CActor *a1, BOOL a2);
 // Same result as GetActor, reached by a loop.
     CActor *GetActorTwin(s32 a1);
     s32 FindObjectIdByPokemonId(s32 a1, s32 a2);

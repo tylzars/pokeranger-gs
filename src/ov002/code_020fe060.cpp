@@ -9,7 +9,7 @@
 #include "main/code_02041f14.h"
 #include "main/code_02055f40.h"
 
-void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, s32 playsStream) {
+void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, BOOL playsStream) {
     CMapPlacementDataLayerRunawayPoint *runaway;
     s32 spot;
     s32 goalY;

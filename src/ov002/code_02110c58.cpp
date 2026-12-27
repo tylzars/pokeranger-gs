@@ -98,7 +98,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
                     return;
                 }
                 gCommuData.mPlayerCommands[aid].mCommand = 0;
-                SetLocalCommand(aid, 0, 0);
+                SetLocalCommand(aid, 0, FALSE);
                 return;
             }
             StartJumpFadeIn();

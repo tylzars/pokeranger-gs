@@ -160,8 +160,8 @@ void LoadWaterInfoText(s32 *messageId) {
 
     mainText = new CBGText();
     subText = new CBGText();
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
-    gPaletteFiles.UploadRowByFileId(0, 1, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xf, 0x1000116);
     mainText->SetupBg(3, 0xf, 1);
     mainText->InitBoxes(2);
     subText->SetupBg(7, 0xf, 1);

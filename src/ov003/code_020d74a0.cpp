@@ -68,7 +68,7 @@ void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
         mMenuManager.PrintLabelText(
             1, components->mRestComponentIds[3],
             (messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(mPokemonIds[row]))->mBrowserNumber)), 0x20, 1, 1,
-            1, 1);
+            1, TRUE);
         rows[row].mIsShown = TRUE;
         return;
     }

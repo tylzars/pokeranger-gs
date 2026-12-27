@@ -153,7 +153,7 @@ s32 CDownloadMissionEndScene::Update() {
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
             for (v4 = 0; v4 < 0x1f4; v4++) {
                 SetCaptureCount(v3, v4, mUnk_24[v4].mUnk_01);
-                v3->SetBrowserState(v4, mUnk_24[v4].mUnk_00, 0);
+                v3->SetBrowserState(v4, mUnk_24[v4].mUnk_00, FALSE);
             }
             for (s32 v6 = 0; v6 < 0x1f; v6++) {
                 for (s32 v7 = 0; v7 < 0x200; v7++) {
@@ -165,16 +165,16 @@ s32 CDownloadMissionEndScene::Update() {
             func_ov032_020d0d84_inline()->mPlayMinutes = mUnk_4230[0];
             func_ov032_020d0d84_inline()->mPlaySeconds = mUnk_4230[1];
             func_ov032_020d0d84_inline()->mIsPlayTimeFull = mUnk_4230[2];
-            gRangerNetMissionFlags.SetCompleted(mUnk_4234, 1);
+            gRangerNetMissionFlags.SetCompleted(mUnk_4234, TRUE);
             switch (mUnk_4234) {
                 case 0:
-                    gRangerNetMissionFlags.SetHasResult(0, 1);
+                    gRangerNetMissionFlags.SetHasResult(0, TRUE);
                     break;
                 case 1:
-                    gRangerNetMissionFlags.SetHasResult(1, 1);
+                    gRangerNetMissionFlags.SetHasResult(1, TRUE);
                     break;
                 case 2:
-                    gRangerNetMissionFlags.SetHasResult(2, 1);
+                    gRangerNetMissionFlags.SetHasResult(2, TRUE);
                     break;
                 case 3:
                 case 4:
@@ -203,7 +203,7 @@ s32 CDownloadMissionEndScene::Update() {
             }
             break;
         case 6:
-            v1->StartMessage(0x0100010e, 0x3e, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x0100010e, 0x3e, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
             mUnk_10 = 7;
@@ -215,7 +215,7 @@ s32 CDownloadMissionEndScene::Update() {
             }
             break;
         case 8:
-            v1->StartMessage(0x010000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x010000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
             mUnk_10 = 9;

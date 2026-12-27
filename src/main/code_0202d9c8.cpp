@@ -256,7 +256,7 @@ void CEnvEffectStormSmoke::Update(u32 elapsed) {
             } else {
                 puff->mShrinkFrames = shrinkFrames + 1;
             }
-            AdvanceLevelRamp(&puff->mFade, 0);
+            AdvanceLevelRamp(&puff->mFade, FALSE);
             puff->mAlpha = MUL_FIXED12_ROUNDED(puff->mFade.mLevel, 0x1f000) >> 0xc;
             if (puff->mAlpha == 0) {
                 puff->mAlpha = 1;
@@ -479,7 +479,7 @@ void CEnvEffectStormSmoke::InitLevelRamp(s32 presetIndex, struct AlphaRamp *ramp
     ramp->mGoalLevel = goalLevel;
 }
 
-s32 CEnvEffectBase::AdvanceLevelRamp(struct AlphaRamp *ramp, s32 allowsZero) {
+s32 CEnvEffectBase::AdvanceLevelRamp(struct AlphaRamp *ramp, BOOL allowsZero) {
     s32 reachedGoal;
     s32 step;
     s32 mode;

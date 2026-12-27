@@ -87,7 +87,7 @@ void SignRecognizer::Update() {
             mHoldFrames = 0;
         }
         SetLineData(0);
-        ShowStartMarker(0);
+        ShowStartMarker(FALSE);
         mStatus = SIGN_STATUS_DRAWING;
         mIsPenIgnored = FALSE;
         gFieldCaptureLine.Clear();
@@ -126,7 +126,7 @@ void SignRecognizer::Update() {
                         gSoundManager.SetSeqArcVolume(127);
                         gSoundManager.StartSeqArc(0xed);
                         SetLineData(1);
-                        ShowStartMarker(1);
+                        ShowStartMarker(TRUE);
                         mHoldStatus = SIGN_HOLD_DONE;
                         mPenMarker.SetAnim(2);
                     }
@@ -134,7 +134,7 @@ void SignRecognizer::Update() {
                     gSoundManager.StopSeqArc(0xf3, 0);
                     mHoldStatus = SIGN_HOLD_NONE;
                     SetLineData(0);
-                    ShowStartMarker(0);
+                    ShowStartMarker(FALSE);
                     mPenMarker.SetAnim(0);
                 }
             } else if (mHoldStatus == SIGN_HOLD_DONE) {
@@ -218,7 +218,7 @@ void SignRecognizer::Update() {
         s32 height;
         gSoundManager.StopSeqArc(0xf3, 0);
         mPenMarker.SetAnim(0);
-        ShowStartMarker(0);
+        ShowStartMarker(FALSE);
         mPenMarker.mUnk_00->Disable();
         mStartMarker.mUnk_00->Disable();
         mHoldMarker.mUnk_00->Disable();
@@ -414,7 +414,7 @@ void SignRecognizer::DiscardStroke() {
     animMarker = mPenMarker.mUnk_00;
     animMarker->SetAnim(1 << mPenMarker.mUnk_04, 0);
     SetLineData(0);
-    ShowStartMarker(0);
+    ShowStartMarker(FALSE);
     penMarker = mPenMarker.mUnk_00;
     penMarker->Disable();
     startMarker = mStartMarker.mUnk_00;
@@ -506,7 +506,7 @@ void SignRecognizer::SetLineData(s32 index) {
     gFieldCaptureLine.SetData(mLineData[index]);
 }
 
-void SignRecognizer::ShowStartMarker(s32 isHeld) {
+void SignRecognizer::ShowStartMarker(BOOL isHeld) {
     if (mIsMemoMode != FALSE) {
         return;
     }
@@ -595,7 +595,7 @@ void SignRecognizer::InitMarkers() {
     MI_CpuFill8(&mPenMarkerData, 0, 0xc);
     MI_CpuFill8(&mPenMarker, 0, 0x30);
     mPenMarkerData = LoadMarkerData(0x18fc, 0xf);
-    penMarker = mActorManage.AddActor(0, 1);
+    penMarker = mActorManage.AddActor(0, TRUE);
     if (penMarker) {
         penMarker->SetData(mPenMarkerData, 0);
         penMarker->SetPositionXY(0x80000, 0x60000);
@@ -607,7 +607,7 @@ void SignRecognizer::InitMarkers() {
     mPenMarker.mUnk_00 = penMarker;
     mPenMarker.SetAnim(0);
     mStartMarkerData = LoadMarkerData(0x1900, 0xf);
-    startMarker = mActorManage.AddActor(0, 1);
+    startMarker = mActorManage.AddActor(0, TRUE);
     if (startMarker) {
         startMarker->SetData(mStartMarkerData, 0);
         startMarker->SetPositionXY(0x80000, 0x60000);
@@ -619,7 +619,7 @@ void SignRecognizer::InitMarkers() {
     mStartMarker.mUnk_00 = startMarker;
     mStartMarker.SetAnim(1);
     mHoldMarkerData = LoadMarkerData(0x1901, 0xf);
-    holdMarker = mActorManage.AddActor(0, 1);
+    holdMarker = mActorManage.AddActor(0, TRUE);
     if (holdMarker) {
         holdMarker->SetData(mHoldMarkerData, 0);
         holdMarker->SetPositionXY(0x80000, 0x60000);

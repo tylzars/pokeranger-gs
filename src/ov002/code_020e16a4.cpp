@@ -296,7 +296,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         gSaveData.SetPartyNpc(i, mPartyNpcIds[i], mPartyNpcObjectIds[i], mPartyNpcNames[i]);
                         CFieldActor *s = a1->GetPartyNpc(i);
                         s->Reset();
-                        s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, 0);
+                        s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, FALSE);
                         s->SetPosition(&v);
                         s->SetData(r, a1->GetPartyNpcVramBlock(i));
                         s->mUnk_08 = mPartyNpcObjectIds[i];
@@ -323,8 +323,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             d->mActorNumber + 0x6b7, 3, 12, a1->GetPartyActorBuffer(n), a1->GetPartyActorBufferSize(),
                             0, 0, 0, 0);
                         gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
-                        CFieldPokemon *s =
-                            (CFieldPokemon *) (&gFieldPartyManage)->CActorManage::AddActor(a1->GetPartyPokemon(n), 0);
+                        CFieldPokemon *s = (CFieldPokemon *) (&gFieldPartyManage)
+                                               ->CActorManage::AddActor(a1->GetPartyPokemon(n), FALSE);
                         s->ResetPokemonFields();
                         s->mIsPartyMember = 1;
                         s->mUnk_08 = mPartyObjectIds[i];
@@ -357,7 +357,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     if (mEventActorFileIds[i] != -1) {
                         struct ActorData *r = a1->mStateDataManage.FindOrLoadData(
                             mEventActorFileIds[i], mEventActorKindMasks[i], 5, 0, 0, 0, 0, 0, 0);
-                        CActor *s = gFieldEventActorManage.AddActor(NULL, 1);
+                        CActor *s = gFieldEventActorManage.AddActor(NULL, TRUE);
                         s->SetPosition(&v);
                         s->SetData(r, NULL);
                         s->mUnk_08 = i | 0x40000000;
@@ -400,7 +400,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                                                        a1->GetPartyActorBufferSize(), 0, 0, 0, 0);
                             gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
                             CFieldPokemon *s = (CFieldPokemon *) (&gFieldPartyManage)
-                                                   ->CActorManage::AddActor(a1->GetPartyPokemon(n), 0);
+                                                   ->CActorManage::AddActor(a1->GetPartyPokemon(n), FALSE);
                             s->ResetPokemonFields();
                             s->mIsPartyMember = 1;
                             s->mUnk_08 = mPartyObjectIds[i];
@@ -480,7 +480,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s32 i = k & ~0x1000;
                     CFieldActor *s = a1->GetPartyNpc(i);
                     s->Reset();
-                    s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, 0);
+                    s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, FALSE);
                     s->SetPosition(&v);
                     s->SetData(r, a1->GetPartyNpcVramBlock(i));
                     s->mUnk_08 = mPartyNpcObjectIds[i];
@@ -499,7 +499,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     return;
                 }
                 default: {
-                    CActor *s = gFieldEventActorManage.AddActor(NULL, 1);
+                    CActor *s = gFieldEventActorManage.AddActor(NULL, TRUE);
                     s->SetPosition(&v);
                     s->SetData(r, NULL);
                     s->mUnk_08 = mLoadingRequest | 0x40000000;
@@ -622,7 +622,7 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     if (upperScreen == NULL) {
         return;
     }
-    ((CFieldUpperNormal *) upperScreen)->SetPlayerIconVisible(1);
+    ((CFieldUpperNormal *) upperScreen)->SetPlayerIconVisible(TRUE);
 }
 
 BOOL CFieldAuthoringEventState::IsLoadPending() {
@@ -686,5 +686,5 @@ void CFieldAuthoringEventState::RequestToCapture() {
 
 void CFieldAuthoringEventState::RequestScriptFunction(char *functionName) {
     mState = 3;
-    gFieldContext->SetScriptFunction(functionName, 1, 0);
+    gFieldContext->SetScriptFunction(functionName, TRUE, 0);
 }

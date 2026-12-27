@@ -186,10 +186,10 @@ s32 CFieldUpperTarget::LoadScreen() {
                 }
             }
             mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
-            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x10000e4, 1), 48, 5, 3, 1, 0);
-            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x10000e4, 2), 48, 17, 3, 1, 0);
+            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x10000e4, 1), 48, 5, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x10000e4, 2), 48, 17, 3, 1, FALSE);
             mMenuManager.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
-            mMenuManager.PrintLabelText(1, 1, messages->GetMessage(0x100010d, mTargetNameNumber), 44, 1, 1, 1, 0);
+            mMenuManager.PrintLabelText(1, 1, messages->GetMessage(0x100010d, mTargetNameNumber), 44, 1, 1, 1, FALSE);
             for (s32 i = 0; i < 7; i++) {
                 SetMatchMarkerVisible(i, FALSE);
                 SetPartyButtonVisible(i, FALSE);
@@ -238,11 +238,11 @@ void CFieldUpperTarget::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 
-void CFieldUpperTarget::SetMatchMarkerVisible(s32 index, s32 isVisible) {
+void CFieldUpperTarget::SetMatchMarkerVisible(s32 index, BOOL isVisible) {
     mMenuManager.SetButtonVisible(1, index + 2, isVisible);
 }
 
-void CFieldUpperTarget::SetPartyMemberMatched(s32 index, s32 isMatched) {
+void CFieldUpperTarget::SetPartyMemberMatched(s32 index, BOOL isMatched) {
     if (isMatched == TRUE) {
         mMenuManager.SetButtonAnimation(1, index + 9, 1);
         if (mHasMarker[index] != TRUE) {
@@ -258,6 +258,6 @@ void CFieldUpperTarget::SetPartyMemberMatched(s32 index, s32 isMatched) {
     mMenuManager.SetButtonAnimation(1, 0x3b, 4);
 }
 
-void CFieldUpperTarget::SetPartyButtonVisible(s32 index, s32 isVisible) {
+void CFieldUpperTarget::SetPartyButtonVisible(s32 index, BOOL isVisible) {
     mMenuManager.SetButtonVisible(1, index + 0x1e, isVisible);
 }

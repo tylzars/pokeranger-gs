@@ -502,7 +502,7 @@ s32 CFieldActor::func_v24() {
     return mAnimId == 2;
 }
 
-void CFieldActor::PlayFootStep(s32 playsSound, s32 showsEffect) {
+void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {
     CFieldContext *const context = GetData_020f7514();
     s32 tile;
     CMapPlacementDataLayerFloorAttribute *floorLayer;

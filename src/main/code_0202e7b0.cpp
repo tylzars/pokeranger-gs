@@ -174,8 +174,8 @@ void CEnvEffectStormEdge::Update(u32 elapsed) {
             InitLevelRamp(1, &mFade);
             mIsFadingOut = TRUE;
         }
-        AdvanceLevelRampTwin(&mFade, 0);
-    } else if (mIsFadingOut == TRUE && AdvanceLevelRampTwin(&mFade, 0) == 1) {
+        AdvanceLevelRampTwin(&mFade, FALSE);
+    } else if (mIsFadingOut == TRUE && AdvanceLevelRampTwin(&mFade, FALSE) == 1) {
         Release();
         mIsDone = TRUE;
     }
@@ -227,7 +227,7 @@ void CEnvEffectStormEdge::InitLevelRamp(s32 presetIndex, struct AlphaRamp *ramp)
     ramp->mGoalLevel = goalLevel;
 }
 
-s32 CEnvEffectStormEdge::AdvanceLevelRampTwin(struct AlphaRamp *ramp, s32 allowsZero) {
+s32 CEnvEffectStormEdge::AdvanceLevelRampTwin(struct AlphaRamp *ramp, BOOL allowsZero) {
     s32 reachedGoal;
     s32 step;
     s32 mode;

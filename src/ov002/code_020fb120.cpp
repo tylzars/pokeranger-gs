@@ -1446,7 +1446,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                         }
                     }
                     if (mRunawayPointIndex != pointIndex) {
-                        FleeToRunawaySpot(pointIndex, 1);
+                        FleeToRunawaySpot(pointIndex, TRUE);
                     }
                 }
             } else {
@@ -1509,7 +1509,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     wanderIndex = wanderLinks[randomLink];
                 }
                 if (mRunawayPointIndex != wanderIndex) {
-                    FleeToRunawaySpot(wanderIndex, 0);
+                    FleeToRunawaySpot(wanderIndex, FALSE);
                 }
             }
             break;

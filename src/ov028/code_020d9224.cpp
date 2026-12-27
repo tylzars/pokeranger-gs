@@ -140,7 +140,7 @@ void CDemoMenuState::func_v1(CDemoContext *context, s32 frames) {
                 mUnk_0c.Release();
                 gMessageWindow.Init(3, 0, 1);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
-                gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, TRUE, 1, FALSE);
                 mShowsMessageWindow = TRUE;
                 gScreenFaders.StartFadeIn(0, 8, 0);
                 gScreenFaders.StartFadeIn(1, 8, 0);

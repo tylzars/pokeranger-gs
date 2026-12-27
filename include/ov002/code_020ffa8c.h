@@ -16,7 +16,7 @@ class CFieldWildPokemonManage : public CFieldActorManage {
 public:
     virtual ~CFieldWildPokemonManage() {}
     virtual void Draw();
-    class CFieldWildPokemon *AddActor(CActor *actor, s32 isOwned) {
+    class CFieldWildPokemon *AddActor(CActor *actor, BOOL isOwned) {
         return (class CFieldWildPokemon *) CActorManage::AddActor(actor, isOwned);
     }
     class CFieldWildPokemon *GetActor(u32 slot) {

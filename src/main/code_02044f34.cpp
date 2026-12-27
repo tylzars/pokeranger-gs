@@ -902,7 +902,7 @@ void CCommuScene::UpdateRoomJoin() {
         return;
     }
     if (gCommuDataManager->GetPlayerMode(aid) != 4) {
-        SetLocalCommand(aid, 0, 0);
+        SetLocalCommand(aid, 0, FALSE);
         SetRequest(4, 0);
         return;
     }
@@ -1031,7 +1031,7 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
     scene->func_ov026_020e0fac(clearTimeLeft / 0x3c);
     scene->func_ov026_020e0fc4(gCommuData.mUnk_f94);
     scene->func_ov026_020e0fdc(gCommuData.mQuestId);
-    scene->func_ov026_020e1034(gCommuData.mUnk_fac[timeRank]);
+    scene->func_ov026_020e1034(gCommuData.mRankPokemonIds[timeRank]);
     scene->func_ov026_020e101c(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId);
     resultKind = 3;
     switch (timeRank) {
@@ -1137,7 +1137,7 @@ void CCommuScene::WriteQuestResult() {
     }
     if (timeRank >= 0) {
         if ((u32) timeRank <= 1) {
-            gMultiQuestResult.AddPartnerPokemonId(gCommuData.mUnk_fac[timeRank]);
+            gMultiQuestResult.AddPartnerPokemonId(gCommuData.mRankPokemonIds[timeRank]);
         }
         i = 0;
         countManager = gCommuDataManager;

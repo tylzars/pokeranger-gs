@@ -297,7 +297,7 @@ void PartyAssistMenu::LoadFiles() {
     mState = PARTY_MENU_STATE_LOADING;
 }
 
-void PartyAssistMenu::AddItem(s32 pokemonId, s32 isPartner) {
+void PartyAssistMenu::AddItem(s32 pokemonId, BOOL isPartner) {
     PartyAssistMenuItem *item;
 
     item = &mItems[mItemCount];

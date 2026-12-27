@@ -297,7 +297,7 @@ void CEnvEffectVolcano::InitParticles(s32 isDelayed) {
     mIsPlaced = TRUE;
 }
 
-void CEnvEffectVolcano::InitParticleFade(struct VolcanoParticle *particle, s32 isDelayed) {
+void CEnvEffectVolcano::InitParticleFade(struct VolcanoParticle *particle, BOOL isDelayed) {
     if (isDelayed == TRUE) {
         particle->mAlpha = 0;
         particle->mFadeDelayTimer = 0x258;

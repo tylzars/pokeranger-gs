@@ -302,21 +302,21 @@ s32 SetMessageNameSyscall(struct Vec2 *args) {
 }
 
 s32 StartBottomMessageSyscall(struct MessageSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartBottomMessageTwinSyscall(struct MessageSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 1, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 1, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartBottomMessageOtherTwinSyscall(struct MessageSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 2, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 2, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartBottomEndIconMessageSyscall(struct MessageSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 0, 1, 1, 1);
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 0, TRUE, 1, TRUE);
     return 0;
 }

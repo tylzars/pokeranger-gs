@@ -148,7 +148,7 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 a2) {
                     context->mNextStateId = 0x12;
                     context->mNextStateArg = otherStateArg;
                 } else if (context->mTouchFlags.mStartsRide) {
-                    context->SetScriptFunction("sRideMukuhalk", 0, 1);
+                    context->SetScriptFunction("sRideMukuhalk", FALSE, 1);
                     context->mNextStateId = 7;
                     context->mNextStateArg = 0;
                     context->mEffectManage.mRideObjectId = context->mTouchedRideObjectId;

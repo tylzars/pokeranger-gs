@@ -10,7 +10,7 @@ struct CommuPickEntry;
 struct CommuPickEntry {
     /* 0 */ s32 mPokemonIndex;
     /* 4 */ s32 mSortKey;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mAreaIndex;
 };
 
 struct CommuAreaPacket {
@@ -18,15 +18,15 @@ struct CommuAreaPacket {
     /* 0ac */ s32 mStartX;
     /* 0b0 */ s32 mStartY;
     /* 0b4 */ s32 mPokemonCount;
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ s16 mUnk_c0[4];
-    /* 0c8 */ s32 mUnk_c8[32];
+    /* 0b8 */ s32 mShownBits;
+    /* 0bc */ s32 mQuestId;
+    /* 0c0 */ s16 mRankPokemonIds[4];
+    /* 0c8 */ s32 mPokemonIds[32];
     /* 148 */ struct CommuAreaPokemon mPokemon[32];
     /* 308 */ struct CommuAreaObject mAddedObjects[8];
     /* 338 */ s32 mAddedObjectCount;
-    /* 33c */ u64 mUnk_33c;
-    /* 344 */ s8 mUnk_344[48];
+    /* 33c */ u64 mTimeBoxes;
+    /* 344 */ s8 mBoxContents[48];
 };
 
 extern u8 data_ov005_020d0fa0[];

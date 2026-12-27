@@ -282,7 +282,7 @@ void COBJText::SetBoxPosition(s32 index, s32 x, s32 y) {
     box->mY = y;
 }
 
-void COBJText::SetBoxDoubleSize(s32 index, s32 isDoubleSize) {
+void COBJText::SetBoxDoubleSize(s32 index, BOOL isDoubleSize) {
     if (index < mBoxCount) {
         mObjBoxes[index].mIsDoubleSize = isDoubleSize;
     }

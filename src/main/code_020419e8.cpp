@@ -43,7 +43,7 @@ s32 CCaptureBG::Load(s32 charFileId, s32 paletteFileId) {
         return isPaletteDone;
     }
     mTexture = gTexturePool.CreateTexture(mCharFile.mCharData, 0, 1);
-    mTexturePalette = gPalettePool.CreatePalette(mPaletteFile.mPaletteData, 1);
+    mTexturePalette = gPalettePool.CreatePalette(mPaletteFile.mPaletteData, TRUE);
     BuildCommandLists();
     mLoadState = 3;
     return 3;
@@ -127,7 +127,7 @@ void CCaptureBG::Update() {
                 return;
             }
             mTexture = gTexturePool.CreateTexture(mCharFile.mCharData, 0, 1);
-            mTexturePalette = gPalettePool.CreatePalette(mPaletteFile.mPaletteData, 1);
+            mTexturePalette = gPalettePool.CreatePalette(mPaletteFile.mPaletteData, TRUE);
             mLoadState = 2;
             return;
         case 2:

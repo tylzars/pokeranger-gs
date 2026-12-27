@@ -129,7 +129,7 @@ public:
     void Draw();
     void DrawDamageNumber();
     void DrawPartyMenu();
-    void RecoverGauge(s32 a1, s32 a2, s32 a3);
+    void RecoverGauge(s32 a1, BOOL a2, s32 a3);
     void SetGaugeValueAndShow(s32 a1);
     void StartLine(s32 a1, s32 a2);
     void StopPichuSupport();

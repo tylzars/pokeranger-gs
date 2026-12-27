@@ -150,7 +150,7 @@ void CSkyGamePlayerControl::Update(CSkyContext *context) {
     UpdateCamera(context, isMoving);
 }
 
-void CSkyGamePlayerControl::UpdateGameControl(CSkyContext *context, s32 isMoving) {
+void CSkyGamePlayerControl::UpdateGameControl(CSkyContext *context, BOOL isMoving) {
     s32 cycleFrames;
     class CSkyPlayer *player;
     s32 v4;
@@ -189,7 +189,7 @@ void CSkyGamePlayerControl::UpdateGameControl(CSkyContext *context, s32 isMoving
     mPlayer->MoveOnScreen(mSpeed);
 }
 
-void CSkyGamePlayerControl::UpdateCamera(CSkyContext *context, s32 isMoving) {
+void CSkyGamePlayerControl::UpdateCamera(CSkyContext *context, BOOL isMoving) {
     struct SkyCamera *camera = gSkyCameras;
     s32 pitch = camera->mAngles.x;
     s32 yaw = camera->mAngles.y;

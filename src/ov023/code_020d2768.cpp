@@ -44,7 +44,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
     mActor.Enable();
     context->mBackground.Reset();
     context->LoadMessageFile(0x100010f);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
     mTexts[0].SetupBg(1, 2, 5);
     mTexts[0].InitBoxes(1);
     mTexts[0].InitBox(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);

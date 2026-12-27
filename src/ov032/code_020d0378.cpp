@@ -128,7 +128,7 @@ s32 CDownloadMissionRestartScene::Update() {
             return SCENE_ID_FIELD;
         case 3:
             GetBackupScript()->StartErase(mUnk_14 + 2);
-            v1->StartMessage(0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x100010e, 0x3d, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
             mUnk_10 = 4;
@@ -149,7 +149,7 @@ s32 CDownloadMissionRestartScene::Update() {
             mUnk_10 = 9;
             break;
         case 7:
-            v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
             mUnk_10 = 8;

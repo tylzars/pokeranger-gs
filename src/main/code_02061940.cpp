@@ -96,7 +96,7 @@ s32 CCaptureToFieldScene::Update() {
                 if (recordUpdate->mUnk_09 == 6 && saveData->GetBrowserState(pokemonRow->mBrowserNumber) != 6) {
                     saveData->AddCustomPoints(1);
                 }
-                saveData->SetBrowserState(pokemonRow->mBrowserNumber, recordUpdate->mUnk_09, 0);
+                saveData->SetBrowserState(pokemonRow->mBrowserNumber, recordUpdate->mUnk_09, FALSE);
             }
             saveData->SetLevel(recordUpdate->mUnk_04);
             saveData->SetLevelPoints(recordUpdate->mUnk_00);
@@ -108,7 +108,7 @@ s32 CCaptureToFieldScene::Update() {
                 saveData->SetBrowserState(
                     (gPokeParamTable.GetEntry(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId))
                         ->mBrowserNumber,
-                    2, 0);
+                    2, FALSE);
             }
         }
         saveData->SetGaugeValue(recordUpdate->mUnk_05);

@@ -106,8 +106,8 @@ void CMultiPlayQuestSelectLeaderScene::InitButtons() {
 }
 
 void CMultiPlayQuestSelectLeaderScene::PrintModeLabels() {
-    mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 5), 0x34, 0, 3, 1, 0);
-    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f3, 6), 0x48, 0, 1, 1, 0);
+    mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 5), 0x34, 0, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f3, 6), 0x48, 0, 1, 1, FALSE);
 }
 
 void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
@@ -124,7 +124,7 @@ void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
         if (isCleared != FALSE) {
             QueueClearedMark(kind, row);
         }
-        mMenuManager.PrintLabelText(0, 0xa, mMessages->GetMessage(0x10000f4, questId), 3, (row << 4) + 1, 1, 0, 0);
+        mMenuManager.PrintLabelText(0, 0xa, mMessages->GetMessage(0x10000f4, questId), 3, (row << 4) + 1, 1, 0, FALSE);
         return;
     }
     QueueQuestKindIcon(8, row);

@@ -295,7 +295,7 @@ s32 CSignScene::Update() {
                 if (mTimer == 30) {
                     if (!gScreenFaders.IsFading(0)) {
                         gMessageWindow.SetName(0x0100010b, 19);
-                        gMessageWindow.StartMessage(0x0100003f, 1, 0, 1, 0, 0, 1, 0);
+                        gMessageWindow.StartMessage(0x0100003f, 1, 0, 1, 0, FALSE, 1, FALSE);
                         mTimer = 20;
                     }
                 } else if (mTimer == 20) {
@@ -689,7 +689,7 @@ void CSignScene::CreateActors(s32 unused) {
     mBackActorData = FindOrLoadActorData(fileIds.mIds.mFileIds[1], -1);
     mListActorData = FindOrLoadActorData(fileIds.mIds.mFileIds[2], -1);
     mCenterAnimIndex = 0;
-    centerActor = mActorManage.AddActor(0, 1);
+    centerActor = mActorManage.AddActor(0, TRUE);
     if (centerActor) {
         centerActor->SetData(mCenterActorData, 0);
         centerActor->SetAnim(1 << mCenterAnimIndex, 0);
@@ -704,7 +704,7 @@ void CSignScene::CreateActors(s32 unused) {
     mIsAlphaFalling = FALSE;
     mPulseFrames = 0;
     mBackAnimIndex = 0;
-    backActor = mActorManage.AddActor(0, 1);
+    backActor = mActorManage.AddActor(0, TRUE);
     if (backActor) {
         backActor->SetData(mBackActorData, 0);
         backActor->SetAnim(1 << mBackAnimIndex, 0);
@@ -719,7 +719,7 @@ void CSignScene::CreateActors(s32 unused) {
     }
     mBackActor = backActor;
     mListAnimIndex = 0;
-    listActor = mActorManage.AddActor(0, 1);
+    listActor = mActorManage.AddActor(0, TRUE);
     if (listActor) {
         listActor->SetData(mListActorData, 0);
         listActor->SetAnim(1 << mListAnimIndex, 0);
@@ -777,17 +777,17 @@ void CSignScene::LoadModeMenu() {
         case 3:
             mMenuFileId = 0x136f;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
-            mMenuManager.SetButtonVisible(1, 0, 0);
-            mMenuManager.SetButtonVisible(1, 1, 0);
-            mMenuManager.SetButtonVisible(1, 2, 0);
+            mMenuManager.SetButtonVisible(1, 0, FALSE);
+            mMenuManager.SetButtonVisible(1, 1, FALSE);
+            mMenuManager.SetButtonVisible(1, 2, FALSE);
             if (mButtonMask & 1) {
-                mMenuManager.SetButtonVisible(1, 0, 1);
+                mMenuManager.SetButtonVisible(1, 0, TRUE);
             }
             if (mButtonMask & 4) {
-                mMenuManager.SetButtonVisible(1, 1, 1);
+                mMenuManager.SetButtonVisible(1, 1, TRUE);
             }
             if (mButtonMask & 2) {
-                mMenuManager.SetButtonVisible(1, 2, 1);
+                mMenuManager.SetButtonVisible(1, 2, TRUE);
             }
             break;
         case 6: {
@@ -796,11 +796,11 @@ void CSignScene::LoadModeMenu() {
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0, 0x6000, 0, 1, 0);
             u16 chapter = gSaveData.GetSaveValue_inline()->mChapter;
             if (chapter == 0x21) {
-                mMenuManager.SetButtonVisible(1, 0, 1);
-                mMenuManager.SetButtonVisible(1, 1, 1);
-                mMenuManager.SetButtonVisible(1, 2, 1);
-                mMenuManager.SetButtonVisible(1, 3, 1);
-                mMenuManager.SetButtonVisible(1, 4, 1);
+                mMenuManager.SetButtonVisible(1, 0, TRUE);
+                mMenuManager.SetButtonVisible(1, 1, TRUE);
+                mMenuManager.SetButtonVisible(1, 2, TRUE);
+                mMenuManager.SetButtonVisible(1, 3, TRUE);
+                mMenuManager.SetButtonVisible(1, 4, TRUE);
                 mMenuManager.SetButtonAnimation(1, 0, 2);
                 if (gSaveData.GetChapterValue(1) == 1) {
                     mMenuManager.SetButtonAnimation(1, 1, 2);
@@ -827,7 +827,7 @@ void CSignScene::LoadModeMenu() {
                 } else if ((clearedBits & 3) == 3) {
                     mMenuManager.SetButtonAnimation(1, 5, 3);
                 } else {
-                    mMenuManager.SetButtonVisible(1, 5, 0);
+                    mMenuManager.SetButtonVisible(1, 5, FALSE);
                 }
             } else if (chapter > 0x21) {
                 mMenuManager.SetButtonAnimation(1, 0, 2);

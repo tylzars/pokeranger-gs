@@ -99,7 +99,7 @@ public:
     void LoadSoundGroup(s32 a1);
     void StartFadeIn();
     void StartFadeOut();
-    CMultiPlayMenuScene(s32 a1);
+    CMultiPlayMenuScene(BOOL a1);
     virtual ~CMultiPlayMenuScene();
     virtual s32 Update();
     virtual void Draw();
@@ -164,7 +164,7 @@ struct ObjFiles;
 struct CMultiPlayPartnerInfo {
     CMultiPlayPartnerInfo();
     virtual ~CMultiPlayPartnerInfo();
-    void ShowPartners(s32 a1, s32 a2);
+    void ShowPartners(BOOL a1, s32 a2);
     void HideSelectedImages();
     void HighlightRow(s32 a1);
     void DrawLevelGauge(s32 a1, s32 a2, s32 a3);
@@ -221,7 +221,7 @@ public:
     void RequestInfoRedraw();
     void RefreshChoiceButtons();
     void ClearView();
-    void SetListShown(s32 a1);
+    void SetListShown(BOOL a1);
     void SetVisibleCellCursor(s32 a1);
     void SetViewIcon(s32 a1);
     void PrintViewTitle(s32 a1);
@@ -241,7 +241,7 @@ public:
     void DrawView(s32 a1);
     void SetViewTabs(s32 a1);
     void MoveKindCursor(s32 a1);
-    s32 DrawLevelMark(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5);
+    s32 DrawLevelMark(u16 a1, u16 a2, BOOL a3, BOOL a4, BOOL a5);
 
     /* 23c8 */ struct ScreenCopy mScreenCopy;
     /* 23dc */ s32 mSelectedIndex;

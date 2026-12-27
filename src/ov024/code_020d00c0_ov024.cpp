@@ -147,7 +147,7 @@ void CPlayerSelectScene::func_ov024_020d05a4() {
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
         v3 = mUnk_24.FindOrLoadData(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-        v4 = AddActor(0, 1);
+        v4 = AddActor(0, TRUE);
         v4->SetData(v3, 0);
         v4->SetAnim(v2->mUnk_10, 0);
         v4->mUsesFixedSortKey = 1;
@@ -168,7 +168,7 @@ void CPlayerSelectScene::func_ov024_020d05a4() {
         v8++;
         v9->mAlpha = 0;
     } while (v8 <= 6);
-    gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, TRUE, 1, FALSE);
 }
 
 const struct UnkS32x5 data_ov024_020d1118[9] = {
@@ -198,7 +198,7 @@ s32 CPlayerSelectScene::Update() {
                 mUnk_70 = 0;
                 mUnk_74 = 30;
                 mUnk_6c = 2;
-                gMessageWindow.StartMessage(0x10000e8, mUnk_68 != 0 ? 3 : 2, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x10000e8, mUnk_68 != 0 ? 3 : 2, 0, 1, 0, TRUE, 1, FALSE);
             }
             break;
         case 2:
@@ -218,7 +218,7 @@ s32 CPlayerSelectScene::Update() {
                         func_ov024_020d1030();
                         mUnk_6c = 5;
                     } else {
-                        gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
+                        gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, TRUE, 1, FALSE);
                         mUnk_60 = mUnk_5c;
                         mUnk_64 = 0;
                         mUnk_70 = 0;

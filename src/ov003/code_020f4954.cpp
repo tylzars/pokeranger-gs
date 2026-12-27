@@ -127,10 +127,10 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
         }
         if ((record->mStatusBits & 0x80) != 0) {
             if (mGuardState != 1) {
-                SetGuardState(1, 0);
+                SetGuardState(1, FALSE);
             }
         } else if (mGuardState == 1) {
-            SetGuardState(0, 0);
+            SetGuardState(0, FALSE);
         }
         if ((record->mStatusBits & 0x40) != 0) {
             mDelayedHitLockTimer = 1;
@@ -200,7 +200,7 @@ static inline BOOL Unkov003_020f4d64InRectRef(const s32 &x, const s32 &y, s32 l,
     return FALSE;
 }
 
-BOOL Vec2::PickMoveTarget(Vec2 *origin, CapturePokemonParam *param, s32 frames, s32 speed, s32 isWide) {
+BOOL Vec2::PickMoveTarget(Vec2 *origin, CapturePokemonParam *param, s32 frames, s32 speed, BOOL isWide) {
     s32 distance;
     Vec2 *out;
     CapturePokemonParam *entry;

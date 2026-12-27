@@ -12,8 +12,8 @@ class CSkyGamePlayerControl {
 public:
     CSkyGamePlayerControl() : mPlayer(NULL) {}
     void Init(class CSkyPlayer *a1, struct SkyCamera *a2);
-    void UpdateGameControl(CSkyContext *a1, s32 a2);
-    void UpdateCamera(CSkyContext *a1, s32 a2);
+    void UpdateGameControl(CSkyContext *a1, BOOL a2);
+    void UpdateCamera(CSkyContext *a1, BOOL a2);
     BOOL CheckTouchMove();
     BOOL CheckKeyMove();
     virtual void Update(CSkyContext *a1);

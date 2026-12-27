@@ -191,7 +191,7 @@ public:
     void RequestPokemonActorData(s32 a1);
     void ApplyCaptureParam(struct CapturePokemonParam *a1);
     void LoadScript();
-    void SetBigSize(s32 a1);
+    void SetBigSize(BOOL a1);
     void SetSizeScale(s32 a1);
     void FinishCapture();
     void ApplyExtraSkills();
@@ -205,7 +205,7 @@ public:
     void UseSkillAt(s32 a1, Vec2 *a2, s32 a3);
     void ShowSkillMark(s32 a1);
     s32 GetMaxPoints();
-    BOOL CheckGuardThreshold(s32 a1, s32 a2, s32 a3);
+    BOOL CheckGuardThreshold(s32 a1, s32 a2, BOOL a3);
     void SetSkillStartAnim(s32 a1);
     void SetSkillUseAnim(s32 a1);
     void SetSkillEndAnim(s32 a1);
@@ -264,7 +264,7 @@ public:
     BOOL HitPokemonInSharedCircle_inline() {
         return mPoints != 0;
     }
-    void SetGuardState(s32 a1, s32 a2);
+    void SetGuardState(s32 a1, BOOL a2);
     void SetStatus(s32 a1, s32 a2);
     s32 TakeLineDamage(s32 a1, s32 a2, s32 a3);
     s32 TakeSkillDamage(s32 a1, s32 a2, s32 a3);

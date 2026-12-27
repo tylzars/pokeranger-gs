@@ -80,7 +80,7 @@ public:
     void SetShadowScale(s32 a1, s32 a2);
     void AddCollisionShape();
     void DisableFootSteps();
-    void PlayFootStep(s32 a1, s32 a2);
+    void PlayFootStep(BOOL a1, BOOL a2);
 
     /* 1d8 */ CActorIcon mUnk_1d8;
     /* 5b0 */ CActorEffect *mUnk_5b0[4];

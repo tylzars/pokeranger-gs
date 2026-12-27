@@ -13,7 +13,7 @@ extern s32 gCommandSubgroupStarts[];
 extern s32 gCommandSubgroups[];
 
 void SetRequest(u8 request, u16 arg);
-void SetLocalCommand(s32 aid, u8 command, s32 isLocking);
+void SetLocalCommand(s32 aid, u8 command, BOOL isLocking);
 void ClearCommandLocks(void);
 s32 func_02044134(CCommuDataManager *manager, s32 unusedValue, s32 unusedArg);
 s32 CountAndFindNewCatch(CCommuDataManager *manager, s32 pokemonId);

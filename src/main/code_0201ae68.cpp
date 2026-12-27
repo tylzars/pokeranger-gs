@@ -350,10 +350,10 @@ void ScrollList::Init(MenuManager *manager, s32 visibleRowCount, s32 itemCount, 
     mDownDisabledAnim = mDownAnim;
     mPendingCopyIndex = -1;
     if (mItemCount <= mVisibleRowCount) {
-        mManager->SetButtonVisible(0, mBarButtonId, 0);
+        mManager->SetButtonVisible(0, mBarButtonId, FALSE);
     }
     if (mItemCount == 0) {
-        mManager->SetButtonVisible(0, mCursorId, 0);
+        mManager->SetButtonVisible(0, mCursorId, FALSE);
     }
     for (s32 i = 0; i < 0x10; i++) {
         none = -1;

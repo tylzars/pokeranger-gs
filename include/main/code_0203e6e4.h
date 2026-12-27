@@ -204,7 +204,7 @@ public:
     CMultiPlayQuestDictionaryScene();
     void InitLists();
     void PrintListRow(s32 a1, s32 a2);
-    BOOL SetListKind(s32 a1, s32 a2);
+    BOOL SetListKind(s32 a1, BOOL a2);
     void PrintStateLabels();
     void UpdateScrollList();
     BOOL UpdateKeyInput();
@@ -234,7 +234,7 @@ public:
     void CollectListedEntries();
     void LoadPagePicture();
     void AddPictureLabels();
-    void AddPictureLabel(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void AddPictureLabel(s32 a1, s32 a2, s32 a3, s32 a4, BOOL a5);
 
     /* 23c8 */ s32 mState;
     /* 23cc */ s32 mListKind;
@@ -350,19 +350,19 @@ public:
     virtual void UpdateMenu();
     void InitTextBoxes();
     s32 GetTouchedRow();
-    BOOL SelectRow(s32 a1, s32 a2, s32 a3);
+    BOOL SelectRow(s32 a1, BOOL a2, s32 a3);
     BOOL UpdateRowTouch();
     void ClearSelectedRow();
     void ResetSelection();
     void SavePointsAndLevels();
-    void SetRowButtonsVisible(s32 a1, s32 a2, s32 a3);
+    void SetRowButtonsVisible(s32 a1, BOOL a2, BOOL a3);
     void RefreshBottomButtons();
-    void SetCursor(s32 a1, s32 a2);
+    void SetCursor(s32 a1, BOOL a2);
     void PressCursorButton(s32 a1);
     BOOL OnBottomButtonPressed(s32 a1);
     void UpdateButtonAnims();
     s32 GetTouchedHiddenButton();
-    void SetCursorShape(s32 a1);
+    void SetCursorShape(BOOL a1);
 
     /* 23c4 */ s32 mPokemonId;
     /* 23c8 */ s32 mPartnerIndex;
@@ -580,7 +580,7 @@ public:
 class CMultiPlayCaptureInfo {
 public:
     void PressNextButton();
-    void ShowNextButton(s32 a1, s32 a2);
+    void ShowNextButton(BOOL a1, BOOL a2);
     void Init(MenuManager *a1, s32 a2);
     void InitTextBoxes();
     s32 LoadIconObjects();
@@ -616,7 +616,7 @@ public:
 class CMultiPlayQuestExperience {
 public:
     void Release();
-    void ShowNextButton(s32 a1, s32 a2);
+    void ShowNextButton(BOOL a1, BOOL a2);
     BOOL Update();
     void Finish();
     void Reset();
@@ -631,7 +631,7 @@ public:
     virtual ~CMultiPlayQuestExperience();
     void ShowStartValues();
     void SetGaugeCells(s32 a1);
-    void ShowStatGains(s32 a1, s32 a2, s32 a3);
+    void ShowStatGains(BOOL a1, s32 a2, s32 a3);
     void ShowGainedPoints(s32 a1);
     void Init(class CMultiPlayMenuScene *a1, MenuManager *a2, s32 a3);
     void SetVisiblePlanes();

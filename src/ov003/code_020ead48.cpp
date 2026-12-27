@@ -169,7 +169,7 @@ BOOL CapturePartyAssist::UpdateRecovery() {
             break;
         }
         key = skillParam->mUnk_07;
-        player->RecoverGauge(amounts[key], 0, key);
+        player->RecoverGauge(amounts[key], FALSE, key);
         return TRUE;
     }
     return FALSE;

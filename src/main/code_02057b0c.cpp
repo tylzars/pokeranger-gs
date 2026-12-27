@@ -915,7 +915,7 @@ BOOL CPlayerGauge::IsButtonEnabled(s32 button) {
     return FALSE;
 }
 
-void CPlayerGauge::SetSmall(s32 isSmall) {
+void CPlayerGauge::SetSmall(BOOL isSmall) {
     CActor *frame;
 
     mIsSmall = isSmall;
@@ -1363,7 +1363,7 @@ void NumberActors::SetSortKey(s32 sortKey) {
     }
 }
 
-void NumberActors::SetNumber(s32 number, s32 showsZeros) {
+void NumberActors::SetNumber(s32 number, BOOL showsZeros) {
     s32 remaining;
     s32 count;
     s32 index;

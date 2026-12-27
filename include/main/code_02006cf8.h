@@ -23,7 +23,7 @@ public:
     virtual void SetInsertId(s32 a1, s32 a2);
     virtual void GetInsertId(s32 a1);
     void SetBoxPosition(s32 a1, s32 a2, s32 a3);
-    void SetBoxDoubleSize(s32 a1, s32 a2);
+    void SetBoxDoubleSize(s32 a1, BOOL a2);
     void Release();
 
     /* 04 */ NNSG2dFont *mFont;

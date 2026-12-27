@@ -64,9 +64,9 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                 }
                 for (unsigned long j = 0; j < bank->mNumCells; j++) {
                     NNSG2dCellDataWithBR *cellData = NNS_G2dGetCellDataByIdx(bank, (u16) j);
-                    u32 listSize = MeasureCellCommandList(cellData->mNumOAMAttrs, 1, (loadFlags & 0x20) != 0);
+                    u32 listSize = MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, (loadFlags & 0x20) != 0);
                     if (!(loadFlags & 0x40)) {
-                        listSize += MeasureCellCommandList(cellData->mNumOAMAttrs, 1, 0);
+                        listSize += MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, 0);
                     }
                     if (loadFlags & 0x40) {
                         cellBytes += sizeof(CActorDLCell);
@@ -108,7 +108,7 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
             for (unsigned long j = 0; j < cellBank->mNumCells; j++) {
                 NNSG2dCellDataWithBR *cellData = NNS_G2dGetCellDataByIdx(cellBank, (u16) j);
                 s32 startWord;
-                s32 size = MeasureCellCommandList(cellData->mNumOAMAttrs, 1, (loadFlags & 0x20) != 0);
+                s32 size = MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, (loadFlags & 0x20) != 0);
                 CActorDLCell *cell =
                     new (cursor) CActorDLCell(cursor + sizeof(CActorDLCell), size, cellData->mNumOAMAttrs);
                 data->mCellBanks[bankIndex].mCells[j] = cell;
@@ -124,7 +124,7 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                 cell->mOamStartWord = startWord;
                 cell->mOmitsPalette = (loadFlags & 0x20) != 0;
                 if (!(loadFlags & 0x40)) {
-                    size = MeasureCellCommandList(cellData->mNumOAMAttrs, 1, 1);
+                    size = MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, 1);
                     cell = new (cursor) CActorDLCell(cursor + sizeof(CActorDLCell), size, cellData->mNumOAMAttrs);
                     struct ActorCellBank *z = &data->mCellBanks[bankIndex];
                     if (z->mPlainCells != NULL) {

@@ -23,7 +23,7 @@ struct NumberActors {
     void Draw();
     void SetPosition(s32 a, s32 b, s32 c);
     void StartMove(struct Vec2 a, s32 b);
-    void SetNumber(s32 a, s32 b);
+    void SetNumber(s32 a, BOOL b);
 
     /* 00 */ s32 mNumber;
     /* 04 */ s32 mDigitCount;
@@ -120,7 +120,7 @@ struct CPlayerGauge {
     BOOL IsButtonEnabled(s32 a1);
     s32 CheckEnabledButtonTouchAt(s32 a1, s32 a2, s32 a3);
     void PressButton(s32 a1);
-    void SetSmall(s32 a1);
+    void SetSmall(BOOL a1);
     void RequestKind0Files();
     void RequestKind1Files();
     void RequestKind2Files();

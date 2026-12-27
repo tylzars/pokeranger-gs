@@ -116,10 +116,10 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
         mDestStartPoint = 0;
     }
     if (mDestMapId >= 0) {
-        messageWindow->StartMessage(0x100010e, 0x16, 0, 1, 0, 1, 1, 0);
+        messageWindow->StartMessage(0x100010e, 0x16, 0, 1, 0, TRUE, 1, FALSE);
         mState = 1;
     } else {
-        messageWindow->StartMessage(0x100010e, 0x11, 0, 1, 0, 1, 1, 0);
+        messageWindow->StartMessage(0x100010e, 0x11, 0, 1, 0, TRUE, 1, FALSE);
         mState = 0;
     }
     gSaveData.SetSceneArg(0, (s16) mPokemon->mPokemonId);
@@ -242,7 +242,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 4;
             break;
         case 4:
-            mActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
@@ -372,7 +372,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             context->mStateDataManage.DeleteAllData();
             context->JumpToStartPoint(mDestMapId, mDestStartPoint, NULL);
             mActorData = context->mStateDataManage.FindOrLoadData(mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0);
-            mActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(0x10, 0);
@@ -467,7 +467,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 18;
             break;
         case 18:
-            gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
+            gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, TRUE, 1, FALSE);
             mState = 19;
             break;
         case 19:

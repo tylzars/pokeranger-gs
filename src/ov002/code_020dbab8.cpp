@@ -642,7 +642,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
 }
 
 void CFieldTargetClearState::StartQuestion(s32 entry) {
-    gMessageWindow.StartMessage(0x100010e, entry, 0, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(0x100010e, entry, 0, 1, 0, TRUE, 1, FALSE);
 }
 
 s32 CFieldTargetClearState::UpdateQuestion() {
@@ -680,7 +680,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
     } else if (!mEventActors[index]) {
         if (mActorDataLoader.UpdateLoad() == TRUE) {
             data = mActorDataLoader.mData;
-            actor = (CFieldPokemon *) gFieldEventActorManage.AddActor((CActor *) isDone, 1);
+            actor = (CFieldPokemon *) gFieldEventActorManage.AddActor((CActor *) isDone, TRUE);
             actor->SetData(data, NULL);
             actor->mUnk_08 = index | 0x40000000;
             actor->SetFacingMode(0, NULL);
@@ -1109,7 +1109,7 @@ void CFieldTargetClearState::DisableShadow() {
 const u16 gClearSkillStepFrameCounts[4] = {0x50, 0x78, 0x3c, 0};
 const u16 gClearSkillStepAnims[4] = {8, 0x10, 0x20, 0};
 
-void CFieldTargetClearState::SetSpotPos(s32 index, s32 x, s32 y, s32 isSecond) {
+void CFieldTargetClearState::SetSpotPos(s32 index, s32 x, s32 y, BOOL isSecond) {
     TargetClearWork *work = &mWork;
 
     if (isSecond == 1) {
@@ -1653,7 +1653,7 @@ void CFieldTargetClearState::StartPokemonExit(s32 unused, s32 unused2) {
         window->SetMessageParam(0, GetBrowserNumber(mPokemon[0]));
         entry = 0x19;
     }
-    window->StartMessage(0x100010e, entry, 0, 1, 0, 1, 1, 0);
+    window->StartMessage(0x100010e, entry, 0, 1, 0, TRUE, 1, FALSE);
     timer = 0x1e;
     timer += mPokemonCount * 0x3c;
     mWork.mExitTimer = timer;
@@ -1721,7 +1721,7 @@ static inline s32 SetOtherActorsEnabled_inline(CActor *item) {
     return item->mUnk_08;
 }
 
-void CFieldTargetClearState::SetOtherActorsEnabled(s32 isEnabled) {
+void CFieldTargetClearState::SetOtherActorsEnabled(BOOL isEnabled) {
     s32 count = gFieldPartyManage.mCapacity;
     s32 i;
 

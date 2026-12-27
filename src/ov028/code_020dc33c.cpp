@@ -44,9 +44,9 @@ void DemoMenu::PrintTexts() {
     BOOL isShown;
 
     gCurrentDemoContext->LoadMessageFile(0x10000e8);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(0, 1, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
     text = new CBGText();
     text->SetupBg(2, 4, 1);
     text->InitBoxes(1);

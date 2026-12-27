@@ -55,7 +55,7 @@ void CSkyEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
     mPaletteFade.InitFromTexturePalette((TexturePaletteView *) data->mPalette.mPalette, 0);
     index = 0;
     for (; index < mCapacity; index++) {
-        AddActor(NULL, 1);
+        AddActor(NULL, TRUE);
         effect = (CSkyEnvEffect *) mActors[index];
         effect->SetData(data, NULL);
         effect->mUsesFixedSortKey = TRUE;

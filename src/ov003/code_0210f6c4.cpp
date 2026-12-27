@@ -57,7 +57,7 @@ void CSkyEnemyObjectManage::InitEnemies(SkyCamera *camera) {
     polygonId = 7;
     index = 0;
     for (; index < mCapacity; index++) {
-        enemy = (CSkyEnemyObject *) AddActor(NULL, 1);
+        enemy = (CSkyEnemyObject *) AddActor(NULL, TRUE);
         enemy->Init(camera);
         enemy->mUsesFixedSortKey = TRUE;
         enemy->mFixedSortKey = 0xb00;

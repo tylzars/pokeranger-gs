@@ -42,9 +42,9 @@ const s32 gRangerNetButtonPositions[28] = {
 };
 
 void RangerNetPageButtons::Hide() {
-    mMenuManager->SetButtonVisible(0, 0x21, 0);
+    mMenuManager->SetButtonVisible(0, 0x21, FALSE);
     mMenuManager->SetButtonAnimation(0, 0x21, 0xc);
-    mMenuManager->SetButtonVisible(0, 0x22, 0);
+    mMenuManager->SetButtonVisible(0, 0x22, FALSE);
     mMenuManager->SetButtonAnimation(0, 0x22, 0xe);
     mState = RANGER_NET_PAGE_BUTTONS_HIDDEN;
     mScene->HidePromptCursor();
@@ -77,7 +77,7 @@ void RangerNetPageButtons::Update() {
                 mPressFrames = frames + 1;
                 return;
             }
-            mScene->RequestAction(mAction, 0);
+            mScene->RequestAction(mAction, FALSE);
             Hide();
             break;
         case RANGER_NET_PAGE_BUTTONS_HIDDEN:
@@ -95,7 +95,7 @@ BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
     switch (buttonId) {
         case 0x21:
             mScene->StartSeqArcWrapper(0xf1);
-            mScene->RequestAction(v1, 0);
+            mScene->RequestAction(v1, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x21, 0xd);
             mScene->ShowPromptCursor(v1);
             mPageIndex = mPageIndex - 1;
@@ -104,7 +104,7 @@ BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
             break;
         case 0x22:
             mScene->StartSeqArcWrapper(0xf1);
-            mScene->RequestAction(v1, 0);
+            mScene->RequestAction(v1, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x22, 0xf);
             mScene->ShowPromptCursor(FALSE);
             mPageIndex = mPageIndex + 1;
@@ -136,20 +136,20 @@ void RangerNetBackButton::Show(s32 shownButton, s32 action) {
     mAction = action;
     mShownButton = shownButton;
     if (shownButton == RANGER_NET_SHOW_BACK) {
-        mMenuManager->SetButtonVisible(0, 4, 1);
-        mMenuManager->SetButtonVisible(0, 0x19, 0);
+        mMenuManager->SetButtonVisible(0, 4, TRUE);
+        mMenuManager->SetButtonVisible(0, 0x19, FALSE);
         return;
     }
     if (shownButton == RANGER_NET_SHOW_CANCEL) {
-        mMenuManager->SetButtonVisible(0, 4, 0);
-        mMenuManager->SetButtonVisible(0, 0x19, 1);
+        mMenuManager->SetButtonVisible(0, 4, FALSE);
+        mMenuManager->SetButtonVisible(0, 0x19, TRUE);
         return;
     }
     if (shownButton != RANGER_NET_SHOW_NONE) {
         return;
     }
-    mMenuManager->SetButtonVisible(0, 4, 0);
-    mMenuManager->SetButtonVisible(0, 0x19, 0);
+    mMenuManager->SetButtonVisible(0, 4, FALSE);
+    mMenuManager->SetButtonVisible(0, 0x19, FALSE);
 }
 
 void RangerNetBackButton::Hide() {
@@ -175,12 +175,12 @@ BOOL RangerNetBackButton::OnButtonPressed(s32 buttonId) {
         case 0x19:
             mScene->StartSeqArcWrapper(6);
             mMenuManager->SetButtonAnimation(0, 0x19, v1);
-            mScene->RequestAction(mAction, 0);
+            mScene->RequestAction(mAction, FALSE);
             break;
         case 4:
             mScene->StartSeqArcWrapper(6);
             mMenuManager->SetButtonAnimation(0, 4, v1);
-            mScene->RequestAction(mAction, 0);
+            mScene->RequestAction(mAction, FALSE);
             break;
         default:
             v1 = 0;
@@ -354,7 +354,7 @@ BOOL RangerNetButton::IsSelected() {
     return mMenuManager->GetButtonAnimation(0, mButtonId) == 1;
 }
 
-void RangerNetButton::SetSelected(s32 isSelected) {
+void RangerNetButton::SetSelected(BOOL isSelected) {
     mMenuManager->SetButtonAnimation(0, mButtonId, isSelected != 0);
 }
 
@@ -445,10 +445,10 @@ void RangerNetButton::QueueAction(s32 action) {
 
 void RangerNetButton::Hide() {
     SetLabel(0);
-    mMenuManager->SetButtonVisible(0, mButtonId, 0);
-    mMenuManager->SetButtonVisible(0, mFirstMarkerId, 0);
-    mMenuManager->SetButtonVisible(0, mSecondMarkerId, 0);
-    mMenuManager->SetButtonVisible(0, mThirdMarkerId, 0);
+    mMenuManager->SetButtonVisible(0, mButtonId, FALSE);
+    mMenuManager->SetButtonVisible(0, mFirstMarkerId, FALSE);
+    mMenuManager->SetButtonVisible(0, mSecondMarkerId, FALSE);
+    mMenuManager->SetButtonVisible(0, mThirdMarkerId, FALSE);
 }
 
 // non-matching: regs
@@ -487,7 +487,7 @@ void RangerNetButton::RunCommand() {
             mMenuManager->SetButtonAnimation(0, mButtonId, mArg0);
             break;
         case RANGER_NET_COMMAND_ACTION:
-            mScene->RequestAction(mArg0, 0);
+            mScene->RequestAction(mArg0, FALSE);
             break;
     }
 }

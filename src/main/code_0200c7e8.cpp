@@ -83,7 +83,7 @@ void PalettePool::Init(s32 banks) {
     plttData.mFmt = 3;
     plttData.mRawData = gWhitePaletteColors;
     plttData.mSzByte = 0x20;
-    gWhitePalette = CreatePalette(&plttData, 1);
+    gWhitePalette = CreatePalette(&plttData, TRUE);
 }
 
 PalettePoolBlock::PalettePoolBlock() {
@@ -122,7 +122,7 @@ static inline struct PalettePoolBlock *CreatePalette_inline2(struct PalettePool 
     }
     return n;
 }
-struct TexturePalette *PalettePool::CreatePalette(NNSG2dPaletteData *plttData, s32 isUpload) {
+struct TexturePalette *PalettePool::CreatePalette(NNSG2dPaletteData *plttData, BOOL isUpload) {
     struct TexturePalette *palette = NULL;
     if (plttData != NULL) {
         for (struct PalettePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {

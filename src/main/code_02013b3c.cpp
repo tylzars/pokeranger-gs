@@ -770,7 +770,7 @@ struct LargeBmpMapBlock {
     /* 10 */ u8 mPixels[1];
 };
 
-void CLargeBmpMapBase::LoadBlock(s32 column, s32 rowIndex, u8 **buffer, s32 isDirect) {
+void CLargeBmpMapBase::LoadBlock(s32 column, s32 rowIndex, u8 **buffer, BOOL isDirect) {
     struct LargeBmpMapBlock **chunk = (struct LargeBmpMapBlock **) buffer;
     s32 col = column % mBlockColumns;
     s32 row = rowIndex % mBlockRows;
@@ -840,7 +840,7 @@ void CLargeBmpMapBase::LoadBlock(s32 column, s32 rowIndex, u8 **buffer, s32 isDi
     }
 }
 
-void CLargeBmpMapBase::LoadBlockRow(s32 column, s32 row, s32 isDirect) {
+void CLargeBmpMapBase::LoadBlockRow(s32 column, s32 row, BOOL isDirect) {
     s32 end;
     s32 i;
     struct LargeBmpMapHeader *header;
@@ -867,7 +867,7 @@ void CLargeBmpMapBase::LoadBlockRow(s32 column, s32 row, s32 isDirect) {
     GX_EndLoadTex();
 }
 
-void CLargeBmpMapBase::LoadBlockColumn(s32 column, s32 row, s32 isDirect) {
+void CLargeBmpMapBase::LoadBlockColumn(s32 column, s32 row, BOOL isDirect) {
     s32 end;
     s32 i;
     struct LargeBmpMapHeader *header;
@@ -931,7 +931,7 @@ CLargeBmpMapLayerPlane::~CLargeBmpMapLayerPlane() {
     ReleaseBuffers();
 }
 
-void CLargeBmpMapLayerPlane::InitBuffers(s32 isTall) {
+void CLargeBmpMapLayerPlane::InitBuffers(BOOL isTall) {
     if (isTall != 0) {
         mTilePaletteWords = (s32 **) AllocMemory(0x900, 4);
         mTileList = AllocMemory(0xb2f8, 4);
@@ -1100,7 +1100,7 @@ CLargeBmpMapLayerObjects::~CLargeBmpMapLayerObjects() {
     NopLargeBmpMapLayerObjects();
 }
 
-void CLargeBmpMapLayerObjects::SetIsTall(s32 isTall) {
+void CLargeBmpMapLayerObjects::SetIsTall(BOOL isTall) {
     if (isTall != 0) {
         mViewWidth = 0x180;
         mViewHeight = 0x180;

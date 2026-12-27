@@ -328,7 +328,7 @@ void *FindAcfFileData(struct AcfHeader **archive, u32 fileIndex) {
 }
 
 void CreateCharsTexture(CTextureBase **texture, NNSG2dCharacterData *charData, s32 format) {
-    *texture = gTexturePool.CreateTexture1D(charData, format, 0);
+    *texture = gTexturePool.CreateTexture1D(charData, format, FALSE);
 }
 
 void DeleteCharsTexture(CTextureBase **texture) {
@@ -343,7 +343,7 @@ void DeleteCharsTexture(CTextureBase **texture) {
 }
 
 void CreateActorPalette(struct ActorPalette *palette, NNSG2dPaletteData *paletteData) {
-    palette->mPalette = gPalettePool.CreatePalette(paletteData, 0);
+    palette->mPalette = gPalettePool.CreatePalette(paletteData, FALSE);
 }
 
 void ActorPalette::Release() {

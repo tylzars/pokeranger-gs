@@ -79,8 +79,8 @@ void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
     s32 j;
 
     isAsync = func_020aa2d4_inline()->mIsAsync;
-    gPaletteFiles.UploadRowByFileId(1, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(1, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xf, 0x1000116);
     gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x5a, __FUNCTION__);
     text = &window->mMessageText;
     text->InitBoxes(3);
@@ -187,7 +187,7 @@ struct BoxPositionTable {
 };
 
 void MessageWindow::StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32 position, s32 unused,
-                                 s32 showsWaitIcon, s32 soundEnabled, s32 showsIconAtEnd) {
+                                 BOOL showsWaitIcon, s32 soundEnabled, BOOL showsIconAtEnd) {
     MessageWindow *window = this;
     COBJText *nameText;
     const char *message;

@@ -168,8 +168,8 @@ StaffrollText::StaffrollText() : mBgOffsetY(0), mScrollY(0), mPrintedLineCount(0
 void StaffrollText::Init(LoadedMessageFile *messages) {
     mMessages = messages;
     mLineCount = messages->GetMessageCount();
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xc, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(0, 1, 0xc, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xc, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xc, 0x1000117);
     mMainText.SetupBg(3, 5, 1);
     mMainText.InitBoxes(1);
     mMainText.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);

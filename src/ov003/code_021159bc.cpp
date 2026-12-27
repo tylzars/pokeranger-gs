@@ -113,7 +113,7 @@ void CSkyObjMessage::PrintMessage(const u8 *message, s32 color) {
     mText.PrintText(0, 0, 0, color, message, FALSE);
 }
 
-void CSkyObjMessage::SetMessagePosition(s32 x, s32 y, s32 isCentered) {
+void CSkyObjMessage::SetMessagePosition(s32 x, s32 y, BOOL isCentered) {
     s32 pointY;
     s32 pointX;
     struct Vec2 point;
@@ -137,7 +137,7 @@ void CSkyObjMessage::SetTextBoxPosition(Vec2 *position) {
     mText.SetBoxPosition(0, (position->mX >> 0xc) + mTextOffsetX, (position->mY >> 0xc) + 1);
 }
 
-void CSkyObjMessage::StartMessageMove(Vec2 *position, s32 frameCount, s32 isCentered) {
+void CSkyObjMessage::StartMessageMove(Vec2 *position, s32 frameCount, BOOL isCentered) {
     s32 x;
     s32 y;
     Vec2 goal;

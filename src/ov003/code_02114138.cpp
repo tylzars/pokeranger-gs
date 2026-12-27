@@ -358,7 +358,7 @@ void ReleaseSkyCaption(SkyCaption *caption) {
 }
 
 void InitSkyCaption(SkyCaption *caption) {
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xc, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xc, 0x1000116);
     caption->mText.SetupBg(3, 5, 1);
     caption->mText.InitBoxes(1);
 }

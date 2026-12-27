@@ -161,7 +161,7 @@ void CDemoErrorState::func_v0(CDemoContext *context) {
         nextState = DEMO_ERROR_STATE_WAIT_INPUT;
     }
     mFadedInState = nextState;
-    messageWindow->StartMessage(messageFileId, messageIndex, 0, 1, 0, 1, 1, 0);
+    messageWindow->StartMessage(messageFileId, messageIndex, 0, 1, 0, TRUE, 1, FALSE);
     gScreenFaders.StartFadeIn(0, 8, 0);
     gScreenFaders.StartFadeIn(1, 8, 0);
     mState = DEMO_ERROR_STATE_FADE_IN;

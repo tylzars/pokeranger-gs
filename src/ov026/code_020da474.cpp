@@ -58,7 +58,7 @@ extern BOOL gRestoresPartnerList;
 
 extern BOOL gRestoresPartnerList;
 
-CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(0), mState(0xc) {}
+CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(FALSE), mState(0xc) {}
 
 CMultiPlayDeokisisCheckScene::~CMultiPlayDeokisisCheckScene() {}
 
@@ -150,13 +150,13 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
         case DEOKISIS_STATE_NO_DATA:
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
-            messageWindow->StartMessage(0x10000e8, 0xd, 0, 1, 1, 1, 1, 0);
+            messageWindow->StartMessage(0x10000e8, 0xd, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_DONE);
             break;
         case DEOKISIS_STATE_BAD_DATA:
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
-            messageWindow->StartMessage(0x100010e, 0x3b, 0, 1, 1, 1, 1, 0);
+            messageWindow->StartMessage(0x100010e, 0x3b, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_WAIT_BAD_DATA);
             break;
         case DEOKISIS_STATE_WAIT_BAD_DATA:
@@ -172,7 +172,7 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
             SetState(DEOKISIS_STATE_ERASED);
             break;
         case DEOKISIS_STATE_ERASED:
-            messageWindow->StartMessage(0x100010e, 0x3c, 0, 1, 1, 1, 1, 0);
+            messageWindow->StartMessage(0x100010e, 0x3c, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_WAIT_ERASED);
             break;
         case DEOKISIS_STATE_WAIT_ERASED:

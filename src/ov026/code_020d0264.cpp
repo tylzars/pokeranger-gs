@@ -26,7 +26,7 @@
 #include "ov003/code_020ea688.h"
 #include "unk_virtuals.h"
 
-CMultiPlayTransmissionMenuScene::CMultiPlayTransmissionMenuScene(s32 disconnectExitKind) : CMultiPlayMenuScene(1) {
+CMultiPlayTransmissionMenuScene::CMultiPlayTransmissionMenuScene(s32 disconnectExitKind) : CMultiPlayMenuScene(TRUE) {
     mDisconnectExitKind = disconnectExitKind;
 }
 

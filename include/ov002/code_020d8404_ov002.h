@@ -32,7 +32,7 @@ public:
     static class CFieldPokemon *Next(ActorIterator *it) {
         return (class CFieldPokemon *) it->Next();
     }
-    class CFieldPokemon *AddActor(CActor *a1, s32 a2) {
+    class CFieldPokemon *AddActor(CActor *a1, BOOL a2) {
         return (class CFieldPokemon *) CActorManage::AddActor(a1, a2);
     }
     class CFieldPokemon *GetActor(u32 a1) {

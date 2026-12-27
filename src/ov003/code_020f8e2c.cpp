@@ -149,7 +149,7 @@ void CaptureCommuNotice::Init() {
     }
     text = &mText;
     text->InitBoxes(3);
-    gPaletteFiles.UploadRowByFileId(1, 0, 0xf, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xf, 0x1000117);
     oamStart = 0x50;
     charIndex = 0x10c;
     boxY = 0x60;
@@ -449,7 +449,7 @@ void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
 
     gMessageFiles.FindOrLoad(0x1000000);
     gMessageFiles.FindOrLoad(0x100010c);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000117);
     bgText = new CBGText;
     bgText->SetupBg(2, 1, 3);
     bgText->InitBoxes(1);
@@ -544,7 +544,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     mActorDataManage.Init(8);
     CActorManage::InitActors(20);
     for (s32 i = 0; i < 20; i++) {
-        ((&(CActorManage &) *this))->AddActor(NULL, 1);
+        ((&(CActorManage &) *this))->AddActor(NULL, TRUE);
     }
     stateData = mActorDataManage.FindOrLoadData(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     SetupActors_inline(0)->SetData(stateData, NULL);

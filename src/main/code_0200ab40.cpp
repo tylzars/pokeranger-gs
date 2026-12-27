@@ -184,7 +184,7 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
 }
 
 s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos,
-                                 MtxFx22 *cellMtx, s32 affineIndex, s32 isDoubleSize, s32 paletteNumber, s32 priority,
+                                 MtxFx22 *cellMtx, s32 affineIndex, BOOL isDoubleSize, s32 paletteNumber, s32 priority,
                                  s32 a11) {
     s32 made __attribute__((aligned(4)));
     s32 isLoaded;

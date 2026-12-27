@@ -560,7 +560,7 @@ void CDemoObjectManage::InitObjects() {
         return;
     }
     do {
-        object = (CDemoObject *) AddActor(NULL, 1);
+        object = (CDemoObject *) AddActor(NULL, TRUE);
         object->ResetParams();
         object->Disable();
         object->mUnk_08 = i | DEMO_OBJECT_ID_FLAG;

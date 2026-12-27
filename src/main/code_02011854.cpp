@@ -746,7 +746,7 @@ void CActorManage::ReleaseActors() {
     mCapacity = 0;
 }
 
-CActor *CActorManage::AddActor(CActor *actor, s32 isOwned) {
+CActor *CActorManage::AddActor(CActor *actor, BOOL isOwned) {
     CActor *result;
     CActor **actors = mActors;
     result = NULL;

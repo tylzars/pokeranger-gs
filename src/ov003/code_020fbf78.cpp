@@ -94,7 +94,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *context) {
     gCapturePokemonSkillActorDataManage.Release();
     actorManage = &mActorManage;
     actorManage->InitActors(2);
-    mPokemonActor = mActorManage.AddActor(NULL, 1);
+    mPokemonActor = mActorManage.AddActor(NULL, TRUE);
     mCaptureParam = gCapturePokemonTable.GetEntry((u16) mPokemonId);
     mPokeParam = gPokeParamTable.GetEntry((u16) mPokemonId);
     captureParam = mCaptureParam;
@@ -171,7 +171,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 if (gCurrentCaptureContext->IsSkyCapture() == FALSE) {
                     SetBgOffset(1, 0, 0);
                 }
-                gMessageWindow.StartMessage(0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x10000e9, 0x24, 0, 1, 0, FALSE, 1, FALSE);
                 mPokemonActor->Enable();
                 mReleaseFrames = 0;
                 mReleaseState = 2;
@@ -207,7 +207,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 gMessageWindow.LoadYesNoButton();
             }
             if (mReleaseFrames == 20) {
-                gMessageWindow.StartMessage(0x10000e9, 0x25, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x10000e9, 0x25, 0, 1, 0, FALSE, 1, FALSE);
                 mReleaseFrames = 0;
                 mReleaseState = 5;
             }
@@ -285,7 +285,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
         case 0:
             mReleaseFrames++;
             if (mReleaseFrames == 1) {
-                mRecoveryActor = mActorManage.AddActor(NULL, 1);
+                mRecoveryActor = mActorManage.AddActor(NULL, TRUE);
                 mRecoveryActor->SetData(gCaptureActorDataManage.FindData(0x1940, 1, 0x45), NULL);
             }
             if (mReleaseFrames == 5) {
@@ -328,7 +328,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                 }
                 if (mReleaseFrames == 0xa) {
                     mMoveOffStep = 0;
-                    gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, 0, 1, 0);
+                    gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, FALSE, 1, FALSE);
                     mRecoveryStep = 2;
                 }
             }

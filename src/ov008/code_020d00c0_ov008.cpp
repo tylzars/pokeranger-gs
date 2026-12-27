@@ -223,12 +223,12 @@ void CBrowserScene::LoadResource() {
         RedrawRows();
     }
     if (mListedViewKind == BROWSER_VIEW_LIST) {
-        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(0x1000105, 6), 40, 2, 5, 1, 0);
+        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(0x1000105, 6), 40, 2, 5, 1, FALSE);
     } else {
-        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(0x1000105, 8), 40, 2, 5, 1, 0);
+        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(0x1000105, 8), 40, 2, 5, 1, FALSE);
     }
     OS_SPrintf(countText, "%03d", mShownCount);
-    mMenuManager.PrintLabelText(0, 15, countText, 16, 2, 5, 1, 0);
+    mMenuManager.PrintLabelText(0, 15, countText, 16, 2, 5, 1, FALSE);
     mMenuManager.SetButtonPriority(0, 10, 1);
     SetupView();
     DrawViewText();
@@ -238,7 +238,7 @@ void CBrowserScene::LoadResource() {
     mPokemonDetail.SetPokemonId(mListedPokemonIds[0]);
     mPokemonDetail.ReloadPokemon();
     RefreshMapButton();
-    mMenuManager.SetScrollListEnabled(0);
+    mMenuManager.SetScrollListEnabled(FALSE);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 30, 1);
@@ -274,7 +274,7 @@ s32 CBrowserScene::Update() {
             return -2;
         }
         mState = BROWSER_SCENE_STATE_INPUT;
-        mMenuManager.SetScrollListEnabled(1);
+        mMenuManager.SetScrollListEnabled(TRUE);
     }
     mMenuManager.Update(0x1000);
     if (mPokemonDetail.mIsReloadPending == FALSE && mViewKind == BROWSER_VIEW_LIST) {
@@ -370,7 +370,7 @@ s32 CBrowserScene::Update() {
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mState = BROWSER_SCENE_STATE_FADE_OUT;
                 mNextSceneId = SCENE_ID_FIELD_MENU;
-                mMenuManager.SetScrollListEnabled(0);
+                mMenuManager.SetScrollListEnabled(FALSE);
                 return -2;
         }
         pressed = gKeyInput.GetPadKey()->mPressed;
@@ -381,7 +381,7 @@ s32 CBrowserScene::Update() {
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mState = BROWSER_SCENE_STATE_FADE_OUT;
             mNextSceneId = SCENE_ID_FIELD_MENU;
-            mMenuManager.SetScrollListEnabled(0);
+            mMenuManager.SetScrollListEnabled(FALSE);
             return -2;
         }
         if ((u16) (pressed & 0x200)) {
@@ -546,7 +546,7 @@ BOOL CBrowserScene::UpdateAssistView() {
         if (mPrevCursorIndex != mCursorIndex) {
             mMenuManager.ClearLabel(0, 0x10, 0);
             mMenuManager.PrintLabelText(0, 0x10, ((gMessageFiles.GetMessage(0x1000106, mCursorIndex + 1))), 0x28, 2, 1,
-                                        1, 0);
+                                        1, FALSE);
         }
         return TRUE;
     }
@@ -611,7 +611,7 @@ BOOL CBrowserScene::UpdateFieldMoveView() {
             mMenuManager.ClearLabel(0, 0x10, 0);
             mMenuManager.PrintLabelText(0, 0x10,
                                         (gMessageFiles.GetMessage(0x1000108, kinds.mKinds.mValues[mCursorIndex] + 1)),
-                                        0x28, 2, 1, 1, 0);
+                                        0x28, 2, 1, 1, FALSE);
         }
         return TRUE;
     }
@@ -810,19 +810,19 @@ s32 CBrowserScene::DrawRow(s32 row, s32 index) {
     number = LookupShownNumber(pokemonId);
     if (number <= 0x12d) {
         y = (row << 4) + 1;
-        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(0x10000e4, 5), 6, y, 1, 0, 0);
+        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(0x10000e4, 5), 6, y, 1, 0, FALSE);
     } else {
         number -= 0x12d;
         y = (row << 4) + 1;
-        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(0x10000e4, 7), 6, y, 1, 0, 0);
+        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(0x10000e4, 7), 6, y, 1, 0, FALSE);
     }
     OS_SPrintf(numberText, "%03d", number);
-    mMenuManager.PrintLabelText(0, 0x1d, numberText, 0x13, y, 1, 0, 0);
+    mMenuManager.PrintLabelText(0, 0x1d, numberText, 0x13, y, 1, 0, FALSE);
     param = gPokeParamTable.GetEntry(pokemonId);
     s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mUnk_00;
     browserState > 0 ? mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, param->mBrowserNumber),
-                                                   3, y, 1, 0, 1)
-                     : mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, 0), 3, y, 1, 0, 0);
+                                                   3, y, 1, 0, TRUE)
+                     : mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, 0), 3, y, 1, 0, FALSE);
     if (browserState <= 2) {
         return;
     }
@@ -871,12 +871,12 @@ void CBrowserScene::BuildList(s32 viewKind) {
     mMenuManager.ClearLabel(0, 0xe, 0);
     mMenuManager.ClearLabel(0, 0xf, 0);
     if (mListedViewKind == BROWSER_VIEW_LIST) {
-        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(0x1000105, 6), 0x28, 2, 5, 1, 0);
+        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(0x1000105, 6), 0x28, 2, 5, 1, FALSE);
     } else {
-        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(0x1000105, 8), 0x28, 2, 5, 1, 0);
+        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(0x1000105, 8), 0x28, 2, 5, 1, FALSE);
     }
     OS_SPrintf(countText, "%03d", mShownCount);
-    mMenuManager.PrintLabelText(0, 0xf, countText, 0x10, 2, 5, 1, 0);
+    mMenuManager.PrintLabelText(0, 0xf, countText, 0x10, 2, 5, 1, FALSE);
     mFirstPokemonId = mListedPokemonIds[0];
 }
 
@@ -1091,11 +1091,11 @@ void CBrowserScene::SetupListView() {
             mMenuManager.SetButtonAnimation(0, 3, 9);
             break;
     }
-    mMenuManager.SetButtonVisible(0, 6, 1);
-    mMenuManager.SetButtonVisible(0, 7, 1);
-    mMenuManager.SetButtonVisible(0, 0xa, 0);
-    mMenuManager.SetButtonVisible(0, 0xb, 0);
-    mMenuManager.SetButtonVisible(0, 0xc, 0);
+    mMenuManager.SetButtonVisible(0, 6, TRUE);
+    mMenuManager.SetButtonVisible(0, 7, TRUE);
+    mMenuManager.SetButtonVisible(0, 0xa, FALSE);
+    mMenuManager.SetButtonVisible(0, 0xb, FALSE);
+    mMenuManager.SetButtonVisible(0, 0xc, FALSE);
     mMenuManager.QueueScreenCopy(0, 0x9a);
     mMenuManager.QueueScreenCopy(0, 0x9b);
     RefreshMapButton();
@@ -1110,12 +1110,12 @@ void CBrowserScene::DrawListViewText() {
     s32 i;
 
     messageFiles = &gMessageFiles;
-    mMenuManager.SetScrollListEnabled(1);
+    mMenuManager.SetScrollListEnabled(TRUE);
     GX_SetVisiblePlane(0x17);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, mListedViewKind + 1), 0x28, 1, 3, 1, 0);
+    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, mListedViewKind + 1), 0x28, 1, 3, 1, FALSE);
     if (mCanOpenMap == TRUE) {
-        mMenuManager.PrintLabelText(0, 0x12, messageFiles->GetMessage(0x1000105, 5), 0x21, 2, 1, 1, 0);
+        mMenuManager.PrintLabelText(0, 0x12, messageFiles->GetMessage(0x1000105, 5), 0x21, 2, 1, 1, FALSE);
     }
     mMenuManager.ClearLabel(0, 0x10, 0);
     mMenuManager.ClearLabel(0, 0x11, 0);
@@ -1129,20 +1129,20 @@ void CBrowserScene::SetupGroupView() {
     s32 j;
     s32 buttonX;
 
-    mMenuManager.SetScrollListEnabled(0);
+    mMenuManager.SetScrollListEnabled(FALSE);
     mMenuManager.SetButtonAnimation(0, 4, 0xd);
     mMenuManager.SetButtonAnimation(0, 0, 1);
     mMenuManager.SetButtonAnimation(0, 1, 3);
     mMenuManager.SetButtonAnimation(0, 2, 7);
     mMenuManager.SetButtonAnimation(0, 3, 0xa);
-    mMenuManager.SetButtonVisible(0, 6, 0);
-    mMenuManager.SetButtonVisible(0, 7, 0);
-    mMenuManager.SetButtonVisible(0, 8, 0);
-    mMenuManager.SetButtonVisible(0, 9, 0);
+    mMenuManager.SetButtonVisible(0, 6, FALSE);
+    mMenuManager.SetButtonVisible(0, 7, FALSE);
+    mMenuManager.SetButtonVisible(0, 8, FALSE);
+    mMenuManager.SetButtonVisible(0, 9, FALSE);
     mMenuManager.SetButtonAnimation(0, 0xa, 0);
-    mMenuManager.SetButtonVisible(0, 0xa, 1);
-    mMenuManager.SetButtonVisible(0, 0xb, 1);
-    mMenuManager.SetButtonVisible(0, 0xc, 0);
+    mMenuManager.SetButtonVisible(0, 0xa, TRUE);
+    mMenuManager.SetButtonVisible(0, 0xb, TRUE);
+    mMenuManager.SetButtonVisible(0, 0xc, FALSE);
     mMenuManager.QueueScreenCopy(0, 0x9c);
     mMenuManager.QueueScreenCopy(0, 0x9d);
     mMenuManager.QueueScreenCopy(0, 0xa0);
@@ -1164,12 +1164,12 @@ void CBrowserScene::DrawGroupViewText() {
     messageFiles = &gMessageFiles;
     GX_SetVisiblePlane(0x1a);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, messageFiles->GetMessage(0x1000105, 2), 0x28, 1, 3, 1, 0);
+    mMenuManager.PrintLabelText(0, 0xd, messageFiles->GetMessage(0x1000105, 2), 0x28, 1, 3, 1, FALSE);
     mMenuManager.ClearLabel(0, 0x12, 0);
     mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x11, messageFiles->GetMessage(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mMenuManager.PrintLabelText(0, 0x11, messageFiles->GetMessage(0x1000105, 7), 0x20, 3, 1, 1, FALSE);
     for (i = 0; i < 9; i++) {
-        mMenuManager.PrintLabelText(0, i + 0x13, (messageFiles->GetMessage(0x1000105, i + 9)), 8, 3, 1, 1, 0);
+        mMenuManager.PrintLabelText(0, i + 0x13, (messageFiles->GetMessage(0x1000105, i + 9)), 8, 3, 1, 1, FALSE);
     }
 }
 
@@ -1177,20 +1177,20 @@ void CBrowserScene::SetupAssistView() {
     s32 i;
     s32 buttonX;
 
-    mMenuManager.SetScrollListEnabled(0);
+    mMenuManager.SetScrollListEnabled(FALSE);
     mMenuManager.SetButtonAnimation(0, 4, 0xf);
     mMenuManager.SetButtonAnimation(0, 0, 1);
     mMenuManager.SetButtonAnimation(0, 1, 4);
     mMenuManager.SetButtonAnimation(0, 2, 6);
     mMenuManager.SetButtonAnimation(0, 3, 0xa);
-    mMenuManager.SetButtonVisible(0, 6, 0);
-    mMenuManager.SetButtonVisible(0, 7, 0);
-    mMenuManager.SetButtonVisible(0, 8, 0);
-    mMenuManager.SetButtonVisible(0, 9, 0);
+    mMenuManager.SetButtonVisible(0, 6, FALSE);
+    mMenuManager.SetButtonVisible(0, 7, FALSE);
+    mMenuManager.SetButtonVisible(0, 8, FALSE);
+    mMenuManager.SetButtonVisible(0, 9, FALSE);
     mMenuManager.SetButtonAnimation(0, 0xa, 0);
-    mMenuManager.SetButtonVisible(0, 0xa, 1);
-    mMenuManager.SetButtonVisible(0, 0xb, 0);
-    mMenuManager.SetButtonVisible(0, 0xc, 1);
+    mMenuManager.SetButtonVisible(0, 0xa, TRUE);
+    mMenuManager.SetButtonVisible(0, 0xb, FALSE);
+    mMenuManager.SetButtonVisible(0, 0xc, TRUE);
     mMenuManager.QueueScreenCopy(0, 0x9c);
     mMenuManager.QueueScreenCopy(0, 0x9d);
     mMenuManager.QueueScreenCopy(0, 0xa0);
@@ -1207,11 +1207,11 @@ void CBrowserScene::DrawAssistViewText() {
 
     GX_SetVisiblePlane(0x1a);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, 3), 0x28, 1, 3, 1, 0);
+    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, 3), 0x28, 1, 3, 1, FALSE);
     mMenuManager.ClearLabel(0, 0x12, 0);
     mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(0x1000106, mCursorIndex + 1), 0x28, 2, 1, 1, 0);
-    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(0x1000106, mCursorIndex + 1), 0x28, 2, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(0x1000105, 7), 0x20, 3, 1, 1, FALSE);
     for (i = 0; i < 0xa; i++) {
         mMenuManager.ClearLabel(0, i + 0x13, 0);
     }
@@ -1222,20 +1222,20 @@ void CBrowserScene::SetupFieldMoveView() {
     s32 j;
     s32 buttonX;
 
-    mMenuManager.SetScrollListEnabled(0);
+    mMenuManager.SetScrollListEnabled(FALSE);
     mMenuManager.SetButtonAnimation(0, 4, 0xe);
     mMenuManager.SetButtonAnimation(0, 0, 1);
     mMenuManager.SetButtonAnimation(0, 1, 4);
     mMenuManager.SetButtonAnimation(0, 2, 7);
     mMenuManager.SetButtonAnimation(0, 3, 9);
-    mMenuManager.SetButtonVisible(0, 6, 0);
-    mMenuManager.SetButtonVisible(0, 7, 0);
-    mMenuManager.SetButtonVisible(0, 8, 0);
-    mMenuManager.SetButtonVisible(0, 9, 0);
+    mMenuManager.SetButtonVisible(0, 6, FALSE);
+    mMenuManager.SetButtonVisible(0, 7, FALSE);
+    mMenuManager.SetButtonVisible(0, 8, FALSE);
+    mMenuManager.SetButtonVisible(0, 9, FALSE);
     mMenuManager.SetButtonAnimation(0, 0xa, 0);
-    mMenuManager.SetButtonVisible(0, 0xa, 1);
-    mMenuManager.SetButtonVisible(0, 0xb, 0);
-    mMenuManager.SetButtonVisible(0, 0xc, 1);
+    mMenuManager.SetButtonVisible(0, 0xa, TRUE);
+    mMenuManager.SetButtonVisible(0, 0xb, FALSE);
+    mMenuManager.SetButtonVisible(0, 0xc, TRUE);
     mMenuManager.QueueScreenCopy(0, 0x9c);
     mMenuManager.QueueScreenCopy(0, 0x9d);
     mMenuManager.QueueScreenCopy(0, 0xa0);
@@ -1255,11 +1255,11 @@ void CBrowserScene::DrawFieldMoveViewText() {
 
     GX_SetVisiblePlane(0x1a);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, 4), 0x28, 1, 3, 1, 0);
+    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, 4), 0x28, 1, 3, 1, FALSE);
     mMenuManager.ClearLabel(0, 0x12, 0);
     mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(0x1000108, mCursorIndex + 1), 0x28, 2, 1, 1, 0);
-    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(0x1000108, mCursorIndex + 1), 0x28, 2, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(0x1000105, 7), 0x20, 3, 1, 1, FALSE);
     for (i = 0; i < 0xa; i++) {
         mMenuManager.ClearLabel(0, i + 0x13, 0);
     }
@@ -1282,7 +1282,7 @@ void CBrowserScene::RefreshMapButton() {
         return;
     }
     mCanOpenMap = TRUE;
-    mMenuManager.PrintLabelText(0, 0x12, gMessageFiles.GetMessage(0x1000105, 5), 0x21, 2, 1, 1, 0);
+    mMenuManager.PrintLabelText(0, 0x12, gMessageFiles.GetMessage(0x1000105, 5), 0x21, 2, 1, 1, FALSE);
     mMenuManager.QueueScreenCopy(0, 0x9e);
 }
 
@@ -1320,7 +1320,7 @@ BOOL CBrowserScene::TryOpenMap() {
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mState = BROWSER_SCENE_STATE_FADE_OUT;
                 mNextSceneId = SCENE_ID_MAP;
-                mMenuManager.SetScrollListEnabled(0);
+                mMenuManager.SetScrollListEnabled(FALSE);
                 return TRUE;
             }
         }
@@ -1333,7 +1333,7 @@ BOOL CBrowserScene::TryOpenMap() {
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mState = BROWSER_SCENE_STATE_FADE_OUT;
             mNextSceneId = SCENE_ID_MAP;
-            mMenuManager.SetScrollListEnabled(0);
+            mMenuManager.SetScrollListEnabled(FALSE);
             return TRUE;
         }
     }
@@ -1345,7 +1345,7 @@ void CBrowserScene::PrintCompleteCount() {
 
     mMenuManager.ClearLabel(0, 0xe, 0);
     mMenuManager.ClearLabel(0, 0xf, 0);
-    mMenuManager.PrintLabelText(0, 0xe, gMessageFiles.GetMessage(0x1000105, 6), 0x28, 2, 5, 1, 0);
+    mMenuManager.PrintLabelText(0, 0xe, gMessageFiles.GetMessage(0x1000105, 6), 0x28, 2, 5, 1, FALSE);
     OS_SPrintf(countText, "%03d", mCompleteCount);
-    mMenuManager.PrintLabelText(0, 0xf, countText, 0x10, 2, 5, 1, 0);
+    mMenuManager.PrintLabelText(0, 0xf, countText, 0x10, 2, 5, 1, FALSE);
 }

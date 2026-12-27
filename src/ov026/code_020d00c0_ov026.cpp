@@ -26,7 +26,7 @@
 #include "ov003/code_020ea688.h"
 #include "unk_virtuals.h"
 
-CMultiPlayScrollMenuScene::CMultiPlayScrollMenuScene(s32 priorityLayout) : CMultiPlayMenuScene(1) {
+CMultiPlayScrollMenuScene::CMultiPlayScrollMenuScene(s32 priorityLayout) : CMultiPlayMenuScene(TRUE) {
     mPriorityLayout = priorityLayout;
 }
 
@@ -51,7 +51,7 @@ void CMultiPlayScrollMenuScene::SetBgPriorities() {
 }
 
 void CMultiPlayScrollMenuScene::RequestScene(s32 nextSceneId) {
-    mMenuManager.SetScrollListEnabled(0);
+    mMenuManager.SetScrollListEnabled(FALSE);
     CMultiPlayMenuScene::RequestScene(nextSceneId);
 }
 
@@ -74,5 +74,5 @@ BOOL IsMenuScreenMoving(CMultiPlayMenuScene *scene) {
 }
 
 void CMultiPlayScrollMenuScene::OnFirstUpdate() {
-    mMenuManager.SetScrollListEnabled(1);
+    mMenuManager.SetScrollListEnabled(TRUE);
 }

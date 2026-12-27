@@ -55,7 +55,7 @@ void RangerNetButton::SetLabel(s32 messageIndex) {
     mMenuManager->PrintLabelText(0, mLabelId,
                                  mMessageFiles->GetMessage(gRangerNetButtonMessages[messageIndex << 1],
                                                            gRangerNetButtonMessages[(messageIndex << 1) + 1]),
-                                 0, 0, 1, 0, 0);
+                                 0, 0, 1, 0, FALSE);
 }
 
 void RangerNetButton::SetMarker(s32 marker) {
@@ -65,17 +65,17 @@ void RangerNetButton::SetMarker(s32 marker) {
     mMenuManager->SetButtonVisible(0, mSecondMarkerId, marker == 2);
     if (marker == 3) {
         mMenuManager->SetButtonAnimation(0, mThirdMarkerId, 4);
-        mMenuManager->SetButtonVisible(0, mThirdMarkerId, 1);
+        mMenuManager->SetButtonVisible(0, mThirdMarkerId, TRUE);
         return;
     }
     menuManager = mMenuManager;
     switch (marker) {
         case 4:
             menuManager->SetButtonAnimation(0, mThirdMarkerId, 5);
-            mMenuManager->SetButtonVisible(0, mThirdMarkerId, 1);
+            mMenuManager->SetButtonVisible(0, mThirdMarkerId, TRUE);
             return;
     }
-    menuManager->SetButtonVisible(0, mThirdMarkerId, 0);
+    menuManager->SetButtonVisible(0, mThirdMarkerId, FALSE);
 }
 
 void Deque::PushBackCommand(const RangerNetCommand &command, Unkov027_020e40a4E tag) {

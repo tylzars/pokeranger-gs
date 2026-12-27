@@ -44,7 +44,7 @@ BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
     switch (buttonId) {
         case 0x1f:
             mScene->StartSeqArcWrapper(5);
-            mScene->RequestAction(v1, 0);
+            mScene->RequestAction(v1, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x1f, 7);
             mState = RANGER_NET_PROMPT_FIRST_PRESSED;
             mPressFrames = 0;
@@ -52,7 +52,7 @@ BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
             break;
         case 0x20:
             mScene->StartSeqArcWrapper(6);
-            mScene->RequestAction(v1, 0);
+            mScene->RequestAction(v1, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x20, 9);
             mState = RANGER_NET_PROMPT_SECOND_PRESSED;
             mPressFrames = 0;
@@ -85,11 +85,11 @@ void RangerNetPromptCursor::Show(s32 isLeft) {
     } else {
         MoveRight();
     }
-    mMenuManager->SetButtonVisible(0, 0x2e, 1);
+    mMenuManager->SetButtonVisible(0, 0x2e, TRUE);
 }
 
 void RangerNetPromptCursor::Hide() {
-    mMenuManager->SetButtonVisible(0, 0x2e, 0);
+    mMenuManager->SetButtonVisible(0, 0x2e, FALSE);
     mIsShown = FALSE;
 }
 
@@ -133,7 +133,7 @@ void RangerNetTitle::Show(s32 titleIndex) {
     mMenuManager->PrintLabelText(0, 0x1a,
                                  (mMessageFiles->GetMessage(gRangerNetTitleMessages[titleIndex << 1],
                                                             gRangerNetTitleMessages[(titleIndex << 1) + 1])),
-                                 0x5c, 1, 3, 1, 0);
+                                 0x5c, 1, 3, 1, FALSE);
     mMenuManager->QueueScreenCopy(0, 0x51);
 }
 
@@ -317,7 +317,7 @@ void RangerNetMessageWindow::RequestErrorMessage(s32 errorCode, s32 errorType) {
     }
 }
 
-void RangerNetMessageWindow::RequestPeerId(s32 peerNumber, s32 idLow, s32 idHigh, s32 isConfirming) {
+void RangerNetMessageWindow::RequestPeerId(s32 peerNumber, s32 idLow, s32 idHigh, BOOL isConfirming) {
     mPeerNumber = peerNumber;
     mPeerIdLow = idLow;
     mPeerIdHigh = idHigh;
@@ -367,7 +367,7 @@ void RangerNetMessageWindow::PrintMessage(s32 messageIndex) {
                                  (mMessageFiles->GetMessage(gRangerNetWindowMessages[messageIndex << 1],
                                                             gRangerNetWindowMessages[(messageIndex << 1) + 1])),
                                  gRangerNetWindowTextPositions[positionIndex],
-                                 gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, 0);
+                                 gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, FALSE);
 }
 
 void RangerNetMessageWindow::PrintErrorMessage(s32 messageIndex, s32 errorCode) {
@@ -386,5 +386,5 @@ void RangerNetMessageWindow::PrintErrorMessage(s32 messageIndex, s32 errorCode) 
     OS_SPrintf(text, "%s%s%s%05d%s", message, firstPrefix, secondPrefix, errorCode,
                mMessageFiles->GetMessage(0x10000f7, 0xe));
     mMenuManager->PrintLabelText(0, 0x16, text, gRangerNetWindowTextPositions[positionIndex],
-                                 gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, 0);
+                                 gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, FALSE);
 }

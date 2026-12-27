@@ -99,7 +99,7 @@ struct ObjFiles {
     void UnloadAnimFile();
     s32 UploadChars(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 UploadPalette(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 MakeAffineCellOams(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Vec2 *a5, MtxFx22 *a6, s32 a7, s32 a8, s32 a9,
+    s32 MakeAffineCellOams(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Vec2 *a5, MtxFx22 *a6, s32 a7, BOOL a8, s32 a9,
                            s32 a10, s32 a11);
     s32 MakeCellOams(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Vec2 *a5, s32 a6, s32 a7, s32 a8);
 

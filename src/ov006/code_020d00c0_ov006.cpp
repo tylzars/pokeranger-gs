@@ -123,7 +123,7 @@ s32 CCommuErrorMessageScene::Update() {
         case COMMU_ERROR_STATE_START:
             faders->StartFadeIn(0, 0x1e, 1);
             faders->StartFadeIn(1, 0x1e, 1);
-            messageWindow->StartMessage(0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
+            messageWindow->StartMessage(0x1000112, 0x16, 0, 1, 1, TRUE, 1, FALSE);
             mState = COMMU_ERROR_STATE_MESSAGE;
             break;
         case COMMU_ERROR_STATE_MESSAGE:

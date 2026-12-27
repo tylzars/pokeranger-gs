@@ -128,7 +128,7 @@ s32 RunScriptFunctionWithArgSyscall(struct ScriptFunctionSyscallArgs *args) {
     context = gFieldContext;
     functionName = args->mFunctionName;
     if (context != NULL) {
-        context->SetScriptFunction(functionName, 1, 0);
+        context->SetScriptFunction(functionName, TRUE, 0);
         context->mNextStateId = 7;
         context->mNextStateArg = 0;
         context->mScriptArg = args->mScriptArg;
@@ -143,7 +143,7 @@ s32 RunScriptNoFadeWithArgSyscall(struct ScriptFunctionSyscallArgs *args) {
     context = gFieldContext;
     functionName = args->mFunctionName;
     if (context != NULL) {
-        context->SetScriptFunction(functionName, 0, 0);
+        context->SetScriptFunction(functionName, FALSE, 0);
         context->mNextStateId = 7;
         context->mNextStateArg = 0;
         context->mScriptArg = args->mScriptArg;

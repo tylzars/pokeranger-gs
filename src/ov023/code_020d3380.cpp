@@ -61,7 +61,7 @@ void CWaterEnemyObjectManage::InitEnemies() {
     polygonId = 4;
     i = 0;
     while (i < mCapacity) {
-        actor = AddActor(NULL, 1);
+        actor = AddActor(NULL, TRUE);
         actor->Disable();
         actor->mUnk_08 = i | 0x10000000;
         actor->mDrawImp.mPolygonId = polygonId;

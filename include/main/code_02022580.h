@@ -322,7 +322,7 @@ public:
     void BuildMaterial(struct EnvEffectMaterial *a1);
     void InitQuad(struct EnvEffectQuad *a1, s32 a2);
     s32 AdvanceScaleAnim(struct ScaleAnimState *a1);
-    s32 AdvanceLevelRamp(struct AlphaRamp *a1, s32 a2);
+    s32 AdvanceLevelRamp(struct AlphaRamp *a1, BOOL a2);
 
     /* 0c */ BOOL mIsDone;
     /* 10 */ BOOL mVisible;

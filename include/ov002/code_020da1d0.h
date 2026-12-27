@@ -21,7 +21,7 @@ class CFieldEventActorManage : public CActorManage {
 public:
     virtual ~CFieldEventActorManage() {}
     virtual CActor *CreateActor();
-    class CFieldActor *AddActor(CActor *actor, s32 isOwned) {
+    class CFieldActor *AddActor(CActor *actor, BOOL isOwned) {
         return (class CFieldActor *) CActorManage::AddActor(actor, isOwned);
     }
     class CFieldActor *GetActor(u32 slot) {

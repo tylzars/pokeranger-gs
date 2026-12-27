@@ -116,7 +116,7 @@ s32 RangerNetWireless::Update() {
             break;
         case WIRELESS_STATE_LINK_CANCEL:
             if (mLinkRunning == 0 || IsLinkEnded() != FALSE) {
-                mScene->RequestAction(mCancelAction, 0);
+                mScene->RequestAction(mCancelAction, FALSE);
                 return WIRELESS_STATE_ENDED;
             }
             break;
@@ -133,7 +133,7 @@ s32 RangerNetWireless::Update() {
             UpdateBroadcastSaveState();
             break;
         case WIRELESS_STATE_BROADCAST_CANCEL:
-            mScene->RequestAction(mCancelAction, 0);
+            mScene->RequestAction(mCancelAction, FALSE);
             return WIRELESS_STATE_ENDED;
     }
     return mState;
@@ -244,7 +244,7 @@ void RangerNetWireless::UpdateLinkParentConnect() {
                         mUnk_34 = 0;
                         DisconnectOtherLinkMembers(GetMacTailOfMemberWithNotice(0));
                         mStep = 8;
-                        mScene->RequestAction(0xba, 0);
+                        mScene->RequestAction(0xba, FALSE);
                         SetWaiting();
                         return;
                     }
@@ -261,7 +261,7 @@ void RangerNetWireless::UpdateLinkParentConnect() {
                         mTimer = noPeerTimer - 1;
                         return;
                     }
-                    mScene->RequestAction(0xb8, 0);
+                    mScene->RequestAction(0xb8, FALSE);
                     mStep = 0xb;
                     return;
                 case RANGER_NET_CONNECT_FAILED:
@@ -270,7 +270,7 @@ void RangerNetWireless::UpdateLinkParentConnect() {
                         mTimer = failTimer - 1;
                         return;
                     }
-                    mScene->RequestAction(0xb9, 0);
+                    mScene->RequestAction(0xb9, FALSE);
                     mStep = 0xb;
                     return;
             }
@@ -357,7 +357,7 @@ void RangerNetWireless::UpdateLinkParentConfirm() {
             mStep = 8;
             SplitPeerId(GetMacTailOfMemberWithNotice(0), &mPeerIdLow, &mPeerIdHigh);
             mPeerNumber = ParseDecimalText(mReceiveData->mNumberText);
-            mScene->RequestAction(0xc4, 0);
+            mScene->RequestAction(0xc4, FALSE);
             SetWaiting();
             mTimer = 0xe10;
             break;
@@ -371,7 +371,7 @@ void RangerNetWireless::UpdateLinkParentConfirm() {
             mStep = 0x17;
             break;
         case 0x17:
-            mScene->RequestAction(0xbf, 0);
+            mScene->RequestAction(0xbf, FALSE);
             mStep = 0x19;
             break;
         case 8:
@@ -384,7 +384,7 @@ void RangerNetWireless::UpdateLinkParentConfirm() {
             }
             mStep = 9;
             mTimer = 0xe10;
-            mScene->RequestAction(0xc9, 0);
+            mScene->RequestAction(0xc9, FALSE);
             SetWaiting();
             break;
         case 9:
@@ -423,7 +423,7 @@ void RangerNetWireless::UpdateLinkParentSend() {
         case 0:
             mTimer = 0x1e;
             mStep = 1;
-            mScene->RequestAction(0xce, 0);
+            mScene->RequestAction(0xce, FALSE);
             SetWaiting();
             break;
         case 1: {
@@ -447,7 +447,7 @@ void RangerNetWireless::UpdateLinkParentSend() {
             mTimer = 0xe10;
             mStep = 4;
             mScene->StartResultSave();
-            mScene->RequestAction(0xd0, 0);
+            mScene->RequestAction(0xd0, FALSE);
             break;
         }
         case 4:
@@ -515,7 +515,7 @@ void RangerNetWireless::UpdateLinkParentSend() {
                 mStep = 0x16;
                 return;
             }
-            mScene->RequestAction(0xd4, 0);
+            mScene->RequestAction(0xd4, FALSE);
             mStep = 0xa;
             mTimer = 0x1e;
             mStep = 0xb;
@@ -523,12 +523,12 @@ void RangerNetWireless::UpdateLinkParentSend() {
         case 0x14:
             mTimer = 0x1e;
             mStep = 0x15;
-            mScene->RequestAction(0xd1, 0);
+            mScene->RequestAction(0xd1, FALSE);
             break;
         case 0x16:
             mTimer = 0x1e;
             mStep = 0x15;
-            mScene->RequestAction(0xd2, 0);
+            mScene->RequestAction(0xd2, FALSE);
             break;
         case 0x15:
             mStep = 0x17;
@@ -656,7 +656,7 @@ void RangerNetWireless::UpdateBroadcastScanState() {
             return;
         case 1:
             if (StartBeaconDownload(mBroadcastData, BroadcastReceiveCallback, (u32) mBroadcastWork) == 0) {
-                AbortBroadcastReceive(0);
+                AbortBroadcastReceive(FALSE);
                 return;
             }
             mStep = 3;
@@ -682,7 +682,7 @@ void RangerNetWireless::UpdateBroadcastScanState() {
                     return;
                 }
             }
-            AbortBroadcastReceive(0);
+            AbortBroadcastReceive(FALSE);
             return;
         case 0xb:
             mStep = 0xc;
@@ -727,15 +727,15 @@ void RangerNetWireless::UpdateBroadcastChooseState() {
                 mMissionIndex = 0xb;
             }
             mMissionFlags[mMissionIndex] = 1;
-            mScene->RequestAction(0x52, 0);
-            mScene->RequestAction(1, 1);
+            mScene->RequestAction(0x52, FALSE);
+            mScene->RequestAction(1, TRUE);
             mStep = 5;
             break;
         case 5:
             mStep = 0xa;
             break;
         case 0xa:
-            mScene->RequestAction(0x61, 0);
+            mScene->RequestAction(0x61, FALSE);
             SetState(WIRELESS_STATE_RECEIVE);
             break;
         case 0x14:
@@ -768,20 +768,20 @@ void RangerNetWireless::UpdateBroadcastReceiveState() {
                 break;
             }
             if (gBroadcastStatus.mY == BROADCAST_STATUS_ERROR || mReceiveTimer == 0) {
-                AbortBroadcastReceive(1);
+                AbortBroadcastReceive(TRUE);
                 break;
             }
             if (mWeakLinkShown != FALSE) {
                 if (GetLinkLevel() <= 1) {
                     break;
                 }
-                mScene->RequestAction(0x73, 0);
+                mScene->RequestAction(0x73, FALSE);
                 mWeakLinkShown = FALSE;
             } else {
                 if (GetLinkLevel() > 1) {
                     break;
                 }
-                mScene->RequestAction(0x74, 0);
+                mScene->RequestAction(0x74, FALSE);
                 mWeakLinkShown = TRUE;
             }
             break;
@@ -789,7 +789,7 @@ void RangerNetWireless::UpdateBroadcastReceiveState() {
             s32 state = gBroadcastStatus.mY;
             if (state == BROADCAST_STATUS_RECEIVED_END || state == BROADCAST_STATUS_ENDED) {
                 DecryptBeaconData(mBroadcastData, mBroadcastData);
-                mScene->RequestAction(0x62, 0);
+                mScene->RequestAction(0x62, FALSE);
                 SetState(WIRELESS_STATE_SAVE);
             }
             break;
@@ -843,14 +843,14 @@ void RangerNetWireless::UpdateBroadcastSaveState() {
             break;
         }
         case 0x19:
-            mScene->RequestAction(mMissionIndex + 0x63, 0);
+            mScene->RequestAction(mMissionIndex + 0x63, FALSE);
             SetState(WIRELESS_STATE_FINISHED);
             break;
         case 0x14:
             SetState(WIRELESS_STATE_FINISHED);
             break;
         case 0x13:
-            mScene->RequestAction(0x72, 0);
+            mScene->RequestAction(0x72, FALSE);
             break;
     }
 }
@@ -879,10 +879,10 @@ void BroadcastReceiveCallback(s32 event) {
     }
 }
 
-void RangerNetWireless::AbortBroadcastReceive(s32 wasReceiving) {
+void RangerNetWireless::AbortBroadcastReceive(BOOL wasReceiving) {
     StopBeaconDownload();
     mStep = 0x14;
-    mScene->RequestAction(wasReceiving != 0 ? 0x71 : 0x70, 0);
+    mScene->RequestAction(wasReceiving != 0 ? 0x71 : 0x70, FALSE);
 }
 
 BroadcastSearch::BroadcastSearch(CRangerNetScene *scene) {

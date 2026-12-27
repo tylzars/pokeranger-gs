@@ -22,7 +22,7 @@ class CCommuCaptureContext : public CCaptureContext {
 public:
     CCommuCaptureContext() : mCommuIcon(NULL), mTouchData(NULL), mUnused20C(0), mIsCapturing(FALSE), mUnused218(0) {}
     void RestartCapture();
-    void LoadCapture(struct CaptureParentSnapshot *a1, s32 a2);
+    void LoadCapture(struct CaptureParentSnapshot *a1, BOOL a2);
     void SetupMemberPlayers();
     BOOL UpdateOwnCommand();
     void AddMember(s32 a1);

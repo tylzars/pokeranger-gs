@@ -484,7 +484,7 @@ void CAnimatedTimeCounter::SetVisible(s32 visible) {
 }
 
 CButtonStamper::CButtonStamper(MenuManager *menuManager, s32 screen, s32 buttonId, s32 frameCount, s32 startScale,
-                               s32 width, s32 height, s32 isExtObj) {
+                               s32 width, s32 height, BOOL isExtObj) {
     mMenuManager = menuManager;
     mScreen = screen;
     mButtonId = buttonId;
@@ -547,11 +547,11 @@ void CButtonStamper::Reset() {
     mFrames = 0;
     if (mIsExtObj != FALSE) {
         mMenuManager->SetExtObjScale(mScreen, mButtonId, mStartScale, mStartScale);
-        mMenuManager->SetExtObjVisible(mScreen, mButtonId, 0);
+        mMenuManager->SetExtObjVisible(mScreen, mButtonId, FALSE);
         return;
     }
     mMenuManager->SetButtonScale(mScreen, mButtonId, mStartScale, mStartScale);
-    mMenuManager->SetButtonVisible(mScreen, mButtonId, 0);
+    mMenuManager->SetButtonVisible(mScreen, mButtonId, FALSE);
 }
 
 void CButtonStamper::Finish() {
@@ -566,9 +566,9 @@ void CButtonStamper::Finish() {
     menuManager = mMenuManager;
     screen = mScreen;
     if (mIsExtObj != FALSE) {
-        menuManager->SetExtObjVisible(screen, buttonId, 1);
+        menuManager->SetExtObjVisible(screen, buttonId, TRUE);
     } else {
-        menuManager->SetButtonVisible(screen, buttonId, 1);
+        menuManager->SetButtonVisible(screen, buttonId, TRUE);
     }
     mFrames = mFrameCount;
     Update();

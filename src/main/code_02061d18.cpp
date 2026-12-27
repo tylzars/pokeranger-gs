@@ -60,7 +60,7 @@
 #include "code_02085380.h"
 #include "gx_inlines.h"
 
-CMultiPlayMenuScene::CMultiPlayMenuScene(s32 usesFade) {
+CMultiPlayMenuScene::CMultiPlayMenuScene(BOOL usesFade) {
     mNextSceneId = -1;
     mIsClosing = FALSE;
     mIsResourceLoaded = FALSE;
@@ -348,7 +348,7 @@ void CMultiPlayMenuScene::SetDisplaySwap() {
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
 }
 
-void CRangerNetScene::SetUsesBlackFade(s32 isBlack) {
+void CRangerNetScene::SetUsesBlackFade(BOOL isBlack) {
     s32 fadeType;
 
     fadeType = isBlack != 0 ? MENU_FADE_BLACK : MENU_FADE_WHITE;

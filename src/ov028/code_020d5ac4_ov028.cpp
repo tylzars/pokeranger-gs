@@ -377,7 +377,7 @@ void CDemoLargeBmpMap::LoadView(s32 x, s32 y) {
     }
     blockY = top / 0x20;
     for (row = 0; row < 0x10; row++) {
-        LoadBlockRow(blockX, blockY + row, 1);
+        LoadBlockRow(blockX, blockY + row, TRUE);
     }
     mLoadedX = blockX << 5;
     mLoadedY = blockY << 5;
@@ -458,7 +458,7 @@ void CDemoLargeBmpMap::ScrollTo(s32 x, s32 y) {
         return;
     }
     loadedX = mLoadedX;
-    LoadBlockRow(loadedX / 0x20, edge / 0x20, 0);
+    LoadBlockRow(loadedX / 0x20, edge / 0x20, FALSE);
 }
 
 s32 CDemoLargeBmpMap::func_v2(s32 depth, struct Vec2 *view) {
@@ -503,7 +503,7 @@ void CDemoLargeBmpMap::func_v3(IDrawableListener *listener) {
 
 void CDemoLargeBmpMap::NopDemoLargeBmpMap() {}
 
-void CDemoLargeBmpMap::LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuffer *buffer, s32 isDirect) {
+void CDemoLargeBmpMap::LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuffer *buffer, BOOL isDirect) {
     s32 blockIndex = row * mWidthInBlocks + column;
     s32 entryIndex = blockIndex + 2;
     s32 columnSlot = column % 10;
@@ -580,7 +580,7 @@ void CDemoLargeBmpMap::LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuff
     }
 }
 
-void CDemoLargeBmpMap::LoadBlockRow(s32 column, s32 row, s32 isDirect) {
+void CDemoLargeBmpMap::LoadBlockRow(s32 column, s32 row, BOOL isDirect) {
     struct DemoLargeBmpMapHeader *header;
     s32 i;
     u32 width;

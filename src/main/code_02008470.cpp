@@ -381,7 +381,7 @@ void PaletteFiles::LoadPaletteFile(s32 index, s32 fileId) {
     SetCurrentHeap(heap);
 }
 
-void PaletteFiles::UploadRowByFileId(s32 isObj, s32 screen, s32 row, s32 fileId) {
+void PaletteFiles::UploadRowByFileId(BOOL isObj, s32 screen, s32 row, s32 fileId) {
     s32 index;
     CNCLRFile *file;
     s32 isLoaded;
@@ -403,7 +403,7 @@ BOOL PaletteFiles::IsReady() {
     return TRUE;
 }
 
-void PaletteFiles::UploadFileRow(s32 index, s32 isObj, s32 screen, s32 row) {
+void PaletteFiles::UploadFileRow(s32 index, BOOL isObj, s32 screen, s32 row) {
     CNCLRFile *file;
     s32 isLoaded;
     NNSG2dPaletteData *palette;

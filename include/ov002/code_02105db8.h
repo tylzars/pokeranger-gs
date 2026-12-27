@@ -30,7 +30,7 @@ public:
     CFieldUpperNormal();
     void SetMapPosition(s32 a1, s32 a2, s32 a3);
     void LoadIconFiles();
-    void SetupPartyRow(s32 a1, s32 a2, s32 a3);
+    void SetupPartyRow(s32 a1, s32 a2, BOOL a3);
     void QueueScreenCopies();
     void QueueAreaScreenCopy(s32 a1);
     void UpdateQuestMarkers();
@@ -58,7 +58,7 @@ public:
     void ShowAreaNamesAndMarker();
     void PlaceAreaMarker();
     s32 GetMapScale();
-    void SetPlayerIconVisible(s32 b);
+    void SetPlayerIconVisible(BOOL b);
 
     /* 0008 */ MenuManager mMenuManager;
     /* 2390 */ struct BgFiles mUnk_2390;

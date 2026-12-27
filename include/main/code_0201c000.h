@@ -27,7 +27,7 @@ public:
     void LoadYesNoButton();
     void LoadReleaseButton();
     void SetName(s32 a1, s32 a2);
-    void StartMessage(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    void StartMessage(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, BOOL a6, s32 a7, BOOL a8);
     BOOL IsMessageActive();
     void CloseMessageWindow();
     s32 UpdateChoice();

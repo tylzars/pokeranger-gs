@@ -156,7 +156,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 3;
             break;
         case 3:
-            mPokemonActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mPokemonActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mPokemonActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mPokemonActor->SetData(mActorData, NULL);
             mPokemonActor->func_ov002_020e71a8_inline(mShadowScale);
@@ -246,7 +246,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->SetAnim(1, 0);
             mState = 9;
             gMessageWindow.SetMessageParam(0, mStreamIndex);
-            gMessageWindow.StartMessage(0x100010e, 25, 0, 1, 0, 1, 1, 0);
+            gMessageWindow.StartMessage(0x100010e, 25, 0, 1, 0, TRUE, 1, FALSE);
             break;
         case 9:
             if (gMessageWindow.IsMessageActive() != 0) {

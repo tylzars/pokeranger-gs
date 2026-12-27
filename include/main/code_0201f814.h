@@ -95,7 +95,7 @@ public:
     void AddPointsToLine(StrokePointList *a1, s32 a2, s32 a3);
     s32 PickPattern(Unk0201fd68E **a1, s32 *a2);
     void SetLineData(s32 a1);
-    void ShowStartMarker(s32 a1);
+    void ShowStartMarker(BOOL a1);
     void InitRecognition();
     void ReleaseRecognition();
     BOOL SendJob(Unk0201fd68D *a1);

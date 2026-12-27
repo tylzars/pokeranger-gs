@@ -62,9 +62,9 @@ void TwoButtonPrompt::Update() {
             CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
             if (mTouchedIndex == 3) {
                 if (padKey->func_ov016_020d0b0c_inline(1)) {
-                    Choose(1);
+                    Choose(TRUE);
                 } else if (padKey->func_ov016_020d0b0c_inline(2)) {
-                    Choose(0);
+                    Choose(FALSE);
                 } else if (touchPanel->mPressed != 0) {
                     s32 touchX = touchPanel->mX;
                     s32 touchY = touchPanel->mY;
@@ -80,9 +80,9 @@ void TwoButtonPrompt::Update() {
                 s32 touchY = touchPanel->mY;
                 s32 touchX = touchPanel->mX;
                 if (mTouchedIndex == 0 && mFirstButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
-                    Choose(1);
+                    Choose(TRUE);
                 } else if (mTouchedIndex == 1 && mSecondButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
-                    Choose(0);
+                    Choose(FALSE);
                 } else {
                     mTouchedIndex = 3;
                     mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 0);
@@ -124,7 +124,7 @@ void TwoButtonPrompt::SetState(s32 state) {
     mStateFrames = 0;
 }
 
-void TwoButtonPrompt::Choose(s32 isFirst) {
+void TwoButtonPrompt::Choose(BOOL isFirst) {
     if (isFirst != 0) {
         mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
         mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x100, mSecondButtonY, 0xa);

@@ -57,7 +57,7 @@ extern BOOL gRestoresPartnerList;
 
 extern BOOL gRestoresPartnerList;
 
-CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(1) {}
+CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(TRUE) {}
 
 CMultiPlayModeSelectScene::~CMultiPlayModeSelectScene() {}
 
@@ -77,11 +77,11 @@ void CMultiPlayModeSelectScene::LoadMenuResource() {
     self->mMenuManager.SetButtonPriority(0, 1, 3);
     self->mMenuManager.SetButtonPriority(0, 2, 3);
     self->mMenuManager.InitLabelTextBox(0, 4, 0, 0x1000115, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 4, self->mMessages->GetMessage(0x1000111, 3), 0x30, 0, 3, 1, 0);
+    self->mMenuManager.PrintLabelText(0, 4, self->mMessages->GetMessage(0x1000111, 3), 0x30, 0, 3, 1, FALSE);
     self->mMenuManager.InitLabelTextBox(0, 5, 1, 0x1000115, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 5, self->mMessages->GetMessage(0x1000111, 4), 0x30, 0, 3, 1, 0);
+    self->mMenuManager.PrintLabelText(0, 5, self->mMessages->GetMessage(0x1000111, 4), 0x30, 0, 3, 1, FALSE);
     self->mMenuManager.InitLabelTextBox(0, 6, 2, 0x1000115, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 6, self->mMessages->GetMessage(0x1000111, 2), 0, 0, 0xb, 0, 0);
+    self->mMenuManager.PrintLabelText(0, 6, self->mMessages->GetMessage(0x1000111, 2), 0, 0, 0xb, 0, FALSE);
     self->mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
 }
 

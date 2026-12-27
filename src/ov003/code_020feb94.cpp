@@ -168,7 +168,7 @@ void CCommuCaptureContext::SetupAsJoiner() {
     LoadCapture(GetParentInfo(), FALSE);
 }
 
-void CCommuCaptureContext::LoadCapture(struct CaptureParentSnapshot *info, s32 isHost) {
+void CCommuCaptureContext::LoadCapture(struct CaptureParentSnapshot *info, BOOL isHost) {
     s32 i;
     u32 index;
     CCapturePokemonState *unused;
@@ -410,7 +410,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
             AdvanceUnusedState();
             AddJoinedMembers();
             RestartCapture();
-            SetLocalCommand(ownAid, 7, 0);
+            SetLocalCommand(ownAid, 7, FALSE);
             return FALSE;
         case 7:
             AddJoinedMembers();
@@ -419,7 +419,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
             StoreParentInfo();
             mUnk_44 = 1;
             mIsPaused = FALSE;
-            SetLocalCommand(ownAid, 9, 0);
+            SetLocalCommand(ownAid, 9, FALSE);
             mIsCapturing = TRUE;
             break;
         case 9:
@@ -444,7 +444,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
                         }
                     }
                     if (playerMask == (u8) ((ownCommand->mArg & 0xff00) >> 8)) {
-                        SetLocalCommand(ownAid, 0xc, 0);
+                        SetLocalCommand(ownAid, 0xc, FALSE);
                     }
                 } break;
             }
@@ -457,7 +457,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
                 SetupAsJoiner();
             }
             RestartCapture();
-            SetLocalCommand(ownAid, 0xa, 1);
+            SetLocalCommand(ownAid, 0xa, TRUE);
             mUnk_44 = 1;
             mIsPaused = FALSE;
             break;
@@ -506,7 +506,7 @@ void CCommuCaptureContext::AddMember(s32 memberIndex) {
     SetMemberKind(memberIndex, view->mVtable->mUnk_74(view));
     GetCommuDataManagerOtherTwin(this);
     ownView = (CommuDataManagerView *) GetCommuDataManagerOtherTwin(this);
-    SetLocalCommand(ownView->mVtable->mUnk_74(ownView), 6, 0);
+    SetLocalCommand(ownView->mVtable->mUnk_74(ownView), 6, FALSE);
     mIsCapturing = FALSE;
 }
 

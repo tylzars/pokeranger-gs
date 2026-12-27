@@ -22,8 +22,8 @@ struct SkyAreaTrigger {
     SkyAreaTrigger();
     ~SkyAreaTrigger();
     s32 Update(class CSkyContext *a1, Vec2 *a2);
-    void SetupRect(s32 a1, RectS32 a2, s32 a3, s32 a4);
-    void SetupCircle(s32 a1, Vec3 a2, s32 a3, s32 a4);
+    void SetupRect(s32 a1, RectS32 a2, BOOL a3, s32 a4);
+    void SetupCircle(s32 a1, Vec3 a2, BOOL a3, s32 a4);
     void SetupMessage(s32 a1, s32 a2, s32 a3);
 
     /* 000 */ s32 mX;
@@ -55,8 +55,8 @@ struct SkyAreaTriggerList {
     void Release();
     void ReleaseWrapper();
     void Update(CSkyContext *a1);
-    s32 AddRect(s32 a1, RectS32 a2, s32 a3, s32 a4);
-    s32 AddCircle(s32 a1, Vec3 a2, s32 a3, s32 a4);
+    s32 AddRect(s32 a1, RectS32 a2, BOOL a3, s32 a4);
+    s32 AddCircle(s32 a1, Vec3 a2, BOOL a3, s32 a4);
     s32 AddMessage(s32 a1, s32 a2, s32 a3);
 
     /* 0 */ s32 mCount;

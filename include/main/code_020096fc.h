@@ -73,7 +73,7 @@ struct TexturePool {
     TexturePool();
     ~TexturePool();
     BOOL DeleteTexture(class CTextureBase *a1);
-    CTextureVramBlock *CreateVramBlock(s32 a1, s32 a2, s32 a3);
+    CTextureVramBlock *CreateVramBlock(s32 a1, s32 a2, BOOL a3);
     void NopWalkBlocks();
     void FreeTextureVram(class CTextureBase *a1);
     void SetupTextureVram(CTextureBase *a1, s32 a2, s32 a3, s32 a4);
@@ -82,7 +82,7 @@ struct TexturePool {
     void DeleteRampTexture();
     void Release();
     class CTexture *CreateTexture(NNSG2dCharacterData *a1, s32 a2, s32 a3);
-    class CTexture1D *CreateTexture1D(NNSG2dCharacterData *a1, s32 a2, s32 a3);
+    class CTexture1D *CreateTexture1D(NNSG2dCharacterData *a1, s32 a2, BOOL a3);
     void *AllocSlot(s32 a1, s32 a2, s32 a3);
     /* 0 */ struct TexturePoolBlock *mFirstBlock;
     /* 4 */ struct TexturePoolBlock *mBlocks;
@@ -100,7 +100,7 @@ struct PalettePool {
     void Init(s32 a1);
     void DeleteWhitePalette();
     void Release();
-    struct TexturePalette *CreatePalette(NNSG2dPaletteData *a1, s32 a2);
+    struct TexturePalette *CreatePalette(NNSG2dPaletteData *a1, BOOL a2);
     /* 0 */ struct PalettePoolBlock *mFirstBlock;
     /* 4 */ struct PalettePoolBlock *mBlocks;
     /* 8 */ u32 mUsedBlockMask;

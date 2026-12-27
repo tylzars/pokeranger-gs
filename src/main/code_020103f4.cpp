@@ -584,7 +584,7 @@ void CActor::CDrawImp::SetupTexture(u32 a1, CTextureVramBlock *vramBlock) {
         mOwnsTexture = 0;
         return;
     }
-    mVramBlock = (pool->CreateVramBlock(size, 0, 1));
+    mVramBlock = (pool->CreateVramBlock(size, 0, TRUE));
     mOwnsTexture = 1;
 }
 

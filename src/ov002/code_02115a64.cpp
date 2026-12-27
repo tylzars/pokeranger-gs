@@ -86,7 +86,7 @@ s32 CCommuWaitingRoomState::UpdateWalk(CCommuWaitingRoomContext *context, CCommu
         player->StopMoving();
         if (aid) {
             mState = COMMU_ROOM_STATE_WAIT_START;
-            messageWindow->StartMessage(0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
+            messageWindow->StartMessage(0x1000112, 0xa, 0, 1, 1, TRUE, 1, FALSE);
             return 0;
         }
     }
@@ -97,7 +97,7 @@ s32 CCommuWaitingRoomState::UpdateWalk(CCommuWaitingRoomContext *context, CCommu
                 mState = COMMU_ROOM_STATE_START_CHOICE;
                 mConnectedMask = dataManager->GetConnectedMask();
                 *isStartRequested = TRUE;
-                messageWindow->StartMessage(0x1000112, 9, 0, 1, 1, 1, 1, 0);
+                messageWindow->StartMessage(0x1000112, 9, 0, 1, 1, TRUE, 1, FALSE);
             }
             return 0;
         }
@@ -247,7 +247,7 @@ BOOL CCommuWaitingRoomState::CheckConnectionLost(CCommuDataManager *dataManager)
     }
     if (isLost != FALSE) {
         gMessageWindow.CloseMessageWindow();
-        gMessageWindow.StartMessage(0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
+        gMessageWindow.StartMessage(0x1000112, 0x17, 0, 1, 1, TRUE, 1, FALSE);
         mState = COMMU_ROOM_STATE_ERROR_MESSAGE;
         return TRUE;
     }

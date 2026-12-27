@@ -91,10 +91,10 @@ void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
     }
     if (context->mMapKind == 1 ||
         (context->GetPlayer(-1)->mRideKind == 2 && gSaveData.GetSaveValue_inline()->mUnk_00_7 != 0)) {
-        context->SetScriptFunction("sGameOverSea", 1, 0);
+        context->SetScriptFunction("sGameOverSea", TRUE, 0);
     } else {
         context->GetPlayer(-1)->ApplyPlayerData();
-        context->SetScriptFunction("sGameOver", 1, 1);
+        context->SetScriptFunction("sGameOver", TRUE, 1);
     }
     context->mNextStateId = 7;
     context->mNextStateArg = 0;

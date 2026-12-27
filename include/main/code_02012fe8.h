@@ -18,7 +18,7 @@ struct Unk02013568Y;
 struct Unk020136c4;
 
 s32 BuildCellCommandList(struct NNSG2dCellDataWithBR *cell, CTextureBase *texture, struct TexturePalette *palette,
-                         struct CommandListBuffer *list, s32 usesCharTransfers, s32 *oamStartWord);
+                         struct CommandListBuffer *list, BOOL usesCharTransfers, s32 *oamStartWord);
 
 struct Unk02013568Y {
     /* 0 */ s32 pad_00[3];
@@ -27,4 +27,4 @@ struct Unk02013568Y {
 
 #include "fx_sincos.h"
 
-s32 MeasureCellCommandList(s32 oamCount, s32 hasTexture, s32 omitsPalette);
+s32 MeasureCellCommandList(s32 oamCount, BOOL hasTexture, s32 omitsPalette);

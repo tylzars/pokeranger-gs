@@ -49,7 +49,7 @@ BOOL CommuChunkTransfer::Update() {
     switch (mState) {
         case CHUNK_TRANSFER_WAIT:
             if (gCommuDataManager->GetPlayerMode(aid) != 6) {
-                SetLocalCommand(aid, 0, 0);
+                SetLocalCommand(aid, 0, FALSE);
                 SetRequest(6, 0);
                 SetRequestArg(mTransferId);
                 break;

@@ -28,7 +28,7 @@ public:
         return (CCapturePokemon *) it->Next();
     }
 
-    class CCapturePokemon *AddActor(CActor *a1, s32 a2) {
+    class CCapturePokemon *AddActor(CActor *a1, BOOL a2) {
         return (class CCapturePokemon *) CActorManage::AddActor(a1, a2);
     }
     class CCapturePokemon *GetActor(u32 a1) {

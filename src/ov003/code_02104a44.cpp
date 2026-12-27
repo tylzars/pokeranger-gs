@@ -300,17 +300,17 @@ s32 SetSkyMessageNameSyscall(Vec2 *args) {
 }
 
 s32 StartSkyBottomMessageSyscall(UnkS32x7 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartSkyBottomMessageTwinSyscall(UnkS32x7 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 1, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 1, TRUE, 1, FALSE);
     return 0;
 }
 
 s32 StartSkyBottomMessageOtherTwinSyscall(UnkS32x7 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 2, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 2, TRUE, 1, FALSE);
     return 0;
 }
 
@@ -321,7 +321,7 @@ s32 StartSkyEnemyMessageSyscall(UnkS32x7 *args) {
     if (enemy != NULL) {
         enemy->mDrawImp.SetOutline(0x3f9);
     }
-    gMessageWindow.StartMessage(args->mUnk_04, args->mUnk_08, args->mUnk_0c, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_04, args->mUnk_08, args->mUnk_0c, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
