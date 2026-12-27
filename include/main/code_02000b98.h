@@ -185,11 +185,11 @@ class CHeap {
 public:
     CHeap();
     ~CHeap();
-    s32 Release();
+    BOOL Release();
     virtual s32 Create(u8 *a1, s32 a2);
     virtual void *Alloc(s32 a1, s32 a2);
-    s32 Free(void *a1);
-    s32 Contains(void *a1);
+    BOOL Free(void *a1);
+    BOOL Contains(void *a1);
     s32 func_02000eb0();
     s32 GetFreeSize();
     s32 SetGroupId(s32 a1);
@@ -220,14 +220,14 @@ struct HeapSet {
         mHeaps[0] = &mFirstHeap;
     }
     ~HeapSet() {}
-    s32 SetCurrent(s32 a1);
-    s32 ReleaseHeap(s32 a1);
-    s32 CreateHeap(s32 a1, s32 a2, s32 a3);
+    BOOL SetCurrent(s32 a1);
+    BOOL ReleaseHeap(s32 a1);
+    BOOL CreateHeap(s32 a1, s32 a2, s32 a3);
     s32 func_02001068();
     s32 GetFreeSize(s32 a1);
     CHeap *GetHeap(s32 a1);
     void *Alloc(s32 a1, s32 a2);
-    s32 Free(void *a1);
+    BOOL Free(void *a1);
     void SetHeap(s32 a1, class CHeap *a2);
     void *AllocFromHeap(s32 a1, s32 a2, s32 a3);
 

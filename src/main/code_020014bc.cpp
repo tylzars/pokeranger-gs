@@ -249,7 +249,7 @@ void CTouchPanelDirect::StartAutoSampling() {
     mIsAutoSampling = 1;
 }
 
-s32 CTouchPanelDirect::StopAutoSampling() {
+BOOL CTouchPanelDirect::StopAutoSampling() {
     if (mIsAutoSampling == 1) {
         TP_RequestAutoSamplingStopAsync();
         TP_WaitBusy(4);

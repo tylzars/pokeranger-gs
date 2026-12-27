@@ -46,7 +46,7 @@ s32 CHeap::Create(u8 *buffer, s32 size) {
     return 1;
 }
 
-s32 CHeap::Release() {
+BOOL CHeap::Release() {
     NNSiFndHeapHead *heap;
 
     heap = mHeapHandle;
@@ -69,7 +69,7 @@ void *CHeap::Alloc(s32 size, s32 alignment) {
     return NNS_FndAllocFromExpHeapEx(heap, size, alignment);
 }
 
-s32 CHeap::Free(void *block) {
+BOOL CHeap::Free(void *block) {
     if (Contains(block) == 0) {
         return FALSE;
     }
@@ -77,7 +77,7 @@ s32 CHeap::Free(void *block) {
     return TRUE;
 }
 
-s32 CHeap::Contains(void *block) {
+BOOL CHeap::Contains(void *block) {
     NNSiFndHeapHead *heap;
 
     heap = mHeapHandle;
@@ -115,7 +115,7 @@ void *HeapSet::Alloc(s32 size, s32 alignment) {
     return AllocFromHeap(mCurrentIndex, size, alignment);
 }
 
-s32 HeapSet::Free(void *block) {
+BOOL HeapSet::Free(void *block) {
     CHeap *heap;
     BOOL hasHeap;
     s32 i;
@@ -137,7 +137,7 @@ s32 HeapSet::Free(void *block) {
     return FALSE;
 }
 
-s32 HeapSet::CreateHeap(s32 index, s32 buffer, s32 size) {
+BOOL HeapSet::CreateHeap(s32 index, s32 buffer, s32 size) {
     CHeap *heap;
 
     heap = GetHeap(index);
@@ -147,7 +147,7 @@ s32 HeapSet::CreateHeap(s32 index, s32 buffer, s32 size) {
     return heap->Create((u8 *) buffer, size);
 }
 
-s32 HeapSet::ReleaseHeap(s32 index) {
+BOOL HeapSet::ReleaseHeap(s32 index) {
     CHeap *heap;
 
     heap = GetHeap(index);
@@ -169,7 +169,7 @@ void *HeapSet::AllocFromHeap(s32 index, s32 size, s32 alignment) {
     return block;
 }
 
-s32 HeapSet::SetCurrent(s32 index) {
+BOOL HeapSet::SetCurrent(s32 index) {
     if (index >= 0 && index < 4) {
         mCurrentIndex = index;
         return TRUE;

@@ -188,7 +188,7 @@ class CTouchPanelDirect : public CTouchPanel {
 public:
     CTouchPanelDirect();
     void StartAutoSampling();
-    s32 StopAutoSampling();
+    BOOL StopAutoSampling();
     virtual ~CTouchPanelDirect();
     virtual s32 ReadSample(TPData *a1);
 
@@ -246,14 +246,14 @@ public:
     void Init();
     void CloseArchive(s32 a1);
     void CancelAllLoads();
-    s32 SetAsync(s32 a1, const char *file, s32 line, const char *function);
-    s32 AdvanceRequest(LoadRequest *a1);
-    s32 StartLoadThread();
-    s32 CancelRequest(LoadRequest *a1);
-    s32 OpenArchive(u32 a1, char *a2, s32 a3);
+    BOOL SetAsync(s32 a1, const char *file, s32 line, const char *function);
+    BOOL AdvanceRequest(LoadRequest *a1);
+    BOOL StartLoadThread();
+    BOOL CancelRequest(LoadRequest *a1);
+    BOOL OpenArchive(u32 a1, char *a2, s32 a3);
     void CancelLoad(class CBinaryFile *a1);
     s32 GetEntrySize(s32 a1);
-    s32 LoadNow(class CBinaryFile *a1, u32 a2, void *a3, s32 a4);
+    BOOL LoadNow(class CBinaryFile *a1, u32 a2, void *a3, s32 a4);
     s32 ReadOnThread(FSFile *a1, void *a2, s32 a3);
 
     /* 0004 */ s32 mHasArchive;

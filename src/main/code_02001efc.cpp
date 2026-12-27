@@ -117,7 +117,7 @@ void CBinaryFileLoadManage::Init() {
     MIi_CpuClearFast(0, &mArchives[0], 0x3c0);
 }
 
-s32 CBinaryFileLoadManage::OpenArchive(u32 slot, char *path, s32 loadTable) {
+BOOL CBinaryFileLoadManage::OpenArchive(u32 slot, char *path, s32 loadTable) {
     s32 hasRequests;
     struct AcfArchive *archive;
     s32 tableSize;
@@ -171,7 +171,7 @@ void CBinaryFileLoadManage::CloseAllArchives() {
 
 CBinaryFileLoadManage *gBinaryFileLoadManage;
 
-s32 CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer, s32 flags) {
+BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer, s32 flags) {
     s32 slot;
     u32 index;
     struct AcfArchive *archive;
@@ -385,7 +385,7 @@ void CBinaryFileLoadManage::CancelAllLoads() {
     } while (index != mQueueWriteIndex);
 }
 
-s32 CBinaryFileLoadManage::SetAsync(s32 async, const char *file, s32 line, const char *function) {
+BOOL CBinaryFileLoadManage::SetAsync(s32 async, const char *file, s32 line, const char *function) {
     s32 hasRequests;
 
     if (async == 0) {
@@ -424,7 +424,7 @@ s32 CBinaryFileLoadManage::ReadOnThread(FSFile *file, void *dest, s32 size) {
     return args.mReadResult;
 }
 
-s32 CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
+BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
     s32 state;
     struct AcfArchive *archive;
     s32 nextState;
@@ -518,7 +518,7 @@ s32 CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
     return FALSE;
 }
 
-s32 CBinaryFileLoadManage::CancelRequest(LoadRequest *request) {
+BOOL CBinaryFileLoadManage::CancelRequest(LoadRequest *request) {
     CBinaryFile *file;
     s32 state;
 
@@ -560,7 +560,7 @@ s32 CBinaryFileLoadManage::AdvanceQueue() {
     return mQueueReadIndex == mQueueWriteIndex;
 }
 
-s32 CBinaryFileLoadManage::StartLoadThread() {
+BOOL CBinaryFileLoadManage::StartLoadThread() {
     if (mQueueReadIndex != mQueueWriteIndex && OS_IsThreadTerminated(&mLoadThread) != 0) {
         OS_CreateThread(&mLoadThread, (void (*)(void *)) BinaryFileLoadThread, this, mLoadThreadStack + 0x2000, 0x2000,
                         0x18);
