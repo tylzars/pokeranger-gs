@@ -731,7 +731,7 @@ void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
             if (func_ov002_020dea6c(mUnk_7a8) == 1) {
                 return;
             }
-            if (mUnk_74 > 0 && mUnk_7ac != (CFieldTargetObject *) a2) {
+            if (mUnk_74 > 0 && mUnk_7ac != a2) {
                 return;
             }
             v3 = mUnk_7a8->mUnk_838;

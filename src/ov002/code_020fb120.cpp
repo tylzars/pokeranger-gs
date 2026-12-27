@@ -583,7 +583,7 @@ void CFieldWildPokemon::func_ov002_020fbddc(s32 a1) {
             }
             mUnk_bc8 = mUnk_838->mUnk_28;
             mUnk_bc5 = 7;
-            mUnk_f0.func_02013d90((s32) ((((s64) (mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc) * 0x199) + 0x800) >> 12),
+            mUnk_f0.func_02013d90(FX_Mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, 0x199),
                                   mUnk_bc8, 0);
             mUnk_b0.func_020139a0(&to, mUnk_bc8);
             s32 k = mUnk_838->mUnk_24;
@@ -1095,7 +1095,7 @@ void CFieldWildPokemon::func_ov002_020fce4c(s32 a1) {
             v5 = mUnk_bc8;
             v6 = v5 / 2;
             v7 = v6 * v6 * 0x1000;
-            mUnk_f0.func_02013d90((s32) ((((s64) v7 * 0x199) + 0x800) >> 12), v5, 0);
+            mUnk_f0.func_02013d90(FX_Mul(v7, 0x199), v5, 0);
             v8 = mUnk_bac.mUnk_00;
             sp0.mUnk_04 = mUnk_bac.mUnk_04;
             sp0.mUnk_00 = v8;

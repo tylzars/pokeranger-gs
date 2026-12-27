@@ -1,3 +1,4 @@
+#include "fx_mtx44.h"
 #include "unk_plain_types.h"
 #include "ov002/code_020f09e0.h"
 #include "main/code_0200910c.h"
@@ -36,7 +37,7 @@ void CFieldTargetObjectStayRock::func_v49(CFieldContext *a1, CCommuDataManager *
     v2 = v1->func_v11();
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
-    sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
+    sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mUnk_0d != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                 : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
         return;
@@ -90,7 +91,7 @@ void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, CCommuData
     v2 = v1->func_v11();
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
-    sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
+    sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mUnk_0d != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                 : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
         return;
@@ -118,7 +119,7 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuData
     v2 = v1->func_v11();
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
-    sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
+    sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mUnk_0d != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                 : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
         return;

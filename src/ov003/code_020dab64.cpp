@@ -562,7 +562,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                     sp18.mUnk_08 = v9->mUnk_220;
                     if (i == 3) {
                         sp18.mUnk_04 -= 0x56000;
-                        sp18.mUnk_04 += (s32) ((((s64) v9->mUnk_148.mUnk_18 * 0x50000) + 0x800) >> 12);
+                        sp18.mUnk_04 += FX_Mul(v9->mUnk_148.mUnk_18, 0x50000);
                     }
                     s32 hit = v2->func_ov003_020f3c80(&sp18);
                     if (hit != 0) {

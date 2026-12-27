@@ -1,3 +1,4 @@
+#include "fx_mtx44.h"
 #include "unk_plain_types.h"
 #include "ov003/code_020e6dfc.h"
 #include "ov003/code_020e71e0.h"
@@ -600,7 +601,7 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
     if (scale > 0x1800) {
         scale = 0x1800;
     }
-    mUnk_08 = (total * 0x8) * (s32) ((((s64) scale * 0x2800) + 0x800) >> 12) >> 0xc;
+    mUnk_08 = (total * 0x8) * FX_Mul(scale, 0x2800) >> 0xc;
 }
 
 void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
@@ -650,7 +651,7 @@ void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
     if (v13 > 0x1800) {
         v13 = 0x1800;
     }
-    mUnk_08 = (v9 * 0x8) * (s32) ((((s64) v13 * 0x2800) + 0x800) >> 12) >> 0xc;
+    mUnk_08 = (v9 * 0x8) * FX_Mul(v13, 0x2800) >> 0xc;
     mUnk_cc.func_ov003_020e7bac(sp8, mUnk_18);
     mUnk_00 = 2;
     mUnk_04 = 0xa0;

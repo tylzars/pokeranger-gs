@@ -504,7 +504,7 @@ s32 CSkyPlayer::func_ov003_0210c9dc() {
     v2 = (u16) mUnk_262 >> 4 << 1;
     v3 = mUnk_25c;
     mUnk_280.x = mUnk_280.x - FX_Mul(v3, FX_SinCosTable_[v2]);
-    mUnk_280.z = mUnk_280.z - (s32) ((((s64) v3 * (FX_SinCosTable_[v2 + 1])) + 0x800) >> 12);
+    mUnk_280.z = mUnk_280.z - FX_Mul(v3, FX_SinCosTable_[v2 + 1]);
     v7 = mUnk_280.x;
     v8 = v1 - 0x1100000;
     if (v7 < v8) {

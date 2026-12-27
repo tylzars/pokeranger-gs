@@ -390,8 +390,8 @@ void CFieldActor::func_v3() {
                 y = mUnk_7c8;
             } else {
                 s32 d = 0x100000 - h;
-                x = (s32) (((s64) FX_Mul(mUnk_7c4, d) << 0xc) / 0xe0000);
-                y = (s32) (((s64) FX_Mul(mUnk_7c8, d) << 0xc) / 0xe0000);
+                x = (((s64) FX_Mul(mUnk_7c4, d) << 0xc) / 0xe0000);
+                y = (((s64) FX_Mul(mUnk_7c8, d) << 0xc) / 0xe0000);
             }
             mUnk_5e0.mUnk_148.mUnk_18 = x;
             mUnk_5e0.mUnk_148.mUnk_1c = y;
