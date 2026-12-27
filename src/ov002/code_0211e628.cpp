@@ -95,7 +95,7 @@ struct Unkov002_0211e6b8 {
 s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     CFieldPokemon *v1 = a0->mUnk_00;
     CActor *target = func_ov002_0211da90(a0->mUnk_04);
-    Unk020031ac *pos = (Unk020031ac *) &v1->mUnk_7f4;
+    Unk020031ac *pos = &v1->mUnk_7f4;
     Unk020031ac *to = target->func_v11();
     s32 dist = func_02003108(to->mUnk_00 - pos->mUnk_00, to->mUnk_04 - pos->mUnk_04);
     return dist < v1->mUnk_838->mUnk_16 << 0xc;
@@ -166,12 +166,12 @@ s32 func_ov002_0211e80c(struct Unkov002_0211e80c *a0) {
 
     v1 = a0->mUnk_00;
     v3 = a0->mUnk_04;
-    Unk020031ac *pos = (Unk020031ac *) &v1->mUnk_7f4;
+    Unk020031ac *pos = &v1->mUnk_7f4;
     v1->func_v5(2, 0);
     v1->func_02010a04(1, 0);
     v1->func_v12(pos, v3);
-    v1->mUnk_bac = pos->mUnk_00;
-    v1->mUnk_bb0 = pos->mUnk_04;
+    v1->mUnk_bac.mUnk_00 = pos->mUnk_00;
+    v1->mUnk_bac.mUnk_04 = pos->mUnk_04;
     v1->mUnk_80c = 2;
     v1->func_v48(2);
     return 0;

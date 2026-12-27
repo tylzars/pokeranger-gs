@@ -84,8 +84,8 @@ CFieldNpc::CFieldNpc() {
     mUnk_7fe = -0x1e;
     mUnk_800 = 0x1c;
     mUnk_802 = 0x28;
-    mUnk_7f4 = 0;
-    mUnk_7f8 = 0;
+    mUnk_7f4.mUnk_00 = 0;
+    mUnk_7f4.mUnk_04 = 0;
     mUnk_804 = 0x8000;
     mUnk_808.mUnk_04 = this;
     mUnk_808.mUnk_0c = 0x6000;
@@ -99,8 +99,8 @@ void CFieldNpc::func_v4() {
     mUnk_7fe = -0x1e;
     mUnk_800 = 0x1c;
     mUnk_802 = 0x28;
-    mUnk_7f4 = 0;
-    mUnk_7f8 = 0;
+    mUnk_7f4.mUnk_00 = 0;
+    mUnk_7f4.mUnk_04 = 0;
     mUnk_804 = 0x8000;
     mUnk_808.mUnk_0c = 0x6000;
     mUnk_7dc |= 0x80;

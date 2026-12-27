@@ -207,8 +207,8 @@ void CFieldActor::func_v2(s32 a1) {
     v6 = data_ov002_021260e0;
     switch (mUnk_7e0) {
         case 1:
-            if ((mUnk_134 > 0 && func_v11()->mUnk_00 - *(s32 *) ((u8 *) this + 0x7e4) >= 0x60000) ||
-                (mUnk_134 < 0 && *(s32 *) ((u8 *) this + 0x7e4) - func_v11()->mUnk_00 >= 0x60000)) {
+            if ((mUnk_134.mUnk_00 > 0 && func_v11()->mUnk_00 - *(s32 *) ((u8 *) this + 0x7e4) >= 0x60000) ||
+                (mUnk_134.mUnk_00 < 0 && *(s32 *) ((u8 *) this + 0x7e4) - func_v11()->mUnk_00 >= 0x60000)) {
                 mUnk_f0.func_02013d90(0x40000, 0x20, 0x40000);
                 func_v23();
                 mUnk_7e0 = 2;

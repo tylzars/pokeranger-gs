@@ -804,9 +804,9 @@ void CReleaseScene::func_ov002_021180a8() {
         } else {
             switch (mUnk_2534[i]) {
                 case 1: {
-                    if ((mUnk_25fc[i].mUnk_00->mUnk_134 > 0 &&
+                    if ((mUnk_25fc[i].mUnk_00->mUnk_134.mUnk_00 > 0 &&
                          mUnk_25fc[i].mUnk_00->func_v11()->mUnk_00 - mUnk_2574.mUnk_00 >= 0x60000) ||
-                        (mUnk_25fc[i].mUnk_00->mUnk_134 < 0 &&
+                        (mUnk_25fc[i].mUnk_00->mUnk_134.mUnk_00 < 0 &&
                          mUnk_2574.mUnk_00 - mUnk_25fc[i].mUnk_00->func_v11()->mUnk_00 >= 0x60000)) {
                         mUnk_25fc[i].mUnk_00->mUnk_f0.func_02013d90(0x40000, 0x20, 0x40000);
                         mUnk_2534[i] = 2;

@@ -216,9 +216,9 @@ s32 CFieldFollowTrail::func_ov002_020ec788() {
 
     v1 = mUnk_108;
     v2 = 1;
-    v3 = v1->mUnk_134;
+    v3 = v1->mUnk_134.mUnk_00;
     if (v3 == 0) {
-        v4 = v1->mUnk_138;
+        v4 = v1->mUnk_134.mUnk_04;
         if (v4 == 0) {
             v2 = 0;
         }

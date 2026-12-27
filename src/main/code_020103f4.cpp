@@ -64,9 +64,9 @@ void CActor::func_v2(s32 a1) {
     v3 = mUnk_b0.mUnk_04.mUnk_04 - w.mUnk_04;
     if (v4 != 0 || v3 != 0) {
         v5 = FX_Atan2Idx(v3, v4);
-        mUnk_134 = ((s16 *) &FX_SinCosTable_)[(v5 >> 4 << 1) + 1];
+        mUnk_134.mUnk_00 = ((s16 *) &FX_SinCosTable_)[(v5 >> 4 << 1) + 1];
         v6 = ((s16 *) &FX_SinCosTable_)[v5 >> 4 << 1];
-        mUnk_138 = v6;
+        mUnk_134.mUnk_04 = v6;
         if (mUnk_120 == 1) {
             v7 = mUnk_124;
             if (v5 != v7) {
@@ -90,7 +90,7 @@ void CActor::func_v2(s32 a1) {
             }
         }
     } else {
-        mUnk_134 = mUnk_138 = 0;
+        mUnk_134.mUnk_00 = mUnk_134.mUnk_04 = 0;
     }
     if (mUnk_120 == 2 && (v11 = mUnk_140)) {
         func_02010980(v11->func_v11());

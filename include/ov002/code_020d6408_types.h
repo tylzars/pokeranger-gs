@@ -312,8 +312,7 @@ public:
     virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
     virtual ~CFieldNpc() {}
 
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ s32 mUnk_7f8;
+    /* 7f4 */ struct Unk020031ac mUnk_7f4;
     /* 7fc */ s16 mUnk_7fc;
     /* 7fe */ s16 mUnk_7fe;
     /* 800 */ s16 mUnk_800;
@@ -422,8 +421,7 @@ public:
     s32 func_ov002_020f9f84();
     void func_ov002_020fb074();
 
-    /* 07f4 */ s32 mUnk_7f4;
-    /* 07f8 */ s32 mUnk_7f8;
+    /* 07f4 */ struct Unk020031ac mUnk_7f4;
     /* 07fc */ s32 mUnk_7fc;
     /* 0800 */ s32 mUnk_800;
     /* 0804 */ class CFieldPokemonState *mUnk_804;

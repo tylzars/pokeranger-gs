@@ -137,7 +137,7 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
     v4 = func_02003108(mUnk_08, mUnk_0c);
     if (func_02003108(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) > v4) {
         v5 = mUnk_14.mUnk_10c;
-        Unk020031ac dir = *(Unk020031ac *) &v5->mUnk_134;
+        Unk020031ac dir = v5->mUnk_134;
         Unk020031ac sp10;
         s32 x = FX_Mul(mUnk_08, dir.mUnk_00) - FX_Mul(mUnk_0c, dir.mUnk_04);
         s32 y = FX_Mul(mUnk_0c, dir.mUnk_00) + FX_Mul(mUnk_08, dir.mUnk_04);

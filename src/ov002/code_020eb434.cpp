@@ -66,9 +66,9 @@ void CFieldPartyNpcManage::func_v6(s32 a1) {
 
     v1 = data_ov002_021260e0;
     v2 = v1->func_v11(-1);
-    v3 = v2->mUnk_134;
+    v3 = v2->mUnk_134.mUnk_00;
     if (v3 == 0) {
-        v4 = v2->mUnk_138;
+        v4 = v2->mUnk_134.mUnk_04;
         if (v4 == 0) {
             func_ov002_020eb56c(v2->func_v11());
         }

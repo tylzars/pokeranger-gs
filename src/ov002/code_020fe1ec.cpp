@@ -229,8 +229,8 @@ void CFieldWildPokemon::func_v19(struct Unk02010a20T *a1) {
     } while (v3 != 0);
     p1->mUnk_1b4 = mUnk_ba4;
     p1->mUnk_1b8 = mUnk_ba8;
-    s32 tV17 = mUnk_bac;
-    v6 = mUnk_bb0;
+    s32 tV17 = mUnk_bac.mUnk_00;
+    v6 = mUnk_bac.mUnk_04;
     p1->mUnk_1bc = tV17;
     p1->mUnk_1c0 = v6;
     p1->mUnk_1c4 = mUnk_bb4;
@@ -288,8 +288,8 @@ void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
     mUnk_ba8 = p1->mUnk_1b8;
     s32 tV17 = p1->mUnk_1bc;
     v6 = p1->mUnk_1c0;
-    mUnk_bac = tV17;
-    mUnk_bb0 = v6;
+    mUnk_bac.mUnk_00 = tV17;
+    mUnk_bac.mUnk_04 = v6;
     mUnk_bb4 = p1->mUnk_1c4;
     mUnk_bb6 = p1->mUnk_1c6;
     mUnk_bb8 = p1->mUnk_1c8;
@@ -401,8 +401,8 @@ void CFieldWildPokemon::func_ov002_020febf0(Unk020031ac *a1, s32 a2) {
     }
     func_02010968(v2);
     mUnk_b0.func_020139a0(a1, a2);
-    mUnk_bac = a1->mUnk_00;
-    mUnk_bb0 = a1->mUnk_04;
+    mUnk_bac.mUnk_00 = a1->mUnk_00;
+    mUnk_bac.mUnk_04 = a1->mUnk_04;
     mUnk_80c = 2;
     func_v48(2);
     mUnk_bb6 = mUnk_124;
@@ -433,8 +433,8 @@ void CFieldWildPokemon::func_ov002_020fecac(struct Unk020031ac *a1) {
         func_v5(2, 0);
     }
     func_v12(a1, mUnk_810);
-    mUnk_bac = a1->mUnk_00;
-    mUnk_bb0 = a1->mUnk_04;
+    mUnk_bac.mUnk_00 = a1->mUnk_00;
+    mUnk_bac.mUnk_04 = a1->mUnk_04;
     mUnk_80c = 4;
     func_v48(4);
     mUnk_bb6 = mUnk_124;
@@ -442,8 +442,8 @@ void CFieldWildPokemon::func_ov002_020fecac(struct Unk020031ac *a1) {
 
 void CFieldWildPokemon::func_v12(struct Unk020031ac *a1, s32 a2) {
     mUnk_b0.func_020139d8(a1, a2);
-    mUnk_bac = a1->mUnk_00;
-    mUnk_bb0 = a1->mUnk_04;
+    mUnk_bac.mUnk_00 = a1->mUnk_00;
+    mUnk_bac.mUnk_04 = a1->mUnk_04;
     mUnk_80c = 4;
 }
 
@@ -797,8 +797,8 @@ void CFieldWildPokemon::func_v57(s32 a1) {
 
 void CFieldWildPokemon::func_v58(Unk020031ac *a1) {
     func_v48(6);
-    mUnk_bac = a1->mUnk_00;
-    mUnk_bb0 = a1->mUnk_04;
+    mUnk_bac.mUnk_00 = a1->mUnk_00;
+    mUnk_bac.mUnk_04 = a1->mUnk_04;
 }
 
 void CFieldWildPokemon::func_v52(s32 a1) {
@@ -807,8 +807,8 @@ void CFieldWildPokemon::func_v52(s32 a1) {
 
 void CFieldWildPokemon::func_v53(Unk020031ac *a1) {
     func_v48(0x11);
-    mUnk_bac = a1->mUnk_00;
-    mUnk_bb0 = a1->mUnk_04;
+    mUnk_bac.mUnk_00 = a1->mUnk_00;
+    mUnk_bac.mUnk_04 = a1->mUnk_04;
 }
 
 void CFieldWildPokemon::func_v54(s32 a1) {
@@ -829,8 +829,8 @@ void CFieldWildPokemon::func_v54(s32 a1) {
 
 void CFieldWildPokemon::func_v55(Unk020031ac *a1) {
     func_v48(0xa);
-    mUnk_bac = a1->mUnk_00;
-    mUnk_bb0 = a1->mUnk_04;
+    mUnk_bac.mUnk_00 = a1->mUnk_00;
+    mUnk_bac.mUnk_04 = a1->mUnk_04;
 }
 
 void CFieldWildPokemon::func_v59(s32 a1) {
@@ -883,8 +883,8 @@ void CFieldWildPokemon::func_v63(Unk020031ac *a1) {
 
     v1 = func_v11();
     FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
-    mUnk_bac = a1->mUnk_00;
-    mUnk_bb0 = a1->mUnk_04;
+    mUnk_bac.mUnk_00 = a1->mUnk_00;
+    mUnk_bac.mUnk_04 = a1->mUnk_04;
     func_v48(9);
 }
 
@@ -892,8 +892,8 @@ void CFieldWildPokemon::func_v64(s32 a1) {
     func_v48(9);
     func_02010968(a1);
     mUnk_bb4 = a1;
-    mUnk_bac = 0;
-    mUnk_bb0 = 0;
+    mUnk_bac.mUnk_00 = 0;
+    mUnk_bac.mUnk_04 = 0;
 }
 
 CFieldPokemonScriptManage::CFieldPokemonScriptManage() : mUnk_04(0) {}

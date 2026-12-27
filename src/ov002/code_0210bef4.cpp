@@ -73,8 +73,8 @@ void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk0
     Unk020031ac sp0;
 
     func_v9(a1, a2);
-    mUnk_bac = a1;
-    mUnk_bb0 = a2;
+    mUnk_bac.mUnk_00 = a1;
+    mUnk_bac.mUnk_04 = a2;
     (this)->func_02010668(a6, 0);
     func_v6();
     func_v5(a7, 0);

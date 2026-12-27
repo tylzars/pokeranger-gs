@@ -174,13 +174,13 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
             break;
         case 2:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb6;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bb0 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
             break;
         case 4:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb8;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bb0 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
             break;
         case 0xf:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
@@ -188,8 +188,8 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
             func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->func_v11()->mUnk_04 >> 0xc;
             break;
         case 6:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bb0 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
             break;
         case 8:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
@@ -202,8 +202,8 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
             func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->func_v11()->mUnk_04 >> 0xc;
             break;
         case 9:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bb0 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
             break;
         case 0x12:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb4;
@@ -212,8 +212,8 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
             break;
         case 0xa:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bb0 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
             break;
         case 0x11:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
@@ -221,8 +221,8 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
             func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->func_v11()->mUnk_04 >> 0xc;
             break;
         case 0xb:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bb0 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
             break;
         case 0x13:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_124;

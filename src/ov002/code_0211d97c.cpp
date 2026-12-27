@@ -324,7 +324,7 @@ s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {
         return 0;
     }
     s32 v5 = v1->mUnk_838->mUnk_14;
-    Unk020031acB sp0(*(Unk020031ac *) &v1->mUnk_7f4);
+    Unk020031acB sp0(v1->mUnk_7f4);
     if (v5 != 0) {
         sp0.mUnk_00 += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
         sp0.mUnk_04 += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
@@ -409,8 +409,8 @@ s32 func_ov002_0211e0d0(struct Unkov002_0211e0d0 *a0) {
     v1 = a0->mUnk_00;
     v1->mUnk_bc4 = -1;
     v2 = a0->mUnk_08;
-    v1->mUnk_bac = a0->mUnk_04;
-    v1->mUnk_bb0 = v2;
+    v1->mUnk_bac.mUnk_00 = a0->mUnk_04;
+    v1->mUnk_bac.mUnk_04 = v2;
     v1->func_v48(0xa);
     return 0;
 }

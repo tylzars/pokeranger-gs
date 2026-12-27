@@ -149,8 +149,7 @@ public:
     /* 0aa0 */ struct UnkU8x2 mUnk_aa0[0x82];
     /* 0ba4 */ s32 mUnk_ba4;
     /* 0ba8 */ s32 mUnk_ba8;
-    /* 0bac */ s32 mUnk_bac;
-    /* 0bb0 */ s32 mUnk_bb0;
+    /* 0bac */ struct Unk020031ac mUnk_bac;
     /* 0bb4 */ u16 mUnk_bb4;
     /* 0bb6 */ u16 mUnk_bb6;
     /* 0bb8 */ u16 mUnk_bb8;

@@ -199,8 +199,7 @@ public:
     /* 128 */ s32 mUnk_128;
     /* 12c */ s32 mUnk_12c;
     /* 130 */ s32 mUnk_130;
-    /* 134 */ s32 mUnk_134;
-    /* 138 */ s32 mUnk_138;
+    /* 134 */ struct Unk020031ac mUnk_134;
     /* 13c */ s32 mUnk_13c;
     /* 140 */ class CActor *mUnk_140;
     /* 144 */ s32 mUnk_144;

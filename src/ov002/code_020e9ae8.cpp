@@ -102,7 +102,7 @@ void CFieldPartnerPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
 }
 
 void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
-    if (mUnk_14.mUnk_108->mUnk_134 == 0 && mUnk_14.mUnk_108->mUnk_138 == 0) {
+    if (mUnk_14.mUnk_108->mUnk_134.mUnk_00 == 0 && mUnk_14.mUnk_108->mUnk_134.mUnk_04 == 0) {
         func_ov002_020e9fd8(mUnk_14.mUnk_108->func_v11());
     }
     CFieldCompanionState::func_v1(a1, a2);
@@ -181,7 +181,7 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
         mUnk_134 = 0;
         mUnk_144 = 0;
     }
-    if (mUnk_14.mUnk_108->mUnk_134 == 0 && mUnk_14.mUnk_108->mUnk_138 == 0) {
+    if (mUnk_14.mUnk_108->mUnk_134.mUnk_00 == 0 && mUnk_14.mUnk_108->mUnk_134.mUnk_04 == 0) {
         a2->func_02010968(mUnk_14.mUnk_108->mUnk_124);
     }
 }

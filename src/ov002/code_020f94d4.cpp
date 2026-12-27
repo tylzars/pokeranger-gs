@@ -339,8 +339,8 @@ void CFieldPokemon::func_v37(struct Unk020031ac *a1, s32 a2) {
     s64 v1;
 
     v1 = ((s64) a2 * a2 + 0x800);
-    mUnk_7f4 = a1->mUnk_00;
-    mUnk_7f8 = a1->mUnk_04;
+    mUnk_7f4.mUnk_00 = a1->mUnk_00;
+    mUnk_7f4.mUnk_04 = a1->mUnk_04;
     mUnk_7fc = a2;
     mUnk_800 = v1 >> 12;
 }

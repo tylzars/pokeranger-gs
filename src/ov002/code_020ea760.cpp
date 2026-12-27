@@ -168,7 +168,7 @@ void CFieldPartyManage::func_ov002_020ea974() {
     if (mUnk_28 == 0) {
         func_ov002_020ea78c(v3);
     }
-    if (v2->mUnk_134 == 0 && v2->mUnk_138 == 0) {
+    if (v2->mUnk_134.mUnk_00 == 0 && v2->mUnk_134.mUnk_04 == 0) {
         if (mUnk_14 == 0) {
             func_ov002_020eab28(v3);
             mUnk_14 = 1;
