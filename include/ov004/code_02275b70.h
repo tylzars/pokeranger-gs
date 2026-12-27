@@ -23,7 +23,7 @@ s32 func_ov004_022a5314(void);
 void func_ov004_02275bc0(void);
 void func_ov004_02275c74(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov004_02275cd0(void);
-s32 func_ov004_02275d28(void);
+void func_ov004_02275d28(void);
 s32 func_ov004_02275e44(void);
 void func_ov004_02276018(void);
 s32 func_ov004_022760a4(void);
