@@ -73,8 +73,8 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                 if (hitMask == 0) {
                     continue;
                 }
-                if (mSkillParam->mUnk_09 != 0) {
-                    effect->mHitTimer = mSkillParam->mUnk_09 + 1;
+                if (mSkillParam->mHitInterval != 0) {
+                    effect->mHitTimer = mSkillParam->mHitInterval + 1;
                 } else {
                     effect->StopEffect(0);
                 }
@@ -93,20 +93,20 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                 }
                 if (mPlayer->mKind == 1) {
                     struct CaptureAssistHitCommand command;
-                    struct Unkov003_020eb170B *args;
+                    struct CaptureAssistHitArgs *args;
                     u16 skillIndex;
 
                     command.mTarget = mPlayer->mPlayerIndex;
                     command.mCommand = 0x8d;
                     args = &command.mArgs;
                     skillIndex = mSkillIndex;
-                    args->mUnk_05 = hitMask;
-                    args->mUnk_00 = skillIndex;
-                    args->mUnk_02 = mPower;
+                    args->mHitMask = hitMask;
+                    args->mSkillIndex = skillIndex;
+                    args->mPower = mPower;
                     if (gCurrentCaptureContext->IsSinglePlay()) {
-                        args->mUnk_04 = mIsPartnerAssist;
+                        args->mIsPartnerOrBoosted = mIsPartnerAssist;
                     } else {
-                        args->mUnk_04 = (mPlayer->mBoostBits & 4) != 0;
+                        args->mIsPartnerOrBoosted = (mPlayer->mBoostBits & 4) != 0;
                     }
                     commandManage->StoreCommand(&command, 1);
                 }
@@ -120,8 +120,8 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                 if (hitMask == 0) {
                     continue;
                 }
-                if (mSkillParam->mUnk_09 != 0) {
-                    effect->mHitTimer = mSkillParam->mUnk_09 + 1;
+                if (mSkillParam->mHitInterval != 0) {
+                    effect->mHitTimer = mSkillParam->mHitInterval + 1;
                 } else {
                     effect->StopEffect(0);
                 }
@@ -132,20 +132,20 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                 }
                 if (mPlayer->mKind == 1) {
                     struct CaptureAssistHitCommand rayCommand;
-                    struct Unkov003_020eb170B *rayArgs;
+                    struct CaptureAssistHitArgs *rayArgs;
                     u16 raySkillIndex;
 
                     rayCommand.mTarget = mPlayer->mPlayerIndex;
                     rayCommand.mCommand = 0x8d;
                     rayArgs = &rayCommand.mArgs;
                     raySkillIndex = mSkillIndex;
-                    rayArgs->mUnk_05 = hitMask;
-                    rayArgs->mUnk_00 = raySkillIndex;
-                    rayArgs->mUnk_02 = mPower;
+                    rayArgs->mHitMask = hitMask;
+                    rayArgs->mSkillIndex = raySkillIndex;
+                    rayArgs->mPower = mPower;
                     if (gCurrentCaptureContext->IsSinglePlay()) {
-                        rayArgs->mUnk_04 = mIsPartnerAssist;
+                        rayArgs->mIsPartnerOrBoosted = mIsPartnerAssist;
                     } else {
-                        rayArgs->mUnk_04 = (mPlayer->mBoostBits & 4) != 0;
+                        rayArgs->mIsPartnerOrBoosted = (mPlayer->mBoostBits & 4) != 0;
                     }
                     commandManage->StoreCommand(&rayCommand, 1);
                 }
@@ -276,7 +276,7 @@ void CapturePartyAssist::Cancel() {
 u8 CapturePartyAssist::GetScriptValue(s32 valueIndex) {
     switch (valueIndex) {
         case 0:
-            return mSkillParam->mUnk_06;
+            return mSkillParam->mAssistKind;
     }
     return 0;
 }

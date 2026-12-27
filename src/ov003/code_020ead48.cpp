@@ -135,7 +135,7 @@ void CapturePartyAssist::Draw() {
 }
 
 BOOL CapturePartyAssist::UpdateRecovery() {
-    struct Unk02042074 *skillParam;
+    struct PokemonSkillParam *skillParam;
     s32 assistKind;
     CPokemonSkill *skill;
     s32 i;
@@ -144,7 +144,7 @@ BOOL CapturePartyAssist::UpdateRecovery() {
     s32 key;
 
     skillParam = mSkillParam;
-    assistKind = skillParam->mUnk_06;
+    assistKind = skillParam->mAssistKind;
     u8 amounts[6] = {0, 1, 2, 3, 4, 7};
     if (assistKind != POKE_ASSIST_RECOVER) {
         return FALSE;
@@ -168,7 +168,7 @@ BOOL CapturePartyAssist::UpdateRecovery() {
             }
             break;
         }
-        key = skillParam->mUnk_07;
+        key = skillParam->mLevel;
         player->RecoverGauge(amounts[key], FALSE, key);
         return TRUE;
     }

@@ -326,8 +326,8 @@ s32 FireSkyEnemyChargedRaySyscall(FireSkyEnemyChargedRaySyscallArgs *args) {
 
 s32 StartSkyPlayerFadeInSyscall(void) {
     CSkyContext *context = gCurrentSkyContext;
-    Unk020031acB endPosition(context->mPlayer.mFadeInEndPos);
-    Unk020031acB startPosition(context->mPlayer.mFadeInStartPos);
+    Vec2WithConstructors endPosition(context->mPlayer.mFadeInEndPos);
+    Vec2WithConstructors startPosition(context->mPlayer.mFadeInStartPos);
 
     context->mPlayer.StartFadeMove(endPosition, startPosition, -0x3c);
     return 0;

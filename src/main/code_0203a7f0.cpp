@@ -138,7 +138,7 @@ void CEnvEffectEventSign::Advance() {
         BuildMaterial(&mMaterial);
         if (mUpdateFrames == 2) {
             EnvEffectParams onceParams;
-            Unk020031acB oncePosition(*&mUnk_3c8);
+            Vec2WithConstructors oncePosition(*&mUnk_3c8);
             oncePosition.mX = oncePosition.mX;
             oncePosition.mY = oncePosition.mY;
             onceEffectId = GetEffectId() + 2;
@@ -154,7 +154,7 @@ void CEnvEffectEventSign::Advance() {
         }
         if (mUpdateFrames % 0x30 == 0) {
             EnvEffectParams repeatParams;
-            Unk020031acB repeatPosition(*&mUnk_3c8);
+            Vec2WithConstructors repeatPosition(*&mUnk_3c8);
             repeatEffectId = GetEffectId() + 1;
             repeatX = repeatPosition.mX;
             repeatY = repeatPosition.mY;

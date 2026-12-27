@@ -28,14 +28,14 @@ struct NameRecord {
 
 struct IUnk02067768;
 
-struct Unk020677d8B {
+struct ScriptArgTail {
     /* 00 */ u8 pad_00[0x1];
 };
 
-struct Unk020677d8 {
+struct ScriptObjectCallArgs {
     /* 00 */ s32 mFirstArg;
     /* 04 */ struct IUnk02067768 *mObject;
-    /* 08 */ struct Unk020677d8B mOtherArgs;
+    /* 08 */ struct ScriptArgTail mOtherArgs;
 };
 
 extern char gPtrSectionName[];
@@ -75,7 +75,7 @@ void func_02067800(struct IUnk02067768 **args);
 struct NameTableSection *FindNameTableSection(struct NameTable *table, const char *name);
 struct NameRecord *FindNameRecord(struct NameTable *table, s32 name);
 void func_02067780(struct IUnk02067768 **args, s32 argCount);
-void func_020677d8(struct Unk020677d8 *args, s32 argCount);
+void func_020677d8(struct ScriptObjectCallArgs *args, s32 argCount);
 s32 RandomSyscall(s32 *args);
 s32 RandomFixedSyscall(s32 *args);
 s32 RandomFixedCenteredSyscall(s32 *args);

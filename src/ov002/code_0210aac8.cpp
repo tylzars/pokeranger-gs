@@ -166,7 +166,7 @@ void CCommuField::ReleaseResource() {
 }
 
 extern s32 gCommuFieldPokemonPlacementsGuard;
-struct Unkov002_0212c268 gCommuFieldPokemonPlacements[32];
+struct FieldPokemonPlacement gCommuFieldPokemonPlacements[32];
 
 // Bit 0 is set on the first load; nothing else reads it.
 s32 gCommuFieldPokemonPlacementsGuard;

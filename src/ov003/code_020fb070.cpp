@@ -95,7 +95,7 @@ void CCaptureResultState::Init(CCaptureContext *context) {
     }
     mPlayer = player;
     player->InitResultValues();
-    if (context->mBrowserAddList.mUnk_20 != 0) {
+    if (context->mBrowserAddList.mCount != 0) {
         gBrowserTable.NopBrowserTable();
         gBrowserTable.Load(0x9b5);
     }
@@ -219,7 +219,7 @@ void CCaptureResultState::SetupBlinkingText() {
 void CCaptureResultState::ChooseNextState(CCaptureContext *context) {
     context->SetBlinkMode(CAPTURE_BLINK_OFF);
     gSoundManager.StartSeqArc(0x16f);
-    if (context->mBrowserAddList.mUnk_20 != 0) {
+    if (context->mBrowserAddList.mCount != 0) {
         context->RequestState(CAPTURE_STATE_ADD_BROWSER);
         return;
     }

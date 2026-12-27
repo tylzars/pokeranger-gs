@@ -189,7 +189,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 struct ActorData *actorData = context->mStateDataManage.FindOrLoadData(
                     pokemonParam->mActorNumber + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
                 CFieldActor *actor = gFieldEventActorManage.AddActor(NULL, TRUE);
-                struct Unk020031acB position((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12);
+                struct Vec2WithConstructors position((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c)
+                                                                                                      << 12);
                 actor->SetData(actorData, NULL);
                 actor->SetPosition(&position);
                 actor->mHeightMotion.mBaseHeight = pokemonParam->mBaseHeight << 12;
@@ -218,8 +219,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mBackButton->Enable();
             gBinaryFileLoadManage->SetAsync(1, "FieldPokePortState.cpp", 0x112, __FUNCTION__);
             context->mActiveFlags = 0xcb2cf;
-            context->mCamera.MoveTo(Unk020031acB(0x19a000, 0x82000), 0x14);
-            context->GetPlayer(-1)->mMover.StartMoveByFrames(&Unk020031acB(0x140000, 0xaa000), 0x14);
+            context->mCamera.MoveTo(Vec2WithConstructors(0x19a000, 0x82000), 0x14);
+            context->GetPlayer(-1)->mMover.StartMoveByFrames(&Vec2WithConstructors(0x140000, 0xaa000), 0x14);
             mState = 11;
             return;
         }
@@ -235,7 +236,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             for (s32 i = 0; i < mPokemonCount; i++) {
                 CFieldActor *movingActor = gFieldEventActorManage.FindActor(i + 0x80);
                 movingActor->StartMoveBySpeed(
-                    &Unk020031acB((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12), 0x2000);
+                    &Vec2WithConstructors((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12),
+                    0x2000);
             }
             mState = 13;
             return;
@@ -289,7 +291,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             struct Vec2 worldPosition;
-            struct Unk020031acB penPosition(touchPanel->mX << 12, touchPanel->mY << 12);
+            struct Vec2WithConstructors penPosition(touchPanel->mX << 12, touchPanel->mY << 12);
             ScreenToWorld(&context->mCamera.mCamera.mPos, &penPosition, &worldPosition);
             for (s32 i = 0; i < mPokemonCount; i++) {
                 if (mPokemons[i].mIsWaiting && RectContainsPoint(&mPokemons[i].mTouchRect, &worldPosition)) {
@@ -350,7 +352,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             messageWindow->CloseMessageWindow();
             mState = 22;
             mSpeakerActor->mDrawImp.ClearOutline();
-            mSelectedActor->StartMoveBySpeed(&Unk020031acB(0x10e000, 0x96000), 0x2000);
+            mSelectedActor->StartMoveBySpeed(&Vec2WithConstructors(0x10e000, 0x96000), 0x2000);
             mSelectedActor->SetFacingMode(1, NULL);
             mSelectedActor->SetAnim(2, 0);
             gSoundManager.StartStreamTwin(mPokemons[mSelectedIndex].mBrowserNumber, 0x40);
@@ -417,8 +419,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             gFieldEventActorManage.RemoveAllActors();
             context->mStateDataManage.DeleteAllData();
             mSpeakerActor->SetFacingAngle(0x4000);
-            context->mCamera.MoveTo(Unk020031acB(0x118000, 0xaa000), 0x14);
-            context->GetPlayer(-1)->mMover.StartMoveByFrames(&Unk020031acB(0x118000, 0xaa000), 0x14);
+            context->mCamera.MoveTo(Vec2WithConstructors(0x118000, 0xaa000), 0x14);
+            context->GetPlayer(-1)->mMover.StartMoveByFrames(&Vec2WithConstructors(0x118000, 0xaa000), 0x14);
             if (context->GetPlayer(-1)->mIsRiding) {
                 for (s32 i = 0; i < mPokemonCount - mRemainingCount; i++) {
                     for (s32 j = 0; j < mPokemonCount; j++) {

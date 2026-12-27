@@ -382,12 +382,8 @@ static inline SkyAreaTrigger *ListPlaces_inline(SkyAreaTriggerList *a0, s32 a1) 
     return a1 < a0->mCount ? a0->mTriggers + a1 : NULL;
 }
 
-// A stage number; as an enum its copy keeps its own load
-enum Unkov003_02108ee0Stage {
-    UNKOV003_02108EE0_STAGE_0 = 0,
-    UNKOV003_02108EE0_STAGE_20 = 0x20,
-    UNKOV003_02108EE0_STAGE_300 = 0x300
-};
+// An area index; as an enum its copy keeps its own load
+enum SkyPlaceAreaIndex { SKY_PLACE_AREA_FIRST = 0, SKY_PLACE_AREA_SAVE_GATED = 0x20, SKY_PLACE_AREA_RANGE_END = 0x300 };
 
 void CSkyMenuState::ListPlaces() {
     SkyAreaTriggerList *triggers = gCurrentSkyContext->mAreaTriggers;
@@ -405,7 +401,7 @@ void CSkyMenuState::ListPlaces() {
             placeRow = GetSkyPlaceRow(&gSkyPlaceTable, placeId);
 
             if (placeRow->mAreaIndex != 0x20 || saveData->GetSaveValue(0x24)) {
-                Unkov003_02108ee0Stage areaIndex = (Unkov003_02108ee0Stage) placeRow->mAreaIndex;
+                SkyPlaceAreaIndex areaIndex = (SkyPlaceAreaIndex) placeRow->mAreaIndex;
                 if (saveData->GetBlock()->mAreaFlags[areaIndex] == 1) {
                     mPlaces[mPlaceCount].mPlaceId = placeId;
                     mPlaces[mPlaceCount].mNameIndex = placeRow->mNameMessageIndex;

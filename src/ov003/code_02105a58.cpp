@@ -231,7 +231,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_OFF);
             gSoundManager.StartSeqArc(0x16f);
             gCaptureData.mOutcome.mResult = 1;
-            if (context->mCaptureContext->mBrowserAddList.mUnk_20 == 0) {
+            if (context->mCaptureContext->mBrowserAddList.mCount == 0) {
                 mState = SKY_CAPTURE_STATE_WIN_EXIT;
             } else {
                 context->mCaptureContext->mState = CAPTURE_STATE_ADD_BROWSER;

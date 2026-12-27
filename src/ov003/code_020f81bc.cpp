@@ -184,25 +184,25 @@ void CapturePokemonSkillManage::StopSkills() {
     }
 }
 
-void CCapturePokemon::SetSkillSlotData(s32 slot, UnkStruct_020edb9cD *source) {
-    struct UnkStruct_020edb9cD *slots;
-    struct UnkStruct_020edb9cD *dest;
+void CCapturePokemon::SetSkillSlotData(s32 slot, CaptureSkillSlot *source) {
+    struct CaptureSkillSlot *slots;
+    struct CaptureSkillSlot *dest;
     CapturePokemonSkillSet *skillSet;
 
     slots = mSkillSlots;
     dest = &slots[slot];
-    slots[slot].mUnk_00 = source->mUnk_00;
-    dest->mUnk_02 = source->mUnk_02;
-    dest->mUnk_04 = source->mUnk_04;
-    dest->mUnk_06 = source->mUnk_06;
-    dest->mUnk_08 = source->mUnk_08;
-    dest->mUnk_09 = source->mUnk_09;
+    slots[slot].mSkillId = source->mSkillId;
+    dest->mDamage = source->mDamage;
+    dest->mStartFrameCount = source->mStartFrameCount;
+    dest->mFrameCount = source->mFrameCount;
+    dest->mAnimKind = source->mAnimKind;
+    dest->mFlashesAtStart = source->mFlashesAtStart;
     skillSet = mSkillSet;
     if (!skillSet) {
         return;
     }
-    skillSet->SetSkill(slot, dest->mUnk_00, TRUE);
-    mSkillSet->mSkillDamage[slot] = dest->mUnk_02;
+    skillSet->SetSkill(slot, dest->mSkillId, TRUE);
+    mSkillSet->mSkillDamage[slot] = dest->mDamage;
 }
 
 void CCapturePokemon::ApplyExtraSkills() {

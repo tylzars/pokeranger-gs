@@ -102,6 +102,6 @@ struct CapturePartyAssist {
     /* 4ec */ class CCapturePlayer *mPlayer;
     /* 4f0 */ struct PokeParam *mPokeParam;
     /* 4f4 */ struct CapturePokemonParam *mCaptureParam;
-    /* 4f8 */ struct Unk02042074 *mSkillParam;
+    /* 4f8 */ struct PokemonSkillParam *mSkillParam;
     /* 4fc */ u8 pad_4fc[0x4];
 };

@@ -1612,7 +1612,7 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         }
     }
     mParty[mPartyCount].mAssistKind =
-        (gPokemonSkillTable.GetEntry(GetPartyAssist(mAssistManage, mPartyCount)->mSkillIndex))->mUnk_06;
+        (gPokemonSkillTable.GetEntry(GetPartyAssist(mAssistManage, mPartyCount)->mSkillIndex))->mAssistKind;
     if (mContext->IsSinglePlay() != 0) {
         GetPartyMenu(this)->AddItem((u16) pokemonId, partnerKind ? 1 : 0);
     }
@@ -1716,7 +1716,7 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
         slot = mPartyCount;
         assistCount = assistManage->mAssistCount;
         assist = slot >= assistCount ? NULL : &assistManage->mAssists[slot];
-        mParty[mPartyCount].mAssistKind = (gPokemonSkillTable.GetEntry(assist->mSkillIndex))->mUnk_06;
+        mParty[mPartyCount].mAssistKind = (gPokemonSkillTable.GetEntry(assist->mSkillIndex))->mAssistKind;
         mPartyCount = mPartyCount + 1;
         return 1;
     }
@@ -1968,7 +1968,7 @@ s32 CCapturePlayer::CheckEffectiveAssist() {
     if (assistManage) {
         assist = assistManage->mCurrentAssist;
         if (assist) {
-            assistKind = assist->mSkillParam->mUnk_06;
+            assistKind = assist->mSkillParam->mAssistKind;
             iterator.Init(gCapturePokemonManage);
             pokemon = CCapturePokemonManage::Next(&iterator);
             if (pokemon) {
@@ -2976,35 +2976,35 @@ void CCapturePlayer::PlayLinkEffect() {
     linkEffect->SetAnim(1, 1);
 }
 
-s32 CCapturePlayer::ComputePartyAssistDamage(Unkov003_020eb170B *hit) {
-    return (u16) ((u16) mPower * ((gPokemonSkillTable.GetEntry(hit->mUnk_00))->mUnk_04 << 8) >> 0x10);
+s32 CCapturePlayer::ComputePartyAssistDamage(CaptureAssistHitArgs *hit) {
+    return (u16) ((u16) mPower * ((gPokemonSkillTable.GetEntry(hit->mSkillIndex))->mDamageRate << 8) >> 0x10);
 }
 
-s32 CCapturePlayer::ComputePartnerAssistDamage(Unkov003_020eb170B *hit) {
+s32 CCapturePlayer::ComputePartnerAssistDamage(CaptureAssistHitArgs *hit) {
     u32 power;
     s32 skillLevel;
     CapturePlayerEntry *entry;
-    Unk02042074 *baseSkill;
+    PokemonSkillParam *baseSkill;
     s32 chargeStep;
-    Unk02042074 *skill;
+    PokemonSkillParam *skill;
     u32 baseRate;
     s32 rate;
     s32 rateRange;
     s32 skillRate;
 
-    skill = gPokemonSkillTable.GetEntry(hit->mUnk_00);
+    skill = gPokemonSkillTable.GetEntry(hit->mSkillIndex);
     entry = GetEntry();
-    skillLevel = skill->mUnk_07;
-    baseSkill = gPokemonSkillTable.FindEntry(skill->mUnk_06, skillLevel / 0xa * 0xa + 1);
+    skillLevel = skill->mLevel;
+    baseSkill = gPokemonSkillTable.FindEntry(skill->mAssistKind, skillLevel / 0xa * 0xa + 1);
     s32 powerBonus[7] = {0, 8, 15, 25, 40, 70, 70};
-    chargeStep = hit->mUnk_02;
+    chargeStep = hit->mPower;
     power = (u16) (powerBonus[chargeStep] + (mPower * 0xccd >> 0xc));
     if (entry->mHasFullSignScore != 0) {
         power = power + 0x14 << 0x10;
         power = power >> 0x10;
     }
-    skillRate = skill->mUnk_04;
-    baseRate = baseSkill->mUnk_04;
+    skillRate = skill->mDamageRate;
+    baseRate = baseSkill->mDamageRate;
     if (skillRate <= baseRate) {
         rate = skillRate * chargeStep / 3;
     } else {
@@ -3024,26 +3024,26 @@ s32 gComboDamageRates[100] = {
     0x4c00, 0x4c00, 0x4c00, 0x5000, 0x5000, 0x5000, 0x5000, 0x5000, 0x5400, 0x5400, 0x5400, 0x5400, 0x5400,
     0x5800, 0x5800, 0x5800, 0x5800, 0x5800, 0x5c00, 0x5c00, 0x5c00, 0x5c00};
 
-s32 CCapturePlayer::ComputeMultiPlayDamage(struct Unkov003_020eb170B *hit) {
-    Unk02042074 *skill;
+s32 CCapturePlayer::ComputeMultiPlayDamage(struct CaptureAssistHitArgs *hit) {
+    PokemonSkillParam *skill;
     s32 skillLevel;
-    Unk02042074 *classSkill;
+    PokemonSkillParam *classSkill;
     s32 level;
     s32 skillClass;
     u16 damage;
 
-    skill = gPokemonSkillTable.GetEntry(hit->mUnk_00);
-    skillLevel = skill->mUnk_07;
-    classSkill = gPokemonSkillTable.FindEntry(skill->mUnk_06, skillLevel / 0xa * 0xa + 7);
-    level = skill->mUnk_07;
+    skill = gPokemonSkillTable.GetEntry(hit->mSkillIndex);
+    skillLevel = skill->mLevel;
+    classSkill = gPokemonSkillTable.FindEntry(skill->mAssistKind, skillLevel / 0xa * 0xa + 7);
+    level = skill->mLevel;
     if (level == 0x38) {
-        skillClass = skill->mUnk_06;
+        skillClass = skill->mAssistKind;
         if (skillClass == 0) {
             classSkill = skill;
         }
     }
-    damage = classSkill->mUnk_04 * hit->mUnk_02 << 3 >> 0x10;
-    if (hit->mUnk_04 == 0) {
+    damage = classSkill->mDamageRate * hit->mPower << 3 >> 0x10;
+    if (hit->mIsPartnerOrBoosted == 0) {
         return damage;
     }
     return (u16) (damage * 0x1334 >> 0xc);

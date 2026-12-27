@@ -31,7 +31,7 @@ s32 FindPokemonSkillIndex(s32 pokemonId, s32 numberOverride) {
     s32 group;
     s32 key;
     u16 index;
-    struct Unk02042074 *entry;
+    struct PokemonSkillParam *entry;
     s32 entryGroup;
     s32 entryKey;
 
@@ -46,9 +46,9 @@ s32 FindPokemonSkillIndex(s32 pokemonId, s32 numberOverride) {
     if (gPokemonSkillTable.mFile.GetRowCount() > 0) {
         do {
             entry = gPokemonSkillTable.GetEntry(index);
-            entryGroup = entry->mUnk_06;
+            entryGroup = entry->mAssistKind;
             if (group == entryGroup) {
-                entryKey = entry->mUnk_07;
+                entryKey = entry->mLevel;
                 if (key == entryKey) {
                     return index;
                 }

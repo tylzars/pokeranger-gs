@@ -10,7 +10,7 @@
 struct UncompStream;
 struct AcfHeader;
 struct Unk0200bb78;
-struct Unk0201406c;
+struct UncompReadHalf;
 struct UncompReadBuffer;
 class CBinaryFileLoadManage;
 
@@ -32,14 +32,14 @@ struct AcfHeader {
     /* 10 */ s32 mFlags;
 };
 
-struct Unk0201406c {
+struct UncompReadHalf {
     /* 0 */ u8 pad_00[0x1];
 };
 
 struct UncompReadBuffer {
     /* 000 */ u32 mHeaderWord;
     /* 004 */ u8 pad_04[0x1fc];
-    /* 200 */ struct Unk0201406c mSecondHalf;
+    /* 200 */ struct UncompReadHalf mSecondHalf;
     /* 201 */ u8 pad_201[0x1ff];
 };
 

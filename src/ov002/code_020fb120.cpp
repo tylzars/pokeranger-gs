@@ -517,10 +517,10 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
     }
 }
 
-static inline Unk020031acB Sub2bd(const Vec2 &a, const Vec2 &b) {
+static inline Vec2WithConstructors Sub2bd(const Vec2 &a, const Vec2 &b) {
     s32 x = a.mX - b.mX;
     s32 y = a.mY - b.mY;
-    return Unk020031acB(x, y);
+    return Vec2WithConstructors(x, y);
 }
 
 void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
@@ -1200,10 +1200,10 @@ static inline s32 UpdateFlyByAttack_inline2(const struct MtxFx22 &a0, u32 a1, s3
     return v2 + v1;
 }
 
-static inline Unk020031acB AddVec2(const Vec2 &first, const Vec2 &second) {
+static inline Vec2WithConstructors AddVec2(const Vec2 &first, const Vec2 &second) {
     s32 x = first.mX + second.mX;
     s32 y = first.mY + second.mY;
-    return Unk020031acB(x, y);
+    return Vec2WithConstructors(x, y);
 }
 
 void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
@@ -1233,7 +1233,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             ahead.mY = UpdateFlyByAttack_inline2(rotation, ahead.mX, ahead.mY);
             playerPosition = player->GetPosition();
             ahead = AddVec2(*playerPosition, ahead);
-            Unk020031acB toPoint = Sub2bd(ahead, *GetPosition());
+            Vec2WithConstructors toPoint = Sub2bd(ahead, *GetPosition());
             SetFacingAngle(FX_Atan2Idx(toPoint.mY, toPoint.mX));
             mMover.HoldPosition();
             mFieldFlags &= ~FIELD_ACTOR_MAP_COLLISION;
@@ -1279,7 +1279,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             }
             mHeightMotion.mBaseHeight = height;
             TryKnockBackPlayer(0, mPokeParam->mAttackDamage);
-            Unk020031acB fromCamera = Sub2bd(*GetPosition(), *&gFieldContext->mCamera.mCenter);
+            Vec2WithConstructors fromCamera = Sub2bd(*GetPosition(), *&gFieldContext->mCamera.mCenter);
             if (fromCamera.mX >= -0xa0000 && fromCamera.mX <= 0xa0000 && fromCamera.mY >= -0x80000 &&
                 fromCamera.mX <= 0x80000) {
                 break;

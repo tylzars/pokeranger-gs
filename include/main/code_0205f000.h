@@ -240,8 +240,8 @@ public:
     void NopPokemonSkillTable();
     void Unload();
     void Load();
-    struct Unk02042074 *GetEntry(s32 index);
-    struct Unk02042074 *FindEntry(s32 group, s32 key);
+    struct PokemonSkillParam *GetEntry(s32 index);
+    struct PokemonSkillParam *FindEntry(s32 group, s32 key);
 
     /* 00 */ CCsv2BinData mFile;
 };

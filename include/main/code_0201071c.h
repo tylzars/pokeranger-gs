@@ -7,10 +7,10 @@
 #include "main/code_0200fbcc.h"
 
 struct ActorSaveState;
-struct Unk02010a20V;
-struct Unk02010a20W;
+struct ActorSaveEllipse;
+struct ActorSaveVelocity;
 struct ActorSaveGoal;
-struct Unk02010a20Y;
+struct ActorSaveStartPosition;
 class CActor;
 
 struct ActorSavePosition {
@@ -25,10 +25,10 @@ struct ActorSaveGoal {
 struct ActorSaveState {
     /* 00 */ s32 mMoveKind;
     /* 04 */ struct ActorSavePosition mPosition;
-    /* 0c */ struct Unk02010a20Y mStart;
+    /* 0c */ struct ActorSaveStartPosition mStart;
     /* 14 */ struct ActorSaveGoal mGoal;
-    /* 1c */ struct Unk02010a20W mVelocity;
-    /* 24 */ struct Unk02010a20V mEllipse;
+    /* 1c */ struct ActorSaveVelocity mVelocity;
+    /* 24 */ struct ActorSaveEllipse mEllipse;
     /* 38 */ s32 mMoveFrameCount;
     /* 3c */ s32 mMoveFrames;
     /* 40 */ s32 mHeightFlags;

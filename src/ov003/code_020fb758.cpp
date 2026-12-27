@@ -57,7 +57,7 @@ void CCaptureAddBrowserState::Init(CCaptureContext *context) {
     COBJText *text;
 
     mAddList = &context->mBrowserAddList;
-    gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[0]);
+    gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[0]);
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, (s16) (u16) context->mResultBonus.GetBrowserState());
     context->mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
@@ -129,8 +129,8 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
             break;
         case 3:
             if (gMessageWindow.IsMessageActive() == FALSE) {
-                if (mNextEntryIndex < mAddList->mUnk_20) {
-                    gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[mNextEntryIndex]);
+                if (mNextEntryIndex < mAddList->mCount) {
+                    gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[mNextEntryIndex]);
                     gSaveData.SetSceneArg(1, -0x100);
                     gSaveData.SetSceneArg(2, (s16) (u16) context->mResultBonus.GetBrowserState());
                     context->mUpper->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
@@ -151,8 +151,8 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                     mHasPlayedSeq = TRUE;
                 }
                 if (context->IsAdvanceInputPressed() != FALSE) {
-                    if (mNextEntryIndex < mAddList->mUnk_20) {
-                        gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[mNextEntryIndex]);
+                    if (mNextEntryIndex < mAddList->mCount) {
+                        gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[mNextEntryIndex]);
                         gSaveData.SetSceneArg(1, -0x100);
                         gSaveData.SetSceneArg(2, (s16) (u16) context->mResultBonus.GetBrowserState());
                         context->mUpper->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);

@@ -8,10 +8,10 @@
 struct ActorData;
 struct ScriptBlock;
 
-class UnkStruct_02021694 {
+class UnusedScriptData {
 public:
-    ~UnkStruct_02021694() {}
-    /* 0 */ s32 mUnk_00;
+    ~UnusedScriptData() {}
+    /* 0 */ s32 mUnused00;
 };
 
 s32 NopPage2Syscall0(void);

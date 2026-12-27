@@ -178,7 +178,7 @@ BOOL CFieldNpc::IsTouchHit(s32 x, s32 y) {
     top = GetPosition()->mY + (mTouchOffsetY << 0xc);
     width = mTouchWidth << 0xc;
     height = mTouchHeight << 0xc;
-    return IsPointInBox(left, top, width, height, Unk020031acB(x, y));
+    return IsPointInBox(left, top, width, height, Vec2WithConstructors(x, y));
 }
 
 s32 CFieldNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {

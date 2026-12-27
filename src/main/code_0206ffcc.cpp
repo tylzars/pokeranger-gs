@@ -84,8 +84,8 @@ void QueueLoadCommand(s32 status, s32 channelCount, void *buffers[], u32 length,
 }
 
 void SwitchToNextStrm(NNSSndStrmPlayer *player) {
-    struct Unk02010d78 current;
-    struct Unk02010d78 next;
+    struct NextStrmParam current;
+    struct NextStrmParam next;
     s32 *info;
     u8 format;
     u16 sampleRate;

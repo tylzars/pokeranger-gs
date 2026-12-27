@@ -1299,7 +1299,7 @@ void CFieldPlayerControl::UpdateCameraOffset(CFieldContext *context, struct Vec2
         return;
     }
     distance = MUL_FIXED12_ROUNDED(cameraSpeed, context->mFramesPerUpdate << 12);
-    context->mCamera.SetGoalOffset(Unk020031acB(0, 0), distance);
+    context->mCamera.SetGoalOffset(Vec2WithConstructors(0, 0), distance);
 }
 
 void CFieldPlayerControl::ResetMovement() {

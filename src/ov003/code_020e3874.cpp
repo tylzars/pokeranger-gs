@@ -200,10 +200,10 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             RecoverAllGauges(mPlayerManage->mPlayers, args->mHalves[0], FALSE, args->mHalves[1]);
             return TRUE;
         case 0x8d:
-            ExecAssistCommand((Unkov003_020eb170B *) args);
+            ExecAssistCommand((CaptureAssistHitArgs *) args);
             break;
         case 0x8e:
-            ExecPichuSupportCommand((Unkov003_020e433c *) args);
+            ExecPichuSupportCommand((CaptureSupportHitArgs *) args);
             break;
     }
     return FALSE;

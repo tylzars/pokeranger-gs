@@ -260,9 +260,9 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
         }
         DrawLevelGauge(2, thirdLevel, thirdLevel);
         struct MultiPartnerParam *partnerParam = gMultiPartnerTable.GetEntry(partnerIndex);
-        struct Unk02042074 *skill = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) pokemonId, 7));
+        struct PokemonSkillParam *skill = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) pokemonId, 7));
         s32 thirdValue = partnerParam->GetThirdValue(thirdLevel);
-        s32 scaledValue = FX_Mul(thirdValue << 7, skill->mUnk_04 << 4) >> 12;
+        s32 scaledValue = FX_Mul(thirdValue << 7, skill->mDamageRate << 4) >> 12;
         if (scaledValue < 0 || scaledValue >= 1000) {
             scaledValue = 999;
         }
@@ -293,7 +293,7 @@ void CMultiPlayPartnerInfo::ShowLevels(s32 pokemonId, s32 firstLevel, s32 second
     SaveData *saveData;
     s32 partnerIndex;
     struct MultiPartnerParam *partnerParam;
-    struct Unk02042074 *skill;
+    struct PokemonSkillParam *skill;
     s32 thirdValue;
     s32 skillValue;
     s32 scaledValue;
@@ -332,7 +332,7 @@ void CMultiPlayPartnerInfo::ShowLevels(s32 pokemonId, s32 firstLevel, s32 second
     partnerParam = gMultiPartnerTable.GetEntry(partnerIndex);
     skill = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) pokemonId, 7));
     thirdValue = partnerParam->GetThirdValue(thirdLevel);
-    skillValue = skill->mUnk_04 << 4;
+    skillValue = skill->mDamageRate << 4;
     scaledValue = FX_Mul(thirdValue << 7, skillValue) >> 0xc;
     if (scaledValue < 0 || scaledValue >= 0x3e8) {
         scaledValue = 0x3e7;
@@ -370,7 +370,7 @@ s32 CMultiPlayPartnerInfo::GetCurrentThirdValue() {
     s32 pokemonId;
     s32 partnerIndex;
     struct MultiPartnerParam *partnerParam;
-    struct Unk02042074 *skill;
+    struct PokemonSkillParam *skill;
     s32 thirdValue;
     s32 skillValue;
     s32 scaledValue;
@@ -380,7 +380,7 @@ s32 CMultiPlayPartnerInfo::GetCurrentThirdValue() {
     partnerParam = gMultiPartnerTable.GetEntry(partnerIndex);
     skill = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) pokemonId, 7));
     thirdValue = partnerParam->GetThirdValue(gSaveData.GetMultiPartnerThirdLevel(partnerIndex)) << 7;
-    skillValue = skill->mUnk_04 << 4;
+    skillValue = skill->mDamageRate << 4;
     scaledValue = FX_Mul(thirdValue, skillValue) >> 0xc;
     if (scaledValue >= 0 && scaledValue < 0x3e8) {
         return scaledValue;

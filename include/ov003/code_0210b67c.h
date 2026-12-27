@@ -160,7 +160,7 @@ public:
     virtual ~CSkyPlayer();
     virtual void Update(s32 frames);
     virtual void Draw();
-    void StartFadeMove(Unk020031acB endPos, Unk020031acB startPos, s32 frameCount);
+    void StartFadeMove(Vec2WithConstructors endPos, Vec2WithConstructors startPos, s32 frameCount);
     BOOL UpdateFadeMove();
     void StartMoveWithDepth(struct Vec3 *goal, s32 frameCount);
     void UpdateMoveWithDepth();
@@ -219,8 +219,8 @@ public:
     /* 2b8 */ s32 mSecondGaugeMax;
     /* 2bc */ class CSkyEnemyObject *mTargetEnemy;
     /* 2c0 */ CActorIcon mIcon;
-    /* 698 */ Unk020031acB mFadeInEndPos;
-    /* 6a0 */ Unk020031acB mFadeInStartPos;
+    /* 698 */ Vec2WithConstructors mFadeInEndPos;
+    /* 6a0 */ Vec2WithConstructors mFadeInStartPos;
     /* 6a8 */ s32 mRotationFrames;
     /* 6ac */ s32 mRotationFrameCount;
     /* 6b0 */ s32 mStartAngle;

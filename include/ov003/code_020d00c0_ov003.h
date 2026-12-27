@@ -210,7 +210,7 @@ public:
     /* 05c */ u16 mShakeTimer;
     /* 05e */ u8 pad_5e[0x2];
     /* 060 */ CaptureResultBonus mResultBonus;
-    /* 08c */ struct Unkov003_020fb8a8C mBrowserAddList;
+    /* 08c */ struct BrowserAddList mBrowserAddList;
     /* 0b0 */ struct BonusPointsDisplay *mBonusPointsDisplay;
     /* 0b4 */ u16 mScriptedPartyCount;
     /* 0b6 */ u16 mScriptedPartyIds[4];

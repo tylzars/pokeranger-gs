@@ -581,7 +581,7 @@ void CCommuContext::WritePlayerState(CCommuDataManager *commuData, s32 aid) {
 }
 
 extern s32 gCommuJumpPokemonPlacementsGuard;
-struct Unkov002_0212c268 gCommuJumpPokemonPlacements[32];
+struct FieldPokemonPlacement gCommuJumpPokemonPlacements[32];
 
 void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataManager *commuData) {
     CFieldPlayer *player;
@@ -648,7 +648,7 @@ static inline s32 *FillPokemonPlacements_inline2(s32 a, s32 b) {
     return &v1[b];
 }
 
-s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct Unkov002_0212c268 *placements,
+s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct FieldPokemonPlacement *placements,
                                          CCommuDataManager *commuData) {
     s32 count;
     s32 recordIndex;
@@ -665,13 +665,13 @@ s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct Unkov002_0212c268
             u16 x = record->mX & 0x3fff;
             u16 y = record->mY & 0x3fff;
 
-            placements->mUnk_00 = recordIndex | 0x20000000;
-            placements->mUnk_04 = *FillPokemonPlacements_inline2(groupIndex, slot);
-            placements->mUnk_08 = x << 12;
-            placements->mUnk_0c = y << 12;
-            placements->mUnk_10 = record->mSendArg;
-            placements->mUnk_12 = 1;
-            placements->mUnk_13 = 0;
+            placements->mObjectId = recordIndex | 0x20000000;
+            placements->mPokemonId = *FillPokemonPlacements_inline2(groupIndex, slot);
+            placements->mX = x << 12;
+            placements->mY = y << 12;
+            placements->mFacingAngle = record->mSendArg;
+            placements->mUnused12 = 1;
+            placements->mUnused13 = 0;
             placements++;
             count++;
         }

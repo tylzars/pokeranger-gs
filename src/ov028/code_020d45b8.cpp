@@ -151,10 +151,10 @@ void CDemoObject::UpdateArcMove() {
     CDemoObject_SetPosition(this, x, y);
 }
 
-static inline Unk020031acB GetOffsetBetween(const Vec2 &goal, const Vec2 &position) {
+static inline Vec2WithConstructors GetOffsetBetween(const Vec2 &goal, const Vec2 &position) {
     s32 x = goal.mX - position.mX;
     s32 y = goal.mY - position.mY;
-    return Unk020031acB(x, y);
+    return Vec2WithConstructors(x, y);
 }
 
 static inline s32 GetOffsetLength(Vec2 offset) {

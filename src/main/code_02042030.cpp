@@ -14,13 +14,13 @@ void PokemonSkillTable::Load() {
     gBinaryFileLoadManage->Load(&mFile, 0x1abf, NULL, 0);
 }
 
-struct Unk02042074 *PokemonSkillTable::GetEntry(s32 index) {
-    return (struct Unk02042074 *) mFile.GetRow(index);
+struct PokemonSkillParam *PokemonSkillTable::GetEntry(s32 index) {
+    return (struct PokemonSkillParam *) mFile.GetRow(index);
 }
 
-struct Unk02042074 *PokemonSkillTable::FindEntry(s32 group, s32 key) {
+struct PokemonSkillParam *PokemonSkillTable::FindEntry(s32 group, s32 key) {
     u16 index;
-    struct Unk02042074 *entry;
+    struct PokemonSkillParam *entry;
     s32 entryGroup;
     s32 entryKey;
 
@@ -28,9 +28,9 @@ struct Unk02042074 *PokemonSkillTable::FindEntry(s32 group, s32 key) {
     if (mFile.GetRowCount() > 0) {
         do {
             entry = GetEntry(index);
-            entryGroup = entry->mUnk_06;
+            entryGroup = entry->mAssistKind;
             if (group == entryGroup) {
-                entryKey = entry->mUnk_07;
+                entryKey = entry->mLevel;
                 if (key == entryKey) {
                     return entry;
                 }

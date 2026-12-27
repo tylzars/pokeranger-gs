@@ -1349,7 +1349,7 @@ static inline void SetVec3(struct Vec3 *vector, s32 x, s32 y, s32 z) {
     vector->z = z;
 }
 
-static inline Unk020031acB TiltVector(Vec2 vector, s32 degrees) {
+static inline Vec2WithConstructors TiltVector(Vec2 vector, s32 degrees) {
     struct Vec3 source;
 
     SetVec3(&source, vector.mX, 0, vector.mY);
@@ -1366,13 +1366,13 @@ static inline Unk020031acB TiltVector(Vec2 vector, s32 degrees) {
     MTX_MultVec43(&source, &matrix, &turned);
     s32 x = turned.x;
     s32 z = turned.z;
-    return Unk020031acB(x, z);
+    return Vec2WithConstructors(x, z);
 }
 
-static inline Unk020031acB AddVectors(const Vec2 &left, const Vec2 &right) {
+static inline Vec2WithConstructors AddVectors(const Vec2 &left, const Vec2 &right) {
     s32 x = left.mX + right.mX;
     s32 y = left.mY + right.mY;
-    return Unk020031acB(x, y);
+    return Vec2WithConstructors(x, y);
 }
 
 void CEnvEffMassEmitter::AdvanceFlashingOrbitParticle(struct MassEmitterParticle *particle,
@@ -1383,8 +1383,8 @@ void CEnvEffMassEmitter::AdvanceFlashingOrbitParticle(struct MassEmitterParticle
     particle->mOffset.mX = FX_Mul(particle->mRadius, sin);
     particle->mOffset.mY = FX_Mul(particle->mRadius, cos);
 
-    Unk020031acB rotated __attribute__((aligned(4))) = TiltVector(*&particle->mOffset, particle->mTiltDegrees);
-    Unk020031acB position = AddVectors(*(Vec2 *) particle, rotated);
+    Vec2WithConstructors rotated __attribute__((aligned(4))) = TiltVector(*&particle->mOffset, particle->mTiltDegrees);
+    Vec2WithConstructors position = AddVectors(*(Vec2 *) particle, rotated);
     *&sprite->mPosition = position;
     if (particle->mIsFading == FALSE) {
         particle->mAngle += particle->mAnglePerCall;

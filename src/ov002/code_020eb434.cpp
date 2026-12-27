@@ -83,10 +83,11 @@ static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
     npc->mFollowTrail.mLeaderOffset.mY = y;
 }
 s32 CFieldPartyNpcManage::ArrangeAround(Vec2 *center) {
-    static Unk020031acB offsets[7] = {
-        Unk020031acB(-0x10000, -0x11000), Unk020031acB(0x10000, -0x11000), Unk020031acB(-0x10000, 0x11000),
-        Unk020031acB(0, -0x16000),        Unk020031acB(0, 0x16000),        Unk020031acB(-0x14000, 0),
-        Unk020031acB(0x14000, 0),
+    static Vec2WithConstructors offsets[7] = {
+        Vec2WithConstructors(-0x10000, -0x11000), Vec2WithConstructors(0x10000, -0x11000),
+        Vec2WithConstructors(-0x10000, 0x11000),  Vec2WithConstructors(0, -0x16000),
+        Vec2WithConstructors(0, 0x16000),         Vec2WithConstructors(-0x14000, 0),
+        Vec2WithConstructors(0x14000, 0),
     };
     s32 freeMask;
     BOOL hasMember;

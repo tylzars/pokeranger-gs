@@ -273,7 +273,7 @@ void func_020677c0(IUnk02067768 **args) {
     (*args)->func_v3();
 }
 
-void func_020677d8(struct Unk020677d8 *args, s32 argCount) {
+void func_020677d8(struct ScriptObjectCallArgs *args, s32 argCount) {
     args->mObject->func_v4(args->mFirstArg, &args->mOtherArgs, argCount - 2);
 }
 

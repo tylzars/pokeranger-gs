@@ -169,8 +169,8 @@ void CFieldActor::ShowShadow() {
     mShadow.Enable();
 }
 
-static inline Unk020031acB func_v2_inline(const Vec2 &a0, const Vec2 &a1) {
-    Unk020031acB v1(a0);
+static inline Vec2WithConstructors func_v2_inline(const Vec2 &a0, const Vec2 &a1) {
+    Vec2WithConstructors v1(a0);
 
     v1.mX += a1.mX;
     v1.mY += a1.mY;
@@ -204,7 +204,7 @@ void CFieldActor::Update(s32 frames) {
     s32 value;
     s32 i;
 
-    Unk020031acB oldPosition(mMover.mPosition);
+    Vec2WithConstructors oldPosition(mMover.mPosition);
     context = gFieldContext;
     switch (mLeaveState) {
         case FIELD_ACTOR_LEAVE_MOVE:
@@ -267,7 +267,7 @@ void CFieldActor::Update(s32 frames) {
         mIcon.Update(frames);
     }
     if (mShadow.mEnabled) {
-        Unk020031acB position = func_v2_inline(*GetPosition(), mAnimPlayer.mOffset);
+        Vec2WithConstructors position = func_v2_inline(*GetPosition(), mAnimPlayer.mOffset);
         func_v2_inline5(&mShadow, position, mShadowOffset);
         mShadow.Update(frames);
     }

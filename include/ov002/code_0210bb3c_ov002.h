@@ -91,7 +91,8 @@ public:
     virtual void InitPlayerPartner(s32 playerIndex, s32 pokemonId);
     virtual CCommuFieldPartnerPokemonState *GetPartnerState(s32 playerIndex);
     virtual void WritePlayerState(CCommuDataManager *commuData, s32 aid);
-    s32 FillPokemonPlacements(s32 areaIndex, struct Unkov002_0212c268 *placements, class CCommuDataManager *commuData);
+    s32 FillPokemonPlacements(s32 areaIndex, struct FieldPokemonPlacement *placements,
+                              class CCommuDataManager *commuData);
     struct ActorData *FindOrLoadPokemonData(s32 pokemonId, s32 kindMask, s32 loadFlags);
     void CheckStateChange();
 

@@ -235,7 +235,7 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
         return;
     }
 
-    enum Unkov002_0210c978E slot = (enum Unkov002_0210c978E)(recordIndex % 3);
+    enum CommuPokemonSlot slot = (enum CommuPokemonSlot)(recordIndex % 3);
     struct CommuAreaPokemon *record = &gCommuData.mAreaPokemonGroups[recordIndex / 3].mPokemon[slot];
 
     pokemon->SetActKind(record->mActKind);

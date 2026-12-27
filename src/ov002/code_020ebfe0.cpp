@@ -45,7 +45,7 @@ void CFieldFollowTrail::ComputeNextPosition(struct Vec2 *position, struct Vec2 *
         if (y == 0 && diffY != 0) {
             y = diffY;
         }
-        *&nextPoint = Unk020031acB(position->mX + x, position->mY + y);
+        *&nextPoint = Vec2WithConstructors(position->mX + x, position->mY + y);
     }
     if (keepsGap == TRUE &&
         ComputeApproxLength(nextPoint.mX - followedPosition->mX, nextPoint.mY - followedPosition->mY) < minGap) {
@@ -57,7 +57,7 @@ void CFieldFollowTrail::ComputeNextPosition(struct Vec2 *position, struct Vec2 *
         u16 inv = -angle;
         s32 sin = FX_SinIdx(inv);
         s32 cos = FX_CosIdx(inv);
-        Unk020031acB followedOffset(followedPosition->mX - position->mX, followedPosition->mY - position->mY);
+        Vec2WithConstructors followedOffset(followedPosition->mX - position->mX, followedPosition->mY - position->mY);
         s32 rotatedX = FX_Mul(cos, followedOffset.mX) - FX_Mul(sin, followedOffset.mY);
         s32 rotatedY = FX_Mul(sin, followedOffset.mX) + FX_Mul(cos, followedOffset.mY);
         s32 halfChord = FX_Sqrt(FX_Mul(minGap, minGap) - FX_Mul(rotatedY, rotatedY));
@@ -151,7 +151,7 @@ void CFieldFollowTrail::AdvanceNextPoint(struct Vec2 *position, struct Vec2 *goa
             loopAngleDiff = -loopAngleDiff;
         }
         if (loopAngleDiff > 0x4000) {
-            Unk020031acB point = mPoints[index];
+            Vec2WithConstructors point = mPoints[index];
             Vec2 hitPosition;
             if (gFieldPartyManage.IsPathBlocked(position, &point, 0x7000, &hitPosition, 1) == FALSE) {
                 mPointCount = mPointCount - ((index - mFirstPointIndex + 0x20) & 0x1f);
@@ -173,8 +173,8 @@ Vec2 *CFieldFollowTrail::GetActorPosition(CFieldActor *actor) {
     return actor->GetPosition();
 }
 
-static inline Unk020031acB MoveTowardLeader_inline(const Vec2 &a, const Vec2 &b) {
-    return Unk020031acB(a.mX - b.mX, a.mY - b.mY);
+static inline Vec2WithConstructors MoveTowardLeader_inline(const Vec2 &a, const Vec2 &b) {
+    return Vec2WithConstructors(a.mX - b.mX, a.mY - b.mY);
 }
 
 BOOL CFieldFollowTrail::MoveTowardLeader(CFieldActor *follower, s32 speed) {
@@ -184,7 +184,7 @@ BOOL CFieldFollowTrail::MoveTowardLeader(CFieldActor *follower, s32 speed) {
     destination.mX = leaderPosition.mX + mLeaderOffset.mX;
     destination.mY = leaderPosition.mY + mLeaderOffset.mY;
     Vec2 position = *GetActorPosition(follower);
-    Unk020031acB remaining = MoveTowardLeader_inline(destination, position);
+    Vec2WithConstructors remaining = MoveTowardLeader_inline(destination, position);
     if (remaining.mX == 0 && remaining.mY == 0) {
         mPointCount = 0;
         return TRUE;
@@ -197,7 +197,8 @@ BOOL CFieldFollowTrail::MoveTowardLeader(CFieldActor *follower, s32 speed) {
             AddPoint(&followedPosition);
             AdvanceNextPoint(&position, &followedPosition, &destination);
             if (position.mX == destination.mX && position.mY == destination.mY) {
-                destination = Unk020031acB(leaderPosition.mX + mLeaderOffset.mX, leaderPosition.mY + mLeaderOffset.mY);
+                destination =
+                    Vec2WithConstructors(leaderPosition.mX + mLeaderOffset.mX, leaderPosition.mY + mLeaderOffset.mY);
                 mPointCount = 0;
                 AddPoint(&destination);
             }

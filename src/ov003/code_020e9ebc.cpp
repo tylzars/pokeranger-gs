@@ -103,10 +103,10 @@ static inline BOOL BoostSkill_inline(s32 a1, s32 a2, s32 a3) {
 }
 
 void CapturePartyAssist::BoostSkill() {
-    struct Unk02042074 *skill;
+    struct PokemonSkillParam *skill;
     s32 key;
     s32 boostedIndex;
-    struct Unk02042074 *boosted;
+    struct PokemonSkillParam *boosted;
 
     if (BoostSkill_inline(mState, CAPTURE_PARTY_ASSIST_STATE_ACTING, CAPTURE_PARTY_ASSIST_STATE_DONE)) {
         return;
@@ -115,7 +115,7 @@ void CapturePartyAssist::BoostSkill() {
     if (!skill) {
         return;
     }
-    key = skill->mUnk_07;
+    key = skill->mLevel;
     if (key % 0xa != 5) {
         return;
     }
@@ -124,11 +124,11 @@ void CapturePartyAssist::BoostSkill() {
     if (!boosted) {
         return;
     }
-    if (mSkill->HasSkillFiles(boosted->mUnk_00) != FALSE) {
+    if (mSkill->HasSkillFiles(boosted->mSkillId) != FALSE) {
         mSkillIndex = boostedIndex;
         mSkillParam = boosted;
         mSkill->ClearSkill();
-        mSkill->LoadSkill(mSkillParam->mUnk_00);
+        mSkill->LoadSkill(mSkillParam->mSkillId);
         return;
     }
     if (boostedIndex != 0x1cd) {
@@ -138,13 +138,13 @@ void CapturePartyAssist::BoostSkill() {
     mSkillParam = boosted;
     mSkill->ClearSkill();
     mSkill->mActorDataManage = &gCaptureActorDataManage;
-    mSkill->LoadSkill(mSkillParam->mUnk_00);
+    mSkill->LoadSkill(mSkillParam->mSkillId);
     mBoostFlags = mBoostFlags | 1;
 }
 
 void CapturePartyAssist::RequestFiles() {
     struct ActorData *shadowData;
-    struct Unk02042074 *skill;
+    struct PokemonSkillParam *skill;
 
     shadowData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
@@ -153,7 +153,7 @@ void CapturePartyAssist::RequestFiles() {
         RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         skill = mSkillParam;
         if (skill) {
-            mSkill->SetSkill(skill->mUnk_00);
+            mSkill->SetSkill(skill->mSkillId);
             LoadCaptureSkillVram(&gCaptureBuffers.mAssistSkillVram, mSkill);
             mSkill->mFlags |= SKILL_FLAG_SORT_LOWER;
             mSkill->CreateShadows(shadowData, 0xb, 0);
@@ -162,7 +162,7 @@ void CapturePartyAssist::RequestFiles() {
         RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         skill = mSkillParam;
         if (skill) {
-            mSkill->LoadSkill(skill->mUnk_00);
+            mSkill->LoadSkill(skill->mSkillId);
             mSkill->mFlags |= SKILL_FLAG_SORT_LOWER;
             mSkill->CreateShadows(shadowData, 0xb, 0);
         }

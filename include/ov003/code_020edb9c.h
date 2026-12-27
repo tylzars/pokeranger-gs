@@ -195,7 +195,7 @@ public:
     void SetSizeScale(s32 scale);
     void FinishCapture();
     void ApplyExtraSkills();
-    void SetSkillSlotData(s32 slot, struct UnkStruct_020edb9cD *source);
+    void SetSkillSlotData(s32 slot, struct CaptureSkillSlot *source);
     void UpdateHeightChange(s32 frames);
     void UpdateAction(s32 frames);
     BOOL UpdateSetup();
@@ -323,7 +323,7 @@ public:
     /* 0244 */ struct CaptureChangeAnim *mChangeAnim;
     /* 0248 */ CapturePokemonParam *mCaptureParam;
     /* 024c */ PokeParam *mPokeParam;
-    /* 0250 */ UnkStruct_020edb9cD mSkillSlots[6];
+    /* 0250 */ CaptureSkillSlot mSkillSlots[6];
     /* 028c */ CCapturePokemonScriptManage mScriptManage;
     /* 0294 */ struct ScriptBlock *mScriptBlock;
     /* 0298 */ ScriptRunner mScriptRunners[2];

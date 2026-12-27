@@ -145,8 +145,8 @@ void CSkyCaptureAfterState::Proc(CSkyContext *context, s32 frames) {
             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
             ctx->mEnableFlags = 0xf3;
         case SKY_CAPTURE_AFTER_STATE_FADE_IN: {
-            Unk020031acB pos(ctx->mPlayer.mFadeInEndPos);
-            Unk020031acB vel(ctx->mPlayer.mFadeInStartPos);
+            Vec2WithConstructors pos(ctx->mPlayer.mFadeInEndPos);
+            Vec2WithConstructors vel(ctx->mPlayer.mFadeInStartPos);
             CSkyUpper *upper = &ctx->mUpper;
             if (ctx->mMode == SKY_MODE_SKY) {
                 pos.mX = 0x80000;

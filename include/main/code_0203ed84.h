@@ -97,7 +97,7 @@ struct MapEnterParams {
         };
         struct MapEnterPlayer mPlayers[4];
     };
-    /* 40 */ struct Unkov002_0212c268 *mPokemonPlacements;
+    /* 40 */ struct FieldPokemonPlacement *mPokemonPlacements;
     /* 44 */ s32 mPokemonPlacementCount;
     /* 48 */ s32 mFirstObjectId;
     /* 4c */ s32 mFirstNpcId;

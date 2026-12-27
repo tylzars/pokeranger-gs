@@ -376,8 +376,8 @@ s32 SendBinSender::StartSendBinSession(SendBinSenderWork *work, s32 sendBinIndex
     return 0;
 }
 
-struct Unkov027_020d876cZ {
-    /* 00 */ u8 mUnk_00[0x10];
+struct SendBinRc4Key {
+    /* 00 */ u8 mBytes[0x10];
 };
 
 u8 *SendBinSender::LoadSendBin(s32 fileId) {
@@ -388,8 +388,7 @@ u8 *SendBinSender::LoadSendBin(s32 fileId) {
     CBinaryFile file;
     gBinaryFileLoadManage->Load(&file, fileId, NULL, 1);
     memcpy(mSendBin, file.mData, 0x3a8);
-    struct Unkov027_020d876cZ rc4Key = {0x24, 5,    0x79, 0x11, 3, 0x85, 0x29, 6,
-                                        0x63, 0x10, 0x10, 0x75, 2, 8,    0x34, 0xab};
+    struct SendBinRc4Key rc4Key = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
     rc4.Init((const u8 *) &rc4Key, 0x10);
     data = mSendBin;
     rc4.Crypt(data, 0x3a8, data);
@@ -406,11 +405,11 @@ s32 SendBinSender::CountSendBinReceivers(SendBinSenderWork *work) {
     return count;
 }
 
-struct Unkov027_020d8860Z {
+struct SendBinBodyKey {
     /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mCrc;
     /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mMacMiddleCopy;
 };
 
 void SendBinSender::EncryptSendBinBody(u8 *data, u8 *out) {
@@ -420,7 +419,7 @@ void SendBinSender::EncryptSendBinBody(u8 *data, u8 *out) {
     s32 i;
     s32 wordIndex;
     void *rc4;
-    struct Unkov027_020d8860Z key;
+    struct SendBinBodyKey key;
 
     crcTable = (u16 *) AllocMemory(0x200, 4);
     MATHi_CRC16InitTableRev(crcTable, 0xa001);
@@ -431,8 +430,8 @@ void SendBinSender::EncryptSendBinBody(u8 *data, u8 *out) {
     OS_GetMacAddress(&key);
     mask = 0xd679;
     i = 0;
-    key.mUnk_06 = key.mUnk_02;
-    key.mUnk_02 = crc;
+    key.mMacMiddleCopy = key.mCrc;
+    key.mCrc = crc;
     do {
         wordIndex = i;
         i++;

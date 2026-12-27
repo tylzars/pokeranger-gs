@@ -95,11 +95,11 @@ static inline s32 BitE413c(s32 n) {
 static inline u8 BitE413d(s32 b, s32 n) {
     return b << n;
 }
-BOOL CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *command) {
+BOOL CCapturePlayer::ExecAssistCommand(CaptureAssistHitArgs *command) {
     s32 skillId;
     CCaptureCommandManage *commands;
     CCapturePokemonManage *pokemonManage;
-    struct Unk02042074 *skillData;
+    struct PokemonSkillParam *skillData;
     s32 statusKind;
     u16 duration;
     s32 skillLevel;
@@ -116,22 +116,23 @@ BOOL CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *command) {
     ActorIterator iterator;
 
     if (IsCaptureHost()) {
-        skillId = command->mUnk_00;
+        skillId = command->mSkillIndex;
         commands = (*&gCaptureCommandManage);
         pokemonManage = gCapturePokemonManage;
         skillData = gPokemonSkillTable.GetEntry(skillId);
-        statusKind = skillData->mUnk_08;
-        duration = skillData->mUnk_02;
+        statusKind = skillData->mStatusKind;
+        duration = skillData->mStatusDuration;
         if (!mContext->IsSinglePlay() && (statusKind == 1 || statusKind == 4)) {
-            skillLevel = skillData->mUnk_07;
-            duration = (gPokemonSkillTable.FindEntry(skillData->mUnk_06, skillLevel / 0xa * 0xa + 7))->mUnk_02;
+            skillLevel = skillData->mLevel;
+            duration =
+                (gPokemonSkillTable.FindEntry(skillData->mAssistKind, skillLevel / 0xa * 0xa + 7))->mStatusDuration;
         }
         if (!mContext->IsSinglePlay() && statusKind == 3) {
             duration >>= 1;
         }
         if (mContext->IsSinglePlay()) {
-            assistDamage =
-                command->mUnk_04 != 0 ? ComputePartnerAssistDamage(command) : ComputePartyAssistDamage(command);
+            assistDamage = command->mIsPartnerOrBoosted != 0 ? ComputePartnerAssistDamage(command)
+                                                             : ComputePartyAssistDamage(command);
             damage = assistDamage;
             context = mContext;
             if ((context->mScriptedMode & 1) != 0) {
@@ -145,8 +146,8 @@ BOOL CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *command) {
         if (pokemon) {
             do {
                 objectId = pokemon->mUnk_08 & 0xff;
-                if ((command->mUnk_05 & (1 << objectId)) != 0) {
-                    assistKind = skillData->mUnk_06;
+                if ((command->mHitMask & (1 << objectId)) != 0) {
+                    assistKind = skillData->mAssistKind;
                     statusBits = 0;
                     power = damage;
                     if (statusKind != 0) {
@@ -170,15 +171,15 @@ BOOL CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *command) {
     return TRUE;
 }
 
-struct Unkov003_020e433c {
+struct CaptureSupportHitArgs {
     /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
+    /* 02 */ u16 mDamage;
+    /* 04 */ u16 mStatusDuration;
+    /* 06 */ u8 mHitMask;
+    /* 07 */ u8 mStatusBits;
 };
 
-BOOL CCapturePlayer::ExecPichuSupportCommand(Unkov003_020e433c *command) {
+BOOL CCapturePlayer::ExecPichuSupportCommand(CaptureSupportHitArgs *command) {
     CCaptureCommandManage *commands;
     s32 statusBits;
     u16 duration;
@@ -190,16 +191,16 @@ BOOL CCapturePlayer::ExecPichuSupportCommand(Unkov003_020e433c *command) {
 
     if (IsCaptureHost()) {
         commands = (*&gCaptureCommandManage);
-        statusBits = command->mUnk_07;
-        duration = command->mUnk_04;
-        damage = command->mUnk_02;
+        statusBits = command->mStatusBits;
+        duration = command->mStatusDuration;
+        damage = command->mDamage;
         iterator.Init((*&gCapturePokemonManage));
         pokemon = iterator.Next();
         if (pokemon) {
             shortDamage = damage;
             do {
                 objectId = pokemon->mUnk_08 & 0xff;
-                if ((command->mUnk_06 & (1 << objectId)) != 0) {
+                if ((command->mHitMask & (1 << objectId)) != 0) {
                     commands->StoreSkillHit(objectId, shortDamage, statusBits, duration);
                 }
                 pokemon = iterator.Next();

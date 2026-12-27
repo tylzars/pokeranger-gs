@@ -75,17 +75,17 @@ BOOL FieldMapCollision::SweepCircleToPoint(struct Vec2 *point, struct Vec2 *cent
     return FALSE;
 }
 
-struct Unkov002_020f95cc {
-    Unkov002_020f95cc() {}
+struct Vec2WithEmptyConstructor {
+    Vec2WithEmptyConstructor() {}
 
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
 };
 
-static inline struct Unkov002_020f95cc IntersectCircleFraction_inline(const struct Vec2 *a, s32 b) {
-    struct Unkov002_020f95cc c;
-    c.mUnk_00 = FX_Mul(a->mX, b);
-    c.mUnk_04 = FX_Mul(a->mY, b);
+static inline struct Vec2WithEmptyConstructor IntersectCircleFraction_inline(const struct Vec2 *a, s32 b) {
+    struct Vec2WithEmptyConstructor c;
+    c.mX = FX_Mul(a->mX, b);
+    c.mY = FX_Mul(a->mY, b);
     return c;
 }
 
@@ -110,9 +110,9 @@ BOOL IntersectCircleFraction(FieldMapCollision *collision, struct Vec2 *origin, 
                     *outFraction = fraction;
                 }
                 if (outPoint) {
-                    struct Unkov002_020f95cc scaled = IntersectCircleFraction_inline(direction, fraction);
-                    s32 x = origin->mX + scaled.mUnk_00;
-                    s32 y = origin->mY + scaled.mUnk_04;
+                    struct Vec2WithEmptyConstructor scaled = IntersectCircleFraction_inline(direction, fraction);
+                    s32 x = origin->mX + scaled.mX;
+                    s32 y = origin->mY + scaled.mY;
                     outPoint->mX = x;
                     outPoint->mY = y;
                 }
@@ -286,7 +286,7 @@ BOOL CFieldPokemon::IsTouchHit(s32 x, s32 y) {
     touchRect.mX += GetPosition()->mX;
     height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     touchRect.mY += GetPosition()->mY - height;
-    return IsPointInRect(touchRect, Unk020031acB(x, y));
+    return IsPointInRect(touchRect, Vec2WithConstructors(x, y));
 }
 
 s32 CFieldPokemon::OnTouchPressed(CFieldContext *context, s32 a2, s32 a3) {

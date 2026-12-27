@@ -294,8 +294,8 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             if (gScreenFaders.IsFading(0) == FALSE) {
                 CSkyPlayer *player = &context->mPlayer;
 
-                Unk020031acB startPos(*player->GetPosition());
-                Unk020031acB goalPos(player->mFadeInStartPos);
+                Vec2WithConstructors startPos(*player->GetPosition());
+                Vec2WithConstructors goalPos(player->mFadeInStartPos);
 
                 player->StartFadeMove(startPos, goalPos, 30);
                 gSkyCameras->StartPitchChange(0x2aaa, 60);

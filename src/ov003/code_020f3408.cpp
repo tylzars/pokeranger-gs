@@ -187,19 +187,25 @@ CCapturePokemon *CCapturePokemonManage::AddInfoPokemon(struct CaptureParentPokem
 CCapturePokemonManage gCapturePokemonManageObject;
 
 // The screen positions of one, then two, then three Pokemon and so on up to eight.
-Unk020031acB gCapturePokemonPositions[36] = {
-    Unk020031acB(0x80000, 0x60000), Unk020031acB(0x48000, 0x60000), Unk020031acB(0xb8000, 0x60000),
-    Unk020031acB(0x80000, 0x30000), Unk020031acB(0x48000, 0x70000), Unk020031acB(0xb8000, 0x70000),
-    Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000), Unk020031acB(0x48000, 0x90000),
-    Unk020031acB(0xb8000, 0x90000), Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000),
-    Unk020031acB(0x48000, 0x90000), Unk020031acB(0xb8000, 0x90000), Unk020031acB(0x80000, 0x60000),
-    Unk020031acB(0x58000, 0x30000), Unk020031acB(0xa8000, 0x30000), Unk020031acB(0x28000, 0x60000),
-    Unk020031acB(0xd8000, 0x62000), Unk020031acB(0x58000, 0x90000), Unk020031acB(0xa8000, 0x90000),
-    Unk020031acB(0x58000, 0x30000), Unk020031acB(0xa8000, 0x30000), Unk020031acB(0x28000, 0x60000),
-    Unk020031acB(0xd8000, 0x60000), Unk020031acB(0x58000, 0x90000), Unk020031acB(0xa8000, 0x90000),
-    Unk020031acB(0x80000, 0x60000), Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000),
-    Unk020031acB(0x28000, 0x60000), Unk020031acB(0xd8000, 0x60000), Unk020031acB(0x48000, 0x90000),
-    Unk020031acB(0xbc000, 0x90000), Unk020031acB(0x80000, 0x48000), Unk020031acB(0x80000, 0x78000),
+Vec2WithConstructors gCapturePokemonPositions[36] = {
+    Vec2WithConstructors(0x80000, 0x60000), Vec2WithConstructors(0x48000, 0x60000),
+    Vec2WithConstructors(0xb8000, 0x60000), Vec2WithConstructors(0x80000, 0x30000),
+    Vec2WithConstructors(0x48000, 0x70000), Vec2WithConstructors(0xb8000, 0x70000),
+    Vec2WithConstructors(0x48000, 0x30000), Vec2WithConstructors(0xb8000, 0x30000),
+    Vec2WithConstructors(0x48000, 0x90000), Vec2WithConstructors(0xb8000, 0x90000),
+    Vec2WithConstructors(0x48000, 0x30000), Vec2WithConstructors(0xb8000, 0x30000),
+    Vec2WithConstructors(0x48000, 0x90000), Vec2WithConstructors(0xb8000, 0x90000),
+    Vec2WithConstructors(0x80000, 0x60000), Vec2WithConstructors(0x58000, 0x30000),
+    Vec2WithConstructors(0xa8000, 0x30000), Vec2WithConstructors(0x28000, 0x60000),
+    Vec2WithConstructors(0xd8000, 0x62000), Vec2WithConstructors(0x58000, 0x90000),
+    Vec2WithConstructors(0xa8000, 0x90000), Vec2WithConstructors(0x58000, 0x30000),
+    Vec2WithConstructors(0xa8000, 0x30000), Vec2WithConstructors(0x28000, 0x60000),
+    Vec2WithConstructors(0xd8000, 0x60000), Vec2WithConstructors(0x58000, 0x90000),
+    Vec2WithConstructors(0xa8000, 0x90000), Vec2WithConstructors(0x80000, 0x60000),
+    Vec2WithConstructors(0x48000, 0x30000), Vec2WithConstructors(0xb8000, 0x30000),
+    Vec2WithConstructors(0x28000, 0x60000), Vec2WithConstructors(0xd8000, 0x60000),
+    Vec2WithConstructors(0x48000, 0x90000), Vec2WithConstructors(0xbc000, 0x90000),
+    Vec2WithConstructors(0x80000, 0x48000), Vec2WithConstructors(0x80000, 0x78000),
 };
 
 static inline CCapturePokemon *AddEntryPokemon_inline() {

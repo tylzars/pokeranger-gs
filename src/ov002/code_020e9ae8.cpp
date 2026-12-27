@@ -317,10 +317,11 @@ void FieldCompanionManage::AddFollower(CFieldPokemon *pokemon) {
     }
     mFollowers[mFollowerCount] = pokemon;
     mFollowerCount++;
-    Unk020031acB offsets[8] = {Unk020031acB(0xa000, 0x18000),    Unk020031acB(0xa000, -0x24000),
-                               Unk020031acB(-0x10000, 0x18000),  Unk020031acB(0x24000, 0x18000),
-                               Unk020031acB(-0x1a000, -0x14000), Unk020031acB(0x2e000, -0x14000),
-                               Unk020031acB(-0x20000, 0x4000),   Unk020031acB(0x34000, 0x4000)};
+    Vec2WithConstructors offsets[8] = {
+        Vec2WithConstructors(0xa000, 0x18000),    Vec2WithConstructors(0xa000, -0x24000),
+        Vec2WithConstructors(-0x10000, 0x18000),  Vec2WithConstructors(0x24000, 0x18000),
+        Vec2WithConstructors(-0x1a000, -0x14000), Vec2WithConstructors(0x2e000, -0x14000),
+        Vec2WithConstructors(-0x20000, 0x4000),   Vec2WithConstructors(0x34000, 0x4000)};
     for (u32 i = 1; i < mFollowerCount; i++) {
         mFollowers[i]->mState->mUnk_10 = 0x8000;
         state->mFollowTrail.mLeaderOffset.mX = offsets[i].mX;

@@ -9,4 +9,4 @@ class CCommuDataManager;
 class CFieldWildPokemon;
 class CCommuPokemonManage;
 
-enum Unkov002_0210c978E { UNKOV002_0210C978E_0 };
+enum CommuPokemonSlot { COMMU_POKEMON_SLOT_FIRST };

@@ -315,10 +315,10 @@ void CActor::SaveState(struct ActorSaveState *state) {
     state->mAcceleration = mHeightMotion.mAcceleration;
     state->mMoveKind = mMover.mMoveKind;
     state->mPosition = *(struct ActorSavePosition *) &mMover.mPosition;
-    state->mStart = *(struct Unk02010a20Y *) &mMover.mStartX;
+    state->mStart = *(struct ActorSaveStartPosition *) &mMover.mStartX;
     state->mGoal = *(struct ActorSaveGoal *) &mMover.mGoal;
-    state->mVelocity = *(struct Unk02010a20W *) &mMover.mVelocityX;
-    state->mEllipse = *(struct Unk02010a20V *) &mMover.mCenterX;
+    state->mVelocity = *(struct ActorSaveVelocity *) &mMover.mVelocityX;
+    state->mEllipse = *(struct ActorSaveEllipse *) &mMover.mCenterX;
     state->mMoveFrameCount = mMover.mMoveFrameCount;
     state->mMoveFrames = mMover.mMoveFrames;
     state->mEnabled = mEnabled;
@@ -346,10 +346,10 @@ void CActor::RestoreState(struct ActorSaveState *state) {
     mHeightMotion.mAcceleration = state->mAcceleration;
     mMover.mMoveKind = state->mMoveKind;
     *(struct ActorSavePosition *) &mMover.mPosition = state->mPosition;
-    *(struct Unk02010a20Y *) &mMover.mStartX = state->mStart;
+    *(struct ActorSaveStartPosition *) &mMover.mStartX = state->mStart;
     *(struct ActorSaveGoal *) &mMover.mGoal = state->mGoal;
-    *(struct Unk02010a20W *) &mMover.mVelocityX = state->mVelocity;
-    *(struct Unk02010a20V *) &mMover.mCenterX = state->mEllipse;
+    *(struct ActorSaveVelocity *) &mMover.mVelocityX = state->mVelocity;
+    *(struct ActorSaveEllipse *) &mMover.mCenterX = state->mEllipse;
     mMover.mMoveFrameCount = state->mMoveFrameCount;
     mMover.mMoveFrames = state->mMoveFrames;
     elapsedTime = state->mElapsedTime;

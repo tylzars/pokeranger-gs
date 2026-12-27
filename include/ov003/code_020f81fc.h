@@ -46,7 +46,7 @@ struct CaptureCommuNotice {
 struct CapturePokemonExtraSkill {
     /* 0 */ u16 mPokemonId;
     /* 2 */ u16 mSkillSlot;
-    /* 4 */ struct UnkStruct_020edb9cD mSlotData;
+    /* 4 */ struct CaptureSkillSlot mSlotData;
 };
 
 extern struct CapturePokemonExtraSkill gCapturePokemonExtraSkills[10];

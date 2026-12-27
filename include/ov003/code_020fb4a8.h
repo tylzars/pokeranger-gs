@@ -32,7 +32,7 @@ public:
                   struct CaptureCommand *command);
 
     /* 008 */ struct LoadedMessageFile *mMessageFile;
-    /* 00c */ struct Unkov003_020fb8a8C *mAddList;
+    /* 00c */ struct BrowserAddList *mAddList;
     /* 010 */ u8 mNextEntryIndex;
     /* 011 */ u8 pad_11[0x3];
     /* 014 */ BOOL mHasPlayedSeq;

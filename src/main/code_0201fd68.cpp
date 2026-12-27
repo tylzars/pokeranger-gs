@@ -738,4 +738,4 @@ void InitScripts(void *unusedArg) {
     SetSyscallPage(2, gSyscallPage2);
 }
 
-UnkStruct_02021694 data_020b6160;
+UnusedScriptData data_020b6160;

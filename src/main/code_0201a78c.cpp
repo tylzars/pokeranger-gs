@@ -68,7 +68,7 @@ void CMenuButton::Draw() {
         return;
     }
     OamBuffer *oamBuffer = mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1];
-    Unk020031acB position(mX << 0xc, mY << 0xc);
+    Vec2WithConstructors position(mX << 0xc, mY << 0xc);
     s32 vramMode = reg_GX_DISPCNT & 0x300010;
     mCell.DrawToOamBuffer(vramMode, oamBuffer, &position);
 }

@@ -18,7 +18,7 @@ struct CaptureAssistHitCommand {
     /* 0 */ u8 mTarget;
     /* 1 */ u8 mCommand;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ struct Unkov003_020eb170B mArgs;
+    /* 4 */ struct CaptureAssistHitArgs mArgs;
     /* a */ u8 pad_0a[0x2];
 };
 

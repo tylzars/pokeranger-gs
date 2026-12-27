@@ -360,7 +360,7 @@ s32 RoamOrWaitPokemonSyscall(CFieldWildPokemon **args, s32 argCount) {
         return 0;
     }
     s32 radius = pokemon->mPokeParam->mRoamRadius;
-    Unk020031acB goal(pokemon->mRoamCenter);
+    Vec2WithConstructors goal(pokemon->mRoamCenter);
     if (radius != 0) {
         goal.mX += (MATH_Rand16_i(&gRandContext, radius << 1) - radius) << 0xc;
         goal.mY += (MATH_Rand16_i(&gRandContext, radius << 1) - radius) << 0xc;

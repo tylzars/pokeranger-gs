@@ -10,13 +10,13 @@ struct CapturePokemonParam;
 #define MOVER_KIND_LINEAR 2
 #define MOVER_KIND_ANGLE 3
 #define MOVER_KIND_ELLIPSE 4
-struct Unk020031acB : public Vec2 {
-    Unk020031acB(const Vec2 &a1) : Vec2(a1) {}
-    Unk020031acB(const Vec2 *a1) {
+struct Vec2WithConstructors : public Vec2 {
+    Vec2WithConstructors(const Vec2 &a1) : Vec2(a1) {}
+    Vec2WithConstructors(const Vec2 *a1) {
         mX = a1->mX;
         mY = a1->mY;
     }
-    Unk020031acB(s32 a1, s32 a2) {
+    Vec2WithConstructors(s32 a1, s32 a2) {
         mX = a1;
         mY = a2;
     }

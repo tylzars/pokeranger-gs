@@ -44,8 +44,8 @@ CFieldPartyNpc::CFieldPartyNpc() {
     mUnusedA24 = 0;
 }
 
-static inline Unk020031acB CFieldPartyNpc_func_v2_delta(const Vec2 &a0, const Vec2 &a1) {
-    return Unk020031acB((a0.mX >> 0xc) - (a1.mX >> 0xc), (a0.mY >> 0xc) - (a1.mY >> 0xc));
+static inline Vec2WithConstructors CFieldPartyNpc_func_v2_delta(const Vec2 &a0, const Vec2 &a1) {
+    return Vec2WithConstructors((a0.mX >> 0xc) - (a1.mX >> 0xc), (a0.mY >> 0xc) - (a1.mY >> 0xc));
 }
 
 void CFieldPartyNpc::Update(s32 frames) {
@@ -99,7 +99,7 @@ void CFieldPartyNpc::Update(s32 frames) {
                 }
             } else {
                 mFollowFlags = mFollowFlags & ~4;
-                Unk020031acB startPosition = *GetPosition();
+                Vec2WithConstructors startPosition = *GetPosition();
                 Vec2 nextPosition;
                 followedPosition = mFollowTrail.GetActorPosition(mFollowTrail.mFollowedActor);
                 mFollowTrail.AddPoint(followedPosition);
@@ -112,7 +112,7 @@ void CFieldPartyNpc::Update(s32 frames) {
                     }
                     mFollowTrail.ComputeNextPosition(&startPosition, followedPosition, &nextPosition, 0x20000,
                                                      (playerSpeed + 0x800) * frames, TRUE);
-                    Unk020031acB delta = CFieldPartyNpc_func_v2_delta(nextPosition, startPosition);
+                    Vec2WithConstructors delta = CFieldPartyNpc_func_v2_delta(nextPosition, startPosition);
                     if (delta.mX != 0 || delta.mY != 0) {
                         mMover.StartInstantMoveToXY(nextPosition.mX, nextPosition.mY);
                     }

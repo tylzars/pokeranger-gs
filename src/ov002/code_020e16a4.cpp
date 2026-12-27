@@ -197,7 +197,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         case 0: {
             struct Vec2 w = a1->mCamera.mOffset;
             if (w.mX != 0 || w.mY != 0) {
-                a1->mCamera.SetGoalOffset(Unk020031acB(0, 0), 0x4000);
+                a1->mCamera.SetGoalOffset(Vec2WithConstructors(0, 0), 0x4000);
                 return;
             }
             if (gScreenFaders.IsFading(0)) {

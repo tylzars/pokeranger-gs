@@ -312,12 +312,12 @@ void CEnvEffectGimickStorm::InitParticles(s32 a1) {
     }
 }
 
-struct Unk02032cb8P : public Vec2 {
-    ~Unk02032cb8P() {}
+struct Vec2WithDestructor : public Vec2 {
+    ~Vec2WithDestructor() {}
 };
 
 s32 CEnvEffectGimickStorm::SetupDraw(s32 depth, struct Vec2 *camera) {
-    Unk02032cb8P position;
+    Vec2WithDestructor position;
 
     G3_RestoreMtx(0);
     position.mX = camera->mX >> 0xc;

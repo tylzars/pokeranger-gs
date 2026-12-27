@@ -46,7 +46,7 @@ struct CapturePartyEntry {
 
 struct CapturePichuSupportControl;
 
-struct Unkov003_020e433c;
+struct CaptureSupportHitArgs;
 struct CapturePlayerEntry;
 #define CAPTURE_ASSIST_NONE 0
 #define CAPTURE_ASSIST_CHOOSING 1
@@ -60,7 +60,7 @@ struct CapturePlayerEntry;
 #define CAPTURE_POINT_COUNT_DONE 2
 class CCapturePlayer : public CCapturePlayerData {
 public:
-    s32 ComputePartyAssistDamage(struct Unkov003_020eb170B *hit);
+    s32 ComputePartyAssistDamage(struct CaptureAssistHitArgs *hit);
     BOOL HasGauge();
     void Init(s32 isFullInit);
     void UpdateGaugeButtons();
@@ -90,8 +90,8 @@ public:
     BOOL ExecCommand(s32 command, union CaptureCommandArgs *args);
     BOOL ExecCircleCommand(union CaptureCommandArgs *command);
     struct CapturePartyAssist *GetActiveAssist();
-    BOOL ExecAssistCommand(Unkov003_020eb170B *command);
-    BOOL ExecPichuSupportCommand(Unkov003_020e433c *command);
+    BOOL ExecAssistCommand(CaptureAssistHitArgs *command);
+    BOOL ExecPichuSupportCommand(CaptureSupportHitArgs *command);
     CCapturePlayer();
     virtual ~CCapturePlayer();
     virtual void Load(s32 playerIndex);
@@ -143,7 +143,7 @@ public:
     s32 JoinDelta(s32 joinIndex);
     s32 HitPokemonInDelta();
     void PlayLinkEffect();
-    s32 ComputePartnerAssistDamage(struct Unkov003_020eb170B *hit);
+    s32 ComputePartnerAssistDamage(struct CaptureAssistHitArgs *hit);
     void StartPitchedSeqArcIfOwn(s32 seqId);
     void StartStreamIfOwn(s32 streamId);
     void SetLineSoundPitch(s32 pitch);
@@ -153,7 +153,7 @@ public:
     void ResetCombo();
     void ReadPlayerRecord(struct CapturePlayerRecord *record);
     void UpdateAndDrawChargeAnim();
-    s32 ComputeMultiPlayDamage(struct Unkov003_020eb170B *hit);
+    s32 ComputeMultiPlayDamage(struct CaptureAssistHitArgs *hit);
     s32 ComputeCircleDamage(class CCapturePokemon *pokemon, s32 hitKind, s32 otherIndex);
     void SkipPointCount();
     s32 UpdatePointCount();

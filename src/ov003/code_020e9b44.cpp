@@ -50,7 +50,7 @@ s32 FindAssistSkillIndex(s32 pokemonId, s32 numberOverride) {
     s32 number;
     s32 key;
     u16 index;
-    struct Unk02042074 *entry;
+    struct PokemonSkillParam *entry;
     s32 entryKind;
     s32 entryKey;
 
@@ -68,9 +68,9 @@ s32 FindAssistSkillIndex(s32 pokemonId, s32 numberOverride) {
     if (gPokemonSkillTable.mFile.GetRowCount() > 0) {
         do {
             entry = gPokemonSkillTable.GetEntry(index);
-            entryKind = entry->mUnk_06;
+            entryKind = entry->mAssistKind;
             if (assistKind == entryKind) {
-                entryKey = entry->mUnk_07;
+                entryKey = entry->mLevel;
                 if (key == entryKey) {
                     return index;
                 }

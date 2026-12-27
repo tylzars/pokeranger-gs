@@ -51,7 +51,7 @@ void CSkyCaptureAddBrowserState::Enter(CStaffrollContext *context) {
     gBrowserTable.NopBrowserTable();
     gBrowserTable.Load(0x9b5);
     mAddList = &context->mCaptureContext->mBrowserAddList;
-    gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[0]);
+    gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[0]);
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
     context->LoadMessageFile(0x10000e4);
@@ -125,8 +125,8 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
             break;
         case SKY_ADD_BROWSER_STATE_MESSAGE:
             if (gMessageWindow.IsMessageActive() == 0) {
-                if (mNextEntryIndex < mAddList->mUnk_20) {
-                    gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[mNextEntryIndex]);
+                if (mNextEntryIndex < mAddList->mCount) {
+                    gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[mNextEntryIndex]);
                     gSaveData.SetSceneArg(1, -0x100);
                     gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
                     context->mUpper.ForceChangeScreen(SKY_UPPER_SCREEN_CAPTURE_POKEMON);
@@ -148,8 +148,8 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                 }
                 if (touchPanel->mPressed != 0 || (u16) (padKey->mPressed & 1) != 0) {
                     context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_OFF);
-                    if (mNextEntryIndex < mAddList->mUnk_20) {
-                        gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[mNextEntryIndex]);
+                    if (mNextEntryIndex < mAddList->mCount) {
+                        gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[mNextEntryIndex]);
                         gSaveData.SetSceneArg(1, -0x100);
                         gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
                         context->mUpper.ForceChangeScreen(SKY_UPPER_SCREEN_CAPTURE_POKEMON);

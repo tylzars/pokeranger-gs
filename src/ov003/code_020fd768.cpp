@@ -262,10 +262,10 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
             if (pokemon->mSkillSet != NULL) {
                 pokemon->mSkillSet->SetSkill(slotIndex, skillId, 1);
                 pokemon->mSkillSet->mSkillDamage[slotIndex] = damage;
-                UnkStruct_020edb9cD *slot = &pokemon->mSkillSlots[slotIndex];
-                slot->mUnk_04 = (u8) startFrames;
-                slot->mUnk_06 = (u8) skillFrames;
-                slot->mUnk_08 = animKind;
+                CaptureSkillSlot *slot = &pokemon->mSkillSlots[slotIndex];
+                slot->mStartFrameCount = (u8) startFrames;
+                slot->mFrameCount = (u8) skillFrames;
+                slot->mAnimKind = animKind;
             }
             break;
         }

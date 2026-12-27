@@ -85,7 +85,7 @@ CCapturePokemon::~CCapturePokemon() {
 
 void CCapturePokemon::InitPokemon() {
     s32 i;
-    UnkStruct_020edb9cD *slot;
+    CaptureSkillSlot *slot;
 
     mGuardThresholdIndex = 0;
     mGuardEffectTimer = 0;
@@ -112,7 +112,7 @@ void CCapturePokemon::InitPokemon() {
     i = 0;
     do {
         i++;
-        slot->mUnk_00 = 0xffff;
+        slot->mSkillId = 0xffff;
         slot++;
     } while (i < 6);
     mScriptBlock = NULL;
@@ -541,8 +541,8 @@ void CCapturePokemon::UpdateAction(s32 frames) {
         mSoundManager->StartSeqArc(0x103);
     }
     if (mAction == 10) {
-        UnkStruct_020edb9cD *slot = &mSkillSlots[mSkillSlot];
-        if (slot->mUnk_09) {
+        CaptureSkillSlot *slot = &mSkillSlots[mSkillSlot];
+        if (slot->mFlashesAtStart) {
             if (mActionTimer & 2) {
                 mDrawImp.mPaletteNumber = 1;
             } else {
@@ -550,7 +550,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
             }
         }
         if (mSpecialKind == 0 && mActionTimer == 1) {
-            u32 animKind = slot->mUnk_08;
+            u32 animKind = slot->mAnimKind;
             if ((animKind >= 3 && animKind <= 5) || animKind <= 2) {
                 mActionTimer = 2;
                 if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.IsAnimEnded()) {
@@ -560,9 +560,9 @@ void CCapturePokemon::UpdateAction(s32 frames) {
         }
     }
     if (mAction == 11 && mActionTimer == 1) {
-        UnkStruct_020edb9cD *useSlot = &mSkillSlots[mSkillSlot];
+        CaptureSkillSlot *useSlot = &mSkillSlots[mSkillSlot];
         if (mSpecialKind == 0) {
-            u32 useAnimKind = useSlot->mUnk_08;
+            u32 useAnimKind = useSlot->mAnimKind;
             if ((useAnimKind >= 3 && useAnimKind <= 5) || (useAnimKind >= 12 && useAnimKind <= 14)) {
                 mActionTimer = 2;
                 if (mActionStep == 0) {
@@ -1011,25 +1011,25 @@ void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
     ApplyCaptureParam_inline2(this, ApplyCaptureParam_inline(0, 0), captureParam->mHitDiameter >> 1 << 12);
     mHeightMotion.mBaseHeight = mCaptureParam->mBaseHeight << 12;
     for (s32 i = 0; i < 4; i++) {
-        struct UnkStruct_020edb9cD *slot = &mSkillSlots[i];
+        struct CaptureSkillSlot *slot = &mSkillSlots[i];
 
         if (captureParam->mSkillIds[i] == 0) {
             continue;
         }
-        slot->mUnk_00 = captureParam->mSkillIds[i];
-        slot->mUnk_02 = mCaptureParam->mSkillDamage[i];
-        slot->mUnk_04 = mCaptureParam->mSkillStartFrameCount[i];
-        slot->mUnk_06 = mCaptureParam->mSkillFrameCount[i];
-        slot->mUnk_08 = mCaptureParam->mSkillKinds[i];
-        if (slot->mUnk_08 >= 0xf) {
-            slot->mUnk_08 -= 0xf;
-            slot->mUnk_09 = 1;
+        slot->mSkillId = captureParam->mSkillIds[i];
+        slot->mDamage = mCaptureParam->mSkillDamage[i];
+        slot->mStartFrameCount = mCaptureParam->mSkillStartFrameCount[i];
+        slot->mFrameCount = mCaptureParam->mSkillFrameCount[i];
+        slot->mAnimKind = mCaptureParam->mSkillKinds[i];
+        if (slot->mAnimKind >= 0xf) {
+            slot->mAnimKind -= 0xf;
+            slot->mFlashesAtStart = 1;
         } else {
-            slot->mUnk_09 = 0;
+            slot->mFlashesAtStart = 0;
         }
         if (mSkillSet != NULL) {
-            mSkillSet->SetSkill(i, slot->mUnk_00, TRUE);
-            mSkillSet->mSkillDamage[i] = slot->mUnk_02;
+            mSkillSet->SetSkill(i, slot->mSkillId, TRUE);
+            mSkillSet->mSkillDamage[i] = slot->mDamage;
         }
     }
     ApplyExtraSkills();
@@ -1186,7 +1186,7 @@ void CCapturePokemon::UseSkill(s32 slot, s32 scriptArg, s32 secondScriptArg) {
         return;
     }
     u16 speed = skill->mSkillData->mSpeed;
-    u16 moveFrames = pokemon->mSkillSlots[slot].mUnk_06;
+    u16 moveFrames = pokemon->mSkillSlots[slot].mFrameCount;
     Vec2 pos = *pokemon->GetPosition();
     s32 distance = speed * moveFrames;
     pos.mX += FX_Mul(FX_SinCosTable_[(pokemon->mFacingAngle >> 4 << 1) + 1], distance);
@@ -1226,7 +1226,7 @@ void CCapturePokemon::UseSkillAt(s32 slot, Vec2 *target, s32 scriptArg) {
         return;
     }
     u16 speed = skill->mSkillData->mSpeed;
-    u16 moveFrames = pokemon->mSkillSlots[slot].mUnk_06;
+    u16 moveFrames = pokemon->mSkillSlots[slot].mFrameCount;
     *pos = *pokemon->GetPosition();
     s32 distance = speed * moveFrames;
     pos->mX += FX_Mul(FX_SinCosTable_[(pokemon->mFacingAngle >> 4 << 1) + 1], distance);
@@ -1407,7 +1407,7 @@ void CCapturePokemon::SetSkillStartAnim(s32 slot) {
         return;
     }
     SetFacingMode(1, NULL);
-    animKind = mSkillSlots[slot].mUnk_08;
+    animKind = mSkillSlots[slot].mAnimKind;
     switch (animKind) {
         case 0:
         case 3:
@@ -1453,7 +1453,7 @@ void CCapturePokemon::SetSkillUseAnim(s32 slot) {
     if (mSpecialKind != 0) {
         return;
     }
-    animKind = mSkillSlots[slot].mUnk_08;
+    animKind = mSkillSlots[slot].mAnimKind;
     switch (animKind) {
         case 0:
         case 3:
@@ -1481,7 +1481,7 @@ void CCapturePokemon::SetSkillEndAnim(s32 slot) {
     if (mSpecialKind != 0) {
         return;
     }
-    animKind = mSkillSlots[slot].mUnk_08;
+    animKind = mSkillSlots[slot].mAnimKind;
     switch (animKind) {
         case 3:
         case 0xc:

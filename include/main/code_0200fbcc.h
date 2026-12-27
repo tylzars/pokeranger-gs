@@ -21,9 +21,9 @@ struct ActorCellBank;
 struct ActorAnim;
 struct ActorChars;
 struct ActorSaveState;
-struct Unk02010a20V;
-struct Unk02010a20W;
-struct Unk02010a20Y;
+struct ActorSaveEllipse;
+struct ActorSaveVelocity;
+struct ActorSaveStartPosition;
 struct PokeParam;
 struct TargetObjectParam;
 
@@ -39,15 +39,15 @@ struct ActorCellBank {
     /* 10 */ s32 mVramBlockSize;
 };
 
-struct Unk02010a20V {
+struct ActorSaveEllipse {
     /* 0 */ s32 pad_00[5];
 };
 
-struct Unk02010a20W {
+struct ActorSaveVelocity {
     /* 0 */ s32 pad_00[2];
 };
 
-struct Unk02010a20Y {
+struct ActorSaveStartPosition {
     /* 0 */ s32 pad_00[2];
 };
 

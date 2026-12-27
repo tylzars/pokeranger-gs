@@ -631,7 +631,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
     UpdateFieldVisuals(frames);
     if (mWeather == 1) {
         Vec2 d = *mPlayer->GetPosition();
-        Unk020031acB e(GetPlayerSpotSize() << 12, GetPlayerSpotSize() << 12);
+        Vec2WithConstructors e(GetPlayerSpotSize() << 12, GetPlayerSpotSize() << 12);
 
         d.mY -= 0xc000;
         gEnvEffectManage.SetEffectPosition(0xe8, &d, 0);
@@ -1306,7 +1306,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     }
     {
         struct CFieldActorManage *manage = LoadMapContents_inline14(this);
-        struct Unkov002_0212c268 *savedPlacements = params->mPokemonPlacements;
+        struct FieldPokemonPlacement *savedPlacements = params->mPokemonPlacements;
         CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_ENEMY);
 
         if (l != NULL) {
@@ -1438,10 +1438,10 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 }
                 r = dataManage->FindOrLoadData(d->mActorNumber + 0x6b7, loadFlags, 5, 0, 0, 0, 0, 0, 0);
                 if (savedPlacements != NULL) {
-                    x = savedPlacements[i].mUnk_08;
-                    y = savedPlacements[i].mUnk_0c;
-                    z = savedPlacements[i].mUnk_10;
-                    v2 = savedPlacements[i].mUnk_00;
+                    x = savedPlacements[i].mX;
+                    y = savedPlacements[i].mY;
+                    z = savedPlacements[i].mFacingAngle;
+                    v2 = savedPlacements[i].mObjectId;
                 } else {
                     x = e->mX << 12;
                     y = e->mY << 12;

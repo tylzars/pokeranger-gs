@@ -11,7 +11,7 @@ struct ActorAnim {
     /* c */ s32 mCommands;
 };
 
-struct Unk02010d78 {
+struct NextStrmParam {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u32 mUnk_04;
 };
@@ -35,14 +35,14 @@ struct ScaleAnimState {
     /* 1c */ s32 mSpeed;
 };
 
-struct Unk02042074 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 mUnk_07;
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
+struct PokemonSkillParam {
+    /* 0 */ u16 mSkillId;
+    /* 2 */ u16 mStatusDuration;
+    /* 4 */ u16 mDamageRate;
+    /* 6 */ u8 mAssistKind;
+    /* 7 */ u8 mLevel;
+    /* 8 */ u8 mStatusKind;
+    /* 9 */ u8 mHitInterval;
 };
 
 struct ChapterStartRow {
@@ -102,13 +102,13 @@ struct UnkS32x7 {
     /* 18 */ s32 mUnk_18;
 };
 
-struct UnkStruct_020edb9cD {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
+struct CaptureSkillSlot {
+    /* 0 */ u16 mSkillId;
+    /* 2 */ u16 mDamage;
+    /* 4 */ u16 mStartFrameCount;
+    /* 6 */ u16 mFrameCount;
+    /* 8 */ u8 mAnimKind;
+    /* 9 */ u8 mFlashesAtStart;
 };
 
 struct UnkU16x3 {
@@ -136,27 +136,28 @@ struct UnkU8x4 {
     /* 3 */ u8 mUnk_03;
 };
 
-struct Unkov002_0212c268 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
+struct FieldPokemonPlacement {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mPokemonId;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ u16 mFacingAngle;
+// Set to 1 and 0 when the placements are filled, never read
+    /* 12 */ u8 mUnused12;
+    /* 13 */ u8 mUnused13;
 };
 
-struct Unkov003_020eb170B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 mUnk_05;
+struct CaptureAssistHitArgs {
+    /* 0 */ u16 mSkillIndex;
+    /* 2 */ u16 mPower;
+    /* 4 */ u8 mIsPartnerOrBoosted;
+    /* 5 */ u8 mHitMask;
 };
 
-struct Unkov003_020fb8a8C {
-    /* 00 */ u16 mUnk_00[8];
-    /* 10 */ u16 mUnk_10[8];
-    /* 20 */ u8 mUnk_20;
+struct BrowserAddList {
+    /* 00 */ u16 mPokemonIds[8];
+    /* 10 */ u16 mBrowserNumbers[8];
+    /* 20 */ u8 mCount;
 };
 
 // The arguments of a capture command, seen as the command reads them

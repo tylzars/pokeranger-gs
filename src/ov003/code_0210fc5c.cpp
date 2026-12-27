@@ -872,7 +872,7 @@ void CSkyActor::SwitchToScreenPosition() {
 
 void CSkyEnemyObject::StartScreenMove(Vec3 *goal, s32 frames) {
 
-    mMover.StartMoveByFrames(&Unk020031acB(goal->x, goal->y), frames);
+    mMover.StartMoveByFrames(&Vec2WithConstructors(goal->x, goal->y), frames);
     mMoveStartPos = mWorldPosition;
     mMoveGoalPos = *goal;
     mMoveFrameCount = frames;

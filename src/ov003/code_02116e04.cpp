@@ -290,15 +290,15 @@ void SetupSkyCapture(CSkyCaptureContext *skyCapture) {
     skyCapture->mCaptureFrames = index;
     skyCapture->mState = index;
     skyCapture->mNextState = index;
-    struct Unkov003_020fb8a8C *addList = &skyCapture->mBrowserAddList;
+    struct BrowserAddList *addList = &skyCapture->mBrowserAddList;
     do {
-        addList->mUnk_00[index] = 0xffff;
-        addEntry = &addList->mUnk_00[index];
+        addList->mPokemonIds[index] = 0xffff;
+        addEntry = &addList->mPokemonIds[index];
         index++;
         addEntry[8] = 0xffff;
     } while (index < 8);
     capturedIndex = 0;
-    addList->mUnk_20 = capturedIndex;
+    addList->mCount = capturedIndex;
     player = gCapturePlayerManage->mPlayers[0];
     stats = &player->mStats;
     stats->mTookDamage = capturedIndex;

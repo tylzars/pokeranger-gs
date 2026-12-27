@@ -616,7 +616,7 @@ struct FieldCamera {
     /* 34 */ u32 mMoveFrameCount;
     /* 38 */ s32 mGoalOffsetX;
     /* 3c */ s32 mGoalOffsetY;
-    /* 40 */ struct Unk020031acB mOffset;
+    /* 40 */ struct Vec2WithConstructors mOffset;
     /* 48 */ s32 mOffsetSpeed;
     /* 4c */ struct RectS32 mBounds;
     /* 5c */ BOOL mIsShaking;

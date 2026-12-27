@@ -219,10 +219,10 @@ void CCaptureContext::InitResources() {
         mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_NORMAL);
         outcome->mAddsToParty = TRUE;
         for (i = 0; i < 8; i++) {
-            mBrowserAddList.mUnk_00[i] = 0xffff;
-            mBrowserAddList.mUnk_10[i] = 0xffff;
+            mBrowserAddList.mPokemonIds[i] = 0xffff;
+            mBrowserAddList.mBrowserNumbers[i] = 0xffff;
         }
-        mBrowserAddList.mUnk_20 = 0;
+        mBrowserAddList.mCount = 0;
     }
     mScriptedPartyCount = 0;
     mScriptedLinePower = 0xa;
@@ -1138,18 +1138,18 @@ BOOL CCaptureContext::AddBrowserPokemon(s32 pokemonId) {
         return FALSE;
     }
     i = 0;
-    count = mBrowserAddList.mUnk_20;
+    count = mBrowserAddList.mCount;
     if (count > 0) {
         do {
-            if (browserNumber == mBrowserAddList.mUnk_10[i]) {
+            if (browserNumber == mBrowserAddList.mBrowserNumbers[i]) {
                 return FALSE;
             }
             i++;
         } while (i < count);
     }
-    mBrowserAddList.mUnk_00[count] = pokemonId;
-    mBrowserAddList.mUnk_10[mBrowserAddList.mUnk_20] = browserNumber;
-    mBrowserAddList.mUnk_20 = mBrowserAddList.mUnk_20 + 1;
+    mBrowserAddList.mPokemonIds[count] = pokemonId;
+    mBrowserAddList.mBrowserNumbers[mBrowserAddList.mCount] = browserNumber;
+    mBrowserAddList.mCount = mBrowserAddList.mCount + 1;
     return TRUE;
 }
 

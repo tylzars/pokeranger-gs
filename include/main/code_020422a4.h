@@ -328,9 +328,10 @@ struct CommuArea {
     /* c */ s32 mPlacementFileNumber;
 };
 
-struct Unk0204b7b4Z {
-    /* 0 */ s16 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+// Set to -1 by ResetEntries, never read
+struct CommuAreaUnusedEntry {
+    /* 0 */ s16 mUnused00;
+    /* 4 */ s32 mUnused04;
 };
 
 class CommuAreaMap {
@@ -353,7 +354,7 @@ public:
     /* 07 */ u8 pad_07[0x1];
     /* 08 */ s32 mAreaCount;
     /* 0c */ struct CommuArea mAreas[10];
-    /* ac */ struct Unk0204b7b4Z mUnk_ac[4];
+    /* ac */ struct CommuAreaUnusedEntry mUnk_ac[4];
 };
 
 struct UnkStruct_020420f8 {

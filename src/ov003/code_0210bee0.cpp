@@ -687,7 +687,7 @@ void CSkyPlayer::MoveOnScreen(s32 distance) {
 
 const s32 gSkyPlayerActorDataIds[4] = {0x6a6, 0x6a9, 0x6b1, 0x6b4};
 
-void CSkyPlayer::StartFadeMove(Unk020031acB endPos, Unk020031acB startPos, s32 frameCount) {
+void CSkyPlayer::StartFadeMove(Vec2WithConstructors endPos, Vec2WithConstructors startPos, s32 frameCount) {
     mMoveFrameCount = frameCount;
     if (frameCount < 0) {
         mMoveFrames = -frameCount;

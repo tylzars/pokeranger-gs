@@ -664,7 +664,7 @@ static inline u16 dir020f6304(u16 base) {
 }
 void CCapturePokemon::StoreSkillStartCommand(s32 slot, s32 skillArg) {
     class CCaptureCommandManage *commandManage;
-    UnkStruct_020edb9cD *skillSlot;
+    CaptureSkillSlot *skillSlot;
     s32 corner;
     u16 angle;
     u32 unused5;
@@ -695,7 +695,7 @@ void CCapturePokemon::StoreSkillStartCommand(s32 slot, s32 skillArg) {
     command.mTarget = mUnk_08;
     command.mCommand = 0xe;
     command.mArgs.mBytes[4] = slot;
-    command.mArgs.mHalves[1] = skillSlot->mUnk_04;
+    command.mArgs.mHalves[1] = skillSlot->mStartFrameCount;
     command.mArgs.mHalves[0] = angle;
     command.mArgs.mBytes[5] = MATH_Rand16_i(&gRandContext, 0x100);
     command.mArgs.mBytes[6] = skillArg;
@@ -716,7 +716,7 @@ void CCapturePokemon::StoreSkillStartFacingCommand(s32 slot, s32 skillArg) {
     command.mCommand = 0xe;
     command.mTarget = target;
     randomValue = gRandContext.mValue;
-    command.mArgs.mHalves[1] = mSkillSlots[slot].mUnk_04;
+    command.mArgs.mHalves[1] = mSkillSlots[slot].mStartFrameCount;
     command.mArgs.mHalves[0] = angle;
     nextValue = gRandContext.mMultiplier * randomValue + gRandContext.mIncrement;
     command.mArgs.mBytes[6] = skillArg;
@@ -727,14 +727,14 @@ void CCapturePokemon::StoreSkillStartFacingCommand(s32 slot, s32 skillArg) {
 }
 
 void CCapturePokemon::StoreSkillUseCommand() {
-    UnkStruct_020edb9cD *skillSlot;
+    CaptureSkillSlot *skillSlot;
     class CCaptureCommandManage *commandManage;
     struct CaptureCommand command;
 
     skillSlot = &mSkillSlots[mActionArg];
     command.mTarget = mUnk_08;
     commandManage = gCaptureCommandManage;
-    command.mArgs.mHalves[3] = skillSlot->mUnk_06;
+    command.mArgs.mHalves[3] = skillSlot->mFrameCount;
     if ((mStatus & CAPTURE_POKEMON_STATUS_SKILLS_SEALED) != 0) {
         command.mCommand = 0x10;
     } else {
@@ -744,13 +744,13 @@ void CCapturePokemon::StoreSkillUseCommand() {
 }
 
 void CCapturePokemon::StoreSkillAtCommand(s32 x, s32 y) {
-    UnkStruct_020edb9cD *skillSlot;
+    CaptureSkillSlot *skillSlot;
     class CCaptureCommandManage *commandManage;
     struct CaptureCommand command;
 
     skillSlot = &mSkillSlots[mActionArg];
     command.mTarget = mUnk_08;
-    command.mArgs.mHalves[3] = skillSlot->mUnk_06;
+    command.mArgs.mHalves[3] = skillSlot->mFrameCount;
     command.mArgs.mHalves[0] = x >> 0xc;
     command.mArgs.mHalves[1] = y >> 0xc;
     commandManage = gCaptureCommandManage;
@@ -1272,7 +1272,7 @@ void CCapturePokemon::StartDataChange(u16 changeId) {
 void CCapturePokemon::ApplyDataChange() {
     CapturePokemonParam *param;
     s32 i;
-    UnkStruct_020edb9cD *skillSlot;
+    CaptureSkillSlot *skillSlot;
     CapturePokemonSkillSet *skillSet;
     s32 changeId;
 
@@ -1297,7 +1297,7 @@ void CCapturePokemon::ApplyDataChange() {
     i = 0;
     do {
         i++;
-        skillSlot->mUnk_00 = 0xffff;
+        skillSlot->mSkillId = 0xffff;
         skillSlot++;
     } while (i < 6);
     param = gCapturePokemonTable.GetEntry(changeId);
@@ -1330,24 +1330,24 @@ void CCapturePokemon::SetCaptureParam(CapturePokemonParam *param) {
     mHitCircle.mRadius = diameter >> 1 << 0xc;
     UnusedPair secondPair;
     mHeightMotion.mBaseHeight = mCaptureParam->mBaseHeight << 0xc;
-    UnkStruct_020edb9cD *skillSlot = mSkillSlots;
+    CaptureSkillSlot *skillSlot = mSkillSlots;
     for (s32 i = 0; i < 4; i++, skillSlot++) {
         if (param->mSkillIds[i] != 0) {
-            skillSlot->mUnk_00 = param->mSkillIds[i];
-            skillSlot->mUnk_02 = mCaptureParam->mSkillDamage[i];
-            skillSlot->mUnk_04 = mCaptureParam->mSkillStartFrameCount[i];
-            skillSlot->mUnk_06 = mCaptureParam->mSkillFrameCount[i];
+            skillSlot->mSkillId = param->mSkillIds[i];
+            skillSlot->mDamage = mCaptureParam->mSkillDamage[i];
+            skillSlot->mStartFrameCount = mCaptureParam->mSkillStartFrameCount[i];
+            skillSlot->mFrameCount = mCaptureParam->mSkillFrameCount[i];
             u32 skillKind = mCaptureParam->mSkillKinds[i];
-            skillSlot->mUnk_08 = skillKind;
+            skillSlot->mAnimKind = skillKind;
             if (skillKind >= 0xf) {
-                skillSlot->mUnk_08 = skillKind - 0xf;
-                skillSlot->mUnk_09 = 1;
+                skillSlot->mAnimKind = skillKind - 0xf;
+                skillSlot->mFlashesAtStart = 1;
             } else {
-                skillSlot->mUnk_09 = 0;
+                skillSlot->mFlashesAtStart = 0;
             }
             if (mSkillSet) {
-                mSkillSet->SetSkill(i, skillSlot->mUnk_00, FALSE);
-                mSkillSet->mSkillDamage[i] = skillSlot->mUnk_02;
+                mSkillSet->SetSkill(i, skillSlot->mSkillId, FALSE);
+                mSkillSet->mSkillDamage[i] = skillSlot->mDamage;
             }
         }
     }

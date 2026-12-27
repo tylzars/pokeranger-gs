@@ -44,7 +44,7 @@ public:
     BOOL ProcMain(CSkyContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
 
     /* 04 */ struct LoadedMessageFile *mMessageFile;
-    /* 08 */ struct Unkov003_020fb8a8C *mAddList;
+    /* 08 */ struct BrowserAddList *mAddList;
     /* 0c */ BOOL mHasPlayedSeq;
     /* 10 */ BOOL mIsBlinkLit;
     /* 14 */ u16 mUnused14;

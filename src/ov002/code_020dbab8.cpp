@@ -1057,7 +1057,7 @@ BOOL CFieldTargetClearState::UpdatePokemonMoves() {
         if (pokemon) {
             struct Vec2 pos = pokemon->mMover.mGoal;
             struct Vec2 *position = pokemon->GetPosition();
-            struct Unk020031acB to(position);
+            struct Vec2WithConstructors to(position);
             struct Vec2 delta;
             UpdatePokemonMoves_inline(&delta, &pos, &to);
             if (delta.LengthSquared() < 0x1000) {
@@ -1191,7 +1191,7 @@ void CFieldTargetClearState::SetPokemonAnim(s32 index, s32 anim) {
                 work->mSkillStates[index].mHoldTimer = 0;
                 work->mSkillStates[index].mStepFrameCount = gClearSkillStepFrameCounts[work->mSkillStates[index].mStep];
             } else if (anim == 0x10) {
-                Unk020031acB target(mWork.mSpots[index].mSkillTargetPos);
+                Vec2WithConstructors target(mWork.mSpots[index].mSkillTargetPos);
                 mSkills[index].mSortOffsetY = mFadeSortOffsetY;
                 mSkills[index].StartToPoint(eventActor, &target);
             }
@@ -1548,7 +1548,8 @@ void CFieldTargetClearState::UpdateSkills() {
                 for (s32 j = 0; j < skill->mArrivedCount; j++) {
                     if (skill->mArrivedEffects[j]) {
                         hasArrival = TRUE;
-                        Unk020031acB pos __attribute__((aligned(4))) = *skill->mArrivedEffects[j]->GetPosition();
+                        Vec2WithConstructors pos __attribute__((aligned(4))) =
+                            *skill->mArrivedEffects[j]->GetPosition();
                         AddSkillArrival(i, &pos);
                     }
                 }
@@ -2045,7 +2046,7 @@ void CFieldTargetClearState::AddSkillArrival(s32 index, struct Vec2 *position) {
         s32 i;
         for (i = 0; i < 6; i++) {
             if (moveKind == gFieldMoveKindEffects[i].mFieldMoveKind) {
-                Unk020031acB pos = work->mSpots[index].mSkillTargetPos;
+                Vec2WithConstructors pos = work->mSpots[index].mSkillTargetPos;
 
                 if (position == NULL) {
                     struct Vec2 offset __attribute__((aligned(4)));
