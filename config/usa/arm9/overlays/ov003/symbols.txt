@@ -1994,7 +1994,7 @@ data_ov003_0211981e kind:data(byte[6]) addr:0x0211981e
 data_ov003_02119824 kind:data(any) addr:0x02119824
 data_ov003_0211982c kind:data(any) addr:0x0211982c local
 data_ov003_0211983c kind:data(any) addr:0x0211983c
-__sinit_ov003_02119844 kind:function(arm,size=0x2c) addr:0x02119844
+__sinit_code_020d00c0_ov003.cpp kind:function(arm,size=0x2c) addr:0x02119844 local
 __sinit_ov003_02119870 kind:function(arm,size=0x2c) addr:0x02119870
 __sinit_code_020d18d8.cpp kind:function(arm,size=0x2c) addr:0x0211989c local
 __sinit_ov003_021198c8 kind:function(arm,size=0x12c) addr:0x021198c8
@@ -2037,7 +2037,7 @@ __sinit_code_0210f6c4.cpp kind:function(arm,size=0x60) addr:0x0211a5f0 local
 __sinit_code_02111cf8.cpp kind:function(arm,size=0x2c) addr:0x0211a650 local
 __sinit_code_0211617c.cpp kind:function(arm,size=0x2c) addr:0x0211a67c local
 __sinit_code_0211a6a8.cpp kind:function(arm,size=0x4) addr:0x0211a6a8 local
-.p__sinit_ov003_02119844 kind:data(word) addr:0x0211a6ac
+.p__sinit_code_020d00c0_ov003.cpp kind:data(word) addr:0x0211a6ac local
 .p__sinit_ov003_02119870 kind:data(word) addr:0x0211a6b0
 .p__sinit_code_020d18d8.cpp kind:data(word) addr:0x0211a6b4 local
 .p__sinit_ov003_021198c8 kind:data(word) addr:0x0211a6b8
@@ -2061,12 +2061,12 @@ __sinit_code_0211a6a8.cpp kind:function(arm,size=0x4) addr:0x0211a6a8 local
 .p__sinit_code_020fbf78.cpp kind:data(word) addr:0x0211a700 local
 .p__sinit_code_020fcbec.cpp kind:data(word) addr:0x0211a704 local
 .p__sinit_ov003_0211a0a8 kind:data(word) addr:0x0211a708
-.p__sinit_code_020fe0e8.cpp kind:data(word) addr:0x0211a70c
+.p__sinit_code_020fe0e8.cpp kind:data(word) addr:0x0211a70c local
 .p__sinit_code_020feb94.cpp kind:data(word) addr:0x0211a710 local
-.p__sinit_code_020ffc50.cpp kind:data(word) addr:0x0211a714
-.p__sinit_code_02100448.cpp kind:data(word) addr:0x0211a718
+.p__sinit_code_020ffc50.cpp kind:data(word) addr:0x0211a714 local
+.p__sinit_code_02100448.cpp kind:data(word) addr:0x0211a718 local
 .p__sinit_code_0210046c.cpp kind:data(word) addr:0x0211a71c local
-.p__sinit_code_02105874.cpp kind:data(word) addr:0x0211a720
+.p__sinit_code_02105874.cpp kind:data(word) addr:0x0211a720 local
 .p__sinit_code_02105a58.cpp kind:data(word) addr:0x0211a724 local
 .p__sinit_code_021066e4.cpp kind:data(word) addr:0x0211a728 local
 .p__sinit_code_02107af8.cpp kind:data(word) addr:0x0211a72c local

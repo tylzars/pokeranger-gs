@@ -391,7 +391,7 @@ __sinit_code_020d9e80.cpp kind:function(arm,size=0x2c) addr:0x020dcd34 local
 __sinit_code_020da290.cpp kind:function(arm,size=0x2c) addr:0x020dcd60 local
 .p__sinit_code_020d22f0.cpp kind:data(word) addr:0x020dcd8c local
 .p__sinit_code_020d34e4.cpp kind:data(word) addr:0x020dcd90 local
-.p__sinit_code_020d83c0.cpp kind:data(word) addr:0x020dcd94
+.p__sinit_code_020d83c0.cpp kind:data(word) addr:0x020dcd94 local
 .p__sinit_code_020d8864.cpp kind:data(word) addr:0x020dcd98 local
 .p__sinit_ov028_020dcc2c kind:data(word) addr:0x020dcd9c
 .p__sinit_code_020d8e68.cpp kind:data(word) addr:0x020dcda0 local

@@ -2027,7 +2027,7 @@ data_ov004_022b00c8 kind:data(any) addr:0x022b00c8
 WCM_Bssid_Any kind:data(byte[6]) addr:0x022b00d0
 WCM_Essid_Any kind:data(any) addr:0x022b00d8
 __sinit_code_0226c000.cpp kind:function(arm,size=0x50) addr:0x022b00f8 local
-.p__sinit_code_0226c000.cpp kind:data(word) addr:0x022b0148
+.p__sinit_code_0226c000.cpp kind:data(word) addr:0x022b0148 local
 data_ov004_022b0160 kind:data(byte[9]) addr:0x022b0160
 @249 kind:data(any) addr:0x022b016c local
 gAccessPointKeys kind:data(any) addr:0x022b0178

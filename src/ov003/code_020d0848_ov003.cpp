@@ -40,7 +40,15 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_021198c8.h"
 
+/* the capture result a partner sends */
+struct Unkov003_0211de30 data_ov003_0211de30;
+
 CCaptureCommandManage data_ov003_0211df3c;
+
+void Unkov003_0211de30::func_ov003_020d0838() {
+    mUnk_00 = 0;
+    mUnk_1c = 0;
+}
 
 void CCaptureCommandManage::func_ov003_020d0848() {
     CCaptureCommandManage *v1;

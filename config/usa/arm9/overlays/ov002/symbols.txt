@@ -2131,9 +2131,9 @@ __sinit_code_021125c8.cpp kind:function(arm,size=0x38) addr:0x02120750 local
 __sinit_code_02115a64.cpp kind:function(arm,size=0x2c) addr:0x02120788 local
 .p__sinit_code_020dad98.cpp kind:data(word) addr:0x021207b4 local
 .p__sinit_code_020dae90.cpp kind:data(word) addr:0x021207b8 local
-.p__sinit_code_020db3f4.cpp kind:data(word) addr:0x021207bc
-.p__sinit_code_020dbab8.cpp kind:data(word) addr:0x021207c0
-.p__sinit_code_020df740.cpp kind:data(word) addr:0x021207c4
+.p__sinit_code_020db3f4.cpp kind:data(word) addr:0x021207bc local
+.p__sinit_code_020dbab8.cpp kind:data(word) addr:0x021207c0 local
+.p__sinit_code_020df740.cpp kind:data(word) addr:0x021207c4 local
 .p__sinit_code_020dfaa8.cpp kind:data(word) addr:0x021207c8 local
 .p__sinit_code_020dfef0.cpp kind:data(word) addr:0x021207cc local
 .p__sinit_code_020e0920.cpp kind:data(word) addr:0x021207d0 local
@@ -2143,7 +2143,7 @@ __sinit_code_02115a64.cpp kind:function(arm,size=0x2c) addr:0x02120788 local
 .p__sinit_code_020e35e4.cpp kind:data(word) addr:0x021207e0 local
 .p__sinit_code_020e36e8.cpp kind:data(word) addr:0x021207e4 local
 .p__sinit_code_020e3788.cpp kind:data(word) addr:0x021207e8 local
-.p__sinit_code_020e37bc.cpp kind:data(word) addr:0x021207ec
+.p__sinit_code_020e37bc.cpp kind:data(word) addr:0x021207ec local
 .p__sinit_code_020e38b4.cpp kind:data(word) addr:0x021207f0 local
 .p__sinit_code_020e3978.cpp kind:data(word) addr:0x021207f4 local
 .p__sinit_code_020e4224.cpp kind:data(word) addr:0x021207f8 local
@@ -2156,7 +2156,7 @@ __sinit_code_02115a64.cpp kind:function(arm,size=0x2c) addr:0x02120788 local
 .p__sinit_code_020eb434.cpp kind:data(word) addr:0x02120814 local
 .p__sinit_code_020ebfe0.cpp kind:data(word) addr:0x02120818 local
 .p__sinit_code_020ecc38.cpp kind:data(word) addr:0x0212081c local
-.p__sinit_code_020eccb0.cpp kind:data(word) addr:0x02120820
+.p__sinit_code_020eccb0.cpp kind:data(word) addr:0x02120820 local
 .p__sinit_code_020f80d0.cpp kind:data(word) addr:0x02120824 local
 .p__sinit_code_020ffd74.cpp kind:data(word) addr:0x02120828 local
 .p__sinit_code_02105514.cpp kind:data(word) addr:0x0212082c local
@@ -2172,7 +2172,7 @@ __sinit_code_02115a64.cpp kind:function(arm,size=0x2c) addr:0x02120788 local
 .p__sinit_code_0211164c.cpp kind:data(word) addr:0x02120854 local
 .p__sinit_code_021119ac.cpp kind:data(word) addr:0x02120858 local
 .p__sinit_code_02111b2c.cpp kind:data(word) addr:0x0212085c local
-.p__sinit_code_02111c1c.cpp kind:data(word) addr:0x02120860
+.p__sinit_code_02111c1c.cpp kind:data(word) addr:0x02120860 local
 .p__sinit_code_021125c8.cpp kind:data(word) addr:0x02120864 local
 .p__sinit_code_02115a64.cpp kind:data(word) addr:0x02120868 local
 __FUNCTION__$6830 kind:data(byte[9]) addr:0x02120880 local
