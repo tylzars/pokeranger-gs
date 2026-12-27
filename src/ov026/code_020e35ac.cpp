@@ -317,7 +317,7 @@ void CMultiPlayTradeScene::InitMemberButtons() {
             mMenuManager.ClearLabel(0, i + 0x18, 0);
             if (i < mOtherMemberCount) {
                 mMenuManager.PrintLabelText(0, i + 0x18, gCommuDataManager->GetPlayerName(mOtherMemberAids[i]),
-                                            mLabelPositions[j], mLabelPositions[j + 1], 1, 1, 0);
+                                            mLabelPositions[j], mLabelPositions[j + 1], 1, 1, FALSE);
             }
             mMenuManager.SetButtonPriority(0, i, 1);
         } else {
@@ -351,7 +351,7 @@ void CMultiPlayTradeScene::InitLockedMarks() {
 void CMultiPlayTradeScene::PrintFixedLabels() {
     mMenuManager.ClearLabel(0, 0x1b, 0);
     mMenuManager.PrintLabelText(0, 0x1b, mMessages->GetMessage(0x10000f6, 0xc), mLabelPositions[8], mLabelPositions[9],
-                                3, 1, 0);
+                                3, 1, FALSE);
 }
 
 void CMultiPlayTradeScene::ShowCatches() {
@@ -372,7 +372,7 @@ void CMultiPlayTradeScene::ShowCatches() {
         mMenuManager.ReloadObjFiles(0, mAssistIconFiles[i], assistOffset + 0xe02, assistOffset + 0xe01,
                                     assistOffset + 0xe03, assistOffset + 0xe04, -2);
         mMenuManager.PrintLabelText(0, i + 0x1c, mMessages->GetMessage(0x100010c, pokeParam->mBrowserNumber),
-                                    mLabelPositions[j], mLabelPositions[j + 1], 1, 1, 1);
+                                    mLabelPositions[j], mLabelPositions[j + 1], 1, 1, TRUE);
     }
     for (; count < 8; count++) {
         mMenuManager.ClearLabel(0, count + 0x1c, 0);
@@ -441,24 +441,24 @@ void CMultiPlayTradeScene::RefreshButtonsAndGuide() {
     if (mSelectFlags.HasAny()) {
         mMenuManager.SetButtonVisible(0, 5, TRUE);
         mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(0x10000f6, 0xf), mLabelPositions[26],
-                                    mLabelPositions[27], 1, 1, 0);
+                                    mLabelPositions[27], 1, 1, FALSE);
         mMenuManager.SetButtonVisible(0, 6, TRUE);
         mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, 0);
+                                    mLabelPositions[29], 1, 1, FALSE);
         mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, 0xa), mLabelPositions[0],
-                                    mLabelPositions[1], 0xb, 0, 0);
+                                    mLabelPositions[1], 0xb, 0, FALSE);
     } else if (mIsFinished != FALSE) {
         mMenuManager.SetButtonVisible(0, 0x28, TRUE);
         mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xe), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, 0);
+                                    mLabelPositions[29], 1, 1, FALSE);
         mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, 9), mLabelPositions[0],
-                                    mLabelPositions[1], 0xb, 0, 0);
+                                    mLabelPositions[1], 0xb, 0, FALSE);
     } else {
         s32 messageIndex;
 
         mMenuManager.SetButtonVisible(0, 6, TRUE);
         mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, 0);
+                                    mLabelPositions[29], 1, 1, FALSE);
         messageIndex = 8;
         if (mOwnCatches.GetCount() == 0) {
             messageIndex = 0xb;
@@ -466,7 +466,7 @@ void CMultiPlayTradeScene::RefreshButtonsAndGuide() {
             messageIndex = 0xa;
         }
         mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, messageIndex), mLabelPositions[0],
-                                    mLabelPositions[1], 0xb, 0, 0);
+                                    mLabelPositions[1], 0xb, 0, FALSE);
     }
 }
 
@@ -656,7 +656,7 @@ l_end:
 void CMultiPlayTradeScene::PrintCancelFinishLabel() {
     mMenuManager.ClearLabel(0, 0x25, 0);
     mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xe), mLabelPositions[28],
-                                mLabelPositions[29], 1, 1, 0);
+                                mLabelPositions[29], 1, 1, FALSE);
 }
 
 BOOL CMultiPlayTradeScene::UpdateKeyInput() {

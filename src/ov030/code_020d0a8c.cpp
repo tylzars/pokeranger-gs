@@ -423,8 +423,8 @@ void CSignMemoListState::InitTexts() {
     CBGText *labelTextAgain;
 
     gCurrentSignMemoContext->LoadMessageFile(0x1000104);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
     mSignText.SetupBg(2, 4, 3);
     signText = &mSignText;
     signText->InitBoxes(1);

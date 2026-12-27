@@ -112,7 +112,7 @@ void CSignMemoInputState::Enter(CSignMemoContext *context) {
     InitBgAndActors(context, 4);
     InitLines(context);
     context->LoadMessageFile(0x1000104);
-    gMessageWindow.StartMessage(0x1000104, 0x21, 0, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(0x1000104, 0x21, 0, 1, 0, TRUE, 1, FALSE);
     mShowsIntroMessage = TRUE;
     mSavedSignMode = gSaveData.GetSaveValue(0xf);
     mState = SIGN_MEMO_STEP_FADE_IN;
@@ -324,7 +324,7 @@ void CSignMemoInputState::InitBgAndActors(CSignMemoContext *context, s32 actorCo
     actors = &mActorManage;
     actors->InitActors(actorCount);
     for (i = 0; i < actorCount; i++) {
-        mActorManage.AddActor(NULL, 1);
+        mActorManage.AddActor(NULL, TRUE);
     }
     alphaActor = mActorManage.GetActor(0);
     if (alphaActor) {

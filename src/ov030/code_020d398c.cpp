@@ -161,9 +161,9 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             pokemonId = gSignMemoParamTable.GetPokemonId(memoContext->mSignIndex);
             if (pokemonId > 0) {
                 gMessageWindow.SetMessageParam(0, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
-                gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, TRUE, 1, FALSE);
             } else {
-                gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, TRUE, 1, FALSE);
             }
             self->mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             return;
@@ -224,8 +224,8 @@ void CSignMemoNewState::PrintResultTexts() {
     CBGText *text;
     const void *message;
 
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
     text = new CBGText();
     text->SetupBg(2, 6, 3);
     text->InitBoxes(1);

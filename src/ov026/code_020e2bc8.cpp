@@ -158,10 +158,11 @@ void CMultiPlaySealInfo::ShowCatches(s32 selectedIndex) {
             if (column == selectedIndex) {
                 mMenuManager->ClearLabel(1, column + 1, 0);
                 mMenuManager->PrintLabelText(1, column + 0x1d, gCommuDataManager->GetPlayerName(aid), 0x20, 1, 0xb, 1,
-                                             0);
+                                             FALSE);
             } else {
                 mMenuManager->ClearLabel(1, column + 0x1d, 0);
-                mMenuManager->PrintLabelText(1, column + 1, gCommuDataManager->GetPlayerName(aid), 0x20, 1, 0xb, 1, 0);
+                mMenuManager->PrintLabelText(1, column + 1, gCommuDataManager->GetPlayerName(aid), 0x20, 1, 0xb, 1,
+                                             FALSE);
             }
         }
         CatchList catches = mCatches.CollectPlayerCatches(aid);
@@ -260,7 +261,7 @@ void CMultiPlaySealInfo::LoadIconObjects() {
 }
 
 void CMultiPlaySealInfo::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(0x10000f6, 6), 0x38, 6, 3, 1, 0);
+    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(0x10000f6, 6), 0x38, 6, 3, 1, FALSE);
 }
 
 void CMultiPlaySealInfo::DrawMemberColumns() {

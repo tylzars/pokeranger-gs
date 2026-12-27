@@ -108,7 +108,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (fader->IsFading(0) != 0) {
                 return;
             }
-            gMessageWindow.StartMessage(0x1000104, 0x22, 0, 1, 0, 1, 1, 0);
+            gMessageWindow.StartMessage(0x1000104, 0x22, 0, 1, 0, TRUE, 1, FALSE);
             mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             break;
         case SIGN_MEMO_STEP_RESULT_MESSAGE:
@@ -206,8 +206,8 @@ void CSignMemoOverwriteState::PrintResultTexts() {
     const void *newCaption;
 
     messageFiles = &gMessageFiles;
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
     text = new CBGText();
     text->SetupBg(2, 6, 3);
     text->InitBoxes(1);

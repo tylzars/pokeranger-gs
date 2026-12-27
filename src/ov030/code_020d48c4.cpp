@@ -114,9 +114,9 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
             pokemonId = gSignMemoParamTable.GetPokemonId(context->mSignIndex);
             if (pokemonId > 0) {
                 gMessageWindow.SetMessageParam(0, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
-                gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, TRUE, 1, FALSE);
             } else {
-                gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, TRUE, 1, FALSE);
             }
             mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             return;

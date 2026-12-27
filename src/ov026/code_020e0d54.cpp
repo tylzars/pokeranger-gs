@@ -107,8 +107,8 @@
 #define QUEST_RESULT_STATE_WAIT 23
 #define QUEST_RESULT_STATE_NONE 0x19
 CMultiPlayQuestResultScene::CMultiPlayQuestResultScene()
-    : CMultiPlayMenuScene(1), mSecondMenuManager(NULL), mMemberCount(0), mSecondsLeft(0), mCaptureCount(0), mQuestId(0),
-      mFinalPokemonId(1), mQuestState(6), mGainedPoints(0), mFinalPokemonActor(NULL) {
+    : CMultiPlayMenuScene(TRUE), mSecondMenuManager(NULL), mMemberCount(0), mSecondsLeft(0), mCaptureCount(0),
+      mQuestId(0), mFinalPokemonId(1), mQuestState(6), mGainedPoints(0), mFinalPokemonActor(NULL) {
     CMultiPlayQuestResultScene *self = this;
 
     mState = QUEST_RESULT_STATE_NONE;
@@ -430,12 +430,12 @@ void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
         if (sel(questState, i) != 0) {
             stampWidth = questState == 6 ? 0x30 : 0x40;
             mMenuManager.SetButtonVisible(0, i + 0x1d, TRUE);
-            mStamper = new CButtonStamper(&mMenuManager, 0, i + 0x1d, 0xa, 0x3fc00000, stampWidth, 0x38, 0);
+            mStamper = new CButtonStamper(&mMenuManager, 0, i + 0x1d, 0xa, 0x3fc00000, stampWidth, 0x38, FALSE);
         } else {
             mMenuManager.SetButtonVisible(0, i + 0x1d, FALSE);
         }
     }
-    mMenuManager.PrintLabelText(0, 1, mMessages->GetMessage(0x10000f5, mQuestId), 0, 0, 0xb, 0, 0);
+    mMenuManager.PrintLabelText(0, 1, mMessages->GetMessage(0x10000f5, mQuestId), 0, 0, 0xb, 0, FALSE);
 }
 
 s32 CMultiPlayQuestResultScene::Update() {
@@ -730,17 +730,17 @@ void CMultiPlayQuestResultScene::Draw() {
 void CMultiPlayQuestResultScene::ShowTimeRow() {
     mMenuManager.SetButtonVisible(0, 0xe, TRUE);
     mTimeCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(0x10000f6, 1), 0, 0, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(0x10000f6, 1), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ShowCaptureRow() {
     mCaptureCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 7, mMessages->GetMessage(0x10000f6, 2), 0, 0, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 7, mMessages->GetMessage(0x10000f6, 2), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ShowPointsRow() {
     mPointsCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 8, mMessages->GetMessage(0x10000f6, 0x11), 0, 0, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 8, mMessages->GetMessage(0x10000f6, 0x11), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ResetTopStampAnim() {
