@@ -720,7 +720,7 @@ CDemoObject *CDemoObjectManage::func_ov028_020d44ec(s32 a1, s32 a2) {
         v2 = data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
         v1->func_ov028_020d4788();
         v1->func_02010668(0, 0);
-        v1->mUnk_49c.mUnk_18 = (Unkov028_020d5294D *) v2;
+        v1->mUnk_49c.mUnk_18 = v2;
         v1->func_v6();
         v1->mUnk_1d4 = 1;
         v1->func_02010a04(0, 0);

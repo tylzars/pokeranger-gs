@@ -90,7 +90,7 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d57d8(s32 a1) {
 struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
     struct Unkov028_020d59a0Z *v1;
     CBinaryFileLoadManage *v3;
-    CTextureBase *v4;
+    CTexture *v4;
 
     v1 = new Unkov028_020d59a0Z();
     v1->mUnk_00 = a1;

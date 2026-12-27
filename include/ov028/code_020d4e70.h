@@ -18,7 +18,7 @@ struct Unkov028_020d59a0Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ CNCGRFile mUnk_04;
     /* 20 */ CNCLRFile mUnk_20;
-    /* 3c */ CTextureBase *mUnk_3c;
+    /* 3c */ CTexture *mUnk_3c;
     /* 40 */ struct Unkov002_02113460Y *mUnk_40;
 };
 

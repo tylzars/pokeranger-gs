@@ -33,7 +33,7 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-struct Unkov028_020d5294D;
+struct Unkov028_020d59a0Z;
 
 class CDemoActor : public CActor {
 public:
@@ -79,7 +79,7 @@ public:
         /* 0c */ CActor *mUnk_0c;
         /* 10 */ s32 mUnk_10;
         /* 14 */ s32 mUnk_14;
-        /* 18 */ struct Unkov028_020d5294D *mUnk_18;
+        /* 18 */ struct Unkov028_020d59a0Z *mUnk_18;
         /* 1c */ s32 mUnk_1c;
         /* 20 */ s32 mUnk_20;
     };

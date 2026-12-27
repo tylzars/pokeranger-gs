@@ -460,29 +460,13 @@ s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
     return 1;
 }
 
-struct Unkov028_020d5294D {
-    /* 00 */ u8 pad_00[0x3c];
-    /* 3c */ struct Unkov028_020d5294F *mUnk_3c;
-    /* 40 */ struct Unk020031ac *mUnk_40;
-};
-
-struct Unkov028_020d5294F {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 // non-matching: regs, sched
 void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
-    struct Unkov028_020d5294D *v1;
-    struct Unk020031ac *v2;
+    struct Unkov028_020d59a0Z *v1;
+    struct Unkov002_02113460Y *v2;
     s32 v3;
-    struct Unkov028_020d5294F *v5;
-    struct Unkov028_020d5294F *v6;
+    CTexture *v5;
+    CTexture *v6;
     s32 v7;
     s32 v9;
     u16 v11;

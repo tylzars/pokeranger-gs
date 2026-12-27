@@ -128,8 +128,8 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
     for (v4 = 0; v4 < 2; v4++) {
         v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc938[v4]);
     }
-    mUnk_04.mUnk_8dc = (struct Unkov028_020dabd8X *) v3->mUnk_1b4.func_ov028_020d5954(0x257f);
-    mUnk_8f0.mUnk_10d0 = (struct Unkov028_020dabd8X *) v3->mUnk_1b4.func_ov028_020d5954(0x257d);
+    mUnk_04.mUnk_8dc = v3->mUnk_1b4.func_ov028_020d5954(0x257f);
+    mUnk_8f0.mUnk_10d0 = v3->mUnk_1b4.func_ov028_020d5954(0x257d);
     v5 = (mUnk_00 & 8) != 0;
     if (v5 == 1) {
         data_020b6468.func_02025e2c(5, data_020b6468.func_02023648(5), 0);
@@ -240,21 +240,5 @@ void CDemoWave::func_ov028_020da8f4() {
 void CDemoWave::func_ov028_020da964() {
     mUnk_8dc = 0;
 }
-
-struct Unkov028_020dabd8Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov028_020dabd8X {
-    /* 00 */ s32 pad_00[15];
-    /* 3c */ struct Unkov028_020dabd8Z *mUnk_3c;
-    /* 40 */ struct Unk020031ac *mUnk_40;
-};
 
 UnkStruct_020da2ac data_ov028_020ecde8;

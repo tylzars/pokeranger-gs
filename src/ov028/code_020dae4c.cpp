@@ -93,21 +93,9 @@ void CDemoCloud::func_ov028_020daed0() {
     mUnk_10d0 = 0;
 }
 
-struct Unkov028_020dabd8Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
+s32 func_ov028_020d9e38(...);
 
-struct Unkov028_020dabd8X {
-    /* 00 */ s32 pad_00[15];
-    /* 3c */ struct Unkov028_020dabd8Z *mUnk_3c;
-    /* 40 */ struct Unk020031ac *mUnk_40;
-};
+s32 func_ov028_020d9e38(...);
 
 static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
@@ -162,11 +150,11 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_Identity();
     G3_Translate(mUnk_10d4 << 4, 0, 0);
     G3_MtxMode(1);
-    struct Unkov028_020dabd8X *v2 = mUnk_10d0;
+    struct Unkov028_020d59a0Z *v2 = mUnk_10d0;
     if (v2) {
-        struct Unk020031ac *v3 = v2->mUnk_40;
+        struct Unkov002_02113460Y *v3 = v2->mUnk_40;
         reg_G3_TEXPLTT_BASE = (u32) ((u16) v3->mUnk_04 << 3) >> (4 - (v3->mUnk_00 == 2));
-        struct Unkov028_020dabd8Z *v6 = mUnk_10d0->mUnk_3c;
+        CTexture *v6 = mUnk_10d0->mUnk_3c;
         reg_G3_TEXIMAGE_PARAM = (u16) v6->mUnk_0c & ~0xe0000000 | (v6->mUnk_04 << 0x1a) | 0x40000000 |
                                 (v6->mUnk_20 << 0x14) | (v6->mUnk_24 << 0x17) | 0x30000 | 0x20000000;
         G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);

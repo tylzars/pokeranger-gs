@@ -126,34 +126,18 @@ s32 CDemoWave::func_v2(s32 a1, Unk020031ac *a2) {
     return 1;
 }
 
-struct Unkov028_020dabd8Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov028_020dabd8X {
-    /* 00 */ s32 pad_00[15];
-    /* 3c */ struct Unkov028_020dabd8Z *mUnk_3c;
-    /* 40 */ struct Unk020031ac *mUnk_40;
-};
-
 static inline void func_ov028_020dabd8_st(s32 s, s32 t) {
     reg_G3_TEXCOORD = (u16) (s16) (s >> 8) | ((u16) (s16) (t >> 8) << 16);
 }
 
 void CDemoWave::func_v3(IDrawableListener *a1) {
-    struct Unkov028_020dabd8X *v1 = mUnk_8dc;
+    struct Unkov028_020d59a0Z *v1 = mUnk_8dc;
     if (!v1) {
         return;
     }
-    struct Unk020031ac *v2 = v1->mUnk_40;
+    struct Unkov002_02113460Y *v2 = v1->mUnk_40;
     reg_G3_TEXPLTT_BASE = (u32) ((u32) (v2->mUnk_04 << 0x10) >> 0xd) >> 4 - (v2->mUnk_00 == 2);
-    struct Unkov028_020dabd8Z *v4 = mUnk_8dc->mUnk_3c;
+    CTexture *v4 = mUnk_8dc->mUnk_3c;
     reg_G3_TEXIMAGE_PARAM = (u16) v4->mUnk_0c & -0xe0000001 | (v4->mUnk_04 << 0x1a) | 0x40000000 |
                             (v4->mUnk_20 << 0x14) | (v4->mUnk_24 << 0x17) | 0x30000;
     G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);
