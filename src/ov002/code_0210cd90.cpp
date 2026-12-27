@@ -78,6 +78,7 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020f99b4.h"
 #include "main/scene_ids.h"
+#include "ov002/code_0211192c.h"
 
 CCommuContext::~CCommuContext() {
     if (mTreasureEffectManage) {
@@ -773,7 +774,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
                 continue;
             }
             CActor *warpPoint = mWarpPointManage->AddActor(NULL, 1);
-            ((UnkStruct_021100d8 *) warpPoint)->mUnk_7f4 = type;
+            ((CCommuWarpPoint *) warpPoint)->mKind = type;
             warpPoint->SetPositionXY(position->mUnk_00 << 12, position->mUnk_02 << 12);
             warpPoint->SetData(markerData, NULL);
             if (type != 3) {
@@ -782,7 +783,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
                 warpPoint->Disable();
             }
             warpPoint->SetAnim(4, 0);
-            ((UnkStruct_021100d8 *) warpPoint)->func_ov002_0210ec20_inline(exit->mUnk_00, exit->mUnk_02);
+            ((CCommuWarpPoint *) warpPoint)->SetExit_inline(exit->mUnk_00, exit->mUnk_02);
             if (mCommuUpper != NULL) {
                 mCommuUpper->GetExitMarker(markerCount)->mX = position->mUnk_00;
                 mCommuUpper->GetExitMarker(markerCount)->mY = position->mUnk_02;

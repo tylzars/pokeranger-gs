@@ -2660,9 +2660,9 @@ gMultiPlayPartnerAddFieldPartyState kind:bss(size=0x74) addr:0x021291c0
 gFieldPartyAbsorbState kind:bss(size=0x10) addr:0x02129234
 gFieldToGameOverState kind:bss(size=0x4) addr:0x02129244
 gFieldEnemyStateManage kind:bss(size=0x584) addr:0x02129248
-_ZGVdata_ov002_021297d0$6541 kind:bss addr:0x021297cc local
-data_ov002_021297d0$6541 kind:bss(size=0x40) addr:0x021297d0 local
-@6499 kind:bss addr:0x02129810 local
+_ZGVdata_ov002_021297d0$6549 kind:bss addr:0x021297cc local
+data_ov002_021297d0$6549 kind:bss(size=0x40) addr:0x021297d0 local
+@6507 kind:bss addr:0x02129810 local
 gFieldPartyManage kind:bss(size=0x2c) addr:0x0212981c
 _ZGVoffsets$5736 kind:bss addr:0x02129848 local
 @5724 kind:bss addr:0x0212984c local

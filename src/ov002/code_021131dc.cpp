@@ -171,11 +171,6 @@ void CCommuTextPrimitive::CreateTexture() {
     SumTexVramBlockSizes();
 }
 
-struct Unk02113628 {
-    s8 mUnk_00;
-    s8 mUnk_01;
-};
-
 void CCommuTextPrimitive::DrawText(const void *text) {
     s32 address;
     s32 block;
@@ -186,23 +181,23 @@ void CCommuTextPrimitive::DrawText(const void *text) {
     mCharCanvas.mVtable->mPClear(&mCharCanvas, 0);
     if (text != NULL) {
         NNSG2dFont *font = mTextCanvas.mFont;
-        Unk02113628 direction = {0, 0};
+        TextDirection direction = {0, 0};
         switch (font->mPRes->mPGlyph->mFlags) {
             case 0:
             case 7:
-                direction.mUnk_00 = 1;
+                direction.mX = 1;
                 break;
             case 1:
             case 2:
-                direction.mUnk_01 = 1;
+                direction.mY = 1;
                 break;
             case 3:
             case 4:
-                direction.mUnk_00 = -1;
+                direction.mX = -1;
                 break;
             case 5:
             case 6:
-                direction.mUnk_01 = -1;
+                direction.mY = -1;
                 break;
         }
         ((s32(*)(...))::NNSi_G2dTextCanvasDrawText)(&mTextCanvas, 0x40, 0, 1, 0x411, text, direction);

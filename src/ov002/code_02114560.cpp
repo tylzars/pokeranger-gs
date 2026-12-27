@@ -125,6 +125,7 @@
 #include "ov003/code_020d18d8.h"
 #include "main/code_0205787c.h"
 #include "main/code_020596a0.h"
+#include "ov002/code_0211192c.h"
 
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
@@ -362,7 +363,7 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *paramsArg) {
     ActorData *actorData;
     CCommuFieldUpper *upper;
     struct UnkS16x2 *entry;
-    UnkStruct_021100d8 *warpPoint;
+    CCommuWarpPoint *warpPoint;
     CCommuFieldUpper *markerUpper;
 
     gEnvEffectManage.LoadMapEffects(params);
@@ -383,14 +384,14 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *paramsArg) {
         }
         if (actorData != NULL &&
             (entry = (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, 0))) {
-            warpPoint = (UnkStruct_021100d8 *) mWarpPointManage->AddActor(NULL, 1);
-            warpPoint->mUnk_7f4 = 2;
+            warpPoint = (CCommuWarpPoint *) mWarpPointManage->AddActor(NULL, 1);
+            warpPoint->mKind = 2;
             warpPoint->SetPositionXY(entry->mUnk_00 << 0xc, entry->mUnk_02 << 0xc);
             warpPoint->SetData(actorData, NULL);
             warpPoint->Enable();
             warpPoint->SetAnim(4, 0);
-            warpPoint->mUnk_7f0 = 0;
-            warpPoint->mUnk_7f1 = 0;
+            warpPoint->mTargetArea = 0;
+            warpPoint->mEntrance = 0;
             markerUpper = mCommuUpper;
             if (markerUpper != NULL) {
                 markerUpper->GetExitMarker(0)->mX = entry->mUnk_00;

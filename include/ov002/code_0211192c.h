@@ -50,9 +50,17 @@ public:
 class CCommuWarpPoint : public CFieldActor {
 public:
     CCommuWarpPoint();
+    void SetExit_inline(s32 area, s32 entrance) {
+        mTargetArea = area;
+        mEntrance = entrance;
+    }
 
-    /* 7f0 */ u8 pad_7f0[0x8];
+    /* 7f0 */ u8 mTargetArea; // or a COMMU_EXIT_ value
+    /* 7f1 */ u8 mEntrance; // the area behind a locked exit
+    /* 7f2 */ u8 pad_7f2[0x2];
+    /* 7f4 */ s32 mKind; // as the exit marker's mKind
 };
+
 // CCommuFieldTargetClearState::mState
 #define COMMU_TARGET_CLEAR_STATE_WAIT_LINE 0
 #define COMMU_TARGET_CLEAR_STATE_WAIT_RELEASE 1
@@ -105,4 +113,3 @@ public:
     virtual ~CCommuWarpPointManage() {}
     virtual CActor *func_v8();
 };
-

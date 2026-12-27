@@ -8,19 +8,6 @@
 struct Unk01ff8050B;
 class CCommuDataManager;
 
-class UnkStruct_021100d8 : public CFieldActor {
-public:
-    /* 7f0 */ u8 mUnk_7f0;
-    /* 7f1 */ u8 mUnk_7f1;
-    /* 7f2 */ u8 pad_7f2[0x2];
-    /* 7f4 */ s32 mUnk_7f4;
-
-    void func_ov002_0210ec20_inline(s32 a, s32 b) {
-        mUnk_7f0 = a;
-        mUnk_7f1 = b;
-    }
-};
-
 class CCommuPlayerManage : public CActorManage {
 public:
     virtual ~CCommuPlayerManage() {}

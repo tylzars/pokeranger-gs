@@ -39,6 +39,7 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
+#include "ov002/code_0211192c.h"
 
 s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, s32 isFinal) {
     s32 isInvincible;
@@ -156,7 +157,7 @@ void CCommuContext::ShowNormalUpperScreen(s32 isImmediate) {}
 
 // non-matching: regs, order
 void CCommuContext::UpdateWarpPoints(s32 a1) {
-    UnkStruct_021100d8 *h;
+    CCommuWarpPoint *h;
     CCommuDataManager *b = (CCommuDataManager *) gCommuDataManager;
     CActorManage *j = mWarpPointManage;
     s32 c = b->GetAid();
@@ -167,8 +168,8 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
     BOOL g = FALSE;
 
     while (d.Init_inline()) {
-        h = (UnkStruct_021100d8 *) d.Next();
-        switch (h->mUnk_7f0) {
+        h = (CCommuWarpPoint *) d.Next();
+        switch (h->mTargetArea) {
             case (u8) COMMU_EXIT_START:
                 if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
                     g = TRUE;
@@ -196,7 +197,7 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
                     if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x20000)) {
                         g = TRUE;
                         if (UpdateWarpPoints_inline4(mIsExitBlocked)) {
-                            b->RequestAreaChange(h->mUnk_7f1, 0);
+                            b->RequestAreaChange(h->mEntrance, 0);
                             f = TRUE;
                         }
                     }
@@ -206,7 +207,7 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
                 if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
                     g = TRUE;
                     if (UpdateWarpPoints_inline4(mIsExitBlocked)) {
-                        b->RequestAreaChange(h->mUnk_7f0, h->mUnk_7f1);
+                        b->RequestAreaChange(h->mTargetArea, h->mEntrance);
                         f = TRUE;
                     }
                 }
