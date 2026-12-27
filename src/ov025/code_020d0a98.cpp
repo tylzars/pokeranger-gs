@@ -53,15 +53,10 @@ s32 func_ov025_020d0b50(UnkS32x5 *a0) {
     return 0;
 }
 
-struct Unkov025_020d2b28_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-};
-
 s32 func_ov025_020d0b7c(void) {
-    struct Unkov025_020d2b28_2 *v1;
+    CDoubleScreenColorFilter *v1;
 
-    v1 = (Unkov025_020d2b28_2 *) (&data_ov025_020d2b10.mUnk_18);
+    v1 = &data_ov025_020d2b10.mUnk_18;
     if (v1) {
         return (v1->mUnk_0c & 2) == 0;
     }

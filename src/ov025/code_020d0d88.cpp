@@ -99,43 +99,10 @@ s32 func_ov025_020d0e10(UnkS32x5 *a0) {
     return 0;
 }
 
-struct Unkov025_020d0a98_3 {
-    /* 000 */ struct Unkov025_020d0cdcB_2 *mUnk_00;
-    /* 004 */ u8 pad_04[0x10];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0xc];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x88];
-    /* 0b0 */ u8 mUnk_b0[0x78];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0xa0];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-};
-
 struct Unkov025_020d0e30 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov025_020d0cdcB_2 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ u8 pad_28[0x4];
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ u8 pad_34[0x8];
-    /* 3c */ s32 (*mUnk_3c)(...);
-    /* 40 */ s32 (*mUnk_40)(...);
 };
 
 s32 func_ov025_020d0e30(Unkov025_020d0e30 *a0) {
@@ -153,27 +120,27 @@ s32 func_ov025_020d0e30(Unkov025_020d0e30 *a0) {
 }
 
 s32 func_ov025_020d0e70(s32 *a0) {
-    struct Unkov025_020d0a98_3 *v1;
+    CDoubleScreenObject *v1;
     Unk020031ac *v2;
 
-    v1 = (Unkov025_020d0a98_3 *) (func_ov025_020d0a98(*a0));
+    v1 = (func_ov025_020d0a98(*a0));
     if (!v1) {
         return 0;
     }
-    v2 = (Unk020031ac *) (v1->mUnk_00->mUnk_2c(v1));
+    v2 = v1->func_v11();
     struct Unk020031ac w = *v2;
     return w.mUnk_00 >> 0xc;
 }
 
 s32 func_ov025_020d0eb8(s32 *a0) {
-    struct Unkov025_020d0a98_3 *v1;
+    CDoubleScreenObject *v1;
     Unk020031ac *v2;
 
-    v1 = (Unkov025_020d0a98_3 *) (func_ov025_020d0a98(*a0));
+    v1 = (func_ov025_020d0a98(*a0));
     if (!v1) {
         return 0;
     }
-    v2 = (Unk020031ac *) (v1->mUnk_00->mUnk_2c(v1));
+    v2 = v1->func_v11();
     struct Unk020031ac w = *v2;
     return w.mUnk_04 >> 0xc;
 }
@@ -196,12 +163,12 @@ s32 func_ov025_020d0f00(Unkov025_020d0f00 *a0) {
 }
 
 s32 func_ov025_020d0f34(s32 *a0) {
-    struct Unkov025_020d0a98_3 *v1;
+    CDoubleScreenObject *v1;
     s32 v2;
 
-    v1 = (Unkov025_020d0a98_3 *) (func_ov025_020d0a98(*a0));
+    v1 = (func_ov025_020d0a98(*a0));
     if (v1) {
-        v2 = v1->mUnk_24 == 0;
+        v2 = v1->mUnk_20.mUnk_04 == 0;
         return v2 != 1;
     }
     return 0;

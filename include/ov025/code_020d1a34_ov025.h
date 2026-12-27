@@ -83,7 +83,7 @@ struct Unkov025_020d1fc8 {
     void func_ov025_020d21f8(s32 a1, s32 a2, s32 a3);
     void func_ov025_020d2454(s32 a1, s32 a2, s32 a3);
     void func_ov025_020d2470(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_ov025_020d24b4(struct Unkov025_020d24b4Y *a1, s32 a2, s32 a3);
+    s32 func_ov025_020d24b4(const struct Unkov025_020d24b4Y *a1, s32 a2, s32 a3);
 
     /* 00 */ struct Unk02031304 mUnk_00[4];
     /* b0 */ s32 mUnk_b0;
