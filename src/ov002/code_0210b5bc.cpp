@@ -140,7 +140,7 @@ void CCommuPlayer::func_ov002_0210b72c() {
 }
 
 void CCommuPlayer::func_ov002_0210b764() {
-    ((CActorIcon *) (((s32) this + 0x1d8)))->func_0204f508();
+    mUnk_1d8.func_0204f508();
 }
 
 void CCommuPlayer::func_ov002_0210b774(s32 a1) {

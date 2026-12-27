@@ -403,7 +403,7 @@ void CReleaseScene::func_ov002_0211734c() {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 *v4;
+    Unk0205f25c *v4;
 
     func_ov002_021173e8();
     v1 = mUnk_1c;
@@ -418,8 +418,8 @@ void CReleaseScene::func_ov002_0211734c() {
         if (v3 < 0) {
             return;
         }
-        v4 = (s32 *) data_020bd37c.func_0205f25c(v3);
-        func_ov002_02117438(v2, *v4 + 0x6b7, (Unk0205f25c *) v4);
+        v4 = data_020bd37c.func_0205f25c(v3);
+        func_ov002_02117438(v2, v4->mUnk_00 + 0x6b7, v4);
         v2++;
     } while (v2 < mUnk_18);
 }
