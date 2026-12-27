@@ -233,11 +233,11 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         }
                         if (gCommuData.mQuestId != 0x18) {
                             s32 r = RandomBelow(10000);
-                            struct UnkU16x2 *g = (struct UnkU16x2 *) gCommuAreaObjectTable.GetEntry(e->mParamId);
+                            struct CommuAreaObjectEntry *g = gCommuAreaObjectTable.GetEntry(e->mParamId);
 
-                            if (r < g->mUnk_00) {
+                            if (r < g->mPickChance) {
                                 gCommuPickEntries[mPickedCount].mPokemonIndex = gCommuAreaPacket.mPokemonCount;
-                                gCommuPickEntries[mPickedCount].mSortKey = RandomBelow(g->mUnk_02);
+                                gCommuPickEntries[mPickedCount].mSortKey = RandomBelow(g->mSortKeyRange);
                                 gCommuPickEntries[mPickedCount].mAreaIndex = mAreaIndex;
                                 mPickedCount++;
                             }

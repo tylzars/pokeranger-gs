@@ -232,14 +232,14 @@ void CCommuCaptureContext::Update(s32 frames) {
 
                 if (pointCount != 0) {
                     for (s32 j = 0; j < pointCount; j++) {
-                        points[j * 2] = panel->mPoints[panel->mReadIndex][j].mUnk_00;
-                        points[j * 2 + 1] = panel->mPoints[panel->mReadIndex][j].mUnk_02;
+                        points[j * 2] = panel->mPoints[panel->mReadIndex][j].mX;
+                        points[j * 2 + 1] = panel->mPoints[panel->mReadIndex][j].mY;
                     }
                 } else {
                     points[1] = 0xff;
                     pointCount = 1;
                 }
-                SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct UnkU8x2 *) points, pointCount);
+                SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct PointU8 *) points, pointCount);
                 if (mTouchData != NULL) {
                     for (s32 j = 0; j < pointCount * 2; j++) {
                         mTouchData->mPoints[j] = points[j];
@@ -286,7 +286,7 @@ void CCommuCaptureContext::Update(s32 frames) {
                 if (isPartner) {
                     func_ov003_020fefb4_inline(this);
                     func_ov003_020fefb4_inline(this);
-                    SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct UnkU8x2 *) (touchData + 4), touchData[3]);
+                    SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct PointU8 *) (touchData + 4), touchData[3]);
                 }
             }
         }

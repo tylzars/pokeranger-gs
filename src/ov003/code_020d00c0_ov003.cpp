@@ -41,14 +41,11 @@
 class CCaptureContext *gCaptureContext;
 CameraHolder gCaptureCamera;
 
-struct T6 {
-    struct UnkU16x2 p[6];
-};
 void InitParentInfo(void) {
     gCaptureParentSnapshot.Clear();
     gCaptureParentSnapshot.mPlayerCount = 1;
-    T6 playerIndices = {0x0100, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0};
-    MIi_CpuCopyFast(&playerIndices, gCaptureParentSnapshot.mPlayers, 0x18);
+    struct CaptureParentPlayer players[4] = {{0, 1}, {1}, {2}, {3}};
+    MIi_CpuCopyFast(players, gCaptureParentSnapshot.mPlayers, 0x18);
 }
 
 CCaptureScene::CCaptureScene() {}

@@ -43,11 +43,11 @@
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"
 
-static inline void ClearPoints_inline(UnkU16x2 *d) {
-    UnkU16x2 t __attribute__((aligned(4)));
-    UnkU16x2 *p = &t;
-    p->mUnk_00 = 0;
-    p->mUnk_02 = 0;
+static inline void ClearPoints_inline(PointU16 *d) {
+    PointU16 t __attribute__((aligned(4)));
+    PointU16 *p = &t;
+    p->mX = 0;
+    p->mY = 0;
     *d = t;
 }
 
@@ -226,8 +226,8 @@ s32 CTouchPanelDirect::ReadSample(TPData *sample) {
         if (self->mPointsWritten != 0 && PM_GetLCDPower() == 1) {
             index = self->mReadIndex;
             if (self->mPointCounts[index] != 0) {
-                sample->x = self->mPoints[index][0].mUnk_00;
-                sample->y = self->mPoints[self->mReadIndex][0].mUnk_02;
+                sample->x = self->mPoints[index][0].mX;
+                sample->y = self->mPoints[self->mReadIndex][0].mY;
                 sample->validity = 0;
                 sample->touch = 1;
             }
@@ -261,7 +261,7 @@ BOOL CTouchPanelDirect::StopAutoSampling() {
 
 void UpdateTouchPoints(void) {
     CTouchPanelDirect *panel;
-    UnkU16x2 *points;
+    PointU16 *points;
     s32 pointCount;
     s32 i;
     s32 latestIndex;
@@ -293,8 +293,8 @@ void UpdateTouchPoints(void) {
         if (rawPoint->validity == 0 && rawPoint->touch != 0) {
             TP_GetCalibratedPoint(&point, rawPoint);
             pointCount++;
-            points->mUnk_00 = point.x;
-            points->mUnk_02 = point.y;
+            points->mX = point.x;
+            points->mY = point.y;
             points++;
         }
     }

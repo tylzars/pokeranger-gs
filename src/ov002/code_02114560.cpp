@@ -362,7 +362,7 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
     struct CommuPlayerState *state;
     ActorData *actorData;
     CCommuFieldUpper *upper;
-    struct UnkS16x2 *entry;
+    struct MapActorPlacement *entry;
     CCommuWarpPoint *warpPoint;
     CCommuFieldUpper *markerUpper;
 
@@ -382,11 +382,10 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
         if (upper != NULL) {
             upper->ClearMarkers();
         }
-        if (actorData != NULL &&
-            (entry = (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, 0))) {
+        if (actorData != NULL && (entry = FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, 0))) {
             warpPoint = (CCommuWarpPoint *) mWarpPointManage->AddActor(NULL, TRUE);
             warpPoint->mKind = 2;
-            warpPoint->SetPositionXY(entry->mUnk_00 << 0xc, entry->mUnk_02 << 0xc);
+            warpPoint->SetPositionXY(entry->mX << 0xc, entry->mY << 0xc);
             warpPoint->SetData(actorData, NULL);
             warpPoint->Enable();
             warpPoint->SetAnim(4, 0);
@@ -394,8 +393,8 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
             warpPoint->mEntrance = 0;
             markerUpper = mCommuUpper;
             if (markerUpper != NULL) {
-                markerUpper->GetExitMarker(0)->mX = entry->mUnk_00;
-                mCommuUpper->GetExitMarker(0)->mY = entry->mUnk_02;
+                markerUpper->GetExitMarker(0)->mX = entry->mX;
+                mCommuUpper->GetExitMarker(0)->mY = entry->mY;
                 mCommuUpper->GetExitMarker(0)->mKind = 2;
                 mCommuUpper->SetExitMarkerCount(1);
             }

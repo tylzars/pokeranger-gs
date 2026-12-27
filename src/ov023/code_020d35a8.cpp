@@ -249,7 +249,7 @@ void CWaterEnemyObject::UpdateFacing() {
 
 void CWaterEnemyObject::ShowIcon() {
     s32 flags;
-    struct UnkS16x3 *point;
+    struct AnimPointPosition *point;
 
     flags = mFlags;
     if ((flags & WATER_ENEMY_ICON_HIDDEN) != 0) {
@@ -260,7 +260,7 @@ void CWaterEnemyObject::ShowIcon() {
     }
     point = mAnimPlayer.GetPoint(0);
     if (point) {
-        mIcon.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
+        mIcon.SetOffset(point->mX << 4, 0, point->mZ - point->mY << 4);
     }
     mFlags = mFlags | WATER_ENEMY_ICON_SHOWN;
     mIcon.Show(3);

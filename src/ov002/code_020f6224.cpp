@@ -199,7 +199,7 @@ static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
 
 void CFieldActor::Update(s32 frames) {
     CFieldContext *context;
-    struct UnkS16x3 *point;
+    struct AnimPointPosition *point;
     class CMapPlacementDataLayerWallAttribute *shadowLayer;
     s32 value;
     s32 i;
@@ -261,7 +261,7 @@ void CFieldActor::Update(s32 frames) {
     if (func_v2_inline2(mIcon.mKind, -1)) {
         point = mAnimPlayer.GetPoint(0);
         if (point) {
-            mIcon.SetOffset(point->mUnk_00 << 4, 0, (point->mUnk_04 - point->mUnk_02) << 4);
+            mIcon.SetOffset(point->mX << 4, 0, (point->mZ - point->mY) << 4);
         } else {
             mIcon.SetOffset(0, 0, 0x20000);
         }
@@ -309,8 +309,8 @@ void CFieldActor::Update(s32 frames) {
         if (mEffectPointIndices[i] >= 0) {
             point = mAnimPlayer.GetPoint(mEffectPointIndices[i]);
             if (point) {
-                effectPosition.mX += point->mUnk_00 << 4;
-                effectPosition.mY += point->mUnk_02 << 4;
+                effectPosition.mX += point->mX << 4;
+                effectPosition.mY += point->mY << 4;
             }
         }
         mEffects[i]->SetPosition(&effectPosition);
@@ -727,11 +727,11 @@ void CFieldActor::SetPosition(struct Vec2 *target) {
 }
 
 void CFieldActor::UpdateIcon() {
-    struct UnkS16x3 *point;
+    struct AnimPointPosition *point;
 
     point = mAnimPlayer.GetPoint(0);
     if (point) {
-        mIcon.SetOffset(point->mUnk_00 << 4, 0, (point->mUnk_04 - point->mUnk_02) << 4);
+        mIcon.SetOffset(point->mX << 4, 0, (point->mZ - point->mY) << 4);
     } else {
         mIcon.SetOffset(0, 0, 0x20000);
     }

@@ -68,7 +68,7 @@ s32 CMapPlacementDataLayerWallAttribute::GetTile(s32 index) {
     return -1;
 }
 
-BOOL CMapPlacementDataLayerWallAttribute::ComputeTilePosition(struct Vec2 *position, struct UnkS16x2 *tile) {
+BOOL CMapPlacementDataLayerWallAttribute::ComputeTilePosition(struct Vec2 *position, struct PointS16 *tile) {
     s32 positionX;
     s32 tileSize;
     s32 positionY;
@@ -77,23 +77,23 @@ BOOL CMapPlacementDataLayerWallAttribute::ComputeTilePosition(struct Vec2 *posit
         tileSize = mTileSize;
         if (positionX <= mWidth * tileSize << 0xc && (positionY = position->mY) >= 0 &&
             positionY <= mHeight * tileSize << 0xc) {
-            tile->mUnk_00 = (positionX >> 0xc) / tileSize;
-            tile->mUnk_02 = (position->mY >> 0xc) / mTileSize;
+            tile->mX = (positionX >> 0xc) / tileSize;
+            tile->mY = (position->mY >> 0xc) / mTileSize;
             return TRUE;
         }
     }
     return FALSE;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::GetTileIndex(struct UnkS16x2 *tile) {
+s32 CMapPlacementDataLayerWallAttribute::GetTileIndex(struct PointS16 *tile) {
     s32 column;
     s32 width;
     s32 row;
 
-    column = tile->mUnk_00;
+    column = tile->mX;
     if (column >= 0) {
         width = mWidth;
-        if (column < width && (row = tile->mUnk_02) >= 0) {
+        if (column < width && (row = tile->mY) >= 0) {
             return column + row * width;
         }
     }
@@ -101,7 +101,7 @@ s32 CMapPlacementDataLayerWallAttribute::GetTileIndex(struct UnkS16x2 *tile) {
 }
 
 s32 CMapPlacementDataLayerWallAttribute::GetTileIndexAtPosition(struct Vec2 *position) {
-    struct UnkS16x2 tile;
+    struct PointS16 tile;
 
     if (ComputeTilePosition(position, &tile) == FALSE) {
         return -1;
@@ -139,8 +139,8 @@ BOOL func_0204099c(s32 tile) {
 
 BOOL CMapPlacementDataLayerWallAttribute::IsSquareBlocked(Vec2 position, s32 halfSize, s32 mask) {
     Vec2 corner;
-    UnkS16x2 firstCell;
-    UnkS16x2 cell;
+    PointS16 firstCell;
+    PointS16 cell;
 
     corner.mX = position.mX - halfSize;
     corner.mY = position.mY - halfSize;
@@ -153,8 +153,8 @@ BOOL CMapPlacementDataLayerWallAttribute::IsSquareBlocked(Vec2 position, s32 hal
     ComputeTilePosition(&corner, &firstCell);
     for (s32 y = 0; y < rowCount; y++) {
         for (s32 x = 0; x < columnCount; x++) {
-            cell.mUnk_00 = firstCell.mUnk_00 + x;
-            cell.mUnk_02 = firstCell.mUnk_02 + y;
+            cell.mX = firstCell.mX + x;
+            cell.mY = firstCell.mY + y;
             BOOL hit;
             s32 value = GetTile(GetTileIndex(&cell));
             hit = FALSE;

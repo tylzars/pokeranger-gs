@@ -208,5 +208,5 @@ s32 CMapPlacementDataLayerObject::GetLayerKind() {
     return MAP_LAYER_OBJECT;
 }
 
-const struct UnkU8x2 gObjectEntryColumns[11] = {{0, 2}, {1, 2}, {3, 2},  {4, 2},  {5, 2}, {6, 2},
-                                                {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}};
+const struct PlacementColumn gObjectEntryColumns[11] = {{0, 2}, {1, 2}, {3, 2},  {4, 2},  {5, 2}, {6, 2},
+                                                        {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}};

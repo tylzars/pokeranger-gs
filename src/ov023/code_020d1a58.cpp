@@ -217,7 +217,7 @@ s32 FireWaterEnemyShotSyscall(FireWaterEnemyShotSyscallArgs *args) {
     s32 paramsIndex;
     CActor *enemy;
     CWaterShotObjectManage *shots;
-    struct UnkS16x3 *point;
+    struct AnimPointPosition *point;
 
     shots = gWaterContextObject.mShotObjectManage;
     goal.mX = args->mX << 0xc;
@@ -231,8 +231,8 @@ s32 FireWaterEnemyShotSyscall(FireWaterEnemyShotSyscallArgs *args) {
         pointOffset.mX = 0;
         pointOffset.mY = 0;
         if (point != NULL) {
-            pointOffset.mX = point->mUnk_00 << 4;
-            pointOffset.mY = point->mUnk_02 << 4;
+            pointOffset.mX = point->mX << 4;
+            pointOffset.mY = point->mY << 4;
         }
         goal.mY += pointOffset.mY;
         return ((s32(*)(...)) FireWaterShot)(shots, enemy, pointOffset, goal, frames, paramsIndex);

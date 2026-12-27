@@ -280,8 +280,8 @@ void CEnvEffectStorm::BuildSpiralPoints() {
             pointX = MUL_FIXED12_ROUNDED(innerRadius, sine) >> 12;
             pointY = MUL_FIXED12_ROUNDED(innerRadius, cosine) >> 12;
         }
-        mSpiralPoints[i].mUnk_00 = pointX;
-        mSpiralPoints[i].mUnk_02 = pointY;
+        mSpiralPoints[i].mX = pointX;
+        mSpiralPoints[i].mY = pointY;
         if (i % 2 == 1) {
             angleIndex += 0x88;
             if (i % 4 == 3) {

@@ -273,8 +273,8 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
     }
 }
 
-const struct UnkU16x2 gFieldMoveKindTextures[10] = {{1, 8377}, {1, 8377}, {1, 8369}, {1, 8371}, {2, 8373},
-                                                    {4, 8375}, {7, 8385}, {6, 8383}, {5, 8387}, {3, 8389}};
+const struct FieldMoveTexture gFieldMoveKindTextures[10] = {{1, 8377}, {1, 8377}, {1, 8369}, {1, 8371}, {2, 8373},
+                                                            {4, 8375}, {7, 8385}, {6, 8383}, {5, 8387}, {3, 8389}};
 
 typedef s32 (*FN)(...);
 
@@ -447,8 +447,8 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
             loader = gBinaryFileLoadManage;
             moveKind = mTargetObject->mParam->mFieldMoveKind;
             for (; row < 10; row++) {
-                if (moveKind == gFieldMoveKindTextures[row].mUnk_00) {
-                    textureFile = gFieldMoveKindTextures[row].mUnk_02;
+                if (moveKind == gFieldMoveKindTextures[row].mMoveKind) {
+                    textureFile = gFieldMoveKindTextures[row].mTextureFile;
                     gEnvEffectManage.mCache.LoadTextureAsync(textureFile);
                     gEnvEffectManage.mCache.LoadPaletteAsync(textureFile + 1);
                     break;
@@ -463,7 +463,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
             }
             break;
         case TARGET_CLEAR_STEP_WAIT_TEXTURES:
-            if (UpdateSingleClear_inline2(gFieldMoveKindTextures[mTextureRowIndex].mUnk_02) == TRUE) {
+            if (UpdateSingleClear_inline2(gFieldMoveKindTextures[mTextureRowIndex].mTextureFile) == TRUE) {
                 mTextureRowIndex++;
                 mClearStep = TARGET_CLEAR_STEP_LOAD_TEXTURES;
             }
@@ -571,8 +571,8 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             loader = gBinaryFileLoadManage;
             moveKind = mTargetObject->mParam->mFieldMoveKind;
             for (; row < 10; row++) {
-                if (moveKind == gFieldMoveKindTextures[row].mUnk_00) {
-                    textureFile = gFieldMoveKindTextures[row].mUnk_02;
+                if (moveKind == gFieldMoveKindTextures[row].mMoveKind) {
+                    textureFile = gFieldMoveKindTextures[row].mTextureFile;
                     gEnvEffectManage.mCache.LoadTextureAsync(textureFile);
                     gEnvEffectManage.mCache.LoadPaletteAsync(textureFile + 1);
                     break;
@@ -589,7 +589,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             }
             break;
         case TARGET_CLEAR_STEP_GROUP_WAIT_TEXTURES:
-            if (UpdateSingleClear_inline2(gFieldMoveKindTextures[mTextureRowIndex].mUnk_02) == TRUE) {
+            if (UpdateSingleClear_inline2(gFieldMoveKindTextures[mTextureRowIndex].mTextureFile) == TRUE) {
                 mTextureRowIndex++;
                 mClearStep = TARGET_CLEAR_STEP_GROUP_LOAD_TEXTURES;
             }
@@ -1523,8 +1523,8 @@ void CFieldTargetClearState::FinishTargetClear() {
     }
     moveKind = mTargetObject->mParam->mFieldMoveKind;
     for (row = 0; row < 0xa; row++) {
-        if (moveKind == gFieldMoveKindTextures[row].mUnk_00) {
-            textureFile = gFieldMoveKindTextures[row].mUnk_02;
+        if (moveKind == gFieldMoveKindTextures[row].mMoveKind) {
+            textureFile = gFieldMoveKindTextures[row].mTextureFile;
             gEnvEffectManage.mCache.FreeTexture(textureFile);
             gEnvEffectManage.mCache.FreePalette(textureFile + 1);
         }
@@ -1783,7 +1783,7 @@ void CFieldTargetClearState::UpdateExitViewPos(CFieldContext *context) {
 
 void CFieldTargetClearState::SpawnPointEffects() {
     struct Vec2 pos;
-    UnkS16x3 *anim;
+    AnimPointPosition *anim;
 
     pos.mX = 0;
     pos.mY = 0;
@@ -1793,8 +1793,8 @@ void CFieldTargetClearState::SpawnPointEffects() {
     }
     for (s32 mask = 2, i = 1; i < 4; i++) {
         if ((mask & mTargetObject->mAnimPlayer.mNewPointMask) != 0 && (anim = mTargetObject->mAnimPlayer.GetPoint(i))) {
-            s32 x = anim->mUnk_00 << 4;
-            s32 y = anim->mUnk_02 << 4;
+            s32 x = anim->mX << 4;
+            s32 y = anim->mY << 4;
             pos.mX = mTargetObject->GetPosition()->mX + x;
             s32 height = mTargetObject->mHeightMotion.mBaseHeight + mTargetObject->mHeightMotion.mOffset;
             pos.mY = mTargetObject->GetPosition()->mY - height + y;
@@ -1810,8 +1810,8 @@ void CFieldTargetClearState::SpawnPointEffects() {
     if (!anim) {
         return;
     }
-    s32 x = anim->mUnk_00 << 4;
-    s32 y = anim->mUnk_02 << 4;
+    s32 x = anim->mX << 4;
+    s32 y = anim->mY << 4;
     pos.mX = mTargetObject->GetPosition()->mX + x;
     s32 height = mTargetObject->mHeightMotion.mBaseHeight + mTargetObject->mHeightMotion.mOffset;
     pos.mY = mTargetObject->GetPosition()->mY - height + y;

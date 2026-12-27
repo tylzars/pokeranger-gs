@@ -2190,7 +2190,7 @@ s32 CheckBrowserCapturedTotalSyscall(void) {
         state = gSaveData
                     .GetBrowserEntry(
                         (gPokeParamTable.GetEntry((gBrowserTable.GetEntry(index))->mPokemonId))->mBrowserNumber)
-                    ->mUnk_00;
+                    ->mState;
         index++;
         if (state >= 3) {
             total++;
@@ -2232,7 +2232,7 @@ s32 CheckBrowserState6TotalSyscall(void) {
         state = gSaveData
                     .GetBrowserEntry(
                         (gPokeParamTable.GetEntry((gBrowserTable.GetEntry(index))->mPokemonId))->mBrowserNumber)
-                    ->mUnk_00;
+                    ->mState;
         index++;
         if (state == 6) {
             total++;

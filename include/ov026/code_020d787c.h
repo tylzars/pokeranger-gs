@@ -8,7 +8,8 @@ struct PartnerListRow;
 
 struct PartnerListRow {
     /* 0 */ u16 mPokemonId;
-    /* 2 */ u8 pad_02[0x4];
+    /* 2 */ u16 mGroupPokemonId;
+    /* 4 */ u16 mGroup;
     /* 6 */ u8 mMessageIndex;
 };
 

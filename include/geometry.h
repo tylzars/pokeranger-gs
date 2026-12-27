@@ -14,6 +14,21 @@ struct Vec2 {
     /* 4 */ s32 mY;
 };
 
+struct PointS16 {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+};
+
+struct PointU16 {
+    /* 0 */ u16 mX;
+    /* 2 */ u16 mY;
+};
+
+struct PointU8 {
+    /* 0 */ u8 mX;
+    /* 1 */ u8 mY;
+};
+
 struct Circle {
     /* 0 */ s32 mX;
     /* 4 */ s32 mY;

@@ -3,6 +3,7 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0201071c.h"
+#include "main/browser_entry.h"
 
 struct CommandListWriter;
 
@@ -109,7 +110,7 @@ struct SaveBlock {
     /* 01b4 */ u8 mTargetObjectStates[0x188][8];
     /* 0df4 */ u8 mTargetObjectDisabledBits[0x188][4];
     /* 1414 */ u8 mMapStateStoredBits[0x31];
-    /* 1445 */ struct UnkU8x2 mBrowserEntries[0x1f4];
+    /* 1445 */ struct BrowserEntry mBrowserEntries[0x1f4];
     /* 182d */ u8 pad_182d[0x3];
     /* 1830 */ s32 mAreaFlags[35];
     /* 18bc */ u8 mPokePortIds[7];

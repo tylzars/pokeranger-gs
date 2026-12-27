@@ -50,8 +50,8 @@ public:
     }
     virtual BOOL LoadData(u8 *a1);
     virtual void Release();
-    BOOL ComputeTilePosition(struct Vec2 *a1, struct UnkS16x2 *a2);
-    s32 GetTileIndex(struct UnkS16x2 *a1);
+    BOOL ComputeTilePosition(struct Vec2 *a1, struct PointS16 *a2);
+    s32 GetTileIndex(struct PointS16 *a1);
     s32 GetTile(s32 a1);
     s32 GetTileIndexAtPosition(struct Vec2 *a1);
     BOOL IsSquareBlocked(Vec2 a1, s32 a2, s32 a3);
@@ -95,9 +95,9 @@ public:
     /* 0c */ struct RunawaySpots *mSpots;
 };
 
-extern const struct UnkU8x2 gNpcEntryColumns[12];
-extern const struct UnkU8x2 gEnemyEntryColumns[14];
-extern const struct UnkU8x2 gObjectEntryColumns[11];
+extern const struct PlacementColumn gNpcEntryColumns[12];
+extern const struct PlacementColumn gEnemyEntryColumns[14];
+extern const struct PlacementColumn gObjectEntryColumns[11];
 extern u8 data_020a4954[];
 extern u8 data_020a4958[];
 extern u8 data_020a495c[];

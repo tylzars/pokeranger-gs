@@ -769,7 +769,7 @@ void CCaptureContext::SendTouchPoint(s32 frames) {
         touch[0] = link->mX;
         touch[1] = link->mY;
     }
-    SetTouchPoint(manager->mPlayers, 0, (UnkU8x2 *) touch, count);
+    SetTouchPoint(manager->mPlayers, 0, (PointU8 *) touch, count);
 }
 
 #pragma opt_propagation reset
@@ -1134,7 +1134,7 @@ BOOL CCaptureContext::AddBrowserPokemon(s32 pokemonId) {
     s32 count;
 
     browserNumber = (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber;
-    browserState = gSaveData.GetBrowserEntry(browserNumber)->mUnk_00;
+    browserState = gSaveData.GetBrowserEntry(browserNumber)->mState;
     if (browserState >= 3) {
         return FALSE;
     }

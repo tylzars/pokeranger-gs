@@ -3,7 +3,15 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-extern const struct UnkS32x5 gPlayerSelectActors[9];
+struct PlayerSelectActor {
+    /* 00 */ s32 mFileId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mSortKey;
+    /* 10 */ s32 mAnim;
+};
+
+extern const struct PlayerSelectActor gPlayerSelectActors[9];
 
 class CPlayerSelectScene;
 

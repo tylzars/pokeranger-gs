@@ -35,7 +35,7 @@ struct FlyBoostRay {
 };
 
 struct FlyBoostTriangle {
-    /* 00 */ struct UnkS16x2 mVertices[3];
+    /* 00 */ struct PointS16 mVertices[3];
 // set, never read
     /* 0c */ u16 mUnused0C;
     /* 0e */ u16 mAlpha;
@@ -259,7 +259,7 @@ public:
     /* 228 */ s32 mUnused228;
 // set, never read
     /* 22c */ s64 mUnused22C;
-    /* 234 */ struct UnkS16x2 mSpiralPoints[48];
+    /* 234 */ struct PointS16 mSpiralPoints[48];
     /* 2f4 */ u8 pad_2f4[0x50];
 };
 

@@ -1347,8 +1347,8 @@ _ZN15EnvEffectManage18SetupEffectTextureEii kind:function(arm,size=0x1ec) addr:0
 _ZN15EnvEffectManage15FillEffectSetupEiP16EnvParticleSetup kind:function(arm,size=0x240) addr:0x020270cc
 _ZN15EnvEffectManage18AddPresetParamPrimEiP15EnvEffectParamsii kind:function(arm,size=0x1f8) addr:0x0202730c
 _ZN15EnvEffectManage16AddMapPlacementsEi kind:function(arm,size=0x344) addr:0x02027504
-_ZN15EnvEffectManage11AddEmitPrimEPK20MapEmitPrimPlacementP8UnkS16x2 kind:function(arm,size=0x1f0) addr:0x02027848
-_ZN15EnvEffectManage13AddMapEmitterEPK19MapEmitterPlacementP8UnkS16x2 kind:function(arm,size=0x26c) addr:0x02027a38
+_ZN15EnvEffectManage11AddEmitPrimEPK20MapEmitPrimPlacementP8PointS16 kind:function(arm,size=0x1f0) addr:0x02027848
+_ZN15EnvEffectManage13AddMapEmitterEPK19MapEmitterPlacementP8PointS16 kind:function(arm,size=0x26c) addr:0x02027a38
 _ZN21CEnvEffectEmitterBase11SetEffectIdEi kind:function(arm,size=0x8) addr:0x02027ca4
 _ZN15EnvEffectManage15LoadMapTexturesEi kind:function(arm,size=0xd0) addr:0x02027cac
 _ZN15EnvEffectManage12CreateFilterEi kind:function(arm,size=0x218) addr:0x02027d7c
@@ -1979,7 +1979,7 @@ _ZN19CFieldMapDataManage4LoadEv kind:function(arm,size=0x58) addr:0x0203f420
 _ZN19CFieldMapDataManage6GetRowEi kind:function(arm,size=0x30) addr:0x0203f478
 _ZN19CFieldMapDataManage11ReadMapDataEiiP14FieldMapParams kind:function(arm,size=0xe4) addr:0x0203f4a8
 _ZN27CMapPlacementDataLayerActor7ReleaseEv kind:function(arm,size=0x2c) addr:0x0203f58c
-_ZN27CMapPlacementDataLayerActor11LoadEntriesEPhPK7UnkU8x2i kind:function(arm,size=0x2b8) addr:0x0203f5b8
+_ZN27CMapPlacementDataLayerActor11LoadEntriesEPhPK15PlacementColumni kind:function(arm,size=0x2b8) addr:0x0203f5b8
 _ZN16MapPlacementDataC1Ev kind:function(arm,size=0x28) addr:0x0203f870
 _ZN16MapPlacementDataD1Ev kind:function(arm,size=0x1c) addr:0x0203f898
 _ZN16MapPlacementData4LoadEi kind:function(arm,size=0x40) addr:0x0203f8b4
@@ -2029,8 +2029,8 @@ _ZN31CMapPlacementDataLayerEventRect12GetLayerKindEv kind:function(arm,size=0x8)
 _ZN35CMapPlacementDataLayerWallAttribute8LoadDataEPh kind:function(arm,size=0xf8) addr:0x02040710
 _ZN35CMapPlacementDataLayerWallAttribute7ReleaseEv kind:function(arm,size=0x2c) addr:0x02040808
 _ZN35CMapPlacementDataLayerWallAttribute7GetTileEi kind:function(arm,size=0x2c) addr:0x02040834
-_ZN35CMapPlacementDataLayerWallAttribute19ComputeTilePositionEP4Vec2P8UnkS16x2 kind:function(arm,size=0x80) addr:0x02040860
-_ZN35CMapPlacementDataLayerWallAttribute12GetTileIndexEP8UnkS16x2 kind:function(arm,size=0x30) addr:0x020408e0
+_ZN35CMapPlacementDataLayerWallAttribute19ComputeTilePositionEP4Vec2P8PointS16 kind:function(arm,size=0x80) addr:0x02040860
+_ZN35CMapPlacementDataLayerWallAttribute12GetTileIndexEP8PointS16 kind:function(arm,size=0x30) addr:0x020408e0
 _ZN35CMapPlacementDataLayerWallAttribute22GetTileIndexAtPositionEP4Vec2 kind:function(arm,size=0x38) addr:0x02040910
 _Z13func_02040948i kind:function(arm,size=0x1c) addr:0x02040948
 _Z13func_02040964i kind:function(arm,size=0x1c) addr:0x02040964
@@ -2043,8 +2043,8 @@ _ZN35CMapPlacementDataLayerWallAttribute12GetLayerKindEv kind:function(arm,size=
 _ZN36CMapPlacementDataLayerFloorAttribute8LoadDataEPh kind:function(arm,size=0xf8) addr:0x02040bf8
 _ZN36CMapPlacementDataLayerFloorAttribute7ReleaseEv kind:function(arm,size=0x2c) addr:0x02040cf0
 _ZN36CMapPlacementDataLayerFloorAttribute7GetTileEi kind:function(arm,size=0x2c) addr:0x02040d1c
-_ZN36CMapPlacementDataLayerFloorAttribute19ComputeTilePositionEP4Vec2P8UnkS16x2 kind:function(arm,size=0x80) addr:0x02040d48
-_ZN36CMapPlacementDataLayerFloorAttribute12GetTileIndexEP8UnkS16x2 kind:function(arm,size=0x30) addr:0x02040dc8
+_ZN36CMapPlacementDataLayerFloorAttribute19ComputeTilePositionEP4Vec2P8PointS16 kind:function(arm,size=0x80) addr:0x02040d48
+_ZN36CMapPlacementDataLayerFloorAttribute12GetTileIndexEP8PointS16 kind:function(arm,size=0x30) addr:0x02040dc8
 _ZN36CMapPlacementDataLayerFloorAttribute22GetTileIndexAtPositionEP4Vec2 kind:function(arm,size=0x38) addr:0x02040df8
 _ZN36CMapPlacementDataLayerFloorAttributeD0Ev kind:function(arm,size=0x30) addr:0x02040e30 weak
 _ZN36CMapPlacementDataLayerFloorAttributeD1Ev kind:function(arm,size=0x28) addr:0x02040e60 weak
@@ -2667,10 +2667,10 @@ _ZN13CPokemonSkill14GetLaunchPointEP4Vec2 kind:function(arm,size=0x194) addr:0x0
 _ZN13CPokemonSkill18GetJumpLaunchPointEP4Vec2 kind:function(arm,size=0x22c) addr:0x020560d4
 _Z18FindHitSkillEffectP13CPokemonSkillP6Circle kind:function(arm,size=0x128) addr:0x02056300
 _ZN13CPokemonSkill12GetSkillDataEi kind:function(arm,size=0x18) addr:0x02056428
-_ZN13CPokemonSkill15SaveFirstEffectEP7UnkU8x2 kind:function(arm,size=0x2c) addr:0x02056440
-_ZN13CPokemonSkill18RestoreFirstEffectEP7UnkU8x2 kind:function(arm,size=0x54) addr:0x0205646c
-_ZN13CPokemonSkill11SaveEffectsEP7UnkU8x2 kind:function(arm,size=0x5c) addr:0x020564c0
-_ZN13CPokemonSkill14RestoreEffectsEP7UnkU8x2 kind:function(arm,size=0x90) addr:0x0205651c
+_ZN13CPokemonSkill15SaveFirstEffectEP15SkillEffectSave kind:function(arm,size=0x2c) addr:0x02056440
+_ZN13CPokemonSkill18RestoreFirstEffectEP15SkillEffectSave kind:function(arm,size=0x54) addr:0x0205646c
+_ZN13CPokemonSkill11SaveEffectsEP15SkillEffectSave kind:function(arm,size=0x5c) addr:0x020564c0
+_ZN13CPokemonSkill14RestoreEffectsEP15SkillEffectSave kind:function(arm,size=0x90) addr:0x0205651c
 _ZN20CCapturePokemonSkill12GetSkillDataEi kind:function(arm,size=0x18) addr:0x020565ac
 _Z24RequestCaptureSkillFilesiP23CCaptureActorDataManage kind:function(arm,size=0x140) addr:0x020565c4
 _ZN20CCapturePokemonSkillD1Ev kind:function(arm,size=0x14) addr:0x02056704
@@ -5587,7 +5587,7 @@ gRepeatedSeqArcIndices kind:data(any) addr:0x020a833c
 gPokemonSkillScriptFileIds kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@10303 kind:data(byte[5]) addr:0x020a8688 local
+@10302 kind:data(byte[5]) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5602,9 +5602,9 @@ _ZTS18CPlayerMapLocation kind:data(byte[21]) addr:0x020a8860 weak
 _ZTV18CPlayerMapLocation kind:data(any) addr:0x020a8878
 gDefaultNames kind:data(any) addr:0x020a8890
 gStationedParamInitName kind:data(byte[5]) addr:0x020a8898
-@4467 kind:data(byte[29]) addr:0x020a88a0 local
+@4466 kind:data(byte[29]) addr:0x020a88a0 local
 gQuestEntries kind:data(any) addr:0x020a88c0
-recoveries$4121 kind:data(any) addr:0x020a8c80 local
+recoveries$4120 kind:data(any) addr:0x020a8c80 local
 sNumberFormat kind:data(byte[5]) addr:0x020a8c88 local
 gSubMapMarkerPositions kind:data(any) addr:0x020a8c90
 @5496 kind:data(byte[10]) addr:0x020a8e80 local
@@ -5930,34 +5930,34 @@ gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2144 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
-@7676 kind:bss addr:0x020bd2b8 local
+@7675 kind:bss addr:0x020bd2b8 local
 gPokemonSkillDataTables kind:bss(size=0x54) addr:0x020bd2c4
 gStubSaveFrames kind:bss(size=0x4) addr:0x020bd318
 gPlayerGauge kind:bss(size=0x4) addr:0x020bd31c
-@4503 kind:bss addr:0x020bd320 local
+@4502 kind:bss addr:0x020bd320 local
 gSaveData kind:bss(size=0x2c) addr:0x020bd32c
 gRangerNetMissionFlags kind:bss addr:0x020bd358
-@4117 kind:bss(size=0xc) addr:0x020bd360 local
+@4116 kind:bss(size=0xc) addr:0x020bd360 local
 gStationedParamDataManage kind:bss addr:0x020bd36c
-@4117 kind:bss addr:0x020bd370 local
+@4116 kind:bss addr:0x020bd370 local
 gPokeParamTable kind:bss(size=0x1c) addr:0x020bd37c
-@4117 kind:bss addr:0x020bd398 local
+@4116 kind:bss addr:0x020bd398 local
 gTargetObjectParamTable kind:bss(size=0x1c) addr:0x020bd3a4
-@4117 kind:bss addr:0x020bd3c0 local
+@4116 kind:bss addr:0x020bd3c0 local
 gPartyNpcParamTable kind:bss(size=0x1c) addr:0x020bd3cc
-@4117 kind:bss addr:0x020bd3e8 local
+@4116 kind:bss addr:0x020bd3e8 local
 gChapterStartTable kind:bss(size=0x1c) addr:0x020bd3f4
-@4117 kind:bss addr:0x020bd410 local
+@4116 kind:bss addr:0x020bd410 local
 gLevelTable kind:bss(size=0x1c) addr:0x020bd41c
-@4117 kind:bss addr:0x020bd438 local
+@4116 kind:bss addr:0x020bd438 local
 gBrowserTable kind:bss(size=0x1c) addr:0x020bd444
-@4117 kind:bss addr:0x020bd460 local
+@4116 kind:bss addr:0x020bd460 local
 gBrowserNameOrderTable kind:bss(size=0x1c) addr:0x020bd46c
-@4117 kind:bss addr:0x020bd488 local
+@4116 kind:bss addr:0x020bd488 local
 gPokePortTable kind:bss(size=0x20) addr:0x020bd494
-@4117 kind:bss addr:0x020bd4b4 local
+@4116 kind:bss addr:0x020bd4b4 local
 gMultiPartnerTable kind:bss(size=0x1c) addr:0x020bd4c0
-@4117 kind:bss addr:0x020bd4dc local
+@4116 kind:bss addr:0x020bd4dc local
 gMultiPlayLevelTable kind:bss(size=0x1c) addr:0x020bd4e8
 gWaterSceneParams kind:bss(size=0x4) addr:0x020bd504
 gSkyStartParams kind:bss(size=0x10) addr:0x020bd508

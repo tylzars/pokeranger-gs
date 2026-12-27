@@ -49,8 +49,8 @@ public:
     }
     virtual BOOL LoadData(u8 *a1);
     virtual void Release();
-    BOOL ComputeTilePosition(struct Vec2 *a1, struct UnkS16x2 *a2);
-    s32 GetTileIndex(struct UnkS16x2 *a1);
+    BOOL ComputeTilePosition(struct Vec2 *a1, struct PointS16 *a2);
+    s32 GetTileIndex(struct PointS16 *a1);
     s32 GetTile(s32 a1);
     s32 GetTileIndexAtPosition(struct Vec2 *a1);
 

@@ -10,12 +10,24 @@
 #define FIELD_SWEEP_MAX_LEVEL_2 2
 // Sweep flag: npc shapes block too.
 #define FIELD_SWEEP_NPC_SHAPES 4
+struct CollisionCell {
+    /* 0 */ u16 mLineCount;
+    /* 2 */ u16 mFirstLine;
+};
+
+// A line of the collision file; its ends are indices into mPoints.
+struct CollisionLine {
+    /* 0 */ u16 mStartPoint;
+    /* 2 */ u16 mEndPoint;
+    /* 4 */ u16 mLevel;
+};
+
 // Hashed cells; each cell is a count and a first index into mLineIndices.
 struct FieldCollisionGrid {
     /* 00 */ s32 mCellTableSize;
     /* 04 */ s32 mHashFactorX;
     /* 08 */ s32 mHashFactorY;
-    /* 0c */ struct UnkU16x2 *mCells;
+    /* 0c */ struct CollisionCell *mCells;
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ u16 *mLineIndices;
 };
@@ -26,9 +38,9 @@ struct FieldCollisionData {
     /* 04 */ s32 mSize;
     /* 08 */ s32 mCellShift;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct UnkU16x2 *mPoints;
+    /* 10 */ struct PointU16 *mPoints;
     /* 14 */ u32 mLineCount;
-    /* 18 */ struct UnkU16x3 *mLines;
+    /* 18 */ struct CollisionLine *mLines;
     /* 1c */ struct FieldCollisionGrid *mGrid;
 };
 

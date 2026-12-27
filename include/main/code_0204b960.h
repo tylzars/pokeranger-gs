@@ -41,7 +41,8 @@ public:
 };
 
 struct CommuAreaObjectEntry {
-    /* 0 */ u8 pad_00[0x4];
+    /* 0 */ u16 mPickChance;
+    /* 2 */ u16 mSortKeyRange;
     /* 4 */ u16 mWeights[3];
     /* a */ s16 mPokemonIds[1];
 };

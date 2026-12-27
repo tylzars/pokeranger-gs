@@ -209,25 +209,9 @@ void CFieldWildPokemon::SaveState(struct ActorSaveState *actorState) {
     struct FieldPokemonSaveState *pokemonState = (struct FieldPokemonSaveState *) actorState;
     CPokemonSkill *skill __attribute__((aligned(4)));
     s32 targetY;
-    s32 second;
-    s32 first;
-    s32 remaining;
-    struct UnkU8x2 *destination;
-    UnkU8x2 *source;
 
     CFieldPokemon::SaveState(actorState);
-    source = mSkillEffects;
-    destination = pokemonState->mSkillEffects;
-    remaining = 0x82;
-    do {
-        first = source->mUnk_00;
-        second = source->mUnk_01;
-        source++;
-        remaining--;
-        destination->mUnk_00 = first;
-        destination->mUnk_01 = second;
-        destination++;
-    } while (remaining != 0);
+    pokemonState->mSkillEffects = mSkillEffects;
     pokemonState->mUnk_1b4 = mStartActKind;
     pokemonState->mUnk_1b8 = mActKind;
     s32 targetX = mTargetPosition.mX;
@@ -255,10 +239,10 @@ void CFieldWildPokemon::SaveState(struct ActorSaveState *actorState) {
         if (skill == NULL) {
             return;
         }
-        skill->SaveEffects(pokemonState->mSkillEffects);
+        skill->SaveEffects(&pokemonState->mSkillEffects);
         return;
     }
-    mSkill.SaveFirstEffect(pokemonState->mSkillEffects);
+    mSkill.SaveFirstEffect(&pokemonState->mSkillEffects);
 }
 
 void CFieldWildPokemon::RestoreState(struct ActorSaveState *actorState) {
@@ -266,25 +250,9 @@ void CFieldWildPokemon::RestoreState(struct ActorSaveState *actorState) {
     CPokemonSkill *skill __attribute__((aligned(4)));
     s32 behavior;
     s32 targetY;
-    s32 second;
-    s32 first;
-    s32 remaining;
-    UnkU8x2 *destination;
-    struct UnkU8x2 *source;
 
     CFieldPokemon::RestoreState(actorState);
-    source = pokemonState->mSkillEffects;
-    destination = mSkillEffects;
-    remaining = 0x82;
-    do {
-        first = source->mUnk_00;
-        second = source->mUnk_01;
-        source++;
-        remaining--;
-        destination->mUnk_00 = first;
-        destination->mUnk_01 = second;
-        destination++;
-    } while (remaining != 0);
+    mSkillEffects = pokemonState->mSkillEffects;
     mStartActKind = pokemonState->mUnk_1b4;
     mActKind = pokemonState->mUnk_1b8;
     s32 targetX = pokemonState->mUnk_1bc;
@@ -352,10 +320,10 @@ void CFieldWildPokemon::RestoreState(struct ActorSaveState *actorState) {
         if (skill == NULL) {
             return;
         }
-        skill->RestoreEffects(pokemonState->mSkillEffects);
+        skill->RestoreEffects(&pokemonState->mSkillEffects);
         return;
     }
-    mSkill.RestoreFirstEffect(pokemonState->mSkillEffects);
+    mSkill.RestoreFirstEffect(&pokemonState->mSkillEffects);
 }
 
 BOOL CFieldWildPokemon::IsActionDone() {

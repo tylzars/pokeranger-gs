@@ -43,8 +43,8 @@ BroadcastSearch::~BroadcastSearch() {
 }
 
 s32 gSendBinFileIds[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
-struct UnkU16x2 gRangerNetCharCodeRanges[11] = {{1, 0x51},      {0x52, 0xa1},   {0xa2, 0xdf},  {0xe1, 0x111},
-                                                {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
+struct CharCodeRange gRangerNetCharCodeRanges[11] = {{1, 0x51},      {0x52, 0xa1},   {0xa2, 0xdf},  {0xe1, 0x111},
+                                                     {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
 
 s32 BroadcastSearch::Update() {
     switch (mState) {
@@ -477,7 +477,7 @@ void SendBinSender::DecodeReceiverName() {
             *dst++ = 0x20;
             continue;
         }
-        code -= gRangerNetCharCodeRanges[i].mUnk_00;
+        code -= gRangerNetCharCodeRanges[i].mFirst;
         ch = (const s8 *) mMessageFiles->GetMessage(0x1000041, i);
         for (j = 0; j < code; j++) {
             for (ch++; (*ch & 0xc0) == 0x80; ch++) {

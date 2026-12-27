@@ -307,7 +307,7 @@ void CPlayerStatusScene::LoadResource() {
     s32 state6Count = 0;
     for (s32 j = 0; j < 301; j++) {
         if (gSaveData.GetBrowserEntry(gPokeParamTable.GetEntry(gBrowserTable.GetEntry(j)->mPokemonId)->mBrowserNumber)
-                ->mUnk_00 == 6) {
+                ->mState == 6) {
             state6Count++;
         }
     }

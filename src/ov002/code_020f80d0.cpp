@@ -213,12 +213,12 @@ FieldMapCollision *CreateFieldMapCollision(s32 address, s32 fileSize) {
     struct FieldCollisionBlock *erclBlock;
 
     collisionData = (struct FieldCollisionData *) address;
-    collisionData->mPoints = OFFSET_PTR(struct UnkU16x2, collisionData->mPoints, address);
+    collisionData->mPoints = OFFSET_PTR(struct PointU16, collisionData->mPoints, address);
     fileEnd = address + fileSize;
-    collisionData->mLines = OFFSET_PTR(struct UnkU16x3, collisionData->mLines, address);
+    collisionData->mLines = OFFSET_PTR(struct CollisionLine, collisionData->mLines, address);
     struct FieldCollisionGrid *grid = OFFSET_PTR(struct FieldCollisionGrid, collisionData->mGrid, address);
     collisionData->mGrid = grid;
-    grid->mCells = OFFSET_PTR(struct UnkU16x2, grid->mCells, address);
+    grid->mCells = OFFSET_PTR(struct CollisionCell, grid->mCells, address);
     grid->mLineIndices = OFFSET_PTR(u16, grid->mLineIndices, address);
     address += collisionData->mSize;
     struct FieldCollisionBlock *obclBlock = (struct FieldCollisionBlock *) address;
@@ -257,15 +257,15 @@ FieldMapCollision::FieldMapCollision(struct FieldCollisionData *data, struct Fie
         if (data->mLineCount != 0) {
             mLineData = (struct FieldCollisionLine *) new FieldCollisionLineInit[data->mLineCount];
             for (i = 0; i < data->mLineCount; i++) {
-                struct UnkU16x2 *points = data->mPoints;
-                struct UnkU16x2 *startPoint = &points[data->mLines[i].mUnk_00];
-                struct UnkU16x2 *endPoint = &points[data->mLines[i].mUnk_02];
-                s32 dx = endPoint->mUnk_00 - startPoint->mUnk_00;
-                s32 dy = endPoint->mUnk_02 - startPoint->mUnk_02;
+                struct PointU16 *points = data->mPoints;
+                struct PointU16 *startPoint = &points[data->mLines[i].mStartPoint];
+                struct PointU16 *endPoint = &points[data->mLines[i].mEndPoint];
+                s32 dx = endPoint->mX - startPoint->mX;
+                s32 dy = endPoint->mY - startPoint->mY;
                 s32 angleIndex = FX_Atan2Idx(dy, dx) >> 4;
                 s32 normalX = FX_SinCosTable_[angleIndex * 2];
                 s32 normalY = -FX_SinCosTable_[angleIndex * 2 + 1];
-                s32 normalOffset = startPoint->mUnk_00 * normalX + startPoint->mUnk_02 * normalY;
+                s32 normalOffset = startPoint->mX * normalX + startPoint->mY * normalY;
                 s32 length = FX_Sqrt(dx * dx + dy * dy << 0xc);
                 struct FieldCollisionLine *lineData = &mLineData[i];
                 lineData->mNormal.mX = normalX;

@@ -62,7 +62,7 @@ static inline s32 SweepCircle_inline8(s32 a, s32 b, s32 c, s32 d) {
 
 BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 radius, s32 sweepFlags,
                                     Vec2 *outPosition, s32 *outFraction, Vec2 *outNormal, s32 maxSlides) {
-    struct UnkU16x2 *cells[64];
+    struct CollisionCell *cells[64];
     s32 cellCursors[64];
     struct Segment move;
     Vec2 endPosition;
@@ -114,9 +114,9 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
         for (s32 y = mMinCellY; y <= mMaxCellY; y++) {
             for (s32 x = mMinCellX; x <= mMaxCellX; x++) {
                 s32 cellIndex = GetCellIndex(x, y);
-                if (mData->mGrid->mCells[cellIndex].mUnk_00 != 0) {
+                if (mData->mGrid->mCells[cellIndex].mLineCount != 0) {
                     cells[cellCount] = &mData->mGrid->mCells[cellIndex];
-                    cellCursors[cellCount] = cells[cellCount]->mUnk_02;
+                    cellCursors[cellCount] = cells[cellCount]->mFirstLine;
                     cellCount++;
                 }
             }
@@ -128,7 +128,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
             while (TRUE) {
                 u32 lineIndex = 0xffff;
                 for (s32 j = 0; j < cellCount; j++) {
-                    if (cellCursors[j] < cells[j]->mUnk_02 + cells[j]->mUnk_00) {
+                    if (cellCursors[j] < cells[j]->mFirstLine + cells[j]->mLineCount) {
                         if (lineIndices[cellCursors[j]] < lineIndex) {
                             lineIndex = lineIndices[cellCursors[j]];
                         }
@@ -148,12 +148,12 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                         cellCursors[j]++;
                     }
                 }
-                struct UnkU16x3 *line = &mData->mLines[lineIndex];
-                if (line->mUnk_04 > maxLineLevel) {
+                struct CollisionLine *line = &mData->mLines[lineIndex];
+                if (line->mLevel > maxLineLevel) {
                     continue;
                 }
-                struct UnkU16x2 *startPoint = &mData->mPoints[line->mUnk_00];
-                struct UnkU16x2 *endPoint = &mData->mPoints[line->mUnk_02];
+                struct PointU16 *startPoint = &mData->mPoints[line->mStartPoint];
+                struct PointU16 *endPoint = &mData->mPoints[line->mEndPoint];
                 struct FieldCollisionLine *lineData = &mLineData[lineIndex];
                 s32 lineLength = lineData->mLength;
                 s32 distance = FX_Mul(lineData->mNormal.mX, start->mX) + FX_Mul(lineData->mNormal.mY, start->mY) -
@@ -165,9 +165,9 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                     if (FX_Mul(lineData->mNormal.mX, movement.mX) + FX_Mul(lineData->mNormal.mY, movement.mY) >= -4) {
                         continue;
                     }
-                    s32 alongLine = SweepCircle_inline8(start->mX - (startPoint->mUnk_00 << 12),
-                                                        start->mY - (startPoint->mUnk_02 << 12), lineData->mNormal.mX,
-                                                        lineData->mNormal.mY);
+                    s32 alongLine =
+                        SweepCircle_inline8(start->mX - (startPoint->mX << 12), start->mY - (startPoint->mY << 12),
+                                            lineData->mNormal.mX, lineData->mNormal.mY);
                     if (alongLine >= 0 && alongLine <= lineLength) {
                         hitFraction = 0;
                         hitNormal.mX = lineData->mNormal.mX;
@@ -176,7 +176,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                         Vec2 cornerA;
                         s32 fractionA;
                         Vec2 normalA;
-                        SweepCircle_inline3(cornerA, startPoint->mUnk_00 << 12, startPoint->mUnk_02 << 12);
+                        SweepCircle_inline3(cornerA, startPoint->mX << 12, startPoint->mY << 12);
                         if (SweepCircleToPoint(&cornerA, (Vec2 *) start, radius, &movement, &fractionA, &normalA)) {
                             if (fractionA < hitFraction) {
                                 hitFraction = fractionA;
@@ -187,7 +187,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                         Vec2 cornerB;
                         s32 fractionB;
                         Vec2 normalB;
-                        SweepCircle_inline3(cornerB, endPoint->mUnk_00 << 12, endPoint->mUnk_02 << 12);
+                        SweepCircle_inline3(cornerB, endPoint->mX << 12, endPoint->mY << 12);
                         if (SweepCircleToPoint(&cornerB, (Vec2 *) start, radius, &movement, &fractionB, &normalB)) {
                             if (fractionB < hitFraction) {
                                 hitFraction = fractionB;
@@ -206,8 +206,8 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                         continue;
                     }
                     s32 contactAlong =
-                        SweepCircle_inline8(start->mX + FX_Mul(lineFraction, movement.mX) - (startPoint->mUnk_00 << 12),
-                                            start->mY + FX_Mul(lineFraction, movement.mY) - (startPoint->mUnk_02 << 12),
+                        SweepCircle_inline8(start->mX + FX_Mul(lineFraction, movement.mX) - (startPoint->mX << 12),
+                                            start->mY + FX_Mul(lineFraction, movement.mY) - (startPoint->mY << 12),
                                             lineData->mNormal.mX, lineData->mNormal.mY);
                     if (contactAlong >= 0 && contactAlong <= lineLength) {
                         if (lineFraction < hitFraction) {
@@ -218,7 +218,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                         Vec2 cornerC;
                         s32 fractionC;
                         Vec2 normalC;
-                        SweepCircle_inline3(cornerC, startPoint->mUnk_00 << 12, startPoint->mUnk_02 << 12);
+                        SweepCircle_inline3(cornerC, startPoint->mX << 12, startPoint->mY << 12);
                         if (SweepCircleToPoint(&cornerC, (Vec2 *) start, radius, &movement, &fractionC, &normalC)) {
                             if (fractionC < hitFraction) {
                                 hitFraction = fractionC;
@@ -229,7 +229,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                         Vec2 cornerD;
                         s32 fractionD;
                         Vec2 normalD;
-                        SweepCircle_inline3(cornerD, endPoint->mUnk_00 << 12, endPoint->mUnk_02 << 12);
+                        SweepCircle_inline3(cornerD, endPoint->mX << 12, endPoint->mY << 12);
                         if (SweepCircleToPoint(&cornerD, (Vec2 *) start, radius, &movement, &fractionD, &normalD)) {
                             if (fractionD < hitFraction) {
                                 hitFraction = fractionD;

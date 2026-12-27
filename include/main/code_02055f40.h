@@ -18,9 +18,13 @@ struct Vec2;
 class CActorEffectPokemonSkill;
 struct SkillEffectRecord;
 struct Unkov002_020fe7dcC;
-struct Unkov002_020fe91cU;
 struct ActorData;
 struct CFieldPokemonScriptManage;
+
+// The saved effects of a skill, as raw bytes.
+struct SkillEffectSave {
+    /* 000 */ u8 mData[0x104];
+};
 
 struct SkillEffectRecord {
     /* 00 */ s32 mStartDuration;
@@ -92,7 +96,6 @@ struct SkillEffectRecord {
 #define POKEMON_SEND_NEW 0x80
 class CFieldWildPokemon : public CFieldPokemon {
 public:
-    void RestoreFirstEffect(struct Unkov002_020fe91cU *a1);
     void UpdateAnimSequence(s32 a1);
     void UpdateJumpAttack(s32 a1);
     void UpdateJumpAttack_inline(s32 a1, s32 a2) {
@@ -180,7 +183,7 @@ public:
     /* 0a94 */ s32 mSecondBehavior;
     /* 0a98 */ s32 mThirdBehavior;
     /* 0a9c */ struct CFieldPokemonScriptManage *mScriptManage;
-    /* 0aa0 */ struct UnkU8x2 mSkillEffects[0x82];
+    /* 0aa0 */ struct SkillEffectSave mSkillEffects;
     /* 0ba4 */ s32 mStartActKind;
     /* 0ba8 */ s32 mActKind;
     /* 0bac */ struct Vec2 mTargetPosition;

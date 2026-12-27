@@ -61,17 +61,6 @@ struct ChapterStartRow {
     /* 8 */ u8 mStartNo;
 };
 
-struct UnkS16x2 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
-struct UnkS16x3 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-};
-
 struct ArcMotion {
 #ifdef __cplusplus
     s32 Advance(s32 a1);
@@ -87,21 +76,6 @@ struct ArcMotion {
     /* 20 */ s32 mStartY;
     /* 24 */ s32 mEndX;
     /* 28 */ s32 mEndY;
-};
-
-struct UnkS32x12 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
 };
 
 struct UnkS32x3 {
@@ -125,15 +99,6 @@ struct UnkS32x5 {
     /* 10 */ s32 mUnk_10;
 };
 
-struct UnkS32x6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
 struct UnkS32x7 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -144,29 +109,6 @@ struct UnkS32x7 {
     /* 18 */ s32 mUnk_18;
 };
 
-struct UnkS32x8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct UnkS32x9 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
 struct UnkStruct_020edb9cD {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
@@ -174,11 +116,6 @@ struct UnkStruct_020edb9cD {
     /* 6 */ u16 mUnk_06;
     /* 8 */ u8 mUnk_08;
     /* 9 */ u8 mUnk_09;
-};
-
-struct UnkU16x2 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
 };
 
 struct UnkU16x3 {
@@ -197,11 +134,6 @@ struct UnkU16x4 {
 struct UnkU32x2 {
     /* 0 */ u32 mUnk_00;
     /* 4 */ u32 mUnk_04;
-};
-
-struct UnkU8x2 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
 };
 
 struct UnkU8x4 {

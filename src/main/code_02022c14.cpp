@@ -247,11 +247,11 @@ void EnvEffectParamsBase::Init() {
 
 EnvEffectManage gEnvEffectManage;
 
-const struct UnkU16x2 gEffectParts06[2] = {{0xf0, 1}, {0, 0}};
-const struct UnkU16x2 gEffectParts07[3] = {{0xef, 1}, {0xf1, 1}, {0, 0}};
-const struct UnkU16x2 gEffectParts04[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
-const struct UnkU16x2 gEffectParts0B[4] = {{0x24, 1}, {0x84, 1}, {0x85, 1}, {0, 0}};
-const struct UnkU16x2 gEffectParts05[7] = {{0xef, 1}, {0xf1, 1}, {0xea, 1}, {0xeb, 1}, {0xfb, 1}, {0xfc, 1}, {0, 0}};
+const struct EffectPart gEffectParts06[2] = {{0xf0, 1}, {0, 0}};
+const struct EffectPart gEffectParts07[3] = {{0xef, 1}, {0xf1, 1}, {0, 0}};
+const struct EffectPart gEffectParts04[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
+const struct EffectPart gEffectParts0B[4] = {{0x24, 1}, {0x84, 1}, {0x85, 1}, {0, 0}};
+const struct EffectPart gEffectParts05[7] = {{0xef, 1}, {0xf1, 1}, {0xea, 1}, {0xeb, 1}, {0xfb, 1}, {0xfc, 1}, {0, 0}};
 
 void EnvEffectManage::ReleaseAll() {
     EnvEffectManage *self = this;
@@ -450,7 +450,7 @@ s32 EnvEffectManage::AddEffectWrapper(s32 effectId, s32 unused) {
 
 s32 EnvEffectManage::AddEffect(s32 effectId) {
     s32 partCount;
-    const struct UnkU16x2 *parts;
+    const struct EffectPart *parts;
     s32 slot;
     s32 i;
     s32 neededCount;
@@ -486,7 +486,7 @@ s32 EnvEffectManage::AddEffect(s32 effectId) {
     }
     neededCount = 0;
     for (i = 0; i < partCount; i++) {
-        neededCount += parts[i].mUnk_02;
+        neededCount += parts[i].mCount;
     }
     freeCount = 0;
     for (j = 0; j < 0x20; j++) {
@@ -498,10 +498,10 @@ s32 EnvEffectManage::AddEffect(s32 effectId) {
         return -1;
     }
     for (i = 0; i < partCount; i++) {
-        for (j = 0; j < parts[i].mUnk_02; j++) {
-            LoadEffectFiles(parts[i].mUnk_00);
-            if (parts[i].mUnk_00 != 0xf1) {
-                AddEffectInstance(parts[i].mUnk_00, j);
+        for (j = 0; j < parts[i].mCount; j++) {
+            LoadEffectFiles(parts[i].mEffectId);
+            if (parts[i].mEffectId != 0xf1) {
+                AddEffectInstance(parts[i].mEffectId, j);
             }
         }
     }
@@ -613,9 +613,14 @@ s32 EnvEffectManage::AddParamPrim(EnvEffectParams *params, s32 returnsIndex) {
     return i;
 }
 
-struct UnkU16x2 gEmitterNumbers[17] = {{1, 0x27},   {2, 0x28},   {3, 0x2a},   {4, 0x2c},    {5, 0x2d},   {6, 0x8a},
-                                       {7, 0x92},   {8, 0x93},   {9, 0x94},   {0xa, 0x193}, {0xd, 0x8e}, {0xd, 0x95},
-                                       {0xc, 0x29}, {0xb, 0x8b}, {0xb, 0x9c}, {0xb, 0x8b},  {0xb, 0x9c}};
+struct EmitterNumber {
+    /* 0 */ u16 mNumber;
+    /* 2 */ u16 mEffectId;
+};
+
+struct EmitterNumber gEmitterNumbers[17] = {
+    {1, 0x27},    {2, 0x28},   {3, 0x2a},   {4, 0x2c},   {5, 0x2d},   {6, 0x8a},   {7, 0x92},   {8, 0x93},  {9, 0x94},
+    {0xa, 0x193}, {0xd, 0x8e}, {0xd, 0x95}, {0xc, 0x29}, {0xb, 0x8b}, {0xb, 0x9c}, {0xb, 0x8b}, {0xb, 0x9c}};
 
 BOOL EnvEffectManage::AddEmitterForEffect(EnvEffectParams *params) {
     s32 effectId __attribute__((aligned(4)));
@@ -631,8 +636,8 @@ BOOL EnvEffectManage::AddEmitterForEffect(EnvEffectParams *params) {
     emitterNumber = 0;
     s32 i = 0;
     while (i < 0xf) {
-        if (params->mEffectId == gEmitterNumbers[i].mUnk_02) {
-            emitterNumber = gEmitterNumbers[i].mUnk_00;
+        if (params->mEffectId == gEmitterNumbers[i].mEffectId) {
+            emitterNumber = gEmitterNumbers[i].mNumber;
             break;
         }
         i++;
@@ -716,9 +721,9 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
                 MIi_CpuClear16(0, &emitterSetup, sizeof(emitterSetup));
                 emitterSetup.mPositionX = params->mPosition.mX;
                 emitterSetup.mPositionY = params->mPosition.mY;
-                emitterSetup.mOverrides[0].mUnk_00 = params->mAngle;
+                emitterSetup.mOverrides.mAngle = params->mAngle;
                 emitterSetup.mAngle = params->mAngle;
-                emitterSetup.mOverrides[0].mUnk_02 = params->mDuration;
+                emitterSetup.mOverrides.mDuration = params->mDuration;
                 emitterSetup.mSortsByY = params->mSortsByY;
                 emitterSetup.mDrawOrder = params->mDrawOrder;
                 emitterSetup.mEffectId = params->mEffectId;
@@ -3175,7 +3180,7 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
             mCache.LoadBinaryFile(0x2122);
             primPositionFile = mCache.GetFileData(primPositionFileId);
             if (primPositionFile) {
-                AddEmitPrim(primPlacement, (struct UnkS16x2 *) &primPositionFile->mRows[0]);
+                AddEmitPrim(primPlacement, (struct PointS16 *) &primPositionFile->mRows[0]);
             }
             mCache.FreeBinaryFile(primPositionFileId);
         }
@@ -3187,7 +3192,7 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
             mCache.LoadBinaryFile(emitterPositionFileId);
             emitterPositionFile = mCache.GetFileData(emitterPositionFileId);
             if (emitterPositionFile) {
-                AddMapEmitter(emitterPlacement, (struct UnkS16x2 *) &emitterPositionFile->mRows[0]);
+                AddMapEmitter(emitterPlacement, (struct PointS16 *) &emitterPositionFile->mRows[0]);
             }
             mCache.FreeBinaryFile(emitterPositionFileId);
         }
@@ -3198,7 +3203,7 @@ static inline struct EnvEffectParamRecord *AddEmitPrim_inline(s32 a0, struct Env
     return &a1[a0];
 }
 
-void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, struct UnkS16x2 *positions) {
+void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, struct PointS16 *positions) {
     s32 i __attribute__((aligned(4)));
     s32 positionIndex;
     s32 slot;
@@ -3251,8 +3256,8 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     emitPrim->Reset();
     emitPrim->Setup(&setup);
     Vec2 position;
-    s32 y = positions[positionIndex].mUnk_02;
-    position.mX = positions[positionIndex].mUnk_00 << 0xc;
+    s32 y = positions[positionIndex].mY;
+    position.mX = positions[positionIndex].mX << 0xc;
     position.mY = y << 0xc;
     emitPrim->SetPosition(&position, -1);
     if (placement->mDrawOrderOffset != 0xff) {
@@ -3264,7 +3269,7 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     mEffectIds[slot] = 3;
 }
 
-void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement, struct UnkS16x2 *positions) {
+void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement, struct PointS16 *positions) {
     s32 slot;
     u16 paramIndex;
     s32 positionIndex;
@@ -3296,8 +3301,8 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     Vec2 v7 __attribute__((aligned(4)));
 
     positionIndex = placement->mPositionNo - 1;
-    s32 y = positions[positionIndex].mUnk_02 << 12;
-    v7.mX = positions[positionIndex].mUnk_00 << 12;
+    s32 y = positions[positionIndex].mY << 12;
+    v7.mX = positions[positionIndex].mX << 12;
     v7.mY = y;
     v6.mPosition.mX = v7.mX;
     v6.mPosition.mY = v7.mY;

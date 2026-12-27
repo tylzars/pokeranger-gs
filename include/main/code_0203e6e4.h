@@ -3,6 +3,7 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0203e000.h"
+#include "main/browser_entry.h"
 #include "ov026/code_020d00c0_ov026.h"
 #include "ov026/code_020d0324.h"
 #include "ov026/code_020d1898_ov026.h"
@@ -1516,7 +1517,7 @@ public:
     /* 001b */ u8 mSavedUpgradeLevels[7];
     /* 0022 */ u8 mUnk_22;
     /* 0023 */ u8 mUnk_23;
-    /* 0024 */ struct UnkU8x2 mSavedBrowser[500];
+    /* 0024 */ struct BrowserEntry mSavedBrowser[500];
     /* 040c */ u8 mSavedLinePoints[0x1f][0x200];
     /* 420c */ u8 mSavedLineLengths[0x1f];
     /* 422b */ u8 pad_422b[0x1];

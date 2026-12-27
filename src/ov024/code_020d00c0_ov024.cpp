@@ -132,7 +132,7 @@ void CPlayerSelectScene::LoadResource() {
 
 void CPlayerSelectScene::CreateActors() {
     s32 i;
-    const struct UnkS32x5 *row;
+    const struct PlayerSelectActor *row;
     ActorData *actorData;
     CActor *actor;
     CActor *firstPlayer;
@@ -146,13 +146,13 @@ void CPlayerSelectScene::CreateActors() {
     i = 0;
     row = gPlayerSelectActors;
     for (; i < 9; i++) {
-        actorData = mActorDataManage.FindOrLoadData(row->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+        actorData = mActorDataManage.FindOrLoadData(row->mFileId, 0xffff, 5, 0, 0, 0, 0, 0, 0);
         actor = AddActor(NULL, TRUE);
         actor->SetData(actorData, NULL);
-        actor->SetAnim(row->mUnk_10, 0);
+        actor->SetAnim(row->mAnim, 0);
         actor->mUsesFixedSortKey = TRUE;
-        actor->mFixedSortKey = row->mUnk_0c;
-        actor->SetPositionXY(row->mUnk_04, row->mUnk_08);
+        actor->mFixedSortKey = row->mSortKey;
+        actor->SetPositionXY(row->mX, row->mY);
         row++;
     }
     firstPlayer = GetActor(0);
@@ -171,7 +171,7 @@ void CPlayerSelectScene::CreateActors() {
     gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, TRUE, 1, FALSE);
 }
 
-const struct UnkS32x5 gPlayerSelectActors[9] = {
+const struct PlayerSelectActor gPlayerSelectActors[9] = {
     {0x253f, 0x54000, 0x54000, 0x1000, 1}, {0x253f, 0xac000, 0x54000, 0x1000, 2}, {0x253f, 0x80000, 0x54000, 0x2000, 1},
     {0x253f, 0x7e000, 0x54000, 0, 1},      {0x253f, 0x82000, 0x54000, 0, 1},      {0x253f, 0x80000, 0x52000, 0, 1},
     {0x253f, 0x80000, 0x56000, 0, 1},      {0x6a1, 0x80000, 0x64000, 0, 1},       {0x6ac, 0x80000, 0x64000, 0, 1},

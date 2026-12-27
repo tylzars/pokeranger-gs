@@ -9,4 +9,4 @@ class CCapturePlayer;
 struct CapturePlayerManage;
 
 CCapturePlayer **NopPlayers(CCapturePlayer **players);
-void SetTouchPoint(struct CCapturePlayer **players, s32 index, struct UnkU8x2 *point, s32 pointCount);
+void SetTouchPoint(struct CCapturePlayer **players, s32 index, struct PointU8 *point, s32 pointCount);

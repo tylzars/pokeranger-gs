@@ -381,7 +381,7 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
 
     s32 angle = setup->mStartAngle;
     if (mKind == 5) {
-        mPoints = (struct UnkS16x2 *) setup->mPointFile->mRows;
+        mPoints = (struct PointS16 *) setup->mPointFile->mRows;
     }
     mTimer = -1;
     for (s32 part = 0; part < 1; part++) {
@@ -901,8 +901,8 @@ void CEnvEffMassEmitter::PlaceParticleAtPoint(struct MassEmitterParticle *partic
     if (particle->mTimer != 0) {
         return;
     }
-    particle->mOffset.mX = mPoints[particle->mPointIndex].mUnk_00 - 0x40 << 0xc;
-    particle->mOffset.mY = mPoints[particle->mPointIndex].mUnk_02 - 0x28 << 0xc;
+    particle->mOffset.mX = mPoints[particle->mPointIndex].mX - 0x40 << 0xc;
+    particle->mOffset.mY = mPoints[particle->mPointIndex].mY - 0x28 << 0xc;
     s32 y = particle->mPositionY;
     s32 dy = particle->mOffset.mY;
     sprite->mPosition.mX = particle->mPositionX + particle->mOffset.mX;
@@ -933,8 +933,8 @@ void CEnvEffMassEmitter::ShowParticleAtPoint(struct MassEmitterParticle *particl
     timer = particle->mTimer;
     pointIndex = particle->mPointIndex;
     if (timer == 0) {
-        particle->mOffset.mX = mPoints[pointIndex].mUnk_00 - 0x40 << 0xc;
-        particle->mOffset.mY = mPoints[pointIndex].mUnk_02 - 0x28 << 0xc;
+        particle->mOffset.mX = mPoints[pointIndex].mX - 0x40 << 0xc;
+        particle->mOffset.mY = mPoints[pointIndex].mY - 0x28 << 0xc;
         particle->mVelocityX = 0;
         particle->mVelocityY = -0x5c00;
         y = particle->mPositionY;

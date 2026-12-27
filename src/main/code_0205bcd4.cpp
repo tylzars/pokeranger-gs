@@ -811,7 +811,7 @@ s32 SaveData::GetMapSeqNumber() {
     return row != NULL ? row->mSeqNumber : 0;
 }
 
-struct UnkU8x2 *SaveData::GetBrowserEntry(s32 numberArg) {
+struct BrowserEntry *SaveData::GetBrowserEntry(s32 numberArg) {
     u32 number = numberArg;
     if (number >= 0x1f4) {
         return NULL;
@@ -823,7 +823,7 @@ s32 GetCaptureCount(SaveData *save, u32 number) {
     if (number >= 0x1f4) {
         return 0;
     }
-    return GetSaveValue_inline7()->mBrowserEntries[number].mUnk_01;
+    return GetSaveValue_inline7()->mBrowserEntries[number].mCaptureCount;
 }
 
 void SetCaptureCount(SaveData *save, u32 number, s32 count) {
@@ -835,21 +835,21 @@ void SetCaptureCount(SaveData *save, u32 number, s32 count) {
     } else if (count < 0) {
         count = 0;
     }
-    GetSaveValue_inline7()->mBrowserEntries[number].mUnk_01 = count;
+    GetSaveValue_inline7()->mBrowserEntries[number].mCaptureCount = count;
 }
 
 s32 SaveData::AddCaptureCount(u32 number, s32 amount) {
     s32 count;
 
     if (number < 0x1f4) {
-        count = amount + GetSaveValue_inline7()->mBrowserEntries[number].mUnk_01;
+        count = amount + GetSaveValue_inline7()->mBrowserEntries[number].mCaptureCount;
         if (count > 0x64) {
             count = 0x64;
         } else if (count < 0) {
             count = 0;
         }
-        GetSaveValue_inline7()->mBrowserEntries[number].mUnk_01 = count;
-        return GetSaveValue_inline7()->mBrowserEntries[number].mUnk_01;
+        GetSaveValue_inline7()->mBrowserEntries[number].mCaptureCount = count;
+        return GetSaveValue_inline7()->mBrowserEntries[number].mCaptureCount;
     }
     return 0;
 }
@@ -858,7 +858,7 @@ s32 SaveData::GetBrowserState(u32 number) {
     if (number >= 0x1f4) {
         return 0;
     }
-    return GetSaveValue_inline7()->mBrowserEntries[number].mUnk_00;
+    return GetSaveValue_inline7()->mBrowserEntries[number].mState;
 }
 
 void SaveData::SetBrowserState(s32 numberArg, s32 state, BOOL isForced) {
@@ -866,8 +866,8 @@ void SaveData::SetBrowserState(s32 numberArg, s32 state, BOOL isForced) {
     if (number >= 0x1f4) {
         return;
     }
-    if (state > GetSaveValue_inline7()->mBrowserEntries[number].mUnk_00 || isForced != 0) {
-        GetSaveValue_inline7()->mBrowserEntries[number].mUnk_00 = state;
+    if (state > GetSaveValue_inline7()->mBrowserEntries[number].mState || isForced != 0) {
+        GetSaveValue_inline7()->mBrowserEntries[number].mState = state;
     }
 }
 

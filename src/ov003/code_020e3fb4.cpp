@@ -378,7 +378,7 @@ CCapturePlayer **NopPlayers(CCapturePlayer **players) {
     return players;
 }
 
-void SetTouchPoint(CCapturePlayer **players, s32 index, UnkU8x2 *point, s32 pointCount) {
+void SetTouchPoint(CCapturePlayer **players, s32 index, PointU8 *point, s32 pointCount) {
     CCapturePlayer *player;
     s32 storedCount;
 
@@ -391,7 +391,7 @@ void SetTouchPoint(CCapturePlayer **players, s32 index, UnkU8x2 *point, s32 poin
     if (pointCount == 0) {
         return;
     }
-    SetVec2At((Vec2 *) &player->mTouchPoints, point->mUnk_00, point->mUnk_01, 0);
+    SetVec2At((Vec2 *) &player->mTouchPoints, point->mX, point->mY, 0);
 }
 
 CapturePlayerManage gCapturePlayerManageObject;

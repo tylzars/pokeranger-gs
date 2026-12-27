@@ -7,7 +7,12 @@ class CRangerNetScene;
 class SendBinSender;
 
 extern s32 gSendBinFileIds[];
-extern struct UnkU16x2 gRangerNetCharCodeRanges[];
+struct CharCodeRange {
+    /* 0 */ u16 mFirst;
+    /* 2 */ u16 mLast;
+};
+
+extern struct CharCodeRange gRangerNetCharCodeRanges[];
 extern s32 gRangerNetWirelessDone;
 
 void BroadcastSearchCallback(s32 event);

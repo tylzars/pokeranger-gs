@@ -29,6 +29,12 @@ public:
     /* 6c */ BOOL mFreesEffectTexture;
 };
 
-extern struct UnkS16x3 gTeleportDestinations[];
+struct TeleportDestination {
+    /* 0 */ s16 mAreaKey;
+    /* 2 */ s16 mMapId;
+    /* 4 */ s16 mStartPoint;
+};
 
-struct UnkS16x3 *FindTeleportDestination(s32 areaKey);
+extern struct TeleportDestination gTeleportDestinations[];
+
+struct TeleportDestination *FindTeleportDestination(s32 areaKey);

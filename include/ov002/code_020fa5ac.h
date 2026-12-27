@@ -26,7 +26,7 @@ struct FieldPokemonSaveState {
     /* 0a4 */ s32 mHopYPerFrame;
     /* 0a8 */ s32 mActionState;
     /* 0ac */ s32 mMoveCommand;
-    /* 0b0 */ struct UnkU8x2 mSkillEffects[0x82];
+    /* 0b0 */ struct SkillEffectSave mSkillEffects;
     /* 1b4 */ s32 mUnk_1b4;
     /* 1b8 */ s32 mUnk_1b8;
     /* 1bc */ s32 mUnk_1bc;

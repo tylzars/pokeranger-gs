@@ -113,14 +113,14 @@ public:
 
     // Two positions, each also read one half at a time.
     union {
-        struct UnkU16x2 mPos; /* 04 */
+        struct PointU16 mPos; /* 04 */
         struct {
             /* 04 */ u16 mX;
             /* 06 */ u16 mY;
         };
     };
     union {
-        struct UnkU16x2 mLastPos; /* 08 */
+        struct PointU16 mLastPos; /* 08 */
         struct {
             /* 08 */ u16 mLastX;
             /* 0a */ u16 mLastY;
@@ -136,7 +136,7 @@ public:
     /* 16 */ u8 mIsIgnoring : 1;
     /* 16 */ u8 mHeldSinceReset : 1;
     /* 17 */ s8 mIgnoreTimer;
-    /* 18 */ struct UnkU16x2 mPoints[2][4];
+    /* 18 */ struct PointU16 mPoints[2][4];
     /* 38 */ s32 mPointCounts[2];
     /* 40 */ u8 mReadIndex;
     /* 41 */ u8 pad_41[0x1];

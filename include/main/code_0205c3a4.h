@@ -36,7 +36,7 @@ public:
     s32 func_0205d860();
     s32 GetLevelPointsNeeded();
     s32 GetLevelPointsRemaining();
-    struct UnkU8x2 *GetBrowserEntry(s32 a1);
+    struct BrowserEntry *GetBrowserEntry(s32 a1);
     s32 GetMultiPartnerFirstLevel(s32 a1);
     s32 GetMultiPartnerSecondLevel(s32 a1);
     s32 GetMultiPartnerThirdLevel(s32 a1);

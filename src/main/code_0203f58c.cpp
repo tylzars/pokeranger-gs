@@ -54,7 +54,7 @@ void CMapPlacementDataLayerActor::Release() {
     mEntryCount = 0;
 }
 
-BOOL CMapPlacementDataLayerActor::LoadEntries(u8 *data, const struct UnkU8x2 *columns, s32 columnCount) {
+BOOL CMapPlacementDataLayerActor::LoadEntries(u8 *data, const struct PlacementColumn *columns, s32 columnCount) {
     u8 *cursor = data;
     s32 i;
     s32 j;
@@ -73,7 +73,7 @@ BOOL CMapPlacementDataLayerActor::LoadEntries(u8 *data, const struct UnkU8x2 *co
     for (i = 0; i < entryCount; i++) {
         for (j = 0; j < columnCount; j++) {
             value = 0;
-            size = columns[j].mUnk_01;
+            size = columns[j].mSize;
             switch (size) {
                 case 1:
                     value = *cursor;
@@ -86,8 +86,8 @@ BOOL CMapPlacementDataLayerActor::LoadEntries(u8 *data, const struct UnkU8x2 *co
                     MI_CpuCopy8(cursor, &value, 4);
                     break;
             }
-            field = columns[j].mUnk_00;
-            cursor = cursor + columns[j].mUnk_01;
+            field = columns[j].mField;
+            cursor = cursor + columns[j].mSize;
             switch (field) {
                 case 0:
                     mEntries[i].mX = value;

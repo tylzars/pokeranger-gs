@@ -29,5 +29,5 @@ s32 CMapPlacementDataLayerEnemy::GetLayerKind() {
     return MAP_LAYER_ENEMY;
 }
 
-const struct UnkU8x2 gEnemyEntryColumns[14] = {{0, 2}, {1, 2},  {2, 1},  {3, 1},  {4, 2},  {5, 2},  {8, 2},
-                                               {9, 2}, {10, 2}, {11, 2}, {12, 2}, {13, 2}, {14, 2}, {15, 2}};
+const struct PlacementColumn gEnemyEntryColumns[14] = {{0, 2}, {1, 2},  {2, 1},  {3, 1},  {4, 2},  {5, 2},  {8, 2},
+                                                       {9, 2}, {10, 2}, {11, 2}, {12, 2}, {13, 2}, {14, 2}, {15, 2}};

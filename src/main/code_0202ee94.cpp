@@ -76,7 +76,7 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *a1) {
     mSortsByY = a1->mSortsByY;
     mDrawOrder = a1->mDrawOrder;
     v5 = mEmitterRecords[0];
-    if (a1->mOverrides[0].mUnk_00 != 0xffff) {
+    if (a1->mOverrides.mAngle != 0xffff) {
         v6 = a1->mAngle;
     } else {
         v6 = (((-v5->mAngleDegrees * 0x1000) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
@@ -85,7 +85,7 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *a1) {
     if (v5) {
         mSpeed = v5->mSpeed;
     }
-    v9 = a1->mOverrides[0].mUnk_02;
+    v9 = a1->mOverrides.mDuration;
     if (v9 != 0xffff) {
         mTimer = v9;
     } else {

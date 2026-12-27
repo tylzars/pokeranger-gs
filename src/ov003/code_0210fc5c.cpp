@@ -814,14 +814,14 @@ void CSkyEnemyObject::Draw() {
 }
 
 void CSkyEnemyObject::ShowIcon(s32 iconKind) {
-    UnkS16x3 *point;
+    AnimPointPosition *point;
 
     if ((mFlags & SKY_ENEMY_ICON_SHOWN) != 0) {
         return;
     }
     point = mAnimPlayer.GetPoint(0);
     if (point != NULL) {
-        mIcon.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
+        mIcon.SetOffset(point->mX << 4, 0, point->mZ - point->mY << 4);
     }
     mFlags |= SKY_ENEMY_ICON_SHOWN;
     mIcon.Show(iconKind);
@@ -840,11 +840,11 @@ void CSkyEnemyObject::FireShot(Vec2 *goal, s32 pointIndex, s32 shotKind) {
 
     offset.mX = 0;
     offset.mY = 0;
-    UnkS16x3 *point = mAnimPlayer.GetPoint(pointIndex);
+    AnimPointPosition *point = mAnimPlayer.GetPoint(pointIndex);
 
     if (point) {
-        offset.mX = point->mUnk_00 << 4;
-        offset.mY = point->mUnk_02 << 4;
+        offset.mX = point->mX << 4;
+        offset.mY = point->mY << 4;
     }
     Vec2 start;
 

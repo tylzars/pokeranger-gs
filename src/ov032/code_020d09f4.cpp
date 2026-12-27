@@ -54,10 +54,10 @@ void CDownloadMissionEndScene::LoadResource() {
     mUnk_22 = gSaveData.GetSaveValue_inline()->mUnk_47;
     mUnk_23 = gSaveData.GetSaveValue_inline()->mUnk_48;
     for (s32 i = 0; i < 500; i++) {
-        struct UnkU8x2 *entry = saveData->GetBrowserEntry(i);
+        struct BrowserEntry *entry = saveData->GetBrowserEntry(i);
 
-        mSavedBrowser[i].mUnk_00 = entry->mUnk_00;
-        mSavedBrowser[i].mUnk_01 = entry->mUnk_01;
+        mSavedBrowser[i].mState = entry->mState;
+        mSavedBrowser[i].mCaptureCount = entry->mCaptureCount;
     }
     for (s32 i = 0; i < 31; i++) {
         for (s32 j = 0; j < 0x200; j++) {
@@ -154,8 +154,8 @@ s32 CDownloadMissionEndScene::Update() {
             func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
             for (i = 0; i < 0x1f4; i++) {
-                SetCaptureCount(saveData, i, mSavedBrowser[i].mUnk_01);
-                saveData->SetBrowserState(i, mSavedBrowser[i].mUnk_00, FALSE);
+                SetCaptureCount(saveData, i, mSavedBrowser[i].mCaptureCount);
+                saveData->SetBrowserState(i, mSavedBrowser[i].mState, FALSE);
             }
             for (s32 line = 0; line < 0x1f; line++) {
                 for (s32 point = 0; point < 0x200; point++) {

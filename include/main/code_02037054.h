@@ -179,7 +179,7 @@ public:
     /* 418 */ struct MassEmitterParticle *mCurrentParticles;
     /* 41c */ struct MassEmitterSprite *mCurrentSprites;
     /* 420 */ u8 pad_420[0x4];
-    /* 424 */ struct UnkS16x2 *mPoints;
+    /* 424 */ struct PointS16 *mPoints;
     /* 428 */ struct MassEmitterParticle *mPartParticles;
     /* 42c */ u8 pad_42c[0xc];
     /* 438 */ struct MassEmitterSprite *mPartSprites;

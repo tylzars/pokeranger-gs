@@ -65,7 +65,7 @@ void CEnvEffectStormEdge::Setup(void *setupData) {
     mTextureWidth = 8 << texture->mWidthCode;
     mTextureHeight = 8 << texture->mHeightCode;
     depthCount = setup->mPointCount;
-    mPoints = (UnkS16x2 *) (setup->mPoints);
+    mPoints = (PointS16 *) (setup->mPoints);
     pointCount = setup->mPointCount;
     mPointCount = pointCount;
     mCommandListSize = ((pointCount << 1) + 3 & ~3) + (pointCount << 3) + 0x40;
@@ -114,9 +114,9 @@ void CEnvEffectStormEdge::BuildCommandList() {
     struct TexturePalette *palette;
     CTexture *texture;
     s32 stripT;
-    struct UnkS16x2 *firstPoint;
+    struct PointS16 *firstPoint;
     s32 i;
-    struct UnkS16x2 *points;
+    struct PointS16 *points;
     s16 x;
     s16 y;
     struct CommandListWriter writer;
@@ -133,7 +133,7 @@ void CEnvEffectStormEdge::BuildCommandList() {
     AddCommandListTexCoord(&writer, 0, 0);
     stripT = (((s64) (mTextureHeight << 0xc) << 0xc) / (mPointCount / 2));
     firstPoint = mPoints;
-    TransformPoint(mPoints->mUnk_00, firstPoint->mUnk_02, &x, &y);
+    TransformPoint(mPoints->mX, firstPoint->mY, &x, &y);
     AddCommandListVertex(&writer, x, y, 0);
     i = 1;
     if (mPointCount > 1) {
@@ -141,7 +141,7 @@ void CEnvEffectStormEdge::BuildCommandList() {
             AddCommandListTexCoord(&writer, (i & 1) != 0 ? mTextureWidth << 0xc : 0,
                                    MUL_FIXED12_ROUNDED_S64(stripT, (i + 1) >> 1));
             points = mPoints;
-            TransformPoint(points[i].mUnk_00, points[i].mUnk_02, &x, &y);
+            TransformPoint(points[i].mX, points[i].mY, &x, &y);
             AddCommandListVertexXy(&writer, x, y);
             i++;
         } while (i < mPointCount);

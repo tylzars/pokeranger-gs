@@ -65,14 +65,14 @@
 
 CFieldTeleportState gFieldTeleportState;
 
-struct UnkS16x3 *FindTeleportDestination(s32 areaKey) {
-    struct UnkS16x3 *destination = NULL;
+struct TeleportDestination *FindTeleportDestination(s32 areaKey) {
+    struct TeleportDestination *destination = NULL;
 
     if (gSaveData.GetSaveValue_inline()->mChapter >= 0x2a && areaKey == 0x21) {
         destination = &gTeleportDestinations[9];
     } else {
         for (u32 i = 0; i < 0xa; i++) {
-            if (areaKey == gTeleportDestinations[i].mUnk_00) {
+            if (areaKey == gTeleportDestinations[i].mAreaKey) {
                 destination = &gTeleportDestinations[i];
                 break;
             }
@@ -83,13 +83,13 @@ struct UnkS16x3 *FindTeleportDestination(s32 areaKey) {
 
 CFieldTeleportState::CFieldTeleportState() {}
 
-struct UnkS16x3 gTeleportDestinations[10] = {{5, 0x19, 0},     {0xb, 0x45, 1},  {0xf, 0x64, 2},  {0x11, 0x73, 1},
-                                             {0x17, 0xb2, 1},  {0x1a, 0xec, 1}, {0x1e, 0xfb, 1}, {0x1f, 0x11f, 0},
-                                             {0x21, 0x156, 1}, {0x21, 0x152, 0}};
+struct TeleportDestination gTeleportDestinations[10] = {
+    {5, 0x19, 0},    {0xb, 0x45, 1},  {0xf, 0x64, 2},   {0x11, 0x73, 1},  {0x17, 0xb2, 1},
+    {0x1a, 0xec, 1}, {0x1e, 0xfb, 1}, {0x1f, 0x11f, 0}, {0x21, 0x156, 1}, {0x21, 0x152, 0}};
 
 void CFieldTeleportState::Enter(CFieldContext *context) {
     CFieldPokemon *touchedPokemon;
-    struct UnkS16x3 *destination;
+    struct TeleportDestination *destination;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -105,8 +105,8 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
     if ((u16) (context->mMapKind + 0xfffe) <= 1) {
         destination = FindTeleportDestination(((u8 *) gFieldMapDataManage.GetRow(context->mMapId))[1]);
         if (destination != NULL) {
-            mDestMapId = destination->mUnk_02;
-            mDestStartPoint = destination->mUnk_04;
+            mDestMapId = destination->mMapId;
+            mDestStartPoint = destination->mStartPoint;
         } else {
             mDestMapId = -1;
             mDestStartPoint = 0;

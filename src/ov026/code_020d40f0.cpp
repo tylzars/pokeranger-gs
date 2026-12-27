@@ -574,11 +574,12 @@ void CMultiPlayPartnerSelectScene::BuildList(s32 filterValue) {
     count = 0;
     self->mListedCount = 0;
     for (i = 0; i < self->mEntryCount; i++) {
-        struct UnkU16x3 *row = (struct UnkU16x3 *) gPartnerListTable.GetEntry(i);
-        pokemonId = (filterValue != -1 && self->mViewKind == PARTNER_VIEW_GROUP) ? row->mUnk_02 : row->mUnk_00;
+        struct PartnerListRow *row = gPartnerListTable.GetEntry(i);
+        pokemonId =
+            (filterValue != -1 && self->mViewKind == PARTNER_VIEW_GROUP) ? row->mGroupPokemonId : row->mPokemonId;
         partnerIndex = FindMultiPartnerIndex(pokemonId);
         param = gPokeParamTable.GetEntry(pokemonId);
-        isListed = (filterValue == -1 || (self->mViewKind == PARTNER_VIEW_GROUP && filterValue == row->mUnk_04) ||
+        isListed = (filterValue == -1 || (self->mViewKind == PARTNER_VIEW_GROUP && filterValue == row->mGroup) ||
                     (self->mViewKind == PARTNER_VIEW_ASSIST && filterValue == param->mAssistKind) ||
                     (self->mViewKind == PARTNER_VIEW_FIELD_MOVE && filterValue + 1 == param->mFieldMoveKind))
                        ? TRUE

@@ -663,10 +663,10 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                     }
                     case 1: {
                         Vec2 point;
-                        struct UnkS16x3 *animPoint = mOwner->mAnimPlayer.GetPoint(1);
+                        struct AnimPointPosition *animPoint = mOwner->mAnimPlayer.GetPoint(1);
                         if (animPoint) {
-                            point.mX = animPoint->mUnk_00;
-                            followPoint.mY = animPoint->mUnk_02;
+                            point.mX = animPoint->mX;
+                            followPoint.mY = animPoint->mY;
                             point.mX = mOwner->GetPosition()->mX + (point.mX << 4);
                             CActor *owner = mOwner;
                             point.mY = owner->GetPosition()->mY + (followPoint.mY << 4);
@@ -682,10 +682,10 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                     }
                     case 2: {
                         Vec2 point;
-                        struct UnkS16x3 *animPoint = mOwner->mAnimPlayer.GetPoint(2);
+                        struct AnimPointPosition *animPoint = mOwner->mAnimPlayer.GetPoint(2);
                         if (animPoint) {
-                            followPoint.mX = animPoint->mUnk_00;
-                            followPoint.mY = animPoint->mUnk_02;
+                            followPoint.mX = animPoint->mX;
+                            followPoint.mY = animPoint->mY;
                             point.mX = mOwner->GetPosition()->mX + (followPoint.mX << 4);
                             CActor *owner = mOwner;
                             point.mY = owner->GetPosition()->mY + (followPoint.mY << 4);
@@ -1723,7 +1723,7 @@ void CPokemonSkill::RemoveEffectsOutside(struct RectS32 *rect) {
 }
 
 BOOL CPokemonSkill::GetLaunchPoint(Vec2 *out) {
-    struct UnkS16x3 *animPoint;
+    struct AnimPointPosition *animPoint;
 
     if (mSkillData->mIgnoresAnimPoints == 0) {
         s32 pointIndex = 1;
@@ -1733,8 +1733,8 @@ BOOL CPokemonSkill::GetLaunchPoint(Vec2 *out) {
         animPoint = mOwner->mAnimPlayer.GetPoint(pointIndex);
         if (animPoint) {
             {
-                s32 dx = FX_Mul(animPoint->mUnk_00 << 4, mOwner->mDrawImp.mScaleX);
-                s32 dy = FX_Mul(animPoint->mUnk_02 << 4, mOwner->mDrawImp.mScaleY);
+                s32 dx = FX_Mul(animPoint->mX << 4, mOwner->mDrawImp.mScaleX);
+                s32 dy = FX_Mul(animPoint->mY << 4, mOwner->mDrawImp.mScaleY);
                 out->mX = mOwner->GetPosition()->mX + dx;
                 s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
                 out->mY = mOwner->GetPosition()->mY - h + dy;
@@ -1766,15 +1766,15 @@ BOOL CPokemonSkill::GetLaunchPoint(Vec2 *out) {
 }
 
 BOOL CPokemonSkill::GetJumpLaunchPoint(Vec2 *out) {
-    struct UnkS16x3 *animPoint;
-    struct UnkS16x3 *fallbackPoint;
+    struct AnimPointPosition *animPoint;
+    struct AnimPointPosition *fallbackPoint;
 
     if (mSkillData->mIgnoresAnimPoints == 0) {
         animPoint = mOwner->mAnimPlayer.GetPoint(3);
         if (animPoint) {
             {
-                s32 dx = FX_Mul(animPoint->mUnk_00 << 4, mOwner->mDrawImp.mScaleX);
-                s32 dy = FX_Mul(animPoint->mUnk_02 << 4, mOwner->mDrawImp.mScaleY);
+                s32 dx = FX_Mul(animPoint->mX << 4, mOwner->mDrawImp.mScaleX);
+                s32 dy = FX_Mul(animPoint->mY << 4, mOwner->mDrawImp.mScaleY);
                 out->mX = mOwner->GetPosition()->mX + dx;
                 s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
                 out->mY = mOwner->GetPosition()->mY - h + dy;
@@ -1783,8 +1783,8 @@ BOOL CPokemonSkill::GetJumpLaunchPoint(Vec2 *out) {
             fallbackPoint = mOwner->mAnimPlayer.GetPoint(1);
             if (fallbackPoint) {
                 {
-                    s32 dx = FX_Mul(fallbackPoint->mUnk_00 << 4, mOwner->mDrawImp.mScaleX);
-                    s32 dy = FX_Mul(fallbackPoint->mUnk_02 << 4, mOwner->mDrawImp.mScaleY);
+                    s32 dx = FX_Mul(fallbackPoint->mX << 4, mOwner->mDrawImp.mScaleX);
+                    s32 dy = FX_Mul(fallbackPoint->mY << 4, mOwner->mDrawImp.mScaleY);
                     out->mX = mOwner->GetPosition()->mX + dx;
                     s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
                     out->mY = mOwner->GetPosition()->mY - h + dy;
@@ -1879,7 +1879,7 @@ struct PokemonSkillData *CPokemonSkill::GetSkillData(s32 skillId) {
     gPokemonSkillDataTables.GetSkillData(skillId, 0);
 }
 
-void CPokemonSkill::SaveFirstEffect(struct UnkU8x2 *out) {
+void CPokemonSkill::SaveFirstEffect(struct SkillEffectSave *out) {
     CActorEffectPokemonSkill *effect;
 
     effect = mEffectCount > 0 ? mEffects : NULL;
@@ -1889,7 +1889,7 @@ void CPokemonSkill::SaveFirstEffect(struct UnkU8x2 *out) {
     effect->SaveState((struct ActorSaveState *) out);
 }
 
-void CPokemonSkill::RestoreFirstEffect(UnkU8x2 *record) {
+void CPokemonSkill::RestoreFirstEffect(SkillEffectSave *record) {
     CActorEffectPokemonSkill *effect;
     CActorEffectPokemonSkill *first;
 
@@ -1910,7 +1910,7 @@ struct SkillEffectRecords {
     /* 100 */ u8 mNextEffectIndex;
 };
 
-void CPokemonSkill::SaveEffects(struct UnkU8x2 *out) {
+void CPokemonSkill::SaveEffects(struct SkillEffectSave *out) {
     s32 i;
     struct SkillEffectRecords *records;
     struct SkillEffectRecord *record;
@@ -1931,7 +1931,7 @@ void CPokemonSkill::SaveEffects(struct UnkU8x2 *out) {
     } while (i < 8);
 }
 
-void CPokemonSkill::RestoreEffects(UnkU8x2 *record) {
+void CPokemonSkill::RestoreEffects(SkillEffectSave *record) {
     struct SkillEffectRecords *records;
     struct SkillEffectRecord *entry;
     s32 i;

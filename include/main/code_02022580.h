@@ -492,14 +492,14 @@ public:
     s32 SpawnEffectParts(EnvEffectParams *a1);
     void AddWeather(s32 a1, s32 a2, s32 a3);
     void AddMapPlacements(s32 a1);
-    void AddMapEmitter(const struct MapEmitterPlacement *a1, struct UnkS16x2 *a2);
+    void AddMapEmitter(const struct MapEmitterPlacement *a1, struct PointS16 *a2);
     void LoadMapTextures(s32 a1);
     void AddActorEmitter(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a5);
     void RemoveActorEmitter(CActor *a1);
     void UpdateActorEmitter(s32 a1);
     void SetSlotAlpha(s32 a1, s32 a2, s32 a3);
     void SetSlotScale(s32 a1, s32 a2, s32 a3, s32 a4);
-    void AddEmitPrim(const struct MapEmitPrimPlacement *a1, struct UnkS16x2 *a2);
+    void AddEmitPrim(const struct MapEmitPrimPlacement *a1, struct PointS16 *a2);
     void InitPools();
     s32 FindFreeSlot();
     void SetEffectAngleZ(s32 a1, s32 a2, s32 a3);

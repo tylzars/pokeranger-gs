@@ -6,6 +6,13 @@
 
 struct ActorAnim;
 
+// What a point table holds per direction group.
+struct AnimPointPosition {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+    /* 4 */ s16 mZ;
+};
+
 // A point table an animation command puts into effect after a delay, one x, y, z triple per direction group.
 struct AnimPoint {
     /* 0 */ s32 mTimer;
@@ -21,7 +28,7 @@ struct CellAnimPlayer {
     void SetDirection(u32 a1);
     s32 GetDirectionCell(u32 a1);
     s32 GetDirectionValue(u32 a1, s16 *a2);
-    UnkS16x3 *GetPoint(s32 a1);
+    AnimPointPosition *GetPoint(s32 a1);
 
     BOOL UpdateAction_inline() {
         return mCommandPos == 0;

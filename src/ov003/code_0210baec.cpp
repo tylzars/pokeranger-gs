@@ -73,7 +73,14 @@
 
 SkyPlaceTable gSkyPlaceTable;
 
-const u8 gSkyBackgroundScreenSizes[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
+struct SkyBackgroundScreenSize {
+    /* 0 */ u16 mWidth;
+    /* 2 */ u16 mHeight;
+    /* 4 */ u16 mScreenSize;
+};
+
+const struct SkyBackgroundScreenSize gSkyBackgroundScreenSizes[4] = {
+    {0x100, 0x100, 0}, {0x100, 0x200, 2}, {0x200, 0x100, 1}, {0x200, 0x200, 3}};
 
 SkyBackground::SkyBackground() {
     mCamera = NULL;
@@ -82,8 +89,6 @@ SkyBackground::SkyBackground() {
 }
 
 SkyBackground::~SkyBackground() {}
-
-extern const u8 gSkyBackgroundScreenSizes[];
 
 typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
 
@@ -103,7 +108,7 @@ void SkyBackground::Load() {
     width = screenData->mUnk_00;
     Unkov003_0210bb3cE colorMode = (screenData->mColorMode == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) |
-                    (FindScreenSize((const UnkU16x3 *) gSkyBackgroundScreenSizes, width, screenData->mUnk_02) << 0xe) |
+                    (FindScreenSize(gSkyBackgroundScreenSizes, width, screenData->mUnk_02) << 0xe) |
                     (colorMode * 0x80) | 0xc10 | 0x1000;
     mBgFiles.UploadChars(0, 0, 0);
     mBgFiles.UploadScreenMap(0, 0, 0);
@@ -161,22 +166,22 @@ void SkyBackground::UpdateAfterVBlank() {
     reg_G2_BG1OFS = mScrollX & 0x1ff;
 }
 
-s32 SkyBackground::FindScreenSize(const UnkU16x3 *table, s32 width, s32 height) {
+s32 SkyBackground::FindScreenSize(const SkyBackgroundScreenSize *table, s32 width, s32 height) {
     s32 index;
     s32 maxWidth;
     s32 maxHeight;
 
     index = 0;
     for (; index < 4; index++) {
-        maxWidth = table[index].mUnk_00;
+        maxWidth = table[index].mWidth;
         if (width <= maxWidth) {
-            maxHeight = table[index].mUnk_02;
+            maxHeight = table[index].mHeight;
             if (height <= maxHeight) {
-                return table[index].mUnk_04;
+                return table[index].mScreenSize;
             }
         }
     }
-    return table[3].mUnk_04;
+    return table[3].mScreenSize;
 }
 
 void SkyBackground::UpdateScroll() {

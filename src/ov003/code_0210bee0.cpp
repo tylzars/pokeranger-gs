@@ -145,33 +145,33 @@ void CSkyPlayer::UpdateByMode(s32 frames) {
     UpdateWorldPosition();
 }
 
-const struct UnkU8x2 gSkyVariantAnimSequence4[2] = {{1, 1}, {21, 1}};
-const struct UnkU8x2 gSkyPlayerAnimSequence2[2] = {{1, 0}, {19, 0}};
-const struct UnkU8x2 gSkyVariantAnimSequence6[2] = {{1, 1}, {21, 3}};
-const struct UnkU8x2 gSkyVariantAnimSequence1[2] = {{1, 0}, {19, 0}};
-const struct UnkU8x2 gSkyVariantAnimSequence0[2] = {{1, 0}, {20, 0}};
-const struct UnkU8x2 gSkyPlayerAnimSequence0[3] = {{2, 0}, {15, 1}, {20, 0}};
-const struct UnkU8x2 gSkyPlayerAnimSequence7[3] = {{2, 0}, {23, 1}, {24, 1}};
-const struct UnkU8x2 gSkyPlayerAnimSequence8[3] = {{2, 0}, {23, 1}, {19, 0}};
-const struct UnkU8x2 gSkyVariantAnimSequence8[3] = {{2, 0}, {23, 1}, {19, 0}};
-const struct UnkU8x2 gSkyVariantAnimSequence10[3] = {{2, 0}, {23, 3}, {19, 0}};
-const struct UnkU8x2 gSkyVariantAnimSequence3[3] = {{2, 1}, {21, 1}, {22, 0}};
-const struct UnkU8x2 gSkyVariantAnimSequence9[3] = {{2, 0}, {23, 3}, {24, 3}};
-const struct UnkU8x2 gSkyPlayerAnimSequence4[3] = {{2, 0}, {21, 1}, {20, 0}};
-const struct UnkU8x2 gSkyVariantAnimSequence7[3] = {{2, 0}, {23, 1}, {24, 1}};
-const struct UnkU8x2 gSkyPlayerAnimSequence1[3] = {{2, 0}, {13, 1}, {19, 0}};
-const struct UnkU8x2 gSkyVariantAnimSequence5[3] = {{2, 1}, {21, 3}, {22, 2}};
-const struct UnkU8x2 gSkyVariantAnimSequence2[3] = {{2, 0}, {20, 1}, {19, 0}};
-const struct UnkU8x2 gSkyPlayerAnimSequence5[3] = {{2, 0}, {21, 3}, {22, 3}};
-const struct UnkU8x2 gSkyPlayerAnimSequence6[3] = {{2, 0}, {21, 3}, {20, 0}};
-const struct UnkU8x2 gSkyPlayerAnimSequence9[3] = {{2, 0}, {23, 3}, {24, 3}};
-const struct UnkU8x2 gSkyPlayerAnimSequence10[3] = {{2, 0}, {23, 3}, {19, 0}};
-const struct UnkU8x2 gSkyPlayerAnimSequence3[4] = {{2, 0}, {21, 1}, {22, 1}, {0, 0}};
-const struct UnkU8x2 *gSkyVariantAnimSequences[11] = {
+const struct SkyAnimStep gSkyVariantAnimSequence4[2] = {{1, 1}, {21, 1}};
+const struct SkyAnimStep gSkyPlayerAnimSequence2[2] = {{1, 0}, {19, 0}};
+const struct SkyAnimStep gSkyVariantAnimSequence6[2] = {{1, 1}, {21, 3}};
+const struct SkyAnimStep gSkyVariantAnimSequence1[2] = {{1, 0}, {19, 0}};
+const struct SkyAnimStep gSkyVariantAnimSequence0[2] = {{1, 0}, {20, 0}};
+const struct SkyAnimStep gSkyPlayerAnimSequence0[3] = {{2, 0}, {15, 1}, {20, 0}};
+const struct SkyAnimStep gSkyPlayerAnimSequence7[3] = {{2, 0}, {23, 1}, {24, 1}};
+const struct SkyAnimStep gSkyPlayerAnimSequence8[3] = {{2, 0}, {23, 1}, {19, 0}};
+const struct SkyAnimStep gSkyVariantAnimSequence8[3] = {{2, 0}, {23, 1}, {19, 0}};
+const struct SkyAnimStep gSkyVariantAnimSequence10[3] = {{2, 0}, {23, 3}, {19, 0}};
+const struct SkyAnimStep gSkyVariantAnimSequence3[3] = {{2, 1}, {21, 1}, {22, 0}};
+const struct SkyAnimStep gSkyVariantAnimSequence9[3] = {{2, 0}, {23, 3}, {24, 3}};
+const struct SkyAnimStep gSkyPlayerAnimSequence4[3] = {{2, 0}, {21, 1}, {20, 0}};
+const struct SkyAnimStep gSkyVariantAnimSequence7[3] = {{2, 0}, {23, 1}, {24, 1}};
+const struct SkyAnimStep gSkyPlayerAnimSequence1[3] = {{2, 0}, {13, 1}, {19, 0}};
+const struct SkyAnimStep gSkyVariantAnimSequence5[3] = {{2, 1}, {21, 3}, {22, 2}};
+const struct SkyAnimStep gSkyVariantAnimSequence2[3] = {{2, 0}, {20, 1}, {19, 0}};
+const struct SkyAnimStep gSkyPlayerAnimSequence5[3] = {{2, 0}, {21, 3}, {22, 3}};
+const struct SkyAnimStep gSkyPlayerAnimSequence6[3] = {{2, 0}, {21, 3}, {20, 0}};
+const struct SkyAnimStep gSkyPlayerAnimSequence9[3] = {{2, 0}, {23, 3}, {24, 3}};
+const struct SkyAnimStep gSkyPlayerAnimSequence10[3] = {{2, 0}, {23, 3}, {19, 0}};
+const struct SkyAnimStep gSkyPlayerAnimSequence3[4] = {{2, 0}, {21, 1}, {22, 1}, {0, 0}};
+const struct SkyAnimStep *gSkyVariantAnimSequences[11] = {
     gSkyVariantAnimSequence0, gSkyVariantAnimSequence1, gSkyVariantAnimSequence2, gSkyVariantAnimSequence3,
     gSkyVariantAnimSequence4, gSkyVariantAnimSequence5, gSkyVariantAnimSequence6, gSkyVariantAnimSequence7,
     gSkyVariantAnimSequence8, gSkyVariantAnimSequence9, gSkyVariantAnimSequence10};
-const struct UnkU8x2 *gSkyPlayerAnimSequences[11] = {
+const struct SkyAnimStep *gSkyPlayerAnimSequences[11] = {
     gSkyPlayerAnimSequence0, gSkyPlayerAnimSequence1, gSkyPlayerAnimSequence2, gSkyPlayerAnimSequence3,
     gSkyPlayerAnimSequence4, gSkyPlayerAnimSequence5, gSkyPlayerAnimSequence6, gSkyPlayerAnimSequence7,
     gSkyPlayerAnimSequence8, gSkyPlayerAnimSequence9, gSkyPlayerAnimSequence10};
@@ -383,7 +383,7 @@ void CSkyPlayer::UpdateRequestedAnimSequence() {
 }
 
 void CSkyPlayer::StartAnimSequence(s32 sequence) {
-    const UnkU8x2 **table = mIsVariant == TRUE ? gSkyVariantAnimSequences : gSkyPlayerAnimSequences;
+    const SkyAnimStep **table = mIsVariant == TRUE ? gSkyVariantAnimSequences : gSkyPlayerAnimSequences;
     mAnimSequence = sequence;
     mAnimSequenceIndex = 0;
     mRequestedAnimSequence = -1;
@@ -391,11 +391,11 @@ void CSkyPlayer::StartAnimSequence(s32 sequence) {
 }
 
 void CSkyPlayer::UpdateAnimSequence() {
-    const struct UnkU8x2 *entries;
+    const struct SkyAnimStep *entries;
     s32 nextIndex;
     s32 requested;
-    const struct UnkU8x2 *requestedEntries;
-    const struct UnkU8x2 **sequences;
+    const struct SkyAnimStep *requestedEntries;
+    const struct SkyAnimStep **sequences;
     s32 entryCount;
     s32 animId;
     s32 index;
@@ -404,7 +404,7 @@ void CSkyPlayer::UpdateAnimSequence() {
     entries = sequences[mAnimSequence];
     if ((mFlags & SKY_PLAYER_ANIM_SEQUENCE_DONE) == 0) {
         nextIndex = mAnimSequenceIndex + 1;
-        if (((u32) (entries[nextIndex].mUnk_01 << 0x1d) >> 0x1d & 1) != 0) {
+        if ((entries[nextIndex].mFlags & SKY_ANIM_STEP_WAITS) != 0) {
             if ((mAnimPlayer.mLoops == TRUE ? mAnimPlayer.mLooped : mAnimPlayer.mCommandPos == NULL) == TRUE) {
                 (mAnimSequenceIndex)++;
             }
@@ -419,7 +419,7 @@ void CSkyPlayer::UpdateAnimSequence() {
         return;
     }
     requestedEntries = sequences[requested];
-    if (((u32) (requestedEntries->mUnk_01 << 0x1d) >> 0x1d & 1) != 0) {
+    if ((requestedEntries->mFlags & SKY_ANIM_STEP_WAITS) != 0) {
         if ((mAnimPlayer.mLoops == TRUE ? mAnimPlayer.mLooped : mAnimPlayer.mCommandPos == NULL) == FALSE) {
             return;
         }
@@ -430,30 +430,27 @@ void CSkyPlayer::UpdateAnimSequence() {
     index = 0;
     mAnimSequenceIndex = index;
     animId = mRequestedAnimId;
-    entryCount = (u32) (requestedEntries->mUnk_00 << 0x1b) >> 0x1b;
-    if (entryCount > 0) {
-        do {
-            index++;
-            if (animId == 1 << ((u32) (requestedEntries[index].mUnk_00 << 0x1b) >> 0x1b)) {
-                mAnimSequenceIndex = index;
-                break;
-            }
-        } while (index < entryCount);
+    entryCount = requestedEntries->mAnim;
+    for (index = 0; index < entryCount; index++) {
+        if (animId == 1 << requestedEntries[index + 1].mAnim) {
+            mAnimSequenceIndex = index + 1;
+            break;
+        }
     }
     SetAnimSequenceEntry(requestedEntries);
 }
 
-void CSkyPlayer::SetAnimSequenceEntry(const UnkU8x2 *entries) {
+void CSkyPlayer::SetAnimSequenceEntry(const SkyAnimStep *entries) {
     CSkyPlayer *player = this;
 
-    if (player->mAnimSequenceIndex < (s32) ((u32) (entries[0].mUnk_00 << 0x1b) >> 0x1b)) {
+    if (player->mAnimSequenceIndex < entries[0].mAnim) {
         player->mFlags &= ~SKY_PLAYER_ANIM_SEQUENCE_DONE;
     } else {
-        player->mAnimSequenceIndex = ((u32) (entries[0].mUnk_00 << 0x1b) >> 0x1b) - 1;
+        player->mAnimSequenceIndex = entries[0].mAnim - 1;
         player->mFlags |= SKY_PLAYER_ANIM_SEQUENCE_DONE;
     }
-    player->SetAnim(1 << ((u32) (entries[player->mAnimSequenceIndex + 1].mUnk_00 << 0x1b) >> 0x1b), 0);
-    if (((u32) (entries[player->mAnimSequenceIndex + 1].mUnk_01 << 0x1d) >> 0x1d & 2) != 0) {
+    player->SetAnim(1 << entries[player->mAnimSequenceIndex + 1].mAnim, 0);
+    if ((entries[player->mAnimSequenceIndex + 1].mFlags & SKY_ANIM_STEP_FACES_FRONT) != 0) {
         player->SetFacingAngle(0);
     } else {
         player->SetFacingAngle(0x8000);
@@ -1093,14 +1090,14 @@ void CSkyPlayer::StartFlyForward(s32 distance, s32 speed) {
 }
 
 void CSkyPlayer::ShowIcon(s32 kind) {
-    struct UnkS16x3 *point;
+    struct AnimPointPosition *point;
 
     if ((mFlags & SKY_PLAYER_ICON_SHOWN) != 0) {
         return;
     }
     point = mAnimPlayer.GetPoint(0);
     if (point) {
-        mIcon.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
+        mIcon.SetOffset(point->mX << 4, 0, point->mZ - point->mY << 4);
     }
     mFlags = mFlags | SKY_PLAYER_ICON_REQUESTED;
     mIcon.Show(kind);

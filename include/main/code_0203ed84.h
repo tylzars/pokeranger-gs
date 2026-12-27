@@ -10,6 +10,12 @@ struct FieldMapDataRow;
 struct FieldMapParams;
 struct MapActorPlacement;
 
+// One column of a placement file: which member it fills and its size in bytes.
+struct PlacementColumn {
+    /* 0 */ u8 mField;
+    /* 1 */ u8 mSize;
+};
+
 struct MapActorPlacement {
     /* 00 */ s16 mX;
     /* 02 */ s16 mY;
@@ -170,7 +176,7 @@ public:
     }
     virtual BOOL LoadData(u8 *a1) = 0;
     virtual void Release();
-    BOOL LoadEntries(u8 *a1, const struct UnkU8x2 *a2, s32 a3);
+    BOOL LoadEntries(u8 *a1, const struct PlacementColumn *a2, s32 a3);
 
     /* 8 */ struct MapActorPlacement *mEntries;
 };

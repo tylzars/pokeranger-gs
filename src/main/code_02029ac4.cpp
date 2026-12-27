@@ -535,10 +535,10 @@ void CEnvEffectFlyBoost::SubmitDraw(IDrawableListener *listener) {
             DC_FlushRange(mMaterialList, mMaterialListSize);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             G3_Begin(0);
-            reg_G3_VTX_16 = func_0202a70c_pack_inline(triangle->mVertices[0].mUnk_00, triangle->mVertices[0].mUnk_02);
+            reg_G3_VTX_16 = func_0202a70c_pack_inline(triangle->mVertices[0].mX, triangle->mVertices[0].mY);
             reg_G3_VTX_16 = 0;
-            reg_G3_VTX_XY = func_0202a70c_pack_inline(triangle->mVertices[1].mUnk_00, triangle->mVertices[1].mUnk_02);
-            reg_G3_VTX_XY = func_0202a70c_pack_inline(triangle->mVertices[2].mUnk_00, triangle->mVertices[2].mUnk_02);
+            reg_G3_VTX_XY = func_0202a70c_pack_inline(triangle->mVertices[1].mX, triangle->mVertices[1].mY);
+            reg_G3_VTX_XY = func_0202a70c_pack_inline(triangle->mVertices[2].mX, triangle->mVertices[2].mY);
             G3_End();
         }
     }
@@ -564,10 +564,10 @@ void CEnvEffectFlyBoost::BuildTriangle(struct FlyBoostRay *ray, struct FlyBoostT
         sinIndex = (u16) (ray->mAngle + gFlyBoostAngleOffsets[(u32) ray->mFrameIndex >> 1].mAngleOffsets[i]) >> 4 << 1;
         cosine = FX_SinCosTable_[sinIndex + 1];
         radiusX = radius << 0xc;
-        triangle->mVertices[i].mUnk_00 = (FX_Mul(cosine, radiusX) >> 0xc) + 0x80;
+        triangle->mVertices[i].mX = (FX_Mul(cosine, radiusX) >> 0xc) + 0x80;
         sine = FX_SinCosTable_[sinIndex];
         radiusY = radius - 0x18 << 0xc;
-        triangle->mVertices[i].mUnk_02 = (FX_Mul(sine, radiusY) >> 0xc) + 0x60;
+        triangle->mVertices[i].mY = (FX_Mul(sine, radiusY) >> 0xc) + 0x60;
         triangle->mColor = ray->mColor;
         triangle->mUnused0C = ray->mUnused0C;
         triangle->mAlpha = ray->mAlpha;

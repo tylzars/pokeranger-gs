@@ -145,8 +145,14 @@ class CEnvEffectEmitterBase;
 
 struct EnvEffectParamRecord;
 
+// 0xffff leaves the value of the emitter record.
+struct EmitterOverrides {
+    /* 0 */ u16 mAngle;
+    /* 2 */ u16 mDuration;
+};
+
 struct EnvEmitterSetup {
-    /* 00 */ struct UnkU16x2 mOverrides[1];
+    /* 00 */ struct EmitterOverrides mOverrides;
     /* 04 */ u8 pad_04[0x2];
     /* 06 */ u16 mAngle;
     /* 08 */ u8 pad_08[0x2];
@@ -180,7 +186,7 @@ public:
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ BOOL mIsFadingOut;
     /* 0ec */ s32 mAngle;
-    /* 0f0 */ struct UnkS16x2 *mPoints;
+    /* 0f0 */ struct PointS16 *mPoints;
     /* 0f4 */ s32 mPointCount;
     /* 0f8 */ s32 mCommandListSize;
     /* 0fc */ s32 mPolygonId;

@@ -137,7 +137,7 @@ public:
     /* 300 */ struct BgFiles mBgFiles;
     /* 358 */ Vec2 mCursorPos;
     /* 360 */ s32 mScrollBufferIndex;
-    /* 364 */ struct UnkS16x2 mScrollBuffers[2][0xc0];
+    /* 364 */ struct PointS16 mScrollBuffers[2][0xc0];
     /* 964 */ s32 mOpenHeight;
     /* 968 */ s32 mResizeFrames;
     /* 96c */ s32 mWindowTop;

@@ -69,8 +69,8 @@ struct PrimTriRowView {
 };
 
 struct MorphTriangle {
-    /* 00 */ struct UnkU16x2 mVertices[3];
-    /* 0c */ struct UnkS16x2 mTexCoords[3];
+    /* 00 */ struct PointU16 mVertices[3];
+    /* 0c */ struct PointS16 mTexCoords[3];
     /* 18 */ struct Vec2 mUnk_18;
 };
 

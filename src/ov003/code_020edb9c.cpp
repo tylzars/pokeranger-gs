@@ -277,12 +277,12 @@ void CCapturePokemon::UpdateParts(s32 a1) {
     }
     CaptureHitCircle w = func_ov003_020ef740_pos(obj);
     func_ov003_020ef740_put(&obj->mGuardEffectActor, func_ov003_020ef740_xy(w));
-    UnkS16x3 *v8 = obj->mAnimPlayer.GetPoint(0);
+    AnimPointPosition *v8 = obj->mAnimPlayer.GetPoint(0);
     if (v8 != NULL) {
         fx32 scale = obj->mSizeScale;
-        fx32 x = v8->mUnk_00 << 4;
-        fx32 z = v8->mUnk_04 << 4;
-        fx32 y = v8->mUnk_02 << 4;
+        fx32 x = v8->mX << 4;
+        fx32 z = v8->mZ << 4;
+        fx32 y = v8->mY << 4;
         x = FX_Mul(x, scale);
         y = FX_Mul(y, scale);
         z = FX_Mul(z, scale);
@@ -898,11 +898,11 @@ void CCapturePokemon::Draw() {
         mHPDisplay.SetPosition(xPosition->mX, yPosition->mY + (captureParam->mBarOffsetY << 12));
         mHPDisplay.Draw();
         if ((mStatus & 0xf) != 0) {
-            struct UnkS16x3 *point = mAnimPlayer.GetPoint(0);
+            struct AnimPointPosition *point = mAnimPlayer.GetPoint(0);
 
             if (point != NULL) {
-                s32 x = MUL_FIXED12_ROUNDED(point->mUnk_00 << 4, mSizeScale);
-                s32 y = MUL_FIXED12_ROUNDED(point->mUnk_02 << 4, mSizeScale);
+                s32 x = MUL_FIXED12_ROUNDED(point->mX << 4, mSizeScale);
+                s32 y = MUL_FIXED12_ROUNDED(point->mY << 4, mSizeScale);
                 s32 height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
 
                 mStatusActor.SetPositionXY(x + GetPosition()->mX + 0x9000, y + (GetPosition()->mY - height));
@@ -911,11 +911,11 @@ void CCapturePokemon::Draw() {
             drewStatus = TRUE;
         }
         if (mSkillMarkActor.mEnabled) {
-            struct UnkS16x3 *markPoint = mAnimPlayer.GetPoint(0);
+            struct AnimPointPosition *markPoint = mAnimPlayer.GetPoint(0);
 
             if (markPoint != NULL) {
-                s32 markX = MUL_FIXED12_ROUNDED(markPoint->mUnk_00 << 4, mSizeScale);
-                s32 markY = MUL_FIXED12_ROUNDED(markPoint->mUnk_02 << 4, mSizeScale);
+                s32 markX = MUL_FIXED12_ROUNDED(markPoint->mX << 4, mSizeScale);
+                s32 markY = MUL_FIXED12_ROUNDED(markPoint->mY << 4, mSizeScale);
                 s32 markHeight = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
 
                 mSkillMarkActor.SetPositionXY(markX + GetPosition()->mX - 0x9000,

@@ -5,4 +5,9 @@
 
 class CFieldTargetClearState;
 
-extern const struct UnkU16x2 gFieldMoveKindTextures[];
+struct FieldMoveTexture {
+    /* 0 */ u16 mMoveKind;
+    /* 2 */ u16 mTextureFile;
+};
+
+extern const struct FieldMoveTexture gFieldMoveKindTextures[];

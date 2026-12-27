@@ -340,7 +340,7 @@ public:
     void Setup(s32 a1, s32 a2, u16 *a3);
     s32 FindAreaHeaderRow(s32 a1, s32 a2);
     s32 CountAreaChoices(s32 a1);
-    struct UnkS16x2 *GetExits(s32 a1, s32 a2);
+    struct CommuExit *GetExits(s32 a1, s32 a2);
     CommuAreaMap *ResetEntries();
 
     /* 00 */ u8 mQuestId;

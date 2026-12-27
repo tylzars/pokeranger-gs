@@ -1489,7 +1489,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                         case 0xe1:
                         case 0xf1:
                         case 0x17d: {
-                            struct UnkS16x3 *w1;
+                            struct AnimPointPosition *w1;
                             CActorEffect *t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
                             t->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
@@ -1505,8 +1505,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                             struct Vec2 v1 = *p->GetPosition();
                             w1 = p->mAnimPlayer.GetPoint(1);
                             if (w1 != NULL) {
-                                v1.mX += w1->mUnk_00 << 4;
-                                v1.mY += w1->mUnk_02 << 4;
+                                v1.mX += w1->mX << 4;
+                                v1.mY += w1->mY << 4;
                             }
                             t->SetPosition(&v1);
                             break;
@@ -1514,7 +1514,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                         case 0x69:
                         case 0x6a: {
                             for (s32 i1 = 0; i1 < 2; i1++) {
-                                struct UnkS16x3 *w1;
+                                struct AnimPointPosition *w1;
                                 CActorEffect *t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
                                 t->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
@@ -1530,8 +1530,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                                 struct Vec2 v1 = *p->GetPosition();
                                 w1 = p->mAnimPlayer.GetPoint(i1 + 1);
                                 if (w1 != NULL) {
-                                    v1.mX += w1->mUnk_00 << 4;
-                                    v1.mY += w1->mUnk_02 << 4;
+                                    v1.mX += w1->mX << 4;
+                                    v1.mY += w1->mY << 4;
                                 }
                                 t->SetPosition(&v1);
                             }

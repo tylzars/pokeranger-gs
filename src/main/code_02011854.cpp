@@ -656,7 +656,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
     return value;
 }
 
-UnkS16x3 *CellAnimPlayer::GetPoint(s32 pointIndex) {
+AnimPointPosition *CellAnimPlayer::GetPoint(s32 pointIndex) {
     u16 *table;
     s32 kind;
     s32 slot;
@@ -685,7 +685,7 @@ UnkS16x3 *CellAnimPlayer::GetPoint(s32 pointIndex) {
                 slot >>= 1;
                 break;
         }
-        return (struct UnkS16x3 *) (table + (slot + (slot << 1)));
+        return (struct AnimPointPosition *) (table + (slot + (slot << 1)));
     }
     return NULL;
 }

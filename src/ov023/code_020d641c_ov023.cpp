@@ -379,14 +379,14 @@ void CWaterPlayer::StartHitEffect() {
 }
 
 void CWaterPlayer::ShowIcon(s32 kind) {
-    struct UnkS16x3 *point;
+    struct AnimPointPosition *point;
 
     if ((mFlags & WATER_PLAYER_ICON_SHOWN) != 0) {
         return;
     }
     point = mAnimPlayer.GetPoint(0);
     if (point) {
-        mIcon.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
+        mIcon.SetOffset(point->mX << 4, 0, point->mZ - point->mY << 4);
     }
     mFlags = mFlags | WATER_PLAYER_ICON_REQUESTED;
     mIcon.Show(kind);
@@ -401,12 +401,12 @@ void CWaterPlayer::HideIcon() {
 }
 
 void CWaterPlayer::ShowGauge(s32 gaugeMax, s32 gaugeValue) {
-    struct UnkS16x3 *point;
+    struct AnimPointPosition *point;
 
     if ((mFlags & WATER_PLAYER_GAUGE_SHOWN) == 0) {
         point = mAnimPlayer.GetPoint(0);
         if (point != NULL) {
-            mGauge.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
+            mGauge.SetOffset(point->mX << 4, 0, point->mZ - point->mY << 4);
         }
         mFlags |= WATER_PLAYER_GAUGE_SHOWN;
     }

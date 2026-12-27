@@ -496,12 +496,12 @@ BOOL CSkyMenuState::UpdateCenterResize(s32 fromHeight, s32 toHeight, s32 frameCo
     mWindowBottom = mListCenterY + (mOpenHeight >> 1);
     scroll = (mOpenHeight >> 1) - (mListCenterY - 8);
     for (i = 8; i < mListCenterY; i++) {
-        mScrollBuffers[mScrollBufferIndex][i].mUnk_00 = 0;
-        mScrollBuffers[mScrollBufferIndex][i].mUnk_02 = scroll;
+        mScrollBuffers[mScrollBufferIndex][i].mX = 0;
+        mScrollBuffers[mScrollBufferIndex][i].mY = scroll;
     }
     for (i = mListCenterY; i < 0xc0; i++) {
-        mScrollBuffers[mScrollBufferIndex][i].mUnk_00 = 0;
-        mScrollBuffers[mScrollBufferIndex][i].mUnk_02 = -scroll;
+        mScrollBuffers[mScrollBufferIndex][i].mX = 0;
+        mScrollBuffers[mScrollBufferIndex][i].mY = -scroll;
     }
     return isDone;
 }
@@ -521,21 +521,21 @@ BOOL CSkyMenuState::UpdateTopResize(s32 fromHeight, s32 toHeight, s32 frameCount
     mWindowTop = 8;
     mWindowBottom = mOpenHeight + mWindowTop + 0x10;
     for (s32 j = 0; j < 0x10; j++) {
-        mScrollBuffers[mScrollBufferIndex][j].mUnk_00 = 0;
-        mScrollBuffers[mScrollBufferIndex][j].mUnk_02 = 0;
+        mScrollBuffers[mScrollBufferIndex][j].mX = 0;
+        mScrollBuffers[mScrollBufferIndex][j].mY = 0;
     }
     s16 scroll = (mPlaceCount << 4) - mOpenHeight;
     if ((mPlaceCount << 4) - mOpenHeight > mSelectedIndex << 4) {
         scroll = mSelectedIndex << 4;
     }
     for (i = 0x10; i < mOpenHeight + 0x10; i++) {
-        mScrollBuffers[mScrollBufferIndex][i].mUnk_00 = 0;
-        mScrollBuffers[mScrollBufferIndex][i].mUnk_02 = scroll;
+        mScrollBuffers[mScrollBufferIndex][i].mX = 0;
+        mScrollBuffers[mScrollBufferIndex][i].mY = scroll;
     }
     scroll = (mPlaceCount << 4) - mOpenHeight;
     for (i = mOpenHeight + 0x10; i < 0xc0; i++) {
-        mScrollBuffers[mScrollBufferIndex][i].mUnk_00 = 0;
-        mScrollBuffers[mScrollBufferIndex][i].mUnk_02 = scroll;
+        mScrollBuffers[mScrollBufferIndex][i].mX = 0;
+        mScrollBuffers[mScrollBufferIndex][i].mY = scroll;
     }
     return done;
 }

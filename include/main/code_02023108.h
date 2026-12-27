@@ -84,11 +84,17 @@ public:
     /* ca */ u8 pad_ca[0x2];
 };
 
-extern const struct UnkU16x2 gEffectParts06[];
-extern const struct UnkU16x2 gEffectParts04[];
-extern const struct UnkU16x2 gEffectParts07[];
-extern const struct UnkU16x2 gEffectParts0B[];
-extern const struct UnkU16x2 gEffectParts05[];
+// An effect and how many of it one effect id starts.
+struct EffectPart {
+    /* 0 */ u16 mEffectId;
+    /* 2 */ u16 mCount;
+};
+
+extern const struct EffectPart gEffectParts06[];
+extern const struct EffectPart gEffectParts04[];
+extern const struct EffectPart gEffectParts07[];
+extern const struct EffectPart gEffectParts0B[];
+extern const struct EffectPart gEffectParts05[];
 
 struct ParamPrimPreset {
     /* 00 */ u16 mEffectId;

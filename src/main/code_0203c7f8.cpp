@@ -90,18 +90,13 @@ void CEnvEffectMorpthPrimTri::Setup(void *data) {
     InitCommandList(&writer, mQuadLists[1], bufferSize);
     AddCommandListBegin(&writer, 0);
     for (s32 j = 0; j < triangleCount; j++) {
-        AddCommandListTexCoord(&writer, triangle->mTexCoords[0].mUnk_00 << sShift,
-                               triangle->mTexCoords[0].mUnk_02 << tShift);
-        AddCommandListVertex(&writer, (s16) (triangle->mVertices[0].mUnk_00 + width / 2),
-                             triangle->mVertices[0].mUnk_02 + height / 2, 0);
-        AddCommandListTexCoord(&writer, triangle->mTexCoords[1].mUnk_00 << sShift,
-                               triangle->mTexCoords[1].mUnk_02 << tShift);
-        AddCommandListVertexXy(&writer, triangle->mVertices[1].mUnk_00 + width / 2,
-                               triangle->mVertices[1].mUnk_02 + height / 2);
-        AddCommandListTexCoord(&writer, triangle->mTexCoords[2].mUnk_00 << sShift,
-                               triangle->mTexCoords[2].mUnk_02 << tShift);
-        AddCommandListVertexXy(&writer, triangle->mVertices[2].mUnk_00 + width / 2,
-                               triangle->mVertices[2].mUnk_02 + height / 2);
+        AddCommandListTexCoord(&writer, triangle->mTexCoords[0].mX << sShift, triangle->mTexCoords[0].mY << tShift);
+        AddCommandListVertex(&writer, (s16) (triangle->mVertices[0].mX + width / 2),
+                             triangle->mVertices[0].mY + height / 2, 0);
+        AddCommandListTexCoord(&writer, triangle->mTexCoords[1].mX << sShift, triangle->mTexCoords[1].mY << tShift);
+        AddCommandListVertexXy(&writer, triangle->mVertices[1].mX + width / 2, triangle->mVertices[1].mY + height / 2);
+        AddCommandListTexCoord(&writer, triangle->mTexCoords[2].mX << sShift, triangle->mTexCoords[2].mY << tShift);
+        AddCommandListVertexXy(&writer, triangle->mVertices[2].mX + width / 2, triangle->mVertices[2].mY + height / 2);
         triangle++;
     }
     AddCommandListEnd(&writer);
@@ -141,10 +136,10 @@ void CEnvEffectMorpthPrimTri::Setup(void *data) {
     for (s32 j = 0; j < mMorph.mTriangleCount; j++) {
         mMorph.mDeltaTriangles[j] = goalTriangles[j];
         for (s32 vertex = 0; vertex < 3; vertex++) {
-            mMorph.mDeltaTriangles[j].mVertices[vertex].mUnk_00 =
-                goalTriangles[j].mVertices[vertex].mUnk_00 - startTriangles[j].mVertices[vertex].mUnk_00;
-            mMorph.mDeltaTriangles[j].mVertices[vertex].mUnk_02 =
-                goalTriangles[j].mVertices[vertex].mUnk_02 - startTriangles[j].mVertices[vertex].mUnk_02;
+            mMorph.mDeltaTriangles[j].mVertices[vertex].mX =
+                goalTriangles[j].mVertices[vertex].mX - startTriangles[j].mVertices[vertex].mX;
+            mMorph.mDeltaTriangles[j].mVertices[vertex].mY =
+                goalTriangles[j].mVertices[vertex].mY - startTriangles[j].mVertices[vertex].mY;
         }
     }
     mState = 8;
@@ -320,7 +315,7 @@ static inline void AdvanceMorph_inline(struct AlphaRamp *a, s16 b) {
 }
 
 struct MorphTriangleVerticesView {
-    /* 00 */ struct UnkS16x2 mVertices[8];
+    /* 00 */ struct PointS16 mVertices[8];
 };
 
 void CEnvEffectMorpthPrimTri::AdvanceMorph() {
@@ -398,12 +393,12 @@ void CEnvEffectMorpthPrimTri::AdvanceMorph() {
     struct MorphTriangleVerticesView *current = (struct MorphTriangleVerticesView *) morph->mTriangles;
     for (s32 i = 0; i < morph->mTriangleCount; i++) {
         for (s32 j = 0; j < 3; j++) {
-            s32 x = delta->mVertices[j].mUnk_00;
-            s32 y = delta->mVertices[j].mUnk_02;
+            s32 x = delta->mVertices[j].mX;
+            s32 y = delta->mVertices[j].mY;
             s32 dx = FX_Mul(x, morph->mGoalWeight);
             s32 dy = FX_Mul(y, morph->mGoalWeight);
-            current->mVertices[j].mUnk_00 = start->mVertices[j].mUnk_00 + (s16) dx;
-            current->mVertices[j].mUnk_02 = start->mVertices[j].mUnk_02 + (s16) dy;
+            current->mVertices[j].mX = start->mVertices[j].mX + (s16) dx;
+            current->mVertices[j].mY = start->mVertices[j].mY + (s16) dy;
         }
         current++;
         delta++;

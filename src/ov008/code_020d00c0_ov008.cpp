@@ -819,7 +819,7 @@ s32 CBrowserScene::DrawRow(s32 row, s32 index) {
     OS_SPrintf(numberText, "%03d", number);
     mMenuManager.PrintLabelText(0, 0x1d, numberText, 0x13, y, 1, 0, FALSE);
     param = gPokeParamTable.GetEntry(pokemonId);
-    s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mUnk_00;
+    s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState;
     browserState > 0 ? mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, param->mBrowserNumber),
                                                    3, y, 1, 0, TRUE)
                      : mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, 0), 3, y, 1, 0, FALSE);
@@ -885,7 +885,7 @@ void CBrowserScene::BuildFullList(s32 unused) {
     for (s32 i = 0; i < mEntryCount; i++) {
         BrowserRow *row = gBrowserTable.GetEntry(i);
         s32 browserState =
-            gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonId))->mBrowserNumber)->mUnk_00;
+            gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonId))->mBrowserNumber)->mState;
         mListedPokemonIds[mListedCount] = row->mPokemonId;
         mListedCount++;
         if (browserState > 0) {
@@ -906,7 +906,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
             case 1: {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage1))->mBrowserNumber)
-                        ->mUnk_00;
+                        ->mState;
                 if (browserState > 0 && group == row->mNameGroupLanguage1) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage1;
                     mListedCount++;
@@ -917,7 +917,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
             case 2: {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage2))->mBrowserNumber)
-                        ->mUnk_00;
+                        ->mState;
                 if (browserState > 0 && group == row->mNameGroupLanguage2) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage2;
                     mListedCount++;
@@ -928,7 +928,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
             case 3: {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage3))->mBrowserNumber)
-                        ->mUnk_00;
+                        ->mState;
                 if (browserState > 0 && group == row->mNameGroupLanguage3) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage3;
                     mListedCount++;
@@ -939,7 +939,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
             case 4: {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage4))->mBrowserNumber)
-                        ->mUnk_00;
+                        ->mState;
                 if (browserState > 0 && group == row->mNameGroupLanguage4) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage4;
                     mListedCount++;
@@ -950,7 +950,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
             case 5: {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage5))->mBrowserNumber)
-                        ->mUnk_00;
+                        ->mState;
                 if (browserState > 0 && group == row->mNameGroupLanguage5) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage5;
                     mListedCount++;
@@ -966,7 +966,7 @@ void CBrowserScene::BuildAssistList(s32 assistKind) {
     for (s32 i = 0; i < mEntryCount; i++) {
         BrowserRow *row = gBrowserTable.GetEntry(i);
         PokeParam *param = gPokeParamTable.GetEntry(row->mPokemonId);
-        s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mUnk_00;
+        s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState;
         if (browserState > 2 && assistKind == param->mAssistKind) {
             mListedPokemonIds[mListedCount] = row->mPokemonId;
             mListedCount++;
@@ -981,7 +981,7 @@ void CBrowserScene::BuildFieldMoveList(s32 fieldMoveKind) {
     for (s32 entryIndex = 0; entryIndex < mEntryCount; entryIndex++) {
         BrowserRow *row = gBrowserTable.GetEntry(entryIndex);
         PokeParam *param = gPokeParamTable.GetEntry(row->mPokemonId);
-        s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mUnk_00;
+        s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState;
         if (browserState > 2 && fieldMoveKind == param->mFieldMoveKind) {
             s32 level = param->mFieldMoveLevel;
             ids[level][count[level]] = row->mPokemonId;
@@ -1275,7 +1275,7 @@ void CBrowserScene::RefreshMapButton() {
         mMenuManager.QueueScreenCopy(0, 0xa0);
         return;
     }
-    if (gSaveData.GetBrowserEntry(param->mBrowserNumber)->mUnk_00 == 0) {
+    if (gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState == 0) {
         mCanOpenMap = FALSE;
         mMenuManager.ClearLabel(0, 0x12, 0);
         mMenuManager.QueueScreenCopy(0, 0xa0);

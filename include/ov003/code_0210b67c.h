@@ -183,7 +183,7 @@ public:
     void StartMoveToTarget();
     BOOL UpdateMoveToTarget();
     void MoveOnScreen(s32 a1);
-    void SetAnimSequenceEntry(const struct UnkU8x2 *v2);
+    void SetAnimSequenceEntry(const struct SkyAnimStep *v2);
     BOOL OfferTarget(class CSkyEnemyObject *a1, s32 a2);
     CSkyPlayer *ClearTarget(class CSkyEnemyObject *a1);
     void StartControl();
@@ -259,7 +259,7 @@ struct SkyBackground {
     void UnloadPaletteFile();
     void Update(s32 a1);
     void UpdateAfterVBlank();
-    s32 FindScreenSize(const struct UnkU16x3 *a1, s32 a2, s32 a3);
+    s32 FindScreenSize(const struct SkyBackgroundScreenSize *a1, s32 a2, s32 a3);
     void UpdateScroll();
     void StartScroll(s32 a1, s32 a2);
 

@@ -140,9 +140,9 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
         case CAPTURE_PARTY_ASSIST_ACT_HIT_JUMP:
             if (mTimer != 0) {
                 mTimer--;
-                UnkS16x3 *point = mEntryActor->mAnimPlayer.GetPoint(0);
+                AnimPointPosition *point = mEntryActor->mAnimPlayer.GetPoint(0);
                 if (point) {
-                    UpdateAct_inline2(this, point->mUnk_02, point->mUnk_00);
+                    UpdateAct_inline2(this, point->mY, point->mX);
                 }
                 mExitEffect.Update(frames);
             } else {
@@ -160,9 +160,9 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
         case CAPTURE_PARTY_ASSIST_ACT_HIT_FLEE:
             if (mTimer != 0 && mEntryActor->GetPosition()->mY > -0xa000) {
                 mTimer--;
-                UnkS16x3 *fleePoint = mEntryActor->mAnimPlayer.GetPoint(0);
+                AnimPointPosition *fleePoint = mEntryActor->mAnimPlayer.GetPoint(0);
                 if (fleePoint) {
-                    UpdateAct_inline2(this, fleePoint->mUnk_02, fleePoint->mUnk_00);
+                    UpdateAct_inline2(this, fleePoint->mY, fleePoint->mX);
                 }
                 mExitEffect.Update(frames);
             } else {

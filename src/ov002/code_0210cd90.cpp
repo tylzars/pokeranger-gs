@@ -736,11 +736,11 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
         }
         s32 markerCount = 0;
         for (s32 i = 0; i < 9; i++) {
-            struct UnkS16x2 *exit = &(commuData->mAreaMap.GetExits(mMapId, -1))[i];
+            struct CommuExit *exit = &(commuData->mAreaMap.GetExits(mMapId, -1))[i];
             struct ActorData *markerData;
             s32 type;
 
-            switch (exit->mUnk_00) {
+            switch (exit->mTargetArea) {
                 case COMMU_EXIT_NONE:
                     continue;
                 case COMMU_EXIT_START:
@@ -768,14 +768,13 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
             if (markerData == NULL) {
                 continue;
             }
-            struct UnkS16x2 *position =
-                (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, i);
+            struct MapActorPlacement *position = FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, i);
             if (position == NULL) {
                 continue;
             }
             CActor *warpPoint = mWarpPointManage->AddActor(NULL, TRUE);
             ((CCommuWarpPoint *) warpPoint)->mKind = type;
-            warpPoint->SetPositionXY(position->mUnk_00 << 12, position->mUnk_02 << 12);
+            warpPoint->SetPositionXY(position->mX << 12, position->mY << 12);
             warpPoint->SetData(markerData, NULL);
             if (type != 3) {
                 warpPoint->Enable();
@@ -783,10 +782,10 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
                 warpPoint->Disable();
             }
             warpPoint->SetAnim(4, 0);
-            ((CCommuWarpPoint *) warpPoint)->SetExit_inline(exit->mUnk_00, exit->mUnk_02);
+            ((CCommuWarpPoint *) warpPoint)->SetExit_inline(exit->mTargetArea, exit->mEntrance);
             if (mCommuUpper != NULL) {
-                mCommuUpper->GetExitMarker(markerCount)->mX = position->mUnk_00;
-                mCommuUpper->GetExitMarker(markerCount)->mY = position->mUnk_02;
+                mCommuUpper->GetExitMarker(markerCount)->mX = position->mX;
+                mCommuUpper->GetExitMarker(markerCount)->mY = position->mY;
                 mCommuUpper->GetExitMarker(markerCount)->mKind = type;
                 markerCount++;
                 mCommuUpper->SetExitMarkerCount(markerCount);
