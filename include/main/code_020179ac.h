@@ -13,7 +13,6 @@
 #include "main/code_0201ab68.h"
 
 struct Unk01ff8050B;
-Mover;
 struct Unk02016538;
 struct Unk02016e8c;
 struct MenuChunk;

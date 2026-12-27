@@ -17,7 +17,7 @@ public:
     void UpdateKind2(s32 a1);
     void UpdateKind4(s32 a1);
     void UpdateKind5(s32 a1);
-    virtual void func_v0(s32 a1);
+    virtual void Update(s32 a1);
     void Setup(CActorDataManage *a1, class CSkyActor *a2, s32 a3, s32 a4, s32 a5);
     void SetOffset(s32 a1, s32 a2, s32 a3);
     void Reset();

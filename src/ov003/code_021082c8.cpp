@@ -139,8 +139,8 @@ void CSkyMenuState::StartLoad() {
     LoadBinaryFile(&menu->mObjFiles[1].mPaletteFile, 0x2530);
 }
 
-static inline BOOL TryFinishLoad_inline(s32 a0) {
-    return a0 == 5;
+static inline BOOL IsFileLoaded(s32 fileLoadState) {
+    return fileLoadState == 5;
 }
 
 BOOL CSkyMenuState::TryFinishLoad() {
@@ -149,26 +149,26 @@ BOOL CSkyMenuState::TryFinishLoad() {
     s32 charOffset;
     s32 paletteOffset;
 
-    if (!TryFinishLoad_inline(mBgFiles.mCharFile.mFileLoadState)) {
+    if (!IsFileLoaded(mBgFiles.mCharFile.mFileLoadState)) {
         return FALSE;
     }
-    if (!TryFinishLoad_inline(mBgFiles.mScreenFile.mFileLoadState)) {
+    if (!IsFileLoaded(mBgFiles.mScreenFile.mFileLoadState)) {
         return FALSE;
     }
-    if (!TryFinishLoad_inline(mBgFiles.mPaletteFile.mFileLoadState)) {
+    if (!IsFileLoaded(mBgFiles.mPaletteFile.mFileLoadState)) {
         return FALSE;
     }
     for (s32 i = 0; i < 2; i++) {
-        if (!TryFinishLoad_inline(mObjFiles[i].mCharFile.mFileLoadState)) {
+        if (!IsFileLoaded(mObjFiles[i].mCharFile.mFileLoadState)) {
             return FALSE;
         }
-        if (!TryFinishLoad_inline(mObjFiles[i].mPaletteFile.mFileLoadState)) {
+        if (!IsFileLoaded(mObjFiles[i].mPaletteFile.mFileLoadState)) {
             return FALSE;
         }
-        if (!TryFinishLoad_inline(mObjFiles[i].mCellFile.mFileLoadState)) {
+        if (!IsFileLoaded(mObjFiles[i].mCellFile.mFileLoadState)) {
             return FALSE;
         }
-        if (!TryFinishLoad_inline(mObjFiles[i].mAnimFile.mFileLoadState)) {
+        if (!IsFileLoaded(mObjFiles[i].mAnimFile.mFileLoadState)) {
             return FALSE;
         }
     }

@@ -16,7 +16,6 @@ struct Unk01ff8050B;
 struct ActorAnim;
 struct Unk020108b8;
 struct Unk020114d4;
-Mover;
 struct ScriptBlock;
 struct LoadedMessageFile;
 class SoundManager;

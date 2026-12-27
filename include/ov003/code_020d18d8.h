@@ -135,7 +135,6 @@ s32 GetPlayerCommandId(s32 playerIndex);
 class IDrawableListener;
 class CCaptureContext;
 struct Unk01ff8050B;
-Mover;
 struct Unk020a1e78;
 class CCaptureDeltaChargePoint;
 class CCaptureCircle;

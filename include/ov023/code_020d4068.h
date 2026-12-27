@@ -10,7 +10,6 @@ class CActor;
 
 struct Unkov023_020d41e0B;
 struct ActorData;
-Mover;
 struct Unk020a1e78;
 struct Unk02057ec8D;
 struct Unk02057ec8E;

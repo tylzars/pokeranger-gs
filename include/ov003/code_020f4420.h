@@ -9,7 +9,6 @@ struct CaptureCommand;
 
 struct CapturePokemonParam;
 struct Unk020108b8;
-Mover;
 struct Unk020a1e78;
 struct Unk02057ec8D;
 struct Unk02057ec8E;

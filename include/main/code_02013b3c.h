@@ -30,7 +30,6 @@ struct AcfHeader;
 struct Unk02057ec8D;
 class COBJText;
 class CTextBase;
-Mover;
 struct LargeBmpMapObject;
 struct Unk020a1e78;
 struct Unkov003_021159bcA;

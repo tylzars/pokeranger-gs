@@ -240,7 +240,6 @@ alias _Z19PrintCaptureMessageP19CCaptureBeforeStateP15CCaptureContext _ZN19CCapt
 alias _Z15LoadMessageFileP17CStaffrollContexti _ZN17CStaffrollContext15LoadMessageFileEi 0
 alias _Z9StartLoadP13CSkyMenuState _ZN13CSkyMenuState9StartLoadEv 0
 alias _Z14UpdateFadeMovePv _ZN10CSkyPlayer14UpdateFadeMoveEv 0
-alias _Z19func_ov003_021122e0P18Unkov003_02109db8A _ZN14CSkyShotObjectC1Ev 0
 alias _Z19func_ov003_02115b64i _ZN14CSkyObjMessageD1Ev 0
 alias _Z16DWC_Auth_Destroyv DWC_Auth_Destroy 0
 alias _Z17DWC_Auth_GetErrorv DWC_Auth_GetError 0
@@ -4593,7 +4592,7 @@ alias func_ov003_0210aaa8 _ZN9CSkyActor9CDrawPersD0Ev 0
 alias func_ov003_0210aad0 _ZN9CSkyActorD0Ev 0
 alias func_ov003_0210aaec _ZN13CSkyActorIconC1Ev 0
 alias func_ov003_0210ab70 _ZN13CSkyActorIconD1Ev 0
-alias func_ov003_0210ad20 _ZN13CSkyActorIcon7func_v0Ei 0
+alias func_ov003_0210ad20 _ZN13CSkyActorIcon6UpdateEi 0
 alias func_ov003_0210b3e8 _ZN10CSkyShadowC1Ev 0
 alias func_ov003_0210b418 _ZN10CSkyShadowD1Ev 0
 alias func_ov003_0210b42c _ZN10CSkyShadowD0Ev 0

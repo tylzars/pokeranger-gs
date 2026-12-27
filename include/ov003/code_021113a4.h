@@ -9,18 +9,27 @@ class CSkyActor;
 
 class CSkyEnemyObject;
 class CSkyEnvEffectManage;
-Mover;
 struct Unk020a1e78;
-struct Unkov003_02109db8A;
 struct Unk02057ec8E;
 class CSkyEnemyObject;
-struct Unkov003_0210bee0A;
 struct Unk02057ec8D;
 struct Unkov003_021118c8Z;
 struct Vec3;
 
 class CSkyShotObject;
 class CSkyShotObject;
+// One shot kind, filled by SetShotParams
+struct SkyShotParams {
+    /* 00 */ s32 mUnused00;
+    /* 04 */ s32 mUnused04;
+    /* 08 */ s32 mActorDataId;
+    /* 0c */ s32 mExtraActorDataId;
+    /* 10 */ s32 mHitRadius;
+    /* 14 */ s32 mSpeed;
+    /* 18 */ s32 mSpeedChangePerCall;
+    /* 1c */ s32 mDamage;
+};
+
 class CSkyShotObjectManage : public CActorManage {
 public:
     CSkyShotObjectManage();
@@ -35,79 +44,8 @@ public:
     class CSkyShotObject *FireShot(Vec2 a1, Vec2 a2, s32 a3, s32 a4);
 
     /* 014 */ u8 pad_14[0x4];
-    /* 018 */ UnkS32x8 mShotParams[8];
+    /* 018 */ struct SkyShotParams mShotParams[8];
     /* 118 */ s32 mUnused118;
-};
-
-struct Unkov003_0210bee0A {
-    /* 000 */ u8 pad_00[0x35c];
-    /* 35c */ s32 mUnk_35c;
-    /* 360 */ s32 mUnk_360;
-    /* 364 */ s32 mUnk_364;
-    /* 368 */ s32 mUnk_368;
-    /* 36c */ u8 pad_36c[0x4];
-    /* 370 */ s32 mUnk_370;
-    /* 374 */ u8 pad_374[0x8];
-    /* 37c */ struct Unk02057ec8D mUnk_37c;
-    /* 550 */ u8 pad_550[0xc];
-    /* 55c */ s32 mUnk_55c;
-    /* 560 */ s32 mUnk_560;
-    /* 564 */ u8 pad_564[0x4];
-    /* 568 */ s32 mUnk_568;
-    /* 56c */ u8 pad_56c[0xc];
-    /* 578 */ u8 mUnk_578[0x288];
-    /* 800 */ struct Unk020a1e78 *mUnk_800;
-    /* 804 */ s32 mUnk_804;
-    /* 808 */ s32 mUnk_808;
-    /* 80c */ struct Unkov003_02109db8A *mUnk_80c;
-    /* 810 */ u8 mUnk_810[0x188];
-    /* 998 */ s32 mUnk_998;
-};
-
-struct Unkov003_02109db8A : public Unk02057ec8D {
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0xc];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ s32 mUnk_200;
-    /* 204 */ s32 mUnk_204;
-    /* 208 */ s32 mUnk_208;
-    /* 20c */ s32 mUnk_20c;
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 mUnk_214;
-    /* 218 */ u8 pad_218[0x14];
-    /* 22c */ s32 mUnk_22c;
-    /* 230 */ s32 mUnk_230;
-    /* 234 */ struct Unk020a1e78 *mUnk_234;
-    /* 238 */ s32 mUnk_238;
-    /* 23c */ s32 mUnk_23c;
-    /* 240 */ struct Unkov003_02109db8A *mUnk_240;
-    /* 244 */ u8 pad_244[0x14];
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ u8 pad_260[0x2];
-    /* 262 */ u16 mUnk_262;
-    /* 264 */ s32 mUnk_264;
-    /* 268 */ u8 pad_268[0x14];
-    /* 27c */ s32 mUnk_27c;
-    /* 280 */ s32 mUnk_280;
-    /* 284 */ s32 mUnk_284;
-    /* 288 */ s32 mUnk_288;
-    /* 28c */ u8 pad_28c[0x18];
-    /* 2a4 */ s32 mUnk_2a4;
-    /* 2a8 */ s32 mUnk_2a8;
-    /* 2ac */ s32 mUnk_2ac;
-    /* 2b0 */ s32 mUnk_2b0;
-    /* 2b4 */ s32 mUnk_2b4;
-    /* 2b8 */ s32 mUnk_2b8;
-    /* 2bc */ s32 mUnk_2bc;
-    /* 2c0 */ u8 mUnk_2c0[0x7c];
-    /* 33c */ struct Unkov003_0210bee0A mUnk_33c;
 };
 
 struct Unkov003_021118c8Z {
@@ -123,7 +61,6 @@ struct Unkov003_0211c94c;
 class CSkyShotObject;
 class CSkyShotObjectManage;
 class CSkyUpper;
-struct Unkov003_02109db8A;
 struct SkyCamera;
 
 // CSkyUpper.mScreenKind and mNextScreenKind

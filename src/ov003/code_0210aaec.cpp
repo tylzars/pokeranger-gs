@@ -104,7 +104,7 @@ void CSkyActorIcon::Hide() {
     mShownFrames = 0;
 }
 
-void CSkyActorIcon::func_v0(s32 elapsedFrames) {
+void CSkyActorIcon::Update(s32 elapsedFrames) {
     s32 kind;
     struct ActorData *data;
     CSkyActor *firstIcon;

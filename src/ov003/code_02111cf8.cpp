@@ -137,7 +137,7 @@ CSkyShotObject *CSkyShotObjectManage::FireShot(Vec2 start, Vec2 goal, s32 viewDe
     u32 i;
     u32 unusedIndex;
     s32 goalScreenY;
-    struct UnkS32x8 *shotParams;
+    SkyShotParams *shotParams;
     s32 unusedY;
     s32 unusedX;
     struct Vec2 *unusedPosition;
@@ -155,14 +155,14 @@ CSkyShotObject *CSkyShotObjectManage::FireShot(Vec2 start, Vec2 goal, s32 viewDe
             shot = (CSkyShotObject *) mActors[i];
             if (shot && !shot->mEnabled) {
                 shotParams = &mShotParams[shotKind];
-                shot->RequestData(&gCurrentSkyContext->mActorDataManage, shotParams->mUnk_08, -1, 5);
+                shot->RequestData(&gCurrentSkyContext->mActorDataManage, shotParams->mActorDataId, -1, 5);
                 shot->SetAnim(1, 0);
                 shot->SetupShot();
                 shot->mFlags = shot->mFlags | SKY_ACTOR_HAS_SHADOW;
-                shot->mHitRadius = shotParams->mUnk_10;
-                shot->mSpeed = shotParams->mUnk_14;
-                shot->mSpeedChangePerCall = shotParams->mUnk_18;
-                shot->mDamage = shotParams->mUnk_1c;
+                shot->mHitRadius = shotParams->mHitRadius;
+                shot->mSpeed = shotParams->mSpeed;
+                shot->mSpeedChangePerCall = shotParams->mSpeedChangePerCall;
+                shot->mDamage = shotParams->mDamage;
                 shot->SetPosition(&start);
                 shot->mState = SKY_SHOT_STATE_FLY;
                 shot->Enable();
@@ -192,25 +192,25 @@ CSkyShotObject *CSkyShotObjectManage::FireShot(Vec2 start, Vec2 goal, s32 viewDe
 
 void CSkyShotObjectManage::SetShotParams(s32 shotKind, s32 actorDataId, s32 extraDataId, s32 hitRadius, s32 speed,
                                          s32 speedChangePerCall, s32 damage) {
-    UnkS32x8 *table;
+    SkyShotParams *table;
     CSkyContext *context;
-    UnkS32x8 *row;
+    SkyShotParams *row;
 
     table = mShotParams;
     context = gCurrentSkyContext;
     row = &table[shotKind];
-    row->mUnk_08 = actorDataId;
-    table[shotKind].mUnk_00 = 0;
+    row->mActorDataId = actorDataId;
+    table[shotKind].mUnused00 = 0;
     context->AddActorDataId(actorDataId);
-    row->mUnk_0c = extraDataId;
-    row->mUnk_04 = 0;
+    row->mExtraActorDataId = extraDataId;
+    row->mUnused04 = 0;
     if (extraDataId >= 0) {
         context->AddActorDataId(extraDataId);
     }
-    row->mUnk_10 = hitRadius;
-    row->mUnk_14 = speed;
-    row->mUnk_18 = speedChangePerCall;
-    row->mUnk_1c = damage;
+    row->mHitRadius = hitRadius;
+    row->mSpeed = speed;
+    row->mSpeedChangePerCall = speedChangePerCall;
+    row->mDamage = damage;
 }
 
 void CSkyShotObjectManage::SpawnChargeEffect(struct Vec2 position, s32 frames, s32 drawOrder) {

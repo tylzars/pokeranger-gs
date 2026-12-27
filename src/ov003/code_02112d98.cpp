@@ -212,35 +212,35 @@ void CSkyUpperFreeFlight::LoadObjFileSet(s32 index, s32 firstFileId) {
     LoadBinaryFile(&files->mPaletteFile, firstFileId + 3);
 }
 
-static inline s32 AreFilesLoaded_inline(s32 a0) {
-    return a0 == 5;
+static inline BOOL IsFileLoaded(s32 fileLoadState) {
+    return fileLoadState == 5;
 }
 
 BOOL CSkyUpperFreeFlight::AreFilesLoaded() {
-    if (!AreFilesLoaded_inline(mBgFiles[1].mCharFile.mFileLoadState)) {
+    if (!IsFileLoaded(mBgFiles[1].mCharFile.mFileLoadState)) {
         return FALSE;
     }
-    if (!AreFilesLoaded_inline(mBgFiles[1].mScreenFile.mFileLoadState)) {
+    if (!IsFileLoaded(mBgFiles[1].mScreenFile.mFileLoadState)) {
         return FALSE;
     }
-    if (!AreFilesLoaded_inline(mBgFiles[1].mPaletteFile.mFileLoadState)) {
+    if (!IsFileLoaded(mBgFiles[1].mPaletteFile.mFileLoadState)) {
         return FALSE;
     }
-    if (!AreFilesLoaded_inline(mBgFiles[0].mScreenFile.mFileLoadState)) {
+    if (!IsFileLoaded(mBgFiles[0].mScreenFile.mFileLoadState)) {
         return FALSE;
     }
 
     for (u32 i = 0; i < 3; i++) {
-        if (!AreFilesLoaded_inline(mObjFiles[i].mCharFile.mFileLoadState)) {
+        if (!IsFileLoaded(mObjFiles[i].mCharFile.mFileLoadState)) {
             return FALSE;
         }
-        if (!AreFilesLoaded_inline(mObjFiles[i].mPaletteFile.mFileLoadState)) {
+        if (!IsFileLoaded(mObjFiles[i].mPaletteFile.mFileLoadState)) {
             return FALSE;
         }
-        if (!AreFilesLoaded_inline(mObjFiles[i].mCellFile.mFileLoadState)) {
+        if (!IsFileLoaded(mObjFiles[i].mCellFile.mFileLoadState)) {
             return FALSE;
         }
-        if (!AreFilesLoaded_inline(mObjFiles[i].mAnimFile.mFileLoadState)) {
+        if (!IsFileLoaded(mObjFiles[i].mAnimFile.mFileLoadState)) {
             return FALSE;
         }
     }
