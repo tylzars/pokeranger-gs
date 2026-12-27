@@ -131,7 +131,7 @@ void func_ov026_020dc350(class CMultiPlayQuestSelectMemberScene *a0) {
     a0->mUnk_2418 = 0;
 }
 
-void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, class CMultiPlayQuestSelectMemberScene *a1) {
+void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, CMultiPlayQuestSelectMemberScene *a1) {
     func_ov026_020d20cc(a0);
     if (func_ov026_020d22b8(a1->mUnk_2420) <= 0) {
         return;
@@ -139,7 +139,7 @@ void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, class CMultiPlayQuestSel
     func_ov026_020d2118(a0, func_ov026_020d22f0(a1->mUnk_2420, a1->mUnk_23c8));
 }
 
-void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(s32 a1) {
+void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(struct Unkov026_020d20e0Z *a1) {
     if (func_02062524() != 0) {
         return;
     }
@@ -174,23 +174,16 @@ void CMultiPlayQuestSelectMemberScene::func_v30() {
 
 void CMultiPlayQuestSelectMemberScene::func_v31() {}
 
-struct Unkov026_020d22f0 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02[0x4];
-};
-
 void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
-    s32 a0 = (s32) this;
-    struct Unkov026_020d22f0 *v1;
+    struct Unkov026_020d20e0Z *v1;
     u8 sp14[56];
 
-    ((UnkStruct_02016094 *) (a0 + 0x10))->func_020168ac(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
-    if (a2 < func_ov026_020d22b8((struct Unkov026_020d20e0Z *) (a0 + 0x2420))) {
-        v1 = (struct Unkov026_020d22f0 *) func_ov026_020d22f0((struct Unkov026_020d20e0Z *) (a0 + 0x2420), a2);
+    mUnk_10.func_020168ac(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
+    if (a2 < func_ov026_020d22b8(mUnk_2420)) {
+        v1 = func_ov026_020d22f0(mUnk_2420, a2);
         func_ov026_020dbc54(func_02062760(v1->mUnk_01), a1);
         OS_SPrintf((char *) sp14, (const char *) "%s", v1->mUnk_02);
-        ((UnkStruct_02016094 *) (a0 + 0x10))->func_02016750(0, 0xa, sp14, 3, (a1 << 4) + 1, 1, 0, 0);
+        mUnk_10.func_02016750(0, 0xa, sp14, 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
     func_ov026_020dbc54(8, a1);

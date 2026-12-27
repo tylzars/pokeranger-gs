@@ -635,7 +635,7 @@ void CCommuScene::func_0204601c() {
                 func_02046a30();
                 return;
             }
-            func_ov026_020dc368(&sp0, (CMultiPlayQuestSelectMemberScene *) v16);
+            func_ov026_020dc368(&sp0, (class CMultiPlayQuestSelectMemberScene *) v16);
             v17 = data_020b99f8;
             v18 = v17->func_v33();
             MIi_CpuClearFast(0, v18, 0x68);

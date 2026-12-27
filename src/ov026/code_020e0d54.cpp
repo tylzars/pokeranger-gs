@@ -164,19 +164,11 @@ void CMultiPlayQuestResultScene::func_ov026_020e101c(s32 a1) {
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e1034(s32 a1) {
-    ((Unkov026_020de398 *) &mUnk_2484)->func_ov026_020de398(a1);
+    mUnk_2484.func_ov026_020de398(a1);
 }
 
-struct Unkov026_020e1048Z {
-    /* 00 */ s32 pad_00[16];
-};
-
-struct Unkov026_020e1048Y {
-    /* 00 */ struct Unkov026_020e1048Z mUnk_00;
-};
-
-void func_ov026_020e1048(s32 a0, struct Unkov026_020e1048Y a1) {
-    ((Unkov026_020de35cY *) (a0 + 0x2484))->func_ov026_020de35c(*(Unkov026_020de35cX *) &a1);
+void func_ov026_020e1048(CMultiPlayQuestResultScene *a0, struct Unkov026_020de35cX a1) {
+    a0->mUnk_2484.func_ov026_020de35c(a1);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {

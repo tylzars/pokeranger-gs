@@ -303,7 +303,7 @@ void func_ov026_020d204c(u8 *a0) {
     MI_CpuFill8(a0, 0, 0x20);
 }
 
-s32 func_ov026_020d2060(struct Unkov003_020fc6b8B **a0) {
+s32 func_ov026_020d2060(s32 *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 8; v1++) {
@@ -392,14 +392,14 @@ void func_ov026_020d21c8(struct Unkov026_020d20e0Z *a0) {
     } while (v2 < 0xe);
 }
 
-s32 func_ov026_020d21f0(struct Unkov026_020d20e0Z *a0, s32 a1) {
+s32 func_ov026_020d21f0(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1) {
     struct Unkov026_020d20e0Z *v2;
     s32 v3;
     u32 i;
     struct Unkov026_020d20e0Z *v1;
 
     v3 = 0;
-    v2 = (struct Unkov026_020d20e0Z *) a1;
+    v2 = a1;
     i = 0;
     v1 = a0;
     do {
@@ -486,7 +486,7 @@ s32 func_ov026_020d2350(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z
     return -1;
 }
 
-void func_ov026_020d2390(Unkov026_020d20e0Z *a0, s32 a1) {
+void func_ov026_020d2390(struct Unkov026_020d20e0Z *a0, s32 a1) {
     struct Unkov026_020d20e0Z *v1 = a0;
 
     if (a1 < 0) {

@@ -3,7 +3,6 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unkov003_020fc6b8B;
 struct Unkov026_020d1cd4Z;
 struct Unkov026_020d1e50Z;
 struct Unkov026_020d20e0Z;
@@ -34,7 +33,7 @@ s32 func_ov026_020d1ff0(struct Unk020031ac *a0);
 void func_ov026_020d201c(s32 *a0);
 u8 *func_ov026_020d2038(u8 *a0);
 void func_ov026_020d204c(u8 *a0);
-s32 func_ov026_020d2060(struct Unkov003_020fc6b8B **a0);
+s32 func_ov026_020d2060(s32 *a0);
 s32 func_ov026_020d2088(s32 *a0, s32 a1);
 void func_ov026_020d20a4(s32 *a0, s32 a1);
 struct Unkov026_020d20e0Z *func_ov026_020d20cc(struct Unkov026_020d20e0Z *a0);
@@ -43,9 +42,9 @@ void func_ov026_020d2118(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0
 s32 func_ov026_020d2158(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1);
 s32 func_ov026_020d21b4(struct Unkov026_020d20e0Z *a0);
 void func_ov026_020d21c8(struct Unkov026_020d20e0Z *a0);
-s32 func_ov026_020d21f0(struct Unkov026_020d20e0Z *a0, s32 a1);
+s32 func_ov026_020d21f0(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1);
 s32 func_ov026_020d22b8(struct Unkov026_020d20e0Z *a0);
 struct Unkov026_020d20e0Z *func_ov026_020d22f0(struct Unkov026_020d20e0Z *a0, s32 a1);
 s32 func_ov026_020d2310(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1);
 s32 func_ov026_020d2350(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1);
-void func_ov026_020d2390(Unkov026_020d20e0Z *a0, s32 a1);
+void func_ov026_020d2390(struct Unkov026_020d20e0Z *a0, s32 a1);

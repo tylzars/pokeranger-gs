@@ -375,16 +375,11 @@ void CMultiPlayQuestStartScene::func_v24() {
 
 extern s32 data_ov026_020e69c4[];
 
-struct Unkov026_020ddbb4C {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
 void CMultiPlayQuestStartScene::func_v3() {
     CMultiPlayQuestStartScene *a0 = this;
     class CRenderer *v1;
     s32 v2;
-    struct Unkov026_020ddbb4C **v3;
+    CActor *v3;
 
     a0->CMultiPlayMenuScene::func_v3();
     G3X_Reset();
@@ -392,9 +387,9 @@ void CMultiPlayQuestStartScene::func_v3() {
     v1->func_0200ce88();
     v1->func_0200cf88();
     for (v2 = 0; v2 < 4; v2++) {
-        v3 = (struct Unkov026_020ddbb4C **) a0->mUnk_2478[v2];
+        v3 = a0->mUnk_2478[v2];
         if (v3) {
-            (*v3)->mUnk_0c(v3);
+            v3->func_v3();
         }
     }
     v1->func_0200cef8();

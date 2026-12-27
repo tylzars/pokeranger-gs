@@ -465,6 +465,7 @@ public:
     void func_ov026_020dbaac();
     void func_ov026_020dc6d0(s32 a1);
     void func_ov026_020dcaec();
+    void func_ov026_020dc3b0(struct Unkov026_020d20e0Z *a1);
 
     /* 2414 */ s32 mUnk_2414;
     /* 2418 */ s32 mUnk_2418;
@@ -567,6 +568,10 @@ public:
     /* 248c */ s32 mUnk_248c;
 };
 
+struct Unkov026_020de35cX {
+    struct Unk020031ac mUnk_00[8];
+};
+
 class CMultiPlayCaptureInfo {
 public:
     void func_ov026_020debf0();
@@ -582,6 +587,8 @@ public:
     virtual ~CMultiPlayCaptureInfo();
     void func_ov026_020de3d0();
     void func_ov026_020de358();
+    void func_ov026_020de35c(struct Unkov026_020de35cX a1);
+    void func_ov026_020de398(s32 a1);
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ class UnkStruct_020aa770 *mUnk_08;
@@ -589,7 +596,7 @@ public:
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk020031ac mUnk_1c[8];
+    /* 1c */ struct Unkov026_020de35cX mUnk_1c;
     /* 5c */ struct Unk020031ac mUnk_5c;
     /* 64 */ s32 mUnk_64;
     /* 68 */ struct UnkStruct_0200ab40 *mUnk_68[9];
@@ -798,11 +805,12 @@ public:
     struct Unk020031ac *func_ov026_020e2d64();
     s32 func_ov026_020e2da8();
     void func_ov026_020e2d60();
+    void func_ov026_020e2d6c(struct Unkov026_020de35cX a1);
 
     /* 004 */ UnkStruct_02016094 *mUnk_04;
     /* 008 */ class UnkStruct_020aa770 *mUnk_08;
     /* 00c */ struct Unk0201b440 mUnk_0c;
-    /* 020 */ struct Unk020031ac mUnk_20[8];
+    /* 020 */ struct Unkov026_020de35cX mUnk_20;
     /* 060 */ s32 mUnk_60[3];
     /* 06c */ s32 mUnk_6c;
     /* 070 */ struct UnkStruct_0200ab40 *mUnk_70[8];
@@ -843,7 +851,7 @@ public:
     void func_ov026_020e5afc(s32 a1);
     void func_ov026_020e5458(s32 a1);
     void func_ov026_020e3774(s32 a1, s32 a2);
-    s32 func_ov026_020e37c0(struct Unkov026_020e2d6cX a1);
+    s32 func_ov026_020e37c0(struct Unkov026_020de35cX a1);
     void func_ov026_020e38c4(s32 a1);
     void func_ov026_020e3d54();
     void func_ov026_020e3e88();
