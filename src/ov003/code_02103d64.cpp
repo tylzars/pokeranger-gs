@@ -326,8 +326,8 @@ s32 func_ov003_02104340(UnkS32x9 *a0) {
 
 s32 func_ov003_02104418(void) {
     CSkyContext *v1 = data_ov003_02123148;
-    Unk020031acB b0(*(Unk020031ac *) &v1->mUnk_18.mUnk_698);
-    Unk020031acB b1(*(Unk020031ac *) &v1->mUnk_18.mUnk_6a0);
+    Unk020031acB b0(v1->mUnk_18.mUnk_698);
+    Unk020031acB b1(v1->mUnk_18.mUnk_6a0);
 
     v1->mUnk_18.func_ov003_0210cff4(b0, b1, -0x3c);
     return 0;
@@ -503,8 +503,8 @@ s32 func_ov003_02104840(Unk020031ac *a0) {
     w0.mUnk_04 = a0->mUnk_04 << 0xc;
     struct Unk020031ac w1 = w0;
     v3 = data_ov003_02123148;
-    v3->mUnk_18.mUnk_698 = w1.mUnk_00;
-    v3->mUnk_18.mUnk_69c = w1.mUnk_04;
+    v3->mUnk_18.mUnk_698.mUnk_00 = w1.mUnk_00;
+    v3->mUnk_18.mUnk_698.mUnk_04 = w1.mUnk_04;
     return 0;
 }
 
@@ -517,8 +517,8 @@ s32 func_ov003_02104884(Unk020031ac *a0) {
     w0.mUnk_04 = a0->mUnk_04 << 0xc;
     struct Unk020031ac w1 = w0;
     v3 = data_ov003_02123148;
-    v3->mUnk_18.mUnk_6a0 = w1.mUnk_00;
-    v3->mUnk_18.mUnk_6a4 = w1.mUnk_04;
+    v3->mUnk_18.mUnk_6a0.mUnk_00 = w1.mUnk_00;
+    v3->mUnk_18.mUnk_6a0.mUnk_04 = w1.mUnk_04;
     return 0;
 }
 

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200fbcc.h"
@@ -160,10 +161,8 @@ public:
     /* 2b8 */ s32 mUnk_2b8;
     /* 2bc */ class CSkyEnemyObject *mUnk_2bc;
     /* 2c0 */ CActorIcon mUnk_2c0;
-    /* 698 */ s32 mUnk_698;
-    /* 69c */ s32 mUnk_69c;
-    /* 6a0 */ s32 mUnk_6a0;
-    /* 6a4 */ s32 mUnk_6a4;
+    /* 698 */ Unk020031acB mUnk_698;
+    /* 6a0 */ Unk020031acB mUnk_6a0;
     /* 6a8 */ s32 mUnk_6a8;
     /* 6ac */ s32 mUnk_6ac;
     /* 6b0 */ s32 mUnk_6b0;

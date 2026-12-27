@@ -146,15 +146,15 @@ void CSkyCaptureAfterState::Proc(CSkyContext *param_1, s32 a2) {
             data_020bd31c->func_0205a3a4(2);
             ctx->mUnk_222c = 0xf3;
         case 1: {
-            Unk020031acB pos(*(Unk020031ac *) &ctx->mUnk_18.mUnk_698);
-            Unk020031acB vel(*(Unk020031ac *) &ctx->mUnk_18.mUnk_6a0);
+            Unk020031acB pos(ctx->mUnk_18.mUnk_698);
+            Unk020031acB vel(ctx->mUnk_18.mUnk_6a0);
             CSkyUpper *upper = &ctx->mUnk_df4;
             if (ctx->mUnk_2250 == 0) {
                 pos.mUnk_00 = 0x80000;
                 pos.mUnk_04 = 0x78000;
                 upper->func_ov003_02112b74(1);
             } else {
-                *(Unk020031ac *) &pos = *(Unk020031ac *) &ctx->mUnk_18.mUnk_698;
+                *(Unk020031ac *) &pos = ctx->mUnk_18.mUnk_698;
                 if (ctx->mUnk_2330 != 0) {
                     upper->func_ov003_02112b74(3);
                 } else {

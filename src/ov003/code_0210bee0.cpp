@@ -78,8 +78,8 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CSkyPlayer::CSkyPlayer()
-    : mUnk_258(0), mUnk_25c(0), mUnk_262(0), mUnk_264(0xc000), mUnk_2a4(0), mUnk_2a8(0), mUnk_2bc(0), mUnk_698(0x80000),
-      mUnk_69c(0x78000), mUnk_6a0(0x80000), mUnk_6a4(0xc0000), mUnk_6ac(0), mUnk_898(0), mUnk_89c(0), mUnk_8a4(-1),
+    : mUnk_258(0), mUnk_25c(0), mUnk_262(0), mUnk_264(0xc000), mUnk_2a4(0), mUnk_2a8(0), mUnk_2bc(0), mUnk_698(0x80000, 0x78000),
+      mUnk_6a0(0x80000, 0xc0000), mUnk_6ac(0), mUnk_898(0), mUnk_89c(0), mUnk_8a4(-1),
       mUnk_b3c(this) {
     mUnk_27c = 0;
     mUnk_148.mUnk_8a = 1;
@@ -697,10 +697,10 @@ void CSkyPlayer::func_ov003_0210cff4(Unk020031acB a1, Unk020031acB a2, s32 a3) {
         mUnk_2a4 = 0;
         mUnk_270 = mUnk_214;
     }
-    mUnk_698 = a1.mUnk_00;
-    mUnk_69c = a1.mUnk_04;
-    mUnk_6a0 = a2.mUnk_00;
-    mUnk_6a4 = a2.mUnk_04;
+    mUnk_698.mUnk_00 = a1.mUnk_00;
+    mUnk_698.mUnk_04 = a1.mUnk_04;
+    mUnk_6a0.mUnk_00 = a2.mUnk_00;
+    mUnk_6a0.mUnk_04 = a2.mUnk_04;
     mUnk_258 = 2;
 }
 
@@ -736,10 +736,10 @@ s32 CSkyPlayer::func_ov003_0210d054() {
         mUnk_2a4 = 0;
         v1 = 1;
     }
-    v9 = mUnk_698;
-    sp0.mUnk_00 = v9 + mUnk_2a4 * (mUnk_6a0 - v9) / v5;
-    v10 = mUnk_69c;
-    sp0.mUnk_04 = v10 + mUnk_2a4 * (mUnk_6a4 - v10) / v5;
+    v9 = mUnk_698.mUnk_00;
+    sp0.mUnk_00 = v9 + mUnk_2a4 * (mUnk_6a0.mUnk_00 - v9) / v5;
+    v10 = mUnk_698.mUnk_04;
+    sp0.mUnk_04 = v10 + mUnk_2a4 * (mUnk_6a0.mUnk_04 - v10) / v5;
     func_v10(&sp0);
     v11 = mUnk_270;
     v12 = v11 + (0x3000 - v11) * mUnk_2a4 / v5;

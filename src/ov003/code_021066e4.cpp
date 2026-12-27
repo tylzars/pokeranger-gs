@@ -293,7 +293,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
                 CSkyPlayer *q = &a->mUnk_18;
 
                 Unk020031acB v(*q->func_v11());
-                Unk020031acB w(*(Unk020031ac *) &q->mUnk_6a0);
+                Unk020031acB w(q->mUnk_6a0);
 
                 q->func_ov003_0210cff4(v, w, 30);
                 data_ov003_02122cd8->func_ov003_021009ec(0x2aaa, 60);
