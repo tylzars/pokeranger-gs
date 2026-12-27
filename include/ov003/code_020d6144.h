@@ -4,6 +4,5 @@
 #include "types.h"
 
 class CCaptureUpperNormalScreen;
-struct Unk02009064;
-struct UnkStruct_0200ab40;
-
+struct LoadedMessageFile;
+struct ObjFiles;

@@ -80,54 +80,54 @@ void UnkStruct_020601cc::func_02060bfc() {
 }
 
 void UnkStruct_020601cc::func_02060d7c() {
-    mUnk_00->func_02016750(1, 0, data_020aa770.func_0200918c(0x10000e4, 3), 0, 1, 3, 0, 0);
-    mUnk_00->func_02016750(1, 2, data_020aa770.func_0200918c(0x10000e4, 4), 0, 1, 3, 0, 0);
-    mUnk_00->func_02016750(1, 4, data_020aa770.func_0200918c(0x10000e4, 2), 0, 1, 3, 0, 0);
+    mUnk_00->func_02016750(1, 0, gMessageFiles.GetMessage(0x10000e4, 3), 0, 1, 3, 0, 0);
+    mUnk_00->func_02016750(1, 2, gMessageFiles.GetMessage(0x10000e4, 4), 0, 1, 3, 0, 0);
+    mUnk_00->func_02016750(1, 4, gMessageFiles.GetMessage(0x10000e4, 2), 0, 1, 3, 0, 0);
 }
 
 void UnkStruct_020601cc::func_02060e54() {
-    class UnkStruct_020aa770 *v1;
+    class MessageFiles *v1;
     s32 v2;
     char b20[4];
 
-    v1 = &data_020aa770;
+    v1 = &gMessageFiles;
     if (mUnk_30 > 1) {
-        mUnk_00->func_02016750(1, 1, v1->func_0200918c(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1, 0);
+        mUnk_00->func_02016750(1, 1, v1->GetMessage(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 2) {
-        mUnk_00->func_02016750(1, 3, v1->func_0200918c(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1, 0);
+        mUnk_00->func_02016750(1, 3, v1->GetMessage(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 2) {
-        mUnk_00->func_02016750(1, 5, v1->func_0200918c(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1, 0);
+        mUnk_00->func_02016750(1, 5, v1->GetMessage(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 0) {
-        mUnk_00->func_02016750(1, 6, v1->func_0200918c(0x100010c, mUnk_18), 0x22, 2, 1, 1, 1);
+        mUnk_00->func_02016750(1, 6, v1->GetMessage(0x100010c, mUnk_18), 0x22, 2, 1, 1, 1);
     }
     v2 = func_02060aa8(mUnk_14);
     if (mUnk_14 >= 0x1f4) {
         v2 = data_020bd32c.func_0205e3d8() + 1;
         if (v2 == 0xdf) {
             v2 = 1;
-            mUnk_00->func_02016750(v2, 7, v1->func_0200918c(0x10000e4, 0x10), 0xe, 0, 7, 0, 0);
+            mUnk_00->func_02016750(v2, 7, v1->GetMessage(0x10000e4, 0x10), 0xe, 0, 7, 0, 0);
         } else {
-            mUnk_00->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 8), 0xe, 0, 7, 0, 0);
+            mUnk_00->func_02016750(1, 7, v1->GetMessage(0x10000e4, 8), 0xe, 0, 7, 0, 0);
         }
     } else if (v2 <= 0x12d) {
-        mUnk_00->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 5), 0xe, 0, 7, 0, 0);
+        mUnk_00->func_02016750(1, 7, v1->GetMessage(0x10000e4, 5), 0xe, 0, 7, 0, 0);
     } else {
         v2 -= 0x12d;
-        mUnk_00->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 7), 0xe, 0, 7, 0, 0);
+        mUnk_00->func_02016750(1, 7, v1->GetMessage(0x10000e4, 7), 0xe, 0, 7, 0, 0);
     }
     OS_SPrintf(b20, sScoreFormat, v2);
     mUnk_00->func_02016750(1, 7, b20, 0x1b, 0, 7, 0, 0);
     if (mUnk_14 >= 0x1f4) {
-        mUnk_00->func_02016750(1, 0xa, v1->func_0200918c(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
+        mUnk_00->func_02016750(1, 0xa, v1->GetMessage(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
         return;
     }
     if (mUnk_30 <= 2) {
         return;
     }
-    mUnk_00->func_02016750(1, 0xa, v1->func_0200918c(0x100003d, mUnk_18), 4, 1, 0xb, 0, 0);
+    mUnk_00->func_02016750(1, 0xa, v1->GetMessage(0x100003d, mUnk_18), 4, 1, 0xb, 0, 0);
 }
 
 void UnkStruct_020601cc::func_02061200() {
@@ -156,49 +156,49 @@ void func_020612e0(UnkStruct_0206149c *a0, UnkStruct_02016094 *a1) {
 }
 
 void func_020612e8(UnkStruct_0206149c *a0) {
-    UnkStruct_02009e34 b32;
-    struct Unk02009e6c b4;
+    BgControl b32;
+    struct BgControlParams b4;
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    b32.func_02009e64(4);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 0;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(5);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 1;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(6);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 3;
-    b4.mUnk_08 = 2;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(7);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 4;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    b32.SetBg(4);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 0;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(5);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 1;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(6);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 3;
+    b4.mScreenBase = 2;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(7);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 4;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1d);
 }
 

@@ -89,7 +89,7 @@ void CDoubleScreenContext::func_ov025_020d06a0() {
     (*(s32 *) &data_ov025_020d2b00) = v2;
     if (mUnk_3d8 > 0) {
         do {
-            data_020aa770.func_020091b0(mUnk_3b8[v2]);
+            gMessageFiles.Unload(mUnk_3b8[v2]);
             v2++;
         } while (v2 < mUnk_3d8);
     }

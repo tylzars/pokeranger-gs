@@ -53,7 +53,7 @@ public:
     void func_020472ec();
 
     /* 010 */ s32 mUnk_10;
-    /* 014 */ UnkStruct_0200ab40 mUnk_14[2];
+    /* 014 */ ObjFiles mUnk_14[2];
     /* 104 */ struct CG2DCell mUnk_104[4];
     /* 324 */ u8 pad_324[0xc];
     /* 330 */ s32 mUnk_330;

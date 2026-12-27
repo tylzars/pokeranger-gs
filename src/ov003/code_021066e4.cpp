@@ -210,12 +210,12 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     for (u32 m = 0; m < 2; m++) {
         mUnk_270[m] = 0;
     }
-    struct Unk02009064 *n = data_020aa770.func_0200910c(0x100010c);
-    if (n->func_0200937c() == 0) {
+    struct LoadedMessageFile *n = gMessageFiles.FindOrLoad(0x100010c);
+    if (n->TryFinishLoad() == 0) {
         mUnk_270[0] = n;
     }
-    n = data_020aa770.func_0200910c(0x1000000);
-    if (n->func_0200937c() == 0) {
+    n = gMessageFiles.FindOrLoad(0x1000000);
+    if (n->TryFinishLoad() == 0) {
         mUnk_270[1] = n;
     }
     mUnk_2c.func_ov003_02115c60(o);
@@ -237,7 +237,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
     CSkyObjMessage *p;
 
     for (u32 i = 0; i < 2; i++) {
-        if (mUnk_270[i] != NULL && mUnk_270[i]->func_0200937c() == TRUE) {
+        if (mUnk_270[i] != NULL && mUnk_270[i]->TryFinishLoad() == TRUE) {
             mUnk_270[i] = NULL;
         }
     }
@@ -472,40 +472,40 @@ void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {
 void CSkyCaptureBeforeState::func_ov003_021075b4() {
     struct Unkov003_02126550 *v1 = &data_ov003_02126550;
     s32 v2;
-    UnkStruct_020aa770 *v3;
+    MessageFiles *v3;
     const char *v4;
     const char *v5;
     const char *v6;
     char b12[128];
 
     v2 = data_020bd37c.func_0205f25c(v1->mUnk_14[0].mUnk_08[0].mUnk_04)->mUnk_2e;
-    v3 = &data_020aa770;
-    v4 = v3->func_0200918c(0x1000000, v1->mUnk_08);
+    v3 = &gMessageFiles;
+    v4 = v3->GetMessage(0x1000000, v1->mUnk_08);
     if (v1->mUnk_14[0].mUnk_00 > 1) {
         if (v1->mUnk_08 == 1) {
-            v4 = v3->func_0200918c(0x1000000, 0x12);
+            v4 = v3->GetMessage(0x1000000, 0x12);
         }
         if (v1->mUnk_08 == 2) {
-            v4 = v3->func_0200918c(0x1000000, 0x13);
+            v4 = v3->GetMessage(0x1000000, 0x13);
         }
     }
-    v5 = v3->func_0200918c(0x100010c, v2);
+    v5 = v3->GetMessage(0x100010c, v2);
     if (v1->mUnk_14[0].mUnk_00 > 1) {
-        v5 = v3->func_0200918c(0x100010c, 0x1f0);
+        v5 = v3->GetMessage(0x100010c, 0x1f0);
     }
     switch (data_020bd32c.func_0205eb40()) {
         case 1:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, "%s%s%s%s%s", v4, " ", v5, " ", v3->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(b12, "%s%s%s%s%s", v4, " ", v5, " ", v3->GetMessage(0x1000000, 0x10));
             } else {
-                OS_SPrintf(b12, "%s%s%s%s%s", v4, " ", v5, " ", v3->func_0200918c(0x1000000, 0xf));
+                OS_SPrintf(b12, "%s%s%s%s%s", v4, " ", v5, " ", v3->GetMessage(0x1000000, 0xf));
             }
             break;
         case 2:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->GetMessage(0x1000000, 0x10));
             } else {
-                v6 = v3->func_0200918c(0x1000000, 0xf);
+                v6 = v3->GetMessage(0x1000000, 0xf);
                 if (v1->mUnk_08 == 10 || v1->mUnk_08 == 11) {
                     OS_SPrintf(b12, "%s%s%s%s%s", v5, ", ", v4, " ", v6);
                 } else {
@@ -515,25 +515,25 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
             break;
         case 3:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->GetMessage(0x1000000, 0x10));
             } else {
-                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->func_0200918c(0x1000000, 0xf));
+                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->GetMessage(0x1000000, 0xf));
             }
             break;
         case 4:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0x10), " ", v5, " ", v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->GetMessage(0x1000000, 0x10), " ", v5, " ", v4);
             } else {
-                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0xf), " ", v5, " ", v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->GetMessage(0x1000000, 0xf), " ", v5, " ", v4);
             }
             break;
         case 5:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0x10), " ", v5, " ", v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->GetMessage(0x1000000, 0x10), " ", v5, " ", v4);
             } else if (v1->mUnk_08 == 10 || v1->mUnk_08 == 11) {
-                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0xf), " ", v5, ", ", v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->GetMessage(0x1000000, 0xf), " ", v5, ", ", v4);
             } else {
-                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0xf), " ", v5, " ", v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->GetMessage(0x1000000, 0xf), " ", v5, " ", v4);
             }
             break;
     }
@@ -563,7 +563,7 @@ s32 CSkyCaptureBeforeState::func_ov003_02107998() {
 }
 
 void CSkyCaptureBeforeState::func_v5(CSkyContext *a1) {
-    data_020aa770.func_020091b0(0x1000000);
+    gMessageFiles.Unload(0x1000000);
     CActorManage::func_02012868();
     mUnk_2c.func_ov003_02115c50();
 }

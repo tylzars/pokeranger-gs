@@ -39,31 +39,31 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
 
     oamCount = 0;
     ClearDrawResults();
-    if (mUnk_00 != NULL) {
+    if (mFiles != NULL) {
         struct Unk020031ac pos = *position;
 
         MTX_Identity22_(&affineMtx);
         isAffine = FALSE;
         isDoubleSize = FALSE;
-        scaleX = mUnk_70;
-        scaleY = mUnk_74;
-        angle = mUnk_78;
-        switch (mUnk_04) {
-            case 1:
-                cellIndex = mUnk_08;
+        scaleX = mScaleX;
+        scaleY = mScaleY;
+        angle = mAngle;
+        switch (mSourceKind) {
+            case CELL_SOURCE_CELL:
+                cellIndex = mSourceIndex;
                 break;
-            case 2:
-                cellIndex = **mUnk_10;
-                switch (mUnk_2c->mUnk_04 & 0xff) {
+            case CELL_SOURCE_ANIM:
+                cellIndex = **mAnimFrame;
+                switch (mAnimSequence->mAnimType & 0xff) {
                     case 0:
                         break;
                     case 1:
-                        scaleX = MUL_FIXED12_ROUNDED(scaleX, mUnk_50);
-                        scaleY = MUL_FIXED12_ROUNDED(scaleY, mUnk_54);
-                        angle += mUnk_5c;
+                        scaleX = MUL_FIXED12_ROUNDED(scaleX, mAnimScaleX);
+                        scaleY = MUL_FIXED12_ROUNDED(scaleY, mAnimScaleY);
+                        angle += mAnimRotZ;
                     case 2:
-                        pos.mUnk_00 += mUnk_58 << 12;
-                        pos.mUnk_04 += mUnk_5a << 12;
+                        pos.mUnk_00 += mAnimTransX << 12;
+                        pos.mUnk_04 += mAnimTransY << 12;
                         break;
                 }
                 break;
@@ -82,8 +82,8 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
         }
         if (isAffine != 0) {
             oam = &buffer->mOam[oamIndex];
-            oamCount = mUnk_00->func_0200af00(vramMode, cellIndex, oam, oamLimit - oamIndex, &pos, &cellMtx,
-                                              affineIndex, isDoubleSize, mUnk_7c, mUnk_80, mUnk_84);
+            oamCount = mFiles->MakeAffineCellOams(vramMode, cellIndex, oam, oamLimit - oamIndex, &pos, &cellMtx,
+                                                  affineIndex, isDoubleSize, mPaletteNumber, mPriority, mUnk_84);
             affine = &((struct OamAffineEntry *) buffer)[affineIndex];
             affine->mElement0 = affineMtx._[0] >> 4;
             affine->mElement1 = affineMtx._[1] >> 4;
@@ -91,11 +91,11 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
             affine->mElement3 = affineMtx._[3] >> 4;
         } else {
             oam = &buffer->mOam[oamIndex];
-            oamCount =
-                mUnk_00->func_0200ad34(vramMode, cellIndex, oam, oamLimit - oamIndex, &pos, mUnk_7c, mUnk_80, mUnk_84);
+            oamCount = mFiles->MakeCellOams(vramMode, cellIndex, oam, oamLimit - oamIndex, &pos, mPaletteNumber,
+                                            mPriority, mUnk_84);
         }
-        mUnk_6b = isAffine != 0;
-        mUnk_6a = oamCount;
+        mDrawnAffineCount = isAffine != 0;
+        mDrawnOamCount = oamCount;
         tileCount = 0;
         for (i = 0; i < oamCount; i++, oam++) {
             switch (oam->mUnk_00_14) {
@@ -137,54 +137,54 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
         if (isDoubleSize != 0) {
             tileCount <<= 2;
         }
-        mUnk_68 = tileCount;
+        mDrawnTileCount = tileCount;
     }
     return oamCount;
 }
 
 BOOL CG2DCell::SetCell(s32 cellIndex) {
-    mUnk_04 = 1;
-    mUnk_08 = cellIndex;
+    mSourceKind = CELL_SOURCE_CELL;
+    mSourceIndex = cellIndex;
     return TRUE;
 }
 
 BOOL CG2DCell::SetAnimation(s32 seqIndex, s32 speed, s32 playMode) {
-    struct UnkStruct_0200ab40 *files;
+    struct ObjFiles *files;
 
-    mUnk_04 = 2;
-    mUnk_08 = seqIndex;
-    files = mUnk_00;
-    NNS_G2dInitCellAnimation((struct NNSG2dCellAnimation *) &mUnk_10,
-                             NNS_G2dGetAnimSequenceByIdx(files->mUnk_54.mUnk_18, (u16) seqIndex),
-                             files->mUnk_38.mUnk_18);
+    mSourceKind = CELL_SOURCE_ANIM;
+    mSourceIndex = seqIndex;
+    files = mFiles;
+    NNS_G2dInitCellAnimation((struct NNSG2dCellAnimation *) &mAnimFrame,
+                             NNS_G2dGetAnimSequenceByIdx(files->mAnimFile.mAnimBank, (u16) seqIndex),
+                             files->mCellFile.mCellBank);
     if (speed >= 0) {
-        mUnk_18 = 0;
-        mUnk_6c = speed;
+        mAnimReverse = 0;
+        mAnimSpeed = speed;
     } else {
-        mUnk_18 = 1;
-        mUnk_6c = -speed;
+        mAnimReverse = 1;
+        mAnimSpeed = -speed;
     }
-    mUnk_28 = playMode;
+    mAnimPlayMode = playMode;
     return TRUE;
 }
 
 BOOL CG2DCell::ClearCell() {
-    mUnk_04 = 0;
+    mSourceKind = CELL_SOURCE_NONE;
     return TRUE;
 }
 
 void CG2DCell::ClearDrawResults() {
-    mUnk_6b = 0;
-    mUnk_68 = 0;
-    mUnk_6a = 0;
+    mDrawnAffineCount = 0;
+    mDrawnTileCount = 0;
+    mDrawnOamCount = 0;
 }
 
 s32 DrawOamsToOamBuffer(void *cell, s32 vramMode, struct OamBuffer *buffer, void *position) {
     s32 oamCount;
 
     oamCount = ((CG2DCell *) cell)
-                   ->func_0200b300(vramMode, buffer->mOam, buffer->mOamCount, 0x80 - buffer->mReservedOamCount,
-                                   (struct Unk020031ac *) position);
+                   ->DrawOams(vramMode, buffer->mOam, buffer->mOamCount, 0x80 - buffer->mReservedOamCount,
+                              (struct Unk020031ac *) position);
     buffer->AddOamCount(oamCount);
     return oamCount;
 }
@@ -196,7 +196,7 @@ s32 CG2DCell::DrawToOamBuffer(s32 vramMode, struct OamBuffer *buffer, void *posi
     oamCount = DrawTransformedOams(vramMode, buffer, buffer->mOamCount, 0x80 - buffer->mReservedOamCount,
                                    (struct Unk020031ac *) position, buffer->mAffineCount);
     buffer->AddOamCount(oamCount);
-    affineCount = mUnk_6b;
+    affineCount = mDrawnAffineCount;
     if (affineCount != 0) {
         buffer->AddAffineCount(affineCount);
     }
@@ -260,7 +260,7 @@ void OamBuffer::Upload() {
     if (mIsDirty == 0) {
         return;
     }
-    func_020098a0(mScreen, this, 0, 0x400);
+    UploadOam(mScreen, this, 0, 0x400);
     mIsDirty = FALSE;
 }
 

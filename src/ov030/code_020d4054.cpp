@@ -190,35 +190,35 @@ void CSignMemoOverwriteState::func_v11(CSignMemoContext *a1) {
 }
 
 void CSignMemoOverwriteState::func_v16() {
-    struct Unk0200a910 b0;
-    b0.mUnk_00 = 1;
-    b0.func_0200a8b8(&b0.mUnk_20, 0x259c, 0);
+    struct BgFiles b0;
+    b0.mBg = 1;
+    b0.LoadFile(&b0.mScreenFile, 0x259c, 0);
     DC_StoreAll();
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200a8f0();
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UnloadScreenFile();
 }
 
 void CSignMemoOverwriteState::func_v17() {
-    UnkStruct_020aa770 *v1;
+    MessageFiles *v1;
     CBGText *v3;
     const void *v5;
     const void *v7;
     const void *v9;
 
-    v1 = &data_020aa770;
+    v1 = &gMessageFiles;
     gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     v3 = new CBGText();
     v3->SetupBg(2, 6, 3);
     v3->InitBoxes(1);
     v3->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
-    v5 = v1->func_0200918c(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac((*&data_ov030_020d5e30).mUnk_9c));
+    v5 = v1->GetMessage(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac((*&data_ov030_020d5e30).mUnk_9c));
     v3->PrintText(0, 0x80, 0, 1, v5, 1);
     v3->InitBox(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, 0x1000115, 0);
-    v7 = v1->func_0200918c(0x1000104, 0x27);
+    v7 = v1->GetMessage(0x1000104, 0x27);
     v3->PrintText(0, 0x40, 2, 1, v7, 1);
     v3->InitBox(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, 0x1000115, 0);
-    v9 = v1->func_0200918c(0x1000104, 0x2a);
+    v9 = v1->GetMessage(0x1000104, 0x2a);
     v3->PrintText(0, 0x40, 2, 1, v9, 1);
     delete v3;
 }

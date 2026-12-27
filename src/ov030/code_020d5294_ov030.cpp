@@ -39,24 +39,24 @@ void CSignMemoWindow::func_ov030_020d5294(s32 a1, s32 a2, s32 a3) {
     v2 = data_020bd37c.func_0205f25c(v1);
     mUnk_c3c = a3;
     v3 = (v2->mUnk_3c << 2) + 0xe79;
-    func_0200b0dc(&mUnk_cd4.mUnk_54, v3);
-    func_0200b0dc(&mUnk_cd4.mUnk_38, v3 + 1);
-    func_0200b0dc(&mUnk_cd4, v3 + 2);
-    func_0200b0dc(&mUnk_cd4.mUnk_1c, v3 + 3);
+    LoadBinaryFile(&mUnk_cd4.mAnimFile, v3);
+    LoadBinaryFile(&mUnk_cd4.mCellFile, v3 + 1);
+    LoadBinaryFile(&mUnk_cd4, v3 + 2);
+    LoadBinaryFile(&mUnk_cd4.mPaletteFile, v3 + 3);
     DC_StoreAll();
-    mUnk_cd4.func_0200ac1c(0, 0, a1, 0);
-    mUnk_cd4.func_0200abe0();
-    CG2DCell::mUnk_7c = mUnk_cc8 = a2;
-    CG2DCell::mUnk_00 = &mUnk_cd4;
+    mUnk_cd4.UploadChars(0, 0, a1, 0);
+    mUnk_cd4.UnloadCharFile();
+    CG2DCell::mPaletteNumber = mUnk_cc8 = a2;
+    CG2DCell::mFiles = &mUnk_cd4;
     SetCell(0);
-    CG2DCell::mUnk_80 = 3;
+    CG2DCell::mPriority = 3;
 }
 
 void CSignMemoWindow::func_ov030_020d5384() {
     s32 v1;
 
     v1 = mUnk_cc8 << 5;
-    NNS_GfdRegisterNewVramTransferTask(0xe, v1, mUnk_cd4.mUnk_1c.GetRawData(), 0x20);
+    NNS_GfdRegisterNewVramTransferTask(0xe, v1, mUnk_cd4.mPaletteFile.GetRawData(), 0x20);
 }
 
 CSignListScene::CSignListScene() {}

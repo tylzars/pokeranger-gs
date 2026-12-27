@@ -34,20 +34,20 @@ CMultiPlayScrollMenuScene::~CMultiPlayScrollMenuScene() {}
 
 void CMultiPlayScrollMenuScene::func_v20() {
     if (mUnk_23c4 == 1) {
-        func_020094f8(1, 0);
-        func_020094f8(2, 1);
-        func_020094f8(0, 2);
-        func_020094f8(3, 3);
+        SetBgPriority(1, 0);
+        SetBgPriority(2, 1);
+        SetBgPriority(0, 2);
+        SetBgPriority(3, 3);
     } else {
-        func_020094f8(1, 1);
-        func_020094f8(0, 2);
-        func_020094f8(2, 2);
-        func_020094f8(3, 3);
+        SetBgPriority(1, 1);
+        SetBgPriority(0, 2);
+        SetBgPriority(2, 2);
+        SetBgPriority(3, 3);
     }
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
 }
 
 void CMultiPlayScrollMenuScene::func_v27(s32 a1) {

@@ -80,7 +80,7 @@ void CCommuTextPrimitive::func_v4() {
     mUnk_34 = 0x1000;
     v1 = data_ov002_0211fbc4[0];
     mUnk_30 = 0x1000;
-    CopyString(mUnk_78, data_020aa770.func_0200918c(0x1000112, v1));
+    CopyString(mUnk_78, gMessageFiles.GetMessage(0x1000112, v1));
     mUnk_d0 = gFonts.FindFont(0x1000115);
     func_ov002_02113408();
     func_ov002_02113460();
@@ -182,7 +182,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
                 } else {
                     v5 = data_ov002_0211fbc4[v3 - 4];
                     v1->mUnk_16 = 0x3c;
-                    v4 = data_020aa770.func_0200918c(0x1000112, v5);
+                    v4 = gMessageFiles.GetMessage(0x1000112, v5);
                 }
                 func_ov002_02113628(v4);
                 func_ov002_02113778();

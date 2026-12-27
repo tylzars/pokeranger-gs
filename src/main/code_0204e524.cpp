@@ -56,7 +56,7 @@ void UnkStruct_0204e5d0::func_0204e650(char *a1, s32 a2, s32 a3, s32 a4) {
     const char *v1;
     const char *v2;
     const char *v3;
-    UnkStruct_020aa770 *v4;
+    MessageFiles *v4;
     s32 v5;
     char v6[128];
     char v7[128];
@@ -64,10 +64,10 @@ void UnkStruct_0204e5d0::func_0204e650(char *a1, s32 a2, s32 a3, s32 a4) {
     char v9[128];
     char v10[128];
 
-    v4 = &data_020aa770;
-    v1 = v4->func_0200918c(0x1000112, 8);
+    v4 = &gMessageFiles;
+    v1 = v4->GetMessage(0x1000112, 8);
     v2 = "            ";
-    v3 = a3 == 0 ? v4->func_0200918c(0x1000112, a2 + 5) : v4->func_0200918c(0x1000112, a2 + 2);
+    v3 = a3 == 0 ? v4->GetMessage(0x1000112, a2 + 5) : v4->GetMessage(0x1000112, a2 + 2);
     switch (data_020bd32c.func_0205eb40()) {
         case 1:
         case 3:
@@ -200,9 +200,9 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     mUnk_00 = mUnk_00 | 0x21;
     mUnk_50 = v7;
     mUnk_54 = v5;
-    UnkStruct_020aa770 *v11 = &data_020aa770;
+    MessageFiles *v11 = &gMessageFiles;
     if (v7 == 1) {
-        CopyString(mUnk_0c, v11->func_0200918c(0x1000112, 1));
+        CopyString(mUnk_0c, v11->GetMessage(0x1000112, 1));
     } else {
         v12 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
         func_0204e650(mUnk_0c, v12->mUnk_16, v12->mUnk_08, (u16) v5);
@@ -284,7 +284,7 @@ void UnkStruct_0204e5d0::func_0204ed38() {
                     mUnk_4c = 0;
                     v5 = data_020b874c.mUnk_1214;
                 } else {
-                    v5 = data_020aa770.func_0200918c(0x1000112, mUnk_58);
+                    v5 = gMessageFiles.GetMessage(0x1000112, mUnk_58);
                     mUnk_4c = 0xb4;
                 }
             }

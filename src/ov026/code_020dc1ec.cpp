@@ -202,7 +202,7 @@ void CMultiPlayQuestSelectMemberScene::func_v36() {
     struct Unkov026_020d20e0Z b0;
 
     func_ov026_020dc368(&b0, this);
-    v1 = mUnk_2398->func_0200918c(0x10000f4, b0.mUnk_01);
+    v1 = mUnk_2398->GetMessage(0x10000f4, b0.mUnk_01);
     v2 = data_020b99f8;
     if (v2 == 0) {
         return;
@@ -225,8 +225,8 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
         case 1:
             GX_SetVisiblePlane(0x1d);
             mUnk_10.func_02017c64(1);
-            mUnk_10.func_02016750(0, 4, mUnk_2398->func_0200918c(0x10000f3, 7), 0x34, 0, 3, 1, 0);
-            mUnk_10.func_02016750(0, 5, mUnk_2398->func_0200918c(0x10000f3, 8), 0x48, 0, 1, 1, 0);
+            mUnk_10.func_02016750(0, 4, mUnk_2398->GetMessage(0x10000f3, 7), 0x34, 0, 3, 1, 0);
+            mUnk_10.func_02016750(0, 5, mUnk_2398->GetMessage(0x10000f3, 8), 0x48, 0, 1, 1, 0);
             mUnk_10.func_02016d6c(0, 0, 1);
             mUnk_10.func_02016d6c(0, 1, 1);
             mUnk_10.func_02016d6c(0, 7, 1);
@@ -237,8 +237,8 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
         case 0:
             GX_SetVisiblePlane(0x14);
             mUnk_10.func_02017c64(0);
-            mUnk_10.func_02016750(0, 4, mUnk_2398->func_0200918c(0x10000f3, 9), 0x34, 0, 3, 1, 0);
-            mUnk_10.func_02016750(0, 0xb, mUnk_2398->func_0200918c(0x10000f3, 0xa), 0, 0, 1, 0, 0);
+            mUnk_10.func_02016750(0, 4, mUnk_2398->GetMessage(0x10000f3, 9), 0x34, 0, 3, 1, 0);
+            mUnk_10.func_02016750(0, 0xb, mUnk_2398->GetMessage(0x10000f3, 0xa), 0, 0, 1, 0, 0);
             mUnk_10.func_02016878(0, 5, 0);
             mUnk_10.func_02016d6c(0, 0, 1);
             mUnk_10.func_02016d6c(0, 1, 0);
@@ -250,8 +250,8 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
         case 2:
             GX_SetVisiblePlane(0x14);
             mUnk_10.func_02017c64(0);
-            mUnk_10.func_02016750(0, 4, mUnk_2398->func_0200918c(0x10000f3, 0xc), 0x34, 0, 3, 1, 0);
-            mUnk_10.func_02016750(0, 0xb, mUnk_2398->func_0200918c(0x10000f3, 0xd), 0, 0, 1, 0, 0);
+            mUnk_10.func_02016750(0, 4, mUnk_2398->GetMessage(0x10000f3, 0xc), 0x34, 0, 3, 1, 0);
+            mUnk_10.func_02016750(0, 0xb, mUnk_2398->GetMessage(0x10000f3, 0xd), 0, 0, 1, 0, 0);
             mUnk_10.func_02016878(0, 5, 0);
             mUnk_10.func_02016d6c(0, 0, 0);
             mUnk_10.func_02016d6c(0, 1, 0);

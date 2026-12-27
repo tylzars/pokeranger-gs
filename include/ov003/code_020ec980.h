@@ -18,9 +18,9 @@ struct Unkov003_020ecb40 {
     void func_ov003_020ece40(s32 a1, s32 a2);
 
     /* 000 */ s32 mUnk_00;
-    /* 004 */ UnkStruct_0200ab40 mUnk_04;
+    /* 004 */ ObjFiles mUnk_04;
     /* 07c */ CG2DCell mUnk_7c;
-    /* 104 */ UnkStruct_0200ab40 mUnk_104;
+    /* 104 */ ObjFiles mUnk_104;
     /* 17c */ CG2DCell mUnk_17c;
     /* 204 */ CG2DCell mUnk_204;
     /* 28c */ CG2DCell *mUnk_28c;
@@ -58,7 +58,7 @@ struct Unkov003_020ed1d0 {
     /* 0000 */ u8 pad_00[0x4];
     /* 0004 */ u8 mUnk_04;
     /* 0005 */ u8 pad_05[0x3];
-    /* 0008 */ UnkStruct_0200ab40 mUnk_08;
+    /* 0008 */ ObjFiles mUnk_08;
     /* 0080 */ CG2DCell mUnk_80;
     /* 0108 */ CG2DCell mUnk_108;
     /* 0190 */ Unkov003_020ecb40 mUnk_190[7];

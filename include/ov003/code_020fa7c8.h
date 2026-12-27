@@ -88,7 +88,7 @@ public:
 
     /* 008 */ class CCapturePlayer *mUnk_08;
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ UnkStruct_0200ab40 mUnk_10;
+    /* 010 */ ObjFiles mUnk_10;
     /* 088 */ CG2DCell mUnk_88;
     /* 110 */ class COBJText *mUnk_110;
 };

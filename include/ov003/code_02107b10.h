@@ -85,9 +85,9 @@ public:
     /* 010 */ struct UnkS32x4 mUnk_10[10];
     /* 0b0 */ CBGText mUnk_b0;
     /* 0fc */ s32 mUnk_fc;
-    /* 100 */ UnkStruct_0200ab40 mUnk_100[2];
+    /* 100 */ ObjFiles mUnk_100[2];
     /* 1f0 */ CG2DCell mUnk_1f0[2];
-    /* 300 */ struct Unk0200a910 mUnk_300;
+    /* 300 */ struct BgFiles mUnk_300;
     /* 358 */ Unk020031ac mUnk_358;
     /* 360 */ s32 mUnk_360;
     /* 364 */ struct UnkS16x2 mUnk_364[2][0xc0];

@@ -18,8 +18,8 @@ class UnkStruct_ov003_020d9b80 : public UnkStruct_0205f6c8 {
 public:
     /* 148 */ u8 mUnk_148;
     /* 149 */ u8 pad_149[0x3];
-    /* 14c */ struct Unk02009064 *mUnk_14c;
-    /* 150 */ struct Unk02009064 *mUnk_150;
+    /* 14c */ struct LoadedMessageFile *mUnk_14c;
+    /* 150 */ struct LoadedMessageFile *mUnk_150;
 
     void func_ov003_020d9b80();
     s32 func_ov003_020d9cf8();

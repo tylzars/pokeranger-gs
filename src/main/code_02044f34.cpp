@@ -55,7 +55,7 @@ CCommuScene::~CCommuScene() {
 }
 
 void CCommuScene::InitGraphics() {
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 3, 0);
     GX_SetBankForTex(0);
     GX_SetBankForTexPltt(0);
@@ -66,40 +66,40 @@ void CCommuScene::InitGraphics() {
     GX_SetBankForSubBG(0x180);
     GX_SetBankForSubOBJ(0);
     GX_SetOBJVRamModeChar(0x10);
-    UnkStruct_02009e34 sp1c;
-    struct Unk02009e6c sp0;
+    BgControl sp1c;
+    struct BgControlParams sp0;
 
-    sp1c.func_02009e64(2);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_10 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 7;
-    sp1c.func_02009e6c(&sp0);
-    func_020094f8(0, 3);
-    func_020094f8(1, 2);
-    func_020094f8(2, 1);
-    func_020094f8(3, 0);
-    func_020094f8(4, 3);
-    func_020094f8(5, 2);
-    func_020094f8(6, 1);
-    func_020094f8(7, 0);
+    sp1c.SetBg(2);
+    sp0.mExtPlttSlot = 0;
+    sp0.mAreaOver = 0;
+    sp0.mCharBase = 0;
+    sp0.mColorMode = 0;
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 7;
+    sp1c.SetControl(&sp0);
+    SetBgPriority(0, 3);
+    SetBgPriority(1, 2);
+    SetBgPriority(2, 1);
+    SetBgPriority(3, 0);
+    SetBgPriority(4, 3);
+    SetBgPriority(5, 2);
+    SetBgPriority(6, 1);
+    SetBgPriority(7, 0);
     GX_SetVisiblePlane(0x1c);
-    sp1c.func_02009e64(7);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 7;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
+    sp1c.SetBg(7);
+    sp0.mExtPlttSlot = 0;
+    sp0.mAreaOver = 0;
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 7;
+    sp0.mCharBase = 0;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
     GXS_SetVisiblePlane(0xc);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     gIrqControl.SetVBlankHandler(func_02046510);
 }
 

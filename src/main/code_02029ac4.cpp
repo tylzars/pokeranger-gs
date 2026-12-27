@@ -60,7 +60,7 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
             v5 = &v4[v2];
             v6 = ::new CTexture;
             v5->mUnk_04 = v6;
-            SetTextureCharData(v6, mUnk_00.mUnk_18, 0);
+            SetTextureCharData(v6, mUnk_00.mCharData, 0);
             v5->mUnk_04->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
             mUnk_00.Unload();
             if (mUnk_38[v2].mUnk_04->mVramKey == 0) {
@@ -90,7 +90,7 @@ s32 UnkStruct_02029a00::func_02029c04(s32 a1) {
         v4[v2].mUnk_00 = a1;
         v6 = ::new CTexture;
         v5->mUnk_04 = v6;
-        SetTextureCharData(v6, mUnk_00.mUnk_18, 0);
+        SetTextureCharData(v6, mUnk_00.mCharData, 0);
         v6 = v5->mUnk_04;
         v6->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
         v1 = v2;
@@ -138,7 +138,7 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
             v5 = &v4[v2];
             v6 = new TexturePalette;
             v5->mUnk_04 = v6;
-            SetPaletteData(v6, mUnk_1c.mUnk_18);
+            SetPaletteData(v6, mUnk_1c.mPaletteData);
             LoadPaletteVram(v5->mUnk_04, &gPalettePool.mVramManagerWork, 0, 0, 0);
             mUnk_1c.Unload();
             if (mUnk_100[v2].mUnk_04->mVramKey == 0) {
@@ -170,7 +170,7 @@ s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
         v3[v2].mUnk_00 = a1;
         v6 = new TexturePalette;
         v5->mUnk_04 = v6;
-        SetPaletteData(v6, mUnk_1c.mUnk_18);
+        SetPaletteData(v6, mUnk_1c.mPaletteData);
         LoadPaletteVram(v5->mUnk_04, &gPalettePool.mVramManagerWork, 1, 0, 0);
         v1 = v2;
     }

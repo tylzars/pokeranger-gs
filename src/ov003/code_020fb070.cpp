@@ -112,8 +112,8 @@ void CCaptureResultState::func_v4(CCaptureContext *a1) {
         delete mUnk_110;
         mUnk_110 = 0;
     }
-    mUnk_10.func_0200abfc();
-    mUnk_10.func_0200ac0c();
+    mUnk_10.UnloadCellFile();
+    mUnk_10.UnloadAnimFile();
 }
 
 void CCaptureResultState::func_v1(CCaptureContext *a1, s32 a2) {
@@ -146,11 +146,11 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
                             data_020b617c.func_0202208c(0x16f);
                             a1->mUnk_60.mUnk_28 = 1;
                             data_020bd31c->func_0205a3a4(2);
-                            func_0200b0dc((u8 *) &mUnk_10 + 0x38, 0xa55);
-                            func_0200b0dc((u8 *) &mUnk_10 + 0x54, 0xa56);
-                            func_0200b0dc(&mUnk_10, 0xa57);
-                            func_0200b0dc((u8 *) &mUnk_10 + 0x1c, 0xa58);
-                            mUnk_88.func_0200b29c();
+                            LoadBinaryFile((u8 *) &mUnk_10 + 0x38, 0xa55);
+                            LoadBinaryFile((u8 *) &mUnk_10 + 0x54, 0xa56);
+                            LoadBinaryFile(&mUnk_10, 0xa57);
+                            LoadBinaryFile((u8 *) &mUnk_10 + 0x1c, 0xa58);
+                            mUnk_88.ResetDrawParams();
                             mUnk_04 = 1;
                             mUnk_06 = 0;
                         } else {
@@ -188,7 +188,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
     }
     if (mUnk_04 >= 2) {
         mUnk_0c = a1->func_ov003_020d41dc();
-        mUnk_88.func_0200b2c0();
+        mUnk_88.AdvanceAnimation();
         v5 = mUnk_110;
         v5->func_v9(0);
     }
@@ -200,17 +200,17 @@ void CCaptureResultState::func_ov003_020fb4a8() {
     COBJText *v2;
 
     DC_StoreAll();
-    mUnk_10.func_0200ac1c(0, 0, 0x20, 0);
-    mUnk_10.func_0200aca8(0, 0, 0, 0x20);
-    mUnk_10.func_0200abe0();
-    mUnk_10.func_0200abec();
-    mUnk_88.mUnk_00 = &mUnk_10;
+    mUnk_10.UploadChars(0, 0, 0x20, 0);
+    mUnk_10.UploadPalette(0, 0, 0, 0x20);
+    mUnk_10.UnloadCharFile();
+    mUnk_10.UnloadPaletteFile();
+    mUnk_88.mFiles = &mUnk_10;
     mUnk_88.SetAnimation(0, 0x1000, 0);
     if (((data_ov003_0211e224))->func_ov003_020d4088() == 0) {
-        func_020097c4(1, 0, 0);
+        SetBgOffset(1, 0, 0);
     }
     InitObjTextBox(mUnk_110, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-    v1 = data_020aa770.func_0200918c(0x10000e9, 0x23);
+    v1 = gMessageFiles.GetMessage(0x10000e9, 0x23);
     v2 = mUnk_110;
     v2->PrintText(0, 0x40, 0, 9, v1, 1);
 }

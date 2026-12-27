@@ -91,17 +91,17 @@ s32 Unkov003_020eb7c4::func_ov003_020ecadc() {
 }
 
 void Unkov003_020ecb40::func_ov003_020ecb40() {
-    mUnk_7c.mUnk_00 = 0;
-    mUnk_04.func_0200abe0();
-    mUnk_04.func_0200abec();
-    mUnk_04.func_0200abfc();
-    mUnk_04.func_0200ac0c();
-    mUnk_17c.mUnk_00 = 0;
-    mUnk_104.func_0200abe0();
-    mUnk_104.func_0200abec();
-    mUnk_104.func_0200abfc();
-    mUnk_104.func_0200ac0c();
-    mUnk_204.mUnk_00 = 0;
+    mUnk_7c.mFiles = 0;
+    mUnk_04.UnloadCharFile();
+    mUnk_04.UnloadPaletteFile();
+    mUnk_04.UnloadCellFile();
+    mUnk_04.UnloadAnimFile();
+    mUnk_17c.mFiles = 0;
+    mUnk_104.UnloadCharFile();
+    mUnk_104.UnloadPaletteFile();
+    mUnk_104.UnloadCellFile();
+    mUnk_104.UnloadAnimFile();
+    mUnk_204.mFiles = 0;
 }
 
 extern u8 data_ov003_0211e694;
@@ -126,7 +126,7 @@ void Unkov003_020ecb40::func_ov003_020ecba4(s32 a1) {
         func_ov003_020ece40(v4 << 0xc, 0x94000);
     }
     mUnk_204.SetAnimation(v1, 0x1000, 0);
-    mUnk_204.func_0200b2c0();
+    mUnk_204.AdvanceAnimation();
     v5 = mUnk_28c;
     if (v5 != 0) {
         if (v1 < 9) {
@@ -136,10 +136,10 @@ void Unkov003_020ecb40::func_ov003_020ecba4(s32 a1) {
         } else {
             v5->SetAnimation(0xd, 0x1000, 0);
         }
-        mUnk_28c->func_0200b2c0();
+        mUnk_28c->AdvanceAnimation();
     }
-    mUnk_7c.func_0200b2c0();
-    mUnk_17c.func_0200b2c0();
+    mUnk_7c.AdvanceAnimation();
+    mUnk_17c.AdvanceAnimation();
     if ((mUnk_2a1 & 1) != 0) {
         mUnk_2a4[0].func_v2(a1);
     }
@@ -231,17 +231,17 @@ void Unkov003_020ed1d0::func_ov003_020ed1d0() {
     struct Unkov003_020ecb40 *v2;
 
     v1 = 0;
-    mUnk_108.mUnk_00 = (UnkStruct_0200ab40 *) v1;
+    mUnk_108.mFiles = (ObjFiles *) v1;
     v2 = mUnk_190;
     do {
         v2->func_ov003_020ecb40();
         v1++;
         v2++;
     } while (v1 < 7);
-    mUnk_08.func_0200abe0();
-    mUnk_08.func_0200abec();
-    mUnk_08.func_0200abfc();
-    mUnk_08.func_0200ac0c();
+    mUnk_08.UnloadCharFile();
+    mUnk_08.UnloadPaletteFile();
+    mUnk_08.UnloadCellFile();
+    mUnk_08.UnloadAnimFile();
     mUnk_3a70 = 0;
     mUnk_04 = 0;
 }
@@ -257,15 +257,15 @@ void Unkov003_020ed1d0::func_ov003_020ed230() {
         return;
     }
     if (data_ov003_0211e224->func_ov003_020d40cc()) {
-        func_0200b0dc(&mUnk_08.mUnk_38, 0x1ab6);
-        func_0200b0dc(&mUnk_08.mUnk_54, 0x1ab7);
-        func_0200b0dc(&mUnk_08.mUnk_00, 0x1ab8);
-        func_0200b0dc(&mUnk_08.mUnk_1c, 0x1ab9);
+        LoadBinaryFile(&mUnk_08.mCellFile, 0x1ab6);
+        LoadBinaryFile(&mUnk_08.mAnimFile, 0x1ab7);
+        LoadBinaryFile(&mUnk_08.mCharFile, 0x1ab8);
+        LoadBinaryFile(&mUnk_08.mPaletteFile, 0x1ab9);
     } else {
-        func_0200b0dc(&mUnk_08.mUnk_38, 0x1aba);
-        func_0200b0dc(&mUnk_08.mUnk_54, 0x1abb);
-        func_0200b0dc(&mUnk_08.mUnk_00, 0x1abc);
-        func_0200b0dc(&mUnk_08.mUnk_1c, 0x1abd);
+        LoadBinaryFile(&mUnk_08.mCellFile, 0x1aba);
+        LoadBinaryFile(&mUnk_08.mAnimFile, 0x1abb);
+        LoadBinaryFile(&mUnk_08.mCharFile, 0x1abc);
+        LoadBinaryFile(&mUnk_08.mPaletteFile, 0x1abd);
     }
     v1 = 0;
     if (v1 < mUnk_3a70) {
@@ -278,14 +278,14 @@ void Unkov003_020ed1d0::func_ov003_020ed230() {
                 if (!data_ov003_0211e224->func_ov003_020d40cc() && v4 == 0x11) {
                     v4 = 3;
                 }
-                func_0200b0dc(&v2->mUnk_04.mUnk_38, (v5 << 2) + 0xe7a);
-                func_0200b0dc(&v2->mUnk_04.mUnk_54, (v5 << 2) + 0xe79);
-                func_0200b0dc(&v2->mUnk_04.mUnk_00, (v5 << 2) + 0xe7b);
-                func_0200b0dc(&v2->mUnk_04.mUnk_1c, (v5 << 2) + 0xe7c);
-                func_0200b0dc(&v2->mUnk_104.mUnk_38, (v4 << 2) + 0xe02);
-                func_0200b0dc(&v2->mUnk_104.mUnk_54, (v4 << 2) + 0xe01);
-                func_0200b0dc(&v2->mUnk_104.mUnk_00, (v4 << 2) + 0xe03);
-                func_0200b0dc(&v2->mUnk_104.mUnk_1c, (v4 << 2) + 0xe04);
+                LoadBinaryFile(&v2->mUnk_04.mCellFile, (v5 << 2) + 0xe7a);
+                LoadBinaryFile(&v2->mUnk_04.mAnimFile, (v5 << 2) + 0xe79);
+                LoadBinaryFile(&v2->mUnk_04.mCharFile, (v5 << 2) + 0xe7b);
+                LoadBinaryFile(&v2->mUnk_04.mPaletteFile, (v5 << 2) + 0xe7c);
+                LoadBinaryFile(&v2->mUnk_104.mCellFile, (v4 << 2) + 0xe02);
+                LoadBinaryFile(&v2->mUnk_104.mAnimFile, (v4 << 2) + 0xe01);
+                LoadBinaryFile(&v2->mUnk_104.mCharFile, (v4 << 2) + 0xe03);
+                LoadBinaryFile(&v2->mUnk_104.mPaletteFile, (v4 << 2) + 0xe04);
             }
             v1++;
             v2++;

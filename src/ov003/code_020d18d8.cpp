@@ -157,8 +157,7 @@ void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, CPokemonSkill *a1) {
         return;
     }
     a0->func_ov003_020d18d8(v2->mUnk_22);
-    v1->func_02053168(a0->mUnk_00[0], a0->mUnk_00[1],
-                      a0->mUnk_00[2]);
+    v1->func_02053168(a0->mUnk_00[0], a0->mUnk_00[1], a0->mUnk_00[2]);
 }
 
 Unkov003_0211e134::Unkov003_0211e134() {

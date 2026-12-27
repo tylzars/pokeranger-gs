@@ -158,16 +158,16 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                 data_020b4da4.Init(1, 0, 1);
                 data_020b4da4.LoadReleaseButton();
                 gBinaryFileLoadManage->SetAsync(1, "CaptureCheckReleaseState.cpp", 0xee, __FUNCTION__);
-                mUnk_08 = data_020aa770.func_0200910c(0x10000e9);
-                mUnk_0c = data_020aa770.func_0200910c(0x100010e);
+                mUnk_08 = gMessageFiles.FindOrLoad(0x10000e9);
+                mUnk_0c = gMessageFiles.FindOrLoad(0x100010e);
                 mUnk_10 = 0;
                 mUnk_16 = 1;
             }
             break;
         case 1:
-            if (mUnk_08->func_0200937c() != 0 && mUnk_0c->func_0200937c() != 0) {
+            if (mUnk_08->TryFinishLoad() != 0 && mUnk_0c->TryFinishLoad() != 0) {
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
-                    func_020097c4(1, 0, 0);
+                    SetBgOffset(1, 0, 0);
                 }
                 data_020b4da4.func_0201cccc(0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);
                 mUnk_30->func_v6();

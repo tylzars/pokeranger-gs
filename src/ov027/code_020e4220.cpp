@@ -53,8 +53,8 @@ void UnkStruct_ov027_020e3984::func_ov027_020e42c0(s32 a1) {
         return;
     }
     mUnk_04->func_02016750(0, mUnk_10,
-                           mUnk_08->func_0200918c(data_ov027_020ea35c[a1 << 1], data_ov027_020ea35c[(a1 << 1) + 1]), 0,
-                           0, 1, 0, 0);
+                           mUnk_08->GetMessage(data_ov027_020ea35c[a1 << 1], data_ov027_020ea35c[(a1 << 1) + 1]), 0, 0,
+                           1, 0, 0);
 }
 
 void UnkStruct_ov027_020e3984::func_ov027_020e4350(s32 a1) {

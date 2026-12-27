@@ -26,200 +26,200 @@
 #include "registers.h"
 #include "main/code_02062d28.h"
 
-UnkStruct_020aa770 data_020aa770;
+MessageFiles gMessageFiles;
 
-UnkStruct_020aa770::UnkStruct_020aa770() {
-    mUnk_00.mUnk_28 = 0;
-    mUnk_00.mUnk_2c = 0;
+MessageFiles::MessageFiles() {
+    mHead.mNext = NULL;
+    mHead.mPrev = NULL;
 }
 
-UnkStruct_020aa770::~UnkStruct_020aa770() {
-    func_02009094();
+MessageFiles::~MessageFiles() {
+    UnloadAll();
 }
 
-void UnkStruct_020aa770::func_02009080() {
-    if (!mUnk_00.mUnk_28) {
-        mUnk_00.mUnk_28 = &mUnk_00;
-        mUnk_00.mUnk_2c = &mUnk_00;
+void MessageFiles::Init() {
+    if (!mHead.mNext) {
+        mHead.mNext = &mHead;
+        mHead.mPrev = &mHead;
     }
 }
 
-void UnkStruct_020aa770::func_02009094() {
-    struct Unk02009064 *v1;
-    struct Unk02009064 *v2;
+void MessageFiles::UnloadAll() {
+    struct LoadedMessageFile *node;
+    struct LoadedMessageFile *doomed;
 
-    v1 = mUnk_00.mUnk_28;
-    while (v1 != &mUnk_00) {
-        v2 = v1;
-        v1 = v1->mUnk_28;
-        if (v2) {
-            delete v2;
+    node = mHead.mNext;
+    while (node != &mHead) {
+        doomed = node;
+        node = node->mNext;
+        if (doomed) {
+            delete doomed;
         }
     }
-    mUnk_00.mUnk_28 = &mUnk_00;
-    mUnk_00.mUnk_2c = &mUnk_00;
+    mHead.mNext = &mHead;
+    mHead.mPrev = &mHead;
 }
 
-struct Unk02009064 *UnkStruct_020aa770::func_020090dc(s32 a1) {
-    struct Unk02009064 *v1;
+struct LoadedMessageFile *MessageFiles::Find(s32 fileId) {
+    struct LoadedMessageFile *node;
 
-    for (v1 = mUnk_00.mUnk_28; v1 != &mUnk_00; v1 = v1->mUnk_28) {
-        if (a1 == v1->mUnk_00) {
-            return v1;
+    for (node = mHead.mNext; node != &mHead; node = node->mNext) {
+        if (fileId == node->mFileId) {
+            return node;
         }
     }
-    return 0;
+    return NULL;
 }
 
-const struct Unk02096bac data_02096bac[8] = {{{4, 8, 0xf}},        {{5, 9, 0xf}},        {{6, 0xa, 0xf}},
-                                             {{7, 0xb, 0xf}},      {{0x14, 0x18, 0x1f}}, {{0x15, 0x19, 0x1f}},
-                                             {{0x16, 0x1a, 0x1f}}, {{0x17, 0x1b, 0x1f}}};
+const struct BgTransferTypeRow gBgVramTransferTypes[8] = {
+    {{4, 8, 0xf}},        {{5, 9, 0xf}},        {{6, 0xa, 0xf}},      {{7, 0xb, 0xf}},
+    {{0x14, 0x18, 0x1f}}, {{0x15, 0x19, 0x1f}}, {{0x16, 0x1a, 0x1f}}, {{0x17, 0x1b, 0x1f}}};
 
-struct Unk02009064 *UnkStruct_020aa770::func_0200910c(u32 a1) {
-    struct Unk02009064 *v1;
-    struct Unk02009064 *v3;
+struct LoadedMessageFile *MessageFiles::FindOrLoad(u32 fileId) {
+    struct LoadedMessageFile *node;
+    struct LoadedMessageFile *added;
 
-    v1 = func_020090dc(a1);
-    if (v1 != 0) {
-        return v1;
+    node = Find(fileId);
+    if (node != NULL) {
+        return node;
     }
-    v3 = new Unk02009064;
-    v3->func_0200925c(a1, 0);
-    v3->mUnk_28 = &mUnk_00;
-    v3->mUnk_2c = mUnk_00.mUnk_2c;
-    mUnk_00.mUnk_2c->mUnk_28 = v3;
-    mUnk_00.mUnk_2c = v3;
-    return v3;
+    added = new LoadedMessageFile;
+    added->Load(fileId, NULL);
+    added->mNext = &mHead;
+    added->mPrev = mHead.mPrev;
+    mHead.mPrev->mNext = added;
+    mHead.mPrev = added;
+    return added;
 }
 
-struct Unk02009064 *UnkStruct_020aa770::func_0200916c(struct Unk02009064 *a1) {
-    a1->mUnk_28 = &mUnk_00;
-    a1->mUnk_2c = mUnk_00.mUnk_2c;
-    mUnk_00.mUnk_2c->mUnk_28 = a1;
-    mUnk_00.mUnk_2c = a1;
-    return a1;
+struct LoadedMessageFile *MessageFiles::Add(struct LoadedMessageFile *node) {
+    node->mNext = &mHead;
+    node->mPrev = mHead.mPrev;
+    mHead.mPrev->mNext = node;
+    mHead.mPrev = node;
+    return node;
 }
 
-const char *UnkStruct_020aa770::func_0200918c(u32 a1, s32 a2) {
-    struct Unk02009064 *v1;
+const char *MessageFiles::GetMessage(u32 fileId, s32 index) {
+    struct LoadedMessageFile *node;
 
-    v1 = func_020090dc(a1);
-    if (v1 == 0) {
-        return 0;
+    node = Find(fileId);
+    if (node == NULL) {
+        return NULL;
     }
-    return (const char *) v1->func_02009354(a2);
+    return (const char *) node->GetMessage(index);
 }
 
-void UnkStruct_020aa770::func_020091b0(u32 a1) {
-    struct Unk02009064 *v1;
-    struct Unk02009064 *v2;
-    struct Unk02009064 *v3;
+void MessageFiles::Unload(u32 fileId) {
+    struct LoadedMessageFile *node;
+    struct LoadedMessageFile *prevNode;
+    struct LoadedMessageFile *nextNode;
 
-    v1 = func_020090dc(a1);
-    if (!v1) {
+    node = Find(fileId);
+    if (!node) {
         return;
     }
-    v2 = v1->mUnk_2c;
-    v3 = v1->mUnk_28;
-    v2->mUnk_28 = v3;
-    v3->mUnk_2c = v2;
-    if (v1) {
-        delete v1;
+    prevNode = node->mPrev;
+    nextNode = node->mNext;
+    prevNode->mNext = nextNode;
+    nextNode->mPrev = prevNode;
+    if (node) {
+        delete node;
     }
 }
 
-void UnkStruct_020aa770::func_020091ec(struct Unk02009064 *a1) {
-    struct Unk02009064 *v1;
-    struct Unk02009064 *v2;
+void MessageFiles::Remove(struct LoadedMessageFile *node) {
+    struct LoadedMessageFile *prevNode;
+    struct LoadedMessageFile *nextNode;
 
-    v1 = a1->mUnk_2c;
-    v2 = a1->mUnk_28;
-    v1->mUnk_28 = v2;
-    v2->mUnk_2c = v1;
+    prevNode = node->mPrev;
+    nextNode = node->mNext;
+    prevNode->mNext = nextNode;
+    nextNode->mPrev = prevNode;
 }
 
-s32 UnkStruct_020aa770::func_02009200(s32 a1) {
-    struct Unk02009064 *v1;
+s32 MessageFiles::GetMessageCount(s32 fileId) {
+    struct LoadedMessageFile *node;
 
-    v1 = func_020090dc(a1);
-    if (v1 == 0) {
+    node = Find(fileId);
+    if (node == NULL) {
         return 0;
     }
-    return v1->func_02009370();
+    return node->GetMessageCount();
 }
 
-Unk02009064::Unk02009064() : mUnk_24(0) {}
+LoadedMessageFile::LoadedMessageFile() : mData(NULL) {}
 
-Unk02009064::~Unk02009064() {
-    mUnk_0c.Unload();
+LoadedMessageFile::~LoadedMessageFile() {
+    mFile.Unload();
 }
 
-void Unk02009064::func_0200925c(s32 a1, struct Unk0200bb78 **a2) {
-    if (mUnk_24 != 0) {
-        mUnk_0c.Unload();
+void LoadedMessageFile::Load(s32 fileId, struct Unk0200bb78 **buffer) {
+    if (mData != NULL) {
+        mFile.Unload();
     }
-    CBinaryFileLoadManage *v0 = gBinaryFileLoadManage;
-    if (v0->mIsAsync == 0) {
-        v0->Load(&mUnk_0c, a1, a2, 0);
-        mUnk_24 = (struct Unk02009354B *) mUnk_0c.mUnk_0c;
-        for (u32 i = 0; i < mUnk_24->mUnk_04; i++) {
-            mUnk_24->mUnk_08[i] += (s32) mUnk_24;
+    CBinaryFileLoadManage *loadManage = gBinaryFileLoadManage;
+    if (loadManage->mIsAsync == 0) {
+        loadManage->Load(&mFile, fileId, buffer, 0);
+        mData = (struct MessageFileData *) mFile.mUnk_0c;
+        for (u32 i = 0; i < mData->mMessageCount; i++) {
+            mData->mMessages[i] += (s32) mData;
         }
-        mUnk_00 = a1;
-        mUnk_08 = 1;
+        mFileId = fileId;
+        mLoaded = TRUE;
         return;
     }
-    v0->Load(&mUnk_0c, a1, a2, 0);
-    mUnk_04 = a1;
-    mUnk_08 = 0;
+    loadManage->Load(&mFile, fileId, buffer, 0);
+    mPendingFileId = fileId;
+    mLoaded = FALSE;
 }
 
-void Unk02009064::func_02009338() {
-    mUnk_0c.Unload();
-    mUnk_24 = 0;
+void LoadedMessageFile::Unload() {
+    mFile.Unload();
+    mData = NULL;
 }
 
-void *Unk02009064::func_02009354(u32 a1) {
-    struct Unk02009354B *v1;
+void *LoadedMessageFile::GetMessage(u32 index) {
+    struct MessageFileData *data;
 
-    v1 = mUnk_24;
-    return (void *) (v1->mUnk_04 <= a1 ? 0 : v1->mUnk_08[a1]);
+    data = mData;
+    return (void *) (data->mMessageCount <= index ? 0 : data->mMessages[index]);
 }
 
-s32 Unk02009064::func_02009370() {
-    return mUnk_24->mUnk_04;
+s32 LoadedMessageFile::GetMessageCount() {
+    return mData->mMessageCount;
 }
 
-static inline s32 func_0200937c_inline(struct Unk02009064 *a0) {
-    return a0->mUnk_0c.mUnk_14 == 5;
+static inline s32 TryFinishLoad_inline(struct LoadedMessageFile *a0) {
+    return a0->mFile.mUnk_14 == 5;
 }
 
-s32 Unk02009064::func_0200937c() {
-    if (mUnk_08 == 1) {
-        return 1;
+BOOL LoadedMessageFile::TryFinishLoad() {
+    if (mLoaded == TRUE) {
+        return TRUE;
     }
-    if (func_0200937c_inline(this)) {
+    if (TryFinishLoad_inline(this)) {
         u32 i;
 
-        mUnk_24 = (struct Unk02009354B *) mUnk_0c.mUnk_0c;
-        for (i = 0; i < mUnk_24->mUnk_04; i++) {
-            mUnk_24->mUnk_08[i] += (s32) mUnk_24;
+        mData = (struct MessageFileData *) mFile.mUnk_0c;
+        for (i = 0; i < mData->mMessageCount; i++) {
+            mData->mMessages[i] += (s32) mData;
         }
-        mUnk_00 = mUnk_04;
-        mUnk_08 = 1;
-        return 1;
+        mFileId = mPendingFileId;
+        mLoaded = TRUE;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02009400(s32 a0, s32 a1) {
-    return data_02096bac[a0].mUnk_00[a1];
+s32 GetBgVramTransferType(s32 bgNumber, s32 column) {
+    return gBgVramTransferTypes[bgNumber].mTypes[column];
 }
 
-void func_02009418(s32 a0) {
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | a0;
+void SetSubBg3Priority(s32 priority) {
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | priority;
 }
 
-void func_02009434(s32 a0) {
-    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | a0;
+void SetSubBg2Priority(s32 priority) {
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | priority;
 }

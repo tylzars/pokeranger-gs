@@ -42,10 +42,10 @@ void CSignMemoWindow::func_ov030_020d51a8() {
 }
 
 void CSignMemoWindow::func_ov030_020d51b4() {
-    mUnk_cd4.func_0200abe0();
-    mUnk_cd4.func_0200abec();
-    mUnk_cd4.func_0200abfc();
-    mUnk_cd4.func_0200ac0c();
+    mUnk_cd4.UnloadCharFile();
+    mUnk_cd4.UnloadPaletteFile();
+    mUnk_cd4.UnloadCellFile();
+    mUnk_cd4.UnloadAnimFile();
 }
 
 static inline void set020d51f0(Unk020031ac *p, s32 x, s32 y) {

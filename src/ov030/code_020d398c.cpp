@@ -211,16 +211,16 @@ void CSignMemoNewState::func_v3() {
 }
 
 void CSignMemoNewState::func_v16() {
-    struct Unk0200a910 b0;
-    b0.mUnk_00 = 1;
-    b0.func_0200a8b8(&b0.mUnk_20, 0x259b, 0);
+    struct BgFiles b0;
+    b0.mBg = 1;
+    b0.LoadFile(&b0.mScreenFile, 0x259b, 0);
     DC_StoreAll();
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200a8f0();
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UnloadScreenFile();
 }
 
 void CSignMemoNewState::func_v17() {
-    UnkStruct_020aa770 *msg = &data_020aa770;
+    MessageFiles *msg = &gMessageFiles;
     CBGText *v2;
     const void *v4;
 
@@ -230,7 +230,7 @@ void CSignMemoNewState::func_v17() {
     v2->SetupBg(2, 6, 3);
     v2->InitBoxes(1);
     v2->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
-    v4 = msg->func_0200918c(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac(data_ov030_020d5e30.mUnk_9c));
+    v4 = msg->GetMessage(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac(data_ov030_020d5e30.mUnk_9c));
     v2->PrintText(0, 0x80, 0, 1, v4, 1);
     delete v2;
 }

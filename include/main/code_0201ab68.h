@@ -4,7 +4,7 @@
 
 class UnkStruct_02016094;
 struct Unk0201b7f8Y;
-struct UnkStruct_0200ab40;
+struct ObjFiles;
 class CMenuExtObj;
 
 struct Unk0201b440 {

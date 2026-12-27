@@ -34,7 +34,7 @@ CWaterInfoState data_ov023_020dafe8;
 CWaterInfoState::CWaterInfoState() {}
 
 void CWaterInfoState::func_v0(CWaterContext *a1) {
-    class UnkStruct_020aa770 *v1;
+    class MessageFiles *v1;
     const char *v2;
 
     a1->mUnk_1874 = 0;
@@ -51,11 +51,11 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     mUnk_1dc[1].InitBoxes(1);
     mUnk_1dc[1].InitBox(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, 0x1000114, 0);
     gFonts.FindFont(0x1000114);
-    v1 = &data_020aa770;
+    v1 = &gMessageFiles;
     if (a1->mUnk_185c == 0) {
-        v2 = v1->func_0200918c(0x100010f, 1);
+        v2 = v1->GetMessage(0x100010f, 1);
         mUnk_1dc[0].PrintText(0, 0x80, 0x40, 1, v2, 1);
-        v2 = v1->func_0200918c(0x100010f, 2);
+        v2 = v1->GetMessage(0x100010f, 2);
         mUnk_1dc[0].PrintText(0, 0x80, 0x50, 1, v2, 1);
         func_ov023_020d2f58(1, 0x60, 5);
         func_ov023_020d2f58(1, 0x50, 6);
@@ -64,9 +64,9 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         GX_SetVisiblePlane(3);
         mUnk_278 = 5;
     } else {
-        v2 = v1->func_0200918c(0x100010f, 5);
+        v2 = v1->GetMessage(0x100010f, 5);
         mUnk_1dc[0].PrintText(0, 0x80, 0, 1, v2, 1);
-        v2 = v1->func_0200918c(0x100010f, 6);
+        v2 = v1->GetMessage(0x100010f, 6);
         mUnk_1dc[0].PrintText(0, 0x80, 0x10, 1, v2, 1);
         func_ov023_020d2f58(1, 0x20, 3);
         func_ov023_020d2f58(1, 0x10, 4);
@@ -180,7 +180,7 @@ void CWaterInfoState::func_ov023_020d2f58(s32 a1, s32 a2, s32 a3) {
     CBGText *v3;
 
     v1 = gFonts.FindFont(0x1000114);
-    v2 = data_020aa770.func_0200918c(0x100010f, a3);
+    v2 = gMessageFiles.GetMessage(0x100010f, a3);
     v3 = &mUnk_1dc[a1];
     v3->PrintText(0, a2, func_ov023_020d2f28(this, v1, v2), 1, v2, 0);
 }

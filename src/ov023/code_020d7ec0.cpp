@@ -89,19 +89,19 @@ Unkov023_020d8004::~Unkov023_020d8004() {}
 void Unkov023_020d8004::func_ov023_020d800c() {
     u32 pl0;
 
-    struct Unk0200a910 b0;
-    b0.mUnk_00 = 4;
-    b0.func_0200a8b8(&b0.mUnk_04, 0xb30, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0xb2f, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0xb31, 0);
+    struct BgFiles b0;
+    b0.mBg = 4;
+    b0.LoadFile(&b0.mCharFile, 0xb30, 0);
+    b0.LoadFile(&b0.mScreenFile, 0xb2f, 0);
+    b0.LoadFile(&b0.mPaletteFile, 0xb31, 0);
     DC_StoreAll();
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x700;
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0, 0);
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
     pl0 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl0 | 1) << 8;
 }
@@ -168,13 +168,13 @@ void func_ov023_020d83c8(s32 *a0) {
     v4->InitBoxes(2);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304 | 0xc00;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x304 | 0xc00;
-    struct Unk0200a910 b0;
-    b0.mUnk_00 = 7;
-    b0.func_0200a8b8(&b0.mUnk_04, 0x250e, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0x2510, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0x250f, 0);
+    struct BgFiles b0;
+    b0.mBg = 7;
+    b0.LoadFile(&b0.mCharFile, 0x250e, 0);
+    b0.LoadFile(&b0.mScreenFile, 0x2510, 0);
+    b0.LoadFile(&b0.mPaletteFile, 0x250f, 0);
     DC_StoreAll();
-    u16 *v7 = func_ov023_020d83c8_inline(&b0.mUnk_20);
+    u16 *v7 = func_ov023_020d83c8_inline(&b0.mScreenFile);
     v8 = 0;
     do {
         v9 = v8;
@@ -182,17 +182,17 @@ void func_ov023_020d83c8(s32 *a0) {
         v8++;
         *(u16 *) ((u8 *) v7 + v9) |= 0x8000;
     } while (v8 < 0x300);
-    DC_FlushRange(v7, b0.mUnk_20.func_0200d540());
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0x100, 0);
-    b0.mUnk_00 = 3;
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0x100, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
+    DC_FlushRange(v7, b0.mScreenFile.func_0200d540());
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0x100, 0);
+    b0.mBg = 3;
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0x100, 0);
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
     func_ov023_020d871c(
         a0, v2, v4, 2, 1, 0xd,
         func_ov023_020d871c(
@@ -215,7 +215,7 @@ s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a
     s32 v4;
 
     v1 = gFonts.FindFont(0x1000114);
-    v2 = data_020aa770.func_0200918c(0x100010f, a5);
+    v2 = gMessageFiles.GetMessage(0x100010f, a5);
     v4 = 0x60 - ((v3 = NNSi_G2dFontGetStringWidth(v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
     a1->InitBox(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
     a1->PrintText(0, 0xe, v4, a4, v2, 0);

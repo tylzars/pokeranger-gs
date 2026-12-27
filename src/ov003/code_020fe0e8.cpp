@@ -247,9 +247,9 @@ CCommuCaptureScene::~CCommuCaptureScene() {}
 
 void CCommuCaptureScene::InitGraphics() {
     InitRandom();
-    data_020aa7a0.func_02009bb0(0);
-    data_020aa7a0.func_02009dd0(0xb);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.ResetDisplayPartial(0);
+    gDisplaySystem.InitTexturePool(0xb);
+    gDisplaySystem.InitPalettePool(0x40);
     func_ov003_020d01a4();
     GX_SetVisiblePlane(0x11);
 }

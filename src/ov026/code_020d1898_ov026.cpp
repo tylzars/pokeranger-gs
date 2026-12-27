@@ -500,4 +500,3 @@ void func_ov026_020d2390(struct Unkov026_020d20e0Z *a0, s32 a1) {
     }
     func_ov026_020d20e0(&v1[0xd]);
 }
-

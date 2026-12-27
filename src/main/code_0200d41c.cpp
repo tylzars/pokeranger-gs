@@ -48,16 +48,16 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-CNCERFile::CNCERFile() : mUnk_18(0) {}
+CNCERFile::CNCERFile() : mCellBank(0) {}
 
 CNCERFile::~CNCERFile() {}
 
 s32 CNCERFile::OnLoad() {
     s32 v1;
 
-    if (::UnpackCellBankFile(mUnk_0c, &mUnk_18) == 0) {
+    if (::UnpackCellBankFile(mUnk_0c, &mCellBank) == 0) {
         v1 = 0;
-        mUnk_18 = (NNSG2dCellDataBank *) v1;
+        mCellBank = (NNSG2dCellDataBank *) v1;
     } else {
         v1 = 1;
     }

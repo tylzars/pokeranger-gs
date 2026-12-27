@@ -89,28 +89,28 @@ typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_021
 
 void Unkov003_0210baec::func_ov003_0210bb3c() {
     s32 v1;
-    struct Unk0200d52cZ *v2;
+    struct ScreenMapData *v2;
     s32 v3;
     u32 pl0;
 
     v1 = data_ov003_02123148->mUnk_2334;
-    mUnk_04.mUnk_00 = 1;
-    mUnk_04.func_0200a8b8(&mUnk_04.mUnk_04, v1, 0);
-    mUnk_04.func_0200a8b8(&mUnk_04.mUnk_3c, v1 + 1, 0);
-    mUnk_04.func_0200a8b8(&mUnk_04.mUnk_20, v1 + 2, 0);
+    mUnk_04.mBg = 1;
+    mUnk_04.LoadFile(&mUnk_04.mCharFile, v1, 0);
+    mUnk_04.LoadFile(&mUnk_04.mPaletteFile, v1 + 1, 0);
+    mUnk_04.LoadFile(&mUnk_04.mScreenFile, v1 + 2, 0);
     DC_StoreAll();
-    v2 = mUnk_04.mUnk_20.mUnk_18;
+    v2 = mUnk_04.mScreenFile.mScreenData;
     v3 = v2->mUnk_00;
-    Unkov003_0210bb3cE v4 = (v2->mUnk_04 == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
+    Unkov003_0210bb3cE v4 = (v2->mColorMode == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) |
                     (func_ov003_0210bd90((const UnkU16x3 *) data_ov003_02119798, v3, v2->mUnk_02) << 0xe) |
                     (v4 * 0x80) | 0xc10 | 0x1000;
-    mUnk_04.func_0200a910(0, 0, 0);
-    mUnk_04.func_0200a988(0, 0, 0);
-    mUnk_04.func_0200aa00(0, 0, 0);
-    mUnk_04.func_0200a8e0();
-    mUnk_04.func_0200a8f0();
-    mUnk_5c.func_ov003_021021f4(mUnk_04.mUnk_3c.GetRawData(), 0);
+    mUnk_04.UploadChars(0, 0, 0);
+    mUnk_04.UploadScreenMap(0, 0, 0);
+    mUnk_04.UploadPalette(0, 0, 0);
+    mUnk_04.UnloadCharFile();
+    mUnk_04.UnloadScreenFile();
+    mUnk_5c.func_ov003_021021f4(mUnk_04.mPaletteFile.GetRawData(), 0);
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
 }
@@ -120,7 +120,7 @@ void Unkov003_0210baec::func_ov003_0210bc7c() {
 }
 
 void Unkov003_0210baec::func_ov003_0210bc88() {
-    mUnk_04.func_0200a900();
+    mUnk_04.UnloadPaletteFile();
 }
 
 void Unkov003_0210baec::func_ov003_0210bc98(s32 a1) {

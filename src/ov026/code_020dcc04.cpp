@@ -111,7 +111,7 @@ CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
 CMultiPlayQuestStartScene::~CMultiPlayQuestStartScene() {}
 
 void CMultiPlayQuestStartScene::InitGraphics() {
-    data_020aa7a0.func_02009bb0(0);
+    gDisplaySystem.ResetDisplayPartial(0);
     func_v15();
     func_v16();
     func_v17();
@@ -119,14 +119,14 @@ void CMultiPlayQuestStartScene::InitGraphics() {
     func_v21();
     func_v19();
     OS_WaitVBlankIntr();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020224f0(0, 0x1e, 1);
 }
 
 void CMultiPlayQuestStartScene::ReleaseResource() {
     mUnk_10.func_02017d5c();
-    mUnk_2398->func_020091b0(0x10000f4);
+    mUnk_2398->Unload(0x10000f4);
     func_v23();
 }
 
@@ -172,8 +172,8 @@ void CMultiPlayQuestStartScene::func_v15() {
 }
 
 void CMultiPlayQuestStartScene::func_v16() {
-    data_020aa7a0.func_02009dd0(1);
-    data_020aa7a0.func_02009de4(0x60);
+    gDisplaySystem.InitTexturePool(1);
+    gDisplaySystem.InitPalettePool(0x60);
     GX_SetBankForBG(2);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(0);
@@ -195,15 +195,15 @@ void CMultiPlayQuestStartScene::func_v22() {
     SetCurrentHeap(v1);
     func_020624e4(0x111);
     func_020624e4(0x112);
-    mUnk_2398->func_0200910c(0x1000112);
-    mUnk_2398->func_0200910c(0x10000f4);
+    mUnk_2398->FindOrLoad(0x1000112);
+    mUnk_2398->FindOrLoad(0x10000f4);
     mUnk_10.func_02018354(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
     a = ((func_02062760(mUnk_23cc) << 1) * 4 << 2) + 0x5000000;
     MIi_CpuCopy32((void *) a, (void *) HW_BG_PLTT, 0x20);
     mUnk_10.func_02016704(0, 5, 0, 0x1000115, -1, -1);
     mUnk_10.func_02016704(0, 6, 1, 0x1000115, -1, -1);
     mUnk_10.func_0201734c(0, 5, 0x28, 0x39);
-    mUnk_10.func_02016750(0, 5, mUnk_2398->func_0200918c(0x10000f4, mUnk_23cc), 0x58, 0, 1, 1, 0);
+    mUnk_10.func_02016750(0, 5, mUnk_2398->GetMessage(0x10000f4, mUnk_23cc), 0x58, 0, 1, 1, 0);
     s32 v2 = ((u16 *) data_020bcf34.func_0204b8b8(mUnk_23cc))[3];
     s32 v3 = v2 / 100 * 60 + v2 % 100;
     mUnk_2428 = new CAnimatedTimeCounter(&mUnk_10, 0, 0, 1, 0, 2, 3, 0, v3, 60);
@@ -406,16 +406,16 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
     const char *v2;
     char *v3;
 
-    v2 = mUnk_2398->func_0200918c(0x1000112, 8);
+    v2 = mUnk_2398->GetMessage(0x1000112, 8);
     v3 = "            ";
     if (a3 == 0) {
-        v1 = mUnk_2398->func_0200918c(0x1000112, a2 + 5);
+        v1 = mUnk_2398->GetMessage(0x1000112, a2 + 5);
         mUnk_10.func_02016fb8(0, 7, 0);
         mUnk_10.func_02016d6c(0, 9, 0);
     } else {
         s32 v4;
 
-        v1 = mUnk_2398->func_0200918c(0x1000112, a2 + 2);
+        v1 = mUnk_2398->GetMessage(0x1000112, a2 + 2);
         mUnk_10.func_02016fb8(0, 7, 1);
         mUnk_10.func_02016d6c(0, 9, 1);
         v4 = data_020bd37c.func_0205f25c(a3)->mUnk_3c << 2;

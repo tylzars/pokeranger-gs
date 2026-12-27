@@ -48,16 +48,16 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-CNANRFile::CNANRFile() : mUnk_18(0) {}
+CNANRFile::CNANRFile() : mAnimBank(0) {}
 
 CNANRFile::~CNANRFile() {}
 
 s32 CNANRFile::OnLoad() {
     s32 v1;
 
-    if (UnpackAnimBankFileWrapper(mUnk_0c, &mUnk_18) == 0) {
+    if (UnpackAnimBankFileWrapper(mUnk_0c, &mAnimBank) == 0) {
         v1 = 0;
-        mUnk_18 = 0;
+        mAnimBank = 0;
     } else {
         v1 = 1;
     }

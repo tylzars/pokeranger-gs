@@ -116,17 +116,17 @@ void Unkov028_020db9d8::func_ov028_020db9e4() {
 
 void Unkov028_020db9d8::func_ov028_020dba64() {
     u32 v2;
-    UnkStruct_0200ab40 *v1;
+    ObjFiles *v1;
 
     v1 = mUnk_04;
     v2 = 0;
     do {
-        v1->func_0200abfc();
-        v1->func_0200ac0c();
+        v1->UnloadCellFile();
+        v1->UnloadAnimFile();
         v2++;
         v1++;
     } while (v2 < 2);
-    mUnk_234.func_0200a8f0();
+    mUnk_234.UnloadScreenFile();
     mUnk_00 = 0;
 }
 
@@ -136,7 +136,7 @@ void Unkov028_020db9d8::func_ov028_020dbaa8(s32 a1) {
     }
     for (u32 v3 = 0; v3 < 2; v3++) {
         if (mUnk_f4[v3].mUnk_00 == 1) {
-            mUnk_f4[v3].mUnk_04.func_0200b2c0();
+            mUnk_f4[v3].mUnk_04.AdvanceAnimation();
         }
     }
 }
@@ -248,7 +248,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
     }
     if (v2 == 1) {
         v3->func_0202208c(0xe3);
-        u16 *p = mUnk_234.mUnk_20.func_0200d52c();
+        u16 *p = mUnk_234.mScreenFile.func_0200d52c();
         const struct UnkS16x4 *r = mUnk_21c[mUnk_28c].mUnk_04;
         p += (func_ov028_020dbc7c_inline3(r) >> 3) + r->mUnk_02 * 4;
         for (s32 i = 0; i < mUnk_21c[mUnk_28c].mUnk_04->mUnk_06 >> 3; i++) {
@@ -257,9 +257,9 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
             }
             p += 0x20;
         }
-        s32 n = mUnk_234.mUnk_20.func_0200d540();
-        DC_FlushRange(mUnk_234.mUnk_20.func_0200d52c(), n);
-        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, mUnk_234.mUnk_20.func_0200d52c(), 0x600);
+        s32 n = mUnk_234.mScreenFile.func_0200d540();
+        DC_FlushRange(mUnk_234.mScreenFile.func_0200d52c(), n);
+        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, mUnk_234.mScreenFile.func_0200d52c(), 0x600);
     }
     return v2;
 }
@@ -280,7 +280,7 @@ void Unkov028_020db9d8::func_ov028_020dbf40(char *a1) {
         v1 = 0x3e7;
         v2 = 0x3b;
     }
-    OS_SPrintf(a1, "%3d%s%02d", v1, data_020aa770.func_0200918c(0x10000e8, 0xa), v2);
+    OS_SPrintf(a1, "%3d%s%02d", v1, gMessageFiles.GetMessage(0x10000e8, 0xa), v2);
 }
 
 void Unkov028_020db9d8::func_ov028_020dbfbc() {
@@ -288,18 +288,18 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
     s32 palOfs;
     s32 i;
 
-    func_0200b0dc(&mUnk_04[0].mUnk_38, 0x2578);
-    func_0200b0dc(&mUnk_04[0].mUnk_54, 0x2577);
-    func_0200b0dc(&mUnk_04[0], 0x2579);
-    func_0200b0dc(&mUnk_04[0].mUnk_1c, 0x257a);
+    LoadBinaryFile(&mUnk_04[0].mCellFile, 0x2578);
+    LoadBinaryFile(&mUnk_04[0].mAnimFile, 0x2577);
+    LoadBinaryFile(&mUnk_04[0], 0x2579);
+    LoadBinaryFile(&mUnk_04[0].mPaletteFile, 0x257a);
     DC_StoreAll();
     charOfs = 0x1800;
     palOfs = 0x60;
-    charOfs += mUnk_04[0].func_0200ac1c(0, 0, charOfs, 0);
-    palOfs += mUnk_04[0].func_0200aca8(0, 0, palOfs, 0x20);
-    mUnk_04[0].func_0200abe0();
-    mUnk_04[0].func_0200abec();
-    mUnk_f4[0].mUnk_04.mUnk_00 = &mUnk_04[0];
+    charOfs += mUnk_04[0].UploadChars(0, 0, charOfs, 0);
+    palOfs += mUnk_04[0].UploadPalette(0, 0, palOfs, 0x20);
+    mUnk_04[0].UnloadCharFile();
+    mUnk_04[0].UnloadPaletteFile();
+    mUnk_f4[0].mUnk_04.mFiles = &mUnk_04[0];
     mUnk_f4[0].mUnk_04.SetAnimation(0, 0x1000, 0);
     mUnk_f4[0].mUnk_00 = 1;
     mUnk_f4[0].mUnk_8c = 0x130000;
@@ -309,16 +309,16 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
             mUnk_21c[i].mUnk_00 = 1;
             mUnk_21c[i].mUnk_04 = &data_ov028_020dc980[i];
         }
-        func_0200b0dc(&mUnk_04[1].mUnk_38, 0x9fd);
-        func_0200b0dc(&mUnk_04[1].mUnk_54, 0x9fe);
-        func_0200b0dc(&mUnk_04[1], 0x9ff);
-        func_0200b0dc(&mUnk_04[1].mUnk_1c, 0xa00);
+        LoadBinaryFile(&mUnk_04[1].mCellFile, 0x9fd);
+        LoadBinaryFile(&mUnk_04[1].mAnimFile, 0x9fe);
+        LoadBinaryFile(&mUnk_04[1], 0x9ff);
+        LoadBinaryFile(&mUnk_04[1].mPaletteFile, 0xa00);
         DC_StoreAll();
-        mUnk_04[1].func_0200ac1c(0, 0, charOfs, 0x3c0);
-        mUnk_04[1].func_0200aca8(0, 0, palOfs, 0x140);
-        mUnk_04[1].func_0200abe0();
-        mUnk_04[1].func_0200abec();
-        mUnk_f4[1].mUnk_04.mUnk_00 = &mUnk_04[1];
+        mUnk_04[1].UploadChars(0, 0, charOfs, 0x3c0);
+        mUnk_04[1].UploadPalette(0, 0, palOfs, 0x140);
+        mUnk_04[1].UnloadCharFile();
+        mUnk_04[1].UnloadPaletteFile();
+        mUnk_f4[1].mUnk_04.mFiles = &mUnk_04[1];
         mUnk_f4[1].mUnk_04.SetAnimation(data_020bd32c.func_0205c3a4_inline2(), 0x1000, 0);
         mUnk_f4[1].mUnk_00 = 1;
         mUnk_f4[1].mUnk_8c = 0x50000;
@@ -341,23 +341,23 @@ void Unkov028_020db9d8::func_ov028_020dc1f0() {
     s32 v3;
 
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x208 | 0x4400;
-    mUnk_234.mUnk_00 = 3;
-    mUnk_234.func_0200a8b8(&mUnk_234.mUnk_04, 0x2572, 0);
-    mUnk_234.func_0200a8b8(&mUnk_234.mUnk_3c, 0x2573, 0);
-    mUnk_234.func_0200a8b8(&mUnk_234.mUnk_20, (mUnk_00 & 4) != 0 ? 0x2574 : 0x2575, 0);
+    mUnk_234.mBg = 3;
+    mUnk_234.LoadFile(&mUnk_234.mCharFile, 0x2572, 0);
+    mUnk_234.LoadFile(&mUnk_234.mPaletteFile, 0x2573, 0);
+    mUnk_234.LoadFile(&mUnk_234.mScreenFile, (mUnk_00 & 4) != 0 ? 0x2574 : 0x2575, 0);
     DC_StoreAll();
-    v1 = mUnk_234.mUnk_3c.GetRawData();
+    v1 = mUnk_234.mPaletteFile.GetRawData();
     MIi_CpuCopy16(v1 + 0x60, v1 + 0x20, 0x20);
-    v2 = mUnk_234.mUnk_20.func_0200d52c();
+    v2 = mUnk_234.mScreenFile.func_0200d52c();
     for (v3 = 0; v3 < 0x300; v3++) {
         if (v2[v3] != 0) {
             v2[v3] = (v2[v3] & 0xfff) + 0xa020;
         }
     }
-    DC_FlushRange(v2, mUnk_234.mUnk_20.func_0200d540());
-    mUnk_234.func_0200a910(0, 0x400, 0);
-    mUnk_234.func_0200a988(0, 0x800, 0);
-    mUnk_234.func_0200aa00(0, 0x140, 0x40);
-    mUnk_234.func_0200a8e0();
-    mUnk_234.func_0200a900();
+    DC_FlushRange(v2, mUnk_234.mScreenFile.func_0200d540());
+    mUnk_234.UploadChars(0, 0x400, 0);
+    mUnk_234.UploadScreenMap(0, 0x800, 0);
+    mUnk_234.UploadPalette(0, 0x140, 0x40);
+    mUnk_234.UnloadCharFile();
+    mUnk_234.UnloadPaletteFile();
 }

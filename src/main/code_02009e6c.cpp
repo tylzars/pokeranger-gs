@@ -12,175 +12,175 @@
 #include "main/code_0200d218.h"
 #include "registers.h"
 
-const u16 data_02096c0c[14] = {8, 0xa, 0, 0, 0x1008, 0x100a, 0, 0, 1, 0, 0, 0, 1, 0};
+const u16 gBgControlOffsets[14] = {8, 0xa, 0, 0, 0x1008, 0x100a, 0, 0, 1, 0, 0, 0, 1, 0};
 
-s32 UnkStruct_02009e34::func_02009e6c(struct Unk02009e6c *a1) {
-    s32 v1;
+s32 BgControl::SetControl(struct BgControlParams *params) {
+    s32 isSet;
 
-    v1 = data_020a227c[mUnk_00](this, a1);
-    if (v1 == 0) {
-        return v1;
+    isSet = gBgControlSetters[mBg](this, params);
+    if (isSet == 0) {
+        return isSet;
     }
-    mUnk_04 = a1->mUnk_00;
-    mUnk_08 = a1->mUnk_04;
-    mUnk_0c = a1->mUnk_08;
-    mUnk_10 = a1->mUnk_0c;
-    mUnk_14 = a1->mUnk_10;
-    mUnk_18 = a1->mUnk_14;
-    return v1;
+    mKind = params->mKind;
+    mSizeCode = params->mSizeCode;
+    mScreenBase = params->mScreenBase;
+    mCharBase = params->mCharBase;
+    mColorMode = params->mColorMode;
+    mExtPlttSlot = params->mExtPlttSlot;
+    return isSet;
 }
 
-s32 func_02009ec8(s32 a0, s32 a1) {
-    s32 v1;
+s32 GetBgScreenSize(s32 kind, s32 sizeCode) {
+    s32 screenSize;
 
-    v1 = -1;
-    switch (a0) {
-        case 2:
-            switch (a1) {
+    screenSize = -1;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            switch (sizeCode) {
                 case 2:
-                    v1 = 0;
+                    screenSize = 0;
                     break;
                 case 3:
-                    v1 = 1;
+                    screenSize = 1;
                     break;
                 case 4:
-                    v1 = 2;
+                    screenSize = 2;
                     break;
                 case 5:
-                    v1 = 3;
+                    screenSize = 3;
                     break;
             }
             break;
-        case 3:
-            switch (a1) {
+        case BG_KIND_AFFINE:
+            switch (sizeCode) {
                 case 1:
-                    v1 = 0;
+                    screenSize = 0;
                     break;
                 case 2:
-                    v1 = 1;
+                    screenSize = 1;
                     break;
                 case 5:
-                    v1 = 2;
+                    screenSize = 2;
                     break;
                 case 8:
-                    v1 = 3;
+                    screenSize = 3;
                     break;
             }
             break;
-        case 4:
-            switch (a1) {
+        case BG_KIND_256X16_PLTT:
+            switch (sizeCode) {
                 case 1:
-                    v1 = 0;
+                    screenSize = 0;
                     break;
                 case 2:
-                    v1 = 1;
+                    screenSize = 1;
                     break;
                 case 5:
-                    v1 = 2;
+                    screenSize = 2;
                     break;
                 case 8:
-                    v1 = 3;
+                    screenSize = 3;
                     break;
             }
             break;
-        case 5:
-            switch (a1) {
+        case BG_KIND_256_BMP:
+            switch (sizeCode) {
                 case 1:
-                    v1 = 0;
+                    screenSize = 0;
                     break;
                 case 2:
-                    v1 = 1;
+                    screenSize = 1;
                     break;
                 case 3:
-                    v1 = 2;
+                    screenSize = 2;
                     break;
                 case 5:
-                    v1 = 3;
+                    screenSize = 3;
                     break;
             }
             break;
-        case 6:
-            switch (a1) {
+        case BG_KIND_DC_BMP:
+            switch (sizeCode) {
                 case 1:
-                    v1 = 0;
+                    screenSize = 0;
                     break;
                 case 2:
-                    v1 = 1;
+                    screenSize = 1;
                     break;
                 case 3:
-                    v1 = 2;
+                    screenSize = 2;
                     break;
                 case 5:
-                    v1 = 3;
+                    screenSize = 3;
                     break;
             }
             break;
-        case 7:
-            if (a1 != 6) {
-                if (a1 == 7) {
-                    v1 = 1;
+        case BG_KIND_LARGE_BMP:
+            if (sizeCode != 6) {
+                if (sizeCode == 7) {
+                    screenSize = 1;
                 }
             } else {
-                v1 = 0;
+                screenSize = 0;
             }
             break;
     }
-    return v1;
+    return screenSize;
 }
 
-s32 func_0200a084(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
-    s32 v1;
-    s32 v2;
+s32 SetMainBg0Control(BgControl *bgControl, struct BgControlParams *params) {
+    s32 screenSize;
+    s32 kind;
 
-    v1 = func_02009ec8(a1->mUnk_00, a1->mUnk_04);
-    if (v1 < 0) {
-        return 0;
+    screenSize = GetBgScreenSize(params->mKind, params->mSizeCode);
+    if (screenSize < 0) {
+        return FALSE;
     }
-    v2 = a1->mUnk_00;
-    switch (v2) {
-        case 2:
-            reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_10 << 7) | (a1->mUnk_08 << 8) |
-                            (a1->mUnk_0c << 2) | (a1->mUnk_14 << 0xd);
+    kind = params->mKind;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | (screenSize << 0xe) | (params->mColorMode << 7) |
+                            (params->mScreenBase << 8) | (params->mCharBase << 2) | (params->mExtPlttSlot << 0xd);
             break;
         case 1:
-            return 1;
+            return TRUE;
         case 0:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
+        case BG_KIND_AFFINE:
+        case BG_KIND_256X16_PLTT:
+        case BG_KIND_256_BMP:
+        case BG_KIND_DC_BMP:
+        case BG_KIND_LARGE_BMP:
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_0200a124(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
-    s32 v1;
-    s32 v2;
+s32 SetMainBg1Control(BgControl *bgControl, struct BgControlParams *params) {
+    s32 screenSize;
+    s32 kind;
 
-    v1 = func_02009ec8(a1->mUnk_00, a1->mUnk_04);
-    if (v1 < 0) {
-        return 0;
+    screenSize = GetBgScreenSize(params->mKind, params->mSizeCode);
+    if (screenSize < 0) {
+        return FALSE;
     }
-    v2 = a1->mUnk_00;
-    switch (v2) {
-        case 2:
-            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_10 << 7) | (a1->mUnk_08 << 8) |
-                            (a1->mUnk_0c << 2) | (a1->mUnk_14 << 0xd);
+    kind = params->mKind;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (screenSize << 0xe) | (params->mColorMode << 7) |
+                            (params->mScreenBase << 8) | (params->mCharBase << 2) | (params->mExtPlttSlot << 0xd);
             break;
         case 0:
         case 1:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
+        case BG_KIND_AFFINE:
+        case BG_KIND_256X16_PLTT:
+        case BG_KIND_256_BMP:
+        case BG_KIND_DC_BMP:
+        case BG_KIND_LARGE_BMP:
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 static inline void SetMainBG2ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
@@ -210,40 +210,40 @@ static inline void SetMainBG2ControlLargeBmp(int screenSize, int areaOver) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (areaOver << 13);
 }
 
-s32 func_0200a1bc(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+s32 SetMainBg2Control(BgControl *bgControl, struct BgControlParams *params) {
+    s32 screenSize __attribute__((aligned(4)));
+    s32 kind;
 
-    v1 = func_02009ec8(a1->mUnk_00, a1->mUnk_04);
-    if (v1 < 0) {
-        return 0;
+    screenSize = GetBgScreenSize(params->mKind, params->mSizeCode);
+    if (screenSize < 0) {
+        return FALSE;
     }
-    v2 = a1->mUnk_00;
-    switch (v2) {
-        case 2:
-            SetMainBG2ControlText(v1, a1->mUnk_10, a1->mUnk_08, a1->mUnk_0c);
+    kind = params->mKind;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            SetMainBG2ControlText(screenSize, params->mColorMode, params->mScreenBase, params->mCharBase);
             break;
-        case 3:
-            SetMainBG2ControlAffine(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
+        case BG_KIND_AFFINE:
+            SetMainBG2ControlAffine(screenSize, params->mAreaOver, params->mScreenBase, params->mCharBase);
             break;
-        case 4:
-            SetMainBG2Control256x16Pltt(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
+        case BG_KIND_256X16_PLTT:
+            SetMainBG2Control256x16Pltt(screenSize, params->mAreaOver, params->mScreenBase, params->mCharBase);
             break;
-        case 5:
-            SetMainBG2Control256Bmp(v1, a1->mUnk_18, a1->mUnk_08);
+        case BG_KIND_256_BMP:
+            SetMainBG2Control256Bmp(screenSize, params->mAreaOver, params->mScreenBase);
             break;
-        case 6:
-            SetMainBG2ControlDCBmp(v1, a1->mUnk_18, a1->mUnk_08);
+        case BG_KIND_DC_BMP:
+            SetMainBG2ControlDCBmp(screenSize, params->mAreaOver, params->mScreenBase);
             break;
-        case 7:
-            SetMainBG2ControlLargeBmp(v1, a1->mUnk_18);
+        case BG_KIND_LARGE_BMP:
+            SetMainBG2ControlLargeBmp(screenSize, params->mAreaOver);
             break;
         case 0:
         case 1:
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 static inline void SetMainBG3ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
@@ -269,92 +269,92 @@ static inline void SetMainBG3ControlDCBmp(int screenSize, int areaOver, int scre
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13);
 }
 
-s32 func_0200a324(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+s32 SetMainBg3Control(BgControl *bgControl, struct BgControlParams *params) {
+    s32 screenSize __attribute__((aligned(4)));
+    s32 kind;
 
-    v1 = func_02009ec8(a1->mUnk_00, a1->mUnk_04);
-    if (v1 < 0) {
-        return 0;
+    screenSize = GetBgScreenSize(params->mKind, params->mSizeCode);
+    if (screenSize < 0) {
+        return FALSE;
     }
-    v2 = a1->mUnk_00;
-    switch (v2) {
-        case 2:
-            SetMainBG3ControlText(v1, a1->mUnk_10, a1->mUnk_08, a1->mUnk_0c);
+    kind = params->mKind;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            SetMainBG3ControlText(screenSize, params->mColorMode, params->mScreenBase, params->mCharBase);
             break;
-        case 3:
-            SetMainBG3ControlAffine(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
+        case BG_KIND_AFFINE:
+            SetMainBG3ControlAffine(screenSize, params->mAreaOver, params->mScreenBase, params->mCharBase);
             break;
-        case 4:
-            SetMainBG3Control256x16Pltt(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
+        case BG_KIND_256X16_PLTT:
+            SetMainBG3Control256x16Pltt(screenSize, params->mAreaOver, params->mScreenBase, params->mCharBase);
             break;
-        case 5:
-            SetMainBG3Control256Bmp(v1, a1->mUnk_18, a1->mUnk_08);
+        case BG_KIND_256_BMP:
+            SetMainBG3Control256Bmp(screenSize, params->mAreaOver, params->mScreenBase);
             break;
-        case 6:
-            SetMainBG3ControlDCBmp(v1, a1->mUnk_18, a1->mUnk_08);
+        case BG_KIND_DC_BMP:
+            SetMainBG3ControlDCBmp(screenSize, params->mAreaOver, params->mScreenBase);
             break;
         case 0:
         case 1:
-        case 7:
+        case BG_KIND_LARGE_BMP:
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_0200a46c(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
-    s32 v1;
-    s32 v2;
+s32 SetSubBg0Control(BgControl *bgControl, struct BgControlParams *params) {
+    s32 screenSize;
+    s32 kind;
 
-    v1 = func_02009ec8(a1->mUnk_00, a1->mUnk_04);
-    if (v1 < 0) {
-        return 0;
+    screenSize = GetBgScreenSize(params->mKind, params->mSizeCode);
+    if (screenSize < 0) {
+        return FALSE;
     }
-    v2 = a1->mUnk_00;
-    switch (v2) {
-        case 2:
-            reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_10 << 7) | (a1->mUnk_08 << 8) |
-                                (a1->mUnk_0c << 2) | (a1->mUnk_14 << 0xd);
+    kind = params->mKind;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | (screenSize << 0xe) | (params->mColorMode << 7) |
+                                (params->mScreenBase << 8) | (params->mCharBase << 2) | (params->mExtPlttSlot << 0xd);
             break;
         case 0:
         case 1:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
+        case BG_KIND_AFFINE:
+        case BG_KIND_256X16_PLTT:
+        case BG_KIND_256_BMP:
+        case BG_KIND_DC_BMP:
+        case BG_KIND_LARGE_BMP:
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_0200a504(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
-    s32 v1;
-    s32 v2;
+s32 SetSubBg1Control(BgControl *bgControl, struct BgControlParams *params) {
+    s32 screenSize;
+    s32 kind;
 
-    v1 = func_02009ec8(a1->mUnk_00, a1->mUnk_04);
-    if (v1 < 0) {
-        return 0;
+    screenSize = GetBgScreenSize(params->mKind, params->mSizeCode);
+    if (screenSize < 0) {
+        return FALSE;
     }
-    v2 = a1->mUnk_00;
-    switch (v2) {
-        case 2:
-            reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_10 << 7) | (a1->mUnk_08 << 8) |
-                                (a1->mUnk_0c << 2) | (a1->mUnk_14 << 0xd);
+    kind = params->mKind;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | (screenSize << 0xe) | (params->mColorMode << 7) |
+                                (params->mScreenBase << 8) | (params->mCharBase << 2) | (params->mExtPlttSlot << 0xd);
             break;
         case 0:
         case 1:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
+        case BG_KIND_AFFINE:
+        case BG_KIND_256X16_PLTT:
+        case BG_KIND_256_BMP:
+        case BG_KIND_DC_BMP:
+        case BG_KIND_LARGE_BMP:
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 static inline void SetSubBG2ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
@@ -380,38 +380,38 @@ static inline void SetSubBG2ControlDCBmp(int screenSize, int areaOver, int scree
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13);
 }
 
-s32 func_0200a59c(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+s32 SetSubBg2Control(BgControl *bgControl, struct BgControlParams *params) {
+    s32 screenSize __attribute__((aligned(4)));
+    s32 kind;
 
-    v1 = func_02009ec8(a1->mUnk_00, a1->mUnk_04);
-    if (v1 < 0) {
-        return 0;
+    screenSize = GetBgScreenSize(params->mKind, params->mSizeCode);
+    if (screenSize < 0) {
+        return FALSE;
     }
-    v2 = a1->mUnk_00;
-    switch (v2) {
-        case 2:
-            SetSubBG2ControlText(v1, a1->mUnk_10, a1->mUnk_08, a1->mUnk_0c);
+    kind = params->mKind;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            SetSubBG2ControlText(screenSize, params->mColorMode, params->mScreenBase, params->mCharBase);
             break;
-        case 3:
-            SetSubBG2ControlAffine(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
+        case BG_KIND_AFFINE:
+            SetSubBG2ControlAffine(screenSize, params->mAreaOver, params->mScreenBase, params->mCharBase);
             break;
-        case 4:
-            SetSubBG2Control256x16Pltt(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
+        case BG_KIND_256X16_PLTT:
+            SetSubBG2Control256x16Pltt(screenSize, params->mAreaOver, params->mScreenBase, params->mCharBase);
             break;
-        case 5:
-            SetSubBG2Control256Bmp(v1, a1->mUnk_18, a1->mUnk_08);
+        case BG_KIND_256_BMP:
+            SetSubBG2Control256Bmp(screenSize, params->mAreaOver, params->mScreenBase);
             break;
-        case 6:
-            SetSubBG2ControlDCBmp(v1, a1->mUnk_18, a1->mUnk_08);
+        case BG_KIND_DC_BMP:
+            SetSubBG2ControlDCBmp(screenSize, params->mAreaOver, params->mScreenBase);
             break;
         case 0:
         case 1:
-        case 7:
+        case BG_KIND_LARGE_BMP:
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 static inline void SetSubBG3ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
@@ -437,162 +437,164 @@ static inline void SetSubBG3ControlDCBmp(int screenSize, int areaOver, int scree
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13);
 }
 
-s32 func_0200a6e4(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+s32 SetSubBg3Control(BgControl *bgControl, struct BgControlParams *params) {
+    s32 screenSize __attribute__((aligned(4)));
+    s32 kind;
 
-    v1 = func_02009ec8(a1->mUnk_00, a1->mUnk_04);
-    if (v1 < 0) {
-        return 0;
+    screenSize = GetBgScreenSize(params->mKind, params->mSizeCode);
+    if (screenSize < 0) {
+        return FALSE;
     }
-    v2 = a1->mUnk_00;
-    switch (v2) {
-        case 2:
-            SetSubBG3ControlText(v1, a1->mUnk_10, a1->mUnk_08, a1->mUnk_0c);
+    kind = params->mKind;
+    switch (kind) {
+        case BG_KIND_TEXT:
+            SetSubBG3ControlText(screenSize, params->mColorMode, params->mScreenBase, params->mCharBase);
             break;
-        case 3:
-            SetSubBG3ControlAffine(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
+        case BG_KIND_AFFINE:
+            SetSubBG3ControlAffine(screenSize, params->mAreaOver, params->mScreenBase, params->mCharBase);
             break;
-        case 4:
-            SetSubBG3Control256x16Pltt(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
+        case BG_KIND_256X16_PLTT:
+            SetSubBG3Control256x16Pltt(screenSize, params->mAreaOver, params->mScreenBase, params->mCharBase);
             break;
-        case 5:
-            SetSubBG3Control256Bmp(v1, a1->mUnk_18, a1->mUnk_08);
+        case BG_KIND_256_BMP:
+            SetSubBG3Control256Bmp(screenSize, params->mAreaOver, params->mScreenBase);
             break;
-        case 6:
-            SetSubBG3ControlDCBmp(v1, a1->mUnk_18, a1->mUnk_08);
+        case BG_KIND_DC_BMP:
+            SetSubBG3ControlDCBmp(screenSize, params->mAreaOver, params->mScreenBase);
             break;
         case 0:
         case 1:
-        case 7:
+        case BG_KIND_LARGE_BMP:
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-Unk0200a910::Unk0200a910() {}
+BgFiles::BgFiles() {}
 
-Unk0200a910::~Unk0200a910() {
-    mUnk_04.Unload();
-    mUnk_20.Unload();
-    mUnk_3c.Unload();
+BgFiles::~BgFiles() {
+    mCharFile.Unload();
+    mScreenFile.Unload();
+    mPaletteFile.Unload();
 }
 
-void Unk0200a910::func_0200a894() {
-    mUnk_04.Unload();
-    mUnk_20.Unload();
-    mUnk_3c.Unload();
+void BgFiles::Unload() {
+    mCharFile.Unload();
+    mScreenFile.Unload();
+    mPaletteFile.Unload();
 }
 
-void Unk0200a910::func_0200a8b8(void *a1, s32 a2, u8 *a3) {
-    gBinaryFileLoadManage->Load(a1, a2, a3, 0);
+void BgFiles::LoadFile(void *file, s32 fileId, u8 *buffer) {
+    gBinaryFileLoadManage->Load(file, fileId, buffer, 0);
 }
 
-void Unk0200a910::func_0200a8e0() {
-    mUnk_04.Unload();
+void BgFiles::UnloadCharFile() {
+    mCharFile.Unload();
 }
 
-void Unk0200a910::func_0200a8f0() {
-    mUnk_20.Unload();
+void BgFiles::UnloadScreenFile() {
+    mScreenFile.Unload();
 }
 
-void Unk0200a910::func_0200a900() {
-    mUnk_3c.Unload();
+void BgFiles::UnloadPaletteFile() {
+    mPaletteFile.Unload();
 }
 
-void Unk0200a910::func_0200a910(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
+void BgFiles::UploadChars(s32 srcOffset, s32 destOffset, s32 size) {
+    s32 isLoaded;
+    s32 copySize;
 
-    if (mUnk_04.mUnk_14 == 5) {
-        v1 = 1;
+    if (mCharFile.mUnk_14 == 5) {
+        isLoaded = 1;
     } else {
-        v1 = 0;
+        isLoaded = 0;
     }
-    v2 = a3;
-    if (v1 == 0) {
+    copySize = size;
+    if (isLoaded == 0) {
         return;
     }
-    if (v2 <= 0 || v2 > mUnk_04.GetDataSize() - a1) {
-        v2 = mUnk_04.GetDataSize() - a1;
+    if (copySize <= 0 || copySize > mCharFile.GetDataSize() - srcOffset) {
+        copySize = mCharFile.GetDataSize() - srcOffset;
     }
-    func_02009834(mUnk_00, (const void *) (a1 + (s32) mUnk_04.GetRawData()), a2, v2);
+    UploadBgChar(mBg, (const void *) (srcOffset + (s32) mCharFile.GetRawData()), destOffset, copySize);
 }
 
-void Unk0200a910::func_0200a988(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
+void BgFiles::UploadScreenMap(s32 srcOffset, s32 destOffset, s32 size) {
+    s32 isLoaded;
+    s32 copySize;
 
-    v1 = mUnk_20.mUnk_14 == 5;
-    v2 = a3;
-    if (v1 == 0) {
+    isLoaded = mScreenFile.mUnk_14 == 5;
+    copySize = size;
+    if (isLoaded == 0) {
         return;
     }
-    if (v2 <= 0 || v2 > mUnk_20.func_0200d540() - a1) {
-        v2 = mUnk_20.func_0200d540() - a1;
+    if (copySize <= 0 || copySize > mScreenFile.func_0200d540() - srcOffset) {
+        copySize = mScreenFile.func_0200d540() - srcOffset;
     }
-    func_02009858(mUnk_00, (const void *) (a1 + (s32) mUnk_20.func_0200d52c()), a2, v2);
+    UploadBgScr(mBg, (const void *) (srcOffset + (s32) mScreenFile.func_0200d52c()), destOffset, copySize);
 }
 
-void Unk0200a910::func_0200aa00(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void BgFiles::UploadPalette(s32 srcOffset, s32 destOffset, s32 size) {
+    s32 isLoaded;
+    s32 copySize;
+    s32 bgNumber;
 
-    if (mUnk_3c.mUnk_14 == 5) {
-        v1 = 1;
+    if (mPaletteFile.mUnk_14 == 5) {
+        isLoaded = 1;
     } else {
-        v1 = 0;
+        isLoaded = 0;
     }
-    v2 = a3;
-    if (v1 == 0) {
+    copySize = size;
+    if (isLoaded == 0) {
         return;
     }
-    if (v2 <= 0 || v2 > mUnk_3c.GetDataSize() - a1) {
-        v2 = mUnk_3c.GetDataSize() - a1;
+    if (copySize <= 0 || copySize > mPaletteFile.GetDataSize() - srcOffset) {
+        copySize = mPaletteFile.GetDataSize() - srcOffset;
     }
-    v3 = mUnk_00;
-    func_020098c4((v3 >> 2) & 1, (const void *) (a1 + (s32) mUnk_3c.GetRawData()), a2, v2);
+    bgNumber = mBg;
+    UploadBgPltt((bgNumber >> 2) & 1, (const void *) (srcOffset + (s32) mPaletteFile.GetRawData()), destOffset,
+                 copySize);
 }
 
-s32 Unk0200aa80::func_0200aa80() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 BgFilesView::GetBgExtPlttOffset() {
+    s32 bgNumber;
+    s32 controlOffset;
+    s32 slot;
 
-    v1 = mUnk_00;
-    v2 = data_02096c0c[v1];
-    v3 = v1 & 3;
-    if (v2 != 0 && (*(u16 *) ((u8 *) v2 + 0x4000000) & 0x2000) != 0) {
-        v3 += 2;
+    bgNumber = mBg;
+    controlOffset = gBgControlOffsets[bgNumber];
+    slot = bgNumber & 3;
+    if (controlOffset != 0 && (*(u16 *) ((u8 *) controlOffset + 0x4000000) & 0x2000) != 0) {
+        slot += 2;
     }
-    return v3 << 0xd;
+    return slot << 0xd;
 }
 
-void func_0200aab8(struct Unk0200aa80 *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void UploadBgFilesExtPalette(struct BgFilesView *files, s32 srcOffset, s32 size) {
+    s32 isLoaded;
+    s32 copySize;
+    s32 destOffset;
+    s32 bgNumber;
 
-    if (a0->mUnk_3c.mUnk_14 == 5) {
-        v1 = 1;
+    if (files->mPaletteFile.mUnk_14 == 5) {
+        isLoaded = 1;
     } else {
-        v1 = 0;
+        isLoaded = 0;
     }
-    v2 = a2;
-    if (v1 == 0) {
+    copySize = size;
+    if (isLoaded == 0) {
         return;
     }
-    if (v2 <= 0 || v2 > a0->mUnk_3c.GetDataSize() - a1) {
-        v2 = a0->mUnk_3c.GetDataSize() - a1;
+    if (copySize <= 0 || copySize > files->mPaletteFile.GetDataSize() - srcOffset) {
+        copySize = files->mPaletteFile.GetDataSize() - srcOffset;
     }
-    v3 = a0->func_0200aa80();
-    v4 = a0->mUnk_00;
-    func_0200993c((v4 >> 2) & 1, (void *) (a1 + (s32) a0->mUnk_3c.GetRawData()), v3, v2);
+    destOffset = files->GetBgExtPlttOffset();
+    bgNumber = files->mBg;
+    UploadBgExtPltt((bgNumber >> 2) & 1, (void *) (srcOffset + (s32) files->mPaletteFile.GetRawData()), destOffset,
+                    copySize);
 }
 
-s32 (*data_020a227c[8])(UnkStruct_02009e34 *, struct Unk02009e6c *) = {func_0200a084, func_0200a124, func_0200a1bc,
-                                                                       func_0200a324, func_0200a46c, func_0200a504,
-                                                                       func_0200a59c, func_0200a6e4};
+s32 (*gBgControlSetters[8])(BgControl *, struct BgControlParams *) = {
+    SetMainBg0Control, SetMainBg1Control, SetMainBg2Control, SetMainBg3Control,
+    SetSubBg0Control,  SetSubBg1Control,  SetSubBg2Control,  SetSubBg3Control};

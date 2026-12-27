@@ -118,7 +118,7 @@ s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020
                 }
             }
         } else {
-            v11 = data_020aa770.func_0200918c(0x10000e8, v9);
+            v11 = gMessageFiles.GetMessage(0x10000e8, v9);
         }
         v12 = (NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10 << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;

@@ -110,42 +110,42 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     COBJText *v16;
     struct Unkov003_020f8eacX *v15;
 
-    struct Unk0200a910 b0;
-    b0.func_0200a894();
-    b0.mUnk_00 = 1;
-    b0.func_0200a8b8(&b0.mUnk_04, 0x2546, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0x2548, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0x2547, 0);
+    struct BgFiles b0;
+    b0.Unload();
+    b0.mBg = 1;
+    b0.LoadFile(&b0.mCharFile, 0x2546, 0);
+    b0.LoadFile(&b0.mScreenFile, 0x2548, 0);
+    b0.LoadFile(&b0.mPaletteFile, 0x2547, 0);
     DC_StoreAll();
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
-    mUnk_00.func_0200abb8();
-    func_0200b0dc(&mUnk_00.mUnk_38, 0x254a);
-    func_0200b0dc(&mUnk_00.mUnk_54, 0x2549);
-    func_0200b0dc(&mUnk_00, 0x254b);
-    func_0200b0dc(&mUnk_00.mUnk_1c, 0x254c);
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0, 0);
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
+    mUnk_00.Unload();
+    LoadBinaryFile(&mUnk_00.mCellFile, 0x254a);
+    LoadBinaryFile(&mUnk_00.mAnimFile, 0x2549);
+    LoadBinaryFile(&mUnk_00, 0x254b);
+    LoadBinaryFile(&mUnk_00.mPaletteFile, 0x254c);
     DC_StoreAll();
-    mUnk_00.func_0200ac1c(0, 0, 0x4000, 0);
+    mUnk_00.UploadChars(0, 0, 0x4000, 0);
     v2 = data_020b99f8->func_v29();
     v3 = 7;
     v4 = 0x100;
     v5 = 0xe0;
     for (; v3 >= 0; v3--) {
         if (v3 != v2 && v3 != v2 + 4) {
-            mUnk_00.func_0200aca8(0, v5, v4, 0x20);
+            mUnk_00.UploadPalette(0, v5, v4, 0x20);
             v4 -= 0x20;
         }
         v5 -= 0x20;
     }
-    mUnk_00.func_0200abe0();
-    mUnk_00.func_0200abec();
+    mUnk_00.UnloadCharFile();
+    mUnk_00.UnloadPaletteFile();
     for (v7 = 0; v7 < 3; v7++) {
-        mUnk_78[v7].func_0200b29c();
-        mUnk_78[v7].mUnk_00 = (UnkStruct_0200ab40 *) this;
+        mUnk_78[v7].ResetDrawParams();
+        mUnk_78[v7].mFiles = (ObjFiles *) this;
         mUnk_78[v7].SetCell(0);
     }
     v10 = &mUnk_210;
@@ -229,7 +229,7 @@ void Unkov003_020f8eacT::func_ov003_020f92a4(s32 a1, s32 a2) {
     char spc[72];
 
     v1 = data_020b99f8->func_020445fc(a2);
-    OS_SPrintf(spc, data_ov003_0211c1b0, v1, data_020aa770.func_0200918c(0x1000001, 1));
+    OS_SPrintf(spc, data_ov003_0211c1b0, v1, gMessageFiles.GetMessage(0x1000001, 1));
     v2 = &mUnk_210;
     v2->PrintText(a1, 0x70, 0, 1, spc, 1);
 }
@@ -282,24 +282,24 @@ void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
     GX_ResetBankForOBJ();
     GX_SetBankForBG(mUnk_60);
     GX_SetBankForOBJ(mUnk_64);
-    func_020094f8(0, 3);
-    func_020094f8(1, 2);
+    SetBgPriority(0, 3);
+    SetBgPriority(1, 2);
     GX_SetVisiblePlane(mUnk_68);
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
-    UnkStruct_02009e34 b32;
-    struct Unk02009e6c b4;
+    BgControl b32;
+    struct BgControlParams b4;
 
-    b32.func_02009e64(1);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 6;
-    b4.mUnk_0c = 0;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
+    b32.SetBg(1);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 6;
+    b4.mCharBase = 0;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
     reg_G2_BG1OFS = 0;
-    data_020aa770.func_020091b0(0x1000000);
-    data_020aa770.func_020091b0(0x100010c);
+    gMessageFiles.Unload(0x1000000);
+    gMessageFiles.Unload(0x100010c);
     if (a1->func_ov003_020d40cc() != 0) {
         data_020b4da4.Init(1, 2, 1);
     }
@@ -423,23 +423,23 @@ s32 CCaptureBeforeState::func_v2() {
 void CCaptureBeforeState::func_ov003_020f99f0(CCaptureContext *a1) {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc;
-    struct Unk0200a910 b0;
-    b0.mUnk_00 = 1;
-    b0.func_0200a8b8(&b0.mUnk_04, 0x255b, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0x255c, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0x255d, 0);
+    struct BgFiles b0;
+    b0.mBg = 1;
+    b0.LoadFile(&b0.mCharFile, 0x255b, 0);
+    b0.LoadFile(&b0.mPaletteFile, 0x255c, 0);
+    b0.LoadFile(&b0.mScreenFile, 0x255d, 0);
     DC_StoreAll();
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a900();
-    b0.func_0200a8f0();
+    b0.UploadChars(0, 0, 0);
+    b0.UploadPalette(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UnloadCharFile();
+    b0.UnloadPaletteFile();
+    b0.UnloadScreenFile();
 }
 
 void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     u16 c;
-    UnkStruct_020aa770 *g;
+    MessageFiles *g;
     CCapturePokemonManage *b;
     struct Unkov003_020d1d38W *h;
     const char *d;
@@ -447,8 +447,8 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     CBGText *a;
     char f[128];
 
-    data_020aa770.func_0200910c(0x1000000);
-    data_020aa770.func_0200910c(0x100010c);
+    gMessageFiles.FindOrLoad(0x1000000);
+    gMessageFiles.FindOrLoad(0x100010c);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000117);
     a = new CBGText;
     a->SetupBg(2, 1, 3);
@@ -456,34 +456,34 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     a->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = data_ov003_0211e22c;
     c = data_020bd37c.func_0205f25c((b->func_02012dd0(0))->mUnk_1e6)->mUnk_2e;
-    g = &data_020aa770;
+    g = &gMessageFiles;
     h = &data_020b797c.mUnk_13c;
-    d = g->func_0200918c(0x1000000, h->mUnk_18);
+    d = g->GetMessage(0x1000000, h->mUnk_18);
     if (b->func_ov003_020f3c0c() > 1) {
         if (h->mUnk_18 == 1) {
-            d = g->func_0200918c(0x1000000, 0x12);
+            d = g->GetMessage(0x1000000, 0x12);
         }
         if (h->mUnk_18 == 2) {
-            d = g->func_0200918c(0x1000000, 0x13);
+            d = g->GetMessage(0x1000000, 0x13);
         }
     }
-    e = g->func_0200918c(0x100010c, c);
+    e = g->GetMessage(0x100010c, c);
     if (b->func_ov003_020f3c0c() > 1) {
-        e = g->func_0200918c(0x100010c, 0x1f0);
+        e = g->GetMessage(0x100010c, 0x1f0);
     }
     switch (data_020bd32c.func_0205eb40()) {
         case 1:
             if (b->func_ov003_020f3c0c() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->GetMessage(0x1000000, 0x10));
             } else {
-                OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->func_0200918c(0x1000000, 0xf));
+                OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->GetMessage(0x1000000, 0xf));
             }
             break;
         case 2:
             if (b->func_ov003_020f3c0c() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0x10));
             } else {
-                const char *k = g->func_0200918c(0x1000000, 0xf);
+                const char *k = g->GetMessage(0x1000000, 0xf);
 
                 if (h->mUnk_18 == 10 || h->mUnk_18 == 11) {
                     OS_SPrintf(f, "%s%s%s%s%s", e, ", ", d, " ", k);
@@ -494,25 +494,25 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
             break;
         case 3:
             if (b->func_ov003_020f3c0c() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0x10));
             } else {
-                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->func_0200918c(0x1000000, 0xf));
+                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0xf));
             }
             break;
         case 4:
             if (b->func_ov003_020f3c0c() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0x10), " ", e, " ", d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0x10), " ", e, " ", d);
             } else {
-                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0xf), " ", e, " ", d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, " ", d);
             }
             break;
         case 5:
             if (b->func_ov003_020f3c0c() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0x10), " ", e, " ", d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0x10), " ", e, " ", d);
             } else if (h->mUnk_18 == 10 || h->mUnk_18 == 11) {
-                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0xf), " ", e, ", ", d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, ", ", d);
             } else {
-                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0xf), " ", e, " ", d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, " ", d);
             }
             break;
     }

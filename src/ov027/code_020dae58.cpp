@@ -1441,8 +1441,8 @@ void CRangerNetScene::func_v15() {
 }
 
 void CRangerNetScene::func_v16() {
-    data_020aa7a0.func_02009dd0(1);
-    data_020aa7a0.func_02009de4(0x60);
+    gDisplaySystem.InitTexturePool(1);
+    gDisplaySystem.InitPalettePool(0x60);
     GX_SetBankForBG(2);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(0);
@@ -1466,13 +1466,13 @@ void CRangerNetScene::func_v22() {
     func_020624e4(0x17d);
     func_020624e4(0xe5);
     func_020624e4(0x1fb);
-    mUnk_2398->func_0200910c(0x010000f7);
-    mUnk_2398->func_0200910c(0x010000f8);
-    mUnk_2398->func_0200910c(0x010000f9);
-    mUnk_2398->func_0200910c(0x010000f0);
-    mUnk_2398->func_0200910c(0x010000f1);
-    mUnk_2398->func_0200910c(0x0100010b);
-    mUnk_2398->func_0200910c(0x01000041);
+    mUnk_2398->FindOrLoad(0x010000f7);
+    mUnk_2398->FindOrLoad(0x010000f8);
+    mUnk_2398->FindOrLoad(0x010000f9);
+    mUnk_2398->FindOrLoad(0x010000f0);
+    mUnk_2398->FindOrLoad(0x010000f1);
+    mUnk_2398->FindOrLoad(0x0100010b);
+    mUnk_2398->FindOrLoad(0x01000041);
     mUnk_10.func_02018354(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
     mUnk_10.func_02018354(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
     func_ov027_020deae8();
@@ -2863,8 +2863,7 @@ UnkStruct_ov027_020e2634::UnkStruct_ov027_020e2634() {
 
 UnkStruct_ov027_020e2634::~UnkStruct_ov027_020e2634() {}
 
-void UnkStruct_ov027_020e2634::func_ov027_020e2664(CRangerNetScene *a1, UnkStruct_02016094 *a2,
-                                                   UnkStruct_020aa770 *a3) {
+void UnkStruct_ov027_020e2634::func_ov027_020e2664(CRangerNetScene *a1, UnkStruct_02016094 *a2, MessageFiles *a3) {
     mUnk_08 = a1;
     mUnk_0c = a2;
     mUnk_10 = a3;
@@ -2878,10 +2877,10 @@ void UnkStruct_ov027_020e2634::func_ov027_020e26ac(s32 a1, s32 a2) {
     mUnk_18 = a2;
     mUnk_0c->func_02016d6c(0, 0x1f, 1);
     mUnk_0c->func_02016c84(0, 0x1f, 6);
-    mUnk_0c->func_02016750(0, 0x1a, mUnk_10->func_0200918c(0x10000f9, 8), 0x2c, 0, 1, 1, 0);
+    mUnk_0c->func_02016750(0, 0x1a, mUnk_10->GetMessage(0x10000f9, 8), 0x2c, 0, 1, 1, 0);
     mUnk_0c->func_02016d6c(0, 0x20, 1);
     mUnk_0c->func_02016c84(0, 0x20, 8);
-    mUnk_0c->func_02016750(0, 0x1a, mUnk_10->func_0200918c(0x10000f9, 9), 0x8c, 0, 1, 1, 0);
+    mUnk_0c->func_02016750(0, 0x1a, mUnk_10->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, 0);
     mUnk_00 = 0;
     mUnk_08->func_ov027_020de084(0);
 }

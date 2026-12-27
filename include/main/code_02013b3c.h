@@ -78,7 +78,7 @@ public:
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ class UnkStruct_02016094 *mUnk_38;
-    /* 3c */ struct UnkStruct_0200ab40 *mUnk_3c[8];
+    /* 3c */ struct ObjFiles *mUnk_3c[8];
     /* 5c */ u32 mUnk_5c;
     /* 60 */ CMenuComponent **mUnk_60;
     /* 64 */ struct UnkStruct_0201b0f0 *mUnk_64;
@@ -179,7 +179,7 @@ class CMenuExtObj : public CMenuComponent {
 public:
     CMenuExtObj();
     virtual ~CMenuExtObj();
-    void func_0201b014(struct UnkStruct_0200ab40 *a1, s32 a2);
+    void func_0201b014(struct ObjFiles *a1, s32 a2);
     void func_0201b034(s32 a1);
     void func_0201b03c(s32 a1, s32 a2);
     void func_0201b048();
@@ -250,7 +250,7 @@ struct Unk0201b7f8Y;
 struct UnkS32x4;
 class COBJText;
 class CBGText;
-struct UnkStruct_0200ab40;
+struct ObjFiles;
 void *operator new(unsigned long a);
 void operator delete(void *a) throw();
 
@@ -272,12 +272,12 @@ struct UnkStruct_02016148 {
 
     /* 0000 */ class COBJText *mUnk_00;
     /* 0004 */ class CBGText *mUnk_04;
-    /* 0008 */ struct UnkStruct_0200ab40 mUnk_08[8];
+    /* 0008 */ struct ObjFiles mUnk_08[8];
     /* 03c8 */ s32 mUnk_3c8;
     /* 03cc */ s32 mUnk_3cc;
     /* 03d0 */ s32 mUnk_3d0;
     /* 03d4 */ s32 mUnk_3d4;
-    /* 03d8 */ struct UnkStruct_0200ab40 mUnk_3d8[24];
+    /* 03d8 */ struct ObjFiles mUnk_3d8[24];
     /* 0f18 */ s32 mUnk_f18[24];
     /* 0f78 */ s32 mUnk_f78[24];
     /* 0fd8 */ s32 mUnk_fd8;
@@ -322,9 +322,9 @@ public:
     void func_02017f4c(s32 a1);
     void func_02018354(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_0201849c();
-    struct UnkStruct_0200ab40 *func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    struct ObjFiles *func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_02018fc4();
-    void func_02019218(s32 a1, UnkStruct_0200ab40 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void func_02019218(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
     void func_0201633c(s32 a1, s32 a2, s32 a3);
     void func_020163b0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -376,11 +376,11 @@ public:
     void func_02018320();
     class CMenu *func_02018574(s32 a1, s32 a2);
     class CMenuComponent *func_02018624(s32 a1, s32 a2);
-    struct UnkStruct_0200ab40 *func_02018650(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    struct ObjFiles *func_02018650(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     s32 func_020188bc();
     class COBJText *func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
     CBGText *func_02018bdc(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
-    struct UnkStruct_0200ab40 *func_02019348(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    struct ObjFiles *func_02019348(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_0201973c();
 
     inline void func_ov016_020d0b0c_inline3(s32 a, s32 b, s32 c, s32 d) {

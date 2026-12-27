@@ -39,7 +39,7 @@ CMenuExtObj::CMenuExtObj() {
 CMenuExtObj::~CMenuExtObj() {}
 
 void CMenuExtObj::func_v2(s32 a1) {
-    mUnk_34.func_0200b2c0();
+    mUnk_34.AdvanceAnimation();
     func_v3();
 }
 
@@ -90,8 +90,8 @@ void CMenuExtObj::func_v4() {
 
 void CMenuExtObj::func_v8(s32 a1, s32 a2) {}
 
-void CMenuExtObj::func_0201b014(struct UnkStruct_0200ab40 *a1, s32 a2) {
-    mUnk_34.mUnk_00 = a1;
+void CMenuExtObj::func_0201b014(struct ObjFiles *a1, s32 a2) {
+    mUnk_34.mFiles = a1;
     mUnk_34.SetAnimation(a2, 0x1000, 0);
 }
 
@@ -100,8 +100,8 @@ void CMenuExtObj::func_0201b034(s32 a1) {
 }
 
 void CMenuExtObj::func_0201b03c(s32 a1, s32 a2) {
-    mUnk_34.mUnk_70 = a1;
-    mUnk_34.mUnk_74 = a2;
+    mUnk_34.mScaleX = a1;
+    mUnk_34.mScaleY = a2;
 }
 
 void CMenuExtObj::func_0201b048() {
@@ -139,39 +139,39 @@ void UnkStruct_0201b0f0::func_0201b154() {
     mUnk_178 = -1;
     mUnk_17c = -1;
     for (v1 = 0; v1 < 4; v1++) {
-        mUnk_00[v1].func_0200a894();
+        mUnk_00[v1].Unload();
         mUnk_160[v1] = 0;
     }
 }
 
 void UnkStruct_0201b0f0::func_0201b19c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    Unk0200a910 *v1;
-    Unk0200a910 *v2;
+    BgFiles *v1;
+    BgFiles *v2;
 
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        mUnk_00[a2].mUnk_00 = a2 | (a1 << 2);
+        mUnk_00[a2].mBg = a2 | (a1 << 2);
         v1 = &mUnk_00[a2];
         if (mUnk_174 != a4) {
-            v1->func_0200a8b8(&v1->mUnk_04, a4, 0);
+            v1->LoadFile(&v1->mCharFile, a4, 0);
         }
-        v1->func_0200a8b8(&v1->mUnk_20, a3, 0);
+        v1->LoadFile(&v1->mScreenFile, a3, 0);
         if (mUnk_17c != a5) {
-            v1->func_0200a8b8(&v1->mUnk_3c, a5, 0);
+            v1->LoadFile(&v1->mPaletteFile, a5, 0);
         }
         DC_StoreAll();
         if (mUnk_174 != a4) {
-            v1->func_0200a910(0, 0, 0);
+            v1->UploadChars(0, 0, 0);
         }
-        v1->func_0200a988(0, 0, 0);
+        v1->UploadScreenMap(0, 0, 0);
         if (mUnk_17c != a5) {
-            v1->func_0200aa00(0, 0, 0);
+            v1->UploadPalette(0, 0, 0);
         }
         if (mUnk_174 != a4) {
-            v1->func_0200a8e0();
+            v1->UnloadCharFile();
         }
-        v1->func_0200a8f0();
+        v1->UnloadScreenFile();
         if (mUnk_17c != a5) {
-            v1->func_0200a900();
+            v1->UnloadPaletteFile();
         }
         mUnk_174 = a4;
         mUnk_178 = a3;
@@ -181,10 +181,10 @@ void UnkStruct_0201b0f0::func_0201b19c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     v2 = &mUnk_00[a2];
     mUnk_170 = 0;
     mUnk_160[a2] = 1;
-    mUnk_00[a2].mUnk_00 = a2 | (a1 << 2);
-    v2->func_0200a8b8(&v2->mUnk_04, a4, 0);
-    v2->func_0200a8b8(&v2->mUnk_20, a3, 0);
-    v2->func_0200a8b8(&v2->mUnk_3c, a5, 0);
+    mUnk_00[a2].mBg = a2 | (a1 << 2);
+    v2->LoadFile(&v2->mCharFile, a4, 0);
+    v2->LoadFile(&v2->mScreenFile, a3, 0);
+    v2->LoadFile(&v2->mPaletteFile, a5, 0);
 }
 
 static inline BOOL func_0201b328_done(s32 a0) {
@@ -204,15 +204,15 @@ s32 UnkStruct_0201b0f0::func_0201b328() {
     if (v1 >= 4) {
         return 1;
     }
-    if (func_0201b328_done(mUnk_00[v1].mUnk_04.mUnk_14) && func_0201b328_done(mUnk_00[v1].mUnk_20.mUnk_14) &&
-        func_0201b328_done(mUnk_00[v1].mUnk_3c.mUnk_14)) {
+    if (func_0201b328_done(mUnk_00[v1].mCharFile.mUnk_14) && func_0201b328_done(mUnk_00[v1].mScreenFile.mUnk_14) &&
+        func_0201b328_done(mUnk_00[v1].mPaletteFile.mUnk_14)) {
         DC_StoreAll();
-        mUnk_00[v1].func_0200a910(0, 0, 0);
-        mUnk_00[v1].func_0200a988(0, 0, 0);
-        mUnk_00[v1].func_0200aa00(0, 0, 0);
-        mUnk_00[v1].func_0200a8e0();
-        mUnk_00[v1].func_0200a8f0();
-        mUnk_00[v1].func_0200a900();
+        mUnk_00[v1].UploadChars(0, 0, 0);
+        mUnk_00[v1].UploadScreenMap(0, 0, 0);
+        mUnk_00[v1].UploadPalette(0, 0, 0);
+        mUnk_00[v1].UnloadCharFile();
+        mUnk_00[v1].UnloadScreenFile();
+        mUnk_00[v1].UnloadPaletteFile();
         v5 = mUnk_170 + 1;
         mUnk_170 = v5;
         return v5 >= 4;

@@ -58,7 +58,7 @@ void CTutorialObject::func_v2(s32 a1) {
     s32 v2;
     struct Unk02010668 *v3;
     s32 v4;
-    struct UnkStruct_0200ab40 *v5;
+    struct ObjFiles *v5;
     s32 v6;
 
     if ((mUnk_260 & 2) != 0) {
@@ -72,14 +72,14 @@ void CTutorialObject::func_v2(s32 a1) {
         }
     }
     if ((mUnk_260 & 8) != 0 && (v5 = data_020c15a8.func_02063570(mUnk_2ac)) != 0) {
-        CG2DCell::mUnk_00 = v5;
+        CG2DCell::mFiles = v5;
         SetAnimation(mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;
     }
     CActor::func_v2(b1);
     func_02064308();
     if ((mUnk_260 & 4) != 0) {
-        ((CG2DCell *) &this->CG2DCell::mUnk_00)->func_0200b2c0();
+        ((CG2DCell *) &this->CG2DCell::mFiles)->AdvanceAnimation();
     }
     v6 = mUnk_25c;
     switch (v6) {
@@ -119,7 +119,7 @@ void CTutorialObject::func_v3() {
         return;
     }
     struct Unk020031ac sp0 = *func_v11();
-    DrawOamsToOamBuffer(&this->CG2DCell::mUnk_00, GetObjCharVramMode(), gScreenOamBuffers, &sp0);
+    DrawOamsToOamBuffer(&this->CG2DCell::mFiles, GetObjCharVramMode(), gScreenOamBuffers, &sp0);
 }
 
 void CTutorialObject::func_02063f00() {
@@ -293,12 +293,12 @@ void CTutorialObject::func_0206435c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4
 }
 
 void CTutorialObject::func_020643f0(s32 a1) {
-    struct UnkStruct_0200ab40 *v1;
+    struct ObjFiles *v1;
     s32 v2;
 
     mUnk_2ac = a1;
     v1 = data_020c15a8.func_02063570(a1);
-    CG2DCell::mUnk_00 = v1;
+    CG2DCell::mFiles = v1;
     v2 = mUnk_260;
     if (v1 != 0) {
         mUnk_260 = v2 | 0x20;
@@ -315,4 +315,3 @@ void CTutorialObject::func_02064434(s32 a1, s32 a2) {
     }
     SetAnimation(mUnk_2a8, 0x1000, 0);
 }
-

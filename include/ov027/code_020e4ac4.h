@@ -6,7 +6,7 @@
 struct Unkov027_020e12dc;
 class UnkStruct_ov027_020e537c;
 class UnkStruct_02016094;
-class UnkStruct_020aa770;
+class MessageFiles;
 class CRangerNetScene;
 
 struct Unkov027_020e1298 func_ov027_020e5064(struct Unkov027_020e12dc a1, struct Unkov027_020e12dc a2,

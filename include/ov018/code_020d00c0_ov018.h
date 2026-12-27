@@ -5,7 +5,7 @@
 #include "main/code_0200d000.h"
 #include "main/code_02013b3c.h"
 
-class UnkStruct_020aa770;
+class MessageFiles;
 class UnkStruct_020b617c;
 
 class CStylerCustomScene : public CScene {
@@ -53,7 +53,7 @@ public:
     /* 002c */ s32 mUnk_2c;
     /* 0030 */ UnkStruct_02016094 mUnk_30;
     /* 23b8 */ UnkStruct_020b617c *mUnk_23b8;
-    /* 23bc */ UnkStruct_020aa770 *mUnk_23bc;
+    /* 23bc */ MessageFiles *mUnk_23bc;
     /* 23c0 */ s32 mUnk_23c0[7];
     /* 23dc */ s32 mUnk_23dc[7];
     /* 23f8 */ s32 mUnk_23f8;

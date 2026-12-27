@@ -66,7 +66,7 @@ CBrowserScene::~CBrowserScene() {}
 
 void CBrowserScene::InitGraphics() {
     gBinaryFileLoadManage->SetAsync(0, "BrowserScene.cpp", 0x48, __FUNCTION__);
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     GX_SetBankForTexPltt(0);
@@ -74,54 +74,54 @@ void CBrowserScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
-    UnkStruct_02009e34 b32;
-    struct Unk02009e6c b4;
+    BgControl b32;
+    struct BgControlParams b4;
 
-    b32.func_02009e64(0);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 0;
-    b4.mUnk_0c = 3;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(1);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 1;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(2);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 2;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(3);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 3;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    func_020094f8(1, 0);
-    func_020094f8(0, 1);
-    func_020094f8(2, 2);
-    func_020094f8(3, 3);
+    b32.SetBg(0);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 0;
+    b4.mCharBase = 3;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(1);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 1;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(2);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 2;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(3);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 3;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    SetBgPriority(1, 0);
+    SetBgPriority(0, 1);
+    SetBgPriority(2, 2);
+    SetBgPriority(3, 3);
     GX_SetVisiblePlane(0x17);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020601dc(&mUnk_2b98);
     OS_WaitVBlankIntr();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
 }
 
 void CBrowserScene::LoadResource() {
-    UnkStruct_020aa770 *v1;
+    MessageFiles *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -148,17 +148,17 @@ void CBrowserScene::LoadResource() {
     mUnk_2b88 = mUnk_2b84;
     mUnk_2b8c = 0;
     mUnk_2b90 = 0;
-    v1 = &data_020aa770;
+    v1 = &gMessageFiles;
     mUnk_20 = 0;
     mUnk_24 = -1;
     mUnk_2bd8 = 0;
-    v1->func_0200910c(0x1000105);
-    v1->func_0200910c(0x10000e4);
-    v1->func_0200910c(0x100010c);
-    v1->func_0200910c(0x1000106);
-    v1->func_0200910c(0x1000108);
-    v1->func_0200910c(0x1000109);
-    v1->func_0200910c(0x100003d);
+    v1->FindOrLoad(0x1000105);
+    v1->FindOrLoad(0x10000e4);
+    v1->FindOrLoad(0x100010c);
+    v1->FindOrLoad(0x1000106);
+    v1->FindOrLoad(0x1000108);
+    v1->FindOrLoad(0x1000109);
+    v1->FindOrLoad(0x100003d);
     mUnk_2c.func_0201620c(1, 0);
     mUnk_2c.func_02018354(0, 0x1378, 0x2b00, 0x4000, 0, 1, 0);
     mUnk_2c.func_02016704(0, 29, 0, 0x1000115, -1, -1);
@@ -222,9 +222,9 @@ void CBrowserScene::LoadResource() {
         func_ov008_020d286c();
     }
     if (mUnk_14 == 0) {
-        mUnk_2c.func_02016750(0, 14, v1->func_0200918c(0x1000105, 6), 40, 2, 5, 1, 0);
+        mUnk_2c.func_02016750(0, 14, v1->GetMessage(0x1000105, 6), 40, 2, 5, 1, 0);
     } else {
-        mUnk_2c.func_02016750(0, 14, v1->func_0200918c(0x1000105, 8), 40, 2, 5, 1, 0);
+        mUnk_2c.func_02016750(0, 14, v1->GetMessage(0x1000105, 8), 40, 2, 5, 1, 0);
     }
     OS_SPrintf(v8, "%03d", mUnk_2b8c);
     mUnk_2c.func_02016750(0, 15, v8, 16, 2, 5, 1, 0);
@@ -245,7 +245,7 @@ void CBrowserScene::LoadResource() {
 }
 
 void CBrowserScene::ReleaseResource() {
-    data_020aa770.func_02009094();
+    gMessageFiles.UnloadAll();
     mUnk_2c.func_02017d5c();
     data_020bd444.func_0205f410();
     data_020bd46c.func_0205f470();
@@ -544,7 +544,7 @@ s32 CBrowserScene::func_ov008_020d1818() {
     if (func_ov008_020d1d18() != 0) {
         if (mUnk_24 != mUnk_20) {
             mUnk_2c.func_02016878(0, 0x10, 0);
-            mUnk_2c.func_02016750(0, 0x10, ((data_020aa770.func_0200918c(0x1000106, mUnk_20 + 1))), 0x28, 2, 1, 1, 0);
+            mUnk_2c.func_02016750(0, 0x10, ((gMessageFiles.GetMessage(0x1000106, mUnk_20 + 1))), 0x28, 2, 1, 1, 0);
         }
         return 1;
     }
@@ -607,7 +607,7 @@ s32 CBrowserScene::func_ov008_020d1a7c() {
     if (func_ov008_020d1d18() != 0) {
         if (mUnk_24 != mUnk_20) {
             mUnk_2c.func_02016878(0, 0x10, 0);
-            mUnk_2c.func_02016750(0, 0x10, (data_020aa770.func_0200918c(0x1000108, sp14.mUnk_00.mUnk_00[mUnk_20] + 1)),
+            mUnk_2c.func_02016750(0, 0x10, (gMessageFiles.GetMessage(0x1000108, sp14.mUnk_00.mUnk_00[mUnk_20] + 1)),
                                   0x28, 2, 1, 1, 0);
         }
         return 1;
@@ -781,7 +781,7 @@ void CBrowserScene::func_v7(s32 a1) {
 }
 
 s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
-    class UnkStruct_020aa770 *v2;
+    class MessageFiles *v2;
     Unk0205f25c *v7;
     s32 v4;
     s32 v1;
@@ -790,7 +790,7 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     char v3[4];
 
     v1 = mUnk_23b4[a2];
-    v2 = &data_020aa770;
+    v2 = &gMessageFiles;
     mUnk_2c.func_020168ac(0, 0x1d, 0, 0, a1 * 0x10, 0x40, 0x10);
     mUnk_2c.func_020168ac(0, 0x1e, 0, 0, a1 * 0x10, 0x40, 0x10);
     mUnk_2c.func_02016900(0, (a1 * 5 + 0x4a));
@@ -801,18 +801,18 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     v5 = func_ov008_020d2fcc(v1);
     if (v5 <= 0x12d) {
         v6 = (a1 << 4) + 1;
-        mUnk_2c.func_02016750(0, 0x1d, v2->func_0200918c(0x10000e4, 5), 6, v6, 1, 0, 0);
+        mUnk_2c.func_02016750(0, 0x1d, v2->GetMessage(0x10000e4, 5), 6, v6, 1, 0, 0);
     } else {
         v5 -= 0x12d;
         v6 = (a1 << 4) + 1;
-        mUnk_2c.func_02016750(0, 0x1d, v2->func_0200918c(0x10000e4, 7), 6, v6, 1, 0, 0);
+        mUnk_2c.func_02016750(0, 0x1d, v2->GetMessage(0x10000e4, 7), 6, v6, 1, 0, 0);
     }
     OS_SPrintf(v3, "%03d", v5);
     mUnk_2c.func_02016750(0, 0x1d, v3, 0x13, v6, 1, 0, 0);
     v7 = data_020bd37c.func_0205f25c(v1);
     s32 v8 = data_020bd32c.func_0205d9b8(v7->mUnk_2e)->mUnk_00;
-    v8 > 0 ? mUnk_2c.func_02016750(0, 0x1e, v2->func_0200918c(0x100010c, v7->mUnk_2e), 3, v6, 1, 0, 1)
-           : mUnk_2c.func_02016750(0, 0x1e, v2->func_0200918c(0x100010c, 0), 3, v6, 1, 0, 0);
+    v8 > 0 ? mUnk_2c.func_02016750(0, 0x1e, v2->GetMessage(0x100010c, v7->mUnk_2e), 3, v6, 1, 0, 1)
+           : mUnk_2c.func_02016750(0, 0x1e, v2->GetMessage(0x100010c, 0), 3, v6, 1, 0, 0);
     if (v8 <= 2) {
         return;
     }
@@ -857,13 +857,13 @@ void CBrowserScene::func_ov008_020d28a4(s32 a1) {
             func_ov008_020d2e78(mUnk_18);
             break;
     }
-    UnkStruct_020aa770 *m = &data_020aa770;
+    MessageFiles *m = &gMessageFiles;
     mUnk_2c.func_02016878(0, 0xe, 0);
     mUnk_2c.func_02016878(0, 0xf, 0);
     if (mUnk_14 == 0) {
-        mUnk_2c.func_02016750(0, 0xe, m->func_0200918c(0x1000105, 6), 0x28, 2, 5, 1, 0);
+        mUnk_2c.func_02016750(0, 0xe, m->GetMessage(0x1000105, 6), 0x28, 2, 5, 1, 0);
     } else {
-        mUnk_2c.func_02016750(0, 0xe, m->func_0200918c(0x1000105, 8), 0x28, 2, 5, 1, 0);
+        mUnk_2c.func_02016750(0, 0xe, m->GetMessage(0x1000105, 8), 0x28, 2, 5, 1, 0);
     }
     OS_SPrintf(b20, "%03d", mUnk_2b8c);
     mUnk_2c.func_02016750(0, 0xf, b20, 0x10, 2, 5, 1, 0);
@@ -1085,16 +1085,16 @@ void CBrowserScene::func_ov008_020d30fc() {
 }
 
 void CBrowserScene::func_ov008_020d3370() {
-    class UnkStruct_020aa770 *v1;
+    class MessageFiles *v1;
     s32 v2;
 
-    v1 = &data_020aa770;
+    v1 = &gMessageFiles;
     mUnk_2c.func_02017c64(1);
     GX_SetVisiblePlane(0x17);
     mUnk_2c.func_02016878(0, 0xd, 0);
-    mUnk_2c.func_02016750(0, 0xd, data_020aa770.func_0200918c(0x1000105, mUnk_14 + 1), 0x28, 1, 3, 1, 0);
+    mUnk_2c.func_02016750(0, 0xd, gMessageFiles.GetMessage(0x1000105, mUnk_14 + 1), 0x28, 1, 3, 1, 0);
     if (mUnk_2bd0 == 1) {
-        mUnk_2c.func_02016750(0, 0x12, v1->func_0200918c(0x1000105, 5), 0x21, 2, 1, 1, 0);
+        mUnk_2c.func_02016750(0, 0x12, v1->GetMessage(0x1000105, 5), 0x21, 2, 1, 1, 0);
     }
     mUnk_2c.func_02016878(0, 0x10, 0);
     mUnk_2c.func_02016878(0, 0x11, 0);
@@ -1137,18 +1137,18 @@ void CBrowserScene::func_ov008_020d34b0() {
 }
 
 void CBrowserScene::func_ov008_020d369c() {
-    UnkStruct_020aa770 *v1;
+    MessageFiles *v1;
     s32 v2;
 
-    v1 = &data_020aa770;
+    v1 = &gMessageFiles;
     GX_SetVisiblePlane(0x1a);
     mUnk_2c.func_02016878(0, 0xd, 0);
-    mUnk_2c.func_02016750(0, 0xd, v1->func_0200918c(0x1000105, 2), 0x28, 1, 3, 1, 0);
+    mUnk_2c.func_02016750(0, 0xd, v1->GetMessage(0x1000105, 2), 0x28, 1, 3, 1, 0);
     mUnk_2c.func_02016878(0, 0x12, 0);
     mUnk_2c.func_02016878(0, 0x10, 0);
-    mUnk_2c.func_02016750(0, 0x11, v1->func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x11, v1->GetMessage(0x1000105, 7), 0x20, 3, 1, 1, 0);
     for (v2 = 0; v2 < 9; v2++) {
-        mUnk_2c.func_02016750(0, v2 + 0x13, (v1->func_0200918c(0x1000105, v2 + 9)), 8, 3, 1, 1, 0);
+        mUnk_2c.func_02016750(0, v2 + 0x13, (v1->GetMessage(0x1000105, v2 + 9)), 8, 3, 1, 1, 0);
     }
 }
 
@@ -1186,11 +1186,11 @@ void CBrowserScene::func_ov008_020d39b8() {
 
     GX_SetVisiblePlane(0x1a);
     mUnk_2c.func_02016878(0, 0xd, 0);
-    mUnk_2c.func_02016750(0, 0xd, data_020aa770.func_0200918c(0x1000105, 3), 0x28, 1, 3, 1, 0);
+    mUnk_2c.func_02016750(0, 0xd, gMessageFiles.GetMessage(0x1000105, 3), 0x28, 1, 3, 1, 0);
     mUnk_2c.func_02016878(0, 0x12, 0);
     mUnk_2c.func_02016878(0, 0x10, 0);
-    mUnk_2c.func_02016750(0, 0x10, data_020aa770.func_0200918c(0x1000106, mUnk_20 + 1), 0x28, 2, 1, 1, 0);
-    mUnk_2c.func_02016750(0, 0x11, data_020aa770.func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x10, gMessageFiles.GetMessage(0x1000106, mUnk_20 + 1), 0x28, 2, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x11, gMessageFiles.GetMessage(0x1000105, 7), 0x20, 3, 1, 1, 0);
     for (v1 = 0; v1 < 0xa; v1++) {
         mUnk_2c.func_02016878(0, v1 + 0x13, 0);
     }
@@ -1234,11 +1234,11 @@ void CBrowserScene::func_ov008_020d3d0c() {
 
     GX_SetVisiblePlane(0x1a);
     mUnk_2c.func_02016878(0, 0xd, 0);
-    mUnk_2c.func_02016750(0, 0xd, data_020aa770.func_0200918c(0x1000105, 4), 0x28, 1, 3, 1, 0);
+    mUnk_2c.func_02016750(0, 0xd, gMessageFiles.GetMessage(0x1000105, 4), 0x28, 1, 3, 1, 0);
     mUnk_2c.func_02016878(0, 0x12, 0);
     mUnk_2c.func_02016878(0, 0x10, 0);
-    mUnk_2c.func_02016750(0, 0x10, data_020aa770.func_0200918c(0x1000108, mUnk_20 + 1), 0x28, 2, 1, 1, 0);
-    mUnk_2c.func_02016750(0, 0x11, data_020aa770.func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x10, gMessageFiles.GetMessage(0x1000108, mUnk_20 + 1), 0x28, 2, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x11, gMessageFiles.GetMessage(0x1000105, 7), 0x20, 3, 1, 1, 0);
     for (v1 = 0; v1 < 0xa; v1++) {
         mUnk_2c.func_02016878(0, v1 + 0x13, 0);
     }
@@ -1261,7 +1261,7 @@ void CBrowserScene::func_ov008_020d3e74() {
         return;
     }
     mUnk_2bd0 = 1;
-    mUnk_2c.func_02016750(0, 0x12, data_020aa770.func_0200918c(0x1000105, 5), 0x21, 2, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x12, gMessageFiles.GetMessage(0x1000105, 5), 0x21, 2, 1, 1, 0);
     mUnk_2c.func_02016900(0, 0x9e);
 }
 
@@ -1324,7 +1324,7 @@ void CBrowserScene::func_ov008_020d41c8() {
 
     mUnk_2c.func_02016878(0, 0xe, 0);
     mUnk_2c.func_02016878(0, 0xf, 0);
-    mUnk_2c.func_02016750(0, 0xe, data_020aa770.func_0200918c(0x1000105, 6), 0x28, 2, 5, 1, 0);
+    mUnk_2c.func_02016750(0, 0xe, gMessageFiles.GetMessage(0x1000105, 6), 0x28, 2, 5, 1, 0);
     OS_SPrintf(b20, "%03d", mUnk_2b94);
     mUnk_2c.func_02016750(0, 0xf, b20, 0x10, 2, 5, 1, 0);
 }

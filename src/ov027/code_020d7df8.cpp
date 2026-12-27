@@ -117,7 +117,7 @@ void func_ov027_020d7f98(s32 a0) {
     }
 }
 
-UnkStruct_ov027_020d801c::UnkStruct_ov027_020d801c(CRangerNetScene *a1, UnkStruct_020aa770 *a2) {
+UnkStruct_ov027_020d801c::UnkStruct_ov027_020d801c(CRangerNetScene *a1, MessageFiles *a2) {
     mUnk_3b8 = a1;
     mUnk_3bc = a2;
     mUnk_3c0 = 0;
@@ -476,7 +476,7 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
             continue;
         }
         code -= data_ov027_020eaa34[i].mUnk_00;
-        ch = (const s8 *) mUnk_3bc->func_0200918c(0x1000041, i);
+        ch = (const s8 *) mUnk_3bc->GetMessage(0x1000041, i);
         for (j = 0; j < code; j++) {
             for (ch++; (*ch & 0xc0) == 0x80; ch++) {
             }

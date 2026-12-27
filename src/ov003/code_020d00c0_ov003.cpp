@@ -57,9 +57,9 @@ CCaptureScene::~CCaptureScene() {}
 
 void CCaptureScene::InitGraphics() {
     InitRandom();
-    data_020aa7a0.func_02009aa0();
-    data_020aa7a0.func_02009dd0(0xf);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.ResetDisplay();
+    gDisplaySystem.InitTexturePool(0xf);
+    gDisplaySystem.InitPalettePool(0x40);
     func_ov003_020d01a4();
 }
 
@@ -68,27 +68,27 @@ void CCaptureScene::func_ov003_020d01a4() {
     ((s32(*)(...)) GX_SetBankForOBJ)(0x10);
     GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForBG(0x20);
-    UnkStruct_02009e34 sp20;
-    struct Unk02009e6c sp4;
+    BgControl sp20;
+    struct BgControlParams sp4;
 
-    sp20.func_02009e64(1);
-    sp4.func_02009e6c_inline();
-    sp4.mUnk_00 = 2;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 6;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 0;
-    sp20.func_02009e6c(&sp4);
+    sp20.SetBg(1);
+    sp4.SetControl_inline();
+    sp4.mKind = BG_KIND_TEXT;
+    sp4.mSizeCode = 2;
+    sp4.mScreenBase = 6;
+    sp4.mCharBase = 0;
+    sp4.mColorMode = 0;
+    sp20.SetControl(&sp4);
     GX_SetVisiblePlane(0x13);
-    func_020094f8(0, 3);
-    func_020094f8(1, 2);
-    func_020094f8(2, 1);
-    func_020094f8(3, 0);
+    SetBgPriority(0, 3);
+    SetBgPriority(1, 2);
+    SetBgPriority(2, 1);
+    SetBgPriority(3, 0);
     reg_G2_BLDCNT = 0;
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
 }
 
 void CCaptureScene::LoadResource() {

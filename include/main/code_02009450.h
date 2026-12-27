@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void WriteSubBg1CntBits(s32 bits);
-void WriteSubBg0CntBits(s32 bits);
+void SetSubBg1Priority(s32 priority);
+void SetSubBg0Priority(s32 priority);
 
 #ifdef __cplusplus
 }

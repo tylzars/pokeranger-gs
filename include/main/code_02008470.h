@@ -14,7 +14,7 @@ struct Unk01ff8050B;
 struct MessagePrinter;
 struct TextFont;
 struct Fonts;
-struct Unk02009354B;
+struct MessageFileData;
 struct CG2DCell;
 struct Unk0200bb78;
 struct Unk020a1e78;

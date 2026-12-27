@@ -51,9 +51,9 @@ public:
     void func_ov003_020d9744(s32 a1);
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
-    /* 2390 */ struct UnkStruct_0200ab40 *mUnk_2390;
-    /* 2394 */ struct Unk02009064 *mUnk_2394;
-    /* 2398 */ struct Unk02009064 *mUnk_2398;
+    /* 2390 */ struct ObjFiles *mUnk_2390;
+    /* 2394 */ struct LoadedMessageFile *mUnk_2394;
+    /* 2398 */ struct LoadedMessageFile *mUnk_2398;
     /* 239c */ s32 mUnk_239c;
     /* 23a0 */ s32 mUnk_23a0;
     /* 23a4 */ s32 mUnk_23a4;
@@ -88,5 +88,5 @@ public:
     /* 2438 */ class CCaptureContext *mUnk_2438;
     /* 243c */ class CCapturePlayer *mUnk_243c;
     /* 2440 */ struct Unkov003_020d8ee0Y *mUnk_2440;
-    /* 2444 */ Unk0200a910 mUnk_2444;
+    /* 2444 */ BgFiles mUnk_2444;
 };

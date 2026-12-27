@@ -49,19 +49,19 @@
 #include "g3_inlines.h"
 
 void Unkov028_020d5a4c::func_ov028_020d5ac4() {
-    struct Unk0200a910 b0;
+    struct BgFiles b0;
 
-    b0.func_0200a8b8(&b0.mUnk_04, 0x256c, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0x256d, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0x256e, 0);
+    b0.LoadFile(&b0.mCharFile, 0x256c, 0);
+    b0.LoadFile(&b0.mPaletteFile, 0x256d, 0);
+    b0.LoadFile(&b0.mScreenFile, 0x256e, 0);
     DC_StoreAll();
-    b0.mUnk_00 = 1;
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0x120);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
+    b0.mBg = 1;
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0, 0x120);
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
 }
 
 CDemoLargeBmpMap::CDemoLargeBmpMap() {

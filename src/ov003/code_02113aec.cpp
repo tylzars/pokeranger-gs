@@ -52,10 +52,10 @@ void CSkyUpperFreeMap::func_v4() {
 s32 CSkyUpperFreeMap::func_v5() {
     switch (mUnk_60) {
         case 0:
-            mUnk_08.mUnk_00 = 4;
-            mUnk_08.func_0200a8b8(&mUnk_08.mUnk_04, mUnk_64, 0);
-            mUnk_08.func_0200a8b8(&mUnk_08.mUnk_3c, mUnk_64 + 1, 0);
-            mUnk_08.func_0200a8b8(&mUnk_08.mUnk_20, mUnk_64 + 2, 0);
+            mUnk_08.mBg = 4;
+            mUnk_08.LoadFile(&mUnk_08.mCharFile, mUnk_64, 0);
+            mUnk_08.LoadFile(&mUnk_08.mPaletteFile, mUnk_64 + 1, 0);
+            mUnk_08.LoadFile(&mUnk_08.mScreenFile, mUnk_64 + 2, 0);
             mUnk_60 = 1;
         case 1:
             if (func_ov003_02113ce4() == 0) {
@@ -88,26 +88,26 @@ s32 CSkyUpperFreeMap::func_ov003_02113ce4() {
     s32 v2;
     s32 v3;
 
-    v1 = mUnk_08.mUnk_04.mUnk_14 == 5;
+    v1 = mUnk_08.mCharFile.mUnk_14 == 5;
     if (v1 == 0) {
         return 0;
     }
-    v2 = mUnk_08.mUnk_20.mUnk_14 == 5;
+    v2 = mUnk_08.mScreenFile.mUnk_14 == 5;
     if (v2 == 0) {
         return 0;
     }
-    v3 = mUnk_08.mUnk_3c.mUnk_14 == 5;
+    v3 = mUnk_08.mPaletteFile.mUnk_14 == 5;
     return v3 != 0;
 }
 
 void CSkyUpperFreeMap::func_ov003_02113d3c() {
     DC_StoreAll();
-    mUnk_08.func_0200a910(0, 0, 0);
-    mUnk_08.func_0200a988(0, 0, 0);
-    mUnk_08.func_0200aa00(0, 0, 0);
-    mUnk_08.func_0200a8e0();
-    mUnk_08.func_0200a8f0();
-    mUnk_08.func_0200a900();
+    mUnk_08.UploadChars(0, 0, 0);
+    mUnk_08.UploadScreenMap(0, 0, 0);
+    mUnk_08.UploadPalette(0, 0, 0);
+    mUnk_08.UnloadCharFile();
+    mUnk_08.UnloadScreenFile();
+    mUnk_08.UnloadPaletteFile();
 }
 
 UnkStruct_02113da0::UnkStruct_02113da0() : mUnk_420(0), mUnk_424(-1), mUnk_428(-1) {}
@@ -173,7 +173,7 @@ void UnkStruct_02113da0::func_ov003_021140b8(s32 a1, s32 a2) {
         return;
     }
     if (mUnk_424 < 0) {
-        mUnk_1d4.func_ov003_02115d64((const u8 *) data_020aa770.func_0200918c(0x100010a, mUnk_424 = a1), 1);
+        mUnk_1d4.func_ov003_02115d64((const u8 *) gMessageFiles.GetMessage(0x100010a, mUnk_424 = a1), 1);
         mUnk_1d4.func_v6();
     }
     mUnk_420 |= 1;

@@ -40,8 +40,8 @@ public:
     void func_ov003_02113450(s32 a1);
 
     /* 008 */ struct Unkov003_02122cd8 *mUnk_08;
-    /* 00c */ UnkStruct_0200ab40 mUnk_0c[3];
+    /* 00c */ ObjFiles mUnk_0c[3];
     /* 174 */ UnkStruct_ov003_02112f08 mUnk_174[7];
-    /* 580 */ Unk0200a910 mUnk_580[2];
+    /* 580 */ BgFiles mUnk_580[2];
     /* 630 */ s32 mUnk_630;
 };

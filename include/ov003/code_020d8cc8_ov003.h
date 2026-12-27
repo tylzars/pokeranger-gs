@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov003/code_020d55cc.h"
 
-struct Unk02009064;
+struct LoadedMessageFile;
 class CCaptureUpperResultScreen;
 class CCaptureUpperPokemonScreen;
 struct Unkov003_020d8ee0Y;
@@ -22,11 +22,11 @@ public:
     virtual void func_v9();
     virtual void func_v10();
 
-    /* 0008 */ struct Unk02009064 *mUnk_08;
-    /* 000c */ struct Unk02009064 *mUnk_0c;
-    /* 0010 */ struct Unk02009064 *mUnk_10;
-    /* 0014 */ struct Unk02009064 *mUnk_14;
-    /* 0018 */ struct Unk02009064 *mUnk_18;
+    /* 0008 */ struct LoadedMessageFile *mUnk_08;
+    /* 000c */ struct LoadedMessageFile *mUnk_0c;
+    /* 0010 */ struct LoadedMessageFile *mUnk_10;
+    /* 0014 */ struct LoadedMessageFile *mUnk_14;
+    /* 0018 */ struct LoadedMessageFile *mUnk_18;
     /* 001c */ UnkStruct_020601cc mUnk_1c;
     /* 0054 */ UnkStruct_02016094 mUnk_54;
     /* 23dc */ u8 pad_23dc[0x4];

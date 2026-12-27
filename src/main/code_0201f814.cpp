@@ -49,19 +49,19 @@ void UnkStruct_0201e44c::func_0201f838() {
     s32 v11;
 
     if (mUnk_af0 == 0) {
-        v1 = mUnk_10[0].mUnk_00.mUnk_14 == 5;
+        v1 = mUnk_10[0].mCharFile.mUnk_14 == 5;
         if (v1 == 0) {
             return;
         }
-        v2 = mUnk_10[0].mUnk_1c.mUnk_14 == 5;
+        v2 = mUnk_10[0].mPaletteFile.mUnk_14 == 5;
         if (v2 == 0) {
             return;
         }
-        v3 = mUnk_10[0].mUnk_38.mUnk_14 == 5;
+        v3 = mUnk_10[0].mCellFile.mUnk_14 == 5;
         if (v3 == 0) {
             return;
         }
-        v4 = mUnk_10[0].mUnk_54.mUnk_14 == 5;
+        v4 = mUnk_10[0].mAnimFile.mUnk_14 == 5;
         if (v4 == 0) {
             return;
         }

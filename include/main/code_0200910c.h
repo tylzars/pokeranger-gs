@@ -13,9 +13,9 @@ class CActorEffect;
 #include "main/code_02010668.h"
 
 struct Unk01ff8050B;
-struct Unk02009064;
+struct LoadedMessageFile;
 struct Unk0200925c;
-struct Unk02009354B;
+struct MessageFileData;
 struct Unk0200bb78;
 struct Unk02010668;
 struct Unk020114d4;
@@ -28,7 +28,7 @@ struct Unk02057ec8E;
 struct Unk02058a20E;
 struct Unk02058a20F;
 struct Unk0208cfc4;
-struct Unk02096bac;
+struct BgTransferTypeRow;
 struct Unk020a1e78;
 struct Unk020bd31c;
 struct Unkov002_020e9214B;
@@ -44,10 +44,10 @@ struct Unk0200925c {
     /* 4 */ u32 mUnk_04;
 };
 
-struct Unk02009354B {
+struct MessageFileData {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u32 mUnk_04;
-    /* 8 */ s32 mUnk_08[1];
+    /* 4 */ u32 mMessageCount;
+    /* 8 */ s32 mMessages[1];
 };
 
 struct Unk0200fe58C;
@@ -227,8 +227,8 @@ struct Unk02058a20F {
     /* 4 */ u8 pad_04[0x1d0];
 };
 
-struct Unk02096bac {
-    /* 0 */ s32 mUnk_00[3];
+struct BgTransferTypeRow {
+    /* 0 */ s32 mTypes[3];
 };
 
 struct Unkov002_020ec880B {
@@ -498,8 +498,8 @@ struct Unkov002_0210d3ecC {
     /* 0 */ u8 pad_00[0x1];
 };
 
-extern const struct Unk02096bac data_02096bac[];
+extern const struct BgTransferTypeRow gBgVramTransferTypes[];
 
-s32 func_02009400(s32 a0, s32 a1);
-void func_02009418(s32 a0);
-void func_02009434(s32 a0);
+s32 GetBgVramTransferType(s32 bgNumber, s32 column);
+void SetSubBg3Priority(s32 priority);
+void SetSubBg2Priority(s32 priority);

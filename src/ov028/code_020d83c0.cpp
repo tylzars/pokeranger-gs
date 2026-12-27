@@ -220,19 +220,19 @@ void CDemoLogoState::func_v3() {}
 void CDemoLogoState::func_v4() {}
 
 void CDemoLogoState::func_ov028_020d8798(s32 a1, s32 a2, s32 a3) {
-    struct Unk0200a910 b0;
+    struct BgFiles b0;
 
-    b0.mUnk_00 = a1 | (a3 << 2);
-    b0.func_0200a8b8(&b0.mUnk_04, a2, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, a2 + 1, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, a2 + 2, 0);
+    b0.mBg = a1 | (a3 << 2);
+    b0.LoadFile(&b0.mCharFile, a2, 0);
+    b0.LoadFile(&b0.mPaletteFile, a2 + 1, 0);
+    b0.LoadFile(&b0.mScreenFile, a2 + 2, 0);
     DC_StoreAll();
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0, 0);
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
 }
 
 CDemoLogoState data_ov028_020dddd4;

@@ -95,7 +95,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
     MI_CpuFill8(v2, 0, 0xc);
     MI_CpuFill8(mUnk_70, 0, 0x20);
     MI_CpuFill8(mUnk_90, 0, 0x20);
-    mUnk_08 = &data_020aa770;
+    mUnk_08 = &gMessageFiles;
 }
 
 CMultiPlaySealInfo::~CMultiPlaySealInfo() {}
@@ -264,7 +264,7 @@ void CMultiPlaySealInfo::func_ov026_020e335c() {
 }
 
 void CMultiPlaySealInfo::func_ov026_020e34a8() {
-    mUnk_04->func_02016750(1, 0, mUnk_08->func_0200918c(0x10000f6, 6), 0x38, 6, 3, 1, 0);
+    mUnk_04->func_02016750(1, 0, mUnk_08->GetMessage(0x10000f6, 6), 0x38, 6, 3, 1, 0);
 }
 
 void CMultiPlaySealInfo::func_ov026_020e3504() {

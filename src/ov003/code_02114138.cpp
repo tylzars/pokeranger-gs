@@ -407,7 +407,7 @@ void Unkov003_02115698::func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4) {
 
     v1 = a3;
     mUnk_10.InitBox(0, 0x20, 2, 0, a4 >> 3, mUnk_5c, 0, 2, 0xc, 0x1000113, 0);
-    v2 = data_020aa770.func_0200918c(a1, a2);
+    v2 = gMessageFiles.GetMessage(a1, a2);
     v3 = 0;
     if (v1 == 0) {
         v3 = 1;

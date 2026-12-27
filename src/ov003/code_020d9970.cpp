@@ -33,11 +33,11 @@
 #include "main/code_02012214.h"
 
 void CCaptureUpperPokemonScreen::func_v4() {
-    mUnk_08 = data_020aa770.func_0200910c(0x100010c);
-    mUnk_0c = data_020aa770.func_0200910c(0x1000106);
-    mUnk_10 = data_020aa770.func_0200910c(0x1000108);
-    mUnk_14 = data_020aa770.func_0200910c(0x1000109);
-    mUnk_18 = data_020aa770.func_0200910c(0x100003d);
+    mUnk_08 = gMessageFiles.FindOrLoad(0x100010c);
+    mUnk_0c = gMessageFiles.FindOrLoad(0x1000106);
+    mUnk_10 = gMessageFiles.FindOrLoad(0x1000108);
+    mUnk_14 = gMessageFiles.FindOrLoad(0x1000109);
+    mUnk_18 = gMessageFiles.FindOrLoad(0x100003d);
     mUnk_54.func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
     mUnk_23e0 = 0;
 }
@@ -45,9 +45,9 @@ void CCaptureUpperPokemonScreen::func_v4() {
 s32 CCaptureUpperPokemonScreen::func_v5() {
     CCaptureUpperPokemonScreen *a0 = this;
     if (a0->mUnk_23e0 == 0) {
-        if (a0->mUnk_08->func_0200937c() != 0 && a0->mUnk_0c->func_0200937c() != 0 &&
-            a0->mUnk_10->func_0200937c() != 0 && a0->mUnk_14->func_0200937c() != 0 &&
-            a0->mUnk_18->func_0200937c() != 0) {
+        if (a0->mUnk_08->TryFinishLoad() != 0 && a0->mUnk_0c->TryFinishLoad() != 0 &&
+            a0->mUnk_10->TryFinishLoad() != 0 && a0->mUnk_14->TryFinishLoad() != 0 &&
+            a0->mUnk_18->TryFinishLoad() != 0) {
             func_020601d4(&a0->mUnk_1c, &a0->mUnk_54);
             a0->mUnk_1c.func_0206038c();
             a0->mUnk_23e0 = 1;
@@ -60,11 +60,11 @@ s32 CCaptureUpperPokemonScreen::func_v5() {
 void CCaptureUpperPokemonScreen::func_v6() {
     s32 v1 __attribute__((aligned(4)));
 
-    data_020aa770.func_020091b0(0x100010c);
-    data_020aa770.func_020091b0(0x1000106);
-    data_020aa770.func_020091b0(0x1000108);
-    data_020aa770.func_020091b0(0x1000109);
-    data_020aa770.func_020091b0(0x100003d);
+    gMessageFiles.Unload(0x100010c);
+    gMessageFiles.Unload(0x1000106);
+    gMessageFiles.Unload(0x1000108);
+    gMessageFiles.Unload(0x1000109);
+    gMessageFiles.Unload(0x100003d);
     v1 = 0;
     do {
         (&mUnk_08)[v1] = 0;
@@ -122,8 +122,8 @@ void UnkStruct_ov003_020d9b80::func_ov003_020d9b80() {
         mUnk_a4[mUnk_00] = v8->mUnk_32;
         mUnk_00++;
     }
-    mUnk_14c = data_020aa770.func_0200910c(0x10000e4);
-    mUnk_150 = data_020aa770.func_0200910c(0x100010c);
+    mUnk_14c = gMessageFiles.FindOrLoad(0x10000e4);
+    mUnk_150 = gMessageFiles.FindOrLoad(0x100010c);
     mUnk_148 = 0;
 }
 
@@ -132,7 +132,7 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
 
     switch (mUnk_148) {
         case 0:
-            if (mUnk_14c->func_0200937c() != 0 && mUnk_150->func_0200937c() != 0) {
+            if (mUnk_14c->TryFinishLoad() != 0 && mUnk_150->TryFinishLoad() != 0) {
                 mUnk_e4->func_02018354(1, 0x136d, 0x3900, 0x1400, 0, 1, 0);
                 mUnk_148 = 1;
             }
@@ -179,7 +179,7 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
             break;
         case 2:
             if (mUnk_e4->func_02018fc4()) {
-                UnkStruct_020aa770 *v2 = &data_020aa770;
+                MessageFiles *v2 = &gMessageFiles;
                 for (s32 i = 0; i < mUnk_00; i++) {
                     mUnk_e4->func_02016f68(1, i + 0x20, mUnk_e8[i], 0);
                 }
@@ -191,8 +191,7 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
                 }
                 mUnk_e4->func_02016704(1, 0x29, 0, 0x1000115, -1, -1);
                 for (s32 i = 0; i < mUnk_00; i++) {
-                    mUnk_e4->func_02016750(1, 0x29, v2->func_0200918c(0x100010c, mUnk_04[i]), 0x29, i * 0x16 - 1, 1, 1,
-                                           1);
+                    mUnk_e4->func_02016750(1, 0x29, v2->GetMessage(0x100010c, mUnk_04[i]), 0x29, i * 0x16 - 1, 1, 1, 1);
                 }
                 if (mUnk_00 < 8) {
                     func_02060044(7, 0);

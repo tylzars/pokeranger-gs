@@ -31,14 +31,14 @@ public:
     virtual void func_v5(class CSkyContext *a1);
     s32 func_ov003_02109744(CSkyContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
 
-    /* 04 */ struct Unk02009064 *mUnk_04;
+    /* 04 */ struct LoadedMessageFile *mUnk_04;
     /* 08 */ struct Unkov003_020fb8a8C *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
-    /* 18 */ UnkStruct_0200ab40 mUnk_18;
+    /* 18 */ ObjFiles mUnk_18;
     /* 90 */ CG2DCell *mUnk_90;
     /* 94 */ COBJText *mUnk_94;
 };

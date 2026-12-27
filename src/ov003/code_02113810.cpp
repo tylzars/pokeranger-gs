@@ -29,33 +29,33 @@ void CSkyUpperFreeFlight::func_ov003_02113810() {
     s32 v1;
     s32 v3;
     u32 v4;
-    UnkStruct_0200ab40 *v2;
+    ObjFiles *v2;
 
     DC_StoreAll();
-    mUnk_580[1].func_0200a910(0, 0, 0);
-    mUnk_580[1].func_0200a988(0, 0, 0);
-    mUnk_580[1].func_0200aa00(0, 0, 0);
-    mUnk_580[1].func_0200a8e0();
-    mUnk_580[1].func_0200a8f0();
-    mUnk_580[1].func_0200a900();
-    mUnk_580[0].func_0200a988(0, 0, 0);
-    mUnk_580[0].func_0200a8f0();
+    mUnk_580[1].UploadChars(0, 0, 0);
+    mUnk_580[1].UploadScreenMap(0, 0, 0);
+    mUnk_580[1].UploadPalette(0, 0, 0);
+    mUnk_580[1].UnloadCharFile();
+    mUnk_580[1].UnloadScreenFile();
+    mUnk_580[1].UnloadPaletteFile();
+    mUnk_580[0].UploadScreenMap(0, 0, 0);
+    mUnk_580[0].UnloadScreenFile();
     v1 = 0;
     v2 = mUnk_0c;
     v3 = 0;
     for (v4 = 0; v4 < 3; v4++) {
-        v1 += v2->func_0200ac1c(1, 0, v1, 0);
-        v3 += v2->func_0200aca8(1, 0, v3, 0x20);
-        v2->func_0200abe0();
-        v2->func_0200abec();
+        v1 += v2->UploadChars(1, 0, v1, 0);
+        v3 += v2->UploadPalette(1, 0, v3, 0x20);
+        v2->UnloadCharFile();
+        v2->UnloadPaletteFile();
         v2++;
     }
 }
 
 CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
-static inline void setup02113940(CG2DCell *cell, UnkStruct_0200ab40 *res) {
-    cell->mUnk_00 = res;
+static inline void setup02113940(CG2DCell *cell, ObjFiles *res) {
+    cell->mFiles = res;
     cell->SetAnimation(0, 0x1000, 0);
 }
 s32 CSkyUpperEventFlight::func_v5() {
@@ -92,7 +92,7 @@ s32 CSkyUpperEventFlight::func_v5() {
 s32 CSkyUpperEventFlight::func_v7() {
     for (s32 v3 = 0; v3 < 7; v3++) {
         if (mUnk_174[v3].mUnk_00 == 1) {
-            mUnk_174[v3].mUnk_04.func_0200b2c0();
+            mUnk_174[v3].mUnk_04.AdvanceAnimation();
         }
     }
     return 0;

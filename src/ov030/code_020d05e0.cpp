@@ -37,7 +37,7 @@ void func_ov030_020d0644(CSignMemoContext *a0) {
     a0->mUnk_18.func_0200e588();
     data_ov030_020d5e20 = 0;
     for (v2 = 0; v2 < a0->mUnk_8c; v2++) {
-        data_020aa770.func_020091b0(a0->mUnk_6c[v2]);
+        gMessageFiles.Unload(a0->mUnk_6c[v2]);
     }
     reg_G2_BLDCNT = 0;
 }
@@ -129,8 +129,8 @@ s32 CSignMemoContext::func_ov030_020d08a8(s32 a1) {
             mUnk_8c = mUnk_8c + 1;
             mUnk_6c[v1] = a1;
         }
-        if (data_020aa770.func_0200918c(a1, 0) == 0) {
-            data_020aa770.func_0200910c(a1);
+        if (gMessageFiles.GetMessage(a1, 0) == 0) {
+            gMessageFiles.FindOrLoad(a1);
         }
         return 1;
     }

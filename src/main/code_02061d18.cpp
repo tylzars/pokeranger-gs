@@ -70,14 +70,14 @@ CMultiPlayMenuScene::CMultiPlayMenuScene(s32 a1) {
     mUnk_23b8 = a1;
     mUnk_23bc = 1;
     mUnk_23c0 = 0;
-    mUnk_2398 = &data_020aa770;
+    mUnk_2398 = &gMessageFiles;
     mUnk_239c = &data_020b617c;
 }
 
 CMultiPlayMenuScene::~CMultiPlayMenuScene() {}
 
 void CMultiPlayMenuScene::InitGraphics() {
-    data_020aa7a0.func_02009bb0(1);
+    gDisplaySystem.ResetDisplayPartial(1);
     func_v15();
     func_v16();
     func_v17();
@@ -86,7 +86,7 @@ void CMultiPlayMenuScene::InitGraphics() {
     func_v21();
     func_v19();
     OS_WaitVBlankIntr();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     func_020625b0();
 }
 
@@ -100,7 +100,7 @@ void CMultiPlayMenuScene::LoadResource() {
 
 void CMultiPlayMenuScene::ReleaseResource() {
     mUnk_10.func_02017d5c();
-    mUnk_2398->func_02009094();
+    mUnk_2398->UnloadAll();
     func_v23();
 }
 
@@ -122,81 +122,81 @@ void CMultiPlayMenuScene::func_v16() {
 }
 
 void CMultiPlayMenuScene::func_v17() {
-    UnkStruct_02009e34 b28;
-    struct Unk02009e6c b0;
+    BgControl b28;
+    struct BgControlParams b0;
 
-    b28.func_02009e64(0);
-    b0.func_02009e6c_inline();
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 0;
-    b0.mUnk_0c = 3;
-    b0.mUnk_10 = 0;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
-    b28.func_02009e64(1);
-    b0.func_02009e6c_inline();
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 1;
-    b0.mUnk_0c = 1;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
-    b28.func_02009e64(2);
-    b0.func_02009e6c_inline();
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 2;
-    b0.mUnk_0c = 1;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
-    b28.func_02009e64(3);
-    b0.func_02009e6c_inline();
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 3;
-    b0.mUnk_0c = 1;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
+    b28.SetBg(0);
+    b0.SetControl_inline();
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 2;
+    b0.mScreenBase = 0;
+    b0.mCharBase = 3;
+    b0.mColorMode = 0;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
+    b28.SetBg(1);
+    b0.SetControl_inline();
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 2;
+    b0.mScreenBase = 1;
+    b0.mCharBase = 1;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
+    b28.SetBg(2);
+    b0.SetControl_inline();
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 2;
+    b0.mScreenBase = 2;
+    b0.mCharBase = 1;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
+    b28.SetBg(3);
+    b0.SetControl_inline();
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 2;
+    b0.mScreenBase = 3;
+    b0.mCharBase = 1;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
 }
 
 void CMultiPlayMenuScene::func_v18() {
-    UnkStruct_02009e34 sp1c;
-    struct Unk02009e6c sp0;
+    BgControl sp1c;
+    struct BgControlParams sp0;
 
-    sp1c.func_02009e64(4);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(5);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 1;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(6);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_10 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 2;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(7);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 3;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
+    sp1c.SetBg(4);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(5);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 1;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(6);
+    sp0.SetControl_inline();
+    sp0.mColorMode = 0;
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 2;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(7);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 3;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
 }
 
 s32 CMultiPlayMenuScene::func_v2() {
@@ -247,14 +247,14 @@ s32 CMultiPlayMenuScene::func_v2() {
 void CMultiPlayMenuScene::func_v25() {}
 
 void CMultiPlayMenuScene::func_v20() {
-    func_020094f8(0, 0);
-    func_020094f8(1, 1);
-    func_020094f8(2, 2);
-    func_020094f8(3, 3);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    SetBgPriority(0, 0);
+    SetBgPriority(1, 1);
+    SetBgPriority(2, 2);
+    SetBgPriority(3, 3);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
 }
 
 void CMultiPlayMenuScene::func_v21() {

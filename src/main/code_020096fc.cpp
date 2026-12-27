@@ -21,101 +21,101 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 
-UnkStruct_02009df8 data_020aa7a0;
+DisplaySystem gDisplaySystem;
 
-void func_020096fc(s32 a0, s32 a1) {
-    reg_G2S_DB_BG0OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+void SetSubBg0Offset(s32 x, s32 y) {
+    reg_G2S_DB_BG0OFS = (x & 0x1ff) | (0x1ff0000 & (y << 0x10));
 }
 
-void func_02009724(s32 a0, s32 a1) {
-    reg_G2_BG3OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+void SetMainBg3Offset(s32 x, s32 y) {
+    reg_G2_BG3OFS = (x & 0x1ff) | (0x1ff0000 & (y << 0x10));
 }
 
-void func_0200974c(s32 a0, s32 a1) {
-    reg_G2_BG2OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+void SetMainBg2Offset(s32 x, s32 y) {
+    reg_G2_BG2OFS = (x & 0x1ff) | (0x1ff0000 & (y << 0x10));
 }
 
-void func_02009774(s32 a0, s32 a1) {
-    reg_G2_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+void SetMainBg1Offset(s32 x, s32 y) {
+    reg_G2_BG1OFS = (x & 0x1ff) | (0x1ff0000 & (y << 0x10));
 }
 
-void func_0200979c(s32 a0, s32 a1) {
-    reg_G2_BG0OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+void SetMainBg0Offset(s32 x, s32 y) {
+    reg_G2_BG0OFS = (x & 0x1ff) | (0x1ff0000 & (y << 0x10));
 }
 
-s32 func_020097c4(s32 a0, s32 a1, s32 a2) {
-    return data_020a2144.mBgOffset[a0](a1, a2);
+s32 SetBgOffset(s32 bgNumber, s32 x, s32 y) {
+    return gScreenFuncs.mBgOffset[bgNumber](x, y);
 }
 
-void func_020097e4(s32 a0, s32 a1) {
-    ((vu8 *) &reg_G2S_DB_MOSAIC)[0] = a0 | (a1 << 4);
+void SetSubBgMosaicSize(s32 hSize, s32 vSize) {
+    ((vu8 *) &reg_G2S_DB_MOSAIC)[0] = hSize | (vSize << 4);
 }
 
-void func_020097f8(s32 a0, s32 a1) {
-    ((vu8 *) &reg_G2_MOSAIC)[0] = a0 | (a1 << 4);
+void SetMainBgMosaicSize(s32 hSize, s32 vSize) {
+    ((vu8 *) &reg_G2_MOSAIC)[0] = hSize | (vSize << 4);
 }
 
-void func_0200980c(s32 a0, s32 a1) {
-    ((vu8 *) &reg_G2S_DB_MOSAIC)[1] = a0 | (a1 << 4);
+void SetSubObjMosaicSize(s32 hSize, s32 vSize) {
+    ((vu8 *) &reg_G2S_DB_MOSAIC)[1] = hSize | (vSize << 4);
 }
 
-void func_02009820(s32 a0, s32 a1) {
-    ((vu8 *) &reg_G2_MOSAIC)[1] = a0 | (a1 << 4);
+void SetMainObjMosaicSize(s32 hSize, s32 vSize) {
+    ((vu8 *) &reg_G2_MOSAIC)[1] = hSize | (vSize << 4);
 }
 
-void func_02009834(s32 a0, const void *a1, s32 a2, s32 a3) {
-    data_020a2144.mBgChar[a0](a1, a2, a3);
+void UploadBgChar(s32 bgNumber, const void *src, s32 offset, s32 size) {
+    gScreenFuncs.mBgChar[bgNumber](src, offset, size);
 }
 
-void func_02009858(s32 a0, const void *a1, s32 a2, s32 a3) {
-    data_020a2144.mBgScr[a0](a1, a2, a3);
+void UploadBgScr(s32 bgNumber, const void *src, s32 offset, s32 size) {
+    gScreenFuncs.mBgScr[bgNumber](src, offset, size);
 }
 
-void func_0200987c(s32 a0, const void *a1, s32 a2, s32 a3) {
-    data_020a2144.mObj[a0](a1, a2, a3);
+void UploadObjChar(s32 screen, const void *src, s32 offset, s32 size) {
+    gScreenFuncs.mObj[screen](src, offset, size);
 }
 
-void func_020098a0(s32 a0, struct OamBuffer *a1, s32 a2, s32 a3) {
-    data_020a2144.mOam[a0](a1, a2, a3);
+void UploadOam(s32 screen, struct OamBuffer *oam, s32 offset, s32 size) {
+    gScreenFuncs.mOam[screen](oam, offset, size);
 }
 
-void func_020098c4(s32 a0, const void *a1, s32 a2, s32 a3) {
-    data_020a2144.mBgPltt[a0](a1, a2, a3);
+void UploadBgPltt(s32 screen, const void *src, s32 offset, s32 size) {
+    gScreenFuncs.mBgPltt[screen](src, offset, size);
 }
 
-void func_020098e8(s32 a0, const void *a1, s32 a2, s32 a3) {
-    data_020a2144.mObjPltt[a0](a1, a2, a3);
+void UploadObjPltt(s32 screen, const void *src, s32 offset, s32 size) {
+    gScreenFuncs.mObjPltt[screen](src, offset, size);
 }
 
-void func_0200990c(const void *a0, u32 a1, u32 a2) {
-    GXS_LoadBG3Scr(a0, a1, a2);
+void UploadSubBg3Scr(const void *src, u32 offset, u32 size) {
+    GXS_LoadBG3Scr(src, offset, size);
 }
 
-void func_02009918(const void *a0, u32 a1, u32 a2) {
-    GXS_LoadBG2Scr(a0, a1, a2);
+void UploadSubBg2Scr(const void *src, u32 offset, u32 size) {
+    GXS_LoadBG2Scr(src, offset, size);
 }
 
-void func_02009924(const void *a0, u32 a1, u32 a2) {
-    GX_LoadBG3Scr(a0, a1, a2);
+void UploadMainBg3Scr(const void *src, u32 offset, u32 size) {
+    GX_LoadBG3Scr(src, offset, size);
 }
 
-void func_02009930(const void *a0, u32 a1, u32 a2) {
-    GX_LoadBG2Scr(a0, a1, a2);
+void UploadMainBg2Scr(const void *src, u32 offset, u32 size) {
+    GX_LoadBG2Scr(src, offset, size);
 }
 
-void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3) {
-    if (a0 == 0) {
+void UploadBgExtPltt(s32 screen, void *src, s32 offset, s32 size) {
+    if (screen == 0) {
         GX_BeginLoadBGExtPltt();
-        GX_LoadBGExtPltt(a1, a2, a3);
+        GX_LoadBGExtPltt(src, offset, size);
         GX_EndLoadBGExtPltt();
         return;
     }
     GXS_BeginLoadBGExtPltt();
-    GXS_LoadBGExtPltt(a1, a2, a3);
+    GXS_LoadBGExtPltt(src, offset, size);
     GXS_EndLoadBGExtPltt();
 }
 
-void UnkStruct_02009df8::func_0200998c() {
+void DisplaySystem::Init() {
     (*&GXi_DmaId) = 3;
     GX_Init();
     G3X_Init();
@@ -125,8 +125,8 @@ void UnkStruct_02009df8::func_0200998c() {
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT | 0x800000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
-    mUnk_00 = OS_AllocFromArenaLo((OSArenaId) 4, 0xc00, 4);
-    NNS_GfdInitVramTransferManager(mUnk_00, 0xc0);
+    mVramTransferTasks = OS_AllocFromArenaLo((OSArenaId) 4, 0xc00, 4);
+    NNS_GfdInitVramTransferManager(mVramTransferTasks, 0xc0);
     gTexturePool.InitVramManager(0xf);
     gPalettePool.InitVramManager(0x40);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
@@ -135,10 +135,10 @@ void UnkStruct_02009df8::func_0200998c() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-s32 UnkStruct_02009df8::func_02009aa0() {
+s32 DisplaySystem::ResetDisplay() {
     s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 bgIndex;
+    s32 lastResult;
 
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -169,21 +169,21 @@ s32 UnkStruct_02009df8::func_02009aa0() {
     reg_G2_WIN1V = 0xc0;
     GX_SetVisibleWnd(0);
     do {
-        for (v2 = 0; v2 < 4; v2++) {
-            v3 = func_020097c4((v1 << 2) | v2, 0, 0);
+        for (bgIndex = 0; bgIndex < 4; bgIndex++) {
+            lastResult = SetBgOffset((v1 << 2) | bgIndex, 0, 0);
         }
         v1++;
     } while (v1 < 2);
-    return v3;
+    return lastResult;
 }
 
-void UnkStruct_02009df8::func_02009bb0(s32 a1) {
-    s32 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void DisplaySystem::ResetDisplayPartial(s32 resetSub) {
+    s32 *subDispcnt;
+    s32 subValue;
+    s32 mainValue;
+    s32 screenCount;
+    s32 screen;
+    s32 bgIndex;
 
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -192,7 +192,7 @@ void UnkStruct_02009df8::func_02009bb0(s32 a1) {
     GX_ResetBankForTex();
     GX_ResetBankForTexPltt();
     GX_ResetBankForClearImage();
-    if (a1 != 0) {
+    if (resetSub != 0) {
         GX_ResetBankForSubBG();
         GX_ResetBankForSubOBJ();
         GX_ResetBankForSubBGExtPltt();
@@ -216,7 +216,7 @@ void UnkStruct_02009df8::func_02009bb0(s32 a1) {
     GX_SetBankForLCDC(0x40);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
     GX_DisableBankForLCDC();
-    if (a1 != 0) {
+    if (resetSub != 0) {
         GX_SetBankForLCDC(0x80);
         MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
         GX_DisableBankForLCDC();
@@ -226,43 +226,43 @@ void UnkStruct_02009df8::func_02009bb0(s32 a1) {
         MIi_CpuClearFast(0xc0, (void *) HW_OAM, 0x400);
         MIi_CpuClearFast(0, (void *) HW_BG_PLTT, 0x400);
     }
-    if (a1 != 0) {
+    if (resetSub != 0) {
         reg_G2S_DB_WIN0H = 0;
         reg_G2S_DB_WIN0V = 0xc0;
         reg_G2S_DB_WIN1H = 0;
         reg_G2S_DB_WIN1V = 0xc0;
-        v1 = (s32 *) 0x4001000;
-        v2 = *v1;
-        *v1 = v2 & ~0xe000;
+        subDispcnt = (s32 *) 0x4001000;
+        subValue = *subDispcnt;
+        *subDispcnt = subValue & ~0xe000;
     }
     reg_G2_WIN0H = 0;
     reg_G2_WIN0V = 0xc0;
     reg_G2_WIN1H = 0;
     reg_G2_WIN1V = 0xc0;
-    v3 = reg_GX_DISPCNT & ~0xe000;
-    reg_GX_DISPCNT = v3;
-    v4 = a1 != 0 ? 2 : 1;
-    v5 = 0;
-    if (v4 <= 0) {
+    mainValue = reg_GX_DISPCNT & ~0xe000;
+    reg_GX_DISPCNT = mainValue;
+    screenCount = resetSub != 0 ? 2 : 1;
+    screen = 0;
+    if (screenCount <= 0) {
         return;
     }
     do {
-        for (v6 = 0; v6 < 4; v6++) {
-            func_020097c4((v5 << 2) | v6, 0, 0);
+        for (bgIndex = 0; bgIndex < 4; bgIndex++) {
+            SetBgOffset((screen << 2) | bgIndex, 0, 0);
         }
-        v5++;
-    } while (v5 < v4);
+        screen++;
+    } while (screen < screenCount);
 }
 
-void UnkStruct_02009df8::func_02009db0() {
+void DisplaySystem::EnableDisplays() {
     GX_DispOn();
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x10000;
 }
 
-void UnkStruct_02009df8::func_02009dd0(s32 a1) {
-    gTexturePool.Init(a1);
+void DisplaySystem::InitTexturePool(s32 banks) {
+    gTexturePool.Init(banks);
 }
 
-void UnkStruct_02009df8::func_02009de4(s32 a1) {
-    gPalettePool.Init(a1);
+void DisplaySystem::InitPalettePool(s32 banks) {
+    gPalettePool.Init(banks);
 }

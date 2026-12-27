@@ -228,10 +228,10 @@ void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1) {
     v7 = a0->mUnk_0c;
     if (v4 != 0) {
         v7->SetCell(0);
-        a0->mUnk_0c->mUnk_7c = v6;
+        a0->mUnk_0c->mPaletteNumber = v6;
     } else {
         v7->SetCell(1);
-        a0->mUnk_0c->mUnk_7c = v6 + 3;
+        a0->mUnk_0c->mPaletteNumber = v6 + 3;
     }
     func_ov003_020fd494(a0, 1);
 }

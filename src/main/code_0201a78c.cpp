@@ -23,14 +23,14 @@
 
 CMenuButton::CMenuButton() {
     mUnk_0c = 1;
-    mUnk_34.func_0200b29c();
+    mUnk_34.ResetDrawParams();
     mUnk_c0 = 0;
 }
 
 CMenuButton::~CMenuButton() {}
 
 void CMenuButton::func_v2(s32 a1) {
-    mUnk_34.func_0200b2c0();
+    mUnk_34.AdvanceAnimation();
     func_v3();
 }
 
@@ -76,12 +76,12 @@ void CMenuButton::func_v4() {
 void CMenuButton::func_v8(s32 a1, s32 a2) {}
 
 void CMenuButton::func_0201a940(s32 a1, s32 a2) {
-    mUnk_34.mUnk_00 = mUnk_2c->mUnk_3c[a1];
+    mUnk_34.mFiles = mUnk_2c->mUnk_3c[a1];
     mUnk_34.SetAnimation(a2, 0x1000, 0);
 }
 
 void CMenuButton::func_0201a96c(s32 a1) {
-    if (a1 == mUnk_34.mUnk_08) {
+    if (a1 == mUnk_34.mSourceIndex) {
         return;
     }
     mUnk_34.SetAnimation(a1, 0x1000, 0);
@@ -93,8 +93,8 @@ void CMenuButton::func_0201a990(s32 a1, s32 a2) {
 }
 
 void CMenuButton::func_0201a99c(s32 a1, s32 a2) {
-    mUnk_34.mUnk_70 = a1;
-    mUnk_34.mUnk_74 = a2;
+    mUnk_34.mScaleX = a1;
+    mUnk_34.mScaleY = a2;
 }
 
 void CMenuButton::func_0201a9a8() {

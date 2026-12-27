@@ -61,10 +61,10 @@ CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
 CFieldMenuSuspendScene::~CFieldMenuSuspendScene() {}
 
 void CFieldMenuSuspendScene::InitGraphics() {
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(0xf);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.InitTexturePool(0xf);
+    gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
@@ -74,8 +74,8 @@ void CFieldMenuSuspendScene::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020aa7a0.func_02009db0();
-    func_020094f8(1, 1);
+    gDisplaySystem.EnableDisplays();
+    SetBgPriority(1, 1);
 }
 
 void CFieldMenuSuspendScene::LoadResource() {
@@ -85,10 +85,10 @@ void CFieldMenuSuspendScene::LoadResource() {
     mUnk_24e0 = 0;
     (gBinaryFileLoadManage)->SetAsync(0, "FieldMenuSuspendScene.cpp", 0x79, __FUNCTION__);
     data_020b4da4.Init(1, 0, 1);
-    data_020aa770.func_0200910c(0x100010e);
-    data_020aa770.func_0200910c(0x10000eb);
+    gMessageFiles.FindOrLoad(0x100010e);
+    gMessageFiles.FindOrLoad(0x10000eb);
     data_020b617c.func_02021c8c();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     mUnk_10.func_0201620c(1, 0);
     mUnk_2398.func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);
@@ -102,7 +102,7 @@ void CFieldMenuSuspendScene::LoadResource() {
 
 void CFieldMenuSuspendScene::ReleaseResource() {
     data_020b4da4.func_0201da34();
-    data_020aa770.func_02009094();
+    gMessageFiles.UnloadAll();
     mUnk_10.func_02017d5c();
     func_02060010(&mUnk_2398);
 }

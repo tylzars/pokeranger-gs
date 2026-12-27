@@ -105,7 +105,7 @@ s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCapture
 }
 
 void CCaptureLoseState::func_v4(CCaptureContext *a1) {
-    data_020aa770.func_020091b0(0x10000e9);
+    gMessageFiles.Unload(0x10000e9);
 }
 
 void CCaptureLoseState::func_v3() {}

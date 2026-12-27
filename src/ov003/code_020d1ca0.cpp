@@ -196,8 +196,8 @@ void CCaptureContext::func_ov003_020d1d38() {
     }
     gScreenOamBuffers->Reset();
     gScreenOamBuffers[1].Reset();
-    data_020aa770.func_0200910c(0x1000001);
-    data_020aa770.func_0200910c(0x10000e4);
+    gMessageFiles.FindOrLoad(0x1000001);
+    gMessageFiles.FindOrLoad(0x10000e4);
     if (func_ov003_020d40cc() != 0) {
         data_020b4da4.Init(1, 2, 1);
     } else {
@@ -433,10 +433,10 @@ void CCaptureContext::Term() {
             mUnk_54 = 0;
         }
     }
-    data_020aa770.func_020091b0(0x10000e9);
-    data_020aa770.func_020091b0(0x100010e);
-    data_020aa770.func_020091b0(0x1000001);
-    data_020aa770.func_020091b0(0x10000e4);
+    gMessageFiles.Unload(0x10000e9);
+    gMessageFiles.Unload(0x100010e);
+    gMessageFiles.Unload(0x1000001);
+    gMessageFiles.Unload(0x10000e4);
     v3 = mUnk_b0;
     if (v3 != 0) {
         delete mUnk_b0;

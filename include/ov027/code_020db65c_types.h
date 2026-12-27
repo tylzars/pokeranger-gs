@@ -1,7 +1,7 @@
 #pragma once
 
 class UnkStruct_02016094;
-struct UnkStruct_0200ab40;
+struct ObjFiles;
 #include "types.h"
 #include "main/code_020179ac.h"
 #include "ov027/code_020df994.h"
@@ -53,11 +53,11 @@ public:
     void func_ov027_020e41d4(s32 a1, s32 a2);
     void func_ov027_020e4220(s32 a1, s32 a2);
     void func_ov027_020e4350(s32 a1);
-    void func_ov027_020e3a00(CRangerNetScene *a1, UnkStruct_02016094 *a2, UnkStruct_020aa770 *a3, s32 a4);
+    void func_ov027_020e3a00(CRangerNetScene *a1, UnkStruct_02016094 *a2, MessageFiles *a3, s32 a4);
 
     /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ class UnkStruct_020aa770 *mUnk_08;
+    /* 08 */ class MessageFiles *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -170,7 +170,7 @@ public:
     s32 func_ov027_020d8840(struct Unkov027_020d8090Z *a1);
     void func_ov027_020d8860(u8 *a1, u8 *a2);
     void func_ov027_020d8940();
-    UnkStruct_ov027_020d801c(CRangerNetScene *a1, class UnkStruct_020aa770 *a2);
+    UnkStruct_ov027_020d801c(CRangerNetScene *a1, class MessageFiles *a2);
     ~UnkStruct_ov027_020d801c();
     void func_ov027_020d8090();
 
@@ -180,7 +180,7 @@ public:
     /* 3b0 */ s32 mUnk_3b0;
     /* 3b4 */ struct PlayerProfile *mUnk_3b4;
     /* 3b8 */ CRangerNetScene *mUnk_3b8;
-    /* 3bc */ class UnkStruct_020aa770 *mUnk_3bc;
+    /* 3bc */ class MessageFiles *mUnk_3bc;
     /* 3c0 */ s32 mUnk_3c0;
     /* 3c4 */ s32 mUnk_3c4;
     /* 3c8 */ s32 mUnk_3c8;
@@ -249,7 +249,7 @@ public:
     void func_ov027_020e2840();
     void func_ov027_020e26ac(s32 a, s32 b);
     void func_ov027_020e27ac();
-    void func_ov027_020e2664(CRangerNetScene *a1, class UnkStruct_02016094 *a2, class UnkStruct_020aa770 *a3);
+    void func_ov027_020e2664(CRangerNetScene *a1, class UnkStruct_02016094 *a2, class MessageFiles *a3);
     s32 func_ov027_020e282c();
     s32 func_ov027_020e28a4(s32 a1);
 
@@ -257,7 +257,7 @@ public:
     /* 04 */ s32 mUnk_04;
     /* 08 */ CRangerNetScene *mUnk_08;
     /* 0c */ class UnkStruct_02016094 *mUnk_0c;
-    /* 10 */ class UnkStruct_020aa770 *mUnk_10;
+    /* 10 */ class MessageFiles *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
@@ -283,10 +283,10 @@ public:
     ~UnkStruct_ov027_020e2acc();
     void func_ov027_020e2ae8(s32 a);
     void func_ov027_020e2b78();
-    void func_ov027_020e2ae0(class UnkStruct_02016094 *a1, class UnkStruct_020aa770 *a2);
+    void func_ov027_020e2ae0(class UnkStruct_02016094 *a1, class MessageFiles *a2);
 
     /* 0 */ class UnkStruct_02016094 *mUnk_00;
-    /* 4 */ class UnkStruct_020aa770 *mUnk_04;
+    /* 4 */ class MessageFiles *mUnk_04;
 };
 
 class UnkStruct_ov027_020e2ba8 {
@@ -299,7 +299,7 @@ public:
     void func_ov027_020e2e80(s32 a, s32 b, s32 c, s32 d);
     void func_ov027_020e2eac(s32 a, char *b, s32 c);
     void func_ov027_020e2efc();
-    void func_ov027_020e2bf0(CRangerNetScene *a1, class UnkStruct_02016094 *a2, class UnkStruct_020aa770 *a3);
+    void func_ov027_020e2bf0(CRangerNetScene *a1, class UnkStruct_02016094 *a2, class MessageFiles *a3);
     void func_ov027_020e2f2c(s32 a1);
     void func_ov027_020e2f6c(s32 a1);
     void func_ov027_020e3000(s32 a1, s32 a2);
@@ -310,7 +310,7 @@ public:
 
     /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ class UnkStruct_020aa770 *mUnk_08;
+    /* 08 */ class MessageFiles *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -403,7 +403,7 @@ public:
     void func_ov027_020e7fe0(s32 a, s32 *b);
     void func_ov027_020e812c();
     void func_ov027_020e8240();
-    void func_ov027_020e53f0(CRangerNetScene *a1, UnkStruct_02016094 *a2, UnkStruct_020aa770 *a3);
+    void func_ov027_020e53f0(CRangerNetScene *a1, UnkStruct_02016094 *a2, MessageFiles *a3);
     s32 func_ov027_020e549c(s32 a1);
     s32 func_ov027_020e55c8();
     s32 func_ov027_020e55e4();
@@ -417,7 +417,7 @@ public:
 
     /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ class UnkStruct_020aa770 *mUnk_08;
+    /* 08 */ class MessageFiles *mUnk_08;
     /* 0c */ UnkStruct_ov027_020e3984 mUnk_0c[4];
 };
 
@@ -429,14 +429,14 @@ public:
     void func_ov027_020e82c8(s32 a, s32 b, s32 c);
     void func_ov027_020e839c();
     UnkStruct_ov027_020e8268();
-    void func_ov027_020e8294(CRangerNetScene *a1, class UnkStruct_02016094 *a2, class UnkStruct_020aa770 *a3);
+    void func_ov027_020e8294(CRangerNetScene *a1, class UnkStruct_02016094 *a2, class MessageFiles *a3);
     s32 func_ov027_020e8414(s32 a1);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ CRangerNetScene *mUnk_08;
     /* 0c */ class UnkStruct_02016094 *mUnk_0c;
-    /* 10 */ class UnkStruct_020aa770 *mUnk_10;
+    /* 10 */ class MessageFiles *mUnk_10;
     /* 14 */ s32 mUnk_14;
 };
 
@@ -451,14 +451,14 @@ public:
     void func_ov027_020e8958(s32 a, s32 b, s32 c);
     void func_ov027_020e89ec(s32 a, char *b);
     UnkStruct_ov027_020e84e0();
-    void func_ov027_020e84f8(class UnkStruct_02016094 *a1, class UnkStruct_020aa770 *a2);
+    void func_ov027_020e84f8(class UnkStruct_02016094 *a1, class MessageFiles *a2);
     s32 func_ov027_020e8a70(s32 a1);
     void func_ov027_020e8b88();
     void func_ov027_020e8c50(s32 a1);
 
     /* 00 */ class UnkStruct_02016094 *mUnk_00;
-    /* 04 */ class UnkStruct_020aa770 *mUnk_04;
-    /* 08 */ struct UnkStruct_0200ab40 *mUnk_08;
+    /* 04 */ class MessageFiles *mUnk_04;
+    /* 08 */ struct ObjFiles *mUnk_08;
 };
 
 class CRangerNetScene : public CMultiPlayMenuScene {

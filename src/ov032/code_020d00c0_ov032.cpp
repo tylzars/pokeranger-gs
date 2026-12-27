@@ -79,10 +79,10 @@ void CDownloadMissionStartScene::func_v3() {}
 void CDownloadMissionStartScene::func_v7(s32 a1) {}
 
 void CDownloadMissionStartScene::InitGraphics() {
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(0xf);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.InitTexturePool(0xf);
+    gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
@@ -91,6 +91,6 @@ void CDownloadMissionStartScene::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020aa7a0.func_02009db0();
-    func_020094f8(1, 1);
+    gDisplaySystem.EnableDisplays();
+    SetBgPriority(1, 1);
 }

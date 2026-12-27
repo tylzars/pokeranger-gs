@@ -384,7 +384,7 @@ void CSkyContext::func_v5() {
         }
     }
     for (v8 = 0; v8 < mUnk_2274; v8++) {
-        data_020aa770.func_020091b0(mUnk_2254[v8]);
+        gMessageFiles.Unload(mUnk_2254[v8]);
     }
     func_ov003_02101c50();
     data_020c15a8.func_02063264();
@@ -436,7 +436,7 @@ void CSkyContext::func_v1(s32 a1) {
     }
     mUnk_cfc.func_ov003_02101e64(a1);
     func_ov003_02101a88();
-    if (mUnk_2278 && mUnk_2278->func_0200937c() == 1) {
+    if (mUnk_2278 && mUnk_2278->TryFinishLoad() == 1) {
         mUnk_2278 = 0;
     }
     CActorDataManage *v1 = &mUnk_e08;
@@ -633,10 +633,10 @@ void CSkyContext::func_ov003_021019cc() {
     MI_CpuFill8(mUnk_2230, 0, 0x20);
 }
 
-struct Unk02009064 *CStaffrollContext::func_ov003_021019e8(s32 a1) {
+struct LoadedMessageFile *CStaffrollContext::func_ov003_021019e8(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02009064 *v3;
+    struct LoadedMessageFile *v3;
 
     v1 = mUnk_2274;
     if (v1 < 8 && !mUnk_2278) {
@@ -647,8 +647,8 @@ struct Unk02009064 *CStaffrollContext::func_ov003_021019e8(s32 a1) {
         }
         mUnk_2274 = mUnk_2274 + 1;
         mUnk_2254[v1] = a1;
-        v3 = data_020aa770.func_0200910c(a1);
-        if (v3->func_0200937c() == 1) {
+        v3 = gMessageFiles.FindOrLoad(a1);
+        if (v3->TryFinishLoad() == 1) {
             return v3;
         }
         mUnk_2278 = v3;
@@ -697,19 +697,19 @@ void CSkyContext::func_ov003_02101ba4() {
 }
 
 void CSkyContext::func_ov003_02101bc8() {
-    func_0200b0dc(&mUnk_2338, 0x1000165);
-    func_0200b0dc(&mUnk_2338.mUnk_1c, 0x1000166);
+    LoadBinaryFile(&mUnk_2338, 0x1000165);
+    LoadBinaryFile(&mUnk_2338.mPaletteFile, 0x1000166);
     DC_StoreAll();
 }
 
 void CSkyContext::func_ov003_02101c00() {
-    mUnk_2338.func_0200ac1c(0, 0, 0, 0);
-    mUnk_2338.func_0200aca8(0, 0, 0, 0x60);
+    mUnk_2338.UploadChars(0, 0, 0, 0);
+    mUnk_2338.UploadPalette(0, 0, 0, 0x60);
 }
 
 void CSkyContext::func_ov003_02101c50() {
-    mUnk_2338.func_0200abe0();
-    mUnk_2338.func_0200abec();
+    mUnk_2338.UnloadCharFile();
+    mUnk_2338.UnloadPaletteFile();
 }
 
 void CStaffrollContext::func_ov003_02101c74() {

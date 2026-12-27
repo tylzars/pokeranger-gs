@@ -146,81 +146,81 @@ s32 CMultiPlayTradeScene::func_ov026_020e3934() {
 }
 
 void CMultiPlayTradeScene::func_v17() {
-    UnkStruct_02009e34 sp1c;
-    struct Unk02009e6c sp0;
+    BgControl sp1c;
+    struct BgControlParams sp0;
 
-    sp1c.func_02009e64(0);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 3;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(1);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 1;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(2);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_10 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 3;
-    sp0.mUnk_08 = 2;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(3);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 4;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
+    sp1c.SetBg(0);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0;
+    sp0.mCharBase = 3;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(1);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 1;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(2);
+    sp0.SetControl_inline();
+    sp0.mColorMode = 0;
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 3;
+    sp0.mScreenBase = 2;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(3);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 4;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
 }
 
 void CMultiPlayTradeScene::func_v18() {
-    UnkStruct_02009e34 sp1c;
-    struct Unk02009e6c sp0;
+    BgControl sp1c;
+    struct BgControlParams sp0;
 
-    sp1c.func_02009e64(4);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 3;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(5);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 1;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(6);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_10 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 3;
-    sp0.mUnk_08 = 2;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(7);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 4;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
+    sp1c.SetBg(4);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0;
+    sp0.mCharBase = 3;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(5);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 1;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(6);
+    sp0.SetControl_inline();
+    sp0.mColorMode = 0;
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 3;
+    sp0.mScreenBase = 2;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(7);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 4;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
 }
 
 void CMultiPlayTradeScene::func_v21() {
@@ -231,8 +231,8 @@ void CMultiPlayTradeScene::func_v21() {
 void CMultiPlayTradeScene::func_v22() {
     func_020624e4(0xe5);
     func_02062474(0x33, 0x32);
-    mUnk_2398->func_0200910c(0x100010c);
-    mUnk_2398->func_0200910c(0x10000f6);
+    mUnk_2398->FindOrLoad(0x100010c);
+    mUnk_2398->FindOrLoad(0x10000f6);
     mUnk_10.func_02018354(0, 0x1388, 0x3000, 0x1000, 0, 1, 0);
     func_ov026_020e3d54();
     func_ov026_020e3e88();
@@ -339,7 +339,7 @@ void CMultiPlayTradeScene::func_ov026_020e4168() {
 
 void CMultiPlayTradeScene::func_ov026_020e4198() {
     mUnk_10.func_02016878(0, 0x1b, 0);
-    mUnk_10.func_02016750(0, 0x1b, mUnk_2398->func_0200918c(0x10000f6, 0xc), mUnk_25d4[8], mUnk_25d4[9], 3, 1, 0);
+    mUnk_10.func_02016750(0, 0x1b, mUnk_2398->GetMessage(0x10000f6, 0xc), mUnk_25d4[8], mUnk_25d4[9], 3, 1, 0);
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4214() {
@@ -357,7 +357,7 @@ void CMultiPlayTradeScene::func_ov026_020e4214() {
         mUnk_10.func_02019218(0, mUnk_2594[i], v7 + 0xe7a, v7 + 0xe79, v7 + 0xe7b, v7 + 0xe7c, 1);
         s32 v8 = v6->mUnk_32 << 2;
         mUnk_10.func_02019218(0, mUnk_25b4[i], v8 + 0xe02, v8 + 0xe01, v8 + 0xe03, v8 + 0xe04, -2);
-        mUnk_10.func_02016750(0, i + 0x1c, mUnk_2398->func_0200918c(0x100010c, v6->mUnk_2e), mUnk_25d4[j],
+        mUnk_10.func_02016750(0, i + 0x1c, mUnk_2398->GetMessage(0x100010c, v6->mUnk_2e), mUnk_25d4[j],
                               mUnk_25d4[j + 1], 1, 1, 1);
     }
     for (; n < 8; n++) {
@@ -426,26 +426,26 @@ void CMultiPlayTradeScene::func_ov026_020e4600() {
     mUnk_10.func_02016c84(0, 0x28, 0);
     if (func_ov026_020d2060(mUnk_2498)) {
         mUnk_10.func_02016d6c(0, 5, 1);
-        mUnk_10.func_02016750(0, 0x24, mUnk_2398->func_0200918c(0x10000f6, 0xf), mUnk_25d4[26], mUnk_25d4[27], 1, 1, 0);
+        mUnk_10.func_02016750(0, 0x24, mUnk_2398->GetMessage(0x10000f6, 0xf), mUnk_25d4[26], mUnk_25d4[27], 1, 1, 0);
         mUnk_10.func_02016d6c(0, 6, 1);
-        mUnk_10.func_02016750(0, 0x25, mUnk_2398->func_0200918c(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
-        mUnk_10.func_02016750(0, 0x17, mUnk_2398->func_0200918c(0x10000f6, 0xa), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
+        mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+        mUnk_10.func_02016750(0, 0x17, mUnk_2398->GetMessage(0x10000f6, 0xa), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
     } else if (mUnk_2588 != 0) {
         mUnk_10.func_02016d6c(0, 0x28, 1);
-        mUnk_10.func_02016750(0, 0x25, mUnk_2398->func_0200918c(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
-        mUnk_10.func_02016750(0, 0x17, mUnk_2398->func_0200918c(0x10000f6, 9), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
+        mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+        mUnk_10.func_02016750(0, 0x17, mUnk_2398->GetMessage(0x10000f6, 9), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
     } else {
         s32 v1;
 
         mUnk_10.func_02016d6c(0, 6, 1);
-        mUnk_10.func_02016750(0, 0x25, mUnk_2398->func_0200918c(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+        mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
         v1 = 8;
         if (func_ov026_020d1f34(&mUnk_24b8) == 0) {
             v1 = 0xb;
         } else if (mUnk_2504 != 3) {
             v1 = 0xa;
         }
-        mUnk_10.func_02016750(0, 0x17, mUnk_2398->func_0200918c(0x10000f6, v1), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
+        mUnk_10.func_02016750(0, 0x17, mUnk_2398->GetMessage(0x10000f6, v1), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
     }
 }
 
@@ -634,7 +634,7 @@ l_end:
 
 void CMultiPlayTradeScene::func_ov026_020e4f18() {
     mUnk_10.func_02016878(0, 0x25, 0);
-    mUnk_10.func_02016750(0, 0x25, mUnk_2398->func_0200918c(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+    mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e4f90() {

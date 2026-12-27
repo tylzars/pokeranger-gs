@@ -71,7 +71,7 @@ void Unkov003_020e92ac::func_ov003_020e98b8(s32 a1, s32 a2) {
     }
     v3 = &mUnk_110[0];
     do {
-        v3->mUnk_84.func_0200b2c0();
+        v3->mUnk_84.AdvanceAnimation();
         v2++;
         v3++;
     } while (v2 < mUnk_108);

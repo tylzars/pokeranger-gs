@@ -90,12 +90,12 @@ void CTutorialManage::func_02012fe4() {
 }
 
 void CTutorialManage::func_v6(s32 a1) {
-    struct Unk02009064 *v1;
+    struct LoadedMessageFile *v1;
 
     func_020631c4();
     func_02063620();
     v1 = mUnk_458;
-    if (v1 != 0 && v1->func_0200937c() == 1) {
+    if (v1 != 0 && v1->TryFinishLoad() == 1) {
         mUnk_458 = 0;
     }
     CActorManage::func_v6(a1);
@@ -159,7 +159,7 @@ void CTutorialManage::func_02063264() {
     self->mUnk_14 = 0;
     if (self->mUnk_454 > 0) {
         do {
-            data_020aa770.func_020091b0(self->mUnk_434[v3]);
+            gMessageFiles.Unload(self->mUnk_434[v3]);
             v3++;
         } while (v3 < self->mUnk_454);
     }
@@ -168,8 +168,8 @@ void CTutorialManage::func_02063264() {
     self->mUnk_458 = 0;
     v5 = self->mUnk_2c;
     do {
-        v5->mUnk_00.func_0200abfc();
-        v5->mUnk_00.func_0200ac0c();
+        v5->mUnk_00.UnloadCellFile();
+        v5->mUnk_00.UnloadAnimFile();
         self->mUnk_2c[v4].mUnk_78 = -1;
         self->mUnk_2c[v4].mUnk_7c = 0;
         v4++;
@@ -234,14 +234,14 @@ void CTutorialManage::func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     func_020639b0(1);
     v1 = func_020639a4(a1);
     v1->mUnk_260 = v1->mUnk_260 | 4;
-    v1->mUnk_80 = a5;
+    v1->mPriority = a5;
     v1->func_v9(a3, a4);
     v1->func_020643f0(a2);
     v1->func_v6();
     func_020639d0();
 }
 
-struct UnkStruct_0200ab40 *CTutorialManage::func_02063570(s32 a1) {
+struct ObjFiles *CTutorialManage::func_02063570(s32 a1) {
     s32 free = -1;
     for (u32 i = 0; i < 8; i++) {
         if (free < 0 && mUnk_2c[i].mUnk_78 < 0) {
@@ -258,10 +258,10 @@ struct UnkStruct_0200ab40 *CTutorialManage::func_02063570(s32 a1) {
         struct UnkStruct_02062f84 *e = &mUnk_2c[free];
         mUnk_2c[free].mUnk_78 = a1;
         mUnk_2c[free].mUnk_7c = 1;
-        func_0200b0dc(&e->mUnk_00.mUnk_54, a1);
-        func_0200b0dc(&e->mUnk_00.mUnk_38, a1 + 1);
-        func_0200b0dc(&e->mUnk_00.mUnk_00, a1 + 2);
-        func_0200b0dc(&e->mUnk_00.mUnk_1c, a1 + 3);
+        LoadBinaryFile(&e->mUnk_00.mAnimFile, a1);
+        LoadBinaryFile(&e->mUnk_00.mCellFile, a1 + 1);
+        LoadBinaryFile(&e->mUnk_00.mCharFile, a1 + 2);
+        LoadBinaryFile(&e->mUnk_00.mPaletteFile, a1 + 3);
     }
     return 0;
 }
@@ -281,22 +281,22 @@ void CTutorialManage::func_02063620() {
         v1->func_0200eb58();
     }
     for (u32 i = 0; i < 8; i++) {
-        if (p->mUnk_2c[i].mUnk_7c == 1 && isDone(p->mUnk_2c[i].mUnk_00.mUnk_00) &&
-            isDone(p->mUnk_2c[i].mUnk_00.mUnk_1c) && isDone(p->mUnk_2c[i].mUnk_00.mUnk_38) &&
-            isDone(p->mUnk_2c[i].mUnk_00.mUnk_54)) {
-            p->mUnk_42c += p->mUnk_2c[i].mUnk_00.func_0200ac1c(0, 0, p->mUnk_42c, 0);
-            p->mUnk_430 += p->mUnk_2c[i].mUnk_00.func_0200aca8(0, 0, p->mUnk_430, 0x20);
-            p->mUnk_2c[i].mUnk_00.func_0200abe0();
-            p->mUnk_2c[i].mUnk_00.func_0200abec();
+        if (p->mUnk_2c[i].mUnk_7c == 1 && isDone(p->mUnk_2c[i].mUnk_00.mCharFile) &&
+            isDone(p->mUnk_2c[i].mUnk_00.mPaletteFile) && isDone(p->mUnk_2c[i].mUnk_00.mCellFile) &&
+            isDone(p->mUnk_2c[i].mUnk_00.mAnimFile)) {
+            p->mUnk_42c += p->mUnk_2c[i].mUnk_00.UploadChars(0, 0, p->mUnk_42c, 0);
+            p->mUnk_430 += p->mUnk_2c[i].mUnk_00.UploadPalette(0, 0, p->mUnk_430, 0x20);
+            p->mUnk_2c[i].mUnk_00.UnloadCharFile();
+            p->mUnk_2c[i].mUnk_00.UnloadPaletteFile();
             p->mUnk_2c[i].mUnk_7c = 0;
         }
     }
 }
 
-Unk02009064 *CTutorialManage::func_02063768(s32 a1) {
+LoadedMessageFile *CTutorialManage::func_02063768(s32 a1) {
     s32 v1;
     s32 v2;
-    Unk02009064 *v3;
+    LoadedMessageFile *v3;
 
     v1 = mUnk_454;
     if (v1 < 8 && !mUnk_458) {
@@ -308,9 +308,9 @@ Unk02009064 *CTutorialManage::func_02063768(s32 a1) {
         mUnk_454 = mUnk_454 + 1;
         mUnk_434[v1] = a1;
         func_020639b0(1);
-        v3 = data_020aa770.func_0200910c(a1);
+        v3 = gMessageFiles.FindOrLoad(a1);
         func_020639d0();
-        if (v3->func_0200937c() == 1) {
+        if (v3->TryFinishLoad() == 1) {
             return v3;
         }
         mUnk_458 = v3;
@@ -383,4 +383,3 @@ void CTutorialManage::func_02063a0c() {
     v1 = mUnk_14;
     v1->mUnk_260 = v1->mUnk_260 & -0x80000001;
 }
-

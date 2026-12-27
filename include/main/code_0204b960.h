@@ -121,8 +121,8 @@ public:
     /* 0d6 */ u8 pad_d6[0x2];
     /* 0d8 */ s32 mUnk_d8;
     /* 0dc */ s32 mUnk_dc;
-    /* 0e0 */ struct UnkStruct_0200ab40 *mUnk_e0[4];
-    /* 0f0 */ struct UnkStruct_0200ab40 *mUnk_f0[10];
+    /* 0e0 */ struct ObjFiles *mUnk_e0[4];
+    /* 0f0 */ struct ObjFiles *mUnk_f0[10];
     /* 118 */ s32 mUnk_118[4];
     /* 128 */ s32 mUnk_128[7];
     /* 144 */ s32 mUnk_144;
@@ -133,11 +133,11 @@ public:
     /* 15c */ s32 mUnk_15c[4];
     /* 16c */ class UnkStruct_0204e5d0 *mUnk_16c;
     /* 170 */ s32 mUnk_170[4];
-    /* 180 */ struct UnkStruct_0200ab40 *mUnk_180;
+    /* 180 */ struct ObjFiles *mUnk_180;
     /* 184 */ u8 mUnk_184[0x100];
     /* 284 */ u8 mUnk_284[4][6];
     /* 29c */ class UnkStruct_02016094 *mUnk_29c;
-    /* 2a0 */ struct Unk0200a910 mUnk_2a0;
+    /* 2a0 */ struct BgFiles mUnk_2a0;
     /* 2f8 */ CCommuFieldUpperMap *mUnk_2f8;
     /* 2fc */ s32 mUnk_2fc;
     /* 300 */ s32 mUnk_300;

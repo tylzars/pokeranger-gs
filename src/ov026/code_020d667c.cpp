@@ -74,7 +74,7 @@ CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
     mUnk_34 = 0;
     MI_CpuFill8(&mUnk_0c, 0, 0x18);
     MI_CpuFill8(mUnk_24, 0, 0xc);
-    mUnk_08 = &data_020aa770;
+    mUnk_08 = &gMessageFiles;
 }
 
 CMultiPlayPartnerInfo::~CMultiPlayPartnerInfo() {
@@ -95,11 +95,11 @@ void CMultiPlayPartnerInfo::func_ov026_020d67a0(UnkStruct_02016094 *a1, s32 a2) 
     data_020b7c78.func_02041f14(1);
     data_020b7ca4.func_02042030();
     data_020b7ca4.func_02042040();
-    mUnk_08->func_0200910c(0x10000fd);
-    mUnk_08->func_0200910c(0x10000fe);
-    mUnk_08->func_0200910c(0x100010c);
-    mUnk_08->func_0200910c(0x1000106);
-    mUnk_08->func_0200910c(0x1000108);
+    mUnk_08->FindOrLoad(0x10000fd);
+    mUnk_08->FindOrLoad(0x10000fe);
+    mUnk_08->FindOrLoad(0x100010c);
+    mUnk_08->FindOrLoad(0x1000106);
+    mUnk_08->FindOrLoad(0x1000108);
     mUnk_04->func_02018354(1, 0x1386, 0x3500, 0x1000, 0, 1, 0);
     func_ov026_020d6ab8();
     func_ov026_020d6cb0();
@@ -177,13 +177,13 @@ void CMultiPlayPartnerInfo::func_ov026_020d6cb0() {
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d6ee4() {
-    mUnk_04->func_02016750(1, 0, mUnk_08->func_0200918c(0x10000fe, 0x19), 0x38, 0, 3, 1, 0);
-    mUnk_04->func_02016750(1, 1, mUnk_08->func_0200918c(0x10000fe, 0x1a), 0x48, 0, 3, 1, 0);
-    mUnk_04->func_02016750(1, 4, mUnk_08->func_0200918c(0x10000fe, 2), 0x28, 0, 1, 1, 0);
-    mUnk_04->func_02016750(1, 5, mUnk_08->func_0200918c(0x10000fe, 5), 0x28, 0, 1, 1, 0);
-    mUnk_04->func_02016750(1, 6, mUnk_08->func_0200918c(0x10000fe, 4), 0x28, 0, 1, 1, 0);
-    mUnk_04->func_02016750(1, 8, mUnk_08->func_0200918c(0x10000fe, 1), 0x28, 0, 3, 1, 0);
-    mUnk_04->func_02016750(1, 0xa, mUnk_08->func_0200918c(0x10000fe, 3), 0x28, 0, 3, 1, 0);
+    mUnk_04->func_02016750(1, 0, mUnk_08->GetMessage(0x10000fe, 0x19), 0x38, 0, 3, 1, 0);
+    mUnk_04->func_02016750(1, 1, mUnk_08->GetMessage(0x10000fe, 0x1a), 0x48, 0, 3, 1, 0);
+    mUnk_04->func_02016750(1, 4, mUnk_08->GetMessage(0x10000fe, 2), 0x28, 0, 1, 1, 0);
+    mUnk_04->func_02016750(1, 5, mUnk_08->GetMessage(0x10000fe, 5), 0x28, 0, 1, 1, 0);
+    mUnk_04->func_02016750(1, 6, mUnk_08->GetMessage(0x10000fe, 4), 0x28, 0, 1, 1, 0);
+    mUnk_04->func_02016750(1, 8, mUnk_08->GetMessage(0x10000fe, 1), 0x28, 0, 3, 1, 0);
+    mUnk_04->func_02016750(1, 0xa, mUnk_08->GetMessage(0x10000fe, 3), 0x28, 0, 3, 1, 0);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
@@ -197,7 +197,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
     Unk0205f25c *r = q->func_0205f25c(p->func_0205e3b0());
     s32 b = r->mUnk_32;
     s32 c = r->mUnk_30;
-    mUnk_04->func_02016750(1, 2, mUnk_08->func_0200918c(0x0100010c, r->mUnk_2e), 32, 4, 1, 1, 1);
+    mUnk_04->func_02016750(1, 2, mUnk_08->GetMessage(0x0100010c, r->mUnk_2e), 32, 4, 1, 1, 1);
     s32 d = r->mUnk_40;
     if (d == 0xffff) {
         d = 0;
@@ -210,7 +210,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
         s32 e = func_02062858(a2);
         s32 f = s->mUnk_32;
         s32 g = s->mUnk_30;
-        mUnk_04->func_02016750(1, 3, mUnk_08->func_0200918c(0x0100010c, s->mUnk_2e), 32, 0, 1, 1, 1);
+        mUnk_04->func_02016750(1, 3, mUnk_08->GetMessage(0x0100010c, s->mUnk_2e), 32, 0, 1, 1, 1);
         s32 h = s->mUnk_40;
         if (h == 0xffff) {
             h = 0;
@@ -218,8 +218,8 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
         mUnk_04->func_02019218(1, mUnk_10, 0x143a, 0x1439, h * 2 + 0x143b, h * 2 + 0x143c, 1);
         mUnk_04->func_02019218(1, mUnk_18, f * 4 + 0xe02, f * 4 + 0xe01, f * 4 + 0xe03, f * 4 + 0xe04, -2);
         mUnk_04->func_02019218(1, mUnk_20, g * 4 + 0xe4a, g * 4 + 0xe49, g * 4 + 0xe4b, g * 4 + 0xe4c, -2);
-        mUnk_04->func_02016750(1, 7, mUnk_08->func_0200918c(0x01000106, f + 1), 40, 0, 1, 1, 0);
-        mUnk_04->func_02016750(1, 9, mUnk_08->func_0200918c(0x01000108, g + 1), 40, 0, 1, 1, 0);
+        mUnk_04->func_02016750(1, 7, mUnk_08->GetMessage(0x01000106, f + 1), 40, 0, 1, 1, 0);
+        mUnk_04->func_02016750(1, 9, mUnk_08->GetMessage(0x01000108, g + 1), 40, 0, 1, 1, 0);
         s32 i = p->func_0205e068(e);
         mUnk_24[0]->func_ov026_020d03c8(i);
         if (i == 5) {
@@ -263,7 +263,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
             u = 999;
         }
         mUnk_34->func_ov026_020d08d0(u, 0);
-        mUnk_04->func_02016750(1, 32, mUnk_08->func_0200918c(0x010000fd, func_ov026_020d7db0(a2)), 0, 0, 11, 0, 0);
+        mUnk_04->func_02016750(1, 32, mUnk_08->GetMessage(0x010000fd, func_ov026_020d7db0(a2)), 0, 0, 11, 0, 0);
     } else {
         for (s32 i = 0; i < 3; i++) {
             mUnk_04->func_02016d6c(1, i * 2 + 17, 1);

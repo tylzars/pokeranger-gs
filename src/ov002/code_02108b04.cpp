@@ -36,49 +36,49 @@ CFieldUpperTarget::~CFieldUpperTarget() {}
 void CFieldUpperTarget::func_v2() {}
 
 void CFieldUpperTarget::func_v3() {
-    UnkStruct_02009e34 sp1c;
-    struct Unk02009e6c sp0;
+    BgControl sp1c;
+    struct BgControlParams sp0;
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    sp1c.func_02009e64(4);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(5);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 1;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(6);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 2;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(7);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 3;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    sp1c.SetBg(4);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(5);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 1;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(6);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 2;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(7);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 3;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1b);
 }
 
@@ -121,7 +121,7 @@ void CFieldUpperTarget::func_v4() {
 }
 
 s32 CFieldUpperTarget::func_v5() {
-    UnkStruct_020aa770 *v1 = &data_020aa770;
+    MessageFiles *v1 = &gMessageFiles;
 
     switch (mUnk_2390) {
         case 0:
@@ -184,10 +184,10 @@ s32 CFieldUpperTarget::func_v5() {
                 }
             }
             mUnk_08.func_02016704(1, 0, 0, 0x1000115, -1, -1);
-            mUnk_08.func_02016750(1, 0, v1->func_0200918c(0x10000e4, 1), 48, 5, 3, 1, 0);
-            mUnk_08.func_02016750(1, 0, v1->func_0200918c(0x10000e4, 2), 48, 17, 3, 1, 0);
+            mUnk_08.func_02016750(1, 0, v1->GetMessage(0x10000e4, 1), 48, 5, 3, 1, 0);
+            mUnk_08.func_02016750(1, 0, v1->GetMessage(0x10000e4, 2), 48, 17, 3, 1, 0);
             mUnk_08.func_02016704(1, 1, 1, 0x1000115, -1, -1);
-            mUnk_08.func_02016750(1, 1, v1->func_0200918c(0x100010d, mUnk_2470), 44, 1, 1, 1, 0);
+            mUnk_08.func_02016750(1, 1, v1->GetMessage(0x100010d, mUnk_2470), 44, 1, 1, 1, 0);
             for (s32 i = 0; i < 7; i++) {
                 func_ov002_02109658(i, 0);
                 func_ov002_02109704(i, 0);

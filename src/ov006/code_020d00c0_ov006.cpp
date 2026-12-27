@@ -37,10 +37,10 @@ CCommuErrorMessageScene::~CCommuErrorMessageScene() {
 }
 
 void CCommuErrorMessageScene::InitGraphics() {
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(3);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.InitTexturePool(3);
+    gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
@@ -50,25 +50,25 @@ void CCommuErrorMessageScene::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020aa7a0.func_02009db0();
-    func_020094f8(1, 1);
-    UnkStruct_02009e34 sp20;
-    struct Unk02009e6c sp4;
+    gDisplaySystem.EnableDisplays();
+    SetBgPriority(1, 1);
+    BgControl sp20;
+    struct BgControlParams sp4;
 
-    sp20.func_02009e64(4);
-    sp4.mUnk_00 = 0;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 0;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 0;
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
-    sp4.mUnk_00 = 2;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 7;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 0;
-    sp20.func_02009e6c(&sp4);
+    sp20.SetBg(4);
+    sp4.mKind = 0;
+    sp4.mCharBase = 0;
+    sp4.mColorMode = 0;
+    sp4.mSizeCode = 2;
+    sp4.mScreenBase = 0;
+    sp4.mExtPlttSlot = 0;
+    sp4.mAreaOver = 0;
+    sp4.mKind = BG_KIND_TEXT;
+    sp4.mSizeCode = 2;
+    sp4.mScreenBase = 7;
+    sp4.mCharBase = 0;
+    sp4.mColorMode = 0;
+    sp20.SetControl(&sp4);
     GXS_SetVisiblePlane(0x1);
 }
 
@@ -79,22 +79,22 @@ void CCommuErrorMessageScene::LoadResource() {
     CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
     v2 = (s64) v1->mIsAsync;
     v1->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
-    mUnk_14.func_0200a894();
-    mUnk_14.mUnk_00 = 4;
-    mUnk_14.func_0200a8b8(&mUnk_14.mUnk_04, 0xb72, 0);
-    mUnk_14.func_0200a8b8(&mUnk_14.mUnk_20, 0xb71, 0);
-    mUnk_14.func_0200a8b8(&mUnk_14.mUnk_3c, 0xb73, 0);
+    mUnk_14.Unload();
+    mUnk_14.mBg = 4;
+    mUnk_14.LoadFile(&mUnk_14.mCharFile, 0xb72, 0);
+    mUnk_14.LoadFile(&mUnk_14.mScreenFile, 0xb71, 0);
+    mUnk_14.LoadFile(&mUnk_14.mPaletteFile, 0xb73, 0);
     DC_StoreAll();
-    mUnk_14.func_0200a910(0, 0, 0);
-    mUnk_14.func_0200a988(0, 0, 0);
-    mUnk_14.func_0200aa00(0, 0, 0);
-    mUnk_14.func_0200a8e0();
-    mUnk_14.func_0200a8f0();
-    mUnk_14.func_0200a900();
+    mUnk_14.UploadChars(0, 0, 0);
+    mUnk_14.UploadScreenMap(0, 0, 0);
+    mUnk_14.UploadPalette(0, 0, 0);
+    mUnk_14.UnloadCharFile();
+    mUnk_14.UnloadScreenFile();
+    mUnk_14.UnloadPaletteFile();
     data_020b4da4.Init(1, 0, 1);
-    data_020aa770.func_0200910c(0x1000112);
+    gMessageFiles.FindOrLoad(0x1000112);
     data_020b617c.func_02021c8c();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     v1->SetAsync(v2, "BinaryFileLoadManage.h", 0x18a, "");
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
@@ -107,7 +107,7 @@ void CCommuErrorMessageScene::func_ov006_020d0448() {
 
 void CCommuErrorMessageScene::ReleaseResource() {
     data_020b4da4.func_0201da34();
-    data_020aa770.func_02009094();
+    gMessageFiles.UnloadAll();
 }
 
 s32 CCommuErrorMessageScene::func_v2() {

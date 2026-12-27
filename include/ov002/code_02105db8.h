@@ -8,8 +8,8 @@
 #include "main/code_0201ab68.h"
 #include "main/code_02013b3c.h"
 
-struct UnkStruct_0200ab40;
-struct UnkStruct_0200ab40;
+struct ObjFiles;
+struct ObjFiles;
 class CFieldUpper;
 
 class CUpperScreenBaseReload : public CUpperScreenBase {
@@ -21,7 +21,7 @@ public:
 };
 
 struct UnkStruct_02106cc4B {
-    /* 00 */ struct Unk0200a910 mUnk_00[2];
+    /* 00 */ struct BgFiles mUnk_00[2];
     /* b0 */ struct CG2DCell mUnk_b0[7];
 };
 
@@ -61,7 +61,7 @@ public:
     void func_ov002_0210779c(s32 b);
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
-    /* 2390 */ struct Unk0200a910 mUnk_2390;
+    /* 2390 */ struct BgFiles mUnk_2390;
     /* 23e8 */ class CFieldUpperMap *mUnk_23e8;
     /* 23ec */ s32 mUnk_23ec;
     /* 23f0 */ s32 mUnk_23f0;
@@ -73,7 +73,7 @@ public:
     /* 2408 */ s32 mUnk_2408;
     /* 240c */ s32 mUnk_240c;
     /* 2410 */ struct UnkStruct_02106cc4B mUnk_2410;
-    /* 2878 */ struct UnkStruct_0200ab40 *mUnk_2878;
+    /* 2878 */ struct ObjFiles *mUnk_2878;
     /* 287c */ void *mUnk_287c[7];
     /* 2898 */ void *mUnk_2898[7];
 };
@@ -99,9 +99,9 @@ public:
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ struct Unk0201b440 mUnk_2390;
     /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ struct UnkStruct_0200ab40 *mUnk_23a8;
-    /* 23ac */ struct UnkStruct_0200ab40 *mUnk_23ac;
-    /* 23b0 */ struct UnkStruct_0200ab40 *mUnk_23b0;
+    /* 23a8 */ struct ObjFiles *mUnk_23a8;
+    /* 23ac */ struct ObjFiles *mUnk_23ac;
+    /* 23b0 */ struct ObjFiles *mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;
     /* 23bc */ s32 mUnk_23bc;

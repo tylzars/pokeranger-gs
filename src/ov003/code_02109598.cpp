@@ -56,10 +56,10 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     data_020bd32c.func_0205c4b0(2, (s16) (u16) p1->mUnk_23b0->mUnk_60.func_ov003_020d52bc());
     p1->func_ov003_021019e8(0x10000e4);
     p1->mUnk_df4.func_ov003_02112b74(6);
-    func_0200b0dc(&mUnk_18.mUnk_38, 0xa55);
-    func_0200b0dc(&mUnk_18.mUnk_54, 0xa56);
-    func_0200b0dc(&mUnk_18.mUnk_00, 0xa57);
-    func_0200b0dc(&mUnk_18.mUnk_1c, 0xa58);
+    LoadBinaryFile(&mUnk_18.mCellFile, 0xa55);
+    LoadBinaryFile(&mUnk_18.mAnimFile, 0xa56);
+    LoadBinaryFile(&mUnk_18.mCharFile, 0xa57);
+    LoadBinaryFile(&mUnk_18.mPaletteFile, 0xa58);
     v2 = new CG2DCell;
     mUnk_90 = v2;
     v3 = new COBJText;
@@ -77,12 +77,12 @@ void CSkyCaptureAddBrowserState::Proc(CSkyContext *a1, s32 a2) {
     func_ov003_02109744(a1, a2, func_ov003_020fe698(), b4);
 }
 
-static inline BOOL func_ov003_02109744_inline(UnkStruct_0200ab40 *a0) {
-    return a0->mUnk_00.mUnk_14 == 5;
+static inline BOOL func_ov003_02109744_inline(ObjFiles *a0) {
+    return a0->mCharFile.mUnk_14 == 5;
 }
 
-static inline BOOL func_ov003_02109744_inline2(UnkStruct_0200ab40 *a0) {
-    return a0->mUnk_1c.mUnk_14 == 5;
+static inline BOOL func_ov003_02109744_inline2(ObjFiles *a0) {
+    return a0->mPaletteFile.mUnk_14 == 5;
 }
 
 s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
@@ -99,25 +99,25 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
         case 1:
             if (a1->mUnk_df4.mUnk_10 == 0) {
                 data_020bd31c->func_0205a3a4(2);
-                mUnk_18.func_0200ac1c(0, 0, 0x20, 0);
-                mUnk_18.func_0200aca8(0, 0, 0, 0x20);
-                mUnk_18.func_0200abe0();
-                mUnk_18.func_0200abec();
-                mUnk_90->mUnk_00 = &mUnk_18;
+                mUnk_18.UploadChars(0, 0, 0x20, 0);
+                mUnk_18.UploadPalette(0, 0, 0, 0x20);
+                mUnk_18.UnloadCharFile();
+                mUnk_18.UnloadPaletteFile();
+                mUnk_90->mFiles = &mUnk_18;
                 mUnk_90->SetAnimation(0, 0x1000, 0);
-                mUnk_04 = data_020aa770.func_0200910c(0x10000e9);
+                mUnk_04 = gMessageFiles.FindOrLoad(0x10000e9);
                 data_020b617c.func_0202208c(0x15a);
                 func_ov003_02109744_inline(2);
             }
             break;
         case 2:
-            if (mUnk_04->func_0200937c() != 0) {
+            if (mUnk_04->TryFinishLoad() != 0) {
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
-                    func_020097c4(1, 0, 0);
+                    SetBgOffset(1, 0, 0);
                 }
                 data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 1, 0);
                 InitObjTextBox(mUnk_94, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-                mUnk_94->PrintText(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
+                mUnk_94->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
                 func_ov003_02109744_inline(3);
                 a1->mUnk_23b0->func_ov003_020d41c8(2);
             }
@@ -173,7 +173,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
         data_020b617c.func_02021b1c(0x57, 0);
     }
     mUnk_10 = a1->mUnk_23b0->func_ov003_020d41dc();
-    mUnk_90->func_0200b2c0();
+    mUnk_90->AdvanceAnimation();
     mUnk_94->func_v9(0);
     return 0;
 }
@@ -191,9 +191,9 @@ void CSkyCaptureAddBrowserState::func_v5(CSkyContext *a1) {
         delete v2;
         mUnk_90 = 0;
     }
-    mUnk_18.func_0200abfc();
-    mUnk_18.func_0200ac0c();
-    data_020aa770.func_020091b0(0x10000e9);
+    mUnk_18.UnloadCellFile();
+    mUnk_18.UnloadAnimFile();
+    gMessageFiles.Unload(0x10000e9);
     data_020bd444.func_0205f410();
 }
 

@@ -98,7 +98,7 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
     }
     gHeaps.CreateHeap(2, (s32) lo, (u8 *) hi - lo);
     gHeaps.SetCurrent(2);
-    data_020aa7b0.func_02009e14();
+    data_020aa7b0.Reset();
     v2 = (*data_020b4d88.mUnk_0c)(a1);
     mUnk_04 = v2;
     v2->mUnk_04 = v1;

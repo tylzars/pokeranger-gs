@@ -59,9 +59,9 @@ public:
     /* 03d0 */ s32 mUnk_3d0;
     /* 03d4 */ s32 mUnk_3d4;
     /* 03d8 */ s32 mUnk_3d8;
-    /* 03dc */ struct Unk0200a910 mUnk_3dc;
+    /* 03dc */ struct BgFiles mUnk_3dc;
     /* 0434 */ s32 mUnk_434;
-    /* 0438 */ struct UnkStruct_0200ab40 mUnk_438;
+    /* 0438 */ struct ObjFiles mUnk_438;
     /* 04b0 */ struct CG2DCell mUnk_4b0;
     /* 0538 */ s32 mUnk_538;
     /* 053c */ s32 mUnk_53c;

@@ -19,9 +19,9 @@ public:
     /* 0a4 */ s32 mUnk_a4[8];
     /* 0c4 */ s32 mUnk_c4[8];
     /* 0e4 */ class UnkStruct_02016094 *mUnk_e4;
-    /* 0e8 */ struct UnkStruct_0200ab40 *mUnk_e8[8];
-    /* 108 */ struct UnkStruct_0200ab40 *mUnk_108[8];
-    /* 128 */ struct UnkStruct_0200ab40 *mUnk_128[8];
+    /* 0e8 */ struct ObjFiles *mUnk_e8[8];
+    /* 108 */ struct ObjFiles *mUnk_108[8];
+    /* 128 */ struct ObjFiles *mUnk_128[8];
 };
 
 class UnkStruct_0205f6c8 : public UnkStruct_0206003c {
@@ -49,9 +49,9 @@ public:
 
     /* 00 */ class UnkStruct_02016094 *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct UnkStruct_0200ab40 *mUnk_08;
-    /* 0c */ struct UnkStruct_0200ab40 *mUnk_0c;
-    /* 10 */ struct UnkStruct_0200ab40 *mUnk_10;
+    /* 08 */ struct ObjFiles *mUnk_08;
+    /* 0c */ struct ObjFiles *mUnk_0c;
+    /* 10 */ struct ObjFiles *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

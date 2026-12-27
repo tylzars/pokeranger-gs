@@ -152,7 +152,7 @@ void CMultiPlayLevelUpScene::func_v22() {
     a0->func_020624e4(0xe5);
     a0->func_020624e4(0x1fb);
     a0->func_02062474(0x31, 0x30);
-    a0->mUnk_2398->func_0200910c(0x10000fe);
+    a0->mUnk_2398->FindOrLoad(0x10000fe);
     a0->mUnk_10.func_02018354(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
     v1 = data_020bd32c.func_0205c418(0);
     a0->mUnk_23c4 = v1;
@@ -243,10 +243,10 @@ void CMultiPlayLevelUpScene::func_ov026_020d8524() {
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d864c() {
-    mUnk_10.func_02016750(0, 0x23, mUnk_2398->func_0200918c(0x10000fe, 0x20), 0, 0, 3, 0, 0);
-    mUnk_10.func_02016750(0, 0x24, mUnk_2398->func_0200918c(0x10000fe, 2), 0, 0, 0xb, 0, 0);
-    mUnk_10.func_02016750(0, 0x25, mUnk_2398->func_0200918c(0x10000fe, 5), 0, 0, 0xb, 0, 0);
-    mUnk_10.func_02016750(0, 0x26, mUnk_2398->func_0200918c(0x10000fe, 4), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 0x23, mUnk_2398->GetMessage(0x10000fe, 0x20), 0, 0, 3, 0, 0);
+    mUnk_10.func_02016750(0, 0x24, mUnk_2398->GetMessage(0x10000fe, 2), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000fe, 5), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 0x26, mUnk_2398->GetMessage(0x10000fe, 4), 0, 0, 0xb, 0, 0);
 }
 
 void CMultiPlayLevelUpScene::func_v24() {
@@ -638,12 +638,12 @@ void CMultiPlayLevelUpScene::func_ov026_020d9584() {
 
     for (v1 = 0; v1 < 3; v1++) {
         if (v1 == mUnk_2434) {
-            mUnk_10.func_02016750(0, v1 + 0x24, mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0, 0, 5,
-                                  0, 0);
+            mUnk_10.func_02016750(0, v1 + 0x24, mUnk_2398->GetMessage(0x10000fe, data_ov026_020e6570[v1]), 0, 0, 5, 0,
+                                  0);
             mUnk_10.func_02016900(0, v1 + 4);
         } else {
-            mUnk_10.func_02016750(0, v1 + 0x24, mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0, 0, 0xb,
-                                  0, 0);
+            mUnk_10.func_02016750(0, v1 + 0x24, mUnk_2398->GetMessage(0x10000fe, data_ov026_020e6570[v1]), 0, 0, 0xb, 0,
+                                  0);
             mUnk_10.func_02016900(0, v1 + 7);
         }
         v4 = func_ov026_020d98fc(v1);
@@ -686,12 +686,12 @@ void CMultiPlayLevelUpScene::func_ov026_020d9754() {
     if (v1 == 4) {
         v2 = mUnk_251c;
         if (v2 == 6) {
-            mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, 0x24), 0, 0, 0xb, 0, 0);
+            mUnk_10.func_02016750(0, 0x29, mUnk_2398->GetMessage(0x10000fe, 0x24), 0, 0, 0xb, 0, 0);
         } else if (v2 == 7) {
-            mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, 0x25), 0, 0, 0xb, 0, 0);
+            mUnk_10.func_02016750(0, 0x29, mUnk_2398->GetMessage(0x10000fe, 0x25), 0, 0, 0xb, 0, 0);
         }
     } else {
-        mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, v1 + 0x1d), 0, 0, 0xb, 0, 0);
+        mUnk_10.func_02016750(0, 0x29, mUnk_2398->GetMessage(0x10000fe, v1 + 0x1d), 0, 0, 0xb, 0, 0);
     }
     mUnk_24a0 = 3;
 }
@@ -709,7 +709,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d986c(s32 a1) {
     } else {
         v1 = 0x23;
     }
-    mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, v1), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 0x29, mUnk_2398->GetMessage(0x10000fe, v1), 0, 0, 0xb, 0, 0);
 }
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
@@ -929,7 +929,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d9e00() {
             } else {
                 mUnk_10.func_02016900(0, 0);
             }
-            mUnk_10.func_02016750(0, 0x27, mUnk_2398->func_0200918c(0x10000fe, 0x22), 0x28, v4, 1, 1, 0);
+            mUnk_10.func_02016750(0, 0x27, mUnk_2398->GetMessage(0x10000fe, 0x22), 0x28, v4, 1, 1, 0);
             mUnk_2460 = mUnk_2458;
         }
         if (mUnk_2468 != 0 || mUnk_245c != mUnk_2464) {
@@ -942,7 +942,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d9e00() {
             } else {
                 v9->func_02016900(0, 2);
             }
-            mUnk_10.func_02016750(0, 0x28, mUnk_2398->func_0200918c(0x10000fe, 0x17), 0x28, v8, 1, 1, 0);
+            mUnk_10.func_02016750(0, 0x28, mUnk_2398->GetMessage(0x10000fe, 0x17), 0x28, v8, 1, 1, 0);
             mUnk_2464 = mUnk_245c;
         }
         mUnk_10.func_02016d6c(0, 6, 0);

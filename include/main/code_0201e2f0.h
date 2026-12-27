@@ -32,7 +32,7 @@ struct UnkStruct_0201e44c {
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct UnkStruct_0200ab40 mUnk_10[4];
+    /* 010 */ struct ObjFiles mUnk_10[4];
     /* 1f0 */ struct CG2DCell mUnk_1f0[16];
     /* a70 */ struct Unk020031ac mUnk_a70[16];
     /* af0 */ s32 mUnk_af0;

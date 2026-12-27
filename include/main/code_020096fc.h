@@ -7,24 +7,24 @@
 #include "code_0206a700.h"
 #include "main/code_0200b4c0.h" // CTextureVramBlock
 
-// The settings of one background, handed to the hardware by func_02009e6c.
-class UnkStruct_02009e34 {
+// The settings of one background, handed to the hardware by SetControl.
+class BgControl {
 public:
-    UnkStruct_02009e34() {
-        func_02009e34();
+    BgControl() {
+        Init();
     }
-    void func_02009e34();
-    ~UnkStruct_02009e34();
-    void func_02009e64(s32 a1);
-    s32 func_02009e6c(struct Unk02009e6c *a1);
+    void Init();
+    ~BgControl();
+    void SetBg(s32 a1);
+    s32 SetControl(struct BgControlParams *a1);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 00 */ s32 mBg;
+    /* 04 */ s32 mKind;
+    /* 08 */ s32 mSizeCode;
+    /* 0c */ s32 mScreenBase;
+    /* 10 */ s32 mCharBase;
+    /* 14 */ s32 mColorMode;
+    /* 18 */ s32 mExtPlttSlot;
     /* 1c */ s32 mUnk_1c;
 };
 
@@ -38,7 +38,7 @@ struct TexturePalette;
 struct Unk02009dfc {
     Unk02009dfc();
     ~Unk02009dfc();
-    void func_02009e14();
+    void Reset();
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
@@ -107,42 +107,42 @@ struct PalettePool {
     /* c */ struct PlttVramManagerWork mVramManagerWork;
 };
 
-class UnkStruct_02009df8 {
+class DisplaySystem {
 public:
-    ~UnkStruct_02009df8() {}
-    void func_0200998c();
-    s32 func_02009aa0();
-    void func_02009bb0(s32 a1);
-    void func_02009db0();
-    void func_02009dd0(s32 a1);
-    void func_02009de4(s32 a1);
+    ~DisplaySystem() {}
+    void Init();
+    s32 ResetDisplay();
+    void ResetDisplayPartial(s32 a1);
+    void EnableDisplays();
+    void InitTexturePool(s32 a1);
+    void InitPalettePool(s32 a1);
 
-    /* 0 */ void *mUnk_00;
+    /* 0 */ void *mVramTransferTasks;
 };
 
-extern UnkStruct_02009df8 data_020aa7a0;
+extern DisplaySystem gDisplaySystem;
 
 extern struct TexturePool gTexturePool;
 extern struct PalettePool gPalettePool;
 
-void func_020096fc(s32 a0, s32 a1);
-void func_02009724(s32 a0, s32 a1);
-void func_0200974c(s32 a0, s32 a1);
-void func_02009774(s32 a0, s32 a1);
-void func_0200979c(s32 a0, s32 a1);
-s32 func_020097c4(s32 a0, s32 a1, s32 a2);
-void func_020097e4(s32 a0, s32 a1);
-void func_020097f8(s32 a0, s32 a1);
-void func_0200980c(s32 a0, s32 a1);
-void func_02009820(s32 a0, s32 a1);
-void func_02009834(s32 a0, const void *a1, s32 a2, s32 a3);
-void func_02009858(s32 a0, const void *a1, s32 a2, s32 a3);
-void func_0200987c(s32 a0, const void *a1, s32 a2, s32 a3);
-void func_020098a0(s32 a0, struct OamBuffer *a1, s32 a2, s32 a3);
-void func_020098c4(s32 a0, const void *a1, s32 a2, s32 a3);
-void func_020098e8(s32 a0, const void *a1, s32 a2, s32 a3);
-void func_0200990c(const void *a0, u32 a1, u32 a2);
-void func_02009918(const void *a0, u32 a1, u32 a2);
-void func_02009924(const void *a0, u32 a1, u32 a2);
-void func_02009930(const void *a0, u32 a1, u32 a2);
-void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3);
+void SetSubBg0Offset(s32 x, s32 y);
+void SetMainBg3Offset(s32 x, s32 y);
+void SetMainBg2Offset(s32 x, s32 y);
+void SetMainBg1Offset(s32 x, s32 y);
+void SetMainBg0Offset(s32 x, s32 y);
+s32 SetBgOffset(s32 bgNumber, s32 x, s32 y);
+void SetSubBgMosaicSize(s32 hSize, s32 vSize);
+void SetMainBgMosaicSize(s32 hSize, s32 vSize);
+void SetSubObjMosaicSize(s32 hSize, s32 vSize);
+void SetMainObjMosaicSize(s32 hSize, s32 vSize);
+void UploadBgChar(s32 bgNumber, const void *src, s32 offset, s32 size);
+void UploadBgScr(s32 bgNumber, const void *src, s32 offset, s32 size);
+void UploadObjChar(s32 screen, const void *src, s32 offset, s32 size);
+void UploadOam(s32 screen, struct OamBuffer *oam, s32 offset, s32 size);
+void UploadBgPltt(s32 screen, const void *src, s32 offset, s32 size);
+void UploadObjPltt(s32 screen, const void *src, s32 offset, s32 size);
+void UploadSubBg3Scr(const void *src, u32 offset, u32 size);
+void UploadSubBg2Scr(const void *src, u32 offset, u32 size);
+void UploadMainBg3Scr(const void *src, u32 offset, u32 size);
+void UploadMainBg2Scr(const void *src, u32 offset, u32 size);
+void UploadBgExtPltt(s32 screen, void *src, s32 offset, s32 size);

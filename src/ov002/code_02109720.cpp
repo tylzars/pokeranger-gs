@@ -81,49 +81,49 @@ CFieldUpperLobby::~CFieldUpperLobby() {}
 void CFieldUpperLobby::func_v2() {}
 
 void CFieldUpperLobby::func_v3() {
-    UnkStruct_02009e34 sp1c;
-    struct Unk02009e6c sp0;
+    BgControl sp1c;
+    struct BgControlParams sp0;
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    sp1c.func_02009e64(4);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(5);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 1;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(6);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 2;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(7);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 3;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    sp1c.SetBg(4);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(5);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 1;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(6);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 2;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(7);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 3;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1d);
 }
 
@@ -139,7 +139,7 @@ static inline u8 func_ov002_02109980_inline2(const Unk020bd320A *a) {
 }
 
 s32 CFieldUpperLobby::func_v5() {
-    UnkStruct_020aa770 *a = &data_020aa770;
+    MessageFiles *a = &gMessageFiles;
 
     switch (mUnk_23a4) {
         case 0:
@@ -175,14 +175,14 @@ s32 CFieldUpperLobby::func_v5() {
             mUnk_08.func_02016704(1, 0x29, 7, 0x1000115, -1, -1);
             mUnk_08.func_02016704(1, 0x2a, 8, 0x1000115, -1, -1);
             mUnk_08.func_02016750(1, 0x22, data_020bd32c.func_0205c3a4_inline()->mUnk_04, 0x24, 0, 7, 1, 0);
-            mUnk_08.func_02016750(1, 0x23, a->func_0200918c(0x10000e4, 10), 2, 1, 1, 0, 0);
-            mUnk_08.func_02016750(1, 0x24, a->func_0200918c(0x10000e4, 11), 2, 1, 1, 0, 0);
-            mUnk_08.func_02016750(1, 0x25, a->func_0200918c(0x10000e4, 12), 2, 0, 3, 0, 0);
-            mUnk_08.func_02016750(1, 0x26, a->func_0200918c(0x10000e4, 9), 0x3b, 2, 3, 1, 0);
-            mUnk_08.func_02016750(1, 0x27, a->func_0200918c(0x10000e4, 13), 0x29, 6, 1, 1, 0);
-            mUnk_08.func_02016750(1, 0x28, a->func_0200918c(0x10000e4, 14), 0x29, 6, 1, 1, 0);
-            mUnk_08.func_02016750(1, 0x29, a->func_0200918c(0x10000e4, 15), 0x29, 6, 1, 1, 0);
-            mUnk_08.func_02016750(1, 0x2a, a->func_0200918c(0x100010c, mUnk_23c0), 0x21, 3, 1, 1, 1);
+            mUnk_08.func_02016750(1, 0x23, a->GetMessage(0x10000e4, 10), 2, 1, 1, 0, 0);
+            mUnk_08.func_02016750(1, 0x24, a->GetMessage(0x10000e4, 11), 2, 1, 1, 0, 0);
+            mUnk_08.func_02016750(1, 0x25, a->GetMessage(0x10000e4, 12), 2, 0, 3, 0, 0);
+            mUnk_08.func_02016750(1, 0x26, a->GetMessage(0x10000e4, 9), 0x3b, 2, 3, 1, 0);
+            mUnk_08.func_02016750(1, 0x27, a->GetMessage(0x10000e4, 13), 0x29, 6, 1, 1, 0);
+            mUnk_08.func_02016750(1, 0x28, a->GetMessage(0x10000e4, 14), 0x29, 6, 1, 1, 0);
+            mUnk_08.func_02016750(1, 0x29, a->GetMessage(0x10000e4, 15), 0x29, 6, 1, 1, 0);
+            mUnk_08.func_02016750(1, 0x2a, a->GetMessage(0x100010c, mUnk_23c0), 0x21, 3, 1, 1, 1);
             mUnk_08.func_02016900(1, func_ov002_02109980_inline2(data_020bd32c.func_0205c3a4_inline()));
             mUnk_08.func_02016c84(1, 2, mUnk_23f0 / 10000 % 10);
             mUnk_08.func_02016c84(1, 3, mUnk_23f0 / 1000 % 10);

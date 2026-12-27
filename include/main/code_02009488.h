@@ -5,8 +5,8 @@
 // loads a block to its place in video memory
 typedef void (*VramLoadFunc)(const void *src, u32 offset, u32 size);
 
-// the loaders of each screen, by the screen number
-struct Unk020a2144 {
+// display functions, indexed by screen number or by BG number
+struct ScreenFuncTable {
     VramLoadFunc mBgPltt[2];
     void (*mBgMosaicSize[2])(s32 h, s32 v);
     VramLoadFunc mObjPltt[2];
@@ -24,12 +24,12 @@ struct Unk020a2144 {
     VramLoadFunc mUnkBgScr[8];
 };
 
-extern struct Unk020a2144 data_020a2144;
+extern struct ScreenFuncTable gScreenFuncs;
 
-void func_02009488(s32 a0);
-void func_020094a4(s32 a0);
-void func_020094c0(s32 a0);
-void func_020094dc(s32 a0);
-void func_020094f8(s32 a0, s32 a1);
-void func_02009514(s32 a0);
-void func_02009540(s32 a0);
+void SetMainBg3Priority(s32 priority);
+void SetMainBg2Priority(s32 priority);
+void SetMainBg1Priority(s32 priority);
+void SetMainBg0Priority(s32 priority);
+void SetBgPriority(s32 bgNumber, s32 priority);
+void SetSubBg3Mosaic(s32 enabled);
+void SetSubBg2Mosaic(s32 enabled);

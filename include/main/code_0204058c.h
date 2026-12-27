@@ -83,7 +83,7 @@ public:
     void func_020411b8();
     void func_020418ac();
 
-    /* 0004 */ struct Unk0200a910 mUnk_04;
+    /* 0004 */ struct BgFiles mUnk_04;
     /* 005c */ u16 *mUnk_5c;
     /* 0060 */ void *mUnk_60;
     /* 0064 */ u8 pad_64[0x8];

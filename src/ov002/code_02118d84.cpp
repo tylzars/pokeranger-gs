@@ -2861,13 +2861,13 @@ void _syscall_debug_message_load(s32 *a0) {
     v1 = *a0;
     v2 = func_020aa2d4_inline()->mIsAsync;
     (gBinaryFileLoadManage)->SetAsync(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, __FUNCTION__);
-    data_020aa770.func_0200910c(v1);
+    gMessageFiles.FindOrLoad(v1);
     (gBinaryFileLoadManage)->SetAsync(v2, "syscallFieldAuthoringEvent.cpp", 0x10f9, __FUNCTION__);
-    data_020aa770.func_02009200(v1);
+    gMessageFiles.GetMessageCount(v1);
 }
 
 s32 func_ov002_0211cc0c(s32 *a0) {
-    data_020aa770.func_020091b0(*a0);
+    gMessageFiles.Unload(*a0);
     return 0;
 }
 

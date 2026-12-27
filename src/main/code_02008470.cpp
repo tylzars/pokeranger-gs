@@ -36,7 +36,7 @@ BOOL MessagePrinter::InsertTagF() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010a, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010a, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -49,7 +49,7 @@ BOOL MessagePrinter::InsertTagT() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010d, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010d, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -62,7 +62,7 @@ BOOL MessagePrinter::InsertTagZ() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x1000108, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(0x1000108, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -75,7 +75,7 @@ BOOL MessagePrinter::InsertTagX() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x1000107, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(0x1000107, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -112,7 +112,7 @@ BOOL MessagePrinter::InsertPokemonNameByIndex() {
     v += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010c, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010c, v);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -127,7 +127,7 @@ BOOL MessagePrinter::InsertNpcNameByIndex() {
     v += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010b, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010b, v);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -142,7 +142,7 @@ BOOL MessagePrinter::InsertTagFByIndex() {
     v += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010a, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010a, v);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -157,7 +157,7 @@ BOOL MessagePrinter::InsertTagTByIndex() {
     v += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010d, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010d, v);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -172,7 +172,7 @@ BOOL MessagePrinter::InsertTagZByIndex() {
     v += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x1000108, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x1000108, v);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -187,7 +187,7 @@ BOOL MessagePrinter::InsertTagXByIndex() {
     v += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x1000107, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x1000107, v);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -413,10 +413,10 @@ void PaletteFiles::UploadFileRow(s32 index, s32 isObj, s32 screen, s32 row) {
     if (isLoaded == 0) {
         return;
     }
-    palette = file->mUnk_18;
+    palette = file->mPaletteData;
     if (isObj == 0) {
-        func_020098c4(screen, palette->mRawData, row << 5, 0x20);
+        UploadBgPltt(screen, palette->mRawData, row << 5, 0x20);
         return;
     }
-    func_020098e8(screen, palette->mRawData, row << 5, 0x20);
+    UploadObjPltt(screen, palette->mRawData, row << 5, 0x20);
 }

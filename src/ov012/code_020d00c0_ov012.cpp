@@ -58,7 +58,7 @@ void CSubMap002Scene::InitGraphics() {
 
     v1 = func_020aa2d4_inline()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "SubMap002Scene.cpp", 0x49, __FUNCTION__);
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     GX_SetBankForTexPltt(0);
@@ -66,45 +66,45 @@ void CSubMap002Scene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
-    UnkStruct_02009e34 b32;
-    struct Unk02009e6c b4;
+    BgControl b32;
+    struct BgControlParams b4;
 
-    b32.func_02009e64(0);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 0;
-    b4.mUnk_0c = 3;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(1);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 1;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(2);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 2;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(3);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 3;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    func_020094f8(0, 0);
-    func_020094f8(1, 1);
-    func_020094f8(2, 2);
-    func_020094f8(3, 3);
+    b32.SetBg(0);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 0;
+    b4.mCharBase = 3;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(1);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 1;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(2);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 2;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(3);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 3;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    SetBgPriority(0, 0);
+    SetBgPriority(1, 1);
+    SetBgPriority(2, 2);
+    SetBgPriority(3, 3);
     GX_SetVisiblePlane(0x1f);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GXS_SetGraphicsMode(0);
@@ -116,7 +116,7 @@ void CSubMap002Scene::InitGraphics() {
         func_020601dc(&mUnk_2514);
     }
     OS_WaitVBlankIntr();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     gBinaryFileLoadManage->SetAsync(v1, "SubMap002Scene.cpp", 0xb5, __FUNCTION__);
 }
 
@@ -124,9 +124,9 @@ void CSubMap002Scene::LoadResource() {
     mUnk_10 = 0;
     mUnk_23b0 = -1;
     mUnk_23b4 = -1;
-    UnkStruct_020aa770 *v1 = &data_020aa770;
-    v1->func_0200910c(0x10000e7);
-    v1->func_0200910c(0x100010a);
+    MessageFiles *v1 = &gMessageFiles;
+    v1->FindOrLoad(0x10000e7);
+    v1->FindOrLoad(0x100010a);
     mUnk_14.func_0201620c(1, 0);
     mUnk_14.func_02018354(0, 0x137c, 0x2220, 0x3000, 0, 1, 0);
     mUnk_23b8 = data_020bd32c.func_0205c3a4(1);
@@ -165,13 +165,13 @@ void CSubMap002Scene::LoadResource() {
         if (data_020bd32c.func_0205c3a4_inline2() == 1) {
             mUnk_14.func_02016c84(0, 14, 1);
         }
-        mUnk_14.func_02016750(0, 12, v1->func_0200918c(0x100010a, v16), 52, 6, 7, 1, 0);
+        mUnk_14.func_02016750(0, 12, v1->GetMessage(0x100010a, v16), 52, 6, 7, 1, 0);
         if (mUnk_2454 == 0) {
-            mUnk_14.func_02016750(0, 13, v1->func_0200918c(0x100010a, v10 + 13), 52, 6, 1, 1, 0);
+            mUnk_14.func_02016750(0, 13, v1->GetMessage(0x100010a, v10 + 13), 52, 6, 1, 1, 0);
         }
     } else {
         mUnk_14.func_02016d6c(0, 14, 0);
-        mUnk_14.func_02016750(0, 12, v1->func_0200918c(0x100010a, 3), 52, 6, 7, 1, 0);
+        mUnk_14.func_02016750(0, 12, v1->GetMessage(0x100010a, 3), 52, 6, 7, 1, 0);
     }
     if (mUnk_2454 == 0) {
         mUnk_2474.func_0206149c(1);
@@ -182,12 +182,12 @@ void CSubMap002Scene::LoadResource() {
         } else {
             data_020bd444.func_0205f41c(0x9b5);
         }
-        v1->func_0200910c(0x10000e4);
-        v1->func_0200910c(0x100010c);
-        v1->func_0200910c(0x1000106);
-        v1->func_0200910c(0x1000108);
-        v1->func_0200910c(0x1000109);
-        v1->func_0200910c(0x100003d);
+        v1->FindOrLoad(0x10000e4);
+        v1->FindOrLoad(0x100010c);
+        v1->FindOrLoad(0x1000106);
+        v1->FindOrLoad(0x1000108);
+        v1->FindOrLoad(0x1000109);
+        v1->FindOrLoad(0x100003d);
         mUnk_2514.func_0206038c();
         s32 v11 = data_020bd32c.func_0205c418(5);
         mUnk_2514.func_02060640();
@@ -245,7 +245,7 @@ void CSubMap002Scene::LoadResource() {
 
 void CSubMap002Scene::ReleaseResource() {
     mUnk_14.func_02017d5c();
-    data_020aa770.func_02009094();
+    gMessageFiles.UnloadAll();
     if (mUnk_2454 == 0) {
         return;
     }
@@ -317,7 +317,7 @@ const struct Unkov012_020d0e58T data_ov012_020d10f4 = {{
 
 void CSubMap002Scene::func_ov012_020d0e58() {
     UnkStruct_020b617c *snd = &data_020b617c;
-    UnkStruct_020aa770 *msg = &data_020aa770;
+    MessageFiles *msg = &gMessageFiles;
     s32 v2 = mUnk_14.func_0201692c(1);
     s32 v3 = -1;
     struct Unkov012_020d0e58T tbl = data_ov012_020d10f4;
@@ -343,6 +343,6 @@ void CSubMap002Scene::func_ov012_020d0e58() {
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
     mUnk_14.func_02016878(0, 0xc, 0);
     mUnk_14.func_02016878(0, 0xd, 0);
-    (&mUnk_14)->func_02016750(0, 0xc, msg->func_0200918c(0x100010a, v10), 0x34, 6, 7, 1, 0);
-    (&mUnk_14)->func_02016750(0, 0xd, (msg->func_0200918c(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
+    (&mUnk_14)->func_02016750(0, 0xc, msg->GetMessage(0x100010a, v10), 0x34, 6, 7, 1, 0);
+    (&mUnk_14)->func_02016750(0, 0xd, (msg->GetMessage(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
 }

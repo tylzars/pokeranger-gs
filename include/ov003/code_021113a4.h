@@ -194,7 +194,7 @@ public:
     virtual void func_v10();
     void func_ov003_02113d3c();
 
-    /* 08 */ Unk0200a910 mUnk_08;
+    /* 08 */ BgFiles mUnk_08;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
 };

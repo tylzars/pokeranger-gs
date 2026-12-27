@@ -8,7 +8,7 @@
 
 class IDrawableListener;
 struct Unk01ff8050B;
-struct Unk02009064;
+struct LoadedMessageFile;
 class CActorDataManage;
 struct Unk020a1e78;
 class CStaffrollContext;
@@ -93,7 +93,7 @@ public:
     /* 024 */ s32 mUnk_24;
     /* 028 */ s32 mUnk_28;
     /* 02c */ CSkyObjMessage mUnk_2c;
-    /* 270 */ struct Unk02009064 *mUnk_270[2];
+    /* 270 */ struct LoadedMessageFile *mUnk_270[2];
     /* 278 */ s32 mUnk_278;
     /* 27c */ s32 mUnk_27c;
 };

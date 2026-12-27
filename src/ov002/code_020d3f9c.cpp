@@ -187,7 +187,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     }
     mUnk_2370 = (struct Unk0200bb78 **) AllocMemory(0xf000, 4);
     mUnk_2374 = (struct Unk0200bb78 **) AllocMemory(0x9000, 4);
-    mUnk_2378 = new Unk02009064();
+    mUnk_2378 = new LoadedMessageFile();
     {
         s32 e = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
 
@@ -391,7 +391,7 @@ CFieldPartyNpcManage *func_ov002_020d4cd8(void) {
 void CFieldContext::func_v3() {
     CFieldUpper *v1;
     CFieldPlayer *v2;
-    struct Unk02009064 *v3;
+    struct LoadedMessageFile *v3;
     void *v4;
     void *v5;
     s32 v6;
@@ -432,7 +432,7 @@ void CFieldContext::func_v3() {
     }
     v6 = mUnk_22b4;
     if (v6 != 0xffff) {
-        data_020aa770.func_020091b0(v6);
+        gMessageFiles.Unload(v6);
         mUnk_22b4 = 0xffff;
     }
     if (mUnk_236c) {
@@ -1227,12 +1227,12 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
         mUnk_2030.Unload();
     }
     if (mUnk_22b4 != 0xffff) {
-        data_020aa770.func_020091b0(mUnk_22b4);
+        gMessageFiles.Unload(mUnk_22b4);
     }
     if (a->mUnk_70 == 0xffff) {
         mUnk_22b4 = 0xffff;
     } else {
-        data_020aa770.func_0200910c(a->mUnk_70 + 0x1000042);
+        gMessageFiles.FindOrLoad(a->mUnk_70 + 0x1000042);
         mUnk_22b4 = a->mUnk_70 + 0x1000042;
     }
     if (a->mUnk_6a != 0xffff) {
@@ -1687,7 +1687,7 @@ void CFieldContext::func_v10() {
     mUnk_2048.func_ov002_02105aac();
     v4 = mUnk_22b4;
     if (v4 != 0xffff) {
-        data_020aa770.func_020091b0(v4);
+        gMessageFiles.Unload(v4);
         mUnk_22b4 = 0xffff;
     }
     mUnk_2030.Unload();
@@ -1897,8 +1897,8 @@ void CFieldContext::func_ov002_020d85e8(s32 a1) {
     v1 = gBinaryFileLoadManage;
     v2 = data_020bd3f4.func_0205f364(a1);
     v1->Load(&mUnk_1fd0, v2->mUnk_02 + 0x47d, mUnk_2370, 0);
-    mUnk_2378->func_0200925c(v2->mUnk_03 + 0x1000003, mUnk_2374);
-    data_020aa770.func_0200916c(mUnk_2378);
+    mUnk_2378->Load(v2->mUnk_03 + 0x1000003, mUnk_2374);
+    gMessageFiles.Add(mUnk_2378);
     mUnk_2188 = v2->mUnk_03 + 0x1000003;
 }
 
@@ -1911,8 +1911,8 @@ void CFieldContext::func_ov002_020d8698(s32 a1) {
     v2 = data_020bd32c.func_0205e9f4()->mUnk_00 >> 8;
     func_02079fa8(data_020bd32c.func_0205e9f4(), mUnk_2370);
     mUnk_1fd0.SetData(mUnk_2370, v2, 1);
-    mUnk_2378->func_0200925c(v1->mUnk_03 + 0x1000003, mUnk_2374);
-    data_020aa770.func_0200916c(mUnk_2378);
+    mUnk_2378->Load(v1->mUnk_03 + 0x1000003, mUnk_2374);
+    gMessageFiles.Add(mUnk_2378);
     mUnk_2188 = v1->mUnk_03 + 0x1000003;
 }
 
@@ -1921,9 +1921,9 @@ void CFieldContext::func_ov002_020d8744() {
     if (mUnk_2188 == -1) {
         return;
     }
-    data_020aa770.func_020091ec(mUnk_2378);
+    gMessageFiles.Remove(mUnk_2378);
     mUnk_2188 = -1;
-    mUnk_2378->func_02009338();
+    mUnk_2378->Unload();
 }
 
 void CFieldContext::func_ov002_020d8794(s32 a1, s32 a2, s32 a3, s32 a4) {

@@ -34,10 +34,10 @@
 #include "gx_inlines.h"
 
 void UnkStruct_0206003c::func_0205f88c() {
-    UnkStruct_020aa770 *v1 = &data_020aa770;
+    MessageFiles *v1 = &gMessageFiles;
 
-    v1->func_0200910c(0x10000e4);
-    v1->func_0200910c(0x100010c);
+    v1->FindOrLoad(0x10000e4);
+    v1->FindOrLoad(0x100010c);
     mUnk_00 = 0;
     for (s32 i = 0; i < 8; i++) {
         mUnk_04[i] = -1;
@@ -109,16 +109,16 @@ void UnkStruct_0206003c::func_0205f88c() {
     }
     mUnk_e4->func_02016704(1, 41, 0, 0x1000115, -1, -1);
     for (s32 i = 0; i < mUnk_00; i++) {
-        mUnk_e4->func_02016750(1, 41, v1->func_0200918c(0x100010c, mUnk_04[i]), 41, i * 22, 1, 1, 1);
+        mUnk_e4->func_02016750(1, 41, v1->GetMessage(0x100010c, mUnk_04[i]), 41, i * 22, 1, 1, 1);
     }
     if (mUnk_00 < 8) {
         mUnk_e4->func_02016704(1, 42, 0, 0x1000115, -1, -1);
         mUnk_e4->func_02016704(1, 43, 1, 0x1000115, -1, -1);
         mUnk_e4->func_02016704(1, 44, 2, 0x1000115, -1, -1);
         func_02060044(7, 0);
-        mUnk_e4->func_02016750(1, 42, v1->func_0200918c(0x10000e4, 6), 41, 1, 7, 1, 0);
-        mUnk_e4->func_02016750(1, 43, v1->func_0200918c(0x10000e4, 2), 41, 1, 11, 1, 0);
-        mUnk_e4->func_02016750(1, 44, v1->func_0200918c(0x10000e4, 4), 37, 1, 11, 1, 0);
+        mUnk_e4->func_02016750(1, 42, v1->GetMessage(0x10000e4, 6), 41, 1, 7, 1, 0);
+        mUnk_e4->func_02016750(1, 43, v1->GetMessage(0x10000e4, 2), 41, 1, 11, 1, 0);
+        mUnk_e4->func_02016750(1, 44, v1->GetMessage(0x10000e4, 4), 37, 1, 11, 1, 0);
         s32 v = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         GXS_SetVisiblePlane(v ^ 4);
     }
@@ -134,8 +134,8 @@ void UnkStruct_0206003c::func_0205f88c() {
 }
 
 void func_02060010(void *a0) {
-    data_020aa770.func_020091b0(0x10000e4);
-    data_020aa770.func_020091b0(0x100010c);
+    gMessageFiles.Unload(0x10000e4);
+    gMessageFiles.Unload(0x100010c);
 }
 
 s32 UnkStruct_0206003c::func_0206003c() {
@@ -185,49 +185,49 @@ void func_020601d4(UnkStruct_020601cc *a0, UnkStruct_02016094 *a1) {
 }
 
 void func_020601dc(UnkStruct_020601cc *a0) {
-    UnkStruct_02009e34 b32;
-    struct Unk02009e6c b4;
+    BgControl b32;
+    struct BgControlParams b4;
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    b32.func_02009e64(4);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 0;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(5);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 1;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(6);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 2;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    b32.func_02009e64(7);
-    b4.func_02009e6c_inline();
-    b4.mUnk_00 = 2;
-    b4.mUnk_04 = 2;
-    b4.mUnk_08 = 3;
-    b4.mUnk_0c = 1;
-    b4.mUnk_10 = 0;
-    b32.func_02009e6c(&b4);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    b32.SetBg(4);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 0;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(5);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 1;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(6);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 2;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    b32.SetBg(7);
+    b4.SetControl_inline();
+    b4.mKind = BG_KIND_TEXT;
+    b4.mSizeCode = 2;
+    b4.mScreenBase = 3;
+    b4.mCharBase = 1;
+    b4.mColorMode = 0;
+    b32.SetControl(&b4);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1b);
 }
 

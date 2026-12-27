@@ -1,6 +1,6 @@
 #pragma once
 
-struct UnkStruct_0200ab40;
+struct ObjFiles;
 #include "types.h"
 
 extern s32 data_020a2ab8[];

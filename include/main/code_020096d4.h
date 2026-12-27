@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void WriteSubBg1Offset(s32 offsetX, s32 offsetY);
+void SetSubBg1Offset(s32 offsetX, s32 offsetY);
 
 #ifdef __cplusplus
 }

@@ -24,12 +24,12 @@
 Unk02009dfc data_020aa7b0;
 
 Unk02009dfc::Unk02009dfc() {
-    func_02009e14();
+    Reset();
 }
 
 Unk02009dfc::~Unk02009dfc() {}
 
-void Unk02009dfc::func_02009e14() {
+void Unk02009dfc::Reset() {
     mUnk_00 = 0xff;
     mUnk_01 = 0xff;
     mUnk_02 = 0xff;
@@ -37,19 +37,19 @@ void Unk02009dfc::func_02009e14() {
     mUnk_04 = 0x10;
 }
 
-void UnkStruct_02009e34::func_02009e34() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 2;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
+void BgControl::Init() {
+    mBg = 0;
+    mKind = 0;
+    mSizeCode = 2;
+    mScreenBase = 0;
+    mCharBase = 0;
+    mColorMode = 0;
+    mExtPlttSlot = 0;
     mUnk_1c = 0;
 }
 
-UnkStruct_02009e34::~UnkStruct_02009e34() {}
+BgControl::~BgControl() {}
 
-void UnkStruct_02009e34::func_02009e64(s32 a1) {
-    mUnk_00 = a1;
+void BgControl::SetBg(s32 bgNumber) {
+    mBg = bgNumber;
 }

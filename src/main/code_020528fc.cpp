@@ -386,7 +386,8 @@ void CPokemonSkill::func_02053128() {
     mUnk_88.func_02052c50();
 }
 
-void CPokemonSkill::func_02053168(class CTextureVramBlock *a1, class CTextureVramBlock *a2, class CTextureVramBlock *a3) {
+void CPokemonSkill::func_02053168(class CTextureVramBlock *a1, class CTextureVramBlock *a2,
+                                  class CTextureVramBlock *a3) {
     s32 v2;
     s32 v3;
     s32 v4;

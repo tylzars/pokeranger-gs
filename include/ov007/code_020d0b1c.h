@@ -48,8 +48,8 @@ public:
     /* 591c */ s32 mUnk_591c;
     /* 5920 */ s32 mUnk_5920;
     /* 5924 */ s32 mUnk_5924;
-    /* 5928 */ struct Unk0200a910 mUnk_5928;
-    /* 5980 */ struct Unk0200a910 mUnk_5980;
+    /* 5928 */ struct BgFiles mUnk_5928;
+    /* 5980 */ struct BgFiles mUnk_5980;
     /* 59d8 */ s32 mUnk_59d8;
     /* 59dc */ s32 mUnk_59dc;
     /* 59e0 */ CActorDataManage mUnk_59e0;

@@ -123,7 +123,7 @@ UnkStruct_ov027_020e2acc::UnkStruct_ov027_020e2acc() {
 
 UnkStruct_ov027_020e2acc::~UnkStruct_ov027_020e2acc() {}
 
-void UnkStruct_ov027_020e2acc::func_ov027_020e2ae0(UnkStruct_02016094 *a1, UnkStruct_020aa770 *a2) {
+void UnkStruct_ov027_020e2acc::func_ov027_020e2ae0(UnkStruct_02016094 *a1, MessageFiles *a2) {
     mUnk_00 = a1;
     mUnk_04 = a2;
 }
@@ -131,7 +131,7 @@ void UnkStruct_ov027_020e2acc::func_ov027_020e2ae0(UnkStruct_02016094 *a1, UnkSt
 void UnkStruct_ov027_020e2acc::func_ov027_020e2ae8(s32 a1) {
     mUnk_00->func_02016878(0, 0x1a, 0);
     mUnk_00->func_02016750(0, 0x1a,
-                           (mUnk_04->func_0200918c(data_ov027_020ea004[a1 << 1], data_ov027_020ea004[(a1 << 1) + 1])),
+                           (mUnk_04->GetMessage(data_ov027_020ea004[a1 << 1], data_ov027_020ea004[(a1 << 1) + 1])),
                            0x5c, 1, 3, 1, 0);
     mUnk_00->func_02016900(0, 0x51);
 }
@@ -158,8 +158,7 @@ UnkStruct_ov027_020e2ba8::UnkStruct_ov027_020e2ba8() {
 
 UnkStruct_ov027_020e2ba8::~UnkStruct_ov027_020e2ba8() {}
 
-void UnkStruct_ov027_020e2ba8::func_ov027_020e2bf0(CRangerNetScene *a1, UnkStruct_02016094 *a2,
-                                                   UnkStruct_020aa770 *a3) {
+void UnkStruct_ov027_020e2ba8::func_ov027_020e2bf0(CRangerNetScene *a1, UnkStruct_02016094 *a2, MessageFiles *a3) {
     mUnk_00 = a1;
     mUnk_04 = a2;
     mUnk_08 = a3;
@@ -364,7 +363,7 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e2f6c(s32 a1) {
     mUnk_04->func_02016878(0, 0x16, 0);
     v1 = mUnk_2c << 1;
     mUnk_04->func_02016750(0, 0x16,
-                           (mUnk_08->func_0200918c(data_ov027_020ea064[a1 << 1], data_ov027_020ea064[(a1 << 1) + 1])),
+                           (mUnk_08->GetMessage(data_ov027_020ea064[a1 << 1], data_ov027_020ea064[(a1 << 1) + 1])),
                            data_ov027_020ea034[v1], data_ov027_020ea034[v1 + 1], 0xd, 0, 0);
 }
 
@@ -377,9 +376,9 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e3000(s32 a1, s32 a2) {
 
     mUnk_04->func_02016878(0, 0x16, 0);
     v1 = mUnk_2c << 1;
-    v2 = mUnk_08->func_0200918c((data_ov027_020ea064[a1 << 1]), data_ov027_020ea064[(a1 << 1) + 1]);
-    v3 = mUnk_08->func_0200918c(0x10000f7, 0xc);
-    v4 = mUnk_08->func_0200918c(0x10000f7, 0xd);
-    OS_SPrintf(sp14, "%s%s%s%05d%s", v2, v3, v4, a2, mUnk_08->func_0200918c(0x10000f7, 0xe));
+    v2 = mUnk_08->GetMessage((data_ov027_020ea064[a1 << 1]), data_ov027_020ea064[(a1 << 1) + 1]);
+    v3 = mUnk_08->GetMessage(0x10000f7, 0xc);
+    v4 = mUnk_08->GetMessage(0x10000f7, 0xd);
+    OS_SPrintf(sp14, "%s%s%s%05d%s", v2, v3, v4, a2, mUnk_08->GetMessage(0x10000f7, 0xe));
     mUnk_04->func_02016750(0, 0x16, sp14, data_ov027_020ea034[v1], data_ov027_020ea034[v1 + 1], 0xd, 0, 0);
 }

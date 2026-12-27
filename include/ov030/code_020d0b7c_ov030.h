@@ -14,7 +14,7 @@
 #include "main/code_02012fcc.h"
 #include "main/code_0203e6e4.h"
 
-struct Unk0200a910;
+struct BgFiles;
 class UnkStruct_0201fa34;
 class CSignMemoContext;
 class CSignMemoListState;
@@ -48,7 +48,7 @@ public:
     /* cc8 */ s32 mUnk_cc8;
     /* ccc */ s32 mUnk_ccc;
     /* cd0 */ s32 mUnk_cd0;
-    /* cd4 */ UnkStruct_0200ab40 mUnk_cd4;
+    /* cd4 */ ObjFiles mUnk_cd4;
     /* d4c */ u8 pad_d4c[0x4];
 };
 
@@ -149,9 +149,9 @@ public:
     virtual void func_v5(CSignMemoContext *a1);
     void func_ov030_020d1564();
     void func_ov030_020d1864();
-    void func_ov030_020d17ac(struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
-    void func_ov030_020d17f8(struct Unk0200a910 *a1);
-    void func_ov030_020d1840(struct Unk0200a910 *a1);
+    void func_ov030_020d17ac(struct BgFiles *a1, s32 a2, s32 a3, s32 a4);
+    void func_ov030_020d17f8(struct BgFiles *a1);
+    void func_ov030_020d1840(struct BgFiles *a1);
     void func_ov030_020d1f18(s32 a1);
     void func_ov030_020d21e8();
     void func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4);
@@ -159,17 +159,17 @@ public:
     s32 func_ov030_020d226c(CSignMemoContext *a1);
     void func_ov030_020d1ecc(s32 a1);
     void func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void func_ov030_020d2b4c(struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void func_ov030_020d2b4c(struct BgFiles *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
     /* 00004 */ s32 mUnk_04;
     /* 00008 */ s32 mUnk_08;
     /* 0000c */ s32 mUnk_0c;
     /* 00010 */ CSignMemoObject mUnk_10;
     /* 00c50 */ CSignMemoWindow mUnk_c50[31];
-    /* 1a900 */ UnkStruct_0200ab40 mUnk_1a900[8];
+    /* 1a900 */ ObjFiles mUnk_1a900[8];
     /* 1acc0 */ CBGText mUnk_1acc0;
     /* 1ad0c */ CBGText mUnk_1ad0c;
-    /* 1ad58 */ struct Unk0200a910 mUnk_1ad58;
+    /* 1ad58 */ struct BgFiles mUnk_1ad58;
     /* 1adb0 */ struct Unkov030_020d0f5c mUnk_1adb0[5];
     /* 1b1ac */ UnkStruct_020139a0 mUnk_1b1ac;
     /* 1b1ec */ s32 mUnk_1b1ec;

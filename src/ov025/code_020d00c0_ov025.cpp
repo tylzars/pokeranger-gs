@@ -53,10 +53,10 @@ CDoubleScreenScene::~CDoubleScreenScene() {}
 
 void CDoubleScreenScene::InitGraphics() {
     InitRandom();
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(1);
-    data_020aa7a0.func_02009de4(0x20);
+    gDisplaySystem.InitTexturePool(1);
+    gDisplaySystem.InitPalettePool(0x20);
     GX_SetBankForBG(2);
     GX_SetBankForBGExtPltt(0x40);
     GX_SetBankForOBJ(0x10);

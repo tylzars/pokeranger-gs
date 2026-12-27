@@ -34,12 +34,12 @@ struct Unkov003_0211b6c0 data_ov003_0211b6c0[18] = {
     {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 0, 1}}, {{1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 2, 1, 1, 2, 1, 0, 0, 1}},
     {{1, 0, 0, 0, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 0, 1}}, {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}};
 
-static inline BOOL func_ov003_020ed44c_inline(struct UnkStruct_0200ab40 *a0) {
-    return a0->mUnk_1c.mUnk_14 == 5;
+static inline BOOL func_ov003_020ed44c_inline(struct ObjFiles *a0) {
+    return a0->mPaletteFile.mUnk_14 == 5;
 }
 
-static inline void func_ov003_020ed44c_inline2(struct UnkStruct_0200ab40 *a0) {
-    DC_FlushRange(a0->mUnk_00.GetRawData(), a0->mUnk_00.GetDataSize());
+static inline void func_ov003_020ed44c_inline2(struct ObjFiles *a0) {
+    DC_FlushRange(a0->mCharFile.GetRawData(), a0->mCharFile.GetDataSize());
 }
 
 s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
@@ -74,35 +74,35 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
         f = 9;
     }
     DC_StoreAll();
-    mUnk_08.func_0200ac1c(0, 0, c, 0);
+    mUnk_08.UploadChars(0, 0, c, 0);
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
-        mUnk_08.func_0200aca8(0, 0, d * 0x20, 0x20);
+        mUnk_08.UploadPalette(0, 0, d * 0x20, 0x20);
     } else {
-        mUnk_08.func_0200aca8(0, 0, d * 0x20, 0x40);
+        mUnk_08.UploadPalette(0, 0, d * 0x20, 0x40);
     }
-    mUnk_08.func_0200abe0();
-    mUnk_08.func_0200abec();
-    mUnk_108.mUnk_00 = &mUnk_08;
+    mUnk_08.UnloadCharFile();
+    mUnk_08.UnloadPaletteFile();
+    mUnk_108.mFiles = &mUnk_08;
     for (s32 i = 0; i < mUnk_3a70; i++) {
         Unkov003_020ecb40 *g = func_ov003_020ed44c_inline(i);
         s32 k = i * 0xc0;
         func_ov003_020ed44c_inline2(&g->mUnk_04);
-        g->mUnk_04.func_0200ac1c(0, 0, a + k, 0);
-        DC_FlushRange(g->mUnk_04.mUnk_1c.GetRawData(), 0x20);
-        g->mUnk_04.func_0200aca8(0, 0, (e + i) * 0x20, 0x20);
-        g->mUnk_04.func_0200abe0();
-        g->mUnk_04.func_0200abec();
-        g->mUnk_7c.mUnk_00 = &g->mUnk_04;
+        g->mUnk_04.UploadChars(0, 0, a + k, 0);
+        DC_FlushRange(g->mUnk_04.mPaletteFile.GetRawData(), 0x20);
+        g->mUnk_04.UploadPalette(0, 0, (e + i) * 0x20, 0x20);
+        g->mUnk_04.UnloadCharFile();
+        g->mUnk_04.UnloadPaletteFile();
+        g->mUnk_7c.mFiles = &g->mUnk_04;
         g->mUnk_7c.SetAnimation(0, 0x1000, 0);
         func_ov003_020ed44c_inline2(&g->mUnk_104);
-        g->mUnk_104.func_0200ac1c(0, 0, b + k, 0);
-        ((s32(*)(...)) DC_FlushRange)(g->mUnk_104.mUnk_1c.GetRawData(), 0x20);
-        g->mUnk_104.func_0200aca8(0, 0, f * 0x20, 0x40);
-        g->mUnk_104.func_0200abe0();
-        g->mUnk_104.func_0200abec();
-        g->mUnk_17c.mUnk_00 = &g->mUnk_104;
+        g->mUnk_104.UploadChars(0, 0, b + k, 0);
+        ((s32(*)(...)) DC_FlushRange)(g->mUnk_104.mPaletteFile.GetRawData(), 0x20);
+        g->mUnk_104.UploadPalette(0, 0, f * 0x20, 0x40);
+        g->mUnk_104.UnloadCharFile();
+        g->mUnk_104.UnloadPaletteFile();
+        g->mUnk_17c.mFiles = &g->mUnk_104;
         g->mUnk_17c.SetAnimation(0, 0x1000, 0);
-        g->mUnk_204.mUnk_00 = &mUnk_08;
+        g->mUnk_204.mFiles = &mUnk_08;
         g->mUnk_204.SetAnimation(0, 0x1000, 0);
         struct Unk02010668 *h = data_ov003_0211e4dc.func_0200e61c(0x1000162, 0xf, 0x45);
         for (s32 j = 0; j < 2; j++) {

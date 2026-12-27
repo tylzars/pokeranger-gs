@@ -19,7 +19,7 @@ void TextPrinter::InsertNpcNameText() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010b, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010b, messageIndex);
     mIsInserting = TRUE;
 }
 
@@ -258,7 +258,7 @@ s32 MessagePrinter::UpdateMessage() {
             mScrollFrames = v3;
             if (v3 < 3) {
                 for (i = 0; i < 4; i++) {
-                    if (mIconCells[i].mUnk_04 != 0) {
+                    if (mIconCells[i].mSourceKind != CELL_SOURCE_NONE) {
                         y = mIconPositions[i].mUnk_04;
                         if (y == mStartY + mBox->mY << 0xc) {
                             mIconCells[i].ClearCell();
@@ -481,7 +481,7 @@ BOOL MessagePrinter::InsertIcon() {
     mText = (u8 *) gMessageIconSpaces;
     mIsInserting = TRUE;
     for (i = 0; i < 4; i++) {
-        if (mIconCells[i].mUnk_04 == 0) {
+        if (mIconCells[i].mSourceKind == CELL_SOURCE_NONE) {
             InsertIcon_inline(mIconPositions, i, (mPenX + 5) << 0xc, (mPenY + mBox->mY) << 0xc);
             mIconCells[i].SetCell(iconNumber + 7);
             break;
@@ -507,7 +507,7 @@ BOOL MessagePrinter::InsertPokemonName() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010c, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010c, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -520,7 +520,7 @@ BOOL MessagePrinter::InsertNpcName() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010b, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010b, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }

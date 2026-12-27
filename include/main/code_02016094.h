@@ -10,7 +10,7 @@
 
 class UnkStruct_02016094;
 struct Unk01ff8050B;
-struct Unk02009064;
+struct LoadedMessageFile;
 struct Unk0201620cY;
 struct PaletteFiles;
 

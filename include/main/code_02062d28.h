@@ -18,7 +18,7 @@ struct Unk020108b8;
 struct Unk020114d4;
 UnkStruct_020139a0;
 struct ScriptBlock;
-struct Unk02009064;
+struct LoadedMessageFile;
 class UnkStruct_020b617c;
 class CPokemonSkill;
 class CTutorialManage;
@@ -288,7 +288,7 @@ struct UnkStruct_02062f84 {
     UnkStruct_02062f84();
     ~UnkStruct_02062f84();
 
-    /* 00 */ struct UnkStruct_0200ab40 mUnk_00;
+    /* 00 */ struct ObjFiles mUnk_00;
     /* 78 */ s32 mUnk_78;
     /* 7c */ s32 mUnk_7c;
 };
@@ -304,7 +304,7 @@ public:
     void func_02063410();
     void func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_02063620();
-    Unk02009064 *func_02063768(s32 a1);
+    LoadedMessageFile *func_02063768(s32 a1);
     void func_02063814(s32 a1);
     void func_020639b0(s32 a1);
     void func_020639d0();
@@ -322,7 +322,7 @@ public:
     void func_0206394c(const char *a1);
     class CTutorialObject *func_020639a4(s32 a1);
     void func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    struct UnkStruct_0200ab40 *func_02063570(s32 a1);
+    struct ObjFiles *func_02063570(s32 a1);
 
     /* 014 */ class CTutorialObject *mUnk_14;
     /* 018 */ s32 mUnk_18;
@@ -335,7 +335,7 @@ public:
     /* 430 */ s32 mUnk_430;
     /* 434 */ s32 mUnk_434[8];
     /* 454 */ s32 mUnk_454;
-    /* 458 */ struct Unk02009064 *mUnk_458;
+    /* 458 */ struct LoadedMessageFile *mUnk_458;
     /* 45c */ CScriptData mUnk_45c;
     /* 474 */ ScriptRunner mUnk_474;
     /* 498 */ u8 mUnk_498[0x200];

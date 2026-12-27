@@ -64,7 +64,7 @@ struct Unkov003_020e97c8 {
     ~Unkov003_020e97c8();
 
     /* 000 */ u8 pad_00[0xc];
-    /* 00c */ UnkStruct_0200ab40 mUnk_0c;
+    /* 00c */ ObjFiles mUnk_0c;
     /* 084 */ CG2DCell mUnk_84;
     /* 10c */ CG2DCell mUnk_10c;
 };
@@ -73,7 +73,7 @@ struct Unkov003_020e9740 {
     Unkov003_020e9740();
     ~Unkov003_020e9740();
 
-    /* 000 */ UnkStruct_0200ab40 mUnk_00[2];
+    /* 000 */ ObjFiles mUnk_00[2];
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ CActorManage mUnk_f4;
     /* 108 */ s32 mUnk_108;

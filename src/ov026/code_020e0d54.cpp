@@ -180,42 +180,42 @@ void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {
 }
 
 void CMultiPlayQuestResultScene::func_v18() {
-    UnkStruct_02009e34 b28;
-    struct Unk02009e6c b0;
+    BgControl b28;
+    struct BgControlParams b0;
 
-    b28.func_02009e64(4);
-    b0.func_02009e6c_inline();
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 0;
-    b0.mUnk_0c = 3;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
-    b28.func_02009e64(5);
-    b0.func_02009e6c_inline();
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 3;
-    b0.mUnk_08 = 1;
-    b0.mUnk_0c = 1;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
-    b28.func_02009e64(6);
-    b0.mUnk_10 = 0;
-    b0.func_02009e6c_inline();
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 3;
-    b0.mUnk_0c = 1;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
-    b28.func_02009e64(7);
-    b0.func_02009e6c_inline();
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 4;
-    b0.mUnk_0c = 1;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
+    b28.SetBg(4);
+    b0.SetControl_inline();
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 2;
+    b0.mScreenBase = 0;
+    b0.mCharBase = 3;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
+    b28.SetBg(5);
+    b0.SetControl_inline();
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 3;
+    b0.mScreenBase = 1;
+    b0.mCharBase = 1;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
+    b28.SetBg(6);
+    b0.mColorMode = 0;
+    b0.SetControl_inline();
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 2;
+    b0.mScreenBase = 3;
+    b0.mCharBase = 1;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
+    b28.SetBg(7);
+    b0.SetControl_inline();
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 2;
+    b0.mScreenBase = 4;
+    b0.mCharBase = 1;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
 }
 
 void CMultiPlayQuestResultScene::func_v15() {
@@ -224,8 +224,8 @@ void CMultiPlayQuestResultScene::func_v15() {
 }
 
 void CMultiPlayQuestResultScene::func_v16() {
-    data_020aa7a0.func_02009dd0(1);
-    data_020aa7a0.func_02009de4(0x60);
+    gDisplaySystem.InitTexturePool(1);
+    gDisplaySystem.InitPalettePool(0x60);
     GX_SetBankForBG(2);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(0);
@@ -256,9 +256,9 @@ void CMultiPlayQuestResultScene::func_v22() {
     a0->mUnk_23c4 = v1;
     a0->mUnk_23c4->func_0201620c(1, 0);
     a0->func_020624e4(0xd1);
-    a0->mUnk_2398->func_0200910c(0x100010c);
-    a0->mUnk_2398->func_0200910c(0x10000f5);
-    a0->mUnk_2398->func_0200910c(0x10000f6);
+    a0->mUnk_2398->FindOrLoad(0x100010c);
+    a0->mUnk_2398->FindOrLoad(0x10000f5);
+    a0->mUnk_2398->FindOrLoad(0x10000f6);
     a0->mUnk_10.func_02018354(0, func_02062760(a0->mUnk_23e4) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
     a0->mUnk_253c.func_ov026_020ded98(a0, a0->mUnk_23c4, 1);
     a0->func_ov026_020e1730();
@@ -407,7 +407,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
             mUnk_10.func_02016d6c(0, v1 + 0x1d, 0);
         }
     }
-    mUnk_10.func_02016750(0, 1, mUnk_2398->func_0200918c(0x10000f5, mUnk_23e4), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 1, mUnk_2398->GetMessage(0x10000f5, mUnk_23e4), 0, 0, 0xb, 0, 0);
 }
 
 s32 CMultiPlayQuestResultScene::func_v2() {
@@ -702,17 +702,17 @@ void CMultiPlayQuestResultScene::func_v3() {
 void CMultiPlayQuestResultScene::func_ov026_020e2a08() {
     mUnk_10.func_02016d6c(0, 0xe, 1);
     mUnk_25d0->func_ov026_020d1478(1);
-    mUnk_10.func_02016750(0, 6, mUnk_2398->func_0200918c(0x10000f6, 1), 0, 0, 3, 0, 0);
+    mUnk_10.func_02016750(0, 6, mUnk_2398->GetMessage(0x10000f6, 1), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a84() {
     mUnk_25c8->func_ov026_020d070c(1);
-    mUnk_10.func_02016750(0, 7, mUnk_2398->func_0200918c(0x10000f6, 2), 0, 0, 3, 0, 0);
+    mUnk_10.func_02016750(0, 7, mUnk_2398->GetMessage(0x10000f6, 2), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2aec() {
     mUnk_25cc->func_ov026_020d0c50(1);
-    mUnk_10.func_02016750(0, 8, mUnk_2398->func_0200918c(0x10000f6, 0x11), 0, 0, 3, 0, 0);
+    mUnk_10.func_02016750(0, 8, mUnk_2398->GetMessage(0x10000f6, 0x11), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2b54() {

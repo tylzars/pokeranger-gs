@@ -17,414 +17,426 @@
 #include "unk_virtuals.h"
 #include "code_0206a700.h"
 
-UnkStruct_0200ab40::UnkStruct_0200ab40() {}
+ObjFiles::ObjFiles() {}
 
-UnkStruct_0200ab40::~UnkStruct_0200ab40() {
-    mUnk_00.Unload();
-    mUnk_1c.Unload();
-    mUnk_38.Unload();
-    mUnk_54.Unload();
+ObjFiles::~ObjFiles() {
+    mCharFile.Unload();
+    mPaletteFile.Unload();
+    mCellFile.Unload();
+    mAnimFile.Unload();
 }
 
-void UnkStruct_0200ab40::func_0200abb8() {
-    mUnk_00.Unload();
-    mUnk_1c.Unload();
-    mUnk_38.Unload();
-    mUnk_54.Unload();
+void ObjFiles::Unload() {
+    mCharFile.Unload();
+    mPaletteFile.Unload();
+    mCellFile.Unload();
+    mAnimFile.Unload();
 }
 
-void UnkStruct_0200ab40::func_0200abe0() {
-    mUnk_00.Unload();
+void ObjFiles::UnloadCharFile() {
+    mCharFile.Unload();
 }
 
-void UnkStruct_0200ab40::func_0200abec() {
-    mUnk_1c.Unload();
+void ObjFiles::UnloadPaletteFile() {
+    mPaletteFile.Unload();
 }
 
-void UnkStruct_0200ab40::func_0200abfc() {
-    mUnk_38.Unload();
+void ObjFiles::UnloadCellFile() {
+    mCellFile.Unload();
 }
 
-void UnkStruct_0200ab40::func_0200ac0c() {
-    mUnk_54.Unload();
+void ObjFiles::UnloadAnimFile() {
+    mAnimFile.Unload();
 }
 
-s32 UnkStruct_0200ab40::func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
+s32 ObjFiles::UploadChars(s32 screen, s32 srcOffset, s32 destOffset, s32 size) {
+    s32 isLoaded;
 
-    if (mUnk_00.mUnk_14 == 5) {
-        v1 = 1;
+    if (mCharFile.mUnk_14 == 5) {
+        isLoaded = 1;
     } else {
-        v1 = 0;
+        isLoaded = 0;
     }
-    if (v1 != 0) {
-        if (a4 <= 0 || a4 > mUnk_00.GetDataSize() - a2) {
-            a4 = mUnk_00.GetDataSize() - a2;
+    if (isLoaded != 0) {
+        if (size <= 0 || size > mCharFile.GetDataSize() - srcOffset) {
+            size = mCharFile.GetDataSize() - srcOffset;
         }
-        func_0200987c(a1, (const void *) (a2 + (s32) mUnk_00.GetRawData()), a3, a4);
-        mUnk_70 = a3;
-        return a4;
+        UploadObjChar(screen, (const void *) (srcOffset + (s32) mCharFile.GetRawData()), destOffset, size);
+        mCharVramOffset = destOffset;
+        return size;
     }
     return 0;
 }
 
-s32 UnkStruct_0200ab40::func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
+s32 ObjFiles::UploadPalette(s32 screen, s32 srcOffset, s32 destOffset, s32 size) {
+    s32 isLoaded;
 
-    if (mUnk_1c.mUnk_14 == 5) {
-        v1 = 1;
+    if (mPaletteFile.mUnk_14 == 5) {
+        isLoaded = 1;
     } else {
-        v1 = 0;
+        isLoaded = 0;
     }
-    if (v1 != 0) {
-        if (a4 <= 0 || a4 > mUnk_1c.GetDataSize() - a2) {
-            a4 = mUnk_1c.GetDataSize() - a2;
+    if (isLoaded != 0) {
+        if (size <= 0 || size > mPaletteFile.GetDataSize() - srcOffset) {
+            size = mPaletteFile.GetDataSize() - srcOffset;
         }
-        func_020098e8(a1, (const void *) (a2 + (s32) mUnk_1c.GetRawData()), a3, a4);
-        mUnk_74 = a3;
-        return a4;
+        UploadObjPltt(screen, (const void *) (srcOffset + (s32) mPaletteFile.GetRawData()), destOffset, size);
+        mPaletteVramOffset = destOffset;
+        return size;
     }
     return 0;
 }
 
-s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, s32 a6, s32 a7,
-                                      s32 a8) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    GXOamAttr *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    GXOamAttr *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    GXOamAttr *v12;
-    s32 v13;
-    s32 v14;
-    GXOamAttr *v15;
-    u32 v16;
-    s32 v17;
+s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Unk020031ac *pos,
+                           s32 paletteNumber, s32 priority, s32 a8) {
+    s32 made __attribute__((aligned(4)));
+    s32 isLoaded;
+    GXOamAttr *cellOams;
+    s32 charOffset;
+    s32 charShift;
+    s32 charLoop;
+    GXOamAttr *charOam;
+    s32 charAttr;
+    s32 paletteAdd;
+    s32 paletteOffset;
+    s32 paletteLoop;
+    GXOamAttr *paletteOam;
+    s32 paletteAttr;
+    s32 priorityLoop;
+    GXOamAttr *priorityOam;
+    u32 priorityBits;
+    s32 modeLoop;
 
-    v1 = 0;
-    if (mUnk_38.mUnk_14 == 5) {
-        v2 = 1;
+    made = 0;
+    if (mCellFile.mUnk_14 == 5) {
+        isLoaded = 1;
     } else {
-        v2 = 0;
+        isLoaded = 0;
     }
-    v3 = a3;
-    if (v2 != 0 && (v1 = NNS_G2dMakeCellToOams(
-                        v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)), 0,
-                        (const s32 *) a5, 0, 0)) != 0) {
-        func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
-        v4 = mUnk_70;
-        if (v4 > 0) {
-            v5 = ((a1 & 0x700000) >> 0x14) + 5;
-            v6 = 0;
-            if (v1 > 0) {
-                v7 = v3;
+    cellOams = oams;
+    if (isLoaded != 0 &&
+        (made = NNS_G2dMakeCellToOams(
+             cellOams, oamLimit,
+             (const NNSG2dCellDataWithBR *) (mCellFile.mCellBank->mPCellDataArrayHead + (cellIndex << 3)), NULL,
+             (const s32 *) pos, 0, 0)) != 0) {
+        RemapOamCharNames(mCellFile.mCellBank->mMappingMode, objCharMode, cellOams, made);
+        charOffset = mCharVramOffset;
+        if (charOffset > 0) {
+            charShift = ((objCharMode & 0x700000) >> 0x14) + 5;
+            charLoop = 0;
+            if (made > 0) {
+                charOam = cellOams;
                 do {
-                    v8 = v7->mUnk_04;
-                    v6++;
-                    v7->mUnk_04 = (v8 & ~0x3ff) | ((u32) (v8 << 0x16) >> 0x16) + (v4 >> v5) & (0xfffffc00 >> 0x16);
-                    v7++;
-                } while (v6 < v1);
+                    charAttr = charOam->mUnk_04;
+                    charLoop++;
+                    charOam->mUnk_04 =
+                        (charAttr & ~0x3ff) |
+                        ((u32) (charAttr << 0x16) >> 0x16) + (charOffset >> charShift) & (0xfffffc00 >> 0x16);
+                    charOam++;
+                } while (charLoop < made);
             }
         }
-        v9 = 0;
-        if (a6 >= 0) {
-            v9 += a6;
+        paletteAdd = 0;
+        if (paletteNumber >= 0) {
+            paletteAdd += paletteNumber;
         }
-        v10 = mUnk_74;
-        if (v10 > 0) {
-            v9 += v10 >> 5;
+        paletteOffset = mPaletteVramOffset;
+        if (paletteOffset > 0) {
+            paletteAdd += paletteOffset >> 5;
         }
-        if (v9 > 0) {
-            v11 = 0;
-            if (v1 > 0) {
-                v12 = v3;
+        if (paletteAdd > 0) {
+            paletteLoop = 0;
+            if (made > 0) {
+                paletteOam = cellOams;
                 do {
-                    v13 = v12->mUnk_04;
-                    v11++;
-                    v12->mUnk_04 = (v13 & ~0xf000) | (u16) (v9 + ((u32) (v13 << 0x10) >> 0x1c) << 0xc);
-                    v12++;
-                } while (v11 < v1);
+                    paletteAttr = paletteOam->mUnk_04;
+                    paletteLoop++;
+                    paletteOam->mUnk_04 =
+                        (paletteAttr & ~0xf000) | (u16) (paletteAdd + ((u32) (paletteAttr << 0x10) >> 0x1c) << 0xc);
+                    paletteOam++;
+                } while (paletteLoop < made);
             }
         }
-        if (a7 >= 0 && a7 < 4) {
-            v14 = 0;
-            if (v1 > 0) {
-                v15 = v3;
-                v16 = a7;
+        if (priority >= 0 && priority < 4) {
+            priorityLoop = 0;
+            if (made > 0) {
+                priorityOam = cellOams;
+                priorityBits = priority;
                 do {
-                    v14++;
-                    v15->mUnk_04 = (v15->mUnk_04 & ~0xc00) | ((v16 << 0x1e) >> 0x14);
-                    v15++;
-                } while (v14 < v1);
+                    priorityLoop++;
+                    priorityOam->mUnk_04 = (priorityOam->mUnk_04 & ~0xc00) | ((priorityBits << 0x1e) >> 0x14);
+                    priorityOam++;
+                } while (priorityLoop < made);
             }
         }
         if (a8 != 0) {
-            v17 = 0;
-            if (v1 > 0) {
+            modeLoop = 0;
+            if (made > 0) {
                 do {
-                    v17++;
-                    v3->mUnk_00 = (v3->mUnk_00 & ~0xc00) | 0x400;
-                    v3++;
-                } while (v17 < v1);
+                    modeLoop++;
+                    cellOams->mUnk_00 = (cellOams->mUnk_00 & ~0xc00) | 0x400;
+                    cellOams++;
+                } while (modeLoop < made);
             }
         }
     }
-    return v1;
+    return made;
 }
 
-s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, MtxFx22 *a6,
-                                      s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    GXOamAttr *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    GXOamAttr *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    GXOamAttr *v12;
-    s32 v13;
-    s32 v14;
-    GXOamAttr *v15;
-    u32 v16;
-    s32 v17;
+s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Unk020031ac *pos,
+                                 MtxFx22 *cellMtx, s32 affineIndex, s32 isDoubleSize, s32 paletteNumber, s32 priority,
+                                 s32 a11) {
+    s32 made __attribute__((aligned(4)));
+    s32 isLoaded;
+    GXOamAttr *cellOams;
+    s32 charOffset;
+    s32 charShift;
+    s32 charLoop;
+    GXOamAttr *charOam;
+    s32 charAttr;
+    s32 paletteAdd;
+    s32 paletteOffset;
+    s32 paletteLoop;
+    GXOamAttr *paletteOam;
+    s32 paletteAttr;
+    s32 priorityLoop;
+    GXOamAttr *priorityOam;
+    u32 priorityBits;
+    s32 modeLoop;
 
-    v1 = 0;
-    if (mUnk_38.mUnk_14 == 5) {
-        v2 = 1;
+    made = 0;
+    if (mCellFile.mUnk_14 == 5) {
+        isLoaded = 1;
     } else {
-        v2 = 0;
+        isLoaded = 0;
     }
-    v3 = a3;
-    if (v2 != 0 && (v1 = NNS_G2dMakeCellToOams(
-                        v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)), a6,
-                        (const s32 *) a5, a7, a8)) != 0) {
-        func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
-        v4 = mUnk_70;
-        if (v4 > 0) {
-            v5 = ((a1 & 0x700000) >> 0x14) + 5;
-            v6 = 0;
-            if (v1 > 0) {
-                v7 = v3;
+    cellOams = oams;
+    if (isLoaded != 0 &&
+        (made = NNS_G2dMakeCellToOams(
+             cellOams, oamLimit,
+             (const NNSG2dCellDataWithBR *) (mCellFile.mCellBank->mPCellDataArrayHead + (cellIndex << 3)), cellMtx,
+             (const s32 *) pos, affineIndex, isDoubleSize)) != 0) {
+        RemapOamCharNames(mCellFile.mCellBank->mMappingMode, objCharMode, cellOams, made);
+        charOffset = mCharVramOffset;
+        if (charOffset > 0) {
+            charShift = ((objCharMode & 0x700000) >> 0x14) + 5;
+            charLoop = 0;
+            if (made > 0) {
+                charOam = cellOams;
                 do {
-                    v8 = v7->mUnk_04;
-                    v6++;
-                    v7->mUnk_04 = (v8 & ~0x3ff) | ((u32) (v8 << 0x16) >> 0x16) + (v4 >> v5) & (0xfffffc00 >> 0x16);
-                    v7++;
-                } while (v6 < v1);
+                    charAttr = charOam->mUnk_04;
+                    charLoop++;
+                    charOam->mUnk_04 =
+                        (charAttr & ~0x3ff) |
+                        ((u32) (charAttr << 0x16) >> 0x16) + (charOffset >> charShift) & (0xfffffc00 >> 0x16);
+                    charOam++;
+                } while (charLoop < made);
             }
         }
-        v9 = 0;
-        if (a9 >= 0) {
-            v9 += a9;
+        paletteAdd = 0;
+        if (paletteNumber >= 0) {
+            paletteAdd += paletteNumber;
         }
-        v10 = mUnk_74;
-        if (v10 > 0) {
-            v9 += v10 >> 5;
+        paletteOffset = mPaletteVramOffset;
+        if (paletteOffset > 0) {
+            paletteAdd += paletteOffset >> 5;
         }
-        if (v9 > 0) {
-            v11 = 0;
-            if (v1 > 0) {
-                v12 = v3;
+        if (paletteAdd > 0) {
+            paletteLoop = 0;
+            if (made > 0) {
+                paletteOam = cellOams;
                 do {
-                    v13 = v12->mUnk_04;
-                    v11++;
-                    v12->mUnk_04 = (v13 & ~0xf000) | (u16) (v9 + ((u32) (v13 << 0x10) >> 0x1c) << 0xc);
-                    v12++;
-                } while (v11 < v1);
+                    paletteAttr = paletteOam->mUnk_04;
+                    paletteLoop++;
+                    paletteOam->mUnk_04 =
+                        (paletteAttr & ~0xf000) | (u16) (paletteAdd + ((u32) (paletteAttr << 0x10) >> 0x1c) << 0xc);
+                    paletteOam++;
+                } while (paletteLoop < made);
             }
         }
-        if (a10 >= 0 && a10 < 4) {
-            v14 = 0;
-            if (v1 > 0) {
-                v15 = v3;
-                v16 = a10;
+        if (priority >= 0 && priority < 4) {
+            priorityLoop = 0;
+            if (made > 0) {
+                priorityOam = cellOams;
+                priorityBits = priority;
                 do {
-                    v14++;
-                    v15->mUnk_04 = (v15->mUnk_04 & ~0xc00) | ((v16 << 0x1e) >> 0x14);
-                    v15++;
-                } while (v14 < v1);
+                    priorityLoop++;
+                    priorityOam->mUnk_04 = (priorityOam->mUnk_04 & ~0xc00) | ((priorityBits << 0x1e) >> 0x14);
+                    priorityOam++;
+                } while (priorityLoop < made);
             }
         }
         if (a11 != 0) {
-            v17 = 0;
-            if (v1 > 0) {
+            modeLoop = 0;
+            if (made > 0) {
                 do {
-                    v17++;
-                    v3->mUnk_00 = (v3->mUnk_00 & ~0xc00) | 0x400;
-                    v3++;
-                } while (v17 < v1);
+                    modeLoop++;
+                    cellOams->mUnk_00 = (cellOams->mUnk_00 & ~0xc00) | 0x400;
+                    cellOams++;
+                } while (modeLoop < made);
             }
         }
     }
-    return v1;
+    return made;
 }
 
-s32 func_0200b0dc(void *a0, s32 a1) {
-    CBinaryFileLoadManage *v1;
+s32 LoadBinaryFile(void *file, s32 fileId) {
+    CBinaryFileLoadManage *loadManage;
 
-    v1 = (*&gBinaryFileLoadManage);
-    return v1->Load(a0, a1, 0, 0);
+    loadManage = (*&gBinaryFileLoadManage);
+    return loadManage->Load(file, fileId, NULL, 0);
 }
 
-s32 func_0200b110(s32 a0, s32 a1, GXOamAttr *a2, s32 a3) {
-    s32 v1;
+BOOL RemapOamCharNames(s32 mappingMode, s32 objCharMode, GXOamAttr *oams, s32 oamCount) {
+    s32 vramShift;
     s32 v3;
-    s32 v2;
+    s32 shiftDiff;
     s32 v4;
     s32 v5;
     s32 v6;
 
-    v1 = (a1 & 0x700000) >> 0x14;
-    if ((a1 & 0x70) >> 4 == 1 && a0 >= 0 && a0 <= 3 && v1 >= 0 && v1 <= 3) {
-        if (v1 != a0) {
-            v2 = v1 - a0;
-            if (v2 > 0) {
-                for (s32 i = 0; i < a3; i++) {
-                    a2[i].mUnk_04_0 >>= v2;
+    vramShift = (objCharMode & 0x700000) >> 0x14;
+    if ((objCharMode & 0x70) >> 4 == 1 && mappingMode >= 0 && mappingMode <= 3 && vramShift >= 0 && vramShift <= 3) {
+        if (vramShift != mappingMode) {
+            shiftDiff = vramShift - mappingMode;
+            if (shiftDiff > 0) {
+                for (s32 i = 0; i < oamCount; i++) {
+                    oams[i].mUnk_04_0 >>= shiftDiff;
                 }
             } else {
-                for (s32 i = 0; i < a3; i++) {
-                    a2[i].mUnk_04_0 <<= -v2;
+                for (s32 i = 0; i < oamCount; i++) {
+                    oams[i].mUnk_04_0 <<= -shiftDiff;
                 }
             }
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 CG2DCell::CG2DCell() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_6c = 0;
+    mFiles = NULL;
+    mSourceKind = CELL_SOURCE_NONE;
+    mSourceIndex = 0;
+    mAnimSpeed = 0;
     ClearDrawResults();
-    mUnk_70 = 0x1000;
-    mUnk_74 = 0x1000;
-    mUnk_78 = 0;
-    mUnk_7c = -1;
-    mUnk_80 = -1;
+    mScaleX = 0x1000;
+    mScaleY = 0x1000;
+    mAngle = 0;
+    mPaletteNumber = -1;
+    mPriority = -1;
     mUnk_84 = 0;
 }
 
 CG2DCell::~CG2DCell() {}
 
-void CG2DCell::func_0200b29c() {
-    mUnk_70 = 0x1000;
-    mUnk_74 = 0x1000;
-    mUnk_78 = 0;
-    mUnk_7c = -1;
-    mUnk_80 = -1;
+void CG2DCell::ResetDrawParams() {
+    mScaleX = 0x1000;
+    mScaleY = 0x1000;
+    mAngle = 0;
+    mPaletteNumber = -1;
+    mPriority = -1;
 }
 
-void CG2DCell::func_0200b2c0() {
-    s32 v1;
+void CG2DCell::AdvanceAnimation() {
+    s32 sourceKind;
 
-    v1 = mUnk_04;
-    if (!(v1 == 0 || v1 == 1)) {
-        if (v1 != 2) {
+    sourceKind = mSourceKind;
+    if (!(sourceKind == CELL_SOURCE_NONE || sourceKind == CELL_SOURCE_CELL)) {
+        if (sourceKind != CELL_SOURCE_ANIM) {
             return;
         }
-        if (mUnk_1c == 0) {
-            mUnk_04 = 0;
+        if (mAnimActive == 0) {
+            mSourceKind = CELL_SOURCE_NONE;
             return;
         }
-        NNS_G2dTickCellAnimation((struct NNSG2dCellAnimation *) &mUnk_10, mUnk_6c);
+        NNS_G2dTickCellAnimation((struct NNSG2dCellAnimation *) &mAnimFrame, mAnimSpeed);
     }
 }
 
-s32 CG2DCell::func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct Unk020031ac *a5) {
-    s32 v1;
+s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLimit, struct Unk020031ac *pos) {
+    s32 made;
     s32 v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
-    GXOamAttr *v6;
-    s32 v7;
-    s32 v8;
+    s32 sourceKind;
+    s32 cellIndex;
+    GXOamAttr *oam;
+    s32 tileCount;
+    s32 i;
     u32 v9;
     s32 v10;
     s32 v11;
     s32 v12;
 
-    v1 = 0;
+    made = 0;
     ClearDrawResults();
-    if (mUnk_00 != 0) {
-        Unk020031ac sp14 = *a5;
-        v4 = mUnk_04;
-        switch (v4) {
-            case 1:
-                v5 = mUnk_08;
+    if (mFiles != NULL) {
+        Unk020031ac drawPos = *pos;
+        sourceKind = mSourceKind;
+        switch (sourceKind) {
+            case CELL_SOURCE_CELL:
+                cellIndex = mSourceIndex;
                 break;
-            case 2:
-                v5 = *(*mUnk_10);
-                if ((mUnk_2c->mUnk_04 & 0xff) != 0) {
-                    sp14.mUnk_00 = sp14.mUnk_00 + (mUnk_58 << 0xc);
-                    sp14.mUnk_04 = sp14.mUnk_04 + (mUnk_5a << 0xc);
+            case CELL_SOURCE_ANIM:
+                cellIndex = *(*mAnimFrame);
+                if ((mAnimSequence->mAnimType & 0xff) != 0) {
+                    drawPos.mUnk_00 = drawPos.mUnk_00 + (mAnimTransX << 0xc);
+                    drawPos.mUnk_04 = drawPos.mUnk_04 + (mAnimTransY << 0xc);
                 }
                 break;
             default:
-                return v1;
+                return made;
         }
-        v6 = &a2[a3];
-        v1 = mUnk_00->func_0200ad34(a1, v5, v6, a4 - a3, &sp14, mUnk_7c, mUnk_80, mUnk_84);
-        mUnk_6b = 0;
-        mUnk_6a = v1;
-        v7 = 0;
-        v8 = 0;
-        if (v1 > 0) {
+        oam = &oams[firstOam];
+        made = mFiles->MakeCellOams(objCharMode, cellIndex, oam, oamLimit - firstOam, &drawPos, mPaletteNumber,
+                                    mPriority, mUnk_84);
+        mDrawnAffineCount = 0;
+        mDrawnOamCount = made;
+        tileCount = 0;
+        i = 0;
+        if (made > 0) {
             do {
-                v9 = v6->mUnk_00;
-                switch (v6->mUnk_00_14) {
+                v9 = oam->mUnk_00;
+                switch (oam->mUnk_00_14) {
                     case 0:
-                        switch (v6->mUnk_00_30) {
+                        switch (oam->mUnk_00_30) {
                             case 0:
-                                v7++;
+                                tileCount++;
                                 break;
                             case 1:
-                                v7 += 4;
+                                tileCount += 4;
                                 break;
                             case 2:
-                                v7 += 0x10;
+                                tileCount += 0x10;
                                 break;
                             case 3:
-                                v7 += 0x40;
+                                tileCount += 0x40;
                                 break;
                         }
                         break;
                     case 1:
                     case 2:
-                        switch (v6->mUnk_00_30) {
+                        switch (oam->mUnk_00_30) {
                             case 0:
-                                v7 += 2;
+                                tileCount += 2;
                                 break;
                             case 1:
-                                v7 += 4;
+                                tileCount += 4;
                                 break;
                             case 2:
-                                v7 += 8;
+                                tileCount += 8;
                                 break;
                             case 3:
-                                v7 += 0x20;
+                                tileCount += 0x20;
                                 break;
                         }
                         break;
                 }
-                v8++;
-                v6++;
-            } while (v8 < v1);
+                i++;
+                oam++;
+            } while (i < made);
         }
-        mUnk_68 = v7;
+        mDrawnTileCount = tileCount;
     }
-    return v1;
+    return made;
 }

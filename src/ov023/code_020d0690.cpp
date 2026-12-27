@@ -124,7 +124,7 @@ void CWaterContext::func_ov023_020d09d8() {
     data_ov023_020d9460 = (CWaterContext *) v7;
     if (mUnk_1b00 > 0) {
         do {
-            data_020aa770.func_020091b0(mUnk_1ae0[v7]);
+            gMessageFiles.Unload(mUnk_1ae0[v7]);
             v7++;
         } while (v7 < mUnk_1b00);
     }
@@ -274,7 +274,7 @@ s32 CWaterContext::func_ov023_020d0f40(s32 a1) {
         }
         mUnk_1b00 = mUnk_1b00 + 1;
         mUnk_1ae0[v1] = a1;
-        data_020aa770.func_0200910c(a1);
+        gMessageFiles.FindOrLoad(a1);
         return 1;
     }
     return 0;

@@ -6,30 +6,37 @@
 #include "main/code_020023ac.h"
 #include "screen_data_unpack.h"
 
-struct Unk02009e6c;
-struct Unk0200a910;
-struct Unk0200aa80;
-struct Unk0200d52cZ;
+struct BgControlParams;
+struct BgFiles;
+struct BgFilesView;
+struct ScreenMapData;
 
-class UnkStruct_02009e34;
+class BgControl;
 
-struct Unk02009e6c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+// kinds of background, BgControlParams::mKind
+#define BG_KIND_TEXT 2
+#define BG_KIND_AFFINE 3
+#define BG_KIND_256X16_PLTT 4
+#define BG_KIND_256_BMP 5
+#define BG_KIND_DC_BMP 6
+#define BG_KIND_LARGE_BMP 7
+struct BgControlParams {
+    /* 00 */ s32 mKind;
+    /* 04 */ s32 mSizeCode;
+    /* 08 */ s32 mScreenBase;
+    /* 0c */ s32 mCharBase;
+    /* 10 */ s32 mColorMode;
+    /* 14 */ s32 mExtPlttSlot;
+    /* 18 */ s32 mAreaOver;
 
-    void func_02009e6c_inline() {
-        mUnk_00 = 0;
-        mUnk_04 = 2;
-        mUnk_08 = 0;
-        mUnk_0c = 0;
-        mUnk_10 = 0;
-        mUnk_14 = 0;
-        mUnk_18 = 0;
+    void SetControl_inline() {
+        mKind = 0;
+        mSizeCode = 2;
+        mScreenBase = 0;
+        mCharBase = 0;
+        mColorMode = 0;
+        mExtPlttSlot = 0;
+        mAreaOver = 0;
     }
 };
 
@@ -42,7 +49,7 @@ public:
     u8 *GetRawData();
     s32 GetDataSize();
 
-    /* 18 */ NNSG2dCharacterData *mUnk_18;
+    /* 18 */ NNSG2dCharacterData *mCharData;
 };
 
 void RelocatePaletteData(NNSG2dPaletteData *plttData);
@@ -56,7 +63,7 @@ public:
     u8 *GetRawData();
     s32 GetDataSize();
 
-    /* 18 */ NNSG2dPaletteData *mUnk_18;
+    /* 18 */ NNSG2dPaletteData *mPaletteData;
 };
 
 class CNSCRFile : public CBinaryFile {
@@ -65,57 +72,55 @@ public:
     virtual ~CNSCRFile();
     virtual s32 OnLoad();
 
-    /* 18 */ struct Unk0200d52cZ *mUnk_18;
+    /* 18 */ struct ScreenMapData *mScreenData;
     u16 *func_0200d52c();
     s32 func_0200d540();
 };
 
-struct Unk0200a910 {
-    Unk0200a910();
-    ~Unk0200a910();
-    void func_0200a8b8(void *a1, s32 a2, u8 *a3);
-    void func_0200a8e0();
-    void func_0200a8f0();
-    void func_0200a900();
-    void func_0200a910(s32 a1, s32 a2, s32 a3);
-    void func_0200a988(s32 a1, s32 a2, s32 a3);
-    void func_0200aa00(s32 a1, s32 a2, s32 a3);
-    void func_0200a894();
+struct BgFiles {
+    BgFiles();
+    ~BgFiles();
+    void LoadFile(void *a1, s32 a2, u8 *a3);
+    void UnloadCharFile();
+    void UnloadScreenFile();
+    void UnloadPaletteFile();
+    void UploadChars(s32 a1, s32 a2, s32 a3);
+    void UploadScreenMap(s32 a1, s32 a2, s32 a3);
+    void UploadPalette(s32 a1, s32 a2, s32 a3);
+    void Unload();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CNCGRFile mUnk_04;
-    /* 20 */ CNSCRFile mUnk_20;
-    /* 3c */ CNCLRFile mUnk_3c;
+    /* 00 */ s32 mBg;
+    /* 04 */ CNCGRFile mCharFile;
+    /* 20 */ CNSCRFile mScreenFile;
+    /* 3c */ CNCLRFile mPaletteFile;
 };
 
-struct Unk0200aa80 {
-    s32 func_0200aa80();
-    /* 00 */ s32 mUnk_00;
+struct BgFilesView {
+    s32 GetBgExtPlttOffset();
+    /* 00 */ s32 mBg;
     /* 04 */ u8 pad_04[0x38];
-    /* 3c */ CNCLRFile mUnk_3c;
+    /* 3c */ CNCLRFile mPaletteFile;
 };
 
-struct Unk0200d52cZ {
+struct ScreenMapData {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mColorMode;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ s32 mUnk_08;
-    /* c */ u16 mUnk_0c;
+    /* 8 */ s32 mDataSize;
+    /* c */ u16 mData;
 };
 
-extern const u16 data_02096c0c[];
-extern s32 (*data_020a227c[8])(UnkStruct_02009e34 *, struct Unk02009e6c *);
+extern const u16 gBgControlOffsets[];
+extern s32 (*gBgControlSetters[8])(BgControl *, struct BgControlParams *);
 
-s32 func_02009ec8(s32 a0, s32 a1);
-s32 func_0200a084(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1);
-s32 func_0200a124(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1);
-s32 func_0200a1bc(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1);
-s32 func_0200a324(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1);
-s32 func_0200a46c(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1);
-s32 func_0200a504(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1);
-s32 func_0200a59c(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1);
-s32 func_0200a6e4(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1);
-void *func_0200a82c(void *a0);
-void *func_0200a854(void *a0);
-void func_0200aab8(struct Unk0200aa80 *a0, s32 a1, s32 a2);
+s32 GetBgScreenSize(s32 kind, s32 sizeCode);
+s32 SetMainBg0Control(BgControl *bgControl, struct BgControlParams *params);
+s32 SetMainBg1Control(BgControl *bgControl, struct BgControlParams *params);
+s32 SetMainBg2Control(BgControl *bgControl, struct BgControlParams *params);
+s32 SetMainBg3Control(BgControl *bgControl, struct BgControlParams *params);
+s32 SetSubBg0Control(BgControl *bgControl, struct BgControlParams *params);
+s32 SetSubBg1Control(BgControl *bgControl, struct BgControlParams *params);
+s32 SetSubBg2Control(BgControl *bgControl, struct BgControlParams *params);
+s32 SetSubBg3Control(BgControl *bgControl, struct BgControlParams *params);
+void UploadBgFilesExtPalette(struct BgFilesView *files, s32 srcOffset, s32 size);

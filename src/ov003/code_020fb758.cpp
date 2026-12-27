@@ -61,11 +61,11 @@ void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     data_020bd32c.func_0205c4b0(1, -0x100);
     data_020bd32c.func_0205c4b0(2, (s16) (u16) p1->mUnk_60.func_ov003_020d52bc());
     p1->mUnk_08->func_ov003_020d5c00(4);
-    func_0200b0dc(&mUnk_1c.mUnk_38, 0xa55);
-    func_0200b0dc(&mUnk_1c.mUnk_54, 0xa56);
-    func_0200b0dc(&mUnk_1c.mUnk_00, 0xa57);
-    func_0200b0dc(&mUnk_1c.mUnk_1c, 0xa58);
-    mUnk_94.func_0200b29c();
+    LoadBinaryFile(&mUnk_1c.mCellFile, 0xa55);
+    LoadBinaryFile(&mUnk_1c.mAnimFile, 0xa56);
+    LoadBinaryFile(&mUnk_1c.mCharFile, 0xa57);
+    LoadBinaryFile(&mUnk_1c.mPaletteFile, 0xa58);
+    mUnk_94.ResetDrawParams();
     v2 = new COBJText;
     mUnk_11c = v2;
     v2->InitBoxes(1);
@@ -81,12 +81,12 @@ void CCaptureAddBrowserState::func_v1(CCaptureContext *a1, s32 a2) {
     ProcMain(a1, a2, data_ov003_0211e234, (Unkov003_020fb8a8B *) b4);
 }
 
-static inline BOOL func_ov003_020fb8a8_inline(UnkStruct_0200ab40 *a0) {
-    return a0->mUnk_00.mUnk_14 == 5;
+static inline BOOL func_ov003_020fb8a8_inline(ObjFiles *a0) {
+    return a0->mCharFile.mUnk_14 == 5;
 }
 
-static inline BOOL func_ov003_020fb8a8_inline2(UnkStruct_0200ab40 *a0) {
-    return a0->mUnk_1c.mUnk_14 == 5;
+static inline BOOL func_ov003_020fb8a8_inline2(ObjFiles *a0) {
+    return a0->mPaletteFile.mUnk_14 == 5;
 }
 
 s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020fb8a8B *a4) {
@@ -103,25 +103,25 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 data_020b4da4.Init(1, 0, 1);
                 gBinaryFileLoadManage->SetAsync(1, "CaptureAddBrowserState.cpp", 0xb5, __FUNCTION__);
                 DC_StoreAll();
-                mUnk_1c.func_0200ac1c(0, 0, 0x20, 0);
-                mUnk_1c.func_0200aca8(0, 0, 0, 0x20);
-                mUnk_1c.func_0200abe0();
-                mUnk_1c.func_0200abec();
-                mUnk_94.mUnk_00 = &mUnk_1c;
+                mUnk_1c.UploadChars(0, 0, 0x20, 0);
+                mUnk_1c.UploadPalette(0, 0, 0, 0x20);
+                mUnk_1c.UnloadCharFile();
+                mUnk_1c.UnloadPaletteFile();
+                mUnk_94.mFiles = &mUnk_1c;
                 mUnk_94.SetAnimation(0, 0x1000, 0);
-                mUnk_08 = data_020aa770.func_0200910c(0x10000e9);
+                mUnk_08 = gMessageFiles.FindOrLoad(0x10000e9);
                 data_020b617c.func_0202208c(0x15a);
                 func_ov003_020fb8a8_inline(2);
             }
             break;
         case 2:
-            if (mUnk_08->func_0200937c() != 0) {
+            if (mUnk_08->TryFinishLoad() != 0) {
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
-                    func_020097c4(1, 0, 0);
+                    SetBgOffset(1, 0, 0);
                 }
                 data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 0, 0);
                 InitObjTextBox(mUnk_11c, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-                mUnk_11c->PrintText(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
+                mUnk_11c->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
                 func_ov003_020fb8a8_inline(3);
                 a1->func_ov003_020d41c8(2);
             }
@@ -185,7 +185,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
     }
     mUnk_18 = a1->func_ov003_020d41dc();
     if (mUnk_04 >= 3) {
-        mUnk_94.func_0200b2c0();
+        mUnk_94.AdvanceAnimation();
         mUnk_11c->func_v9(0);
     }
     if (data_020b617c.func_02021c7c(0x57) == 0 && data_020b617c.func_02021c7c(0x58) == 0) {
@@ -201,9 +201,9 @@ void CCaptureAddBrowserState::func_v4(CCaptureContext *a1) {
         delete mUnk_11c;
         mUnk_11c = NULL;
     }
-    mUnk_1c.func_0200abfc();
-    mUnk_1c.func_0200ac0c();
-    data_020aa770.func_020091b0(0x10000e9);
+    mUnk_1c.UnloadCellFile();
+    mUnk_1c.UnloadAnimFile();
+    gMessageFiles.Unload(0x10000e9);
 }
 
 s32 CCaptureAddBrowserState::func_v2() {

@@ -2,7 +2,7 @@
 
 #include "code_02070e08.h"
 #include "unk_plain_types.h"
-struct UnkStruct_0200ab40;
+struct ObjFiles;
 #include "types.h"
 #include "code_0206a700.h"
 #include "main/code_020023ac.h"
@@ -16,54 +16,58 @@ struct Unk0200b300D;
 
 struct OamBuffer;
 
+// where a CG2DCell takes its cell from, CG2DCell::mSourceKind
+#define CELL_SOURCE_NONE 0
+#define CELL_SOURCE_CELL 1
+#define CELL_SOURCE_ANIM 2
 struct CG2DCell {
     CG2DCell();
     ~CG2DCell();
-    s32 func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct Unk020031ac *a5);
+    s32 DrawOams(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct Unk020031ac *a5);
     s32 DrawTransformedOams(s32 a1, struct OamBuffer *a2, s32 a3, s32 a4, struct Unk020031ac *a5, s32 a6);
     void ClearDrawResults();
     BOOL SetCell(s32 a1);
     BOOL SetAnimation(s32 a1, s32 a2, s32 a3);
     BOOL ClearCell();
     s32 DrawToOamBuffer(s32 a1, struct OamBuffer *a2, void *a3);
-    void func_0200b29c();
-    void func_0200b2c0();
+    void ResetDrawParams();
+    void AdvanceAnimation();
     void func_0201af9c_draw(s32 x, s32 y, struct OamBuffer *anim);
 
-    /* 00 */ struct UnkStruct_0200ab40 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ struct ObjFiles *mFiles;
+    /* 04 */ s32 mSourceKind;
+    /* 08 */ s32 mSourceIndex;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ u16 **mUnk_10;
+    /* 10 */ u16 **mAnimFrame;
     /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 18 */ s32 mAnimReverse;
+    /* 1c */ s32 mAnimActive;
     /* 20 */ u8 pad_20[0x8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ struct Unk0200b300D *mUnk_2c;
+    /* 28 */ s32 mAnimPlayMode;
+    /* 2c */ struct Unk0200b300D *mAnimSequence;
     /* 30 */ u8 pad_30[0x20];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s16 mUnk_58;
-    /* 5a */ s16 mUnk_5a;
-    /* 5c */ u16 mUnk_5c;
+    /* 50 */ s32 mAnimScaleX;
+    /* 54 */ s32 mAnimScaleY;
+    /* 58 */ s16 mAnimTransX;
+    /* 5a */ s16 mAnimTransY;
+    /* 5c */ u16 mAnimRotZ;
     /* 5e */ u8 pad_5e[0xa];
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u8 mUnk_6a;
-    /* 6b */ u8 mUnk_6b;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ u16 mUnk_78;
+    /* 68 */ u16 mDrawnTileCount;
+    /* 6a */ u8 mDrawnOamCount;
+    /* 6b */ u8 mDrawnAffineCount;
+    /* 6c */ s32 mAnimSpeed;
+    /* 70 */ s32 mScaleX;
+    /* 74 */ s32 mScaleY;
+    /* 78 */ u16 mAngle;
     /* 7a */ u8 pad_7a[0x2];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
+    /* 7c */ s32 mPaletteNumber;
+    /* 80 */ s32 mPriority;
     /* 84 */ s32 mUnk_84;
 };
 
 struct Unk0200b300D {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mAnimType;
 };
 
 class CNCERFile : public CBinaryFile {
@@ -73,7 +77,7 @@ public:
     virtual ~CNCERFile();
     virtual s32 OnLoad();
 
-    /* 18 */ NNSG2dCellDataBank *mUnk_18;
+    /* 18 */ NNSG2dCellDataBank *mCellBank;
 };
 
 class CNANRFile : public CBinaryFile {
@@ -82,33 +86,30 @@ public:
     virtual ~CNANRFile();
     virtual s32 OnLoad();
 
-    /* 18 */ AnimBank *mUnk_18;
+    /* 18 */ AnimBank *mAnimBank;
 };
 
-struct UnkStruct_0200ab40 {
-    UnkStruct_0200ab40();
-    ~UnkStruct_0200ab40();
-    void func_0200abb8();
-    void func_0200abe0();
-    void func_0200abec();
-    void func_0200abfc();
-    void func_0200ac0c();
-    s32 func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, MtxFx22 *a6, s32 a7, s32 a8,
-                      s32 a9, s32 a10, s32 a11);
-    s32 func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, s32 a6, s32 a7, s32 a8);
+struct ObjFiles {
+    ObjFiles();
+    ~ObjFiles();
+    void Unload();
+    void UnloadCharFile();
+    void UnloadPaletteFile();
+    void UnloadCellFile();
+    void UnloadAnimFile();
+    s32 UploadChars(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 UploadPalette(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 MakeAffineCellOams(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, MtxFx22 *a6, s32 a7, s32 a8,
+                           s32 a9, s32 a10, s32 a11);
+    s32 MakeCellOams(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, s32 a6, s32 a7, s32 a8);
 
-    /* 00 */ CNCGRFile mUnk_00;
-    /* 1c */ CNCLRFile mUnk_1c;
-    /* 38 */ CNCERFile mUnk_38;
-    /* 54 */ CNANRFile mUnk_54;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
+    /* 00 */ CNCGRFile mCharFile;
+    /* 1c */ CNCLRFile mPaletteFile;
+    /* 38 */ CNCERFile mCellFile;
+    /* 54 */ CNANRFile mAnimFile;
+    /* 70 */ s32 mCharVramOffset;
+    /* 74 */ s32 mPaletteVramOffset;
 };
 
-s32 func_0200b0dc(void *a0, s32 a1);
-s32 func_0200b110(s32 a0, s32 a1, GXOamAttr *a2, s32 a3);
-struct CG2DCell *func_0200b248(struct CG2DCell *a0);
-void func_0200b294(void *a0);
-void func_0200b298(void **a0);
+s32 LoadBinaryFile(void *file, s32 fileId);
+BOOL RemapOamCharNames(s32 mappingMode, s32 objCharMode, GXOamAttr *oams, s32 oamCount);

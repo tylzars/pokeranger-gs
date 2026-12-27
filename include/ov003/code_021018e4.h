@@ -29,8 +29,8 @@ class IDrawableListener;
 struct Unkov003_02102218B;
 struct Unk020b617c_52;
 struct Unk01ff8050B;
-struct Unk02009064;
-struct Unk02009064;
+struct LoadedMessageFile;
+struct LoadedMessageFile;
 class CSkyContext;
 class CStaffrollContext;
 class CSkyCaptureContext;
@@ -135,7 +135,7 @@ public:
     /* 2250 */ s32 mUnk_2250;
     /* 2254 */ s32 mUnk_2254[8];
     /* 2274 */ s32 mUnk_2274;
-    /* 2278 */ struct Unk02009064 *mUnk_2278;
+    /* 2278 */ struct LoadedMessageFile *mUnk_2278;
     /* 227c */ s16 mUnk_227c;
     /* 227e */ s16 mUnk_227e;
     /* 2280 */ s32 mUnk_2280;
@@ -145,7 +145,7 @@ public:
     /* 2310 */ Unk020031ac mUnk_2310[4];
     /* 2330 */ s32 mUnk_2330;
     /* 2334 */ s32 mUnk_2334;
-    /* 2338 */ UnkStruct_0200ab40 mUnk_2338;
+    /* 2338 */ ObjFiles mUnk_2338;
     /* 23b0 */ CSkyCaptureContext *mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;
@@ -168,7 +168,7 @@ public:
     virtual void InitBase(class CScene *a1);
     void func_ov003_02101c74();
     void func_ov003_02101ce0();
-    struct Unk02009064 *func_ov003_021019e8(s32 a1);
+    struct LoadedMessageFile *func_ov003_021019e8(s32 a1);
 
     /* 23d0 */ struct Unkov003_02119264 mUnk_23d0;
 };

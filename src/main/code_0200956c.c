@@ -1,17 +1,17 @@
 #include "main/code_0200956c.h"
 
-void WriteSubBg1CntMosaic(s32 bit6Value) {
+void SetSubBg1Mosaic(s32 enabled) {
     vu16 *reg = &reg_G2S_DB_BG1CNT;
-    if (bit6Value != 0) {
+    if (enabled != 0) {
         *reg |= 0x40;
     } else {
         *reg &= ~0x40;
     }
 }
 
-void WriteSubBg0CntMosaic(s32 bit6Value) {
+void SetSubBg0Mosaic(s32 enabled) {
     vu16 *reg = &reg_G2S_DB_BG0CNT;
-    if (bit6Value != 0) {
+    if (enabled != 0) {
         *reg |= 0x40;
     } else {
         *reg &= ~0x40;

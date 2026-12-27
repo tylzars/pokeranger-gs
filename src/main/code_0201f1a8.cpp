@@ -15,16 +15,16 @@ void UnkStruct_0201e44c::func_0201f1a8() {
     s32 v2;
 
     if (mUnk_af0 == 0) {
-        if (!func_0201f1a8_inline(mUnk_10[2].mUnk_00.mUnk_14)) {
+        if (!func_0201f1a8_inline(mUnk_10[2].mCharFile.mUnk_14)) {
             return;
         }
-        if (!func_0201f1a8_inline(mUnk_10[2].mUnk_1c.mUnk_14)) {
+        if (!func_0201f1a8_inline(mUnk_10[2].mPaletteFile.mUnk_14)) {
             return;
         }
-        if (!func_0201f1a8_inline(mUnk_10[2].mUnk_38.mUnk_14)) {
+        if (!func_0201f1a8_inline(mUnk_10[2].mCellFile.mUnk_14)) {
             return;
         }
-        if (!func_0201f1a8_inline(mUnk_10[2].mUnk_54.mUnk_14)) {
+        if (!func_0201f1a8_inline(mUnk_10[2].mAnimFile.mUnk_14)) {
             return;
         }
         func_0201eb90();
@@ -45,8 +45,8 @@ void UnkStruct_0201e44c::func_0201f1a8() {
             mUnk_1f0[1].ClearCell();
             mUnk_a70[1].mUnk_00 = 0x81000;
             mUnk_a70[1].mUnk_04 = 0x2c000;
-            mUnk_1f0[1].mUnk_70 = 0x2000;
-            mUnk_1f0[1].mUnk_74 = 0x2000;
+            mUnk_1f0[1].mScaleX = 0x2000;
+            mUnk_1f0[1].mScaleY = 0x2000;
             break;
         case 1:
             mUnk_a70[2].mUnk_00 -= 0x10000;
@@ -113,8 +113,8 @@ void UnkStruct_0201e44c::func_0201f1a8() {
         case 3:
             mUnk_0c++;
             v1 = 0x2000 - mUnk_0c * 0x100;
-            mUnk_1f0[1].mUnk_70 = v1;
-            mUnk_1f0[1].mUnk_74 = v1;
+            mUnk_1f0[1].mScaleX = v1;
+            mUnk_1f0[1].mScaleY = v1;
             if (v1 != 0x1000) {
                 return;
             }
@@ -137,8 +137,8 @@ void UnkStruct_0201e44c::func_0201f1a8() {
                 data_020b61b0.func_020224f0(0, 10, 2);
             }
             v1 = mUnk_0c * 0x140 + 0x1000;
-            mUnk_1f0[0].mUnk_70 = v1;
-            mUnk_1f0[0].mUnk_74 = v1;
+            mUnk_1f0[0].mScaleX = v1;
+            mUnk_1f0[0].mScaleY = v1;
             if (v1 < 0x2000) {
                 return;
             }
@@ -200,10 +200,10 @@ void UnkStruct_0201e44c::func_0201f1a8() {
             mUnk_1f0[9].mUnk_84 = 0;
             mUnk_1f0[10].mUnk_84 = 0;
             mUnk_1f0[11].mUnk_84 = 0;
-            mUnk_1f0[0].mUnk_70 = 0x1000;
-            mUnk_1f0[0].mUnk_74 = 0x1000;
-            mUnk_1f0[1].mUnk_70 = 0x1000;
-            mUnk_1f0[1].mUnk_74 = 0x1000;
+            mUnk_1f0[0].mScaleX = 0x1000;
+            mUnk_1f0[0].mScaleY = 0x1000;
+            mUnk_1f0[1].mScaleX = 0x1000;
+            mUnk_1f0[1].mScaleY = 0x1000;
             mUnk_08 = 7;
             mUnk_0c = 0;
             break;

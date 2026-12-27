@@ -69,30 +69,30 @@ void CDownloadMissionEndScene::LoadResource() {
     mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18ce;
     mUnk_4234 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
     data_020b4da4.Init(1, 0, 1);
-    data_020aa770.func_0200910c(0x100010e);
-    data_020aa770.func_0200910c(0x10000eb);
+    gMessageFiles.FindOrLoad(0x100010e);
+    gMessageFiles.FindOrLoad(0x10000eb);
     data_020b617c.func_02021c8c();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     mUnk_10 = 0;
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
-    mUnk_4238.func_0200a894();
-    mUnk_4238.mUnk_00 = 4;
-    mUnk_4238.func_0200a8b8(&mUnk_4238.mUnk_04, 0xb72, 0);
-    mUnk_4238.func_0200a8b8(&mUnk_4238.mUnk_20, 0xb71, 0);
-    mUnk_4238.func_0200a8b8(&mUnk_4238.mUnk_3c, 0xb73, 0);
+    mUnk_4238.Unload();
+    mUnk_4238.mBg = 4;
+    mUnk_4238.LoadFile(&mUnk_4238.mCharFile, 0xb72, 0);
+    mUnk_4238.LoadFile(&mUnk_4238.mScreenFile, 0xb71, 0);
+    mUnk_4238.LoadFile(&mUnk_4238.mPaletteFile, 0xb73, 0);
     DC_StoreAll();
-    mUnk_4238.func_0200a910(0, 0, 0);
-    mUnk_4238.func_0200a988(0, 0, 0);
-    mUnk_4238.func_0200aa00(0, 0, 0);
-    mUnk_4238.func_0200a8e0();
-    mUnk_4238.func_0200a8f0();
-    mUnk_4238.func_0200a900();
+    mUnk_4238.UploadChars(0, 0, 0);
+    mUnk_4238.UploadScreenMap(0, 0, 0);
+    mUnk_4238.UploadPalette(0, 0, 0);
+    mUnk_4238.UnloadCharFile();
+    mUnk_4238.UnloadScreenFile();
+    mUnk_4238.UnloadPaletteFile();
 }
 
 void CDownloadMissionEndScene::ReleaseResource() {
     data_020b4da4.func_0201da34();
-    data_020aa770.func_02009094();
+    gMessageFiles.UnloadAll();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
 }
@@ -244,10 +244,10 @@ void CDownloadMissionEndScene::func_v7(s32 a1) {
 }
 
 void CDownloadMissionEndScene::InitGraphics() {
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(3);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.InitTexturePool(3);
+    gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
@@ -257,24 +257,24 @@ void CDownloadMissionEndScene::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020aa7a0.func_02009db0();
-    func_020094f8(1, 1);
-    UnkStruct_02009e34 sp20;
-    struct Unk02009e6c sp4;
+    gDisplaySystem.EnableDisplays();
+    SetBgPriority(1, 1);
+    BgControl sp20;
+    struct BgControlParams sp4;
 
-    sp20.func_02009e64(4);
-    sp4.mUnk_00 = 0;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 0;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 0;
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
-    sp4.mUnk_00 = 2;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 7;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 0;
-    sp20.func_02009e6c(&sp4);
+    sp20.SetBg(4);
+    sp4.mKind = 0;
+    sp4.mCharBase = 0;
+    sp4.mColorMode = 0;
+    sp4.mSizeCode = 2;
+    sp4.mScreenBase = 0;
+    sp4.mExtPlttSlot = 0;
+    sp4.mAreaOver = 0;
+    sp4.mKind = BG_KIND_TEXT;
+    sp4.mSizeCode = 2;
+    sp4.mScreenBase = 7;
+    sp4.mCharBase = 0;
+    sp4.mColorMode = 0;
+    sp20.SetControl(&sp4);
     GXS_SetVisiblePlane(0x1);
 }

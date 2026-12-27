@@ -74,21 +74,21 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     MIi_CpuCopy16(&sp0, (void *) HW_BG_PLTT, 2);
     MIi_CpuCopy16(&sp0, (void *) HW_DB_BG_PLTT, 2);
     data_020b4da4.Init(1, 0, 1);
-    a0->mUnk_2398->func_0200910c(0x10000e8);
-    a0->mUnk_2398->func_0200910c(0x100010e);
+    a0->mUnk_2398->FindOrLoad(0x10000e8);
+    a0->mUnk_2398->FindOrLoad(0x100010e);
     data_020b617c.func_02021c8c();
-    a0->mUnk_23c8.func_0200a894();
-    a0->mUnk_23c8.mUnk_00 = 4;
-    a0->mUnk_23c8.func_0200a8b8(&a0->mUnk_23c8.mUnk_04, 0xb72, 0);
-    a0->mUnk_23c8.func_0200a8b8(&a0->mUnk_23c8.mUnk_20, 0xb71, 0);
-    a0->mUnk_23c8.func_0200a8b8(&a0->mUnk_23c8.mUnk_3c, 0xb73, 0);
+    a0->mUnk_23c8.Unload();
+    a0->mUnk_23c8.mBg = 4;
+    a0->mUnk_23c8.LoadFile(&a0->mUnk_23c8.mCharFile, 0xb72, 0);
+    a0->mUnk_23c8.LoadFile(&a0->mUnk_23c8.mScreenFile, 0xb71, 0);
+    a0->mUnk_23c8.LoadFile(&a0->mUnk_23c8.mPaletteFile, 0xb73, 0);
     DC_StoreAll();
-    a0->mUnk_23c8.func_0200a910(0, 0, 0);
-    a0->mUnk_23c8.func_0200a988(0, 0, 0);
-    a0->mUnk_23c8.func_0200aa00(0, 0, 0);
-    a0->mUnk_23c8.func_0200a8e0();
-    a0->mUnk_23c8.func_0200a8f0();
-    a0->mUnk_23c8.func_0200a900();
+    a0->mUnk_23c8.UploadChars(0, 0, 0);
+    a0->mUnk_23c8.UploadScreenMap(0, 0, 0);
+    a0->mUnk_23c8.UploadPalette(0, 0, 0);
+    a0->mUnk_23c8.UnloadCharFile();
+    a0->mUnk_23c8.UnloadScreenFile();
+    a0->mUnk_23c8.UnloadPaletteFile();
     data_020bd52c.func_02062904();
     data_020bd52c.func_020629b8();
     data_020b874c.mUnk_126a = 0;
@@ -98,7 +98,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
 void CMultiPlayDeokisisCheckScene::ReleaseResource() {
     mUnk_10.func_02017d5c();
     data_020b4da4.func_0201da34();
-    mUnk_2398->func_02009094();
+    mUnk_2398->UnloadAll();
     func_v23();
 }
 

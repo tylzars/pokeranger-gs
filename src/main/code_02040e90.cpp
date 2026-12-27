@@ -70,25 +70,25 @@ s32 CFieldUpperMap::func_v3(s32 a1, s32 a2, s32 a3) {
     v1 = mUnk_a4;
     switch (v1) {
         case 0:
-            mUnk_04.mUnk_00 = a2 | (a1 * 0x4);
-            mUnk_04.func_0200a8b8(&mUnk_04.mUnk_04, 0x234d, 0);
+            mUnk_04.mBg = a2 | (a1 * 0x4);
+            mUnk_04.LoadFile(&mUnk_04.mCharFile, 0x234d, 0);
             mUnk_a4 = 1;
         case 1:
-            if (!isDone02040ff8(mUnk_04.mUnk_04.mUnk_14)) {
+            if (!isDone02040ff8(mUnk_04.mCharFile.mUnk_14)) {
                 break;
             }
-            mUnk_04.func_0200a8b8(&mUnk_04.mUnk_3c, 0x234c, 0);
+            mUnk_04.LoadFile(&mUnk_04.mPaletteFile, 0x234c, 0);
             mUnk_a4 = 2;
         case 2:
-            if (!isDone02040ff8(mUnk_04.mUnk_3c.mUnk_14)) {
+            if (!isDone02040ff8(mUnk_04.mPaletteFile.mUnk_14)) {
                 break;
             }
             DC_StoreAll();
             mUnk_94 = a3;
-            mUnk_04.func_0200a910(0, 0, 0);
-            mUnk_04.func_0200aa00(0, a3 * 0x20, 0x80);
-            mUnk_04.func_0200a8e0();
-            mUnk_04.func_0200a900();
+            mUnk_04.UploadChars(0, 0, 0);
+            mUnk_04.UploadPalette(0, a3 * 0x20, 0x80);
+            mUnk_04.UnloadCharFile();
+            mUnk_04.UnloadPaletteFile();
             mUnk_a4 = 3;
             func_020417fc(mUnk_a8, mUnk_ac);
             mUnk_a0 = -1;
@@ -102,24 +102,24 @@ void CFieldUpperMap::func_v8(s32 a1) {
     if (a1 == mUnk_a0) {
         return;
     }
-    mUnk_04.func_0200a8b8(&mUnk_04.mUnk_20, a1, mUnk_cc);
+    mUnk_04.LoadFile(&mUnk_04.mScreenFile, a1, mUnk_cc);
     mUnk_a0 = a1;
 }
 
 s32 CFieldUpperMap::func_v9() {
     s32 v1;
 
-    v1 = mUnk_04.mUnk_20.mUnk_14 == 5;
+    v1 = mUnk_04.mScreenFile.mUnk_14 == 5;
     if (v1 == 0) {
         return 0;
     }
-    mUnk_5c = mUnk_04.mUnk_20.func_0200d52c();
+    mUnk_5c = mUnk_04.mScreenFile.func_0200d52c();
     mUnk_98 = 0;
     return 1;
 }
 
 void CFieldUpperMap::func_v4() {
-    mUnk_04.func_0200a8f0();
+    mUnk_04.UnloadScreenFile();
     if (mUnk_9c == 0) {
         return;
     }
@@ -328,7 +328,7 @@ void CFieldUpperMap::func_02041454(s32 a1, s32 a2, s32 a3, s32 a4) {
             }
             v23 = func_02041734(mUnk_9c, v19, v15 + v5, v18, mUnk_c4);
             v24 = func_020417a4(0, v20, v15 + v5, v7, v3);
-            NNS_GfdRegisterNewVramTransferTask(func_02009400(mUnk_04.mUnk_00, 1), (u32) v24, v23, v21 << 1);
+            NNS_GfdRegisterNewVramTransferTask(GetBgVramTransferType(mUnk_04.mBg, 1), (u32) v24, v23, v21 << 1);
             v16 -= v21;
             v17 += v21;
         }
@@ -405,7 +405,7 @@ void CFieldUpperMap::func_020417fc(s32 a1, s32 a2) {
 void *CFieldUpperMap::func_02041830() {
     s32 v1;
 
-    v1 = mUnk_04.mUnk_00;
+    v1 = mUnk_04.mBg;
     switch (v1) {
         case 0:
             return G2_GetBG0ScrPtr();
@@ -429,5 +429,5 @@ void *CFieldUpperMap::func_02041830() {
 }
 
 void CFieldUpperMap::func_020418ac() {
-    func_020097c4(mUnk_04.mUnk_00, mUnk_8c - mUnk_b0, mUnk_90 - mUnk_b4);
+    SetBgOffset(mUnk_04.mBg, mUnk_8c - mUnk_b0, mUnk_90 - mUnk_b4);
 }

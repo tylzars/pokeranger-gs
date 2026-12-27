@@ -128,6 +128,6 @@ void InsertPokemonNameText(struct TextPrinter *printer) {
     printer->mText++;
     printer->mText++;
     printer->mReturnText = printer->mText;
-    printer->mText = (u8 *) data_020aa770.func_0200918c(0x100010c, messageIndex);
+    printer->mText = (u8 *) gMessageFiles.GetMessage(0x100010c, messageIndex);
     printer->mIsInserting = TRUE;
 }

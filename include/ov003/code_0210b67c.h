@@ -206,7 +206,7 @@ struct Unkov003_0210baec {
     void func_ov003_0210be38(s32 a1, s32 a2);
 
     /* 00 */ struct Unkov003_02122cd8 *mUnk_00;
-    /* 04 */ struct Unk0200a910 mUnk_04;
+    /* 04 */ struct BgFiles mUnk_04;
     /* 5c */ struct Unkov003_02102004 mUnk_5c;
     /* bc */ s32 mUnk_bc;
     /* c0 */ s32 mUnk_c0;

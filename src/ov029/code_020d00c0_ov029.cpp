@@ -228,23 +228,23 @@ void CMultiPlayToFieldScene::LoadResource() {
         mUnk_68 = 1;
         return;
     }
-    mUnk_10.func_0200a894();
-    mUnk_10.mUnk_00 = 4;
-    mUnk_10.func_0200a8b8(&mUnk_10.mUnk_04, 0xb72, NULL);
-    mUnk_10.func_0200a8b8(&mUnk_10.mUnk_20, 0xb71, NULL);
-    mUnk_10.func_0200a8b8(&mUnk_10.mUnk_3c, 0xb73, NULL);
+    mUnk_10.Unload();
+    mUnk_10.mBg = 4;
+    mUnk_10.LoadFile(&mUnk_10.mCharFile, 0xb72, NULL);
+    mUnk_10.LoadFile(&mUnk_10.mScreenFile, 0xb71, NULL);
+    mUnk_10.LoadFile(&mUnk_10.mPaletteFile, 0xb73, NULL);
     DC_StoreAll();
-    mUnk_10.func_0200a910(0, 0, 0);
-    mUnk_10.func_0200a988(0, 0, 0);
-    mUnk_10.func_0200aa00(0, 0, 0);
-    mUnk_10.func_0200a8e0();
-    mUnk_10.func_0200a8f0();
-    mUnk_10.func_0200a900();
+    mUnk_10.UploadChars(0, 0, 0);
+    mUnk_10.UploadScreenMap(0, 0, 0);
+    mUnk_10.UploadPalette(0, 0, 0);
+    mUnk_10.UnloadCharFile();
+    mUnk_10.UnloadScreenFile();
+    mUnk_10.UnloadPaletteFile();
     data_020b4da4.Init(1, 0, 1);
-    data_020aa770.func_0200910c(0x100010e);
-    data_020aa770.func_0200910c(0x10000eb);
+    gMessageFiles.FindOrLoad(0x100010e);
+    gMessageFiles.FindOrLoad(0x10000eb);
     data_020b617c.func_02021c8c();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     data_020bd32c.func_0205e43c(NULL, NULL);
     func_020227d8()->func_020228ec(0x80);
     data_020b61b0.func_020225a0(0);
@@ -255,10 +255,10 @@ void CMultiPlayToFieldScene::LoadResource() {
 }
 
 void CMultiPlayToFieldScene::InitGraphics() {
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(3);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.InitTexturePool(3);
+    gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
@@ -268,24 +268,24 @@ void CMultiPlayToFieldScene::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020aa7a0.func_02009db0();
-    func_020094f8(1, 1);
-    UnkStruct_02009e34 sp20;
-    Unk02009e6c sp4;
-    sp20.func_02009e64(4);
-    sp4.func_02009e6c_inline();
-    sp4.mUnk_00 = 2;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 7;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 0;
-    sp20.func_02009e6c(&sp4);
+    gDisplaySystem.EnableDisplays();
+    SetBgPriority(1, 1);
+    BgControl sp20;
+    BgControlParams sp4;
+    sp20.SetBg(4);
+    sp4.SetControl_inline();
+    sp4.mKind = BG_KIND_TEXT;
+    sp4.mSizeCode = 2;
+    sp4.mScreenBase = 7;
+    sp4.mCharBase = 0;
+    sp4.mColorMode = 0;
+    sp20.SetControl(&sp4);
     GXS_SetVisiblePlane(0x1);
 }
 
 void CMultiPlayToFieldScene::ReleaseResource() {
     data_020b4da4.func_0201da34();
-    data_020aa770.func_02009094();
+    gMessageFiles.UnloadAll();
 }
 
 s32 CMultiPlayToFieldScene::func_v2() {

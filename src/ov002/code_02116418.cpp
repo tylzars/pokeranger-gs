@@ -119,10 +119,10 @@ CReleaseScene::~CReleaseScene() {}
 
 void CReleaseScene::InitGraphics() {
     gBinaryFileLoadManage->SetAsync(0, "ReleaseScene.cpp", 0x63, __FUNCTION__);
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 3, 1);
-    data_020aa7a0.func_02009dd0(7);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.InitTexturePool(7);
+    gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForBG(8);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x600;
     GX_SetBankForOBJ(0x10);
@@ -136,7 +136,7 @@ void CReleaseScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     gRenderer.Init();
     data_020b4da4.Init(1, 1, 1);
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     func_0205f6dc(&mUnk_23ec);
 }
 
@@ -157,7 +157,7 @@ void CReleaseScene::LoadResource() {
     mUnk_18 = 0;
     mUnk_10 = 0;
     mUnk_14 = 0;
-    data_020aa770.func_0200910c(0x10000e3);
+    gMessageFiles.FindOrLoad(0x10000e3);
     for (s32 v1 = 0; v1 < 8; v1++) {
         mUnk_24[v1] = 0;
         mUnk_44[v1] = 0;
@@ -201,7 +201,7 @@ void CReleaseScene::ReleaseResource() {
     data_020b4da4.func_0201da34();
     mUnk_64.func_02017d5c();
     func_02060010(&mUnk_23ec);
-    data_020aa770.func_02009094();
+    gMessageFiles.UnloadAll();
     data_020bd31c->func_02058584();
     func_02057ad0();
 }

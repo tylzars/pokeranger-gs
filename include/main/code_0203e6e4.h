@@ -34,15 +34,15 @@ class CSignMemoContext;
 
 class CActor;
 struct Unk01ff8050B;
-struct Unk02009064;
-struct Unk0200a910;
+struct LoadedMessageFile;
+struct BgFiles;
 struct CG2DCell;
 class CRenderer;
 struct Camera;
 struct Unk02010668;
 struct Unk0201620cY;
 struct Unk02016538;
-struct UnkStruct_0200ab40;
+struct ObjFiles;
 struct Unk02046dac;
 struct Unk020474cc;
 struct Unk02062474;
@@ -178,7 +178,7 @@ public:
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0200a910 mUnk_18;
+    /* 18 */ struct BgFiles mUnk_18;
 };
 
 class CFieldMenuSuspendScene : public CScene {
@@ -257,7 +257,7 @@ public:
     /* 240c */ s32 mUnk_240c;
     /* 2410 */ s32 mUnk_2410;
     /* 2414 */ u8 pad_2414[0x4];
-    /* 2418 */ struct Unk0200a910 mUnk_2418;
+    /* 2418 */ struct BgFiles mUnk_2418;
     /* 2470 */ s32 mUnk_2470;
     /* 2474 */ class COBJText *mUnk_2474;
     /* 2478 */ s32 mUnk_2478;
@@ -392,7 +392,7 @@ public:
     virtual void func_v24();
 
     /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ struct Unk0200a910 mUnk_23c8;
+    /* 23c8 */ struct BgFiles mUnk_23c8;
 };
 
 class CMultiPlayModeSelectScene : public CMultiPlayMenuScene {
@@ -562,7 +562,7 @@ public:
     /* 242c */ struct Camera mUnk_242c;
     /* 2440 */ CActorDataManage mUnk_2440;
     /* 2478 */ CActor *mUnk_2478[4];
-    /* 2488 */ struct UnkStruct_0200ab40 *mUnk_2488;
+    /* 2488 */ struct ObjFiles *mUnk_2488;
     /* 248c */ s32 mUnk_248c;
 };
 
@@ -591,7 +591,7 @@ public:
     s32 func_ov026_020de3b4();
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ class UnkStruct_020aa770 *mUnk_08;
+    /* 08 */ class MessageFiles *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -599,8 +599,8 @@ public:
     /* 1c */ struct Unkov026_020de35cX mUnk_1c;
     /* 5c */ struct Unk020031ac mUnk_5c;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ struct UnkStruct_0200ab40 *mUnk_68[9];
-    /* 8c */ struct UnkStruct_0200ab40 *mUnk_8c[9];
+    /* 68 */ struct ObjFiles *mUnk_68[9];
+    /* 8c */ struct ObjFiles *mUnk_8c[9];
     /* b0 */ s32 mUnk_b0;
     /* b4 */ s32 mUnk_b4;
 };
@@ -634,7 +634,7 @@ public:
 
     /* 04 */ class CMultiPlayMenuScene *mUnk_04;
     /* 08 */ class UnkStruct_02016094 *mUnk_08;
-    /* 0c */ class UnkStruct_020aa770 *mUnk_0c;
+    /* 0c */ class MessageFiles *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ class CDoubleDigitCounter *mUnk_18;
@@ -808,13 +808,13 @@ public:
     void func_ov026_020e2d6c(struct Unkov026_020de35cX a1);
 
     /* 004 */ UnkStruct_02016094 *mUnk_04;
-    /* 008 */ class UnkStruct_020aa770 *mUnk_08;
+    /* 008 */ class MessageFiles *mUnk_08;
     /* 00c */ struct Unk0201b440 mUnk_0c;
     /* 020 */ struct Unkov026_020de35cX mUnk_20;
     /* 060 */ s32 mUnk_60[3];
     /* 06c */ s32 mUnk_6c;
-    /* 070 */ struct UnkStruct_0200ab40 *mUnk_70[8];
-    /* 090 */ struct UnkStruct_0200ab40 *mUnk_90[8];
+    /* 070 */ struct ObjFiles *mUnk_70[8];
+    /* 090 */ struct ObjFiles *mUnk_90[8];
     /* 0b0 */ s32 mUnk_b0;
     /* 0b4 */ s32 mUnk_b4;
 };
@@ -879,8 +879,8 @@ public:
     /* 2588 */ s32 mUnk_2588;
     /* 258c */ s32 mUnk_258c;
     /* 2590 */ s32 mUnk_2590;
-    /* 2594 */ struct UnkStruct_0200ab40 *mUnk_2594[8];
-    /* 25b4 */ struct UnkStruct_0200ab40 *mUnk_25b4[8];
+    /* 2594 */ struct ObjFiles *mUnk_2594[8];
+    /* 25b4 */ struct ObjFiles *mUnk_25b4[8];
     /* 25d4 */ s32 mUnk_25d4[30];
     /* 264c */ s32 mUnk_264c;
 };
@@ -1126,7 +1126,7 @@ public:
     virtual s32 func_v13();
 
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk0200a910 mUnk_14;
+    /* 14 */ struct BgFiles mUnk_14;
 };
 
 class CDictionaryScene : public CScene {
@@ -1175,7 +1175,7 @@ public:
     /* 2530 */ s32 mUnk_2530;
     /* 2534 */ s32 mUnk_2534;
     /* 2538 */ s32 mUnk_2538;
-    /* 253c */ struct Unk0200a910 mUnk_253c;
+    /* 253c */ struct BgFiles mUnk_253c;
     /* 2594 */ s32 mUnk_2594;
     /* 2598 */ s32 mUnk_2598;
     /* 259c */ s32 mUnk_259c;
@@ -1289,7 +1289,7 @@ public:
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24;
     /* 0028 */ UnkStruct_02016094 mUnk_28;
-    /* 23b0 */ struct Unk0200a910 mUnk_23b0;
+    /* 23b0 */ struct BgFiles mUnk_23b0;
 };
 
 class CWaterScene : public CScene {
@@ -1394,7 +1394,7 @@ public:
     virtual void ReleaseResource();
     virtual s32 func_v13();
 
-    /* 10 */ struct Unk0200a910 mUnk_10;
+    /* 10 */ struct BgFiles mUnk_10;
     /* 68 */ s32 mUnk_68;
 };
 
@@ -1440,7 +1440,7 @@ public:
     /* 4230 */ u8 mUnk_4230[3];
     /* 4233 */ u8 pad_4233[0x1];
     /* 4234 */ s32 mUnk_4234;
-    /* 4238 */ struct Unk0200a910 mUnk_4238;
+    /* 4238 */ struct BgFiles mUnk_4238;
 };
 
 extern class CRenderer gRenderer;

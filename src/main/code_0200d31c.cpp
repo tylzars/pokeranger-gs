@@ -63,16 +63,16 @@ BOOL CNCLRFile::UnpackPaletteData(NNSG2dPaletteData **outData) {
     return TRUE;
 }
 
-CNCLRFile::CNCLRFile() : mUnk_18(NULL) {}
+CNCLRFile::CNCLRFile() : mPaletteData(NULL) {}
 
 CNCLRFile::~CNCLRFile() {}
 
 s32 CNCLRFile::OnLoad() {
     DC_StoreRange(mUnk_0c, mUnk_04);
-    if (((CNCLRFile *) mUnk_0c)->UnpackPaletteData(&mUnk_18) != 0) {
+    if (((CNCLRFile *) mUnk_0c)->UnpackPaletteData(&mPaletteData) != 0) {
         return 1;
     }
-    mUnk_18 = NULL;
+    mPaletteData = NULL;
     Unload();
     return 0;
 }
@@ -80,13 +80,13 @@ s32 CNCLRFile::OnLoad() {
 u8 *CNCLRFile::GetRawData() {
     NNSG2dPaletteData *data;
 
-    data = mUnk_18;
+    data = mPaletteData;
     return data ? (u8 *) data->mRawData : NULL;
 }
 
 s32 CNCLRFile::GetDataSize() {
     NNSG2dPaletteData *data;
 
-    data = mUnk_18;
+    data = mPaletteData;
     return data ? data->mSzByte : 0;
 }

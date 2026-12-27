@@ -82,45 +82,45 @@ void CCommuFieldUpperNormal::func_v1() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    UnkStruct_02009e34 sp1c;
-    struct Unk02009e6c sp0;
+    BgControl sp1c;
+    struct BgControlParams sp0;
 
-    sp1c.func_02009e64(4);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 7;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(5);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 3;
-    sp0.mUnk_08 = 12;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(6);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 14;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(7);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 15;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    sp1c.SetBg(4);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 7;
+    sp0.mCharBase = 0;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(5);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 3;
+    sp0.mScreenBase = 12;
+    sp0.mCharBase = 0;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(6);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 14;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(7);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 15;
+    sp0.mCharBase = 0;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1f);
     OS_WaitVBlankIntr();
 }
@@ -136,15 +136,15 @@ void CCommuFieldUpperNormal::func_v11() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
-static inline BOOL func_0204c5f8_inline3(UnkStruct_0200ab40 *a) {
-    return a->mUnk_1c.mUnk_14 == 5;
+static inline BOOL func_0204c5f8_inline3(ObjFiles *a) {
+    return a->mPaletteFile.mUnk_14 == 5;
 }
 
 s32 CCommuFieldUpperNormal::func_v5() {
     s32 b;
     CMenuButton *d;
     class UnkStruct_02016094 *e;
-    UnkStruct_0200ab40 *g;
+    ObjFiles *g;
     CCommuDataManager *f;
 
     switch (mUnk_304) {
@@ -167,12 +167,12 @@ s32 CCommuFieldUpperNormal::func_v5() {
         case 1: {
             s32 a = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            mUnk_128[4] = (s32) data_020aa770.func_0200910c(0x1000112);
+            mUnk_128[4] = (s32) gMessageFiles.FindOrLoad(0x1000112);
             mUnk_304 = 2;
             gHeaps.SetCurrent(a);
         }
         case 2: {
-            if (((Unk02009064 *) mUnk_128[4])->func_0200937c() == 0) {
+            if (((LoadedMessageFile *) mUnk_128[4])->TryFinishLoad() == 0) {
                 break;
             }
             mUnk_304 = 3;
@@ -181,9 +181,9 @@ s32 CCommuFieldUpperNormal::func_v5() {
             mUnk_29c->func_0201620c(1, 0);
             mUnk_29c->func_02018354(1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
             gHeaps.SetCurrent(a);
-            g = new UnkStruct_0200ab40;
+            g = new ObjFiles;
             mUnk_180 = g;
-            func_0200b0dc(&mUnk_180->mUnk_1c, 0xac8);
+            LoadBinaryFile(&mUnk_180->mPaletteFile, 0xac8);
         }
         case 3: {
             if (mUnk_29c->func_0201849c() == 0) {
@@ -209,9 +209,9 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (!func_0204c5f8_inline3(g)) {
                 break;
             }
-            DC_FlushRange(g->mUnk_1c.GetRawData(), g->mUnk_1c.GetDataSize());
-            MIi_CpuCopy16(mUnk_180->mUnk_1c.GetRawData(), mUnk_184, 0x100);
-            mUnk_180->func_0200abec();
+            DC_FlushRange(g->mPaletteFile.GetRawData(), g->mPaletteFile.GetDataSize());
+            MIi_CpuCopy16(mUnk_180->mPaletteFile.GetRawData(), mUnk_184, 0x100);
+            mUnk_180->UnloadPaletteFile();
             if (mUnk_180) {
                 delete mUnk_180;
                 mUnk_180 = 0;
@@ -230,24 +230,24 @@ s32 CCommuFieldUpperNormal::func_v5() {
                     mUnk_170[i] = 0;
                     mUnk_1c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7d78[i * 2]);
                     mUnk_2c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7d78[i * 2 + 1]);
-                    mUnk_1c[i]->mUnk_34.mUnk_80 = 2;
-                    mUnk_2c[i]->mUnk_34.mUnk_80 = 2;
+                    mUnk_1c[i]->mUnk_34.mPriority = 2;
+                    mUnk_2c[i]->mUnk_34.mPriority = 2;
                     mUnk_29c->func_02016704(1, data_020a7d38[i], i, 0x1000115, -1, -1);
                     mUnk_3c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7d08[i]);
-                    mUnk_3c[i]->mUnk_34.mUnk_80 = 2;
+                    mUnk_3c[i]->mUnk_34.mPriority = 2;
                     mUnk_3c[i]->mUnk_04 = 0;
                     mUnk_15c[i] = -2;
                 }
                 for (i = 0; i < 9; i++) {
                     mUnk_3c[i + 4] = (CMenuButton *) c->func_0201a5f8(data_020a7d98[i]);
-                    mUnk_3c[i + 4]->mUnk_34.mUnk_80 = 2;
+                    mUnk_3c[i + 4]->mUnk_34.mPriority = 2;
                 }
                 for (i = 0; i < 3; i++) {
                     mUnk_29c->func_02016d6c(1, i + 43, 0);
                 }
                 for (s32 i = 0; i < 8; i++) {
                     d = (CMenuButton *) c->func_0201a5f8(i + 46);
-                    d->mUnk_34.mUnk_80 = 2;
+                    d->mUnk_34.mPriority = 2;
                     d->mUnk_04 = 0;
                 }
                 for (s32 i = 0; i < 4; i++) {
@@ -311,7 +311,7 @@ CFieldPlayer *CFieldContext::func_v11(s32 a1) {
 }
 
 void CCommuFieldUpperNormal::func_v6() {
-    data_020aa770.func_020091b0(0x1000112);
+    gMessageFiles.Unload(0x1000112);
     if (mUnk_2f8) {
         mUnk_2f8->func_v4();
     }
@@ -466,7 +466,7 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
     }
     if (a1 > 0 && v2 >= 0) {
         struct Unk020b8878 *v8 = &data_020b874c.mUnk_12c[(u8) a2];
-        mUnk_0c[a1]->mUnk_34.mUnk_7c = v2;
+        mUnk_0c[a1]->mUnk_34.mPaletteNumber = v2;
         s32 v9 = v8->mUnk_0a;
         if (v9 != mUnk_170[a1]) {
             mUnk_170[a1] = v9;
@@ -821,21 +821,21 @@ s32 CCommuFieldUpperNormal::func_0204dc60() {
     }
     mUnk_29c->func_02016f68(1, 0x3a, mUnk_f0[4], 0);
     mUnk_29c->func_02016fb8(1, 0x3a, 1);
-    mUnk_f0[5] = (struct UnkStruct_0200ab40 *) mUnk_29c->func_02017120(1, 0x3a);
+    mUnk_f0[5] = (struct ObjFiles *) mUnk_29c->func_02017120(1, 0x3a);
     return 1;
 }
 
 void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     s32 v1;
     CCommuDataManager *v3;
-    UnkStruct_0200ab40 *v6;
+    ObjFiles *v6;
     s32 v7;
     s32 v8;
     s32 v9;
     s32 v10;
     struct Unk0205f25c *v11;
     s32 v12;
-    UnkStruct_0200ab40 *v13;
+    ObjFiles *v13;
     s32 v14;
     s32 v15;
     s32 v16;
@@ -861,7 +861,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
         v9 = (v5 << 2) + 0xe4b;
         v10 = (v5 << 2) + 0xe4c;
         if (v6) {
-            v6->func_0200abb8();
+            v6->Unload();
         }
         mUnk_f0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
         mUnk_128[a1] = v5;
@@ -882,7 +882,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     v17 = (v12 << 2) + 0xe7c;
     v18 = (a1 + 9 << 4) + 0x101;
     if (v13) {
-        v13->func_0200abb8();
+        v13->Unload();
     }
     mUnk_e0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 2, v14 + 0xe00, v15, v16, v17, v18);
     mUnk_118[a1] = v12;

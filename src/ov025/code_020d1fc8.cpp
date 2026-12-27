@@ -144,18 +144,18 @@ void Unkov025_020d1fc8::func_ov025_020d2168() {
 
 void Unkov025_020d1fc8::func_ov025_020d21f8(s32 a1, s32 a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
-    struct Unk0200d52cZ *v2;
+    struct ScreenMapData *v2;
     s32 v3;
     s32 t5;
 
-    struct Unk0200a910 b0;
+    struct BgFiles b0;
     v1 = a2;
-    b0.func_0200a8b8(&b0.mUnk_04, v1, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, v1 + 1, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, v1 + 2, 0);
+    b0.LoadFile(&b0.mCharFile, v1, 0);
+    b0.LoadFile(&b0.mPaletteFile, v1 + 1, 0);
+    b0.LoadFile(&b0.mScreenFile, v1 + 2, 0);
     DC_StoreAll();
-    v2 = b0.mUnk_20.mUnk_18;
-    v1 = !v2->mUnk_04 ? 0 : 1;
+    v2 = b0.mScreenFile.mScreenData;
+    v1 = !v2->mColorMode ? 0 : 1;
     v3 = func_ov025_020d24b4(data_ov025_020d2634, v2->mUnk_00, v2->mUnk_02);
     switch (a1) {
         case 1:
@@ -173,19 +173,19 @@ void Unkov025_020d1fc8::func_ov025_020d21f8(s32 a1, s32 a2, s32 a3) {
                             (mUnk_b0 << 2);
             break;
     }
-    mUnk_b0 = mUnk_b0 + (b0.mUnk_04.GetDataSize() + 0x3fff >> 0xe);
+    mUnk_b0 = mUnk_b0 + (b0.mCharFile.GetDataSize() + 0x3fff >> 0xe);
     a1 &= 3;
-    b0.mUnk_00 = a1 | (a3 << 2);
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
+    b0.mBg = a1 | (a3 << 2);
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
     if (v1 == 1 && GetBgExtPlttVramBanks() != 0) {
-        func_0200aab8((struct Unk0200aa80 *) &b0, 0, 0);
+        UploadBgFilesExtPalette((struct BgFilesView *) &b0, 0, 0);
     } else {
-        b0.func_0200aa00(0, 0, 0);
+        b0.UploadPalette(0, 0, 0);
     }
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
     t5 = GX_GetVisiblePlane() | (1 << a1);
     GX_SetVisiblePlane(t5);
 }

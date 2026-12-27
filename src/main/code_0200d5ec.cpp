@@ -102,12 +102,12 @@ void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     EnableDtcm();
     data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
     gHeaps.SetCurrent(0);
-    data_020aa7a0.func_0200998c();
+    gDisplaySystem.Init();
     gIrqControl.Init();
     gIrqControl.SetVBlankHandler(func_0200de38);
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     OS_WaitVBlankIntr();
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     gScreenOamBuffers->Init(0);
     gScreenOamBuffers[1].Init(1);
     gTouchInput.Init(1);
@@ -131,7 +131,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     gFonts.LoadFont(2, 0x1000114);
     gPaletteFiles.LoadPaletteFile(0, 0x1000116);
     gPaletteFiles.LoadPaletteFile(1, 0x1000117);
-    data_020aa770.func_02009080();
+    gMessageFiles.Init();
     data_020bd2ac.func_0204efcc(-1);
     func_020227d8()->func_02022848();
     gHeaps.SetCurrent(2);
@@ -270,7 +270,7 @@ void CGameSystem::func_0200dc70() {
     data_020b61b0.func_020224d8();
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
-        NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
+        NNS_GfdInitVramTransferManager(gDisplaySystem.mVramTransferTasks, 0xc0);
         gScreenOamBuffers->Upload();
         gScreenOamBuffers[1].Upload();
     }
@@ -309,7 +309,7 @@ s32 CGameSystem::func_0200de98() {
 void func_0200dec4(void) {
     while (TRUE) {
         NNS_GfdDoVramTransfer();
-        NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
+        NNS_GfdInitVramTransferManager(gDisplaySystem.mVramTransferTasks, 0xc0);
         gScreenOamBuffers->Upload();
         gScreenOamBuffers[1].Upload();
         OS_SleepThread(0);

@@ -47,9 +47,9 @@ void CCaptureUpperNormalScreen::func_ov003_020d74a0(s32 a1) {
     struct Unkov003_0211ad9c *v1;
     s32 v5;
     s32 v6;
-    class UnkStruct_020aa770 *gp;
+    class MessageFiles *gp;
 
-    gp = &data_020aa770;
+    gp = &gMessageFiles;
 
     v4 = mUnk_24c0[a1];
     v2 = mUnk_24d0[a1];
@@ -66,8 +66,8 @@ void CCaptureUpperNormalScreen::func_ov003_020d74a0(s32 a1) {
             mUnk_08.func_02016fb8(1, v1->mUnk_00[v5], 1);
         }
         mUnk_08.func_02016750(1, v1->mUnk_0c[3],
-                              (gp->func_0200918c(0x100010c, (data_020bd37c.func_0205f25c(mUnk_24c0[a1]))->mUnk_2e)),
-                              0x20, 1, 1, 1, 1);
+                              (gp->GetMessage(0x100010c, (data_020bd37c.func_0205f25c(mUnk_24c0[a1]))->mUnk_2e)), 0x20,
+                              1, 1, 1, 1);
         v3[a1].mUnk_00 = 1;
         return;
     }

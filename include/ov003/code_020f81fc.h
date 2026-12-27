@@ -37,7 +37,7 @@ struct Unkov003_020f8eacT {
     struct CG2DCell *func_ov003_020f9294(s32 a1);
     void func_ov003_020f92a4(s32 a1, s32 a2);
     s32 func_ov003_020f9330();
-    /* 000 */ UnkStruct_0200ab40 mUnk_00;
+    /* 000 */ ObjFiles mUnk_00;
     /* 078 */ CG2DCell mUnk_78[3];
     /* 210 */ COBJText mUnk_210;
     /* 258 */ u8 mUnk_258;

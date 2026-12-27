@@ -11,7 +11,7 @@
 #include "main/code_0200ab40.h"
 
 class CDemoContext;
-struct Unk0200a910;
+struct BgFiles;
 class CDemoGameTitleState;
 struct Unkov028_020db9d8;
 
@@ -42,10 +42,10 @@ struct Unkov028_020db9d8 {
     void func_ov028_020dc33c();
 
     /* 000 */ s32 mUnk_00;
-    /* 004 */ UnkStruct_0200ab40 mUnk_04[2];
+    /* 004 */ ObjFiles mUnk_04[2];
     /* 0f4 */ struct Unkov028_020db960 mUnk_f4[2];
     /* 21c */ struct Unkov028_020dbef0B mUnk_21c[3];
-    /* 234 */ struct Unk0200a910 mUnk_234;
+    /* 234 */ struct BgFiles mUnk_234;
     /* 28c */ s32 mUnk_28c;
 };
 

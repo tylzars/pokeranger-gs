@@ -124,18 +124,18 @@ void CSkyMenuState::func_ov003_02108424() {
     v1 = &menu->mUnk_b0;
     v1->InitBoxes(1);
     menu->mUnk_b0.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
-    menu->mUnk_300.mUnk_00 = 3;
-    menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_04, 0x2519, 0);
-    menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_3c, 0x251a, 0);
-    menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_20, 0x251b, 0);
-    func_0200b0dc(&menu->mUnk_100[0].mUnk_54, 0xa02);
-    func_0200b0dc(&menu->mUnk_100[0].mUnk_38, 0xa01);
-    func_0200b0dc(&menu->mUnk_100[0].mUnk_00, 0xa03);
-    func_0200b0dc(&menu->mUnk_100[0].mUnk_1c, 0xa04);
-    ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[1].mUnk_54, 0x252d);
-    func_0200b0dc(&menu->mUnk_100[1].mUnk_38, 0x252e);
-    func_0200b0dc(&menu->mUnk_100[1].mUnk_00, 0x252f);
-    func_0200b0dc(&menu->mUnk_100[1].mUnk_1c, 0x2530);
+    menu->mUnk_300.mBg = 3;
+    menu->mUnk_300.LoadFile(&menu->mUnk_300.mCharFile, 0x2519, 0);
+    menu->mUnk_300.LoadFile(&menu->mUnk_300.mPaletteFile, 0x251a, 0);
+    menu->mUnk_300.LoadFile(&menu->mUnk_300.mScreenFile, 0x251b, 0);
+    LoadBinaryFile(&menu->mUnk_100[0].mAnimFile, 0xa02);
+    LoadBinaryFile(&menu->mUnk_100[0].mCellFile, 0xa01);
+    LoadBinaryFile(&menu->mUnk_100[0].mCharFile, 0xa03);
+    LoadBinaryFile(&menu->mUnk_100[0].mPaletteFile, 0xa04);
+    ((void (*)(void *, u16)) LoadBinaryFile)(&menu->mUnk_100[1].mAnimFile, 0x252d);
+    LoadBinaryFile(&menu->mUnk_100[1].mCellFile, 0x252e);
+    LoadBinaryFile(&menu->mUnk_100[1].mCharFile, 0x252f);
+    LoadBinaryFile(&menu->mUnk_100[1].mPaletteFile, 0x2530);
 }
 
 static inline BOOL func_ov003_02108580_inline(s32 a0) {
@@ -143,59 +143,59 @@ static inline BOOL func_ov003_02108580_inline(s32 a0) {
 }
 
 s32 CSkyMenuState::func_ov003_02108580() {
-    class UnkStruct_020aa770 *d;
+    class MessageFiles *d;
     struct UnkS32x4 *a;
     s32 b;
     s32 c;
 
-    if (!func_ov003_02108580_inline(mUnk_300.mUnk_04.mUnk_14)) {
+    if (!func_ov003_02108580_inline(mUnk_300.mCharFile.mUnk_14)) {
         return 0;
     }
-    if (!func_ov003_02108580_inline(mUnk_300.mUnk_20.mUnk_14)) {
+    if (!func_ov003_02108580_inline(mUnk_300.mScreenFile.mUnk_14)) {
         return 0;
     }
-    if (!func_ov003_02108580_inline(mUnk_300.mUnk_3c.mUnk_14)) {
+    if (!func_ov003_02108580_inline(mUnk_300.mPaletteFile.mUnk_14)) {
         return 0;
     }
     for (s32 i = 0; i < 2; i++) {
-        if (!func_ov003_02108580_inline(mUnk_100[i].mUnk_00.mUnk_14)) {
+        if (!func_ov003_02108580_inline(mUnk_100[i].mCharFile.mUnk_14)) {
             return 0;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mUnk_1c.mUnk_14)) {
+        if (!func_ov003_02108580_inline(mUnk_100[i].mPaletteFile.mUnk_14)) {
             return 0;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mUnk_38.mUnk_14)) {
+        if (!func_ov003_02108580_inline(mUnk_100[i].mCellFile.mUnk_14)) {
             return 0;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mUnk_54.mUnk_14)) {
+        if (!func_ov003_02108580_inline(mUnk_100[i].mAnimFile.mUnk_14)) {
             return 0;
         }
     }
     DC_StoreAll();
     func_ov003_0210945c();
-    mUnk_300.func_0200a910(0, 0, 0);
-    mUnk_300.func_0200aa00(0x140, 0x140, 0x60);
-    mUnk_300.func_0200a988(0, 0, 0);
-    mUnk_300.func_0200a8e0();
-    mUnk_300.func_0200a900();
-    d = &data_020aa770;
+    mUnk_300.UploadChars(0, 0, 0);
+    mUnk_300.UploadPalette(0x140, 0x140, 0x60);
+    mUnk_300.UploadScreenMap(0, 0, 0);
+    mUnk_300.UnloadCharFile();
+    mUnk_300.UnloadPaletteFile();
+    d = &gMessageFiles;
     a = mUnk_10;
     for (s32 i = 0; i < mUnk_0c; i++) {
-        mUnk_b0.PrintText(0, 0, i * 16 + 1, 1, d->func_0200918c(0x100010a, a[i].mUnk_04), 0);
+        mUnk_b0.PrintText(0, 0, i * 16 + 1, 1, d->GetMessage(0x100010a, a[i].mUnk_04), 0);
     }
     b = 0x2000;
     c = 0x100;
-    b += mUnk_100[0].func_0200ac1c(0, 0, b, 0);
-    c += mUnk_100[0].func_0200aca8(0, 0, c, 0x20);
-    mUnk_100[0].func_0200abe0();
-    mUnk_100[0].func_0200abec();
-    mUnk_100[1].func_0200ac1c(0, 0, b, 0);
-    mUnk_100[1].func_0200aca8(0, 0, c, 0x20);
-    mUnk_100[1].func_0200abe0();
-    mUnk_100[1].func_0200abec();
-    mUnk_1f0[0].mUnk_00 = &mUnk_100[0];
+    b += mUnk_100[0].UploadChars(0, 0, b, 0);
+    c += mUnk_100[0].UploadPalette(0, 0, c, 0x20);
+    mUnk_100[0].UnloadCharFile();
+    mUnk_100[0].UnloadPaletteFile();
+    mUnk_100[1].UploadChars(0, 0, b, 0);
+    mUnk_100[1].UploadPalette(0, 0, c, 0x20);
+    mUnk_100[1].UnloadCharFile();
+    mUnk_100[1].UnloadPaletteFile();
+    mUnk_1f0[0].mFiles = &mUnk_100[0];
     mUnk_1f0[0].SetAnimation(0, 0x1000, 0);
-    mUnk_1f0[1].mUnk_00 = &mUnk_100[1];
+    mUnk_1f0[1].mFiles = &mUnk_100[1];
     mUnk_1f0[1].SetAnimation(0, 0x1000, 0);
     return 1;
 }
@@ -225,7 +225,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
             switch (func_ov003_02109000()) {
                 case 1:
                     mUnk_b0.PrintText(0, 0, mUnk_fc * 16 + 1, 5,
-                                      data_020aa770.func_0200918c(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
+                                      gMessageFiles.GetMessage(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
                     mUnk_978 = 20;
                     mUnk_04 = 7;
                     break;
@@ -288,7 +288,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
                     mUnk_04 = 4;
                 } else {
                     mUnk_b0.PrintText(0, 0, mUnk_fc * 16 + 1, 1,
-                                      data_020aa770.func_0200918c(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
+                                      gMessageFiles.GetMessage(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
                     mUnk_968 = 0;
                     mUnk_04 = 9;
                 }
@@ -305,7 +305,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
         return;
     }
     for (s32 i = 0; i < 2; i++) {
-        mUnk_1f0[i].func_0200b2c0();
+        mUnk_1f0[i].AdvanceAnimation();
     }
 }
 
@@ -324,10 +324,10 @@ void CSkyMenuState::func_v5(CSkyContext *a1) {
     GX_SetVisibleWnd(0);
     GX_SetVisiblePlane(func_ov003_02108c90_inline() & ~8);
     mUnk_b0.Release();
-    mUnk_300.func_0200a8f0();
+    mUnk_300.UnloadScreenFile();
     for (s32 i = 0; i < 2; i++) {
-        mUnk_100[i].func_0200abfc();
-        mUnk_100[i].func_0200ac0c();
+        mUnk_100[i].UnloadCellFile();
+        mUnk_100[i].UnloadAnimFile();
     }
 }
 
@@ -540,7 +540,7 @@ s32 CSkyMenuState::func_ov003_021092d0(s32 a1, s32 a2, s32 a3) {
 }
 
 void CSkyMenuState::func_ov003_0210945c() {
-    u16 *screen = mUnk_300.mUnk_20.func_0200d52c();
+    u16 *screen = mUnk_300.mScreenFile.func_0200d52c();
     s32 i;
 
     for (i = 0; i < mUnk_0c; i++) {
@@ -555,5 +555,5 @@ void CSkyMenuState::func_ov003_0210945c() {
     for (s32 y = mUnk_0c * 2 + 3; y < 0x18; y++) {
         MIi_CpuCopy16(screen, &screen[y * 32], 0x40);
     }
-    DC_FlushRange(screen, mUnk_300.mUnk_20.func_0200d540());
+    DC_FlushRange(screen, mUnk_300.mScreenFile.func_0200d540());
 }

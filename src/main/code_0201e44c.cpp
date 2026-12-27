@@ -52,7 +52,7 @@ void UnkStruct_0201e44c::func_0201e4f0() {
     v2 = &mUnk_1f0[0];
     v3 = 0;
     do {
-        v2->func_0200b2c0();
+        v2->AdvanceAnimation();
         v3++;
         v2++;
     } while (v3 < 0x10);
@@ -101,13 +101,13 @@ void UnkStruct_0201e44c::func_0201e5cc(s32 a1) {
 
 void UnkStruct_0201e44c::func_0201e620() {
     s32 v2;
-    struct UnkStruct_0200ab40 *v1;
+    struct ObjFiles *v1;
 
     v1 = &mUnk_10[0];
     v2 = 0;
     do {
-        v1->func_0200abfc();
-        v1->func_0200ac0c();
+        v1->UnloadCellFile();
+        v1->UnloadAnimFile();
         v2++;
         v1++;
     } while (v2 < 4);
@@ -120,18 +120,18 @@ void UnkStruct_0201e44c::func_0201e65c() {
     mUnk_08 = 1;
     mUnk_0c = 0;
     v1 = gBinaryFileLoadManage->mIsAsync;
-    func_0200b0dc(&mUnk_10[0], 0x1000171);
-    func_0200b0dc(&mUnk_10[0].mUnk_1c, 0x1000172);
-    func_0200b0dc(&mUnk_10[0].mUnk_38, 0x1000173);
-    func_0200b0dc(&mUnk_10[0].mUnk_54, 0x1000174);
-    func_0200b0dc(&mUnk_10[1], (mUnk_00 << 2) + 0x1000181);
-    func_0200b0dc(&mUnk_10[1].mUnk_1c, (mUnk_00 << 2) + 0x1000182);
-    func_0200b0dc(&mUnk_10[1].mUnk_38, (mUnk_00 << 2) + 0x1000183);
-    func_0200b0dc(&mUnk_10[1].mUnk_54, (mUnk_00 << 2) + 0x1000184);
-    func_0200b0dc(&mUnk_10[2], 0x24d2);
-    func_0200b0dc(&mUnk_10[2].mUnk_1c, 0x24d3);
-    func_0200b0dc(&mUnk_10[2].mUnk_38, 0x24d4);
-    func_0200b0dc(&mUnk_10[2].mUnk_54, 0x24d5);
+    LoadBinaryFile(&mUnk_10[0], 0x1000171);
+    LoadBinaryFile(&mUnk_10[0].mPaletteFile, 0x1000172);
+    LoadBinaryFile(&mUnk_10[0].mCellFile, 0x1000173);
+    LoadBinaryFile(&mUnk_10[0].mAnimFile, 0x1000174);
+    LoadBinaryFile(&mUnk_10[1], (mUnk_00 << 2) + 0x1000181);
+    LoadBinaryFile(&mUnk_10[1].mPaletteFile, (mUnk_00 << 2) + 0x1000182);
+    LoadBinaryFile(&mUnk_10[1].mCellFile, (mUnk_00 << 2) + 0x1000183);
+    LoadBinaryFile(&mUnk_10[1].mAnimFile, (mUnk_00 << 2) + 0x1000184);
+    LoadBinaryFile(&mUnk_10[2], 0x24d2);
+    LoadBinaryFile(&mUnk_10[2].mPaletteFile, 0x24d3);
+    LoadBinaryFile(&mUnk_10[2].mCellFile, 0x24d4);
+    LoadBinaryFile(&mUnk_10[2].mAnimFile, 0x24d5);
     if (v1 != 0) {
         mUnk_af0 = 0;
         return;
@@ -147,31 +147,31 @@ void UnkStruct_0201e44c::func_0201e788() {
     mUnk_0c = 0;
     v1 = gBinaryFileLoadManage->mIsAsync;
     if (mUnk_00 == 0x16) {
-        func_0200b0dc(&mUnk_10[0], 0x1000175);
-        func_0200b0dc(&mUnk_10[0].mUnk_1c, 0x1000176);
-        func_0200b0dc(&mUnk_10[0].mUnk_38, 0x1000177);
-        func_0200b0dc(&mUnk_10[0].mUnk_54, 0x1000178);
-        func_0200b0dc(&mUnk_10[1], 0x24d6);
-        func_0200b0dc(&mUnk_10[1].mUnk_1c, 0x24d7);
-        func_0200b0dc(&mUnk_10[1].mUnk_38, 0x24d8);
-        func_0200b0dc(&mUnk_10[1].mUnk_54, 0x24d9);
-        func_0200b0dc(&mUnk_10[2], 0x24da);
-        func_0200b0dc(&mUnk_10[2].mUnk_1c, 0x24db);
-        func_0200b0dc(&mUnk_10[2].mUnk_38, 0x24dc);
-        func_0200b0dc(&mUnk_10[2].mUnk_54, 0x24dd);
+        LoadBinaryFile(&mUnk_10[0], 0x1000175);
+        LoadBinaryFile(&mUnk_10[0].mPaletteFile, 0x1000176);
+        LoadBinaryFile(&mUnk_10[0].mCellFile, 0x1000177);
+        LoadBinaryFile(&mUnk_10[0].mAnimFile, 0x1000178);
+        LoadBinaryFile(&mUnk_10[1], 0x24d6);
+        LoadBinaryFile(&mUnk_10[1].mPaletteFile, 0x24d7);
+        LoadBinaryFile(&mUnk_10[1].mCellFile, 0x24d8);
+        LoadBinaryFile(&mUnk_10[1].mAnimFile, 0x24d9);
+        LoadBinaryFile(&mUnk_10[2], 0x24da);
+        LoadBinaryFile(&mUnk_10[2].mPaletteFile, 0x24db);
+        LoadBinaryFile(&mUnk_10[2].mCellFile, 0x24dc);
+        LoadBinaryFile(&mUnk_10[2].mAnimFile, 0x24dd);
     } else {
-        func_0200b0dc(&mUnk_10[0], 0x1000179);
-        func_0200b0dc(&mUnk_10[0].mUnk_1c, 0x100017a);
-        func_0200b0dc(&mUnk_10[0].mUnk_38, 0x100017b);
-        func_0200b0dc(&mUnk_10[0].mUnk_54, 0x100017c);
-        func_0200b0dc(&mUnk_10[1], 0x24de);
-        func_0200b0dc(&mUnk_10[1].mUnk_1c, 0x24df);
-        func_0200b0dc(&mUnk_10[1].mUnk_38, 0x24e0);
-        func_0200b0dc(&mUnk_10[1].mUnk_54, 0x24e1);
-        func_0200b0dc(&mUnk_10[2], 0x24e2);
-        func_0200b0dc(&mUnk_10[2].mUnk_1c, 0x24e3);
-        func_0200b0dc(&mUnk_10[2].mUnk_38, 0x24e4);
-        func_0200b0dc(&mUnk_10[2].mUnk_54, 0x24e5);
+        LoadBinaryFile(&mUnk_10[0], 0x1000179);
+        LoadBinaryFile(&mUnk_10[0].mPaletteFile, 0x100017a);
+        LoadBinaryFile(&mUnk_10[0].mCellFile, 0x100017b);
+        LoadBinaryFile(&mUnk_10[0].mAnimFile, 0x100017c);
+        LoadBinaryFile(&mUnk_10[1], 0x24de);
+        LoadBinaryFile(&mUnk_10[1].mPaletteFile, 0x24df);
+        LoadBinaryFile(&mUnk_10[1].mCellFile, 0x24e0);
+        LoadBinaryFile(&mUnk_10[1].mAnimFile, 0x24e1);
+        LoadBinaryFile(&mUnk_10[2], 0x24e2);
+        LoadBinaryFile(&mUnk_10[2].mPaletteFile, 0x24e3);
+        LoadBinaryFile(&mUnk_10[2].mCellFile, 0x24e4);
+        LoadBinaryFile(&mUnk_10[2].mAnimFile, 0x24e5);
     }
     if (v1 != 0) {
         mUnk_af0 = 0;
@@ -199,10 +199,10 @@ void UnkStruct_0201e44c::func_0201e9a8() {
     mUnk_08 = 1;
     mUnk_0c = 0;
     v1 = gBinaryFileLoadManage->mIsAsync;
-    func_0200b0dc(&mUnk_10[0], 0x100017d);
-    func_0200b0dc(&mUnk_10[0].mUnk_1c, 0x100017e);
-    func_0200b0dc(&mUnk_10[0].mUnk_38, 0x100017f);
-    func_0200b0dc(&mUnk_10[0].mUnk_54, 0x1000180);
+    LoadBinaryFile(&mUnk_10[0], 0x100017d);
+    LoadBinaryFile(&mUnk_10[0].mPaletteFile, 0x100017e);
+    LoadBinaryFile(&mUnk_10[0].mCellFile, 0x100017f);
+    LoadBinaryFile(&mUnk_10[0].mAnimFile, 0x1000180);
     if (v1 != 0) {
         mUnk_af0 = 0;
         return;
@@ -213,12 +213,12 @@ void UnkStruct_0201e44c::func_0201e9a8() {
 
 void UnkStruct_0201e44c::func_0201ea34() {
     s32 v9;
-    struct UnkStruct_0200ab40 *v8;
+    struct ObjFiles *v8;
     struct UnkStruct_0201e44c *v7;
     s32 v1;
     s32 v2;
     s32 v3;
-    struct UnkStruct_0200ab40 *v4;
+    struct ObjFiles *v4;
     s32 v6;
     s32 v10;
     struct CG2DCell *v11;
@@ -228,22 +228,22 @@ void UnkStruct_0201e44c::func_0201ea34() {
     v2 = 0;
     v4 = &mUnk_10[0];
     for (v3 = 0; v3 < 3; v3++) {
-        v1 += v4->func_0200ac1c(0, 0, v1, 0);
-        v2 += v4->func_0200aca8(0, 0, v2, 0x60);
+        v1 += v4->UploadChars(0, 0, v1, 0);
+        v2 += v4->UploadPalette(0, 0, v2, 0x60);
         v4++;
     }
-    struct UnkStruct_0200ab40 *v5 = &mUnk_10[0];
+    struct ObjFiles *v5 = &mUnk_10[0];
     v6 = 0;
     do {
-        v5->func_0200abe0();
-        v5->func_0200abec();
+        v5->UnloadCharFile();
+        v5->UnloadPaletteFile();
         v6++;
         v5++;
     } while (v6 < 3);
     for (v9 = 0; v9 < 3; v9++) {
-        mUnk_1f0[v9].mUnk_00 = &mUnk_10[v9];
+        mUnk_1f0[v9].mFiles = &mUnk_10[v9];
     }
-    mUnk_1f0[3].mUnk_00 = &mUnk_10[2];
+    mUnk_1f0[3].mFiles = &mUnk_10[2];
     mUnk_a70[0].mUnk_00 = 0x108000;
     mUnk_a70[0].mUnk_04 = 0x8000;
     mUnk_a70[1].mUnk_00 = -0x100000;
@@ -268,45 +268,45 @@ void UnkStruct_0201e44c::func_0201eb90() {
     s32 v1;
     s32 v2;
     s32 v3;
-    UnkStruct_0200ab40 *v4;
+    ObjFiles *v4;
     s32 v5;
-    UnkStruct_0200ab40 *v6;
-    UnkStruct_0200ab40 *v7;
-    struct UnkStruct_0200ab40 *v8;
-    struct UnkStruct_0200ab40 *v9;
+    ObjFiles *v6;
+    ObjFiles *v7;
+    struct ObjFiles *v8;
+    struct ObjFiles *v9;
 
     DC_StoreAll();
     v1 = 0;
     v2 = 0;
     v4 = &mUnk_10[0];
     for (v3 = 0; v3 < 3; v3++) {
-        v1 += v4->func_0200ac1c(0, 0, v1, 0);
-        v2 += v4->func_0200aca8(0, 0, v2, 0x60);
+        v1 += v4->UploadChars(0, 0, v1, 0);
+        v2 += v4->UploadPalette(0, 0, v2, 0x60);
         v4++;
     }
     v5 = 0;
     v6 = &mUnk_10[0];
     do {
-        v6->func_0200abe0();
-        v6->func_0200abec();
+        v6->UnloadCharFile();
+        v6->UnloadPaletteFile();
         v5++;
         v6++;
     } while (v5 < 3);
     v7 = &mUnk_10[0];
-    mUnk_1f0[0].mUnk_00 = v7;
-    mUnk_1f0[1].mUnk_00 = v7;
+    mUnk_1f0[0].mFiles = v7;
+    mUnk_1f0[1].mFiles = v7;
     v8 = &mUnk_10[1];
-    mUnk_1f0[2].mUnk_00 = v8;
-    mUnk_1f0[3].mUnk_00 = v8;
+    mUnk_1f0[2].mFiles = v8;
+    mUnk_1f0[3].mFiles = v8;
     v9 = &mUnk_10[2];
-    mUnk_1f0[4].mUnk_00 = v9;
-    mUnk_1f0[5].mUnk_00 = v9;
-    mUnk_1f0[6].mUnk_00 = v9;
-    mUnk_1f0[7].mUnk_00 = v9;
-    mUnk_1f0[8].mUnk_00 = v9;
-    mUnk_1f0[9].mUnk_00 = v9;
-    mUnk_1f0[10].mUnk_00 = v9;
-    mUnk_1f0[11].mUnk_00 = v9;
+    mUnk_1f0[4].mFiles = v9;
+    mUnk_1f0[5].mFiles = v9;
+    mUnk_1f0[6].mFiles = v9;
+    mUnk_1f0[7].mFiles = v9;
+    mUnk_1f0[8].mFiles = v9;
+    mUnk_1f0[9].mFiles = v9;
+    mUnk_1f0[10].mFiles = v9;
+    mUnk_1f0[11].mFiles = v9;
     mUnk_a70[0].mUnk_00 = 0x81000;
     mUnk_a70[0].mUnk_04 = 0x2c000;
     mUnk_a70[1].mUnk_00 = 0x181000;
@@ -343,10 +343,10 @@ void UnkStruct_0201e44c::func_0201eb90() {
     mUnk_1f0[9].SetAnimation(2, 0x1000, 0);
     mUnk_1f0[10].SetAnimation(2, 0x1000, 0);
     mUnk_1f0[11].SetAnimation(2, 0x1000, 0);
-    mUnk_1f0[0].mUnk_70 = 0x1000;
-    mUnk_1f0[0].mUnk_74 = 0x1000;
-    mUnk_1f0[1].mUnk_70 = 0x1400;
-    mUnk_1f0[1].mUnk_74 = 0x1400;
+    mUnk_1f0[0].mScaleX = 0x1000;
+    mUnk_1f0[0].mScaleY = 0x1000;
+    mUnk_1f0[1].mScaleX = 0x1400;
+    mUnk_1f0[1].mScaleY = 0x1400;
     mUnk_1f0[0].ClearCell();
     mUnk_1f0[2].ClearCell();
     mUnk_1f0[3].ClearCell();
@@ -366,16 +366,16 @@ void UnkStruct_0201e44c::func_0201eb90() {
 void func_0201ee9c(void) {}
 
 void UnkStruct_0201e44c::func_0201eea0() {
-    struct UnkStruct_0200ab40 *v1;
+    struct ObjFiles *v1;
 
     DC_StoreAll();
-    mUnk_10[0].func_0200ac1c(0, 0, 0, 0);
-    mUnk_10[0].func_0200aca8(0, 0, 0, 0x40);
-    mUnk_10[0].func_0200abe0();
-    mUnk_10[0].func_0200abec();
+    mUnk_10[0].UploadChars(0, 0, 0, 0);
+    mUnk_10[0].UploadPalette(0, 0, 0, 0x40);
+    mUnk_10[0].UnloadCharFile();
+    mUnk_10[0].UnloadPaletteFile();
     v1 = &mUnk_10[0];
-    mUnk_1f0[0].mUnk_00 = v1;
-    mUnk_1f0[1].mUnk_00 = v1;
+    mUnk_1f0[0].mFiles = v1;
+    mUnk_1f0[1].mFiles = v1;
     mUnk_a70[0].mUnk_00 = 0x80000;
     mUnk_a70[0].mUnk_04 = -0x40000;
     mUnk_a70[1].mUnk_00 = 0x80000;

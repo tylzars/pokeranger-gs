@@ -94,10 +94,10 @@ void CCommuWaitingRoom::InitGraphics() {
     CCommuDataManager *v1;
 
     InitRandom();
-    data_020aa7a0.func_02009bb0(0);
+    gDisplaySystem.ResetDisplayPartial(0);
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(0xb);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.InitTexturePool(0xb);
+    gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForBG(0x20);
     GX_SetBankForOBJ(0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
@@ -106,12 +106,12 @@ void CCommuWaitingRoom::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    func_020094f8(0, 3);
-    func_020094f8(1, 2);
-    func_020094f8(2, 1);
-    func_020094f8(3, 0);
+    SetBgPriority(0, 3);
+    SetBgPriority(1, 2);
+    SetBgPriority(2, 1);
+    SetBgPriority(3, 0);
     GX_SetVisiblePlane(3);
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     v1 = data_020b99f8;

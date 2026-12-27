@@ -13,4 +13,3 @@ struct Unkov027_020e6cf8X {
     /* 004 */ UnkStruct_ov027_020e3984 *mUnk_04;
     /* 008 */ UnkStruct_ov027_020e3984 *mUnk_08;
 };
-

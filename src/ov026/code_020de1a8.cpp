@@ -85,7 +85,7 @@ CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
     mUnk_b4 = 0;
     MI_CpuFill8(mUnk_68, 0, 0x24);
     MI_CpuFill8(mUnk_8c, 0, 0x24);
-    mUnk_08 = &data_020aa770;
+    mUnk_08 = &gMessageFiles;
 }
 
 CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
@@ -95,8 +95,8 @@ CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
 void CMultiPlayCaptureInfo::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) {
     mUnk_04 = a1;
     mUnk_5c.mUnk_00 = a2;
-    mUnk_08->func_0200910c(0x100010c);
-    mUnk_08->func_0200910c(0x10000f6);
+    mUnk_08->FindOrLoad(0x100010c);
+    mUnk_08->FindOrLoad(0x10000f6);
     mUnk_04->func_02018354(1, 0x1387, 0x1500, 0x800, 0, 1, 0);
     func_ov026_020de3d0();
     func_ov026_020de3ec();
@@ -173,7 +173,7 @@ s32 CMultiPlayCaptureInfo::func_ov026_020de4c0() {
 }
 
 void CMultiPlayCaptureInfo::func_ov026_020de60c() {
-    mUnk_04->func_02016750(1, 1, mUnk_08->func_0200918c(0x10000f6, 5), 0x38, 4, 3, 1, 0);
+    mUnk_04->func_02016750(1, 1, mUnk_08->GetMessage(0x10000f6, 5), 0x38, 4, 3, 1, 0);
 }
 
 void CMultiPlayCaptureInfo::func_ov026_020de66c() {
@@ -194,8 +194,8 @@ void CMultiPlayCaptureInfo::func_ov026_020de66c() {
     mUnk_04->func_02019218(1, mUnk_68[0], v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1);
     v4 = v2->mUnk_32 << 2;
     mUnk_04->func_02019218(1, mUnk_8c[0], v4 + 0xe02, v4 + 0xe01, v4 + 0xe03, v4 + 0xe04, -2);
-    mUnk_04->func_02016750(1, 3, mUnk_08->func_0200918c(0x100010c, v2->mUnk_2e), 3, 1, 1, 0, 1);
-    mUnk_04->func_02016750(1, 0xc, mUnk_08->func_0200918c(0x10000f6, 0x12), 9, 1, 1, 0, 0);
+    mUnk_04->func_02016750(1, 3, mUnk_08->GetMessage(0x100010c, v2->mUnk_2e), 3, 1, 1, 0, 1);
+    mUnk_04->func_02016750(1, 0xc, mUnk_08->GetMessage(0x10000f6, 0x12), 9, 1, 1, 0, 0);
     v5 = data_020bd32c.func_0205dff8(v1);
     mUnk_04->func_02016d6c(1, 0x27, v5 == 0);
     v6 = mUnk_64;
@@ -240,7 +240,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
                 mUnk_04->func_02019218(1, mUnk_68[v3], v10 + 0xe7a, v10 + 0xe79, v10 + 0xe7b, v10 + 0xe7c, 1);
                 v11 = v9->mUnk_32 << 2;
                 mUnk_04->func_02019218(1, mUnk_8c[v3], v11 + 0xe02, v11 + 0xe01, v11 + 0xe03, v11 + 0xe04, -2);
-                mUnk_04->func_02016750(1, v3 + 3, mUnk_08->func_0200918c(0x100010c, v9->mUnk_2e), 3, 1, 1, 0, 1);
+                mUnk_04->func_02016750(1, v3 + 3, mUnk_08->GetMessage(0x100010c, v9->mUnk_2e), 3, 1, 1, 0, 1);
                 mUnk_04->func_02016750(1, v3 + 0xc, data_020b99f8->func_020445fc(v6), 9, 1, 1, 0, 0);
                 v12 = data_020bd32c.func_0205dff8(v8);
                 mUnk_04->func_02016d6c(1, v3 + 0x27, v12 == 0);
@@ -293,7 +293,7 @@ void CMultiPlayCaptureInfo::func_ov026_020dec38(s32 a1, s32 a2) {
     mUnk_b0 = a2;
     if (a1 != 0) {
         mUnk_04->func_02016d6c(1, 0, 1);
-        mUnk_04->func_02016750(1, 2, mUnk_08->func_0200918c(0x10000f6, a2 != 0 ? 6 : 7), 0x38, mUnk_b4 + 3, 1, 1, 0);
+        mUnk_04->func_02016750(1, 2, mUnk_08->GetMessage(0x10000f6, a2 != 0 ? 6 : 7), 0x38, mUnk_b4 + 3, 1, 1, 0);
         return;
     }
     mUnk_04->func_02016d6c(1, 0, 0);

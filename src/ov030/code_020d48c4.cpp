@@ -162,29 +162,29 @@ void CSignMemoRegisterState::func_v3() {
 void CSignMemoRegisterState::func_ov030_020d4cf4() {
     s32 v1;
 
-    struct Unk0200a910 b0;
+    struct BgFiles b0;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
-    b0.mUnk_00 = 1;
-    b0.func_0200a8b8(&b0.mUnk_04, 0x2599, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0x259a, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0x259b, 0);
+    b0.mBg = 1;
+    b0.LoadFile(&b0.mCharFile, 0x2599, 0);
+    b0.LoadFile(&b0.mPaletteFile, 0x259a, 0);
+    b0.LoadFile(&b0.mScreenFile, 0x259b, 0);
     DC_StoreAll();
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x84;
-    b0.mUnk_00 = 5;
+    b0.mBg = 5;
     v1 = data_ov030_020d5ed0.func_ov030_020d0a00((*&data_ov030_020d5e30).mUnk_9c);
     if (v1 > 0) {
-        b0.func_0200a8b8(&b0.mUnk_04, v1, 0);
-        b0.func_0200a8b8(&b0.mUnk_3c, v1 + 1, 0);
-        b0.func_0200a8b8(&b0.mUnk_20, v1 + 2, 0);
+        b0.LoadFile(&b0.mCharFile, v1, 0);
+        b0.LoadFile(&b0.mPaletteFile, v1 + 1, 0);
+        b0.LoadFile(&b0.mScreenFile, v1 + 2, 0);
         DC_StoreAll();
-        b0.func_0200a910(0, 0, 0);
-        b0.func_0200a988(0, 0, 0);
-        b0.func_0200aa00(0, 0, 0);
+        b0.UploadChars(0, 0, 0);
+        b0.UploadScreenMap(0, 0, 0);
+        b0.UploadPalette(0, 0, 0);
     }
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
 }

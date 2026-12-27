@@ -85,10 +85,10 @@ CFieldScene::~CFieldScene() {}
 
 void CFieldScene::InitGraphics() {
     InitRandom();
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(0xf);
-    data_020aa7a0.func_02009de4(0x40);
+    gDisplaySystem.InitTexturePool(0xf);
+    gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
@@ -98,10 +98,10 @@ void CFieldScene::InitGraphics() {
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020aa7a0.func_02009db0();
-    func_020094f8(0, 3);
-    func_020094f8(1, 2);
-    func_020094f8(3, 0);
+    gDisplaySystem.EnableDisplays();
+    SetBgPriority(0, 3);
+    SetBgPriority(1, 2);
+    SetBgPriority(3, 0);
 }
 
 static inline BOOL func_ov002_020d1cec_inline6(s32 a) {
@@ -124,18 +124,18 @@ void CFieldScene::LoadResource() {
           func_ov000_020d0460((void (*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) *
          0x3a1;
     gBinaryFileLoadManage->SetAsync(0, "FieldScene.cpp", 233, __FUNCTION__);
-    data_020aa770.func_0200910c(0x100010e);
-    data_020aa770.func_0200910c(0x100010a);
+    gMessageFiles.FindOrLoad(0x100010e);
+    gMessageFiles.FindOrLoad(0x100010a);
     a -= (~(u32) func_ov002_020d3778 ==
           func_ov000_020d0514((void (*)(void)) func_ov002_020d1b80, (void (*)(void)) func_ov002_020d3778, 0)) *
          0x40d9a;
-    data_020aa770.func_0200910c(0x10000e4);
-    data_020aa770.func_0200910c(0x1000106);
+    gMessageFiles.FindOrLoad(0x10000e4);
+    gMessageFiles.FindOrLoad(0x1000106);
     a += (~(u32) func_ov002_020d3758 ==
           func_ov000_020d0550((void (*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) *
          0xf43;
-    data_020aa770.func_0200910c(0x1000109);
-    data_020aa770.func_0200910c(0x100003d);
+    gMessageFiles.FindOrLoad(0x1000109);
+    gMessageFiles.FindOrLoad(0x100003d);
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     data_020bd444.func_0205f40c();
     data_020bd444.func_0205f41c(0x9b5);
@@ -401,7 +401,7 @@ void CFieldScene::ReleaseResource() {
         data_020b617c.func_02021c30(0x14);
     }
     data_020b4da4.func_0201da34();
-    data_020aa770.func_02009094();
+    gMessageFiles.UnloadAll();
     func_ov002_020d3fac();
     data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
     data_020bd444.func_0205f410();

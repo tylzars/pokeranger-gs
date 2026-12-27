@@ -86,27 +86,27 @@ CFieldUpperSingle::~CFieldUpperSingle() {}
 void CFieldUpperSingle::func_v2() {}
 
 void CFieldUpperSingle::func_v3() {
-    UnkStruct_02009e34 b28;
-    struct Unk02009e6c b0;
+    BgControl b28;
+    struct BgControlParams b0;
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    b28.func_02009e64(7);
-    b0.mUnk_08 = 0xc;
-    b0.mUnk_14 = 0;
-    b0.mUnk_18 = 0;
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 0xc;
-    b0.mUnk_0c = 0;
-    b0.mUnk_10 = 0;
-    b28.func_02009e6c(&b0);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    b28.SetBg(7);
+    b0.mScreenBase = 0xc;
+    b0.mExtPlttSlot = 0;
+    b0.mAreaOver = 0;
+    b0.mKind = BG_KIND_TEXT;
+    b0.mSizeCode = 2;
+    b0.mScreenBase = 0xc;
+    b0.mCharBase = 0;
+    b0.mColorMode = 0;
+    b28.SetControl(&b0);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x18);
 }
 

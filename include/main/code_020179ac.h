@@ -258,7 +258,7 @@ public:
     s32 func_02062540();
 
     /* 0010 */ UnkStruct_02016094 mUnk_10;
-    /* 2398 */ class UnkStruct_020aa770 *mUnk_2398;
+    /* 2398 */ class MessageFiles *mUnk_2398;
     /* 239c */ UnkStruct_020b617c *mUnk_239c;
     /* 23a0 */ s32 mUnk_23a0;
     /* 23a4 */ s32 mUnk_23a4;
@@ -282,7 +282,7 @@ public:
     /* 23c4 */ s32 mUnk_23c4;
 };
 
-struct UnkStruct_0200ab40;
+struct ObjFiles;
 
 struct CMultiPlayPartnerInfo {
     CMultiPlayPartnerInfo();
@@ -301,13 +301,13 @@ struct CMultiPlayPartnerInfo {
     void func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4);
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ class UnkStruct_020aa770 *mUnk_08;
-    /* 0c */ struct UnkStruct_0200ab40 *mUnk_0c;
-    /* 10 */ struct UnkStruct_0200ab40 *mUnk_10;
-    /* 14 */ struct UnkStruct_0200ab40 *mUnk_14;
-    /* 18 */ struct UnkStruct_0200ab40 *mUnk_18;
-    /* 1c */ struct UnkStruct_0200ab40 *mUnk_1c;
-    /* 20 */ struct UnkStruct_0200ab40 *mUnk_20;
+    /* 08 */ class MessageFiles *mUnk_08;
+    /* 0c */ struct ObjFiles *mUnk_0c;
+    /* 10 */ struct ObjFiles *mUnk_10;
+    /* 14 */ struct ObjFiles *mUnk_14;
+    /* 18 */ struct ObjFiles *mUnk_18;
+    /* 1c */ struct ObjFiles *mUnk_1c;
+    /* 20 */ struct ObjFiles *mUnk_20;
     /* 24 */ class CSingleDigitCounter *mUnk_24[3];
     /* 30 */ class CTripleDigitCounter *mUnk_30;
     /* 34 */ class CTripleDigitCounter *mUnk_34;
@@ -415,7 +415,7 @@ public:
     /* 249c */ s32 mUnk_249c;
     /* 24a0 */ s32 mUnk_24a0;
     /* 24a4 */ s32 mUnk_24a4;
-    /* 24a8 */ UnkStruct_0200ab40 *mUnk_24a8;
+    /* 24a8 */ ObjFiles *mUnk_24a8;
     /* 24ac */ s32 mUnk_24ac;
     /* 24b0 */ s32 mUnk_24b0;
 };
@@ -427,7 +427,7 @@ struct UnkStruct_0201b0f0 {
     void func_0201b19c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     s32 func_0201b328();
 
-    /* 000 */ struct Unk0200a910 mUnk_00[4];
+    /* 000 */ struct BgFiles mUnk_00[4];
     /* 160 */ s32 mUnk_160[4];
     /* 170 */ s32 mUnk_170;
     /* 174 */ s32 mUnk_174;

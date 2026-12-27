@@ -62,10 +62,10 @@ CPlayerSelectScene::~CPlayerSelectScene() {}
 
 void CPlayerSelectScene::InitGraphics() {
     InitRandom();
-    data_020aa7a0.func_02009aa0();
+    gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(3);
-    data_020aa7a0.func_02009de4(0x20);
+    gDisplaySystem.InitTexturePool(3);
+    gDisplaySystem.InitPalettePool(0x20);
     GX_SetBankForBG(8);
     GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
@@ -91,32 +91,32 @@ void CPlayerSelectScene::InitGraphics() {
 }
 
 void CPlayerSelectScene::LoadResource() {
-    struct Unk0200a910 b0;
+    struct BgFiles b0;
     gBinaryFileLoadManage->SetAsync(0, "PlayerSelectScene.cpp", 0x8f, __FUNCTION__);
-    b0.mUnk_00 = 2;
-    b0.func_0200a8b8(&b0.mUnk_04, 0x253c, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0x253e, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0x253d, 0);
+    b0.mBg = 2;
+    b0.LoadFile(&b0.mCharFile, 0x253c, 0);
+    b0.LoadFile(&b0.mScreenFile, 0x253e, 0);
+    b0.LoadFile(&b0.mPaletteFile, 0x253d, 0);
     DC_StoreAll();
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
-    b0.mUnk_00 = 5;
-    b0.func_0200a8b8(&b0.mUnk_04, 0xb72, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0xb71, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0xb73, 0);
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0, 0);
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
+    b0.mBg = 5;
+    b0.LoadFile(&b0.mCharFile, 0xb72, 0);
+    b0.LoadFile(&b0.mScreenFile, 0xb71, 0);
+    b0.LoadFile(&b0.mPaletteFile, 0xb73, 0);
     DC_StoreAll();
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0xc00;
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
-    data_020aa770.func_0200910c(0x10000e8);
+    b0.UploadChars(0, 0, 0);
+    b0.UploadScreenMap(0, 0, 0);
+    b0.UploadPalette(0, 0, 0);
+    b0.UnloadCharFile();
+    b0.UnloadScreenFile();
+    b0.UnloadPaletteFile();
+    gMessageFiles.FindOrLoad(0x10000e8);
     func_ov024_020d05a4();
     data_020b617c.func_02021968(0x33);
     data_020b617c.func_02021b1c(0x32, 0);
@@ -126,7 +126,7 @@ void CPlayerSelectScene::LoadResource() {
     data_020b61b0.func_020224f0(0, 0x1e, 1);
     data_020b61b0.func_020224f0(1, 0x1e, 1);
     gRenderer.SetCamera(0);
-    data_020aa7a0.func_02009db0();
+    gDisplaySystem.EnableDisplays();
 }
 
 void CPlayerSelectScene::func_ov024_020d05a4() {
@@ -179,7 +179,7 @@ const struct UnkS32x5 data_ov024_020d1118[9] = {
 void CPlayerSelectScene::ReleaseResource() {
     func_0206515c();
     mUnk_24.func_0200e588();
-    data_020aa770.func_020091b0(0x10000e8);
+    gMessageFiles.Unload(0x10000e8);
     data_020b4da4.func_0201da34();
 }
 

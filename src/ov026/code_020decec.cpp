@@ -80,7 +80,7 @@ CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
     mUnk_24 = 0;
     mUnk_80 = 0;
     MI_CpuFill8(&mUnk_38, 0, 0x48);
-    mUnk_0c = &data_020aa770;
+    mUnk_0c = &gMessageFiles;
 }
 
 CMultiPlayQuestExperience::~CMultiPlayQuestExperience() {
@@ -96,9 +96,9 @@ void CMultiPlayQuestExperience::func_ov026_020ded98(CMultiPlayMenuScene *a1, Unk
     mUnk_04 = a1;
     mUnk_08 = a2;
     mUnk_10 = a3;
-    mUnk_0c->func_0200910c(0x10000e9);
-    mUnk_0c->func_0200910c(0x10000f6);
-    mUnk_0c->func_0200910c(0x10000ef);
+    mUnk_0c->FindOrLoad(0x10000e9);
+    mUnk_0c->FindOrLoad(0x10000f6);
+    mUnk_0c->FindOrLoad(0x10000ef);
     mUnk_08->func_02018354(mUnk_10, 0x13b1, 0x3500, 0x400, 0, 1, 0);
     v1 = new CDoubleDigitCounter();
     mUnk_18 = v1;
@@ -248,8 +248,8 @@ void CMultiPlayQuestExperience::func_ov026_020df2e4() {
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df3c4() {
-    mUnk_08->func_02016750(mUnk_10, 4, mUnk_0c->func_0200918c(0x10000e9, 0x1f), 0x40, 0, 3, 1, 0);
-    mUnk_08->func_02016750(mUnk_10, 5, mUnk_0c->func_0200918c(0x10000e9, 0x20), 0, 0, 3, 0, 0);
+    mUnk_08->func_02016750(mUnk_10, 4, mUnk_0c->GetMessage(0x10000e9, 0x1f), 0x40, 0, 3, 1, 0);
+    mUnk_08->func_02016750(mUnk_10, 5, mUnk_0c->GetMessage(0x10000e9, 0x20), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df464() {
@@ -376,12 +376,12 @@ void CMultiPlayQuestExperience::func_ov026_020df740() {
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df794(s32 a1, s32 a2) {
-    UnkStruct_020aa770 *v1;
+    MessageFiles *v1;
     const char *v2;
 
     if (a1 != 0) {
         v1 = mUnk_0c;
-        v2 = a2 != 0 ? v1->func_0200918c(0x10000f6, 0x13) : v1->func_0200918c(0x10000ef, 0x1e);
+        v2 = a2 != 0 ? v1->GetMessage(0x10000f6, 0x13) : v1->GetMessage(0x10000ef, 0x1e);
         mUnk_08->func_02016d6c(mUnk_10, 0x28, 1);
         mUnk_08->func_02016750(mUnk_10, 0x29, v2, 0x38, 0, 1, 1, 0);
         return;
@@ -432,8 +432,8 @@ void CMultiPlayQuestExperience::func_ov026_020df91c(s32 a1, s32 a2, s32 a3) {
     mUnk_20->func_ov026_020d070c(a1);
     mUnk_24->func_ov026_020d070c(a1);
     if (a1 != 0) {
-        mUnk_08->func_02016750(mUnk_10, 6, mUnk_0c->func_0200918c(0x10000e9, 0x22), 0, 0, 3, 0, 0);
-        mUnk_08->func_02016750(mUnk_10, 7, mUnk_0c->func_0200918c(0x10000e9, 0x21), 0, 0, 3, 0, 0);
+        mUnk_08->func_02016750(mUnk_10, 6, mUnk_0c->GetMessage(0x10000e9, 0x22), 0, 0, 3, 0, 0);
+        mUnk_08->func_02016750(mUnk_10, 7, mUnk_0c->GetMessage(0x10000e9, 0x21), 0, 0, 3, 0, 0);
         mUnk_20->func_ov026_020d065c(a2, 1);
         mUnk_24->func_ov026_020d065c(a3, 1);
         return;

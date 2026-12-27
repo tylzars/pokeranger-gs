@@ -120,7 +120,7 @@ struct TexVramManagerWork;
 struct UnkStruct_020f8854;
 struct Unk02010668;
 
-struct Unk02009064;
+struct LoadedMessageFile;
 class CTextureVramBlock;
 class CFieldPartyNpc;
 struct Unk020d4140B;
@@ -954,7 +954,7 @@ public:
     /* 236c */ CTextureVramBlock **mUnk_236c;
     /* 2370 */ struct Unk0200bb78 **mUnk_2370;
     /* 2374 */ struct Unk0200bb78 **mUnk_2374;
-    /* 2378 */ struct Unk02009064 *mUnk_2378;
+    /* 2378 */ struct LoadedMessageFile *mUnk_2378;
 };
 
 inline CFieldContext::CFieldContext()

@@ -87,8 +87,8 @@ void func_ov003_020e69f0(void) {
     CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
     v1->Load(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
     v1->Load(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
-    data_ov003_0211e57c.mUnk_04 = (&gTexturePool)->CreateTexture(data_ov003_0211e5bc.mUnk_18, 0, 1);
-    data_ov003_0211e57c.mUnk_08 = gPalettePool.CreatePalette(data_ov003_0211e5a0.mUnk_18, 1);
+    data_ov003_0211e57c.mUnk_04 = (&gTexturePool)->CreateTexture(data_ov003_0211e5bc.mCharData, 0, 1);
+    data_ov003_0211e57c.mUnk_08 = gPalettePool.CreatePalette(data_ov003_0211e5a0.mPaletteData, 1);
     InitCommandList(&sp14, data_ov003_0211e5d8, 0x80);
     v2 = data_ov003_0211e57c.mUnk_04;
     func_ov003_020e69f0_inline(&sp14, v2->mFormat, 1, v2->mWidthCode, v2->mHeightCode, 0, 0, v2->mUnk_08,

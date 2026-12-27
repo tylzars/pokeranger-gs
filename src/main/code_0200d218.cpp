@@ -63,15 +63,15 @@ BOOL CNCGRFile::UnpackObjCharsFile(NNSG2dCharacterData **outData) {
     return TRUE;
 }
 
-CNCGRFile::CNCGRFile() : mUnk_18(NULL) {}
+CNCGRFile::CNCGRFile() : mCharData(NULL) {}
 
 CNCGRFile::~CNCGRFile() {}
 
 s32 CNCGRFile::OnLoad() {
-    if (((CNCGRFile *) mUnk_0c)->UnpackObjCharsFile(&mUnk_18) != 0) {
+    if (((CNCGRFile *) mUnk_0c)->UnpackObjCharsFile(&mCharData) != 0) {
         return 1;
     }
-    mUnk_18 = NULL;
+    mCharData = NULL;
     Unload();
     return 0;
 }
@@ -79,14 +79,14 @@ s32 CNCGRFile::OnLoad() {
 u8 *CNCGRFile::GetRawData() {
     NNSG2dCharacterData *data;
 
-    data = mUnk_18;
+    data = mCharData;
     return data ? (u8 *) data->mRawData : NULL;
 }
 
 s32 CNCGRFile::GetDataSize() {
     NNSG2dCharacterData *data;
 
-    data = mUnk_18;
+    data = mCharData;
     return data ? data->mSzByte : 0;
 }
 

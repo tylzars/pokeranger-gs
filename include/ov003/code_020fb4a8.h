@@ -32,13 +32,13 @@ public:
     virtual void func_v4(class CCaptureContext *a1);
     s32 ProcMain(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, struct Unkov003_020fb8a8B *a4);
 
-    /* 008 */ struct Unk02009064 *mUnk_08;
+    /* 008 */ struct LoadedMessageFile *mUnk_08;
     /* 00c */ struct Unkov003_020fb8a8C *mUnk_0c;
     /* 010 */ u8 mUnk_10;
     /* 011 */ u8 pad_11[0x3];
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18;
-    /* 01c */ UnkStruct_0200ab40 mUnk_1c;
+    /* 01c */ ObjFiles mUnk_1c;
     /* 094 */ CG2DCell mUnk_94;
     /* 11c */ COBJText *mUnk_11c;
 };

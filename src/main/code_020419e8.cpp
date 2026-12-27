@@ -42,8 +42,8 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     if (v5 == 0) {
         return v5;
     }
-    mUnk_44 = gTexturePool.CreateTexture(mUnk_0c.mUnk_18, 0, 1);
-    mUnk_48 = gPalettePool.CreatePalette(mUnk_28.mUnk_18, 1);
+    mUnk_44 = gTexturePool.CreateTexture(mUnk_0c.mCharData, 0, 1);
+    mUnk_48 = gPalettePool.CreatePalette(mUnk_28.mPaletteData, 1);
     func_02041b64();
     mUnk_12e = 3;
     return 3;
@@ -125,8 +125,8 @@ void CCaptureBG::func_02041d28() {
             if (!v3) {
                 return;
             }
-            mUnk_44 = gTexturePool.CreateTexture(mUnk_0c.mUnk_18, 0, 1);
-            mUnk_48 = gPalettePool.CreatePalette(mUnk_28.mUnk_18, 1);
+            mUnk_44 = gTexturePool.CreateTexture(mUnk_0c.mCharData, 0, 1);
+            mUnk_48 = gPalettePool.CreatePalette(mUnk_28.mPaletteData, 1);
             mUnk_12e = 2;
             return;
         case 2:

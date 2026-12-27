@@ -16,56 +16,65 @@
 #include "main/code_0200956c.h"
 #include "main/code_020096fc.h"
 
-void func_02009488(s32 a0) {
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | a0;
+void SetMainBg3Priority(s32 priority) {
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | priority;
 }
 
-void func_020094a4(s32 a0) {
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | a0;
+void SetMainBg2Priority(s32 priority) {
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | priority;
 }
 
-void func_020094c0(s32 a0) {
-    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | a0;
+void SetMainBg1Priority(s32 priority) {
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | priority;
 }
 
-void func_020094dc(s32 a0) {
-    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | a0;
+void SetMainBg0Priority(s32 priority) {
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | priority;
 }
 
-void func_020094f8(s32 a0, s32 a1) {
-    data_020a2144.mBgPriority[a0](a1);
+void SetBgPriority(s32 bgNumber, s32 priority) {
+    gScreenFuncs.mBgPriority[bgNumber](priority);
 }
 
-void func_02009514(s32 a0) {
-    if (a0 != 0) {
+void SetSubBg3Mosaic(s32 enabled) {
+    if (enabled != 0) {
         reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT | 0x40;
     } else {
         reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     }
 }
 
-void func_02009540(s32 a0) {
-    if (a0 != 0) {
+void SetSubBg2Mosaic(s32 enabled) {
+    if (enabled != 0) {
         reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
     } else {
         reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     }
 }
 
-struct Unk020a2144 data_020a2144 = {
+struct ScreenFuncTable gScreenFuncs = {
     {GX_LoadBGPltt, GXS_LoadBGPltt},
-    {func_020097f8, func_020097e4},
+    {SetMainBgMosaicSize, SetSubBgMosaicSize},
     {GX_LoadOBJPltt, GXS_LoadOBJPltt},
-    {func_02009820, func_0200980c},
-    {func_0200967c, func_02009674},
+    {SetMainObjMosaicSize, SetSubObjMosaicSize},
+    {GetMainObjCharPtr, GetSubObjCharPtr},
     {GX_LoadOBJ, GXS_LoadOBJ},
     {GX_LoadOAM, GXS_LoadOAM},
-    {GX_LoadBG0Char, GX_LoadBG1Char, GX_LoadBG2Char, GX_LoadBG3Char, GXS_LoadBG0Char, GXS_LoadBG1Char, GXS_LoadBG2Char, GXS_LoadBG3Char},
-    {G2_GetBG0CharPtr, G2_GetBG1CharPtr, (void *(*)(void)) G2_GetBG2CharPtr, (void *(*)(void)) G2_GetBG3CharPtr, G2S_GetBG0CharPtr, G2S_GetBG1CharPtr, (void *(*)(void)) G2S_GetBG2CharPtr, (void *(*)(void)) G2S_GetBG3CharPtr},
-    {GX_LoadBG0Scr, GX_LoadBG1Scr, GX_LoadBG2Scr, GX_LoadBG3Scr, GXS_LoadBG0Scr, GXS_LoadBG1Scr, GXS_LoadBG2Scr, GXS_LoadBG3Scr},
-    {(s32 (*)(s32, s32)) func_0200979c, (s32 (*)(s32, s32)) func_02009774, (s32 (*)(s32, s32)) func_0200974c, (s32 (*)(s32, s32)) func_02009724, (s32 (*)(s32, s32)) func_020096fc, (s32 (*)(s32, s32)) WriteSubBg1Offset, (s32 (*)(s32, s32)) func_020096ac, (s32 (*)(s32, s32)) func_02009684},
-    {G2_GetBG0ScrPtr, G2_GetBG1ScrPtr, (void *(*)(void)) G2_GetBG2ScrPtr, (void *(*)(void)) G2_GetBG3ScrPtr, G2S_GetBG0ScrPtr, G2S_GetBG1ScrPtr, (void *(*)(void)) G2S_GetBG2ScrPtr, (void *(*)(void)) G2S_GetBG3ScrPtr},
-    {func_02009648, func_0200961c, func_020095f0, func_020095c4, WriteSubBg0CntMosaic, WriteSubBg1CntMosaic, func_02009540, func_02009514},
-    {func_020094dc, func_020094c0, func_020094a4, func_02009488, WriteSubBg0CntBits, WriteSubBg1CntBits, func_02009434, func_02009418},
-    {0, 0, func_02009930, func_02009924, 0, 0, func_02009918, func_0200990c},
+    {GX_LoadBG0Char, GX_LoadBG1Char, GX_LoadBG2Char, GX_LoadBG3Char, GXS_LoadBG0Char, GXS_LoadBG1Char, GXS_LoadBG2Char,
+     GXS_LoadBG3Char},
+    {G2_GetBG0CharPtr, G2_GetBG1CharPtr, (void *(*) (void) ) G2_GetBG2CharPtr, (void *(*) (void) ) G2_GetBG3CharPtr,
+     G2S_GetBG0CharPtr, G2S_GetBG1CharPtr, (void *(*) (void) ) G2S_GetBG2CharPtr,
+     (void *(*) (void) ) G2S_GetBG3CharPtr},
+    {GX_LoadBG0Scr, GX_LoadBG1Scr, GX_LoadBG2Scr, GX_LoadBG3Scr, GXS_LoadBG0Scr, GXS_LoadBG1Scr, GXS_LoadBG2Scr,
+     GXS_LoadBG3Scr},
+    {(s32(*)(s32, s32)) SetMainBg0Offset, (s32(*)(s32, s32)) SetMainBg1Offset, (s32(*)(s32, s32)) SetMainBg2Offset,
+     (s32(*)(s32, s32)) SetMainBg3Offset, (s32(*)(s32, s32)) SetSubBg0Offset, (s32(*)(s32, s32)) SetSubBg1Offset,
+     (s32(*)(s32, s32)) SetSubBg2Offset, (s32(*)(s32, s32)) SetSubBg3Offset},
+    {G2_GetBG0ScrPtr, G2_GetBG1ScrPtr, (void *(*) (void) ) G2_GetBG2ScrPtr, (void *(*) (void) ) G2_GetBG3ScrPtr,
+     G2S_GetBG0ScrPtr, G2S_GetBG1ScrPtr, (void *(*) (void) ) G2S_GetBG2ScrPtr, (void *(*) (void) ) G2S_GetBG3ScrPtr},
+    {SetMainBg0Mosaic, SetMainBg1Mosaic, SetMainBg2Mosaic, SetMainBg3Mosaic, SetSubBg0Mosaic, SetSubBg1Mosaic,
+     SetSubBg2Mosaic, SetSubBg3Mosaic},
+    {SetMainBg0Priority, SetMainBg1Priority, SetMainBg2Priority, SetMainBg3Priority, SetSubBg0Priority,
+     SetSubBg1Priority, SetSubBg2Priority, SetSubBg3Priority},
+    {0, 0, UploadMainBg2Scr, UploadMainBg3Scr, 0, 0, UploadSubBg2Scr, UploadSubBg3Scr},
 };

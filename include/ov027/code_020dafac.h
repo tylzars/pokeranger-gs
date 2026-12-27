@@ -4,6 +4,6 @@
 #include "ov002/code_020d2f50.h"
 
 struct Unk01ff8050B;
-struct Unk02009064;
+struct LoadedMessageFile;
 struct Unk020161dc;
 class CRangerNetScene;

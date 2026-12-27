@@ -66,7 +66,7 @@ void CDemoContext::func_ov028_020d2410() {
     data_ov028_020dd700 = (CDemoContext *) v3;
     if (mUnk_658 > 0) {
         do {
-            data_020aa770.func_020091b0(mUnk_638[v3]);
+            gMessageFiles.Unload(mUnk_638[v3]);
             v3++;
         } while (v3 < mUnk_658);
     }
@@ -206,7 +206,7 @@ s32 CDemoContext::func_ov028_020d2854(s32 a1) {
         }
         mUnk_658 = mUnk_658 + 1;
         mUnk_638[v1] = a1;
-        data_020aa770.func_0200910c(a1);
+        gMessageFiles.FindOrLoad(a1);
         return 1;
     }
     return 0;

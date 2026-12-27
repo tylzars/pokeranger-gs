@@ -204,7 +204,7 @@ UnkStruct_ov027_020e3984::~UnkStruct_ov027_020e3984() {
     mUnk_24.func_ov027_020e4a28();
 }
 
-void UnkStruct_ov027_020e3984::func_ov027_020e3a00(CRangerNetScene *a1, UnkStruct_02016094 *a2, UnkStruct_020aa770 *a3,
+void UnkStruct_ov027_020e3984::func_ov027_020e3a00(CRangerNetScene *a1, UnkStruct_02016094 *a2, MessageFiles *a3,
                                                    s32 a4) {
     s32 v1;
 

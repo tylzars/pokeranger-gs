@@ -44,7 +44,7 @@ void CStaffrollContext::func_v5() {
     data_020b6468.func_02023108();
     mUnk_23d0.func_ov003_021193dc();
     for (v4 = 0; v4 < mUnk_2274; v4++) {
-        data_020aa770.func_020091b0(mUnk_2254[v4]);
+        gMessageFiles.Unload(mUnk_2254[v4]);
     }
     data_ov003_02123148 = 0;
 }
@@ -70,7 +70,7 @@ void CStaffrollContext::func_v1(s32 a1) {
         data_ov003_02122cd8->func_ov003_02100394(a1);
     }
     mUnk_cfc.func_ov003_02101e64(a1);
-    if (mUnk_2278 != 0 && mUnk_2278->func_0200937c() == 1) {
+    if (mUnk_2278 != 0 && mUnk_2278->TryFinishLoad() == 1) {
         mUnk_2278 = 0;
     }
     CActorDataManage *v1 = &mUnk_e08;
@@ -127,29 +127,29 @@ void CStaffrollContext::InitBase(CScene *a1) {
     mUnk_1fd0.func_ov003_02105720();
     mUnk_e54->func_ov003_0210f150();
     {
-        struct Unk0200a910 v2;
-        v2.mUnk_00 = 4;
-        v2.func_0200a8b8(&v2.mUnk_04, 0x2535, 0);
-        v2.func_0200a8b8(&v2.mUnk_3c, 0x2536, 0);
-        v2.func_0200a8b8(&v2.mUnk_20, 0x2537, 0);
+        struct BgFiles v2;
+        v2.mBg = 4;
+        v2.LoadFile(&v2.mCharFile, 0x2535, 0);
+        v2.LoadFile(&v2.mPaletteFile, 0x2536, 0);
+        v2.LoadFile(&v2.mScreenFile, 0x2537, 0);
         DC_StoreAll();
-        v2.func_0200a910(0, 0, 0);
-        v2.func_0200a988(0, 0, 0);
-        v2.func_0200aa00(0, 0, 0);
-        v2.func_0200a8e0();
-        v2.func_0200a8f0();
-        v2.func_0200a900();
-        v2.mUnk_00 = 5;
-        v2.func_0200a8b8(&v2.mUnk_04, 0x100011d, 0);
-        v2.func_0200a8b8(&v2.mUnk_3c, 0x100011e, 0);
-        v2.func_0200a8b8(&v2.mUnk_20, 0x100011f, 0);
+        v2.UploadChars(0, 0, 0);
+        v2.UploadScreenMap(0, 0, 0);
+        v2.UploadPalette(0, 0, 0);
+        v2.UnloadCharFile();
+        v2.UnloadScreenFile();
+        v2.UnloadPaletteFile();
+        v2.mBg = 5;
+        v2.LoadFile(&v2.mCharFile, 0x100011d, 0);
+        v2.LoadFile(&v2.mPaletteFile, 0x100011e, 0);
+        v2.LoadFile(&v2.mScreenFile, 0x100011f, 0);
         DC_StoreAll();
-        v2.func_0200a910(0, 0, 0xc000);
-        v2.func_0200a988(0, 0, 0);
-        func_0200aab8((Unk0200aa80 *) &v2, 0, 0);
-        v2.func_0200a8e0();
-        v2.func_0200a8f0();
-        v2.func_0200a900();
+        v2.UploadChars(0, 0, 0xc000);
+        v2.UploadScreenMap(0, 0, 0);
+        UploadBgFilesExtPalette((BgFilesView *) &v2, 0, 0);
+        v2.UnloadCharFile();
+        v2.UnloadScreenFile();
+        v2.UnloadPaletteFile();
         v4 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         GXS_SetVisiblePlane(v4 | 1);
     }
@@ -167,9 +167,9 @@ void CStaffrollContext::InitBase(CScene *a1) {
 
 Unkov003_02119264::Unkov003_02119264() : mUnk_9c(0), mUnk_a0(0), mUnk_a4(0), mUnk_ac(0xe49) {}
 
-void Unkov003_02119264::func_ov003_0211929c(Unk02009064 *a1) {
+void Unkov003_02119264::func_ov003_0211929c(LoadedMessageFile *a1) {
     mUnk_98 = a1;
-    mUnk_a8 = a1->func_02009370();
+    mUnk_a8 = a1->GetMessageCount();
     gPaletteFiles.UploadRowByFileId(0, 0, 0xc, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 1, 0xc, 0x1000117);
     mUnk_00.SetupBg(3, 5, 1);
@@ -223,7 +223,7 @@ void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
         if (v7 >= mUnk_a4) {
             return;
         }
-        v9 = mUnk_98->func_02009354(v7);
+        v9 = mUnk_98->GetMessage(v7);
         mUnk_00.PrintText(0, 0x80, v8, 1, v9, 1);
         return;
     }
@@ -240,7 +240,7 @@ void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
     if (v10 >= mUnk_a4) {
         return;
     }
-    v13 = mUnk_98->func_02009354(v10);
+    v13 = mUnk_98->GetMessage(v10);
     v14 = &mUnk_4c;
     v14->PrintText(0, 0x80, v11, 1, v13, 1);
 }

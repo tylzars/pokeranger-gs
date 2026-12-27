@@ -98,8 +98,8 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
     gBinaryFileLoadManage->Load(&v1->mUnk_04, a1, 0, 0);
     v3->Load(&v1->mUnk_20, a1 + 1, 0, 0);
     DC_StoreAll();
-    v1->mUnk_3c = gTexturePool.CreateTexture(v1->mUnk_04.mUnk_18, 0, 1);
-    v1->mUnk_40 = gPalettePool.CreatePalette(v1->mUnk_20.mUnk_18, 1);
+    v1->mUnk_3c = gTexturePool.CreateTexture(v1->mUnk_04.mCharData, 0, 1);
+    v1->mUnk_40 = gPalettePool.CreatePalette(v1->mUnk_20.mPaletteData, 1);
     v4 = v1->mUnk_3c;
     v4->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
     LoadPaletteVram(v1->mUnk_40, &gPalettePool.mVramManagerWork, 1, 0, 0);

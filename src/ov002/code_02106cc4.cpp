@@ -110,50 +110,50 @@ void CFieldUpperNormal::func_v14() {
     GX_SetBankForSubOBJ(0x100);
     u32 dispcnt = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = dispcnt | 0x10;
-    UnkStruct_02009e34 sp1c;
-    struct Unk02009e6c sp0;
+    BgControl sp1c;
+    struct BgControlParams sp0;
 
-    sp1c.func_02009e64(4);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0xc;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(5);
-    sp0.func_02009e6c_inline();
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0xd;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(6);
-    sp0.mUnk_00 = 0;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0xe;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    sp1c.func_02009e64(7);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0xf;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_10 = 0;
-    sp1c.func_02009e6c(&sp0);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
+    sp1c.SetBg(4);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0xc;
+    sp0.mCharBase = 0;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(5);
+    sp0.SetControl_inline();
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0xd;
+    sp0.mCharBase = 0;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(6);
+    sp0.mKind = 0;
+    sp0.mScreenBase = 0;
+    sp0.mSizeCode = 2;
+    sp0.mExtPlttSlot = 0;
+    sp0.mAreaOver = 0;
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0xe;
+    sp0.mCharBase = 1;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    sp1c.SetBg(7);
+    sp0.mExtPlttSlot = 0;
+    sp0.mAreaOver = 0;
+    sp0.mKind = BG_KIND_TEXT;
+    sp0.mSizeCode = 2;
+    sp0.mScreenBase = 0xf;
+    sp0.mCharBase = 0;
+    sp0.mColorMode = 0;
+    sp1c.SetControl(&sp0);
+    SetBgPriority(4, 0);
+    SetBgPriority(5, 1);
+    SetBgPriority(6, 2);
+    SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1f);
     func_v15();
     OS_WaitVBlankIntr();
@@ -473,11 +473,11 @@ void CFieldUpperNormal::func_ov002_02107c98() {
 }
 
 void CFieldUpperNormal::func_ov002_02107cd8() {
-    class UnkStruct_020aa770 *v1;
+    class MessageFiles *v1;
     s32 v3;
     s32 v4;
 
-    v1 = &data_020aa770;
+    v1 = &gMessageFiles;
     CFieldContext *v2 = data_ov002_021260e0;
     if (!v2) {
         return;
@@ -487,10 +487,10 @@ void CFieldUpperNormal::func_ov002_02107cd8() {
     mUnk_08.func_02016878(1, 0, 0);
     mUnk_08.func_02016878(1, 1, 0);
     if (v3 != 0 && v3 >= 0) {
-        mUnk_08.func_02016750(1, 0, v1->func_0200918c(0x100010a, v3), 0x38, 0, 7, 1, 0);
+        mUnk_08.func_02016750(1, 0, v1->GetMessage(0x100010a, v3), 0x38, 0, 7, 1, 0);
     }
     if (v4 != 0 && v4 >= 0) {
-        mUnk_08.func_02016750(1, 1, (v1->func_0200918c(0x100010a, v4 + 0xd)), 0x38, 0, 1, 1, 0);
+        mUnk_08.func_02016750(1, 1, (v1->GetMessage(0x100010a, v4 + 0xd)), 0x38, 0, 1, 1, 0);
     }
     func_ov002_02107ebc();
 }
@@ -635,7 +635,7 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
             if (v17 >= 0x69 && v18 >= 4 && v17 <= 0xfd && v18 <= 0x8d) {
                 v15->mUnk_04 = 1;
                 v15->func_0201a96c(v14);
-                v15->mUnk_34.mUnk_80 = 2;
+                v15->mUnk_34.mPriority = 2;
                 v15->mUnk_14 = v17;
                 v10++;
                 v15->mUnk_18 = v18;
