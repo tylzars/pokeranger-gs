@@ -97,6 +97,7 @@ public:
     void func_ov003_020dbc04();
     void func_ov003_020dbfcc();
     s32 func_ov003_020dbd2c();
+    void func_ov003_020dafcc();
 
     /* 01e4 */ s32 mUnk_1e4;
     /* 01e8 */ s32 mUnk_1e8;
@@ -119,6 +120,7 @@ public:
 
 struct Unkov003_020da348 {
     void func_ov003_020da39c();
+    void func_ov003_020da414();
     Unkov003_020da348();
     ~Unkov003_020da348();
     void func_ov003_020da4c8(s32 a1);
@@ -144,5 +146,4 @@ struct Unkov003_020da348 {
 
 extern struct Unkov003_020dcb38 data_ov003_0211e538;
 
-void func_ov003_020da414(u8 *a0);
 void func_ov003_020da43c(struct Unkov003_020da348 *a0);

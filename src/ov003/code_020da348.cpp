@@ -58,7 +58,7 @@ Unkov003_020da348::Unkov003_020da348() {
 }
 
 Unkov003_020da348::~Unkov003_020da348() {
-    func_ov003_020da414(&mUnk_00);
+    func_ov003_020da414();
 }
 
 void Unkov003_020da348::func_ov003_020da39c() {
@@ -81,10 +81,10 @@ void Unkov003_020da348::func_ov003_020da39c() {
     mUnk_17fc = 0;
 }
 
-void func_ov003_020da414(u8 *a0) {
-    func_ov003_020dafcc((s32) (a0 + 4));
-    func_ov003_020dc360(a0 + 5648);
-    *a0 = 1;
+void Unkov003_020da348::func_ov003_020da414() {
+    mUnk_04.func_ov003_020dafcc();
+    func_ov003_020dc360(&mUnk_1610);
+    mUnk_00 = 1;
 }
 
 void func_ov003_020da43c(Unkov003_020da348 *a0) {

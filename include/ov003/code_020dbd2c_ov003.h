@@ -6,4 +6,4 @@ class CCapturePichuSupport;
 struct Unk020031ac;
 class CCapturePichuSupportBigIcon;
 
-void func_ov003_020dc360(u8 *a0);
+void func_ov003_020dc360(class CCapturePichuSupportBigIcon *a0);

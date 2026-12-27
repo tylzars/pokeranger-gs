@@ -104,20 +104,10 @@ void CCapturePichuSupport::func_ov003_020daef8() {
     } while (v3 < 4);
 }
 
-s32 func_ov003_020dafcc(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = 0;
-    v2 = a0 + 0x3d0;
-    do {
-        ((CPokemonSkill *) v2)->func_02052f98();
-        v3 = v2 + 0xc;
-        v1++;
-        v2 = v3 + 0x400;
-    } while (v1 < 4);
-    return v3;
+void CCapturePichuSupport::func_ov003_020dafcc() {
+    for (s32 v1 = 0; v1 < 4; v1++) {
+        mUnk_3d0[v1].func_02052f98();
+    }
 }
 
 void CCapturePichuSupport::func_ov003_020daff8() {

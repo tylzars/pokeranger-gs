@@ -9,4 +9,3 @@ class CCaptureActorDataManage;
 
 extern CCaptureActorDataManage data_ov003_0211e4dc;
 
-s32 func_ov003_020dafcc(s32 a0);
