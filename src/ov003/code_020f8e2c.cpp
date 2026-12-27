@@ -130,7 +130,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     LoadBinaryFile(&mUnk_00.mPaletteFile, 0x254c);
     DC_StoreAll();
     mUnk_00.UploadChars(0, 0, 0x4000, 0);
-    v2 = data_020b99f8->func_v29();
+    v2 = gCommuDataManager->GetAid();
     v3 = 7;
     v4 = 0x100;
     v5 = 0xe0;
@@ -228,7 +228,7 @@ void Unkov003_020f8eacT::func_ov003_020f92a4(s32 a1, s32 a2) {
     COBJText *v2;
     char spc[72];
 
-    v1 = data_020b99f8->func_020445fc(a2);
+    v1 = gCommuDataManager->GetPlayerName(a2);
     OS_SPrintf(spc, data_ov003_0211c1b0, v1, gMessageFiles.GetMessage(0x1000001, 1));
     v2 = &mUnk_210;
     v2->PrintText(a1, 0x70, 0, 1, spc, 1);
@@ -441,7 +441,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     u16 c;
     MessageFiles *g;
     CCapturePokemonManage *b;
-    struct Unkov003_020d1d38W *h;
+    struct CaptureSetup *h;
     const char *d;
     const char *e;
     CBGText *a;
@@ -457,13 +457,13 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     b = data_ov003_0211e22c;
     c = data_020bd37c.func_0205f25c((b->GetActor(0))->mUnk_1e6)->mUnk_2e;
     g = &gMessageFiles;
-    h = &data_020b797c.mUnk_13c;
-    d = g->GetMessage(0x1000000, h->mUnk_18);
+    h = &gCaptureData.mSetup;
+    d = g->GetMessage(0x1000000, h->mMessageIndex);
     if (b->func_ov003_020f3c0c() > 1) {
-        if (h->mUnk_18 == 1) {
+        if (h->mMessageIndex == 1) {
             d = g->GetMessage(0x1000000, 0x12);
         }
-        if (h->mUnk_18 == 2) {
+        if (h->mMessageIndex == 2) {
             d = g->GetMessage(0x1000000, 0x13);
         }
     }
@@ -485,7 +485,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
             } else {
                 const char *k = g->GetMessage(0x1000000, 0xf);
 
-                if (h->mUnk_18 == 10 || h->mUnk_18 == 11) {
+                if (h->mMessageIndex == 10 || h->mMessageIndex == 11) {
                     OS_SPrintf(f, "%s%s%s%s%s", e, ", ", d, " ", k);
                 } else {
                     OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", k);
@@ -509,7 +509,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
         case 5:
             if (b->func_ov003_020f3c0c() > 1) {
                 OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0x10), " ", e, " ", d);
-            } else if (h->mUnk_18 == 10 || h->mUnk_18 == 11) {
+            } else if (h->mMessageIndex == 10 || h->mMessageIndex == 11) {
                 OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, ", ", d);
             } else {
                 OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, " ", d);

@@ -79,15 +79,15 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     s32 v5;
 
     a1->func_v11(-1);
-    v1 = data_020b99f8;
-    v5 = v1->func_v29();
+    v1 = gCommuDataManager;
+    v5 = v1->GetAid();
     v3 = ((CCommuContext *) a1)->mUnk_2390;
     v4 = ((CCommuContext *) a1)->mUnk_238c;
     switch (mUnk_10) {
         case 0:
-            struct Unk020b8838 *q = &data_020b874c.mUnk_ec[v5];
-            q->mUnk_00 = q->mUnk_00 & ~0xff000000 | 0x7000000;
-            q->mUnk_0c = v3;
+            struct CommuPlayerStatus *q = &gCommuData.mPlayerStatuses[v5];
+            q->mKindAndTime = q->mKindAndTime & ~0xff000000 | 0x7000000;
+            q->mArg = v3;
             func_ov002_02111950();
             break;
         case 1:
@@ -96,37 +96,37 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
             }
             mUnk_10 = 2;
         case 2:
-            if (v1->func_02043d20(v5) != 2) {
-                v1->func_02044024(v3);
-                struct Unk020b797c *d = &data_020b797c;
-                func_020418d4(d);
-                data_020b797c.func_02041998((u16) v4, 0, 0, 0);
-                struct Unkov003_020d1d38W *f = &data_020b797c.mUnk_13c;
+            if (v1->GetPlayerMode(v5) != 2) {
+                v1->RequestCapture(v3);
+                struct CaptureData *d = &gCaptureData;
+                InitCaptureData(d);
+                gCaptureData.AddPokemon((u16) v4, 0, 0, 0);
+                struct CaptureSetup *f = &gCaptureData.mSetup;
                 if (((CCommuContext *) a1)->mUnk_2394 != 0) {
-                    f->mUnk_06 |= 1;
+                    f->mFlags |= 1;
                 }
                 s32 x = 0;
                 if (v4 == 3) {
                     x = 1;
                 }
-                d->mUnk_13c.mUnk_00 = x;
-                d->mUnk_04 = v1->func_02044e28();
-                d->mUnk_08 = v5;
+                d->mSetup.mSeqKind = x;
+                d->mPlayerCount = v1->CountConnected();
+                d->mOwnAid = v5;
                 for (u32 i = 0; i < 4; i++) {
-                    if (v1->func_v18(i) != 0) {
+                    if (v1->IsConnected(i) != 0) {
                         s32 j = i;
-                        d->mUnk_6c[j].mUnk_1e = 1;
-                        d->mUnk_6c[j].mUnk_20[0] = data_020b874c.mUnk_12c[j].mUnk_08;
+                        d->mPlayers[j].mPartyCount = 1;
+                        d->mPlayers[j].mPartyPokemonIds[0] = gCommuData.mPlayers[j].mPokemonId;
                     }
                 }
-                struct Unk020418d4Z *e = &d->mUnk_6c[v5];
-                e->mUnk_09 = a1->func_v22(-1);
-                e->mUnk_0a = a1->func_v21(-1);
-                e->mUnk_0b = a1->func_v23(-1);
-                e->mUnk_0c = a1->func_v24(-1);
-                struct Unkov003_020d1d38W *g = &d->mUnk_13c;
+                struct CapturePlayerEntry *e = &d->mPlayers[v5];
+                e->mGaugeValue = a1->func_v22(-1);
+                e->mGaugeMax = a1->func_v21(-1);
+                e->mSecondGaugeValue = a1->func_v23(-1);
+                e->mSecondGaugeMax = a1->func_v24(-1);
+                struct CaptureSetup *g = &d->mSetup;
                 g->mUnk_02 = a1->func_v20();
-                g->mUnk_00 = ((CCommuContext *) a1)->func_v37();
+                g->mSeqKind = ((CCommuContext *) a1)->func_v37();
                 ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_02100678();
                 break;
             }
@@ -136,7 +136,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_10 = 5;
             break;
         case 3:
-            if (v1->func_02043d20(v5) != 2) {
+            if (v1->GetPlayerMode(v5) != 2) {
                 break;
             }
             if (a1->mUnk_1f2c < 0) {

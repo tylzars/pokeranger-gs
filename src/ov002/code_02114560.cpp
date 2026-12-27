@@ -136,7 +136,7 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     CFieldPlayer *v5;
     struct CActorDataManage *v6;
     struct CActorDataManage *v7;
-    struct Unk020b8878 *v8;
+    struct CommuPlayer *v8;
 
     mUnk_128 = 0;
     mUnk_2434 = data_020b99f4;
@@ -167,7 +167,7 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     mUnk_57ac = v6->FindOrLoadData(0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     mUnk_57b0 = v6->FindOrLoadData(0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     v1 = (CSkyEnvEffectManage *) &data_ov002_0212c838;
-    v2 = data_020b99f8->func_v29();
+    v2 = gCommuDataManager->GetAid();
     for (v3 = 0; v3 < 4; v3++) {
         mUnk_56b8[v3].Init(1);
         mUnk_5798[v3] = 0;
@@ -176,14 +176,14 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     *v6 = *v7;
     for (v3 = 0; v3 < 4; v3++) {
         v1->AddActor(0, 1);
-        data_020b874c.mUnk_1180[v3] = 0;
+        gCommuData.mIsPlayerReady[v3] = 0;
     }
-    v8 = &data_020b874c.mUnk_12c[v2];
-    data_020b874c.mUnk_117c = 0;
+    v8 = &gCommuData.mPlayers[v2];
+    gCommuData.mIsStartRequested = 0;
     mUnk_57b5 = 0;
     mUnk_57b4 = 0;
     mUnk_57b4 |= 1 << v2;
-    func_v40(v2, v8->mUnk_08);
+    func_v40(v2, v8->mPokemonId);
     func_ov002_02115438(v2);
     if (mUnk_2434 != 0) {
         v4 = gHeaps.mCurrentIndex;
@@ -229,21 +229,21 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
     s32 v17;
     CPlayerGauge *v18;
 
-    v2 = param_2->func_v29();
+    v2 = param_2->GetAid();
     v3 = v2;
     v4 = 0;
     if (v2 != 0) {
-        v4 = param_2->func_020449d8();
+        v4 = param_2->IsDisconnected();
     }
     for (v5 = 0; v5 < 4; v5 = (v5 + 1) & 0xff) {
         v6 = (CCommuPlayer *) data_ov002_0212c838.GetActor(v5);
         if (v6) {
             v7 = v3;
-            v6->mUnk_884 = data_020b874c_inline3(v5)->mUnk_01 & 0xf;
+            v6->mUnk_884 = GetPlayerState(v5)->mAreaAndIcons & 0xf;
             if (v5 != v7) {
                 v8 = (mUnk_57b4 & (1 << v5)) != 0;
                 if (v8 != 0 && v4 == 0 &&
-                    (v9 = data_020b874c.mUnk_34[v5].mUnk_00,
+                    (v9 = gCommuData.mPlayerCommands[v5].mCommand,
                      (v10 = (mUnk_57b5 & (1 << v5)) != 0, !v10 && v9 == 0x12))) {
                     if (v6->mEnabled == 0) {
                         v11 = func_v13(v5)->mUnk_04[0];
@@ -283,7 +283,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
     v18 = mUnk_2184;
     v18->func_0205a2a8(func_v22(-1), 1);
     func_v42(param_2, v3);
-    param_2->func_02043cb0();
+    param_2->ClearReceivedFlags();
 }
 
 void CCommuWaitingRoomContext::func_v5() {
@@ -325,40 +325,40 @@ void CCommuWaitingRoomContext::func_v17() {
 
 void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
     CFieldPlayer *v1 = func_v11(-1);
-    struct Unk020422a4B *v2 = &data_020b874c.mUnk_12c[a2].mUnk_21a;
+    struct CommuPlayerState *v2 = &gCommuData.mPlayers[a2].mPlayerState;
     u8 v4;
 
     u8 t = v1->mUnk_7f4;
-    v2->mUnk_00 = (v2->mUnk_00 & 0x80) | t;
-    v4 = v2->mUnk_00 & 0x7f;
+    v2->mState = (v2->mState & 0x80) | t;
+    v4 = v2->mState & 0x7f;
     switch (v4) {
         case 1:
-            v2->mUnk_08 = v1->mFacingAngle;
-            v2->mUnk_04[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
+            v2->mAngle = v1->mFacingAngle;
+            v2->mPosition[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
+            v2->mPosition[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
             break;
         case 0:
-            v2->mUnk_08 = v1->mFacingAngle;
-            v2->mUnk_04[0] = v1->GetPosition()->mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->GetPosition()->mUnk_04 >> 0xc;
+            v2->mAngle = v1->mFacingAngle;
+            v2->mPosition[0] = v1->GetPosition()->mUnk_00 >> 0xc;
+            v2->mPosition[1] = v1->GetPosition()->mUnk_04 >> 0xc;
             break;
         default:
-            data_020b874c_inline3(a2)->mUnk_08 = v1->mFacingAngle;
-            v2->mUnk_04[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
-            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
+            GetPlayerState(a2)->mAngle = v1->mFacingAngle;
+            v2->mPosition[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
+            GetPlayerState(a2)->mPosition[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
-        data_020b874c.mUnk_12c[i].mUnk_214 = data_020b874c_inline3(i)->mUnk_01 & 0xf;
+        gCommuData.mPlayers[i].mShownArea = GetPlayerState(i)->mAreaAndIcons & 0xf;
     }
-    a1->func_02044308(a2);
+    a1->SavePlayerPosition(a2);
 }
 
 void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     Unk0203f4a8 *a1 = param_1;
     CCommuDataManager *v1;
     void *v2;
-    struct Unk020422a4B *v4;
+    struct CommuPlayerState *v4;
     ActorData *v5;
     CCommuFieldUpper *v6;
     struct UnkS16x2 *v7;
@@ -370,11 +370,11 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d6408(a1, 0, 1);
     v1 = a1->mUnk_7c;
-    v1->mUnk_fc.func_0204b7b4(a1->mUnk_54);
+    v1->mAreaMap.func_0204b7b4(a1->mUnk_54);
     v2 = mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
     u8 y = mUnk_1f30;
-    v4 = &data_020b874c.mUnk_12c[v1->func_v29()].mUnk_21a;
-    v4->mUnk_01 = (v4->mUnk_01 & 0xf0) | (y & 0xf);
+    v4 = &gCommuData.mPlayers[v1->GetAid()].mPlayerState;
+    v4->mAreaAndIcons = (v4->mAreaAndIcons & 0xf0) | (y & 0xf);
     if (v2 != 0) {
         v5 = data_ov002_021260f0.FindData(0x8a5, -1, 5);
         v6 = mUnk_2434;
@@ -413,11 +413,11 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     CFieldPokemon *v6;
     s32 v7;
 
-    v1 = data_020b99f8;
+    v1 = gCommuDataManager;
     if (!v1) {
         return;
     }
-    v2 = v1->func_v29();
+    v2 = v1->GetAid();
     v3 = func_v11(a1);
     func_v41(a1)->mUnk_148 = 0;
     ((func_v13(a1)))->func_ov002_020ea354();
@@ -476,7 +476,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     if (p->func_ov002_02115438_inline()) {
         return 0;
     }
-    g = data_020b99f8;
+    g = gCommuDataManager;
     struct Unk020ba700 *k = func_0204b42c(a1);
 
     for (s32 i = 0; i < 6; i++) {
@@ -500,21 +500,21 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     CCommuPlayer *q = (CCommuPlayer *) data_ov002_0212c838.GetActor(a1);
     struct Unk020031ac v;
 
-    struct Unk020422a4B *t = &data_020b874c.mUnk_12c[a1].mUnk_21a;
-    struct Unk020b8878 *u = &data_020b874c.mUnk_12c[a1];
-    s32 d = u->mUnk_08;
+    struct CommuPlayerState *t = &gCommuData.mPlayers[a1].mPlayerState;
+    struct CommuPlayer *u = &gCommuData.mPlayers[a1];
+    s32 d = u->mPokemonId;
 
-    v.mUnk_00 = t->mUnk_04[0] << 12;
-    v.mUnk_04 = t->mUnk_04[1] << 12;
+    v.mUnk_00 = t->mPosition[0] << 12;
+    v.mUnk_04 = t->mPosition[1] << 12;
 
     q->SetPosition(&v);
     q->mUnk_894 = v;
     q->SetFacingAngle(0x4000);
     q->Enable();
     q->mUnk_7fc = 0x1800;
-    struct Unk020b8878 *x = &data_020b874c.mUnk_12c[(u8) a1];
+    struct CommuPlayer *x = &gCommuData.mPlayers[(u8) a1];
 
-    if (x->mUnk_0a == 0) {
+    if (x->mPlayerSex == 0) {
         q->SetData(mUnk_57ac, 0);
     } else {
         q->SetData(mUnk_57b0, 0);
@@ -525,7 +525,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     q->mDrawImp.mPaletteNumber = a1;
     q->Enable();
     q->func_ov002_0210b9f4();
-    if (a1 == g->func_v29()) {
+    if (a1 == g->GetAid()) {
         mUnk_128 = q;
         q->mUnk_7c0 = &mUnk_b0;
     } else {
@@ -572,10 +572,10 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
     s32 v3;
     s32 v4;
 
-    v1 = data_020b99f8;
-    v2 = v1->func_v29();
-    if (!v2 && data_020b7cc8_inline()) {
-        v1->func_v21(1);
+    v1 = gCommuDataManager;
+    v2 = v1->GetAid();
+    if (!v2 && GetIsAcceptingEntry()) {
+        v1->UpdateGameInfo(1);
     }
     v3 = func_ov002_02115970();
     if (v3 != mUnk_57b4) {
@@ -583,8 +583,8 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
         for (v5 = 0; v5 < 4; v5++) {
             if (v5 != v2 && !func_ov002_021157f8_inline(this, v5)) {
                 if ((s32) v4 & (1 << v5)) {
-                    if (v1->func_02043d20((u8) v5) == 4 && data_020b874c.mUnk_12c[v5].mUnk_04) {
-                        func_v40(v5, data_020b874c.mUnk_12c[v5].mUnk_08);
+                    if (v1->GetPlayerMode((u8) v5) == 4 && gCommuData.mPlayers[v5].mIsReceived) {
+                        func_v40(v5, gCommuData.mPlayers[v5].mPokemonId);
                     }
                 } else if (!((s32) v3 & (1 << v5))) {
                     mUnk_57b4 = mUnk_57b4 & ~(1 << v5);
@@ -604,12 +604,12 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
 typedef s32 (*FN)(...);
 
 s32 CCommuWaitingRoomContext::func_ov002_02115970() {
-    CCommuDataManager *v1 = data_020b99f8;
-    s32 v2 = v1->func_v17();
-    s32 v5 = v1->func_v29();
+    CCommuDataManager *v1 = gCommuDataManager;
+    s32 v2 = v1->GetConnectedMask();
+    s32 v5 = v1->GetAid();
     u8 v3 = 0;
     for (s32 v6 = 0; v6 < 4; v6++) {
-        u8 v8 = data_020b874c.mUnk_34[v6].mUnk_00;
+        u8 v8 = gCommuData.mPlayerCommands[v6].mCommand;
         if ((v2 & (1 << v6)) != 0 && v8 == 0x12) {
             v3 |= 1 << v6;
             if (v5 != v6) {

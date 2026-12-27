@@ -197,8 +197,8 @@ void CMultiPlayQuestFailureScene::func_v22() {
     mUnk_10.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
     mUnk_10.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
     mUnk_10.InitLabelTextBox(1, 3, 2, 0x1000115, -1, -1);
-    v1 = data_020b99f8;
-    v2 = data_020b874c.mUnk_116f;
+    v1 = gCommuDataManager;
+    v2 = gCommuData.mFailReason;
     if (v2 == 0xa) {
         mUnk_10.PrintLabelText(1, 0, mUnk_2398->GetMessage(0x10000ef, 0x1c), 0, 0, 1, 0, 0);
         mUnk_10.PrintLabelText(1, 1, mUnk_2398->GetMessage(0x10000ef, 0x1d), 0, 0, 1, 0, 0);
@@ -215,7 +215,7 @@ void CMultiPlayQuestFailureScene::func_v22() {
             if (v2 >= 5 && v2 <= 8) {
                 v3 = v2 - 5;
             }
-            v4 = v1->func_020445fc(v3);
+            v4 = v1->GetPlayerName(v3);
             v5 = mUnk_2398->GetMessage(0x10000ef, 1);
             switch (data_020bd32c.func_0205eb40()) {
                 case 2:

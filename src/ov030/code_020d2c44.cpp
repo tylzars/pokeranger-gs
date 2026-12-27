@@ -194,7 +194,7 @@ void CSignMemoInputState::func_v5(CSignMemoContext *a1) {
         delete v1;
         mUnk_0c = 0;
     }
-    data_020b7b38.func_02041adc();
+    gCaptureBG.Release();
     v2 = &mUnk_10;
     v2->ReleaseActors();
     a1->mUnk_18.DeleteData(mUnk_c80);
@@ -224,7 +224,7 @@ void CSignMemoInputState::func_v3() {
     gMessageWindow.Draw();
     v6 = &mUnk_10;
     v6->func_v3();
-    data_020b7b38.func_02041d28();
+    gCaptureBG.Update();
     mUnk_0c->Draw();
     data_ov030_020d5e30.func_ov030_020d0700();
 }
@@ -316,10 +316,10 @@ void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
     CActor *v3;
     CActor *v4;
 
-    data_020b7b38.func_020419e8(0x1aaa, 0x1aab);
-    data_020b7b38.mUnk_132 = 0x7fff;
-    if (data_020b7b38.mUnk_12e == 3) {
-        data_020b7b38.func_02041b64();
+    gCaptureBG.Load(0x1aaa, 0x1aab);
+    gCaptureBG.mColor = 0x7fff;
+    if (gCaptureBG.mLoadState == 3) {
+        gCaptureBG.BuildCommandLists();
     }
     v1 = &mUnk_10;
     v1->func_v3(a2);

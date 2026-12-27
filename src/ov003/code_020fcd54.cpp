@@ -113,7 +113,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
 
             if (d != 0) {
                 for (j = 0; j < 4; j++) {
-                    if ((d & (1 << j)) != 0 && j != data_020b99f8->func_v29()) {
+                    if ((d & (1 << j)) != 0 && j != gCommuDataManager->GetAid()) {
                         func_ov003_020fd2c8(func_ov003_020fcc84(), j);
                     }
                 }
@@ -195,10 +195,10 @@ s32 func_ov003_020fd2b4(s32 *a0) {
     return *a0 == 0;
 }
 
-static inline struct Unk020b8878 *func_ov003_020fd2c8_inline(u8 a) {
+static inline struct CommuPlayer *func_ov003_020fd2c8_inline(u8 a) {
     s32 v1 = a;
 
-    return data_020b874c_inline2(v1);
+    return GetPlayer(v1);
 }
 
 void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1) {
@@ -211,10 +211,10 @@ void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1) {
     CCommuDataManager *v1;
 
     a0->mUnk_2c = a1;
-    v1 = (*&data_020b99f8);
-    v2 = v1->func_v29();
+    v1 = (*&gCommuDataManager);
+    v2 = v1->GetAid();
     v3 = a0->mUnk_2c;
-    if (func_ov003_020fd2c8_inline(v3)->mUnk_0a == 0) {
+    if (func_ov003_020fd2c8_inline(v3)->mPlayerSex == 0) {
         v4 = 1;
     } else {
         v4 = 0;

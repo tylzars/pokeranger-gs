@@ -51,7 +51,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     if (v1 != 0) {
         return v1;
     }
-    v2 = (data_020b874c.mUnk_c4.mUnk_0c & 4) != 0;
+    v2 = (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
     if (v2 != 0) {
         return v2;
     }
@@ -60,7 +60,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     mUnk_2394 = a3;
     mUnk_1f18 = 3;
     mUnk_1f1c = 0;
-    v3 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_68;
+    v3 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_68;
     v4 = 0;
     if (a3 != 0) {
         switch (v3) {
@@ -86,7 +86,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
                 v3 = 0x40;
                 break;
         }
-        v5 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_69;
+        v5 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_69;
         switch (v5) {
             default:
                 if (v5 == 2) {
@@ -123,16 +123,16 @@ static inline BOOL func_ov002_021100d8_inline5(CActor *a, s32 x, s32 y, s32 w, s
 }
 
 static inline BOOL func_ov002_021100d8_inline2(s32 a) {
-    u8 b = data_020b874c.mUnk_12c[a].mUnk_21a.mUnk_02[1];
-    u8 c = data_020b874c.mUnk_12c[a].mUnk_21a.mUnk_02[0];
+    u8 b = gCommuData.mPlayers[a].mPlayerState.mGauge[1];
+    u8 c = gCommuData.mPlayers[a].mPlayerState.mGauge[0];
     if (c >= b) {
         return FALSE;
     }
     s32 d = c + 1;
     if (d > b) {
-        data_020b874c.mUnk_12c[a].mUnk_21a.mUnk_02[0] = b;
+        gCommuData.mPlayers[a].mPlayerState.mGauge[0] = b;
     } else {
-        data_020b874c.mUnk_12c[a].mUnk_21a.mUnk_02[0] = d;
+        gCommuData.mPlayers[a].mPlayerState.mGauge[0] = d;
     }
     return TRUE;
 }
@@ -146,7 +146,7 @@ static inline s32 func_ov002_021100d8_inline6(s32 a) {
 }
 
 static inline BOOL func_ov002_021100d8_inline3(s32 a, u64 b) {
-    return (data_020b874c_inline9(a)->mUnk_04 & b) != 0;
+    return (GetPlayerStatus(a)->mFlags & b) != 0;
 }
 
 static inline BOOL func_ov002_021100d8_inline4(s32 a) {
@@ -158,9 +158,9 @@ void CCommuContext::func_v35(s32 a1) {}
 // non-matching: regs, order
 void CCommuContext::func_ov002_021100d8(s32 a1) {
     UnkStruct_021100d8 *h;
-    CCommuDataManager *b = (CCommuDataManager *) data_020b99f8;
+    CCommuDataManager *b = (CCommuDataManager *) gCommuDataManager;
     CActorManage *j = mUnk_237c;
-    s32 c = b->func_v29();
+    s32 c = b->GetAid();
     ActorIterator d;
     d.Init(j);
     CFieldPlayer *e = func_v11(-1);
@@ -176,7 +176,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                     g = TRUE;
                     s32 i = mUnk_23a8 + a1;
                     if (i >= 60) {
-                        if (func_ov002_021100d8_inline2(b->func_v29())) {
+                        if (func_ov002_021100d8_inline2(b->GetAid())) {
                             gSoundManager.StartSeqArc(0x1f7);
                         }
                         i = 0;
@@ -186,10 +186,10 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 break;
             case 0xfd:
                 if (c == 0) {
-                    s32 k = func_ov002_021100d8_inline6(data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_69);
+                    s32 k = func_ov002_021100d8_inline6(data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_69);
                     if (func_ov002_0211050c(*h->GetPosition(), 0xa8000, k)) {
-                        data_020b874c.mUnk_f90 = 0;
-                        data_020b874c_inline9(c)->mUnk_04 |= 1ULL << 49;
+                        gCommuData.mIsTimerRunning = 0;
+                        GetPlayerStatus(c)->mFlags |= 1ULL << 49;
                     }
                 }
                 break;
@@ -199,7 +199,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                                                     0x20000)) {
                         g = TRUE;
                         if (func_ov002_021100d8_inline4(mUnk_23a0)) {
-                            b->func_02044060(h->mUnk_7f1, 0);
+                            b->RequestAreaChange(h->mUnk_7f1, 0);
                             f = TRUE;
                         }
                     }
@@ -210,7 +210,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                                                 0x18000)) {
                     g = TRUE;
                     if (func_ov002_021100d8_inline4(mUnk_23a0)) {
-                        b->func_02044060(h->mUnk_7f0, h->mUnk_7f1);
+                        b->RequestAreaChange(h->mUnk_7f0, h->mUnk_7f1);
                         f = TRUE;
                     }
                 }
@@ -236,13 +236,13 @@ s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
     u32 v10;
     s32 v11;
 
-    CCommuDataManager *v2 = data_020b99f8;
+    CCommuDataManager *v2 = gCommuDataManager;
     v4 = a1.mUnk_04;
-    v5 = v2->func_v29();
-    v8 = data_020b874c_inline3(v5)->mUnk_01 & 0xf;
+    v5 = v2->GetAid();
+    v8 = GetPlayerState(v5)->mAreaAndIcons & 0xf;
     for (v7 = 0; v7 < 4; v7++) {
-        if (v7 != v5 && v2->func_v18(v7) != 0 &&
-            (v2->func_02043d20(v7 & 0xff) == 2 || v8 != (data_020b874c_inline3(v7)->mUnk_01 & 0xf))) {
+        if (v7 != v5 && v2->IsConnected(v7) != 0 &&
+            (v2->GetPlayerMode(v7 & 0xff) == 2 || v8 != (GetPlayerState(v7)->mAreaAndIcons & 0xf))) {
             break;
         }
     }
@@ -251,9 +251,10 @@ s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
     }
     v9 = a1.mUnk_00;
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
-        if (v2->func_v18(v10) != 0) {
-            v11 = (data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[1] * 0x1000) - v4;
-            if (AbsValue((data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[0] * 0x1000) - v9) > a2 || AbsValue(v11) > a3) {
+        if (v2->IsConnected(v10) != 0) {
+            v11 = (gCommuData.mPlayers[v10].mPlayerState.mPosition[1] * 0x1000) - v4;
+            if (AbsValue((gCommuData.mPlayers[v10].mPlayerState.mPosition[0] * 0x1000) - v9) > a2 ||
+                AbsValue(v11) > a3) {
                 return 0;
             }
         }
@@ -266,24 +267,24 @@ Unk0203f4a8 *CCommuContext::func_v31() {
 }
 
 static inline BOOL func_ov002_02110668_inline2() {
-    return data_020b874c.mUnk_1178 != 0;
+    return gCommuData.mQuestState != 0;
 }
 
 static inline BOOL func_ov002_02110668_inline3() {
-    return (data_020b874c.mUnk_c4.mUnk_0c & 4) != 0;
+    return (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
 }
 
 static inline BOOL func_ov002_02110668_inline4() {
-    return data_020b874c.mUnk_1199 == 1;
+    return gCommuData.mUnk_1199 == 1;
 }
 
 static inline void func_ov002_02110668_inline(Unk020031ac &a, long b) {
-    a.mUnk_00 = data_020b874c.mUnk_12c[b].mUnk_21a.mUnk_04[0] << 12;
-    a.mUnk_04 = data_020b874c.mUnk_12c[b].mUnk_21a.mUnk_04[1] << 12;
+    a.mUnk_00 = gCommuData.mPlayers[b].mPlayerState.mPosition[0] << 12;
+    a.mUnk_04 = gCommuData.mPlayers[b].mPlayerState.mPosition[1] << 12;
 }
 
 static inline s32 func_ov002_02110668_inline6(long a) {
-    return data_020b874c.mUnk_12c[a].mUnk_21a.mUnk_08;
+    return gCommuData.mPlayers[a].mPlayerState.mAngle;
 }
 
 static inline void func_ov002_02110668_inline5(Unk020031ac &a, s32 b, s32 c) {
@@ -291,17 +292,17 @@ static inline void func_ov002_02110668_inline5(Unk020031ac &a, s32 b, s32 c) {
     a.mUnk_04 = c;
 }
 
-static inline const Unk020422a4B *func_ov002_02110668_inline7(int a) {
-    return &data_020b874c.mUnk_12c[a].mUnk_21a;
+static inline const CommuPlayerState *func_ov002_02110668_inline7(int a) {
+    return &gCommuData.mPlayers[a].mPlayerState;
 }
 
-static inline s32 func_ov002_02110668_inline8(const Unk020422a4B *a) {
-    return a->mUnk_00 & 0x7f;
+static inline s32 func_ov002_02110668_inline8(const CommuPlayerState *a) {
+    return a->mState & 0x7f;
 }
 
 void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
-    long b = a2->func_v29();
-    BOOL c = data_020b874c.mUnk_1178 == 0;
+    long b = a2->GetAid();
+    BOOL c = gCommuData.mQuestState == 0;
 
     for (u32 i = 0; i < 4; i++) {
         CCommuPlayer *d = (CCommuPlayer *) GetActor(i);
@@ -314,7 +315,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                         d->func_ov002_0210ba04();
                     }
                 }
-                if (i != b && data_020b874c.mUnk_12c[(int) i].mUnk_04 != 0) {
+                if (i != b && gCommuData.mPlayers[(int) i].mIsReceived != 0) {
                     s32 e = d->mUnk_7f4;
                     switch (func_ov002_02110668_inline8(func_ov002_02110668_inline7(i))) {
                         case 1: {
@@ -322,7 +323,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
-                            d->mMover.StartMoveByFrames(&h, (s16) data_020b874c.mUnk_0a);
+                            d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
                             d->func_v5(2, 0);
                             break;
                         }
@@ -330,7 +331,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
-                            d->mMover.StartMoveByFrames(&h, (s16) data_020b874c.mUnk_0a);
+                            d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
                             d->func_v5(2, 0);
                             break;
                         }
@@ -365,7 +366,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
-                            d->mMover.StartMoveByFrames(&h, (s16) data_020b874c.mUnk_0a);
+                            d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
                             d->SetFacingAngle(func_ov002_02110668_inline6(i));
                             d->mUnk_82c = 10;
                             d->func_ov002_0210069c();

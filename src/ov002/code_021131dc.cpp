@@ -257,9 +257,9 @@ s32 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 
     if (mUnk_1614 == 1 && func_0205a7c0(2) != 0 && mUnk_2de0.mUnk_10 == 2) {
         if (mUnk_160c == 0) {
-            data_020b874c.mUnk_1199 = 0;
+            gCommuData.mUnk_1199 = 0;
         } else {
-            data_020b874c.mUnk_1199 = 1;
+            gCommuData.mUnk_1199 = 1;
         }
         func_0205add8(mUnk_2de0.mUnk_10);
     }
@@ -283,9 +283,9 @@ u16 CCommuFieldPlayerGauge::func_v0(u16 a1) {
 u16 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
     if (mUnk_1614 == 1 && func_0205a7c0(2) != 0 && (a2 & 0x100)) {
         if (mUnk_160c == 0) {
-            data_020b874c.mUnk_1199 = 0;
+            gCommuData.mUnk_1199 = 0;
         } else {
-            data_020b874c.mUnk_1199 = 1;
+            gCommuData.mUnk_1199 = 1;
         }
         func_0205add8(2);
         return 0x100;

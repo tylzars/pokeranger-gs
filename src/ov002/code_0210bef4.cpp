@@ -38,7 +38,7 @@ void CCommuPokemon::func_v2(s32 a1) {
     s32 v3;
     s32 v4;
 
-    v1 = data_020b874c.mUnk_01;
+    v1 = gCommuData.mSendPokemonGroupIndex;
     if (mEnabled == 0) {
         return;
     }
@@ -58,15 +58,15 @@ void CCommuPokemon::func_v35(s32 a1) {
     CCommuDataManager *v1;
     s32 v2;
 
-    v1 = data_020b99f8;
+    v1 = gCommuDataManager;
     if (!v1) {
         return;
     }
-    v2 = v1->func_v29();
-    data_020b874c.mUnk_ec[v2].mUnk_00 &= -0xff000001;
-    data_020b874c.mUnk_ec[v2].mUnk_00 |= 0x2000000;
-    struct Unk020b8838 *v3 = &data_020b874c.mUnk_ec[v2];
-    v3->mUnk_0c = a1;
+    v2 = v1->GetAid();
+    gCommuData.mPlayerStatuses[v2].mKindAndTime &= -0xff000001;
+    gCommuData.mPlayerStatuses[v2].mKindAndTime |= 0x2000000;
+    struct CommuPlayerStatus *v3 = &gCommuData.mPlayerStatuses[v2];
+    v3->mArg = a1;
 }
 
 void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7) {
@@ -161,8 +161,8 @@ void CCommuPokemon::func_v64(s32 a1) {
 void CCommuPokemon::func_ov002_0210c23c() {
     CCommuDataManager *v1;
 
-    v1 = data_020b99f8;
-    if (v1->func_02043d00(v1->func_v29()) != 2) {
+    v1 = gCommuDataManager;
+    if (v1->GetPlayerCommandGroup(v1->GetAid()) != 2) {
         return;
     }
     this->func_ov002_020fa110();

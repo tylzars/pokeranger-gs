@@ -146,11 +146,11 @@ void CReleaseScene::LoadResource() {
     s32 v7;
     CPlayerGauge *v9;
 
-    data_020b7b38.func_020419e8(0x1a04, 0x1a05);
-    data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
-    data_020b7b38.mUnk_132 = 0x4a52;
-    if (data_020b7b38.mUnk_12e == 3) {
-        data_020b7b38.func_02041b64();
+    gCaptureBG.Load(0x1a04, 0x1a05);
+    gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
+    gCaptureBG.mColor = 0x4a52;
+    if (gCaptureBG.mLoadState == 3) {
+        gCaptureBG.BuildCommandLists();
     }
     mUnk_1c = 0;
     mUnk_20 = 0;
@@ -197,7 +197,7 @@ void CReleaseScene::LoadResource() {
 void CReleaseScene::ReleaseResource() {
     mUnk_25e8.ReleaseActors();
     mUnk_257c.Release();
-    data_020b7b38.func_02041adc();
+    gCaptureBG.Release();
     gMessageWindow.ReleaseMessageWindow();
     mUnk_64.Release();
     func_02060010(&mUnk_23ec);
@@ -369,7 +369,7 @@ void CReleaseScene::func_v3() {
     v1 = &mUnk_25e8;
     v1->func_v3();
     data_020bd31c->func_02059f14();
-    data_020b7b38.func_02041d28();
+    gCaptureBG.Update();
     gRenderer.DrawWrapper();
     gRenderer.NopRenderer();
     G3_PopMtx(1);

@@ -74,7 +74,7 @@ void CCommuFieldUpperNormal::func_v4() {
     mUnk_144 = 0;
     mUnk_148 = 0;
     mUnk_149 = 0;
-    mUnk_04 = data_020b99f8;
+    mUnk_04 = gCommuDataManager;
 }
 
 void CCommuFieldUpperNormal::func_v1() {
@@ -268,7 +268,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (func_0204dc60()) {
                 f = mUnk_04;
                 for (i = 0; i < 4; i++) {
-                    if (f->func_v18(i) && (data_020b874c.mUnk_12c[i].mUnk_04 != 0 || i == f->func_v29())) {
+                    if (f->IsConnected(i) && (gCommuData.mPlayers[i].mIsReceived != 0 || i == f->GetAid())) {
                         func_0204dcd0(i);
                     }
                 }
@@ -328,15 +328,15 @@ void CCommuFieldUpperNormal::func_v6() {
 }
 
 s32 CCommuFieldUpperNormal::func_v7() {
-    struct Unk020b8878 *v1;
+    struct CommuPlayer *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = &data_020b874c.mUnk_12c[mUnk_04->func_v29()];
-    v3 = v1->mUnk_218 << 0xc;
-    v2 = v1->mUnk_216 << 0xc;
+    v1 = &gCommuData.mPlayers[mUnk_04->GetAid()];
+    v3 = v1->mSavedY << 0xc;
+    v2 = v1->mSavedX << 0xc;
     v4 = func_0204df20();
     func_0204df14((v2 >> 0xc) / v4, (v3 >> 0xc) / v4, v4);
     v5 = gHeaps.mCurrentIndex;
@@ -399,9 +399,9 @@ s32 CCommuFieldUpperNormal::func_0204cf2c() {
     s32 v3;
 
     v1 = mUnk_04;
-    v1->func_v29();
+    v1->GetAid();
     func_0204dfac();
-    v1->func_v17();
+    v1->GetConnectedMask();
     for (v2 = 0; v2 < 4; v2++) {
         v3 = func_0204e0f8(v2);
         if (v3 != -1) {
@@ -443,7 +443,7 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
         func_0204e110(a2, 0x27, 0xf);
     }
     func_0204e1cc(a2, data_020a7d48[a1]);
-    s32 v5 = mUnk_04->func_v29();
+    s32 v5 = mUnk_04->GetAid();
     s32 v6 = -1;
     v2 = -1;
     switch (a1) {
@@ -465,9 +465,9 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
         }
     }
     if (a1 > 0 && v2 >= 0) {
-        struct Unk020b8878 *v8 = &data_020b874c.mUnk_12c[(u8) a2];
+        struct CommuPlayer *v8 = &gCommuData.mPlayers[(u8) a2];
         mUnk_0c[a1]->mCell.mPaletteNumber = v2;
-        s32 v9 = v8->mUnk_0a;
+        s32 v9 = v8->mPlayerSex;
         if (v9 != mUnk_170[a1]) {
             mUnk_170[a1] = v9;
             s32 v10 = (v2 + 2) << 5;
@@ -492,12 +492,12 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
     }
     CCommuDataManager *v13 = mUnk_04;
     mUnk_29c->ClearLabel(1, data_020a7d38[a1], 0);
-    char *v14 = a1 == 0 ? v13->func_02044630() : v13->func_020445fc(v2);
+    char *v14 = a1 == 0 ? v13->GetOwnName() : v13->GetPlayerName(v2);
     mUnk_29c->PrintLabelText(1, data_020a7d38[a1], v14, v11, v12, 0xb, 0, 0);
 }
 
 static inline s32 data_020b974c_isFlag178() {
-    if (data_020b874c.mUnk_1178 != 0) {
+    if (gCommuData.mQuestState != 0) {
         return 1;
     }
     return 0;
@@ -519,28 +519,27 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     if (mUnk_29c->mScreens[1].mCurrentMenu == 0) {
         return;
     }
-    v1->func_v29();
+    v1->GetAid();
     v2 = func_0204df20();
     v3 = a4 / v2;
     v4 = a5 / v2;
     if (a2 >= 0) {
-        func_0204d45c(a1, data_020b874c.mUnk_12c[a2].mUnk_21a.mUnk_00 & 0x7f, a2,
-                      data_020b874c_inline3(a2)->mUnk_04[0] / v2, data_020b874c_inline3(a2)->mUnk_04[1] / v2, v3, v4,
-                      a3, v1);
+        func_0204d45c(a1, gCommuData.mPlayers[a2].mPlayerState.mState & 0x7f, a2, GetPlayerState(a2)->mPosition[0] / v2,
+                      GetPlayerState(a2)->mPosition[1] / v2, v3, v4, a3, v1);
         if (a1 > 0) {
-            v6 = data_020b874c.mUnk_12c[a2].mUnk_21a.mUnk_00;
+            v6 = gCommuData.mPlayers[a2].mPlayerState.mState;
             v8 = v6 & 0x7f;
             if (data_020b974c_isFlag178()) {
                 v8 = 0;
             }
-            if (v1->func_02043d20(((u8) a2)) == 2) {
+            if (v1->GetPlayerMode(((u8) a2)) == 2) {
                 v8 = 4;
             }
-            func_0204d800(a1, v8, data_020b874c_inline2(a2 & 0xff)->mUnk_0a);
-            func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
+            func_0204d800(a1, v8, GetPlayer(a2 & 0xff)->mPlayerSex);
+            func_0204d88c(a1, GetPlayerGauge(a2)[0], GetPlayerGauge(a2)[1]);
             return;
         }
-        func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
+        func_0204d88c(a1, GetPlayerGauge(a2)[0], GetPlayerGauge(a2)[1]);
         return;
     }
     if (a1 <= 0) {
@@ -552,7 +551,7 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
 }
 
 static inline u8 func_0204d45c_inline(s32 a0) {
-    return data_020b874c_inline3(a0)->mUnk_01 & 0xf;
+    return GetPlayerState(a0)->mAreaAndIcons & 0xf;
 }
 
 void CCommuFieldUpperNormal::func_0204d45c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, void *a9) {
@@ -587,7 +586,7 @@ void CCommuFieldUpperNormal::func_0204d45c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 void CCommuFieldUpperNormal::func_0204d550() {
     CCommuDataManager *v1;
     s32 v2;
-    struct Unk020b8878 *v3;
+    struct CommuPlayer *v3;
     s32 v6;
     s32 v4;
     s32 v5;
@@ -596,11 +595,11 @@ void CCommuFieldUpperNormal::func_0204d550() {
     s32 v10;
 
     v1 = mUnk_04;
-    v2 = v1->func_v29();
-    v3 = data_020b874c_inline2(v2);
-    v4 = v3->mUnk_216;
-    v5 = v3->mUnk_218;
-    v6 = data_020b874c_inline3(v2)->mUnk_01 & 0xf;
+    v2 = v1->GetAid();
+    v3 = GetPlayer(v2);
+    v4 = v3->mSavedX;
+    v5 = v3->mSavedY;
+    v6 = GetPlayerState(v2)->mAreaAndIcons & 0xf;
     v7 = 0;
     do {
         v9 = mUnk_3c[v7];
@@ -624,8 +623,8 @@ void CCommuFieldUpperNormal::func_0204d638(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     mUnk_15c[a1] = a2;
 }
 
-static inline s32 func_0204d668_inline0(Unk020b8878 *a0) {
-    return a0->mUnk_218 << 0xc;
+static inline s32 func_0204d668_inline0(CommuPlayer *a0) {
+    return a0->mSavedY << 0xc;
 }
 
 static inline s32 func_0204d668_inline1(CCommuFieldUpperNormal *a0) {
@@ -633,9 +632,9 @@ static inline s32 func_0204d668_inline1(CCommuFieldUpperNormal *a0) {
 }
 
 void CCommuFieldUpperNormal::func_0204d668(CCommuDataManager *a1) {
-    Unk020b8878 *v1 = &data_020b874c.mUnk_12c[a1->func_v29()];
+    CommuPlayer *v1 = &gCommuData.mPlayers[a1->GetAid()];
     s32 v2 = func_0204d668_inline0(v1);
-    s32 v3 = v1->mUnk_216 << 0xc;
+    s32 v3 = v1->mSavedX << 0xc;
     s32 v4 = func_0204df20();
     s32 v5 = (v3 >> 0xc) / v4;
     s32 v7 = (v2 >> 0xc) / v4;
@@ -753,14 +752,14 @@ void CCommuFieldUpperNormal::func_0204d88c(s32 a1, s32 a2, s32 a3) {
 }
 
 void CCommuFieldUpperNormal::func_0204da00() {
-    if (data_020b874c.mUnk_1028 == 0) {
+    if (gCommuData.mUseWireless == 0) {
         mUnk_08->mVisible = 0;
         return;
     }
     if (!mUnk_08) {
         return;
     }
-    mUnk_08->SetAnimation(func_02042298());
+    mUnk_08->SetAnimation(GetLinkLevel());
 }
 
 s32 CCommuFieldUpperNormal::func_0204da44() {
@@ -775,7 +774,7 @@ s32 CCommuFieldUpperNormal::func_0204da44() {
     mUnk_149 = mUnk_149 | mUnk_148;
     mUnk_148 = 0;
     v1 = mUnk_04;
-    mUnk_144 = v1->func_v17();
+    mUnk_144 = v1->GetConnectedMask();
     return 1;
 }
 
@@ -811,7 +810,7 @@ void CCommuFieldUpperNormal::func_0204daa0(s32 a1, s32 a2) {
 void CCommuFieldUpperNormal::func_0204dbd0() {
     s32 v1;
 
-    v1 = (data_020bd37c.func_0205f25c(data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_08))->mUnk_3c << 2;
+    v1 = (data_020bd37c.func_0205f25c(data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_08))->mUnk_3c << 2;
     mUnk_f0[4] = mUnk_29c->LoadObjFilesAt(1, 0, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 0x1d1);
 }
 
@@ -851,8 +850,8 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     if (v1 != 0) {
         return;
     }
-    struct Unk020b8878 *v4 = &data_020b874c.mUnk_12c[a1];
-    s32 v5 = v3->func_020443e8((s16) v4->mUnk_08);
+    struct CommuPlayer *v4 = &gCommuData.mPlayers[a1];
+    s32 v5 = v3->func_020443e8((s16) v4->mPokemonId);
     if (v5 != mUnk_128[a1]) {
         mUnk_148 = mUnk_148 | v2;
         v6 = mUnk_f0[a1];
@@ -866,7 +865,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
         mUnk_f0[a1] = mUnk_29c->LoadObjFilesAt(1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
         mUnk_128[a1] = v5;
     }
-    v11 = data_020bd37c.func_0205f25c(v4->mUnk_08);
+    v11 = data_020bd37c.func_0205f25c(v4->mPokemonId);
     if (!v11) {
         return;
     }
@@ -966,29 +965,29 @@ void CCommuFieldUpperNormal::func_0204dfac() {
     s32 i;
 
     v1 = mUnk_04;
-    switch (data_020b874c.mUnk_1178) {
+    switch (gCommuData.mQuestState) {
         case 2:
         case 3:
             return;
     }
-    v2 = v1->func_v29();
+    v2 = v1->GetAid();
     mUnk_14c[0] = v2;
-    v3 = v1->func_02043d20(v2 & 0xff);
+    v3 = v1->GetPlayerMode(v2 & 0xff);
     for (j = 1; j < 4; j++) {
         v4 = 1;
         for (i = 0; i < 4; i++) {
             if (i == v2) {
                 continue;
             }
-            if (v1->func_v18(i) == 0) {
+            if (v1->IsConnected(i) == 0) {
                 continue;
             }
             if (func_0204dfac_inline(mUnk_148, i)) {
                 continue;
             }
-            switch (v1->func_02043d20(i & 0xff)) {
+            switch (v1->GetPlayerMode(i & 0xff)) {
                 case 4:
-                    if (data_020b874c.mUnk_12c[i].mUnk_04 == 0) {
+                    if (gCommuData.mPlayers[i].mIsReceived == 0) {
                         continue;
                     }
                 case 1:
@@ -1025,7 +1024,7 @@ void CCommuFieldUpperNormal::func_0204e110(s32 a1, s32 a2, s32 a3) {
     s32 v1;
 
     mUnk_29c->SetButtonVisible(1, a2, 1);
-    v1 = data_020b874c.mUnk_10a0[a1].mUnk_02;
+    v1 = gCommuData.mUnk_10a0[a1].mUnk_02;
     if (v1 > 0x63) {
         v1 = 0x63;
     }
@@ -1054,7 +1053,7 @@ void CCommuFieldUpperNormal::func_0204e1cc(s32 a1, s32 a2) {
 }
 
 void CCommuFieldUpperNormal::func_0204e2d8(CCommuDataManager *a1) {
-    Unk020b8878 *v1;
+    CommuPlayer *v1;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -1064,9 +1063,9 @@ void CCommuFieldUpperNormal::func_0204e2d8(CCommuDataManager *a1) {
     s32 v10;
     s32 v11;
 
-    v1 = &data_020b874c.mUnk_12c[a1->func_v29()];
-    s32 v2 = v1->mUnk_218 * 0x1000;
-    v3 = v1->mUnk_216 * 0x1000;
+    v1 = &gCommuData.mPlayers[a1->GetAid()];
+    s32 v2 = v1->mSavedY * 0x1000;
+    v3 = v1->mSavedX * 0x1000;
     v4 = func_0204df20();
     v5 = (v3 >> 0xc) / v4;
     v6 = (v2 >> 0xc) / v4;
@@ -1076,7 +1075,7 @@ void CCommuFieldUpperNormal::func_0204e2d8(CCommuDataManager *a1) {
     }
     do {
         v9 = mUnk_a6[v7].mUnk_04;
-        if (v9 == 0x1000 || (a1)->func_02043e98(v9) != 0) {
+        if (v9 == 0x1000 || (a1)->GetActorState(v9) != 0) {
             v10 = data_020a7cd8 + ((s16) mUnk_a6[v7].mUnk_00 / v4 - v5) - 4;
             v11 = data_020a7ccc + ((s16) mUnk_a6[v7].mUnk_02 / v4 - v6) - 4;
             if (!(v10 > data_020a7ce0 - 4 && v10 < data_020a7cd4 && v11 > data_020a7cdc - 4 && v11 < data_020a7cd0)) {
@@ -1098,16 +1097,16 @@ void CCommuFieldUpperNormal::func_0204e45c(CCommuDataManager *a1) {
     for (i = 0; i < 3; i++) {
         mUnk_29c->SetButtonVisible(1, i + 0x2b, 0);
     }
-    v1 = a1->func_v29();
-    if ((data_020b874c.mUnk_12c[v1].mUnk_21a.mUnk_00 & 0x7f) != 4) {
+    v1 = a1->GetAid();
+    if ((gCommuData.mPlayers[v1].mPlayerState.mState & 0x7f) != 4) {
         return;
     }
-    v2 = a1->func_020448dc(v1);
+    v2 = a1->GetCaptureTarget(v1);
     if (v2 < 0) {
         return;
     }
     for (i = 1; i < 4; i++) {
-        if (v2 == a1->func_020448dc(func_0204e0f8(i))) {
+        if (v2 == a1->GetCaptureTarget(func_0204e0f8(i))) {
             mUnk_29c->SetButtonVisible(1, i + 0x2a, 1);
         }
     }

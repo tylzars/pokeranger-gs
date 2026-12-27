@@ -1298,7 +1298,7 @@ void CCapturePokemon::func_ov003_020f741c() {
         v3->mUnk_00 = 0xffff;
         v3++;
     } while (v4 < 6);
-    v5 = data_020b7c78.func_02041f5c(v1);
+    v5 = gCapturePokemonTable.GetEntry(v1);
     mUnk_24c = data_020bd37c.func_0205f25c(v1);
     func_ov003_020f752c(v5);
     func_ov003_020f7694();
@@ -1453,7 +1453,7 @@ void CCapturePokemon::func_ov003_020f7904() {
     mUnk_702 = 0;
     mUnk_704 = 0;
     func_v28();
-    data_020b7b38.func_02041e98(mUnk_242);
+    gCaptureBG.LoadByIndex(mUnk_242);
 }
 
 void CCapturePokemon::func_ov003_020f7944(s32 a1) {

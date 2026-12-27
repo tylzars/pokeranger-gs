@@ -23,7 +23,7 @@ void CCommuWaitingRoomState::Proc(CFieldContext *a1, s32 a2) {
     CCommuDataManager *v2;
 
     v1 = mUnk_98;
-    v2 = data_020b99f8;
+    v2 = gCommuDataManager;
     switch (v1) {
         case 2:
             break;
@@ -66,7 +66,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
     s32 v5;
     s32 *v4;
 
-    v1 = a2->func_v29();
+    v1 = a2->GetAid();
     if (func_ov002_02116170(a2)) {
         return 1;
     }
@@ -75,7 +75,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
     v3 = &gMessageWindow;
     v2 = a1->func_v11(v5 >> 0x15);
     a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
-    v4 = &data_020b874c.mUnk_117c;
+    v4 = &gCommuData.mIsStartRequested;
     a1->mUnk_b0.mUnk_34 = 0;
     if (!*v4) {
         if (mPlayerControl) {
@@ -89,12 +89,12 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
             return 0;
         }
     }
-    if (!v1 && !data_020b874c.mUnk_1180[0]) {
+    if (!v1 && !gCommuData.mIsPlayerReady[0]) {
         if (func_ov002_0211635c(a1)) {
             if (!a1->mUnk_57c8) {
                 a1->mUnk_57c8 = 1;
                 mUnk_98 = 1;
-                mUnk_9c = a2->func_v17();
+                mUnk_9c = a2->GetConnectedMask();
                 *v4 = 1;
                 v3->StartMessage(0x1000112, 9, 0, 1, 1, 1, 1, 0);
             }
@@ -114,12 +114,12 @@ s32 CCommuWaitingRoomState::func_ov002_02115d40(CFieldContext *a1, CCommuDataMan
     class MessageWindow *v2;
     s32 v3;
 
-    v1 = a2->func_v29();
+    v1 = a2->GetAid();
     v2 = &gMessageWindow;
     (a1->func_v11(-1))->func_ov002_021005e0();
     v3 = func_ov002_0211635c((CCommuContext *) a1);
-    if (mUnk_9c != a2->func_v17() || v3 == 0) {
-        data_020b874c.mUnk_117c = 0;
+    if (mUnk_9c != a2->GetConnectedMask() || v3 == 0) {
+        gCommuData.mIsStartRequested = 0;
         mUnk_98 = 0;
         gMessageWindow.CloseMessageWindow();
         return 0;
@@ -127,12 +127,12 @@ s32 CCommuWaitingRoomState::func_ov002_02115d40(CFieldContext *a1, CCommuDataMan
     if (v2->IsMessageActive() == 0 && v2->UpdateChoice() == 0) {
         v2->CloseMessageWindow();
         if (v2->GetChoice() == MESSAGE_CHOICE_LEFT) {
-            data_020b874c.mUnk_1180[v1] = 1;
+            gCommuData.mIsPlayerReady[v1] = 1;
             mUnk_98 = 4;
-            data_020b874c.mUnk_1198 = a2->func_v17();
+            gCommuData.mStartMemberMask = a2->GetConnectedMask();
             return 1;
         }
-        data_020b874c.mUnk_117c = 0;
+        gCommuData.mIsStartRequested = 0;
         mUnk_98 = 0;
     }
     return 0;
@@ -145,17 +145,17 @@ s32 CCommuWaitingRoomState::func_ov002_02115e64(CFieldContext *a1, CCommuDataMan
     if (func_ov002_02116170(a2)) {
         return 1;
     }
-    v1 = a2->func_v29();
+    v1 = a2->GetAid();
     (a1->func_v11(-1))->func_ov002_021005e0();
-    v2 = data_020b874c.mUnk_1180;
+    v2 = gCommuData.mIsPlayerReady;
     if (*v2) {
-        data_020b874c.mUnk_1198 = a2->func_v17();
+        gCommuData.mStartMemberMask = a2->GetConnectedMask();
         gMessageWindow.CloseMessageWindow();
         v2[v1] = 1;
         func_ov002_02116240(6);
         return 1;
     }
-    if (!data_020b874c.mUnk_117c) {
+    if (!gCommuData.mIsStartRequested) {
         gMessageWindow.CloseMessageWindow();
         mUnk_98 = 0;
     }
@@ -166,7 +166,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115f34(void *a1, CCommuDataManager *a2)
     s32 v1;
 
     for (v1 = 1; v1 < 4; v1++) {
-        if (a2->func_v18(v1) != 0 && data_020b874c.mUnk_1180[v1] == 0) {
+        if (a2->IsConnected(v1) != 0 && gCommuData.mIsPlayerReady[v1] == 0) {
             break;
         }
     }
@@ -192,14 +192,14 @@ s32 CCommuWaitingRoomState::func_ov002_02115ffc(CFieldContext *a1, CCommuDataMan
     s32 v2;
 
     v1 = &gScreenFaders;
-    data_020b7cc8 = 0;
+    gIsAcceptingEntry = 0;
     if (v1->IsFading(0) || v1->IsFading(1)) {
         return 0;
     }
     if (mUnk_94 != 0x2d && mUnk_94 != 0x2f) {
-        if (a2->func_020449d8()) {
-            data_020b874c.mUnk_1194 = 1;
-        } else if (!a2->func_v29() && a2->func_02044e28() <= 1) {
+        if (a2->IsDisconnected()) {
+            gCommuData.mExitKind = 1;
+        } else if (!a2->GetAid() && a2->CountConnected() <= 1) {
             goto l1;
         }
         v2 = mUnk_94;
@@ -217,15 +217,15 @@ s32 CCommuWaitingRoomState::func_ov002_021160d8(CFieldContext *a1, CCommuDataMan
     s32 v1;
     s32 v2;
 
-    if (a2->func_v12() == 0) {
-        if (a2->func_v13() == 0) {
-            a2->func_v11();
+    if (a2->IsIdle() == 0) {
+        if (a2->IsEnding() == 0) {
+            a2->Disconnect();
         }
         return 0;
     }
     v1 = mUnk_94;
     if (v1 != 0x2d && v1 != 0x2f) {
-        data_020b874c.mUnk_1028 = 0;
+        gCommuData.mUseWireless = 0;
         SetPowerManageMode(POWER_MANAGE_SLEEP);
     }
     v2 = mUnk_94;
@@ -239,9 +239,9 @@ s32 CCommuWaitingRoomState::func_ov002_02116170(CCommuDataManager *a1) {
     s32 v1;
 
     v1 = 0;
-    if (data_020b874c.mUnk_1028 == 0 || a1->func_v12() != 0) {
+    if (gCommuData.mUseWireless == 0 || a1->IsIdle() != 0) {
         v1 = 1;
-    } else if (a1->func_v29() != 0 && a1->func_020449d8() != 0) {
+    } else if (a1->GetAid() != 0 && a1->IsDisconnected() != 0) {
         v1 = 1;
     }
     if (v1 != 0) {
@@ -267,18 +267,18 @@ s32 CCommuWaitingRoomState::func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3) 
     CCommuDataManager *v2;
     s32 v7;
 
-    v2 = data_020b99f8;
-    v2->func_v29();
+    v2 = gCommuDataManager;
+    v2->GetAid();
     for (v7 = 0; v7 < 4; v7++) {
-        if (v2->func_v18(v7) != 0) {
+        if (v2->IsConnected(v7) != 0) {
             s32 v5;
             s32 v8;
 
-            if (v2->func_02043d20(v7 & 0xff) != 4) {
+            if (v2->GetPlayerMode(v7 & 0xff) != 4) {
                 break;
             }
-            v5 = (data_020b874c.mUnk_12c[v7].mUnk_21a.mUnk_04[0] << 0xc) - a1.mUnk_00;
-            v8 = data_020b874c.mUnk_12c[v7].mUnk_21a.mUnk_04[1];
+            v5 = (gCommuData.mPlayers[v7].mPlayerState.mPosition[0] << 0xc) - a1.mUnk_00;
+            v8 = gCommuData.mPlayers[v7].mPlayerState.mPosition[1];
             v8 = (s32) (v8 << 0xc);
             v8 = (s32) (v8 - a1.mUnk_04);
             if (AbsValue(v5) > a2 || AbsValue(v8) > a3) {

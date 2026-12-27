@@ -88,7 +88,7 @@ s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureC
         if (mUnk_08 == 0x96 && func_ov003_020d1634()) {
             a1->func_ov003_020d3d80(5);
         }
-        if (mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 && (data_020b797c.mUnk_13c.mUnk_06 & 1) == 0) {
+        if (mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
             v2->func_ov003_020d5860(data_ov003_0211e22c->mUnk_1c);
         }
         if (mUnk_08 == 0x78) {

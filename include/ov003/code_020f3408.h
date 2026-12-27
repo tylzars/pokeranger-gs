@@ -15,7 +15,7 @@ class CCapturePokemon;
 class CCapturePokemon;
 struct Unkov003_020f49f0Z;
 
-struct Unk02061940B;
+struct CapturePokemonEntry;
 
 class CCapturePokemonState;
 struct Unkov003_020f3968Z {
@@ -49,7 +49,7 @@ public:
     void func_ov003_020f3464();
     void func_ov003_020f34cc();
     void func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2);
-    CCapturePokemon *func_ov003_020f37b8(s32 a1, s32 a2, Unk02061940B *a3, CCapturePokemonState *a4);
+    CCapturePokemon *func_ov003_020f37b8(s32 a1, s32 a2, CapturePokemonEntry *a3, CCapturePokemonState *a4);
     s32 func_ov003_020f3ac0();
     s32 func_ov003_020f3b38();
     s32 func_ov003_020f3bb0();

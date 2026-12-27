@@ -48,7 +48,7 @@
 void CCommuPokemonManage::func_v9(s32 a1, CCommuDataManager *a2) {
     s32 v1;
 
-    v1 = a2->func_02043da0(data_020b874c.mUnk_34[a2->func_v29()].mUnk_00);
+    v1 = a2->GetCommandGroup(gCommuData.mPlayerCommands[a2->GetAid()].mCommand);
     switch (v1) {
         case 1:
             func_ov002_0210c334(a1, a2);
@@ -57,7 +57,7 @@ void CCommuPokemonManage::func_v9(s32 a1, CCommuDataManager *a2) {
             func_ov002_0210c444(a1, a2);
             break;
     }
-    a2->func_02043cd8();
+    a2->ClearGroupReceivedFlags();
 }
 
 void CCommuPokemonManage::func_ov002_0210c334(s32 a1, CCommuDataManager *a2) {
@@ -69,7 +69,7 @@ void CCommuPokemonManage::func_ov002_0210c334(s32 a1, CCommuDataManager *a2) {
     s32 v9;
     ActorIterator sp0;
 
-    v1 = data_020b874c.mUnk_01;
+    v1 = gCommuData.mSendPokemonGroupIndex;
     sp0.Init(&data_ov002_0212c590);
     v2 = 0;
     if (v2 >= mActorCount) {
@@ -84,10 +84,10 @@ void CCommuPokemonManage::func_ov002_0210c334(s32 a1, CCommuDataManager *a2) {
             v8 = (u16) v6->mUnk_08;
             if (v3 <= v8 && v8 < v5) {
                 v9 = 1;
-                v9 = (data_020b874c.mUnk_c4.mUnk_04 & (v9 << v8)) == 0 ? 0 : v9;
+                v9 = (gCommuData.mSharedMasks.mUnk_04 & (v9 << v8)) == 0 ? 0 : v9;
                 if (v9 != 0) {
                     func_ov002_0210c520(v6);
-                } else if (data_020b874c.mUnk_04 != 0) {
+                } else if (gCommuData.mUnk_04 != 0) {
                     func_ov002_0210cd4c(a1, v6);
                 }
                 func_ov002_0210c5e8(a2, v6, v8);
@@ -111,9 +111,9 @@ void CCommuPokemonManage::func_ov002_0210c444(s32 a1, CCommuDataManager *a2) {
         v2 = CFieldWildPokemonManage::Next(&sp0);
         if (v2) {
             v3 = v2->mUnk_08;
-            if (data_020b874c.mUnk_9bc[v3 / 3].mUnk_04 != 0) {
+            if (gCommuData.mAreaPokemonGroups[v3 / 3].mIsReceived != 0) {
                 func_ov002_0210c978(a2, v2, v3);
-                v4 = (data_020b874c.mUnk_c4.mUnk_04 & (1 << v3)) != 0;
+                v4 = (gCommuData.mSharedMasks.mUnk_04 & (1 << v3)) != 0;
                 if (v4 != 0) {
                     func_ov002_0210c520(v2);
                 }
@@ -138,8 +138,8 @@ CActor *CCommuPokemonManage::func_v8() {
     return new CCommuPokemon();
 }
 
-static inline struct Unk020422a4C *func_ov002_0210c5e8_inline(s32 a) {
-    struct Unk020422a4C *v1 = data_020b874c.mUnk_9bc[a / 3].mUnk_14;
+static inline struct CommuAreaPokemon *func_ov002_0210c5e8_inline(s32 a) {
+    struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a / 3].mPokemon;
 
     return &v1[a % 3];
 }
@@ -151,11 +151,11 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
     func_ov002_0210c5e8_inline(a3)->mUnk_02 = a2->mUnk_ba8;
     func_ov002_0210c5e8_inline(a3)->mUnk_00 = a2->mUnk_80c;
     v2 = a2->GetPosition()->mUnk_00 >> 0xc;
-    func_ov002_0210c5e8_inline(a3)->mUnk_04 &= 0xc000;
-    func_ov002_0210c5e8_inline(a3)->mUnk_04 |= (u16) (v2 & 0x3fff);
+    func_ov002_0210c5e8_inline(a3)->mX &= 0xc000;
+    func_ov002_0210c5e8_inline(a3)->mX |= (u16) (v2 & 0x3fff);
     v2 = a2->GetPosition()->mUnk_04 >> 0xc;
-    func_ov002_0210c5e8_inline(a3)->mUnk_06 &= 0xc000;
-    func_ov002_0210c5e8_inline(a3)->mUnk_06 |= (u16) (v2 & 0x3fff);
+    func_ov002_0210c5e8_inline(a3)->mY &= 0xc000;
+    func_ov002_0210c5e8_inline(a3)->mY |= (u16) (v2 & 0x3fff);
     v3 = a2->mUnk_1024;
     func_ov002_0210c5e8_inline(a3)->mUnk_03 = v3;
     v3 &= 0x7f;
@@ -236,7 +236,7 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
     }
 
     enum Unkov002_0210c978E k = (enum Unkov002_0210c978E)(a3 % 3);
-    struct Unk020422a4C *q = &data_020b874c.mUnk_9bc[a3 / 3].mUnk_14[k];
+    struct CommuAreaPokemon *q = &gCommuData.mAreaPokemonGroups[a3 / 3].mPokemon[k];
 
     a2->func_ov002_020fe6f0(q->mUnk_02);
 

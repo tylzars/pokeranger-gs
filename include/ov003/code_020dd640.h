@@ -49,7 +49,7 @@ struct Unkov003_020dd640E {
 struct Unkov003_020da348;
 
 struct Unkov003_020e433c;
-struct Unk020418d4Z;
+struct CapturePlayerEntry;
 class CCapturePlayer : public CCapturePlayerData {
 public:
     s32 func_ov003_020e27c0(struct Unkov003_020eb170B *a1);
@@ -99,7 +99,7 @@ public:
     void func_ov003_020dfdb4();
     void func_ov003_020de690(s32 a1);
     s32 func_ov003_020de9c0(s32 a1, class CCaptureCommandManage *a2, u8 *a3);
-    struct Unk020418d4Z *func_ov003_020df8ec();
+    struct CapturePlayerEntry *func_ov003_020df8ec();
     s32 func_ov003_020e0a24();
     s32 func_ov003_020ddf6c();
     s32 func_ov003_020e0a44(s32 a1);

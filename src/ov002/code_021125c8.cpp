@@ -50,7 +50,7 @@ u32 data_ov002_0212ccf8[0x7f];
 
 void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
-    struct Unk020422a4B *v2;
+    struct CommuPlayerState *v2;
 
     mUnk_50 = a1->mUnk_21ac;
     mUnk_48 = 1;
@@ -58,17 +58,17 @@ void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     mUnk_58.func_02065940(mUnk_7c, 0x80);
     a1->func_v11(-1)->SetFacingMode(1, 0);
     mUnk_54 = 0;
-    v2 = &data_020b874c.mUnk_12c[(u8) data_020b99f8->func_v29()].mUnk_21a;
-    v2->mUnk_00 &= 0x7f;
-    v2->mUnk_00 |= 0x80;
+    v2 = &gCommuData.mPlayers[(u8) gCommuDataManager->GetAid()].mPlayerState;
+    v2->mState &= 0x7f;
+    v2->mState |= 0x80;
 }
 
 static inline BOOL func_ov002_02112670_inline(u8 a) {
-    return (data_020b874c_inline3(a)->mUnk_00 & 0x80) ? TRUE : FALSE;
+    return (GetPlayerState(a)->mState & 0x80) ? TRUE : FALSE;
 }
 
 static inline void func_ov002_02112670_inline2(u8 a) {
-    data_020b874c_inline3(a)->mUnk_00 &= 0x7f;
+    GetPlayerState(a)->mState &= 0x7f;
 }
 
 void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
@@ -107,12 +107,12 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 1: {
-            CCommuDataManager *c = data_020b99f8;
-            if (!c->func_v12() && data_020b874c.mUnk_1178 != 2) {
-                s32 d = c->func_v29();
+            CCommuDataManager *c = gCommuDataManager;
+            if (!c->IsIdle() && gCommuData.mQuestState != 2) {
+                s32 d = c->GetAid();
                 s32 i;
                 for (i = 0; i < 4; i++) {
-                    if (i != d && c->func_v18(i) && !func_ov002_02112670_inline(i)) {
+                    if (i != d && c->IsConnected(i) && !func_ov002_02112670_inline(i)) {
                         break;
                     }
                 }
@@ -146,17 +146,17 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 8: {
-            CCommuDataManager *c = data_020b99f8;
-            s32 d = c->func_v29();
+            CCommuDataManager *c = gCommuDataManager;
+            s32 d = c->GetAid();
             func_ov002_02112670_inline2(d);
             if (b->mUnk_1f18 != 0) {
                 return;
             }
-            if (data_020b874c.mUnk_1178 != 2) {
-                if (!c->func_v12()) {
+            if (gCommuData.mQuestState != 2) {
+                if (!c->IsIdle()) {
                     s32 i;
                     for (i = 0; i < 4; i++) {
-                        if (i != d && c->func_v18(i) && func_ov002_02112670_inline(i)) {
+                        if (i != d && c->IsConnected(i) && func_ov002_02112670_inline(i)) {
                             break;
                         }
                     }
@@ -167,12 +167,12 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 b->mUnk_1f18 = 1;
                 b->mUnk_1f1c = 0;
             } else {
-                s32 e = data_020b874c.mUnk_fa8;
+                s32 e = gCommuData.mOwnPokemonCount;
                 for (s32 i = 0; i < e; i++) {
-                    data_020b874c.mUnk_fb4[d].mUnk_00[i] = data_020b874c.mUnk_f98[i];
-                    data_020b874c.mUnk_fb4[d].mUnk_10[i] = d;
+                    gCommuData.mPlayerPokemon[d].mPokemonIds[i] = gCommuData.mOwnPokemonIds[i];
+                    gCommuData.mPlayerPokemon[d].mOwners[i] = d;
                 }
-                data_020b874c.mUnk_fb4[d].mUnk_18 = e;
+                gCommuData.mPlayerPokemon[d].mCount = e;
                 b->mUnk_1f18 = 10;
                 b->mUnk_1f1c = 0;
             }

@@ -114,9 +114,9 @@ void CCommuWaitingRoom::InitGraphics() {
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    v1 = data_020b99f8;
-    v1->func_02044610(v1->func_v29(), data_020bd32c.func_0205c3a4_inline()->mUnk_04);
-    data_020b874c.mUnk_1020 = -1;
+    v1 = gCommuDataManager;
+    v1->SetPlayerName(v1->GetAid(), data_020bd32c.func_0205c3a4_inline()->mUnk_04);
+    gCommuData.mClearTimeLeft = -1;
 }
 
 void CCommuWaitingRoom::ReleaseResource() {
@@ -141,15 +141,15 @@ void CCommuWaitingRoom::ReleaseResource() {
     func_ov002_020d3fac();
     gGameSystem.mFlags.mUpdatesInput = 1;
     for (v4 = 0; v4 < 4; v4++) {
-        data_020b874c_inline3(v4)->mUnk_08 = 0x4000;
+        GetPlayerState(v4)->mAngle = 0x4000;
     }
 }
 
 void CCommuWaitingRoom::LoadResource() {
     CFieldContext *b = new CCommuWaitingRoomContext;
     b->func_ov002_020d3f9c();
-    mUnk_20 = data_020b99f8;
-    data_020b874c.mUnk_1199 = 1;
+    mUnk_20 = gCommuDataManager;
+    gCommuData.mUnk_1199 = 1;
     mUnk_14 = data_ov002_021260e0;
     mUnk_10 = (CFieldState *) &data_ov002_0212cf00;
     mUnk_14->mUnk_1f14 = 26;
@@ -173,18 +173,18 @@ void CCommuWaitingRoom::LoadResource() {
     a.mUnk_72 = 0;
     a.mUnk_74 = 0;
     a.mUnk_5e = 0x4000;
-    a.mUnk_80 = mUnk_20->func_v29();
+    a.mUnk_80 = mUnk_20->GetAid();
     func_ov002_02114490();
     for (s32 i = 0; i < 4; i++) {
         a.mUnk_00_a[i].mUnk_00 = 1;
         s32 x, y;
-        x = data_020b874c_inline3(i)->mUnk_04[0];
-        y = data_020b874c_inline3(i)->mUnk_04[1];
+        x = GetPlayerState(i)->mPosition[0];
+        y = GetPlayerState(i)->mPosition[1];
         x <<= 12;
         y = (s32) (y << 12);
         a.mUnk_00_a[i].mUnk_08.mUnk_00 = x;
         a.mUnk_00_a[i].mUnk_08.mUnk_04 = y;
-        a.mUnk_00_a[i].mUnk_04 = data_020b874c_inline2(i)->mUnk_08;
+        a.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
     }
     a.mUnk_40 = NULL;
     a.mUnk_44 = 0;
@@ -201,7 +201,7 @@ void CCommuWaitingRoom::LoadResource() {
 BOOL CCommuWaitingRoom::func_v11() {
     LoadResource();
     mIsLoaded = TRUE;
-    mUnk_20->mUnk_20 = 1;
+    mUnk_20->mElapsedFrames = 1;
     return TRUE;
 }
 
@@ -225,13 +225,13 @@ void CCommuWaitingRoom::func_ov002_02114490() {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk020422a4B *v5;
+    struct CommuPlayerState *v5;
     s32 v6;
 
     v1 = mUnk_20;
-    v2 = v1->func_v29();
+    v2 = v1->GetAid();
     v3 = 0xa0;
-    data_020b874c_inline3(v2)->mUnk_01 = data_020b874c_inline3(v2)->mUnk_01 & 0xf0;
+    GetPlayerState(v2)->mAreaAndIcons = GetPlayerState(v2)->mAreaAndIcons & 0xf0;
     if ((v2 & 1) == 0) {
         v3 = 0;
     }
@@ -239,13 +239,13 @@ void CCommuWaitingRoom::func_ov002_02114490() {
     if ((v2 & 2) == 0) {
         v4 = 0;
     }
-    data_020b874c_inline3(v2)->mUnk_04[0] = v3 + 0xc0;
-    data_020b874c_inline3(v2)->mUnk_04[1] = v4 + 0x14a;
-    data_020b874c_inline3(v2)->mUnk_08 = 0x4000;
-    v1->func_02044308(v2);
-    v6 = data_020bd4e8.func_0205f640(data_020b874c.mUnk_10a0[v2].mUnk_02);
-    data_020b874c.mUnk_12c[v2].mUnk_21a.mUnk_02[0] = data_020b874c_inline4(v2)[1] = v6;
-    data_020b874c.mUnk_c4.mUnk_14[v2] = -1;
+    GetPlayerState(v2)->mPosition[0] = v3 + 0xc0;
+    GetPlayerState(v2)->mPosition[1] = v4 + 0x14a;
+    GetPlayerState(v2)->mAngle = 0x4000;
+    v1->SavePlayerPosition(v2);
+    v6 = data_020bd4e8.func_0205f640(gCommuData.mUnk_10a0[v2].mUnk_02);
+    gCommuData.mPlayers[v2].mPlayerState.mGauge[0] = GetPlayerGauge(v2)[1] = v6;
+    gCommuData.mSharedMasks.mCaptureTargets[v2] = -1;
 }
 
 void CCommuWaitingRoom::func_v14() {}

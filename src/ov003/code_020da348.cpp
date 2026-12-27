@@ -63,18 +63,18 @@ Unkov003_020da348::~Unkov003_020da348() {
 
 void Unkov003_020da348::func_ov003_020da39c() {
     struct Unkov003_020dcb38 *v1;
-    struct Unkov003_020d1d38W *v2;
+    struct CaptureSetup *v2;
 
     mUnk_00 = 1;
     v1 = &data_ov003_0211e538;
-    v2 = &data_020b797c.mUnk_13c;
+    v2 = &gCaptureData.mSetup;
     mUnk_1808 = v1->mUnk_04->mUnk_00;
     mUnk_1800 = v1->mUnk_04->mUnk_02;
-    if ((v2->mUnk_06 & 1) != 0) {
+    if ((v2->mFlags & 1) != 0) {
         mUnk_1800 = mUnk_1800 - 3;
     }
     mUnk_1804 = mUnk_1800;
-    if ((v2->mUnk_06 & 4) != 0) {
+    if ((v2->mFlags & 4) != 0) {
         mUnk_1804 = 1;
     }
     mUnk_180c = 0;
@@ -91,7 +91,7 @@ void func_ov003_020da43c(Unkov003_020da348 *a0) {
     if (data_ov003_0211e224->func_ov003_020d40e0() != 0) {
         return;
     }
-    if (data_020b797c.mUnk_6c[0].mUnk_19 == 0) {
+    if (gCaptureData.mPlayers[0].mUnk_19 == 0) {
         return;
     }
     gSoundManager.LoadGroup(0xd2);

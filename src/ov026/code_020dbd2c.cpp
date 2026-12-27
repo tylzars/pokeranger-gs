@@ -139,11 +139,11 @@ void CMultiPlayQuestSelectLeaderScene::func_v36() {
     CCommuDataManager *v2;
 
     v1 = mUnk_2398->GetMessage(0x10000f4, func_v28());
-    v2 = data_020b99f8;
+    v2 = gCommuDataManager;
     if (!v2) {
         return;
     }
-    v2->func_02044990((s8 *) v1);
+    v2->SetMessageText((s8 *) v1);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
@@ -157,7 +157,7 @@ void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
     if (v1 < 0) {
         return;
     }
-    flag = &data_020b874c.mUnk_126a;
+    flag = &gCommuData.mUnk_126a;
     do {
         v3 = 0;
         if (v1 == 0x18) {

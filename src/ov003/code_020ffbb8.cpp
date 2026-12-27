@@ -84,8 +84,8 @@ void CCommuCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
     s32 v2;
     struct Unkov003_020d1578B sp0;
 
-    v1 = data_020b99f8;
-    v2 = data_020b874c.mUnk_34[v1->func_v29()].mUnk_00;
+    v1 = gCommuDataManager;
+    v2 = gCommuData.mPlayerCommands[v1->GetAid()].mCommand;
     switch (v2) {
         case 5:
             sp0.mUnk_01 = 0;

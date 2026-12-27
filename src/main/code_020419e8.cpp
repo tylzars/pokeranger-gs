@@ -12,126 +12,127 @@
 #include "code_02074c1c.h"
 #include "g3_inlines.h"
 
-CCaptureBG data_020b7b38;
+CCaptureBG gCaptureBG;
 
 extern "C" void AddCommandListScale(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3);
 
-s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
-    CBinaryFileLoadManage *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+s32 CCaptureBG::Load(s32 charFileId, s32 paletteFileId) {
+    CBinaryFileLoadManage *fileManager;
+    s32 isCharDone;
+    s32 charState;
+    s32 isPaletteDone;
 
-    func_02041adc();
-    v2 = func_020aa2d4_inline();
-    gBinaryFileLoadManage->Load(&mUnk_0c, a1, 0, 0);
-    v2->Load(&mUnk_28, a2, 0, 0);
-    v3 = 0;
-    mUnk_44 = NULL;
-    mUnk_48 = 0;
-    mUnk_132 = 0x7fff;
-    mUnk_12e = v3;
-    v4 = mUnk_0c.mUnk_14;
-    if (v4 == 5) {
-        v3 = 1;
+    Release();
+    fileManager = func_020aa2d4_inline();
+    gBinaryFileLoadManage->Load(&mCharFile, charFileId, NULL, 0);
+    fileManager->Load(&mPaletteFile, paletteFileId, NULL, 0);
+    isCharDone = 0;
+    mTexture = NULL;
+    mTexturePalette = NULL;
+    mColor = 0x7fff;
+    mLoadState = isCharDone;
+    charState = mCharFile.mUnk_14;
+    if (charState == 5) {
+        isCharDone = 1;
     }
-    if (v3 == 0) {
-        return v4;
+    if (isCharDone == 0) {
+        return charState;
     }
-    v5 = mUnk_28.mUnk_14 == 5;
-    if (v5 == 0) {
-        return v5;
+    isPaletteDone = mPaletteFile.mUnk_14 == 5;
+    if (isPaletteDone == 0) {
+        return isPaletteDone;
     }
-    mUnk_44 = gTexturePool.CreateTexture(mUnk_0c.mCharData, 0, 1);
-    mUnk_48 = gPalettePool.CreatePalette(mUnk_28.mPaletteData, 1);
-    func_02041b64();
-    mUnk_12e = 3;
+    mTexture = gTexturePool.CreateTexture(mCharFile.mCharData, 0, 1);
+    mTexturePalette = gPalettePool.CreatePalette(mPaletteFile.mPaletteData, 1);
+    BuildCommandLists();
+    mLoadState = 3;
     return 3;
 }
 
-void CCaptureBG::func_02041adc() {
-    CTexture *v1;
-    s32 v2;
+void CCaptureBG::Release() {
+    CTexture *texture;
+    s32 unused;
 
-    v1 = mUnk_44;
-    if (v1 != 0) {
-        gTexturePool.DeleteTexture(v1);
-        mUnk_0c.Unload();
-        mUnk_44 = 0;
+    texture = mTexture;
+    if (texture != NULL) {
+        gTexturePool.DeleteTexture(texture);
+        mCharFile.Unload();
+        mTexture = NULL;
     }
-    struct TexturePalette *v5 = mUnk_48;
-    if (v5 != 0) {
-        gPalettePool.DeletePalette(v5);
-        mUnk_28.Unload();
-        mUnk_48 = 0;
+    struct TexturePalette *palette = mTexturePalette;
+    if (palette != NULL) {
+        gPalettePool.DeletePalette(palette);
+        mPaletteFile.Unload();
+        mTexturePalette = NULL;
     }
     mUnk_04 = -1;
-    mUnk_12e = 0;
-    mUnk_12c = 0;
-    mUnk_12f = 0x1f;
-    mUnk_130 = 0;
-    mUnk_4c = 0;
-    mUnk_50 = 0;
+    mLoadState = 0;
+    mDepth = 0;
+    mAlpha = 0x1f;
+    mPolygonId = 0;
+    mX = 0;
+    mY = 0;
 }
 
-void CCaptureBG::func_02041b64() {
-    struct TexturePalette *v1;
-    CTexture *v2;
-    struct CommandListWriter b20;
+void CCaptureBG::BuildCommandLists() {
+    struct TexturePalette *palette;
+    CTexture *texture;
+    struct CommandListWriter writer;
 
-    InitCommandList(&b20, mUnk_54, 0x50);
-    AddCommandListScale(&b20, 0x1000000, 0x1000000, 0x1000);
-    AddCommandListMtxMode(&b20, 3);
-    AddCommandListMtxIdentity(&b20);
-    AddCommandListMtxMode(&b20, 1);
-    AddCommandListPolygonAttr(&b20, 0, 0, 3, mUnk_130, mUnk_12f, 0);
-    mUnk_124 = FinishCommandList(&b20);
-    DC_StoreRange(mUnk_54, mUnk_124);
-    InitCommandList(&b20, mUnk_a4, 0x80);
-    v1 = mUnk_48;
-    AddCommandListTexPalette(&b20, (u16) v1->mVramKey << 3, v1->mFormat);
-    v2 = mUnk_44;
-    AddCommandListTexImage(&b20, v2->mFormat, 0, v2->mWidthCode, v2->mHeightCode, 3, 0, 0, (u16) v2->mVramKey << 3);
-    AddCommandListBegin(&b20, 1);
-    AddCommandListColor(&b20, mUnk_132);
-    AddCommandListTexCoord(&b20, 0, 0);
-    AddCommandListVertex(&b20, 0, 0, mUnk_12c);
-    AddCommandListTexCoord(&b20, 0, 0xc8000);
-    AddCommandListVertexXy(&b20, 0, 0xc8);
-    AddCommandListTexCoord(&b20, 0x100000, 0xc8000);
-    AddCommandListVertexXy(&b20, 0x100, 0xc8);
-    AddCommandListTexCoord(&b20, 0x100000, 0);
-    AddCommandListVertexXy(&b20, 0x100, 0);
-    AddCommandListEnd(&b20);
-    mUnk_128 = FinishCommandList(&b20);
-    DC_StoreRange(mUnk_a4, mUnk_128);
+    InitCommandList(&writer, mSetupList, 0x50);
+    AddCommandListScale(&writer, 0x1000000, 0x1000000, 0x1000);
+    AddCommandListMtxMode(&writer, 3);
+    AddCommandListMtxIdentity(&writer);
+    AddCommandListMtxMode(&writer, 1);
+    AddCommandListPolygonAttr(&writer, 0, 0, 3, mPolygonId, mAlpha, 0);
+    mSetupListSize = FinishCommandList(&writer);
+    DC_StoreRange(mSetupList, mSetupListSize);
+    InitCommandList(&writer, mQuadList, 0x80);
+    palette = mTexturePalette;
+    AddCommandListTexPalette(&writer, (u16) palette->mVramKey << 3, palette->mFormat);
+    texture = mTexture;
+    AddCommandListTexImage(&writer, texture->mFormat, 0, texture->mWidthCode, texture->mHeightCode, 3, 0, 0,
+                           (u16) texture->mVramKey << 3);
+    AddCommandListBegin(&writer, 1);
+    AddCommandListColor(&writer, mColor);
+    AddCommandListTexCoord(&writer, 0, 0);
+    AddCommandListVertex(&writer, 0, 0, mDepth);
+    AddCommandListTexCoord(&writer, 0, 0xc8000);
+    AddCommandListVertexXy(&writer, 0, 0xc8);
+    AddCommandListTexCoord(&writer, 0x100000, 0xc8000);
+    AddCommandListVertexXy(&writer, 0x100, 0xc8);
+    AddCommandListTexCoord(&writer, 0x100000, 0);
+    AddCommandListVertexXy(&writer, 0x100, 0);
+    AddCommandListEnd(&writer);
+    mQuadListSize = FinishCommandList(&writer);
+    DC_StoreRange(mQuadList, mQuadListSize);
 }
 
-void CCaptureBG::func_02041d28() {
-    s32 v1;
-    BOOL v2;
-    BOOL v3;
+void CCaptureBG::Update() {
+    s32 state;
+    BOOL isCharDone;
+    BOOL isPaletteDone;
 
-    v1 = mUnk_12e;
-    switch (v1) {
+    state = mLoadState;
+    switch (state) {
         default:
             return;
         case 0:
-            v2 = mUnk_0c.mUnk_14 == 5;
-            if (!v2) {
+            isCharDone = mCharFile.mUnk_14 == 5;
+            if (!isCharDone) {
                 return;
             }
-            v3 = mUnk_28.mUnk_14 == 5;
-            if (!v3) {
+            isPaletteDone = mPaletteFile.mUnk_14 == 5;
+            if (!isPaletteDone) {
                 return;
             }
-            mUnk_44 = gTexturePool.CreateTexture(mUnk_0c.mCharData, 0, 1);
-            mUnk_48 = gPalettePool.CreatePalette(mUnk_28.mPaletteData, 1);
-            mUnk_12e = 2;
+            mTexture = gTexturePool.CreateTexture(mCharFile.mCharData, 0, 1);
+            mTexturePalette = gPalettePool.CreatePalette(mPaletteFile.mPaletteData, 1);
+            mLoadState = 2;
             return;
         case 2:
-            func_02041b64();
-            mUnk_12e = 3;
+            BuildCommandLists();
+            mLoadState = 3;
             return;
         case 3:
             gRenderer.AddDrawable(this);
@@ -139,33 +140,33 @@ void CCaptureBG::func_02041d28() {
     }
 }
 
-s32 CCaptureBG::func_v2(s32 a1, struct Unk020031ac *a2) {
-    s32 v1;
+s32 CCaptureBG::func_v2(s32 depth, struct Unk020031ac *params) {
+    s32 y;
 
     reg_G3_VIEWPORT = 0xbfff0000;
     G3_MtxMode(1);
     G3_Identity();
-    v1 = mUnk_50;
-    G3_Translate(mUnk_4c, v1 - 0x4000, a1);
+    y = mY;
+    G3_Translate(mX, y - 0x4000, depth);
     return 1;
 }
 
-void CCaptureBG::func_v3(IDrawableListener *a1) {
+void CCaptureBG::func_v3(IDrawableListener *listener) {
     G3_PushMtx();
-    MI_SendGXCommand(3, mUnk_54, mUnk_124);
-    MI_SendGXCommand(3, mUnk_a4, mUnk_128);
+    MI_SendGXCommand(3, mSetupList, mSetupListSize);
+    MI_SendGXCommand(3, mQuadList, mQuadListSize);
     G3_PopMtx(1);
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CCaptureBG::func_02041e98(s32 a1) {
-    func_020419e8((a1 << 1) + 0x1a00, (a1 << 1) + 0x1a01);
+void CCaptureBG::LoadByIndex(s32 index) {
+    Load((index << 1) + 0x1a00, (index << 1) + 0x1a01);
 }
 
-void CCaptureBG::func_02041eb4(s32 a1, s32 a2) {
-    mUnk_4c = a1;
-    mUnk_50 = a2;
+void CCaptureBG::SetPosition(s32 xPos, s32 yPos) {
+    mX = xPos;
+    mY = yPos;
 }

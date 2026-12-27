@@ -286,7 +286,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     }
     v2 = &mUnk_ec8[v1];
     v3 = data_020bd37c.func_0205f25c(a1);
-    data_020b7c78.func_02041f5c(a1);
+    gCapturePokemonTable.GetEntry(a1);
     v2->func_ov003_020e9ef8(a1, a2, 1);
     v4 = &data_ov003_0211e134.mUnk_18[mUnk_ed5];
     v5 = v4->mUnk_04;
@@ -320,7 +320,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     }
     v2 = &mUnk_ec8[v1];
     v3 = data_020bd37c.func_0205f25c(a1);
-    data_020b7c78.func_02041f5c(a1);
+    gCapturePokemonTable.GetEntry(a1);
     v2->func_ov003_020e9fa8(a1, a2, a3, 1);
     v4 = &data_ov003_0211e134.mUnk_18[mUnk_ed5];
     v5 = v4->mUnk_04;
@@ -350,7 +350,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
     }
     v2 = &mUnk_ec8[v1];
     v3 = data_020bd37c.func_0205f25c(a1);
-    data_020b7c78.func_02041f5c(a1);
+    gCapturePokemonTable.GetEntry(a1);
     v2->func_ov003_020ea02c(a1, a2, a3, 1);
     v4 = RequestActorData(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     if (v4 != 0) {

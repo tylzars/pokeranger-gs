@@ -137,7 +137,7 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     CCommuDataManager *v1;
     s32 v2;
     s32 v3;
-    struct Unk020b8838 *v4;
+    struct CommuPlayerStatus *v4;
     s32 v7;
     s32 v5;
     s32 v6;
@@ -149,8 +149,8 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     s32 v14;
 
     v1 = mUnk_08;
-    v2 = v1->func_v29();
-    if (mUnk_08->func_02043d20(v2 & 0xff) == 4) {
+    v2 = v1->GetAid();
+    if (mUnk_08->GetPlayerMode(v2 & 0xff) == 4) {
         if ((mUnk_00 & 0x80) != 0) {
             v3 = 1;
         } else {
@@ -161,14 +161,14 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
         }
         return;
     }
-    v4 = &data_020b874c.mUnk_ec[v2];
+    v4 = &gCommuData.mPlayerStatuses[v2];
     mUnk_00 = mUnk_00 & ~0x80;
     v7 = -1;
     v5 = 0;
-    v6 = (*&v4->mUnk_04 & 0x1000000000000ULL) != 0;
+    v6 = (*&v4->mFlags & 0x1000000000000ULL) != 0;
     if (v6 == 0) {
-        v8 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
-        v5 = v8->mUnk_0a - data_020b874c.mUnk_1024;
+        v8 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
+        v5 = v8->mUnk_0a - gCommuData.mQuestCatchCount;
         if (v5 <= 0) {
             v7 = 1;
             v5 = 0;
@@ -181,7 +181,7 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
             }
         }
     } else {
-        v10 = (data_020b874c.mUnk_ec[0].mUnk_04 & 0x2000000000000ULL) != 0;
+        v10 = (gCommuData.mPlayerStatuses[0].mFlags & 0x2000000000000ULL) != 0;
         if (v10 != 0) {
             if (mUnk_0c[0] != 0) {
                 mUnk_00 = (mUnk_00 | 0x21) & ~0x52;
@@ -204,7 +204,7 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     if (v7 == 1) {
         CopyString(mUnk_0c, v11->GetMessage(0x1000112, 1));
     } else {
-        v12 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
+        v12 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
         func_0204e650(mUnk_0c, v12->mUnk_16, v12->mUnk_08, (u16) v5);
     }
     v13 = 1;
@@ -282,7 +282,7 @@ void UnkStruct_0204e5d0::func_0204ed38() {
                 v6 = (v1 & 0x80) != 0;
                 if (v6 != 0) {
                     mUnk_4c = 0;
-                    v5 = data_020b874c.mUnk_1214;
+                    v5 = gCommuData.mMessageText;
                 } else {
                     v5 = gMessageFiles.GetMessage(0x1000112, mUnk_58);
                     mUnk_4c = 0xb4;

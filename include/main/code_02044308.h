@@ -30,13 +30,13 @@ public:
     /* 544 */ s32 mUnk_544;
 };
 
-extern s32 data_020b99f0;
+extern s32 gWirelessState;
 
-s32 func_020445a8(void *a0, s32 a1);
-s32 func_020445c4(void *a0, s32 a1);
-s32 func_020445e0(void *a0, s32 a1);
-s8 *func_0204467c(void *a0, s32 a1);
-u8 *func_0204463c(CCommuDataManager *a0, s8 *a1);
-s32 func_02044758(void *a0, s32 a1);
+s32 func_020445a8(void *manager, s32 aid);
+s32 func_020445c4(void *manager, s32 aid);
+s32 func_020445e0(void *manager, s32 aid);
+s8 *GetHostBssid(void *manager, s32 host);
+u8 *SetOwnName(CCommuDataManager *manager, s8 *name);
+s32 HasQuestMark(void *manager, s32 mark);
 void func_02044ec8(s32 a0, s32 a1);
 void func_02044efc(WirelessMessage *a0);

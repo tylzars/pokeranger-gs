@@ -5,9 +5,9 @@
 
 struct Unk0201620cY;
 struct Unk0201620cZ;
-struct Unk02061940B;
-struct Unk020b797c;
-struct Unkov003_020d1d38T;
+struct CapturePokemonEntry;
+struct CaptureData;
+struct CaptureOutcome;
 
 struct Unk0201620cZ {
     /* 000 */ s32 pad_00[1014];
@@ -27,31 +27,31 @@ struct Unk0201620cY {
     /* 2374 */ s32 (*mUnk_2374)(...);
 };
 
-struct Unk02061940B {
+struct CapturePokemonEntry {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mPokemonId;
     /* 6 */ u16 mUnk_06;
     /* 8 */ u16 mUnk_08;
     /* a */ u8 pad_0a[0x2];
 };
 
-void func_020418d4(struct Unk020b797c *a0);
+void InitCaptureData(struct CaptureData *data);
 
-struct Unkov003_020d1d38W {
-    /* 00 */ u16 mUnk_00;
+struct CaptureSetup {
+    /* 00 */ u16 mSeqKind;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mFlags;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 pad_11[0x3];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
+    /* 14 */ s32 mTutorialIndex;
+    /* 18 */ u16 mMessageIndex;
     /* 1a */ u16 mUnk_1a;
 };
 
-struct Unkov003_020d3254D {
+struct CaptureRecordUpdate {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
@@ -63,26 +63,26 @@ struct Unkov003_020d3254D {
     /* 0b */ u8 mUnk_0b;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10[7];
+    /* 10 */ s32 mIsPartyRemoved[7];
 };
 
-struct Unkov003_020d1d38T {
-    /* 00 */ s32 mUnk_00;
+struct CaptureOutcome {
+    /* 00 */ s32 mResult;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x20];
-    /* 28 */ struct Unkov003_020d3254D mUnk_28;
+    /* 28 */ struct CaptureRecordUpdate mRecordUpdate;
 };
 
-/* one pokemon carried into a capture */
-struct Unk020418d4Z {
-    /* 00 */ s32 mUnk_00;
+/* one player of a capture */
+struct CapturePlayerEntry {
+    /* 00 */ s32 mLevelPoints;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
+    /* 08 */ u8 mLevel;
+    /* 09 */ u8 mGaugeValue;
+    /* 0a */ u8 mGaugeMax;
+    /* 0b */ u8 mSecondGaugeValue;
+    /* 0c */ u8 mSecondGaugeMax;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x3];
     /* 11 */ u8 mUnk_11[7];
@@ -92,26 +92,26 @@ struct Unk020418d4Z {
     /* 1b */ u8 mUnk_1b;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 mUnk_1d;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20[10];
+    /* 1e */ u16 mPartyCount;
+    /* 20 */ u16 mPartyPokemonIds[10];
 };
 
-struct Unk020b797c {
-    Unk020b797c() {
-        func_020418d4(this);
+struct CaptureData {
+    CaptureData() {
+        InitCaptureData(this);
     }
-    void func_020419d0(s32 a1, s32 a2);
-    void func_02041998(s32 a1, s32 a2, s32 a3, u16 a4);
+    void AddPokemonWrapper(s32 a1, s32 a2);
+    void AddPokemon(s32 a1, s32 a2, s32 a3, u16 a4);
 
-    /* 000 */ u32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
+    /* 000 */ u32 mPokemonCount;
+    /* 004 */ s32 mPlayerCount;
+    /* 008 */ u8 mOwnAid;
     /* 009 */ u8 pad_09[0x3];
-    /* 00c */ struct Unk02061940B mUnk_0c[8];
-    /* 06c */ struct Unk020418d4Z mUnk_6c[4];
-    /* 13c */ struct Unkov003_020d1d38W mUnk_13c;
+    /* 00c */ struct CapturePokemonEntry mPokemon[8];
+    /* 06c */ struct CapturePlayerEntry mPlayers[4];
+    /* 13c */ struct CaptureSetup mSetup;
     /* 158 */ u8 pad_158[0x4];
-    /* 15c */ struct Unkov003_020d1d38T mUnk_15c;
+    /* 15c */ struct CaptureOutcome mOutcome;
 };
 
 class CCaptureToFieldSceneP : public CCaptureToFieldScene {
@@ -128,5 +128,5 @@ struct Unk0209c53c {
 
 extern const struct Unk0209c53c data_0209c53c[59];
 extern s32 data_020a8c90[];
-extern struct Unk020b797c data_020b797c;
+extern struct CaptureData gCaptureData;
 extern s32 data_020bd518;

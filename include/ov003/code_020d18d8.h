@@ -198,7 +198,7 @@ struct Unkov003_020d32dcZ {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-extern CCaptureBG data_020b7b38;
+extern CCaptureBG gCaptureBG;
 extern class CCaptureCommandManage data_ov003_0211df3c;
 extern struct Unkov003_0211e228 data_ov003_021222c0;
 

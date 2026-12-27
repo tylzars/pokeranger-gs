@@ -57,34 +57,34 @@ static inline void Set3e(u8 v) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_3e = v;
 }
 
-static inline struct Unk02061940B *func_02061940_inline2(struct Unk020b797c *a0, u32 a1) {
-    struct Unk02061940B *v1 = a0->mUnk_0c;
+static inline struct CapturePokemonEntry *func_02061940_inline2(struct CaptureData *a0, u32 a1) {
+    struct CapturePokemonEntry *v1 = a0->mPokemon;
     return &v1[a1];
 }
 
 s32 CCaptureToFieldScene::func_v2() {
-    struct Unkov003_020d1d38T *w = &data_020b797c.mUnk_15c;
+    struct CaptureOutcome *w = &gCaptureData.mOutcome;
     Unk020bd32c *d = &data_020bd32c;
-    struct Unk020b797c *g = &data_020b797c;
-    struct Unkov003_020d3254D *s = &w->mUnk_28;
-    if (w->mUnk_00 != 4) {
-        u8 v1 = g->mUnk_13c.mUnk_10;
+    struct CaptureData *g = &gCaptureData;
+    struct CaptureRecordUpdate *s = &w->mRecordUpdate;
+    if (w->mResult != 4) {
+        u8 v1 = g->mSetup.mUnk_10;
         for (s32 v2 = 6; v2 >= 0; v2--) {
-            if (s->mUnk_10[v2] != 0) {
+            if (s->mIsPartyRemoved[v2] != 0) {
                 func_0205c90c(d, v2, func_02061940_inline(v1));
             }
         }
-        Set48(w->mUnk_28.mUnk_0b);
-        if (w->mUnk_00 == 1) {
-            for (u32 v4 = 0; v4 < g->mUnk_00; v4++) {
-                Unk0205f25c *v6 = data_020bd37c.func_0205f25c(func_02061940_inline2(g, v4)->mUnk_04);
+        Set48(w->mRecordUpdate.mUnk_0b);
+        if (w->mResult == 1) {
+            for (u32 v4 = 0; v4 < g->mPokemonCount; v4++) {
+                Unk0205f25c *v6 = data_020bd37c.func_0205f25c(func_02061940_inline2(g, v4)->mPokemonId);
                 s32 v7 = func_02061940_inline2(g, v4)->mUnk_00;
                 if (v7 != 0) {
                     data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 |= 1 << (u16) v7;
                     if (v1 != 0xff) {
                         s32 v8 = w->mUnk_04;
                         if (v8 != 0) {
-                            d->func_0205c790(func_02061940_inline2(g, v4)->mUnk_04,
+                            d->func_0205c790(func_02061940_inline2(g, v4)->mPokemonId,
                                              func_02061940_inline2(g, v4)->mUnk_00, func_02061940_inline(v1));
                         }
                     }
@@ -101,8 +101,9 @@ s32 CCaptureToFieldScene::func_v2() {
         } else {
             d->mUnk_08 = (d->mUnk_08 & ~1) | 1;
             d->func_0205db34(0);
-            for (u32 v10 = 0; v10 < g->mUnk_00; v10++) {
-                d->func_0205daf4((data_020bd37c.func_0205f25c(func_02061940_inline2(g, v10)->mUnk_04))->mUnk_2e, 2, 0);
+            for (u32 v10 = 0; v10 < g->mPokemonCount; v10++) {
+                d->func_0205daf4((data_020bd37c.func_0205f25c(func_02061940_inline2(g, v10)->mPokemonId))->mUnk_2e, 2,
+                                 0);
             }
         }
         d->func_0205d3ac(s->mUnk_05);
@@ -113,17 +114,17 @@ s32 CCaptureToFieldScene::func_v2() {
 }
 
 s32 CCaptureToFieldSceneP::func_v2() {
-    Unk020b797c *v1;
+    CaptureData *v1;
     Unk020bd32c *v2;
     s32 v3;
     s32 v4;
     s32 v5;
     Unk020bd32c *v6;
 
-    v1 = &data_020b797c;
+    v1 = &gCaptureData;
     v2 = &data_020bd32c;
-    if (v1->mUnk_15c.mUnk_00 != 4) {
-        v4 = v1->mUnk_13c.mUnk_10;
+    if (v1->mOutcome.mResult != 4) {
+        v4 = v1->mSetup.mUnk_10;
         for (v3 = 6; v3 >= 0; v3--) {
             switch (v4) {
                 case 1:

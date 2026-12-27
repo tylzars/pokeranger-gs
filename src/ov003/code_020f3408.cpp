@@ -150,7 +150,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211
     CCapturePokemon *v7;
     s32 v8;
 
-    v3 = data_020b7c78.func_02041f5c(a1->mUnk_04);
+    v3 = gCapturePokemonTable.GetEntry(a1->mUnk_04);
     v1 = 0;
     for (v4 = 0; v4 < data_ov003_02122160; v4++) {
         if ((data_ov003_02122164[v4].mEnabled) == 0) {
@@ -214,7 +214,7 @@ static inline CCapturePokemon *func_ov003_020f37b8_inline() {
     return found;
 }
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk02061940B *a3,
+CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, CapturePokemonEntry *a3,
                                                             CCapturePokemonState *a4) {
     CCapturePokemon *v2;
     CCapturePokemon *v6;
@@ -227,9 +227,9 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk0
     v2 = func_ov003_020f37b8_inline();
     v6 = (CCapturePokemon *) CActorManage::AddActor(v2, 0);
     v6->func_v26();
-    v6->mUnk_1e6 = a3->mUnk_04;
+    v6->mUnk_1e6 = a3->mPokemonId;
     v6->mUnk_08 = a1;
-    v6->func_ov003_020f0fa4(a3->mUnk_04);
+    v6->func_ov003_020f0fa4(a3->mPokemonId);
     v7 = v6->mUnk_248;
     v6->func_ov003_020f12e0(a3->mUnk_06, 1);
     v6->func_ov003_020f125c();

@@ -247,7 +247,7 @@ void CCapturePlayer::func_ov003_020dd640() {
 }
 
 void CCapturePlayer::func_v10(s32 a1) {
-    struct Unk020418d4Z *v1;
+    struct CapturePlayerEntry *v1;
     s32 v5;
     s32 v3;
     u16 *v4;
@@ -259,13 +259,13 @@ void CCapturePlayer::func_v10(s32 a1) {
     if (mUnk_44c8->func_ov003_020d40cc()) {
         v2 = mUnk_44c8;
         if ((v2->mUnk_2d & 1) == 0) {
-            for (v3 = 0; v3 < v1->mUnk_1e; v3++) {
+            for (v3 = 0; v3 < v1->mPartyCount; v3++) {
                 if (v3 == v1->mUnk_1b) {
-                    func_v13(v1->mUnk_20[v3], 1);
+                    func_v13(v1->mPartyPokemonIds[v3], 1);
                 } else if (v3 == v1->mUnk_1c) {
-                    func_v13(v1->mUnk_20[v3], 2);
+                    func_v13(v1->mPartyPokemonIds[v3], 2);
                 } else {
-                    func_v13(v1->mUnk_20[v3], 0);
+                    func_v13(v1->mPartyPokemonIds[v3], 0);
                 }
             }
         } else {
@@ -280,7 +280,7 @@ void CCapturePlayer::func_v10(s32 a1) {
             }
         }
     } else {
-        func_ov003_020e00f8(v1->mUnk_20[0]);
+        func_ov003_020e00f8(v1->mPartyPokemonIds[0]);
     }
     func_ov003_020dd8c8();
 }
@@ -377,9 +377,9 @@ static inline class CCapturePlayer *func_ov003_020ddbf0_find(struct Unkov003_020
     return 0;
 }
 
-static inline struct Unkov003_020d1d38T *func_ov003_020ddbf0_inline3() {
-    struct Unk020b797c &v1 = data_020b797c;
-    return &v1.mUnk_15c;
+static inline struct CaptureOutcome *func_ov003_020ddbf0_inline3() {
+    struct CaptureData &v1 = gCaptureData;
+    return &v1.mOutcome;
 }
 
 void CCapturePlayer::func_v12(s32 a1, s32 a2) {
@@ -431,10 +431,10 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
                 }
             }
             {
-                Unk020b797c *u = &data_020b797c;
-                struct Unkov003_020d1d38T *t = func_ov003_020ddbf0_inline3();
+                CaptureData *u = &gCaptureData;
+                struct CaptureOutcome *t = func_ov003_020ddbf0_inline3();
                 class CCapturePlayer *e = func_ov003_020ddbf0_find(mUnk_44c0);
-                t->mUnk_28.mUnk_0b = u->mUnk_6c[e->mUnk_158].mUnk_1a;
+                t->mRecordUpdate.mUnk_0b = u->mPlayers[e->mUnk_158].mUnk_1a;
             }
             break;
         case 2:
@@ -444,17 +444,17 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
 }
 
 void CCapturePlayer::func_ov003_020dde30() {
-    struct Unk020418d4Z *v1;
+    struct CapturePlayerEntry *v1;
     CCaptureContext *v2;
     s32 v3;
 
     v1 = func_ov003_020df8ec();
-    mUnk_08 = v1->mUnk_08;
-    mUnk_04 = v1->mUnk_00;
-    func_v3(v1->mUnk_09);
-    func_v5(v1->mUnk_0a);
-    func_v7(v1->mUnk_0b);
-    func_v9(v1->mUnk_0c);
+    mUnk_08 = v1->mLevel;
+    mUnk_04 = v1->mLevelPoints;
+    func_v3(v1->mGaugeValue);
+    func_v5(v1->mGaugeMax);
+    func_v7(v1->mSecondGaugeValue);
+    func_v9(v1->mSecondGaugeMax);
     mUnk_0e = v1->mUnk_04;
     mUnk_14 = v1->mUnk_0d;
     v2 = data_ov003_0211e224;
@@ -468,10 +468,10 @@ void CCapturePlayer::func_ov003_020dde30() {
     mUnk_15 = v1->mUnk_11[3];
     mUnk_18 = v1->mUnk_11[6];
     mUnk_17 = v1->mUnk_11[5];
-    if (v1->mUnk_1e != 0) {
+    if (v1->mPartyCount != 0) {
         mUnk_98.mUnk_51 = 1;
     }
-    if ((data_020b797c.mUnk_13c.mUnk_06 & 1) != 0) {
+    if ((gCaptureData.mSetup.mFlags & 1) != 0) {
         mUnk_98.mUnk_52 = 1;
     }
     mUnk_44b4 = data_020bd41c.func_0205f3c4(mUnk_08);
@@ -503,7 +503,7 @@ s32 CCapturePlayer::func_ov003_020ddf6c() {
     mUnk_44b4 = data_020bd41c.func_0205f3c4(1);
     mUnk_14 = 1;
     func_ov003_020ffa44(data_ov003_0211e224);
-    v1 = data_020b874c.mUnk_10a0[mUnk_158].mUnk_02;
+    v1 = gCommuData.mUnk_10a0[mUnk_158].mUnk_02;
     mUnk_0e = data_020bd4e8.func_0205f660(v1);
     mUnk_15 = data_020bd4e8.func_0205f678(v1);
     mUnk_12 = data_020bd4e8.func_0205f680(v1);
@@ -514,7 +514,7 @@ s32 CCapturePlayer::func_ov003_020ddf6c() {
     if (v2 != 1) {
         return v2;
     }
-    v3 = (data_020b874c.mUnk_1058 & 8) != 0;
+    v3 = (gCommuData.mIconBits & 8) != 0;
     if (v3 != 0) {
         v3 = 4;
         mUnk_1a = v3;
@@ -633,10 +633,10 @@ void CCapturePlayer::func_ov003_020de234() {
     if (p->mUnk_44c8->func_ov003_020d40cc() == 0) {
         return;
     }
-    if ((data_020b797c.mUnk_13c.mUnk_06 & 2) != 0) {
+    if ((gCaptureData.mSetup.mFlags & 2) != 0) {
         return;
     }
-    if (data_020b797c.mUnk_0c[0].mUnk_04 == 0xb5) {
+    if (gCaptureData.mPokemon[0].mPokemonId == 0xb5) {
         return;
     }
     if (data_ov003_0211e22c->func_ov003_020f3bb0() != 0) {
@@ -748,7 +748,7 @@ s32 CCapturePlayer::func_ov003_020de60c() {
     }
     func_ov003_020ffa44(data_ov003_0211e224);
     v2 = 0;
-    v3 = data_020b874c.mUnk_1058;
+    v3 = gCommuData.mIconBits;
     v4 = (v3 & 2) != 0;
     if (v4 != 0) {
         v2 = (v2 | 2) & 0xff;
@@ -1338,8 +1338,8 @@ void CCapturePlayer::func_ov003_020df8bc(s32 a1) {
     mUnk_44bc->func_0205a2a8(a1, 0);
 }
 
-struct Unk020418d4Z *CCapturePlayer::func_ov003_020df8ec() {
-    return &data_020b797c.mUnk_6c[mUnk_158];
+struct CapturePlayerEntry *CCapturePlayer::func_ov003_020df8ec() {
+    return &gCaptureData.mPlayers[mUnk_158];
 }
 
 void CCapturePlayer::func_ov003_020df904(s32 a1) {
@@ -1572,7 +1572,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         return 0;
     }
     data_020bd37c.func_0205f25c(a1);
-    struct Unkov003_020f26f4B *v2 = data_020b7c78.func_02041f5c(a1 & 0xffff);
+    struct Unkov003_020f26f4B *v2 = gCapturePokemonTable.GetEntry(a1 & 0xffff);
     mUnk_20[mUnk_1e].mUnk_00 = a1;
     mUnk_20[mUnk_1e].mUnk_0b = v2->mUnk_4b;
     mUnk_20[mUnk_1e].mUnk_0c = v2->mUnk_4b;
@@ -1610,7 +1610,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         }
     }
     mUnk_20[mUnk_1e].mUnk_0a =
-        (data_020b7ca4.func_02042074(func_ov003_020dfe24_get(mUnk_33ac, mUnk_1e)->mUnk_02))->mUnk_06;
+        (gPokemonSkillTable.GetEntry(func_ov003_020dfe24_get(mUnk_33ac, mUnk_1e)->mUnk_02))->mUnk_06;
     if (mUnk_44c8->func_ov003_020d40cc() != 0) {
         func_ov003_020e0518(this)->func_ov003_020ed3e0((u16) a1, a2 ? 1 : 0);
     }
@@ -1690,7 +1690,7 @@ s32 CCapturePlayer::func_ov003_020e00f8(s32 a1) {
     };
 
     data_020bd37c.func_0205f25c(a1);
-    v1 = data_020b7c78.func_02041f5c((u16) a1);
+    v1 = gCapturePokemonTable.GetEntry((u16) a1);
     mUnk_20[mUnk_1e].mUnk_00 = a1;
     mUnk_20[mUnk_1e].mUnk_0b = v1->mUnk_4b;
     mUnk_20[mUnk_1e].mUnk_0c = v1->mUnk_4b;
@@ -1714,7 +1714,7 @@ s32 CCapturePlayer::func_ov003_020e00f8(s32 a1) {
         v11 = mUnk_1e;
         v12 = v10->mUnk_ed5;
         v13 = v11 >= v12 ? 0 : &v10->mUnk_ec8[v11];
-        mUnk_20[mUnk_1e].mUnk_0a = (data_020b7ca4.func_02042074(v13->mUnk_02))->mUnk_06;
+        mUnk_20[mUnk_1e].mUnk_0a = (gPokemonSkillTable.GetEntry(v13->mUnk_02))->mUnk_06;
         mUnk_1e = mUnk_1e + 1;
         return 1;
     }
@@ -2971,13 +2971,13 @@ void CCapturePlayer::func_ov003_020e2784() {
 }
 
 s32 CCapturePlayer::func_ov003_020e27c0(Unkov003_020eb170B *a1) {
-    return (u16) ((u16) mUnk_0e * ((data_020b7ca4.func_02042074(a1->mUnk_00))->mUnk_04 << 8) >> 0x10);
+    return (u16) ((u16) mUnk_0e * ((gPokemonSkillTable.GetEntry(a1->mUnk_00))->mUnk_04 << 8) >> 0x10);
 }
 
 s32 CCapturePlayer::func_ov003_020e27f8(Unkov003_020eb170B *a1) {
     u32 v7;
     s32 v2;
-    Unk020418d4Z *v3;
+    CapturePlayerEntry *v3;
     Unk02042074 *v5;
     s32 v6;
     Unk02042074 *v1;
@@ -2986,10 +2986,10 @@ s32 CCapturePlayer::func_ov003_020e27f8(Unkov003_020eb170B *a1) {
     s32 t5;
     s32 t1;
 
-    v1 = data_020b7ca4.func_02042074(a1->mUnk_00);
+    v1 = gPokemonSkillTable.GetEntry(a1->mUnk_00);
     v3 = func_ov003_020df8ec();
     v2 = v1->mUnk_07;
-    v5 = data_020b7ca4.func_02042080(v1->mUnk_06, v2 / 0xa * 0xa + 1);
+    v5 = gPokemonSkillTable.FindEntry(v1->mUnk_06, v2 / 0xa * 0xa + 1);
     s32 sp0[7] = {0, 8, 15, 25, 40, 70, 70};
     v6 = a1->mUnk_02;
     v7 = (u16) (sp0[v6] + (mUnk_0e * 0xccd >> 0xc));
@@ -3026,9 +3026,9 @@ s32 CCapturePlayer::func_ov003_020e2908(struct Unkov003_020eb170B *a1) {
     s32 v5;
     u16 v6;
 
-    v1 = data_020b7ca4.func_02042074(a1->mUnk_00);
+    v1 = gPokemonSkillTable.GetEntry(a1->mUnk_00);
     v2 = v1->mUnk_07;
-    v3 = data_020b7ca4.func_02042080(v1->mUnk_06, v2 / 0xa * 0xa + 7);
+    v3 = gPokemonSkillTable.FindEntry(v1->mUnk_06, v2 / 0xa * 0xa + 7);
     v4 = v1->mUnk_07;
     if (v4 == 0x38) {
         v5 = v1->mUnk_06;

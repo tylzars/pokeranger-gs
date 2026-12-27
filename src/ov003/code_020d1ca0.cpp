@@ -139,8 +139,8 @@ void CCaptureContext::Init(struct Unk01ff8050B **a1) {
 void CCaptureContext::func_ov003_020d1d38() {
     SoundManager *v4;
     s32 v5;
-    struct Unkov003_020d1d38W *v2 = &data_020b797c.mUnk_13c;
-    struct Unkov003_020d1d38T *v3 = &data_020b797c.mUnk_15c;
+    struct CaptureSetup *v2 = &gCaptureData.mSetup;
+    struct CaptureOutcome *v3 = &gCaptureData.mOutcome;
     s32 v1;
 
     SetSyscallPage(8, data_ov003_0211c608);
@@ -151,12 +151,12 @@ void CCaptureContext::func_ov003_020d1d38() {
     if (!func_ov003_020d4088()) {
         data_020bd2c4.func_020567d0();
     }
-    data_020b7c78.func_02041f08();
-    data_020b7c78.func_02041f14(func_ov003_020d40cc());
+    gCapturePokemonTable.Init();
+    gCapturePokemonTable.Load(func_ov003_020d40cc());
     data_ov003_0211e658.func_ov003_020e9210();
     data_ov003_0211e658.func_ov003_020e921c();
-    data_020b7ca4.func_02042030();
-    data_020b7ca4.func_02042040();
+    gPokemonSkillTable.NopPokemonSkillTable();
+    gPokemonSkillTable.Load();
     data_ov003_0211e134.func_ov003_020d1a68();
     if (func_ov003_020d40cc() != 0) {
         if (func_ov003_020d382c() != 0) {
@@ -179,7 +179,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     data_ov003_0211e228->func_ov003_020f8228(&data_ov003_0211e4a4);
     if (func_ov003_020d40cc() != 0) {
         if (!func_ov003_020d4088()) {
-            v5 = data_020b797c.mUnk_00;
+            v5 = gCaptureData.mPokemonCount;
             if (v5 == 0) {
                 v5 = 1;
             }
@@ -231,8 +231,8 @@ void CCaptureContext::func_ov003_020d1d38() {
     mUnk_c4 = 0;
     mUnk_c5 = 0;
     ((CTutorialManage *) &data_020c15a8)->Setup();
-    if (v2->mUnk_14 > 0) {
-        data_020c15a8.func_02063814(v2->mUnk_14 + 0x5e1);
+    if (v2->mTutorialIndex > 0) {
+        data_020c15a8.func_02063814(v2->mTutorialIndex + 0x5e1);
         data_020c15a8.func_0206394c("init");
         data_020c15a8.func_02063894("main");
     }
@@ -256,7 +256,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     }
     v4->SetSeqTempoRatio(0x100);
     if (func_ov003_020d40cc() != 0 || func_ov003_020d40fc() == 0) {
-        func_ov003_020d351c(v2->mUnk_00);
+        func_ov003_020d351c(v2->mSeqKind);
     }
     if (func_ov003_020d40cc() != 0) {
         mUnk_2e = 1;
@@ -268,7 +268,7 @@ void CCaptureContext::func_ov003_020d1d38() {
 }
 
 void CCaptureContext::func_ov003_020d2284() {
-    Unk020b797c *v1;
+    CaptureData *v1;
     struct Unkov003_0211de30 *v2;
     u32 v3;
     struct Unkov003_0211de30B *v4;
@@ -277,17 +277,17 @@ void CCaptureContext::func_ov003_020d2284() {
     struct Unkov003_0211de30B *v7;
     struct Unkov003_020f26f4B *v8;
 
-    v1 = &data_020b797c;
+    v1 = &gCaptureData;
     v2 = func_v20();
-    v3 = data_020b797c.mUnk_00;
+    v3 = gCaptureData.mPokemonCount;
     v4 = v2->mUnk_20;
     v5 = 0;
     v2->mUnk_1c = v3;
     while (v5 < v2->mUnk_1c) {
-        v6 = v1->mUnk_0c[v5].mUnk_04;
+        v6 = v1->mPokemon[v5].mPokemonId;
         v7 = &v4[v5];
         v7->mUnk_04 = v6;
-        v8 = data_020b7c78.func_02041f5c(v6);
+        v8 = gCapturePokemonTable.GetEntry(v6);
         v4[v5].mUnk_00 = v5;
         v7->mUnk_01 = 0;
         v7->mUnk_02 = 0;
@@ -303,7 +303,7 @@ static inline struct UnkU16x4 *func_ov003_020d2320_inline(s32 a) {
 }
 
 void CCaptureContext::func_ov003_020d2320() {
-    struct UnkU16x4 *p = func_ov003_020d2320_inline((s32) &data_020b797c);
+    struct UnkU16x4 *p = func_ov003_020d2320_inline((s32) &gCaptureData);
 
     data_020bd31c->func_020586c8();
     data_020bd31c->func_0205a4dc(0, 0);
@@ -321,9 +321,9 @@ void CCaptureContext::func_ov003_020d2320() {
         data_020bd31c->mUnk_2228 = 1;
     }
     {
-        CCaptureBG *v6 = (CCaptureBG *) &data_020b7b38;
+        CCaptureBG *v6 = (CCaptureBG *) &gCaptureBG;
 
-        v6->func_02041e98(p->mUnk_02);
+        v6->LoadByIndex(p->mUnk_02);
         v6->mUnk_04 = -0x200;
     }
     if (p->mUnk_04 != 0) {
@@ -349,7 +349,7 @@ void CCaptureContext::func_ov003_020d2320() {
     if (func_ov003_020d40cc() != 0) {
         func_ov003_020d3ff8(data_ov003_0211a89c, 4);
         RequestActorData(&data_ov003_0211e46c, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
-        (&mUnk_cc)->func_020419e8(0x1aac, 0x1aad);
+        (&mUnk_cc)->Load(0x1aac, 0x1aad);
         return;
     }
     func_ov003_020d3ff8(data_ov003_0211a8cc, 6);
@@ -375,7 +375,7 @@ void CCaptureContext::func_ov003_020d2644() {
     struct Unkov003_0211de30B *a;
     struct Unkov003_0211de30 *v1;
     u32 v2;
-    Unk02061940B *v3;
+    CapturePokemonEntry *v3;
     struct Unkov003_0211de30B *v4;
     CCapturePokemonState *v5;
     CCapturePokemonState *v6;
@@ -385,7 +385,7 @@ void CCaptureContext::func_ov003_020d2644() {
     v1 = func_v20();
     v2 = 0;
     if (v2 < v1->mUnk_1c) {
-        v3 = data_020b797c.mUnk_0c;
+        v3 = gCaptureData.mPokemon;
         v4 = v1->mUnk_20;
         do {
             if (func_ov003_020d40cc()) {
@@ -417,7 +417,7 @@ void CCaptureContext::Term() {
     UnkStruct_020d5304 *v3;
     CCapturePokemon *v5;
 
-    mUnk_cc.func_02041adc();
+    mUnk_cc.Release();
     gSoundManager.StopPitchedSeqArc();
     gSoundManager.func_02022058();
     if (func_ov003_020d40cc()) {
@@ -442,13 +442,13 @@ void CCaptureContext::Term() {
         delete mUnk_b0;
         mUnk_b0 = 0;
     }
-    data_020b7ca4.func_02042034();
-    data_020b7c78.func_02041f4c();
+    gPokemonSkillTable.Unload();
+    gCapturePokemonTable.Unload();
     if (func_ov003_020d4088() == 0) {
         data_020bd2c4.func_02056808();
     }
     gEnvEffectManage.ReleaseAll();
-    data_020b7b38.func_02041adc();
+    gCaptureBG.Release();
     data_ov003_0211e230->func_ov003_020e472c();
     data_ov003_0211e22c->ReleaseActors();
     if (func_ov003_020d4088() == 0) {
@@ -624,7 +624,7 @@ s32 CCaptureContext::func_ov003_020d2e58() {
 }
 
 s32 func_ov003_020d2ea8(s32 a0) {
-    return data_020b874c.mUnk_34[a0].mUnk_00;
+    return gCommuData.mPlayerCommands[a0].mCommand;
 }
 
 void CCaptureContext::func_ov003_020d2ec0() {
@@ -794,13 +794,13 @@ void CCaptureContext::func_ov003_020d3254(s32 a1) {
 
     v1 = mUnk_5c;
     if (v1 == 0) {
-        data_020b7b38.func_02041eb4(0, 0);
+        gCaptureBG.SetPosition(0, 0);
         return;
     }
     s32 sp0[4] = {-4096, 0, 4096, 0};
     v3 = sp0[v1 & 3];
     v4 = mUnk_58;
-    data_020b7b38.func_02041eb4(0, FX_Mul(v3, v4));
+    gCaptureBG.SetPosition(0, FX_Mul(v3, v4));
     mUnk_5c--;
 }
 
@@ -856,9 +856,9 @@ void CCaptureContext::func_v8() {
         v2 = mUnk_48;
         if (v2 == 0 && (mUnk_28 & 4) != 0) {
             gEnvEffectManage.AddDrawables();
-            data_020b7b38.func_02041d28();
+            gCaptureBG.Update();
             if (mUnk_200 != 0) {
-                mUnk_cc.func_02041d28();
+                mUnk_cc.Update();
             }
             data_ov003_0211e230->func_ov003_020e4948();
             data_ov003_0211e22c->func_v3();
@@ -992,14 +992,14 @@ void CCaptureContext::func_ov003_020d37a4(Unkov003_0211de30B *a1, CCapturePokemo
 }
 
 void CCaptureContext::func_ov003_020d37d0() {
-    mUnk_cc.mUnk_12f = 0x10;
-    mUnk_cc.mUnk_130 = 0x10;
-    mUnk_cc.mUnk_12c = 1;
+    mUnk_cc.mAlpha = 0x10;
+    mUnk_cc.mPolygonId = 0x10;
+    mUnk_cc.mDepth = 1;
     mUnk_cc.mUnk_04 = 1;
-    data_020b7b38.mUnk_04 = 0;
-    mUnk_cc.mUnk_132 = 0x7fff;
-    if (mUnk_cc.mUnk_12e == 3) {
-        mUnk_cc.func_02041b64();
+    gCaptureBG.mUnk_04 = 0;
+    mUnk_cc.mColor = 0x7fff;
+    if (mUnk_cc.mLoadState == 3) {
+        mUnk_cc.BuildCommandLists();
     }
     mUnk_200 = 1;
 }
@@ -1008,9 +1008,9 @@ s32 CCaptureContext::func_ov003_020d382c() {
     if (func_ov003_020d40cc() == 0 || func_ov003_020d4088() != 0) {
         return 0;
     }
-    UnkStruct_020b7c78 *v2 = &data_020b7c78;
-    for (u32 v1 = 0; v1 < data_020b797c.mUnk_00; v1 = (v1 + 1) & 0xff) {
-        if ((v2->func_02041f5c(data_020b797c.mUnk_0c[v1].mUnk_04)->mUnk_00 & 8) != 0) {
+    CapturePokemonTable *v2 = &gCapturePokemonTable;
+    for (u32 v1 = 0; v1 < gCaptureData.mPokemonCount; v1 = (v1 + 1) & 0xff) {
+        if ((v2->GetEntry(gCaptureData.mPokemon[v1].mPokemonId)->mUnk_00 & 8) != 0) {
             return 1;
         }
     }
@@ -1087,9 +1087,9 @@ void CCaptureContext::func_ov003_020d3a5c() {
         return;
     }
     CCapturePlayer *p;
-    struct Unkov003_020d1d38T *b = &data_020b797c.mUnk_15c;
-    struct Unk020b797c *c = &data_020b797c;
-    struct Unkov003_020d3254D *d = &b->mUnk_28;
+    struct CaptureOutcome *b = &gCaptureData.mOutcome;
+    struct CaptureData *c = &gCaptureData;
+    struct CaptureRecordUpdate *d = &b->mRecordUpdate;
     p = func_ov003_020d3a5c_inline(data_ov003_0211e230);
     if (p == 0) {
         return;
@@ -1102,20 +1102,20 @@ void CCaptureContext::func_ov003_020d3a5c() {
         d->mUnk_00 = p->mUnk_04;
         d->mUnk_09 = mUnk_60.func_ov003_020d52bc();
         d->mUnk_0a = p->mUnk_8c;
-        d->mUnk_0c = c->mUnk_6c[0].mUnk_1e;
+        d->mUnk_0c = c->mPlayers[0].mPartyCount;
         for (s32 i = 0; i < d->mUnk_0c; i++) {
-            d->mUnk_10[i] = p->mUnk_20[i].mUnk_0b == 0 ? 1 : 0;
+            d->mIsPartyRemoved[i] = p->mUnk_20[i].mUnk_0b == 0 ? 1 : 0;
         }
     } else {
-        b->mUnk_00 = 4;
-        d->mUnk_05 = c->mUnk_6c[0].mUnk_09;
+        b->mResult = 4;
+        d->mUnk_05 = c->mPlayers[0].mGaugeValue;
         d->mUnk_06 = p->func_v4();
         d->mUnk_07 = p->func_v6();
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
-        d->mUnk_0c = c->mUnk_6c[0].mUnk_1e;
+        d->mUnk_0c = c->mPlayers[0].mPartyCount;
         for (s32 i = 0; i < d->mUnk_0c; i++) {
-            d->mUnk_10[i] = 0;
+            d->mIsPartyRemoved[i] = 0;
         }
     }
 }
@@ -1152,7 +1152,7 @@ s32 CCaptureContext::func_ov003_020d3c10(s32 a1) {
 }
 
 s32 CCaptureContext::func_ov003_020d3ca4() {
-    Unk020b797c *k;
+    CaptureData *k;
     s32 v5;
     struct Unkov003_020e45d8 *v2;
     s32 v3;
@@ -1163,8 +1163,8 @@ s32 CCaptureContext::func_ov003_020d3ca4() {
     if (func_ov003_020d4088() != 0 || func_ov003_020d40cc() == 0) {
         return 0;
     }
-    k = &data_020b797c;
-    if ((data_020b797c.mUnk_13c.mUnk_06 & 3) != 0) {
+    k = &gCaptureData;
+    if ((gCaptureData.mSetup.mFlags & 3) != 0) {
         return 0;
     }
     v1 = 0;
@@ -1181,7 +1181,7 @@ s32 CCaptureContext::func_ov003_020d3ca4() {
         v3 = 0;
         break;
     }
-    v4 = k->mUnk_6c[0].mUnk_1e;
+    v4 = k->mPlayers[0].mPartyCount;
     if ((u32) v4 < 7) {
         return 0;
     }
@@ -1198,27 +1198,27 @@ s32 CCaptureContext::func_ov003_020d3ca4() {
 
 s32 CCaptureContext::func_ov003_020d3d80(s32 a1) {
     s32 v1;
-    Unkov003_020d1d38T *v2;
+    CaptureOutcome *v2;
     Unkov003_020f8eacT *v3;
     Unkov003_020f8eacT *v4;
 
     v1 = mUnk_10;
     mUnk_14 = a1;
-    v2 = &data_020b797c.mUnk_15c;
+    v2 = &gCaptureData.mOutcome;
     gSoundManager.SetSeqTempoRatio(0x100);
     switch (a1) {
         case 4:
             if (func_ov003_020d40cc()) {
-                v2->mUnk_00 = 3;
+                v2->mResult = 3;
                 v2->mUnk_04 = 0;
             }
             return 1;
         case 2:
-            v2->mUnk_00 = 1;
+            v2->mResult = 1;
             mUnk_60.func_ov003_020d4fc0();
             return 1;
         case 3:
-            v2->mUnk_00 = 2;
+            v2->mResult = 2;
             if (func_ov003_020d40cc()) {
                 v2->mUnk_04 = 0;
             }
@@ -1271,15 +1271,15 @@ s32 CCaptureContext::func_ov003_020d3f24(struct Unkov003_020d1578B *a1) {
     s32 v1;
     SoundManager *v2;
     Unkov003_020f8eacT *v3;
-    Unkov003_020d1d38T *gp;
+    CaptureOutcome *gp;
 
-    gp = &data_020b797c.mUnk_15c;
+    gp = &gCaptureData.mOutcome;
 
     v1 = a1->mUnk_01;
     v2 = &gSoundManager;
     switch (v1) {
         case 0xc3:
-            gp->mUnk_00 = 3;
+            gp->mResult = 3;
             mUnk_14 = 4;
             v2->SetSeqTempoRatio(0x100);
             return 1;
@@ -1345,11 +1345,11 @@ BOOL CCaptureContext::func_ov003_020d40cc() {
 }
 
 s32 func_ov003_020d40e0(CCaptureContext *a0) {
-    return data_020b797c.mUnk_13c.mUnk_10 == 1;
+    return gCaptureData.mSetup.mUnk_10 == 1;
 }
 
 s32 CCaptureContext::func_ov003_020d40fc() {
-    return data_020b797c.mUnk_13c.mUnk_06 & 1;
+    return gCaptureData.mSetup.mFlags & 1;
 }
 
 s32 CCaptureContext::func_ov003_020d4110() {
@@ -1409,9 +1409,9 @@ s32 CCaptureContext::func_ov003_020d41dc() {
 
 void CCaptureContext::func_ov003_020d4230() {
     mUnk_2d |= 1;
-    data_020b797c.mUnk_00 = 0;
-    data_020b797c.mUnk_6c[0].mUnk_19 = 4;
-    data_020b797c.mUnk_15c.mUnk_00 = 4;
+    gCaptureData.mPokemonCount = 0;
+    gCaptureData.mPlayers[0].mUnk_19 = 4;
+    gCaptureData.mOutcome.mResult = 4;
     if (data_ov003_02122164 != 0) {
         delete[] data_ov003_02122164;
         data_ov003_02122164 = 0;

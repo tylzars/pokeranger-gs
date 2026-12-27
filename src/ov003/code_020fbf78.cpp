@@ -84,7 +84,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     struct Unkov003_020f26f4B *v2;
     CActorManage *v1;
 
-    mUnk_14 = data_020b797c.mUnk_0c[0].mUnk_04;
+    mUnk_14 = gCaptureData.mPokemon[0].mPokemonId;
     data_020bd32c.func_0205c4b0(0, mUnk_14);
     data_020bd32c.func_0205c4b0(1, -0x100);
     data_020bd32c.func_0205c4b0(2, 3);
@@ -95,7 +95,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v1 = &mUnk_1c;
     v1->func_v3(2);
     mUnk_30 = mUnk_1c.AddActor(0, 1);
-    mUnk_38 = data_020b7c78.func_02041f5c((u16) mUnk_14);
+    mUnk_38 = gCapturePokemonTable.GetEntry((u16) mUnk_14);
     mUnk_3c = data_020bd37c.func_0205f25c((u16) mUnk_14);
     v2 = mUnk_38;
     v3 = 0x4c;
@@ -140,7 +140,7 @@ static inline CCapturePlayer *func_ov003_020fc174_inline() {
 s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     CCapturePlayer *a;
     BOOL b;
-    struct Unkov003_020d1d38T *c;
+    struct CaptureOutcome *c;
 
     gTouchInput.GetTouchPanel();
     a = func_ov003_020fc174_inline();
@@ -177,7 +177,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
             break;
         case 2:
             if (gMessageWindow.IsMessageActive() == 0 && gMessageWindow.UpdateChoice() == 0) {
-                c = &data_020b797c.mUnk_15c;
+                c = &gCaptureData.mOutcome;
                 b = FALSE;
                 if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
                     c->mUnk_04 = 1;

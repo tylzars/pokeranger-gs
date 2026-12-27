@@ -139,7 +139,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             if (a1->func_ov003_020d40cc() != 0) {
                 if (gScreenFaders.IsFading(0) == 0) {
                     if (a1->func_ov003_020d40cc() == 0 && a1->func_ov003_020d40fc() != 0) {
-                        a1->func_ov003_020d351c(data_020b797c.mUnk_13c.mUnk_00);
+                        a1->func_ov003_020d351c(gCaptureData.mSetup.mSeqKind);
                     }
                     v1->func_ov003_020f3e94(1);
                     a1->mUnk_2b = 3;
@@ -150,7 +150,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             } else {
                 if (gScreenFaders.IsFading(0) == 0) {
                     if (a1->func_ov003_020d40cc() == 0 && a1->func_ov003_020d40fc() != 0) {
-                        a1->func_ov003_020d351c(data_020b797c.mUnk_13c.mUnk_00);
+                        a1->func_ov003_020d351c(gCaptureData.mSetup.mSeqKind);
                     }
                     v1->func_ov003_020f3e94(1);
                     a1->mUnk_2b = 3;
@@ -176,7 +176,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
         } else if (func_ov003_020e4ecc(v2->mUnk_00) != 0) {
             a1->func_ov003_020d3d80(3);
             return 1;
-        } else if (a1->func_ov003_020d40cc() == 0 && a1->mUnk_31 != 0 && (data_020b797c.mUnk_13c.mUnk_06 & 1) == 0) {
+        } else if (a1->func_ov003_020d40cc() == 0 && a1->mUnk_31 != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
             a1->func_ov003_020d3d80(6);
             return 1;
         } else if (a1->func_ov003_020d40cc() != 0 && v1->func_ov003_020f3ef4() != 0) {

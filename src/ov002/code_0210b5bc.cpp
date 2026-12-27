@@ -149,7 +149,7 @@ void CCommuPlayer::func_ov002_0210b774(s32 a1) {
 }
 
 static inline BOOL func_ov002_0210b784_inline() {
-    return (data_020b874c.mUnk_1058 & 2) != 0;
+    return (gCommuData.mIconBits & 2) != 0;
 }
 
 s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
@@ -162,9 +162,9 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     CCommuContext *v9;
     CFieldState *v10;
 
-    v1 = data_020b99f8;
+    v1 = gCommuDataManager;
     v2 = a0->mUnk_8aa;
-    if (v2 != v1->func_v29()) {
+    if (v2 != v1->GetAid()) {
         return 0;
     }
     v3 = a0->mUnk_7f4;
@@ -216,7 +216,7 @@ void CCommuPlayer::func_ov002_0210b950() {
 }
 
 void CCommuPlayer::func_ov002_0210b994(s32 a1) {
-    CopyStringUpToSize((char *) mUnk_1248.mUnk_78, data_020b99f8->func_020445fc(a1), 0x1f);
+    CopyStringUpToSize((char *) mUnk_1248.mUnk_78, gCommuDataManager->GetPlayerName(a1), 0x1f);
     mUnk_1248.mUnk_74 = GetStringLength(mUnk_1248.mUnk_78);
 }
 

@@ -142,12 +142,12 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             p1->mUnk_1f1c = 0;
             break;
     }
-    v12 = data_020b99f8;
-    v13 = v12->func_v29();
+    v12 = gCommuDataManager;
+    v13 = v12->GetAid();
     if (v13 != 0) {
         return;
     }
-    if (v12->mUnk_fc.mUnk_05 != (data_020b874c_inline3(v13)->mUnk_01 & 0xf)) {
+    if (v12->mAreaMap.mUnk_05 != (GetPlayerState(v13)->mAreaAndIcons & 0xf)) {
         return;
     }
     p1->func_ov002_021100d8(a2);

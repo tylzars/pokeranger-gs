@@ -1,60 +1,60 @@
 #include "main/code_0204123c.h"
 #include "main/code_0206149c.h"
 
-struct Unk020b797c data_020b797c;
+struct CaptureData gCaptureData;
 
-void func_020418d4(struct Unk020b797c *a0) {
-    s32 v1;
+void InitCaptureData(struct CaptureData *data) {
+    s32 i;
 
-    v1 = 0;
-    a0->mUnk_00 = v1;
-    a0->mUnk_04 = 1;
-    a0->mUnk_08 = v1;
-    a0->mUnk_13c.mUnk_00 = v1;
-    a0->mUnk_13c.mUnk_02 = 0xffff;
-    a0->mUnk_13c.mUnk_04 = v1;
-    a0->mUnk_13c.mUnk_06 = v1;
-    a0->mUnk_13c.mUnk_0c = 1;
-    a0->mUnk_13c.mUnk_14 = v1;
-    a0->mUnk_13c.mUnk_18 = 1;
-    a0->mUnk_15c.mUnk_00 = v1;
-    a0->mUnk_13c.mUnk_08 = 1;
-    for (; v1 < 4; v1++) {
-        a0->mUnk_6c[v1].mUnk_08 = 1;
-        a0->mUnk_6c[v1].mUnk_00 = 1;
-        a0->mUnk_6c[v1].mUnk_04 = 0xa;
-        a0->mUnk_6c[v1].mUnk_09 = 0xa;
-        a0->mUnk_6c[v1].mUnk_0a = 0xa;
-        a0->mUnk_6c[v1].mUnk_1e = 0;
-        a0->mUnk_6c[v1].mUnk_19 = 0;
-        a0->mUnk_6c[v1].mUnk_1a = 0;
-        a0->mUnk_6c[v1].mUnk_1b = 0xff;
-        a0->mUnk_6c[v1].mUnk_1c = 0xff;
-        a0->mUnk_6c[v1].mUnk_1d = 0;
-        a0->mUnk_6c[v1].mUnk_0b = 0;
-        a0->mUnk_6c[v1].mUnk_0c = 0xf;
-        a0->mUnk_6c[v1].mUnk_06 = 0x1c0;
-        for (s32 v2 = 0; v2 < 7; v2++) {
-            a0->mUnk_6c[v1].mUnk_11[v2] = 0;
+    i = 0;
+    data->mPokemonCount = i;
+    data->mPlayerCount = 1;
+    data->mOwnAid = i;
+    data->mSetup.mSeqKind = i;
+    data->mSetup.mUnk_02 = 0xffff;
+    data->mSetup.mUnk_04 = i;
+    data->mSetup.mFlags = i;
+    data->mSetup.mUnk_0c = 1;
+    data->mSetup.mTutorialIndex = i;
+    data->mSetup.mMessageIndex = 1;
+    data->mOutcome.mResult = i;
+    data->mSetup.mUnk_08 = 1;
+    for (; i < 4; i++) {
+        data->mPlayers[i].mLevel = 1;
+        data->mPlayers[i].mLevelPoints = 1;
+        data->mPlayers[i].mUnk_04 = 0xa;
+        data->mPlayers[i].mGaugeValue = 0xa;
+        data->mPlayers[i].mGaugeMax = 0xa;
+        data->mPlayers[i].mPartyCount = 0;
+        data->mPlayers[i].mUnk_19 = 0;
+        data->mPlayers[i].mUnk_1a = 0;
+        data->mPlayers[i].mUnk_1b = 0xff;
+        data->mPlayers[i].mUnk_1c = 0xff;
+        data->mPlayers[i].mUnk_1d = 0;
+        data->mPlayers[i].mSecondGaugeValue = 0;
+        data->mPlayers[i].mSecondGaugeMax = 0xf;
+        data->mPlayers[i].mUnk_06 = 0x1c0;
+        for (s32 j = 0; j < 7; j++) {
+            data->mPlayers[i].mUnk_11[j] = 0;
         }
     }
 }
 
-void Unk020b797c::func_02041998(s32 a1, s32 a2, s32 a3, u16 a4) {
-    s32 v1;
-    struct Unk02061940B *v2;
-    struct Unk02061940B *v3;
+void CaptureData::AddPokemon(s32 pokemonId, s32 flagIndex, s32 value, u16 extraValue) {
+    s32 index;
+    struct CapturePokemonEntry *entries;
+    struct CapturePokemonEntry *entry;
 
-    v1 = mUnk_00;
-    v2 = mUnk_0c;
-    mUnk_00 = v1 + 1;
-    v2[v1].mUnk_00 = a2;
-    v3 = &v2[v1];
-    v3->mUnk_04 = a1;
-    v3->mUnk_06 = a3;
-    v3->mUnk_08 = a4;
+    index = mPokemonCount;
+    entries = mPokemon;
+    mPokemonCount = index + 1;
+    entries[index].mUnk_00 = flagIndex;
+    entry = &entries[index];
+    entry->mPokemonId = pokemonId;
+    entry->mUnk_06 = value;
+    entry->mUnk_08 = extraValue;
 }
 
-void Unk020b797c::func_020419d0(s32 a1, s32 a2) {
-    func_02041998(a1, 0, a2, 0);
+void CaptureData::AddPokemonWrapper(s32 pokemonId, s32 value) {
+    AddPokemon(pokemonId, 0, value, 0);
 }

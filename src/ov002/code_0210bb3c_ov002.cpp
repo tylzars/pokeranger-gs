@@ -43,9 +43,9 @@ void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
     s32 v2;
     CFieldPlayerControl *v3;
 
-    v1 = data_020b99f8;
-    v1->func_v29();
-    v2 = data_020b874c.mUnk_1178 != 0;
+    v1 = gCommuDataManager;
+    v1->GetAid();
+    v2 = gCommuData.mQuestState != 0;
     if (v2) {
         return;
     }

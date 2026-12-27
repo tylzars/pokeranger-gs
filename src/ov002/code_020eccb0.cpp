@@ -279,7 +279,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
         v4 = (CFieldTargetObject *) mActors[v2];
         if (v4 && v4->mEnabled != 0) {
             v5 = v4->mUnk_08;
-            v4->func_v29(a1->func_02043e98(v5));
+            v4->func_v29(a1->GetActorState(v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
                 v7 = v3->func_0204c220(v1);
@@ -324,7 +324,7 @@ void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, CFieldContext *a2, CC
         for (v1 = 0; v1 < mCapacity; v1++) {
             v2 = GetUnk08(v1);
             if (v2 && v2->mEnabled != 0) {
-                v2->func_v50(a2, a3->func_02043e98((u16) v2->mUnk_08), a3);
+                v2->func_v50(a2, a3->GetActorState((u16) v2->mUnk_08), a3);
             }
         }
     }

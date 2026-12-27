@@ -27,8 +27,8 @@ struct Unkov005_020d13a0 {
     /* 0bc */ s32 mUnk_bc;
     /* 0c0 */ s16 mUnk_c0[4];
     /* 0c8 */ s32 mUnk_c8[32];
-    /* 148 */ struct Unk020422a4C mUnk_148[32];
-    /* 308 */ struct Unk020b96a4 mUnk_308[8];
+    /* 148 */ struct CommuAreaPokemon mUnk_148[32];
+    /* 308 */ struct CommuAreaObject mUnk_308[8];
     /* 338 */ s32 mUnk_338;
     /* 33c */ u64 mUnk_33c;
     /* 344 */ s8 mUnk_344[48];

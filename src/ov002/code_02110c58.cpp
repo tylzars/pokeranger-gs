@@ -56,8 +56,8 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     s32 *v8;
 
     v1 = (CCommuPlayer *) a1->func_v11(-1);
-    v2 = data_020b99f8;
-    v4 = v2->func_v29();
+    v2 = gCommuDataManager;
+    v4 = v2->GetAid();
     switch (mUnk_10) {
         case 0:
             v0->StartFadeOut(0, 0xf, 1);
@@ -91,14 +91,14 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_10 = 3;
             break;
         case 3:
-            if (v2->func_02043d20(v4) != 1) {
-                func_02043c74(1, 0);
-                data_020b874c.mUnk_0e = a1->mUnk_1f68 & 0xff;
+            if (v2->GetPlayerMode(v4) != 1) {
+                SetRequest(1, 0);
+                gCommuData.mRequestArg = a1->mUnk_1f68 & 0xff;
                 if (v4 == 0) {
                     return;
                 }
-                data_020b874c.mUnk_34[v4].mUnk_00 = 0;
-                func_02043f14(v4, 0, 0);
+                gCommuData.mPlayerCommands[v4].mCommand = 0;
+                SetLocalCommand(v4, 0, 0);
                 return;
             }
             func_ov002_02110f48();
@@ -120,7 +120,7 @@ void CCommuFieldMapJumpState::func_v4(CFieldContext *a1) {
     a1->mUnk_1f6a = 0;
     a1->mUnk_1f6c = 0;
     a1->mUnk_1f6e = 0;
-    data_020b99f8->mUnk_20 = 1;
+    gCommuDataManager->mElapsedFrames = 1;
 }
 
 void CCommuFieldMapJumpState::func_ov002_02110f48() {

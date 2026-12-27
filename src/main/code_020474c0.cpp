@@ -44,13 +44,13 @@ s32 Unk020474cc::func_0204751c() {
     s32 v11;
     s32 v12;
 
-    v1 = data_020b99f8;
-    v3 = v1->func_v29();
+    v1 = gCommuDataManager;
+    v3 = v1->GetAid();
     switch (mUnk_00) {
         case 0:
-            if (data_020b99f8->func_02043d20(v3) != 6) {
-                func_02043f14(v3, 0, 0);
-                func_02043c74(6, 0);
+            if (gCommuDataManager->GetPlayerMode(v3) != 6) {
+                SetLocalCommand(v3, 0, 0);
+                SetRequest(6, 0);
                 func_02047798(mUnk_3c);
                 break;
             }
@@ -58,11 +58,10 @@ s32 Unk020474cc::func_0204751c() {
         case 2:
             if (v3 == 0) {
                 for (v6 = 1; v6 < 4; v6 = (v6 + 1) & 0xff) {
-                    v7 = data_020b99f8;
-                    if (v7->func_v18(v6) != 0) {
-                        if (data_020b99f8->func_02043d20(v6) == 6) {
-                            if (mUnk_3c != data_020b874c_inline8(v6)->mUnk_00 ||
-                                data_020b874c_inline8(v6)->mUnk_02 == 0) {
+                    v7 = gCommuDataManager;
+                    if (v7->IsConnected(v6) != 0) {
+                        if (gCommuDataManager->GetPlayerMode(v6) == 6) {
+                            if (mUnk_3c != GetChunk(v6)->mTransferId || GetChunk(v6)->mIsDone == 0) {
                                 break;
                             }
                         } else {
@@ -81,20 +80,19 @@ s32 Unk020474cc::func_0204751c() {
                     if (v12 + 1 == v11) {
                         v10 = (v9 - v12 * 0x30) & 0xff;
                     }
-                    data_020b874c.mUnk_e78[0].mUnk_00 = mUnk_3c;
-                    data_020b874c.mUnk_e78[0].mUnk_01 = v10;
-                    data_020b874c.mUnk_e78[0].mUnk_03 = mUnk_04;
-                    data_020b874c.mUnk_e78[0].mUnk_04 = v11;
-                    data_020b874c.mUnk_e78[0].mUnk_02 = 0;
-                    MI_CpuCopy8((void *) (mUnk_04 * 0x30 + mUnk_34), &data_020b874c.mUnk_e78[0].mUnk_08, v10);
+                    gCommuData.mChunks[0].mTransferId = mUnk_3c;
+                    gCommuData.mChunks[0].mSize = v10;
+                    gCommuData.mChunks[0].mChunkIndex = mUnk_04;
+                    gCommuData.mChunks[0].mChunkCount = v11;
+                    gCommuData.mChunks[0].mIsDone = 0;
+                    MI_CpuCopy8((void *) (mUnk_04 * 0x30 + mUnk_34), &gCommuData.mChunks[0].mData, v10);
                     mUnk_04 = (mUnk_04 + 1) % v11;
                     break;
                 }
-            } else if (data_020b99f8->func_02043d20(0) == 6 && mUnk_3c == data_020b874c.mUnk_e78[0].mUnk_00) {
-                v4 = data_020b874c.mUnk_e78[0].mUnk_03;
-                v5 = data_020b874c.mUnk_e78[0].mUnk_04;
-                MI_CpuCopy8(&data_020b874c.mUnk_e78[0].mUnk_08, (void *) (v4 * 0x30 + mUnk_34),
-                            data_020b874c.mUnk_e78[0].mUnk_01);
+            } else if (gCommuDataManager->GetPlayerMode(0) == 6 && mUnk_3c == gCommuData.mChunks[0].mTransferId) {
+                v4 = gCommuData.mChunks[0].mChunkIndex;
+                v5 = gCommuData.mChunks[0].mChunkCount;
+                MI_CpuCopy8(&gCommuData.mChunks[0].mData, (void *) (v4 * 0x30 + mUnk_34), gCommuData.mChunks[0].mSize);
                 func_020477a8(v4);
                 if (func_020477e0(v5) == 0) {
                     break;
@@ -104,15 +102,15 @@ s32 Unk020474cc::func_0204751c() {
             }
             mUnk_00 = 3;
         case 3:
-            data_020b874c_inline8(v3)->mUnk_00 = mUnk_3c;
-            data_020b874c_inline8(v3)->mUnk_02 = 1;
-            return data_020b874c.mUnk_e78[0].mUnk_02;
+            GetChunk(v3)->mTransferId = mUnk_3c;
+            GetChunk(v3)->mIsDone = 1;
+            return gCommuData.mChunks[0].mIsDone;
     }
     return 0;
 }
 
 void func_02047798(u16 a0) {
-    data_020b874c.mUnk_0e = a0;
+    gCommuData.mRequestArg = a0;
 }
 
 void Unk020474cc::func_020477a8(s32 a1) {
@@ -143,8 +141,8 @@ s32 Unk020474cc::func_0204785c() {
     u8 i;
 
     for (i = 1; i < 4; i++) {
-        if (data_020b99f8->func_v18(i) != 0 && data_020b99f8->func_02043d20(i) == 6 &&
-            mUnk_3c == data_020b874c_inline8(i)->mUnk_00) {
+        if (gCommuDataManager->IsConnected(i) != 0 && gCommuDataManager->GetPlayerMode(i) == 6 &&
+            mUnk_3c == GetChunk(i)->mTransferId) {
             break;
         }
     }
@@ -152,30 +150,30 @@ s32 Unk020474cc::func_0204785c() {
 }
 
 CCommuWirelessScene::CCommuWirelessScene() {
-    data_020b99f8 = &mUnk_8b0;
-    data_020b99f8->mUnk_1d4 = &data_020bcf34;
+    gCommuDataManager = &mUnk_8b0;
+    gCommuDataManager->mQuestTable = &data_020bcf34;
     mUnk_8ac = 0;
 }
 
 CCommuWirelessScene::~CCommuWirelessScene() {}
 
-static inline u8 func_02047974_inline3(struct Unk020422a4A *a) {
+static inline u8 func_02047974_inline3(struct CommuPacketHeader *a) {
     return (a->mUnk_04 >> 4) & 0xf;
 }
 
-static inline void func_02047974_inline4(struct Unk020422a4A *a, s32 b) {
+static inline void func_02047974_inline4(struct CommuPacketHeader *a, s32 b) {
     a->mUnk_04 = (a->mUnk_04 & 0xf) | ((b << 4) & 0xf0);
 }
 
-static inline void func_02047974_inline5(struct Unk020422a4A *a, s32 b) {
+static inline void func_02047974_inline5(struct CommuPacketHeader *a, s32 b) {
     a->mUnk_04 = ((((a->mUnk_04 >> 4) & 0xf) << 4) & 0xf0) | (u8) (b & 0xf);
 }
 
-static inline void func_02047974_inline6(struct Unk020422a4L *a, s32 b, s32 c) {
+static inline void func_02047974_inline6(struct CommuListPayload *a, s32 b, s32 c) {
     u16 d = ~(3 << (b * 2));
     u16 e = c << (b * 2);
 
-    a->mUnk_20 = (a->mUnk_20 & d) | e;
+    a->mOwners = (a->mOwners & d) | e;
 }
 
 static inline u16 func_02047974_inline7(u64 *a) {
@@ -202,88 +200,89 @@ static inline void func_02047974_inline11(u8 *a, u8 b) {
 }
 
 void CCommuWirelessScene::func_02047974() {
-    struct Unk020b8780 *s;
-    s32 m = data_020b99f8->func_v29();
-    if (data_020b99f8->func_v16() != 0) {
+    struct CommuPlayerCommand *s;
+    s32 m = gCommuDataManager->GetAid();
+    if (gCommuDataManager->IsSyncStalled() != 0) {
         return;
     }
-    struct Unk020422a4N *p = data_020b99f8->func_v33();
-    MI_CpuFill8(p, 0, sizeof(struct Unk020422a4N));
-    struct Unk020b8838 *r = &data_020b874c.mUnk_ec[m];
-    func_02047974_inline8(&p->mUnk_18.mUnk_04, func_02047974_inline7(&r->mUnk_04));
-    p->mUnk_00.mUnk_02 = data_020b874c.mUnk_08;
+    struct CommuPacket *p = gCommuDataManager->GetSendPacket();
+    MI_CpuFill8(p, 0, sizeof(struct CommuPacket));
+    struct CommuPlayerStatus *r = &gCommuData.mPlayerStatuses[m];
+    func_02047974_inline8(&p->mUnk_18.mFlags, func_02047974_inline7(&r->mFlags));
+    p->mUnk_00.mUnk_02 = gCommuData.mUnk_08;
     func_02047974_inline4(&p->mUnk_00, 1);
-    struct Unk020422a4A *q = &data_020b874c.mUnk_64[m];
-    p->mUnk_00.mUnk_00 = q->mUnk_00;
-    p->mUnk_00.mUnk_06 = data_020b874c.mUnk_0c;
-    p->mUnk_00.mUnk_08 = data_020b874c.mUnk_0e;
-    p->mUnk_18.mUnk_00 = r->mUnk_00;
-    p->mUnk_18.mUnk_04 = r->mUnk_04;
-    p->mUnk_18.mUnk_0c = r->mUnk_0c;
+    struct CommuPacketHeader *q = &gCommuData.mHeaders[m];
+    p->mUnk_00.mPacketCounter = q->mPacketCounter;
+    p->mUnk_00.mRequest = gCommuData.mRequest;
+    p->mUnk_00.mRequestArg = gCommuData.mRequestArg;
+    p->mUnk_18.mKindAndTime = r->mKindAndTime;
+    p->mUnk_18.mFlags = r->mFlags;
+    p->mUnk_18.mArg = r->mArg;
     if (m == 0) {
-        struct Unk020422a4A *a = data_020b874c.mUnk_64;
+        struct CommuPacketHeader *a = gCommuData.mHeaders;
         for (s32 i = 0; i < 4; i++) {
-            p->mUnk_00.mUnk_0c[i] = a->mUnk_0c[i];
-            p->mUnk_00.mUnk_10[i] = a->mUnk_10[i];
+            p->mUnk_00.mPlayerCommands[i] = a->mPlayerCommands[i];
+            p->mUnk_00.mPlayerArgs[i] = a->mPlayerArgs[i];
             if (i != 0) {
-                a->mUnk_0c[i] = 0;
-                a->mUnk_10[i] = 0;
+                a->mPlayerCommands[i] = 0;
+                a->mPlayerArgs[i] = 0;
             }
         }
-        p->mUnk_00.mUnk_05 = data_020b99f8->func_v17();
+        p->mUnk_00.mConnectedMask = gCommuDataManager->GetConnectedMask();
     }
     if (mUnk_334.mScene != NULL && mUnk_334.mScene->mIsLoaded == 0) {
         return;
     }
-    s32 t = data_020b99f8->func_02043d20(m);
+    s32 t = gCommuDataManager->GetPlayerMode(m);
     switch (t) {
         case 1:
             if (data_020b99fc != NULL) {
-                struct Unk020b8780 *u = &data_020b874c.mUnk_34[m];
-                p->mUnk_00.mUnk_07 = u->mUnk_00;
-                p->mUnk_00.mUnk_0a = u->mUnk_02;
+                struct CommuPlayerCommand *u = &gCommuData.mPlayerCommands[m];
+                p->mUnk_00.mCommand = u->mCommand;
+                p->mUnk_00.mCommandArg = u->mArg;
                 func_02047974_inline5(&p->mUnk_00, m);
-                struct Unk020422a4B *b = &data_020b874c.mUnk_12c[m].mUnk_21a;
-                p->mUnk_28_I.mUnk_00 = *b;
-                if (data_020b99f8->func_02043d00(m) == 1) {
-                    *(struct Unk02047974 *) p->mUnk_28_I.mUnk_34 = *(struct Unk02047974 *) data_020b874c.mUnk_c7c;
+                struct CommuPlayerState *b = &gCommuData.mPlayers[m].mPlayerState;
+                p->mUnk_28_I.mPlayerState = *b;
+                if (gCommuDataManager->GetPlayerCommandGroup(m) == 1) {
+                    *(struct Unk02047974 *) p->mUnk_28_I.mActorStates = *(struct Unk02047974 *) gCommuData.mActorStates;
                 }
-                p->mUnk_00.mUnk_03 = data_020b874c.mUnk_01;
-                p->mUnk_28_I.mUnk_00.mUnk_01 = (p->mUnk_28_I.mUnk_00.mUnk_01 & 0xf) | (data_020b874c.mUnk_1059[m] << 4);
+                p->mUnk_00.mPokemonGroupIndex = gCommuData.mSendPokemonGroupIndex;
+                p->mUnk_28_I.mPlayerState.mAreaAndIcons =
+                    (p->mUnk_28_I.mPlayerState.mAreaAndIcons & 0xf) | (gCommuData.mPlayerIconBits[m] << 4);
                 for (s32 i = 0; i < 3; i++) {
                     s32 k = i + mUnk_8ac * 3;
-                    if (k >= 32 || k >= data_020b874c.mUnk_18) {
+                    if (k >= 32 || k >= gCommuData.mAreaPokemonCount) {
                         break;
                     }
-                    struct Unk020422a4C *c = &data_020b874c.mUnk_9bc[k / 3].mUnk_14[k % 3];
-                    p->mUnk_28_I.mUnk_0a[i] = *c;
+                    struct CommuAreaPokemon *c = &gCommuData.mAreaPokemonGroups[k / 3].mPokemon[k % 3];
+                    p->mUnk_28_I.mPokemon[i] = *c;
                 }
-                data_020b874c.mUnk_01 = mUnk_8ac = (mUnk_8ac + 1) % 11;
+                gCommuData.mSendPokemonGroupIndex = mUnk_8ac = (mUnk_8ac + 1) % 11;
                 ((CCommuPlayer *) data_020b99fc->mUnk_1c)->mUnk_890 = 2;
             }
             break;
         case 2:
             if (mUnk_33c != 0) {
-                s = &data_020b874c.mUnk_34[m];
-                p->mUnk_00.mUnk_07 = s->mUnk_00;
-                p->mUnk_00.mUnk_0a = s->mUnk_02;
+                s = &gCommuData.mPlayerCommands[m];
+                p->mUnk_00.mCommand = s->mCommand;
+                p->mUnk_00.mCommandArg = s->mArg;
                 func_02047974_inline4(&p->mUnk_00, func_02047974_inline3(q));
                 func_02047974_inline5(&p->mUnk_00, m);
-                struct Unk020422a4D *d = &data_020b874c.mUnk_cb8[m].mUnk_08.mUnk_00;
+                struct Unk020422a4D *d = &gCommuData.mCapturePlayers[m].mUnk_08.mUnk_00;
                 p->mUnk_28_J.mUnk_00 = *d;
                 p->mUnk_28_J.mUnk_08.mUnk_03 = func_02048510()->mUnk_03;
                 p->mUnk_28_J.mUnk_08.mUnk_02 = func_02048510()->mUnk_02;
                 mUnk_8ac = 0;
-                data_020b874c.mUnk_01 = 0;
+                gCommuData.mSendPokemonGroupIndex = 0;
                 for (s32 i = 0; i < p->mUnk_28_J.mUnk_08.mUnk_03 * 2; i++) {
                     p->mUnk_28_J.mUnk_08.mUnk_04[i] = func_02048510()->mUnk_04[i];
                 }
-                struct Unk020422a4E *e = &data_020b874c.mUnk_cb8[m].mUnk_08.mUnk_08;
+                struct Unk020422a4E *e = &gCommuData.mCapturePlayers[m].mUnk_08.mUnk_08;
                 *(struct Unk02047974B *) p->mUnk_28_J.mUnk_08.mUnk_06 = *(struct Unk02047974B *) e->mUnk_06;
-                u8 *f = data_020b874c.mUnk_12c[m].mUnk_21a.mUnk_02;
+                u8 *f = gCommuData.mPlayers[m].mPlayerState.mGauge;
                 p->mUnk_28_J.mUnk_08.mUnk_00[0] = f[0];
                 p->mUnk_28_J.mUnk_08.mUnk_00[1] = f[1];
-                switch (s->mUnk_00) {
+                switch (s->mCommand) {
                     case 6:
                     case 7:
                     case 8:
@@ -296,8 +295,8 @@ void CCommuWirelessScene::func_02047974() {
                         break;
                     }
                     case 5: {
-                        p->mUnk_28_J.mUnk_08.mUnk_13 = data_020b874c.mUnk_cb8[m].mUnk_08.mUnk_08.mUnk_13;
-                        struct Unk02047974C *h = &data_020b874c.mUnk_cb8[m].mUnk_08_P.mUnk_1a;
+                        p->mUnk_28_J.mUnk_08.mUnk_13 = gCommuData.mCapturePlayers[m].mUnk_08.mUnk_08.mUnk_13;
+                        struct Unk02047974C *h = &gCommuData.mCapturePlayers[m].mUnk_08_P.mUnk_1a;
                         p->mUnk_28_P.mUnk_1a = *h;
                         break;
                     }
@@ -305,37 +304,37 @@ void CCommuWirelessScene::func_02047974() {
             }
             break;
         default:
-            s = &data_020b874c.mUnk_34[m];
-            p->mUnk_00.mUnk_07 = s->mUnk_00;
-            p->mUnk_00.mUnk_0a = s->mUnk_02;
+            s = &gCommuData.mPlayerCommands[m];
+            p->mUnk_00.mCommand = s->mCommand;
+            p->mUnk_00.mCommandArg = s->mArg;
             func_02047974_inline5(&p->mUnk_00, m);
             switch (t) {
                 case 4: {
-                    p->mUnk_28_M.mUnk_00 = 0;
-                    struct Unk020b8878 *a = &data_020b874c.mUnk_12c[m];
-                    p->mUnk_28_K.mUnk_08 = a->mUnk_08;
-                    func_02047974_inline10(&p->mUnk_28_K.mUnk_0a, data_020b874c.mUnk_20);
-                    func_02047974_inline11(&p->mUnk_28_K.mUnk_0a, a->mUnk_0a);
-                    func_02047974_inline9(&p->mUnk_28_K.mUnk_0a, 6, data_020b874c.mUnk_117c & 1);
-                    func_02047974_inline9(&p->mUnk_28_K.mUnk_0a, 7, data_020b874c.mUnk_1180[m] & 1);
-                    p->mUnk_28_K.mUnk_2c = data_020b874c.mUnk_10a0[m].mUnk_00;
-                    p->mUnk_28_K.mUnk_0b = data_020b874c.mUnk_10a0[m].mUnk_02;
-                    CopyString(p->mUnk_28_K.mUnk_0c, data_020b99f8->func_020445fc(m));
+                    p->mUnk_28_M.mTransferId = 0;
+                    struct CommuPlayer *a = &gCommuData.mPlayers[m];
+                    p->mUnk_28_K.mPokemonId = a->mPokemonId;
+                    func_02047974_inline10(&p->mUnk_28_K.mQuestAndFlags, gCommuData.mQuestId);
+                    func_02047974_inline11(&p->mUnk_28_K.mQuestAndFlags, a->mPlayerSex);
+                    func_02047974_inline9(&p->mUnk_28_K.mQuestAndFlags, 6, gCommuData.mIsStartRequested & 1);
+                    func_02047974_inline9(&p->mUnk_28_K.mQuestAndFlags, 7, gCommuData.mIsPlayerReady[m] & 1);
+                    p->mUnk_28_K.mUnk_2c = gCommuData.mUnk_10a0[m].mUnk_00;
+                    p->mUnk_28_K.mUnk_0b = gCommuData.mUnk_10a0[m].mUnk_02;
+                    CopyString(p->mUnk_28_K.mName, gCommuDataManager->GetPlayerName(m));
                     if (mUnk_340 == 0) {
-                        p->mUnk_28_K.mUnk_2e.mUnk_00 = (p->mUnk_28_K.mUnk_2e.mUnk_00 & 0x80) | 2;
+                        p->mUnk_28_K.mPlayerState.mState = (p->mUnk_28_K.mPlayerState.mState & 0x80) | 2;
                     } else {
-                        struct Unk020422a4B *b = &data_020b874c.mUnk_12c[m].mUnk_21a;
-                        p->mUnk_28_K.mUnk_2e = *b;
+                        struct CommuPlayerState *b = &gCommuData.mPlayers[m].mPlayerState;
+                        p->mUnk_28_K.mPlayerState = *b;
                     }
                     break;
                 }
                 case 5: {
                     s16 e;
-                    p->mUnk_28_M.mUnk_00 = 1;
-                    p->mUnk_28_L.mUnk_08 = data_020b874c.mUnk_1020;
-                    e = data_020b874c.mUnk_1048[data_020b99f8->func_v29()];
-                    p->mUnk_28_L.mUnk_0c = e;
-                    p->mUnk_28_L.mUnk_28 = data_020b874c.mUnk_116f;
+                    p->mUnk_28_M.mTransferId = 1;
+                    p->mUnk_28_L.mClearTimeLeft = gCommuData.mClearTimeLeft;
+                    e = gCommuData.mSyncSteps[gCommuDataManager->GetAid()];
+                    p->mUnk_28_L.mSyncStep = e;
+                    p->mUnk_28_L.mFailReason = gCommuData.mFailReason;
                     switch (e) {
                         case 0:
                         case 6:
@@ -347,29 +346,29 @@ void CCommuWirelessScene::func_02047974() {
                             if (m == 0) {
                                 s32 k = 0;
                                 for (s32 i = 0; i < 4; i++) {
-                                    if (data_020b99f8->func_v18(i) != 0) {
+                                    if (gCommuDataManager->IsConnected(i) != 0) {
                                         s32 j;
-                                        s32 n = data_020b874c.mUnk_fb4[i].mUnk_18;
+                                        s32 n = gCommuData.mPlayerPokemon[i].mCount;
                                         for (j = 0; j < n; j++) {
-                                            p->mUnk_28_L.mUnk_10[k] = data_020b874c.mUnk_fb4[i].func_02047974_inline(j);
+                                            p->mUnk_28_L.mPokemonIds[k] = gCommuData.mPlayerPokemon[i].GetPokemonId(j);
                                             func_02047974_inline6(&p->mUnk_28_L, k, i);
                                             k++;
                                         }
-                                        p->mUnk_28_L.mUnk_0e = k;
-                                        p->mUnk_28_L.mUnk_22[i] = data_020b874c.mUnk_101c[i];
+                                        p->mUnk_28_L.mCount = k;
+                                        p->mUnk_28_L.mListChangeCounts[i] = gCommuData.mListChangeCounts[i];
                                     }
                                 }
                                 for (; k < 8; k++) {
-                                    p->mUnk_28_L.mUnk_10[k] = 0;
+                                    p->mUnk_28_L.mPokemonIds[k] = 0;
                                     func_02047974_inline6(&p->mUnk_28_L, k, 0);
                                 }
                             } else {
                                 s32 j;
-                                s32 n = data_020b874c.mUnk_fb4[m].mUnk_18;
-                                p->mUnk_28_L.mUnk_0e = n;
-                                p->mUnk_28_L.mUnk_22[m] = data_020b874c.mUnk_101c[m];
+                                s32 n = gCommuData.mPlayerPokemon[m].mCount;
+                                p->mUnk_28_L.mCount = n;
+                                p->mUnk_28_L.mListChangeCounts[m] = gCommuData.mListChangeCounts[m];
                                 for (j = 0; j < n; j++) {
-                                    p->mUnk_28_L.mUnk_10[j] = data_020b874c.mUnk_fb4[m].func_02047974_inline(j);
+                                    p->mUnk_28_L.mPokemonIds[j] = gCommuData.mPlayerPokemon[m].GetPokemonId(j);
                                     func_02047974_inline6(&p->mUnk_28_L, j, m);
                                 }
                             }
@@ -379,13 +378,12 @@ void CCommuWirelessScene::func_02047974() {
                         case 4:
                         case 5: {
                             s32 j;
-                            s32 n = data_020b874c.mUnk_102c.mUnk_18;
-                            p->mUnk_28_L.mUnk_0e = n;
-                            p->mUnk_28_L.mUnk_22[m] = data_020b874c.mUnk_101c[m];
+                            s32 n = gCommuData.mMovedPokemon.mCount;
+                            p->mUnk_28_L.mCount = n;
+                            p->mUnk_28_L.mListChangeCounts[m] = gCommuData.mListChangeCounts[m];
                             for (j = 0; j < n; j++) {
-                                p->mUnk_28_L.mUnk_10[j] = data_020b874c.mUnk_102c.func_02047974_inline(j);
-                                func_02047974_inline6(&p->mUnk_28_L, j,
-                                                      data_020b874c.mUnk_102c.func_02047974_inline2(j));
+                                p->mUnk_28_L.mPokemonIds[j] = gCommuData.mMovedPokemon.GetPokemonId(j);
+                                func_02047974_inline6(&p->mUnk_28_L, j, gCommuData.mMovedPokemon.GetOwner(j));
                             }
                             break;
                         }
@@ -393,13 +391,13 @@ void CCommuWirelessScene::func_02047974() {
                     break;
                 }
                 case 6: {
-                    struct Unk020422a4M *c = &data_020b874c.mUnk_e78[m];
+                    struct CommuChunk *c = &gCommuData.mChunks[m];
                     p->mUnk_28_M = *c;
                     break;
                 }
             }
             break;
     }
-    DC_FlushRange(data_020b99f8->func_v33(), sizeof(struct Unk020422a4N));
-    data_020b99f8->func_v25();
+    DC_FlushRange(gCommuDataManager->GetSendPacket(), sizeof(struct CommuPacket));
+    gCommuDataManager->SwapSendBuffer();
 }

@@ -6,35 +6,35 @@
 #include "main/code_0204ac88.h"
 #include "main/code_02067948.h"
 
-s32 data_020b99f0;
+s32 gWirelessState;
 
 CCommuConnectBase::CCommuConnectBase() {
-    data_020b99f0 = 0;
+    gWirelessState = 0;
 }
 
 CCommuConnectBase::~CCommuConnectBase() {}
 
-void CCommuConnectBase::func_v5() {
-    func_v4();
+void CCommuConnectBase::Update() {
+    UpdateState();
 }
 
-s32 CCommuDataManager::func_02044e28() {
+s32 CCommuDataManager::CountConnected() {
     s32 v1 = 0;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (func_v18(i) != 0) {
+        if (IsConnected(i) != 0) {
             v1++;
         }
     }
     return v1;
 }
 
-s32 CCommuConnectBase::func_v18(s32 a1) {
-    return (func_v17() & (1 << a1)) ? 1 : 0;
+s32 CCommuConnectBase::IsConnected(s32 a1) {
+    return (GetConnectedMask() & (1 << a1)) ? 1 : 0;
 }
 
-void CCommuConnectBase::func_v3() {
+void CCommuConnectBase::StartUp() {
     OSOwnerInfo b0;
 
     OS_GetOwnerInfo(&b0);
@@ -48,15 +48,15 @@ void func_02044ec8(s32 a0, s32 a1) {
     } else {
         func_020474c0("WVR Trans VRAM-C.\n");
     }
-    data_020b99f0 = 3;
+    gWirelessState = 3;
 }
 
 void func_02044efc(WirelessMessage *a0) {}
 
-s32 CCommuConnectBase::func_v2() {
+s32 CCommuConnectBase::IsReady() {
     s32 v1;
 
-    v1 = data_020b99f0;
+    v1 = gWirelessState;
     switch (v1) {
         case 1:
         case 5:
@@ -65,8 +65,8 @@ s32 CCommuConnectBase::func_v2() {
     return 0;
 }
 
-s32 CCommuConnectBase::func_v10() {
+s32 CCommuConnectBase::GetHostCount() {
     return 0;
 }
 
-void CCommuConnectBase::func_v6() {}
+void CCommuConnectBase::StartHosting() {}

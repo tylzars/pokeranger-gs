@@ -41,20 +41,20 @@
 #include "ov002/code_020ffa8c.h"
 
 void CCommuFieldClearState::func_v0(CFieldContext *a1) {
-    if (data_020b874c.mUnk_1194 == 2) {
+    if (gCommuData.mExitKind == 2) {
         mUnk_10 = 6;
     } else {
         mUnk_10 = 0;
     }
-    data_020b99f8->func_020440b4(4);
+    gCommuDataManager->SendFieldSignal(4);
     mUnk_14 = 0;
 }
 
 static inline s32 func_ov002_02110fd4_inline(CCommuDataManager *a, s32 b) {
     if (b < 0) {
-        b = a->func_v29();
+        b = a->GetAid();
     }
-    return data_020b874c.mUnk_1048[b];
+    return gCommuData.mSyncSteps[b];
 }
 
 void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
@@ -64,37 +64,38 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
     s32 i;
 
     a1->func_v11(-1);
-    v1 = data_020b99f8_inline();
+    v1 = GetCommuDataManager();
     switch (mUnk_10) {
         case 0:
-            data_020b874c.mUnk_1048[v1->func_v29()] = 1;
+            gCommuData.mSyncSteps[v1->GetAid()] = 1;
             mUnk_10 = 5;
             break;
         case 5:
             v2 = 0;
-            if (v1->func_020449d8() != 0) {
+            if (v1->IsDisconnected() != 0) {
                 mUnk_10 = 6;
                 break;
             }
-            if (v1->func_v29() == 0) {
-                if (v1->func_02043d20(0) != 5) {
+            if (v1->GetAid() == 0) {
+                if (v1->GetPlayerMode(0) != 5) {
                     for (i = 1; i < 4; i++) {
-                        if (v1->func_v18(i) != 0) {
-                            if (data_020b874c.mUnk_34[i].mUnk_00 != 0x13 || func_ov002_02110fd4_inline(v1, i) != 1) {
+                        if (v1->IsConnected(i) != 0) {
+                            if (gCommuData.mPlayerCommands[i].mCommand != 0x13 ||
+                                func_ov002_02110fd4_inline(v1, i) != 1) {
                                 break;
                             }
                         }
                     }
                     if (i >= 4) {
-                        func_02043c74(5, 0);
+                        SetRequest(5, 0);
                     }
                 } else {
                     v2 = 1;
                 }
-            } else if (v1->func_02043d20(0) == 5) {
+            } else if (v1->GetPlayerMode(0) == 5) {
                 v2 = 1;
             } else {
-                func_02043c74(5, 0);
+                SetRequest(5, 0);
             }
             if (v2 == 0) {
                 break;
@@ -102,23 +103,23 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
             if (v0->IsFading(0) != 0) {
                 break;
             }
-            data_020b874c.mUnk_1048[v1->func_v29()] = 0;
+            gCommuData.mSyncSteps[v1->GetAid()] = 0;
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 0x27;
             }
             mUnk_10 = 8;
             break;
         case 6:
-            v1->func_v11();
+            v1->Disconnect();
             mUnk_10 = 7;
         case 7:
-            if (v1->func_v12() == 0) {
+            if (v1->IsIdle() == 0) {
                 break;
             }
             if (v0->IsFading(0) != 0) {
                 break;
             }
-            data_020b874c.mUnk_1048[v1->func_v29()] = 0;
+            gCommuData.mSyncSteps[v1->GetAid()] = 0;
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 0x27;
             }

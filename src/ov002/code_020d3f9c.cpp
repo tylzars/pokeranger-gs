@@ -640,17 +640,17 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
         gEnvEffectManage.SetEffectScale(0xe8, &e, 0);
     }
     if ((mUnk_1f24 & 2) && mUnk_1f18 == 0 && mUnk_1f14 == 1 && func_v22(-1) && mUnk_1f28) {
-        struct Unk020b797c *q = &data_020b797c;
+        struct CaptureData *q = &gCaptureData;
         CFieldPokemon *p;
         s32 n;
 
-        func_020418d4(q);
+        InitCaptureData(q);
         n = mUnk_1f28->mUnk_85f;
         if (data_020bd32c.func_0205e3f8()) {
             n = 2;
         }
         p = mUnk_1f28;
-        q->func_02041998(p->mUnk_85c, p->mUnk_08, n, 0);
+        q->AddPokemon(p->mUnk_85c, p->mUnk_08, n, 0);
         gSoundManager.LoadSeqGroup(0x55);
         gSoundManager.StartSeq(0x54, 0);
         func_ov002_020d8568("sToCapture", 0, 0);

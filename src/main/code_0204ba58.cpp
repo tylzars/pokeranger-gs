@@ -39,8 +39,8 @@ void CCommuIcon::func_0204bb14() {
 }
 
 void CCommuIcon::func_0204bb5c() {
-    data_020b99f8->func_v29();
-    u8 *v1 = &data_020b874c.mUnk_1058;
+    gCommuDataManager->GetAid();
+    u8 *v1 = &gCommuData.mIconBits;
     for (s32 i = 0; i < 4; i++) {
         mUnk_18[i] = (*v1 & (1 << i)) != 0;
         if (mUnk_18[i] != 0) {
@@ -70,8 +70,8 @@ void CCommuIcon::func_0204bbf4() {
 }
 
 void CCommuIcon::func_v0(s32 a1) {
-    data_020b99f8->func_v29();
-    u8 *mask = &data_020b874c.mUnk_1058;
+    gCommuDataManager->GetAid();
+    u8 *mask = &gCommuData.mIconBits;
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_18[i] == 0 && (*mask & (1 << i) ? 1 : 0)) {
             s32 v4 = 0xb;

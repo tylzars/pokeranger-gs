@@ -100,36 +100,36 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     Unk020bd32c *v4;
     s32 j;
     s32 v5;
-    struct Unk020b797c *v6;
+    struct CaptureData *v6;
     u32 v8;
     s32 v9;
     s32 v7;
     s32 i;
     u16 m;
-    struct Unkov003_020d1d38W *v2;
+    struct CaptureSetup *v2;
     s32 v11;
-    struct Unk020418d4Z *v3;
+    struct CapturePlayerEntry *v3;
 
     v1 = a1;
     v1->mUnk_1f64 = 0xcbaff;
-    v2 = &data_020b797c.mUnk_13c;
+    v2 = &gCaptureData.mSetup;
     v2->mUnk_08 = 0x1b;
     v4 = &data_020bd32c;
-    v6 = &data_020b797c;
+    v6 = &gCaptureData;
     if (v2->mUnk_02 == 0xffff) {
         v2->mUnk_02 = v1->func_v20();
     }
     data_020bd2ac.func_0204efdc(v2->mUnk_02);
     v2->mUnk_10 = v1->mUnk_22b8;
-    v6->mUnk_6c[0].mUnk_00 = data_020bd32c.func_0205c3a4_inline5();
-    v3 = &v6->mUnk_6c[0];
+    v6->mPlayers[0].mLevelPoints = data_020bd32c.func_0205c3a4_inline5();
+    v3 = &v6->mPlayers[0];
     v3->mUnk_04 = v4->func_0205d804();
     v3->mUnk_06 = v4->func_0205d860();
-    v3->mUnk_08 = data_020bd32c.func_0205c3a4_inline3();
-    v3->mUnk_09 = data_020bd32c.func_0205c3a4_inline4();
-    v3->mUnk_0a = v4->func_0205d7a0();
-    v3->mUnk_0b = data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
-    v3->mUnk_0c = v4->func_0205d7fc();
+    v3->mLevel = data_020bd32c.func_0205c3a4_inline3();
+    v3->mGaugeValue = data_020bd32c.func_0205c3a4_inline4();
+    v3->mGaugeMax = v4->func_0205d7a0();
+    v3->mSecondGaugeValue = data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
+    v3->mSecondGaugeMax = v4->func_0205d7fc();
     v3->mUnk_0d = data_020bd32c.func_0205c3a4_inline()->mUnk_3f;
     v3->mUnk_18 = v4->mUnk_0c;
     for (i = 0; i < 7; i++) {
@@ -166,7 +166,7 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
             break;
     }
     for (j = 0; j < v10->func_0205cbb4(v5); j++) {
-        v3->mUnk_20[j] = v10->func_0205cc5c(j, v5);
+        v3->mPartyPokemonIds[j] = v10->func_0205cc5c(j, v5);
         v8 = v10->func_0205ccf0(j, v5);
         v11 = 0;
         if (v8 == 0x58010fff) {
@@ -180,7 +180,7 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
             v3->mUnk_1d = data_020bd32c.func_0205c3a4_inline()->mUnk_00_12;
         }
     }
-    v3->mUnk_1e = v10->func_0205cbb4(v5);
+    v3->mPartyCount = v10->func_0205cbb4(v5);
     mUnk_04 = 0;
 }
 
@@ -196,5 +196,5 @@ void CFieldToCaptureState::func_v3() {}
 
 void CFieldToCaptureStateP::func_v0(CFieldContext *a1) {
     CFieldToCaptureState::func_v0(a1);
-    data_020b797c.mUnk_6c[0].mUnk_04 = 0;
+    gCaptureData.mPlayers[0].mUnk_04 = 0;
 }

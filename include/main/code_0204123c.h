@@ -13,37 +13,37 @@ class CFieldUpperMap;
 struct TexturePalette;
 
 class CCaptureBG;
-struct Unk020b797c;
+struct CaptureData;
 
 class CCaptureBG : public CDrawable {
 public:
-    CCaptureBG() : mUnk_44(0), mUnk_48(0), mUnk_12c(0), mUnk_12e(0), mUnk_12f(0x1f), mUnk_130(0) {}
+    CCaptureBG() : mTexture(0), mTexturePalette(0), mDepth(0), mLoadState(0), mAlpha(0x1f), mPolygonId(0) {}
     virtual ~CCaptureBG() {}
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    s32 func_020419e8(s32 a1, s32 a2);
-    void func_02041adc();
-    void func_02041b64();
-    void func_02041d28();
-    void func_02041e98(s32 a1);
-    void func_02041eb4(s32 a1, s32 a2);
+    s32 Load(s32 a1, s32 a2);
+    void Release();
+    void BuildCommandLists();
+    void Update();
+    void LoadByIndex(s32 a1);
+    void SetPosition(s32 a1, s32 a2);
 
-    /* 00c */ CNCGRFile mUnk_0c;
-    /* 028 */ CNCLRFile mUnk_28;
-    /* 044 */ class CTexture *mUnk_44;
-    /* 048 */ struct TexturePalette *mUnk_48;
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ u8 mUnk_54[0x50];
-    /* 0a4 */ u8 mUnk_a4[0x80];
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s16 mUnk_12c;
-    /* 12e */ u8 mUnk_12e;
-    /* 12f */ u8 mUnk_12f;
-    /* 130 */ u8 mUnk_130;
+    /* 00c */ CNCGRFile mCharFile;
+    /* 028 */ CNCLRFile mPaletteFile;
+    /* 044 */ class CTexture *mTexture;
+    /* 048 */ struct TexturePalette *mTexturePalette;
+    /* 04c */ s32 mX;
+    /* 050 */ s32 mY;
+    /* 054 */ u8 mSetupList[0x50];
+    /* 0a4 */ u8 mQuadList[0x80];
+    /* 124 */ s32 mSetupListSize;
+    /* 128 */ s32 mQuadListSize;
+    /* 12c */ s16 mDepth;
+    /* 12e */ u8 mLoadState;
+    /* 12f */ u8 mAlpha;
+    /* 130 */ u8 mPolygonId;
     /* 131 */ u8 pad_131[0x1];
-    /* 132 */ u16 mUnk_132;
+    /* 132 */ u16 mColor;
 };
 
-void func_020418d4(struct Unk020b797c *a0);
+void InitCaptureData(struct CaptureData *data);

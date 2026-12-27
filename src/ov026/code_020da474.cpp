@@ -91,7 +91,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     a0->mUnk_23c8.UnloadPaletteFile();
     data_020bd52c.func_02062904();
     data_020bd52c.func_020629b8();
-    data_020b874c.mUnk_126a = 0;
+    gCommuData.mUnk_126a = 0;
     a0->func_ov026_020daad0(0);
 }
 
@@ -131,8 +131,8 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
         case 1:
             switch (data_020bd52c.func_02062d28(&v2)) {
                 case 0:
-                    data_020b874c.mUnk_126a = 1;
-                    MI_CpuCopy8(v2, data_020b874c.mUnk_1254, 0x16);
+                    gCommuData.mUnk_126a = 1;
+                    MI_CpuCopy8(v2, gCommuData.mUnk_1254, 0x16);
                     func_ov026_020daad0(9);
                     break;
                 case 1:

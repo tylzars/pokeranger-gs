@@ -26,8 +26,8 @@ struct Unk020ba700 {
 extern const char *data_020a5600[11];
 extern const char *data_020a562c[23];
 extern const char *data_020a5688[27];
-extern WMBssDesc data_020b7ccc[];
-extern s32 data_020b99b8[];
+extern WMBssDesc gHostList[];
+extern s32 gHostUnseenFrames[];
 extern u16 data_020ba680[];
 extern ParentParameter data_020ba6c0;
 extern struct Unk020ba700 data_020ba700[] __attribute__((aligned(32)));

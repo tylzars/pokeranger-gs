@@ -647,8 +647,8 @@ void CMultiPlayQuestResultScene::func_v24() {
             if (a) {
                 func_020624f8(0x16f);
                 if (func_ov026_020e2b70()) {
-                    if (data_020b99f8 != NULL && data_020b99f8->func_020449d8()) {
-                        data_020b874c.mUnk_1194 = 3;
+                    if (gCommuDataManager != NULL && gCommuDataManager->IsDisconnected()) {
+                        gCommuData.mExitKind = 3;
                     }
                     func_v27(40);
                 } else {
@@ -724,8 +724,8 @@ class CCommuDataManager;
 s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
     CCommuDataManager *v1;
 
-    v1 = (*&data_020b99f8);
-    if (mUnk_23c8 > 1 && mUnk_2484.func_ov026_020de3b4() != 0 && v1 && data_020b874c.mUnk_1194 == 0) {
+    v1 = (*&gCommuDataManager);
+    if (mUnk_23c8 > 1 && mUnk_2484.func_ov026_020de3b4() != 0 && v1 && gCommuData.mExitKind == 0) {
         return 1;
     }
     return 0;

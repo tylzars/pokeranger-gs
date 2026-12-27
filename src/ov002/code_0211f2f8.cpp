@@ -309,10 +309,10 @@ s32 func_ov002_0211f8b4(s32 *a0) {
     CCommuDataManager *v1;
     s32 v2;
 
-    v1 = data_020b99f8;
-    v2 = v1->func_v29();
-    if (v1 && v1->func_02043d00(v2 & 0xff) == 1) {
-        v1->func_020440b4(*a0);
+    v1 = gCommuDataManager;
+    v2 = v1->GetAid();
+    if (v1 && v1->GetPlayerCommandGroup(v2 & 0xff) == 1) {
+        v1->SendFieldSignal(*a0);
     }
     return 0;
 }
@@ -322,7 +322,7 @@ s32 func_ov002_0211f90c(void) {
 
     v1 = 0;
     for (s32 v3 = 0; v3 < 4; v3++) {
-        if ((data_020b874c.mUnk_1198 & (1 << v3)) != 0) {
+        if ((gCommuData.mStartMemberMask & (1 << v3)) != 0) {
             v1++;
         }
     }
@@ -336,10 +336,10 @@ s32 func_ov002_0211f93c(void) {
     s32 v4;
     CCommuDataManager *v1;
 
-    v1 = data_020b99f8;
-    v2 = v1->func_v29();
+    v1 = gCommuDataManager;
+    v2 = v1->GetAid();
     v3 = 0;
-    v4 = data_020b874c.mUnk_1198;
+    v4 = gCommuData.mStartMemberMask;
     v5 = 0;
     do {
         if (v5 != v2) {

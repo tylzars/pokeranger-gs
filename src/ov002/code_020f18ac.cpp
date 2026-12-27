@@ -136,9 +136,9 @@ static inline s32 func_ov002_020f1cb8_inline(s32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
 
-static inline void func_ov002_020f1cb8_inline2(struct Unk020b8838 *a, s32 b) {
-    a->mUnk_00 = (a->mUnk_00 & 0xffffff) | 0x2000000;
-    a->mUnk_0c |= 1 << b;
+static inline void func_ov002_020f1cb8_inline2(struct CommuPlayerStatus *a, s32 b) {
+    a->mKindAndTime = (a->mKindAndTime & 0xffffff) | 0x2000000;
+    a->mArg |= 1 << b;
 }
 
 void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
@@ -146,19 +146,19 @@ void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
         return;
     }
     CFieldWildPokemonManage *v2 = data_ov002_021260e0->mUnk_1f38;
-    CCommuDataManager *v1 = data_020b99f8;
-    if ((u8) (data_020b874c.mUnk_ec[v1->func_v29()].mUnk_00 >> 24) > 1) {
+    CCommuDataManager *v1 = gCommuDataManager;
+    if ((u8) (gCommuData.mPlayerStatuses[v1->GetAid()].mKindAndTime >> 24) > 1) {
         return;
     }
     for (s32 i = 0; i < 5; i++) {
         if ((&mUnk_85c)[i] != 0xffff) {
             CFieldWildPokemon *v3 = v2->GetActor((&mUnk_85c)[i]);
-            if (!func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4.mUnk_08, v3->mUnk_08) &&
-                !func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4.mUnk_00, v3->mUnk_08)) {
+            if (!func_ov002_020f1cb8_inline(gCommuData.mSharedMasks.mCaughtBits, v3->mUnk_08) &&
+                !func_ov002_020f1cb8_inline(gCommuData.mSharedMasks.mShownBits, v3->mUnk_08)) {
                 s32 v4 = v3->mUnk_08;
                 v4 = (u16) v4;
                 u32 v5 = v4;
-                func_ov002_020f1cb8_inline2(&data_020b874c.mUnk_ec[v1->func_v29()], v5);
+                func_ov002_020f1cb8_inline2(&gCommuData.mPlayerStatuses[v1->GetAid()], v5);
                 v3->func_ov002_020fe6f0(v3->mUnk_ba4);
             }
         }

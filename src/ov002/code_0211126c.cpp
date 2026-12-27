@@ -43,7 +43,7 @@
 void CCommuFieldGameOverState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
     mUnk_14 = 0;
-    data_020b874c.mUnk_f90 = 0;
+    gCommuData.mIsTimerRunning = 0;
     mUnk_14 = 0;
     gSoundManager.StopSeq(0);
     gSoundManager.LoadSeqGroupTwin(0x35);
@@ -58,12 +58,12 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
     s32 i;
 
     a1->func_v11(-1);
-    v1 = data_020b99f8_inline();
+    v1 = GetCommuDataManager();
     switch (mUnk_10) {
         case 0:
-            v3 = v1->func_v29() == 0;
+            v3 = v1->GetAid() == 0;
             for (i = 0; i < 4; i++) {
-                if (v1->func_v18(i) != 0 && (data_020b874c_inline3(i)->mUnk_00 & 0x7f) != 5) {
+                if (v1->IsConnected(i) != 0 && (GetPlayerState(i)->mState & 0x7f) != 5) {
                     break;
                 }
             }
@@ -71,30 +71,30 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             if (v3 != 0) {
-                v1->func_020440b4(1);
+                v1->SendFieldSignal(1);
             }
             mUnk_10 = 1;
-            data_020b874c.mUnk_1178 = 3;
+            gCommuData.mQuestState = 3;
             break;
         case 1:
             mUnk_14++;
-            v3 = v1->func_v29() == 0;
+            v3 = v1->GetAid() == 0;
             if (v3 != 0) {
                 for (i = 1; i < 4; i++) {
-                    if (v1->func_v18(i) != 0 && v1->func_02043d20((u8) i) != 5) {
+                    if (v1->IsConnected(i) != 0 && v1->GetPlayerMode((u8) i) != 5) {
                         break;
                     }
                 }
                 if (i < 4) {
-                    v1->func_020440b4(1);
+                    v1->SendFieldSignal(1);
                     break;
                 }
             }
             if (mUnk_14 < 0xf0) {
                 break;
             }
-            data_020b874c.mUnk_1048[v1->func_v29()] = 1;
-            func_02043c74(5, 0);
+            gCommuData.mSyncSteps[v1->GetAid()] = 1;
+            SetRequest(5, 0);
             mUnk_10 = 5;
             v0->StartFadeOut(1, 0x3c, 1);
             v0->StartFadeOut(0, 0x3c, 1);
@@ -106,37 +106,37 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
             if (v0->IsFading(1) != 0) {
                 break;
             }
-            CCommuDataManager *v2 = data_020b99f8_inline();
-            if (v2->func_020449d8() != 0) {
+            CCommuDataManager *v2 = GetCommuDataManager();
+            if (v2->IsDisconnected() != 0) {
                 mUnk_10 = 7;
                 break;
             }
             s32 j;
             for (j = 0; j < 4; j++) {
-                if (v2->func_v18(j) != 0 && data_020b874c.mUnk_34[j].mUnk_00 != 0x13) {
+                if (v2->IsConnected(j) != 0 && gCommuData.mPlayerCommands[j].mCommand != 0x13) {
                     break;
                 }
             }
             if (j >= 4) {
-                data_020b874c.mUnk_1048[v2->func_v29()] = 0;
+                gCommuData.mSyncSteps[v2->GetAid()] = 0;
                 if (a1->mUnk_1f2c < 0) {
                     a1->mUnk_1f2c = 0x2f;
                 }
                 mUnk_10 = 6;
             } else {
-                func_02043c74(5, 0);
+                SetRequest(5, 0);
             }
             break;
         case 7:
-            v1->func_v11();
+            v1->Disconnect();
             mUnk_10 = 8;
             break;
         case 8:
-            if (v1->func_v12() == 0) {
+            if (v1->IsIdle() == 0) {
                 break;
             }
-            data_020b874c.mUnk_1048[v1->func_v29()] = 0;
-            data_020b874c.mUnk_116f = 0xa;
+            gCommuData.mSyncSteps[v1->GetAid()] = 0;
+            gCommuData.mFailReason = 0xa;
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 0x2f;
             }

@@ -91,10 +91,10 @@ CMultiPlayPartnerInfo::~CMultiPlayPartnerInfo() {
 void CMultiPlayPartnerInfo::func_ov026_020d67a0(MenuManager *a1, s32 a2) {
 
     mUnk_04 = a1;
-    data_020b7c78.func_02041f08();
-    data_020b7c78.func_02041f14(1);
-    data_020b7ca4.func_02042030();
-    data_020b7ca4.func_02042040();
+    gCapturePokemonTable.Init();
+    gCapturePokemonTable.Load(1);
+    gPokemonSkillTable.NopPokemonSkillTable();
+    gPokemonSkillTable.Load();
     mUnk_08->FindOrLoad(0x10000fd);
     mUnk_08->FindOrLoad(0x10000fe);
     mUnk_08->FindOrLoad(0x100010c);
@@ -139,8 +139,8 @@ void CMultiPlayPartnerInfo::func_ov026_020d6a10() {
         delete mUnk_34;
         mUnk_34 = 0;
     }
-    data_020b7ca4.func_02042034();
-    data_020b7c78.func_02041f4c();
+    gPokemonSkillTable.Unload();
+    gCapturePokemonTable.Unload();
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d6ab8() {
@@ -251,7 +251,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
         }
         func_ov026_020d7cb0(2, k, k);
         struct Unkov026_020d7d48 *l = data_020bd4c0.func_0205f578(e);
-        struct Unk02042074 *m = data_020b7ca4.func_02042074(func_02041f84((u16) a2, 7));
+        struct Unk02042074 *m = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) a2, 7));
         s32 n = l->func_ov026_020d7d48(k);
         s32 t = FX_Mul(n << 7, m->mUnk_04 << 4) >> 12;
         if (t < 0 || t >= 1000) {
@@ -320,7 +320,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
     }
     func_ov026_020d7cb0(2, v1->func_0205e138(v2), a4);
     v6 = data_020bd4c0.func_0205f578(v2);
-    v7 = data_020b7ca4.func_02042074(func_02041f84((u16) a1, 7));
+    v7 = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) a1, 7));
     v8 = v6->func_ov026_020d7d48(a4);
     v9 = v7->mUnk_04 << 4;
     v10 = FX_Mul(v8 << 7, v9) >> 0xc;
@@ -368,7 +368,7 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7c08() {
     v1 = data_020bd32c.func_0205e3b0();
     v2 = func_02062858(v1);
     v3 = data_020bd4c0.func_0205f578(v2);
-    v4 = data_020b7ca4.func_02042074(func_02041f84((u16) v1, 7));
+    v4 = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) v1, 7));
     v5 = v3->func_ov026_020d7d48(data_020bd32c.func_0205e138(v2)) << 7;
     v6 = v4->mUnk_04 << 4;
     v7 = FX_Mul(v5, v6) >> 0xc;

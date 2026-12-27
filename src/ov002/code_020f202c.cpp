@@ -122,7 +122,7 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
         v5 = v4->func_v11(-1);
         v6 = v5->GetPosition();
         if (ComputeApproxLength(v6->mUnk_00 - v3->mUnk_00, v6->mUnk_04 - v3->mUnk_04) < 0xc000 &&
-            (v7 = data_020b99f8) != 0) {
+            (v7 = gCommuDataManager) != 0) {
             func_02044134(v7, mUnk_924, -1);
         }
     }

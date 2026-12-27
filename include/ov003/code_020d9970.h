@@ -9,7 +9,7 @@
 struct Unk01ff8050B;
 class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;
-struct Unkov003_020d1d38W;
+struct CaptureSetup;
 struct Unkov003_020da348;
 struct Unkov003_020dcb38;
 

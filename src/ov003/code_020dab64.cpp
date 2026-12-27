@@ -94,7 +94,7 @@ void CCapturePichuSupport::func_ov003_020daef8() {
     mUnk_1e8 = v3;
     mUnk_1f0 = v3;
     v4 = mUnk_3d0;
-    mUnk_1f2 = data_020b797c.mUnk_6c[0].mUnk_19;
+    mUnk_1f2 = gCaptureData.mPlayers[0].mUnk_19;
     mUnk_1e4 = v3;
     do {
         v4->func_02052e78(0x10, &data_ov003_0211e4dc);

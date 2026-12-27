@@ -175,7 +175,7 @@ void CCommuField::LoadResource() {
     CFieldContext *d = new CCommuContext();
     d->func_ov002_020d3f9c();
     InitGraphics();
-    mUnk_20 = data_020b99f8;
+    mUnk_20 = gCommuDataManager;
     mUnk_14 = data_ov002_021260e0;
     mUnk_10 = &data_ov002_0212c4f4;
     mUnk_14->mUnk_1f14 = 1;
@@ -183,9 +183,9 @@ void CCommuField::LoadResource() {
     Unk02113de0 b;
     MIi_CpuClearFast(0, &b, sizeof(b));
     b.mUnk_7c = mUnk_20;
-    struct Unk020422a4B *t = &data_020b874c.mUnk_12c[mUnk_20->func_v29()].mUnk_21a;
-    u16 n = t->mUnk_01 & 0xf;
-    struct Unk0204b7b4 *q = mUnk_20->mUnk_fc.func_0204b7b4(n);
+    struct CommuPlayerState *t = &gCommuData.mPlayers[mUnk_20->GetAid()].mPlayerState;
+    u16 n = t->mAreaAndIcons & 0xf;
+    struct Unk0204b7b4 *q = mUnk_20->mAreaMap.func_0204b7b4(n);
     b.mUnk_54 = n;
     b.mUnk_56 = 1;
     b.mUnk_57 = q->mUnk_00;
@@ -203,16 +203,16 @@ void CCommuField::LoadResource() {
     b.mUnk_72 = 0;
     b.mUnk_74 = 0;
     b.mUnk_4c = 0x30000000;
-    t = &data_020b874c.mUnk_12c[mUnk_20->func_v29()].mUnk_21a;
-    b.mUnk_5e = t->mUnk_08;
-    b.mUnk_80 = mUnk_20->func_v29();
+    t = &gCommuData.mPlayers[mUnk_20->GetAid()].mPlayerState;
+    b.mUnk_5e = t->mAngle;
+    b.mUnk_80 = mUnk_20->GetAid();
     for (s32 i = 0; i < 4; i++) {
         b.mUnk_00_a[i].mUnk_00 = 1;
-        s32 x = data_020b874c_inline3(i)->mUnk_04[0] << 12;
-        s32 y = data_020b874c_inline3(i)->mUnk_04[1] << 12;
+        s32 x = GetPlayerState(i)->mPosition[0] << 12;
+        s32 y = GetPlayerState(i)->mPosition[1] << 12;
         b.mUnk_00_a[i].mUnk_08.mUnk_00 = x;
         b.mUnk_00_a[i].mUnk_08.mUnk_04 = y;
-        b.mUnk_00_a[i].mUnk_04 = data_020b874c_inline2(i)->mUnk_08;
+        b.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
     }
     if ((data_ov002_0212c264 & 1) == 0) {
         data_ov002_0212c264 |= 1;
@@ -222,14 +222,14 @@ void CCommuField::LoadResource() {
     b.mUnk_48 = q->mUnk_02 + 0x20000000;
     InitData(&b, 1);
 
-    struct Unk0204b8b8 *r = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
+    struct Unk0204b8b8 *r = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
     gSoundManager.LoadSeqGroupTwin(r->mUnk_00);
     gSoundManager.StartSeq(r->mUnk_02, 0);
     mUnk_1c = mUnk_14->func_v11(-1);
     gScreenFaders.StartFadeIn(0, 30, 1);
     gScreenFaders.StartFadeIn(1, 30, 1);
     DisableScreenFaders();
-    mUnk_20->mUnk_20 = 1;
+    mUnk_20->mElapsedFrames = 1;
 }
 
 extern Unk020a1e78 data_ov002_02121764;
@@ -247,13 +247,13 @@ BOOL CCommuField::func_v11() {
 s32 CCommuField::func_v2() {
     s32 v1;
 
-    if (mUnk_20->func_020449d8() != 0) {
-        v1 = data_020b874c.mUnk_1178;
+    if (mUnk_20->IsDisconnected() != 0) {
+        v1 = gCommuData.mQuestState;
         if (v1 != 2 && v1 != 3) {
-            data_020b874c.mUnk_1194 = 1;
+            gCommuData.mExitKind = 1;
             return -2;
         }
-        data_020b874c.mUnk_1194 = 2;
+        gCommuData.mExitKind = 2;
     }
     gMessageWindow.Update();
     EnableScreenFaders();
@@ -272,8 +272,8 @@ void CCommuField::func_v4() {
 void CCommuField::func_v7(s32 a1) {
     CCommuField *a0 = this;
     a0->CFieldScene::func_v7(a1);
-    a0->mUnk_14->mUnk_21bc = a0->mUnk_20->mUnk_20;
-    a0->mUnk_20->mUnk_20 = 0;
+    a0->mUnk_14->mUnk_21bc = a0->mUnk_20->mElapsedFrames;
+    a0->mUnk_20->mElapsedFrames = 0;
 }
 
 void CCommuField::func_v14() {}

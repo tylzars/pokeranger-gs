@@ -169,33 +169,33 @@ void CSignScene::LoadResource() {
     }
     func_ov007_020d1ebc();
     data_020bd2ac.func_0204efcc(mUnk_58f8);
-    data_020b7b38.func_020419e8(0x1a04, 0x1a05);
+    gCaptureBG.Load(0x1a04, 0x1a05);
     switch (mUnk_591c) {
         case 0:
-            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
             break;
         case 1:
-            data_020b7b38.func_02041e98(0x1d);
+            gCaptureBG.LoadByIndex(0x1d);
             break;
         case 2:
-            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
             break;
         case 3:
-            data_020b7b38.func_02041e98(0x1e);
+            gCaptureBG.LoadByIndex(0x1e);
             break;
         case 4:
-            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
             break;
         case 5:
-            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
             break;
         case 6:
-            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
             break;
     }
-    data_020b7b38.mUnk_132 = 0x4a52;
-    if (data_020b7b38.mUnk_12e == 3) {
-        data_020b7b38.func_02041b64();
+    gCaptureBG.mColor = 0x4a52;
+    if (gCaptureBG.mLoadState == 3) {
+        gCaptureBG.BuildCommandLists();
     }
     func_ov007_020d1ab4(0);
     mUnk_5928.mBg = 2;
@@ -253,7 +253,7 @@ void CSignScene::ReleaseResource() {
     mUnk_10.Stop();
     mUnk_10.Release();
     mUnk_3558.Release();
-    data_020b7b38.func_02041adc();
+    gCaptureBG.Release();
     (&mUnk_5a24)->ReleaseActors();
     mUnk_59e0.Release();
     gMessageWindow.ReleaseMessageWindow();
@@ -585,7 +585,7 @@ void CSignScene::func_v3() {
     mUnk_10.Draw();
     mUnk_3558.Draw();
     gMessageWindow.Draw();
-    data_020b7b38.func_02041d28();
+    gCaptureBG.Update();
     gRenderer.DrawWrapper();
     gRenderer.NopRenderer();
     G3_PopMtx(1);

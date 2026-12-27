@@ -63,11 +63,11 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     if (a1 != 0) {
         v3 = a1;
     }
-    v4 = v3 + data_020b7c78.func_02041f5c(a0)->mUnk_4e * 0xa;
+    v4 = v3 + gCapturePokemonTable.GetEntry(a0)->mUnk_4e * 0xa;
     v5 = 0;
-    if (data_020b7ca4.mUnk_00.GetRowCount() > 0) {
+    if (gPokemonSkillTable.mFile.GetRowCount() > 0) {
         do {
-            v6 = data_020b7ca4.func_02042074(v5);
+            v6 = gPokemonSkillTable.GetEntry(v5);
             v7 = v6->mUnk_06;
             if (v2 == v7) {
                 v8 = v6->mUnk_07;
@@ -76,7 +76,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
                 }
             }
             v5++;
-        } while (data_020b7ca4.mUnk_00.GetRowCount() > v5);
+        } while (gPokemonSkillTable.mFile.GetRowCount() > v5);
     }
     return 0;
 }

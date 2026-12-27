@@ -206,7 +206,7 @@ void CCaptureScene::func_ov003_020d05c4() {
     CCaptureState *v7;
 
     v1 = data_ov003_0211dde0;
-    struct Unkov003_020d1d38W *g = &data_020b797c.mUnk_13c;
+    struct CaptureSetup *g = &gCaptureData.mSetup;
     s32 v2 = v1->mUnk_14;
     if (v2 == 0) {
         return;

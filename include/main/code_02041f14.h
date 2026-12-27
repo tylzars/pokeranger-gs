@@ -7,5 +7,5 @@
 
 struct Unk0205f25c;
 
-s32 func_02041f84(s32 a0, s32 a1);
-s32 func_02042298(void);
+s32 FindPokemonSkillIndex(s32 pokemonId, s32 numberOverride);
+s32 GetLinkLevel(void);

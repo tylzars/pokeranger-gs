@@ -84,8 +84,8 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     CCaptureUpperNormalScreen *v4;
 
     v1 = data_ov003_0211e22c_inline();
-    data_020b797c.func_02041998((u16) *a0, 0, 0, 0);
-    Unk02061940B *pD = data_020b797c.mUnk_0c;
+    gCaptureData.AddPokemon((u16) *a0, 0, 0, 0);
+    CapturePokemonEntry *pD = gCaptureData.mPokemon;
     v2 = new CCapturePokemonNormalState;
     v3 = v1->func_ov003_020f37b8(0, 1, pD, v2);
     v3->mUnk_212 = v3->mUnk_212 | 4;
@@ -274,7 +274,7 @@ void CCommuCaptureScene::func_ov003_020fe590() {
     s32 v3;
     s32 v5;
     s32 v7;
-    struct Unk020b8780 *(*fp)(s32);
+    struct CommuPlayerCommand *(*fp)(s32);
 
     v1 = ((CCaptureCommandManage * (*) (void) )(s32) func_ov003_020fe698)();
     if (v1 == 0) {
@@ -282,18 +282,18 @@ void CCommuCaptureScene::func_ov003_020fe590() {
     }
     func_ov003_020feb84();
     fp = func_ov003_020fe6a8;
-    v3 = (fp(func_ov003_020feb84()->func_v29())->mUnk_02 >> 8) & 0xff;
+    v3 = (fp(func_ov003_020feb84()->GetAid())->mArg >> 8) & 0xff;
     if (data_ov003_0211e230->mUnk_14 != 0) {
-        v5 = func_ov003_020feb84()->func_v29();
+        v5 = func_ov003_020feb84()->GetAid();
     } else {
         func_ov003_020feb84();
-        v5 = fp(func_ov003_020feb84()->func_v29())->mUnk_02 & 0xff;
+        v5 = fp(func_ov003_020feb84()->GetAid())->mArg & 0xff;
     }
     *((u8 *) ((s32(*)(void))(s32) func_ov003_020d0fc4)() + 0x1c) = v5;
     for (v7 = 0; v7 < 4; v7++) {
-        if (v7 != func_ov003_020feb84()->func_v29() && ((1 << v7) & 0xff & v3) != 0) {
+        if (v7 != func_ov003_020feb84()->GetAid() && ((1 << v7) & 0xff & v3) != 0) {
             func_ov003_020feb84();
-            v1->mUnk_d8[v7] = data_020b874c_inline5(v7)->mUnk_02;
+            v1->mUnk_d8[v7] = GetCaptureMemberData(v7)->mUnk_02;
         }
     }
 }
@@ -302,8 +302,8 @@ CCaptureCommandManage *func_ov003_020fe698(void) {
     return data_ov003_0211e234;
 }
 
-struct Unk020b8780 *func_ov003_020fe6a8(s32 a0) {
-    return &data_020b874c.mUnk_34[a0];
+struct CommuPlayerCommand *func_ov003_020fe6a8(s32 a0) {
+    return &gCommuData.mPlayerCommands[a0];
 }
 
 void CCommuCaptureScene::func_ov003_020fe6bc() {
@@ -312,11 +312,11 @@ void CCommuCaptureScene::func_ov003_020fe6bc() {
     Unkov003_020d11d4C *v4;
 
     for (v1 = 0; v1 < 4; v1++) {
-        struct Unk020422a4E *v2 = data_020b874c_inline5(v1);
+        struct Unk020422a4E *v2 = GetCaptureMemberData(v1);
         v3 = func_ov003_020feb84();
-        if (v1 != v3->func_v29() && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
+        if (v1 != v3->GetAid() && (func_ov003_020feb84())->GetPlayerMode(v1 & 0xff) == 2) {
             func_ov003_020feb84();
-            if (((1 << v1) & 0xff & ((func_ov003_020fe6a8(v1)->mUnk_02 >> 8) & 0xff)) != 0) {
+            if (((1 << v1) & 0xff & ((func_ov003_020fe6a8(v1)->mArg >> 8) & 0xff)) != 0) {
                 func_ov003_020feb84();
                 v4 = &data_ov003_0211e234->mUnk_08[0];
                 func_ov003_020feb84();
@@ -338,17 +338,17 @@ void CCommuCaptureScene::func_ov003_020fe76c() {
     s32 v1;
     for (v1 = 0; v1 < 4; v1++) {
         v5 = func_ov003_020feb84();
-        struct Unk020422a4E *b = data_020b874c_inline5(v1);
-        if (v1 != v5->func_v29() && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
+        struct Unk020422a4E *b = GetCaptureMemberData(v1);
+        if (v1 != v5->GetAid() && (func_ov003_020feb84())->GetPlayerMode(v1 & 0xff) == 2) {
             func_ov003_020feb84();
             v6 = data_ov003_0211e234->mUnk_08;
             func_ov003_020feb84();
             MI_CpuCopy8(b->mUnk_06, &v6[v1], 0xc);
             func_ov003_020feb84();
             v7 = func_ov003_020feb84();
-            if (v1 == (func_ov003_020fe6a8(v7->func_v29())->mUnk_02 & 0xff)) {
+            if (v1 == (func_ov003_020fe6a8(v7->GetAid())->mArg & 0xff)) {
                 func_ov003_020feb84();
-                v3 = data_020b874c_inline7(v1);
+                v3 = GetCaptureHeader(v1);
                 if (v3->mUnk_04[1] != 0) {
                     v8 = data_ov003_0211e234;
                     v8->func_v2(v3->mUnk_04, 1);
@@ -359,7 +359,7 @@ void CCommuCaptureScene::func_ov003_020fe76c() {
                 }
                 v10 = data_ov003_0211e234;
                 func_ov003_020feb84();
-                MI_CpuCopy8(&data_020b874c_inline6(v1)->mUnk_02, v10->mUnk_38, 0x14);
+                MI_CpuCopy8(&GetCaptureLeaderData(v1)->mUnk_02, v10->mUnk_38, 0x14);
             }
         }
     }
@@ -372,13 +372,13 @@ void CCommuCaptureScene::func_ov003_020fe888() {
 
     v1 = data_ov003_0211e234;
     v2 = func_ov003_020feb84();
-    v3 = v2->func_v29();
+    v3 = v2->GetAid();
     func_ov003_020feb84();
-    MI_CpuCopy8(&v1->mUnk_04, data_020b874c_inline7(v3)->mUnk_04, 4);
+    MI_CpuCopy8(&v1->mUnk_04, GetCaptureHeader(v3)->mUnk_04, 4);
     func_ov003_020feb84();
-    MI_CpuCopy8(&v1->mUnk_08[v3], data_020b874c_inline5(v3)->mUnk_06, 0xc);
+    MI_CpuCopy8(&v1->mUnk_08[v3], GetCaptureMemberData(v3)->mUnk_06, 0xc);
     func_ov003_020feb84();
-    MI_CpuCopy8(v1->mUnk_38, &data_020b874c_inline6(v3)->mUnk_02, 0x14);
+    MI_CpuCopy8(v1->mUnk_38, &GetCaptureLeaderData(v3)->mUnk_02, 0x14);
 }
 
 #pragma opt_propagation off
@@ -390,9 +390,9 @@ s32 CCommuCaptureScene::func_v2() {
     s32 v10;
     s32 v11;
 
-    if (func_ov003_020feb84()->func_020449d8() != 0) {
+    if (func_ov003_020feb84()->IsDisconnected() != 0) {
         func_ov003_020feb84();
-        data_020b874c.mUnk_1194 = 1;
+        gCommuData.mExitKind = 1;
         return -2;
     }
     data_ov003_0211e234->func_ov003_020d0990();
@@ -404,28 +404,28 @@ s32 CCommuCaptureScene::func_v2() {
     }
     v1 = func_ov003_020d0544();
     func_ov003_020fe888();
-    v3 = data_ov003_0211e234->mUnk_d8[func_ov003_020feb84()->func_v29()];
-    v5 = func_ov003_020feb84()->func_v29();
+    v3 = data_ov003_0211e234->mUnk_d8[func_ov003_020feb84()->GetAid()];
+    v5 = func_ov003_020feb84()->GetAid();
     func_ov003_020feb84();
-    data_020b874c_inline5(v5)->mUnk_02 = v3;
-    data_ov003_0212282c.mUnk_02 = data_020b874c_inline5(v5)->mUnk_02;
-    if (func_ov003_020feb84()->func_02043d20(func_ov003_020feb84()->func_v29()) == 1) {
-        Unk020b797c *state = &data_020b797c;
+    GetCaptureMemberData(v5)->mUnk_02 = v3;
+    data_ov003_0212282c.mUnk_02 = GetCaptureMemberData(v5)->mUnk_02;
+    if (func_ov003_020feb84()->GetPlayerMode(func_ov003_020feb84()->GetAid()) == 1) {
+        CaptureData *state = &gCaptureData;
         func_020474c0("DMODE : Field!\n");
-        if (state->mUnk_15c.mUnk_00 == 1) {
+        if (state->mOutcome.mResult == 1) {
             func_ov003_020feb84();
-            v8 = data_020b874c.mUnk_f94 + 1;
+            v8 = gCommuData.mUnk_f94 + 1;
             func_ov003_020feb84();
-            data_020b874c.mUnk_f94 = v8;
+            gCommuData.mUnk_f94 = v8;
         }
         return 5;
     }
     if (v1 == 1) {
         func_ov003_020feb84();
-        ((s32(*)(s32, s32))(s32) func_02043c74)(1, 0);
-        v10 = func_ov003_020feb84()->func_v29();
+        ((s32(*)(s32, s32))(s32) SetRequest)(1, 0);
+        v10 = func_ov003_020feb84()->GetAid();
         func_ov003_020feb84();
-        v11 = data_020b874c_inline3(v10)->mUnk_01 & 0xf;
+        v11 = GetPlayerState(v10)->mAreaAndIcons & 0xf;
         func_ov003_020feb84();
         ((s32(*)(s32))(s32) func_02047798)(v11);
         v1 = -2;
@@ -468,5 +468,5 @@ void CCommuCaptureScene::func_v7(s32 a1) {
 }
 
 CCommuDataManager *func_ov003_020feb84(void) {
-    return data_020b99f8;
+    return gCommuDataManager;
 }

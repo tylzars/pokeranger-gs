@@ -241,7 +241,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
                 v11 = v9->mUnk_32 << 2;
                 mUnk_04->ReloadObjFiles(1, mUnk_8c[v3], v11 + 0xe02, v11 + 0xe01, v11 + 0xe03, v11 + 0xe04, -2);
                 mUnk_04->PrintLabelText(1, v3 + 3, mUnk_08->GetMessage(0x100010c, v9->mUnk_2e), 3, 1, 1, 0, 1);
-                mUnk_04->PrintLabelText(1, v3 + 0xc, data_020b99f8->func_020445fc(v6), 9, 1, 1, 0, 0);
+                mUnk_04->PrintLabelText(1, v3 + 0xc, gCommuDataManager->GetPlayerName(v6), 9, 1, 1, 0, 0);
                 v12 = data_020bd32c.func_0205dff8(v8);
                 mUnk_04->SetButtonVisible(1, v3 + 0x27, v12 == 0);
                 mUnk_04->QueueScreenCopy(1, v3 + (v6 == mUnk_64 ? v6 * 9 + 0x24 : v6 * 9));

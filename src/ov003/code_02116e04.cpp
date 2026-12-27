@@ -109,8 +109,8 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
     data_ov003_0211e22c->func_v3(8);
     data_ov003_0211e230->func_ov003_020e461c(1, 1, this);
-    data_020b7c78.func_02041f08();
-    data_020b7c78.func_02041f14(1);
+    gCapturePokemonTable.Init();
+    gCapturePokemonTable.Load(1);
     data_ov003_0211e658.func_ov003_020e9210();
     data_ov003_0211e658.func_ov003_020e921c();
     mUnk_388.func_ov003_021176e4();
@@ -121,7 +121,7 @@ void CSkyCaptureContext::Term() {
     data_ov003_0211e22c->ReleaseActors();
     data_ov003_0211e228->func_ov003_020f82d4();
     data_ov003_0211e22c->ReleaseActors();
-    data_020b7c78.func_02041f4c();
+    gCapturePokemonTable.Unload();
     data_ov003_0211e4dc.Release();
     mUnk_388.func_ov003_021176f4();
     mUnk_564.Release();

@@ -166,10 +166,10 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
             }
             if (v5 == a1) {
                 mUnk_04->ClearLabel(1, v5 + 1, 0);
-                mUnk_04->PrintLabelText(1, v5 + 0x1d, data_020b99f8->func_020445fc(v7), 0x20, 1, 0xb, 1, 0);
+                mUnk_04->PrintLabelText(1, v5 + 0x1d, gCommuDataManager->GetPlayerName(v7), 0x20, 1, 0xb, 1, 0);
             } else {
                 mUnk_04->ClearLabel(1, v5 + 0x1d, 0);
-                mUnk_04->PrintLabelText(1, v5 + 1, data_020b99f8->func_020445fc(v7), 0x20, 1, 0xb, 1, 0);
+                mUnk_04->PrintLabelText(1, v5 + 1, gCommuDataManager->GetPlayerName(v7), 0x20, 1, 0xb, 1, 0);
             }
         }
         func_ov026_020d1fac(&v6, mUnk_20.mUnk_00, v7);

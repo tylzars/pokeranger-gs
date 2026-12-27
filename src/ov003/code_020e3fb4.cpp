@@ -118,12 +118,12 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
         v1 = a1->mUnk_00;
         v2 = (*&data_ov003_0211e234);
         v3 = data_ov003_0211e22c;
-        v4 = data_020b7ca4.func_02042074(v1);
+        v4 = gPokemonSkillTable.GetEntry(v1);
         v5 = v4->mUnk_08;
         v6 = v4->mUnk_02;
         if (!mUnk_44c8->func_ov003_020d40cc() && (v5 == 1 || v5 == 4)) {
             v7 = v4->mUnk_07;
-            v6 = (data_020b7ca4.func_02042080(v4->mUnk_06, v7 / 0xa * 0xa + 7))->mUnk_02;
+            v6 = (gPokemonSkillTable.FindEntry(v4->mUnk_06, v7 / 0xa * 0xa + 7))->mUnk_02;
         }
         if (!mUnk_44c8->func_ov003_020d40cc() && v5 == 3) {
             v6 >>= 1;

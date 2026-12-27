@@ -123,14 +123,14 @@ static inline u8 func_v0_inline6(Unk020bd32c *a, s32 b) {
     return func_v0_inline(a)->mUnk_40[b];
 }
 
-static inline void func_ov003_02106744_inline(struct Unkov003_020d1d38W *p) {
-    p->mUnk_00 = 0;
+static inline void func_ov003_02106744_inline(struct CaptureSetup *p) {
+    p->mSeqKind = 0;
     p->mUnk_02 = 0xffff;
     p->mUnk_04 = 0;
-    p->mUnk_06 = 0;
+    p->mFlags = 0;
     p->mUnk_0c = 1;
-    p->mUnk_14 = 0;
-    p->mUnk_18 = 1;
+    p->mTutorialIndex = 0;
+    p->mMessageIndex = 1;
 }
 #pragma opt_loop_invariants off
 static inline ActorAnim *CSkyCaptureBeforeState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
@@ -166,15 +166,15 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     GetActor(0)->SetSolidColor(0x7fff);
 
     Unk020bd32c *h = &data_020bd32c;
-    struct Unk020418d4Z *e = data_020b797c.mUnk_6c;
-    e->mUnk_00 = func_v0_inline2(h);
+    struct CapturePlayerEntry *e = gCaptureData.mPlayers;
+    e->mLevelPoints = func_v0_inline2(h);
     e->mUnk_04 = h->func_0205d804();
     e->mUnk_06 = h->func_0205d860();
-    e->mUnk_08 = func_v0_inline3(h);
-    e->mUnk_09 = a->mUnk_18.mUnk_2ac;
-    e->mUnk_0a = a->mUnk_18.mUnk_2b0;
-    e->mUnk_0b = func_v0_inline4(h);
-    e->mUnk_0c = h->func_0205d7fc();
+    e->mLevel = func_v0_inline3(h);
+    e->mGaugeValue = a->mUnk_18.mUnk_2ac;
+    e->mGaugeMax = a->mUnk_18.mUnk_2b0;
+    e->mSecondGaugeValue = func_v0_inline4(h);
+    e->mSecondGaugeMax = h->func_0205d7fc();
     e->mUnk_0d = func_v0_inline5(h);
     struct Unk020bd320A *w = func_v0_inline(h);
     for (s32 j = 0; j < 7; j++) {
@@ -186,19 +186,19 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     for (s32 k = 0; k < 10; k++) {
         for (s32 l = 0; l < table->mUnk_14[k].mUnk_00; l++) {
             a->mUnk_23b0->func_ov003_02117388(
-                (data_020b7c78.func_02041f5c(CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mDirectionKind))
+                (gCapturePokemonTable.GetEntry(CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mDirectionKind))
                         ->mUnk_0c +
                     0x6b7,
                 0x4c);
         }
     }
-    struct Unkov003_020f26f4B *f = data_020b7c78.func_02041f5c(table->mUnk_14[0].mUnk_08[0].mDirectionKind);
+    struct Unkov003_020f26f4B *f = gCapturePokemonTable.GetEntry(table->mUnk_14[0].mUnk_08[0].mDirectionKind);
     mUnk_278 = 0;
     a->mUnk_e48 &= ~0x1000;
-    struct Unkov003_020d1d38W *q = &data_020b797c.mUnk_13c;
+    struct CaptureSetup *q = &gCaptureData.mSetup;
     func_ov003_02106744_inline(q);
     if (f->mUnk_48 == 3) {
-        q->mUnk_06 |= 1;
+        q->mFlags |= 1;
         a->mUnk_e48 |= 0x1000;
         mUnk_278 = 1;
         a->mUnk_23b0->func_ov003_02117388(table->mUnk_10, 5);

@@ -121,7 +121,7 @@ s32 func_ov003_020fe01c(void) {
 
 s32 func_ov003_020fe038(void) {
     data_ov003_0211e224->func_ov003_020d4230();
-    data_020b797c.mUnk_6c[0].mUnk_19 = 1;
+    gCaptureData.mPlayers[0].mUnk_19 = 1;
     return 0;
 }
 
@@ -135,7 +135,7 @@ s32 func_ov003_020fe064(s32 *a0) {
 }
 
 s32 func_ov003_020fe094(s32 *a0) {
-    data_020b797c.func_02041998((u16) *a0, 0, 0, 0);
+    gCaptureData.AddPokemon((u16) *a0, 0, 0, 0);
     return 0;
 }
 

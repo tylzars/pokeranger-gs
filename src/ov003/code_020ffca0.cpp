@@ -80,11 +80,11 @@ CCommuCapturePlayer::CCommuCapturePlayer() {}
 CCommuCapturePlayer::~CCommuCapturePlayer() {}
 
 s32 CCommuCapturePlayer::func_v4() {
-    return data_020b874c_inline4(mUnk_158)[1];
+    return GetPlayerGauge(mUnk_158)[1];
 }
 
 s32 CCommuCapturePlayer::func_v2() {
-    return data_020b874c.mUnk_12c[mUnk_158].mUnk_21a.mUnk_02[0];
+    return gCommuData.mPlayers[mUnk_158].mPlayerState.mGauge[0];
 }
 
 s32 CCommuCapturePlayer::func_v6() {
@@ -98,15 +98,15 @@ s32 CCommuCapturePlayer::func_v8() {
 void CCommuCapturePlayer::func_v5(s32 a1) {
     CCommuDataManager *v1;
 
-    v1 = data_020b99f8;
-    data_020b874c_inline4(v1->func_v29())[1] = a1;
+    v1 = gCommuDataManager;
+    GetPlayerGauge(v1->GetAid())[1] = a1;
 }
 
 void CCommuCapturePlayer::func_v3(s32 a1) {
     CCommuDataManager *v1;
 
-    v1 = data_020b99f8;
-    data_020b874c.mUnk_12c[v1->func_v29()].mUnk_21a.mUnk_02[0] = a1;
+    v1 = gCommuDataManager;
+    gCommuData.mPlayers[v1->GetAid()].mPlayerState.mGauge[0] = a1;
 }
 
 void CCommuCapturePlayer::func_v7(s32 a1) {}

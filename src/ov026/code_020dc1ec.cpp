@@ -203,11 +203,11 @@ void CMultiPlayQuestSelectMemberScene::func_v36() {
 
     func_ov026_020dc368(&b0, this);
     v1 = mUnk_2398->GetMessage(0x10000f4, b0.mUnk_01);
-    v2 = data_020b99f8;
+    v2 = gCommuDataManager;
     if (v2 == 0) {
         return;
     }
-    v2->func_02044990((s8 *) v1);
+    v2->SetMessageText((s8 *) v1);
 }
 
 s32 CMultiPlayQuestSelectMemberScene::func_v34() {

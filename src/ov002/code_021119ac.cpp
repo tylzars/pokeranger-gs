@@ -63,9 +63,9 @@ void CCommuFieldAreaChangeState::func_v0(CFieldContext *a1) {
 void CCommuFieldAreaChangeState::func_v4(CFieldContext *a1) {}
 
 void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
-    CCommuDataManager *v1 = data_020b99f8;
+    CCommuDataManager *v1 = gCommuDataManager;
     ScreenFaders *p = &gScreenFaders;
-    s32 v3 = v1->func_v29();
+    s32 v3 = v1->GetAid();
 
     switch (mUnk_04) {
         case 0:
@@ -79,8 +79,8 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 7:
-            if (data_020b99f8->func_02043d20(v3) != 7) {
-                func_02043c74(7, 0);
+            if (gCommuDataManager->GetPlayerMode(v3) != 7) {
+                SetRequest(7, 0);
                 func_02047798(1);
                 break;
             }

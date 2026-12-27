@@ -278,13 +278,13 @@ void CMultiPlayQuestStartScene::func_v24() {
     s32 v2;
     s32 v3;
 
-    v1 = data_020b99f8;
+    v1 = gCommuDataManager;
     switch (mUnk_23c8) {
         case 0:
             func_02062474(0x53, 0x52);
             v2 = 0;
             if (v1 != NULL) {
-                v2 = v1->func_v29();
+                v2 = v1->GetAid();
             }
             if (v2 < 0 || v2 >= 4) {
                 v2 = 0;
@@ -357,13 +357,13 @@ void CMultiPlayQuestStartScene::func_v24() {
             break;
         case 8:
             if (mUnk_248c >= 0xb4) {
-                if (v1 != NULL && v1->func_020449d8() != 0) {
-                    data_020b874c.mUnk_1194 = 3;
-                } else if (v1->func_02043d20(v1->func_v29()) != 1) {
-                    func_02043c74(1, 0);
-                    data_020b874c.mUnk_0e = 0;
+                if (v1 != NULL && v1->IsDisconnected() != 0) {
+                    gCommuData.mExitKind = 3;
+                } else if (v1->GetPlayerMode(v1->GetAid()) != 1) {
+                    SetRequest(1, 0);
+                    gCommuData.mRequestArg = 0;
                 } else {
-                    data_020b874c.mUnk_64[0].mUnk_00 = 0;
+                    gCommuData.mHeaders[0].mPacketCounter = 0;
                     func_v27(5);
                 }
             } else {

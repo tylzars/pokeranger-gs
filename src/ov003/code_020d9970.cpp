@@ -92,15 +92,15 @@ void CCaptureUpperPokemonScreen::func_v10() {
 }
 
 void UnkStruct_ov003_020d9b80::func_ov003_020d9b80() {
-    struct Unk020418d4Z *w = data_020b797c.mUnk_6c;
+    struct CapturePlayerEntry *w = gCaptureData.mPlayers;
     s32 i;
-    Unk02061940B *x = data_020b797c.mUnk_0c;
+    CapturePokemonEntry *x = gCaptureData.mPokemon;
     mUnk_00 = 0;
     for (s32 i = 0; i < 8; i++) {
         mUnk_04[i] = -1;
     }
-    for (i = 0; i < w->mUnk_1e; i++) {
-        mUnk_24[i] = w->mUnk_20[i];
+    for (i = 0; i < w->mPartyCount; i++) {
+        mUnk_24[i] = w->mPartyPokemonIds[i];
         if (mUnk_24[i] < 0) {
             break;
         }
@@ -112,7 +112,7 @@ void UnkStruct_ov003_020d9b80::func_ov003_020d9b80() {
         mUnk_a4[i] = v5->mUnk_32;
         mUnk_00++;
     }
-    mUnk_24[mUnk_00] = x->mUnk_04;
+    mUnk_24[mUnk_00] = x->mPokemonId;
     if (mUnk_24[mUnk_00] >= 0) {
         struct Unk0205f25c *v8 = data_020bd37c.func_0205f25c(mUnk_24[mUnk_00]);
         mUnk_04[mUnk_00] = v8->mUnk_2e;

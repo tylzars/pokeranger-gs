@@ -955,7 +955,7 @@ void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
     Unkov003_020f26f4B *v1;
     s32 v2;
 
-    v1 = data_020b7c78.func_02041f5c(a1);
+    v1 = gCapturePokemonTable.GetEntry(a1);
     mUnk_24c = data_020bd37c.func_0205f25c(a1);
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {
@@ -1146,7 +1146,7 @@ void CCapturePokemon::func_ov003_020f147c(s32 a1) {
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
     struct Unkov003_020f26f4B *v1;
 
-    v1 = data_020b7c78.func_02041f5c(a0);
+    v1 = gCapturePokemonTable.GetEntry(a0);
     s32 color = 0x4c;
     for (s32 i = 0; i < 4; i++) {
         if (v1->mUnk_40[i] >= 0xf) {
@@ -1274,7 +1274,7 @@ void CCapturePokemon::func_ov003_020f1904(s32 a1) {
 }
 
 void CCapturePokemon::func_ov003_020f1a0c() {
-    struct Unkov003_020d1d38W *v1;
+    struct CaptureSetup *v1;
     s32 v2;
     s32 v3;
     CCapturePokemonManage *v4;
@@ -1293,13 +1293,13 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     mUnk_238 = 0;
     mUnk_21a = 1;
     mUnk_3ff4->StartSeqArc(0x142);
-    v1 = &data_020b797c.mUnk_13c;
+    v1 = &gCaptureData.mSetup;
     v2 = data_ov003_0211e22c->mUnk_1e;
-    v3 = (v1->mUnk_06 & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
+    v3 = (v1->mFlags & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
     mUnk_2fe4.func_ov003_020f8770(this, v3);
     v4 = data_ov003_0211e22c;
     v4->mUnk_1e = v4->mUnk_1e + 1;
-    if ((v1->mUnk_06 & 1) != 0) {
+    if ((v1->mFlags & 1) != 0) {
         v5 = GetPosition()->mUnk_04;
         sp0.mUnk_00 = GetPosition()->mUnk_00;
         sp0.mUnk_04 = v5;
@@ -1308,14 +1308,14 @@ void CCapturePokemon::func_ov003_020f1a0c() {
         gEnvEffectManage.SetSlotDrawOrder(0xa4, v6, 0x845);
         if (data_ov003_0211e224->func_ov003_020d40cc() == 0) {
             func_ov003_020ffa44(data_ov003_0211e224);
-            data_020b874c.mUnk_f90 = 0;
+            gCommuData.mIsTimerRunning = 0;
         }
     }
     if (data_ov003_0211e224->func_ov003_020d40cc() == 0) {
         func_ov003_020ffa44(data_ov003_0211e224);
-        data_020b874c.mUnk_1190 += mUnk_248->mUnk_34;
+        gCommuData.mBonusPoints += mUnk_248->mUnk_34;
         data_ov003_0211e22c->mUnk_1c = mUnk_248->mUnk_34;
-        data_020b797c.mUnk_15c.mUnk_00 = 1;
+        gCaptureData.mOutcome.mResult = 1;
     }
     v8 = mUnk_2c38;
     if (v8 == 0) {

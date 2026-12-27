@@ -1421,7 +1421,7 @@ s32 func_ov002_0211a554(void) {
 }
 
 s32 func_ov002_0211a56c(void) {
-    func_020418d4(&data_020b797c);
+    InitCaptureData(&gCaptureData);
     return 0;
 }
 
@@ -1436,42 +1436,42 @@ s32 func_ov002_0211a5a4(char **a0) {
 }
 
 s32 func_ov002_0211a5c4(s32 *a0) {
-    data_020b797c.func_02041998((u16) *a0, 0, 0, 0);
+    gCaptureData.AddPokemon((u16) *a0, 0, 0, 0);
     return 0;
 }
 
 s32 func_ov002_0211a5f4(struct Unkov002_02119644 *a0) {
-    data_020b797c.func_020419d0((u16) a0->mUnk_00, (u16) a0->mUnk_04);
+    gCaptureData.AddPokemonWrapper((u16) a0->mUnk_00, (u16) a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211a624(s32 *a0) {
-    data_020b797c.mUnk_13c.mUnk_00 = *a0;
+    gCaptureData.mSetup.mSeqKind = *a0;
     return 0;
 }
 
 s32 func_ov002_0211a63c(void) {
-    data_020b797c.mUnk_13c.mUnk_06 = data_020b797c.mUnk_13c.mUnk_06 | 2;
+    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 2;
     return 0;
 }
 
 s32 func_ov002_0211a658(s32 *a0) {
-    data_020b797c.mUnk_13c.mUnk_1a = *a0;
+    gCaptureData.mSetup.mUnk_1a = *a0;
     return 0;
 }
 
 s32 func_ov002_0211a670(s32 *a0) {
-    data_020b797c.mUnk_13c.mUnk_18 = *a0;
+    gCaptureData.mSetup.mMessageIndex = *a0;
     return 0;
 }
 
 s32 func_ov002_0211a688(void) {
-    data_020b797c.mUnk_13c.mUnk_06 = data_020b797c.mUnk_13c.mUnk_06 | 1;
+    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 1;
     return 0;
 }
 
 s32 func_ov002_0211a6a4(s32 *a0) {
-    data_020b797c.mUnk_13c.mUnk_14 = *a0;
+    gCaptureData.mSetup.mTutorialIndex = *a0;
     return 0;
 }
 
@@ -1494,7 +1494,7 @@ s32 func_ov002_0211a728(s32 *a0) {
     Unk020bd32c *v3;
 
     v2 = data_ov002_021260e0;
-    data_020b797c.mUnk_13c.mUnk_06 = data_020b797c.mUnk_13c.mUnk_06 | 1;
+    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 1;
     v3 = ((&data_020bd32c));
     if (v2) {
         v3->func_0205c4b0(0, -1);
@@ -1507,21 +1507,21 @@ s32 func_ov002_0211a728(s32 *a0) {
 }
 
 s32 func_ov002_0211a7b8(void) {
-    return data_020b797c.mUnk_15c.mUnk_00;
+    return gCaptureData.mOutcome.mResult;
 }
 
 s32 func_ov002_0211a7c8(s32 *a0) {
-    data_020b797c.mUnk_13c.mUnk_02 = *a0;
+    gCaptureData.mSetup.mUnk_02 = *a0;
     return 0;
 }
 
 s32 func_ov002_0211a7e0(s32 *a0) {
-    data_020b797c.mUnk_13c.mUnk_04 = *a0;
+    gCaptureData.mSetup.mUnk_04 = *a0;
     return 0;
 }
 
 s32 func_ov002_0211a7f8(void) {
-    data_020b797c.mUnk_13c.mUnk_06 = data_020b797c.mUnk_13c.mUnk_06 | 4;
+    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 4;
     return 0;
 }
 

@@ -4,41 +4,41 @@
 #include "main/code_0202271c.h"
 #include "main/code_0205f000.h"
 
-void UnkStruct_020b7ca4::func_02042030() {}
+void PokemonSkillTable::NopPokemonSkillTable() {}
 
-void UnkStruct_020b7ca4::func_02042034() {
-    mUnk_00.Unload();
+void PokemonSkillTable::Unload() {
+    mFile.Unload();
 }
 
-void UnkStruct_020b7ca4::func_02042040() {
-    gBinaryFileLoadManage->Load(&mUnk_00, 0x1abf, 0, 0);
+void PokemonSkillTable::Load() {
+    gBinaryFileLoadManage->Load(&mFile, 0x1abf, NULL, 0);
 }
 
-struct Unk02042074 *UnkStruct_020b7ca4::func_02042074(s32 a1) {
-    return (struct Unk02042074 *) mUnk_00.GetRow(a1);
+struct Unk02042074 *PokemonSkillTable::GetEntry(s32 index) {
+    return (struct Unk02042074 *) mFile.GetRow(index);
 }
 
-struct Unk02042074 *UnkStruct_020b7ca4::func_02042080(s32 a1, s32 a2) {
-    u16 v1;
-    struct Unk02042074 *v2;
-    s32 v3;
-    s32 v4;
+struct Unk02042074 *PokemonSkillTable::FindEntry(s32 group, s32 key) {
+    u16 index;
+    struct Unk02042074 *entry;
+    s32 entryGroup;
+    s32 entryKey;
 
-    v1 = 0;
-    if (mUnk_00.GetRowCount() > 0) {
+    index = 0;
+    if (mFile.GetRowCount() > 0) {
         do {
-            v2 = func_02042074(v1);
-            v3 = v2->mUnk_06;
-            if (a1 == v3) {
-                v4 = v2->mUnk_07;
-                if (a2 == v4) {
-                    return v2;
+            entry = GetEntry(index);
+            entryGroup = entry->mUnk_06;
+            if (group == entryGroup) {
+                entryKey = entry->mUnk_07;
+                if (key == entryKey) {
+                    return entry;
                 }
             }
-            v1++;
-        } while (mUnk_00.GetRowCount() > v1);
+            index++;
+        } while (mFile.GetRowCount() > index);
     }
-    return 0;
+    return NULL;
 }
 
-UnkStruct_020b7ca4 data_020b7ca4;
+PokemonSkillTable gPokemonSkillTable;

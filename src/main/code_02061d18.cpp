@@ -210,7 +210,7 @@ s32 CMultiPlayMenuScene::func_v2() {
         v1 = 0;
         switch (mUnk_23b4) {
             case 0:
-                v1 = func_02042298();
+                v1 = GetLinkLevel();
                 break;
             case 1:
                 v1 = WM_GetLinkLevel();

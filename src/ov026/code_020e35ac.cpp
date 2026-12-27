@@ -305,7 +305,7 @@ void CMultiPlayTradeScene::func_ov026_020e3ffc() {
             mUnk_10.SetButtonAnimation(0, i, mUnk_248c[i]);
             mUnk_10.ClearLabel(0, i + 0x18, 0);
             if (i < mUnk_2484) {
-                mUnk_10.PrintLabelText(0, i + 0x18, data_020b99f8->func_020445fc(mUnk_248c[i]), mUnk_25d4[j],
+                mUnk_10.PrintLabelText(0, i + 0x18, gCommuDataManager->GetPlayerName(mUnk_248c[i]), mUnk_25d4[j],
                                        mUnk_25d4[j + 1], 1, 1, 0);
             }
             mUnk_10.SetButtonPriority(0, i, 1);
@@ -560,35 +560,35 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
     s32 v10;
 
     v1 = mUnk_2488;
-    v2 = data_020b99f8;
+    v2 = gCommuDataManager;
     if (v1 != 0) {
-        v3 = data_020b874c.mUnk_1048;
+        v3 = gCommuData.mSyncSteps;
         if (*v3 == 6) {
-            v3[v2->func_v29()] = 7;
-            data_020b874c.mUnk_1178 = 3;
+            v3[v2->GetAid()] = 7;
+            gCommuData.mQuestState = 3;
             func_v27(-3);
             func_ov026_020e4f18();
             return 1;
         }
-        v4 = data_020b874c.mUnk_101c;
+        v4 = gCommuData.mListChangeCounts;
         if (*v4 != v4[v1]) {
             return 1;
         }
         if (mUnk_2588 != 0) {
-            v3[v2->func_v29()] = 6;
+            v3[v2->GetAid()] = 6;
         } else {
-            v3[v2->func_v29()] = 0;
+            v3[v2->GetAid()] = 0;
         }
     } else {
-        if ((v6 = data_020b874c.mUnk_1048)[v2->func_v29()] == 6) {
+        if ((v6 = gCommuData.mSyncSteps)[v2->GetAid()] == 6) {
             for (v7 = 1; v7 < 4; v7++) {
-                if (v2->func_v18(v7) != 0) {
-                    if (v2->func_02043d20(v7 & 0xff) == 5) {
+                if (v2->IsConnected(v7) != 0) {
+                    if (v2->GetPlayerMode(v7 & 0xff) == 5) {
                         v8 = v7;
                         if (v7 < 0) {
-                            v8 = v2->func_v29();
+                            v8 = v2->GetAid();
                         }
-                        if (data_020b874c.mUnk_1048[v8] != 7) {
+                        if (gCommuData.mSyncSteps[v8] != 7) {
                             break;
                         }
                     } else {
@@ -603,28 +603,28 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
             }
         } else {
             if (mUnk_2588 != 0) {
-                if (v2->func_020449d8() == 0) {
+                if (v2->IsDisconnected() == 0) {
                     for (v9 = 1; v9 < 4; v9++) {
-                        if (v2->func_v18(v9) != 0) {
+                        if (v2->IsConnected(v9) != 0) {
                             v10 = v9;
                             if (v9 < 0) {
-                                v10 = v2->func_v29();
+                                v10 = v2->GetAid();
                             }
-                            if (data_020b874c.mUnk_1048[v10] != 6) {
+                            if (gCommuData.mSyncSteps[v10] != 6) {
                                 break;
                             }
                         }
                     }
                     if (v9 >= 4) {
-                        data_020b874c.mUnk_1178 = 3;
-                        v6[v2->func_v29()] = 6;
+                        gCommuData.mQuestState = 3;
+                        v6[v2->GetAid()] = 6;
                         return 1;
                     }
                 } else {
                     goto l_end;
                 }
             }
-            v6[v2->func_v29()] = 1;
+            v6[v2->GetAid()] = 1;
         }
     }
 l_end:
@@ -708,7 +708,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
             func_020624f8(5);
             mUnk_2480 = 1;
             func_ov026_020d1e50(&mUnk_24dc);
-            v2 = data_020b99f8;
+            v2 = gCommuDataManager;
             for (s32 v3 = func_ov026_020d1f34(&mUnk_24b8) - 1; v3 >= 0; v3--) {
                 if (func_ov026_020d2088(mUnk_2498, v3)) {
                     func_ov026_020d1db8(&mUnk_24dc, func_ov026_020d1f3c(&mUnk_24b8, v3));
@@ -719,14 +719,14 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
                 s32 v7 = func_ov026_020d1f3c(&mUnk_24dc, v3);
                 s32 v8 = mUnk_2488;
 
-                data_020b874c.mUnk_102c.mUnk_00[v3] = v7;
-                data_020b874c.mUnk_102c.mUnk_10[v3] = v8;
+                gCommuData.mMovedPokemon.mPokemonIds[v3] = v7;
+                gCommuData.mMovedPokemon.mOwners[v3] = v8;
             }
-            data_020b874c.mUnk_102c.mUnk_18 = v4;
+            gCommuData.mMovedPokemon.mCount = v4;
             func_ov026_020d1e50(&mUnk_24b8);
             v5 = func_ov026_020e3934();
             if (mUnk_2488 == 0) {
-                v2->func_02044408(mUnk_2488, &data_020b874c.mUnk_102c, v5);
+                v2->MovePokemonIds(mUnk_2488, &gCommuData.mMovedPokemon, v5);
             } else {
                 s32 v6 = 0;
 
@@ -744,8 +744,8 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
                         v6 = 5;
                         break;
                 }
-                data_020b874c.mUnk_1048[v2->func_v29()] = v6;
-                data_020b874c.mUnk_101c[mUnk_2488]++;
+                gCommuData.mSyncSteps[v2->GetAid()] = v6;
+                gCommuData.mListChangeCounts[mUnk_2488]++;
             }
             mUnk_2500 = 1;
             mUnk_10.SetButtonAnimation(0, 5, 1);
@@ -1008,11 +1008,11 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
         p++;
     } while (p < &list.mUnk_00[8]);
     v3 = 0;
-    v4 = data_020b99f8;
+    v4 = gCommuDataManager;
     for (v6 = 0; v6 < 4; v6++) {
-        if (v4->func_v18(v6) != 0) {
-            for (v9 = 0; v9 < data_020b874c.mUnk_fb4[v6].mUnk_18; v9++) {
-                list.mUnk_00[v3].mUnk_04 = data_020b874c.mUnk_fb4[v6].mUnk_00[v9];
+        if (v4->IsConnected(v6) != 0) {
+            for (v9 = 0; v9 < gCommuData.mPlayerPokemon[v6].mCount; v9++) {
+                list.mUnk_00[v3].mUnk_04 = gCommuData.mPlayerPokemon[v6].mPokemonIds[v9];
                 list.mUnk_00[v3].mUnk_00 = v6;
                 v3++;
             }
