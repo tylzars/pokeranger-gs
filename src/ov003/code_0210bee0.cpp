@@ -944,8 +944,8 @@ void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CActorDataMan
     s32 v3;
     CSkyContext *v2;
 
-    actor->mUnk_890 = (data_020bd508.mUnk_02 & 1) != 0;
-    actor->func_ov003_0210a90c(a2, data_ov003_0211982c[data_020bd508.mUnk_02], -0x100, 5);
+    actor->mUnk_890 = (gSkyStartParams.mPlayerKind & 1) != 0;
+    actor->func_ov003_0210a90c(a2, data_ov003_0211982c[gSkyStartParams.mPlayerKind], -0x100, 5);
     actor->mUnk_1e8 = 0;
     actor->func_ov003_0210c6e4(0);
     actor->mUnk_1d8 = a1;
@@ -956,7 +956,7 @@ void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CActorDataMan
     v3 = v2->mUnk_2250;
     actor->mUnk_894 = v3;
     if (v3 == 0) {
-        struct P2_ p = *(P2_ *) &data_020bd508.mUnk_04;
+        struct P2_ p = *(P2_ *) &gSkyStartParams.mStartX;
         actor->mUnk_280.x = p.x * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = p.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;

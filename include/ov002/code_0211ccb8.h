@@ -5,105 +5,109 @@
 #include "main/code_020646d4.h"
 
 class CFieldTargetObjectManage;
-struct Unk020bd508;
-struct Unkov002_0211ccb8;
+struct SkyStartParams;
+struct ScriptFunctionSyscallArgs;
 
-struct Unk020bd508 {
-    Unk020bd508() {}
+// What the next sky scene is started with
+struct SkyStartParams {
+    SkyStartParams() {}
 
-    void func_ov024_020d077c_inline(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
-        mUnk_00 = a1;
-        mUnk_02 = a2;
-        mUnk_04 = a3;
-        mUnk_08 = a4;
-        mUnk_0c = a5;
+    void func_ov024_020d077c_inline(u16 scriptIndex, u16 playerKind, s32 startX, s32 startY, s32 runsStartFunction) {
+        mScriptIndex = scriptIndex;
+        mPlayerKind = playerKind;
+        mStartX = startX;
+        mStartY = startY;
+        mRunsStartFunction = runsStartFunction;
     }
 
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+// Picks the script file of the sky scene
+    /* 0 */ u16 mScriptIndex;
+// Player sex * 2 plus a variant bit
+    /* 2 */ u16 mPlayerKind;
+    /* 4 */ s32 mStartX;
+    /* 8 */ s32 mStartY;
+// 1 runs the script function start (read only when the sky context has mUnk_2250 == 0)
+    /* c */ s32 mRunsStartFunction;
 };
 
-struct Unkov002_0211ccb8 {
-    /* 0 */ const char *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct ScriptFunctionSyscallArgs {
+    /* 0 */ const char *mFunctionName;
+    /* 4 */ s32 mScriptArg;
 };
 
-extern struct Unk020bd508 data_020bd508;
+extern struct SkyStartParams gSkyStartParams;
 extern class CFieldTargetObjectManage gFieldTargetObjectManage;
 
-s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0);
-s32 func_ov002_0211cd10(struct Unkov002_0211ccb8 *a0);
-s32 func_ov002_0211cd68(void);
-s32 func_ov002_0211cec8(s32 *a0);
-s32 func_ov002_0211cef8(s32 *a0);
-s32 func_ov002_0211cf28(void);
-s32 func_ov002_0211cf4c(s32 *a0);
-s32 func_ov002_0211cf74(void);
-s32 func_ov002_0211cfa0(s32 *a0);
-s32 func_ov002_0211cfd0(s32 *a0);
-s32 func_ov002_0211d000(void);
-s32 func_ov002_0211d024(s32 *a0);
-s32 func_ov002_0211d158(void);
-s32 func_ov002_0211d1f4(void);
-s32 func_ov002_0211d20c(s32 *a0);
-s32 func_ov002_0211d228(s32 *a0);
-s32 func_ov002_0211d270(struct Vec2 *a0);
-s32 func_ov002_0211d2b0(void);
-s32 func_ov002_0211d338(void);
-s32 func_ov002_0211d3ac(s32 *a0);
-s32 func_ov002_0211d3dc(void);
-s32 func_ov002_0211d3fc(s32 *a0);
-s32 func_ov002_0211d434(void);
-s32 func_ov002_0211d454(s32 *a0);
-s32 func_ov002_0211d488(s32 *a0);
-s32 func_ov002_0211d4bc(s32 *a0);
-s32 func_ov002_0211d4f0(void);
-s32 func_ov002_0211d514(void);
-s32 func_ov002_0211d560(void);
-s32 func_ov002_0211d584(void);
-s32 func_ov002_0211d5a8(void);
-s32 func_ov002_0211d614(void);
-s32 func_ov002_0211d684(void);
-s32 func_ov002_0211d6ac(struct Unkov002_0211ccb8 *a0);
-s32 func_ov002_0211d6c8(void);
-u32 func_ov002_0211d6e0(struct Vec2 *a0);
-s32 func_ov002_0211d74c(void);
-s32 func_ov002_0211d764(void);
-s32 func_ov002_0211d7d8(void);
-s32 func_ov002_0211d7f8(void);
-s32 func_ov002_0211d818(void);
-s32 func_ov002_0211d838(void);
-void func_ov002_0211d854(s32 *a0);
-void func_ov002_0211d86c(s32 *a0);
-void func_ov002_0211d884(s32 *a0);
-s32 func_ov002_0211d89c(struct Vec2 *a0);
-s32 func_ov002_0211d8b8(struct Vec2 *a0);
-void func_ov002_0211d8d4(void);
-s32 func_ov002_0211d95c(void);
+s32 RunScriptFunctionWithArgSyscall(struct ScriptFunctionSyscallArgs *args);
+s32 RunScriptNoFadeWithArgSyscall(struct ScriptFunctionSyscallArgs *args);
+s32 GetFieldScriptArgSyscall(void);
+s32 SetRide0JumpPointSyscall(s32 *args);
+s32 SetRide0JumpPointNoButtonSyscall(s32 *args);
+s32 ClearRide0JumpPointsSyscall(void);
+s32 SetReturnPointSyscall(s32 *args);
+s32 ClearReturnPointSyscall(void);
+s32 SetRide2JumpPointSyscall(s32 *args);
+s32 SetRide2JumpPointNoButtonSyscall(s32 *args);
+s32 ClearRide2JumpPointsSyscall(void);
+s32 RequestFieldStateSyscall(s32 *args);
+s32 SetFrameFlagSyscall(void);
+s32 ClearScriptTimerSyscall(void);
+s32 StartScriptCountdownSyscall(s32 *args);
+s32 StartScriptCountUpSyscall(s32 *args);
+s32 SetPushSyscall(struct Vec2 *args);
+s32 ClearPushSyscall(void);
+s32 GetSkyPlayerVariantSyscall(void);
+s32 GetTargetObjectCommuStateSyscall(s32 *args);
+s32 GetMapFramesSyscall(void);
+s32 StartGimickStormSyscall(s32 *args);
+s32 StopGimickStormSyscall(void);
+s32 TurnOnTargetObjectSyscall(s32 *args);
+s32 TurnOffTargetObjectSyscall(s32 *args);
+s32 ResetTargetObjectStateSyscall(s32 *args);
+s32 LockLeftButtonSyscall(void);
+s32 UnlockLeftButtonSyscall(void);
+s32 SetSaveBit4Syscall(void);
+s32 ClearSaveBit4Syscall(void);
+s32 IsSaveBit4ClearOnMapKind0Syscall(void);
+s32 ClearPokePortIdsSyscall(void);
+s32 IsFileLoadingSyscall(void);
+s32 StartTutorialScriptFunctionSyscall(struct ScriptFunctionSyscallArgs *args);
+s32 ReleaseTutorialSyscall(void);
+u32 GetScreenPositionSyscall(struct Vec2 *args);
+s32 GetFieldStateIdSyscall(void);
+s32 GetRideObjectIdSyscall(void);
+s32 GetSaveTripleFirstSyscall(void);
+s32 GetSaveTripleSecondSyscall(void);
+s32 GetSaveTripleThirdSyscall(void);
+s32 GetSavedMapIdSyscall(void);
+void GetMultiQuestStateSyscall(s32 *args);
+void HasMultiQuestFlag80Syscall(s32 *args);
+void HasMultiQuestFlag40Syscall(s32 *args);
+s32 SetMultiQuestFlag80Syscall(struct Vec2 *args);
+s32 SetMultiQuestFlag40Syscall(struct Vec2 *args);
+void FindMarkedPartyObjectSyscall(void);
+s32 GetScriptByteSyscall(void);
 
 /* script system calls */
-s32 func_ov002_0211cd88(struct Vec2 *a0);
-s32 func_ov002_0211cdd4(struct UnkS32x3 *a0);
-s32 func_ov002_0211ce44(void);
-s32 func_ov002_0211d054(s32 *a0);
-s32 func_ov002_0211d084(struct Vec2 *a0);
-s32 func_ov002_0211d118(s32 *a0);
-s32 func_ov002_0211d190(void);
-s32 func_ov002_0211d1d4(void);
-s32 func_ov002_0211d244(void);
-s32 func_ov002_0211d2e8(s32 *a0);
-s32 func_ov002_0211d310(s32 *a0);
-s32 func_ov002_0211d34c(s32 *a0);
-s32 func_ov002_0211d538(void);
-s32 func_ov002_0211d5f0(void);
-s32 func_ov002_0211d62c(s32 *a0);
-s32 func_ov002_0211d654(s32 *a0);
-s32 func_ov002_0211d77c(struct UnkS32x3 *a0);
-s32 func_ov002_0211d8e8(void);
-s32 func_ov002_0211d904(void);
-s32 func_ov002_0211d91c(s32 *a0);
+s32 RequestStartPointJumpSyscall(struct Vec2 *args);
+s32 RequestMapJumpSameFacingSyscall(struct UnkS32x3 *args);
+s32 RequestReturnPointJumpSyscall(void);
+s32 RequestSceneSyscall(s32 *args);
+s32 RequestEventSkySyscall(struct Vec2 *args);
+s32 RequestWaterSceneSyscall(s32 *args);
+s32 ResetFrameFlagSyscall(void);
+s32 GetFrameFlagSyscall(void);
+s32 IsScriptTimerStoppedSyscall(void);
+s32 SetFloorPushSpeedSyscall(s32 *args);
+s32 SetFloorCarrySpeedSyscall(s32 *args);
+s32 SetSkyPlayerVariantSyscall(s32 *args);
+s32 IsLeftButtonUnlockedSyscall(void);
+s32 RequestBossProduceSyscall(void);
+s32 RequestSceneTwinSyscall(s32 *args);
+s32 LoadTutorialScriptSyscall(s32 *args);
+s32 SetSaveTripleSyscall(struct UnkS32x3 *args);
+s32 StartUpperReturnTimerSyscall(void);
+s32 StopUpperReturnTimerSyscall(void);
+s32 RequestSoloQuestSyscall(s32 *args);
 
-extern ScriptSyscallFunc data_ov002_02125d3c[78];
+extern ScriptSyscallFunc gSyscallPage4[78];

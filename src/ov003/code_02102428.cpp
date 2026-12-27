@@ -314,14 +314,14 @@ s32 func_ov003_02102428(s32 *a0) {
     sp0.mUnk_00 = ((Unkov003_02102428Y *) data_ov003_02122cd8[0].mUnk_104)->mUnk_00;
     v4 = *(s32 *) (&sp0) + 0x1100000;
     v3 = *(s32 *) ((u8 *) &sp0 + 8) + 0xcc0000;
-    v5 = data_020bd508.mUnk_02;
-    data_020bd508.mUnk_00 = v2;
-    data_020bd508.mUnk_02 = v5;
-    data_020bd508.mUnk_04 = v4 / 0x2200 << 8 >> 0xc;
+    v5 = gSkyStartParams.mPlayerKind;
+    gSkyStartParams.mScriptIndex = v2;
+    gSkyStartParams.mPlayerKind = v5;
+    gSkyStartParams.mStartX = v4 / 0x2200 << 8 >> 0xc;
     *(s32 *) (&sp0) = v4;
     *(s32 *) ((u8 *) &sp0 + 8) = v3;
-    data_020bd508.mUnk_08 = v3 / 0x1980 * 0xc0 >> 0xc;
-    data_020bd508.mUnk_0c = 1;
+    gSkyStartParams.mStartY = v3 / 0x1980 * 0xc0 >> 0xc;
+    gSkyStartParams.mRunsStartFunction = 1;
     v1->mUnk_e44 = 6;
     return 0;
 }
@@ -727,7 +727,7 @@ s32 func_ov003_02102d48(Vec2 *a0) {
     v1 = a0->mX << 0xc;
     v2 = a0->mY << 0xc;
     if (v1 < 0) {
-        Vec2 rp = *(Vec2 *) &data_020bd508.mUnk_04;
+        Vec2 rp = *(Vec2 *) &gSkyStartParams.mStartX;
         v1 = rp.mX << 0xc;
         v2 = rp.mY << 0xc;
     }

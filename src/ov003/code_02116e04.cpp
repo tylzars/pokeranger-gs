@@ -206,7 +206,7 @@ void CSkyCaptureContext::func_ov003_02117150() {
     s32 v1;
 
     func_ov003_020d3ff8(data_ov003_0211da4c, 0x12);
-    v1 = data_020bd508.mUnk_02;
+    v1 = gSkyStartParams.mPlayerKind;
     if ((v1 & 1) != 0) {
         return;
     }

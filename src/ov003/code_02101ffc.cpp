@@ -237,13 +237,13 @@ s32 func_ov003_021023a4(UnkS32x7 *a0) {
 }
 
 static inline void func_ov003_021023c8_inline_j(u16 a1, s32 a3, s32 a4, s32 a5) {
-    struct Unk020bd508 *p = &data_020bd508;
+    struct SkyStartParams *p = &gSkyStartParams;
 
     if (a3 < 0) {
-        a3 = p->mUnk_04;
-        a4 = p->mUnk_08;
+        a3 = p->mStartX;
+        a4 = p->mStartY;
     }
-    p->func_ov024_020d077c_inline(a1, p->mUnk_02, a3, a4, a5);
+    p->func_ov024_020d077c_inline(a1, p->mPlayerKind, a3, a4, a5);
 }
 
 s32 func_ov003_021023c8(s32 *a0) {

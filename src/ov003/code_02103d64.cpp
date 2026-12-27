@@ -451,13 +451,13 @@ s32 func_ov003_0210472c(s32 *args) {
 }
 
 s32 func_ov003_02104758(void) {
-    struct Unk020bd508 *v1;
+    struct SkyStartParams *v1;
     s32 v2;
     s32 v3;
 
-    v1 = &data_020bd508;
-    v2 = v1->mUnk_02;
-    return v2 == 1 || (v3 = v1->mUnk_02) == 3;
+    v1 = &gSkyStartParams;
+    v2 = v1->mPlayerKind;
+    return v2 == 1 || (v3 = v1->mPlayerKind) == 3;
 }
 
 s32 func_ov003_0210477c(void) {

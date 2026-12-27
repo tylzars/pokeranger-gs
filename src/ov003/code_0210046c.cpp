@@ -548,9 +548,9 @@ void CSkyContext::InitBase(CScene *a1) {
         gEnvEffectManage.SetEffectAngleY(5, 0, -1);
         gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
         mUnk_2228->func_ov003_021161a0(0x40);
-        mUnk_1fd0.func_ov003_021056ac(data_020bd508.mUnk_00 + 0x533);
+        mUnk_1fd0.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x533);
         mUnk_1fd0.func_ov003_02105720();
-        if (data_020bd508.mUnk_0c == 1) {
+        if (gSkyStartParams.mRunsStartFunction == 1) {
             mUnk_1fd0.func_ov003_0210576c("start");
         }
         mUnk_e54->func_ov003_0210f150();
@@ -568,9 +568,9 @@ void CSkyContext::InitBase(CScene *a1) {
         func_ov003_021156e8(&mUnk_1f70);
         mUnk_2330 = 0;
         if (mUnk_2250 == 1) {
-            mUnk_1fd0.func_ov003_021056ac(data_020bd508.mUnk_00 + 0x514);
+            mUnk_1fd0.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x514);
         } else {
-            mUnk_1fd0.func_ov003_021056ac(data_020bd508.mUnk_00 + 0x534);
+            mUnk_1fd0.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x534);
         }
         mUnk_1fd0.func_ov003_02105720();
         mUnk_e54->func_ov003_0210f150();
@@ -752,16 +752,16 @@ void CSkyContext::func_ov003_02101d48(s32 a1) {
 inline CSkyContext::~CSkyContext() {}
 
 static inline void func_ov003_021023c8_inline(u16 a1, s32 a3, s32 a4, s32 a5) {
-    struct Unk020bd508 *p = &data_020bd508;
-    u16 v1 = p->mUnk_02;
+    struct SkyStartParams *p = &gSkyStartParams;
+    u16 v1 = p->mPlayerKind;
 
     if (a3 < 0) {
-        a3 = p->mUnk_04;
-        a4 = p->mUnk_08;
+        a3 = p->mStartX;
+        a4 = p->mStartY;
     }
-    p->mUnk_00 = a1;
-    p->mUnk_02 = v1;
-    p->mUnk_04 = a3;
-    p->mUnk_08 = a4;
-    p->mUnk_0c = a5;
+    p->mScriptIndex = a1;
+    p->mPlayerKind = v1;
+    p->mStartX = a3;
+    p->mStartY = a4;
+    p->mRunsStartFunction = a5;
 }

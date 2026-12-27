@@ -365,7 +365,7 @@ void CFieldScene::InitData(Unk02113de0 *mapParams, s32 initsMessage) {
     CFieldContext *context;
 
     SetSyscallPage(3, gFieldSyscalls);
-    SetSyscallPage(4, data_ov002_02125d3c);
+    SetSyscallPage(4, gSyscallPage4);
     SetSyscallPage(6, data_ov002_02125e74);
     SetSyscallPage(0xa, data_ov002_02125fdc);
     SetSyscallPage(0x10, data_ov002_021260c0);

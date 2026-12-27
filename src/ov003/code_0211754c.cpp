@@ -106,11 +106,11 @@ void CSkyRatiButton::func_ov003_021176e4() {
 void CSkyRatiButton::func_ov003_021176f4() {}
 
 void CSkyRatiButton::func_ov003_021176f8() {
-    Unk020bd508 *v1;
+    SkyStartParams *v1;
     s32 v2;
 
-    v1 = &data_020bd508;
-    v2 = v1->mUnk_02;
+    v1 = &gSkyStartParams;
+    v2 = v1->mPlayerKind;
     if ((v2 & 1) != 0) {
         return;
     }

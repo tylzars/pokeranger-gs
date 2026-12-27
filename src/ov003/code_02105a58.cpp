@@ -76,7 +76,7 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     if (a1->mUnk_2250 == 0) {
         gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     }
-    if ((data_020bd508.mUnk_02 & 1) == 0) {
+    if ((gSkyStartParams.mPlayerKind & 1) == 0) {
         gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
     }
     v1 = gPlayerGauge;
@@ -418,7 +418,7 @@ void CSkyCaptureState::func_ov003_021065f4(CSkyContext *a1) {
     s32 v5;
 
     v1 = func_ov003_020d0fc4()->mUnk_00[0];
-    if ((data_020bd508.mUnk_02 & 1) != 0) {
+    if ((gSkyStartParams.mPlayerKind & 1) != 0) {
         return;
     }
     if ((a1->mUnk_e48 & 0x400) == 0) {

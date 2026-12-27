@@ -40,297 +40,336 @@
 #include "ov002/code_0211d97c.h"
 #include "main/scene_ids.h"
 
-ScriptSyscallFunc data_ov002_02125d3c[78] = {
-    (ScriptSyscallFunc) RunScriptFunctionSyscall, (ScriptSyscallFunc) RunScriptFunctionNoFadeSyscall,
-    (ScriptSyscallFunc) func_ov002_0211ccb8,      (ScriptSyscallFunc) func_ov002_0211cd10,
-    (ScriptSyscallFunc) func_ov002_0211cd68,      (ScriptSyscallFunc) func_ov002_0211cd88,
-    (ScriptSyscallFunc) func_ov002_0211cdd4,      (ScriptSyscallFunc) func_ov002_0211cec8,
-    (ScriptSyscallFunc) func_ov002_0211cef8,      (ScriptSyscallFunc) func_ov002_0211cf28,
-    (ScriptSyscallFunc) func_ov002_0211cfa0,      (ScriptSyscallFunc) func_ov002_0211cfd0,
-    (ScriptSyscallFunc) func_ov002_0211d000,      (ScriptSyscallFunc) func_ov002_0211cf4c,
-    (ScriptSyscallFunc) func_ov002_0211cf74,      (ScriptSyscallFunc) func_ov002_0211ce44,
-    (ScriptSyscallFunc) func_ov002_0211d024,      (ScriptSyscallFunc) func_ov002_0211d054,
-    (ScriptSyscallFunc) func_ov002_0211d084,      (ScriptSyscallFunc) func_ov002_0211d118,
-    (ScriptSyscallFunc) func_ov002_0211d158,      (ScriptSyscallFunc) func_ov002_0211d190,
-    (ScriptSyscallFunc) func_ov002_0211d1d4,      (ScriptSyscallFunc) func_ov002_0211d1f4,
-    (ScriptSyscallFunc) func_ov002_0211d20c,      (ScriptSyscallFunc) func_ov002_0211d228,
-    (ScriptSyscallFunc) func_ov002_0211d244,      (ScriptSyscallFunc) func_ov002_0211d270,
-    (ScriptSyscallFunc) func_ov002_0211d2b0,      (ScriptSyscallFunc) func_ov002_0211d2e8,
-    (ScriptSyscallFunc) func_ov002_0211d310,      (ScriptSyscallFunc) func_ov002_0211d338,
-    (ScriptSyscallFunc) func_ov002_0211d34c,      (ScriptSyscallFunc) func_ov002_0211d3ac,
-    (ScriptSyscallFunc) func_ov002_0211d3dc,      (ScriptSyscallFunc) func_ov002_0211d3fc,
-    (ScriptSyscallFunc) func_ov002_0211d434,      (ScriptSyscallFunc) func_ov002_0211d454,
-    (ScriptSyscallFunc) func_ov002_0211d488,      (ScriptSyscallFunc) func_ov002_0211d4bc,
-    (ScriptSyscallFunc) func_ov002_0211d4f0,      (ScriptSyscallFunc) func_ov002_0211d514,
-    (ScriptSyscallFunc) func_ov002_0211d538,      (ScriptSyscallFunc) func_ov002_0211d560,
-    (ScriptSyscallFunc) func_ov002_0211d584,      (ScriptSyscallFunc) func_ov002_0211d5a8,
-    (ScriptSyscallFunc) func_ov002_0211d5f0,      (ScriptSyscallFunc) func_ov002_0211d614,
-    (ScriptSyscallFunc) func_ov002_0211d62c,      (ScriptSyscallFunc) func_ov002_0211d654,
-    (ScriptSyscallFunc) func_ov002_0211d684,      (ScriptSyscallFunc) func_ov002_0211d6ac,
-    (ScriptSyscallFunc) func_ov002_0211d6c8,      (ScriptSyscallFunc) func_ov002_0211d6e0,
-    (ScriptSyscallFunc) func_ov002_0211d74c,      (ScriptSyscallFunc) func_ov002_0211d764,
-    (ScriptSyscallFunc) func_ov002_0211d77c,      (ScriptSyscallFunc) func_ov002_0211d7d8,
-    (ScriptSyscallFunc) func_ov002_0211d7f8,      (ScriptSyscallFunc) func_ov002_0211d818,
-    (ScriptSyscallFunc) func_ov002_0211d838,      (ScriptSyscallFunc) func_ov002_0211d854,
-    (ScriptSyscallFunc) func_ov002_0211d86c,      (ScriptSyscallFunc) func_ov002_0211d884,
-    (ScriptSyscallFunc) func_ov002_0211d89c,      (ScriptSyscallFunc) func_ov002_0211d8b8,
-    (ScriptSyscallFunc) func_ov002_0211d8d4,      (ScriptSyscallFunc) func_ov002_0211d8e8,
-    (ScriptSyscallFunc) func_ov002_0211d904,      (ScriptSyscallFunc) func_ov002_0211d91c,
-    (ScriptSyscallFunc) func_ov002_0211d95c,      (ScriptSyscallFunc) func_ov002_0211d97c,
-    (ScriptSyscallFunc) func_ov002_0211d9a4,      (ScriptSyscallFunc) func_ov002_0211d9c4,
-    (ScriptSyscallFunc) func_ov002_0211d9ec,      (ScriptSyscallFunc) func_ov002_0211da10,
-    (ScriptSyscallFunc) func_ov002_0211da38,      (ScriptSyscallFunc) func_ov002_0211da58,
+ScriptSyscallFunc gSyscallPage4[78] = {
+    (ScriptSyscallFunc) RunScriptFunctionSyscall,
+    (ScriptSyscallFunc) RunScriptFunctionNoFadeSyscall,
+    (ScriptSyscallFunc) RunScriptFunctionWithArgSyscall,
+    (ScriptSyscallFunc) RunScriptNoFadeWithArgSyscall,
+    (ScriptSyscallFunc) GetFieldScriptArgSyscall,
+    (ScriptSyscallFunc) RequestStartPointJumpSyscall,
+    (ScriptSyscallFunc) RequestMapJumpSameFacingSyscall,
+    (ScriptSyscallFunc) SetRide0JumpPointSyscall,
+    (ScriptSyscallFunc) SetRide0JumpPointNoButtonSyscall,
+    (ScriptSyscallFunc) ClearRide0JumpPointsSyscall,
+    (ScriptSyscallFunc) SetRide2JumpPointSyscall,
+    (ScriptSyscallFunc) SetRide2JumpPointNoButtonSyscall,
+    (ScriptSyscallFunc) ClearRide2JumpPointsSyscall,
+    (ScriptSyscallFunc) SetReturnPointSyscall,
+    (ScriptSyscallFunc) ClearReturnPointSyscall,
+    (ScriptSyscallFunc) RequestReturnPointJumpSyscall,
+    (ScriptSyscallFunc) RequestFieldStateSyscall,
+    (ScriptSyscallFunc) RequestSceneSyscall,
+    (ScriptSyscallFunc) RequestEventSkySyscall,
+    (ScriptSyscallFunc) RequestWaterSceneSyscall,
+    (ScriptSyscallFunc) SetFrameFlagSyscall,
+    (ScriptSyscallFunc) ResetFrameFlagSyscall,
+    (ScriptSyscallFunc) GetFrameFlagSyscall,
+    (ScriptSyscallFunc) ClearScriptTimerSyscall,
+    (ScriptSyscallFunc) StartScriptCountdownSyscall,
+    (ScriptSyscallFunc) StartScriptCountUpSyscall,
+    (ScriptSyscallFunc) IsScriptTimerStoppedSyscall,
+    (ScriptSyscallFunc) SetPushSyscall,
+    (ScriptSyscallFunc) ClearPushSyscall,
+    (ScriptSyscallFunc) SetFloorPushSpeedSyscall,
+    (ScriptSyscallFunc) SetFloorCarrySpeedSyscall,
+    (ScriptSyscallFunc) GetSkyPlayerVariantSyscall,
+    (ScriptSyscallFunc) SetSkyPlayerVariantSyscall,
+    (ScriptSyscallFunc) GetTargetObjectCommuStateSyscall,
+    (ScriptSyscallFunc) GetMapFramesSyscall,
+    (ScriptSyscallFunc) StartGimickStormSyscall,
+    (ScriptSyscallFunc) StopGimickStormSyscall,
+    (ScriptSyscallFunc) TurnOnTargetObjectSyscall,
+    (ScriptSyscallFunc) TurnOffTargetObjectSyscall,
+    (ScriptSyscallFunc) ResetTargetObjectStateSyscall,
+    (ScriptSyscallFunc) LockLeftButtonSyscall,
+    (ScriptSyscallFunc) UnlockLeftButtonSyscall,
+    (ScriptSyscallFunc) IsLeftButtonUnlockedSyscall,
+    (ScriptSyscallFunc) SetSaveBit4Syscall,
+    (ScriptSyscallFunc) ClearSaveBit4Syscall,
+    (ScriptSyscallFunc) IsSaveBit4ClearOnMapKind0Syscall,
+    (ScriptSyscallFunc) RequestBossProduceSyscall,
+    (ScriptSyscallFunc) ClearPokePortIdsSyscall,
+    (ScriptSyscallFunc) RequestSceneTwinSyscall,
+    (ScriptSyscallFunc) LoadTutorialScriptSyscall,
+    (ScriptSyscallFunc) IsFileLoadingSyscall,
+    (ScriptSyscallFunc) StartTutorialScriptFunctionSyscall,
+    (ScriptSyscallFunc) ReleaseTutorialSyscall,
+    (ScriptSyscallFunc) GetScreenPositionSyscall,
+    (ScriptSyscallFunc) GetFieldStateIdSyscall,
+    (ScriptSyscallFunc) GetRideObjectIdSyscall,
+    (ScriptSyscallFunc) SetSaveTripleSyscall,
+    (ScriptSyscallFunc) GetSaveTripleFirstSyscall,
+    (ScriptSyscallFunc) GetSaveTripleSecondSyscall,
+    (ScriptSyscallFunc) GetSaveTripleThirdSyscall,
+    (ScriptSyscallFunc) GetSavedMapIdSyscall,
+    (ScriptSyscallFunc) GetMultiQuestStateSyscall,
+    (ScriptSyscallFunc) HasMultiQuestFlag80Syscall,
+    (ScriptSyscallFunc) HasMultiQuestFlag40Syscall,
+    (ScriptSyscallFunc) SetMultiQuestFlag80Syscall,
+    (ScriptSyscallFunc) SetMultiQuestFlag40Syscall,
+    (ScriptSyscallFunc) FindMarkedPartyObjectSyscall,
+    (ScriptSyscallFunc) StartUpperReturnTimerSyscall,
+    (ScriptSyscallFunc) StopUpperReturnTimerSyscall,
+    (ScriptSyscallFunc) RequestSoloQuestSyscall,
+    (ScriptSyscallFunc) GetScriptByteSyscall,
+    (ScriptSyscallFunc) func_ov002_0211d97c,
+    (ScriptSyscallFunc) func_ov002_0211d9a4,
+    (ScriptSyscallFunc) func_ov002_0211d9c4,
+    (ScriptSyscallFunc) func_ov002_0211d9ec,
+    (ScriptSyscallFunc) func_ov002_0211da10,
+    (ScriptSyscallFunc) func_ov002_0211da38,
+    (ScriptSyscallFunc) func_ov002_0211da58,
 };
 
-s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0) {
-    CFieldContext *v1;
-    const char *v2;
+s32 RunScriptFunctionWithArgSyscall(struct ScriptFunctionSyscallArgs *args) {
+    CFieldContext *context;
+    const char *functionName;
 
-    v1 = gFieldContext;
-    v2 = a0->mUnk_00;
-    if (v1 != 0) {
-        v1->SetScriptFunction(v2, 1, 0);
-        v1->mNextStateId = 7;
-        v1->mNextStateArg = 0;
-        v1->mScriptArg = a0->mUnk_04;
+    context = gFieldContext;
+    functionName = args->mFunctionName;
+    if (context != NULL) {
+        context->SetScriptFunction(functionName, 1, 0);
+        context->mNextStateId = 7;
+        context->mNextStateArg = 0;
+        context->mScriptArg = args->mScriptArg;
     }
     return 0;
 }
 
-s32 func_ov002_0211cd10(struct Unkov002_0211ccb8 *a0) {
-    CFieldContext *v1;
-    const char *v2;
+s32 RunScriptNoFadeWithArgSyscall(struct ScriptFunctionSyscallArgs *args) {
+    CFieldContext *context;
+    const char *functionName;
 
-    v1 = gFieldContext;
-    v2 = a0->mUnk_00;
-    if (v1 != 0) {
-        v1->SetScriptFunction(v2, 0, 0);
-        v1->mNextStateId = 7;
-        v1->mNextStateArg = 0;
-        v1->mScriptArg = a0->mUnk_04;
+    context = gFieldContext;
+    functionName = args->mFunctionName;
+    if (context != NULL) {
+        context->SetScriptFunction(functionName, 0, 0);
+        context->mNextStateId = 7;
+        context->mNextStateArg = 0;
+        context->mScriptArg = args->mScriptArg;
     }
     return 0;
 }
 
-s32 func_ov002_0211cd68(void) {
-    CFieldContext *v1;
+s32 GetFieldScriptArgSyscall(void) {
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    return v1 != 0 ? v1->mScriptArg : 0;
+    context = gFieldContext;
+    return context != NULL ? context->mScriptArg : 0;
 }
 
-s32 func_ov002_0211cd88(struct Vec2 *a0) {
-    s32 v1;
-    s32 v2;
-    CFieldContext *v3;
+s32 RequestStartPointJumpSyscall(struct Vec2 *args) {
+    s32 mapId;
+    s32 startPoint;
+    CFieldContext *context;
 
-    v1 = a0->mX;
-    v2 = a0->mY;
-    v3 = gFieldContext;
-    if (v3) {
-        v3->mJumpMapId = v1;
-        v3->mJumpStartPoint = v2;
-        v3->mJumpX = 0;
-        v3->mJumpY = 0;
-        v3->mNextStateId = 4;
-        v3->mNextStateArg = 0;
+    mapId = args->mX;
+    startPoint = args->mY;
+    context = gFieldContext;
+    if (context) {
+        context->mJumpMapId = mapId;
+        context->mJumpStartPoint = startPoint;
+        context->mJumpX = 0;
+        context->mJumpY = 0;
+        context->mNextStateId = 4;
+        context->mNextStateArg = 0;
     }
     return 0;
 }
 
-s32 func_ov002_0211cdd4(struct UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldContext *v4;
-    s32 v5;
+s32 RequestMapJumpSameFacingSyscall(struct UnkS32x3 *args) {
+    s32 mapId;
+    s32 x;
+    s32 y;
+    CFieldContext *context;
+    s32 facingAngle;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = gFieldContext;
-    if (v4) {
-        v5 = v4->GetPlayer(-1)->mFacingAngle;
-        v4->mJumpMapId = v1;
-        v4->mJumpStartPoint = -1;
-        v4->mJumpX = v2;
-        v4->mJumpY = v3;
-        v4->mJumpFacingAngle = v5;
-        v4->mNextStateId = 4;
-        v4->mNextStateArg = 0;
+    mapId = args->mUnk_00;
+    x = args->mUnk_04;
+    y = args->mUnk_08;
+    context = gFieldContext;
+    if (context) {
+        facingAngle = context->GetPlayer(-1)->mFacingAngle;
+        context->mJumpMapId = mapId;
+        context->mJumpStartPoint = -1;
+        context->mJumpX = x;
+        context->mJumpY = y;
+        context->mJumpFacingAngle = facingAngle;
+        context->mNextStateId = 4;
+        context->mNextStateArg = 0;
     }
     return 0;
 }
 
-s32 func_ov002_0211ce44(void) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 RequestReturnPointJumpSyscall(void) {
+    s32 facingAngle;
+    s32 returnY;
+    s32 returnX;
 
-    CFieldContext *v1 = gFieldContext;
-    if (v1) {
-        v2 = v1->GetPlayer(-1)->mFacingAngle;
-        v3 = v1->GetReturnPointY();
-        v4 = v1->GetReturnPointX();
-        v1->mJumpMapId = v1->mMapId;
-        v1->mJumpStartPoint = -1;
-        v1->mJumpX = v4;
-        v1->mJumpY = v3;
-        v1->mJumpFacingAngle = v2;
-        v1->mNextStateId = 4;
-        v1->mNextStateArg = 0x28;
+    CFieldContext *context = gFieldContext;
+    if (context) {
+        facingAngle = context->GetPlayer(-1)->mFacingAngle;
+        returnY = context->GetReturnPointY();
+        returnX = context->GetReturnPointX();
+        context->mJumpMapId = context->mMapId;
+        context->mJumpStartPoint = -1;
+        context->mJumpX = returnX;
+        context->mJumpY = returnY;
+        context->mJumpFacingAngle = facingAngle;
+        context->mNextStateId = 4;
+        context->mNextStateArg = 0x28;
     }
     return 0;
 }
 
-s32 func_ov002_0211cec8(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldContext *v4;
+s32 SetRide0JumpPointSyscall(s32 *args) {
+    s32 direction;
+    s32 x;
+    s32 y;
+    CFieldContext *context;
 
-    v1 = a0[0];
-    v2 = a0[1];
-    v3 = a0[2];
-    v4 = gFieldContext;
-    if (v4 != 0) {
-        v4->SetRide0JumpPoint(v1, v2, v3, 0);
+    direction = args[0];
+    x = args[1];
+    y = args[2];
+    context = gFieldContext;
+    if (context != NULL) {
+        context->SetRide0JumpPoint(direction, x, y, 0);
     }
     return 0;
 }
 
-s32 func_ov002_0211cef8(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldContext *v4;
+s32 SetRide0JumpPointNoButtonSyscall(s32 *args) {
+    s32 direction;
+    s32 x;
+    s32 y;
+    CFieldContext *context;
 
-    v1 = a0[0];
-    v2 = a0[1];
-    v3 = a0[2];
-    v4 = gFieldContext;
-    if (v4 != 0) {
-        v4->SetRide0JumpPoint(v1, v2, v3, 1);
+    direction = args[0];
+    x = args[1];
+    y = args[2];
+    context = gFieldContext;
+    if (context != NULL) {
+        context->SetRide0JumpPoint(direction, x, y, 1);
     }
     return 0;
 }
 
-s32 func_ov002_0211cf28(void) {
-    CFieldContext *v1;
+s32 ClearRide0JumpPointsSyscall(void) {
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    if (v1 != 0) {
-        v1->ClearRide0JumpPoints();
+    context = gFieldContext;
+    if (context != NULL) {
+        context->ClearRide0JumpPoints();
     }
     return 0;
 }
 
-s32 func_ov002_0211cf4c(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    CFieldContext *v3;
+s32 SetReturnPointSyscall(s32 *args) {
+    s32 x;
+    s32 y;
+    CFieldContext *context;
 
-    v1 = a0[0];
-    v2 = a0[1];
-    v3 = gFieldContext;
-    if (v3 != 0) {
-        v3->SetReturnPoint(v1, v2);
+    x = args[0];
+    y = args[1];
+    context = gFieldContext;
+    if (context != NULL) {
+        context->SetReturnPoint(x, y);
     }
     return 0;
 }
 
-s32 func_ov002_0211cf74(void) {
-    CFieldContext *v1;
+s32 ClearReturnPointSyscall(void) {
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    if (v1 != 0) {
-        v1->SetReturnPoint(-1, -1);
+    context = gFieldContext;
+    if (context != NULL) {
+        context->SetReturnPoint(-1, -1);
     }
     return 0;
 }
 
-s32 func_ov002_0211cfa0(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldContext *v4;
+s32 SetRide2JumpPointSyscall(s32 *args) {
+    s32 direction;
+    s32 x;
+    s32 y;
+    CFieldContext *context;
 
-    v1 = a0[0];
-    v2 = a0[1];
-    v3 = a0[2];
-    v4 = gFieldContext;
-    if (v4 != 0) {
-        v4->SetRide2JumpPoint(v1, v2, v3, 0);
+    direction = args[0];
+    x = args[1];
+    y = args[2];
+    context = gFieldContext;
+    if (context != NULL) {
+        context->SetRide2JumpPoint(direction, x, y, 0);
     }
     return 0;
 }
 
-s32 func_ov002_0211cfd0(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldContext *v4;
+s32 SetRide2JumpPointNoButtonSyscall(s32 *args) {
+    s32 direction;
+    s32 x;
+    s32 y;
+    CFieldContext *context;
 
-    v1 = a0[0];
-    v2 = a0[1];
-    v3 = a0[2];
-    v4 = gFieldContext;
-    if (v4 != 0) {
-        v4->SetRide2JumpPoint(v1, v2, v3, 1);
+    direction = args[0];
+    x = args[1];
+    y = args[2];
+    context = gFieldContext;
+    if (context != NULL) {
+        context->SetRide2JumpPoint(direction, x, y, 1);
     }
     return 0;
 }
 
-s32 func_ov002_0211d000(void) {
-    CFieldContext *v1;
+s32 ClearRide2JumpPointsSyscall(void) {
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    if (v1 != 0) {
-        v1->ClearRide2JumpPoints();
+    context = gFieldContext;
+    if (context != NULL) {
+        context->ClearRide2JumpPoints();
     }
     return 0;
 }
 
-s32 func_ov002_0211d024(s32 *a0) {
-    CFieldContext *v1;
+s32 RequestFieldStateSyscall(s32 *args) {
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    if (v1 != 0) {
-        v1->mNextStateId = a0[0];
-        v1->mNextStateArg = 0;
+    context = gFieldContext;
+    if (context != NULL) {
+        context->mNextStateId = args[0];
+        context->mNextStateArg = 0;
     }
     return 0;
 }
 
-s32 func_ov002_0211d054(s32 *a0) {
-    CFieldContext *v1;
-    s32 v2;
+s32 RequestSceneSyscall(s32 *args) {
+    CFieldContext *context;
+    s32 sceneId;
 
-    v1 = gFieldContext;
-    if (v1) {
-        v2 = *a0;
-        if (v1->mNextSceneId < 0) {
-            v1->mNextSceneId = v2;
+    context = gFieldContext;
+    if (context) {
+        sceneId = *args;
+        if (context->mNextSceneId < 0) {
+            context->mNextSceneId = sceneId;
         }
     }
     return 0;
 }
 
-s32 func_ov002_0211d084(struct Vec2 *a0) {
-    s32 state = a0->mY;
-    SaveBlock *slot = gSaveData.GetSaveValue_inline();
-    u8 bit = slot->mPlayerSex;
-    s32 id = a0->mX;
-    s32 value = state + bit * 2;
+s32 RequestEventSkySyscall(struct Vec2 *args) {
+    s32 state = args->mY;
+    SaveBlock *saveBlock = gSaveData.GetSaveValue_inline();
+    u8 playerSex = saveBlock->mPlayerSex;
+    s32 scriptIndex = args->mX;
+    s32 playerKind = state + playerSex * 2;
     if (state == 0) {
-        slot->mRideScore = 0;
+        saveBlock->mRideScore = 0;
     }
-    state = value;
-    data_020bd508.mUnk_00 = id;
-    data_020bd508.mUnk_02 = state;
-    data_020bd508.mUnk_04 = 0x80;
-    data_020bd508.mUnk_08 = 0x60;
-    data_020bd508.mUnk_0c = 1;
+    state = playerKind;
+    gSkyStartParams.mScriptIndex = scriptIndex;
+    gSkyStartParams.mPlayerKind = state;
+    gSkyStartParams.mStartX = 0x80;
+    gSkyStartParams.mStartY = 0x60;
+    gSkyStartParams.mRunsStartFunction = 1;
     CFieldContext *ctx = gFieldContext;
     if (ctx) {
         ctx->mNextStateId = 0xf;
@@ -339,75 +378,76 @@ s32 func_ov002_0211d084(struct Vec2 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211d118(s32 *a0) {
-    CFieldContext *v1;
+s32 RequestWaterSceneSyscall(s32 *args) {
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    data_020bd504.mUnk_00 = *a0;
-    if (v1) {
-        if (v1->mNextSceneId < 0) {
-            v1->mNextSceneId = SCENE_ID_WATER;
+    context = gFieldContext;
+    data_020bd504.mUnk_00 = *args;
+    if (context) {
+        if (context->mNextSceneId < 0) {
+            context->mNextSceneId = SCENE_ID_WATER;
         }
     }
     return 0;
 }
 
-s32 func_ov002_0211d158(void) {
-    struct Unkov026_020df464 *v1;
-    s32 v2;
-    struct Unkov026_020df464 *v3;
-    s32 v4;
+s32 SetFrameFlagSyscall(void) {
+    struct Unkov026_020df464 *saveBlock;
+    s32 wordOffset;
+    struct Unkov026_020df464 *secondBlock;
+    s32 secondOffset;
 
-    v1 = gSaveData.mBlock;
-    v2 = gSaveData.mWordOffset;
-    v1->mUnk_00[v2] = v1->mUnk_00[v2] | 0x2000;
-    v3 = gSaveData.mBlock;
-    v4 = gSaveData.mWordOffset;
-    v3->mUnk_00[v4] = v3->mUnk_00[v4] | 0x4000;
+    saveBlock = gSaveData.mBlock;
+    wordOffset = gSaveData.mWordOffset;
+    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] | 0x2000;
+    secondBlock = gSaveData.mBlock;
+    secondOffset = gSaveData.mWordOffset;
+    secondBlock->mUnk_00[secondOffset] = secondBlock->mUnk_00[secondOffset] | 0x4000;
     return 0;
 }
 
-s32 func_ov002_0211d190(void) {
-    Unkov026_020df464 *v1;
-    s32 v2;
-    Unkov026_020df464 *v4;
-    s32 v5 __attribute__((aligned(4)));
+// Clears the frame flag unless it was set or reset earlier in the same field update
+s32 ResetFrameFlagSyscall(void) {
+    Unkov026_020df464 *saveBlock;
+    s32 wordOffset;
+    Unkov026_020df464 *secondBlock;
+    s32 secondOffset __attribute__((aligned(4)));
 
-    v1 = gSaveData.mBlock;
-    v2 = gSaveData.mWordOffset;
-    if ((u32) (v1->mUnk_00[v2] << 0x11) >> 0x1f == 0) {
-        v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~0x2000;
+    saveBlock = gSaveData.mBlock;
+    wordOffset = gSaveData.mWordOffset;
+    if ((u32) (saveBlock->mUnk_00[wordOffset] << 0x11) >> 0x1f == 0) {
+        saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] & ~0x2000;
     }
-    v4 = gSaveData.mBlock;
-    v5 = gSaveData.mWordOffset;
-    v4->mUnk_00[v5] = v4->mUnk_00[v5] | 0x4000;
+    secondBlock = gSaveData.mBlock;
+    secondOffset = gSaveData.mWordOffset;
+    secondBlock->mUnk_00[secondOffset] = secondBlock->mUnk_00[secondOffset] | 0x4000;
     return 0;
 }
 
-s32 func_ov002_0211d1d4(void) {
+s32 GetFrameFlagSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mUnk_00_13;
 }
 
-s32 func_ov002_0211d1f4(void) {
+s32 ClearScriptTimerSyscall(void) {
     gSaveData.ClearScriptTimer();
     return 0;
 }
 
-s32 func_ov002_0211d20c(s32 *a0) {
-    gSaveData.StartScriptCountdown(*a0);
+s32 StartScriptCountdownSyscall(s32 *args) {
+    gSaveData.StartScriptCountdown(*args);
     return 0;
 }
 
-s32 func_ov002_0211d228(s32 *a0) {
-    gSaveData.StartScriptCountUp(*a0);
+s32 StartScriptCountUpSyscall(s32 *args) {
+    gSaveData.StartScriptCountUp(*args);
     return 0;
 }
 
-s32 func_ov002_0211d244(void) {
-    s32 v1;
+s32 IsScriptTimerStoppedSyscall(void) {
+    s32 status;
 
-    v1 = gSaveData.GetScriptTimerStatus();
-    switch (v1) {
+    status = gSaveData.GetScriptTimerStatus();
+    switch (status) {
         case SCRIPT_TIMER_COUNTING_DOWN:
         case SCRIPT_TIMER_COUNTING_UP:
             return 0;
@@ -415,318 +455,318 @@ s32 func_ov002_0211d244(void) {
     return 1;
 }
 
-s32 func_ov002_0211d270(struct Vec2 *a0) {
-    s32 v1;
+s32 SetPushSyscall(struct Vec2 *args) {
+    s32 speed;
 
-    v1 = a0->mY;
-    gSaveData.GetSaveValue_inline()->mPushAngle = a0->mX;
-    gSaveData.GetSaveValue_inline()->mPushSpeed = v1;
+    speed = args->mY;
+    gSaveData.GetSaveValue_inline()->mPushAngle = args->mX;
+    gSaveData.GetSaveValue_inline()->mPushSpeed = speed;
     return 0;
 }
 
-s32 func_ov002_0211d2b0(void) {
+s32 ClearPushSyscall(void) {
     gSaveData.GetSaveValue_inline()->mPushAngle = 0;
     gSaveData.GetSaveValue_inline()->mPushSpeed = 0;
     return 0;
 }
 
-s32 func_ov002_0211d2e8(s32 *a0) {
-    gSaveData.GetSaveValue_inline()->mFloorPushSpeed = *a0;
+s32 SetFloorPushSpeedSyscall(s32 *args) {
+    gSaveData.GetSaveValue_inline()->mFloorPushSpeed = *args;
     return 0;
 }
 
-s32 func_ov002_0211d310(s32 *a0) {
-    gSaveData.GetSaveValue_inline()->mFloorCarrySpeed = *a0;
+s32 SetFloorCarrySpeedSyscall(s32 *args) {
+    gSaveData.GetSaveValue_inline()->mFloorCarrySpeed = *args;
     return 0;
 }
 
-s32 func_ov002_0211d338(void) {
-    return data_020bd508.mUnk_02 & 1;
+s32 GetSkyPlayerVariantSyscall(void) {
+    return gSkyStartParams.mPlayerKind & 1;
 }
 
 static inline s32 twice(u8 v) {
     return v << 1;
 }
-s32 func_ov002_0211d34c(s32 *a0) {
-    s32 b = gSaveData.GetSaveValue_inline2();
-    s32 v = (b << 1) + *a0;
-    s32 a = data_020bd508.mUnk_00;
-    s32 b1 = data_020bd508.mUnk_04;
-    s32 c = data_020bd508.mUnk_08;
-    s32 d1 = data_020bd508.mUnk_0c;
-    data_020bd508.func_ov024_020d077c_inline(a, v, b1, c, d1);
+s32 SetSkyPlayerVariantSyscall(s32 *args) {
+    s32 playerSex = gSaveData.GetSaveValue_inline2();
+    s32 playerKind = (playerSex << 1) + *args;
+    s32 scriptIndex = gSkyStartParams.mScriptIndex;
+    s32 startX = gSkyStartParams.mStartX;
+    s32 startY = gSkyStartParams.mStartY;
+    s32 runsStart = gSkyStartParams.mRunsStartFunction;
+    gSkyStartParams.func_ov024_020d077c_inline(scriptIndex, playerKind, startX, startY, runsStart);
     return 0;
 }
 
-s32 func_ov002_0211d3ac(s32 *a0) {
-    CFieldTargetObject *v1;
+s32 GetTargetObjectCommuStateSyscall(s32 *args) {
+    CFieldTargetObject *targetObject;
 
-    v1 = gFieldTargetObjectManage.FindActor(*a0);
-    if (!v1) {
+    targetObject = gFieldTargetObjectManage.FindActor(*args);
+    if (!targetObject) {
         return 0;
     }
-    return v1->GetCommuState();
+    return targetObject->GetCommuState();
 }
 
-s32 func_ov002_0211d3dc(void) {
+s32 GetMapFramesSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mMapFrames;
 }
 
-s32 func_ov002_0211d3fc(s32 *a0) {
-    s32 v1;
+s32 StartGimickStormSyscall(s32 *args) {
+    s32 angle;
 
-    v1 = *a0;
+    angle = *args;
     gEnvEffectManage.StartEffect(0x37, -1);
-    gEnvEffectManage.SetEffectAngleY(0x37, v1, -1);
+    gEnvEffectManage.SetEffectAngleY(0x37, angle, -1);
     return 0;
 }
 
-s32 func_ov002_0211d434(void) {
+s32 StopGimickStormSyscall(void) {
     gEnvEffectManage.StopEffect(0x37, -1);
     return 0;
 }
 
-s32 func_ov002_0211d454(s32 *a0) {
-    CFieldTargetObject *v1;
+s32 TurnOnTargetObjectSyscall(s32 *args) {
+    CFieldTargetObject *targetObject;
 
-    v1 = gFieldTargetObjectManage.FindActor(*a0);
-    if (!v1) {
+    targetObject = gFieldTargetObjectManage.FindActor(*args);
+    if (!targetObject) {
         return 0;
     }
-    return v1->TurnOn(-1);
+    return targetObject->TurnOn(-1);
 }
 
-s32 func_ov002_0211d488(s32 *a0) {
-    CFieldTargetObject *v1;
+s32 TurnOffTargetObjectSyscall(s32 *args) {
+    CFieldTargetObject *targetObject;
 
-    v1 = gFieldTargetObjectManage.FindActor(*a0);
-    if (!v1) {
+    targetObject = gFieldTargetObjectManage.FindActor(*args);
+    if (!targetObject) {
         return 0;
     }
-    return v1->TurnOff(-1);
+    return targetObject->TurnOff(-1);
 }
 
-s32 func_ov002_0211d4bc(s32 *a0) {
-    CFieldTargetObject *v1;
+s32 ResetTargetObjectStateSyscall(s32 *args) {
+    CFieldTargetObject *targetObject;
 
-    v1 = gFieldTargetObjectManage.FindActor(*a0);
-    if (!v1) {
+    targetObject = gFieldTargetObjectManage.FindActor(*args);
+    if (!targetObject) {
         return 0;
     }
-    return v1->ResetState(-1);
+    return targetObject->ResetState(-1);
 }
 
-s32 func_ov002_0211d4f0(void) {
-    struct Unkov026_020df464 *v1;
-    s32 v2;
+s32 LockLeftButtonSyscall(void) {
+    struct Unkov026_020df464 *saveBlock;
+    s32 wordOffset;
 
-    v1 = gSaveData.mBlock;
-    v2 = gSaveData.mWordOffset;
-    v1->mUnk_00[v2] = v1->mUnk_00[v2] | 0x20;
+    saveBlock = gSaveData.mBlock;
+    wordOffset = gSaveData.mWordOffset;
+    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] | 0x20;
     return 0;
 }
 
-s32 func_ov002_0211d514(void) {
-    struct Unkov026_020df464 *v1;
-    s32 v2;
+s32 UnlockLeftButtonSyscall(void) {
+    struct Unkov026_020df464 *saveBlock;
+    s32 wordOffset;
 
-    v1 = gSaveData.mBlock;
-    v2 = gSaveData.mWordOffset;
-    v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~0x20;
+    saveBlock = gSaveData.mBlock;
+    wordOffset = gSaveData.mWordOffset;
+    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] & ~0x20;
     return 0;
 }
 
-s32 func_ov002_0211d538(void) {
+s32 IsLeftButtonUnlockedSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked == 0;
 }
 
-s32 func_ov002_0211d560(void) {
-    struct Unkov026_020df464 *v1;
-    s32 v2;
+s32 SetSaveBit4Syscall(void) {
+    struct Unkov026_020df464 *saveBlock;
+    s32 wordOffset;
 
-    v1 = gSaveData.mBlock;
-    v2 = gSaveData.mWordOffset;
-    v1->mUnk_00[v2] = v1->mUnk_00[v2] | 0x10;
+    saveBlock = gSaveData.mBlock;
+    wordOffset = gSaveData.mWordOffset;
+    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] | 0x10;
     return 0;
 }
 
-s32 func_ov002_0211d584(void) {
-    struct Unkov026_020df464 *v1;
-    s32 v2;
+s32 ClearSaveBit4Syscall(void) {
+    struct Unkov026_020df464 *saveBlock;
+    s32 wordOffset;
 
-    v1 = gSaveData.mBlock;
-    v2 = gSaveData.mWordOffset;
-    v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~0x10;
+    saveBlock = gSaveData.mBlock;
+    wordOffset = gSaveData.mWordOffset;
+    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] & ~0x10;
     return 0;
 }
 
-s32 func_ov002_0211d5a8(void) {
+s32 IsSaveBit4ClearOnMapKind0Syscall(void) {
     if (gSaveData.GetSaveValue_inline()->mUnk_00_4 == 0 && gFieldContext->mMapKind == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_ov002_0211d5f0(void) {
-    CFieldContext *v1;
+s32 RequestBossProduceSyscall(void) {
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    v1->mNextStateId = 3;
-    v1->mNextStateArg = 0;
+    context = gFieldContext;
+    context->mNextStateId = 3;
+    context->mNextStateArg = 0;
     return 0;
 }
 
-s32 func_ov002_0211d614(void) {
+s32 ClearPokePortIdsSyscall(void) {
     gSaveData.ClearPokePortIds();
     return 0;
 }
 
-s32 func_ov002_0211d62c(s32 *a0) {
-    s32 v1;
-    CFieldContext *v2;
+s32 RequestSceneTwinSyscall(s32 *args) {
+    s32 sceneId;
+    CFieldContext *context;
 
-    v1 = *a0;
-    v2 = gFieldContext;
-    if (v2->mNextSceneId < 0) {
-        v2->mNextSceneId = v1;
+    sceneId = *args;
+    context = gFieldContext;
+    if (context->mNextSceneId < 0) {
+        context->mNextSceneId = sceneId;
     }
     return 0;
 }
 
-s32 func_ov002_0211d654(s32 *a0) {
-    s32 v1;
+s32 LoadTutorialScriptSyscall(s32 *args) {
+    s32 fileId;
 
-    v1 = *a0;
-    CTutorialManage *p = &gTutorialManage;
-    p->Setup();
-    gTutorialManage.LoadScript(v1);
+    fileId = *args;
+    CTutorialManage *tutorial = &gTutorialManage;
+    tutorial->Setup();
+    gTutorialManage.LoadScript(fileId);
     return 0;
 }
 
-s32 func_ov002_0211d684(void) {
-    CBinaryFileLoadManage *v1;
+s32 IsFileLoadingSyscall(void) {
+    CBinaryFileLoadManage *loadManage;
 
-    v1 = gBinaryFileLoadManage;
-    return v1->mQueueReadIndex != v1->mQueueWriteIndex;
+    loadManage = gBinaryFileLoadManage;
+    return loadManage->mQueueReadIndex != loadManage->mQueueWriteIndex;
 }
 
-s32 func_ov002_0211d6ac(struct Unkov002_0211ccb8 *a0) {
-    gTutorialManage.StartScriptFunction(a0->mUnk_00);
+s32 StartTutorialScriptFunctionSyscall(struct ScriptFunctionSyscallArgs *args) {
+    gTutorialManage.StartScriptFunction(args->mFunctionName);
     return 0;
 }
 
-s32 func_ov002_0211d6c8(void) {
+s32 ReleaseTutorialSyscall(void) {
     gTutorialManage.ReleaseTutorial();
     return 0;
 }
 
-u32 func_ov002_0211d6e0(struct Vec2 *a0) {
-    struct Vec2 b8;
-    struct Vec2 b0;
-    s32 x = a0->mX;
-    s32 y = a0->mY;
-    s16 v1;
-    s16 v2;
+u32 GetScreenPositionSyscall(struct Vec2 *args) {
+    struct Vec2 worldPosition;
+    struct Vec2 screenPosition;
+    s32 x = args->mX;
+    s32 y = args->mY;
+    s16 screenX;
+    s16 screenY;
 
-    b8.mX = x << 0xc;
-    b8.mY = y << 0xc;
-    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &b8, &b0);
-    v2 = b0.mY >> 0xc;
-    v1 = b0.mX >> 0xc;
-    return (u16) v1 | ((u16) v2 << 0x10);
+    worldPosition.mX = x << 0xc;
+    worldPosition.mY = y << 0xc;
+    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &worldPosition, &screenPosition);
+    screenY = screenPosition.mY >> 0xc;
+    screenX = screenPosition.mX >> 0xc;
+    return (u16) screenX | ((u16) screenY << 0x10);
 }
 
-s32 func_ov002_0211d74c(void) {
+s32 GetFieldStateIdSyscall(void) {
     return gFieldContext->mStateId;
 }
 
-s32 func_ov002_0211d764(void) {
+s32 GetRideObjectIdSyscall(void) {
     return gFieldContext->mEffectManage.mRideObjectId;
 }
 
-s32 func_ov002_0211d77c(struct UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
+s32 SetSaveTripleSyscall(struct UnkS32x3 *args) {
+    s32 second;
+    s32 third;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    gSaveData.GetSaveValue_inline()->mUnk_1afc = a0->mUnk_00;
-    gSaveData.GetSaveValue_inline()->mUnk_1b00 = v1;
-    gSaveData.GetSaveValue_inline()->mUnk_1b02 = v2;
+    second = args->mUnk_04;
+    third = args->mUnk_08;
+    gSaveData.GetSaveValue_inline()->mUnk_1afc = args->mUnk_00;
+    gSaveData.GetSaveValue_inline()->mUnk_1b00 = second;
+    gSaveData.GetSaveValue_inline()->mUnk_1b02 = third;
     return 0;
 }
 
-s32 func_ov002_0211d7d8(void) {
+s32 GetSaveTripleFirstSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mUnk_1afc;
 }
 
-s32 func_ov002_0211d7f8(void) {
+s32 GetSaveTripleSecondSyscall(void) {
     return gSaveData.mBlock->mUnk_1b00[gSaveData.mWordOffset].mUnk_00;
 }
 
-s32 func_ov002_0211d818(void) {
+s32 GetSaveTripleThirdSyscall(void) {
     return (s16) gSaveData.GetSaveValue_inline()->mUnk_1b02;
 }
 
-s32 func_ov002_0211d838(void) {
+s32 GetSavedMapIdSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mMapId;
 }
 
-void func_ov002_0211d854(s32 *a0) {
-    gSaveData.GetMultiQuestState(*a0);
+void GetMultiQuestStateSyscall(s32 *args) {
+    gSaveData.GetMultiQuestState(*args);
 }
 
-void func_ov002_0211d86c(s32 *a0) {
-    gSaveData.func_0205e2c0(*a0);
+void HasMultiQuestFlag80Syscall(s32 *args) {
+    gSaveData.func_0205e2c0(*args);
 }
 
-void func_ov002_0211d884(s32 *a0) {
-    gSaveData.func_0205e234(*a0);
+void HasMultiQuestFlag40Syscall(s32 *args) {
+    gSaveData.func_0205e234(*args);
 }
 
-s32 func_ov002_0211d89c(struct Vec2 *a0) {
-    gSaveData.func_0205e1d8(a0->mX, a0->mY);
+s32 SetMultiQuestFlag80Syscall(struct Vec2 *args) {
+    gSaveData.func_0205e1d8(args->mX, args->mY);
     return 0;
 }
 
-s32 func_ov002_0211d8b8(struct Vec2 *a0) {
-    gSaveData.func_0205e264(a0->mX, a0->mY);
+s32 SetMultiQuestFlag40Syscall(struct Vec2 *args) {
+    gSaveData.func_0205e264(args->mX, args->mY);
     return 0;
 }
 
-void func_ov002_0211d8d4(void) {
+void FindMarkedPartyObjectSyscall(void) {
     gSaveData.func_0205e970();
 }
 
-s32 func_ov002_0211d8e8(void) {
-    gFieldUpper.mIsReturnTimed = 1;
+s32 StartUpperReturnTimerSyscall(void) {
+    gFieldUpper.mIsReturnTimed = TRUE;
     gFieldUpper.mReturnFrames = 0;
     return 0;
 }
 
-s32 func_ov002_0211d904(void) {
-    gFieldUpper.mIsReturnTimed = 0;
+s32 StopUpperReturnTimerSyscall(void) {
+    gFieldUpper.mIsReturnTimed = FALSE;
     gFieldUpper.mReturnFrames = 0;
     return 0;
 }
 
 extern s32 gSoloQuestId;
 
-s32 func_ov002_0211d91c(s32 *a0) {
-    s32 v1;
-    CFieldContext *v2;
+s32 RequestSoloQuestSyscall(s32 *args) {
+    s32 questId;
+    CFieldContext *context;
 
-    v1 = *a0;
-    v2 = gFieldContext;
-    if (v2) {
-        gSoloQuestId = v1;
-        if (v2->mNextSceneId < 0) {
-            v2->mNextSceneId = SCENE_ID_COMMU_WIRELESS;
+    questId = *args;
+    context = gFieldContext;
+    if (context) {
+        gSoloQuestId = questId;
+        if (context->mNextSceneId < 0) {
+            context->mNextSceneId = SCENE_ID_COMMU_WIRELESS;
         }
     }
     return 0;
 }
 
-s32 func_ov002_0211d95c(void) {
+s32 GetScriptByteSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mUnk_1dfe;
 }

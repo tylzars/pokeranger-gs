@@ -5960,7 +5960,7 @@ gMultiPartnerTable kind:bss(size=0x1c) addr:0x020bd4c0
 @4120 kind:bss addr:0x020bd4dc local
 gMultiPlayLevelTable kind:bss(size=0x1c) addr:0x020bd4e8
 data_020bd504 kind:bss(size=0x4) addr:0x020bd504
-data_020bd508 kind:bss(size=0x10) addr:0x020bd508
+gSkyStartParams kind:bss(size=0x10) addr:0x020bd508
 gSkyToFieldIndex kind:bss(size=0x4) addr:0x020bd518
 data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
 @6103 kind:bss addr:0x020bd520 local

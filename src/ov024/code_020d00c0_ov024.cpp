@@ -305,7 +305,7 @@ s32 CPlayerSelectScene::func_v2() {
         case 10:
             if (gScreenFaders.IsFading(0) == 0) {
                 gSaveData.GetSaveValue_inline()->mChapter = 1;
-                data_020bd508.func_ov024_020d077c_inline(0, mUnk_68 * 2 + 1, 0x80, 0x60, 1);
+                gSkyStartParams.func_ov024_020d077c_inline(0, mUnk_68 * 2 + 1, 0x80, 0x60, 1);
                 return SCENE_ID_SKY_GAME;
             }
             break;
