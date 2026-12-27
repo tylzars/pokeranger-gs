@@ -204,7 +204,7 @@ void CFieldPokemon::func_v2(s32 a1) {
 
     v1 = mState;
     if (v1 && mUnk_860_0 == 0 && (mUnk_7e0 != 0) == 0) {
-        v1->func_v1(a1, this);
+        v1->Update(a1, this);
     }
     CFieldActor::func_v2(a1);
     v2 = mPokeParam;
@@ -290,33 +290,33 @@ s32 CFieldPokemon::func_v0(s32 a1, s32 a2) {
 
 s32 CFieldPokemon::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (mState) {
-        mState->func_v3(a1, this);
+        mState->OnTouchPress(a1, this);
     }
     return 1;
 }
 
 s32 CFieldPokemon::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     if (mState) {
-        mState->func_v4(a1, this);
+        mState->OnTouchRelease(a1, this);
     }
     return 0;
 }
 
 void CFieldPokemon::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
     if (mState) {
-        mState->func_v5(a1, this);
+        mState->OnTouchLeave(a1, this);
     }
 }
 
 void CFieldPokemon::func_v0(CFieldActor *a1, s32 a2) {
     if (mState) {
-        mState->func_v6(a1, a2);
+        mState->OnCollision(a1, a2);
     }
 }
 
-extern class Unkov002_020e8ef8 data_ov002_02129248;
+extern class FieldEnemyStateManage gFieldEnemyStateManage;
 
-extern class Unkov002_020e8ef8 data_ov002_02129248;
+extern class FieldEnemyStateManage gFieldEnemyStateManage;
 
 void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7) {
     CFieldPokemon *a0 = this;
@@ -330,7 +330,7 @@ void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Acto
     sp0.mX = a4;
     sp0.mY = a5;
     a0->func_v37(&sp0, 0x10000);
-    data_ov002_02129248.func_ov002_020e8f80(this);
+    gFieldEnemyStateManage.AttachState(this);
 }
 
 void CFieldPokemon::func_v37(struct Vec2 *a1, s32 a2) {
@@ -356,7 +356,7 @@ s32 CFieldPokemon::func_ov002_020f9f84() {
         func_ov002_020fa070(0);
         v1 = a0->mState;
         if (v1) {
-            v1->func_v8();
+            v1->Reset();
         }
         a0->func_v5(1, 0);
         a0->mMover.StartMoveByFrames_inline();
@@ -375,7 +375,7 @@ s32 CFieldPokemon::func_ov002_020f9ff8() {
         func_ov002_020fa070(0);
         v2 = mState;
         if (v2) {
-            v2->func_v8();
+            v2->Reset();
         }
         func_v5(1, 0);
         mMover.StartMoveByFrames_inline();

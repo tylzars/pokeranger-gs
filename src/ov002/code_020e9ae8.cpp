@@ -69,284 +69,285 @@
 #include "ov002/code_020e457c.h"
 #include "ov002/code_020fa5ac.h"
 
-void CFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
-    if (a1->mStateId != 1) {
+void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {
+    if (context->mStateId != 1) {
         return;
     }
-    if ((mUnk_130 & 1) == 0) {
+    if ((mFollowFlags & COMPANION_FLAG_FOLLOWING) == 0) {
         return;
     }
-    if (a2->mPokemonId == 0x6b && gSaveData.GetSaveValue_inline()->mShowsPartner != 0) {
-        if (mUnk_134 < 0x1fa) {
-            mUnk_134 = 0x1fa;
-            a2->func_ov002_020fa110();
+    if (pokemon->mPokemonId == 0x6b && gSaveData.GetSaveValue_inline()->mShowsPartner != 0) {
+        if (mAnimFrames < 0x1fa) {
+            mAnimFrames = 0x1fa;
+            pokemon->func_ov002_020fa110();
         }
-    } else if (mUnk_144 == 0) {
-        mUnk_144 = 1;
+    } else if (mAnimState == PARTNER_ANIM_STATE_IDLE) {
+        mAnimState = PARTNER_ANIM_STATE_REQUESTED;
     }
-    gFieldTouchManage.SetExclusiveTouchable(&a2->mTouchable);
+    gFieldTouchManage.SetExclusiveTouchable(&pokemon->mTouchable);
 }
 
-void CFieldPartnerPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {
-    if (gFieldTouchManage.mUnk_14 != &a2->mTouchable) {
+void CFieldPartnerPokemonState::OnTouchRelease(CFieldContext *context, CFieldPokemon *pokemon) {
+    if (gFieldTouchManage.mUnk_14 != &pokemon->mTouchable) {
         return;
     }
-    gFieldTouchManage.SetExclusiveTouchable(0);
+    gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
-void CFieldPartnerPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
-    if (gFieldTouchManage.mUnk_14 != &a2->mTouchable) {
+void CFieldPartnerPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon *pokemon) {
+    if (gFieldTouchManage.mUnk_14 != &pokemon->mTouchable) {
         return;
     }
-    gFieldTouchManage.SetExclusiveTouchable(0);
+    gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
-void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
-    if (mUnk_14.mLeader->mMoveDirection.mX == 0 && mUnk_14.mLeader->mMoveDirection.mY == 0) {
-        func_ov002_020e9fd8(mUnk_14.mLeader->GetPosition());
+void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
+    if (mFollowTrail.mLeader->mMoveDirection.mX == 0 && mFollowTrail.mLeader->mMoveDirection.mY == 0) {
+        ArrangeAround(mFollowTrail.mLeader->GetPosition());
     }
-    CFieldCompanionState::func_v1(a1, a2);
-    if (a2->func_ov002_020e9be0_inline(4)) {
+    CFieldCompanionState::Update(frameStep, pokemon);
+    if (pokemon->func_ov002_020e9be0_inline(4)) {
         return;
     }
-    if (mUnk_130 & 1) {
-        if (a2->mPokemonId == 107) {
+    if (mFollowFlags & COMPANION_FLAG_FOLLOWING) {
+        if (pokemon->mPokemonId == 107) {
             if (gFieldContext->mStateId == 1) {
-                if (mUnk_134 < 0x1fa) {
-                    mUnk_134 += a1;
-                } else if (a2->mAnimId != 0x80000) {
-                    a2->func_v5(0x80000, 0);
-                } else if (a2->mAnimPlayer.func_ov003_020efebc_inline()) {
-                    a2->func_v5(1, 0);
-                    mUnk_134 = 0;
+                if (mAnimFrames < 0x1fa) {
+                    mAnimFrames += frameStep;
+                } else if (pokemon->mAnimId != 0x80000) {
+                    pokemon->func_v5(0x80000, 0);
+                } else if (pokemon->mAnimPlayer.func_ov003_020efebc_inline()) {
+                    pokemon->func_v5(1, 0);
+                    mAnimFrames = 0;
                 }
             } else {
-                a2->func_v5(1, 0);
-                mUnk_134 = 0;
+                pokemon->func_v5(1, 0);
+                mAnimFrames = 0;
             }
         } else {
-            switch (mUnk_144) {
-                case 0:
+            switch (mAnimState) {
+                case PARTNER_ANIM_STATE_IDLE:
                     break;
-                case 1:
-                    if (a2->mPokeParam->mStartAnim >= 0 && a2->HasAnim(8 << a2->mPokeParam->mStartAnim)) {
-                        a2->func_v5(8 << a2->mPokeParam->mStartAnim, 0);
-                        mUnk_134 = 0;
+                case PARTNER_ANIM_STATE_REQUESTED:
+                    if (pokemon->mPokeParam->mStartAnim >= 0 &&
+                        pokemon->HasAnim(8 << pokemon->mPokeParam->mStartAnim)) {
+                        pokemon->func_v5(8 << pokemon->mPokeParam->mStartAnim, 0);
+                        mAnimFrames = 0;
                     } else {
-                        mUnk_134 = a2->mPokeParam->mStartFrameCount;
+                        mAnimFrames = pokemon->mPokeParam->mStartFrameCount;
                     }
-                    mUnk_144 = 2;
-                case 2:
-                    mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mPokeParam->mStartFrameCount ||
-                        !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
-                          (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
+                    mAnimState = PARTNER_ANIM_STATE_START;
+                case PARTNER_ANIM_STATE_START:
+                    mAnimFrames += frameStep;
+                    if (mAnimFrames <= pokemon->mPokeParam->mStartFrameCount ||
+                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    if (a2->mPokeParam->mMainAnim >= 0 && a2->HasAnim(8 << a2->mPokeParam->mMainAnim)) {
-                        a2->func_v5(8 << a2->mPokeParam->mMainAnim, 0);
-                        mUnk_134 = 0;
+                    if (pokemon->mPokeParam->mMainAnim >= 0 && pokemon->HasAnim(8 << pokemon->mPokeParam->mMainAnim)) {
+                        pokemon->func_v5(8 << pokemon->mPokeParam->mMainAnim, 0);
+                        mAnimFrames = 0;
                     } else {
-                        mUnk_134 = a2->mPokeParam->mMainFrameCount;
+                        mAnimFrames = pokemon->mPokeParam->mMainFrameCount;
                     }
-                    a2->func_ov002_020fa110();
-                    mUnk_144 = 3;
-                case 3:
-                    mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mPokeParam->mMainFrameCount ||
-                        !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
-                          (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
+                    pokemon->func_ov002_020fa110();
+                    mAnimState = PARTNER_ANIM_STATE_MAIN;
+                case PARTNER_ANIM_STATE_MAIN:
+                    mAnimFrames += frameStep;
+                    if (mAnimFrames <= pokemon->mPokeParam->mMainFrameCount ||
+                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    if (a2->mPokeParam->mEndAnim >= 0 && a2->HasAnim(8 << a2->mPokeParam->mEndAnim)) {
-                        a2->func_v5(8 << a2->mPokeParam->mEndAnim, 0);
-                        mUnk_134 = 0;
+                    if (pokemon->mPokeParam->mEndAnim >= 0 && pokemon->HasAnim(8 << pokemon->mPokeParam->mEndAnim)) {
+                        pokemon->func_v5(8 << pokemon->mPokeParam->mEndAnim, 0);
+                        mAnimFrames = 0;
                     } else {
-                        mUnk_134 = a2->mPokeParam->mEndFrameCount;
+                        mAnimFrames = pokemon->mPokeParam->mEndFrameCount;
                     }
-                    mUnk_144 = 4;
-                case 4:
-                    mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mPokeParam->mEndFrameCount ||
-                        !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
-                          (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
+                    mAnimState = PARTNER_ANIM_STATE_END;
+                case PARTNER_ANIM_STATE_END:
+                    mAnimFrames += frameStep;
+                    if (mAnimFrames <= pokemon->mPokeParam->mEndFrameCount ||
+                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    a2->func_v5(1, 0);
-                    mUnk_144 = 0;
+                    pokemon->func_v5(1, 0);
+                    mAnimState = PARTNER_ANIM_STATE_IDLE;
                     break;
             }
         }
     } else {
-        mUnk_134 = 0;
-        mUnk_144 = 0;
+        mAnimFrames = 0;
+        mAnimState = PARTNER_ANIM_STATE_IDLE;
     }
-    if (mUnk_14.mLeader->mMoveDirection.mX == 0 && mUnk_14.mLeader->mMoveDirection.mY == 0) {
-        a2->SetFacingAngle(mUnk_14.mLeader->mFacingAngle);
+    if (mFollowTrail.mLeader->mMoveDirection.mX == 0 && mFollowTrail.mLeader->mMoveDirection.mY == 0) {
+        pokemon->SetFacingAngle(mFollowTrail.mLeader->mFacingAngle);
     }
 }
 
-struct Unkov002_020e9fd8Dir {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    Unkov002_020e9fd8Dir(s32 x, s32 y) : mUnk_00(x), mUnk_04(y) {}
+struct SpotDirection {
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
+    SpotDirection(s32 x, s32 y) : mX(x), mY(y) {}
 };
 
-void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct Vec2 *a1) {
-    static Unkov002_020e9fd8Dir data_ov002_021297d0[8] = {
-        Unkov002_020e9fd8Dir(0x1000, 0x1000),   Unkov002_020e9fd8Dir(0, 0x1000),
-        Unkov002_020e9fd8Dir(-0x1000, 0x1000),  Unkov002_020e9fd8Dir(-0x1000, 0),
-        Unkov002_020e9fd8Dir(-0x1000, -0x1000), Unkov002_020e9fd8Dir(0, -0x1000),
-        Unkov002_020e9fd8Dir(0x1000, -0x1000),  Unkov002_020e9fd8Dir(0x1000, 0),
+void CFieldPartnerPokemonState::ArrangeAround(struct Vec2 *position) {
+    static SpotDirection data_ov002_021297d0[8] = {
+        SpotDirection(0x1000, 0x1000),  SpotDirection(0, 0x1000),        SpotDirection(-0x1000, 0x1000),
+        SpotDirection(-0x1000, 0),      SpotDirection(-0x1000, -0x1000), SpotDirection(0, -0x1000),
+        SpotDirection(0x1000, -0x1000), SpotDirection(0x1000, 0),
     };
-    u32 v10;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    Vec2 sp8;
+    u32 i;
+    s32 directionX;
+    s32 distanceX;
+    s32 offsetX;
+    s32 directionY;
+    s32 distanceY;
+    s32 offsetY;
+    Vec2 spot;
 
-    v10 = 0;
-    mUnk_14.mLeaderOffset.mX = v10;
-    mUnk_14.mLeaderOffset.mY = v10;
-    for (; v10 < 8; v10++) {
-        v12 = data_ov002_021297d0[v10].mUnk_00;
-        v13 = mUnk_138;
-        v14 = FX_Mul(v12, v13);
-        v15 = data_ov002_021297d0[v10].mUnk_04;
-        v16 = mUnk_13c;
-        v17 = FX_Mul(v15, v16);
-        sp8.mX = a1->mX + v14;
-        sp8.mY = a1->mY + v17;
-        if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp8, mUnk_140, 0, 1) == 0) {
-            mUnk_14.mLeaderOffset.mX = v14;
-            mUnk_14.mLeaderOffset.mY = v17;
+    i = 0;
+    mFollowTrail.mLeaderOffset.mX = i;
+    mFollowTrail.mLeaderOffset.mY = i;
+    for (; i < 8; i++) {
+        directionX = data_ov002_021297d0[i].mX;
+        distanceX = mSpotDistanceX;
+        offsetX = FX_Mul(directionX, distanceX);
+        directionY = data_ov002_021297d0[i].mY;
+        distanceY = mSpotDistanceY;
+        offsetY = FX_Mul(directionY, distanceY);
+        spot.mX = position->mX + offsetX;
+        spot.mY = position->mY + offsetY;
+        if (gFieldPartyManage.IsPathBlocked(position, &spot, mCollisionRadius, NULL, 1) == FALSE) {
+            mFollowTrail.mLeaderOffset.mX = offsetX;
+            mFollowTrail.mLeaderOffset.mY = offsetY;
             return;
         }
     }
 }
 
-void CFieldPartnerPokemonState::func_ov002_020ea140() {
-    mUnk_134 = 0;
-    mUnk_144 = 0;
+void CFieldPartnerPokemonState::ResetAnimState() {
+    mAnimFrames = 0;
+    mAnimState = PARTNER_ANIM_STATE_IDLE;
 }
 
 FieldCompanionManage::FieldCompanionManage()
-    : mLeader(0), mMaxFollowers(0), mFollowerCount(0), mUnk_2c(0), mPartnerState(0) {}
+    : mLeader(NULL), mMaxFollowers(0), mFollowerCount(0), mUnk_2c(0), mPartnerState(NULL) {}
 
 FieldCompanionManage::~FieldCompanionManage() {
     ReleaseStates();
 }
 
-void FieldCompanionManage::Init(CFieldPlayer *a1, CFieldCompanionState *a2) {
-    CFieldCompanionState *v1;
-    CFieldCompanionState *v2;
-    CFieldCompanionState *v3;
-    CFieldCompanionState *v4;
+void FieldCompanionManage::Init(CFieldPlayer *leader, CFieldCompanionState *partnerState) {
+    CFieldCompanionState *initState;
+    CFieldCompanionState *offsetState;
+    CFieldCompanionState *trailState;
+    CFieldCompanionState *flagState;
 
-    mLeader = a1;
+    mLeader = leader;
     mMaxFollowers = 8;
     MI_CpuFill8(mFollowers, 0, 0x20);
-    if (!a2) {
+    if (!partnerState) {
         mPartnerState = &mOwnPartnerState;
     } else {
-        mPartnerState = a2;
+        mPartnerState = partnerState;
     }
-    v1 = mPartnerState;
-    v1->func_v0();
-    mPartnerState->mUnk_14.mFollowedActor = a1;
-    mPartnerState->mUnk_14.mLeader = a1;
+    initState = mPartnerState;
+    initState->Init();
+    mPartnerState->mFollowTrail.mFollowedActor = leader;
+    mPartnerState->mFollowTrail.mLeader = leader;
     mPartnerState->mUnk_10 = 0x8000;
-    v2 = mPartnerState;
-    v2->mUnk_08 = -0x14000;
-    v2->mUnk_0c = -0x10000;
-    v3 = mPartnerState;
-    v3->mUnk_14.mLeaderOffset.mX = 0x14000;
-    v3->mUnk_14.mLeaderOffset.mY = -0x6000;
-    v4 = mPartnerState;
-    v4->mUnk_130 = v4->mUnk_130 | 4;
+    offsetState = mPartnerState;
+    offsetState->mFollowOffsetX = -0x14000;
+    offsetState->mFollowOffsetY = -0x10000;
+    trailState = mPartnerState;
+    trailState->mFollowTrail.mLeaderOffset.mX = 0x14000;
+    trailState->mFollowTrail.mLeaderOffset.mY = -0x6000;
+    flagState = mPartnerState;
+    flagState->mFollowFlags = flagState->mFollowFlags | COMPANION_FLAG_PARTNER;
     mFollowerCount = 0;
     mUnk_2c = 0;
 }
 
 void FieldCompanionManage::ReleaseStates() {
-    CFieldPokemonState *v1;
+    CFieldPokemonState *state;
 
-    v1 = mPartnerState;
-    if (v1) {
-        v1->func_v2();
+    state = mPartnerState;
+    if (state) {
+        state->Release();
     }
     ReleaseFollowers();
 }
 
-void FieldCompanionManage::SetPartner(CFieldPokemon *a1) {
-    if (!a1) {
+void FieldCompanionManage::SetPartner(CFieldPokemon *pokemon) {
+    if (!pokemon) {
         return;
     }
-    a1->mState = mPartnerState;
-    a1->mTouchable.mUnk_0c = 0x64;
+    pokemon->mState = mPartnerState;
+    pokemon->mTouchable.mUnk_0c = 0x64;
 }
 
-void FieldCompanionManage::AddFollower(CFieldPokemon *a) {
-    CFieldCompanionState *v1 = AllocState();
-    if (v1 == 0) {
+void FieldCompanionManage::AddFollower(CFieldPokemon *pokemon) {
+    CFieldCompanionState *state = AllocState();
+    if (state == NULL) {
         return;
     }
-    v1->func_v0();
-    a->mState = v1;
-    v1->mUnk_14.mFollowedActor = (CFieldActor *) (mFollowerCount < 2 ? mLeader : (mFollowers + mFollowerCount)[-2]);
-    v1->mUnk_14.mLeader = (CFieldPlayer *) mLeader;
+    state->Init();
+    pokemon->mState = state;
+    state->mFollowTrail.mFollowedActor =
+        (CFieldActor *) (mFollowerCount < 2 ? mLeader : (mFollowers + mFollowerCount)[-2]);
+    state->mFollowTrail.mLeader = (CFieldPlayer *) mLeader;
     switch (mFollowerCount) {
         case 0:
-            v1->mUnk_08 = -0x14000;
-            v1->mUnk_0c = -0x10000;
+            state->mFollowOffsetX = -0x14000;
+            state->mFollowOffsetY = -0x10000;
             break;
         case 1:
-            v1->mUnk_08 = -0x24000;
-            v1->mUnk_0c = 0x10000;
+            state->mFollowOffsetX = -0x24000;
+            state->mFollowOffsetY = 0x10000;
             break;
         default:
-            v1->mUnk_08 = -0x14000;
-            v1->mUnk_0c = 0;
-            v1->mUnk_08 = 0;
-            v1->mUnk_0c = 0;
+            state->mFollowOffsetX = -0x14000;
+            state->mFollowOffsetY = 0;
+            state->mFollowOffsetX = 0;
+            state->mFollowOffsetY = 0;
             break;
     }
-    mFollowers[mFollowerCount] = a;
+    mFollowers[mFollowerCount] = pokemon;
     mFollowerCount++;
-    Unk020031acB v2[8] = {Unk020031acB(0xa000, 0x18000),    Unk020031acB(0xa000, -0x24000),
-                          Unk020031acB(-0x10000, 0x18000),  Unk020031acB(0x24000, 0x18000),
-                          Unk020031acB(-0x1a000, -0x14000), Unk020031acB(0x2e000, -0x14000),
-                          Unk020031acB(-0x20000, 0x4000),   Unk020031acB(0x34000, 0x4000)};
+    Unk020031acB offsets[8] = {Unk020031acB(0xa000, 0x18000),    Unk020031acB(0xa000, -0x24000),
+                               Unk020031acB(-0x10000, 0x18000),  Unk020031acB(0x24000, 0x18000),
+                               Unk020031acB(-0x1a000, -0x14000), Unk020031acB(0x2e000, -0x14000),
+                               Unk020031acB(-0x20000, 0x4000),   Unk020031acB(0x34000, 0x4000)};
     for (u32 i = 1; i < mFollowerCount; i++) {
         mFollowers[i]->mState->mUnk_10 = 0x8000;
-        v1->mUnk_14.mLeaderOffset.mX = v2[i].mX;
-        v1->mUnk_14.mLeaderOffset.mY = v2[i].mY;
+        state->mFollowTrail.mLeaderOffset.mX = offsets[i].mX;
+        state->mFollowTrail.mLeaderOffset.mY = offsets[i].mY;
     }
-    data_ov002_0212981c.mUnk_14 = 0;
+    gFieldPartyManage.mIsArranged = FALSE;
 }
 
 static inline CFieldCompanionState *RemoveFollower_inline(CFieldPokemon *a0) {
     return (CFieldCompanionState *) a0->mState;
 }
 
-void FieldCompanionManage::RemoveFollower(CFieldPokemon *a1) {
-    CFieldPokemon *s = a1;
+void FieldCompanionManage::RemoveFollower(CFieldPokemon *pokemon) {
+    CFieldPokemon *removed = pokemon;
     u32 i;
     for (i = 0; i < mFollowerCount; i++) {
-        if (mFollowers[i] == a1) {
+        if (mFollowers[i] == pokemon) {
             break;
         }
     }
-    CFieldCompanionState *p = RemoveFollower_inline(s);
-    if (p != 0) {
-        p->func_v2();
-        s->mState = 0;
+    CFieldCompanionState *state = RemoveFollower_inline(removed);
+    if (state != NULL) {
+        state->Release();
+        removed->mState = NULL;
     }
     for (s32 j = 0; j < 8; j++) {
-        if (&mStates[j] == p) {
+        if (&mStates[j] == state) {
             FreeState(&mStates[j]);
             break;
         }
@@ -354,65 +355,65 @@ void FieldCompanionManage::RemoveFollower(CFieldPokemon *a1) {
     for (i++; i < mFollowerCount; i++) {
         s32 k = i - 1;
         mFollowers[k] = mFollowers[i];
-        CFieldCompanionState *q = (CFieldCompanionState *) mFollowers[k]->mState;
+        CFieldCompanionState *movedState = (CFieldCompanionState *) mFollowers[k]->mState;
         if (k < 2) {
             if (k == 0) {
-                q->mUnk_08 = -0x14000;
-                q->mUnk_0c = -0x10000;
+                movedState->mFollowOffsetX = -0x14000;
+                movedState->mFollowOffsetY = -0x10000;
             } else {
-                q->mUnk_08 = -0x24000;
-                q->mUnk_0c = 0x10000;
+                movedState->mFollowOffsetX = -0x24000;
+                movedState->mFollowOffsetY = 0x10000;
             }
-            q->mUnk_14.mFollowedActor = (CFieldActor *) mLeader;
+            movedState->mFollowTrail.mFollowedActor = (CFieldActor *) mLeader;
         } else {
-            q->mUnk_14.mFollowedActor = mFollowers[k - 2];
+            movedState->mFollowTrail.mFollowedActor = mFollowers[k - 2];
         }
     }
-    (mFollowers + mFollowerCount)[-1] = 0;
+    (mFollowers + mFollowerCount)[-1] = NULL;
     mFollowerCount--;
 }
 
 void FieldCompanionManage::ReleaseFollowers() {
-    s32 v2;
-    s32 v3;
-    CFieldCompanionState *v4;
+    s32 bit;
+    s32 i;
+    CFieldCompanionState *usedState;
 
-    CFieldCompanionState *v1 = mStates;
-    v2 = 1;
-    v3 = 0;
+    CFieldCompanionState *state = mStates;
+    bit = 1;
+    i = 0;
     do {
-        if ((mUsedStateMask & v2) != 0) {
-            v4 = v1;
-            v4->func_v2();
+        if ((mUsedStateMask & bit) != 0) {
+            usedState = state;
+            usedState->Release();
         }
-        v3++;
-        v2 <<= 1;
-        v1++;
-    } while (v3 < 8);
+        i++;
+        bit <<= 1;
+        state++;
+    } while (i < 8);
     mUsedStateMask = 0;
     mFollowerCount = 0;
 }
 
 CFieldCompanionState *FieldCompanionManage::AllocState() {
-    CFieldCompanionState *v1 = 0;
-    s32 v2;
+    CFieldCompanionState *state = NULL;
+    s32 bit;
     s32 i;
-    for (i = 0, v2 = 1; i < 8; i++, v2 <<= 1) {
-        if (!(mUsedStateMask & v2)) {
-            v1 = &mStates[i];
-            mUsedStateMask |= v2;
+    for (i = 0, bit = 1; i < 8; i++, bit <<= 1) {
+        if (!(mUsedStateMask & bit)) {
+            state = &mStates[i];
+            mUsedStateMask |= bit;
             break;
         }
     }
-    return v1;
+    return state;
 }
 
-s32 FieldCompanionManage::FreeState(CFieldCompanionState *a1) {
-    s32 v2;
+s32 FieldCompanionManage::FreeState(CFieldCompanionState *state) {
+    s32 index;
 
-    v2 = a1 - mStates;
-    if (v2 >= 0 && v2 < 8) {
-        mUsedStateMask &= ~(1 << v2);
+    index = state - mStates;
+    if (index >= 0 && index < 8) {
+        mUsedStateMask &= ~(1 << index);
         return 1;
     }
     return 0;

@@ -14,15 +14,19 @@ struct Unkov002_020ee804;
 
 extern Unk020a1e78 data_ov002_02121764;
 
+// which groups CFieldPartyManage absorbs or releases, as bits
+#define ABSORB_PARTY_POKEMON 1
+#define ABSORB_PARTY_NPCS 2
+#define ABSORB_PARTNER_POKEMON 4
 class CFieldPartyManage : public CActorManage {
 public:
     CFieldPartyManage() {}
-    s32 func_ov002_020ea78c(struct Vec2 *a1);
-    void func_ov002_020ea974();
-    void func_ov002_020eab1c(s32 a1);
-    s32 func_ov002_020eaa3c(s32 a1);
-    void func_ov002_020eab28(struct Vec2 *a1);
-    s32 func_ov002_020eaec8(Vec2 *a1, Vec2 *a2, s32 a3, Vec2 *a4, s32 a5);
+    s32 PlaceAt(struct Vec2 *a1);
+    void UpdateArrangement();
+    void UpdatePartyActorsWrapper(s32 a1);
+    s32 UpdatePartyActors(s32 a1);
+    void ArrangeAround(struct Vec2 *a1);
+    BOOL IsPathBlocked(Vec2 *a1, Vec2 *a2, s32 a3, Vec2 *a4, s32 a5);
     virtual void func_v5(CActor *a1);
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
@@ -38,15 +42,15 @@ public:
     class CFieldPokemon *FindActor(s32 a1) {
         return (class CFieldPokemon *) CActorManage::FindActor(a1);
     }
-    void func_ov002_020eb058(s32 a1, s32 a2);
-    s32 func_ov002_020eb1e8();
+    void SetAbsorbing(s32 a1, s32 a2);
+    BOOL IsAbsorbChangePending();
 
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 14 */ BOOL mIsArranged;
+    /* 18 */ BOOL mIsAbsorbing;
+    /* 1c */ s32 mAbsorbMask;
+    /* 20 */ s32 mPrevPlayerX;
+    /* 24 */ s32 mPrevPlayerY;
+    /* 28 */ BOOL mIsPlaced;
 };
 
 class CFieldPartyNpc;
@@ -56,12 +60,12 @@ public:
     CFieldPartyNpcManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
-    void func_ov002_020eb454(struct Vec2 *a1);
-    s32 func_ov002_020eb56c(struct Vec2 *a1);
-    void func_ov002_020eb798(CFieldPartyNpc *a1);
-    s32 func_ov002_020eb80c(s32 a1);
-    s32 func_ov002_020eb8e0();
-    s32 func_ov002_020eb958();
+    void PlaceAt(struct Vec2 *a1);
+    s32 ArrangeAround(struct Vec2 *a1);
+    void SetFollowTargets(CFieldPartyNpc *a1);
+    s32 SetAbsorbing(s32 a1);
+    BOOL IsAbsorbPending();
+    BOOL IsReleasePending();
 };
 
 class CFieldToCaptureState : public CFieldState {
@@ -88,9 +92,9 @@ extern class CFieldToFreeSkyState gFieldToFreeSkyState;
 extern class CFieldToEventSkyState gFieldToEventSkyState;
 extern class CFieldChapterJumpState gFieldChapterJumpState;
 extern class CFieldRestartState gFieldRestartState;
-extern class CFieldChargeState data_ov002_02129050;
-extern class CFieldTeleportState data_ov002_021290c4;
-extern class CFieldPokePortState data_ov002_02129140;
-extern class CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
-extern class CFieldPartyAbsorbState data_ov002_02129234;
-extern class CFieldToGameOverState data_ov002_02129244;
+extern class CFieldChargeState gFieldChargeState;
+extern class CFieldTeleportState gFieldTeleportState;
+extern class CFieldPokePortState gFieldPokePortState;
+extern class CMultiPlayPartnerAddFieldPartyState gMultiPlayPartnerAddFieldPartyState;
+extern class CFieldPartyAbsorbState gFieldPartyAbsorbState;
+extern class CFieldToGameOverState gFieldToGameOverState;

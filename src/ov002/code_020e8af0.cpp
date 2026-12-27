@@ -42,52 +42,52 @@
 
 CFieldPartyAbsorbState::CFieldPartyAbsorbState() {}
 
-void CFieldPartyAbsorbState::Enter(CFieldContext *param_1) {
-    Unkov026_020df464 *v1;
-    s32 v2;
+void CFieldPartyAbsorbState::Enter(CFieldContext *context) {
+    Unkov026_020df464 *saveBlock;
+    s32 wordOffset;
 
     mUnk_04 = 0;
-    mUnk_0c = 0;
-    param_1->mActiveFlags = 0xcbaff;
+    mStateFrames = 0;
+    context->mActiveFlags = 0xcbaff;
     if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed == 0) {
-        data_ov002_0212981c.func_ov002_020eb058(1, 1);
-        mUnk_08 = 0;
+        gFieldPartyManage.SetAbsorbing(TRUE, ABSORB_PARTY_POKEMON);
+        mIsReleasing = FALSE;
         return;
     }
-    data_ov002_0212981c.func_ov002_020eb058(0, 1);
-    mUnk_08 = 1;
-    v1 = (gSaveData.mBlock);
-    v2 = gSaveData.mWordOffset;
-    v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~0x100;
-    param_1->mActiveFlags = param_1->GetActiveFlags() & ~0x20;
-    param_1->mActiveFlags = param_1->GetActiveFlags() | 0x10;
+    gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
+    mIsReleasing = TRUE;
+    saveBlock = (gSaveData.mBlock);
+    wordOffset = gSaveData.mWordOffset;
+    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] & ~0x100;
+    context->mActiveFlags = context->GetActiveFlags() & ~0x20;
+    context->mActiveFlags = context->GetActiveFlags() | 0x10;
 }
 
-void CFieldPartyAbsorbState::Proc(CFieldContext *param_1, s32 a2) {
-    s32 v1;
-    Unkov026_020df464 *v2;
-    s32 v3;
+void CFieldPartyAbsorbState::Proc(CFieldContext *context, s32 frameStep) {
+    s32 frames;
+    Unkov026_020df464 *saveBlock;
+    s32 wordOffset;
 
-    v1 = mUnk_0c + 1;
-    mUnk_0c = v1;
-    if (v1 == 2) {
-        param_1->mActiveFlags = param_1->GetActiveFlags() | 0x20;
+    frames = mStateFrames + 1;
+    mStateFrames = frames;
+    if (frames == 2) {
+        context->mActiveFlags = context->GetActiveFlags() | 0x20;
     }
-    if (data_ov002_0212981c.func_ov002_020eb1e8() != 0) {
+    if (gFieldPartyManage.IsAbsorbChangePending() != FALSE) {
         return;
     }
-    param_1->mNextStateId = 1;
-    param_1->mNextStateArg = 0;
-    if (mUnk_08 != 0) {
+    context->mNextStateId = 1;
+    context->mNextStateArg = 0;
+    if (mIsReleasing != FALSE) {
         return;
     }
-    v2 = (gSaveData.mBlock);
-    v3 = gSaveData.mWordOffset;
-    v2->mUnk_00[v3] = v2->mUnk_00[v3] | 0x100;
+    saveBlock = (gSaveData.mBlock);
+    wordOffset = gSaveData.mWordOffset;
+    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] | 0x100;
 }
 
 void CFieldPartyAbsorbState::DrawState() {}
 
-void CFieldPartyAbsorbState::Leave(CFieldContext *a1) {}
+void CFieldPartyAbsorbState::Leave(CFieldContext *context) {}
 
-CFieldPartyAbsorbState data_ov002_02129234;
+CFieldPartyAbsorbState gFieldPartyAbsorbState;

@@ -197,8 +197,8 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->func_v5(1, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
-            data_ov002_0212981c.func_ov002_020ea78c(context->GetPlayer(-1)->GetPosition());
-            data_ov002_02129858.func_ov002_020eb454(context->GetPlayer(-1)->GetPosition());
+            gFieldPartyManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
+            gFieldPartyNpcManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
             CActor *partnerPokemon = context->mPartnerPokemon;
             if (partnerPokemon != NULL) {
                 partnerPokemon->SetPosition(context->GetPlayer(-1)->GetPosition());

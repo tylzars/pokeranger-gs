@@ -37,185 +37,186 @@ CActor *CFieldPartyNpcManage::func_v8() {
     new CFieldPartyNpc;
 }
 
-void CFieldPartyNpcManage::func_ov002_020eb454(struct Vec2 *a1) {
-    s32 v1;
-    CFieldPartyNpc *v3;
-    s32 v4;
-    ActorIterator sp0;
+void CFieldPartyNpcManage::PlaceAt(struct Vec2 *position) {
+    s32 hasMember;
+    CFieldPartyNpc *npc;
+    s32 hasNext;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = sp0.mIndex >= 0;
-    if (v1 != 0) {
+    iterator.Init(this);
+    hasMember = iterator.mIndex >= 0;
+    if (hasMember != 0) {
         do {
-            v3 = (CFieldPartyNpc *) sp0.Next();
-            func_ov002_020eb798(v3);
-            v3->SetPosition(a1);
-            v3->SetFacingAngle(0x4000);
-            v3->mUnk_a20 = v3->mUnk_a20 | 4;
-            v4 = sp0.mIndex >= 0;
-        } while (v4 != 0);
+            npc = (CFieldPartyNpc *) iterator.Next();
+            SetFollowTargets(npc);
+            npc->SetPosition(position);
+            npc->SetFacingAngle(0x4000);
+            npc->mUnk_a20 = npc->mUnk_a20 | 4;
+            hasNext = iterator.mIndex >= 0;
+        } while (hasNext != 0);
     }
-    func_ov002_020eb56c(a1);
+    ArrangeAround(position);
 }
 
-void CFieldPartyNpcManage::func_v6(s32 a1) {
-    CFieldContext *v1;
-    CFieldPlayer *v2;
-    s32 v3;
-    s32 v4;
+void CFieldPartyNpcManage::func_v6(s32 frameStep) {
+    CFieldContext *context;
+    CFieldPlayer *player;
+    s32 directionX;
+    s32 directionY;
 
-    v1 = gFieldContext;
-    v2 = v1->GetPlayer(-1);
-    v3 = v2->mMoveDirection.mX;
-    if (v3 == 0) {
-        v4 = v2->mMoveDirection.mY;
-        if (v4 == 0) {
-            func_ov002_020eb56c(v2->GetPosition());
+    context = gFieldContext;
+    player = context->GetPlayer(-1);
+    directionX = player->mMoveDirection.mX;
+    if (directionX == 0) {
+        directionY = player->mMoveDirection.mY;
+        if (directionY == 0) {
+            ArrangeAround(player->GetPosition());
         }
     }
-    CActorManage::func_v6(a1);
+    CActorManage::func_v6(frameStep);
 }
 
-CFieldPartyNpcManage data_ov002_02129858;
+CFieldPartyNpcManage gFieldPartyNpcManage;
 
 static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
     npc->mFollowTrail.mLeaderOffset.mX = x;
     npc->mFollowTrail.mLeaderOffset.mY = y;
 }
-s32 CFieldPartyNpcManage::func_ov002_020eb56c(Vec2 *a1) {
+s32 CFieldPartyNpcManage::ArrangeAround(Vec2 *center) {
     static Unk020031acB offsets[7] = {
         Unk020031acB(-0x10000, -0x11000), Unk020031acB(0x10000, -0x11000), Unk020031acB(-0x10000, 0x11000),
         Unk020031acB(0, -0x16000),        Unk020031acB(0, 0x16000),        Unk020031acB(-0x14000, 0),
         Unk020031acB(0x14000, 0),
     };
-    s32 v10;
-    s32 v13;
-    u32 v14;
-    CFieldPartyNpc *v15;
-    s32 v23;
-    s32 v17;
-    Vec2 *v18;
-    s32 v19;
-    s32 v22;
-    Vec2 sp14;
-    ActorIterator spc;
+    s32 freeMask;
+    s32 hasMember;
+    u32 i;
+    CFieldPartyNpc *npc;
+    s32 bestDistance;
+    s32 bestIndex;
+    Vec2 *position;
+    s32 distance;
+    s32 hasNext;
+    Vec2 spot;
+    ActorIterator iterator;
 
-    v10 = 0;
-    for (v14 = 0; v14 < 7; v14++) {
-        sp14.mX = a1->mX + offsets[v14].mX;
-        sp14.mY = a1->mY + offsets[v14].mY;
-        if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp14, 0x7000, 0, 1) == 0) {
-            v10 = v10 | (1 << v14);
+    freeMask = 0;
+    for (i = 0; i < 7; i++) {
+        spot.mX = center->mX + offsets[i].mX;
+        spot.mY = center->mY + offsets[i].mY;
+        if (gFieldPartyManage.IsPathBlocked(center, &spot, 0x7000, NULL, 1) == FALSE) {
+            freeMask = freeMask | (1 << i);
         }
     }
-    spc.Init(this);
-    v13 = spc.mIndex >= 0;
-    if (v13 == 0) {
-        return v13;
+    iterator.Init(this);
+    hasMember = iterator.mIndex >= 0;
+    if (hasMember == 0) {
+        return hasMember;
     }
     do {
-        v15 = (CFieldPartyNpc *) spc.Next();
-        v14 = 0;
-        v15->mFollowTrail.mLeaderOffset.mX = v14;
-        v15->mFollowTrail.mLeaderOffset.mY = v14;
-        v17 = v14 - 1;
+        npc = (CFieldPartyNpc *) iterator.Next();
+        i = 0;
+        npc->mFollowTrail.mLeaderOffset.mX = i;
+        npc->mFollowTrail.mLeaderOffset.mY = i;
+        bestIndex = i - 1;
         do {
-            if ((v10 & (1 << v14)) != 0) {
-                v18 = v15->GetPosition();
-                v19 = ComputeApproxLength(a1->mX + offsets[v14].mX - v18->mX, a1->mY + offsets[v14].mY - v18->mY);
-                if (v17 < 0 || v19 < v23) {
-                    v23 = v19;
-                    v17 = v14;
+            if ((freeMask & (1 << i)) != 0) {
+                position = npc->GetPosition();
+                distance = ComputeApproxLength(center->mX + offsets[i].mX - position->mX,
+                                               center->mY + offsets[i].mY - position->mY);
+                if (bestIndex < 0 || distance < bestDistance) {
+                    bestDistance = distance;
+                    bestIndex = i;
                 }
             }
-            v14++;
-        } while (v14 < 7);
-        if (v17 >= 0) {
-            v10 = v10 & (~(1 << v17));
-            setOffset020eb56c(v15, offsets[v17].mX, offsets[v17].mY);
+            i++;
+        } while (i < 7);
+        if (bestIndex >= 0) {
+            freeMask = freeMask & (~(1 << bestIndex));
+            setOffset020eb56c(npc, offsets[bestIndex].mX, offsets[bestIndex].mY);
         }
-        v22 = spc.mIndex >= 0;
-    } while (v22 != 0);
-    return v22;
+        hasNext = iterator.mIndex >= 0;
+    } while (hasNext != 0);
+    return hasNext;
 }
 
-void CFieldPartyNpcManage::func_ov002_020eb798(CFieldPartyNpc *a1) {
-    CFieldPlayer *v2;
-    s32 v3;
+void CFieldPartyNpcManage::SetFollowTargets(CFieldPartyNpc *npc) {
+    CFieldPlayer *followTarget;
+    s32 previousIndex;
 
-    v2 = gFieldContext->GetPlayer(-1);
-    a1->mFollowTrail.mLeader = v2;
-    v3 = (u16) a1->mUnk_08 - 1;
-    if (v3 >= 0) {
-        v2 = (CFieldPlayer *) FindActor(gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[v3]);
+    followTarget = gFieldContext->GetPlayer(-1);
+    npc->mFollowTrail.mLeader = followTarget;
+    previousIndex = (u16) npc->mUnk_08 - 1;
+    if (previousIndex >= 0) {
+        followTarget = (CFieldPlayer *) FindActor(gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[previousIndex]);
     }
-    a1->mFollowTrail.mFollowedActor = v2;
-    a1->mFollowTrail.mPointCount = 0;
+    npc->mFollowTrail.mFollowedActor = followTarget;
+    npc->mFollowTrail.mPointCount = 0;
 }
 
-s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
-    s32 v1;
-    CFieldPartyNpc *v3;
-    CActor *v4;
-    s32 v5;
-    ActorIterator sp0;
+s32 CFieldPartyNpcManage::SetAbsorbing(s32 isAbsorbing) {
+    s32 hasMember;
+    CFieldPartyNpc *npc;
+    CActor *leader;
+    s32 hasNext;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = sp0.mIndex >= 0;
-    if (!v1) {
-        return v1;
+    iterator.Init(this);
+    hasMember = iterator.mIndex >= 0;
+    if (!hasMember) {
+        return hasMember;
     }
     do {
-        v3 = (CFieldPartyNpc *) sp0.Next();
-        v3->mUnk_a1c = a1;
-        v3->mUnk_a20 = 0;
-        if (a1 == 0) {
-            v3->Enable();
-            if (!v3->mFollowTrail.mLeader) {
-                func_ov002_020eb798(v3);
+        npc = (CFieldPartyNpc *) iterator.Next();
+        npc->mUnk_a1c = isAbsorbing;
+        npc->mUnk_a20 = 0;
+        if (isAbsorbing == 0) {
+            npc->Enable();
+            if (!npc->mFollowTrail.mLeader) {
+                SetFollowTargets(npc);
             }
-            v4 = v3->mFollowTrail.mLeader;
-            if (v4) {
-                v3->SetPosition(v4->GetPosition());
+            leader = npc->mFollowTrail.mLeader;
+            if (leader) {
+                npc->SetPosition(leader->GetPosition());
             }
         }
-        v5 = sp0.mIndex >= 0;
-    } while (v5);
-    return v5;
+        hasNext = iterator.mIndex >= 0;
+    } while (hasNext);
+    return hasNext;
 }
 
-s32 CFieldPartyNpcManage::func_ov002_020eb8e0() {
-    s32 v1;
-    s32 v3;
-    ActorIterator sp0;
+BOOL CFieldPartyNpcManage::IsAbsorbPending() {
+    s32 hasMember;
+    s32 hasNext;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = sp0.mIndex >= 0;
-    if (v1 != 0) {
+    iterator.Init(this);
+    hasMember = iterator.mIndex >= 0;
+    if (hasMember != 0) {
         do {
-            if ((((CFieldPartyNpc *) sp0.Next())->mUnk_a20 & 2) == 0) {
-                return 1;
+            if ((((CFieldPartyNpc *) iterator.Next())->mUnk_a20 & 2) == 0) {
+                return TRUE;
             }
-            v3 = sp0.mIndex >= 0;
-        } while (v3 != 0);
+            hasNext = iterator.mIndex >= 0;
+        } while (hasNext != 0);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CFieldPartyNpcManage::func_ov002_020eb958() {
-    s32 v1;
-    s32 v3;
-    ActorIterator sp0;
+BOOL CFieldPartyNpcManage::IsReleasePending() {
+    s32 hasMember;
+    s32 hasNext;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = sp0.mIndex >= 0;
-    if (v1 != 0) {
+    iterator.Init(this);
+    hasMember = iterator.mIndex >= 0;
+    if (hasMember != 0) {
         do {
-            if ((((CFieldPartyNpc *) sp0.Next())->mUnk_a20 & 1) == 0) {
-                return 1;
+            if ((((CFieldPartyNpc *) iterator.Next())->mUnk_a20 & 1) == 0) {
+                return TRUE;
             }
-            v3 = sp0.mIndex >= 0;
-        } while (v3 != 0);
+            hasNext = iterator.mIndex >= 0;
+        } while (hasNext != 0);
     }
-    return 0;
+    return FALSE;
 }

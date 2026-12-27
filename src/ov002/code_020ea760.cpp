@@ -77,463 +77,467 @@
 #include "main/code_02040710.h"
 
 CActor *CFieldPartyManage::func_v8() {
-    mUnk_28 = 0;
-    mUnk_14 = 0;
+    mIsPlaced = FALSE;
+    mIsArranged = FALSE;
     return new CFieldPokemon;
 }
 
-s32 CFieldPartyManage::func_ov002_020ea78c(struct Vec2 *a1) {
-    s32 v1;
-    CFieldPokemon *v4;
-    CFieldCompanionState *v5;
-    s32 v6;
-    s32 v7;
-    ActorIterator sp8;
-    Vec2 sp0;
+s32 CFieldPartyManage::PlaceAt(struct Vec2 *position) {
+    s32 hasMember;
+    CFieldPokemon *pokemon;
+    CFieldCompanionState *state;
+    s32 isPartner;
+    s32 hasNext;
+    ActorIterator iterator;
+    Vec2 spot;
 
-    func_ov002_020eab28(a1);
-    mUnk_14 = 1;
-    mUnk_28 = 1;
-    sp8.Init(this);
-    v1 = sp8.mIndex >= 0;
-    if (v1 == 0) {
-        return v1;
+    ArrangeAround(position);
+    mIsArranged = TRUE;
+    mIsPlaced = TRUE;
+    iterator.Init(this);
+    hasMember = iterator.mIndex >= 0;
+    if (hasMember == 0) {
+        return hasMember;
     }
     do {
-        v4 = (CFieldPokemon *) sp8.Next();
-        v5 = (CFieldCompanionState *) v4->mState;
-        v4->func_ov002_020fb074();
-        v4->SetPosition(a1);
-        if (v5) {
-            v5->mUnk_14.mPointCount = 0;
-            v5->mUnk_14.AddPoint(a1);
-            v6 = (v5->mUnk_130 & 4) != 0;
-            if (v6 == 0) {
-                v5->mUnk_130 = v5->mUnk_130 | 8;
-                sp0.mX = a1->mX + v5->mUnk_14.mLeaderOffset.mX;
-                sp0.mY = a1->mY + v5->mUnk_14.mLeaderOffset.mY;
-                v4->StartMoveBySpeed((&sp0), 0x1ccc);
-                v4->func_v5(2, 0);
+        pokemon = (CFieldPokemon *) iterator.Next();
+        state = (CFieldCompanionState *) pokemon->mState;
+        pokemon->func_ov002_020fb074();
+        pokemon->SetPosition(position);
+        if (state) {
+            state->mFollowTrail.mPointCount = 0;
+            state->mFollowTrail.AddPoint(position);
+            isPartner = (state->mFollowFlags & COMPANION_FLAG_PARTNER) != 0;
+            if (isPartner == 0) {
+                state->mFollowFlags = state->mFollowFlags | COMPANION_FLAG_SPREADING;
+                spot.mX = position->mX + state->mFollowTrail.mLeaderOffset.mX;
+                spot.mY = position->mY + state->mFollowTrail.mLeaderOffset.mY;
+                pokemon->StartMoveBySpeed((&spot), 0x1ccc);
+                pokemon->func_v5(2, 0);
             }
         }
-        v7 = sp8.mIndex >= 0;
-    } while (v7 != 0);
-    return v7;
+        hasNext = iterator.mIndex >= 0;
+    } while (hasNext != 0);
+    return hasNext;
 }
 
-CFieldPartyManage data_ov002_0212981c;
+CFieldPartyManage gFieldPartyManage;
 
-const s32 data_ov002_0211fa88[7] = {0x28, 0x38, 0x48, 0x58, 0x68, 0x18, 0x18};
+const s32 gPartySpotRadii[7] = {0x28, 0x38, 0x48, 0x58, 0x68, 0x18, 0x18};
 
-s32 CActorManage::func_ov002_020ea8c0(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldPokemon *v5;
-    s32 v6;
-    ActorIterator sp0;
+s32 CActorManage::FindObjectIdByPokemonId(s32 pokemonId, s32 skipCount) {
+    s32 remaining;
+    s32 objectId;
+    s32 hasMember;
+    CFieldPokemon *pokemon;
+    s32 hasNext;
+    ActorIterator iterator;
 
-    v1 = a2;
-    v2 = -1;
-    sp0.Init(this);
-    v3 = sp0.mIndex >= 0;
-    if (v3 != 0) {
+    remaining = skipCount;
+    objectId = -1;
+    iterator.Init(this);
+    hasMember = iterator.mIndex >= 0;
+    if (hasMember != 0) {
         do {
-            v5 = CFieldPartyManage::Next(&sp0);
-            if (a1 == v5->mPokemonId) {
-                if (v1 <= 0) {
-                    v2 = v5->mUnk_08;
+            pokemon = CFieldPartyManage::Next(&iterator);
+            if (pokemonId == pokemon->mPokemonId) {
+                if (remaining <= 0) {
+                    objectId = pokemon->mUnk_08;
                     break;
                 }
-                v1--;
+                remaining--;
             }
-            v6 = sp0.mIndex >= 0;
-        } while (v6 != 0);
+            hasNext = iterator.mIndex >= 0;
+        } while (hasNext != 0);
     }
-    return v2;
+    return objectId;
 }
 
-void CFieldPartyManage::func_v6(s32 a1) {
-    func_ov002_020ea974();
-    func_ov002_020eaa3c(a1);
+void CFieldPartyManage::func_v6(s32 frameStep) {
+    UpdateArrangement();
+    UpdatePartyActors(frameStep);
 }
 
-void CFieldPartyManage::func_ov002_020ea974() {
-    CFieldContext *v1;
-    Vec2 *v3;
+void CFieldPartyManage::UpdateArrangement() {
+    CFieldContext *context;
+    Vec2 *position;
 
-    v1 = gFieldContext;
-    CFieldPlayer *v2 = v1->GetPlayer(-1);
-    v3 = v2->GetPosition();
-    if (mUnk_28 == 0) {
-        func_ov002_020ea78c(v3);
+    context = gFieldContext;
+    CFieldPlayer *player = context->GetPlayer(-1);
+    position = player->GetPosition();
+    if (mIsPlaced == FALSE) {
+        PlaceAt(position);
     }
-    if (v2->mMoveDirection.mX == 0 && v2->mMoveDirection.mY == 0) {
-        if (mUnk_14 == 0) {
-            func_ov002_020eab28(v3);
-            mUnk_14 = 1;
+    if (player->mMoveDirection.mX == 0 && player->mMoveDirection.mY == 0) {
+        if (mIsArranged == FALSE) {
+            ArrangeAround(position);
+            mIsArranged = TRUE;
         } else {
-            if (v3->mX == mUnk_20) {
+            if (position->mX == mPrevPlayerX) {
             }
-            if (v3->mX != mUnk_20 || v3->mY != mUnk_24) {
-                mUnk_14 = 0;
+            if (position->mX != mPrevPlayerX || position->mY != mPrevPlayerY) {
+                mIsArranged = FALSE;
             }
         }
     } else {
-        mUnk_14 = 0;
+        mIsArranged = FALSE;
     }
-    mUnk_20 = v3->mX;
-    mUnk_24 = v3->mY;
+    mPrevPlayerX = position->mX;
+    mPrevPlayerY = position->mY;
 }
 
-s32 CFieldPartyManage::func_ov002_020eaa3c(s32 a1) {
-    s32 v1;
-    u32 v2;
-    u32 v3;
-    CFieldPokemon *v4;
-    CFieldCompanionState *v5;
-    s32 v6;
-    u32 v7;
+s32 CFieldPartyManage::UpdatePartyActors(s32 frameStep) {
+    s32 actors;
+    u32 capacity;
+    u32 i;
+    CFieldPokemon *pokemon;
+    CFieldCompanionState *state;
+    s32 setsFacing;
+    u32 loopCapacity;
 
-    v1 = (s32) mActors;
-    if (v1 == 0) {
-        return v1;
+    actors = (s32) mActors;
+    if (actors == 0) {
+        return actors;
     }
-    v2 = mCapacity;
-    v3 = 0;
-    if (v3 >= v2) {
-        return v2;
+    capacity = mCapacity;
+    i = 0;
+    if (i >= capacity) {
+        return capacity;
     }
     do {
-        v4 = ((CFieldPokemon **) mActors)[v3];
-        if (v4 && v4->mEnabled != 0) {
-            v5 = (CFieldCompanionState *) v4->mState;
-            v6 = (v5->mUnk_130 & 0x10) != 0;
-            if (v6 != 0) {
-                v5->mUnk_130 = v5->mUnk_130 & ~0x10;
-                v4->SetFacingMode(0, 0);
-                v4->func_v2(a1);
-                v4->SetFacingMode(1, 0);
+        pokemon = ((CFieldPokemon **) mActors)[i];
+        if (pokemon && pokemon->mEnabled != 0) {
+            state = (CFieldCompanionState *) pokemon->mState;
+            setsFacing = (state->mFollowFlags & COMPANION_FLAG_SETS_FACING) != 0;
+            if (setsFacing != 0) {
+                state->mFollowFlags = state->mFollowFlags & ~COMPANION_FLAG_SETS_FACING;
+                pokemon->SetFacingMode(0, NULL);
+                pokemon->func_v2(frameStep);
+                pokemon->SetFacingMode(1, NULL);
             } else {
-                v4->func_v2(a1);
+                pokemon->func_v2(frameStep);
             }
         }
-        v7 = mCapacity;
-        v3++;
-    } while (v3 < v7);
-    return v7;
+        loopCapacity = mCapacity;
+        i++;
+    } while (i < loopCapacity);
+    return loopCapacity;
 }
 
-void CFieldPartyManage::func_ov002_020eab1c(s32 a1) {
-    func_ov002_020eaa3c(a1);
+void CFieldPartyManage::UpdatePartyActorsWrapper(s32 frameStep) {
+    UpdatePartyActors(frameStep);
 }
 
-void CFieldPartyManage::func_ov002_020eab28(struct Vec2 *a1) {
-    s32 s;
-    s32 z;
-    s32 l;
-    s32 r;
+void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
+    s32 spotStep;
+    s32 spotCursor;
+    s32 remaining;
+    s32 radius;
     s32 j;
     s32 k;
-    s32 w;
-    s32 n;
-    u16 a;
-    s32 c = mActorCount;
+    s32 freeCursor;
+    s32 freeCount;
+    u16 angle;
+    s32 memberCount = mActorCount;
 
-    if (c == 0) {
+    if (memberCount == 0) {
         return;
     }
-    n = 0;
+    freeCount = 0;
 
-    struct Vec2 v[56];
-    u8 f[56];
-    u8 d[56];
+    struct Vec2 spots[56];
+    u8 isTaken[56];
+    u8 freeSpots[56];
 
-    MI_CpuFill8(f, 0, sizeof(f));
+    MI_CpuFill8(isTaken, 0, sizeof(isTaken));
     for (u32 i = 0; i < 7; i++) {
-        r = data_ov002_0211fa88[i];
+        radius = gPartySpotRadii[i];
 
         if (i & 1) {
-            a = 0xd000;
+            angle = 0xd000;
         } else {
-            a = 0xc000;
+            angle = 0xc000;
         }
 
         for (j = 0; j < 8; j++) {
             k = (i << 3) + j;
-            s32 y = r * FX_SinCosTable_[(a >> 4) * 2];
-            s32 x = r * FX_SinCosTable_[(a >> 4) * 2 + 1];
+            s32 y = radius * FX_SinCosTable_[(angle >> 4) * 2];
+            s32 x = radius * FX_SinCosTable_[(angle >> 4) * 2 + 1];
 
-            v[k].mX = x;
-            v[k].mY = y;
-            if (f[k] == 0) {
-                f[k] = 0xff;
+            spots[k].mX = x;
+            spots[k].mY = y;
+            if (isTaken[k] == 0) {
+                isTaken[k] = 0xff;
                 if (y >= -0x48000 && y <= 0x48000) {
-                    struct Vec2 p;
-                    struct Vec2 q;
+                    struct Vec2 position;
+                    struct Vec2 hitPosition;
 
-                    s32 g = a1->mY;
-                    s32 h = a1->mX;
+                    s32 centerY = center->mY;
+                    s32 centerX = center->mX;
 
-                    p.mX = h + x;
-                    p.mY = g + y;
-                    if (func_ov002_020eaec8(a1, &p, 0x3000, &q, 1) == 0) {
-                        f[k] = 0;
-                        d[n++] = k;
+                    position.mX = centerX + x;
+                    position.mY = centerY + y;
+                    if (IsPathBlocked(center, &position, 0x3000, &hitPosition, 1) == FALSE) {
+                        isTaken[k] = 0;
+                        freeSpots[freeCount++] = k;
                     } else {
                         for (u32 m = i + 2; m < 7; m++) {
-                            if (r < data_ov002_0211fa88[m]) {
-                                f[m * 8 + j] = 0xff;
+                            if (radius < gPartySpotRadii[m]) {
+                                isTaken[m * 8 + j] = 0xff;
                             }
                         }
                     }
                 }
             }
-            a = a + 0x2000;
+            angle = angle + 0x2000;
         }
-        if (n >= c) {
+        if (freeCount >= memberCount) {
             for (u32 m = (i + 1) * 8; m < 56; m++) {
-                f[m] = 0xff;
+                isTaken[m] = 0xff;
             }
             break;
         }
     }
 
-    s = data_ov002_0211faa4[c - 1].mY;
-    z = data_ov002_0211faa4[c - 1].mX + 0x800;
-    l = n;
-    w = 0;
+    spotStep = gPartySpotSteps[memberCount - 1].mY;
+    spotCursor = gPartySpotSteps[memberCount - 1].mX + 0x800;
+    remaining = freeCount;
+    freeCursor = 0;
 
     ActorIterator it;
 
     it.Init(this);
     while (it.Init_inline()) {
-        CFieldCompanionState *e = (CFieldCompanionState *) (CFieldPartyManage::Next(&it))->mState;
+        CFieldCompanionState *state = (CFieldCompanionState *) (CFieldPartyManage::Next(&it))->mState;
 
-        if (e == NULL) {
+        if (state == NULL) {
             continue;
         }
 
-        BOOL b = FALSE;
+        BOOL isFound = FALSE;
 
-        e->func_ov002_020eab28_inline(0, 0);
-        if (l != 0) {
-            for (; (u32) (z >> 12) < 56; z += s) {
-                s32 m = z >> 12;
+        state->ArrangeAround_inline(0, 0);
+        if (remaining != 0) {
+            for (; (u32) (spotCursor >> 12) < 56; spotCursor += spotStep) {
+                s32 m = spotCursor >> 12;
 
-                if (f[m] == 0) {
-                    b = TRUE;
-                    f[m] = 1;
-                    const struct Vec2 *h = v;
-                    h += m;
-                    s32 y = h->mY;
-                    s32 x = h->mX;
+                if (isTaken[m] == 0) {
+                    isFound = TRUE;
+                    isTaken[m] = 1;
+                    const struct Vec2 *freeSpot = spots;
+                    freeSpot += m;
+                    s32 y = freeSpot->mY;
+                    s32 x = freeSpot->mX;
 
-                    e->func_ov002_020eab28_inline(x, y);
-                    l--;
+                    state->ArrangeAround_inline(x, y);
+                    remaining--;
                     break;
                 }
             }
-            if (!b) {
-                for (s32 i = 0; i < n; i++) {
-                    s32 m = d[i];
+            if (!isFound) {
+                for (s32 i = 0; i < freeCount; i++) {
+                    s32 m = freeSpots[i];
 
-                    if (f[m] == 0) {
-                        f[m] = 1;
-                        const struct Vec2 *h = v;
-                        h += m;
-                        s32 y = h->mY;
-                        s32 x = h->mX;
+                    if (isTaken[m] == 0) {
+                        isTaken[m] = 1;
+                        const struct Vec2 *otherSpot = spots;
+                        otherSpot += m;
+                        s32 y = otherSpot->mY;
+                        s32 x = otherSpot->mX;
 
-                        e->func_ov002_020eab28_inline(x, y);
-                        l--;
+                        state->ArrangeAround_inline(x, y);
+                        remaining--;
                         break;
                     }
                 }
             }
-        } else if (n != 0) {
-            s32 m = d[w];
+        } else if (freeCount != 0) {
+            s32 m = freeSpots[freeCursor];
 
-            w = (w + 1) % n;
-            const struct Vec2 *h = v;
-            h += m;
-            s32 y = h->mY;
-            s32 x = h->mX;
+            freeCursor = (freeCursor + 1) % freeCount;
+            const struct Vec2 *sharedSpot = spots;
+            sharedSpot += m;
+            s32 y = sharedSpot->mY;
+            s32 x = sharedSpot->mX;
 
-            e->func_ov002_020eab28_inline(x, y);
+            state->ArrangeAround_inline(x, y);
         }
     }
 }
 
-s32 CFieldPartyManage::func_ov002_020eaec8(Vec2 *a1, Vec2 *a2, s32 a3, Vec2 *a4, s32 a5) {
-    s32 sx, sy;
-    s32 dx, dy;
-    Vec2 cur = *a1;
+BOOL CFieldPartyManage::IsPathBlocked(Vec2 *start, Vec2 *goal, s32 radius, Vec2 *hitPosition, s32 passCount) {
+    s32 stepX, stepY;
+    s32 distanceX, distanceY;
+    Vec2 current = *start;
     Vec2 next;
     do {
-        dx = a2->mX - cur.mX;
-        dy = a2->mY - cur.mY;
-        s32 i = FX_Atan2Idx(dy, dx) >> 4 << 1;
-        sx = FX_SinCosTable_[i + 1] << 4;
-        sy = FX_SinCosTable_[i] << 4;
-        if (AbsValue(sx) > AbsValue(dx)) {
-            sx = dx;
+        distanceX = goal->mX - current.mX;
+        distanceY = goal->mY - current.mY;
+        s32 i = FX_Atan2Idx(distanceY, distanceX) >> 4 << 1;
+        stepX = FX_SinCosTable_[i + 1] << 4;
+        stepY = FX_SinCosTable_[i] << 4;
+        if (AbsValue(stepX) > AbsValue(distanceX)) {
+            stepX = distanceX;
         }
-        if (AbsValue(sy) > AbsValue(dy)) {
-            sy = dy;
+        if (AbsValue(stepY) > AbsValue(distanceY)) {
+            stepY = distanceY;
         }
-        next.mX = cur.mX + sx;
-        next.mY = cur.mY + sy;
-        s32 hit = 0;
-        CFieldContext *const g = gFieldContext;
-        if (g->mUnk_1df4 != NULL) {
-            if (g->mUnk_1df4->func_ov002_020f88ac(&cur, &next, a3, 0, a4, 0, 0, a5) != 0) {
-                hit = 1;
+        next.mX = current.mX + stepX;
+        next.mY = current.mY + stepY;
+        BOOL isHit = FALSE;
+        CFieldContext *const context = gFieldContext;
+        if (context->mUnk_1df4 != NULL) {
+            if (context->mUnk_1df4->func_ov002_020f88ac(&current, &next, radius, 0, hitPosition, NULL, NULL,
+                                                        passCount) != 0) {
+                isHit = TRUE;
             }
         }
-        if (hit == 1) {
-            return 1;
+        if (isHit == TRUE) {
+            return TRUE;
         }
-        void *o = g->mPlacementData.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
-        if (o != 0) {
-            if (((CMapPlacementDataLayerWallAttribute *) o)->IsSquareBlocked(next, 0, 7) != 0) {
-                return 1;
+        void *wallLayer = context->mPlacementData.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
+        if (wallLayer != NULL) {
+            if (((CMapPlacementDataLayerWallAttribute *) wallLayer)->IsSquareBlocked(next, 0, 7) != 0) {
+                return TRUE;
             }
         }
-        cur.mX = next.mX;
-        cur.mY = next.mY;
-    } while (ComputeApproxLength(dx, dy) > 0x10000);
-    return 0;
+        current.mX = next.mX;
+        current.mY = next.mY;
+    } while (ComputeApproxLength(distanceX, distanceY) > 0x10000);
+    return FALSE;
 }
 
-void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    CFieldPokemon *v4;
-    CFieldCompanionState *v5;
-    CActor *v6;
-    s32 v7;
-    CFieldPokemon *v8;
-    CFieldCompanionState *v9;
-    CActor *v10;
-    ActorIterator sp4;
+void CFieldPartyManage::SetAbsorbing(s32 isAbsorbing, s32 absorbMask) {
+    s32 absorbing;
+    s32 hasMember;
+    CFieldPokemon *pokemon;
+    CFieldCompanionState *state;
+    CActor *leader;
+    s32 hasNext;
+    CFieldPokemon *partner;
+    CFieldCompanionState *partnerState;
+    CActor *partnerLeader;
+    ActorIterator iterator;
 
-    mUnk_18 = a1;
-    v1 = a1;
-    mUnk_1c = a2;
-    if ((a2 & 1) != 0) {
-        sp4.Init(this);
-        v2 = sp4.mIndex >= 0;
-        if (v2 != 0) {
+    mIsAbsorbing = isAbsorbing;
+    absorbing = isAbsorbing;
+    mAbsorbMask = absorbMask;
+    if ((absorbMask & ABSORB_PARTY_POKEMON) != 0) {
+        iterator.Init(this);
+        hasMember = iterator.mIndex >= 0;
+        if (hasMember != 0) {
             do {
-                v4 = CFieldPartyManage::Next(&sp4);
-                v5 = (CFieldCompanionState *) v4->mState;
-                if (v5) {
-                    v5->mUnk_12c = mUnk_18;
-                    v5->mUnk_130 = 0;
-                    if (mUnk_18 == 0) {
-                        v5->mUnk_14.mPointCount = 0;
-                        v4->Enable();
-                        v6 = v5->mUnk_14.mLeader;
-                        v4->SetPosition(v6->GetPosition());
-                        v4->func_ov002_020fb074();
+                pokemon = CFieldPartyManage::Next(&iterator);
+                state = (CFieldCompanionState *) pokemon->mState;
+                if (state) {
+                    state->mIsAbsorbing = mIsAbsorbing;
+                    state->mFollowFlags = 0;
+                    if (mIsAbsorbing == FALSE) {
+                        state->mFollowTrail.mPointCount = 0;
+                        pokemon->Enable();
+                        leader = state->mFollowTrail.mLeader;
+                        pokemon->SetPosition(leader->GetPosition());
+                        pokemon->func_ov002_020fb074();
                     }
                 }
-                v7 = sp4.mIndex >= 0;
-            } while (v7 != 0);
+                hasNext = iterator.mIndex >= 0;
+            } while (hasNext != 0);
         }
-        if (mUnk_18 == 0) {
-            mUnk_14 = 0;
+        if (mIsAbsorbing == FALSE) {
+            mIsArranged = FALSE;
         }
     }
-    if ((a2 & 2) != 0) {
-        data_ov002_02129858.func_ov002_020eb80c(v1);
+    if ((absorbMask & ABSORB_PARTY_NPCS) != 0) {
+        gFieldPartyNpcManage.SetAbsorbing(absorbing);
     }
-    if ((a2 & 4) == 0) {
+    if ((absorbMask & ABSORB_PARTNER_POKEMON) == 0) {
         return;
     }
-    v8 = gFieldContext->mPartnerPokemon;
-    v9 = (CFieldCompanionState *) v8->mState;
-    if (!v9) {
+    partner = gFieldContext->mPartnerPokemon;
+    partnerState = (CFieldCompanionState *) partner->mState;
+    if (!partnerState) {
         return;
     }
-    v9->mUnk_12c = mUnk_18;
-    v9->mUnk_130 = 0;
-    if (mUnk_18 != 0) {
+    partnerState->mIsAbsorbing = mIsAbsorbing;
+    partnerState->mFollowFlags = 0;
+    if (mIsAbsorbing != FALSE) {
         return;
     }
-    v8->Enable();
-    v10 = v9->mUnk_14.mLeader;
-    v8->SetPosition(v10->GetPosition());
+    partner->Enable();
+    partnerLeader = partnerState->mFollowTrail.mLeader;
+    partner->SetPosition(partnerLeader->GetPosition());
 }
 
-s32 CFieldPartyManage::func_ov002_020eb1e8() {
-    s32 v1;
-    s32 v2;
-    CFieldCompanionState *v4;
-    s32 v5;
-    CFieldCompanionState *v6;
-    s32 v7;
-    CFieldCompanionState *v9;
-    s32 v10;
-    CFieldCompanionState *v11;
-    ActorIterator sp8;
-    ActorIterator sp0;
+BOOL CFieldPartyManage::IsAbsorbChangePending() {
+    s32 mask;
+    s32 hasMember;
+    CFieldCompanionState *state;
+    s32 hasNext;
+    CFieldCompanionState *partnerState;
+    s32 hasReleaseMember;
+    CFieldCompanionState *releaseState;
+    s32 hasNextReleaseMember;
+    CFieldCompanionState *releasePartnerState;
+    ActorIterator iterator;
+    ActorIterator releaseIterator;
 
-    v1 = mUnk_1c;
-    if (v1 == 0) {
-        return 0;
+    mask = mAbsorbMask;
+    if (mask == 0) {
+        return FALSE;
     }
-    if (mUnk_18 == 1) {
-        if ((v1 & 1) != 0) {
-            sp8.Init(this);
-            v2 = sp8.mIndex >= 0;
-            if (v2 != 0) {
+    if (mIsAbsorbing == TRUE) {
+        if ((mask & ABSORB_PARTY_POKEMON) != 0) {
+            iterator.Init(this);
+            hasMember = iterator.mIndex >= 0;
+            if (hasMember != 0) {
                 do {
-                    v4 = (CFieldCompanionState *) (CFieldPartyManage::Next(&sp8))->mState;
-                    if (v4 && (v4->mUnk_130 & 2) == 0) {
-                        return 1;
+                    state = (CFieldCompanionState *) (CFieldPartyManage::Next(&iterator))->mState;
+                    if (state && (state->mFollowFlags & COMPANION_FLAG_ABSORBED) == 0) {
+                        return TRUE;
                     }
-                    v5 = sp8.mIndex >= 0;
-                } while (v5 != 0);
+                    hasNext = iterator.mIndex >= 0;
+                } while (hasNext != 0);
             }
         }
-        if ((mUnk_1c & 2) != 0 && data_ov002_02129858.func_ov002_020eb8e0() == 1) {
-            return 1;
+        if ((mAbsorbMask & ABSORB_PARTY_NPCS) != 0 && gFieldPartyNpcManage.IsAbsorbPending() == TRUE) {
+            return TRUE;
         }
-        if ((mUnk_1c & 4) != 0 && (v6 = (CFieldCompanionState *) gFieldContext->mPartnerPokemon->mState) &&
-            (v6->mUnk_130 & 2) == 0) {
-            return 1;
+        if ((mAbsorbMask & ABSORB_PARTNER_POKEMON) != 0 &&
+            (partnerState = (CFieldCompanionState *) gFieldContext->mPartnerPokemon->mState) &&
+            (partnerState->mFollowFlags & COMPANION_FLAG_ABSORBED) == 0) {
+            return TRUE;
         }
     } else {
-        if ((v1 & 1) != 0) {
-            sp0.Init(this);
-            v7 = sp0.mIndex >= 0;
-            if (v7 != 0) {
+        if ((mask & ABSORB_PARTY_POKEMON) != 0) {
+            releaseIterator.Init(this);
+            hasReleaseMember = releaseIterator.mIndex >= 0;
+            if (hasReleaseMember != 0) {
                 do {
-                    v9 = (CFieldCompanionState *) (CFieldPartyManage::Next(&sp0))->mState;
-                    if (v9 && (v9->mUnk_130 & 1) == 0) {
-                        return 1;
+                    releaseState = (CFieldCompanionState *) (CFieldPartyManage::Next(&releaseIterator))->mState;
+                    if (releaseState && (releaseState->mFollowFlags & COMPANION_FLAG_FOLLOWING) == 0) {
+                        return TRUE;
                     }
-                    v10 = sp0.mIndex >= 0;
-                } while (v10 != 0);
+                    hasNextReleaseMember = releaseIterator.mIndex >= 0;
+                } while (hasNextReleaseMember != 0);
             }
         }
-        if ((mUnk_1c & 2) != 0 && gFieldContext->mStateId != 7 && data_ov002_02129858.func_ov002_020eb958() == 1) {
-            return 1;
+        if ((mAbsorbMask & ABSORB_PARTY_NPCS) != 0 && gFieldContext->mStateId != 7 &&
+            gFieldPartyNpcManage.IsReleasePending() == TRUE) {
+            return TRUE;
         }
-        if ((mUnk_1c & 4) != 0 && (v11 = (CFieldCompanionState *) gFieldContext->mPartnerPokemon->mState) &&
-            (v11->mUnk_130 & 1) == 0) {
-            return 1;
+        if ((mAbsorbMask & ABSORB_PARTNER_POKEMON) != 0 &&
+            (releasePartnerState = (CFieldCompanionState *) gFieldContext->mPartnerPokemon->mState) &&
+            (releasePartnerState->mFollowFlags & COMPANION_FLAG_FOLLOWING) == 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void CFieldPartyManage::func_v5(CActor *a1) {
-    gFieldContext->FreePartySlot(a1);
-    CActorManage::func_v5(a1);
+void CFieldPartyManage::func_v5(CActor *actor) {
+    gFieldContext->FreePartySlot(actor);
+    CActorManage::func_v5(actor);
 }
 
-const struct Vec2 data_ov002_0211faa4[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},
-                                            {0x0, 0x1999}, {0x0, 0x1555},    {0x0, 0x1249}};
+const struct Vec2 gPartySpotSteps[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},
+                                        {0x0, 0x1999}, {0x0, 0x1555},    {0x0, 0x1249}};

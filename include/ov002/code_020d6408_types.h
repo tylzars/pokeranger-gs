@@ -719,9 +719,9 @@ struct ActorDataAsyncLoad {
     /* 40 */ class CActorDataManage *mDataManage;
 };
 
-extern class CFieldPartyManage data_ov002_0212981c;
+extern class CFieldPartyManage gFieldPartyManage;
 
-extern class CFieldPartyNpcManage data_ov002_02129858;
+extern class CFieldPartyNpcManage gFieldPartyNpcManage;
 
 struct FieldManageCapacities {
     /* 00 */ s32 mCapacities[12];

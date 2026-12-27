@@ -40,21 +40,21 @@
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408_types.h"
 
-Unkov002_020e8ef8::Unkov002_020e8ef8() : mUnk_00(0) {}
+FieldEnemyStateManage::FieldEnemyStateManage() : mUsedStateMask(0) {}
 
-void func_ov002_020e8f30(struct Unkov002_020e8ef8 *a0) {
-    s32 v2;
+void ReleaseEnemyStates(struct FieldEnemyStateManage *manage) {
+    s32 i;
 
-    CFieldEnemyPokemonState *v1 = a0->mUnk_04;
-    v2 = 0;
+    CFieldEnemyPokemonState *state = manage->mStates;
+    i = 0;
     do {
-        if ((a0->mUnk_00 & (1 << v2)) != 0) {
-            v1->func_v2();
+        if ((manage->mUsedStateMask & (1 << i)) != 0) {
+            state->Release();
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x20);
-    a0->mUnk_00 = 0;
+        i++;
+        state++;
+    } while (i < 0x20);
+    manage->mUsedStateMask = 0;
 }
 
-Unkov002_020e8ef8 data_ov002_02129248;
+FieldEnemyStateManage gFieldEnemyStateManage;

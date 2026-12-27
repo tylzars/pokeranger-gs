@@ -63,97 +63,97 @@
 #include "ov002/code_020e8a64.h"
 #include "main/code_02010000.h"
 
-CFieldTeleportState data_ov002_021290c4;
+CFieldTeleportState gFieldTeleportState;
 
-struct UnkS16x3 *func_ov002_020e4224(s32 a0) {
-    struct UnkS16x3 *v1 = 0;
+struct UnkS16x3 *FindTeleportDestination(s32 areaKey) {
+    struct UnkS16x3 *destination = NULL;
 
-    if (gSaveData.mBlock->mUnk_32[gSaveData.mWordOffset].mUnk_00 >= 0x2a && a0 == 0x21) {
-        v1 = &data_ov002_02121444[9];
+    if (gSaveData.mBlock->mUnk_32[gSaveData.mWordOffset].mUnk_00 >= 0x2a && areaKey == 0x21) {
+        destination = &gTeleportDestinations[9];
     } else {
         for (u32 i = 0; i < 0xa; i++) {
-            if (a0 == data_ov002_02121444[i].mUnk_00) {
-                v1 = &data_ov002_02121444[i];
+            if (areaKey == gTeleportDestinations[i].mUnk_00) {
+                destination = &gTeleportDestinations[i];
                 break;
             }
         }
     }
-    return v1;
+    return destination;
 }
 
 CFieldTeleportState::CFieldTeleportState() {}
 
-struct UnkS16x3 data_ov002_02121444[10] = {{5, 0x19, 0},     {0xb, 0x45, 1},  {0xf, 0x64, 2},  {0x11, 0x73, 1},
-                                           {0x17, 0xb2, 1},  {0x1a, 0xec, 1}, {0x1e, 0xfb, 1}, {0x1f, 0x11f, 0},
-                                           {0x21, 0x156, 1}, {0x21, 0x152, 0}};
+struct UnkS16x3 gTeleportDestinations[10] = {{5, 0x19, 0},     {0xb, 0x45, 1},  {0xf, 0x64, 2},  {0x11, 0x73, 1},
+                                             {0x17, 0xb2, 1},  {0x1a, 0xec, 1}, {0x1e, 0xfb, 1}, {0x1f, 0x11f, 0},
+                                             {0x21, 0x156, 1}, {0x21, 0x152, 0}};
 
-void CFieldTeleportState::Enter(CFieldContext *a1) {
-    CFieldPokemon *v1;
-    struct UnkS16x3 *v2;
+void CFieldTeleportState::Enter(CFieldContext *context) {
+    CFieldPokemon *touchedPokemon;
+    struct UnkS16x3 *destination;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
-    mUnk_08 = 0;
-    MessageWindow *d = &gMessageWindow;
-    a1->mActiveFlags = 0xcbaff;
-    v1 = (CFieldPokemon *) a1->mNextStateArg;
-    mUnk_58 = v1;
-    v1->func_ov002_020f7764(0x7fca, -1);
-    d->SetMessageParam(0, ((CFieldPokemon *) a1->mNextStateArg)->mPokeParam->mBrowserNumber);
-    if ((u16) (a1->mMapKind + 0xfffe) <= 1) {
-        v2 = func_ov002_020e4224(((u8 *) gFieldMapDataManage.GetRow(a1->mMapId))[1]);
-        if (v2 != 0) {
-            mUnk_5c = v2->mUnk_02;
-            mUnk_60 = v2->mUnk_04;
+    mRemovesPokemon = FALSE;
+    MessageWindow *messageWindow = &gMessageWindow;
+    context->mActiveFlags = 0xcbaff;
+    touchedPokemon = (CFieldPokemon *) context->mNextStateArg;
+    mPokemon = touchedPokemon;
+    touchedPokemon->func_ov002_020f7764(0x7fca, -1);
+    messageWindow->SetMessageParam(0, ((CFieldPokemon *) context->mNextStateArg)->mPokeParam->mBrowserNumber);
+    if ((u16) (context->mMapKind + 0xfffe) <= 1) {
+        destination = FindTeleportDestination(((u8 *) gFieldMapDataManage.GetRow(context->mMapId))[1]);
+        if (destination != NULL) {
+            mDestMapId = destination->mUnk_02;
+            mDestStartPoint = destination->mUnk_04;
         } else {
-            mUnk_5c = -1;
-            mUnk_60 = 0;
+            mDestMapId = -1;
+            mDestStartPoint = 0;
         }
     } else {
-        mUnk_5c = -1;
-        mUnk_60 = 0;
+        mDestMapId = -1;
+        mDestStartPoint = 0;
     }
-    if (mUnk_5c >= 0) {
-        d->StartMessage(0x100010e, 0x16, 0, 1, 0, 1, 1, 0);
-        mUnk_04 = 1;
+    if (mDestMapId >= 0) {
+        messageWindow->StartMessage(0x100010e, 0x16, 0, 1, 0, 1, 1, 0);
+        mState = 1;
     } else {
-        d->StartMessage(0x100010e, 0x11, 0, 1, 0, 1, 1, 0);
-        mUnk_04 = 0;
+        messageWindow->StartMessage(0x100010e, 0x11, 0, 1, 0, 1, 1, 0);
+        mState = 0;
     }
-    gSaveData.SetSceneArg(0, (s16) mUnk_58->mPokemonId);
+    gSaveData.SetSceneArg(0, (s16) mPokemon->mPokemonId);
     gSaveData.SetSceneArg(1, 0);
-    a1->mUpper->mUsesFade = TRUE;
-    a1->mUpper->ChangeScreen(3, 0, 1, 0);
-    a1->GetPlayer(-1)->func_v35();
-    mUnk_6c = 0;
+    context->mUpper->mUsesFade = TRUE;
+    context->mUpper->ChangeScreen(3, 0, 1, 0);
+    context->GetPlayer(-1)->func_v35();
+    mFreesEffectTexture = FALSE;
 }
 
-void CFieldTeleportState::Leave(CFieldContext *a1) {
-    if (mUnk_58 && mUnk_08 != 0) {
-        ActorData *v3 = mUnk_58->mData;
-        a1->GetCompanions(-1)->RemoveFollower(mUnk_58);
-        gSaveData.RemovePartyPokemon(mUnk_58->mUnk_08);
-        CActorManage *manage = &data_ov002_0212981c;
-        manage->func_v5(mUnk_58);
-        a1->mPartyDataManage.DeleteData(v3);
+void CFieldTeleportState::Leave(CFieldContext *context) {
+    if (mPokemon && mRemovesPokemon != FALSE) {
+        ActorData *actorData = mPokemon->mData;
+        context->GetCompanions(-1)->RemoveFollower(mPokemon);
+        gSaveData.RemovePartyPokemon(mPokemon->mUnk_08);
+        CActorManage *manage = &gFieldPartyManage;
+        manage->func_v5(mPokemon);
+        context->mPartyDataManage.DeleteData(actorData);
     }
-    mUnk_58 = 0;
+    mPokemon = NULL;
     gFieldEventActorManage.RemoveAllActors();
-    a1->mStateDataManage.DeleteAllData();
-    if (mUnk_6c != 0) {
+    context->mStateDataManage.DeleteAllData();
+    if (mFreesEffectTexture != FALSE) {
         gEnvEffectManage.FreeEffectTexture(0x7e);
-        mUnk_6c = 0;
+        mFreesEffectTexture = FALSE;
     }
-    a1->mUpper->ChangeScreen(1, 0, 1, 0);
+    context->mUpper->ChangeScreen(1, 0, 1, 0);
 }
 
 static inline void func_ov002_020e457c_inline(s32 a) {
     if (gSaveData.GetSaveValue_inline()->mShowsPartner) {
-        data_ov002_0212981c.func_ov002_020eb058(a, 7);
+        gFieldPartyManage.SetAbsorbing(a, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
     } else {
-        data_ov002_0212981c.func_ov002_020eb058(a, 3);
+        gFieldPartyManage.SetAbsorbing(a, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS);
     }
 }
 
@@ -176,7 +176,7 @@ static inline s32 func_ov002_020e457c_inline4(s32 a) {
 }
 
 static inline BOOL func_ov002_020e457c_inline5(CFieldActor *a) {
-    return a->mAnimPlayer.mCommandPos == 0;
+    return a->mAnimPlayer.mCommandPos == NULL;
 }
 
 static inline BOOL func_ov002_020e457c_inline6(CFieldActor *a) {
@@ -194,301 +194,301 @@ static inline void func_ov002_020e457c_inline8(ScreenFaders *a, s32 b, s32 c, s3
     }
 }
 
-void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
-    MessageWindow *p = &gMessageWindow;
-    ScreenFaders *q = &gScreenFaders;
+void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
+    MessageWindow *messageWindow = &gMessageWindow;
+    ScreenFaders *screenFaders = &gScreenFaders;
 
-    switch (mUnk_04) {
+    switch (mState) {
         case 0:
-            if (p->IsMessageActive() != 0) {
+            if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
-            p->CloseMessageWindow();
-            mUnk_04 = 21;
-            mUnk_58->mDrawImp.ClearOutline();
+            messageWindow->CloseMessageWindow();
+            mState = 21;
+            mPokemon->mDrawImp.ClearOutline();
             break;
         case 1:
-            if (p->IsMessageActive() != 0) {
+            if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
-            if (p->UpdateChoice() != 0) {
+            if (messageWindow->UpdateChoice() != 0) {
                 return;
             }
-            if (p->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                mUnk_04 = 2;
+            if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
+                mState = 2;
             } else {
-                mUnk_04 = 21;
+                mState = 21;
             }
-            p->CloseMessageWindow();
-            mUnk_58->mDrawImp.ClearOutline();
+            messageWindow->CloseMessageWindow();
+            mPokemon->mDrawImp.ClearOutline();
             break;
         case 2:
             func_ov002_020e457c_inline(1);
             gEnvEffectManage.SetupEffectTexture(0x7e, 1);
-            func_ov002_020f6224(&mUnk_0c);
-            if (mUnk_0c.func_ov002_020f6258(&a->mStateDataManage, mUnk_58->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0) !=
-                0) {
-                mUnk_04 = 3;
+            func_ov002_020f6224(&mActorDataLoader);
+            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b, 5, 0,
+                                                     0, 0, 0, 0, 0) != 0) {
+                mState = 3;
             }
             gSoundManager.LoadGroup(0x152);
-            a->GetPlayer(-1)->SetFacingAngle(0x4000);
+            context->GetPlayer(-1)->SetFacingAngle(0x4000);
             break;
         case 3:
-            if (mUnk_0c.func_ov002_020f62f8() == 0) {
+            if (mActorDataLoader.func_ov002_020f62f8() == 0) {
                 return;
             }
-            mUnk_50 = mUnk_0c.mData;
-            mUnk_04 = 4;
+            mActorData = mActorDataLoader.mData;
+            mState = 4;
             break;
         case 4:
-            mUnk_54 = gFieldEventActorManage.AddActor(NULL, 1);
-            mUnk_54->SetPosition(a->GetPlayer(-1)->GetPosition());
-            mUnk_54->mHeightMotion.mBaseHeight = mUnk_58->mHeightMotion.mBaseHeight + mUnk_58->mHeightMotion.mOffset;
-            mUnk_54->SetData(mUnk_50, 0);
-            mUnk_54->func_v5(1, 0);
-            mUnk_54->SetFacingAngle(0x6000);
-            mUnk_54->SetFacingMode(1, 0);
-            func_ov002_020e457c_inline2(mUnk_54, mUnk_58->mUnk_7cc);
-            func_ov002_020e457c_inline7(mUnk_54, mUnk_58->mUnk_7c4);
-            mUnk_04 = 5;
+            mActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mActor->SetPosition(context->GetPlayer(-1)->GetPosition());
+            mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
+            mActor->SetData(mActorData, NULL);
+            mActor->func_v5(1, 0);
+            mActor->SetFacingAngle(0x6000);
+            mActor->SetFacingMode(1, NULL);
+            func_ov002_020e457c_inline2(mActor, mPokemon->mUnk_7cc);
+            func_ov002_020e457c_inline7(mActor, mPokemon->mUnk_7c4);
+            mState = 5;
             break;
         case 5: {
-            struct Vec2 w;
-            struct Vec2 *v;
+            struct Vec2 goal;
+            struct Vec2 *playerPosition;
             s32 y;
             s32 x;
 
-            if (data_ov002_0212981c.func_ov002_020eb1e8() != 0) {
+            if (gFieldPartyManage.IsAbsorbChangePending() != FALSE) {
                 return;
             }
-            v = a->GetPlayer(-1)->GetPosition();
-            y = v->mY + 0x10000;
-            x = v->mX + 0x18000;
-            w.mY = y;
-            w.mX = x;
-            mUnk_54->SetFacingAngle(0x6000);
-            mUnk_68 = 0;
-            if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                w = *a->GetPlayer(-1)->GetPosition();
-                w.mX -= 0x18000;
-                w.mY += 0x10000;
-                mUnk_54->SetFacingAngle(0x2000);
-                mUnk_68 = 1;
-                if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                    w = *a->GetPlayer(-1)->GetPosition();
-                    w.mX += 0x18000;
-                    w.mY -= 0x10000;
-                    mUnk_54->SetFacingAngle(0x6000);
-                    mUnk_68 = 2;
-                    if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                        w = *a->GetPlayer(-1)->GetPosition();
-                        w.mX -= 0x18000;
-                        w.mY -= 0x10000;
-                        mUnk_54->SetFacingAngle(0x2000);
-                        mUnk_68 = 3;
-                        if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                            w = *a->GetPlayer(-1)->GetPosition();
-                            w.mX += 0x18000;
-                            w.mY += 0x10000;
-                            mUnk_54->SetFacingAngle(0x6000);
-                            mUnk_68 = 0;
+            playerPosition = context->GetPlayer(-1)->GetPosition();
+            y = playerPosition->mY + 0x10000;
+            x = playerPosition->mX + 0x18000;
+            goal.mY = y;
+            goal.mX = x;
+            mActor->SetFacingAngle(0x6000);
+            mSideIndex = 0;
+            if (func_ov002_020e457c_inline3(context, &goal) != 0) {
+                goal = *context->GetPlayer(-1)->GetPosition();
+                goal.mX -= 0x18000;
+                goal.mY += 0x10000;
+                mActor->SetFacingAngle(0x2000);
+                mSideIndex = 1;
+                if (func_ov002_020e457c_inline3(context, &goal) != 0) {
+                    goal = *context->GetPlayer(-1)->GetPosition();
+                    goal.mX += 0x18000;
+                    goal.mY -= 0x10000;
+                    mActor->SetFacingAngle(0x6000);
+                    mSideIndex = 2;
+                    if (func_ov002_020e457c_inline3(context, &goal) != 0) {
+                        goal = *context->GetPlayer(-1)->GetPosition();
+                        goal.mX -= 0x18000;
+                        goal.mY -= 0x10000;
+                        mActor->SetFacingAngle(0x2000);
+                        mSideIndex = 3;
+                        if (func_ov002_020e457c_inline3(context, &goal) != 0) {
+                            goal = *context->GetPlayer(-1)->GetPosition();
+                            goal.mX += 0x18000;
+                            goal.mY += 0x10000;
+                            mActor->SetFacingAngle(0x6000);
+                            mSideIndex = 0;
                         }
                     }
                 }
             }
-            mUnk_54->Enable();
-            mUnk_54->StartMoveBySpeed(&w, 0x2000);
-            mUnk_04 = 6;
+            mActor->Enable();
+            mActor->StartMoveBySpeed(&goal, 0x2000);
+            mState = 6;
             break;
         }
         case 6:
-            if (mUnk_54->IsMoving() != 0) {
+            if (mActor->IsMoving() != 0) {
                 return;
             }
-            if ((mUnk_68 & 1) != 0) {
-                mUnk_54->SetFacingAngle(0x2000);
+            if ((mSideIndex & 1) != 0) {
+                mActor->SetFacingAngle(0x2000);
             } else {
-                mUnk_54->SetFacingAngle(0x6000);
+                mActor->SetFacingAngle(0x6000);
             }
             if (func_ov002_020e457c_inline4(gEnvEffectManage.LoadEffectTextureAsync(0x7e)) != 1) {
                 return;
             }
-            mUnk_54->func_v5(8, 0);
-            mUnk_04 = 7;
+            mActor->func_v5(8, 0);
+            mState = 7;
             break;
         case 7:
-            if (!func_ov002_020e457c_inline5(mUnk_54) && mUnk_54->mAnimPlayer.mLooped == FALSE) {
+            if (!func_ov002_020e457c_inline5(mActor) && mActor->mAnimPlayer.mLooped == FALSE) {
                 return;
             }
-            mUnk_54->func_v5(0x10, 0);
-            mUnk_58->func_ov002_020fa110();
-            mUnk_64 = 0;
-            mUnk_04 = 8;
+            mActor->func_v5(0x10, 0);
+            mPokemon->func_ov002_020fa110();
+            mWaitFrames = 0;
+            mState = 8;
             break;
         case 8:
-            if (mUnk_64++ > 60) {
-                mUnk_04 = 9;
+            if (mWaitFrames++ > 60) {
+                mState = 9;
             }
             break;
         case 9:
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, a->GetPlayer(-1)->GetPosition()->mX >> 12,
-                                                a->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, context->GetPlayer(-1)->GetPosition()->mX >> 12,
+                                                context->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            mUnk_64 = 0;
-            mUnk_04 = 10;
+            mWaitFrames = 0;
+            mState = 10;
             break;
         case 10:
-            if (mUnk_64++ > 60) {
-                mUnk_04 = 11;
+            if (mWaitFrames++ > 60) {
+                mState = 11;
             }
             break;
         case 11:
-            a->mUpper->mUsesFade = FALSE;
-            func_ov002_020e457c_inline8(q, 0, 0x2d, 2);
-            func_ov002_020e457c_inline8(q, 1, 0x2d, 2);
-            mUnk_04 = 12;
+            context->mUpper->mUsesFade = FALSE;
+            func_ov002_020e457c_inline8(screenFaders, 0, 0x2d, 2);
+            func_ov002_020e457c_inline8(screenFaders, 1, 0x2d, 2);
+            mState = 12;
             break;
         case 12:
-            if (q->IsFading(0) != 0) {
+            if (screenFaders->IsFading(0) != 0) {
                 return;
             }
-            if (q->IsFading(1) != 0) {
+            if (screenFaders->IsFading(1) != 0) {
                 return;
             }
             gEnvEffectManage.StopEffect(0x7e, 0);
-            mUnk_04 = 13;
+            mState = 13;
             break;
         case 13: {
-            struct Vec2 w;
-            struct Vec2 *v;
+            struct Vec2 startPosition;
+            struct Vec2 *playerPosition;
             s32 y;
             s32 x;
 
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(0, "FieldTeleportState.cpp", 0x1f3, __FUNCTION__);
             gFieldEventActorManage.RemoveAllActors();
-            a->mStateDataManage.DeleteAllData();
-            a->JumpToStartPoint(mUnk_5c, mUnk_60, 0);
-            mUnk_50 = a->mStateDataManage.FindOrLoadData(mUnk_58->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0);
-            mUnk_54 = gFieldEventActorManage.AddActor(NULL, 1);
-            mUnk_54->mHeightMotion.mBaseHeight = mUnk_58->mHeightMotion.mBaseHeight + mUnk_58->mHeightMotion.mOffset;
-            mUnk_54->SetData(mUnk_50, 0);
-            mUnk_54->func_v5(0x10, 0);
-            mUnk_54->SetFacingMode(1, 0);
-            func_ov002_020e457c_inline2(mUnk_54, mUnk_58->mUnk_7cc);
-            func_ov002_020e457c_inline7(mUnk_54, mUnk_58->mUnk_7c4);
-            v = a->GetPlayer(-1)->GetPosition();
-            y = v->mY + 0x10000;
-            x = v->mX + 0x18000;
-            w.mY = y;
-            w.mX = x;
-            mUnk_54->SetFacingAngle(0x6000);
-            mUnk_68 = 0;
-            if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                w = *a->GetPlayer(-1)->GetPosition();
-                w.mX -= 0x18000;
-                w.mY += 0x10000;
-                mUnk_54->SetFacingAngle(0x2000);
-                mUnk_68 = 1;
-                if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                    w = *a->GetPlayer(-1)->GetPosition();
-                    w.mX += 0x18000;
-                    w.mY -= 0x10000;
-                    mUnk_54->SetFacingAngle(0x6000);
-                    mUnk_68 = 2;
-                    if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                        w = *a->GetPlayer(-1)->GetPosition();
-                        w.mX -= 0x18000;
-                        w.mY -= 0x10000;
-                        mUnk_54->SetFacingAngle(0x2000);
-                        mUnk_68 = 3;
-                        if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                            w = *a->GetPlayer(-1)->GetPosition();
-                            w.mX += 0x18000;
-                            w.mY += 0x10000;
-                            mUnk_54->SetFacingAngle(0x6000);
-                            mUnk_68 = 0;
+            context->mStateDataManage.DeleteAllData();
+            context->JumpToStartPoint(mDestMapId, mDestStartPoint, NULL);
+            mActorData = context->mStateDataManage.FindOrLoadData(mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0);
+            mActor = gFieldEventActorManage.AddActor(NULL, 1);
+            mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
+            mActor->SetData(mActorData, NULL);
+            mActor->func_v5(0x10, 0);
+            mActor->SetFacingMode(1, NULL);
+            func_ov002_020e457c_inline2(mActor, mPokemon->mUnk_7cc);
+            func_ov002_020e457c_inline7(mActor, mPokemon->mUnk_7c4);
+            playerPosition = context->GetPlayer(-1)->GetPosition();
+            y = playerPosition->mY + 0x10000;
+            x = playerPosition->mX + 0x18000;
+            startPosition.mY = y;
+            startPosition.mX = x;
+            mActor->SetFacingAngle(0x6000);
+            mSideIndex = 0;
+            if (func_ov002_020e457c_inline3(context, &startPosition) != 0) {
+                startPosition = *context->GetPlayer(-1)->GetPosition();
+                startPosition.mX -= 0x18000;
+                startPosition.mY += 0x10000;
+                mActor->SetFacingAngle(0x2000);
+                mSideIndex = 1;
+                if (func_ov002_020e457c_inline3(context, &startPosition) != 0) {
+                    startPosition = *context->GetPlayer(-1)->GetPosition();
+                    startPosition.mX += 0x18000;
+                    startPosition.mY -= 0x10000;
+                    mActor->SetFacingAngle(0x6000);
+                    mSideIndex = 2;
+                    if (func_ov002_020e457c_inline3(context, &startPosition) != 0) {
+                        startPosition = *context->GetPlayer(-1)->GetPosition();
+                        startPosition.mX -= 0x18000;
+                        startPosition.mY -= 0x10000;
+                        mActor->SetFacingAngle(0x2000);
+                        mSideIndex = 3;
+                        if (func_ov002_020e457c_inline3(context, &startPosition) != 0) {
+                            startPosition = *context->GetPlayer(-1)->GetPosition();
+                            startPosition.mX += 0x18000;
+                            startPosition.mY += 0x10000;
+                            mActor->SetFacingAngle(0x6000);
+                            mSideIndex = 0;
                         }
                     }
                 }
             }
-            mUnk_54->SetPosition(&w);
-            mUnk_54->Enable();
+            mActor->SetPosition(&startPosition);
+            mActor->Enable();
             if (gEnvEffectManage.IsEffectTextureLoaded(0x7e) == 0) {
                 gEnvEffectManage.SetupEffectTexture(0x7e, 0);
-                mUnk_6c = 1;
+                mFreesEffectTexture = TRUE;
             }
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, a->GetPlayer(-1)->GetPosition()->mX >> 12,
-                                                a->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, context->GetPlayer(-1)->GetPosition()->mX >> 12,
+                                                context->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             gSoundManager.LoadGroup(0x152);
             gBinaryFileLoadManage->SetAsync(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);
-            mUnk_64 = 0;
-            mUnk_04 = 14;
+            mWaitFrames = 0;
+            mState = 14;
             break;
         }
         case 14:
-            if (mUnk_64++ <= 30) {
+            if (mWaitFrames++ <= 30) {
                 return;
             }
             gSoundManager.StartSeqArc(0x77);
-            q->StartFadeIn(1, 0x3c, 2);
-            q->StartFadeIn(0, 0x3c, 2);
-            mUnk_04 = 15;
+            screenFaders->StartFadeIn(1, 0x3c, 2);
+            screenFaders->StartFadeIn(0, 0x3c, 2);
+            mState = 15;
             break;
         case 15:
-            if (q->IsFading(0) != 0) {
+            if (screenFaders->IsFading(0) != 0) {
                 return;
             }
             gEnvEffectManage.StopEffect(0x7e, 0);
-            a->mUpper->mUsesFade = TRUE;
-            mUnk_64 = 0;
-            mUnk_04 = 16;
+            context->mUpper->mUsesFade = TRUE;
+            mWaitFrames = 0;
+            mState = 16;
             break;
         case 16:
-            if (mUnk_64++ <= 60) {
+            if (mWaitFrames++ <= 60) {
                 return;
             }
-            if (mUnk_54->HasAnim(0x20) != 0) {
-                mUnk_54->func_v5(0x20, 0);
-                mUnk_04 = 17;
+            if (mActor->HasAnim(0x20) != 0) {
+                mActor->func_v5(0x20, 0);
+                mState = 17;
             } else {
-                mUnk_54->func_v5(1, 0);
-                mUnk_04 = 18;
+                mActor->func_v5(1, 0);
+                mState = 18;
             }
             break;
         case 17:
-            if (!func_ov002_020e457c_inline5(mUnk_54)) {
+            if (!func_ov002_020e457c_inline5(mActor)) {
                 return;
             }
-            mUnk_54->func_v5(1, 0);
-            mUnk_04 = 18;
+            mActor->func_v5(1, 0);
+            mState = 18;
             break;
         case 18:
             gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
-            mUnk_04 = 19;
+            mState = 19;
             break;
         case 19:
-            if (p->IsMessageActive() != 0) {
+            if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
-            p->CloseMessageWindow();
-            mUnk_54->func_v22(a->mCamera.mCenter);
-            mUnk_58->func_ov002_020fa110();
-            mUnk_04 = 20;
+            messageWindow->CloseMessageWindow();
+            mActor->func_v22(context->mCamera.mCenter);
+            mPokemon->func_ov002_020fa110();
+            mState = 20;
             break;
         case 20:
-            if (func_ov002_020e457c_inline6(mUnk_54)) {
+            if (func_ov002_020e457c_inline6(mActor)) {
                 return;
             }
-            mUnk_08 = 1;
+            mRemovesPokemon = TRUE;
             func_ov002_020e457c_inline(0);
-            mUnk_04 = 21;
+            mState = 21;
             break;
         case 21:
-            a->mNextStateId = 1;
-            a->mNextStateArg = 0;
+            context->mNextStateId = 1;
+            context->mNextStateArg = 0;
             break;
     }
 }

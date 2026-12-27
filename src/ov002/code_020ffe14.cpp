@@ -296,7 +296,7 @@ s32 CFieldPlayer::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mStateId == 1 && a1->mNextStateId == 0) {
         if (mRideKind < 0) {
             if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden && a1->mMapKind != 6 && a1->mMapKind != 5 &&
-                a1->mMapKind != 11 && data_ov002_0212981c.mActorCount != 0) {
+                a1->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
                 switch (mUnk_7f4) {
                     case 0:
                     case 1:

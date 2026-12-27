@@ -370,7 +370,7 @@ CActor *func_ov002_0211eb58(u32 a0) {
                     }
                     break;
                 case 6:
-                    v1 = data_ov002_02129858.FindActor(a0);
+                    v1 = gFieldPartyNpcManage.FindActor(a0);
                     break;
                 case 0:
                 case 4:

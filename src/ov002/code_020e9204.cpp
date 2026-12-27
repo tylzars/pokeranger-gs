@@ -60,268 +60,275 @@
 #include "ov002/code_0211192c.h"
 #include "ov002/code_020ee594.h"
 
-void CFieldCompanionState::func_v0() {
-    mUnk_04 = mUnk_04 | 1;
+void CFieldCompanionState::Init() {
+    mStateFlags = mStateFlags | POKEMON_STATE_FLAG_ACTIVE;
 }
 
-void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
-    if (!(mUnk_04 & 1)) {
+void CFieldCompanionState::Update(s32 frameStep, CFieldPokemon *pokemon) {
+    if (!(mStateFlags & POKEMON_STATE_FLAG_ACTIVE)) {
         return;
     }
-    mUnk_130 &= ~3;
-    if (mUnk_12c == 1) {
-        Vec2 *v2 = a2->GetPosition();
-        Vec2 *v3 = mUnk_14.GetActorPosition(mUnk_14.mLeader);
-        s32 v4 = a1 * 3;
-        s32 v5 = v2->mX - v3->mX;
-        s32 v6 = v2->mY - v3->mY;
+    mFollowFlags &= ~(COMPANION_FLAG_FOLLOWING | COMPANION_FLAG_ABSORBED);
+    if (mIsAbsorbing == TRUE) {
+        Vec2 *position = pokemon->GetPosition();
+        Vec2 *goal = mFollowTrail.GetActorPosition(mFollowTrail.mLeader);
+        s32 reach = frameStep * 3;
+        s32 distanceX = position->mX - goal->mX;
+        s32 distanceY = position->mY - goal->mY;
 
-        if ((u32) AbsValue(v5) < v4 << 0xc && (u32) AbsValue(v6) < v4 << 0xc) {
-            a2->Disable();
-            mUnk_130 |= 2;
+        if ((u32) AbsValue(distanceX) < reach << 0xc && (u32) AbsValue(distanceY) < reach << 0xc) {
+            pokemon->Disable();
+            mFollowFlags |= COMPANION_FLAG_ABSORBED;
         } else {
-            a2->StartMoveBySpeed(v3, 0x3000);
+            pokemon->StartMoveBySpeed(goal, 0x3000);
         }
-        mUnk_130 &= ~8;
+        mFollowFlags &= ~COMPANION_FLAG_SPREADING;
         return;
     }
-    if (mUnk_130 & 8) {
-        if (a2->IsMoving()) {
+    if (mFollowFlags & COMPANION_FLAG_SPREADING) {
+        if (pokemon->IsMoving()) {
             return;
         }
-        func_ov002_020e986c(a2, 1);
-        mUnk_130 &= ~8;
+        SetFollowAnim(pokemon, 1);
+        mFollowFlags &= ~COMPANION_FLAG_SPREADING;
         return;
     }
-    if (!mUnk_14.IsLeaderMoving()) {
-        if (mUnk_14.MoveTowardLeader(a2, 0x1ccc) == TRUE) {
-            struct PokeParam *v8;
-            s32 v7;
+    if (!mFollowTrail.IsLeaderMoving()) {
+        if (mFollowTrail.MoveTowardLeader(pokemon, 0x1ccc) == TRUE) {
+            struct PokeParam *pokemonParam;
+            s32 animId;
 
-            v7 = a2->mAnimId;
-            v8 = a2->mPokeParam;
+            animId = pokemon->mAnimId;
+            pokemonParam = pokemon->mPokeParam;
 
-            if (v7 != 0x80000 && (v8->mStartAnim < 0 || 8 << v8->mStartAnim != v7) &&
-                (v8->mMainAnim < 0 || 8 << v8->mMainAnim != v7) && (v8->mEndAnim < 0 || 8 << v8->mEndAnim != v7)) {
-                func_ov002_020e986c(a2, 1);
+            if (animId != 0x80000 && (pokemonParam->mStartAnim < 0 || 8 << pokemonParam->mStartAnim != animId) &&
+                (pokemonParam->mMainAnim < 0 || 8 << pokemonParam->mMainAnim != animId) &&
+                (pokemonParam->mEndAnim < 0 || 8 << pokemonParam->mEndAnim != animId)) {
+                SetFollowAnim(pokemon, 1);
             }
-            Vec2 *v9 = a2->GetPosition();
-            Vec2 *v10 = mUnk_14.GetActorPosition(mUnk_14.mLeader);
-            s32 v11 = FX_Atan2Idx(v10->mY - v9->mY, v10->mX - v9->mX);
+            Vec2 *currentPosition = pokemon->GetPosition();
+            Vec2 *leaderPosition = mFollowTrail.GetActorPosition(mFollowTrail.mLeader);
+            s32 angle = FX_Atan2Idx(leaderPosition->mY - currentPosition->mY, leaderPosition->mX - currentPosition->mX);
 
-            if (!a2->mIsPartner) {
-                a2->SetFacingAngle(v11);
+            if (!pokemon->mIsPartner) {
+                pokemon->SetFacingAngle(angle);
             }
-            mUnk_130 |= 1;
+            mFollowFlags |= COMPANION_FLAG_FOLLOWING;
             return;
         }
-        func_ov002_020e986c(a2, 2);
+        SetFollowAnim(pokemon, 2);
         return;
     }
-    if (mUnk_14.mLeader == mUnk_14.mFollowedActor) {
-        func_ov002_020e946c(a2, a1);
+    if (mFollowTrail.mLeader == mFollowTrail.mFollowedActor) {
+        FollowLeader(pokemon, frameStep);
     } else {
-        func_ov002_020e96cc(a2, a1);
+        FollowPokemonAhead(pokemon, frameStep);
     }
 }
 
-void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
-    s32 v4;
-    Vec2 *v3;
-    CFieldActor *v5;
-    s32 v13;
-    s32 v15;
+void CFieldCompanionState::FollowLeader(CFieldPokemon *pokemon, s32 frameStep) {
+    s32 offsetLength;
+    Vec2 *followedPosition;
+    CFieldActor *followedActor;
+    s32 keepsGap;
+    s32 playerSpeed;
 
-    v3 = mUnk_14.GetActorPosition(mUnk_14.mFollowedActor);
-    mUnk_14.AddPoint(v3);
-    v4 = ComputeApproxLength(mUnk_08, mUnk_0c);
-    if (ComputeApproxLength(v3->mX - a1->mMover.mPosition.mX, v3->mY - a1->mMover.mPosition.mY) > v4) {
-        v5 = mUnk_14.mFollowedActor;
-        Vec2 dir = v5->mMoveDirection;
-        Vec2 sp10;
-        s32 x = FX_Mul(mUnk_08, dir.mX) - FX_Mul(mUnk_0c, dir.mY);
-        s32 y = FX_Mul(mUnk_0c, dir.mX) + FX_Mul(mUnk_08, dir.mY);
-        sp10.mX = v3->mX + x;
-        sp10.mY = v3->mY + y;
-        v13 = 1;
-        if (data_ov002_0212981c.func_ov002_020eaec8((Vec2 *) &a1->mMover.mPosition.mX, &sp10, 0x7000, 0, v13) == 0 &&
-            data_ov002_0212981c.func_ov002_020eaec8(v3, &sp10, 0x7000, 0, v13) == 0) {
-            mUnk_14.mPointCount = 0;
-            mUnk_14.AddPoint(&sp10);
-            mUnk_14.AddPoint(v3);
-            v13 = 0;
+    followedPosition = mFollowTrail.GetActorPosition(mFollowTrail.mFollowedActor);
+    mFollowTrail.AddPoint(followedPosition);
+    offsetLength = ComputeApproxLength(mFollowOffsetX, mFollowOffsetY);
+    if (ComputeApproxLength(followedPosition->mX - pokemon->mMover.mPosition.mX,
+                            followedPosition->mY - pokemon->mMover.mPosition.mY) > offsetLength) {
+        followedActor = mFollowTrail.mFollowedActor;
+        Vec2 dir = followedActor->mMoveDirection;
+        Vec2 goal;
+        s32 x = FX_Mul(mFollowOffsetX, dir.mX) - FX_Mul(mFollowOffsetY, dir.mY);
+        s32 y = FX_Mul(mFollowOffsetY, dir.mX) + FX_Mul(mFollowOffsetX, dir.mY);
+        goal.mX = followedPosition->mX + x;
+        goal.mY = followedPosition->mY + y;
+        keepsGap = 1;
+        if (gFieldPartyManage.IsPathBlocked((Vec2 *) &pokemon->mMover.mPosition.mX, &goal, 0x7000, NULL, keepsGap) ==
+                FALSE &&
+            gFieldPartyManage.IsPathBlocked(followedPosition, &goal, 0x7000, NULL, keepsGap) == FALSE) {
+            mFollowTrail.mPointCount = 0;
+            mFollowTrail.AddPoint(&goal);
+            mFollowTrail.AddPoint(followedPosition);
+            keepsGap = 0;
         }
-        v15 = gFieldContext->GetPlayer(-1)->mUnk_7f8;
-        if (v15 == 0) {
-            v15 = 0x1ccc;
+        playerSpeed = gFieldContext->GetPlayer(-1)->mUnk_7f8;
+        if (playerSpeed == 0) {
+            playerSpeed = 0x1ccc;
         }
-        mUnk_14.ComputeNextPosition(&a1->mMover.mPosition, v3, &sp10, v4, (v15 + 0x800) * a2, v13);
-        s32 dx = (sp10.mX >> 0xc) - (a1->mMover.mPosition.mX >> 0xc);
-        s32 dy = (sp10.mY >> 0xc) - (a1->mMover.mPosition.mY >> 0xc);
+        mFollowTrail.ComputeNextPosition(&pokemon->mMover.mPosition, followedPosition, &goal, offsetLength,
+                                         (playerSpeed + 0x800) * frameStep, keepsGap);
+        s32 dx = (goal.mX >> 0xc) - (pokemon->mMover.mPosition.mX >> 0xc);
+        s32 dy = (goal.mY >> 0xc) - (pokemon->mMover.mPosition.mY >> 0xc);
         if (dx != 0 || dy != 0) {
-            const Vec2 &to = sp10;
+            const Vec2 &to = goal;
             s32 y = to.mY;
             s32 x = to.mX;
-            a1->mMover.mMoveKind = MOVER_KIND_INSTANT;
-            a1->mMover.mGoal.mX = x;
-            a1->mMover.mGoal.mY = y;
-            func_ov002_020e986c(a1, 2);
-            func_ov002_020e98a4(a1, &a1->mMover.mPosition, &sp10);
+            pokemon->mMover.mMoveKind = MOVER_KIND_INSTANT;
+            pokemon->mMover.mGoal.mX = x;
+            pokemon->mMover.mGoal.mY = y;
+            SetFollowAnim(pokemon, 2);
+            UpdateFacing(pokemon, &pokemon->mMover.mPosition, &goal);
             return;
         }
-        func_ov002_020e986c(a1, 1);
+        SetFollowAnim(pokemon, 1);
         return;
     }
-    func_ov002_020e986c(a1, 1);
+    SetFollowAnim(pokemon, 1);
 }
 
-void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
-    s32 v2;
-    Vec2 *v3;
-    CFieldContext *v4;
-    s32 v5;
-    Vec2 *v6;
-    s32 v7;
-    s32 v8;
-    Vec2 spc;
+void CFieldCompanionState::FollowPokemonAhead(CFieldPokemon *pokemon, s32 frameStep) {
+    s32 distance;
+    Vec2 *leaderPosition;
+    CFieldContext *context;
+    s32 playerSpeed;
+    Vec2 *goalPointer;
+    s32 goalY;
+    s32 goalX;
+    Vec2 goal;
 
-    Vec2 *v1 __attribute__((aligned(4))) = mUnk_14.GetActorPosition(mUnk_14.mFollowedActor);
-    mUnk_14.AddPoint(v1);
-    v2 = ComputeApproxLength(v1->mX - a1->mMover.mPosition.mX, v1->mY - a1->mMover.mPosition.mY);
-    if (a1->mAnimId == 1) {
-        v3 = mUnk_14.GetActorPosition(mUnk_14.mLeader);
-        if (ComputeApproxLength(v3->mX - a1->mMover.mPosition.mX, v3->mY - a1->mMover.mPosition.mY) < v2) {
-            func_ov002_020e986c(a1, 1);
+    Vec2 *followedPosition __attribute__((aligned(4))) = mFollowTrail.GetActorPosition(mFollowTrail.mFollowedActor);
+    mFollowTrail.AddPoint(followedPosition);
+    distance = ComputeApproxLength(followedPosition->mX - pokemon->mMover.mPosition.mX,
+                                   followedPosition->mY - pokemon->mMover.mPosition.mY);
+    if (pokemon->mAnimId == 1) {
+        leaderPosition = mFollowTrail.GetActorPosition(mFollowTrail.mLeader);
+        if (ComputeApproxLength(leaderPosition->mX - pokemon->mMover.mPosition.mX,
+                                leaderPosition->mY - pokemon->mMover.mPosition.mY) < distance) {
+            SetFollowAnim(pokemon, 1);
             return;
         }
     }
-    if (v2 > 0x1c000) {
-        v4 = gFieldContext;
-        v5 = v4->GetPlayer(-1)->mUnk_7f8;
-        v6 = &spc;
-        if (v5 == 0) {
-            v5 = 0x1ccc;
+    if (distance > 0x1c000) {
+        context = gFieldContext;
+        playerSpeed = context->GetPlayer(-1)->mUnk_7f8;
+        goalPointer = &goal;
+        if (playerSpeed == 0) {
+            playerSpeed = 0x1ccc;
         }
-        mUnk_14.ComputeNextPosition(&a1->mMover.mPosition, v1, v6, 0x1c000, (v5 + 0x800) * a2, TRUE);
-        s32 dy = (spc.mY >> 0xc) - (a1->mMover.mPosition.mY >> 0xc);
-        s32 dx = (spc.mX >> 0xc) - (a1->mMover.mPosition.mX >> 0xc);
+        mFollowTrail.ComputeNextPosition(&pokemon->mMover.mPosition, followedPosition, goalPointer, 0x1c000,
+                                         (playerSpeed + 0x800) * frameStep, TRUE);
+        s32 dy = (goal.mY >> 0xc) - (pokemon->mMover.mPosition.mY >> 0xc);
+        s32 dx = (goal.mX >> 0xc) - (pokemon->mMover.mPosition.mX >> 0xc);
         if (dx != 0 || dy != 0) {
-            v7 = spc.mY;
-            v8 = spc.mX;
-            a1->mMover.mMoveKind = MOVER_KIND_INSTANT;
-            a1->mMover.mGoal.mX = v8;
-            a1->mMover.mGoal.mY = v7;
-            func_ov002_020e986c(a1, 2);
-            func_ov002_020e98a4(a1, &a1->mMover.mPosition, &spc);
+            goalY = goal.mY;
+            goalX = goal.mX;
+            pokemon->mMover.mMoveKind = MOVER_KIND_INSTANT;
+            pokemon->mMover.mGoal.mX = goalX;
+            pokemon->mMover.mGoal.mY = goalY;
+            SetFollowAnim(pokemon, 2);
+            UpdateFacing(pokemon, &pokemon->mMover.mPosition, &goal);
             return;
         }
-        func_ov002_020e986c(a1, 1);
+        SetFollowAnim(pokemon, 1);
         return;
     }
-    func_ov002_020e986c(a1, 1);
+    SetFollowAnim(pokemon, 1);
 }
 
-void CFieldCompanionState::func_ov002_020e986c(CFieldPokemon *a1, s32 a2) {
-    s32 v1;
+void CFieldCompanionState::SetFollowAnim(CFieldPokemon *pokemon, s32 animKind) {
+    s32 isAnimLocked;
 
-    v1 = (a1->mUnk_7dc & 4) != 0;
-    if (v1 != 0) {
+    isAnimLocked = (pokemon->mUnk_7dc & 4) != 0;
+    if (isAnimLocked != 0) {
         return;
     }
-    a1->func_v5(a2, 0);
+    pokemon->func_v5(animKind, 0);
 }
 
-void CFieldCompanionState::func_ov002_020e98a4(CFieldPokemon *a1, Vec2 *a2, Vec2 *a3) {
-    s32 dx = a3->mX - a2->mX;
-    s32 dy = a3->mY - a2->mY;
-    mUnk_130 |= 0x10;
-    u16 h = (a1->mFacingAngle & ~0x3fff) + 0x2000;
-    s32 ang = FX_Atan2Idx(dy, dx);
-    s32 d = AbsValue(ang - h);
-    if (d > 0x8000) {
-        d = 0x10000 - d;
+void CFieldCompanionState::UpdateFacing(CFieldPokemon *pokemon, Vec2 *start, Vec2 *destination) {
+    s32 dx = destination->mX - start->mX;
+    s32 dy = destination->mY - start->mY;
+    mFollowFlags |= COMPANION_FLAG_SETS_FACING;
+    u16 quarterAngle = (pokemon->mFacingAngle & ~0x3fff) + 0x2000;
+    s32 angle = FX_Atan2Idx(dy, dx);
+    s32 difference = AbsValue(angle - quarterAngle);
+    if (difference > 0x8000) {
+        difference = 0x10000 - difference;
     }
-    if (d <= 0x2800) {
+    if (difference <= 0x2800) {
         return;
     }
-    a1->SetFacingAngle(ang);
+    pokemon->SetFacingAngle(angle);
 }
 
-void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
-    CFieldContext *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    CFieldContext *v7;
-    CFieldContext *v8;
-    CFieldContext *v9;
-    s32 v10;
-    CFieldContext *v11;
-    CFieldContext *v12;
+void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {
+    CFieldContext *fieldContext;
+    s32 stateId;
+    s32 nextStateId;
+    s32 mapKind;
+    s32 mapGroup;
+    s32 fieldMoveKind;
+    CFieldContext *chargeContext;
+    CFieldContext *teleportContext;
+    CFieldContext *rideContext;
+    s32 objectId;
+    CFieldContext *otherContext;
+    CFieldContext *targetClearContext;
 
-    if (mUnk_12c == 1) {
+    if (mIsAbsorbing == TRUE) {
         return;
     }
-    v1 = a1;
-    v2 = v1->mStateId;
-    if (v2 == 1) {
-        v3 = v1->mNextStateId;
-        if (v3 == 0) {
-            v4 = a1->mMapKind;
-            switch (v4) {
+    fieldContext = context;
+    stateId = fieldContext->mStateId;
+    if (stateId == 1) {
+        nextStateId = fieldContext->mNextStateId;
+        if (nextStateId == 0) {
+            mapKind = context->mMapKind;
+            switch (mapKind) {
                 case 1:
-                    v5 = 1;
+                    mapGroup = 1;
                     break;
                 case 7:
-                    v5 = 2;
+                    mapGroup = 2;
                     break;
                 case 0xa:
-                    v5 = 3;
+                    mapGroup = 3;
                     break;
                 default:
-                    v5 = 0;
+                    mapGroup = 0;
                     break;
             }
-            if (v5 != 3) {
-                if (a1->GetPlayer(-1)->mUnk_7f4 != 0) {
-                    if (a1->GetPlayer(-1)->mUnk_7f4 == 1) {
+            if (mapGroup != 3) {
+                if (context->GetPlayer(-1)->mUnk_7f4 != 0) {
+                    if (context->GetPlayer(-1)->mUnk_7f4 == 1) {
                         goto l57;
                     }
-                    if (a1->GetPlayer(-1)->mUnk_7f4 == 2) {
+                    if (context->GetPlayer(-1)->mUnk_7f4 == 2) {
                         goto l57;
                     }
                 } else {
                 l57:;
-                    if (a1->GetPlayer(-1)->mRideKind >= 0) {
-                        if (a1->GetPlayer(-1)->mUnk_870 == 0) {
+                    if (context->GetPlayer(-1)->mRideKind >= 0) {
+                        if (context->GetPlayer(-1)->mUnk_870 == 0) {
                             goto l74;
                         }
                     } else {
                     l74:;
-                        v6 = a2->mPokeParam->mFieldMoveKind;
-                        switch (v6) {
+                        fieldMoveKind = pokemon->mPokeParam->mFieldMoveKind;
+                        switch (fieldMoveKind) {
                             case 9:
-                                v7 = a1;
-                                *(s32 *) &v7->mTouchFlags |= 0x10;
-                                v7->mTouchedChargePokemon = (s32) a2;
+                                chargeContext = context;
+                                *(s32 *) &chargeContext->mTouchFlags |= 0x10;
+                                chargeContext->mTouchedChargePokemon = (s32) pokemon;
                                 break;
                             case 0xa:
-                                v8 = a1;
-                                *(s32 *) &v8->mTouchFlags |= 0x20;
-                                v8->mTouchedTeleportPokemon = (s32) a2;
+                                teleportContext = context;
+                                *(s32 *) &teleportContext->mTouchFlags |= 0x20;
+                                teleportContext->mTouchedTeleportPokemon = (s32) pokemon;
                                 break;
                             case 0xb:
-                                v9 = a1;
-                                v10 = a2->mUnk_08;
-                                *(s32 *) &v9->mTouchFlags |= 0x40;
-                                v9->mTouchedRideObjectId = v10;
+                                rideContext = context;
+                                objectId = pokemon->mUnk_08;
+                                *(s32 *) &rideContext->mTouchFlags |= 0x40;
+                                rideContext->mTouchedRideObjectId = objectId;
                                 break;
                             default:
-                                v11 = a1;
-                                *(s32 *) &v11->mTouchFlags |= 0x80;
-                                v11->mTouchedPokemon = a2;
+                                otherContext = context;
+                                *(s32 *) &otherContext->mTouchFlags |= 0x80;
+                                otherContext->mTouchedPokemon = pokemon;
                                 break;
                         }
                     }
@@ -329,10 +336,10 @@ void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
             }
         }
     }
-    v12 = a1;
-    if (v12->mStateId != 2) {
+    targetClearContext = context;
+    if (targetClearContext->mStateId != 2) {
         return;
     }
-    v12->mTargetClearPokemon = a2;
-    ReportFieldEvent(&a1->mEventListener, 0, this);
+    targetClearContext->mTargetClearPokemon = pokemon;
+    ReportFieldEvent(&context->mEventListener, 0, this);
 }

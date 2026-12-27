@@ -259,7 +259,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                     return 0x800;
                 }
             } else if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden && a1->mMapKind != 6 && a1->mMapKind != 5 &&
-                       a1->mMapKind != 11 && data_ov002_0212981c.mActorCount != 0) {
+                       a1->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
                 switch (c->mUnk_7f4) {
                     case 0:
                     case 1:
@@ -1385,9 +1385,10 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
             }
             mUnk_08->func_ov002_021005e0();
             if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
-                data_ov002_0212981c.func_ov002_020eb058(0, 6);
+                gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             } else {
-                data_ov002_0212981c.func_ov002_020eb058(0, 7);
+                gFieldPartyManage.SetAbsorbing(FALSE,
+                                               ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             }
             gSaveData.GetSaveValue_inline()->mIsPartyHidden = 0;
             gSaveData.GetSaveValue_inline()->mIsPartnerHidden = 0;

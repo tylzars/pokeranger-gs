@@ -343,7 +343,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
                         p->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
                                          gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
                         p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
-                        func_v39(i)->func_ov002_020ea78c(GetPlayer(i)->GetPosition());
+                        func_v39(i)->PlaceAt(GetPlayer(i)->GetPosition());
                     }
                     continue;
                 }
@@ -397,7 +397,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
         for (u8 i = 0; i < 4; i++) {
             CFieldActor *p = GetPlayer(i);
             if (p != NULL && p->mEnabled) {
-                func_v39(i)->func_ov002_020eab1c(a);
+                func_v39(i)->UpdatePartyActorsWrapper(a);
             }
         }
         {
@@ -629,7 +629,7 @@ void CCommuContext::JumpToStartPoint(s32 a1, s32 a2, CCommuDataManager *a3) {
         if (a3->IsConnected(v5) != 0) {
             v6 = func_v39(v5);
             v7 = GetPlayer(v5);
-            v6->func_ov002_020ea78c(v7->GetPosition());
+            v6->PlaceAt(v7->GetPosition());
         }
     }
 }
@@ -966,7 +966,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     ((CFieldPartnerPokemonState *) w)
         ->LoadParty_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
     w->LoadParty_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12), -((((u32) h->mBodyHeight >> 1) + 5) << 12));
-    ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mCollisionRadius >> 1 << 12;
+    ((CFieldPartnerPokemonState *) w)->mCollisionRadius = (u32) h->mCollisionRadius >> 1 << 12;
 }
 
 CFieldWildPokemon *CCommuContext::CreateWildPokemon() {

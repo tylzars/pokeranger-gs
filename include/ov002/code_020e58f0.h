@@ -9,13 +9,13 @@ struct Vec2;
 class CFieldActor;
 struct FieldCamera;
 
-struct Unkov002_020e58f0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct UnkS32x4 mUnk_04;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s8 mUnk_1a;
+struct PokePortPokemon {
+    /* 00 */ BOOL mIsWaiting;
+    /* 04 */ struct UnkS32x4 mTouchRect;
+    /* 14 */ s16 mPokePortId;
+    /* 16 */ s16 mPokemonId;
+    /* 18 */ s16 mBrowserNumber;
+    /* 1a */ s8 mPickOrder;
 };
 
 class CFieldPokePortState : public CFieldState {
@@ -27,16 +27,16 @@ public:
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ CFieldActor *mUnk_14;
-    /* 18 */ struct Unkov002_020e58f0 *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ CFieldActor *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ struct ActorDataAsyncLoad mUnk_28;
-    /* 6c */ CFieldActor *mUnk_6c;
-    /* 70 */ CFieldActor *mUnk_70;
+    /* 04 */ s32 mTimer;
+    /* 08 */ s32 mState;
+    /* 0c */ s32 mPokemonCount;
+    /* 10 */ s32 mRemainingCount;
+    /* 14 */ CFieldActor *mBackButton;
+    /* 18 */ struct PokePortPokemon *mPokemons;
+    /* 1c */ s32 mSelectedIndex;
+    /* 20 */ CFieldActor *mSelectedActor;
+    /* 24 */ BOOL mHasTakenPokemon;
+    /* 28 */ struct ActorDataAsyncLoad mActorDataLoader;
+    /* 6c */ CFieldActor *mSpeakerActor;
+    /* 70 */ CFieldActor *mNpcActor;
 };

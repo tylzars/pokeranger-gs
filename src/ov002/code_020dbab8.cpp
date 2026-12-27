@@ -909,7 +909,7 @@ void CFieldTargetClearState::RemoveGatheredPokemon(CFieldContext *context) {
             data = pokemon->mData;
             context->GetCompanions(-1)->RemoveFollower(pokemon);
             gSaveData.RemovePartyPokemon(mPokemon[i]->mUnk_08);
-            CActorManage *manager = &data_ov002_0212981c;
+            CActorManage *manager = &gFieldPartyManage;
             manager->func_v5(mPokemon[i]);
             context->mPartyDataManage.DeleteData(data);
         }
@@ -1722,11 +1722,11 @@ static inline s32 SetOtherActorsEnabled_inline(CActor *item) {
 }
 
 void CFieldTargetClearState::SetOtherActorsEnabled(s32 isEnabled) {
-    s32 count = data_ov002_0212981c.mCapacity;
+    s32 count = gFieldPartyManage.mCapacity;
     s32 i;
 
     for (i = 0; i < count; i++) {
-        CActor *item = data_ov002_0212981c.GetActorTwin(i);
+        CActor *item = gFieldPartyManage.GetActorTwin(i);
         if (item) {
             s32 j;
             for (j = 0; j < mPokemonCount; j++) {

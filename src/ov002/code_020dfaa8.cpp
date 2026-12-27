@@ -150,7 +150,7 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             if (fromMap->func_ov002_020dfacc_inline() != toMap->func_ov002_020dfacc_inline()) {
                 gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed = FALSE;
                 if (gSaveData.GetSaveValue_inline()->mIsPartyHidden == FALSE) {
-                    data_ov002_0212981c.func_ov002_020eb058(0, 1);
+                    gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
                 }
             }
             gBinaryFileLoadManage->SetAsync(TRUE, "FieldMapJumpState.cpp", 0x8d, __FUNCTION__);

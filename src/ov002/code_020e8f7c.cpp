@@ -60,113 +60,113 @@
 #include "ov002/code_0211192c.h"
 #include "ov002/code_020ee594.h"
 
-void CFieldPokemonState::func_v2() {}
+void CFieldPokemonState::Release() {}
 
-void Unkov002_020e8ef8::func_ov002_020e8f80(CFieldPokemon *a1) {
-    CFieldEnemyPokemonState *v1;
+void FieldEnemyStateManage::AttachState(CFieldPokemon *pokemon) {
+    CFieldEnemyPokemonState *state;
 
-    v1 = func_ov002_020e8fa8();
-    if (!v1) {
+    state = AllocState();
+    if (!state) {
         return;
     }
-    v1->func_v0();
-    a1->mState = v1;
+    state->Init();
+    pokemon->mState = state;
 }
 
-CFieldEnemyPokemonState *Unkov002_020e8ef8::func_ov002_020e8fa8() {
-    s32 m = 1;
-    CFieldEnemyPokemonState *v1 = 0;
+CFieldEnemyPokemonState *FieldEnemyStateManage::AllocState() {
+    s32 bit = 1;
+    CFieldEnemyPokemonState *state = NULL;
     s32 i;
 
     for (i = 0; i < 0x20; i++) {
-        if (!(mUnk_00 & m)) {
-            v1 = &mUnk_04[i];
-            mUnk_00 |= m;
+        if (!(mUsedStateMask & bit)) {
+            state = &mStates[i];
+            mUsedStateMask |= bit;
             break;
         }
-        m <<= 1;
+        bit <<= 1;
     }
-    return v1;
+    return state;
 }
 
 CFieldEnemyPokemonState::CFieldEnemyPokemonState() {
-    mUnk_08 = 0;
+    mFollowOffsetX = 0;
     mUnk_14 = 0;
 }
 
-void CFieldEnemyPokemonState::func_v0() {
+void CFieldEnemyPokemonState::Init() {
     mUnk_14 = 0;
-    mUnk_08 = 0;
+    mFollowOffsetX = 0;
     mUnk_18 = 0x1000;
     mUnk_28 = -1;
 }
 
-void CFieldEnemyPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {}
+void CFieldEnemyPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {}
 
-void CFieldEnemyPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
-    s32 v1;
-    s32 v2;
+void CFieldEnemyPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {
+    s32 stateId;
+    s32 nextStateId;
 
-    v1 = a1->mStateId;
-    if (v1 != 1 || (v2 = a1->mNextStateId) != 0) {
+    stateId = context->mStateId;
+    if (stateId != 1 || (nextStateId = context->mNextStateId) != 0) {
         return;
     }
-    if (!a2->mEnabled) {
+    if (!pokemon->mEnabled) {
         return;
     }
-    if (a2->func_v38() == 0) {
+    if (pokemon->func_v38() == 0) {
         return;
     }
-    a1->ClearActorOutlines();
-    gSaveData.SetSceneArg(0, (s16) a2->mPokemonId);
+    context->ClearActorOutlines();
+    gSaveData.SetSceneArg(0, (s16) pokemon->mPokemonId);
     gSaveData.SetSceneArg(1, 0);
-    a1->mUpper->mUsesFade = TRUE;
-    a1->mUpper->ChangeScreen(3, 1, 1, 0);
-    gSaveData.SetBrowserState((gPokeParamTable.GetEntry(a2->mPokemonId))->mBrowserNumber, 1, 0);
-    a2->func_ov002_020f7764(0x21f, 0xb4);
+    context->mUpper->mUsesFade = TRUE;
+    context->mUpper->ChangeScreen(3, 1, 1, 0);
+    gSaveData.SetBrowserState((gPokeParamTable.GetEntry(pokemon->mPokemonId))->mBrowserNumber, 1, 0);
+    pokemon->func_ov002_020f7764(0x21f, 0xb4);
     gSoundManager.StartSeqArc(4);
-    gFieldTouchManage.SetExclusiveTouchable(&a2->mTouchable);
+    gFieldTouchManage.SetExclusiveTouchable(&pokemon->mTouchable);
 }
 
 s32 CFieldPokemon::func_v38() {
     return (s8) mEnabled;
 }
 
-void CFieldEnemyPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {
-    if (gFieldTouchManage.mUnk_14 != &a2->mTouchable) {
+void CFieldEnemyPokemonState::OnTouchRelease(CFieldContext *context, CFieldPokemon *pokemon) {
+    if (gFieldTouchManage.mUnk_14 != &pokemon->mTouchable) {
         return;
     }
-    gFieldTouchManage.SetExclusiveTouchable(0);
+    gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
-void CFieldEnemyPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
-    if (gFieldTouchManage.mUnk_14 != &a2->mTouchable) {
+void CFieldEnemyPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon *pokemon) {
+    if (gFieldTouchManage.mUnk_14 != &pokemon->mTouchable) {
         return;
     }
-    gFieldTouchManage.SetExclusiveTouchable(0);
+    gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
-void CFieldEnemyPokemonState::func_v7(s32 a1, CFieldPokemon *a2) {
-    a2->func_ov002_020f9ff8();
+void CFieldEnemyPokemonState::func_v7(s32 frameStep, CFieldPokemon *pokemon) {
+    pokemon->func_ov002_020f9ff8();
 }
 
-void CFieldEnemyPokemonState::func_v8() {
+void CFieldEnemyPokemonState::Reset() {
     mUnk_14 = 0;
-    mUnk_08 = 0;
+    mFollowOffsetX = 0;
     mUnk_10 = 0;
     mUnk_28 = -1;
 }
 
-void CFieldPokemonState::func_v6(CFieldActor *a1, s32 a2) {}
+void CFieldPokemonState::OnCollision(CFieldActor *actor, s32 a2) {}
 
-void CFieldPokemonState::func_v8() {}
+void CFieldPokemonState::Reset() {}
 
 void CFieldPokemonState::func_v7(s32 a1, CFieldPokemon *a2) {}
 
-void CFieldPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {}
+void CFieldPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon *pokemon) {}
 
-void CFieldPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {}
+void CFieldPokemonState::OnTouchRelease(CFieldContext *context, CFieldPokemon *pokemon) {}
 
-void CFieldPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {}
+void CFieldPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {}
 
-void CFieldPokemonState::func_v0() {}
+void CFieldPokemonState::Init() {}

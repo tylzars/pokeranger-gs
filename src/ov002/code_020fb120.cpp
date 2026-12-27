@@ -62,9 +62,9 @@
 #include "ov002/code_020d9e58.h"
 #include "code_02070dfc.h"
 
-extern class Unkov002_020e8ef8 data_ov002_02129248;
+extern class FieldEnemyStateManage gFieldEnemyStateManage;
 
-extern class Unkov002_020e8ef8 data_ov002_02129248;
+extern class FieldEnemyStateManage gFieldEnemyStateManage;
 
 CFieldWildPokemon::CFieldWildPokemon() {
     func_v4();

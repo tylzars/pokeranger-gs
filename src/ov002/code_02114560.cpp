@@ -267,7 +267,7 @@ void CCommuWaitingRoomContext::UpdateField(s32 a1, CCommuDataManager *param_2) {
         m->func_v9(a1, param_2);
         for (v13 = 0; v13 < 4; v13 = (v13 + 1) & 0xff) {
             if (data_ov002_0212c838.GetActor(v13)->mEnabled != 0) {
-                (func_v39(v13))->func_ov002_020eab1c(a1);
+                (func_v39(v13))->UpdatePartyActorsWrapper(a1);
             }
         }
         mUnk_237c->func_v6(a1);
@@ -557,7 +557,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     ((CFieldPartnerPokemonState *) w)
         ->LoadParty_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
     w->LoadParty_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12), -((((u32) h->mBodyHeight >> 1) + 5) << 12));
-    ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mCollisionRadius >> 1 << 12;
+    ((CFieldPartnerPokemonState *) w)->mCollisionRadius = (u32) h->mCollisionRadius >> 1 << 12;
     return 1;
 }
 

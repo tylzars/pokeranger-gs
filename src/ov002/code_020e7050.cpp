@@ -68,48 +68,48 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_021006d4.h"
 
-void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *param_1) {
-    SaveData *v1;
-    s32 v2;
-    s32 v3;
-    CFieldPlayer *v4;
-    CFieldPlayer *v5;
-    Vec2 *v6;
+void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
+    SaveData *saveData;
+    BOOL isInParty;
+    s32 i;
+    CFieldPlayer *player;
+    CFieldPlayer *samePlayer;
+    Vec2 *position;
 
-    func_ov002_020f6224(&mUnk_0c);
-    v1 = &gSaveData;
-    mUnk_50 = v1->GetMultiPartnerPokemonId();
-    v2 = 0;
-    v3 = 0;
-    if (v1->GetPartyCount(v2) > 0) {
+    func_ov002_020f6224(&mActorDataLoader);
+    saveData = &gSaveData;
+    mPartnerPokemonId = saveData->GetMultiPartnerPokemonId();
+    isInParty = FALSE;
+    i = 0;
+    if (saveData->GetPartyCount(isInParty) > 0) {
         do {
-            if (v1->GetPartyObjectId(v3, 0) == 0x58010fff) {
-                v2 = 1;
+            if (saveData->GetPartyObjectId(i, 0) == 0x58010fff) {
+                isInParty = TRUE;
                 break;
             }
-            v3++;
-        } while (v3 < v1->GetPartyCount(0));
+            i++;
+        } while (i < saveData->GetPartyCount(0));
     }
-    param_1->mActiveFlags = 0x4bac7;
-    mUnk_04 = 2;
-    if (v2 != 0) {
-        mUnk_70 = 0;
-    } else if (v1->func_0205e970() != 0) {
-        mUnk_70 = 2;
+    context->mActiveFlags = 0x4bac7;
+    mState = 2;
+    if (isInParty != FALSE) {
+        mAddResult = PARTNER_ADD_IN_PARTY;
+    } else if (saveData->func_0205e970() != 0) {
+        mAddResult = PARTNER_ADD_BLOCKED;
     } else if (gSaveData.GetPartyCount(-1) >= 7) {
-        mUnk_70 = 1;
+        mAddResult = PARTNER_ADD_PARTY_FULL;
     } else {
-        mUnk_70 = 3;
-        mUnk_04 = 0;
+        mAddResult = PARTNER_ADD_JOINS;
+        mState = 0;
     }
-    v4 = param_1->GetPlayer(-1);
-    v4->func_v35();
-    mUnk_71 = 0;
-    v5 = param_1->GetPlayer(-1);
-    v6 = v5->GetPosition();
-    mUnk_68.mX = v6->mX;
-    mUnk_68.mY = v6->mY;
-    mUnk_72 = 0;
+    player = context->GetPlayer(-1);
+    player->func_v35();
+    mSideIndex = 0;
+    samePlayer = context->GetPlayer(-1);
+    position = samePlayer->GetPosition();
+    mEffectPosition.mX = position->mX;
+    mEffectPosition.mY = position->mY;
+    mFreesEffectTexture = FALSE;
 }
 
 static inline s32 func_ov002_020e71a8_inline2(s32 a) {
@@ -127,218 +127,222 @@ static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b
     return d->func_ov002_020f88ac(a->GetPlayer(-1)->GetPosition(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
 
-void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
-    MessageWindow *b = &gMessageWindow;
-    PokeParam *c = gPokeParamTable.GetEntry(mUnk_50);
-    PokeParam *d = gPokeParamTable.GetEntry(0xc1);
+void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frameStep) {
+    MessageWindow *messageWindow = &gMessageWindow;
+    PokeParam *partnerParam = gPokeParamTable.GetEntry(mPartnerPokemonId);
+    PokeParam *secondParam = gPokeParamTable.GetEntry(0xc1);
 
-    switch (mUnk_04) {
+    switch (mState) {
         case 0:
-            mUnk_64 = a->AllocPartySlot();
-            if (mUnk_0c.func_ov002_020f6258(&a->mPartyDataManage, c->mActorNumber + 0x6b7, 3, 12,
-                                            a->GetPartyActorBuffer(mUnk_64), a->GetPartyActorBufferSize(), 0, 0, 0,
-                                            0)) {
-                gSaveData.AddPartyPokemon(mUnk_50, 0x58010fff, -1);
-                BOOL e = gSignSceneData.GetSignScore() == 1000;
-                gSaveData.GetSaveValue_inline()->mHasFullSignScore = e;
+            mPartySlot = context->AllocPartySlot();
+            if (mActorDataLoader.func_ov002_020f6258(&context->mPartyDataManage, partnerParam->mActorNumber + 0x6b7, 3,
+                                                     12, context->GetPartyActorBuffer(mPartySlot),
+                                                     context->GetPartyActorBufferSize(), 0, 0, 0, 0)) {
+                gSaveData.AddPartyPokemon(mPartnerPokemonId, 0x58010fff, -1);
+                BOOL hasFullScore = gSignSceneData.GetSignScore() == 1000;
+                gSaveData.GetSaveValue_inline()->mHasFullSignScore = hasFullScore;
             }
-            mUnk_04 = 1;
+            mState = 1;
             return;
         case 1: {
-            if (!mUnk_0c.func_ov002_020f62f8()) {
+            if (!mActorDataLoader.func_ov002_020f62f8()) {
                 return;
             }
-            struct ActorData *e = mUnk_0c.mData;
-            CFieldPokemon *f = data_ov002_0212981c.AddActor(a->GetPartyPokemon(mUnk_64), 0);
-            f->func_ov002_020f99b4();
-            f->mIsPartyMember = 1;
-            f->mUnk_08 = 0x58010fff;
-            f->mPokeParam = c;
-            f->mPokemonId = mUnk_50;
-            f->SetData(e, a->GetPartyVramBlock(mUnk_64));
-            f->Enable();
-            f->SetPositionXY(a->GetPlayer(-1)->GetPosition()->mX, a->GetPlayer(-1)->GetPosition()->mY);
-            f->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
-            f->func_v5(1, 0);
-            f->SetFacingMode(1, 0);
-            f->func_ov002_020f9d0c(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
-            a->GetCompanions(-1)->AddFollower(f);
-            f->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mShadowScale));
-            f->func_ov002_020f6cf8();
-            mUnk_04 = 2;
+            struct ActorData *partnerData = mActorDataLoader.mData;
+            CFieldPokemon *partner = gFieldPartyManage.AddActor(context->GetPartyPokemon(mPartySlot), 0);
+            partner->func_ov002_020f99b4();
+            partner->mIsPartyMember = 1;
+            partner->mUnk_08 = 0x58010fff;
+            partner->mPokeParam = partnerParam;
+            partner->mPokemonId = mPartnerPokemonId;
+            partner->SetData(partnerData, context->GetPartyVramBlock(mPartySlot));
+            partner->Enable();
+            partner->SetPositionXY(context->GetPlayer(-1)->GetPosition()->mX,
+                                   context->GetPlayer(-1)->GetPosition()->mY);
+            partner->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
+            partner->func_v5(1, 0);
+            partner->SetFacingMode(1, NULL);
+            partner->func_ov002_020f9d0c(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
+                                         partnerParam->mBodyHeight);
+            context->GetCompanions(-1)->AddFollower(partner);
+            partner->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(partnerParam->mShadowScale));
+            partner->func_ov002_020f6cf8();
+            mState = 2;
             return;
         }
         case 2: {
-            a->GetPlayer(-1)->func_v5(0x100, 0);
-            a->GetPlayer(-1)->SetFacingAngle(0x4000);
-            a->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x78000;
-            if (mUnk_0c.func_ov002_020f6258(&a->mStateDataManage, c->mActorNumber + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
-                mUnk_04 = 3;
+            context->GetPlayer(-1)->func_v5(0x100, 0);
+            context->GetPlayer(-1)->SetFacingAngle(0x4000);
+            context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x78000;
+            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, partnerParam->mActorNumber + 0x6b7, 1,
+                                                     5, 0, 0, 0, 0, 0, 0)) {
+                mState = 3;
             }
-            struct Vec2 e = *a->GetPlayer(-1)->GetPosition();
-            e.mX += 0x10000;
-            e.mY += 0x10000;
-            mUnk_71 = 0;
-            if (!func_ov002_020e71a8_inline3(a, a->GetPlayer(-1), &e)) {
+            struct Vec2 besidePlayer = *context->GetPlayer(-1)->GetPosition();
+            besidePlayer.mX += 0x10000;
+            besidePlayer.mY += 0x10000;
+            mSideIndex = 0;
+            if (!func_ov002_020e71a8_inline3(context, context->GetPlayer(-1), &besidePlayer)) {
                 return;
             }
-            e = *a->GetPlayer(-1)->GetPosition();
-            e.mX -= 0x10000;
-            e.mY += 0x10000;
-            if (func_ov002_020e71a8_inline3(a, a->GetPlayer(-1), &e)) {
-                e = *a->GetPlayer(-1)->GetPosition();
-                e.mX += 0x10000;
-                e.mY -= 0x10000;
-                if (func_ov002_020e71a8_inline3(a, a->GetPlayer(-1), &e)) {
-                    e = *a->GetPlayer(-1)->GetPosition();
-                    e.mX -= 0x10000;
-                    e.mY -= 0x10000;
-                    if (!func_ov002_020e71a8_inline3(a, a->GetPlayer(-1), &e)) {
-                        mUnk_71 = 3;
+            besidePlayer = *context->GetPlayer(-1)->GetPosition();
+            besidePlayer.mX -= 0x10000;
+            besidePlayer.mY += 0x10000;
+            if (func_ov002_020e71a8_inline3(context, context->GetPlayer(-1), &besidePlayer)) {
+                besidePlayer = *context->GetPlayer(-1)->GetPosition();
+                besidePlayer.mX += 0x10000;
+                besidePlayer.mY -= 0x10000;
+                if (func_ov002_020e71a8_inline3(context, context->GetPlayer(-1), &besidePlayer)) {
+                    besidePlayer = *context->GetPlayer(-1)->GetPosition();
+                    besidePlayer.mX -= 0x10000;
+                    besidePlayer.mY -= 0x10000;
+                    if (!func_ov002_020e71a8_inline3(context, context->GetPlayer(-1), &besidePlayer)) {
+                        mSideIndex = 3;
                     }
                 } else {
-                    mUnk_71 = 2;
+                    mSideIndex = 2;
                 }
             } else {
-                mUnk_71 = 1;
+                mSideIndex = 1;
             }
             return;
         }
         case 3: {
-            if (!mUnk_0c.func_ov002_020f62f8()) {
+            if (!mActorDataLoader.func_ov002_020f62f8()) {
                 return;
             }
-            mUnk_54 = mUnk_0c.mData;
-            mUnk_58 = gFieldEventActorManage.AddActor(NULL, 1);
-            struct Vec2 e = *a->GetPlayer(-1)->GetPosition();
-            switch (mUnk_71) {
+            mActorData = mActorDataLoader.mData;
+            mPartnerActor = gFieldEventActorManage.AddActor(NULL, 1);
+            struct Vec2 partnerPosition = *context->GetPlayer(-1)->GetPosition();
+            switch (mSideIndex) {
                 case 0:
                 default:
-                    e.mX += 0x10000;
-                    e.mY += 0x10000;
-                    mUnk_58->SetFacingAngle(0x6000);
+                    partnerPosition.mX += 0x10000;
+                    partnerPosition.mY += 0x10000;
+                    mPartnerActor->SetFacingAngle(0x6000);
                     break;
                 case 1:
-                    e.mX -= 0x10000;
-                    e.mY += 0x10000;
-                    mUnk_58->SetFacingAngle(0x2000);
+                    partnerPosition.mX -= 0x10000;
+                    partnerPosition.mY += 0x10000;
+                    mPartnerActor->SetFacingAngle(0x2000);
                     break;
                 case 2:
-                    e.mX += 0x10000;
-                    e.mY -= 0x10000;
-                    mUnk_58->SetFacingAngle(0x6000);
+                    partnerPosition.mX += 0x10000;
+                    partnerPosition.mY -= 0x10000;
+                    mPartnerActor->SetFacingAngle(0x6000);
                     break;
                 case 3:
-                    e.mX -= 0x10000;
-                    e.mY -= 0x10000;
-                    mUnk_58->SetFacingAngle(0x2000);
+                    partnerPosition.mX -= 0x10000;
+                    partnerPosition.mY -= 0x10000;
+                    mPartnerActor->SetFacingAngle(0x2000);
                     break;
             }
-            mUnk_58->SetPosition(&e);
-            mUnk_58->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
-            mUnk_58->SetData(mUnk_54, 0);
-            mUnk_58->func_v5(1, 0);
-            mUnk_58->SetFacingMode(1, 0);
-            mUnk_58->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mShadowScale));
-            mUnk_58->func_ov002_020f6cf8();
-            if (mUnk_70 == 0) {
-                mUnk_58->Enable();
+            mPartnerActor->SetPosition(&partnerPosition);
+            mPartnerActor->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
+            mPartnerActor->SetData(mActorData, NULL);
+            mPartnerActor->func_v5(1, 0);
+            mPartnerActor->SetFacingMode(1, NULL);
+            mPartnerActor->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(partnerParam->mShadowScale));
+            mPartnerActor->func_ov002_020f6cf8();
+            if (mAddResult == PARTNER_ADD_IN_PARTY) {
+                mPartnerActor->Enable();
             }
-            if (mUnk_0c.func_ov002_020f6258(&a->mStateDataManage, d->mActorNumber + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
-                mUnk_04 = 4;
+            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, secondParam->mActorNumber + 0x6b7, 1,
+                                                     5, 0, 0, 0, 0, 0, 0)) {
+                mState = 4;
             }
             return;
         }
         case 4: {
-            if (!mUnk_0c.func_ov002_020f62f8()) {
+            if (!mActorDataLoader.func_ov002_020f62f8()) {
                 return;
             }
-            mUnk_5c = mUnk_0c.mData;
-            mUnk_60 = gFieldEventActorManage.AddActor(NULL, 1);
-            struct Vec2 e = *a->GetPlayer(-1)->GetPosition();
-            s32 f = ((c->mCollisionRadius / 2) << 12) + 0x10000;
-            if (mUnk_70 != 0) {
-                switch (mUnk_71) {
+            mSecondActorData = mActorDataLoader.mData;
+            mSecondActor = gFieldEventActorManage.AddActor(NULL, 1);
+            struct Vec2 secondPosition = *context->GetPlayer(-1)->GetPosition();
+            s32 spacing = ((partnerParam->mCollisionRadius / 2) << 12) + 0x10000;
+            if (mAddResult != PARTNER_ADD_IN_PARTY) {
+                switch (mSideIndex) {
                     case 0:
                     default:
-                        e.mX += f + 0x10000;
-                        e.mY += 0x10000;
-                        mUnk_60->SetFacingAngle(0x6000);
-                        mUnk_68.mX = e.mX;
-                        mUnk_68.mY = e.mY;
-                        mUnk_68.mX -= f / 2;
+                        secondPosition.mX += spacing + 0x10000;
+                        secondPosition.mY += 0x10000;
+                        mSecondActor->SetFacingAngle(0x6000);
+                        mEffectPosition.mX = secondPosition.mX;
+                        mEffectPosition.mY = secondPosition.mY;
+                        mEffectPosition.mX -= spacing / 2;
                         break;
                     case 1:
-                        e.mX -= f + 0x10000;
-                        e.mY += 0x10000;
-                        mUnk_60->SetFacingAngle(0x2000);
-                        mUnk_68.mX = e.mX;
-                        mUnk_68.mY = e.mY;
-                        mUnk_68.mX += f / 2;
+                        secondPosition.mX -= spacing + 0x10000;
+                        secondPosition.mY += 0x10000;
+                        mSecondActor->SetFacingAngle(0x2000);
+                        mEffectPosition.mX = secondPosition.mX;
+                        mEffectPosition.mY = secondPosition.mY;
+                        mEffectPosition.mX += spacing / 2;
                         break;
                     case 2:
-                        e.mX += f + 0x10000;
-                        e.mY -= 0x10000;
-                        mUnk_60->SetFacingAngle(0x6000);
-                        mUnk_68.mX = e.mX;
-                        mUnk_68.mY = e.mY;
-                        mUnk_68.mX -= f / 2;
+                        secondPosition.mX += spacing + 0x10000;
+                        secondPosition.mY -= 0x10000;
+                        mSecondActor->SetFacingAngle(0x6000);
+                        mEffectPosition.mX = secondPosition.mX;
+                        mEffectPosition.mY = secondPosition.mY;
+                        mEffectPosition.mX -= spacing / 2;
                         break;
                     case 3:
-                        e.mX -= f + 0x10000;
-                        e.mY -= 0x10000;
-                        mUnk_60->SetFacingAngle(0x2000);
-                        mUnk_68.mX = e.mX;
-                        mUnk_68.mY = e.mY;
-                        mUnk_68.mX += f / 2;
+                        secondPosition.mX -= spacing + 0x10000;
+                        secondPosition.mY -= 0x10000;
+                        mSecondActor->SetFacingAngle(0x2000);
+                        mEffectPosition.mX = secondPosition.mX;
+                        mEffectPosition.mY = secondPosition.mY;
+                        mEffectPosition.mX += spacing / 2;
                         break;
                 }
-                mUnk_68.mY -= 0x8000;
+                mEffectPosition.mY -= 0x8000;
             } else {
-                switch (mUnk_71) {
+                switch (mSideIndex) {
                     case 0:
                     default:
-                        e.mX -= 0x10000;
-                        e.mY += 0x10000;
-                        mUnk_60->SetFacingAngle(0x2000);
+                        secondPosition.mX -= 0x10000;
+                        secondPosition.mY += 0x10000;
+                        mSecondActor->SetFacingAngle(0x2000);
                         break;
                     case 1:
-                        e.mX += 0x10000;
-                        e.mY += 0x10000;
-                        mUnk_60->SetFacingAngle(0x6000);
+                        secondPosition.mX += 0x10000;
+                        secondPosition.mY += 0x10000;
+                        mSecondActor->SetFacingAngle(0x6000);
                         break;
                     case 2:
-                        e.mX -= 0x10000;
-                        e.mY -= 0x10000;
-                        mUnk_60->SetFacingAngle(0x2000);
+                        secondPosition.mX -= 0x10000;
+                        secondPosition.mY -= 0x10000;
+                        mSecondActor->SetFacingAngle(0x2000);
                         break;
                     case 3:
-                        e.mX += 0x10000;
-                        e.mY -= 0x10000;
-                        mUnk_60->SetFacingAngle(0x6000);
+                        secondPosition.mX += 0x10000;
+                        secondPosition.mY -= 0x10000;
+                        mSecondActor->SetFacingAngle(0x6000);
                         break;
                 }
-                mUnk_68.mX = e.mX;
-                mUnk_68.mY = e.mY;
-                mUnk_68.mY -= d->mBaseHeight << 12;
+                mEffectPosition.mX = secondPosition.mX;
+                mEffectPosition.mY = secondPosition.mY;
+                mEffectPosition.mY -= secondParam->mBaseHeight << 12;
             }
-            mUnk_60->SetPosition(&e);
-            mUnk_60->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
-            mUnk_60->SetData(mUnk_5c, 0);
-            mUnk_60->func_v5(1, 0);
-            mUnk_60->SetFacingMode(1, 0);
-            mUnk_60->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(d->mShadowScale));
-            mUnk_60->func_ov002_020f6cf8();
+            mSecondActor->SetPosition(&secondPosition);
+            mSecondActor->mHeightMotion.mBaseHeight = secondParam->mBaseHeight << 12;
+            mSecondActor->SetData(mSecondActorData, NULL);
+            mSecondActor->func_v5(1, 0);
+            mSecondActor->SetFacingMode(1, NULL);
+            mSecondActor->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(secondParam->mShadowScale));
+            mSecondActor->func_ov002_020f6cf8();
             if (!gEnvEffectManage.IsEffectTextureLoaded(0x7e)) {
                 gEnvEffectManage.SetupEffectTexture(0x7e, 1);
-                mUnk_72 = 1;
-                mUnk_04 = 5;
+                mFreesEffectTexture = TRUE;
+                mState = 5;
                 return;
             }
             gSoundManager.LoadGroup(0x152);
             gScreenFaders.StartFadeIn(0, 30, 0);
             gScreenFaders.StartFadeIn(1, 30, 0);
-            mUnk_04 = 6;
+            mState = 6;
             return;
         }
         case 5:
@@ -348,268 +352,269 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             gSoundManager.LoadGroup(0x152);
             gScreenFaders.StartFadeIn(0, 30, 0);
             gScreenFaders.StartFadeIn(1, 30, 0);
-            mUnk_04 = 6;
+            mState = 6;
             return;
         case 6:
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
-            a->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
-            a->GetPlayer(-1)->mHeightMotion.StartAccelerated(0x78000, 0, 0, 0x333);
-            switch (mUnk_70) {
-                case 0:
-                    mUnk_04 = 7;
+            context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
+            context->GetPlayer(-1)->mHeightMotion.StartAccelerated(0x78000, 0, 0, 0x333);
+            switch (mAddResult) {
+                case PARTNER_ADD_IN_PARTY:
+                    mState = 7;
                     return;
-                case 1:
-                case 2:
+                case PARTNER_ADD_PARTY_FULL:
+                case PARTNER_ADD_BLOCKED:
                 default:
-                    mUnk_04 = 14;
+                    mState = 14;
                     return;
-                case 3:
-                    mUnk_04 = 22;
+                case PARTNER_ADD_JOINS:
+                    mState = 22;
                     return;
             }
         case 7:
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            mUnk_04 = 8;
+            mState = 8;
         case 8:
-            if (a->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            a->GetPlayer(-1)->func_v5(0x200, 0);
-            mUnk_60->Enable();
-            mUnk_60->mAlpha = 0;
-            mUnk_60->func_ov002_020f79e4(31, 30);
-            mUnk_60->mUnk_5e0.Disable();
-            mUnk_08 = 0;
-            mUnk_04 = 9;
+            context->GetPlayer(-1)->func_v5(0x200, 0);
+            mSecondActor->Enable();
+            mSecondActor->mAlpha = 0;
+            mSecondActor->func_ov002_020f79e4(31, 30);
+            mSecondActor->mUnk_5e0.Disable();
+            mWaitFrames = 0;
+            mState = 9;
             return;
         case 9:
-            if (mUnk_08++ <= 10) {
+            if (mWaitFrames++ <= 10) {
                 return;
             }
-            a->GetPlayer(-1)->func_v5(1, 0);
+            context->GetPlayer(-1)->func_v5(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
-            mUnk_60->func_ov002_020f6cf8();
-            mUnk_08 = 0;
-            mUnk_04 = 10;
+            mSecondActor->func_ov002_020f6cf8();
+            mWaitFrames = 0;
+            mState = 10;
             return;
         case 10:
-            if (mUnk_08++ <= 60) {
+            if (mWaitFrames++ <= 60) {
                 return;
             }
-            b->SetMessageParam(0, c->mBrowserNumber);
-            b->StartMessage(0x100010e, 42, 0, 1, 0, 1, 1, 0);
-            mUnk_04 = 11;
+            messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
+            messageWindow->StartMessage(0x100010e, 42, 0, 1, 0, 1, 1, 0);
+            mState = 11;
             return;
         case 11: {
-            if (b->IsMessageActive()) {
+            if (messageWindow->IsMessageActive()) {
                 return;
             }
-            b->CloseMessageWindow();
-            struct Vec2 e = *mUnk_60->GetPosition();
-            struct Vec2 f = a->mCamera.mCenter;
-            e.mX = e.mX - f.mX >= 0 ? f.mX - 0xc0000 : f.mX + 0xc0000;
-            mUnk_60->StartMoveBySpeed(&e, 0x4000);
-            mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
-            gSoundManager.StartStreamTwin(d->mBrowserNumber, 0x40);
-            mUnk_04 = 12;
+            messageWindow->CloseMessageWindow();
+            struct Vec2 exitGoal = *mSecondActor->GetPosition();
+            struct Vec2 viewCenter = context->mCamera.mCenter;
+            exitGoal.mX = exitGoal.mX - viewCenter.mX >= 0 ? viewCenter.mX - 0xc0000 : viewCenter.mX + 0xc0000;
+            mSecondActor->StartMoveBySpeed(&exitGoal, 0x4000);
+            mSecondActor->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
+            gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
+            mState = 12;
             return;
         }
         case 12:
-            if (mUnk_60->IsMoving()) {
+            if (mSecondActor->IsMoving()) {
                 return;
             }
-            mUnk_58->StartMoveBySpeed(a->GetPlayer(-1)->GetPosition(), 0x2000);
-            mUnk_04 = 13;
+            mPartnerActor->StartMoveBySpeed(context->GetPlayer(-1)->GetPosition(), 0x2000);
+            mState = 13;
             return;
         case 13:
-            if (!mUnk_58->IsMoveDone()) {
+            if (!mPartnerActor->IsMoveDone()) {
                 return;
             }
-            mUnk_58->Disable();
-            mUnk_04 = 30;
+            mPartnerActor->Disable();
+            mState = 30;
             return;
         case 14:
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            mUnk_04 = 15;
+            mState = 15;
             return;
         case 15:
-            if (a->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            a->GetPlayer(-1)->func_v5(0x200, 0);
-            mUnk_08 = 0;
-            mUnk_58->Enable();
-            mUnk_60->Enable();
-            mUnk_58->mAlpha = 0;
-            mUnk_60->mAlpha = 0;
-            mUnk_58->func_ov002_020f79e4(31, 30);
-            mUnk_60->func_ov002_020f79e4(31, 30);
-            mUnk_58->mUnk_5e0.Disable();
-            mUnk_60->mUnk_5e0.Disable();
-            mUnk_04 = 16;
+            context->GetPlayer(-1)->func_v5(0x200, 0);
+            mWaitFrames = 0;
+            mPartnerActor->Enable();
+            mSecondActor->Enable();
+            mPartnerActor->mAlpha = 0;
+            mSecondActor->mAlpha = 0;
+            mPartnerActor->func_ov002_020f79e4(31, 30);
+            mSecondActor->func_ov002_020f79e4(31, 30);
+            mPartnerActor->mUnk_5e0.Disable();
+            mSecondActor->mUnk_5e0.Disable();
+            mState = 16;
             return;
         case 16:
-            if (mUnk_08++ <= 10) {
+            if (mWaitFrames++ <= 10) {
                 return;
             }
-            a->GetPlayer(-1)->func_v5(1, 0);
+            context->GetPlayer(-1)->func_v5(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
-            mUnk_58->func_ov002_020f6cf8();
-            mUnk_60->func_ov002_020f6cf8();
-            mUnk_08 = 0;
-            mUnk_04 = 17;
+            mPartnerActor->func_ov002_020f6cf8();
+            mSecondActor->func_ov002_020f6cf8();
+            mWaitFrames = 0;
+            mState = 17;
             return;
         case 17:
-            if (mUnk_08++ <= 60) {
+            if (mWaitFrames++ <= 60) {
                 return;
             }
-            b->SetMessageParam(0, c->mBrowserNumber);
-            if (mUnk_70 == 2) {
-                b->StartMessage(0x100010e, 55, 0, 1, 0, 1, 1, 0);
+            messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
+            if (mAddResult == PARTNER_ADD_BLOCKED) {
+                messageWindow->StartMessage(0x100010e, 55, 0, 1, 0, 1, 1, 0);
             } else {
-                b->StartMessage(0x100010e, 41, 0, 1, 0, 1, 1, 0);
+                messageWindow->StartMessage(0x100010e, 41, 0, 1, 0, 1, 1, 0);
             }
-            mUnk_04 = 18;
+            mState = 18;
             return;
         case 18:
-            if (b->IsMessageActive()) {
+            if (messageWindow->IsMessageActive()) {
                 return;
             }
-            b->CloseMessageWindow();
-            gSoundManager.StartStreamTwin(d->mBrowserNumber, 0x40);
+            messageWindow->CloseMessageWindow();
+            gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            mUnk_08 = 0;
-            mUnk_04 = 19;
+            mWaitFrames = 0;
+            mState = 19;
             return;
         case 19:
-            if (mUnk_08++ <= 60) {
+            if (mWaitFrames++ <= 60) {
                 return;
             }
-            mUnk_58->func_ov002_020f79e4(0, 30);
-            mUnk_60->func_ov002_020f79e4(0, 30);
-            mUnk_58->mUnk_5e0.Disable();
-            mUnk_60->mUnk_5e0.Disable();
-            mUnk_08 = 0;
-            mUnk_04 = 20;
+            mPartnerActor->func_ov002_020f79e4(0, 30);
+            mSecondActor->func_ov002_020f79e4(0, 30);
+            mPartnerActor->mUnk_5e0.Disable();
+            mSecondActor->mUnk_5e0.Disable();
+            mWaitFrames = 0;
+            mState = 20;
             return;
         case 20:
-            if (mUnk_08++ > 30) {
+            if (mWaitFrames++ > 30) {
                 gEnvEffectManage.StopEffect(0x7e, 0);
                 gSoundManager.StopSeqArc(0x77, 30);
-                mUnk_08 = 0;
-                mUnk_04 = 21;
+                mWaitFrames = 0;
+                mState = 21;
             }
         case 21:
-            if (mUnk_08++ <= 60) {
+            if (mWaitFrames++ <= 60) {
                 return;
             }
-            mUnk_58->Disable();
-            mUnk_60->Disable();
-            mUnk_04 = 30;
+            mPartnerActor->Disable();
+            mSecondActor->Disable();
+            mState = 30;
             return;
         case 22:
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            mUnk_04 = 24;
+            mState = 24;
             return;
         case 24:
-            if (a->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            a->GetPlayer(-1)->func_v5(0x200, 0);
-            mUnk_08 = 0;
-            mUnk_58->Enable();
-            mUnk_60->Enable();
-            mUnk_58->mAlpha = 0;
-            mUnk_60->mAlpha = 0;
-            mUnk_58->func_ov002_020f79e4(31, 30);
-            mUnk_60->func_ov002_020f79e4(31, 30);
-            mUnk_58->mUnk_5e0.Disable();
-            mUnk_60->mUnk_5e0.Disable();
-            mUnk_04 = 25;
+            context->GetPlayer(-1)->func_v5(0x200, 0);
+            mWaitFrames = 0;
+            mPartnerActor->Enable();
+            mSecondActor->Enable();
+            mPartnerActor->mAlpha = 0;
+            mSecondActor->mAlpha = 0;
+            mPartnerActor->func_ov002_020f79e4(31, 30);
+            mSecondActor->func_ov002_020f79e4(31, 30);
+            mPartnerActor->mUnk_5e0.Disable();
+            mSecondActor->mUnk_5e0.Disable();
+            mState = 25;
             return;
         case 25:
-            if (mUnk_08++ <= 10) {
+            if (mWaitFrames++ <= 10) {
                 return;
             }
-            a->GetPlayer(-1)->func_v5(1, 0);
+            context->GetPlayer(-1)->func_v5(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
-            mUnk_58->func_ov002_020f6cf8();
-            mUnk_60->func_ov002_020f6cf8();
-            mUnk_08 = 0;
-            mUnk_04 = 26;
+            mPartnerActor->func_ov002_020f6cf8();
+            mSecondActor->func_ov002_020f6cf8();
+            mWaitFrames = 0;
+            mState = 26;
             return;
         case 26:
-            if (mUnk_08++ <= 60) {
+            if (mWaitFrames++ <= 60) {
                 return;
             }
-            b->SetMessageParam(0, c->mBrowserNumber);
-            b->StartMessage(0x100010e, 40, 0, 1, 0, 1, 1, 0);
-            mUnk_04 = 27;
+            messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
+            messageWindow->StartMessage(0x100010e, 40, 0, 1, 0, 1, 1, 0);
+            mState = 27;
             return;
         case 27: {
-            if (b->IsMessageActive()) {
+            if (messageWindow->IsMessageActive()) {
                 return;
             }
-            b->CloseMessageWindow();
-            struct Vec2 e = *mUnk_60->GetPosition();
-            struct Vec2 f = a->mCamera.mCenter;
-            e.mX = e.mX - f.mX >= 0 ? f.mX - 0xc0000 : f.mX + 0xc0000;
-            mUnk_60->StartMoveBySpeed(&e, 0x4000);
-            mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
-            gSoundManager.StartStreamTwin(d->mBrowserNumber, 0x40);
-            mUnk_04 = 28;
+            messageWindow->CloseMessageWindow();
+            struct Vec2 leaveGoal = *mSecondActor->GetPosition();
+            struct Vec2 viewCenter = context->mCamera.mCenter;
+            leaveGoal.mX = leaveGoal.mX - viewCenter.mX >= 0 ? viewCenter.mX - 0xc0000 : viewCenter.mX + 0xc0000;
+            mSecondActor->StartMoveBySpeed(&leaveGoal, 0x4000);
+            mSecondActor->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
+            gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
+            mState = 28;
             return;
         }
         case 28:
-            if (mUnk_60->IsMoving()) {
+            if (mSecondActor->IsMoving()) {
                 return;
             }
-            mUnk_58->StartMoveBySpeed(a->GetPlayer(-1)->GetPosition(), 0x2000);
-            mUnk_04 = 29;
-            mUnk_08 = 0;
+            mPartnerActor->StartMoveBySpeed(context->GetPlayer(-1)->GetPosition(), 0x2000);
+            mState = 29;
+            mWaitFrames = 0;
             return;
         case 29:
-            if (!mUnk_58->IsMoveDone()) {
+            if (!mPartnerActor->IsMoveDone()) {
                 return;
             }
-            mUnk_58->Disable();
-            mUnk_04 = 30;
+            mPartnerActor->Disable();
+            mState = 30;
             return;
         case 30:
-            a->mNextStateId = 1;
-            a->mNextStateArg = 0;
+            context->mNextStateId = 1;
+            context->mNextStateArg = 0;
             if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
-                data_ov002_0212981c.func_ov002_020eb058(0, 6);
+                gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             } else {
-                data_ov002_0212981c.func_ov002_020eb058(0, 7);
+                gFieldPartyManage.SetAbsorbing(FALSE,
+                                               ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             }
             return;
     }
 }
 
-CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
+CMultiPlayPartnerAddFieldPartyState gMultiPlayPartnerAddFieldPartyState;
 
-void CMultiPlayPartnerAddFieldPartyState::Leave(CFieldContext *a1) {
+void CMultiPlayPartnerAddFieldPartyState::Leave(CFieldContext *context) {
     gFieldEventActorManage.RemoveAllActors();
-    a1->mStateDataManage.DeleteAllData();
-    if (mUnk_72 != 0) {
+    context->mStateDataManage.DeleteAllData();
+    if (mFreesEffectTexture != FALSE) {
         gEnvEffectManage.FreeEffectTexture(0x7e);
-        mUnk_72 = 0;
+        mFreesEffectTexture = FALSE;
     }
-    a1->mUpper->ChangeScreen(1, 0, 1, 0);
+    context->mUpper->ChangeScreen(1, 0, 1, 0);
 }
 
 void CMultiPlayPartnerAddFieldPartyState::DrawState() {}

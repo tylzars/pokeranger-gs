@@ -967,7 +967,7 @@ s32 func_ov002_02119bec(s32 *a0) {
     CFieldContext *v5;
 
     v1 = *a0;
-    v2 = &data_ov002_02129858;
+    v2 = &gFieldPartyNpcManage;
     v3 = v2->FindActor(v1);
     if (v3) {
         v4 = v3->mData;
@@ -1728,8 +1728,8 @@ s32 func_ov002_0211ab24(void) {
         v2->mDrawImp.ClearAfterimages();
         v2->mDrawImp.ClearOutline();
         v1->LoadPartyForMapKind();
-        data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
-        data_ov002_02129858.func_ov002_020eb454(v2->GetPosition());
+        gFieldPartyManage.PlaceAt(v2->GetPosition());
+        gFieldPartyNpcManage.PlaceAt(v2->GetPosition());
         v4 = v1->mPartnerPokemon;
         if (v4) {
             v5 = v1->GetPlayer(-1);
@@ -1789,8 +1789,8 @@ s32 func_ov002_0211ad20(void) {
             v7 = v6->mIsAsync;
             v6->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
             v1->LoadPartyForMapKind();
-            data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
-            data_ov002_02129858.func_ov002_020eb454(v2->GetPosition());
+            gFieldPartyManage.PlaceAt(v2->GetPosition());
+            gFieldPartyNpcManage.PlaceAt(v2->GetPosition());
             v8 = v1->mPartnerPokemon;
             if (v8) {
                 v9 = v1->GetPlayer(-1);
@@ -1830,8 +1830,8 @@ s32 func_ov002_0211afcc(void) {
     if (v1 == 0 && (*&data_ov002_0212cfa0) != 0) {
         v2 = gFieldContext;
         v3 = v2->GetPlayer(-1);
-        data_ov002_0212981c.func_ov002_020ea78c(v3->GetPosition());
-        data_ov002_02129858.func_ov002_020eb454(v3->GetPosition());
+        gFieldPartyManage.PlaceAt(v3->GetPosition());
+        gFieldPartyNpcManage.PlaceAt(v3->GetPosition());
         v4 = v2->mPartnerPokemon;
         if (v4) {
             v5 = v2->GetPlayer(-1);
@@ -2150,7 +2150,7 @@ s32 func_ov002_0211b88c(void) {
     CFieldContext *v1 = gFieldContext;
     v1->mActiveFlags = v1->mActiveFlags | 0x30;
     v2 = v1->GetPlayer(-1);
-    data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
+    gFieldPartyManage.PlaceAt(v2->GetPosition());
     v3 = v1->mPartnerPokemon;
     if (v3) {
         v4 = v1->GetPlayer(-1);
@@ -2176,22 +2176,22 @@ s32 func_ov002_0211b954(s32 *a0) {
     v5 = v2;
     v7 = &gFieldAuthoringEventState;
     if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v7->mIsPartyHidden != 0) {
-        v5 &= ~1;
+        v5 &= ~ABSORB_PARTY_POKEMON;
     }
     if (v3->mUnk_00F[v4].mUnk_00_15 != 0 || v7->mIsPartnerHidden != 0) {
-        v5 &= ~4;
+        v5 &= ~ABSORB_PARTNER_POKEMON;
     }
     if (v3->mUnk_00F[v4].mUnk_00_16 != 0 || v7->mIsPartyNpcHidden != 0) {
-        v5 &= ~2;
+        v5 &= ~ABSORB_PARTY_NPCS;
     }
-    data_ov002_0212981c.func_ov002_020eb058(1, v5);
-    if ((v2 & 1) != 0) {
+    gFieldPartyManage.SetAbsorbing(TRUE, v5);
+    if ((v2 & ABSORB_PARTY_POKEMON) != 0) {
         v7->mHiddenFlags = (v7->mHiddenFlags & ~1) | 1;
     }
-    if ((v2 & 4) != 0) {
+    if ((v2 & ABSORB_PARTNER_POKEMON) != 0) {
         v7->mHiddenFlags = v7->mHiddenFlags | 2;
     }
-    if ((v2 & 2) != 0) {
+    if ((v2 & ABSORB_PARTY_NPCS) != 0) {
         v7->mHiddenFlags = v7->mHiddenFlags | 4;
     }
     return 0;
@@ -2207,23 +2207,23 @@ s32 func_ov002_0211ba40(void) {
     v2 = &gFieldAuthoringEventState;
     Unkov026_020df464 *v3 = v1->mBlock;
     v4 = v1->mWordOffset;
-    v5 = 7;
+    v5 = ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON;
     if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v2->mIsPartyHidden != 0) {
-        v5 &= ~1;
+        v5 &= ~ABSORB_PARTY_POKEMON;
     }
     if (v3->mUnk_00F[v4].mUnk_00_15 != 0 || v2->mIsPartnerHidden != 0) {
-        v5 &= ~4;
+        v5 &= ~ABSORB_PARTNER_POKEMON;
     }
     if (v3->mUnk_00F[v4].mUnk_00_16 != 0 || v2->mIsPartyNpcHidden != 0) {
-        v5 &= ~2;
+        v5 &= ~ABSORB_PARTY_NPCS;
     }
-    data_ov002_0212981c.func_ov002_020eb058(1, v5);
+    gFieldPartyManage.SetAbsorbing(TRUE, v5);
     v2->mHiddenFlags = (v2->mHiddenFlags & ~1) | 7;
     return 0;
 }
 
 void func_ov002_0211bb00(void) {
-    data_ov002_0212981c.func_ov002_020eb1e8();
+    gFieldPartyManage.IsAbsorbChangePending();
 }
 
 s32 func_ov002_0211bb14(s32 *a0) {
@@ -2239,24 +2239,24 @@ s32 func_ov002_0211bb14(s32 *a0) {
     v5 = v2;
     v7 = &gFieldAuthoringEventState;
     if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || (v3->mUnk_00F[v4].mUnk_00_9 == 0 && v7->mIsPartyHidden == 0)) {
-        v5 &= ~1;
+        v5 &= ~ABSORB_PARTY_POKEMON;
     }
     if (v3->mUnk_00F[v4].mUnk_00_15 == 0 && v7->mIsPartnerHidden == 0) {
-        v5 &= ~4;
+        v5 &= ~ABSORB_PARTNER_POKEMON;
     }
     if (v3->mUnk_00F[v4].mUnk_00_16 == 0 && v7->mIsPartyNpcHidden == 0) {
-        v5 &= ~2;
+        v5 &= ~ABSORB_PARTY_NPCS;
     }
-    data_ov002_0212981c.func_ov002_020eb058(0, v5);
-    if ((v2 & 1) != 0) {
+    gFieldPartyManage.SetAbsorbing(FALSE, v5);
+    if ((v2 & ABSORB_PARTY_POKEMON) != 0) {
         v7->mHiddenFlags &= ~1;
         gSaveData.GetSaveValue_inline()->mIsPartyHidden = 0;
     }
-    if ((v2 & 4) != 0) {
+    if ((v2 & ABSORB_PARTNER_POKEMON) != 0) {
         v7->mHiddenFlags &= ~2;
         gSaveData.GetSaveValue_inline()->mIsPartnerHidden = 0;
     }
-    if ((v2 & 2) != 0) {
+    if ((v2 & ABSORB_PARTY_NPCS) != 0) {
         v7->mHiddenFlags &= ~4;
         gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = 0;
     }
@@ -2467,11 +2467,11 @@ s32 func_ov002_0211bfe4(struct Vec2 *a0) {
     struct ActorData *v7;
     s32 v8;
 
-    CFieldPartyManage *v1 = &data_ov002_0212981c;
+    CFieldPartyManage *v1 = &gFieldPartyManage;
     v2 = a0->mX;
     v3 = a0->mY;
     if (v1->mActorCount != 0) {
-        v4 = v1->func_ov002_020ea8c0(v2, v3);
+        v4 = v1->FindObjectIdByPokemonId(v2, v3);
         if (v4 != -1 && (v5 = v1->FindActor(v4))) {
             v6 = gFieldContext;
             v7 = v5->mData;
@@ -2502,7 +2502,7 @@ s32 func_ov002_0211c11c(s32 *a0) {
     struct ActorData *v5;
 
     s32 v1 = *a0;
-    v2 = &data_ov002_0212981c;
+    v2 = &gFieldPartyManage;
     if (v1 != 0) {
         if (v2->mActorCount != 0) {
             v3 = v2->FindActor(v1);
@@ -2544,7 +2544,7 @@ s32 func_ov002_0211c20c(void) {
              } *) &(*&gSaveData)
                  .mBlock->mUnk_00[gSaveData.mWordOffset])
                 ->f == 0) {
-            data_ov002_0212981c.func_ov002_020eb058(0, 1);
+            gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
         }
         v2 = (gSaveData.mBlock);
         v3 = gSaveData.mWordOffset;

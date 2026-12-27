@@ -412,7 +412,7 @@ public:
     CActor *AddActor(CActor *a1, s32 a2);
 // Same result as GetActor, reached by a loop.
     CActor *GetActorTwin(s32 a1);
-    s32 func_ov002_020ea8c0(s32 a1, s32 a2);
+    s32 FindObjectIdByPokemonId(s32 a1, s32 a2);
     void RemoveAllActors();
 
     /* 04 */ u32 mCapacity;

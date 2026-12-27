@@ -47,7 +47,7 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
 
-void CCommuFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
+void CCommuFieldPartnerPokemonState::OnTouchPress(CFieldContext *a1, CFieldPokemon *a2) {
     CFieldPlayer *v1;
 
     if (mUnk_148 == 0) {
@@ -65,6 +65,6 @@ void CCommuFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a
     a1->mNextStateArg = 0;
 }
 
-void CCommuFieldPartnerPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {}
+void CCommuFieldPartnerPokemonState::OnTouchRelease(CFieldContext *a1, CFieldPokemon *a2) {}
 
-void CCommuFieldPartnerPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {}
+void CCommuFieldPartnerPokemonState::OnTouchLeave(CFieldContext *a1, CFieldPokemon *a2) {}

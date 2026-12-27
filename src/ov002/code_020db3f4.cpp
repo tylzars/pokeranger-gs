@@ -114,7 +114,7 @@ void CFieldNormalState::Leave(CFieldContext *context) {
         return;
     }
     if (pokemon->mEnabled && pokemon->mPokemonId != 0x6b && pokemon->mState != NULL) {
-        ((CFieldPartnerPokemonState *) pokemon->mState)->func_ov002_020ea140();
+        ((CFieldPartnerPokemonState *) pokemon->mState)->ResetAnimState();
     }
 }
 
@@ -157,8 +157,7 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 a2) {
                     context->mNextStateId = 2;
                     context->mNextStateArg = 0;
                 } else if (context->mTouchFlags.mStartsPartyAbsorb &&
-                           gSaveData.GetSaveValue_inline()->mIsPartyHidden == 0 &&
-                           data_ov002_0212981c.mActorCount != 0) {
+                           gSaveData.GetSaveValue_inline()->mIsPartyHidden == 0 && gFieldPartyManage.mActorCount != 0) {
                     context->mNextStateId = 0x15;
                     context->mNextStateArg = 0;
                 }

@@ -867,7 +867,7 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
             switch ((a0 >> 0x1c) & 0xf) {
                 case 1:
                     if (a1 != 0) {
-                        v = data_ov002_0212981c.FindActor(a0);
+                        v = gFieldPartyManage.FindActor(a0);
                     }
                     if (!v && p->mWildPokemonManage != 0) {
                         v = p->mWildPokemonManage->FindActor(a0);
@@ -884,12 +884,12 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
                     }
                     break;
                 case 6:
-                    v = data_ov002_02129858.FindActor(a0);
+                    v = gFieldPartyNpcManage.FindActor(a0);
                     break;
                 case 5:
-                    v = data_ov002_0212981c.FindActor(a0);
+                    v = gFieldPartyManage.FindActor(a0);
                     if (!v) {
-                        v = data_ov002_0212981c.FindActor(a0);
+                        v = gFieldPartyManage.FindActor(a0);
                     }
                     break;
                 default:

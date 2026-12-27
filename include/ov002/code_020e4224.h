@@ -16,19 +16,19 @@ public:
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct ActorDataAsyncLoad mUnk_0c;
-    /* 50 */ struct ActorData *mUnk_50;
-    /* 54 */ CFieldActor *mUnk_54;
-    /* 58 */ CFieldPokemon *mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
+    /* 04 */ s32 mState;
+    /* 08 */ BOOL mRemovesPokemon;
+    /* 0c */ struct ActorDataAsyncLoad mActorDataLoader;
+    /* 50 */ struct ActorData *mActorData;
+    /* 54 */ CFieldActor *mActor;
+    /* 58 */ CFieldPokemon *mPokemon;
+    /* 5c */ s32 mDestMapId;
+    /* 60 */ s32 mDestStartPoint;
+    /* 64 */ s32 mWaitFrames;
+    /* 68 */ s32 mSideIndex;
+    /* 6c */ BOOL mFreesEffectTexture;
 };
 
-extern struct UnkS16x3 data_ov002_02121444[];
+extern struct UnkS16x3 gTeleportDestinations[];
 
-struct UnkS16x3 *func_ov002_020e4224(s32 a0);
+struct UnkS16x3 *FindTeleportDestination(s32 areaKey);

@@ -24,9 +24,9 @@ class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {
 public:
     CCommuFieldPartnerPokemonState();
     ~CCommuFieldPartnerPokemonState();
-    virtual void func_v3(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void func_v4(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void func_v5(class CFieldContext *a1, class CFieldPokemon *a2);
+    virtual void OnTouchPress(class CFieldContext *a1, class CFieldPokemon *a2);
+    virtual void OnTouchRelease(class CFieldContext *a1, class CFieldPokemon *a2);
+    virtual void OnTouchLeave(class CFieldContext *a1, class CFieldPokemon *a2);
 
     /* 148 */ s32 mUnk_148;
 };

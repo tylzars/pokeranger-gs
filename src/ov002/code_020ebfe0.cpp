@@ -153,7 +153,7 @@ void CFieldFollowTrail::AdvanceNextPoint(struct Vec2 *position, struct Vec2 *goa
         if (loopAngleDiff > 0x4000) {
             Unk020031acB point = mPoints[index];
             Vec2 hitPosition;
-            if (data_ov002_0212981c.func_ov002_020eaec8(position, &point, 0x7000, &hitPosition, 1) == 0) {
+            if (gFieldPartyManage.IsPathBlocked(position, &point, 0x7000, &hitPosition, 1) == FALSE) {
                 mPointCount = mPointCount - ((index - mFirstPointIndex + 0x20) & 0x1f);
                 mFirstPointIndex = index;
                 outPoint->mX = mPoints[index].mX;
@@ -190,7 +190,7 @@ BOOL CFieldFollowTrail::MoveTowardLeader(CFieldActor *follower, s32 speed) {
         return TRUE;
     }
     if (destination.mX != mPoints[mFirstPointIndex].mX || destination.mY != mPoints[mFirstPointIndex].mY) {
-        if (data_ov002_0212981c.func_ov002_020eaec8(&position, &destination, 0x7000, NULL, 1) == 0) {
+        if (gFieldPartyManage.IsPathBlocked(&position, &destination, 0x7000, NULL, 1) == 0) {
             mPointCount = 0;
             AddPoint(&destination);
         } else {

@@ -334,7 +334,7 @@ _ZN17CFieldChargeState5LeaveEP13CFieldContext kind:function(arm,size=0xbc) addr:
 _ZN17CFieldChargeState4ProcEP13CFieldContexti kind:function(arm,size=0x600) addr:0x020e3c00
 _ZN17CFieldChargeState9DrawStateEv kind:function(arm,size=0x4) addr:0x020e4200
 _ZN17CFieldChargeStateD1Ev kind:function(arm,size=0x20) addr:0x020e4204 weak
-_Z19func_ov002_020e4224i kind:function(arm,size=0x74) addr:0x020e4224
+_Z23FindTeleportDestinationi kind:function(arm,size=0x74) addr:0x020e4224
 _ZN19CFieldTeleportStateC1Ev kind:function(arm,size=0x3c) addr:0x020e4298
 _ZN19CFieldTeleportState5EnterEP13CFieldContext kind:function(arm,size=0x1c8) addr:0x020e42d4
 _ZN19CFieldTeleportState5LeaveEP13CFieldContext kind:function(arm,size=0xe0) addr:0x020e449c
@@ -362,40 +362,40 @@ _ZN21CFieldToGameOverState5EnterEP13CFieldContext kind:function(arm,size=0x9c) a
 _ZN21CFieldToGameOverState5LeaveEP13CFieldContext kind:function(arm,size=0x4) addr:0x020e8d14
 _ZN21CFieldToGameOverState4ProcEP13CFieldContexti kind:function(arm,size=0x1dc) addr:0x020e8d18
 _ZN21CFieldToGameOverState9DrawStateEv kind:function(arm,size=0x4) addr:0x020e8ef4
-_ZN17Unkov002_020e8ef8C1Ev kind:function(arm,size=0x38) addr:0x020e8ef8
-_Z19func_ov002_020e8f30P17Unkov002_020e8ef8 kind:function(arm,size=0x4c) addr:0x020e8f30
-_ZN18CFieldPokemonState7func_v2Ev kind:function(arm,size=0x4) addr:0x020e8f7c
-_ZN17Unkov002_020e8ef819func_ov002_020e8f80EP13CFieldPokemon kind:function(arm,size=0x28) addr:0x020e8f80
-_ZN17Unkov002_020e8ef819func_ov002_020e8fa8Ev kind:function(arm,size=0x50) addr:0x020e8fa8
+_ZN21FieldEnemyStateManageC1Ev kind:function(arm,size=0x38) addr:0x020e8ef8
+_Z18ReleaseEnemyStatesP21FieldEnemyStateManage kind:function(arm,size=0x4c) addr:0x020e8f30
+_ZN18CFieldPokemonState7ReleaseEv kind:function(arm,size=0x4) addr:0x020e8f7c
+_ZN21FieldEnemyStateManage11AttachStateEP13CFieldPokemon kind:function(arm,size=0x28) addr:0x020e8f80
+_ZN21FieldEnemyStateManage10AllocStateEv kind:function(arm,size=0x50) addr:0x020e8fa8
 _ZN23CFieldEnemyPokemonStateC1Ev kind:function(arm,size=0x28) addr:0x020e8ff8
-_ZN23CFieldEnemyPokemonState7func_v0Ev kind:function(arm,size=0x20) addr:0x020e9020
-_ZN23CFieldEnemyPokemonState7func_v1EiP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e9040
-_ZN23CFieldEnemyPokemonState7func_v3EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x108) addr:0x020e9044
+_ZN23CFieldEnemyPokemonState4InitEv kind:function(arm,size=0x20) addr:0x020e9020
+_ZN23CFieldEnemyPokemonState6UpdateEiP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e9040
+_ZN23CFieldEnemyPokemonState12OnTouchPressEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x108) addr:0x020e9044
 _ZN13CFieldPokemon8func_v38Ev kind:function(arm,size=0x18) addr:0x020e914c
-_ZN23CFieldEnemyPokemonState7func_v4EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x2c) addr:0x020e9164
-_ZN23CFieldEnemyPokemonState7func_v5EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x2c) addr:0x020e9190
+_ZN23CFieldEnemyPokemonState14OnTouchReleaseEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x2c) addr:0x020e9164
+_ZN23CFieldEnemyPokemonState12OnTouchLeaveEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x2c) addr:0x020e9190
 _ZN23CFieldEnemyPokemonState7func_v7EiP13CFieldPokemon kind:function(arm,size=0x10) addr:0x020e91bc
-_ZN23CFieldEnemyPokemonState7func_v8Ev kind:function(arm,size=0x1c) addr:0x020e91cc
-_ZN18CFieldPokemonState7func_v6EP11CFieldActori kind:function(arm,size=0x4) addr:0x020e91e8
-_ZN18CFieldPokemonState7func_v8Ev kind:function(arm,size=0x4) addr:0x020e91ec
+_ZN23CFieldEnemyPokemonState5ResetEv kind:function(arm,size=0x1c) addr:0x020e91cc
+_ZN18CFieldPokemonState11OnCollisionEP11CFieldActori kind:function(arm,size=0x4) addr:0x020e91e8
+_ZN18CFieldPokemonState5ResetEv kind:function(arm,size=0x4) addr:0x020e91ec
 _ZN18CFieldPokemonState7func_v7EiP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e91f0
-_ZN18CFieldPokemonState7func_v5EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e91f4
-_ZN18CFieldPokemonState7func_v4EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e91f8
-_ZN18CFieldPokemonState7func_v3EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e91fc
-_ZN18CFieldPokemonState7func_v0Ev kind:function(arm,size=0x4) addr:0x020e9200
-_ZN20CFieldCompanionState7func_v0Ev kind:function(arm,size=0x10) addr:0x020e9204
-_ZN20CFieldCompanionState7func_v1EiP13CFieldPokemon kind:function(arm,size=0x258) addr:0x020e9214
-_ZN20CFieldCompanionState19func_ov002_020e946cEP13CFieldPokemoni kind:function(arm,size=0x260) addr:0x020e946c
-_ZN20CFieldCompanionState19func_ov002_020e96ccEP13CFieldPokemoni kind:function(arm,size=0x1a0) addr:0x020e96cc
-_ZN20CFieldCompanionState19func_ov002_020e986cEP13CFieldPokemoni kind:function(arm,size=0x38) addr:0x020e986c
-_ZN20CFieldCompanionState19func_ov002_020e98a4EP13CFieldPokemonP4Vec2S3_ kind:function(arm,size=0x74) addr:0x020e98a4
-_ZN20CFieldCompanionState7func_v3EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x1d0) addr:0x020e9918
-_ZN25CFieldPartnerPokemonState7func_v3EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0xa0) addr:0x020e9ae8
-_ZN25CFieldPartnerPokemonState7func_v4EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x2c) addr:0x020e9b88
-_ZN25CFieldPartnerPokemonState7func_v5EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x2c) addr:0x020e9bb4
-_ZN25CFieldPartnerPokemonState7func_v1EiP13CFieldPokemon kind:function(arm,size=0x3f8) addr:0x020e9be0
-_ZN25CFieldPartnerPokemonState19func_ov002_020e9fd8EP4Vec2 kind:function(arm,size=0x168) addr:0x020e9fd8
-_ZN25CFieldPartnerPokemonState19func_ov002_020ea140Ev kind:function(arm,size=0x10) addr:0x020ea140
+_ZN18CFieldPokemonState12OnTouchLeaveEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e91f4
+_ZN18CFieldPokemonState14OnTouchReleaseEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e91f8
+_ZN18CFieldPokemonState12OnTouchPressEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x020e91fc
+_ZN18CFieldPokemonState4InitEv kind:function(arm,size=0x4) addr:0x020e9200
+_ZN20CFieldCompanionState4InitEv kind:function(arm,size=0x10) addr:0x020e9204
+_ZN20CFieldCompanionState6UpdateEiP13CFieldPokemon kind:function(arm,size=0x258) addr:0x020e9214
+_ZN20CFieldCompanionState12FollowLeaderEP13CFieldPokemoni kind:function(arm,size=0x260) addr:0x020e946c
+_ZN20CFieldCompanionState18FollowPokemonAheadEP13CFieldPokemoni kind:function(arm,size=0x1a0) addr:0x020e96cc
+_ZN20CFieldCompanionState13SetFollowAnimEP13CFieldPokemoni kind:function(arm,size=0x38) addr:0x020e986c
+_ZN20CFieldCompanionState12UpdateFacingEP13CFieldPokemonP4Vec2S3_ kind:function(arm,size=0x74) addr:0x020e98a4
+_ZN20CFieldCompanionState12OnTouchPressEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x1d0) addr:0x020e9918
+_ZN25CFieldPartnerPokemonState12OnTouchPressEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0xa0) addr:0x020e9ae8
+_ZN25CFieldPartnerPokemonState14OnTouchReleaseEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x2c) addr:0x020e9b88
+_ZN25CFieldPartnerPokemonState12OnTouchLeaveEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x2c) addr:0x020e9bb4
+_ZN25CFieldPartnerPokemonState6UpdateEiP13CFieldPokemon kind:function(arm,size=0x3f8) addr:0x020e9be0
+_ZN25CFieldPartnerPokemonState13ArrangeAroundEP4Vec2 kind:function(arm,size=0x168) addr:0x020e9fd8
+_ZN25CFieldPartnerPokemonState14ResetAnimStateEv kind:function(arm,size=0x10) addr:0x020ea140
 _ZN20CFieldCompanionStateC1Ev kind:function(arm,size=0x50) addr:0x020ea150 weak
 _ZN20FieldCompanionManageC1Ev kind:function(arm,size=0xcc) addr:0x020ea1a0
 _ZN20CFieldCompanionStateD1Ev kind:function(arm,size=0x4) addr:0x020ea26c weak
@@ -409,26 +409,26 @@ _ZN20FieldCompanionManage16ReleaseFollowersEv kind:function(arm,size=0x54) addr:
 _ZN20FieldCompanionManage10AllocStateEv kind:function(arm,size=0x50) addr:0x020ea6c4
 _ZN20FieldCompanionManage9FreeStateEP20CFieldCompanionState kind:function(arm,size=0x4c) addr:0x020ea714
 _ZN17CFieldPartyManage7func_v8Ev kind:function(arm,size=0x2c) addr:0x020ea760
-_ZN17CFieldPartyManage19func_ov002_020ea78cEP4Vec2 kind:function(arm,size=0x134) addr:0x020ea78c
-_ZN12CActorManage19func_ov002_020ea8c0Eii kind:function(arm,size=0x94) addr:0x020ea8c0
+_ZN17CFieldPartyManage7PlaceAtEP4Vec2 kind:function(arm,size=0x134) addr:0x020ea78c
+_ZN12CActorManage23FindObjectIdByPokemonIdEii kind:function(arm,size=0x94) addr:0x020ea8c0
 _ZN17CFieldPartyManage7func_v6Ei kind:function(arm,size=0x20) addr:0x020ea954
-_ZN17CFieldPartyManage19func_ov002_020ea974Ev kind:function(arm,size=0xc8) addr:0x020ea974
-_ZN17CFieldPartyManage19func_ov002_020eaa3cEi kind:function(arm,size=0xe0) addr:0x020eaa3c
-_ZN17CFieldPartyManage19func_ov002_020eab1cEi kind:function(arm,size=0xc) addr:0x020eab1c
-_ZN17CFieldPartyManage19func_ov002_020eab28EP4Vec2 kind:function(arm,size=0x3a0) addr:0x020eab28
-_ZN17CFieldPartyManage19func_ov002_020eaec8EP4Vec2S1_iS1_i kind:function(arm,size=0x190) addr:0x020eaec8
-_ZN17CFieldPartyManage19func_ov002_020eb058Eii kind:function(arm,size=0x190) addr:0x020eb058
-_ZN17CFieldPartyManage19func_ov002_020eb1e8Ev kind:function(arm,size=0x204) addr:0x020eb1e8
+_ZN17CFieldPartyManage17UpdateArrangementEv kind:function(arm,size=0xc8) addr:0x020ea974
+_ZN17CFieldPartyManage17UpdatePartyActorsEi kind:function(arm,size=0xe0) addr:0x020eaa3c
+_ZN17CFieldPartyManage24UpdatePartyActorsWrapperEi kind:function(arm,size=0xc) addr:0x020eab1c
+_ZN17CFieldPartyManage13ArrangeAroundEP4Vec2 kind:function(arm,size=0x3a0) addr:0x020eab28
+_ZN17CFieldPartyManage13IsPathBlockedEP4Vec2S1_iS1_i kind:function(arm,size=0x190) addr:0x020eaec8
+_ZN17CFieldPartyManage12SetAbsorbingEii kind:function(arm,size=0x190) addr:0x020eb058
+_ZN17CFieldPartyManage21IsAbsorbChangePendingEv kind:function(arm,size=0x204) addr:0x020eb1e8
 _ZN17CFieldPartyManage7func_v5EP6CActor kind:function(arm,size=0x2c) addr:0x020eb3ec
 _ZN17CFieldPartyManageD0Ev kind:function(arm,size=0x1c) addr:0x020eb418 weak
 _ZN20CFieldPartyNpcManage7func_v8Ev kind:function(arm,size=0x20) addr:0x020eb434
-_ZN20CFieldPartyNpcManage19func_ov002_020eb454EP4Vec2 kind:function(arm,size=0xb4) addr:0x020eb454
+_ZN20CFieldPartyNpcManage7PlaceAtEP4Vec2 kind:function(arm,size=0xb4) addr:0x020eb454
 _ZN20CFieldPartyNpcManage7func_v6Ei kind:function(arm,size=0x64) addr:0x020eb508
-_ZN20CFieldPartyNpcManage19func_ov002_020eb56cEP4Vec2 kind:function(arm,size=0x22c) addr:0x020eb56c
-_ZN20CFieldPartyNpcManage19func_ov002_020eb798EP14CFieldPartyNpc kind:function(arm,size=0x74) addr:0x020eb798
-_ZN20CFieldPartyNpcManage19func_ov002_020eb80cEi kind:function(arm,size=0xd4) addr:0x020eb80c
-_ZN20CFieldPartyNpcManage19func_ov002_020eb8e0Ev kind:function(arm,size=0x78) addr:0x020eb8e0
-_ZN20CFieldPartyNpcManage19func_ov002_020eb958Ev kind:function(arm,size=0x78) addr:0x020eb958
+_ZN20CFieldPartyNpcManage13ArrangeAroundEP4Vec2 kind:function(arm,size=0x22c) addr:0x020eb56c
+_ZN20CFieldPartyNpcManage16SetFollowTargetsEP14CFieldPartyNpc kind:function(arm,size=0x74) addr:0x020eb798
+_ZN20CFieldPartyNpcManage12SetAbsorbingEi kind:function(arm,size=0xd4) addr:0x020eb80c
+_ZN20CFieldPartyNpcManage15IsAbsorbPendingEv kind:function(arm,size=0x78) addr:0x020eb8e0
+_ZN20CFieldPartyNpcManage16IsReleasePendingEv kind:function(arm,size=0x78) addr:0x020eb958
 _ZN20CFieldPartyNpcManageD0Ev kind:function(arm,size=0x1c) addr:0x020eb9d0 weak
 _ZN14CFieldPartyNpcC1Ev kind:function(arm,size=0x5c) addr:0x020eb9ec
 _ZN14CFieldPartyNpc7func_v2Ei kind:function(arm,size=0x344) addr:0x020eba48
@@ -1395,9 +1395,9 @@ _ZN27CCommuFieldTargetClearState19func_ov002_021124c8Ev kind:function(arm,size=0
 _ZN27CCommuFieldTargetClearStateD0Ev kind:function(arm,size=0x14) addr:0x02112530 weak
 _ZN27CCommuFieldTargetClearStateD1Ev kind:function(arm,size=0x4) addr:0x02112544 weak
 _ZThn4_N27CCommuFieldTargetClearState7func_v0EiPv kind:function(arm,size=0x10) addr:0x02112548 weak
-_ZN30CCommuFieldPartnerPokemonState7func_v3EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x68) addr:0x02112558
-_ZN30CCommuFieldPartnerPokemonState7func_v4EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x021125c0
-_ZN30CCommuFieldPartnerPokemonState7func_v5EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x021125c4
+_ZN30CCommuFieldPartnerPokemonState12OnTouchPressEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x68) addr:0x02112558
+_ZN30CCommuFieldPartnerPokemonState14OnTouchReleaseEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x021125c0
+_ZN30CCommuFieldPartnerPokemonState12OnTouchLeaveEP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x021125c4
 _ZN30CCommuFieldAuthoringEventState5EnterEP13CFieldContext kind:function(arm,size=0xa8) addr:0x021125c8
 _ZN30CCommuFieldAuthoringEventState4ProcEP13CFieldContexti kind:function(arm,size=0x50c) addr:0x02112670
 _ZN30CCommuFieldAuthoringEventState9DrawStateEv kind:function(arm,size=0x4) addr:0x02112b7c
@@ -2052,8 +2052,8 @@ gClearSkillStepFrameCounts kind:data(any) addr:0x0211fa38
 gClearSkillStepAnims kind:data(any) addr:0x0211fa40
 gFieldMoveKindEffects kind:data(any) addr:0x0211fa48
 gFieldMoveKindTextures kind:data(any) addr:0x0211fa60
-data_ov002_0211fa88 kind:data(any) addr:0x0211fa88
-data_ov002_0211faa4 kind:data(any) addr:0x0211faa4
+gPartySpotRadii kind:data(any) addr:0x0211fa88
+gPartySpotSteps kind:data(any) addr:0x0211faa4
 data_ov002_0211fadc kind:data(byte[6]) addr:0x0211fadc
 data_ov002_0211fae2 kind:data(byte[6]) addr:0x0211fae2
 data_ov002_0211fae8 kind:data(any) addr:0x0211fae8
@@ -2303,7 +2303,7 @@ __FUNCTION__$6109 kind:data(byte[5]) addr:0x021213f8 local
 _ZTI19CFieldTeleportState kind:data(any) addr:0x02121400 weak
 _ZTS19CFieldTeleportState kind:data(byte[22]) addr:0x0212140c weak
 _ZTV19CFieldTeleportState kind:data(any) addr:0x02121424
-data_ov002_02121444 kind:data(any) addr:0x02121444
+gTeleportDestinations kind:data(any) addr:0x02121444
 @6671 kind:data(byte[23]) addr:0x02121480 local
 __FUNCTION__$5837 kind:data(byte[5]) addr:0x02121498 local
 _ZTI19CFieldPokePortState kind:data(any) addr:0x021214a0 weak
@@ -2650,23 +2650,23 @@ gFieldToEventSkyState kind:bss(size=0x4) addr:0x02129024
 gFieldChapterJumpState kind:bss(size=0xc) addr:0x02129034
 gFieldRestartState kind:bss(size=0x4) addr:0x02129040
 @6174 kind:bss addr:0x02129044 local
-data_ov002_02129050 kind:bss(size=0x68) addr:0x02129050
+gFieldChargeState kind:bss(size=0x68) addr:0x02129050
 @6001 kind:bss addr:0x021290b8 local
-data_ov002_021290c4 kind:bss(size=0x70) addr:0x021290c4
+gFieldTeleportState kind:bss(size=0x70) addr:0x021290c4
 @5789 kind:bss addr:0x02129134 local
-data_ov002_02129140 kind:bss(size=0x74) addr:0x02129140
+gFieldPokePortState kind:bss(size=0x74) addr:0x02129140
 @6242 kind:bss addr:0x021291b4 local
-data_ov002_021291c0 kind:bss(size=0x74) addr:0x021291c0
-data_ov002_02129234 kind:bss(size=0x10) addr:0x02129234
-data_ov002_02129244 kind:bss(size=0x4) addr:0x02129244
-data_ov002_02129248 kind:bss(size=0x584) addr:0x02129248
+gMultiPlayPartnerAddFieldPartyState kind:bss(size=0x74) addr:0x021291c0
+gFieldPartyAbsorbState kind:bss(size=0x10) addr:0x02129234
+gFieldToGameOverState kind:bss(size=0x4) addr:0x02129244
+gFieldEnemyStateManage kind:bss(size=0x584) addr:0x02129248
 _ZGVdata_ov002_021297d0$6541 kind:bss addr:0x021297cc local
 data_ov002_021297d0$6541 kind:bss(size=0x40) addr:0x021297d0 local
 @6499 kind:bss addr:0x02129810 local
-data_ov002_0212981c kind:bss(size=0x2c) addr:0x0212981c
+gFieldPartyManage kind:bss(size=0x2c) addr:0x0212981c
 _ZGVoffsets$5736 kind:bss addr:0x02129848 local
 @5724 kind:bss addr:0x0212984c local
-data_ov002_02129858 kind:bss addr:0x02129858
+gFieldPartyNpcManage kind:bss addr:0x02129858
 offsets$5736 kind:bss(size=0x38) addr:0x0212986c local
 @5599 kind:bss addr:0x021298a4 local
 gFieldTouchManage kind:bss(size=0x20) addr:0x021298b0

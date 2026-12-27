@@ -354,8 +354,8 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     if (npcs) {
         npcs->func_v3(info->mCapacities[10]);
     }
-    data_ov002_0212981c.func_v3(info->mCapacities[1]);
-    data_ov002_02129858.func_v3(info->mCapacities[2]);
+    gFieldPartyManage.func_v3(info->mCapacities[1]);
+    gFieldPartyNpcManage.func_v3(info->mCapacities[2]);
     mMap.mUnk_04 = 0x80000000;
     mUpdateFlags = -1;
     mContactPokemon = NULL;
@@ -381,11 +381,11 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
 }
 
 CFieldPartyManage *GetPartyManage(void) {
-    return &data_ov002_0212981c;
+    return &gFieldPartyManage;
 }
 
 CFieldPartyNpcManage *GetPartyNpcManage(void) {
-    return &data_ov002_02129858;
+    return &gFieldPartyNpcManage;
 }
 
 void CFieldContext::ReleaseField() {
@@ -502,8 +502,8 @@ void CFieldContext::ReleaseManagers() {
     gFieldTouchManage.Release();
     gFieldButtonManage.Release();
     UnloadChapterFiles();
-    data_ov002_0212981c.ReleaseActors();
-    data_ov002_02129858.ReleaseActors();
+    gFieldPartyManage.ReleaseActors();
+    gFieldPartyNpcManage.ReleaseActors();
     mPlayerDataManage.Release();
     mPartyDataManage.Release();
     mStateDataManage.Release();
@@ -579,12 +579,12 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         if ((GetActiveFlags() & 0x10) && mMapKind != 6 && mMapKind != 5 && mMapKind != 0xb &&
             !gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed && !gSaveData.GetSaveValue_inline()->mIsPartyHidden &&
             isUpdatingCompanions) {
-            CActorManage *v1 = &data_ov002_0212981c;
+            CActorManage *v1 = &gFieldPartyManage;
             v1->func_v6(frames);
         }
         if ((GetActiveFlags() & 0x40000) && !gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden &&
             isUpdatingCompanions) {
-            CActorManage *v2 = &data_ov002_02129858;
+            CActorManage *v2 = &gFieldPartyNpcManage;
             v2->func_v6(frames);
         }
         if (GetActiveFlags() & 0x400) {
@@ -781,11 +781,11 @@ void CFieldContext::AddFieldDrawables() {
     if ((v4 & 0x20) != 0 && (v4 = mMapKind) != 6 && v4 != 5 && v4 != 0xb) {
         SaveBlock *q = gSaveData.GetSaveValue_inline();
         if (q->mIsPartyAbsorbed == 0 && q->mIsPartyHidden == 0) {
-            data_ov002_0212981c.func_v3();
+            gFieldPartyManage.func_v3();
         }
     }
     if ((GetActiveFlags() & 0x80000) != 0 && gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden == 0) {
-        data_ov002_02129858.func_v3();
+        gFieldPartyNpcManage.func_v3();
     }
     if ((GetActiveFlags() & 0x800) != 0) {
         v6 = mWildPokemonManage;
@@ -1662,7 +1662,7 @@ void CFieldNpc::Enable() {
     mEnabled = 1;
 }
 
-extern class Unkov002_020e8ef8 data_ov002_02129248;
+extern class FieldEnemyStateManage gFieldEnemyStateManage;
 
 void CFieldContext::UnloadMap() {
     CFieldActorManage *npcs;
@@ -1683,7 +1683,7 @@ void CFieldContext::UnloadMap() {
     }
     mTargetObjectManage->RemoveAllActors();
     mWildPokemonManage->RemoveAllActors();
-    func_ov002_020e8f30(&data_ov002_02129248);
+    ReleaseEnemyStates(&gFieldEnemyStateManage);
     mMapActorDataManage.DeleteAllData();
     mapCollision = mUnk_1df4;
     if (mapCollision != NULL) {
@@ -1756,8 +1756,8 @@ void CFieldContext::FinishMapChange() {
     if (mPartnerPokemon) {
         mPartnerPokemon->SetPosition(GetPlayer(-1)->GetPosition());
     }
-    data_ov002_0212981c.func_ov002_020ea78c(GetPlayer(-1)->GetPosition());
-    data_ov002_02129858.func_ov002_020eb454(GetPlayer(-1)->GetPosition());
+    gFieldPartyManage.PlaceAt(GetPlayer(-1)->GetPosition());
+    gFieldPartyNpcManage.PlaceAt(GetPlayer(-1)->GetPosition());
     if (!gSoundManager.func_02021c0c() && !gSoundManager.HasStoredSeq()) {
         gSoundManager.LoadMapSeqGroup();
         gSoundManager.StartMapSeq(0);
@@ -1862,17 +1862,17 @@ void *CFieldContext::GetState(s32 stateId) {
         case 0x17:
             return &gFieldRestartState;
         case 0x11:
-            return &data_ov002_02129050;
+            return &gFieldChargeState;
         case 0x12:
-            return &data_ov002_021290c4;
+            return &gFieldTeleportState;
         case 0x13:
-            return &data_ov002_02129140;
+            return &gFieldPokePortState;
         case 0x14:
-            return &data_ov002_021291c0;
+            return &gMultiPlayPartnerAddFieldPartyState;
         case 0x15:
-            return &data_ov002_02129234;
+            return &gFieldPartyAbsorbState;
         case 0x16:
-            return &data_ov002_02129244;
+            return &gFieldToGameOverState;
     }
     return NULL;
 }
@@ -2169,7 +2169,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             ((CFieldPartnerPokemonState *) q)
                 ->LoadParty_inline((c->mBodyWidth / 2 + 1) << 12, (c->mBodyHeight / 2 + 1) << 12);
             q->LoadParty_inline2(-((c->mBodyWidth / 2 + 10) << 12), -((c->mBodyHeight / 2 + 5) << 12));
-            ((CFieldPartnerPokemonState *) q)->mUnk_140 = (c->mCollisionRadius / 2) << 12;
+            ((CFieldPartnerPokemonState *) q)->mCollisionRadius = (c->mCollisionRadius / 2) << 12;
         }
     }
 
@@ -2177,7 +2177,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
     s32 n = gSaveData.GetPartyCount(party);
     for (s32 i = 0; i < n; i++) {
         s32 k = AllocPartySlot();
-        p = (CFieldPokemon *) data_ov002_0212981c.AddActor(GetPartyPokemon(k), 0);
+        p = (CFieldPokemon *) gFieldPartyManage.AddActor(GetPartyPokemon(k), 0);
 
         if (p != NULL) {
             s32 d = gSaveData.GetPartyPokemonId(i, party);
@@ -2210,7 +2210,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
 
     n = gSaveData.GetPartyNpcCount();
     for (s32 i = 0; i < n; i++) {
-        p = (CFieldPokemon *) data_ov002_02129858.AddActor(GetPartyNpc(i), 0);
+        p = (CFieldPokemon *) gFieldPartyNpcManage.AddActor(GetPartyNpc(i), 0);
 
         if (p != NULL) {
             struct ActorData *r;
@@ -2242,12 +2242,12 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             }
         }
     }
-    data_ov002_02129858.func_ov002_020eb454(GetPlayer(-1)->GetPosition());
+    gFieldPartyNpcManage.PlaceAt(GetPlayer(-1)->GetPosition());
 }
 
 static inline void UpdatePartyLoad_inline(CFieldPartnerPokemonState *a, s32 b, s32 c) {
-    a->mUnk_138 = b << 12;
-    a->mUnk_13c = c << 12;
+    a->mSpotDistanceX = b << 12;
+    a->mSpotDistanceY = c << 12;
 }
 
 s32 CFieldContext::UpdatePartyLoad() {
@@ -2318,9 +2318,9 @@ s32 CFieldContext::UpdatePartyLoad() {
                 UpdatePartyLoad_inline(f, a->mBodyWidth / 2 + 1, a->mBodyHeight / 2 + 1);
                 s32 g = (a->mBodyWidth / 2 + 10) << 12;
                 s32 h = (a->mBodyHeight / 2 + 5) << 12;
-                f->mUnk_08 = -g;
-                f->mUnk_0c = -h;
-                f->mUnk_140 = a->mCollisionRadius / 2 << 12;
+                f->mFollowOffsetX = -g;
+                f->mFollowOffsetY = -h;
+                f->mCollisionRadius = a->mCollisionRadius / 2 << 12;
                 mPartyLoadState = 3;
             }
             break;
@@ -2343,7 +2343,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 s32 a = gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty);
                 PokeParam *b = gPokeParamTable.GetEntry(a);
                 struct ActorData *c = mPartyLoader.mData;
-                CFieldPokemon *d = data_ov002_0212981c.AddActor(GetPartyPokemon(mPartyLoadSlot), 0);
+                CFieldPokemon *d = gFieldPartyManage.AddActor(GetPartyPokemon(mPartyLoadSlot), 0);
                 d->func_ov002_020f99b4();
                 d->mIsPartyMember = 1;
                 d->SetData(c, GetPartyVramBlock(mPartyLoadSlot));
@@ -2393,7 +2393,7 @@ s32 CFieldContext::UpdatePartyLoad() {
         }
         case 6:
             if (mPartyLoader.func_ov002_020f62f8()) {
-                CFieldActor *a = (CFieldActor *) data_ov002_02129858.AddActor(GetPartyNpc(mPartyLoadIndex), 0);
+                CFieldActor *a = (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), 0);
                 struct ActorData *b = mPartyLoader.mData;
                 a->SetData(b, GetPartyNpcVramBlock(mPartyLoadIndex));
                 a->mUnk_08 = gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[mPartyLoadIndex];
@@ -2413,11 +2413,11 @@ s32 CFieldContext::UpdatePartyLoad() {
         case 7:
             mPartyLoader.func_ov002_020f6248();
             mPartnerPokemon->Enable();
-            for (u32 a = 0; a < data_ov002_0212981c.mActorCount; a++) {
-                data_ov002_0212981c.GetActor(a)->Enable();
+            for (u32 a = 0; a < gFieldPartyManage.mActorCount; a++) {
+                gFieldPartyManage.GetActor(a)->Enable();
             }
-            for (u32 a = 0; a < data_ov002_02129858.mActorCount; a++) {
-                data_ov002_02129858.GetActor(a)->Enable();
+            for (u32 a = 0; a < gFieldPartyNpcManage.mActorCount; a++) {
+                gFieldPartyNpcManage.GetActor(a)->Enable();
             }
             mPartyLoadState = 0;
             break;
@@ -2761,15 +2761,15 @@ void CFieldContext::ClearActorOutlines() {
             npcs = mNpcManage;
         }
     }
-    for (partyIndex = 0; partyIndex < data_ov002_0212981c.mActorCount; partyIndex++) {
-        partyPokemon = data_ov002_0212981c.GetActor(partyIndex);
+    for (partyIndex = 0; partyIndex < gFieldPartyManage.mActorCount; partyIndex++) {
+        partyPokemon = gFieldPartyManage.GetActor(partyIndex);
         if (partyPokemon != NULL) {
             partyPokemon->mDrawImp.ClearOutline();
         }
     }
     partyNpcIndex = 0;
-    for (; partyNpcIndex < data_ov002_02129858.mActorCount; partyNpcIndex++) {
-        partyNpc = data_ov002_02129858.GetActor(partyNpcIndex);
+    for (; partyNpcIndex < gFieldPartyNpcManage.mActorCount; partyNpcIndex++) {
+        partyNpc = gFieldPartyNpcManage.GetActor(partyNpcIndex);
         if (partyNpc != NULL) {
             partyNpc->mDrawImp.ClearOutline();
         }

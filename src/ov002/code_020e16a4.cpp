@@ -215,8 +215,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 (a1->GetPlayer(-1))->func_ov002_0210107c();
                 a1->GetPlayer(-1)->func_v5(1, 1);
                 a1->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
-                data_ov002_0212981c.func_ov002_020ea78c(a1->GetPlayer(-1)->GetPosition());
-                data_ov002_02129858.func_ov002_020eb454(a1->GetPlayer(-1)->GetPosition());
+                gFieldPartyManage.PlaceAt(a1->GetPlayer(-1)->GetPosition());
+                gFieldPartyNpcManage.PlaceAt(a1->GetPlayer(-1)->GetPosition());
                 gSaveData.GetSaveValue_inline()->mRideKind = -1;
                 *&a1->GetPlayer(-1)->mRideKind = -1;
             }
@@ -296,7 +296,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         gSaveData.SetPartyNpc(i, mPartyNpcIds[i], mPartyNpcObjectIds[i], mPartyNpcNames[i]);
                         CFieldActor *s = a1->GetPartyNpc(i);
                         s->func_v4();
-                        s = (CFieldActor *) data_ov002_02129858.AddActor(s, 0);
+                        s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, 0);
                         s->SetPosition(&v);
                         s->SetData(r, a1->GetPartyNpcVramBlock(i));
                         s->mUnk_08 = mPartyNpcObjectIds[i];
@@ -324,7 +324,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             0, 0, 0, 0);
                         gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
                         CFieldPokemon *s =
-                            (CFieldPokemon *) (&data_ov002_0212981c)->CActorManage::AddActor(a1->GetPartyPokemon(n), 0);
+                            (CFieldPokemon *) (&gFieldPartyManage)->CActorManage::AddActor(a1->GetPartyPokemon(n), 0);
                         s->func_ov002_020f99b4();
                         s->mIsPartyMember = 1;
                         s->mUnk_08 = mPartyObjectIds[i];
@@ -400,7 +400,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             mActorDataLoader.func_ov002_020f6258(&a1->mPartyDataManage, d->mActorNumber + 0x6b7, 3, 12,
                                                                  u, a1->GetPartyActorBufferSize(), 0, 0, 0, 0);
                             gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
-                            CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
+                            CFieldPokemon *s = (CFieldPokemon *) (&gFieldPartyManage)
                                                    ->CActorManage::AddActor(a1->GetPartyPokemon(n), 0);
                             s->func_ov002_020f99b4();
                             s->mIsPartyMember = 1;
@@ -457,7 +457,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             switch (k >> 12 & 0xf) {
                 case 2: {
                     CFieldPokemon *s =
-                        (CFieldPokemon *) (&data_ov002_0212981c)->CActorManage::FindActor(mPartyObjectIds[k & 0xf]);
+                        (CFieldPokemon *) (&gFieldPartyManage)->CActorManage::FindActor(mPartyObjectIds[k & 0xf]);
                     PokeParam *d = s->mPokeParam;
                     s->SetData(r, a1->GetPartyVramBlock(k >> 4 & 0xf));
                     s->Enable();
@@ -481,7 +481,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s32 i = k & ~0x1000;
                     CFieldActor *s = a1->GetPartyNpc(i);
                     s->func_v4();
-                    s = (CFieldActor *) data_ov002_02129858.AddActor(s, 0);
+                    s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, 0);
                     s->SetPosition(&v);
                     s->SetData(r, a1->GetPartyNpcVramBlock(i));
                     s->mUnk_08 = mPartyNpcObjectIds[i];
@@ -527,7 +527,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             a1->mActiveFlags = 0xc8aff;
             func_ov002_020e18b4_inline5(1);
             if (!gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
-                data_ov002_0212981c.func_ov002_020eb058(0, 1);
+                gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
             }
             return;
         case 9:

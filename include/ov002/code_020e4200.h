@@ -15,13 +15,13 @@ public:
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct ActorDataAsyncLoad mUnk_14;
-    /* 58 */ struct ActorData *mUnk_58;
-    /* 5c */ CFieldActor *mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ CFieldPokemon *mUnk_64;
+    /* 04 */ s32 mState;
+    /* 08 */ s32 mFieldMoveLevel;
+    /* 0c */ BOOL mRemovesPokemon;
+    /* 10 */ s32 mNewGaugeValue;
+    /* 14 */ struct ActorDataAsyncLoad mActorDataLoader;
+    /* 58 */ struct ActorData *mActorData;
+    /* 5c */ CFieldActor *mActor;
+    /* 60 */ s32 mWaitFrames;
+    /* 64 */ CFieldPokemon *mPokemon;
 };

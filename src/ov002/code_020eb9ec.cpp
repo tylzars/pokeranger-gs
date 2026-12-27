@@ -80,7 +80,7 @@ void CFieldPartyNpc::func_v2(s32 frames) {
     } else {
         if (context && context->mStateId != 7) {
             if (mFollowTrail.mLeader == NULL) {
-                data_ov002_02129858.func_ov002_020eb798(this);
+                gFieldPartyNpcManage.SetFollowTargets(this);
             }
             if (mFollowTrail.IsLeaderMoving() == 0) {
                 if (mFollowTrail.MoveTowardLeader(this, 0x1ccc) == TRUE) {
