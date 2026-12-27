@@ -21,40 +21,40 @@
 #include "code_02085720.h"
 #include "main/code_02004774.h"
 
-u16 data_020ba622;
-u16 data_020ba62a;
-u16 data_020ba62e;
-u16 data_020ba626;
-u16 data_020ba62c;
 u16 data_020ba620;
+u16 data_020ba62a;
+u16 data_020ba622;
+u16 data_020ba626;
+u16 data_020ba62e;
 u16 data_020ba624;
 u16 data_020ba628;
-s32 (*data_020ba660)(...);
-s32 data_020ba644;
-s32 (*data_020ba654)(struct Unk020499a0 *);
-s32 data_020ba630;
-WirelessMessageCallback data_020ba650;
-s32 data_020ba638;
-s32 (*data_020ba664)(...);
-s32 data_020ba640;
-void (*data_020ba634)(WMBssDesc *);
-s32 data_020ba658;
-s32 data_020ba65c;
-s32 data_020ba64c;
-s32 (*data_020ba63c)(...);
-s32 data_020ba648;
-u16 data_020ba680[10] __attribute__((aligned(32)));
-ScanParam data_020ba6a0 __attribute__((aligned(32)));
+u16 data_020ba62c;
 ParentParameter data_020ba6c0 __attribute__((aligned(32)));
-struct Unk020ba700 data_020ba700[16] __attribute__((aligned(32)));
-WMBssDesc data_020ba760 __attribute__((aligned(32)));
-WMDataSet data_020ba820 __attribute__((aligned(32)));
 WMDataSharing data_020baa20 __attribute__((aligned(32)));
 WMDataSharing gWhKeySharing __attribute__((aligned(32)));
-u8 data_020bba60[24] __attribute__((aligned(32)));
+u8 data_020bc000[3840] __attribute__((aligned(32)));
+struct Unk020ba700 data_020ba700[16] __attribute__((aligned(32)));
 u8 data_020bba80[448] __attribute__((aligned(32)));
 u8 data_020bbc40[960] __attribute__((aligned(32)));
-u8 data_020bc000[3840] __attribute__((aligned(32)));
+u8 data_020bba60[24] __attribute__((aligned(32)));
+WMBssDesc data_020ba760 __attribute__((aligned(32)));
+WMDataSet data_020ba820 __attribute__((aligned(32)));
+ScanParam data_020ba6a0 __attribute__((aligned(32)));
+u16 data_020ba680[10] __attribute__((aligned(32)));
+s32 (*data_020ba654)(struct Unk020499a0 *);
+s32 data_020ba65c;
+s32 data_020ba644;
+s32 data_020ba658;
+s32 data_020ba64c;
+s32 data_020ba630;
+WirelessMessageCallback data_020ba650;
+void (*data_020ba634)(WMBssDesc *);
+s32 data_020ba638;
+s32 data_020ba640;
+s32 data_020ba648;
+s32 (*data_020ba63c)(...);
+s32 (*data_020ba660)(...);
+s32 (*data_020ba664)(...);
 
 const char *data_020a562c[23] = {
     "WM_ERRCODE_SUCCESS",         "WM_ERRCODE_FAILED",
@@ -106,6 +106,11 @@ const char *data_020a5600[11] = {
     "WH_SYSSTATE_CONNECTED",    "WH_SYSSTATE_DATASHARING", "WH_SYSSTATE_KEYSHARING", "WH_SYSSTATE_MEASURECHANNEL",
     "WH_SYSSTATE_CONNECT_FAIL", "WH_SYSSTATE_ERROR",       "WH_SYSSTATE_FATAL",
 };
+
+// Nothing calls this, so the linker leaves it out; its table is still in the data, between the two others.
+const char *GetWhErrorCodeName(s32 errorCode) {
+    return data_020a562c[errorCode];
+}
 
 const char *func_02049770(u32 a0, s32 a1) {
     return a0 < 0x1b ? data_020a5688[a0] : "N/A";

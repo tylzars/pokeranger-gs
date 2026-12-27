@@ -23,30 +23,30 @@ data_ov029_020d0ae0 kind:data(any) addr:0x020d0ae0
 data_ov029_020d0af0 kind:data(any) addr:0x020d0af0
 data_ov029_020d0ce4 kind:data(any) addr:0x020d0ce4
 _ZTI22CMultiPlayToFieldScene kind:data(any) addr:0x020d0ed8 weak
-data_ov029_020d0ee4 kind:data(any) addr:0x020d0ee4
-data_ov029_020d0ef4 kind:data(any) addr:0x020d0ef4
-data_ov029_020d0f04 kind:data(any) addr:0x020d0f04
-data_ov029_020d0f14 kind:data(any) addr:0x020d0f14
-data_ov029_020d0f24 kind:data(any) addr:0x020d0f24
-data_ov029_020d0f34 kind:data(any) addr:0x020d0f34
-data_ov029_020d0f44 kind:data(any) addr:0x020d0f44
-data_ov029_020d0f54 kind:data(any) addr:0x020d0f54
-data_ov029_020d0f64 kind:data(any) addr:0x020d0f64
-data_ov029_020d0f74 kind:data(any) addr:0x020d0f74
-data_ov029_020d0f84 kind:data(any) addr:0x020d0f84
-data_ov029_020d0f94 kind:data(any) addr:0x020d0f94
-data_ov029_020d0fa4 kind:data(any) addr:0x020d0fa4
-data_ov029_020d0fb4 kind:data(any) addr:0x020d0fb4
-data_ov029_020d0fc4 kind:data(any) addr:0x020d0fc4
-data_ov029_020d0fd4 kind:data(any) addr:0x020d0fd4
-data_ov029_020d0fe4 kind:data(any) addr:0x020d0fe4
-data_ov029_020d0ff4 kind:data(any) addr:0x020d0ff4
-data_ov029_020d1004 kind:data(any) addr:0x020d1004
-data_ov029_020d1014 kind:data(any) addr:0x020d1014
-data_ov029_020d1024 kind:data(any) addr:0x020d1024
-data_ov029_020d1034 kind:data(any) addr:0x020d1034
-data_ov029_020d1044 kind:data(any) addr:0x020d1044
-data_ov029_020d1054 kind:data(any) addr:0x020d1054
-data_ov029_020d1064 kind:data(any) addr:0x020d1064
+@5583 kind:data(byte[13]) addr:0x020d0ee4 local
+@5584 kind:data(byte[13]) addr:0x020d0ef4 local
+@5590 kind:data(byte[13]) addr:0x020d0f04 local
+@5585 kind:data(byte[13]) addr:0x020d0f14 local
+@5573 kind:data(byte[13]) addr:0x020d0f24 local
+@5574 kind:data(byte[13]) addr:0x020d0f34 local
+@5586 kind:data(byte[13]) addr:0x020d0f44 local
+@5575 kind:data(byte[13]) addr:0x020d0f54 local
+@5576 kind:data(byte[13]) addr:0x020d0f64 local
+@5587 kind:data(byte[13]) addr:0x020d0f74 local
+@5572 kind:data(byte[13]) addr:0x020d0f84 local
+@5571 kind:data(byte[13]) addr:0x020d0f94 local
+@5570 kind:data(byte[13]) addr:0x020d0fa4 local
+@5569 kind:data(byte[13]) addr:0x020d0fb4 local
+@5568 kind:data(byte[13]) addr:0x020d0fc4 local
+@5567 kind:data(byte[13]) addr:0x020d0fd4 local
+@5577 kind:data(byte[13]) addr:0x020d0fe4 local
+@5578 kind:data(byte[13]) addr:0x020d0ff4 local
+@5588 kind:data(byte[13]) addr:0x020d1004 local
+@5579 kind:data(byte[13]) addr:0x020d1014 local
+@5580 kind:data(byte[13]) addr:0x020d1024 local
+@5589 kind:data(byte[13]) addr:0x020d1034 local
+@5581 kind:data(byte[13]) addr:0x020d1044 local
+@5566 kind:data(byte[13]) addr:0x020d1054 local
+@5582 kind:data(byte[13]) addr:0x020d1064 local
 _ZTS22CMultiPlayToFieldScene kind:data(byte[25]) addr:0x020d1074 weak
 _ZTV22CMultiPlayToFieldScene kind:data(any) addr:0x020d1090
