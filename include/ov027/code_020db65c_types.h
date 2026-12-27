@@ -65,7 +65,7 @@ public:
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ struct Unkov027_020e4984 mUnk_24;
+    /* 24 */ struct Unkov027_020dfe50 mUnk_24;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;

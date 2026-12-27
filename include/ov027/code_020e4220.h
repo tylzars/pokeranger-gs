@@ -6,7 +6,6 @@
 #include "ov027/code_020df994.h"
 
 struct Unkov027_020e3ac0;
-struct Unkov027_020e4984;
 
 struct Unkov027_020e3a00E {};
 
@@ -20,16 +19,6 @@ struct Unkov027_020e3ac0 {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov027_020e4984 {
-    void func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2);
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov027_020e3ac0 **mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
 };
 
 /* pairs of a message and the number that goes with it */

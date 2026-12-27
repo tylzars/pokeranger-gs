@@ -168,7 +168,7 @@ void Unkov027_020dfe50::func_ov027_020e44a8(u32 a1) {
     v5.func_ov027_020e5234();
 }
 
-void Unkov027_020e4984::func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2) {
+void Unkov027_020dfe50::func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2) {
     u32 v1;
     u8 *v2;
     s32 v3;
@@ -184,14 +184,14 @@ void Unkov027_020e4984::func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2
     if (v1 >= 0x66) {
         v2 = &b0;
         do {
-            operator delete(mUnk_08[mUnk_0c]);
+            operator delete(mUnk_08.mUnk_00[mUnk_08.mUnk_04]);
             *v2 = 0;
-            v3 = mUnk_0c + 1;
-            mUnk_0c = v3;
-            if (v3 == mUnk_14) {
-                mUnk_0c = 0;
+            v3 = mUnk_08.mUnk_04 + 1;
+            mUnk_08.mUnk_04 = v3;
+            if (v3 == mUnk_08.mUnk_0c) {
+                mUnk_08.mUnk_04 = 0;
             }
-            mUnk_10 = mUnk_10 - 1;
+            mUnk_08.mUnk_08 = mUnk_08.mUnk_08 - 1;
             v4 = mUnk_00 - 0x33;
             mUnk_00 = v4;
         } while (v4 >= 0x66);
