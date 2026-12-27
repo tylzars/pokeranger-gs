@@ -243,6 +243,7 @@ public:
 class CFieldPartyNpc : public CFieldNpc {
 public:
     CFieldPartyNpc();
+    virtual ~CFieldPartyNpc() {}
     virtual void func_v2(s32 a1);
     virtual void func_v4();
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
@@ -296,6 +297,7 @@ public:
     s32 func_ov002_020fa070(s32 a1);
     void func_ov002_020fa0f4(s32 a1);
     CFieldPokemon();
+    virtual ~CFieldPokemon() {}
     void func_ov002_020f99b4();
     s32 func_ov002_020f9ff8();
     void func_ov002_020fa138(s32 a1);
@@ -769,7 +771,9 @@ public:
     virtual void func_v10();
     virtual CFieldPlayer *func_v11(s32 a);
     virtual s32 func_v12(s32 a);
-    virtual struct UnkStruct_020ea1a0 *func_v13(s32 a);
+    virtual struct UnkStruct_020ea1a0 *func_v13(s32 a) {
+        return &mUnk_130;
+    }
     virtual void *func_v14(s32 a);
     virtual CFieldWildPokemon *func_v15();
     virtual s32 func_v16();

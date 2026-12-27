@@ -327,8 +327,6 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     mUnk_21c4 = 1;
 }
 
-CTextureVramBlock::CTextureVramBlock() : mUnk_20(0) {}
-
 void CFieldContext::func_ov002_020d4ae8(struct Unk020d4140B *info) {
     CActorManage *v1;
     CActorManage *v2;
@@ -2092,31 +2090,15 @@ void CFieldContext::func_ov002_020d8bd0() {
     ((func_v13(-1)))->func_ov002_020ea670();
     {
         CFieldPartyManage b1;
-        (func_ov002_020d4ccc())->func_02012ae0();
+        func_ov002_020d4ccc()->func_02012ae0();
     }
     mUnk_12c->func_v7();
     mUnk_1e34.func_0200e978();
     {
         CFieldPartyNpcManage b0;
-        (func_ov002_020d4cd8())->func_02012ae0();
+        func_ov002_020d4cd8()->func_02012ae0();
     }
     func_ov002_020da31c();
-}
-
-UnkStruct_020ea1a0 *CFieldContext::func_v13(s32 a1) {
-    return &mUnk_130;
-}
-
-void CFieldActor::func_v7() {
-    CActorEffect *v2;
-
-    mUnk_04_0 = 0;
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        v2 = mUnk_5b0[v1];
-        if (v2) {
-            v2->func_v23(0);
-        }
-    }
 }
 
 static inline s32 func_ov002_020d8cf8_inline(s32 a) {

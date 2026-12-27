@@ -26,7 +26,17 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v7();
+    virtual void func_v7() {
+        CActorEffect *v2;
+
+        mUnk_04_0 = 0;
+        for (s32 v1 = 0; v1 < 4; v1++) {
+            v2 = mUnk_5b0[v1];
+            if (v2) {
+                v2->func_v23(0);
+            }
+        }
+    }
     virtual void func_v8(s32 a1, s32 a2, s32 a3);
     virtual void func_v9(s32 a1, s32 a2);
     virtual void func_v10(struct Unk020031ac *a1);

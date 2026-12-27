@@ -23,7 +23,6 @@ public:
     s32 func_ov002_020eaa3c(s32 a1);
     void func_ov002_020eab28(struct Unk020031ac *a1);
     s32 func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32 a3, Unk020031ac *a4, s32 a5);
-    virtual ~CFieldPartyManage() {}
     virtual void func_v5(CActor *a1);
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
@@ -55,7 +54,6 @@ class CFieldPartyNpc;
 class CFieldPartyNpcManage : public CActorManage {
 public:
     CFieldPartyNpcManage() {}
-    virtual ~CFieldPartyNpcManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
     void func_ov002_020eb454(struct Unk020031ac *a1);
