@@ -394,7 +394,7 @@ s32 CapturePlayerManage::PickDrawingPlayer() {
     if (count == 0) {
         return -1;
     }
-    pick = MATH_Rand16_i(&gRandContext, count);
+    pick = RandFromContext16(&gRandContext, count);
     return candidates[pick];
 }
 
@@ -418,7 +418,7 @@ s32 CapturePlayerManage::PickAssistingPlayer() {
     if (count == 0) {
         return -1;
     }
-    pick = MATH_Rand16_i(&gRandContext, count);
+    pick = RandFromContext16(&gRandContext, count);
     return candidates[pick];
 }
 
@@ -928,25 +928,25 @@ BOOL CCaptureStylerLine::UpdateColorAndLevelFrames() {
     u32 nextColorByte2;
 
     self = this;
-    if (self->mChargeLevel == 3) {
+    if (mChargeLevel == 3) {
         if ((gCurrentCaptureContext->mUpdateFrames & 7) == 0) {
-            nextColor = self->mColorIndex + 1;
+            nextColor = mColorIndex + 1;
             nextColorByte = nextColor & 0xff;
-            self->mColorIndex = nextColor;
+            mColorIndex = nextColor;
             if (nextColorByte >= 0xc) {
-                self->mColorIndex = 0;
+                mColorIndex = 0;
             }
         }
-        self->mLevelFrames++;
-        if (self->mLevelFrames >= 0x12c) {
-            self->mLevelFrames = 0x12c;
+        mLevelFrames++;
+        if (mLevelFrames >= 0x12c) {
+            mLevelFrames = 0x12c;
         }
     } else {
-        nextColor2 = self->mColorIndex + 1;
+        nextColor2 = mColorIndex + 1;
         nextColorByte2 = nextColor2 & 0xff;
-        self->mColorIndex = nextColor2;
+        mColorIndex = nextColor2;
         if (nextColorByte2 >= 0xc) {
-            self->mColorIndex = 0;
+            mColorIndex = 0;
         }
     }
     return TRUE;
@@ -1101,140 +1101,66 @@ void CCaptureStylerLine::SubmitDraw(IDrawableListener *listener) {
     }
 }
 
-struct Quad6550 {
-    s32 x0;
-    s32 y0;
-    s32 x1;
-    s32 y1;
-};
-struct Half6550 {
-    s32 x;
-    s32 y;
-};
-struct Trail6550 {
-    u8 pad_00[4];
-    u32 mCapacity;
-    s32 mPointCount;
-    u32 mStartIndex;
-    u8 pad_10[0x10];
-    Quad6550 *mSegments;
-    Half6550 *mSegmentSinCos;
-    u8 pad_28[0x21];
-    u8 mColorIndex;
-    u8 pad_4a[2];
-    BOOL mIsOwnLine;
-    u8 pad_50[8];
-    s32 mPaletteNumber;
-};
-struct Img6200 {
-    u8 pad_00[4];
-    s32 mFormat;
-    u8 pad_08[4];
-    s32 mVramKey;
-};
-struct Pltt6200 {
-    s32 mFormat;
-    s32 mVramKey;
-};
-struct Tex6200 {
-    u8 pad_00[0xc];
-    u32 mCharsCount;
-    u8 pad_10[8];
-    Pltt6200 *mPalette;
-    u8 pad_1c[4];
-    Img6200 **mChars;
-};
-struct Ref6200 {
-    u8 pad_00[0x4c];
-    BOOL mIsOwnLine;
-};
-struct Trail6200 {
-    u8 pad_00[4];
-    u32 mCapacity;
-    s32 mPointCount;
-    u32 mStartIndex;
-    u8 pad_10[0x10];
-    Quad6550 *mSegments;
-    Half6550 *mSegmentSinCos;
-    u8 pad_28[0x24];
-    BOOL mIsOwnLine;
-    u8 pad_50[4];
-    u16 mColor;
-    u16 pad_56;
-    s32 mPaletteNumber;
-    Tex6200 *mActorData;
-    Ref6200 *mLinkedLine;
-};
-static inline void TexCoord_6200(s16 texCoordS, s16 texCoordT) {
+static inline void WriteTexCoord(s16 texCoordS, s16 texCoordT) {
     reg_G3_TEXCOORD = (u16) texCoordS | (u16) texCoordT << 16;
 }
-static inline Img6200 *GetImg_6200(Tex6200 *actorData, u32 charIndex = 0) {
-    if (actorData->mChars != NULL && actorData->mCharsCount > charIndex) {
-        return actorData->mChars[charIndex];
-    }
-    return NULL;
-}
-static inline u32 PlttAddr_6200(Pltt6200 *palette) {
+static inline u32 GetPlttVramAddress(TexturePalette *palette) {
     return (u16) palette->mVramKey << 3;
 }
-static inline void PlttBase_6200(u32 addr, s32 fmt) {
-    reg_G3_TEXPLTT_BASE = addr >> (4 - (fmt == 2));
-}
 void CCaptureStylerLine::DrawNormal() {
-    Trail6200 *self = (Trail6200 *) this;
-    if (self->mPointCount < 2) {
+    if (mPointCount < 2) {
         return;
     }
-    Tex6200 *actorData = self->mActorData;
-    Img6200 *texture = GetImg_6200(actorData);
-    Pltt6200 *palette = self->mActorData->mPalette;
+    ActorDataView *actorData = (ActorDataView *) mActorData;
+    TextureView *texture = GetDataCharsTexture(actorData, 0);
+    TexturePalette *palette = ((ActorDataView *) mActorData)->mPalette;
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & ~0xe0000000 | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
-    PlttBase_6200(PlttAddr_6200(palette) + (self->mPaletteNumber << 5), palette->mFormat);
-    if (self->mIsOwnLine != FALSE || (self->mLinkedLine != NULL && self->mLinkedLine->mIsOwnLine != FALSE)) {
+    G3_TexPlttBase(GetPlttVramAddress(palette) + (mPaletteNumber << 5), palette->mFormat);
+    if (mIsOwnLine != FALSE || (mLinkedLine != NULL && mLinkedLine->mIsOwnLine != FALSE)) {
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
-        reg_G3_POLYGON_ATTR = 0x1000c0 | (self->mPaletteNumber + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (mPaletteNumber + 1 << 0x18);
     }
-    s32 width = self->mIsOwnLine != FALSE ? 4 : 2;
-    if (self->mLinkedLine != NULL && self->mLinkedLine->mIsOwnLine != FALSE) {
+    s32 width = mIsOwnLine != FALSE ? 4 : 2;
+    if (mLinkedLine != NULL && mLinkedLine->mIsOwnLine != FALSE) {
         width = 4;
     }
-    G3_Color(self->mColor);
+    G3_Color(mColor);
     G3_Begin(3);
-    u32 start = self->mStartIndex;
-    if (start >= self->mCapacity) {
-        start -= self->mCapacity;
+    u32 start = mStartIndex;
+    if (start >= mCapacity) {
+        start -= mCapacity;
     }
-    Half6550 *sinCos = &self->mSegmentSinCos[start];
-    Quad6550 *segment = &self->mSegments[start];
-    s32 startOffsetX = sinCos->x * width;
-    s32 startOffsetY = sinCos->y * width;
-    TexCoord_6200(0x20000 >> 8, 0);
-    G3_Vtx((segment->x0 + startOffsetX) >> 12, (segment->y0 - startOffsetY) >> 12, 0);
-    TexCoord_6200(0, 0);
-    G3_Vtx((segment->x0 - startOffsetX) >> 12, (segment->y0 + startOffsetY) >> 12, 0);
-    for (u32 i = 0; i < (u32) (self->mPointCount - 1); i++) {
-        u32 index = i + self->mStartIndex;
-        u32 nextIndex = i + 1 + self->mStartIndex;
-        if (index >= self->mCapacity) {
-            index -= self->mCapacity;
+    Vec2 *sinCos = &mSegmentSinCos[start];
+    LineSegment *segment = &mSegments[start];
+    s32 startOffsetX = sinCos->mX * width;
+    s32 startOffsetY = sinCos->mY * width;
+    WriteTexCoord(0x20000 >> 8, 0);
+    G3_Vtx((segment->mStart.mX + startOffsetX) >> 12, (segment->mStart.mY - startOffsetY) >> 12, 0);
+    WriteTexCoord(0, 0);
+    G3_Vtx((segment->mStart.mX - startOffsetX) >> 12, (segment->mStart.mY + startOffsetY) >> 12, 0);
+    for (u32 i = 0; i < (u32) (mPointCount - 1); i++) {
+        u32 index = i + mStartIndex;
+        u32 nextIndex = i + 1 + mStartIndex;
+        if (index >= mCapacity) {
+            index -= mCapacity;
         }
-        if (nextIndex >= self->mCapacity) {
-            nextIndex -= self->mCapacity;
+        if (nextIndex >= mCapacity) {
+            nextIndex -= mCapacity;
         }
-        Quad6550 *current = &self->mSegments[index];
-        s32 angleIndex = FX_Atan2Idx(self->mSegmentSinCos[index].y + self->mSegmentSinCos[nextIndex].y,
-                                     self->mSegmentSinCos[index].x + self->mSegmentSinCos[nextIndex].x) >>
+        LineSegment *current = &mSegments[index];
+        s32 angleIndex = FX_Atan2Idx(mSegmentSinCos[index].mY + mSegmentSinCos[nextIndex].mY,
+                                     mSegmentSinCos[index].mX + mSegmentSinCos[nextIndex].mX) >>
                          4;
         s32 sine = FX_SinCosTable_[angleIndex * 2];
         s32 cosine = FX_SinCosTable_[angleIndex * 2 + 1];
         s32 offsetX = width * cosine;
         s32 offsetY = width * sine;
         s32 texT = (i & 0x1f) << 12;
-        TexCoord_6200(0x20000 >> 8, texT >> 8);
-        G3_Vtx((current->x1 + offsetX) >> 12, (current->y1 - offsetY) >> 12, i);
-        TexCoord_6200(0, texT >> 8);
-        G3_Vtx((current->x1 - offsetX) >> 12, (current->y1 + offsetY) >> 12, i);
+        WriteTexCoord(0x20000 >> 8, texT >> 8);
+        G3_Vtx((current->mEnd.mX + offsetX) >> 12, (current->mEnd.mY - offsetY) >> 12, i);
+        WriteTexCoord(0, texT >> 8);
+        G3_Vtx((current->mEnd.mX - offsetX) >> 12, (current->mEnd.mY + offsetY) >> 12, i);
     }
     G3_End();
 }
@@ -1242,93 +1168,91 @@ void CCaptureStylerLine::DrawNormal() {
 extern const u16 gStylerLineColors[];
 
 void CCaptureStylerLine::DrawCharged() {
-    Trail6550 *self = (Trail6550 *) this;
-    u32 colorIndex = self->mColorIndex;
+    u32 colorIndex = mColorIndex;
     u32 i;
-    if (self->mIsOwnLine != FALSE) {
+    if (mIsOwnLine != FALSE) {
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
-        reg_G3_POLYGON_ATTR = 0x1000c0 | (self->mPaletteNumber + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (mPaletteNumber + 1 << 0x18);
     }
     reg_G3_TEXIMAGE_PARAM = 0x41230000;
     reg_G3_TEXPLTT_BASE = 0;
-    if (self->mPointCount < 2) {
+    if (mPointCount < 2) {
         return;
     }
     G3_Begin(3);
-    u32 start = self->mStartIndex;
-    if (start >= self->mCapacity) {
-        start -= self->mCapacity;
+    u32 start = mStartIndex;
+    if (start >= mCapacity) {
+        start -= mCapacity;
     }
-    Half6550 *sinCos = &self->mSegmentSinCos[start];
-    Quad6550 *segment = &self->mSegments[start];
-    s32 startSin = sinCos->x;
-    s32 startCos = sinCos->y;
+    Vec2 *sinCos = &mSegmentSinCos[start];
+    LineSegment *segment = &mSegments[start];
+    s32 startSin = sinCos->mX;
+    s32 startCos = sinCos->mY;
     G3_Color(gStylerLineColors[colorIndex]);
-    G3_Vtx((segment->x0 + (startSin << 1)) >> 12, (segment->y0 - (startCos << 1)) >> 12, 0);
-    G3_VtxXY((segment->x0 - (startSin << 1)) >> 12, (segment->y0 + (startCos << 1)) >> 12);
-    for (i = 0; i < (self->mPointCount - 1); i++) {
+    G3_Vtx((segment->mStart.mX + (startSin << 1)) >> 12, (segment->mStart.mY - (startCos << 1)) >> 12, 0);
+    G3_VtxXY((segment->mStart.mX - (startSin << 1)) >> 12, (segment->mStart.mY + (startCos << 1)) >> 12);
+    for (i = 0; i < (mPointCount - 1); i++) {
         colorIndex = (colorIndex + 1) & 0xff;
         if (colorIndex >= 0xc) {
             colorIndex = 0;
         }
-        u32 index = i + self->mStartIndex;
-        if (index >= self->mCapacity) {
-            index -= self->mCapacity;
+        u32 index = i + mStartIndex;
+        if (index >= mCapacity) {
+            index -= mCapacity;
         }
-        Quad6550 *current = &self->mSegments[index];
-        Half6550 *currentSinCos = &self->mSegmentSinCos[index];
-        s32 sine = currentSinCos->x;
-        s32 cosine = currentSinCos->y;
+        LineSegment *current = &mSegments[index];
+        Vec2 *currentSinCos = &mSegmentSinCos[index];
+        s32 sine = currentSinCos->mX;
+        s32 cosine = currentSinCos->mY;
         G3_Color(gStylerLineColors[colorIndex]);
-        G3_VtxXY((current->x1 + (sine << 1)) >> 12, (current->y1 - (cosine << 1)) >> 12);
-        G3_VtxXY((current->x1 - (sine << 1)) >> 12, (current->y1 + (cosine << 1)) >> 12);
+        G3_VtxXY((current->mEnd.mX + (sine << 1)) >> 12, (current->mEnd.mY - (cosine << 1)) >> 12);
+        G3_VtxXY((current->mEnd.mX - (sine << 1)) >> 12, (current->mEnd.mY + (cosine << 1)) >> 12);
     }
     G3_End();
 }
 
 void CCaptureStylerLine::DrawHighCharged() {
-    Trail6550 *self = (Trail6550 *) this;
-    u32 colorIndex = self->mColorIndex;
+    u32 colorIndex = mColorIndex;
     u32 i;
-    if (self->mIsOwnLine != FALSE) {
+    if (mIsOwnLine != FALSE) {
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
-        reg_G3_POLYGON_ATTR = 0x1000c0 | (self->mPaletteNumber + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (mPaletteNumber + 1 << 0x18);
     }
     reg_G3_TEXIMAGE_PARAM = 0x41230000;
     reg_G3_TEXPLTT_BASE = 0;
-    if (self->mPointCount < 2) {
+    if (mPointCount < 2) {
         return;
     }
     G3_Begin(3);
-    u32 start = self->mStartIndex;
-    if (start >= self->mCapacity) {
-        start -= self->mCapacity;
+    u32 start = mStartIndex;
+    if (start >= mCapacity) {
+        start -= mCapacity;
     }
-    Half6550 *sinCos = &self->mSegmentSinCos[start];
-    Quad6550 *segment = &self->mSegments[start];
-    s32 startSin = sinCos->x;
-    s32 startCos = sinCos->y;
+    Vec2 *sinCos = &mSegmentSinCos[start];
+    LineSegment *segment = &mSegments[start];
+    s32 startSin = sinCos->mX;
+    s32 startCos = sinCos->mY;
     G3_Color(gStylerLineColors[colorIndex]);
-    G3_Vtx((segment->x0 + (startSin << 2)) >> 12, (segment->y0 - (startCos << 2)) >> 12, 0);
-    G3_VtxXY((segment->x0 - (startSin << 2)) >> 12, (segment->y0 + (startCos << 2)) >> 12);
-    for (i = 0; i < (self->mPointCount - 1); i++) {
+    G3_Vtx((segment->mStart.mX + (startSin << 2)) >> 12, (segment->mStart.mY - (startCos << 2)) >> 12, 0);
+    G3_VtxXY((segment->mStart.mX - (startSin << 2)) >> 12, (segment->mStart.mY + (startCos << 2)) >> 12);
+    for (i = 0; i < (mPointCount - 1); i++) {
         colorIndex = (colorIndex + 1) & 0xff;
         if (colorIndex >= 0xc) {
             colorIndex = 0;
         }
-        u32 index = i + self->mStartIndex;
-        if (index >= self->mCapacity) {
-            index -= self->mCapacity;
+        u32 index = i + mStartIndex;
+        if (index >= mCapacity) {
+            index -= mCapacity;
         }
-        Quad6550 *current = &self->mSegments[index];
-        Half6550 *currentSinCos = &self->mSegmentSinCos[index];
-        s32 sine = currentSinCos->x;
-        s32 cosine = currentSinCos->y;
+        LineSegment *current = &mSegments[index];
+        Vec2 *currentSinCos = &mSegmentSinCos[index];
+        s32 sine = currentSinCos->mX;
+        s32 cosine = currentSinCos->mY;
         G3_Color(gStylerLineColors[colorIndex]);
-        G3_VtxXY((current->x1 + (sine << 2)) >> 12, (current->y1 - (cosine << 2)) >> 12);
-        G3_VtxXY((current->x1 - (sine << 2)) >> 12, (current->y1 + (cosine << 2)) >> 12);
+        G3_VtxXY((current->mEnd.mX + (sine << 2)) >> 12, (current->mEnd.mY - (cosine << 2)) >> 12);
+        G3_VtxXY((current->mEnd.mX - (sine << 2)) >> 12, (current->mEnd.mY + (cosine << 2)) >> 12);
     }
     G3_End();
 }

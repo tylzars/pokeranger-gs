@@ -35,9 +35,9 @@
 #include "main/scene_ids.h"
 
 extern class ChapterStartTable gChapterStartTable;
-static inline void Set31_(struct Vec2 *position, s32 x, s32 y) {
-    position->mX = x;
-    position->mY = y;
+static inline void SetVec2Values(struct Vec2 *vector, s32 x, s32 y) {
+    vector->mX = x;
+    vector->mY = y;
 }
 void CSaveBetweenChaptersScene::LoadResource() {
     s32 chapter;
@@ -70,7 +70,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     gSaveData.ClearChapterValues();
     gSaveData.ResetMapState();
     gSaveData.GetBlock()->mMapId = startRow->mMapId;
-    Set31_(&gSaveData.GetBlock()->mFieldPosition, startRow->mX << 0xc, startRow->mY << 0xc);
+    SetVec2Values(&gSaveData.GetBlock()->mFieldPosition, startRow->mX << 0xc, startRow->mY << 0xc);
     gSaveData.GetBlock()->mFacingAngle = 0;
     OS_SPrintf(scriptName, "c%03d_start", startRow->mStartNo);
     gSaveData.SetNextScriptFunction(scriptName, 1);

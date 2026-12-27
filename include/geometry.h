@@ -40,6 +40,15 @@ struct RectS32 {
     /* 4 */ s32 mY;
     /* 8 */ s32 mWidth;
     /* c */ s32 mHeight;
+
+#ifdef __cplusplus
+    BOOL ContainsPoint(struct Vec2 *point) {
+        if (point->mX >= mX && point->mX < mX + mWidth && point->mY >= mY && point->mY < mY + mHeight) {
+            return TRUE;
+        }
+        return FALSE;
+    }
+#endif
 };
 
 struct RectS16 {

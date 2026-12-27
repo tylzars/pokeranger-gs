@@ -83,16 +83,16 @@ BOOL CCapturePlayer::ExecCircleCommand(union CaptureCommandArgs *command) {
     return TRUE;
 }
 
-static inline s32 BitE413(s32 bitNumber) {
+static inline s32 OneBasedBitMask(s32 bitNumber) {
     return (1 << (bitNumber - 1)) & 0xff;
 }
-static inline u8 BitE413b(s32 bitNumber) {
+static inline u8 OneBasedBitByte(s32 bitNumber) {
     return 1 << (bitNumber - 1);
 }
-static inline s32 BitE413c(s32 bitIndex) {
+static inline s32 ShiftedOneMask(s32 bitIndex) {
     return 1 << bitIndex;
 }
-static inline u8 BitE413d(s32 value, s32 bitIndex) {
+static inline u8 ShiftedByte(s32 value, s32 bitIndex) {
     return value << bitIndex;
 }
 BOOL CCapturePlayer::ExecAssistCommand(CaptureAssistHitArgs *command) {

@@ -111,7 +111,7 @@ void CWaterEnemyObject::UpdateMoveByDistance() {
     mMover.mGoal.mY = position.mY;
 }
 
-static inline void s3a60(CWaterEnemyObject *object, s32 x, s32 y) {
+static inline void SetMoverInstantGoal(CWaterEnemyObject *object, s32 x, s32 y) {
     object->mMover.mMoveKind = MOVER_KIND_INSTANT;
     object->mMover.mGoal.mX = x;
     object->mMover.mGoal.mY = y;
@@ -190,7 +190,7 @@ void CWaterEnemyObject::UpdateArcMove() {
     y = mMoveCenter.mY;
     x += (FX_Mul(rotation._[0], along) + FX_Mul(rotation._[2], across));
     y += (FX_Mul(rotation._[1], along) + FX_Mul(rotation._[3], across));
-    s3a60(this, x, y);
+    SetMoverInstantGoal(this, x, y);
 }
 
 void CWaterEnemyObject::UpdateSway() {

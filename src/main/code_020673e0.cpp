@@ -102,7 +102,7 @@ s32 RandomSyscall(s32 *args) {
     s32 value;
 
     max = *args;
-    value = MATH_Rand16_i(&gRandContext, max);
+    value = RandFromContext16(&gRandContext, max);
     return value;
 }
 

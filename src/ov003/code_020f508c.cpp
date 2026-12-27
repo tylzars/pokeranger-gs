@@ -655,7 +655,7 @@ void CCapturePokemon::StoreSkillPoseCommand() {
 }
 
 static inline u16 RandInRange(s32 range) {
-    return MATH_Rand16_i(&gRandContext, range);
+    return RandFromContext16(&gRandContext, range);
 }
 static inline u16 RandQuadrantAngle(u16 base) {
     return RandInRange(0x4000) + base;
@@ -695,7 +695,7 @@ void CCapturePokemon::StoreSkillStartCommand(s32 slot, s32 skillArg) {
     command.mArgs.mBytes[4] = slot;
     command.mArgs.mHalves[1] = skillSlot->mStartFrameCount;
     command.mArgs.mHalves[0] = angle;
-    command.mArgs.mBytes[5] = MATH_Rand16_i(&gRandContext, 0x100);
+    command.mArgs.mBytes[5] = RandFromContext16(&gRandContext, 0x100);
     command.mArgs.mBytes[6] = skillArg;
     commandManage->StoreCommand(&command, 1);
 }

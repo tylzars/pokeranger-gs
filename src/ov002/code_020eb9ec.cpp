@@ -44,7 +44,7 @@ CFieldPartyNpc::CFieldPartyNpc() {
     mUnusedA24 = 0;
 }
 
-static inline Vec2WithConstructors CFieldPartyNpc_func_v2_delta(const Vec2 &end, const Vec2 &start) {
+static inline Vec2WithConstructors GetPixelOffset(const Vec2 &end, const Vec2 &start) {
     return Vec2WithConstructors((end.mX >> 0xc) - (start.mX >> 0xc), (end.mY >> 0xc) - (start.mY >> 0xc));
 }
 
@@ -112,7 +112,7 @@ void CFieldPartyNpc::Update(s32 frames) {
                     }
                     mFollowTrail.ComputeNextPosition(&startPosition, followedPosition, &nextPosition, 0x20000,
                                                      (playerSpeed + 0x800) * frames, TRUE);
-                    Vec2WithConstructors delta = CFieldPartyNpc_func_v2_delta(nextPosition, startPosition);
+                    Vec2WithConstructors delta = GetPixelOffset(nextPosition, startPosition);
                     if (delta.mX != 0 || delta.mY != 0) {
                         mMover.StartInstantMoveToXY(nextPosition.mX, nextPosition.mY);
                     }

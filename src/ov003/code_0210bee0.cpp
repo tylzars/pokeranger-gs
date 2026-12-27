@@ -931,9 +931,6 @@ void CSkyPlayer::DrawWithBlur() {
 
 extern const s32 gSkyPlayerActorDataIds[];
 
-struct P2_ {
-    s32 x, y;
-};
 static inline CActor *GetIconActor(CActorIcon *icon, s32 i) {
     return i < 2 ? &icon->mIcons[i] : NULL;
 }
@@ -954,10 +951,10 @@ void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actor
     mode = context->mMode;
     actor->mMode = mode;
     if (mode == SKY_MODE_SKY) {
-        struct P2_ startPosition = *(P2_ *) &gSkyStartParams.mStartX;
-        actor->mMapPosition.x = startPosition.x * 0x2200 / 0x100 - 0x1100 << 0xc;
+        Vec2 startPosition = *(Vec2 *) &gSkyStartParams.mStartX;
+        actor->mMapPosition.x = startPosition.mX * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mMapPosition.y = 0;
-        actor->mMapPosition.z = startPosition.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;
+        actor->mMapPosition.z = startPosition.mY * 0x1980 / 0xc0 - 0xcc0 << 0xc;
         actor->mShadow.Setup(actor, camera);
     } else {
         actor->mMapPosition.x = 0;

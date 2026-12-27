@@ -233,7 +233,7 @@ void CDemoWave::Init() {
     mTexS = 0;
     mTexT = 0;
     mCamera = &gCurrentDemoContext->mCamera;
-    mRowWaveAngle = MATH_Rand16_i(&gRandContext, 0);
+    mRowWaveAngle = RandFromContext16(&gRandContext, 0);
     MIi_CpuClear32(0, mHeights, 0x8c4);
     mDrawSortKey = 0x10001;
 }

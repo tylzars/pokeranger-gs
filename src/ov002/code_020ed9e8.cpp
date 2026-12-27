@@ -482,41 +482,43 @@ BOOL CFieldTargetObject::TryStartTouch(CFieldContext *context) {
     return FALSE;
 }
 
-struct func_ov002_020eeb10_R {
-    s32 v[4];
+// The rectangle as an array: the copies only match when they go value by value.
+struct RectValues {
+    s32 mValues[4];
 };
 
-struct func_ov002_020eeb10_M {
-    struct func_ov002_020eeb10_R r;
-    s32 a;
-    s32 b;
+// The tail of FieldCollisionShape from mRect.
+struct FieldShapeRectAndFlags {
+    RectValues mRect;
+    s32 mFlags;
+    s32 mIsCapsule;
 };
 
-static inline void SetShapeRect(struct func_ov002_020eeb10_M *shape, struct func_ov002_020eeb10_R *rect) {
-    s32 saved = shape->b;
-    shape->r.v[0] = rect->v[0];
-    shape->r.v[1] = rect->v[1];
-    shape->r.v[2] = rect->v[2];
-    shape->r.v[3] = rect->v[3];
-    shape->b = saved;
+static inline void SetShapeRect(FieldShapeRectAndFlags *shape, RectValues *rect) {
+    s32 saved = shape->mIsCapsule;
+    shape->mRect.mValues[0] = rect->mValues[0];
+    shape->mRect.mValues[1] = rect->mValues[1];
+    shape->mRect.mValues[2] = rect->mValues[2];
+    shape->mRect.mValues[3] = rect->mValues[3];
+    shape->mIsCapsule = saved;
 }
 
-static inline void CenterRectOnObject(CFieldTargetObject *object, struct func_ov002_020eeb10_R *rect, s32 dx, s32 dy) {
-    s32 height = rect->v[3];
-    s32 width = rect->v[2];
+static inline void CenterRectOnObject(CFieldTargetObject *object, RectValues *rect, s32 dx, s32 dy) {
+    s32 height = rect->mValues[3];
+    s32 width = rect->mValues[2];
     s32 y = object->GetPosition()->mY + (dy << 0xc);
     s32 x = object->GetPosition()->mX + (dx << 0xc);
-    rect->v[0] = x - (width >> 1);
-    rect->v[1] = y - (height >> 1);
-    rect->v[2] = width;
-    rect->v[3] = height;
+    rect->mValues[0] = x - (width >> 1);
+    rect->mValues[1] = y - (height >> 1);
+    rect->mValues[2] = width;
+    rect->mValues[3] = height;
 }
 
 void CFieldTargetObject::SetPositionAndHeight(s32 x, s32 y, s32 height) {
     CFieldTargetObject *object = this;
     s32 areaX;
     s32 areaY;
-    struct func_ov002_020eeb10_R rect;
+    RectValues rect;
 
     object->CFieldActor::SetPositionAndHeight(x, y, height);
     TargetObjectParam *param = object->mParam;
@@ -526,24 +528,24 @@ void CFieldTargetObject::SetPositionAndHeight(s32 x, s32 y, s32 height) {
         areaX = param->mAreaX;
         areaY = param->mAreaY;
     }
-    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect)->r;
+    rect = ((FieldShapeRectAndFlags *) &object->mAreaShape.mRect)->mRect;
     CenterRectOnObject(object, &rect, areaX, areaY);
-    SetShapeRect(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect), &rect);
-    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[0];
-    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[1];
-    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[2];
-    rect.v[2] = rectWidth;
-    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[3];
-    rect.v[3] = rectHeight;
+    SetShapeRect(((FieldShapeRectAndFlags *) &object->mAreaShape.mRect), &rect);
+    rect.mValues[0] = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[0];
+    rect.mValues[1] = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[1];
+    s32 rectWidth = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[2];
+    rect.mValues[2] = rectWidth;
+    s32 rectHeight = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[3];
+    rect.mValues[3] = rectHeight;
     CenterRectOnObject(object, &rect, areaX, areaY);
-    SetShapeRect(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect), &rect);
+    SetShapeRect(((FieldShapeRectAndFlags *) &object->mBlockShape.mRect), &rect);
 }
 
 void CFieldTargetObject::SetPositionXY(s32 x, s32 y) {
     CFieldTargetObject *object = this;
     s32 areaX;
     s32 areaY;
-    struct func_ov002_020eeb10_R rect;
+    RectValues rect;
 
     object->CFieldActor::SetPositionXY(x, y);
     TargetObjectParam *param = object->mParam;
@@ -553,24 +555,24 @@ void CFieldTargetObject::SetPositionXY(s32 x, s32 y) {
         areaX = param->mAreaX;
         areaY = param->mAreaY;
     }
-    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect)->r;
+    rect = ((FieldShapeRectAndFlags *) &object->mAreaShape.mRect)->mRect;
     CenterRectOnObject(object, &rect, areaX, areaY);
-    SetShapeRect(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect), &rect);
-    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[0];
-    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[1];
-    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[2];
-    rect.v[2] = rectWidth;
-    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[3];
-    rect.v[3] = rectHeight;
+    SetShapeRect(((FieldShapeRectAndFlags *) &object->mAreaShape.mRect), &rect);
+    rect.mValues[0] = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[0];
+    rect.mValues[1] = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[1];
+    s32 rectWidth = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[2];
+    rect.mValues[2] = rectWidth;
+    s32 rectHeight = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[3];
+    rect.mValues[3] = rectHeight;
     CenterRectOnObject(object, &rect, areaX, areaY);
-    SetShapeRect(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect), &rect);
+    SetShapeRect(((FieldShapeRectAndFlags *) &object->mBlockShape.mRect), &rect);
 }
 
 void CFieldTargetObject::SetPosition(struct Vec2 *position) {
     CFieldTargetObject *object = this;
     s32 areaX;
     s32 areaY;
-    struct func_ov002_020eeb10_R rect;
+    RectValues rect;
 
     object->CFieldActor::SetPosition(position);
     TargetObjectParam *param = object->mParam;
@@ -580,15 +582,15 @@ void CFieldTargetObject::SetPosition(struct Vec2 *position) {
         areaX = param->mAreaX;
         areaY = param->mAreaY;
     }
-    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect)->r;
+    rect = ((FieldShapeRectAndFlags *) &object->mAreaShape.mRect)->mRect;
     CenterRectOnObject(object, &rect, areaX, areaY);
-    SetShapeRect(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect), &rect);
-    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[0];
-    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[1];
-    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[2];
-    rect.v[2] = rectWidth;
-    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[3];
-    rect.v[3] = rectHeight;
+    SetShapeRect(((FieldShapeRectAndFlags *) &object->mAreaShape.mRect), &rect);
+    rect.mValues[0] = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[0];
+    rect.mValues[1] = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[1];
+    s32 rectWidth = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[2];
+    rect.mValues[2] = rectWidth;
+    s32 rectHeight = ((FieldShapeRectAndFlags *) &object->mBlockShape.mRect)->mRect.mValues[3];
+    rect.mValues[3] = rectHeight;
     CenterRectOnObject(object, &rect, areaX, areaY);
-    SetShapeRect(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect), &rect);
+    SetShapeRect(((FieldShapeRectAndFlags *) &object->mBlockShape.mRect), &rect);
 }

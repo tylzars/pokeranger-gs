@@ -274,7 +274,7 @@ BOOL CapturePichuSupportControl::ShouldStart() {
         if (range < 1) {
             range = 1;
         }
-        if (MATH_Rand16_i(&gRandContext, range) < weight) {
+        if (RandFromContext16(&gRandContext, range) < weight) {
             mRollRange = mBaseRollRange;
             return TRUE;
         }

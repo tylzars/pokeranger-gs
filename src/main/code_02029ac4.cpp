@@ -434,7 +434,7 @@ void CEnvEffectFlyBoost::Reset() {
         mRays[i].mRadius = mStartRadius;
     }
     j = 0;
-    delay = MATH_Rand16_i(&gRandContext, 0xc);
+    delay = RandFromContext16(&gRandContext, 0xc);
     while (j < mRayCount) {
         rays = mRays;
         ray = &rays[j];
@@ -604,13 +604,13 @@ void CEnvEffectFlyBoost::ResetRay(s32 index) {
     s32 unused2;
 
     rays = mRays;
-    delay = MATH_Rand16_i(&gRandContext, 0xc);
+    delay = RandFromContext16(&gRandContext, 0xc);
     ray = &rays[index];
     ray->mDelayTimer = delay + 4;
     rays[index].mFrameIndex = 0;
     ray->mRadius = mStartRadius;
     ray->mAngle = mAnglePerRay * index;
-    ray->mAngle = ray->mAngle + MATH_Rand16_i2(&gRandContext, mAnglePerRay);
+    ray->mAngle = ray->mAngle + RandFromContext16S32(&gRandContext, mAnglePerRay);
     ray->mAngle = ray->mAngle;
     ray->mColor = 0x7fff;
 }

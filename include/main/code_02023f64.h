@@ -125,7 +125,7 @@ static inline u16 RandGlobal16(u16 max) {
 }
 
 // MATH_Rand16: the context comes in as a pointer (one ldm of the three words)
-static inline u16 MATH_Rand16_i(struct Random32BitState *context, u16 max) {
+static inline u16 RandFromContext16(struct Random32BitState *context, u16 max) {
     context->mValue = context->mMultiplier * context->mValue + context->mIncrement;
     if (max == 0) {
         return (u16) (context->mValue >> 16);
@@ -136,6 +136,6 @@ static inline u16 MATH_Rand16_i(struct Random32BitState *context, u16 max) {
 
 // the same with an s32 maximum, narrowed once more (lsl #16, lsrs #16), and an s32 result (a cast to u16 shows as a
 // shift pair, a comparison is signed)
-static inline s32 MATH_Rand16_i2(struct Random32BitState *context, s32 max) {
-    return MATH_Rand16_i(context, max);
+static inline s32 RandFromContext16S32(struct Random32BitState *context, s32 max) {
+    return RandFromContext16(context, max);
 }

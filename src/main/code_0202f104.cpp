@@ -125,7 +125,7 @@ static inline u16 RandGlobal16Twin(u16 max) {
     return ((nextValue >> 0x10) * max) >> 0x10;
 }
 
-static inline void CopyPt_i(Vec2 *destination, const Vec2 *source) {
+static inline void CopyVec2(Vec2 *destination, const Vec2 *source) {
     destination->mX = source->mX;
     destination->mY = source->mY;
 }
@@ -175,10 +175,10 @@ void CEnvEffectEmitter::UpdateFrame() {
                     offsetX = 0;
                     offsetY = 0;
                     if (halfSpreadX) {
-                        offsetX = (MATH_Rand16_i(&gRandContext, record->mSpreadX) - halfSpreadX) << 12;
+                        offsetX = (RandFromContext16(&gRandContext, record->mSpreadX) - halfSpreadX) << 12;
                     }
                     if (halfSpreadY) {
-                        offsetY = (MATH_Rand16_i(&gRandContext, record->mSpreadY) - halfSpreadY) << 12;
+                        offsetY = (RandFromContext16(&gRandContext, record->mSpreadY) - halfSpreadY) << 12;
                     }
                     params.mPosition.mX = mPositionX + offsetX;
                     params.mPosition.mY = mPositionY + offsetY;
@@ -189,7 +189,7 @@ void CEnvEffectEmitter::UpdateFrame() {
                         params.mSortsByY = FALSE;
                     }
                     if (mEndPosition.mX != 0xffff) {
-                        CopyPt_i((Vec2 *) &params.mEndPosition, &mEndPosition);
+                        CopyVec2((Vec2 *) &params.mEndPosition, &mEndPosition);
                         params.mTravelFrames = params.mDuration = mTimer;
                     }
                     if (params.mParamIndex == 0x59) {
@@ -202,7 +202,7 @@ void CEnvEffectEmitter::UpdateFrame() {
                     gEnvEffectManage.AddParamPrim(&params, 0);
                 }
                 if (params.mParamIndex == 0x20) {
-                    mTimer = (u16) (MATH_Rand16_i(&gRandContext, 4) + 4);
+                    mTimer = (u16) (RandFromContext16(&gRandContext, 4) + 4);
                 }
             }
         }

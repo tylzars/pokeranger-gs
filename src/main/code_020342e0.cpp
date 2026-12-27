@@ -76,8 +76,8 @@ void CEnvEffectSpot::SetScale(struct Vec2 *scale, s32 unused) {
     mPulseScaleOffset = MUL_FIXED12_ROUNDED(newScale, 2);
 }
 
-static inline void SetUnkF0_02034400(CEnvEffectSpot *spot, s32 x) {
-    if (!x) {
+static inline void SetUnusedSpotFlag(CEnvEffectSpot *spot, s32 isSet) {
+    if (!isSet) {
         spot->mUnusedF0 = 0;
     } else {
         spot->mUnusedF0 = 1;
@@ -94,7 +94,7 @@ void CEnvEffectSpot::Setup(void *data) {
     s32 baseTextureSize;
 
     SetRectAndCenterPivot(setup->mX, setup->mY, setup->mWidth, setup->mHeight);
-    SetUnkF0_02034400(this, setup->mUnk_18);
+    SetUnusedSpotFlag(this, setup->mUnk_18);
     baseTextureSize = 8;
     texture = setup->mTexture;
     texturePalette = setup->mTexturePalette;

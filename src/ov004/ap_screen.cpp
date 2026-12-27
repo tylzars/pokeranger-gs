@@ -30,9 +30,9 @@
 #include "vram_load_2d_graphics.h"
 
 void CreateAp(void) {
-    struct Ap *apScreen;
+    struct ApScreen *apScreen;
 
-    apScreen = (struct Ap *) AllocZeroedExpHeapBlock(0x20, 4);
+    apScreen = (struct ApScreen *) AllocZeroedExpHeapBlock(0x20, 4);
     gApState.mAp = apScreen;
     apScreen->mCloseKind = AP_CLOSE_KIND_NONE;
     LoadApFilesAndSetBgCnt();

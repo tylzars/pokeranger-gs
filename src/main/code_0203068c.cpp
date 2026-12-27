@@ -21,7 +21,7 @@ const struct AlphaFadePreset gFadeOutPresets[7] = {{2, {0, 0, 0, 0x10}, 0, 0x100
                                                    {2, {0, 0, 0, 0x10}, -128, 0},   {2, {0, 0, 0, 0x10}, -64, 0},
                                                    {2, {0, 0, 0, 0x10}, -32, 0}};
 
-static inline s32 FX_Div_i(s32 numerator, s32 denominator) {
+static inline s32 DivFixed(s32 numerator, s32 denominator) {
     return (((s64) numerator << 12) / denominator);
 }
 
@@ -246,8 +246,8 @@ void SetAlphaRampLevel(s32 level, struct AlphaRamp *ramp) {
     ramp->mAlpha = FX_Mul(level, 0x1f000) >> 12;
 }
 
-static inline s32 Frames_i(s32 alpha) {
-    return FX_Div_i(alpha << 0xc, 0x1f000);
+static inline s32 AlphaToRampLevel(s32 alpha) {
+    return DivFixed(alpha << 0xc, 0x1f000);
 }
 // non-matching: regs
 void EnvEffectParamRecord::InitFade(struct AlphaRamp *ramp, s32 isFadeIn) {
@@ -264,7 +264,7 @@ void EnvEffectParamRecord::InitFade(struct AlphaRamp *ramp, s32 isFadeIn) {
         fadeKind = mFadeOutKind;
         presets = gFadeOutPresets;
     }
-    s32 level = Frames_i(alpha);
+    s32 level = AlphaToRampLevel(alpha);
     if (fadeKind == 0) {
         ramp->mMode = ALPHA_RAMP_HOLD;
     } else {
@@ -274,7 +274,7 @@ void EnvEffectParamRecord::InitFade(struct AlphaRamp *ramp, s32 isFadeIn) {
     ramp->mLevel = level;
     ramp->mLevelPerFrame = presets[fadeKind].mLevelPerFrame;
     ramp->mGoalLevel = presets[fadeKind].mGoalLevel;
-    s32 maxLevel = FX_Div_i(mMaxAlpha << 0xc, 0x1f000);
+    s32 maxLevel = DivFixed(mMaxAlpha << 0xc, 0x1f000);
     if (ramp->mGoalLevel > (s16) maxLevel) {
         ramp->mGoalLevel = maxLevel;
     }
@@ -324,7 +324,7 @@ void InitAlphaRampHold(s32 level, struct AlphaRamp *ramp) {
 
 void InitAlphaRampFromAlpha(const struct AlphaRampPreset *preset, struct AlphaRamp *ramp, s32 alpha) {
     InitAlphaRamp(preset, ramp);
-    s32 level = FX_Div_i(alpha << 0xc, 0x1f000);
+    s32 level = DivFixed(alpha << 0xc, 0x1f000);
     if (ramp->mGoalLevel > (s16) level) {
         ramp->mGoalLevel = level;
     }
@@ -451,7 +451,7 @@ void EnvEffectParamRecord::InitTexAnim(struct TexAnim *anim) {
 
 void AdvanceTexAnimRandomly(struct TexAnim *anim, s32 range) {
     struct TexAnim copy = *anim;
-    u16 stepCount = MATH_Rand16_i(&gRandContext, range);
+    u16 stepCount = RandFromContext16(&gRandContext, range);
     for (s32 i = 0; i < stepCount; i++) {
         copy.Advance();
     }

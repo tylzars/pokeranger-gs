@@ -126,7 +126,7 @@ void CSkyCaptureContext::Term() {
     mSkillActorDataManage.Release();
 }
 
-static inline void Clr_(u32 *flags, u32 mask) {
+static inline void ClearFlagBits(u32 *flags, u32 mask) {
     *flags &= ~mask;
 }
 void CSkyCaptureContext::Update(s32 frames) {
@@ -162,7 +162,7 @@ void CSkyCaptureContext::Update(s32 frames) {
     if (isLoading != FALSE) {
         gCaptureActorDataManage.UpdateRequests();
     } else if ((skyContext->mFlags & 2) != 0) {
-        Clr_((u32 *) &skyContext->mFlags, 2);
+        ClearFlagBits((u32 *) &skyContext->mFlags, 2);
         LoadOwnPlayer();
     }
     isSkillLoading = mSkillActorDataManage.mRequestCount != 0 || mSkillActorDataManage.mPendingFreeData != NULL;

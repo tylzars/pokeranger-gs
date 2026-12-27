@@ -5,10 +5,10 @@
 #include "types.h"
 #include "ov004/edit_keyboard_create.h"
 
-struct Ap;
+struct ApScreen;
 struct ApState;
 // Values of gApState.mSelectedIndex (the three entries, the multi button and the reset button of each entry) and, for
-// the entries only, of Ap.mRememberedEntryIndex.
+// the entries only, of ApScreen.mRememberedEntryIndex.
 #define AP_SELECTED_FIRST_ENTRY 0
 #define AP_SELECTED_SECOND_ENTRY 1
 #define AP_SELECTED_THIRD_ENTRY 2
@@ -16,14 +16,14 @@ struct ApState;
 #define AP_SELECTED_FIRST_RESET 4
 #define AP_SELECTED_SECOND_RESET 5
 #define AP_SELECTED_THIRD_RESET 6
-// Values of Ap.mCloseKind: how the screen was left; BACK also slides the menu pair objects out.
+// Values of ApScreen.mCloseKind: how the screen was left; BACK also slides the menu pair objects out.
 #define AP_CLOSE_KIND_NONE 0
 #define AP_CLOSE_KIND_SELECTED 1
 #define AP_CLOSE_KIND_BACK 2
 
 // The screen of the three stored access points: palette file, icon and reset button objects, remembered entry and
 // close kind.
-struct Ap {
+struct ApScreen {
     /* 00 */ void *mYbBgStep11Ncl;
     /* 04 */ OamRange *mEntryIconObjects[3];
     /* 10 */ OamRange *mResetButtonObjects[3];
@@ -35,7 +35,7 @@ struct Ap {
 struct ApState {
     /* 0 */ u8 mSelectedIndex;
     /* 1 */ u8 pad_01[0x3];
-    /* 4 */ struct Ap *mAp;
+    /* 4 */ struct ApScreen *mAp;
 };
 
 extern const u8 gApEntryImageIds[];

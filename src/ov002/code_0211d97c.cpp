@@ -166,7 +166,7 @@ s32 GetPokemonWaitFramesSyscall(CFieldWildPokemon **args, s32 argCount) {
     randomFrames = param->mWaitRandomFrameCount;
     waitFrames = param->mWaitFrameCount;
     if (randomFrames != 0) {
-        randomFrames = MATH_Rand16_i(&gRandContext, randomFrames);
+        randomFrames = RandFromContext16(&gRandContext, randomFrames);
     }
     return waitFrames + randomFrames;
 }
@@ -355,15 +355,15 @@ s32 RoamOrWaitPokemonSyscall(CFieldWildPokemon **args, s32 argCount) {
     u16 angle;
 
     CFieldWildPokemon *pokemon = *args;
-    if (MATH_Rand16_i(&gRandContext, 2) == 1) {
+    if (RandFromContext16(&gRandContext, 2) == 1) {
         pokemon->StartWait(GetPokemonWaitFramesSyscall(args, argCount));
         return 0;
     }
     s32 radius = pokemon->mPokeParam->mRoamRadius;
     Vec2WithConstructors goal(pokemon->mRoamCenter);
     if (radius != 0) {
-        goal.mX += (MATH_Rand16_i(&gRandContext, radius << 1) - radius) << 0xc;
-        goal.mY += (MATH_Rand16_i(&gRandContext, radius << 1) - radius) << 0xc;
+        goal.mX += (RandFromContext16(&gRandContext, radius << 1) - radius) << 0xc;
+        goal.mY += (RandFromContext16(&gRandContext, radius << 1) - radius) << 0xc;
     }
     position = pokemon->GetPosition();
     angle = FX_Atan2Idx(goal.mY - position->mY, goal.mX - position->mX);

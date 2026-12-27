@@ -38,10 +38,10 @@
 #include "main/code_0200df78.h"
 #include "main/scene_ids.h"
 
-static inline s32 has020f1a(ActorIterator *iterator) {
+static inline s32 HasMoreActors(ActorIterator *iterator) {
     return iterator->mIndex >= 0;
 }
-static inline void sub020f1a(Vec2 &offset, CActor *actor) {
+static inline void SubtractActorPosition(Vec2 &offset, CActor *actor) {
     Vec2 *position = actor->GetPosition();
     offset.mX -= position->mX;
     offset.mY -= position->mY;
@@ -57,11 +57,11 @@ void CFieldTargetObjectDropItem::UpdateLocally(CFieldContext *context, CCommuDat
     if (manage != NULL) {
         ActorIterator iterator;
         iterator.Init(manage);
-        while (has020f1a(&iterator)) {
+        while (HasMoreActors(&iterator)) {
             CActor *actor = iterator.Next();
             if (actor && actor->mEnabled != 0) {
                 Vec2 offset = *actor->GetPosition();
-                sub020f1a(offset, this);
+                SubtractActorPosition(offset, this);
                 if (ComputeApproxLength(offset.mX, offset.mY) <= 0xc000) {
                     found = TRUE;
                     break;
@@ -70,14 +70,14 @@ void CFieldTargetObjectDropItem::UpdateLocally(CFieldContext *context, CCommuDat
         }
     } else {
         Vec2 playerOffset = *fieldContext->GetPlayer(-1)->GetPosition();
-        sub020f1a(playerOffset, this);
+        SubtractActorPosition(playerOffset, this);
         if (ComputeApproxLength(playerOffset.mX, playerOffset.mY) <= 0xc000) {
             found = TRUE;
         } else {
             CActor *follower = fieldContext->GetCompanions(-1)->mFollowers[0];
             if (follower && follower->mEnabled != 0) {
                 Vec2 followerOffset = *follower->GetPosition();
-                sub020f1a(followerOffset, this);
+                SubtractActorPosition(followerOffset, this);
                 if (ComputeApproxLength(followerOffset.mX, followerOffset.mY) <= 0xc000) {
                     found = TRUE;
                 }

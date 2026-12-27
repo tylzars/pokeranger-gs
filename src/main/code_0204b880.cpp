@@ -28,7 +28,7 @@ s32 CommuQuestTable::PickRankPokemonId(s32 questId, s32 timeRank) {
         weight = quest->mRankWeights[timeRank].mWeights[i];
         total += weight;
     }
-    roll = MATH_Rand16_i(&gRandContext, total);
+    roll = RandFromContext16(&gRandContext, total);
     sum = 0;
     for (pick = 0; pick < 7; pick++) {
         sum += quest->mRankWeights[timeRank].mWeights[pick];

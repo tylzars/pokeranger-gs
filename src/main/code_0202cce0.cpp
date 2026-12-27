@@ -131,7 +131,7 @@ void CEnvEffectRain::Update(u32 elapsed) {
 extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
 static inline s32 RandGlobal15() {
-    return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
+    return RandFromContext16(&gRandContext, 0) & 0x7fff;
 }
 
 typedef s32 (*FN)(...);

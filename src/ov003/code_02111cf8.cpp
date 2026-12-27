@@ -119,16 +119,16 @@ CSkyShotObject *CSkyShotObjectManage::FindFreeShot() {
     return NULL;
 }
 
-static inline void set1dc_(CSkyShotObject *shot, Vec3 position) {
+static inline void SetShotWorldPosition(CSkyShotObject *shot, Vec3 position) {
     shot->mWorldPosition = position;
 }
-static inline void set264_(CSkyShotObject *shot, Vec3 position) {
+static inline void SetShotStartPosition(CSkyShotObject *shot, Vec3 position) {
     shot->mStartPosition = position;
 }
-static inline void set284_(CSkyShotObject *shot, Vec3 position) {
+static inline void SetShotGoalPosition(CSkyShotObject *shot, Vec3 position) {
     shot->mGoalPosition = position;
 }
-static inline void set278_(CSkyShotObject *shot, Vec3 direction) {
+static inline void SetShotDirection(CSkyShotObject *shot, Vec3 direction) {
     shot->mDirection = direction;
 }
 CSkyShotObject *CSkyShotObjectManage::FireShot(Vec2 start, Vec2 goal, s32 viewDepth, s32 shotKind) {
@@ -170,17 +170,17 @@ CSkyShotObject *CSkyShotObjectManage::FireShot(Vec2 start, Vec2 goal, s32 viewDe
                 shot->mViewDepth = viewDepth;
                 s32 goalWorldY = 0x60000 - goal.mY;
                 s32 goalWorldX = goal.mX - 0x80000;
-                set1dc_(shot, startWorld);
-                set264_(shot, startWorld);
+                SetShotWorldPosition(shot, startWorld);
+                SetShotStartPosition(shot, startWorld);
                 goalWorld.x = goalWorldX;
                 goalWorld.y = goalWorldY;
                 goalWorld.z = 0;
-                set284_(shot, goalWorld);
+                SetShotGoalPosition(shot, goalWorld);
                 Vec3 toGoal;
                 VEC_Subtract(&goalWorld, &startWorld, &toGoal);
                 Vec3 direction;
                 VEC_Normalize(&toGoal, &direction);
-                set278_(shot, direction);
+                SetShotDirection(shot, direction);
                 shot->mFixedSortKey = 0xb80;
                 gSoundManager.StartSeqArc(0x53);
                 return shot;

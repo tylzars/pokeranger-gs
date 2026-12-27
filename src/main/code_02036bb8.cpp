@@ -683,12 +683,12 @@ void CEnvEffMassEmitter::AdvanceOrbitParticle(struct MassEmitterParticle *partic
         return;
     }
     if (particle->mKeepsScaleAnim == FALSE) {
-        if (MATH_Rand16_i2(&gRandContext, 0x18) >= 0x14) {
-            particle->mDelayTimer = MATH_Rand16_i2(&gRandContext, 0x30) + 0x40;
+        if (RandFromContext16S32(&gRandContext, 0x18) >= 0x14) {
+            particle->mDelayTimer = RandFromContext16S32(&gRandContext, 0x30) + 0x40;
         }
     }
     particle->mRadius =
-        particle->mBaseRadius + (u16) MATH_Rand16_i2(&gRandContext, particle->mMaxRadius - particle->mBaseRadius)
+        particle->mBaseRadius + (u16) RandFromContext16S32(&gRandContext, particle->mMaxRadius - particle->mBaseRadius)
         << 0xc;
 }
 
@@ -729,9 +729,9 @@ void CEnvEffMassEmitter::AdvanceFastOrbitParticle(struct MassEmitterParticle *pa
     }
     if (hasLapped == TRUE) {
         particle->mDelayTimer = 0xff;
-        particle->mRadius =
-            particle->mBaseRadius + (u16) MATH_Rand16_i2(&gRandContext, particle->mMaxRadius - particle->mBaseRadius)
-            << 0xc;
+        particle->mRadius = particle->mBaseRadius +
+                                (u16) RandFromContext16S32(&gRandContext, particle->mMaxRadius - particle->mBaseRadius)
+                            << 0xc;
     }
 }
 
@@ -813,7 +813,8 @@ void CEnvEffMassEmitter::AdvanceSpinningParticle(struct MassEmitterParticle *par
         timer = particle->mTimer;
         if (timer == 1) {
             if (sprite->mFade.Advance(0) == 1) {
-                particle->mDelayTimer = particle->mDelayMin + MATH_Rand16_i2(&gRandContext, particle->mDelayRange);
+                particle->mDelayTimer =
+                    particle->mDelayMin + RandFromContext16S32(&gRandContext, particle->mDelayRange);
                 particle->mTimer = 0;
             }
         } else {
@@ -828,7 +829,7 @@ void CEnvEffMassEmitter::AdvanceSpinningParticle(struct MassEmitterParticle *par
             particle->mHasStarted = TRUE;
             particle->mPositionX = particle->mStartPositionX;
             particle->mPositionY = particle->mStartPositionY;
-            particle->mSpinAngle = MATH_Rand16_i2(&gRandContext, 0x20) << 7;
+            particle->mSpinAngle = RandFromContext16S32(&gRandContext, 0x20) << 7;
             startRadius = particle->mStartRadius;
             particle->mBaseRadius = startRadius;
             particle->mRadius = startRadius << 0xc;
@@ -859,18 +860,19 @@ void CEnvEffMassEmitter::AdvanceAreaParticle(struct MassEmitterParticle *particl
                 sprite->mFade.mAlpha = 1;
                 particle->mDelayTimer = particle->mDelayTimer - 1;
             } else {
-                particle->mDelayTimer = particle->mDelayMin + MATH_Rand16_i2(&gRandContext, particle->mDelayRange);
+                particle->mDelayTimer =
+                    particle->mDelayMin + RandFromContext16S32(&gRandContext, particle->mDelayRange);
                 s32 width = particle->mAreaWidth;
                 s32 height = particle->mAreaHeight;
-                s32 randomX = MATH_Rand16_i2(&gRandContext, width);
-                s32 randomY = MATH_Rand16_i2(&gRandContext, height);
+                s32 randomX = RandFromContext16S32(&gRandContext, width);
+                s32 randomY = RandFromContext16S32(&gRandContext, height);
                 particle->mOffset.mX = particle->mAreaOffsetX + randomX - width / 2 << 0xc;
                 particle->mOffset.mY = particle->mAreaOffsetY + randomY - height / 2 << 0xc;
                 Vec2 position __attribute__((aligned(4)));
                 position.mX = particle->mPositionX + particle->mOffset.mX;
                 position.mY = particle->mPositionY + particle->mOffset.mY;
                 *&sprite->mPosition = position;
-                s32 part = MATH_Rand16_i2(&gRandContext, 4);
+                s32 part = RandFromContext16S32(&gRandContext, 4);
                 mParamRecords[part]->InitTexAnim(&sprite->mTexAnim);
                 mParamRecords[part]->InitFade(&sprite->mFade, 0);
                 sprite->mAlpha = sprite->mFade.mAlpha;
@@ -878,8 +880,8 @@ void CEnvEffMassEmitter::AdvanceAreaParticle(struct MassEmitterParticle *particl
                 sprite->mMaterialIndex = part;
                 particle->mTimer = mParamRecords[part]->mDuration + 4;
                 if (particle->mEndAngle != 0) {
-                    s32 angle = MATH_Rand16_i2(&gRandContext, particle->mEndAngle);
-                    if (MATH_Rand16_i2(&gRandContext, 3) > 1) {
+                    s32 angle = RandFromContext16S32(&gRandContext, particle->mEndAngle);
+                    if (RandFromContext16S32(&gRandContext, 3) > 1) {
                         angle = (u16) (angle + 0x8000);
                     }
                     sprite->mSin = FX_SinIdx(angle);
@@ -1020,7 +1022,7 @@ void CEnvEffMassEmitter::AdvanceFallingParticle(struct MassEmitterParticle *part
 }
 
 static inline u16 RandInRange(s32 range) {
-    return MATH_Rand16_i(&gRandContext, range);
+    return RandFromContext16(&gRandContext, range);
 }
 void CEnvEffMassEmitter::AdvanceConvergeState4(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
@@ -1128,7 +1130,8 @@ void CEnvEffMassEmitter::AdvanceConvergeState13(struct MassEmitterParticle *part
         sprite->mPosition.mY = py + dz;
         if (particle->mTimer == 1) {
             if (sprite->mFade.Advance(0) == 1) {
-                particle->mDelayTimer = particle->mDelayMin + MATH_Rand16_i2(&gRandContext, particle->mDelayRange);
+                particle->mDelayTimer =
+                    particle->mDelayMin + RandFromContext16S32(&gRandContext, particle->mDelayRange);
                 particle->mTimer = 0;
                 sprite->mFade.mAlpha = 0;
             }
@@ -1205,7 +1208,8 @@ void CEnvEffMassEmitter::AdvanceConvergeState14(struct MassEmitterParticle *part
         timer = particle->mTimer;
         if (timer == 1) {
             if (sprite->mFade.Advance(0) == 1) {
-                particle->mDelayTimer = particle->mDelayMin + MATH_Rand16_i2(&gRandContext, particle->mDelayRange);
+                particle->mDelayTimer =
+                    particle->mDelayMin + RandFromContext16S32(&gRandContext, particle->mDelayRange);
                 particle->mTimer = 0;
                 sprite->mFade.mAlpha = 0;
             }
@@ -1217,7 +1221,7 @@ void CEnvEffMassEmitter::AdvanceConvergeState14(struct MassEmitterParticle *part
         particle->mHasStarted = TRUE;
         particle->mPositionX = particle->mStartPositionX;
         particle->mPositionY = particle->mStartPositionY;
-        particle->mSpinAngle = MATH_Rand16_i2(&gRandContext, 0x20) << 7;
+        particle->mSpinAngle = RandFromContext16S32(&gRandContext, 0x20) << 7;
         startRadius = particle->mStartRadius;
         particle->mBaseRadius = startRadius;
         particle->mRadius = startRadius << 0xc;
@@ -1272,7 +1276,8 @@ void CEnvEffMassEmitter::AdvanceBurstParticle(struct MassEmitterParticle *partic
         timer = particle->mTimer;
         if (timer == 1) {
             if (sprite->mFade.Advance(0) == 1) {
-                particle->mDelayTimer = particle->mDelayMin + MATH_Rand16_i2(&gRandContext, particle->mDelayRange);
+                particle->mDelayTimer =
+                    particle->mDelayMin + RandFromContext16S32(&gRandContext, particle->mDelayRange);
                 particle->mTimer = 0;
             }
         } else {
@@ -1283,7 +1288,7 @@ void CEnvEffMassEmitter::AdvanceBurstParticle(struct MassEmitterParticle *partic
         particle->mHasStarted = TRUE;
         particle->mPositionX = particle->mStartPositionX;
         particle->mPositionY = particle->mStartPositionY;
-        particle->mSpinAngle = MATH_Rand16_i2(&gRandContext, 4) << 8;
+        particle->mSpinAngle = RandFromContext16S32(&gRandContext, 4) << 8;
         startRadius = particle->mStartRadius;
         particle->mBaseRadius = startRadius;
         particle->mRadius = startRadius << 0xc;

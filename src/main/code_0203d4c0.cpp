@@ -86,7 +86,7 @@ void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Ze
     mInterval = mBaseInterval;
     halfSpread = spread / 2;
     if (halfSpread != 0) {
-        mInterval -= MATH_Rand16_i(&gRandContext, halfSpread);
+        mInterval -= RandFromContext16(&gRandContext, halfSpread);
     }
     mUnusedB8 = 0;
     mElapsedFrames = 0;
@@ -108,7 +108,7 @@ void CEnvEffectEmitterMap::Update(s32 frameCount) {
     }
 }
 
-static inline void CopyPt_i(Vec2 *destination, const Vec2 *source) {
+static inline void CopyVec2(Vec2 *destination, const Vec2 *source) {
     destination->mX = source->mX;
     destination->mY = source->mY;
 }
@@ -154,17 +154,17 @@ void CEnvEffectEmitterMap::UpdateFrame() {
                 offsetX = 0;
                 offsetY = 0;
                 if (halfSpreadX) {
-                    offsetX = (MATH_Rand16_i(&gRandContext, record->mSpreadX) - halfSpreadX) << 12;
+                    offsetX = (RandFromContext16(&gRandContext, record->mSpreadX) - halfSpreadX) << 12;
                 }
                 if (halfSpreadY) {
-                    offsetY = (MATH_Rand16_i(&gRandContext, record->mSpreadY) - halfSpreadY) << 12;
+                    offsetY = (RandFromContext16(&gRandContext, record->mSpreadY) - halfSpreadY) << 12;
                 }
                 params.mPosition.mX = mPositionX + offsetX;
                 params.mPosition.mY = mPositionY + offsetY;
                 if (mEndPosition.mX == 0xffff) {
                     params.mDuration = record->mDuration;
                 } else {
-                    CopyPt_i((Vec2 *) &params.mEndPosition, &mEndPosition);
+                    CopyVec2((Vec2 *) &params.mEndPosition, &mEndPosition);
                     params.mTravelFrames = params.mDuration = record->mDuration;
                 }
                 params.mPolygonId = mNextPolygonId;
@@ -179,7 +179,7 @@ void CEnvEffectEmitterMap::UpdateFrame() {
             halfInterval = mIntervalSpread / 2;
             mInterval = mBaseInterval;
             if (halfInterval != 0) {
-                mInterval -= MATH_Rand16_i(&gRandContext, halfInterval);
+                mInterval -= RandFromContext16(&gRandContext, halfInterval);
             }
         }
     }

@@ -588,7 +588,7 @@ void CDemoObjectManage::UpdateActors(s32 frames) {
             if (head && head->mEnabled) {
                 CActor *tail = GetActor(slot + DEMO_RISING_GROUP_LAST);
                 if (tail->GetPosition()->mY < limit) {
-                    s32 offset = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
+                    s32 offset = RandFromContext16(&gRandContext, 0x100) - 0x80;
                     s32 x = pos.mX + (offset << 0xc);
                     SpawnRisingGroup(x, pos.mY + 0x120000, tail->GetSortKey(), slot);
                 } else {
@@ -596,7 +596,7 @@ void CDemoObjectManage::UpdateActors(s32 frames) {
                         CActor *member = GetActor(slot + j);
                         member->Update(frames);
                         if (member->GetPosition()->mY < limit) {
-                            s32 offset = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
+                            s32 offset = RandFromContext16(&gRandContext, 0x100) - 0x80;
                             s32 x = pos.mX + (offset << 0xc);
                             SpawnRisingGroup(x, pos.mY + 0x120000, member->GetSortKey(), -1);
                         }

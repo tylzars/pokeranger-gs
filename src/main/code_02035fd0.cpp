@@ -88,7 +88,7 @@ void CEnvEffectRuinThunderFilter::Advance() {
         case RUIN_THUNDER_STATE_SET_DELAY:
             self->mMaterial.mAlpha = 0x10;
             self->mMaterial.mColor = 0;
-            self->mFlashDelayTimer = (MATH_Rand16_i(&gRandContext, 0x2) + 2) * 0x1e;
+            self->mFlashDelayTimer = (RandFromContext16(&gRandContext, 0x2) + 2) * 0x1e;
             self->mState = RUIN_THUNDER_STATE_DELAY;
             break;
         case RUIN_THUNDER_STATE_DELAY:

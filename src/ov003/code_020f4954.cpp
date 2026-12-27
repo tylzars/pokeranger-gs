@@ -244,7 +244,7 @@ BOOL Vec2::PickMoveTarget(Vec2 *origin, CapturePokemonParam *param, s32 frames, 
     s32 areaHeight = (0xc0 - doubleMargin) << 0xc;
     if (IsPositionRefInBox(origin->mX, origin->mY, 0x40000, 0x40000, 0x80000, 0x40000)) {
         for (attempt = 0; attempt < 4; attempt++) {
-            sinCosIndex = MATH_Rand16_i(&gRandContext, 0) >> 4 << 1;
+            sinCosIndex = RandFromContext16(&gRandContext, 0) >> 4 << 1;
             cos = FX_SinCosTable_[sinCosIndex + 1];
             sin = FX_SinCosTable_[sinCosIndex];
             goalX = origin->mX + FX_Mul(cos, distance);
@@ -257,8 +257,8 @@ BOOL Vec2::PickMoveTarget(Vec2 *origin, CapturePokemonParam *param, s32 frames, 
         }
     } else {
         for (retry = 0; retry < 4; retry++) {
-            s32 targetX = MATH_Rand16_i(&gRandContext, 0x80) + 0x40;
-            s32 targetY = MATH_Rand16_i(&gRandContext, 0x40) + 0x40;
+            s32 targetX = RandFromContext16(&gRandContext, 0x80) + 0x40;
+            s32 targetY = RandFromContext16(&gRandContext, 0x40) + 0x40;
             aimIndex = FX_Atan2Idx((targetY << 0xc) - origin->mY, (targetX << 0xc) - origin->mX) >> 4 << 1;
             aimCos = FX_SinCosTable_[aimIndex + 1];
             aimSin = FX_SinCosTable_[aimIndex];

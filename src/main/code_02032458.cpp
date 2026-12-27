@@ -140,7 +140,7 @@ const struct AlphaRampPreset gGimickStormFadeOutRamp = {2, {0, 0}, 0x800, -32, 0
 const struct AlphaRampPreset gGimickStormFadeInRamp = {1, {0, 0}, 0x200, 0x20, 0x800};
 
 static inline s32 RandGlobal15(void) {
-    return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
+    return RandFromContext16(&gRandContext, 0) & 0x7fff;
 }
 
 BOOL CEnvEffectGimickStorm::AdvanceParticles() {
@@ -295,12 +295,12 @@ void CEnvEffectGimickStorm::InitParticles(s32 unused) {
     while (i < mParticleCount) {
         sprite->mAlpha = 0x10;
         sprite->mColor = 0x7fff;
-        sprite->mX = i % 0xa * 0x24 + ((randomX = 0x7fff & MATH_Rand16_i(&gRandContext, 0)) % 0x10 - 8);
+        sprite->mX = i % 0xa * 0x24 + ((randomX = 0x7fff & RandFromContext16(&gRandContext, 0)) % 0x10 - 8);
         sprite->mY = ((i & 0xfff0) >> 4) * 0xc - 0x100;
         sprite->mPositionX = sprite->mX + mViewX << 0xc;
         sprite->mPositionY = sprite->mY + mViewY << 0xc;
         sprite->mVelocityX = 0;
-        randomSpeed = 0x7fff & MATH_Rand16_i(&gRandContext, 0);
+        randomSpeed = 0x7fff & RandFromContext16(&gRandContext, 0);
         sprite->mVelocityY = (randomSpeed % 8 << 0xa) + 0x4000;
         sprite++;
         InitAlphaRamp(&gGimickStormFadeInRamp, &particle->mFade);

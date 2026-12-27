@@ -207,9 +207,9 @@ void CWaterShotObject::UpdateDelayed() {
     gSoundManager.StartSeqArc(0x1be);
 }
 
-static inline BOOL In4bf4(Vec2 *position, s32 top, s32 height) {
-    if (position->mX >= -0x100000 && position->mX < 0x1c0000 && position->mY >= top << 1 &&
-        position->mY < height + (top << 1)) {
+static inline BOOL IsInShotArea(Vec2 *position, s32 halfTop, s32 height) {
+    if (position->mX >= -0x100000 && position->mX < 0x1c0000 && position->mY >= halfTop << 1 &&
+        position->mY < height + (halfTop << 1)) {
         return TRUE;
     }
     return FALSE;
@@ -220,13 +220,13 @@ void CWaterShotObject::StopOutsideArea() {
     height = (radius << 2) + 0x100000;
     edge = -radius;
     if ((mFlags & WATER_SHOT_WAS_IN_AREA) != 0) {
-        if (In4bf4(GetPosition(), edge, height)) {
+        if (IsInShotArea(GetPosition(), edge, height)) {
             return;
         }
         StopEffect(0);
         return;
     }
-    if (In4bf4(GetPosition(), edge, height)) {
+    if (IsInShotArea(GetPosition(), edge, height)) {
         mFlags |= WATER_SHOT_WAS_IN_AREA;
     }
 }

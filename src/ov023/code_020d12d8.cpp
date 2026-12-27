@@ -14,7 +14,7 @@ s32 GetWaterRandomSyscall(s32 *args) {
     s32 result;
 
     range = *args;
-    result = MATH_Rand16_i(&gRandContext, range);
+    result = RandFromContext16(&gRandContext, range);
     return result;
 }
 

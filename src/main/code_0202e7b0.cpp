@@ -59,7 +59,7 @@ void CEnvEffectStormEdge::Setup(void *setupData) {
     texture = setup->mTexture;
     mTexture = texture;
     mTexturePalette = (setup->mTexturePalette);
-    mAngle = MATH_Rand16_i(&gRandContext, 0x20) << 11;
+    mAngle = RandFromContext16(&gRandContext, 0x20) << 11;
     mCounter = 0;
     mTextureWidth = 8 << texture->mWidthCode;
     mTextureHeight = 8 << texture->mHeightCode;

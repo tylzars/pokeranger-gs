@@ -148,17 +148,17 @@ void CEnvEffectVolcano::Advance() {
         particle->mY = (particle->mPositionY >> 0xc) - top;
         if (i % 8 == phase) {
             if (particle->mY < -8) {
-                particle->mPositionY = viewY + ((MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10 + 0xc8) << 0xc;
+                particle->mPositionY = viewY + ((RandFromContext16(&gRandContext, 0) & 0x7fff) % 0x10 + 0xc8) << 0xc;
                 InitParticleFade(&mVolcanoParticles[i], FALSE);
             } else if (particle->mY > 0xc8) {
-                particle->mPositionY = viewY + (-8 - (MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10) << 0xc;
+                particle->mPositionY = viewY + (-8 - (RandFromContext16(&gRandContext, 0) & 0x7fff) % 0x10) << 0xc;
                 InitParticleFade(&mVolcanoParticles[i], FALSE);
             }
             if (particle->mX < -8) {
-                particle->mPositionX = viewX + ((MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10 + 0x108) << 0xc;
+                particle->mPositionX = viewX + ((RandFromContext16(&gRandContext, 0) & 0x7fff) % 0x10 + 0x108) << 0xc;
                 InitParticleFade(&mVolcanoParticles[i], FALSE);
             } else if (particle->mX > 0x108) {
-                particle->mPositionX = viewX + (-8 - (MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10) << 0xc;
+                particle->mPositionX = viewX + (-8 - (RandFromContext16(&gRandContext, 0) & 0x7fff) % 0x10) << 0xc;
                 InitParticleFade(&mVolcanoParticles[i], FALSE);
             }
             if (particle->mFadeDelayTimer != 0) {
@@ -303,9 +303,9 @@ void CEnvEffectVolcano::InitParticleFade(struct VolcanoParticle *particle, BOOL 
     } else {
         particle->mAlpha = 0x1f;
         if (GetEffectId() == 0x17) {
-            particle->mFadeDelayTimer = MATH_Rand16_i(&gRandContext, 0x18) + 0xc;
+            particle->mFadeDelayTimer = RandFromContext16(&gRandContext, 0x18) + 0xc;
         } else {
-            particle->mFadeDelayTimer = MATH_Rand16_i(&gRandContext, 0x14) + 2;
+            particle->mFadeDelayTimer = RandFromContext16(&gRandContext, 0x14) + 2;
         }
     }
     InitAlphaRamp(&gVolcanoFadeOutRamp, &particle->mFade);

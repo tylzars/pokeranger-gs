@@ -89,7 +89,7 @@ void CSkyEnemyObject::Init(SkyCamera *camera) {
     mIcon.Setup(&gCurrentSkyContext->mActorDataManage, this, 0, 0, 0x20000);
     mIcon.SetCamera(camera);
     mSwayFrames = 0;
-    mSwayWaitFrames = MATH_Rand16_i(&gRandContext, 0xf0);
+    mSwayWaitFrames = RandFromContext16(&gRandContext, 0xf0);
     mUnused784 = 0;
     mAppearFrames = 0;
     mScaleFrameCount = 0;
@@ -679,7 +679,7 @@ void CSkyEnemyObject::UpdateSway() {
         if (nextWait != 0) {
             return;
         }
-        if (MATH_Rand16_i(&gRandContext, 2) != 0) {
+        if (RandFromContext16(&gRandContext, 2) != 0) {
             mSwayFrames = -1;
             return;
         }
@@ -693,7 +693,7 @@ void CSkyEnemyObject::UpdateSway() {
     nextFrames = swayFrames + 1;
     if (nextFrames >= 0xf0) {
         angle = 0;
-        mSwayWaitFrames = MATH_Rand16_i(&gRandContext, 0xf0);
+        mSwayWaitFrames = RandFromContext16(&gRandContext, 0xf0);
     } else if (nextFrames <= 0x78) {
         scaledUp = nextFrames * 0xe38;
         angle = scaledUp / 0x78;

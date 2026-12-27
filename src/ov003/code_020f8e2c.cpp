@@ -304,7 +304,7 @@ void CCaptureBeforeState::Leave(CCaptureContext *context) {
     }
 }
 
-static inline s32 done967c(CActor *actor) {
+static inline s32 HasActorAnimEnded(CActor *actor) {
     return actor->mAnimPlayer.mCommandPos == NULL;
 }
 void CCaptureBeforeState::Proc(CCaptureContext *context, s32 frames) {
@@ -379,7 +379,7 @@ void CCaptureBeforeState::Proc(CCaptureContext *context, s32 frames) {
             (GetActor(1))->mAlpha = alpha;
             break;
         case 6:
-            if (done967c(GetActor(2)) == 1) {
+            if (HasActorAnimEnded(GetActor(2)) == 1) {
                 CCaptureState::mState = 7;
                 mStateFrames = 0;
             }

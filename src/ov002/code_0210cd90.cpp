@@ -1101,10 +1101,10 @@ void CCommuContext::PlaceTreasureBox(s32 objectIndex, BOOL enablesBox) {
     box->Disable();
 }
 
-static inline BOOL Has64_(u64 *flags, u64 mask) {
-    return (*flags & mask) != 0;
+static inline BOOL HasAnyBitLongAt(u64 *bits, u64 mask) {
+    return (*bits & mask) != 0;
 }
-template <class T> static inline T *At_(T *entries, s32 index) {
+template <class T> static inline T *GetElementAt(T *entries, s32 index) {
     return &entries[index];
 }
 void CCommuContext::UpdateQuestProgress() {
@@ -1142,14 +1142,14 @@ void CCommuContext::UpdateQuestProgress() {
     }
     status = &gCommuData.mPlayerStatuses[aid];
     warpPointManage = mWarpPointManage;
-    if (!Has64_(&status->mFlags, 1ULL << 48)) {
+    if (!HasAnyBitLongAt(&status->mFlags, 1ULL << 48)) {
         targetCount = quest->mTargetCount;
         if (catchCount >= targetCount) {
             *&status->mFlags |= 1ULL << 48;
         }
     }
     exit = warpPointManage->GetActor(commuData->mAreaMap.mLockedExitIndex);
-    if (Has64_(&status->mFlags, 1ULL << 48)) {
+    if (HasAnyBitLongAt(&status->mFlags, 1ULL << 48)) {
         exit->Enable();
         exit->SetAnim(4, 0);
     } else {

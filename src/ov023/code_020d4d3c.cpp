@@ -241,7 +241,7 @@ void CWaterLaser::UpdateLeave() {
     }
 }
 
-static inline struct Vec2 mk_(s32 x, s32 y) {
+static inline struct Vec2 MakeVector(s32 x, s32 y) {
     struct Vec2 result;
     result.mX = x;
     result.mY = y;
@@ -260,7 +260,7 @@ void CWaterLaser::UpdatePlayerHit() {
     player = &gWaterContextObject.mPlayer;
     if ((mFlags & WATER_LASER_HIT_AT_PLAYER_Y) != 0) {
         y = player->mHitCircle.mY;
-        SetHitCircleCenter(mk_(GetPosition()->mX, y));
+        SetHitCircleCenter(MakeVector(GetPosition()->mX, y));
     } else {
         SetHitCircleCenter(mHitPosition);
     }

@@ -100,16 +100,6 @@ s32 CFieldTargetObjectElectricFloor::GetCycleFrames() {
     return gSaveData.GetBlock()->mMapFrames - mCycleStartFrame;
 }
 
-struct RRect_150 {
-    s32 x, y, w, h;
-    BOOL has(Vec2 *point) {
-        if (point->mX >= x && point->mX < x + w && point->mY >= y && point->mY < y + h) {
-            return TRUE;
-        }
-        return FALSE;
-    }
-};
-
 BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32 hurtFrames) {
     s32 frames;
     CFieldPlayer *player;
@@ -122,7 +112,7 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
         return FALSE;
     }
     playerPosition = player->GetPosition();
-    isInside = ((RRect_150 *) &mAreaShape.mRect)->has(playerPosition);
+    isInside = mAreaShape.mRect.ContainsPoint(playerPosition);
     if (isInside != FALSE && context->mStateId == 1) {
         if (frames < 0x1e) {
             frames = 0x1e;

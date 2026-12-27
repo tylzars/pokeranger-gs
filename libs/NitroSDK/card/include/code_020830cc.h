@@ -23,7 +23,7 @@ void CARDi_LockResource(u32 id, u32 target);
 
 #define BOOT_TYPE_MULTIBOOT 2
 
-static inline BOOL IsBootType2(void) {
+static inline BOOL IsBootTypeMultiboot(void) {
     return *(vu16 *) &SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT;
 }
 

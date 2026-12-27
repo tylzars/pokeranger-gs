@@ -15,7 +15,7 @@ s32 GetDoubleScreenRandomSyscall(s32 *args) {
     s32 value;
 
     range = *args;
-    value = MATH_Rand16_i(&gRandContext, range);
+    value = RandFromContext16(&gRandContext, range);
     return value;
 }
 

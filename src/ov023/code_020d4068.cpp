@@ -85,16 +85,16 @@ CActor *CWaterShotObjectManage::FindFreeShot(s32 type) {
     return NULL;
 }
 
-static inline Vec2 Add41e0(const Vec2 &left, const Vec2 &right) {
+static inline Vec2 SumVectors(const Vec2 &left, const Vec2 &right) {
     Vec2 sum;
     sum.mX = left.mX + right.mX;
     sum.mY = left.mY + right.mY;
     return sum;
 }
-static inline void SetSpeed41e0(CWaterShotObject *shot, Vec2 position) {
+static inline void SetWaterShotGoal(CWaterShotObject *shot, Vec2 position) {
     shot->mGoalPosition = position;
 }
-static inline void Place41e0(CWaterShotObject *shot, Vec2 position) {
+static inline void PlaceWaterShotAtStart(CWaterShotObject *shot, Vec2 position) {
     shot->mStartPosition = position;
     shot->SetPosition(&position);
 }
@@ -146,9 +146,9 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, Vec2 offset, 
                 shot->mHitRadius = params->mHitRadius;
                 shot->mSpeedY = params->mSpeed;
                 shot->mDamage = params->mDamage;
-                Vec2 position = Add41e0(*shooter->GetPosition(), offset);
-                Place41e0(shot, position);
-                SetSpeed41e0(shot, goal);
+                Vec2 position = SumVectors(*shooter->GetPosition(), offset);
+                PlaceWaterShotAtStart(shot, position);
+                SetWaterShotGoal(shot, goal);
                 shot->mState = WATER_SHOT_STATE_GOAL_MOVE;
                 shot->mMoveFrameCount = frames;
                 scale = params->mScale;

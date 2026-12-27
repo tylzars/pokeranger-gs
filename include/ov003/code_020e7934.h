@@ -68,7 +68,7 @@ struct ActorDataView {
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ u32 mCharsCount;
     /* 010 */ u8 pad_10[0x8];
-    /* 018 */ struct Vec2 *mPalette;
+    /* 018 */ struct TexturePalette *mPalette;
     /* 01c */ u8 pad_1c[0x4];
     /* 020 */ struct TextureView **mChars;
 };

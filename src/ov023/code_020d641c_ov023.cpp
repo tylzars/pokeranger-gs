@@ -305,7 +305,7 @@ BOOL CWaterPlayer::TakeDamage(s32 knockback, s32 damage) {
     return FALSE;
 }
 
-static inline CActor *Get_(CActor *actors, s32 index) {
+static inline CActor *GetIconByIndex(CActor *actors, s32 index) {
     return index < 2 ? &actors[index] : NULL;
 }
 void CWaterPlayer::Init(s32 x, s32 y) {
@@ -323,7 +323,7 @@ void CWaterPlayer::Init(s32 x, s32 y) {
     mFixedSortKey = 0x100;
     mIcon.Setup(&gWaterContextObject.mActorDataManage, this, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
-        CActor *icon = Get_(mIcon.mIcons, i);
+        CActor *icon = GetIconByIndex(mIcon.mIcons, i);
         icon->mUsesFixedSortKey = TRUE;
         icon->mFixedSortKey = 0x102;
     }

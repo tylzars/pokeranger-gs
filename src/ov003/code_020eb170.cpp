@@ -155,20 +155,13 @@ BOOL CapturePartyAssist::CheckSkillHits() {
     return FALSE;
 }
 
-static inline s32 dec_b4f4(CapturePartyAssist *assist) {
+static inline s32 TakeAssistHit(CapturePartyAssist *assist) {
     if (assist->mHitsLeft != 0) {
         assist->mHitsLeft--;
     }
     return assist->mHitsLeft == 0;
 }
-struct V_b4f4 {
-    s32 a, b;
-};
-struct Quad_b4f4 {
-    struct V_b4f4 xy;
-    struct V_b4f4 zw;
-};
-static inline void set_xy_b4f4(struct Circle *circle, s32 x, s32 y) {
+static inline void SetCircleCenter(struct Circle *circle, s32 x, s32 y) {
     circle->mY = y;
     circle->mX = x;
 }
@@ -233,19 +226,19 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
                                     assistActor = &mActor;
                                     if (assistActor->IsHitByCircle(&pos) != FALSE) {
                                         mHitBlockTimer = 0x1e;
-                                        return dec_b4f4(this);
+                                        return TakeAssistHit(this);
                                     }
                                 }
                             } else {
-                                Quad_b4f4 segment;
+                                Segment segment;
                                 struct Circle circle;
-                                *&segment = *(struct Quad_b4f4 *) &effect->mRayStart;
+                                segment = *(struct Segment *) &effect->mRayStart;
                                 radius = effect->GetMainHitRadius();
-                                set_xy_b4f4(&circle, mActor.mHitCircle.mX, mActor.mHitCircle.mY);
+                                SetCircleCenter(&circle, mActor.mHitCircle.mX, mActor.mHitCircle.mY);
                                 circle.mRadius = mActor.mHitCircle.mRadius + radius;
                                 if (DoesCircleOverlapSegment(&segment, &circle) != FALSE) {
                                     mHitBlockTimer = 0x1e;
-                                    return dec_b4f4(this);
+                                    return TakeAssistHit(this);
                                 }
                             }
                         }

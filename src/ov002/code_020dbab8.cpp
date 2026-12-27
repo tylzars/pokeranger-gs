@@ -1794,7 +1794,7 @@ void CFieldTargetClearState::SpawnPointEffects() {
             pos.mX = mTargetObject->GetPosition()->mX + x;
             s32 height = mTargetObject->mHeightMotion.mBaseHeight + mTargetObject->mHeightMotion.mOffset;
             pos.mY = mTargetObject->GetPosition()->mY - height + y;
-            pos.mX += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
+            pos.mX += (RandFromContext16(&gRandContext, 0xc) - 6) << 0xc;
             SpawnClearEffect(effects[i].mEffectId, pos, 0);
         }
         mask <<= 1;
@@ -1811,7 +1811,7 @@ void CFieldTargetClearState::SpawnPointEffects() {
     pos.mX = mTargetObject->GetPosition()->mX + x;
     s32 height = mTargetObject->mHeightMotion.mBaseHeight + mTargetObject->mHeightMotion.mOffset;
     pos.mY = mTargetObject->GetPosition()->mY - height + y;
-    pos.mX += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
+    pos.mX += (RandFromContext16(&gRandContext, 0xc) - 6) << 0xc;
     mWork.mEffects.mEffectPos.mX = pos.mX;
     mWork.mEffects.mEffectPos.mY = pos.mY;
 }
@@ -2080,5 +2080,5 @@ void CFieldTargetClearState::AddSkillArrival(s32 index, struct Vec2 *position) {
 }
 
 s32 CFieldTargetClearState::GetRandomOffset(s32 width) {
-    return (s8) (MATH_Rand16_i(&gRandContext, width) - width / 2);
+    return (s8) (RandFromContext16(&gRandContext, width) - width / 2);
 }

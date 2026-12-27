@@ -150,15 +150,15 @@ void CDoubleScreenObject::UpdateSway() {
     mMover.StartInstantMoveTo(&position);
 }
 
-static inline s32 len_(const Vec2 delta) {
-    return ComputeApproxLength(delta.mX, delta.mY);
+static inline s32 GetVectorLength(const Vec2 vector) {
+    return ComputeApproxLength(vector.mX, vector.mY);
 }
 void CDoubleScreenObject::UpdateMoveBySpeed() {
     Vec2 position = *GetPosition();
     Vec2 delta;
     delta.mX = mGoal.mX - position.mX;
     delta.mY = mGoal.mY - position.mY;
-    if (len_(delta) <= mSpeed) {
+    if (GetVectorLength(delta) <= mSpeed) {
         position = *&mGoal;
         mState = DOUBLE_SCREEN_STATE_IDLE;
     } else {

@@ -7,17 +7,17 @@
 // the sizes and the allocations of the deque that the net scene keeps
 #pragma explicit_zero_data on
 
-inline u32 func_ov027_020e02bc_max() {
+inline u32 GetMaxU32() {
     return 0xffffffff;
 }
 
 inline u32 GetMaxBlockCount() {
-    static u32 v1 = func_ov027_020e02bc_max() / 4 - 1;
+    static u32 v1 = GetMaxU32() / 4 - 1;
     return v1;
 }
 
 inline u32 GetMaxDequeSize() {
-    static u32 v1 = func_ov027_020e02bc_max() - 0x1ff;
+    static u32 v1 = GetMaxU32() - 0x1ff;
     return v1;
 }
 
@@ -31,7 +31,7 @@ inline s32 *NewDequeBlock() {
 }
 
 inline u32 GetMaxBlockCountTwin() {
-    static u32 v1 = func_ov027_020e02bc_max() / 4 - 1;
+    static u32 v1 = GetMaxU32() / 4 - 1;
     return v1;
 }
 

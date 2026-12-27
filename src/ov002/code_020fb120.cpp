@@ -516,9 +516,9 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
     }
 }
 
-static inline Vec2WithConstructors Sub2bd(const Vec2 &first, const Vec2 &second) {
-    s32 x = first.mX - second.mX;
-    s32 y = first.mY - second.mY;
+static inline Vec2WithConstructors GetOffsetBetween(const Vec2 &goal, const Vec2 &position) {
+    s32 x = goal.mX - position.mX;
+    s32 y = goal.mY - position.mY;
     return Vec2WithConstructors(x, y);
 }
 
@@ -557,11 +557,11 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
             if (mTargetPlayerIndex < 0) {
                 Vec2 *me = GetPosition();
                 Vec2 *from = &mTargetPosition;
-                toTarget = Sub2bd(*from, *me);
+                toTarget = GetOffsetBetween(*from, *me);
             } else {
                 Vec2 *me = GetPosition();
                 Vec2 *to = player->GetPosition();
-                toTarget = Sub2bd(*to, *me);
+                toTarget = GetOffsetBetween(*to, *me);
             }
             u16 angle = FX_Atan2Idx(toTarget.mY, toTarget.mX);
             SetFacingMode(1, NULL);
@@ -1232,7 +1232,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             ahead.mY = GetRotatedY(rotation, ahead.mX, ahead.mY);
             playerPosition = player->GetPosition();
             ahead = AddVec2(*playerPosition, ahead);
-            Vec2WithConstructors toPoint = Sub2bd(ahead, *GetPosition());
+            Vec2WithConstructors toPoint = GetOffsetBetween(ahead, *GetPosition());
             SetFacingAngle(FX_Atan2Idx(toPoint.mY, toPoint.mX));
             mMover.HoldPosition();
             mFieldFlags &= ~FIELD_ACTOR_MAP_COLLISION;
@@ -1278,7 +1278,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             }
             mHeightMotion.mBaseHeight = height;
             TryKnockBackPlayer(0, mPokeParam->mAttackDamage);
-            Vec2WithConstructors fromCamera = Sub2bd(*GetPosition(), *&gFieldContext->mCamera.mCenter);
+            Vec2WithConstructors fromCamera = GetOffsetBetween(*GetPosition(), *&gFieldContext->mCamera.mCenter);
             if (fromCamera.mX >= -0xa0000 && fromCamera.mX <= 0xa0000 && fromCamera.mY >= -0x80000 &&
                 fromCamera.mX <= 0x80000) {
                 break;
@@ -1505,7 +1505,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                         FindPlacementEntryTwin(wanderLayer, wanderEntry->mFourthLinkId);
                         wanderCount++;
                     }
-                    u16 randomLink = MATH_Rand16_i(&gRandContext, wanderCount);
+                    u16 randomLink = RandFromContext16(&gRandContext, wanderCount);
                     wanderIndex = wanderLinks[randomLink];
                 }
                 if (mRunawayPointIndex != wanderIndex) {

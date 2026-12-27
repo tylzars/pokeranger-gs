@@ -211,14 +211,14 @@ BOOL CPokemonSkillScriptManage::Release() {
     return TRUE;
 }
 
-static inline BOOL Idle_i(struct PokemonSkillScriptSlot *slot) {
+static inline BOOL IsScriptFileIdle(struct PokemonSkillScriptSlot *slot) {
     return slot->mScriptData.mFileLoadState == 5 || slot->mScriptData.mFileLoadState == 0;
 }
 
 s32 CPokemonSkillScriptManage::LoadScript(s32 index, s32 fileId) {
     struct PokemonSkillScriptSlot *items = mSlots;
     if (items[index].mIsReady != FALSE) {
-        if (!Idle_i(&items[index])) {
+        if (!IsScriptFileIdle(&items[index])) {
             return 0;
         }
         items[index].mScriptData.Unload();
@@ -251,13 +251,13 @@ BOOL CPokemonSkillScriptManage::UnloadScripts() {
     return TRUE;
 }
 
-static inline BOOL Done_i(struct PokemonSkillScriptSlot *slot) {
+static inline BOOL IsScriptFileLoaded(struct PokemonSkillScriptSlot *slot) {
     return slot->mScriptData.mFileLoadState == 5;
 }
 ScriptBlock *CPokemonSkillScriptManage::GetScriptBlock(s32 fileId) {
     for (s32 i = 0; i < 1; i++) {
         if (fileId == mSlots[i].mScriptData.mFileId) {
-            if (mSlots[i].mIsReady == FALSE && Done_i(&mSlots[i])) {
+            if (mSlots[i].mIsReady == FALSE && IsScriptFileLoaded(&mSlots[i])) {
                 mSlots[i].mIsReady = TRUE;
             }
             if (mSlots[i].mIsReady != FALSE) {

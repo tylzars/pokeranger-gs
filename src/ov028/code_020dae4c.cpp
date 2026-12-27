@@ -81,7 +81,7 @@
 void CDemoCloud::Init() {
     for (s32 i = 0; i <= 0x10; i++) {
         for (s32 j = 0; j <= 0x14; j++) {
-            mAngles[i][j] = MATH_Rand16_i(&gRandContext, 0);
+            mAngles[i][j] = RandFromContext16(&gRandContext, 0);
         }
     }
     this->Update(1);

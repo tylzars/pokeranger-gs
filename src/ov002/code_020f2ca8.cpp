@@ -35,20 +35,6 @@ s32 CFieldTargetObjectFallFloor::UpdateTargetObject(s32 frames) {
 void CFieldTargetObjectFallFloor::UpdateFromCommuState(CFieldContext *context, s32 commuState,
                                                        CCommuDataManager *commuData) {}
 
-struct RPoint_175 {
-    s32 x, y;
-};
-
-struct RRect_175 {
-    s32 x, y, w, h;
-    BOOL has(RPoint_175 *point) {
-        if (point->x >= x && point->x < x + w && point->y >= y && point->y < y + h) {
-            return TRUE;
-        }
-        return FALSE;
-    }
-};
-
 void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
     CFieldContext *fieldContext = context;
     s32 state;
@@ -82,7 +68,7 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
             mIsBlockShapeEnabled = 1;
             player = fieldContext->GetPlayer(-1);
             playerPosition = player->GetPosition();
-            isInside = ((RRect_175 *) &mBlockShape.mRect)->has((RPoint_175 *) playerPosition);
+            isInside = mBlockShape.mRect.ContainsPoint(playerPosition);
             if (isInside == FALSE) {
                 return;
             }

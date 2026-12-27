@@ -60,7 +60,7 @@ void CCaptureDeltaLine::SubmitDraw(IDrawableListener *listener) {
     s32 halfWidth;
     s32 paletteIndex;
     struct TextureView *texture;
-    struct Vec2 *palette;
+    TexturePalette *palette;
     s32 offsetX;
     s32 offsetY;
 
@@ -73,7 +73,7 @@ void CCaptureDeltaLine::SubmitDraw(IDrawableListener *listener) {
     texture = GetDataCharsTexture(mActorData, 0);
     palette = mActorData->mPalette;
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x1200000 | 0x20000000;
-    SetTexPlttBase((u16) palette->mY * 8 + (paletteIndex << 5), palette->mX);
+    SetTexPlttBase((u16) palette->mVramKey * 8 + (paletteIndex << 5), palette->mFormat);
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_Begin(1);

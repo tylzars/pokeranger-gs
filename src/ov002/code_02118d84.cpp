@@ -1421,10 +1421,10 @@ s32 GetCameraYSyscall(void) {
     return camera != NULL ? camera->mCenter.mY >> 0xc : 0;
 }
 
-static inline s32 len(Vec2 vector) {
+static inline s32 GetVectorLength(Vec2 vector) {
     return ComputeApproxLength(vector.mX, vector.mY);
 }
-static inline Vec2 sub(const Vec2 &left, const Vec2 &right) {
+static inline Vec2 SubVectors(const Vec2 &left, const Vec2 &right) {
     Vec2 difference;
     difference.mX = left.mX - right.mX;
     difference.mY = left.mY - right.mY;
@@ -1442,7 +1442,7 @@ s32 MoveCameraBySpeedSyscall(struct SpeedPositionSyscallArgs *args) {
     speed = args->mSpeed;
     target.mX = pointX << 0xc;
     target.mY = pointY << 0xc;
-    context->mCamera.MoveTo(*&target, (len(sub(*&target, *&context->mCamera.mCenter)) / speed));
+    context->mCamera.MoveTo(*&target, (GetVectorLength(SubVectors(*&target, *&context->mCamera.mCenter)) / speed));
     return 0;
 }
 

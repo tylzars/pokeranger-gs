@@ -142,7 +142,7 @@ void CEnvEffectSnow::Update(u32 frameCount) {
 }
 
 static inline s32 RandGlobal15() {
-    return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
+    return RandFromContext16(&gRandContext, 0) & 0x7fff;
 }
 
 void CEnvEffectSnow::Advance() {

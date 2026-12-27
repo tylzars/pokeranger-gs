@@ -66,7 +66,7 @@ void CARDi_InitCommon(void) {
     DC_FlushRange(&gRequestBlock, 0x60);
     common->mFlushThresholdIc = -1;
     common->mFlushThresholdDc = -1;
-    if (!IsBootType2()) {
+    if (!IsBootTypeMultiboot()) {
         MI_CpuCopy8(&SYSTEM_WORK_PTR->mRomHeader, (void *) 0x27ffa80, 0x160);
     }
     common->mPriority = 4;
@@ -78,7 +78,7 @@ void CARDi_InitCommon(void) {
                     common->mPriority);
     OS_WakeupThreadDirect(&common->mThread);
     PXI_SetFifoRecvCallback(CARD_PXI_TAG, CARDi_OnFifoRecv);
-    if (IsBootType2()) {
+    if (IsBootTypeMultiboot()) {
         return;
     }
     CARD_Enable(1);

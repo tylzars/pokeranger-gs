@@ -122,15 +122,15 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
     }
 }
 
-static inline BOOL h_(u64 flags, u64 mask) {
-    return (flags & mask) != 0;
+static inline BOOL HasAnyBitLongCompared(u64 bits, u64 mask) {
+    return (bits & mask) != 0;
 }
-static inline BOOL k_(u64 flags, u64 mask) {
-    u64 maskedFlags = flags & mask;
+static inline BOOL HasAnyBitLongStored(u64 bits, u64 mask) {
+    u64 maskedFlags = bits & mask;
     return maskedFlags != 0;
 }
-static inline BOOL i_(u64 flags, u64 mask) {
-    if (flags & mask) {
+static inline BOOL HasAnyBitLong(u64 bits, u64 mask) {
+    if (bits & mask) {
         return TRUE;
     }
     return FALSE;

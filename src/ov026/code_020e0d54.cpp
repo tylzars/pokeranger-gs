@@ -414,8 +414,8 @@ void InitQuestResultTextBoxes(CMultiPlayMenuScene *scene) {
 
 void NopQuestResultScene(void *scene) {}
 
-static inline s32 sel(s32 questState, s32 i) {
-    return questState - 3 == i;
+static inline s32 IsQuestStateOfRow(s32 questState, s32 row) {
+    return questState - 3 == row;
 }
 void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
     s32 i;
@@ -424,7 +424,7 @@ void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
 
     for (i = 0; i < 4; i++) {
         questState = mQuestState;
-        if (sel(questState, i) != 0) {
+        if (IsQuestStateOfRow(questState, i) != 0) {
             stampWidth = questState == 6 ? 0x30 : 0x40;
             mMenuManager.SetButtonVisible(0, i + 0x1d, TRUE);
             mStamper = new CButtonStamper(&mMenuManager, 0, i + 0x1d, 0xa, 0x3fc00000, stampWidth, 0x38, FALSE);

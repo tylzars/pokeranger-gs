@@ -35,7 +35,7 @@ s32 CommuAreaObjectTable::PickPokemonId(s32 row) {
     for (s32 i = 0; i < 3; i++) {
         sum += entry->mWeights[i];
     }
-    u16 roll = MATH_Rand16_i(&gRandContext, sum);
+    u16 roll = RandFromContext16(&gRandContext, sum);
     partialSum = 0;
     for (pick = 0; pick < 2; pick++) {
         partialSum += entry->mWeights[pick];

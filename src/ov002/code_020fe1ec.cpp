@@ -490,9 +490,6 @@ s32 CFieldPokemon::FindPlayerInSightFromSelf(s32 range, s32 spread, Vec2 *center
 }
 
 void CFieldPokemon::FindPlayerInSightFromEffect(s32 range, s32 spread, Vec2 *center, s32 radius) {
-    struct V2 {
-        s32 x, y;
-    };
     CActor *effect;
     Vec2 *position;
     Vec2 *effectPosition;

@@ -587,11 +587,11 @@ void CCapturePlayer::Update(s32 frames) {
     WritePlayerRecord();
 }
 
-static inline BOOL IsZero234(u8 x) {
-    return x == ASSIST_MANAGE_STATE_NONE;
+static inline BOOL IsAssistStateNone(u8 state) {
+    return state == ASSIST_MANAGE_STATE_NONE;
 }
-static inline BOOL Ge2_234(u8 x) {
-    return x >= PARTY_MENU_STATE_CLOSED;
+static inline BOOL IsPartyMenuStateLoaded(u8 state) {
+    return state >= PARTY_MENU_STATE_CLOSED;
 }
 void CCapturePlayer::UpdateGaugeButtons() {
     CCapturePlayer *player = this;
@@ -621,7 +621,8 @@ void CCapturePlayer::UpdateGaugeButtons() {
         } while (index < partyCount);
     }
     if (player->mKind == 1) {
-        if (hasUsable == FALSE || !IsZero234(player->mAssistManage->mState) || !Ge2_234((GetPartyMenu(this))->mState)) {
+        if (hasUsable == FALSE || !IsAssistStateNone(player->mAssistManage->mState) ||
+            !IsPartyMenuStateLoaded((GetPartyMenu(this))->mState)) {
             if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0) {
                 gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
             }

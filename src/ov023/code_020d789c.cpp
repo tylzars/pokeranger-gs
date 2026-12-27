@@ -70,7 +70,7 @@ void CWaterEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
 void CWaterEnvEffectManage::UpdateActors(s32 frames) {
     if (--mSpawnTimer <= 0) {
         CWaterEnvEffect *effect = NULL;
-        mSpawnTimer = MATH_Rand16_i(&gRandContext, 8);
+        mSpawnTimer = RandFromContext16(&gRandContext, 8);
         for (u32 i = 0; i < mCapacity; i++) {
             if (!mActors[i]->mEnabled) {
                 effect = (CWaterEnvEffect *) mActors[i];
@@ -79,11 +79,11 @@ void CWaterEnvEffectManage::UpdateActors(s32 frames) {
         }
         if (effect) {
             s32 y = mSpeed > 0 ? -0x8000 : 0x108000;
-            s32 x = (MATH_Rand16_i(&gRandContext, 0xb8) << 12) + 0x4000;
+            s32 x = (RandFromContext16(&gRandContext, 0xb8) << 12) + 0x4000;
             effect->Enable();
             effect->SetPositionXY(x, y);
             effect->mSpeed = mSpeed;
-            effect->SetAnim(1 << MATH_Rand16_i(&gRandContext, 3), 0);
+            effect->SetAnim(1 << RandFromContext16(&gRandContext, 3), 0);
             effect->mHitCircle.mRadius = 0x4000;
         }
     }

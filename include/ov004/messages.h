@@ -32,13 +32,13 @@ extern MessagesPool *gMessagesPool;
 
 void FreeMessagesPool(void);
 
-typedef struct Bmg Bmg;
+typedef struct BmgFile BmgFile;
 
 // A loaded message file: its offset table, text data and the message file itself.
 typedef struct MessageFile {
     /* 00 */ u32 *mOffsets;
     /* 04 */ u8 *mData;
-    /* 08 */ struct Bmg *mFile;
+    /* 08 */ struct BmgFile *mFile;
 } MessageFile;
 
 typedef struct BmgEntryOffsetSection {
@@ -49,7 +49,7 @@ typedef struct BmgEntryOffsetSection {
 } BmgEntryOffsetSection;
 
 // A BMG message file: the section count and the first section header.
-struct Bmg {
+struct BmgFile {
     /* 00 */ u8 mUnk_00[0xc];
     /* 0c */ u32 mSectionCount;
     /* 10 */ u8 mUnk_10[0x10];

@@ -235,11 +235,11 @@ static inline void DrawCircleVertices(s32 x, s32 y) {
 void CDemoLine::SubmitDraw(IDrawableListener *listener) {
     if (mPointCount >= 2) {
         struct TextureView *texture = GetDataCharsTexture(mActorData, 0);
-        struct Vec2 *palette = mActorData->mPalette;
+        TexturePalette *palette = mActorData->mPalette;
 
         reg_G3_TEXIMAGE_PARAM =
             (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
-        SetTexPlttBase((u16) palette->mY << 3, palette->mX);
+        SetTexPlttBase((u16) palette->mVramKey << 3, palette->mFormat);
         reg_G3_POLYGON_ATTR = mAlpha << 0x10 | 0xc0;
         G3_Color(mColor);
         G3_Begin(2);

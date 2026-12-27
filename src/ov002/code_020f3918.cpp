@@ -50,7 +50,7 @@ void CFieldTargetObjectMagmaFloor::UpdateState(CFieldContext *context) {
     CheckPlayerHit(context);
 }
 
-static inline BOOL in39b0(Vec2 *point, struct RectS32 *rect) {
+static inline BOOL IsPointWithinRect(Vec2 *point, struct RectS32 *rect) {
     if (point->mX >= rect->mX && point->mX < rect->mX + rect->mWidth) {
         if (point->mY >= rect->mY && point->mY < rect->mY + rect->mHeight) {
             return TRUE;
@@ -69,7 +69,7 @@ BOOL CFieldTargetObjectMagmaFloor::CheckPlayerHit(CFieldContext *context) {
         return FALSE;
     }
     playerPosition = player->GetPosition();
-    if (in39b0(playerPosition, &mAreaShape.mRect)) {
+    if (IsPointWithinRect(playerPosition, &mAreaShape.mRect)) {
         Vec2 pos = *player->GetPosition();
         Vec2 *own = GetPosition();
         pos.mX -= own->mX;
