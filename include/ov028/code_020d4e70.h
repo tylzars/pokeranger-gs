@@ -14,11 +14,6 @@ class CDemoTextureDataManage;
 struct Unkov028_020d59a0Z;
 struct Unkov002_02113460Y;
 
-struct Unkov028_020d5684B {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unkov028_020d59a0Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ CNCGRFile mUnk_04;

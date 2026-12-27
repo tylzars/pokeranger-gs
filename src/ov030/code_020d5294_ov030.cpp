@@ -29,14 +29,14 @@
 
 void CSignMemoWindow::func_ov030_020d5294(s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    struct Unkov003_020d6144W *v2;
+    Unk0205f25c *v2;
     s32 v3;
 
     v1 = data_ov030_020d5ed0.func_ov030_020d0968(a3);
     if (v1 == 0) {
         v1 = data_020bd32c.func_0205e3b0();
     }
-    v2 = (struct Unkov003_020d6144W *) data_020bd37c.func_0205f25c(v1);
+    v2 = data_020bd37c.func_0205f25c(v1);
     mUnk_c3c = a3;
     v3 = (v2->mUnk_3c << 2) + 0xe79;
     func_0200b0dc(&mUnk_cd4.mUnk_54, v3);

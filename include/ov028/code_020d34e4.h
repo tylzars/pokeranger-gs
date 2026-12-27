@@ -14,8 +14,6 @@ class IDrawableListener;
 struct Unk01ff8050B;
 struct Unk020031ac;
 class CSkyEnvEffectManage;
-struct Unkov028_020d4268Y;
-struct Unkov028_020d4268Z;
 
 class CDemoObjectManage : public CActorManage {
 public:
@@ -26,6 +24,7 @@ public:
     using CActorManage::func_v3;
     virtual CActor *func_v8();
     s32 func_ov028_020d3e2c();
+    s32 func_ov028_020d4268();
     class CDemoObject *func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d42a8();
@@ -47,7 +46,7 @@ public:
         /* 0c */ struct Unkov028_020d56c4B *mUnk_0c;
         /* 10 */ s32 mUnk_10;
         /* 14 */ s32 mUnk_14;
-        /* 18 */ struct Unkov028_020d5684B *mUnk_18;
+        /* 18 */ class CActorDLCell *mUnk_18;
         /* 1c */ s32 mUnk_1c;
     };
 
@@ -139,18 +138,6 @@ public:
 
 void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, class CActorDLCell *a4, s32 a5);
-
-struct Unkov028_020d4268Y {
-    s32 func_ov028_020d4268();
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unkov028_020d4268Z **mUnk_08;
-};
-
-struct Unkov028_020d4268Z {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-};
 
 s32 func_ov028_020d353c(struct UnkS32x5 *a0);
 s32 func_ov028_020d3570(s32 *a0);

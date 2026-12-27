@@ -6,4 +6,3 @@
 class CDemoObject;
 class CDemoObjectManage;
 class CSkyCapturePokemon;
-struct Unkov028_020d4268Y;

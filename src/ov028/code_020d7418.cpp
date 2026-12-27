@@ -120,11 +120,11 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void Unkov028_020d76f0::func_ov028_020d76f0(s32 a1, s32 a2, s32 a3) {
+void CDemoLargeBmpMapLayerPlane::func_ov028_020d76f0(s32 a1, s32 a2, s32 a3) {
     s32 *v1;
     s32 v2;
 
-    v1 = mUnk_c730[a1];
+    v1 = (s32 *) mUnk_c730[0][a1];
     if (!v1) {
         return;
     }

@@ -142,10 +142,7 @@ void Unkov028_020db9d8::func_ov028_020dbaa8(s32 a1) {
 }
 
 void Unkov028_020db9d8::func_ov028_020dbaf0() {
-    s32 a0 = (s32) this;
-    struct Unkov028_020db9d8 *self = (Unkov028_020db9d8 *) a0;
-
-    if ((self->mUnk_00 & 1) == 0) {
+    if ((mUnk_00 & 1) == 0) {
         return;
     }
     struct Unk0200b91c *tex = data_020aa7d4;
@@ -153,8 +150,8 @@ void Unkov028_020db9d8::func_ov028_020dbaf0() {
         return;
     }
     for (u32 i = 0; i < 2; i++) {
-        if (self->mUnk_f4[i].mUnk_00 == 1) {
-            func_0200b91c(&self->mUnk_f4[i].mUnk_04, reg_GX_DISPCNT & 0x300010, tex, &self->mUnk_f4[i].mUnk_8c);
+        if (mUnk_f4[i].mUnk_00 == 1) {
+            func_0200b91c(&mUnk_f4[i].mUnk_04, reg_GX_DISPCNT & 0x300010, tex, &mUnk_f4[i].mUnk_8c);
         }
     }
 }

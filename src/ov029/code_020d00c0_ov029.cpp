@@ -129,7 +129,7 @@ static inline s32 func_ov029_020d00c0_inline4() {
 
 void CMultiPlayToFieldScene::LoadResource() {
     Unk020bd32c *v1 = &data_020bd32c;
-    struct Unk020c1c74 *v10 = (struct Unk020c1c74 *) &data_020c1c74;
+    struct Unk02064f0cZ *v10 = &data_020c1c74;
     BOOL v2 = FALSE;
 
     func_ov029_020d00c0_inline3()->mUnk_00_11 = 1;

@@ -24,7 +24,6 @@ struct Unk01ff8050B;
 class CDemoScene;
 struct Unkov002_02126138;
 class CDemoColorFilter;
-struct Unkov028_020d2e74;
 struct Unkov028_020d6460;
 struct Unkov028_020d6becC;
 
@@ -42,11 +41,30 @@ struct Unkov028_020d7844 : public TScriptPlayerData<0x100> {
 
 struct Unkov028_020dd714 {
     Unkov028_020dd714() : mUnk_00(0), mUnk_18(0) {}
+    void func_ov028_020d2fd4();
+    void func_ov028_020d2e74(s32 a1, struct Vec3 *a2);
+    void func_ov028_020d2f10(s32 a1);
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ struct Unk0200d080 mUnk_04;
     /* 018 */ s32 mUnk_18;
-    /* 01c */ u8 pad_1c[0x100];
+    /* 01c */ s32 mUnk_1c;
+    /* 020 */ s32 mUnk_20;
+    /* 024 */ struct Vec3 mUnk_24;
+    /* 030 */ struct Vec3 mUnk_30;
+    /* 03c */ struct Vec3 mUnk_3c;
+    /* 048 */ struct Vec3 mUnk_48;
+    /* 054 */ s32 mUnk_54;
+    /* 058 */ s32 mUnk_58;
+    /* 05c */ s32 mUnk_5c;
+    /* 060 */ s32 mUnk_60;
+    /* 064 */ u8 mUnk_64[0x40];
+    /* 0a4 */ struct UnkS32x12 mUnk_a4;
+    /* 0d4 */ u8 mUnk_d4[0x30];
+    /* 104 */ struct Vec3 *mUnk_104;
+    /* 108 */ u8 mUnk_108[0xc];
+    /* 114 */ s32 mUnk_114;
+    /* 118 */ s32 mUnk_118;
 };
 
 class CDemoContext {
@@ -186,34 +204,6 @@ public:
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ u8 pad_08[0x4];
     /* 000c */ CDemoLargeBmpMap mUnk_0c;
-};
-
-struct Unkov028_020d2e74 {
-    void func_ov028_020d2fd4();
-    void func_ov028_020d2e74(s32 a1, struct Vec3 *a2);
-    void func_ov028_020d2f10(s32 a1);
-
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x10];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ struct Vec3 mUnk_24;
-    /* 030 */ struct Vec3 mUnk_30;
-    /* 03c */ struct Vec3 mUnk_3c;
-    /* 048 */ struct Vec3 mUnk_48;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 mUnk_64[0x40];
-    /* 0a4 */ struct UnkS32x12 mUnk_a4;
-    /* 0d4 */ u8 mUnk_d4[0x30];
-    /* 104 */ struct Vec3 *mUnk_104;
-    /* 108 */ u8 mUnk_108[0xc];
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
 };
 
 extern s32 *data_020b4d90;

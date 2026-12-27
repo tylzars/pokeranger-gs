@@ -1,3 +1,4 @@
+#include "main/code_0200fbcc.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "g3_inlines.h"
 
@@ -85,7 +86,7 @@ void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, class CA
     a0->mUnk_04 = a5;
     a0->mUnk_10 = a1;
     a0->mUnk_14 = a2;
-    a0->mUnk_18 = (struct Unkov028_020d5684B *) a4;
+    a0->mUnk_18 = a4;
     a0->mUnk_1c = a5;
 }
 

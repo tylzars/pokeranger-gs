@@ -10,7 +10,6 @@ class CDemoContext;
 class IDrawableListener;
 struct Unk01ff8050B;
 class CDemoColorFilter;
-struct Unkov028_020d2e74;
 
 class CDemoColorFilter {
 public:

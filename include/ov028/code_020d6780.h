@@ -17,6 +17,7 @@ public:
     virtual ~CDemoLargeBmpMapLayerPlane();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
+    void func_ov028_020d76f0(s32 a1, s32 a2, s32 a3);
 
     /* 000c */ u8 mUnk_0c[0x60];
     /* 006c */ u8 mUnk_6c[0xc684];

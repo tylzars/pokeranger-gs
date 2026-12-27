@@ -580,8 +580,7 @@ void CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0, mUnk_e1e0 + v15, v4->mUnk_10 + v19, mUnk_e1d4 * 16);
             }
-            ((struct Unkov028_020d76f0 *) &mUnk_a8)
-                ->func_ov028_020d76f0(v20 + v12 * 32, mUnk_e1e4 + ((u8 *) v4)[(u32) ((m << 1) + k + 4)] * 32,
+            mUnk_a8.func_ov028_020d76f0(v20 + v12 * 32, mUnk_e1e4 + ((u8 *) v4)[(u32) ((m << 1) + k + 4)] * 32,
                                       mUnk_3c->mUnk_08[0]);
         }
     }

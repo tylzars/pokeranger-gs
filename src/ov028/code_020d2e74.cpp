@@ -10,7 +10,7 @@
 #include "fx_vec.h"
 #include "code_0207112c.h"
 
-void Unkov028_020d2e74::func_ov028_020d2e74(s32 a1, Vec3 *a2) {
+void Unkov028_020dd714::func_ov028_020d2e74(s32 a1, Vec3 *a2) {
     mUnk_00 = mUnk_00 | 1;
     MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, (MtxFx44 *) mUnk_64);
     mUnk_30.x = 0;
@@ -28,7 +28,7 @@ void Unkov028_020d2e74::func_ov028_020d2e74(s32 a1, Vec3 *a2) {
     func_ov028_020d2fd4();
 }
 
-void Unkov028_020d2e74::func_ov028_020d2f10(s32 a1) {
+void Unkov028_020dd714::func_ov028_020d2f10(s32 a1) {
     u32 v1;
     u32 v2;
     s32 v3;
@@ -70,7 +70,15 @@ void Unkov028_020d2e74::func_ov028_020d2f10(s32 a1) {
     func_ov028_020d2fd4();
 }
 
-void Unkov028_020d2e74::func_ov028_020d2fd4() {
+static inline s16 func_020d2fd4_sin(u16 angle) {
+    return FX_SinCosTable_[(angle >> 4) * 2];
+}
+
+static inline s16 func_020d2fd4_cos(u16 angle) {
+    return FX_SinCosTable_[(angle >> 4) * 2 + 1];
+}
+
+void Unkov028_020dd714::func_ov028_020d2fd4() {
     Vec3 center = *mUnk_104;
     u16 yaw = mUnk_58;
     u16 turn = mUnk_5c;

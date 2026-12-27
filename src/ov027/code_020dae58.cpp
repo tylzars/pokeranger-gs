@@ -1911,7 +1911,7 @@ s32 CRangerNetScene::func_ov027_020df480() {
 }
 
 s32 CRangerNetScene::func_ov027_020df6ac(s32 a1) {
-    if (((UnkStruct_ov027_020e3748 *) (*(s32 *) ((u8 *) this + 0x23ec)))->func_ov027_020e3898(a1) != 0 ||
+    if (mUnk_23ec->func_ov027_020e3898(a1) != 0 ||
         mUnk_23f0->func_ov027_020e549c(a1) != 0 || mUnk_23fc->func_ov027_020e28a4(a1) != 0 ||
         mUnk_2400->func_ov027_020e3654(a1) != 0 || mUnk_240c->func_ov027_020e8414(a1) != 0) {
         return 1;

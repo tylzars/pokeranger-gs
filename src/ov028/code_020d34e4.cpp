@@ -379,7 +379,7 @@ s32 func_ov028_020d3a38(Unk020031ac *a0) {
 }
 
 void func_ov028_020d3a64(void) {
-    ((Unkov028_020d4268Y *) data_ov028_020dd700->mUnk_1d8)->func_ov028_020d4268();
+    data_ov028_020dd700->mUnk_1d8->func_ov028_020d4268();
 }
 
 s32 func_ov028_020d3a80(UnkS32x5 *a0) {
@@ -655,13 +655,12 @@ CDemoObject *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 
     return v1;
 }
 
-s32 Unkov028_020d4268Y::func_ov028_020d4268() {
-    CDemoObjectManage *a0 = (CDemoObjectManage *) this;
+s32 CDemoObjectManage::func_ov028_020d4268() {
     u32 v2;
 
     v2 = 0;
-    for (; v2 < a0->mUnk_04; v2++) {
-        if ((a0->mUnk_08)[v2]->mUnk_04_0 == 0) {
+    for (; v2 < mUnk_04; v2++) {
+        if (mUnk_08[v2]->mUnk_04_0 == 0) {
             return v2;
         }
     }

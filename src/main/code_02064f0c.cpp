@@ -29,7 +29,7 @@ Unk02064f0cZ data_020c1c74;
 
 Unk02064f0cZ::Unk02064f0cZ() {
 
-    mUnk_00[0] = -1;
+    mUnk_00 = -1;
     mUnk_04 = -1;
     for (u32 v1 = 0; v1 < 9; v1++) {
         mUnk_08[v1] = -1;

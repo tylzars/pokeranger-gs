@@ -1188,7 +1188,7 @@ void CCommuScene::func_020472ec() {
     CCommuDataManager *v6;
     CCommuDataManager *v7;
 
-    data_020c1c74.mUnk_00[0] = data_020b874c.mUnk_20;
+    data_020c1c74.mUnk_00 = data_020b874c.mUnk_20;
     v1 = data_020b874c.mUnk_1020;
     if (v1 >= 0x4650) {
         data_020c1c74.mUnk_04 = 6;

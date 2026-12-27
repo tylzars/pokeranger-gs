@@ -12,7 +12,6 @@ struct PrintOutputState;
 struct Unk02065160;
 struct ScriptNameWords;
 struct Unk0206741cB;
-struct Unk020c1c74;
 struct Unk020c20c8;
 
 struct PrintOutputState {
@@ -38,13 +37,6 @@ struct Unk0206741cB {
     /* 0 */ u8 pad_00[0x1];
 };
 
-struct Unk020c1c74 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08[9];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-};
 extern struct Unk02064f0cZ data_020c1c74;
 
 struct Unk02064f0cZ;
@@ -57,7 +49,7 @@ struct Unk02064f0cZ {
     Unk02064f0cZ();
     ~Unk02064f0cZ() {}
     s32 func_02064f40(s32 a1);
-    /* 00 */ s32 mUnk_00[1];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08[9];
     /* 2c */ s32 mUnk_2c;
