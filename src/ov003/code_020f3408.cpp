@@ -141,18 +141,8 @@ CActor *CCapturePokemonManage::func_v8() {
     return new CCapturePokemon;
 }
 
-struct Unkov003_020f360cZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
 
-typedef s32 (*FN)(...);
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f360cZ *a1, CCapturePokemonState *a2) {
+CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211de30B *a1, CCapturePokemonState *a2) {
     CCapturePokemon *v1;
     struct Unkov003_020f26f4B *v3;
     s32 v4;
@@ -225,7 +215,7 @@ static inline CCapturePokemon *func_ov003_020f37b8_inline() {
     return found;
 }
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk02061940B *a3, FN **a4) {
+CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk02061940B *a3, CCapturePokemonState *a4) {
     CCapturePokemon *v2;
     CCapturePokemon *v6;
     Unkov003_020f26f4B *v7;
@@ -243,8 +233,8 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk0
     v7 = v6->mUnk_248;
     v6->func_ov003_020f12e0(a3->mUnk_06, 1);
     v6->func_ov003_020f125c();
-    ((CCapturePokemonState *) a4)->func_v0();
-    v6->func_ov003_020f158c((CCapturePokemonState *) a4);
+    a4->func_v0();
+    v6->func_ov003_020f158c(a4);
     v6->mUnk_1ea = v6->func_ov003_020f1e60();
     v6->func_ov003_020f217c(0, 0);
     v6->func_v6();
@@ -412,13 +402,13 @@ s32 CCapturePokemonManage::func_ov003_020f3c80(Unkov003_020e16d0V *a1) {
 }
 
 s32 CCapturePokemonManage::func_ov003_020f3d04(Unk020031ac *a1, Unkov003_020eb170D *a2, s32 a3) {
-    s32 v1;
+    Unk020031ac *v1;
     s32 v2;
     CCapturePokemon *v3;
     CCapturePokemon *v5;
     Unk02012f04_2 sp0;
 
-    v1 = (s32) a1;
+    v1 = a1;
     v2 = 0;
     sp0.func_02012f04(this);
     v3 = CCapturePokemonManage::func_02012f54(&sp0);
@@ -426,8 +416,8 @@ s32 CCapturePokemonManage::func_ov003_020f3d04(Unk020031ac *a1, Unkov003_020eb17
         do {
             if (v3->mUnk_21a == 0) {
                 v5 = v3;
-                if (v5->func_v25((void *) v1, a2, a3) != 0) {
-                    v1 += 8;
+                if (v5->func_v25(v1, a2, a3) != 0) {
+                    v1++;
                     v2 = (v2 | (1 << v3->mUnk_08)) & 0xff;
                 }
             }

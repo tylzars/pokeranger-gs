@@ -183,7 +183,7 @@ void CCommuCaptureContext::func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32
     v3 = 0;
     for (; v3 < a1->mUnk_1c; v3++) {
         v5 = new CCommuCapturePokemonNormalState;
-        func_ov003_020d37a4((s32) v2, v5);
+        func_ov003_020d37a4(v2, v5);
         v2++;
     }
     mUnk_214 = 1;

@@ -146,7 +146,7 @@ public:
     s32 func_ov003_020d2e58();
     s32 func_ov003_020d39bc();
     void func_ov003_020d3250(s32 a1);
-    void func_ov003_020d37a4(s32 a1, void *a2);
+    void func_ov003_020d37a4(struct Unkov003_0211de30B *a1, class CCapturePokemonState *a2);
     s32 func_ov003_020d3a14();
     s32 func_ov003_020d3c10(s32 a1);
     s32 func_ov003_020d3ca4();
@@ -233,8 +233,8 @@ struct Unkov003_0211de30B {
     /* 3 */ u8 pad_03[0x1];
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+    /* 8 */ s16 mUnk_08;
+    /* a */ s16 mUnk_0a;
 };
 
 struct Unkov003_0211de30 {
