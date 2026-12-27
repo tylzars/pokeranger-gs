@@ -5983,8 +5983,7 @@ s_VramTransferManager kind:bss(size=0x14) addr:0x020c21ec
 gTexVramManager kind:bss(size=0x1c) addr:0x020c2200
 gPlttVramManager kind:bss(size=0x14) addr:0x020c221c
 data_020c2230 kind:bss(size=0xc) addr:0x020c2230
-data_020c2240 kind:bss(size=0x28) addr:0x020c2240
-data_020c2280 kind:bss(size=0x23c0) addr:0x020c2280
+data_020c2240 kind:bss(size=0x2400) addr:0x020c2240
 sCaptureLock kind:bss addr:0x020c4640
 sAlarmLock kind:bss addr:0x020c4644
 sChannelLock kind:bss(size=0x4) addr:0x020c4648
