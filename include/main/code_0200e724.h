@@ -41,7 +41,7 @@ struct Unk0200ee10C {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk02010668 *LoadNewData(class CActorDataManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+struct Unk02010668 *LoadNewData(CActorDataManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 struct Unk02010668 *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 struct Unk02010668 *func_0200ed48(struct Unk02010668 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_0200f35c(struct Unk02010668 *a0);
