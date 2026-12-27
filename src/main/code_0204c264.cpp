@@ -373,7 +373,7 @@ void CCommuFieldUpperNormal::func_v8() {
         return;
     }
     v2->func_v7(mUnk_2fc, mUnk_300);
-    func_020411b4((struct Unk01ff8050B **) mUnk_2f8);
+    func_020411b4(mUnk_2f8);
 }
 
 void CCommuFieldUpperNormal::func_v9() {}

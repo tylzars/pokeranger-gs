@@ -309,7 +309,7 @@ void CFieldUpperNormal::func_v8() {
         return;
     }
     mUnk_23e8->func_v7(mUnk_23ec, mUnk_23f0);
-    func_020411b4((struct Unk01ff8050B **) mUnk_23e8);
+    func_020411b4(mUnk_23e8);
 }
 
 void CFieldUpperNormal::func_v9() {}

@@ -131,7 +131,7 @@ s32 func_020411ac(void) {
     return -2;
 }
 
-void func_020411b4(struct Unk01ff8050B **a0) {}
+void func_020411b4(CFieldUpperMap *a0) {}
 
 void CFieldUpperMap::func_020411b8() {
     func_020418ac();
