@@ -783,10 +783,10 @@ void Unkov003_020e461c::func_ov003_020e9164(s32 a1, Unk020031ac *a2) {
     }
 }
 
-s32 Unkov003_020e461c::func_ov003_020e91c0(u32 a1) {
+Unk020031ac *Unkov003_020e461c::func_ov003_020e91c0(u32 a1) {
     if (mUnk_11[a1] == 0xff) {
         return 0;
     }
     CCaptureDeltaLine *v1 = &mUnk_1c[a1];
-    return (s32) &v1->mUnk_0c.mUnk_00;
+    return &v1->mUnk_0c;
 }

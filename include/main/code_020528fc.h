@@ -32,12 +32,12 @@ struct Unk02052b14 {
 
 class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
-    s32 func_ov003_020e5cec(struct Unkov003_020e5758B *a1, s32 a2);
+    struct Unk020524c8C *func_ov003_020e5cec(struct Unkov003_020e5758B *a1, s32 a2);
     s32 func_ov003_020e5dec();
     s32 func_02052954(struct Unk020031ac *a1);
     void func_ov003_020e53e0(struct Unk02010668 *a1);
     s32 func_ov003_020e54e4(struct Unkov003_020e5758B *a1);
-    s32 func_ov003_020e5c58(struct Vec3 *a1);
+    struct Unk020524c8C *func_ov003_020e5c58(struct Vec3 *a1);
     void func_ov003_020e5580(CCaptureCircle *circle);
     void func_ov003_020e5758(CCaptureCircle *a1);
     s32 func_ov003_020e5e70(struct Unk020031ac *a1);

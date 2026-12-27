@@ -25,7 +25,7 @@ struct Unkov003_020e461c {
     s32 func_ov003_020e8f80(s32 a1, Unk020031ac *a2);
     s32 func_ov003_020e90e8(s32 a1);
     void func_ov003_020e9164(s32 a1, Unk020031ac *a2);
-    s32 func_ov003_020e91c0(u32 a1);
+    Unk020031ac *func_ov003_020e91c0(u32 a1);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

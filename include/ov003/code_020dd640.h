@@ -65,6 +65,7 @@ public:
     s32 func_ov003_020e00f8(s32 a1);
     s32 func_ov003_020e0990();
     s32 func_ov003_020e0bac();
+    s32 func_ov003_020e0b88();
     s32 func_ov003_020e0dac();
     s32 func_ov003_020e0e54();
     s32 func_ov003_020e1a78(struct Vec3 *a1);
@@ -255,7 +256,7 @@ public:
     /* 44bb */ u8 mUnk_44bb;
     /* 44bc */ struct CPlayerGauge *mUnk_44bc;
     /* 44c0 */ struct Unkov003_020e45d8 *mUnk_44c0;
-    /* 44c4 */ s32 mUnk_44c4;
+    /* 44c4 */ class CCaptureCommandManage *mUnk_44c4;
     /* 44c8 */ CCaptureContext *mUnk_44c8;
 };
 
@@ -267,7 +268,6 @@ public:
     virtual s32 func_v13(s32 a1, s32 a2);
     virtual s32 func_v15();
     virtual s32 func_v16();
-    s32 func_ov003_020e0b88();
     void func_ov003_02116a60();
 };
 
