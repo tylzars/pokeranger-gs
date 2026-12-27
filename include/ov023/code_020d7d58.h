@@ -8,7 +8,6 @@
 #include "main/script_player.h"
 
 class CBGText;
-struct Unkov023_020d82f8;
 
 class CWaterObjTitle : public CActor {
 public:

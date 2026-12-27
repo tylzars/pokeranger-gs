@@ -48,20 +48,3 @@ public:
 };
 
 void func_ov002_0210b420(struct Unkov002_0210b420 *a0);
-
-struct Unkov002_0210b5bc {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x100];
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ u8 pad_118[0x4];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-};

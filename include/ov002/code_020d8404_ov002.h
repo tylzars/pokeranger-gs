@@ -11,8 +11,6 @@ class CFieldContext;
 
 struct Unk01ff8050B;
 class CFieldToCaptureState;
-struct Unkov002_020d87d4X;
-struct Unkov002_020d8870X;
 struct Unkov002_020ee804;
 
 extern Unk020a1e78 data_ov002_02121764;

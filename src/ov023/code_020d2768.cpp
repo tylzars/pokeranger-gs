@@ -82,8 +82,6 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     mUnk_04 = 1;
 }
 
-struct Unk02008fb8B;
-
 void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
     CTouchPanel *v1;
     s32 v2;

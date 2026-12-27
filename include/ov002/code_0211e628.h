@@ -12,7 +12,6 @@ class CFieldWildPokemon;
 class CFieldWildPokemon;
 struct Unk01ff8050B;
 class CFieldWildPokemon;
-struct Unkov002_020fe91cD;
 struct Unkov002_0211e7e0Y;
 struct Unkov002_0211e7f4Y;
 struct Unkov002_0211e888Y;
@@ -22,10 +21,6 @@ struct Unkov002_0211e948Y;
 struct Unkov002_0211eaecY;
 struct Unkov002_0211eb10Y;
 struct Unkov002_0211eb20Z;
-
-struct Unkov002_020fe91cD {
-    /* 0 */ u8 pad_00[0x28];
-};
 
 struct Unkov002_0211e7e0Y {
     /* 0 */ class CFieldWildPokemon *mUnk_00;

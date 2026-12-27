@@ -12,7 +12,6 @@ struct Unkov023_020d41e0B;
 struct Unk02010668;
 UnkStruct_020139a0;
 struct Unk020a1e78;
-struct Unkov023_020d45d8Y;
 struct Unkov023_020d4d58B;
 struct Unkov023_020d4d58D;
 

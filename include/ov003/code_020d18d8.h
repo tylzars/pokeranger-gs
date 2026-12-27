@@ -138,7 +138,6 @@ class CCaptureDeltaChargePoint;
 class CCaptureCircle;
 class CCaptureDeltaLine;
 struct Unkov003_020d32dcZ;
-struct Unkov003_020d5830;
 struct Unkov003_020dce30B;
 struct Unkov003_020dce30C;
 struct Unk020524c8C;
@@ -197,14 +196,6 @@ struct Unkov003_020d32dcZ {
     /* 14 */ s32 (*mUnk_14)(...);
     /* 18 */ s32 (*mUnk_18)(...);
     /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov003_020d5830 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ struct Unk01ff8050B *mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x1d0];
-    /* 3a8 */ u8 mUnk_3a8[0x4];
 };
 
 struct Unkov003_020dce30C {

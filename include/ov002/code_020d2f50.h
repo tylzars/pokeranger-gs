@@ -30,7 +30,6 @@ struct Unk02017d5c;
 struct Unk02017d5cD;
 struct Unk02017d5cE;
 struct Unk02018574;
-struct Unk0203fdd8;
 class CMapPlacementDataLayerActor;
 struct Unk0204f2c4;
 struct Unk020a1e78;
@@ -266,12 +265,6 @@ struct Unk02018574 {
     /* fdc */ struct Unk02001fa4 **mUnk_fdc;
     /* fe0 */ struct Unk02001fa4 *mUnk_fe0;
     /* fe4 */ u8 pad_fe4[0x90];
-};
-
-struct Unk0203fdd8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ class CMapPlacementDataLayerActor **mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unkov002_020d31d4C {

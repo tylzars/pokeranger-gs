@@ -115,7 +115,6 @@ class IDrawableListener;
 class CEnvEffectEmitter;
 
 class UnkStruct_02023088;
-struct Unk020292c4;
 
 struct Unk0202ed8c;
 struct Unk0202ef24V;

@@ -145,13 +145,3 @@ extern struct Unkov003_020dcb38 data_ov003_0211e538;
 
 void func_ov003_020da414(u8 *a0);
 void func_ov003_020da43c(struct Unkov003_020da348 *a0);
-
-struct Unk0204f2c4_30 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ Unk0204f508 mUnk_04;
-    /* 1d8 */ struct Unk02050568B *mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x8];
-    /* 1e4 */ struct Unk02058a20_20 *mUnk_1e4;
-    /* 1e8 */ u8 pad_1e8[0x10];
-    /* 1f8 */ class CPokemonSkill mUnk_1f8;
-};

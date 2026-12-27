@@ -68,8 +68,6 @@ CCaptureResultState data_ov003_02122560;
 
 CCaptureResultState::CCaptureResultState() {}
 
-struct Unk020aa2d4_7;
-
 void CCaptureResultState::Init(CCaptureContext *a1) {
     s32 v1;
     Unkov003_020e45d8 *v2;
