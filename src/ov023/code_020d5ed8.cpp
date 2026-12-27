@@ -33,171 +33,173 @@
 #include "ov023/code_020d0d98.h"
 
 // The largest screen for each size setting: width, height and the setting.
-const Unkov023_020d63d4Y data_ov023_020d8884[4] = {
+const WaterBackgroundScreenSize gWaterBackgroundScreenSizes[4] = {
     {0x100, 0x100, 0}, {0x100, 0x200, 2}, {0x200, 0x100, 1}, {0x200, 0x200, 3}};
-const Unkov023_020d63d4Y data_ov023_020d889c[4] = {
+const WaterBackgroundScreenSize gWaterBackgroundSquareSizes[4] = {
     {0x80, 0x80, 0}, {0x100, 0x100, 1}, {0x200, 0x200, 2}, {0x400, 0x400, 3}};
 
-Unkov023_020d5ed8::Unkov023_020d5ed8() {
-    func_ov023_020d5f00();
+WaterBackground::WaterBackground() {
+    Reset();
 }
 
-Unkov023_020d5ed8::~Unkov023_020d5ed8() {
-    func_ov023_020d5f94();
+WaterBackground::~WaterBackground() {
+    Release();
 }
 
-void Unkov023_020d5ed8::func_ov023_020d5f00() {
+void WaterBackground::Reset() {
     MI_CpuFill8(this, 0, 0x90);
-    MIi_CpuClear16(0, mUnk_98, 0xc00);
-    mUnk_c98 = 0;
-    mUnk_94 = 0;
-    mUnk_90 = 0;
-    mUnk_c9c = 1;
+    MIi_CpuClear16(0, mLineScrolls, 0xc00);
+    mUnusedC98 = 0;
+    mLineScrollIndex = 0;
+    mFlags = 0;
+    mNextCharBase = 1;
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
 }
 
-void Unkov023_020d5ed8::func_ov023_020d5f58() {
-    mUnk_00[2].mUnk_1c = 0;
-    mUnk_00[2].mUnk_18 = 0x3000;
-    mUnk_00[2].mUnk_20 = 0;
-    mUnk_00[2].mUnk_22 = 0x16c;
-    mUnk_00[2].mUnk_14 = 1;
-    mUnk_00[3].mUnk_1c = 0;
-    mUnk_00[3].mUnk_18 = 0x3000;
-    mUnk_00[3].mUnk_20 = 0;
-    mUnk_00[3].mUnk_22 = 0x16c;
-    mUnk_00[3].mUnk_14 = 1;
+void WaterBackground::StartWave() {
+    mLayers[2].mAmplitude = 0;
+    mLayers[2].mGoalAmplitude = 0x3000;
+    mLayers[2].mAngle = 0;
+    mLayers[2].mAnglePerLine = 0x16c;
+    mLayers[2].mIsWaving = TRUE;
+    mLayers[3].mAmplitude = 0;
+    mLayers[3].mGoalAmplitude = 0x3000;
+    mLayers[3].mAngle = 0;
+    mLayers[3].mAnglePerLine = 0x16c;
+    mLayers[3].mIsWaving = TRUE;
 }
 
-void Unkov023_020d5ed8::func_ov023_020d5f94() {
+void WaterBackground::Release() {
     MI_StopDma(2);
-    func_ov023_020d5fc8();
+    NopWaterBackground();
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
 }
 
-void Unkov023_020d5ed8::func_ov023_020d5fc8() {}
+void WaterBackground::NopWaterBackground() {}
 
-static inline s32 func_ov023_020d5fcc_inline(long x, s32 sine, s32 amplitude) {
+static inline s32 Update_inline(long x, s32 sine, s32 amplitude) {
     return x + FX_Mul(sine, amplitude);
 }
 
-void Unkov023_020d5ed8::func_ov023_020d5fcc() {
+void WaterBackground::Update() {
     u16 angle;
     s32 line;
-    Unkov023_020d5ed8Wave *wave = &mUnk_00[1];
+    WaterBackgroundLayer *wave = &mLayers[1];
     for (s32 i = 1; i < 4; i++, wave++) {
-        if (wave->mUnk_10 != 1) {
+        if (wave->mIsScrolling != TRUE) {
             continue;
         }
-        wave->mUnk_00 += wave->mUnk_08;
-        s32 x = wave->mUnk_00;
-        if (wave->mUnk_14 != 1) {
+        wave->mScrollX += wave->mScrollSpeedX;
+        s32 x = wave->mScrollX;
+        if (wave->mIsWaving != TRUE) {
             continue;
         }
-        if (wave->mUnk_1c < wave->mUnk_18) {
-            wave->mUnk_1c += 0x199;
-            if (wave->mUnk_1c >= wave->mUnk_18) {
-                wave->mUnk_1c = wave->mUnk_18;
+        if (wave->mAmplitude < wave->mGoalAmplitude) {
+            wave->mAmplitude += 0x199;
+            if (wave->mAmplitude >= wave->mGoalAmplitude) {
+                wave->mAmplitude = wave->mGoalAmplitude;
             }
         }
-        angle = wave->mUnk_20;
-        s32 amplitude = wave->mUnk_1c;
-        wave->mUnk_20 += wave->mUnk_22;
+        angle = wave->mAngle;
+        s32 amplitude = wave->mAmplitude;
+        wave->mAngle += wave->mAnglePerLine;
         s32 column = (i - 2) * 2;
         for (line = 0; line < 0xc0; line++) {
-            mUnk_98[mUnk_94][line][column] =
-                func_ov023_020d5fcc_inline(x, FX_SinCosTable_[(angle >> 4) * 2], amplitude) >> 12;
-            angle += wave->mUnk_22;
+            mLineScrolls[mLineScrollIndex][line][column] =
+                Update_inline(x, FX_SinCosTable_[(angle >> 4) * 2], amplitude) >> 12;
+            angle += wave->mAnglePerLine;
         }
     }
-    mUnk_94 ^= 1;
+    mLineScrollIndex ^= 1;
 }
 
-void Unkov023_020d5ed8::func_ov023_020d60ec() {
+void WaterBackground::UpdateAfterVBlank() {
     MI_StopDma(2);
-    reg_G2_BG1OFS = 0x1ff & (mUnk_00[1].mUnk_00 >> 0xc);
-    reg_G2_BG2OFS = 0x1ff & (mUnk_00[2].mUnk_00 >> 0xc);
-    reg_G2_BG3OFS = 0x1ff & (mUnk_00[3].mUnk_00 >> 0xc);
-    if ((mUnk_90 & 1) == 0) {
+    reg_G2_BG1OFS = 0x1ff & (mLayers[1].mScrollX >> 0xc);
+    reg_G2_BG2OFS = 0x1ff & (mLayers[2].mScrollX >> 0xc);
+    reg_G2_BG3OFS = 0x1ff & (mLayers[3].mScrollX >> 0xc);
+    if ((mFlags & WATER_BACKGROUND_WAVE_ON) == 0) {
         return;
     }
-    WaitAndStartDmaTransfer(2, &mUnk_98[mUnk_94], (void *) 0x4000018, 8);
+    WaitAndStartDmaTransfer(2, &mLineScrolls[mLineScrollIndex], (void *) 0x4000018, 8);
 }
 
-void Unkov023_020d5ed8::func_ov023_020d6160(s32 a1, s32 a2, s32 a3) {
+void WaterBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
     s32 v1 __attribute__((aligned(4)));
-    struct ScreenMapData *v2;
-    s32 v3;
-    s32 t5;
+    struct ScreenMapData *screenData;
+    s32 screenSize;
+    s32 planes;
 
-    struct BgFiles b0;
-    v1 = a2;
-    b0.LoadFile(&b0.mCharFile, v1, 0);
-    b0.LoadFile(&b0.mPaletteFile, v1 + 1, 0);
-    b0.LoadFile(&b0.mScreenFile, v1 + 2, 0);
+    struct BgFiles bgFiles;
+    v1 = fileId;
+    bgFiles.LoadFile(&bgFiles.mCharFile, v1, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, v1 + 1, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, v1 + 2, NULL);
     DC_StoreAll();
-    v2 = b0.mScreenFile.mScreenData;
-    v1 = !v2->mColorMode ? 0 : 1;
-    v3 = func_ov023_020d63d4(data_ov023_020d8884, v2->mUnk_00, v2->mUnk_02);
-    switch (a1) {
+    screenData = bgFiles.mScreenFile.mScreenData;
+    v1 = !screenData->mColorMode ? 0 : 1;
+    screenSize = FindScreenSize(gWaterBackgroundScreenSizes, screenData->mUnk_00, screenData->mUnk_02);
+    switch (bgPlane) {
         case 1:
-            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x200 | (mUnk_c9c << 2) | 0x2000;
+            reg_G2_BG1CNT =
+                (reg_G2_BG1CNT & 0x43) | (screenSize << 0xe) | (v1 << 7) | 0x200 | (mNextCharBase << 2) | 0x2000;
             break;
         case 2:
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x400 | (mUnk_c9c << 2);
+            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (screenSize << 0xe) | (v1 << 7) | 0x400 | (mNextCharBase << 2);
             break;
         case 3:
-            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x600 | (mUnk_c9c << 2);
+            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (screenSize << 0xe) | (v1 << 7) | 0x600 | (mNextCharBase << 2);
             break;
         case 0x13:
-            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) |
-                            (func_ov023_020d63d4(data_ov023_020d889c, v2->mUnk_00, v2->mUnk_02) << 0xe) | 0x600 |
-                            (mUnk_c9c << 2);
+            reg_G2_BG3CNT =
+                (reg_G2_BG3CNT & 0x43) |
+                (FindScreenSize(gWaterBackgroundSquareSizes, screenData->mUnk_00, screenData->mUnk_02) << 0xe) | 0x600 |
+                (mNextCharBase << 2);
             break;
     }
-    mUnk_c9c = mUnk_c9c + (b0.mCharFile.GetDataSize() + 0x3fff >> 0xe);
-    a1 &= 3;
-    b0.mBg = a1 | (a3 << 2);
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
+    mNextCharBase = mNextCharBase + (bgFiles.mCharFile.GetDataSize() + 0x3fff >> 0xe);
+    bgPlane &= 3;
+    bgFiles.mBg = bgPlane | (screen << 2);
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
     if (v1 == 1 && GetBgExtPlttVramBanks() != 0) {
-        UploadBgFilesExtPalette((BgFilesView *) &b0, 0, 0);
+        UploadBgFilesExtPalette((BgFilesView *) &bgFiles, 0, 0);
     } else {
-        b0.UploadPalette(0, 0, 0);
+        bgFiles.UploadPalette(0, 0, 0);
     }
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
-    t5 = GX_GetVisiblePlane() | (1 << a1);
-    GX_SetVisiblePlane(t5);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
+    planes = GX_GetVisiblePlane() | (1 << bgPlane);
+    GX_SetVisiblePlane(planes);
 }
 
-void Unkov023_020d5ed8::func_ov023_020d63bc(s32 a1, s32 a2) {
-    Unkov023_020d5ed8Wave *v1;
+void WaterBackground::SetScrollSpeed(s32 bgPlane, s32 speed) {
+    WaterBackgroundLayer *layer;
 
-    v1 = &mUnk_00[a1];
-    v1->mUnk_08 = a2;
-    v1->mUnk_10 = 1;
+    layer = &mLayers[bgPlane];
+    layer->mScrollSpeedX = speed;
+    layer->mIsScrolling = TRUE;
 }
 
-s32 Unkov023_020d5ed8::func_ov023_020d63d4(const Unkov023_020d63d4Y *a1, s32 a2, s32 a3) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 WaterBackground::FindScreenSize(const WaterBackgroundScreenSize *table, s32 width, s32 height) {
+    s32 index;
+    s32 maxWidth;
+    s32 maxHeight;
 
-    v2 = 0;
-    for (; v2 < 4; v2++) {
-        v3 = a1[v2].mUnk_00;
-        if (a2 <= v3) {
-            v4 = a1[v2].mUnk_02;
-            if (a3 <= v4) {
-                return a1[v2].mUnk_04;
+    index = 0;
+    for (; index < 4; index++) {
+        maxWidth = table[index].mWidth;
+        if (width <= maxWidth) {
+            maxHeight = table[index].mHeight;
+            if (height <= maxHeight) {
+                return table[index].mScreenSize;
             }
         }
     }
-    return a1[3].mUnk_04;
+    return table[3].mScreenSize;
 }

@@ -48,82 +48,82 @@
 #include "main/code_02023108.h"
 #include "main/code_0200e724.h"
 
-CWaterPlayer::CWaterPlayer() : mUnk_33c(0) {
-    mUnk_724 = 0;
-    mUnk_71c = 0;
-    mUnk_734 = 0;
+CWaterPlayer::CWaterPlayer() : mMoveState(WATER_PLAYER_MOVE_CONTROL) {
+    mStateFrames = 0;
+    mStartY = 0;
+    mUpdateCount = 0;
 }
 
-void CWaterPlayer::Update(s32 a1) {
-    CActorIcon *v1;
-    CActor *v2;
-    s32 v4;
+void CWaterPlayer::Update(s32 frames) {
+    CActorIcon *icon;
+    CActor *hitEffect;
+    s32 height;
 
-    if (mFlags & 0x80000000) {
-        mUnk_734++;
-        if (mUnk_734 & 1) {
+    if (mFlags & WATER_PLAYER_SLOW) {
+        mUpdateCount++;
+        if (mUpdateCount & 1) {
             return;
         }
     }
-    switch (mUnk_33c) {
-        case 2:
-            func_ov023_020d6a74();
+    switch (mMoveState) {
+        case WATER_PLAYER_MOVE_KNOCKBACK:
+            UpdateKnockback();
             break;
-        case 3:
-            mUnk_724++;
-            if (mUnk_724 >= 0x28) {
-                mUnk_33c = 0;
-                mUnk_738 = mUnk_71c;
-                mUnk_718 = 0;
+        case WATER_PLAYER_MOVE_RETURN:
+            mStateFrames++;
+            if (mStateFrames >= 0x28) {
+                mMoveState = WATER_PLAYER_MOVE_CONTROL;
+                mMoveStartY = mStartY;
+                mMoveOffsetY = 0;
             } else {
-                s32 s = FX_SinIdx((u16) ((mUnk_724 << 0xe) / 0x28));
-                mUnk_718 = FX_Mul(s, mUnk_73c);
+                s32 sine = FX_SinIdx((u16) ((mStateFrames << 0xe) / 0x28));
+                mMoveOffsetY = FX_Mul(sine, mMoveDistanceY);
             }
             break;
         default:
-            mFlags &= ~0x800000;
+            mFlags &= ~WATER_PLAYER_USE_MOVE_OFFSET;
             break;
     }
-    func_ov023_020d6c0c();
-    CWaterActor::Update(a1);
+    UpdateFacing();
+    CWaterActor::Update(frames);
     mHitCircle.mUnk_00 = mHitOffsetX + GetPosition()->mX;
-    v4 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    s32 ty = mHitOffsetY + GetPosition()->mY;
-    mHitCircle.mUnk_04 = ty + v4;
-    func_ov023_020d7030();
-    v1 = &mUnk_340;
-    v1->Update(a1);
-    if (mFlags & 0x4000000) {
-        *&mFlags = (*(volatile u32 *) &mFlags & ~0x4000000) | 0x8000000;
+    height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
+    s32 y = mHitOffsetY + GetPosition()->mY;
+    mHitCircle.mUnk_04 = y + height;
+    UpdateHitTimer();
+    icon = &mIcon;
+    icon->Update(frames);
+    if (mFlags & WATER_PLAYER_ICON_REQUESTED) {
+        *&mFlags = (*(volatile u32 *) &mFlags & ~WATER_PLAYER_ICON_REQUESTED) | WATER_PLAYER_ICON_SHOWN;
     }
-    v2 = &mUnk_740;
-    if (v2->mEnabled) {
-        v2->Update(a1);
-        if (v2->mAnimPlayer.UpdateAction_inline() == 1) {
-            v2->Disable();
+    hitEffect = &mHitEffect;
+    if (hitEffect->mEnabled) {
+        hitEffect->Update(frames);
+        if (hitEffect->mAnimPlayer.UpdateAction_inline() == TRUE) {
+            hitEffect->Disable();
         }
     }
-    if (mFlags & 0x2000000) {
-        mUnk_918.func_ov023_020d75f4(1);
+    if (mFlags & WATER_PLAYER_GAUGE_SHOWN) {
+        mGauge.UpdatePosition(1);
     }
-    if (mFlags & 0x400000) {
-        Vec2 v3 = *GetPosition();
-        gEnvEffectManage.SetSlotPosition(0x1e, mUnk_950, &v3);
+    if (mFlags & WATER_PLAYER_GAUGE_EFFECT) {
+        Vec2 position = *GetPosition();
+        gEnvEffectManage.SetSlotPosition(0x1e, mGaugeEffectSlot, &position);
     }
 }
 
 void CWaterPlayer::Draw() {
     CWaterActor::Draw();
-    if ((mFlags & 0x8000000) != 0) {
-        mUnk_340.Draw();
+    if ((mFlags & WATER_PLAYER_ICON_SHOWN) != 0) {
+        mIcon.Draw();
     }
-    if (mUnk_740.mEnabled) {
-        mUnk_740.Draw();
+    if (mHitEffect.mEnabled) {
+        mHitEffect.Draw();
     }
-    if ((mFlags & 0x2000000) == 0) {
+    if ((mFlags & WATER_PLAYER_GAUGE_SHOWN) == 0) {
         return;
     }
-    mUnk_918.func_ov023_020d76e4();
+    mGauge.AddToRendererOtherTwin();
 }
 
 static inline s32 func_ov023_020d69ec_distance(const struct Vec2 *a, const Vec2 *b) {
@@ -136,307 +136,307 @@ static inline void func_ov023_020d69ec_setPosition(CWaterPlayer *a0, s32 x, s32 
     a0->mMover.mGoal.mY = y;
 }
 
-void CWaterPlayer::func_ov023_020d69ec(struct Vec2 *a1) {
-    Vec2 *v1;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v2;
-    s32 v7;
+void CWaterPlayer::MoveTowardX(struct Vec2 *goal) {
+    Vec2 *position;
+    s32 y;
+    s32 offsetY;
+    s32 stepX;
+    s32 distanceX;
+    s32 speed;
 
-    v1 = GetPosition();
-    v2 = func_ov023_020d69ec_distance(a1, v1);
-    if (mFlags & 0x800000) {
-        v3 = mUnk_738;
-        v4 = mUnk_718;
+    position = GetPosition();
+    distanceX = func_ov023_020d69ec_distance(goal, position);
+    if (mFlags & WATER_PLAYER_USE_MOVE_OFFSET) {
+        y = mMoveStartY;
+        offsetY = mMoveOffsetY;
     } else {
-        v3 = v1->mY;
-        v4 = mUnk_720;
+        y = position->mY;
+        offsetY = mSpeedY;
     }
-    v3 += v4;
-    v7 = mSpeed;
-    v6 = 0;
-    if ((v2 < 0 ? -v2 : v2) >= v7 / 2) {
-        v6 = v2 <= 0 ? -v7 : v7;
+    y += offsetY;
+    speed = mSpeed;
+    stepX = 0;
+    if ((distanceX < 0 ? -distanceX : distanceX) >= speed / 2) {
+        stepX = distanceX <= 0 ? -speed : speed;
     }
-    func_ov023_020d69ec_setPosition(this, v1->mX + v6, v3);
+    func_ov023_020d69ec_setPosition(this, position->mX + stepX, y);
 }
 
-s32 CWaterPlayer::func_ov023_020d6a74() {
-    CWaterContext *d;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s64 v12;
-    s32 v14;
-    s32 v15;
+s32 CWaterPlayer::UpdateKnockback() {
+    CWaterContext *context;
+    s32 result;
+    s32 frames;
+    s32 angle;
+    s32 sine;
+    s32 endY;
+    s32 distance;
+    s32 moveStartY;
+    s32 x;
+    s32 scaledFrames;
+    s32 cosine;
+    s32 distanceY;
+    s64 product;
+    s32 goalY;
+    s32 currentX;
 
-    v1 = 0;
-    v2 = mUnk_724 - 1;
-    mUnk_724 = v2;
-    if (v2 <= 0) {
-        mUnk_724 = v1;
-        SetAnim(1, v1);
-        v3 = mUnk_728;
-        v4 = FX_SinIdx(v3);
-        mDrawImp.mAngle = v3;
-        mDrawImp.mSin = v4;
+    result = 0;
+    frames = mStateFrames - 1;
+    mStateFrames = frames;
+    if (frames <= 0) {
+        mStateFrames = result;
+        SetAnim(1, result);
+        angle = mBaseAngle;
+        sine = FX_SinIdx(angle);
+        mDrawImp.mAngle = angle;
+        mDrawImp.mSin = sine;
         mDrawImp.mCos = FX_CosIdx(mDrawImp.mAngle);
-        v5 = mUnk_738 + mUnk_73c;
-        mUnk_738 = v5;
-        d = &gWaterContextObject;
-        v6 = mUnk_738 - gWaterContextObject.mStartY;
+        endY = mMoveStartY + mMoveDistanceY;
+        mMoveStartY = endY;
+        context = &gWaterContextObject;
+        distance = mMoveStartY - gWaterContextObject.mStartY;
         if (gWaterContextObject.mIsUpward != FALSE) {
-            v6 = -v6;
+            distance = -distance;
         }
-        if (v6 < 0) {
-            mUnk_73c = d->mStartY - v5;
-            mUnk_33c = 3;
-            v1 = 1;
+        if (distance < 0) {
+            mMoveDistanceY = context->mStartY - endY;
+            mMoveState = WATER_PLAYER_MOVE_RETURN;
+            result = 1;
         } else {
-            mUnk_33c = 0;
-            v1 = -1;
+            mMoveState = WATER_PLAYER_MOVE_CONTROL;
+            result = -1;
         }
-        mUnk_718 = 0;
-        v7 = mUnk_738;
-        v8 = GetPosition()->mX;
+        mMoveOffsetY = 0;
+        moveStartY = mMoveStartY;
+        x = GetPosition()->mX;
         mMover.mMoveKind = MOVER_KIND_INSTANT;
-        mMover.mGoal.mX = v8;
-        mMover.mGoal.mY = v7;
+        mMover.mGoal.mX = x;
+        mMover.mGoal.mY = moveStartY;
     } else {
-        v9 = v2 << 0xe;
-        v10 = FX_CosIdx((u16) (v9 / 0x14));
-        v11 = mUnk_73c;
-        v12 = (s64) v10 * v11;
-        mUnk_718 = (v12 + 0x800) >> 12;
-        v14 = mUnk_738 + (mUnk_718);
-        v15 = GetPosition()->mX;
+        scaledFrames = frames << 0xe;
+        cosine = FX_CosIdx((u16) (scaledFrames / 0x14));
+        distanceY = mMoveDistanceY;
+        product = (s64) cosine * distanceY;
+        mMoveOffsetY = (product + 0x800) >> 12;
+        goalY = mMoveStartY + (mMoveOffsetY);
+        currentX = GetPosition()->mX;
         mMover.mMoveKind = MOVER_KIND_INSTANT;
-        mMover.mGoal.mX = v15;
-        mMover.mGoal.mY = v14;
+        mMover.mGoal.mX = currentX;
+        mMover.mGoal.mY = goalY;
     }
-    return v1;
+    return result;
 }
 
-void CWaterPlayer::func_ov023_020d6c0c() {
-    Vec2 v1 = *GetPosition();
-    Vec2 v2 = mMover.mGoal;
+void CWaterPlayer::UpdateFacing() {
+    Vec2 position = *GetPosition();
+    Vec2 goal = mMover.mGoal;
     if (gWaterContextObject.mIsUpward != FALSE) {
-        if (v2.mX > v1.mX) {
+        if (goal.mX > position.mX) {
             SetFacingAngle(0xe000);
-        } else if (v2.mX < v1.mX) {
+        } else if (goal.mX < position.mX) {
             SetFacingAngle(0xa000);
         }
     } else {
-        if (v2.mX > v1.mX) {
+        if (goal.mX > position.mX) {
             SetFacingAngle(0x2000);
-        } else if (v2.mX < v1.mX) {
+        } else if (goal.mX < position.mX) {
             SetFacingAngle(0x6000);
         }
     }
 }
 
-s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
-    CWaterContext *d;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+BOOL CWaterPlayer::TakeDamage(s32 knockback, s32 damage) {
+    CWaterContext *context;
+    s32 flags;
+    s32 oldGauge;
+    s32 newGauge;
+    s32 gaugeMax;
+    s32 lowScaled;
+    s32 midScaled;
+    s32 lowLimit;
+    s32 midLimit;
 
-    if (mUnk_33c == 0) {
-        v1 = mFlags;
-        if ((v1 & 0x40000000) != 0 && mUnk_72c > 0 && (v1 & 0x10000000) == 0) {
-            mDrawImp.mAngle = mUnk_728 + 0x8000;
+    if (mMoveState == WATER_PLAYER_MOVE_CONTROL) {
+        flags = mFlags;
+        if ((flags & WATER_PLAYER_CAN_BE_HIT) != 0 && mGaugeValue > 0 && (flags & WATER_PLAYER_INVINCIBLE) == 0) {
+            mDrawImp.mAngle = mBaseAngle + 0x8000;
             mDrawImp.mSin = FX_SinIdx(mDrawImp.mAngle);
             mDrawImp.mCos = FX_CosIdx(mDrawImp.mAngle);
-            mUnk_33c = 2;
-            mUnk_724 = 0x14;
-            mUnk_718 = 0;
-            mUnk_738 = GetPosition()->mY;
-            mFlags |= 0x11800000;
-            mUnk_914 = 0x46;
-            func_ov023_020d70bc();
-            if (a2 != 0) {
-                func_ov023_020d7144(a2 + 0x64);
+            mMoveState = WATER_PLAYER_MOVE_KNOCKBACK;
+            mStateFrames = 0x14;
+            mMoveOffsetY = 0;
+            mMoveStartY = GetPosition()->mY;
+            mFlags |= WATER_PLAYER_INVINCIBLE | WATER_PLAYER_JUST_HIT | WATER_PLAYER_USE_MOVE_OFFSET;
+            mHitTimer = 0x46;
+            StartHitEffect();
+            if (damage != 0) {
+                ShowIcon(damage + 0x64);
             }
-            d = &gWaterContextObject;
+            context = &gWaterContextObject;
             if (gWaterContextObject.mIsUpward != FALSE) {
-                mUnk_73c = a1;
+                mMoveDistanceY = knockback;
                 SetAnim(2, 0);
             } else {
-                mUnk_73c = -a1;
+                mMoveDistanceY = -knockback;
                 SetAnim(4, 0);
             }
-            v2 = mUnk_72c;
-            v3 = v2 - a2;
-            mUnk_72c = v3;
-            if (v3 <= 0) {
-                mUnk_72c = 0;
-                d->mFlags |= WATER_FLAG_SLOW;
+            oldGauge = mGaugeValue;
+            newGauge = oldGauge - damage;
+            mGaugeValue = newGauge;
+            if (newGauge <= 0) {
+                mGaugeValue = 0;
+                context->mFlags |= WATER_FLAG_SLOW;
                 gSoundManager.StartSeqArc(0x1e);
             } else {
                 gSoundManager.StartSeqArc(0x1d);
-                v4 = mUnk_730;
-                v5 = v4 * 0x14;
-                v6 = v4 * 0x28;
-                v7 = v5 / 0x64;
-                v8 = v6 / 0x64;
-                if (v2 > v7 && mUnk_72c <= v7) {
+                gaugeMax = mGaugeMax;
+                lowScaled = gaugeMax * 0x14;
+                midScaled = gaugeMax * 0x28;
+                lowLimit = lowScaled / 0x64;
+                midLimit = midScaled / 0x64;
+                if (oldGauge > lowLimit && mGaugeValue <= lowLimit) {
                     gSoundManager.StartSeqArc(0x26);
-                } else if (v2 > v8 && mUnk_72c <= v8) {
+                } else if (oldGauge > midLimit && mGaugeValue <= midLimit) {
                     gSoundManager.StartSeqArc(0x25);
                 }
             }
-            d->mPlayerGauge->SetGaugeValue(mUnk_72c, TRUE);
-            return 1;
+            context->mPlayerGauge->SetGaugeValue(mGaugeValue, TRUE);
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline CActor *Get_(CActor *p, s32 i) {
-    return i < 2 ? &p[i] : 0;
+    return i < 2 ? &p[i] : NULL;
 }
-void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
+void CWaterPlayer::Init(s32 x, s32 y) {
     Enable();
-    mUnk_33c = 0;
+    mMoveState = WATER_PLAYER_MOVE_CONTROL;
     SetAnim(1, 0);
     SetFacingAngle(0x2000);
-    SetPositionXY(a1, a2);
-    mUnk_728 = 0;
-    mUnk_72c = gSaveData.GetSaveValue_inline4() & 0xff;
-    mUnk_730 = gSaveData.GetGaugeMax();
+    SetPositionXY(x, y);
+    mBaseAngle = 0;
+    mGaugeValue = gSaveData.GetSaveValue_inline4() & 0xff;
+    mGaugeMax = gSaveData.GetGaugeMax();
     mDrawImp.mPolygonId = 1;
     mHitCircle.mUnk_08 = 0x7000;
-    mUsesFixedSortKey = 1;
+    mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x100;
-    mUnk_340.Setup(&gWaterContextObject.mActorDataManage, this, 0, 0, 0x20000);
+    mIcon.Setup(&gWaterContextObject.mActorDataManage, this, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
-        CActor *p = Get_(mUnk_340.mIcons, i);
-        p->mUsesFixedSortKey = 1;
-        p->mFixedSortKey = 0x102;
+        CActor *icon = Get_(mIcon.mIcons, i);
+        icon->mUsesFixedSortKey = TRUE;
+        icon->mFixedSortKey = 0x102;
     }
-    mUnk_740.mUsesFixedSortKey = 1;
-    mUnk_740.mFixedSortKey = 0x101;
-    mUnk_918.func_ov023_020d765c(this, 0x101);
+    mHitEffect.mUsesFixedSortKey = TRUE;
+    mHitEffect.mFixedSortKey = 0x101;
+    mGauge.Setup(this, 0x101);
 }
 
-void CWaterPlayer::func_ov023_020d7030() {
-    s32 v1;
+void CWaterPlayer::UpdateHitTimer() {
+    s32 timeLeft;
 
-    if (mUnk_914 == 0) {
+    if (mHitTimer == 0) {
         return;
     }
     mDrawImp.ClearOutline();
-    v1 = mUnk_914 - 1;
-    mUnk_914 = v1;
-    if (v1 >= 0xa) {
-        if (v1 % 4 < 2) {
+    timeLeft = mHitTimer - 1;
+    mHitTimer = timeLeft;
+    if (timeLeft >= 0xa) {
+        if (timeLeft % 4 < 2) {
             mAlpha = 6;
         } else {
             mAlpha = 0x10;
         }
     } else {
-        mFlags = mFlags & ~0x1000000;
-        if (mUnk_914 != 0) {
+        mFlags = mFlags & ~WATER_PLAYER_JUST_HIT;
+        if (mHitTimer != 0) {
             return;
         }
-        mFlags = mFlags & ~0x10000000;
-        func_ov023_020d71b0();
+        mFlags = mFlags & ~WATER_PLAYER_INVINCIBLE;
+        HideIcon();
         mAlpha = 0x1f;
     }
 }
 
-void CWaterPlayer::func_ov023_020d70bc() {
-    struct ActorData *v1;
-    CActor *v2;
-    CActor *v3;
-    CActor *v4;
+void CWaterPlayer::StartHitEffect() {
+    struct ActorData *data;
+    CActor *effect;
+    CActor *placedEffect;
+    CActor *shownEffect;
 
-    v1 = gWaterContextObject.mActorDataManage.FindData(0x18d6, -1, 5);
-    if (!v1) {
+    data = gWaterContextObject.mActorDataManage.FindData(0x18d6, -1, 5);
+    if (!data) {
         return;
     }
-    mUnk_740.SetData(v1, 0);
-    v2 = &mUnk_740;
-    v2->SetAnim(1, 1);
-    v3 = &mUnk_740;
-    v3->SetPosition(GetPosition());
-    v4 = &mUnk_740;
-    v4->Enable();
+    mHitEffect.SetData(data, NULL);
+    effect = &mHitEffect;
+    effect->SetAnim(1, 1);
+    placedEffect = &mHitEffect;
+    placedEffect->SetPosition(GetPosition());
+    shownEffect = &mHitEffect;
+    shownEffect->Enable();
 }
 
-void CWaterPlayer::func_ov023_020d7144(s32 a1) {
-    struct UnkS16x3 *v1;
+void CWaterPlayer::ShowIcon(s32 kind) {
+    struct UnkS16x3 *point;
 
-    if ((mFlags & 0x8000000) != 0) {
+    if ((mFlags & WATER_PLAYER_ICON_SHOWN) != 0) {
         return;
     }
-    v1 = mAnimPlayer.GetPoint(0);
-    if (v1) {
-        mUnk_340.SetOffset(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+    point = mAnimPlayer.GetPoint(0);
+    if (point) {
+        mIcon.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
     }
-    mFlags = mFlags | 0x4000000;
-    mUnk_340.Show(a1);
+    mFlags = mFlags | WATER_PLAYER_ICON_REQUESTED;
+    mIcon.Show(kind);
 }
 
-void CWaterPlayer::func_ov023_020d71b0() {
-    if ((mFlags & 0x8000000) == 0) {
+void CWaterPlayer::HideIcon() {
+    if ((mFlags & WATER_PLAYER_ICON_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~0xc000000;
-    mUnk_340.Hide();
+    *(u32 *) &mFlags = *(u32 *) &mFlags & ~(WATER_PLAYER_ICON_SHOWN | WATER_PLAYER_ICON_REQUESTED);
+    mIcon.Hide();
 }
 
-void CWaterPlayer::func_ov023_020d71d8(s32 a1, s32 a2) {
-    struct UnkS16x3 *v1;
+void CWaterPlayer::ShowGauge(s32 gaugeMax, s32 gaugeValue) {
+    struct UnkS16x3 *point;
 
-    if ((mFlags & 0x2000000) == 0) {
-        v1 = mAnimPlayer.GetPoint(0);
-        if (v1 != 0) {
-            mUnk_918.func_ov023_020d7668(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+    if ((mFlags & WATER_PLAYER_GAUGE_SHOWN) == 0) {
+        point = mAnimPlayer.GetPoint(0);
+        if (point != NULL) {
+            mGauge.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
         }
-        mFlags |= 0x2000000;
+        mFlags |= WATER_PLAYER_GAUGE_SHOWN;
     }
-    mUnk_918.func_ov023_020d7878(a1, a2);
+    mGauge.SetGaugeValue(gaugeMax, gaugeValue);
 }
 
-void CWaterPlayer::func_ov023_020d7254() {
-    if ((mFlags & 0x2000000) == 0) {
+void CWaterPlayer::HideGauge() {
+    if ((mFlags & WATER_PLAYER_GAUGE_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~0x2000000;
-    mUnk_918.func_ov023_020d7898();
+    *(u32 *) &mFlags = *(u32 *) &mFlags & ~WATER_PLAYER_GAUGE_SHOWN;
+    mGauge.NopWaterGaugeHide();
 }
 
-void CWaterPlayer::func_ov023_020d7280() {
-    CWaterGauge *v1;
-    struct Vec2 *v2 __attribute__((aligned(4)));
+void CWaterPlayer::StartGaugeEffect() {
+    CWaterGauge *gauge;
+    struct Vec2 *position __attribute__((aligned(4)));
 
-    v1 = &mUnk_918;
-    v1->mUnk_0c |= 1;
-    mFlags |= 0x400000;
-    EnvEffectParams sp0;
-    sp0.mEffectId = 0x1e;
-    v2 = (GetPosition());
-    sp0.mPosition.mX = v2->mX;
-    sp0.mPosition.mY = v2->mY;
-    mUnk_950 = gEnvEffectManage.SpawnEffect(&sp0);
+    gauge = &mGauge;
+    gauge->mFlags |= WATER_GAUGE_EFFECT_COLOR;
+    mFlags |= WATER_PLAYER_GAUGE_EFFECT;
+    EnvEffectParams params;
+    params.mEffectId = 0x1e;
+    position = (GetPosition());
+    params.mPosition.mX = position->mX;
+    params.mPosition.mY = position->mY;
+    mGaugeEffectSlot = gEnvEffectManage.SpawnEffect(&params);
 }
 
-void CWaterPlayer::func_ov023_020d72f4() {
-    mUnk_918.mUnk_0c = mUnk_918.mUnk_0c & ~1;
-    mFlags = mFlags & ~0x400000;
+void CWaterPlayer::StopGaugeEffect() {
+    mGauge.mFlags = mGauge.mFlags & ~WATER_GAUGE_EFFECT_COLOR;
+    mFlags = mFlags & ~WATER_PLAYER_GAUGE_EFFECT;
 }

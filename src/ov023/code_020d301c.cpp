@@ -30,7 +30,6 @@
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
 
-
 CWaterGameOverState::CWaterGameOverState() {}
 
 void CWaterGameOverState::Enter(CWaterContext *contextArg) {
@@ -42,7 +41,7 @@ void CWaterGameOverState::Enter(CWaterContext *contextArg) {
     s32 secondWidth;
 
     context->mEnableFlags = 0;
-    context->mBackground.func_ov023_020d5f00();
+    context->mBackground.Reset();
     context->LoadMessageFile(0x100010f);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     *(vu16 *) HW_BG_PLTT = 0;

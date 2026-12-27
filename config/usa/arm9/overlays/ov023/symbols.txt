@@ -213,11 +213,11 @@ _ZN16CWaterShotObjectD0Ev kind:function(arm,size=0x1c) addr:0x020d4d3c
 _ZN11CWaterLaserC1Ev kind:function(arm,size=0x340) addr:0x020d4d58
 _ZN11CWaterLaser6UpdateEi kind:function(arm,size=0xfc) addr:0x020d5098
 _ZN11CWaterLaser4DrawEv kind:function(arm,size=0x80) addr:0x020d5194
-_Z19func_ov023_020d5214P11CWaterLaserP6CActorP15WaterShotParams4Vec2 kind:function(arm,size=0x2d4) addr:0x020d5214
-_ZN11CWaterLaser19func_ov023_020d54e8Ev kind:function(arm,size=0x198) addr:0x020d54e8
-_ZN11CWaterLaser19func_ov023_020d5680Ev kind:function(arm,size=0x168) addr:0x020d5680
-_ZN11CWaterLaser19func_ov023_020d57e8Ev kind:function(arm,size=0xc0) addr:0x020d57e8
-_ZN11CWaterLaser19func_ov023_020d58a8Ev kind:function(arm,size=0x110) addr:0x020d58a8
+_Z15StartWaterLaserP11CWaterLaserP6CActorP15WaterShotParams4Vec2 kind:function(arm,size=0x2d4) addr:0x020d5214
+_ZN11CWaterLaser12UpdateExtendEv kind:function(arm,size=0x198) addr:0x020d54e8
+_ZN11CWaterLaser11UpdateLeaveEv kind:function(arm,size=0x168) addr:0x020d5680
+_ZN11CWaterLaser15UpdatePlayerHitEv kind:function(arm,size=0xc0) addr:0x020d57e8
+_ZN11CWaterLaser15UpdatePositionsEv kind:function(arm,size=0x110) addr:0x020d58a8
 _ZN11CWaterLaserD1Ev kind:function(arm,size=0x3c) addr:0x020d59b8
 _ZN11CWaterLaserD0Ev kind:function(arm,size=0x44) addr:0x020d59f4
 _ZN11CWaterActor6UpdateEi kind:function(arm,size=0xc) addr:0x020d5a38
@@ -233,87 +233,87 @@ _ZN11CWaterActor9CDrawBlur7func_v3EP17IDrawableListener kind:function(arm,size=0
 _ZN11CWaterActor9CDrawBlurD0Ev kind:function(arm,size=0x14) addr:0x020d5e94 weak
 _ZN11CWaterActorD1Ev kind:function(arm,size=0x14) addr:0x020d5ea8 weak
 _ZN11CWaterActorD0Ev kind:function(arm,size=0x1c) addr:0x020d5ebc weak
-_ZN17Unkov023_020d5ed8C1Ev kind:function(arm,size=0x14) addr:0x020d5ed8
-_ZN17Unkov023_020d5ed8D1Ev kind:function(arm,size=0x14) addr:0x020d5eec
-_ZN17Unkov023_020d5ed819func_ov023_020d5f00Ev kind:function(arm,size=0x58) addr:0x020d5f00
-_ZN17Unkov023_020d5ed819func_ov023_020d5f58Ev kind:function(arm,size=0x3c) addr:0x020d5f58
-_ZN17Unkov023_020d5ed819func_ov023_020d5f94Ev kind:function(arm,size=0x34) addr:0x020d5f94
-_ZN17Unkov023_020d5ed819func_ov023_020d5fc8Ev kind:function(arm,size=0x4) addr:0x020d5fc8
-_ZN17Unkov023_020d5ed819func_ov023_020d5fccEv kind:function(arm,size=0x120) addr:0x020d5fcc
-_ZN17Unkov023_020d5ed819func_ov023_020d60ecEv kind:function(arm,size=0x74) addr:0x020d60ec
-_ZN17Unkov023_020d5ed819func_ov023_020d6160Eiii kind:function(arm,size=0x25c) addr:0x020d6160
-_ZN17Unkov023_020d5ed819func_ov023_020d63bcEii kind:function(arm,size=0x18) addr:0x020d63bc
-_ZN17Unkov023_020d5ed819func_ov023_020d63d4EPK18Unkov023_020d63d4Yii kind:function(arm,size=0x48) addr:0x020d63d4
+_ZN15WaterBackgroundC1Ev kind:function(arm,size=0x14) addr:0x020d5ed8
+_ZN15WaterBackgroundD1Ev kind:function(arm,size=0x14) addr:0x020d5eec
+_ZN15WaterBackground5ResetEv kind:function(arm,size=0x58) addr:0x020d5f00
+_ZN15WaterBackground9StartWaveEv kind:function(arm,size=0x3c) addr:0x020d5f58
+_ZN15WaterBackground7ReleaseEv kind:function(arm,size=0x34) addr:0x020d5f94
+_ZN15WaterBackground18NopWaterBackgroundEv kind:function(arm,size=0x4) addr:0x020d5fc8
+_ZN15WaterBackground6UpdateEv kind:function(arm,size=0x120) addr:0x020d5fcc
+_ZN15WaterBackground17UpdateAfterVBlankEv kind:function(arm,size=0x74) addr:0x020d60ec
+_ZN15WaterBackground6LoadBgEiii kind:function(arm,size=0x25c) addr:0x020d6160
+_ZN15WaterBackground14SetScrollSpeedEii kind:function(arm,size=0x18) addr:0x020d63bc
+_ZN15WaterBackground14FindScreenSizeEPK25WaterBackgroundScreenSizeii kind:function(arm,size=0x48) addr:0x020d63d4
 _ZN12CWaterPlayerC1Ev kind:function(arm,size=0x33c) addr:0x020d641c
 _ZN12CWaterPlayer6UpdateEi kind:function(arm,size=0x238) addr:0x020d6758
 _ZN12CWaterPlayer4DrawEv kind:function(arm,size=0x5c) addr:0x020d6990
-_ZN12CWaterPlayer19func_ov023_020d69ecEP4Vec2 kind:function(arm,size=0x88) addr:0x020d69ec
-_ZN12CWaterPlayer19func_ov023_020d6a74Ev kind:function(arm,size=0x198) addr:0x020d6a74
-_ZN12CWaterPlayer19func_ov023_020d6c0cEv kind:function(arm,size=0xbc) addr:0x020d6c0c
-_ZN12CWaterPlayer19func_ov023_020d6cc8Eii kind:function(arm,size=0x224) addr:0x020d6cc8
-_ZN12CWaterPlayer19func_ov023_020d6eecEii kind:function(arm,size=0x144) addr:0x020d6eec
-_ZN12CWaterPlayer19func_ov023_020d7030Ev kind:function(arm,size=0x8c) addr:0x020d7030
-_ZN12CWaterPlayer19func_ov023_020d70bcEv kind:function(arm,size=0x88) addr:0x020d70bc
-_ZN12CWaterPlayer19func_ov023_020d7144Ei kind:function(arm,size=0x6c) addr:0x020d7144
-_ZN12CWaterPlayer19func_ov023_020d71b0Ev kind:function(arm,size=0x28) addr:0x020d71b0
-_ZN12CWaterPlayer19func_ov023_020d71d8Eii kind:function(arm,size=0x7c) addr:0x020d71d8
-_ZN12CWaterPlayer19func_ov023_020d7254Ev kind:function(arm,size=0x2c) addr:0x020d7254
-_ZN12CWaterPlayer19func_ov023_020d7280Ev kind:function(arm,size=0x74) addr:0x020d7280
-_ZN12CWaterPlayer19func_ov023_020d72f4Ev kind:function(arm,size=0x1c) addr:0x020d72f4
+_ZN12CWaterPlayer11MoveTowardXEP4Vec2 kind:function(arm,size=0x88) addr:0x020d69ec
+_ZN12CWaterPlayer15UpdateKnockbackEv kind:function(arm,size=0x198) addr:0x020d6a74
+_ZN12CWaterPlayer12UpdateFacingEv kind:function(arm,size=0xbc) addr:0x020d6c0c
+_ZN12CWaterPlayer10TakeDamageEii kind:function(arm,size=0x224) addr:0x020d6cc8
+_ZN12CWaterPlayer4InitEii kind:function(arm,size=0x144) addr:0x020d6eec
+_ZN12CWaterPlayer14UpdateHitTimerEv kind:function(arm,size=0x8c) addr:0x020d7030
+_ZN12CWaterPlayer14StartHitEffectEv kind:function(arm,size=0x88) addr:0x020d70bc
+_ZN12CWaterPlayer8ShowIconEi kind:function(arm,size=0x6c) addr:0x020d7144
+_ZN12CWaterPlayer8HideIconEv kind:function(arm,size=0x28) addr:0x020d71b0
+_ZN12CWaterPlayer9ShowGaugeEii kind:function(arm,size=0x7c) addr:0x020d71d8
+_ZN12CWaterPlayer9HideGaugeEv kind:function(arm,size=0x2c) addr:0x020d7254
+_ZN12CWaterPlayer16StartGaugeEffectEv kind:function(arm,size=0x74) addr:0x020d7280
+_ZN12CWaterPlayer15StopGaugeEffectEv kind:function(arm,size=0x1c) addr:0x020d72f4
 _ZN12CWaterPlayerD0Ev kind:function(arm,size=0x3c) addr:0x020d7310 weak
-_ZN19CWaterPlayerControl19func_ov023_020d734cEP12CWaterPlayer kind:function(arm,size=0x28) addr:0x020d734c
-_ZN19CWaterPlayerControl7func_v0EP13CWaterContext kind:function(arm,size=0x94) addr:0x020d7374
-_ZN19CWaterPlayerControl19func_ov023_020d7408Ev kind:function(arm,size=0x9c) addr:0x020d7408
-_ZN19CWaterPlayerControl19func_ov023_020d74a4EP13CWaterContext kind:function(arm,size=0xc0) addr:0x020d74a4
+_ZN19CWaterPlayerControl4InitEP12CWaterPlayer kind:function(arm,size=0x28) addr:0x020d734c
+_ZN19CWaterPlayerControl6UpdateEP13CWaterContext kind:function(arm,size=0x94) addr:0x020d7374
+_ZN19CWaterPlayerControl15UpdateTouchGoalEv kind:function(arm,size=0x9c) addr:0x020d7408
+_ZN19CWaterPlayerControl15UpdateDoubleTapEP13CWaterContext kind:function(arm,size=0xc0) addr:0x020d74a4
 _ZN11CWaterGaugeC1Ev kind:function(arm,size=0x44) addr:0x020d7564
 _ZN11CWaterGaugeD1Ev kind:function(arm,size=0x20) addr:0x020d75a8
 _ZN11CWaterGaugeD0Ev kind:function(arm,size=0x28) addr:0x020d75c8
-_Z19func_ov023_020d75f0v kind:function(arm,size=0x4) addr:0x020d75f0
-_ZN11CWaterGauge19func_ov023_020d75f4Ei kind:function(arm,size=0x68) addr:0x020d75f4
-_ZN11CWaterGauge19func_ov023_020d765cEP6CActori kind:function(arm,size=0xc) addr:0x020d765c
-_ZN11CWaterGauge19func_ov023_020d7668Eiii kind:function(arm,size=0x7c) addr:0x020d7668
-_ZN9CDrawable19func_ov023_020d76e4Ev kind:function(arm,size=0x18) addr:0x020d76e4
+_Z13NopWaterGaugev kind:function(arm,size=0x4) addr:0x020d75f0
+_ZN11CWaterGauge14UpdatePositionEi kind:function(arm,size=0x68) addr:0x020d75f4
+_ZN11CWaterGauge5SetupEP6CActori kind:function(arm,size=0xc) addr:0x020d765c
+_ZN11CWaterGauge9SetOffsetEiii kind:function(arm,size=0x7c) addr:0x020d7668
+_ZN9CDrawable22AddToRendererOtherTwinEv kind:function(arm,size=0x18) addr:0x020d76e4
 _ZN11CWaterGauge7func_v2EiP4Vec2 kind:function(arm,size=0x40) addr:0x020d76fc
 _ZN11CWaterGauge7func_v3EP17IDrawableListener kind:function(arm,size=0x13c) addr:0x020d773c
-_ZN11CWaterGauge19func_ov023_020d7878Eii kind:function(arm,size=0x20) addr:0x020d7878
-_ZN11CWaterGauge19func_ov023_020d7898Ev kind:function(arm,size=0x4) addr:0x020d7898
+_ZN11CWaterGauge13SetGaugeValueEii kind:function(arm,size=0x20) addr:0x020d7878
+_ZN11CWaterGauge17NopWaterGaugeHideEv kind:function(arm,size=0x4) addr:0x020d7898
 _ZN21CWaterEnvEffectManage11CreateActorEv kind:function(arm,size=0x1dc) addr:0x020d789c
-_ZN21CWaterEnvEffectManage19func_ov023_020d7a78EP16CActorDataManage kind:function(arm,size=0x15c) addr:0x020d7a78
+_ZN21CWaterEnvEffectManage11InitEffectsEP16CActorDataManage kind:function(arm,size=0x15c) addr:0x020d7a78
 _ZN21CWaterEnvEffectManage12UpdateActorsEi kind:function(arm,size=0x154) addr:0x020d7bd4
 _ZN21CWaterEnvEffectManageD0Ev kind:function(arm,size=0x1c) addr:0x020d7d28 weak
 _ZN21CWaterEnvEffectManageD1Ev kind:function(arm,size=0x14) addr:0x020d7d44 weak
 _ZN15CWaterEnvEffect6UpdateEi kind:function(arm,size=0x74) addr:0x020d7d58
 _ZN15CWaterEnvEffectD1Ev kind:function(arm,size=0x14) addr:0x020d7dcc
 _ZN15CWaterEnvEffectD0Ev kind:function(arm,size=0x1c) addr:0x020d7de0
-_ZN17Unkov023_020d7dfcC1Ev kind:function(arm,size=0x1c) addr:0x020d7dfc
-_ZN17Unkov023_020d7dfcD1Ev kind:function(arm,size=0x24) addr:0x020d7e18
-_ZN17Unkov023_020d7dfc19func_ov023_020d7e3cEi kind:function(arm,size=0x6c) addr:0x020d7e3c
-_ZN17Unkov023_020d7dfc19func_ov023_020d7ea8Ev kind:function(arm,size=0x18) addr:0x020d7ea8
-_ZN17Unkov023_020d7dfc19func_ov023_020d7ec0Ev kind:function(arm,size=0x3c) addr:0x020d7ec0
-_ZN17Unkov023_020d7dfc19func_ov023_020d7efcEPa kind:function(arm,size=0x30) addr:0x020d7efc
-_ZN17Unkov023_020d7dfc19func_ov023_020d7f2cEPa kind:function(arm,size=0x54) addr:0x020d7f2c
-_ZN17Unkov023_020d7dfc19func_ov023_020d7f80EPa kind:function(arm,size=0x48) addr:0x020d7f80
-_ZN17Unkov023_020d7dfc19func_ov023_020d7fc8Ev kind:function(arm,size=0x3c) addr:0x020d7fc8
-_ZN17Unkov023_020d8004C1Ev kind:function(arm,size=0x4) addr:0x020d8004
-_ZN17Unkov023_020d8004D1Ev kind:function(arm,size=0x4) addr:0x020d8008
-_ZN17Unkov023_020d800419func_ov023_020d800cEv kind:function(arm,size=0x104) addr:0x020d800c
-_Z19func_ov023_020d8110P17Unkov023_020d8004 kind:function(arm,size=0xc) addr:0x020d8110
-_Z19func_ov023_020d811cv kind:function(arm,size=0x4) addr:0x020d811c
-_Z19func_ov023_020d8120P17Unkov023_020d8004i kind:function(arm,size=0x4) addr:0x020d8120
+_ZN17WaterScriptPlayerC1Ev kind:function(arm,size=0x1c) addr:0x020d7dfc
+_ZN17WaterScriptPlayerD1Ev kind:function(arm,size=0x24) addr:0x020d7e18
+_ZN17WaterScriptPlayer4LoadEi kind:function(arm,size=0x6c) addr:0x020d7e3c
+_ZN17WaterScriptPlayer6UnloadEv kind:function(arm,size=0x18) addr:0x020d7ea8
+_ZN17WaterScriptPlayer5StartEv kind:function(arm,size=0x3c) addr:0x020d7ec0
+_ZN17WaterScriptPlayer13StartFunctionEPa kind:function(arm,size=0x30) addr:0x020d7efc
+_ZN17WaterScriptPlayer22RunCommonOrOwnFunctionEPa kind:function(arm,size=0x54) addr:0x020d7f2c
+_ZN17WaterScriptPlayer24StartCommonOrOwnFunctionEPa kind:function(arm,size=0x48) addr:0x020d7f80
+_ZN17WaterScriptPlayer6UpdateEv kind:function(arm,size=0x3c) addr:0x020d7fc8
+_ZN11CWaterUpperC1Ev kind:function(arm,size=0x4) addr:0x020d8004
+_ZN11CWaterUpperD1Ev kind:function(arm,size=0x4) addr:0x020d8008
+_ZN11CWaterUpper4LoadEv kind:function(arm,size=0x104) addr:0x020d800c
+_Z17ReleaseWaterUpperP11CWaterUpper kind:function(arm,size=0xc) addr:0x020d8110
+_Z13NopWaterUpperv kind:function(arm,size=0x4) addr:0x020d811c
+_Z19NopWaterUpperUpdateP11CWaterUpperi kind:function(arm,size=0x4) addr:0x020d8120
 _ZN14CWaterObjTitleC1Ev kind:function(arm,size=0x168) addr:0x020d8124
 _ZN14CWaterObjTitleD1Ev kind:function(arm,size=0x14) addr:0x020d828c
 _ZN14CWaterObjTitleD0Ev kind:function(arm,size=0x1c) addr:0x020d82a0
 _ZN14CWaterObjTitle6UpdateEi kind:function(arm,size=0x20) addr:0x020d82bc
 _ZN14CWaterObjTitle4DrawEv kind:function(arm,size=0x1c) addr:0x020d82dc
-_ZN14CWaterObjTitle19func_ov023_020d82f8Eiii kind:function(arm,size=0xc8) addr:0x020d82f8
-_ZN17Unkov023_020d83c0C1Ev kind:function(arm,size=0x4) addr:0x020d83c0
-_ZN17Unkov023_020d83c0D1Ev kind:function(arm,size=0x4) addr:0x020d83c4
-_Z19func_ov023_020d83c8Pi kind:function(arm,size=0x350) addr:0x020d83c8
-_Z19func_ov023_020d8718P17Unkov023_020d83c0 kind:function(arm,size=0x4) addr:0x020d8718
-_Z19func_ov023_020d871cPiP7CBGTextS1_iiii kind:function(arm,size=0x15c) addr:0x020d871c
+_ZN14CWaterObjTitle4ShowEiii kind:function(arm,size=0xc8) addr:0x020d82f8
+_ZN13WaterInfoTextC1Ev kind:function(arm,size=0x4) addr:0x020d83c0
+_ZN13WaterInfoTextD1Ev kind:function(arm,size=0x4) addr:0x020d83c4
+_Z17LoadWaterInfoTextPi kind:function(arm,size=0x350) addr:0x020d83c8
+_Z16NopWaterInfoTextP13WaterInfoText kind:function(arm,size=0x4) addr:0x020d8718
+_Z18PrintWaterInfoLinePiP7CBGTextS1_iiii kind:function(arm,size=0x15c) addr:0x020d871c
 gWaterInfoMessageIds kind:data(any) addr:0x020d8878 local
-data_ov023_020d8884 kind:data(any) addr:0x020d8884 local
-data_ov023_020d889c kind:data(any) addr:0x020d889c local
+gWaterBackgroundScreenSizes kind:data(any) addr:0x020d8884 local
+gWaterBackgroundSquareSizes kind:data(any) addr:0x020d889c local
 __sinit_code_020d0690.cpp kind:function(arm,size=0x118) addr:0x020d88b4 local
 __sinit_code_020d1a58.cpp kind:function(arm,size=0x14) addr:0x020d89cc local
 __sinit_code_020d2644.cpp kind:function(arm,size=0x2c) addr:0x020d89e0 local
@@ -331,11 +331,11 @@ __sinit_code_020d789c.cpp kind:function(arm,size=0x5c) addr:0x020d8af0 local
 .p__sinit_code_020d4068.cpp kind:data(word) addr:0x020d8b64 local
 .p__sinit_code_020d789c.cpp kind:data(word) addr:0x020d8b68 local
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80 weak
-__FUNCTION__$5809 kind:data(byte[13]) addr:0x020d8b8c local
+__FUNCTION__$5813 kind:data(byte[13]) addr:0x020d8b8c local
 _ZTS11CWaterScene kind:data(byte[14]) addr:0x020d8b9c weak
-__FUNCTION__$5817 kind:data(any) addr:0x020d8bac local
+__FUNCTION__$5821 kind:data(any) addr:0x020d8bac local
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-@5932 kind:data(byte[15]) addr:0x020d8bfc local
+@5936 kind:data(byte[15]) addr:0x020d8bfc local
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
@@ -350,7 +350,7 @@ _ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
 _ZTS11CWaterState kind:data(byte[14]) addr:0x020d8e18 weak
 _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
-@8200 kind:data(byte[5]) addr:0x020d8e58 local
+@8206 kind:data(byte[5]) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
 _ZTS16CWaterEventState kind:data(byte[19]) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80
@@ -396,7 +396,7 @@ _ZTV21CWaterEnvEffectManage kind:data(any) addr:0x020d9310
 _ZTI15CWaterEnvEffect kind:data(any) addr:0x020d933c weak
 _ZTS15CWaterEnvEffect kind:data(byte[18]) addr:0x020d9348 weak
 _ZTV15CWaterEnvEffect kind:data(any) addr:0x020d935c
-data_ov023_020d93bc kind:data(byte[5]) addr:0x020d93bc
+gWaterInitFunctionName kind:data(byte[5]) addr:0x020d93bc
 _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4 weak
 _ZTS14CWaterObjTitle kind:data(byte[17]) addr:0x020d93d0 weak
 _ZTV14CWaterObjTitle kind:data(byte[96]) addr:0x020d93e4
@@ -406,13 +406,13 @@ gWaterContextObject kind:bss(size=0x1b24) addr:0x020d9470
 gWaterNormalState kind:bss(size=0x38) addr:0x020daf94
 gWaterEventState kind:bss addr:0x020dafcc
 @7648 kind:bss(size=0xc) addr:0x020dafd0 local
-@7604 kind:bss addr:0x020dafdc local
+@7608 kind:bss addr:0x020dafdc local
 gWaterInfoState kind:bss(size=0x27c) addr:0x020dafe8
-@7649 kind:bss addr:0x020db264 local
+@7653 kind:bss addr:0x020db264 local
 gWaterGameOverState kind:bss(size=0x58) addr:0x020db270
 @7889 kind:bss addr:0x020db2c8 local
 gWaterEnemyObjectManage kind:bss(size=0x18) addr:0x020db2d4
 @4118 kind:bss addr:0x020db2ec local
 gWaterShotObjectManage kind:bss(size=0x17c) addr:0x020db2f8
 @7635 kind:bss addr:0x020db474 local
-data_ov023_020db480 kind:bss(size=0x1c) addr:0x020db480
+gWaterEnvEffectManage kind:bss(size=0x1c) addr:0x020db480

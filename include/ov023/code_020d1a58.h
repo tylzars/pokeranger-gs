@@ -12,7 +12,7 @@
 struct Unk01ff8050B;
 struct Unk020114d4;
 class CWaterContext;
-struct Unkov023_020d5ed8;
+struct WaterBackground;
 
 class CWaterState {
 public:

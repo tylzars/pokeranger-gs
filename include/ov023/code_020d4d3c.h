@@ -6,30 +6,36 @@
 
 class CActor;
 
+// CWaterLaser.mState: the head moves out and segments appear
+#define WATER_LASER_STATE_EXTEND 2
+// CWaterLaser.mState: the laser runs off the screen and is disabled
+#define WATER_LASER_STATE_LEAVE 7
+// CWaterLaser.mFlags: the hit circle follows the y of the player
+#define WATER_LASER_HIT_AT_PLAYER_Y 0x80000000
 class CWaterLaser : public CWaterActor {
 public:
     CWaterLaser();
     virtual ~CWaterLaser();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    void func_ov023_020d54e8();
-    void func_ov023_020d5680();
-    void func_ov023_020d57e8();
-    void func_ov023_020d58a8();
-    void func_ov023_020d57e8_put(struct Vec2 q);
+    void UpdateExtend();
+    void UpdateLeave();
+    void UpdatePlayerHit();
+    void UpdatePositions();
+    void SetHitCircleCenter(struct Vec2 position);
 
-    /* 033c */ CActor mUnk_33c[22];
-    /* 2b74 */ CActor mUnk_2b74;
-    /* 2d48 */ struct WaterShotParams *mUnk_2d48;
-    /* 2d4c */ s32 mUnk_2d4c;
-    /* 2d50 */ s32 mUnk_2d50;
-    /* 2d54 */ Vec2 mUnk_2d54;
-    /* 2d5c */ CActor *mUnk_2d5c;
-    /* 2d60 */ s32 mUnk_2d60;
-    /* 2d64 */ s32 mUnk_2d64;
-    /* 2d68 */ s32 mUnk_2d68;
-    /* 2d6c */ s32 mUnk_2d6c;
-    /* 2d70 */ s32 mUnk_2d70;
+    /* 033c */ CActor mSegments[22];
+    /* 2b74 */ CActor mStartActor;
+    /* 2d48 */ struct WaterShotParams *mParams;
+    /* 2d4c */ s32 mDamage;
+    /* 2d50 */ s32 mSegmentCount;
+    /* 2d54 */ Vec2 mHitPosition;
+    /* 2d5c */ CActor *mShooter;
+    /* 2d60 */ s32 mUnused2D60;
+    /* 2d64 */ s32 mHeadOffsetY;
+    /* 2d68 */ s32 mOriginX;
+    /* 2d6c */ s32 mOriginY;
+    /* 2d70 */ s32 mOriginHeight;
 };
 
-void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct WaterShotParams *a2, Vec2 a3);
+void StartWaterLaser(CWaterLaser *self, CActor *shooter, struct WaterShotParams *params, Vec2 offset);

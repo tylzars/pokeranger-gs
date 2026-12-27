@@ -45,18 +45,18 @@ CWaterEventState gWaterEventState;
 CWaterEventState::CWaterEventState() {}
 
 void CWaterEventState::Enter(CWaterContext *context) {
-    struct Unkov023_020d5ed8 *background;
+    struct WaterBackground *background;
 
     context->mEnableFlags = 0x7fff;
     if (context->mProgress == WATER_PROGRESS_START) {
         background = &context->mBackground;
         if (background) {
-            background->func_ov023_020d5f00();
-            background->func_ov023_020d5f58();
+            background->Reset();
+            background->StartWave();
         }
-        context->mScriptPlayer.func_ov023_020d7ec0();
+        context->mScriptPlayer.Start();
     }
-    context->mScriptPlayer.func_ov023_020d7efc(context->GetEventFunctionName());
+    context->mScriptPlayer.StartFunction(context->GetEventFunctionName());
 }
 
 void CWaterEventState::Proc(CWaterContext *context, s32 frames) {
@@ -69,21 +69,21 @@ void CWaterEventState::Proc(CWaterContext *context, s32 frames) {
         case WATER_PROGRESS_PLAY:
             break;
         case WATER_PROGRESS_START:
-            if (context->mScriptPlayer.func_ov023_020d7fc8() != 2) {
+            if (context->mScriptPlayer.Update() != 2) {
                 return;
             }
             context->mNextState = WATER_STATE_NORMAL;
             break;
         case WATER_PROGRESS_CLEAR:
         case 4:
-            if (context->mScriptPlayer.func_ov023_020d7fc8() != 2) {
+            if (context->mScriptPlayer.Update() != 2) {
                 return;
             }
             context->StoreGaugeValue();
             context->mNextState = WATER_STATE_INFO;
             break;
         case WATER_PROGRESS_GAME_OVER:
-            if (context->mScriptPlayer.func_ov023_020d7fc8() == 2) {
+            if (context->mScriptPlayer.Update() == 2) {
                 context->mNextState = WATER_STATE_GAME_OVER;
             }
             break;

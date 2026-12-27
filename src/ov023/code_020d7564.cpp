@@ -37,70 +37,70 @@
 #include "g3_inlines.h"
 
 CWaterGauge::CWaterGauge()
-    : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0), mUnk_24(0), mUnk_28(0) {}
+    : mFlags(0), mOwner(NULL), mOffsetX(0), mOffsetY(0), mOffsetHeight(0), mX(0), mY(0), mHeight(0) {}
 
 CWaterGauge::~CWaterGauge() {
-    func_ov023_020d75f0();
+    NopWaterGauge();
 }
 
-void func_ov023_020d75f0(void) {}
+void NopWaterGauge(void) {}
 
-static inline void func_ov023_020d75f4_inline(CWaterGauge *a0) {
-    a0->mUnk_20 = a0->mUnk_14 + a0->mUnk_10->GetPosition()->mX;
-    a0->mUnk_24 = a0->mUnk_18 + a0->mUnk_10->GetPosition()->mY;
-    a0->mUnk_28 = a0->mUnk_1c + (a0->mUnk_10->mHeightMotion.mBaseHeight + a0->mUnk_10->mHeightMotion.mOffset);
+static inline void UpdatePosition_inline(CWaterGauge *a0) {
+    a0->mX = a0->mOffsetX + a0->mOwner->GetPosition()->mX;
+    a0->mY = a0->mOffsetY + a0->mOwner->GetPosition()->mY;
+    a0->mHeight = a0->mOffsetHeight + (a0->mOwner->mHeightMotion.mBaseHeight + a0->mOwner->mHeightMotion.mOffset);
 }
 
-void CWaterGauge::func_ov023_020d75f4(s32 a1) {
-    func_ov023_020d75f4_inline(this);
+void CWaterGauge::UpdatePosition(s32 unused) {
+    UpdatePosition_inline(this);
 }
 
-void CWaterGauge::func_ov023_020d765c(CActor *a1, s32 a2) {
-    mUnk_10 = a1;
-    mUnk_04 = a2;
+void CWaterGauge::Setup(CActor *actor, s32 sortKey) {
+    mOwner = actor;
+    mUnk_04 = sortKey;
 }
 
-void CWaterGauge::func_ov023_020d7668(s32 a1, s32 a2, s32 a3) {
-    mUnk_14 = a1;
-    mUnk_18 = a2;
-    mUnk_1c = a3;
-    if (!mUnk_10) {
+void CWaterGauge::SetOffset(s32 x, s32 y, s32 height) {
+    mOffsetX = x;
+    mOffsetY = y;
+    mOffsetHeight = height;
+    if (!mOwner) {
         return;
     }
-    func_ov023_020d75f4_inline(this);
+    UpdatePosition_inline(this);
 }
 
-void CDrawable::func_ov023_020d76e4() {
+void CDrawable::AddToRendererOtherTwin() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CWaterGauge::func_v2(s32 a1, Vec2 *a2) {
-    s32 v1;
+s32 CWaterGauge::func_v2(s32 depth, Vec2 *unused) {
+    s32 screenY;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_24 - mUnk_28;
-    G3_Translate(mUnk_20 >> 0xc, v1 >> 0xc, a1);
+    screenY = mY - mHeight;
+    G3_Translate(mX >> 0xc, screenY >> 0xc, depth);
     return 3;
 }
 
-void CWaterGauge::func_v3(IDrawableListener *a1) {
-    s32 v2;
-    s16 v1;
+void CWaterGauge::func_v3(IDrawableListener *listener) {
+    s32 barColor;
+    s16 barX;
 
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     G3_PolygonAttr(0, 0, 3, 0x3f, 0x1f, 0x800);
-    v1 = (mUnk_30 << 0x10) / mUnk_2c >> 0xc;
-    if (v1 != 0) {
-        v1 -= 8;
-        v2 = 0x3e0;
-        if ((mUnk_0c & 1) != 0) {
-            v2 = 0x7f75;
+    barX = (mGaugeValue << 0x10) / mGaugeMax >> 0xc;
+    if (barX != 0) {
+        barX -= 8;
+        barColor = 0x3e0;
+        if ((mFlags & WATER_GAUGE_EFFECT_COLOR) != 0) {
+            barColor = 0x7f75;
         }
-        reg_G3_COLOR = v2;
+        reg_G3_COLOR = barColor;
         G3_Begin(1);
         G3_Vtx(-8, -5, 2);
-        reg_G3_VTX_XY = -0x50000 | (u16) v1;
-        reg_G3_VTX_XY = -0x10000 | (u16) v1;
+        reg_G3_VTX_XY = -0x50000 | (u16) barX;
+        reg_G3_VTX_XY = -0x10000 | (u16) barX;
         reg_G3_VTX_XY = -8;
         G3_End();
     }
@@ -111,7 +111,7 @@ void CWaterGauge::func_v3(IDrawableListener *a1) {
     G3_VtxXY(8, -1);
     G3_VtxXY(-8, -1);
     G3_End();
-    G3_Color(mUnk_34);
+    G3_Color(mFrameColor);
     G3_Begin(1);
     G3_Vtx(-9, -6, 0);
     G3_VtxXY(9, -6);
@@ -120,14 +120,14 @@ void CWaterGauge::func_v3(IDrawableListener *a1) {
     G3_End();
 }
 
-void CWaterGauge::func_ov023_020d7878(s32 a1, s32 a2) {
-    mUnk_2c = a1;
-    if (a2 > a1) {
-        a2 = a1;
-    } else if (a2 < 0) {
-        a2 = 0;
+void CWaterGauge::SetGaugeValue(s32 gaugeMax, s32 gaugeValue) {
+    mGaugeMax = gaugeMax;
+    if (gaugeValue > gaugeMax) {
+        gaugeValue = gaugeMax;
+    } else if (gaugeValue < 0) {
+        gaugeValue = 0;
     }
-    mUnk_30 = a2;
+    mGaugeValue = gaugeValue;
 }
 
-void CWaterGauge::func_ov023_020d7898() {}
+void CWaterGauge::NopWaterGaugeHide() {}

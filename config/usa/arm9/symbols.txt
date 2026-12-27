@@ -4792,7 +4792,7 @@ __sinit_code_020628b4.cpp kind:function(arm,size=0x2c) addr:0x02096690 local
 __sinit_code_02062d28.cpp kind:function(arm,size=0x2c) addr:0x020966bc local
 __sinit_code_02064f0c.cpp kind:function(arm,size=0x2c) addr:0x020966e8 local
 gShuffledBytes kind:data(any) addr:0x02096714
-@3594 kind:data(any) addr:0x02096b14 local
+@3598 kind:data(any) addr:0x02096b14 local
 @3355 kind:data(any) addr:0x02096b44 local
 gMessageIconSpaces kind:data(any) addr:0x02096b60 local
 @3414 kind:data(any) addr:0x02096b64 local
@@ -4904,7 +4904,7 @@ gDefaultNameNatsumi kind:data(any) addr:0x0209c524
 gDefaultNameNatsuya kind:data(any) addr:0x0209c530
 gSkyToFieldTable kind:data(byte[944]) addr:0x0209c53c
 data_0209c8ec kind:data(any) addr:0x0209c8ec
-@6122 kind:data(any) addr:0x0209c8f0 local
+@6126 kind:data(any) addr:0x0209c8f0 local
 gTransferFunctions kind:data(any) addr:0x0209c900
 @175 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
@@ -5377,11 +5377,11 @@ _ZTV17CCommuConnectBase kind:data(any) addr:0x020a4dc0
 @2490 kind:data(byte[19]) addr:0x020a4e14 local
 gSoloQuestId kind:data(any) addr:0x020a4e28
 _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
-__FUNCTION__$5755 kind:data(byte[13]) addr:0x020a4e38 local
+__FUNCTION__$5759 kind:data(byte[13]) addr:0x020a4e38 local
 _ZTS11CCommuScene kind:data(byte[14]) addr:0x020a4e48 weak
 _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
-@7032 kind:data(byte[15]) addr:0x020a4e9c local
-@7105 kind:data(byte[14]) addr:0x020a4eac local
+@7036 kind:data(byte[15]) addr:0x020a4e9c local
+@7109 kind:data(byte[14]) addr:0x020a4eac local
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
@@ -5663,13 +5663,13 @@ _ZTS21CCaptureToFieldSceneP kind:data(any) addr:0x020a91ac weak
 _ZTV20CCaptureToFieldScene kind:data(any) addr:0x020a91c4
 _ZTV21CCaptureToFieldSceneP kind:data(any) addr:0x020a9204
 _ZTI19CMultiPlayMenuScene kind:data(any) addr:0x020a9244 weak
-__FUNCTION__$5934 kind:data(byte[13]) addr:0x020a9250 local
+__FUNCTION__$5938 kind:data(byte[13]) addr:0x020a9250 local
 _ZTS19CMultiPlayMenuScene kind:data(byte[22]) addr:0x020a9260 weak
 _ZTV19CMultiPlayMenuScene kind:data(any) addr:0x020a9278
-@6253 kind:data(byte[18]) addr:0x020a92f0 local
-@6340 kind:data(any) addr:0x020a9304 local
-@6341 kind:data(byte[18]) addr:0x020a9308 local
-@6342 kind:data(byte[7]) addr:0x020a931c local
+@6257 kind:data(byte[18]) addr:0x020a92f0 local
+@6344 kind:data(any) addr:0x020a9304 local
+@6345 kind:data(byte[18]) addr:0x020a9308 local
+@6346 kind:data(byte[7]) addr:0x020a931c local
 _ZTI15CTutorialManage kind:data(any) addr:0x020a9324 weak
 _ZTS15CTutorialManage kind:data(byte[18]) addr:0x020a9330 weak
 _ZTV15CTutorialManage kind:data(any) addr:0x020a9344
@@ -5808,7 +5808,7 @@ gUncompReadBuffer kind:bss(size=0x400) addr:0x020aa2e0
 gBackupIdentified kind:bss addr:0x020aa6e0
 gBackupPageSize kind:bss addr:0x020aa6e4
 gBackupTotalSize kind:bss(size=0x4) addr:0x020aa6e8
-@3920 kind:bss addr:0x020aa6ec local
+@3924 kind:bss addr:0x020aa6ec local
 gPowerManage kind:bss(size=0x10) addr:0x020aa6f8
 @3105 kind:bss addr:0x020aa708 local
 gPaletteFiles kind:bss(size=0x3c) addr:0x020aa714
@@ -5817,9 +5817,9 @@ gFonts kind:bss addr:0x020aa750
 @3237 kind:bss addr:0x020aa764 local
 gMessageFiles kind:bss(size=0x30) addr:0x020aa770
 gDisplaySystem kind:bss addr:0x020aa7a0
-@2576 kind:bss(size=0xc) addr:0x020aa7a4 local
+@2580 kind:bss(size=0xc) addr:0x020aa7a4 local
 data_020aa7b0 kind:bss(size=0x9) addr:0x020aa7b0
-@2576 kind:bss(size=0xc) addr:0x020aa7bc local
+@2580 kind:bss(size=0xc) addr:0x020aa7bc local
 @5566 kind:bss addr:0x020aa7c8 local
 gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
 gRampTexture kind:bss addr:0x020ab004
@@ -5926,7 +5926,7 @@ gCommuAreaChoiceTable kind:bss(size=0x1c) addr:0x020bcf0c
 gCommuQuestTable kind:bss(size=0x1c) addr:0x020bcf34
 @3401 kind:bss addr:0x020bcf50 local
 gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
-@5801 kind:bss addr:0x020bcf78 local
+@5805 kind:bss addr:0x020bcf78 local
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2146 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
@@ -5963,7 +5963,7 @@ data_020bd504 kind:bss(size=0x4) addr:0x020bd504
 gSkyStartParams kind:bss(size=0x10) addr:0x020bd508
 gSkyToFieldIndex kind:bss(size=0x4) addr:0x020bd518
 data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
-@6104 kind:bss addr:0x020bd520 local
+@6108 kind:bss addr:0x020bd520 local
 gBackupSlotBuffer kind:bss addr:0x020bd52c
 gChapterArchive kind:bss(size=0x68) addr:0x020c1534
 @7440 kind:bss addr:0x020c159c local

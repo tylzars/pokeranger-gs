@@ -13,7 +13,7 @@ const u8 gWaterInfoMessageIds[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
 
 extern CWaterEnemyObjectManage gWaterEnemyObjectManage;
 extern CWaterShotObjectManage gWaterShotObjectManage;
-extern CWaterEnvEffectManage data_ov023_020db480;
+extern CWaterEnvEffectManage gWaterEnvEffectManage;
 
 void CWaterContext::Init() {
     CActorManage *enemies;
@@ -27,7 +27,7 @@ void CWaterContext::Init() {
 
     mEnemyObjectManage = &gWaterEnemyObjectManage;
     mShotObjectManage = &gWaterShotObjectManage;
-    mEnvEffectManage = &data_ov023_020db480;
+    mEnvEffectManage = &gWaterEnvEffectManage;
     ClearEventFunctionName();
     gCurrentWaterContext = this;
     mActorDataManage.Init(0x40);
@@ -47,15 +47,15 @@ void CWaterContext::Init() {
     }
     mPlayer.SetData(mActorDataManage.FindOrLoadData(dataId, 7, 5, 0, 0, 0, 0, 0, 0), NULL);
     mPlayer.mUnk_08 = 0;
-    mPlayer.func_ov023_020d6eec(0, 0);
+    mPlayer.Init(0, 0);
     newGauge = new CPlayerGauge();
     mPlayerGauge = newGauge;
     mPlayerGauge->Init(1, &mActorDataManage, 0);
     mPlayerGauge->StartLoad();
     gauge = mPlayerGauge;
-    gaugeMax = mPlayer.mUnk_730;
+    gaugeMax = mPlayer.mGaugeMax;
     gauge->func_ov002_020d4140_inline(gaugeMax);
-    mPlayerGauge->SetGaugeValue(mPlayer.mUnk_72c, FALSE);
+    mPlayerGauge->SetGaugeValue(mPlayer.mGaugeValue, FALSE);
     mPlayerGauge->SetPosition(0, -0xa8000);
     SetSecondGaugeValue(mPlayerGauge, gSaveData.mBlock->mUnk_3e[gSaveData.mWordOffset].mUnk_00);
     shownGauge = mPlayerGauge;
@@ -70,7 +70,7 @@ void CWaterContext::LoadResources() {
     CActorDataManage *dataManage;
     s32 course;
 
-    mUpper.func_ov023_020d800c();
+    mUpper.Load();
     dataManage = &mActorDataManage;
     for (s32 i = 0; i <= 0xa; i++) {
         dataManage->FindOrLoadData(i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
@@ -78,12 +78,12 @@ void CWaterContext::LoadResources() {
     dataManage->FindOrLoadData(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     mEnemyObjectManage->InitEnemies();
     mShotObjectManage->InitShots();
-    mEnvEffectManage->func_ov023_020d7a78(dataManage);
+    mEnvEffectManage->InitEffects(dataManage);
     course = data_020bd504.mUnk_00;
-    mScriptPlayer.func_ov023_020d7e3c(course + 0x508);
+    mScriptPlayer.Load(course + 0x508);
     LoadMessageFile(0x100010f);
-    mInfoText.mUnk_00 = gWaterInfoMessageIds[course];
-    func_ov023_020d83c8(&mInfoText.mUnk_00);
+    mInfoText.mMessageId = gWaterInfoMessageIds[course];
+    LoadWaterInfoText(&mInfoText.mMessageId);
 }
 
 void CWaterContext::Term() {
@@ -106,10 +106,10 @@ void CWaterContext::Term() {
     effects = mEnvEffectManage;
     effects->ReleaseActors();
     mActorDataManage.Release();
-    mScriptPlayer.func_ov023_020d7ea8();
-    mBackground.func_ov023_020d5f94();
-    func_ov023_020d8110(&mUpper);
-    func_ov023_020d8718(&mInfoText);
+    mScriptPlayer.Unload();
+    mBackground.Release();
+    ReleaseWaterUpper(&mUpper);
+    NopWaterInfoText(&mInfoText);
     gauge = mPlayerGauge;
     if (gauge != NULL) {
         gauge->Release();
@@ -158,10 +158,10 @@ void CWaterContext::Update(s32 frames, s32 unused) {
             title->Update(frames);
         }
         if (mEnableFlags & 0x800) {
-            mBackground.func_ov023_020d5fcc();
+            mBackground.Update();
         }
     }
-    func_ov023_020d8120(&mUpper, frames);
+    NopWaterUpperUpdate(&mUpper, frames);
     mColorFilter.UpdateFade(frames);
     gEnvEffectManage.Update(frames);
 }
@@ -209,18 +209,18 @@ void CWaterContext::UpdateAfterVBlank() {
     if ((self->mEnableFlags & 0x1000) == 0) {
         return;
     }
-    self->mBackground.func_ov023_020d60ec();
+    self->mBackground.UpdateAfterVBlank();
 }
 
 void *CWaterContext::GetState(s32 stateId) {
     switch (stateId) {
         case WATER_STATE_NORMAL:
             mProgress = WATER_PROGRESS_PLAY;
-            mBackground.mUnk_90 = mBackground.mUnk_90 | 1;
-            mPlayer.mFlags = mPlayer.mFlags | 0x40000000;
+            mBackground.mFlags = mBackground.mFlags | WATER_BACKGROUND_WAVE_ON;
+            mPlayer.mFlags = mPlayer.mFlags | WATER_PLAYER_CAN_BE_HIT;
             return &gWaterNormalState;
         case WATER_STATE_EVENT:
-            mBackground.mUnk_90 = mBackground.mUnk_90 & ~1;
+            mBackground.mFlags = mBackground.mFlags & ~WATER_BACKGROUND_WAVE_ON;
             return &gWaterEventState;
         case WATER_STATE_INFO:
             return &gWaterInfoState;
@@ -248,7 +248,7 @@ void CWaterContext::StartClearEvent() {
     SetEventFunctionName("clear");
     mProgress = WATER_PROGRESS_CLEAR;
     mNextState = WATER_STATE_EVENT;
-    mPlayer.mFlags = mPlayer.mFlags & ~0x40000000;
+    mPlayer.mFlags = mPlayer.mFlags & ~WATER_PLAYER_CAN_BE_HIT;
     mFlags = mFlags & ~WATER_FLAG_CONTROL;
 }
 
@@ -257,7 +257,7 @@ void CWaterContext::StartGameOverEvent() {
     SetEventFunctionName("gameover");
     mProgress = WATER_PROGRESS_GAME_OVER;
     mNextState = WATER_STATE_EVENT;
-    mPlayer.mFlags = mPlayer.mFlags | 0x80000000;
+    mPlayer.mFlags = mPlayer.mFlags | WATER_PLAYER_SLOW;
     mFlags = mFlags & ~WATER_FLAG_CONTROL;
 }
 
@@ -295,7 +295,7 @@ void CWaterContext::SetStartAndSpeedY(s32 startY, s32 unused, s32 speedY) {
 void CWaterContext::StoreGaugeValue() {
     s32 value;
 
-    value = mPlayer.mUnk_72c;
+    value = mPlayer.mGaugeValue;
     if (value <= 0) {
         return;
     }

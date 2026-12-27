@@ -11,98 +11,128 @@ struct Unk01ff8050B;
 struct Unk020a1e78;
 class CWaterPlayerControl;
 
+// CWaterGauge.mFlags: the bar has the color of the gauge effect
+#define WATER_GAUGE_EFFECT_COLOR 1
 class CWaterGauge : public CDrawable {
 public:
     CWaterGauge();
     virtual ~CWaterGauge();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
-    void func_ov023_020d75f4(s32 a1);
-    void func_ov023_020d765c(class CActor *a1, s32 a2);
-    void func_ov023_020d7668(s32 a1, s32 a2, s32 a3);
-    void func_ov023_020d7878(s32 a1, s32 a2);
-    void func_ov023_020d7898();
+    virtual s32 func_v2(s32 depth, struct Vec2 *unused);
+    virtual void func_v3(IDrawableListener *listener);
+    void UpdatePosition(s32 unused);
+    void Setup(class CActor *actor, s32 sortKey);
+    void SetOffset(s32 x, s32 y, s32 height);
+    void SetGaugeValue(s32 gaugeMax, s32 gaugeValue);
+    void NopWaterGaugeHide();
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ CActor *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
+    /* 0c */ s32 mFlags;
+    /* 10 */ CActor *mOwner;
+    /* 14 */ s32 mOffsetX;
+    /* 18 */ s32 mOffsetY;
+    /* 1c */ s32 mOffsetHeight;
+    /* 20 */ s32 mX;
+    /* 24 */ s32 mY;
+    /* 28 */ s32 mHeight;
+    /* 2c */ s32 mGaugeMax;
+    /* 30 */ s32 mGaugeValue;
+    /* 34 */ u16 mFrameColor;
     /* 36 */ u8 pad_36[0x2];
 };
 
 class CWaterPlayerControl {
 public:
-    CWaterPlayerControl() : mUnk_04(0), mUnk_20(0) {}
-    void func_ov023_020d734c(class CWaterPlayer *a1);
-    virtual void func_v0(class CWaterContext *a1);
-    s32 func_ov023_020d74a4(class CWaterContext *a1);
-    s32 func_ov023_020d7408();
+    CWaterPlayerControl() : mPlayer(NULL), mDoubleTapTimer(0) {}
+    void Init(class CWaterPlayer *player);
+    virtual void Update(class CWaterContext *context);
+    s32 UpdateDoubleTap(class CWaterContext *context);
+    BOOL UpdateTouchGoal();
 
-    /* 04 */ class CWaterPlayer *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 04 */ class CWaterPlayer *mPlayer;
+    /* 08 */ s32 mGoalX;
+    /* 0c */ s32 mGoalY;
     /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 18 */ s32 mLastTouchX;
+    /* 1c */ s32 mLastTouchY;
+    /* 20 */ s32 mDoubleTapTimer;
 };
 
 class CWaterEnvEffectManage : public CActorManage {
 public:
-    CWaterEnvEffectManage() : mUnk_14(0) {}
+    CWaterEnvEffectManage() : mSpawnTimer(0) {}
     virtual ~CWaterEnvEffectManage() {}
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frames);
     virtual CActor *CreateActor();
-    void func_ov023_020d7a78(CActorDataManage *a1);
+    void InitEffects(CActorDataManage *dataManage);
 
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ s32 mSpawnTimer;
+    /* 18 */ s32 mSpeed;
 };
 
+// CWaterPlayer.mMoveState: moved by the pen
+#define WATER_PLAYER_MOVE_CONTROL 0
+// CWaterPlayer.mMoveState: knocked back by a hit
+#define WATER_PLAYER_MOVE_KNOCKBACK 2
+// CWaterPlayer.mMoveState: going back to the start y
+#define WATER_PLAYER_MOVE_RETURN 3
+// CWaterPlayer.mMoveState: no control, set by script calls (a move by frames, or control off)
+#define WATER_PLAYER_MOVE_SCRIPT 4
+// CWaterPlayer flags (CWaterActor.mFlags): the effect of the gauge follows the player
+#define WATER_PLAYER_GAUGE_EFFECT 0x400000
+// CWaterPlayer flags: the y comes from the knock back or the return
+#define WATER_PLAYER_USE_MOVE_OFFSET 0x800000
+// CWaterPlayer flags: just hit, no double tap is read
+#define WATER_PLAYER_JUST_HIT 0x1000000
+// CWaterPlayer flags: the gauge at the player is shown
+#define WATER_PLAYER_GAUGE_SHOWN 0x2000000
+// CWaterPlayer flags: the icon is shown from the next update
+#define WATER_PLAYER_ICON_REQUESTED 0x4000000
+// CWaterPlayer flags: the icon is shown
+#define WATER_PLAYER_ICON_SHOWN 0x8000000
+// CWaterPlayer flags: a hit is not taken
+#define WATER_PLAYER_INVINCIBLE 0x10000000
+// CWaterPlayer flags: a double tap was made in this step
+#define WATER_PLAYER_DOUBLE_TAP 0x20000000
+// CWaterPlayer flags: a hit can be taken, set by the normal state and cleared at the clear
+#define WATER_PLAYER_CAN_BE_HIT 0x40000000
+// CWaterPlayer flags: only every second update runs
+#define WATER_PLAYER_SLOW 0x80000000
 class CWaterPlayer : public CWaterActor {
 public:
     CWaterPlayer();
-    s32 func_ov023_020d6a74();
-    void func_ov023_020d70bc();
-    void func_ov023_020d71b0();
-    void func_ov023_020d6c0c();
+    s32 UpdateKnockback();
+    void StartHitEffect();
+    void HideIcon();
+    void UpdateFacing();
     virtual ~CWaterPlayer() {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    s32 func_ov023_020d6cc8(s32 a1, s32 a2);
-    void func_ov023_020d6eec(s32 a1, s32 a2);
-    void func_ov023_020d7030();
-    void func_ov023_020d7144(s32 a1);
-    void func_ov023_020d69ec(struct Vec2 *a1);
-    void func_ov023_020d71d8(s32 a1, s32 a2);
-    void func_ov023_020d7254();
-    void func_ov023_020d7280();
-    void func_ov023_020d72f4();
+    BOOL TakeDamage(s32 knockback, s32 damage);
+    void Init(s32 x, s32 y);
+    void UpdateHitTimer();
+    void ShowIcon(s32 kind);
+    void MoveTowardX(struct Vec2 *goal);
+    void ShowGauge(s32 gaugeMax, s32 gaugeValue);
+    void HideGauge();
+    void StartGaugeEffect();
+    void StopGaugeEffect();
 
-    /* 33c */ s32 mUnk_33c;
-    /* 340 */ CActorIcon mUnk_340;
-    /* 718 */ s32 mUnk_718;
-    /* 71c */ s32 mUnk_71c;
-    /* 720 */ s32 mUnk_720;
-    /* 724 */ s32 mUnk_724;
-    /* 728 */ u16 mUnk_728;
+    /* 33c */ s32 mMoveState;
+    /* 340 */ CActorIcon mIcon;
+    /* 718 */ s32 mMoveOffsetY;
+    /* 71c */ s32 mStartY;
+    /* 720 */ s32 mSpeedY;
+    /* 724 */ s32 mStateFrames;
+    /* 728 */ u16 mBaseAngle;
     /* 72a */ u8 pad_72a[0x2];
-    /* 72c */ s32 mUnk_72c;
-    /* 730 */ s32 mUnk_730;
-    /* 734 */ s32 mUnk_734;
-    /* 738 */ s32 mUnk_738;
-    /* 73c */ s32 mUnk_73c;
-    /* 740 */ CActor mUnk_740;
-    /* 914 */ s32 mUnk_914;
-    /* 918 */ CWaterGauge mUnk_918;
-    /* 950 */ s32 mUnk_950;
+    /* 72c */ s32 mGaugeValue;
+    /* 730 */ s32 mGaugeMax;
+    /* 734 */ s32 mUpdateCount;
+    /* 738 */ s32 mMoveStartY;
+    /* 73c */ s32 mMoveDistanceY;
+    /* 740 */ CActor mHitEffect;
+    /* 914 */ s32 mHitTimer;
+    /* 918 */ CWaterGauge mGauge;
+    /* 950 */ s32 mGaugeEffectSlot;
 };
 
-void func_ov023_020d75f0(void);
+void NopWaterGauge(void);

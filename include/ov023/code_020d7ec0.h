@@ -5,14 +5,15 @@
 #include "main/code_02062d28.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov023_020d83c0;
+struct WaterInfoText;
 
-struct Unkov023_020d7dfc;
+struct WaterScriptPlayer;
 class CBGText;
-struct Unkov023_020d8004;
-void func_ov023_020d8110(Unkov023_020d8004 *a0);
-void func_ov023_020d811c(void);
-void func_ov023_020d8120(struct Unkov023_020d8004 *a0, s32 a1);
-void func_ov023_020d83c8(s32 *a0);
-void func_ov023_020d8718(Unkov023_020d83c0 *a0);
-s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a5, s32 a6);
+struct CWaterUpper;
+void ReleaseWaterUpper(CWaterUpper *upper);
+void NopWaterUpper(void);
+void NopWaterUpperUpdate(struct CWaterUpper *upper, s32 frames);
+void LoadWaterInfoText(s32 *messageId);
+void NopWaterInfoText(WaterInfoText *infoText);
+s32 PrintWaterInfoLine(s32 *unused, CBGText *mainText, CBGText *subText, s32 column, s32 color, s32 messageId,
+                       s32 prevCharNo);

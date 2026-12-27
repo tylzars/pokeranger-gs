@@ -54,9 +54,9 @@
 class ScriptRunner;
 
 // The largest screen for each size setting: width, height and the setting.
-const Unkov023_020d63d4Y data_ov025_020d2634[4] = {
+const WaterBackgroundScreenSize data_ov025_020d2634[4] = {
     {0x100, 0x100, 0}, {0x100, 0x200, 2}, {0x200, 0x100, 1}, {0x200, 0x200, 3}};
-const Unkov023_020d63d4Y data_ov025_020d264c[4] = {
+const WaterBackgroundScreenSize data_ov025_020d264c[4] = {
     {0x80, 0x80, 0}, {0x100, 0x100, 1}, {0x200, 0x200, 2}, {0x400, 0x400, 3}};
 
 class ScriptRunner;
@@ -216,22 +216,22 @@ void Unkov025_020d1fc8::func_ov025_020d2470(s32 a1, s32 a2, s32 a3, s32 a4) {
     layer->mEndSpeedY = a3;
 }
 
-s32 Unkov025_020d1fc8::func_ov025_020d24b4(const Unkov023_020d63d4Y *a1, s32 a2, s32 a3) {
+s32 Unkov025_020d1fc8::func_ov025_020d24b4(const WaterBackgroundScreenSize *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
     s32 v4;
 
     v2 = 0;
     for (; v2 < 4; v2++) {
-        v3 = a1[v2].mUnk_00;
+        v3 = a1[v2].mWidth;
         if (a2 <= v3) {
-            v4 = a1[v2].mUnk_02;
+            v4 = a1[v2].mHeight;
             if (a3 <= v4) {
-                return a1[v2].mUnk_04;
+                return a1[v2].mScreenSize;
             }
         }
     }
-    return a1[3].mUnk_04;
+    return a1[3].mScreenSize;
 }
 
 Unkov025_020d25f8::Unkov025_020d25f8() {}

@@ -42,7 +42,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
     GXS_SetVisiblePlane(1);
     mActor.SetData(context->mActorDataManage.FindOrLoadData(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), NULL);
     mActor.Enable();
-    context->mBackground.func_ov023_020d5f00();
+    context->mBackground.Reset();
     context->LoadMessageFile(0x100010f);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     mTexts[0].SetupBg(1, 2, 5);

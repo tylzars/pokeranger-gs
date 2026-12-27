@@ -138,8 +138,8 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
             if (laser) {
                 laser->mHitCircle.mUnk_08 = params->mHitRadius;
                 laser->mSpeed = params->mSpeed;
-                laser->mUnk_2d4c = params->mDamage;
-                func_ov023_020d5214(laser, shooter, params, *(Vec2 *) &request);
+                laser->mDamage = params->mDamage;
+                StartWaterLaser(laser, shooter, params, *(Vec2 *) &request);
                 return (u16) laser->mUnk_08;
             }
         } else {

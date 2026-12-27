@@ -2044,7 +2044,7 @@ _Z22SendFieldSignalSyscallPi kind:function(arm,size=0x58) addr:0x0211f8b4
 _Z26GetStartMemberCountSyscallv kind:function(arm,size=0x30) addr:0x0211f90c
 _Z29GetOwnStartMemberIndexSyscallv kind:function(arm,size=0x58) addr:0x0211f93c
 _Z29StopPlayerAndSetFacingSyscallPi kind:function(arm,size=0x4c) addr:0x0211f994
-@7011 kind:data(any) addr:0x0211f9e0 local
+@7015 kind:data(any) addr:0x0211f9e0 local
 gPokemonScriptNumbers kind:data(any) addr:0x0211f9f0
 @8359 kind:data(any) addr:0x0211fa00 local
 gStationedFileCounts kind:data(any) addr:0x0211fa30 local
@@ -2057,32 +2057,32 @@ gPartySpotSteps kind:data(any) addr:0x0211faa4
 gSpoutHitDelays kind:data(byte[6]) addr:0x0211fadc
 gSpoutDamages kind:data(byte[6]) addr:0x0211fae2
 gBehaviorScriptNumbers kind:data(any) addr:0x0211fae8
-@7908 kind:data(any) addr:0x0211fb30 local
-@7910 kind:data(any) addr:0x0211fb4c local
-@8000 kind:data(any) addr:0x0211fb68 local
+@7912 kind:data(any) addr:0x0211fb30 local
+@7914 kind:data(any) addr:0x0211fb4c local
+@8004 kind:data(any) addr:0x0211fb68 local
 gLevelPointsBarLayout kind:data(any) addr:0x0211fb88
 @8566 kind:data(any) addr:0x0211fb94 local
 gCommuPlayerTextMessageNumbers kind:data(byte[5]) addr:0x0211fbc4 local
-@7603 kind:data(any) addr:0x0211fbcc local
-@7719 kind:data(any) addr:0x0211fbfc local
-@7744 kind:data(any) addr:0x0211fc00 local
-@7746 kind:data(any) addr:0x0211fc04 local
-@7721 kind:data(any) addr:0x0211fc0c local
-@7625 kind:data(any) addr:0x0211fc14 local
-@7601 kind:data(any) addr:0x0211fc1c local
-@7748 kind:data(any) addr:0x0211fc24 local
-@7723 kind:data(any) addr:0x0211fc30 local
-@7750 kind:data(any) addr:0x0211fc3c local
-@7725 kind:data(any) addr:0x0211fc4c local
-@7752 kind:data(any) addr:0x0211fc5c local
-@7727 kind:data(any) addr:0x0211fc70 local
-@7754 kind:data(any) addr:0x0211fc84 local
-@7729 kind:data(any) addr:0x0211fc9c local
-@7731 kind:data(any) addr:0x0211fcb4 local
-@7756 kind:data(any) addr:0x0211fcd0 local
-@7733 kind:data(any) addr:0x0211fcec local
-@7758 kind:data(any) addr:0x0211fd0c local
-@7684 kind:data(any) addr:0x0211fd2c local
+@7607 kind:data(any) addr:0x0211fbcc local
+@7723 kind:data(any) addr:0x0211fbfc local
+@7748 kind:data(any) addr:0x0211fc00 local
+@7750 kind:data(any) addr:0x0211fc04 local
+@7725 kind:data(any) addr:0x0211fc0c local
+@7629 kind:data(any) addr:0x0211fc14 local
+@7605 kind:data(any) addr:0x0211fc1c local
+@7752 kind:data(any) addr:0x0211fc24 local
+@7727 kind:data(any) addr:0x0211fc30 local
+@7754 kind:data(any) addr:0x0211fc3c local
+@7729 kind:data(any) addr:0x0211fc4c local
+@7756 kind:data(any) addr:0x0211fc5c local
+@7731 kind:data(any) addr:0x0211fc70 local
+@7758 kind:data(any) addr:0x0211fc84 local
+@7733 kind:data(any) addr:0x0211fc9c local
+@7735 kind:data(any) addr:0x0211fcb4 local
+@7760 kind:data(any) addr:0x0211fcd0 local
+@7737 kind:data(any) addr:0x0211fcec local
+@7762 kind:data(any) addr:0x0211fd0c local
+@7688 kind:data(any) addr:0x0211fd2c local
 __sinit_code_020dad98.cpp kind:function(arm,size=0x70) addr:0x0211fd8c local
 __sinit_code_020dae90.cpp kind:function(arm,size=0x58) addr:0x0211fdfc local
 __sinit_code_020db3f4.cpp kind:function(arm,size=0x2c) addr:0x0211fe54 local
@@ -2175,19 +2175,19 @@ __sinit_code_02115a64.cpp kind:function(arm,size=0x2c) addr:0x02120788 local
 .p__sinit_code_02111c1c.cpp kind:data(word) addr:0x02120860 local
 .p__sinit_code_021125c8.cpp kind:data(word) addr:0x02120864 local
 .p__sinit_code_02115a64.cpp kind:data(word) addr:0x02120868 local
-__FUNCTION__$6863 kind:data(byte[9]) addr:0x02120880 local
+__FUNCTION__$6867 kind:data(byte[9]) addr:0x02120880 local
 _ZTI11CFieldScene kind:data(any) addr:0x0212088c weak
-__FUNCTION__$6704 kind:data(byte[13]) addr:0x02120898 local
+__FUNCTION__$6708 kind:data(byte[13]) addr:0x02120898 local
 _ZTS11CFieldScene kind:data(byte[14]) addr:0x021208a8 weak
-__FUNCTION__$6871 kind:data(any) addr:0x021208b8 local
+__FUNCTION__$6875 kind:data(any) addr:0x021208b8 local
 _ZTV11CFieldScene kind:data(any) addr:0x021208c8
-@7957 kind:data(byte[15]) addr:0x02120908 local
-@7974 kind:data(byte[13]) addr:0x02120918 local
-@7975 kind:data(byte[10]) addr:0x02120928 local
-@7977 kind:data(byte[11]) addr:0x02120934 local
-@7978 kind:data(byte[13]) addr:0x02120940 local
-@7979 kind:data(byte[13]) addr:0x02120950 local
-@7980 kind:data(byte[11]) addr:0x02120960 local
+@7961 kind:data(byte[15]) addr:0x02120908 local
+@7978 kind:data(byte[13]) addr:0x02120918 local
+@7979 kind:data(byte[10]) addr:0x02120928 local
+@7981 kind:data(byte[11]) addr:0x02120934 local
+@7982 kind:data(byte[13]) addr:0x02120940 local
+@7983 kind:data(byte[13]) addr:0x02120950 local
+@7984 kind:data(byte[11]) addr:0x02120960 local
 _ZTI24IFieldTouchInputListener kind:data(any) addr:0x0212096c weak
 _ZTI22CFieldTargetLineHandle kind:data(any) addr:0x02120974 weak
 _ZTS22CFieldTargetLineHandle kind:data(byte[25]) addr:0x02120980 weak
@@ -2497,16 +2497,16 @@ _ZTI15CFieldNpcManage kind:data(any) addr:0x0212464c weak
 _ZTS15CFieldNpcManage kind:data(byte[18]) addr:0x02124658 weak
 _ZTV15CFieldNpcManage kind:data(any) addr:0x0212466c
 _ZTV9CFieldNpc kind:data(any) addr:0x02124698
-@7913 kind:data(byte[10]) addr:0x02124744 local
+@7917 kind:data(byte[10]) addr:0x02124744 local
 _ZTI11CFieldUpper kind:data(any) addr:0x02124750 weak
 _ZTS11CFieldUpper kind:data(byte[14]) addr:0x02124758 weak
 _ZTV11CFieldUpper kind:data(any) addr:0x02124768
-@8132 kind:data(byte[23]) addr:0x02124798 local
-@8133 kind:data(byte[1]) addr:0x021247b0 local
+@8136 kind:data(byte[23]) addr:0x02124798 local
+@8137 kind:data(byte[1]) addr:0x021247b0 local
 gPlayerIconPosition kind:data(any) addr:0x021247b4
-gFieldMoveIconIds$7844 kind:data(any) addr:0x021247bc local
-gPartyIconIds$7843 kind:data(any) addr:0x021247d8 local
-gAreaMarkerPositions$7963 kind:data(any) addr:0x021247f4 local
+gFieldMoveIconIds$7848 kind:data(any) addr:0x021247bc local
+gPartyIconIds$7847 kind:data(any) addr:0x021247d8 local
+gAreaMarkerPositions$7967 kind:data(any) addr:0x021247f4 local
 _ZTI16CUpperScreenBase kind:data(any) addr:0x021249e4 weak
 _ZTI17CFieldUpperNormal kind:data(any) addr:0x021249ec weak
 _ZTI22CUpperScreenBaseReload kind:data(any) addr:0x021249f8 weak
@@ -2530,9 +2530,9 @@ _ZTS16CFieldUpperLobby kind:data(byte[19]) addr:0x02124c50 weak
 _ZTV16CFieldUpperLobby kind:data(any) addr:0x02124c64
 _ZTI11CCommuField kind:data(any) addr:0x02124ca4 weak
 _ZTS11CCommuField kind:data(byte[14]) addr:0x02124cb0 weak
-__FUNCTION__$6928 kind:data(any) addr:0x02124cc0 local
+__FUNCTION__$6932 kind:data(any) addr:0x02124cc0 local
 _ZTV11CCommuField kind:data(any) addr:0x02124cd0
-@7149 kind:data(byte[15]) addr:0x02124d14 local
+@7153 kind:data(byte[15]) addr:0x02124d14 local
 _ZTI12CCommuPlayer kind:data(any) addr:0x02124d24 weak
 _ZTS12CCommuPlayer kind:data(byte[15]) addr:0x02124d30 weak
 _ZTV12CCommuPlayer kind:data(any) addr:0x02124d40
@@ -2596,10 +2596,10 @@ _ZTS22CCommuFieldPlayerGauge kind:data(byte[25]) addr:0x02125560 weak
 _ZTI22CCommuFieldPlayerGauge kind:data(any) addr:0x0212557c weak
 _ZTV22CCommuFieldPlayerGauge kind:data(any) addr:0x021255a4
 _ZTI17CCommuWaitingRoom kind:data(any) addr:0x02125614 weak
-__FUNCTION__$7163 kind:data(any) addr:0x02125620 local
+__FUNCTION__$7167 kind:data(any) addr:0x02125620 local
 _ZTS17CCommuWaitingRoom kind:data(any) addr:0x02125630 weak
 _ZTV17CCommuWaitingRoom kind:data(any) addr:0x02125644
-@7434 kind:data(byte[21]) addr:0x02125688 local
+@7438 kind:data(byte[21]) addr:0x02125688 local
 _ZTI24CCommuWaitingRoomContext kind:data(any) addr:0x021256a0 weak
 _ZTS24CCommuWaitingRoomContext kind:data(byte[27]) addr:0x021256ac weak
 _ZTV24CCommuWaitingRoomContext kind:data(any) addr:0x021256c8
@@ -2607,10 +2607,10 @@ _ZTI22CCommuWaitingRoomState kind:data(any) addr:0x0212577c weak
 _ZTS22CCommuWaitingRoomState kind:data(byte[25]) addr:0x02125788 weak
 _ZTV22CCommuWaitingRoomState kind:data(any) addr:0x021257a4
 _ZTI13CReleaseScene kind:data(any) addr:0x021257c4 weak
-__FUNCTION__$7323 kind:data(byte[13]) addr:0x021257d0 local
+__FUNCTION__$7327 kind:data(byte[13]) addr:0x021257d0 local
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
-@8531 kind:data(byte[17]) addr:0x02125830 local
+@8535 kind:data(byte[17]) addr:0x02125830 local
 __FUNCTION__$9939 kind:data(any) addr:0x02125844 local
 gFieldSyscalls kind:data(any) addr:0x02125860
 @11093 kind:data(byte[23]) addr:0x02125d00 local
@@ -2683,7 +2683,7 @@ gFieldEventRectManage kind:bss addr:0x02129940
 @7442 kind:bss(size=0xc) addr:0x02129948 local
 @7322 kind:bss addr:0x02129954 local
 gFieldNpcManage kind:bss(size=0x14) addr:0x02129960
-@7656 kind:bss addr:0x02129974 local
+@7660 kind:bss addr:0x02129974 local
 gFieldUpper kind:bss(size=0x20) addr:0x02129980
 data_ov002_021299a0 kind:bss(size=0x4) addr:0x021299a0
 @2966 kind:bss addr:0x021299a4 local

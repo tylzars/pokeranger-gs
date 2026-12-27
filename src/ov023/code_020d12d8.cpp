@@ -75,12 +75,12 @@ s32 SetWaterToFieldIndexSyscall(s32 *args) {
 }
 
 s32 RunWaterScriptFunctionSyscall(s32 *args) {
-    gWaterContextObject.mScriptPlayer.func_ov023_020d7f2c((s8 *) (*args));
+    gWaterContextObject.mScriptPlayer.RunCommonOrOwnFunction((s8 *) (*args));
     return 0;
 }
 
 s32 StartWaterScriptFunctionSyscall(s32 *args) {
-    gWaterContextObject.mScriptPlayer.func_ov023_020d7f80((s8 *) (*args));
+    gWaterContextObject.mScriptPlayer.StartCommonOrOwnFunction((s8 *) (*args));
     return 0;
 }
 
@@ -136,7 +136,7 @@ s32 ShowWaterTitleSyscall(UnkS32x3 *args) {
     y = args->mUnk_08 << 0xc;
     title = &gWaterContextObject.mTitle;
     if (title) {
-        title->func_ov023_020d82f8(dataId, x, y);
+        title->Show(dataId, x, y);
     }
     return 0;
 }
@@ -150,7 +150,7 @@ s32 HideWaterTitleSyscall(void) {
 }
 
 BOOL IsWaterDoubleTapSyscall(void) {
-    return (gWaterContextObject.mPlayer.mFlags & 0x20000000) != 0;
+    return (gWaterContextObject.mPlayer.mFlags & WATER_PLAYER_DOUBLE_TAP) != 0;
 }
 
 s32 GetWaterEnemyDistanceSyscall(void) {

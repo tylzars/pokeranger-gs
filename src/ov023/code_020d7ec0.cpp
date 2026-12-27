@@ -43,183 +43,184 @@
 #include "main/code_02008470.h"
 #include "main/code_02010668.h"
 
-u8 data_ov023_020d93bc[5] = "init";
+u8 gWaterInitFunctionName[5] = "init";
 
-void Unkov023_020d7dfc::func_ov023_020d7ec0() {
+void WaterScriptPlayer::Start() {
     mUnk_30.Init(mUnk_54, 0x80);
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), data_ov023_020d93bc, 0);
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), gWaterInitFunctionName, 0);
 }
 
-void Unkov023_020d7dfc::func_ov023_020d7efc(s8 *a1) {
+void WaterScriptPlayer::StartFunction(s8 *name) {
     mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
 }
 
-void Unkov023_020d7dfc::func_ov023_020d7f2c(s8 *a1) {
-    if (mUnk_30.RunNamedFunction(mUnk_18.GetScriptBlock(), a1, 0) != -1) {
+void WaterScriptPlayer::RunCommonOrOwnFunction(s8 *name) {
+    if (mUnk_30.RunNamedFunction(mUnk_18.GetScriptBlock(), name, 0) != -1) {
         return;
     }
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), a1, 0);
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), name, 0);
 }
 
-void Unkov023_020d7dfc::func_ov023_020d7f80(s8 *a1) {
-    if (mUnk_30.StartNamedFunction(mUnk_18.GetScriptBlock(), a1) != 0) {
+void WaterScriptPlayer::StartCommonOrOwnFunction(s8 *name) {
+    if (mUnk_30.StartNamedFunction(mUnk_18.GetScriptBlock(), name) != 0) {
         return;
     }
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
 }
 
-s32 Unkov023_020d7dfc::func_ov023_020d7fc8() {
-    s32 v1;
-    s32 v2;
+s32 WaterScriptPlayer::Update() {
+    BOOL isLoaded;
+    s32 result;
 
-    v1 = mUnk_00.mFileLoadState == 5;
-    if (v1 == 0) {
+    isLoaded = mUnk_00.mFileLoadState == 5;
+    if (isLoaded == FALSE) {
         return 0;
     }
-    v2 = mUnk_30.ExecInstructions(0xfffff);
-    mUnk_254 = v2;
-    return v2;
+    result = mUnk_30.ExecInstructions(0xfffff);
+    mUnk_254 = result;
+    return result;
 }
 
-Unkov023_020d8004::Unkov023_020d8004() {}
+CWaterUpper::CWaterUpper() {}
 
-Unkov023_020d8004::~Unkov023_020d8004() {}
+CWaterUpper::~CWaterUpper() {}
 
-void Unkov023_020d8004::func_ov023_020d800c() {
-    u32 pl0;
+void CWaterUpper::Load() {
+    u32 planes;
 
-    struct BgFiles b0;
-    b0.mBg = 4;
-    b0.LoadFile(&b0.mCharFile, 0xb30, 0);
-    b0.LoadFile(&b0.mScreenFile, 0xb2f, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0xb31, 0);
+    struct BgFiles bgFiles;
+    bgFiles.mBg = 4;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0xb30, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0xb2f, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0xb31, NULL);
     DC_StoreAll();
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x700;
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
-    pl0 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl0 | 1) << 8;
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
+    planes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (planes | 1) << 8;
 }
 
-void func_ov023_020d8110(Unkov023_020d8004 *a0) {
-    func_ov023_020d811c();
+void ReleaseWaterUpper(CWaterUpper *upper) {
+    NopWaterUpper();
 }
 
-void func_ov023_020d811c(void) {}
+void NopWaterUpper(void) {}
 
-void func_ov023_020d8120(Unkov023_020d8004 *a0, s32 a1) {}
+void NopWaterUpperUpdate(CWaterUpper *upper, s32 frames) {}
 
 CWaterObjTitle::CWaterObjTitle() {}
 
 CWaterObjTitle::~CWaterObjTitle() {}
 
-void CWaterObjTitle::Update(s32 a1) {
-    if (mEnabled == 0) {
+void CWaterObjTitle::Update(s32 frames) {
+    if (mEnabled == FALSE) {
         return;
     }
     CActor::Update(1);
 }
 
 void CWaterObjTitle::Draw() {
-    if (mEnabled == 0) {
+    if (mEnabled == FALSE) {
         return;
     }
     CActor::Draw();
 }
 
-void CWaterObjTitle::func_ov023_020d82f8(s32 a1, s32 a2, s32 a3) {
-    mUnk_1d4 = a1;
+void CWaterObjTitle::Show(s32 dataFileId, s32 x, s32 y) {
+    mDataFileId = dataFileId;
     Disable();
-    SetData(gWaterContextObject.mActorDataManage.FindOrLoadData(mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    SetData(gWaterContextObject.mActorDataManage.FindOrLoadData(mDataFileId, -1, 5, 0, 0, 0, 0, 0, 0), NULL);
     SetAnim(1, 0);
-    mUsesFixedSortKey = 1;
+    mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x10001;
     mDrawImp.mPolygonId = 3;
-    SetPositionXY(a2, a3);
+    SetPositionXY(x, y);
     Enable();
 }
 
-Unkov023_020d83c0::Unkov023_020d83c0() {}
+WaterInfoText::WaterInfoText() {}
 
-Unkov023_020d83c0::~Unkov023_020d83c0() {}
+WaterInfoText::~WaterInfoText() {}
 
-static inline u16 *func_ov023_020d83c8_inline(CNSCRFile *a0) {
+static inline u16 *LoadWaterInfoText_inline(CNSCRFile *a0) {
     return a0->GetRawData();
 }
 
-void func_ov023_020d83c8(s32 *a0) {
-    CBGText *v2;
-    CBGText *v4;
-    s32 v8;
-    s32 v9;
+void LoadWaterInfoText(s32 *messageId) {
+    CBGText *mainText;
+    CBGText *subText;
+    s32 i;
+    s32 offset;
 
-    v2 = new CBGText();
-    v4 = new CBGText();
+    mainText = new CBGText();
+    subText = new CBGText();
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     gPaletteFiles.UploadRowByFileId(0, 1, 0xf, 0x1000116);
-    v2->SetupBg(3, 0xf, 1);
-    v2->InitBoxes(2);
-    v4->SetupBg(7, 0xf, 1);
-    v4->InitBoxes(2);
+    mainText->SetupBg(3, 0xf, 1);
+    mainText->InitBoxes(2);
+    subText->SetupBg(7, 0xf, 1);
+    subText->InitBoxes(2);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304 | 0xc00;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x304 | 0xc00;
-    struct BgFiles b0;
-    b0.mBg = 7;
-    b0.LoadFile(&b0.mCharFile, 0x250e, 0);
-    b0.LoadFile(&b0.mScreenFile, 0x2510, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0x250f, 0);
+    struct BgFiles bgFiles;
+    bgFiles.mBg = 7;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0x250e, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2510, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x250f, NULL);
     DC_StoreAll();
-    u16 *v7 = func_ov023_020d83c8_inline(&b0.mScreenFile);
-    v8 = 0;
+    u16 *screenData = LoadWaterInfoText_inline(&bgFiles.mScreenFile);
+    i = 0;
     do {
-        v9 = v8;
-        v9 *= 0x2;
-        v8++;
-        *(u16 *) ((u8 *) v7 + v9) |= 0x8000;
-    } while (v8 < 0x300);
-    DC_FlushRange(v7, b0.mScreenFile.GetDataSize());
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0x100, 0);
-    b0.mBg = 3;
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0x100, 0);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
-    func_ov023_020d871c(
-        a0, v2, v4, 2, 1, 0xd,
-        func_ov023_020d871c(
-            a0, v2, v4, 4, 1, 0xc,
-            func_ov023_020d871c(
-                a0, v2, v4, 6, 1, 0xb,
-                func_ov023_020d871c(a0, v2, v4, 8, 1, 0xa, func_ov023_020d871c(a0, v2, v4, 0x19, 0xd, *a0, 0x80)))));
-    delete v2;
-    delete v4;
+        offset = i;
+        offset *= 0x2;
+        i++;
+        *(u16 *) ((u8 *) screenData + offset) |= 0x8000;
+    } while (i < 0x300);
+    DC_FlushRange(screenData, bgFiles.mScreenFile.GetDataSize());
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0x100, 0);
+    bgFiles.mBg = 3;
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0x100, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
+    PrintWaterInfoLine(
+        messageId, mainText, subText, 2, 1, 0xd,
+        PrintWaterInfoLine(messageId, mainText, subText, 4, 1, 0xc,
+                           PrintWaterInfoLine(messageId, mainText, subText, 6, 1, 0xb,
+                                              PrintWaterInfoLine(messageId, mainText, subText, 8, 1, 0xa,
+                                                                 PrintWaterInfoLine(messageId, mainText, subText, 0x19,
+                                                                                    0xd, *messageId, 0x80)))));
+    delete mainText;
+    delete subText;
     *(vu16 *) HW_BG_PLTT = 0;
     *(vu16 *) HW_DB_BG_PLTT = 0;
 }
 
-void func_ov023_020d8718(Unkov023_020d83c0 *a0) {}
+void NopWaterInfoText(WaterInfoText *infoText) {}
 
-s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    NNSG2dFont *v1;
-    const void *v2;
-    s32 v3;
-    s32 v4;
+s32 PrintWaterInfoLine(s32 *unused, CBGText *mainText, CBGText *subText, s32 column, s32 color, s32 messageId,
+                       s32 prevCharNo) {
+    NNSG2dFont *font;
+    const void *message;
+    s32 textWidth;
+    s32 top;
 
-    v1 = gFonts.FindFont(0x1000114);
-    v2 = gMessageFiles.GetMessage(0x100010f, a5);
-    v4 = 0x60 - ((v3 = NNSi_G2dFontGetStringWidth(v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
-    a1->InitBox(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
-    a1->PrintText(0, 0xe, v4, a4, v2, 0);
-    a2->InitBox(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
-    a2->PrintText(0, 0xe, v4, a4, v2, 0);
-    return a6 + 0x30;
+    font = gFonts.FindFont(0x1000114);
+    message = gMessageFiles.GetMessage(0x100010f, messageId);
+    top = 0x60 - ((textWidth = NNSi_G2dFontGetStringWidth(font, 0, (const u8 *) message, NULL)) % 2 + textWidth / 2);
+    mainText->InitBox(0, 2, 0x18, column, 0, prevCharNo + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    mainText->PrintText(0, 0xe, top, color, message, 0);
+    subText->InitBox(0, 2, 0x18, column, 0, prevCharNo + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    subText->PrintText(0, 0xe, top, color, message, 0);
+    return prevCharNo + 0x30;
 }

@@ -10,7 +10,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/script_player.h"
 
-struct Unkov023_020d63d4Y;
+struct WaterBackgroundScreenSize;
 struct Vec2;
 
 class CDoubleScreenActor : public CActor {
@@ -97,7 +97,7 @@ struct Unkov025_020d1fc8 {
     void func_ov025_020d21f8(s32 a1, s32 a2, s32 a3);
     void func_ov025_020d2454(s32 a1, s32 a2, s32 a3);
     void func_ov025_020d2470(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_ov025_020d24b4(const struct Unkov023_020d63d4Y *a1, s32 a2, s32 a3);
+    s32 func_ov025_020d24b4(const struct WaterBackgroundScreenSize *a1, s32 a2, s32 a3);
 
     /* 00 */ struct BgLayerScroll mLayers[4];
     /* b0 */ s32 mUnk_b0;

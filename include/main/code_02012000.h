@@ -9,7 +9,7 @@ class IDrawableListener;
 class CDrawable {
 public:
     void AddToRendererTwin();
-    void func_ov023_020d76e4();
+    void AddToRendererOtherTwin();
     CDrawable() : mUnk_04(0), mUnk_08(0) {}
     virtual ~CDrawable() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2) = 0;

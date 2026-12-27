@@ -17,7 +17,6 @@
 #include "ov023/code_020d7d58.h"
 #include "ov023/code_020d7ec0.h"
 
-
 class IDrawableListener;
 class CWaterContext;
 class CWaterEnemyObjectManage;
@@ -25,7 +24,7 @@ class CWaterShotObjectManage;
 class CWaterEnvEffectManage;
 struct CPlayerGauge;
 struct WaterEnemyScriptSyscallArgs;
-struct Unkov023_020d7dfc;
+struct WaterScriptPlayer;
 
 // CWaterColorFilter.mFlags
 #define WATER_FILTER_ON 1
@@ -93,10 +92,10 @@ public:
     /* 0004 */ struct Camera mCamera;
     /* 0018 */ CWaterPlayer mPlayer;
     /* 096c */ CWaterColorFilter mColorFilter;
-    /* 0994 */ struct Unkov023_020d5ed8 mBackground;
-    /* 1634 */ struct Unkov023_020d8004 mUpper;
+    /* 0994 */ struct WaterBackground mBackground;
+    /* 1634 */ struct CWaterUpper mUpper;
     /* 1638 */ CWaterObjTitle mTitle;
-    /* 1810 */ struct Unkov023_020d83c0 mInfoText;
+    /* 1810 */ struct WaterInfoText mInfoText;
     /* 1814 */ CActorDataManage mActorDataManage;
     /* 184c */ s32 mState;
     /* 1850 */ s32 mNextState;
@@ -112,7 +111,7 @@ public:
 // Bits, update / draw: 1 / 2 player, 0x10 / 0x20 enemies, 4 / 8 shots, 0x40 / 0x80 effects, 0x100 / 0x200 gauge,
 // 0x800 background, 0x2000 / 0x4000 title; 0x1000 the background after the VBlank wait
     /* 1874 */ s32 mEnableFlags;
-    /* 1878 */ struct Unkov023_020d7dfc mScriptPlayer;
+    /* 1878 */ struct WaterScriptPlayer mScriptPlayer;
     /* 1ad0 */ s32 mPlayerSpeedY;
     /* 1ad4 */ s32 mStartY;
     /* 1ad8 */ s32 mNearDistance;

@@ -13,38 +13,38 @@ class CWaterObjTitle : public CActor {
 public:
     CWaterObjTitle();
     virtual ~CWaterObjTitle();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    void func_ov023_020d82f8(s32 a1, s32 a2, s32 a3);
+    void Show(s32 dataFileId, s32 x, s32 y);
 
-    /* 1d4 */ s32 mUnk_1d4;
+    /* 1d4 */ s32 mDataFileId;
 };
 
-struct Unkov023_020d7dfc : public TScriptPlayerData<0x80> {
-    Unkov023_020d7dfc();
-    ~Unkov023_020d7dfc();
-    void func_ov023_020d7ec0();
-    void func_ov023_020d7efc(s8 *a1);
-    void func_ov023_020d7f2c(s8 *a1);
-    void func_ov023_020d7f80(s8 *a1);
-    void func_ov023_020d7ea8();
-    void func_ov023_020d7e3c(s32 a1);
-    s32 func_ov023_020d7fc8();
+struct WaterScriptPlayer : public TScriptPlayerData<0x80> {
+    WaterScriptPlayer();
+    ~WaterScriptPlayer();
+    void Start();
+    void StartFunction(s8 *name);
+    void RunCommonOrOwnFunction(s8 *name);
+    void StartCommonOrOwnFunction(s8 *name);
+    void Unload();
+    void Load(s32 fileId);
+    s32 Update();
 };
 
-struct Unkov023_020d8004 {
-    Unkov023_020d8004();
-    ~Unkov023_020d8004();
-    void func_ov023_020d800c();
+struct CWaterUpper {
+    CWaterUpper();
+    ~CWaterUpper();
+    void Load();
 
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ s32 mUnused00;
 };
 
-struct Unkov023_020d83c0 {
-    Unkov023_020d83c0();
-    ~Unkov023_020d83c0();
+struct WaterInfoText {
+    WaterInfoText();
+    ~WaterInfoText();
 
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ s32 mMessageId;
 };
 
-extern u8 data_ov023_020d93bc[];
+extern u8 gWaterInitFunctionName[];

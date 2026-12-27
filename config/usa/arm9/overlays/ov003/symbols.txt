@@ -1952,7 +1952,7 @@ _ZN13StaffrollText4InitEP17LoadedMessageFile kind:function(arm,size=0x140) addr:
 _ZN13StaffrollText7ReleaseEv kind:function(arm,size=0x18) addr:0x021193dc
 _ZN13StaffrollText6UpdateEi kind:function(arm,size=0x194) addr:0x021193f4
 _ZN13StaffrollText17UpdateAfterVBlankEv kind:function(arm,size=0x30) addr:0x02119588
-@6854 kind:data(any) addr:0x021195b8 local
+@6858 kind:data(any) addr:0x021195b8 local
 @8505 kind:data(any) addr:0x021195d0 local
 gPichuSupportRollSettings kind:data(any) addr:0x021195e0
 gPichuSupportSkillSettings kind:data(any) addr:0x021195e8
@@ -2082,10 +2082,10 @@ __sinit_code_0211a6a8.cpp kind:function(arm,size=0x4) addr:0x0211a6a8 local
 .p__sinit_code_0211a6a8.cpp kind:data(word) addr:0x0211a754 local
 _ZTI13CCaptureScene kind:data(any) addr:0x0211a760 weak
 _ZTS13CCaptureScene kind:data(any) addr:0x0211a76c weak
-__FUNCTION__$6901 kind:data(any) addr:0x0211a77c local
-__FUNCTION__$6882 kind:data(byte[17]) addr:0x0211a78c local
+__FUNCTION__$6905 kind:data(any) addr:0x0211a77c local
+__FUNCTION__$6886 kind:data(byte[17]) addr:0x0211a78c local
 _ZTV13CCaptureScene kind:data(any) addr:0x0211a7a0
-@7103 kind:data(byte[17]) addr:0x0211a7e4 local
+@7107 kind:data(byte[17]) addr:0x0211a7e4 local
 _ZTI25CCaptureCommandManageData kind:data(any) addr:0x0211a7f8 weak
 _ZTI21CCaptureCommandManage kind:data(any) addr:0x0211a800 weak
 _ZTV25CCaptureCommandManageData kind:data(any) addr:0x0211a80c weak
@@ -2264,12 +2264,12 @@ gCaptureSyscalls kind:data(any) addr:0x0211c610
 _ZTI18CCommuCaptureScene kind:data(any) addr:0x0211c67c weak
 _ZTS18CCommuCaptureScene kind:data(byte[21]) addr:0x0211c688 weak
 _ZTV18CCommuCaptureScene kind:data(any) addr:0x0211c6a0
-@8062 kind:data(any) addr:0x0211c6e4 local
+@8066 kind:data(any) addr:0x0211c6e4 local
 _ZTI20CCommuCaptureContext kind:data(any) addr:0x0211c6f4 weak
 _ZTS20CCommuCaptureContext kind:data(byte[23]) addr:0x0211c700 weak
 _ZTV20CCommuCaptureContext kind:data(any) addr:0x0211c718
-@8468 kind:data(byte[11]) addr:0x0211c778 local
-@8693 kind:data(byte[19]) addr:0x0211c784 local
+@8472 kind:data(byte[11]) addr:0x0211c778 local
+@8697 kind:data(byte[19]) addr:0x0211c784 local
 _ZTI31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c798 weak
 _ZTV31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c7a4
 _ZTS31CCommuCapturePokemonNormalState kind:data(byte[34]) addr:0x0211c7b8 weak
@@ -2281,10 +2281,10 @@ _ZTS19CCommuCapturePlayer kind:data(byte[22]) addr:0x0211c834 weak
 _ZTV19CCommuCapturePlayer kind:data(any) addr:0x0211c84c
 _ZTS9CSkyScene kind:data(byte[11]) addr:0x0211c898 weak
 _ZTI9CSkyScene kind:data(any) addr:0x0211c8a4 weak
-__FUNCTION__$7835 kind:data(byte[13]) addr:0x0211c8b0 local
-__FUNCTION__$7843 kind:data(any) addr:0x0211c8c0 local
+__FUNCTION__$7839 kind:data(byte[13]) addr:0x0211c8b0 local
+__FUNCTION__$7847 kind:data(any) addr:0x0211c8c0 local
 _ZTV9CSkyScene kind:data(any) addr:0x0211c8d0
-@8017 kind:data(byte[13]) addr:0x0211c910 local
+@8021 kind:data(byte[13]) addr:0x0211c910 local
 _ZTI11CSkyContext kind:data(any) addr:0x0211c920 weak
 __FUNCTION__$8001 kind:data(byte[9]) addr:0x0211c928 local
 _ZTS11CSkyContext kind:data(byte[14]) addr:0x0211c934 weak
@@ -2331,7 +2331,7 @@ _ZTV13CSkyExitState kind:data(any) addr:0x0211d034
 _ZTI13CSkyMenuState kind:data(any) addr:0x0211d058 weak
 _ZTS13CSkyMenuState kind:data(any) addr:0x0211d064 weak
 _ZTV13CSkyMenuState kind:data(any) addr:0x0211d074
-@8279 kind:data(any) addr:0x0211d098 local
+@8283 kind:data(any) addr:0x0211d098 local
 _ZTI26CSkyCaptureAddBrowserState kind:data(any) addr:0x0211d0a0 weak
 _ZTS26CSkyCaptureAddBrowserState kind:data(byte[29]) addr:0x0211d0ac weak
 _ZTV26CSkyCaptureAddBrowserState kind:data(any) addr:0x0211d0cc
@@ -2408,41 +2408,41 @@ _ZTI18CSkyCapturePokemon kind:data(any) addr:0x0211d954 weak
 _ZTS18CSkyCapturePokemon kind:data(byte[21]) addr:0x0211d960 weak
 _ZTV18CSkyCapturePokemon kind:data(any) addr:0x0211d978
 _ZTI18CSkyCaptureContext kind:data(any) addr:0x0211d9fc weak
-__FUNCTION__$8033 kind:data(byte[19]) addr:0x0211da08 local
+__FUNCTION__$8037 kind:data(byte[19]) addr:0x0211da08 local
 _ZTS18CSkyCaptureContext kind:data(byte[21]) addr:0x0211da1c weak
 gSkyRatiActorDataList kind:data(any) addr:0x0211da34
 gSkyCaptureActorDataList kind:data(any) addr:0x0211da4c
 _ZTV18CSkyCaptureContext kind:data(any) addr:0x0211db24
-@8189 kind:data(byte[22]) addr:0x0211db84 local
+@8193 kind:data(byte[22]) addr:0x0211db84 local
 _ZTI14CSkyRatiButton kind:data(any) addr:0x0211db9c weak
 _ZTS14CSkyRatiButton kind:data(byte[17]) addr:0x0211dba8 weak
 _ZTV14CSkyRatiButton kind:data(any) addr:0x0211dbbc
 _ZTI13CSkyGameScene kind:data(any) addr:0x0211dc1c weak
-__FUNCTION__$8068 kind:data(byte[13]) addr:0x0211dc28 local
-__FUNCTION__$8076 kind:data(any) addr:0x0211dc38 local
+__FUNCTION__$8072 kind:data(byte[13]) addr:0x0211dc28 local
+__FUNCTION__$8080 kind:data(any) addr:0x0211dc38 local
 _ZTS13CSkyGameScene kind:data(any) addr:0x0211dc48 weak
 _ZTV13CSkyGameScene kind:data(any) addr:0x0211dc58
-@8206 kind:data(byte[17]) addr:0x0211dc98 local
+@8210 kind:data(byte[17]) addr:0x0211dc98 local
 _ZTI21CSkyGamePlayerControl kind:data(any) addr:0x0211dcac weak
 _ZTV21CSkyGamePlayerControl kind:data(any) addr:0x0211dcb4
 _ZTS21CSkyGamePlayerControl kind:data(any) addr:0x0211dcc0 weak
 _ZTI15CStaffrollScene kind:data(any) addr:0x0211dcd8 weak
-__FUNCTION__$7578 kind:data(byte[13]) addr:0x0211dce4 local
-__FUNCTION__$7588 kind:data(any) addr:0x0211dcf4 local
+__FUNCTION__$7582 kind:data(byte[13]) addr:0x0211dce4 local
+__FUNCTION__$7592 kind:data(any) addr:0x0211dcf4 local
 _ZTS15CStaffrollScene kind:data(byte[18]) addr:0x0211dd04 weak
 _ZTV15CStaffrollScene kind:data(any) addr:0x0211dd18
-@7739 kind:data(byte[19]) addr:0x0211dd58 local
-__FUNCTION__$7376 kind:data(byte[9]) addr:0x0211dd6c local
+@7743 kind:data(byte[19]) addr:0x0211dd58 local
+__FUNCTION__$7380 kind:data(byte[9]) addr:0x0211dd6c local
 _ZTI17CStaffrollContext kind:data(any) addr:0x0211dd78 weak
 _ZTS17CStaffrollContext kind:data(any) addr:0x0211dd84 weak
 _ZTV17CStaffrollContext kind:data(any) addr:0x0211dd98
-@7524 kind:data(byte[21]) addr:0x0211ddc4 local
+@7528 kind:data(byte[21]) addr:0x0211ddc4 local
 gCaptureContext kind:bss addr:0x0211dde0
-@6849 kind:bss addr:0x0211dde4 local
+@6853 kind:bss addr:0x0211dde4 local
 gCaptureCamera kind:bss addr:0x0211ddf0
 gCaptureParentInfo kind:bss(size=0x2c) addr:0x0211de04
 gCaptureParentSnapshot kind:bss(size=0x100) addr:0x0211de30
-@6609 kind:bss addr:0x0211df30 local
+@6613 kind:bss addr:0x0211df30 local
 gCaptureCommandManageObject kind:bss(size=0x1ec) addr:0x0211df3c
 @8143 kind:bss addr:0x0211e128 local
 gCaptureBuffers kind:bss(size=0xf0) addr:0x0211e134
@@ -2460,7 +2460,7 @@ gCaptureBeforeEventActorDataManage kind:bss addr:0x0211e46c
 gCapturePokemonSkillActorDataManage kind:bss addr:0x0211e4a4
 gCaptureActorDataManage kind:bss(size=0x38) addr:0x0211e4dc
 data_ov003_0211e514 kind:bss(size=0x4) addr:0x0211e514
-@6868 kind:bss addr:0x0211e518 local
+@6872 kind:bss addr:0x0211e518 local
 gCaptureUpper kind:bss(size=0x14) addr:0x0211e524
 gPichuSupportSettings kind:bss addr:0x0211e538
 @7315 kind:bss(size=0xc) addr:0x0211e540 local
@@ -2500,16 +2500,16 @@ gCaptureCheckReleaseState kind:bss(size=0x40) addr:0x021227ac
 gCaptureIntrusionState kind:bss(size=0x24) addr:0x021227ec
 gCaptureDataChangeState kind:bss(size=0xc) addr:0x02122810
 gUnusedCommuCaptureWord kind:bss addr:0x0212281c
-@7475 kind:bss addr:0x02122820 local
+@7479 kind:bss addr:0x02122820 local
 gCaptureTouchData kind:bss addr:0x0212282c
 gUnusedCaptureTouchData kind:bss addr:0x02122840
 gUnusedCommuCaptureCamera kind:bss addr:0x02122854
 gUnusedCommuCaptureBlock kind:bss(size=0x30) addr:0x02122868
-@7818 kind:bss addr:0x02122898 local
+@7822 kind:bss addr:0x02122898 local
 gCommuCaptureContextObject kind:bss(size=0x230) addr:0x021228a4
-@7818 kind:bss addr:0x02122ad4 local
+@7822 kind:bss addr:0x02122ad4 local
 gCommuCaptureCommandManageObject kind:bss(size=0x1ec) addr:0x02122ae0
-@7818 kind:bss addr:0x02122ccc local
+@7822 kind:bss addr:0x02122ccc local
 gSkyCameras kind:bss(size=0x470) addr:0x02122cd8
 gCurrentSkyContext kind:bss addr:0x02123148
 @7771 kind:bss addr:0x0212314c local
@@ -2525,11 +2525,11 @@ gSkyCaptureAfterState kind:bss(size=0xc) addr:0x02125858
 gSkyEventFlightState kind:bss(size=0x4c) addr:0x02125870
 gSkyExitState kind:bss addr:0x021258bc
 @7426 kind:bss(size=0xc) addr:0x021258c4 local
-@7712 kind:bss addr:0x021258d0 local
+@7716 kind:bss addr:0x021258d0 local
 gSkyMenuState kind:bss(size=0x97c) addr:0x021258dc
 @7713 kind:bss addr:0x02126258 local
 gSkyCaptureAddBrowserState kind:bss(size=0x98) addr:0x02126264
-@7804 kind:bss addr:0x021262fc local
+@7808 kind:bss addr:0x021262fc local
 gSkyPlaceTable kind:bss(size=0x20) addr:0x02126308
 @7462 kind:bss addr:0x02126328 local
 gSkyEnvEffectManage kind:bss(size=0xbc) addr:0x02126334

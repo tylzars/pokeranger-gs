@@ -48,46 +48,46 @@
 #include "main/code_02023108.h"
 #include "main/code_0200e724.h"
 
-void CWaterPlayerControl::func_ov023_020d734c(CWaterPlayer *a1) {
-    mUnk_04 = a1;
-    a1->mSpeed = 0x1ccc;
-    mUnk_04->mUnk_33c = 0;
-    mUnk_1c = 0xff000;
+void CWaterPlayerControl::Init(CWaterPlayer *player) {
+    mPlayer = player;
+    player->mSpeed = 0x1ccc;
+    mPlayer->mMoveState = WATER_PLAYER_MOVE_CONTROL;
+    mLastTouchY = 0xff000;
 }
 
-void CWaterPlayerControl::func_v0(CWaterContext *a1) {
-    CWaterPlayer *v1;
-    struct Vec2 *v2;
-    s32 v3;
-    CWaterPlayer *v4;
-    s32 v5;
-    struct Vec2 b0;
+void CWaterPlayerControl::Update(CWaterContext *context) {
+    CWaterPlayer *player;
+    struct Vec2 *position;
+    s32 x;
+    CWaterPlayer *clearedPlayer;
+    s32 moveState;
+    struct Vec2 goal;
 
-    v1 = mUnk_04;
-    v2 = v1->GetPosition();
-    v3 = v2->mX;
-    b0.mY = v2->mY;
-    b0.mX = v3;
-    v4 = mUnk_04;
-    v4->mFlags = v4->mFlags & ~0x20000000;
-    v5 = a1->mPlayer.mUnk_33c;
-    if (v5 != 0 && v5 != 3) {
+    player = mPlayer;
+    position = player->GetPosition();
+    x = position->mX;
+    goal.mY = position->mY;
+    goal.mX = x;
+    clearedPlayer = mPlayer;
+    clearedPlayer->mFlags = clearedPlayer->mFlags & ~WATER_PLAYER_DOUBLE_TAP;
+    moveState = context->mPlayer.mMoveState;
+    if (moveState != WATER_PLAYER_MOVE_CONTROL && moveState != WATER_PLAYER_MOVE_RETURN) {
         return;
     }
-    func_ov023_020d74a4(a1);
-    if (func_ov023_020d7408() == 1) {
-        b0.mX = mUnk_08;
-        b0.mY = mUnk_0c;
+    UpdateDoubleTap(context);
+    if (UpdateTouchGoal() == TRUE) {
+        goal.mX = mGoalX;
+        goal.mY = mGoalY;
     }
-    mUnk_04->func_ov023_020d69ec(&b0);
+    mPlayer->MoveTowardX(&goal);
 }
 
-s32 CWaterPlayerControl::func_ov023_020d7408() {
-    CTouchPanel *v1 __attribute__((aligned(4))) = gTouchInput.GetTouchPanel();
-    s32 moved = 0;
-    if (v1->mDown != 0) {
-        Vec2 pos = *mUnk_04->GetPosition();
-        s32 dx = (v1->mY << 0xc) - pos.mX;
+BOOL CWaterPlayerControl::UpdateTouchGoal() {
+    CTouchPanel *touch __attribute__((aligned(4))) = gTouchInput.GetTouchPanel();
+    BOOL moved = FALSE;
+    if (touch->mDown != 0) {
+        Vec2 pos = *mPlayer->GetPosition();
+        s32 dx = (touch->mY << 0xc) - pos.mX;
         s32 dy = pos.mY - pos.mY;
         s32 dist = dx < 0 ? -dx : dx;
         if (dist >= 0x8000) {
@@ -95,44 +95,44 @@ s32 CWaterPlayerControl::func_ov023_020d7408() {
             if (dx <= 0) {
                 step = -step;
             }
-            mUnk_08 = pos.mX + step;
-            mUnk_0c = pos.mY + dy;
-            moved = 1;
+            mGoalX = pos.mX + step;
+            mGoalY = pos.mY + dy;
+            moved = TRUE;
         }
     }
     return moved;
 }
 
-s32 CWaterPlayerControl::func_ov023_020d74a4(CWaterContext *a1) {
-    s32 v5;
-    CWaterPlayer *v4;
-    s32 v3;
-    s32 v2;
-    CTouchPanel *v1;
-    Vec2 b0;
+s32 CWaterPlayerControl::UpdateDoubleTap(CWaterContext *context) {
+    s32 timer;
+    CWaterPlayer *player;
+    s32 touchX;
+    s32 touchY;
+    CTouchPanel *touch;
+    Vec2 delta;
 
-    v1 = gTouchInput.GetTouchPanel();
-    if ((mUnk_04->mFlags & 0x1000000) == 0) {
-        if (v1->mDown != 0) {
-            v2 = v1->mY << 0xc;
-            v3 = v1->mX << 0xc;
-            if (v1->mPressed != 0) {
-                b0.mX = mUnk_18 - v3;
-                b0.mY = mUnk_1c - v2;
-                if (b0.LengthSquared() < 0x90000) {
-                    v4 = mUnk_04;
-                    v4->mFlags = v4->mFlags | 0x20000000;
+    touch = gTouchInput.GetTouchPanel();
+    if ((mPlayer->mFlags & WATER_PLAYER_JUST_HIT) == 0) {
+        if (touch->mDown != 0) {
+            touchY = touch->mY << 0xc;
+            touchX = touch->mX << 0xc;
+            if (touch->mPressed != 0) {
+                delta.mX = mLastTouchX - touchX;
+                delta.mY = mLastTouchY - touchY;
+                if (delta.LengthSquared() < 0x90000) {
+                    player = mPlayer;
+                    player->mFlags = player->mFlags | WATER_PLAYER_DOUBLE_TAP;
                 }
             }
-            mUnk_18 = v3;
-            mUnk_1c = v2;
-            mUnk_20 = 0x14;
+            mLastTouchX = touchX;
+            mLastTouchY = touchY;
+            mDoubleTapTimer = 0x14;
         } else {
-            v5 = mUnk_20;
-            if (v5 != 0) {
-                mUnk_20 = v5 - 1;
+            timer = mDoubleTapTimer;
+            if (timer != 0) {
+                mDoubleTapTimer = timer - 1;
             } else {
-                mUnk_1c = 0xff000;
+                mLastTouchY = 0xff000;
             }
         }
     }

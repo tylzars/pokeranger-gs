@@ -25,6 +25,7 @@
 #include "unk_virtuals.h"
 #include "ov003/code_0210cff4.h"
 #include "ov023/code_020d641c_ov023.h"
+#include "ov023/code_020d4d3c.h"
 
 CWaterNormalState gWaterNormalState;
 
@@ -311,7 +312,7 @@ s32 StopWaterLaserSyscall(s32 *args) {
 
     shot = gWaterContextObject.mShotObjectManage->GetActor(args[0]);
     if (shot != NULL) {
-        ((CWaterActor *) shot)->mState = 7;
+        ((CWaterActor *) shot)->mState = WATER_LASER_STATE_LEAVE;
     }
     return 0;
 }
@@ -319,13 +320,13 @@ s32 StopWaterLaserSyscall(s32 *args) {
 s32 LoadWaterBgSyscall(UnkS32x3 *args) {
     s32 bgPlane;
     s32 fileId;
-    Unkov023_020d5ed8 *background;
+    WaterBackground *background;
 
     bgPlane = args->mUnk_00;
     fileId = args->mUnk_04;
     background = &gWaterContextObject.mBackground;
     if (background) {
-        background->func_ov023_020d6160(bgPlane, fileId, 0);
+        background->LoadBg(bgPlane, fileId, 0);
     }
     return 0;
 }
@@ -333,13 +334,13 @@ s32 LoadWaterBgSyscall(UnkS32x3 *args) {
 s32 SetWaterBgScrollSpeedSyscall(UnkS32x3 *args) {
     s32 bgPlane;
     s32 speed;
-    Unkov023_020d5ed8 *background;
+    WaterBackground *background;
 
     bgPlane = args->mUnk_00;
     speed = args->mUnk_04;
     background = &gWaterContextObject.mBackground;
     if (background) {
-        background->func_ov023_020d63bc(bgPlane, speed);
+        background->SetScrollSpeed(bgPlane, speed);
     }
     return 0;
 }
@@ -370,7 +371,7 @@ s32 MoveWaterPlayerByFramesSyscall(UnkS32x3 *args) {
     frames = args->mUnk_08;
     if (player) {
         player->mMover.StartMoveByFrames(&goal, frames);
-        player->mUnk_33c = 4;
+        player->mMoveState = WATER_PLAYER_MOVE_SCRIPT;
         player->SetAnim(1, 0);
         player->mAnimSpeed = 0x1000;
     }
@@ -389,13 +390,13 @@ s32 GetWaterPlayerYSyscall(void) {
 
 s32 EnableWaterControlSyscall(void) {
     gWaterContextObject.mFlags |= WATER_FLAG_CONTROL;
-    gWaterContextObject.mPlayer.mUnk_33c = 0;
+    gWaterContextObject.mPlayer.mMoveState = WATER_PLAYER_MOVE_CONTROL;
     return 0;
 }
 
 s32 DisableWaterControlSyscall(void) {
     gWaterContextObject.mFlags &= ~WATER_FLAG_CONTROL;
-    gWaterContextObject.mPlayer.mUnk_33c = 4;
+    gWaterContextObject.mPlayer.mMoveState = WATER_PLAYER_MOVE_SCRIPT;
     return 0;
 }
 
@@ -420,27 +421,27 @@ s32 SetWaterPlayerSpeedXSyscall(s32 *args) {
 }
 
 s32 ShowWaterGaugeSyscall(Vec2 *args) {
-    gWaterContextObject.mPlayer.func_ov023_020d71d8(args->mX, args->mY);
+    gWaterContextObject.mPlayer.ShowGauge(args->mX, args->mY);
     return 0;
 }
 
 s32 HideWaterGaugeSyscall(s32 args) {
-    gWaterContextObject.mPlayer.func_ov023_020d7254();
+    gWaterContextObject.mPlayer.HideGauge();
     return 0;
 }
 
 s32 SetWaterGaugeColorSyscall(s32 *args) {
-    gWaterContextObject.mPlayer.mUnk_918.mUnk_34 = *args;
+    gWaterContextObject.mPlayer.mGauge.mFrameColor = *args;
     return 0;
 }
 
 s32 StartWaterGaugeEffectSyscall(void) {
-    gWaterContextObject.mPlayer.func_ov023_020d7280();
+    gWaterContextObject.mPlayer.StartGaugeEffect();
     return 0;
 }
 
 s32 StopWaterGaugeEffectSyscall(void) {
-    gWaterContextObject.mPlayer.func_ov023_020d72f4();
+    gWaterContextObject.mPlayer.StopGaugeEffect();
     return 0;
 }
 
@@ -471,7 +472,7 @@ s32 StopWaterPlayerBlurSyscall(s32 args) {
 }
 
 BOOL IsWaterPlayerKnockedBackSyscall(void) {
-    return gWaterContextObject.mPlayer.mUnk_33c == 2;
+    return gWaterContextObject.mPlayer.mMoveState == WATER_PLAYER_MOVE_KNOCKBACK;
 }
 
 s32 SetWaterEnvSpeedSyscall(s32 *args) {
@@ -481,7 +482,7 @@ s32 SetWaterEnvSpeedSyscall(s32 *args) {
     speed = *args;
     envEffects = gWaterContextObject.mEnvEffectManage;
     if (envEffects) {
-        envEffects->mUnk_18 = speed;
+        envEffects->mSpeed = speed;
     }
     return 0;
 }
@@ -549,21 +550,21 @@ CWaterNormalState::CWaterNormalState() {}
 
 void CWaterNormalState::Enter(CWaterContext *context) {
     context->mEnableFlags = 0x7fff;
-    mPlayerControl.func_ov023_020d734c(&context->mPlayer);
+    mPlayerControl.Init(&context->mPlayer);
     mFlags = 0;
     mTempoRatio = 0x100;
     mNearLevel = 0;
-    context->mPlayer.mUnk_71c = context->mStartY;
+    context->mPlayer.mStartY = context->mStartY;
     context->mFlags = context->mFlags | WATER_FLAG_CONTROL;
-    context->mScriptPlayer.func_ov023_020d7efc((s8 *) "main");
+    context->mScriptPlayer.StartFunction((s8 *) "main");
 }
 
 void CWaterNormalState::Proc(CWaterContext *context, s32 frames) {
     if (UpdatePlay(context) != FALSE) {
         return;
     }
-    mPlayerControl.func_v0(context);
-    context->mScriptPlayer.func_ov023_020d7fc8();
+    mPlayerControl.Update(context);
+    context->mScriptPlayer.Update();
 }
 
 void CWaterNormalState::Leave(CWaterContext *context) {}
@@ -579,7 +580,7 @@ BOOL CWaterNormalState::UpdatePlay(CWaterContext *context) {
 
     isPlaying = (context->mFlags & WATER_FLAG_CONTROL) != 0;
     if (isPlaying == TRUE) {
-        if (context->mPlayer.mUnk_72c <= 0) {
+        if (context->mPlayer.mGaugeValue <= 0) {
             context->StartGameOverEvent();
             return TRUE;
         }
@@ -592,7 +593,7 @@ BOOL CWaterNormalState::UpdatePlay(CWaterContext *context) {
         if (distance <= 0) {
             speedY = 0;
         }
-        context->mPlayer.mUnk_720 = speedY;
+        context->mPlayer.mSpeedY = speedY;
         if (distance <= context->mNearDistance) {
             mFlags = mFlags | WATER_NORMAL_ENEMY_NEAR;
             enemy->ShowIcon();
@@ -608,7 +609,7 @@ BOOL CWaterNormalState::UpdatePlay(CWaterContext *context) {
             context->StartClearEvent();
             return TRUE;
         }
-        if (context->mPlayer.mUnk_72c <= context->mPlayer.mUnk_730 >> 2) {
+        if (context->mPlayer.mGaugeValue <= context->mPlayer.mGaugeMax >> 2) {
             mFlags = mFlags | WATER_NORMAL_LOW_GAUGE;
         }
         if ((mFlags & (WATER_NORMAL_LOW_GAUGE | 8)) != 0) {

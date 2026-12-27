@@ -216,7 +216,7 @@ void CWaterEnemyObject::UpdatePlayerHit() {
     if (IsHitting((struct UnkS32x3 *) ((s32) &gWaterContextObject.mPlayer + 0x1dc)) != TRUE) {
         return;
     }
-    ((CWaterPlayer *) (((s32) &gWaterContextObject.mPlayer)))->func_ov023_020d6cc8(0x30000, 1);
+    ((CWaterPlayer *) (((s32) &gWaterContextObject.mPlayer)))->TakeDamage(0x30000, 1);
 }
 
 void CWaterEnemyObject::UpdateFacing() {

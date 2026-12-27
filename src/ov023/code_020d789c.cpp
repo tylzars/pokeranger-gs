@@ -36,56 +36,56 @@
 #include "main/code_0202271c.h"
 #include "main/code_02010668.h"
 
-CWaterEnvEffectManage data_ov023_020db480;
+CWaterEnvEffectManage gWaterEnvEffectManage;
 
 CActor *CWaterEnvEffectManage::CreateActor() {
     return new CWaterEnvEffect;
 }
 
-void CWaterEnvEffectManage::func_ov023_020d7a78(CActorDataManage *a1) {
-    ActorData *v1;
-    u32 v2;
-    CActor *v4;
-    s32 v6;
+void CWaterEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
+    ActorData *data;
+    u32 index;
+    CActor *effect;
+    s32 objectId;
 
     if (!mActors) {
         return;
     }
-    v1 = a1->FindOrLoadData(0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    for (v2 = 0; v2 < mCapacity; v2++) {
-        AddActor(0, 1);
-        mActors[v2]->SetData(v1, 0);
-        mActors[v2]->mUsesFixedSortKey = 1;
-        mActors[v2]->mFixedSortKey = 0x300;
-        mActors[v2]->SetAnim(1, 0);
-        v4 = mActors[v2];
-        v4->func_02053858_inline2(0xc000);
-        mActors[v2]->mDrawImp.mPolygonId = 2;
-        mActors[v2]->Disable();
-        v6 = v2 | 0x30000000;
-        mActors[v2]->mUnk_08 = v6;
+    data = dataManage->FindOrLoadData(0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    for (index = 0; index < mCapacity; index++) {
+        AddActor(NULL, 1);
+        mActors[index]->SetData(data, NULL);
+        mActors[index]->mUsesFixedSortKey = TRUE;
+        mActors[index]->mFixedSortKey = 0x300;
+        mActors[index]->SetAnim(1, 0);
+        effect = mActors[index];
+        effect->func_02053858_inline2(0xc000);
+        mActors[index]->mDrawImp.mPolygonId = 2;
+        mActors[index]->Disable();
+        objectId = index | 0x30000000;
+        mActors[index]->mUnk_08 = objectId;
     }
 }
 
-void CWaterEnvEffectManage::UpdateActors(s32 a1) {
-    if (--mUnk_14 <= 0) {
-        CWaterEnvEffect *v2 = 0;
-        mUnk_14 = MATH_Rand16_i(&gRandContext, 8);
+void CWaterEnvEffectManage::UpdateActors(s32 frames) {
+    if (--mSpawnTimer <= 0) {
+        CWaterEnvEffect *effect = NULL;
+        mSpawnTimer = MATH_Rand16_i(&gRandContext, 8);
         for (u32 i = 0; i < mCapacity; i++) {
             if (!mActors[i]->mEnabled) {
-                v2 = (CWaterEnvEffect *) mActors[i];
+                effect = (CWaterEnvEffect *) mActors[i];
                 break;
             }
         }
-        if (v2) {
-            s32 y = mUnk_18 > 0 ? -0x8000 : 0x108000;
+        if (effect) {
+            s32 y = mSpeed > 0 ? -0x8000 : 0x108000;
             s32 x = (MATH_Rand16_i(&gRandContext, 0xb8) << 12) + 0x4000;
-            v2->Enable();
-            v2->SetPositionXY(x, y);
-            v2->mSpeed = mUnk_18;
-            v2->SetAnim(1 << MATH_Rand16_i(&gRandContext, 3), 0);
-            v2->mHitCircle.mUnk_08 = 0x4000;
+            effect->Enable();
+            effect->SetPositionXY(x, y);
+            effect->mSpeed = mSpeed;
+            effect->SetAnim(1 << MATH_Rand16_i(&gRandContext, 3), 0);
+            effect->mHitCircle.mUnk_08 = 0x4000;
         }
     }
-    CActorManage::UpdateActors(a1);
+    CActorManage::UpdateActors(frames);
 }

@@ -125,7 +125,7 @@ void CWaterShotObject::UpdateFlight() {
         return;
     }
     mFlags = mFlags & ~WATER_SHOT_HIT_ON;
-    gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mParams->mKnockback, mDamage);
+    gCurrentWaterContext->mPlayer.TakeDamage(mParams->mKnockback, mDamage);
     mState = WATER_SHOT_STATE_DONE;
     StopEffect(1);
 }
@@ -152,7 +152,7 @@ void CWaterShotObject::UpdateSway() {
         return;
     }
     mFlags = mFlags & ~WATER_SHOT_HIT_ON;
-    gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mParams->mKnockback, mDamage);
+    gCurrentWaterContext->mPlayer.TakeDamage(mParams->mKnockback, mDamage);
     mState = WATER_SHOT_STATE_DONE;
     StopEffect(1);
 }
@@ -198,7 +198,7 @@ void CWaterShotObject::UpdateDelayed() {
     clearedFlags = flags & ~WATER_SHOT_HIT_ON;
     if ((flags & WATER_SHOT_DELAY_STARTED) != 0) {
         mFlags = clearedFlags;
-        gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mParams->mKnockback, mDamage);
+        gCurrentWaterContext->mPlayer.TakeDamage(mParams->mKnockback, mDamage);
         return;
     }
     mFlags = clearedFlags | WATER_SHOT_DELAY_STARTED;

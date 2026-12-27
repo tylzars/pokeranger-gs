@@ -42,37 +42,37 @@
 #include "main/code_02010000.h"
 #include "registers.h"
 
-void CWaterEnvEffect::Update(s32 a1) {
-    struct Vec2 *v2;
+void CWaterEnvEffect::Update(s32 frames) {
+    struct Vec2 *position;
 
     if (HasLeftArea(0) == TRUE) {
         Disable();
     } else {
-        v2 = (GetPosition());
-        Vec2 rp = *v2;
-        SetPositionXY(rp.mX, rp.mY + mSpeed);
+        position = (GetPosition());
+        Vec2 current = *position;
+        SetPositionXY(current.mX, current.mY + mSpeed);
     }
-    CActor::Update(a1);
+    CActor::Update(frames);
 }
 
 CWaterEnvEffect::~CWaterEnvEffect() {}
 
-Unkov023_020d7dfc::Unkov023_020d7dfc() {}
+WaterScriptPlayer::WaterScriptPlayer() {}
 
-Unkov023_020d7dfc::~Unkov023_020d7dfc() {
-    func_ov023_020d7ea8();
+WaterScriptPlayer::~WaterScriptPlayer() {
+    Unload();
 }
 
-void Unkov023_020d7dfc::func_ov023_020d7e3c(s32 a1) {
-    CBinaryFileLoadManage *v2;
+void WaterScriptPlayer::Load(s32 fileId) {
+    CBinaryFileLoadManage *fileLoadManage;
 
-    v2 = func_020aa2d4_inline();
-    gBinaryFileLoadManage->Load(&mUnk_00, a1, 0, 0);
-    v2->Load(&mUnk_18, 0x512, 0, 0);
+    fileLoadManage = func_020aa2d4_inline();
+    gBinaryFileLoadManage->Load(&mUnk_00, fileId, NULL, 0);
+    fileLoadManage->Load(&mUnk_18, 0x512, NULL, 0);
     mUnk_30.Init(mUnk_54, 0x80);
 }
 
-void Unkov023_020d7dfc::func_ov023_020d7ea8() {
+void WaterScriptPlayer::Unload() {
     mUnk_00.Unload();
     mUnk_18.Unload();
 }

@@ -120,7 +120,7 @@ _ZN17Unkov025_020d1fc819func_ov025_020d2168Ev kind:function(arm,size=0x90) addr:
 _ZN17Unkov025_020d1fc819func_ov025_020d21f8Eiii kind:function(arm,size=0x25c) addr:0x020d21f8
 _ZN17Unkov025_020d1fc819func_ov025_020d2454Eiii kind:function(arm,size=0x1c) addr:0x020d2454
 _ZN17Unkov025_020d1fc819func_ov025_020d2470Eiiii kind:function(arm,size=0x44) addr:0x020d2470
-_ZN17Unkov025_020d1fc819func_ov025_020d24b4EPK18Unkov023_020d63d4Yii kind:function(arm,size=0x48) addr:0x020d24b4
+_ZN17Unkov025_020d1fc819func_ov025_020d24b4EPK25WaterBackgroundScreenSizeii kind:function(arm,size=0x48) addr:0x020d24b4
 _ZN17Unkov025_020d25f8C1Ev kind:function(arm,size=0x1c) addr:0x020d24fc
 _ZN17Unkov025_020d25f8D1Ev kind:function(arm,size=0x24) addr:0x020d2518
 _Z19func_ov025_020d253cPvi kind:function(arm,size=0x34) addr:0x020d253c
@@ -135,11 +135,11 @@ __sinit_ov025_020d2728 kind:function(arm,size=0x60) addr:0x020d2728
 .p__sinit_code_020d0588.cpp kind:data(word) addr:0x020d2788 local
 .p__sinit_ov025_020d2728 kind:data(word) addr:0x020d278c
 _ZTI18CDoubleScreenScene kind:data(any) addr:0x020d27a0 weak
-__FUNCTION__$5705 kind:data(byte[13]) addr:0x020d27ac local
-__FUNCTION__$5713 kind:data(any) addr:0x020d27bc local
+__FUNCTION__$5709 kind:data(byte[13]) addr:0x020d27ac local
+__FUNCTION__$5717 kind:data(any) addr:0x020d27bc local
 _ZTS18CDoubleScreenScene kind:data(byte[21]) addr:0x020d27cc weak
 _ZTV18CDoubleScreenScene kind:data(any) addr:0x020d27e4
-@5806 kind:data(byte[22]) addr:0x020d2824 local
+@5810 kind:data(byte[22]) addr:0x020d2824 local
 _ZTI20CDoubleScreenContext kind:data(any) addr:0x020d283c weak
 _ZTV20CDoubleScreenContext kind:data(any) addr:0x020d2844
 _ZTS20CDoubleScreenContext kind:data(byte[23]) addr:0x020d2850 weak
@@ -156,11 +156,11 @@ _ZTS18CDoubleScreenActor kind:data(byte[21]) addr:0x020d29ec weak
 _ZTS19CDoubleScreenObject kind:data(byte[22]) addr:0x020d2a04 weak
 _ZTV19CDoubleScreenObject kind:data(any) addr:0x020d2a1c
 _ZTV18CDoubleScreenActor kind:data(any) addr:0x020d2a7c
-@4539 kind:data(byte[5]) addr:0x020d2adc local
-@4540 kind:data(byte[5]) addr:0x020d2ae4 local
+@4543 kind:data(byte[5]) addr:0x020d2adc local
+@4544 kind:data(byte[5]) addr:0x020d2ae4 local
 data_ov025_020d2b00 kind:bss addr:0x020d2b00
 @5658 kind:bss addr:0x020d2b04 local
 data_ov025_020d2b10 kind:bss(size=0x3e0) addr:0x020d2b10
 data_ov025_020d2ef0 kind:bss(size=0x20) addr:0x020d2ef0
-@4558 kind:bss addr:0x020d2f10 local
+@4562 kind:bss addr:0x020d2f10 local
 data_ov025_020d2f1c kind:bss(size=0x18) addr:0x020d2f1c

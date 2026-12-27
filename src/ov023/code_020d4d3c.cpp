@@ -39,205 +39,205 @@
 
 CWaterLaser::CWaterLaser() {}
 
-void CWaterLaser::Update(s32 a1) {
-    CActor *v2;
-    s32 v3;
-    CActor *v5;
-    s32 v6;
-    u32 v10;
+void CWaterLaser::Update(s32 frames) {
+    CActor *shooterForX;
+    s32 offsetX;
+    CActor *shooterForY;
+    s32 offsetY;
+    u32 i;
 
     switch (mState) {
-        case 2:
-            func_ov023_020d54e8();
+        case WATER_LASER_STATE_EXTEND:
+            UpdateExtend();
         default:
-            v2 = mUnk_2d5c;
-            v3 = v2->mAnimPlayer.mOffset.mX;
+            shooterForX = mShooter;
+            offsetX = shooterForX->mAnimPlayer.mOffset.mX;
             {
-                s32 p = v2->GetPosition()->mX;
-                p += v3;
-                mUnk_2d68 = p;
+                s32 x = shooterForX->GetPosition()->mX;
+                x += offsetX;
+                mOriginX = x;
             }
-            v5 = mUnk_2d5c;
-            v6 = v5->mAnimPlayer.mOffset.mY;
+            shooterForY = mShooter;
+            offsetY = shooterForY->mAnimPlayer.mOffset.mY;
             {
-                s32 q = v5->GetPosition()->mY;
-                q += v6;
-                mUnk_2d6c = q;
+                s32 y = shooterForY->GetPosition()->mY;
+                y += offsetY;
+                mOriginY = y;
             }
             {
-                CActor *o = mUnk_2d5c;
-                s32 s = o->mHeightMotion.mBaseHeight + o->mHeightMotion.mOffset;
-                mUnk_2d70 = s + o->mAnimPlayer.mHeight;
+                CActor *heightShooter = mShooter;
+                s32 height = heightShooter->mHeightMotion.mBaseHeight + heightShooter->mHeightMotion.mOffset;
+                mOriginHeight = height + heightShooter->mAnimPlayer.mHeight;
             }
             break;
-        case 7:
-            func_ov023_020d5680();
+        case WATER_LASER_STATE_LEAVE:
+            UpdateLeave();
             break;
     }
-    func_ov023_020d58a8();
-    CActor::Update(a1);
-    for (v10 = 0; v10 < 0x16; v10++) {
-        CActor *p = &mUnk_33c[v10];
-        p->Update(a1);
+    UpdatePositions();
+    CActor::Update(frames);
+    for (i = 0; i < 0x16; i++) {
+        CActor *segment = &mSegments[i];
+        segment->Update(frames);
     }
-    CActor *p = &mUnk_2b74;
-    p->Update(a1);
-    func_ov023_020d57e8();
+    CActor *startActor = &mStartActor;
+    startActor->Update(frames);
+    UpdatePlayerHit();
 }
 
 void CWaterLaser::Draw() {
-    u32 v2;
-    CActor *v3;
-    CActor *v4;
+    u32 i;
+    CActor *drawnSegment;
+    CActor *startActor;
 
-    if (mEnabled != 0) {
+    if (mEnabled != FALSE) {
         CWaterActor::Draw();
     }
-    CActor *v1 = mUnk_33c;
-    v2 = 0;
+    CActor *segment = mSegments;
+    i = 0;
     do {
-        if (v1->mEnabled != 0) {
-            v3 = v1;
-            v3->Draw();
+        if (segment->mEnabled != FALSE) {
+            drawnSegment = segment;
+            drawnSegment->Draw();
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x16);
-    if (mUnk_2b74.mEnabled == 0) {
+        i++;
+        segment++;
+    } while (i < 0x16);
+    if (mStartActor.mEnabled == FALSE) {
         return;
     }
-    v4 = &mUnk_2b74;
-    v4->Draw();
+    startActor = &mStartActor;
+    startActor->Draw();
 }
 
-void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct WaterShotParams *a2, Vec2 a3) {
+void StartWaterLaser(CWaterLaser *self, CActor *shooter, struct WaterShotParams *params, Vec2 offset) {
     u16 angle;
 
-    self->mUnk_2d5c = a1;
-    self->mUnk_2d48 = a2;
-    self->mMoveCenter = a3;
-    self->SetPosition(&a3);
-    self->mUnk_2d60 = 0;
+    self->mShooter = shooter;
+    self->mParams = params;
+    self->mMoveCenter = offset;
+    self->SetPosition(&offset);
+    self->mUnused2D60 = 0;
     self->mFlags = 0;
     self->mMoveFrames = 0;
-    if (self->mUnk_2d48->mSpeed < 0) {
+    if (self->mParams->mSpeed < 0) {
         angle = 0xc000;
-        self->mUnk_2d64 = angle - 0x1c000;
+        self->mHeadOffsetY = angle - 0x1c000;
     } else {
-        self->mUnk_2d64 = 0x10000;
+        self->mHeadOffsetY = 0x10000;
         angle = 0x4000;
     }
-    self->SetData(self->mUnk_2d48->mActorData, 0);
+    self->SetData(self->mParams->mActorData, NULL);
     self->func_02053858_inline2(angle);
-    self->mUsesFixedSortKey = 1;
+    self->mUsesFixedSortKey = TRUE;
     self->mFixedSortKey = -0xff;
     self->SetAnim(1, 0);
     self->Enable();
     self->mFlags |= 2;
-    self->mUnk_2d50 = 0;
+    self->mSegmentCount = 0;
     for (u32 i = 0; i < 22; i++) {
-        self->mUnk_33c[i].SetData(self->mUnk_2d48->mActorData, 0);
-        self->mUnk_33c[i].func_02053858_inline2(angle);
-        self->mUnk_33c[i].mUsesFixedSortKey = 1;
-        self->mUnk_33c[i].mFixedSortKey = -0x100;
-        self->mUnk_33c[i].SetAnim(2, 0);
-        self->mUnk_33c[i].Disable();
+        self->mSegments[i].SetData(self->mParams->mActorData, NULL);
+        self->mSegments[i].func_02053858_inline2(angle);
+        self->mSegments[i].mUsesFixedSortKey = TRUE;
+        self->mSegments[i].mFixedSortKey = -0x100;
+        self->mSegments[i].SetAnim(2, 0);
+        self->mSegments[i].Disable();
     }
-    self->mUnk_2b74.SetData(self->mUnk_2d48->mActorData, 0);
-    self->mUnk_2b74.func_02053858_inline2(angle);
-    self->mUnk_2b74.mUsesFixedSortKey = 1;
-    self->mUnk_2b74.mFixedSortKey = -0x100;
-    self->mUnk_2b74.SetAnim(4, 0);
-    self->mUnk_2b74.Enable();
-    s32 x = self->mUnk_2d5c->mAnimPlayer.mOffset.mX;
-    s32 px = self->mUnk_2d5c->GetPosition()->mX;
-    self->mUnk_2d68 = px + x;
-    s32 y = self->mUnk_2d5c->mAnimPlayer.mOffset.mY;
-    s32 py = self->mUnk_2d5c->GetPosition()->mY;
-    self->mUnk_2d6c = py + y;
-    s32 z = self->mUnk_2d5c->mHeightMotion.mBaseHeight + self->mUnk_2d5c->mHeightMotion.mOffset;
-    self->mUnk_2d70 = z + self->mUnk_2d5c->mAnimPlayer.mHeight;
-    self->func_ov023_020d58a8();
-    self->mState = 2;
+    self->mStartActor.SetData(self->mParams->mActorData, NULL);
+    self->mStartActor.func_02053858_inline2(angle);
+    self->mStartActor.mUsesFixedSortKey = TRUE;
+    self->mStartActor.mFixedSortKey = -0x100;
+    self->mStartActor.SetAnim(4, 0);
+    self->mStartActor.Enable();
+    s32 offsetX = self->mShooter->mAnimPlayer.mOffset.mX;
+    s32 shooterX = self->mShooter->GetPosition()->mX;
+    self->mOriginX = shooterX + offsetX;
+    s32 offsetY = self->mShooter->mAnimPlayer.mOffset.mY;
+    s32 shooterY = self->mShooter->GetPosition()->mY;
+    self->mOriginY = shooterY + offsetY;
+    s32 height = self->mShooter->mHeightMotion.mBaseHeight + self->mShooter->mHeightMotion.mOffset;
+    self->mOriginHeight = height + self->mShooter->mAnimPlayer.mHeight;
+    self->UpdatePositions();
+    self->mState = WATER_LASER_STATE_EXTEND;
 }
 
-void CWaterLaser::func_ov023_020d54e8() {
-    s32 v3;
+void CWaterLaser::UpdateExtend() {
+    s32 direction;
     s32 i;
-    s32 v5;
+    s32 pixels;
 
-    mUnk_2d5c->GetPosition();
-    mUnk_2d5c->GetPosition();
-    v3 = 1;
-    mUnk_2d64 += mUnk_2d48->mSpeed;
-    v5 = mUnk_2d64 >> 0xc;
-    if (v5 < 0) {
-        v5 = -v5;
+    mShooter->GetPosition();
+    mShooter->GetPosition();
+    direction = 1;
+    mHeadOffsetY += mParams->mSpeed;
+    pixels = mHeadOffsetY >> 0xc;
+    if (pixels < 0) {
+        pixels = -pixels;
     }
-    mUnk_2d50 = (v5 - 0x18) >> 4;
-    if (mUnk_2d48->mSpeed < 0) {
-        v3 -= 2;
+    mSegmentCount = (pixels - 0x18) >> 4;
+    if (mParams->mSpeed < 0) {
+        direction -= 2;
     }
-    if (mUnk_2d50 >= 0) {
-        if ((u32) mUnk_2d50 >= 0x16) {
-            mUnk_2d50 = 0x16;
-            mUnk_2d64 = v3 * 0x168000;
+    if (mSegmentCount >= 0) {
+        if ((u32) mSegmentCount >= 0x16) {
+            mSegmentCount = 0x16;
+            mHeadOffsetY = direction * 0x168000;
             mState = WATER_ACTOR_STATE_IDLE;
         } else {
-            mUnk_33c[21].Enable();
+            mSegments[21].Enable();
         }
-        for (i = 0; i < mUnk_2d50; i++) {
-            mUnk_33c[i].Enable();
+        for (i = 0; i < mSegmentCount; i++) {
+            mSegments[i].Enable();
         }
     }
-    if ((mFlags & 0x80000000) != 0) {
+    if ((mFlags & WATER_LASER_HIT_AT_PLAYER_Y) != 0) {
         return;
     }
-    CWaterPlayer *g = &gWaterContextObject.mPlayer;
-    Vec2 v9 = *GetPosition();
-    mUnk_2d54.mX = v9.mX;
-    mUnk_2d54.mY = v9.mY + v3 * -0x8000;
-    if (v3 < 0) {
-        if (mUnk_2d54.mY < g->mHitCircle.mUnk_04) {
-            mFlags |= 0x80000000;
+    CWaterPlayer *player = &gWaterContextObject.mPlayer;
+    Vec2 position = *GetPosition();
+    mHitPosition.mX = position.mX;
+    mHitPosition.mY = position.mY + direction * -0x8000;
+    if (direction < 0) {
+        if (mHitPosition.mY < player->mHitCircle.mUnk_04) {
+            mFlags |= WATER_LASER_HIT_AT_PLAYER_Y;
         }
     } else {
-        if (mUnk_2d54.mY > g->mHitCircle.mUnk_04) {
-            mFlags |= 0x80000000;
+        if (mHitPosition.mY > player->mHitCircle.mUnk_04) {
+            mFlags |= WATER_LASER_HIT_AT_PLAYER_Y;
         }
     }
 }
 
-void CWaterLaser::func_ov023_020d5680() {
+void CWaterLaser::UpdateLeave() {
     s32 i;
 
-    mMoveCenter.mY += mUnk_2d48->mSpeed;
-    if (mUnk_2d50 != 0) {
-        for (i = 0; i < mUnk_2d50; i++) {
-            Vec2 v9 = *mUnk_33c[i].GetPosition();
-            if (v9.mY > 0x170000 || v9.mY < -0x70000) {
-                mUnk_33c[i].Disable();
-                mUnk_2d50--;
+    mMoveCenter.mY += mParams->mSpeed;
+    if (mSegmentCount != 0) {
+        for (i = 0; i < mSegmentCount; i++) {
+            Vec2 position = *mSegments[i].GetPosition();
+            if (position.mY > 0x170000 || position.mY < -0x70000) {
+                mSegments[i].Disable();
+                mSegmentCount--;
             }
         }
     } else {
         Disable();
-        mUnk_2b74.Disable();
+        mStartActor.Disable();
         mState = WATER_ACTOR_STATE_IDLE;
     }
-    mUnk_2d54 = *mUnk_33c[0].GetPosition();
-    if ((mFlags & 0x80000000) == 0) {
+    mHitPosition = *mSegments[0].GetPosition();
+    if ((mFlags & WATER_LASER_HIT_AT_PLAYER_Y) == 0) {
         return;
     }
-    CWaterPlayer *limits = &gWaterContextObject.mPlayer;
-    s32 y = mUnk_2d54.mY;
-    if (mUnk_2d48->mSpeed < 0) {
-        if (y < limits->mHitCircle.mUnk_04) {
-            *(volatile s32 *) &mFlags &= ~0x80000000;
+    CWaterPlayer *player = &gWaterContextObject.mPlayer;
+    s32 y = mHitPosition.mY;
+    if (mParams->mSpeed < 0) {
+        if (y < player->mHitCircle.mUnk_04) {
+            *(volatile s32 *) &mFlags &= ~WATER_LASER_HIT_AT_PLAYER_Y;
         }
     } else {
-        if (y > limits->mHitCircle.mUnk_04) {
-            *(volatile s32 *) &mFlags &= ~0x80000000;
+        if (y > player->mHitCircle.mUnk_04) {
+            *(volatile s32 *) &mFlags &= ~WATER_LASER_HIT_AT_PLAYER_Y;
         }
     }
 }
@@ -249,68 +249,68 @@ static inline struct Vec2 mk_(s32 x, s32 y) {
     return r;
 }
 
-inline void CWaterLaser::func_ov023_020d57e8_put(struct Vec2 q) {
-    mHitCircle.mUnk_00 = q.mX;
-    mHitCircle.mUnk_04 = q.mY + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+inline void CWaterLaser::SetHitCircleCenter(struct Vec2 position) {
+    mHitCircle.mUnk_00 = position.mX;
+    mHitCircle.mUnk_04 = position.mY + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
 }
 
-void CWaterLaser::func_ov023_020d57e8() {
+void CWaterLaser::UpdatePlayerHit() {
     s32 y;
-    CWaterPlayer *g;
+    CWaterPlayer *player;
 
-    g = &gWaterContextObject.mPlayer;
-    if ((mFlags & 0x80000000) != 0) {
-        y = g->mHitCircle.mUnk_04;
-        func_ov023_020d57e8_put(mk_(GetPosition()->mX, y));
+    player = &gWaterContextObject.mPlayer;
+    if ((mFlags & WATER_LASER_HIT_AT_PLAYER_Y) != 0) {
+        y = player->mHitCircle.mUnk_04;
+        SetHitCircleCenter(mk_(GetPosition()->mX, y));
     } else {
-        func_ov023_020d57e8_put(mUnk_2d54);
+        SetHitCircleCenter(mHitPosition);
     }
-    if (IsHitting(&g->mHitCircle) != TRUE) {
+    if (IsHitting(&player->mHitCircle) != TRUE) {
         return;
     }
-    g->func_ov023_020d6cc8(mUnk_2d48->mKnockback, mUnk_2d4c);
+    player->TakeDamage(mParams->mKnockback, mDamage);
 }
 
-void CWaterLaser::func_ov023_020d58a8() {
-    CWaterLaser *v1;
-    s32 v2;
-    s32 v3;
-    CActor *v4;
-    s32 v5;
-    s32 v7;
-    s32 v6;
-    s32 v8;
-    u32 v9;
-    CActor *v10;
-    CActor *v11;
-    CActor *v12;
-    CActor *v13;
+void CWaterLaser::UpdatePositions() {
+    CWaterLaser *laser;
+    s32 height;
+    s32 offsetX;
+    CActor *head;
+    s32 originX;
+    s32 baseY;
+    s32 direction;
+    s32 segmentOffsetY;
+    u32 i;
+    CActor *segment;
+    CActor *placedSegment;
+    CActor *endSegment;
+    CActor *startActor;
 
-    v1 = this;
-    v2 = mUnk_2d70;
-    v3 = v1->mMoveCenter.mX;
-    v4 = v1;
-    v5 = mUnk_2d68;
-    v6 = 1;
-    v7 = mUnk_2d6c + mMoveCenter.mY - 0x18000;
-    if (mUnk_2d48->mSpeed < 0) {
-        v6 -= 2;
+    laser = this;
+    height = mOriginHeight;
+    offsetX = laser->mMoveCenter.mX;
+    head = laser;
+    originX = mOriginX;
+    direction = 1;
+    baseY = mOriginY + mMoveCenter.mY - 0x18000;
+    if (mParams->mSpeed < 0) {
+        direction -= 2;
     }
-    v4->SetPositionAndHeight(v5 + v3, v7 + v1->mUnk_2d64, v2);
-    v8 = v6 * 0x18000;
-    v9 = 0;
-    v10 = v1->mUnk_33c;
+    head->SetPositionAndHeight(originX + offsetX, baseY + laser->mHeadOffsetY, height);
+    segmentOffsetY = direction * 0x18000;
+    i = 0;
+    segment = laser->mSegments;
     do {
-        v11 = v10;
-        v11->SetPositionAndHeight(v5 + v3, v7 + v8, v2);
-        v9++;
-        v8 += v6 << 0x10;
-        v10++;
-    } while (v9 < 0x16);
-    v12 = &v1->mUnk_33c[21];
-    v12->SetPositionAndHeight(v5 + v3, v7 + v1->mUnk_2d64 - v6 * 0xe000, v2);
-    v13 = &v1->mUnk_2b74;
-    v13->SetPositionAndHeight(v5 + v3, v7, v2);
+        placedSegment = segment;
+        placedSegment->SetPositionAndHeight(originX + offsetX, baseY + segmentOffsetY, height);
+        i++;
+        segmentOffsetY += direction << 0x10;
+        segment++;
+    } while (i < 0x16);
+    endSegment = &laser->mSegments[21];
+    endSegment->SetPositionAndHeight(originX + offsetX, baseY + laser->mHeadOffsetY - direction * 0xe000, height);
+    startActor = &laser->mStartActor;
+    startActor->SetPositionAndHeight(originX + offsetX, baseY, height);
 }
 
 CWaterLaser::~CWaterLaser() {}
