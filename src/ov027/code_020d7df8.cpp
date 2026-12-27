@@ -356,7 +356,7 @@ void UnkStruct_ov027_020d801c::func_ov027_020d86f4() {
 }
 
 char *UnkStruct_ov027_020d801c::func_ov027_020d8700() {
-    return (char *) mUnk_3d4;
+    return mUnk_3d4;
 }
 
 s32 UnkStruct_ov027_020d801c::func_ov027_020d8708() {
@@ -379,20 +379,19 @@ struct Unkov027_020d876cZ {
     /* 00 */ u8 mUnk_00[0x10];
 };
 
-s32 UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
-    s32 a0 = (s32) this;
+u8 *UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
     u8 *v7;
     Rc4State sp2c;
 
-    MI_CpuFill8((void *) (a0 + 4), 0, 0x3a8);
+    MI_CpuFill8(mUnk_04, 0, 0x3a8);
     CBinaryFile sp14;
     data_020aa2d4->func_v0(&sp14, a1, 0, 1);
-    memcpy((void *) (a0 + 4), sp14.mUnk_0c, 0x3a8);
+    memcpy(mUnk_04, sp14.mUnk_0c, 0x3a8);
     struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
     sp2c.Init((const u8 *) &sp4, 0x10);
-    v7 = (u8 *) a0 + 4;
+    v7 = mUnk_04;
     sp2c.Crypt(v7, 0x3a8, v7);
-    return a0 + 4;
+    return mUnk_04;
 }
 
 s32 UnkStruct_ov027_020d801c::func_ov027_020d8840(Unkov027_020d8090Z *a1) {
@@ -412,10 +411,8 @@ struct Unkov027_020d8860Z {
     /* 06 */ u16 mUnk_06;
 };
 
-void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
-    s32 a1 = (s32) ba1;
-    s32 a2 = (s32) ba2;
-    s32 v1;
+void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *a1, u8 *a2) {
+    u16 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -423,11 +420,11 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
     void *v7;
     struct Unkov027_020d8860Z sp0;
 
-    v1 = (s32) func_020010ec(0x200, 4);
-    MATHi_CRC16InitTableRev((u16 *) v1, 0xa001);
-    v2 = MATH_CalcCRC16((const u16 *) v1, (const void *) a1, 0x50);
+    v1 = (u16 *) func_020010ec(0x200, 4);
+    MATHi_CRC16InitTableRev(v1, 0xa001);
+    v2 = MATH_CalcCRC16(v1, a1, 0x50);
     if (v1 != 0) {
-        func_02001124((void *) v1);
+        func_02001124(v1);
     }
     OS_GetMacAddress(&sp0);
     v3 = 0xd679;
@@ -442,7 +439,7 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
     } while (v4 < 4);
     v7 = func_020010ec(0x104, 4);
     InitRc4ByteState((Rc4ByteState *) v7, (u8 *) &sp0, 8);
-    CryptRc4Bytes(v7, (void *) (a1 + 0x50), 0x358, (void *) a2);
+    CryptRc4Bytes(v7, a1 + 0x50, 0x358, a2);
     if (v7 == 0) {
         return;
     }
@@ -451,11 +448,11 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
 
 void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
     u16 *src;
-    u8 *dst;
+    char *dst;
     u16 code;
     s32 i;
     s32 j;
-    s8 *ch;
+    const s8 *ch;
 
     MI_CpuFill8(mUnk_3d4, 0, 0x33);
     src = (u16 *) mUnk_3b4;
@@ -478,7 +475,7 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
             continue;
         }
         code -= data_ov027_020eaa34[i].mUnk_00;
-        ch = (s8 *) mUnk_3bc->func_0200918c(0x1000041, i);
+        ch = (const s8 *) mUnk_3bc->func_0200918c(0x1000041, i);
         for (j = 0; j < code; j++) {
             for (ch++; (*ch & 0xc0) == 0x80; ch++) {
             }

@@ -166,7 +166,7 @@ public:
     char *func_ov027_020d8700();
     s32 func_ov027_020d8708();
     s32 func_ov027_020d871c(struct Unkov027_020d8090Z *a1, s32 a2);
-    s32 func_ov027_020d876c(s32 a1);
+    u8 *func_ov027_020d876c(s32 a1);
     s32 func_ov027_020d8840(struct Unkov027_020d8090Z *a1);
     void func_ov027_020d8860(u8 *a1, u8 *a2);
     void func_ov027_020d8940();
@@ -186,7 +186,7 @@ public:
     /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ s32 mUnk_3cc;
     /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ u8 mUnk_3d4[0x33];
+    /* 3d4 */ char mUnk_3d4[0x33];
 };
 
 class UnkStruct_ov027_020e1754 {

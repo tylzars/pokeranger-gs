@@ -25,7 +25,7 @@ WirelessLink *SetWirelessState(s32 a0);
 WirelessLink *SetRequestedState(s32 a0);
 ScanParam *GetScanParameter(void);
 extern "C" Unkov027_020da5a8 *GetBeaconBuffer(void);
-s32 GetRoleTableArea(void);
+u8 *GetRoleTableArea(void);
 extern "C" s32 GetBeaconGameInfoSize(void);
 extern "C" s32 GetConnectSsid(void);
 extern "C" s32 GetRecvBuffer(void);

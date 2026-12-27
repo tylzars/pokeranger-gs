@@ -50,7 +50,7 @@ struct WirelessLink *GetWirelessLink(void) {
 }
 
 u32 GetWirelessState(void) {
-    return *(u8 *) GetWirelessLink();
+    return GetWirelessLink()->mState;
 }
 
 WirelessLink *SetWirelessState(s32 a0) {
@@ -62,7 +62,7 @@ WirelessLink *SetWirelessState(s32 a0) {
 }
 
 u8 DWCi_GetConnectionAID(void) {
-    return ((u8 *) GetWirelessLink())[1];
+    return GetWirelessLink()->mRequestedState;
 }
 
 WirelessLink *SetRequestedState(s32 a0) {
@@ -138,8 +138,8 @@ void SetWirelessFinished(s32 a0) {
     GetWirelessLink()->mEnded = a0;
 }
 
-s32 GetRoleTableArea(void) {
-    return (s32) ((u8 *) GetWirelessLink() + 0x90);
+u8 *GetRoleTableArea(void) {
+    return GetWirelessLink()->mRoleWork;
 }
 
 struct LinkChildWork *GetParentTable(void) {

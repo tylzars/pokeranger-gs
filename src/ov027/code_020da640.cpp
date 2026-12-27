@@ -10,13 +10,13 @@ void ClearChildTable(void) {
 }
 
 struct LinkTransfer *GetTransfer(void) {
-    return (struct LinkTransfer *) ((u8 *) GetWirelessLink() + 0xcc);
+    return &GetWirelessLink()->mTransfer;
 }
 
 struct LinkTransfer *ClearTransferMode(void) {
     struct LinkTransfer *p = GetTransfer();
 
-    ((u8 *) p)[0x18] = 0;
+    p->mDirection = 0;
     return p;
 }
 
@@ -41,7 +41,7 @@ s32 GetBeaconGameInfoSize(void) {
 }
 
 struct LinkHeaderPair *GetBeaconTags(void) {
-    return (struct LinkHeaderPair *) ((u8 *) GetWirelessLink() + 0x40);
+    return &GetWirelessLink()->mGameInfo;
 }
 
 s32 GetConnectSsid(void) {
