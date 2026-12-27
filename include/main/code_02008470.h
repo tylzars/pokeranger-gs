@@ -35,7 +35,7 @@ struct PaletteFiles {
     PaletteFiles();
     ~PaletteFiles();
     void LoadPaletteFile(s32 a1, s32 a2);
-    s32 IsReady();
+    BOOL IsReady();
     void UploadRowByFileId(s32 a1, s32 a2, s32 a3, s32 a4);
     void UploadFileRow(s32 a1, s32 a2, s32 a3, s32 a4);
     /* 00 */ CNCLRFile mFiles[2];

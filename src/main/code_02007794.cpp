@@ -346,7 +346,7 @@ s32 MessagePrinter::UpdateMessage() {
     return mState;
 }
 
-s32 MessagePrinter::ProcessMessageTag(s32 tag) {
+BOOL MessagePrinter::ProcessMessageTag(s32 tag) {
     switch (tag) {
         case 'E':
             return BreakLine();
@@ -395,7 +395,7 @@ s32 MessagePrinter::ProcessMessageTag(s32 tag) {
     }
 }
 
-s32 MessagePrinter::BreakLine() {
+BOOL MessagePrinter::BreakLine() {
     if (mPenY == mStartY) {
         mPenX = mStartX;
         mPenY = mPenY + mLineHeight;
@@ -411,7 +411,7 @@ s32 MessagePrinter::BreakLine() {
     return FALSE;
 }
 
-s32 MessagePrinter::BreakPage() {
+BOOL MessagePrinter::BreakPage() {
     mPenX = mStartX;
     mPenY = mStartY;
     mScrollFrames = 0;
@@ -423,12 +423,12 @@ s32 MessagePrinter::BreakPage() {
     return FALSE;
 }
 
-s32 MessagePrinter::RequestChoice() {
+BOOL MessagePrinter::RequestChoice() {
     mState = MESSAGE_STATE_CHOICE;
     return FALSE;
 }
 
-s32 MessagePrinter::ReadColorTag() {
+BOOL MessagePrinter::ReadColorTag() {
     mText++;
     s32 colors[6] = {1, 1, 4, 7, 10, 13};
     mColor = colors[*mText & 0xf];
@@ -437,7 +437,7 @@ s32 MessagePrinter::ReadColorTag() {
     return TRUE;
 }
 
-s32 MessagePrinter::ReadIntervalTag() {
+BOOL MessagePrinter::ReadIntervalTag() {
     u8 *tensText, *onesText;
     s32 interval;
     mText++;
@@ -452,7 +452,7 @@ s32 MessagePrinter::ReadIntervalTag() {
     return TRUE;
 }
 
-s32 MessagePrinter::ReadResetIntervalTag() {
+BOOL MessagePrinter::ReadResetIntervalTag() {
     ResetCharInterval();
     UnforceCharInterval();
     mText++;
@@ -467,7 +467,7 @@ static inline void InsertIcon_inline(struct Unk020031ac *pos, s32 i, s32 x, s32 
     pos[i].mUnk_04 = y;
 }
 
-s32 MessagePrinter::InsertIcon() {
+BOOL MessagePrinter::InsertIcon() {
     s32 iconNumber;
     s32 i;
 
@@ -490,7 +490,7 @@ s32 MessagePrinter::InsertIcon() {
     return FALSE;
 }
 
-s32 MessagePrinter::InsertPlayerName() {
+BOOL MessagePrinter::InsertPlayerName() {
     mText++;
     mText++;
     mReturnText = mText;
@@ -499,7 +499,7 @@ s32 MessagePrinter::InsertPlayerName() {
     return FALSE;
 }
 
-s32 MessagePrinter::InsertPokemonName() {
+BOOL MessagePrinter::InsertPokemonName() {
     s32 messageIndex;
 
     mText++;
@@ -512,7 +512,7 @@ s32 MessagePrinter::InsertPokemonName() {
     return FALSE;
 }
 
-s32 MessagePrinter::InsertNpcName() {
+BOOL MessagePrinter::InsertNpcName() {
     s32 messageIndex;
 
     mText++;

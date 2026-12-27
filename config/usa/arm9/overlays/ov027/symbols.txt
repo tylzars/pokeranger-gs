@@ -783,7 +783,7 @@ _ZTS15CRangerNetScene kind:data(byte[18]) addr:0x020eaab8 weak
 _ZZ27func_ov027_020df994_inline2vEs kind:data(byte[26]) addr:0x020eaacc weak
 _ZZ27func_ov027_020e0fc8_inline2jEs kind:data(byte[26]) addr:0x020eaae8 weak
 _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
-@11087 kind:data(byte[21]) addr:0x020eab7c local
+@11085 kind:data(byte[21]) addr:0x020eab7c local
 @11280 kind:data(any) addr:0x020eab94 local
 @4846 kind:data(byte[13]) addr:0x020eaba8 local
 @4220 kind:data(byte[13]) addr:0x020eabb8 local
@@ -792,7 +792,7 @@ _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 @4240 kind:data(any) addr:0x020eabd4 local
 data_ov027_020eabdc kind:data(any) addr:0x020eabdc
 _ZZ27func_ov027_020e44a8_inline2vEs kind:data(byte[26]) addr:0x020eabe0 weak
-@6009 kind:data(byte[21]) addr:0x020eabfc local
+@6007 kind:data(byte[21]) addr:0x020eabfc local
 @8105 kind:data(byte[14]) addr:0x020eac14 local
 @8106 kind:data(byte[2]) addr:0x020eac24 local
 @8111 kind:data(byte[6]) addr:0x020eac28 local

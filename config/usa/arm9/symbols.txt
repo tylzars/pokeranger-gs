@@ -4792,11 +4792,11 @@ __sinit_code_020628b4.cpp kind:function(arm,size=0x2c) addr:0x02096690 local
 __sinit_code_02062d28.cpp kind:function(arm,size=0x2c) addr:0x020966bc local
 __sinit_code_02064f0c.cpp kind:function(arm,size=0x2c) addr:0x020966e8 local
 gShuffledBytes kind:data(any) addr:0x02096714
-@3613 kind:data(any) addr:0x02096b14 local
+@3600 kind:data(any) addr:0x02096b14 local
 @3361 kind:data(any) addr:0x02096b44 local
 gMessageIconSpaces kind:data(any) addr:0x02096b60 local
-@3421 kind:data(any) addr:0x02096b64 local
-@3334 kind:data(any) addr:0x02096b7c local
+@3418 kind:data(any) addr:0x02096b64 local
+@3331 kind:data(any) addr:0x02096b7c local
 data_02096bac kind:data(any) addr:0x02096bac
 data_02096c0c kind:data(any) addr:0x02096c0c
 @6060 kind:data(any) addr:0x02096c28 local

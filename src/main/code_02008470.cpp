@@ -28,7 +28,7 @@
 PaletteFiles gPaletteFiles;
 
 char gNumberFormat[3] = "%d";
-s32 MessagePrinter::InsertTagF() {
+BOOL MessagePrinter::InsertTagF() {
     s32 messageIndex;
 
     mText++;
@@ -41,7 +41,7 @@ s32 MessagePrinter::InsertTagF() {
     return FALSE;
 }
 
-s32 MessagePrinter::InsertTagT() {
+BOOL MessagePrinter::InsertTagT() {
     s32 messageIndex;
 
     mText++;
@@ -54,7 +54,7 @@ s32 MessagePrinter::InsertTagT() {
     return FALSE;
 }
 
-s32 MessagePrinter::InsertTagZ() {
+BOOL MessagePrinter::InsertTagZ() {
     s32 messageIndex;
 
     mText++;
@@ -67,7 +67,7 @@ s32 MessagePrinter::InsertTagZ() {
     return FALSE;
 }
 
-s32 MessagePrinter::InsertTagX() {
+BOOL MessagePrinter::InsertTagX() {
     s32 messageIndex;
 
     mText++;
@@ -82,7 +82,7 @@ s32 MessagePrinter::InsertTagX() {
 
 extern char gNumberFormat[];
 
-s32 MessagePrinter::InsertNumber() {
+BOOL MessagePrinter::InsertNumber() {
     s32 number;
 
     mText++;
@@ -103,7 +103,7 @@ static inline u8 ReadScriptNibble(u8 **p) {
 }
 
 // non-matching: regs
-s32 MessagePrinter::InsertPokemonNameByIndex() {
+BOOL MessagePrinter::InsertPokemonNameByIndex() {
     s32 v;
 
     mText++;
@@ -118,7 +118,7 @@ s32 MessagePrinter::InsertPokemonNameByIndex() {
 }
 
 // non-matching: regs
-s32 MessagePrinter::InsertNpcNameByIndex() {
+BOOL MessagePrinter::InsertNpcNameByIndex() {
     s32 v;
 
     mText++;
@@ -133,7 +133,7 @@ s32 MessagePrinter::InsertNpcNameByIndex() {
 }
 
 // non-matching: regs
-s32 MessagePrinter::InsertTagFByIndex() {
+BOOL MessagePrinter::InsertTagFByIndex() {
     s32 v;
 
     mText++;
@@ -148,7 +148,7 @@ s32 MessagePrinter::InsertTagFByIndex() {
 }
 
 // non-matching: regs
-s32 MessagePrinter::InsertTagTByIndex() {
+BOOL MessagePrinter::InsertTagTByIndex() {
     s32 v;
 
     mText++;
@@ -163,7 +163,7 @@ s32 MessagePrinter::InsertTagTByIndex() {
 }
 
 // non-matching: regs
-s32 MessagePrinter::InsertTagZByIndex() {
+BOOL MessagePrinter::InsertTagZByIndex() {
     s32 v;
 
     mText++;
@@ -178,7 +178,7 @@ s32 MessagePrinter::InsertTagZByIndex() {
 }
 
 // non-matching: regs
-s32 MessagePrinter::InsertTagXByIndex() {
+BOOL MessagePrinter::InsertTagXByIndex() {
     s32 v;
 
     mText++;
@@ -294,7 +294,7 @@ void MessagePrinter::UpdateInputAndWait() {
     mScrollFrames = 0;
 }
 
-s32 MessagePrinter::IsMessageActive() {
+BOOL MessagePrinter::IsMessageActive() {
     s32 state;
     s32 closeTimer;
 
@@ -317,7 +317,7 @@ s32 MessagePrinter::IsMessageActive() {
     return TRUE;
 }
 
-s32 MessagePrinter::IsAdvanceInputPressed() {
+BOOL MessagePrinter::IsAdvanceInputPressed() {
     CTouchPanel *touchPanel = &gTouchInput.mDirect;
     CPadKey *keys = &gKeyInput.mPad;
 
@@ -328,7 +328,7 @@ s32 MessagePrinter::IsAdvanceInputPressed() {
     return FALSE;
 }
 
-s32 MessagePrinter::IsAdvanceInputDown() {
+BOOL MessagePrinter::IsAdvanceInputDown() {
     CTouchPanel *touchPanel = &gTouchInput.mDirect;
     CPadKey *keys = &gKeyInput.mPad;
 
@@ -399,7 +399,7 @@ void PaletteFiles::UploadRowByFileId(s32 isObj, s32 screen, s32 row, s32 fileId)
     } while (index < 2);
 }
 
-s32 PaletteFiles::IsReady() {
+BOOL PaletteFiles::IsReady() {
     return TRUE;
 }
 
