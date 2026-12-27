@@ -686,10 +686,10 @@ static inline s32 hit020d1e54(Unk020f4380 *r, s32 x, s32 y) {
     return 0;
 }
 s32 CStylerCustomScene::func_ov018_020d1e54() {
-    u16 *p = (u16 *) &gChapterProgress.mUnk_00;
+    CPadKey *p = &gChapterProgress.mUnk_00;
     CTouchPanel *c = gGameData.func_02001d9c();
     if (mUnk_2428 == 0) {
-        if ((u16) (p[3] & 1)) {
+        if ((u16) (p->mUnk_06 & 1)) {
             if (mUnk_18 < 7) {
                 func_ov018_020d2a0c();
                 return 1;
@@ -697,7 +697,7 @@ s32 CStylerCustomScene::func_ov018_020d1e54() {
             func_ov018_020d2cd4();
             return 1;
         }
-        if ((u16) (p[3] & 2) && mUnk_30.func_02016db0(0, 0) == 1) {
+        if ((u16) (p->mUnk_06 & 2) && mUnk_30.func_02016db0(0, 0) == 1) {
             mUnk_23b8->func_0202208c(0xe7);
             mUnk_30.func_02016c84(0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);

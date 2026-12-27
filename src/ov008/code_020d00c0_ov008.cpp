@@ -1245,7 +1245,7 @@ void CBrowserScene::func_ov008_020d3d0c() {
 }
 
 void CBrowserScene::func_ov008_020d3e74() {
-    void *v1;
+    Unk0205f25c *v1;
 
     v1 = data_020bd37c.func_0205f25c(mUnk_23b4[mUnk_2c.func_02017cc0()]);
     if (v1 == 0) {
@@ -1254,7 +1254,7 @@ void CBrowserScene::func_ov008_020d3e74() {
         mUnk_2c.func_02016900(0, 0xa0);
         return;
     }
-    if (data_020bd32c.func_0205d9b8(*(u16 *) ((u8 *) v1 + 0x2e))->mUnk_00 == 0) {
+    if (data_020bd32c.func_0205d9b8(v1->mUnk_2e)->mUnk_00 == 0) {
         mUnk_2bd0 = 0;
         mUnk_2c.func_02016878(0, 0x12, 0);
         mUnk_2c.func_02016900(0, 0xa0);
