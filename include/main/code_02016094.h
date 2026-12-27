@@ -12,9 +12,9 @@ class UnkStruct_02016094;
 struct Unk01ff8050B;
 struct Unk02009064;
 struct Unk0201620cY;
-struct Unk020aa714;
+struct PaletteFiles;
 
-extern struct Unk020aa714 data_020aa714;
+extern struct PaletteFiles gPaletteFiles;
 
 s32 func_02016094(s32 a0);
 s32 func_020161dc(s32 a0);

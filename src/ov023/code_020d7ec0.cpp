@@ -160,8 +160,8 @@ void func_ov023_020d83c8(s32 *a0) {
 
     v2 = new CBGText();
     v4 = new CBGText();
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
-    data_020aa714.func_02008e30(0, 1, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 1, 0xf, 0x1000116);
     v2->SetupBg(3, 0xf, 1);
     v2->InitBoxes(2);
     v4->SetupBg(7, 0xf, 1);
@@ -214,7 +214,7 @@ s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a
     s32 v3;
     s32 v4;
 
-    v1 = data_020aa750.func_02008fb8(0x1000114);
+    v1 = gFonts.FindFont(0x1000114);
     v2 = data_020aa770.func_0200918c(0x100010f, a5);
     v4 = 0x60 - ((v3 = NNSi_G2dFontGetStringWidth(v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
     a1->InitBox(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);

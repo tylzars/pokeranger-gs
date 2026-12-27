@@ -9,325 +9,325 @@
 #include "main/code_0205c000.h"
 #include "code_0206ac44.h"
 
-const u8 data_02096b60[4] = {0xe3, 0x80, 0x80, 0};
+const u8 gMessageIconSpaces[4] = {0xe3, 0x80, 0x80, 0};
 
-void TextPrinter::func_02007794() {
-    s32 v4;
-    s32 v7;
-    s32 v6;
-    s32 v5;
+void TextPrinter::InsertNpcNameText() {
+    s32 messageIndex;
 
     mText++;
-    v4 = func_02007af4(*mText & 0xf);
+    messageIndex = GetInsertId(*mText & 0xf);
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) data_020aa770.func_0200918c(0x100010b, v4);
-    mIsInserting = 1;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010b, messageIndex);
+    mIsInserting = TRUE;
 }
 
-void func_020077f4(struct TextPrinter *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7) {
-    s32 v1;
-    NNSG2dFont *v2;
-    SplitCharFunc *v3;
-    s32 v4;
+void PrintVerticalText(struct TextPrinter *printer, struct Unk0200747cB *textCanvas, s32 height, s32 left, s32 top,
+                       s32 color, u8 *text, s32 centered) {
+    s32 charSpacing;
+    NNSG2dFont *font;
+    SplitCharFunc *splitChar;
+    s32 code;
 
-    v1 = a1->mUnk_08;
-    a0->mColor = a5;
-    a0->mText = a6;
-    a0->mLineHeight = a1->mUnk_0c + a1->mUnk_04->mPRes->mLinefeed;
-    a0->mStartX = a3;
-    a0->mStartY = a4;
-    v2 = a1->mUnk_04;
-    v3 = v2->mCbCharSpliter;
-    a0->mPenX = a0->mStartX;
-    a0->mPenY = a0->mStartY;
+    charSpacing = textCanvas->mUnk_08;
+    printer->mColor = color;
+    printer->mText = text;
+    printer->mLineHeight = textCanvas->mUnk_0c + textCanvas->mUnk_04->mPRes->mLinefeed;
+    printer->mStartX = left;
+    printer->mStartY = top;
+    font = textCanvas->mUnk_04;
+    splitChar = font->mCbCharSpliter;
+    printer->mPenX = printer->mStartX;
+    printer->mPenY = printer->mStartY;
     while (TRUE) {
-        v4 = v3(a0);
-        if (v4 == 0) {
+        code = splitChar(printer);
+        if (code == 0) {
             break;
         }
-        if (v4 == 0x5b) {
-            if (v3(a0) == 0x45) {
-                a0->func_020078c8();
+        if (code == '[') {
+            if (splitChar(printer) == 'E') {
+                printer->BreakColumn();
             }
         } else {
             {
-                s32 x = a0->mPenY + NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v2, a0->mPenX, a0->mPenY, a0->mColor, v4);
-                x += v1;
-                a0->mPenY = x;
+                s32 nextY = printer->mPenY + NNS_G2dCharCanvasDrawChar(textCanvas->mUnk_00, font, printer->mPenX,
+                                                                       printer->mPenY, printer->mColor, code);
+                nextY += charSpacing;
+                printer->mPenY = nextY;
             }
         }
     }
 }
 
-void TextPrinter::func_020078c8() {
+void TextPrinter::BreakColumn() {
     mPenY = mStartY;
     mPenX = mPenX - mLineHeight;
     mText = mText + 1;
 }
 
-void TextPrinter::func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, const s8 *a5, s32 a6, s32 a7) {
-    u8 b0[8];
+void TextPrinter::PrintChar(struct Unk0200747cB *textCanvas, s32 left, s32 top, s32 color, const s8 *text,
+                            s32 charIndex, s32 centered) {
+    u8 charBytes[8];
     s32 i;
-    const s8 *v7;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 c;
-    NNSG2dFont *v5;
-    s32 n;
-    s32 (*v6)(const void **);
+    const s8 *start;
+    s32 textWidth;
+    s32 length;
+    s32 j;
+    s32 code;
+    NNSG2dFont *font;
+    s32 charCount;
+    s32 (*splitChar)(const void **);
 
     for (i = 0; i < 8; i++) {
-        b0[i] = 0;
+        charBytes[i] = 0;
     }
-    n = 0;
-    v5 = a1->mUnk_04;
-    v6 = (s32(*)(const void **)) v5->mCbCharSpliter;
+    charCount = 0;
+    font = textCanvas->mUnk_04;
+    splitChar = (s32(*)(const void **)) font->mCbCharSpliter;
     for (;;) {
-        v7 = a5;
-        if (v6((const void **) &a5) == 0) {
+        start = text;
+        if (splitChar((const void **) &text) == 0) {
             break;
         }
-        if (a6 == n) {
-            v3 = a5 - v7;
-            for (v4 = 0; v4 < v3; v4++) {
-                b0[v4] = v7[v4];
+        if (charIndex == charCount) {
+            length = text - start;
+            for (j = 0; j < length; j++) {
+                charBytes[j] = start[j];
             }
-            b0[v3] = 0;
+            charBytes[length] = 0;
             break;
         }
-        n++;
+        charCount++;
     }
-    mColor = a4;
-    if (a7 != 0) {
-        v2 = NNSi_G2dFontGetStringWidth(a1->mUnk_04, a1->mUnk_08, b0, 0);
-        a2 -= v2 / 2 + v2 % 2;
+    mColor = color;
+    if (centered != 0) {
+        textWidth = NNSi_G2dFontGetStringWidth(textCanvas->mUnk_04, textCanvas->mUnk_08, charBytes, NULL);
+        left -= textWidth / 2 + textWidth % 2;
     }
-    mText = b0;
-    mStartX = a2;
-    mStartY = a3;
+    mText = charBytes;
+    mStartX = left;
+    mStartY = top;
     while (TRUE) {
-        c = v6((const void **) this);
-        if (c == 0) {
+        code = splitChar((const void **) this);
+        if (code == 0) {
             return;
         }
-        NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v5, mStartX, mStartY, mColor, c);
+        NNS_G2dCharCanvasDrawChar(textCanvas->mUnk_00, font, mStartX, mStartY, mColor, code);
     }
 }
 
-u8 *TextPrinter::func_02007a30(struct Unk0200747cB *a1, const s8 *str, s32 target) {
+u8 *TextPrinter::GetChar(struct Unk0200747cB *textCanvas, const s8 *text, s32 charIndex) {
     u8 buf[8];
     s32 i;
     s32 len;
     s32 j;
     const s8 *start;
-    s32 n;
-    SplitCharFunc *cb;
+    s32 charCount;
+    SplitCharFunc *splitChar;
 
     for (i = 0; i < 8; i++) {
         buf[i] = 0;
     }
-    n = 0;
-    cb = a1->mUnk_04->mCbCharSpliter;
+    charCount = 0;
+    splitChar = textCanvas->mUnk_04->mCbCharSpliter;
     for (;;) {
-        start = str;
-        if (!cb(&str)) {
+        start = text;
+        if (!splitChar(&text)) {
             break;
         }
-        if (target == n) {
-            len = str - start;
+        if (charIndex == charCount) {
+            len = text - start;
             for (j = 0; j < len; j++) {
                 buf[j] = start[j];
             }
             buf[len] = 0;
             return buf;
         }
-        n++;
+        charCount++;
     }
-    return 0;
+    return NULL;
 }
 
-void TextPrinter::func_02007ae8(s32 a1, s32 a2) {
-    mInsertIds[a1] = a2;
+void TextPrinter::SetInsertId(s32 slot, s32 insertId) {
+    mInsertIds[slot] = insertId;
 }
 
-s32 TextPrinter::func_02007af4(s32 a1) {
-    return mInsertIds[a1];
+s32 TextPrinter::GetInsertId(s32 slot) {
+    return mInsertIds[slot];
 }
 
-Unk02007b08::Unk02007b08() {}
+MessagePrinter::MessagePrinter() {}
 
-Unk02007b08::~Unk02007b08() {}
+MessagePrinter::~MessagePrinter() {}
 
-void Unk02007b08::func_02007b08(struct TextBox *a1, s32 a2, s32 a3) {
-    mUnk_00 = a1;
-    mUnk_04 = a1;
-    mUnk_08 = &mUnk_00->mTextCanvas;
-    mUnk_0c = mUnk_00->mWidth << 3;
-    mUnk_10 = a2;
-    mUnk_18 = a3;
-    mUnk_74 = 0;
-    mUnk_98 = 0;
-    mUnk_9c = 0;
-    mUnk_bc = 2;
-    func_020089e4();
-    func_02008a08();
-    func_02008a34();
-    func_02008a58();
-    func_02008a6c(4);
-    mUnk_c8 = 0;
-    mUnk_cc = 0;
-    mUnk_d0 = 0;
-    mUnk_d4 = 0;
-    mUnk_dc = 0;
-    mUnk_7c = 0;
+void MessagePrinter::Init(struct TextBox *box, s32 oamCount, s32 clearColor) {
+    mBox = box;
+    mCanvasBox = box;
+    mTextCanvas = &mBox->mTextCanvas;
+    mWidth = mBox->mWidth << 3;
+    mOamCount = oamCount;
+    mClearColor = clearColor;
+    mText = NULL;
+    mLineHeight = 0;
+    mState = MESSAGE_STATE_STOPPED;
+    mDefaultCharInterval = 2;
+    UnforceCharInterval();
+    ClearAutoAdvance();
+    ClearAutoClose();
+    ResetCharInterval();
+    SetColor(4);
+    mStartX = 0;
+    mStartY = 0;
+    mPenX = 0;
+    mPenY = 0;
+    mScrollFrames = 0;
+    mIsInserting = FALSE;
 }
 
-void Unk02007b08::func_02007b9c(struct CG2DCell *a1, struct Unk020031ac *a2) {
-    mUnk_1c = a1;
-    mUnk_20 = a2;
+void MessagePrinter::SetIcons(struct CG2DCell *cells, struct Unk020031ac *positions) {
+    mIconCells = cells;
+    mIconPositions = positions;
 }
 
-void Unk02007b08::func_02007ba8(s32 a1, s32 a2, s32 a3, void *a4) {
-    struct Unk0200747cB *v1;
+void MessagePrinter::StartMessageText(s32 left, s32 top, s32 color, void *text) {
+    struct Unk0200747cB *textCanvas;
 
-    if (mUnk_9c != 0) {
-        func_02007c28();
+    if (mState != MESSAGE_STATE_STOPPED) {
+        StopMessageText();
     }
-    mUnk_74 = (u8 *) a4;
-    v1 = mUnk_08;
-    mUnk_98 = v1->mUnk_0c + v1->mUnk_04->mPRes->mLinefeed - 2;
-    mUnk_9c = 1;
-    mUnk_c8 = a1;
-    mUnk_cc = a2;
-    mUnk_d0 = mUnk_c8;
-    mUnk_d4 = mUnk_cc;
-    mUnk_d8 = a3;
-    func_02008998(mUnk_18);
+    mText = (u8 *) text;
+    textCanvas = mTextCanvas;
+    mLineHeight = textCanvas->mUnk_0c + textCanvas->mUnk_04->mPRes->mLinefeed - 2;
+    mState = MESSAGE_STATE_TYPING;
+    mStartX = left;
+    mStartY = top;
+    mPenX = mStartX;
+    mPenY = mStartY;
+    mColor = color;
+    ClearBoxAndIcons(mClearColor);
 }
 
-void Unk02007b08::func_02007c28() {
-    mUnk_9c = 0;
-    func_020089e4();
-    func_02008a08();
-    func_02008a34();
-    func_02008a58();
-    func_02008a6c(4);
+void MessagePrinter::StopMessageText() {
+    mState = MESSAGE_STATE_STOPPED;
+    UnforceCharInterval();
+    ClearAutoAdvance();
+    ClearAutoClose();
+    ResetCharInterval();
+    SetColor(4);
 }
 
-s32 Unk02007b08::func_02007c64() {
-    s32 v1;
-    s32 v2;
+s32 MessagePrinter::UpdateMessage() {
+    s32 oldState;
+    s32 state;
     s32 v3;
-    s32 v4;
-    struct Unk020031ac *v6;
-    u32 v7;
-    s32(*v8)[4];
-    u8 *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct TextBox *v13;
-    s32 v14;
-    struct Unk0200747cB *v15;
-    SplitCharFunc *v17;
-    NNSG2dFont *v16;
-    s32 v18;
-    s32 v20;
-    s32 v21;
+    s32 i;
+    struct Unk020031ac *position;
+    u32 y;
+    s32(*sizes)[4];
+    u8 *chars;
+    s32 oamIndex;
+    s32 size;
+    s32 prevIndex;
+    struct TextBox *canvasBox;
+    s32 frames;
+    struct Unk0200747cB *textCanvas;
+    SplitCharFunc *splitChar;
+    NNSG2dFont *font;
+    s32 code;
+    s32 nextX;
+    s32 typingState;
     BOOL again;
 
-    v1 = mUnk_9c;
-    if (v1 == 0) {
-        return v1;
+    oldState = mState;
+    if (oldState == MESSAGE_STATE_STOPPED) {
+        return oldState;
     }
-    func_02008a74();
-    v2 = mUnk_9c;
-    switch (v2) {
-        case 0:
-        case 3:
-        case 5:
-        case 6:
-        case 7:
-            return v2;
-        case 4:
-        case 8:
-            v3 = mUnk_dc + 1;
-            mUnk_dc = v3;
+    UpdateInputAndWait();
+    state = mState;
+    switch (state) {
+        case MESSAGE_STATE_STOPPED:
+        case MESSAGE_STATE_WAIT_LINE:
+        case MESSAGE_STATE_END:
+        case MESSAGE_STATE_CHOICE:
+        case MESSAGE_STATE_WAIT_PAGE:
+            return state;
+        case MESSAGE_STATE_SCROLL_LINE:
+        case MESSAGE_STATE_SCROLL_PAGE:
+            v3 = mScrollFrames + 1;
+            mScrollFrames = v3;
             if (v3 < 3) {
-                for (v4 = 0; v4 < 4; v4++) {
-                    if (mUnk_1c[v4].mUnk_04 != 0) {
-                        v7 = mUnk_20[v4].mUnk_04;
-                        if (v7 == mUnk_cc + mUnk_00->mY << 0xc) {
-                            mUnk_1c[v4].func_0200b8f8();
+                for (i = 0; i < 4; i++) {
+                    if (mIconCells[i].mUnk_04 != 0) {
+                        y = mIconPositions[i].mUnk_04;
+                        if (y == mStartY + mBox->mY << 0xc) {
+                            mIconCells[i].func_0200b8f8();
                         } else {
-                            v7 = (s32) v7 - 0x8000;
-                            v3 = mUnk_20[v4].mUnk_00;
-                            v6 = &mUnk_20[v4];
-                            v6->mUnk_00 = v3;
-                            v6->mUnk_04 = v7;
+                            y = (s32) y - 0x8000;
+                            v3 = mIconPositions[i].mUnk_00;
+                            position = &mIconPositions[i];
+                            position->mUnk_00 = v3;
+                            position->mUnk_04 = y;
                         }
                     }
                 }
-                s32 sp8[12] = {32, 128, 512, 2048, 64, 128, 256, 1024, 64, 128, 256, 1024};
-                v8 = (s32(*)[4]) sp8;
-                v9 = mUnk_04->mCharCanvas.mCharBase;
-                v10 = 0;
-                if (mUnk_10 > 0) {
+                s32 objSizes[12] = {32, 128, 512, 2048, 64, 128, 256, 1024, 64, 128, 256, 1024};
+                sizes = (s32(*)[4]) objSizes;
+                chars = mCanvasBox->mCharCanvas.mCharBase;
+                oamIndex = 0;
+                if (mOamCount > 0) {
                     do {
-                        v11 = v8[mUnk_24[v10]][mUnk_4c[v10]];
-                        MIi_CpuCopyFast(v9 + v11, v9, v11 + (v11 << 1));
-                        v12 = v10;
-                        v10++;
-                        v9 += v8[mUnk_24[v12]][mUnk_4c[v12]] << 2;
-                    } while (v10 < mUnk_10);
+                        size = sizes[mOamShapes[oamIndex]][mOamSizes[oamIndex]];
+                        MIi_CpuCopyFast(chars + size, chars, size + (size << 1));
+                        prevIndex = oamIndex;
+                        oamIndex++;
+                        chars += sizes[mOamShapes[prevIndex]][mOamSizes[prevIndex]] << 2;
+                    } while (oamIndex < mOamCount);
                 }
-                v13 = mUnk_04;
-                v13->mCharCanvas.mVtable->mPClearArea(&v13->mCharCanvas, mUnk_18, 0, 0x18, mUnk_0c, 8);
-                return mUnk_9c;
+                canvasBox = mCanvasBox;
+                canvasBox->mCharCanvas.mVtable->mPClearArea(&canvasBox->mCharCanvas, mClearColor, 0, 0x18, mWidth, 8);
+                return mState;
             }
-            if (mUnk_9c == 4) {
-                mUnk_9c = 2;
-                mUnk_dc = 0;
+            if (mState == MESSAGE_STATE_SCROLL_LINE) {
+                mState = MESSAGE_STATE_TYPING_AFTER_SCROLL;
+                mScrollFrames = 0;
             } else {
-                mUnk_9c = 4;
-                mUnk_dc = 0;
-                return mUnk_9c;
+                mState = MESSAGE_STATE_SCROLL_LINE;
+                mScrollFrames = 0;
+                return mState;
             }
             break;
     }
-    v14 = mUnk_c4 + 1;
-    mUnk_c4 = v14;
-    if (v14 < mUnk_c0) {
-        return mUnk_9c;
+    frames = mIntervalFrames + 1;
+    mIntervalFrames = frames;
+    if (frames < mCharInterval) {
+        return mState;
     }
-    mUnk_c4 = 0;
-    v15 = mUnk_08;
-    v16 = v15->mUnk_04;
-    v17 = v16->mCbCharSpliter;
-    mUnk_98 = v15->mUnk_0c + v16->mPRes->mLinefeed - 2;
+    mIntervalFrames = 0;
+    textCanvas = mTextCanvas;
+    font = textCanvas->mUnk_04;
+    splitChar = font->mCbCharSpliter;
+    mLineHeight = textCanvas->mUnk_0c + font->mPRes->mLinefeed - 2;
     while (TRUE) {
-        v18 = v17(&mUnk_74);
-        switch (v18) {
-            case 0x5b:
-                again = func_02007f78(v17(&mUnk_74));
+        code = splitChar(&mText);
+        switch (code) {
+            case '[':
+                again = ProcessMessageTag(splitChar(&mText));
                 goto check;
             default:
-                v20 = mUnk_d0 + NNS_G2dCharCanvasDrawChar(mUnk_08->mUnk_00, v16, mUnk_d0, mUnk_d4, mUnk_d8, v18);
-                mUnk_d0 = v20;
-                mUnk_d0 = v20 + mUnk_08->mUnk_08;
+                nextX = mPenX + NNS_G2dCharCanvasDrawChar(mTextCanvas->mUnk_00, font, mPenX, mPenY, mColor, code);
+                mPenX = nextX;
+                mPenX = nextX + mTextCanvas->mUnk_08;
                 goto next;
             case 0:
-            case 0xa:
-                if (mUnk_7c != 0) {
-                    mUnk_7c = 0;
-                    mUnk_74 = mUnk_78;
+            case '\n':
+                if (mIsInserting != FALSE) {
+                    mIsInserting = FALSE;
+                    mText = mReturnText;
                 } else {
-                    mUnk_9c = 5;
-                    if (mUnk_b0 == 1) {
-                        mUnk_b8 = mUnk_b4;
+                    mState = MESSAGE_STATE_END;
+                    if (mIsAutoClose == TRUE) {
+                        mAutoCloseTimer = mAutoCloseDelay;
                     }
                 }
                 goto next;
@@ -337,189 +337,190 @@ s32 Unk02007b08::func_02007c64() {
             continue;
         }
     next:
-        if (mUnk_c0 == 0 && ((v21 = mUnk_9c) == 1 || v21 == 2)) {
+        if (mCharInterval == 0 &&
+            ((typingState = mState) == MESSAGE_STATE_TYPING || typingState == MESSAGE_STATE_TYPING_AFTER_SCROLL)) {
             continue;
         }
         break;
     }
-    return mUnk_9c;
+    return mState;
 }
 
-s32 Unk02007b08::func_02007f78(s32 a1) {
-    switch (a1) {
-        case 0x45:
-            return func_0200810c();
-        case 0x52:
-            return func_02008174();
-        case 0x51:
-            return func_020081b8();
-        case 0x43:
-            return func_020081c8();
-        case 0x57:
-            return func_02008230();
-        case 0x44:
-            return func_0200827c();
-        case 0x4f:
-            return func_020082a8();
-        case 0x4d:
-            return func_02008368();
-        case 0x50:
-            return func_020083a8();
-        case 0x4e:
-            return func_0200840c();
-        case 0x46:
-            return func_02008470();
-        case 0x54:
-            return func_020084d4();
-        case 0x5a:
-            return func_02008538();
-        case 0x58:
-            return func_0200859c();
-        case 0x4b:
-            return func_02008600();
-        case 0x70:
-            return func_02008668();
-        case 0x6e:
-            return func_020086f0();
-        case 0x66:
-            return func_02008778();
-        case 0x74:
-            return func_02008800();
-        case 0x7a:
-            return func_02008888();
-        case 0x78:
-            return func_02008910();
+s32 MessagePrinter::ProcessMessageTag(s32 tag) {
+    switch (tag) {
+        case 'E':
+            return BreakLine();
+        case 'R':
+            return BreakPage();
+        case 'Q':
+            return RequestChoice();
+        case 'C':
+            return ReadColorTag();
+        case 'W':
+            return ReadIntervalTag();
+        case 'D':
+            return ReadResetIntervalTag();
+        case 'O':
+            return InsertIcon();
+        case 'M':
+            return InsertPlayerName();
+        case 'P':
+            return InsertPokemonName();
+        case 'N':
+            return InsertNpcName();
+        case 'F':
+            return InsertTagF();
+        case 'T':
+            return InsertTagT();
+        case 'Z':
+            return InsertTagZ();
+        case 'X':
+            return InsertTagX();
+        case 'K':
+            return InsertNumber();
+        case 'p':
+            return InsertPokemonNameByIndex();
+        case 'n':
+            return InsertNpcNameByIndex();
+        case 'f':
+            return InsertTagFByIndex();
+        case 't':
+            return InsertTagTByIndex();
+        case 'z':
+            return InsertTagZByIndex();
+        case 'x':
+            return InsertTagXByIndex();
         default:
-            return 1;
+            return TRUE;
     }
 }
 
-s32 Unk02007b08::func_0200810c() {
-    if (mUnk_d4 == mUnk_cc) {
-        mUnk_d0 = mUnk_c8;
-        mUnk_d4 = mUnk_d4 + mUnk_98;
+s32 MessagePrinter::BreakLine() {
+    if (mPenY == mStartY) {
+        mPenX = mStartX;
+        mPenY = mPenY + mLineHeight;
     } else {
-        mUnk_d0 = mUnk_c8;
-        mUnk_dc = 0;
-        mUnk_9c = 3;
-        if (mUnk_a4 == 1) {
-            mUnk_ac = mUnk_a8;
+        mPenX = mStartX;
+        mScrollFrames = 0;
+        mState = MESSAGE_STATE_WAIT_LINE;
+        if (mIsAutoAdvance == TRUE) {
+            mAutoAdvanceTimer = mAutoAdvanceDelay;
         }
     }
-    mUnk_74++;
-    return 0;
+    mText++;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_02008174() {
-    mUnk_d0 = mUnk_c8;
-    mUnk_d4 = mUnk_cc;
-    mUnk_dc = 0;
-    mUnk_9c = 7;
-    if (mUnk_a4 == 1) {
-        mUnk_ac = mUnk_a8;
+s32 MessagePrinter::BreakPage() {
+    mPenX = mStartX;
+    mPenY = mStartY;
+    mScrollFrames = 0;
+    mState = MESSAGE_STATE_WAIT_PAGE;
+    if (mIsAutoAdvance == TRUE) {
+        mAutoAdvanceTimer = mAutoAdvanceDelay;
     }
-    mUnk_74++;
-    return 0;
+    mText++;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_020081b8() {
-    mUnk_9c = 6;
-    return 0;
+s32 MessagePrinter::RequestChoice() {
+    mState = MESSAGE_STATE_CHOICE;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_020081c8() {
-    mUnk_74++;
-    s32 b0[6] = {1, 1, 4, 7, 10, 13};
-    mUnk_d8 = b0[*mUnk_74 & 0xf];
-    mUnk_74++;
-    mUnk_74++;
-    return 1;
+s32 MessagePrinter::ReadColorTag() {
+    mText++;
+    s32 colors[6] = {1, 1, 4, 7, 10, 13};
+    mColor = colors[*mText & 0xf];
+    mText++;
+    mText++;
+    return TRUE;
 }
 
-s32 Unk02007b08::func_02008230() {
-    u8 *hi, *lo;
-    s32 v;
-    mUnk_74++;
-    hi = mUnk_74;
-    mUnk_74++;
-    lo = mUnk_74;
-    v = (*hi & 0xf) * 0xa + (*lo++ & 0xf);
-    mUnk_74 = lo;
-    mUnk_74++;
-    func_02008a48(v);
-    func_020089d8();
-    return 1;
+s32 MessagePrinter::ReadIntervalTag() {
+    u8 *tensText, *onesText;
+    s32 interval;
+    mText++;
+    tensText = mText;
+    mText++;
+    onesText = mText;
+    interval = (*tensText & 0xf) * 0xa + (*onesText++ & 0xf);
+    mText = onesText;
+    mText++;
+    SetCharInterval(interval);
+    ForceCharInterval();
+    return TRUE;
 }
 
-s32 Unk02007b08::func_0200827c() {
-    func_02008a58();
-    func_020089e4();
-    mUnk_74++;
-    mUnk_74++;
-    return 1;
+s32 MessagePrinter::ReadResetIntervalTag() {
+    ResetCharInterval();
+    UnforceCharInterval();
+    mText++;
+    mText++;
+    return TRUE;
 }
 
-extern const u8 data_02096b60[];
+extern const u8 gMessageIconSpaces[];
 
-static inline void func_020082a8_inline(struct Unk020031ac *pos, s32 i, s32 x, s32 y) {
+static inline void InsertIcon_inline(struct Unk020031ac *pos, s32 i, s32 x, s32 y) {
     pos[i].mUnk_00 = x;
     pos[i].mUnk_04 = y;
 }
 
-s32 Unk02007b08::func_020082a8() {
-    s32 v;
+s32 MessagePrinter::InsertIcon() {
+    s32 iconNumber;
     s32 i;
 
-    mUnk_74++;
-    v = (*mUnk_74 & 0xf) * 0xa;
-    mUnk_74++;
-    v += *mUnk_74 & 0xf;
-    mUnk_74++;
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_02096b60;
-    mUnk_7c = 1;
+    mText++;
+    iconNumber = (*mText & 0xf) * 0xa;
+    mText++;
+    iconNumber += *mText & 0xf;
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) gMessageIconSpaces;
+    mIsInserting = TRUE;
     for (i = 0; i < 4; i++) {
-        if (mUnk_1c[i].mUnk_04 == 0) {
-            func_020082a8_inline(mUnk_20, i, (mUnk_d0 + 5) << 0xc, (mUnk_d4 + mUnk_00->mY) << 0xc);
-            mUnk_1c[i].func_0200b874(v + 7);
+        if (mIconCells[i].mUnk_04 == 0) {
+            InsertIcon_inline(mIconPositions, i, (mPenX + 5) << 0xc, (mPenY + mBox->mY) << 0xc);
+            mIconCells[i].func_0200b874(iconNumber + 7);
             break;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_02008368() {
-    mUnk_74++;
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) func_0205c3a4_inline7()->mUnk_04;
-    mUnk_7c = 1;
-    return 0;
+s32 MessagePrinter::InsertPlayerName() {
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) func_0205c3a4_inline7()->mUnk_04;
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_020083a8() {
-    s32 v4;
+s32 MessagePrinter::InsertPokemonName() {
+    s32 messageIndex;
 
-    mUnk_74++;
-    v4 = func_02008c90(*mUnk_74 & 0xf);
-    mUnk_74++;
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x100010c, v4);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    messageIndex = GetMessageParam(*mText & 0xf);
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010c, messageIndex);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_0200840c() {
-    s32 v4;
+s32 MessagePrinter::InsertNpcName() {
+    s32 messageIndex;
 
-    mUnk_74++;
-    v4 = func_02008c90(*mUnk_74 & 0xf);
-    mUnk_74++;
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x100010b, v4);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    messageIndex = GetMessageParam(*mText & 0xf);
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010b, messageIndex);
+    mIsInserting = TRUE;
+    return FALSE;
 }

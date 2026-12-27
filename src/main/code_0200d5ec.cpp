@@ -125,12 +125,12 @@ void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     func_0205bcd4();
     func_0205eb50();
     data_020b617c.func_02021770();
-    data_020aa750.func_02008f54(3);
-    data_020aa750.func_02008f9c(0, 0x1000115);
-    data_020aa750.func_02008f9c(1, 0x1000113);
-    data_020aa750.func_02008f9c(2, 0x1000114);
-    data_020aa714.func_02008dd8(0, 0x1000116);
-    data_020aa714.func_02008dd8(1, 0x1000117);
+    gFonts.InitFonts(3);
+    gFonts.LoadFont(0, 0x1000115);
+    gFonts.LoadFont(1, 0x1000113);
+    gFonts.LoadFont(2, 0x1000114);
+    gPaletteFiles.LoadPaletteFile(0, 0x1000116);
+    gPaletteFiles.LoadPaletteFile(1, 0x1000117);
     data_020aa770.func_02009080();
     data_020bd2ac.func_0204efcc(-1);
     func_020227d8()->func_02022848();

@@ -116,8 +116,8 @@ void CBGText::SetupBg(s32 bgNumber, s32 screenBase, s32 charBase) {
             GXS_SetVisiblePlane(planes7 | 8);
             break;
     }
-    chars = func_02006b38(mBg);
-    screen = func_02006bac(mBg);
+    chars = GetBgCharPtr(mBg);
+    screen = GetBgScrPtr(mBg);
     MIi_CpuClearFast(0, chars, 0x20);
     MIi_CpuClearFast(0, screen, 0x800);
 }
@@ -152,19 +152,19 @@ void CBGText::InitBox(s32 index, s32 width, s32 height, s32 x, s32 y, s32 charNo
     if (index >= mBoxCount) {
         return;
     }
-    __typeof__(data_020aa750) *fonts = &data_020aa750;
-    if (fonts->func_02009008(fontId) < 2) {
+    __typeof__(gFonts) *fonts = &gFonts;
+    if (fonts->FindFontIndex(fontId) < 2) {
         mBoxes[index].mVertical = FALSE;
     } else {
         mBoxes[index].mVertical = TRUE;
     }
-    u8 *chars = (u8 *) func_02006b38(mBg);
+    u8 *chars = (u8 *) GetBgCharPtr(mBg);
     InitBox_inline0(&mBoxes[index], width, height);
     InitBox_inline1(&mBoxes[index], x, y);
     NNS_G2dCharCanvasInitForBG(&mBoxes[index], chars + (charNo << 5), mBoxes[index].mWidth, mBoxes[index].mHeight, 4);
-    InitBox_inline2(&mBoxes[index], fonts->func_02008fb8(fontId), charSpacing, lineSpacing);
+    InitBox_inline2(&mBoxes[index], fonts->FindFont(fontId), charSpacing, lineSpacing);
     struct TextBox *box = &mBoxes[index];
-    NNS_G2dMapScrToCharText(func_02006bac(mBg), box->mWidth, box->mHeight, box->mX, box->mY, 0x20, charNo, palette);
+    NNS_G2dMapScrToCharText(GetBgScrPtr(mBg), box->mWidth, box->mHeight, box->mX, box->mY, 0x20, charNo, palette);
     ClearBox(index, color);
 }
 
@@ -176,25 +176,25 @@ void CBGText::PrintText(s32 index, s32 left, s32 top, s32 color, const void *tex
     }
     box = &mBoxes[index];
     if (box->mVertical == FALSE) {
-        func_0200747c(&mPrinter, &box->mTextCanvas, box->mWidth << 3, left, top, color, (u8 *) text, centered);
+        PrintHorizontalText(&mPrinter, &box->mTextCanvas, box->mWidth << 3, left, top, color, (u8 *) text, centered);
         return;
     }
-    func_020077f4(&mPrinter, &box->mTextCanvas, box->mHeight << 3, left, top, color, (u8 *) text, centered);
+    PrintVerticalText(&mPrinter, &box->mTextCanvas, box->mHeight << 3, left, top, color, (u8 *) text, centered);
 }
 
 void CBGText::PrintChar(s32 index, s32 left, s32 top, s32 color, const void *text, s32 charIndex, s32 centered) {
     if (index >= mBoxCount) {
         return;
     }
-    mPrinter.func_020078f0(&mBoxes[index].mTextCanvas, left, top, color, (const s8 *) text, charIndex, centered);
+    mPrinter.PrintChar(&mBoxes[index].mTextCanvas, left, top, color, (const s8 *) text, charIndex, centered);
 }
 
 u8 *CBGText::GetChar(s32 index, const void *text, s32 charIndex) {
-    return mPrinter.func_02007a30(&mBoxes[index].mTextCanvas, (const s8 *) text, charIndex);
+    return mPrinter.GetChar(&mBoxes[index].mTextCanvas, (const s8 *) text, charIndex);
 }
 
 s32 CBGText::GetStringWidth(s32 fontId, void *text) {
-    return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(fontId), 0, (u8 *) text, NULL);
+    return NNSi_G2dFontGetStringWidth(gFonts.FindFont(fontId), 0, (u8 *) text, NULL);
 }
 
 void CBGText::ClearBox(s32 index, s32 color) {

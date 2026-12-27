@@ -79,34 +79,34 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     s32 j;
 
     v2 = func_020aa2d4_inline()->mIsAsync;
-    data_020aa714.func_02008e30(1, 0, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(1, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(1, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(1, 0, 0xf, 0x1000116);
     gBinaryFileLoadManage->SetAsync(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
     v1 = &a0->mUnk_50;
     v1->InitBoxes(3);
-    func_02006de4(&a0->mUnk_50, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
-    func_02006de4(&a0->mUnk_50, 1, 0, -0xf8fffd00, 0x1e, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
-    func_02006de4(&a0->mUnk_50, 2, 0, -0xf8fffd00, 0xf, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
+    InitObjTextBox(&a0->mUnk_50, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
+    InitObjTextBox(&a0->mUnk_50, 1, 0, -0xf8fffd00, 0x1e, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
+    InitObjTextBox(&a0->mUnk_50, 2, 0, -0xf8fffd00, 0xf, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
     v4 = 0;
     a0->mUnk_3d8 = a2;
     v5 = 0;
     for (i = 0; i < 3; i++) {
-        if (v4 < a0->mUnk_50.mUnk_0c[i].mUnk_0c) {
-            v4 = a0->mUnk_50.mUnk_0c[i].mUnk_0c;
+        if (v4 < a0->mUnk_50.mObjBoxes[i].mOamCount) {
+            v4 = a0->mUnk_50.mObjBoxes[i].mOamCount;
         }
-        if (v5 < func_0201c65c_area(&a0->mUnk_50.mUnk_08[i])) {
-            v5 = func_0201c65c_area(&a0->mUnk_50.mUnk_08[i]);
+        if (v5 < func_0201c65c_area(&a0->mUnk_50.mBoxes[i])) {
+            v5 = func_0201c65c_area(&a0->mUnk_50.mBoxes[i]);
         }
-        for (j = 0; j < a0->mUnk_50.mUnk_0c[i].mUnk_0c; j++) {
-            a0->mUnk_98[i].mUnk_24[j] = a0->mUnk_50.mUnk_0c[i].mUnk_00[j].mUnk_00_14;
-            a0->mUnk_98[i].mUnk_4c[j] = a0->mUnk_50.mUnk_0c[i].mUnk_00[j].mUnk_00_30;
+        for (j = 0; j < a0->mUnk_50.mObjBoxes[i].mOamCount; j++) {
+            a0->mUnk_98[i].mOamShapes[j] = a0->mUnk_50.mObjBoxes[i].mOamEntries[j].mUnk_00_14;
+            a0->mUnk_98[i].mOamSizes[j] = a0->mUnk_50.mObjBoxes[i].mOamEntries[j].mUnk_00_30;
         }
-        a0->mUnk_98[i].func_02007b08(&a0->mUnk_50.mUnk_08[i], a0->mUnk_50.mUnk_0c[i].mUnk_0c,
-                                     a0->mUnk_50.mUnk_0c[i].mUnk_18);
+        a0->mUnk_98[i].Init(&a0->mUnk_50.mBoxes[i], a0->mUnk_50.mObjBoxes[i].mOamCount,
+                            a0->mUnk_50.mObjBoxes[i].mClearColor);
     }
     v1 = &a0->mUnk_00;
     v1->InitBoxes(1);
-    func_02006de4(&a0->mUnk_00, 0, 0, (v4 << 3) + 0x7000300, 9, 2, 8, 0xc0, v5 + 0x300, -1, 0, 0xe, 0x1000115, 0, 0);
+    InitObjTextBox(&a0->mUnk_00, 0, 0, (v4 << 3) + 0x7000300, 9, 2, 8, 0xc0, v5 + 0x300, -1, 0, 0xe, 0x1000115, 0, 0);
     a0->mUnk_3d4 = 0;
     a0->WindowInit();
     func_0201e4ec(&a0->mUnk_8bc);
@@ -192,8 +192,8 @@ void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     const char *v5;
     s32 v6;
 
-    a0->mUnk_3d0 = 0;
-    a0->mUnk_3cc = 0;
+    a0->mUnk_3d0 = MESSAGE_STATE_STOPPED;
+    a0->mUnk_3cc = MESSAGE_STATE_STOPPED;
     a0->mUnk_3d4 = 1;
     a0->mUnk_3b0 = a3;
     a0->mUnk_3b4 = a4;
@@ -222,27 +222,27 @@ void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     }
     v3 = data_020aa770.func_0200918c(a1, a2);
     struct Unk0201ccccZ spc = {4, 4, 4, 156, 172, 156};
-    a0->mUnk_50.func_02007228(a0->mUnk_3b0, 8, spc.mUnk_00[a0->mUnk_3b4][a0->mUnk_3b0]);
+    a0->mUnk_50.SetBoxPosition(a0->mUnk_3b0, 8, spc.mUnk_00[a0->mUnk_3b4][a0->mUnk_3b0]);
     if (a0->mUnk_3c4 == 1) {
         v1 = &a0->mUnk_00;
         v1->ClearBox(0, 0);
-        a0->mUnk_00.func_02007228(0, 8, 0x8a);
+        a0->mUnk_00.SetBoxPosition(0, 8, 0x8a);
         v5 = data_020aa770.func_0200918c(a0->mUnk_48, a0->mUnk_4c);
         v1->PrintText(0, 0x24, 0, 1, v5, 1);
     } else {
-        a0->mUnk_00.func_02007228(0, 8, 0xc0);
+        a0->mUnk_00.SetBoxPosition(0, 8, 0xc0);
     }
-    a0->mUnk_98[a0->mUnk_3b0].func_02007ba8(2, 0, 1, (void *) v3);
+    a0->mUnk_98[a0->mUnk_3b0].StartMessageText(2, 0, 1, (void *) v3);
     v6 = a0->mUnk_3b0;
     if (v6 == 2) {
-        a0->mUnk_50.func_0200724c(v6, 1);
+        a0->mUnk_50.SetBoxDoubleSize(v6, TRUE);
     }
     a0->func_0201dad8();
     a0->mUnk_3c4 = 0;
 }
 
 s32 UnkStruct_0201c520::func_0201ceac() {
-    return mUnk_98[mUnk_3b0].func_02008b64();
+    return mUnk_98[mUnk_3b0].IsMessageActive();
 }
 
 void UnkStruct_0201c520::func_0201cec8() {
@@ -250,7 +250,7 @@ void UnkStruct_0201c520::func_0201cec8() {
     UnkStruct_020b617c *v2;
 
     mUnk_3d4 = 0;
-    mUnk_98[mUnk_3b0].func_02007c28();
+    mUnk_98[mUnk_3b0].StopMessageText();
     func_0201de40(0, 5, 0x20, 5, 0, 0);
     func_0201de40(0, 5, 0x20, 7, 0, 0x11);
     if (mUnk_3c0 != 1) {
@@ -463,16 +463,16 @@ void UnkStruct_0201c520::func_0201d5b4() {
         return;
     }
     v0->mUnk_3d0 = v0->mUnk_3cc;
-    v1 = v0->mUnk_98[v0->mUnk_3b0].func_02007c64();
+    v1 = v0->mUnk_98[v0->mUnk_3b0].UpdateMessage();
     v0->mUnk_3cc = v1;
-    if (v1 == 6 && v0->mUnk_3d0 != 6) {
+    if (v1 == MESSAGE_STATE_CHOICE && v0->mUnk_3d0 != MESSAGE_STATE_CHOICE) {
         v0->mUnk_8a8 = 1;
         v0->mUnk_8ac = 0;
         v0->mUnk_8b0 = 0;
         v0->mUnk_8b4 = 0;
         v0->mUnk_8b8 = 5;
     }
-    if (v0->mUnk_3cc == 4 && v0->mUnk_3d0 != 4 && v0->mUnk_3c0 == 1) {
+    if (v0->mUnk_3cc == MESSAGE_STATE_SCROLL_LINE && v0->mUnk_3d0 != MESSAGE_STATE_SCROLL_LINE && v0->mUnk_3c0 == 1) {
         v2 = v0->mUnk_3d8;
         v3 = &data_020b617c;
         switch (v2) {
@@ -504,39 +504,39 @@ void UnkStruct_0201c520::func_0201d6b4() {
 }
 
 void UnkStruct_0201c520::func_0201d6f4() {
-    mUnk_98[0].func_020089d8();
-    mUnk_98[1].func_020089d8();
-    mUnk_98[2].func_020089d8();
+    mUnk_98[0].ForceCharInterval();
+    mUnk_98[1].ForceCharInterval();
+    mUnk_98[2].ForceCharInterval();
 }
 
 void UnkStruct_0201c520::func_0201d718() {
-    mUnk_98[0].func_020089e4();
-    mUnk_98[1].func_020089e4();
-    mUnk_98[2].func_020089e4();
+    mUnk_98[0].UnforceCharInterval();
+    mUnk_98[1].UnforceCharInterval();
+    mUnk_98[2].UnforceCharInterval();
 }
 
 void UnkStruct_0201c520::func_0201d73c(s32 a1) {
-    mUnk_98[0].func_020089f0(a1);
-    mUnk_98[1].func_020089f0(a1);
-    mUnk_98[2].func_020089f0(a1);
+    mUnk_98[0].SetAutoAdvance(a1);
+    mUnk_98[1].SetAutoAdvance(a1);
+    mUnk_98[2].SetAutoAdvance(a1);
 }
 
 void UnkStruct_0201c520::func_0201d76c() {
-    mUnk_98[0].func_02008a08();
-    mUnk_98[1].func_02008a08();
-    mUnk_98[2].func_02008a08();
+    mUnk_98[0].ClearAutoAdvance();
+    mUnk_98[1].ClearAutoAdvance();
+    mUnk_98[2].ClearAutoAdvance();
 }
 
 void UnkStruct_0201c520::func_0201d790(s32 a1) {
-    mUnk_98[0].func_02008a1c(a1);
-    mUnk_98[1].func_02008a1c(a1);
-    mUnk_98[2].func_02008a1c(a1);
+    mUnk_98[0].SetAutoClose(a1);
+    mUnk_98[1].SetAutoClose(a1);
+    mUnk_98[2].SetAutoClose(a1);
 }
 
 void UnkStruct_0201c520::func_0201d7c0() {
-    mUnk_98[0].func_02008a34();
-    mUnk_98[1].func_02008a34();
-    mUnk_98[2].func_02008a34();
+    mUnk_98[0].ClearAutoClose();
+    mUnk_98[1].ClearAutoClose();
+    mUnk_98[2].ClearAutoClose();
 }
 
 void UnkStruct_0201c520::WindowInit() {
@@ -556,9 +556,9 @@ void UnkStruct_0201c520::WindowInit() {
     for (v4 = 0; v4 < 4; v4++) {
         mUnk_540[v4].mUnk_00 = v2;
     }
-    mUnk_98[0].func_02007b9c(mUnk_540, mUnk_760);
-    mUnk_98[1].func_02007b9c(mUnk_540, mUnk_760);
-    mUnk_98[2].func_02007b9c(mUnk_540, mUnk_760);
+    mUnk_98[0].SetIcons(mUnk_540, mUnk_760);
+    mUnk_98[1].SetIcons(mUnk_540, mUnk_760);
+    mUnk_98[2].SetIcons(mUnk_540, mUnk_760);
     v5 = &mUnk_438;
     mUnk_780[0].mUnk_00 = v5;
     mUnk_780[1].mUnk_00 = v5;
@@ -591,8 +591,8 @@ void UnkStruct_0201c520::func_0201da34() {
     mUnk_438.func_0200abfc();
     mUnk_438.func_0200ac0c();
     mUnk_8bc.func_0201e620();
-    mUnk_50.func_02006d98();
-    mUnk_00.func_02006d98();
+    mUnk_50.Release();
+    mUnk_00.Release();
     data_020aa770.func_020091b0(0x100010b);
     data_020aa770.func_020091b0(0x100010c);
     data_020aa770.func_020091b0(0x100010a);
@@ -698,11 +698,11 @@ void UnkStruct_0201c520::func_0201dd18() {
         return;
     }
     v5 = mUnk_3cc;
-    if (v5 != 3 && v5 != 7) {
+    if (v5 != MESSAGE_STATE_WAIT_LINE && v5 != MESSAGE_STATE_WAIT_PAGE) {
         if (mUnk_3c8 == 0) {
             return;
         }
-        if (v5 != 5) {
+        if (v5 != MESSAGE_STATE_END) {
             return;
         }
     }
@@ -743,9 +743,9 @@ void UnkStruct_0201c520::func_0201de40(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u
 
 void UnkStruct_0201c520::func_0201df04(u32 a1, s32 a2) {
     UnkStruct_0201c520 *a0 = this;
-    a0->mUnk_98[0].func_02008c84(a1, a2);
-    a0->mUnk_98[1].func_02008c84(a1, a2);
-    a0->mUnk_98[2].func_02008c84(a1, a2);
+    a0->mUnk_98[0].SetMessageParam(a1, a2);
+    a0->mUnk_98[1].SetMessageParam(a1, a2);
+    a0->mUnk_98[2].SetMessageParam(a1, a2);
 }
 
 void UnkStruct_0201c520::func_0201df40(s32 a1) {

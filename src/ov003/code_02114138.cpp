@@ -354,7 +354,7 @@ void func_ov003_021156d8(Unkov003_02115698 *a0) {
 }
 
 void func_ov003_021156e8(Unkov003_02115698 *a0) {
-    data_020aa714.func_02008e30(0, 0, 0xc, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xc, 0x1000116);
     a0->mUnk_10.SetupBg(3, 5, 1);
     a0->mUnk_10.InitBoxes(1);
 }

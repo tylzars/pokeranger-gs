@@ -116,7 +116,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                     func_020097c4(1, 0, 0);
                 }
                 data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 1, 0);
-                func_02006de4(mUnk_94, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
+                InitObjTextBox(mUnk_94, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mUnk_94->PrintText(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
                 func_ov003_02109744_inline(3);
                 a1->mUnk_23b0->func_ov003_020d41c8(2);
@@ -181,7 +181,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
 void CSkyCaptureAddBrowserState::func_v5(CSkyContext *a1) {
     CG2DCell *v2;
 
-    mUnk_94->func_02006d98();
+    mUnk_94->Release();
     if (mUnk_94 != NULL) {
         delete mUnk_94;
         mUnk_94 = NULL;

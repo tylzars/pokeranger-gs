@@ -11,37 +11,40 @@ struct OamEntry;
 #include "main/code_02009000.h"
 
 class COBJText;
-struct Unk0200724cB;
-struct Unk0200726cZ;
+struct ObjTextBox;
+struct ObjWidthTable;
 struct TextPrinter;
 struct Unk0200747cB;
 
-struct Unk0200724cB {
-    /* 00 */ OamEntry *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+// The OBJ entries of one COBJText box.
+struct ObjTextBox {
+    /* 00 */ OamEntry *mOamEntries;
+    /* 04 */ s32 mMappingMode;
+    /* 08 */ s32 mScreen;
+    /* 0c */ s32 mOamCount;
+    /* 10 */ s32 mCharIndex;
+    /* 14 */ BOOL mIsDoubleSize;
+    /* 18 */ s32 mClearColor;
+    /* 1c */ s32 mPaletteIndex;
 };
 
-struct Unk0200726cZ {
-    /* 0 */ s32 mUnk_00[3][4];
+struct ObjWidthTable {
+    /* 0 */ s32 mWidths[3][4];
 };
 
 extern "C" s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32 originX, s32 originY,
                                    s32 color, s32 charName, s32 vramMode);
 
-void func_02006c4c(OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s32 setBit12, s32 affineBits,
+                      s32 paletteIndex, s32 matrixIndex);
 void **func_02006cf8(void **a0);
 void **func_02006d08(void **a0);
-void func_02006de4(COBJText *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
-                   s32 a11, s32 a12, s32 a13, s32 a14);
-void func_0200747c(struct TextPrinter *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7);
-void func_02007638(struct TextPrinter *a0);
-void func_02007660(struct TextPrinter *a0);
-void func_02007694(struct TextPrinter *a0);
-void func_020076f8(struct TextPrinter *a0);
-void func_02007734(struct TextPrinter *a0);
+void InitObjTextBox(COBJText *a0, s32 index, s32 screen, s32 oam, s32 width, s32 height, s32 x, s32 y, s32 charIndex,
+                    s32 charSpacing, s32 lineSpacing, s32 paletteIndex, s32 fontId, s32 clearColor, s32 mappingMode);
+void PrintHorizontalText(struct TextPrinter *printer, struct Unk0200747cB *textCanvas, s32 width, s32 left, s32 top,
+                         s32 color, u8 *text, s32 centered);
+void BreakTextLine(struct TextPrinter *printer);
+void BreakTwoTextLines(struct TextPrinter *printer);
+void ReadTextColorTag(struct TextPrinter *printer);
+void InsertPlayerNameText(struct TextPrinter *printer);
+void InsertPokemonNameText(struct TextPrinter *printer);

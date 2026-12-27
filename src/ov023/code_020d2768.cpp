@@ -43,14 +43,14 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     mUnk_08.func_v6();
     a1->mUnk_994.func_ov023_020d5f00();
     a1->func_ov023_020d0f40(0x100010f);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     mUnk_1dc[0].SetupBg(1, 2, 5);
     mUnk_1dc[0].InitBoxes(1);
     mUnk_1dc[0].InitBox(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);
     mUnk_1dc[1].SetupBg(2, 4, 6);
     mUnk_1dc[1].InitBoxes(1);
     mUnk_1dc[1].InitBox(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, 0x1000114, 0);
-    data_020aa750.func_02008fb8(0x1000114);
+    gFonts.FindFont(0x1000114);
     v1 = &data_020aa770;
     if (a1->mUnk_185c == 0) {
         v2 = v1->func_0200918c(0x100010f, 1);
@@ -179,7 +179,7 @@ void CWaterInfoState::func_ov023_020d2f58(s32 a1, s32 a2, s32 a3) {
     const char *v2;
     CBGText *v3;
 
-    v1 = data_020aa750.func_02008fb8(0x1000114);
+    v1 = gFonts.FindFont(0x1000114);
     v2 = data_020aa770.func_0200918c(0x100010f, a3);
     v3 = &mUnk_1dc[a1];
     v3->PrintText(0, a2, func_ov023_020d2f28(this, v1, v2), 1, v2, 0);

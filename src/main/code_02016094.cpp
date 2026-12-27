@@ -165,11 +165,11 @@ void UnkStruct_02016094::func_02016468(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 
 void UnkStruct_02016094::func_020164b0(s32 a1) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        data_020aa714.func_02008e30(1, a1, 0xe, 0x1000117);
-        data_020aa714.func_02008e30(1, a1, 0xf, 0x1000116);
+        gPaletteFiles.UploadRowByFileId(1, a1, 0xe, 0x1000117);
+        gPaletteFiles.UploadRowByFileId(1, a1, 0xf, 0x1000116);
         return;
     }
-    data_020aa714.func_02008e30(1, a1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(1, a1, 0xe, 0x1000117);
 }
 
 s32 UnkStruct_02016094::func_02016538() {
@@ -178,13 +178,13 @@ s32 UnkStruct_02016094::func_02016538() {
     v1 = mUnk_270;
     switch (v1) {
         case 0:
-            if (data_020aa714.func_02008e9c() != 0) {
+            if (gPaletteFiles.IsReady() != 0) {
                 mUnk_270 = 1;
-                data_020aa714.func_02008e30(1, mUnk_254, 0xf, 0x1000116);
+                gPaletteFiles.UploadRowByFileId(1, mUnk_254, 0xf, 0x1000116);
             }
             return 0;
         case 1:
-            if (data_020aa714.func_02008e9c() == 0) {
+            if (gPaletteFiles.IsReady() == 0) {
                 return 0;
             }
             mUnk_270 = 2;
@@ -196,11 +196,11 @@ s32 UnkStruct_02016094::func_02016538() {
 
 void UnkStruct_02016094::func_020165d8(s32 a1) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        data_020aa714.func_02008e30(0, a1, 0xe, 0x1000117);
-        data_020aa714.func_02008e30(0, a1, 0xf, 0x1000116);
+        gPaletteFiles.UploadRowByFileId(0, a1, 0xe, 0x1000117);
+        gPaletteFiles.UploadRowByFileId(0, a1, 0xf, 0x1000116);
         return;
     }
-    data_020aa714.func_02008e30(0, a1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, a1, 0xe, 0x1000117);
 }
 
 s32 UnkStruct_02016094::func_02016660() {
@@ -209,13 +209,13 @@ s32 UnkStruct_02016094::func_02016660() {
     v1 = mUnk_270;
     switch (v1) {
         case 0:
-            if (data_020aa714.func_02008e9c() != 0) {
+            if (gPaletteFiles.IsReady() != 0) {
                 mUnk_270 = 1;
-                data_020aa714.func_02008e30(0, mUnk_254, 0xf, 0x1000116);
+                gPaletteFiles.UploadRowByFileId(0, mUnk_254, 0xf, 0x1000116);
             }
             return 0;
         case 1:
-            if (data_020aa714.func_02008e9c() == 0) {
+            if (gPaletteFiles.IsReady() == 0) {
                 return 0;
             }
             mUnk_270 = 2;
@@ -753,7 +753,7 @@ void UnkStruct_02016094::func_0201720c(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (v2->mUnk_40 != 1) {
         return;
     }
-    v1->mUnk_00->func_02007228(v2->mUnk_38, a3, a4);
+    v1->mUnk_00->SetBoxPosition(v2->mUnk_38, a3, a4);
 }
 
 s32 UnkStruct_02016094::func_0201725c(s32 a1, s32 a2) {
@@ -765,7 +765,7 @@ s32 UnkStruct_02016094::func_0201725c(s32 a1, s32 a2) {
     if (v2->mUnk_40 != 1) {
         return -1;
     }
-    return v1->mUnk_00->mUnk_08[v2->mUnk_38].mX;
+    return v1->mUnk_00->mBoxes[v2->mUnk_38].mX;
 }
 
 s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
@@ -777,7 +777,7 @@ s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
     if (v2->mUnk_40 != 1) {
         return -1;
     }
-    return v1->mUnk_00->mUnk_08[v2->mUnk_38].mY;
+    return v1->mUnk_00->mBoxes[v2->mUnk_38].mY;
 }
 
 void UnkStruct_02016094::func_020172fc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -1635,11 +1635,11 @@ COBJText *UnkStruct_02016094::func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3,
         ->func_0200baf8(&b44, NNSi_G2dCalcRequiredOBJ(a3->mUnk_08 >> 3, a3->mUnk_0c >> 3), 0);
     if (v1 != 0) {
         if (a1 == 0) {
-            func_02006de4(v1, a2, 0, (b44.mUnk_00 << 3) + 0x7000000, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00,
-                          a3->mUnk_04, (u32) mUnk_27c[a1].mUnk_3cc >> 5, -1, 2, 0xe, a4, 0, 0);
+            InitObjTextBox(v1, a2, 0, (b44.mUnk_00 << 3) + 0x7000000, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00,
+                           a3->mUnk_04, (u32) mUnk_27c[a1].mUnk_3cc >> 5, -1, 2, 0xe, a4, 0, 0);
         } else {
-            func_02006de4(v1, a2, 1, (b44.mUnk_00 << 3) + 0x7000400, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00,
-                          a3->mUnk_04, (u32) mUnk_27c[a1].mUnk_3cc >> 5, -1, 2, 0xe, a4, 0, 0);
+            InitObjTextBox(v1, a2, 1, (b44.mUnk_00 << 3) + 0x7000400, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00,
+                           a3->mUnk_04, (u32) mUnk_27c[a1].mUnk_3cc >> 5, -1, 2, 0xe, a4, 0, 0);
         }
     }
     mUnk_27c[a1].mUnk_3cc += (a3->mUnk_08 >> 3) * (a3->mUnk_0c >> 3) << 5;

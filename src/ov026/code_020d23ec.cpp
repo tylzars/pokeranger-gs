@@ -132,8 +132,8 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     v1 = new COBJText();
     mUnk_2474 = v1;
     mUnk_2474->InitBoxes(0xa);
-    data_020aa714.func_02008e30(1, 1, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(1, 1, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(1, 1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(1, 1, 0xf, 0x1000116);
     func_ov026_020d289c();
     func_ov026_020d29ec();
     mUnk_10.func_02016dfc(0, 0x17, 1);
@@ -775,9 +775,9 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3e60(s32 a1, s32 a2, s32 a3,
     v4 = v2 / 8 + 2;
     v5 = mUnk_247c;
     v6 = v3 + 1;
-    func_02006de4(mUnk_2474, v3, 1, mUnk_2478, v4, 3, a1, a2, v5, -1, 0, 0xe, 0x1000115, 0, 0);
-    mUnk_2478 = mUnk_2478 + (mUnk_2474->mUnk_0c[v3].mUnk_0c << 3);
-    v7 = &mUnk_2474->mUnk_08[v3];
+    InitObjTextBox(mUnk_2474, v3, 1, mUnk_2478, v4, 3, a1, a2, v5, -1, 0, 0xe, 0x1000115, 0, 0);
+    mUnk_2478 = mUnk_2478 + (mUnk_2474->mObjBoxes[v3].mOamCount << 3);
+    v7 = &mUnk_2474->mBoxes[v3];
     mUnk_247c = v7->mWidth * v7->mHeight + mUnk_247c;
     mUnk_2480 = mUnk_2480 + 1;
     v8 = mUnk_2474;
@@ -787,9 +787,9 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3e60(s32 a1, s32 a2, s32 a3,
     if (a5 == 0) {
         return;
     }
-    func_02006de4(mUnk_2474, v6, 1, mUnk_2478, v4, 3, a1, a2, mUnk_247c, -1, 0, 0xe, 0x1000115, 0, 0);
-    mUnk_2478 = mUnk_2478 + (mUnk_2474->mUnk_0c[v6].mUnk_0c << 3);
-    v10 = &mUnk_2474->mUnk_08[v6];
+    InitObjTextBox(mUnk_2474, v6, 1, mUnk_2478, v4, 3, a1, a2, mUnk_247c, -1, 0, 0xe, 0x1000115, 0, 0);
+    mUnk_2478 = mUnk_2478 + (mUnk_2474->mObjBoxes[v6].mOamCount << 3);
+    v10 = &mUnk_2474->mBoxes[v6];
     mUnk_247c = v10->mWidth * v10->mHeight + mUnk_247c;
     mUnk_2480 = mUnk_2480 + 1;
     v11 = mUnk_2474;

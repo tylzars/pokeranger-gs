@@ -31,10 +31,10 @@ void CBGText::ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     v1->mCharCanvas.mVtable->mPClearArea(&v1->mCharCanvas, a2, a3, a4, a5, a6);
 }
 
-void *CBGText::func_02006b38(s32 a1) {
-    void *ret = 0;
+void *CBGText::GetBgCharPtr(s32 bgNumber) {
+    void *ret = NULL;
 
-    switch (a1) {
+    switch (bgNumber) {
         case 0:
             ret = G2_GetBG0CharPtr();
             break;
@@ -63,10 +63,10 @@ void *CBGText::func_02006b38(s32 a1) {
     return ret;
 }
 
-u16 *CBGText::func_02006bac(s32 a1) {
-    u16 *ret = 0;
+u16 *CBGText::GetBgScrPtr(s32 bgNumber) {
+    u16 *ret = NULL;
 
-    switch (a1) {
+    switch (bgNumber) {
         case 0:
             ret = (u16 *) G2_GetBG0ScrPtr();
             break;
@@ -96,11 +96,11 @@ u16 *CBGText::func_02006bac(s32 a1) {
 }
 
 void CBGText::SetInsertId(s32 a1, s32 a2) {
-    mPrinter.func_02007ae8(a1, a2);
+    mPrinter.SetInsertId(a1, a2);
 }
 
-void CBGText::func_v12(s32 a1) {
-    mPrinter.func_02007af4(a1);
+void CBGText::GetInsertId(s32 slot) {
+    mPrinter.GetInsertId(slot);
 }
 
 void CBGText::ArrangeBox(s32 a1) {}
@@ -109,55 +109,56 @@ s32 CBGText::func_v9(s32 a1) {
     return 0;
 }
 
-void func_02006c4c(OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s32 setBit12, s32 affineBits,
+                      s32 paletteIndex, s32 matrixIndex) {
     s32 i;
 
-    for (i = 0; i < a1; i++) {
-        a0->mAttr2 = (a0->mAttr2 & ~0xc00) | (a2 << 0xa);
-        a0->mAttr01 = (a0->mAttr01 & ~0xc00) | (a3 << 0xa);
-        a0->mAttr2 = (a0->mAttr2 & ~0xf000) | (a6 << 0xc);
-        if (a5 != 0x100 && a5 != 0x300) {
-            a0->mAttr01 = (a0->mAttr01 & 0xc1fffcff) | a5;
+    for (i = 0; i < count; i++) {
+        entry->mAttr2 = (entry->mAttr2 & ~0xc00) | (priority << 0xa);
+        entry->mAttr01 = (entry->mAttr01 & ~0xc00) | (attr0Mode << 0xa);
+        entry->mAttr2 = (entry->mAttr2 & ~0xf000) | (paletteIndex << 0xc);
+        if (affineBits != 0x100 && affineBits != 0x300) {
+            entry->mAttr01 = (entry->mAttr01 & 0xc1fffcff) | affineBits;
         } else {
-            a0->mAttr01 = (a0->mAttr01 & 0xc1fffcff) | a5 | (a7 << 0x19);
+            entry->mAttr01 = (entry->mAttr01 & 0xc1fffcff) | affineBits | (matrixIndex << 0x19);
         }
-        if (a4 != 0) {
-            a0->mAttr01 |= 0x1000;
+        if (setBit12 != 0) {
+            entry->mAttr01 |= 0x1000;
         } else {
-            a0->mAttr01 &= ~0x1000;
+            entry->mAttr01 &= ~0x1000;
         }
-        a0++;
+        entry++;
     }
 }
 
 COBJText::COBJText() {}
 
 COBJText::~COBJText() {
-    func_02006d98();
+    Release();
 }
 
 void COBJText::InitBoxes(s32 a1) {
-    if (mUnk_08 != 0) {
+    if (mBoxes != NULL) {
         return;
     }
-    mUnk_08 = new struct TextBox[a1];
-    mUnk_0c = new struct Unk0200724cB[a1];
-    mUnk_10 = a1;
+    mBoxes = new struct TextBox[a1];
+    mObjBoxes = new struct ObjTextBox[a1];
+    mBoxCount = a1;
 }
 
-void COBJText::func_02006d98() {
-    struct TextBox *v1;
+void COBJText::Release() {
+    struct TextBox *boxes;
 
-    v1 = mUnk_08;
-    if (v1) {
-        delete[] v1;
-        mUnk_08 = 0;
+    boxes = mBoxes;
+    if (boxes) {
+        delete[] boxes;
+        mBoxes = NULL;
     }
-    if (mUnk_0c == 0) {
+    if (mObjBoxes == NULL) {
         return;
     }
-    delete[] mUnk_0c;
-    mUnk_0c = 0;
+    delete[] mObjBoxes;
+    mObjBoxes = NULL;
 }
 
 static inline void SetCanvas(struct TextBox *line, NNSG2dFont *font, s32 x, s32 y) {
@@ -167,132 +168,123 @@ static inline void SetCanvas(struct TextBox *line, NNSG2dFont *font, s32 x, s32 
     line->mTextCanvas.mUnk_0c = y;
 }
 
-void func_02006de4(COBJText *v17, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
-                   s32 a11, s32 a12, s32 a13, s32 a14) {
-    struct TextBox *v1;
-    s32 v3;
-    struct TextBox *v4;
-    struct TextBox *v5;
-    s32 v6;
-    struct Unk0200724cB *v7;
-    struct Unk0200724cB *v8;
-    struct TextBox *v9;
-    struct Unk0200724cB *v10;
-    struct TextBox *v11;
-    struct Unk0200724cB *v12;
-    struct Unk0200724cB *v13;
-    struct Unk0200724cB *v14;
+void InitObjTextBox(COBJText *objText, s32 index, s32 screen, s32 oam, s32 width, s32 height, s32 x, s32 y,
+                    s32 charIndex, s32 charSpacing, s32 lineSpacing, s32 paletteIndex, s32 fontId, s32 clearColor,
+                    s32 mappingMode) {
 
-    if (a1 >= v17->mUnk_10) {
+    if (index >= objText->mBoxCount) {
         return;
     }
-    struct Fonts *fonts = &data_020aa750;
-    if (fonts->func_02009008(a12) < 2) {
-        v17->mUnk_08[a1].mVertical = 0;
+    struct Fonts *fonts = &gFonts;
+    if (fonts->FindFontIndex(fontId) < 2) {
+        objText->mBoxes[index].mVertical = FALSE;
     } else {
-        v17->mUnk_08[a1].mVertical = 1;
+        objText->mBoxes[index].mVertical = TRUE;
     }
-    v17->mUnk_04 = fonts->func_02008fb8(a12);
-    v17->mUnk_0c[a1].mUnk_18 = a13;
-    v17->mUnk_0c[a1].mUnk_1c = a11;
-    v17->mUnk_0c[a1].mUnk_08 = a2;
-    if (v17->mUnk_0c[a1].mUnk_08 == 0) {
+    objText->mFont = fonts->FindFont(fontId);
+    objText->mObjBoxes[index].mClearColor = clearColor;
+    objText->mObjBoxes[index].mPaletteIndex = paletteIndex;
+    objText->mObjBoxes[index].mScreen = screen;
+    if (objText->mObjBoxes[index].mScreen == 0) {
         u32 v6 = (reg_GX_DISPCNT & 0x1f00) >> 8;
 
         GX_SetVisiblePlane(v6 | 0x10);
     } else {
-        u32 v6 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+        u32 planes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
 
-        GXS_SetVisiblePlane(v6 | 0x10);
+        GXS_SetVisiblePlane(planes | 0x10);
     }
-    v17->mUnk_0c[a1].mUnk_00 = (OamEntry *) a3;
+    objText->mObjBoxes[index].mOamEntries = (OamEntry *) oam;
     {
-        struct TextBox *text = &v17->mUnk_08[a1];
-        text->mWidth = a4;
-        text->mHeight = a5;
+        struct TextBox *box = &objText->mBoxes[index];
+        box->mWidth = width;
+        box->mHeight = height;
     }
     {
-        struct TextBox *text = &v17->mUnk_08[a1];
-        text->mX = a6;
-        text->mY = a7;
+        struct TextBox *box = &objText->mBoxes[index];
+        box->mX = x;
+        box->mY = y;
     }
-    v17->mUnk_0c[a1].mUnk_10 = a8;
-    s32 base = v17->mUnk_0c[a1].mUnk_08 == 0 ? 0x6400000 : 0x6600000;
-    v17->mUnk_0c[a1].mUnk_04 = a14;
-    NNS_G2dCharCanvasInitForOBJ1D(&v17->mUnk_08[a1].mCharCanvas,
-                                  (void *) (base + (v17->mUnk_0c[a1].mUnk_10 << v17->mUnk_0c[a1].mUnk_04 << 5)),
-                                  v17->mUnk_08[a1].mWidth, v17->mUnk_08[a1].mHeight, 4);
-    struct TextBox *line = &v17->mUnk_08[a1];
-    v17->mUnk_0c[a1].mUnk_0c = NNS_G2dArrangeOBJ1D(v17->mUnk_0c[a1].mUnk_00, line->mWidth, line->mHeight, line->mX,
-                                                   line->mY, 0, v17->mUnk_0c[a1].mUnk_10, v17->mUnk_0c[a1].mUnk_04);
-    func_02006c4c(v17->mUnk_0c[a1].mUnk_00, v17->mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0, v17->mUnk_0c[a1].mUnk_1c, 0);
-    SetCanvas(&v17->mUnk_08[a1], v17->mUnk_04, a9, a10);
-    v17->ClearBox(a1, v17->mUnk_0c[a1].mUnk_18);
+    objText->mObjBoxes[index].mCharIndex = charIndex;
+    s32 base = objText->mObjBoxes[index].mScreen == 0 ? 0x6400000 : 0x6600000;
+    objText->mObjBoxes[index].mMappingMode = mappingMode;
+    NNS_G2dCharCanvasInitForOBJ1D(
+        &objText->mBoxes[index].mCharCanvas,
+        (void *) (base + (objText->mObjBoxes[index].mCharIndex << objText->mObjBoxes[index].mMappingMode << 5)),
+        objText->mBoxes[index].mWidth, objText->mBoxes[index].mHeight, 4);
+    struct TextBox *box = &objText->mBoxes[index];
+    objText->mObjBoxes[index].mOamCount =
+        NNS_G2dArrangeOBJ1D(objText->mObjBoxes[index].mOamEntries, box->mWidth, box->mHeight, box->mX, box->mY, 0,
+                            objText->mObjBoxes[index].mCharIndex, objText->mObjBoxes[index].mMappingMode);
+    SetOamAttributes(objText->mObjBoxes[index].mOamEntries, objText->mObjBoxes[index].mOamCount, 0, 0, 0, 0,
+                     objText->mObjBoxes[index].mPaletteIndex, 0);
+    SetCanvas(&objText->mBoxes[index], objText->mFont, charSpacing, lineSpacing);
+    objText->ClearBox(index, objText->mObjBoxes[index].mClearColor);
 }
 
 void COBJText::ClearBox(s32 a1, s32 a2) {
     struct TextBox *v1;
 
-    if (a1 >= mUnk_10) {
+    if (a1 >= mBoxCount) {
         return;
     }
-    v1 = &mUnk_08[a1];
+    v1 = &mBoxes[a1];
     v1->mCharCanvas.mVtable->mPClear(&v1->mCharCanvas, a2);
 }
 
 void COBJText::ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct TextBox *v1;
 
-    if (a1 >= mUnk_10) {
+    if (a1 >= mBoxCount) {
         return;
     }
-    v1 = &mUnk_08[a1];
+    v1 = &mBoxes[a1];
     v1->mCharCanvas.mVtable->mPClearArea(&v1->mCharCanvas, a2, a3, a4, a5, a6);
 }
 
 void COBJText::PrintText(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {
     struct TextBox *v1;
 
-    if (a1 >= mUnk_10) {
+    if (a1 >= mBoxCount) {
         return;
     }
-    v1 = &mUnk_08[a1];
-    if (v1->mVertical == 0) {
-        func_0200747c(&mUnk_14, &v1->mTextCanvas, v1->mWidth << 3, a2, a3, a4, (u8 *) a5, a6);
+    v1 = &mBoxes[a1];
+    if (v1->mVertical == FALSE) {
+        PrintHorizontalText(&mPrinter, &v1->mTextCanvas, v1->mWidth << 3, a2, a3, a4, (u8 *) a5, a6);
         return;
     }
-    func_020077f4(&mUnk_14, &v1->mTextCanvas, v1->mHeight << 3, a2, a3, a4, (u8 *) a5, a6);
+    PrintVerticalText(&mPrinter, &v1->mTextCanvas, v1->mHeight << 3, a2, a3, a4, (u8 *) a5, a6);
 }
 
 void COBJText::PrintChar(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7) {
-    if (a1 >= mUnk_10) {
+    if (a1 >= mBoxCount) {
         return;
     }
-    mUnk_14.func_020078f0(&mUnk_08[a1].mTextCanvas, a2, a3, a4, (const s8 *) a5, a6, a7);
+    mPrinter.PrintChar(&mBoxes[a1].mTextCanvas, a2, a3, a4, (const s8 *) a5, a6, a7);
 }
 
 u8 *COBJText::GetChar(s32 a1, const void *a2, s32 a3) {
-    return mUnk_14.func_02007a30(&mUnk_08[a1].mTextCanvas, (const s8 *) a2, a3);
+    return mPrinter.GetChar(&mBoxes[a1].mTextCanvas, (const s8 *) a2, a3);
 }
 
 s32 COBJText::GetStringWidth(s32 a1, void *a2) {
-    return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(a1), 0, (u8 *) a2, 0);
+    return NNSi_G2dFontGetStringWidth(gFonts.FindFont(a1), 0, (u8 *) a2, NULL);
 }
 
-void COBJText::func_02007228(s32 a1, s32 a2, s32 a3) {
-    struct TextBox *v1;
+void COBJText::SetBoxPosition(s32 index, s32 x, s32 y) {
+    struct TextBox *box;
 
-    if (a1 >= mUnk_10) {
+    if (index >= mBoxCount) {
         return;
     }
-    v1 = &mUnk_08[a1];
-    v1->mX = a2;
-    v1->mY = a3;
+    box = &mBoxes[index];
+    box->mX = x;
+    box->mY = y;
 }
 
-void COBJText::func_0200724c(s32 a1, s32 a2) {
-    if (a1 < mUnk_10) {
-        mUnk_0c[a1].mUnk_14 = a2;
+void COBJText::SetBoxDoubleSize(s32 index, s32 isDoubleSize) {
+    if (index < mBoxCount) {
+        mObjBoxes[index].mIsDoubleSize = isDoubleSize;
     }
 }
 
@@ -308,38 +300,39 @@ static inline void OamEntry_inline(OamEntry *oam, s32 pa, s32 pb, s32 pc, s32 pd
 }
 
 void COBJText::ArrangeBox(s32 a1) {
-    struct TextBox *v1 = &mUnk_08[a1];
+    struct TextBox *v1 = &mBoxes[a1];
 
-    mUnk_0c[a1].mUnk_0c = NNS_G2dArrangeOBJ1D(mUnk_0c[a1].mUnk_00, v1->mWidth, v1->mHeight, v1->mX, v1->mY, 0,
-                                              mUnk_0c[a1].mUnk_10, mUnk_0c[a1].mUnk_04);
-    if (mUnk_0c[a1].mUnk_14 == 1) {
-        struct Unk0200726cZ widths = {8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32};
+    mObjBoxes[a1].mOamCount = NNS_G2dArrangeOBJ1D(mObjBoxes[a1].mOamEntries, v1->mWidth, v1->mHeight, v1->mX, v1->mY, 0,
+                                                  mObjBoxes[a1].mCharIndex, mObjBoxes[a1].mMappingMode);
+    if (mObjBoxes[a1].mIsDoubleSize == TRUE) {
+        struct ObjWidthTable widths = {8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32};
         s32 x = 0;
         s32 i;
         s32 j;
         s32 scale[2];
         u32 oam;
 
-        for (i = 0; i < mUnk_0c[a1].mUnk_0c; i++) {
-            mUnk_0c[a1].mUnk_00[i].mUnk_00_16 += x;
-            x += widths.mUnk_00[mUnk_0c[a1].mUnk_00[i].mUnk_00_14][mUnk_0c[a1].mUnk_00[i].mUnk_00_30];
+        for (i = 0; i < mObjBoxes[a1].mOamCount; i++) {
+            mObjBoxes[a1].mOamEntries[i].mUnk_00_16 += x;
+            x += widths.mWidths[mObjBoxes[a1].mOamEntries[i].mUnk_00_14][mObjBoxes[a1].mOamEntries[i].mUnk_00_30];
         }
         scale[0] = 0x1000;
         scale[1] = 0x800;
-        oam = mUnk_0c[a1].mUnk_08 == 0 ? 0x7000000 : 0x7000400;
+        oam = mObjBoxes[a1].mScreen == 0 ? 0x7000000 : 0x7000400;
         for (j = 0; j < 2; j++) {
             OamEntry_inline(&((OamEntry *) oam)[j * 4], scale[j] >> 4, 0, 0, scale[j] >> 4);
         }
-        func_02006c4c(mUnk_0c[a1].mUnk_00, mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0x300, mUnk_0c[a1].mUnk_1c, 1);
+        SetOamAttributes(mObjBoxes[a1].mOamEntries, mObjBoxes[a1].mOamCount, 0, 0, 0, 0x300,
+                         mObjBoxes[a1].mPaletteIndex, 1);
         return;
     }
-    func_02006c4c(mUnk_0c[a1].mUnk_00, mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0, mUnk_0c[a1].mUnk_1c, 0);
+    SetOamAttributes(mObjBoxes[a1].mOamEntries, mObjBoxes[a1].mOamCount, 0, 0, 0, 0, mObjBoxes[a1].mPaletteIndex, 0);
 }
 
 void COBJText::SetInsertId(s32 a1, s32 a2) {
-    mUnk_14.func_02007ae8(a1, a2);
+    mPrinter.SetInsertId(a1, a2);
 }
 
-void COBJText::func_v12(s32 a1) {
-    mUnk_14.func_02007af4(a1);
+void COBJText::GetInsertId(s32 slot) {
+    mPrinter.GetInsertId(slot);
 }

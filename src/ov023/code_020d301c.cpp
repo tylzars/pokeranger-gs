@@ -52,12 +52,12 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     a1->mUnk_1874 = 0;
     a1->mUnk_994.func_ov023_020d5f00();
     a1->func_ov023_020d0f40(0x100010f);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     *(vu16 *) HW_BG_PLTT = 0;
     mUnk_08.SetupBg(2, 4, 6);
     mUnk_08.InitBoxes(1);
     mUnk_08.InitBox(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
-    v1 = data_020aa750.func_02008fb8(0x1000114);
+    v1 = gFonts.FindFont(0x1000114);
     v2 = data_020aa770.func_0200918c(0x100010f, 0xe);
     v3 = NNSi_G2dFontGetStringWidth(v1, 1, (const u8 *) v2, 0);
     mUnk_08.PrintText(0, 0x20, 0x60 - (v3 / 2 + v3 % 2), 1, v2, 0);

@@ -206,8 +206,8 @@ void CSignMemoOverwriteState::func_v17() {
     const void *v9;
 
     v1 = &data_020aa770;
-    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     v3 = new CBGText();
     v3->SetupBg(2, 6, 3);
     v3->InitBoxes(1);

@@ -67,12 +67,12 @@ public:
 };
 
 struct TextPrinter {
-    void func_02007794();
-    void func_020078c8();
-    void func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, const s8 *a5, s32 a6, s32 a7);
-    u8 *func_02007a30(struct Unk0200747cB *a1, const s8 *str, s32 target);
-    void func_02007ae8(s32 a1, s32 a2);
-    s32 func_02007af4(s32 a1);
+    void InsertNpcNameText();
+    void BreakColumn();
+    void PrintChar(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, const s8 *a5, s32 a6, s32 a7);
+    u8 *GetChar(struct Unk0200747cB *a1, const s8 *str, s32 target);
+    void SetInsertId(s32 a1, s32 a2);
+    s32 GetInsertId(s32 a1);
     /* 00 */ u8 *mText;
     /* 04 */ u8 *mReturnText;
     /* 08 */ BOOL mIsInserting;
@@ -104,17 +104,17 @@ struct TextBox {
     /* 38 */ BOOL mVertical;
 };
 
-struct Unk02008cdcZ;
+struct TextFont;
 
 struct Fonts {
     Fonts();
     ~Fonts();
-    void func_02008f54(s32 a1);
-    void func_02008f9c(s32 a1, s32 a2);
-    NNSG2dFont *func_02008fb8(s32 a1);
-    s32 func_02009008(s32 a1);
+    void InitFonts(s32 a1);
+    void LoadFont(s32 a1, s32 a2);
+    NNSG2dFont *FindFont(s32 a1);
+    s32 FindFontIndex(s32 a1);
     /* 0 */ s32 mFontCount;
-    /* 4 */ struct Unk02008cdcZ *mFonts;
+    /* 4 */ struct TextFont *mFonts;
 };
 
 class CTextBase {
@@ -146,11 +146,11 @@ public:
     virtual s32 func_v9(s32 a1);
     virtual void ArrangeBox(s32 a1);
     virtual void SetInsertId(s32 a1, s32 a2);
-    virtual void func_v12(s32 a1);
+    virtual void GetInsertId(s32 a1);
     void SetupBg(s32 a1, s32 a2, s32 a3);
     void InitBox(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
-    void *func_02006b38(s32 a1);
-    u16 *func_02006bac(s32 a1);
+    void *GetBgCharPtr(s32 a1);
+    u16 *GetBgScrPtr(s32 a1);
     void Release();
 
     /* 04 */ struct TextBox *mBoxes;
@@ -162,7 +162,7 @@ public:
 
 extern u8 gSoundDataPath[];
 extern class CPowerManage gPowerManage;
-extern struct Fonts data_020aa750;
+extern struct Fonts gFonts;
 
 BOOL InitPowerManage(void);
 void UpdatePowerManage(void);

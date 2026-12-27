@@ -11,32 +11,34 @@
 #include "main/code_02009000.h"
 
 struct Unk01ff8050B;
-struct Unk02007b08;
-struct Unk02008cdcZ;
+struct MessagePrinter;
+struct TextFont;
 struct Fonts;
 struct Unk02009354B;
 struct CG2DCell;
 struct Unk0200bb78;
 struct Unk020a1e78;
-struct Unk020aa714;
+struct PaletteFiles;
 struct Unk020b7c7c;
 
-struct Unk02008cdcZ {
-    Unk02008cdcZ();
-    ~Unk02008cdcZ();
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CBinaryFile mUnk_04;
-    /* 1c */ NNSG2dFont mUnk_1c;
+// One loaded font, looked up by its file id.
+struct TextFont {
+    TextFont();
+    ~TextFont();
+    /* 00 */ s32 mFileId;
+    /* 04 */ CBinaryFile mFile;
+    /* 1c */ NNSG2dFont mFont;
 };
 
-struct Unk020aa714 {
-    Unk020aa714();
-    ~Unk020aa714();
-    void func_02008dd8(s32 a1, s32 a2);
-    s32 func_02008e9c();
-    void func_02008e30(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02008ea4(s32 a1, s32 a2, s32 a3, s32 a4);
-    /* 00 */ CNCLRFile mUnk_00[2];
+// Two palette files whose rows are uploaded to BG or OBJ palettes.
+struct PaletteFiles {
+    PaletteFiles();
+    ~PaletteFiles();
+    void LoadPaletteFile(s32 a1, s32 a2);
+    s32 IsReady();
+    void UploadRowByFileId(s32 a1, s32 a2, s32 a3, s32 a4);
+    void UploadFileRow(s32 a1, s32 a2, s32 a3, s32 a4);
+    /* 00 */ CNCLRFile mFiles[2];
     /* 38 */ s32 mUnk_38;
 };
 
@@ -58,6 +60,4 @@ struct Unk020b7c7c {
     /* 50 */ s32 mUnk_50;
 };
 
-extern u8 data_020a2124[];
-
-void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1);
+void LoadFontFile(struct TextFont *entry, s32 fileId);

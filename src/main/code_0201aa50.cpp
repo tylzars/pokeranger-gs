@@ -65,7 +65,7 @@ void CMenuLabel::func_v3() {
         mUnk_54 = mUnk_4c;
         mUnk_58 = mUnk_50;
     }
-    mUnk_44->func_02007228(mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
+    mUnk_44->SetBoxPosition(mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
 }
 
 void CMenuLabel::func_v4() {}
@@ -146,8 +146,8 @@ void CMenuLabel::func_0201adb4(COBJText *a1, s32 a2, s32 a3, s32 a4) {
     mUnk_4c = a2 << 0xc;
     mUnk_50 = a3 << 0xc;
     v1 = a4;
-    mUnk_54 = mUnk_44->mUnk_08[mUnk_38].mX << 0xc;
-    mUnk_58 = mUnk_44->mUnk_08[mUnk_38].mY << 0xc;
+    mUnk_54 = mUnk_44->mBoxes[mUnk_38].mX << 0xc;
+    mUnk_58 = mUnk_44->mBoxes[mUnk_38].mY << 0xc;
     mUnk_64 = v1;
     mUnk_68 = 0;
     mUnk_5c = (mUnk_4c - mUnk_54) / mUnk_64;

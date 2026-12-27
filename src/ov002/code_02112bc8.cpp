@@ -81,7 +81,7 @@ void CCommuTextPrimitive::func_v4() {
     v1 = data_ov002_0211fbc4[0];
     mUnk_30 = 0x1000;
     CopyString(mUnk_78, data_020aa770.func_0200918c(0x1000112, v1));
-    mUnk_d0 = data_020aa750.func_02008fb8(0x1000115);
+    mUnk_d0 = gFonts.FindFont(0x1000115);
     func_ov002_02113408();
     func_ov002_02113460();
     func_ov002_02113628(0);

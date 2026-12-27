@@ -20,109 +20,114 @@
 #include "main/code_0201e2f0.h"
 #include "main/code_0201d73c.h"
 
-void func_0200747c(struct TextPrinter *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    NNSG2dFont *v4;
-    SplitCharFunc *v5;
-    s32 v6;
-    s32 v7;
+void PrintHorizontalText(struct TextPrinter *printer, struct Unk0200747cB *textCanvas, s32 width, s32 left, s32 top,
+                         s32 color, u8 *text, s32 centered) {
+    s32 charSpacing;
+    s32 startX;
+    s32 textWidth;
+    NNSG2dFont *font;
+    SplitCharFunc *splitChar;
+    s32 code;
+    s32 tag;
 
-    v1 = a1->mUnk_08;
-    v2 = a3;
-    a0->mColor = a5;
-    a0->mText = a6;
-    a0->mIsInserting = 0;
-    a0->mLineHeight = a1->mUnk_0c + a1->mUnk_04->mPRes->mLinefeed - 4;
-    if (a7 != 0) {
-        v2 -= (v3 = NNSi_G2dFontGetStringWidth(a1->mUnk_04, a1->mUnk_08, a0->mText, 0)) % 2 + v3 / 2;
+    charSpacing = textCanvas->mUnk_08;
+    startX = left;
+    printer->mColor = color;
+    printer->mText = text;
+    printer->mIsInserting = FALSE;
+    printer->mLineHeight = textCanvas->mUnk_0c + textCanvas->mUnk_04->mPRes->mLinefeed - 4;
+    if (centered != 0) {
+        startX -=
+            (textWidth = NNSi_G2dFontGetStringWidth(textCanvas->mUnk_04, textCanvas->mUnk_08, printer->mText, NULL)) %
+                2 +
+            textWidth / 2;
     }
-    a0->mStartX = v2;
-    a0->mStartY = a4;
-    v4 = a1->mUnk_04;
-    v5 = v4->mCbCharSpliter;
-    a0->mPenX = a0->mStartX;
-    a0->mPenY = a0->mStartY;
+    printer->mStartX = startX;
+    printer->mStartY = top;
+    font = textCanvas->mUnk_04;
+    splitChar = font->mCbCharSpliter;
+    printer->mPenX = printer->mStartX;
+    printer->mPenY = printer->mStartY;
     while (TRUE) {
-        v6 = v5(a0);
-        if (v6 != 0) {
-            if (v6 == 0x5b) {
-                v7 = v5(a0);
-                switch (v7) {
-                    case 0x45:
-                        func_02007638(a0);
+        code = splitChar(printer);
+        if (code != 0) {
+            if (code == '[') {
+                tag = splitChar(printer);
+                switch (tag) {
+                    case 'E':
+                        BreakTextLine(printer);
                         break;
-                    case 0x52:
-                        func_02007660(a0);
+                    case 'R':
+                        BreakTwoTextLines(printer);
                         break;
-                    case 0x43:
-                        func_02007694(a0);
+                    case 'C':
+                        ReadTextColorTag(printer);
                         break;
-                    case 0x4d:
-                        func_020076f8(a0);
+                    case 'M':
+                        InsertPlayerNameText(printer);
                         break;
-                    case 0x50:
-                        func_02007734(a0);
+                    case 'P':
+                        InsertPokemonNameText(printer);
                         break;
-                    case 0x4e:
-                        a0->func_02007794();
+                    case 'N':
+                        printer->InsertNpcNameText();
                         break;
                 }
             } else {
-                a0->mPenX += NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v4, a0->mPenX, a0->mPenY, a0->mColor, v6);
-                a0->mPenX += v1;
+                printer->mPenX += NNS_G2dCharCanvasDrawChar(textCanvas->mUnk_00, font, printer->mPenX, printer->mPenY,
+                                                            printer->mColor, code);
+                printer->mPenX += charSpacing;
             }
             continue;
         }
-        if (a0->mIsInserting == 0) {
+        if (printer->mIsInserting == FALSE) {
             break;
         }
-        a0->mIsInserting = 0;
-        a0->mText = a0->mReturnText;
+        printer->mIsInserting = FALSE;
+        printer->mText = printer->mReturnText;
     }
 }
 
-void func_02007638(struct TextPrinter *a0) {
-    a0->mPenX = a0->mStartX;
-    a0->mPenY = a0->mPenY + a0->mLineHeight;
-    a0->mText = a0->mText + 1;
+void BreakTextLine(struct TextPrinter *printer) {
+    printer->mPenX = printer->mStartX;
+    printer->mPenY = printer->mPenY + printer->mLineHeight;
+    printer->mText = printer->mText + 1;
 }
 
-void func_02007660(struct TextPrinter *a0) {
-    s32 v1;
+void BreakTwoTextLines(struct TextPrinter *printer) {
+    s32 penY;
 
-    a0->mPenX = a0->mStartX;
-    v1 = a0->mPenY + a0->mLineHeight;
-    a0->mPenY = v1;
-    a0->mPenY = v1 + a0->mLineHeight;
-    a0->mText = a0->mText + 1;
+    printer->mPenX = printer->mStartX;
+    penY = printer->mPenY + printer->mLineHeight;
+    printer->mPenY = penY;
+    printer->mPenY = penY + printer->mLineHeight;
+    printer->mText = printer->mText + 1;
 }
 
-void func_02007694(struct TextPrinter *a0) {
-    a0->mText++;
-    s32 b0[7] = {1, 3, 5, 7, 9, 11, 13};
-    a0->mColor = b0[*a0->mText & 0xf];
-    a0->mText++;
-    a0->mText++;
+void ReadTextColorTag(struct TextPrinter *printer) {
+    printer->mText++;
+    s32 colors[7] = {1, 3, 5, 7, 9, 11, 13};
+    printer->mColor = colors[*printer->mText & 0xf];
+    printer->mText++;
+    printer->mText++;
 }
 
-void func_020076f8(struct TextPrinter *a0) {
-    a0->mText++;
-    a0->mText++;
-    a0->mReturnText = a0->mText;
-    a0->mText = (u8 *) func_0205c3a4_inline7()->mUnk_04;
-    a0->mIsInserting = 1;
+void InsertPlayerNameText(struct TextPrinter *printer) {
+    printer->mText++;
+    printer->mText++;
+    printer->mReturnText = printer->mText;
+    printer->mText = (u8 *) func_0205c3a4_inline7()->mUnk_04;
+    printer->mIsInserting = TRUE;
 }
 
-void func_02007734(struct TextPrinter *a0) {
-    s32 v1;
+void InsertPokemonNameText(struct TextPrinter *printer) {
+    s32 messageIndex;
 
-    a0->mText++;
-    v1 = a0->func_02007af4(*a0->mText & 0xf);
-    a0->mText++;
-    a0->mText++;
-    a0->mReturnText = a0->mText;
-    a0->mText = (u8 *) data_020aa770.func_0200918c(0x100010c, v1);
-    a0->mIsInserting = 1;
+    printer->mText++;
+    messageIndex = printer->GetInsertId(*printer->mText & 0xf);
+    printer->mText++;
+    printer->mText++;
+    printer->mReturnText = printer->mText;
+    printer->mText = (u8 *) data_020aa770.func_0200918c(0x100010c, messageIndex);
+    printer->mIsInserting = TRUE;
 }

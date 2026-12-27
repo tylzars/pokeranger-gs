@@ -170,8 +170,8 @@ Unkov003_02119264::Unkov003_02119264() : mUnk_9c(0), mUnk_a0(0), mUnk_a4(0), mUn
 void Unkov003_02119264::func_ov003_0211929c(Unk02009064 *a1) {
     mUnk_98 = a1;
     mUnk_a8 = a1->func_02009370();
-    data_020aa714.func_02008e30(0, 0, 0xc, 0x1000117);
-    data_020aa714.func_02008e30(0, 1, 0xc, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xc, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 1, 0xc, 0x1000117);
     mUnk_00.SetupBg(3, 5, 1);
     mUnk_00.InitBoxes(1);
     mUnk_00.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);

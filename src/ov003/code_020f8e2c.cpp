@@ -150,14 +150,14 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     }
     v10 = &mUnk_210;
     v10->InitBoxes(3);
-    data_020aa714.func_02008e30(1, 0, 0xf, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(1, 0, 0xf, 0x1000117);
     v12 = 0x50;
     v13 = 0x10c;
     v14 = 0x60;
     for (v11 = 0; v11 < 3; v11++) {
-        func_02006de4(&mUnk_210, v11, 0, (v12 << 3) + 0x7000000, 0x1c, 2, 0x10, v14, v13, -1, 2, 0xf, 0x1000115, 0, 0);
-        v12 += ((Unkov003_020f8eacU *) mUnk_210.mUnk_0c)->mUnk_0c[v11].mUnk_00;
-        v15 = &((Unkov003_020f8eacW *) mUnk_210.mUnk_08)->mUnk_00[v11];
+        InitObjTextBox(&mUnk_210, v11, 0, (v12 << 3) + 0x7000000, 0x1c, 2, 0x10, v14, v13, -1, 2, 0xf, 0x1000115, 0, 0);
+        v12 += ((Unkov003_020f8eacU *) mUnk_210.mObjBoxes)->mUnk_0c[v11].mUnk_00;
+        v15 = &((Unkov003_020f8eacW *) mUnk_210.mBoxes)->mUnk_00[v11];
         v16 = &mUnk_210;
         v13 += v15->mUnk_30 * v15->mUnk_34;
         v16->ClearBox(v11, 0);
@@ -449,7 +449,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
 
     data_020aa770.func_0200910c(0x1000000);
     data_020aa770.func_0200910c(0x100010c);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000117);
     a = new CBGText;
     a->SetupBg(2, 1, 3);
     a->InitBoxes(1);

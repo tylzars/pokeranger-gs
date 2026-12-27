@@ -44,9 +44,9 @@ void Unkov028_020db9d8::func_ov028_020dc33c() {
     s32 z9;
 
     data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
-    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(0, 1, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
     v2->SetupBg(2, 4, 1);
     v2->InitBoxes(1);
@@ -120,8 +120,7 @@ s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020
         } else {
             v11 = data_020aa770.func_0200918c(0x10000e8, v9);
         }
-        v12 = (NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10
-              << 1;
+        v12 = (NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10 << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
         if (e[v8].mUnk_00 == 0) {
             (a1)->InitBox(0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);

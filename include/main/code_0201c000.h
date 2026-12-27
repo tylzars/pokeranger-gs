@@ -47,7 +47,7 @@ public:
     /* 0048 */ s32 mUnk_48;
     /* 004c */ s32 mUnk_4c;
     /* 0050 */ COBJText mUnk_50;
-    /* 0098 */ struct Unk02007b08 mUnk_98[3];
+    /* 0098 */ struct MessagePrinter mUnk_98[3];
     /* 03b0 */ s32 mUnk_3b0;
     /* 03b4 */ s32 mUnk_3b4;
     /* 03b8 */ s32 mUnk_3b8;

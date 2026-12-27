@@ -23,76 +23,77 @@
 #include "main/code_02001000.h"
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
+#include "registers.h"
 
-Unk020aa714 data_020aa714;
+PaletteFiles gPaletteFiles;
 
-char data_020a2120[3] = "%d";
-s32 Unk02007b08::func_02008470() {
-    s32 v4;
+char gNumberFormat[3] = "%d";
+s32 MessagePrinter::InsertTagF() {
+    s32 messageIndex;
 
-    mUnk_74++;
-    v4 = func_02008c90(*mUnk_74 & 0xf);
-    mUnk_74++;
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x100010a, v4);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    messageIndex = GetMessageParam(*mText & 0xf);
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010a, messageIndex);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_020084d4() {
-    s32 v4;
+s32 MessagePrinter::InsertTagT() {
+    s32 messageIndex;
 
-    mUnk_74++;
-    v4 = func_02008c90(*mUnk_74 & 0xf);
-    mUnk_74++;
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x100010d, v4);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    messageIndex = GetMessageParam(*mText & 0xf);
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010d, messageIndex);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_02008538() {
-    s32 v4;
+s32 MessagePrinter::InsertTagZ() {
+    s32 messageIndex;
 
-    mUnk_74++;
-    v4 = func_02008c90(*mUnk_74 & 0xf);
-    mUnk_74++;
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x1000108, v4);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    messageIndex = GetMessageParam(*mText & 0xf);
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x1000108, messageIndex);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_0200859c() {
-    s32 v4;
+s32 MessagePrinter::InsertTagX() {
+    s32 messageIndex;
 
-    mUnk_74++;
-    v4 = func_02008c90(*mUnk_74 & 0xf);
-    mUnk_74++;
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x1000107, v4);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    messageIndex = GetMessageParam(*mText & 0xf);
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x1000107, messageIndex);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
-extern char data_020a2120[];
+extern char gNumberFormat[];
 
-s32 Unk02007b08::func_02008600() {
-    s32 v3;
+s32 MessagePrinter::InsertNumber() {
+    s32 number;
 
-    mUnk_74++;
-    v3 = func_02008c90(*mUnk_74 & 0xf);
-    mUnk_74++;
-    mUnk_74++;
-    OS_SPrintf(mUnk_80, data_020a2120, v3);
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) mUnk_80;
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    number = GetMessageParam(*mText & 0xf);
+    mText++;
+    mText++;
+    OS_SPrintf(mNumberText, gNumberFormat, number);
+    mReturnText = mText;
+    mText = (u8 *) mNumberText;
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
 static inline u8 ReadScriptNibble(u8 **p) {
@@ -102,318 +103,320 @@ static inline u8 ReadScriptNibble(u8 **p) {
 }
 
 // non-matching: regs
-s32 Unk02007b08::func_02008668() {
+s32 MessagePrinter::InsertPokemonNameByIndex() {
     s32 v;
 
-    mUnk_74++;
-    v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
-    v += ReadScriptNibble(&mUnk_74);
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x100010c, v);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    v = ReadScriptNibble(&mText);
+    v = v * 100 + ReadScriptNibble(&mText) * 10;
+    v += ReadScriptNibble(&mText);
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010c, v);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
 // non-matching: regs
-s32 Unk02007b08::func_020086f0() {
+s32 MessagePrinter::InsertNpcNameByIndex() {
     s32 v;
 
-    mUnk_74++;
-    v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
-    v += ReadScriptNibble(&mUnk_74);
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x100010b, v);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    v = ReadScriptNibble(&mText);
+    v = v * 100 + ReadScriptNibble(&mText) * 10;
+    v += ReadScriptNibble(&mText);
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010b, v);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
 // non-matching: regs
-s32 Unk02007b08::func_02008778() {
+s32 MessagePrinter::InsertTagFByIndex() {
     s32 v;
 
-    mUnk_74++;
-    v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
-    v += ReadScriptNibble(&mUnk_74);
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x100010a, v);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    v = ReadScriptNibble(&mText);
+    v = v * 100 + ReadScriptNibble(&mText) * 10;
+    v += ReadScriptNibble(&mText);
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010a, v);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
 // non-matching: regs
-s32 Unk02007b08::func_02008800() {
+s32 MessagePrinter::InsertTagTByIndex() {
     s32 v;
 
-    mUnk_74++;
-    v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
-    v += ReadScriptNibble(&mUnk_74);
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x100010d, v);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    v = ReadScriptNibble(&mText);
+    v = v * 100 + ReadScriptNibble(&mText) * 10;
+    v += ReadScriptNibble(&mText);
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010d, v);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
 // non-matching: regs
-s32 Unk02007b08::func_02008888() {
+s32 MessagePrinter::InsertTagZByIndex() {
     s32 v;
 
-    mUnk_74++;
-    v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
-    v += ReadScriptNibble(&mUnk_74);
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x1000108, v);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    v = ReadScriptNibble(&mText);
+    v = v * 100 + ReadScriptNibble(&mText) * 10;
+    v += ReadScriptNibble(&mText);
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x1000108, v);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
 // non-matching: regs
-s32 Unk02007b08::func_02008910() {
+s32 MessagePrinter::InsertTagXByIndex() {
     s32 v;
 
-    mUnk_74++;
-    v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
-    v += ReadScriptNibble(&mUnk_74);
-    mUnk_74++;
-    mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) data_020aa770.func_0200918c(0x1000107, v);
-    mUnk_7c = 1;
-    return 0;
+    mText++;
+    v = ReadScriptNibble(&mText);
+    v = v * 100 + ReadScriptNibble(&mText) * 10;
+    v += ReadScriptNibble(&mText);
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x1000107, v);
+    mIsInserting = TRUE;
+    return FALSE;
 }
 
-void Unk02007b08::func_02008998(s32 a1) {
-    struct TextBox *v1;
-    s32 v2;
+void MessagePrinter::ClearBoxAndIcons(s32 color) {
+    struct TextBox *box;
+    s32 i;
 
-    v1 = mUnk_04;
-    v1->mCharCanvas.mVtable->mPClear(&v1->mCharCanvas, a1);
-    for (v2 = 0; v2 < 4; v2++) {
-        mUnk_1c[v2].func_0200b8f8();
+    box = mCanvasBox;
+    box->mCharCanvas.mVtable->mPClear(&box->mCharCanvas, color);
+    for (i = 0; i < 4; i++) {
+        mIconCells[i].func_0200b8f8();
     }
 }
 
-void Unk02007b08::func_020089d8() {
-    mUnk_a0 = 1;
+void MessagePrinter::ForceCharInterval() {
+    mIsIntervalForced = TRUE;
 }
 
-void Unk02007b08::func_020089e4() {
-    mUnk_a0 = 0;
+void MessagePrinter::UnforceCharInterval() {
+    mIsIntervalForced = FALSE;
 }
 
-void Unk02007b08::func_020089f0(s32 a1) {
-    mUnk_a4 = 1;
-    mUnk_a8 = a1;
-    mUnk_ac = 0;
+void MessagePrinter::SetAutoAdvance(s32 waitFrames) {
+    mIsAutoAdvance = TRUE;
+    mAutoAdvanceDelay = waitFrames;
+    mAutoAdvanceTimer = 0;
 }
 
-void Unk02007b08::func_02008a08() {
-    mUnk_a4 = 0;
-    mUnk_a8 = 0;
-    mUnk_ac = 0;
+void MessagePrinter::ClearAutoAdvance() {
+    mIsAutoAdvance = FALSE;
+    mAutoAdvanceDelay = 0;
+    mAutoAdvanceTimer = 0;
 }
 
-void Unk02007b08::func_02008a1c(s32 a1) {
-    mUnk_b0 = 1;
-    mUnk_b4 = a1;
-    mUnk_b8 = 0;
+void MessagePrinter::SetAutoClose(s32 waitFrames) {
+    mIsAutoClose = TRUE;
+    mAutoCloseDelay = waitFrames;
+    mAutoCloseTimer = 0;
 }
 
-void Unk02007b08::func_02008a34() {
-    mUnk_b0 = 0;
-    mUnk_b4 = 0;
-    mUnk_b8 = 0;
+void MessagePrinter::ClearAutoClose() {
+    mIsAutoClose = FALSE;
+    mAutoCloseDelay = 0;
+    mAutoCloseTimer = 0;
 }
 
-void Unk02007b08::func_02008a48(s32 a1) {
-    mUnk_c0 = a1;
-    mUnk_c4 = 0;
+void MessagePrinter::SetCharInterval(s32 interval) {
+    mCharInterval = interval;
+    mIntervalFrames = 0;
 }
 
-void Unk02007b08::func_02008a58() {
-    mUnk_c0 = mUnk_bc;
-    mUnk_c4 = 0;
+void MessagePrinter::ResetCharInterval() {
+    mCharInterval = mDefaultCharInterval;
+    mIntervalFrames = 0;
 }
 
-void Unk02007b08::func_02008a6c(s32 a1) {
-    mUnk_d8 = a1;
+void MessagePrinter::SetColor(s32 color) {
+    mColor = color;
 }
 
-void Unk02007b08::func_02008a74() {
-    s32 v1;
-    s32 v2;
+void MessagePrinter::UpdateInputAndWait() {
+    s32 lineTimer;
+    s32 pageTimer;
 
-    if (mUnk_a0 == 0) {
-        if (func_02008c24() != 0) {
-            mUnk_c0 = 1;
+    if (mIsIntervalForced == FALSE) {
+        if (IsAdvanceInputDown() != FALSE) {
+            mCharInterval = 1;
         } else {
-            mUnk_c0 = mUnk_bc;
+            mCharInterval = mDefaultCharInterval;
         }
     }
-    if (mUnk_9c == 3) {
-        if (mUnk_a4 == 1) {
-            v1 = mUnk_ac;
-            if (v1 != 0) {
-                mUnk_ac = v1 - 1;
+    if (mState == MESSAGE_STATE_WAIT_LINE) {
+        if (mIsAutoAdvance == TRUE) {
+            lineTimer = mAutoAdvanceTimer;
+            if (lineTimer != 0) {
+                mAutoAdvanceTimer = lineTimer - 1;
                 return;
             }
-            mUnk_9c = 4;
-            mUnk_dc = 0;
-        } else if (func_02008bc4() != 0) {
-            mUnk_9c = 4;
-            mUnk_dc = 0;
+            mState = MESSAGE_STATE_SCROLL_LINE;
+            mScrollFrames = 0;
+        } else if (IsAdvanceInputPressed() != FALSE) {
+            mState = MESSAGE_STATE_SCROLL_LINE;
+            mScrollFrames = 0;
         }
     }
-    if (mUnk_9c != 7) {
+    if (mState != MESSAGE_STATE_WAIT_PAGE) {
         return;
     }
-    if (mUnk_a4 == 1) {
-        v2 = mUnk_ac;
-        if (v2 != 0) {
-            mUnk_ac = v2 - 1;
+    if (mIsAutoAdvance == TRUE) {
+        pageTimer = mAutoAdvanceTimer;
+        if (pageTimer != 0) {
+            mAutoAdvanceTimer = pageTimer - 1;
             return;
         }
-        mUnk_9c = 8;
-        mUnk_dc = 0;
+        mState = MESSAGE_STATE_SCROLL_PAGE;
+        mScrollFrames = 0;
         return;
     }
-    if (func_02008bc4() == 0) {
+    if (IsAdvanceInputPressed() == FALSE) {
         return;
     }
-    mUnk_9c = 8;
-    mUnk_dc = 0;
+    mState = MESSAGE_STATE_SCROLL_PAGE;
+    mScrollFrames = 0;
 }
 
-s32 Unk02007b08::func_02008b64() {
-    s32 v1;
-    s32 v2;
+s32 MessagePrinter::IsMessageActive() {
+    s32 state;
+    s32 closeTimer;
 
-    v1 = mUnk_9c;
-    if (v1 == 0 || v1 == 6) {
-        return 0;
+    state = mState;
+    if (state == MESSAGE_STATE_STOPPED || state == MESSAGE_STATE_CHOICE) {
+        return FALSE;
     }
-    if (v1 == 5) {
-        if (mUnk_b0 == 1) {
-            v2 = mUnk_b8;
-            if (v2 != 0) {
-                mUnk_b8 = v2 - 1;
+    if (state == MESSAGE_STATE_END) {
+        if (mIsAutoClose == TRUE) {
+            closeTimer = mAutoCloseTimer;
+            if (closeTimer != 0) {
+                mAutoCloseTimer = closeTimer - 1;
             } else {
-                return 0;
+                return FALSE;
             }
-        } else if (func_02008bc4() != 0) {
-            return 0;
+        } else if (IsAdvanceInputPressed() != FALSE) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 Unk02007b08::func_02008bc4() {
-    CTouchPanel *gp = &gTouchInput.mDirect;
-    CPadKey *v1 = &gKeyInput.mPad;
+s32 MessagePrinter::IsAdvanceInputPressed() {
+    CTouchPanel *touchPanel = &gTouchInput.mDirect;
+    CPadKey *keys = &gKeyInput.mPad;
 
-    if ((u16) (v1->mPressed & 1) || (u16) (v1->mPressed & 0x200) || (u16) (v1->mPressed & 2) || gp->mPressed) {
-        return 1;
+    if ((u16) (keys->mPressed & PAD_KEY_A) || (u16) (keys->mPressed & PAD_KEY_L) ||
+        (u16) (keys->mPressed & PAD_KEY_B) || touchPanel->mPressed) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 Unk02007b08::func_02008c24() {
-    CTouchPanel *gp = &gTouchInput.mDirect;
-    CPadKey *v1 = &gKeyInput.mPad;
+s32 MessagePrinter::IsAdvanceInputDown() {
+    CTouchPanel *touchPanel = &gTouchInput.mDirect;
+    CPadKey *keys = &gKeyInput.mPad;
 
-    if ((u16) (v1->mDown & 1) || (u16) (v1->mDown & 0x200) || (u16) (v1->mDown & 2) || gp->mDown) {
-        return 1;
+    if ((u16) (keys->mDown & PAD_KEY_A) || (u16) (keys->mDown & PAD_KEY_L) || (u16) (keys->mDown & PAD_KEY_B) ||
+        touchPanel->mDown) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void Unk02007b08::func_02008c84(s32 a1, s32 a2) {
-    mUnk_e0[a1] = a2;
+void MessagePrinter::SetMessageParam(s32 index, s32 value) {
+    mParams[index] = value;
 }
 
-s32 Unk02007b08::func_02008c90(s32 a1) {
-    return mUnk_e0[a1];
+s32 MessagePrinter::GetMessageParam(s32 index) {
+    return mParams[index];
 }
 
-Unk02008cdcZ::Unk02008cdcZ() {}
+TextFont::TextFont() {}
 
-Unk02008cdcZ::~Unk02008cdcZ() {
-    CBinaryFile *v1 = &mUnk_04;
+TextFont::~TextFont() {
+    CBinaryFile *v1 = &mFile;
 
     v1->OnLoad();
 }
 
-void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1) {
-    CBinaryFileLoadManage *v1;
-    s32 v2;
+void LoadFontFile(struct TextFont *entry, s32 fileId) {
+    CBinaryFileLoadManage *loader;
+    s32 wasAsync;
 
-    v1 = gBinaryFileLoadManage;
-    a0->mUnk_00 = a1;
-    v2 = v1->mIsAsync;
-    gBinaryFileLoadManage->SetAsync(0, "TextFont.cpp", 0x31, __FUNCTION__);
-    v1->Load(&a0->mUnk_04, a0->mUnk_00, 0, 0);
-    InitFontUtf8(&a0->mUnk_1c, a0->mUnk_04.mUnk_0c);
-    gBinaryFileLoadManage->SetAsync(v2, "TextFont.cpp", 0x3f, __FUNCTION__);
+    loader = gBinaryFileLoadManage;
+    entry->mFileId = fileId;
+    wasAsync = loader->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(FALSE, "TextFont.cpp", 0x31, __FUNCTION__);
+    loader->Load(&entry->mFile, entry->mFileId, NULL, 0);
+    InitFontUtf8(&entry->mFont, entry->mFile.mUnk_0c);
+    gBinaryFileLoadManage->SetAsync(wasAsync, "TextFont.cpp", 0x3f, __FUNCTION__);
 }
 
-Unk020aa714::Unk020aa714() : mUnk_38(0) {}
+PaletteFiles::PaletteFiles() : mUnk_38(0) {}
 
-Unk020aa714::~Unk020aa714() {}
+PaletteFiles::~PaletteFiles() {}
 
-void Unk020aa714::func_02008dd8(s32 a1, s32 a2) {
-    s32 v1;
+void PaletteFiles::LoadPaletteFile(s32 index, s32 fileId) {
+    s32 heap;
 
-    v1 = GetCurrentHeap();
+    heap = GetCurrentHeap();
     SetCurrentHeap(0);
-    gBinaryFileLoadManage->Load(&mUnk_00[a1], a2, 0, 0);
-    SetCurrentHeap(v1);
+    gBinaryFileLoadManage->Load(&mFiles[index], fileId, NULL, 0);
+    SetCurrentHeap(heap);
 }
 
-void Unk020aa714::func_02008e30(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    CNCLRFile *v2;
-    s32 v3;
+void PaletteFiles::UploadRowByFileId(s32 isObj, s32 screen, s32 row, s32 fileId) {
+    s32 index;
+    CNCLRFile *file;
+    s32 isLoaded;
 
-    v1 = 0;
-    v2 = mUnk_00;
+    index = 0;
+    file = mFiles;
     do {
-        v3 = v2->mUnk_14 == 5;
-        if (v3 != 0 && a4 == v2->mUnk_10) {
-            func_02008ea4(v1, a1, a2, a3);
+        isLoaded = file->mUnk_14 == 5;
+        if (isLoaded != 0 && fileId == file->mUnk_10) {
+            UploadFileRow(index, isObj, screen, row);
             return;
         }
-        v1++;
-        v2++;
-    } while (v1 < 2);
+        index++;
+        file++;
+    } while (index < 2);
 }
 
-s32 Unk020aa714::func_02008e9c() {
-    return 1;
+s32 PaletteFiles::IsReady() {
+    return TRUE;
 }
 
-void Unk020aa714::func_02008ea4(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CNCLRFile *v1;
-    s32 v2;
-    NNSG2dPaletteData *v3;
+void PaletteFiles::UploadFileRow(s32 index, s32 isObj, s32 screen, s32 row) {
+    CNCLRFile *file;
+    s32 isLoaded;
+    NNSG2dPaletteData *palette;
 
-    v1 = &mUnk_00[a1];
-    v2 = v1->mUnk_14 == 5;
-    if (v2 == 0) {
+    file = &mFiles[index];
+    isLoaded = file->mUnk_14 == 5;
+    if (isLoaded == 0) {
         return;
     }
-    v3 = v1->mUnk_18;
-    if (a2 == 0) {
-        func_020098c4(a3, v3->mRawData, a4 << 5, 0x20);
+    palette = file->mUnk_18;
+    if (isObj == 0) {
+        func_020098c4(screen, palette->mRawData, row << 5, 0x20);
         return;
     }
-    func_020098e8(a3, v3->mRawData, a4 << 5, 0x20);
+    func_020098e8(screen, palette->mRawData, row << 5, 0x20);
 }

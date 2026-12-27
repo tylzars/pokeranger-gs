@@ -224,8 +224,8 @@ void CSignMemoNewState::func_v17() {
     CBGText *v2;
     const void *v4;
 
-    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
     v2->SetupBg(2, 6, 3);
     v2->InitBoxes(1);

@@ -52,12 +52,12 @@ void CSkyObjMessage::func_ov003_02115bac(s32 a1, s32 a2) {
     v1 = &mUnk_1d4;
     v1->InitBoxes(1);
     v2 = mUnk_220;
-    func_02006de4(&mUnk_1d4, 0, 0, -0xf8fffd80, 0x20, 2, 0, 0, 0x280, mUnk_230, 4, v2 == 0x1000115 ? 0xe : 0xf, v2,
-                  mUnk_21c, 0);
+    InitObjTextBox(&mUnk_1d4, 0, 0, -0xf8fffd80, 0x20, 2, 0, 0, 0x280, mUnk_230, 4, v2 == 0x1000115 ? 0xe : 0xf, v2,
+                   mUnk_21c, 0);
 }
 
 void CSkyObjMessage::func_ov003_02115c50() {
-    mUnk_1d4.func_02006d98();
+    mUnk_1d4.Release();
 }
 
 void CSkyObjMessage::func_ov003_02115c60(CActorDataManage *a1) {
@@ -134,7 +134,7 @@ void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {
 }
 
 void CSkyObjMessage::func_ov003_02115e80(Unk020031ac *a1) {
-    mUnk_1d4.func_02007228(0, (a1->mUnk_00 >> 0xc) + mUnk_228, (a1->mUnk_04 >> 0xc) + 1);
+    mUnk_1d4.SetBoxPosition(0, (a1->mUnk_00 >> 0xc) + mUnk_228, (a1->mUnk_04 >> 0xc) + 1);
 }
 
 void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
@@ -155,7 +155,7 @@ void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
 s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {
     s32 v1;
 
-    return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(mUnk_220), (v1 = mUnk_230), a1, 0);
+    return NNSi_G2dFontGetStringWidth(gFonts.FindFont(mUnk_220), (v1 = mUnk_230), a1, 0);
 }
 
 s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Unk020031ac *a2) {

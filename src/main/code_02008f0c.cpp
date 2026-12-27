@@ -24,56 +24,56 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 
-Fonts data_020aa750;
+Fonts gFonts;
 
-Fonts::Fonts() : mFontCount(0), mFonts(0) {}
+Fonts::Fonts() : mFontCount(0), mFonts(NULL) {}
 
 Fonts::~Fonts() {
     if (mFonts) {
         delete[] mFonts;
-        mFonts = 0;
+        mFonts = NULL;
     }
 }
 
-void Fonts::func_02008f54(s32 a1) {
-    if (mFonts != 0) {
+void Fonts::InitFonts(s32 count) {
+    if (mFonts != NULL) {
         return;
     }
-    mFonts = new Unk02008cdcZ[a1];
-    mFontCount = a1;
+    mFonts = new TextFont[count];
+    mFontCount = count;
 }
 
-void Fonts::func_02008f9c(s32 a1, s32 a2) {
-    LoadFontFile(&mFonts[a1], a2);
+void Fonts::LoadFont(s32 index, s32 fileId) {
+    LoadFontFile(&mFonts[index], fileId);
 }
 
-NNSG2dFont *Fonts::func_02008fb8(s32 a1) {
-    s32 v2;
+NNSG2dFont *Fonts::FindFont(s32 fileId) {
+    s32 i;
 
-    for (v2 = 0; v2 < mFontCount; v2++) {
-        if (a1 == mFonts[v2].mUnk_00) {
-            return &mFonts[v2].mUnk_1c;
+    for (i = 0; i < mFontCount; i++) {
+        if (fileId == mFonts[i].mFileId) {
+            return &mFonts[i].mFont;
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 Fonts::func_02009008(s32 a1) {
-    s32 v2;
-    struct Unk02008cdcZ *v3;
-    s32 v1;
+s32 Fonts::FindFontIndex(s32 fileId) {
+    s32 index;
+    struct TextFont *entry;
+    s32 count;
 
-    v1 = mFontCount;
-    v2 = 0;
-    if (v1 > 0) {
-        v3 = mFonts;
+    count = mFontCount;
+    index = 0;
+    if (count > 0) {
+        entry = mFonts;
         do {
-            if (a1 == v3->mUnk_00) {
-                return v2;
+            if (fileId == entry->mFileId) {
+                return index;
             }
-            v2++;
-            v3++;
-        } while (v2 < v1);
+            index++;
+            entry++;
+        } while (index < count);
     }
     return -1;
 }

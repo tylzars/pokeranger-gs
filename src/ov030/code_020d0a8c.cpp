@@ -422,8 +422,8 @@ void CSignMemoListState::func_ov030_020d1864() {
     CBGText *v4;
 
     data_ov030_020d5e20->func_ov030_020d08a8(0x1000104);
-    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     mUnk_1acc0.SetupBg(2, 4, 3);
     v1 = &mUnk_1acc0;
     v1->InitBoxes(1);

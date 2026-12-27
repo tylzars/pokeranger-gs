@@ -1026,9 +1026,9 @@ void CDictionaryScene::func_ov009_020d2ae8(s32 a1, s32 a2, const char *a3, s32 a
     s32 c = mUnk_259c;
     d = c + 1;
 
-    func_02006de4(mUnk_25a0, c, 1, mUnk_2594, e, 3, a1, a2, mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
-    mUnk_2594 += mUnk_25a0->mUnk_0c[c].mUnk_0c << 3;
-    struct TextBox *f = &mUnk_25a0->mUnk_08[c];
+    InitObjTextBox(mUnk_25a0, c, 1, mUnk_2594, e, 3, a1, a2, mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
+    mUnk_2594 += mUnk_25a0->mObjBoxes[c].mOamCount << 3;
+    struct TextBox *f = &mUnk_25a0->mBoxes[c];
     mUnk_2598 += f->mWidth * f->mHeight;
     mUnk_259c++;
     mUnk_25a0->ClearBox(c, 0);
@@ -1036,9 +1036,9 @@ void CDictionaryScene::func_ov009_020d2ae8(s32 a1, s32 a2, const char *a3, s32 a
     if (a5 == 0) {
         return;
     }
-    func_02006de4(mUnk_25a0, d, 1, mUnk_2594, e, 3, a1, a2, mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
-    mUnk_2594 += mUnk_25a0->mUnk_0c[d].mUnk_0c << 3;
-    f = &mUnk_25a0->mUnk_08[d];
+    InitObjTextBox(mUnk_25a0, d, 1, mUnk_2594, e, 3, a1, a2, mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
+    mUnk_2594 += mUnk_25a0->mObjBoxes[d].mOamCount << 3;
+    f = &mUnk_25a0->mBoxes[d];
     mUnk_2598 += f->mWidth * f->mHeight;
     mUnk_259c++;
     mUnk_25a0->ClearBox(d, 0);

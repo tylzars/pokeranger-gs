@@ -107,7 +107,7 @@ void CCaptureResultState::Init(CCaptureContext *a1) {
 }
 
 void CCaptureResultState::func_v4(CCaptureContext *a1) {
-    mUnk_110->func_02006d98();
+    mUnk_110->Release();
     if (mUnk_110) {
         delete mUnk_110;
         mUnk_110 = 0;
@@ -209,7 +209,7 @@ void CCaptureResultState::func_ov003_020fb4a8() {
     if (((data_ov003_0211e224))->func_ov003_020d4088() == 0) {
         func_020097c4(1, 0, 0);
     }
-    func_02006de4(mUnk_110, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
+    InitObjTextBox(mUnk_110, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
     v1 = data_020aa770.func_0200918c(0x10000e9, 0x23);
     v2 = mUnk_110;
     v2->PrintText(0, 0x40, 0, 9, v1, 1);

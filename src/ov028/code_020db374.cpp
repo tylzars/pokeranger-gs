@@ -18,8 +18,8 @@ void func_ov028_020db38c(Unkov028_020db374 *a0) {
     const char *v4;
     s32 i;
 
-    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(0, 1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, 1, 0xe, 0x1000117);
     v1 = new CBGText();
     v1->SetupBg(2, 2, 1);
     v1->InitBoxes(1);

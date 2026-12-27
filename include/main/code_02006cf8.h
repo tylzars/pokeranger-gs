@@ -5,7 +5,7 @@
 #include "main/code_020064ac.h"
 
 struct TextBox;
-struct Unk0200724cB;
+struct ObjTextBox;
 
 class COBJText : public CTextBase {
 public:
@@ -21,14 +21,14 @@ public:
     virtual s32 func_v9(s32 a1);
     virtual void ArrangeBox(s32 a1);
     virtual void SetInsertId(s32 a1, s32 a2);
-    virtual void func_v12(s32 a1);
-    void func_02007228(s32 a1, s32 a2, s32 a3);
-    void func_0200724c(s32 a1, s32 a2);
-    void func_02006d98();
+    virtual void GetInsertId(s32 a1);
+    void SetBoxPosition(s32 a1, s32 a2, s32 a3);
+    void SetBoxDoubleSize(s32 a1, s32 a2);
+    void Release();
 
-    /* 04 */ NNSG2dFont *mUnk_04;
-    /* 08 */ struct TextBox *mUnk_08;
-    /* 0c */ struct Unk0200724cB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct TextPrinter mUnk_14;
+    /* 04 */ NNSG2dFont *mFont;
+    /* 08 */ struct TextBox *mBoxes;
+    /* 0c */ struct ObjTextBox *mObjBoxes;
+    /* 10 */ s32 mBoxCount;
+    /* 14 */ struct TextPrinter mPrinter;
 };
