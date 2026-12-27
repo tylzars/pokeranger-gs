@@ -15,9 +15,9 @@ CFieldTargetObject::CFieldTargetObject() : mState(0), mParamFlags(0) {
     mTouchRect.mUnk_0c = 0;
     mTouchable.mUnk_04 = this;
     mTouchable.mUnk_0c = 0x5000;
-    mAreaShape.mUnk_04 = this;
-    mBlockShape.mUnk_04 = this;
-    mUnk_7dc &= ~8;
+    mAreaShape.mListener = this;
+    mBlockShape.mListener = this;
+    mFieldFlags &= ~FIELD_ACTOR_AUTO_WALK_ANIM;
     mScriptRunner.Init(mScriptStack, 0x20);
     mIsAreaShapeEnabled = FALSE;
     mIsBlockShapeEnabled = FALSE;
@@ -60,17 +60,17 @@ s32 CFieldTargetObject::UpdateTargetObject(s32 frames) {
     areaTop = GetPosition()->mY + (param->mAreaY << 0xc) - param->mAreaHeight * 0x1000 / 2;
     areaLeft = GetPosition()->mX + (mParam->mAreaX << 0xc) - (mParam->mAreaWidth << 0xc) / 2;
     isEllipse = mParam->mIsEllipse;
-    mAreaShape.mUnk_08.mUnk_00 = areaLeft;
-    mAreaShape.mUnk_08.mUnk_04 = areaTop;
-    mAreaShape.mUnk_08.mUnk_08 = areaWidth;
-    mAreaShape.mUnk_08.mUnk_0c = areaHeight;
-    mAreaShape.mUnk_1c = isEllipse;
+    mAreaShape.mRect.mUnk_00 = areaLeft;
+    mAreaShape.mRect.mUnk_04 = areaTop;
+    mAreaShape.mRect.mUnk_08 = areaWidth;
+    mAreaShape.mRect.mUnk_0c = areaHeight;
+    mAreaShape.mIsCapsule = isEllipse;
     isEllipseForSecond = mParam->mIsEllipse;
-    mBlockShape.mUnk_08.mUnk_00 = areaLeft;
-    mBlockShape.mUnk_08.mUnk_04 = areaTop;
-    mBlockShape.mUnk_08.mUnk_08 = areaWidth;
-    mBlockShape.mUnk_08.mUnk_0c = areaHeight;
-    mBlockShape.mUnk_1c = isEllipseForSecond;
+    mBlockShape.mRect.mUnk_00 = areaLeft;
+    mBlockShape.mRect.mUnk_04 = areaTop;
+    mBlockShape.mRect.mUnk_08 = areaWidth;
+    mBlockShape.mRect.mUnk_0c = areaHeight;
+    mBlockShape.mIsCapsule = isEllipseForSecond;
     context = gFieldContext;
     Vec2 cameraCenter = context->mCamera.mCenter;
     if (AbsValue(cameraCenter.mX - GetPosition()->mX) < 0xc0000) {
@@ -158,16 +158,16 @@ void CFieldTargetObject::InitAreaCollision(s32 offsetX, s32 offsetY, s32 width, 
     fixedWidth = width << 0xc;
     x = GetPosition()->mX + (offsetX << 0xc) - FX_Mul(fixedWidth, 0x800);
 
-    mAreaShape.mUnk_08.mUnk_00 = x;
-    mAreaShape.mUnk_08.mUnk_04 = y;
-    mAreaShape.mUnk_08.mUnk_08 = fixedWidth;
-    mAreaShape.mUnk_08.mUnk_0c = fixedHeight;
-    mAreaShape.mUnk_1c = isEllipse;
-    mBlockShape.mUnk_08.mUnk_00 = x;
-    mBlockShape.mUnk_08.mUnk_04 = y;
-    mBlockShape.mUnk_08.mUnk_08 = fixedWidth;
-    mBlockShape.mUnk_08.mUnk_0c = fixedHeight;
-    mBlockShape.mUnk_1c = isEllipse;
+    mAreaShape.mRect.mUnk_00 = x;
+    mAreaShape.mRect.mUnk_04 = y;
+    mAreaShape.mRect.mUnk_08 = fixedWidth;
+    mAreaShape.mRect.mUnk_0c = fixedHeight;
+    mAreaShape.mIsCapsule = isEllipse;
+    mBlockShape.mRect.mUnk_00 = x;
+    mBlockShape.mRect.mUnk_04 = y;
+    mBlockShape.mRect.mUnk_08 = fixedWidth;
+    mBlockShape.mRect.mUnk_0c = fixedHeight;
+    mBlockShape.mIsCapsule = isEllipse;
     ((FieldCollisionList *) &gTargetAreaCollisions)->AddShape(&mAreaShape);
     gTargetBlockCollisions.AddShape(&mBlockShape);
 }
@@ -220,33 +220,33 @@ void CFieldTargetObject::SetPlacementData(s32 kind, s32 a2, s32 value2, u16 valu
     mPlacementValue5 = value5;
     a2 = (mParamFlags & 1) != 0;
     if (mEnabled != 0) {
-        flags = mAreaShape.mUnk_18;
+        flags = mAreaShape.mFlags;
         if (a2 != 0) {
-            mAreaShape.mUnk_18 = flags | FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = flags | FIELD_SHAPE_ENABLED;
         } else {
-            mAreaShape.mUnk_18 = flags & ~FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = flags & ~FIELD_SHAPE_ENABLED;
         }
     }
     mIsAreaShapeEnabled = a2;
     if ((mParamFlags & 2) != 0) {
         mSortOffsetY = -0x200;
-        shadow = &mUnk_5e0;
+        shadow = &mShadow;
         shadow->Disable();
     }
     a2 = (mParamFlags & 4) != 0;
     if (mEnabled != 0) {
-        secondFlags = mBlockShape.mUnk_18;
+        secondFlags = mBlockShape.mFlags;
         if (a2 != 0) {
-            mBlockShape.mUnk_18 = secondFlags | FIELD_SHAPE_ENABLED;
+            mBlockShape.mFlags = secondFlags | FIELD_SHAPE_ENABLED;
         } else {
-            mBlockShape.mUnk_18 = secondFlags & ~FIELD_SHAPE_ENABLED;
+            mBlockShape.mFlags = secondFlags & ~FIELD_SHAPE_ENABLED;
         }
     }
     mIsBlockShapeEnabled = a2;
     if ((mParamFlags & 8) == 0) {
         return;
     }
-    secondShadow = &mUnk_5e0;
+    secondShadow = &mShadow;
     secondShadow->Disable();
 }
 
@@ -527,17 +527,17 @@ void CFieldTargetObject::SetPositionAndHeight(s32 x, s32 y, s32 height) {
         areaX = param->mAreaX;
         areaY = param->mAreaY;
     }
-    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mUnk_08)->r;
+    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect)->r;
     func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mUnk_08), &rect);
-    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[0];
-    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[1];
-    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[2];
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect), &rect);
+    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[0];
+    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[1];
+    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[2];
     rect.v[2] = rectWidth;
-    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[3];
+    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[3];
     rect.v[3] = rectHeight;
     func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08), &rect);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect), &rect);
 }
 
 void CFieldTargetObject::SetPositionXY(s32 x, s32 y) {
@@ -554,17 +554,17 @@ void CFieldTargetObject::SetPositionXY(s32 x, s32 y) {
         areaX = param->mAreaX;
         areaY = param->mAreaY;
     }
-    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mUnk_08)->r;
+    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect)->r;
     func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mUnk_08), &rect);
-    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[0];
-    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[1];
-    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[2];
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect), &rect);
+    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[0];
+    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[1];
+    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[2];
     rect.v[2] = rectWidth;
-    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[3];
+    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[3];
     rect.v[3] = rectHeight;
     func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08), &rect);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect), &rect);
 }
 
 void CFieldTargetObject::SetPosition(struct Vec2 *position) {
@@ -581,15 +581,15 @@ void CFieldTargetObject::SetPosition(struct Vec2 *position) {
         areaX = param->mAreaX;
         areaY = param->mAreaY;
     }
-    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mUnk_08)->r;
+    rect = ((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect)->r;
     func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mUnk_08), &rect);
-    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[0];
-    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[1];
-    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[2];
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mAreaShape.mRect), &rect);
+    rect.v[0] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[0];
+    rect.v[1] = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[1];
+    s32 rectWidth = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[2];
     rect.v[2] = rectWidth;
-    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08)->r.v[3];
+    s32 rectHeight = ((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect)->r.v[3];
     rect.v[3] = rectHeight;
     func_ov002_020eeb10_inline2(object, &rect, areaX, areaY);
-    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mUnk_08), &rect);
+    func_ov002_020eeb10_inline1(((struct func_ov002_020eeb10_M *) &object->mBlockShape.mRect), &rect);
 }

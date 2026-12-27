@@ -37,15 +37,15 @@ CSignMemoWindow::CSignMemoWindow() {}
 
 CSignMemoWindow::~CSignMemoWindow() {}
 
-void CSignMemoWindow::func_ov030_020d51a8() {
-    func_ov030_020d4fa0();
+void CSignMemoWindow::ResetWrapper() {
+    Reset();
 }
 
-void CSignMemoWindow::func_ov030_020d51b4() {
-    mUnk_cd4.UnloadCharFile();
-    mUnk_cd4.UnloadPaletteFile();
-    mUnk_cd4.UnloadCellFile();
-    mUnk_cd4.UnloadAnimFile();
+void CSignMemoWindow::UnloadIconFiles() {
+    mIconFiles.UnloadCharFile();
+    mIconFiles.UnloadPaletteFile();
+    mIconFiles.UnloadCellFile();
+    mIconFiles.UnloadAnimFile();
 }
 
 static inline void set020d51f0(Vec2 *p, s32 x, s32 y) {
@@ -55,27 +55,27 @@ static inline void set020d51f0(Vec2 *p, s32 x, s32 y) {
 static inline s32 mode020d51f0() {
     return reg_GX_DISPCNT & 0x300010;
 }
-void func_ov030_020d51f0(CSignMemoWindow *a0, Vec2 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Vec2 sp0;
+void DrawSignMemoWindow(CSignMemoWindow *window, Vec2 *scroll) {
+    s32 y;
+    s32 x;
+    s32 lineX;
+    struct Vec2 position;
 
-    v2 = a0->mUnk_ccc + a1->mX;
-    v1 = a0->mUnk_cd0 + a1->mY;
-    if (v1 <= -0x10000) {
+    x = window->mListX + scroll->mX;
+    y = window->mListY + scroll->mY;
+    if (y <= -0x10000) {
         return;
     }
-    if (v1 >= 0x98000) {
+    if (y >= 0x98000) {
         return;
     }
-    v3 = v2 + 0x18000;
-    sp0.mX = v3;
-    sp0.mY = v1 + 0x24000;
-    a0->mUnk_c2c = v3;
-    a0->mUnk_c30 = sp0.mY;
-    a0->Draw();
-    set020d51f0(&sp0, v2 + 0xc000, v1 + 0x3000);
-    CG2DCell &cell = *a0;
-    DrawOamsToOamBuffer(&cell, mode020d51f0(), (OamBuffer *) (&gScreenOamBuffers), &sp0);
+    lineX = x + 0x18000;
+    position.mX = lineX;
+    position.mY = y + 0x24000;
+    window->mPositionX = lineX;
+    window->mPositionY = position.mY;
+    window->Draw();
+    set020d51f0(&position, x + 0xc000, y + 0x3000);
+    CG2DCell &cell = *window;
+    DrawOamsToOamBuffer(&cell, mode020d51f0(), (OamBuffer *) (&gScreenOamBuffers), &position);
 }

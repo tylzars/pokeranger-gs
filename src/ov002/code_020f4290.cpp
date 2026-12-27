@@ -55,7 +55,7 @@
 
 CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     if (mEnabled) {
-        mAreaShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
+        mAreaShape.mFlags &= ~FIELD_SHAPE_ENABLED;
     }
     mIsAreaShapeEnabled = 0;
     mHasNothingToTake = TRUE;
@@ -137,8 +137,8 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
     box.y = y;
     box.w = w;
     box.h = h;
-    setArea020f4380(&mAreaShape.mUnk_08, &mAreaShape.mUnk_1c, box, areaParam->mIsEllipse);
-    setArea020f4380(&mBlockShape.mUnk_08, &mBlockShape.mUnk_1c, box, mParam->mIsEllipse);
+    setArea020f4380(&mAreaShape.mRect, &mAreaShape.mIsCapsule, box, areaParam->mIsEllipse);
+    setArea020f4380(&mBlockShape.mRect, &mBlockShape.mIsCapsule, box, mParam->mIsEllipse);
     struct Vec2 pos = gFieldContext->mCamera.mCenter;
     if (AbsValue(pos.mX - GetPosition()->mX) < 0xc0000) {
         if (AbsValue(pos.mY - GetPosition()->mY) < 0xa0000) {
@@ -147,11 +147,11 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
     }
     if (oldState != mState) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            mBlockShape.mFlags = mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         mIsBlockShapeEnabled = 0;
         return 1;
@@ -203,11 +203,11 @@ void CFieldTargetObjectTreasureBox::StartTreasureEffect(s32 playerIndex) {
     effect->SetPosition(GetPosition());
     effect->TurnOn(effectKind);
     if (mEnabled != 0) {
-        mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+        mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
     }
     mIsAreaShapeEnabled = 0;
     if (mEnabled != 0) {
-        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+        mBlockShape.mFlags = mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
     }
     mIsBlockShapeEnabled = 0;
 }
@@ -241,11 +241,11 @@ s32 CFieldTargetObjectTreasureBox::HasTurnedOn() {
 s32 CFieldTargetObjectTreasureBox::TurnOff(s32 seqArcIndex) {
     if (CFieldTargetObject::TurnOff(-1) != 0) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            mBlockShape.mFlags = mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         mIsBlockShapeEnabled = 0;
         return 1;
@@ -256,11 +256,11 @@ s32 CFieldTargetObjectTreasureBox::TurnOff(s32 seqArcIndex) {
 s32 CFieldTargetObjectTreasureBox::ResetState(s32 seqArcIndex) {
     if (CFieldTargetObject::ResetState(-1) != 0) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            mBlockShape.mFlags = mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         mIsBlockShapeEnabled = 0;
         return 1;
@@ -626,7 +626,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
         case 1:
         case 2:
         case 3:
-            player->mUnk_1d8.Show(contents * 30 + 300);
+            player->mIcon.Show(contents * 30 + 300);
             if (context->mCommuUpper != NULL) {
                 context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(15);
             }
@@ -636,7 +636,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
         case 5:
         case 6: {
             s32 amount = (contents - 3) * 20;
-            player->mUnk_1d8.Show(amount + 200);
+            player->mIcon.Show(amount + 200);
             s32 aid = commuData->GetAid();
             if (UpdateContents_inline1(aid) < UpdateContents_inline2(aid)) {
                 if (amount + UpdateContents_inline1(aid) > UpdateContents_inline2(aid)) {

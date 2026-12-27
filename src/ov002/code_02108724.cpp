@@ -83,7 +83,7 @@ void CFieldUpperSingle::DrawScreen() {
     mMenuManager.Draw();
 }
 
-void CFieldUpperSingle::func_v9() {
+void CFieldUpperSingle::NopScreen() {
     mMenuManager.NopMenuManager();
 }
 
@@ -125,7 +125,7 @@ void CFieldUpperPokemon::DrawScreen() {
     mMenuManager.Draw();
 }
 
-void CFieldUpperPokemon::func_v9() {
+void CFieldUpperPokemon::NopScreen() {
     mMenuManager.NopMenuManager();
 }
 

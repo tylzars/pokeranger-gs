@@ -24,8 +24,8 @@ public:
     /* c */ BOOL mSavedUpperUsesFade;
 };
 
-struct Unkov002_020dfeec {
-    ~Unkov002_020dfeec() {}
+struct FieldMapJumpStateHolder {
+    ~FieldMapJumpStateHolder() {}
 
-    /* 0 */ CFieldMapJumpState mUnk_00;
+    /* 0 */ CFieldMapJumpState mStateObject;
 };

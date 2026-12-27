@@ -43,182 +43,183 @@
 #include "registers.h"
 #include "main/code_02008470.h"
 
-CSignMemoOverwriteState data_ov030_020f1d9c;
+CSignMemoOverwriteState gSignMemoOverwriteState;
 
 CSignMemoOverwriteState::CSignMemoOverwriteState() {}
 
-void CSignMemoOverwriteState::func_v0(CSignMemoContext *a1) {
+void CSignMemoOverwriteState::Enter(CSignMemoContext *context) {
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(8);
     GXS_SetVisiblePlane(0x10);
-    CSignMemoInputState::func_v0(a1);
-    mUnk_c84 = 2;
-    gSaveData.SetSaveValue(0xf, data_ov030_020d5ed0.func_ov030_020d0a58(a1->mUnk_9c));
+    CSignMemoInputState::Enter(context);
+    mCaptureBank = 2;
+    gSaveData.SetSaveValue(0xf, gSignMemoParamTable.GetSignMode(context->mSignIndex));
     gScreenFaders.StartFadeIn(0, 0xf, 1);
     gScreenFaders.StartFadeIn(1, 0xf, 1);
-    mUnk_04 = 1;
+    mState = SIGN_MEMO_STEP_FADE_IN;
 }
 
-void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
-    ScreenFaders *v1 = &gScreenFaders;
-    s32 v2;
-    s32 v3;
+void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
+    ScreenFaders *fader = &gScreenFaders;
+    s32 pointCount;
+    s32 choice;
 
-    CSignMemoInputState::func_v1(a1, a2);
-    switch (mUnk_04) {
+    CSignMemoInputState::Proc(context, elapsed);
+    switch (mState) {
         case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case SIGN_MEMO_STEP_FADE_IN:
+        case SIGN_MEMO_STEP_INTRO:
+        case SIGN_MEMO_STEP_DRAW:
+        case SIGN_MEMO_STEP_ACCEPTED:
             break;
-        case 5:
-            if (v1->IsFading(0) != 0) {
+        case SIGN_MEMO_STEP_SHOW_RESULT:
+            if (fader->IsFading(0) != 0) {
                 return;
             }
-            v2 = gFieldCaptureLine.mPointCount;
-            MIi_CpuCopy32(gFieldCaptureLine.mPoints, mUnk_40.mPoints, v2 * 8);
-            mUnk_40.mPointCount = v2;
-            mUnk_40.func_ov030_020d5088();
-            func_v16();
-            func_v17();
+            pointCount = gFieldCaptureLine.mPointCount;
+            MIi_CpuCopy32(gFieldCaptureLine.mPoints, mLine.mPoints, pointCount * 8);
+            mLine.mPointCount = pointCount;
+            mLine.RefreshCenterOffset();
+            LoadResultScreenMap();
+            PrintResultTexts();
             GX_SetVisiblePlane(0x7);
             GX_ResetBankForSubBG();
             GX_SetBankForLCDC(4);
-            mUnk_08 |= 1;
-            mUnk_04 = 7;
+            mCaptureFlags |= 1;
+            mState = SIGN_MEMO_STEP_CAPTURE;
             break;
-        case 7: {
-            s32 v4 = (mUnk_08 & 1) != 0;
-            if (v4 != 0) {
+        case SIGN_MEMO_STEP_CAPTURE: {
+            s32 isCapturing = (mCaptureFlags & 1) != 0;
+            if (isCapturing != 0) {
                 return;
             }
             GX_SetBankForSubBG(4);
-            (mUnk_10.GetActor(1))->Disable();
+            (mActorManage.GetActor(1))->Disable();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x4);
             gFieldCaptureLine.mColor = 0x7fff;
-            v1->StartFadeIn(0, 0xf, 1);
-            v1->StartFadeIn(1, 0xf, 1);
-            mUnk_04 = 8;
+            fader->StartFadeIn(0, 0xf, 1);
+            fader->StartFadeIn(1, 0xf, 1);
+            mState = SIGN_MEMO_STEP_RESULT_FADE_IN;
             break;
         }
-        case 8:
-            if (v1->IsFading(0) != 0) {
+        case SIGN_MEMO_STEP_RESULT_FADE_IN:
+            if (fader->IsFading(0) != 0) {
                 return;
             }
             gMessageWindow.StartMessage(0x1000104, 0x22, 0, 1, 0, 1, 1, 0);
-            mUnk_04 = 9;
+            mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             break;
-        case 9:
+        case SIGN_MEMO_STEP_RESULT_MESSAGE:
             if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
             if (gMessageWindow.UpdateChoice() != 0) {
                 return;
             }
-            v3 = gMessageWindow.GetChoice();
-            if (v3 == 0) {
+            choice = gMessageWindow.GetChoice();
+            if (choice == 0) {
                 return;
             }
             gMessageWindow.CloseMessageWindow();
-            if (v3 == MESSAGE_CHOICE_LEFT) {
-                gFieldCaptureLine.StorePoints(a1->mUnk_9c, 1);
-                v1->StartFadeOut(0, 0xf, 1);
-                v1->StartFadeOut(1, 0xf, 1);
-                mUnk_04 = 6;
+            if (choice == MESSAGE_CHOICE_LEFT) {
+                gFieldCaptureLine.StorePoints(context->mSignIndex, 1);
+                fader->StartFadeOut(0, 0xf, 1);
+                fader->StartFadeOut(1, 0xf, 1);
+                mState = SIGN_MEMO_STEP_EXIT;
             } else {
-                v1->StartFadeOut(0, 0xf, 1);
-                v1->StartFadeOut(1, 0xf, 1);
-                mUnk_04 = 10;
+                fader->StartFadeOut(0, 0xf, 1);
+                fader->StartFadeOut(1, 0xf, 1);
+                mState = SIGN_MEMO_STEP_RESTART;
             }
             break;
-        case 10:
-            if (v1->IsFading(0) != 0) {
+        case SIGN_MEMO_STEP_RESTART:
+            if (fader->IsFading(0) != 0) {
                 return;
             }
             GXS_SetVisiblePlane(0x10);
-            mUnk_0c->DiscardStroke();
-            (mUnk_10.GetActor(1))->Enable();
-            v1->StartFadeIn(0, 0xf, 1);
-            v1->StartFadeIn(1, 0xf, 1);
-            mUnk_04 = 1;
+            mSignRecognizer->DiscardStroke();
+            (mActorManage.GetActor(1))->Enable();
+            fader->StartFadeIn(0, 0xf, 1);
+            fader->StartFadeIn(1, 0xf, 1);
+            mState = SIGN_MEMO_STEP_FADE_IN;
             break;
-        case 6:
-            if (v1->IsFading(0) == 0) {
-                a1->mUnk_54 = 1;
+        case SIGN_MEMO_STEP_EXIT:
+            if (fader->IsFading(0) == 0) {
+                context->mNextState = SIGN_MEMO_STATE_LIST;
             }
             break;
     }
 }
 
-s32 CSignMemoOverwriteState::func_v8(CSignMemoContext *a1) {
-    mUnk_0c->GetScore();
-    return mUnk_3c == a1->mUnk_9c;
+BOOL CSignMemoOverwriteState::IsAcceptedSign(CSignMemoContext *context) {
+    mSignRecognizer->GetScore();
+    return mSignIndex == context->mSignIndex;
 }
 
-void CSignMemoOverwriteState::func_v3() {
-    s32 v1;
+void CSignMemoOverwriteState::Draw() {
+    s32 isPending;
 
-    v1 = (mUnk_08 & 1) != 0;
-    if (v1 == 1) {
-        mUnk_c90.Draw();
+    isPending = (mCaptureFlags & 1) != 0;
+    if (isPending == 1) {
+        mOldLine.Draw();
     }
-    CSignMemoInputState::func_v3();
+    CSignMemoInputState::Draw();
 }
 
-void CSignMemoOverwriteState::func_v11(CSignMemoContext *a1) {
-    struct ActorData *v1;
-    s32 v2;
+void CSignMemoOverwriteState::InitLines(CSignMemoContext *context) {
+    struct ActorData *lineData;
+    s32 signIndex;
 
-    v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
-    mUnk_c90.func_ov030_020d4fa0();
-    mUnk_c90.SetData(v1);
-    mUnk_c90.mUnk_c28 = 0x666;
-    mUnk_c90.mUnk_c2c = 0x40000;
-    mUnk_c90.mUnk_c30 = 0x67000;
-    v2 = a1->mUnk_9c;
-    mUnk_c90.func_ov030_020d5038(gSaveData.GetSaveValue_inline()->mDrawnLinePoints[v2],
-                                 gSaveData.GetSaveValue_inline()->mDrawnLineLengths[v2]);
-    mUnk_c90.func_ov030_020d5088();
-    mUnk_40.func_ov030_020d4fa0();
-    mUnk_40.SetData(v1);
-    mUnk_40.mUnk_c28 = 0x666;
-    mUnk_40.mUnk_c2c = 0xc0000;
-    mUnk_40.mUnk_c30 = 0x67000;
+    lineData = context->mActorDataManage.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    mOldLine.Reset();
+    mOldLine.SetData(lineData);
+    mOldLine.mScale = 0x666;
+    mOldLine.mPositionX = 0x40000;
+    mOldLine.mPositionY = 0x67000;
+    signIndex = context->mSignIndex;
+    mOldLine.UnpackPoints(gSaveData.GetSaveValue_inline()->mDrawnLinePoints[signIndex],
+                          gSaveData.GetSaveValue_inline()->mDrawnLineLengths[signIndex]);
+    mOldLine.RefreshCenterOffset();
+    mLine.Reset();
+    mLine.SetData(lineData);
+    mLine.mScale = 0x666;
+    mLine.mPositionX = 0xc0000;
+    mLine.mPositionY = 0x67000;
 }
 
-void CSignMemoOverwriteState::func_v16() {
-    struct BgFiles b0;
-    b0.mBg = 1;
-    b0.LoadFile(&b0.mScreenFile, 0x259c, 0);
+void CSignMemoOverwriteState::LoadResultScreenMap() {
+    struct BgFiles bgFiles;
+    bgFiles.mBg = 1;
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x259c, NULL);
     DC_StoreAll();
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UnloadScreenFile();
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UnloadScreenFile();
 }
 
-void CSignMemoOverwriteState::func_v17() {
-    MessageFiles *v1;
-    CBGText *v3;
-    const void *v5;
-    const void *v7;
-    const void *v9;
+void CSignMemoOverwriteState::PrintResultTexts() {
+    MessageFiles *messageFiles;
+    CBGText *text;
+    const void *signMessage;
+    const void *oldCaption;
+    const void *newCaption;
 
-    v1 = &gMessageFiles;
+    messageFiles = &gMessageFiles;
     gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
-    v3 = new CBGText();
-    v3->SetupBg(2, 6, 3);
-    v3->InitBoxes(1);
-    v3->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
-    v5 = v1->GetMessage(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac((*&data_ov030_020d5e30).mUnk_9c));
-    v3->PrintText(0, 0x80, 0, 1, v5, 1);
-    v3->InitBox(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, 0x1000115, 0);
-    v7 = v1->GetMessage(0x1000104, 0x27);
-    v3->PrintText(0, 0x40, 2, 1, v7, 1);
-    v3->InitBox(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, 0x1000115, 0);
-    v9 = v1->GetMessage(0x1000104, 0x2a);
-    v3->PrintText(0, 0x40, 2, 1, v9, 1);
-    delete v3;
+    text = new CBGText();
+    text->SetupBg(2, 6, 3);
+    text->InitBoxes(1);
+    text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
+    signMessage =
+        messageFiles->GetMessage(0x1000104, gSignMemoParamTable.GetMessageIndex((*&gSignMemoContextObject).mSignIndex));
+    text->PrintText(0, 0x80, 0, 1, signMessage, 1);
+    text->InitBox(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, 0x1000115, 0);
+    oldCaption = messageFiles->GetMessage(0x1000104, 0x27);
+    text->PrintText(0, 0x40, 2, 1, oldCaption, 1);
+    text->InitBox(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, 0x1000115, 0);
+    newCaption = messageFiles->GetMessage(0x1000104, 0x2a);
+    text->PrintText(0, 0x40, 2, 1, newCaption, 1);
+    delete text;
 }

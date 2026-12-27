@@ -40,51 +40,51 @@
 #include "unk_virtuals.h"
 #include "gx_inlines.h"
 
-UnkStruct_020d0958 data_ov030_020d5ed0;
+SignMemoParamTable gSignMemoParamTable;
 
-const struct Unkov030_020d55c4 data_ov030_020d55b8 = {0xfb, 5, 0, 0x25ab};
+const struct SignMemoParam gSignMemoSexParam = {0xfb, 5, 0, 0x25ab};
 
-UnkStruct_020d0958::UnkStruct_020d0958() {
-    mUnk_00 = data_ov030_020d55c4;
+SignMemoParamTable::SignMemoParamTable() {
+    mParams = gSignMemoParams;
 }
 
-static inline u8 func_ov030_020d0968_inline(void) {
+static inline u8 GetPokemonId_inline(void) {
     return gSaveData.GetSaveValue_inline()->mPlayerSex;
 }
 
-s32 UnkStruct_020d0958::func_ov030_020d0968(s32 a1) {
-    s32 v1;
+s32 SignMemoParamTable::GetPokemonId(s32 signIndex) {
+    s32 pokemonId;
 
-    v1 = data_ov030_020d55c4[a1].mUnk_00;
-    if (v1 != 0xfd) {
-        return v1;
+    pokemonId = gSignMemoParams[signIndex].mPokemonId;
+    if (pokemonId != SIGN_MEMO_POKEMON_BY_SEX) {
+        return pokemonId;
     }
-    if (func_ov030_020d0968_inline() != 0) {
-        v1 = data_ov030_020d55b8.mUnk_00;
+    if (GetPokemonId_inline() != 0) {
+        pokemonId = gSignMemoSexParam.mPokemonId;
     }
-    return v1;
+    return pokemonId;
 }
 
-s32 UnkStruct_020d0958::func_ov030_020d09ac(s32 a1) {
-    if (data_ov030_020d55c4[a1].mUnk_00 == 0xfd && func_ov030_020d0968_inline() != 0) {
-        return data_ov030_020d55b8.mUnk_04;
+s32 SignMemoParamTable::GetMessageIndex(s32 signIndex) {
+    if (gSignMemoParams[signIndex].mPokemonId == SIGN_MEMO_POKEMON_BY_SEX && GetPokemonId_inline() != 0) {
+        return gSignMemoSexParam.mMessageIndex;
     }
-    return data_ov030_020d55c4[a1].mUnk_04;
+    return gSignMemoParams[signIndex].mMessageIndex;
 }
 
-s32 UnkStruct_020d0958::func_ov030_020d0a00(s32 a1) {
-    if (data_ov030_020d55c4[a1].mUnk_00 == 0xfd && func_ov030_020d0968_inline() != 0) {
-        return data_ov030_020d55b8.mUnk_0a;
+s32 SignMemoParamTable::GetBgFileId(s32 signIndex) {
+    if (gSignMemoParams[signIndex].mPokemonId == SIGN_MEMO_POKEMON_BY_SEX && GetPokemonId_inline() != 0) {
+        return gSignMemoSexParam.mBgFileId;
     }
-    return data_ov030_020d55c4[a1].mUnk_0a;
+    return gSignMemoParams[signIndex].mBgFileId;
 }
 
-s32 UnkStruct_020d0958::func_ov030_020d0a58(s32 a1) {
-    return data_ov030_020d55c4[a1].mUnk_08;
+s32 SignMemoParamTable::GetSignMode(s32 signIndex) {
+    return gSignMemoParams[signIndex].mSignMode;
 }
 
-const struct Unkov030_020d55c4 data_ov030_020d55c4[31] = {
-    {0xb5, 1, 0, 0x25a2},   {0xba, 2, 0, 0x25a5},     {0xbb, 3, 0, 0x25a8},    {0xfd, 4, 0, 0x25ae},
+const struct SignMemoParam gSignMemoParams[31] = {
+    {0xb5, 1, 0, 0x25a2},   {0xba, 2, 0, 0x25a5},     {0xbb, 3, 0, 0x25a8},    {SIGN_MEMO_POKEMON_BY_SEX, 4, 0, 0x25ae},
     {-1, 6, 0, -1},         {0xc0, 7, 2, 0x25b1},     {0x51, 8, 4, 0x25b4},    {0x4e, 9, 4, 0x25b7},
     {0x4b, 0xa, 4, 0x25ba}, {0xbf, 0xb, 4, 0x25bd},   {0x28, 0xc, 0, 0x25c0},  {0x7e, 0xd, 0, 0x25c3},
     {0xb0, 0xe, 0, 0x25c6}, {0x110, 0xf, 0, 0x25c9},  {0x5c, 0x10, 0, -1},     {0x5f, 0x11, 0, -1},

@@ -337,7 +337,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                             commuPlayer->SetCapturingAndShowIcon();
                         }
                     } else if (commuPlayer->mMoveState != 3 && commuPlayer->mMoveState != 5 &&
-                               commuPlayer->mUnk_1d8.mKind == 4) {
+                               commuPlayer->mIcon.mKind == 4) {
                         commuPlayer->HideCapturingIcon();
                     }
                     if (!wasEnabled || func_ov002_0210dccc_inline2(i, playerState)) {
@@ -817,8 +817,8 @@ void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
             box->SetShadowScale(boxParam->mShadowScaleX, boxParam->mShadowScaleY);
             s32 shadowY = boxParam->mShadowY << 12;
             s32 shadowX = boxParam->mShadowX << 12;
-            box->mUnk_7cc.mX = shadowX;
-            box->mUnk_7cc.mY = shadowY;
+            box->mShadowOffset.mX = shadowX;
+            box->mShadowOffset.mY = shadowY;
             box->mParamFlags = 0;
             box->mParamFlags |= boxParam->mFlags;
             box->mParam = boxParam;

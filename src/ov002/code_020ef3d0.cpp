@@ -40,7 +40,7 @@ void CFieldTargetObjectSwitchPress::Update(s32 frames) {
 s32 CFieldTargetObjectSwitchPress::UpdateTargetObject(s32 frames) {
     if (CFieldTargetObject::UpdateTargetObject(frames) != 0) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = FALSE;
         return 1;
@@ -51,7 +51,7 @@ s32 CFieldTargetObjectSwitchPress::UpdateTargetObject(s32 frames) {
 s32 CFieldTargetObjectSwitchPress::TurnOn(s32 seqArcIndex) {
     if (CFieldTargetObject::TurnOn(0x1e8) != 0) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 | FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags | FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = TRUE;
         return 1;
@@ -62,7 +62,7 @@ s32 CFieldTargetObjectSwitchPress::TurnOn(s32 seqArcIndex) {
 s32 CFieldTargetObjectSwitchPress::TurnOff(s32 seqArcIndex) {
     if (CFieldTargetObject::TurnOff(-1) != 0) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 | FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags | FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = TRUE;
         return 1;
@@ -73,7 +73,7 @@ s32 CFieldTargetObjectSwitchPress::TurnOff(s32 seqArcIndex) {
 s32 CFieldTargetObjectSwitchPress::ResetState(s32 seqArcIndex) {
     if (CFieldTargetObject::ResetState(-1) != 0) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 | FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags | FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = TRUE;
         return 1;

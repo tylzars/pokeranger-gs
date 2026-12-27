@@ -100,8 +100,8 @@ static inline s32 func_ov002_020e58f0_inline3(struct UnkS32x4 *a, struct Vec2 *b
 }
 
 static inline void func_ov002_020e58f0_inline4(CFieldActor *a, s32 b) {
-    a->mUnk_7c4 = b;
-    a->mUnk_7c8 = b;
+    a->mShadowScaleX = b;
+    a->mShadowScaleY = b;
 }
 
 void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
@@ -215,7 +215,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mBackButton->SetPositionXY(0x200000, 0x1c000);
             mBackButton->SetAnim(1, 0);
             mBackButton->SetFacingAngle(0);
-            mBackButton->mUnk_5e0.Disable();
+            mBackButton->mShadow.Disable();
             mBackButton->Enable();
             gBinaryFileLoadManage->SetAsync(1, "FieldPokePortState.cpp", 0x112, __FUNCTION__);
             context->mActiveFlags = 0xcb2cf;

@@ -6,5 +6,5 @@
 struct FieldCollisionListTwin {
     FieldCollisionListTwin();
 
-    /* 0 */ struct Unkov002_020f83c4D *mFirst;
+    /* 0 */ struct FieldCollisionShape *mFirst;
 };

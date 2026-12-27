@@ -8,9 +8,9 @@ class CSignMemoRegisterState : public CSignMemoInputState {
 public:
     CSignMemoRegisterState();
     ~CSignMemoRegisterState() {}
-    virtual void func_v0(CSignMemoContext *a1);
-    virtual void func_v1(CSignMemoContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual s32 func_v8(CSignMemoContext *a1);
-    void func_ov030_020d4cf4();
+    virtual void Enter(CSignMemoContext *a1);
+    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Draw();
+    virtual BOOL IsAcceptedSign(CSignMemoContext *a1);
+    void LoadBackgrounds();
 };

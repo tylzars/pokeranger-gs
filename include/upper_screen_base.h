@@ -5,7 +5,7 @@
 // Both the field and the capture overlay hold a copy of this class.
 class CUpperScreenBase {
 public:
-    CUpperScreenBase() : mUnk_04(0) {}
+    CUpperScreenBase() : mCanReload(FALSE) {}
     virtual ~CUpperScreenBase() {}
     virtual void OnLoaded() {}
     virtual void InitDisplay() {}
@@ -18,13 +18,13 @@ public:
         return 0;
     }
     virtual void DrawScreen() {}
-    virtual void func_v9() {}
+    virtual void NopScreen() {}
     virtual void UpdateAfterVBlank() {}
-    virtual void func_v11() {}
+    virtual void NopScreenTwin() {}
     virtual void StartReload() {}
     virtual s32 TryFinishScreenLoad() {
         return 1;
     }
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ BOOL mCanReload;
 };

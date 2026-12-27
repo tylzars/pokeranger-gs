@@ -59,11 +59,11 @@ void CEnvEffectLenzFlare::Reset() {
     mTextureHeight = 0;
     mUnk_ec = 0;
     mUnk_3c8.mY = 0;
-    mUnk_448 = 0;
-    mUnk_450 = 0;
-    mUnk_454 = 0;
-    mUnk_458 = 0;
-    mUnk_41c = mUnk_41e = mUnk_420 = 0x1f;
+    mUnused448 = 0;
+    mUnused450 = 0;
+    mUnused454 = 0;
+    mUnused458 = 0;
+    mKindRed = mKindGreen = mKindBlue = 0x1f;
     SetPartSizeAndPivot(0x40, 0x40, 0x80, 0x80);
 }
 
@@ -87,16 +87,16 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
     s32 offsetX;
 
     i = 0;
-    mUnk_4c8->mUnk_00 = i;
-    mUnk_4c8->mUnk_02 = 0xb;
-    mUnk_4c8->mUnk_04 = 0xb;
-    mUnk_4c8->mAlphaLimit = 0x1f;
-    mUnk_4c8->mUnk_6c4 = 0x1000;
-    mUnk_424 = 0xaab;
-    mUnk_428 = i;
-    if (mUnk_3f4 > 0) {
+    mWork->mUnk_00 = i;
+    mWork->mUnk_02 = 0xb;
+    mWork->mUnk_04 = 0xb;
+    mWork->mAlphaLimit = 0x1f;
+    mWork->mUnk_6c4 = 0x1000;
+    mLineRoll = 0xaab;
+    mLineYaw = i;
+    if (mFlareCount > 0) {
         do {
-            flare = &mUnk_4c8->mSprites[i];
+            flare = &mWork->mSprites[i];
             flare->mUnk_38 = 0;
             flare->mAlpha = 0x1f;
             if (mUnk_3c8.mY == 1) {
@@ -128,7 +128,7 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
             flare->mScale = 0x1000;
             InitAlphaRamp(&gLenzFlareAlphaRamps[2], &flare->mFade);
             i++;
-        } while (i < mUnk_3f4);
+        } while (i < mFlareCount);
     }
     SetLensFlareKind(0, 0);
 }
@@ -138,30 +138,30 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
     s32 i;
     struct EnvEffectParamRecord *record __attribute__((aligned(4)));
 
-    mUnk_48c.x = 0x100000;
-    mUnk_48c.z = 0;
-    mUnk_48c.y = 0;
-    mUnk_414 = 0;
-    mUnk_410 = 0;
-    mUnk_408 = 0;
-    mUnk_404 = 0;
-    mUnk_4c8 = (struct LenzFlareWork *) AllocMemory(0x6c8, 4);
+    mSourcePoint.x = 0x100000;
+    mSourcePoint.z = 0;
+    mSourcePoint.y = 0;
+    mUnused414 = 0;
+    mUnused410 = 0;
+    mSourceYaw = 0;
+    mSourceRoll = 0;
+    mWork = (struct LenzFlareWork *) AllocMemory(0x6c8, 4);
     if (setup->mEffectId == 0xea) {
         mUnk_3c8.mY = 1;
-        mUnk_3f4 = 1;
-        mUnk_438 = 0x33;
-        mUnk_3ec = 0x1f;
+        mFlareCount = 1;
+        mSpread = 0x33;
+        mFlareAlpha = 0x1f;
     } else {
         mUnk_3c8.mY = 0;
-        mUnk_3f4 = 0xb;
-        mUnk_438 = 0x1000;
-        mUnk_43c = 0x3000;
-        mUnk_3e8 = 0x28;
-        mUnk_3ec = 1;
+        mFlareCount = 0xb;
+        mSpread = 0x1000;
+        mGoalSpread = 0x3000;
+        mUnused3E8 = 0x28;
+        mFlareAlpha = 1;
     }
     SetEffectId(0xeb);
-    mUnk_440 = 0xe66;
-    mUnk_444 = 0xe66;
+    mViewDot = 0xe66;
+    mPrevViewDot = 0xe66;
     mParamRecord = setup->mParamRecord;
     mAnimRecord = setup->mAnimRecord;
     SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, setup->mParamRecord->mHeight, ENV_PIVOT_CENTER);
@@ -190,11 +190,11 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
 
 void CEnvEffectLenzFlare::Release() {
     CEnvEffectBase::Release();
-    if (mUnk_4c8 == NULL) {
+    if (mWork == NULL) {
         return;
     }
-    delete mUnk_4c8;
-    mUnk_4c8 = NULL;
+    delete mWork;
+    mWork = NULL;
 }
 
 const struct Unk0202c210Z gLenzFlareNegZAxis = {{0, 0, -4096}};
@@ -245,31 +245,31 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
         }
     }
     MTX_Identity43_(&rotation);
-    rollIndex = mUnk_424 >> 4 << 1;
+    rollIndex = mLineRoll >> 4 << 1;
     MTX_RotZ43_(&rotation, (FX_SinCosTable_)[rollIndex], (FX_SinCosTable_)[rollIndex + 1]);
-    MTX_Identity43_(&mUnk_45c);
-    yawIndex = mUnk_428 >> 4 << 1;
-    MTX_RotY43_(&mUnk_45c, (FX_SinCosTable_)[yawIndex], (FX_SinCosTable_)[yawIndex + 1]);
-    MTX_Concat43(&rotation, &mUnk_45c, &mUnk_45c);
+    MTX_Identity43_(&mLineMatrix);
+    yawIndex = mLineYaw >> 4 << 1;
+    MTX_RotY43_(&mLineMatrix, (FX_SinCosTable_)[yawIndex], (FX_SinCosTable_)[yawIndex + 1]);
+    MTX_Concat43(&rotation, &mLineMatrix, &mLineMatrix);
     MTX_Identity43_(&rotation);
-    pitchIndex = mUnk_42c >> 4 << 1;
+    pitchIndex = mLinePitch >> 4 << 1;
     MTX_RotX43_(&rotation, (FX_SinCosTable_)[pitchIndex], (FX_SinCosTable_)[pitchIndex + 1]);
-    MTX_Concat43(&rotation, &mUnk_45c, &mUnk_45c);
+    MTX_Concat43(&rotation, &mLineMatrix, &mLineMatrix);
     i = 0;
-    if (mUnk_3f4 > 0) {
+    if (mFlareCount > 0) {
         negZAxis = gLenzFlareNegZAxis;
         do {
-            flare = &mUnk_4c8->mSprites[i];
+            flare = &mWork->mSprites[i];
             flare->mPosition.x = flare->mDistance;
-            MTX_MultVec43(&flare->mPosition, &mUnk_45c, &flarePoint);
-            MTX_Identity43_(&mUnk_498);
-            sourceYawIndex = mUnk_408 >> 4 << 1;
-            MTX_RotY43_(&mUnk_498, (FX_SinCosTable_)[sourceYawIndex], (FX_SinCosTable_)[sourceYawIndex + 1]);
-            MTX_MultVec43(&mUnk_48c, &mUnk_498, &point);
+            MTX_MultVec43(&flare->mPosition, &mLineMatrix, &flarePoint);
+            MTX_Identity43_(&mSourceMatrix);
+            sourceYawIndex = mSourceYaw >> 4 << 1;
+            MTX_RotY43_(&mSourceMatrix, (FX_SinCosTable_)[sourceYawIndex], (FX_SinCosTable_)[sourceYawIndex + 1]);
+            MTX_MultVec43(&mSourcePoint, &mSourceMatrix, &point);
             offset = &point;
             VEC_Add(&flarePoint, offset, offset);
             MTX_Identity43_(&rollMatrix);
-            sourceRollIndex = mUnk_404 >> 4 << 1;
+            sourceRollIndex = mSourceRoll >> 4 << 1;
             MTX_RotZ43_(&rollMatrix, (FX_SinCosTable_)[sourceRollIndex], (FX_SinCosTable_)[sourceRollIndex + 1]);
             rotated = &point;
             MTX_MultVec43(rotated, &rollMatrix, rotated);
@@ -277,39 +277,39 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
             flare->mY = (-point.y >> 0xc) + 0x18;
             if (i == 0) {
                 if (mCounter % 4 == 0) {
-                    mUnk_444 = mUnk_440;
+                    mPrevViewDot = mViewDot;
                     axis = negZAxis;
                     direction = &point;
                     VEC_Normalize(direction, direction);
-                    mUnk_440 = VEC_DotProduct(&point, (Vec3 *) &axis);
+                    mViewDot = VEC_DotProduct(&point, (Vec3 *) &axis);
                 }
             }
-            flare->mDistance = MUL_FIXED12_ROUNDED(mUnk_438, flare->mBaseDistance);
+            flare->mDistance = MUL_FIXED12_ROUNDED(mSpread, flare->mBaseDistance);
             if (mUnk_3c8.mY == 1) {
                 UpdateSingleFlareVisibility();
             } else if (i == 0) {
                 level = flare->mFade.mLevel;
-                threshold = mUnk_3d0 == 1 ? 0xeeb : 0xf33;
-                mUnk_3e8 = mUnk_440;
-                if (mUnk_440 <= threshold) {
-                    if (mUnk_3d0 == 1) {
+                threshold = mIsInView == TRUE ? 0xeeb : 0xf33;
+                mUnused3E8 = mViewDot;
+                if (mViewDot <= threshold) {
+                    if (mIsInView == TRUE) {
                         InitAlphaRamp(&gLenzFlareAlphaRamps[0], &flare->mFade);
                         flare->mFade.mLevel = level;
                     }
-                    mUnk_3d0 = 0;
+                    mIsInView = FALSE;
                 } else {
                     if (mVisible == FALSE) {
-                        if (mUnk_3d0 == 0) {
-                            mUnk_3f0 = 0;
-                            mUnk_3d0 = 1;
-                            mUnk_3e8 = 0x28;
+                        if (mIsInView == FALSE) {
+                            mUnused3F0 = 0;
+                            mIsInView = TRUE;
+                            mUnused3E8 = 0x28;
                             InitAlphaRamp(&gLenzFlareAlphaRamps[1], &flare->mFade);
-                            flare->mFade.mLevel = mUnk_4c8->mAlphaLimit;
+                            flare->mFade.mLevel = mWork->mAlphaLimit;
                         }
                     }
                     CEnvEffectBase::SetVisible(TRUE, -1);
-                    axisDot = mUnk_440;
-                    dotChange = axisDot - mUnk_444;
+                    axisDot = mViewDot;
+                    dotChange = axisDot - mPrevViewDot;
                     if (dotChange < 0) {
                         dotChange = -dotChange;
                     }
@@ -321,12 +321,12 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
                         if (goal > 0x5c00) {
                             goal = 0x5c00;
                         }
-                        goalChange = goal - mUnk_43c;
+                        goalChange = goal - mGoalSpread;
                         if (goalChange < 0) {
                             goalChange = -goalChange;
                         }
                         if (goalChange > 0xd) {
-                            mUnk_43c = goal & ~7;
+                            mGoalSpread = goal & ~7;
                         }
                     }
                 }
@@ -336,35 +336,35 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
                 if (rampAlpha <= 1) {
                     CEnvEffectBase::SetVisible(FALSE, -1);
                 }
-                mUnk_3ec = flareAlpha;
-                goalSpread = mUnk_43c;
-                spread = mUnk_438;
+                mFlareAlpha = flareAlpha;
+                goalSpread = mGoalSpread;
+                spread = mSpread;
                 if (spread < goalSpread) {
                     largerSpread = MUL_FIXED12_ROUNDED(spread, 0x1099);
-                    mUnk_438 = largerSpread;
-                    if (largerSpread >= mUnk_43c) {
-                        mUnk_438 = mUnk_43c;
+                    mSpread = largerSpread;
+                    if (largerSpread >= mGoalSpread) {
+                        mSpread = mGoalSpread;
                     }
                 } else if (spread > goalSpread) {
                     smallerSpread = MUL_FIXED12_ROUNDED(spread, 0xf66);
-                    mUnk_438 = smallerSpread;
-                    if (smallerSpread <= mUnk_43c) {
-                        mUnk_438 = mUnk_43c;
+                    mSpread = smallerSpread;
+                    if (smallerSpread <= mGoalSpread) {
+                        mSpread = mGoalSpread;
                     }
                 }
                 mCounter++;
             }
             if (mUnk_3c8.mY == 0) {
                 flare->mScale = flare->mBaseScale;
-                flare->mAlpha = mUnk_3ec;
+                flare->mAlpha = mFlareAlpha;
             } else {
                 flare->mScaleAnim.AdvanceBoth();
                 flare->mScale = flare->mScaleAnim.mValues.mScaleX;
             }
             i++;
-        } while (i < mUnk_3f4);
+        } while (i < mFlareCount);
     }
-    mUnk_428 = (u16) -mUnk_408;
+    mLineYaw = (u16) -mSourceYaw;
     if (mUnk_3c8.mY != 0) {
         return;
     }
@@ -398,13 +398,13 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *listener) {
             if (isEnabled == TRUE) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 4;
                 *(vu16 *) 0x4000340 = 1;
-                flare = mUnk_4c8->mSprites;
-                while (i < mUnk_3f4) {
+                flare = mWork->mSprites;
+                while (i < mFlareCount) {
                     G3_MtxMode(3);
                     G3_Identity();
                     G3_MtxMode(1);
                     materialIndex = flare->mMaterialIndex;
-                    alphaLimit = mUnk_3c8.mY == 0 ? mUnk_4c8->mAlphaLimit : mAlpha;
+                    alphaLimit = mUnk_3c8.mY == 0 ? mWork->mAlphaLimit : mAlpha;
                     alpha = flare->mAlpha;
                     if (alpha > alphaLimit) {
                         mMaterials[materialIndex].mAlpha = alphaLimit;
@@ -443,7 +443,7 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *listener) {
 }
 
 void CEnvEffectLenzFlare::UpdateSingleFlareVisibility() {
-    if (mUnk_440 <= 0xb99) {
+    if (mViewDot <= 0xb99) {
         CEnvEffectBase::SetVisible(FALSE, -1);
     } else {
         CEnvEffectBase::SetVisible(TRUE, -1);
@@ -451,15 +451,15 @@ void CEnvEffectLenzFlare::UpdateSingleFlareVisibility() {
     if (mVisible != FALSE) {
         return;
     }
-    mUnk_438 = 0x3c00;
-    mUnk_3e8 = 0x28;
+    mSpread = 0x3c00;
+    mUnused3E8 = 0x28;
 }
 
 void CEnvEffectLenzFlare::UpdateAlphaLimit() {
     struct LenzFlareWork *state;
     u16 strength;
 
-    state = mUnk_4c8;
+    state = mWork;
     if (mVisible == TRUE) {
         if (state->mDimLevel < 0xc00) {
             state->mDimLevel += 0x10;
@@ -487,20 +487,20 @@ s32 CEnvEffectLenzFlare::SetLensFlareKind(s32 kind, s32 frames) {
     s32 i;
     struct LenzFlareSprite *flare;
 
-    mUnk_3e0 = kind;
-    mUnk_3e4 = frames;
+    mKind = kind;
+    mUnused3E4 = frames;
     isSingle = mUnk_3c8.mY;
     if (isSingle == 0 && isSingle == 0) {
-        mUnk_3f4 = gLenzFlareCountsByKind[kind];
+        mFlareCount = gLenzFlareCountsByKind[kind];
     }
-    mUnk_4d8 = 1;
-    mUnk_41c = gLenzFlareKindColors[mUnk_3e0][0];
+    mUnused4D8 = 1;
+    mKindRed = gLenzFlareKindColors[mKind][0];
     i = 0;
-    mUnk_41e = gLenzFlareKindColors[mUnk_3e0][1];
-    mUnk_420 = gLenzFlareKindColors[mUnk_3e0][2];
-    flare = mUnk_4c8->mSprites;
-    for (; i < mUnk_3f4; i++) {
-        flare->mColor = (mUnk_41c >> 4) | (mUnk_41e >> 4 << 5) | (mUnk_420 >> 4 << 0xa);
+    mKindGreen = gLenzFlareKindColors[mKind][1];
+    mKindBlue = gLenzFlareKindColors[mKind][2];
+    flare = mWork->mSprites;
+    for (; i < mFlareCount; i++) {
+        flare->mColor = (mKindRed >> 4) | (mKindGreen >> 4 << 5) | (mKindBlue >> 4 << 0xa);
         flare++;
     }
 }
@@ -530,15 +530,15 @@ void CEnvEffectLenzFlare::Start() {
 }
 
 void CEnvEffectLenzFlare::SetAngleZ(s32 angle) {
-    mUnk_404 = angle;
+    mSourceRoll = angle;
 }
 
 void CEnvEffectLenzFlare::SetAngleY(s32 angle) {
-    mUnk_408 = (u16) (-0x4000 - angle);
+    mSourceYaw = (u16) (-0x4000 - angle);
 }
 
 void CEnvEffectLenzFlare::SetAngleX(s32 angle) {
-    mUnk_40c = (u16) -angle;
+    mSourcePitch = (u16) -angle;
 }
 
 s32 CEnvEffectLenzFlare::func_v2(s32 depth, struct Vec2 *camera) {

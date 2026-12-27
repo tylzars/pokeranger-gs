@@ -57,8 +57,8 @@ public:
 
     /* 7f4 */ struct UnkS32x4 mTouchRect;
     /* 804 */ CFieldTouchable mTouchable;
-    /* 818 */ Unkov002_020f83c4D mAreaShape;
-    /* 838 */ Unkov002_020f83c4D mBlockShape;
+    /* 818 */ FieldCollisionShape mAreaShape;
+    /* 838 */ FieldCollisionShape mBlockShape;
     /* 858 */ s32 mState;
     /* 85c */ s32 mPlacementValue1;
     /* 860 */ u32 mPlacementValue2;

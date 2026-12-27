@@ -55,7 +55,7 @@ CCommuWarpPoint::CCommuWarpPoint() {
     CActor *shadow;
 
     mSortOffsetY = -0x200;
-    shadow = &mUnk_5e0;
+    shadow = &mShadow;
     shadow->Disable();
 }
 

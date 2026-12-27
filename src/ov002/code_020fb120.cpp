@@ -95,7 +95,7 @@ void CFieldWildPokemon::Reset() {
     mStepTimer = 0;
     mPokeParam = NULL;
     mIsContactEnabled = 1;
-    mUnk_7dc = mUnk_7dc | 2;
+    mFieldFlags = mFieldFlags | FIELD_ACTOR_MAP_COLLISION;
     mRunawaySpotIndex = -1;
     mScriptManage = NULL;
 }
@@ -107,7 +107,7 @@ void CFieldWildPokemon::ApplyPokeParam() {
     if (mPokeParam->mSecondBehavior != 5) {
         return;
     }
-    child = &mUnk_5e0;
+    child = &mShadow;
     child->Disable();
 }
 
@@ -188,7 +188,7 @@ void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
 
     context = gFieldContext;
     if ((context->GetActiveFlags() & 0x100000) != 0) {
-        v2 = (mUnk_7dc & 0x40) != 0;
+        v2 = (mFieldFlags & FIELD_ACTOR_IGNORES_PAUSE) != 0;
         if (v2 == 0) {
             return;
         }
@@ -201,19 +201,19 @@ void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
     switch (actionState) {
         case POKEMON_ACTION_MOVE:
         case POKEMON_ACTION_SPEED_MOVE:
-            keepsAnimMoving = (mUnk_7dc & 4) != 0;
+            keepsAnimMoving = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
             if (keepsAnimMoving == 0) {
                 SetAnim(2, 0);
             }
             break;
         case POKEMON_ACTION_WAIT:
-            keepsAnimStanding = (mUnk_7dc & 4) != 0;
+            keepsAnimStanding = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
             if (keepsAnimStanding == 0) {
                 SetAnim(1, 0);
             }
             break;
         case POKEMON_ACTION_STOP:
-            keepsAnimOther = (mUnk_7dc & 4) != 0;
+            keepsAnimOther = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
             if (keepsAnimOther == 0) {
                 SetAnim(1, 0);
             }
@@ -616,7 +616,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
                                     0);
             mMover.StartMoveByFrames(&mTargetPosition, mStepTimer);
         case 2:
-            if (func_ov002_020e9be0_inline(0x10)) {
+            if (func_ov002_020e9be0_inline(FIELD_ACTOR_BLOCKED)) {
                 mStepTimer = 10;
                 mHeightMotion.ReverseJump();
                 mActionStep = 6;
@@ -647,7 +647,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
                 effectParams.mPosition.mX = p->mX;
                 effectParams.mPosition.mY = p->mY;
                 gEnvEffectManage.SpawnEffect(&effectParams);
-                mUnk_5e0.Disable();
+                mShadow.Disable();
             }
             UpdateJumpAttack_inline(mPokeParam->mEndAnim, 2);
             break;
@@ -793,7 +793,7 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
             mActionStep = 2;
             StartMoveBySpeed(&mTargetPosition, mPokeParam->mAttackSpeed);
         case 2:
-            BOOL isBlocked = (mUnk_7dc & 0x10) != 0;
+            BOOL isBlocked = (mFieldFlags & FIELD_ACTOR_BLOCKED) != 0;
             if (isBlocked) {
                 s32 jumpFrames = 0xa;
                 mStepTimer = jumpFrames;
@@ -1235,7 +1235,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             Unk020031acB toPoint = Sub2bd(ahead, *GetPosition());
             SetFacingAngle(FX_Atan2Idx(toPoint.mY, toPoint.mX));
             mMover.StartMoveByFrames_inline();
-            mUnk_7dc &= ~2;
+            mFieldFlags &= ~FIELD_ACTOR_MAP_COLLISION;
             SetFacingMode(0, NULL);
             mActionStep = 1;
             mStepTimer = mPokeParam->mStartFrameCount;
@@ -1313,7 +1313,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
 s32 data_ov002_021241c4[2] = {0x34, 1};
 
 static inline BOOL UpdateRunaway_inline2(CFieldWildPokemon *a) {
-    return (a->mUnk_7dc & 4) != 0;
+    return (a->mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
 }
 
 static inline void UpdateRunaway_inline3(CFieldWildPokemon *a, s32 b) {

@@ -122,7 +122,7 @@ class CEnvEffectEmitter;
 class EnvEffectParams;
 
 struct EnvEmitterSetup;
-struct Unk020268d4;
+struct ZeroedEnvParticleSetup;
 struct EnvEmitterRecord;
 class CEnvEffectStormSmoke;
 class CEnvEffectStormEdge;
@@ -182,7 +182,7 @@ public:
     virtual s32 GetEffectId();
     virtual s32 GetInstanceIndex();
     virtual void Setup(struct EnvEmitterSetup *a1);
-    virtual void SetupFromParams(class EnvEffectParams *a1, struct Unk020268d4 *a2);
+    virtual void SetupFromParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
     virtual void Release();
     virtual void Update(s32 a1);
     virtual void UpdateFrame();

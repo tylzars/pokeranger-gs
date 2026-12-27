@@ -29,7 +29,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::UpdateTargetObject(s32 frames) {
     CFieldTargetObject *obj = this;
     if (obj->CFieldTargetObject::UpdateTargetObject(frames) != 0) {
         if (obj->mEnabled != 0) {
-            obj->mBlockShape.mUnk_18 = obj->mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            obj->mBlockShape.mFlags = obj->mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         obj->mIsBlockShapeEnabled = FALSE;
         return 1;
@@ -76,7 +76,7 @@ static inline s32 id020efa18(CFieldTargetObject *target, s32 index) {
     return (&target->mPlacementValue2)[index];
 }
 static inline s32 base020efa18(CFieldTargetObjectManage *list) {
-    return list->mUnk_14;
+    return list->mFirstObjectId;
 }
 
 void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext *context) {
@@ -152,20 +152,20 @@ void CFieldTargetObjectDoorCoupledWithSwitch::SetPlacementData(s32 kind, s32 val
 
     obj->CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
     if (obj->mEnabled != 0) {
-        obj->mBlockShape.mUnk_18 = obj->mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED;
+        obj->mBlockShape.mFlags = obj->mBlockShape.mFlags | FIELD_SHAPE_ENABLED;
     }
     obj->mIsBlockShapeEnabled = TRUE;
     if (obj->mEnabled != 0) {
-        obj->mAreaShape.mUnk_18 = obj->mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+        obj->mAreaShape.mFlags = obj->mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
     }
     obj->mIsAreaShapeEnabled = FALSE;
     if (kind != 0x21) {
         obj->mSortOffsetY = -0x200;
-        shadow = &obj->mUnk_5e0;
+        shadow = &obj->mShadow;
         shadow->Disable();
         return;
     }
-    otherShadow = &obj->mUnk_5e0;
+    otherShadow = &obj->mShadow;
     otherShadow->Disable();
 }
 
@@ -179,24 +179,24 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::SetState(s32 newState, s32 seqArcIn
         state = mState;
         if (state == 2 || state == 4) {
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+                mBlockShape.mFlags = mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = FALSE;
             if (mKind == 0x21) {
                 mSortOffsetY = -0x200;
-                shadow = &mUnk_5e0;
+                shadow = &mShadow;
                 shadow->Disable();
             }
         } else {
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED;
+                mBlockShape.mFlags = mBlockShape.mFlags | FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = TRUE;
             if (mKind == 0x21) {
                 mSortOffsetY = 0;
-                enabledShadow = &mUnk_5e0;
+                enabledShadow = &mShadow;
                 enabledShadow->Enable();
-                disabledShadow = &mUnk_5e0;
+                disabledShadow = &mShadow;
                 disabledShadow->Disable();
             }
         }

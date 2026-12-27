@@ -36,77 +36,77 @@
 #include "g3_inlines.h"
 
 CSignMemoObject::CSignMemoObject() {
-    mUnk_c28 = 0x1000;
-    mUnk_c2c = 0x80000;
-    mUnk_c30 = 0x60000;
+    mScale = 0x1000;
+    mPositionX = 0x80000;
+    mPositionY = 0x60000;
 }
 
 CSignMemoObject::~CSignMemoObject() {}
 
-void CSignMemoObject::func_ov030_020d4fa0() {
+void CSignMemoObject::Reset() {
     Clear();
     mColor = 0x7fff;
     mUnk_04 = 0x1000;
 }
 
-s32 CSignMemoObject::func_v2(s32 a1, Vec2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CSignMemoObject::func_v2(s32 depth, Vec2 *unused) {
+    s32 positionY;
+    s32 scale;
+    s32 offsetY;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_c30;
-    G3_Translate(mUnk_c2c >> 0xc, v1 >> 0xc, a1 + 1);
-    v2 = mUnk_c28;
-    G3_Scale(v2, v2, 0x1000);
-    v3 = mUnk_c34.mY;
-    G3_Translate(mUnk_c34.mX >> 0xc, v3 >> 0xc, 0);
+    positionY = mPositionY;
+    G3_Translate(mPositionX >> 0xc, positionY >> 0xc, depth + 1);
+    scale = mScale;
+    G3_Scale(scale, scale, 0x1000);
+    offsetY = mCenterOffset.mY;
+    G3_Translate(mCenterOffset.mX >> 0xc, offsetY >> 0xc, 0);
     return mPointCount + 1;
 }
 
-void CSignMemoObject::func_ov030_020d5038(u8 *a1, s32 a2) {
-    u32 a;
-    mPointCount = a2 + 1;
+void CSignMemoObject::UnpackPoints(u8 *savedPoints, s32 savedLength) {
+    u32 shiftedY;
+    mPointCount = savedLength + 1;
     for (u32 i = 0; i < mPointCount; i++) {
-        s32 x = a1[i * 2];
-        s32 y = a1[i * 2 + 1];
-        a = y << 0xc;
+        s32 x = savedPoints[i * 2];
+        s32 y = savedPoints[i * 2 + 1];
+        shiftedY = y << 0xc;
         mPoints[i].mX = x << 0xc;
-        mPoints[i].mY = a;
+        mPoints[i].mY = shiftedY;
     }
 }
 
-void CSignMemoObject::func_ov030_020d5088() {
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    s32 v7;
-    s32 v8;
+void CSignMemoObject::RefreshCenterOffset() {
+    s32 minX;
+    s32 maxX;
+    s32 minY;
+    s32 maxY;
+    u32 i;
+    s32 x;
+    s32 y;
 
-    v2 = 0;
-    v3 = 0x100000;
-    v4 = 0x100000;
-    v5 = 0;
-    v6 = 0;
-    while (v6 < mPointCount) {
-        v7 = mPoints[v6].mX;
-        if (v7 < v3) {
-            v3 = v7;
+    maxX = 0;
+    minX = 0x100000;
+    minY = 0x100000;
+    maxY = 0;
+    i = 0;
+    while (i < mPointCount) {
+        x = mPoints[i].mX;
+        if (x < minX) {
+            minX = x;
         }
-        if (v7 > v2) {
-            v2 = v7;
+        if (x > maxX) {
+            maxX = x;
         }
-        v8 = mPoints[v6].mY;
-        v6++;
-        if (v8 < v4) {
-            v4 = v8;
+        y = mPoints[i].mY;
+        i++;
+        if (y < minY) {
+            minY = y;
         }
-        if (v8 > v5) {
-            v5 = v8;
+        if (y > maxY) {
+            maxY = y;
         }
     }
-    mUnk_c34.mX = -(v3 + v2 + 1 >> 1);
-    mUnk_c34.mY = -(v4 + v5 + 1 >> 1);
+    mCenterOffset.mX = -(minX + maxX + 1 >> 1);
+    mCenterOffset.mY = -(minY + maxY + 1 >> 1);
 }

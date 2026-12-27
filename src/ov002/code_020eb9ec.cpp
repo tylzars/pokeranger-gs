@@ -138,10 +138,10 @@ void CFieldPartyNpc::Update(s32 frames) {
 void CFieldNpc::Disable() {
     CActorEffect *effect;
 
-    mCollisionShape.mUnk_18 = mCollisionShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+    mCollisionShape.mFlags = mCollisionShape.mFlags & ~FIELD_SHAPE_ENABLED;
     mEnabled = FALSE;
     for (s32 i = 0; i < 4; i++) {
-        effect = mUnk_5b0[i];
+        effect = mEffects[i];
         if (effect) {
             effect->StopEffect(0);
         }

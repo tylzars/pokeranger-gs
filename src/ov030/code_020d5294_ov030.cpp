@@ -27,48 +27,48 @@
 #include "ov030/code_020d00c0_ov030.h"
 #include "ov030/code_020d0b7c_ov030.h"
 
-void CSignMemoWindow::func_ov030_020d5294(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    PokeParam *v2;
-    s32 v3;
+void CSignMemoWindow::LoadIcon(s32 charOffset, s32 paletteNo, s32 signIndex) {
+    s32 pokemonId;
+    PokeParam *pokeParam;
+    s32 iconFileId;
 
-    v1 = data_ov030_020d5ed0.func_ov030_020d0968(a3);
-    if (v1 == 0) {
-        v1 = gSaveData.GetMultiPartnerPokemonId();
+    pokemonId = gSignMemoParamTable.GetPokemonId(signIndex);
+    if (pokemonId == 0) {
+        pokemonId = gSaveData.GetMultiPartnerPokemonId();
     }
-    v2 = gPokeParamTable.GetEntry(v1);
-    mUnk_c3c = a3;
-    v3 = (v2->mIconNumber << 2) + 0xe79;
-    LoadBinaryFile(&mUnk_cd4.mAnimFile, v3);
-    LoadBinaryFile(&mUnk_cd4.mCellFile, v3 + 1);
-    LoadBinaryFile(&mUnk_cd4, v3 + 2);
-    LoadBinaryFile(&mUnk_cd4.mPaletteFile, v3 + 3);
+    pokeParam = gPokeParamTable.GetEntry(pokemonId);
+    mSignIndex = signIndex;
+    iconFileId = (pokeParam->mIconNumber << 2) + 0xe79;
+    LoadBinaryFile(&mIconFiles.mAnimFile, iconFileId);
+    LoadBinaryFile(&mIconFiles.mCellFile, iconFileId + 1);
+    LoadBinaryFile(&mIconFiles, iconFileId + 2);
+    LoadBinaryFile(&mIconFiles.mPaletteFile, iconFileId + 3);
     DC_StoreAll();
-    mUnk_cd4.UploadChars(0, 0, a1, 0);
-    mUnk_cd4.UnloadCharFile();
-    CG2DCell::mPaletteNumber = mUnk_cc8 = a2;
-    CG2DCell::mFiles = &mUnk_cd4;
+    mIconFiles.UploadChars(0, 0, charOffset, 0);
+    mIconFiles.UnloadCharFile();
+    CG2DCell::mPaletteNumber = mIconPaletteNo = paletteNo;
+    CG2DCell::mFiles = &mIconFiles;
     SetCell(0);
     CG2DCell::mPriority = 3;
 }
 
-void CSignMemoWindow::func_ov030_020d5384() {
-    s32 v1;
+void CSignMemoWindow::QueueIconPalette() {
+    s32 offset;
 
-    v1 = mUnk_cc8 << 5;
-    NNS_GfdRegisterNewVramTransferTask(0xe, v1, mUnk_cd4.mPaletteFile.GetRawData(), 0x20);
+    offset = mIconPaletteNo << 5;
+    NNS_GfdRegisterNewVramTransferTask(0xe, offset, mIconFiles.mPaletteFile.GetRawData(), 0x20);
 }
 
 CSignListScene::CSignListScene() {}
 
 CSignListScene::~CSignListScene() {}
 
-void CSignListScene::func_v15() {
+void CSignListScene::InitContext() {
     gSoundManager.func_02021c8c();
     gSoundManager.LoadGroup(0x1fc);
     gSoundManager.LoadGroup(0x1fb);
-    mUnk_14->func_ov030_020d05e0();
-    mUnk_14->mUnk_64 = mPrevSceneId;
-    mUnk_10->func_v0(mUnk_14);
-    mUnk_14->mUnk_54 = 0;
+    mContext->Init();
+    mContext->mPrevSceneId = mPrevSceneId;
+    mCurrentState->Enter(mContext);
+    mContext->mNextState = SIGN_MEMO_STATE_NONE;
 }

@@ -221,11 +221,11 @@ s32 DisableTargetSyscall(void) {
     clearState = &gFieldTargetClearState;
     shapeTarget = clearState->mTargetObject;
     if (shapeTarget->mEnabled != FALSE) {
-        shapeTarget->mBlockShape.mUnk_18 = shapeTarget->mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+        shapeTarget->mBlockShape.mFlags = shapeTarget->mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
     }
     shapeTarget->mIsBlockShapeEnabled = FALSE;
     flagTarget = clearState->mTargetObject;
-    flagTarget->mUnk_7dc = flagTarget->mUnk_7dc & ~2;
+    flagTarget->mFieldFlags = flagTarget->mFieldFlags & ~FIELD_ACTOR_MAP_COLLISION;
     disableTarget = clearState->mTargetObject;
     disableTarget->Disable();
     return 0;
@@ -245,7 +245,7 @@ s32 ShowLinkedPokemonSyscall(void) {
     pokemon->SetAnim(0x4000000, FALSE);
     pokemon->Enable();
     pokemon->mIsShown = TRUE;
-    pokemon->mUnk_7dc = pokemon->mUnk_7dc | 0x40;
+    pokemon->mFieldFlags = pokemon->mFieldFlags | FIELD_ACTOR_IGNORES_PAUSE;
     pokemon->SetFacingAngle(0);
     return 0;
 }

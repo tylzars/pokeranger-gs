@@ -80,10 +80,8 @@ s32 CFieldTargetObjectSplinterFloor::GetCycleFrames() {
 }
 
 static inline BOOL CheckPlayerHit_inline(CFieldTargetObject *a0, Vec2 *p) {
-    if (p->mX >= a0->mAreaShape.mUnk_08.mUnk_00 &&
-        p->mX < a0->mAreaShape.mUnk_08.mUnk_00 + a0->mAreaShape.mUnk_08.mUnk_08 &&
-        p->mY >= a0->mAreaShape.mUnk_08.mUnk_04 &&
-        p->mY < a0->mAreaShape.mUnk_08.mUnk_04 + a0->mAreaShape.mUnk_08.mUnk_0c) {
+    if (p->mX >= a0->mAreaShape.mRect.mUnk_00 && p->mX < a0->mAreaShape.mRect.mUnk_00 + a0->mAreaShape.mRect.mUnk_08 &&
+        p->mY >= a0->mAreaShape.mRect.mUnk_04 && p->mY < a0->mAreaShape.mRect.mUnk_04 + a0->mAreaShape.mRect.mUnk_0c) {
         return TRUE;
     }
     return FALSE;

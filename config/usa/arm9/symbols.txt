@@ -1294,7 +1294,7 @@ _ZN15EnvEffectManage12AddParamPrimEP15EnvEffectParamsi kind:function(arm,size=0x
 _ZN15EnvEffectManage19AddEmitterForEffectEP15EnvEffectParams kind:function(arm,size=0x78) addr:0x02023a98
 _ZN15EnvEffectManage15AddMapParamPrimEP15EnvEffectParams kind:function(arm,size=0x164) addr:0x02023b10
 _ZN15EnvEffectManage10AddEmitterEiP15EnvEffectParams kind:function(arm,size=0x2ec) addr:0x02023c74
-_ZN21CEnvEffectEmitterBase15SetupFromParamsEP15EnvEffectParamsP11Unk020268d4 kind:function(arm,size=0x4) addr:0x02023f60
+_ZN21CEnvEffectEmitterBase15SetupFromParamsEP15EnvEffectParamsP22ZeroedEnvParticleSetup kind:function(arm,size=0x4) addr:0x02023f60
 _ZN15EnvEffectManage12CreateEffectEiP15EnvEffectParamsi kind:function(arm,size=0xbc0) addr:0x02023f64
 _ZN19CEnvEffMassPrimBase11SetEffectIdEi kind:function(arm,size=0x8) addr:0x02024b24 weak
 _ZN15EnvEffectManage25AddPresetParamPrimWrapperEiP15EnvEffectParamsi kind:function(arm,size=0x84) addr:0x02024b2c
@@ -1339,7 +1339,7 @@ _ZN15EnvEffectManage15SetEffectParamsEijP15EnvEffectParams kind:function(arm,siz
 _ZN14CEnvEffectBase9SetParamsEP15EnvEffectParams kind:function(arm,size=0x4) addr:0x020267c0
 _ZN15EnvEffectManage14FindEffectSlotEiii kind:function(arm,size=0x8c) addr:0x020267c4
 _ZN15EnvEffectManage19SetParamPrimRunningEiii kind:function(arm,size=0x84) addr:0x02026850
-_ZN15EnvEffectManage16SetupEffectFilesEP11Unk020268d4ii kind:function(arm,size=0x14c) addr:0x020268d4
+_ZN15EnvEffectManage16SetupEffectFilesEP22ZeroedEnvParticleSetupii kind:function(arm,size=0x14c) addr:0x020268d4
 _ZN15EnvEffectManage16GetTextureFileIdEP20EnvEffectParamRecord kind:function(arm,size=0x24) addr:0x02026a20
 _ZN15EnvEffectManage13CreatePrimTriEP11Unk02026a44 kind:function(arm,size=0x268) addr:0x02026a44
 _ZN15EnvEffectManage10AddWeatherEiii kind:function(arm,size=0x234) addr:0x02026cac
@@ -1453,7 +1453,7 @@ _ZN15CEnvEffectStormD1Ev kind:function(arm,size=0x14) addr:0x0202b214
 _ZN15CEnvEffectStormD0Ev kind:function(arm,size=0x1c) addr:0x0202b228
 _ZN19CEnvEffectEncounterC1Ev kind:function(arm,size=0x20) addr:0x0202b244
 _ZN19CEnvEffectEncounter5ResetEv kind:function(arm,size=0x18) addr:0x0202b264
-_ZN19CEnvEffectEncounter12InitParticleEP12Unk0202b684Z kind:function(arm,size=0x170) addr:0x0202b27c
+_ZN19CEnvEffectEncounter12InitParticleEP17EncounterParticle kind:function(arm,size=0x170) addr:0x0202b27c
 _ZN19CEnvEffectEncounter5SetupEPv kind:function(arm,size=0x268) addr:0x0202b3ec
 _ZN19CEnvEffectEncounter7ReleaseEv kind:function(arm,size=0x30) addr:0x0202b654
 _ZN19CEnvEffectEncounter6UpdateEj kind:function(arm,size=0x1f8) addr:0x0202b684
@@ -1547,7 +1547,7 @@ _ZN17CEnvEffectEmitterC1Ev kind:function(arm,size=0x20) addr:0x0202f104
 _ZN17CEnvEffectEmitterD1Ev kind:function(arm,size=0x30) addr:0x0202f124
 _ZN17CEnvEffectEmitterD0Ev kind:function(arm,size=0x38) addr:0x0202f154
 _ZN17CEnvEffectEmitter5SetupEP15EnvEmitterSetup kind:function(arm,size=0x18) addr:0x0202f18c
-_ZN17CEnvEffectEmitter15SetupFromParamsEP15EnvEffectParamsP11Unk020268d4 kind:function(arm,size=0x130) addr:0x0202f1a4
+_ZN17CEnvEffectEmitter15SetupFromParamsEP15EnvEffectParamsP22ZeroedEnvParticleSetup kind:function(arm,size=0x130) addr:0x0202f1a4
 _ZN17CEnvEffectEmitter7ReleaseEv kind:function(arm,size=0x4) addr:0x0202f2d4
 _ZN17CEnvEffectEmitter6UpdateEi kind:function(arm,size=0x2c) addr:0x0202f2d8
 .L_0202f300 kind:label(arm) addr:0x0202f300
@@ -1885,8 +1885,8 @@ _ZN20CEnvEffectEmitterMapC1Ev kind:function(arm,size=0x20) addr:0x0203d4c0
 _ZN20CEnvEffectEmitterMapD1Ev kind:function(arm,size=0x30) addr:0x0203d4e0
 _ZN20CEnvEffectEmitterMapD0Ev kind:function(arm,size=0x38) addr:0x0203d510
 _ZN20CEnvEffectEmitterMap5SetupEP15EnvEmitterSetup kind:function(arm,size=0x2c) addr:0x0203d548
-_ZN20CEnvEffectEmitterMap15SetupFromParamsEP15EnvEffectParamsP11Unk020268d4 kind:function(arm,size=0x4) addr:0x0203d574
-_ZN20CEnvEffectEmitterMap18SetupFromMapParamsEP15EnvEffectParamsP11Unk020268d4 kind:function(arm,size=0x184) addr:0x0203d578
+_ZN20CEnvEffectEmitterMap15SetupFromParamsEP15EnvEffectParamsP22ZeroedEnvParticleSetup kind:function(arm,size=0x4) addr:0x0203d574
+_ZN20CEnvEffectEmitterMap18SetupFromMapParamsEP15EnvEffectParamsP22ZeroedEnvParticleSetup kind:function(arm,size=0x184) addr:0x0203d578
 _ZN20CEnvEffectEmitterMap7ReleaseEv kind:function(arm,size=0x4) addr:0x0203d6fc
 _ZN20CEnvEffectEmitterMap6UpdateEi kind:function(arm,size=0x2c) addr:0x0203d700
 .L_0203d728 kind:label(arm) addr:0x0203d728
@@ -4801,13 +4801,13 @@ gBgVramTransferTypes kind:data(any) addr:0x02096bac
 gBgControlOffsets kind:data(any) addr:0x02096c0c
 @6020 kind:data(any) addr:0x02096c28 local
 @5793 kind:data(any) addr:0x02096c40 local
-data_02096c58 kind:data(any) addr:0x02096c58
+gEffectParts06 kind:data(any) addr:0x02096c58
 gTextureGroupFileIds kind:data(byte[10]) addr:0x02096c60 local
-data_02096c6a kind:data(any) addr:0x02096c6a
-data_02096c76 kind:data(any) addr:0x02096c76
-data_02096c82 kind:data(byte[16]) addr:0x02096c82
+gEffectParts04 kind:data(any) addr:0x02096c6a
+gEffectParts07 kind:data(any) addr:0x02096c76
+gEffectParts0B kind:data(byte[16]) addr:0x02096c82
 gModelDrawOrderBases kind:data(any) addr:0x02096c94
-data_02096cac kind:data(any) addr:0x02096cac
+gEffectParts05 kind:data(any) addr:0x02096cac
 gEffectPartCounts kind:data(any) addr:0x02096cc8
 gMapEffectCounts kind:data(any) addr:0x02096ce8 local
 gFilterRows kind:data(any) addr:0x02096d40

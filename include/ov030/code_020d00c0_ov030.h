@@ -10,64 +10,77 @@
 #include "main/code_0200d218.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov030_020d55c4;
+// CSignMemoContext.mFlags
+#define SIGN_MEMO_FLAG_DUAL_CAPTURE 4
+#define SIGN_MEMO_FLAG_CAN_EDIT 8
+// state ids of CSignMemoContext.mState and mNextState
+#define SIGN_MEMO_STATE_NONE 0
+#define SIGN_MEMO_STATE_LIST 1
+#define SIGN_MEMO_STATE_OVERWRITE 2
+#define SIGN_MEMO_STATE_NEW 3
+#define SIGN_MEMO_STATE_REGISTER 4
+// pokemon id of a sign param row that depends on the player sex
+#define SIGN_MEMO_POKEMON_BY_SEX 0xfd
+struct SignMemoParam;
 class CSignMemoState;
 
 class CSignMemoContext {
 public:
-    CSignMemoContext() : mUnk_50(0), mUnk_54(0), mUnk_58(3), mUnk_5c(0), mUnk_60(-1), mUnk_8c(0) {}
-    virtual CSignMemoState *func_v0(s32 a1);
-    void func_ov030_020d0700();
-    void func_ov030_020d06dc();
-    void func_ov030_020d05e0();
-    void func_ov030_020d0640();
-    void func_ov030_020d0790();
-    s32 func_ov030_020d08a8(s32 a1);
+    CSignMemoContext()
+        : mState(SIGN_MEMO_STATE_NONE), mNextState(SIGN_MEMO_STATE_NONE), mFlags(3), mUnused5C(0), mNextSceneId(-1),
+          mMessageFileCount(0) {}
+    virtual CSignMemoState *GetState(s32 a1);
+    void SetupCaptureOamsOtherTwin();
+    void UpdateAfterDraw();
+    void Init();
+    void NopLoadResources();
+    void UpdateAfterVBlank();
+    BOOL LoadMessageFile(s32 a1);
 
-    /* 04 */ struct Camera mUnk_04;
-    /* 18 */ CActorDataManage mUnk_18;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c[8];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
+    /* 04 */ struct Camera mCamera;
+    /* 18 */ CActorDataManage mActorDataManage;
+    /* 50 */ s32 mState;
+    /* 54 */ s32 mNextState;
+    /* 58 */ s32 mFlags;
+    /* 5c */ s32 mUnused5C;
+    /* 60 */ s32 mNextSceneId;
+    /* 64 */ s32 mPrevSceneId;
+    /* 68 */ s32 mUnused68;
+    /* 6c */ s32 mMessageFileIds[8];
+    /* 8c */ s32 mMessageFileCount;
+    /* 90 */ BOOL mShowsLowerHalf;
+    /* 94 */ s32 mSelectedIndex;
+    /* 98 */ s32 mScroll;
+    /* 9c */ s32 mSignIndex;
 };
 
-struct Unkov030_020d55c4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 mUnk_08;
-    /* a */ s16 mUnk_0a;
+struct SignMemoParam {
+    /* 0 */ BOOL mPokemonId;
+    /* 4 */ s32 mMessageIndex;
+    /* 8 */ u8 mSignMode;
+    /* a */ s16 mBgFileId;
 };
 
-class UnkStruct_020d0958 {
+class SignMemoParamTable {
 public:
-    UnkStruct_020d0958();
-    ~UnkStruct_020d0958() {}
-    s32 func_ov030_020d0968(s32 a1);
-    s32 func_ov030_020d09ac(s32 a1);
-    s32 func_ov030_020d0a00(s32 a1);
-    s32 func_ov030_020d0a58(s32 a1);
-    /* 0 */ const struct Unkov030_020d55c4 *mUnk_00;
+    SignMemoParamTable();
+    ~SignMemoParamTable() {}
+    s32 GetPokemonId(s32 a1);
+    s32 GetMessageIndex(s32 a1);
+    s32 GetBgFileId(s32 a1);
+    s32 GetSignMode(s32 a1);
+    /* 0 */ const struct SignMemoParam *mParams;
 };
 
-extern const struct Unkov030_020d55c4 data_ov030_020d55b8;
-extern const struct Unkov030_020d55c4 data_ov030_020d55c4[31];
-extern CSignMemoContext *data_ov030_020d5e20;
-extern CSignMemoContext data_ov030_020d5e30;
-extern class CSignMemoListState data_ov030_020d5eec;
-extern class CSignMemoNewState data_ov030_020f1100;
-extern class CSignMemoOverwriteState data_ov030_020f1d9c;
-extern class CSignMemoRegisterState data_ov030_020f3678;
+extern const struct SignMemoParam gSignMemoSexParam;
+extern const struct SignMemoParam gSignMemoParams[31];
+extern CSignMemoContext *gCurrentSignMemoContext;
+extern CSignMemoContext gSignMemoContextObject;
+extern class CSignMemoListState gSignMemoListState;
+extern class CSignMemoNewState gSignMemoNewState;
+extern class CSignMemoOverwriteState gSignMemoOverwriteState;
+extern class CSignMemoRegisterState gSignMemoRegisterState;
 
-void func_ov030_020d0644(CSignMemoContext *a0);
-void func_ov030_020d06d4(CSignMemoContext *a0, s32 a1, s32 a2);
-void func_ov030_020d06d8(CSignMemoContext *a0);
+void TermSignMemoContext(CSignMemoContext *context);
+void NopUpdateSignMemoContext(CSignMemoContext *context, s32 elapsed, s32 unused);
+void NopDrawSignMemoContext(CSignMemoContext *context);

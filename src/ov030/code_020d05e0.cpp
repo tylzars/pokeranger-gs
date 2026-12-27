@@ -6,81 +6,81 @@
 #include "ov030/code_020d4640_ov030.h"
 #include "gx_inlines.h"
 
-CSignMemoContext data_ov030_020d5e30;
+CSignMemoContext gSignMemoContextObject;
 
-CSignMemoContext *data_ov030_020d5e20;
+CSignMemoContext *gCurrentSignMemoContext;
 
-void CSignMemoContext::func_ov030_020d05e0() {
-    data_ov030_020d5e20 = this;
-    mUnk_04.mPos.mX = 0x80000;
-    mUnk_04.mPos.mY = 0x60000;
-    mUnk_18.Init(0x10);
-    mUnk_60 = -1;
-    mUnk_58 = 0;
-    mUnk_68 = 3;
-    mUnk_9c = -1;
-    mUnk_94 = 0;
-    mUnk_98 = 0;
-    func_ov030_020d0640();
+void CSignMemoContext::Init() {
+    gCurrentSignMemoContext = this;
+    mCamera.mPos.mX = 0x80000;
+    mCamera.mPos.mY = 0x60000;
+    mActorDataManage.Init(0x10);
+    mNextSceneId = -1;
+    mFlags = 0;
+    mUnused68 = 3;
+    mSignIndex = -1;
+    mSelectedIndex = 0;
+    mScroll = 0;
+    NopLoadResources();
 }
 
-void CSignMemoContext::func_ov030_020d0640() {}
+void CSignMemoContext::NopLoadResources() {}
 
-void func_ov030_020d0644(CSignMemoContext *a0) {
-    CSignMemoState *v1;
-    s32 v2;
+void TermSignMemoContext(CSignMemoContext *context) {
+    CSignMemoState *state;
+    s32 i;
 
-    v1 = a0->func_v0(a0->mUnk_50);
-    if (v1 != 0) {
-        v1->func_v5(a0);
+    state = context->GetState(context->mState);
+    if (state != NULL) {
+        state->Leave(context);
     }
-    a0->mUnk_18.Release();
-    data_ov030_020d5e20 = 0;
-    for (v2 = 0; v2 < a0->mUnk_8c; v2++) {
-        gMessageFiles.Unload(a0->mUnk_6c[v2]);
+    context->mActorDataManage.Release();
+    gCurrentSignMemoContext = NULL;
+    for (i = 0; i < context->mMessageFileCount; i++) {
+        gMessageFiles.Unload(context->mMessageFileIds[i]);
     }
     reg_G2_BLDCNT = 0;
 }
 
-void func_ov030_020d06d4(CSignMemoContext *a0, s32 a1, s32 a2) {}
+void NopUpdateSignMemoContext(CSignMemoContext *context, s32 elapsed, s32 unused) {}
 
-void func_ov030_020d06d8(CSignMemoContext *a0) {}
+void NopDrawSignMemoContext(CSignMemoContext *context) {}
 
-void CSignMemoContext::func_ov030_020d06dc() {
-    if ((mUnk_58 & 4) == 0) {
+void CSignMemoContext::UpdateAfterDraw() {
+    if ((mFlags & SIGN_MEMO_FLAG_DUAL_CAPTURE) == 0) {
         return;
     }
-    if (mUnk_90 != 0) {
+    if (mShowsLowerHalf != FALSE) {
         return;
     }
-    func_ov030_020d0700();
+    SetupCaptureOamsOtherTwin();
 }
 
-void CSignMemoContext::func_ov030_020d0700() {
-    struct Unk020aa7d4 *p;
-    s32 n = 0;
+void CSignMemoContext::SetupCaptureOamsOtherTwin() {
+    struct Unk020aa7d4 *oams;
+    s32 oamIndex = 0;
     s32 y, x;
 
-    p = (struct Unk020aa7d4 *) &gScreenOamBuffers[1];
+    oams = (struct Unk020aa7d4 *) &gScreenOamBuffers[1];
 
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     for (y = 0; y < 192; y += 64) {
-        for (x = 0; x < 256; x += 64, n++) {
-            p[n].mUnk_00 = (y & 0xff) | 0xc0000c00 | ((x & 0x1ff) << 16);
-            p[n].mUnk_04 = ((y / 8) * 32 + x / 8) | 0xf000;
+        for (x = 0; x < 256; x += 64, oamIndex++) {
+            oams[oamIndex].mUnk_00 = (y & 0xff) | 0xc0000c00 | ((x & 0x1ff) << 16);
+            oams[oamIndex].mUnk_04 = ((y / 8) * 32 + x / 8) | 0xf000;
         }
     }
 }
 
-void CSignMemoContext::func_ov030_020d0790() {
-    s32 v1;
+void CSignMemoContext::UpdateAfterVBlank() {
+    s32 showsLowerHalf;
 
-    if ((mUnk_58 & 4) == 0) {
+    if ((mFlags & SIGN_MEMO_FLAG_DUAL_CAPTURE) == 0) {
         return;
     }
-    v1 = mUnk_90 ^ 1;
-    mUnk_90 = v1;
-    if (v1 != 0) {
+    showsLowerHalf = mShowsLowerHalf ^ TRUE;
+    mShowsLowerHalf = showsLowerHalf;
+    if (showsLowerHalf != 0) {
         GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
         GX_ResetBankForSubBG();
         GX_SetBankForSubOBJ(8);
@@ -97,42 +97,42 @@ void CSignMemoContext::func_ov030_020d0790() {
     GXS_SetVisiblePlane(0x4);
 }
 
-CSignMemoState *CSignMemoContext::func_v0(s32 a1) {
-    switch (a1) {
-        case 1:
-            return &data_ov030_020d5eec;
-        case 2:
-            return &data_ov030_020f1d9c;
-        case 3:
-            return &data_ov030_020f1100;
-        case 4:
-            return &data_ov030_020f3678;
+CSignMemoState *CSignMemoContext::GetState(s32 stateId) {
+    switch (stateId) {
+        case SIGN_MEMO_STATE_LIST:
+            return &gSignMemoListState;
+        case SIGN_MEMO_STATE_OVERWRITE:
+            return &gSignMemoOverwriteState;
+        case SIGN_MEMO_STATE_NEW:
+            return &gSignMemoNewState;
+        case SIGN_MEMO_STATE_REGISTER:
+            return &gSignMemoRegisterState;
     }
-    return 0;
+    return NULL;
 }
 
-s32 CSignMemoContext::func_ov030_020d08a8(s32 a1) {
-    s32 v2;
-    s32 v3;
-    s32 v1;
+BOOL CSignMemoContext::LoadMessageFile(s32 fileId) {
+    s32 isNew;
+    s32 i;
+    s32 count;
 
-    v1 = mUnk_8c;
-    if (v1 < 8) {
-        v2 = 1;
-        for (v3 = 0; v3 < v1; v3++) {
-            if (a1 == mUnk_6c[v3]) {
-                v2 = 0;
+    count = mMessageFileCount;
+    if (count < 8) {
+        isNew = 1;
+        for (i = 0; i < count; i++) {
+            if (fileId == mMessageFileIds[i]) {
+                isNew = 0;
                 break;
             }
         }
-        if (v2 == 1) {
-            mUnk_8c = mUnk_8c + 1;
-            mUnk_6c[v1] = a1;
+        if (isNew == 1) {
+            mMessageFileCount = mMessageFileCount + 1;
+            mMessageFileIds[count] = fileId;
         }
-        if (gMessageFiles.GetMessage(a1, 0) == 0) {
-            gMessageFiles.FindOrLoad(a1);
+        if (gMessageFiles.GetMessage(fileId, 0) == NULL) {
+            gMessageFiles.FindOrLoad(fileId);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

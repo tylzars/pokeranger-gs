@@ -155,8 +155,8 @@ static inline void func_ov002_020e18b4_inline5(s32 a) {
 }
 
 static inline void func_ov002_020e18b4_inline6(CFieldActor *a, s32 b) {
-    a->mUnk_7c4 = b;
-    a->mUnk_7c8 = b;
+    a->mShadowScaleX = b;
+    a->mShadowScaleY = b;
 }
 
 static inline void func_ov002_020e18b4_inline7(s32 a) {
@@ -307,7 +307,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->SetTouchFunction((char *) mPartyNpcNames[i]);
                         s->mDrawImp.mPolygonId = 3;
                         if (a1->mMapKind == 1) {
-                            s->mUnk_5e0.Disable();
+                            s->mShadow.Disable();
                         } else {
                             s->ShowShadow();
                         }
@@ -345,7 +345,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->mDrawImp.mPolygonId = 4;
                         a1->GetCompanions(-1)->AddFollower(s);
                         if (a1->mMapKind == 1) {
-                            s->mUnk_5e0.Disable();
+                            s->mShadow.Disable();
                         } else {
                             func_ov002_020e18b4_inline6(s, (d->mShadowScale << 12) / 64);
                             s->ShowShadow();
@@ -366,7 +366,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->SetFacingMode(1, NULL);
                         s->mDrawImp.mPolygonId = 8;
                         if (a1->mMapKind == 1) {
-                            ((CFieldActor *) s)->mUnk_5e0.Disable();
+                            ((CFieldActor *) s)->mShadow.Disable();
                         }
                         mEventActorFileIds[i] = -1;
                         mEventActorKindMasks[i] = 0;
@@ -468,7 +468,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s->mDrawImp.mPolygonId = 4;
                     a1->GetCompanions(-1)->AddFollower(s);
                     if (a1->mMapKind == 1) {
-                        s->mUnk_5e0.Disable();
+                        s->mShadow.Disable();
                     } else {
                         func_ov002_020e18b4_inline6(s, (d->mShadowScale << 12) / 64);
                         s->ShowShadow();
@@ -492,7 +492,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s->mDrawImp.mPolygonId = 3;
                     mState = 4;
                     if (a1->mMapKind == 1) {
-                        s->mUnk_5e0.Disable();
+                        s->mShadow.Disable();
                     } else {
                         s->ShowShadow();
                     }
@@ -510,7 +510,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     mState = 4;
                     data_ov002_02128bfc.mY++;
                     if (a1->mMapKind == 1) {
-                        ((CFieldActor *) s)->mUnk_5e0.Disable();
+                        ((CFieldActor *) s)->mShadow.Disable();
                     }
                     return;
                 }
@@ -555,7 +555,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CFieldActor::SetColor(s32 color) {
-    mUnk_7da = color;
+    mBaseColor = color;
 }
 
 void CFieldActor::ClearSolidColor() {

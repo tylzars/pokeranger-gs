@@ -269,7 +269,7 @@ void CFieldUpperLobby::DrawScreen() {
     mMenuManager.Draw();
 }
 
-void CFieldUpperLobby::func_v9() {
+void CFieldUpperLobby::NopScreen() {
     mMenuManager.NopMenuManager();
 }
 

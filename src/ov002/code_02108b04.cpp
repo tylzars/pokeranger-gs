@@ -230,7 +230,7 @@ void CFieldUpperTarget::DrawScreen() {
     mMenuManager.Draw();
 }
 
-void CFieldUpperTarget::func_v9() {
+void CFieldUpperTarget::NopScreen() {
     mMenuManager.NopMenuManager();
 }
 

@@ -277,12 +277,12 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual s32 func_v14(CSignMemoContext *a1, s32 a2);
-    virtual void func_v15();
-    virtual void func_v16();
+    virtual s32 UpdateContext(CSignMemoContext *a1, s32 a2);
+    virtual void InitContext();
+    virtual void DrawSignMemoGraphics();
 
-    /* 10 */ class CSignMemoState *mUnk_10;
-    /* 14 */ class CSignMemoContext *mUnk_14;
+    /* 10 */ class CSignMemoState *mCurrentState;
+    /* 14 */ class CSignMemoContext *mContext;
 };
 
 class CSignListScene : public CSignMemoScene {
@@ -290,7 +290,7 @@ public:
     CSignListScene();
     virtual ~CSignListScene();
     virtual s32 GetSceneId();
-    virtual void func_v15();
+    virtual void InitContext();
 };
 
 class CSignRegisterScene : public CSignMemoScene {
@@ -299,7 +299,7 @@ public:
     virtual ~CSignRegisterScene();
     virtual void LoadResource();
     virtual s32 GetSceneId();
-    virtual void func_v15();
+    virtual void InitContext();
 };
 
 // CMultiPlayLevelUpScene::mPromptKind

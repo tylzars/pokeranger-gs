@@ -71,11 +71,11 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             mIsDropped = TRUE;
             SetPositionXY(mStartPosition.mX, mStartPosition.mY - mDropHeight);
             SetState(2, -1);
-            UnkS32x4 area = mAreaShape.mUnk_08;
+            UnkS32x4 area = mAreaShape.mRect;
             if (area.mUnk_08 == 0) {
                 return;
             }
-            mAreaShape.mUnk_18 |= FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags |= FIELD_SHAPE_ENABLED;
             StartSeqArcByDistance(0xa1);
             break;
         }
@@ -85,11 +85,11 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             Vec2 viewPosition = gFieldContext->mCamera.mCenter;
             if (GetPosition()->mY - viewPosition.mY > 0xa0000) {
                 mIsDropped = FALSE;
-                mAreaShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
+                mAreaShape.mFlags &= ~FIELD_SHAPE_ENABLED;
                 SetState(0, -1);
                 return;
             }
-            if (!func_ov002_020f5d08_inline(mAreaShape.mUnk_18)) {
+            if (!func_ov002_020f5d08_inline(mAreaShape.mFlags)) {
                 return;
             }
             CFieldPlayer *player = fieldContext->GetPlayer(-1);
@@ -101,11 +101,11 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             diff.mX -= position->mX;
             diff.mY -= position->mY;
             s32 distance = ComputeApproxLength(diff.mX, diff.mY);
-            UnkS32x4 rect = mAreaShape.mUnk_08;
+            UnkS32x4 rect = mAreaShape.mRect;
             if (distance > rect.mUnk_08 >> 1) {
                 return;
             }
-            mAreaShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags &= ~FIELD_SHAPE_ENABLED;
             if (fieldContext->GetPlayer(-1)->KnockBack(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
@@ -138,14 +138,14 @@ void CFieldTargetObjectFallVertical::SetPlacementData(s32 kind, s32 dropDelay, s
     CFieldTargetObject::SetPlacementData(kind, dropDelay, repeatDelay, dropHeight, fallSpeed, range);
     position = (GetPosition());
     mStartPosition.mX = position->mX;
-    shadow = &mUnk_5e0;
+    shadow = &mShadow;
     mStartPosition.mY = position->mY;
     shadow->Disable();
     if (mEnabled != 0) {
-        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+        mBlockShape.mFlags = mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
     }
     mIsBlockShapeEnabled = 0;
-    mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+    mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
     mDropTimer = 0;
     mRepeatTimer = 0;
     mIsDropped = FALSE;

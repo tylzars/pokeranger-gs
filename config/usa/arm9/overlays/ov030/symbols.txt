@@ -5,125 +5,125 @@ _ZN14CSignMemoSceneD0Ev kind:function(arm,size=0x14) addr:0x020d00e4
 _ZN14CSignMemoSceneD2Ev kind:function(arm,size=0x4) addr:0x020d00f8
 _ZN14CSignMemoScene12InitGraphicsEv kind:function(arm,size=0x1c4) addr:0x020d00fc
 _ZN14CSignMemoScene12LoadResourceEv kind:function(arm,size=0x7c) addr:0x020d02c0
-_ZN14CSignMemoScene8func_v15Ev kind:function(arm,size=0x78) addr:0x020d033c
+_ZN14CSignMemoScene11InitContextEv kind:function(arm,size=0x78) addr:0x020d033c
 _ZN14CSignMemoScene15ReleaseResourceEv kind:function(arm,size=0x60) addr:0x020d03b4
 _ZN14CSignMemoScene6UpdateEv kind:function(arm,size=0x1c) addr:0x020d0414
-_ZN14CSignMemoScene8func_v14EP16CSignMemoContexti kind:function(arm,size=0xe4) addr:0x020d0430
-_ZN14CSignMemoState7func_v2EP16CSignMemoContexti kind:function(arm,size=0x4) addr:0x020d0514 weak
+_ZN14CSignMemoScene13UpdateContextEP16CSignMemoContexti kind:function(arm,size=0xe4) addr:0x020d0430
+_ZN14CSignMemoState18UpdateAfterContextEP16CSignMemoContexti kind:function(arm,size=0x4) addr:0x020d0514 weak
 _ZN14CSignMemoScene4DrawEv kind:function(arm,size=0x14) addr:0x020d0518
-_ZN14CSignMemoScene8func_v16Ev kind:function(arm,size=0x70) addr:0x020d052c
+_ZN14CSignMemoScene20DrawSignMemoGraphicsEv kind:function(arm,size=0x70) addr:0x020d052c
 _ZN14CSignMemoScene15UpdateAfterDrawEv kind:function(arm,size=0x10) addr:0x020d059c
 _ZN14CSignMemoScene17UpdateAfterVBlankEi kind:function(arm,size=0x34) addr:0x020d05ac
-_ZN16CSignMemoContext19func_ov030_020d05e0Ev kind:function(arm,size=0x60) addr:0x020d05e0
-_ZN16CSignMemoContext19func_ov030_020d0640Ev kind:function(arm,size=0x4) addr:0x020d0640
-_Z19func_ov030_020d0644P16CSignMemoContext kind:function(arm,size=0x90) addr:0x020d0644
-_Z19func_ov030_020d06d4P16CSignMemoContextii kind:function(arm,size=0x4) addr:0x020d06d4
-_Z19func_ov030_020d06d8P16CSignMemoContext kind:function(arm,size=0x4) addr:0x020d06d8
-_ZN16CSignMemoContext19func_ov030_020d06dcEv kind:function(arm,size=0x24) addr:0x020d06dc
-_ZN16CSignMemoContext19func_ov030_020d0700Ev kind:function(arm,size=0x90) addr:0x020d0700
-_ZN16CSignMemoContext19func_ov030_020d0790Ev kind:function(arm,size=0xc0) addr:0x020d0790
-_ZN16CSignMemoContext7func_v0Ei kind:function(arm,size=0x58) addr:0x020d0850
-_ZN16CSignMemoContext19func_ov030_020d08a8Ei kind:function(arm,size=0x98) addr:0x020d08a8
+_ZN16CSignMemoContext4InitEv kind:function(arm,size=0x60) addr:0x020d05e0
+_ZN16CSignMemoContext16NopLoadResourcesEv kind:function(arm,size=0x4) addr:0x020d0640
+_Z19TermSignMemoContextP16CSignMemoContext kind:function(arm,size=0x90) addr:0x020d0644
+_Z24NopUpdateSignMemoContextP16CSignMemoContextii kind:function(arm,size=0x4) addr:0x020d06d4
+_Z22NopDrawSignMemoContextP16CSignMemoContext kind:function(arm,size=0x4) addr:0x020d06d8
+_ZN16CSignMemoContext15UpdateAfterDrawEv kind:function(arm,size=0x24) addr:0x020d06dc
+_ZN16CSignMemoContext25SetupCaptureOamsOtherTwinEv kind:function(arm,size=0x90) addr:0x020d0700
+_ZN16CSignMemoContext17UpdateAfterVBlankEv kind:function(arm,size=0xc0) addr:0x020d0790
+_ZN16CSignMemoContext8GetStateEi kind:function(arm,size=0x58) addr:0x020d0850
+_ZN16CSignMemoContext15LoadMessageFileEi kind:function(arm,size=0x98) addr:0x020d08a8
 _ZN16CSignMemoContextD1Ev kind:function(arm,size=0x18) addr:0x020d0940 weak
-_ZN18UnkStruct_020d0958C1Ev kind:function(arm,size=0x10) addr:0x020d0958
-_ZN18UnkStruct_020d095819func_ov030_020d0968Ei kind:function(arm,size=0x44) addr:0x020d0968
-_ZN18UnkStruct_020d095819func_ov030_020d09acEi kind:function(arm,size=0x54) addr:0x020d09ac
-_ZN18UnkStruct_020d095819func_ov030_020d0a00Ei kind:function(arm,size=0x58) addr:0x020d0a00
-_ZN18UnkStruct_020d095819func_ov030_020d0a58Ei kind:function(arm,size=0x18) addr:0x020d0a58
-_ZN18UnkStruct_020d0958D1Ev kind:function(arm,size=0x4) addr:0x020d0a70 weak
-_ZN17Unkov030_020d0f5cD1Ev kind:function(arm,size=0x18) addr:0x020d0a74
+_ZN18SignMemoParamTableC1Ev kind:function(arm,size=0x10) addr:0x020d0958
+_ZN18SignMemoParamTable12GetPokemonIdEi kind:function(arm,size=0x44) addr:0x020d0968
+_ZN18SignMemoParamTable15GetMessageIndexEi kind:function(arm,size=0x54) addr:0x020d09ac
+_ZN18SignMemoParamTable11GetBgFileIdEi kind:function(arm,size=0x58) addr:0x020d0a00
+_ZN18SignMemoParamTable11GetSignModeEi kind:function(arm,size=0x18) addr:0x020d0a58
+_ZN18SignMemoParamTableD1Ev kind:function(arm,size=0x4) addr:0x020d0a70 weak
+_ZN18SignMemoListSpriteD1Ev kind:function(arm,size=0x18) addr:0x020d0a74
 _ZN18CSignMemoListStateC1Ev kind:function(arm,size=0xd0) addr:0x020d0a8c
-_ZN17Unkov030_020d0f5cC1Ev kind:function(arm,size=0x20) addr:0x020d0b5c
-_ZN18CSignMemoListState7func_v0EP16CSignMemoContext kind:function(arm,size=0x3e0) addr:0x020d0b7c
-_ZN18CSignMemoListState7func_v1EP16CSignMemoContexti kind:function(arm,size=0x388) addr:0x020d0f5c
-_ZN18CSignMemoListState7func_v5EP16CSignMemoContext kind:function(arm,size=0x94) addr:0x020d12e4
-_ZN18CSignMemoListState7func_v3Ev kind:function(arm,size=0x108) addr:0x020d1378
-_ZN18CSignMemoListState7func_v4Ev kind:function(arm,size=0xe4) addr:0x020d1480
-_ZN18CSignMemoListState19func_ov030_020d1564Ev kind:function(arm,size=0x248) addr:0x020d1564
-_ZN18CSignMemoListState19func_ov030_020d17acEP7BgFilesiii kind:function(arm,size=0x4c) addr:0x020d17ac
-_ZN18CSignMemoListState19func_ov030_020d17f8EP7BgFiles kind:function(arm,size=0x48) addr:0x020d17f8
-_ZN18CSignMemoListState19func_ov030_020d1840EP7BgFiles kind:function(arm,size=0x24) addr:0x020d1840
-_ZN18CSignMemoListState19func_ov030_020d1864Ev kind:function(arm,size=0x26c) addr:0x020d1864
-_ZN18CSignMemoListState19func_ov030_020d1ad0Ev kind:function(arm,size=0x3fc) addr:0x020d1ad0
-_ZN18CSignMemoListState19func_ov030_020d1eccEi kind:function(arm,size=0x4c) addr:0x020d1ecc
-_ZN18CSignMemoListState19func_ov030_020d1f18Ei kind:function(arm,size=0x2d0) addr:0x020d1f18
-_ZN18CSignMemoListState19func_ov030_020d21e8Ev kind:function(arm,size=0x84) addr:0x020d21e8
-_ZN18CSignMemoListState19func_ov030_020d226cEP16CSignMemoContext kind:function(arm,size=0x570) addr:0x020d226c
-_ZN18CSignMemoListState19func_ov030_020d27dcEiiii kind:function(arm,size=0x2f4) addr:0x020d27dc
-_ZN18CSignMemoListState19func_ov030_020d2ad0Eiiiiiii kind:function(arm,size=0x7c) addr:0x020d2ad0
-_ZN18CSignMemoListState19func_ov030_020d2b4cEP7BgFilesiiiiii kind:function(arm,size=0x6c) addr:0x020d2b4c
+_ZN18SignMemoListSpriteC1Ev kind:function(arm,size=0x20) addr:0x020d0b5c
+_ZN18CSignMemoListState5EnterEP16CSignMemoContext kind:function(arm,size=0x3e0) addr:0x020d0b7c
+_ZN18CSignMemoListState4ProcEP16CSignMemoContexti kind:function(arm,size=0x388) addr:0x020d0f5c
+_ZN18CSignMemoListState5LeaveEP16CSignMemoContext kind:function(arm,size=0x94) addr:0x020d12e4
+_ZN18CSignMemoListState4DrawEv kind:function(arm,size=0x108) addr:0x020d1378
+_ZN18CSignMemoListState17UpdateAfterVBlankEv kind:function(arm,size=0xe4) addr:0x020d1480
+_ZN18CSignMemoListState15LoadBackgroundsEv kind:function(arm,size=0x248) addr:0x020d1564
+_ZN18CSignMemoListState11LoadBgFilesEP7BgFilesiii kind:function(arm,size=0x4c) addr:0x020d17ac
+_ZN18CSignMemoListState13UploadBgFilesEP7BgFiles kind:function(arm,size=0x48) addr:0x020d17f8
+_ZN18CSignMemoListState13UnloadBgFilesEP7BgFiles kind:function(arm,size=0x24) addr:0x020d1840
+_ZN18CSignMemoListState9InitTextsEv kind:function(arm,size=0x26c) addr:0x020d1864
+_ZN18CSignMemoListState11InitSpritesEv kind:function(arm,size=0x3fc) addr:0x020d1ad0
+_ZN18CSignMemoListState17QueueIconPalettesEi kind:function(arm,size=0x4c) addr:0x020d1ecc
+_ZN18CSignMemoListState18PrintSelectedTextsEi kind:function(arm,size=0x2d0) addr:0x020d1f18
+_ZN18CSignMemoListState16SetupPreviewLineEv kind:function(arm,size=0x84) addr:0x020d21e8
+_ZN18CSignMemoListState11UpdateInputEP16CSignMemoContext kind:function(arm,size=0x570) addr:0x020d226c
+_ZN18CSignMemoListState13MoveSelectionEiiii kind:function(arm,size=0x2f4) addr:0x020d27dc
+_ZN18CSignMemoListState15QueueScreenRectEiiiiiii kind:function(arm,size=0x7c) addr:0x020d2ad0
+_ZN18CSignMemoListState14CopyScreenRectEP7BgFilesiiiiii kind:function(arm,size=0x6c) addr:0x020d2b4c
 _ZN18CSignMemoListStateD1Ev kind:function(arm,size=0x8c) addr:0x020d2bb8 weak
 _ZN19CSignMemoInputStateC2Ev kind:function(arm,size=0x44) addr:0x020d2c44
-_ZN19CSignMemoInputState7func_v0EP16CSignMemoContext kind:function(arm,size=0x1f4) addr:0x020d2c88
-_ZN19CSignMemoInputState7func_v1EP16CSignMemoContexti kind:function(arm,size=0x58) addr:0x020d2e7c
-_ZN19CSignMemoInputState7func_v6EP16CSignMemoContext kind:function(arm,size=0x1b4) addr:0x020d2ed4
-_ZN19CSignMemoInputState7func_v5EP16CSignMemoContext kind:function(arm,size=0xb4) addr:0x020d3088
-_ZN19CSignMemoInputState7func_v3Ev kind:function(arm,size=0xa8) addr:0x020d313c
-_ZN19CSignMemoInputState7func_v4Ev kind:function(arm,size=0x14) addr:0x020d31e4
-_ZN19CSignMemoInputState7func_v7EP16CSignMemoContext kind:function(arm,size=0x134) addr:0x020d31f8
-_ZN19CSignMemoInputState7func_v8EP16CSignMemoContext kind:function(arm,size=0x8) addr:0x020d332c
-_ZN19CSignMemoInputState7func_v9Ev kind:function(arm,size=0xe0) addr:0x020d3334
-_ZN19CSignMemoInputState8func_v10EP16CSignMemoContexti kind:function(arm,size=0x208) addr:0x020d3414
-_ZN19CSignMemoInputState8func_v11EP16CSignMemoContext kind:function(arm,size=0x74) addr:0x020d361c
-_ZN19CSignMemoInputState8func_v12Ev kind:function(arm,size=0x78) addr:0x020d3690
-_ZN19CSignMemoInputState8func_v13Ei kind:function(arm,size=0x10c) addr:0x020d3708
-_ZN19CSignMemoInputState8func_v14Ev kind:function(arm,size=0x104) addr:0x020d3814
-_ZN19CSignMemoInputState8func_v15Ev kind:function(arm,size=0x74) addr:0x020d3918
+_ZN19CSignMemoInputState5EnterEP16CSignMemoContext kind:function(arm,size=0x1f4) addr:0x020d2c88
+_ZN19CSignMemoInputState4ProcEP16CSignMemoContexti kind:function(arm,size=0x58) addr:0x020d2e7c
+_ZN19CSignMemoInputState16UpdateInputStepsEP16CSignMemoContext kind:function(arm,size=0x1b4) addr:0x020d2ed4
+_ZN19CSignMemoInputState5LeaveEP16CSignMemoContext kind:function(arm,size=0xb4) addr:0x020d3088
+_ZN19CSignMemoInputState4DrawEv kind:function(arm,size=0xa8) addr:0x020d313c
+_ZN19CSignMemoInputState17UpdateAfterVBlankEv kind:function(arm,size=0x14) addr:0x020d31e4
+_ZN19CSignMemoInputState15UpdateSignInputEP16CSignMemoContext kind:function(arm,size=0x134) addr:0x020d31f8
+_ZN19CSignMemoInputState14IsAcceptedSignEP16CSignMemoContext kind:function(arm,size=0x8) addr:0x020d332c
+_ZN19CSignMemoInputState16UpdateBackButtonEv kind:function(arm,size=0xe0) addr:0x020d3334
+_ZN19CSignMemoInputState15InitBgAndActorsEP16CSignMemoContexti kind:function(arm,size=0x208) addr:0x020d3414
+_ZN19CSignMemoInputState9InitLinesEP16CSignMemoContext kind:function(arm,size=0x74) addr:0x020d361c
+_ZN19CSignMemoInputState16UpdateAlphaPulseEv kind:function(arm,size=0x78) addr:0x020d3690
+_ZN19CSignMemoInputState15UpdateLineColorEi kind:function(arm,size=0x10c) addr:0x020d3708
+_ZN19CSignMemoInputState16ShowPokemonActorEv kind:function(arm,size=0x104) addr:0x020d3814
+_ZN19CSignMemoInputState17UpdateOffsetActorEv kind:function(arm,size=0x74) addr:0x020d3918
 _ZN17CSignMemoNewStateC1Ev kind:function(arm,size=0x20) addr:0x020d398c
-_ZN17CSignMemoNewState7func_v0EP16CSignMemoContext kind:function(arm,size=0x8c) addr:0x020d39ac
-_ZN17CSignMemoNewState7func_v1EP16CSignMemoContexti kind:function(arm,size=0x33c) addr:0x020d3a38
-_ZN17CSignMemoNewState7func_v8EP16CSignMemoContext kind:function(arm,size=0x68) addr:0x020d3d74
-_ZN17CSignMemoNewState7func_v3Ev kind:function(arm,size=0xc) addr:0x020d3ddc
-_ZN17CSignMemoNewState8func_v16Ev kind:function(arm,size=0x60) addr:0x020d3de8
-_ZN17CSignMemoNewState8func_v17Ev kind:function(arm,size=0x158) addr:0x020d3e48
-_ZN17CSignMemoNewState19func_ov030_020d3fa0Ev kind:function(arm,size=0x94) addr:0x020d3fa0
+_ZN17CSignMemoNewState5EnterEP16CSignMemoContext kind:function(arm,size=0x8c) addr:0x020d39ac
+_ZN17CSignMemoNewState4ProcEP16CSignMemoContexti kind:function(arm,size=0x33c) addr:0x020d3a38
+_ZN17CSignMemoNewState14IsAcceptedSignEP16CSignMemoContext kind:function(arm,size=0x68) addr:0x020d3d74
+_ZN17CSignMemoNewState4DrawEv kind:function(arm,size=0xc) addr:0x020d3ddc
+_ZN17CSignMemoNewState19LoadResultScreenMapEv kind:function(arm,size=0x60) addr:0x020d3de8
+_ZN17CSignMemoNewState16PrintResultTextsEv kind:function(arm,size=0x158) addr:0x020d3e48
+_ZN17CSignMemoNewState13SelectNewSlotEv kind:function(arm,size=0x94) addr:0x020d3fa0
 _ZN17CSignMemoNewStateD1Ev kind:function(arm,size=0x20) addr:0x020d4034 weak
 _ZN23CSignMemoOverwriteStateC1Ev kind:function(arm,size=0x28) addr:0x020d4054
-_ZN23CSignMemoOverwriteState7func_v0EP16CSignMemoContext kind:function(arm,size=0xa4) addr:0x020d407c
-_ZN23CSignMemoOverwriteState7func_v1EP16CSignMemoContexti kind:function(arm,size=0x374) addr:0x020d4120
-_ZN23CSignMemoOverwriteState7func_v8EP16CSignMemoContext kind:function(arm,size=0x2c) addr:0x020d4494
-_ZN23CSignMemoOverwriteState7func_v3Ev kind:function(arm,size=0x34) addr:0x020d44c0
-_ZN23CSignMemoOverwriteState8func_v11EP16CSignMemoContext kind:function(arm,size=0xec) addr:0x020d44f4
-_ZN23CSignMemoOverwriteState8func_v16Ev kind:function(arm,size=0x60) addr:0x020d45e0
-_ZN23CSignMemoOverwriteState8func_v17Ev kind:function(arm,size=0x25c) addr:0x020d4640
+_ZN23CSignMemoOverwriteState5EnterEP16CSignMemoContext kind:function(arm,size=0xa4) addr:0x020d407c
+_ZN23CSignMemoOverwriteState4ProcEP16CSignMemoContexti kind:function(arm,size=0x374) addr:0x020d4120
+_ZN23CSignMemoOverwriteState14IsAcceptedSignEP16CSignMemoContext kind:function(arm,size=0x2c) addr:0x020d4494
+_ZN23CSignMemoOverwriteState4DrawEv kind:function(arm,size=0x34) addr:0x020d44c0
+_ZN23CSignMemoOverwriteState9InitLinesEP16CSignMemoContext kind:function(arm,size=0xec) addr:0x020d44f4
+_ZN23CSignMemoOverwriteState19LoadResultScreenMapEv kind:function(arm,size=0x60) addr:0x020d45e0
+_ZN23CSignMemoOverwriteState16PrintResultTextsEv kind:function(arm,size=0x25c) addr:0x020d4640
 _ZN23CSignMemoOverwriteStateD1Ev kind:function(arm,size=0x28) addr:0x020d489c weak
 _ZN22CSignMemoRegisterStateC1Ev kind:function(arm,size=0x20) addr:0x020d48c4
-_ZN22CSignMemoRegisterState7func_v0EP16CSignMemoContext kind:function(arm,size=0xac) addr:0x020d48e4
-_ZN22CSignMemoRegisterState7func_v1EP16CSignMemoContexti kind:function(arm,size=0x32c) addr:0x020d4990
-_ZN22CSignMemoRegisterState7func_v8EP16CSignMemoContext kind:function(arm,size=0x2c) addr:0x020d4cbc
-_ZN22CSignMemoRegisterState7func_v3Ev kind:function(arm,size=0xc) addr:0x020d4ce8
-_ZN22CSignMemoRegisterState19func_ov030_020d4cf4Ev kind:function(arm,size=0x1a0) addr:0x020d4cf4
+_ZN22CSignMemoRegisterState5EnterEP16CSignMemoContext kind:function(arm,size=0xac) addr:0x020d48e4
+_ZN22CSignMemoRegisterState4ProcEP16CSignMemoContexti kind:function(arm,size=0x32c) addr:0x020d4990
+_ZN22CSignMemoRegisterState14IsAcceptedSignEP16CSignMemoContext kind:function(arm,size=0x2c) addr:0x020d4cbc
+_ZN22CSignMemoRegisterState4DrawEv kind:function(arm,size=0xc) addr:0x020d4ce8
+_ZN22CSignMemoRegisterState15LoadBackgroundsEv kind:function(arm,size=0x1a0) addr:0x020d4cf4
 _ZN22CSignMemoRegisterStateD1Ev kind:function(arm,size=0x20) addr:0x020d4e94 weak
 _ZN15CSignMemoObjectC2Ev kind:function(arm,size=0x68) addr:0x020d4eb4
 _ZN15CSignMemoObjectC1Ev kind:function(arm,size=0x68) addr:0x020d4f1c
 _ZN15CSignMemoObjectD1Ev kind:function(arm,size=0x4) addr:0x020d4f84
 _ZN15CSignMemoObjectD0Ev kind:function(arm,size=0x14) addr:0x020d4f88
 _ZN15CSignMemoObjectD2Ev kind:function(arm,size=0x4) addr:0x020d4f9c
-_ZN15CSignMemoObject19func_ov030_020d4fa0Ev kind:function(arm,size=0x28) addr:0x020d4fa0
+_ZN15CSignMemoObject5ResetEv kind:function(arm,size=0x28) addr:0x020d4fa0
 _ZN15CSignMemoObject7func_v2EiP4Vec2 kind:function(arm,size=0x70) addr:0x020d4fc8
-_ZN15CSignMemoObject19func_ov030_020d5038EPhi kind:function(arm,size=0x50) addr:0x020d5038
-_ZN15CSignMemoObject19func_ov030_020d5088Ev kind:function(arm,size=0x8c) addr:0x020d5088
+_ZN15CSignMemoObject12UnpackPointsEPhi kind:function(arm,size=0x50) addr:0x020d5038
+_ZN15CSignMemoObject19RefreshCenterOffsetEv kind:function(arm,size=0x8c) addr:0x020d5088
 _ZN15CSignMemoWindowC1Ev kind:function(arm,size=0x34) addr:0x020d5114
 _ZN15CSignMemoWindowD1Ev kind:function(arm,size=0x2c) addr:0x020d5148
 _ZN15CSignMemoWindowD0Ev kind:function(arm,size=0x34) addr:0x020d5174
-_ZN15CSignMemoWindow19func_ov030_020d51a8Ev kind:function(arm,size=0xc) addr:0x020d51a8
-_ZN15CSignMemoWindow19func_ov030_020d51b4Ev kind:function(arm,size=0x3c) addr:0x020d51b4
-_Z19func_ov030_020d51f0P15CSignMemoWindowP4Vec2 kind:function(arm,size=0xa4) addr:0x020d51f0
-_ZN15CSignMemoWindow19func_ov030_020d5294Eiii kind:function(arm,size=0xf0) addr:0x020d5294
-_ZN15CSignMemoWindow19func_ov030_020d5384Ev kind:function(arm,size=0x2c) addr:0x020d5384
+_ZN15CSignMemoWindow12ResetWrapperEv kind:function(arm,size=0xc) addr:0x020d51a8
+_ZN15CSignMemoWindow15UnloadIconFilesEv kind:function(arm,size=0x3c) addr:0x020d51b4
+_Z18DrawSignMemoWindowP15CSignMemoWindowP4Vec2 kind:function(arm,size=0xa4) addr:0x020d51f0
+_ZN15CSignMemoWindow8LoadIconEiii kind:function(arm,size=0xf0) addr:0x020d5294
+_ZN15CSignMemoWindow16QueueIconPaletteEv kind:function(arm,size=0x2c) addr:0x020d5384
 _ZN14CSignListSceneC1Ev kind:function(arm,size=0x20) addr:0x020d53b0
 _ZN14CSignListSceneD1Ev kind:function(arm,size=0x14) addr:0x020d53d0
 _ZN14CSignListSceneD0Ev kind:function(arm,size=0x1c) addr:0x020d53e4
-_ZN14CSignListScene8func_v15Ev kind:function(arm,size=0x68) addr:0x020d5400
+_ZN14CSignListScene11InitContextEv kind:function(arm,size=0x68) addr:0x020d5400
 _ZN18CSignRegisterSceneC1Ev kind:function(arm,size=0x20) addr:0x020d5468
 _ZN18CSignRegisterSceneD1Ev kind:function(arm,size=0x14) addr:0x020d5488
 _ZN18CSignRegisterSceneD0Ev kind:function(arm,size=0x1c) addr:0x020d549c
 _ZN18CSignRegisterScene12LoadResourceEv kind:function(arm,size=0x7c) addr:0x020d54b8
-_ZN18CSignRegisterScene8func_v15Ev kind:function(arm,size=0x84) addr:0x020d5534
-data_ov030_020d55b8 kind:data(any) addr:0x020d55b8
-data_ov030_020d55c4 kind:data(any) addr:0x020d55c4
-data_ov030_020d5738 kind:data(any) addr:0x020d5738
-data_ov030_020d5798 kind:data(any) addr:0x020d5798 local
+_ZN18CSignRegisterScene11InitContextEv kind:function(arm,size=0x84) addr:0x020d5534
+gSignMemoSexParam kind:data(any) addr:0x020d55b8
+gSignMemoParams kind:data(any) addr:0x020d55c4
+gSignMemoTouchRects kind:data(any) addr:0x020d5738
+gSignMemoLineColors kind:data(any) addr:0x020d5798 local
 __sinit_code_020d05e0.cpp kind:function(arm,size=0xa0) addr:0x020d57f8 local
 __sinit_code_020d0958.cpp kind:function(arm,size=0x2c) addr:0x020d5898 local
 __sinit_ov030_020d58c4 kind:function(arm,size=0x2c) addr:0x020d58c4
@@ -137,11 +137,11 @@ __sinit_code_020d48c4.cpp kind:function(arm,size=0x2c) addr:0x020d5948 local
 .p__sinit_code_020d4054.cpp kind:data(word) addr:0x020d5984 local
 .p__sinit_code_020d48c4.cpp kind:data(word) addr:0x020d5988 local
 _ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0 weak
-__FUNCTION__$5525 kind:data(byte[13]) addr:0x020d59ac local
-__FUNCTION__$5533 kind:data(any) addr:0x020d59bc local
+__FUNCTION__$5524 kind:data(byte[13]) addr:0x020d59ac local
+__FUNCTION__$5532 kind:data(any) addr:0x020d59bc local
 _ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc weak
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
-@5639 kind:data(byte[18]) addr:0x020d5a2c local
+@5638 kind:data(byte[18]) addr:0x020d5a2c local
 _ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40 weak
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
 _ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54 weak
@@ -172,20 +172,20 @@ _ZTI14CSignListScene kind:data(any) addr:0x020d5d10 weak
 _ZTS14CSignListScene kind:data(byte[17]) addr:0x020d5d1c weak
 _ZTV14CSignListScene kind:data(any) addr:0x020d5d30
 _ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c weak
-__FUNCTION__$5562 kind:data(byte[13]) addr:0x020d5d88 local
+__FUNCTION__$5561 kind:data(byte[13]) addr:0x020d5d88 local
 _ZTS18CSignRegisterScene kind:data(byte[21]) addr:0x020d5d98 weak
 _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
-@5580 kind:data(byte[22]) addr:0x020d5dfc local
-data_ov030_020d5e20 kind:bss addr:0x020d5e20
-@5512 kind:bss addr:0x020d5e24 local
-data_ov030_020d5e30 kind:bss(size=0xa0) addr:0x020d5e30
-data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
-@5654 kind:bss(size=0xc) addr:0x020d5ed4 local
-@7935 kind:bss addr:0x020d5ee0 local
-data_ov030_020d5eec kind:bss(size=0x1b208) addr:0x020d5eec
-@6500 kind:bss addr:0x020f10f4 local
-data_ov030_020f1100 kind:bss(size=0xc90) addr:0x020f1100
-@5826 kind:bss addr:0x020f1d90 local
-data_ov030_020f1d9c kind:bss(size=0x18d0) addr:0x020f1d9c
-@5799 kind:bss addr:0x020f366c local
-data_ov030_020f3678 kind:bss(size=0xc90) addr:0x020f3678
+@5579 kind:data(byte[22]) addr:0x020d5dfc local
+gCurrentSignMemoContext kind:bss addr:0x020d5e20
+@5511 kind:bss addr:0x020d5e24 local
+gSignMemoContextObject kind:bss(size=0xa0) addr:0x020d5e30
+gSignMemoParamTable kind:bss addr:0x020d5ed0
+@5653 kind:bss(size=0xc) addr:0x020d5ed4 local
+@7934 kind:bss addr:0x020d5ee0 local
+gSignMemoListState kind:bss(size=0x1b208) addr:0x020d5eec
+@6499 kind:bss addr:0x020f10f4 local
+gSignMemoNewState kind:bss(size=0xc90) addr:0x020f1100
+@5825 kind:bss addr:0x020f1d90 local
+gSignMemoOverwriteState kind:bss(size=0x18d0) addr:0x020f1d9c
+@5798 kind:bss addr:0x020f366c local
+gSignMemoRegisterState kind:bss(size=0xc90) addr:0x020f3678

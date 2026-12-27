@@ -21,9 +21,9 @@ FieldCollisionListTwin::FieldCollisionListTwin() {
     mFirst = NULL;
 }
 
-void FieldCollisionList::AddShape(struct Unkov002_020f83c4D *shape) {
+void FieldCollisionList::AddShape(struct FieldCollisionShape *shape) {
     if (shape) {
-        shape->mUnk_00 = mFirst;
+        shape->mNext = mFirst;
         mFirst = shape;
     }
 }
@@ -34,7 +34,7 @@ FieldCollisionList gNpcCollisions;
 
 BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32 actorAddress, struct Vec2 *outPosition,
                                        struct UnkS32x4 *outNormal, s32 *outFraction) {
-    struct Unkov002_020f83c4D *shape;
+    struct FieldCollisionShape *shape;
     s32 circleRadius;
     CFieldActor *fieldActor;
     struct Vec3 *circlePtr;
@@ -56,20 +56,20 @@ BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32
 
     circleRadius = radius;
     fieldActor = (CFieldActor *) actorAddress;
-    for (shape = mFirst; shape; shape = shape->mUnk_00) {
-        BOOL isEnabled = (shape->mUnk_18 & FIELD_SHAPE_ENABLED) != 0;
+    for (shape = mFirst; shape; shape = shape->mNext) {
+        BOOL isEnabled = (shape->mFlags & FIELD_SHAPE_ENABLED) != 0;
         if (isEnabled != 0) {
-            BOOL isAlreadyHit = (shape->mUnk_18 & FIELD_SHAPE_HIT) != 0;
+            BOOL isAlreadyHit = (shape->mFlags & FIELD_SHAPE_HIT) != 0;
             if (isAlreadyHit == 0) {
                 circle.x = segment->mUnk_08;
                 circle.y = segment->mUnk_0c;
                 circle.z = circleRadius;
                 circlePtr = &circle;
-                if (shape->mUnk_1c == 0) {
+                if (shape->mIsCapsule == 0) {
                     if (outPosition || outFraction) {
-                        hit = CollideCircleRect(circlePtr, &shape->mUnk_08, &rectPosition, outNormal);
+                        hit = CollideCircleRect(circlePtr, &shape->mRect, &rectPosition, outNormal);
                     } else {
-                        hit = CollideCircleRect(circlePtr, &shape->mUnk_08, NULL, outNormal);
+                        hit = CollideCircleRect(circlePtr, &shape->mRect, NULL, outNormal);
                     }
                     if (hit != 0) {
                         if (outPosition) {
@@ -93,9 +93,9 @@ BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32
                     }
                 } else {
                     if (outPosition || outFraction) {
-                        hit = CollideCircleCapsule(circlePtr, &shape->mUnk_08, &capsulePosition, outNormal);
+                        hit = CollideCircleCapsule(circlePtr, &shape->mRect, &capsulePosition, outNormal);
                     } else {
-                        hit = CollideCircleCapsule(circlePtr, &shape->mUnk_08, NULL, outNormal);
+                        hit = CollideCircleCapsule(circlePtr, &shape->mRect, NULL, outNormal);
                     }
                     if (hit != 0) {
                         if (outPosition) {
@@ -121,23 +121,23 @@ BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32
                     }
                 }
                 if (hit != 0) {
-                    listener = shape->mUnk_04;
-                    BOOL isNewContact = (shape->mUnk_18 & FIELD_SHAPE_TOUCHING) == 0;
+                    listener = shape->mListener;
+                    BOOL isNewContact = (shape->mFlags & FIELD_SHAPE_TOUCHING) == 0;
                     contactState = isNewContact != 0;
-                    shape->mUnk_18 = shape->mUnk_18 | FIELD_SHAPE_TOUCHING;
+                    shape->mFlags = shape->mFlags | FIELD_SHAPE_TOUCHING;
                     if (listener && fieldActor != NULL) {
                         listener->OnCollision(fieldActor, contactState);
                     }
-                    shape->mUnk_18 = shape->mUnk_18 | FIELD_SHAPE_HIT;
+                    shape->mFlags = shape->mFlags | FIELD_SHAPE_HIT;
                     return TRUE;
                 }
-                BOOL wasTouching = (shape->mUnk_18 & FIELD_SHAPE_TOUCHING) != 0;
+                BOOL wasTouching = (shape->mFlags & FIELD_SHAPE_TOUCHING) != 0;
                 if (wasTouching != 0) {
-                    oldListener = shape->mUnk_04;
+                    oldListener = shape->mListener;
                     if (oldListener && fieldActor != NULL) {
                         oldListener->OnCollision(fieldActor, 2);
                     }
-                    shape->mUnk_18 = shape->mUnk_18 & ~FIELD_SHAPE_TOUCHING;
+                    shape->mFlags = shape->mFlags & ~FIELD_SHAPE_TOUCHING;
                 }
             }
         }
@@ -161,13 +161,13 @@ BOOL FieldCollisionList::PushCircleOut(struct Vec2 *position, s32 radius, struct
         normalSum.mX = 0;
         normalSum.mY = 0;
         circle.z = radius;
-        for (struct Unkov002_020f83c4D *shape = mFirst; shape; shape = shape->mUnk_00) {
-            BOOL isEnabled = (shape->mUnk_18 & FIELD_SHAPE_ENABLED) != 0;
+        for (struct FieldCollisionShape *shape = mFirst; shape; shape = shape->mNext) {
+            BOOL isEnabled = (shape->mFlags & FIELD_SHAPE_ENABLED) != 0;
             if (isEnabled != 0) {
                 BOOL overlaps =
-                    shape->mUnk_1c == 0
-                        ? CollideCircleRect(&circle, &shape->mUnk_08, &contactPosition, (struct UnkS32x4 *) &normal)
-                        : CollideCircleCapsule(&circle, &shape->mUnk_08, &contactPosition, (struct UnkS32x4 *) &normal);
+                    shape->mIsCapsule == 0
+                        ? CollideCircleRect(&circle, &shape->mRect, &contactPosition, (struct UnkS32x4 *) &normal)
+                        : CollideCircleCapsule(&circle, &shape->mRect, &contactPosition, (struct UnkS32x4 *) &normal);
                 if (overlaps != 0) {
                     hit = TRUE;
                     normalSum.mX = normalSum.mX + normal.mX;
@@ -196,15 +196,15 @@ BOOL FieldCollisionList::PushCircleOut(struct Vec2 *position, s32 radius, struct
 }
 
 void FieldCollisionList::ClearHitFlags() {
-    struct Unkov002_020f83c4D *shape;
+    struct FieldCollisionShape *shape;
 
     shape = mFirst;
     if (!shape) {
         return;
     }
     do {
-        shape->mUnk_18 = shape->mUnk_18 & ~FIELD_SHAPE_HIT;
-        shape = shape->mUnk_00;
+        shape->mFlags = shape->mFlags & ~FIELD_SHAPE_HIT;
+        shape = shape->mNext;
     } while (shape);
 }
 

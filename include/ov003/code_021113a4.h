@@ -158,7 +158,7 @@ public:
     virtual void ReleaseScreen();
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
-    virtual void func_v9();
+    virtual void NopScreen();
     virtual void UpdateAfterVBlank();
     void UploadScreenFiles();
 

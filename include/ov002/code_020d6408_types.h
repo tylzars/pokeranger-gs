@@ -144,9 +144,9 @@ public:
     void ApplyPlayerData();
     void ApplyRideData();
     void UpdateActorAndTimers(s32 a1);
-    virtual s32 func_v24();
+    virtual s32 IsFootStepAnim();
     virtual void Update(s32 a1);
-    virtual s32 func_v25();
+    virtual s32 GetFootStepInterval();
     virtual s32 IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
@@ -240,7 +240,7 @@ public:
     /* 802 */ s16 mTouchHeight;
     /* 804 */ s32 mTouchRadius;
     /* 808 */ CFieldTouchable mTouchable;
-    /* 81c */ Unkov002_020f83c4D mCollisionShape;
+    /* 81c */ FieldCollisionShape mCollisionShape;
     /* 83c */ u16 mScriptNumber;
     /* 83e */ u8 pad_83e[0x2];
     /* 840 */ ScriptRunner mScriptRunner;
@@ -327,8 +327,8 @@ public:
     virtual s32 IsMoveDone();
     virtual void SaveState(struct ActorSaveState *a1);
     virtual void RestoreState(struct ActorSaveState *a1);
-    virtual s32 func_v22(struct Vec2 a1);
-    virtual void func_v23();
+    virtual s32 StartLeavingView(struct Vec2 a1);
+    virtual void OnLeaveJump();
     virtual s32 IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
@@ -1002,8 +1002,8 @@ public:
     FieldCollisionList();
     BOOL CollideCircle(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Vec2 *a4, struct UnkS32x4 *a5, s32 *a6);
     void ClearHitFlags();
-    void AddShape(struct Unkov002_020f83c4D *a1);
+    void AddShape(struct FieldCollisionShape *a1);
     BOOL PushCircleOut(struct Vec2 *a1, s32 a2, struct Vec2 *a3);
 
-    /* 0 */ struct Unkov002_020f83c4D *mFirst;
+    /* 0 */ struct FieldCollisionShape *mFirst;
 };

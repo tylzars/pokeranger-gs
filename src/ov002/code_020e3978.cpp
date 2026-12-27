@@ -127,11 +127,11 @@ void CFieldChargeState::Leave(CFieldContext *context) {
 CFieldChargeState gFieldChargeState;
 
 static inline void func_ov002_020e3c00_inline(CFieldActor *a, struct Vec2 b) {
-    a->mUnk_7cc = b;
+    a->mShadowOffset = b;
 }
 
 static inline BOOL func_ov002_020e3c00_inline2(CFieldActor *a) {
-    return a->mUnk_7e0 != 0;
+    return a->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
 static inline BOOL func_ov002_020e3c00_inline3(CFieldContext *a) {
@@ -188,10 +188,10 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetFacingAngle(0x6000);
             mActor->SetFacingMode(1, NULL);
             if (context->mMapKind == 1) {
-                mActor->mUnk_5e0.Disable();
+                mActor->mShadow.Disable();
             } else {
-                func_ov002_020e3c00_inline(mActor, mPokemon->mUnk_7cc);
-                mActor->func_ov002_020e71a8_inline(mPokemon->mUnk_7c4);
+                func_ov002_020e3c00_inline(mActor, mPokemon->mShadowOffset);
+                mActor->func_ov002_020e71a8_inline(mPokemon->mShadowScaleX);
             }
             context->mCamera.mTargetActor = NULL;
             context->mCamera.mMoveFrameCount = 0;
@@ -261,7 +261,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             }
             mActor->Disable();
             mPokemon->Enable();
-            mPokemon->func_v22(context->mCamera.mCenter);
+            mPokemon->StartLeavingView(context->mCamera.mCenter);
             mState = 12;
             break;
         case 12:

@@ -113,7 +113,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
     Vec2 diff = *fieldContext->GetPlayer(-1)->GetPosition();
     sub020f5834(diff, this);
     distance = ComputeApproxLength(diff.mX, diff.mY);
-    struct UnkS32x4 rect = mAreaShape.mUnk_08;
+    struct UnkS32x4 rect = mAreaShape.mRect;
     if (distance > rect.mUnk_08 >> 1) {
         return;
     }
@@ -143,8 +143,8 @@ void CFieldTargetObjectFallIcicle::SetPlacementData(s32 kind, s32 startFrame, s3
         range = 0x40;
     }
     CFieldTargetObject::SetPlacementData(kind, startFrame, waitFrames, dropHeight, fallSpeed, range);
-    mUnk_7c4 = 0x4cc;
-    mUnk_7c8 = 0x4cc;
+    mShadowScaleX = 0x4cc;
+    mShadowScaleY = 0x4cc;
     mIsDropped = FALSE;
     if (gSaveData.GetSaveValue_inline()->mMapFrames <= (u32) mPlacementValue1) {
         mWaitFrames = mPlacementValue2;
@@ -172,14 +172,14 @@ s32 CFieldTargetObjectFallIcicle::SetState(s32 newState, s32 seqArcIndex) {
         switch (state) {
             case 0:
                 if ((mParamFlags & 8) == 0) {
-                    shownShadow = &mUnk_5e0;
+                    shownShadow = &mShadow;
                     shownShadow->Enable();
                 }
                 break;
             case 1:
             case 2:
                 if ((mParamFlags & 8) == 0) {
-                    hiddenShadow = &mUnk_5e0;
+                    hiddenShadow = &mShadow;
                     hiddenShadow->Disable();
                 }
                 break;

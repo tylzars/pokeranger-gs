@@ -18,167 +18,189 @@ struct BgFiles;
 class SignRecognizer;
 class CSignMemoContext;
 class CSignMemoListState;
-struct Unkov030_020d0f5c;
+struct SignMemoListSprite;
+// CSignMemoInputState.mState
+#define SIGN_MEMO_STEP_FADE_IN 1
+#define SIGN_MEMO_STEP_INTRO 2
+#define SIGN_MEMO_STEP_DRAW 3
+#define SIGN_MEMO_STEP_ACCEPTED 4
+#define SIGN_MEMO_STEP_SHOW_RESULT 5
+#define SIGN_MEMO_STEP_EXIT 6
+#define SIGN_MEMO_STEP_CAPTURE 7
+#define SIGN_MEMO_STEP_RESULT_FADE_IN 8
+#define SIGN_MEMO_STEP_RESULT_MESSAGE 9
+#define SIGN_MEMO_STEP_RESTART 10
+// CSignMemoListState.mState
+#define SIGN_MEMO_LIST_STEP_START 0
+#define SIGN_MEMO_LIST_STEP_FADE_IN 1
+#define SIGN_MEMO_LIST_STEP_INPUT 2
+#define SIGN_MEMO_LIST_STEP_LEAVE 4
+// kinds of CSignMemoListState::MoveSelection
+#define SIGN_MEMO_MOVE_SLOT 0
+#define SIGN_MEMO_MOVE_COLUMN 1
+#define SIGN_MEMO_MOVE_ROW 2
+#define SIGN_MEMO_MOVE_SCROLL 3
+#define SIGN_MEMO_LIST_STEP_DECIDE 3
 
 class CSignMemoObject : public CFieldCaptureLine {
 public:
     CSignMemoObject();
     virtual ~CSignMemoObject();
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    void func_ov030_020d4fa0();
-    void func_ov030_020d5038(u8 *a1, s32 a2);
-    void func_ov030_020d5088();
+    void Reset();
+    void UnpackPoints(u8 *a1, s32 a2);
+    void RefreshCenterOffset();
 
-    /* c28 */ s32 mUnk_c28;
-    /* c2c */ s32 mUnk_c2c;
-    /* c30 */ s32 mUnk_c30;
-    /* c34 */ struct Vec2 mUnk_c34;
-    /* c3c */ s32 mUnk_c3c;
+    /* c28 */ s32 mScale;
+    /* c2c */ s32 mPositionX;
+    /* c30 */ s32 mPositionY;
+    /* c34 */ struct Vec2 mCenterOffset;
+    /* c3c */ s32 mSignIndex;
 };
 
 class CSignMemoWindow : public CSignMemoObject, public CG2DCell {
 public:
     CSignMemoWindow();
     virtual ~CSignMemoWindow();
-    void func_ov030_020d51a8();
-    void func_ov030_020d51b4();
-    void func_ov030_020d5294(s32 a1, s32 a2, s32 a3);
-    void func_ov030_020d5384();
+    void ResetWrapper();
+    void UnloadIconFiles();
+    void LoadIcon(s32 a1, s32 a2, s32 a3);
+    void QueueIconPalette();
 
-    /* cc8 */ s32 mUnk_cc8;
-    /* ccc */ s32 mUnk_ccc;
-    /* cd0 */ s32 mUnk_cd0;
-    /* cd4 */ ObjFiles mUnk_cd4;
+    /* cc8 */ s32 mIconPaletteNo;
+    /* ccc */ s32 mListX;
+    /* cd0 */ s32 mListY;
+    /* cd4 */ ObjFiles mIconFiles;
     /* d4c */ u8 pad_d4c[0x4];
 };
 
 class CSignMemoState {
 public:
-    virtual void func_v0(CSignMemoContext *a1) = 0;
-    virtual void func_v1(CSignMemoContext *a1, s32 a2) = 0;
-    virtual void func_v2(CSignMemoContext *a1, s32 a2) {}
-    virtual void func_v3() = 0;
-    virtual void func_v4() = 0;
-    virtual void func_v5(CSignMemoContext *a1) = 0;
+    virtual void Enter(CSignMemoContext *a1) = 0;
+    virtual void Proc(CSignMemoContext *a1, s32 a2) = 0;
+    virtual void UpdateAfterContext(CSignMemoContext *a1, s32 a2) {}
+    virtual void Draw() = 0;
+    virtual void UpdateAfterVBlank() = 0;
+    virtual void Leave(CSignMemoContext *a1) = 0;
 };
 
 class CSignMemoInputState : public CSignMemoState {
 public:
     CSignMemoInputState();
     ~CSignMemoInputState() {}
-    virtual void func_v0(CSignMemoContext *a1);
-    virtual void func_v1(CSignMemoContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(CSignMemoContext *a1);
-    virtual void func_v6(CSignMemoContext *a1);
-    virtual s32 func_v7(CSignMemoContext *a1);
-    virtual s32 func_v8(CSignMemoContext *a1);
-    virtual s32 func_v9();
-    virtual void func_v10(CSignMemoContext *a1, s32 a2);
-    virtual void func_v11(CSignMemoContext *a1);
-    virtual void func_v12();
-    virtual void func_v13(s32 a1);
-    virtual void func_v14();
-    virtual void func_v15();
+    virtual void Enter(CSignMemoContext *a1);
+    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Draw();
+    virtual void UpdateAfterVBlank();
+    virtual void Leave(CSignMemoContext *a1);
+    virtual void UpdateInputSteps(CSignMemoContext *a1);
+    virtual s32 UpdateSignInput(CSignMemoContext *a1);
+    virtual BOOL IsAcceptedSign(CSignMemoContext *a1);
+    virtual s32 UpdateBackButton();
+    virtual void InitBgAndActors(CSignMemoContext *a1, s32 a2);
+    virtual void InitLines(CSignMemoContext *a1);
+    virtual void UpdateAlphaPulse();
+    virtual void UpdateLineColor(s32 a1);
+    virtual void ShowPokemonActor();
+    virtual void UpdateOffsetActor();
 
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ SignRecognizer *mUnk_0c;
-    /* 010 */ CActorManage mUnk_10;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ s32 mUnk_34;
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ CSignMemoObject mUnk_40;
-    /* c80 */ struct ActorData *mUnk_c80;
-    /* c84 */ s32 mUnk_c84;
-    /* c88 */ u8 mUnk_c88;
+    /* 004 */ s32 mState;
+    /* 008 */ s32 mCaptureFlags;
+    /* 00c */ SignRecognizer *mSignRecognizer;
+    /* 010 */ CActorManage mActorManage;
+    /* 024 */ s32 mAcceptedFrames;
+    /* 028 */ BOOL mIsAlphaFalling;
+    /* 02c */ s32 mAlphaFrames;
+    /* 030 */ s32 mColorCycle;
+    /* 034 */ s32 mPrevSignStatus;
+    /* 038 */ s32 mSignStatus;
+    /* 03c */ s32 mSignIndex;
+    /* 040 */ CSignMemoObject mLine;
+    /* c80 */ struct ActorData *mPokemonActorData;
+    /* c84 */ s32 mCaptureBank;
+    /* c88 */ u8 mSavedSignMode;
     /* c89 */ u8 pad_c89[0x3];
-    /* c8c */ s32 mUnk_c8c;
+    /* c8c */ BOOL mShowsIntroMessage;
 };
 
 class CSignMemoNewState : public CSignMemoInputState {
 public:
     CSignMemoNewState();
     ~CSignMemoNewState() {}
-    virtual void func_v0(CSignMemoContext *a1);
-    virtual void func_v1(CSignMemoContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual s32 func_v8(CSignMemoContext *a1);
-    virtual void func_v16();
-    virtual void func_v17();
-    void func_ov030_020d3fa0();
+    virtual void Enter(CSignMemoContext *a1);
+    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Draw();
+    virtual BOOL IsAcceptedSign(CSignMemoContext *a1);
+    virtual void LoadResultScreenMap();
+    virtual void PrintResultTexts();
+    void SelectNewSlot();
 };
 
 class CSignMemoOverwriteState : public CSignMemoInputState {
 public:
     CSignMemoOverwriteState();
     ~CSignMemoOverwriteState() {}
-    virtual void func_v0(CSignMemoContext *a1);
-    virtual void func_v1(CSignMemoContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual s32 func_v8(CSignMemoContext *a1);
-    virtual void func_v11(CSignMemoContext *a1);
-    virtual void func_v16();
-    virtual void func_v17();
+    virtual void Enter(CSignMemoContext *a1);
+    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Draw();
+    virtual BOOL IsAcceptedSign(CSignMemoContext *a1);
+    virtual void InitLines(CSignMemoContext *a1);
+    virtual void LoadResultScreenMap();
+    virtual void PrintResultTexts();
 
-    /* 0c90 */ CSignMemoObject mUnk_c90;
+    /* 0c90 */ CSignMemoObject mOldLine;
 };
 
-struct Unkov030_020d0f5c {
-    Unkov030_020d0f5c();
-    ~Unkov030_020d0f5c();
+struct SignMemoListSprite {
+    SignMemoListSprite();
+    ~SignMemoListSprite();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct CG2DCell mUnk_04;
-    /* 8c */ Mover mUnk_8c;
+    /* 00 */ s32 mIsShown;
+    /* 04 */ struct CG2DCell mCell;
+    /* 8c */ Mover mMover;
 };
 
 class CSignMemoListState : public CSignMemoState {
 public:
     CSignMemoListState();
     ~CSignMemoListState() {}
-    virtual void func_v0(CSignMemoContext *a1);
-    virtual void func_v1(CSignMemoContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(CSignMemoContext *a1);
-    void func_ov030_020d1564();
-    void func_ov030_020d1864();
-    void func_ov030_020d17ac(struct BgFiles *a1, s32 a2, s32 a3, s32 a4);
-    void func_ov030_020d17f8(struct BgFiles *a1);
-    void func_ov030_020d1840(struct BgFiles *a1);
-    void func_ov030_020d1f18(s32 a1);
-    void func_ov030_020d21e8();
-    void func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov030_020d1ad0();
-    s32 func_ov030_020d226c(CSignMemoContext *a1);
-    void func_ov030_020d1ecc(s32 a1);
-    void func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void func_ov030_020d2b4c(struct BgFiles *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    virtual void Enter(CSignMemoContext *a1);
+    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Draw();
+    virtual void UpdateAfterVBlank();
+    virtual void Leave(CSignMemoContext *a1);
+    void LoadBackgrounds();
+    void InitTexts();
+    void LoadBgFiles(struct BgFiles *a1, s32 a2, s32 a3, s32 a4);
+    void UploadBgFiles(struct BgFiles *a1);
+    void UnloadBgFiles(struct BgFiles *a1);
+    void PrintSelectedTexts(s32 a1);
+    void SetupPreviewLine();
+    void MoveSelection(s32 a1, s32 a2, s32 a3, s32 a4);
+    void InitSprites();
+    s32 UpdateInput(CSignMemoContext *a1);
+    void QueueIconPalettes(s32 a1);
+    void QueueScreenRect(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void CopyScreenRect(struct BgFiles *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
-    /* 00004 */ s32 mUnk_04;
-    /* 00008 */ s32 mUnk_08;
-    /* 0000c */ s32 mUnk_0c;
-    /* 00010 */ CSignMemoObject mUnk_10;
-    /* 00c50 */ CSignMemoWindow mUnk_c50[31];
-    /* 1a900 */ ObjFiles mUnk_1a900[8];
-    /* 1acc0 */ CBGText mUnk_1acc0;
-    /* 1ad0c */ CBGText mUnk_1ad0c;
-    /* 1ad58 */ struct BgFiles mUnk_1ad58;
-    /* 1adb0 */ struct Unkov030_020d0f5c mUnk_1adb0[5];
-    /* 1b1ac */ Mover mUnk_1b1ac;
-    /* 1b1ec */ s32 mUnk_1b1ec;
-    /* 1b1f0 */ s32 mUnk_1b1f0;
-    /* 1b1f4 */ s32 mUnk_1b1f4;
-    /* 1b1f8 */ s32 mUnk_1b1f8;
-    /* 1b1fc */ s32 mUnk_1b1fc;
-    /* 1b200 */ s32 mUnk_1b200;
-    /* 1b204 */ s32 mUnk_1b204;
+    /* 00004 */ s32 mState;
+    /* 00008 */ s32 mUnused08;
+    /* 0000c */ s32 mUnused0C;
+    /* 00010 */ CSignMemoObject mPreviewLine;
+    /* 00c50 */ CSignMemoWindow mWindows[31];
+    /* 1a900 */ ObjFiles mSpriteFiles[8];
+    /* 1acc0 */ CBGText mSignText;
+    /* 1ad0c */ CBGText mLabelText;
+    /* 1ad58 */ struct BgFiles mBgFiles;
+    /* 1adb0 */ struct SignMemoListSprite mSprites[5];
+    /* 1b1ac */ Mover mScrollMover;
+    /* 1b1ec */ s32 mSignCount;
+    /* 1b1f0 */ s32 mSelectedIndex;
+    /* 1b1f4 */ s32 mSelectedColumn;
+    /* 1b1f8 */ s32 mSelectedRow;
+    /* 1b1fc */ s32 mScroll;
+    /* 1b200 */ s32 mScrollMax;
+    /* 1b204 */ s32 mTouchedRectIndex;
 };
 
-extern class UnkStruct_020d0958 data_ov030_020d5ed0;
+extern class SignMemoParamTable gSignMemoParamTable;

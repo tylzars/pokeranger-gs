@@ -105,7 +105,7 @@
 
 CCommuPlayer::CCommuPlayer() {
     EnableFootSteps(0x1cc, 0x18);
-    mUnk_7dc |= 0x200;
+    mFieldFlags |= FIELD_ACTOR_FIXED_FOOT_SOUND;
     mTextPrimitive.Init();
 }
 
@@ -131,15 +131,15 @@ void CCommuPlayer::Draw() {
 
 void CCommuPlayer::SetCapturingAndShowIcon() {
     SetCapturing();
-    if (mUnk_1d8.mKind == 4) {
+    if (mIcon.mKind == 4) {
         return;
     }
-    mUnk_1d8.Show(4);
+    mIcon.Show(4);
     gSoundManager.StartSeqArc(0);
 }
 
 void CCommuPlayer::HideCapturingIcon() {
-    mUnk_1d8.Hide();
+    mIcon.Hide();
 }
 
 void CCommuPlayer::SetClearingObject(s32 objectId) {
@@ -262,7 +262,7 @@ void CCommuPlayer::ResetMoveState() {
     player->mInvincibleTimer = 0;
     player->SetColor(0x7fff);
     player->mAlpha = 0x1f;
-    player->mUnk_1d8.Hide();
+    player->mIcon.Hide();
     player->ClearSolidColor();
     moveState = player->mMoveState;
     if (moveState == 3 || moveState == 8) {

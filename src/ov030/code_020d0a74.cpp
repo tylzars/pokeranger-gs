@@ -59,5 +59,4 @@
 #include "main/code_02060010.h"
 #include "main/code_02016094.h"
 
-Unkov030_020d0f5c::~Unkov030_020d0f5c() {}
-
+SignMemoListSprite::~SignMemoListSprite() {}

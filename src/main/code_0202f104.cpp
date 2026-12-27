@@ -51,7 +51,7 @@ void CEnvEffectEmitter::Setup(struct EnvEmitterSetup *a1) {
     mBurstCount = 0;
 }
 
-void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, Unk020268d4 *a2) {
+void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, ZeroedEnvParticleSetup *a2) {
     EnvEmitterRecord *v1;
     s32 v2 __attribute__((aligned(4)));
     s32 v3;
@@ -63,8 +63,8 @@ void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, Unk020268d4 *a2) {
     mEffectId = a1->mEffectId;
     mParamRecords[0] = a2->mParamRecord;
     mAnimRecords[0] = a2->mAnimRecord;
-    mUnk_60 = a1->mPosition.mX;
-    mUnk_64 = a1->mPosition.mY;
+    mStartPositionX = a1->mPosition.mX;
+    mStartPositionY = a1->mPosition.mY;
     mEndPosition.mX = a1->mEndPosition.mX;
     mEndPosition.mY = a1->mEndPosition.mY;
     mRecordCount = 1;
@@ -73,8 +73,8 @@ void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, Unk020268d4 *a2) {
     mScaleY = a1->mScaleY;
     mSortsByY = a1->mSortsByY;
     mDrawOrder = a1->mDrawOrder;
-    mPositionX = mUnk_60;
-    mPositionY = mUnk_64;
+    mPositionX = mStartPositionX;
+    mPositionY = mStartPositionY;
     mAngle = a1->mAngle;
     if (mTimer == 0) {
         mHasDuration = FALSE;
@@ -95,7 +95,7 @@ void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, Unk020268d4 *a2) {
     v1->mSpreadX = 0;
     v1->mSpreadY = 0;
     mSpeed = v1->mSpeed;
-    mUnk_b8 = 0;
+    mUnusedB8 = 0;
     mElapsedFrames = 0;
     mBurstCount = 1;
     mHasForcedDrawOrder = FALSE;

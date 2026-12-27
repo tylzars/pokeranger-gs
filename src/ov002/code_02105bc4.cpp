@@ -63,10 +63,10 @@ void CFieldActorManage::HideQuestIcons() {
     for (; i < mCapacity; i++) {
         npc = (CFieldNpc *) mActors[i];
         if (npc && npc->mEnabled != FALSE) {
-            switch (npc->mUnk_1d8.mKind) {
+            switch (npc->mIcon.mKind) {
                 case 7:
                 case 8:
-                    npc->mUnk_1d8.Hide();
+                    npc->mIcon.Hide();
                     break;
             }
         }
@@ -104,7 +104,7 @@ void CFieldActorManage::ShowQuestIcons() {
                     break;
             }
             if (iconKind > 0 && (client = (CFieldNpc *) FindActor(quest->mClientActorId))) {
-                client->mUnk_1d8.Show(iconKind);
+                client->mIcon.Show(iconKind);
                 client->UpdateIcon();
             }
         }

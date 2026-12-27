@@ -350,7 +350,7 @@ void CFieldTargetClearState::ClearOutlines() {
         pokemon = mPokemon[i];
         if (pokemon != NULL) {
             pokemon->mDrawImp.ClearOutline();
-            mPokemon[i]->mUnk_1d8.Hide();
+            mPokemon[i]->mIcon.Hide();
         }
     }
     selected = mSelectedPokemon;
@@ -479,7 +479,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
             if (UpdateClearScript() == FALSE) {
                 pokemon = mPokemon[0];
                 pokemon->mSortOffsetY = 0;
-                pokemon->mUnk_5e0.Enable();
+                pokemon->mShadow.Enable();
                 RemoveGatheredPokemon(context);
                 ReleaseEventActors(context);
                 FinishTargetClear();
@@ -685,9 +685,9 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
             actor->mUnk_08 = index | 0x40000000;
             actor->SetFacingMode(0, NULL);
             actor->Enable();
-            actor->mUnk_7dc = actor->mUnk_7dc | 4;
+            actor->mFieldFlags = actor->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
             actor->mSortOffsetY = -0x200;
-            shadow = &actor->mUnk_5e0;
+            shadow = &actor->mShadow;
             shadow->Disable();
             actor->mSortOffsetY = mFadeSortOffsetY;
             actor->SetAnim(1, isDone);
@@ -751,7 +751,7 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
             mIsTargetInfoRequested = TRUE;
             isGathered = FALSE;
             if (mTargetObject->mParam->mPokemonCount > 1) {
-                mSelectedPokemon->mUnk_1d8.Show(6);
+                mSelectedPokemon->mIcon.Show(6);
                 mSelectedPokemon->StartOutlineFlash(0x21f, -1);
                 mTargetObject->StartOutlineFlash(0x7fca, -1);
                 mPokemon[mPokemonCount] = mSelectedPokemon;
@@ -802,7 +802,7 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
             if (mNeedsSeveralPokemon == TRUE) {
                 if (mSelectedPokemon != NULL) {
                     mSelectedPokemon->mDrawImp.ClearOutline();
-                    mSelectedPokemon->mUnk_1d8.Hide();
+                    mSelectedPokemon->mIcon.Hide();
                 }
                 CancelLine();
             }
@@ -1180,7 +1180,7 @@ void CFieldTargetClearState::SetPokemonAnim(s32 index, s32 anim) {
             pokemon->Enable();
             eventActor->Disable();
             pokemon->SetAnim(anim, 0);
-            pokemon->mUnk_7dc |= 4;
+            pokemon->mFieldFlags |= FIELD_ACTOR_ANIM_LOCKED;
             break;
         default:
             pokemon->Disable();
@@ -1198,7 +1198,7 @@ void CFieldTargetClearState::SetPokemonAnim(s32 index, s32 anim) {
             mWork.mSkillStates[index].mIsSkillRunning = TRUE;
             eventActor->SetPosition(pokemon->GetPosition());
             eventActor->SetAnim(anim, 0);
-            eventActor->mUnk_7dc |= 4;
+            eventActor->mFieldFlags |= FIELD_ACTOR_ANIM_LOCKED;
             SetPokemonFacing(index, pokemon->mFacingAngle);
             break;
     }
@@ -1341,7 +1341,7 @@ void CFieldTargetClearState::SetPokemonFacing(s32 index, s32 angle) {
     if (pokemon->mEnabled == 1) {
         eventActor->Enable();
         eventActor->SetFacingAngle(angle);
-        shadow = &eventActor->mUnk_5e0;
+        shadow = &eventActor->mShadow;
         shadow->Disable();
         pokemon->SetFacingAngle(angle);
         return;
@@ -1697,7 +1697,7 @@ BOOL CFieldTargetClearState::UpdatePokemonExit() {
                 pokemon->SetAnim(2, 0);
                 viewPos = &mWork.mExitViewPos;
                 leaver = mPokemon[mWork.mExitIndex];
-                leaver->func_v22(*viewPos);
+                leaver->StartLeavingView(*viewPos);
                 mWork.mExitIndex = mWork.mExitIndex + 1;
             }
         }
@@ -1708,7 +1708,7 @@ BOOL CFieldTargetClearState::UpdatePokemonExit() {
     }
     for (i = 0; i < mPokemonCount; i++) {
         if (mWork.mHasStartedExit[i] == FALSE) {
-            isLeaving = mPokemon[i]->mUnk_7e0 != 0;
+            isLeaving = mPokemon[i]->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
             if (isLeaving == TRUE) {
                 mWork.mHasStartedExit[i] = TRUE;
             }

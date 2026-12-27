@@ -24,8 +24,8 @@ struct AlphaRamp;
 struct TexAnim;
 struct ArcMotion;
 
-struct Unk020268d4 : public EnvParticleSetup {
-    Unk020268d4() {
+struct ZeroedEnvParticleSetup : public EnvParticleSetup {
+    ZeroedEnvParticleSetup() {
         s32 i;
         mTexture = 0;
         mTexturePalette = 0;
@@ -98,7 +98,7 @@ public:
     /* 114 */ s32 mShownFrames;
     /* 118 */ s32 mStartDelayTimer;
     /* 11c */ u16 mVelocityAngle;
-    /* 11e */ u16 mUnk_11e;
+    /* 11e */ u16 mUnused11E;
     /* 120 */ s32 mTexOffsetT;
     /* 124 */ CActor *mActor;
     /* 128 */ struct EnvEffectParamRecord *mParamRecord;

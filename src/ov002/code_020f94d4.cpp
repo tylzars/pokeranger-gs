@@ -152,7 +152,7 @@ CFieldPokemon::CFieldPokemon()
       mIsPartyMember(0), mIsPartnerShown(1) {
     mTouchable.mUnk_04 = this;
     mTouchable.mUnk_0c = 0x2000;
-    mUnk_7dc |= 0x80;
+    mFieldFlags |= FIELD_ACTOR_CAN_BE_SHADED;
 }
 
 void CFieldPokemon::ResetPokemonFields() {
@@ -177,7 +177,7 @@ void CFieldPokemon::ResetPokemonFields() {
     mBehaviorIndex = 0;
     mIsPartyMember = 0;
     mIsPartnerShown = 1;
-    mUnk_7dc = mUnk_7dc | 0x80;
+    mFieldFlags = mFieldFlags | FIELD_ACTOR_CAN_BE_SHADED;
     mUnk_85e = 0;
     mPokeParam = NULL;
     mShownPosition.mX = 0;
@@ -204,12 +204,12 @@ void CFieldPokemon::Update(s32 elapsedFrames) {
     CFieldContext *context;
 
     state = mState;
-    if (state && mIsStateSuspended == 0 && (mUnk_7e0 != 0) == 0) {
+    if (state && mIsStateSuspended == 0 && (mLeaveState != FIELD_ACTOR_LEAVE_NONE) == 0) {
         state->Update(elapsedFrames, this);
     }
     CFieldActor::Update(elapsedFrames);
     pokeParam = mPokeParam;
-    if (pokeParam && (mUnk_7e0 != 0) == 0) {
+    if (pokeParam && (mLeaveState != FIELD_ACTOR_LEAVE_NONE) == 0) {
         actorKind = pokeParam->mFieldActorKind;
         if (mIsPartyMember != 0 || mIsPartner != 0) {
             switch (actorKind) {
@@ -253,16 +253,16 @@ void CFieldPokemon::Update(s32 elapsedFrames) {
             gFieldTouchManage.Add(&mTouchable, TRUE);
         }
     }
-    if (mUnk_5e0.mEnabled == 0) {
+    if (mShadow.mEnabled == 0) {
         return;
     }
     Vec2 off = *GetPosition();
     Vec2 pos;
     off.mX += mAnimPlayer.mOffset.mX;
     off.mY += mAnimPlayer.mOffset.mY;
-    pos.mX = off.mX + mUnk_7cc.mX;
-    pos.mY = off.mY + mUnk_7cc.mY;
-    mUnk_5e0.SetPosition(&pos);
+    pos.mX = off.mX + mShadowOffset.mX;
+    pos.mY = off.mY + mShadowOffset.mY;
+    mShadow.SetPosition(&pos);
 }
 
 void CFieldPokemon::SetTouchRect(s32 centerX, s32 centerY, s32 width, s32 height) {
@@ -390,7 +390,7 @@ BOOL CFieldPokemon::func_ov002_020f9ff8() {
 BOOL CFieldPokemon::ShowIconForCode(s32 code) {
     switch (code) {
         case 0:
-            mUnk_1d8.Hide();
+            mIcon.Hide();
             break;
         case 3:
             ShowIcon(1);
@@ -415,10 +415,10 @@ BOOL CFieldPokemon::ShowIconForCode(s32 code) {
 }
 
 void CFieldPokemon::ShowIcon(s32 iconKind) {
-    if (iconKind == mUnk_1d8.mKind) {
+    if (iconKind == mIcon.mKind) {
         return;
     }
-    mUnk_1d8.Show(iconKind);
+    mIcon.Show(iconKind);
 }
 
 void CFieldPokemon::StartPokemonStream() {
@@ -577,7 +577,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
             if (cur.mX == dst.mX && cur.mY == dst.mY) {
                 return;
             }
-            mUnk_7dc = mUnk_7dc | 4;
+            mFieldFlags = mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
             CActor::SetAnim(0x1000000, 1);
             mShownMoveState = 1;
             break;
@@ -590,7 +590,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
             break;
         case 2:
             *&mShownPosition = mMover.mPosition;
-            mUnk_7dc = mUnk_7dc | 4;
+            mFieldFlags = mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
             CActor::SetAnim(0x4000000, 1);
             mShownMoveState = 3;
             break;
@@ -618,7 +618,7 @@ static inline void moveUnk020031ac(CFieldPokemon *a0, const struct Vec2 &a, cons
     a0->mHeightMotion.StartJump(0x14000, 0x20, 0);
     a0->SetFacingAngle(FX_Atan2Idx(a0->mHopYPerFrame, a0->mHopXPerFrame));
     a0->SetFacingMode(0, NULL);
-    a0->mUnk_7dc = a0->mUnk_7dc | 4;
+    a0->mFieldFlags = a0->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
     a0->CActor::SetAnim(2, 1);
 }
 void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
@@ -656,7 +656,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
                 if (dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1) {
                     mShownPosition = dst;
                     mShownMoveState = 0;
-                    mUnk_7dc = mUnk_7dc & ~4;
+                    mFieldFlags = mFieldFlags & ~FIELD_ACTOR_ANIM_LOCKED;
                     CActor::SetAnim(1, 0);
                 } else {
                     mShownMoveState = 2;
@@ -672,7 +672,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
                 } else {
                     mShownMoveFrames = 0xa;
                     mShownMoveState = 0;
-                    mUnk_7dc = mUnk_7dc & ~4;
+                    mFieldFlags = mFieldFlags & ~FIELD_ACTOR_ANIM_LOCKED;
                     CActor::SetAnim(1, 0);
                 }
             } else {
@@ -744,20 +744,20 @@ void CFieldPokemon::RestoreState(struct ActorSaveState *saveState) {
     mHopYPerFrame = pokemonSaveState->mHopYPerFrame;
     mActionState = pokemonSaveState->mActionState;
     mMoveCommand = pokemonSaveState->mMoveCommand;
-    if (mUnk_5e0.mEnabled == 0) {
+    if (mShadow.mEnabled == 0) {
         return;
     }
     Vec2 off = *GetPosition();
     Vec2 pos;
     off.mX += mAnimPlayer.mOffset.mX;
     off.mY += mAnimPlayer.mOffset.mY;
-    pos.mX = off.mX + mUnk_7cc.mX;
-    pos.mY = off.mY + mUnk_7cc.mY;
-    mUnk_5e0.SetPosition(&pos);
+    pos.mX = off.mX + mShadowOffset.mX;
+    pos.mY = off.mY + mShadowOffset.mY;
+    mShadow.SetPosition(&pos);
 }
 
-s32 CFieldPokemon::func_v22(struct Vec2 position) {
-    s32 ret = CFieldActor::func_v22(position);
+s32 CFieldPokemon::StartLeavingView(struct Vec2 position) {
+    s32 ret = CFieldActor::StartLeavingView(position);
     if (ret == 0) {
         return ret;
     }
@@ -920,7 +920,7 @@ void CFieldPokemon::ResetShownPosition() {
     mDrawImp.mScaleY = 0x1000;
 }
 
-void CFieldPokemon::func_v23() {
+void CFieldPokemon::OnLeaveJump() {
     StartPokemonStream();
 }
 

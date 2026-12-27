@@ -134,7 +134,7 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
     SpoutPoint rotated;
     rotated.x = origin->mX + (FX_Mul(mRotationXX, diffX) + FX_Mul(mRotationYX, diffY));
     rotated.y = origin->mY + (FX_Mul(mRotationXY, diffX) + FX_Mul(mRotationYY, diffY));
-    BOOL isInside = IsInsideSpoutArea_inline(&mAreaShape.mUnk_08.mUnk_00, rotated);
+    BOOL isInside = IsInsideSpoutArea_inline(&mAreaShape.mRect.mUnk_00, rotated);
     if (isInside != FALSE) {
         ownPosition = GetPosition();
         hitPlayerPosition = player->GetPosition();

@@ -119,7 +119,7 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
 CFieldGetoffPokemonState gFieldGetoffPokemonState;
 
 static inline BOOL func_ov002_020e0dc4_inline(CFieldActor *a) {
-    return a->mUnk_7e0 != 0;
+    return a->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
 static inline void func_ov002_020e0dc4_inline2(CActorManage *a, CFieldActor *b) {
@@ -257,7 +257,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         case 10:
             mPokemonActor->SetAnim(2, 0);
-            mPokemonActor->func_v22(context->mCamera.mCenter);
+            mPokemonActor->StartLeavingView(context->mCamera.mCenter);
             gSoundManager.StartStreamTwin(mStreamIndex, 0x40);
             mState = 11;
             gSoundManager.StopSeq(60);

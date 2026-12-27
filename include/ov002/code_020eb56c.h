@@ -4,6 +4,24 @@
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "main/code_0204f000.h"
+// bits of CFieldActor.mFieldFlags
+#define FIELD_ACTOR_FOOTSTEPS 1
+#define FIELD_ACTOR_MAP_COLLISION 2
+#define FIELD_ACTOR_ANIM_LOCKED 4
+#define FIELD_ACTOR_AUTO_WALK_ANIM 8
+#define FIELD_ACTOR_BLOCKED 0x10
+#define FIELD_ACTOR_ALWAYS_DRAWN 0x20
+#define FIELD_ACTOR_IGNORES_PAUSE 0x40
+#define FIELD_ACTOR_CAN_BE_SHADED 0x80
+#define FIELD_ACTOR_SHADED 0x100
+#define FIELD_ACTOR_FIXED_FOOT_SOUND 0x200
+// CFieldActor.mLeaveState
+#define FIELD_ACTOR_LEAVE_NONE 0
+#define FIELD_ACTOR_LEAVE_MOVE 1
+#define FIELD_ACTOR_LEAVE_JUMP 2
+// CFieldActor.mEffectKinds
+#define FIELD_EFFECT_KIND_FACING 0
+#define FIELD_EFFECT_KIND_OUTSIDE_SPOT 1
 
 class CActorManage;
 class CFieldPartyNpcManage;
@@ -27,13 +45,13 @@ public:
     virtual void Draw();
     virtual void Reset();
     virtual void Disable() {
-        CActorEffect *v2;
+        CActorEffect *effect;
 
         mEnabled = 0;
-        for (s32 v1 = 0; v1 < 4; v1++) {
-            v2 = mUnk_5b0[v1];
-            if (v2) {
-                v2->StopEffect(0);
+        for (s32 i = 0; i < 4; i++) {
+            effect = mEffects[i];
+            if (effect) {
+                effect->StopEffect(0);
             }
         }
     }
@@ -41,20 +59,20 @@ public:
     virtual void SetPositionXY(s32 a1, s32 a2);
     virtual void SetPosition(struct Vec2 *a1);
     virtual s32 GetColor() {
-        return mUnk_7da;
+        return mBaseColor;
     }
-    virtual void SetSolidColor(s32 a1) {
-        mDrawImp.SetSolidColor(a1);
-        SetColor(a1);
+    virtual void SetSolidColor(s32 color) {
+        mDrawImp.SetSolidColor(color);
+        SetColor(color);
     }
     virtual void ClearSolidColor();
     virtual void SetColor(s32 a1);
     virtual void RestoreState(struct ActorSaveState *a1);
-    virtual s32 func_v22(struct Vec2 a1);
-    virtual void func_v23() {}
-    virtual s32 func_v24();
-    virtual s32 func_v25() {
-        return (s8) mUnk_7b8;
+    virtual s32 StartLeavingView(struct Vec2 a1);
+    virtual void OnLeaveJump() {}
+    virtual s32 IsFootStepAnim();
+    virtual s32 GetFootStepInterval() {
+        return (s8) mFootStepInterval;
     }
 
     void SetTouchFunction(char *a1);
@@ -62,15 +80,15 @@ public:
     void StartOutlineFlash(s32 a1, s32 a2);
     void StartAlphaFade(s32 a1, s32 a2);
     void func_ov002_020d4140_inline(s32 a1, s32 a2) {
-        mUnk_7b4 = a1;
-        mUnk_7b5 = a2;
+        mFootStepEffectX = a1;
+        mFootStepEffectY = a2;
     }
     BOOL func_ov002_020e9be0_inline(u32 a1) {
-        return (mUnk_7dc & a1) != 0;
+        return (mFieldFlags & a1) != 0;
     }
     void func_ov002_020e71a8_inline(s32 a1) {
-        mUnk_7c4 = a1;
-        mUnk_7c8 = a1;
+        mShadowScaleX = a1;
+        mShadowScaleY = a1;
     }
     s32 func_ov002_020f7514_inline() {
         return mAnimPlayer.mHeight;
@@ -82,33 +100,33 @@ public:
     void DisableFootSteps();
     void PlayFootStep(BOOL a1, BOOL a2);
 
-    /* 1d8 */ CActorIcon mUnk_1d8;
-    /* 5b0 */ CActorEffect *mUnk_5b0[4];
-    /* 5c0 */ s32 mUnk_5c0[4];
-    /* 5d0 */ s32 mUnk_5d0[4];
-    /* 5e0 */ CActor mUnk_5e0;
-    /* 7b4 */ s8 mUnk_7b4;
-    /* 7b5 */ s8 mUnk_7b5;
-    /* 7b6 */ s16 mUnk_7b6;
-    /* 7b8 */ u8 mUnk_7b8;
-    /* 7b9 */ s8 mUnk_7b9;
-    /* 7ba */ s16 mUnk_7ba;
-    /* 7bc */ u16 mUnk_7bc;
-    /* 7be */ u8 mUnk_7be;
-    /* 7bf */ u8 mUnk_7bf;
+    /* 1d8 */ CActorIcon mIcon;
+    /* 5b0 */ CActorEffect *mEffects[4];
+    /* 5c0 */ s32 mEffectPointIndices[4];
+    /* 5d0 */ s32 mEffectKinds[4];
+    /* 5e0 */ CActor mShadow;
+    /* 7b4 */ s8 mFootStepEffectX;
+    /* 7b5 */ s8 mFootStepEffectY;
+    /* 7b6 */ s16 mFootStepSeqArc;
+    /* 7b8 */ u8 mFootStepInterval;
+    /* 7b9 */ s8 mPrevFootStepFrame;
+    /* 7ba */ s16 mFootStepEffectIdOffset;
+    /* 7bc */ u16 mEffectAngleOffset;
+    /* 7be */ u8 mFadeStartAlpha;
+    /* 7bf */ u8 mFadeGoalAlpha;
     /* 7c0 */ struct FieldCamera *mFieldCamera;
-    /* 7c4 */ s32 mUnk_7c4;
-    /* 7c8 */ s32 mUnk_7c8;
-    /* 7cc */ struct Vec2 mUnk_7cc;
-    /* 7d4 */ u16 mUnk_7d4;
-    /* 7d6 */ s16 mUnk_7d6;
-    /* 7d8 */ s16 mUnk_7d8;
-    /* 7da */ u16 mUnk_7da;
-    /* 7dc */ s32 mUnk_7dc;
-    /* 7e0 */ s32 mUnk_7e0;
-    /* 7e4 */ Vec2 mUnk_7e4;
-    /* 7ec */ s16 mUnk_7ec;
-    /* 7ee */ s16 mUnk_7ee;
+    /* 7c4 */ s32 mShadowScaleX;
+    /* 7c8 */ s32 mShadowScaleY;
+    /* 7cc */ struct Vec2 mShadowOffset;
+    /* 7d4 */ u16 mFlashColor;
+    /* 7d6 */ s16 mFlashFrames;
+    /* 7d8 */ s16 mFlashFrameCount;
+    /* 7da */ u16 mBaseColor;
+    /* 7dc */ s32 mFieldFlags;
+    /* 7e0 */ s32 mLeaveState;
+    /* 7e4 */ Vec2 mLeaveViewCenter;
+    /* 7ec */ s16 mFadeFrames;
+    /* 7ee */ s16 mFadeFrameCount;
 };
 
 struct CFieldActorManage : public CActorManage {
@@ -121,11 +139,11 @@ class CFieldTargetObjectManage : public CFieldActorManage {
 public:
     virtual ~CFieldTargetObjectManage() {}
     virtual CActor *CreateActor();
-    class CFieldTargetObject *GetActor(u32 a1) {
-        return (class CFieldTargetObject *) CActorManage::GetActor(a1);
+    class CFieldTargetObject *GetActor(u32 index) {
+        return (class CFieldTargetObject *) CActorManage::GetActor(index);
     }
-    class CFieldTargetObject *FindActor(s32 a1) {
-        return (class CFieldTargetObject *) CActorManage::FindActor(a1);
+    class CFieldTargetObject *FindActor(s32 id) {
+        return (class CFieldTargetObject *) CActorManage::FindActor(id);
     }
     static class CFieldTargetObject *Next(struct ActorIterator *it) {
         return (class CFieldTargetObject *) it->Next();
@@ -140,7 +158,7 @@ public:
     CFieldTargetObject *CreateTargetObject(s32 a1);
     CFieldTargetObject *AddTargetObject(s32 a1);
 
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mFirstObjectId;
 };
 
 // Bit of a collision shape: it is tested.
@@ -150,12 +168,12 @@ public:
 // Bit of a collision shape: hit in this sweep, not tested again.
 #define FIELD_SHAPE_HIT 4
 // A rectangle or capsule that actors collide with, linked into one of the field's lists.
-struct Unkov002_020f83c4D {
-    Unkov002_020f83c4D() : mUnk_00(0), mUnk_04(0), mUnk_18(0), mUnk_1c(0) {}
+struct FieldCollisionShape {
+    FieldCollisionShape() : mNext(0), mListener(0), mFlags(0), mIsCapsule(0) {}
 
-    /* 00 */ struct Unkov002_020f83c4D *mUnk_00;
-    /* 04 */ IFieldCollisionListener *mUnk_04;
-    /* 08 */ struct UnkS32x4 mUnk_08;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ struct FieldCollisionShape *mNext;
+    /* 04 */ IFieldCollisionListener *mListener;
+    /* 08 */ struct UnkS32x4 mRect;
+    /* 18 */ u32 mFlags;
+    /* 1c */ s32 mIsCapsule;
 };

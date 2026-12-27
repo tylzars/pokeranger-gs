@@ -142,14 +142,14 @@ s32 CFieldTargetObjectFallRock::SetState(s32 newState, s32 seqArcIndex) {
         switch (state) {
             case 0:
                 if ((mParamFlags & 8) == 0) {
-                    enabledSubActor = &mUnk_5e0;
+                    enabledSubActor = &mShadow;
                     enabledSubActor->Enable();
                 }
                 break;
             case 1:
             case 2:
                 if ((mParamFlags & 8) == 0) {
-                    disabledSubActor = &mUnk_5e0;
+                    disabledSubActor = &mShadow;
                     disabledSubActor->Disable();
                 }
                 break;

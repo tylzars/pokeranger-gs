@@ -161,8 +161,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mActors[0]->SetData(mActorData[0], NULL);
             shadowScale = mShadowScale;
             pokemonActor = mActors[0];
-            pokemonActor->mUnk_7c4 = shadowScale;
-            pokemonActor->mUnk_7c8 = shadowScale;
+            pokemonActor->mShadowScaleX = shadowScale;
+            pokemonActor->mShadowScaleY = shadowScale;
             animatedActor = mActors[0];
             animatedActor->SetAnim(1, 0);
             mActors[0]->SetFacingAngle(0x2000);

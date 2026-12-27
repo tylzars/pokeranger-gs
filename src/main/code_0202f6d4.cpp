@@ -410,7 +410,7 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
             break;
     }
     mVelocityAngle = params->mAngle;
-    mUnk_11e = params->mUnk_0c;
+    mUnused11E = params->mUnk_0c;
     polygonId = params->mPolygonId;
     if (polygonId == -1) {
         mMaterial.mPolygonId = data_020c20bc_inline(8) + 40;

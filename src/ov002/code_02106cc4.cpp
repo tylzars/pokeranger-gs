@@ -172,7 +172,7 @@ void CFieldUpperNormal::SetupWindows() {
 
 void CFieldUpperNormal::InitScreen() {
     mLoadStep = 0;
-    mUnk_240c = 0;
+    mUnused240C = 0;
 }
 
 s32 CFieldUpperNormal::LoadScreen() {
@@ -188,7 +188,7 @@ s32 CFieldUpperNormal::LoadScreen() {
             SetupWindows();
             mMenuManager.StartLoadMenu(1, 0x1358, 0, 0x1c00, 0xc, 0, 0);
             mLoadStep = 1;
-            mUnk_240c = 0;
+            mUnused240C = 0;
         }
         case 1:
             if (mMenuManager.AdvanceMenuLoad() == 0) {
@@ -237,7 +237,7 @@ s32 CFieldUpperNormal::LoadScreen() {
 }
 
 void CFieldUpperNormal::StartReload() {
-    mUnk_23f8 = 0;
+    mUnused23F8 = 0;
     LoadMapScreenFile(gFieldContext->mMapScreenFileId);
 }
 
@@ -312,7 +312,7 @@ void CFieldUpperNormal::DrawScreen() {
     NopFieldUpperMap(mMap);
 }
 
-void CFieldUpperNormal::func_v9() {}
+void CFieldUpperNormal::NopScreen() {}
 
 void CFieldUpperNormal::UpdateAfterVBlank() {
     CFieldUpperMap *map;
@@ -338,7 +338,7 @@ s32 CFieldUpperNormal::TryLocateMapScreen() {
     return mMap->TryLocateScreen();
 }
 
-void CFieldUpperNormal::func_v11() {}
+void CFieldUpperNormal::NopScreenTwin() {}
 
 void CFieldUpperNormal::PlacePlayerIcon() {
     s32 x;
@@ -619,7 +619,7 @@ void CFieldUpperNormal::UpdateQuestMarkers() {
     for (i = 0; i < count; i++) {
         npc = (CFieldActor *) npcManage->GetActor(i);
         if (npc != NULL && npc->mEnabled != FALSE) {
-            iconKind = npc->mUnk_1d8.mKind;
+            iconKind = npc->mIcon.mKind;
             switch (iconKind) {
                 case 7:
                     markerAnim = 1;

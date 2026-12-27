@@ -5,4 +5,4 @@
 
 class CSignMemoListState;
 
-extern const struct UnkS16x4 data_ov030_020d5738[];
+extern const struct UnkS16x4 gSignMemoTouchRects[];

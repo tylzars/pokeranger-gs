@@ -7,7 +7,7 @@
 class EnvEffectParams;
 class EnvEffectManage;
 struct EnvEmitterSetup;
-struct Unk020268d4;
+struct ZeroedEnvParticleSetup;
 
 // EnvEmitterRecord.mPattern
 #define ENV_EMIT_RING 2
@@ -36,7 +36,7 @@ public:
     virtual s32 GetEffectId();
     virtual s32 GetInstanceIndex();
     virtual void Setup(struct EnvEmitterSetup *a1);
-    virtual void SetupFromParams(class EnvEffectParams *a1, struct Unk020268d4 *a2);
+    virtual void SetupFromParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
     virtual void Release();
     virtual void Update(s32 a1);
     virtual void UpdateFrame();
@@ -65,8 +65,8 @@ public:
     /* 48 */ u8 pad_48[0x10];
     /* 58 */ u16 mAngle;
     /* 5a */ u8 pad_5a[0x6];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
+    /* 60 */ s32 mStartPositionX;
+    /* 64 */ s32 mStartPositionY;
     /* 68 */ struct Vec2 mEndPosition;
     /* 70 */ s32 mPositionX;
     /* 74 */ s32 mPositionY;
@@ -77,25 +77,25 @@ public:
     /* 88 */ struct EnvEffectParamRecord *mParamRecords[4];
     /* 98 */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* a8 */ struct EnvEmitterRecord *mEmitterRecords[4];
-    /* b8 */ s32 mUnk_b8;
+    /* b8 */ s32 mUnusedB8;
     /* bc */ s32 mElapsedFrames;
     /* c0 */ u8 pad_c0[0x8];
     /* c8 */ u16 mColor;
     /* ca */ u8 pad_ca[0x2];
 };
 
-extern const struct UnkU16x2 data_02096c58[];
-extern const struct UnkU16x2 data_02096c6a[];
-extern const struct UnkU16x2 data_02096c76[];
-extern const struct UnkU16x2 data_02096c82[];
-extern const struct UnkU16x2 data_02096cac[];
+extern const struct UnkU16x2 gEffectParts06[];
+extern const struct UnkU16x2 gEffectParts04[];
+extern const struct UnkU16x2 gEffectParts07[];
+extern const struct UnkU16x2 gEffectParts0B[];
+extern const struct UnkU16x2 gEffectParts05[];
 
-struct Unk0209704c {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u16 mUnk_06;
+struct ParamPrimPreset {
+    /* 00 */ u16 mEffectId;
+    /* 02 */ u16 mParamIndex;
+    /* 04 */ u8 mPolygonId;
+    /* 05 */ u8 mStartDelay;
+    /* 06 */ u16 mDrawOrder;
 };
 
-extern const struct Unk0209704c gParamPrimPresets[130];
+extern const struct ParamPrimPreset gParamPrimPresets[130];

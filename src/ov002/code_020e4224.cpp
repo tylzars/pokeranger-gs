@@ -158,7 +158,7 @@ static inline void func_ov002_020e457c_inline(s32 a) {
 }
 
 static inline void func_ov002_020e457c_inline2(CFieldActor *a, struct Vec2 b) {
-    a->mUnk_7cc = b;
+    a->mShadowOffset = b;
 }
 
 static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Vec2 *b) {
@@ -181,12 +181,12 @@ static inline BOOL func_ov002_020e457c_inline5(CFieldActor *a) {
 }
 
 static inline BOOL func_ov002_020e457c_inline6(CFieldActor *a) {
-    return a->mUnk_7e0 != 0;
+    return a->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
 static inline void func_ov002_020e457c_inline7(CFieldActor *a, s32 b) {
-    a->mUnk_7c4 = b;
-    a->mUnk_7c8 = b;
+    a->mShadowScaleX = b;
+    a->mShadowScaleY = b;
 }
 
 static inline void func_ov002_020e457c_inline8(ScreenFaders *a, s32 b, s32 c, s32 d) {
@@ -249,8 +249,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetAnim(1, 0);
             mActor->SetFacingAngle(0x6000);
             mActor->SetFacingMode(1, NULL);
-            func_ov002_020e457c_inline2(mActor, mPokemon->mUnk_7cc);
-            func_ov002_020e457c_inline7(mActor, mPokemon->mUnk_7c4);
+            func_ov002_020e457c_inline2(mActor, mPokemon->mShadowOffset);
+            func_ov002_020e457c_inline7(mActor, mPokemon->mShadowScaleX);
             mState = 5;
             break;
         case 5: {
@@ -377,8 +377,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(0x10, 0);
             mActor->SetFacingMode(1, NULL);
-            func_ov002_020e457c_inline2(mActor, mPokemon->mUnk_7cc);
-            func_ov002_020e457c_inline7(mActor, mPokemon->mUnk_7c4);
+            func_ov002_020e457c_inline2(mActor, mPokemon->mShadowOffset);
+            func_ov002_020e457c_inline7(mActor, mPokemon->mShadowScaleX);
             playerPosition = context->GetPlayer(-1)->GetPosition();
             y = playerPosition->mY + 0x10000;
             x = playerPosition->mX + 0x18000;
@@ -475,7 +475,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             messageWindow->CloseMessageWindow();
-            mActor->func_v22(context->mCamera.mCenter);
+            mActor->StartLeavingView(context->mCamera.mCenter);
             mPokemon->StartPokemonStream();
             mState = 20;
             break;

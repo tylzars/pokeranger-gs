@@ -80,7 +80,7 @@ public:
 
 extern class CFieldNormalState gFieldNormalState;
 extern class CFieldTargetClearState gFieldTargetClearState;
-extern struct Unkov002_020dfeec gFieldMapJumpState;
+extern struct FieldMapJumpStateHolder gFieldMapJumpState;
 extern class CFieldRidePokemonState gFieldRidePokemonState;
 extern class CFieldGetoffPokemonState gFieldGetoffPokemonState;
 extern class CFieldAuthoringEventState gFieldAuthoringEventState;

@@ -56,7 +56,7 @@ CFieldPlayer::CFieldPlayer()
       mIdleFrames(0), mRideKind(-1), mIsDashing(FALSE) {
     mTouchable.mUnk_04 = this;
     mTouchable.mUnk_0c = 0x8000;
-    mUnk_7dc |= 0x81;
+    mFieldFlags |= (FIELD_ACTOR_CAN_BE_SHADED | FIELD_ACTOR_FOOTSTEPS);
     mMoveStateTimer = 0;
     mRideActionTimer = 0;
     mRide2ShadowData = NULL;
@@ -96,14 +96,14 @@ void CFieldPlayer::Update(s32 frames) {
         return;
     }
     if (floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(GetPosition())) == 2) {
-        if (mUnk_5e0.mData != mRide2ShadowData) {
-            mUnk_5e0.SetData(mRide2ShadowData, NULL);
-            mUnk_5e0.SetAnim(1, 1);
+        if (mShadow.mData != mRide2ShadowData) {
+            mShadow.SetData(mRide2ShadowData, NULL);
+            mShadow.SetAnim(1, 1);
         }
     } else {
-        if (mUnk_5e0.mData != gFieldStationedActorDataManage.mShadowData) {
-            mUnk_5e0.SetData(gFieldStationedActorDataManage.mShadowData, NULL);
-            mUnk_5e0.SetAnim(1, 1);
+        if (mShadow.mData != gFieldStationedActorDataManage.mShadowData) {
+            mShadow.SetData(gFieldStationedActorDataManage.mShadowData, NULL);
+            mShadow.SetAnim(1, 1);
         }
     }
 }
@@ -119,7 +119,7 @@ void CFieldPlayer::UpdateActorAndTimers(s32 frames) {
         mMoveStateTimer = stateTimer;
         if (stateTimer <= 0) {
             StopMoving();
-            mUnk_1d8.Hide();
+            mIcon.Hide();
             mMoveStateTimer = 0;
             ClearSolidColor();
         } else if ((stateTimer & 4) != 0) {
@@ -355,7 +355,7 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
             gSoundManager.StartSeqArc(0x25);
         }
         if (damage > 0) {
-            mUnk_1d8.Show(damage + 100);
+            mIcon.Show(damage + 100);
         }
         mHeightMotion.mBaseHeight = 0;
         CMapPlacementDataLayerFloorAttribute *floorLayer =
@@ -506,7 +506,7 @@ void CFieldPlayer::ResetMoveState() {
     mRideActionTimer = 0;
     SetColor(0x7fff);
     mAlpha = 0x1f;
-    mUnk_1d8.Hide();
+    mIcon.Hide();
     ClearSolidColor();
     StopMoving();
 }
@@ -516,7 +516,7 @@ void CFieldPlayer::ClearInvincibility() {
     mInvincibleTimer = 0;
     SetColor(0x7fff);
     mAlpha = 0x1f;
-    mUnk_1d8.Hide();
+    mIcon.Hide();
     ClearSolidColor();
 }
 
@@ -529,15 +529,15 @@ void CFieldPlayer::ApplyPlayerData() {
     CActor *shadow;
 
     SetData(mPlayerData, mPlayerVramBlock);
-    mUnk_7c4 = 0x4cc;
-    mUnk_7c8 = 0x4cc;
-    mUnk_7ba = 0;
+    mShadowScaleX = 0x4cc;
+    mShadowScaleY = 0x4cc;
+    mFootStepEffectIdOffset = 0;
     shadowData = gFieldStationedActorDataManage.mShadowData;
     if (shadowData == NULL) {
         return;
     }
-    mUnk_5e0.SetData(shadowData, NULL);
-    shadow = &mUnk_5e0;
+    mShadow.SetData(shadowData, NULL);
+    shadow = &mShadow;
     shadow->SetAnim(1, 0);
 }
 
@@ -568,19 +568,19 @@ void CFieldPlayer::ApplyRideData() {
     }
     shadowSize = pokeParam->mShadowScale << 0xc;
     shadowScale = shadowSize / 0x40;
-    mUnk_7c4 = shadowScale;
-    mUnk_7c8 = shadowScale;
-    mUnk_7ba = 4;
+    mShadowScaleX = shadowScale;
+    mShadowScaleY = shadowScale;
+    mFootStepEffectIdOffset = 4;
     shadowData = gFieldStationedActorDataManage.mShadowData;
     if (shadowData == NULL) {
         return;
     }
-    mUnk_5e0.SetData(shadowData, NULL);
-    shadow = &mUnk_5e0;
+    mShadow.SetData(shadowData, NULL);
+    shadow = &mShadow;
     shadow->SetAnim(1, 0);
 }
 
-s32 CFieldPlayer::func_v24() {
+s32 CFieldPlayer::IsFootStepAnim() {
     ActorData *data;
     s32 animMask;
     s32 fileId;
@@ -603,14 +603,14 @@ s32 CFieldPlayer::func_v24() {
     return (animMask & mAnimId) != 0;
 }
 
-s32 CFieldPlayer::func_v25() {
+s32 CFieldPlayer::GetFootStepInterval() {
     s32 animId;
 
     animId = mAnimId;
     if (animId == 0x40000) {
         return 0xc;
     }
-    return animId == 1 ? 0x78 : (s8) mUnk_7b8;
+    return animId == 1 ? 0x78 : (s8) mFootStepInterval;
 }
 
 void CFieldPlayer::SetRideActionTimer(s32 frames) {

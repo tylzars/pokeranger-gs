@@ -121,7 +121,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
                 break;
             }
             mActor->SetAnim(0x2000, 0);
-            mActor->mUnk_7dc |= 4;
+            mActor->mFieldFlags |= FIELD_ACTOR_ANIM_LOCKED;
             mState = 4;
             break;
         case 4:

@@ -208,7 +208,7 @@ void CCommuFieldTargetClearState::ClearOutlines() {
     pokemon = mSelectedPokemon;
     if (pokemon != NULL) {
         pokemon->mDrawImp.ClearOutline();
-        mSelectedPokemon->mUnk_1d8.Hide();
+        mSelectedPokemon->mIcon.Hide();
     }
     target = mTargetObject;
     if (target == NULL) {
@@ -332,7 +332,7 @@ void CCommuFieldTargetClearState::CheckTouchRelease() {
     pokemon = mSelectedPokemon;
     if (pokemon != NULL) {
         pokemon->mDrawImp.ClearOutline();
-        mSelectedPokemon->mUnk_1d8.Hide();
+        mSelectedPokemon->mIcon.Hide();
     }
     CancelLine();
     mState = COMMU_TARGET_CLEAR_STATE_END;

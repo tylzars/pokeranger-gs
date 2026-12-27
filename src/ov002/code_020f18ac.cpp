@@ -35,7 +35,7 @@ s32 CFieldTargetObjectPokeSwitch::UpdateTargetObject(s32 frames) {
     if (CFieldTargetObject::UpdateTargetObject(frames) != 0) {
         StartSeqArcByDistance(0);
         if (mEnabled) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = FALSE;
         return 1;
@@ -54,7 +54,7 @@ s32 CFieldTargetObjectPokeSwitch::TurnOff(s32 seqArcIndex) {
 s32 CFieldTargetObjectPokeSwitch::ResetState(s32 seqArcIndex) {
     if (CFieldTargetObject::ResetState(-1) != 0) {
         if (mEnabled) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 | FIELD_SHAPE_ENABLED;
+            mAreaShape.mFlags = mAreaShape.mFlags | FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = TRUE;
         return 1;

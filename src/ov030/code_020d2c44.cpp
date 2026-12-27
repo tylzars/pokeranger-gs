@@ -84,7 +84,7 @@
 
 CSignMemoInputState::CSignMemoInputState() {}
 
-void CSignMemoInputState::func_v0(CSignMemoContext *a1) {
+void CSignMemoInputState::Enter(CSignMemoContext *context) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -98,394 +98,394 @@ void CSignMemoInputState::func_v0(CSignMemoContext *a1) {
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
     gMessageWindow.Init(3, 0, 1);
-    mUnk_08 = 0;
-    mUnk_30 = 0;
-    mUnk_38 = SIGN_STATUS_STOPPED;
-    mUnk_34 = SIGN_STATUS_STOPPED;
-    mUnk_c80 = NULL;
-    mUnk_c84 = 3;
-    a1->mUnk_90 = 0;
-    a1->mUnk_58 &= ~4;
-    mUnk_0c = new SignRecognizer();
-    mUnk_0c->Init(0x230f, 0x2310);
-    mUnk_0c->SetMemoMode();
-    func_v10(a1, 4);
-    func_v11(a1);
-    a1->func_ov030_020d08a8(0x1000104);
+    mCaptureFlags = 0;
+    mColorCycle = 0;
+    mSignStatus = SIGN_STATUS_STOPPED;
+    mPrevSignStatus = SIGN_STATUS_STOPPED;
+    mPokemonActorData = NULL;
+    mCaptureBank = 3;
+    context->mShowsLowerHalf = FALSE;
+    context->mFlags &= ~SIGN_MEMO_FLAG_DUAL_CAPTURE;
+    mSignRecognizer = new SignRecognizer();
+    mSignRecognizer->Init(0x230f, 0x2310);
+    mSignRecognizer->SetMemoMode();
+    InitBgAndActors(context, 4);
+    InitLines(context);
+    context->LoadMessageFile(0x1000104);
     gMessageWindow.StartMessage(0x1000104, 0x21, 0, 1, 0, 1, 1, 0);
-    mUnk_c8c = 1;
-    mUnk_c88 = gSaveData.GetSaveValue(0xf);
-    mUnk_04 = 1;
+    mShowsIntroMessage = TRUE;
+    mSavedSignMode = gSaveData.GetSaveValue(0xf);
+    mState = SIGN_MEMO_STEP_FADE_IN;
 }
 
-void CSignMemoInputState::func_v1(CSignMemoContext *a1, s32 a2) {
-    CSignMemoInputState *a0 = this;
-    CActorManage *v1;
+void CSignMemoInputState::Proc(CSignMemoContext *context, s32 elapsed) {
+    CSignMemoInputState *self = this;
+    CActorManage *actors;
 
     gMessageWindow.Update();
-    a0->func_v12();
-    v1 = &a0->mUnk_10;
-    v1->UpdateActors(a2);
-    a0->func_v6(a1);
+    self->UpdateAlphaPulse();
+    actors = &self->mActorManage;
+    actors->UpdateActors(elapsed);
+    self->UpdateInputSteps(context);
 }
 
-void CSignMemoInputState::func_v6(CSignMemoContext *a1) {
+void CSignMemoInputState::UpdateInputSteps(CSignMemoContext *context) {
     ScreenFaders *fade = &gScreenFaders;
-    SoundManager *snd = &gSoundManager;
-    s32 v3;
+    SoundManager *sound = &gSoundManager;
+    s32 input;
 
-    switch (mUnk_04) {
-        case 1:
+    switch (mState) {
+        case SIGN_MEMO_STEP_FADE_IN:
             if (fade->IsFading(0) != 0) {
                 return;
             }
-            mUnk_0c->Start();
-            mUnk_04 = mUnk_c8c == 1 ? 2 : 3;
+            mSignRecognizer->Start();
+            mState = mShowsIntroMessage == TRUE ? SIGN_MEMO_STEP_INTRO : SIGN_MEMO_STEP_DRAW;
             return;
-        case 2:
+        case SIGN_MEMO_STEP_INTRO:
             if ((gTouchInput.GetTouchPanel())->mPressed != 0) {
                 gMessageWindow.CloseMessageWindow();
-                mUnk_c8c = 0;
-                mUnk_04 = 3;
+                mShowsIntroMessage = FALSE;
+                mState = SIGN_MEMO_STEP_DRAW;
             } else if (gMessageWindow.IsMessageActive() == 0) {
                 gMessageWindow.CloseMessageWindow();
-                mUnk_c8c = 0;
-                mUnk_04 = 3;
+                mShowsIntroMessage = FALSE;
+                mState = SIGN_MEMO_STEP_DRAW;
                 return;
             }
-        case 3:
-            v3 = func_v7(a1);
-            if (v3 > 0) {
-                mUnk_24 = 0;
-                mUnk_04 = 4;
+        case SIGN_MEMO_STEP_DRAW:
+            input = UpdateSignInput(context);
+            if (input > 0) {
+                mAcceptedFrames = 0;
+                mState = SIGN_MEMO_STEP_ACCEPTED;
                 return;
             }
-            if (v3 < 0) {
+            if (input < 0) {
                 fade->StartFadeOut(0, 0xf, 1);
                 fade->StartFadeOut(1, 0xf, 1);
-                mUnk_04 = 6;
+                mState = SIGN_MEMO_STEP_EXIT;
             }
             return;
-        case 4:
-            mUnk_24 = mUnk_24 + 1;
-            func_v13(2);
-            if (mUnk_24 == 0x64) {
-                snd->StartSeqArc(0xec);
+        case SIGN_MEMO_STEP_ACCEPTED:
+            mAcceptedFrames = mAcceptedFrames + 1;
+            UpdateLineColor(2);
+            if (mAcceptedFrames == 0x64) {
+                sound->StartSeqArc(0xec);
             }
-            if (mUnk_24 != 0x78) {
+            if (mAcceptedFrames != 0x78) {
                 return;
             }
             fade->StartFadeOut(0, 0xf, 2);
             fade->StartFadeOut(1, 0xf, 2);
-            mUnk_04 = 5;
+            mState = SIGN_MEMO_STEP_SHOW_RESULT;
             return;
     }
 }
 
-void CSignMemoInputState::func_v5(CSignMemoContext *a1) {
-    SignRecognizer *v1;
-    CActorManage *v2;
+void CSignMemoInputState::Leave(CSignMemoContext *context) {
+    SignRecognizer *recognizer;
+    CActorManage *actors;
 
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
-    mUnk_0c->Stop();
-    mUnk_0c->Release();
-    v1 = mUnk_0c;
-    if (v1) {
-        delete v1;
-        mUnk_0c = 0;
+    mSignRecognizer->Stop();
+    mSignRecognizer->Release();
+    recognizer = mSignRecognizer;
+    if (recognizer) {
+        delete recognizer;
+        mSignRecognizer = NULL;
     }
     gCaptureBG.Release();
-    v2 = &mUnk_10;
-    v2->ReleaseActors();
-    a1->mUnk_18.DeleteData(mUnk_c80);
+    actors = &mActorManage;
+    actors->ReleaseActors();
+    context->mActorDataManage.DeleteData(mPokemonActorData);
     gMessageWindow.ReleaseMessageWindow();
-    gSaveData.SetSaveValue(0xf, mUnk_c88);
+    gSaveData.SetSaveValue(0xf, mSavedSignMode);
 }
 
-void CSignMemoInputState::func_v3() {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    CActorManage *v6;
+void CSignMemoInputState::Draw() {
+    s32 flags __attribute__((aligned(4)));
+    s32 isPending;
+    s32 isStarted;
+    s32 oldFlags;
+    s32 newFlags;
+    CActorManage *actors;
 
-    v1 = mUnk_08;
-    v2 = (v1 & 1) != 0;
-    if (v2 == 1) {
-        v3 = (v1 & 2) != 0;
-        v4 = mUnk_08;
-        v5 = v3 == 1 ? v4 & ~3 : v4 | 2;
-        mUnk_08 = v5;
-        reg_GX_DISPCAPCNT = 0x80300010 | (mUnk_c84 << 0x10);
-        mUnk_40.Draw();
+    flags = mCaptureFlags;
+    isPending = (flags & 1) != 0;
+    if (isPending == 1) {
+        isStarted = (flags & 2) != 0;
+        oldFlags = mCaptureFlags;
+        newFlags = isStarted == 1 ? oldFlags & ~3 : oldFlags | 2;
+        mCaptureFlags = newFlags;
+        reg_GX_DISPCAPCNT = 0x80300010 | (mCaptureBank << 0x10);
+        mLine.Draw();
         return;
     }
     gMessageWindow.Draw();
-    v6 = &mUnk_10;
-    v6->Draw();
+    actors = &mActorManage;
+    actors->Draw();
     gCaptureBG.Update();
-    mUnk_0c->Draw();
-    data_ov030_020d5e30.func_ov030_020d0700();
+    mSignRecognizer->Draw();
+    gSignMemoContextObject.SetupCaptureOamsOtherTwin();
 }
 
-void CSignMemoInputState::func_v4() {
+void CSignMemoInputState::UpdateAfterVBlank() {
     gMessageWindow.ArrangeText();
 }
 
-s32 CSignMemoInputState::func_v7(CSignMemoContext *a1) {
-    SoundManager *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 CSignMemoInputState::UpdateSignInput(CSignMemoContext *context) {
+    SoundManager *sound;
+    s32 result;
+    s32 status;
+    s32 signIndex;
 
-    v1 = (&gSoundManager);
-    func_v13(0);
-    v2 = func_v9();
-    if (v2 == 0) {
-        mUnk_0c->Update();
-        mUnk_34 = mUnk_38;
-        v3 = mUnk_0c->GetStatus();
-        mUnk_38 = v3;
-        if (v3 == SIGN_STATUS_DRAWING) {
+    sound = (&gSoundManager);
+    UpdateLineColor(0);
+    result = UpdateBackButton();
+    if (result == 0) {
+        mSignRecognizer->Update();
+        mPrevSignStatus = mSignStatus;
+        status = mSignRecognizer->GetStatus();
+        mSignStatus = status;
+        if (status == SIGN_STATUS_DRAWING) {
             if (CountSeqArcPlayers(0, 0xed) == 0) {
-                v1->StartSeqArc(0xed);
+                sound->StartSeqArc(0xed);
             }
-        } else if (v3 == SIGN_STATUS_FINISHED) {
-            v1->StopSeqArc(0xed, 0);
-            v4 = mUnk_0c->GetPatternIndex() >> 1;
-            mUnk_3c = v4;
-            if (v4 != -1) {
-                if (func_v8(a1) == 1) {
-                    v2 = 1;
-                    v1->StartSeqArc(0xea);
+        } else if (status == SIGN_STATUS_FINISHED) {
+            sound->StopSeqArc(0xed, 0);
+            signIndex = mSignRecognizer->GetPatternIndex() >> 1;
+            mSignIndex = signIndex;
+            if (signIndex != -1) {
+                if (IsAcceptedSign(context) == TRUE) {
+                    result = 1;
+                    sound->StartSeqArc(0xea);
                 } else {
-                    mUnk_0c->DiscardStroke();
-                    v1->StartSeqArc(0xeb);
+                    mSignRecognizer->DiscardStroke();
+                    sound->StartSeqArc(0xeb);
                 }
             } else {
-                v1->StartSeqArc(0xeb);
+                sound->StartSeqArc(0xeb);
             }
         }
     } else {
-        v1->StopSeqArc(0xed, 0);
-        v1->StartSeqArc(0xe7);
+        sound->StopSeqArc(0xed, 0);
+        sound->StartSeqArc(0xe7);
     }
-    return v2;
+    return result;
 }
 
-s32 CSignMemoInputState::func_v8(CSignMemoContext *a1) {
-    return 0;
+BOOL CSignMemoInputState::IsAcceptedSign(CSignMemoContext *context) {
+    return FALSE;
 }
 
-s32 CSignMemoInputState::func_v9() {
-    s32 v1;
-    CActor *v2;
-    CTouchPanel *v3;
-    CPadKey *v4;
-    s32 v6;
-    s32 v7;
+s32 CSignMemoInputState::UpdateBackButton() {
+    s32 result;
+    CActor *backActor;
+    CTouchPanel *touch;
+    CPadKey *padKey;
+    s32 touchY;
+    s32 isOnBack;
 
-    v1 = 0;
-    v2 = mUnk_10.GetActor(1);
-    if (v2->mEnabled != 0) {
-        v3 = gTouchInput.GetTouchPanel();
-        v4 = gKeyInput.GetPadKey();
-        if (v3->mPressed != 0) {
-            v6 = (s16) v3->mY;
-            if ((s16) v3->mX >= 0xe6 && (s16) v3->mX < 0xfe && v6 >= 2 && v6 < 0x1a) {
-                v7 = 1;
+    result = 0;
+    backActor = mActorManage.GetActor(1);
+    if (backActor->mEnabled != 0) {
+        touch = gTouchInput.GetTouchPanel();
+        padKey = gKeyInput.GetPadKey();
+        if (touch->mPressed != 0) {
+            touchY = (s16) touch->mY;
+            if ((s16) touch->mX >= 0xe6 && (s16) touch->mX < 0xfe && touchY >= 2 && touchY < 0x1a) {
+                isOnBack = 1;
             } else {
-                v7 = 0;
+                isOnBack = 0;
             }
-            if (v7 == 1) {
-                v2->SetAnim(2, 0);
-                v1 = -1;
+            if (isOnBack == 1) {
+                backActor->SetAnim(2, 0);
+                result = -1;
             }
-        } else if ((u16) (v4->mPressed & 2) != 0) {
-            v2->SetAnim(2, v1);
-            v1 = -1;
+        } else if ((u16) (padKey->mPressed & 2) != 0) {
+            backActor->SetAnim(2, result);
+            result = -1;
         }
     }
-    return v1;
+    return result;
 }
 
-void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
-    CActorManage *v1;
-    s32 v2;
-    CActor *v3;
-    CActor *v4;
+void CSignMemoInputState::InitBgAndActors(CSignMemoContext *context, s32 actorCount) {
+    CActorManage *actors;
+    s32 i;
+    CActor *alphaActor;
+    CActor *backActor;
 
     gCaptureBG.Load(0x1aaa, 0x1aab);
     gCaptureBG.mColor = 0x7fff;
     if (gCaptureBG.mLoadState == 3) {
         gCaptureBG.BuildCommandLists();
     }
-    v1 = &mUnk_10;
-    v1->InitActors(a2);
-    for (v2 = 0; v2 < a2; v2++) {
-        mUnk_10.AddActor(0, 1);
+    actors = &mActorManage;
+    actors->InitActors(actorCount);
+    for (i = 0; i < actorCount; i++) {
+        mActorManage.AddActor(NULL, 1);
     }
-    v3 = mUnk_10.GetActor(0);
-    if (v3) {
-        v3->SetData((a1->mUnk_18.FindOrLoadData(0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
-        v3->SetAnim(1, 0);
-        v3->SetPositionXY(0x80000, 0x60000);
-        v3->Enable();
-        v3->mUsesFixedSortKey = 1;
-        v3->mFixedSortKey = 0;
-        v3->mAlpha = 4;
+    alphaActor = mActorManage.GetActor(0);
+    if (alphaActor) {
+        alphaActor->SetData((context->mActorDataManage.FindOrLoadData(0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)), NULL);
+        alphaActor->SetAnim(1, 0);
+        alphaActor->SetPositionXY(0x80000, 0x60000);
+        alphaActor->Enable();
+        alphaActor->mUsesFixedSortKey = TRUE;
+        alphaActor->mFixedSortKey = 0;
+        alphaActor->mAlpha = 4;
     }
-    mUnk_28 = 0;
-    mUnk_2c = 0;
-    v4 = mUnk_10.GetActor(1);
-    if (!v4) {
+    mIsAlphaFalling = FALSE;
+    mAlphaFrames = 0;
+    backActor = mActorManage.GetActor(1);
+    if (!backActor) {
         return;
     }
-    v4->SetData((a1->mUnk_18.FindOrLoadData(0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
-    v4->SetAnim(1, 0);
-    v4->SetPositionXY(0xe6000, 0x2000);
-    v4->Enable();
-    v4->mUsesFixedSortKey = 1;
-    v4->mFixedSortKey = 0x5000;
+    backActor->SetData((context->mActorDataManage.FindOrLoadData(0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), NULL);
+    backActor->SetAnim(1, 0);
+    backActor->SetPositionXY(0xe6000, 0x2000);
+    backActor->Enable();
+    backActor->mUsesFixedSortKey = TRUE;
+    backActor->mFixedSortKey = 0x5000;
 }
 
-void CSignMemoInputState::func_v11(CSignMemoContext *a1) {
-    struct ActorData *v1;
+void CSignMemoInputState::InitLines(CSignMemoContext *context) {
+    struct ActorData *lineData;
 
-    v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
-    mUnk_40.func_ov030_020d4fa0();
-    mUnk_40.SetData(v1);
-    mUnk_40.mUnk_c28 = 0x1000;
-    mUnk_40.mUnk_c2c = 0x80000;
-    mUnk_40.mUnk_c30 = 0x60000;
+    lineData = context->mActorDataManage.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    mLine.Reset();
+    mLine.SetData(lineData);
+    mLine.mScale = 0x1000;
+    mLine.mPositionX = 0x80000;
+    mLine.mPositionY = 0x60000;
 }
 
-void CSignMemoInputState::func_v12() {
-    s32 v1;
-    CActor *v2;
-    s32 v3;
-    s32 v4;
+void CSignMemoInputState::UpdateAlphaPulse() {
+    s32 frames;
+    CActor *alphaActor;
+    s32 alpha;
+    s32 newAlpha;
 
-    v1 = mUnk_2c + 1;
-    mUnk_2c = v1;
-    if (v1 % 8 != 0) {
+    frames = mAlphaFrames + 1;
+    mAlphaFrames = frames;
+    if (frames % 8 != 0) {
         return;
     }
-    v2 = mUnk_10.GetActor(0);
-    v3 = v2->mAlpha;
-    if (mUnk_28 == 0) {
-        v4 = v3 + 1;
-        if (v4 > 0xa) {
-            mUnk_28 = 1;
-            v4 = 0xa;
+    alphaActor = mActorManage.GetActor(0);
+    alpha = alphaActor->mAlpha;
+    if (mIsAlphaFalling == FALSE) {
+        newAlpha = alpha + 1;
+        if (newAlpha > 0xa) {
+            mIsAlphaFalling = TRUE;
+            newAlpha = 0xa;
         }
     } else {
-        v4 = v3 - 1;
-        if (v4 < 4) {
-            mUnk_28 = 0;
-            v4 = 4;
+        newAlpha = alpha - 1;
+        if (newAlpha < 4) {
+            mIsAlphaFalling = FALSE;
+            newAlpha = 4;
         }
     }
-    v2->mAlpha = v4;
+    alphaActor->mAlpha = newAlpha;
 }
 
 // Red, green and blue of each colour the line cycles through; the last row is not used.
-static const s32 data_ov030_020d5798[8][3] = {
+static const s32 gSignMemoLineColors[8][3] = {
     {0x1e, 0xe, 0xe},   {0x1f, 0x16, 0x10}, {0x1f, 0x1e, 0xf},  {0x15, 0x1f, 0xe},
     {0x10, 0x1f, 0x1f}, {0x12, 0x19, 0x1f}, {0x16, 0x13, 0x1f}, {0, 0, 0},
 };
 
-void CSignMemoInputState::func_v13(s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void CSignMemoInputState::UpdateLineColor(s32 mode) {
+    s32 whiteCount __attribute__((aligned(4)));
+    s32 whiteStep;
+    s32 whiteLevel;
+    s32 cycleCount;
+    s32 colorIndex;
+    s32 unused6;
+    s32 unused7;
+    s32 fastCount;
+    s32 fastStep;
+    s32 fastLevel;
 
-    switch (a1) {
+    switch (mode) {
         case 0:
-            v1 = mUnk_30 + 1;
-            v2 = v1 % 0x10;
-            mUnk_30 = v2;
-            if (v2 >= 8) {
-                v2 = 7 - (v2 - 8);
+            whiteCount = mColorCycle + 1;
+            whiteStep = whiteCount % 0x10;
+            mColorCycle = whiteStep;
+            if (whiteStep >= 8) {
+                whiteStep = 7 - (whiteStep - 8);
             }
-            v3 = v2 + 0x18;
-            gFieldCaptureLine.mColor = v3 | (v3 << 5) | (v3 << 0xa);
+            whiteLevel = whiteStep + 0x18;
+            gFieldCaptureLine.mColor = whiteLevel | (whiteLevel << 5) | (whiteLevel << 0xa);
             break;
         case 1:
-            v4 = mUnk_30 + 1;
-            v5 = v4 % 7;
-            mUnk_30 = v5;
-            gFieldCaptureLine.mColor = data_ov030_020d5798[v5][0] |
-                                       (((const s32(*)[3]) & data_ov030_020d5798[0][1])[v5][0] << 5) |
-                                       (((const s32(*)[3]) & data_ov030_020d5798[0][2])[v5][0] << 0xa);
+            cycleCount = mColorCycle + 1;
+            colorIndex = cycleCount % 7;
+            mColorCycle = colorIndex;
+            gFieldCaptureLine.mColor = gSignMemoLineColors[colorIndex][0] |
+                                       (((const s32(*)[3]) & gSignMemoLineColors[0][1])[colorIndex][0] << 5) |
+                                       (((const s32(*)[3]) & gSignMemoLineColors[0][2])[colorIndex][0] << 0xa);
             break;
         case 2:
-            v8 = mUnk_30 + 2;
-            v9 = v8 % 0x10;
-            mUnk_30 = v9;
-            if (v9 >= 8) {
-                v9 = 7 - (v9 - 8);
+            fastCount = mColorCycle + 2;
+            fastStep = fastCount % 0x10;
+            mColorCycle = fastStep;
+            if (fastStep >= 8) {
+                fastStep = 7 - (fastStep - 8);
             }
-            v10 = v9 + 0x18;
-            gFieldCaptureLine.mColor = v10 | (v10 << 5) | (v10 << 0xa);
+            fastLevel = fastStep + 0x18;
+            gFieldCaptureLine.mColor = fastLevel | (fastLevel << 5) | (fastLevel << 0xa);
             break;
     }
 }
 
-void CSignMemoInputState::func_v14() {
-    CSignMemoContext *v1;
-    s32 v2;
-    struct PokeParam *v3;
-    CActor *v4;
-    ActorData *v5;
+void CSignMemoInputState::ShowPokemonActor() {
+    CSignMemoContext *context;
+    s32 pokemonId;
+    struct PokeParam *pokeParam;
+    CActor *actor;
+    ActorData *actorData;
 
-    v1 = &data_ov030_020d5e30;
-    v2 = data_ov030_020d5ed0.func_ov030_020d0968(v1->mUnk_9c);
-    if (v2 == 0) {
-        v2 = 0xc1;
+    context = &gSignMemoContextObject;
+    pokemonId = gSignMemoParamTable.GetPokemonId(context->mSignIndex);
+    if (pokemonId == 0) {
+        pokemonId = 0xc1;
     }
-    if (v2 <= 0) {
+    if (pokemonId <= 0) {
         return;
     }
-    v3 = gPokeParamTable.GetEntry(v2);
-    v4 = mUnk_10.GetActor(2);
-    if (!v4) {
+    pokeParam = gPokeParamTable.GetEntry(pokemonId);
+    actor = mActorManage.GetActor(2);
+    if (!actor) {
         return;
     }
-    v5 = v1->mUnk_18.FindOrLoadData(v3->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
-    mUnk_c80 = v5;
-    v4->SetData(mUnk_c80, 0);
-    v4->SetAnim(1, 0);
-    v4->SetPositionXY(0x80000, 0x60000);
-    v4->Enable();
-    v4->mUsesFixedSortKey = 1;
-    v4->mFixedSortKey = 0x100;
+    actorData = context->mActorDataManage.FindOrLoadData(pokeParam->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    mPokemonActorData = actorData;
+    actor->SetData(mPokemonActorData, NULL);
+    actor->SetAnim(1, 0);
+    actor->SetPositionXY(0x80000, 0x60000);
+    actor->Enable();
+    actor->mUsesFixedSortKey = TRUE;
+    actor->mFixedSortKey = 0x100;
 }
 
-void CSignMemoInputState::func_v15() {
-    CActor *v1;
-    Vec2 *v2;
-    s32 v3;
-    s32 v4;
-    CActor *v5;
-    Vec2 sp0;
+void CSignMemoInputState::UpdateOffsetActor() {
+    CActor *baseActor;
+    Vec2 *basePosition;
+    s32 x;
+    s32 y;
+    CActor *offsetActor;
+    Vec2 position;
 
-    v1 = mUnk_10.GetActor(2);
-    v2 = v1->GetPosition();
-    v3 = v2->mX;
-    v4 = v2->mY;
-    sp0.mX = v3;
-    sp0.mY = v4;
-    sp0.mX = v3 + v1->mAnimPlayer.mOffset.mX;
-    sp0.mY = v4 + v1->mAnimPlayer.mOffset.mY;
-    v5 = mUnk_10.GetActor(3);
-    v5->SetPosition(&sp0);
+    baseActor = mActorManage.GetActor(2);
+    basePosition = baseActor->GetPosition();
+    x = basePosition->mX;
+    y = basePosition->mY;
+    position.mX = x;
+    position.mY = y;
+    position.mX = x + baseActor->mAnimPlayer.mOffset.mX;
+    position.mY = y + baseActor->mAnimPlayer.mOffset.mY;
+    offsetActor = mActorManage.GetActor(3);
+    offsetActor->SetPosition(&position);
 }

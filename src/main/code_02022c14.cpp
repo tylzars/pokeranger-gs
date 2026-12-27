@@ -247,11 +247,11 @@ void EnvEffectParamsBase::Init() {
 
 EnvEffectManage gEnvEffectManage;
 
-const struct UnkU16x2 data_02096c58[2] = {{0xf0, 1}, {0, 0}};
-const struct UnkU16x2 data_02096c76[3] = {{0xef, 1}, {0xf1, 1}, {0, 0}};
-const struct UnkU16x2 data_02096c6a[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
-const struct UnkU16x2 data_02096c82[4] = {{0x24, 1}, {0x84, 1}, {0x85, 1}, {0, 0}};
-const struct UnkU16x2 data_02096cac[7] = {{0xef, 1}, {0xf1, 1}, {0xea, 1}, {0xeb, 1}, {0xfb, 1}, {0xfc, 1}, {0, 0}};
+const struct UnkU16x2 gEffectParts06[2] = {{0xf0, 1}, {0, 0}};
+const struct UnkU16x2 gEffectParts07[3] = {{0xef, 1}, {0xf1, 1}, {0, 0}};
+const struct UnkU16x2 gEffectParts04[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
+const struct UnkU16x2 gEffectParts0B[4] = {{0x24, 1}, {0x84, 1}, {0x85, 1}, {0, 0}};
+const struct UnkU16x2 gEffectParts05[7] = {{0xef, 1}, {0xf1, 1}, {0xea, 1}, {0xeb, 1}, {0xfb, 1}, {0xfc, 1}, {0, 0}};
 
 void EnvEffectManage::ReleaseAll() {
     EnvEffectManage *self = this;
@@ -459,19 +459,19 @@ s32 EnvEffectManage::AddEffect(s32 effectId) {
 
     if (effectId == 4) {
         partCount = 2;
-        parts = data_02096c6a;
+        parts = gEffectParts04;
     } else if (effectId == 5) {
         partCount = 6;
-        parts = data_02096cac;
+        parts = gEffectParts05;
     } else if (effectId == 7) {
         partCount = 2;
-        parts = data_02096c76;
+        parts = gEffectParts07;
     } else if (effectId == 6) {
         partCount = 1;
-        parts = data_02096c58;
+        parts = gEffectParts06;
     } else if (effectId == 0xb) {
         partCount = 3;
-        parts = data_02096c82;
+        parts = gEffectParts0B;
     } else {
         if ((u32) (effectId - 0xa2) <= 2) {
             slot = FindEffectSlot(effectId, 0, 0);
@@ -529,7 +529,7 @@ s32 EnvEffectManage::SpawnEffectParts(EnvEffectParams *params) {
     s32 i;
     s32 partIndex;
     s32 lastSlot;
-    const struct Unk0209704c *preset;
+    const struct ParamPrimPreset *preset;
     s32 slot;
     CEnvEffectBase *effect;
 
@@ -568,7 +568,7 @@ s32 EnvEffectManage::SpawnEffectParts(EnvEffectParams *params) {
 
 s32 EnvEffectManage::AddParamPrim(EnvEffectParams *params, s32 returnsIndex) {
     u16 paramIndex = params->mParamIndex;
-    struct Unk020268d4 block __attribute__((aligned(4)));
+    struct ZeroedEnvParticleSetup block __attribute__((aligned(4)));
     s32 *ids;
     s32 i;
 
@@ -645,7 +645,7 @@ BOOL EnvEffectManage::AddEmitterForEffect(EnvEffectParams *params) {
 
 s32 EnvEffectManage::AddMapParamPrim(EnvEffectParams *params) {
     u16 paramIndex = params->mParamIndex;
-    struct Unk020268d4 block __attribute__((aligned(4)));
+    struct ZeroedEnvParticleSetup block __attribute__((aligned(4)));
     s32 *ids;
     s32 i;
 
@@ -699,7 +699,7 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
         if (emitterNumber == 0x5a || emitterNumber == 0x5b || emitterNumber == 0x5c || emitterNumber == 0x5d ||
             emitterNumber == 0x59) {
             u16 id = params->mParamIndex;
-            Unk020268d4 block;
+            ZeroedEnvParticleSetup block;
             block.mParamRecord = &mParamTable->mRecords[id];
             block.mAnimRecord = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
             SetupEffectFiles(&block, 1, 0);
@@ -727,7 +727,7 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
                     emitterSetup.mParamRecords[j] = AddEmitter_inline(paramRecords, paramIndices[j]);
                     emitterSetup.mAnimRecords[j] = &animRecords->mRecords[emitterSetup.mParamRecords[j]->mAnimIndex];
                     emitterSetup.mEmitterRecords[j] = paramIndices;
-                    Unk020268d4 block;
+                    ZeroedEnvParticleSetup block;
                     block.mParamRecord = emitterSetup.mParamRecords[j];
                     block.mAnimRecord = emitterSetup.mAnimRecords[j];
                     SetupEffectFiles(&block, 1, 0);
@@ -748,7 +748,7 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
     return slot;
 }
 
-void CEnvEffectEmitterBase::SetupFromParams(EnvEffectParams *a1, struct Unk020268d4 *a2) {}
+void CEnvEffectEmitterBase::SetupFromParams(EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2) {}
 
 static inline u16 CreateEffect_inline(u32 a) {
     gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
@@ -1975,7 +1975,7 @@ void EnvEffectManage::SetParamPrimRunning(s32 effectId, s32 instanceIndex, s32 r
     }
 }
 
-s32 EnvEffectManage::SetupEffectFiles(struct Unk020268d4 *block, s32 loads, s32 deferred) {
+s32 EnvEffectManage::SetupEffectFiles(struct ZeroedEnvParticleSetup *block, s32 loads, s32 deferred) {
     s32 fileId;
     s32 v4;
     struct EnvEffectParamRecord *record;
@@ -2200,7 +2200,7 @@ void EnvEffectManage::SetupEffectTexture(s32 effectId, s32 deferred) {
     syncManage->SetAsync(0, "EnvEffectManage.cpp", 0xf1d, __FUNCTION__);
     for (row = gEffectTextureRows, i = 0; i < 0x81; row++, i++) {
         if (row->mUnk_00 == effectId) {
-            Unk020268d4 block;
+            ZeroedEnvParticleSetup block;
             u16 j;
             block.mParamRecord = &mParamTable->mRecords[row->mUnk_04];
             block.mAnimRecord = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
@@ -2223,7 +2223,7 @@ void EnvEffectManage::FillEffectSetup(s32 effectId, struct EnvParticleSetup *out
     const struct Unk0209745cA *row __attribute__((aligned(4)));
     s32 i;
     row = gEffectTextureRows;
-    Unk020268d4 block;
+    ZeroedEnvParticleSetup block;
 
     for (i = 0; i < 0x81; row++, i++) {
         if (row->mUnk_00 == effectId) {
@@ -2247,24 +2247,24 @@ void EnvEffectManage::FillEffectSetup(s32 effectId, struct EnvParticleSetup *out
 s32 EnvEffectManage::AddPresetParamPrim(s32 effectId, EnvEffectParams *params, s32 presetNumber, s32 returnsIndex) {
     s32 matchCount = 0;
     s32 result = -1;
-    const Unk0209704c *preset = gParamPrimPresets;
+    const ParamPrimPreset *preset = gParamPrimPresets;
     EnvEffectParams presetParams __attribute__((aligned(4))) = *params;
     s32 i;
 
     for (i = 0; i < 130; preset++, i++) {
-        if (preset->mUnk_00 == effectId) {
+        if (preset->mEffectId == effectId) {
             if (matchCount == presetNumber) {
                 presetParams.mEffectId = effectId;
-                presetParams.mParamIndex = preset->mUnk_02;
-                if (preset->mUnk_04 != 0) {
-                    presetParams.mPolygonId = preset->mUnk_04;
+                presetParams.mParamIndex = preset->mParamIndex;
+                if (preset->mPolygonId != 0) {
+                    presetParams.mPolygonId = preset->mPolygonId;
                 }
-                if (preset->mUnk_06 != 0) {
+                if (preset->mDrawOrder != 0) {
                     presetParams.mSortsByY = FALSE;
-                    presetParams.mDrawOrder = preset->mUnk_06;
+                    presetParams.mDrawOrder = preset->mDrawOrder;
                 }
-                if (preset->mUnk_05 != 0) {
-                    presetParams.mStartDelay = preset->mUnk_05;
+                if (preset->mStartDelay != 0) {
+                    presetParams.mStartDelay = preset->mStartDelay;
                 }
                 result = AddParamPrim(&presetParams, returnsIndex);
                 break;
@@ -2321,7 +2321,7 @@ const struct Unk0209745cA gEffectTextureRows[129] = {
     {116, 0xf9, 1, 50, 1920, {0, 0}}, {119, 0xfc, 1, 50, 1920, {0, 0}}, {122, 0xff, 1, 50, 1920, {0, 0}},
 };
 
-const struct Unk0209704c gParamPrimPresets[130] = {
+const struct ParamPrimPreset gParamPrimPresets[130] = {
     {0x58, 0x18, 0, 0, 0x0},    {0x57, 0x19, 0, 0, 0x0},    {0x5a, 0x18, 0, 0, 0x0},     {0x59, 0x19, 0, 0, 0x0},
     {0x190, 0xdc, 0, 4, 0x0},   {0x192, 0x2, 0, 4, 0x0},    {0x192, 0x4, 0, 2, 0x8},     {0x191, 0xdb, 0, 2, 0x0},
     {0xf, 0x29, 0, 0, 0x0},     {0x10, 0x2a, 0, 0, 0x0},    {0x1e, 0x66, 0, 0, 0x0},     {0xe, 0x1a, 0, 0, 0x0},
@@ -3286,7 +3286,7 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
 
     paramIndex = placement->mParamIndex;
 
-    Unk020268d4 block;
+    ZeroedEnvParticleSetup block;
 
     block.mParamRecord = &mMapParamTable->mRecords[paramIndex];
     block.mAnimRecord = &mMapAnimTable->mRecords[((u8 *) block.mParamRecord)[0x11]];
@@ -3980,7 +3980,7 @@ s32 EnvEffectManage::LoadEffectTextureAsync(s32 effectId) {
     e = gEffectTextureRows;
     for (i = 0; i < 0x81; e++, i++) {
         if (e->mUnk_00 == effectId) {
-            Unk020268d4 f;
+            ZeroedEnvParticleSetup f;
             f.mParamRecord = &mParamTable->mRecords[e->mUnk_04];
             f.mAnimRecord = &mAnimTable->mRecords[f.mParamRecord->mAnimIndex];
             r = SetupEffectFiles(&f, 1, 1);

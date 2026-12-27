@@ -977,17 +977,17 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
         if (params->mUnk_72 == 1) {
             mPlayer->EnableFootSteps(0x1cc, 0x40);
             v16 = mPlayer;
-            v16->mUnk_7b4 = 0;
-            v16->mUnk_7b5 = -0x18;
+            v16->mFootStepEffectX = 0;
+            v16->mFootStepEffectY = -0x18;
         } else {
             mPlayer->EnableFootSteps(0x1cc, 0x18);
             v17 = mPlayer;
-            v17->mUnk_7b4 = 0;
-            v17->mUnk_7b5 = 0;
+            v17->mFootStepEffectX = 0;
+            v17->mFootStepEffectY = 0;
         }
     }
     if (params->mUnk_72 == 1) {
-        mPlayer->mUnk_5e0.Disable();
+        mPlayer->mShadow.Disable();
     } else {
         mPlayer->ShowShadow();
     }
@@ -1037,7 +1037,7 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
                     v28 = mPlayer;
                     v28->SetAnim(0x40000, 0);
                     v29 = mPlayer;
-                    v29->mUnk_7dc = v29->mUnk_7dc | 4;
+                    v29->mFieldFlags = v29->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
                     v30 = gSaveData.mBlock;
                     v31 = gSaveData.mWordOffset;
                     v30->mUnk_00[v31] = v30->mUnk_00[v31] | 0x200;
@@ -1119,8 +1119,8 @@ static inline void LoadMapContents_inline10(struct FieldMapCollision **a) {
 }
 
 static inline void LoadMapContents_inline11(CFieldActor *a, s32 b) {
-    a->mUnk_7c4 = b;
-    a->mUnk_7c8 = b;
+    a->mShadowScaleX = b;
+    a->mShadowScaleY = b;
 }
 
 static inline CFieldTargetObjectManage *LoadMapContents_inline13(CFieldContext *a) {
@@ -1260,7 +1260,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
         CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_OBJECT);
 
         if (l != NULL) {
-            manage->mUnk_14 = params->mUnk_48;
+            manage->mFirstObjectId = params->mUnk_48;
             for (s32 i = 0; i < l->mEntryCount; i++) {
                 struct Unk020400f8B *e = LoadMapContents_inline2(l, i);
                 TargetObjectParam *d = gTargetObjectParamTable.GetEntry(e->mUnk_06);
@@ -1283,8 +1283,8 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
                 p->SetShadowScale(d->mShadowScaleX, d->mShadowScaleY);
                 y1 = d->mShadowY << 12;
                 x1 = d->mShadowX << 12;
-                p->mUnk_7cc.mX = x1;
-                p->mUnk_7cc.mY = y1;
+                p->mShadowOffset.mX = x1;
+                p->mShadowOffset.mY = y1;
                 p->mParamFlags = 0;
                 p->mParamFlags |= d->mFlags;
                 p->InitAreaCollision(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
@@ -1294,15 +1294,15 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
                 p->mUnk_08 = params->mUnk_48 + i;
                 p->mTouchScriptNumber = e->mUnk_0a;
                 if (params->mUnk_72 == 1) {
-                    p->mUnk_5e0.Disable();
+                    p->mShadow.Disable();
                 }
                 if (mHasPlayerSpot == 1 && (d->mFlags & 0x10) != 0) {
                     CActorEffect *t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
                     t->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
-                    p->mUnk_5b0[0] = t;
-                    p->mUnk_5d0[0] = 1;
-                    p->mUnk_5c0[0] = -1;
+                    p->mEffects[0] = t;
+                    p->mEffectKinds[0] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
+                    p->mEffectPointIndices[0] = -1;
                     t->SetColor(0x1f);
                     t->SetPosition(p->GetPosition());
                     t->StartEffect(0, -1, 0);
@@ -1312,7 +1312,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
                     mEffectManage.SetDrawing(t, 0);
                 }
                 if (e->mUnk_06 == 0x94) {
-                    p->mUnk_7dc |= 0x20;
+                    p->mFieldFlags |= FIELD_ACTOR_ALWAYS_DRAWN;
                 }
             }
         }
@@ -1421,10 +1421,10 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
                         t->mAlpha = 0x10;
                         mEffectManage.SetUpdating(t, 0);
                         mEffectManage.SetDrawing(t, 0);
-                        p->mUnk_5b0[0] = t;
+                        p->mEffects[0] = t;
                         if (p->mBehavior == 6) {
-                            p->mUnk_7bc = 0xe000;
-                            p->mUnk_5c0[0] = 1;
+                            p->mEffectAngleOffset = 0xe000;
+                            p->mEffectPointIndices[0] = 1;
                             t->mFixedSortKey = 0x802;
                         } else {
                             t->mFixedSortKey = 0x8000001e;
@@ -1469,7 +1469,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
                 p->mPokeParam = d;
                 p->func_ov002_020f9f84();
                 if (params->mUnk_72 == 1) {
-                    p->mUnk_5e0.Disable();
+                    p->mShadow.Disable();
                 } else {
                     LoadMapContents_inline11(p, (d->mShadowScale << 12) / 64);
                     p->ShowShadow();
@@ -1503,9 +1503,9 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
                             CActorEffect *t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
                             t->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
-                            p->mUnk_5b0[0] = t;
-                            p->mUnk_5d0[0] = 1;
-                            p->mUnk_5c0[0] = 1;
+                            p->mEffects[0] = t;
+                            p->mEffectKinds[0] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
+                            p->mEffectPointIndices[0] = 1;
                             t->SetColor(0x1f);
                             t->StartEffect(f, -1, 0);
                             t->mFixedSortKey = 0x81f;
@@ -1528,9 +1528,9 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
                                 CActorEffect *t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
                                 t->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
-                                p->mUnk_5b0[i1] = t;
-                                p->mUnk_5d0[i1] = 1;
-                                p->mUnk_5c0[i1] = i1 + 1;
+                                p->mEffects[i1] = t;
+                                p->mEffectKinds[i1] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
+                                p->mEffectPointIndices[i1] = i1 + 1;
                                 t->SetColor(0x3ff);
                                 t->StartEffect(f, -1, 0);
                                 t->mFixedSortKey = 0x81f;
@@ -1604,15 +1604,15 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, BOOL isMu
                         case 0x6d:
                         case 0x6e:
                             p->mSortOffsetY = -0x200;
-                            p->mUnk_5e0.Disable();
+                            p->mShadow.Disable();
                         case 0x61:
                         case 0x62:
                         case 0x63:
                         case 0x64:
                         case 0x65:
                         case 0x66:
-                            p->mUnk_7dc |= 0x20;
-                            p->mUnk_5e0.Disable();
+                            p->mFieldFlags |= FIELD_ACTOR_ALWAYS_DRAWN;
+                            p->mShadow.Disable();
                             break;
                     }
                 }
@@ -1651,14 +1651,14 @@ void CFieldTargetObject::Enable() {
     s32 v4;
 
     mEnabled = 1;
-    v2 = mIsAreaShapeEnabled ? mAreaShape.mUnk_18 | FIELD_SHAPE_ENABLED : mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
-    mAreaShape.mUnk_18 = v2;
-    v4 = mIsBlockShapeEnabled ? mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED : mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
-    mBlockShape.mUnk_18 = v4;
+    v2 = mIsAreaShapeEnabled ? mAreaShape.mFlags | FIELD_SHAPE_ENABLED : mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
+    mAreaShape.mFlags = v2;
+    v4 = mIsBlockShapeEnabled ? mBlockShape.mFlags | FIELD_SHAPE_ENABLED : mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
+    mBlockShape.mFlags = v4;
 }
 
 void CFieldNpc::Enable() {
-    mCollisionShape.mUnk_18 |= FIELD_SHAPE_ENABLED;
+    mCollisionShape.mFlags |= FIELD_SHAPE_ENABLED;
     mEnabled = 1;
 }
 
@@ -2111,7 +2111,7 @@ static inline s32 LoadParty_inline(s32 a) {
 
 static inline void LoadParty_inline2(CFieldActor *a, s32 b, PokeParam *c) {
     if (b == 1) {
-        a->mUnk_5e0.Disable();
+        a->mShadow.Disable();
     } else {
         a->func_ov002_020e71a8_inline(LoadParty_inline(c->mShadowScale));
         a->ShowShadow();
@@ -2236,7 +2236,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->mDrawImp.mPolygonId = 3;
             p->mTouchRect.mUnk_00 = 0x7000;
             if (party == 1) {
-                p->mUnk_5e0.Disable();
+                p->mShadow.Disable();
             } else {
                 p->ShowShadow();
             }
@@ -2304,12 +2304,12 @@ s32 CFieldContext::UpdatePartyLoad() {
                 mPartnerPokemon->mDrawImp.mPolygonId = 2;
                 mPartnerPokemon->mIsPartner = 1;
                 if (mPartyLoadParty == 1) {
-                    mPartnerPokemon->mUnk_5e0.Disable();
+                    mPartnerPokemon->mShadow.Disable();
                 } else {
                     s32 c = (a->mShadowScale << 12) / 64;
                     CFieldPokemon *d = mPartnerPokemon;
-                    d->mUnk_7c4 = c;
-                    d->mUnk_7c8 = c;
+                    d->mShadowScaleX = c;
+                    d->mShadowScaleY = c;
                     mPartnerPokemon->ShowShadow();
                 }
                 s32 d = a->mBodyWidth / 2 + 1;
@@ -2359,11 +2359,11 @@ s32 CFieldContext::UpdatePartyLoad() {
                 d->mDrawImp.mPolygonId = 4;
                 GetCompanions(-1)->AddFollower(d);
                 if (mPartyLoadParty == 1) {
-                    d->mUnk_5e0.Disable();
+                    d->mShadow.Disable();
                 } else {
                     s32 e = (b->mShadowScale << 12) / 64;
-                    d->mUnk_7c4 = e;
-                    d->mUnk_7c8 = e;
+                    d->mShadowScaleX = e;
+                    d->mShadowScaleY = e;
                     d->ShowShadow();
                 }
                 mPartyLoadIndex++;
@@ -2493,13 +2493,13 @@ void CFieldTargetObject::Disable() {
 
     mEnabled = 0;
     for (s32 v1 = 0; v1 < 4; v1++) {
-        v2 = mUnk_5b0[v1];
+        v2 = mEffects[v1];
         if (v2) {
             v2->StopEffect(0);
         }
     }
-    mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
-    mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+    mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
+    mBlockShape.mFlags = mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
 }
 
 s32 CFieldContext::GetPlayerCount() {

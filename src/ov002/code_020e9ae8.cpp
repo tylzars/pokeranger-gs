@@ -106,7 +106,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
         ArrangeAround(mFollowTrail.mLeader->GetPosition());
     }
     CFieldCompanionState::Update(frameStep, pokemon);
-    if (pokemon->func_ov002_020e9be0_inline(4)) {
+    if (pokemon->func_ov002_020e9be0_inline(FIELD_ACTOR_ANIM_LOCKED)) {
         return;
     }
     if (mFollowFlags & COMPANION_FLAG_FOLLOWING) {

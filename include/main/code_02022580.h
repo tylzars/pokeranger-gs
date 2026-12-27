@@ -416,7 +416,7 @@ struct ActorEmitter {
 
 struct MapEmitterPlacement;
 struct MapEmitPrimPlacement;
-struct Unk020268d4;
+struct ZeroedEnvParticleSetup;
 class EnvEffectManage {
 public:
     EnvEffectManage();
@@ -490,7 +490,7 @@ public:
     s32 FindFreeSlot();
     void SetEffectAngleZ(s32 a1, s32 a2, s32 a3);
     void AddDrawables();
-    s32 SetupEffectFiles(struct Unk020268d4 *a1, s32 a2, s32 a3);
+    s32 SetupEffectFiles(struct ZeroedEnvParticleSetup *a1, s32 a2, s32 a3);
     void *GetEffectActorData(s32 a1);
     void FreeEffectTexture(s32 a1);
     void ResetSpawnParams();

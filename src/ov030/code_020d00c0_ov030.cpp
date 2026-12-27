@@ -44,101 +44,101 @@ void CSignMemoScene::InitGraphics() {
 
 void CSignMemoScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "SignMemoScene.cpp", 0x85, __FUNCTION__);
-    mUnk_14 = &data_ov030_020d5e30;
-    mUnk_10 = mUnk_14->func_v0(1);
-    mUnk_14->mUnk_50 = 1;
-    func_v15();
+    mContext = &gSignMemoContextObject;
+    mCurrentState = mContext->GetState(SIGN_MEMO_STATE_LIST);
+    mContext->mState = SIGN_MEMO_STATE_LIST;
+    InitContext();
 }
 
-void CSignMemoScene::func_v15() {
+void CSignMemoScene::InitContext() {
     gSoundManager.func_02021c8c();
     gSoundManager.LoadGroup(0x1fc);
     gSoundManager.LoadGroup(0x1fb);
-    mUnk_14->func_ov030_020d05e0();
-    mUnk_14->mUnk_64 = mPrevSceneId;
-    mUnk_14->mUnk_58 |= 8;
-    mUnk_10->func_v0(mUnk_14);
-    mUnk_14->mUnk_54 = 0;
+    mContext->Init();
+    mContext->mPrevSceneId = mPrevSceneId;
+    mContext->mFlags |= SIGN_MEMO_FLAG_CAN_EDIT;
+    mCurrentState->Enter(mContext);
+    mContext->mNextState = SIGN_MEMO_STATE_NONE;
 }
 
 void CSignMemoScene::ReleaseResource() {
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "SignMemoScene.cpp", 0xba, __FUNCTION__);
-    func_ov030_020d0644(mUnk_14);
-    mUnk_14 = 0;
+    TermSignMemoContext(mContext);
+    mContext = NULL;
     NopRandom();
 }
 
 s32 CSignMemoScene::Update() {
-    func_v14(mUnk_14, 0);
+    UpdateContext(mContext, 0);
 }
 
-s32 CSignMemoScene::func_v14(CSignMemoContext *a1, s32 a2) {
-    s32 v1 = -2;
-    CSignMemoState *v3;
-    s32 v2;
+s32 CSignMemoScene::UpdateContext(CSignMemoContext *context, s32 unused) {
+    s32 nextScene = -2;
+    CSignMemoState *state;
+    s32 stateId;
 
-    if (mUnk_10 != 0) {
-        mUnk_10->func_v1(a1, 1);
+    if (mCurrentState != NULL) {
+        mCurrentState->Proc(context, 1);
     }
-    func_ov030_020d06d4(a1, 1, 0);
-    if (mUnk_10 != 0) {
-        mUnk_10->func_v2(a1, 1);
+    NopUpdateSignMemoContext(context, 1, 0);
+    if (mCurrentState != NULL) {
+        mCurrentState->UpdateAfterContext(context, 1);
     }
-    v2 = a1->mUnk_54;
-    if (v2 != 0) {
-        v3 = a1->func_v0(v2);
-        if (v3 != mUnk_10) {
-            if (mUnk_10 != 0) {
-                mUnk_10->func_v5(a1);
+    stateId = context->mNextState;
+    if (stateId != SIGN_MEMO_STATE_NONE) {
+        state = context->GetState(stateId);
+        if (state != mCurrentState) {
+            if (mCurrentState != NULL) {
+                mCurrentState->Leave(context);
             }
-            mUnk_10 = v3;
-            a1->mUnk_50 = v2;
-            if (mUnk_10 != 0) {
-                mUnk_10->func_v0(a1);
+            mCurrentState = state;
+            context->mState = stateId;
+            if (mCurrentState != NULL) {
+                mCurrentState->Enter(context);
             }
         }
-        a1->mUnk_54 = 0;
+        context->mNextState = SIGN_MEMO_STATE_NONE;
     }
-    if (a1->mUnk_60 >= 0) {
-        v1 = a1->mUnk_60;
+    if (context->mNextSceneId >= 0) {
+        nextScene = context->mNextSceneId;
     }
-    return v1;
+    return nextScene;
 }
 
 void CSignMemoScene::Draw() {
-    func_v16();
+    DrawSignMemoGraphics();
 }
 
-void CSignMemoScene::func_v16() {
-    class CRenderer *v1;
+void CSignMemoScene::DrawSignMemoGraphics() {
+    class CRenderer *renderer;
 
-    v1 = &gRenderer;
+    renderer = &gRenderer;
     G3X_Reset();
-    v1->Reset();
-    v1->SetCamera(&mUnk_14->mUnk_04);
-    func_ov030_020d06d8(mUnk_14);
-    if (mUnk_10) {
-        mUnk_10->func_v3();
+    renderer->Reset();
+    renderer->SetCamera(&mContext->mCamera);
+    NopDrawSignMemoContext(mContext);
+    if (mCurrentState) {
+        mCurrentState->Draw();
     }
-    v1->SetupMatrices();
-    v1->Draw();
+    renderer->SetupMatrices();
+    renderer->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CSignMemoScene::UpdateAfterDraw() {
-    mUnk_14->func_ov030_020d06dc();
+    mContext->UpdateAfterDraw();
 }
 
-void CSignMemoScene::UpdateAfterVBlank(s32 a1) {
-    CSignMemoContext *v2;
+void CSignMemoScene::UpdateAfterVBlank(s32 elapsed) {
+    CSignMemoContext *context;
 
-    if (mUnk_10) {
-        mUnk_10->func_v4();
+    if (mCurrentState) {
+        mCurrentState->UpdateAfterVBlank();
     }
-    v2 = mUnk_14;
-    if (v2 == 0) {
+    context = mContext;
+    if (context == NULL) {
         return;
     }
-    v2->func_ov030_020d0790();
+    context->UpdateAfterVBlank();
 }

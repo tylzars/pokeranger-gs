@@ -187,7 +187,7 @@ void CSkyUpperFreeFlight::DrawScreen() {
     }
 }
 
-void CSkyUpperFreeFlight::func_v9() {}
+void CSkyUpperFreeFlight::NopScreen() {}
 
 void CSkyUpperFreeFlight::UpdateAfterVBlank() {}
 

@@ -633,7 +633,7 @@ s32 StopActorSyscall(s32 *args) {
 }
 
 static inline s32 IsActorMovingSyscall_inline(CFieldActor *p) {
-    return p->mUnk_7e0 != 0;
+    return p->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
 s32 IsActorMovingSyscall(s32 *args) {
@@ -872,7 +872,7 @@ s32 ShowActorIconSyscall(struct Vec2 *args) {
 
     actor = FindFieldActor(args->mX, 1);
     if (actor != NULL) {
-        actor->mUnk_1d8.Show(args->mY);
+        actor->mIcon.Show(args->mY);
     }
     return 0;
 }
@@ -882,7 +882,7 @@ s32 HideActorIconSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor != NULL) {
-        actor->mUnk_1d8.Hide();
+        actor->mIcon.Hide();
     }
     return 0;
 }
@@ -961,7 +961,7 @@ s32 StartActorAnimSyscall(struct Vec2 *args) {
     actor = FindFieldActor(args->mX, 1);
     if (actor) {
         actor->SetAnim(args->mY, 0);
-        actor->mUnk_7dc = actor->mUnk_7dc | 4;
+        actor->mFieldFlags = actor->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
     }
     return 0;
 }
@@ -984,7 +984,7 @@ s32 EnableActorAutoAnimSyscall(s32 *args) {
     actor = FindFieldActor(*args, 1);
     if (actor) {
         actor->SetAnim(1, 0);
-        actor->mUnk_7dc = actor->mUnk_7dc & ~4;
+        actor->mFieldFlags = actor->mFieldFlags & ~FIELD_ACTOR_ANIM_LOCKED;
     }
     return 0;
 }
@@ -1165,7 +1165,7 @@ s32 HideActorShadowSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
-        shadow = &actor->mUnk_5e0;
+        shadow = &actor->mShadow;
         shadow->Disable();
     }
     return 0;
@@ -1194,8 +1194,8 @@ s32 SetActorShadowRectSyscall(struct FieldSyscallArgs *args) {
     height = args->mArg4;
     actor = FindFieldActor(args->mArg0, 1);
     if (actor) {
-        actor->mUnk_7cc.mX = offsetX << 0xc;
-        actor->mUnk_7cc.mY = offsetY << 0xc;
+        actor->mShadowOffset.mX = offsetX << 0xc;
+        actor->mShadowOffset.mY = offsetY << 0xc;
         actor->SetShadowScale(width, height);
     }
     return 0;
@@ -1212,10 +1212,10 @@ s32 SetActorPokemonShadowSyscall(struct FieldSyscallArgs *args) {
     if (actor) {
         fxScale = (gPokeParamTable.GetEntry(pokemonId))->mShadowScale << 0xc;
         scale = fxScale / 0x40;
-        actor->mUnk_7c4 = scale;
-        actor->mUnk_7c8 = scale;
-        actor->mUnk_7cc.mX = 0;
-        actor->mUnk_7cc.mY = 0;
+        actor->mShadowScaleX = scale;
+        actor->mShadowScaleY = scale;
+        actor->mShadowOffset.mX = 0;
+        actor->mShadowOffset.mY = 0;
     }
     return 0;
 }
@@ -1288,7 +1288,7 @@ s32 MoveActorOutOfViewSyscall(s32 *args) {
     context = gFieldContext;
     if (actor) {
         center = &context->mCamera.mCenter;
-        actor->func_v22(*center);
+        actor->StartLeavingView(*center);
     }
     return 0;
 }

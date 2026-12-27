@@ -280,7 +280,7 @@ void CCaptureUpperNormalScreen::DrawScreen() {
     mMenuManager.Draw();
 }
 
-void CCaptureUpperNormalScreen::func_v9() {
+void CCaptureUpperNormalScreen::NopScreen() {
     mMenuManager.NopMenuManager();
 }
 

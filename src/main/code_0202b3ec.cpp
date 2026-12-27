@@ -59,53 +59,53 @@ void CEnvEffectEncounter::Reset() {
     mInstanceIndex = 0;
 }
 
-void CEnvEffectEncounter::InitParticle(struct Unk0202b684Z *particle) {
+void CEnvEffectEncounter::InitParticle(struct EncounterParticle *particle) {
     s32 row;
     u32 unused;
     s32 effectId;
     s32 animEffectId;
 
     row = 0;
-    particle->mUnk_08 = row;
-    particle->mUnk_20 = 1;
-    particle->mUnk_28 = row;
-    particle->mUnk_2c = row;
-    particle->mUnk_0c = 0x1f;
-    particle->mUnk_04 = (u16) (data_020c20bc_inline(4) << 1);
+    particle->mState = row;
+    particle->mUnused20 = 1;
+    particle->mOffsetX = row;
+    particle->mOffsetY = row;
+    particle->mAlpha = 0x1f;
+    particle->mDelayTimer = (u16) (data_020c20bc_inline(4) << 1);
     effectId = mEncounterEffectId;
     if (effectId == 0xf2 || (u32) (effectId - 0xf5) <= 1) {
         row = 2;
     }
-    InitScaleAnimFromPreset(&gEncounterScaleAnims[row], &particle->mUnk_88);
-    InitAlphaRamp(&gEncounterAlphaRamps[row], &particle->mUnk_c8);
+    InitScaleAnimFromPreset(&gEncounterScaleAnims[row], &particle->mScaleAnim);
+    InitAlphaRamp(&gEncounterAlphaRamps[row], &particle->mFade);
     animEffectId = mEncounterEffectId;
     if (animEffectId == 0xf7) {
-        particle->mUnk_88.mMaxSpeedY = 0x800;
-        particle->mUnk_88.mMaxSpeed = 0x800;
-        particle->mUnk_88.mValues.mCountLimit = 0xc;
-        particle->mUnk_34 = 4;
-        particle->mUnk_38 = 0x10;
-        particle->mUnk_30 = 0;
-        particle->mUnk_24 = 0x33;
+        particle->mScaleAnim.mMaxSpeedY = 0x800;
+        particle->mScaleAnim.mMaxSpeed = 0x800;
+        particle->mScaleAnim.mValues.mCountLimit = 0xc;
+        particle->mAccelerationYStep = 4;
+        particle->mAccelerationY = 0x10;
+        particle->mVelocityY = 0;
+        particle->mDriftSpeed = 0x33;
         return;
     }
     if (animEffectId == 0xf2 || animEffectId == 0xf6) {
-        particle->mUnk_88.mMaxSpeedY = 0x800;
-        particle->mUnk_88.mMaxSpeed = 0x800;
-        particle->mUnk_88.mValues.mCountLimit = 0xc;
-        particle->mUnk_34 = 2;
-        particle->mUnk_38 = 0x20;
-        particle->mUnk_30 = 0;
-        particle->mUnk_24 = 0x200;
+        particle->mScaleAnim.mMaxSpeedY = 0x800;
+        particle->mScaleAnim.mMaxSpeed = 0x800;
+        particle->mScaleAnim.mValues.mCountLimit = 0xc;
+        particle->mAccelerationYStep = 2;
+        particle->mAccelerationY = 0x20;
+        particle->mVelocityY = 0;
+        particle->mDriftSpeed = 0x200;
         return;
     }
-    particle->mUnk_88.mMaxSpeedY = 0x399;
-    particle->mUnk_88.mMaxSpeed = 0x399;
-    particle->mUnk_88.mValues.mCountLimit = 0xa;
-    particle->mUnk_34 = 0x20;
-    particle->mUnk_38 = 0x80;
-    particle->mUnk_30 = 0;
-    particle->mUnk_24 = 0x800;
+    particle->mScaleAnim.mMaxSpeedY = 0x399;
+    particle->mScaleAnim.mMaxSpeed = 0x399;
+    particle->mScaleAnim.mValues.mCountLimit = 0xa;
+    particle->mAccelerationYStep = 0x20;
+    particle->mAccelerationY = 0x80;
+    particle->mVelocityY = 0;
+    particle->mDriftSpeed = 0x800;
 }
 
 void CEnvEffectEncounter::Setup(void *setupData) {
@@ -114,10 +114,10 @@ void CEnvEffectEncounter::Setup(void *setupData) {
     CTexture *texture;
     struct TexturePalette *palette;
     s32 effectId;
-    struct Unk0202b684Y *group;
+    struct EncounterParticleGroup *group;
     s32 groupIndex;
     s32 particleIndex;
-    struct Unk0202b684Y *unused;
+    struct EncounterParticleGroup *unused;
     struct Vec2 position;
     struct EnvEffectQuad quad;
 
@@ -167,14 +167,14 @@ void CEnvEffectEncounter::Setup(void *setupData) {
         mGroupCount = 8;
         mParticleCount = 3;
     }
-    mGroups = (struct Unk0202b684Y *) AllocMemory(mGroupCount * 0x358, 4);
+    mGroups = (struct EncounterParticleGroup *) AllocMemory(mGroupCount * 0x358, 4);
     group = mGroups;
     for (groupIndex = 0; groupIndex < mGroupCount; group++, groupIndex++) {
-        group->mUnk_00 = 0;
-        group->mUnk_06 = mParticleCount;
-        group->mUnk_02 = groupIndex * 0x4;
+        group->mUnused00 = 0;
+        group->mParticleCount = mParticleCount;
+        group->mDelayTimer = groupIndex * 0x4;
         for (particleIndex = 0; particleIndex < mParticleCount; particleIndex++) {
-            InitParticle(&group->mUnk_08[particleIndex]);
+            InitParticle(&group->mParticles[particleIndex]);
         }
     }
     position.mX = mX * 0x1000;
@@ -200,11 +200,11 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
     s32 timer;
     s32 groupIndex;
     s32 groupOffset;
-    struct Unk0202b684Y *group;
+    struct EncounterParticleGroup *group;
     s32 groupDelay;
     s32 particleIndex;
     s32 particleCount;
-    struct Unk0202b684Z *particle;
+    struct EncounterParticle *particle;
     s32 delay;
     s32 isAnimDone;
     s32 scaleX;
@@ -230,51 +230,51 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
     if (mGroupCount > 0) {
         groupOffset = 0;
         do {
-            group = (struct Unk0202b684Y *) ((u8 *) mGroups + groupOffset);
-            groupDelay = group->mUnk_02;
+            group = (struct EncounterParticleGroup *) ((u8 *) mGroups + groupOffset);
+            groupDelay = group->mDelayTimer;
             if (groupDelay != 0) {
-                group->mUnk_02 = groupDelay - 1;
+                group->mDelayTimer = groupDelay - 1;
             } else {
                 particleIndex = 0;
-                particleCount = group->mUnk_06;
+                particleCount = group->mParticleCount;
                 if (particleCount > 0) {
-                    particle = group->mUnk_08;
+                    particle = group->mParticles;
                     do {
-                        delay = particle->mUnk_04;
+                        delay = particle->mDelayTimer;
                         if (delay != 0) {
-                            particle->mUnk_04 = delay - 1;
+                            particle->mDelayTimer = delay - 1;
                         } else {
-                            isAnimDone = particle->mUnk_88.AdvanceAccelerated();
-                            scaleX = particle->mUnk_88.mValues.mScaleX;
+                            isAnimDone = particle->mScaleAnim.AdvanceAccelerated();
+                            scaleX = particle->mScaleAnim.mValues.mScaleX;
                             effectScaleX = mScaleX;
-                            particle->mUnk_48 = FX_Mul(scaleX, effectScaleX);
-                            scaleY = particle->mUnk_88.mValues.mScaleY;
+                            particle->mScaleX = FX_Mul(scaleX, effectScaleX);
+                            scaleY = particle->mScaleAnim.mValues.mScaleY;
                             effectScaleY = mScaleY;
-                            particle->mUnk_4c = FX_Mul(scaleY, effectScaleY);
-                            state = particle->mUnk_08;
-                            if (state == 0) {
+                            particle->mScaleY = FX_Mul(scaleY, effectScaleY);
+                            state = particle->mState;
+                            if (state == ENCOUNTER_PARTICLE_GROWING) {
                                 if (isAnimDone == 1) {
-                                    particle->mUnk_08 = 1;
+                                    particle->mState = ENCOUNTER_PARTICLE_FADING;
                                 }
-                            } else if (state == 1) {
-                                if (particle->mUnk_c8.Advance(0) == 1) {
-                                    particle->mUnk_0c = 0;
+                            } else if (state == ENCOUNTER_PARTICLE_FADING) {
+                                if (particle->mFade.Advance(0) == 1) {
+                                    particle->mAlpha = 0;
                                 } else {
-                                    particle->mUnk_0c = particle->mUnk_c8.mAlpha;
+                                    particle->mAlpha = particle->mFade.mAlpha;
                                 }
                             }
-                            particle->mUnk_2c = particle->mUnk_2c + particle->mUnk_30;
-                            particle->mUnk_30 = particle->mUnk_30 + particle->mUnk_38;
-                            particle->mUnk_38 = particle->mUnk_38 + particle->mUnk_34;
+                            particle->mOffsetY = particle->mOffsetY + particle->mVelocityY;
+                            particle->mVelocityY = particle->mVelocityY + particle->mAccelerationY;
+                            particle->mAccelerationY = particle->mAccelerationY + particle->mAccelerationYStep;
                             if (mEncounterEffectId != 0xf7) {
-                                sine = FX_SinCosTable_[(particle->mUnk_14 >> 4) * 2];
-                                drift = particle->mUnk_24;
-                                particle->mUnk_28 = particle->mUnk_28 + FX_Mul(sine, drift);
+                                sine = FX_SinCosTable_[(particle->mAngle >> 4) * 2];
+                                drift = particle->mDriftSpeed;
+                                particle->mOffsetX = particle->mOffsetX + FX_Mul(sine, drift);
                             }
                         }
                         particle++;
                         particleIndex++;
-                    } while (particleIndex < group->mUnk_06);
+                    } while (particleIndex < group->mParticleCount);
                 }
             }
             nextGroupIndex = groupIndex + 1;
@@ -292,9 +292,9 @@ typedef s32 (*FN)(...);
 void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
-    struct Unk0202b684Y *v2;
+    struct EncounterParticleGroup *v2;
     s32 v3;
-    struct Unk0202b684Z *v5;
+    struct EncounterParticle *v5;
     s32 v4;
     s32 v7;
     s32 v8;
@@ -310,38 +310,38 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
     if (mQuadListSizes[0] != 0) {
         v2 = mGroups;
         for (v3 = mGroupCount - 1; v3 >= 0; v3--) {
-            if (v2->mUnk_02 != 0) {
+            if (v2->mDelayTimer != 0) {
                 v2++;
             } else {
                 v4 = 0;
-                v5 = v2->mUnk_08;
-                while (v4 < (v7 = v2->mUnk_06)) {
-                    if (v5->mUnk_04 != 0) {
+                v5 = v2->mParticles;
+                while (v4 < (v7 = v2->mParticleCount)) {
+                    if (v5->mDelayTimer != 0) {
                         v5++;
                     } else {
                         v8 = mAlpha;
-                        if (v8 < v5->mUnk_0c) {
-                            v5->mUnk_0c = v8;
+                        if (v8 < v5->mAlpha) {
+                            v5->mAlpha = v8;
                         }
-                        if (v5->mUnk_0c != 0) {
+                        if (v5->mAlpha != 0) {
                             G3_MtxMode(3);
                             G3_Identity();
                             G3_MtxMode(1);
                             mMaterial.mPolygonId = (0x20 - v3);
-                            mMaterial.mAlpha = v5->mUnk_0c;
+                            mMaterial.mAlpha = v5->mAlpha;
                             BuildMaterial(&mMaterial);
                             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                             G3_PushMtx();
                             v9 = mPivotX * 0x1000;
                             v11 = mPivotY * 0x1000;
-                            v10 = v5->mUnk_48;
-                            v12 = v5->mUnk_4c;
-                            v13 = v5->mUnk_1c + (v5->mUnk_2c >> 0xc);
-                            G3_Translate((v5->mUnk_28 >> 0xc) + v5->mUnk_18, v13, v3);
+                            v10 = v5->mScaleX;
+                            v12 = v5->mScaleY;
+                            v13 = v5->mY + (v5->mOffsetY >> 0xc);
+                            G3_Translate((v5->mOffsetX >> 0xc) + v5->mX, v13, v3);
                             G3_Translate(-(FX_Mul(v9, v10) >> 0xc), -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc),
                                          0);
-                            v14 = v5->mUnk_4c;
-                            G3_Scale(v5->mUnk_48, v14, 0x1000);
+                            v14 = v5->mScaleY;
+                            G3_Scale(v5->mScaleX, v14, 0x1000);
                             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                             G3_PopMtx(1);
                             v5++;
@@ -370,7 +370,7 @@ void CEnvEffectEncounter::Start() {
 void CEnvEffectEncounter::Stop() {}
 
 void CEnvEffectEncounter::SetPosition(struct Vec2 *position, s32 unused) {
-    struct Unk0202b684Y *row = mGroups;
+    struct EncounterParticleGroup *row = mGroups;
 
     if (mIsPlaced == FALSE) {
         mX = position->mX >> 0xc;
@@ -378,29 +378,29 @@ void CEnvEffectEncounter::SetPosition(struct Vec2 *position, s32 unused) {
         for (s32 i = 0; i < mGroupCount; i++) {
             for (s32 j = 0; j < mParticleCount; j++) {
                 s32 offsetX;
-                InitParticle(&row->mUnk_08[j]);
+                InitParticle(&row->mParticles[j]);
                 if (mEncounterEffectId == 0xf2) {
-                    row->mUnk_08[j].mUnk_18 = mX + j * 0x10;
+                    row->mParticles[j].mX = mX + j * 0x10;
                     offsetX = (mParticleCount * 0x10 + 0xe) / 2;
-                    row->mUnk_08[j].mUnk_1c = mY - i * 8;
-                    row->mUnk_08[j].mUnk_1c = mY - 0x18 - data_020c20bc_inline(8);
+                    row->mParticles[j].mY = mY - i * 8;
+                    row->mParticles[j].mY = mY - 0x18 - data_020c20bc_inline(8);
                 } else if (mEncounterEffectId == 0xf6 || mEncounterEffectId == 0xf7) {
-                    row->mUnk_08[j].mUnk_18 = mX;
+                    row->mParticles[j].mX = mX;
                     offsetX = mPivotX + (4 - data_020c20bc_inline(8));
-                    row->mUnk_08[j].mUnk_1c = mY - 0x18 - data_020c20bc_inline(8);
+                    row->mParticles[j].mY = mY - 0x18 - data_020c20bc_inline(8);
                 } else {
-                    row->mUnk_08[j].mUnk_18 = mX + j * 0xc;
+                    row->mParticles[j].mX = mX + j * 0xc;
                     s32 rowWidth = mParticleCount * 0xc;
                     offsetX = (rowWidth + mWidth) / 2;
-                    row->mUnk_08[j].mUnk_1c = mY + 0x18 - i * 8 - data_020c20bc_inline(0x10);
+                    row->mParticles[j].mY = mY + 0x18 - i * 8 - data_020c20bc_inline(0x10);
                 }
                 if (mEncounterEffectId == 0xf7) {
                     offsetX = 0;
                 } else {
                     offsetX -= mPivotX;
                 }
-                row->mUnk_08[j].mUnk_18 -= offsetX;
-                row->mUnk_08[j].mUnk_14 = FX_Atan2Idx(row->mUnk_08[j].mUnk_18 - 0x80, row->mUnk_08[j].mUnk_1c - 0x60);
+                row->mParticles[j].mX -= offsetX;
+                row->mParticles[j].mAngle = FX_Atan2Idx(row->mParticles[j].mX - 0x80, row->mParticles[j].mY - 0x60);
             }
             row++;
         }
@@ -410,10 +410,10 @@ void CEnvEffectEncounter::SetPosition(struct Vec2 *position, s32 unused) {
         s32 y = position->mY;
         for (s32 i = 0; i < mGroupCount; i++) {
             for (s32 j = 0; j < mParticleCount; j++) {
-                s32 dx = (x >> 0xc) - row->mUnk_08[j].mUnk_18;
-                s32 dy = (y >> 0xc) - row->mUnk_08[j].mUnk_1c;
-                row->mUnk_08[j].mUnk_18 += dx;
-                row->mUnk_08[j].mUnk_1c += dy;
+                s32 dx = (x >> 0xc) - row->mParticles[j].mX;
+                s32 dy = (y >> 0xc) - row->mParticles[j].mY;
+                row->mParticles[j].mX += dx;
+                row->mParticles[j].mY += dy;
             }
             row++;
         }

@@ -5,7 +5,7 @@
 
 struct EnvEmitterSetup;
 struct AlphaRampPreset;
-struct Unk020268d4;
+struct ZeroedEnvParticleSetup;
 
 class CEnvEffectEmitterMap : public CEnvEffectEmitterBase {
 public:
@@ -14,14 +14,14 @@ public:
     virtual s32 GetEffectId();
     virtual s32 GetInstanceIndex();
     virtual void Setup(struct EnvEmitterSetup *a1);
-    virtual void SetupFromParams(class EnvEffectParams *a1, struct Unk020268d4 *a2);
+    virtual void SetupFromParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
     virtual void Release();
     virtual void Update(s32 a1);
     virtual void UpdateFrame();
     virtual void func_v9();
     virtual void func_v10();
     virtual void SetDrawOrder(s32 a1);
-    void SetupFromMapParams(class EnvEffectParams *a1, struct Unk020268d4 *a2);
+    void SetupFromMapParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
 
     /* cc */ s32 mUnk_cc;
     /* d0 */ s32 mUnk_d0;

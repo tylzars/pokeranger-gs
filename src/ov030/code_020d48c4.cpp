@@ -34,157 +34,157 @@
 #include "registers.h"
 #include "gx_inlines.h"
 
-CSignMemoRegisterState data_ov030_020f3678;
+CSignMemoRegisterState gSignMemoRegisterState;
 
 CSignMemoRegisterState::CSignMemoRegisterState() {}
 
-void CSignMemoRegisterState::func_v0(CSignMemoContext *param_1) {
-    CActor *v2;
+void CSignMemoRegisterState::Enter(CSignMemoContext *context) {
+    CActor *actor;
 
-    CSignMemoInputState::func_v0(param_1);
-    param_1->mUnk_9c = gSaveData.GetSaveValue(0x1d);
-    gSaveData.SetSaveValue(0xf, data_ov030_020d5ed0.func_ov030_020d0a58(param_1->mUnk_9c));
-    v2 = mUnk_10.GetActor(1);
-    v2->Disable();
-    func_ov030_020d4cf4();
+    CSignMemoInputState::Enter(context);
+    context->mSignIndex = gSaveData.GetSaveValue(0x1d);
+    gSaveData.SetSaveValue(0xf, gSignMemoParamTable.GetSignMode(context->mSignIndex));
+    actor = mActorManage.GetActor(1);
+    actor->Disable();
+    LoadBackgrounds();
     GXS_SetVisiblePlane(2);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
     gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
 
-void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
-    class ScreenFaders *v1;
+void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
+    class ScreenFaders *fader;
     s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    CActor *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    CTouchPanel *v11;
-    CPadKey *v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
+    s32 isFading;
+    s32 pointCount;
+    s32 newFlags;
+    s32 isCapturing;
+    CActor *actor;
+    s32 isStillFading;
+    s32 pokemonId;
+    s32 isMessageActive;
+    CTouchPanel *touch;
+    CPadKey *padKey;
+    s32 isPressedA;
+    s32 isFadingOut;
+    s32 prevSceneId;
 
-    v1 = &gScreenFaders;
-    CSignMemoInputState::func_v1((param_1), a2);
-    v2 = mUnk_04;
+    fader = &gScreenFaders;
+    CSignMemoInputState::Proc((context), elapsed);
+    v2 = mState;
     switch (v2) {
-        case 5:
-            v3 = v1->IsFading(0);
-            if (v3 != 0) {
+        case SIGN_MEMO_STEP_SHOW_RESULT:
+            isFading = fader->IsFading(0);
+            if (isFading != 0) {
                 return;
             }
-            gFieldCaptureLine.StorePoints(param_1->mUnk_9c, 0);
-            v4 = gFieldCaptureLine.mPointCount;
-            MIi_CpuCopy32(gFieldCaptureLine.mPoints, mUnk_40.mPoints, v4 << 3);
-            mUnk_40.mPointCount = v4;
-            mUnk_40.func_ov030_020d5088();
+            gFieldCaptureLine.StorePoints(context->mSignIndex, 0);
+            pointCount = gFieldCaptureLine.mPointCount;
+            MIi_CpuCopy32(gFieldCaptureLine.mPoints, mLine.mPoints, pointCount << 3);
+            mLine.mPointCount = pointCount;
+            mLine.RefreshCenterOffset();
             GX_SetVisiblePlane(3);
             GX_ResetBankForSubOBJ();
             GX_SetBankForLCDC(8);
-            v5 = mUnk_08 | 1;
-            mUnk_08 = v5;
-            mUnk_04 = 7;
+            newFlags = mCaptureFlags | 1;
+            mCaptureFlags = newFlags;
+            mState = SIGN_MEMO_STEP_CAPTURE;
             return;
-        case 7:
-            v6 = (mUnk_08 & 1) != 0;
-            if (v6 != 0) {
+        case SIGN_MEMO_STEP_CAPTURE:
+            isCapturing = (mCaptureFlags & 1) != 0;
+            if (isCapturing != 0) {
                 return;
             }
             GX_SetBankForSubOBJ(8);
-            v7 = mUnk_10.GetActor(1);
-            v7->Disable();
-            func_v14();
-            mUnk_0c->DiscardStroke();
+            actor = mActorManage.GetActor(1);
+            actor->Disable();
+            ShowPokemonActor();
+            mSignRecognizer->DiscardStroke();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x10);
-            v1->StartFadeIn(0, 0xf, 2);
-            v1->StartFadeIn(1, 0xf, 2);
-            mUnk_04 = 8;
+            fader->StartFadeIn(0, 0xf, 2);
+            fader->StartFadeIn(1, 0xf, 2);
+            mState = SIGN_MEMO_STEP_RESULT_FADE_IN;
             return;
-        case 8:
-            v8 = v1->IsFading(0);
-            if (v8 != 0) {
+        case SIGN_MEMO_STEP_RESULT_FADE_IN:
+            isStillFading = fader->IsFading(0);
+            if (isStillFading != 0) {
                 return;
             }
-            v9 = data_ov030_020d5ed0.func_ov030_020d0968(param_1->mUnk_9c);
-            if (v9 > 0) {
-                gMessageWindow.SetMessageParam(0, (gPokeParamTable.GetEntry(v9))->mBrowserNumber);
+            pokemonId = gSignMemoParamTable.GetPokemonId(context->mSignIndex);
+            if (pokemonId > 0) {
+                gMessageWindow.SetMessageParam(0, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
                 gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
                 gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
             }
-            mUnk_04 = 9;
+            mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             return;
-        case 9:
-            v10 = gMessageWindow.IsMessageActive();
-            if (v10 != 0) {
+        case SIGN_MEMO_STEP_RESULT_MESSAGE:
+            isMessageActive = gMessageWindow.IsMessageActive();
+            if (isMessageActive != 0) {
                 return;
             }
-            v11 = gTouchInput.GetTouchPanel();
-            v12 = gKeyInput.GetPadKey();
-            if (v11->mPressed == 0 && (v13 = (u16) (v12->mPressed & 1)) == 0) {
+            touch = gTouchInput.GetTouchPanel();
+            padKey = gKeyInput.GetPadKey();
+            if (touch->mPressed == 0 && (isPressedA = (u16) (padKey->mPressed & 1)) == 0) {
                 return;
             }
             gMessageWindow.CloseMessageWindow();
-            (v1)->StartFadeOut(0, 0x1e, 1);
-            (v1)->StartFadeOut(1, 0x1e, 1);
-            mUnk_04 = 6;
+            (fader)->StartFadeOut(0, 0x1e, 1);
+            (fader)->StartFadeOut(1, 0x1e, 1);
+            mState = SIGN_MEMO_STEP_EXIT;
             return;
-        case 6:
-            v14 = v1->IsFading(0);
-            if (v14 != 0) {
+        case SIGN_MEMO_STEP_EXIT:
+            isFadingOut = fader->IsFading(0);
+            if (isFadingOut != 0) {
                 return;
             }
             gSoundManager.StopSeq(0x14);
-            v2 = param_1->mUnk_60;
-            v15 = param_1->mUnk_64;
+            v2 = context->mNextSceneId;
+            prevSceneId = context->mPrevSceneId;
             if (v2 < 0) {
-                param_1->mUnk_60 = v15;
+                context->mNextSceneId = prevSceneId;
             }
             break;
     }
 }
 
-s32 CSignMemoRegisterState::func_v8(CSignMemoContext *a1) {
-    mUnk_0c->GetScore();
-    return mUnk_3c == a1->mUnk_9c;
+BOOL CSignMemoRegisterState::IsAcceptedSign(CSignMemoContext *context) {
+    mSignRecognizer->GetScore();
+    return mSignIndex == context->mSignIndex;
 }
 
-void CSignMemoRegisterState::func_v3() {
-    CSignMemoInputState::func_v3();
+void CSignMemoRegisterState::Draw() {
+    CSignMemoInputState::Draw();
 }
 
-void CSignMemoRegisterState::func_ov030_020d4cf4() {
-    s32 v1;
+void CSignMemoRegisterState::LoadBackgrounds() {
+    s32 bgFileId;
 
-    struct BgFiles b0;
+    struct BgFiles bgFiles;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
-    b0.mBg = 1;
-    b0.LoadFile(&b0.mCharFile, 0x2599, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0x259a, 0);
-    b0.LoadFile(&b0.mScreenFile, 0x259b, 0);
+    bgFiles.mBg = 1;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0x2599, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x259a, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x259b, NULL);
     DC_StoreAll();
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x84;
-    b0.mBg = 5;
-    v1 = data_ov030_020d5ed0.func_ov030_020d0a00((*&data_ov030_020d5e30).mUnk_9c);
-    if (v1 > 0) {
-        b0.LoadFile(&b0.mCharFile, v1, 0);
-        b0.LoadFile(&b0.mPaletteFile, v1 + 1, 0);
-        b0.LoadFile(&b0.mScreenFile, v1 + 2, 0);
+    bgFiles.mBg = 5;
+    bgFileId = gSignMemoParamTable.GetBgFileId((*&gSignMemoContextObject).mSignIndex);
+    if (bgFileId > 0) {
+        bgFiles.LoadFile(&bgFiles.mCharFile, bgFileId, NULL);
+        bgFiles.LoadFile(&bgFiles.mPaletteFile, bgFileId + 1, NULL);
+        bgFiles.LoadFile(&bgFiles.mScreenFile, bgFileId + 2, NULL);
         DC_StoreAll();
-        b0.UploadChars(0, 0, 0);
-        b0.UploadScreenMap(0, 0, 0);
-        b0.UploadPalette(0, 0, 0);
+        bgFiles.UploadChars(0, 0, 0);
+        bgFiles.UploadScreenMap(0, 0, 0);
+        bgFiles.UploadPalette(0, 0, 0);
     }
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
 }

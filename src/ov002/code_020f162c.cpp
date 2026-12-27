@@ -20,12 +20,12 @@
 #include "ov002/code_020f22d8.h"
 
 inline BOOL CFieldTargetObject::IsInArea(Vec2 *point) {
-    s32 left = mBlockShape.mUnk_08.mUnk_00;
+    s32 left = mBlockShape.mRect.mUnk_00;
     s32 pointX = point->mX;
-    if (pointX >= left && pointX < left + mBlockShape.mUnk_08.mUnk_08) {
-        s32 top = mBlockShape.mUnk_08.mUnk_04;
+    if (pointX >= left && pointX < left + mBlockShape.mRect.mUnk_08) {
+        s32 top = mBlockShape.mRect.mUnk_04;
         s32 pointY = point->mY;
-        if (pointY >= top && pointY < top + mBlockShape.mUnk_08.mUnk_0c) {
+        if (pointY >= top && pointY < top + mBlockShape.mRect.mUnk_0c) {
             return TRUE;
         }
     }
@@ -50,7 +50,7 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
     player = fieldContext->GetPlayer(-1);
     if (player->mRideKind != 0 || player->mIsDashing == FALSE) {
         playerPosition = player->GetPosition();
-        areaLeft = mBlockShape.mUnk_08.mUnk_00;
+        areaLeft = mBlockShape.mRect.mUnk_00;
         playerX = playerPosition->mX;
         isInArea = IsInArea(playerPosition);
         if (isInArea != FALSE) {

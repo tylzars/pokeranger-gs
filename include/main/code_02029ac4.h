@@ -158,8 +158,8 @@ struct EnvEffectMaterial;
 class CTexture;
 struct StormParticle;
 struct StormParticleGroup;
-struct Unk0202b684Z;
-struct Unk0202b684Y;
+struct EncounterParticle;
+struct EncounterParticleGroup;
 struct AlphaRamp;
 
 struct FlyBoostAngleOffsets {
@@ -240,7 +240,7 @@ public:
 // Groups of textured quads that drift, scale and fade out
 class CEnvEffectEncounter : public CEnvEffectBase {
 public:
-    void InitParticle(struct Unk0202b684Z *a1);
+    void InitParticle(struct EncounterParticle *a1);
     CEnvEffectEncounter();
     virtual ~CEnvEffectEncounter();
     virtual void func_v3(IDrawableListener *a1);
@@ -263,5 +263,5 @@ public:
     /* 0f9 */ u8 pad_f9[0x3];
     /* 0fc */ s32 mScaleX;
     /* 100 */ s32 mScaleY;
-    /* 104 */ struct Unk0202b684Y *mGroups;
+    /* 104 */ struct EncounterParticleGroup *mGroups;
 };

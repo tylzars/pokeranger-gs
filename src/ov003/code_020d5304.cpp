@@ -256,7 +256,7 @@ void CCaptureUpper::Draw() {
 
 void CCaptureUpper::func_v7() {
     if (mSwitchState != CAPTURE_UPPER_SWITCH_LOAD && mScreen) {
-        mScreen->func_v9();
+        mScreen->NopScreen();
     }
 }
 
@@ -319,7 +319,7 @@ void CCaptureUpper::UpdateScreenSwitch() {
             screenKind = mNextScreenKind;
             if (mScreenKind == screenKind) {
                 sameScreen = mScreen;
-                if (sameScreen->mUnk_04 != 0) {
+                if (sameScreen->mCanReload != FALSE) {
                     sameScreen->StartReload();
                     mNextScreenKind = CAPTURE_UPPER_SCREEN_NONE;
                     mSwitchState = CAPTURE_UPPER_SWITCH_LOAD;

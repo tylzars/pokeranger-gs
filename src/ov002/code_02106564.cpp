@@ -194,7 +194,7 @@ void CFieldUpper::func_v7() {
     if (mSwitchState == FIELD_UPPER_SWITCH_LOAD || !((screen = mScreen))) {
         return;
     }
-    screen->func_v9();
+    screen->NopScreen();
 }
 
 void CFieldUpper::UpdateAfterVBlank() {
@@ -289,7 +289,7 @@ BOOL CFieldUpper::LoadNextScreen(BOOL isBlocking) {
     loadManage = (*&gBinaryFileLoadManage);
     if (mScreenKind == screenKind) {
         sameScreen = mScreen;
-        if (sameScreen->mUnk_04 != 0) {
+        if (sameScreen->mCanReload != FALSE) {
             sameScreen->InitDisplay();
             reloadScreen = mScreen;
             reloadScreen->StartReload();

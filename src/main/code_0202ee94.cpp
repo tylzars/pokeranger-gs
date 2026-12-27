@@ -57,7 +57,7 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *a1) {
     mTimer = 0x3c;
     mIsActive = TRUE;
     mIsDone = FALSE;
-    mUnk_b8 = 0;
+    mUnusedB8 = 0;
     mElapsedFrames = 0;
     v1 = a1->mColor;
     if (v1 == 0) {

@@ -90,8 +90,8 @@ CFieldNpc::CFieldNpc() {
     mTouchable.mUnk_04 = this;
     mTouchable.mUnk_0c = 0x6000;
     mScriptRunner.Init(mScriptStack, 0x20);
-    mUnk_7dc |= 0x80;
-    mCollisionShape.mUnk_04 = this;
+    mFieldFlags |= FIELD_ACTOR_CAN_BE_SHADED;
+    mCollisionShape.mListener = this;
 }
 
 void CFieldNpc::Reset() {
@@ -103,20 +103,20 @@ void CFieldNpc::Reset() {
     mUnk_7f4.mY = 0;
     mTouchRadius = 0x8000;
     mTouchable.mUnk_0c = 0x6000;
-    mUnk_7dc |= 0x80;
-    mCollisionShape.mUnk_04 = this;
+    mFieldFlags |= FIELD_ACTOR_CAN_BE_SHADED;
+    mCollisionShape.mListener = this;
 }
 
 void CFieldActor::AddCollisionShape() {
     CFieldNpc *npc;
 
     npc = (CFieldNpc *) this;
-    npc->mCollisionShape.mUnk_04 = this;
-    npc->mCollisionShape.mUnk_08.mUnk_00 = -0x8000;
-    npc->mCollisionShape.mUnk_08.mUnk_04 = -0x8000;
-    npc->mCollisionShape.mUnk_08.mUnk_08 = 0x10000;
-    npc->mCollisionShape.mUnk_08.mUnk_0c = 0x10000;
-    npc->mCollisionShape.mUnk_1c = 1;
+    npc->mCollisionShape.mListener = this;
+    npc->mCollisionShape.mRect.mUnk_00 = -0x8000;
+    npc->mCollisionShape.mRect.mUnk_04 = -0x8000;
+    npc->mCollisionShape.mRect.mUnk_08 = 0x10000;
+    npc->mCollisionShape.mRect.mUnk_0c = 0x10000;
+    npc->mCollisionShape.mIsCapsule = 1;
     gNpcCollisions.AddShape(&npc->mCollisionShape);
 }
 
@@ -126,11 +126,11 @@ void CFieldNpc::Update(s32 elapsedFrames) {
 
     CFieldActor::Update(elapsedFrames);
     positionY = GetPosition()->mY;
-    mCollisionShape.mUnk_08.mUnk_00 = GetPosition()->mX - 0x8000;
-    mCollisionShape.mUnk_08.mUnk_04 = positionY - 0x8000;
-    mCollisionShape.mUnk_08.mUnk_08 = 0x10000;
-    mCollisionShape.mUnk_08.mUnk_0c = 0x10000;
-    mCollisionShape.mUnk_1c = 0x1;
+    mCollisionShape.mRect.mUnk_00 = GetPosition()->mX - 0x8000;
+    mCollisionShape.mRect.mUnk_04 = positionY - 0x8000;
+    mCollisionShape.mRect.mUnk_08 = 0x10000;
+    mCollisionShape.mRect.mUnk_0c = 0x10000;
+    mCollisionShape.mIsCapsule = 0x1;
     context = gFieldContext;
     if (context->mStateId != 1) {
         return;

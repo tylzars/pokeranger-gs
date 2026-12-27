@@ -222,7 +222,7 @@ void CCaptureUpperResultScreen::DrawScreen() {
     mMenuManager.Draw();
 }
 
-void CCaptureUpperResultScreen::func_v9() {
+void CCaptureUpperResultScreen::NopScreen() {
     mMenuManager.NopMenuManager();
 }
 

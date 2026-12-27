@@ -177,7 +177,7 @@ s32 GetPokemonAfterTimerSyscall(CFieldWildPokemon **args) {
 }
 
 BOOL IsPokemonMoveBlockedSyscall(CFieldPokemon **args) {
-    return ((*args)->mUnk_7dc & 0x10) != 0;
+    return ((*args)->mFieldFlags & FIELD_ACTOR_BLOCKED) != 0;
 }
 
 s32 GetPokemonBehaviorSyscall(CFieldWildPokemon **args) {
@@ -254,8 +254,9 @@ s32 SetPokemonMapCollisionSyscall(struct PokemonCollisionSyscallArgs *args) {
     s32 flags;
 
     pokemon = args->mPokemon;
-    flags = args->mIsEnabled != FALSE ? pokemon->mUnk_7dc | 2 : pokemon->mUnk_7dc & ~2;
-    pokemon->mUnk_7dc = flags;
+    flags = args->mIsEnabled != FALSE ? pokemon->mFieldFlags | FIELD_ACTOR_MAP_COLLISION
+                                      : pokemon->mFieldFlags & ~FIELD_ACTOR_MAP_COLLISION;
+    pokemon->mFieldFlags = flags;
     return 0;
 }
 
@@ -352,7 +353,7 @@ s32 SetPokemonShownMoveStateSyscall(struct PokemonMoveStateSyscallArgs *args) {
 }
 
 s32 ShowPokemonIconKindSyscall(struct ActorIconSyscallArgs *args) {
-    args->mActor->mUnk_1d8.Show(args->mKind);
+    args->mActor->mIcon.Show(args->mKind);
     return 0;
 }
 

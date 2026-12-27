@@ -40,9 +40,9 @@ void CEnvEffectEmitterMap::Setup(struct EnvEmitterSetup *setup) {
     mUnk_e0 = 0;
 }
 
-void CEnvEffectEmitterMap::SetupFromParams(EnvEffectParams *a1, struct Unk020268d4 *a2) {}
+void CEnvEffectEmitterMap::SetupFromParams(EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2) {}
 
-void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Unk020268d4 *files) {
+void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct ZeroedEnvParticleSetup *files) {
     s32 v1 __attribute__((aligned(4)));
     struct EnvEmitterRecord *record;
     s32 spread;
@@ -56,8 +56,8 @@ void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Un
     record = &mOwnEmitterRecord;
     mParamRecords[0] = files->mParamRecord;
     mAnimRecords[0] = files->mAnimRecord;
-    mUnk_60 = params->mPosition.mX;
-    mUnk_64 = params->mPosition.mY;
+    mStartPositionX = params->mPosition.mX;
+    mStartPositionY = params->mPosition.mY;
     mEndPosition.mX = params->mEndPosition.mX;
     mEndPosition.mY = params->mEndPosition.mY;
     mRecordCount = 1;
@@ -66,8 +66,8 @@ void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Un
     mScaleY = params->mScaleY;
     mSortsByY = params->mSortsByY;
     mDrawOrder = params->mDrawOrder;
-    mPositionX = mUnk_60;
-    mPositionY = mUnk_64;
+    mPositionX = mStartPositionX;
+    mPositionY = mStartPositionY;
     mAngle = params->mAngle;
     mTimer = v1;
     mHasDuration = v1;
@@ -89,7 +89,7 @@ void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Un
     if (halfSpread != 0) {
         mUnk_dc -= MATH_Rand16_i(&gRandContext, halfSpread);
     }
-    mUnk_b8 = 0;
+    mUnusedB8 = 0;
     mElapsedFrames = 0;
     mUnk_cc = 1;
     mUnk_d4 = FALSE;

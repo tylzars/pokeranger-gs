@@ -125,7 +125,7 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
     player = context->GetPlayer(-1);
     platePosition = GetPosition();
     playerPosition = player->GetPosition();
-    plateWidth = mAreaShape.mUnk_08.mUnk_08;
+    plateWidth = mAreaShape.mRect.mUnk_08;
     diffX = playerPosition->mX - platePosition->mX;
     diffY = playerPosition->mY - platePosition->mY;
     reach = player->mCollisionRadius + plateWidth / 2;
@@ -150,8 +150,8 @@ void CFieldTargetObjectFlyingPlate::SetPlacementData(s32 kind, s32 range, s32 sp
     position = GetPosition();
     mStartX = position->mX;
     mStartY = position->mY;
-    mUnk_7c4 = 0x333;
-    mUnk_7c8 = 0x333;
+    mShadowScaleX = 0x333;
+    mShadowScaleY = 0x333;
 }
 
 void CFieldTargetObjectFlyingPlate::JumpToOn() {

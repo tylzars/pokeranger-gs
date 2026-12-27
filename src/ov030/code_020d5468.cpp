@@ -33,20 +33,20 @@ CSignRegisterScene::~CSignRegisterScene() {}
 
 void CSignRegisterScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "SignRegisterScene.cpp", 0x2f, __FUNCTION__);
-    mUnk_14 = &data_ov030_020d5e30;
-    mUnk_10 = (CSignMemoState *) mUnk_14->func_v0(4);
-    mUnk_14->mUnk_50 = 4;
-    func_v15();
+    mContext = &gSignMemoContextObject;
+    mCurrentState = (CSignMemoState *) mContext->GetState(SIGN_MEMO_STATE_REGISTER);
+    mContext->mState = SIGN_MEMO_STATE_REGISTER;
+    InitContext();
 }
 
-void CSignRegisterScene::func_v15() {
+void CSignRegisterScene::InitContext() {
     gSoundManager.func_02021c8c();
     gSoundManager.LoadGroup(0x1fc);
     gSoundManager.LoadGroup(0x1fb);
     gSoundManager.LoadSeqGroupTwin(0x2f);
     gSoundManager.StartSeq(0x2e, 0);
-    mUnk_14->func_ov030_020d05e0();
-    mUnk_14->mUnk_64 = mPrevSceneId;
-    mUnk_10->func_v0(mUnk_14);
-    mUnk_14->mUnk_54 = 0;
+    mContext->Init();
+    mContext->mPrevSceneId = mPrevSceneId;
+    mCurrentState->Enter(mContext);
+    mContext->mNextState = SIGN_MEMO_STATE_NONE;
 }

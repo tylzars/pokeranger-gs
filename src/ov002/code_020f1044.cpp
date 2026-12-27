@@ -39,8 +39,8 @@ void CFieldTargetObjectStayRock::UpdateLocally(CFieldContext *context, CCommuDat
     playerCircle.mUnk_00 = playerPosition->mX;
     playerCircle.mUnk_04 = playerPosition->mY;
     playerCircle.mUnk_08 = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
-    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mUnk_08, NULL, NULL)
-                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mUnk_08, NULL, NULL)) == 0) {
+    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
+                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xb);
@@ -54,14 +54,14 @@ s32 CFieldTargetObjectStayRock::SetState(s32 newState, s32 seqArcIndex) {
     switch (mState) {
         case 0:
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 |= FIELD_SHAPE_ENABLED;
+                mBlockShape.mFlags |= FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = TRUE;
             return changed;
         case 1:
         case 2:
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
+                mBlockShape.mFlags &= ~FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = FALSE;
             return changed;
@@ -93,8 +93,8 @@ void CFieldTargetObjectStayRockForAction::UpdateLocally(CFieldContext *context, 
     playerCircle.mUnk_00 = playerPosition->mX;
     playerCircle.mUnk_04 = playerPosition->mY;
     playerCircle.mUnk_08 = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
-    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mUnk_08, NULL, NULL)
-                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mUnk_08, NULL, NULL)) == 0) {
+    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
+                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xc);
@@ -121,14 +121,14 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
     playerCircle.mUnk_00 = playerPosition->mX;
     playerCircle.mUnk_04 = playerPosition->mY;
     playerCircle.mUnk_08 = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
-    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mUnk_08, NULL, NULL)
-                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mUnk_08, NULL, NULL)) == 0) {
+    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
+                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xc);
     pushedPosition = player->GetPosition();
     Vec2 offset = *pushedPosition;
-    offset.mX -= ((mBlockShape.mUnk_08.mUnk_00 + (mBlockShape.mUnk_08.mUnk_08 >> 1)));
-    offset.mY -= ((mBlockShape.mUnk_08.mUnk_04 + (mBlockShape.mUnk_08.mUnk_0c >> 1)));
+    offset.mX -= ((mBlockShape.mRect.mUnk_00 + (mBlockShape.mRect.mUnk_08 >> 1)));
+    offset.mY -= ((mBlockShape.mRect.mUnk_04 + (mBlockShape.mRect.mUnk_0c >> 1)));
     player->KnockBack(offset.mX, offset.mY, 0x14, mPlacementValue1, 0x1e, 0x10);
 }

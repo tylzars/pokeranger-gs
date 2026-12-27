@@ -84,11 +84,11 @@
 #include "main/code_02008470.h"
 #include "main/scene_ids.h"
 
-CSignMemoListState data_ov030_020d5eec;
+CSignMemoListState gSignMemoListState;
 
 CSignMemoListState::CSignMemoListState() {}
 
-Unkov030_020d0f5c::Unkov030_020d0f5c() {}
+SignMemoListSprite::SignMemoListSprite() {}
 
 static inline u8 *CSignMemoListState_func_v0_inline4(SaveBlock *a, s32 b) {
     return &a->mDrawnLineLengths[b];
@@ -99,8 +99,8 @@ static inline BOOL CSignMemoListState_func_v0_inline5(SaveData &a, s32 b) {
 }
 
 static inline void CSignMemoListState_func_v0_inline(CSignMemoWindow *a, s32 b) {
-    a->mUnk_ccc = (b & 3) * 0x30000 + 0x18000;
-    a->mUnk_cd0 = (b >> 2) * 0x38000 + 0x28000;
+    a->mListX = (b & 3) * 0x30000 + 0x18000;
+    a->mListY = (b >> 2) * 0x38000 + 0x28000;
 }
 
 static inline void CSignMemoListState_func_v0_inline3(Mover *a, s32 b, s32 c, s32 d) {
@@ -111,14 +111,14 @@ static inline void CSignMemoListState_func_v0_inline3(Mover *a, s32 b, s32 c, s3
     a->mMoveFrameCount = 0;
 }
 
-static inline BOOL CSignMemoListState_func_v0_inline2(CSignMemoContext *a) {
-    return (a->mUnk_58 & 8) != 0;
+static inline BOOL CSignMemoListState_func_v0_inline2(CSignMemoContext *context) {
+    return (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
 }
 
-void CSignMemoListState::func_v0(CSignMemoContext *a1) {
-    struct ActorData *v1;
-    s32 v2;
-    s32 v3;
+void CSignMemoListState::Enter(CSignMemoContext *context) {
+    struct ActorData *lineData;
+    s32 paletteNo;
+    s32 iconCharOffset;
 
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -129,213 +129,213 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     GX_SetVisiblePlane(0x3);
-    data_ov030_020d5e20->func_ov030_020d08a8(0x100010c);
-    mUnk_08 = 0;
-    mUnk_1b1f0 = a1->mUnk_94;
-    mUnk_1b1fc = a1->mUnk_98;
-    mUnk_1b1f4 = mUnk_1b1f0 & 3;
-    mUnk_1b1f8 = (mUnk_1b1f0 - (mUnk_1b1fc << 2)) >> 2;
-    mUnk_1b204 = -1;
-    CSignMemoListState_func_v0_inline3(&mUnk_1b1ac, MOVER_KIND_NONE, 0, mUnk_1b1fc * -0x38000);
-    a1->mUnk_58 |= 4;
-    v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
-    mUnk_1b1ec = 0;
-    v2 = 3;
-    v3 = 0x2000;
+    gCurrentSignMemoContext->LoadMessageFile(0x100010c);
+    mUnused08 = 0;
+    mSelectedIndex = context->mSelectedIndex;
+    mScroll = context->mScroll;
+    mSelectedColumn = mSelectedIndex & 3;
+    mSelectedRow = (mSelectedIndex - (mScroll << 2)) >> 2;
+    mTouchedRectIndex = -1;
+    CSignMemoListState_func_v0_inline3(&mScrollMover, MOVER_KIND_NONE, 0, mScroll * -0x38000);
+    context->mFlags |= SIGN_MEMO_FLAG_DUAL_CAPTURE;
+    lineData = context->mActorDataManage.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    mSignCount = 0;
+    paletteNo = 3;
+    iconCharOffset = 0x2000;
     for (s32 i = 0; i < 31; i++) {
-        if (CSignMemoListState_func_v0_inline5(gSaveData, i) == TRUE &&
-            data_ov030_020d5ed0.func_ov030_020d0968(i) >= 0) {
-            mUnk_c50[mUnk_1b1ec].func_ov030_020d51a8();
-            mUnk_c50[mUnk_1b1ec].SetData(v1);
-            mUnk_c50[mUnk_1b1ec].mUnk_c28 = 0x2aa;
-            CSignMemoListState_func_v0_inline(&mUnk_c50[mUnk_1b1ec], mUnk_1b1ec);
-            SaveBlock *v4 = gSaveData.GetSaveValue_inline();
-            mUnk_c50[mUnk_1b1ec].func_ov030_020d5038(v4->mDrawnLinePoints[i], v4->mDrawnLineLengths[i]);
-            mUnk_c50[mUnk_1b1ec].func_ov030_020d5088();
-            mUnk_c50[mUnk_1b1ec].mUnk_cc8 = v2;
-            mUnk_c50[mUnk_1b1ec].func_ov030_020d5294(v3, v2, i);
-            mUnk_c50[mUnk_1b1ec].mPaletteNo = 8;
-            v3 += 0xc0;
-            v2++;
-            if (v2 >= 0xf) {
-                v2 = 3;
+        if (CSignMemoListState_func_v0_inline5(gSaveData, i) == TRUE && gSignMemoParamTable.GetPokemonId(i) >= 0) {
+            mWindows[mSignCount].ResetWrapper();
+            mWindows[mSignCount].SetData(lineData);
+            mWindows[mSignCount].mScale = 0x2aa;
+            CSignMemoListState_func_v0_inline(&mWindows[mSignCount], mSignCount);
+            SaveBlock *saveBlock = gSaveData.GetSaveValue_inline();
+            mWindows[mSignCount].UnpackPoints(saveBlock->mDrawnLinePoints[i], saveBlock->mDrawnLineLengths[i]);
+            mWindows[mSignCount].RefreshCenterOffset();
+            mWindows[mSignCount].mIconPaletteNo = paletteNo;
+            mWindows[mSignCount].LoadIcon(iconCharOffset, paletteNo, i);
+            mWindows[mSignCount].mPaletteNo = 8;
+            iconCharOffset += 0xc0;
+            paletteNo++;
+            if (paletteNo >= 0xf) {
+                paletteNo = 3;
             }
-            mUnk_1b1ec++;
+            mSignCount++;
         }
     }
-    if (CSignMemoListState_func_v0_inline2(a1) == TRUE) {
-        mUnk_1b200 = mUnk_1b1ec - 4;
+    if (CSignMemoListState_func_v0_inline2(context) == TRUE) {
+        mScrollMax = mSignCount - 4;
     } else {
-        mUnk_1b200 = mUnk_1b1ec - 5;
+        mScrollMax = mSignCount - 5;
     }
-    if (mUnk_1b200 > 0) {
-        mUnk_1b200 >>= 2;
+    if (mScrollMax > 0) {
+        mScrollMax >>= 2;
     } else {
-        mUnk_1b200 = 0;
+        mScrollMax = 0;
     }
-    func_ov030_020d1564();
-    func_ov030_020d1864();
-    func_ov030_020d1ad0();
-    func_ov030_020d1ecc(mUnk_1b1fc << 2);
-    mUnk_10.func_ov030_020d4fa0();
-    mUnk_10.SetData(v1);
-    mUnk_10.mUnk_c28 = 0x1000;
-    if (gSaveData.GetSaveValue_inline()->mDrawnLineLengths[mUnk_c50[mUnk_1b1f0].mUnk_c3c] != 0) {
-        func_ov030_020d21e8();
+    LoadBackgrounds();
+    InitTexts();
+    InitSprites();
+    QueueIconPalettes(mScroll << 2);
+    mPreviewLine.Reset();
+    mPreviewLine.SetData(lineData);
+    mPreviewLine.mScale = 0x1000;
+    if (gSaveData.GetSaveValue_inline()->mDrawnLineLengths[mWindows[mSelectedIndex].mSignIndex] != 0) {
+        SetupPreviewLine();
     }
-    func_ov030_020d1f18(mUnk_1b1f0);
-    mUnk_04 = 0;
+    PrintSelectedTexts(mSelectedIndex);
+    mState = SIGN_MEMO_LIST_STEP_START;
 }
 
-void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
-    ScreenFaders *v1 = &gScreenFaders;
-    s32 v3;
-    u32 v4;
+void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
+    ScreenFaders *fader = &gScreenFaders;
+    s32 input;
+    u32 i;
 
-    switch (mUnk_04) {
-        case 0:
-            v1->StartFadeIn(0, 0x1e, 1);
-            v1->StartFadeIn(1, 0x1e, 1);
-            mUnk_04 = 1;
+    switch (mState) {
+        case SIGN_MEMO_LIST_STEP_START:
+            fader->StartFadeIn(0, 0x1e, 1);
+            fader->StartFadeIn(1, 0x1e, 1);
+            mState = SIGN_MEMO_LIST_STEP_FADE_IN;
             break;
-        case 1:
-            if (v1->IsFading(0) == 0) {
-                mUnk_0c = 0;
-                mUnk_04 = 2;
+        case SIGN_MEMO_LIST_STEP_FADE_IN:
+            if (fader->IsFading(0) == 0) {
+                mUnused0C = 0;
+                mState = SIGN_MEMO_LIST_STEP_INPUT;
             }
             break;
-        case 2:
-            v3 = func_ov030_020d226c(a1);
-            if (v3 < 0) {
-                mUnk_1adb0[3].mUnk_04.SetAnimation(1, 0x1000, 0);
+        case SIGN_MEMO_LIST_STEP_INPUT:
+            input = UpdateInput(context);
+            if (input < 0) {
+                mSprites[3].mCell.SetAnimation(1, 0x1000, 0);
                 gSoundManager.StartSeqArc(0xe7);
-                s32 v5 = (a1->mUnk_58 & 8) != 0;
-                if (v5 == 1) {
-                    v1->StartFadeOut(0, 0x1e, 1);
-                    v1->StartFadeOut(1, 0x1e, 1);
+                s32 canEdit = (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+                if (canEdit == 1) {
+                    fader->StartFadeOut(0, 0x1e, 1);
+                    fader->StartFadeOut(1, 0x1e, 1);
                 } else {
-                    v1->StartFadeOut(0, 0x1e, 2);
-                    v1->StartFadeOut(1, 0x1e, 2);
+                    fader->StartFadeOut(0, 0x1e, 2);
+                    fader->StartFadeOut(1, 0x1e, 2);
                 }
-                mUnk_04 = 4;
-            } else if (v3 > 0) {
+                mState = SIGN_MEMO_LIST_STEP_LEAVE;
+            } else if (input > 0) {
                 gSoundManager.StartSeqArc(0xe6);
-                mUnk_1ad0c.ClearBox(0, 0);
-                class MessageFiles *v7 = &gMessageFiles;
-                if (mUnk_1b1f0 < mUnk_1b1ec) {
-                    mUnk_1ad0c.PrintText(0, 0x28, 7, 1, v7->GetMessage(0x1000104, 0x26), 1);
+                mLabelText.ClearBox(0, 0);
+                class MessageFiles *messageFiles = &gMessageFiles;
+                if (mSelectedIndex < mSignCount) {
+                    mLabelText.PrintText(0, 0x28, 7, 1, messageFiles->GetMessage(0x1000104, 0x26), 1);
                 } else {
-                    mUnk_1ad0c.PrintText(0, 0x28, 7, 1, v7->GetMessage(0x1000104, 0x29), 1);
+                    mLabelText.PrintText(0, 0x28, 7, 1, messageFiles->GetMessage(0x1000104, 0x29), 1);
                 }
+// the next step (SIGN_MEMO_LIST_STEP_DECIDE) and the row count of the copied rectangle
                 s32 v8 = 3;
-                func_ov030_020d2ad0(0xb, 0xc, 0x18, 0xa, 0x14, 0xc, v8);
-                v1->StartFadeOut(0, 0xf, 1);
-                v1->StartFadeOut(1, 0xf, 1);
-                mUnk_04 = v8;
+                QueueScreenRect(0xb, 0xc, 0x18, 0xa, 0x14, 0xc, v8);
+                fader->StartFadeOut(0, 0xf, 1);
+                fader->StartFadeOut(1, 0xf, 1);
+                mState = v8;
             }
             break;
-        case 3:
-            if (v1->IsFading(0) == 0) {
-                if (mUnk_1b1f0 < mUnk_1b1ec) {
-                    a1->mUnk_54 = 2;
+        case SIGN_MEMO_LIST_STEP_DECIDE:
+            if (fader->IsFading(0) == 0) {
+                if (mSelectedIndex < mSignCount) {
+                    context->mNextState = SIGN_MEMO_STATE_OVERWRITE;
                 } else {
-                    a1->mUnk_54 = 3;
+                    context->mNextState = SIGN_MEMO_STATE_NEW;
                 }
             }
             break;
-        case 4:
-            if (v1->IsFading(0) == 0) {
-                s32 v6 = (a1->mUnk_58 & 8) != 0;
-                if (v6 == 1) {
+        case SIGN_MEMO_LIST_STEP_LEAVE:
+            if (fader->IsFading(0) == 0) {
+                s32 leavingCanEdit = (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+                if (leavingCanEdit == 1) {
                     gSaveData.SetSceneArg(0, 3);
-                    if (a1->mUnk_60 < 0) {
-                        a1->mUnk_60 = SCENE_ID_FIELD_MENU;
+                    if (context->mNextSceneId < 0) {
+                        context->mNextSceneId = SCENE_ID_FIELD_MENU;
                     }
-                } else if (a1->mUnk_60 < 0) {
-                    a1->mUnk_60 = SCENE_ID_SIGN;
+                } else if (context->mNextSceneId < 0) {
+                    context->mNextSceneId = SCENE_ID_SIGN;
                 }
             }
             break;
     }
-    if (mUnk_1b1ac.mMoveKind != MOVER_KIND_NONE) {
-        mUnk_1b1ac.AdvanceMove(a2);
+    if (mScrollMover.mMoveKind != MOVER_KIND_NONE) {
+        mScrollMover.AdvanceMove(elapsed);
     }
-    for (v4 = 0; v4 < 5; v4++) {
-        if (mUnk_1adb0[v4].mUnk_00 == 1) {
-            mUnk_1adb0[v4].mUnk_04.AdvanceAnimation();
-            if (mUnk_1adb0[v4].mUnk_8c.mMoveKind != MOVER_KIND_NONE) {
-                mUnk_1adb0[v4].mUnk_8c.AdvanceMove(a2);
+    for (i = 0; i < 5; i++) {
+        if (mSprites[i].mIsShown == TRUE) {
+            mSprites[i].mCell.AdvanceAnimation();
+            if (mSprites[i].mMover.mMoveKind != MOVER_KIND_NONE) {
+                mSprites[i].mMover.AdvanceMove(elapsed);
             }
         }
     }
 }
 
-void CSignMemoListState::func_v5(CSignMemoContext *a1) {
-    u32 v4;
-    CSignMemoWindow *v3;
-    u32 v2;
-    ObjFiles *v1;
+void CSignMemoListState::Leave(CSignMemoContext *context) {
+    u32 windowIndex;
+    CSignMemoWindow *window;
+    u32 fileIndex;
+    ObjFiles *file;
 
-    v1 = mUnk_1a900;
-    v2 = 0;
+    file = mSpriteFiles;
+    fileIndex = 0;
     do {
-        v1->UnloadCellFile();
-        v1->UnloadAnimFile();
-        v2++;
-        v1++;
-    } while (v2 < 8);
-    v3 = mUnk_c50;
-    v4 = 0;
+        file->UnloadCellFile();
+        file->UnloadAnimFile();
+        fileIndex++;
+        file++;
+    } while (fileIndex < 8);
+    window = mWindows;
+    windowIndex = 0;
     do {
-        v3->func_ov030_020d51b4();
-        v4++;
-        v3++;
-    } while (v4 < 0x1f);
-    mUnk_1acc0.Release();
-    mUnk_1ad0c.Release();
-    func_ov030_020d1840(&mUnk_1ad58);
+        window->UnloadIconFiles();
+        windowIndex++;
+        window++;
+    } while (windowIndex < 0x1f);
+    mSignText.Release();
+    mLabelText.Release();
+    UnloadBgFiles(&mBgFiles);
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
 }
 
-struct Unk020d1480Pos {
+struct SignMemoPosition {
     s32 x, y;
-    ~Unk020d1480Pos() {}
+    ~SignMemoPosition() {}
 };
 
-void CSignMemoListState::func_v3() {
-    struct OamBuffer *h;
-    s32 v2;
-    u32 v7;
+void CSignMemoListState::Draw() {
+    struct OamBuffer *oamBuffer;
+    s32 windowIndex;
+    u32 i;
 
-    if (data_ov030_020d5e30.mUnk_90 != 0) {
-        if (mUnk_1b1f0 >= mUnk_1b1ec) {
+    if (gSignMemoContextObject.mShowsLowerHalf != FALSE) {
+        if (mSelectedIndex >= mSignCount) {
             return;
         }
-        mUnk_10.Draw();
+        mPreviewLine.Draw();
         return;
     }
-    h = (struct OamBuffer *) &gScreenOamBuffers;
-    for (v2 = 0; v2 < mUnk_1b1ec; v2++) {
-        func_ov030_020d51f0(&mUnk_c50[v2], &mUnk_1b1ac.mPosition);
+    oamBuffer = (struct OamBuffer *) &gScreenOamBuffers;
+    for (windowIndex = 0; windowIndex < mSignCount; windowIndex++) {
+        DrawSignMemoWindow(&mWindows[windowIndex], &mScrollMover.mPosition);
     }
-    for (v7 = 0; v7 < 5; v7++) {
-        if (mUnk_1adb0[v7].mUnk_00 == 1) {
-            Mover *v5 = &mUnk_1adb0[v7].mUnk_8c;
-            Unk020d1480Pos pos = *(Unk020d1480Pos *) &v5->mPosition;
-            DrawOamsToOamBuffer(&mUnk_1adb0[v7].mUnk_04, reg_GX_DISPCNT & 0x300010, h, &pos);
+    for (i = 0; i < 5; i++) {
+        if (mSprites[i].mIsShown == TRUE) {
+            Mover *mover = &mSprites[i].mMover;
+            SignMemoPosition pos = *(SignMemoPosition *) &mover->mPosition;
+            DrawOamsToOamBuffer(&mSprites[i].mCell, reg_GX_DISPCNT & 0x300010, oamBuffer, &pos);
         }
     }
 }
 
-void CSignMemoListState::func_v4() {
-    s32 v1;
+void CSignMemoListState::UpdateAfterVBlank() {
+    s32 visiblePlane;
 
-    v1 = GX_GetVisiblePlane();
-    if (data_ov030_020d5e30.mUnk_90 != 0) {
-        v1 &= ~0x18;
+    visiblePlane = GX_GetVisiblePlane();
+    if (gSignMemoContextObject.mShowsLowerHalf != FALSE) {
+        visiblePlane &= ~0x18;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208 | 0x8000;
-        if (mUnk_1b1f0 < mUnk_1b1ec) {
+        if (mSelectedIndex < mSignCount) {
             reg_G2_BG1OFS = 0;
         } else {
             reg_G2_BG1OFS = 0x1000000;
@@ -343,105 +343,105 @@ void CSignMemoListState::func_v4() {
         reg_G2_BG2OFS = 0;
     } else {
         reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
-        struct Unk020d1480Pos pos = *(struct Unk020d1480Pos *) &mUnk_1b1ac.mPosition;
+        struct SignMemoPosition pos = *(struct SignMemoPosition *) &mScrollMover.mPosition;
         reg_G2_BG1OFS = 0x1ff0000 & (-pos.y >> 0xc) - 0x28 << 0x10;
         reg_G2_BG2OFS = 0x100;
-        v1 |= 0x18;
+        visiblePlane |= 0x18;
     }
-    GX_SetVisiblePlane(v1);
+    GX_SetVisiblePlane(visiblePlane);
 }
 
-void CSignMemoListState::func_ov030_020d1564() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 t0;
-    s32 t1;
+void CSignMemoListState::LoadBackgrounds() {
+    s32 canEdit;
+    s32 canEditAgain;
+    s32 count;
+    s32 tileX;
+    s32 row;
+    s32 bgControl;
+    s32 bgNo;
 
-    struct BgFiles b0;
-    t1 = 3;
-    t0 = (reg_G2_BG3CNT & 0x43) | 0x204 | 0x400;
-    reg_G2_BG3CNT = t0;
-    mUnk_1ad58.mBg = t1;
-    func_ov030_020d17ac(&mUnk_1ad58, 0x2595, 0x2596, 0x2597);
-    func_ov030_020d17f8(&mUnk_1ad58);
-    v1 = ((*&data_ov030_020d5e20)->mUnk_58 & 8) != 0;
-    if (v1 == 0) {
-        func_ov030_020d2ad0(0xb, 0, 0x1b, 0xa, 0x14, 0xc, 3);
+    struct BgFiles bgFiles;
+    bgNo = 3;
+    bgControl = (reg_G2_BG3CNT & 0x43) | 0x204 | 0x400;
+    reg_G2_BG3CNT = bgControl;
+    mBgFiles.mBg = bgNo;
+    LoadBgFiles(&mBgFiles, 0x2595, 0x2596, 0x2597);
+    UploadBgFiles(&mBgFiles);
+    canEdit = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+    if (canEdit == 0) {
+        QueueScreenRect(0xb, 0, 0x1b, 0xa, 0x14, 0xc, 3);
     }
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
-    b0.mBg = 1;
-    b0.LoadFile(&b0.mScreenFile, 0x2598, 0);
+    bgFiles.mBg = 1;
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2598, NULL);
     DC_StoreAll();
-    v2 = ((*&data_ov030_020d5e20)->mUnk_58 & 8) != 0;
-    if (v2 == 1) {
-        v3 = mUnk_1b1ec;
-        v4 = (v3 & 3) * 6 + 3;
-        v5 = v3 >> 2;
-        func_ov030_020d2b4c(&b0, 0x15, 0x38, v4, v5 * 7, 6, 7);
+    canEditAgain = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+    if (canEditAgain == 1) {
+        count = mSignCount;
+        tileX = (count & 3) * 6 + 3;
+        row = count >> 2;
+        CopyScreenRect(&bgFiles, 0x15, 0x38, tileX, row * 7, 6, 7);
     }
     DC_StoreAll();
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UnloadScreenFile();
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UnloadScreenFile();
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208;
-    b0.mBg = 1;
-    func_ov030_020d17ac(&b0, 0x2599, 0x259a, 0x259b);
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    func_ov030_020d1840(&b0);
-    b0.LoadFile(&b0.mScreenFile, 0x259d, 0);
+    bgFiles.mBg = 1;
+    LoadBgFiles(&bgFiles, 0x2599, 0x259a, 0x259b);
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    UnloadBgFiles(&bgFiles);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x259d, NULL);
     DC_StoreAll();
-    b0.UploadScreenMap(0, 0x800, 0);
-    b0.UnloadScreenFile();
+    bgFiles.UploadScreenMap(0, 0x800, 0);
+    bgFiles.UnloadScreenFile();
 }
 
-void CSignMemoListState::func_ov030_020d17ac(struct BgFiles *a1, s32 a2, s32 a3, s32 a4) {
-    a1->LoadFile(&a1->mCharFile, a2, 0);
-    a1->LoadFile(&a1->mPaletteFile, a3, 0);
-    a1->LoadFile(&a1->mScreenFile, a4, 0);
+void CSignMemoListState::LoadBgFiles(struct BgFiles *files, s32 charFileId, s32 paletteFileId, s32 screenFileId) {
+    files->LoadFile(&files->mCharFile, charFileId, NULL);
+    files->LoadFile(&files->mPaletteFile, paletteFileId, NULL);
+    files->LoadFile(&files->mScreenFile, screenFileId, NULL);
     DC_StoreAll();
 }
 
-void CSignMemoListState::func_ov030_020d17f8(struct BgFiles *a1) {
-    a1->UploadChars(0, 0, 0);
-    a1->UploadScreenMap(0, 0, 0);
-    a1->UploadPalette(0, 0, 0);
+void CSignMemoListState::UploadBgFiles(struct BgFiles *files) {
+    files->UploadChars(0, 0, 0);
+    files->UploadScreenMap(0, 0, 0);
+    files->UploadPalette(0, 0, 0);
 }
 
-void CSignMemoListState::func_ov030_020d1840(BgFiles *a1) {
-    a1->UnloadCharFile();
-    a1->UnloadScreenFile();
-    a1->UnloadPaletteFile();
+void CSignMemoListState::UnloadBgFiles(BgFiles *files) {
+    files->UnloadCharFile();
+    files->UnloadScreenFile();
+    files->UnloadPaletteFile();
 }
 
-void CSignMemoListState::func_ov030_020d1864() {
-    CBGText *v1;
-    CBGText *v2;
-    const void *v3;
-    CBGText *v4;
+void CSignMemoListState::InitTexts() {
+    CBGText *signText;
+    CBGText *labelText;
+    const void *prompt;
+    CBGText *labelTextAgain;
 
-    data_ov030_020d5e20->func_ov030_020d08a8(0x1000104);
+    gCurrentSignMemoContext->LoadMessageFile(0x1000104);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
-    mUnk_1acc0.SetupBg(2, 4, 3);
-    v1 = &mUnk_1acc0;
-    v1->InitBoxes(1);
-    mUnk_1acc0.InitBox(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
-    mUnk_1ad0c.SetupBg(2, 5, 3);
-    v2 = &mUnk_1ad0c;
-    v2->InitBoxes(3);
-    mUnk_1ad0c.InitBox(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
-    mUnk_1ad0c.InitBox(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
-    v3 = gMessageFiles.GetMessage(0x1000104, 0x25);
-    v4 = &mUnk_1ad0c;
-    v4->PrintText(1, 0x33, 7, 3, v3, 1);
-    mUnk_1ad0c.InitBox(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
+    mSignText.SetupBg(2, 4, 3);
+    signText = &mSignText;
+    signText->InitBoxes(1);
+    mSignText.InitBox(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
+    mLabelText.SetupBg(2, 5, 3);
+    labelText = &mLabelText;
+    labelText->InitBoxes(3);
+    mLabelText.InitBox(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
+    mLabelText.InitBox(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
+    prompt = gMessageFiles.GetMessage(0x1000104, 0x25);
+    labelTextAgain = &mLabelText;
+    labelTextAgain->PrintText(1, 0x33, 7, 3, prompt, 1);
+    mLabelText.InitBox(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xc | 0x4400;
 }
 
-static inline void func_ov030_020d1ad0_inline2(ObjFiles *a0, s32 *a1, s32 *a2, s32 a3) {
+static inline void InitSprites_inline2(ObjFiles *a0, s32 *a1, s32 *a2, s32 a3) {
     s32 b = a0->UploadChars(0, 0, *a1, 0);
     s32 c = a0->UploadPalette(0, 0, *a2, a3);
     *a1 += b;
@@ -450,158 +450,158 @@ static inline void func_ov030_020d1ad0_inline2(ObjFiles *a0, s32 *a1, s32 *a2, s
     *a2 += c;
 }
 
-static inline void func_ov030_020d1ad0_inline(Unkov030_020d0f5c *a0, s32 a1, s32 a2) {
-    a0->mUnk_8c.mMoveKind = MOVER_KIND_NONE;
-    a0->mUnk_8c.mPosition.mX = a1;
-    a0->mUnk_8c.mPosition.mY = a2;
+static inline void InitSprites_inline(SignMemoListSprite *a0, s32 a1, s32 a2) {
+    a0->mMover.mMoveKind = MOVER_KIND_NONE;
+    a0->mMover.mPosition.mX = a1;
+    a0->mMover.mPosition.mY = a2;
 }
 
 // non-matching: size
-void CSignMemoListState::func_ov030_020d1ad0() {
+void CSignMemoListState::InitSprites() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    LoadBinaryFile(&mUnk_1a900[0].mCellFile, 0xa69);
-    LoadBinaryFile(&mUnk_1a900[0].mAnimFile, 0xa6a);
-    LoadBinaryFile(&mUnk_1a900[0], 0xa6b);
-    LoadBinaryFile(&mUnk_1a900[0].mPaletteFile, 0xa6c);
-    LoadBinaryFile(&mUnk_1a900[1].mCellFile, 0xa01);
-    LoadBinaryFile(&mUnk_1a900[1].mAnimFile, 0xa02);
-    LoadBinaryFile(&mUnk_1a900[1], 0xa03);
-    LoadBinaryFile(&mUnk_1a900[1].mPaletteFile, 0xa04);
-    LoadBinaryFile(&mUnk_1a900[2].mCellFile, 0x259f);
-    LoadBinaryFile(&mUnk_1a900[2].mAnimFile, 0x259e);
-    LoadBinaryFile(&mUnk_1a900[2], 0x25a0);
-    LoadBinaryFile(&mUnk_1a900[2].mPaletteFile, 0x25a1);
+    LoadBinaryFile(&mSpriteFiles[0].mCellFile, 0xa69);
+    LoadBinaryFile(&mSpriteFiles[0].mAnimFile, 0xa6a);
+    LoadBinaryFile(&mSpriteFiles[0], 0xa6b);
+    LoadBinaryFile(&mSpriteFiles[0].mPaletteFile, 0xa6c);
+    LoadBinaryFile(&mSpriteFiles[1].mCellFile, 0xa01);
+    LoadBinaryFile(&mSpriteFiles[1].mAnimFile, 0xa02);
+    LoadBinaryFile(&mSpriteFiles[1], 0xa03);
+    LoadBinaryFile(&mSpriteFiles[1].mPaletteFile, 0xa04);
+    LoadBinaryFile(&mSpriteFiles[2].mCellFile, 0x259f);
+    LoadBinaryFile(&mSpriteFiles[2].mAnimFile, 0x259e);
+    LoadBinaryFile(&mSpriteFiles[2], 0x25a0);
+    LoadBinaryFile(&mSpriteFiles[2].mPaletteFile, 0x25a1);
     DC_StoreAll();
     v1 = 0;
     v2 = 0;
-    func_ov030_020d1ad0_inline2(&mUnk_1a900[0], &v1, &v2, 0x40);
-    func_ov030_020d1ad0_inline2(&mUnk_1a900[1], &v1, &v2, 0x20);
-    mUnk_1a900[2].UploadChars(0, 0, v1, 0);
-    mUnk_1a900[2].UploadPalette(0, 0, 0x1e0, 0x20);
-    mUnk_1a900[2].UnloadCharFile();
-    mUnk_1a900[2].UnloadPaletteFile();
-    mUnk_1adb0[0].mUnk_04.mFiles = &mUnk_1a900[0];
-    func_ov030_020d1ad0_inline(&mUnk_1adb0[0], 0xec000, 0x28000);
-    mUnk_1adb0[0].mUnk_8c.mMoveFrames = 0;
-    mUnk_1adb0[0].mUnk_8c.mMoveFrameCount = 0;
-    mUnk_1adb0[0].mUnk_00 = 1;
-    mUnk_1adb0[1].mUnk_04.mFiles = &mUnk_1a900[0];
-    func_ov030_020d1ad0_inline(&mUnk_1adb0[1], 0xec000, 0x88000);
-    mUnk_1adb0[1].mUnk_8c.mMoveFrames = 0;
-    mUnk_1adb0[1].mUnk_8c.mMoveFrameCount = 0;
-    mUnk_1adb0[1].mUnk_00 = 1;
-    if (mUnk_1b200 != 0) {
-        mUnk_1adb0[2].mUnk_04.mFiles = &mUnk_1a900[0];
-        mUnk_1adb0[2].mUnk_04.SetAnimation(6, 0x1000, 0);
-        func_ov030_020d1ad0_inline(&mUnk_1adb0[2], 0xec000,
-                                   (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000);
-        mUnk_1adb0[2].mUnk_8c.mMoveFrames = 0;
-        mUnk_1adb0[2].mUnk_8c.mMoveFrameCount = 0;
-        mUnk_1adb0[2].mUnk_00 = 1;
-        mUnk_1adb0[0].mUnk_04.SetAnimation(1, 0x1000, 0);
-        mUnk_1adb0[1].mUnk_04.SetAnimation(4, 0x1000, 0);
+    InitSprites_inline2(&mSpriteFiles[0], &v1, &v2, 0x40);
+    InitSprites_inline2(&mSpriteFiles[1], &v1, &v2, 0x20);
+    mSpriteFiles[2].UploadChars(0, 0, v1, 0);
+    mSpriteFiles[2].UploadPalette(0, 0, 0x1e0, 0x20);
+    mSpriteFiles[2].UnloadCharFile();
+    mSpriteFiles[2].UnloadPaletteFile();
+    mSprites[0].mCell.mFiles = &mSpriteFiles[0];
+    InitSprites_inline(&mSprites[0], 0xec000, 0x28000);
+    mSprites[0].mMover.mMoveFrames = 0;
+    mSprites[0].mMover.mMoveFrameCount = 0;
+    mSprites[0].mIsShown = TRUE;
+    mSprites[1].mCell.mFiles = &mSpriteFiles[0];
+    InitSprites_inline(&mSprites[1], 0xec000, 0x88000);
+    mSprites[1].mMover.mMoveFrames = 0;
+    mSprites[1].mMover.mMoveFrameCount = 0;
+    mSprites[1].mIsShown = TRUE;
+    if (mScrollMax != 0) {
+        mSprites[2].mCell.mFiles = &mSpriteFiles[0];
+        mSprites[2].mCell.SetAnimation(6, 0x1000, 0);
+        InitSprites_inline(&mSprites[2], 0xec000,
+                           (s32) (((s64) (mScroll << 0x12) << 0xc) / (mScrollMax << 0xc)) + 0x38000);
+        mSprites[2].mMover.mMoveFrames = 0;
+        mSprites[2].mMover.mMoveFrameCount = 0;
+        mSprites[2].mIsShown = TRUE;
+        mSprites[0].mCell.SetAnimation(1, 0x1000, 0);
+        mSprites[1].mCell.SetAnimation(4, 0x1000, 0);
     } else {
-        mUnk_1adb0[0].mUnk_04.SetAnimation(0, 0x1000, 0);
-        mUnk_1adb0[1].mUnk_04.SetAnimation(3, 0x1000, 0);
+        mSprites[0].mCell.SetAnimation(0, 0x1000, 0);
+        mSprites[1].mCell.SetAnimation(3, 0x1000, 0);
     }
-    mUnk_1adb0[3].mUnk_04.mFiles = &mUnk_1a900[1];
-    mUnk_1adb0[3].mUnk_04.SetAnimation(0, 0x1000, 0);
-    func_ov030_020d1ad0_inline(&mUnk_1adb0[3], 0xe6000, 0x2000);
-    mUnk_1adb0[3].mUnk_8c.mMoveFrames = 0;
-    mUnk_1adb0[3].mUnk_8c.mMoveFrameCount = 0;
-    mUnk_1adb0[3].mUnk_00 = 1;
-    mUnk_1adb0[4].mUnk_04.mFiles = &mUnk_1a900[2];
-    mUnk_1adb0[4].mUnk_04.SetAnimation(0, 0x1000, 0);
-    func_ov030_020d1ad0_inline(&mUnk_1adb0[4], mUnk_1b1f4 * 0x30000 + 0x17000, mUnk_1b1f8 * 0x38000 + 0x27000);
-    mUnk_1adb0[4].mUnk_8c.mMoveFrames = 0;
-    mUnk_1adb0[4].mUnk_8c.mMoveFrameCount = 0;
-    mUnk_1adb0[4].mUnk_00 = 1;
+    mSprites[3].mCell.mFiles = &mSpriteFiles[1];
+    mSprites[3].mCell.SetAnimation(0, 0x1000, 0);
+    InitSprites_inline(&mSprites[3], 0xe6000, 0x2000);
+    mSprites[3].mMover.mMoveFrames = 0;
+    mSprites[3].mMover.mMoveFrameCount = 0;
+    mSprites[3].mIsShown = TRUE;
+    mSprites[4].mCell.mFiles = &mSpriteFiles[2];
+    mSprites[4].mCell.SetAnimation(0, 0x1000, 0);
+    InitSprites_inline(&mSprites[4], mSelectedColumn * 0x30000 + 0x17000, mSelectedRow * 0x38000 + 0x27000);
+    mSprites[4].mMover.mMoveFrames = 0;
+    mSprites[4].mMover.mMoveFrameCount = 0;
+    mSprites[4].mIsShown = TRUE;
 }
 
-void CSignMemoListState::func_ov030_020d1ecc(s32 a1) {
-    s32 v1;
-    s32 v2;
-    CSignMemoWindow *v3;
+void CSignMemoListState::QueueIconPalettes(s32 firstIndex) {
+    s32 index;
+    s32 endIndex;
+    CSignMemoWindow *window;
 
-    v1 = a1;
-    v2 = v1 + 8;
-    if (v1 >= v2) {
+    index = firstIndex;
+    endIndex = index + 8;
+    if (index >= endIndex) {
         return;
     }
-    v3 = &mUnk_c50[v1];
+    window = &mWindows[index];
     do {
-        if (v1 < mUnk_1b1ec) {
-            v3->func_ov030_020d5384();
+        if (index < mSignCount) {
+            window->QueueIconPalette();
         }
-        v1++;
-        v3++;
-    } while (v1 < v2);
+        index++;
+        window++;
+    } while (index < endIndex);
 }
 
-void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
-    class MessageFiles *v1 = &gMessageFiles;
-    const char *v2;
-    s32 v3;
-    s32 v4;
-    u8 v5[16];
+void CSignMemoListState::PrintSelectedTexts(s32 entryIndex) {
+    class MessageFiles *messageFiles = &gMessageFiles;
+    const char *message;
+    s32 signIndex;
+    s32 pokemonId;
+    u8 upperName[16];
 
-    if (a1 < mUnk_1b1ec) {
-        v3 = mUnk_c50[mUnk_1b1f0].mUnk_c3c;
-        v4 = data_ov030_020d5ed0.func_ov030_020d0968(v3);
-        if (v4 == 0) {
-            v4 = gSaveData.GetMultiPartnerPokemonId();
+    if (entryIndex < mSignCount) {
+        signIndex = mWindows[mSelectedIndex].mSignIndex;
+        pokemonId = gSignMemoParamTable.GetPokemonId(signIndex);
+        if (pokemonId == 0) {
+            pokemonId = gSaveData.GetMultiPartnerPokemonId();
         }
-        v2 = v1->GetMessage(0x100010c, (gPokeParamTable.GetEntry(v4))->mBrowserNumber);
-        mUnk_1ad0c.ClearBox(2, 0);
-        CopyUppercase((s8 *) v2, v5, -1);
-        mUnk_1ad0c.PrintText(2, 0x2c, 5, 1, v5, 1);
-        s32 v6 = (data_ov030_020d5e20->mUnk_58 & 8) != 0;
-        if (v6 == 1) {
-            v2 = v1->GetMessage(0x1000104, 0x26);
-            mUnk_1ad0c.ClearBox(0, 0);
-            mUnk_1ad0c.PrintText(0, 0x28, 6, 1, v2, 1);
+        message = messageFiles->GetMessage(0x100010c, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
+        mLabelText.ClearBox(2, 0);
+        CopyUppercase((s8 *) message, upperName, -1);
+        mLabelText.PrintText(2, 0x2c, 5, 1, upperName, 1);
+        s32 canEdit = (gCurrentSignMemoContext->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+        if (canEdit == 1) {
+            message = messageFiles->GetMessage(0x1000104, 0x26);
+            mLabelText.ClearBox(0, 0);
+            mLabelText.PrintText(0, 0x28, 6, 1, message, 1);
         }
-        v2 = v1->GetMessage(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac(v3));
-        mUnk_1acc0.ClearBox(0, 0);
-        mUnk_1acc0.PrintText(0, 0x80, 0, 1, v2, 1);
+        message = messageFiles->GetMessage(0x1000104, gSignMemoParamTable.GetMessageIndex(signIndex));
+        mSignText.ClearBox(0, 0);
+        mSignText.PrintText(0, 0x80, 0, 1, message, 1);
         return;
     }
-    s32 v6 = (data_ov030_020d5e20->mUnk_58 & 8) != 0;
-    if (v6 == 1) {
-        mUnk_1ad0c.ClearBox(2, 0);
-        mUnk_1acc0.ClearBox(0, 0);
-        mUnk_1acc0.PrintText(0, 0x80, 0, 1, v1->GetMessage(0x1000104, 0x28), 1);
-        v2 = v1->GetMessage(0x1000104, 0x29);
-        mUnk_1ad0c.ClearBox(0, 0);
-        mUnk_1ad0c.PrintText(0, 0x28, 6, 1, v2, 1);
+    s32 canEdit = (gCurrentSignMemoContext->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+    if (canEdit == 1) {
+        mLabelText.ClearBox(2, 0);
+        mSignText.ClearBox(0, 0);
+        mSignText.PrintText(0, 0x80, 0, 1, messageFiles->GetMessage(0x1000104, 0x28), 1);
+        message = messageFiles->GetMessage(0x1000104, 0x29);
+        mLabelText.ClearBox(0, 0);
+        mLabelText.PrintText(0, 0x28, 6, 1, message, 1);
     }
 }
 
 static inline void LoadMemoImage(CSignMemoObject *view, SaveBlock *save, s32 slot, Vec2 pos) {
-    view->func_ov030_020d5038(save->mDrawnLinePoints[slot], save->mDrawnLineLengths[slot]);
+    view->UnpackPoints(save->mDrawnLinePoints[slot], save->mDrawnLineLengths[slot]);
 }
 
-void CSignMemoListState::func_ov030_020d21e8() {
-    s32 v1;
-    CSignMemoWindow *v2;
+void CSignMemoListState::SetupPreviewLine() {
+    s32 index;
+    CSignMemoWindow *window;
     s32 slot;
 
-    v1 = mUnk_1b1f0;
-    if (v1 >= mUnk_1b1ec) {
+    index = mSelectedIndex;
+    if (index >= mSignCount) {
         return;
     }
-    v2 = &mUnk_c50[v1];
-    slot = v2->mUnk_c3c;
-    Vec2 pos = *&v2->mUnk_c34;
-    mUnk_10.mUnk_c34 = pos;
-    LoadMemoImage(&mUnk_10, gSaveData.GetSaveValue_inline(), slot, pos);
+    window = &mWindows[index];
+    slot = window->mSignIndex;
+    Vec2 pos = *&window->mCenterOffset;
+    mPreviewLine.mCenterOffset = pos;
+    LoadMemoImage(&mPreviewLine, gSaveData.GetSaveValue_inline(), slot, pos);
 }
 
-const struct UnkS16x4 data_ov030_020d5738[12] = {
+const struct UnkS16x4 gSignMemoTouchRects[12] = {
     {230, 2, 24, 24},  {236, 40, 16, 16}, {236, 136, 16, 16}, {80, 166, 96, 18}, {24, 40, 40, 48},  {72, 40, 40, 56},
     {120, 40, 40, 56}, {168, 40, 40, 56}, {24, 96, 40, 56},   {72, 96, 40, 56},  {120, 96, 40, 56}, {168, 96, 40, 56},
 };
@@ -614,69 +614,69 @@ static inline s32 Contains020d226c(const struct UnkS16x4 *r, s32 x, s32 y) {
     return 0;
 }
 static inline BOOL Press020d226c(CSignMemoContext *a) {
-    if ((a->mUnk_58 & 8) != 0) {
+    if ((a->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0) {
         return TRUE;
     }
     return FALSE;
 }
-s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
-    CTouchPanel *v1;
-    CPadKey *v2;
-    s32 v3;
-    s32 v6;
-    s32 v11;
-    s32 v17;
-    s32 v20;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s32 v31;
-    s32 v33;
+s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
+    CTouchPanel *touch;
+    CPadKey *padKey;
+    s32 result;
+    s32 oldIndex;
+    s32 rectIndex;
+    s32 slot;
+    s32 scrollMax;
+    s32 isOnKnob;
+    s32 fixedScrollMax;
+    s32 dragStep;
+    s32 dragOffset;
+    s32 dragDistance;
+    s32 pressedKeys;
+    s32 repeatKeys;
+    s32 sideKeys;
+    s32 newIndex;
 
-    v1 = gTouchInput.GetTouchPanel();
-    v2 = gKeyInput.GetPadKey();
-    v3 = 0;
-    v6 = mUnk_1b1f0;
-    if (v1->mPressed != 0 || v1->mRepeat != 0) {
-        s16 v8 = v1->mY;
-        s16 v10 = v1->mX;
-        v11 = -1;
+    touch = gTouchInput.GetTouchPanel();
+    padKey = gKeyInput.GetPadKey();
+    result = 0;
+    oldIndex = mSelectedIndex;
+    if (touch->mPressed != 0 || touch->mRepeat != 0) {
+        s16 touchY = touch->mY;
+        s16 touchX = touch->mX;
+        rectIndex = -1;
         for (u32 i = 0; i < 0xc; i++) {
-            if (Contains020d226c(&data_ov030_020d5738[i], v10, v8) == 1) {
-                v11 = i;
+            if (Contains020d226c(&gSignMemoTouchRects[i], touchX, touchY) == 1) {
+                rectIndex = i;
                 break;
             }
         }
-        if (v11 >= 0) {
-            if (v1->mPressed != 0) {
-                mUnk_1b204 = v11;
-            } else if (mUnk_1b204 != v11) {
-                v11 = -1;
+        if (rectIndex >= 0) {
+            if (touch->mPressed != 0) {
+                mTouchedRectIndex = rectIndex;
+            } else if (mTouchedRectIndex != rectIndex) {
+                rectIndex = -1;
             }
-            switch (v11) {
+            switch (rectIndex) {
                 case 0:
-                    mUnk_1adb0[3].mUnk_04.SetAnimation(1, 0x1000, 0);
-                    v3 = -1;
+                    mSprites[3].mCell.SetAnimation(1, 0x1000, 0);
+                    result = -1;
                     break;
                 case 1:
-                    if (mUnk_1b200 != 0) {
-                        mUnk_1adb0[0].mUnk_04.SetAnimation(2, 0x1000, 0);
-                        func_ov030_020d27dc(3, -1, 1, 8);
+                    if (mScrollMax != 0) {
+                        mSprites[0].mCell.SetAnimation(2, 0x1000, 0);
+                        MoveSelection(SIGN_MEMO_MOVE_SCROLL, -1, 1, 8);
                     }
                     break;
                 case 2:
-                    if (mUnk_1b200 != 0) {
-                        mUnk_1adb0[1].mUnk_04.SetAnimation(5, 0x1000, 0);
-                        func_ov030_020d27dc(3, 1, 1, 8);
+                    if (mScrollMax != 0) {
+                        mSprites[1].mCell.SetAnimation(5, 0x1000, 0);
+                        MoveSelection(SIGN_MEMO_MOVE_SCROLL, 1, 1, 8);
                     }
                     break;
                 case 3:
-                    if (Press020d226c(a1) == 1) {
-                        v3 = 1;
+                    if (Press020d226c(context) == TRUE) {
+                        result = 1;
                     }
                     break;
                 case 4:
@@ -687,236 +687,238 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
                 case 9:
                 case 0xa:
                 case 0xb:
-                    v17 = v11 - 4;
-                    if (Press020d226c(a1) == 1) {
-                        if (v17 + (mUnk_1b1fc << 2) <= mUnk_1b1ec) {
-                            func_ov030_020d27dc(0, v17, 1, 1);
+                    slot = rectIndex - 4;
+                    if (Press020d226c(context) == TRUE) {
+                        if (slot + (mScroll << 2) <= mSignCount) {
+                            MoveSelection(SIGN_MEMO_MOVE_SLOT, slot, 1, 1);
                         }
-                    } else if (v17 + (mUnk_1b1fc << 2) < mUnk_1b1ec) {
-                        func_ov030_020d27dc(0, v17, 1, 1);
+                    } else if (slot + (mScroll << 2) < mSignCount) {
+                        MoveSelection(SIGN_MEMO_MOVE_SLOT, slot, 1, 1);
                     }
                     break;
             }
         }
-        if (v11 < 0) {
-            v20 = mUnk_1b200;
-            if (v20 != 0) {
-                if (mUnk_1b204 != 0x63) {
-                    s16 v21 = mUnk_1adb0[2].mUnk_8c.mPosition.mX >> 12;
-                    s16 v23 = mUnk_1adb0[2].mUnk_8c.mPosition.mY >> 12;
-                    if (v10 >= v21 && v10 < (s16) (v21 + 0x10) && v8 >= v23 && v8 < (s16) (v23 + 0x10)) {
-                        v24 = 1;
+        if (rectIndex < 0) {
+            scrollMax = mScrollMax;
+            if (scrollMax != 0) {
+                if (mTouchedRectIndex != 0x63) {
+                    s16 knobX = mSprites[2].mMover.mPosition.mX >> 12;
+                    s16 knobY = mSprites[2].mMover.mPosition.mY >> 12;
+                    if (touchX >= knobX && touchX < (s16) (knobX + 0x10) && touchY >= knobY &&
+                        touchY < (s16) (knobY + 0x10)) {
+                        isOnKnob = 1;
                     } else {
-                        v24 = 0;
+                        isOnKnob = 0;
                     }
-                    if (v24 == 1) {
-                        mUnk_1b204 = 0x63;
+                    if (isOnKnob == 1) {
+                        mTouchedRectIndex = 0x63;
                     }
                 } else {
-                    v25 = v20 << 0xc;
-                    v26 = (0x40000000 / (s64) v25);
-                    v27 = (v1->mY << 0xc) - 0xa000 - mUnk_1adb0[2].mUnk_8c.mPosition.mY;
-                    if (v27 < 0) {
-                        v28 = -v27;
+                    fixedScrollMax = scrollMax << 0xc;
+                    dragStep = (0x40000000 / (s64) fixedScrollMax);
+                    dragOffset = (touch->mY << 0xc) - 0xa000 - mSprites[2].mMover.mPosition.mY;
+                    if (dragOffset < 0) {
+                        dragDistance = -dragOffset;
                     } else {
-                        v28 = v27;
+                        dragDistance = dragOffset;
                     }
-                    if (v28 > v26) {
-                        if (v27 < 0) {
-                            func_ov030_020d27dc(3, -1, 1, 1);
+                    if (dragDistance > dragStep) {
+                        if (dragOffset < 0) {
+                            MoveSelection(SIGN_MEMO_MOVE_SCROLL, -1, 1, 1);
                         } else {
-                            func_ov030_020d27dc(3, 1, 1, 1);
+                            MoveSelection(SIGN_MEMO_MOVE_SCROLL, 1, 1, 1);
                         }
                     }
                 }
             }
         }
-    } else if (v1->mReleased != 0) {
-        mUnk_1b204 = v3 - 1;
-        if (mUnk_1b200 != 0) {
-            mUnk_1adb0[0].mUnk_04.SetAnimation(1, 0x1000, v3);
-            mUnk_1adb0[1].mUnk_04.SetAnimation(4, 0x1000, v3);
+    } else if (touch->mReleased != 0) {
+        mTouchedRectIndex = result - 1;
+        if (mScrollMax != 0) {
+            mSprites[0].mCell.SetAnimation(1, 0x1000, result);
+            mSprites[1].mCell.SetAnimation(4, 0x1000, result);
         }
     }
-    if (mUnk_1b1f0 == v6) {
-        v29 = v2->mPressed;
-        if ((u16) (v29 & 1) != 0) {
-            if (Press020d226c(a1) == 1) {
-                v3 = 1;
+    if (mSelectedIndex == oldIndex) {
+        pressedKeys = padKey->mPressed;
+        if ((u16) (pressedKeys & 1) != 0) {
+            if (Press020d226c(context) == TRUE) {
+                result = 1;
             }
-        } else if ((u16) (v29 & 2) != 0) {
-            v3 = -1;
+        } else if ((u16) (pressedKeys & 2) != 0) {
+            result = -1;
         } else {
-            v30 = v2->mRepeat;
-            if ((u16) (v30 & 0x80) != 0) {
-                func_ov030_020d27dc(2, 1, 4, 8);
-            } else if ((u16) (v30 & 0x40) != 0) {
-                func_ov030_020d27dc(2, -1, 4, 8);
+            repeatKeys = padKey->mRepeat;
+            if ((u16) (repeatKeys & 0x80) != 0) {
+                MoveSelection(SIGN_MEMO_MOVE_ROW, 1, 4, 8);
+            } else if ((u16) (repeatKeys & 0x40) != 0) {
+                MoveSelection(SIGN_MEMO_MOVE_ROW, -1, 4, 8);
             }
-            if (mUnk_1b1f0 == v6) {
-                v31 = v2->mRepeat;
-                if ((u16) (v31 & 0x20) != 0) {
-                    func_ov030_020d27dc(1, -1, 4, 8);
-                } else if ((u16) (v31 & 0x10) != 0) {
-                    func_ov030_020d27dc(1, 1, 4, 8);
+            if (mSelectedIndex == oldIndex) {
+                sideKeys = padKey->mRepeat;
+                if ((u16) (sideKeys & 0x20) != 0) {
+                    MoveSelection(SIGN_MEMO_MOVE_COLUMN, -1, 4, 8);
+                } else if ((u16) (sideKeys & 0x10) != 0) {
+                    MoveSelection(SIGN_MEMO_MOVE_COLUMN, 1, 4, 8);
                 }
             }
         }
     }
-    v33 = mUnk_1b1f0;
-    if (v33 != v6) {
-        func_ov030_020d1f18(v33);
-        func_ov030_020d21e8();
+    newIndex = mSelectedIndex;
+    if (newIndex != oldIndex) {
+        PrintSelectedTexts(newIndex);
+        SetupPreviewLine();
     }
-    a1->mUnk_9c = mUnk_c50[mUnk_1b1f0].mUnk_c3c;
-    a1->mUnk_94 = mUnk_1b1f0;
-    a1->mUnk_98 = mUnk_1b1fc;
-    return v3;
+    context->mSignIndex = mWindows[mSelectedIndex].mSignIndex;
+    context->mSelectedIndex = mSelectedIndex;
+    context->mScroll = mScroll;
+    return result;
 }
 
-void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    Vec2 b8;
-    Vec2 b0;
+void CSignMemoListState::MoveSelection(s32 kind, s32 value, s32 cursorFrames, s32 scrollFrames) {
+    s32 moveKind __attribute__((aligned(4)));
+    s32 isMoving;
+    s32 count;
+    s32 canEdit;
+    s32 oldRow;
+    s32 oldColumn;
+    s32 oldScroll;
+    s32 oldSlot;
+    s32 lastColumn;
+    s32 rowStart;
+    s32 column;
+    s32 scroll;
+    s32 scrollMax;
+    s32 moverX;
+    s32 unused15;
+    s32 unused16;
+    s32 row;
+    s32 newColumn;
+    Vec2 listTarget;
+    Vec2 cursorTarget;
 
-    v1 = mUnk_1b1ac.mMoveKind;
-    v2 = 0;
-    if (v1 != 0 && v1 != 6) {
-        v2 = 1;
+    moveKind = mScrollMover.mMoveKind;
+    isMoving = 0;
+    if (moveKind != 0 && moveKind != 6) {
+        isMoving = 1;
     }
-    if (v2 == 1) {
+    if (isMoving == 1) {
         return;
     }
-    v3 = mUnk_1b1ec;
-    v4 = (data_ov030_020d5e20->mUnk_58 & 8) != 0;
-    if (v4 == 1) {
-        v3++;
+    count = mSignCount;
+    canEdit = (gCurrentSignMemoContext->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+    if (canEdit == 1) {
+        count++;
     }
-    v5 = mUnk_1b1f8;
-    v6 = mUnk_1b1f4;
-    v7 = mUnk_1b1fc;
-    v8 = v6 + (v5 << 2);
-    switch (a1) {
-        case 0:
-            mUnk_1b1f4 = a2 & 3;
-            mUnk_1b1f8 = a2 >> 2;
+    oldRow = mSelectedRow;
+    oldColumn = mSelectedColumn;
+    oldScroll = mScroll;
+    oldSlot = oldColumn + (oldRow << 2);
+    switch (kind) {
+        case SIGN_MEMO_MOVE_SLOT:
+            mSelectedColumn = value & 3;
+            mSelectedRow = value >> 2;
             break;
-        case 1:
-            mUnk_1b1f4 = v6 + a2;
-            v9 = 3;
-            v10 = mUnk_1b1fc + mUnk_1b1f8 << 2;
-            if (v10 + 4 > v3 && (v9 = v3 - v10 - 1) < 0) {
-                v9 = 0;
+        case SIGN_MEMO_MOVE_COLUMN:
+            mSelectedColumn = oldColumn + value;
+            lastColumn = 3;
+            rowStart = mScroll + mSelectedRow << 2;
+            if (rowStart + 4 > count && (lastColumn = count - rowStart - 1) < 0) {
+                lastColumn = 0;
             }
-            v11 = mUnk_1b1f4;
-            if (v11 < 0) {
-                mUnk_1b1f4 = 0;
-            } else if (v11 > v9) {
-                mUnk_1b1f4 = v9;
+            column = mSelectedColumn;
+            if (column < 0) {
+                mSelectedColumn = 0;
+            } else if (column > lastColumn) {
+                mSelectedColumn = lastColumn;
             }
             break;
-        case 2:
-            if (a2 < 0) {
-                if (v5 > 0) {
-                    mUnk_1b1f8 = v5 - 1;
+        case SIGN_MEMO_MOVE_ROW:
+            if (value < 0) {
+                if (oldRow > 0) {
+                    mSelectedRow = oldRow - 1;
                 } else {
-                    mUnk_1b1fc = v7 - 1;
-                    mUnk_1b1f8 = 0;
+                    mScroll = oldScroll - 1;
+                    mSelectedRow = 0;
                 }
-            } else if (v5 <= 0) {
-                mUnk_1b1f8 = 1;
+            } else if (oldRow <= 0) {
+                mSelectedRow = 1;
             } else {
-                mUnk_1b1fc = v7 + 1;
-                mUnk_1b1f8 = 1;
+                mScroll = oldScroll + 1;
+                mSelectedRow = 1;
             }
             break;
-        case 3:
-            mUnk_1b1fc = v7 + a2;
+        case SIGN_MEMO_MOVE_SCROLL:
+            mScroll = oldScroll + value;
             break;
     }
-    v12 = mUnk_1b1fc;
-    if (v12 < 0) {
-        mUnk_1b1fc = 0;
+    scroll = mScroll;
+    if (scroll < 0) {
+        mScroll = 0;
     } else {
-        v13 = mUnk_1b200;
-        if (v12 > v13) {
-            mUnk_1b1fc = v13;
+        scrollMax = mScrollMax;
+        if (scroll > scrollMax) {
+            mScroll = scrollMax;
         }
     }
-    if (mUnk_1b1f4 + (mUnk_1b1fc + mUnk_1b1f8 << 2) >= v3) {
-        mUnk_1b1f8 = 0;
+    if (mSelectedColumn + (mScroll + mSelectedRow << 2) >= count) {
+        mSelectedRow = 0;
     }
-    mUnk_1b1f0 = mUnk_1b1f4 + (mUnk_1b1fc + mUnk_1b1f8 << 2);
-    if (mUnk_1b1fc != v7) {
-        v14 = mUnk_1b1ac.mPosition.mX;
-        b8.mY = mUnk_1b1ac.mPosition.mY;
-        b8.mX = v14;
-        b8.mY = mUnk_1b1fc * -0x38000;
-        mUnk_1b1ac.StartMoveByFrames(&b8, a4);
-        func_ov030_020d1ecc(mUnk_1b1fc << 2);
-        if (mUnk_1b200 != 0) {
-            struct Vec2 *p = &mUnk_1adb0[2].mUnk_8c.mPosition;
-            b8.mX = mUnk_1adb0[2].mUnk_8c.mPosition.mX;
-            b8.mY = p->mY;
-            b8.mY = (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000;
-            mUnk_1adb0[2].mUnk_8c.StartMoveByFrames(&b8, a4);
+    mSelectedIndex = mSelectedColumn + (mScroll + mSelectedRow << 2);
+    if (mScroll != oldScroll) {
+        moverX = mScrollMover.mPosition.mX;
+        listTarget.mY = mScrollMover.mPosition.mY;
+        listTarget.mX = moverX;
+        listTarget.mY = mScroll * -0x38000;
+        mScrollMover.StartMoveByFrames(&listTarget, scrollFrames);
+        QueueIconPalettes(mScroll << 2);
+        if (mScrollMax != 0) {
+            struct Vec2 *p = &mSprites[2].mMover.mPosition;
+            listTarget.mX = mSprites[2].mMover.mPosition.mX;
+            listTarget.mY = p->mY;
+            listTarget.mY = (s32) (((s64) (mScroll << 0x12) << 0xc) / (mScrollMax << 0xc)) + 0x38000;
+            mSprites[2].mMover.StartMoveByFrames(&listTarget, scrollFrames);
         }
         gSoundManager.StartSeqArc(0xf2);
     }
-    v17 = mUnk_1b1f8;
-    v18 = mUnk_1b1f4;
-    s32 sum = v18 + (v17 << 2);
-    if (sum == v8) {
+    row = mSelectedRow;
+    newColumn = mSelectedColumn;
+    s32 slot = newColumn + (row << 2);
+    if (slot == oldSlot) {
         return;
     }
-    b0.mX = (v18 + (v18 << 1) << 0x10) + 0x17000;
-    b0.mY = v17 * 0x38000 + 0x27000;
-    mUnk_1adb0[4].mUnk_8c.StartMoveByFrames(&b0, a3);
+    cursorTarget.mX = (newColumn + (newColumn << 1) << 0x10) + 0x17000;
+    cursorTarget.mY = row * 0x38000 + 0x27000;
+    mSprites[4].mMover.StartMoveByFrames(&cursorTarget, cursorFrames);
     gSoundManager.StartSeqArc(0xf2);
 }
 
-void CSignMemoListState::func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    u16 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CSignMemoListState::QueueScreenRect(s32 taskType, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 width, s32 height) {
+    u16 *source;
+    s32 dstOffset;
+    s32 row;
+    s32 rowSize;
 
-    v1 = &mUnk_1ad58.mScreenFile.GetRawData()[a2 + (a3 << 5)];
-    v2 = (a5 << 5) + a4 << 1;
-    v3 = 0;
-    if (a7 <= 0) {
+    source = &mBgFiles.mScreenFile.GetRawData()[srcX + (srcY << 5)];
+    dstOffset = (dstY << 5) + dstX << 1;
+    row = 0;
+    if (height <= 0) {
         return;
     }
-    v4 = ((a6 << 1));
+    rowSize = ((width << 1));
     do {
-        NNS_GfdRegisterNewVramTransferTask(a1, v2, &v1[v3 * 0x20], v4);
-        v2 += 0x40;
-        v3++;
-    } while (v3 < a7);
+        NNS_GfdRegisterNewVramTransferTask(taskType, dstOffset, &source[row * 0x20], rowSize);
+        dstOffset += 0x40;
+        row++;
+    } while (row < height);
 }
 
-void CSignMemoListState::func_ov030_020d2b4c(struct BgFiles *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    u16 *base = a1->mScreenFile.GetRawData();
-    u16 *s = base + (a2 + (a3 << 5));
-    u16 *d = base + ((a5 << 5) + a4);
-    for (s32 i = 0; i < a7; i++) {
-        MIi_CpuCopy16(s + i * 0x20, d + i * 0x20, a6 << 1);
+void CSignMemoListState::CopyScreenRect(struct BgFiles *files, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 width,
+                                        s32 height) {
+    u16 *screenData = files->mScreenFile.GetRawData();
+    u16 *source = screenData + (srcX + (srcY << 5));
+    u16 *dest = screenData + ((dstY << 5) + dstX);
+    for (s32 i = 0; i < height; i++) {
+        MIi_CpuCopy16(source + i * 0x20, dest + i * 0x20, width << 1);
     }
 }

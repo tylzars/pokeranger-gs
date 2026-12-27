@@ -69,7 +69,7 @@ BOOL CFieldTargetObjectMagmaFloor::CheckPlayerHit(CFieldContext *context) {
         return FALSE;
     }
     playerPosition = player->GetPosition();
-    if (in39b0(playerPosition, (struct RectS32 *) &mAreaShape.mUnk_08)) {
+    if (in39b0(playerPosition, (struct RectS32 *) &mAreaShape.mRect)) {
         Vec2 pos = *player->GetPosition();
         Vec2 *own = GetPosition();
         pos.mX -= own->mX;
@@ -96,16 +96,16 @@ void CFieldTargetObjectMagmaFloor::SetPlacementData(s32 kind, s32 width, s32 hei
     CFieldTargetObject::SetPlacementData(kind, width, height, damage, value4, value5);
     newWidth = width << 0xc;
     newHeight = height << 0xc;
-    oldWidth = mBlockShape.mUnk_08.mUnk_08;
-    oldHeight = mBlockShape.mUnk_08.mUnk_0c;
-    centerY = mBlockShape.mUnk_08.mUnk_04 + oldHeight / 2;
-    mBlockShape.mUnk_08.mUnk_00 = mBlockShape.mUnk_08.mUnk_00 + oldWidth / 2 - newWidth / 2;
-    mBlockShape.mUnk_08.mUnk_04 = centerY - newHeight / 2;
-    mBlockShape.mUnk_08.mUnk_08 = newWidth;
-    mBlockShape.mUnk_08.mUnk_0c = newHeight;
-    mBlockShape.mUnk_1c = 0;
+    oldWidth = mBlockShape.mRect.mUnk_08;
+    oldHeight = mBlockShape.mRect.mUnk_0c;
+    centerY = mBlockShape.mRect.mUnk_04 + oldHeight / 2;
+    mBlockShape.mRect.mUnk_00 = mBlockShape.mRect.mUnk_00 + oldWidth / 2 - newWidth / 2;
+    mBlockShape.mRect.mUnk_04 = centerY - newHeight / 2;
+    mBlockShape.mRect.mUnk_08 = newWidth;
+    mBlockShape.mRect.mUnk_0c = newHeight;
+    mBlockShape.mIsCapsule = 0;
     if (mEnabled != 0) {
-        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED;
+        mBlockShape.mFlags = mBlockShape.mFlags | FIELD_SHAPE_ENABLED;
     }
     mIsBlockShapeEnabled = 1;
 }

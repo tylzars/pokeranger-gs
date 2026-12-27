@@ -55,8 +55,8 @@ void CEnvEffectRain::Reset() {
         mAnimRecords[part] = NULL;
         part++;
     } while (part < 4);
-    mUnk_3e0 = 0;
-    mUnk_3e2 = 0;
+    mUnused3E0 = 0;
+    mUnused3E2 = 0;
     mParticleCount = 0x30;
     mSplashCount = 0x10;
     mDepthCount = mParticleCount;
@@ -287,7 +287,7 @@ void CEnvEffectRain::InitParticles(s32 a1) {
         for (; i < mParticleCount; i++, sprite++) {
             s32 speed;
             sprite->mAlpha = data_020c20bc_inline(4) + 8;
-            sprite->mUnk_02 = 0x7fff;
+            sprite->mUnused02 = 0x7fff;
             sprite->mX = (i % 16) * 18 + (func_0202cf6c_inline() % 16 - 8);
             sprite->mY = ((i & 0xfff0) >> 4) * 24;
             sprite->mPositionX = (sprite->mX + mViewX) << 12;
@@ -306,7 +306,7 @@ void CEnvEffectRain::InitParticles(s32 a1) {
     for (j = 0; j < mSplashCount; sprite++, j++) {
         sprite->mTimer = 0;
         sprite->mAlpha = 31;
-        sprite->mUnk_02 = 0x7fff;
+        sprite->mUnused02 = 0x7fff;
         sprite->mX = j * 8 + 32;
         sprite->mY = 128;
         sprite->mPositionX = (sprite->mX + mViewX) << 12;

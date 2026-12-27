@@ -18,7 +18,7 @@ public:
     virtual void ReleaseScreen();
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
-    virtual void func_v9();
+    virtual void NopScreen();
     virtual void UpdateAfterVBlank();
 
     /* 08 */ PokemonDetail mPokemonDetail;
@@ -36,7 +36,7 @@ public:
     virtual void ReleaseScreen();
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
-    virtual void func_v9();
+    virtual void NopScreen();
     virtual void UpdateAfterVBlank();
     void SetMatchMarkerVisible(s32 a1, BOOL a2);
     void SetPartyMemberMatched(s32 a1, BOOL a2);

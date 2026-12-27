@@ -83,7 +83,7 @@ void CCaptureUpperPokemonScreen::DrawScreen() {
     mMenuManager.Draw();
 }
 
-void CCaptureUpperPokemonScreen::func_v9() {
+void CCaptureUpperPokemonScreen::NopScreen() {
     mMenuManager.NopMenuManager();
 }
 
@@ -251,7 +251,7 @@ void CCaptureUpperPartyScreen::DrawScreen() {
     mMenuManager.Draw();
 }
 
-void CCaptureUpperPartyScreen::func_v9() {
+void CCaptureUpperPartyScreen::NopScreen() {
     mMenuManager.NopMenuManager();
 }
 

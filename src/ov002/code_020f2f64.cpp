@@ -122,7 +122,7 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
         return FALSE;
     }
     playerPosition = player->GetPosition();
-    isInside = ((RRect_150 *) &mAreaShape.mUnk_08)->has(playerPosition);
+    isInside = ((RRect_150 *) &mAreaShape.mRect)->has(playerPosition);
     if (isInside != FALSE && context->mStateId == 1) {
         if (frames < 0x1e) {
             frames = 0x1e;

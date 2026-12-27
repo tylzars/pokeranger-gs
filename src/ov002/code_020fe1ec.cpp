@@ -396,7 +396,7 @@ void CFieldWildPokemon::StartMoveByFrames(Vec2 *goal, s32 frameCount) {
 
     position = (GetPosition());
     angle = FX_Atan2Idx(goal->mY - position->mY, goal->mX - position->mX);
-    isAnimLocked = (mUnk_7dc & 4) != 0;
+    isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == 0) {
         SetAnim(2, 0);
     }
@@ -429,7 +429,7 @@ void CFieldWildPokemon::MoveToPoint(struct Vec2 *goal) {
         }
     }
     SetFacingAngle(FX_Atan2Idx(offsetY, offsetX));
-    isAnimLocked = (mUnk_7dc & 4) != 0;
+    isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == 0) {
         SetAnim(2, 0);
     }
@@ -532,7 +532,7 @@ void CFieldPokemon::FindPlayerInSightFromEffect(s32 range, s32 spread, Vec2 *cen
     Vec2 *startPointer;
     Vec2 start;
 
-    effect = mUnk_5b0[0];
+    effect = mEffects[0];
     if (!effect) {
         position = GetPosition();
         s32 positionX = position->mX;
@@ -720,7 +720,7 @@ void CFieldWildPokemon::StartMoveToPointAtSpeed(Vec2 *goal, s32 speed) {
 void CFieldWildPokemon::StartWait(s32 frameCount) {
     s32 isAnimLocked;
 
-    isAnimLocked = (mUnk_7dc & 4) != 0;
+    isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == 0) {
         SetAnim(1, 0);
     }
@@ -734,7 +734,7 @@ void CFieldWildPokemon::StartWait(s32 frameCount) {
 void CFieldWildPokemon::StartWaitFacing(s32 angle) {
     s32 isAnimLocked;
 
-    isAnimLocked = (mUnk_7dc & 4) != 0;
+    isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == 0) {
         SetAnim(1, 0);
     }

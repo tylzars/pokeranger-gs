@@ -193,4 +193,4 @@ void CFieldMapJumpState::Leave(CFieldContext *context) {
 
 void CFieldMapJumpState::DrawState() {}
 
-Unkov002_020dfeec gFieldMapJumpState;
+FieldMapJumpStateHolder gFieldMapJumpState;

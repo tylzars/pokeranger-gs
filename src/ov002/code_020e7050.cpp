@@ -387,7 +387,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->Enable();
             mSecondActor->mAlpha = 0;
             mSecondActor->StartAlphaFade(31, 30);
-            mSecondActor->mUnk_5e0.Disable();
+            mSecondActor->mShadow.Disable();
             mWaitFrames = 0;
             mState = 9;
             return;
@@ -456,8 +456,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->mAlpha = 0;
             mPartnerActor->StartAlphaFade(31, 30);
             mSecondActor->StartAlphaFade(31, 30);
-            mPartnerActor->mUnk_5e0.Disable();
-            mSecondActor->mUnk_5e0.Disable();
+            mPartnerActor->mShadow.Disable();
+            mSecondActor->mShadow.Disable();
             mState = 16;
             return;
         case 16:
@@ -502,8 +502,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             mPartnerActor->StartAlphaFade(0, 30);
             mSecondActor->StartAlphaFade(0, 30);
-            mPartnerActor->mUnk_5e0.Disable();
-            mSecondActor->mUnk_5e0.Disable();
+            mPartnerActor->mShadow.Disable();
+            mSecondActor->mShadow.Disable();
             mWaitFrames = 0;
             mState = 20;
             return;
@@ -540,8 +540,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->mAlpha = 0;
             mPartnerActor->StartAlphaFade(31, 30);
             mSecondActor->StartAlphaFade(31, 30);
-            mPartnerActor->mUnk_5e0.Disable();
-            mSecondActor->mUnk_5e0.Disable();
+            mPartnerActor->mShadow.Disable();
+            mSecondActor->mShadow.Disable();
             mState = 25;
             return;
         case 25:

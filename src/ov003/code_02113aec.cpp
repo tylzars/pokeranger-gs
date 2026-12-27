@@ -79,7 +79,7 @@ s32 CSkyUpperFreeMap::UpdateScreen() {
 
 void CSkyUpperFreeMap::DrawScreen() {}
 
-void CSkyUpperFreeMap::func_v9() {}
+void CSkyUpperFreeMap::NopScreen() {}
 
 void CSkyUpperFreeMap::UpdateAfterVBlank() {}
 
