@@ -128,7 +128,7 @@ CCaptureCheckReleaseState data_ov003_021227ac;
 
 static inline CCapturePlayer *func_ov003_020fc174_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *a = ((CCapturePlayer **) data_ov003_0211e230)[i];
+        CCapturePlayer *a = data_ov003_0211e230->mUnk_00[i];
 
         if (a != NULL && a->mUnk_159 != 0 && a->mUnk_158 == 0) {
             return a;
@@ -264,7 +264,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(struct Unkov003_020fc174B *a1
     CActor *v23;
     CPlayerGauge *v24;
 
-    v1 = (CCapturePlayer **) data_ov003_0211e230;
+    v1 = data_ov003_0211e230->mUnk_00;
     v2 = 0;
     while (TRUE) {
         v3 = v1[v2];

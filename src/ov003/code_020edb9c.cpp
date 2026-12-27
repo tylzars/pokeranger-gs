@@ -1548,7 +1548,7 @@ void CCapturePokemon::func_ov003_020f1c34() {
 
 static inline CCapturePlayer *func_ov003_020f1d14_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *a = ((CCapturePlayer **) data_ov003_0211e230)[i];
+        CCapturePlayer *a = data_ov003_0211e230->mUnk_00[i];
 
         if (a != NULL && a->mUnk_159 == 1) {
             return a;

@@ -101,7 +101,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
                 mUnk_2438 = data_ov003_0211e224;
                 v3 = 0;
                 for (;;) {
-                    v4 = ((*(CCapturePlayer ***) &data_ov003_0211e230))[v3];
+                    v4 = data_ov003_0211e230->mUnk_00[v3];
                     if (!(!v4 || v4->mUnk_159 != 1)) {
                         break;
                     }

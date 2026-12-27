@@ -39,6 +39,13 @@ public:
         return (CCapturePokemon *) it->func_02012f54();
     }
 
+    class CCapturePokemon *func_02012934(CActor *a1, s32 a2) {
+        return (class CCapturePokemon *) CActorManage::func_02012934(a1, a2);
+    }
+    class CCapturePokemon *func_02012dd0(u32 a1) {
+        return (class CCapturePokemon *) CActorManage::func_02012dd0(a1);
+    }
+
     CCapturePokemon *func_ov003_020f3408(s32 a1);
     void func_ov003_020f3464();
     void func_ov003_020f34cc();

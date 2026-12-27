@@ -414,7 +414,7 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
         return;
     }
     CCaptureDeltaLine *v2 = mUnk_1c;
-    v3 = (CCapturePlayer **) data_ov003_0211e230;
+    v3 = data_ov003_0211e230->mUnk_00;
     v4 = 0;
     do {
         v6 = v3[v4];
@@ -702,7 +702,7 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Unk020031ac *a2) {
     struct Unk020031ac b0;
     struct Unk020031ac b1;
 
-    if ((u32) func_ov003_020e4d80((CCapturePlayer **) v1) <= 2) {
+    if ((u32) func_ov003_020e4d80(v1->mUnk_00) <= 2) {
         return 0xff;
     }
     v2 = func_ov003_020e8f80_inline(v1, a1);

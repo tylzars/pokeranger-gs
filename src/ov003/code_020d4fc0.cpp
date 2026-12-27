@@ -32,7 +32,7 @@ s32 data_ov003_0211abac[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8
 
 static inline CCapturePlayer *func_ov003_020d4fc0_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *p = ((CCapturePlayer **) data_ov003_0211e230)[i];
+        CCapturePlayer *p = data_ov003_0211e230->mUnk_00[i];
         if (p != 0 && p->mUnk_159 == 1) {
             return p;
         }

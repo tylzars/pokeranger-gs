@@ -765,7 +765,7 @@ void CCaptureContext::func_ov003_020d3198(s32 a1) {
         b[0] = link->mUnk_04;
         b[1] = link->mUnk_06;
     }
-    func_ov003_020e4824((CCapturePlayer **) manager, 0, (UnkU8x2 *) b, count);
+    func_ov003_020e4824(manager->mUnk_00, 0, (UnkU8x2 *) b, count);
 }
 
 #pragma opt_propagation reset
@@ -1383,7 +1383,7 @@ s32 CCaptureContext::func_ov003_020d4160() {
     }
     v3 = mUnk_10;
     if ((v3 == 1 || v3 == 6 || v3 == 0) && v1->func_ov003_020f3ac0() != 0 &&
-        func_ov003_020e4ecc((CCapturePlayer **) data_ov003_0211e230) == 0) {
+        func_ov003_020e4ecc(data_ov003_0211e230->mUnk_00) == 0) {
         return 1;
     }
     return 0;

@@ -303,7 +303,7 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
     } while (v1 < 8);
     v4 = 0;
     v2->mUnk_20 = v4;
-    v5 = *(CCapturePlayer **) data_ov003_0211e230;
+    v5 = data_ov003_0211e230->mUnk_00[0];
     v6 = &v5->mUnk_98;
     v6->mUnk_48 = v4;
     v6->mUnk_4e = v4;

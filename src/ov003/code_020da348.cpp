@@ -255,7 +255,7 @@ s32 Unkov003_020da348::func_ov003_020da8bc() {
             v3 <<= 1;
         }
         v4 = mUnk_1804;
-        v5 = *(s32 *) func_ov003_020d0fc4();
+        v5 = (s32) func_ov003_020d0fc4()->mUnk_00[0];
         v6 = 0;
         v7 = ((CCapturePlayer *) v5)->mUnk_1e;
         v8 = 0;

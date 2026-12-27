@@ -21,7 +21,7 @@
 #include "ov003/code_020dd640.h"
 
 s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
-    CCapturePlayer *p = (CCapturePlayer *) this;
+    CCapturePlayer *p = this;
     u8 *args = (u8 *) a1;
     s32 v1;
     s32 v3;
@@ -142,7 +142,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
             v9 = func_ov003_020e2908(a1);
         }
         spc.func_02012f04(v3);
-        v11 = (CCapturePokemon *) spc.func_02012f54();
+        v11 = CCapturePokemonManage::func_02012f54(&spc);
         if (v11) {
             do {
                 v13 = v11->mUnk_08 & 0xff;
@@ -164,7 +164,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
                     v19 = v2;
                     v19->func_v5(v13, (s16) v18, v16, v6);
                 }
-                v11 = (CCapturePokemon *) spc.func_02012f54();
+                v11 = CCapturePokemonManage::func_02012f54(&spc);
             } while (v11);
         }
     }
@@ -314,7 +314,7 @@ void Unkov003_020e45d8::func_ov003_020e461c(s32 a1, s32 a2, CCaptureContext *a3)
             }
         }
     }
-    func_ov003_020e4820((CCapturePlayer **) this);
+    func_ov003_020e4820(mUnk_00);
     func_ov003_020e69f0();
     if (!a3->func_ov003_020d40cc()) {
         v3 = new Unkov003_020e461c;

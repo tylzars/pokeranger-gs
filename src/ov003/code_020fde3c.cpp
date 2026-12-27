@@ -54,7 +54,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
     v2 = data_ov003_0211e230;
     switch (v1) {
         case 0:
-            return func_ov003_020e4d80((CCapturePlayer **) v2);
+            return func_ov003_020e4d80(v2->mUnk_00);
         case 1:
             return (s32) v2->mUnk_00[a0->mUnk_04];
         case 2:
