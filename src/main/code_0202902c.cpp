@@ -425,7 +425,7 @@ struct Unk02029a60 *UnkStruct_02029a00::func_02029a60(s32 a1) {
     v1 = 0;
     v2 = func_0202a34c(2, a1);
     if (v2 != -1) {
-        v1 = ((struct Unk02029a60C *) mUnk_1c0[v2].mUnk_04)->mUnk_0c;
+        v1 = (struct Unk02029a60 *) mUnk_1c0[v2].mUnk_04->mUnk_0c;
     }
     return v1;
 }

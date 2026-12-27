@@ -506,8 +506,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
     if (a4 & 4) {
         b = (s32) func_0200f4a8(this, a1, c, (CActorDLCell **) b, a3, a4, h, p, a5, a6);
     } else {
-        b = func_0200fbcc((struct Unk0200fbcc *) this, a1, c, (s32) b, (s32) a3, (s32) a4, h, p,
-                          (CActorG2dCell *) a5, (s32) a6);
+        b = func_0200fbcc((struct Unk0200fbcc *) this, a1, c, b, a3, a4, h, p, (CActorG2dCell *) a5, a6);
     }
     struct Unk020031ac *q = c->mUnk_24;
     mUnk_28 = (struct Unk0200da64C *) b;

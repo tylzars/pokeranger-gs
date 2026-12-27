@@ -108,8 +108,8 @@ static inline void func_02013018_inline6(struct CommandListWriter *a0) {
     }
 }
 
-s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02113460Y *a2, struct Unk0200cdd8 *a3, s32 a4,
-                                s32 *a5) {
+s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02113460Y *a2, struct Unk0200cdd8 *a3,
+                  s32 a4, s32 *a5) {
     if (a0 != NULL && a3 != NULL) {
         a3->func_0200cdd8();
         if (a1 == NULL) {

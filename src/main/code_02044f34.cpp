@@ -995,9 +995,8 @@ void CCommuScene::func_02046cc4() {
     v3 = &data_020b874c.mUnk_12c[(v2 = data_020b99f8->func_v29())];
     v3->mUnk_08 = data_020bd32c.func_0205e3b0();
     data_020b874c.mUnk_10a0[v2].mUnk_00 =
-        *(u16 *) &((struct Unk020bd320A *) ((v4 = (s32 *) data_020bd32c.mUnk_00) +
-                                  (v5 = data_020bd32c.mUnk_04)))
-            ->mUnk_18d0[data_020bd32c.func_0205e3d8()];
+        *(u16 *) &((struct Unk020bd320A *) ((v4 = (s32 *) data_020bd32c.mUnk_00) + (v5 = data_020bd32c.mUnk_04)))
+             ->mUnk_18d0[data_020bd32c.func_0205e3d8()];
     data_020b874c.mUnk_10a0[v2].mUnk_02 =
         ((struct Unk020bd320A *) (v4 + v5))->mUnk_1af8 ^ ((struct Unk020bd320A *) (v4 + v5))->mUnk_1db8;
     v3->mUnk_0a = (u32) (v4[v5] << 0x1f) >> 0x1f;

@@ -3883,8 +3883,6 @@ void UnkStruct_020287f4::func_020289b8(s32 a1) {
     }
 }
 
-s32 func_02023088(...);
-
 void UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
     u32 v2;
     CEnvEffectBase *v5;

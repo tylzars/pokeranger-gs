@@ -103,8 +103,7 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk02
                     a3 += *bank << 3;
                 }
                 for (u32 j = 0; j < *bank; j++) {
-                    NNSG2dCellDataWithBR *data =
-                        NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) bank, (u16) j);
+                    NNSG2dCellDataWithBR *data = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) bank, (u16) j);
                     new (cell) CActorG2dCell(data);
                     cell++;
                 }

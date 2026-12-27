@@ -140,7 +140,7 @@ void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, class CMultiPlayQuestSel
 }
 
 void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(s32 a1) {
-    if (((CMultiPlayMenuScene *) this)->func_02062524() != 0) {
+    if (func_02062524() != 0) {
         return;
     }
     if (func_ov026_020d023c((s32) this) != 0) {
@@ -157,7 +157,7 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(s32 a1) {
     if (func_ov026_020d21f0(mUnk_2420, a1) == 0) {
         return;
     }
-    ((CMultiPlayQuestSelectMemberScene *) this)->func_ov026_020dcaec();
+    func_ov026_020dcaec();
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v29() {

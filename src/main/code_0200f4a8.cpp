@@ -113,8 +113,8 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                 if ((a5 & 8) && f[k2] != 0) {
                     w = 1;
                 }
-                func_02013018(n, (CTextureBase *) a0->mUnk_20[m].mUnk_00,
-                                    (a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0, &v->mUnk_10, w, &t);
+                func_02013018(n, (CTextureBase *) a0->mUnk_20[m].mUnk_00, (a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0,
+                              &v->mUnk_10, w, &t);
                 r += u + sizeof(CActorDLCell);
                 v->mUnk_30 = t;
                 v->mUnk_34 = (a5 & 0x20) != 0;
@@ -126,8 +126,8 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                         z->mUnk_0c[j] = v;
                     }
                     m = a6[c[i].mUnk_04];
-                    func_02013018(n, (CTextureBase *) a0->mUnk_20[m].mUnk_00, 0, &v->mUnk_10,
-                                        (a5 & 8) && f[k2] != 0, &t);
+                    func_02013018(n, (CTextureBase *) a0->mUnk_20[m].mUnk_00, 0, &v->mUnk_10, (a5 & 8) && f[k2] != 0,
+                                  &t);
                     r += u + sizeof(CActorDLCell);
                     v->mUnk_30 = t;
                     v->mUnk_34 = 1;

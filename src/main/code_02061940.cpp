@@ -77,8 +77,7 @@ s32 CCaptureToFieldScene::func_v2() {
         Set48(w->mUnk_28.mUnk_0b);
         if (w->mUnk_00 == 1) {
             for (u32 v4 = 0; v4 < g->mUnk_00; v4++) {
-                Unk0205f25c *v6 =
-                    (Unk0205f25c *) data_020bd37c.func_0205f25c(func_02061940_inline2(g, v4)->mUnk_04);
+                Unk0205f25c *v6 = data_020bd37c.func_0205f25c(func_02061940_inline2(g, v4)->mUnk_04);
                 s32 v7 = func_02061940_inline2(g, v4)->mUnk_00;
                 if (v7 != 0) {
                     data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 |= 1 << (u16) v7;
@@ -103,10 +102,7 @@ s32 CCaptureToFieldScene::func_v2() {
             d->mUnk_08 = (d->mUnk_08 & ~1) | 1;
             d->func_0205db34(0);
             for (u32 v10 = 0; v10 < g->mUnk_00; v10++) {
-                d->func_0205daf4((data_020bd37c.func_0205f25c(
-                                      func_02061940_inline2(g, v10)->mUnk_04))
-                                     ->mUnk_2e,
-                                 2, 0);
+                d->func_0205daf4((data_020bd37c.func_0205f25c(func_02061940_inline2(g, v10)->mUnk_04))->mUnk_2e, 2, 0);
             }
         }
         d->func_0205d3ac(s->mUnk_05);
