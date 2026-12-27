@@ -67,23 +67,23 @@ void CDemoObject::ResetParams() {
     mTextureDraw.mTextureData = NULL;
 }
 
-void CDemoObject::Update(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CDemoObject::Update(s32 frames) {
+    s32 state;
+    s32 isMoving;
+    s32 moveKind;
 
     if ((mFlags & DEMO_OBJECT_SCRIPT_RUNNING) != 0) {
         mScriptRunner.ExecInstructions(0xfffff);
     }
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case DEMO_OBJECT_STATE_MOVING:
-            v2 = 0;
-            v3 = mMover.mMoveKind;
-            if (v3 != MOVER_KIND_NONE && v3 != 6) {
-                v2 = 1;
+            isMoving = 0;
+            moveKind = mMover.mMoveKind;
+            if (moveKind != MOVER_KIND_NONE && moveKind != 6) {
+                isMoving = 1;
             }
-            if (v2 == 0) {
+            if (isMoving == 0) {
                 mState = DEMO_OBJECT_STATE_IDLE;
             }
             break;
@@ -100,78 +100,78 @@ void CDemoObject::Update(s32 a1) {
             UpdateCircleMove();
             break;
     }
-    CActor::Update(a1);
+    CActor::Update(frames);
     UpdateSpeedChange();
     UpdateScaleChange();
     UpdateAlphaChange();
     UpdateRotation();
 }
 
-static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
-    a->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a->mMover.mGoal.mX = x;
-    a->mMover.mGoal.mY = y;
+static inline void CDemoObject_SetPosition(CDemoObject *object, s32 x, s32 y) {
+    object->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    object->mMover.mGoal.mX = x;
+    object->mMover.mGoal.mY = y;
 }
 
 void CDemoObject::UpdateArcMove() {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v14;
-    s32 v15;
-    struct UnkS32x4 sp0;
+    s32 frameCount;
+    s32 tableIndex;
+    s32 cosine;
+    s32 radius;
+    s32 sine;
+    s32 arcHeight;
+    s32 alongOffset;
+    s32 acrossOffset;
+    s32 lineIndex;
+    s32 x;
+    s32 y;
+    struct UnkS32x4 axes;
 
-    s32 v1 = mMoveFrames + 1;
-    mMoveFrames = v1;
-    v2 = mMoveFrameCount;
-    if (v1 >= v2) {
-        mMoveFrames = v2;
+    s32 frames = mMoveFrames + 1;
+    mMoveFrames = frames;
+    frameCount = mMoveFrameCount;
+    if (frames >= frameCount) {
+        mMoveFrames = frameCount;
         mState = DEMO_OBJECT_STATE_IDLE;
     }
-    v3 = (u16) ((mMoveFrames << 0xf) / mMoveFrameCount) >> 4 << 1;
-    v4 = FX_SinCosTable_[v3 + 1];
-    v5 = mRadius;
-    v6 = FX_SinCosTable_[v3];
-    v7 = mArcHeight;
-    v8 = MUL_FIXED12_ROUNDED(v4, v5);
-    v9 = MUL_FIXED12_ROUNDED(v6, v7);
-    v10 = FX_Atan2Idx(mArcGoalY - mCenterY, mArcGoalX - mCenterX) >> 4 << 1;
-    func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = mCenterX;
-    v15 = mCenterY;
-    v14 += (FX_Mul(sp0.mUnk_00, v8) + FX_Mul(sp0.mUnk_08, v9));
-    v15 += (FX_Mul(sp0.mUnk_04, v8) + FX_Mul(sp0.mUnk_0c, v9));
-    CDemoObject_SetPosition(this, v14, v15);
+    tableIndex = (u16) ((mMoveFrames << 0xf) / mMoveFrameCount) >> 4 << 1;
+    cosine = FX_SinCosTable_[tableIndex + 1];
+    radius = mRadius;
+    sine = FX_SinCosTable_[tableIndex];
+    arcHeight = mArcHeight;
+    alongOffset = MUL_FIXED12_ROUNDED(cosine, radius);
+    acrossOffset = MUL_FIXED12_ROUNDED(sine, arcHeight);
+    lineIndex = FX_Atan2Idx(mArcGoalY - mCenterY, mArcGoalX - mCenterX) >> 4 << 1;
+    func_02070dfc(&axes, FX_SinCosTable_[lineIndex], FX_SinCosTable_[lineIndex + 1]);
+    x = mCenterX;
+    y = mCenterY;
+    x += (FX_Mul(axes.mUnk_00, alongOffset) + FX_Mul(axes.mUnk_08, acrossOffset));
+    y += (FX_Mul(axes.mUnk_04, alongOffset) + FX_Mul(axes.mUnk_0c, acrossOffset));
+    CDemoObject_SetPosition(this, x, y);
 }
 
-static inline Unk020031acB UpdateMoveBySpeed_inline(const Vec2 &a, const Vec2 &b) {
-    s32 x = a.mX - b.mX;
-    s32 y = a.mY - b.mY;
+static inline Unk020031acB UpdateMoveBySpeed_inline(const Vec2 &goal, const Vec2 &position) {
+    s32 x = goal.mX - position.mX;
+    s32 y = goal.mY - position.mY;
     return Unk020031acB(x, y);
 }
 
-static inline s32 UpdateMoveBySpeed_inline2(Vec2 v) {
-    return ComputeApproxLength(v.mX, v.mY);
+static inline s32 UpdateMoveBySpeed_inline2(Vec2 offset) {
+    return ComputeApproxLength(offset.mX, offset.mY);
 }
 
 #pragma opt_propagation off
 void CDemoObject::UpdateMoveBySpeed() {
     Vec2 pos = *GetPosition();
-    Vec2 d;
-    d = UpdateMoveBySpeed_inline(*&mMoveGoal, pos);
-    if (UpdateMoveBySpeed_inline2(d) <= mSpeed) {
+    Vec2 offset;
+    offset = UpdateMoveBySpeed_inline(*&mMoveGoal, pos);
+    if (UpdateMoveBySpeed_inline2(offset) <= mSpeed) {
         pos = *&mMoveGoal;
         mState = DEMO_OBJECT_STATE_IDLE;
     } else {
-        s32 idx = FX_Atan2Idx(d.mY, d.mX) >> 4 << 1;
-        pos.mX += MUL_FIXED12_ROUNDED(mSpeed, FX_SinCosTable_[idx + 1]);
-        pos.mY += MUL_FIXED12_ROUNDED(mSpeed, FX_SinCosTable_[idx]);
+        s32 index = FX_Atan2Idx(offset.mY, offset.mX) >> 4 << 1;
+        pos.mX += MUL_FIXED12_ROUNDED(mSpeed, FX_SinCosTable_[index + 1]);
+        pos.mY += MUL_FIXED12_ROUNDED(mSpeed, FX_SinCosTable_[index]);
     }
     mMover.mMoveKind = MOVER_KIND_INSTANT;
     mMover.mGoal.mX = pos.mX;
@@ -179,336 +179,336 @@ void CDemoObject::UpdateMoveBySpeed() {
 }
 
 void CDemoObject::UpdateSway() {
-    Vec2 v = *GetPosition();
+    Vec2 position = *GetPosition();
 
     mSwayAngle += mSwayAnglePerCall;
-    v.mX = mCenterX + MUL_FIXED12_ROUNDED(mRadius, FX_SinCosTable_[(mSwayAngle >> 4) << 1]);
-    v.mY += mSpeed;
+    position.mX = mCenterX + MUL_FIXED12_ROUNDED(mRadius, FX_SinCosTable_[(mSwayAngle >> 4) << 1]);
+    position.mY += mSpeed;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mX = v.mX;
-    mMover.mGoal.mY = v.mY;
+    mMover.mGoal.mX = position.mX;
+    mMover.mGoal.mY = position.mY;
 }
 
 void CDemoObject::Draw() {
-    s32 v3;
-    s32 v4;
-    Vec2 *v1;
-    s32 v2;
+    s32 x;
+    s32 y;
+    Vec2 *position;
+    s32 scale;
 
     if ((mFlags & DEMO_OBJECT_TEXTURE_DRAW) != 0) {
         if (mAlpha == 0) {
             return;
         }
-        v1 = GetPosition();
-        v2 = mDrawImp.mScaleX;
-        v3 = v1->mX >> 0xc;
-        v4 = v1->mY - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 0xc;
-        SetDemoObjectDrawParams(&mTextureDraw, v3, v4, v2, GetSortKey());
+        position = GetPosition();
+        scale = mDrawImp.mScaleX;
+        x = position->mX >> 0xc;
+        y = position->mY - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 0xc;
+        SetDemoObjectDrawParams(&mTextureDraw, x, y, scale, GetSortKey());
         gRenderer.AddDrawable(&mTextureDraw);
         return;
     }
     CDemoActor::Draw();
 }
 
-void CDemoObject::StartArcMove(Vec2 *a1, s32 a2, s32 a3) {
-    Vec2 *v1;
-    s32 v2;
-    s32 v3;
+void CDemoObject::StartArcMove(Vec2 *goal, s32 arcHeight, s32 frameCount) {
+    Vec2 *position;
+    s32 deltaX;
+    s32 deltaY;
 
-    v1 = GetPosition();
-    v2 = a1->mX - v1->mX;
-    v3 = a1->mY - v1->mY;
-    mCenterX = GetPosition()->mX + (v2 >> 1);
-    mCenterY = GetPosition()->mY + (v3 >> 1);
-    mRadius = -ComputeApproxLength(v2, v3) >> 1;
-    mArcHeight = -a2;
-    mArcGoalX = a1->mX;
-    mArcGoalY = a1->mY;
-    mMoveFrameCount = a3;
+    position = GetPosition();
+    deltaX = goal->mX - position->mX;
+    deltaY = goal->mY - position->mY;
+    mCenterX = GetPosition()->mX + (deltaX >> 1);
+    mCenterY = GetPosition()->mY + (deltaY >> 1);
+    mRadius = -ComputeApproxLength(deltaX, deltaY) >> 1;
+    mArcHeight = -arcHeight;
+    mArcGoalX = goal->mX;
+    mArcGoalY = goal->mY;
+    mMoveFrameCount = frameCount;
     mMoveFrames = 0;
     mState = DEMO_OBJECT_STATE_ARCING;
 }
 
-void CDemoObject::StartMoveBySpeed(Vec2 *a1, s32 a2) {
-    Vec2 *v1;
-    u16 v2;
+void CDemoObject::StartMoveBySpeed(Vec2 *goal, s32 speed) {
+    Vec2 *position;
+    u16 angle;
 
-    mMoveGoal.mX = a1->mX;
-    mMoveGoal.mY = a1->mY;
-    v1 = GetPosition();
-    v2 = FX_Atan2Idx(a1->mY - v1->mY, a1->mX - v1->mX);
-    mSpeed = a2;
-    mMover.StartAngleMove(v2, a2);
+    mMoveGoal.mX = goal->mX;
+    mMoveGoal.mY = goal->mY;
+    position = GetPosition();
+    angle = FX_Atan2Idx(goal->mY - position->mY, goal->mX - position->mX);
+    mSpeed = speed;
+    mMover.StartAngleMove(angle, speed);
     mState = DEMO_OBJECT_STATE_MOVING_BY_SPEED;
 }
 
-void CDemoObject::StartSway(s32 a1, s32 a2) {
-    Vec2 *v1;
+void CDemoObject::StartSway(s32 anglePerCall, s32 radius) {
+    Vec2 *position;
 
     mSwayAngle = 0;
-    mSwayAnglePerCall = a1;
-    mRadius = a2;
-    v1 = GetPosition();
-    mCenterX = v1->mX;
-    mCenterY = v1->mY;
+    mSwayAnglePerCall = anglePerCall;
+    mRadius = radius;
+    position = GetPosition();
+    mCenterX = position->mX;
+    mCenterY = position->mY;
     mState = DEMO_OBJECT_STATE_SWAYING;
 }
 
-void CDemoObject::StartSpeedChange(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mSpeed = a1;
+void CDemoObject::StartSpeedChange(s32 speed, s32 frameCount) {
+    if (frameCount == 0) {
+        mSpeed = speed;
         return;
     }
     mSpeedFrames = 0;
-    mSpeedFrameCount = a2;
+    mSpeedFrameCount = frameCount;
     mStartSpeed = mSpeed;
-    mGoalSpeed = a1;
+    mGoalSpeed = speed;
 }
 
 void CDemoObject::UpdateSpeedChange() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 frames;
+    s32 frameCount;
+    s32 speed;
+    s32 startSpeed;
 
     if (mSpeedFrameCount == 0) {
         return;
     }
-    v1 = mSpeedFrames + 1;
-    mSpeedFrames = v1;
-    v2 = mSpeedFrameCount;
-    if (v1 >= v2) {
-        v3 = mGoalSpeed;
+    frames = mSpeedFrames + 1;
+    mSpeedFrames = frames;
+    frameCount = mSpeedFrameCount;
+    if (frames >= frameCount) {
+        speed = mGoalSpeed;
         mSpeedFrameCount = 0;
     } else {
-        v4 = mStartSpeed;
-        v3 = v4 + v1 * (mGoalSpeed - v4) / v2;
+        startSpeed = mStartSpeed;
+        speed = startSpeed + frames * (mGoalSpeed - startSpeed) / frameCount;
     }
-    mSpeed = v3;
+    mSpeed = speed;
 }
 #pragma opt_propagation reset
 
-void CDemoObject::StartScaleChange(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mDrawImp.mScaleX = a1;
-        mDrawImp.mScaleY = a1;
+void CDemoObject::StartScaleChange(s32 scale, s32 frameCount) {
+    if (frameCount == 0) {
+        mDrawImp.mScaleX = scale;
+        mDrawImp.mScaleY = scale;
         return;
     }
     mScaleFrames = 0;
-    mScaleFrameCount = a2;
+    mScaleFrameCount = frameCount;
     mStartScale = mDrawImp.mScaleX;
-    mGoalScale = a1;
+    mGoalScale = scale;
 }
 
 void CDemoObject::UpdateScaleChange() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 frames;
+    s32 frameCount;
+    s32 scale;
+    s32 startScale;
 
     if (mScaleFrameCount == 0) {
         return;
     }
-    v1 = mScaleFrames + 1;
-    mScaleFrames = v1;
-    v2 = mScaleFrameCount;
-    if (v1 >= v2) {
-        v3 = mGoalScale;
+    frames = mScaleFrames + 1;
+    mScaleFrames = frames;
+    frameCount = mScaleFrameCount;
+    if (frames >= frameCount) {
+        scale = mGoalScale;
         mScaleFrameCount = 0;
     } else {
-        v4 = mStartScale;
-        v3 = v4 + v1 * (mGoalScale - v4) / v2;
+        startScale = mStartScale;
+        scale = startScale + frames * (mGoalScale - startScale) / frameCount;
     }
-    mDrawImp.mScaleX = v3;
-    mDrawImp.mScaleY = v3;
+    mDrawImp.mScaleX = scale;
+    mDrawImp.mScaleY = scale;
 }
 
-void CDemoObject::StartAlphaChange(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mAlpha = a1;
+void CDemoObject::StartAlphaChange(s32 alpha, s32 frameCount) {
+    if (frameCount == 0) {
+        mAlpha = alpha;
         return;
     }
     mAlphaFrames = 0;
-    mAlphaFrameCount = a2;
+    mAlphaFrameCount = frameCount;
     mStartAlpha = mAlpha;
-    mGoalAlpha = a1;
+    mGoalAlpha = alpha;
 }
 
 void CDemoObject::UpdateAlphaChange() {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    s32 v4;
+    s32 frameCount;
+    s32 frames;
+    s16 alpha;
+    s32 startAlpha;
 
     if (mAlphaFrameCount == 0) {
         return;
     }
     mAlphaFrames = mAlphaFrames + 1;
-    v1 = mAlphaFrameCount;
-    v2 = mAlphaFrames;
-    if (v2 >= v1) {
-        v3 = mGoalAlpha;
+    frameCount = mAlphaFrameCount;
+    frames = mAlphaFrames;
+    if (frames >= frameCount) {
+        alpha = mGoalAlpha;
         mAlphaFrameCount = 0;
     } else {
-        v4 = mStartAlpha;
-        v3 = v4 + v2 * (mGoalAlpha - v4) / v1;
+        startAlpha = mStartAlpha;
+        alpha = startAlpha + frames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    mAlpha = v3;
+    mAlpha = alpha;
 }
 
-void CDemoObject::StartRotation(s32 a1, s32 a2) {
-    if (a2 != 0) {
+void CDemoObject::StartRotation(s32 rotation, s32 frameCount) {
+    if (frameCount != 0) {
         mRotationFrames = 0;
-        mRotationFrameCount = a2;
+        mRotationFrameCount = frameCount;
         mStartRotation = mRotation;
-        mGoalRotation = a1;
+        mGoalRotation = rotation;
         return;
     }
-    mRotation = a1;
-    mDrawImp.mAngle = a1;
+    mRotation = rotation;
+    mDrawImp.mAngle = rotation;
     mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
     mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
 }
 
 void CDemoObject::UpdateRotation() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 frames;
+    s32 frameCount;
+    s32 rotation;
+    s32 weighted;
 
     if (mRotationFrameCount == 0) {
         return;
     }
-    v1 = mRotationFrames + 1;
-    mRotationFrames = v1;
-    v2 = mRotationFrameCount;
-    v3 = mGoalRotation;
-    if (v1 >= v2) {
+    frames = mRotationFrames + 1;
+    mRotationFrames = frames;
+    frameCount = mRotationFrameCount;
+    rotation = mGoalRotation;
+    if (frames >= frameCount) {
         mRotationFrameCount = 0;
     } else {
-        v4 = mStartRotation * (v2 - v1) + v3 * v1;
-        v3 = v4 < 0 ? -(-v4 / v2) : v4 / v2;
+        weighted = mStartRotation * (frameCount - frames) + rotation * frames;
+        rotation = weighted < 0 ? -(-weighted / frameCount) : weighted / frameCount;
     }
-    mRotation = v3;
-    mDrawImp.mAngle = v3;
+    mRotation = rotation;
+    mDrawImp.mAngle = rotation;
     mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
     mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
 }
 
-static inline void Unk_SetPos(CActor *o, s32 x, s32 y) {
-    o->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    o->mMover.mGoal.mX = x;
-    o->mMover.mGoal.mY = y;
+static inline void SetDemoInstantPosition(CActor *actor, s32 x, s32 y) {
+    actor->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    actor->mMover.mGoal.mX = x;
+    actor->mMover.mGoal.mY = y;
 }
-static inline s32 Unk_Sin(u16 a) {
-    return (FX_SinCosTable_)[(a >> 4) * 2];
+static inline s32 DemoSinIdx(u16 angle) {
+    return (FX_SinCosTable_)[(angle >> 4) * 2];
 }
-static inline s32 Unk_Cos(u16 a) {
-    return (FX_SinCosTable_)[(a >> 4) * 2 + 1];
+static inline s32 DemoCosIdx(u16 angle) {
+    return (FX_SinCosTable_)[(angle >> 4) * 2 + 1];
 }
 void CDemoObject::UpdateCircleMove() {
     mCircleFrames++;
-    u16 ang = (mStartAngle * (mCircleFrameCount - mCircleFrames) + mGoalAngle * mCircleFrames) / mCircleFrameCount;
-    s32 r = mRadius;
-    s32 sin = Unk_Sin(ang);
-    s32 cos = Unk_Cos(ang);
-    Unk_SetPos(this, mCenterX + FX_Mul(cos, r), mCenterY + FX_Mul(sin, r));
+    u16 angle = (mStartAngle * (mCircleFrameCount - mCircleFrames) + mGoalAngle * mCircleFrames) / mCircleFrameCount;
+    s32 radius = mRadius;
+    s32 sin = DemoSinIdx(angle);
+    s32 cos = DemoCosIdx(angle);
+    SetDemoInstantPosition(this, mCenterX + FX_Mul(cos, radius), mCenterY + FX_Mul(sin, radius));
     if (mCircleFrames >= mCircleFrameCount) {
         mState = DEMO_OBJECT_STATE_IDLE;
     }
 }
 
-static inline void Unk_Set1f0(CDemoObject *o, s32 x, s32 y) {
-    o->mCenterX = x;
-    o->mCenterY = y;
+static inline void SetDemoObjectCenter(CDemoObject *object, s32 x, s32 y) {
+    object->mCenterX = x;
+    object->mCenterY = y;
 }
-void CDemoObject::StartCircleMove(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mRadius = a1;
-    mStartAngle = a2;
-    mGoalAngle = a3;
-    mCircleFrameCount = a4;
+void CDemoObject::StartCircleMove(s32 radius, s32 startAngle, s32 goalAngle, s32 frameCount) {
+    mRadius = radius;
+    mStartAngle = startAngle;
+    mGoalAngle = goalAngle;
+    mCircleFrameCount = frameCount;
     mCircleFrames = 0;
-    s32 idx = (u16) a2 >> 4;
-    s32 i = idx * 2;
-    s32 r = mRadius;
-    Vec2 *v3 = GetPosition();
-    s32 sin = (FX_SinCosTable_)[i];
-    s32 cos = (FX_SinCosTable_)[i + 1];
-    Unk_Set1f0(this, v3->mX - FX_Mul(cos, r), v3->mY - FX_Mul(sin, r));
+    s32 angleIndex = (u16) startAngle >> 4;
+    s32 tableIndex = angleIndex * 2;
+    s32 circleRadius = mRadius;
+    Vec2 *position = GetPosition();
+    s32 sin = (FX_SinCosTable_)[tableIndex];
+    s32 cos = (FX_SinCosTable_)[tableIndex + 1];
+    SetDemoObjectCenter(this, position->mX - FX_Mul(cos, circleRadius), position->mY - FX_Mul(sin, circleRadius));
     mState = DEMO_OBJECT_STATE_CIRCLING;
-    Vec2 *p = GetPosition();
-    Unk_SetPos(this, p->mX, p->mY);
+    Vec2 *newPosition = GetPosition();
+    SetDemoInstantPosition(this, newPosition->mX, newPosition->mY);
 }
 
-void SetDemoObjectDrawParams(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    a0->mUnk_04 = a4;
-    a0->mX = a1;
-    a0->mY = a2;
-    a0->mSortKey = a4;
+void SetDemoObjectDrawParams(CDemoObject::CDraw *draw, s32 x, s32 y, s32 scale, s32 sortKey) {
+    draw->mUnk_04 = sortKey;
+    draw->mX = x;
+    draw->mY = y;
+    draw->mSortKey = sortKey;
 }
 
-s32 CDemoObject::CDraw::func_v2(s32 a1, struct Vec2 *a2) {
-    s32 v1;
+s32 CDemoObject::CDraw::func_v2(s32 depth, struct Vec2 *view) {
+    s32 sortKey;
 
     G3_RestoreMtx(0);
-    v1 = mSortKey;
-    a1++;
-    if (v1 < 0) {
-        a1 = v1;
+    sortKey = mSortKey;
+    depth++;
+    if (sortKey < 0) {
+        depth = sortKey;
     }
-    G3_Translate(mX, mY, a1);
+    G3_Translate(mX, mY, depth);
     return 1;
 }
 
 // non-matching: regs, sched
-void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
-    struct Unkov028_020d59a0Z *v1;
-    struct TexturePalette *v2;
-    s32 v3;
-    CTexture *v5;
-    CTexture *v6;
-    s32 v7;
-    s32 v9;
-    u16 v11;
-    s16 v12;
-    s16 v13;
-    s16 v14;
-    u16 v15;
-    s16 v16;
+void CDemoObject::CDraw::func_v3(IDrawableListener *listener) {
+    struct DemoTextureData *textureData;
+    struct TexturePalette *palette;
+    s32 vramKey;
+    CTexture *texture;
+    CTexture *sizeTexture;
+    s32 width;
+    s32 height;
+    u16 texCoordS;
+    s16 top;
+    s16 left;
+    s16 right;
+    u16 texCoordT;
+    s16 bottom;
 
-    v1 = mTextureData;
-    if (!v1) {
+    textureData = mTextureData;
+    if (!textureData) {
         return;
     }
-    v2 = v1->mUnk_40;
-    v3 = v2->mVramKey;
-    G3_TexPlttBase((u16) v3 << 3, v2->mFormat);
-    v5 = mTextureData->mUnk_3c;
-    reg_G3_TEXIMAGE_PARAM = (u16) v5->mVramKey & -0xe0000001 | (v5->mFormat << 0x1a) | 0x40000000 |
-                            (v5->mWidthCode << 0x14) | (v5->mHeightCode << 0x17) | 0x30000;
+    palette = textureData->mTexturePalette;
+    vramKey = palette->mVramKey;
+    G3_TexPlttBase((u16) vramKey << 3, palette->mFormat);
+    texture = mTextureData->mTexture;
+    reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x40000000 |
+                            (texture->mWidthCode << 0x14) | (texture->mHeightCode << 0x17) | 0x30000;
     G3_PolygonAttr(0, 0, 3, mPolygonId, mActor->mAlpha, 0);
     G3_Color(0x7fff);
-    v6 = mTextureData->mUnk_3c;
-    v7 = 8 << v6->mWidthCode;
-    v9 = 8 << v6->mHeightCode;
+    sizeTexture = mTextureData->mTexture;
+    width = 8 << sizeTexture->mWidthCode;
+    height = 8 << sizeTexture->mHeightCode;
     G3_Begin(1);
     reg_G3_TEXCOORD = 0;
-    v13 = -(v7 >> 1);
-    v12 = -(v9 >> 1);
-    v14 = v7 >> 1;
-    v16 = v9 >> 1;
-    v11 = v7 << 0x14 >> 0x10;
-    G3_Vtx(v13, v12, 0);
-    v15 = v9 << 0x14 >> 0x10;
-    reg_G3_TEXCOORD = v11;
-    G3_VtxXY(v14, v12);
-    reg_G3_TEXCOORD = v11 | (v15 << 0x10);
-    G3_VtxXY(v14, v16);
-    reg_G3_TEXCOORD = v15 << 0x10;
-    G3_VtxXY(v13, v16);
+    left = -(width >> 1);
+    top = -(height >> 1);
+    right = width >> 1;
+    bottom = height >> 1;
+    texCoordS = width << 0x14 >> 0x10;
+    G3_Vtx(left, top, 0);
+    texCoordT = height << 0x14 >> 0x10;
+    reg_G3_TEXCOORD = texCoordS;
+    G3_VtxXY(right, top);
+    reg_G3_TEXCOORD = texCoordS | (texCoordT << 0x10);
+    G3_VtxXY(right, bottom);
+    reg_G3_TEXCOORD = texCoordT << 0x10;
+    G3_VtxXY(left, bottom);
     G3_End();
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }

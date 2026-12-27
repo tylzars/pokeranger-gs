@@ -90,16 +90,16 @@ void CDemoMenuState::func_v0(CDemoContext *param_1) {
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
-    v1 = &a1->mUnk_120;
+    v1 = &a1->mColorFilter;
     v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
     v1->StartFade(0, 0, 0, 0x10000);
     mUnk_0c.func_ov028_020db9d8();
     mUnk_0c.func_ov028_020db9e4();
     mUnk_0c.mUnk_00 = mUnk_0c.mUnk_00 | 1;
-    a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 2) & ~5;
+    a1->mBlinkingMessage.mUnk_00 = (a1->mBlinkingMessage.mUnk_00 | 2) & ~5;
     gScreenFaders.StartFadeIn(0, 8, 0);
     gScreenFaders.StartFadeIn(1, 8, 0);
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
+    a1->mFlags = a1->mFlags | (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
     mUnk_08 = 0;
     mUnk_2dc = 0;
     mUnk_2e0 = 0;
@@ -110,7 +110,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
     switch (mUnk_04) {
         case 1:
             if (gScreenFaders.IsFading(0) == 0) {
-                a1->mUnk_668 = 0;
+                a1->mNoInputFrames = 0;
                 mUnk_04 = 2;
             }
             break;
@@ -119,7 +119,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
                 mUnk_04 = 9;
             } else if (mUnk_0c.func_ov028_020dbc7c() == 1) {
                 mUnk_08 = 0;
-                if (a1->mUnk_660 == 4 && mUnk_0c.mUnk_28c == 1) {
+                if (a1->mSaveState == DEMO_SAVE_LOADED && mUnk_0c.mUnk_28c == 1) {
                     mUnk_04 = 5;
                 } else {
                     mUnk_2e0 = 1;
@@ -175,8 +175,8 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
             }
             break;
         case 9:
-            a1->mUnk_1c8 &= ~0x10;
-            a1->mUnk_1c8 &= ~0x20;
+            a1->mFlags &= ~DEMO_FLAG_STREAM;
+            a1->mFlags &= ~DEMO_FLAG_LOOP_SOUND;
             gScreenFaders.StartFadeOut(0, 30, 1);
             gScreenFaders.StartFadeOut(1, 30, 1);
             mUnk_04 = 0;
@@ -186,28 +186,28 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
                 if (mUnk_2e0 == 1) {
                     switch (mUnk_0c.mUnk_28c) {
                         case 0:
-                            if (a1->mUnk_1d0 < 0) {
-                                a1->mUnk_1d0 = SCENE_ID_FIELD;
+                            if (a1->mNextSceneId < 0) {
+                                a1->mNextSceneId = SCENE_ID_FIELD;
                             }
                             gSaveData.NopSaveData();
                             break;
                         case 1:
                             gSaveData.ResetSaveData();
                             gSoundManager.ResetSavedStates();
-                            if (a1->mUnk_1d0 < 0) {
-                                a1->mUnk_1d0 = SCENE_ID_PLAYER_SELECT;
+                            if (a1->mNextSceneId < 0) {
+                                a1->mNextSceneId = SCENE_ID_PLAYER_SELECT;
                             }
                             gSaveData.NopSaveData();
                             break;
                         case 2:
-                            if (a1->mUnk_1d0 < 0) {
-                                a1->mUnk_1d0 = SCENE_ID_RANGER_NET;
+                            if (a1->mNextSceneId < 0) {
+                                a1->mNextSceneId = SCENE_ID_RANGER_NET;
                             }
                             break;
                     }
                 } else {
-                    a1->mUnk_16c.mUnk_00 &= ~3;
-                    a1->mUnk_16c.mUnk_00 &= ~4;
+                    a1->mBlinkingMessage.mUnk_00 &= ~3;
+                    a1->mBlinkingMessage.mUnk_00 &= ~4;
                     GX_SetVisiblePlane(0);
                     mUnk_2dc = 0;
                     func_ov028_020d97d0(a1);
@@ -218,7 +218,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
             break;
         case 3:
             if (++mUnk_08 > 1) {
-                a1->mUnk_1c4 = 2;
+                a1->mNextState = DEMO_STATE_SIGN;
             }
             break;
     }
@@ -247,10 +247,10 @@ void CDemoMenuState::func_v4() {
 }
 
 void CDemoMenuState::func_ov028_020d97d0(CDemoContext *a1) {
-    a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->DisableAllObjects();
-    a1->mUnk_178->func_ov028_020da7e0();
+    a1->mActorDataManage.DeleteAllData();
+    a1->mTextureDataManage.DeleteAllData();
+    a1->mObjectManage->DisableAllObjects();
+    a1->mScenery->func_ov028_020da7e0();
     mUnk_0c.func_ov028_020dba64();
     gMessageWindow.ReleaseMessageWindow();
 }

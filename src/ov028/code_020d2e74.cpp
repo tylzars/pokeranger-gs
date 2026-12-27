@@ -11,25 +11,25 @@
 #include "code_0207112c.h"
 #include "main/scene_ids.h"
 
-void Unkov028_020dd714::Init(s32 pitch, Vec3 *target) {
-    mUnk_00 = mUnk_00 | 1;
-    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mUnk_64);
-    mUnk_30.x = 0;
-    mUnk_30.y = 0;
-    mUnk_30.z = 0;
+void DemoCamera::Init(s32 pitch, Vec3 *target) {
+    mFlags = mFlags | DEMO_CAMERA_ON;
+    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mProjectionMtx);
+    mDefaultTarget.x = 0;
+    mDefaultTarget.y = 0;
+    mDefaultTarget.z = 0;
     if (target) {
-        mUnk_104 = target;
+        mTarget = target;
     } else {
-        mUnk_104 = &mUnk_30;
+        mTarget = &mDefaultTarget;
     }
-    mUnk_58 = pitch;
-    mUnk_5c = 0;
-    mUnk_60 = 0;
-    mUnk_54 = 0xa646e;
+    mPitch = pitch;
+    mYaw = 0;
+    mRoll = 0;
+    mDistance = 0xa646e;
     UpdateMatrices();
 }
 
-void Unkov028_020dd714::Update(s32 frames) {
+void DemoCamera::Update(s32 frames) {
     u32 pitchFrames;
     u32 frameCount;
     s32 weighted;
@@ -38,69 +38,69 @@ void Unkov028_020dd714::Update(s32 frames) {
     s32 nextUp;
     s32 nextDown;
 
-    if ((mUnk_00 & 1) == 0) {
+    if ((mFlags & DEMO_CAMERA_ON) == 0) {
         return;
     }
-    if (mUnk_20 != 0) {
-        pitchFrames = mUnk_1c + 1;
-        mUnk_1c = pitchFrames;
-        frameCount = mUnk_20;
+    if (mPitchFrameCount != 0) {
+        pitchFrames = mPitchFrames + 1;
+        mPitchFrames = pitchFrames;
+        frameCount = mPitchFrameCount;
         if (pitchFrames >= frameCount) {
-            mUnk_20 = 0;
-            mUnk_58 = mUnk_118;
+            mPitchFrameCount = 0;
+            mPitch = mGoalPitch;
         } else {
-            weighted = mUnk_114 * (frameCount - pitchFrames) + mUnk_118 * pitchFrames;
+            weighted = mStartPitch * (frameCount - pitchFrames) + mGoalPitch * pitchFrames;
             value = weighted < 0 ? -(-weighted / frameCount) : weighted / frameCount;
-            mUnk_58 = value;
+            mPitch = value;
         }
-        roll = mUnk_60;
+        roll = mRoll;
         if (roll > 0) {
             nextDown = roll - 0x16c;
-            mUnk_60 = nextDown;
+            mRoll = nextDown;
             if (nextDown < 0) {
-                mUnk_60 = 0;
+                mRoll = 0;
             }
         } else if (roll < 0) {
             nextUp = roll + 0x16c;
-            mUnk_60 = nextUp;
+            mRoll = nextUp;
             if (nextUp > 0) {
-                mUnk_60 = 0;
+                mRoll = 0;
             }
         }
     }
     UpdateMatrices();
 }
 
-void Unkov028_020dd714::UpdateMatrices() {
-    Vec3 center = *mUnk_104;
-    u16 pitch = mUnk_58;
-    u16 yawAngle = mUnk_5c;
-    u16 roll = mUnk_60;
-    mUnk_24.x = FX_Mul(FX_CosIdx(pitch), mUnk_54);
-    mUnk_24.y = FX_Mul(FX_SinIdx(pitch), mUnk_54);
+void DemoCamera::UpdateMatrices() {
+    Vec3 center = *mTarget;
+    u16 pitch = mPitch;
+    u16 yawAngle = mYaw;
+    u16 roll = mRoll;
+    mPosition.x = FX_Mul(FX_CosIdx(pitch), mDistance);
+    mPosition.y = FX_Mul(FX_SinIdx(pitch), mDistance);
     s32 sinYaw = FX_SinIdx(yawAngle);
-    mUnk_24.z = FX_Mul(FX_CosIdx(pitch), mUnk_54);
-    mUnk_24.x = center.x + FX_Mul(mUnk_24.x, sinYaw);
-    mUnk_24.y += center.y;
+    mPosition.z = FX_Mul(FX_CosIdx(pitch), mDistance);
+    mPosition.x = center.x + FX_Mul(mPosition.x, sinYaw);
+    mPosition.y += center.y;
     s32 sinRoll = FX_SinIdx(roll);
     s32 cosYaw = FX_CosIdx(yawAngle);
     s32 cosRoll = FX_CosIdx(roll);
-    mUnk_24.z = center.z + FX_Mul(mUnk_24.z, cosYaw);
-    mUnk_3c.x = FX_Mul(sinRoll, cosYaw);
-    mUnk_3c.y = cosRoll;
-    mUnk_3c.z = -FX_Mul(sinRoll, sinYaw);
-    MTX_LookAt(&mUnk_24, &mUnk_3c, mUnk_104, &mUnk_a4);
-    MTX_Inverse43(&mUnk_a4, &mUnk_d4);
-    VEC_Subtract(mUnk_104, &mUnk_24, &mUnk_48);
-    VEC_Normalize(&mUnk_48, &mUnk_108);
+    mPosition.z = center.z + FX_Mul(mPosition.z, cosYaw);
+    mUp.x = FX_Mul(sinRoll, cosYaw);
+    mUp.y = cosRoll;
+    mUp.z = -FX_Mul(sinRoll, sinYaw);
+    MTX_LookAt(&mPosition, &mUp, mTarget, &mViewMtx);
+    MTX_Inverse43(&mViewMtx, &mInverseViewMtx);
+    VEC_Subtract(mTarget, &mPosition, &mToTarget);
+    VEC_Normalize(&mToTarget, &mViewDirection);
 }
 
-void LoadCameraMatrices(Unkov028_020dd714 *camera) {
+void LoadCameraMatrices(DemoCamera *camera) {
     G3_MtxMode(0);
-    G3_LoadMtx44(&camera->mUnk_64);
+    G3_LoadMtx44(&camera->mProjectionMtx);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(2);
-    G3_LoadMtx43(&camera->mUnk_a4);
+    G3_LoadMtx43(&camera->mViewMtx);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
     G3_Scale(0x1000000, 0x1000000, 0x1000000);
@@ -109,7 +109,7 @@ void LoadCameraMatrices(Unkov028_020dd714 *camera) {
 }
 
 CDemoObject *FindDemoObject(s32 objectId) {
-    return (CDemoObject *) (gCurrentDemoContext->mUnk_1d8)->FindActor(objectId | DEMO_OBJECT_ID_FLAG);
+    return (CDemoObject *) (gCurrentDemoContext->mObjectManage)->FindActor(objectId | DEMO_OBJECT_ID_FLAG);
 }
 
 s32 GetDemoRandomSyscall(s32 *args) {
@@ -153,7 +153,7 @@ s32 StartDemoColorFilterFadeSyscall(s32 *args) {
     startAlpha = args[1];
     goalAlpha = args[2];
     frameCount = args[3];
-    filter = &gCurrentDemoContext->mUnk_120;
+    filter = &gCurrentDemoContext->mColorFilter;
     if (filter != NULL) {
         filter->mDraws[0].mColor = color;
         filter->mDraws[1].mColor = color;
@@ -165,7 +165,7 @@ s32 StartDemoColorFilterFadeSyscall(s32 *args) {
 BOOL IsDemoColorFilterFadingSyscall(s32 *args) {
     CDemoColorFilter *filter;
 
-    filter = &gCurrentDemoContext->mUnk_120;
+    filter = &gCurrentDemoContext->mColorFilter;
     if (filter != NULL) {
         return (filter->mFlags & DEMO_FILTER_FADE_DONE) == 0;
     }
@@ -176,7 +176,7 @@ s32 SetDemoToFieldSceneSyscall(s32 *args) {
     s32 index;
 
     index = *args;
-    gCurrentDemoContext->mUnk_1d4 = SCENE_ID_SKY_TO_FIELD;
+    gCurrentDemoContext->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
     *&gSkyToFieldIndex = index;
     return 0;
 }
@@ -186,17 +186,17 @@ s32 SetDemoUnusedStringSyscall(s32 *args) {
 
     context = gCurrentDemoContext;
     context->SetUnusedString((void *) *args);
-    context->mUnk_1cc = context->mUnk_1cc | 1;
+    context->mUnusedFlags = context->mUnusedFlags | 1;
     return 0;
 }
 
 s32 RunDemoScriptFunctionSyscall(s32 *args) {
-    gCurrentDemoContext->mUnk_1e0.func_ov028_020d7910((s8 *) *args);
+    gCurrentDemoContext->mScriptPlayer.RunFunction((s8 *) *args);
     return 0;
 }
 
 s32 StartDemoScriptFunctionSyscall(s32 *args) {
-    gCurrentDemoContext->mUnk_1e0.func_ov028_020d7938((s8 *) *args);
+    gCurrentDemoContext->mScriptPlayer.StartFunctionNoReset((s8 *) *args);
     return 0;
 }
 

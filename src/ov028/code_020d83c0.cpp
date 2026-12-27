@@ -87,8 +87,8 @@ void CDemoLogoState::func_v0(CDemoContext *param_1) {
     func_ov028_020d8798(1, 0x2566, 0);
     func_ov028_020d8798(1, 0x2563, 1);
     *(vu16 *) HW_BG_PLTT = 0x7fff;
-    param_1->mUnk_65c = 0;
-    param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
+    param_1->mShowsLowerHalf = FALSE;
+    param_1->mFlags = param_1->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
     GXS_SetVisiblePlane(0x2);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GX_SetVisiblePlane(0x3);
@@ -184,31 +184,31 @@ void CDemoLogoState::func_v1(CDemoContext *param_1, s32 a2) {
             mUnk_04 = 7;
             break;
         case 7:
-            v8 = (a1->mUnk_1c8 & 8) != 0;
+            v8 = (a1->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
             if (v8 != 0) {
                 return;
             }
             if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
-            v9 = a1->mUnk_664;
+            v9 = a1->mBackupError;
             switch (v9) {
                 case 0:
-                    a1->mUnk_660 = 2;
+                    a1->mSaveState = DEMO_SAVE_SECOND_LOADED;
                     break;
                 case 0xa:
-                    a1->mUnk_660 = 1;
+                    a1->mSaveState = DEMO_SAVE_SECOND_EMPTY;
                     break;
                 default:
-                    a1->mUnk_660 = 5;
+                    a1->mSaveState = DEMO_SAVE_SECOND_ERROR;
                     break;
             }
-            if (a1->mUnk_660 == 5) {
-                a1->mUnk_1c4 = 9;
+            if (a1->mSaveState == DEMO_SAVE_SECOND_ERROR) {
+                a1->mNextState = DEMO_STATE_ERROR;
                 return;
             }
-            a1->mUnk_168.func_ov028_020d5ac4();
-            a1->mUnk_1c4 = 2;
+            a1->mBackground.LoadBg();
+            a1->mNextState = DEMO_STATE_SIGN;
             break;
     }
 }

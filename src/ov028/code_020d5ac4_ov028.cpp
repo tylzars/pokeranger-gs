@@ -48,709 +48,717 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-void Unkov028_020d5a4c::func_ov028_020d5ac4() {
-    struct BgFiles b0;
+void DemoBackground::LoadBg() {
+    struct BgFiles bgFiles;
 
-    b0.LoadFile(&b0.mCharFile, 0x256c, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0x256d, 0);
-    b0.LoadFile(&b0.mScreenFile, 0x256e, 0);
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0x256c, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x256d, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x256e, NULL);
     DC_StoreAll();
-    b0.mBg = 1;
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0x120);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
+    bgFiles.mBg = 1;
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0x120);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
 }
 
 CDemoLargeBmpMap::CDemoLargeBmpMap() {
-    mUnk_e1e0 = 0;
-    mUnk_e1e4 = 0;
-    mUnk_e198 = 0;
-    mUnk_e1e8 = 0;
-    mUnk_e1ec = 0;
-    mUnk_e1f8 = -1;
-    mUnk_e1fc = -1;
-    mUnk_a8.mUnk_04 = 0x8000000a;
-    mUnk_d208[0].mUnk_04 = 0x8000001e;
-    mUnk_d208[1].mUnk_04 = 0x8000001f;
-    mUnk_d208[2].mUnk_04 = 0x801;
-    mUnk_d208[3].mUnk_04 = 0x80000000;
-    mUnk_3c = 0;
-    mUnk_e20c = 0;
-    mUnk_e210 = 0;
-    mUnk_e214 = 0;
+    mTexAddress = 0;
+    mPlttAddress = 0;
+    mBlockBuffer = NULL;
+    mTexSize = 0;
+    mPlttSize = 0;
+    mTexVramKey = -1;
+    mPlttVramKey = -1;
+    mPlane.mUnk_04 = 0x8000000a;
+    mObjectLayers[0].mUnk_04 = 0x8000001e;
+    mObjectLayers[1].mUnk_04 = 0x8000001f;
+    mObjectLayers[2].mUnk_04 = 0x801;
+    mObjectLayers[3].mUnk_04 = 0x80000000;
+    mHeader = NULL;
+    mArchive = NULL;
+    mHeaderBuffer = NULL;
+    mHasLoaded = FALSE;
 }
 
 CDemoLargeBmpMap::~CDemoLargeBmpMap() {
-    func_ov028_020d62ac();
+    ReleaseData();
 }
 
-static inline void readNext(FSFile *a0, struct UncompReadBuffer **a1, s32 *a2, s32 a3, s32 a4) {
-    a2[a3] = FS_ReadFileAsync(a0, a1[a3], a4);
+static inline void readNext(FSFile *file, struct UncompReadBuffer **buffers, s32 *results, s32 index, s32 size) {
+    results[index] = FS_ReadFileAsync(file, buffers[index], size);
 }
 
 #pragma opt_propagation off
-void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
-    s32 *v4;
-    s32 v12;
-    s32 v3;
-    s32 v5;
-    void *v6;
-    s32 v11;
-    struct UncompReadBuffer *b20[2];
-    s32 b12[2];
-    FSFile b632;
-    HuffmanDecompressionState b92;
-    char b28[64];
+void CDemoLargeBmpMap::LoadFile(void *name) {
+    s32 *resultSlots;
+    s32 size;
+    s32 index;
+    s32 other;
+    void *dest;
+    s32 result;
+    struct UncompReadBuffer *buffers[2];
+    s32 results[2];
+    FSFile file;
+    HuffmanDecompressionState context;
+    char path[64];
 
-    OS_SPrintf(b28, "data/mapz/%s.acz", a1);
-    OS_SPrintf(b28, "data/mapz/%s.acz", a1);
-    FS_InitFile(&b632);
-    FS_OpenFile(&b632, b28);
-    struct UncompReadBuffer *p = &gUncompReadBuffer;
-    v3 = 0;
-    v12 = 0x200;
-    v5 = 1;
-    b20[1] = (struct UncompReadBuffer *) &p->mSecondHalf;
-    b20[0] = p;
-    v4 = b12;
-    v4[0] = v3;
-    v4[1] = v3;
-    FS_ReadFile(&b632, p, 4);
-    v6 = AllocMemory(b20[0]->mHeaderWord >> 8, -4);
-    InitHuffmanUncompContext(&b92, (u8 *) v6, (MICompressionHeader *) b20[0]);
-    readNext(&b632, b20, b12, v3, v12 - 4);
+    OS_SPrintf(path, "data/mapz/%s.acz", name);
+    OS_SPrintf(path, "data/mapz/%s.acz", name);
+    FS_InitFile(&file);
+    FS_OpenFile(&file, path);
+    struct UncompReadBuffer *readBuffer = &gUncompReadBuffer;
+    index = 0;
+    size = 0x200;
+    other = 1;
+    buffers[1] = (struct UncompReadBuffer *) &readBuffer->mSecondHalf;
+    buffers[0] = readBuffer;
+    resultSlots = results;
+    resultSlots[0] = index;
+    resultSlots[1] = index;
+    FS_ReadFile(&file, readBuffer, 4);
+    dest = AllocMemory(buffers[0]->mHeaderWord >> 8, -4);
+    InitHuffmanUncompContext(&context, (u8 *) dest, (MICompressionHeader *) buffers[0]);
+    readNext(&file, buffers, results, index, size - 4);
     while (TRUE) {
-        v3 ^= 1;
-        v5 ^= 1;
-        FS_WaitAsync(&b632);
-        readNext(&b632, b20, b12, v3, v12);
-        v11 = b12[v5];
-        if (v11 == 0) {
+        index ^= 1;
+        other ^= 1;
+        FS_WaitAsync(&file);
+        readNext(&file, buffers, results, index, size);
+        result = results[other];
+        if (result == 0) {
             continue;
         }
-        if (v11 == -1) {
+        if (result == -1) {
             OS_Terminate();
         }
-        if (ReadUncompHuffman(&b92, b20[v5], b12[v5]) != 0) {
+        if (ReadUncompHuffman(&context, buffers[other], results[other]) != 0) {
             continue;
         }
         break;
     }
-    FS_CloseFile(&b632);
-    func_ov028_020d5e64(v6);
+    FS_CloseFile(&file);
+    LoadMapData(dest);
 }
 #pragma opt_propagation reset
 
-void CDemoLargeBmpMap::func_ov028_020d5e64(void *a1) {
-    mUnk_e20c = a1;
-    mUnk_e210 = AllocMemory(func_ov028_020d7720(0), 4);
-    func_ov028_020d776c(0, mUnk_e210);
-    func_ov028_020d5ebc(mUnk_e210);
-    mUnk_e214 = 1;
+void CDemoLargeBmpMap::LoadMapData(void *archive) {
+    mArchive = archive;
+    mHeaderBuffer = AllocMemory(GetEntrySize(0), 4);
+    ReadEntry(0, mHeaderBuffer);
+    InitMap(mHeaderBuffer);
+    mHasLoaded = TRUE;
 }
 
-void CDemoLargeBmpMap::func_ov028_020d5ebc(void *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    s32 v7;
-    s32 v8;
-    s32 v10;
-    s32 v14;
+void CDemoLargeBmpMap::InitMap(void *header) {
+    s32 i;
+    s32 index;
+    s32 clearIndex;
+    s32 planeFormat;
+    s32 hasObjects;
+    s32 checkLayer;
+    s32 format;
 
-    v2 = 0;
-    for (v1 = 0; v1 < 0xa; v1++) {
-        mUnk_40[v1].mUnk_00 = (struct Unkov028_020d6becD *) v2;
+    index = 0;
+    for (i = 0; i < 0xa; i++) {
+        mRowColumnBuffers[i].mBlock = (struct DemoLargeBmpMapBlock *) index;
     }
-    v4 = v2 = 0;
+    clearIndex = index = 0;
     do {
-        mUnk_40[10 + v2].mUnk_00 = (struct Unkov028_020d6becD *) v4;
-        v2++;
-    } while (v2 < 0x10);
-    mUnk_3c = (struct Unkov028_020d6460 *) a1;
-    mUnk_e1e8 = v4;
-    mUnk_e1ec = v4;
-    for (v4 = 0; v4 < 5; v4++) {
-        mUnk_e19c[v4] = 0;
+        mRowColumnBuffers[10 + index].mBlock = (struct DemoLargeBmpMapBlock *) clearIndex;
+        index++;
+    } while (index < 0x10);
+    mHeader = (struct DemoLargeBmpMapHeader *) header;
+    mTexSize = clearIndex;
+    mPlttSize = clearIndex;
+    for (clearIndex = 0; clearIndex < 5; clearIndex++) {
+        mObjectUsedBits[clearIndex] = 0;
     }
-    v7 = mUnk_3c->mUnk_08[0];
-    switch (v7) {
+    planeFormat = mHeader->mLayerFormats[0];
+    switch (planeFormat) {
         default:
-            if (v7 == 4) {
-                mUnk_e1e8 += 0x28000;
+            if (planeFormat == 4) {
+                mTexSize += 0x28000;
             }
             break;
         case 3:
-            mUnk_e1e8 += 0x14000;
+            mTexSize += 0x14000;
             break;
         case 2:
-            mUnk_e1e8 += 0xa000;
+            mTexSize += 0xa000;
             break;
     }
-    v8 = 0;
-    for (v10 = 1; v10 < 5; v10++) {
-        if (mUnk_3c->mUnk_08[v10] != 0) {
-            v8 = 1;
+    hasObjects = 0;
+    for (checkLayer = 1; checkLayer < 5; checkLayer++) {
+        if (mHeader->mLayerFormats[checkLayer] != 0) {
+            hasObjects = 1;
             break;
         }
     }
-    if (v8 != 0) {
-        mUnk_e1e8 += 0x14000;
+    if (hasObjects != 0) {
+        mTexSize += 0x14000;
     }
-    for (s32 v11 = 0; v11 < 5; v11++) {
-        v14 = mUnk_3c->mUnk_08[v11];
-        switch (v14) {
+    for (s32 layer = 0; layer < 5; layer++) {
+        format = mHeader->mLayerFormats[layer];
+        switch (format) {
             default:
-                if (v14 == 4) {
-                    mUnk_e1ec += 0x200;
+                if (format == 4) {
+                    mPlttSize += 0x200;
                 }
                 break;
             case 3:
-                mUnk_e1ec += mUnk_3c->mUnk_0e[v11] << 5;
+                mPlttSize += mHeader->mLayerPlttCounts[layer] << 5;
                 break;
             case 2:
-                mUnk_e1ec += 0x20;
+                mPlttSize += 0x20;
                 break;
         }
     }
-    mUnk_e198 = AllocMemory(mUnk_3c->mUnk_04 * 0x1a, 4);
-    for (s32 v15 = 0; v15 < 0xa; v15++) {
-        mUnk_40[v15].mUnk_00 = (struct Unkov028_020d6becD *) (mUnk_3c->mUnk_04 * v15 + (s32) mUnk_e198);
+    mBlockBuffer = AllocMemory(mHeader->mBlockSize * 0x1a, 4);
+    for (s32 bufferColumn = 0; bufferColumn < 0xa; bufferColumn++) {
+        mRowColumnBuffers[bufferColumn].mBlock =
+            (struct DemoLargeBmpMapBlock *) (mHeader->mBlockSize * bufferColumn + (s32) mBlockBuffer);
     }
-    for (s32 v18 = 0; v18 < 0x10; v18++) {
-        mUnk_40[10 + v18].mUnk_00 = (struct Unkov028_020d6becD *) (mUnk_3c->mUnk_04 * (v18 + 0x10) + (s32) mUnk_e198);
+    for (s32 row = 0; row < 0x10; row++) {
+        mRowColumnBuffers[10 + row].mBlock =
+            (struct DemoLargeBmpMapBlock *) (mHeader->mBlockSize * (row + 0x10) + (s32) mBlockBuffer);
     }
-    mUnk_e1b0 = (mUnk_3c->mUnk_00 + 0xf) / 0x10;
-    mUnk_e1b4 = (mUnk_3c->mUnk_02 + 0xf) / 0x10;
-    mUnk_e1b8 = (mUnk_3c->mUnk_00 + 0x1f) / 0x20;
-    mUnk_e1bc = (mUnk_3c->mUnk_02 + 0x1f) / 0x20;
-    if (mUnk_3c->mUnk_08[0] == 3) {
-        mUnk_e1d4 = 8;
-        mUnk_e1d8 = (u32) mUnk_3c->mUnk_00 >> 1;
-        mUnk_e1dc = 0xa0;
+    mWidthInTiles = (mHeader->mWidth + 0xf) / 0x10;
+    mHeightInTiles = (mHeader->mHeight + 0xf) / 0x10;
+    mWidthInBlocks = (mHeader->mWidth + 0x1f) / 0x20;
+    mHeightInBlocks = (mHeader->mHeight + 0x1f) / 0x20;
+    if (mHeader->mLayerFormats[0] == 3) {
+        mTileRowSize = 8;
+        mMapRowSize = (u32) mHeader->mWidth >> 1;
+        mViewRowSize = 0xa0;
     } else {
-        mUnk_e1d4 = 0x10;
-        mUnk_e1d8 = mUnk_3c->mUnk_00;
-        mUnk_e1dc = 0x140;
+        mTileRowSize = 0x10;
+        mMapRowSize = mHeader->mWidth;
+        mViewRowSize = 0x140;
     }
-    mUnk_e1c0 = 0;
-    mUnk_e1c4 = 0;
-    mUnk_e1c8 = 0;
-    mUnk_e1cc = 0;
-    mUnk_e1d0 = 0;
+    mScrollX = 0;
+    mScrollY = 0;
+    mLoadedX = 0;
+    mLoadedY = 0;
+    mScrollFrames = 0;
 }
 
-void CDemoLargeBmpMap::func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    long v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    char sp4[32];
+void CDemoLargeBmpMap::LoadMap(s32 letterIndex, s32 mapNumber, s32 subNumber, s32 x, s32 y) {
+    long centerY;
+    s32 plttKey;
+    s32 maxX;
+    s32 maxY;
+    char name[32];
 
-    long v1 = a4;
-    v2 = a5;
-    OS_SPrintf(sp4, "%c%03d_%02d", a1 + 0x6d, a2, a3);
-    func_ov028_020d5d20(sp4);
-    mUnk_e1f8 = NNS_GfdDefaultFuncAllocTexVram(mUnk_e1e8, 0, 0);
-    v3 = NNS_GfdDefaultFuncAllocPlttVram(mUnk_e1ec, 0, 0);
-    mUnk_e1fc = v3;
-    mUnk_e1e0 = (u16) mUnk_e1f8 << 3;
-    mUnk_e1e4 = (u16) v3 << 3;
-    if (v1 < 0x80) {
-        v1 = 0x80;
+    long centerX = x;
+    centerY = y;
+    OS_SPrintf(name, "%c%03d_%02d", letterIndex + 0x6d, mapNumber, subNumber);
+    LoadFile(name);
+    mTexVramKey = NNS_GfdDefaultFuncAllocTexVram(mTexSize, 0, 0);
+    plttKey = NNS_GfdDefaultFuncAllocPlttVram(mPlttSize, 0, 0);
+    mPlttVramKey = plttKey;
+    mTexAddress = (u16) mTexVramKey << 3;
+    mPlttAddress = (u16) plttKey << 3;
+    if (centerX < 0x80) {
+        centerX = 0x80;
     } else {
-        v4 = mUnk_3c->mUnk_00 - 0x80;
-        if (v1 > v4) {
-            v1 = v4;
+        maxX = mHeader->mWidth - 0x80;
+        if (centerX > maxX) {
+            centerX = maxX;
         }
     }
-    if (v2 < 0x60) {
-        v2 = 0x60;
+    if (centerY < 0x60) {
+        centerY = 0x60;
     } else {
-        v5 = mUnk_3c->mUnk_02 - 0x60;
-        if (v2 > v5) {
-            v2 = v5;
+        maxY = mHeader->mHeight - 0x60;
+        if (centerY > maxY) {
+            centerY = maxY;
         }
     }
-    func_ov028_020d63b4(0, 0x1f);
-    func_ov028_020d6460(v1, v2);
-    mUnk_e200 = a1;
-    mUnk_e204 = a2;
-    mUnk_e208 = a3;
+    SetupLayers(0, 0x1f);
+    LoadView(centerX, centerY);
+    mMapLetterIndex = letterIndex;
+    mMapNumber = mapNumber;
+    mMapSubNumber = subNumber;
 }
 
-void CDemoLargeBmpMap::func_ov028_020d62ac() {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    void *v4;
-    void *v5;
+void CDemoLargeBmpMap::ReleaseData() {
+    void *blockBuffer;
+    s32 texKey;
+    s32 plttKey;
+    void *archive;
+    void *headerBuffer;
 
-    mUnk_3c = 0;
+    mHeader = NULL;
     mUnk_24.Unload();
-    v1 = mUnk_e198;
-    if (v1 != 0) {
-        FreeMemory(v1);
-        mUnk_e198 = 0;
+    blockBuffer = mBlockBuffer;
+    if (blockBuffer != NULL) {
+        FreeMemory(blockBuffer);
+        mBlockBuffer = NULL;
     }
     gBinaryFileLoadManage->CloseArchive(2);
-    mUnk_e1e8 = 0;
-    mUnk_e1ec = 0;
-    v2 = mUnk_e1f8;
-    if (v2 != -1) {
-        NNS_GfdDefaultFuncFreeTexVram(v2);
+    mTexSize = 0;
+    mPlttSize = 0;
+    texKey = mTexVramKey;
+    if (texKey != -1) {
+        NNS_GfdDefaultFuncFreeTexVram(texKey);
     }
-    v3 = mUnk_e1fc;
-    if (v3 != -1) {
-        NNS_GfdDefaultFuncFreePlttVram(v3);
+    plttKey = mPlttVramKey;
+    if (plttKey != -1) {
+        NNS_GfdDefaultFuncFreePlttVram(plttKey);
     }
-    mUnk_e1f8 = -1;
-    mUnk_e1fc = -1;
-    v4 = mUnk_e20c;
-    if (v4 != 0) {
-        FreeMemory(v4);
-        mUnk_e20c = 0;
+    mTexVramKey = -1;
+    mPlttVramKey = -1;
+    archive = mArchive;
+    if (archive != NULL) {
+        FreeMemory(archive);
+        mArchive = NULL;
     }
-    v5 = mUnk_e210;
-    if (v5 != 0) {
-        FreeMemory(v5);
-        mUnk_e210 = 0;
+    headerBuffer = mHeaderBuffer;
+    if (headerBuffer != NULL) {
+        FreeMemory(headerBuffer);
+        mHeaderBuffer = NULL;
     }
-    mUnk_e214 = 0;
+    mHasLoaded = FALSE;
 }
 
-void CDemoLargeBmpMap::func_ov028_020d63a8() {
-    func_ov028_020d62ac();
+void CDemoLargeBmpMap::ReleaseDataWrapper() {
+    ReleaseData();
 }
 
-void CDemoLargeBmpMap::func_ov028_020d63b4(s32 a1, s32 a2) {
-    mUnk_a8.func_ov028_020d705c(mUnk_e1e0, mUnk_e1e4, mUnk_3c->mUnk_08[0], a1, a2, mUnk_3c->mUnk_08[4] != 0);
+void CDemoLargeBmpMap::SetupLayers(s32 polygonId, s32 alpha) {
+    mPlane.BuildCommandLists(mTexAddress, mPlttAddress, mHeader->mLayerFormats[0], polygonId, alpha,
+                             mHeader->mLayerFormats[4] != 0);
 
-    s32 n = 0;
+    s32 plttOffset = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_3c->mUnk_08[i] == 4) {
-            n += 0x200;
+        if (mHeader->mLayerFormats[i] == 4) {
+            plttOffset += 0x200;
         } else {
-            n += mUnk_3c->mUnk_0e[i] << 5;
+            plttOffset += mHeader->mLayerPlttCounts[i] << 5;
         }
-        mUnk_d208[i].mUnk_18 = mUnk_3c->mUnk_08[i + 1];
-        mUnk_d208[i].mUnk_20 = mUnk_e1e4 + n;
-        mUnk_d208[i].mUnk_1c = 5;
-        mUnk_d208[i].mUnk_1d = 0x1f;
+        mObjectLayers[i].mTexFormat = mHeader->mLayerFormats[i + 1];
+        mObjectLayers[i].mPlttAddress = mPlttAddress + plttOffset;
+        mObjectLayers[i].mPolygonId = 5;
+        mObjectLayers[i].mAlpha = 0x1f;
     }
 }
 
-void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
-    struct Unkov028_020d6460 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u8 *v10;
+void CDemoLargeBmpMap::LoadView(s32 x, s32 y) {
+    struct DemoLargeBmpMapHeader *header;
+    s32 wantedLeft;
+    s32 left;
+    s32 wantedTop;
+    s32 blockX;
+    s32 blockY;
+    s32 row;
+    s32 size;
+    u8 *palette;
 
-    v1 = mUnk_3c;
-    v2 = a1 - 0xa0;
-    v3 = v1->mUnk_00;
-    if (v2 <= v3) {
-        if (v2 < 0) {
-            v2 = 0;
+    header = mHeader;
+    wantedLeft = x - 0xa0;
+    left = header->mWidth;
+    if (wantedLeft <= left) {
+        if (wantedLeft < 0) {
+            wantedLeft = 0;
         }
-        v3 = v2;
+        left = wantedLeft;
     }
-    s32 v4 = v1->mUnk_02;
-    v6 = v3 / 0x20;
-    v5 = a2 - 0x100;
-    if (v5 <= v4) {
-        if (v5 < 0) {
-            v5 = 0;
+    s32 top = header->mHeight;
+    blockX = left / 0x20;
+    wantedTop = y - 0x100;
+    if (wantedTop <= top) {
+        if (wantedTop < 0) {
+            wantedTop = 0;
         }
-        v4 = v5;
+        top = wantedTop;
     }
-    v7 = v4 / 0x20;
-    for (v8 = 0; v8 < 0x10; v8++) {
-        func_ov028_020d6bec(v6, v7 + v8, 1);
+    blockY = top / 0x20;
+    for (row = 0; row < 0x10; row++) {
+        LoadBlockRow(blockX, blockY + row, 1);
     }
-    mUnk_e1c8 = v6 << 5;
-    mUnk_e1cc = v7 << 5;
-    if (mUnk_e20c != 0) {
-        v9 = func_ov028_020d7720(1);
-        v10 = (u8 *) AllocMemory(v9, -4);
-        func_ov028_020d776c(1, v10);
-        DC_StoreRange(v10, v9);
+    mLoadedX = blockX << 5;
+    mLoadedY = blockY << 5;
+    if (mArchive != NULL) {
+        size = GetEntrySize(1);
+        palette = (u8 *) AllocMemory(size, -4);
+        ReadEntry(1, palette);
+        DC_StoreRange(palette, size);
         GX_BeginLoadTexPltt();
-        GX_LoadTexPltt(v10 + 0x10, mUnk_e1e4, mUnk_e1ec);
+        GX_LoadTexPltt(palette + 0x10, mPlttAddress, mPlttSize);
         GX_EndLoadTexPltt();
-        if (v10 == 0) {
+        if (palette == NULL) {
             return;
         }
-        FreeMemory(v10);
+        FreeMemory(palette);
         return;
     }
-    gBinaryFileLoadManage->Load(&mUnk_0c, 0x2000001, 0, 0);
-    DC_StoreRange(mUnk_0c.mData, mUnk_0c.mDataSize);
+    gBinaryFileLoadManage->Load(&mPaletteFile, 0x2000001, NULL, 0);
+    DC_StoreRange(mPaletteFile.mData, mPaletteFile.mDataSize);
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt((const u8 *) mUnk_0c.mData + 0x10, mUnk_e1e4, mUnk_e1ec);
+    GX_LoadTexPltt((const u8 *) mPaletteFile.mData + 0x10, mPlttAddress, mPlttSize);
     GX_EndLoadTexPltt();
-    mUnk_0c.Unload();
+    mPaletteFile.Unload();
 }
 
-void CDemoLargeBmpMap::func_ov028_020d65e0(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v17;
-    s32 v18;
+void CDemoLargeBmpMap::ScrollTo(s32 x, s32 y) {
+    s32 clampedX;
+    s32 clampedY;
+    s32 loadedY;
+    s32 edge;
+    s32 deltaY;
+    s32 behind;
+    s32 height;
+    s32 loadedX;
 
-    v1 = mUnk_3c->mUnk_00;
-    if (a1 <= v1) {
-        if (a1 < 0) {
-            a1 = 0;
+    clampedX = mHeader->mWidth;
+    if (x <= clampedX) {
+        if (x < 0) {
+            x = 0;
         }
-        v1 = a1;
+        clampedX = x;
     }
-    mUnk_e1c0 = v1;
-    v2 = mUnk_3c->mUnk_02;
-    if (a2 <= v2) {
-        if (a2 < 0) {
-            a2 = 0;
+    mScrollX = clampedX;
+    clampedY = mHeader->mHeight;
+    if (y <= clampedY) {
+        if (y < 0) {
+            y = 0;
         }
-        v2 = a2;
+        clampedY = y;
     }
-    mUnk_e1c4 = v2;
-    v3 = mUnk_e1cc;
-    v4 = -1;
-    v5 = v2 - v3;
-    if (v5 >= 0x20) {
-        v4 = v3 + 0x200;
-        mUnk_e1cc = v3 + (v5 / 0x20 << 5);
+    mScrollY = clampedY;
+    loadedY = mLoadedY;
+    edge = -1;
+    deltaY = clampedY - loadedY;
+    if (deltaY >= 0x20) {
+        edge = loadedY + 0x200;
+        mLoadedY = loadedY + (deltaY / 0x20 << 5);
         for (u32 i = 0; i < 0xa0; i++) {
-            if ((mUnk_e19c[(s32) i >> 5] & (1 << (i & 0x1f))) != 0 && (s16) mUnk_d298[i].mUnk_0a < mUnk_e1cc) {
-                mUnk_e19c[(s32) i >> 5] &= ~(1 << (i & 0x1f));
+            if ((mObjectUsedBits[(s32) i >> 5] & (1 << (i & 0x1f))) != 0 && (s16) mObjects[i].mY < mLoadedY) {
+                mObjectUsedBits[(s32) i >> 5] &= ~(1 << (i & 0x1f));
             }
         }
-    } else if (v5 <= v4 - 0x1f) {
-        v6 = -v5;
-        v4 = v3 - (v6 / 0x20 << 5);
-        mUnk_e1cc = v4;
+    } else if (deltaY <= edge - 0x1f) {
+        behind = -deltaY;
+        edge = loadedY - (behind / 0x20 << 5);
+        mLoadedY = edge;
         for (u32 i = 0; i < 0xa0; i++) {
-            if ((mUnk_e19c[(s32) i >> 5] & (1 << (i & 0x1f))) != 0 && (s16) mUnk_d298[i].mUnk_0a >= mUnk_e1cc + 0x200) {
-                mUnk_e19c[(s32) i >> 5] &= ~(1 << (i & 0x1f));
+            if ((mObjectUsedBits[(s32) i >> 5] & (1 << (i & 0x1f))) != 0 && (s16) mObjects[i].mY >= mLoadedY + 0x200) {
+                mObjectUsedBits[(s32) i >> 5] &= ~(1 << (i & 0x1f));
             }
         }
     }
-    if (v4 < 0) {
+    if (edge < 0) {
         return;
     }
-    v17 = mUnk_3c->mUnk_02;
-    if (v4 >= v17) {
+    height = mHeader->mHeight;
+    if (edge >= height) {
         return;
     }
-    v18 = mUnk_e1c8;
-    func_ov028_020d6bec(v18 / 0x20, v4 / 0x20, 0);
+    loadedX = mLoadedX;
+    LoadBlockRow(loadedX / 0x20, edge / 0x20, 0);
 }
 
-s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Vec2 *a2) {
-    mUnk_e1f4 = a1 + (mUnk_e1f0 = 5);
+s32 CDemoLargeBmpMap::func_v2(s32 depth, struct Vec2 *view) {
+    mEndDepth = depth + (mDepthCount = 5);
     for (s32 i = 0; (u32) i < 160; i++) {
-        if (mUnk_e19c[i >> 5] & (1 << (i & 0x1f))) {
-            struct Unkov028_020d7404B *e = &mUnk_d298[i];
-            struct Unkov028_020d7404B *v1 = e;
+        if (mObjectUsedBits[i >> 5] & (1 << (i & 0x1f))) {
+            struct DemoLargeBmpMapObject *entry = &mObjects[i];
+            struct DemoLargeBmpMapObject *object = entry;
 
-            (&mUnk_d208[mUnk_d298[i].mUnk_14])->func_ov028_020d7404(v1, mUnk_d298[i].mUnk_14);
+            (&mObjectLayers[mObjects[i].mLayerIndex])->AddObject(object, mObjects[i].mLayerIndex);
         }
     }
-    mUnk_a8.func_v2(mUnk_e1f4 - 3, a2);
-    mUnk_d208[0].func_v2(mUnk_e1f4 - 2, a2);
-    mUnk_d208[1].func_v2(mUnk_e1f4 - 1, a2);
-    mUnk_d208[2].func_v2(mUnk_e1f4, a2);
-    mUnk_d208[3].func_v2(mUnk_e1f4 - 10, a2);
-    return mUnk_e1f0;
+    mPlane.func_v2(mEndDepth - 3, view);
+    mObjectLayers[0].func_v2(mEndDepth - 2, view);
+    mObjectLayers[1].func_v2(mEndDepth - 1, view);
+    mObjectLayers[2].func_v2(mEndDepth, view);
+    mObjectLayers[3].func_v2(mEndDepth - 10, view);
+    return mDepthCount;
 }
 
-void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
-    CDemoLargeBmpMapLayerPlane *v1;
-    u32 v3;
-    CDemoLargeBmpMapLayerObjects *v4;
+void CDemoLargeBmpMap::func_v3(IDrawableListener *listener) {
+    CDemoLargeBmpMapLayerPlane *plane;
+    u32 i;
+    CDemoLargeBmpMapLayerObjects *drawable;
 
-    v1 = &mUnk_a8;
-    v1->func_v3(a1);
-    CDemoLargeBmpMapLayerObjects *v2 = mUnk_d208;
-    v3 = 0;
+    plane = &mPlane;
+    plane->func_v3(listener);
+    CDemoLargeBmpMapLayerObjects *layer = mObjectLayers;
+    i = 0;
     do {
-        v4 = v2;
-        v4->func_v3(a1);
-        v3++;
-        v2++;
-    } while (v3 < 4);
-    func_ov028_020d692c();
-    if (!a1) {
+        drawable = layer;
+        drawable->func_v3(listener);
+        i++;
+        layer++;
+    } while (i < 4);
+    NopDemoLargeBmpMap();
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CDemoLargeBmpMap::func_ov028_020d692c() {}
+void CDemoLargeBmpMap::NopDemoLargeBmpMap() {}
 
-void CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4) {
-    s32 v1 = a2 * mUnk_e1b8 + a1;
-    s32 v18 = v1 + 2;
-    s32 v3 = a1 % 10;
-    s32 v2 = a2 % 16;
-    s32 addr = v18 + 0x2000000;
+void CDemoLargeBmpMap::LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuffer *buffer, s32 isDirect) {
+    s32 blockIndex = row * mWidthInBlocks + column;
+    s32 entryIndex = blockIndex + 2;
+    s32 columnSlot = column % 10;
+    s32 rowSlot = row % 16;
+    s32 addr = entryIndex + 0x2000000;
 
-    if (!mUnk_e20c) {
+    if (!mArchive) {
         return;
     }
-    struct Unkov028_020d6becD *v4 = a3->mUnk_00;
-    func_ov028_020d776c(addr & 0xffffff, v4);
+    struct DemoLargeBmpMapBlock *block = buffer->mBlock;
+    ReadEntry(addr & 0xffffff, block);
 
-    v4 = a3->mUnk_00;
-    u32 v5 = v4->mUnk_00;
-    u8 *v6 = v4->mUnk_10;
-    s32 v7 = mUnk_3c->mUnk_08[0] == 3 ? 0x80 : 0x100;
+    block = buffer->mBlock;
+    u32 flags = block->mFlags;
+    u8 *data = block->mPixels;
+    s32 tileBytes = mHeader->mLayerFormats[0] == 3 ? 0x80 : 0x100;
 
     for (s32 i = 0; i < 4; i++) {
-        if (v5 & (1 << i)) {
-            v6 += v7;
+        if (flags & (1 << i)) {
+            data += tileBytes;
         }
     }
-    u8 *v16 = v4->mUnk_04;
+    u8 *plttIndices = block->mTilePlttIndices;
 
     for (s32 i = 0; i < 4; i++) {
-        if (v5 & (1 << (i + 4))) {
-            s32 v8 = -1;
-            u32 *v17 = mUnk_e19c;
-            s32 v9 = mUnk_e1e0 + mUnk_e1e8 - 0x14000;
+        if (flags & (1 << (i + 4))) {
+            s32 slot = -1;
+            u32 *bits = mObjectUsedBits;
+            s32 base = mTexAddress + mTexSize - 0x14000;
 
             for (s32 j = 0; j < 160; j++) {
-                if (!(v17[j >> 5] & (1 << (j & 0x1f)))) {
-                    v8 = j;
+                if (!(bits[j >> 5] & (1 << (j & 0x1f)))) {
+                    slot = j;
                     break;
                 }
             }
-            if (v8 >= 0) {
-                s32 v10 = v9 + v8 * 0x200;
+            if (slot >= 0) {
+                s32 dest = base + slot * 0x200;
 
-                if (a4) {
-                    GX_LoadTex(v6, v10, 0x200);
+                if (isDirect) {
+                    GX_LoadTex(data, dest, 0x200);
                 } else {
-                    NNS_GfdRegisterNewVramTransferTask(0, v10, v6, 0x200);
+                    NNS_GfdRegisterNewVramTransferTask(0, dest, data, 0x200);
                 }
-                v17[v8 >> 5] |= 1 << (v8 & 0x1f);
-                struct Unkov028_020d7404B *e = &mUnk_d298[v8];
-                e->mUnk_00 = v10;
-                e->mUnk_04 = v16[i + 4];
-                e->mUnk_08 = a1 << 5;
-                e->mUnk_0a = a2 << 5;
-                e->mUnk_14 = i;
+                bits[slot >> 5] |= 1 << (slot & 0x1f);
+                struct DemoLargeBmpMapObject *entry = &mObjects[slot];
+                entry->mTexAddress = dest;
+                entry->mPlttIndex = plttIndices[i + 4];
+                entry->mX = column << 5;
+                entry->mY = row << 5;
+                entry->mLayerIndex = i;
             }
-            v6 += 0x200;
+            data += 0x200;
         }
     }
 
-    for (s32 m = 0; m < 2; m++) {
+    for (s32 tileRow = 0; tileRow < 2; tileRow++) {
         for (s32 k = 0; k < 2; k++) {
-            s32 v12 = k + v3 * 2;
-            s32 v20 = v2 * 2 + m;
-            s32 v19 = mUnk_e1d4 * 16 * ((m << 1) + k);
-            s32 v15 = v12 * mUnk_e1d4 * 0x200 + v20 * mUnk_e1d4 * 16;
+            s32 tileX = k + columnSlot * 2;
+            s32 tileY = rowSlot * 2 + tileRow;
+            s32 sourceOffset = mTileRowSize * 16 * ((tileRow << 1) + k);
+            s32 destOffset = tileX * mTileRowSize * 0x200 + tileY * mTileRowSize * 16;
 
-            if (a4) {
-                GX_LoadTex(v4->mUnk_10 + v19, mUnk_e1e0 + v15, mUnk_e1d4 * 16);
+            if (isDirect) {
+                GX_LoadTex(block->mPixels + sourceOffset, mTexAddress + destOffset, mTileRowSize * 16);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0, mUnk_e1e0 + v15, v4->mUnk_10 + v19, mUnk_e1d4 * 16);
+                NNS_GfdRegisterNewVramTransferTask(0, mTexAddress + destOffset, block->mPixels + sourceOffset,
+                                                   mTileRowSize * 16);
             }
-            mUnk_a8.func_ov028_020d76f0(v20 + v12 * 32, mUnk_e1e4 + ((u8 *) v4)[(u32) ((m << 1) + k + 4)] * 32,
-                                        mUnk_3c->mUnk_08[0]);
+            mPlane.SetTilePalette(tileY + tileX * 32,
+                                  mPlttAddress + ((u8 *) block)[(u32) ((tileRow << 1) + k + 4)] * 32,
+                                  mHeader->mLayerFormats[0]);
         }
     }
 }
 
-void CDemoLargeBmpMap::func_ov028_020d6bec(s32 a1, s32 a2, s32 a3) {
-    struct Unkov028_020d6460 *v1;
-    s32 v4;
-    u32 v3;
-    s32 v5;
-    s32 v6;
+void CDemoLargeBmpMap::LoadBlockRow(s32 column, s32 row, s32 isDirect) {
+    struct DemoLargeBmpMapHeader *header;
+    s32 i;
+    u32 width;
+    s32 limit;
+    s32 end;
 
-    if (a2 < 0) {
+    if (row < 0) {
         return;
     }
-    v1 = mUnk_3c;
-    v5 = (u32) v1->mUnk_02 >> 5;
-    if (a2 >= v5) {
+    header = mHeader;
+    limit = (u32) header->mHeight >> 5;
+    if (row >= limit) {
         return;
     }
-    v3 = v1->mUnk_00;
-    v4 = a1 < 0 ? -a1 : 0;
-    v5 = v3 >> 5;
-    v6 = a1 + 0xa >= v5 ? v5 - a1 : 0xa;
-    if (a3 != 0) {
+    width = header->mWidth;
+    i = column < 0 ? -column : 0;
+    limit = width >> 5;
+    end = column + 0xa >= limit ? limit - column : 0xa;
+    if (isDirect != 0) {
         GX_BeginLoadTex();
     }
-    for (; v4 < v6; v4++) {
-        func_ov028_020d6930(a1 + v4, a2, &mUnk_40[v4], a3);
+    for (; i < end; i++) {
+        LoadBlock(column + i, row, &mRowColumnBuffers[i], isDirect);
     }
-    if (a3 == 0) {
+    if (isDirect == 0) {
         return;
     }
     GX_EndLoadTex();
 }
 
-void CDemoLargeBmpMap::func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_ov028_020d65e0(a2 - 0xa0, a3 - 0x100);
+void CDemoLargeBmpMap::ScrollToCenter(s32 frames, s32 x, s32 y, s32 fxX, s32 fxY) {
+    ScrollTo(x - 0xa0, y - 0x100);
 }
 
-void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Vec2 *a1) {
-    Vec2 rp = *a1;
-    rp.mX -= 0xa0000;
-    rp.mY -= 0x100000;
-    func_ov028_020d6ce4(rp.mX >> 0xc, rp.mY >> 0xc, rp.mY);
+void CDemoLargeBmpMap::AddDrawablesAt(struct Vec2 *center) {
+    Vec2 topLeft = *center;
+    topLeft.mX -= 0xa0000;
+    topLeft.mY -= 0x100000;
+    AddDrawables(topLeft.mX >> 0xc, topLeft.mY >> 0xc, topLeft.mY);
 }
 
-void CDemoLargeBmpMap::func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3) {
-    s32 v3;
-    s32 v5;
-    struct Unkov028_020d7404B *v1 __attribute__((aligned(4)));
-    CDemoLargeBmpMap *v2;
+void CDemoLargeBmpMap::AddDrawables(s32 x, s32 y, s32 unused) {
+    s32 index;
+    s32 layer;
+    struct DemoLargeBmpMapObject *object __attribute__((aligned(4)));
+    CDemoLargeBmpMap *map;
 
-    v1 = mUnk_d298;
-    v2 = this;
-    v3 = 0;
+    object = mObjects;
+    map = this;
+    index = 0;
     do {
-        if (mUnk_e19c[v3 >> 5] & (1 << (v3 & 0x1f))) {
-            v5 = v2->mUnk_d298[0].mUnk_14;
-            mUnk_d208[v5].func_ov028_020d7404(v1, v5);
+        if (mObjectUsedBits[index >> 5] & (1 << (index & 0x1f))) {
+            layer = map->mObjects[0].mLayerIndex;
+            mObjectLayers[layer].AddObject(object, layer);
         }
-        v3++;
-        v1++;
-        v2 = (CDemoLargeBmpMap *) ((s32) v2 + sizeof(struct Unkov028_020d7404B));
-    } while ((u32) v3 < 0xa0);
-    gRenderer.AddDrawable(&mUnk_a8);
-    gRenderer.AddDrawable(&mUnk_d208[0]);
-    gRenderer.AddDrawable(&mUnk_d208[1]);
-    gRenderer.AddDrawable(&mUnk_d208[2]);
-    gRenderer.AddDrawable(&mUnk_d208[3]);
-    func_ov028_020d692c();
+        index++;
+        object++;
+        map = (CDemoLargeBmpMap *) ((s32) map + sizeof(struct DemoLargeBmpMapObject));
+    } while ((u32) index < 0xa0);
+    gRenderer.AddDrawable(&mPlane);
+    gRenderer.AddDrawable(&mObjectLayers[0]);
+    gRenderer.AddDrawable(&mObjectLayers[1]);
+    gRenderer.AddDrawable(&mObjectLayers[2]);
+    gRenderer.AddDrawable(&mObjectLayers[3]);
+    NopDemoLargeBmpMap();
 }
 
 CDemoLargeBmpMapLayerPlane::CDemoLargeBmpMapLayerPlane() {}
 
 CDemoLargeBmpMapLayerPlane::~CDemoLargeBmpMapLayerPlane() {}
 
-s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Vec2 *a2) {
-    struct Camera *p2 = (struct Camera *) a2;
-    u8 spc[48];
+s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 depth, struct Vec2 *position) {
+    struct Camera *view = (struct Camera *) position;
+    u8 rotation[48];
 
-    Vec2 rp = *&p2->mPos;
-    rp.mX -= 0x80000;
-    rp.mY -= 0x60000;
-    MTX_Identity43_(&mUnk_d130);
-    if (p2->mAngle != 0) {
-        MTX_RotZ43_(spc, p2->mSin, p2->mCos);
-        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, 0x80000, 0x60000, 0);
-        MTX_Concat43((const MtxFx43 *) spc, &mUnk_d130, &mUnk_d130);
-        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mX >> 0xc) % 0x140 + 0x80 << 0xc),
-                                -((rp.mY >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
+    Vec2 offset = *&view->mPos;
+    offset.mX -= 0x80000;
+    offset.mY -= 0x60000;
+    MTX_Identity43_(&mMatrix);
+    if (view->mAngle != 0) {
+        MTX_RotZ43_(rotation, view->mSin, view->mCos);
+        TranslateApplyMatrix4x3(&mMatrix, &mMatrix, 0x80000, 0x60000, 0);
+        MTX_Concat43((const MtxFx43 *) rotation, &mMatrix, &mMatrix);
+        TranslateApplyMatrix4x3(&mMatrix, &mMatrix, -((offset.mX >> 0xc) % 0x140 + 0x80 << 0xc),
+                                -((offset.mY >> 0xc) % 0x200 + 0x60 << 0xc), depth + 1);
     } else {
-        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mX >> 0xc) % 0x140 << 0xc),
-                                -((rp.mY >> 0xc) % 0x200 << 0xc), a1 + 1);
+        TranslateApplyMatrix4x3(&mMatrix, &mMatrix, -((offset.mX >> 0xc) % 0x140 << 0xc),
+                                -((offset.mY >> 0xc) % 0x200 << 0xc), depth + 1);
     }
-    MTX_ScaleApply43(&mUnk_d130, &mUnk_d130, 0x1000000, 0x1000000, 0x1000);
-    WriteCommandListMultMtx43(&mUnk_c700, (s32) &mUnk_d130);
-    DC_StoreRange(mUnk_0c, mUnk_c6f0);
+    MTX_ScaleApply43(&mMatrix, &mMatrix, 0x1000000, 0x1000000, 0x1000);
+    WriteCommandListMultMtx43(&mMatrixWriter, (s32) &mMatrix);
+    DC_StoreRange(mSetupList, mSetupListSize);
     return 1;
 }
 
-void CDemoLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
+void CDemoLargeBmpMapLayerPlane::func_v3(IDrawableListener *listener) {
     G3_PushMtx();
-    MI_SendGXCommand(3, mUnk_0c, mUnk_c6f0);
-    MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
-    MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
+    MI_SendGXCommand(3, mSetupList, mSetupListSize);
+    MI_SendGXCommand(3, mTileList, mTileListSize);
+    MI_SendGXCommand(3, mTileList, mTileListSize);
     G3_Translate(-0x280, 0x200, 0);
-    MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
-    MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
+    MI_SendGXCommand(3, mTileList, mTileListSize);
+    MI_SendGXCommand(3, mTileList, mTileListSize);
     G3_PopMtx(1);
-    if (a1 != 0) {
-        a1->OnDrawDone();
+    if (listener != NULL) {
+        listener->OnDrawDone();
     }
 }
 
-void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    s32 v1;
-    s32 v3;
-    u32 **v2;
-    struct CommandListWriter v6;
-    u8 v7[64];
+void CDemoLargeBmpMapLayerPlane::BuildCommandLists(s32 texAddress, s32 plttAddress, s32 texFormat, s32 polygonId,
+                                                   s32 alpha, s32 isColor0Transparent) {
+    s32 transparent;
+    s32 tileBytes;
+    u32 **paletteWord;
+    struct CommandListWriter writer;
+    u8 projection[64];
 
-    v1 = a6 != 0;
-    mUnk_c6f0 = 0;
-    mUnk_c6f4 = 0;
+    transparent = isColor0Transparent != 0;
+    mSetupListSize = 0;
+    mTileListSize = 0;
     mUnk_c6f8 = 0;
-    mUnk_c6fc = a2;
-    InitCommandList(&v6, mUnk_0c, 0x60);
-    AddCommandListViewport(&v6, 0, 0, 0xff, 0xbf);
-    AddCommandListMtxMode(&v6, 1);
-    AddCommandListMtxIdentity(&v6);
-    mUnk_c700 = v6;
-    MTX_Identity43_(&mUnk_d130);
-    AddCommandListMultMtx43(&v6, &mUnk_d130);
-    AddCommandListColor(&v6, 0x7fff);
-    MTX_Identity44_(v7);
-    AddCommandListMtxMode(&v6, 3);
-    AddCommandListMtxIdentity(&v6);
-    mUnk_c714 = v6;
-    AddCommandListTranslate(&v6, 0, 0, 0);
-    AddCommandListMtxMode(&v6, 1);
-    AddCommandListPolygonAttr(&v6, 0, 0, 3, a4, a5, 0);
-    mUnk_c6f0 = FinishCommandList(&v6);
-    DC_StoreRange(mUnk_0c, mUnk_c6f0);
-    InitCommandList(&v6, mUnk_6c, 0xc684);
-    v2 = mUnk_c730[0];
-    v3 = a3 == 3 ? 0x80 : 0x100;
-    for (s32 v4 = 0; v4 < 0x14; v4++) {
-        for (s32 v5 = 0; v5 < 0x20; v5++) {
-            *v2 = v6.mNextWord;
-            v2++;
-            AddCommandListTexPalette(&v6, a2, a3);
-            AddCommandListTexImage(&v6, a3, 1, 1, 1, 0, 0, v1, a1 + v3 * (v5 + v4 * 0x20));
-            AddCommandListBegin(&v6, 1);
-            AddCommandListTexCoord(&v6, 0, 0);
-            AddCommandListVertex(&v6, 0, 0, 0);
-            AddCommandListTexCoord(&v6, 0, 0x10000);
-            AddCommandListVertexXy(&v6, 0, 0x10);
-            AddCommandListTexCoord(&v6, 0x10000, 0x10000);
-            AddCommandListVertexXy(&v6, 0x10, 0x10);
-            AddCommandListTexCoord(&v6, 0x10000, 0);
-            AddCommandListVertexXy(&v6, 0x10, 0);
-            AddCommandListEnd(&v6);
-            AddCommandListMtxMode(&v6, 1);
-            AddCommandListTranslate(&v6, 0, 0x10, 0);
+    mPlttAddress = plttAddress;
+    InitCommandList(&writer, mSetupList, 0x60);
+    AddCommandListViewport(&writer, 0, 0, 0xff, 0xbf);
+    AddCommandListMtxMode(&writer, 1);
+    AddCommandListMtxIdentity(&writer);
+    mMatrixWriter = writer;
+    MTX_Identity43_(&mMatrix);
+    AddCommandListMultMtx43(&writer, &mMatrix);
+    AddCommandListColor(&writer, 0x7fff);
+    MTX_Identity44_(projection);
+    AddCommandListMtxMode(&writer, 3);
+    AddCommandListMtxIdentity(&writer);
+    mTranslateWriter = writer;
+    AddCommandListTranslate(&writer, 0, 0, 0);
+    AddCommandListMtxMode(&writer, 1);
+    AddCommandListPolygonAttr(&writer, 0, 0, 3, polygonId, alpha, 0);
+    mSetupListSize = FinishCommandList(&writer);
+    DC_StoreRange(mSetupList, mSetupListSize);
+    InitCommandList(&writer, mTileList, 0xc684);
+    paletteWord = mTilePaletteWords[0];
+    tileBytes = texFormat == 3 ? 0x80 : 0x100;
+    for (s32 column = 0; column < 0x14; column++) {
+        for (s32 row = 0; row < 0x20; row++) {
+            *paletteWord = writer.mNextWord;
+            paletteWord++;
+            AddCommandListTexPalette(&writer, plttAddress, texFormat);
+            AddCommandListTexImage(&writer, texFormat, 1, 1, 1, 0, 0, transparent,
+                                   texAddress + tileBytes * (row + column * 0x20));
+            AddCommandListBegin(&writer, 1);
+            AddCommandListTexCoord(&writer, 0, 0);
+            AddCommandListVertex(&writer, 0, 0, 0);
+            AddCommandListTexCoord(&writer, 0, 0x10000);
+            AddCommandListVertexXy(&writer, 0, 0x10);
+            AddCommandListTexCoord(&writer, 0x10000, 0x10000);
+            AddCommandListVertexXy(&writer, 0x10, 0x10);
+            AddCommandListTexCoord(&writer, 0x10000, 0);
+            AddCommandListVertexXy(&writer, 0x10, 0);
+            AddCommandListEnd(&writer);
+            AddCommandListMtxMode(&writer, 1);
+            AddCommandListTranslate(&writer, 0, 0x10, 0);
         }
-        AddCommandListTranslate(&v6, 0x10, -0x200, 0);
+        AddCommandListTranslate(&writer, 0x10, -0x200, 0);
     }
-    mUnk_c6f4 = FinishCommandList(&v6);
-    DC_StoreRange(mUnk_6c, mUnk_c6f4);
+    mTileListSize = FinishCommandList(&writer);
+    DC_StoreRange(mTileList, mTileListSize);
 }
 
 extern "C" void MTX_Identity44_(void *a0);
 
-CDemoLargeBmpMapLayerObjects::CDemoLargeBmpMapLayerObjects() : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_16(0) {}
+CDemoLargeBmpMapLayerObjects::CDemoLargeBmpMapLayerObjects()
+    : mFirstObject(NULL), mDepth(0), mScreenX(0), mScreenY(0) {}
 
 CDemoLargeBmpMapLayerObjects::~CDemoLargeBmpMapLayerObjects() {}
 
-void CDemoLargeBmpMapLayerObjects::func_ov028_020d7404(struct Unkov028_020d7404B *a1, s32 a2) {
-    if (a1) {
-        a1->mUnk_10 = mUnk_0c;
-        mUnk_0c = a1;
+void CDemoLargeBmpMapLayerObjects::AddObject(struct DemoLargeBmpMapObject *object, s32 layer) {
+    if (object) {
+        object->mNext = mFirstObject;
+        mFirstObject = object;
     }
 }

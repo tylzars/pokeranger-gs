@@ -87,18 +87,18 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     s32 v3;
     s32 v4;
 
-    param_1->mUnk_17c.DeleteAllData();
-    param_1->mUnk_1b4.func_ov028_020d59fc();
-    param_1->mUnk_1d8->DisableAllObjects();
-    param_1->mUnk_178->func_ov028_020da7e0();
-    param_1->mUnk_16c.mUnk_00 &= ~3;
-    param_1->mUnk_16c.mUnk_00 &= ~4;
+    param_1->mActorDataManage.DeleteAllData();
+    param_1->mTextureDataManage.DeleteAllData();
+    param_1->mObjectManage->DisableAllObjects();
+    param_1->mScenery->func_ov028_020da7e0();
+    param_1->mBlinkingMessage.mUnk_00 &= ~3;
+    param_1->mBlinkingMessage.mUnk_00 &= ~4;
     GX_ResetBankForTex();
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
-    param_1->mUnk_65c = 0;
-    param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
+    param_1->mShowsLowerHalf = FALSE;
+    param_1->mFlags = param_1->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
     param_1->LoadMessageFile(0x100010e);
     param_1->LoadMessageFile(0x10000e8);
     gMessageWindow.Init(3, 0, 1);
@@ -110,44 +110,44 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     GX_SetVisiblePlane(0x18);
     GXS_SetVisiblePlane(0);
     p = &gMessageWindow;
-    if (param_1->mUnk_66c == 1) {
+    if (param_1->mIsErase == TRUE) {
         v1 = 1;
-    } else if (param_1->mUnk_670 == 1) {
+    } else if (param_1->mIsReadError == TRUE) {
         v1 = 1;
-    } else if (param_1->mUnk_660 == 5) {
+    } else if (param_1->mSaveState == DEMO_SAVE_SECOND_ERROR) {
         param_1->StartBackup(1, TRUE, v1);
-        if (param_1->mUnk_664 != 0) {
+        if (param_1->mBackupError != 0) {
             v1 = 1;
         } else {
-            param_1->mUnk_660 = 1;
+            param_1->mSaveState = DEMO_SAVE_SECOND_EMPTY;
             v2 = 0xe;
         }
     } else {
         param_1->StartBackup(v1, TRUE, v1);
-        if (param_1->mUnk_664 != 0) {
+        if (param_1->mBackupError != 0) {
             v1 = 1;
         } else {
             param_1->StartBackup(0, FALSE, FALSE);
-            if (param_1->mUnk_664 != 0) {
-                if (param_1->mUnk_670 == 1) {
+            if (param_1->mBackupError != 0) {
+                if (param_1->mIsReadError == TRUE) {
                     v1 = 1;
                 } else {
                     param_1->StartBackup(0, TRUE, FALSE);
-                    if (param_1->mUnk_664 != 0) {
+                    if (param_1->mBackupError != 0) {
                         v1 = 1;
                     } else {
-                        param_1->mUnk_660 = v1;
+                        param_1->mSaveState = v1;
                         v2 = 0x10;
                     }
                 }
             } else {
-                param_1->mUnk_660 = 4;
+                param_1->mSaveState = DEMO_SAVE_LOADED;
                 v2 = 0xf;
             }
         }
     }
     if (v1 == 1) {
-        if (param_1->mUnk_66c == 1) {
+        if (param_1->mIsErase == TRUE) {
             v3 = 0x100010e;
             v2 = 0x39;
         } else {
@@ -179,7 +179,7 @@ void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
         case 3:
-            v2 = (a1->mUnk_1c8 & 8) != 0;
+            v2 = (a1->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
             if (v2 == 0 && gMessageWindow.IsMessageActive() == 0 && PlaySoundIfInputPressed(a1, 9) == TRUE) {
                 gScreenFaders.StartFadeOut(0, 8, 1);
                 gScreenFaders.StartFadeOut(1, 8, 1);
@@ -188,8 +188,8 @@ void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 4:
             if (gScreenFaders.IsFading(0) == 0) {
-                a1->mUnk_168.func_ov028_020d5ac4();
-                a1->mUnk_1c4 = 2;
+                a1->mBackground.LoadBg();
+                a1->mNextState = DEMO_STATE_SIGN;
             }
             break;
     }
@@ -209,10 +209,10 @@ void CDemoErrorState::func_v4() {
 }
 
 void CDemoErrorState::func_ov028_020da254(CDemoContext *a1) {
-    a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->DisableAllObjects();
-    a1->mUnk_178->func_ov028_020da7e0();
+    a1->mActorDataManage.DeleteAllData();
+    a1->mTextureDataManage.DeleteAllData();
+    a1->mObjectManage->DisableAllObjects();
+    a1->mScenery->func_ov028_020da7e0();
     gMessageWindow.ReleaseMessageWindow();
 }
 

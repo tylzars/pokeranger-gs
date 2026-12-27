@@ -8,6 +8,11 @@
 #include "gx_inlines.h"
 #include "code_0206cc18.h"
 #include "main/code_02005188.h"
+#include "ov028/code_020d7418.h"
+#include "ov028/code_020d7cac.h"
+#include "ov028/code_020d8888.h"
+#include "ov028/code_020d9310.h"
+#include "ov028/code_020d9e90.h"
 
 CDemoContext *gCurrentDemoContext;
 CDemoContext gDemoContextObject;
@@ -22,26 +27,26 @@ void RestoreSceneHeapCallback(s32 unused, s32 (*callback)(s32, void **, void **)
 }
 
 void CDemoContext::Init() {
-    mUnk_1d8 = &gDemoObjectManage;
-    mUnk_178 = &data_ov028_020ecde8;
+    mObjectManage = &gDemoObjectManage;
+    mScenery = &data_ov028_020ecde8;
     gCurrentDemoContext = this;
     ClearUnusedString();
-    mUnk_17c.Init(0x20);
-    mUnk_1b4.func_ov028_020d576c(0x10);
-    mUnk_1d8->InitActors(DEMO_OBJECT_COUNT);
-    mUnk_1d0 = -1;
-    mUnk_1c8 = 0;
-    mUnk_668 = 0;
-    mUnk_1dc = 3;
+    mActorDataManage.Init(0x20);
+    mTextureDataManage.Init(0x10);
+    mObjectManage->InitActors(DEMO_OBJECT_COUNT);
+    mNextSceneId = -1;
+    mFlags = 0;
+    mNoInputFrames = 0;
+    mEnableFlags = DEMO_ENABLE_OBJECTS;
     LoadResources();
 }
 
 void CDemoContext::LoadResources() {
-    mUnk_1d8->InitObjects();
-    mUnk_04.Init(0x111, NULL);
-    func_ov028_020db37c(&mUnk_16c);
-    func_ov028_020db38c(&mUnk_16c);
-    mUnk_168.func_ov028_020d5a64();
+    mObjectManage->InitObjects();
+    mCamera.Init(0x111, NULL);
+    func_ov028_020db37c(&mBlinkingMessage);
+    func_ov028_020db38c(&mBlinkingMessage);
+    mBackground.NopLoad();
     LoadMessageFile(0x10000e8);
 }
 
@@ -50,66 +55,66 @@ void CDemoContext::Term() {
     CDemoObjectManage *manager;
     s32 i;
 
-    state = (CDemoState *) GetState(mUnk_1c0);
+    state = (CDemoState *) GetState(mState);
     if (state) {
         state->func_v5(this);
     }
     gSoundManager.StopStream(0);
-    manager = mUnk_1d8;
+    manager = mObjectManage;
     manager->ReleaseActors();
-    mUnk_17c.Release();
-    mUnk_1b4.func_ov028_020d57a4();
-    mUnk_1e0.func_ov028_020d78b8();
-    mUnk_168.func_ov028_020d5a68();
-    func_ov028_020db740(&mUnk_16c);
-    mUnk_178->func_ov028_020da7e0();
+    mActorDataManage.Release();
+    mTextureDataManage.Release();
+    mScriptPlayer.Unload();
+    mBackground.Release();
+    func_ov028_020db740(&mBlinkingMessage);
+    mScenery->func_ov028_020da7e0();
     i = 0;
     gCurrentDemoContext = (CDemoContext *) i;
-    if (mUnk_658 > 0) {
+    if (mMessageFileCount > 0) {
         do {
-            gMessageFiles.Unload(mUnk_638[i]);
+            gMessageFiles.Unload(mMessageFileIds[i]);
             i++;
-        } while (i < mUnk_658);
+        } while (i < mMessageFileCount);
     }
     GetBackupScript()->DeleteBackupManager();
     reg_G2_BLDCNT = 0;
 }
 
 void CDemoContext::Update(s32 frames, s32 unused) {
-    if ((mUnk_1dc & 1) != 0) {
-        mUnk_1d8->UpdateActors(frames);
+    if ((mEnableFlags & DEMO_ENABLE_OBJECT_UPDATE) != 0) {
+        mObjectManage->UpdateActors(frames);
     }
-    if ((mUnk_1dc & 4) != 0) {
-        mUnk_178->func_ov028_020da71c(frames);
+    if ((mEnableFlags & DEMO_ENABLE_SCENERY_UPDATE) != 0) {
+        mScenery->func_ov028_020da71c(frames);
     }
-    if ((mUnk_1dc & 0x10) != 0) {
-        mUnk_168.func_ov028_020d5a88();
+    if ((mEnableFlags & DEMO_ENABLE_BG_UPDATE) != 0) {
+        mBackground.NopUpdate();
     }
     UpdateBackup();
-    mUnk_120.UpdateFade(frames);
-    mUnk_04.Update(frames);
-    func_ov028_020db744((struct UnkS32x3 *) &mUnk_16c, frames);
+    mColorFilter.UpdateFade(frames);
+    mCamera.Update(frames);
+    func_ov028_020db744((struct UnkS32x3 *) &mBlinkingMessage, frames);
     UpdateLoopSounds();
 }
 
 void CDemoContext::Draw() {
     CDemoObjectManage *manager;
 
-    if ((mUnk_1dc & 2) != 0) {
-        manager = mUnk_1d8;
+    if ((mEnableFlags & DEMO_ENABLE_OBJECT_DRAW) != 0) {
+        manager = mObjectManage;
         manager->Draw();
     }
-    if ((mUnk_1dc & 8) != 0) {
-        mUnk_178->func_ov028_020da81c();
+    if ((mEnableFlags & DEMO_ENABLE_SCENERY_DRAW) != 0) {
+        mScenery->func_ov028_020da81c();
     }
-    AddColorFilterToRenderer(&mUnk_120);
+    AddColorFilterToRenderer(&mColorFilter);
 }
 
 CDemoContext *CDemoContext::UpdateAfterDraw() {
-    if ((mUnk_1c8 & 4) == 0) {
+    if ((mFlags & DEMO_FLAG_DUAL_CAPTURE) == 0) {
         return this;
     }
-    if (mUnk_65c != 0) {
+    if (mShowsLowerHalf != FALSE) {
         return this;
     }
     SetupCaptureOams();
@@ -132,18 +137,18 @@ void SetupCaptureOams(void) {
 }
 
 void CDemoContext::UpdateAfterVBlank() {
-    s32 swapped;
+    BOOL showsLowerHalf;
 
-    if ((mUnk_1dc & 0x20) != 0) {
-        mUnk_168.func_ov028_020d5a8c();
+    if ((mEnableFlags & DEMO_ENABLE_BG_VBLANK) != 0) {
+        mBackground.UpdateAfterVBlank();
     }
-    mUnk_16c.func_ov028_020db7a4();
-    if ((mUnk_1c8 & 4) == 0) {
+    mBlinkingMessage.func_ov028_020db7a4();
+    if ((mFlags & DEMO_FLAG_DUAL_CAPTURE) == 0) {
         return;
     }
-    swapped = mUnk_65c ^ 1;
-    mUnk_65c = swapped;
-    if (swapped != 0) {
+    showsLowerHalf = mShowsLowerHalf ^ TRUE;
+    mShowsLowerHalf = showsLowerHalf;
+    if (showsLowerHalf != FALSE) {
         GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
         GX_ResetBankForSubBG();
         GX_SetBankForSubOBJ(8);
@@ -160,25 +165,25 @@ void CDemoContext::UpdateAfterVBlank() {
     GXS_SetVisiblePlane(0x4);
 }
 
-void *CDemoContext::GetState(s32 stateId) {
+CDemoState *CDemoContext::GetState(s32 stateId) {
     switch (stateId) {
-        case 1:
+        case DEMO_STATE_LOGO:
             return &data_ov028_020dddd4;
-        case 2:
+        case DEMO_STATE_SIGN:
             return &data_ov028_020dddec;
-        case 3:
+        case DEMO_STATE_WATER:
             return &data_ov028_020de848;
-        case 4:
+        case DEMO_STATE_SKY:
             return &data_ov028_020eca6c;
-        case 5:
+        case DEMO_STATE_TITLE:
             return &data_ov028_020eca8c;
-        case 6:
+        case DEMO_STATE_MENU:
             return &data_ov028_020ecaa4;
-        case 7:
+        case DEMO_STATE_GAME_TITLE:
             return &data_ov028_020ecd94;
-        case 8:
+        case DEMO_STATE_CONTINUE:
             return &data_ov028_020ecdac;
-        case 9:
+        case DEMO_STATE_ERROR:
             return &data_ov028_020ecdcc;
     }
     return NULL;
@@ -186,27 +191,27 @@ void *CDemoContext::GetState(s32 stateId) {
 
 void CDemoContext::SetUnusedString(void *string) {
     ClearUnusedString();
-    MI_CpuCopy8(string, mUnk_674, GetStringLength(string));
-    mUnk_1cc = mUnk_1cc | 2;
+    MI_CpuCopy8(string, mUnusedString, GetStringLength(string));
+    mUnusedFlags = mUnusedFlags | 2;
 }
 
 void CDemoContext::ClearUnusedString() {
-    MI_CpuFill8(mUnk_674, 0, 0x20);
+    MI_CpuFill8(mUnusedString, 0, 0x20);
 }
 
 BOOL CDemoContext::LoadMessageFile(s32 fileId) {
     s32 count;
     s32 i;
 
-    count = mUnk_658;
+    count = mMessageFileCount;
     if (count < 8) {
         for (i = 0; i < count; i++) {
-            if (fileId == mUnk_638[i]) {
+            if (fileId == mMessageFileIds[i]) {
                 return FALSE;
             }
         }
-        mUnk_658 = mUnk_658 + 1;
-        mUnk_638[count] = fileId;
+        mMessageFileCount = mMessageFileCount + 1;
+        mMessageFileIds[count] = fileId;
         gMessageFiles.FindOrLoad(fileId);
         return TRUE;
     }
@@ -232,12 +237,12 @@ void CDemoContext::StartBackup(s32 tableIndex, s32 isErase, s32 isAsync) {
     BackupScript *script;
     BOOL isPending;
 
-    mUnk_1c8 = mUnk_1c8 | 8;
+    mFlags = mFlags | DEMO_FLAG_BACKUP_PENDING;
     script = GetBackupScript();
     if (isAsync == FALSE) {
         script->DisableAsync();
     }
-    mUnk_66c = isErase;
+    mIsErase = isErase;
     if (isErase == TRUE) {
         script->StartErase(tableIndex);
     } else {
@@ -250,13 +255,13 @@ void CDemoContext::StartBackup(s32 tableIndex, s32 isErase, s32 isAsync) {
     }
     do {
         UpdateBackup();
-        isPending = (mUnk_1c8 & 8) != 0;
+        isPending = (mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
     } while (isPending == TRUE);
     script->EnableAsync();
 }
 
 static inline BOOL IsDemoBackupPending(CDemoContext *context) {
-    return (context->mUnk_1c8 & 8) != 0;
+    return (context->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
 }
 
 void CDemoContext::UpdateBackup() {
@@ -272,20 +277,20 @@ void CDemoContext::UpdateBackup() {
         return;
     }
     script->DeleteBackupManager();
-    mUnk_1c8 = mUnk_1c8 & ~8;
-    mUnk_670 = 0;
+    mFlags = mFlags & ~DEMO_FLAG_BACKUP_PENDING;
+    mIsReadError = FALSE;
     if ((result & BACKUP_RESULT_ERROR) != 0) {
-        mUnk_664 = result & ~BACKUP_RESULT_ERROR;
-        if (mUnk_66c != 0) {
+        mBackupError = result & ~BACKUP_RESULT_ERROR;
+        if (mIsErase != FALSE) {
             return;
         }
-        switch (mUnk_664) {
+        switch (mBackupError) {
             case BACKUP_ERROR_OPEN:
             case BACKUP_ERROR_HEADER_READ_START:
             case BACKUP_ERROR_HEADER_READ:
             case BACKUP_ERROR_DATA_READ_START:
             case BACKUP_ERROR_DATA_READ:
-                mUnk_670 = 1;
+                mIsReadError = TRUE;
                 break;
             case BACKUP_ERROR_NONE:
             case BACKUP_ERROR_DATA_WRITE_START:
@@ -295,7 +300,7 @@ void CDemoContext::UpdateBackup() {
                 break;
         }
     } else {
-        mUnk_664 = BACKUP_ERROR_NONE;
+        mBackupError = BACKUP_ERROR_NONE;
     }
 }
 
@@ -304,20 +309,20 @@ void CDemoContext::UpdateLoopSounds() {
 
     sound = &gSoundManager;
     if (sound->IsStreamPlaying() == 0) {
-        if ((mUnk_1c8 & 0x10) != 0) {
+        if ((mFlags & DEMO_FLAG_STREAM) != 0) {
             sound->StartStream(0x21c, 0x40);
         }
-    } else if ((mUnk_1c8 & 0x50) == 0) {
+    } else if ((mFlags & (DEMO_FLAG_STREAM | DEMO_FLAG_KEEP_STREAM)) == 0) {
         sound->StopStream(0xf);
     }
     if (CountSeqArcPlayers(0, 0xcb) == 0) {
-        if ((mUnk_1c8 & 0x20) == 0) {
+        if ((mFlags & DEMO_FLAG_LOOP_SOUND) == 0) {
             return;
         }
         sound->StartSeqArc(0xcb);
         return;
     }
-    if ((mUnk_1c8 & 0x20) != 0) {
+    if ((mFlags & DEMO_FLAG_LOOP_SOUND) != 0) {
         return;
     }
     sound->StopSeqArc(0xcb, 0xf);
@@ -327,14 +332,14 @@ BOOL CDemoContext::UpdateNoInputFrames() {
     CTouchPanel *panel;
 
     panel = &gTouchInput.mDirect;
-    mUnk_668 = mUnk_668 + 1;
+    mNoInputFrames = mNoInputFrames + 1;
     if ((u16) (gKeyInput.mPad.mDown & 0x2fff) != 0) {
-        mUnk_668 = 0;
+        mNoInputFrames = 0;
     } else if (panel->mDown != 0) {
-        mUnk_668 = 0;
+        mNoInputFrames = 0;
     }
-    if (mUnk_668 >= 0xe10) {
-        mUnk_668 = 0xe10;
+    if (mNoInputFrames >= 0xe10) {
+        mNoInputFrames = 0xe10;
         return TRUE;
     }
     return FALSE;

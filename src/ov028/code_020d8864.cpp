@@ -86,8 +86,8 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
     CDemoColorFilter *v1;
     s32 v2;
 
-    a1->mUnk_1dc = 3;
-    v1 = &a1->mUnk_120;
+    a1->mEnableFlags = DEMO_ENABLE_OBJECTS;
+    v1 = &a1->mColorFilter;
     v1->mDraws[0].mColor = 0;
     v1->mDraws[1].mColor = 0;
     v1->StartFade(0x1f, 0x1f, 0, 0x10000);
@@ -97,34 +97,34 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
     if (gScreenFaders.GetBrightness(1) != 0) {
         gScreenFaders.StartFadeIn(1, 0x1e, 0);
     }
-    mUnk_a4c = 1;
-    a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 5) & ~2;
-    a1->mUnk_04.mUnk_04.mPos.mX = 0x80000;
-    a1->mUnk_04.mUnk_04.mPos.mY = 0x60000;
+    mNeedsVramSetup = TRUE;
+    a1->mBlinkingMessage.mUnk_00 = (a1->mBlinkingMessage.mUnk_00 | 5) & ~2;
+    a1->mCamera.mView.mPos.mX = 0x80000;
+    a1->mCamera.mView.mPos.mY = 0x60000;
     CTutorialManage *p = &gTutorialManage;
     p->Setup();
-    mUnk_0c.func_ov028_020d79e8();
-    a1->mUnk_65c = 0;
-    a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
-    a1->mUnk_1e0.func_ov028_020d78e0((s8 *) "sign_scene");
-    mUnk_04 = 0;
-    if (a1->mUnk_660 != 1) {
+    mLine.Reset();
+    a1->mShowsLowerHalf = FALSE;
+    a1->mFlags = a1->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
+    a1->mScriptPlayer.StartFunction((s8 *) "sign_scene");
+    mState = DEMO_SIGN_STATE_SCRIPT;
+    if (a1->mSaveState != DEMO_SAVE_SECOND_EMPTY) {
         return;
     }
     a1->StartBackup(0, FALSE, FALSE);
-    v2 = a1->mUnk_664;
+    v2 = a1->mBackupError;
     switch (v2) {
         case 0:
-            a1->mUnk_660 = 4;
+            a1->mSaveState = DEMO_SAVE_LOADED;
             break;
         case 0xa:
-            a1->mUnk_660 = 0;
+            a1->mSaveState = DEMO_SAVE_EMPTY;
             break;
         default:
             gScreenFaders.StartFadeOut(0, 1, 1);
             gScreenFaders.StartFadeOut(1, 1, 1);
-            a1->mUnk_660 = 6;
-            mUnk_04 = 3;
+            a1->mSaveState = DEMO_SAVE_ERROR;
+            mState = DEMO_SIGN_STATE_LOAD_ERROR;
             break;
     }
 }
@@ -136,18 +136,18 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
     CTutorialManage *p = &gTutorialManage;
     p->UpdateActors(a2);
     if (((*&gTutorialManage).mFlags & TUTORIAL_FLAG_EMULATING) != 0) {
-        mUnk_0c.func_ov028_020d7a74(a2);
+        mLine.Update(a2);
     }
-    v1 = mUnk_04;
+    v1 = mState;
     switch (v1) {
         default:
-            if (v1 == 3) {
-                a1->mUnk_1c4 = 9;
+            if (v1 == DEMO_SIGN_STATE_LOAD_ERROR) {
+                a1->mNextState = DEMO_STATE_ERROR;
             }
             break;
-        case 0:
-            if (a1->mUnk_1e0.func_ov028_020d795c() == 2) {
-                a1->mUnk_1c4 = 3;
+        case DEMO_SIGN_STATE_SCRIPT:
+            if (a1->mScriptPlayer.Update() == 2) {
+                a1->mNextState = DEMO_STATE_WATER;
                 return;
             }
             if (PlaySoundIfInputPressed(a1, 0x2fff) != TRUE) {
@@ -156,11 +156,11 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
             gSoundManager.StopSeqArc(0xed, 0);
             gScreenFaders.StartFadeOut(0, 4, 2);
             gScreenFaders.StartFadeOut(1, 4, 2);
-            mUnk_04 = 1;
+            mState = DEMO_SIGN_STATE_FADE_OUT;
             break;
-        case 1:
+        case DEMO_SIGN_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == 0) {
-                a1->mUnk_1c4 = 5;
+                a1->mNextState = DEMO_STATE_TITLE;
             }
             break;
     }
@@ -168,20 +168,20 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
 
 void CDemoSignState::func_v5(CDemoContext *a1) {
     gTutorialManage.ReleaseTutorial();
-    a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1d8->DisableAllObjects();
+    a1->mActorDataManage.DeleteAllData();
+    a1->mObjectManage->DisableAllObjects();
 }
 
 void CDemoSignState::func_v3() {
     ((CTutorialManage *) &gTutorialManage)->Draw();
-    mUnk_0c.func_ov028_020d7c40();
+    mLine.Draw();
 }
 
 void CDemoSignState::func_v4() {
-    if (mUnk_a4c == 0) {
+    if (mNeedsVramSetup == FALSE) {
         return;
     }
-    mUnk_a4c = 0;
+    mNeedsVramSetup = FALSE;
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(0x40);
     GX_ResetBankForTex();

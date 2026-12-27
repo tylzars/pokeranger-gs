@@ -11,7 +11,7 @@ class CActor;
 struct Unk01ff8050B;
 struct Vec3;
 
-struct Unkov028_020d59a0Z;
+struct DemoTextureData;
 
 class CDemoWave : public CDrawable {
 public:
@@ -24,11 +24,11 @@ public:
     void func_ov028_020da8f4();
     void func_ov028_020da964();
 
-    /* 00c */ struct Unkov028_020dd714 *mUnk_0c;
+    /* 00c */ struct DemoCamera *mUnk_0c;
     /* 010 */ s32 mUnk_10;
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18[0x11][0x21];
-    /* 8dc */ struct Unkov028_020d59a0Z *mUnk_8dc;
+    /* 8dc */ struct DemoTextureData *mUnk_8dc;
     /* 8e0 */ s32 mUnk_8e0;
     /* 8e4 */ s32 mUnk_8e4;
     /* 8e8 */ s32 mUnk_8e8;
@@ -50,7 +50,7 @@ public:
     /* 05a4 */ s32 mUnk_5a4[17][21];
     /* 0b38 */ s32 mUnk_b38[17][21];
     /* 10cc */ u8 pad_10cc[0x4];
-    /* 10d0 */ struct Unkov028_020d59a0Z *mUnk_10d0;
+    /* 10d0 */ struct DemoTextureData *mUnk_10d0;
     /* 10d4 */ s32 mUnk_10d4;
 };
 

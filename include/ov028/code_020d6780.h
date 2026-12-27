@@ -8,56 +8,57 @@
 
 class IDrawableListener;
 class CDemoLargeBmpMap;
-struct Unkov028_020d7404B;
+struct DemoLargeBmpMapObject;
 
 class CDemoLargeBmpMapLayerPlane : public CDrawable {
 public:
-    void func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void BuildCommandLists(s32 texAddress, s32 plttAddress, s32 texFormat, s32 polygonId, s32 alpha,
+                           s32 isColor0Transparent);
     CDemoLargeBmpMapLayerPlane();
     virtual ~CDemoLargeBmpMapLayerPlane();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
-    void func_ov028_020d76f0(s32 a1, s32 a2, s32 a3);
+    virtual s32 func_v2(s32 depth, struct Vec2 *position);
+    virtual void func_v3(IDrawableListener *listener);
+    void SetTilePalette(s32 tileIndex, s32 plttAddress, s32 texFormat);
 
-    /* 000c */ u8 mUnk_0c[0x60];
-    /* 006c */ u8 mUnk_6c[0xc684];
-    /* c6f0 */ s32 mUnk_c6f0;
-    /* c6f4 */ s32 mUnk_c6f4;
+    /* 000c */ u8 mSetupList[0x60];
+    /* 006c */ u8 mTileList[0xc684];
+    /* c6f0 */ s32 mSetupListSize;
+    /* c6f4 */ s32 mTileListSize;
     /* c6f8 */ s32 mUnk_c6f8;
-    /* c6fc */ s32 mUnk_c6fc;
-    /* c700 */ struct CommandListWriter mUnk_c700;
-    /* c714 */ struct CommandListWriter mUnk_c714;
+    /* c6fc */ s32 mPlttAddress;
+    /* c700 */ struct CommandListWriter mMatrixWriter;
+    /* c714 */ struct CommandListWriter mTranslateWriter;
     /* c728 */ u8 pad_c728[0x8];
-    /* c730 */ u32 *mUnk_c730[20][32];
-    /* d130 */ MtxFx43 mUnk_d130;
+    /* c730 */ u32 *mTilePaletteWords[20][32];
+    /* d130 */ MtxFx43 mMatrix;
 };
 
-struct Unkov028_020d7404B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ struct Unkov028_020d7404B *mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct DemoLargeBmpMapObject {
+    /* 00 */ s32 mTexAddress;
+    /* 04 */ s32 mPlttIndex;
+    /* 08 */ u16 mX;
+    /* 0a */ u16 mY;
+    /* 0c */ s16 mDrawX;
+    /* 0e */ s16 mDrawY;
+    /* 10 */ struct DemoLargeBmpMapObject *mNext;
+    /* 14 */ s32 mLayerIndex;
 };
 
 class CDemoLargeBmpMapLayerObjects : public CDrawable {
 public:
     CDemoLargeBmpMapLayerObjects();
     virtual ~CDemoLargeBmpMapLayerObjects();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
-    void func_ov028_020d7404(struct Unkov028_020d7404B *a1, s32 a2);
+    virtual s32 func_v2(s32 depth, struct Vec2 *position);
+    virtual void func_v3(IDrawableListener *listener);
+    void AddObject(struct DemoLargeBmpMapObject *object, s32 layer);
 
-    /* 0c */ struct Unkov028_020d7404B *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
+    /* 0c */ struct DemoLargeBmpMapObject *mFirstObject;
+    /* 10 */ s32 mDepth;
+    /* 14 */ s16 mScreenX;
+    /* 16 */ s16 mScreenY;
+    /* 18 */ s32 mTexFormat;
+    /* 1c */ u8 mPolygonId;
+    /* 1d */ u8 mAlpha;
     /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mPlttAddress;
 };

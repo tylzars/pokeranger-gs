@@ -59,9 +59,9 @@ s32 Unkov028_020db374::func_ov028_020db7a4() {
     v2 = (gCurrentDemoContext);
     v3 = (mUnk_00 & 4) != 0;
     if (v3 != 0) {
-        v4 = (v2->mUnk_1c8 & 4) != 0;
+        v4 = (v2->mFlags & DEMO_FLAG_DUAL_CAPTURE) != 0;
         if (v4 == 1) {
-            if (v2->mUnk_65c != 0) {
+            if (v2->mShowsLowerHalf != FALSE) {
                 pl0 = (reg_GX_DISPCNT & 0x1f00) >> 8;
                 v5 = (reg_GX_DISPCNT & ~0x1f00) | (pl0 & ~4) << 8;
                 reg_GX_DISPCNT = v5;
@@ -105,7 +105,7 @@ void Unkov028_020db9d8::func_ov028_020db9d8() {
 
 void Unkov028_020db9d8::func_ov028_020db9e4() {
     gCurrentDemoContext->LoadMessageFile(0x10000e8);
-    if (gCurrentDemoContext->mUnk_660 == 4) {
+    if (gCurrentDemoContext->mSaveState == DEMO_SAVE_LOADED) {
         mUnk_00 = mUnk_00 | 4;
     }
     func_ov028_020dbfbc();
@@ -146,7 +146,7 @@ void Unkov028_020db9d8::func_ov028_020dbaf0() {
         return;
     }
     struct OamBuffer *tex = gScreenOamBuffers;
-    if (gCurrentDemoContext->mUnk_65c != 0) {
+    if (gCurrentDemoContext->mShowsLowerHalf != FALSE) {
         return;
     }
     for (u32 i = 0; i < 2; i++) {
@@ -165,7 +165,7 @@ void Unkov028_020db9d8::func_ov028_020dbb7c() {
 
     v1 = (gCurrentDemoContext);
     if ((mUnk_00 & 1) != 0) {
-        if (v1->mUnk_65c == 0) {
+        if (v1->mShowsLowerHalf == FALSE) {
             pl0 = (reg_GX_DISPCNT & 0x1f00) >> 8;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 0x18) << 8;
             reg_G2_BG2OFS = 0x1000000;
@@ -179,7 +179,7 @@ void Unkov028_020db9d8::func_ov028_020dbb7c() {
     }
     reg_G2_BG2OFS = 0x100;
     reg_G2_BG3OFS = 0;
-    if (v1->mUnk_65c != 0) {
+    if (v1->mShowsLowerHalf != FALSE) {
         pl2 = (reg_GX_DISPCNT & 0x1f00) >> 8;
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl2 & ~0x18 | 4) << 8;
         return;

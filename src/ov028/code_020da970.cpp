@@ -107,7 +107,7 @@ void CDemoWave::func_v4(s32 a1) {
 }
 
 void CDemoWave::func_v5() {
-    if (gCurrentDemoContext->mUnk_65c != 0) {
+    if (gCurrentDemoContext->mShowsLowerHalf != FALSE) {
         return;
     }
     gRenderer.AddDrawable(this);
@@ -124,13 +124,13 @@ static inline void func_ov028_020dabd8_st(s32 s, s32 t) {
 }
 
 void CDemoWave::func_v3(IDrawableListener *a1) {
-    struct Unkov028_020d59a0Z *v1 = mUnk_8dc;
+    struct DemoTextureData *v1 = mUnk_8dc;
     if (!v1) {
         return;
     }
-    struct TexturePalette *v2 = v1->mUnk_40;
+    struct TexturePalette *v2 = v1->mTexturePalette;
     reg_G3_TEXPLTT_BASE = ((u32) (v2->mVramKey << 0x10) >> 0xd) >> 4 - (v2->mFormat == 2);
-    CTexture *v4 = mUnk_8dc->mUnk_3c;
+    CTexture *v4 = mUnk_8dc->mTexture;
     reg_G3_TEXIMAGE_PARAM = (u16) v4->mVramKey & -0xe0000001 | (v4->mFormat << 0x1a) | 0x40000000 |
                             (v4->mWidthCode << 0x14) | (v4->mHeightCode << 0x17) | 0x30000;
     G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);

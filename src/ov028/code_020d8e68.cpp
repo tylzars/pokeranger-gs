@@ -86,18 +86,18 @@ void CDemoSkyState::func_v0(CDemoContext *param_1) {
     UnkStruct_020da2ac *v1;
     u32 pl0;
 
-    a1->mUnk_1dc = 0x3f;
-    a1->mUnk_04.mUnk_04.mPos.mX = 0x80000;
-    a1->mUnk_04.mUnk_04.mPos.mY = 0x60000;
-    a1->mUnk_168.func_ov028_020d5a64();
-    v1 = a1->mUnk_178;
+    a1->mEnableFlags = DEMO_ENABLE_ALL;
+    a1->mCamera.mView.mPos.mX = 0x80000;
+    a1->mCamera.mView.mPos.mY = 0x60000;
+    a1->mBackground.NopLoad();
+    v1 = a1->mScenery;
     v1->mUnk_00 = v1->mUnk_00 | 8;
-    a1->mUnk_178->func_ov028_020da4c4();
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
+    a1->mScenery->func_ov028_020da4c4();
+    a1->mFlags = a1->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 0x20;
-    a1->mUnk_1e0.func_ov028_020d78e0((s8 *) "sky_scene");
+    a1->mFlags = a1->mFlags | DEMO_FLAG_LOOP_SOUND;
+    a1->mScriptPlayer.StartFunction((s8 *) "sky_scene");
     mUnk_04 = 0;
 }
 
@@ -108,7 +108,7 @@ void CDemoSkyState::func_v1(CDemoContext *param_1, s32 a2) {
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            if (a1->mUnk_1e0.func_ov028_020d795c() == 2) {
+            if (a1->mScriptPlayer.Update() == 2) {
                 mUnk_04 = 1;
                 return;
             }
@@ -117,24 +117,24 @@ void CDemoSkyState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
         case 1:
-            a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x40;
+            a1->mFlags = a1->mFlags & ~DEMO_FLAG_KEEP_STREAM;
             gScreenFaders.StartFadeOut(0, 4, 2);
             gScreenFaders.StartFadeOut(1, 4, 2);
             mUnk_04 = 2;
             break;
         case 2:
             if (gScreenFaders.IsFading(0) == 0) {
-                a1->mUnk_1c4 = 5;
+                a1->mNextState = DEMO_STATE_TITLE;
             }
             break;
     }
 }
 
 void CDemoSkyState::func_v5(CDemoContext *a1) {
-    a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->DisableAllObjects();
-    a1->mUnk_178->func_ov028_020da7e0();
+    a1->mActorDataManage.DeleteAllData();
+    a1->mTextureDataManage.DeleteAllData();
+    a1->mObjectManage->DisableAllObjects();
+    a1->mScenery->func_ov028_020da7e0();
 }
 
 void CDemoSkyState::func_v3() {}

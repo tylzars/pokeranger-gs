@@ -78,13 +78,13 @@ void CDemoScene::LoadResource() {
     creator += (func_ov000_020d0550((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
     gBinaryFileLoadManage->SetAsync(0, "DemoScene.cpp", 0xc5, __FUNCTION__);
     mUnk_14 = &gDemoContextObject;
-    mUnk_10 = (CDemoState *) mUnk_14->GetState(1);
-    mUnk_14->mUnk_1c0 = 1;
+    mUnk_10 = (CDemoState *) mUnk_14->GetState(DEMO_STATE_LOGO);
+    mUnk_14->mState = DEMO_STATE_LOGO;
     func_v14();
     creator *= func_ov000_020d0514((void (*)()) RunAndInvertTwin, (void (*)()) RestoreSceneHeapCallback, 0) ==
                ~(s32) RestoreSceneHeapCallback;
-    mUnk_14->mUnk_1e0.func_ov028_020d7884(0x69f);
-    mUnk_14->mUnk_1e0.func_ov028_020d78c4();
+    mUnk_14->mScriptPlayer.Load(0x69f);
+    mUnk_14->mScriptPlayer.Init();
     creator += ((s32) func_ov000_020d0460((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
     FS_UnloadOverlay(0, overlayId);
     SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) creator);
@@ -101,7 +101,7 @@ void CDemoScene::func_v14() {
     gSoundManager.StopSeq(0);
     mUnk_14->Init();
     mUnk_10->func_v0(mUnk_14);
-    mUnk_14->mUnk_1c4 = 0;
+    mUnk_14->mNextState = DEMO_STATE_NONE;
 }
 
 void CDemoScene::ReleaseResource() {
@@ -136,8 +136,8 @@ s32 CDemoScene::UpdateContext(CDemoContext *context, s32 unused) {
     if (afterState) {
         afterState->func_v2(context, 1);
     }
-    s32 nextStateId = context->mUnk_1c4;
-    if (nextStateId != 0) {
+    s32 nextStateId = context->mNextState;
+    if (nextStateId != DEMO_STATE_NONE) {
         newState = (CDemoState *) context->GetState(nextStateId);
         oldState = mUnk_10;
         if (newState != oldState) {
@@ -145,15 +145,15 @@ s32 CDemoScene::UpdateContext(CDemoContext *context, s32 unused) {
                 oldState->func_v5(context);
             }
             mUnk_10 = newState;
-            context->mUnk_1c0 = nextStateId;
+            context->mState = nextStateId;
             enterState = mUnk_10;
             if (enterState) {
                 enterState->func_v0(context);
             }
         }
-        context->mUnk_1c4 = 0;
+        context->mNextState = DEMO_STATE_NONE;
     }
-    sceneId = context->mUnk_1d0;
+    sceneId = context->mNextSceneId;
     if (sceneId >= 0) {
         nextSceneId = sceneId;
         if (sceneId == SCENE_ID_FIELD || sceneId == SCENE_ID_PLAYER_SELECT ||
@@ -169,20 +169,20 @@ void CDemoScene::Draw() {
 }
 
 static inline BOOL IsDemoDualScreenCapture(CDemoContext *context) {
-    return (context->mUnk_1c8 & 4) != 0;
+    return (context->mFlags & DEMO_FLAG_DUAL_CAPTURE) != 0;
 }
 void CDemoScene::DrawDemoGraphics() {
     CRenderer *renderer = &gRenderer;
     CDemoContext *context = mUnk_14;
     G3X_Reset();
     renderer->Reset();
-    renderer->SetCamera(&context->mUnk_04.mUnk_04);
-    Vec2 saved = *&context->mUnk_04.mUnk_04.mPos;
+    renderer->SetCamera(&context->mCamera.mView);
+    Vec2 saved = *&context->mCamera.mView.mPos;
     Vec2 pos = saved;
-    if (IsDemoDualScreenCapture(mUnk_14) == TRUE && mUnk_14->mUnk_65c == 0) {
+    if (IsDemoDualScreenCapture(mUnk_14) == TRUE && mUnk_14->mShowsLowerHalf == FALSE) {
         pos.mY += 0xc0000;
     }
-    *&context->mUnk_04.mUnk_04.mPos = pos;
+    *&context->mCamera.mView.mPos = pos;
     renderer->SetupMatrices();
     context->Draw();
     CDemoState *state = mUnk_10;
@@ -190,7 +190,7 @@ void CDemoScene::DrawDemoGraphics() {
         state->func_v3();
     }
     renderer->Draw();
-    *&context->mUnk_04.mUnk_04.mPos = saved;
+    *&context->mCamera.mView.mPos = saved;
     reg_G3_SWAP_BUFFERS = 1;
 }
 

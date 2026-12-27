@@ -181,7 +181,7 @@ s32 SpawnDemoObjectSyscall(s32 *args) {
     CDemoObject *object;
 
     sortKey = args[2];
-    object = gCurrentDemoContext->mUnk_1d8->SpawnObject(args[0], args[1], -1, 5);
+    object = gCurrentDemoContext->mObjectManage->SpawnObject(args[0], args[1], -1, 5);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
@@ -193,7 +193,7 @@ s32 SpawnDemoObjectWithKindsSyscall(s32 *args) {
     CDemoObject *object;
 
     sortKey = args[2];
-    object = gCurrentDemoContext->mUnk_1d8->SpawnObject(args[0], args[1], args[3], 0xc);
+    object = gCurrentDemoContext->mObjectManage->SpawnObject(args[0], args[1], args[3], 0xc);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
@@ -201,7 +201,7 @@ s32 SpawnDemoObjectWithKindsSyscall(s32 *args) {
 }
 
 s32 GetUpdatingDemoObjectIdSyscall(s32 *args) {
-    return gCurrentDemoContext->mUnk_1d8->mUpdatingObjectId;
+    return gCurrentDemoContext->mObjectManage->mUpdatingObjectId;
 }
 
 s32 StartDemoObjectScriptFunctionSyscall(Vec2 *args) {
@@ -212,7 +212,7 @@ s32 StartDemoObjectScriptFunctionSyscall(Vec2 *args) {
     functionName = args->mY;
     object = FindDemoObject(args->mX);
     if (object != NULL) {
-        scriptBlock = gCurrentDemoContext->mUnk_1e0.mUnk_00.GetScriptBlock();
+        scriptBlock = gCurrentDemoContext->mScriptPlayer.mUnk_00.GetScriptBlock();
         object->mScriptRunner.Init(object->mScriptStack, 0x80);
         object->mScriptRunner.Reset();
         object->mScriptRunner.StartNamedFunction(scriptBlock, (void *) functionName);
@@ -379,7 +379,7 @@ s32 SetDemoObjectFacingModeSyscall(Vec2 *args) {
 }
 
 void GetFreeDemoObjectIndexSyscall(void) {
-    gCurrentDemoContext->mUnk_1d8->FindFreeIndex();
+    gCurrentDemoContext->mObjectManage->FindFreeIndex();
 }
 
 s32 StartDemoObjectRotationSyscall(s32 *args) {
@@ -399,7 +399,7 @@ s32 StartDemoObjectRotationSyscall(s32 *args) {
 }
 
 s32 SpawnDemoRisingGroupSyscall(s32 *args) {
-    gCurrentDemoContext->mUnk_1d8->SpawnRisingGroup(args[0] << 0xc, args[1] << 0xc, args[2], -1);
+    gCurrentDemoContext->mObjectManage->SpawnRisingGroup(args[0] << 0xc, args[1] << 0xc, args[2], -1);
     return 0;
 }
 
@@ -408,7 +408,7 @@ s32 SpawnDemoTextureObjectSyscall(s32 *args) {
     CDemoObject *object;
 
     sortKey = args[2];
-    object = gCurrentDemoContext->mUnk_1d8->SpawnTextureObject(args[0], args[1]);
+    object = gCurrentDemoContext->mObjectManage->SpawnTextureObject(args[0], args[1]);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
@@ -438,21 +438,21 @@ s32 MoveDemoObjectInCircleSyscall(s32 *args) {
 }
 
 s32 StartDemoLineScaleChangeSyscall(s32 *args) {
-    data_ov028_020dddec.mUnk_0c.func_ov028_020d82a0(args[0], args[1]);
+    data_ov028_020dddec.mLine.StartScaleChange(args[0], args[1]);
     return 0;
 }
 
 s32 StartDemoLineAlphaChangeSyscall(s32 *args) {
-    data_ov028_020dddec.mUnk_0c.func_ov028_020d8324((s16) args[0], (s16) args[1]);
+    data_ov028_020dddec.mLine.StartAlphaChange((s16) args[0], (s16) args[1]);
     return 0;
 }
 
 s32 GetDemoCameraXSyscall(s32 *args) {
-    return gCurrentDemoContext->mUnk_04.mUnk_04.mPos.mX;
+    return gCurrentDemoContext->mCamera.mView.mPos.mX;
 }
 
 s32 GetDemoCameraYSyscall(s32 *args) {
-    return gCurrentDemoContext->mUnk_04.mUnk_04.mPos.mY;
+    return gCurrentDemoContext->mCamera.mView.mPos.mY;
 }
 
 s32 SetDemoCameraPositionSyscall(Vec2 *args) {
@@ -461,15 +461,15 @@ s32 SetDemoCameraPositionSyscall(Vec2 *args) {
 
     context = (gCurrentDemoContext);
     y = args->mY;
-    context->mUnk_04.mUnk_04.mPos.mX = args->mX;
-    context->mUnk_04.mUnk_04.mPos.mY = y;
+    context->mCamera.mView.mPos.mX = args->mX;
+    context->mCamera.mView.mPos.mY = y;
     return 0;
 }
 
 s32 StartDemoWaveSpeedChangeSyscall(s32 *args) {
     UnkStruct_020da2ac *scenery;
 
-    scenery = gCurrentDemoContext->mUnk_178;
+    scenery = gCurrentDemoContext->mScenery;
     scenery->func_ov028_020da88c(&scenery->mUnk_1be8, scenery->mUnk_04.mUnk_8e0, args[0], args[1]);
     return 0;
 }
@@ -477,7 +477,7 @@ s32 StartDemoWaveSpeedChangeSyscall(s32 *args) {
 s32 StartDemoEffectAngleChangeSyscall(s32 *args) {
     UnkStruct_020da2ac *scenery;
 
-    scenery = gCurrentDemoContext->mUnk_178;
+    scenery = gCurrentDemoContext->mScenery;
     scenery->func_ov028_020da88c(&scenery->mUnk_1bf8, scenery->mUnk_1c08, args[0], args[1]);
     return 0;
 }
@@ -582,7 +582,7 @@ void CDemoObjectManage::UpdateActors(s32 frames) {
             }
         }
         CDemoContext *context = gCurrentDemoContext;
-        Vec2 pos = *&context->mUnk_04.mUnk_04.mPos;
+        Vec2 pos = *&context->mCamera.mView.mPos;
         s32 limit = pos.mY - 0x60000;
         for (u32 slot = DEMO_OBJECT_SINGLE_COUNT; slot < DEMO_OBJECT_COUNT; slot += DEMO_RISING_GROUP_SIZE) {
             CActor *head = (mActors)[slot];
@@ -624,7 +624,7 @@ void CDemoObjectManage::Draw() {
     }
     context = (gCurrentDemoContext);
     capacity = mCapacity;
-    struct Vec2 cameraPos = *&context->mUnk_04.mUnk_04.mPos;
+    struct Vec2 cameraPos = *&context->mCamera.mView.mPos;
     for (i = 0; i < mCapacity; i++) {
         actor = (mActors)[i];
         if (actor && actor->mEnabled && AbsValue(cameraPos.mX - actor->GetPosition()->mX) < 0xc0000) {
@@ -641,7 +641,7 @@ CDemoObject *CDemoObjectManage::SpawnObject(s32 index, s32 fileId, s32 kindMask,
 
     object = (CDemoObject *) GetActor(index);
     if (object) {
-        data = gCurrentDemoContext->mUnk_17c.FindOrLoadData(fileId, kindMask, loadFlags, 0, 0, 0, 0, 0, 0);
+        data = gCurrentDemoContext->mActorDataManage.FindOrLoadData(fileId, kindMask, loadFlags, 0, 0, 0, 0, 0, 0);
         object->ResetParams();
         object->SetData(data, NULL);
         object->Enable();
@@ -709,12 +709,12 @@ void CDemoObjectManage::SpawnRisingGroup(s32 x, s32 y, s32 sortKey, s32 firstSlo
 
 CDemoObject *CDemoObjectManage::SpawnTextureObject(s32 index, s32 textureFileId) {
     CDemoObject *object;
-    Unkov028_020d59a0Z *textureData;
+    DemoTextureData *textureData;
     s32 polygonId;
 
     object = (CDemoObject *) GetActor(index);
     if (object) {
-        textureData = gCurrentDemoContext->mUnk_1b4.func_ov028_020d57d8(textureFileId);
+        textureData = gCurrentDemoContext->mTextureDataManage.FindOrLoadData(textureFileId);
         object->ResetParams();
         object->SetData(NULL, NULL);
         object->mTextureDraw.mTextureData = textureData;

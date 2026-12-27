@@ -24,185 +24,218 @@ struct Unk01ff8050B;
 class CDemoScene;
 struct Unkov002_02126138;
 class CDemoColorFilter;
-struct Unkov028_020d6460;
-struct Unkov028_020d6becC;
+struct DemoLargeBmpMapHeader;
+struct DemoLargeBmpMapBuffer;
 
-struct Unkov028_020d7844 : public TScriptPlayerData<0x100> {
-    Unkov028_020d7844();
-    ~Unkov028_020d7844();
-    void func_ov028_020d7884(s32 a1);
-    void func_ov028_020d78b8();
-    void func_ov028_020d78c4();
-    void func_ov028_020d78e0(s8 *a1);
-    void func_ov028_020d7910(s8 *a1);
-    void func_ov028_020d7938(s8 *a1);
-    s32 func_ov028_020d795c();
+struct DemoScriptPlayer : public TScriptPlayerData<0x100> {
+    DemoScriptPlayer();
+    ~DemoScriptPlayer();
+    void Load(s32 fileId);
+    void Unload();
+    void Init();
+    void StartFunction(s8 *name);
+    void RunFunction(s8 *name);
+    void StartFunctionNoReset(s8 *name);
+    s32 Update();
 };
+#define DEMO_CAMERA_ON 1
 
-struct Unkov028_020dd714 {
-    Unkov028_020dd714() : mUnk_00(0), mUnk_18(0) {}
+struct DemoCamera {
+    DemoCamera() : mFlags(0), mUnused18(0) {}
     void UpdateMatrices();
-    void Init(s32 a1, struct Vec3 *a2);
-    void Update(s32 a1);
+    void Init(s32 pitch, struct Vec3 *target);
+    void Update(s32 frames);
 
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Camera mUnk_04;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ struct Vec3 mUnk_24;
-    /* 030 */ struct Vec3 mUnk_30;
-    /* 03c */ struct Vec3 mUnk_3c;
-    /* 048 */ struct Vec3 mUnk_48;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ MtxFx44 mUnk_64;
-    /* 0a4 */ MtxFx43 mUnk_a4;
-    /* 0d4 */ MtxFx43 mUnk_d4;
-    /* 104 */ struct Vec3 *mUnk_104;
-    /* 108 */ Vec3 mUnk_108;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
+    /* 000 */ s32 mFlags;
+    /* 004 */ struct Camera mView;
+    /* 018 */ s32 mUnused18;
+    /* 01c */ s32 mPitchFrames;
+    /* 020 */ s32 mPitchFrameCount;
+    /* 024 */ struct Vec3 mPosition;
+    /* 030 */ struct Vec3 mDefaultTarget;
+    /* 03c */ struct Vec3 mUp;
+    /* 048 */ struct Vec3 mToTarget;
+    /* 054 */ s32 mDistance;
+    /* 058 */ s32 mPitch;
+    /* 05c */ s32 mYaw;
+    /* 060 */ s32 mRoll;
+    /* 064 */ MtxFx44 mProjectionMtx;
+    /* 0a4 */ MtxFx43 mViewMtx;
+    /* 0d4 */ MtxFx43 mInverseViewMtx;
+    /* 104 */ struct Vec3 *mTarget;
+    /* 108 */ Vec3 mViewDirection;
+    /* 114 */ s32 mStartPitch;
+    /* 118 */ s32 mGoalPitch;
 };
+#define DEMO_STATE_NONE 0
+#define DEMO_STATE_LOGO 1
+#define DEMO_STATE_SIGN 2
+#define DEMO_STATE_WATER 3
+#define DEMO_STATE_SKY 4
+#define DEMO_STATE_TITLE 5
+#define DEMO_STATE_MENU 6
+#define DEMO_STATE_GAME_TITLE 7
+#define DEMO_STATE_CONTINUE 8
+#define DEMO_STATE_ERROR 9
+#define DEMO_ENABLE_OBJECT_UPDATE 1
+#define DEMO_ENABLE_OBJECT_DRAW 2
+#define DEMO_ENABLE_SCENERY_UPDATE 4
+#define DEMO_ENABLE_SCENERY_DRAW 8
+#define DEMO_ENABLE_BG_UPDATE 0x10
+#define DEMO_ENABLE_BG_VBLANK 0x20
+#define DEMO_ENABLE_OBJECTS 3
+#define DEMO_ENABLE_ALL 0x3f
+#define DEMO_FLAG_DUAL_CAPTURE 4
+#define DEMO_FLAG_BACKUP_PENDING 8
+#define DEMO_FLAG_STREAM 0x10
+#define DEMO_FLAG_LOOP_SOUND 0x20
+#define DEMO_FLAG_KEEP_STREAM 0x40
+#define DEMO_SAVE_EMPTY 0
+#define DEMO_SAVE_SECOND_EMPTY 1
+#define DEMO_SAVE_SECOND_LOADED 2
+#define DEMO_SAVE_LOADED 4
+#define DEMO_SAVE_SECOND_ERROR 5
+#define DEMO_SAVE_ERROR 6
 
 class CDemoContext {
 public:
     CDemoContext()
-        : mUnk_1c0(0), mUnk_1c4(0), mUnk_1c8(3), mUnk_1cc(0), mUnk_1d0(-1), mUnk_1d4(-1), mUnk_1d8(0), mUnk_658(0),
-          mUnk_65c(0) {}
-    virtual void *GetState(s32 a1);
+        : mState(DEMO_STATE_NONE), mNextState(DEMO_STATE_NONE), mFlags(3), mUnusedFlags(0), mNextSceneId(-1),
+          mExitSceneId(-1), mObjectManage(NULL), mMessageFileCount(0), mShowsLowerHalf(FALSE) {}
+    virtual CDemoState *GetState(s32 stateId);
     void Init();
     void LoadResources();
     void Term();
-    void Update(s32 a1, s32 a2);
+    void Update(s32 frames, s32 unused);
     void Draw();
     CDemoContext *UpdateAfterDraw();
     void UpdateAfterVBlank();
-    BOOL LoadMessageFile(s32 a1);
-    void StartBackup(s32 a1, s32 a2, s32 a3);
+    BOOL LoadMessageFile(s32 fileId);
+    void StartBackup(s32 tableIndex, s32 isErase, s32 isAsync);
     void UpdateBackup();
     void UpdateLoopSounds();
     BOOL UpdateNoInputFrames();
-    void SetUnusedString(void *a1);
+    void SetUnusedString(void *string);
     void ClearUnusedString();
 
-    /* 004 */ struct Unkov028_020dd714 mUnk_04;
-    /* 120 */ class CDemoColorFilter mUnk_120;
-    /* 168 */ struct Unkov028_020d5a4c mUnk_168;
-    /* 16c */ struct Unkov028_020db374 mUnk_16c;
-    /* 178 */ class UnkStruct_020da2ac *mUnk_178;
-    /* 17c */ CActorDataManage mUnk_17c;
-    /* 1b4 */ CDemoTextureDataManage mUnk_1b4;
-    /* 1c0 */ s32 mUnk_1c0;
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ s32 mUnk_1cc;
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ class CDemoObjectManage *mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ struct Unkov028_020d7844 mUnk_1e0;
-    /* 638 */ s32 mUnk_638[8];
-    /* 658 */ s32 mUnk_658;
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ s32 mUnk_668;
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
-    /* 674 */ u8 mUnk_674[0x20];
+    /* 004 */ struct DemoCamera mCamera;
+    /* 120 */ class CDemoColorFilter mColorFilter;
+    /* 168 */ struct DemoBackground mBackground;
+    /* 16c */ struct Unkov028_020db374 mBlinkingMessage;
+    /* 178 */ class UnkStruct_020da2ac *mScenery;
+    /* 17c */ CActorDataManage mActorDataManage;
+    /* 1b4 */ CDemoTextureDataManage mTextureDataManage;
+    /* 1c0 */ s32 mState;
+    /* 1c4 */ s32 mNextState;
+    /* 1c8 */ s32 mFlags;
+    /* 1cc */ s32 mUnusedFlags;
+    /* 1d0 */ s32 mNextSceneId;
+    /* 1d4 */ s32 mExitSceneId;
+    /* 1d8 */ class CDemoObjectManage *mObjectManage;
+    /* 1dc */ s32 mEnableFlags;
+    /* 1e0 */ struct DemoScriptPlayer mScriptPlayer;
+    /* 638 */ s32 mMessageFileIds[8];
+    /* 658 */ s32 mMessageFileCount;
+    /* 65c */ BOOL mShowsLowerHalf;
+    /* 660 */ s32 mSaveState;
+    /* 664 */ s32 mBackupError;
+    /* 668 */ s32 mNoInputFrames;
+    /* 66c */ BOOL mIsErase;
+    /* 670 */ BOOL mIsReadError;
+    /* 674 */ u8 mUnusedString[0x20];
 };
 
 extern CDemoContext gDemoContextObject;
 
-struct Unkov028_020d6becD {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x4];
-    /* 08 */ u8 mUnk_08[0x4];
+struct DemoLargeBmpMapBlock {
+    /* 00 */ u32 mFlags;
+    /* 04 */ u8 mTilePlttIndices[0x4];
+    /* 08 */ u8 mObjectPlttIndices[0x4];
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ u8 mUnk_10[1];
+    /* 10 */ u8 mPixels[1];
 };
 
-struct Unkov028_020d6becC {
-    /* 0 */ struct Unkov028_020d6becD *mUnk_00;
+struct DemoLargeBmpMapBuffer {
+    /* 0 */ struct DemoLargeBmpMapBlock *mBlock;
 };
 
+// The large bitmap map of the water scene, the demo twin of CLargeBmpMapBase
 class CDemoLargeBmpMap : public CDrawable {
 public:
     CDemoLargeBmpMap();
-    void func_ov028_020d62ac();
-    void func_ov028_020d63b4(s32 a1, s32 a2);
-    void func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4);
-    void func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void ReleaseData();
+    void SetupLayers(s32 polygonId, s32 alpha);
+    void LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuffer *buffer, s32 isDirect);
+    void SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3);
     virtual ~CDemoLargeBmpMap();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
-    void func_ov028_020d6bec(s32 a1, s32 a2, s32 a3);
-    void func_ov028_020d6cb0(struct Vec2 *a1);
-    void func_ov028_020d5d20(void *a1);
-    void func_ov028_020d5e64(void *a1);
-    void func_ov028_020d5ebc(void *a1);
-    void func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_ov028_020d63a8();
-    void func_ov028_020d6460(s32 a1, s32 a2);
-    void func_ov028_020d65e0(s32 a1, s32 a2);
-    void func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3);
-    s32 func_ov028_020d776c(s32 a1, void *a2);
-    s32 func_ov028_020d7720(s32 a1);
-    void func_ov028_020d692c();
+    virtual s32 func_v2(s32 depth, struct Vec2 *view);
+    virtual void func_v3(IDrawableListener *listener);
+    void LoadBlockRow(s32 column, s32 row, s32 isDirect);
+    void AddDrawablesAt(struct Vec2 *center);
+    void LoadFile(void *name);
+    void LoadMapData(void *archive);
+    void InitMap(void *header);
+    void LoadMap(s32 letterIndex, s32 mapNumber, s32 subNumber, s32 x, s32 y);
+    void ReleaseDataWrapper();
+    void LoadView(s32 x, s32 y);
+    void ScrollTo(s32 x, s32 y);
+    void ScrollToCenter(s32 frames, s32 x, s32 y, s32 fxX, s32 fxY);
+    void AddDrawables(s32 x, s32 y, s32 unused);
+    BOOL ReadEntry(s32 index, void *dest);
+    s32 GetEntrySize(s32 index);
+    void NopDemoLargeBmpMap();
 
-    /* 000c */ CBinaryFile mUnk_0c;
+    /* 000c */ CBinaryFile mPaletteFile;
     /* 0024 */ CBinaryFile mUnk_24;
-    /* 003c */ struct Unkov028_020d6460 *mUnk_3c;
-    /* 0040 */ struct Unkov028_020d6becC mUnk_40[26];
-    /* 00a8 */ CDemoLargeBmpMapLayerPlane mUnk_a8;
-    /* d208 */ CDemoLargeBmpMapLayerObjects mUnk_d208[4];
-    /* d298 */ struct Unkov028_020d7404B mUnk_d298[160];
-    /* e198 */ void *mUnk_e198;
-    /* e19c */ u32 mUnk_e19c[5];
-    /* e1b0 */ s32 mUnk_e1b0;
-    /* e1b4 */ s32 mUnk_e1b4;
-    /* e1b8 */ s32 mUnk_e1b8;
-    /* e1bc */ s32 mUnk_e1bc;
-    /* e1c0 */ s32 mUnk_e1c0;
-    /* e1c4 */ s32 mUnk_e1c4;
-    /* e1c8 */ s32 mUnk_e1c8;
-    /* e1cc */ s32 mUnk_e1cc;
-    /* e1d0 */ s32 mUnk_e1d0;
-    /* e1d4 */ s32 mUnk_e1d4;
-    /* e1d8 */ s32 mUnk_e1d8;
-    /* e1dc */ s32 mUnk_e1dc;
-    /* e1e0 */ s32 mUnk_e1e0;
-    /* e1e4 */ s32 mUnk_e1e4;
-    /* e1e8 */ s32 mUnk_e1e8;
-    /* e1ec */ s32 mUnk_e1ec;
-    /* e1f0 */ s32 mUnk_e1f0;
-    /* e1f4 */ s32 mUnk_e1f4;
-    /* e1f8 */ s32 mUnk_e1f8;
-    /* e1fc */ s32 mUnk_e1fc;
-    /* e200 */ s32 mUnk_e200;
-    /* e204 */ s32 mUnk_e204;
-    /* e208 */ s32 mUnk_e208;
-    /* e20c */ void *mUnk_e20c;
-    /* e210 */ void *mUnk_e210;
-    /* e214 */ s32 mUnk_e214;
+    /* 003c */ struct DemoLargeBmpMapHeader *mHeader;
+    /* 0040 */ struct DemoLargeBmpMapBuffer mRowColumnBuffers[26];
+    /* 00a8 */ CDemoLargeBmpMapLayerPlane mPlane;
+    /* d208 */ CDemoLargeBmpMapLayerObjects mObjectLayers[4];
+    /* d298 */ struct DemoLargeBmpMapObject mObjects[160];
+    /* e198 */ void *mBlockBuffer;
+    /* e19c */ u32 mObjectUsedBits[5];
+    /* e1b0 */ s32 mWidthInTiles;
+    /* e1b4 */ s32 mHeightInTiles;
+    /* e1b8 */ s32 mWidthInBlocks;
+    /* e1bc */ s32 mHeightInBlocks;
+    /* e1c0 */ s32 mScrollX;
+    /* e1c4 */ s32 mScrollY;
+    /* e1c8 */ s32 mLoadedX;
+    /* e1cc */ s32 mLoadedY;
+    /* e1d0 */ s32 mScrollFrames;
+    /* e1d4 */ s32 mTileRowSize;
+    /* e1d8 */ s32 mMapRowSize;
+    /* e1dc */ s32 mViewRowSize;
+    /* e1e0 */ s32 mTexAddress;
+    /* e1e4 */ s32 mPlttAddress;
+    /* e1e8 */ s32 mTexSize;
+    /* e1ec */ s32 mPlttSize;
+    /* e1f0 */ s32 mDepthCount;
+    /* e1f4 */ s32 mEndDepth;
+    /* e1f8 */ s32 mTexVramKey;
+    /* e1fc */ s32 mPlttVramKey;
+    /* e200 */ s32 mMapLetterIndex;
+    /* e204 */ s32 mMapNumber;
+    /* e208 */ s32 mMapSubNumber;
+    /* e20c */ void *mArchive;
+    /* e210 */ void *mHeaderBuffer;
+    /* e214 */ BOOL mHasLoaded;
 };
+#define DEMO_WATER_STATE_SCRIPT 0
+#define DEMO_WATER_STATE_FADE_OUT 2
 
 class CDemoWaterState : public CDemoState {
 public:
     CDemoWaterState();
     ~CDemoWaterState() {}
-    virtual void func_v0(CDemoContext *a1);
-    virtual void func_v1(CDemoContext *a1, s32 a2);
+    virtual void func_v0(CDemoContext *context);
+    virtual void func_v1(CDemoContext *context, s32 frames);
     virtual void func_v3();
-    virtual void func_v5(CDemoContext *a1);
+    virtual void func_v5(CDemoContext *context);
 
-    /* 0004 */ s32 mUnk_04;
+    /* 0004 */ s32 mState;
     /* 0008 */ u8 pad_08[0x4];
-    /* 000c */ CDemoLargeBmpMap mUnk_0c;
+    /* 000c */ CDemoLargeBmpMap mMap;
 };
 
 extern s32 (**data_020b4d90)(s32, void **, void **);

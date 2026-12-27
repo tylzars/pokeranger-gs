@@ -46,7 +46,7 @@ public:
     /* 14 */ s32 mUpdatingObjectId;
 };
 
-struct Unkov028_020d59a0Z;
+struct DemoTextureData;
 
 class CDemoActor : public CActor {
 public:
@@ -92,7 +92,7 @@ public:
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;
         /* 14 */ s32 mY;
-        /* 18 */ struct Unkov028_020d59a0Z *mTextureData;
+        /* 18 */ struct DemoTextureData *mTextureData;
         /* 1c */ s32 mSortKey;
         /* 20 */ s32 mPolygonId;
     };
@@ -149,8 +149,8 @@ public:
     /* 49c */ CDraw mTextureDraw;
 };
 
-void SetDemoObjectDrawParams(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void SetDemoActorDrawParams(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDLCell *a4, s32 a5);
+void SetDemoObjectDrawParams(CDemoObject::CDraw *draw, s32 x, s32 y, s32 scale, s32 sortKey);
+void SetDemoActorDrawParams(CDemoActor::CDraw *draw, s32 x, s32 y, s32 scale, CActorDLCell *cell, s32 sortKey);
 
 s32 StartDemoObjectSwaySyscall(s32 *args);
 s32 StopDemoObjectSyscall(s32 *args);

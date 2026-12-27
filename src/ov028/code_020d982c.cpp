@@ -86,19 +86,19 @@ void CDemoGameTitleState::func_v0(CDemoContext *param_1) {
     CDemoContext *a1 = param_1;
     UnkStruct_020da2ac *v1;
 
-    a1->mUnk_1dc = 0x3f;
-    a1->mUnk_04.mUnk_04.mPos.mX = 0x80000;
-    a1->mUnk_04.mUnk_04.mPos.mY = 0x60000;
-    a1->mUnk_168.func_ov028_020d5ac4();
-    v1 = a1->mUnk_178;
+    a1->mEnableFlags = DEMO_ENABLE_ALL;
+    a1->mCamera.mView.mPos.mX = 0x80000;
+    a1->mCamera.mView.mPos.mY = 0x60000;
+    a1->mBackground.LoadBg();
+    v1 = a1->mScenery;
     v1->mUnk_00 = v1->mUnk_00 | 8;
-    a1->mUnk_178->func_ov028_020da4c4();
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
+    a1->mScenery->func_ov028_020da4c4();
+    a1->mFlags = a1->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     GX_SetVisiblePlane(0x3);
     GXS_SetVisiblePlane(0);
     gSoundManager.LoadSeqGroupTwin(0x32);
     gSoundManager.StartSeq(0x31, 0);
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 0x20;
+    a1->mFlags = a1->mFlags | DEMO_FLAG_LOOP_SOUND;
     mUnk_04 = 0;
 }
 
@@ -109,18 +109,18 @@ void CDemoGameTitleState::func_v1(CDemoContext *a1, s32 a2) {
     if (mUnk_04 != 0) {
         return;
     }
-    if (a1->mUnk_1e0.func_ov028_020d795c() != 2) {
+    if (a1->mScriptPlayer.Update() != 2) {
         return;
     }
-    a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x20;
+    a1->mFlags = a1->mFlags & ~DEMO_FLAG_LOOP_SOUND;
     func_ov028_020d9950(a1);
-    v1 = a1->mUnk_1d4;
-    v2 = a1->mUnk_1d0;
+    v1 = a1->mExitSceneId;
+    v2 = a1->mNextSceneId;
     if (v1 < 0) {
         v1 = SCENE_ID_DEMO;
     }
     if (v2 < 0) {
-        a1->mUnk_1d0 = v1;
+        a1->mNextSceneId = v1;
     }
 }
 

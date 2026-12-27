@@ -85,17 +85,17 @@ void CDemoWaterState::func_v0(CDemoContext *param_1) {
     CDemoContext *a1 = param_1;
     u32 pl0;
 
-    mUnk_0c.mUnk_04 = 0x80000000;
-    a1->mUnk_04.mUnk_04.mPos.mX = 0x100000;
-    a1->mUnk_04.mUnk_04.mPos.mY = 0x270000;
-    mUnk_0c.func_ov028_020d6184(0, 1, 0, 0x100, 0x2f0);
-    mUnk_0c.func_ov028_020d7820(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
+    mMap.mUnk_04 = 0x80000000;
+    a1->mCamera.mView.mPos.mX = 0x100000;
+    a1->mCamera.mView.mPos.mY = 0x270000;
+    mMap.LoadMap(0, 1, 0, 0x100, 0x2f0);
+    mMap.SetSortKeys(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
+    a1->mFlags = a1->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 0x40;
-    a1->mUnk_1e0.func_ov028_020d78e0((s8 *) "water_scene");
-    mUnk_04 = 0;
+    a1->mFlags = a1->mFlags | DEMO_FLAG_KEEP_STREAM;
+    a1->mScriptPlayer.StartFunction((s8 *) "water_scene");
+    mState = DEMO_WATER_STATE_SCRIPT;
 }
 
 // non-matching: sched
@@ -104,41 +104,40 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
     s32 v2;
     s32 v3;
 
-    v2 = a1->mUnk_04.mUnk_04.mPos.mX;
-    mUnk_0c.func_ov028_020d6c9c(a2, v2 >> 0xc, (a1->mUnk_04.mUnk_04.mPos.mY >> 0xc) + 0x60, v2,
-                                a1->mUnk_04.mUnk_04.mPos.mY);
-    v3 = mUnk_04;
+    v2 = a1->mCamera.mView.mPos.mX;
+    mMap.ScrollToCenter(a2, v2 >> 0xc, (a1->mCamera.mView.mPos.mY >> 0xc) + 0x60, v2, a1->mCamera.mView.mPos.mY);
+    v3 = mState;
     switch (v3) {
-        case 0:
-            if (a1->mUnk_1e0.func_ov028_020d795c() == 2) {
-                a1->mUnk_1c4 = 4;
+        case DEMO_WATER_STATE_SCRIPT:
+            if (a1->mScriptPlayer.Update() == 2) {
+                a1->mNextState = DEMO_STATE_SKY;
                 return;
             }
             if (PlaySoundIfInputPressed(a1, 0x2fff) != TRUE) {
                 return;
             }
-            a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x40;
+            a1->mFlags = a1->mFlags & ~DEMO_FLAG_KEEP_STREAM;
             gSoundManager.StopSeqArc(0xce, 4);
             gScreenFaders.StartFadeOut(0, 4, 2);
             gScreenFaders.StartFadeOut(1, 4, 2);
-            mUnk_04 = 2;
+            mState = DEMO_WATER_STATE_FADE_OUT;
             break;
-        case 2:
+        case DEMO_WATER_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == 0) {
-                a1->mUnk_1c4 = 5;
+                a1->mNextState = DEMO_STATE_TITLE;
             }
             break;
     }
 }
 
 void CDemoWaterState::func_v5(CDemoContext *a1) {
-    mUnk_0c.func_ov028_020d63a8();
-    a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1d8->DisableAllObjects();
+    mMap.ReleaseDataWrapper();
+    a1->mActorDataManage.DeleteAllData();
+    a1->mObjectManage->DisableAllObjects();
 }
 
 void CDemoWaterState::func_v3() {
-    mUnk_0c.func_ov028_020d6cb0(&gCurrentDemoContext->mUnk_04.mUnk_04.mPos);
+    mMap.AddDrawablesAt(&gCurrentDemoContext->mCamera.mView.mPos);
 }
 
 CDemoWaterState data_ov028_020de848;

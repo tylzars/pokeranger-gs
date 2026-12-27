@@ -39,65 +39,65 @@
 #include "ov028/code_020d6780.h"
 #include "ov028/code_020d9310.h"
 
-static inline void func_ov028_020d7418_inline(struct Unkov028_020d7404B *a0, s16 a1, s16 a2) {
-    if (a0) {
+static inline void func_ov028_020d7418_inline(struct DemoLargeBmpMapObject *object, s16 left, s16 top) {
+    if (object) {
         do {
-            a0->mUnk_0c = (s16) a0->mUnk_08 - a1 - 0x20;
-            a0->mUnk_0e = (s16) a0->mUnk_0a - a2 - 0xa0;
-            a0 = a0->mUnk_10;
-        } while (a0);
+            object->mDrawX = (s16) object->mX - left - 0x20;
+            object->mDrawY = (s16) object->mY - top - 0xa0;
+            object = object->mNext;
+        } while (object);
     }
 }
 
 extern "C" void MTX_Identity44_(void *a0);
 
-s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Vec2 *a2) {
-    struct Camera *p2 = (struct Camera *) a2;
-    mUnk_10 = a1 + 1;
-    Vec2 v1 = p2->mPos;
-    v1.mX -= 0x80000;
-    v1.mY -= 0x60000;
-    mUnk_14 = v1.mX >> 12;
-    mUnk_16 = v1.mY >> 12;
+s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 depth, struct Vec2 *position) {
+    struct Camera *view = (struct Camera *) position;
+    mDepth = depth + 1;
+    Vec2 offset = view->mPos;
+    offset.mX -= 0x80000;
+    offset.mY -= 0x60000;
+    mScreenX = offset.mX >> 12;
+    mScreenY = offset.mY >> 12;
     G3_MtxMode(1);
     G3_PushMtx();
     G3_Identity();
-    G3_Translate(0x80000, 0x60000, mUnk_10);
-    if (p2->mAngle) {
-        G3_RotZ(p2->mSin, p2->mCos);
+    G3_Translate(0x80000, 0x60000, mDepth);
+    if (view->mAngle) {
+        G3_RotZ(view->mSin, view->mCos);
     }
     G3_Translate(-0x80000, -0x60000, 0);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Color(0x7fff);
-    v1.mX = p2->mPos.mX - 0xa0000;
-    v1.mY = p2->mPos.mY - 0x100000;
-    s16 x = v1.mX >> 12;
-    s16 y = v1.mY >> 12;
-    func_ov028_020d7418_inline(mUnk_0c, x, y);
+    offset.mX = view->mPos.mX - 0xa0000;
+    offset.mY = view->mPos.mY - 0x100000;
+    s16 x = offset.mX >> 12;
+    s16 y = offset.mY >> 12;
+    func_ov028_020d7418_inline(mFirstObject, x, y);
     return 1;
 }
 
-void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
-    struct Unkov028_020d7404B *v2;
-    u8 sp4[64];
+void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *listener) {
+    struct DemoLargeBmpMapObject *object;
+    u8 projection[64];
 
-    MTX_Identity44_(sp4);
+    MTX_Identity44_(projection);
     G3_MtxMode(3);
     G3_Identity();
     G3_Translate(0, 0, 0);
     G3_MtxMode(1);
-    reg_G3_POLYGON_ATTR = (mUnk_1d << 0x10) | ((mUnk_1c << 0x18) | 0xc0);
-    v2 = mUnk_0c;
-    switch ((s32) v2) {
+    reg_G3_POLYGON_ATTR = (mAlpha << 0x10) | ((mPolygonId << 0x18) | 0xc0);
+    object = mFirstObject;
+    switch ((s32) object) {
         case 0:
             break;
         default:
-            while (v2 != 0) {
-                s32 x = v2->mUnk_0c;
-                s32 y = v2->mUnk_0e;
-                G3_TexPlttBase(mUnk_20 + (v2->mUnk_04 << 5), mUnk_18);
-                G3_TexImageParam((enum G3TexFormat) mUnk_18, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
-                                 G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, v2->mUnk_00);
+            while (object != NULL) {
+                s32 x = object->mDrawX;
+                s32 y = object->mDrawY;
+                G3_TexPlttBase(mPlttAddress + (object->mPlttIndex << 5), mTexFormat);
+                G3_TexImageParam((enum G3TexFormat) mTexFormat, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
+                                 G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, object->mTexAddress);
                 G3_Begin(1);
                 G3_TexCoord(0, 0);
                 G3_Vtx(x, y, 0);
@@ -108,117 +108,117 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
                 G3_TexCoord(0x20000, 0);
                 G3_VtxXY(x + 0x20, y);
                 G3_End();
-                v2 = v2->mUnk_10;
+                object = object->mNext;
             }
             break;
     }
-    mUnk_0c = 0;
+    mFirstObject = NULL;
     G3_PopMtx(1);
-    if (a1 == 0) {
+    if (listener == NULL) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CDemoLargeBmpMapLayerPlane::func_ov028_020d76f0(s32 a1, s32 a2, s32 a3) {
-    s32 *v1;
-    s32 v2;
+void CDemoLargeBmpMapLayerPlane::SetTilePalette(s32 tileIndex, s32 plttAddress, s32 texFormat) {
+    s32 *word;
+    s32 isFourColor;
 
-    v1 = (s32 *) mUnk_c730[0][a1];
-    if (!v1) {
+    word = (s32 *) mTilePaletteWords[0][tileIndex];
+    if (!word) {
         return;
     }
-    v2 = a3 == 2;
-    *v1 = a2 >> 4 - v2;
+    isFourColor = texFormat == 2;
+    *word = plttAddress >> 4 - isFourColor;
 }
 
-s32 CDemoLargeBmpMap::func_ov028_020d7720(s32 a1) {
-    struct AcfHeader *b0;
+s32 CDemoLargeBmpMap::GetEntrySize(s32 index) {
+    struct AcfHeader *acf;
 
-    if (mUnk_e20c == 0) {
+    if (mArchive == NULL) {
         return 0;
     }
-    b0 = 0;
-    SetAcfHeader(&b0, (struct AcfHeader *) mUnk_e20c);
-    return GetAcfFileSize(&b0, a1);
+    acf = NULL;
+    SetAcfHeader(&acf, (struct AcfHeader *) mArchive);
+    return GetAcfFileSize(&acf, index);
 }
 
-s32 CDemoLargeBmpMap::func_ov028_020d776c(s32 a1, void *a2) {
-    s32 *v1;
-    s32 v2;
-    s32 v3;
-    struct AcfHeader *b0;
+BOOL CDemoLargeBmpMap::ReadEntry(s32 index, void *dest) {
+    s32 *data;
+    s32 compression;
+    s32 size;
+    struct AcfHeader *acf;
 
-    if (mUnk_e20c != 0) {
-        b0 = 0;
-        SetAcfHeader(&b0, (struct AcfHeader *) mUnk_e20c);
-        v1 = (s32 *) GetAcfFileData(&b0, a1);
-        v2 = GetAcfFileCompression(&b0, a1);
-        v3 = GetAcfFileSize(&b0, a1);
-        if (v2 != 0) {
-            if ((*v1 & 0xf0) == COMPRESSION_TYPE_LZ) {
-                func_02079fa8(v1, (struct Unk0200bb78 **) a2);
+    if (mArchive != NULL) {
+        acf = NULL;
+        SetAcfHeader(&acf, (struct AcfHeader *) mArchive);
+        data = (s32 *) GetAcfFileData(&acf, index);
+        compression = GetAcfFileCompression(&acf, index);
+        size = GetAcfFileSize(&acf, index);
+        if (compression != 0) {
+            if ((*data & 0xf0) == COMPRESSION_TYPE_LZ) {
+                func_02079fa8(data, (struct Unk0200bb78 **) dest);
             }
         } else {
-            MIi_CpuCopyFast(v1, a2, v3);
+            MIi_CpuCopyFast(data, dest, size);
         }
-        DC_StoreRange(a2, v3);
-        return 1;
+        DC_StoreRange(dest, size);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CDemoLargeBmpMap::func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    mUnk_a8.mUnk_04 = a1;
-    mUnk_d208[0].mUnk_04 = a2;
-    mUnk_d208[1].mUnk_04 = a3;
-    mUnk_d208[2].mUnk_04 = a4;
-    mUnk_d208[3].mUnk_04 = a5;
+void CDemoLargeBmpMap::SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3) {
+    mPlane.mUnk_04 = planeSortKey;
+    mObjectLayers[0].mUnk_04 = sortKey0;
+    mObjectLayers[1].mUnk_04 = sortKey1;
+    mObjectLayers[2].mUnk_04 = sortKey2;
+    mObjectLayers[3].mUnk_04 = sortKey3;
 }
 
-Unkov028_020d7844::Unkov028_020d7844() {}
+DemoScriptPlayer::DemoScriptPlayer() {}
 
-Unkov028_020d7844::~Unkov028_020d7844() {
-    func_ov028_020d78b8();
+DemoScriptPlayer::~DemoScriptPlayer() {
+    Unload();
 }
 
-void Unkov028_020d7844::func_ov028_020d7884(s32 a1) {
-    CBinaryFileLoadManage *v1;
+void DemoScriptPlayer::Load(s32 fileId) {
+    CBinaryFileLoadManage *fileLoadManage;
 
-    v1 = *&gBinaryFileLoadManage;
-    v1->Load(this, a1, 0, 0);
+    fileLoadManage = *&gBinaryFileLoadManage;
+    fileLoadManage->Load(this, fileId, NULL, 0);
 }
 
-void Unkov028_020d7844::func_ov028_020d78b8() {
+void DemoScriptPlayer::Unload() {
     mUnk_00.Unload();
 }
 
-void Unkov028_020d7844::func_ov028_020d78c4() {
+void DemoScriptPlayer::Init() {
     mUnk_30.Init(mUnk_54, 0x100);
 }
 
-void Unkov028_020d7844::func_ov028_020d78e0(s8 *a1) {
+void DemoScriptPlayer::StartFunction(s8 *name) {
     mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
 }
 
-void Unkov028_020d7844::func_ov028_020d7910(s8 *a1) {
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), a1, 0);
+void DemoScriptPlayer::RunFunction(s8 *name) {
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), name, 0);
 }
 
-void Unkov028_020d7844::func_ov028_020d7938(s8 *a1) {
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
+void DemoScriptPlayer::StartFunctionNoReset(s8 *name) {
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
 }
 
-s32 Unkov028_020d7844::func_ov028_020d795c() {
-    s32 v1;
-    s32 v2;
+s32 DemoScriptPlayer::Update() {
+    s32 isLoaded;
+    s32 result;
 
-    v1 = mUnk_00.mFileLoadState == 5;
-    if (v1 == 0) {
+    isLoaded = mUnk_00.mFileLoadState == 5;
+    if (isLoaded == 0) {
         return 0;
     }
-    v2 = mUnk_30.ExecInstructions(0xfffff);
-    mUnk_254 = v2;
-    return v2;
+    result = mUnk_30.ExecInstructions(0xfffff);
+    mUnk_254 = result;
+    return result;
 }

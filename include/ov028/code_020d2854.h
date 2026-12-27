@@ -44,7 +44,7 @@ public:
 BOOL PlaySoundIfInputPressed(CDemoContext *context, s32 keyMask);
 
 void AddColorFilterToRenderer(CDemoColorFilter *filter);
-void LoadCameraMatrices(struct Unkov028_020dd714 *camera);
+void LoadCameraMatrices(struct DemoCamera *camera);
 class CDemoObject *FindDemoObject(s32 objectId);
 s32 StartDemoFadeInSyscall(s32 *args);
 s32 StartDemoFadeOutSyscall(s32 *args);

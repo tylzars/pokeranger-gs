@@ -10,68 +10,72 @@ class IDrawableListener;
 class CDemoLargeBmpMap;
 struct AcfHeader;
 class CDemoLine;
-struct Unkov028_020d7404B;
+struct DemoLargeBmpMapObject;
 class CDemoLargeBmpMap;
-struct Unkov028_020d6460;
+struct DemoLargeBmpMapHeader;
 
+// The line of the sign scene, drawn along the touch input the tutorial plays back, as a textured strip with round ends
 class CDemoLine : public CDrawable {
 public:
     CDemoLine();
-    void func_ov028_020d79e8();
-    void func_ov028_020d7a74(s32 a1);
-    void func_ov028_020d7b08(s32 a1, s32 a2);
-    void func_ov028_020d7c40();
-    void func_ov028_020d82a0(s32 a1, s32 a2);
-    void func_ov028_020d82c8();
-    void func_ov028_020d8324(s32 a1, s32 a2);
-    void func_ov028_020d8350();
+    void Reset();
+    void Update(s32 frames);
+    void AddPoint(s32 x, s32 y);
+    void Draw();
+    void StartScaleChange(s32 scale, s32 frameCount);
+    void UpdateScaleChange();
+    void StartAlphaChange(s32 alpha, s32 frameCount);
+    void UpdateAlphaChange();
     virtual ~CDemoLine();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
-    void func_ov028_020d7a1c();
+    virtual s32 func_v2(s32 depth, struct Vec2 *view);
+    virtual void func_v3(IDrawableListener *listener);
+    void FindActorData();
 
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Vec2 mUnk_10[0x100];
-    /* 810 */ u16 mUnk_810[0x100];
-    /* a10 */ u32 mUnk_a10;
-    /* a14 */ u16 mUnk_a14;
+    /* 00c */ s32 mColorFrame;
+    /* 010 */ struct Vec2 mPoints[0x100];
+    /* 810 */ u16 mPointAngles[0x100];
+    /* a10 */ u32 mPointCount;
+    /* a14 */ u16 mColor;
     /* a16 */ u8 pad_a16[0x2];
-    /* a18 */ s32 mUnk_a18;
-    /* a1c */ s16 mUnk_a1c;
+    /* a18 */ s32 mScale;
+    /* a1c */ s16 mAlpha;
     /* a1e */ u8 pad_a1e[0x2];
-    /* a20 */ s32 mUnk_a20;
-    /* a24 */ s32 mUnk_a24;
-    /* a28 */ s32 mUnk_a28;
-    /* a2c */ s32 mUnk_a2c;
-    /* a30 */ s16 mUnk_a30;
-    /* a32 */ s16 mUnk_a32;
-    /* a34 */ s16 mUnk_a34;
-    /* a36 */ s16 mUnk_a36;
-    /* a38 */ struct ActorDataView *mUnk_a38;
+    /* a20 */ s32 mScaleFrames;
+    /* a24 */ s32 mScaleFrameCount;
+    /* a28 */ s32 mStartScale;
+    /* a2c */ s32 mGoalScale;
+    /* a30 */ s16 mAlphaFrames;
+    /* a32 */ s16 mAlphaFrameCount;
+    /* a34 */ s16 mStartAlpha;
+    /* a36 */ s16 mGoalAlpha;
+    /* a38 */ struct ActorDataView *mActorData;
     /* a3c */ u8 pad_a3c[0x4];
 };
+#define DEMO_SIGN_STATE_SCRIPT 0
+#define DEMO_SIGN_STATE_FADE_OUT 1
+#define DEMO_SIGN_STATE_LOAD_ERROR 3
 
 class CDemoSignState : public CDemoState {
 public:
     CDemoSignState();
     ~CDemoSignState() {}
-    virtual void func_v0(CDemoContext *a1);
-    virtual void func_v1(CDemoContext *a1, s32 a2);
+    virtual void func_v0(CDemoContext *context);
+    virtual void func_v1(CDemoContext *context, s32 frames);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(CDemoContext *a1);
+    virtual void func_v5(CDemoContext *context);
 
-    /* 004 */ s32 mUnk_04;
+    /* 004 */ s32 mState;
     /* 008 */ u8 pad_08[0x4];
-    /* 00c */ CDemoLine mUnk_0c;
-    /* a4c */ s32 mUnk_a4c;
+    /* 00c */ CDemoLine mLine;
+    /* a4c */ BOOL mNeedsVramSetup;
 };
 
-struct Unkov028_020d6460 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+struct DemoLargeBmpMapHeader {
+    /* 0 */ u16 mWidth;
+    /* 2 */ u16 mHeight;
+    /* 4 */ u16 mBlockSize;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ u8 mUnk_08[6];
-    /* e */ u8 mUnk_0e[5];
+    /* 8 */ u8 mLayerFormats[6];
+    /* e */ u8 mLayerPlttCounts[5];
 };

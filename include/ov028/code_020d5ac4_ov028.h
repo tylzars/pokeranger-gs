@@ -1,6 +1,6 @@
 #pragma once
 
-struct Unkov028_020d5a4c;
+struct DemoBackground;
 
 #include "types.h"
 #include "main/code_02012314.h"

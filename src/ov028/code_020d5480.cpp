@@ -2,78 +2,78 @@
 #include "ov028/code_020d1b80_ov028.h"
 #include "g3_inlines.h"
 
-void CDemoActor::Update(s32 a1) {
-    CActor::Update(a1);
+void CDemoActor::Update(s32 frames) {
+    CActor::Update(frames);
 }
 
-void CDemoActor::StopWithAnim(s32 a1) {
-    s32 v1;
+void CDemoActor::StopWithAnim(s32 animId) {
+    s32 facingAngle;
 
-    v1 = mFacingAngle;
-    SetAnim(a1, 0);
-    SetFacingAngle(v1);
+    facingAngle = mFacingAngle;
+    SetAnim(animId, 0);
+    SetFacingAngle(facingAngle);
     mMover.mMoveKind = 6;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     mState = DEMO_OBJECT_STATE_IDLE;
 }
 
-static inline CActorDLCell *func_ov028_020d54d8_inline2(struct ActorCellBank *a0, s32 a1) {
-    return a0->mCells[a1];
+static inline CActorDLCell *func_ov028_020d54d8_inline2(struct ActorCellBank *bank, s32 index) {
+    return bank->mCells[index];
 }
 
-static inline s32 func_ov028_020d54d8_inline(CDemoActor *a0) {
-    return a0->mAnimPlayer.mHeight;
+static inline s32 func_ov028_020d54d8_inline(CDemoActor *actor) {
+    return actor->mAnimPlayer.mHeight;
 }
 
 void CDemoActor::Draw() {
-    struct ActorAnim *v1;
-    struct ActorCellBank *v2;
-    s32 v3;
-    CActorDLCell *v5;
-    CActorDLCell *v6;
-    Vec2 *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    u32 v11;
-    s32 v12;
-    s32 v13;
+    struct ActorAnim *anim;
+    struct ActorCellBank *cellBank;
+    s32 cellIndex;
+    CActorDLCell *cell;
+    CActorDLCell *plainCell;
+    Vec2 *position;
+    s32 x;
+    s32 y;
+    s32 scale;
+    u32 alpha;
+    s32 drawAlpha;
+    s32 product;
 
     if (!mData) {
         return;
     }
     if (GetSortKey() < 0) {
-        v1 = mAnim;
-        if (v1 == NULL) {
+        anim = mAnim;
+        if (anim == NULL) {
             return;
         }
-        v2 = mData->GetCellBank(v1);
-        if (!v2) {
+        cellBank = mData->GetCellBank(anim);
+        if (!cellBank) {
             return;
         }
-        v3 = mAnimPlayer.mCellIndex;
-        v5 = func_ov028_020d54d8_inline2(v2, v3);
-        v6 = v2->mPlainCells ? v2->mPlainCells[v3] : NULL;
-        if (!v5) {
+        cellIndex = mAnimPlayer.mCellIndex;
+        cell = func_ov028_020d54d8_inline2(cellBank, cellIndex);
+        plainCell = cellBank->mPlainCells ? cellBank->mPlainCells[cellIndex] : NULL;
+        if (!cell) {
             return;
         }
-        v7 = GetPosition();
-        v8 = v7->mX + mAnimPlayer.mOffset.mX >> 0xc;
-        v9 = v7->mY + mAnimPlayer.mOffset.mY -
-                 (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov028_020d54d8_inline(this)) >>
-             0xc;
-        mDrawImp.UpdateDrawParams(v8, v9, GetSortKey(), v5, v6, mElapsedFrames);
-        v10 = mDrawImp.mScaleX;
-        SetDemoActorDrawParams(&mDraw, v8, v9, v10, v5, GetSortKey());
-        v11 = mAlpha;
-        v12 = mAnimPlayer.mAlpha;
-        if (v11 < 0x1f) {
-            v13 = v12 * v11;
-            v12 = v13 / 0x1f;
+        position = GetPosition();
+        x = position->mX + mAnimPlayer.mOffset.mX >> 0xc;
+        y = position->mY + mAnimPlayer.mOffset.mY -
+                (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov028_020d54d8_inline(this)) >>
+            0xc;
+        mDrawImp.UpdateDrawParams(x, y, GetSortKey(), cell, plainCell, mElapsedFrames);
+        scale = mDrawImp.mScaleX;
+        SetDemoActorDrawParams(&mDraw, x, y, scale, cell, GetSortKey());
+        alpha = mAlpha;
+        drawAlpha = mAnimPlayer.mAlpha;
+        if (alpha < 0x1f) {
+            product = drawAlpha * alpha;
+            drawAlpha = product / 0x1f;
         }
-        mDrawImp.mAlpha = v12 >> 0xc;
-        if (v12 < 0x1000) {
+        mDrawImp.mAlpha = drawAlpha >> 0xc;
+        if (drawAlpha < 0x1000) {
             return;
         }
         gRenderer.AddDrawable(&mDraw);
@@ -82,30 +82,30 @@ void CDemoActor::Draw() {
     CActor::Draw();
 }
 
-void SetDemoActorDrawParams(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDLCell *a4, s32 a5) {
-    a0->mUnk_04 = a5;
-    a0->mX = a1;
-    a0->mY = a2;
-    a0->mCell = a4;
-    a0->mSortKey = a5;
+void SetDemoActorDrawParams(CDemoActor::CDraw *draw, s32 x, s32 y, s32 scale, CActorDLCell *cell, s32 sortKey) {
+    draw->mUnk_04 = sortKey;
+    draw->mX = x;
+    draw->mY = y;
+    draw->mCell = cell;
+    draw->mSortKey = sortKey;
 }
 
-s32 CDemoActor::CDraw::func_v2(s32 a1, struct Vec2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CDemoActor::CDraw::func_v2(s32 depth, struct Vec2 *view) {
+    s32 oamCount;
+    s32 translateZ;
+    s32 translateY;
 
-    v1 = mCell->mOamCount;
+    oamCount = mCell->mOamCount;
     G3_RestoreMtx(0);
-    v2 = mSortKey + v1;
-    v3 = mY;
-    G3_Translate(mX, v3, v2);
+    translateZ = mSortKey + oamCount;
+    translateY = mY;
+    G3_Translate(mX, translateY, translateZ);
     return 0;
 }
 
-void CDemoActor::CDraw::func_v3(IDrawableListener *a1) {
-    CActor::CDrawImp *v1;
+void CDemoActor::CDraw::func_v3(IDrawableListener *listener) {
+    CActor::CDrawImp *drawImp;
 
-    v1 = &mActor->mDrawImp;
-    v1->func_v3(a1);
+    drawImp = &mActor->mDrawImp;
+    drawImp->func_v3(listener);
 }

@@ -115,7 +115,7 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
     u32 v4;
     s32 v5;
     u32 v6;
-    struct Unkov028_020d59a0Z *v7;
+    struct DemoTextureData *v7;
 
     v1 = (mUnk_00 & 4) != 0;
     if (v1 != 0) {
@@ -124,14 +124,14 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
     mUnk_00 = mUnk_00 | 5;
     v3 = gCurrentDemoContext;
     for (u32 v2 = 0; v2 < 2; v2++) {
-        v3->mUnk_17c.FindOrLoadData(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
+        v3->mActorDataManage.FindOrLoadData(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     mUnk_19c8.func_ov028_020db290();
     for (v4 = 0; v4 < 2; v4++) {
-        v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc938[v4]);
+        v3->mTextureDataManage.FindOrLoadData(data_ov028_020dc938[v4]);
     }
-    mUnk_04.mUnk_8dc = v3->mUnk_1b4.func_ov028_020d5954(0x257f);
-    mUnk_8f0.mUnk_10d0 = v3->mUnk_1b4.func_ov028_020d5954(0x257d);
+    mUnk_04.mUnk_8dc = v3->mTextureDataManage.FindData(0x257f);
+    mUnk_8f0.mUnk_10d0 = v3->mTextureDataManage.FindData(0x257d);
     v5 = (mUnk_00 & 8) != 0;
     if (v5 == 1) {
         gEnvEffectManage.SetSlotDrawOrder(5, gEnvEffectManage.AddEffect(5), 0);
@@ -143,7 +143,7 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
         return;
     }
     for (v6 = 0; v6 < 0xa; v6++) {
-        v7 = v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc948[v6]);
+        v7 = v3->mTextureDataManage.FindOrLoadData(data_ov028_020dc948[v6]);
     }
 }
 
@@ -233,7 +233,7 @@ void CDemoWave::func_ov028_020da8f4() {
     mUnk_8e0 = 0;
     mUnk_8e4 = 0;
     mUnk_8e8 = 0;
-    mUnk_0c = &gCurrentDemoContext->mUnk_04;
+    mUnk_0c = &gCurrentDemoContext->mCamera;
     mUnk_14 = MATH_Rand16_i(&gRandContext, 0);
     MIi_CpuClear32(0, mUnk_18, 0x8c4);
     mUnk_04 = 0x10001;

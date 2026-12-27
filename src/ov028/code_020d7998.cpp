@@ -91,276 +91,282 @@
 
 typedef s32 (*FN)(...);
 
-CDemoLine::CDemoLine() : mUnk_0c(0), mUnk_a14(0x7fff) {}
+CDemoLine::CDemoLine() : mColorFrame(0), mColor(0x7fff) {}
 
 CDemoLine::~CDemoLine() {}
 
-void CDemoLine::func_ov028_020d79e8() {
+void CDemoLine::Reset() {
     mUnk_04 = 0;
-    mUnk_a10 = 0;
-    mUnk_a18 = 0x1000;
-    mUnk_a1c = 0x1f;
-    mUnk_a24 = 0;
-    mUnk_a32 = 0;
-    func_ov028_020d7a1c();
+    mPointCount = 0;
+    mScale = 0x1000;
+    mAlpha = 0x1f;
+    mScaleFrameCount = 0;
+    mAlphaFrameCount = 0;
+    FindActorData();
 }
 
-void CDemoLine::func_ov028_020d7a1c() {
-    mUnk_a38 = (struct ActorDataView *) gCurrentDemoContext->mUnk_17c.FindOrLoadData(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
+void CDemoLine::FindActorData() {
+    mActorData =
+        (struct ActorDataView *) gCurrentDemoContext->mActorDataManage.FindOrLoadData(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
 }
 
-void CDemoLine::func_ov028_020d7a74(s32 a1) {
-    s32 v1;
-    CTouchPanel *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CDemoLine::Update(s32 frames) {
+    s32 step;
+    CTouchPanel *panel;
+    s32 sum;
+    s32 colorFrame;
+    s32 gray;
 
-    v1 = 2;
-    v2 = gTouchInput.GetTouchPanel();
-    if (v2->mDown != 0) {
-        func_ov028_020d7b08(v2->mX - 0x80 << 0xc, v2->mY - 0x60 << 0xc);
-        v1 = 1;
+    step = 2;
+    panel = gTouchInput.GetTouchPanel();
+    if (panel->mDown != 0) {
+        AddPoint(panel->mX - 0x80 << 0xc, panel->mY - 0x60 << 0xc);
+        step = 1;
     }
-    v3 = mUnk_0c + v1;
-    v4 = v3 % 0x10;
-    mUnk_0c = v4;
-    v5 = v4 < 8 ? v4 + 0x18 : 0x1f - (v4 - 8);
-    mUnk_a14 = v5 | (v5 << 5) | (v5 << 0xa);
-    func_ov028_020d82c8();
-    func_ov028_020d8350();
+    sum = mColorFrame + step;
+    colorFrame = sum % 0x10;
+    mColorFrame = colorFrame;
+    gray = colorFrame < 8 ? colorFrame + 0x18 : 0x1f - (colorFrame - 8);
+    mColor = gray | (gray << 5) | (gray << 0xa);
+    UpdateScaleChange();
+    UpdateAlphaChange();
 }
 
-void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
-    u32 v1;
-    struct Vec2 *v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    u32 v7;
-    s16 v8;
-    s32 v9;
-    struct Vec2 *v10;
-    s32 v11;
-    s32 v12;
-    u16 v13;
+void CDemoLine::AddPoint(s32 x, s32 y) {
+    u32 count;
+    struct Vec2 *points;
+    u32 pointCount;
+    s32 previous;
+    s32 deltaX;
+    s32 deltaY;
+    u32 storedCount;
+    s16 angle;
+    s32 turn;
+    struct Vec2 *lastPoints;
+    s32 last;
+    s32 beforeLast;
+    u16 newAngle;
 
-    v1 = mUnk_a10;
-    if (v1 >= 0x100) {
+    count = mPointCount;
+    if (count >= 0x100) {
         return;
     }
-    v2 = mUnk_10;
-    v2[v1].mX = a1;
-    v2[v1].mY = a2;
-    v3 = mUnk_a10;
-    if (v3 >= 1) {
-        v4 = v3 - 1;
-        __typeof__(v2[v4]) *r6e = &v2[v4];
-        v5 = a1 - r6e->mX;
-        v6 = a2 - r6e->mY;
-        if (ComputeApproxLength(v5, v6) < 0x2000) {
+    points = mPoints;
+    points[count].mX = x;
+    points[count].mY = y;
+    pointCount = mPointCount;
+    if (pointCount >= 1) {
+        previous = pointCount - 1;
+        __typeof__(points[previous]) *previousPoint = &points[previous];
+        deltaX = x - previousPoint->mX;
+        deltaY = y - previousPoint->mY;
+        if (ComputeApproxLength(deltaX, deltaY) < 0x2000) {
             return;
         }
-        v8 = FX_Atan2Idx(v6, v5);
-        v7 = mUnk_a10;
-        if (v7 >= 2) {
-            v9 = (s16) (v8 - (mUnk_810 - 2)[v7]);
-            if (v9 < 0) {
-                v9 = -v9;
+        angle = FX_Atan2Idx(deltaY, deltaX);
+        storedCount = mPointCount;
+        if (storedCount >= 2) {
+            turn = (s16) (angle - (mPointAngles - 2)[storedCount]);
+            if (turn < 0) {
+                turn = -turn;
             }
-            if (v9 < 0x71c) {
-                v10 = mUnk_10;
-                v11 = v7 - 1;
-                v10[v11].mX = a1;
-                v10[v11].mY = a2;
-                v12 = mUnk_a10 - 2;
-                (mUnk_810 - 2)[mUnk_a10] = FX_Atan2Idx(a2 - v10[v12].mY, a1 - v10[v12].mX);
+            if (turn < 0x71c) {
+                lastPoints = mPoints;
+                last = storedCount - 1;
+                lastPoints[last].mX = x;
+                lastPoints[last].mY = y;
+                beforeLast = mPointCount - 2;
+                (mPointAngles - 2)[mPointCount] =
+                    FX_Atan2Idx(y - lastPoints[beforeLast].mY, x - lastPoints[beforeLast].mX);
                 return;
             }
         }
-        v13 = v8;
-        (mUnk_810 - 1)[v7] = v13;
-        mUnk_810[mUnk_a10] = v13;
-        mUnk_a10 = mUnk_a10 + 1;
+        newAngle = angle;
+        (mPointAngles - 1)[storedCount] = newAngle;
+        mPointAngles[mPointCount] = newAngle;
+        mPointCount = mPointCount + 1;
         return;
     }
-    mUnk_a10 = v3 + 1;
+    mPointCount = pointCount + 1;
 }
 
-void CDemoLine::func_ov028_020d7c40() {
-    if (mUnk_a1c == 0) {
+void CDemoLine::Draw() {
+    if (mAlpha == 0) {
         return;
     }
     gRenderer.AddDrawable(this);
 }
 
-s32 CDemoLine::func_v2(s32 a1, struct Vec2 *a2) {
-    s32 v1;
+s32 CDemoLine::func_v2(s32 depth, struct Vec2 *view) {
+    s32 scale;
 
     G3_RestoreMtx(0);
-    G3_Translate(0x80, 0x60, a1 + 1);
-    v1 = mUnk_a18;
-    G3_Scale(v1, v1, 0x1000);
-    return mUnk_a10;
+    G3_Translate(0x80, 0x60, depth + 1);
+    scale = mScale;
+    G3_Scale(scale, scale, 0x1000);
+    return mPointCount;
 }
 
-static inline void func_ov028_020d7cac_inline2(s16 a0, s16 a1) {
-    s32 v1 = (u16) a0 | (u16) a1 << 0x10;
-    reg_G3_VTX_XY = v1;
+static inline void func_ov028_020d7cac_inline2(s16 x, s16 y) {
+    s32 packed = (u16) x | (u16) y << 0x10;
+    reg_G3_VTX_XY = packed;
 }
 
-static inline s32 func_ov028_020d7cac_inline4(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 << 0xc) / a1);
+static inline s32 func_ov028_020d7cac_inline4(s32 numerator, s32 denominator) {
+    return (s32) (((s64) numerator << 0xc) / denominator);
 }
 
-static inline void func_ov028_020d7cac_inline5(u32 a0, int a1) {
-    u32 v1 = 4 - (a1 == 2);
-    reg_G3_TEXPLTT_BASE = a0 >> v1;
+static inline void func_ov028_020d7cac_inline5(u32 plttAddress, int texFormat) {
+    u32 shift = 4 - (texFormat == 2);
+    reg_G3_TEXPLTT_BASE = plttAddress >> shift;
 }
 
-static inline void func_ov028_020d7cac_inline6(s32 a0, s32 a1) {
-    for (s32 v1 = 0; v1 <= 0x10; v1++) {
-        long v2 = ((u16) ((v1 << 0x10) / 0x10) >> 4) * 2;
+static inline void func_ov028_020d7cac_inline6(s32 x, s32 y) {
+    for (s32 i = 0; i <= 0x10; i++) {
+        long index = ((u16) ((i << 0x10) / 0x10) >> 4) * 2;
 
         reg_G3_TEXCOORD = 0x200;
-        G3_Vtx(a0 + (FX_SinCosTable_[v2] * 4 >> 0xc), a1 + (FX_SinCosTable_[v2 + 1] * 4 >> 0xc), 0);
+        G3_Vtx(x + (FX_SinCosTable_[index] * 4 >> 0xc), y + (FX_SinCosTable_[index + 1] * 4 >> 0xc), 0);
         reg_G3_TEXCOORD = 0x100;
-        func_ov028_020d7cac_inline2(a0, a1);
+        func_ov028_020d7cac_inline2(x, y);
     }
     G3_End();
 }
 
-void CDemoLine::func_v3(IDrawableListener *a1) {
-    if (mUnk_a10 >= 2) {
-        struct TextureView *v2 = func_ov003_020e7934_inline(mUnk_a38, 0);
-        struct Vec2 *v3 = mUnk_a38->mPalette;
+void CDemoLine::func_v3(IDrawableListener *listener) {
+    if (mPointCount >= 2) {
+        struct TextureView *texture = func_ov003_020e7934_inline(mActorData, 0);
+        struct Vec2 *palette = mActorData->mPalette;
 
-        reg_G3_TEXIMAGE_PARAM = (u16) v2->mVramKey & -0xe0000001 | (v2->mFormat << 0x1a) | 0x230000 | 0x61000000;
-        func_ov028_020d7cac_inline5((u16) v3->mY << 3, v3->mX);
-        reg_G3_POLYGON_ATTR = mUnk_a1c << 0x10 | 0xc0;
-        G3_Color(mUnk_a14);
+        reg_G3_TEXIMAGE_PARAM =
+            (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
+        func_ov028_020d7cac_inline5((u16) palette->mY << 3, palette->mX);
+        reg_G3_POLYGON_ATTR = mAlpha << 0x10 | 0xc0;
+        G3_Color(mColor);
         G3_Begin(2);
         {
-            s32 x = mUnk_10[0].mX >> 0xc;
-            s32 y = mUnk_10[0].mY >> 0xc;
+            s32 x = mPoints[0].mX >> 0xc;
+            s32 y = mPoints[0].mY >> 0xc;
             func_ov028_020d7cac_inline6(x, y);
         }
         G3_Begin(2);
         {
-            s32 x = (&mUnk_10[mUnk_a10])[-1].mX >> 0xc;
-            s32 y = (&mUnk_10[mUnk_a10])[-1].mY >> 0xc;
+            s32 x = (&mPoints[mPointCount])[-1].mX >> 0xc;
+            s32 y = (&mPoints[mPointCount])[-1].mY >> 0xc;
             func_ov028_020d7cac_inline6(x, y);
         }
         G3_Begin(3);
 
-        s32 v4;
-        s32 v5;
-        s32 v6;
-        s32 v7;
-        for (s32 v8 = 0; v8 < mUnk_a10; v8++) {
-            s32 v9 = mUnk_810[v8] >> 4;
-            s32 v10 = FX_SinCosTable_[v9 * 2];
-            s32 v11 = FX_SinCosTable_[v9 * 2 + 1];
-            s32 v12 = mUnk_10[v8].mX + v10 * 4;
-            s32 v13 = mUnk_10[v8].mY - v11 * 4;
-            s32 v14 = mUnk_10[v8].mX - v10 * 4;
-            s32 v15 = mUnk_10[v8].mY + v11 * 4;
+        s32 previousLeftX;
+        s32 previousLeftY;
+        s32 previousRightX;
+        s32 previousRightY;
+        for (s32 i = 0; i < mPointCount; i++) {
+            s32 angleIndex = mPointAngles[i] >> 4;
+            s32 sine = FX_SinCosTable_[angleIndex * 2];
+            s32 cosine = FX_SinCosTable_[angleIndex * 2 + 1];
+            s32 leftX = mPoints[i].mX + sine * 4;
+            s32 leftY = mPoints[i].mY - cosine * 4;
+            s32 rightX = mPoints[i].mX - sine * 4;
+            s32 rightY = mPoints[i].mY + cosine * 4;
 
-            if (v8 > 0 && v8 < mUnk_a10 - 1) {
-                s32 v16 = mUnk_810[v8 - 1] >> 4;
-                s32 v17 = FX_SinCosTable_[v16 * 2];
-                s32 v18 = FX_SinCosTable_[v16 * 2 + 1];
-                s32 v19 = FX_Mul(v18, v10) - FX_Mul(v17, v11);
-                s32 v20 = func_ov028_020d7cac_inline4(FX_Mul(v12 - v4, v17) - FX_Mul(v13 - v5, v18), v19);
+            if (i > 0 && i < mPointCount - 1) {
+                s32 previousIndex = mPointAngles[i - 1] >> 4;
+                s32 previousSine = FX_SinCosTable_[previousIndex * 2];
+                s32 previousCosine = FX_SinCosTable_[previousIndex * 2 + 1];
+                s32 cross = FX_Mul(previousCosine, sine) - FX_Mul(previousSine, cosine);
+                s32 ratio = func_ov028_020d7cac_inline4(
+                    FX_Mul(leftX - previousLeftX, previousSine) - FX_Mul(leftY - previousLeftY, previousCosine), cross);
 
-                v12 += FX_Mul(v20, v11);
-                v13 += FX_Mul(v20, v10);
-                s64 v21 = func_ov028_020d7cac_inline4(FX_Mul(v14 - v6, v17) - FX_Mul(v15 - v7, v18), v19);
-                v14 += (s32) (((v21 << 32 >> 32) * v11 + 0x800) >> 0xc);
-                v15 += FX_Mul(v21, v10);
+                leftX += FX_Mul(ratio, cosine);
+                leftY += FX_Mul(ratio, sine);
+                s64 wideRatio = func_ov028_020d7cac_inline4(FX_Mul(rightX - previousRightX, previousSine) -
+                                                                FX_Mul(rightY - previousRightY, previousCosine),
+                                                            cross);
+                rightX += (s32) (((wideRatio << 32 >> 32) * cosine + 0x800) >> 0xc);
+                rightY += FX_Mul(wideRatio, sine);
             }
             reg_G3_TEXCOORD = 0x200;
-            G3_Vtx(v12 >> 0xc, v13 >> 0xc, v8);
+            G3_Vtx(leftX >> 0xc, leftY >> 0xc, i);
             reg_G3_TEXCOORD = 0;
-            func_ov028_020d7cac_inline2(v14 >> 0xc, v15 >> 0xc);
-            v4 = v12;
-            v5 = v13;
-            v6 = v14;
-            v7 = v15;
+            func_ov028_020d7cac_inline2(rightX >> 0xc, rightY >> 0xc);
+            previousLeftX = leftX;
+            previousLeftY = leftY;
+            previousRightX = rightX;
+            previousRightY = rightY;
         }
         G3_End();
     }
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CDemoLine::func_ov028_020d82a0(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mUnk_a18 = a1;
+void CDemoLine::StartScaleChange(s32 scale, s32 frameCount) {
+    if (frameCount == 0) {
+        mScale = scale;
         return;
     }
-    mUnk_a20 = 0;
-    mUnk_a24 = a2;
-    mUnk_a28 = mUnk_a18;
-    mUnk_a2c = a1;
+    mScaleFrames = 0;
+    mScaleFrameCount = frameCount;
+    mStartScale = mScale;
+    mGoalScale = scale;
 }
 
-void CDemoLine::func_ov028_020d82c8() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CDemoLine::UpdateScaleChange() {
+    s32 frames;
+    s32 frameCount;
+    s32 scale;
+    s32 startScale;
 
-    if (mUnk_a24 == 0) {
+    if (mScaleFrameCount == 0) {
         return;
     }
-    v1 = mUnk_a20 + 1;
-    mUnk_a20 = v1;
-    v2 = mUnk_a24;
-    if (v1 >= v2) {
-        v3 = mUnk_a2c;
-        mUnk_a24 = 0;
+    frames = mScaleFrames + 1;
+    mScaleFrames = frames;
+    frameCount = mScaleFrameCount;
+    if (frames >= frameCount) {
+        scale = mGoalScale;
+        mScaleFrameCount = 0;
     } else {
-        v4 = mUnk_a28;
-        v3 = v4 + v1 * (mUnk_a2c - v4) / v2;
+        startScale = mStartScale;
+        scale = startScale + frames * (mGoalScale - startScale) / frameCount;
     }
-    mUnk_a18 = v3;
+    mScale = scale;
 }
 
-void CDemoLine::func_ov028_020d8324(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mUnk_a1c = a1;
+void CDemoLine::StartAlphaChange(s32 alpha, s32 frameCount) {
+    if (frameCount == 0) {
+        mAlpha = alpha;
         return;
     }
-    mUnk_a30 = 0;
-    mUnk_a32 = a2;
-    mUnk_a34 = mUnk_a1c;
-    mUnk_a36 = a1;
+    mAlphaFrames = 0;
+    mAlphaFrameCount = frameCount;
+    mStartAlpha = mAlpha;
+    mGoalAlpha = alpha;
 }
 
-void CDemoLine::func_ov028_020d8350() {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    s32 v4;
+void CDemoLine::UpdateAlphaChange() {
+    s32 frameCount;
+    s32 frames;
+    s16 alpha;
+    s32 startAlpha;
 
-    if (mUnk_a32 == 0) {
+    if (mAlphaFrameCount == 0) {
         return;
     }
-    mUnk_a30 = mUnk_a30 + 1;
-    v1 = mUnk_a32;
-    v2 = mUnk_a30;
-    if (v2 >= v1) {
-        v3 = mUnk_a36;
-        mUnk_a32 = 0;
+    mAlphaFrames = mAlphaFrames + 1;
+    frameCount = mAlphaFrameCount;
+    frames = mAlphaFrames;
+    if (frames >= frameCount) {
+        alpha = mGoalAlpha;
+        mAlphaFrameCount = 0;
     } else {
-        v4 = mUnk_a34;
-        v3 = v4 + v2 * (mUnk_a36 - v4) / v1;
+        startAlpha = mStartAlpha;
+        alpha = startAlpha + frames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    mUnk_a1c = v3;
+    mAlpha = alpha;
 }
 
 typedef s32 (*FN)(...);

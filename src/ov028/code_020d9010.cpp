@@ -88,27 +88,27 @@ static inline void SetVisiblePlane_inline(s32 p) {
     (reg_GX_DISPCNT) = ((reg_GX_DISPCNT) & ~0x1f00) | (p << 8);
 }
 static inline void ChangeSubState_inline(CDemoContext *a0, const char *name) {
-    a0->mUnk_1e0.func_ov028_020d7910((s8 *) name);
+    a0->mScriptPlayer.RunFunction((s8 *) name);
 }
 void CDemoTitleState::func_v0(CDemoContext *param_1) {
     CDemoContext *a1 = param_1;
     CDemoColorFilter *v1;
 
-    a1->mUnk_1dc = 0x3f;
-    a1->mUnk_04.mUnk_04.mPos.mX = 0x80000;
-    a1->mUnk_04.mUnk_04.mPos.mY = 0x60000;
-    a1->mUnk_178->func_ov028_020da4c4();
-    a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 5) & ~2;
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
+    a1->mEnableFlags = DEMO_ENABLE_ALL;
+    a1->mCamera.mView.mPos.mX = 0x80000;
+    a1->mCamera.mView.mPos.mY = 0x60000;
+    a1->mScenery->func_ov028_020da4c4();
+    a1->mBlinkingMessage.mUnk_00 = (a1->mBlinkingMessage.mUnk_00 | 5) & ~2;
+    a1->mFlags = a1->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     SetVisiblePlane_inline((GetVisiblePlane_inline() | 3) & ~0x18);
     gScreenFaders.SetMaxBrightness(0);
     gScreenFaders.SetMaxBrightness(1);
-    v1 = &a1->mUnk_120;
+    v1 = &a1->mColorFilter;
     v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
     v1->StartFade(0, 0, 0, 0x10000);
-    a1->mUnk_1c8 |= 0x30;
+    a1->mFlags |= (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
     ChangeSubState_inline(a1, "init");
-    a1->mUnk_1e0.func_ov028_020d78e0((s8 *) "title_scene");
+    a1->mScriptPlayer.StartFunction((s8 *) "title_scene");
     mUnk_04 = 0;
 }
 
@@ -119,11 +119,11 @@ void CDemoTitleState::func_v1(CDemoContext *param_1, s32 a2) {
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            if (a1->mUnk_1e0.func_ov028_020d795c() == 2) {
-                a1->mUnk_1c8 &= ~0x10;
-                a1->mUnk_1c8 &= ~0x20;
+            if (a1->mScriptPlayer.Update() == 2) {
+                a1->mFlags &= ~DEMO_FLAG_STREAM;
+                a1->mFlags &= ~DEMO_FLAG_LOOP_SOUND;
                 func_ov028_020d91f4(a1);
-                a1->mUnk_1c4 = 2;
+                a1->mNextState = DEMO_STATE_SIGN;
                 return;
             }
             if (PlaySoundIfInputPressed(a1, 9) != TRUE) {
@@ -137,12 +137,12 @@ void CDemoTitleState::func_v1(CDemoContext *param_1, s32 a2) {
             if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
-            switch (a1->mUnk_660) {
-                case 2:
-                    a1->mUnk_1c4 = 8;
+            switch (a1->mSaveState) {
+                case DEMO_SAVE_SECOND_LOADED:
+                    a1->mNextState = DEMO_STATE_CONTINUE;
                     return;
             }
-            a1->mUnk_1c4 = 6;
+            a1->mNextState = DEMO_STATE_MENU;
             break;
     }
 }
@@ -154,10 +154,10 @@ void CDemoTitleState::func_v3() {}
 void CDemoTitleState::func_v4() {}
 
 void CDemoTitleState::func_ov028_020d91f4(CDemoContext *a1) {
-    a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->DisableAllObjects();
-    a1->mUnk_178->func_ov028_020da7e0();
+    a1->mActorDataManage.DeleteAllData();
+    a1->mTextureDataManage.DeleteAllData();
+    a1->mObjectManage->DisableAllObjects();
+    a1->mScenery->func_ov028_020da7e0();
 }
 
 CDemoTitleState data_ov028_020eca8c;

@@ -120,7 +120,7 @@ CDemoCloud *CDemoCloud::func_v4(s32 a1) {
 }
 
 void CDemoCloud::func_v5() {
-    if (gCurrentDemoContext->mUnk_65c != 1) {
+    if (gCurrentDemoContext->mShowsLowerHalf != TRUE) {
         return;
     }
     gRenderer.AddDrawable(this);
@@ -142,11 +142,11 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_Identity();
     G3_Translate(mUnk_10d4 << 4, 0, 0);
     G3_MtxMode(1);
-    struct Unkov028_020d59a0Z *v2 = mUnk_10d0;
+    struct DemoTextureData *v2 = mUnk_10d0;
     if (v2) {
-        struct TexturePalette *v3 = v2->mUnk_40;
+        struct TexturePalette *v3 = v2->mTexturePalette;
         reg_G3_TEXPLTT_BASE = (u32) ((u16) v3->mVramKey << 3) >> (4 - (v3->mFormat == 2));
-        CTexture *v6 = mUnk_10d0->mUnk_3c;
+        CTexture *v6 = mUnk_10d0->mTexture;
         reg_G3_TEXIMAGE_PARAM = (u16) v6->mVramKey & ~0xe0000000 | (v6->mFormat << 0x1a) | 0x40000000 |
                                 (v6->mWidthCode << 0x14) | (v6->mHeightCode << 0x17) | 0x30000 | 0x20000000;
         G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);

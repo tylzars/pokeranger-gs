@@ -11,43 +11,45 @@ class CActorDLCell;
 class CDemoActor;
 class CDemoObject;
 class CDemoTextureDataManage;
-struct Unkov028_020d59a0Z;
+struct DemoTextureData;
 struct TexturePalette;
 
-struct Unkov028_020d59a0Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CNCGRFile mUnk_04;
-    /* 20 */ CNCLRFile mUnk_20;
-    /* 3c */ CTexture *mUnk_3c;
-    /* 40 */ struct TexturePalette *mUnk_40;
+// One loaded texture of the demo scene, found by the file id of its characters
+struct DemoTextureData {
+    /* 00 */ s32 mFileId;
+    /* 04 */ CNCGRFile mCharFile;
+    /* 20 */ CNCLRFile mPaletteFile;
+    /* 3c */ CTexture *mTexture;
+    /* 40 */ struct TexturePalette *mTexturePalette;
 };
 
 class CDemoTextureDataManage {
 public:
-    CDemoTextureDataManage() : mUnk_04(0), mUnk_08(0) {}
+    CDemoTextureDataManage() : mTextureData(NULL), mDataCount(0) {}
     virtual ~CDemoTextureDataManage();
-    void func_ov028_020d576c(s32 a1);
-    void func_ov028_020d57a4();
-    struct Unkov028_020d59a0Z *func_ov028_020d57d8(s32 a1);
-    struct Unkov028_020d59a0Z *func_ov028_020d5854(s32 a1);
-    struct Unkov028_020d59a0Z *func_ov028_020d5954(s32 a1);
-    void func_ov028_020d59a0(struct Unkov028_020d59a0Z *a1);
-    void func_ov028_020d59fc();
+    void Init(s32 count);
+    void Release();
+    struct DemoTextureData *FindOrLoadData(s32 fileId);
+    struct DemoTextureData *LoadData(s32 fileId);
+    struct DemoTextureData *FindData(s32 fileId);
+    void DeleteData(struct DemoTextureData *textureData);
+    void DeleteAllData();
 
-    /* 04 */ struct Unkov028_020d59a0Z **mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ struct DemoTextureData **mTextureData;
+    /* 08 */ s32 mDataCount;
 };
 
-struct Unkov028_020d5a4c {
-    Unkov028_020d5a4c();
-    ~Unkov028_020d5a4c();
-    void func_ov028_020d5a64();
-    void func_ov028_020d5a68();
-    void func_ov028_020d5a88();
-    void func_ov028_020d5a8c();
-    void func_ov028_020d5ac4();
+// The demo scene's BG1 background; its vblank step sets the BG1 scroll for the screen being drawn
+struct DemoBackground {
+    DemoBackground();
+    ~DemoBackground();
+    void NopLoad();
+    void Release();
+    void NopUpdate();
+    void UpdateAfterVBlank();
+    void LoadBg();
 
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ s32 mUnused00;
 };
 
-void func_ov028_020d5a84(void);
+void NopDemoBackground(void);

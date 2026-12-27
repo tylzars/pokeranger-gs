@@ -90,13 +90,13 @@ void CDemoContinueState::func_v0(CDemoContext *param_1) {
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
-    v1 = &a1->mUnk_120;
+    v1 = &a1->mColorFilter;
     v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
     v1->StartFade(0, 0, 0, 0x10000);
     gMessageWindow.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
-    a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 2) & ~5;
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
+    a1->mBlinkingMessage.mUnk_00 = (a1->mBlinkingMessage.mUnk_00 | 2) & ~5;
+    a1->mFlags = a1->mFlags | (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
     gScreenFaders.StartFadeIn(0, 8, 0);
     gScreenFaders.StartFadeIn(1, 8, 0);
     mUnk_08 = 0;
@@ -145,7 +145,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
             if (v2->IsMessageActive() == 0 && v2->UpdateChoice() == 0) {
                 if (v2->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     mUnk_08 = mUnk_08 | 1;
-                    param_1->mUnk_660 = 1;
+                    param_1->mSaveState = DEMO_SAVE_SECOND_EMPTY;
                     mUnk_04 = 7;
                 } else {
                     v2->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
@@ -154,7 +154,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
         case 7:
-            param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~0x10 & ~0x20;
+            param_1->mFlags = param_1->mFlags & ~DEMO_FLAG_STREAM & ~DEMO_FLAG_LOOP_SOUND;
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_04 = 8;
@@ -164,7 +164,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
                 if ((mUnk_08 & 1) != 0) {
                     param_1->StartBackup(1, TRUE, TRUE);
                 }
-                param_1->mUnk_16c.mUnk_00 = param_1->mUnk_16c.mUnk_00 & ~3 & ~4;
+                param_1->mBlinkingMessage.mUnk_00 = param_1->mBlinkingMessage.mUnk_00 & ~3 & ~4;
                 GX_SetVisiblePlane(0);
                 func_ov028_020d9e38(param_1);
                 mUnk_0c = 0;
@@ -173,16 +173,16 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 6:
             mUnk_0c = mUnk_0c + 1;
-            v3 = (param_1->mUnk_1c8 & 8) != 0;
+            v3 = (param_1->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
             if (v3 == 0 && mUnk_0c > 1) {
                 if ((mUnk_08 & 2) != 0) {
-                    if (param_1->mUnk_664 != 0) {
-                        param_1->mUnk_1c4 = 9;
-                    } else if (param_1->mUnk_1d0 < 0) {
-                        param_1->mUnk_1d0 = SCENE_ID_DOWNLOAD_MISSION_RESTART;
+                    if (param_1->mBackupError != 0) {
+                        param_1->mNextState = DEMO_STATE_ERROR;
+                    } else if (param_1->mNextSceneId < 0) {
+                        param_1->mNextSceneId = SCENE_ID_DOWNLOAD_MISSION_RESTART;
                     }
                 } else {
-                    param_1->mUnk_1c4 = 2;
+                    param_1->mNextState = DEMO_STATE_SIGN;
                 }
             }
             break;
@@ -211,7 +211,7 @@ void CDemoContinueState::func_v4() {
     gMessageWindow.ArrangeText();
     reg_G2_BG2OFS = 0x100;
     reg_G2_BG3OFS = 0;
-    if (gCurrentDemoContext->mUnk_65c != 0) {
+    if (gCurrentDemoContext->mShowsLowerHalf != FALSE) {
         v1 = GX_GetVisiblePlane();
         GX_SetVisiblePlane(v1 & ~0x18 | 4);
         return;
@@ -221,10 +221,10 @@ void CDemoContinueState::func_v4() {
 }
 
 void CDemoContinueState::func_ov028_020d9e38(CDemoContext *a1) {
-    a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->DisableAllObjects();
-    a1->mUnk_178->func_ov028_020da7e0();
+    a1->mActorDataManage.DeleteAllData();
+    a1->mTextureDataManage.DeleteAllData();
+    a1->mObjectManage->DisableAllObjects();
+    a1->mScenery->func_ov028_020da7e0();
     gMessageWindow.ReleaseMessageWindow();
     mUnk_10 = 0;
 }

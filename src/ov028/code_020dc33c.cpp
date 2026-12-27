@@ -143,13 +143,13 @@ void CGameTitleScene::LoadResource() {
     CDemoContext *gp;
 
     gp = mUnk_14 = &gDemoContextObject;
-    mUnk_10 = (CDemoState *) gp->GetState(7);
-    mUnk_14->mUnk_1c0 = 7;
+    mUnk_10 = (CDemoState *) gp->GetState(DEMO_STATE_GAME_TITLE);
+    mUnk_14->mState = DEMO_STATE_GAME_TITLE;
     func_v14();
-    mUnk_14->mUnk_1e0.func_ov028_020d7884(0x69f);
-    mUnk_14->mUnk_1e0.func_ov028_020d78c4();
-    mUnk_14->mUnk_1e0.func_ov028_020d7910((s8 *) "title_init");
-    mUnk_14->mUnk_1e0.func_ov028_020d78e0((s8 *) "title_main");
+    mUnk_14->mScriptPlayer.Load(0x69f);
+    mUnk_14->mScriptPlayer.Init();
+    mUnk_14->mScriptPlayer.RunFunction((s8 *) "title_init");
+    mUnk_14->mScriptPlayer.StartFunction((s8 *) "title_main");
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
     gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
@@ -159,5 +159,5 @@ void CGameTitleScene::func_v14() {
     gSoundManager.LoadGroup(0xfb);
     mUnk_14->Init();
     mUnk_10->func_v0(mUnk_14);
-    mUnk_14->mUnk_1c4 = 0;
+    mUnk_14->mNextState = DEMO_STATE_NONE;
 }

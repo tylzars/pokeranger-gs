@@ -34,139 +34,139 @@
 #include "g3_inlines.h"
 
 CDemoTextureDataManage::~CDemoTextureDataManage() {
-    func_ov028_020d57a4();
+    Release();
 }
 
-void CDemoTextureDataManage::func_ov028_020d576c(s32 a1) {
-    func_ov028_020d57a4();
-    if (!(mUnk_08 = a1)) {
+void CDemoTextureDataManage::Init(s32 count) {
+    Release();
+    if (!(mDataCount = count)) {
         return;
     }
-    mUnk_04 = new struct Unkov028_020d59a0Z *[a1];
-    MI_CpuFill8(mUnk_04, 0, a1 << 2);
+    mTextureData = new struct DemoTextureData *[count];
+    MI_CpuFill8(mTextureData, 0, count << 2);
 }
 
-void CDemoTextureDataManage::func_ov028_020d57a4() {
-    func_ov028_020d59fc();
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+void CDemoTextureDataManage::Release() {
+    DeleteAllData();
+    if (mTextureData != NULL) {
+        delete[] mTextureData;
+        mTextureData = NULL;
     }
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    mTextureData = NULL;
+    mDataCount = 0;
 }
 
-struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d57d8(s32 a1) {
-    u32 v3;
-    struct Unkov028_020d59a0Z *v6;
-    s32 v4;
-    struct Unkov028_020d59a0Z *v7;
-    struct Unkov028_020d59a0Z *v2;
+struct DemoTextureData *CDemoTextureDataManage::FindOrLoadData(s32 fileId) {
+    u32 i;
+    struct DemoTextureData *entry;
+    s32 freeSlot;
+    struct DemoTextureData *loaded;
+    struct DemoTextureData *found;
 
-    v2 = 0;
-    v4 = (s32) v2 - 1;
-    for (v3 = 0; v3 < mUnk_08; v3++) {
-        v6 = mUnk_04[v3];
-        if (v6 != 0) {
-            if (v6->mUnk_00 == a1) {
-                v2 = v6;
+    found = NULL;
+    freeSlot = (s32) found - 1;
+    for (i = 0; i < mDataCount; i++) {
+        entry = mTextureData[i];
+        if (entry != NULL) {
+            if (entry->mFileId == fileId) {
+                found = entry;
                 break;
             }
-        } else if (v4 < 0) {
-            v4 = v3;
+        } else if (freeSlot < 0) {
+            freeSlot = i;
         }
     }
-    if (v2 != 0) {
-        return v2;
+    if (found != NULL) {
+        return found;
     }
-    if (v4 < 0) {
-        return v2;
+    if (freeSlot < 0) {
+        return found;
     }
-    v7 = func_ov028_020d5854(a1);
-    mUnk_04[v4] = v7;
-    return v7;
+    loaded = LoadData(fileId);
+    mTextureData[freeSlot] = loaded;
+    return loaded;
 }
 
-struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
-    struct Unkov028_020d59a0Z *v1;
-    CBinaryFileLoadManage *v3;
-    CTexture *v4;
+struct DemoTextureData *CDemoTextureDataManage::LoadData(s32 fileId) {
+    struct DemoTextureData *textureData;
+    CBinaryFileLoadManage *fileLoadManage;
+    CTexture *texture;
 
-    v1 = new Unkov028_020d59a0Z();
-    v1->mUnk_00 = a1;
-    v3 = func_020aa2d4_inline();
-    gBinaryFileLoadManage->Load(&v1->mUnk_04, a1, 0, 0);
-    v3->Load(&v1->mUnk_20, a1 + 1, 0, 0);
+    textureData = new DemoTextureData();
+    textureData->mFileId = fileId;
+    fileLoadManage = func_020aa2d4_inline();
+    gBinaryFileLoadManage->Load(&textureData->mCharFile, fileId, NULL, 0);
+    fileLoadManage->Load(&textureData->mPaletteFile, fileId + 1, NULL, 0);
     DC_StoreAll();
-    v1->mUnk_3c = gTexturePool.CreateTexture(v1->mUnk_04.mCharData, 0, 1);
-    v1->mUnk_40 = gPalettePool.CreatePalette(v1->mUnk_20.mPaletteData, 1);
-    v4 = v1->mUnk_3c;
-    v4->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
-    LoadPaletteVram(v1->mUnk_40, &gPalettePool.mVramManagerWork, 1, 0, 0);
-    return v1;
+    textureData->mTexture = gTexturePool.CreateTexture(textureData->mCharFile.mCharData, 0, 1);
+    textureData->mTexturePalette = gPalettePool.CreatePalette(textureData->mPaletteFile.mPaletteData, 1);
+    texture = textureData->mTexture;
+    texture->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
+    LoadPaletteVram(textureData->mTexturePalette, &gPalettePool.mVramManagerWork, 1, 0, 0);
+    return textureData;
 }
 
-struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5954(s32 a1) {
-    struct Unkov028_020d59a0Z *v5;
-    struct Unkov028_020d59a0Z *v2;
-    u32 v3;
+struct DemoTextureData *CDemoTextureDataManage::FindData(s32 fileId) {
+    struct DemoTextureData *entry;
+    struct DemoTextureData *found;
+    u32 i;
 
-    v2 = 0;
-    for (v3 = 0; v3 < mUnk_08; v3++) {
-        v5 = mUnk_04[v3];
-        if (v5 && v5->mUnk_00 == a1) {
-            v2 = v5;
+    found = NULL;
+    for (i = 0; i < mDataCount; i++) {
+        entry = mTextureData[i];
+        if (entry && entry->mFileId == fileId) {
+            found = entry;
             break;
         }
     }
-    return v2;
+    return found;
 }
 
-void CDemoTextureDataManage::func_ov028_020d59a0(struct Unkov028_020d59a0Z *a1) {
-    gTexturePool.DeleteTexture(a1->mUnk_3c);
-    a1->mUnk_04.Unload();
-    gPalettePool.DeletePalette(a1->mUnk_40);
-    a1->mUnk_20.Unload();
-    delete a1;
+void CDemoTextureDataManage::DeleteData(struct DemoTextureData *textureData) {
+    gTexturePool.DeleteTexture(textureData->mTexture);
+    textureData->mCharFile.Unload();
+    gPalettePool.DeletePalette(textureData->mTexturePalette);
+    textureData->mPaletteFile.Unload();
+    delete textureData;
 }
 
-void CDemoTextureDataManage::func_ov028_020d59fc() {
-    u32 v1;
-    struct Unkov028_020d59a0Z *v2;
+void CDemoTextureDataManage::DeleteAllData() {
+    u32 i;
+    struct DemoTextureData *entry;
 
-    v1 = 0;
-    for (; v1 < mUnk_08; v1++) {
-        v2 = mUnk_04[v1];
-        if (v2 != 0) {
-            func_ov028_020d59a0(v2);
-            mUnk_04[v1] = 0;
+    i = 0;
+    for (; i < mDataCount; i++) {
+        entry = mTextureData[i];
+        if (entry != NULL) {
+            DeleteData(entry);
+            mTextureData[i] = NULL;
         }
     }
 }
 
-Unkov028_020d5a4c::Unkov028_020d5a4c() {}
+DemoBackground::DemoBackground() {}
 
-Unkov028_020d5a4c::~Unkov028_020d5a4c() {
-    func_ov028_020d5a68();
+DemoBackground::~DemoBackground() {
+    Release();
 }
 
-void Unkov028_020d5a4c::func_ov028_020d5a64() {}
+void DemoBackground::NopLoad() {}
 
-void Unkov028_020d5a4c::func_ov028_020d5a68() {
-    func_ov028_020d5a84();
+void DemoBackground::Release() {
+    NopDemoBackground();
     reg_G2_BG1OFS = 0;
 }
 
-void func_ov028_020d5a84(void) {}
+void NopDemoBackground(void) {}
 
-void Unkov028_020d5a4c::func_ov028_020d5a88() {}
+void DemoBackground::NopUpdate() {}
 
-void Unkov028_020d5a4c::func_ov028_020d5a8c() {
-    s32 v1;
+void DemoBackground::UpdateAfterVBlank() {
+    s32 scrollY;
 
-    v1 = 0;
-    if (gCurrentDemoContext->mUnk_65c == 0) {
-        v1 += 0xc0;
+    scrollY = 0;
+    if (gCurrentDemoContext->mShowsLowerHalf == FALSE) {
+        scrollY += 0xc0;
     }
-    reg_G2_BG1OFS = 0x1ff0000 & (v1 << 0x10);
+    reg_G2_BG1OFS = 0x1ff0000 & (scrollY << 0x10);
 }
