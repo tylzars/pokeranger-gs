@@ -8,7 +8,7 @@ class CCaptureUpperResultScreen;
 class CCaptureUpperPokemonScreen;
 struct Unkov003_020d8ee0Y;
 
-class CCaptureUpperPokemonScreen : public UnkStruct_02112d98 {
+class CCaptureUpperPokemonScreen : public CUpperScreenBase {
 public:
     CCaptureUpperPokemonScreen();
     virtual ~CCaptureUpperPokemonScreen();

@@ -19,7 +19,7 @@ struct UnkStruct_ov003_02112f08 {
     /* 8c */ Unk020031ac mUnk_8c;
 };
 
-class CSkyUpperFreeFlight : public UnkStruct_02112d98 {
+class CSkyUpperFreeFlight : public CUpperScreenBase {
 public:
     CSkyUpperFreeFlight();
     s32 func_ov003_02113568();
@@ -45,4 +45,3 @@ public:
     /* 580 */ Unk0200a910 mUnk_580[2];
     /* 630 */ s32 mUnk_630;
 };
-

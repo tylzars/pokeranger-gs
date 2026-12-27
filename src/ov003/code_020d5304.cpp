@@ -188,8 +188,8 @@ void CCaptureUpper::func_v4() {
 }
 
 void CCaptureUpper::func_ov003_020d59e4() {
-    UnkStruct_02112d98 *v1;
-    UnkStruct_02112d98 *v2;
+    CUpperScreenBase *v1;
+    CUpperScreenBase *v2;
 
     v1 = mUnk_0c;
     if (!v1) {
@@ -301,13 +301,13 @@ void CCaptureUpper::func_ov003_020d5ca0() {
     s32 v1;
     class UnkStruct_020b61b0 *v2;
     s32 v3;
-    UnkStruct_02112d98 *v4;
-    UnkStruct_02112d98 *v5;
-    UnkStruct_02112d98 *v6;
-    UnkStruct_02112d98 *v7;
-    UnkStruct_02112d98 *v8;
-    UnkStruct_02112d98 *v9;
-    UnkStruct_02112d98 *v10;
+    CUpperScreenBase *v4;
+    CUpperScreenBase *v5;
+    CUpperScreenBase *v6;
+    CUpperScreenBase *v7;
+    CUpperScreenBase *v8;
+    CUpperScreenBase *v9;
+    CUpperScreenBase *v10;
 
     v1 = mUnk_10;
     v2 = &data_020b61b0;
