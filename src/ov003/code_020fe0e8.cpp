@@ -281,7 +281,7 @@ void CCommuCaptureScene::func_ov003_020fe590() {
         return;
     }
     func_ov003_020feb84();
-    fp = (struct Unk020b8780 * (*) (s32)) func_ov003_020fe6a8;
+    fp = func_ov003_020fe6a8;
     v3 = (fp(func_ov003_020feb84()->func_v29())->mUnk_02 >> 8) & 0xff;
     if (data_ov003_0211e230->mUnk_14 != 0) {
         v5 = func_ov003_020feb84()->func_v29();
@@ -366,19 +366,19 @@ void CCommuCaptureScene::func_ov003_020fe76c() {
 }
 
 void CCommuCaptureScene::func_ov003_020fe888() {
-    s32 v1;
+    CCaptureCommandManage *v1;
     CCommuDataManager *v2;
     s32 v3;
 
-    v1 = (s32) data_ov003_0211e234;
+    v1 = data_ov003_0211e234;
     v2 = func_ov003_020feb84();
     v3 = v2->func_v29();
     func_ov003_020feb84();
-    MI_CpuCopy8((void *) (v1 + 4), data_020b874c_inline7(v3)->mUnk_04, 4);
+    MI_CpuCopy8(&v1->mUnk_04, data_020b874c_inline7(v3)->mUnk_04, 4);
     func_ov003_020feb84();
-    MI_CpuCopy8((void *) (v3 * 0xc + (v1 + 8)), data_020b874c_inline5(v3)->mUnk_06, 0xc);
+    MI_CpuCopy8(&v1->mUnk_08[v3], data_020b874c_inline5(v3)->mUnk_06, 0xc);
     func_ov003_020feb84();
-    MI_CpuCopy8((void *) (v1 + 0x38), &data_020b874c_inline6(v3)->mUnk_02, 0x14);
+    MI_CpuCopy8(v1->mUnk_38, &data_020b874c_inline6(v3)->mUnk_02, 0x14);
 }
 
 #pragma opt_propagation off
@@ -411,7 +411,7 @@ s32 CCommuCaptureScene::func_v2() {
     data_ov003_0212282c.mUnk_02 = data_020b874c_inline5(v5)->mUnk_02;
     if (func_ov003_020feb84()->func_02043d20(func_ov003_020feb84()->func_v29()) == 1) {
         Unk020b797c *state = &data_020b797c;
-        func_020474c0((const char *) "DMODE : Field!\n");
+        func_020474c0("DMODE : Field!\n");
         if (state->mUnk_15c.mUnk_00 == 1) {
             func_ov003_020feb84();
             v8 = data_020b874c.mUnk_f94 + 1;
@@ -453,7 +453,6 @@ void CCommuCaptureScene::func_v4() {
 void CCommuCaptureScene::func_v7(s32 a1) {
     class CCaptureState *v1;
     class CCaptureContext *v2;
-    s32 v3;
 
     v1 = mUnk_14;
     if (v1 != 0) {
@@ -461,11 +460,11 @@ void CCommuCaptureScene::func_v7(s32 a1) {
     }
     v2 = data_ov003_0211dde0;
     v2->func_v7();
-    v3 = (s32) mUnk_18;
+    CCommuFieldUpper *v3 = mUnk_18;
     if (v3 == 0) {
         return;
     }
-    ((s32(*)(...)) * (s32 *) (*(s32 *) (v3) + 0x20))(v3);
+    v3->func_v8();
 }
 
 CCommuDataManager *func_ov003_020feb84(void) {
