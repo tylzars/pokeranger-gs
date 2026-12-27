@@ -14,9 +14,9 @@ void func_ov028_020d22f0(void) {
     func_0200e418(data_020ab588.mUnk_97f0, 0);
 }
 
-void func_ov028_020d230c(s32 a0, s32 (*a1)(...)) {
-    a1 = (s32(*)(...))(data_020b4d90 ? *data_020b4d90 : 0);
-    func_0200e418(data_020ab588.mUnk_97f0, (s32(*)(s32, void **, void **)) a1);
+void func_ov028_020d230c(s32 a0, s32 (*a1)(s32, void **, void **)) {
+    a1 = data_020b4d90 ? *data_020b4d90 : 0;
+    func_0200e418(data_020ab588.mUnk_97f0, a1);
 }
 
 void CDemoContext::func_ov028_020d233c() {

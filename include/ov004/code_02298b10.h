@@ -97,7 +97,7 @@ struct HttpResponse {
 
 extern s32 gHttpError;
 extern void *(*gHttpAlloc)(u32, s32);
-extern s32 (*gHttpFree)(...);
+extern void (*gHttpFree)(void *);
 extern BOOL gHttpQuitRequested;
 extern void *gHttpThreadStack;
 extern volatile s32 gHttpNextId;

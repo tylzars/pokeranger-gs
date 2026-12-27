@@ -8,6 +8,7 @@
 
 class CSceneManage;
 class CScene;
+class CSceneManage;
 
 void func_0200e3c0(CSceneManage *a0, CScene *(*a1)(s32));
 void func_0200e418(CSceneManage *a0, s32 (*a1)(s32, void **, void **));

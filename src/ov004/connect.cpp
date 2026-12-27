@@ -110,7 +110,7 @@ void UpdateConnectFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) != 0) {
         return;
     }
-    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateConnect));
+    SetUpdateFunction(UpdateConnect);
 }
 
 void UpdateConnect(void) {
@@ -127,14 +127,14 @@ void UpdateConnectResultNop(void) {}
 
 void StartConnectFadeOut(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateConnectFadeOut));
+    SetUpdateFunction(UpdateConnectFadeOut);
 }
 
 void UpdateConnectFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) != 0) {
         return;
     }
-    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateConnectRelease));
+    SetUpdateFunction(UpdateConnectRelease);
 }
 
 void UpdateConnectRelease(void) {

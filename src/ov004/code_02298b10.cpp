@@ -12,7 +12,7 @@ volatile s32 gHttpNextId;
 void *gHttpThreadStack;
 BOOL gHttpQuitRequested;
 struct HttpQueueEntry *gHttpCurrentEntry;
-s32 (*gHttpFree)(...);
+void (*gHttpFree)(void *);
 void *(*gHttpAlloc)(u32, s32);
 s32 gHttpError;
 OSThread gHttpEndThread;
@@ -22,7 +22,7 @@ BOOL InitHttpClient(void *(*alloc)(u32, s32), void (*free)(void *), s32 priority
     void *stack;
 
     gHttpAlloc = alloc;
-    gHttpFree = (s32(*)(...)) free;
+    gHttpFree = free;
     gHttpError = 0;
     gHttpNextId = 0;
     gHttpQueue = NULL;

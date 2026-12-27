@@ -34,13 +34,13 @@ u8 *BuildFilePathWithLanguage(const char *path) {
     return gLanguagePathBuffer;
 }
 
-u32 LoadFileToVram(const char *path, void *loader) {
+u32 LoadFileToVram(const char *path, void (*loader)(const void *, u32, u32)) {
     u32 size;
     void *data;
 
     data = LoadFile(BuildFilePathWithLanguage(path), &size, 4);
     DC_FlushRange(data, size);
-    ((void (*)(void *, u32, u32)) loader)(data, 0, size);
+    loader(data, 0, size);
     DeleteLoadedFile(data);
 }
 

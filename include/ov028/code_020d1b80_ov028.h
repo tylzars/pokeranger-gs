@@ -206,7 +206,7 @@ public:
     /* 000c */ CDemoLargeBmpMap mUnk_0c;
 };
 
-extern s32 *data_020b4d90;
+extern s32 (**data_020b4d90)(s32, void **, void **);
 extern CDemoContext *data_ov028_020dd700;
 extern class CDemoObjectManage data_ov028_020dddb0;
 extern class CDemoLogoState data_ov028_020dddd4;
@@ -222,5 +222,5 @@ extern class UnkStruct_020da2ac data_ov028_020ecde8;
 
 s32 func_ov028_020d1b80(s32 (*a0)());
 void func_ov028_020d22f0(void);
-void func_ov028_020d230c(s32 a0, s32 (*a1)(...));
+void func_ov028_020d230c(s32 a0, s32 (*a1)(s32, void **, void **));
 void func_ov028_020d25e4(void);

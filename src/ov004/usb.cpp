@@ -116,7 +116,7 @@ void UpdateUsbResult(void) {
 void StartUsbClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateUsbFadeOut));
+    SetUpdateFunction(UpdateUsbFadeOut);
 }
 
 void UpdateUsbFadeOut(void) {
@@ -166,25 +166,25 @@ void UsbEventCallback(u32 eventCode) {
             StartSoundSeq(0x12);
             CreateMessageBox(0x10, 1, 1, -1, 0);
             DisableButtonTouch();
-            SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateUsbMessageResult));
+            SetUpdateFunction(UpdateUsbMessageResult);
             return;
         case USB_SCAN_RESULT_FLAGGED:
             gUsbExitKind = USB_EXIT_KIND_NEXT;
             StopSoundSeq();
-            SetUpdateFunction((void (*)(void))((s32(*)(...)) StartUsbClose));
+            SetUpdateFunction(StartUsbClose);
             return;
         case USB_SCAN_RESULT_MIXED:
             StopSoundSeq();
             SetUsbScanCallback(NULL);
             CreateMessageBox(0x11, 0, 1, -1, 0);
             DisableButtonTouch();
-            SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateUsbChoiceMessageResult));
+            SetUpdateFunction(UpdateUsbChoiceMessageResult);
             return;
         case 3:
             gUsbExitKind = USB_EXIT_KIND_AP;
             StopSoundSeq();
             StartSoundSeq(9);
-            SetUpdateFunction((void (*)(void))((s32(*)(...)) StartUsbClose));
+            SetUpdateFunction(StartUsbClose);
             return;
     }
 }
@@ -195,14 +195,14 @@ void UpdateUsbMessageResult(void) {
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateUsbMessageClose));
+    SetUpdateFunction(UpdateUsbMessageClose);
 }
 
 void UpdateUsbMessageClose(void) {
     if (IsMessageBoxOpen() != FALSE) {
         return;
     }
-    SetUpdateFunction((void (*)(void))((s32(*)(...)) StartUsbClose));
+    SetUpdateFunction(StartUsbClose);
 }
 
 void UpdateUsbChoiceMessageResult(void) {
