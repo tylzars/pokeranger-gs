@@ -205,7 +205,7 @@ s32 CFieldWildPokemon::func_ov002_020fe7b8() {
 }
 
 void CFieldWildPokemon::SaveState(struct ActorSaveState *a1) {
-    struct Unkov002_020faaec *p1 = (struct Unkov002_020faaec *) a1;
+    struct FieldPokemonSaveState *p1 = (struct FieldPokemonSaveState *) a1;
     CPokemonSkill *v7 __attribute__((aligned(4)));
     s32 v6;
     s32 v5;
@@ -216,7 +216,7 @@ void CFieldWildPokemon::SaveState(struct ActorSaveState *a1) {
 
     CFieldPokemon::SaveState(a1);
     v1 = mUnk_aa0;
-    v2 = p1->mUnk_b0;
+    v2 = p1->mSkillEffects;
     v3 = 0x82;
     do {
         v4 = v1->mUnk_00;
@@ -254,14 +254,14 @@ void CFieldWildPokemon::SaveState(struct ActorSaveState *a1) {
         if (v7 == 0) {
             return;
         }
-        v7->SaveEffects(p1->mUnk_b0);
+        v7->SaveEffects(p1->mSkillEffects);
         return;
     }
-    mUnk_c08.SaveFirstEffect(p1->mUnk_b0);
+    mUnk_c08.SaveFirstEffect(p1->mSkillEffects);
 }
 
 void CFieldWildPokemon::RestoreState(struct ActorSaveState *a1) {
-    struct Unkov002_020faaec *p1 = (struct Unkov002_020faaec *) a1;
+    struct FieldPokemonSaveState *p1 = (struct FieldPokemonSaveState *) a1;
     CPokemonSkill *v8 __attribute__((aligned(4)));
     s32 v7;
     s32 v6;
@@ -272,7 +272,7 @@ void CFieldWildPokemon::RestoreState(struct ActorSaveState *a1) {
     struct UnkU8x2 *v1;
 
     CFieldPokemon::RestoreState(a1);
-    v1 = p1->mUnk_b0;
+    v1 = p1->mSkillEffects;
     v2 = mUnk_aa0;
     v3 = 0x82;
     do {
@@ -351,10 +351,10 @@ void CFieldWildPokemon::RestoreState(struct ActorSaveState *a1) {
         if (v8 == 0) {
             return;
         }
-        v8->RestoreEffects(p1->mUnk_b0);
+        v8->RestoreEffects(p1->mSkillEffects);
         return;
     }
-    mUnk_c08.RestoreFirstEffect(p1->mUnk_b0);
+    mUnk_c08.RestoreFirstEffect(p1->mSkillEffects);
 }
 
 s32 CFieldWildPokemon::func_ov002_020feb38() {

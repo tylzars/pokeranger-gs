@@ -133,44 +133,45 @@
 #include "fixed_vector_math.h"
 #include "fixed_arctangent.h"
 
-struct Vec2 data_ov002_02120bdc[13] = {
+struct Vec2 gFieldStationedFiles[13] = {
     {0x2340, 5}, {0x2341, 5}, {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2345, 5}, {0x1000170, 5},
     {0x2347, 5}, {0x2348, 5}, {0x2349, 5}, {0x234a, 5}, {0x234b, 5}, {0x18dc, 5},
 };
 
-struct Vec2 data_ov002_02120b8c[10] = {
+struct Vec2 gCommuStationedFiles[10] = {
     {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2349, 5}, {0x234a, 5},
     {0x234b, 5}, {0x18dc, 5}, {0x8a4, 5},  {0x8a5, 5},  {0x8a6, 5},
 };
 
-struct Vec2 *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
+struct Vec2 *gStationedFileTables[2] = {gFieldStationedFiles, gCommuStationedFiles};
 
-const s32 data_ov002_0211fa30[2] = {0xd, 0xa};
+const s32 gStationedFileCounts[2] = {0xd, 0xa};
 
-void CFieldStationedActorDataManage::func_ov002_020dad98(s32 a1) {
-    u32 v1;
+void CFieldStationedActorDataManage::LoadStationedData(s32 tableIndex) {
+    u32 count;
     u32 v3;
     struct Vec2 *v4;
-    ActorData *v5;
+    ActorData *data;
     s32 v6;
 
-    mUnk_38 = 0;
-    if (a1 < 0) {
+    mUnk_38 = NULL;
+    if (tableIndex < 0) {
         return;
     }
-    if (a1 >= 2) {
+    if (tableIndex >= 2) {
         return;
     }
-    v1 = data_ov002_0211fa30[a1];
-    Init(v1 + 0x14);
-    for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
-        v5 = FindOrLoadData(data_ov002_02120b84[a1][v2].mX, -1, data_ov002_02120b84[a1][v2].mY, 0, 0, 0, 0, 0, 0);
-        if (data_ov002_02120b84[a1][v2].mX == 0x18dc) {
-            mUnk_38 = v5;
+    count = gStationedFileCounts[tableIndex];
+    Init(count + 0x14);
+    for (u32 i = 0; i < gStationedFileCounts[tableIndex]; i++) {
+        data = FindOrLoadData(gStationedFileTables[tableIndex][i].mX, -1, gStationedFileTables[tableIndex][i].mY, 0, 0,
+                              0, 0, 0, 0);
+        if (gStationedFileTables[tableIndex][i].mX == 0x18dc) {
+            mUnk_38 = data;
         }
     }
 }
 
 CFieldStationedActorDataManage::~CFieldStationedActorDataManage() {}
 
-CFieldStationedActorDataManage data_ov002_021260f0;
+CFieldStationedActorDataManage gFieldStationedActorDataManage;

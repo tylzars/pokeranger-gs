@@ -155,7 +155,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 3;
             break;
         case 3:
-            mPokemonActor = data_ov002_02126138.AddActor(NULL, 1);
+            mPokemonActor = gFieldEventActorManage.AddActor(NULL, 1);
             mPokemonActor->SetPosition(context->func_v11(-1)->GetPosition());
             mPokemonActor->SetData(mActorData, NULL);
             mPokemonActor->func_ov002_020e71a8_inline(mShadowScale);
@@ -267,7 +267,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 12:
-            func_ov002_020e0dc4_inline2(&data_ov002_02126138, mPokemonActor);
+            func_ov002_020e0dc4_inline2(&gFieldEventActorManage, mPokemonActor);
             context->mUnk_1ea4.DeleteAllData();
             mState = 13;
             break;

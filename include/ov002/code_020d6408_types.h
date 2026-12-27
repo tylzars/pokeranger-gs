@@ -111,7 +111,7 @@ public:
 class CFieldStationedActorDataManage : public CActorDataManage {
 public:
     virtual ~CFieldStationedActorDataManage();
-    void func_ov002_020dad98(s32 a1);
+    void LoadStationedData(s32 a1);
 
     /* 38 */ ActorData *mUnk_38;
 };

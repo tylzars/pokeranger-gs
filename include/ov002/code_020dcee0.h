@@ -8,6 +8,6 @@ class CFieldContext;
 class CFieldPokemon;
 struct CFieldActorManage;
 
-extern CFieldEventActorManage data_ov002_02126138;
+extern CFieldEventActorManage gFieldEventActorManage;
 
-s32 func_ov002_020dd574(void);
+BOOL IsFileLoadPending(void);

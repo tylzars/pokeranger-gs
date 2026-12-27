@@ -73,7 +73,7 @@ CFieldActor::CFieldActor() {
     mUnk_7dc = 0;
     mUsesAngleSnap = 1;
     mUnk_7da = 0x7fff;
-    mUnk_1d8.Setup(&data_ov002_021260f0, this, 0, 0, 0x20000);
+    mUnk_1d8.Setup(&gFieldStationedActorDataManage, this, 0, 0, 0x20000);
     mUnk_7b6 = 0;
     mUnk_7b8 = 0x18;
     mUnk_7ba = 0;
@@ -82,8 +82,8 @@ CFieldActor::CFieldActor() {
     mUnk_7c8 = 0x4cc;
     mUnk_7cc.mX = 0;
     mUnk_7cc.mY = 0;
-    if (data_ov002_021260f0.mUnk_38 != 0) {
-        mUnk_5e0.SetData(data_ov002_021260f0.mUnk_38, 0);
+    if (gFieldStationedActorDataManage.mUnk_38 != 0) {
+        mUnk_5e0.SetData(gFieldStationedActorDataManage.mUnk_38, 0);
         mUnk_5e0.Enable();
         mUnk_5e0.func_v5(1, 0);
         mUnk_5e0.mSortOffsetY = -0x100;
@@ -121,7 +121,7 @@ void CFieldActor::func_v4() {
     mUnk_7c8 = 0x4cc;
     mUnk_7cc.mX = 0;
     mUnk_7cc.mY = 0;
-    v1 = data_ov002_021260f0.mUnk_38;
+    v1 = gFieldStationedActorDataManage.mUnk_38;
     if (v1 != 0) {
         mUnk_5e0.SetData(v1, 0);
         mUnk_5e0.Enable();
@@ -152,8 +152,8 @@ static inline void func_ov002_020f6cf8_inline(Vec2 &c, const Vec2 &a, const Vec2
 }
 
 void CFieldActor::func_ov002_020f6cf8() {
-    if (mUnk_5e0.mData == 0 && data_ov002_021260f0.mUnk_38 != 0) {
-        mUnk_5e0.SetData(data_ov002_021260f0.mUnk_38, 0);
+    if (mUnk_5e0.mData == 0 && gFieldStationedActorDataManage.mUnk_38 != 0) {
+        mUnk_5e0.SetData(gFieldStationedActorDataManage.mUnk_38, 0);
         mUnk_5e0.func_v5(1, 0);
         mUnk_5e0.mSortOffsetY = -0x100;
         mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);

@@ -5,4 +5,4 @@
 
 class CFieldTargetClearState;
 
-extern const struct UnkU16x2 data_ov002_0211fa60[];
+extern const struct UnkU16x2 gFieldMoveKindTextures[];

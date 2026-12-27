@@ -119,9 +119,9 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     }
     mUnk_569c = new CCommuIcon;
     struct Unk020d4140B v1 = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
-    data_ov002_021260f0.func_ov002_020dad98(1);
+    gFieldStationedActorDataManage.LoadStationedData(1);
     mUnk_2184 = new CCommuFieldPlayerGauge;
-    mUnk_2184->Init(2, &data_ov002_021260f0, 1);
+    mUnk_2184->Init(2, &gFieldStationedActorDataManage, 1);
     mUnk_2184->StartLoad();
     mUnk_2184->SetSortKey(0x1400);
     mUnk_2184->SetState(PLAYER_GAUGE_STATE_SHOWN);
@@ -227,7 +227,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     }
     RegisterPokemonSkillSyscalls();
     gBinaryFileLoadManage->Load(&mUnk_56a0, gCommuData.mQuestId + 0x464, 0, 0);
-    mUnk_569c->Init(&data_ov002_021260f0);
+    mUnk_569c->Init(&gFieldStationedActorDataManage);
     mUnk_569c->CreateActors();
     mUnk_569c->RestoreShownIcons();
     mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -723,9 +723,9 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     q->mAreaAndIcons = (q->mAreaAndIcons & 0xf0) | (k & 0xf);
 
     if (l != NULL) {
-        struct ActorData *r1 = data_ov002_021260f0.FindData(0x8a4, -1, 5);
-        struct ActorData *r2 = data_ov002_021260f0.FindData(0x8a5, -1, 5);
-        struct ActorData *r3 = data_ov002_021260f0.FindData(0x8a6, -1, 5);
+        struct ActorData *r1 = gFieldStationedActorDataManage.FindData(0x8a4, -1, 5);
+        struct ActorData *r2 = gFieldStationedActorDataManage.FindData(0x8a5, -1, 5);
+        struct ActorData *r3 = gFieldStationedActorDataManage.FindData(0x8a6, -1, 5);
 
         if (mUnk_2434 != NULL) {
             mUnk_2434->ClearMarkers();

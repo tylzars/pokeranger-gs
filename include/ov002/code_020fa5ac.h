@@ -11,12 +11,12 @@ class CFieldPokemon;
 
 struct Unk01ff8050B;
 class CFieldWildPokemon;
-struct Unkov002_020faaec;
+struct FieldPokemonSaveState;
 struct Unkov002_020fe7dcC;
 class CFieldContext;
 
 // The save record of a field Pokemon; a wild Pokemon fills the part from 0xb0.
-struct Unkov002_020faaec {
+struct FieldPokemonSaveState {
     /* 000 */ u8 pad_00[0x88];
     /* 088 */ s32 mUnk_88;
     /* 08c */ s32 mUnk_8c;
@@ -28,7 +28,7 @@ struct Unkov002_020faaec {
     /* 0a4 */ s32 mUnk_a4;
     /* 0a8 */ s32 mUnk_a8;
     /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ struct UnkU8x2 mUnk_b0[0x82];
+    /* 0b0 */ struct UnkU8x2 mSkillEffects[0x82];
     /* 1b4 */ s32 mUnk_1b4;
     /* 1b8 */ s32 mUnk_1b8;
     /* 1bc */ s32 mUnk_1bc;

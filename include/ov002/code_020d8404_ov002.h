@@ -75,8 +75,8 @@ public:
     /* 4 */ s32 mUnk_04;
 };
 
-extern class CFieldNormalState data_ov002_02126158;
-extern class CFieldTargetClearState data_ov002_021261ec;
+extern class CFieldNormalState gFieldNormalState;
+extern class CFieldTargetClearState gFieldTargetClearState;
 extern struct Unkov002_020dfeec gFieldMapJumpState;
 extern class CFieldRidePokemonState gFieldRidePokemonState;
 extern class CFieldGetoffPokemonState gFieldGetoffPokemonState;

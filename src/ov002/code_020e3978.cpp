@@ -119,7 +119,7 @@ void CFieldChargeState::Leave(CFieldContext *param_1) {
         param_1->mUnk_1e34.DeleteData(v3);
     }
     mUnk_64 = 0;
-    data_ov002_02126138.RemoveAllActors();
+    gFieldEventActorManage.RemoveAllActors();
     param_1->mUnk_1ea4.DeleteAllData();
     param_1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
 }
@@ -179,7 +179,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 4;
             break;
         case 4:
-            mUnk_5c = data_ov002_02126138.AddActor(NULL, 1);
+            mUnk_5c = gFieldEventActorManage.AddActor(NULL, 1);
             mUnk_5c->SetPosition(mUnk_64->GetPosition());
             mUnk_5c->mHeightMotion.mBaseHeight = mUnk_64->mHeightMotion.mBaseHeight + mUnk_64->mHeightMotion.mOffset;
             mUnk_5c->SetData(mUnk_58, 0);

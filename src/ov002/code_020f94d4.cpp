@@ -712,9 +712,9 @@ s32 CFieldPokemon::IsMoveDone() {
 }
 
 void CFieldPokemon::SaveState(struct ActorSaveState *a1) {
-    struct Unkov002_020faaec *v1;
+    struct FieldPokemonSaveState *v1;
 
-    v1 = (struct Unkov002_020faaec *) a1;
+    v1 = (struct FieldPokemonSaveState *) a1;
     CActor::SaveState(a1);
     v1->mUnk_88 = mUnk_83c.mX;
     v1->mUnk_8c = mUnk_83c.mY;
@@ -729,7 +729,7 @@ void CFieldPokemon::SaveState(struct ActorSaveState *a1) {
 }
 
 void CFieldPokemon::RestoreState(struct ActorSaveState *a1) {
-    struct Unkov002_020faaec *p1 = (struct Unkov002_020faaec *) a1;
+    struct FieldPokemonSaveState *p1 = (struct FieldPokemonSaveState *) a1;
 
     CFieldActor::RestoreState(a1);
     mUnk_83c.mX = p1->mUnk_88;

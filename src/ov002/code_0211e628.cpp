@@ -376,7 +376,7 @@ CActor *func_ov002_0211eb58(u32 a0) {
                 case 4:
                 case 5:
                 default:
-                    v1 = data_ov002_02126138.FindActor((u16) a0 | 0x40000000);
+                    v1 = gFieldEventActorManage.FindActor((u16) a0 | 0x40000000);
                     break;
             }
             break;
@@ -385,11 +385,11 @@ CActor *func_ov002_0211eb58(u32 a0) {
 }
 
 CFieldPokemon *func_ov002_0211ec74(s32 a0) {
-    return data_ov002_021261ec.mUnk_78[a0];
+    return gFieldTargetClearState.mPokemon[a0];
 }
 
 CFieldTargetObject *func_ov002_0211ec84(void) {
-    return data_ov002_021261ec.mUnk_7ac;
+    return gFieldTargetClearState.mTargetObject;
 }
 
 s32 func_ov002_0211ec94(void) {
@@ -405,19 +405,19 @@ s32 func_ov002_0211eca4(void) {
 }
 
 void func_ov002_0211ecac(void) {
-    data_ov002_021261ec.func_ov002_020de3a8();
+    gFieldTargetClearState.GetTargetNameNumber();
 }
 
 void func_ov002_0211ecc0(void) {
-    data_ov002_021261ec.func_ov002_020de3d4();
+    gFieldTargetClearState.GetTargetObjectId();
 }
 
 s32 func_ov002_0211ecd4(void) {
-    CFieldTargetClearState *v1 = &data_ov002_021261ec;
+    CFieldTargetClearState *v1 = &gFieldTargetClearState;
     s32 r = 0;
-    CFieldTargetObject *v2 = v1->mUnk_7ac;
+    CFieldTargetObject *v2 = v1->mTargetObject;
     if (v2) {
-        r = v1->func_ov002_020de514(data_ov002_021260e0->mUnk_1f38->GetActor(v2->mUnk_85c));
+        r = v1->GetBrowserNumber(data_ov002_021260e0->mUnk_1f38->GetActor(v2->mUnk_85c));
     }
     return r;
 }
@@ -425,7 +425,7 @@ s32 func_ov002_0211ecd4(void) {
 s32 func_ov002_0211ed1c(void) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021261ec.mUnk_7ac;
+    v1 = gFieldTargetClearState.mTargetObject;
     if (v1 != 0) {
         ((data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c)))->func_ov002_020fa110();
     }
@@ -436,7 +436,7 @@ s32 func_ov002_0211ed5c(s32 *a0) {
     CFieldPokemon *v1;
     s32 v2;
 
-    v1 = data_ov002_021261ec.mUnk_78[*a0];
+    v1 = gFieldTargetClearState.mPokemon[*a0];
     if (!v1) {
         return 0;
     }
@@ -445,24 +445,24 @@ s32 func_ov002_0211ed5c(s32 *a0) {
 }
 
 s32 func_ov002_0211eda8(struct UnkS32x3 *a0) {
-    Unkov002_020defd4_3 *p = &data_ov002_021261ec.mUnk_350.mUnk_160;
+    TargetClearEffects *p = &gFieldTargetClearState.mWork.mEffects;
 
-    p->mUnk_53 = 1;
-    p->mUnk_52 = 0;
-    p->mUnk_54[1].mUnk_00 = 0;
-    p->mUnk_54[1].mUnk_04 = a0->mUnk_00;
-    p->mUnk_54[1].mUnk_08 = a0->mUnk_04;
-    p->mUnk_54[1].mUnk_0c = a0->mUnk_08;
+    p->mShakeRequest = 1;
+    p->mIsShaking = FALSE;
+    p->mShakes[1].mState = TARGET_SHAKE_START;
+    p->mShakes[1].mAmplitude = a0->mUnk_00;
+    p->mShakes[1].mTimer = a0->mUnk_04;
+    p->mShakes[1].mDirection = a0->mUnk_08;
     return 0;
 }
 
 s32 func_ov002_0211ede4(struct UnkS32x3 *a0) {
-    Unkov002_020defd4_3 *p = &data_ov002_021261ec.mUnk_350.mUnk_160;
+    TargetClearEffects *p = &gFieldTargetClearState.mWork.mEffects;
 
-    p->mUnk_53 = 2;
-    p->mUnk_54[2].mUnk_04 = a0->mUnk_00;
-    p->mUnk_54[2].mUnk_08 = a0->mUnk_04;
-    p->mUnk_54[2].mUnk_0c = a0->mUnk_08;
+    p->mShakeRequest = 2;
+    p->mShakes[2].mAmplitude = a0->mUnk_00;
+    p->mShakes[2].mTimer = a0->mUnk_04;
+    p->mShakes[2].mDirection = a0->mUnk_08;
     return 0;
 }
 
@@ -475,16 +475,16 @@ s32 func_ov002_0211ee1c(void) {
 }
 
 s32 func_ov002_0211ee24(struct Vec2 *a0) {
-    Unkov002_02126750 *gp = &data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_b4;
+    TargetHitScatter *gp = &gFieldTargetClearState.mWork.mEffects.mHitScatter;
     s32 t0 = a0->mX;
     s32 t1 = a0->mY;
-    gp->mUnk_00 = t0;
-    gp->mUnk_01 = t1;
+    gp->mAxes = t0;
+    gp->mRange = t1;
     return 0;
 }
 
 s32 func_ov002_0211ee40(struct Vec2 *a0) {
-    Unkov002_02126750 *gp = &data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_b4;
+    TargetHitScatter *gp = &gFieldTargetClearState.mWork.mEffects.mHitScatter;
     s32 t0 = a0->mX;
     s32 t1 = a0->mY;
     gp->mUnk_04 = t0;
@@ -493,7 +493,7 @@ s32 func_ov002_0211ee40(struct Vec2 *a0) {
 }
 
 s32 func_ov002_0211ee5c(struct UnkS32x3 *a0) {
-    data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_00[a0->mUnk_00].mUnk_00 = a0->mUnk_04;
+    gFieldTargetClearState.mWork.mEffects.mPointEffects[a0->mUnk_00].mEffectId = a0->mUnk_04;
     return 0;
 }
 
@@ -510,9 +510,9 @@ s32 func_ov002_0211ee90(struct UnkS32x4 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     s32 v4 = a0->mUnk_0c;
-    CFieldTargetClearState *p = &data_ov002_021261ec;
+    CFieldTargetClearState *p = &gFieldTargetClearState;
     struct Vec2 b0;
-    struct Vec2 *v6 = p->mUnk_7ac->GetPosition();
+    struct Vec2 *v6 = p->mTargetObject->GetPosition();
     s32 x, y;
 
     b0.mX = v6->mX;
@@ -523,7 +523,7 @@ s32 func_ov002_0211ee90(struct UnkS32x4 *a0) {
             y = v3 << 0xc;
         } else {
             struct Vec2 b1;
-            b1 = p->func_ov002_020df420();
+            b1 = p->GetSideOffset();
 
             x = b1.mX;
             y = b1.mY;
@@ -534,7 +534,7 @@ s32 func_ov002_0211ee90(struct UnkS32x4 *a0) {
     }
     b0.mX += x;
     b0.mY += y;
-    p->func_ov002_020df30c(v1, b0, v4);
+    p->SpawnClearEffect(v1, b0, v4);
     return 0;
 }
 
@@ -547,12 +547,12 @@ s32 func_ov002_0211ef40(struct UnkS32x3 *a0) {
     w0.mX = a0->mUnk_04 * 0x1000;
     w0.mY = a0->mUnk_08 * 0x1000;
     struct Vec2 w1 = w0;
-    data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_00[v1].mUnk_04 = w1;
+    gFieldTargetClearState.mWork.mEffects.mPointEffects[v1].mSideOffset = w1;
     return 0;
 }
 
 s32 func_ov002_0211ef94(s32 *a0) {
-    data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_50 = *a0;
+    gFieldTargetClearState.mWork.mEffects.mUnk_50 = *a0;
     return 0;
 }
 
@@ -575,8 +575,8 @@ s32 func_ov002_0211efac(struct UnkS32x4 *a0) {
     v11 = w.mX + (v3 << 0xc);
     v12 = w.mY + (v4 << 0xc);
     if (func_ov002_0211ec74(v1)) {
-        data_ov002_021261ec.func_ov002_020ddb80(v1, v11 >> 0xc, v12 >> 0xc, 0);
-        data_ov002_021261ec.func_ov002_020ddbd0(v1, v2);
+        gFieldTargetClearState.SetSpotPos(v1, v11 >> 0xc, v12 >> 0xc, 0);
+        gFieldTargetClearState.StartPokemonMove(v1, v2);
     }
     return 0;
 }
@@ -585,14 +585,14 @@ s32 func_ov002_0211f030(void) {
     s32 v1;
 
     v1 = 1;
-    if (data_ov002_021261ec.func_ov002_020dd998() == 1) {
+    if (gFieldTargetClearState.UpdatePokemonMoves() == 1) {
         v1 = 0;
     }
     return v1;
 }
 
 s32 func_ov002_0211f054(struct UnkS32x3 *a0) {
-    data_ov002_021261ec.func_ov002_020ddb80(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1);
+    gFieldTargetClearState.SetSpotPos(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1);
     return 0;
 }
 
@@ -607,7 +607,7 @@ s32 func_ov002_0211f078(struct UnkS32x3 *a0) {
     if (v1 > 3 || v1 < 0) {
         v1 = 0;
     }
-    data_ov002_021261ec.func_ov002_020ddb80(v1, x >> 0xc, y >> 0xc, 0);
+    gFieldTargetClearState.SetSpotPos(v1, x >> 0xc, y >> 0xc, 0);
     return 0;
 }
 
@@ -622,7 +622,7 @@ s32 func_ov002_0211f0ec(struct UnkS32x3 *a0) {
     if (v1 > 3 || v1 < 0) {
         v1 = 0;
     }
-    data_ov002_021261ec.func_ov002_020ddb80(v1, x >> 0xc, y >> 0xc, 1);
+    gFieldTargetClearState.SetSpotPos(v1, x >> 0xc, y >> 0xc, 1);
     return 0;
 }
 
@@ -637,27 +637,27 @@ s32 func_ov002_0211f160(struct UnkS32x3 *a0) {
     if (v1 > 3 || v1 < 0) {
         v1 = 0;
     }
-    data_ov002_021261ec.func_ov002_020ddf20(v1, x >> 0xc, y >> 0xc);
+    gFieldTargetClearState.SetSkillTargetPos(v1, x >> 0xc, y >> 0xc);
     return 0;
 }
 
 s32 func_ov002_0211f1cc(s32 *a0) {
-    data_ov002_021261ec.func_ov002_020ddbd0(0, *a0);
+    gFieldTargetClearState.StartPokemonMove(0, *a0);
     return 0;
 }
 
 s32 func_ov002_0211f1ec(struct Vec2 *a0) {
-    data_ov002_021261ec.func_ov002_020de2b0(a0->mX, (u16) a0->mY);
+    gFieldTargetClearState.SetPokemonFacing(a0->mX, (u16) a0->mY);
     return 0;
 }
 
 s32 func_ov002_0211f210(struct UnkS32x3 *a0) {
-    data_ov002_021261ec.func_ov002_020de374(a0->mUnk_00, (u16) a0->mUnk_04);
+    gFieldTargetClearState.SetSpotFacing(a0->mUnk_00, (u16) a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211f234(struct Vec2 *a0) {
-    data_ov002_021261ec.func_ov002_020de38c(a0->mX, (u16) a0->mY);
+    gFieldTargetClearState.RequestPokemonFacing(a0->mX, (u16) a0->mY);
     return 0;
 }
 

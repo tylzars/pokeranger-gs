@@ -153,7 +153,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 3:
-            mActors[0] = data_ov002_02126138.AddActor(NULL, 1);
+            mActors[0] = gFieldEventActorManage.AddActor(NULL, 1);
             player = context->func_v11(-1);
             position = player->GetPosition();
             playerForY = context->func_v11(-1);
@@ -180,7 +180,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 6:
-            mActors[1] = data_ov002_02126138.AddActor(NULL, 1);
+            mActors[1] = gFieldEventActorManage.AddActor(NULL, 1);
             secondPlayer = context->func_v11(-1);
             secondPosition = secondPlayer->GetPosition();
             secondPlayerForY = context->func_v11(-1);
@@ -253,8 +253,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 0x10;
             break;
         case 0x10:
-            data_ov002_02126138.func_v5(mActors[0]);
-            data_ov002_02126138.func_v5(mActors[1]);
+            gFieldEventActorManage.func_v5(mActors[0]);
+            gFieldEventActorManage.func_v5(mActors[1]);
             context->mUnk_1ea4.DeleteAllData();
             mState = 0x11;
             break;

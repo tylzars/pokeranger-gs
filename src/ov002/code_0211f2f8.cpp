@@ -116,8 +116,8 @@ s32 func_ov002_0211f45c(struct UnkS32x4 *a0) {
 }
 
 s32 func_ov002_0211f4c8(void) {
-    data_ov002_021261ec.func_ov002_020de3e8();
-    data_ov002_021261ec.func_ov002_020de4b8();
+    gFieldTargetClearState.QueuePokemonStreams();
+    gFieldTargetClearState.PlayNextStream();
     return 0;
 }
 
@@ -125,14 +125,14 @@ s32 func_ov002_0211f4e8(void) {
     s32 v1;
 
     v1 = 1;
-    if (data_ov002_021261ec.func_ov002_020de4b8() == 1) {
+    if (gFieldTargetClearState.PlayNextStream() == 1) {
         v1 = 0;
     }
     return v1;
 }
 
 s32 func_ov002_0211f50c(struct UnkS32x3 *a0) {
-    data_ov002_021261ec.func_ov002_020ddd6c(a0->mUnk_00, a0->mUnk_04);
+    gFieldTargetClearState.SetPokemonAnim(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -165,9 +165,9 @@ s32 func_ov002_0211f558(void) {
 }
 
 s32 func_ov002_0211f58c(s32 *a0) {
-    __typeof__(data_ov002_021261ec) *gp;
+    __typeof__(gFieldTargetClearState) *gp;
 
-    gp = &data_ov002_021261ec;
+    gp = &gFieldTargetClearState;
     if (*a0 == 0) {
         gp->mUnk_60 = 1;
     }
@@ -175,7 +175,7 @@ s32 func_ov002_0211f58c(s32 *a0) {
 }
 
 s32 func_ov002_0211f5ac(s32 *a0) {
-    data_ov002_021261ec.func_ov002_020ddd6c(*a0, 8);
+    gFieldTargetClearState.SetPokemonAnim(*a0, 8);
     return 0;
 }
 
@@ -186,9 +186,9 @@ s32 func_ov002_0211f5cc(void) {
     s32 i;
     v1 = 0;
     r = 1;
-    d = &data_ov002_021261ec;
+    d = &gFieldTargetClearState;
     for (i = 0; i < 7; i++) {
-        if (d->func_ov002_020ddf3c(i) == 1) {
+        if (d->UpdateSkillSettle(i) == 1) {
             v1++;
         }
     }
@@ -199,16 +199,16 @@ s32 func_ov002_0211f5cc(void) {
 }
 
 s32 func_ov002_0211f614(s32 a0, s32 a1, s32 a2) {
-    data_ov002_021261ec.func_ov002_020deab0(a1, a2);
+    gFieldTargetClearState.StartPokemonExit(a1, a2);
     return 0;
 }
 
 s32 func_ov002_0211f62c(void) {
-    return data_ov002_021261ec.func_ov002_020deb68() != 1;
+    return gFieldTargetClearState.UpdatePokemonExit() != 1;
 }
 
 s32 func_ov002_0211f64c(s32 *a0) {
-    data_ov002_021261ec.func_ov002_020dd648(*a0);
+    gFieldTargetClearState.StartClearFade(*a0);
     return 0;
 }
 
@@ -218,15 +218,15 @@ s32 func_ov002_0211f668(void) {
     CFieldTargetObject *v3;
     CFieldTargetObject *v4;
 
-    v1 = &data_ov002_021261ec;
-    v2 = v1->mUnk_7ac;
+    v1 = &gFieldTargetClearState;
+    v2 = v1->mTargetObject;
     if (v2->mEnabled != 0) {
         v2->mUnk_838.mUnk_18 = v2->mUnk_838.mUnk_18 & ~2;
     }
     v2->mUnk_874_1 = 0;
-    v3 = v1->mUnk_7ac;
+    v3 = v1->mTargetObject;
     v3->mUnk_7dc = v3->mUnk_7dc & ~2;
-    v4 = v1->mUnk_7ac;
+    v4 = v1->mTargetObject;
     v4->Disable();
     return 0;
 }
@@ -235,7 +235,7 @@ s32 func_ov002_0211f6c4(void) {
     CFieldTargetObject *v1;
     CFieldWildPokemon *v2;
 
-    v1 = data_ov002_021261ec.mUnk_7ac;
+    v1 = gFieldTargetClearState.mTargetObject;
     if (!v1) {
         return 0;
     }
@@ -255,7 +255,7 @@ s32 func_ov002_0211f788(void) {
     CFieldWildPokemon *v2;
     s32 v3;
 
-    v1 = data_ov002_021261ec.mUnk_7ac;
+    v1 = gFieldTargetClearState.mTargetObject;
     if (!v1) {
         return 0;
     }
@@ -271,7 +271,7 @@ s32 func_ov002_0211f788(void) {
 s32 func_ov002_0211f7ec(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021261ec.mUnk_7ac;
+    v1 = gFieldTargetClearState.mTargetObject;
     if (v1 == 0) {
         return 0;
     }
@@ -280,7 +280,7 @@ s32 func_ov002_0211f7ec(s32 *a0) {
 }
 
 s32 func_ov002_0211f838(void) {
-    data_ov002_021261ec.func_ov002_020ddb74();
+    gFieldTargetClearState.DisableShadow();
     return 0;
 }
 

@@ -203,9 +203,9 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
         delete mUnk_128;
         mUnk_128 = NULL;
     }
-    data_ov002_021260f0.func_ov002_020dad98(0);
+    gFieldStationedActorDataManage.LoadStationedData(0);
     mUnk_2184 = new CFieldPlayerGauge();
-    mUnk_2184->Init(0, &data_ov002_021260f0, 0);
+    mUnk_2184->Init(0, &gFieldStationedActorDataManage, 0);
     mUnk_2184->StartLoad();
     mUnk_2184->SetSortKey(0x1400);
     mUnk_2184->SetState(PLAYER_GAUGE_STATE_SHOWN);
@@ -241,7 +241,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
 
         func_ov002_020d4ae8(&e);
     }
-    p = &data_ov002_02126138;
+    p = &gFieldEventActorManage;
     p->func_v3(16);
     if (a->mUnk_72 != 1) {
         k = mUnk_1dfc.FindOrLoadData(gSaveData.GetSaveValue_inline2() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0, 0, 0, 0, 0, 0);
@@ -399,7 +399,7 @@ void CFieldContext::func_v3() {
     CFieldPokemon *v11;
     void *v12;
 
-    data_ov002_02126138.ReleaseActors();
+    gFieldEventActorManage.ReleaseActors();
     mUnk_2000.Unload();
     func_ov002_020d8bd0();
     func_ov002_020d4f3c();
@@ -518,7 +518,7 @@ void CFieldContext::func_ov002_020d4f3c() {
     mUnk_22c4.Release();
     v8 = &mUnk_22fc;
     v8->ReleaseActors();
-    data_ov002_021260f0.Release();
+    gFieldStationedActorDataManage.Release();
     mUnk_22bc.func_ov002_020ffbe0();
     mUnk_1fa0.Unload();
     mUnk_1fb8.Unload();
@@ -614,7 +614,7 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
             }
         }
         if (func_v16() & 0x1000) {
-            data_ov002_02126138.func_v6(a);
+            gFieldEventActorManage.func_v6(a);
         }
         if (func_v16() & 0x4000) {
             mUnk_1f98.func_ov002_021059b4(this, func_v11(-1)->GetPosition());
@@ -740,7 +740,7 @@ void CFieldContext::func_v5() {
         }
     }
     if ((func_v16() & 0x2000) != 0) {
-        data_ov002_02126138.func_v3();
+        gFieldEventActorManage.func_v3();
     }
     func_ov002_020d5b44();
 }
@@ -1701,7 +1701,7 @@ void CFieldContext::func_v10() {
     data_ov002_0212991c.mUnk_00 = 0;
     gEnvEffectManage.ReleaseAll();
     mUnk_b0.func_ov002_020d3bc8();
-    data_ov002_02126158.mOwnPlayerControl.func_ov002_021048f4();
+    gFieldNormalState.mOwnPlayerControl.func_ov002_021048f4();
     func_ov002_020d87d4();
     gSoundManager.LoadBaseHeapState();
 }
@@ -1825,9 +1825,9 @@ void CFieldContext::func_ov002_020d832c(s32 a1) {
 void *CFieldContext::func_v14(s32 a1) {
     switch (a1) {
         case 1:
-            return &data_ov002_02126158;
+            return &gFieldNormalState;
         case 2:
-            return &data_ov002_021261ec;
+            return &gFieldTargetClearState;
         case 3:
             return &gFieldToCaptureState;
         case 4:

@@ -151,9 +151,9 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     }
     mUnk_5698 = 0;
     struct Unk020d4140B b18 = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
-    data_ov002_021260f0.func_ov002_020dad98(1);
+    gFieldStationedActorDataManage.LoadStationedData(1);
     mUnk_2184 = new CCommuFieldPlayerGauge();
-    mUnk_2184->Init(2, &data_ov002_021260f0, 0);
+    mUnk_2184->Init(2, &gFieldStationedActorDataManage, 0);
     mUnk_2184->StartLoad();
     mUnk_2184->SetState(PLAYER_GAUGE_STATE_SHOWN);
     mUnk_2184->SetButtonMask(0);
@@ -376,7 +376,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     v4 = &gCommuData.mPlayers[v1->GetAid()].mPlayerState;
     v4->mAreaAndIcons = (v4->mAreaAndIcons & 0xf0) | (y & 0xf);
     if (v2 != 0) {
-        v5 = data_ov002_021260f0.FindData(0x8a5, -1, 5);
+        v5 = gFieldStationedActorDataManage.FindData(0x8a5, -1, 5);
         v6 = mUnk_2434;
         if (v6 != 0) {
             v6->ClearMarkers();

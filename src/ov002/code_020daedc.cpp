@@ -1,236 +1,236 @@
 #include "ov002/code_02101bac.h"
 
 CFieldActorEffectManage::CFieldActorEffectManage() {
-    mUnk_14 = 0;
-    mUnk_1c = 0;
-    mUnk_18 = 0;
-    mUnk_20 = 0;
+    mUnk_14 = NULL;
+    mUnk_1c = NULL;
+    mUnk_18 = NULL;
+    mUnk_20 = NULL;
 }
 
-void CFieldActorEffectManage::func_v3(s32 a1) {
-    void *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-    s32 v5;
+void CFieldActorEffectManage::func_v3(s32 capacity) {
+    void *updateBits;
+    void *onceUpdateBits;
+    void *drawBits;
+    void *onceDrawBits;
+    s32 wordCount;
 
-    v1 = mUnk_14;
-    if (v1 != 0) {
-        FreeMemory(v1);
-        mUnk_14 = 0;
+    updateBits = mUnk_14;
+    if (updateBits != NULL) {
+        FreeMemory(updateBits);
+        mUnk_14 = NULL;
     }
-    v2 = mUnk_1c;
-    if (v2 != 0) {
-        FreeMemory(v2);
-        mUnk_1c = 0;
+    onceUpdateBits = mUnk_1c;
+    if (onceUpdateBits != NULL) {
+        FreeMemory(onceUpdateBits);
+        mUnk_1c = NULL;
     }
-    v3 = mUnk_18;
-    if (v3 != 0) {
-        FreeMemory(v3);
-        mUnk_18 = 0;
+    drawBits = mUnk_18;
+    if (drawBits != NULL) {
+        FreeMemory(drawBits);
+        mUnk_18 = NULL;
     }
-    v4 = mUnk_20;
-    if (v4 != 0) {
-        FreeMemory(v4);
-        mUnk_20 = 0;
+    onceDrawBits = mUnk_20;
+    if (onceDrawBits != NULL) {
+        FreeMemory(onceDrawBits);
+        mUnk_20 = NULL;
     }
-    CActorManage::func_v3(a1);
-    v5 = (u32) (a1 + 0x1f) >> 5;
-    mUnk_14 = (s32 *) AllocMemory(v5, 4);
-    mUnk_1c = (s32 *) AllocMemory(v5, 4);
-    mUnk_18 = (s32 *) AllocMemory(v5, 4);
-    mUnk_20 = (s32 *) AllocMemory(v5, 4);
+    CActorManage::func_v3(capacity);
+    wordCount = (u32) (capacity + 0x1f) >> 5;
+    mUnk_14 = (s32 *) AllocMemory(wordCount, 4);
+    mUnk_1c = (s32 *) AllocMemory(wordCount, 4);
+    mUnk_18 = (s32 *) AllocMemory(wordCount, 4);
+    mUnk_20 = (s32 *) AllocMemory(wordCount, 4);
 }
 
 void CFieldActorEffectManage::ReleaseActors() {
-    s32 *v1;
-    s32 *v2;
-    s32 *v3;
-    s32 *v4;
+    s32 *updateBits;
+    s32 *onceUpdateBits;
+    s32 *drawBits;
+    s32 *onceDrawBits;
 
     CActorManage::ReleaseActors();
-    v1 = mUnk_14;
-    if (v1 != 0) {
-        FreeMemory(v1);
-        mUnk_14 = 0;
+    updateBits = mUnk_14;
+    if (updateBits != NULL) {
+        FreeMemory(updateBits);
+        mUnk_14 = NULL;
     }
-    v2 = mUnk_1c;
-    if (v2 != 0) {
-        FreeMemory(v2);
-        mUnk_1c = 0;
+    onceUpdateBits = mUnk_1c;
+    if (onceUpdateBits != NULL) {
+        FreeMemory(onceUpdateBits);
+        mUnk_1c = NULL;
     }
-    v3 = mUnk_18;
-    if (v3 != 0) {
-        FreeMemory(v3);
-        mUnk_18 = 0;
+    drawBits = mUnk_18;
+    if (drawBits != NULL) {
+        FreeMemory(drawBits);
+        mUnk_18 = NULL;
     }
-    v4 = mUnk_20;
-    if (v4 == 0) {
+    onceDrawBits = mUnk_20;
+    if (onceDrawBits == NULL) {
         return;
     }
-    FreeMemory(v4);
-    mUnk_20 = 0;
+    FreeMemory(onceDrawBits);
+    mUnk_20 = NULL;
 }
 
-void CFieldActorEffectManage::func_v6(s32 a1) {
-    u32 v1;
-    s32 v2;
-    CActor *v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
+void CFieldActorEffectManage::func_v6(s32 frames) {
+    u32 capacity;
+    s32 index;
+    CActor *actor;
+    s32 word;
+    s32 bit;
+    u32 clearIndex;
 
     if (!mActors) {
         return;
     }
-    v1 = mCapacity;
-    for (v2 = 0; v2 < v1; v2++) {
-        v3 = mActors[v2];
-        v4 = v2 / 0x20;
-        v5 = v2 % 0x20;
-        if (v3 && v3->mEnabled != 0 && ((mUnk_14[v4] | mUnk_1c[v4]) & (1 << v5)) != 0) {
-            v3->func_v2(1);
+    capacity = mCapacity;
+    for (index = 0; index < capacity; index++) {
+        actor = mActors[index];
+        word = index / 0x20;
+        bit = index % 0x20;
+        if (actor && actor->mEnabled != 0 && ((mUnk_14[word] | mUnk_1c[word]) & (1 << bit)) != 0) {
+            actor->func_v2(1);
         }
-        v1 = mCapacity;
+        capacity = mCapacity;
     }
-    v6 = 0;
-    if ((v1 + 0x1f) >> 5 == 0) {
+    clearIndex = 0;
+    if ((capacity + 0x1f) >> 5 == 0) {
         return;
     }
     do {
-        mUnk_1c[v6] = 0;
-        v6++;
-    } while (v6 < ((mCapacity + 0x1f) >> 5));
+        mUnk_1c[clearIndex] = 0;
+        clearIndex++;
+    } while (clearIndex < ((mCapacity + 0x1f) >> 5));
 }
 
 void CFieldActorEffectManage::func_v3() {
-    u32 v1;
-    s32 v2;
-    CActor *v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
+    u32 capacity;
+    s32 index;
+    CActor *actor;
+    s32 word;
+    s32 bit;
+    u32 clearIndex;
 
     if (!mActors) {
         return;
     }
-    v1 = mCapacity;
-    for (v2 = 0; v2 < v1; v2++) {
-        v3 = mActors[v2];
-        v4 = v2 / 0x20;
-        v5 = v2 % 0x20;
-        if (v3 && v3->mEnabled != 0 && ((mUnk_18[v4] | mUnk_20[v4]) & (1 << v5)) != 0) {
-            v3->func_v3();
+    capacity = mCapacity;
+    for (index = 0; index < capacity; index++) {
+        actor = mActors[index];
+        word = index / 0x20;
+        bit = index % 0x20;
+        if (actor && actor->mEnabled != 0 && ((mUnk_18[word] | mUnk_20[word]) & (1 << bit)) != 0) {
+            actor->func_v3();
         }
-        v1 = mCapacity;
+        capacity = mCapacity;
     }
-    v6 = 0;
-    if ((v1 + 0x1f) >> 5 == 0) {
+    clearIndex = 0;
+    if ((capacity + 0x1f) >> 5 == 0) {
         return;
     }
     do {
-        mUnk_20[v6] = 0;
-        v6++;
-    } while (v6 < ((mCapacity + 0x1f) >> 5));
+        mUnk_20[clearIndex] = 0;
+        clearIndex++;
+    } while (clearIndex < ((mCapacity + 0x1f) >> 5));
 }
 
-CActorEffect *CFieldActorEffectManage::AddEffect(s32 a1) {
-    CActorEffect *v1;
-    s32 v2;
-    s32 *v3;
-    s32 v4;
-    s32 v5;
-    s32 *v6;
+CActorEffect *CFieldActorEffectManage::AddEffect(s32 kind) {
+    CActorEffect *effect;
+    s32 index;
+    s32 *updateBits;
+    s32 word;
+    s32 bit;
+    s32 *drawBits;
 
-    v1 = CActorEffectManage::AddEffect(a1);
-    v2 = FindActorIndex(this, v1);
-    if (v2 >= 0) {
-        v3 = mUnk_14;
-        v4 = v2 / 0x20;
-        v5 = v2 % 0x20;
-        v3[v4] = v3[v4] | (1 << v5);
-        v6 = mUnk_18;
-        v6[v4] = v6[v4] | (1 << v5);
+    effect = CActorEffectManage::AddEffect(kind);
+    index = FindActorIndex(this, effect);
+    if (index >= 0) {
+        updateBits = mUnk_14;
+        word = index / 0x20;
+        bit = index % 0x20;
+        updateBits[word] = updateBits[word] | (1 << bit);
+        drawBits = mUnk_18;
+        drawBits[word] = drawBits[word] | (1 << bit);
     }
-    return v1;
+    return effect;
 }
 
-void CFieldActorEffectManage::func_ov002_020db248(CActorEffect *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 *v4;
+void CFieldActorEffectManage::func_ov002_020db248(CActorEffect *effect, s32 enable) {
+    s32 index;
+    s32 bit;
+    s32 word;
+    s32 *bits;
 
-    v1 = FindActorIndex(this, a1);
-    if (v1 < 0) {
+    index = FindActorIndex(this, effect);
+    if (index < 0) {
         return;
     }
-    v3 = v1 / 0x20;
-    v2 = v1 % 0x20;
-    v4 = mUnk_14;
-    if (a2 != 0) {
-        v4[v3] = v4[v3] | (1 << v2);
+    word = index / 0x20;
+    bit = index % 0x20;
+    bits = mUnk_14;
+    if (enable != 0) {
+        bits[word] = bits[word] | (1 << bit);
         return;
     }
-    v4[v3] = v4[v3] & ~(1 << v2);
+    bits[word] = bits[word] & ~(1 << bit);
 }
 
-void CFieldActorEffectManage::func_ov002_020db2ac(CActorEffect *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 *v4;
+void CFieldActorEffectManage::func_ov002_020db2ac(CActorEffect *effect, s32 enable) {
+    s32 index;
+    s32 bit;
+    s32 word;
+    s32 *bits;
 
-    v1 = FindActorIndex(this, a1);
-    if (v1 < 0) {
+    index = FindActorIndex(this, effect);
+    if (index < 0) {
         return;
     }
-    v3 = v1 / 0x20;
-    v2 = v1 % 0x20;
-    v4 = mUnk_1c;
-    if (a2 != 0) {
-        v4[v3] = v4[v3] | (1 << v2);
+    word = index / 0x20;
+    bit = index % 0x20;
+    bits = mUnk_1c;
+    if (enable != 0) {
+        bits[word] = bits[word] | (1 << bit);
         return;
     }
-    v4[v3] = v4[v3] & ~(1 << v2);
+    bits[word] = bits[word] & ~(1 << bit);
 }
 
-void CFieldActorEffectManage::func_ov002_020db310(CActorEffect *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 *v4;
+void CFieldActorEffectManage::func_ov002_020db310(CActorEffect *effect, s32 enable) {
+    s32 index;
+    s32 bit;
+    s32 word;
+    s32 *bits;
 
-    v1 = FindActorIndex(this, a1);
-    if (v1 < 0) {
+    index = FindActorIndex(this, effect);
+    if (index < 0) {
         return;
     }
-    v3 = v1 / 0x20;
-    v2 = v1 % 0x20;
-    v4 = mUnk_18;
-    if (a2 != 0) {
-        v4[v3] = v4[v3] | (1 << v2);
+    word = index / 0x20;
+    bit = index % 0x20;
+    bits = mUnk_18;
+    if (enable != 0) {
+        bits[word] = bits[word] | (1 << bit);
         return;
     }
-    v4[v3] = v4[v3] & ~(1 << v2);
+    bits[word] = bits[word] & ~(1 << bit);
 }
 
-void CFieldActorEffectManage::func_ov002_020db374(CActorEffect *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 *v4;
+void CFieldActorEffectManage::func_ov002_020db374(CActorEffect *effect, s32 enable) {
+    s32 index;
+    s32 bit;
+    s32 word;
+    s32 *bits;
 
-    v1 = FindActorIndex(this, a1);
-    if (v1 < 0) {
+    index = FindActorIndex(this, effect);
+    if (index < 0) {
         return;
     }
-    v3 = v1 / 0x20;
-    v2 = v1 % 0x20;
-    v4 = mUnk_20;
-    if (a2 != 0) {
-        v4[v3] = v4[v3] | (1 << v2);
+    word = index / 0x20;
+    bit = index % 0x20;
+    bits = mUnk_20;
+    if (enable != 0) {
+        bits[word] = bits[word] | (1 << bit);
         return;
     }
-    v4[v3] = v4[v3] & ~(1 << v2);
+    bits[word] = bits[word] & ~(1 << bit);
 }

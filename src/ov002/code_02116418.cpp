@@ -825,7 +825,7 @@ void CReleaseScene::func_ov002_021180a8() {
 }
 
 CActor *func_ov002_021183fc(u32 a0) {
-    return data_ov002_02126138.GetActor(a0);
+    return gFieldEventActorManage.GetActor(a0);
 }
 
 CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
@@ -893,7 +893,7 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
                     }
                     break;
                 default:
-                    v = data_ov002_02126138.FindActor((u16) a0 | 0x40000000);
+                    v = gFieldEventActorManage.FindActor((u16) a0 | 0x40000000);
                     break;
             }
             break;

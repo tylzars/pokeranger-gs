@@ -100,7 +100,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 2;
             break;
         case 2: {
-            mActor = data_ov002_02126138.AddActor(NULL, 1);
+            mActor = gFieldEventActorManage.AddActor(NULL, 1);
 
             struct Vec2 *position = context->func_v11(-1)->GetPosition();
 
@@ -140,7 +140,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             if (gScreenFaders.IsFading(0) != 0) {
                 break;
             }
-            data_ov002_02126138.func_v5(mActor);
+            gFieldEventActorManage.func_v5(mActor);
             context->mUnk_1ea4.DeleteAllData();
             if (context->mUnk_1f2c < 0) {
                 context->mUnk_1f2c = SCENE_ID_SIGN;

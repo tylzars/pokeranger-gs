@@ -208,7 +208,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             mUnk_54 = mUnk_0c.mUnk_24;
-            mUnk_58 = data_ov002_02126138.AddActor(NULL, 1);
+            mUnk_58 = gFieldEventActorManage.AddActor(NULL, 1);
             struct Vec2 e = *a->func_v11(-1)->GetPosition();
             switch (mUnk_71) {
                 case 0:
@@ -253,7 +253,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             mUnk_5c = mUnk_0c.mUnk_24;
-            mUnk_60 = data_ov002_02126138.AddActor(NULL, 1);
+            mUnk_60 = gFieldEventActorManage.AddActor(NULL, 1);
             struct Vec2 e = *a->func_v11(-1)->GetPosition();
             s32 f = ((c->mCollisionRadius / 2) << 12) + 0x10000;
             if (mUnk_70 != 0) {
@@ -602,7 +602,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
 CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
 
 void CMultiPlayPartnerAddFieldPartyState::Leave(CFieldContext *a1) {
-    data_ov002_02126138.RemoveAllActors();
+    gFieldEventActorManage.RemoveAllActors();
     a1->mUnk_1ea4.DeleteAllData();
     if (mUnk_72 != 0) {
         gEnvEffectManage.FreeEffectTexture(0x7e);

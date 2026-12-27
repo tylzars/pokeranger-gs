@@ -131,7 +131,7 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_02101bac.h"
 
-CFieldEventActorManage data_ov002_02126138;
+CFieldEventActorManage gFieldEventActorManage;
 
 typedef s32 (*FN)(...);
 

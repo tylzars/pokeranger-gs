@@ -357,7 +357,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     if (mEventActorFileIds[i] != -1) {
                         struct ActorData *r = a1->mUnk_1ea4.FindOrLoadData(
                             mEventActorFileIds[i], mEventActorKindMasks[i], 5, 0, 0, 0, 0, 0, 0);
-                        CActor *s = data_ov002_02126138.AddActor(NULL, 1);
+                        CActor *s = gFieldEventActorManage.AddActor(NULL, 1);
                         s->SetPosition(&v);
                         s->SetData(r, NULL);
                         s->mUnk_08 = i | 0x40000000;
@@ -499,7 +499,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     return;
                 }
                 default: {
-                    CActor *s = data_ov002_02126138.AddActor(NULL, 1);
+                    CActor *s = gFieldEventActorManage.AddActor(NULL, 1);
                     s->SetPosition(&v);
                     s->SetData(r, NULL);
                     s->mUnk_08 = mLoadingRequest | 0x40000000;
@@ -589,7 +589,7 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
         mEventActorFileIds[i] = -1;
         mEventActorKindMasks[i] = 0;
     }
-    data_ov002_02126138.RemoveAllActors();
+    gFieldEventActorManage.RemoveAllActors();
     context->mUnk_1ea4.DeleteAllData();
     (context->func_v11(-1))->SetFacingMode(0, NULL);
     context->mUnk_1f44->func_ov002_02105cac();

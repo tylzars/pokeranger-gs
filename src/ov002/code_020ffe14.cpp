@@ -100,8 +100,8 @@ void CFieldPlayer::func_v2(s32 a1) {
             mUnk_5e0.func_v5(1, 1);
         }
     } else {
-        if (mUnk_5e0.mData != data_ov002_021260f0.mUnk_38) {
-            mUnk_5e0.SetData(data_ov002_021260f0.mUnk_38, 0);
+        if (mUnk_5e0.mData != gFieldStationedActorDataManage.mUnk_38) {
+            mUnk_5e0.SetData(gFieldStationedActorDataManage.mUnk_38, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     }
@@ -526,7 +526,7 @@ void CFieldPlayer::func_ov002_0210107c() {
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_7ba = 0;
-    v1 = data_ov002_021260f0.mUnk_38;
+    v1 = gFieldStationedActorDataManage.mUnk_38;
     if (v1 == 0) {
         return;
     }
@@ -565,7 +565,7 @@ void CFieldPlayer::func_ov002_021010e4() {
     mUnk_7c4 = v4;
     mUnk_7c8 = v4;
     mUnk_7ba = 4;
-    v5 = data_ov002_021260f0.mUnk_38;
+    v5 = gFieldStationedActorDataManage.mUnk_38;
     if (v5 == 0) {
         return;
     }

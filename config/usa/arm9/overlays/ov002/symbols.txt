@@ -144,14 +144,14 @@ _ZN13CFieldContext8func_v12Ei kind:function(arm,size=0x8) addr:0x020da7c0
 _ZN13CFieldContextD1Ev kind:function(arm,size=0x154) addr:0x020da7c8 weak
 _ZN14CFieldContextPD1Ev kind:function(arm,size=0x154) addr:0x020da91c weak
 _ZN14CFieldContextPD0Ev kind:function(arm,size=0x15c) addr:0x020daa70 weak
-_Z19func_ov002_020dabccPP25IFieldSystemEventListeneriPv kind:function(arm,size=0x20) addr:0x020dabcc
+_Z16ReportFieldEventPP25IFieldSystemEventListeneriPv kind:function(arm,size=0x20) addr:0x020dabcc
 _ZN17CFieldColorFilterC1Ev kind:function(arm,size=0x38) addr:0x020dabec
 _ZN17CFieldColorFilter19func_ov002_020dac24Ei kind:function(arm,size=0x7c) addr:0x020dac24
 _ZN17CFieldColorFilter19func_ov002_020daca0Ev kind:function(arm,size=0x24) addr:0x020daca0
 _ZN17CFieldColorFilter7func_v2EiP4Vec2 kind:function(arm,size=0x3c) addr:0x020dacc4
 _ZN17CFieldColorFilter7func_v3EP17IDrawableListener kind:function(arm,size=0x84) addr:0x020dad00
 _ZN17CFieldColorFilterD0Ev kind:function(arm,size=0x14) addr:0x020dad84 weak
-_ZN30CFieldStationedActorDataManage19func_ov002_020dad98Ei kind:function(arm,size=0xc8) addr:0x020dad98
+_ZN30CFieldStationedActorDataManage17LoadStationedDataEi kind:function(arm,size=0xc8) addr:0x020dad98
 _ZN30CFieldStationedActorDataManageD1Ev kind:function(arm,size=0x14) addr:0x020dae60
 _ZN30CFieldStationedActorDataManageD0Ev kind:function(arm,size=0x1c) addr:0x020dae74
 _ZN22CFieldEventActorManage7func_v8Ev kind:function(arm,size=0x1c) addr:0x020dae90
@@ -197,63 +197,63 @@ _ZN22CFieldTargetClearState5EnterEP13CFieldContext kind:function(arm,size=0x60) 
 _ZN22CFieldTargetClearState4ProcEP13CFieldContexti kind:function(arm,size=0x750) addr:0x020dbcd4
 _ZN22CFieldTargetClearState9DrawStateEv kind:function(arm,size=0x94) addr:0x020dc424
 _ZN22CFieldTargetClearState5LeaveEP13CFieldContext kind:function(arm,size=0x84) addr:0x020dc4b8
-_ZN22CFieldTargetClearState19func_ov002_020dc53cEv kind:function(arm,size=0x4c) addr:0x020dc53c
-_ZN22CFieldTargetClearState19func_ov002_020dc588Ev kind:function(arm,size=0x7c) addr:0x020dc588
-_ZN22CFieldTargetClearState19func_ov002_020dc604Ei kind:function(arm,size=0xd0) addr:0x020dc604
-_ZN22CFieldTargetClearState19func_ov002_020dc6d4EP13CFieldContext kind:function(arm,size=0x3cc) addr:0x020dc6d4
-_ZN22CFieldTargetClearState19func_ov002_020dcaa0EP13CFieldContext kind:function(arm,size=0x3b4) addr:0x020dcaa0
-_ZN22CFieldTargetClearState19func_ov002_020dce54Ei kind:function(arm,size=0x44) addr:0x020dce54
-_ZN22CFieldTargetClearState19func_ov002_020dce98Ev kind:function(arm,size=0x48) addr:0x020dce98
-_ZN22CFieldTargetClearState19func_ov002_020dcee0EP13CFieldContext kind:function(arm,size=0x1d8) addr:0x020dcee0
-_ZN22CFieldTargetClearState19func_ov002_020dd0b8EP13CFieldContext kind:function(arm,size=0x24) addr:0x020dd0b8
+_ZN22CFieldTargetClearState14ClearSelectionEv kind:function(arm,size=0x4c) addr:0x020dc53c
+_ZN22CFieldTargetClearState13ClearOutlinesEv kind:function(arm,size=0x7c) addr:0x020dc588
+_ZN22CFieldTargetClearState16StartTargetClearEi kind:function(arm,size=0xd0) addr:0x020dc604
+_ZN22CFieldTargetClearState17UpdateSingleClearEP13CFieldContext kind:function(arm,size=0x3cc) addr:0x020dc6d4
+_ZN22CFieldTargetClearState16UpdateGroupClearEP13CFieldContext kind:function(arm,size=0x3b4) addr:0x020dcaa0
+_ZN22CFieldTargetClearState13StartQuestionEi kind:function(arm,size=0x44) addr:0x020dce54
+_ZN22CFieldTargetClearState14UpdateQuestionEv kind:function(arm,size=0x48) addr:0x020dce98
+_ZN22CFieldTargetClearState15LoadEventActorsEP13CFieldContext kind:function(arm,size=0x1d8) addr:0x020dcee0
+_ZN22CFieldTargetClearState18ReleaseEventActorsEP13CFieldContext kind:function(arm,size=0x24) addr:0x020dd0b8
 _ZN22CFieldTargetClearState7func_v0EiPv kind:function(arm,size=0x2e0) addr:0x020dd0dc
-_ZN22CFieldTargetClearState19func_ov002_020dd3bcEv kind:function(arm,size=0x15c) addr:0x020dd3bc
-_ZN22CFieldTargetClearState19func_ov002_020dd518Ei kind:function(arm,size=0x5c) addr:0x020dd518
-_Z19func_ov002_020dd574v kind:function(arm,size=0x28) addr:0x020dd574
-_ZN22CFieldTargetClearState19func_ov002_020dd59cEP13CFieldContext kind:function(arm,size=0xac) addr:0x020dd59c
-_ZN22CFieldTargetClearState19func_ov002_020dd648Ei kind:function(arm,size=0x230) addr:0x020dd648
-_ZN22CFieldTargetClearState19func_ov002_020dd878Ev kind:function(arm,size=0x120) addr:0x020dd878
-_ZN22CFieldTargetClearState19func_ov002_020dd998Ev kind:function(arm,size=0xf4) addr:0x020dd998
-_ZN22CFieldTargetClearState19func_ov002_020dda8cEv kind:function(arm,size=0xe8) addr:0x020dda8c
-_ZN22CFieldTargetClearState19func_ov002_020ddb74Ev kind:function(arm,size=0xc) addr:0x020ddb74
-_ZN22CFieldTargetClearState19func_ov002_020ddb80Eiiii kind:function(arm,size=0x50) addr:0x020ddb80
-_ZN22CFieldTargetClearState19func_ov002_020ddbd0Eii kind:function(arm,size=0x19c) addr:0x020ddbd0
-_ZN22CFieldTargetClearState19func_ov002_020ddd6cEii kind:function(arm,size=0x1b4) addr:0x020ddd6c
-_ZN22CFieldTargetClearState19func_ov002_020ddf20Eiii kind:function(arm,size=0x1c) addr:0x020ddf20
-_ZN22CFieldTargetClearState19func_ov002_020ddf3cEi kind:function(arm,size=0x70) addr:0x020ddf3c
-_ZN22CFieldTargetClearState19func_ov002_020ddfacEv kind:function(arm,size=0x68) addr:0x020ddfac
-_ZN22CFieldTargetClearState19func_ov002_020de014Ev kind:function(arm,size=0x29c) addr:0x020de014
-_ZN22CFieldTargetClearState19func_ov002_020de2b0Eii kind:function(arm,size=0xc4) addr:0x020de2b0
-_ZN22CFieldTargetClearState19func_ov002_020de374Eii kind:function(arm,size=0x18) addr:0x020de374
-_ZN22CFieldTargetClearState19func_ov002_020de38cEii kind:function(arm,size=0x1c) addr:0x020de38c
-_ZN22CFieldTargetClearState19func_ov002_020de3a8Ev kind:function(arm,size=0x2c) addr:0x020de3a8
-_ZN22CFieldTargetClearState19func_ov002_020de3d4Ev kind:function(arm,size=0x14) addr:0x020de3d4
-_ZN22CFieldTargetClearState19func_ov002_020de3e8Ev kind:function(arm,size=0xb8) addr:0x020de3e8
-_Z19func_ov002_020de4a0PtS_ kind:function(arm,size=0x18) addr:0x020de4a0
-_ZN22CFieldTargetClearState19func_ov002_020de4b8Ev kind:function(arm,size=0x5c) addr:0x020de4b8
-_ZN22CFieldTargetClearState19func_ov002_020de514EP13CFieldPokemon kind:function(arm,size=0x14) addr:0x020de514
-_ZN22CFieldTargetClearState19func_ov002_020de528Ev kind:function(arm,size=0xd4) addr:0x020de528
-_ZN22CFieldTargetClearState19func_ov002_020de5fcEv kind:function(arm,size=0xa8) addr:0x020de5fc
-_ZN22CFieldTargetClearState19func_ov002_020de6a4Ev kind:function(arm,size=0x78) addr:0x020de6a4
-_ZN22CFieldTargetClearState19func_ov002_020de71cEv kind:function(arm,size=0xd4) addr:0x020de71c
-_ZN22CFieldTargetClearState19func_ov002_020de7f0Ev kind:function(arm,size=0x1ac) addr:0x020de7f0
-_ZN22CFieldTargetClearState19func_ov002_020de99cEP6CActor kind:function(arm,size=0x4c) addr:0x020de99c
-_ZN22CFieldTargetClearState19func_ov002_020de9e8Ev kind:function(arm,size=0x1c) addr:0x020de9e8
-_ZN22CFieldTargetClearState19func_ov002_020dea04Ev kind:function(arm,size=0x68) addr:0x020dea04
-_ZN22CFieldTargetClearState19func_ov002_020dea6cEP6CActor kind:function(arm,size=0x44) addr:0x020dea6c
-_ZN22CFieldTargetClearState19func_ov002_020deab0Eii kind:function(arm,size=0xb8) addr:0x020deab0
-_ZN22CFieldTargetClearState19func_ov002_020deb68Ev kind:function(arm,size=0x178) addr:0x020deb68
-_ZN22CFieldTargetClearState19func_ov002_020dece0Ei kind:function(arm,size=0xa8) addr:0x020dece0
-_ZN22CFieldTargetClearState19func_ov002_020ded88Ev kind:function(arm,size=0x4c) addr:0x020ded88
-_ZN22CFieldTargetClearState19func_ov002_020dedd4EP13CFieldContext kind:function(arm,size=0x20) addr:0x020dedd4
-_ZN22CFieldTargetClearState19func_ov002_020dedf4Ev kind:function(arm,size=0x1e0) addr:0x020dedf4
-_ZN22CFieldTargetClearState19func_ov002_020defd4EP13CFieldContext kind:function(arm,size=0x110) addr:0x020defd4
-_ZN22CFieldTargetClearState19func_ov002_020df0e4EP18Unkov002_020dbab8A kind:function(arm,size=0x228) addr:0x020df0e4
-_ZN22CFieldTargetClearState19func_ov002_020df30cEi4Vec2i kind:function(arm,size=0xa0) addr:0x020df30c
-_ZN22CFieldTargetClearState19func_ov002_020df3acEv kind:function(arm,size=0x74) addr:0x020df3ac
-_ZN22CFieldTargetClearState19func_ov002_020df420Ev kind:function(arm,size=0x30) addr:0x020df420
-_ZN22CFieldTargetClearState19func_ov002_020df450EiP4Vec2 kind:function(arm,size=0x1e4) addr:0x020df450
-_ZN22CFieldTargetClearState19func_ov002_020df634Ei kind:function(arm,size=0x4c) addr:0x020df634
+_ZN22CFieldTargetClearState17UpdateClearScriptEv kind:function(arm,size=0x15c) addr:0x020dd3bc
+_ZN22CFieldTargetClearState15LoadClearScriptEi kind:function(arm,size=0x5c) addr:0x020dd518
+_Z17IsFileLoadPendingv kind:function(arm,size=0x28) addr:0x020dd574
+_ZN22CFieldTargetClearState21RemoveGatheredPokemonEP13CFieldContext kind:function(arm,size=0xac) addr:0x020dd59c
+_ZN22CFieldTargetClearState14StartClearFadeEi kind:function(arm,size=0x230) addr:0x020dd648
+_ZN22CFieldTargetClearState9ResetWorkEv kind:function(arm,size=0x120) addr:0x020dd878
+_ZN22CFieldTargetClearState18UpdatePokemonMovesEv kind:function(arm,size=0xf4) addr:0x020dd998
+_ZN22CFieldTargetClearState20UpdatePendingFacingsEv kind:function(arm,size=0xe8) addr:0x020dda8c
+_ZN22CFieldTargetClearState13DisableShadowEv kind:function(arm,size=0xc) addr:0x020ddb74
+_ZN22CFieldTargetClearState10SetSpotPosEiiii kind:function(arm,size=0x50) addr:0x020ddb80
+_ZN22CFieldTargetClearState16StartPokemonMoveEii kind:function(arm,size=0x19c) addr:0x020ddbd0
+_ZN22CFieldTargetClearState14SetPokemonAnimEii kind:function(arm,size=0x1b4) addr:0x020ddd6c
+_ZN22CFieldTargetClearState17SetSkillTargetPosEiii kind:function(arm,size=0x1c) addr:0x020ddf20
+_ZN22CFieldTargetClearState17UpdateSkillSettleEi kind:function(arm,size=0x70) addr:0x020ddf3c
+_ZN22CFieldTargetClearState13AreSkillsDoneEv kind:function(arm,size=0x68) addr:0x020ddfac
+_ZN22CFieldTargetClearState17UpdateSkillStatesEv kind:function(arm,size=0x29c) addr:0x020de014
+_ZN22CFieldTargetClearState16SetPokemonFacingEii kind:function(arm,size=0xc4) addr:0x020de2b0
+_ZN22CFieldTargetClearState13SetSpotFacingEii kind:function(arm,size=0x18) addr:0x020de374
+_ZN22CFieldTargetClearState20RequestPokemonFacingEii kind:function(arm,size=0x1c) addr:0x020de38c
+_ZN22CFieldTargetClearState19GetTargetNameNumberEv kind:function(arm,size=0x2c) addr:0x020de3a8
+_ZN22CFieldTargetClearState17GetTargetObjectIdEv kind:function(arm,size=0x14) addr:0x020de3d4
+_ZN22CFieldTargetClearState19QueuePokemonStreamsEv kind:function(arm,size=0xb8) addr:0x020de3e8
+_Z21CompareBrowserNumbersPtS_ kind:function(arm,size=0x18) addr:0x020de4a0
+_ZN22CFieldTargetClearState14PlayNextStreamEv kind:function(arm,size=0x5c) addr:0x020de4b8
+_ZN22CFieldTargetClearState16GetBrowserNumberEP13CFieldPokemon kind:function(arm,size=0x14) addr:0x020de514
+_ZN22CFieldTargetClearState16CreateLineActorsEv kind:function(arm,size=0xd4) addr:0x020de528
+_ZN22CFieldTargetClearState9InitSpotsEv kind:function(arm,size=0xa8) addr:0x020de5fc
+_ZN22CFieldTargetClearState10InitSkillsEv kind:function(arm,size=0x78) addr:0x020de6a4
+_ZN22CFieldTargetClearState17FinishTargetClearEv kind:function(arm,size=0xd4) addr:0x020de71c
+_ZN22CFieldTargetClearState12UpdateSkillsEv kind:function(arm,size=0x1ac) addr:0x020de7f0
+_ZN22CFieldTargetClearState13GetPartyIndexEP6CActor kind:function(arm,size=0x4c) addr:0x020de99c
+_ZN22CFieldTargetClearState18IsSelectionAllowedEv kind:function(arm,size=0x1c) addr:0x020de9e8
+_ZN22CFieldTargetClearState10CancelLineEv kind:function(arm,size=0x68) addr:0x020dea04
+_ZN22CFieldTargetClearState17IsPokemonGatheredEP6CActor kind:function(arm,size=0x44) addr:0x020dea6c
+_ZN22CFieldTargetClearState16StartPokemonExitEii kind:function(arm,size=0xb8) addr:0x020deab0
+_ZN22CFieldTargetClearState17UpdatePokemonExitEv kind:function(arm,size=0x178) addr:0x020deb68
+_ZN22CFieldTargetClearState21SetOtherActorsEnabledEi kind:function(arm,size=0xa8) addr:0x020dece0
+_ZN22CFieldTargetClearState18AreAllExitsStartedEv kind:function(arm,size=0x4c) addr:0x020ded88
+_ZN22CFieldTargetClearState17UpdateExitViewPosEP13CFieldContext kind:function(arm,size=0x20) addr:0x020dedd4
+_ZN22CFieldTargetClearState17SpawnPointEffectsEv kind:function(arm,size=0x1e0) addr:0x020dedf4
+_ZN22CFieldTargetClearState19UpdateTargetEffectsEP13CFieldContext kind:function(arm,size=0x110) addr:0x020defd4
+_ZN22CFieldTargetClearState11UpdateShakeEP11TargetShake kind:function(arm,size=0x228) addr:0x020df0e4
+_ZN22CFieldTargetClearState16SpawnClearEffectEi4Vec2i kind:function(arm,size=0xa0) addr:0x020df30c
+_ZN22CFieldTargetClearState14GetPokemonSideEv kind:function(arm,size=0x74) addr:0x020df3ac
+_ZN22CFieldTargetClearState13GetSideOffsetEv kind:function(arm,size=0x30) addr:0x020df420
+_ZN22CFieldTargetClearState15AddSkillArrivalEiP4Vec2 kind:function(arm,size=0x1e4) addr:0x020df450
+_ZN22CFieldTargetClearState15GetRandomOffsetEi kind:function(arm,size=0x4c) addr:0x020df634
 _ZN22CFieldTargetClearStateD0Ev kind:function(arm,size=0x5c) addr:0x020df680 weak
 _ZN22CFieldTargetClearStateD1Ev kind:function(arm,size=0x54) addr:0x020df6dc weak
 _ZThn4_N22CFieldTargetClearState7func_v0EiPv kind:function(arm,size=0x10) addr:0x020df730 weak
@@ -2047,11 +2047,11 @@ _Z19func_ov002_0211f994Pi kind:function(arm,size=0x4c) addr:0x0211f994
 @7010 kind:data(any) addr:0x0211f9e0 local
 data_ov002_0211f9f0 kind:data(any) addr:0x0211f9f0
 @8357 kind:data(any) addr:0x0211fa00 local
-data_ov002_0211fa30 kind:data(any) addr:0x0211fa30 local
-data_ov002_0211fa38 kind:data(any) addr:0x0211fa38
-data_ov002_0211fa40 kind:data(any) addr:0x0211fa40
-data_ov002_0211fa48 kind:data(any) addr:0x0211fa48
-data_ov002_0211fa60 kind:data(any) addr:0x0211fa60
+gStationedFileCounts kind:data(any) addr:0x0211fa30 local
+gClearSkillStepFrameCounts kind:data(any) addr:0x0211fa38
+gClearSkillStepAnims kind:data(any) addr:0x0211fa40
+gFieldMoveKindEffects kind:data(any) addr:0x0211fa48
+gFieldMoveKindTextures kind:data(any) addr:0x0211fa60
 data_ov002_0211fa88 kind:data(any) addr:0x0211fa88
 data_ov002_0211faa4 kind:data(any) addr:0x0211faa4
 data_ov002_0211fadc kind:data(byte[6]) addr:0x0211fadc
@@ -2203,9 +2203,9 @@ _ZTV14CFieldContextP kind:data(any) addr:0x02120aa8
 _ZTI17CFieldColorFilter kind:data(any) addr:0x02120b4c weak
 _ZTS17CFieldColorFilter kind:data(any) addr:0x02120b58 weak
 _ZTV17CFieldColorFilter kind:data(any) addr:0x02120b6c
-data_ov002_02120b84 kind:data(any) addr:0x02120b84
-data_ov002_02120b8c kind:data(any) addr:0x02120b8c
-data_ov002_02120bdc kind:data(any) addr:0x02120bdc
+gStationedFileTables kind:data(any) addr:0x02120b84
+gCommuStationedFiles kind:data(any) addr:0x02120b8c
+gFieldStationedFiles kind:data(any) addr:0x02120bdc
 _ZTI30CFieldStationedActorDataManage kind:data(any) addr:0x02120c44 weak
 _ZTV30CFieldStationedActorDataManage kind:data(any) addr:0x02120c50
 _ZTS30CFieldStationedActorDataManage kind:data(byte[33]) addr:0x02120c60 weak
@@ -2235,14 +2235,14 @@ _ZTV11CFieldState kind:data(any) addr:0x02120e44 weak
 _ZTV17CFieldNormalState kind:data(any) addr:0x02120e64
 _ZTV21CFieldNormalStateBase kind:data(any) addr:0x02120e84
 @5757 kind:data(byte[14]) addr:0x02120ea4 local
-data_ov002_02120eb4 kind:data(byte[5]) addr:0x02120eb4
+gInitFuncName kind:data(byte[5]) addr:0x02120eb4
 _ZTI25IFieldSystemEventListener kind:data(any) addr:0x02120ebc weak
-data_ov002_02120ec4 kind:data(byte[10]) addr:0x02120ec4
-data_ov002_02120ed0 kind:data(byte[10]) addr:0x02120ed0
-data_ov002_02120edc kind:data(byte[11]) addr:0x02120edc
+gAfterActFuncName kind:data(byte[10]) addr:0x02120ec4
+gTerminateFuncName kind:data(byte[10]) addr:0x02120ed0
+gBeforeActFuncName kind:data(byte[11]) addr:0x02120edc
 _ZTV25IFieldSystemEventListener kind:data(any) addr:0x02120ee8 weak
-data_ov002_02120ef4 kind:data(byte[13]) addr:0x02120ef4
-data_ov002_02120f04 kind:data(any) addr:0x02120f04
+gTargetClearFuncName kind:data(byte[13]) addr:0x02120ef4
+gTargetClearFuncNames kind:data(any) addr:0x02120f04
 _ZTS22CFieldTargetClearState kind:data(byte[25]) addr:0x02120f18 weak
 _ZTS25IFieldSystemEventListener kind:data(any) addr:0x02120f34 weak
 _ZTI22CFieldTargetClearState kind:data(any) addr:0x02120f50 weak
@@ -2622,13 +2622,13 @@ data_ov002_02125fdc kind:data(any) addr:0x02125fdc
 data_ov002_021260c0 kind:data(any) addr:0x021260c0
 data_ov002_021260e0 kind:bss(size=0x4) addr:0x021260e0
 @8319 kind:bss addr:0x021260e4 local
-data_ov002_021260f0 kind:bss(size=0x3c) addr:0x021260f0
+gFieldStationedActorDataManage kind:bss(size=0x3c) addr:0x021260f0
 @8289 kind:bss addr:0x0212612c local
-data_ov002_02126138 kind:bss(size=0x14) addr:0x02126138
+gFieldEventActorManage kind:bss(size=0x14) addr:0x02126138
 @5527 kind:bss addr:0x0212614c local
-data_ov002_02126158 kind:bss(size=0x88) addr:0x02126158
+gFieldNormalState kind:bss(size=0x88) addr:0x02126158
 @7088 kind:bss addr:0x021261e0 local
-data_ov002_021261ec kind:bss(size=0x28f4) addr:0x021261ec
+gFieldTargetClearState kind:bss(size=0x28f4) addr:0x021261ec
 gFieldToCaptureState kind:bss addr:0x02128ae0
 gFieldToCaptureStateP kind:bss(size=0x8) addr:0x02128ae8
 @7146 kind:bss addr:0x02128af0 local

@@ -133,32 +133,32 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_02101bac.h"
 
-void func_ov002_020dabcc(IFieldSystemEventListener **a0, s32 a1, void *a2) {
-    IFieldSystemEventListener *v1 = *a0;
+void ReportFieldEvent(IFieldSystemEventListener **listenerSlot, s32 event, void *source) {
+    IFieldSystemEventListener *listener = *listenerSlot;
 
-    if (!v1) {
+    if (!listener) {
         return;
     }
-    v1->func_v0(a1, a2);
+    listener->func_v0(event, source);
 }
 
 CFieldColorFilter::CFieldColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }
 
-void CFieldColorFilter::func_ov002_020dac24(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CFieldColorFilter::func_ov002_020dac24(s32 frames) {
+    s32 duration;
+    s32 startAlpha;
+    s32 elapsed;
 
-    v1 = mUnk_20;
-    if (v1 != 0) {
-        v2 = mUnk_18;
-        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
+    duration = mUnk_20;
+    if (duration != 0) {
+        startAlpha = mUnk_18;
+        mUnk_14 = startAlpha + mUnk_24 * (mUnk_1c - startAlpha) / duration;
     }
-    v3 = mUnk_24 + a1;
-    mUnk_24 = v3;
-    if (v3 >= mUnk_20) {
+    elapsed = mUnk_24 + frames;
+    mUnk_24 = elapsed;
+    if (elapsed >= mUnk_20) {
         mUnk_24 = 0;
         mUnk_20 = 0;
         mUnk_14 = mUnk_1c;
@@ -175,18 +175,18 @@ void CFieldColorFilter::func_ov002_020daca0() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CFieldColorFilter::func_v2(s32 a1, struct Vec2 *a2) {
+s32 CFieldColorFilter::func_v2(s32 depth, struct Vec2 *position) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
-    CFieldColorFilter *a0 = this;
+void CFieldColorFilter::func_v3(IDrawableListener *listener) {
+    CFieldColorFilter *filter = this;
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = (a0->mUnk_14 >> 0xc << 0x10) | 0xc0;
-    G3_Color(a0->mUnk_10);
+    reg_G3_POLYGON_ATTR = (filter->mUnk_14 >> 0xc << 0x10) | 0xc0;
+    G3_Color(filter->mUnk_10);
     G3_Begin(1);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0xc0);
@@ -194,8 +194,8 @@ void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
     G3_VtxXY(0x100, 0);
     G3_End();
     G3_RestoreMtx(0);
-    if (!param_1) {
+    if (!listener) {
         return;
     }
-    param_1->OnDrawDone();
+    listener->OnDrawDone();
 }

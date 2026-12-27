@@ -397,7 +397,7 @@ s32 CFieldTargetObject::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     struct PokeParam *v3;
 
     if (a1->mUnk_1f14 == 2 && mEnabled && mUnk_858 != 2 && (v1 = mUnk_920) != 0 &&
-        (v2 = data_ov002_021261ec.mUnk_7a8) != 0 && (v3 = v2->mUnk_838) != 0 &&
+        (v2 = gFieldTargetClearState.mSelectedPokemon) != 0 && (v3 = v2->mUnk_838) != 0 &&
         v3->mFieldMoveKind == v1->mFieldMoveKind && v3->mFieldMoveLevel >= v1->mFieldMoveLevel) {
         return 1;
     }
@@ -411,7 +411,7 @@ void CFieldTargetObject::func_v4(CFieldContext *a1, s32 a2, s32 a3) {
     if (v1 == 2 || v1 == 6) {
         return;
     }
-    func_ov002_020dabcc(&a1->mUnk_1df8, 1, this);
+    ReportFieldEvent(&a1->mUnk_1df8, 1, this);
 }
 
 void CFieldTargetObject::func_v5(CFieldContext *a1, s32 a2, s32 a3) {

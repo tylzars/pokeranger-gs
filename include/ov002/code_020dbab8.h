@@ -16,215 +16,255 @@ struct Unk02001fa4;
 struct Unk020a1e78;
 class CFieldTargetObject;
 class CPokemonSkill;
+// CFieldTargetClearState::mState
+#define TARGET_CLEAR_STATE_WAIT_LINE 0
+#define TARGET_CLEAR_STATE_WAIT_RELEASE 1
+#define TARGET_CLEAR_STATE_CONFIRM_DELAY 2
+#define TARGET_CLEAR_STATE_ASK_CLEAR 3
+#define TARGET_CLEAR_STATE_ANSWER_CLEAR 4
+#define TARGET_CLEAR_STATE_ASK_QUIT 5
+#define TARGET_CLEAR_STATE_ANSWER_QUIT 6
+#define TARGET_CLEAR_STATE_SINGLE_CLEAR 7
+#define TARGET_CLEAR_STATE_GROUP_CLEAR 8
+#define TARGET_CLEAR_STATE_NEXT_SELECT 11
+#define TARGET_CLEAR_STATE_CLEAR_CAPTURE 12
+#define TARGET_CLEAR_STATE_END 13
+// CFieldTargetClearState::mClearStep, one Pokemon
+#define TARGET_CLEAR_STEP_INIT 1
+#define TARGET_CLEAR_STEP_WAIT_FILE 2
+#define TARGET_CLEAR_STEP_LOAD_TEXTURES 3
+#define TARGET_CLEAR_STEP_WAIT_TEXTURES 4
+#define TARGET_CLEAR_STEP_LOAD_ACTORS 5
+#define TARGET_CLEAR_STEP_RUN_SCRIPT 6
+#define TARGET_CLEAR_STEP_DONE 8
+// the same for several Pokemon
+#define TARGET_CLEAR_STEP_GROUP_INIT 11
+#define TARGET_CLEAR_STEP_GROUP_WAIT_FILE 12
+#define TARGET_CLEAR_STEP_GROUP_LOAD_ACTORS 13
+#define TARGET_CLEAR_STEP_GROUP_LOAD_TEXTURES 14
+#define TARGET_CLEAR_STEP_GROUP_WAIT_TEXTURES 15
+#define TARGET_CLEAR_STEP_GROUP_RUN_SCRIPT 18
+#define TARGET_CLEAR_STEP_GROUP_DONE 20
+// TargetShake::mState
+#define TARGET_SHAKE_START 0
+#define TARGET_SHAKE_RUNNING 1
+#define TARGET_SHAKE_DONE 2
+// TargetShake::mDirection
+#define TARGET_SHAKE_AXIS_X 0
+#define TARGET_SHAKE_AXIS_Y 1
+#define TARGET_SHAKE_BOTH_AXES 2
+#define TARGET_SHAKE_ANTIDIAGONAL 4
 
-struct Unkov002_020dbab8A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ Vec2 mUnk_10;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+// one shake of the target object: a timed offset from its position
+struct TargetShake {
+    /* 00 */ s32 mState;
+    /* 04 */ s32 mAmplitude;
+    /* 08 */ s16 mTimer;
+    /* 0a */ s16 mFlipCount;
+    /* 0c */ s32 mDirection;
+    /* 10 */ Vec2 mBasePos;
+    /* 18 */ s32 mOffsetX;
+    /* 1c */ s32 mOffsetY;
 };
 
-struct Unkov002_020dbab8B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Vec2 mUnk_04;
+struct TargetPointEffect {
+    /* 00 */ s32 mEffectId;
+    /* 04 */ Vec2 mSideOffset;
     /* 0c */ u8 pad_0c[0x8];
 };
 
-struct Unkov002_020ddf3cB {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+struct TargetClearSkillState {
+    /* 00 */ u16 mStep;
+    /* 02 */ u16 mStepFrames;
+    /* 04 */ u16 mStepFrameCount;
+    /* 06 */ u16 mHoldTimer;
+    /* 08 */ u16 mArrivalTimer;
+    /* 0a */ u16 mRetargetFrames;
+    /* 0c */ u8 mArrivalCount;
+    /* 0d */ u8 mArrivalLimit;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mIsSkillRunning;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 pad_18[0x4];
 };
 
-struct Unkov002_020ddbd0W_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ Vec2 mUnk_10;
-    /* 18 */ Vec2 mUnk_18;
-    /* 20 */ Vec2 mUnk_20;
+struct TargetClearSpot {
+    /* 00 */ BOOL mIsFacingPending;
+    /* 04 */ u16 mFacingAngle;
+    /* 08 */ BOOL mHasSecondPos;
+    /* 0c */ BOOL mHasMovePos;
+    /* 10 */ Vec2 mMovePos;
+    /* 18 */ Vec2 mSecondMovePos;
+    /* 20 */ Vec2 mSkillTargetPos;
 };
 
-struct Unkov002_020de4b8Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04[0x28];
+struct TargetClearStreamQueue {
+    /* 00 */ u16 mCount;
+    /* 02 */ u16 mIndex;
+    /* 04 */ u16 mBrowserNumbers[0x28];
 };
 
-struct Unkov002_02126750 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ s8 mUnk_01;
+struct TargetHitScatter {
+    /* 00 */ u8 mAxes;
+    /* 01 */ s8 mRange;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
 };
 
-struct Unkov002_020defd4_3 {
-    /* 00 */ struct Unkov002_020dbab8B mUnk_00[4];
+struct TargetClearEffects {
+    /* 00 */ struct TargetPointEffect mPointEffects[4];
     /* 50 */ u8 mUnk_50;
     /* 51 */ u8 pad_51[0x1];
-    /* 52 */ u8 mUnk_52;
-    /* 53 */ u8 mUnk_53;
-    /* 54 */ struct Unkov002_020dbab8A mUnk_54[3];
-    /* b4 */ struct Unkov002_02126750 mUnk_b4;
+    /* 52 */ u8 mIsShaking;
+    /* 53 */ u8 mShakeRequest;
+    /* 54 */ struct TargetShake mShakes[3];
+    /* b4 */ struct TargetHitScatter mHitScatter;
     /* bc */ Vec2 mUnk_bc;
 };
 
-struct Unkov002_020ddbd0V_2 {
-    /* 000 */ s32 mUnk_00;
+struct TargetClearWork {
+    /* 000 */ BOOL mIsExiting;
     /* 004 */ u8 pad_04[0x4];
-    /* 008 */ u16 mUnk_08;
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ Vec2 mUnk_10;
-    /* 018 */ s32 mUnk_18[8];
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ u16 mUnk_3c;
-    /* 03e */ u16 mUnk_3e[9];
-    /* 050 */ struct Unkov002_020ddbd0W_2 mUnk_50[4];
-    /* 0f0 */ struct Unkov002_020ddf3cB mUnk_f0[4];
-    /* 160 */ struct Unkov002_020defd4_3 mUnk_160;
+    /* 008 */ u16 mExitIndex;
+    /* 00a */ u16 mExitTimer;
+    /* 00c */ s32 mSavedSortOffsetY;
+    /* 010 */ Vec2 mExitViewPos;
+    /* 018 */ BOOL mHasStartedExit[8];
+    /* 038 */ BOOL mIsFirstFacingPending;
+    /* 03c */ u16 mFirstFacingAngle;
+    /* 03e */ u16 mSpotFacingAngles[9];
+    /* 050 */ struct TargetClearSpot mSpots[4];
+    /* 0f0 */ struct TargetClearSkillState mSkillStates[4];
+    /* 160 */ struct TargetClearEffects mEffects;
 };
 
+// field state for clearing a target object with Pokemon skills
 class CFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
 public:
     CFieldTargetClearState();
     void func_ov002_020d3c7c(s32 a1);
-    void func_ov002_020dc53c();
-    void func_ov002_020dc588();
-    void func_ov002_020dc604(s32 a1);
-    s32 func_ov002_020dc6d4(CFieldContext *a1);
-    s32 func_ov002_020dcaa0(CFieldContext *a1);
-    void func_ov002_020dce54(s32 a1);
-    s32 func_ov002_020dce98();
-    s32 func_ov002_020dcee0(CFieldContext *a1);
-    void func_ov002_020dd0b8(CFieldContext *a1);
-    s32 func_ov002_020dd3bc();
-    void func_ov002_020dd518(s32 a1);
-    void func_ov002_020dd59c(CFieldContext *a1);
-    void func_ov002_020dd648(s32 a1);
-    void func_ov002_020dd878();
-    s32 func_ov002_020dd998();
-    void func_ov002_020dda8c();
-    void func_ov002_020ddb74();
-    void func_ov002_020ddb80(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov002_020ddbd0(s32 a1, s32 a2);
-    void func_ov002_020ddd6c(s32 a1, s32 a2);
-    void func_ov002_020ddf20(s32 a1, s32 a2, s32 a3);
-    s32 func_ov002_020ddf3c(s32 a1);
-    s32 func_ov002_020ddfac();
-    void func_ov002_020de014();
-    void func_ov002_020de2b0(s32 a1, s32 a2);
-    void func_ov002_020de374(s32 a1, s32 a2);
-    void func_ov002_020de38c(s32 a1, s32 a2);
-    s32 func_ov002_020de3a8();
-    s32 func_ov002_020de3d4();
-    void func_ov002_020de3e8();
-    s32 func_ov002_020de4b8();
-    s32 func_ov002_020de514(CFieldPokemon *a1);
-    void func_ov002_020de528();
-    void func_ov002_020de5fc();
-    void func_ov002_020de6a4();
-    void func_ov002_020de71c();
-    s32 func_ov002_020de99c(CActor *a1);
-    s32 func_ov002_020de9e8();
-    void func_ov002_020dea04();
-    s32 func_ov002_020dea6c(CActor *a1);
-    void func_ov002_020deab0(s32 a1, s32 a2);
-    s32 func_ov002_020deb68();
-    void func_ov002_020dece0(s32 a1);
-    s32 func_ov002_020ded88();
-    void func_ov002_020dedd4(CFieldContext *a1);
-    void func_ov002_020dedf4();
-    void func_ov002_020defd4(CFieldContext *a1);
-    s32 func_ov002_020df0e4(struct Unkov002_020dbab8A *a1);
-    s32 func_ov002_020df3ac();
-    struct Vec2 func_ov002_020df420();
-    s32 func_ov002_020df634(s32 a1);
+    void ClearSelection();
+    void ClearOutlines();
+    void StartTargetClear(s32 a1);
+    BOOL UpdateSingleClear(CFieldContext *a1);
+    BOOL UpdateGroupClear(CFieldContext *a1);
+    void StartQuestion(s32 a1);
+    s32 UpdateQuestion();
+    BOOL LoadEventActors(CFieldContext *a1);
+    void ReleaseEventActors(CFieldContext *a1);
+    BOOL UpdateClearScript();
+    void LoadClearScript(s32 a1);
+    void RemoveGatheredPokemon(CFieldContext *a1);
+    void StartClearFade(s32 a1);
+    void ResetWork();
+    BOOL UpdatePokemonMoves();
+    void UpdatePendingFacings();
+    void DisableShadow();
+    void SetSpotPos(s32 a1, s32 a2, s32 a3, s32 a4);
+    void StartPokemonMove(s32 a1, s32 a2);
+    void SetPokemonAnim(s32 a1, s32 a2);
+    void SetSkillTargetPos(s32 a1, s32 a2, s32 a3);
+    BOOL UpdateSkillSettle(s32 a1);
+    BOOL AreSkillsDone();
+    void UpdateSkillStates();
+    void SetPokemonFacing(s32 a1, s32 a2);
+    void SetSpotFacing(s32 a1, s32 a2);
+    void RequestPokemonFacing(s32 a1, s32 a2);
+    s32 GetTargetNameNumber();
+    s32 GetTargetObjectId();
+    void QueuePokemonStreams();
+    BOOL PlayNextStream();
+    s32 GetBrowserNumber(CFieldPokemon *a1);
+    void CreateLineActors();
+    void InitSpots();
+    void InitSkills();
+    void FinishTargetClear();
+    s32 GetPartyIndex(CActor *a1);
+    BOOL IsSelectionAllowed();
+    void CancelLine();
+    BOOL IsPokemonGathered(CActor *a1);
+    void StartPokemonExit(s32 a1, s32 a2);
+    BOOL UpdatePokemonExit();
+    void SetOtherActorsEnabled(s32 a1);
+    BOOL AreAllExitsStarted();
+    void UpdateExitViewPos(CFieldContext *a1);
+    void SpawnPointEffects();
+    void UpdateTargetEffects(CFieldContext *a1);
+    BOOL UpdateShake(struct TargetShake *a1);
+    s32 GetPokemonSide();
+    struct Vec2 GetSideOffset();
+    s32 GetRandomOffset(s32 a1);
     virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
-    virtual void func_v0(s32 a1, void *a2);
-    void func_ov002_020de7f0();
-    void func_ov002_020df30c(s32 a1, struct Vec2 a2, s32 a3);
-    void func_ov002_020df450(s32 a1, struct Vec2 *a2);
+    virtual void func_v0(s32 event, void *source);
+    void UpdateSkills();
+    void SpawnClearEffect(s32 a1, struct Vec2 a2, s32 a3);
+    void AddSkillArrival(s32 a1, struct Vec2 *a2);
     virtual ~CFieldTargetClearState() {}
     void func_ov002_020dbcd4_inline(Vec2 *a) {
-        mUnk_7b0.mUnk_0c = a->mX;
-        mUnk_7b0.mUnk_10 = a->mY;
-        mUnk_7b0.mUnk_04 = a->mX;
-        mUnk_7b0.mUnk_08 = a->mY;
-        mUnk_7b0.mUnk_04 += 0x1000;
-        mUnk_7b0.mUnk_70.mStartX = a->mX;
-        mUnk_7b0.mUnk_70.mStartY = a->mY;
-        mUnk_7b0.mUnk_70.mEndX = a->mX;
-        mUnk_7b0.mUnk_70.mEndY = a->mY;
-        mUnk_7b0.mUnk_70.mUnk_0c = 1;
-        if (mUnk_7b0.mUnk_28 != 0) {
-            mUnk_7b0.mUnk_28->Enable();
-            mUnk_7b0.mUnk_28->SetPositionXY(a->mX, a->mY);
+        mLineHandle.mUnk_0c = a->mX;
+        mLineHandle.mUnk_10 = a->mY;
+        mLineHandle.mUnk_04 = a->mX;
+        mLineHandle.mUnk_08 = a->mY;
+        mLineHandle.mUnk_04 += 0x1000;
+        mLineHandle.mUnk_70.mStartX = a->mX;
+        mLineHandle.mUnk_70.mStartY = a->mY;
+        mLineHandle.mUnk_70.mEndX = a->mX;
+        mLineHandle.mUnk_70.mEndY = a->mY;
+        mLineHandle.mUnk_70.mUnk_0c = 1;
+        if (mLineHandle.mUnk_28 != 0) {
+            mLineHandle.mUnk_28->Enable();
+            mLineHandle.mUnk_28->SetPositionXY(a->mX, a->mY);
         }
         for (s32 i = 0; i < 17; i++) {
-            if (mUnk_7b0.mUnk_2c[i] != 0) {
-                mUnk_7b0.mUnk_2c[i]->Enable();
-                mUnk_7b0.mUnk_2c[i]->SetPositionXY(a->mX, a->mY);
+            if (mLineHandle.mUnk_2c[i] != 0) {
+                mLineHandle.mUnk_2c[i]->Enable();
+                mLineHandle.mUnk_2c[i]->SetPositionXY(a->mX, a->mY);
             }
         }
     }
 
-    /* 0008 */ struct UnkStruct_020f6224 mUnk_08;
-    /* 004c */ s32 mUnk_4c;
-    /* 0050 */ s32 mUnk_50;
-    /* 0054 */ s32 mUnk_54;
-    /* 0058 */ s32 mUnk_58;
-    /* 005c */ s32 mUnk_5c;
+    /* 0008 */ struct UnkStruct_020f6224 mActorDataLoader;
+    /* 004c */ s32 mState;
+    /* 0050 */ s32 mConfirmDelayTimer;
+    /* 0054 */ BOOL mNeedsSeveralPokemon;
+    /* 0058 */ BOOL mIsOthersSwitchPending;
+    /* 005c */ BOOL mIsPokemonTouched;
     /* 0060 */ s32 mUnk_60;
-    /* 0064 */ s32 mUnk_64;
-    /* 0068 */ s32 mUnk_68;
-    /* 006c */ s32 mUnk_6c;
+    /* 0064 */ BOOL mUsesGroupEffectFade;
+    /* 0068 */ BOOL mUsesSingleScreenFade;
+    /* 006c */ BOOL mUsesShadow;
     /* 0070 */ u8 pad_70[0x4];
-    /* 0074 */ s32 mUnk_74;
-    /* 0078 */ CFieldPokemon *mUnk_78[8];
-    /* 0098 */ s32 mUnk_98[128];
-    /* 0298 */ s32 mUnk_298;
-    /* 029c */ CFieldPokemon *mUnk_29c[8];
-    /* 02bc */ s32 mUnk_2bc;
-    /* 02c0 */ s32 mUnk_2c0;
-    /* 02c4 */ s32 mUnk_2c4;
-    /* 02c8 */ s32 mUnk_2c8;
-    /* 02cc */ s32 mUnk_2cc;
-    /* 02d0 */ s32 mUnk_2d0;
-    /* 02d4 */ s32 mUnk_2d4;
-    /* 02d8 */ s32 mUnk_2d8;
-    /* 02dc */ s32 mUnk_2dc;
-    /* 02e0 */ s32 mUnk_2e0;
-    /* 02e4 */ CScriptData mUnk_2e4;
-    /* 02fc */ struct Unkov002_020de4b8Z mUnk_2fc;
-    /* 0350 */ struct Unkov002_020ddbd0V_2 mUnk_350;
-    /* 0574 */ s32 mUnk_574;
-    /* 0578 */ s32 mUnk_578;
-    /* 057c */ s32 mUnk_57c;
-    /* 0580 */ s32 mUnk_580;
-    /* 0584 */ class ScriptRunner mUnk_584;
-    /* 05a8 */ u8 mUnk_5a8[0x200];
-    /* 07a8 */ CFieldPokemon *mUnk_7a8;
-    /* 07ac */ CFieldTargetObject *mUnk_7ac;
-    /* 07b0 */ CFieldTargetLineHandle mUnk_7b0;
-    /* 085c */ CCapturePokemonSkill mUnk_85c[8];
-    /* 28bc */ CActorDataManage mUnk_28bc;
+    /* 0074 */ s32 mPokemonCount;
+    /* 0078 */ CFieldPokemon *mPokemon[8];
+    /* 0098 */ s32 mSkillIds[128];
+    /* 0298 */ s32 mEventActorCount;
+    /* 029c */ CFieldPokemon *mEventActors[8];
+    /* 02bc */ s32 mNoDragFrames;
+    /* 02c0 */ s32 mFadeLevel;
+    /* 02c4 */ s32 mClearStep;
+    /* 02c8 */ s32 mSavedIsAsync;
+    /* 02cc */ s32 mFadeSortOffsetY;
+    /* 02d0 */ s32 mScriptFuncIndex;
+    /* 02d4 */ s32 mScriptNumber;
+    /* 02d8 */ s32 mTextureRowIndex;
+    /* 02dc */ BOOL mIsFadedOut;
+    /* 02e0 */ BOOL mIsActorDataLoading;
+    /* 02e4 */ CScriptData mScriptData;
+    /* 02fc */ struct TargetClearStreamQueue mStreamQueue;
+    /* 0350 */ struct TargetClearWork mWork;
+    /* 0574 */ BOOL mIsPokemonInfoRequested;
+    /* 0578 */ BOOL mIsTargetInfoRequested;
+    /* 057c */ BOOL mIsTargetInfoShown;
+    /* 0580 */ BOOL mIsPartyButtonPending;
+    /* 0584 */ class ScriptRunner mScriptRunner;
+    /* 05a8 */ u8 mScriptStack[0x200];
+    /* 07a8 */ CFieldPokemon *mSelectedPokemon;
+    /* 07ac */ CFieldTargetObject *mTargetObject;
+    /* 07b0 */ CFieldTargetLineHandle mLineHandle;
+    /* 085c */ CCapturePokemonSkill mSkills[8];
+    /* 28bc */ CActorDataManage mSkillActorDataManage;
 };

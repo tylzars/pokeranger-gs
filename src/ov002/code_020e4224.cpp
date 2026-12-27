@@ -140,7 +140,7 @@ void CFieldTeleportState::Leave(CFieldContext *a1) {
         a1->mUnk_1e34.DeleteData(v3);
     }
     mUnk_58 = 0;
-    data_ov002_02126138.RemoveAllActors();
+    gFieldEventActorManage.RemoveAllActors();
     a1->mUnk_1ea4.DeleteAllData();
     if (mUnk_6c != 0) {
         gEnvEffectManage.FreeEffectTexture(0x7e);
@@ -240,7 +240,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 4;
             break;
         case 4:
-            mUnk_54 = data_ov002_02126138.AddActor(NULL, 1);
+            mUnk_54 = gFieldEventActorManage.AddActor(NULL, 1);
             mUnk_54->SetPosition(a->func_v11(-1)->GetPosition());
             mUnk_54->mHeightMotion.mBaseHeight = mUnk_58->mHeightMotion.mBaseHeight + mUnk_58->mHeightMotion.mOffset;
             mUnk_54->SetData(mUnk_50, 0);
@@ -366,11 +366,11 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
 
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(0, "FieldTeleportState.cpp", 0x1f3, __FUNCTION__);
-            data_ov002_02126138.RemoveAllActors();
+            gFieldEventActorManage.RemoveAllActors();
             a->mUnk_1ea4.DeleteAllData();
             a->func_v7(mUnk_5c, mUnk_60, 0);
             mUnk_50 = a->mUnk_1ea4.FindOrLoadData(mUnk_58->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0);
-            mUnk_54 = data_ov002_02126138.AddActor(NULL, 1);
+            mUnk_54 = gFieldEventActorManage.AddActor(NULL, 1);
             mUnk_54->mHeightMotion.mBaseHeight = mUnk_58->mHeightMotion.mBaseHeight + mUnk_58->mHeightMotion.mOffset;
             mUnk_54->SetData(mUnk_50, 0);
             mUnk_54->func_v5(0x10, 0);
