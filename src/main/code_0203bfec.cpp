@@ -62,8 +62,8 @@ void CEnvEffectRoar::Setup(void *a1) {
 
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
-    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    SetTexture(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     for (v1 = 0; v1 < 4; v1++) {
         v2 = p1->mUnk_2c[v1];
@@ -189,9 +189,9 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
                 mMaterials[0].mAlpha = v1->mUnk_44.mAlpha;
                 mMaterials[0].mPolygonId = v1->mUnk_08;
-                func_020292c4(&mMaterials[0]);
+                BuildMaterial(&mMaterials[0]);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-                func_02029424(&mQuads[0], 0);
+                BuildQuad(&mQuads[0], 0);
                 G3_Translate(v1->mUnk_0c, v1->mUnk_10, 0);
                 {
                     s32 p0 = mUnk_254[0];
@@ -211,9 +211,9 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
                 mMaterials[1].mAlpha = v1->mUnk_44.mAlpha;
                 mMaterials[1].mPolygonId = v1->mUnk_08;
-                func_020292c4(&mMaterials[1]);
+                BuildMaterial(&mMaterials[1]);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-                func_02029424(&mQuads[1], 1);
+                BuildQuad(&mQuads[1], 1);
                 v1->mUnk_2c += v1->mUnk_24;
                 v1->mUnk_30 += v1->mUnk_28;
                 G3_Translate(v1->mUnk_0c + (v1->mUnk_2c >> 0xc), v1->mUnk_10 + (v1->mUnk_30 >> 0xc), 0);

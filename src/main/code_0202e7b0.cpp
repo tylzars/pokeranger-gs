@@ -39,14 +39,14 @@ typedef s32 (*FN)(...);
 const struct Unk0209bf7c data_0209bff8[2] = {{1, 0, 0, 0x80, 0x1000}, {2, 0, 0x1000, -0x40, 0}};
 
 CEnvEffectStormEdge::CEnvEffectStormEdge() {
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
 
 void CEnvEffectStormEdge::Reset() {
     CEnvEffectBase::Reset();
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
@@ -61,7 +61,7 @@ void CEnvEffectStormEdge::Setup(void *p) {
     mTexture = v1;
     mTexturePalette = (a1->mTexturePalette);
     mUnk_ec = MATH_Rand16_i(&gRandContext, 0x20) << 11;
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 8 << v1->mWidthCode;
     mTextureHeight = 8 << v1->mHeightCode;
     v3 = a1->mUnk_0c;
@@ -151,7 +151,7 @@ void CEnvEffectStormEdge::func_0202ea08() {
 
 void CEnvEffectStormEdge::Release() {
     CEnvEffectBase::Release();
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
@@ -190,7 +190,7 @@ void CEnvEffectStormEdge::Update(u32 a1) {
     if (v5 < 0) {
         mUnk_104 = 0x1e;
     }
-    mUnk_70 = mUnk_70 + 1;
+    mCounter = mCounter + 1;
 }
 
 typedef s32 (*FN)(...);

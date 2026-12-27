@@ -235,8 +235,8 @@ struct EnvEffectQuad {
     /* 0a */ s16 mTexS;
     /* 0c */ s16 mWidth;
     /* 0e */ s16 mHeight;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 10 */ u16 mTextureWidth;
+    /* 12 */ u16 mTextureHeight;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
@@ -269,13 +269,20 @@ struct AlphaRamp {
 };
 
 struct Unk0202ed8c;
+// SetRectAndPivot pivotMode: the pivot height
+#define ENV_PIVOT_CENTER 0
+#define ENV_PIVOT_BOTTOM 1
+#define ENV_PIVOT_TOP 2
+// EnvEffectQuad.mFlipFlags
+#define ENV_QUAD_FLIP_S 2
+#define ENV_QUAD_FLIP_T 4
 class CEnvEffectBase : public CDrawable {
 public:
-    void func_02029290(s32 a1);
-    void func_02029298(struct EnvEffectMaterial *a1);
-    void func_02029424(struct EnvEffectQuad *a1, s32 a2);
-    void func_02029624(CTexture *a1, struct TexturePalette *a2);
-    void func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
+    void SetFollowsCamera(s32 a1);
+    void InitMaterial(struct EnvEffectMaterial *a1);
+    void BuildQuad(struct EnvEffectQuad *a1, s32 a2);
+    void SetTexture(CTexture *a1, struct TexturePalette *a2);
+    void SetRectAndPivot(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
@@ -303,8 +310,8 @@ public:
     virtual void FadeOut(s32 a1);
     virtual s32 SetLensFlareKind(s32 a1, s32 a2);
     virtual void SetColor(s32 a1, s32 a2, s32 a3);
-    void func_020292c4(struct EnvEffectMaterial *a1);
-    void func_020293ec(struct EnvEffectQuad *a1, s32 a2);
+    void BuildMaterial(struct EnvEffectMaterial *a1);
+    void InitQuad(struct EnvEffectQuad *a1, s32 a2);
     s32 func_0202e4d0(struct Unk0203068c *a1);
     s32 func_0202e6f0(struct Unk0202ed8c *a1, s32 a2);
 
@@ -321,7 +328,7 @@ public:
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mDepthCount;
     /* 5c */ u8 pad_5c[0x14];
-    /* 70 */ s32 mUnk_70;
+    /* 70 */ s32 mCounter;
     /* 74 */ s32 mTimer;
     /* 78 */ s32 mInstanceIndex;
     /* 7c */ s32 mEffectId;
@@ -344,13 +351,13 @@ class EnvEffectCache {
 public:
     EnvEffectCache();
     ~EnvEffectCache();
-    CTexture *func_02029a00(s32 a1);
-    struct TexturePalette *func_02029a30(s32 a1);
-    struct EnvEffectModelFile *func_02029a60(s32 a1);
-    void func_02029808(s32 a1, s32 a2);
-    void func_02029958();
-    void func_02029964();
-    void *func_02029a94(s32 a1);
+    CTexture *GetTexture(s32 a1);
+    struct TexturePalette *GetPalette(s32 a1);
+    struct EnvEffectModelFile *GetFileData(s32 a1);
+    void Setup(s32 a1, s32 a2);
+    void ReleaseAllWrapper();
+    void ReleaseAll();
+    void *GetActorData(s32 a1);
     s32 func_0202a34c(s32 a1, s32 a2);
     void func_0202a2e0(s32 a1);
     s32 func_02029ac4(s32 a1);

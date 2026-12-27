@@ -88,20 +88,20 @@
 CEnvEffectBase::CEnvEffectBase() {
     s32 i;
     mQuadListIndex = 0;
-    mIsDone = 0;
-    mVisible = 0;
-    mFollowsCamera = 0;
+    mIsDone = FALSE;
+    mVisible = FALSE;
+    mFollowsCamera = FALSE;
     for (i = 0; i < 5; i++) {
-        mQuadLists[i] = 0;
+        mQuadLists[i] = NULL;
         mQuadListSizes[i] = 0;
     }
-    mMaterialList = 0;
+    mMaterialList = NULL;
     mMaterialListSize = 0;
     mUnk_54 = 1;
     mDepthCount = 1;
     mEffectId = 0x109;
     mMaxAlpha = mAlpha = 0x1f;
-    mCornerOffsets = 0;
+    mCornerOffsets = NULL;
 }
 
 CEnvEffectBase::~CEnvEffectBase() {
@@ -115,175 +115,178 @@ void CEnvEffectBase::Reset() {
 }
 
 void CEnvEffectBase::Release() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 unused;
+    s32 i;
+    s32 unused2;
 
-    if (mMaterialList != 0) {
+    if (mMaterialList != NULL) {
         FreeMemory(mMaterialList);
-        mMaterialList = 0;
+        mMaterialList = NULL;
     }
-    v2 = 0;
-    mMaterialListSize = v2;
-    mQuadListIndex = v2;
-    mVisible = v2;
+    i = 0;
+    mMaterialListSize = i;
+    mQuadListIndex = i;
+    mVisible = i;
     do {
-        if (mQuadLists[v2] != 0) {
-            FreeMemory(mQuadLists[v2]);
-            mQuadLists[v2] = 0;
+        if (mQuadLists[i] != NULL) {
+            FreeMemory(mQuadLists[i]);
+            mQuadLists[i] = NULL;
         }
-        mQuadListSizes[v2] = 0;
-        v2++;
-    } while (v2 < 5);
+        mQuadListSizes[i] = 0;
+        i++;
+    } while (i < 5);
 }
 
-s32 CEnvEffectBase::func_v2(s32 a1, struct Unk020031ac *p2) {
-    struct Unk02023f64 *a2 = (struct Unk02023f64 *) p2;
-    struct Unk02023f64 v __attribute__((aligned(4)));
+// Sets the draw matrix at this depth and returns the depth units taken.
+s32 CEnvEffectBase::func_v2(s32 depth, struct Unk020031ac *camera) {
+    struct Unk02023f64 *cameraPos = (struct Unk02023f64 *) camera;
+    struct Unk02023f64 position __attribute__((aligned(4)));
 
     G3_RestoreMtx(0);
-    if (mFollowsCamera == 1) {
-        s32 y = a2->mUnk_04;
-        v.mUnk_00 = (a2->mUnk_00 >> 12) - 128;
-        v.mUnk_04 = (y >> 12) - 96;
-        G3_Translate(v.mUnk_00, v.mUnk_04, a1 + mDepthCount);
+    if (mFollowsCamera == TRUE) {
+        s32 cameraY = cameraPos->mUnk_04;
+        position.mUnk_00 = (cameraPos->mUnk_00 >> 12) - 128;
+        position.mUnk_04 = (cameraY >> 12) - 96;
+        G3_Translate(position.mUnk_00, position.mUnk_04, depth + mDepthCount);
     } else {
-        G3_Translate(0, 0, a1 + mDepthCount);
+        G3_Translate(0, 0, depth + mDepthCount);
     }
     return mDepthCount;
 }
 
-void CEnvEffectBase::func_v3(IDrawableListener *a1) {
-    s32 v1;
+void CEnvEffectBase::func_v3(IDrawableListener *listener) {
+    s32 size;
 
-    if (mVisible == 1) {
-        v1 = mQuadListSizes[mQuadListIndex];
-        if (v1 != 0) {
-            MI_SendGXCommand(3, mQuadLists[mQuadListIndex], v1);
+    if (mVisible == TRUE) {
+        size = mQuadListSizes[mQuadListIndex];
+        if (size != 0) {
+            MI_SendGXCommand(3, mQuadLists[mQuadListIndex], size);
         }
     }
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CEnvEffectBase::SetVisible(s32 a1, s32 a2) {
-    mVisible = a1;
+void CEnvEffectBase::SetVisible(s32 visible, s32 unused) {
+    mVisible = visible;
 }
 
-void CEnvEffectBase::func_02029290(s32 a1) {
-    mFollowsCamera = a1;
+void CEnvEffectBase::SetFollowsCamera(s32 followsCamera) {
+    mFollowsCamera = followsCamera;
 }
 
-void CEnvEffectBase::func_02029298(struct EnvEffectMaterial *a1) {
+void CEnvEffectBase::InitMaterial(struct EnvEffectMaterial *material) {
     mMaterialList = AllocMemory(0x40, 4);
-    func_020292c4(a1);
+    BuildMaterial(material);
 }
 
-void CEnvEffectBase::func_020292c4(struct EnvEffectMaterial *a1) {
-    CTexture *v1 __attribute__((aligned(4)));
-    struct TexturePalette *v2;
-    struct CommandListWriter sp14;
+void CEnvEffectBase::BuildMaterial(struct EnvEffectMaterial *material) {
+    CTexture *texture __attribute__((aligned(4)));
+    struct TexturePalette *palette;
+    struct CommandListWriter writer;
 
-    InitCommandList(&sp14, mMaterialList, 0x40);
-    AddCommandListColor(&sp14, a1->mColor);
-    v1 = a1->mTexture;
-    if (v1) {
-        u32 format = ((u32) (v1->mVramKey << 16) >> 16);
-        s32 height = v1->mHeightCode;
-        s32 width = v1->mWidthCode;
-        s32 address = v1->mFormat;
-        AddCommandListTexImage(&sp14, address, 1, width, height, a1->mRepeatMode, a1->mFlipMode, 1, format << 3);
-        v2 = a1->mTexturePalette;
-        AddCommandListTexPalette(&sp14, (a1->mPaletteIndex * 0x10) + (((u32) (v2->mVramKey << 0x10) >> 0x10) << 3),
-                                 v2->mFormat);
+    InitCommandList(&writer, mMaterialList, 0x40);
+    AddCommandListColor(&writer, material->mColor);
+    texture = material->mTexture;
+    if (texture) {
+        u32 texAddress = ((u32) (texture->mVramKey << 16) >> 16);
+        s32 height = texture->mHeightCode;
+        s32 width = texture->mWidthCode;
+        s32 texFormat = texture->mFormat;
+        AddCommandListTexImage(&writer, texFormat, 1, width, height, material->mRepeatMode, material->mFlipMode, 1,
+                               texAddress << 3);
+        palette = material->mTexturePalette;
+        AddCommandListTexPalette(&writer,
+                                 (material->mPaletteIndex * 0x10) + (((u32) (palette->mVramKey << 0x10) >> 0x10) << 3),
+                                 palette->mFormat);
     } else {
-        AddCommandListTexImage(&sp14, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddCommandListTexImage(&writer, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    AddCommandListPolygonAttr(&sp14, 0, 0, 3, a1->mPolygonId, a1->mAlpha, a1->mPolygonFlags);
-    AddCommandListColor(&sp14, a1->mColor);
-    AddCommandListEnd(&sp14);
-    mMaterialListSize = FinishCommandList(&sp14);
+    AddCommandListPolygonAttr(&writer, 0, 0, 3, material->mPolygonId, material->mAlpha, material->mPolygonFlags);
+    AddCommandListColor(&writer, material->mColor);
+    AddCommandListEnd(&writer);
+    mMaterialListSize = FinishCommandList(&writer);
     DC_FlushRange(mMaterialList, 0x40);
 }
 
-void CEnvEffectBase::func_020293ec(struct EnvEffectQuad *a1, s32 a2) {
-    mQuadLists[a2] = AllocMemory(a1->mBufferSize, 4);
-    func_02029424(a1, a2);
+void CEnvEffectBase::InitQuad(struct EnvEffectQuad *quad, s32 index) {
+    mQuadLists[index] = AllocMemory(quad->mBufferSize, 4);
+    BuildQuad(quad, index);
 }
 
-void CEnvEffectBase::func_02029424(struct EnvEffectQuad *a1, s32 a2) {
-    const struct EnvEffectCorners *v12;
-    const struct EnvEffectCorners *v15;
-    struct CommandListWriter sp0;
+void CEnvEffectBase::BuildQuad(struct EnvEffectQuad *quad, s32 index) {
+    const struct EnvEffectCorners *offsets;
+    const struct EnvEffectCorners *lastOffsets;
+    struct CommandListWriter writer;
 
-    InitCommandList(&sp0, mQuadLists[a2], a1->mBufferSize);
-    s32 s0 __attribute__((aligned(4))) = a1->mTexS << 0xc;
-    s32 s1 = (a1->mTexS + a1->mWidth) << 0xc;
-    s32 t0 = a1->mTexT << 0xc;
-    s32 t1 = (a1->mTexT + a1->mHeight) << 0xc;
-    if (a1->mFlipFlags & 2) {
-        s32 t = s0;
-        s0 = s1;
-        s1 = t;
+    InitCommandList(&writer, mQuadLists[index], quad->mBufferSize);
+    s32 texLeft __attribute__((aligned(4))) = quad->mTexS << 0xc;
+    s32 texRight = (quad->mTexS + quad->mWidth) << 0xc;
+    s32 texTop = quad->mTexT << 0xc;
+    s32 texBottom = (quad->mTexT + quad->mHeight) << 0xc;
+    if (quad->mFlipFlags & ENV_QUAD_FLIP_S) {
+        s32 swapS = texLeft;
+        texLeft = texRight;
+        texRight = swapS;
     }
-    if (a1->mFlipFlags & 4) {
-        s32 t = t0;
-        t0 = t1;
-        t1 = t;
+    if (quad->mFlipFlags & ENV_QUAD_FLIP_T) {
+        s32 swapT = texTop;
+        texTop = texBottom;
+        texBottom = swapT;
     }
-    AddCommandListBegin(&sp0, 1);
+    AddCommandListBegin(&writer, 1);
     if (!mCornerOffsets) {
-        AddCommandListTexCoord(&sp0, s0, t0);
-        AddCommandListVertex(&sp0, 0, 0, 0);
-        AddCommandListTexCoord(&sp0, s0, t1);
-        AddCommandListVertexXy(&sp0, 0, a1->mHeight);
-        AddCommandListTexCoord(&sp0, s1, t1);
-        AddCommandListVertexXy(&sp0, a1->mWidth, a1->mHeight);
-        AddCommandListTexCoord(&sp0, s1, t0);
-        AddCommandListVertexXy(&sp0, a1->mWidth, 0);
+        AddCommandListTexCoord(&writer, texLeft, texTop);
+        AddCommandListVertex(&writer, 0, 0, 0);
+        AddCommandListTexCoord(&writer, texLeft, texBottom);
+        AddCommandListVertexXy(&writer, 0, quad->mHeight);
+        AddCommandListTexCoord(&writer, texRight, texBottom);
+        AddCommandListVertexXy(&writer, quad->mWidth, quad->mHeight);
+        AddCommandListTexCoord(&writer, texRight, texTop);
+        AddCommandListVertexXy(&writer, quad->mWidth, 0);
     } else {
-        AddCommandListTexCoord(&sp0, s0, t0);
-        v12 = mCornerOffsets;
-        AddCommandListVertexXy(&sp0, v12->mTopLeftX, v12->mTopLeftY);
-        AddCommandListTexCoord(&sp0, s0, t1);
-        AddCommandListVertexXy(&sp0, mCornerOffsets->mBottomLeftX, mCornerOffsets->mBottomLeftY + a1->mHeight);
-        AddCommandListTexCoord(&sp0, s1, t1);
-        AddCommandListVertexXy(&sp0, mCornerOffsets->mBottomRightX + a1->mWidth,
-                               mCornerOffsets->mBottomRightY + a1->mHeight);
-        AddCommandListTexCoord(&sp0, s1, t0);
-        v15 = mCornerOffsets;
-        AddCommandListVertexXy(&sp0, v15->mTopRightX + a1->mWidth, v15->mTopRightY);
+        AddCommandListTexCoord(&writer, texLeft, texTop);
+        offsets = mCornerOffsets;
+        AddCommandListVertexXy(&writer, offsets->mTopLeftX, offsets->mTopLeftY);
+        AddCommandListTexCoord(&writer, texLeft, texBottom);
+        AddCommandListVertexXy(&writer, mCornerOffsets->mBottomLeftX, mCornerOffsets->mBottomLeftY + quad->mHeight);
+        AddCommandListTexCoord(&writer, texRight, texBottom);
+        AddCommandListVertexXy(&writer, mCornerOffsets->mBottomRightX + quad->mWidth,
+                               mCornerOffsets->mBottomRightY + quad->mHeight);
+        AddCommandListTexCoord(&writer, texRight, texTop);
+        lastOffsets = mCornerOffsets;
+        AddCommandListVertexXy(&writer, lastOffsets->mTopRightX + quad->mWidth, lastOffsets->mTopRightY);
     }
-    AddCommandListEnd(&sp0);
-    mQuadListSizes[a2] = FinishCommandList(&sp0);
+    AddCommandListEnd(&writer);
+    mQuadListSizes[index] = FinishCommandList(&writer);
 }
 
-void CEnvEffectBase::func_02029624(CTexture *a1, struct TexturePalette *a2) {
-    if (a1) {
-        mTexture = a1;
-        mTexturePalette = a2;
+void CEnvEffectBase::SetTexture(CTexture *texture, struct TexturePalette *palette) {
+    if (texture) {
+        mTexture = texture;
+        mTexturePalette = palette;
         mTextureWidth = 8 << mTexture->mWidthCode;
         mTextureHeight = 8 << mTexture->mHeightCode;
         return;
     }
-    mTexture = 0;
-    mTexturePalette = 0;
+    mTexture = NULL;
+    mTexturePalette = NULL;
     mTextureWidth = mTextureHeight = 0x10;
 }
 
-void CEnvEffectBase::func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
-    mX = a1;
-    mY = a2;
-    mWidth = a3;
-    mHeight = a4;
-    if (a5 == 2) {
+void CEnvEffectBase::SetRectAndPivot(s32 x, s32 y, s32 width, s32 height, u8 pivotMode) {
+    mX = x;
+    mY = y;
+    mWidth = width;
+    mHeight = height;
+    if (pivotMode == ENV_PIVOT_TOP) {
         mPivotX = mWidth / 2;
         mPivotY = 0;
         return;
     }
-    if (a5 == 1) {
+    if (pivotMode == ENV_PIVOT_BOTTOM) {
         mPivotX = mWidth / 2;
         mPivotY = mHeight;
         return;
@@ -292,151 +295,152 @@ void CEnvEffectBase::func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
     mPivotY = mHeight / 2;
 }
 
-void CEnvEffectBase::SetColor(s32 a1, s32 a2, s32 a3) {
-    if (a1 > 31 || a1 < 0) {
-        a1 = 31;
+void CEnvEffectBase::SetColor(s32 red, s32 green, s32 blue) {
+    if (red > 31 || red < 0) {
+        red = 31;
     }
-    if (a2 > 31 || a2 < 0) {
-        a2 = 31;
+    if (green > 31 || green < 0) {
+        green = 31;
     }
-    if (a3 > 31 || a3 < 0) {
-        a3 = 31;
+    if (blue > 31 || blue < 0) {
+        blue = 31;
     }
-    mMaterial.mColor = a1 | (a2 << 5) | (a3 << 10);
-    func_020292c4(&mMaterial);
+    mMaterial.mColor = red | (green << 5) | (blue << 10);
+    BuildMaterial(&mMaterial);
 }
 
-void CEnvEffectBase::SetEnabled(s32 a1) {
-    mEnabled = a1;
+void CEnvEffectBase::SetEnabled(s32 enabled) {
+    mEnabled = enabled;
 }
 
-void CEnvEffectBase::SetAngle(s32 a1, s32 a2) {}
+void CEnvEffectBase::SetAngle(s32 angle, s32 unused) {}
 
-void CEnvEffectBase::SetEffectId(s32 a1) {
-    mEffectId = a1;
+void CEnvEffectBase::SetEffectId(s32 effectId) {
+    mEffectId = effectId;
 }
 
 EnvEffectCache::EnvEffectCache() {
-    func_02029808(0, 0);
+    Setup(FALSE, FALSE);
 }
 
 EnvEffectCache::~EnvEffectCache() {
-    func_02029958();
+    ReleaseAllWrapper();
 }
 
-void EnvEffectCache::func_02029808(s32 a1, s32 a2) {
+// Empties the slot tables; run again for each set of effects.
+void EnvEffectCache::Setup(s32 initActors, s32 createActors) {
     s32 i __attribute__((aligned(4)));
-    CActorManage *v9;
-    s32 v10;
+    CActorManage *actorManage;
+    s32 j;
 
     for (i = 0; i < 0x18; i++) {
         mTextureSlots[i].mFileId = -1;
-        mTextureSlots[i].mTexture = 0;
+        mTextureSlots[i].mTexture = NULL;
     }
     for (i = 0; i < 0x18; i++) {
         mPaletteSlots[i].mFileId = -1;
-        mPaletteSlots[i].mTexturePalette = 0;
+        mPaletteSlots[i].mTexturePalette = NULL;
     }
     for (i = 0; i < 0x10; i++) {
         mFileSlots[i].mFileId = -1;
-        mFileSlots[i].mFile = 0;
+        mFileSlots[i].mFile = NULL;
     }
     for (i = 0; i < 4; i++) {
         mActorDataSlots[i].mFileId = -1;
-        mActorDataSlots[i].mActorData = 0;
+        mActorDataSlots[i].mActorData = NULL;
     }
     mActorCount = 0;
     mUsedActorCount = 0;
-    if (a1 != 1) {
+    if (initActors != TRUE) {
         return;
     }
-    v9 = &mActorManage;
-    v9->func_v3(0x14);
+    actorManage = &mActorManage;
+    actorManage->func_v3(0x14);
     mActorDataManage.Init(4);
-    if (a2 != 1) {
+    if (createActors != TRUE) {
         return;
     }
-    for (v10 = 0; v10 < 0x14; v10++) {
-        mPreparedActors[mActorCount] = mActorManage.AddActor(0, 1);
-        if (mPreparedActors[mActorCount] != 0) {
+    for (j = 0; j < 0x14; j++) {
+        mPreparedActors[mActorCount] = mActorManage.AddActor(NULL, 1);
+        if (mPreparedActors[mActorCount] != NULL) {
             mActorCount++;
         }
     }
 }
 
-void EnvEffectCache::func_02029958() {
-    func_02029964();
+void EnvEffectCache::ReleaseAllWrapper() {
+    ReleaseAll();
 }
 
-void EnvEffectCache::func_02029964() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CActorManage *v5;
+void EnvEffectCache::ReleaseAll() {
+    s32 textureSlot;
+    s32 paletteSlot;
+    s32 fileSlot;
+    s32 actorDataSlot;
+    CActorManage *actorManage;
 
-    for (v1 = 0; v1 < 0x18; v1++) {
-        func_0202a1d0(v1);
+    for (textureSlot = 0; textureSlot < 0x18; textureSlot++) {
+        func_0202a1d0(textureSlot);
     }
-    for (v2 = 0; v2 < 0x18; v2++) {
-        func_0202a23c(v2);
+    for (paletteSlot = 0; paletteSlot < 0x18; paletteSlot++) {
+        func_0202a23c(paletteSlot);
     }
-    for (v3 = 0; v3 < 0x10; v3++) {
-        func_0202a290(v3);
+    for (fileSlot = 0; fileSlot < 0x10; fileSlot++) {
+        func_0202a290(fileSlot);
     }
-    for (v4 = 0; v4 < 4; v4++) {
-        func_0202a2e0(v4);
+    for (actorDataSlot = 0; actorDataSlot < 4; actorDataSlot++) {
+        func_0202a2e0(actorDataSlot);
     }
     mActorManage.RemoveAllActors();
-    v5 = &mActorManage;
-    v5->ReleaseActors();
+    actorManage = &mActorManage;
+    actorManage->ReleaseActors();
     mActorDataManage.Release();
 }
 
-CTexture *EnvEffectCache::func_02029a00(s32 a1) {
-    CTexture *v1;
-    s32 v2;
+CTexture *EnvEffectCache::GetTexture(s32 fileId) {
+    CTexture *texture;
+    s32 slot;
 
-    v1 = 0;
-    v2 = func_0202a34c(0, a1);
-    if (v2 != -1) {
-        v1 = mTextureSlots[v2].mTexture;
+    texture = NULL;
+    slot = func_0202a34c(0, fileId);
+    if (slot != -1) {
+        texture = mTextureSlots[slot].mTexture;
     }
-    return v1;
+    return texture;
 }
 
-struct TexturePalette *EnvEffectCache::func_02029a30(s32 a1) {
-    struct TexturePalette *v1;
-    s32 v2;
+struct TexturePalette *EnvEffectCache::GetPalette(s32 fileId) {
+    struct TexturePalette *palette;
+    s32 slot;
 
-    v1 = 0;
-    v2 = func_0202a34c(1, a1);
-    if (v2 != -1) {
-        v1 = mPaletteSlots[v2].mTexturePalette;
+    palette = NULL;
+    slot = func_0202a34c(1, fileId);
+    if (slot != -1) {
+        palette = mPaletteSlots[slot].mTexturePalette;
     }
-    return v1;
+    return palette;
 }
 
-struct EnvEffectModelFile *EnvEffectCache::func_02029a60(s32 a1) {
-    struct EnvEffectModelFile *v1;
-    s32 v2;
+struct EnvEffectModelFile *EnvEffectCache::GetFileData(s32 fileId) {
+    struct EnvEffectModelFile *data;
+    s32 slot;
 
-    v1 = 0;
-    v2 = func_0202a34c(2, a1);
-    if (v2 != -1) {
-        v1 = (struct EnvEffectModelFile *) mFileSlots[v2].mFile->mUnk_0c;
+    data = NULL;
+    slot = func_0202a34c(2, fileId);
+    if (slot != -1) {
+        data = (struct EnvEffectModelFile *) mFileSlots[slot].mFile->mUnk_0c;
     }
-    return v1;
+    return data;
 }
 
-void *EnvEffectCache::func_02029a94(s32 a1) {
-    void *v1;
-    s32 v2;
+void *EnvEffectCache::GetActorData(s32 fileId) {
+    void *actorData;
+    s32 slot;
 
-    v1 = 0;
-    v2 = func_0202a34c(3, a1);
-    if (v2 != -1) {
-        v1 = mActorDataSlots[v2].mActorData;
+    actorData = NULL;
+    slot = func_0202a34c(3, fileId);
+    if (slot != -1) {
+        actorData = mActorDataSlots[slot].mActorData;
     }
-    return v1;
+    return actorData;
 }

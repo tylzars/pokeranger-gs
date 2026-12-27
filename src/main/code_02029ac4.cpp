@@ -453,8 +453,8 @@ void CEnvEffectFlyBoost::Reset() {
     mMaterial.mAlpha = 0x1f;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
-    func_02029298(&mMaterial);
-    func_02029290(1);
+    InitMaterial(&mMaterial);
+    SetFollowsCamera(TRUE);
     mUnk_04 = 0x806;
     mTimer = 0xb4;
 }
@@ -469,7 +469,7 @@ void CEnvEffectFlyBoost::Release() {
         delete mUnk_108;
         mUnk_108 = 0;
     }
-    mUnk_70 = 0;
+    mCounter = 0;
 }
 
 extern const s32 data_0209bcb0[];
@@ -506,7 +506,7 @@ void CEnvEffectFlyBoost::Update(u32 a1) {
             v2++;
         } while (v1 < mUnk_ec);
     }
-    mUnk_70 = mUnk_70 + 1;
+    mCounter = mCounter + 1;
 }
 
 extern const struct Unk0202a830V data_0209bcf0[12];
@@ -529,7 +529,7 @@ void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
         for (v5 = 0; v5 < mUnk_f0; v5++) {
             struct Unk0202a830W *v8 = &mUnk_108[v5];
             mMaterial.mAlpha = v8->mUnk_0e;
-            func_020292c4(&mMaterial);
+            BuildMaterial(&mMaterial);
             DC_FlushRange(mMaterialList, mMaterialListSize);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             G3_Begin(0);

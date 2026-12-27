@@ -26,4 +26,4 @@ class CEnvEffectBase;
 extern struct Unk020a1e78 data_020a29bc;
 
 s32 IsEffectTextureLoaded(struct Unk02028f20Z *a0, s32 a1);
-void func_020292c4(CEnvEffectBase *a0, struct EnvEffectMaterial *a1);
+void BuildMaterial(CEnvEffectBase *a0, struct EnvEffectMaterial *a1);

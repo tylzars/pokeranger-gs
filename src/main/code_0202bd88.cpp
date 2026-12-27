@@ -163,8 +163,8 @@ void CEnvEffectLenzFlare::Setup(void *a1) {
     mUnk_444 = 0xe66;
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
-    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    SetTexture(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     for (v3 = 0; v3 < 4; v3++) {
         v4 = p1->mUnk_2c[v3];
@@ -180,7 +180,7 @@ void CEnvEffectLenzFlare::Setup(void *a1) {
     }
     func_v27(0);
     mUnk_3c8.mUnk_00 = 0;
-    mUnk_70 = 0;
+    mCounter = 0;
     mAlpha = 0x1e;
     func_02033214();
     SetEnabled(1);
@@ -275,7 +275,7 @@ void CEnvEffectLenzFlare::Update(u32 a1) {
             v14->mUnk_2c = (b112.x >> 0xc) + 0x80;
             v14->mUnk_30 = (-b112.y >> 0xc) + 0x18;
             if (v6 == 0) {
-                if (mUnk_70 % 4 == 0) {
+                if (mCounter % 4 == 0) {
                     mUnk_444 = mUnk_440;
                     b40 = b28;
                     v19 = &b112;
@@ -351,7 +351,7 @@ void CEnvEffectLenzFlare::Update(u32 a1) {
                         mUnk_438 = mUnk_43c;
                     }
                 }
-                mUnk_70++;
+                mCounter++;
             }
             if (mUnk_3c8.mUnk_04 == 0) {
                 v14->mUnk_34 = v14->mUnk_3c;
@@ -413,9 +413,9 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     mMaterials[v9].mColor = v7->mUnk_1a;
                     mMaterials[v9].mPolygonId = v7->mUnk_28;
                     mMaterials[v9].mPolygonFlags = 0x800;
-                    func_020292c4(&mMaterials[v9]);
+                    BuildMaterial(&mMaterials[v9]);
                     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-                    func_02029424(&mQuads[v9], 0);
+                    BuildQuad(&mQuads[v9], 0);
                     G3_PushMtx();
                     v13 = func_0202c7e4_mul(mUnk_254[v9], v7->mUnk_34);
                     v14 = func_0202c7e4_mul(mUnk_268[v9], v7->mUnk_34);

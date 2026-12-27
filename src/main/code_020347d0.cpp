@@ -81,11 +81,11 @@ void CEnvEffectSnow::Setup(void *a1) {
         mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
     }
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     mTimer = mUnk_f8->mUnk_06;
-    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    SetTexture(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     func_v27(0);
     mUnk_170 = 0;
@@ -126,7 +126,7 @@ void CEnvEffectSnow::Release() {
         delete mUnk_3d4;
         mUnk_3d4 = 0;
     }
-    mUnk_70 = 0;
+    mCounter = 0;
 }
 
 void CEnvEffectSnow::Update(u32 a1) {
@@ -215,7 +215,7 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
             G3_PushMtx();
             mQuad.mTexS = v3->mUnk_28.mUnk_08;
             mQuad.mTexT = v3->mUnk_28.mUnk_0a;
-            func_02029424(&mQuad, 0);
+            BuildQuad(&mQuad, 0);
             v4 = v3->mUnk_02;
             v5 = mAlpha;
             if (v4 > v5) {
@@ -223,7 +223,7 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
             } else {
                 mMaterial.mAlpha = v4;
             }
-            func_020292c4(&mMaterial);
+            BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             v6 = v3->mUnk_0c;
             G3_Translate(v3->mUnk_08, v6, 0);

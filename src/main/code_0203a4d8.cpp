@@ -61,7 +61,7 @@ void CEnvEffectWaterGameFilter::Setup(void *a1) {
     CEnvEffectFilterBase::func_v28(b1);
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 0;
-    func_020292c4(&mMaterial);
+    BuildMaterial(&mMaterial);
     mUnk_e8 = 0;
     CEnvEffectBase::SetVisible(0, -1);
     func_02030cc8(1, &mUnk_130);
@@ -98,7 +98,7 @@ void CEnvEffectWaterGameFilter::func_v27() {
         mUnk_e8 = 0;
     }
     mMaterial.mAlpha = mUnk_130.mAlpha;
-    func_020292c4(&mMaterial);
+    BuildMaterial(&mMaterial);
     v2 = mUnk_ec + 1;
     v3 = v2 << 0xc;
     s32 k = 0x80000;

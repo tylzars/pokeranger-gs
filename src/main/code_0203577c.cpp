@@ -75,11 +75,11 @@ void CEnvEffectVolcano::Setup(void *a1) {
         mUnk_104[v1] = p1->mUnk_2c[v1];
         mUnk_114[v1] = p1->mUnk_3c[v1];
     }
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     mTimer = mUnk_f8->mUnk_06;
-    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    SetTexture(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     func_v27(1);
     mUnk_170 = 0;
@@ -112,7 +112,7 @@ void CEnvEffectVolcano::Release() {
         delete mUnk_3d4;
         mUnk_3d4 = 0;
     }
-    mUnk_70 = 0;
+    mCounter = 0;
 }
 
 void CEnvEffectVolcano::Update(u32 a1) {
@@ -203,11 +203,11 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
                 } else {
                     mMaterial.mAlpha = v4;
                 }
-                func_020292c4(&mMaterial);
+                BuildMaterial(&mMaterial);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                 mQuad.mTexS = v3->mUnk_20.mUnk_08;
                 mQuad.mTexT = v3->mUnk_20.mUnk_0a;
-                func_02029424(&mQuad, 0);
+                BuildQuad(&mQuad, 0);
                 v6 = v3->mUnk_0c;
                 G3_Translate(v3->mUnk_08, v6, 0);
                 v7 = mUnk_124.mUnk_00.mUnk_10;

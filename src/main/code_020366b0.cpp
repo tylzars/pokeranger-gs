@@ -62,7 +62,7 @@ void CEnvEvRecollection::Setup(void *a1) {
     mMaterial.mTexturePalette = mUnk_16c[1];
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 3;
-    func_020292c4(&mMaterial);
+    BuildMaterial(&mMaterial);
     v1 = 0;
     mUnk_148 = v1;
     mUnk_15c = b1->mUnk_2c;
@@ -112,7 +112,7 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
         mMaterial.mTexturePalette = mUnk_16c[v1];
         mMaterial.mPolygonId = v1 + 0x32;
         mMaterial.mAlpha = mUnk_174[v1].mAlpha;
-        func_020292c4(&mMaterial);
+        BuildMaterial(&mMaterial);
         G3_MtxMode(3);
         G3_Identity();
         v3 = mUnk_160;

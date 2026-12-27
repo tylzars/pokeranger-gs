@@ -243,11 +243,11 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
             } else {
                 draw->mMaterials[particle->mUnk_06].mAlpha = life;
             }
-            self->func_020292c4(&draw->mMaterials[particle->mUnk_06]);
+            self->BuildMaterial(&draw->mMaterials[particle->mUnk_06]);
             MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
             draw->mQuads[group].mTexS = particle->mUnk_48.mUnk_08;
             draw->mQuads[group].mTexT = particle->mUnk_48.mUnk_0a;
-            self->func_02029424(&draw->mQuads[group], 0);
+            self->BuildQuad(&draw->mQuads[group], 0);
             G3_Translate(particle->mUnk_08, particle->mUnk_0c, 0);
             G3_RotZ(particle->mUnk_30, particle->mUnk_34);
             G3_Translate(particle->mUnk_10, particle->mUnk_14, 0);
@@ -607,7 +607,7 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct EnvEffectParamRecord *a2) 
     v1->mUnk_27c[0].mColor = a2->mRed | (a2->mGreen << 5) | (a2->mBlue << 0xa);
     if (mMaterialList == 0) {
         mMaterial = v1->mUnk_27c[0];
-        func_02029298(&mMaterial);
+        InitMaterial(&mMaterial);
     }
     this->mQuads[a1].mUnk_00 = 0;
     v3 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x1c);
@@ -619,9 +619,9 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct EnvEffectParamRecord *a2) 
     v3->mUnk_330[0].mTexT = a2->mTexT;
     v3->mUnk_330[0].mWidth = mWidths[a1];
     v3->mUnk_330[0].mHeight = mHeights[a1];
-    v3->mUnk_330[0].mUnk_10 = mTextureWidths[a1];
-    v3->mUnk_330[0].mUnk_12 = mTextureHeights[a1];
-    func_020293ec(&((struct Unk02037b38 *) this)->mUnk_330[a1], a1);
+    v3->mUnk_330[0].mTextureWidth = mTextureWidths[a1];
+    v3->mUnk_330[0].mTextureHeight = mTextureHeights[a1];
+    InitQuad(&((struct Unk02037b38 *) this)->mUnk_330[a1], a1);
 }
 
 void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2) {

@@ -2603,7 +2603,7 @@ s32 func_ov002_0211c37c(struct UnkS32x3 *a0) {
     sp0.mStartDelay = v3 + v11;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = v2 + 0xa;
-    sp0.mFlipFlags = 2;
+    sp0.mFlipFlags = ENV_QUAD_FLIP_S;
     sp0.mAngle = 0xb400;
     sp0.mSpeed = 0x1800;
     gEnvEffectManage.SpawnEffect(&sp0);

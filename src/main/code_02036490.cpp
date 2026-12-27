@@ -47,7 +47,7 @@ void CEnvEffectSnowFilter::Setup(void *p) {
     CEnvEffectFilterBase::func_v28(a1);
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 0;
-    func_020292c4(&mMaterial);
+    BuildMaterial(&mMaterial);
     mUnk_148 = 0;
     mUnk_14c = a1->mUnk_2c;
     mUnk_150 = a1->mUnk_30;
@@ -76,7 +76,7 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
         } else {
             a0->mMaterial.mAlpha = v1;
         }
-        a0->func_020292c4(&a0->mMaterial);
+        a0->BuildMaterial(&a0->mMaterial);
         MI_SendGXCommand(3, a0->mMaterialList, a0->mMaterialListSize);
         G3_MtxMode(3);
         G3_Identity();

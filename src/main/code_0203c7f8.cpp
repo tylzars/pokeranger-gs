@@ -47,7 +47,7 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CEnvEffectMorpthPrimTri::CEnvEffectMorpthPrimTri() {
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
@@ -221,7 +221,7 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
     v1 = mMaterial.mPolygonId;
     mMaterial.mPolygonId = v1;
-    func_020292c4(&mMaterial);
+    BuildMaterial(&mMaterial);
     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
     G3_MtxMode(3);
     G3_Identity();
@@ -371,7 +371,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
     } else {
         mMaterial.mAlpha = mUnk_148.mAlpha;
     }
-    func_020292c4(&mMaterial);
+    BuildMaterial(&mMaterial);
     if (mUnk_148.mAlpha <= 1) {
         v2 = 0;
     }

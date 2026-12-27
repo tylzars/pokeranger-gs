@@ -81,8 +81,8 @@ void CEnvEffectFilterBase::func_v28(struct Unk02033dd8B *a1) {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = a1->mUnk_14;
-    func_02029678(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10, v1, 0);
-    func_02029624(a1->mUnk_00, a1->mUnk_04);
+    SetRectAndPivot(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10, v1, ENV_PIVOT_CENTER);
+    SetTexture(a1->mUnk_00, a1->mUnk_04);
     mMaterial.mTexture = (mTexture);
     mMaterial.mTexturePalette = (mTexturePalette);
     mMaterial.mPolygonId = 0x3f;
@@ -91,7 +91,7 @@ void CEnvEffectFilterBase::func_v28(struct Unk02033dd8B *a1) {
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = mMaterial.mAlpha;
     mMaterial.mPolygonFlags = 0;
-    func_02029298(&mMaterial);
+    InitMaterial(&mMaterial);
     mUnk_cc.mUnk_00 = 0;
     mUnk_cc.mUnk_02 = 2;
     mUnk_cc.mBufferSize = 0x70;
@@ -101,9 +101,9 @@ void CEnvEffectFilterBase::func_v28(struct Unk02033dd8B *a1) {
     mUnk_cc.mUnk_18 = 0;
     mUnk_cc.mWidth = mWidth;
     mUnk_cc.mHeight = mWidth;
-    mUnk_cc.mUnk_10 = mTextureWidth;
-    mUnk_cc.mUnk_12 = mTextureHeight;
-    func_020293ec(&mUnk_cc, 0);
+    mUnk_cc.mTextureWidth = mTextureWidth;
+    mUnk_cc.mTextureHeight = mTextureHeight;
+    InitQuad(&mUnk_cc, 0);
 }
 
 void CEnvEffectFilterBase::func_02033eb0(s32 a1, s32 a2) {

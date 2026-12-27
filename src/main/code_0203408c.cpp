@@ -92,7 +92,7 @@ void CEnvEffectFilter::func_v27() {
         CEnvEffectBase::SetVisible(1, -1);
         mUnk_130.func_02030e3c(0);
         mMaterial.mAlpha = mUnk_130.mAlpha;
-        func_020292c4(&mMaterial);
+        BuildMaterial(&mMaterial);
         if (mUnk_e8 == 2 && mMaterial.mAlpha <= 1) {
             mIsDone = 1;
         }

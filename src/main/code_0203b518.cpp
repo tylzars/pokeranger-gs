@@ -34,7 +34,7 @@
 typedef s32 (*FN)(...);
 
 CEnvEffectEmitPrim::CEnvEffectEmitPrim() {
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
     mDepthCount = -4;
@@ -50,7 +50,7 @@ void CEnvEffectEmitPrim::Reset() {
     a0->mDepthCount = 1;
     a0->mQuadListIndex = v1;
     a0->mVisible = v1;
-    a0->mUnk_70 = v1;
+    a0->mCounter = v1;
     a0->mTextureWidth = v1;
     a0->mTextureHeight = v1;
     a0->mUnk_e8 = v1;
@@ -71,7 +71,7 @@ void CEnvEffectEmitPrim::Reset() {
         a0->mUnk_188[v1] = 0;
     }
     a0->mUnk_184 = 0;
-    func_02029678(0x40, 0x40, 0x80, 0x80, 0);
+    SetRectAndPivot(0x40, 0x40, 0x80, 0x80, ENV_PIVOT_CENTER);
 }
 
 s32 data_020a44ec[7] = {0, 1, 1, 2, 2, 3, 3};
@@ -83,7 +83,7 @@ void CEnvEffectEmitPrim::Setup(void *a1) {
     struct EnvEffectParamRecord *v1 __attribute__((aligned(4)));
 
     v1 = b1->mUnk_10;
-    func_02029678(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10->mWidth, v1->mHeight, v1->mUnk_12);
+    SetRectAndPivot(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10->mWidth, v1->mHeight, v1->mUnk_12);
     mUnk_17c = v1;
     mTimer = v1->mUnk_06;
     mUnk_180 = b1->mUnk_14;
@@ -107,9 +107,9 @@ void CEnvEffectEmitPrim::Setup(void *a1) {
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     if (mMaterialList == 0) {
-        func_02029298(&mMaterial);
+        InitMaterial(&mMaterial);
     } else {
-        func_020292c4(&mMaterial);
+        BuildMaterial(&mMaterial);
     }
     mUnk_cc.mUnk_00 = 0;
     mUnk_cc.mUnk_02 = 0;
@@ -120,16 +120,16 @@ void CEnvEffectEmitPrim::Setup(void *a1) {
     mUnk_cc.mTexT = b1->mUnk_10->mTexT;
     mUnk_cc.mWidth = mWidth;
     mUnk_cc.mHeight = mHeight;
-    mUnk_cc.mUnk_10 = mTextureWidth;
-    mUnk_cc.mUnk_12 = mTextureHeight;
+    mUnk_cc.mTextureWidth = mTextureWidth;
+    mUnk_cc.mTextureHeight = mTextureHeight;
     if (mQuadLists[0] == 0) {
-        func_020293ec(&mUnk_cc, 0);
+        InitQuad(&mUnk_cc, 0);
     } else {
-        func_02029424(&mUnk_cc, 0);
+        BuildQuad(&mUnk_cc, 0);
     }
     mUnk_17c->func_02030fe4(&mUnk_1a8);
     func_02031054(&mUnk_1a8, 0x20);
-    func_02029424(&mUnk_cc, 0);
+    BuildQuad(&mUnk_cc, 0);
     mUnk_180->func_020305c4(&mUnk_1b8);
     mUnk_17c->func_02030ad0(&mUnk_1f8, 1);
     if ((u16) b1->mUnk_80 == 0xff) {
@@ -155,7 +155,7 @@ void CEnvEffectEmitPrim::Setup(void *a1) {
 
 void CEnvEffectEmitPrim::Release() {
     CEnvEffectBase::Release();
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
@@ -261,13 +261,13 @@ void CEnvEffectEmitPrim::Update(u32 a1) {
         mUnk_104 = mUnk_108;
         if (flag == 1) {
             mMaterial.mAlpha = mUnk_1f8.mAlpha;
-            func_020292c4(&mMaterial);
+            BuildMaterial(&mMaterial);
             mUnk_1a8.func_02031148();
             mUnk_cc.mTexS = mUnk_1a8.mUnk_08;
             mUnk_cc.mTexT = mUnk_1a8.mUnk_0a;
-            func_02029424(&mUnk_cc, 0);
+            BuildQuad(&mUnk_cc, 0);
         }
-        mUnk_70 = mUnk_70 + 1;
+        mCounter = mCounter + 1;
     }
 }
 

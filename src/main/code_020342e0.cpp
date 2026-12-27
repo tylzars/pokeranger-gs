@@ -35,7 +35,7 @@
 typedef s32 (*FN)(...);
 
 CEnvEffectSpot::CEnvEffectSpot() {
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
@@ -43,7 +43,7 @@ CEnvEffectSpot::CEnvEffectSpot() {
 void CEnvEffectSpot::Reset() {
     CEnvEffectBase::Reset();
     mDepthCount = 0x28;
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
     mUnk_f0 = 0;
@@ -117,7 +117,7 @@ void CEnvEffectSpot::Setup(void *a1) {
     mMaterial.mAlpha = p1->mUnk_20;
     mMaterial.mPolygonFlags = 0x800;
     mMaterial.mColor = 0x7ed6;
-    func_02029298(&mMaterial);
+    InitMaterial(&mMaterial);
     sp4.mUnk_02 = 2;
     sp4.mUnk_00 = 0;
     sp4.mTexS = 0;
@@ -127,22 +127,22 @@ void CEnvEffectSpot::Setup(void *a1) {
     sp4.mBufferSize = ((n * 2 + 3) & ~3) + n * 8 + 32;
     sp4.mWidth = mWidth;
     sp4.mHeight = mWidth;
-    sp4.mUnk_10 = mTextureWidth;
-    sp4.mUnk_12 = mTextureHeight;
-    func_020293ec(&sp4, 0);
+    sp4.mTextureWidth = mTextureWidth;
+    sp4.mTextureHeight = mTextureHeight;
+    InitQuad(&sp4, 0);
 }
 
 #pragma opt_propagation reset
 
 void CEnvEffectSpot::Release() {
     CEnvEffectBase::Release();
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
 
 void CEnvEffectSpot::Update(u32 a1) {
-    mUnk_70 = (u16) (++mUnk_70);
+    mCounter = (u16) (++mCounter);
 }
 
 typedef s32 (*FN)(...);
@@ -176,7 +176,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                     mMaterial.mAlpha = 1;
                     mMaterial.mPolygonFlags = 0x800;
                 }
-                func_020292c4(&mMaterial);
+                BuildMaterial(&mMaterial);
                 DC_FlushRange(mMaterialList, mMaterialListSize);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                 G3_PushMtx();
@@ -185,7 +185,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                 v5 = mPivotY << 0xc;
                 if (v2 == 0) {
                     v11 = v3 + mUnk_e8;
-                    v6 = FX_SinCosTable_[((u16) (mUnk_70 << 8) >> 4) * 2];
+                    v6 = FX_SinCosTable_[((u16) (mCounter << 8) >> 4) * 2];
                     v3 = v11 + (MUL_FIXED12_ROUNDED(v6, 0x114) + 0x114);
                 }
                 v7 = MUL_FIXED12_ROUNDED(v4, v3);

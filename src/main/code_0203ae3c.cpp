@@ -61,21 +61,21 @@ void CEnvEffectPokemonTeleport::Setup(void *a1) {
         mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
     }
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     mTimer = mUnk_f8->mUnk_06;
     mX = p1->mUnk_08;
     mY = p1->mUnk_0c;
     SetEffectId(p1->mUnk_74);
-    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    SetTexture(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     mUnk_114[0]->func_020305c4(&mUnk_124);
     mUnk_104[0]->func_02030ad0(&mUnk_164, 1);
     mUnk_f0 = 0;
     mUnk_f4 = 0;
     mUnk_ec = 1;
-    mUnk_70 = 0;
+    mCounter = 0;
     mMaterial.mPolygonId = 0x30;
     func_v27(0);
 }
@@ -133,7 +133,7 @@ void CEnvEffectPokemonTeleport::func_v29() {
     }
     mUnk_164.func_02030e3c(0);
     mMaterial.mAlpha = mUnk_164.mAlpha;
-    func_020292c4(&mMaterial);
+    BuildMaterial(&mMaterial);
     v4 = mUnk_198;
     v5 = mUnk_19c;
     for (v6 = 0; v6 < 2; v6++) {
@@ -178,7 +178,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
             G3_PushMtx();
             mMaterial.mPolygonId = v4->mUnk_0c;
             mMaterial.mAlpha = v3->mUnk_54.mAlpha;
-            func_020292c4(&mMaterial);
+            BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             if (mUnk_f0 == 2) {
                 mUnk_124.mUnk_00.mUnk_0c = v4->mUnk_20.mUnk_00.mUnk_0c;

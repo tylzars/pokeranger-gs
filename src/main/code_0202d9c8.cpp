@@ -45,7 +45,7 @@ const struct Unk0209bfd0 data_0209bfd0[2] = {{0xa00, 0xa00, 0xa00, 0x1b, 0}, {0x
 CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
     mUnk_1dc = mUnk_1e4 = mUnk_1f0 = 0;
     mUnk_1ec = 0;
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
     mUnk_ec = 0;
@@ -58,7 +58,7 @@ void CEnvEffectStormSmoke::Reset() {
 
     CEnvEffectBase::Reset();
     v1 = 0;
-    mUnk_70 = v1;
+    mCounter = v1;
     mTextureWidth = v1;
     mTextureHeight = v1;
     mUnk_118 = v1;
@@ -120,7 +120,7 @@ void CEnvEffectStormSmoke::Setup(void *p) {
     u16 v2;
     struct EnvEffectQuad b0 __attribute__((aligned(4)));
 
-    func_02029678(a1->mX, a1->mY, a1->mWidth, a1->mHeight, 0);
+    SetRectAndPivot(a1->mX, a1->mY, a1->mWidth, a1->mHeight, ENV_PIVOT_CENTER);
     mUnk_fc = a1->mUnk_20 == 0 ? 0 : 1;
     mUnk_e8 = a1->mEffectId;
     CTexture *v4 = a1->mTexture;
@@ -140,7 +140,7 @@ void CEnvEffectStormSmoke::Setup(void *p) {
     mMaterial.mAlpha = 0;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
-    func_02029298(&mMaterial);
+    InitMaterial(&mMaterial);
     b0.mUnk_02 = 2;
     b0.mUnk_00 = 0;
     b0.mTexS = 0;
@@ -150,9 +150,9 @@ void CEnvEffectStormSmoke::Setup(void *p) {
     b0.mBufferSize = ((n * 2 + 3) & ~3) + n * 8 + 0x20;
     b0.mWidth = mWidth;
     b0.mHeight = mWidth;
-    b0.mUnk_10 = mTextureWidth;
-    b0.mUnk_12 = mTextureHeight;
-    func_020293ec(&b0, 0);
+    b0.mTextureWidth = mTextureWidth;
+    b0.mTextureHeight = mTextureHeight;
+    InitQuad(&b0, 0);
     if (mUnk_e8 == 0xff) {
         mUnk_10c = 1;
         mUnk_110 = 8;
@@ -202,7 +202,7 @@ void CEnvEffectStormSmoke::Release() {
         delete mUnk_114;
         mUnk_114 = 0;
     }
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
@@ -215,7 +215,7 @@ void CEnvEffectStormSmoke::Update(u32 a1) {
     if (mUnk_100 == 0) {
         mUnk_100 = 1;
         mTimer = 0x50;
-        mUnk_70 = 0;
+        mCounter = 0;
         CEnvEffectBase::SetVisible(1, -1);
         return;
     }
@@ -273,7 +273,7 @@ void CEnvEffectStormSmoke::Update(u32 a1) {
     func_0208cbbc((u16 *) mUnk_11c, n, 4, (s32(*)(...)) func_0202e204, 0);
     mUnk_118 = n;
     mDepthCount = n;
-    mUnk_70 += 0x800;
+    mCounter += 0x800;
     if (mTimer != 0) {
         mTimer -= 1;
         return;
@@ -309,7 +309,7 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
                     G3_MtxMode(1);
                     mMaterial.mPolygonId = 0x20;
                     mMaterial.mAlpha = v5->mUnk_0c;
-                    func_020292c4(&mMaterial);
+                    BuildMaterial(&mMaterial);
                     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                     G3_PushMtx();
                     s32 w = mPivotX << 0xc;
@@ -320,7 +320,7 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
                     reg_G3_MTX_TRANS = v5->mUnk_20 + (v5->mUnk_2c >> 0xc);
                     reg_G3_MTX_TRANS = y;
                     reg_G3_MTX_TRANS = 0;
-                    s32 angle = (u16) mUnk_70 >> 4;
+                    s32 angle = (u16) mCounter >> 4;
                     G3_RotZ(FX_SinCosTable_[angle * 2], FX_SinCosTable_[angle * 2 + 1]);
                     G3_Translate(-w, -h, 0);
                     s32 scaleY = v5->mUnk_40.mUnk_10;

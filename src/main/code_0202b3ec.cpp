@@ -122,7 +122,7 @@ void CEnvEffectEncounter::Setup(void *a1) {
     struct EnvEffectQuad sp10;
 
     mUnk_ec = p1->mUnk_28;
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_14, p1->mUnk_18, 0);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_14, p1->mUnk_18, ENV_PIVOT_CENTER);
     mX = p1->mUnk_08;
     mY = p1->mUnk_0c;
     mWidth = p1->mUnk_14;
@@ -143,7 +143,7 @@ void CEnvEffectEncounter::Setup(void *a1) {
     mMaterial.mAlpha = 0x1f;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
-    func_02029298(&mMaterial);
+    InitMaterial(&mMaterial);
     sp10.mUnk_02 = 2;
     sp10.mUnk_00 = 0;
     sp10.mTexS = 0;
@@ -153,9 +153,9 @@ void CEnvEffectEncounter::Setup(void *a1) {
     sp10.mBufferSize = 0x70;
     sp10.mWidth = mWidth;
     sp10.mHeight = mHeight;
-    sp10.mUnk_10 = mTextureWidth;
-    sp10.mUnk_12 = mTextureHeight;
-    func_020293ec(&sp10, 0);
+    sp10.mTextureWidth = mTextureWidth;
+    sp10.mTextureHeight = mTextureHeight;
+    InitQuad(&sp10, 0);
     v4 = mUnk_ec;
     if (v4 == 0xf2 || v4 == 0xf5 || v4 == 0xf6) {
         mUnk_f0 = 1;
@@ -193,7 +193,7 @@ void CEnvEffectEncounter::Release() {
         delete mUnk_104;
         mUnk_104 = 0;
     }
-    mUnk_70 = 0;
+    mCounter = 0;
 }
 
 void CEnvEffectEncounter::Update(u32 a1) {
@@ -283,7 +283,7 @@ void CEnvEffectEncounter::Update(u32 a1) {
             v3 += 0x358;
         } while (v18 < v19);
     }
-    mUnk_70 = mUnk_70 + 1;
+    mCounter = mCounter + 1;
 }
 
 typedef s32 (*FN)(...);
@@ -329,7 +329,7 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                             G3_MtxMode(1);
                             mMaterial.mPolygonId = (0x20 - v3);
                             mMaterial.mAlpha = v5->mUnk_0c;
-                            func_020292c4(&mMaterial);
+                            BuildMaterial(&mMaterial);
                             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                             G3_PushMtx();
                             v9 = mPivotX * 0x1000;

@@ -70,7 +70,7 @@ void CEnvEffectPrimTriSurfaceWater::Update(u32 a1) {
             }
             mUnk_158.func_02030e3c(0);
             mMaterial.mAlpha = mUnk_158.mAlpha;
-            func_020292c4(&mMaterial);
+            BuildMaterial(&mMaterial);
             break;
     }
     CEnvEffectPrimTri::func_v27();

@@ -69,7 +69,7 @@ void CEnvEffectGimickStorm::Setup(void *a1) {
     CTexture *v5;
     struct EnvEffectParamRecord *v6;
 
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     v1 = 0;
     mUnk_fc = p1->mUnk_28;
     while (v1 < 4) {
@@ -101,7 +101,7 @@ void CEnvEffectGimickStorm::Setup(void *a1) {
     mMaterial.mAlpha = v6->mAlpha;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
-    func_02029298(&mMaterial);
+    InitMaterial(&mMaterial);
     mUnk_cc.mUnk_00 = 0;
     mUnk_cc.mUnk_02 = 0;
     mUnk_cc.mBufferSize = 0x38;
@@ -111,9 +111,9 @@ void CEnvEffectGimickStorm::Setup(void *a1) {
     mUnk_cc.mTexT = v6->mTexT;
     mUnk_cc.mWidth = mWidth;
     mUnk_cc.mHeight = mHeight;
-    mUnk_cc.mUnk_10 = mTextureWidth;
-    mUnk_cc.mUnk_12 = mTextureHeight;
-    func_020293ec(&mUnk_cc, 0);
+    mUnk_cc.mTextureWidth = mTextureWidth;
+    mUnk_cc.mTextureHeight = mTextureHeight;
+    InitQuad(&mUnk_cc, 0);
     func_02032b74(0);
     mUnk_180 = 1;
     mUnk_184 = 1;
@@ -134,7 +134,7 @@ void CEnvEffectGimickStorm::Release() {
         delete mUnk_19c;
         mUnk_19c = 0;
     }
-    mUnk_70 = 0;
+    mCounter = 0;
 }
 
 const struct Unk0209bdb8 data_0209c0c8 = {2, {0, 0}, 0x800, -32, 0};
@@ -260,7 +260,7 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
             } else {
                 mMaterial.mAlpha = v4;
             }
-            func_020292c4(&mMaterial);
+            BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
@@ -374,7 +374,7 @@ void CEnvEffMassPrimBase::func_02032e1c(struct EnvEffectParamRecord *a1) {
     mMaterial.mAlpha = a1->mAlpha;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = a1->mRed | (a1->mGreen << 5) | (a1->mBlue << 0xa);
-    func_02029298(&mMaterial);
+    InitMaterial(&mMaterial);
     mQuad.mUnk_00 = 0;
     mQuad.mUnk_02 = 0;
     mQuad.mBufferSize = 0x38;
@@ -384,9 +384,9 @@ void CEnvEffMassPrimBase::func_02032e1c(struct EnvEffectParamRecord *a1) {
     mQuad.mTexT = a1->mTexT;
     mQuad.mWidth = mWidth;
     mQuad.mHeight = mHeight;
-    mQuad.mUnk_10 = mTextureWidth;
-    mQuad.mUnk_12 = mTextureHeight;
-    func_020293ec(&mQuad, 0);
+    mQuad.mTextureWidth = mTextureWidth;
+    mQuad.mTextureHeight = mTextureHeight;
+    InitQuad(&mQuad, 0);
 }
 
 void CEnvEffMassPrimBase::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
@@ -395,12 +395,12 @@ void CEnvEffMassPrimBase::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
 
     mWidths[a1] = a2;
     mHeights[a1] = a3;
-    if (a4 == 2) {
+    if (a4 == ENV_PIVOT_TOP) {
         v1 = mWidths[a1];
         mPivotXs[a1] = v1 / 2;
         mPivotYs[a1] = 0;
     } else {
-        if (a4 == 1) {
+        if (a4 == ENV_PIVOT_BOTTOM) {
             mPivotXs[a1] = mWidths[a1] / 2;
             mPivotYs[a1] = mHeights[a1];
         } else {
@@ -447,9 +447,9 @@ void CEnvEffMassPrimBase::func_02032fe8(s32 a1, struct EnvEffectParamRecord *a2)
     mQuads[index].mTexT = a2->mTexT;
     mQuads[index].mWidth = mWidths[index];
     mQuads[index].mHeight = mHeights[index];
-    mQuads[index].mUnk_10 = mTextureWidths[index];
-    mQuads[index].mUnk_12 = mTextureHeights[index];
-    func_020293ec(&mQuads[index], a1 + 1);
+    mQuads[index].mTextureWidth = mTextureWidths[index];
+    mQuads[index].mTextureHeight = mTextureHeights[index];
+    InitQuad(&mQuads[index], a1 + 1);
 }
 
 void CEnvEffMassPrimBase::func_020330b8(s32 a1, s32 a2) {

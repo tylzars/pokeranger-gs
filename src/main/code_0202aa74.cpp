@@ -67,7 +67,7 @@ const struct Unk0209bda4 data_0209bda4[1] = {{0xe00, 0xe00, 0xe00, 0x33, 5}};
 CEnvEffectStorm::CEnvEffectStorm() {
     mUnk_218 = mUnk_220 = mUnk_22c = 0;
     mUnk_228 = 0;
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
     mUnk_e8 = 0;
@@ -80,7 +80,7 @@ void CEnvEffectStorm::Reset() {
 
     CEnvEffectBase::Reset();
     v1 = 0;
-    mUnk_70 = v1;
+    mCounter = v1;
     mTextureWidth = v1;
     mTextureHeight = v1;
     mUnk_114 = v1;
@@ -142,7 +142,7 @@ void CEnvEffectStorm::Setup(void *a1) {
     struct EnvEffectQuad spc;
 
     v1 = p1->mHeight;
-    func_02029678(p1->mX, p1->mY, p1->mWidth, v1, 0);
+    SetRectAndPivot(p1->mX, p1->mY, p1->mWidth, v1, ENV_PIVOT_CENTER);
     mUnk_f8 = p1->mUnk_1c == 0 ? 0 : 1;
     s32 count __attribute__((aligned(4))) = 8;
     v3 = p1->mUnk_2c;
@@ -161,7 +161,7 @@ void CEnvEffectStorm::Setup(void *a1) {
     mMaterial.mAlpha = 0;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
-    func_02029298(&mMaterial);
+    InitMaterial(&mMaterial);
     spc.mUnk_02 = 2;
     spc.mUnk_00 = 0;
     spc.mTexS = 0;
@@ -171,9 +171,9 @@ void CEnvEffectStorm::Setup(void *a1) {
     spc.mBufferSize = func_0202ac50_size(count);
     spc.mWidth = mWidth;
     spc.mHeight = mWidth;
-    spc.mUnk_10 = mTextureWidth;
-    spc.mUnk_12 = mTextureHeight;
-    func_020293ec(&spc, 0);
+    spc.mTextureWidth = mTextureWidth;
+    spc.mTextureHeight = mTextureHeight;
+    InitQuad(&spc, 0);
     mUnk_108 = 4;
     mUnk_10c = 8;
     mUnk_110 = (struct Unk0202ac50D *) AllocMemory(mUnk_108 * 0x4c8, 4);
@@ -206,7 +206,7 @@ void CEnvEffectStorm::Release() {
         delete mUnk_110;
         mUnk_110 = 0;
     }
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }

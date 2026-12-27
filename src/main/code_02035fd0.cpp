@@ -111,7 +111,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
             }
             break;
     }
-    a0->func_020292c4(&a0->mMaterial);
+    a0->BuildMaterial(&a0->mMaterial);
 }
 
 void CEnvEffectRuinThunderFilter::Start() {

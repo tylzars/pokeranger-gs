@@ -72,8 +72,8 @@ void CEnvEffectRain::Setup(void *a1) {
 
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
-    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    SetTexture(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     for (v1 = 0; v1 < 4; v1++) {
         v2 = p1->mUnk_2c[v1];
@@ -113,7 +113,7 @@ void CEnvEffectRain::Release() {
         delete mUnk_3e4;
         mUnk_3e4 = 0;
     }
-    mUnk_70 = 0;
+    mCounter = 0;
 }
 
 void CEnvEffectRain::Update(u32 a1) {
@@ -220,9 +220,9 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
         } else {
             mMaterial.mAlpha = v4;
         }
-        func_020292c4(&mMaterial);
+        BuildMaterial(&mMaterial);
         mMaterial.mAlpha = v2->mUnk_00;
-        func_020292c4(&mMaterial);
+        BuildMaterial(&mMaterial);
         MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
         for (v5 = 0; v5 < mUnk_174; v5++) {
             G3_PushMtx();
@@ -246,11 +246,11 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
                 } else {
                     mMaterials[1].mAlpha = v10;
                 }
-                func_020292c4(&mMaterials[1]);
+                BuildMaterial(&mMaterials[1]);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                 mQuads[1].mTexS = v8->mUnk_30.mUnk_08;
                 mQuads[1].mTexT = v8->mUnk_30.mUnk_0a;
-                func_02029424(&mQuads[1], 1);
+                BuildQuad(&mQuads[1], 1);
                 v12 = v8->mUnk_0c;
                 G3_Translate(v8->mUnk_08, v12, 0);
                 v13 = v8->mUnk_14;
@@ -332,7 +332,7 @@ void CEnvEffectRain::func_v28() {
     v2 = 0x7fff & (u16) (v1 >> 0x10);
     gRandContext.mValue = v1;
     mQuad.mTexS = mWidth * (v2 % 2);
-    func_02029424(&mQuad, 0);
+    BuildQuad(&mQuad, 0);
 }
 
 s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020031ac *a2) {

@@ -41,19 +41,19 @@ static inline u16 func_02033348_inline(s32 a0) {
 }
 
 CEnvEffectPrimTri::CEnvEffectPrimTri() {
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
 
 void CEnvEffectPrimTri::Reset() {
     CEnvEffectBase::Reset();
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
     mUnk_134 = 0;
     mDepthCount = 4;
-    func_02029678(0x40, 0x40, 0x80, 0x80, 0);
+    SetRectAndPivot(0x40, 0x40, 0x80, 0x80, ENV_PIVOT_CENTER);
 }
 
 void CEnvEffectPrimTri::Setup(void *p) {
@@ -114,7 +114,7 @@ void CEnvEffectPrimTri::Setup(void *p) {
     b->mPolygonFlags = 0;
     b->mColor = 0x7fff;
     func_02030cc8(a1->mUnk_1c, &mUnk_148);
-    func_02029298(&mMaterial);
+    InitMaterial(&mMaterial);
     v4 = a1->mUnk_0c;
     v5 = mUnk_ec;
     v6 = mUnk_f0;
@@ -144,7 +144,7 @@ extern const struct Unk0209bdb8 data_0209c0f0;
 
 void CEnvEffectPrimTri::Release() {
     CEnvEffectBase::Release();
-    mUnk_70 = 0;
+    mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
@@ -178,7 +178,7 @@ void CEnvEffectPrimTri::Update(u32 a1) {
                 a0->mUnk_e8 = 2;
             } else {
                 a0->mMaterial.mAlpha = a0->mUnk_148.mAlpha;
-                a0->func_020292c4(&a0->mMaterial);
+                a0->BuildMaterial(&a0->mMaterial);
             }
             v2 = a0->mUnk_138;
             a0->mUnk_13c = v2 / 0x10 + 1;
@@ -189,7 +189,7 @@ void CEnvEffectPrimTri::Update(u32 a1) {
             if (a0->mTimer != 0) {
                 a0->mUnk_148.func_02030e3c(0);
                 a0->mMaterial.mAlpha = a0->mUnk_148.mAlpha;
-                a0->func_020292c4(&a0->mMaterial);
+                a0->BuildMaterial(&a0->mMaterial);
                 a0->mTimer = a0->mTimer - 1;
             } else {
                 func_02030dc8(&data_0209c0dc, &a0->mUnk_148);
@@ -202,7 +202,7 @@ void CEnvEffectPrimTri::Update(u32 a1) {
                 a0->CEnvEffectBase::SetVisible(0, -1);
             } else {
                 a0->mMaterial.mAlpha = a0->mUnk_148.mAlpha;
-                a0->func_020292c4(&a0->mMaterial);
+                a0->BuildMaterial(&a0->mMaterial);
             }
             break;
     }
@@ -306,7 +306,7 @@ void CEnvEffectPrimTri::func_v27() {
     v8 = FX_Mul(v3, v5);
     v9 = FX_Mul(v3, v6);
     if (a0->mUnk_140 % a0->mUnk_13c == 0) {
-        a0->mUnk_70 = a0->mUnk_70 + 1;
+        a0->mCounter = a0->mCounter + 1;
     }
     if (v7->mUnk_00 == 1) {
         v10 = a0->mTextureWidth;
@@ -317,12 +317,12 @@ void CEnvEffectPrimTri::func_v27() {
         v15 = v7->mUnk_02 * 0x1000;
         a0->mUnk_fc = FX_Mul(v14, v15);
     } else {
-        v16 = a0->mUnk_70 * 0x1000;
+        v16 = a0->mCounter * 0x1000;
         v17 = FX_Mul(v16, v8);
         a0->mUnk_fc = v17;
         if (a0->mUnk_104 < v17 || a0->mUnk_108 > v17) {
             a0->mUnk_fc = 0;
-            a0->mUnk_70 = 0;
+            a0->mCounter = 0;
         }
     }
     if (v7->mUnk_00 == 2) {
@@ -331,14 +331,14 @@ void CEnvEffectPrimTri::func_v27() {
         a0->mUnk_100 = FX_Mul(v18, v19);
         return;
     }
-    v20 = a0->mUnk_70 << 0xc;
+    v20 = a0->mCounter << 0xc;
     v21 = FX_Mul(v20, v9);
     a0->mUnk_100 = v21;
     if (a0->mUnk_10c >= v21 && a0->mUnk_110 <= v21) {
         return;
     }
     a0->mUnk_100 = 0;
-    a0->mUnk_70 = 0;
+    a0->mCounter = 0;
 }
 
 void CEnvEffectPrimTri::func_02033c28() {

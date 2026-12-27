@@ -76,18 +76,18 @@ void CEnvEffectEventSign::Setup(void *a1) {
         mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
     }
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
+    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     mTimer = mUnk_f8->mUnk_06;
     SetEffectId(p1->mUnk_74);
-    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    SetTexture(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     mUnk_fc->func_020305c4(&mUnk_124);
     mUnk_f8->func_02030ad0(&mUnk_164, 1);
     mUnk_f0 = 0;
     mUnk_f4 = 0;
-    func_02029290(1);
+    SetFollowsCamera(TRUE);
     mMaterial.mPolygonId = 0x30;
     func_v27(0);
 }
@@ -132,7 +132,7 @@ void CEnvEffectEventSign::func_v29() {
     } else if (v3 == 1) {
         mUnk_164.func_02030e3c(0);
         mMaterial.mAlpha = mUnk_164.mAlpha;
-        func_020292c4(&mMaterial);
+        BuildMaterial(&mMaterial);
         if (mUnk_f4 == 2) {
             EnvEffectParams sp8c;
             Unk020031acB sp8(*&mUnk_3c8);
@@ -192,11 +192,11 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
             } else {
                 mMaterial.mAlpha = v4;
             }
-            func_020292c4(&mMaterial);
+            BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             mQuad.mTexS = v3->mUnk_4c;
             mQuad.mTexT = v3->mUnk_4e;
-            func_02029424(&mQuad, 0);
+            BuildQuad(&mQuad, 0);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
             v7 = mUnk_124.mUnk_00.mUnk_10;
