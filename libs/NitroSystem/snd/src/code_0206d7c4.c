@@ -3,8 +3,7 @@
 #include "code_0207a7c0.h"
 #include "code_0207aaf8.h"
 #include "code_02080714.h"
-
-extern NNSFndList sStrmList;
+#include "sound_stream_channels_and_buffers.h"
 
 // Stops the timers and the sleep callbacks of a started stream, waits for the sound commands, and shuts it down.
 void ForceStopStrm(NNSSndStrm *stream) {

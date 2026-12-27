@@ -1,6 +1,5 @@
 #include "code_02076ae4.h"
-
-extern char SDK_IRQ_STACKSIZE[];
+#include "stack_sizes.h"
 
 // Writes the check values at both ends of the interrupt stack.
 void OS_SetIrqStackChecker(void) {

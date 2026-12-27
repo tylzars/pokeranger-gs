@@ -2,9 +2,7 @@
 #include "code_02077c2c.h"
 #include "code_020781a8.h"
 #include "code_02076810.h"
-
-extern char SDK_IRQ_STACKSIZE[];
-extern char SDK_SYS_STACKSIZE[];
+#include "stack_sizes.h"
 
 void *OS_GetInitArenaHi(OSArenaId id) {
     switch (id) {

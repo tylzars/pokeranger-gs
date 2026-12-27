@@ -26,6 +26,7 @@
 #include "code_0207f908.h"
 #include "mi_memory.h"
 #include "thread_context_save_and_load.h"
+#include "stack_sizes.h"
 
 // Adds 1 to the thread id counter and returns the new value.
 u32 OSi_GetUnusedThreadId(void) {
@@ -192,8 +193,6 @@ void OSi_RescheduleThread(void) {
     OS_LoadContext(next);
 }
 
-extern char SDK_SYS_STACKSIZE[];
-extern char SDK_IRQ_STACKSIZE[];
 OSThreadSys gThreadSystem;
 
 void OS_InitThread(void) {

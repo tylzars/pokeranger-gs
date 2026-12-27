@@ -11,6 +11,8 @@ extern "C" {
 void InitStrm(NNSSndStrm *stream);
 s32 AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels);
 
+extern NNSFndList sStrmList;
+
 #ifdef __cplusplus
 }
 #endif

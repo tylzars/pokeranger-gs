@@ -54,6 +54,7 @@
 #include "registers.h"
 #include "main/code_0205b768.h"
 #include "main/scene_ids.h"
+#include "overlay_ids.h"
 
 s32 gLoadedOverlayId = -1;
 BOOL gIsWifiOverlayLoaded;
@@ -65,10 +66,6 @@ void CreateSceneWithCaptureToFieldP(s32 sceneId) {
     }
     CreateScene(sceneId);
 }
-
-extern "C" char SDK_OVERLAY_OV004_ID[];
-
-extern "C" char SDK_OVERLAY_OV004_ID[];
 
 s32 LoadOverlayAndGetHeapRange(s32 overlayId, void **heapStart, void **heapEnd, BOOL loadsWifiOverlay) {
     s32 loadedId;

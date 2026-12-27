@@ -3,8 +3,7 @@
 #include "code_0207a7c0.h"
 #include "code_02080714.h"
 #include "finished_command_and_player_status.h"
-
-extern NNSSndStrmChannel sStrmChannel[16];
+#include "code_0206d868.h"
 
 void NNS_SndStrmStart(NNSSndStrm *stream) {
     SND_StartTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);

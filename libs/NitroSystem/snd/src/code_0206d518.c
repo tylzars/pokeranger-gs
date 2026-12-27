@@ -6,9 +6,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0206c928.h"
 #include "code_0206d878.h"
-
-extern NNSFndList sStrmList;
-extern NNSSndStrmChannel sStrmChannel[16];
+#include "sound_stream_channels_and_buffers.h"
 
 // Sets up the channels, alarm and buffers of a stream and fills the first blocks.
 BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,

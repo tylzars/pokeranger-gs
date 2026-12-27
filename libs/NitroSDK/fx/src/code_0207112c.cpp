@@ -3,8 +3,7 @@
 #include "code_020714b8.h"
 #include "code_020727d4.h"
 #include "fx_cp.h"
-
-extern "C" void MI_Copy48B(const void *src, void *dest);
+#include "cpu_copy_fill.h"
 
 s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     MtxFx43 resultBuffer;

@@ -22,19 +22,7 @@
 #include "code_022a5324.h"
 #include "code_022a7bd8.h"
 #include "code_02273f6c.h"
-
-extern struct CPSCaInfo gGlobalSignRootCaInfo;
-extern struct CPSCaInfo gBaltimoreRootCaInfo;
-extern struct CPSCaInfo gGteGlobalRootCaInfo;
-extern struct CPSCaInfo gGteRootCaInfo;
-extern struct CPSCaInfo gNintendoCaInfo;
-extern struct CPSCaInfo gThawtePremiumServerCaInfo;
-extern struct CPSCaInfo gThawteServerCaInfo;
-extern struct CPSCaInfo gVeriSignClass3G2CaInfo;
-extern struct CPSCaInfo gVeriSignClass3G3CaInfo;
-extern struct CPSCaInfo gVeriSignClass3CaInfo;
-extern struct CPSCaInfo gRsaSecureServerCaInfo;
-extern struct CPSCaInfo gGlobalSignRootR2CaInfo;
+#include "root_ca_certificates.h"
 
 struct CPSCaInfo *gCaInfoTable[12] = {
     &gVeriSignClass3G3CaInfo, &gVeriSignClass3G2CaInfo,    &gVeriSignClass3CaInfo,   &gRsaSecureServerCaInfo,

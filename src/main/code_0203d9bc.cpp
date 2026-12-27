@@ -1,39 +1,7 @@
 #include "main/code_0203d9bc.h"
 #include "main/code_0203e6e4.h"
 #include "main/scene_ids.h"
-
-extern "C" char SDK_OVERLAY_OV001_ID[];
-extern "C" char SDK_OVERLAY_OV002_ID[];
-extern "C" char SDK_OVERLAY_OV003_ID[];
-extern "C" char SDK_OVERLAY_OV005_ID[];
-extern "C" char SDK_OVERLAY_OV006_ID[];
-extern "C" char SDK_OVERLAY_OV007_ID[];
-extern "C" char SDK_OVERLAY_OV008_ID[];
-extern "C" char SDK_OVERLAY_OV009_ID[];
-extern "C" char SDK_OVERLAY_OV010_ID[];
-extern "C" char SDK_OVERLAY_OV011_ID[];
-extern "C" char SDK_OVERLAY_OV012_ID[];
-extern "C" char SDK_OVERLAY_OV013_ID[];
-extern "C" char SDK_OVERLAY_OV014_ID[];
-extern "C" char SDK_OVERLAY_OV015_ID[];
-extern "C" char SDK_OVERLAY_OV016_ID[];
-extern "C" char SDK_OVERLAY_OV017_ID[];
-extern "C" char SDK_OVERLAY_OV018_ID[];
-extern "C" char SDK_OVERLAY_OV019_ID[];
-extern "C" char SDK_OVERLAY_OV020_ID[];
-extern "C" char SDK_OVERLAY_OV021_ID[];
-extern "C" char SDK_OVERLAY_OV022_ID[];
-extern "C" char SDK_OVERLAY_OV023_ID[];
-extern "C" char SDK_OVERLAY_OV024_ID[];
-extern "C" char SDK_OVERLAY_OV025_ID[];
-extern "C" char SDK_OVERLAY_OV026_ID[];
-extern "C" char SDK_OVERLAY_OV027_ID[];
-extern "C" char SDK_OVERLAY_OV028_ID[];
-extern "C" char SDK_OVERLAY_OV029_ID[];
-extern "C" char SDK_OVERLAY_OV030_ID[];
-extern "C" char SDK_OVERLAY_OV031_ID[];
-extern "C" char SDK_OVERLAY_OV032_ID[];
-extern "C" char SDK_OVERLAY_OV033_ID[];
+#include "overlay_ids.h"
 
 s32 LoadSceneOverlayAndGetHeapRange(s32 sceneId, void **heapStart, void **heapEnd) {
     s32 result;

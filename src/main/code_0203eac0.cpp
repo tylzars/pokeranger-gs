@@ -56,12 +56,9 @@
 #include "registers.h"
 #include "main/code_0205b768.h"
 #include "main/code_0205c3a4.h"
+#include "overlay_ids.h"
 
 CFieldCaptureLine gFieldCaptureLine;
-
-extern "C" char SDK_OVERLAY_OV004_ID[];
-
-extern "C" char SDK_OVERLAY_OV004_ID[];
 
 void CFieldCaptureLine::Clear() {
     mPointCount = 0;
