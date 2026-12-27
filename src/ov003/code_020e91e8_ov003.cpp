@@ -49,20 +49,20 @@ const Unkov003_020e9580D data_ov003_021196f4[7] = {
     {{0, 0, 1}, 10}, {{327681, 15, 1}, 15}, {{1, 0, 0}, 5},
 };
 
-const Unkov003_020e9580D *data_ov003_0211e658;
+Unkov003_020e9210 data_ov003_0211e658;
 
-void func_ov003_020e9210(const Unkov003_020e9580D **a0) {
-    *a0 = 0;
+void Unkov003_020e9210::func_ov003_020e9210() {
+    mUnk_00 = 0;
 }
 
-void func_ov003_020e921c(const Unkov003_020e9580D **a0) {
-    *a0 = data_ov003_021196f4;
+void Unkov003_020e9210::func_ov003_020e921c() {
+    mUnk_00 = data_ov003_021196f4;
 }
 
-const Unkov003_020e9580D *func_ov003_020e922c(const Unkov003_020e9580D **a0, s32 a1) {
-    return *a0 + a1;
+const Unkov003_020e9580D *Unkov003_020e9210::func_ov003_020e922c(s32 a1) {
+    return mUnk_00 + a1;
 }
 
 void CCapturePokeAssist::func_ov003_020e9238() {
-    mUnk_54 = func_ov003_020e922c(&data_ov003_0211e658, func_v10());
+    mUnk_54 = data_ov003_0211e658.func_ov003_020e922c(func_v10());
 }

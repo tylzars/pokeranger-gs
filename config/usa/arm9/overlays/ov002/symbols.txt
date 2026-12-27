@@ -2046,7 +2046,7 @@ _Z19func_ov002_0211f93cv kind:function(arm,size=0x58) addr:0x0211f93c
 _Z19func_ov002_0211f994Pi kind:function(arm,size=0x4c) addr:0x0211f994
 @7000 kind:data(any) addr:0x0211f9e0 local
 data_ov002_0211f9f0 kind:data(any) addr:0x0211f9f0
-@8371 kind:data(any) addr:0x0211fa00 local
+@8368 kind:data(any) addr:0x0211fa00 local
 data_ov002_0211fa30 kind:data(any) addr:0x0211fa30 local
 data_ov002_0211fa38 kind:data(any) addr:0x0211fa38
 data_ov002_0211fa40 kind:data(any) addr:0x0211fa40
@@ -2057,11 +2057,11 @@ data_ov002_0211faa4 kind:data(any) addr:0x0211faa4
 data_ov002_0211fadc kind:data(byte[6]) addr:0x0211fadc
 data_ov002_0211fae2 kind:data(byte[6]) addr:0x0211fae2
 data_ov002_0211fae8 kind:data(any) addr:0x0211fae8
-@7885 kind:data(any) addr:0x0211fb30 local
-@7887 kind:data(any) addr:0x0211fb4c local
-@7977 kind:data(any) addr:0x0211fb68 local
+@7882 kind:data(any) addr:0x0211fb30 local
+@7884 kind:data(any) addr:0x0211fb4c local
+@7974 kind:data(any) addr:0x0211fb68 local
 data_ov002_0211fb88 kind:data(any) addr:0x0211fb88
-@8502 kind:data(any) addr:0x0211fb94 local
+@8499 kind:data(any) addr:0x0211fb94 local
 data_ov002_0211fbc4 kind:data(byte[5]) addr:0x0211fbc4 local
 @7608 kind:data(any) addr:0x0211fbcc local
 @7726 kind:data(any) addr:0x0211fbfc local
@@ -2199,7 +2199,7 @@ _ZTS13CFieldContext kind:data(any) addr:0x021209ec
 _ZTS14CFieldContextP kind:data(byte[17]) addr:0x021209fc
 _ZTV13CFieldContext kind:data(any) addr:0x02120a10
 _ZTV14CFieldContextP kind:data(any) addr:0x02120aa8
-@11815 kind:data(byte[11]) addr:0x02120b40 local
+@11812 kind:data(byte[11]) addr:0x02120b40 local
 _ZTI17CFieldColorFilter kind:data(any) addr:0x02120b4c weak
 _ZTS17CFieldColorFilter kind:data(any) addr:0x02120b58 weak
 _ZTV17CFieldColorFilter kind:data(any) addr:0x02120b6c
@@ -2487,26 +2487,26 @@ _ZTV19CFieldPlayerControl kind:data(any) addr:0x0212451c
 _ZTS17CFieldPlayerGauge kind:data(any) addr:0x02124568 weak
 _ZTI17CFieldPlayerGauge kind:data(any) addr:0x0212457c weak
 _ZTV17CFieldPlayerGauge kind:data(any) addr:0x021245a4
-@7579 kind:data(byte[10]) addr:0x02124614 local
-@7580 kind:data(byte[10]) addr:0x02124620 local
-@7278 kind:data(byte[6]) addr:0x0212462c local
-@7287 kind:data(byte[7]) addr:0x02124634 local
+@7576 kind:data(byte[10]) addr:0x02124614 local
+@7577 kind:data(byte[10]) addr:0x02124620 local
+@7275 kind:data(byte[6]) addr:0x0212462c local
+@7284 kind:data(byte[7]) addr:0x02124634 local
 data_ov002_0212463c kind:data(byte[6]) addr:0x0212463c
 data_ov002_02124644 kind:data(byte[5]) addr:0x02124644
 _ZTI15CFieldNpcManage kind:data(any) addr:0x0212464c weak
 _ZTS15CFieldNpcManage kind:data(byte[18]) addr:0x02124658 weak
 _ZTV15CFieldNpcManage kind:data(any) addr:0x0212466c
 _ZTV9CFieldNpc kind:data(any) addr:0x02124698
-@7890 kind:data(byte[10]) addr:0x02124744 local
+@7887 kind:data(byte[10]) addr:0x02124744 local
 _ZTI11CFieldUpper kind:data(any) addr:0x02124750 weak
 _ZTS11CFieldUpper kind:data(byte[14]) addr:0x02124758 weak
 _ZTV11CFieldUpper kind:data(any) addr:0x02124768
-@8109 kind:data(byte[23]) addr:0x02124798 local
-@8110 kind:data(byte[1]) addr:0x021247b0 local
+@8106 kind:data(byte[23]) addr:0x02124798 local
+@8107 kind:data(byte[1]) addr:0x021247b0 local
 data_ov002_021247b4 kind:data(any) addr:0x021247b4
-data_ov002_021247bc$7821 kind:data(any) addr:0x021247bc local
-data_ov002_021247d8$7820 kind:data(any) addr:0x021247d8 local
-data_ov002_021247f4$7940 kind:data(any) addr:0x021247f4 local
+data_ov002_021247bc$7818 kind:data(any) addr:0x021247bc local
+data_ov002_021247d8$7817 kind:data(any) addr:0x021247d8 local
+data_ov002_021247f4$7937 kind:data(any) addr:0x021247f4 local
 _ZTI16CUpperScreenBase kind:data(any) addr:0x021249e4 weak
 _ZTI17CFieldUpperNormal kind:data(any) addr:0x021249ec weak
 _ZTI22CUpperScreenBaseReload kind:data(any) addr:0x021249f8 weak
@@ -2548,8 +2548,8 @@ _ZTV19CCommuPokemonManage kind:data(any) addr:0x02124f88
 _ZTI13CCommuContext kind:data(any) addr:0x02124fb8 weak
 _ZTS13CCommuContext kind:data(any) addr:0x02124fc4 weak
 _ZTV13CCommuContext kind:data(any) addr:0x02124fd4
-@10656 kind:data(byte[9]) addr:0x02125088 local
-@10657 kind:data(byte[5]) addr:0x02125094 local
+@10653 kind:data(byte[9]) addr:0x02125088 local
+@10654 kind:data(byte[5]) addr:0x02125094 local
 _ZTI18CCommuPlayerManage kind:data(any) addr:0x0212509c weak
 _ZTS18CCommuPlayerManage kind:data(byte[21]) addr:0x021250a8 weak
 _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
@@ -2611,19 +2611,19 @@ __FUNCTION__$7330 kind:data(byte[13]) addr:0x021257d0 local
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
 @8538 kind:data(byte[17]) addr:0x02125830 local
-__FUNCTION__$9939 kind:data(any) addr:0x02125844 local
+__FUNCTION__$9936 kind:data(any) addr:0x02125844 local
 data_ov002_02125860 kind:data(any) addr:0x02125860
-@11076 kind:data(byte[23]) addr:0x02125d00 local
-@11077 kind:data(byte[1]) addr:0x02125d18 local
-@11578 kind:data(byte[31]) addr:0x02125d1c local
+@11073 kind:data(byte[23]) addr:0x02125d00 local
+@11074 kind:data(byte[1]) addr:0x02125d18 local
+@11575 kind:data(byte[31]) addr:0x02125d1c local
 data_ov002_02125d3c kind:data(any) addr:0x02125d3c
 data_ov002_02125e74 kind:data(any) addr:0x02125e74
 data_ov002_02125fdc kind:data(any) addr:0x02125fdc
 data_ov002_021260c0 kind:data(any) addr:0x021260c0
 data_ov002_021260e0 kind:bss(size=0x4) addr:0x021260e0
-@8333 kind:bss addr:0x021260e4 local
+@8330 kind:bss addr:0x021260e4 local
 data_ov002_021260f0 kind:bss(size=0x3c) addr:0x021260f0
-@8303 kind:bss addr:0x0212612c local
+@8300 kind:bss addr:0x0212612c local
 data_ov002_02126138 kind:bss(size=0x14) addr:0x02126138
 @5529 kind:bss addr:0x0212614c local
 data_ov002_02126158 kind:bss(size=0x88) addr:0x02126158
@@ -2680,10 +2680,10 @@ data_ov002_0212991c kind:bss(size=0x4) addr:0x0212991c
 @6247 kind:bss addr:0x02129920 local
 data_ov002_0212992c kind:bss(size=0x14) addr:0x0212992c
 data_ov002_02129940 kind:bss addr:0x02129940
-@7435 kind:bss(size=0xc) addr:0x02129948 local
-@7315 kind:bss addr:0x02129954 local
+@7432 kind:bss(size=0xc) addr:0x02129948 local
+@7312 kind:bss addr:0x02129954 local
 data_ov002_02129960 kind:bss(size=0x14) addr:0x02129960
-@7633 kind:bss addr:0x02129974 local
+@7630 kind:bss addr:0x02129974 local
 data_ov002_02129980 kind:bss(size=0x20) addr:0x02129980
 data_ov002_021299a0 kind:bss(size=0x4) addr:0x021299a0
 @2967 kind:bss addr:0x021299a4 local

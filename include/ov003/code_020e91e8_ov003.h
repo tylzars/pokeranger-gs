@@ -118,7 +118,13 @@ struct Unkov003_020e99d0Z {
 
 extern const struct Unkov003_020e9580D data_ov003_021196f4[7];
 
-void func_ov003_020e9210(const struct Unkov003_020e9580D **a0);
-void func_ov003_020e921c(const struct Unkov003_020e9580D **a0);
-const struct Unkov003_020e9580D *func_ov003_020e922c(const struct Unkov003_020e9580D **a0, s32 a1);
+// Hands out the rows of the capture assist table.
+class Unkov003_020e9210 {
+public:
+    void func_ov003_020e9210();
+    void func_ov003_020e921c();
+    const struct Unkov003_020e9580D *func_ov003_020e922c(s32 a1);
+
+    /* 00 */ const struct Unkov003_020e9580D *mUnk_00;
+};
 s32 func_ov003_020e9b44(s32 a0, s32 a1);

@@ -1,8 +1,8 @@
 #pragma once
 
 struct UnkStruct_0200ab40;
-#include "upper_screen_base.h"
 #include "types.h"
+#include "upper_screen_base.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02060000.h"
@@ -16,30 +16,6 @@ class CCaptureUpperNormalScreen;
 
 class CCaptureUpperClearScreen;
 class CUpperScreenBase;
-
-class CCaptureUpper {
-public:
-    CCaptureUpper();
-    void func_ov003_020d59e4();
-    void func_ov003_020d5a50(s32 a1);
-    void func_ov003_020d5ca0();
-    void func_ov003_020d5c00(s32 a1);
-    void func_ov003_020d5c54(s32 a1);
-    virtual ~CCaptureUpper();
-    virtual void func_v2();
-    virtual s32 func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ CUpperScreenBase *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
 
 class CCaptureUpperClearScreen : public CUpperScreenBase {
 public:
@@ -126,3 +102,5 @@ public:
 };
 
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3);
+
+#include "ov003/code_020d5974.h"
