@@ -155,13 +155,13 @@ void CMultiPlayToFieldScene::LoadResource() {
         s32 v6 = v4->mUnk_1af4 ^ v4->mUnk_1dbc;
         v6 += v10->mUnk_2c;
         s32 v5 = v4->mUnk_1af8 ^ v4->mUnk_1db8;
-        s32 *v7 = (s32 *) data_020bd4e8.func_0205f634(v5);
-        while (v7 != NULL && *v7 > 0 && v6 >= *v7) {
-            v6 -= *v7;
+        Unk0205f634 *v7 = data_020bd4e8.func_0205f634(v5);
+        while (v7 != NULL && v7->mUnk_00 > 0 && v6 >= v7->mUnk_00) {
+            v6 -= v7->mUnk_00;
             v5++;
-            v7 = (s32 *) data_020bd4e8.func_0205f634(v5);
+            v7 = data_020bd4e8.func_0205f634(v5);
         }
-        if (*v7 <= 0) {
+        if (v7->mUnk_00 <= 0) {
             v6 = 0;
         }
         func_0205ea50((s32) v1, v6);

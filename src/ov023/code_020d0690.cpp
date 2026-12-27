@@ -161,7 +161,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
             mUnk_994.func_ov023_020d5fcc();
         }
     }
-    func_ov023_020d8120((u8 *) &mUnk_1634, a1);
+    func_ov023_020d8120(&mUnk_1634, a1);
     mUnk_96c.func_ov023_020d1140(a1);
     data_020b6468.func_020232c8(a1);
 }

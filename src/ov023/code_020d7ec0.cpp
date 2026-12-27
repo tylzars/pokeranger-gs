@@ -112,7 +112,7 @@ void func_ov023_020d8110(s32 a0) {
 
 void func_ov023_020d811c(void) {}
 
-void func_ov023_020d8120(u8 *a0, s32 a1) {}
+void func_ov023_020d8120(Unkov023_020d8004 *a0, s32 a1) {}
 
 CWaterObjTitle::CWaterObjTitle() {}
 

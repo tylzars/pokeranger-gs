@@ -2920,7 +2920,7 @@ alias func_ov023_020d8004 _ZN17Unkov023_020d8004C1Ev 0
 alias func_ov023_020d8008 _ZN17Unkov023_020d8004D1Ev 0
 alias func_ov023_020d8110 _Z19func_ov023_020d8110i 0
 alias func_ov023_020d811c _Z19func_ov023_020d811cv 0
-alias func_ov023_020d8120 _Z19func_ov023_020d8120Phi 0
+alias func_ov023_020d8120 _Z19func_ov023_020d8120P17Unkov023_020d8004i 0
 alias func_ov023_020d83c0 _ZN17Unkov023_020d83c0C1Ev 0
 alias func_ov023_020d83c4 _ZN17Unkov023_020d83c0D1Ev 0
 alias func_ov023_020d8718 _Z19func_ov023_020d8718i 0

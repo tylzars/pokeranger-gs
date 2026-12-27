@@ -70,7 +70,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     v2 = data_020bd3f4.func_0205f364(v1);
     data_020bd32c.func_0205c310();
     data_020bd32c.func_0205c668();
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = *(u16 *) v2;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = v2->mUnk_00;
     Set31_(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, v2->mUnk_04 << 0xc,
            v2->mUnk_06 << 0xc);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
