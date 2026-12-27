@@ -49,45 +49,45 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_021198c8.h"
 
-CCaptureRunawayState data_ov003_02122538;
+CCaptureRunawayState gCaptureRunawayState;
 
 CCaptureRunawayState::CCaptureRunawayState() {}
 
-void CCaptureRunawayState::Init(CCaptureContext *a1) {
-    CapturePlayerManage *v1;
+void CCaptureRunawayState::Init(CCaptureContext *context) {
+    CapturePlayerManage *playerManage;
 
-    a1->mProgress = 4;
-    v1 = gCapturePlayerManage;
-    if (v1 != 0) {
-        v1->StopPichuSupportTwin();
+    context->mProgress = 4;
+    playerManage = gCapturePlayerManage;
+    if (playerManage != NULL) {
+        playerManage->StopPichuSupportTwin();
     }
-    mUnk_08 = 0;
+    mRunawayFrames = 0;
 }
 
-void CCaptureRunawayState::Proc(CCaptureContext *a1, s32 a2) {
-    CaptureCommand b4;
+void CCaptureRunawayState::Proc(CCaptureContext *context, s32 frames) {
+    CaptureCommand command;
 
-    func_ov003_020faee8(a1, a2, gCaptureCommandManage, &b4);
+    ProcMain(context, frames, gCaptureCommandManage, &command);
 }
 
-s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3,
-                                              CaptureCommand *a4) {
-    s32 v1;
+s32 CCaptureRunawayState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                   CaptureCommand *command) {
+    s32 runawayFrames;
 
-    v1 = mUnk_08 + 1;
-    mUnk_08 = v1;
-    if (v1 == 0x3c) {
-        a4->mCommand = CAPTURE_COMMAND_LEAVE;
-        a3->StoreCommand(a4, 1);
-        return 1;
+    runawayFrames = mRunawayFrames + 1;
+    mRunawayFrames = runawayFrames;
+    if (runawayFrames == 0x3c) {
+        command->mCommand = CAPTURE_COMMAND_LEAVE;
+        commandManage->StoreCommand(command, 1);
+        return TRUE;
     }
-    if (v1 == 0x1e) {
+    if (runawayFrames == 0x1e) {
         gScreenFaders.StartFadeOut(0, 0x1e, 1);
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
     }
-    return 0;
+    return FALSE;
 }
 
-void CCaptureRunawayState::Leave(CCaptureContext *a1) {}
+void CCaptureRunawayState::Leave(CCaptureContext *context) {}
 
 void CCaptureRunawayState::Draw() {}

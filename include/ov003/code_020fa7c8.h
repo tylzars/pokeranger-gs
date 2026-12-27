@@ -7,93 +7,94 @@
 class CCaptureResultState;
 class CCaptureContext;
 struct Unk01ff8050B;
-struct Unkov003_020fb218B;
+struct CaptureResultCommand;
 class CCapturePlayer;
 class CCaptureCommandManage;
 
 class CCaptureNormalState : public CCaptureState {
 public:
     CCaptureNormalState();
-    s32 func_ov003_020fa820(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, s32 *a4);
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, s32 *command);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
+    virtual void Leave(class CCaptureContext *context);
 
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mUnused08;
 };
 
 class CCaptureWinState : public CCaptureState {
 public:
     CCaptureWinState();
-    s32 func_ov003_020fac58(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
-    /* 08 */ s32 mUnk_08;
+    virtual void Leave(class CCaptureContext *context);
+    /* 08 */ s32 mWinFrames;
 };
 
 struct CaptureCommand;
 class CCaptureLoseState : public CCaptureState {
 public:
     CCaptureLoseState();
-    s32 func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, CaptureCommand *a4);
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    s32 ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage, CaptureCommand *command);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
+    virtual void Leave(class CCaptureContext *context);
 
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ s32 mLoseState;
+    /* 10 */ s32 mLoseFrames;
 };
 
 class CCaptureRunawayState : public CCaptureState {
 public:
     CCaptureRunawayState();
-    s32 func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, CaptureCommand *a4);
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    s32 ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage, CaptureCommand *command);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
+    virtual void Leave(class CCaptureContext *context);
 
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mRunawayFrames;
 };
 
 class CCaptureRewardState : public CCaptureState {
 public:
     CCaptureRewardState();
-    s32 func_ov003_020fafd8(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    virtual void Leave(class CCaptureContext *context);
+    /* 08 */ s32 mUnused08;
+    /* 0c */ s32 mRewardState;
 };
 
 class CCaptureResultState : public CCaptureState {
 public:
     CCaptureResultState();
     ~CCaptureResultState();
-    void func_ov003_020fb4a8();
-    void func_ov003_020fb5f8(CCaptureContext *a1);
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    void SetupBlinkingText();
+    void ChooseNextState(CCaptureContext *context);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual s32 UpdateAfterVBlank();
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
-    s32 ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, struct Unkov003_020fb218B *a4);
+    virtual void Leave(class CCaptureContext *context);
+    s32 ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                 struct CaptureResultCommand *command);
 
-    /* 008 */ class CCapturePlayer *mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ ObjFiles mUnk_10;
-    /* 088 */ CG2DCell mUnk_88;
-    /* 110 */ class COBJText *mUnk_110;
+    /* 008 */ class CCapturePlayer *mPlayer;
+    /* 00c */ BOOL mIsBlinkLit;
+    /* 010 */ ObjFiles mObjFiles;
+    /* 088 */ CG2DCell mCell;
+    /* 110 */ class COBJText *mText;
 };
 
-struct Unkov003_020fb218B {
+struct CaptureResultCommand {
     /* 0 */ u8 pad_00[0x1];
-    /* 1 */ u8 mUnk_01;
+    /* 1 */ u8 mCommand;
 };

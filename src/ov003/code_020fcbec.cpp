@@ -51,53 +51,53 @@
 #include "main/code_02003060.h"
 
 CCaptureIntrusionState::CCaptureIntrusionState() {
-    mUnk_08 = 0;
-    mUnk_0c = 8;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
+    mIntrusionFrames = 0;
+    mIntrusionState = 8;
+    mUnused10 = 0;
+    mScrollX = 0;
+    mIcons = NULL;
+    mIconCount = 0;
 }
 
-void CCaptureIntrusionState::Init(CCaptureContext *a1) {
-    a1->ResetForIntrusion();
+void CCaptureIntrusionState::Init(CCaptureContext *context) {
+    context->ResetForIntrusion();
     gScreenFaders.StartFadeOut(0, 5, 1);
-    mUnk_18 = 0;
-    func_ov003_020fcd44(0);
+    mIsHostDone = FALSE;
+    SetIntrusionState(0);
 }
 
-void CCaptureIntrusionState::Leave(CCaptureContext *a1) {
-    if (mUnk_1c != 0) {
-        delete mUnk_1c;
-        mUnk_1c = 0;
+void CCaptureIntrusionState::Leave(CCaptureContext *context) {
+    if (mIcons != NULL) {
+        delete mIcons;
+        mIcons = NULL;
     }
-    mUnk_20 = 0;
+    mIconCount = 0;
 }
 
-struct Unkov003_020fd260 *CCaptureIntrusionState::func_ov003_020fcc84() {
-    s32 v1;
-
-    for (v1 = 0; v1 < mUnk_20; v1++) {
-        if (func_ov003_020fd2b4(&mUnk_1c[v1].mUnk_00) != 0) {
-            return &mUnk_1c[v1];
-        }
-    }
-    return 0;
-}
-
-void CCaptureIntrusionState::Proc(CCaptureContext *a1, s32 a2) {
-    u8 sp4[12];
+struct CaptureIntrusionIcon *CCaptureIntrusionState::FindFreeIcon() {
     s32 i;
 
-    func_ov003_020fcd54(a1, a2, gCaptureCommandManage, sp4);
-    for (i = 0; i < mUnk_20; i++) {
-        func_ov003_020fd36c(&mUnk_1c[i]);
+    for (i = 0; i < mIconCount; i++) {
+        if (IsCaptureIntrusionIconFree(&mIcons[i].mState) != FALSE) {
+            return &mIcons[i];
+        }
+    }
+    return NULL;
+}
+
+void CCaptureIntrusionState::Proc(CCaptureContext *context, s32 frames) {
+    u8 command[12];
+    s32 i;
+
+    ProcMain(context, frames, gCaptureCommandManage, command);
+    for (i = 0; i < mIconCount; i++) {
+        UpdateCaptureIntrusionIcon(&mIcons[i]);
     }
 }
 
-void CCaptureIntrusionState::func_ov003_020fcd44(s32 a1) {
-    mUnk_08 = 0;
-    mUnk_0c = a1;
+void CCaptureIntrusionState::SetIntrusionState(s32 state) {
+    mIntrusionFrames = 0;
+    mIntrusionState = state;
 }
 
-CCaptureIntrusionState data_ov003_021227ec;
+CCaptureIntrusionState gCaptureIntrusionState;

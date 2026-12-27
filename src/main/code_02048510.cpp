@@ -24,7 +24,7 @@ u8 gSendBuffers[2][0x1c0];
 u8 gReceiveBuffers[2][0x3c0];
 
 struct CaptureTouchData *GetCaptureTouchData(void) {
-    return (struct CaptureTouchData *) data_ov003_0212282c;
+    return (struct CaptureTouchData *) gCaptureTouchData;
 }
 
 CCommuWireless::CCommuWireless() {}

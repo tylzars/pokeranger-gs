@@ -905,12 +905,12 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
     virtual void SetContext();
-    void func_ov003_020fe888();
+    void SendOwnRecords();
 
     /* 18 */ class CCommuFieldUpper *mUnk_18;
-    void func_ov003_020fe590();
-    void func_ov003_020fe6bc();
-    void func_ov003_020fe76c();
+    void ReceiveHostAndPlayerStates();
+    void ReceiveRecordsAsHost();
+    void ReceiveRecordsAsMember();
 };
 
 class CSkyScene : public CScene {

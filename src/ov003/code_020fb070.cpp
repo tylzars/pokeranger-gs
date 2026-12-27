@@ -64,97 +64,98 @@
 #include "ov003/code_020da4c8.h"
 #include "registers.h"
 
-CCaptureResultState data_ov003_02122560;
+CCaptureResultState gCaptureResultState;
 
 CCaptureResultState::CCaptureResultState() {}
 
-void CCaptureResultState::Init(CCaptureContext *a1) {
-    s32 v1;
-    CapturePlayerManage *v2;
-    CCapturePlayer *v3;
-    COBJText *v4;
+void CCaptureResultState::Init(CCaptureContext *context) {
+    s32 i;
+    CapturePlayerManage *playerManage;
+    CCapturePlayer *player;
+    COBJText *text;
 
-    a1->ResetCapture();
+    context->ResetCapture();
     gCapturePokemonSkillManage->StopSkills();
     gBinaryFileLoadManage->SetAsync(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
-    a1->InitResultBG();
-    a1->mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_RESULT);
-    v1 = 0;
-    v2 = (gCapturePlayerManage);
+    context->InitResultBG();
+    context->mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_RESULT);
+    i = 0;
+    playerManage = (gCapturePlayerManage);
     while (TRUE) {
-        v3 = (v2->mPlayers[v1]);
-        if (!v3 || v3->mKind != 1) {
-            v1++;
-            if (v1 < 4) {
+        player = (playerManage->mPlayers[i]);
+        if (!player || player->mKind != 1) {
+            i++;
+            if (i < 4) {
                 continue;
             }
-            v3 = 0;
+            player = NULL;
             break;
         }
         break;
     }
-    mUnk_08 = v3;
-    v3->InitResultValues();
-    if (a1->mBrowserAddList.mUnk_20 != 0) {
+    mPlayer = player;
+    player->InitResultValues();
+    if (context->mBrowserAddList.mUnk_20 != 0) {
         gBrowserTable.NopBrowserTable();
         gBrowserTable.Load(0x9b5);
     }
-    v4 = new COBJText;
-    mUnk_110 = v4;
-    v4->InitBoxes(1);
+    text = new COBJText;
+    mText = text;
+    text->InitBoxes(1);
     mState = 0;
     mStateFrames = 0;
 }
 
-void CCaptureResultState::Leave(CCaptureContext *a1) {
-    mUnk_110->Release();
-    if (mUnk_110) {
-        delete mUnk_110;
-        mUnk_110 = 0;
+void CCaptureResultState::Leave(CCaptureContext *context) {
+    mText->Release();
+    if (mText) {
+        delete mText;
+        mText = NULL;
     }
-    mUnk_10.UnloadCellFile();
-    mUnk_10.UnloadAnimFile();
+    mObjFiles.UnloadCellFile();
+    mObjFiles.UnloadAnimFile();
 }
 
-void CCaptureResultState::Proc(CCaptureContext *a1, s32 a2) {
-    u8 b4[12];
+void CCaptureResultState::Proc(CCaptureContext *context, s32 frames) {
+    u8 command[12];
 
-    ProcMain(a1, a2, gCaptureCommandManage, (Unkov003_020fb218B *) b4);
+    ProcMain(context, frames, gCaptureCommandManage, (CaptureResultCommand *) command);
 }
 
-s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020fb218B *a4) {
-    s32 v1;
-    u32 v2;
-    CCapturePlayer *v3;
-    s32 v4;
-    COBJText *v5;
+s32 CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                  CaptureResultCommand *command) {
+    s32 state;
+    u32 waitFrames;
+    CCapturePlayer *player;
+    s32 improvedCount;
+    COBJText *text;
 
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            if (a1->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
-                v2 = mStateFrames;
-                if (v2 < 0xa) {
-                    mStateFrames = v2 + 1;
-                } else if (a1->IsAdvanceInputPressed() != 0) {
-                    v3 = mUnk_08;
-                    if (v3->mIsResultDone == FALSE) {
-                        v3->mIsSkipRequested = TRUE;
+            if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
+                waitFrames = mStateFrames;
+                if (waitFrames < 0xa) {
+                    mStateFrames = waitFrames + 1;
+                } else if (context->IsAdvanceInputPressed() != FALSE) {
+                    player = mPlayer;
+                    if (player->mIsResultDone == FALSE) {
+                        player->mIsSkipRequested = TRUE;
                     } else {
-                        v4 = a1->mResultBonus.mImprovedPokemonCount;
-                        if (v4 > 0) {
+                        improvedCount = context->mResultBonus.mImprovedPokemonCount;
+                        if (improvedCount > 0) {
                             gSoundManager.StartSeqArc(0x16f);
-                            a1->mResultBonus.mIsMenuReleaseRequested = TRUE;
+                            context->mResultBonus.mIsMenuReleaseRequested = TRUE;
                             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
-                            LoadBinaryFile((u8 *) &mUnk_10 + 0x38, 0xa55);
-                            LoadBinaryFile((u8 *) &mUnk_10 + 0x54, 0xa56);
-                            LoadBinaryFile(&mUnk_10, 0xa57);
-                            LoadBinaryFile((u8 *) &mUnk_10 + 0x1c, 0xa58);
-                            mUnk_88.ResetDrawParams();
+                            LoadBinaryFile((u8 *) &mObjFiles + 0x38, 0xa55);
+                            LoadBinaryFile((u8 *) &mObjFiles + 0x54, 0xa56);
+                            LoadBinaryFile(&mObjFiles, 0xa57);
+                            LoadBinaryFile((u8 *) &mObjFiles + 0x1c, 0xa58);
+                            mCell.ResetDrawParams();
                             mState = 1;
                             mStateFrames = 0;
                         } else {
-                            func_ov003_020fb5f8(a1);
+                            ChooseNextState(context);
                         }
                     }
                 }
@@ -165,65 +166,65 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
             if (mStateFrames == 0xa) {
                 gMessageWindow.Init(1, 0, 1);
                 ((gBinaryFileLoadManage))->SetAsync(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
-                gMessageWindow.SetMessageParam(0, a1->mResultBonus.mImprovedPokemonCount);
+                gMessageWindow.SetMessageParam(0, context->mResultBonus.mImprovedPokemonCount);
                 gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
-                func_ov003_020fb4a8();
-                a1->SetBlinkMode(CAPTURE_BLINK_BLINKING);
+                SetupBlinkingText();
+                context->SetBlinkMode(CAPTURE_BLINK_BLINKING);
                 mState = 2;
             }
             break;
         case 2:
-            if (gMessageWindow.IsMessageActive() == 0) {
+            if (gMessageWindow.IsMessageActive() == FALSE) {
                 gMessageWindow.CloseMessageWindow();
-                func_ov003_020fb5f8(a1);
+                ChooseNextState(context);
             }
             break;
         case 3:
-            if (gScreenFaders.IsFading(0) == 0) {
-                a4->mUnk_01 = CAPTURE_COMMAND_LEAVE;
-                a3->StoreCommand(a4, 1);
-                return 1;
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                command->mCommand = CAPTURE_COMMAND_LEAVE;
+                commandManage->StoreCommand(command, 1);
+                return TRUE;
             }
             break;
     }
     if (mState >= 2) {
-        mUnk_0c = a1->IsBlinkLit();
-        mUnk_88.AdvanceAnimation();
-        v5 = mUnk_110;
-        v5->func_v9(0);
+        mIsBlinkLit = context->IsBlinkLit();
+        mCell.AdvanceAnimation();
+        text = mText;
+        text->func_v9(0);
     }
-    return 0;
+    return FALSE;
 }
 
-void CCaptureResultState::func_ov003_020fb4a8() {
-    const char *v1;
-    COBJText *v2;
+void CCaptureResultState::SetupBlinkingText() {
+    const char *message;
+    COBJText *text;
 
     DC_StoreAll();
-    mUnk_10.UploadChars(0, 0, 0x20, 0);
-    mUnk_10.UploadPalette(0, 0, 0, 0x20);
-    mUnk_10.UnloadCharFile();
-    mUnk_10.UnloadPaletteFile();
-    mUnk_88.mFiles = &mUnk_10;
-    mUnk_88.SetAnimation(0, 0x1000, 0);
-    if (((gCurrentCaptureContext))->IsSkyCapture() == 0) {
+    mObjFiles.UploadChars(0, 0, 0x20, 0);
+    mObjFiles.UploadPalette(0, 0, 0, 0x20);
+    mObjFiles.UnloadCharFile();
+    mObjFiles.UnloadPaletteFile();
+    mCell.mFiles = &mObjFiles;
+    mCell.SetAnimation(0, 0x1000, 0);
+    if (((gCurrentCaptureContext))->IsSkyCapture() == FALSE) {
         SetBgOffset(1, 0, 0);
     }
-    InitObjTextBox(mUnk_110, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-    v1 = gMessageFiles.GetMessage(0x10000e9, 0x23);
-    v2 = mUnk_110;
-    v2->PrintText(0, 0x40, 0, 9, v1, 1);
+    InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
+    message = gMessageFiles.GetMessage(0x10000e9, 0x23);
+    text = mText;
+    text->PrintText(0, 0x40, 0, 9, message, 1);
 }
 
-void CCaptureResultState::func_ov003_020fb5f8(CCaptureContext *a1) {
-    a1->SetBlinkMode(CAPTURE_BLINK_OFF);
+void CCaptureResultState::ChooseNextState(CCaptureContext *context) {
+    context->SetBlinkMode(CAPTURE_BLINK_OFF);
     gSoundManager.StartSeqArc(0x16f);
-    if (a1->mBrowserAddList.mUnk_20 != 0) {
-        a1->RequestState(CAPTURE_STATE_ADD_BROWSER);
+    if (context->mBrowserAddList.mUnk_20 != 0) {
+        context->RequestState(CAPTURE_STATE_ADD_BROWSER);
         return;
     }
-    if (a1->NeedsPartyRelease() != 0) {
-        a1->RequestState(CAPTURE_STATE_CHECK_RELEASE);
+    if (context->NeedsPartyRelease() != FALSE) {
+        context->RequestState(CAPTURE_STATE_CHECK_RELEASE);
         return;
     }
     gScreenFaders.StartFadeOut(0, 0x1e, 1);
@@ -233,16 +234,16 @@ void CCaptureResultState::func_ov003_020fb5f8(CCaptureContext *a1) {
 }
 
 s32 CCaptureResultState::UpdateAfterVBlank() {
-    COBJText *v1;
+    COBJText *text;
 
     if (mState < 2) {
         return;
     }
-    if (mUnk_0c == 0) {
+    if (mIsBlinkLit == FALSE) {
         return;
     }
-    v1 = mUnk_110;
-    v1->ArrangeBox(0);
+    text = mText;
+    text->ArrangeBox(0);
 }
 
 static inline s32 GetObjCharVramMode(void) {
@@ -250,18 +251,18 @@ static inline s32 GetObjCharVramMode(void) {
 }
 
 void CCaptureResultState::Draw() {
-    Vec2 sp0;
-    struct OamBuffer *pD = gScreenOamBuffers;
+    Vec2 position;
+    struct OamBuffer *oamBuffers = gScreenOamBuffers;
 
     if (mState < 2) {
         return;
     }
-    if (mUnk_0c == 0) {
+    if (mIsBlinkLit == FALSE) {
         return;
     }
-    sp0.mX = 0x78000;
-    sp0.mY = 0x10000;
-    mUnk_88.DrawToOamBuffer(GetObjCharVramMode(), pD, &sp0);
+    position.mX = 0x78000;
+    position.mY = 0x10000;
+    mCell.DrawToOamBuffer(GetObjCharVramMode(), oamBuffers, &position);
 }
 
 CCaptureResultState::~CCaptureResultState() {}

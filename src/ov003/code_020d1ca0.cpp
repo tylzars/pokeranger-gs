@@ -144,9 +144,9 @@ void CCaptureContext::InitResources() {
     struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
     s32 hasGauge;
 
-    SetSyscallPage(8, data_ov003_0211c608);
+    SetSyscallPage(8, gCapturePokemonPlayerSyscalls);
     SetSyscallPage(7, data_ov003_0211c9c8);
-    SetSyscallPage(0xf, data_ov003_0211c610);
+    SetSyscallPage(0xf, gCaptureSyscalls);
     SetSyscallPage(0xd, gTutorialSyscalls);
     RegisterPokemonSkillSyscalls();
     if (!IsSkyCapture()) {

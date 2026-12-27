@@ -40,119 +40,120 @@
 #include "gx_inlines.h"
 #include "fx_mtx44.h"
 
-s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
+s32 CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                     u8 *command) {
     s32 i;
     s32 j;
-    s32 d;
-    struct CaptureCommuNotice *a;
+    s32 newPlayerMask;
+    struct CaptureCommuNotice *notice;
 
-    mUnk_08++;
-    a = a1->mCommuNotice;
-    if (a1->mUnk_44 != 0) {
-        a1->mUnk_44 = 0;
+    mIntrusionFrames++;
+    notice = context->mCommuNotice;
+    if (context->mUnk_44 != 0) {
+        context->mUnk_44 = 0;
     }
-    switch (mUnk_0c) {
+    switch (mIntrusionState) {
         case 0:
-            if (mUnk_1c == NULL) {
-                mUnk_20 = a->GetIconCount();
-                mUnk_1c = new Unkov003_020fd260[mUnk_20];
+            if (mIcons == NULL) {
+                mIconCount = notice->GetIconCount();
+                mIcons = new CaptureIntrusionIcon[mIconCount];
             }
-            for (i = 0; i < mUnk_20; i++) {
-                Vec2 b;
-                Vec2 c;
+            for (i = 0; i < mIconCount; i++) {
+                Vec2 start;
+                Vec2 target;
 
-                b.mX = (i * 40 + 0x100) << 12;
-                b.mY = 0x58000;
-                c.mX = (i * 40 + 0x58) << 12;
-                c.mY = 0x58000;
-                func_ov003_020fd260(&mUnk_1c[i], a, i, a->GetIconCell(i), b, c);
+                start.mX = (i * 40 + 0x100) << 12;
+                start.mY = 0x58000;
+                target.mX = (i * 40 + 0x58) << 12;
+                target.mY = 0x58000;
+                InitCaptureIntrusionIcon(&mIcons[i], notice, i, notice->GetIconCell(i), start, target);
             }
-            mUnk_10 = 0;
-            mUnk_14 = 0;
-            func_ov003_020fcd44(1);
+            mUnused10 = 0;
+            mScrollX = 0;
+            SetIntrusionState(1);
             break;
         case 1:
-            if (mUnk_08 >= 10) {
+            if (mIntrusionFrames >= 10) {
                 GX_SetVisiblePlane(0x12);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
                 reg_G2_WINOUT = reg_G2_WINOUT & ~0x3f;
                 reg_G2_WIN0H = 0xff;
                 reg_G2_WIN0V = 0x6060;
-                mUnk_10 = 0x60;
+                mUnused10 = 0x60;
                 gScreenFaders.StartFadeIn(0, 5, 1);
-                a1->ResetCapture();
-                if (IsCaptureHost() != 0) {
-                    a1->StoreParentInfo();
+                context->ResetCapture();
+                if (IsCaptureHost() != FALSE) {
+                    context->StoreParentInfo();
                 }
-                a1->mIsPaused = TRUE;
-                a1->mIsIntrusion = TRUE;
+                context->mIsPaused = TRUE;
+                context->mIsIntrusion = TRUE;
                 gSoundManager.StartSeqArc(0x162);
-                func_ov003_020fcd44(2);
+                SetIntrusionState(2);
             }
             break;
         case 2:
-            if (mUnk_08 >= 10) {
-                func_ov003_020fcd44(3);
+            if (mIntrusionFrames >= 10) {
+                SetIntrusionState(3);
             }
             break;
         case 3:
-            if (mUnk_08 >= 20) {
+            if (mIntrusionFrames >= 20) {
                 reg_G2_WIN0H = 0xff;
                 reg_G2_WIN0V = 0x3090;
-                func_ov003_020fcd44(4);
+                SetIntrusionState(4);
             } else {
-                u32 b = (20 - mUnk_08) * 48 / 20 + 48;
+                u32 windowTop = (20 - mIntrusionFrames) * 48 / 20 + 48;
 
                 reg_G2_WIN0H = 0xff;
-                reg_G2_WIN0V = ((b << 8) & 0xff00) | ((0xc0 - b) & 0xff);
+                reg_G2_WIN0V = ((windowTop << 8) & 0xff00) | ((0xc0 - windowTop) & 0xff);
             }
             break;
         case 4:
-            d = a->TakeNewPlayers();
+            newPlayerMask = notice->TakeNewPlayers();
 
-            if (d != 0) {
+            if (newPlayerMask != 0) {
                 for (j = 0; j < 4; j++) {
-                    if ((d & (1 << j)) != 0 && j != gCommuDataManager->GetAid()) {
-                        func_ov003_020fd2c8(func_ov003_020fcc84(), j);
+                    if ((newPlayerMask & (1 << j)) != 0 && j != gCommuDataManager->GetAid()) {
+                        StartCaptureIntrusionIcon(FindFreeIcon(), j);
                     }
                 }
             }
-            if (mUnk_08 >= 120) {
-                if (a1->IsTimeUp() != 0 || func_ov003_020fd49c(a1) != 0 || mUnk_18 != 0) {
-                    a1->mChangedMembers = 0;
+            if (mIntrusionFrames >= 120) {
+                if (context->IsTimeUp() != 0 || IsIntrusionFinished(context) != FALSE || mIsHostDone != FALSE) {
+                    context->mChangedMembers = 0;
                     gScreenFaders.StartFadeOut(0, 5, 2);
-                    func_ov003_020fcd44(6);
+                    SetIntrusionState(6);
                 } else {
-                    mUnk_08 = 120;
+                    mIntrusionFrames = 120;
                 }
-            } else if (IsCaptureHost() == 0 && func_ov003_020fd4e0(a1) != 0) {
-                mUnk_18 = 1;
+            } else if (IsCaptureHost() == FALSE && HasHostFinished(context) != FALSE) {
+                mIsHostDone = TRUE;
             }
             break;
         case 5:
-            if (func_ov003_020fd49c(a1) != 0) {
-                a1->mChangedMembers = 0;
+            if (IsIntrusionFinished(context) != FALSE) {
+                context->mChangedMembers = 0;
                 gScreenFaders.StartFadeOut(0, 5, 2);
-                func_ov003_020fcd44(6);
+                SetIntrusionState(6);
             }
             break;
         case 6:
-            if (mUnk_08 >= 7) {
+            if (mIntrusionFrames >= 7) {
                 GX_SetVisiblePlane(0x11);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
-                a1->RequestState(CAPTURE_STATE_NORMAL);
+                context->RequestState(CAPTURE_STATE_NORMAL);
             }
             break;
     }
-    mUnk_14 -= 12;
-    if (mUnk_14 < 0) {
-        mUnk_14 += 0x100;
-    } else if (mUnk_14 > 0x100) {
-        mUnk_14 -= 0x100;
+    mScrollX -= 12;
+    if (mScrollX < 0) {
+        mScrollX += 0x100;
+    } else if (mScrollX > 0x100) {
+        mScrollX -= 0x100;
     }
-    reg_G2_BG1OFS = mUnk_14 & 0x1ff;
-    return 0;
+    reg_G2_BG1OFS = mScrollX & 0x1ff;
+    return FALSE;
 }
 
 s32 CCaptureIntrusionState::UpdateAfterVBlank() {
@@ -160,83 +161,84 @@ s32 CCaptureIntrusionState::UpdateAfterVBlank() {
 }
 
 void CCaptureIntrusionState::Draw() {
-    s32 v1;
+    s32 unused;
 
     gCurrentCaptureContext->mCommuNotice->NopDraw();
-    for (s32 i = 0; i < mUnk_20; i++) {
-        mUnk_1c[i].func_ov003_020fd454();
+    for (s32 i = 0; i < mIconCount; i++) {
+        mIcons[i].Draw();
     }
 }
 
-Unkov003_020fd260::Unkov003_020fd260() {
-    mUnk_00 = 4;
-    mUnk_04 = 0;
-    mUnk_28 = 0;
-    mUnk_2c = -1;
+CaptureIntrusionIcon::CaptureIntrusionIcon() {
+    mState = 4;
+    mCommuNotice = NULL;
+    mSlideFrames = 0;
+    mAid = -1;
 }
 
-void func_ov003_020fd260(Unkov003_020fd260 *a0, CaptureCommuNotice *a1, s32 a2, CG2DCell *a3, Vec2 a4, Vec2 a5) {
-    a0->mUnk_04 = a1;
-    a0->mUnk_08 = a2;
-    a0->mUnk_0c = a3;
-    a0->mUnk_10 = a4.mX;
-    a0->mUnk_14 = a4.mY;
-    a0->mUnk_18 = a5.mX;
-    a0->mUnk_1c = a5.mY;
-    a0->mUnk_20 = a0->mUnk_10;
-    a0->mUnk_24 = a0->mUnk_14;
-    a0->mUnk_28 = 0;
-    a0->mUnk_2c = -1;
-    func_ov003_020fd494(a0, 0);
+void InitCaptureIntrusionIcon(CaptureIntrusionIcon *icon, CaptureCommuNotice *notice, s32 index, CG2DCell *cell,
+                              Vec2 start, Vec2 target) {
+    icon->mCommuNotice = notice;
+    icon->mTextBoxIndex = index;
+    icon->mCell = cell;
+    icon->mStartX = start.mX;
+    icon->mStartY = start.mY;
+    icon->mTargetX = target.mX;
+    icon->mTargetY = target.mY;
+    icon->mX = icon->mStartX;
+    icon->mY = icon->mStartY;
+    icon->mSlideFrames = 0;
+    icon->mAid = -1;
+    SetCaptureIntrusionIconState(icon, CAPTURE_INTRUSION_ICON_HIDDEN);
 }
 
-s32 func_ov003_020fd2b4(s32 *a0) {
-    return *a0 == 0;
+s32 IsCaptureIntrusionIconFree(s32 *state) {
+    return *state == CAPTURE_INTRUSION_ICON_HIDDEN;
 }
 
-static inline struct CommuPlayer *func_ov003_020fd2c8_inline(u8 a) {
+static inline struct CommuPlayer *StartCaptureIntrusionIcon_inline(u8 a) {
     s32 v1 = a;
 
     return GetPlayer(v1);
 }
 
-void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1) {
-    struct CG2DCell *v7;
-    s32 v6;
-    s32 v5;
-    s32 v4;
-    long v3;
-    s32 v2;
-    CCommuDataManager *v1;
+void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid) {
+    struct CG2DCell *cell;
+    s32 paletteIndex;
+    s32 isAfterOwn;
+    BOOL usesFirstCell;
+    long memberAid;
+    s32 ownAid;
+    CCommuDataManager *dataManager;
 
-    a0->mUnk_2c = a1;
-    v1 = (*&gCommuDataManager);
-    v2 = v1->GetAid();
-    v3 = a0->mUnk_2c;
-    if (func_ov003_020fd2c8_inline(v3)->mPlayerSex == 0) {
-        v4 = 1;
+    icon->mAid = aid;
+    dataManager = (*&gCommuDataManager);
+    ownAid = dataManager->GetAid();
+    memberAid = icon->mAid;
+    if (StartCaptureIntrusionIcon_inline(memberAid)->mPlayerSex == 0) {
+        usesFirstCell = TRUE;
     } else {
-        v4 = 0;
+        usesFirstCell = FALSE;
     }
-    if (v3 >= v2) {
-        v5 = 1;
+    if (memberAid >= ownAid) {
+        isAfterOwn = 1;
     } else {
-        v5 = 0;
+        isAfterOwn = 0;
     }
-    v6 = v3 + -v5;
-    v7 = a0->mUnk_0c;
-    if (v4 != 0) {
-        v7->SetCell(0);
-        a0->mUnk_0c->mPaletteNumber = v6;
+    paletteIndex = memberAid + -isAfterOwn;
+    cell = icon->mCell;
+    if (usesFirstCell != FALSE) {
+        cell->SetCell(0);
+        icon->mCell->mPaletteNumber = paletteIndex;
     } else {
-        v7->SetCell(1);
-        a0->mUnk_0c->mPaletteNumber = v6 + 3;
+        cell->SetCell(1);
+        icon->mCell->mPaletteNumber = paletteIndex + 3;
     }
-    func_ov003_020fd494(a0, 1);
+    SetCaptureIntrusionIconState(icon, CAPTURE_INTRUSION_ICON_SLIDING);
 }
 
 // non-matching: regs
-void func_ov003_020fd36c(Unkov003_020fd260 *a0) {
+void UpdateCaptureIntrusionIcon(CaptureIntrusionIcon *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -244,138 +246,138 @@ void func_ov003_020fd36c(Unkov003_020fd260 *a0) {
     s32 v5;
     s32 v6;
 
-    if (a0->mUnk_00 != 1) {
+    if (a0->mState != CAPTURE_INTRUSION_ICON_SLIDING) {
         return;
     }
-    v1 = a0->mUnk_28;
+    v1 = a0->mSlideFrames;
     if (v1 >= 0xa) {
-        a0->mUnk_20 = a0->mUnk_18;
-        a0->mUnk_24 = a0->mUnk_1c;
-        a0->mUnk_04->PrintPlayerMessage(a0->mUnk_08, a0->mUnk_2c);
-        func_ov003_020fd494(a0, 2);
+        a0->mX = a0->mTargetX;
+        a0->mY = a0->mTargetY;
+        a0->mCommuNotice->PrintPlayerMessage(a0->mTextBoxIndex, a0->mAid);
+        SetCaptureIntrusionIconState(a0, CAPTURE_INTRUSION_ICON_SHOWN);
         return;
     }
-    v2 = a0->mUnk_14;
-    v3 = a0->mUnk_18 - a0->mUnk_10;
+    v2 = a0->mStartY;
+    v3 = a0->mTargetX - a0->mStartX;
     v4 = FX_Mul(v3, v1);
-    v5 = a0->mUnk_1c - v2;
+    v5 = a0->mTargetY - v2;
     v6 = FX_Mul(v5, v1);
-    a0->mUnk_20 = a0->mUnk_10 + (s32) ((((s64) v4 << 0xc) / 0xa));
-    a0->mUnk_24 = v2 + (s32) ((((s64) v6 << 0xc) / 0xa));
-    a0->mUnk_28 = a0->mUnk_28 + 1;
+    a0->mX = a0->mStartX + (s32) ((((s64) v4 << 0xc) / 0xa));
+    a0->mY = v2 + (s32) ((((s64) v6 << 0xc) / 0xa));
+    a0->mSlideFrames = a0->mSlideFrames + 1;
 }
 
-void Unkov003_020fd260::func_ov003_020fd454() {
-    if (mUnk_00 == 0) {
+void CaptureIntrusionIcon::Draw() {
+    if (mState == CAPTURE_INTRUSION_ICON_HIDDEN) {
         return;
     }
-    mUnk_0c->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, gScreenOamBuffers, &mUnk_20);
+    mCell->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, gScreenOamBuffers, &mX);
 }
 
-void func_ov003_020fd494(Unkov003_020fd260 *a0, s32 a1) {
-    a0->mUnk_00 = a1;
+void SetCaptureIntrusionIconState(CaptureIntrusionIcon *icon, s32 state) {
+    icon->mState = state;
 }
 
-s32 CCaptureIntrusionState::func_ov003_020fd49c(CCaptureContext *a1) {
-    if (IsCaptureHost() != 0) {
-        return a1->AreMembersReady();
+s32 CCaptureIntrusionState::IsIntrusionFinished(CCaptureContext *context) {
+    if (IsCaptureHost() != FALSE) {
+        return context->AreMembersReady();
     }
-    if (a1->mHostState != CAPTURE_STATE_INTRUSION) {
-        return 1;
+    if (context->mHostState != CAPTURE_STATE_INTRUSION) {
+        return TRUE;
     }
-    return a1->mHostStateArg == 0;
+    return context->mHostStateArg == 0;
 }
 
-s32 CCaptureIntrusionState::func_ov003_020fd4e0(CCaptureContext *a1) {
-    if (a1->mHostState != CAPTURE_STATE_INTRUSION) {
-        return 1;
+s32 CCaptureIntrusionState::HasHostFinished(CCaptureContext *context) {
+    if (context->mHostState != CAPTURE_STATE_INTRUSION) {
+        return TRUE;
     }
-    return a1->mHostStateArg == 0;
+    return context->mHostStateArg == 0;
 }
 
 CCaptureDataChangeState::CCaptureDataChangeState() {}
 
-void CCaptureDataChangeState::Init(CCaptureContext *a1) {
+void CCaptureDataChangeState::Init(CCaptureContext *context) {
     gScreenFaders.StartFadeOut(0, 5, 2);
-    mUnk_08 = 0;
-    mUnk_0a = 0;
+    mChangeFrames = 0;
+    mChangeState = 0;
 }
 
-void CCaptureDataChangeState::Proc(CCaptureContext *a1, s32 a2) {
-    func_ov003_020fd550(a1);
+void CCaptureDataChangeState::Proc(CCaptureContext *context, s32 frames) {
+    ProcMain(context);
 }
 
-s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
-    s32 v1;
-    CBinaryFileLoadManage *v2;
-    s32 v3;
-    class SoundManager *v5;
-    CCapturePokemonManage *v7;
-    CBinaryFileLoadManage *v8;
-    s32 v9;
-    CapturePlayerManage *v10;
+s32 CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
+    s32 state;
+    CBinaryFileLoadManage *loadManage;
+    BOOL isLoading;
+    class SoundManager *soundManager;
+    CCapturePokemonManage *pokemonManage;
+    CBinaryFileLoadManage *endLoadManage;
+    BOOL isStillLoading;
+    CapturePlayerManage *playerManage;
 
-    mUnk_08 = mUnk_08 + 1;
-    v1 = mUnk_0a;
-    switch (v1) {
+    mChangeFrames = mChangeFrames + 1;
+    state = mChangeState;
+    switch (state) {
         case 0:
-            if (mUnk_08 >= 7) {
-                v2 = (*&gBinaryFileLoadManage);
-                v3 = v2->mQueueReadIndex != v2->mQueueWriteIndex;
-                if (v3 == 0) {
-                    a1->ResetCapture();
-                    if (a1->IsSinglePlay() && (*&gCapturePlayerManage)) {
+            if (mChangeFrames >= 7) {
+                loadManage = (*&gBinaryFileLoadManage);
+                isLoading = loadManage->mQueueReadIndex != loadManage->mQueueWriteIndex;
+                if (isLoading == FALSE) {
+                    context->ResetCapture();
+                    if (context->IsSinglePlay() && (*&gCapturePlayerManage)) {
                         gCapturePlayerManage->mPlayers[0]->ResetCombo();
                         gCapturePlayerManage->DisablePichuSupport();
                     }
-                    v5 = &gSoundManager;
-                    v5->func_02021dc8();
-                    v5->LoadGroup(0x87);
-                    v5->LoadGroup(0x7f);
-                    v5->LoadGroup(0x73);
-                    v5->LoadGroup(0x8f);
-                    if (a1->IsSinglePlay() && (*&gCapturePlayerManage) &&
-                        gCapturePlayerManage->mPlayers[0]->mPichuSupport != 0) {
-                        v5->LoadGroup(0xd2);
-                        v5->LoadGroup(0xbc);
+                    soundManager = &gSoundManager;
+                    soundManager->func_02021dc8();
+                    soundManager->LoadGroup(0x87);
+                    soundManager->LoadGroup(0x7f);
+                    soundManager->LoadGroup(0x73);
+                    soundManager->LoadGroup(0x8f);
+                    if (context->IsSinglePlay() && (*&gCapturePlayerManage) &&
+                        gCapturePlayerManage->mPlayers[0]->mPichuSupport != NULL) {
+                        soundManager->LoadGroup(0xd2);
+                        soundManager->LoadGroup(0xbc);
                     }
-                    v5->SetSeqTempoRatio(0x100);
-                    v7 = gCapturePokemonManage;
-                    if (v7->IsDataChangePending() != FALSE) {
-                        v7->ApplyDataChanges();
-                    } else if (v7->IsBgChangePending() != FALSE) {
-                        v7->ApplyBgChanges();
+                    soundManager->SetSeqTempoRatio(0x100);
+                    pokemonManage = gCapturePokemonManage;
+                    if (pokemonManage->IsDataChangePending() != FALSE) {
+                        pokemonManage->ApplyDataChanges();
+                    } else if (pokemonManage->IsBgChangePending() != FALSE) {
+                        pokemonManage->ApplyBgChanges();
                     }
-                    mUnk_08 = 0;
-                    mUnk_0a = 1;
+                    mChangeFrames = 0;
+                    mChangeState = 1;
                 }
             }
             break;
         case 1:
-            v8 = (*&gBinaryFileLoadManage);
-            v9 = v8->mQueueReadIndex != v8->mQueueWriteIndex;
-            if (v9 == 0) {
+            endLoadManage = (*&gBinaryFileLoadManage);
+            isStillLoading = endLoadManage->mQueueReadIndex != endLoadManage->mQueueWriteIndex;
+            if (isStillLoading == FALSE) {
                 gSoundManager.func_02021e10();
-                mUnk_08 = 0;
-                mUnk_0a = 2;
-                v10 = gCapturePlayerManage;
-                if (v10) {
-                    v10->ResumePichuSupport();
+                mChangeFrames = 0;
+                mChangeState = 2;
+                playerManage = gCapturePlayerManage;
+                if (playerManage) {
+                    playerManage->ResumePichuSupport();
                 }
-                if (IsCaptureHost() != 0) {
-                    a1->RequestState(CAPTURE_STATE_NORMAL);
-                    return 1;
+                if (IsCaptureHost() != FALSE) {
+                    context->RequestState(CAPTURE_STATE_NORMAL);
+                    return TRUE;
                 }
             }
             break;
         case 2:
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-void CCaptureDataChangeState::Leave(CCaptureContext *a1) {}
+void CCaptureDataChangeState::Leave(CCaptureContext *context) {}
 
 void CCaptureDataChangeState::Draw() {}
 
-CCaptureDataChangeState data_ov003_02122810;
+CCaptureDataChangeState gCaptureDataChangeState;

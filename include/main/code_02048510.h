@@ -64,6 +64,6 @@ public:
     /* 250 */ BOOL mIsSyncStalled;
 };
 
-extern u8 data_ov003_0212282c[];
+extern u8 gCaptureTouchData[];
 
 struct CaptureTouchData *GetCaptureTouchData(void);

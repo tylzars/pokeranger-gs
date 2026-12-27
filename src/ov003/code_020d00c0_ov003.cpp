@@ -98,16 +98,16 @@ void CCaptureScene::LoadResource() {
 }
 
 extern CCaptureBeforeState gCaptureBeforeState;
-extern CCaptureNormalState data_ov003_0212250c;
-extern CCaptureWinState data_ov003_02122518;
-extern CCaptureLoseState data_ov003_02122524;
-extern CCaptureRunawayState data_ov003_02122538;
-extern CCaptureRewardState data_ov003_02122544;
-extern CCaptureResultState data_ov003_02122560;
-extern CCaptureAddBrowserState data_ov003_02122680;
-extern CCaptureCheckReleaseState data_ov003_021227ac;
-extern CCaptureIntrusionState data_ov003_021227ec;
-extern CCaptureDataChangeState data_ov003_02122810;
+extern CCaptureNormalState gCaptureNormalState;
+extern CCaptureWinState gCaptureWinState;
+extern CCaptureLoseState gCaptureLoseState;
+extern CCaptureRunawayState gCaptureRunawayState;
+extern CCaptureRewardState gCaptureRewardState;
+extern CCaptureResultState gCaptureResultState;
+extern CCaptureAddBrowserState gCaptureAddBrowserState;
+extern CCaptureCheckReleaseState gCaptureCheckReleaseState;
+extern CCaptureIntrusionState gCaptureIntrusionState;
+extern CCaptureDataChangeState gCaptureDataChangeState;
 
 void CCaptureScene::LoadResourceBase() {
     CCaptureContext *initContext;
@@ -129,20 +129,20 @@ void CCaptureScene::LoadResourceBase() {
             beforeContext->mPrevState = beforeContext->mState;
             beforeContext->mState = CAPTURE_STATE_BEFORE;
         } else {
-            mUnk_14 = &data_ov003_0212250c;
+            mUnk_14 = &gCaptureNormalState;
             mUnk_14->Init(gCaptureContext);
             scriptedContext = gCaptureContext;
             scriptedContext->mPrevState = scriptedContext->mState;
             scriptedContext->mState = CAPTURE_STATE_NORMAL;
         }
     } else if (context->func_ov003_020d40fc() == 0) {
-        mUnk_14 = &data_ov003_0212250c;
+        mUnk_14 = &gCaptureNormalState;
         mUnk_14->Init(gCaptureContext);
         commuContext = gCaptureContext;
         commuContext->mPrevState = commuContext->mState;
         commuContext->mState = CAPTURE_STATE_NORMAL;
     } else {
-        mUnk_14 = &data_ov003_0212250c;
+        mUnk_14 = &gCaptureNormalState;
         mUnk_14->Init(gCaptureContext);
         joinedContext = gCaptureContext;
         joinedContext->mPrevState = joinedContext->mState;
@@ -217,34 +217,34 @@ void CCaptureScene::ChangeState() {
             nextState = &gCaptureBeforeState;
             break;
         case CAPTURE_STATE_NORMAL:
-            nextState = &data_ov003_0212250c;
+            nextState = &gCaptureNormalState;
             break;
         case CAPTURE_STATE_WIN:
-            nextState = &data_ov003_02122518;
+            nextState = &gCaptureWinState;
             break;
         case CAPTURE_STATE_LOSE:
-            nextState = &data_ov003_02122524;
+            nextState = &gCaptureLoseState;
             break;
         case CAPTURE_STATE_RUNAWAY:
-            nextState = &data_ov003_02122538;
+            nextState = &gCaptureRunawayState;
             break;
         case CAPTURE_STATE_REWARD:
-            nextState = &data_ov003_02122544;
+            nextState = &gCaptureRewardState;
             break;
         case CAPTURE_STATE_RESULT:
-            nextState = &data_ov003_02122560;
+            nextState = &gCaptureResultState;
             break;
         case CAPTURE_STATE_INTRUSION:
-            nextState = &data_ov003_021227ec;
+            nextState = &gCaptureIntrusionState;
             break;
         case CAPTURE_STATE_ADD_BROWSER:
-            nextState = &data_ov003_02122680;
+            nextState = &gCaptureAddBrowserState;
             break;
         case CAPTURE_STATE_CHECK_RELEASE:
-            nextState = &data_ov003_021227ac;
+            nextState = &gCaptureCheckReleaseState;
             break;
         case CAPTURE_STATE_DATA_CHANGE:
-            nextState = &data_ov003_02122810;
+            nextState = &gCaptureDataChangeState;
             break;
         case CAPTURE_STATE_LEAVE: {
             s32 sceneId = context->mNextSceneId;

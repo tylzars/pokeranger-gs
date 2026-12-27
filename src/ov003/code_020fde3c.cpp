@@ -25,139 +25,139 @@
 #include "ov003/code_020fd768.h"
 #include "ov003/code_021198c8.h"
 
-ScriptSyscallFunc data_ov003_0211c608[2] = {
-    (ScriptSyscallFunc) func_ov003_020fd768,
-    (ScriptSyscallFunc) func_ov003_020fde3c,
+ScriptSyscallFunc gCapturePokemonPlayerSyscalls[2] = {
+    (ScriptSyscallFunc) RunCapturePokemonSyscall,
+    (ScriptSyscallFunc) GetCapturePlayerSyscall,
 };
 
-ScriptSyscallFunc data_ov003_0211c610[27] = {
-    (ScriptSyscallFunc) func_ov003_020fe01c,
-    (ScriptSyscallFunc) func_ov003_020fe038,
-    (ScriptSyscallFunc) func_ov003_020fe064,
-    (ScriptSyscallFunc) func_ov003_020fe094,
-    (ScriptSyscallFunc) func_ov003_020fe0c4,
-    (ScriptSyscallFunc) func_ov003_020fe0e8,
-    (ScriptSyscallFunc) func_ov003_020fe188,
-    (ScriptSyscallFunc) func_ov003_020fe1a4,
-    (ScriptSyscallFunc) func_ov003_020fe1c0,
-    (ScriptSyscallFunc) func_ov003_020fe1dc,
-    (ScriptSyscallFunc) func_ov003_020fe1f8,
-    (ScriptSyscallFunc) func_ov003_020fe224,
-    (ScriptSyscallFunc) func_ov003_020fe250,
-    (ScriptSyscallFunc) func_ov003_020fe268,
-    (ScriptSyscallFunc) func_ov003_020fe288,
-    (ScriptSyscallFunc) func_ov003_020fe2a4,
-    (ScriptSyscallFunc) func_ov003_020fe2b8,
-    (ScriptSyscallFunc) func_ov003_020fe310,
-    (ScriptSyscallFunc) func_ov003_020fe354,
-    (ScriptSyscallFunc) func_ov003_020fe370,
-    (ScriptSyscallFunc) func_ov003_020fe3bc,
-    (ScriptSyscallFunc) func_ov003_020fe3d8,
-    (ScriptSyscallFunc) func_ov003_020fe3f4,
-    (ScriptSyscallFunc) func_ov003_020fe410,
-    (ScriptSyscallFunc) func_ov003_020fe42c,
-    (ScriptSyscallFunc) func_ov003_020fe48c,
+ScriptSyscallFunc gCaptureSyscalls[27] = {
+    (ScriptSyscallFunc) StartScriptedModeSyscall,
+    (ScriptSyscallFunc) StartScriptedOnePichuSkillSyscall,
+    (ScriptSyscallFunc) AddScriptedPartyPokemonSyscall,
+    (ScriptSyscallFunc) AddCaptureDataPokemonSyscall,
+    (ScriptSyscallFunc) RequestCapturePokemonFilesSyscall,
+    (ScriptSyscallFunc) SpawnCapturePokemonSyscall,
+    (ScriptSyscallFunc) SetScriptedLinePowerSyscall,
+    (ScriptSyscallFunc) SetScriptedSkillPowerSyscall,
+    (ScriptSyscallFunc) SetScriptedRechargeStopSyscall,
+    (ScriptSyscallFunc) AllowScriptedChargeSyscall,
+    (ScriptSyscallFunc) IsCaptureNotStartedSyscall,
+    (ScriptSyscallFunc) IsCaptureNotEndedSyscall,
+    (ScriptSyscallFunc) HasPokemonLeftSyscall,
+    (ScriptSyscallFunc) RequestRunawaySyscall,
+    (ScriptSyscallFunc) SetCaptureScriptValueSyscall,
+    (ScriptSyscallFunc) GetCaptureScriptValueSyscall,
+    (ScriptSyscallFunc) RequestPichuSupportSyscall,
+    (ScriptSyscallFunc) SetCapturePokemonPositionSyscall,
+    (ScriptSyscallFunc) SetScriptedRecoverySyscall,
+    (ScriptSyscallFunc) IsStylerLineDrawnSyscall,
+    (ScriptSyscallFunc) LoadSoundGroupSyscallTwin,
+    (ScriptSyscallFunc) StartSeqArcSyscallTwin,
+    (ScriptSyscallFunc) StartSeqArcWithVolumeSyscallTwin,
+    (ScriptSyscallFunc) StopSeqArcSyscallTwin,
+    (ScriptSyscallFunc) HideGaugeAndBlockInputSyscall,
+    (ScriptSyscallFunc) UnblockCaptureInputSyscall,
     NULL,
 };
 
-s32 func_ov003_020fde3c(UnkS32x3 *a0) {
-    s32 v10;
-    s32 v1;
-    CapturePlayerManage *v2;
-    CCapturePlayer *v3;
-    struct CapturePartyAssist *v4;
-    CActor *v5;
+s32 GetCapturePlayerSyscall(UnkS32x3 *args) {
+    s32 valueIndex;
+    s32 query;
+    CapturePlayerManage *playerManage;
+    CCapturePlayer *player;
+    struct CapturePartyAssist *assist;
+    CActor *actor;
 
-    v1 = a0->mUnk_00;
-    v2 = gCapturePlayerManage;
-    switch (v1) {
+    query = args->mUnk_00;
+    playerManage = gCapturePlayerManage;
+    switch (query) {
         case 0:
-            return CountPlayers(v2->mPlayers);
+            return CountPlayers(playerManage->mPlayers);
         case 1:
-            return (s32) v2->mPlayers[a0->mUnk_04];
+            return (s32) playerManage->mPlayers[args->mUnk_04];
         case 2:
-            return v2->PickDrawingPlayer();
+            return playerManage->PickDrawingPlayer();
         case 8:
-            return v2->PickAssistingPlayer();
+            return playerManage->PickAssistingPlayer();
     }
-    v3 = v2->mPlayers[a0->mUnk_04];
-    switch (v1) {
+    player = playerManage->mPlayers[args->mUnk_04];
+    switch (query) {
         case 3:
-            return v3->mKind != 0;
+            return player->mKind != 0;
         case 4:
-            return v3->mTouchPos.mX;
+            return player->mTouchPos.mX;
         case 5:
-            return v3->mTouchPos.mY;
+            return player->mTouchPos.mY;
         case 6:
-            return v3->GetGaugeValue();
+            return player->GetGaugeValue();
         case 7:
-            return v3->mComboCount;
+            return player->mComboCount;
         case 0xc:
-            return v3->mMaxChargeLevel;
+            return player->mMaxChargeLevel;
         case 9:
-            if (!v3->GetActiveAssist()) {
+            if (!player->GetActiveAssist()) {
                 return -0xff;
             }
-            v4 = v3->GetActiveAssist();
-            if (v4->mShowsEntryActor == FALSE) {
-                v5 = &v4->mActor;
+            assist = player->GetActiveAssist();
+            if (assist->mShowsEntryActor == FALSE) {
+                actor = &assist->mActor;
             } else {
-                v5 = v4->mEntryActor;
-                if (!v5) {
-                    v5 = &v4->mActor;
+                actor = assist->mEntryActor;
+                if (!actor) {
+                    actor = &assist->mActor;
                 }
             }
-            return v5->GetPosition()->mX >> 0xc;
+            return actor->GetPosition()->mX >> 0xc;
         case 0xa:
-            if (!v3->GetActiveAssist()) {
+            if (!player->GetActiveAssist()) {
                 return -0xff;
             }
-            v4 = v3->GetActiveAssist();
-            if (v4->mShowsEntryActor == FALSE) {
-                v5 = &v4->mActor;
+            assist = player->GetActiveAssist();
+            if (assist->mShowsEntryActor == FALSE) {
+                actor = &assist->mActor;
             } else {
-                v5 = v4->mEntryActor;
-                if (!v5) {
-                    v5 = &v4->mActor;
+                actor = assist->mEntryActor;
+                if (!actor) {
+                    actor = &assist->mActor;
                 }
             }
-            return v5->GetPosition()->mY >> 0xc;
+            return actor->GetPosition()->mY >> 0xc;
         case 0xb:
-            v10 = a0->mUnk_08;
-            if (!v3->GetActiveAssist()) {
+            valueIndex = args->mUnk_08;
+            if (!player->GetActiveAssist()) {
                 return -0xff;
             }
-            return v3->GetActiveAssist()->GetScriptValue(v10);
+            return player->GetActiveAssist()->GetScriptValue(valueIndex);
     }
     return 0;
 }
 
-s32 func_ov003_020fe01c(void) {
+s32 StartScriptedModeSyscall(void) {
     gCurrentCaptureContext->StartScriptedMode();
     return 0;
 }
 
-s32 func_ov003_020fe038(void) {
+s32 StartScriptedOnePichuSkillSyscall(void) {
     gCurrentCaptureContext->StartScriptedMode();
     gCaptureData.mPlayers[0].mUnk_19 = 1;
     return 0;
 }
 
-s32 func_ov003_020fe064(s32 *a0) {
-    class CCaptureContext *v1;
+s32 AddScriptedPartyPokemonSyscall(s32 *args) {
+    class CCaptureContext *context;
 
-    v1 = (gCurrentCaptureContext);
-    v1->mScriptedPartyIds[v1->mScriptedPartyCount] = *a0;
-    v1->mScriptedPartyCount = v1->mScriptedPartyCount + 1;
+    context = (gCurrentCaptureContext);
+    context->mScriptedPartyIds[context->mScriptedPartyCount] = *args;
+    context->mScriptedPartyCount = context->mScriptedPartyCount + 1;
     return 0;
 }
 
-s32 func_ov003_020fe094(s32 *a0) {
-    gCaptureData.AddPokemon((u16) *a0, 0, 0, 0);
+s32 AddCaptureDataPokemonSyscall(s32 *args) {
+    gCaptureData.AddPokemon((u16) *args, 0, 0, 0);
     return 0;
 }
 
-s32 func_ov003_020fe0c4(s32 *a0) {
-    RequestCapturePokemonFiles((u16) *a0, &gCaptureActorDataManage);
+s32 RequestCapturePokemonFilesSyscall(s32 *args) {
+    RequestCapturePokemonFiles((u16) *args, &gCaptureActorDataManage);
     return 0;
 }

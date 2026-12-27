@@ -4,14 +4,14 @@
 #include "types.h"
 #include "main/code_020646d4.h"
 
-s32 func_ov003_020fe01c(void);
-s32 func_ov003_020fe038(void);
-s32 func_ov003_020fe094(s32 *a0);
-s32 func_ov003_020fe0c4(s32 *a0);
+s32 StartScriptedModeSyscall(void);
+s32 StartScriptedOnePichuSkillSyscall(void);
+s32 AddCaptureDataPokemonSyscall(s32 *args);
+s32 RequestCapturePokemonFilesSyscall(s32 *args);
 
 /* script system calls */
-s32 func_ov003_020fe064(s32 *a0);
-s32 func_ov003_020fde3c(struct UnkS32x3 *a0);
+s32 AddScriptedPartyPokemonSyscall(s32 *args);
+s32 GetCapturePlayerSyscall(struct UnkS32x3 *args);
 
-extern ScriptSyscallFunc data_ov003_0211c608[2];
-extern ScriptSyscallFunc data_ov003_0211c610[27];
+extern ScriptSyscallFunc gCapturePokemonPlayerSyscalls[2];
+extern ScriptSyscallFunc gCaptureSyscalls[27];

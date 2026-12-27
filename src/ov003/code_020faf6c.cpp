@@ -49,46 +49,47 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_021198c8.h"
 
-CCaptureRewardState data_ov003_02122544;
+CCaptureRewardState gCaptureRewardState;
 
 CCaptureRewardState::CCaptureRewardState() {}
 
-void CCaptureRewardState::Init(CCaptureContext *a1) {
-    CCaptureRewardState *a0 = this;
-    a0->mUnk_0c = 0;
-    a0->mUnk_08 = 0;
+void CCaptureRewardState::Init(CCaptureContext *context) {
+    CCaptureRewardState *self = this;
+    self->mRewardState = 0;
+    self->mUnused08 = 0;
     gSoundManager.LoadGroup(0x58);
     gSoundManager.StartSeq(0x58, 0);
 }
 
-void CCaptureRewardState::Proc(CCaptureContext *a1, s32 a2) {
-    u8 b4[12];
+void CCaptureRewardState::Proc(CCaptureContext *context, s32 frames) {
+    u8 command[12];
 
-    func_ov003_020fafd8(a1, a2, gCaptureCommandManage, b4);
+    ProcMain(context, frames, gCaptureCommandManage, command);
 }
 
-s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
-    s32 v1;
+s32 CCaptureRewardState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                  u8 *command) {
+    s32 state;
 
-    v1 = mUnk_0c;
-    switch (v1) {
+    state = mRewardState;
+    switch (state) {
         case 0:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            mUnk_0c = 1;
+            mRewardState = 1;
             break;
         case 1:
-            if (gScreenFaders.IsFading(0) == 0) {
-                a1->RequestState(CAPTURE_STATE_LEAVE);
-                return 1;
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                context->RequestState(CAPTURE_STATE_LEAVE);
+                return TRUE;
             }
             break;
         case 2:
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-void CCaptureRewardState::Leave(CCaptureContext *a1) {}
+void CCaptureRewardState::Leave(CCaptureContext *context) {}
 
 void CCaptureRewardState::Draw() {}

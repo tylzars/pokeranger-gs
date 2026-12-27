@@ -49,61 +49,62 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_021198c8.h"
 
-CCaptureLoseState data_ov003_02122524;
+CCaptureLoseState gCaptureLoseState;
 
 CCaptureLoseState::CCaptureLoseState() {}
 
-void CCaptureLoseState::Init(CCaptureContext *a1) {
-    CapturePlayerManage *v1;
+void CCaptureLoseState::Init(CCaptureContext *context) {
+    CapturePlayerManage *playerManage;
 
-    a1->mProgress = 4;
-    v1 = gCapturePlayerManage;
-    if (v1 != 0) {
-        v1->StopPichuSupportTwin();
+    context->mProgress = 4;
+    playerManage = gCapturePlayerManage;
+    if (playerManage != NULL) {
+        playerManage->StopPichuSupportTwin();
     }
-    mUnk_10 = 0;
-    mUnk_0c = 0;
+    mLoseFrames = 0;
+    mLoseState = 0;
 }
 
-void CCaptureLoseState::Proc(CCaptureContext *a1, s32 a2) {
-    CaptureCommand b4;
+void CCaptureLoseState::Proc(CCaptureContext *context, s32 frames) {
+    CaptureCommand command;
 
-    func_ov003_020fada0(a1, a2, gCaptureCommandManage, &b4);
+    ProcMain(context, frames, gCaptureCommandManage, &command);
 }
 
-s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, CaptureCommand *a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CCaptureLoseState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                CaptureCommand *command) {
+    s32 state;
+    s32 waitFrames;
+    s32 fadeFrames;
 
-    v1 = mUnk_0c;
-    switch (v1) {
+    state = mLoseState;
+    switch (state) {
         case 0:
-            v2 = mUnk_10 + 1;
-            mUnk_10 = v2;
-            if (v2 == 0x96) {
-                mUnk_10 = 0;
-                mUnk_0c = 1;
+            waitFrames = mLoseFrames + 1;
+            mLoseFrames = waitFrames;
+            if (waitFrames == 0x96) {
+                mLoseFrames = 0;
+                mLoseState = 1;
             }
             break;
         case 1:
-            v3 = mUnk_10 + 1;
-            mUnk_10 = v3;
-            if (v3 == 0x48) {
-                a4->mCommand = CAPTURE_COMMAND_LEAVE;
-                a3->StoreCommand(a4, 1);
-                return 1;
+            fadeFrames = mLoseFrames + 1;
+            mLoseFrames = fadeFrames;
+            if (fadeFrames == 0x48) {
+                command->mCommand = CAPTURE_COMMAND_LEAVE;
+                commandManage->StoreCommand(command, 1);
+                return TRUE;
             }
-            if (v3 == 0xa) {
+            if (fadeFrames == 0xa) {
                 gScreenFaders.StartFadeOut(0, 0x3c, 2);
                 gScreenFaders.StartFadeOut(1, 0x3c, 2);
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-void CCaptureLoseState::Leave(CCaptureContext *a1) {
+void CCaptureLoseState::Leave(CCaptureContext *context) {
     gMessageFiles.Unload(0x10000e9);
 }
 

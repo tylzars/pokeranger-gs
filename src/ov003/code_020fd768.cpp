@@ -13,302 +13,302 @@
 
 #pragma push
 #pragma opt_propagation off
-s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
-    s32 v0 = a0->mUnk_00;
-    CCapturePokemon *v1 = a0->mUnk_04;
-    CCapturePlayer **v2 = gCapturePlayerManage->mPlayers;
-    switch (v0) {
+s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
+    s32 command = args->mCommand;
+    CCapturePokemon *pokemon = args->mPokemon;
+    CCapturePlayer **players = gCapturePlayerManage->mPlayers;
+    switch (command) {
         case 0:
-            return v1->IsActionDone();
+            return pokemon->IsActionDone();
         case 1: {
-            s32 p1 = a0->mUnk_08;
-            v1->StoreWaitCommand(p1);
+            s32 firstArg = args->mFirstArg;
+            pokemon->StoreWaitCommand(firstArg);
             return 0;
         }
         case 44: {
-            s32 p1 = a0->mUnk_08;
-            v1->StoreFaceCommand(p1);
+            s32 firstArg = args->mFirstArg;
+            pokemon->StoreFaceCommand(firstArg);
             return 0;
         }
         case 2: {
-            s32 p1 = a0->mUnk_08;
-            v1->StoreRandomMoveCommand(p1);
+            s32 firstArg = args->mFirstArg;
+            pokemon->StoreRandomMoveCommand(firstArg);
             return 0;
         }
         case 6: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreRandomMoveAtSpeedCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreRandomMoveAtSpeedCommand(firstArg, secondArg);
             return 0;
         }
         case 3: {
-            s32 p1 = a0->mUnk_08;
-            u16 p2 = a0->mUnk_0c;
-            v1->StoreAngleMoveCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            u16 secondArg = args->mSecondArg;
+            pokemon->StoreAngleMoveCommand(firstArg, secondArg);
             return 0;
         }
         case 4: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StorePointMoveCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StorePointMoveCommand(firstArg, secondArg);
             return 0;
         }
         case 5: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            s32 p3 = a0->mUnk_10;
-            v1->StorePointMoveAtSpeedCommand(p1, p2, p3);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            s32 thirdArg = args->mThirdArg;
+            pokemon->StorePointMoveAtSpeedCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
         case 7: {
-            s32 p1 = a0->mUnk_08;
-            u16 p2 = a0->mUnk_0c;
-            s32 p3 = a0->mUnk_10;
-            s32 p4 = a0->mUnk_14;
-            v1->StoreStopAndGoCommand(p1, p2, p3, p4);
+            s32 firstArg = args->mFirstArg;
+            u16 secondArg = args->mSecondArg;
+            s32 thirdArg = args->mThirdArg;
+            s32 fourthArg = args->mFourthArg;
+            pokemon->StoreStopAndGoCommand(firstArg, secondArg, thirdArg, fourthArg);
             return 0;
         }
         case 8: {
-            s32 p1 = a0->mUnk_08;
-            s16 p2 = a0->mUnk_0c >> 12;
-            v1->StoreRandomHeightMoveCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s16 secondArg = args->mSecondArg >> 12;
+            pokemon->StoreRandomHeightMoveCommand(firstArg, secondArg);
             return 0;
         }
         case 13: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            s16 p3 = a0->mUnk_10 >> 12;
-            v1->StoreRandomHeightMoveAtSpeedCommand(p1, p2, p3);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            s16 thirdArg = args->mThirdArg >> 12;
+            pokemon->StoreRandomHeightMoveAtSpeedCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
         case 9: {
-            s32 p1 = a0->mUnk_08;
-            u16 p2 = a0->mUnk_0c;
-            s16 p3 = a0->mUnk_10 >> 12;
-            v1->StoreAngleHeightMoveCommand(p1, p2, p3);
+            s32 firstArg = args->mFirstArg;
+            u16 secondArg = args->mSecondArg;
+            s16 thirdArg = args->mThirdArg >> 12;
+            pokemon->StoreAngleHeightMoveCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
         case 10: {
-            s32 p1 = a0->mUnk_08;
-            u16 p2 = a0->mUnk_0c;
-            s32 p3 = a0->mUnk_10;
-            s16 p4 = a0->mUnk_14 >> 12;
-            v1->StoreAngleHeightMoveAtSpeedCommand(p1, p2, p3, p4);
+            s32 firstArg = args->mFirstArg;
+            u16 secondArg = args->mSecondArg;
+            s32 thirdArg = args->mThirdArg;
+            s16 fourthArg = args->mFourthArg >> 12;
+            pokemon->StoreAngleHeightMoveAtSpeedCommand(firstArg, secondArg, thirdArg, fourthArg);
             return 0;
         }
         case 11: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            s16 p3 = a0->mUnk_10 >> 12;
-            v1->StorePointHeightMoveCommand(p1, p2, p3);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            s16 thirdArg = args->mThirdArg >> 12;
+            pokemon->StorePointHeightMoveCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
         case 12: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            s32 p3 = a0->mUnk_10;
-            s16 p4 = a0->mUnk_14 >> 12;
-            v1->StorePointHeightMoveAtSpeedCommand(p1, p2, p3, p4);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            s32 thirdArg = args->mThirdArg;
+            s16 fourthArg = args->mFourthArg >> 12;
+            pokemon->StorePointHeightMoveAtSpeedCommand(firstArg, secondArg, thirdArg, fourthArg);
             return 0;
         }
         case 14: {
-            s16 p1 = a0->mUnk_08 >> 12;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreHeightChangeCommand(p1, p2);
+            s16 firstArg = args->mFirstArg >> 12;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreHeightChangeCommand(firstArg, secondArg);
             return 0;
         }
         case 15: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreRandomJumpCommand(p1, p2 >> 12);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreRandomJumpCommand(firstArg, secondArg >> 12);
             return 0;
         }
         case 16: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            s32 p3 = a0->mUnk_10;
-            v1->StorePointJumpCommand(p1, p2, p3 >> 12);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            s32 thirdArg = args->mThirdArg;
+            pokemon->StorePointJumpCommand(firstArg, secondArg, thirdArg >> 12);
             return 0;
         }
         case 17: {
-            s32 p1 = a0->mUnk_08;
-            u16 p2 = a0->mUnk_0c;
-            s32 p3 = a0->mUnk_10;
-            v1->StoreAngleJumpCommand(p1, p2, p3 >> 12);
+            s32 firstArg = args->mFirstArg;
+            u16 secondArg = args->mSecondArg;
+            s32 thirdArg = args->mThirdArg;
+            pokemon->StoreAngleJumpCommand(firstArg, secondArg, thirdArg >> 12);
             return 0;
         }
         case 18: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreWarpCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreWarpCommand(firstArg, secondArg);
             return 0;
         }
         case 19:
-            v1->StoreSkillPoseCommand();
+            pokemon->StoreSkillPoseCommand();
             return 0;
         case 20: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreSkillStartCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreSkillStartCommand(firstArg, secondArg);
             return 0;
         }
         case 21: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreSkillStartFacingCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreSkillStartFacingCommand(firstArg, secondArg);
             return 0;
         }
         case 22:
-            v1->StoreSkillUseCommand();
+            pokemon->StoreSkillUseCommand();
             return 0;
         case 43: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreSkillAtCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreSkillAtCommand(firstArg, secondArg);
             return 0;
         }
         case 23: {
-            s32 p1 = a0->mUnk_08;
-            u16 p2 = a0->mUnk_0c;
-            s32 p3 = a0->mUnk_10;
-            v1->StoreSkillAngleMoveCommand(p1, p2, p3);
+            s32 firstArg = args->mFirstArg;
+            u16 secondArg = args->mSecondArg;
+            s32 thirdArg = args->mThirdArg;
+            pokemon->StoreSkillAngleMoveCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
         case 49: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreSkillOffsetMoveCommand(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreSkillOffsetMoveCommand(firstArg, secondArg);
             return 0;
         }
         case 46: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreSkillNowCommand(p1, p2, 0);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreSkillNowCommand(firstArg, secondArg, 0);
             break;
         }
         case 47: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StoreSkillNowCommand(p1, p2, 1);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StoreSkillNowCommand(firstArg, secondArg, 1);
             break;
         }
         case 24: {
-            s32 p1 = a0->mUnk_08;
-            v1->StoreSpecialActionCommand(p1);
+            s32 firstArg = args->mFirstArg;
+            pokemon->StoreSpecialActionCommand(firstArg);
             break;
         }
         case 53: {
-            s32 p1 = a0->mUnk_08;
-            v1->StoreDataChangeCommand(p1);
+            s32 firstArg = args->mFirstArg;
+            pokemon->StoreDataChangeCommand(firstArg);
             break;
         }
         case 54: {
-            s32 p1 = a0->mUnk_08;
-            v1->StoreBgChangeCommand(p1);
+            s32 firstArg = args->mFirstArg;
+            pokemon->StoreBgChangeCommand(firstArg);
             break;
         }
         case 50: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->StartHeightChange(p1, p2);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->StartHeightChange(firstArg, secondArg);
             break;
         }
         case 25:
-            return v1->GetPosition()->mX;
+            return pokemon->GetPosition()->mX;
         case 26:
-            return v1->GetPosition()->mY;
+            return pokemon->GetPosition()->mY;
         case 27:
-            return v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
+            return pokemon->mHeightMotion.mBaseHeight + pokemon->mHeightMotion.mOffset;
         case 28:
-            return v1->GetPosition()->mX;
+            return pokemon->GetPosition()->mX;
         case 29:
-            return v1->GetPosition()->mY;
+            return pokemon->GetPosition()->mY;
         case 30:
-            return v1->mFacingAngle;
+            return pokemon->mFacingAngle;
         case 31:
-            return v1->mPoints;
+            return pokemon->mPoints;
         case 32: {
-            s32 v9 = v1->mPoints;
-            return v9 * 100 / v1->GetMaxPoints();
+            s32 points = pokemon->mPoints;
+            return points * 100 / pokemon->GetMaxPoints();
         }
         case 33:
-            return v1->mGuardState;
+            return pokemon->mGuardState;
         case 34:
-            return v1->mStatus;
+            return pokemon->mStatus;
         case 35:
-            return v1->mSpecialKind;
+            return pokemon->mSpecialKind;
         case 42:
-            return v1->mCaptureParam->mSpeed;
+            return pokemon->mCaptureParam->mSpeed;
         case 36:
-            return v1->mIsHittable;
+            return pokemon->mIsHittable;
         case 48: {
-            s32 p1 = a0->mUnk_08;
-            return v1->GetScriptValue(p1);
+            s32 firstArg = args->mFirstArg;
+            return pokemon->GetScriptValue(firstArg);
         }
         case 38:
-            return IsOwnLineCharging(v2);
+            return IsOwnLineCharging(players);
         case 39: {
-            s32 p1 = a0->mUnk_08;
-            v1->mIsHittable = p1;
+            s32 firstArg = args->mFirstArg;
+            pokemon->mIsHittable = firstArg;
             break;
         }
         case 41: {
-            s32 v3 = a0->mUnk_08;
-            s32 v4 = a0->mUnk_0c;
-            s32 v5 = a0->mUnk_10;
-            s32 v6 = a0->mUnk_14;
-            s32 v7 = a0->mUnk_18;
-            s32 v8 = a0->mUnk_1c;
-            if (v1->mSkillSet != 0) {
-                v1->mSkillSet->SetSkill(v3, v4, 1);
-                v1->mSkillSet->mSkillDamage[v3] = v5;
-                UnkStruct_020edb9cD *v12 = &v1->mSkillSlots[v3];
-                v12->mUnk_04 = (u8) v6;
-                v12->mUnk_06 = (u8) v7;
-                v12->mUnk_08 = v8;
+            s32 slotIndex = args->mFirstArg;
+            s32 skillId = args->mSecondArg;
+            s32 damage = args->mThirdArg;
+            s32 startFrames = args->mFourthArg;
+            s32 skillFrames = args->mFifthArg;
+            s32 animKind = args->mSixthArg;
+            if (pokemon->mSkillSet != NULL) {
+                pokemon->mSkillSet->SetSkill(slotIndex, skillId, 1);
+                pokemon->mSkillSet->mSkillDamage[slotIndex] = damage;
+                UnkStruct_020edb9cD *slot = &pokemon->mSkillSlots[slotIndex];
+                slot->mUnk_04 = (u8) startFrames;
+                slot->mUnk_06 = (u8) skillFrames;
+                slot->mUnk_08 = animKind;
             }
             break;
         }
         case 45: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->mGuardThresholds[p1] = p2;
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->mGuardThresholds[firstArg] = secondArg;
             break;
         }
         case 51: {
-            s32 p0 = a0->mUnk_04_2;
+            s32 pokemonWord = args->mPokemonWord;
             gEnvEffectManage.mIsFadeInRequested = 1;
-            gEnvEffectManage.mUnk_7f0 = (CCapturePokemon *) p0;
+            gEnvEffectManage.mUnk_7f0 = (CCapturePokemon *) pokemonWord;
             break;
         }
         case 52: {
-            s32 p0 = a0->mUnk_04_2;
+            s32 pokemonWord = args->mPokemonWord;
             gEnvEffectManage.mIsFadeOutRequested = 1;
-            gEnvEffectManage.mUnk_7f0 = (CCapturePokemon *) p0;
+            gEnvEffectManage.mUnk_7f0 = (CCapturePokemon *) pokemonWord;
             break;
         }
         case 40:
             return gCapturePokemonManage->CountPokemonLeft();
         case 55: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            s32 p3 = a0->mUnk_10;
-            v1->SetPositionXY(p1, p2);
-            v1->mHeightMotion.mBaseHeight = p3;
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            s32 thirdArg = args->mThirdArg;
+            pokemon->SetPositionXY(firstArg, secondArg);
+            pokemon->mHeightMotion.mBaseHeight = thirdArg;
             break;
         }
         case 56: {
-            s32 p1 = a0->mUnk_08;
-            s32 v10 = v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
-            v1->mHeightMotion.mBaseHeight = 0;
-            v1->mHeightMotion.StartFall(v10, p1);
-            v1->CActor::Update(0);
+            s32 firstArg = args->mFirstArg;
+            s32 height = pokemon->mHeightMotion.mBaseHeight + pokemon->mHeightMotion.mOffset;
+            pokemon->mHeightMotion.mBaseHeight = 0;
+            pokemon->mHeightMotion.StartFall(height, firstArg);
+            pokemon->CActor::Update(0);
             break;
         }
         case 57: {
-            s32 p1 = a0->mUnk_08;
-            s32 p2 = a0->mUnk_0c;
-            v1->mHeightMotion.StartJump(p1, p2, 0);
+            s32 firstArg = args->mFirstArg;
+            s32 secondArg = args->mSecondArg;
+            pokemon->mHeightMotion.StartJump(firstArg, secondArg, 0);
             break;
         }
     }

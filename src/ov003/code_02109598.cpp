@@ -74,7 +74,7 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
 void CSkyCaptureAddBrowserState::Proc(CSkyContext *a1, s32 a2) {
     u8 b4[12];
 
-    func_ov003_02109744(a1, a2, func_ov003_020fe698(), b4);
+    func_ov003_02109744(a1, a2, GetCaptureCommandManage(), b4);
 }
 
 static inline BOOL func_ov003_02109744_inline(ObjFiles *a0) {

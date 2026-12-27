@@ -10,24 +10,24 @@ class CCaptureIntrusionState;
 class CCaptureDataChangeState;
 class CCaptureContext;
 struct CaptureCommuNotice;
-struct Unkov003_020fd260;
+struct CaptureIntrusionIcon;
 
 class CCaptureDataChangeState : public CCaptureState {
 public:
     CCaptureDataChangeState();
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
-    s32 func_ov003_020fd550(CCaptureContext *a1);
+    virtual void Leave(class CCaptureContext *context);
+    s32 ProcMain(CCaptureContext *context);
 
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a;
+    /* 08 */ u16 mChangeFrames;
+    /* 0a */ u8 mChangeState;
 };
 
-void func_ov003_020fd260(struct Unkov003_020fd260 *a0, struct CaptureCommuNotice *a1, s32 a2, struct CG2DCell *a3,
-                         Vec2 a4, Vec2 a5);
-void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1);
-s32 func_ov003_020fd2b4(s32 *a0);
-void func_ov003_020fd36c(Unkov003_020fd260 *a0);
-void func_ov003_020fd494(struct Unkov003_020fd260 *a0, s32 a1);
+void InitCaptureIntrusionIcon(struct CaptureIntrusionIcon *icon, struct CaptureCommuNotice *notice, s32 index,
+                              struct CG2DCell *cell, Vec2 start, Vec2 target);
+void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid);
+s32 IsCaptureIntrusionIconFree(s32 *state);
+void UpdateCaptureIntrusionIcon(CaptureIntrusionIcon *icon);
+void SetCaptureIntrusionIconState(struct CaptureIntrusionIcon *icon, s32 state);

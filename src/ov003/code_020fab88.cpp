@@ -49,55 +49,57 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_021198c8.h"
 
-CCaptureWinState data_ov003_02122518;
+CCaptureWinState gCaptureWinState;
 
 CCaptureWinState::CCaptureWinState() {}
 
-void CCaptureWinState::Init(CCaptureContext *param_1) {
-    CCaptureWinState *a0 = this;
-    if (!param_1->IsSinglePlay()) {
+void CCaptureWinState::Init(CCaptureContext *context) {
+    CCaptureWinState *self = this;
+    if (!context->IsSinglePlay()) {
         gSoundManager.func_02021e1c();
         gSoundManager.LoadGroup(0x137);
     }
     gSoundManager.LoadSeqGroup(0x57);
     gSoundManager.StartSeq(0x56, 0);
-    param_1->ResetCapture();
+    context->ResetCapture();
     gCapturePokemonManage->RemoveAllPokemon();
-    param_1->mProgress = 4;
+    context->mProgress = 4;
     (gCapturePlayerManage)->StopPichuSupport();
-    a0->mUnk_08 = 0;
+    self->mWinFrames = 0;
 }
 
-void CCaptureWinState::Proc(CCaptureContext *a1, s32 a2) {
-    u8 b4[12];
+void CCaptureWinState::Proc(CCaptureContext *context, s32 frames) {
+    u8 command[12];
 
-    func_ov003_020fac58(a1, a2, gCaptureCommandManage, b4);
+    ProcMain(context, frames, gCaptureCommandManage, command);
 }
 
-s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
-    s32 v1;
-    BonusPointsDisplay *v2;
+s32 CCaptureWinState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                               u8 *command) {
+    s32 unused;
+    BonusPointsDisplay *bonusDisplay;
 
-    if (a1->mIsCommu == FALSE) {
-        mUnk_08++;
-        if (mUnk_08 == 0x96 && IsCaptureHost()) {
-            a1->RequestState(CAPTURE_STATE_RESULT);
+    if (context->mIsCommu == FALSE) {
+        mWinFrames++;
+        if (mWinFrames == 0x96 && IsCaptureHost()) {
+            context->RequestState(CAPTURE_STATE_RESULT);
         }
     } else {
-        mUnk_08++;
-        if (mUnk_08 == 0x96 && IsCaptureHost()) {
-            a1->RequestState(CAPTURE_STATE_REWARD);
+        mWinFrames++;
+        if (mWinFrames == 0x96 && IsCaptureHost()) {
+            context->RequestState(CAPTURE_STATE_REWARD);
         }
-        if (mUnk_08 == 0xa && (v2 = a1->mBonusPointsDisplay) != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
-            v2->Start(gCapturePokemonManage->mLastEarnedPoints);
+        if (mWinFrames == 0xa && (bonusDisplay = context->mBonusPointsDisplay) != NULL &&
+            (gCaptureData.mSetup.mFlags & 1) == 0) {
+            bonusDisplay->Start(gCapturePokemonManage->mLastEarnedPoints);
         }
-        if (mUnk_08 == 0x78) {
+        if (mWinFrames == 0x78) {
             gSoundManager.LoadSeqGroup(0x57);
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void CCaptureWinState::Draw() {}
 
-void CCaptureWinState::Leave(CCaptureContext *a1) {}
+void CCaptureWinState::Leave(CCaptureContext *context) {}

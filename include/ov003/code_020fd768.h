@@ -4,18 +4,18 @@
 
 class CCapturePokemon;
 
-struct Unkov003_020fd768 {
-    /* 00 */ s32 mUnk_00;
+struct CapturePokemonSyscallArgs {
+    /* 00 */ s32 mCommand;
     union {
-        /* 04 */ CCapturePokemon *mUnk_04;
-        /* 04 */ s32 mUnk_04_2;
+        /* 04 */ CCapturePokemon *mPokemon;
+        /* 04 */ s32 mPokemonWord;
     };
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 08 */ s32 mFirstArg;
+    /* 0c */ s32 mSecondArg;
+    /* 10 */ s32 mThirdArg;
+    /* 14 */ s32 mFourthArg;
+    /* 18 */ s32 mFifthArg;
+    /* 1c */ s32 mSixthArg;
 };
 
-s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0);
+s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args);

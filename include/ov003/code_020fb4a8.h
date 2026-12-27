@@ -14,38 +14,39 @@ struct Unk02057ec8E;
 class CCaptureResultState;
 class CCaptureAddBrowserState;
 class CCaptureContext;
-struct Unkov003_020fb8a8B;
+struct CaptureBrowserCommand;
 class CCaptureCommandManage;
 
 class CCaptureAddBrowserState : public CCaptureState {
 public:
     CCaptureAddBrowserState();
     ~CCaptureAddBrowserState();
-    void func_ov003_020fb8a8_inline(u8 a1) {
-        mState = a1;
+    void func_ov003_020fb8a8_inline(u8 state) {
+        mState = state;
         mStateFrames = 0;
     }
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual s32 UpdateAfterVBlank();
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
-    s32 ProcMain(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, struct Unkov003_020fb8a8B *a4);
+    virtual void Leave(class CCaptureContext *context);
+    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage,
+                 struct CaptureBrowserCommand *command);
 
-    /* 008 */ struct LoadedMessageFile *mUnk_08;
-    /* 00c */ struct Unkov003_020fb8a8C *mUnk_0c;
-    /* 010 */ u8 mUnk_10;
+    /* 008 */ struct LoadedMessageFile *mMessageFile;
+    /* 00c */ struct Unkov003_020fb8a8C *mAddList;
+    /* 010 */ u8 mNextEntryIndex;
     /* 011 */ u8 pad_11[0x3];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ ObjFiles mUnk_1c;
-    /* 094 */ CG2DCell mUnk_94;
-    /* 11c */ COBJText *mUnk_11c;
+    /* 014 */ BOOL mHasPlayedSeq;
+    /* 018 */ BOOL mIsBlinkLit;
+    /* 01c */ ObjFiles mObjFiles;
+    /* 094 */ CG2DCell mCell;
+    /* 11c */ COBJText *mText;
 };
 
-struct Unkov003_020fb8a8B {
+struct CaptureBrowserCommand {
     /* 0 */ u8 pad_00[0x1];
-    /* 1 */ u8 mUnk_01;
+    /* 1 */ u8 mCommand;
 };
 
 struct Unk02013730_21 {
@@ -68,5 +69,3 @@ struct Unk02013730_21 {
     /* 3c */ s32 mUnk_3c;
 };
 
-extern u8 data_ov003_0211c494[];
-extern u8 data_ov003_0211c4e8[];

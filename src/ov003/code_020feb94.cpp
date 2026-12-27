@@ -76,9 +76,9 @@
 #include "ov002/code_020e2f54.h"
 #include "ov003/code_021198c8.h"
 
-CCommuCaptureContext data_ov003_021228a4;
+CCommuCaptureContext gCommuCaptureContextObject;
 
-extern u8 data_ov003_0212282c[];
+extern u8 gCaptureTouchData[];
 
 extern CCommuCaptureCommandManage data_ov003_02122ae0;
 
@@ -105,7 +105,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_21c = 0;
     mUnk_214 = 0;
     gSoundManager.func_02021e1c();
-    mUnk_208 = (struct Unkov003_020fefb4B *) data_ov003_0212282c;
+    mUnk_208 = (struct Unkov003_020fefb4B *) gCaptureTouchData;
     InitResources();
     v1 = func_ov003_020ffa44(this);
     v2 = gPlayerGauge->mMapLocation;
