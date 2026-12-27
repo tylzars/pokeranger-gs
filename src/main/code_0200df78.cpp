@@ -212,7 +212,7 @@ void CSceneManage::func_0200e398() {
     v1->func_v8();
 }
 
-void func_0200e3c0(class CSceneManage *a0, CScene *(*a1)(s32)) {
+void func_0200e3c0(CSceneManage *a0, CScene *(*a1)(s32)) {
     s32 v1;
 
     if (!data_020b4d88.mUnk_0c) {
@@ -224,7 +224,7 @@ void func_0200e3c0(class CSceneManage *a0, CScene *(*a1)(s32)) {
     *data_020b4d88.mUnk_0c = a1;
 }
 
-void func_0200e418(class CSceneManage *a0, s32 (*a1)(s32, void **, void **)) {
+void func_0200e418(CSceneManage *a0, s32 (*a1)(s32, void **, void **)) {
     s32 v1;
 
     if (!data_020b4d88.mUnk_08) {

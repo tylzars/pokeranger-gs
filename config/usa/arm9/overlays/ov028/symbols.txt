@@ -458,7 +458,7 @@ _ZTV14CDemoSignState kind:data(any) addr:0x020dd334
 _ZTI15CDemoWaterState kind:data(any) addr:0x020dd360 weak
 _ZTS15CDemoWaterState kind:data(byte[18]) addr:0x020dd36c weak
 _ZTV15CDemoWaterState kind:data(any) addr:0x020dd380
-@7301 kind:data(any) addr:0x020dd3a0 local
+@7449 kind:data(any) addr:0x020dd3a0 local
 _ZTI13CDemoSkyState kind:data(any) addr:0x020dd3ac weak
 _ZTS13CDemoSkyState kind:data(any) addr:0x020dd3b8 weak
 _ZTV13CDemoSkyState kind:data(any) addr:0x020dd3c8

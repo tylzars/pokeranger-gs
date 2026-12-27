@@ -43,34 +43,22 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 
-s32 data_ov029_020d0aa0[2] = {0x12, -1};
-s32 data_ov029_020d0a90[2] = {0x16, -1};
-s32 data_ov029_020d0a70[2] = {5, -1};
-s32 data_ov029_020d0a98[2] = {0xa, -1};
-s32 data_ov029_020d0a78[2] = {6, -1};
+// each quest's list of the quests it needs; the first quest needs none and nothing reads its list
+s32 gFirstQuestList[1] = {-1};
+s32 data_ov029_020d0a68[2] = {1, -1};
 s32 data_ov029_020d0aa8[2] = {2, -1};
 s32 data_ov029_020d0a80[2] = {3, -1};
-s32 data_ov029_020d0a68[2] = {1, -1};
-s32 data_ov029_020d0a88[2] = {0xe, -1};
 s32 data_ov029_020d0a60[2] = {4, -1};
+s32 data_ov029_020d0a70[2] = {5, -1};
+s32 data_ov029_020d0a78[2] = {6, -1};
 s32 data_ov029_020d0ab0[4] = {7, 8, 9, -1};
+s32 data_ov029_020d0a98[2] = {0xa, -1};
 s32 data_ov029_020d0ac0[4] = {0xb, 0xc, 0xd, -1};
+s32 data_ov029_020d0a88[2] = {0xe, -1};
 s32 data_ov029_020d0ad0[4] = {0xf, 0x10, 0x11, -1};
+s32 data_ov029_020d0aa0[2] = {0x12, -1};
 s32 data_ov029_020d0ae0[4] = {0x13, 0x14, 0x15, -1};
-struct Unkov029_020d0af0 data_ov029_020d0af0[25] = {
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
-    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}};
+s32 data_ov029_020d0a90[2] = {0x16, -1};
 struct Unkov029_020d0af0 data_ov029_020d0ce4[25] = {{0x161, 0x12c, 0x14a, NULL, NULL},
                                                     {0x166, 0x12c, 0x14a, "m36_q01_af01", NULL},
                                                     {0x161, 0x12c, 0x14a, "m36_q02_af01", data_ov029_020d0a68},
@@ -96,6 +84,20 @@ struct Unkov029_020d0af0 data_ov029_020d0ce4[25] = {{0x161, 0x12c, 0x14a, NULL, 
                                                     {0x163, 0x12c, 0x14a, "m36_q22_af01", data_ov029_020d0ae0},
                                                     {0x164, 0x12c, 0x14a, "m36_q23_af01", data_ov029_020d0a90},
                                                     {0x161, 0x12c, 0x14a, "m36_q24_af01", NULL}};
+struct Unkov029_020d0af0 data_ov029_020d0af0[25] = {
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
+    {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}};
 
 static inline Unk020bd320A *func_ov029_020d00c0_inline3() {
     return data_020bd32c.func_0205c3a4_inline();

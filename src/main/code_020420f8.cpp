@@ -1081,7 +1081,7 @@ char *CCommuDataManager::func_02044630() {
     return (char *) data_020b874c.mUnk_1150;
 }
 
-u8 *func_0204463c(class CCommuDataManager *a0, s8 *a1) {
+u8 *func_0204463c(CCommuDataManager *a0, s8 *a1) {
     return (u8 *) CopyString(data_020b874c.mUnk_1150, a1);
 }
 
