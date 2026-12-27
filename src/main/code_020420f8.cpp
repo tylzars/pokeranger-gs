@@ -61,46 +61,46 @@ s32 GetLinkLevel(void) {
     return WM_GetLinkLevel();
 }
 
-inline void CCommuDataManager::SetSyncStep(s32 a, s32 b) {
-    if (a < 0) {
-        a = GetAid();
+inline void CCommuDataManager::SetSyncStep(s32 aid, s32 step) {
+    if (aid < 0) {
+        aid = GetAid();
     }
-    gCommuData.mSyncSteps[a] = b;
+    gCommuData.mSyncSteps[aid] = step;
 }
 
-static inline BOOL IsBitSet(u8 a, s32 b) {
-    return (a & (1 << b)) ? TRUE : FALSE;
+static inline BOOL IsBitSet(u8 bits, s32 index) {
+    return (bits & (1 << index)) ? TRUE : FALSE;
 }
 
-static inline void AddFoundIcon(s32 a, s32 b, u8 c) {
-    gCommuData.mPlayerIconBits[a] |= (u8) (1 << b);
-    gCommuData.mIconAreas[a][b] = c;
+static inline void AddFoundIcon(s32 aid, s32 icon, u8 area) {
+    gCommuData.mPlayerIconBits[aid] |= (u8) (1 << icon);
+    gCommuData.mIconAreas[aid][icon] = area;
 }
 
-static inline u8 GetPackedValueTwin(u8 *a, s32 b) {
-    s32 c = a[b / 4];
-    c >>= (b % 4) * 2;
-    c &= 3;
-    return c;
+static inline u8 GetPackedValueTwin(u8 *states, s32 index) {
+    s32 value = states[index / 4];
+    value >>= (index % 4) * 2;
+    value &= 3;
+    return value;
 }
 
-static inline void SetPlayerGauge(s32 a, u8 *b) {
-    u8 *f = gCommuData.mPlayers[a].mPlayerState.mGauge;
-    f[0] = b[0];
-    f[1] = b[1];
+static inline void SetPlayerGauge(s32 aid, u8 *gauge) {
+    u8 *dst = gCommuData.mPlayers[aid].mPlayerState.mGauge;
+    dst[0] = gauge[0];
+    dst[1] = gauge[1];
 }
 
-static inline void SetWaitingPlayer(s32 a, struct CommuWaitingPayload *b) {
-    gCommuData.mPlayers[a].mPokemonId = b->mPokemonId;
-    gCommuData.mPlayers[a].mPlayerSex = (b->mQuestAndFlags & 0x20) ? TRUE : FALSE;
+static inline void SetWaitingPlayer(s32 aid, struct CommuWaitingPayload *payload) {
+    gCommuData.mPlayers[aid].mPokemonId = payload->mPokemonId;
+    gCommuData.mPlayers[aid].mPlayerSex = (payload->mQuestAndFlags & 0x20) ? TRUE : FALSE;
 }
 
-static inline void SetPlayerPokemonList(s32 a, s32 n, struct CommuListPayload *b) {
-    for (s32 j = 0; j < n; j++) {
-        gCommuData.mPlayerPokemon[a].mPokemonIds[j] = b->mPokemonIds[j];
-        gCommuData.mPlayerPokemon[a].mOwners[j] = a;
+static inline void SetPlayerPokemonList(s32 aid, s32 count, struct CommuListPayload *payload) {
+    for (s32 j = 0; j < count; j++) {
+        gCommuData.mPlayerPokemon[aid].mPokemonIds[j] = payload->mPokemonIds[j];
+        gCommuData.mPlayerPokemon[aid].mOwners[j] = aid;
     }
-    gCommuData.mPlayerPokemon[a].mCount = n;
+    gCommuData.mPlayerPokemon[aid].mCount = count;
 }
 
 void CCommuDataManager::UnpackPackets() {
@@ -408,8 +408,8 @@ void CCommuDataManager::CombinePlayerStatuses() {
     gCommuData.mSharedMasks.mSignalBits = signalBits | gCommuData.mSharedMasks.mSignalBits;
 }
 
-static inline u16 PackBytePair(u8 a1, u8 a2) {
-    return a1 | (u16) (a2 << 8);
+static inline u16 PackBytePair(u8 lowByte, u8 highByte) {
+    return lowByte | (u16) (highByte << 8);
 }
 
 void CCommuDataManager::UpdateCommands() {
@@ -714,8 +714,8 @@ s32 CCommuConnectBase::GetConnectedMask() {
 
 void CCommuDataManager::SetReceived(s32 aid, s32 isReceived) {}
 
-static inline struct CommuPacketHeader *GetHeader(s32 n) {
-    return &gCommuData.mHeaders[n];
+static inline struct CommuPacketHeader *GetHeader(s32 aid) {
+    return &gCommuData.mHeaders[aid];
 }
 
 void CCommuDataManager::SetPlayerCommand(u8 aid, s32 command, u16 arg) {
@@ -811,17 +811,17 @@ void CCommuDataManager::InitCommandSubgroups() {
     }
 }
 
-static inline u8 GetPackedValue(u8 *p, s32 i) {
-    return (p[i / 4] >> (i % 4 << 1)) & 3;
+static inline u8 GetPackedValue(u8 *states, s32 i) {
+    return (states[i / 4] >> (i % 4 << 1)) & 3;
 }
 
 s32 CCommuDataManager::GetActorState(s32 actorId) {
     return GetPackedValue(gCommuData.mActorStates, actorId);
 }
 
-static inline void SetPackedValue(u8 *p, s32 i, s32 v) {
-    s32 sh = i % 4 << 1;
-    p[i / 4] = (v << sh) & 0xff | (~(3 << sh) & 0xff & p[i / 4]);
+static inline void SetPackedValue(u8 *states, s32 i, s32 state) {
+    s32 shift = i % 4 << 1;
+    states[i / 4] = (state << shift) & 0xff | (~(3 << shift) & 0xff & states[i / 4]);
 }
 
 void CCommuDataManager::SetActorState(s32 actorId, s32 state) {
@@ -930,14 +930,14 @@ static inline s32 IsCaughtBit(s32 i) {
     return (gCommuData.mSharedMasks.mCaughtBits & (1 << i)) ? TRUE : FALSE;
 }
 static inline struct CommuAreaPokemon *GetAreaPokemon(s32 i) {
-    struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[i / 3].mPokemon;
+    struct CommuAreaPokemon *pokemon = gCommuData.mAreaPokemonGroups[i / 3].mPokemon;
 
-    return &v1[i % 3];
+    return &pokemon[i % 3];
 }
 static inline s32 *GetGroupPokemonId(s32 i) {
-    s32 *v1 = gCommuData.mAreaPokemonGroups[i / 3].mPokemonIds;
+    s32 *pokemonIds = gCommuData.mAreaPokemonGroups[i / 3].mPokemonIds;
 
-    return &v1[i % 3];
+    return &pokemonIds[i % 3];
 }
 s32 CountAndFindNewCatch(CCommuDataManager *manager, s32 pokemonId) {
     s32 count;
@@ -968,12 +968,12 @@ s32 CountAndFindNewCatch(CCommuDataManager *manager, s32 pokemonId) {
     return unmarked;
 }
 
-static inline struct CommuPlayerState *GetPlayerStateTwin(s32 a0) {
-    return &gCommuData.mPlayers[a0].mPlayerState;
+static inline struct CommuPlayerState *GetPlayerStateTwin(s32 aid) {
+    return &gCommuData.mPlayers[aid].mPlayerState;
 }
 
-static inline s32 GetPlayerStateKind(s32 a0) {
-    return GetPlayerStateTwin(a0)->mState & 0x7f;
+static inline s32 GetPlayerStateKind(s32 aid) {
+    return GetPlayerStateTwin(aid)->mState & 0x7f;
 }
 
 void CCommuDataManager::SavePlayerPosition(s32 aid) {
@@ -1139,12 +1139,12 @@ s32 HasQuestMark(void *manager, s32 mark) {
     return result;
 }
 
-static inline s32 GetPlayerStateKindTwin(u8 a0) {
-    return GetPlayerState(a0)->mState & 0x7f;
+static inline s32 GetPlayerStateKindTwin(u8 aid) {
+    return GetPlayerState(aid)->mState & 0x7f;
 }
 
-static inline BOOL HasSignalBit(s32 a0) {
-    return (gCommuData.mSharedMasks.mSignalBits & (1 << a0)) ? TRUE : FALSE;
+static inline BOOL HasSignalBit(s32 signalBit) {
+    return (gCommuData.mSharedMasks.mSignalBits & (1 << signalBit)) ? TRUE : FALSE;
 }
 
 s32 CCommuDataManager::CheckGameOver() {
@@ -1173,8 +1173,8 @@ s32 CCommuDataManager::CheckGameOver() {
     return 1;
 }
 
-static inline struct CommuPlayerCommand *GetPlayerCommandTwin(s32 a0) {
-    return &gCommuData.mPlayerCommands[a0];
+static inline struct CommuPlayerCommand *GetPlayerCommandTwin(s32 aid) {
+    return &gCommuData.mPlayerCommands[aid];
 }
 
 s32 CCommuDataManager::GetCaptureTarget(s32 aid) {
