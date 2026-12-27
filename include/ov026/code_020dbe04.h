@@ -8,4 +8,3 @@ class CMultiPlayQuestSelectLeaderScene;
 class CMultiPlayQuestSelectMemberScene;
 
 void StartRetryWait(CMultiPlayQuestSelectMemberScene *scene);
-void GetSelectedCommuHost(struct CommuHost *host, CMultiPlayQuestSelectMemberScene *scene);

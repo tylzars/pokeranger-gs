@@ -152,7 +152,7 @@ void CMultiPlayQuestFailureScene::SetMemberMask(s32 memberMask) {
 }
 
 void CMultiPlayQuestFailureScene::SetPlayerSexes(struct PlayerSexes playerSexes) {
-    mPlayerSexes.mUnk_00 = playerSexes.mUnk_00;
+    mPlayerSexes = playerSexes;
 }
 
 void CMultiPlayQuestFailureScene::SetGainedPoints(s32 points) {
@@ -306,8 +306,8 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
         struct ActorData *actorData;
         s32 actorX;
 
-        actorData = mActorDataManage.FindOrLoadData(mPlayerSexes.mUnk_00.mUnk_00[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac,
-                                                    0x40, 0x2c, 0, 0, 0, 0, 0, 0);
+        actorData = mActorDataManage.FindOrLoadData(mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x40,
+                                                    0x2c, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
         mMemberActors[i]->SetAnim(0x40, 0);

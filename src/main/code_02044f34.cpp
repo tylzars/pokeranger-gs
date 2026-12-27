@@ -558,19 +558,19 @@ void CCommuScene::UpdateMemberSelect() {
         OpenFirstScene();
         return;
     }
-    UnkStruct_020dc1ecB hosts[14];
-    ClearCommuHostList(hosts);
+    CommuHostList hostList;
+    hostList.Clear();
     for (s32 i = 0; i < gCommuDataManager->GetHostCount(); i++) {
         struct CommuGameInfo *gameInfo = (struct CommuGameInfo *) gCommuDataManager->GetHostGameInfo(i);
-        hosts[i].mChannel = gameInfo->mChannel;
-        hosts[i].mQuestId = gameInfo->mQuestId;
-        CopyString(hosts[i].mName, gameInfo->mName);
+        hostList.mHosts[i].mChannel = gameInfo->mChannel;
+        hostList.mHosts[i].mQuestId = gameInfo->mQuestId;
+        CopyString(hostList.mHosts[i].mName, gameInfo->mName);
         s8 *bssid = GetHostBssid(gCommuDataManager, i);
         for (s32 j = 0; j < 6; j++) {
-            hosts[i].mBssid[j] = bssid[j];
+            hostList.mHosts[i].mBssid[j] = bssid[j];
         }
     }
-    selectScene->UpdateHostList(hosts);
+    selectScene->UpdateHostList(&hostList);
     switch (mSceneManage.Update()) {
         case -3:
             if (gCommuData.mUseWireless != 0) {
@@ -579,13 +579,12 @@ void CCommuScene::UpdateMemberSelect() {
             OpenFirstScene();
             break;
         case -4: {
-            CommuHost chosenHost;
             CMultiPlayQuestSelectMemberScene *chosenScene = (CMultiPlayQuestSelectMemberScene *) mSceneManage.mScene;
             if (chosenScene == NULL) {
                 OpenFirstScene();
                 return;
             }
-            GetSelectedCommuHost(&chosenHost, chosenScene);
+            CommuHost chosenHost = chosenScene->GetSelectedHost();
             struct CommuPacket *packet = gCommuDataManager->GetSendPacket();
             MIi_CpuClearFast(0, packet, 0x68);
             DC_FlushRange(packet, 0x68);
@@ -968,16 +967,14 @@ BOOL CCommuScene::ShouldSendPacket() {
 void CCommuScene::SetupQuestStartScene(CMultiPlayQuestStartScene *scene) {
     CCommuDataManager *manager;
     struct CommuQuest *quest;
-    PlayerSexes playerSexes;
-
     if (scene == NULL) {
         return;
     }
     manager = gCommuDataManager;
     scene->SetQuestId(gCommuData.mQuestId);
-    ConstructPlayerSexes(&playerSexes);
+    PlayerSexes playerSexes;
     for (s32 i = 0; i < 4; i++) {
-        playerSexes.mUnk_00.mUnk_00[i] = gCommuData.mPlayers[i & 0xff].mPlayerSex;
+        playerSexes.mSexes[i] = gCommuData.mPlayers[i & 0xff].mPlayerSex;
     }
     scene->SetPlayerSexes(playerSexes);
     scene->SetMemberMask(manager->GetConnectedMask());
@@ -986,30 +983,18 @@ void CCommuScene::SetupQuestStartScene(CMultiPlayQuestStartScene *scene) {
 }
 
 void CCommuScene::SetupQuestFailureScene(CMultiPlayQuestFailureScene *scene) {
-    PlayerSexes playerSexes;
-
     if (scene == NULL) {
         return;
     }
     scene->SetQuestId(gCommuData.mQuestId);
-    ConstructPlayerSexes(&playerSexes);
+    PlayerSexes playerSexes;
     for (s32 i = 0; i < 4; i++) {
-        playerSexes.mUnk_00.mUnk_00[i] = gCommuData.mPlayers[i & 0xff].mPlayerSex;
+        playerSexes.mSexes[i] = gCommuData.mPlayers[i & 0xff].mPlayerSex;
     }
     scene->SetPlayerSexes(playerSexes);
     scene->SetMemberMask(gCommuData.mStartMemberMask);
     scene->SetGainedPoints(gCommuData.mBonusPoints);
 }
-
-struct ResultCatch : public Vec2 {
-    ResultCatch() {
-        ConstructResultCatch(this);
-    }
-};
-
-struct ResultCatches {
-    /* 00 */ ResultCatch mEntries[8];
-};
 
 static inline u8 GetPlayerSex(Unk020b874c *data, u8 aid) {
     return data->mPlayers[aid].mPlayerSex;
@@ -1069,35 +1054,35 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
     }
     bonusPoints = gCommuData.mBonusPoints;
     scene->func_ov026_020e10a4(points + bonusPoints);
-    UnkStruct_020dfbb0B playerSexes;
+    PlayerSexes playerSexes;
     ResultCatches catches;
     count = 0;
     if (gCommuData.mExitKind == 2) {
         for (i = 0; i < 4; i++) {
-            ((s32 *) &playerSexes)[i] = GetPlayerSex(&gCommuData, i);
+            playerSexes.mSexes[i] = GetPlayerSex(&gCommuData, i);
         }
         s32 aid = manager->GetAid();
         for (k = 0; k < gCommuData.mPlayerPokemon[aid].mCount; k++) {
-            catches.mEntries[count].mX = aid;
-            catches.mEntries[count].mY = gCommuData.mOwnPokemonIds[k];
+            catches.mEntries[count].mAid = aid;
+            catches.mEntries[count].mPokemonId = gCommuData.mOwnPokemonIds[k];
             count++;
         }
     } else {
         for (i = 0; i < 4; i++) {
-            ((s32 *) &playerSexes)[i] = GetPlayerSex(&gCommuData, i);
+            playerSexes.mSexes[i] = GetPlayerSex(&gCommuData, i);
             for (k = 0; k < gCommuData.mPlayerPokemon[i].mCount; k++) {
-                catches.mEntries[count].mX = i;
-                catches.mEntries[count].mY = gCommuData.mPlayerPokemon[i].mPokemonIds[k];
+                catches.mEntries[count].mAid = i;
+                catches.mEntries[count].mPokemonId = gCommuData.mPlayerPokemon[i].mPokemonIds[k];
                 count++;
             }
         }
     }
     scene->func_ov026_020e0f8c(playerSexes);
     for (; count < 8; count++) {
-        catches.mEntries[count].mX = -1;
-        catches.mEntries[count].mY = 0;
+        catches.mEntries[count].mAid = -1;
+        catches.mEntries[count].mPokemonId = 0;
     }
-    func_ov026_020e1048(scene, *(struct Unkov026_020de35cX *) &catches);
+    func_ov026_020e1048(scene, catches);
 }
 
 BOOL CCommuScene::TrySetupTradeScene(CMultiPlayTradeScene *scene) {

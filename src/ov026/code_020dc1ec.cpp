@@ -137,15 +137,16 @@ void StartRetryWait(CMultiPlayQuestSelectMemberScene *scene) {
     scene->mRetryWaitFrames = 0;
 }
 
-void GetSelectedCommuHost(CommuHost *host, CMultiPlayQuestSelectMemberScene *scene) {
-    ConstructCommuHost(host);
-    if (GetCommuHostCount(scene->mHosts) <= 0) {
-        return;
+CommuHost CMultiPlayQuestSelectMemberScene::GetSelectedHost() {
+    CommuHost host;
+
+    if (mHostList.GetCount() > 0) {
+        host.Copy(mHostList.Get(mSelectedIndex));
     }
-    CopyCommuHost(host, GetCommuHost(scene->mHosts, scene->mSelectedIndex));
+    return host;
 }
 
-void CMultiPlayQuestSelectMemberScene::UpdateHostList(struct CommuHost *hosts) {
+void CMultiPlayQuestSelectMemberScene::UpdateHostList(CommuHostList *hosts) {
     if (IsSceneChangeRequested() != FALSE) {
         return;
     }
@@ -155,12 +156,12 @@ void CMultiPlayQuestSelectMemberScene::UpdateHostList(struct CommuHost *hosts) {
     if (hosts == NULL) {
         return;
     }
-    ClearCommuHost(&mSelectedHost);
-    if (GetCommuHostCount(mHosts) > 0) {
-        CopyCommuHost(&mSelectedHost, GetCommuHost(mHosts, mSelectedIndex));
+    mSelectedHost.Clear();
+    if (mHostList.GetCount() > 0) {
+        mSelectedHost.Copy(mHostList.Get(mSelectedIndex));
         mSelectedRow = mMenuManager.GetListRow();
     }
-    if (SyncCommuHostList(mHosts, hosts) == FALSE) {
+    if (mHostList.Sync(hosts) == FALSE) {
         return;
     }
     RefreshHostList();
@@ -185,8 +186,8 @@ void CMultiPlayQuestSelectMemberScene::PrintListRow(s32 row, s32 index) {
     char nameText[56];
 
     mMenuManager.ClearLabelArea(0, 0xa, 0, 0, row << 4, 0xb0, 0x10);
-    if (index < GetCommuHostCount(mHosts)) {
-        host = GetCommuHost(mHosts, index);
+    if (index < mHostList.GetCount()) {
+        host = mHostList.Get(index);
         QueueQuestKindIcon(GetMultiQuestKind(host->mQuestId), row);
         OS_SPrintf(nameText, "%s", host->mName);
         mMenuManager.PrintLabelText(0, 0xa, nameText, 3, (row << 4) + 1, 1, 0, 0);
@@ -196,18 +197,17 @@ void CMultiPlayQuestSelectMemberScene::PrintListRow(s32 row, s32 index) {
 }
 
 void CMultiPlayQuestSelectMemberScene::ShowSelectedQuestDetails() {
-    if (GetCommuHostCount(mHosts) <= 0) {
+    if (mHostList.GetCount() <= 0) {
         return;
     }
-    ShowQuestDetails(GetCommuHost(mHosts, mSelectedIndex)->mQuestId);
+    ShowQuestDetails(mHostList.Get(mSelectedIndex)->mQuestId);
 }
 
 void CMultiPlayQuestSelectMemberScene::SetQuestMessageText() {
     const char *questName;
     CCommuDataManager *commuDataManager;
-    struct CommuHost host;
+    CommuHost host = GetSelectedHost();
 
-    GetSelectedCommuHost(&host, this);
     questName = mMessages->GetMessage(0x10000f4, host.mQuestId);
     commuDataManager = gCommuDataManager;
     if (commuDataManager == NULL) {
@@ -285,14 +285,13 @@ void CMultiPlayQuestSelectMemberScene::RefreshHostList() {
     }
     scroll = 0;
     row = scroll;
-    hostCount = GetCommuHostCount(mHosts);
+    hostCount = mHostList.GetCount();
     if (RefreshHostList_inline(hostCount)) {
         SetView(MEMBER_SELECT_VIEW_NO_HOSTS);
         ClearQuestDetails();
     } else {
         SetView(MEMBER_SELECT_VIEW_HOST_LIST);
-        if (IsCommuHostUsed(&mSelectedHost) != FALSE &&
-            (hostIndex = FindCommuHostIndex(mHosts, &mSelectedHost)) != -1) {
+        if (mSelectedHost.IsUsed() != FALSE && (hostIndex = mHostList.FindIndex(&mSelectedHost)) != -1) {
             row = mSelectedRow;
             if (row <= hostIndex && hostCount > 7) {
                 scroll = hostIndex - row;

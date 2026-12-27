@@ -80,19 +80,10 @@
 #include "main/code_0201ab68.h"
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
-    struct Vec2 *v2;
-    struct Vec2 *v1;
-
-    v1 = mUnk_20.mUnk_00;
-    v2 = mUnk_20.mUnk_00 + 8;
-    do {
-        ConstructResultCatch(v1);
-        v1++;
-    } while (v1 < v2);
     mUnk_6c = 0;
     mUnk_b0 = 0;
     mUnk_b4 = 3;
-    MI_CpuFill8(v2, 0, 0xc);
+    MI_CpuFill8(&mUnk_20 + 1, 0, 0xc);
     MI_CpuFill8(mUnk_70, 0, 0x20);
     MI_CpuFill8(mUnk_90, 0, 0x20);
     mUnk_08 = &gMessageFiles;
@@ -128,11 +119,11 @@ void CMultiPlaySealInfo::func_ov026_020e2cb0(MenuManager *a1, s32 *a2, s32 a3) {
 
 void CMultiPlaySealInfo::func_ov026_020e2d60() {}
 
-struct Vec2 *CMultiPlaySealInfo::func_ov026_020e2d64() {
-    return mUnk_20.mUnk_00;
+ResultCatch *CMultiPlaySealInfo::func_ov026_020e2d64() {
+    return mUnk_20.mEntries;
 }
 
-void CMultiPlaySealInfo::func_ov026_020e2d6c(struct Unkov026_020de35cX a1) {
+void CMultiPlaySealInfo::func_ov026_020e2d6c(struct ResultCatches a1) {
     mUnk_20 = a1;
 }
 
@@ -151,7 +142,6 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
     v1 = 0x18;
     v2 = 0x38;
     for (v5 = 0; v5 < mUnk_6c; v5++) {
-        struct CatchList v6;
         s32 v7;
 
         v7 = mUnk_60[v5];
@@ -172,15 +162,15 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
                 mUnk_04->PrintLabelText(1, v5 + 1, gCommuDataManager->GetPlayerName(v7), 0x20, 1, 0xb, 1, 0);
             }
         }
-        CollectPlayerCatches(&v6, mUnk_20.mUnk_00, v7);
-        for (v3 = 0; v3 < GetCatchCount(&v6); v3++) {
+        CatchList v6 = mUnk_20.CollectPlayerCatches(v7);
+        for (v3 = 0; v3 < v6.GetCount(); v3++) {
             s32 v10;
             s32 v11;
             PokeParam *v12;
             s32 v13;
             s32 v14;
 
-            v10 = GetCatch(&v6, v3);
+            v10 = v6.Get(v3);
             v11 = FindMultiPartnerIndex(v10);
             v12 = gPokeParamTable.GetEntry(v10);
             v13 = v12->mIconNumber << 2;

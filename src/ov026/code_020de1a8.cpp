@@ -67,17 +67,7 @@
 #include "main/code_0205dd9c.h"
 #include "ov026/code_020df074.h"
 
-CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
-    struct Vec2 *end;
-    struct Vec2 *entry;
-
-    mMenuManager = NULL;
-    entry = mCatches.mUnk_00;
-    end = &mFinalPokemon;
-    do {
-        ConstructResultCatch(entry);
-        entry++;
-    } while (entry < end);
+CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() : mMenuManager(NULL) {
     mFinalPokemon.mX = FALSE;
     mFinalPokemon.mY = -1;
     mOwnAid = -1;
@@ -116,7 +106,7 @@ void CMultiPlayCaptureInfo::Init(MenuManager *menuManager, s32 hasFinalPokemon) 
 
 void CMultiPlayCaptureInfo::NopCaptureInfo() {}
 
-void CMultiPlayCaptureInfo::SetCatches(struct Unkov026_020de35cX catches) {
+void CMultiPlayCaptureInfo::SetCatches(struct ResultCatches catches) {
     mCatches = catches;
 }
 
@@ -132,7 +122,7 @@ void CMultiPlayCaptureInfo::SetOwnAid(s32 aid) {
 }
 
 BOOL CMultiPlayCaptureInfo::HasCatches() {
-    return CountResultCatches(mCatches.mUnk_00) > 0;
+    return mCatches.GetCount() > 0;
 }
 
 void CMultiPlayCaptureInfo::SetVisiblePlanes() {
@@ -232,11 +222,11 @@ void CMultiPlayCaptureInfo::ShowCatches() {
         noAid = -1;
         for (; row < rowEnd; row++) {
             catchIndex = row - firstRow;
-            aid = mCatches.mUnk_00[catchIndex].mX;
+            aid = mCatches.mEntries[catchIndex].mAid;
             mMenuManager->ClearLabel(1, row + 3, 0);
             mMenuManager->ClearLabel(1, row + 0xc, 0);
             if (aid != noAid) {
-                pokemonId = mCatches.mUnk_00[catchIndex].mY;
+                pokemonId = mCatches.mEntries[catchIndex].mPokemonId;
                 partnerIndex = FindMultiPartnerIndex(pokemonId);
                 pokeParam = gPokeParamTable.GetEntry(pokemonId);
                 mMenuManager->SetExtObjVisible(1, row + 0x15, TRUE);

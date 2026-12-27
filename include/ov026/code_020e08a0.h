@@ -5,9 +5,9 @@
 #include "ov026/code_020de1a8.h"
 #include "ov026/code_020df074.h"
 
-struct Unkov026_020de35cX;
+struct ResultCatches;
 class CMultiPlayQuestResultScene;
 class CMultiPlayQuestResultScene;
 struct PlayerSexes;
 
-void func_ov026_020e1048(CMultiPlayQuestResultScene *a0, struct Unkov026_020de35cX a1);
+void func_ov026_020e1048(CMultiPlayQuestResultScene *a0, struct ResultCatches a1);

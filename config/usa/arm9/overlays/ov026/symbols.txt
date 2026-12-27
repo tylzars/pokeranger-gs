@@ -89,35 +89,35 @@ _ZN15TwoButtonPrompt6IsOpenEv kind:function(arm,size=0x14) addr:0x020d1884
 _ZN15TwoButtonPrompt6UpdateEv kind:function(arm,size=0x43c) addr:0x020d1898
 _ZN15TwoButtonPrompt8SetStateEi kind:function(arm,size=0x10) addr:0x020d1cd4
 _ZN15TwoButtonPrompt6ChooseEi kind:function(arm,size=0xb8) addr:0x020d1ce4
-_Z18ConstructCatchListP9CatchList kind:function(arm,size=0x1c) addr:0x020d1d9c
-_Z8AddCatchP9CatchListi kind:function(arm,size=0x28) addr:0x020d1db8
-_Z11RemoveCatchP9CatchListi kind:function(arm,size=0x70) addr:0x020d1de0
-_Z14ClearCatchListP9CatchList kind:function(arm,size=0x24) addr:0x020d1e50
-_Z15SyncCatchCountsP9CatchListS0_ kind:function(arm,size=0xc0) addr:0x020d1e74
-_Z13GetCatchCountP9CatchList kind:function(arm,size=0x8) addr:0x020d1f34
-_Z8GetCatchP9CatchListi kind:function(arm,size=0x28) addr:0x020d1f3c
-_Z10CountCatchP9CatchListi kind:function(arm,size=0x38) addr:0x020d1f64
-_Z20ConstructResultCatchP4Vec2 kind:function(arm,size=0x10) addr:0x020d1f9c
-_Z20CollectPlayerCatchesP9CatchListP4Vec2i kind:function(arm,size=0x44) addr:0x020d1fac
-_Z18CountResultCatchesP4Vec2 kind:function(arm,size=0x2c) addr:0x020d1ff0
-_Z20ConstructPlayerSexesP11PlayerSexes kind:function(arm,size=0x1c) addr:0x020d201c
-_Z20ConstructSelectFlagsPh kind:function(arm,size=0x14) addr:0x020d2038
-_Z16ClearSelectFlagsPh kind:function(arm,size=0x14) addr:0x020d204c
-_Z13HasSelectFlagPi kind:function(arm,size=0x28) addr:0x020d2060
-_Z13GetSelectFlagPii kind:function(arm,size=0x1c) addr:0x020d2088
-_Z16ToggleSelectFlagPii kind:function(arm,size=0x28) addr:0x020d20a4
-_Z18ConstructCommuHostP9CommuHost kind:function(arm,size=0x14) addr:0x020d20cc
-_Z14ClearCommuHostP9CommuHost kind:function(arm,size=0x38) addr:0x020d20e0
-_Z13CopyCommuHostP9CommuHostS0_ kind:function(arm,size=0x40) addr:0x020d2118
-_Z15IsSameCommuHostP9CommuHostS0_ kind:function(arm,size=0x5c) addr:0x020d2158
-_Z15IsCommuHostUsedP9CommuHost kind:function(arm,size=0x14) addr:0x020d21b4
-_Z18ClearCommuHostListP9CommuHost kind:function(arm,size=0x28) addr:0x020d21c8
-_Z17SyncCommuHostListP9CommuHostS0_ kind:function(arm,size=0xc8) addr:0x020d21f0
-_Z17GetCommuHostCountP9CommuHost kind:function(arm,size=0x38) addr:0x020d22b8
-_Z12GetCommuHostP9CommuHosti kind:function(arm,size=0x20) addr:0x020d22f0
-_Z17ContainsCommuHostP9CommuHostS0_ kind:function(arm,size=0x40) addr:0x020d2310
-_Z18FindCommuHostIndexP9CommuHostS0_ kind:function(arm,size=0x40) addr:0x020d2350
-_Z15RemoveCommuHostP9CommuHosti kind:function(arm,size=0x5c) addr:0x020d2390
+_ZN9CatchListC1Ev kind:function(arm,size=0x1c) addr:0x020d1d9c
+_ZN9CatchList3AddEi kind:function(arm,size=0x28) addr:0x020d1db8
+_ZN9CatchList6RemoveEi kind:function(arm,size=0x70) addr:0x020d1de0
+_ZN9CatchList5ClearEv kind:function(arm,size=0x24) addr:0x020d1e50
+_ZN9CatchList10SyncCountsEPS_ kind:function(arm,size=0xc0) addr:0x020d1e74
+_ZN9CatchList8GetCountEv kind:function(arm,size=0x8) addr:0x020d1f34
+_ZN9CatchList3GetEi kind:function(arm,size=0x28) addr:0x020d1f3c
+_ZN9CatchList7CountOfEi kind:function(arm,size=0x38) addr:0x020d1f64
+_ZN11ResultCatchC1Ev kind:function(arm,size=0x10) addr:0x020d1f9c
+_ZN13ResultCatches20CollectPlayerCatchesEi kind:function(arm,size=0x44) addr:0x020d1fac
+_ZN13ResultCatches8GetCountEv kind:function(arm,size=0x2c) addr:0x020d1ff0
+_ZN11PlayerSexesC1Ev kind:function(arm,size=0x1c) addr:0x020d201c
+_ZN11SelectFlagsC1Ev kind:function(arm,size=0x14) addr:0x020d2038
+_ZN11SelectFlags5ClearEv kind:function(arm,size=0x14) addr:0x020d204c
+_ZN11SelectFlags6HasAnyEv kind:function(arm,size=0x28) addr:0x020d2060
+_ZN11SelectFlags3GetEi kind:function(arm,size=0x1c) addr:0x020d2088
+_ZN11SelectFlags6ToggleEi kind:function(arm,size=0x28) addr:0x020d20a4
+_ZN9CommuHostC1Ev kind:function(arm,size=0x14) addr:0x020d20cc
+_ZN9CommuHost5ClearEv kind:function(arm,size=0x38) addr:0x020d20e0
+_ZN9CommuHost4CopyEPS_ kind:function(arm,size=0x40) addr:0x020d2118
+_ZN9CommuHost6IsSameEPS_ kind:function(arm,size=0x5c) addr:0x020d2158
+_ZN9CommuHost6IsUsedEv kind:function(arm,size=0x14) addr:0x020d21b4
+_ZN13CommuHostList5ClearEv kind:function(arm,size=0x28) addr:0x020d21c8
+_ZN13CommuHostList4SyncEPS_ kind:function(arm,size=0xc8) addr:0x020d21f0
+_ZN13CommuHostList8GetCountEv kind:function(arm,size=0x38) addr:0x020d22b8
+_ZN13CommuHostList3GetEi kind:function(arm,size=0x20) addr:0x020d22f0
+_ZN13CommuHostList8ContainsEP9CommuHost kind:function(arm,size=0x40) addr:0x020d2310
+_ZN13CommuHostList9FindIndexEP9CommuHost kind:function(arm,size=0x40) addr:0x020d2350
+_ZN13CommuHostList6RemoveEi kind:function(arm,size=0x5c) addr:0x020d2390
 _ZN30CMultiPlayQuestDictionarySceneC1Ev kind:function(arm,size=0xd4) addr:0x020d23ec
 _ZN30CMultiPlayQuestDictionarySceneD1Ev kind:function(arm,size=0x24) addr:0x020d24c0
 _ZN30CMultiPlayQuestDictionarySceneD0Ev kind:function(arm,size=0x2c) addr:0x020d24e4
@@ -317,8 +317,8 @@ _ZN32CMultiPlayQuestSelectMemberScene16SetVisiblePlanesEv kind:function(arm,size
 _ZN32CMultiPlayQuestSelectMemberScene16LoadMenuResourceEv kind:function(arm,size=0x2c) addr:0x020dc2b8
 _ZN32CMultiPlayQuestSelectMemberScene10UpdateMenuEv kind:function(arm,size=0x6c) addr:0x020dc2e4
 _Z14StartRetryWaitP32CMultiPlayQuestSelectMemberScene kind:function(arm,size=0x18) addr:0x020dc350
-_Z20GetSelectedCommuHostP9CommuHostP32CMultiPlayQuestSelectMemberScene kind:function(arm,size=0x48) addr:0x020dc368
-_ZN32CMultiPlayQuestSelectMemberScene14UpdateHostListEP9CommuHost kind:function(arm,size=0xa8) addr:0x020dc3b0
+_ZN32CMultiPlayQuestSelectMemberScene15GetSelectedHostEv kind:function(arm,size=0x48) addr:0x020dc368
+_ZN32CMultiPlayQuestSelectMemberScene14UpdateHostListEP13CommuHostList kind:function(arm,size=0xa8) addr:0x020dc3b0
 _ZN32CMultiPlayQuestSelectMemberScene8InitListEv kind:function(arm,size=0xa0) addr:0x020dc458
 _ZN32CMultiPlayQuestSelectMemberScene11InitButtonsEv kind:function(arm,size=0x48) addr:0x020dc4f8
 _ZN32CMultiPlayQuestSelectMemberScene15PrintModeLabelsEv kind:function(arm,size=0x4) addr:0x020dc540
@@ -351,7 +351,7 @@ _ZN21CMultiPlayCaptureInfoD1Ev kind:function(arm,size=0x20) addr:0x020de22c
 _ZN21CMultiPlayCaptureInfoD0Ev kind:function(arm,size=0x28) addr:0x020de24c
 _ZN21CMultiPlayCaptureInfo4InitEP11MenuManageri kind:function(arm,size=0xe4) addr:0x020de274
 _ZN21CMultiPlayCaptureInfo14NopCaptureInfoEv kind:function(arm,size=0x4) addr:0x020de358
-_ZN21CMultiPlayCaptureInfo10SetCatchesE18Unkov026_020de35cX kind:function(arm,size=0x3c) addr:0x020de35c
+_ZN21CMultiPlayCaptureInfo10SetCatchesE13ResultCatches kind:function(arm,size=0x3c) addr:0x020de35c
 _ZN21CMultiPlayCaptureInfo17SetFinalPokemonIdEi kind:function(arm,size=0x14) addr:0x020de398
 _ZN21CMultiPlayCaptureInfo9SetOwnAidEi kind:function(arm,size=0x8) addr:0x020de3ac
 _ZN21CMultiPlayCaptureInfo10HasCatchesEv kind:function(arm,size=0x1c) addr:0x020de3b4
@@ -419,7 +419,7 @@ _ZN26CMultiPlayQuestResultScene19func_ov026_020e0fdcEi kind:function(arm,size=0x
 _ZN26CMultiPlayQuestResultScene19func_ov026_020e0ff4Ei kind:function(arm,size=0x28) addr:0x020e0ff4
 _ZN26CMultiPlayQuestResultScene19func_ov026_020e101cEi kind:function(arm,size=0x18) addr:0x020e101c
 _ZN26CMultiPlayQuestResultScene19func_ov026_020e1034Ei kind:function(arm,size=0x14) addr:0x020e1034
-_Z19func_ov026_020e1048P26CMultiPlayQuestResultScene18Unkov026_020de35cX kind:function(arm,size=0x5c) addr:0x020e1048
+_Z19func_ov026_020e1048P26CMultiPlayQuestResultScene13ResultCatches kind:function(arm,size=0x5c) addr:0x020e1048
 _ZN26CMultiPlayQuestResultScene19func_ov026_020e10a4Ei kind:function(arm,size=0x48) addr:0x020e10a4
 _ZN26CMultiPlayQuestResultScene16SetSubBgControlsEv kind:function(arm,size=0x130) addr:0x020e10ec
 _ZN26CMultiPlayQuestResultScene16SetGraphicsModesEv kind:function(arm,size=0x20) addr:0x020e121c
@@ -452,7 +452,7 @@ _Z19func_ov026_020e2c94Pv kind:function(arm,size=0x1c) addr:0x020e2c94
 _ZN18CMultiPlaySealInfo19func_ov026_020e2cb0EP11MenuManagerPii kind:function(arm,size=0xb0) addr:0x020e2cb0
 _ZN18CMultiPlaySealInfo19func_ov026_020e2d60Ev kind:function(arm,size=0x4) addr:0x020e2d60
 _ZN18CMultiPlaySealInfo19func_ov026_020e2d64Ev kind:function(arm,size=0x8) addr:0x020e2d64
-_ZN18CMultiPlaySealInfo19func_ov026_020e2d6cE18Unkov026_020de35cX kind:function(arm,size=0x3c) addr:0x020e2d6c
+_ZN18CMultiPlaySealInfo19func_ov026_020e2d6cE13ResultCatches kind:function(arm,size=0x3c) addr:0x020e2d6c
 _ZN18CMultiPlaySealInfo19func_ov026_020e2da8Ev kind:function(arm,size=0x8) addr:0x020e2da8
 _ZN18CMultiPlaySealInfo19func_ov026_020e2db0Ei kind:function(arm,size=0x470) addr:0x020e2db0
 _ZN18CMultiPlaySealInfo19func_ov026_020e3220Ev kind:function(arm,size=0x74) addr:0x020e3220
@@ -465,7 +465,7 @@ _ZN20CMultiPlayTradeSceneC1Ev kind:function(arm,size=0x178) addr:0x020e35ac
 _ZN20CMultiPlayTradeSceneD1Ev kind:function(arm,size=0x24) addr:0x020e3724
 _ZN20CMultiPlayTradeSceneD0Ev kind:function(arm,size=0x2c) addr:0x020e3748
 _ZN20CMultiPlayTradeScene19func_ov026_020e3774Eii kind:function(arm,size=0x4c) addr:0x020e3774
-_ZN20CMultiPlayTradeScene19func_ov026_020e37c0E18Unkov026_020de35cX kind:function(arm,size=0x104) addr:0x020e37c0
+_ZN20CMultiPlayTradeScene19func_ov026_020e37c0E13ResultCatches kind:function(arm,size=0x104) addr:0x020e37c0
 _ZN20CMultiPlayTradeScene19func_ov026_020e38c4Ei kind:function(arm,size=0x70) addr:0x020e38c4
 _ZN20CMultiPlayTradeScene19func_ov026_020e3934Ev kind:function(arm,size=0x18) addr:0x020e3934
 _ZN20CMultiPlayTradeScene17SetMainBgControlsEv kind:function(arm,size=0x12c) addr:0x020e394c
@@ -546,11 +546,11 @@ _ZTS30CAnimatedQuadrupleDigitCounter kind:data(byte[33]) addr:0x020e63b4 weak
 _ZTI30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e63d8 weak
 _ZTS30CMultiPlayQuestDictionaryScene kind:data(byte[33]) addr:0x020e63e4 weak
 _ZTV30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e6408
-@6378 kind:data(byte[7]) addr:0x020e6480 local
+@6340 kind:data(byte[7]) addr:0x020e6480 local
 _ZTI28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e6488 weak
 _ZTS28CMultiPlayPartnerSelectScene kind:data(byte[31]) addr:0x020e6494 weak
 _ZTV28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e64b4
-@7083 kind:data(byte[7]) addr:0x020e652c local
+@7045 kind:data(byte[7]) addr:0x020e652c local
 _ZTI21CMultiPlayPartnerInfo kind:data(any) addr:0x020e6534 weak
 _ZTV21CMultiPlayPartnerInfo kind:data(any) addr:0x020e653c
 _ZTS21CMultiPlayPartnerInfo kind:data(any) addr:0x020e654c weak
@@ -573,19 +573,19 @@ _ZTV32CMultiPlayQuestSelectLeaderScene kind:data(any) addr:0x020e684c
 _ZTI32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e68e8 weak
 _ZTS32CMultiPlayQuestSelectMemberScene kind:data(byte[35]) addr:0x020e68f4 weak
 _ZTV32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e6918
-@6342 kind:data(byte[3]) addr:0x020e69b4 local
+@6300 kind:data(byte[3]) addr:0x020e69b4 local
 _ZTI25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69b8 weak
 gTargetIconXByKind kind:data(any) addr:0x020e69c4
 _ZTS25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69e0 weak
 _ZTV25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69fc
-@6761 kind:data(byte[13]) addr:0x020e6a74 local
-@6762 kind:data(byte[13]) addr:0x020e6a84 local
-@6763 kind:data(byte[2]) addr:0x020e6a94 local
-@6764 kind:data(byte[2]) addr:0x020e6a98 local
-@6765 kind:data(byte[15]) addr:0x020e6a9c local
-@6766 kind:data(byte[11]) addr:0x020e6aac local
-@6767 kind:data(byte[3]) addr:0x020e6ab8 local
-@6768 kind:data(byte[11]) addr:0x020e6abc local
+@6717 kind:data(byte[13]) addr:0x020e6a74 local
+@6718 kind:data(byte[13]) addr:0x020e6a84 local
+@6719 kind:data(byte[2]) addr:0x020e6a94 local
+@6720 kind:data(byte[2]) addr:0x020e6a98 local
+@6721 kind:data(byte[15]) addr:0x020e6a9c local
+@6722 kind:data(byte[11]) addr:0x020e6aac local
+@6723 kind:data(byte[3]) addr:0x020e6ab8 local
+@6724 kind:data(byte[11]) addr:0x020e6abc local
 _ZTI21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ac8 weak
 _ZTV21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ad0
 _ZTS21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ae0 weak
@@ -595,8 +595,8 @@ _ZTS25CMultiPlayQuestExperience kind:data(any) addr:0x020e6b10 weak
 _ZTI27CMultiPlayQuestFailureScene kind:data(any) addr:0x020e6b2c weak
 _ZTS27CMultiPlayQuestFailureScene kind:data(byte[30]) addr:0x020e6b38 weak
 _ZTV27CMultiPlayQuestFailureScene kind:data(any) addr:0x020e6b58
-@6411 kind:data(byte[7]) addr:0x020e6bd0 local
-@6412 kind:data(byte[2]) addr:0x020e6bd8 local
+@6369 kind:data(byte[7]) addr:0x020e6bd0 local
+@6370 kind:data(byte[2]) addr:0x020e6bd8 local
 _ZTI26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6bdc weak
 _ZTS26CMultiPlayQuestResultScene kind:data(byte[29]) addr:0x020e6be8 weak
 _ZTV26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6c08

@@ -125,7 +125,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e0f3c(s32 a1, s32 a2) {
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e0f8c(struct PlayerSexes a1) {
-    mUnk_23cc.mUnk_00 = a1.mUnk_00;
+    mUnk_23cc = a1;
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e0fac(s32 a1) {
@@ -168,7 +168,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1034(s32 a1) {
     mUnk_2484.SetFinalPokemonId(a1);
 }
 
-void func_ov026_020e1048(CMultiPlayQuestResultScene *a0, struct Unkov026_020de35cX a1) {
+void func_ov026_020e1048(CMultiPlayQuestResultScene *a0, struct ResultCatches a1) {
     a0->mUnk_2484.SetCatches(a1);
 }
 
@@ -352,8 +352,8 @@ void CMultiPlayQuestResultScene::func_ov026_020e19e8() {
     for (v1 = 0; v1 < mUnk_23c8; v1++) {
         struct ActorData *v2;
 
-        v2 = mUnk_23f4.FindOrLoadData(mUnk_23cc.mUnk_00.mUnk_00[mUnk_2460[v1]] == 0 ? 0x6a1 : 0x6ac, 0x20, 0x2c, 0, 0,
-                                      0, 0, 0, 0);
+        v2 = mUnk_23f4.FindOrLoadData(mUnk_23cc.mSexes[mUnk_2460[v1]] == 0 ? 0x6a1 : 0x6ac, 0x20, 0x2c, 0, 0, 0, 0, 0,
+                                      0);
         mUnk_2430[v1] = new CActor();
         mUnk_2430[v1]->SetData(v2, 0);
         mUnk_2430[v1]->SetAnim(0x20, 0);

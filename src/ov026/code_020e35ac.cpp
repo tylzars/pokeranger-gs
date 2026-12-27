@@ -36,13 +36,8 @@
 #include "ov002/code_020d2f50.h"
 #include "gx_inlines.h"
 
-CMultiPlayTradeScene::CMultiPlayTradeScene() : CMultiPlayTransmissionMenuScene(3) {
-    mUnk_2480 = 0;
-    mUnk_2484 = 0;
-    mUnk_2488 = -1;
-    ConstructSelectFlags((u8 *) mUnk_2498);
-    ConstructCatchList(&mUnk_24b8);
-    ConstructCatchList(&mUnk_24dc);
+CMultiPlayTradeScene::CMultiPlayTradeScene()
+    : CMultiPlayTransmissionMenuScene(3), mUnk_2480(0), mUnk_2484(0), mUnk_2488(-1) {
     mUnk_2500 = 1;
     mUnk_2504 = 5;
     mUnk_2588 = 0;
@@ -101,8 +96,8 @@ void CMultiPlayTradeScene::func_ov026_020e3774(s32 a1, s32 a2) {
     mUnk_2488 = a2;
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020de35cX a1) {
-    struct Vec2 *v1 = mUnk_23c8.func_ov026_020e2d64();
+s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct ResultCatches a1) {
+    ResultCatch *v1 = mUnk_23c8.func_ov026_020e2d64();
 
     if (mUnk_2480 != 0) {
         mUnk_2480 = 0;
@@ -110,7 +105,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020de35cX a1) {
         s32 i;
 
         for (i = 0; i < 8; i++) {
-            if (v1[i].mX != a1.mUnk_00[i].mX || v1[i].mY != a1.mUnk_00[i].mY) {
+            if (v1[i].mAid != a1.mEntries[i].mAid || v1[i].mPokemonId != a1.mEntries[i].mPokemonId) {
                 break;
             }
         }
@@ -119,9 +114,8 @@ s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020de35cX a1) {
         }
     }
     mUnk_23c8.func_ov026_020e2d6c(a1);
-    struct CatchList v3;
-    CollectPlayerCatches(&v3, a1.mUnk_00, mUnk_2488);
-    SyncCatchCounts(&mUnk_24b8, &v3);
+    CatchList v3 = a1.CollectPlayerCatches(mUnk_2488);
+    mUnk_24b8.SyncCounts(&v3);
     mUnk_2500 = 1;
     return 1;
 }
@@ -346,10 +340,10 @@ void CMultiPlayTradeScene::func_ov026_020e4214() {
     s32 i;
     s32 n;
 
-    n = GetCatchCount(&mUnk_24b8);
+    n = mUnk_24b8.GetCount();
     for (i = 0; i < n; i++) {
         s32 j = i * 2 + 10;
-        PokeParam *v6 = gPokeParamTable.GetEntry(GetCatch(&mUnk_24b8, i));
+        PokeParam *v6 = gPokeParamTable.GetEntry(mUnk_24b8.Get(i));
         mMenuManager.ClearLabel(0, i + 0x1c, 0);
         mMenuManager.SetExtObjVisible(0, i + 7, 1);
         mMenuManager.SetExtObjVisible(0, i + 0xf, 1);
@@ -371,7 +365,7 @@ void CMultiPlayTradeScene::func_ov026_020e4424() {
     s32 v1;
     s32 v2;
 
-    if (mUnk_2588 != 0 || GetCatchCount(&mUnk_24b8) <= 0) {
+    if (mUnk_2588 != 0 || mUnk_24b8.GetCount() <= 0) {
         for (v1 = 0; v1 < 3; v1++) {
             mMenuManager.SetButtonAnimation(0, v1, mUnk_248c[v1] + 8);
         }
@@ -396,13 +390,13 @@ void CMultiPlayTradeScene::func_ov026_020e4520() {
 
     for (v1 = 0; v1 < 8; v1++) {
         if (mUnk_2504 == 3) {
-            if (v1 < GetCatchCount(&mUnk_24b8)) {
+            if (v1 < mUnk_24b8.GetCount()) {
                 mMenuManager.QueueScreenCopy(0, v1);
             } else {
                 mMenuManager.QueueScreenCopy(0, v1 + 0x30);
             }
-        } else if (v1 < GetCatchCount(&mUnk_24b8)) {
-            if (GetSelectFlag(mUnk_2498, v1) != FALSE) {
+        } else if (v1 < mUnk_24b8.GetCount()) {
+            if (mUnk_2498.Get(v1) != FALSE) {
                 t5 = func_ov026_020e3934() << 3;
                 mMenuManager.QueueScreenCopy(0, t5 + 0x10 + v1);
             } else {
@@ -424,7 +418,7 @@ void CMultiPlayTradeScene::func_ov026_020e4600() {
     mMenuManager.SetButtonAnimation(0, 5, 0);
     mMenuManager.SetButtonAnimation(0, 6, 0);
     mMenuManager.SetButtonAnimation(0, 0x28, 0);
-    if (HasSelectFlag(mUnk_2498)) {
+    if (mUnk_2498.HasAny()) {
         mMenuManager.SetButtonVisible(0, 5, 1);
         mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(0x10000f6, 0xf), mUnk_25d4[26], mUnk_25d4[27], 1, 1,
                                     0);
@@ -446,7 +440,7 @@ void CMultiPlayTradeScene::func_ov026_020e4600() {
         mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1,
                                     0);
         v1 = 8;
-        if (GetCatchCount(&mUnk_24b8) == 0) {
+        if (mUnk_24b8.GetCount() == 0) {
             v1 = 0xb;
         } else if (mUnk_2504 != 3) {
             v1 = 0xa;
@@ -461,12 +455,12 @@ void CMultiPlayTradeScene::func_ov026_020e4974() {
     s32 v3;
 
     v1 = 0;
-    if (GetCatchCount(&mUnk_24b8) > 0) {
+    if (mUnk_24b8.GetCount() > 0) {
         do {
-            v3 = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(GetCatch(&mUnk_24b8, v1))) == 0;
+            v3 = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(mUnk_24b8.Get(v1))) == 0;
             mMenuManager.SetButtonVisible(0, v1 + 0x2c, v3);
             v1++;
-        } while (v1 < GetCatchCount(&mUnk_24b8));
+        } while (v1 < mUnk_24b8.GetCount());
     }
     if (v1 >= 8) {
         return;
@@ -489,7 +483,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4a28(s32 a1, s32 a2) {
     v2 = mUnk_2504;
     v1 = a1 == 3;
     if (v1 != 0 || (a1 != v2 && a1 < mUnk_2484)) {
-        if (GetCatchCount(&mUnk_24b8) <= 0) {
+        if (mUnk_24b8.GetCount() <= 0) {
             v3 = 0;
         } else {
             v3 = 1;
@@ -498,7 +492,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4a28(s32 a1, s32 a2) {
         if (v1 != 0 || v4 != 0) {
             mUnk_2504 = a1;
         }
-        ClearSelectFlags((u8 *) mUnk_2498);
+        mUnk_2498.Clear();
         v5 = mUnk_2504;
         if (v5 == 3) {
             if (!(a1 != 3 && v3 == 0)) {
@@ -714,23 +708,23 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
 
             StartSeqArc(5);
             mUnk_2480 = 1;
-            ClearCatchList(&mUnk_24dc);
+            mUnk_24dc.Clear();
             v2 = gCommuDataManager;
-            for (s32 v3 = GetCatchCount(&mUnk_24b8) - 1; v3 >= 0; v3--) {
-                if (GetSelectFlag(mUnk_2498, v3)) {
-                    AddCatch(&mUnk_24dc, GetCatch(&mUnk_24b8, v3));
+            for (s32 v3 = mUnk_24b8.GetCount() - 1; v3 >= 0; v3--) {
+                if (mUnk_2498.Get(v3)) {
+                    mUnk_24dc.Add(mUnk_24b8.Get(v3));
                 }
             }
-            v4 = GetCatchCount(&mUnk_24dc);
+            v4 = mUnk_24dc.GetCount();
             for (s32 v3 = 0; v3 < v4; v3++) {
-                s32 v7 = GetCatch(&mUnk_24dc, v3);
+                s32 v7 = mUnk_24dc.Get(v3);
                 s32 v8 = mUnk_2488;
 
                 gCommuData.mMovedPokemon.mPokemonIds[v3] = v7;
                 gCommuData.mMovedPokemon.mOwners[v3] = v8;
             }
             gCommuData.mMovedPokemon.mCount = v4;
-            ClearCatchList(&mUnk_24b8);
+            mUnk_24b8.Clear();
             v5 = func_ov026_020e3934();
             if (mUnk_2488 == 0) {
                 v2->MovePokemonIds(mUnk_2488, &gCommuData.mMovedPokemon, v5);
@@ -786,7 +780,7 @@ void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
         return;
     }
     StartSeqArc(4);
-    ToggleSelectFlag(mUnk_2498, a1);
+    mUnk_2498.Toggle(a1);
     func_ov026_020e5660(a1 + 3);
     func_ov026_020e4520();
     func_ov026_020e4600();
@@ -804,7 +798,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e54a8() {
         s32 i;
         s32 x = v1->mX;
         s32 y = v1->mY;
-        for (i = 0; i < GetCatchCount(&mUnk_24b8); i++) {
+        for (i = 0; i < mUnk_24b8.GetCount(); i++) {
             if (func_ov026_020e54a8_inl(&mUnk_2508[i], x, y)) {
                 return i;
             }
@@ -816,7 +810,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e54a8() {
 void CMultiPlayTradeScene::func_ov026_020e5570(s32 a1) {
     s32 v1;
 
-    if (mUnk_2588 != 0 || GetCatchCount(&mUnk_24b8) <= 0) {
+    if (mUnk_2588 != 0 || mUnk_24b8.GetCount() <= 0) {
         func_ov026_020e5660(0xc);
         return;
     }
@@ -833,7 +827,7 @@ void CMultiPlayTradeScene::func_ov026_020e5570(s32 a1) {
         return;
     }
     if (a1 == 0) {
-        v1 = GetCatchCount(&mUnk_24b8) > 1 ? 4 : 3;
+        v1 = mUnk_24b8.GetCount() > 1 ? 4 : 3;
         func_ov026_020e5660(v1);
         return;
     }
@@ -889,7 +883,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
             if (v8 % 2 != 0) {
                 v1 = a2 - 1;
             }
-        } else if (a2 == 0xc && HasSelectFlag(mUnk_2498) != FALSE) {
+        } else if (a2 == 0xc && mUnk_2498.HasAny() != FALSE) {
             v1 = 0xb;
         }
     } else if (a1 == 1) {
@@ -901,7 +895,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
             }
         } else if (func_ov026_020e5a00(a2) != 0) {
             v6 = a2 - 3;
-            if (v6 % 2 == 0 && v6 < GetCatchCount(&mUnk_24b8) - 1) {
+            if (v6 % 2 == 0 && v6 < mUnk_24b8.GetCount() - 1) {
                 v1 = a2 + 1;
             }
         } else {
@@ -916,17 +910,17 @@ s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
             }
         } else if (func_ov026_020e5a1c(a2) != 0) {
             if (a2 == 0xb) {
-                v3 = GetCatchCount(&mUnk_24b8);
+                v3 = mUnk_24b8.GetCount();
                 if (v3 % 2 == 0) {
-                    v1 = GetCatchCount(&mUnk_24b8) + 1;
+                    v1 = mUnk_24b8.GetCount() + 1;
                 } else {
-                    v1 = GetCatchCount(&mUnk_24b8) + 2;
+                    v1 = mUnk_24b8.GetCount() + 2;
                 }
             } else if (mUnk_2504 == 3) {
                 v1 = 0;
             } else {
-                GetCatchCount(&mUnk_24b8);
-                v1 = GetCatchCount(&mUnk_24b8) + 2;
+                mUnk_24b8.GetCount();
+                v1 = mUnk_24b8.GetCount() + 2;
             }
         }
     } else if (func_ov026_020e59e4(a2) != 0) {
@@ -934,17 +928,17 @@ s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
             v1 = 0xc;
         } else if (a2 <= 1) {
             v1 = 3;
-        } else if (GetCatchCount(&mUnk_24b8) > 1) {
+        } else if (mUnk_24b8.GetCount() > 1) {
             v1 = 4;
         } else {
             v1 = 3;
         }
     } else if (func_ov026_020e5a00(a2) != 0) {
         v1 = a2 + 2;
-        if (v1 - 3 >= GetCatchCount(&mUnk_24b8)) {
+        if (v1 - 3 >= mUnk_24b8.GetCount()) {
             v2 = a2 - 3;
             if (v2 % 2 == 0) {
-                if (HasSelectFlag(mUnk_2498) != FALSE) {
+                if (mUnk_2498.HasAny() != FALSE) {
                     v1 = 0xb;
                 } else {
                     v1 = 0xc;
@@ -1007,27 +1001,22 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
     s32 v6;
     s32 v3;
     s32 v9;
-    struct Unkov026_020de35cX list;
+    struct ResultCatches list;
 
-    struct Vec2 *p = list.mUnk_00;
-    do {
-        ConstructResultCatch(p);
-        p++;
-    } while (p < &list.mUnk_00[8]);
     v3 = 0;
     v4 = gCommuDataManager;
     for (v6 = 0; v6 < 4; v6++) {
         if (v4->IsConnected(v6) != 0) {
             for (v9 = 0; v9 < gCommuData.mPlayerPokemon[v6].mCount; v9++) {
-                list.mUnk_00[v3].mY = gCommuData.mPlayerPokemon[v6].mPokemonIds[v9];
-                list.mUnk_00[v3].mX = v6;
+                list.mEntries[v3].mPokemonId = gCommuData.mPlayerPokemon[v6].mPokemonIds[v9];
+                list.mEntries[v3].mAid = v6;
                 v3++;
             }
         }
     }
     for (; v3 < 8; v3++) {
-        list.mUnk_00[v3].mY = -1;
-        list.mUnk_00[v3].mX = -1;
+        list.mEntries[v3].mPokemonId = -1;
+        list.mEntries[v3].mAid = -1;
     }
     if (func_ov026_020e37c0(list) == 0) {
         return;

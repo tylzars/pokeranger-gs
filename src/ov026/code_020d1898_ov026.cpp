@@ -139,107 +139,106 @@ void TwoButtonPrompt::Choose(s32 isFirst) {
     SetState(TWO_BUTTON_STATE_CHOSEN);
 }
 
-struct CatchList *ConstructCatchList(struct CatchList *list) {
-    list->mCount = 0;
-    ClearCatchList(list);
-    return list;
+CatchList::CatchList() {
+    mCount = 0;
+    Clear();
 }
 
-void AddCatch(struct CatchList *list, s32 pokemonId) {
+void CatchList::Add(s32 pokemonId) {
     s32 count;
 
-    count = list->mCount;
+    count = mCount;
     if (count >= 8) {
         return;
     }
     if (pokemonId < 0) {
         pokemonId = -1;
     }
-    list->mPokemonIds[count] = pokemonId;
-    list->mCount = list->mCount + 1;
+    mPokemonIds[count] = pokemonId;
+    mCount = mCount + 1;
 }
 
-void RemoveCatch(struct CatchList *list, s32 pokemonId) {
+void CatchList::Remove(s32 pokemonId) {
     s32 shiftIndex;
     s32 index;
     s32 count;
 
-    count = list->mCount;
+    count = mCount;
     index = 0;
     if (count <= 0) {
         return;
     }
     while (index < count) {
-        if (pokemonId == list->mPokemonIds[index]) {
-            for (shiftIndex = count - 1; index < shiftIndex; shiftIndex = list->mCount - 1) {
-                list->mPokemonIds[index] = list->mPokemonIds[index + 1];
+        if (pokemonId == mPokemonIds[index]) {
+            for (shiftIndex = count - 1; index < shiftIndex; shiftIndex = mCount - 1) {
+                mPokemonIds[index] = mPokemonIds[index + 1];
                 index++;
             }
-            list->mPokemonIds[shiftIndex] = -1;
-            list->mCount = list->mCount - 1;
+            mPokemonIds[shiftIndex] = -1;
+            mCount = mCount - 1;
             break;
         }
         index++;
     }
 }
 
-void ClearCatchList(struct CatchList *list) {
+void CatchList::Clear() {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        list->mPokemonIds[i] = -1;
+        mPokemonIds[i] = -1;
     }
-    list->mCount = 0;
+    mCount = 0;
 }
 
-void SyncCatchCounts(struct CatchList *list, struct CatchList *source) {
+void CatchList::SyncCounts(CatchList *source) {
     s32 index;
     s32 pokemonId;
     s32 wantedCount;
 
     index = 0;
-    if (GetCatchCount(source) <= 0) {
+    if (source->GetCount() <= 0) {
         return;
     }
     do {
-        pokemonId = GetCatch(source, index);
-        wantedCount = CountCatch(source, pokemonId);
-        while (wantedCount > CountCatch(list, pokemonId)) {
-            AddCatch(list, pokemonId);
+        pokemonId = source->Get(index);
+        wantedCount = source->CountOf(pokemonId);
+        while (wantedCount > CountOf(pokemonId)) {
+            Add(pokemonId);
         }
-        while (wantedCount < CountCatch(list, pokemonId)) {
-            RemoveCatch(list, pokemonId);
+        while (wantedCount < CountOf(pokemonId)) {
+            Remove(pokemonId);
         }
         index++;
-    } while (index < GetCatchCount(source));
+    } while (index < source->GetCount());
 }
 
-s32 GetCatchCount(struct CatchList *list) {
-    return list->mCount;
+s32 CatchList::GetCount() {
+    return mCount;
 }
 
-s32 GetCatch(struct CatchList *list, s32 index) {
+s32 CatchList::Get(s32 index) {
     s32 pokemonId;
 
     pokemonId = 0x2a4;
-    if (index >= 0 && index < GetCatchCount(list)) {
-        pokemonId = list->mPokemonIds[index];
+    if (index >= 0 && index < GetCount()) {
+        pokemonId = mPokemonIds[index];
     }
     return pokemonId;
 }
 
-s32 CountCatch(struct CatchList *list, s32 pokemonId) {
+s32 CatchList::CountOf(s32 pokemonId) {
     s32 matchCount;
     s32 index;
     s32 entry;
     s32 count;
 
-    count = list->mCount;
+    count = mCount;
     matchCount = 0;
     index = 0;
     if (count > 0) {
         do {
-            entry = list->mPokemonIds[index];
+            entry = mPokemonIds[index];
             index++;
             if (pokemonId == entry) {
                 matchCount++;
@@ -249,28 +248,25 @@ s32 CountCatch(struct CatchList *list, s32 pokemonId) {
     return matchCount;
 }
 
-void ConstructResultCatch(struct Vec2 *entry) {
-    entry->mX = -1;
-    entry->mY = -1;
+ResultCatch::ResultCatch() {
+    mAid = -1;
+    mPokemonId = -1;
 }
 
-s32 CollectPlayerCatches(struct CatchList *list, struct Vec2 *catches, s32 player) {
-    s32 i;
-    s32 catchPlayer;
-    s32 pokemonId;
+CatchList ResultCatches::CollectPlayerCatches(s32 player) {
+    CatchList list;
 
-    ConstructCatchList(list);
-    for (i = 0; i < 8; i++) {
-        catchPlayer = catches[i].mX;
-        pokemonId = catches[i].mY;
+    for (s32 i = 0; i < 8; i++) {
+        s32 catchPlayer = mEntries[i].mAid;
+        s32 pokemonId = mEntries[i].mPokemonId;
         if (catchPlayer == player) {
-            catchPlayer = ((s32(*)(...)) AddCatch)(list, pokemonId);
+            list.Add(pokemonId);
         }
     }
-    return catchPlayer;
+    return list;
 }
 
-s32 CountResultCatches(struct Vec2 *catches) {
+s32 ResultCatches::GetCount() {
     s32 count;
     s32 index;
     s32 player;
@@ -278,7 +274,7 @@ s32 CountResultCatches(struct Vec2 *catches) {
     count = 0;
     index = 0;
     do {
-        player = catches[index].mX;
+        player = mEntries[index].mAid;
         index++;
         if (player != -1) {
             count++;
@@ -287,45 +283,42 @@ s32 CountResultCatches(struct Vec2 *catches) {
     return count;
 }
 
-void ConstructPlayerSexes(struct PlayerSexes *playerSexes) {
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        playerSexes->mUnk_00.mUnk_00[i] = 2;
+PlayerSexes::PlayerSexes() {
+    for (s32 i = 0; i < 4; i++) {
+        mSexes[i] = 2;
     }
 }
 
-u8 *ConstructSelectFlags(u8 *flags) {
-    ClearSelectFlags(flags);
-    return flags;
+SelectFlags::SelectFlags() {
+    Clear();
 }
 
-void ClearSelectFlags(u8 *flags) {
-    MI_CpuFill8(flags, 0, 0x20);
+void SelectFlags::Clear() {
+    MI_CpuFill8(mFlags, 0, 0x20);
 }
 
-BOOL HasSelectFlag(s32 *flags) {
+BOOL SelectFlags::HasAny() {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (flags[i]) {
+        if (mFlags[i]) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-BOOL GetSelectFlag(s32 *flags, s32 index) {
+BOOL SelectFlags::Get(s32 index) {
     BOOL flag;
 
     flag = FALSE;
     if (index >= 0 && index < 8) {
-        flag = flags[index];
+        flag = mFlags[index];
     }
     return flag;
 }
 
-void ToggleSelectFlag(s32 *flags, s32 index) {
+void SelectFlags::Toggle(s32 index) {
     BOOL flag;
 
     if (index < 0) {
@@ -334,94 +327,93 @@ void ToggleSelectFlag(s32 *flags, s32 index) {
     if (index >= 8) {
         return;
     }
-    flag = flags[index] == 0;
-    flags[index] = flag;
+    flag = mFlags[index] == 0;
+    mFlags[index] = flag;
 }
 
-struct CommuHost *ConstructCommuHost(struct CommuHost *host) {
-    ClearCommuHost(host);
-    return host;
+CommuHost::CommuHost() {
+    Clear();
 }
 
-void ClearCommuHost(struct CommuHost *host) {
-    host->mChannel = 0;
-    host->mQuestId = 0xff;
-    MI_CpuFill8(host->mName, 0, 0x1f);
-    MI_CpuFill8(host->mBssid, 0, 6);
+void CommuHost::Clear() {
+    mChannel = 0;
+    mQuestId = 0xff;
+    MI_CpuFill8(mName, 0, 0x1f);
+    MI_CpuFill8(mBssid, 0, 6);
 }
 
-void CopyCommuHost(struct CommuHost *host, struct CommuHost *source) {
-    host->mChannel = source->mChannel;
-    host->mQuestId = source->mQuestId;
-    MI_CpuCopy8(source->mName, host->mName, 0x1f);
-    MI_CpuCopy8(source->mBssid, host->mBssid, 6);
+void CommuHost::Copy(CommuHost *source) {
+    mChannel = source->mChannel;
+    mQuestId = source->mQuestId;
+    MI_CpuCopy8(source->mName, mName, 0x1f);
+    MI_CpuCopy8(source->mBssid, mBssid, 6);
 }
 
-BOOL IsSameCommuHost(struct CommuHost *host, struct CommuHost *other) {
+BOOL CommuHost::IsSame(CommuHost *other) {
     s32 otherChannel;
     s32 channel;
     s32 questId;
     s32 otherQuestId;
 
     otherChannel = other->mChannel;
-    channel = host->mChannel;
+    channel = mChannel;
     if (channel == otherChannel) {
-        questId = host->mQuestId;
+        questId = mQuestId;
         otherQuestId = other->mQuestId;
-        if (questId == otherQuestId && CompareStrings((const char *) host->mName, (const char *) other->mName) == 0 &&
-            CompareStrings((const char *) host->mBssid, (const char *) other->mBssid) == 0) {
+        if (questId == otherQuestId && CompareStrings((const char *) mName, (const char *) other->mName) == 0 &&
+            CompareStrings((const char *) mBssid, (const char *) other->mBssid) == 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-BOOL IsCommuHostUsed(struct CommuHost *host) {
-    return host->mChannel != 0;
+BOOL CommuHost::IsUsed() {
+    return mChannel != 0;
 }
 
-void ClearCommuHostList(struct CommuHost *hosts) {
-    struct CommuHost *host;
+void CommuHostList::Clear() {
+    CommuHost *host;
     u32 i;
 
-    host = hosts;
+    host = mHosts;
     i = 0;
     do {
-        ClearCommuHost(host);
+        host->Clear();
         i++;
         host++;
     } while (i < 0xe);
 }
 
-BOOL SyncCommuHostList(struct CommuHost *hosts, struct CommuHost *found) {
-    struct CommuHost *foundHost;
+BOOL CommuHostList::Sync(CommuHostList *found) {
+    CommuHost *foundHost;
     BOOL changed;
     u32 i;
-    struct CommuHost *current;
+    CommuHost *current;
 
     changed = FALSE;
-    foundHost = found;
+    foundHost = found->mHosts;
     i = 0;
-    current = hosts;
+    current = mHosts;
     do {
-        if (IsCommuHostUsed(current) == FALSE) {
+        if (current->IsUsed() == FALSE) {
             break;
         }
-        if (ContainsCommuHost(foundHost, current) != FALSE) {
+        if (found->Contains(current) != FALSE) {
             current++;
             i++;
         } else {
-            RemoveCommuHost(hosts, i);
+            Remove(i);
             changed = TRUE;
         }
     } while (i < 0xe);
-    current = hosts + GetCommuHostCount(hosts);
+    current = mHosts + GetCount();
     for (i = 0; i < 0xe; i++, foundHost++) {
-        if (IsCommuHostUsed(foundHost) == FALSE) {
+        if (foundHost->IsUsed() == FALSE) {
             break;
         }
-        if (ContainsCommuHost(hosts, foundHost) == FALSE) {
-            CopyCommuHost(current, foundHost);
+        if (Contains(foundHost) == FALSE) {
+            current->Copy(foundHost);
             changed = TRUE;
             current++;
         }
@@ -429,14 +421,14 @@ BOOL SyncCommuHostList(struct CommuHost *hosts, struct CommuHost *found) {
     return changed;
 }
 
-s32 GetCommuHostCount(struct CommuHost *hosts) {
-    struct CommuHost *host;
+s32 CommuHostList::GetCount() {
+    CommuHost *host;
     u32 count;
 
-    host = hosts;
+    host = mHosts;
     count = 0;
     do {
-        if (IsCommuHostUsed(host) == FALSE) {
+        if (host->IsUsed() == FALSE) {
             return count;
         }
         count++;
@@ -445,24 +437,24 @@ s32 GetCommuHostCount(struct CommuHost *hosts) {
     return 0xe;
 }
 
-struct CommuHost *GetCommuHost(struct CommuHost *hosts, s32 index) {
-    struct CommuHost *host;
+CommuHost *CommuHostList::Get(s32 index) {
+    CommuHost *host;
 
     host = NULL;
     if (index >= 0 && (u32) index < 0xe) {
-        host = &hosts[index];
+        host = &mHosts[index];
     }
     return host;
 }
 
-BOOL ContainsCommuHost(struct CommuHost *hosts, struct CommuHost *target) {
-    struct CommuHost *host;
+BOOL CommuHostList::Contains(CommuHost *target) {
+    CommuHost *host;
     u32 i;
 
-    host = hosts;
+    host = mHosts;
     i = 0;
     do {
-        if (IsSameCommuHost(host, target) != FALSE) {
+        if (host->IsSame(target) != FALSE) {
             return TRUE;
         }
         i++;
@@ -471,14 +463,14 @@ BOOL ContainsCommuHost(struct CommuHost *hosts, struct CommuHost *target) {
     return FALSE;
 }
 
-s32 FindCommuHostIndex(struct CommuHost *hosts, struct CommuHost *target) {
-    struct CommuHost *host;
+s32 CommuHostList::FindIndex(CommuHost *target) {
+    CommuHost *host;
     u32 i;
 
-    host = hosts;
+    host = mHosts;
     i = 0;
     do {
-        if (IsSameCommuHost(host, target) != FALSE) {
+        if (host->IsSame(target) != FALSE) {
             return i;
         }
         i++;
@@ -487,9 +479,7 @@ s32 FindCommuHostIndex(struct CommuHost *hosts, struct CommuHost *target) {
     return -1;
 }
 
-void RemoveCommuHost(struct CommuHost *hosts, s32 index) {
-    struct CommuHost *list = hosts;
-
+void CommuHostList::Remove(s32 index) {
     if (index < 0) {
         return;
     }
@@ -497,7 +487,7 @@ void RemoveCommuHost(struct CommuHost *hosts, s32 index) {
         return;
     }
     for (; index < 0xd; index++) {
-        CopyCommuHost(&list[index], &list[index + 1]);
+        mHosts[index].Copy(&mHosts[index + 1]);
     }
-    ClearCommuHost(&list[0xd]);
+    mHosts[0xd].Clear();
 }

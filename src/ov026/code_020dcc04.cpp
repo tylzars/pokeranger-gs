@@ -164,7 +164,7 @@ void CMultiPlayQuestStartScene::SetMemberMask(s32 memberMask) {
 }
 
 void CMultiPlayQuestStartScene::SetPlayerSexes(struct PlayerSexes playerSexes) {
-    mPlayerSexes.mUnk_00 = playerSexes.mUnk_00;
+    mPlayerSexes = playerSexes;
 }
 
 void CMultiPlayQuestStartScene::SetTarget(s32 targetKind, s32 pokemonId, s32 targetCount) {
@@ -242,7 +242,7 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     }
     for (s32 i = 0; i < mMemberCount; i++) {
         struct ActorData *actorData = mActorDataManage.FindOrLoadData(
-            mPlayerSexes.mUnk_00.mUnk_00[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x21, 0x2c, 0, 0, 0, 0, 0, 0);
+            mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x21, 0x2c, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
         mMemberActors[i]->SetAnim(1, 0);
@@ -301,7 +301,7 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
             if (aid < 0 || aid >= 4) {
                 aid = 0;
             }
-            if (mPlayerSexes.mUnk_00.mUnk_00[aid] == 0) {
+            if (mPlayerSexes.mSexes[aid] == 0) {
                 StartSeqArc(0x36);
                 SetState(QUEST_START_STATE_LONG_WAIT);
             } else {

@@ -473,12 +473,6 @@ public:
     /* 23fc */ CDoubleDigitCounter mSecondCounter;
 };
 
-struct UnkStruct_020dc1ecB : public CommuHost {
-    UnkStruct_020dc1ecB() {
-        ConstructCommuHost(this);
-    }
-};
-
 class CMultiPlayQuestSelectMemberScene : public CMultiPlayQuestSelectScene {
 public:
     CMultiPlayQuestSelectMemberScene();
@@ -497,13 +491,14 @@ public:
     void ClearQuestDetails();
     void SetView(s32 a1);
     void RefreshHostList();
-    void UpdateHostList(struct CommuHost *a1);
+    void UpdateHostList(CommuHostList *a1);
+    CommuHost GetSelectedHost();
 
     /* 2414 */ BOOL mIsRetryWaiting;
     /* 2418 */ s32 mRetryWaitFrames;
     /* 241c */ s32 mViewKind;
-    /* 2420 */ UnkStruct_020dc1ecB mHosts[14];
-    /* 2642 */ UnkStruct_020dc1ecB mSelectedHost;
+    /* 2420 */ CommuHostList mHostList;
+    /* 2642 */ CommuHost mSelectedHost;
     /* 2669 */ u8 pad_2669[0x3];
     /* 266c */ s32 mSelectedRow;
 };
@@ -546,16 +541,6 @@ public:
     /* 23c4 */ s32 mDisconnectExitKind;
 };
 
-struct PlayerSexes {
-    /* 0 */ struct Unk02046dac mUnk_00;
-};
-
-struct UnkStruct_020dfbb0B : public PlayerSexes {
-    UnkStruct_020dfbb0B() {
-        ConstructPlayerSexes(this);
-    }
-};
-
 class CMultiPlayQuestStartScene : public CMultiPlayTransmissionMenuScene {
 public:
     CMultiPlayQuestStartScene();
@@ -585,7 +570,7 @@ public:
     /* 23e8 */ s32 mTwoMemberX[2];
     /* 23f0 */ s32 mThreeMemberX[3];
     /* 23fc */ s32 mFourMemberX[4];
-    /* 240c */ UnkStruct_020dfbb0B mPlayerSexes;
+    /* 240c */ PlayerSexes mPlayerSexes;
     /* 241c */ s32 mTargetIconX;
     /* 2420 */ u8 mTargetKind;
     /* 2421 */ u8 pad_2421[0x1];
@@ -598,10 +583,6 @@ public:
     /* 2478 */ CActor *mMemberActors[4];
     /* 2488 */ struct ObjFiles *mTargetIconFiles;
     /* 248c */ s32 mStateFrames;
-};
-
-struct Unkov026_020de35cX {
-    struct Vec2 mUnk_00[8];
 };
 
 class CMultiPlayCaptureInfo {
@@ -619,7 +600,7 @@ public:
     virtual ~CMultiPlayCaptureInfo();
     void SetVisiblePlanes();
     void NopCaptureInfo();
-    void SetCatches(struct Unkov026_020de35cX a1);
+    void SetCatches(struct ResultCatches a1);
     void SetFinalPokemonId(s32 a1);
     void SetOwnAid(s32 a1);
     BOOL HasCatches();
@@ -630,7 +611,7 @@ public:
     /* 10 */ s32 mNextButtonY;
     /* 14 */ s32 mNextButtonWidth;
     /* 18 */ s32 mNextButtonHeight;
-    /* 1c */ struct Unkov026_020de35cX mCatches;
+    /* 1c */ struct ResultCatches mCatches;
 // mX is TRUE when the final pokemon row is shown, mY is its pokemon id
     /* 5c */ struct Vec2 mFinalPokemon;
     /* 64 */ s32 mOwnAid;
@@ -734,7 +715,7 @@ public:
     /* 2470 */ s32 mTwoMemberX[2];
     /* 2478 */ s32 mThreeMemberX[3];
     /* 2484 */ s32 mFourMemberX[4];
-    /* 2494 */ UnkStruct_020dfbb0B mPlayerSexes;
+    /* 2494 */ PlayerSexes mPlayerSexes;
     /* 24a4 */ struct Camera mCamera;
     /* 24b8 */ CActorDataManage mActorDataManage;
     /* 24f0 */ CActor *mMemberActors[4];
@@ -782,7 +763,7 @@ public:
 
     /* 23c4 */ MenuManager *mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ UnkStruct_020dfbb0B mUnk_23cc;
+    /* 23cc */ PlayerSexes mUnk_23cc;
     /* 23dc */ s32 mUnk_23dc;
     /* 23e0 */ s32 mUnk_23e0;
     /* 23e4 */ s32 mUnk_23e4;
@@ -821,15 +802,15 @@ public:
     CMultiPlaySealInfo();
     virtual ~CMultiPlaySealInfo();
     void func_ov026_020e2cb0(MenuManager *a1, s32 *a2, s32 a3);
-    struct Vec2 *func_ov026_020e2d64();
+    ResultCatch *func_ov026_020e2d64();
     s32 func_ov026_020e2da8();
     void func_ov026_020e2d60();
-    void func_ov026_020e2d6c(struct Unkov026_020de35cX a1);
+    void func_ov026_020e2d6c(struct ResultCatches a1);
 
     /* 004 */ MenuManager *mUnk_04;
     /* 008 */ class MessageFiles *mUnk_08;
     /* 00c */ struct ScreenCopy mUnk_0c;
-    /* 020 */ struct Unkov026_020de35cX mUnk_20;
+    /* 020 */ struct ResultCatches mUnk_20;
     /* 060 */ s32 mUnk_60[3];
     /* 06c */ s32 mUnk_6c;
     /* 070 */ struct ObjFiles *mUnk_70[8];
@@ -870,7 +851,7 @@ public:
     void func_ov026_020e5afc(s32 a1);
     void func_ov026_020e5458(s32 a1);
     void func_ov026_020e3774(s32 a1, s32 a2);
-    s32 func_ov026_020e37c0(struct Unkov026_020de35cX a1);
+    s32 func_ov026_020e37c0(struct ResultCatches a1);
     void func_ov026_020e38c4(s32 a1);
     void func_ov026_020e3d54();
     void func_ov026_020e3e88();
@@ -889,7 +870,7 @@ public:
     /* 2484 */ s32 mUnk_2484;
     /* 2488 */ s32 mUnk_2488;
     /* 248c */ s32 mUnk_248c[3];
-    /* 2498 */ s32 mUnk_2498[8];
+    /* 2498 */ SelectFlags mUnk_2498;
     /* 24b8 */ struct CatchList mUnk_24b8;
     /* 24dc */ struct CatchList mUnk_24dc;
     /* 2500 */ s32 mUnk_2500;
