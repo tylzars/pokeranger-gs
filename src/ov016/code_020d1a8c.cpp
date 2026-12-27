@@ -92,7 +92,7 @@ void CFieldMenuSuspendScene::LoadResource() {
     mUnk_10.Init(1, 0);
     mUnk_2398.func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);
-    func_020227d8()->func_020228ec(0x41);
+    GetBackupScript()->StartSaveScript(0x41);
     ((gBinaryFileLoadManage))->SetAsync(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
@@ -121,7 +121,7 @@ s32 CFieldMenuSuspendScene::func_v2() {
         }
     } else {
         if (v1 == 1) {
-            if (func_020227d8()->func_02022800() != 0) {
+            if (GetBackupScript()->Update() != 0) {
                 return -2;
             }
             gScreenFaders.StartFadeOut(0, 0x1e, 1);

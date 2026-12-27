@@ -213,15 +213,15 @@ void CSkyShotObjectManage::func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s
 }
 
 void CSkyShotObjectManage::func_ov003_021120fc(struct Unk020031ac a1, s32 a2, s32 a3) {
-    UnkStruct_02023088 sp0;
+    EnvEffectParams sp0;
 
-    sp0.mUnk_02 = 0x23;
-    sp0.mUnk_34.mUnk_00 = a1.mUnk_00;
-    sp0.mUnk_34.mUnk_04 = a1.mUnk_04;
-    sp0.mUnk_2c = 0;
-    sp0.mUnk_30 = a3;
-    sp0.mUnk_04 = a2;
-    data_020b6468.func_020237f0((&sp0));
+    sp0.mEffectId = 0x23;
+    sp0.mPosition.mUnk_00 = a1.mUnk_00;
+    sp0.mPosition.mUnk_04 = a1.mUnk_04;
+    sp0.mSortsByY = 0;
+    sp0.mDrawOrder = a3;
+    sp0.mDuration = a2;
+    gEnvEffectManage.SpawnEffect((&sp0));
 }
 
 void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5,
@@ -240,29 +240,29 @@ void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Unk020031ac a2, st
     v1->mUnk_25c = a5;
     v1->mUnk_1e8 = v1->mUnk_1e8 | 0x200 | 0xa0000000;
     v1->Enable();
-    UnkStruct_02023088 sp0;
+    EnvEffectParams sp0;
     switch (a1) {
         case 0:
-            sp0.mUnk_02 = 0x24;
+            sp0.mEffectId = 0x24;
             v1->mUnk_1f4 = 0x60000;
             break;
         case 1:
-            sp0.mUnk_02 = 0x25;
+            sp0.mEffectId = 0x25;
             v1->mUnk_1f4 = 0x68000;
             break;
         case 2:
-            sp0.mUnk_02 = 0x26;
+            sp0.mEffectId = 0x26;
             v1->mUnk_1f4 = 0x70000;
             break;
     }
-    sp0.mUnk_34 = *(struct Unk02023f64 *) &a2;
-    sp0.mUnk_3c = *(struct Unk02023f64 *) &a3;
-    sp0.mUnk_2c = 0;
-    sp0.mUnk_30 = a6;
-    sp0.mUnk_04 = a4;
-    sp0.mUnk_0e = a7;
-    s32 v11 = data_020b6468.func_020237f0((&sp0));
-    v1->mUnk_2a0 = sp0.mUnk_02;
+    sp0.mPosition = *(struct Unk02023f64 *) &a2;
+    sp0.mEndPosition = *(struct Unk02023f64 *) &a3;
+    sp0.mSortsByY = 0;
+    sp0.mDrawOrder = a6;
+    sp0.mDuration = a4;
+    sp0.mStartDelay = a7;
+    s32 v11 = gEnvEffectManage.SpawnEffect((&sp0));
+    v1->mUnk_2a0 = sp0.mEffectId;
     v1->mUnk_29c = v11;
 }
 

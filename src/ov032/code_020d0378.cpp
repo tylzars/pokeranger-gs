@@ -92,11 +92,11 @@ s32 CDownloadMissionRestartScene::func_v2() {
     v2 = mUnk_10;
     switch (v2) {
         case 0:
-            func_020227d8()->func_02022a04(mUnk_14 + 2);
+            GetBackupScript()->StartFullLoad(mUnk_14 + 2);
             mUnk_10 = 1;
             break;
         case 1:
-            v3 = func_020227d8()->func_02022b3c() & 0xff;
+            v3 = GetBackupScript()->UpdateBackup() & 0xff;
             if (v3 != 0) {
                 if ((v3 & 0x80) != 0) {
                     v4 = v3 & ~0x80;
@@ -119,22 +119,22 @@ s32 CDownloadMissionRestartScene::func_v2() {
                 } else {
                     mUnk_10 = 2;
                 }
-                func_020227d8()->func_02022b84();
+                GetBackupScript()->DeleteBackupManager();
             }
             break;
         case 2:
             data_020bd32c.func_0205e8b0();
             return 1;
         case 3:
-            func_020227d8()->func_02022a6c(mUnk_14 + 2);
+            GetBackupScript()->StartErase(mUnk_14 + 2);
             v1->StartMessage(0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
             mUnk_10 = 4;
             break;
         case 4:
-            if ((func_020227d8()->func_02022b3c() & 0xff) != 0) {
-                func_020227d8()->func_02022b84();
+            if ((GetBackupScript()->UpdateBackup() & 0xff) != 0) {
+                GetBackupScript()->DeleteBackupManager();
                 mUnk_10 = 5;
             }
             break;

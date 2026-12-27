@@ -104,7 +104,7 @@ void UnkStruct_020da2ac::func_ov028_020da4c4() {
     MI_CpuFill8(&mUnk_1bf8, 0, 0x10);
     v2 = (mUnk_00 & 8) != 0;
     if (v2 == 1) {
-        data_020b6468.func_02022f5c();
+        gEnvEffectManage.func_02022f5c();
     }
     func_ov028_020da564();
 }
@@ -134,12 +134,12 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
     mUnk_8f0.mUnk_10d0 = v3->mUnk_1b4.func_ov028_020d5954(0x257d);
     v5 = (mUnk_00 & 8) != 0;
     if (v5 == 1) {
-        data_020b6468.func_02025e2c(5, data_020b6468.func_02023648(5), 0);
-        data_020b6468.func_020266bc(5, -1);
-        data_020b6468.func_020266dc(0xeb, 0);
-        data_020b6468.func_02026408(5, 0, -1);
-        data_020b6468.func_02026428(5, 0, -1);
-        data_020b6468.func_02026448(5, 0, -1);
+        gEnvEffectManage.SetSlotDrawOrder(5, gEnvEffectManage.AddEffect(5), 0);
+        gEnvEffectManage.StartEffect(5, -1);
+        gEnvEffectManage.StopEffect(0xeb, 0);
+        gEnvEffectManage.SetEffectAngleX(5, 0, -1);
+        gEnvEffectManage.SetEffectAngleY(5, 0, -1);
+        gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
         return;
     }
     for (v6 = 0; v6 < 0xa; v6++) {
@@ -164,15 +164,15 @@ s32 UnkStruct_020da2ac::func_ov028_020da71c(s32 a1) {
     if (v4 != 1) {
         return v4;
     }
-    data_020b6468.func_02026428(5, (u16) a0->mUnk_1c08, -1);
-    data_020b6468.func_020232c8(a1);
+    gEnvEffectManage.SetEffectAngleY(5, (u16) a0->mUnk_1c08, -1);
+    gEnvEffectManage.Update(a1);
 }
 
 void UnkStruct_020da2ac::func_ov028_020da7e0() {
     mUnk_04.func_ov028_020da964();
     mUnk_8f0.func_ov028_020daed0();
     mUnk_19c8.func_ov028_020db288();
-    data_020b6468.func_02023108();
+    gEnvEffectManage.ReleaseAll();
     mUnk_00 = 0;
 }
 
@@ -197,7 +197,7 @@ void UnkStruct_020da2ac::func_ov028_020da81c() {
     if (v5 != 1) {
         return;
     }
-    data_020b6468.func_0202359c();
+    gEnvEffectManage.AddDrawables();
 }
 
 void UnkStruct_020da2ac::func_ov028_020da88c(UnkS32x4 *a1, s32 a2, s32 a3, s32 a4) {

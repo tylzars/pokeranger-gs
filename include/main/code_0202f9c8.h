@@ -4,7 +4,7 @@
 
 struct Unk020305c4;
 struct Unk020305c4B;
-struct Unk02029424B;
+struct EnvEffectCorners;
 struct Unk020305c4B;
 struct Unk0209bdd8;
 
@@ -35,6 +35,6 @@ struct Unk0209bdd8 {
     /* 24 */ s32 mUnk_24;
 };
 
-extern const struct Unk02029424B data_0209c00c[1];
+extern const struct EnvEffectCorners data_0209c00c[1];
 
 void func_02030620(const struct Unk0209bdd8 *a0, struct Unk020305c4B *a1);

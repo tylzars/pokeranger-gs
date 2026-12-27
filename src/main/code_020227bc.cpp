@@ -32,50 +32,50 @@
 #include "main/code_02005188.h"
 #include "main/code_02022000.h"
 
-Unk020b6208::Unk020b6208() {}
+BackupScript::BackupScript() {}
 
-struct Unk020b6208 *func_020227d8(void) {
-    return &data_020b6208;
+struct BackupScript *GetBackupScript(void) {
+    return &gBackupScript;
 }
 
-Unk020b6208::~Unk020b6208() {
-    func_020228b8();
+BackupScript::~BackupScript() {
+    Release();
 }
 
-s32 Unk020b6208::func_02022800() {
-    s32 v1;
+BOOL BackupScript::Update() {
+    s32 isRunning;
 
-    v1 = mUnk_00;
-    if (v1 != 0 && v1 == 1 && mUnk_0c.ExecInstructions(0xfffff) == 2) {
-        mUnk_00 = 0;
-        return 0;
+    isRunning = mIsRunning;
+    if (isRunning != 0 && isRunning == 1 && mRunner.ExecInstructions(0xfffff) == 2) {
+        mIsRunning = FALSE;
+        return FALSE;
     }
-    return func_02022bd0();
+    return IsRunning();
 }
 
-void Unk020b6208::func_02022848() {
+void BackupScript::Init() {
     TryIdentifyBackup(this);
-    mUnk_00 = 0;
-    mUnk_0c.func_02065940(mUnk_30, 0x80);
-    gBinaryFileLoadManage->Load(&mUnk_230, 0x699, 0, 0);
-    mUnk_08 = mUnk_230.GetScriptBlock();
-    mUnk_24c = 1;
+    mIsRunning = FALSE;
+    mRunner.func_02065940(mStack, 0x80);
+    gBinaryFileLoadManage->Load(&mScriptFile, 0x699, 0, 0);
+    mScriptBlock = mScriptFile.GetScriptBlock();
+    mUseAsync = TRUE;
 }
 
-void Unk020b6208::func_020228b8() {
-    s32 v1;
-    s32 v2;
+void BackupScript::Release() {
+    s32 loadState;
+    s32 isUnloadable;
 
-    func_02022b84();
-    v1 = mUnk_230.mUnk_14;
-    v2 = 1;
-    if (v1 != 5 && v1 != 0) {
-        v2 = 0;
+    DeleteBackupManager();
+    loadState = mScriptFile.mUnk_14;
+    isUnloadable = 1;
+    if (loadState != 5 && loadState != 0) {
+        isUnloadable = 0;
     }
-    if (v2 == 0) {
+    if (isUnloadable == 0) {
         return;
     }
-    mUnk_230.Unload();
+    mScriptFile.Unload();
 }
 
-Unk020b6208 data_020b6208;
+BackupScript gBackupScript;

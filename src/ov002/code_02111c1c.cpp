@@ -174,7 +174,7 @@ void CCommuFieldTargetClearState::func_v4(CFieldContext *a1) {
     func_ov002_02112024();
     a1->mUnk_1df8 = 0;
     mUnk_0c = 0;
-    data_020b6468.mUnk_4e8.mUnk_2ac = 0;
+    gEnvEffectManage.mCache.mUsedActorCount = 0;
     mUnk_10.func_ov002_020d3f64();
 }
 
@@ -352,17 +352,17 @@ void CCommuFieldTargetClearState::func_ov002_021123ac() {
 }
 
 void CCommuFieldTargetClearState::func_ov002_021123dc() {
-    UnkStruct_020287f4 *v1;
+    EnvEffectManage *v1;
     ActorData *v3;
     s32 v4;
     s32 v2;
     CActor *v6;
 
-    v1 = &data_020b6468;
-    v3 = (ActorData *) v1->func_02024c78(0x10d);
+    v1 = &gEnvEffectManage;
+    v3 = (ActorData *) v1->GetEffectActorData(0x10d);
     v4 = 0xf00;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = v1->mUnk_4e8.func_0202a30c();
+        v6 = v1->mCache.func_0202a30c();
         v6->SetData(v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {

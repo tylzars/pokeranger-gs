@@ -4,10 +4,10 @@
 #include "main/code_02025fc4.h"
 #include "main/code_0202bfd0.h"
 
-struct Unk02030ad0;
+struct EnvEffectParamRecord;
 class CEnvEffMassPrimBase;
 struct Unk020305c4B;
-struct Unk02030ad0B;
+struct AlphaRamp;
 struct Unk02032b74;
 struct Unk02032b74B;
 struct Unk0209bdb8;
@@ -19,7 +19,7 @@ class CEnvEffectPrimTri;
 struct Unk02032b74 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ struct Unk02030ad0B mUnk_08;
+    /* 08 */ struct AlphaRamp mUnk_08;
     /* 14 */ struct Unk020305c4B mUnk_14;
 };
 

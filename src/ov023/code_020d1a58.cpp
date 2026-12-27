@@ -458,15 +458,15 @@ s32 func_ov023_020d215c(void) {
 
 s32 func_ov023_020d217c(void) {
     func_ov023_020d5c4c(&data_ov023_020d9470.mUnk_18.mUnk_214, 5, 0x10, 0x7fff);
-    data_020b6468.func_020266bc(0x1e, -1);
-    data_020b6468.func_020266bc(0x1f, -1);
+    gEnvEffectManage.StartEffect(0x1e, -1);
+    gEnvEffectManage.StartEffect(0x1f, -1);
     return 0;
 }
 
 s32 func_ov023_020d21c8(s32 a0) {
     func_ov023_020d5c8c(&data_ov023_020d9470.mUnk_18.mUnk_214);
-    data_020b6468.func_020266dc(0x1e, -1);
-    data_020b6468.func_020266dc(0x1f, -1);
+    gEnvEffectManage.StopEffect(0x1e, -1);
+    gEnvEffectManage.StopEffect(0x1f, -1);
     return 0;
 }
 

@@ -372,7 +372,7 @@ void CSkyContext::func_v5() {
     func_02057ad0();
     data_020bd2c4.func_02056808();
     mUnk_1fd0.func_ov003_02105708();
-    data_020b6468.func_02023108();
+    gEnvEffectManage.ReleaseAll();
     mUnk_2228->func_ov003_0211621c();
     v6 = mUnk_23b0;
     if (v6) {
@@ -423,7 +423,7 @@ void CSkyContext::func_v1(s32 a1) {
         }
         mUnk_d24.func_ov003_0210bc98(a1);
     }
-    data_020b6468.func_020232c8(a1);
+    gEnvEffectManage.Update(a1);
     mUnk_df4.func_v5();
     if (mUnk_222c & 0x1000) {
         mUnk_e60.func_ov003_02113f94(a1);
@@ -452,7 +452,7 @@ void CSkyContext::func_v2() {
     if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
         data_020bd31c->func_02059f14();
     }
-    data_020b6468.func_0202359c();
+    gEnvEffectManage.AddDrawables();
     ((CTutorialManage *) &data_020c15a8)->func_v3();
     func_v7();
 }
@@ -506,7 +506,7 @@ void CSkyContext::InitBase(CScene *a1) {
     data_020bd2c4.func_020567d0();
     mUnk_23b0 = new CSkyCaptureContext();
     mUnk_23b0->Init((struct Unk01ff8050B **) a1);
-    data_020b6468.func_02022f5c();
+    gEnvEffectManage.func_02022f5c();
     ((CTutorialManage *) &data_020c15a8)->Setup();
     mUnk_d24.mUnk_00 = data_ov003_02122cd8;
     CActorDataManage *v5 = &mUnk_e08;
@@ -542,11 +542,11 @@ void CSkyContext::InitBase(CScene *a1) {
         mUnk_e60.func_ov003_02113f84(&mUnk_e08);
         mUnk_128c.func_ov003_02114a88();
         mUnk_128c.func_ov003_02114ab0(0x1f, &mUnk_e08);
-        data_020b6468.func_02023648(5);
-        data_020b6468.func_020266bc(5, -1);
-        data_020b6468.func_02026408(5, 0, -1);
-        data_020b6468.func_02026428(5, 0, -1);
-        data_020b6468.func_02026448(5, 0, -1);
+        gEnvEffectManage.AddEffect(5);
+        gEnvEffectManage.StartEffect(5, -1);
+        gEnvEffectManage.SetEffectAngleX(5, 0, -1);
+        gEnvEffectManage.SetEffectAngleY(5, 0, -1);
+        gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
         mUnk_2228->func_ov003_021161a0(0x40);
         mUnk_1fd0.func_ov003_021056ac(data_020bd508.mUnk_00 + 0x533);
         mUnk_1fd0.func_ov003_02105720();
@@ -579,8 +579,8 @@ void CSkyContext::InitBase(CScene *a1) {
         } else {
             mUnk_df4.func_ov003_02112be4(2);
         }
-        data_020b6468.func_02023648(7);
-        data_020b6468.func_02023648(0xb);
+        gEnvEffectManage.AddEffect(7);
+        gEnvEffectManage.AddEffect(0xb);
     }
     mUnk_d24.func_ov003_0210bb3c();
     gBinaryFileLoadManage->SetAsync(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);

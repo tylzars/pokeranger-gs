@@ -1,30 +1,30 @@
 #include "ov002/code_020d6408_types.h"
 
 s32 CCsv2BinData::OnLoad() {
-    mUnk_18 = (struct Unk02022754B *) mUnk_0c;
+    mHeader = (struct Csv2BinHeader *) mUnk_0c;
     return 1;
 }
 
-s32 CCsv2BinData::func_0202272c() {
-    struct Unk02022754B *v1;
+s32 CCsv2BinData::GetRowCount() {
+    struct Csv2BinHeader *header;
 
-    v1 = mUnk_18;
-    return v1 ? v1->mUnk_08 : 0;
+    header = mHeader;
+    return header ? header->mRowCount : 0;
 }
 
-s32 CCsv2BinData::func_02022740() {
-    s32 v1;
+s32 CCsv2BinData::GetRows() {
+    s32 header;
 
-    v1 = (s32) mUnk_18;
-    return v1 != 0 ? v1 + 0x10 : 0;
+    header = (s32) mHeader;
+    return header != 0 ? header + 0x10 : 0;
 }
 
-void *CCsv2BinData::func_02022754(s32 a1) {
-    struct Unk02022754B *v1;
+void *CCsv2BinData::GetRow(s32 index) {
+    struct Csv2BinHeader *header;
 
-    v1 = mUnk_18;
-    if (v1 && a1 >= 0 && a1 < v1->mUnk_08) {
-        return ((u8 *) v1 + 0x10) + v1->mUnk_04 * a1;
+    header = mHeader;
+    if (header && index >= 0 && index < header->mRowCount) {
+        return ((u8 *) header + 0x10) + header->mRowSize * index;
     }
-    return 0;
+    return NULL;
 }

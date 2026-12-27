@@ -108,7 +108,7 @@ void CWaterPlayer::func_v2(s32 a1) {
     }
     if (mUnk_1d8 & 0x400000) {
         Unk020031ac v3 = *GetPosition();
-        data_020b6468.func_02025dfc(0x1e, mUnk_950, &v3);
+        gEnvEffectManage.SetSlotPosition(0x1e, mUnk_950, &v3);
     }
 }
 
@@ -428,12 +428,12 @@ void CWaterPlayer::func_ov023_020d7280() {
     v1 = &mUnk_918;
     v1->mUnk_0c |= 1;
     mUnk_1d8 |= 0x400000;
-    UnkStruct_02023088 sp0;
-    sp0.mUnk_02 = 0x1e;
+    EnvEffectParams sp0;
+    sp0.mEffectId = 0x1e;
     v2 = (GetPosition());
-    sp0.mUnk_34.mUnk_00 = v2->mUnk_00;
-    sp0.mUnk_34.mUnk_04 = v2->mUnk_04;
-    mUnk_950 = data_020b6468.func_020237f0(&sp0);
+    sp0.mPosition.mUnk_00 = v2->mUnk_00;
+    sp0.mPosition.mUnk_04 = v2->mUnk_04;
+    mUnk_950 = gEnvEffectManage.SpawnEffect(&sp0);
 }
 
 void CWaterPlayer::func_ov023_020d72f4() {

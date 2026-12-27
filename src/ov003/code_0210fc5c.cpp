@@ -277,12 +277,12 @@ void CSkyEnemyObject::func_ov003_02110380() {
 
     if (mUnk_790 == 0) {
         func_ov003_02110f5c();
-        v1 = data_020b6468.func_02023648(0xf3);
+        v1 = gEnvEffectManage.AddEffect(0xf3);
         v2 = (GetPosition());
         Unk020031ac sp0 = *v2;
         sp0.mUnk_04 += 0x18000;
-        data_020b6468.func_02025dfc(0xf3, v1, &sp0);
-        data_020b6468.func_02025e2c(0xf3, v1, GetSortKey() + 1);
+        gEnvEffectManage.SetSlotPosition(0xf3, v1, &sp0);
+        gEnvEffectManage.SetSlotDrawOrder(0xf3, v1, GetSortKey() + 1);
     }
     v4 = mUnk_790 + 1;
     mUnk_790 = v4;
@@ -390,7 +390,7 @@ void CSkyEnemyObject::func_ov003_021106e4() {
     s32 v4;
     s32 v5;
     s32 v6;
-    class UnkStruct_020287f4 *v7;
+    class EnvEffectManage *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -419,7 +419,7 @@ void CSkyEnemyObject::func_ov003_021106e4() {
         mUnk_1dc.y = v5;
         if (v5 < -0x20000) {
             if (mUnk_c90 < 0) {
-                mUnk_c90 = data_020b6468.func_02023648(0xf7);
+                mUnk_c90 = gEnvEffectManage.AddEffect(0xf7);
             }
             mUnk_1e8 = mUnk_1e8 & 0x7dffff7f;
             mFixedSortKey = (mUnk_1d8->func_ov003_02100968(&mUnk_1dc) >> 0xc) - 0x400;
@@ -429,15 +429,15 @@ void CSkyEnemyObject::func_ov003_021106e4() {
     if (v6 < 0) {
         return;
     }
-    v7 = &data_020b6468;
-    if (v7->func_02025e78(0xf7, v6) == 0) {
+    v7 = &gEnvEffectManage;
+    if (v7->IsSlotDone(0xf7, v6) == 0) {
         mUnk_1d8->func_ov003_021007a8(&mUnk_c94, &sp10, &spc);
         v8 = spc << 0xc;
         sp4.mUnk_00 = sp10 << 0xc;
         sp4.mUnk_04 = v8;
-        v7->func_02025dfc(0xf7, mUnk_c90, &sp4);
+        v7->SetSlotPosition(0xf7, mUnk_c90, &sp4);
         v9 = func_ov003_0210a634(&mUnk_c94);
-        v7->func_02025ea8(0xf7, mUnk_c90, v9, v9);
+        v7->SetSlotScale(0xf7, mUnk_c90, v9, v9);
         v10 = func_ov003_0210a658(&mUnk_c94);
         if (v10 < 0) {
             v11 = 0xc00 - (v10 >> 0xc);
@@ -463,8 +463,8 @@ void CSkyEnemyObject::func_ov003_021106e4() {
         if (v9 > 0x4000 || v9 <= 0) {
             v13 = 0;
         }
-        v7->func_02025e44(0xf7, mUnk_c90, (u16) v13);
-        v7->func_02025e2c(0xf7, mUnk_c90, v11 + 0xa);
+        v7->SetSlotAlpha(0xf7, mUnk_c90, (u16) v13);
+        v7->SetSlotDrawOrder(0xf7, mUnk_c90, v11 + 0xa);
         return;
     }
     mUnk_c90 = -1;
@@ -477,20 +477,20 @@ void CSkyEnemyObject::func_ov003_0211099c() {
     s32 v2;
     struct Unk020031ac sp0;
 
-    mUnk_c90 = data_020b6468.func_02023648(0xf3);
+    mUnk_c90 = gEnvEffectManage.AddEffect(0xf3);
     v1 = (GetPosition());
     v2 = v1->mUnk_00;
     sp0.mUnk_04 = v1->mUnk_04 + 0x18000;
     sp0.mUnk_00 = v2;
-    data_020b6468.func_02025dfc(0xf3, mUnk_c90, &sp0);
-    data_020b6468.func_02025e2c(0xf3, mUnk_c90, GetSortKey() + 0xa);
+    gEnvEffectManage.SetSlotPosition(0xf3, mUnk_c90, &sp0);
+    gEnvEffectManage.SetSlotDrawOrder(0xf3, mUnk_c90, GetSortKey() + 0xa);
     mUnk_790 = 0;
     mUnk_1e8 = mUnk_1e8 & ~0x20000000;
     mUnk_1d4 = 0x10;
 }
 
 void CSkyEnemyObject::func_ov003_02110a3c() {
-    data_020b6468.func_02025e2c(0xf3, mUnk_c90, GetSortKey() + 0xa);
+    gEnvEffectManage.SetSlotDrawOrder(0xf3, mUnk_c90, GetSortKey() + 0xa);
     mUnk_790 += 1;
     if (mUnk_790 == 0xf) {
         gSoundManager.StartSeqArc(0x1c4);
@@ -763,23 +763,23 @@ void CSkyEnemyObject::func_ov003_02110f5c() {
             v10 = v9->mUnk_04;
             sp8.mUnk_00 = v9->mUnk_00;
             sp8.mUnk_04 = v10;
-            data_020b6468.func_02025d04(0xfb, &sp8, 0);
-            data_020b6468.func_02025d04(0xfc, &sp8, 0);
-            data_020b6468.func_02025d04(0xfa, &sp8, 0);
+            gEnvEffectManage.SetEffectPosition(0xfb, &sp8, 0);
+            gEnvEffectManage.SetEffectPosition(0xfc, &sp8, 0);
+            gEnvEffectManage.SetEffectPosition(0xfa, &sp8, 0);
             v11 = func_ov003_0210a634(&mUnk_1dc);
             sp0.mUnk_00 = v11;
             sp0.mUnk_04 = v11;
-            data_020b6468.func_02025ef8(0xfb, &sp0, 0);
-            data_020b6468.func_02025ef8(0xfc, &sp0, 0);
-            data_020b6468.func_02025ef8(0xfa, &sp0, 0);
+            gEnvEffectManage.SetEffectScale(0xfb, &sp0, 0);
+            gEnvEffectManage.SetEffectScale(0xfc, &sp0, 0);
+            gEnvEffectManage.SetEffectScale(0xfa, &sp0, 0);
             v12 = mAlpha;
-            data_020b6468.func_02025fc4(0xfb, v12, 0);
-            data_020b6468.func_02025fc4(0xfc, v12, 0);
-            data_020b6468.func_02025fc4(0xfa, v12, 0);
+            gEnvEffectManage.SetEffectAlpha(0xfb, v12, 0);
+            gEnvEffectManage.SetEffectAlpha(0xfc, v12, 0);
+            gEnvEffectManage.SetEffectAlpha(0xfa, v12, 0);
             v13 = GetSortKey();
-            data_020b6468.func_020260d0(0xfb, v13 + 1, 0);
-            data_020b6468.func_020260d0(0xfc, v13 + 1, 0);
-            data_020b6468.func_020260d0(0xfa, v13 + 1, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0xfb, v13 + 1, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0xfc, v13 + 1, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0xfa, v13 + 1, 0);
         }
     } else {
         mFixedSortKey = 0xc00 - (mUnk_79c >> 0xc);

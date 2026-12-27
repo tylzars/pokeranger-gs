@@ -636,8 +636,8 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
         Unk020031acB e(func_ov002_020d9ef4() << 12, func_ov002_020d9ef4() << 12);
 
         d.mUnk_04 -= 0xc000;
-        data_020b6468.func_02025d04(0xe8, &d, 0);
-        data_020b6468.func_02025ef8(0xe8, &e, 0);
+        gEnvEffectManage.SetEffectPosition(0xe8, &d, 0);
+        gEnvEffectManage.SetEffectScale(0xe8, &e, 0);
     }
     if ((mUnk_1f24 & 2) && mUnk_1f18 == 0 && mUnk_1f14 == 1 && func_v22(-1) && mUnk_1f28) {
         struct Unk020b797c *q = &data_020b797c;
@@ -690,7 +690,7 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
         v1->func_v6(a1);
         mUnk_b0.func_ov002_020d3894(a1);
         if (mUnk_21c4 != 0) {
-            data_020b6468.func_020232c8(a1);
+            gEnvEffectManage.Update(a1);
         }
         if (mUnk_22b8 != 0xa) {
             mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mPos.mUnk_04 - 0x60000);
@@ -803,7 +803,7 @@ void CFieldContext::func_ov002_020d5b44() {
     v9 = &mUnk_22fc;
     v9->func_v3();
     if (mUnk_21c4 != 0) {
-        data_020b6468.func_0202359c();
+        gEnvEffectManage.AddDrawables();
     }
     if (mUnk_22b8 == 0xa) {
         return;
@@ -989,7 +989,7 @@ void CFieldContext::func_v9(Unk0203f4a8 *a1) {
     } else {
         mUnk_128->func_ov002_020f6cf8();
     }
-    data_020b6468.func_02022d24(a1);
+    gEnvEffectManage.LoadMapEffects(a1);
     v20 = v1->mUnk_26;
     if (v20 >= 0) {
         gSoundManager.LoadGroupTwin(v20 + 0x30);
@@ -1198,8 +1198,8 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     mUnk_b0.func_ov002_020d3894(0);
     mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mPos.mUnk_04 - 0x60000);
     if (a->mUnk_74 == 1) {
-        data_020b6468.func_02023608(4, 0);
-        data_020b6468.func_020261c8(0xe8, 1, 0);
+        gEnvEffectManage.AddEffectWrapper(4, 0);
+        gEnvEffectManage.SetEffectVisible(0xe8, 1, 0);
         mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0);
     }
     n = gBinaryFileLoadManage;
@@ -1703,7 +1703,7 @@ void CFieldContext::func_v10() {
     data_ov002_02129918.mUnk_00 = 0;
     data_ov002_02129914.mUnk_00 = 0;
     data_ov002_0212991c.mUnk_00 = 0;
-    data_020b6468.func_02023108();
+    gEnvEffectManage.ReleaseAll();
     mUnk_b0.func_ov002_020d3bc8();
     data_ov002_02126158.mOwnPlayerControl.func_ov002_021048f4();
     func_ov002_020d87d4();

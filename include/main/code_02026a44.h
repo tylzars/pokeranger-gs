@@ -8,14 +8,14 @@
 #include "main/code_02025fc4.h"
 
 class IDrawableListener;
-class UnkStruct_02023088;
+class EnvEffectParams;
 struct Unk02026a44;
 struct Unk02026a44B;
-class UnkStruct_020287f4;
-struct Unk02029298B;
+class EnvEffectManage;
+struct EnvEffectMaterial;
 class CTexture;
-struct Unk02029a60;
-struct Unk02030ad0B;
+struct EnvEffectModelFile;
+struct AlphaRamp;
 struct Unk02033348B;
 struct Unk02033348D;
 struct Unk02033348E;
@@ -32,7 +32,7 @@ struct Unk0209745cA {
     /* a */ u8 pad_0a[0x2];
 };
 
-extern const struct Unk0209745cA data_0209745c[];
+extern const struct Unk0209745cA gEffectTextureRows[];
 
 struct Unk02026a44 {
     /* 00 */ struct Unk02026a44B *mUnk_00;
@@ -187,13 +187,13 @@ public:
     CEnvEffectPrimTri();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v23(s32 a1);
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void Start();
+    virtual void Stop();
+    virtual void FadeIn(s32 a1);
     virtual void func_v27();
     s32 func_02033c38(s32 a1);
 
@@ -223,7 +223,7 @@ public:
     /* 140 */ s32 mUnk_140;
     /* 144 */ u16 mUnk_144;
     /* 146 */ u16 mUnk_146;
-    /* 148 */ struct Unk02030ad0B mUnk_148;
+    /* 148 */ struct AlphaRamp mUnk_148;
 };
 
 class CEnvEffectMorpthPrimTri : public CEnvEffectPrimTri {
@@ -233,10 +233,10 @@ public:
     void func_0203d128();
     virtual ~CEnvEffectMorpthPrimTri();
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v19();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void Start();
 
     /* 154 */ struct Unk0203d128B mUnk_154;
     /* 1cc */ u8 pad_1cc[0x18];

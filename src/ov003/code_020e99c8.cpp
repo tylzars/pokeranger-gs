@@ -70,7 +70,7 @@ s32 CCapturePokeAssistMaelstrom::func_v7(s32 a1) {
 void CCapturePokeAssistMaelstrom::func_v8() {}
 
 void CCapturePokeAssistMaelstrom::func_v5() {
-    data_020b6468.func_02025e2c(0xf0, data_020b6468.func_02023648(0xf0), -2);
+    gEnvEffectManage.SetSlotDrawOrder(0xf0, gEnvEffectManage.AddEffect(0xf0), -2);
     gSoundManager.StartSeqArc(0x183);
 }
 
@@ -94,7 +94,7 @@ void CCapturePokeAssistMaelstrom::func_v6() {
             v1 = (Unkov003_020e99d0Z *) v2->Next();
         } while (v1);
     }
-    data_020b6468.func_020266dc(0xf0, -1);
+    gEnvEffectManage.StopEffect(0xf0, -1);
     gSoundManager.StopSeqArc(0x183, 0xb4);
 }
 

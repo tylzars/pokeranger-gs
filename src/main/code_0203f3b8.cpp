@@ -31,22 +31,22 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-CFieldMapDataManage::CFieldMapDataManage() : mUnk_04(0), mUnk_08(0) {}
+CFieldMapDataManage::CFieldMapDataManage() : mRows(0), mRowCount(0) {}
 
 CFieldMapDataManage::~CFieldMapDataManage() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    mRows = 0;
+    mRowCount = 0;
 }
 
 void CFieldMapDataManage::Load() {
-    gBinaryFileLoadManage->Load(&mUnk_0c, 0x9b2, NULL, 0);
-    mUnk_04 = mUnk_0c.func_02022740();
-    mUnk_08 = mUnk_0c.func_0202272c();
+    gBinaryFileLoadManage->Load(&mFile, 0x9b2, NULL, 0);
+    mRows = mFile.GetRows();
+    mRowCount = mFile.GetRowCount();
 }
 
 struct Unk0203f478 *CFieldMapDataManage::GetRow(s32 mapId) {
-    if (mUnk_04 != 0 && mapId < mUnk_08) {
-        return (struct Unk0203f478 *) mUnk_0c.func_02022754(mapId);
+    if (mRows != 0 && mapId < mRowCount) {
+        return (struct Unk0203f478 *) mFile.GetRow(mapId);
     }
     return NULL;
 }

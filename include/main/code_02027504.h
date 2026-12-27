@@ -11,9 +11,9 @@
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 
-struct Unk02029a60;
-class UnkStruct_02029a00;
-class UnkStruct_020287f4;
+struct EnvEffectModelFile;
+class EnvEffectCache;
+class EnvEffectManage;
 
 struct MapTextureRow {
     /* 0 */ u16 mMapId;
@@ -67,7 +67,7 @@ struct MapModelPlacement {
     /* 14 */ u16 mUnk_14;
 };
 
-extern const struct MapEmitPrimPlacement data_02097a68[0xf6];
-extern const struct MapEmitterPlacement data_02098218[0x96];
-extern const struct MapModelPlacement data_02099730[0x1b4];
-extern struct MapTextureRow data_020a3090[];
+extern const struct MapEmitPrimPlacement gMapEmitPrimPlacements[0xf6];
+extern const struct MapEmitterPlacement gMapEmitterPlacements[0x96];
+extern const struct MapModelPlacement gMapModelPlacements[0x1b4];
+extern struct MapTextureRow gMapTextureRows[];

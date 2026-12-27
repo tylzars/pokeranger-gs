@@ -539,12 +539,12 @@ void CFieldWildPokemon::func_ov002_020fbddc(s32 a1) {
             mUnk_bc5 = 1;
             mUnk_bc8 = mUnk_838->mUnk_26;
             if (mUnk_838->mUnk_1a == 5) {
-                UnkStruct_02023088 sp20 __attribute__((aligned(4)));
-                sp20.mUnk_02 = 0xf;
+                EnvEffectParams sp20 __attribute__((aligned(4)));
+                sp20.mEffectId = 0xf;
                 Unk020031ac *p = GetPosition();
-                sp20.mUnk_34.mUnk_00 = p->mUnk_00;
-                sp20.mUnk_34.mUnk_04 = p->mUnk_04;
-                data_020b6468.func_020237f0(&sp20);
+                sp20.mPosition.mUnk_00 = p->mUnk_00;
+                sp20.mPosition.mUnk_04 = p->mUnk_04;
+                gEnvEffectManage.SpawnEffect(&sp20);
                 func_ov002_020f6cf8();
             }
             s32 k = mUnk_838->mUnk_23;
@@ -640,12 +640,12 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
             mUnk_bc5 = 3;
             mUnk_bc8 = mUnk_838->mUnk_2a;
             if (mUnk_838->mUnk_1a == 5) {
-                UnkStruct_02023088 b;
-                b.mUnk_02 = 0xf;
+                EnvEffectParams b;
+                b.mEffectId = 0xf;
                 Unk020031ac *p = GetPosition();
-                b.mUnk_34.mUnk_00 = p->mUnk_00;
-                b.mUnk_34.mUnk_04 = p->mUnk_04;
-                data_020b6468.func_020237f0(&b);
+                b.mPosition.mUnk_00 = p->mUnk_00;
+                b.mPosition.mUnk_04 = p->mUnk_04;
+                gEnvEffectManage.SpawnEffect(&b);
                 mUnk_5e0.Disable();
             }
             func_ov002_020fc0fc_inline(mUnk_838->mUnk_25, 2);
@@ -660,12 +660,12 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
             mUnk_bc5 = 3;
             mUnk_bc8 = mUnk_838->mUnk_2a;
             if (mUnk_838->mUnk_1a == 5) {
-                UnkStruct_02023088 b __attribute__((aligned(4)));
-                b.mUnk_02 = 0xf;
+                EnvEffectParams b __attribute__((aligned(4)));
+                b.mEffectId = 0xf;
                 Unk020031ac *p = GetPosition();
-                b.mUnk_34.mUnk_00 = p->mUnk_00;
-                b.mUnk_34.mUnk_04 = p->mUnk_04;
-                data_020b6468.func_020237f0(&b);
+                b.mPosition.mUnk_00 = p->mUnk_00;
+                b.mPosition.mUnk_04 = p->mUnk_04;
+                gEnvEffectManage.SpawnEffect(&b);
             }
             func_ov002_020fc0fc_inline(mUnk_838->mUnk_25, 1);
             break;
@@ -1238,11 +1238,11 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
             mUnk_bc5 = 1;
             mUnk_bc8 = mUnk_838->mUnk_26;
             {
-                UnkStruct_02023088 v8 __attribute__((aligned(4)));
+                EnvEffectParams v8 __attribute__((aligned(4)));
 
-                v8.mUnk_02 = 0x10;
-                *(Unk020031ac *) &v8.mUnk_34 = *GetPosition();
-                data_020b6468.func_020237f0(&v8);
+                v8.mEffectId = 0x10;
+                *(Unk020031ac *) &v8.mPosition = *GetPosition();
+                gEnvEffectManage.SpawnEffect(&v8);
             }
             if (mUnk_838->mUnk_23 >= 0) {
                 func_v5(8 << mUnk_838->mUnk_23, 0);

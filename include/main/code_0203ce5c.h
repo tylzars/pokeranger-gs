@@ -14,14 +14,14 @@ public:
     virtual s32 func_v2();
     virtual s32 func_v3();
     virtual void func_v4(struct Unk0202ef24V *a1);
-    virtual void func_v5(class UnkStruct_02023088 *a1, struct Unk020268d4 *a2);
+    virtual void func_v5(class EnvEffectParams *a1, struct Unk020268d4 *a2);
     virtual void func_v6();
     virtual void func_v7(s32 a1);
     virtual void func_v8();
     virtual void func_v9();
     virtual void func_v10();
     virtual void func_v15(s32 a1);
-    void func_0203d578(class UnkStruct_02023088 *a1, struct Unk020268d4 *a2);
+    void func_0203d578(class EnvEffectParams *a1, struct Unk020268d4 *a2);
 
     /* cc */ s32 mUnk_cc;
     /* d0 */ s32 mUnk_d0;

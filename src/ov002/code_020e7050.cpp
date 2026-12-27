@@ -117,8 +117,8 @@ static inline s32 func_ov002_020e71a8_inline2(s32 a) {
 }
 
 static inline BOOL func_ov002_020e71a8_inline() {
-    s32 a = data_020b6468.func_02028e3c(0x7e);
-    return data_020b6468.mUnk_4e8.func_02029d1c(a) == 1 && data_020b6468.mUnk_4e8.func_02029f84(a + 1) == 1;
+    s32 a = gEnvEffectManage.LoadEffectTextureAsync(0x7e);
+    return gEnvEffectManage.mCache.func_02029d1c(a) == 1 && gEnvEffectManage.mCache.func_02029f84(a + 1) == 1;
 }
 
 static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Unk020031ac *c) {
@@ -327,8 +327,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_60->SetFacingMode(1, 0);
             mUnk_60->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(d->mUnk_4e));
             mUnk_60->func_ov002_020f6cf8();
-            if (!data_020b6468.func_02028f20(0x7e)) {
-                data_020b6468.SetupEffectTexture(0x7e, 1);
+            if (!gEnvEffectManage.IsEffectTextureLoaded(0x7e)) {
+                gEnvEffectManage.SetupEffectTexture(0x7e, 1);
                 mUnk_72 = 1;
                 mUnk_04 = 5;
                 return;
@@ -369,8 +369,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
         case 7:
             gSoundManager.StartSeqArc(0x77);
-            data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
-            data_020b6468.func_020260d0(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_04 = 8;
         case 8:
             if (a->func_v11(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
@@ -389,7 +389,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             a->func_v11(-1)->func_v5(1, 0);
-            data_020b6468.func_020266dc(0x7e, 0);
+            gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mUnk_60->func_ov002_020f6cf8();
             mUnk_08 = 0;
@@ -433,8 +433,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             return;
         case 14:
             gSoundManager.StartSeqArc(0x77);
-            data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
-            data_020b6468.func_020260d0(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_04 = 15;
             return;
         case 15:
@@ -458,7 +458,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             a->func_v11(-1)->func_v5(1, 0);
-            data_020b6468.func_020266dc(0x7e, 0);
+            gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mUnk_58->func_ov002_020f6cf8();
             mUnk_60->func_ov002_020f6cf8();
@@ -484,8 +484,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             b->CloseMessageWindow();
             gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
             gSoundManager.StartSeqArc(0x77);
-            data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
-            data_020b6468.func_020260d0(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_08 = 0;
             mUnk_04 = 19;
             return;
@@ -502,7 +502,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             return;
         case 20:
             if (mUnk_08++ > 30) {
-                data_020b6468.func_020266dc(0x7e, 0);
+                gEnvEffectManage.StopEffect(0x7e, 0);
                 gSoundManager.StopSeqArc(0x77, 30);
                 mUnk_08 = 0;
                 mUnk_04 = 21;
@@ -517,8 +517,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             return;
         case 22:
             gSoundManager.StartSeqArc(0x77);
-            data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
-            data_020b6468.func_020260d0(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_04 = 24;
             return;
         case 24:
@@ -542,7 +542,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             a->func_v11(-1)->func_v5(1, 0);
-            data_020b6468.func_020266dc(0x7e, 0);
+            gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mUnk_58->func_ov002_020f6cf8();
             mUnk_60->func_ov002_020f6cf8();
@@ -604,7 +604,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
     data_ov002_02126138.RemoveAllActors();
     a1->mUnk_1ea4.DeleteAllData();
     if (mUnk_72 != 0) {
-        data_020b6468.func_02028fb4(0x7e);
+        gEnvEffectManage.FreeEffectTexture(0x7e);
         mUnk_72 = 0;
     }
     a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);

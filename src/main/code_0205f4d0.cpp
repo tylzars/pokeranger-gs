@@ -32,5 +32,5 @@ void UnkStruct_020bd494::func_0205f4e0() {
 }
 
 struct Unk0205f518 *UnkStruct_020bd494::func_0205f518(u16 a1) {
-    return (struct Unk0205f518 *) mUnk_04.func_02022754(a1);
+    return (struct Unk0205f518 *) mUnk_04.GetRow(a1);
 }

@@ -8,7 +8,7 @@ void UnkStruct_020bcf34::func_0204b884(s32 a1) {
 }
 
 struct Unk0204b8b8 *UnkStruct_020bcf34::func_0204b8b8(s32 a1) {
-    return (struct Unk0204b8b8 *) mUnk_00.func_02022754(a1);
+    return (struct Unk0204b8b8 *) mUnk_00.GetRow(a1);
 }
 
 s32 UnkStruct_020bcf34::func_0204b8c4(s32 a1, s32 a2) {

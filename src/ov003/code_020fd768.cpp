@@ -277,14 +277,14 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
         }
         case 51: {
             s32 p0 = a0->mUnk_04_2;
-            data_020b6468.mUnk_7ef = 1;
-            data_020b6468.mUnk_7f0 = (CCapturePokemon *) p0;
+            gEnvEffectManage.mIsFadeInRequested = 1;
+            gEnvEffectManage.mUnk_7f0 = (CCapturePokemon *) p0;
             break;
         }
         case 52: {
             s32 p0 = a0->mUnk_04_2;
-            data_020b6468.mUnk_7ee = 1;
-            data_020b6468.mUnk_7f0 = (CCapturePokemon *) p0;
+            gEnvEffectManage.mIsFadeOutRequested = 1;
+            gEnvEffectManage.mUnk_7f0 = (CCapturePokemon *) p0;
             break;
         }
         case 40:

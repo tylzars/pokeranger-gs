@@ -92,7 +92,7 @@ void CFieldNormalState::func_v0(CFieldContext *a1) {
     a1->mUnk_1f64 = 0xffefcfff;
     a1->mUnk_21bc = 2;
     gTouchInput.mDirect.Reset(8);
-    data_020b6468.mUnk_7ec = 1;
+    gEnvEffectManage.mEmitsParticles = TRUE;
 }
 
 void CFieldNormalState::Proc(CFieldContext *a1, s32 a2) {
@@ -108,7 +108,7 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
         mOwnPlayerControl.func_ov002_021048f4();
     }
     CFieldNormalStateBase::func_v4(a1);
-    data_020b6468.mUnk_7ec = 0;
+    gEnvEffectManage.mEmitsParticles = FALSE;
     v2 = a1->mUnk_12c;
     if (!v2) {
         return;

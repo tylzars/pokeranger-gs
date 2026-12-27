@@ -43,26 +43,26 @@ CEnvEvRecollection::CEnvEvRecollection() {}
 extern const struct Unk0209bdb8 data_0209c150[2];
 extern const struct Unk0209bdd8 data_0209c164[2];
 
-void CEnvEvRecollection::func_v7(void *a1) {
+void CEnvEvRecollection::Setup(void *a1) {
     struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
     s32 v1 __attribute__((aligned(4)));
 
     mUnk_e8 = b1->mUnk_24;
-    mUnk_7c = b1->mUnk_28;
+    mEffectId = b1->mUnk_28;
     mUnk_15c = b1->mUnk_2c;
     mUnk_160 = b1->mUnk_30;
     mUnk_164[0] = b1->mUnk_00;
     mUnk_16c[0] = b1->mUnk_04;
     mUnk_164[1] = b1->mUnk_38;
     mUnk_16c[1] = b1->mUnk_3c;
-    mUnk_a8.mUnk_20 = b1->mUnk_34;
-    mUnk_a8.mUnk_18 = b1->mUnk_20;
+    mMaterial.mColor = b1->mUnk_34;
+    mMaterial.mAlpha = b1->mUnk_20;
     CEnvEffectFilterBase::func_v28(b1);
-    mUnk_a8.mUnk_00 = mUnk_164[1];
-    mUnk_a8.mUnk_04 = mUnk_16c[1];
-    mUnk_a8.mUnk_08 = 3;
-    mUnk_a8.mUnk_0c = 3;
-    func_020292c4(&mUnk_a8);
+    mMaterial.mTexture = mUnk_164[1];
+    mMaterial.mTexturePalette = mUnk_16c[1];
+    mMaterial.mRepeatMode = 3;
+    mMaterial.mFlipMode = 3;
+    func_020292c4(&mMaterial);
     v1 = 0;
     mUnk_148 = v1;
     mUnk_15c = b1->mUnk_2c;
@@ -91,7 +91,7 @@ void CEnvEvRecollection::func_v27() {
         } else {
             mUnk_14c[i]++;
         }
-        mUnk_a8.mUnk_18 = 0x1f;
+        mMaterial.mAlpha = 0x1f;
         i++;
     }
     mUnk_148 += 0x10;
@@ -107,12 +107,12 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
     v1 = 0;
     while (v1 < 2) {
         G3_PushMtx();
-        MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-        mUnk_a8.mUnk_00 = mUnk_164[v1];
-        mUnk_a8.mUnk_04 = mUnk_16c[v1];
-        mUnk_a8.mUnk_14 = v1 + 0x32;
-        mUnk_a8.mUnk_18 = mUnk_174[v1].mUnk_04;
-        func_020292c4(&mUnk_a8);
+        MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
+        mMaterial.mTexture = mUnk_164[v1];
+        mMaterial.mTexturePalette = mUnk_16c[v1];
+        mMaterial.mPolygonId = v1 + 0x32;
+        mMaterial.mAlpha = mUnk_174[v1].mAlpha;
+        func_020292c4(&mMaterial);
         G3_MtxMode(3);
         G3_Identity();
         v3 = mUnk_160;
@@ -128,7 +128,7 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
         G3_Translate(dx, dy, 0);
         v6 = mUnk_18c[v1].mUnk_00.mUnk_10;
         G3_Scale(mUnk_18c[v1].mUnk_00.mUnk_0c, v6, 0x1000);
-        MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
+        MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
         G3_PopMtx(1);
         v1++;
     }
@@ -141,7 +141,7 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
     a1->OnDrawDone();
 }
 
-void CEnvEvRecollection::func_v20() {}
+void CEnvEvRecollection::Stop() {}
 
 s32 CEnvEvRecollection::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);

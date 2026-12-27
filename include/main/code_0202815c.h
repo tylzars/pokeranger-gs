@@ -5,13 +5,13 @@
 struct Unk020031ac;
 
 struct Unk020374e8B;
-class UnkStruct_020287f4;
-struct Unk02029a60;
-struct Unk02096e1c;
+class EnvEffectManage;
+struct EnvEffectModelFile;
+struct MassEmitterRow;
 class CSkyActor;
 
-struct Unk02096e1c {
-    /* 00 */ u16 mUnk_00;
+struct MassEmitterRow {
+    /* 00 */ u16 mEffectId;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 mUnk_06;
@@ -29,4 +29,4 @@ struct Unk02096e1c {
     /* 1a */ u16 mUnk_1a;
 };
 
-extern const struct Unk02096e1c data_02096e1c[20];
+extern const struct MassEmitterRow gMassEmitterRows[20];

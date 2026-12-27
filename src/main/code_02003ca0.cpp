@@ -184,7 +184,7 @@ s32 CBackupBase::TryReadByte() {
 }
 
 #pragma opt_common_subs off
-BOOL TryIdentifyBackup(struct Unk020b6208 *owner) {
+BOOL TryIdentifyBackup(struct BackupScript *owner) {
     s32 lockId;
     s32 result;
 

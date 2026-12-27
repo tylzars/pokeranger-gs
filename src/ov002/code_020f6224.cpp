@@ -632,18 +632,18 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     if (a2 == 0) {
         return;
     }
-    UnkStruct_02023088 sp4;
-    sp4.mUnk_02 = v6 + 0x190 + mUnk_7ba;
+    EnvEffectParams sp4;
+    sp4.mEffectId = v6 + 0x190 + mUnk_7ba;
     v10 = (GetPosition());
     v11 = v10->mUnk_00;
-    sp4.mUnk_34.mUnk_00 = v11;
+    sp4.mPosition.mUnk_00 = v11;
     v12 = v10->mUnk_04;
-    sp4.mUnk_34.mUnk_04 = v12;
-    sp4.mUnk_34.mUnk_00 = v11 + (mUnk_7b4 << 0xc);
-    sp4.mUnk_34.mUnk_04 = v12 + (mUnk_7b5 << 0xc);
-    sp4.mUnk_0a = mFacingAngle;
+    sp4.mPosition.mUnk_04 = v12;
+    sp4.mPosition.mUnk_00 = v11 + (mUnk_7b4 << 0xc);
+    sp4.mPosition.mUnk_04 = v12 + (mUnk_7b5 << 0xc);
+    sp4.mAngle = mFacingAngle;
     sp4.mUnk_24 = v1->func_v11(-1)->mUnk_7f8;
-    data_020b6468.func_020237f0(&sp4);
+    gEnvEffectManage.SpawnEffect(&sp4);
 }
 
 void CFieldActor::RestoreState(struct Unk02010a20T *param_1) {

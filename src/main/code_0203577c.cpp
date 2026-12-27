@@ -35,20 +35,20 @@ CEnvEffectVolcano::CEnvEffectVolcano() {
     mUnk_3d0 = 0;
     mUnk_3d4 = 0;
     mUnk_170 = 0;
-    mUnk_e8 = 1;
+    mIsFadedIn = 1;
 }
 
 void CEnvEffectVolcano::func_v30(s32 a1) {
-    mUnk_7c = a1;
-    func_v6();
+    mEffectId = a1;
+    Reset();
 }
 
-void CEnvEffectVolcano::func_v6() {
+void CEnvEffectVolcano::Reset() {
     s32 v1;
 
-    CEnvEffectBase::func_v6();
+    CEnvEffectBase::Reset();
     v1 = 0;
-    mUnk_78 = v1;
+    mInstanceIndex = v1;
     mUnk_100 = v1;
     do {
         mUnk_104[v1] = 0;
@@ -57,28 +57,28 @@ void CEnvEffectVolcano::func_v6() {
     } while (v1 < 4);
     mUnk_174 = 0x20;
     mUnk_3c8.mUnk_04 = 0x20;
-    mUnk_58 = mUnk_174;
+    mDepthCount = mUnk_174;
     mUnk_3d0 = (u8 *) AllocMemory(mUnk_174 * 0xc, 4);
     mUnk_3d4 = (struct Unk02035dcc_2 *) AllocMemory(mUnk_174 * 0x3c, 4);
 }
 
-void CEnvEffectVolcano::func_v7(void *a1) {
+void CEnvEffectVolcano::Setup(void *a1) {
     struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
     s32 v1 __attribute__((aligned(4)));
 
     mUnk_100 = p1->mUnk_28;
     if (p1->mUnk_4e == 5) {
-        mUnk_58 = 0x10;
+        mDepthCount = 0x10;
         mUnk_174 = 0x10;
     }
     for (v1 = 0; v1 < 4; v1++) {
         mUnk_104[v1] = p1->mUnk_2c[v1];
         mUnk_114[v1] = p1->mUnk_3c[v1];
     }
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
-    mUnk_74 = mUnk_f8->mUnk_06;
+    mTimer = mUnk_f8->mUnk_06;
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     func_v27(1);
@@ -91,11 +91,11 @@ void CEnvEffectVolcano::func_v7(void *a1) {
     mUnk_f0 = 0;
     mUnk_f4 = 0;
     func_02033214();
-    CEnvEffectBase::func_v18(0, -1);
+    CEnvEffectBase::SetVisible(0, -1);
 }
 
-void CEnvEffectVolcano::func_v9() {
-    CEnvEffectBase::func_v9();
+void CEnvEffectVolcano::Release() {
+    CEnvEffectBase::Release();
     if (mUnk_198 != 0) {
         delete mUnk_198;
         mUnk_198 = 0;
@@ -115,7 +115,7 @@ void CEnvEffectVolcano::func_v9() {
     mUnk_70 = 0;
 }
 
-void CEnvEffectVolcano::func_v8(u32 a1) {
+void CEnvEffectVolcano::Update(u32 a1) {
     s32 v1;
 
     v1 = 0;
@@ -166,12 +166,12 @@ void CEnvEffectVolcano::func_v29() {
                 v->mUnk_04--;
             } else {
                 v->mUnk_30.func_02030e3c(0);
-                v->mUnk_00 = v->mUnk_30.mUnk_04;
+                v->mUnk_00 = v->mUnk_30.mAlpha;
             }
         }
         v->mUnk_20.func_02031148();
     }
-    mUnk_9e = func_020331c4();
+    mAlpha = func_020331c4();
     mUnk_184++;
     mUnk_f4++;
 }
@@ -187,7 +187,7 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
     IDrawableListener *v8;
 
     v1 = a1;
-    if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
+    if (mQuadListSizes[0] != 0 && mVisible == 1) {
         v2 = 0;
         G3_MtxMode(3);
         reg_G3_MTX_IDENTITY = v2;
@@ -197,22 +197,22 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
             G3_PushMtx();
             v4 = v3->mUnk_00;
             if (v4 != 0) {
-                v5 = mUnk_9e;
+                v5 = mAlpha;
                 if (v4 > v5) {
-                    mUnk_a8.mUnk_18 = v5;
+                    mMaterial.mAlpha = v5;
                 } else {
-                    mUnk_a8.mUnk_18 = v4;
+                    mMaterial.mAlpha = v4;
                 }
-                func_020292c4(&mUnk_a8);
-                MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-                mUnk_cc.mUnk_0a = v3->mUnk_20.mUnk_08;
-                mUnk_cc.mUnk_08 = v3->mUnk_20.mUnk_0a;
-                func_02029424(&mUnk_cc, 0);
+                func_020292c4(&mMaterial);
+                MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
+                mQuad.mTexS = v3->mUnk_20.mUnk_08;
+                mQuad.mTexT = v3->mUnk_20.mUnk_0a;
+                func_02029424(&mQuad, 0);
                 v6 = v3->mUnk_0c;
                 G3_Translate(v3->mUnk_08, v6, 0);
                 v7 = mUnk_124.mUnk_00.mUnk_10;
                 G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v7, 0x1000);
-                MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
+                MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             }
             G3_PopMtx(1);
             v3++;
@@ -229,11 +229,11 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
     v8->OnDrawDone();
 }
 
-void CEnvEffectVolcano::func_v19() {}
+void CEnvEffectVolcano::Start() {}
 
-void CEnvEffectVolcano::func_v20() {
+void CEnvEffectVolcano::Stop() {
     mUnk_3c8.mUnk_00 = 0;
-    mUnk_74 = 0;
+    mTimer = 0;
 }
 
 void CEnvEffectVolcano::func_v27(s32 a1) {
@@ -274,7 +274,7 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
             for (s32 i = 0; i < n; i++) {
                 v1->mUnk_20.func_02031148();
             }
-            if (func_v4() != 0x15) {
+            if (GetEffectId() != 0x15) {
                 v13 = 0;
             } else {
                 v13 = -MUL_FIXED12_ROUNDED_S64((v9 + 1) << 0xc, 0x800);
@@ -303,7 +303,7 @@ void CEnvEffectVolcano::func_02035dcc(struct Unk02035dcc_2 *a1, s32 a2) {
         a1->mUnk_04 = 0x258;
     } else {
         a1->mUnk_00 = 0x1f;
-        if (func_v4() == 0x17) {
+        if (GetEffectId() == 0x17) {
             a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x18) + 0xc;
         } else {
             a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x14) + 2;
@@ -313,8 +313,8 @@ void CEnvEffectVolcano::func_02035dcc(struct Unk02035dcc_2 *a1, s32 a2) {
     if (mUnk_3c8.mUnk_00 != 0) {
         return;
     }
-    a1->mUnk_30.mUnk_06 = 0;
-    a1->mUnk_30.mUnk_08 = 0;
+    a1->mUnk_30.mGoalLevel = 0;
+    a1->mUnk_30.mLevel = 0;
     a1->mUnk_00 = 0;
 }
 
@@ -328,12 +328,12 @@ s32 CEnvEffectVolcano::func_v2(s32 a1, struct Unk020031ac *a2) {
     mUnk_194 = v1.mUnk_04 - 0x60;
     v1.mUnk_00 -= 0x80;
     v1.mUnk_04 -= 0x60;
-    G3_Translate(v1.mUnk_00, v1.mUnk_04, a1 + mUnk_58);
+    G3_Translate(v1.mUnk_00, v1.mUnk_04, a1 + mDepthCount);
     if (mUnk_170 == 0) {
         if (mUnk_f4 > 2) {
-            CEnvEffectBase::func_v18(mUnk_e8, -1);
+            CEnvEffectBase::SetVisible(mIsFadedIn, -1);
             s32 v4 = 0;
-            if (func_v4() == 0x17) {
+            if (GetEffectId() == 0x17) {
                 v4 = 1;
             }
             func_v27(v4);
@@ -341,16 +341,16 @@ s32 CEnvEffectVolcano::func_v2(s32 a1, struct Unk020031ac *a2) {
             mUnk_f4++;
         }
     }
-    return mUnk_58;
+    return mDepthCount;
 }
 
 void CEnvEffectVolcano::func_v28() {}
 
-void CEnvEffectVolcano::func_v24(s32 a1) {
+void CEnvEffectVolcano::FadeOut(s32 a1) {
     func_020330b8(0, a1);
 }
 
-void CEnvEffectVolcano::func_v23(s32 a1) {
+void CEnvEffectVolcano::FadeIn(s32 a1) {
     func_020330b8(1, a1);
 }
 

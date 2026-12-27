@@ -220,8 +220,8 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             func_ov002_020dc53c();
             func_ov002_020dd0b8(a1);
-            data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-            data_020b6468.mUnk_4e8.mUnk_298.RemoveAllActors();
+            gEnvEffectManage.mCache.mUsedActorCount = 0;
+            gEnvEffectManage.mCache.mActorManage.RemoveAllActors();
             mUnk_7b0.func_ov002_020d3f64();
             CFieldUpper *v6 = a1->mUnk_1f48;
             switch (v6->mUnk_04) {
@@ -316,8 +316,8 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     mUnk_2bc = 0;
     mUnk_7ac = 0;
     mUnk_7b0.func_ov002_020d3f64();
-    data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-    data_020b6468.mUnk_4e8.mUnk_298.RemoveAllActors();
+    gEnvEffectManage.mCache.mUsedActorCount = 0;
+    gEnvEffectManage.mCache.mActorManage.RemoveAllActors();
     data_020bd2c4.func_02056808();
     mUnk_2e4.Unload();
 }
@@ -406,7 +406,7 @@ static inline BOOL func_ov002_020dc6d4_inline(CFieldPokemon *a) {
 }
 
 static inline BOOL func_ov002_020dc6d4_inline2(s32 a) {
-    return data_020b6468.mUnk_4e8.func_02029d1c(a) == 1 && data_020b6468.mUnk_4e8.func_02029f84(a + 1) == 1;
+    return gEnvEffectManage.mCache.func_02029d1c(a) == 1 && gEnvEffectManage.mCache.func_02029f84(a + 1) == 1;
 }
 
 s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
@@ -445,8 +445,8 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
-                    data_020b6468.mUnk_4e8.func_02029c04(v5);
-                    data_020b6468.mUnk_4e8.func_02029e9c(v5 + 1);
+                    gEnvEffectManage.mCache.func_02029c04(v5);
+                    gEnvEffectManage.mCache.func_02029e9c(v5 + 1);
                     break;
                 }
             }
@@ -569,8 +569,8 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
-                    data_020b6468.mUnk_4e8.func_02029c04(v5);
-                    data_020b6468.mUnk_4e8.func_02029e9c(v5 + 1);
+                    gEnvEffectManage.mCache.func_02029c04(v5);
+                    gEnvEffectManage.mCache.func_02029e9c(v5 + 1);
                     break;
                 }
             }
@@ -924,9 +924,9 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
                 gScreenFaders.StartFadeOut(0, 0x10, 1);
                 mUnk_68 = 1;
             } else {
-                data_020b6468.func_02023648(0x102);
-                data_020b6468.mUnk_7ee = 1;
-                *(s32 *) &data_020b6468.mUnk_7f0 = 0x10;
+                gEnvEffectManage.AddEffect(0x102);
+                gEnvEffectManage.mIsFadeOutRequested = TRUE;
+                *(s32 *) &gEnvEffectManage.mUnk_7f0 = 0x10;
                 mUnk_2cc = 0x901;
                 func_ov002_020dd648_inline(mUnk_78[0], mUnk_2cc);
                 func_ov002_020dd648_inline(mUnk_29c[0], mUnk_2cc);
@@ -941,9 +941,9 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
             if (v == 0) {
                 gScreenFaders.StartFadeOut(0, 0x10, 1);
             } else {
-                data_020b6468.func_02023648(0x102);
-                data_020b6468.mUnk_7ee = 1;
-                *(s32 *) &data_020b6468.mUnk_7f0 = 0x10;
+                gEnvEffectManage.AddEffect(0x102);
+                gEnvEffectManage.mIsFadeOutRequested = TRUE;
+                *(s32 *) &gEnvEffectManage.mUnk_7f0 = 0x10;
                 mUnk_2cc = 0x901;
                 for (i = 0; i < mUnk_74; i++) {
                     if (mUnk_78[i]) {
@@ -968,18 +968,18 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
                 gScreenFaders.StartFadeIn(0, 0x10, 1);
                 mUnk_58 = 1;
             } else {
-                data_020b6468.func_020266dc(0x102, -1);
-                data_020b6468.mUnk_7ef = 1;
-                *(s32 *) &data_020b6468.mUnk_7f0 = 0x20;
+                gEnvEffectManage.StopEffect(0x102, -1);
+                gEnvEffectManage.mIsFadeInRequested = TRUE;
+                *(s32 *) &gEnvEffectManage.mUnk_7f0 = 0x20;
             }
         } else {
             mUnk_58 = 1;
             if (v == 0) {
                 gScreenFaders.StartFadeIn(0, 0x10, 1);
             } else {
-                data_020b6468.func_020266dc(0x102, -1);
-                data_020b6468.mUnk_7ef = 1;
-                *(s32 *) &data_020b6468.mUnk_7f0 = 0x20;
+                gEnvEffectManage.StopEffect(0x102, -1);
+                gEnvEffectManage.mIsFadeInRequested = TRUE;
+                *(s32 *) &gEnvEffectManage.mUnk_7f0 = 0x20;
             }
         }
         mUnk_2dc = 0;
@@ -1446,12 +1446,12 @@ void CFieldTargetClearState::func_ov002_020de528() {
     s32 v4;
     s32 v2;
     CActor *v6;
-    UnkStruct_020287f4 *v1 = &data_020b6468;
+    EnvEffectManage *v1 = &gEnvEffectManage;
 
-    v3 = (ActorData *) v1->func_02024c78(0x10d);
+    v3 = (ActorData *) v1->GetEffectActorData(0x10d);
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = v1->mUnk_4e8.func_0202a30c();
+        v6 = v1->mCache.func_0202a30c();
         v6->SetData(v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
@@ -1521,8 +1521,8 @@ void CFieldTargetClearState::func_ov002_020de71c() {
     for (v5 = 0; v5 < 0xa; v5++) {
         if (v4 == data_ov002_0211fa60[v5].mUnk_00) {
             v6 = data_ov002_0211fa60[v5].mUnk_02;
-            data_020b6468.mUnk_4e8.func_0202a130(v6);
-            data_020b6468.mUnk_4e8.func_0202a160(v6 + 1);
+            gEnvEffectManage.mCache.func_0202a130(v6);
+            gEnvEffectManage.mCache.func_0202a160(v6 + 1);
         }
     }
 }
@@ -1973,24 +1973,24 @@ s32 CFieldTargetClearState::func_ov002_020df0e4(Unkov002_020dbab8A *a1) {
 }
 
 void CFieldTargetClearState::func_ov002_020df30c(s32 a1, struct Unk020031ac a2, s32 a3) {
-    UnkStruct_02023088 sp0;
+    EnvEffectParams sp0;
 
-    sp0.mUnk_02 = a1;
-    sp0.mUnk_34 = *(struct Unk02023f64 *) &a2;
-    sp0.mUnk_2c = 0;
-    sp0.mUnk_30 = (a2.mUnk_04 >> 0xc) + 0x80 + mUnk_2cc;
-    sp0.mUnk_0e = a3;
+    sp0.mEffectId = a1;
+    sp0.mPosition = *(struct Unk02023f64 *) &a2;
+    sp0.mSortsByY = 0;
+    sp0.mDrawOrder = (a2.mUnk_04 >> 0xc) + 0x80 + mUnk_2cc;
+    sp0.mStartDelay = a3;
     switch (a1) {
         case 0xb8:
         case 0xb9:
             if ((func_ov002_020df3ac() & 2) == 0) {
-                sp0.mUnk_02 = 0xe6;
+                sp0.mEffectId = 0xe6;
             } else {
-                sp0.mUnk_02 = 0xe4;
+                sp0.mEffectId = 0xe4;
             }
             break;
     }
-    data_020b6468.func_020237f0(&sp0);
+    gEnvEffectManage.SpawnEffect(&sp0);
 }
 
 s32 CFieldTargetClearState::func_ov002_020df3ac() {

@@ -48,17 +48,17 @@ typedef s32 (*FN)(...);
 
 CEnvEffectMorpthPrimTri::CEnvEffectMorpthPrimTri() {
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
 }
 
 static inline s16 func_0203c828_inline(s32 a0) {
     return ((a0 * 2 + 3) & ~3) + a0 * 0x20 + 0x20;
 }
 
-void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
+void CEnvEffectMorpthPrimTri::Setup(void *arg) {
     struct Unk02033348B *a1 = (struct Unk02033348B *) arg;
-    CEnvEffectPrimTri::func_v7(a1);
+    CEnvEffectPrimTri::Setup(a1);
     mUnk_154.mUnk_2c = a1->mUnk_60;
     mUnk_154.mUnk_2e = a1->mUnk_62;
     mUnk_154.mUnk_60 = a1->mUnk_54 * 2;
@@ -76,12 +76,12 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
     s16 i = func_0203c828_inline(c);
     s32 e = mUnk_ec;
     s32 f = mUnk_f0;
-    s32 g = func_02033c38(mUnk_a0->mWidthCode);
-    s32 h = func_02033c38(mUnk_a0->mHeightCode);
-    mUnk_28[1] = AllocMemory(i, 4);
+    s32 g = func_02033c38(mTexture->mWidthCode);
+    s32 h = func_02033c38(mTexture->mHeightCode);
+    mQuadLists[1] = AllocMemory(i, 4);
     struct Unk0203d030B *d = a1->mUnk_48->mUnk_10;
     struct CommandListWriter b __attribute__((aligned(4)));
-    InitCommandList(&b, mUnk_28[1], i);
+    InitCommandList(&b, mQuadLists[1], i);
     AddCommandListBegin(&b, 0);
     for (s32 j = 0; j < c; j++) {
         AddCommandListTexCoord(&b, d->mUnk_0c[0].mUnk_00 << g, d->mUnk_0c[0].mUnk_02 << h);
@@ -93,7 +93,7 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
         d++;
     }
     AddCommandListEnd(&b);
-    mUnk_3c[1] = FinishCommandList(&b);
+    mQuadListSizes[1] = FinishCommandList(&b);
     mUnk_154.mUnk_58 = 0;
     mUnk_154.mUnk_5c = 0;
     mUnk_154.mUnk_4c = 0;
@@ -112,8 +112,8 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
     mUnk_154.mUnk_00 = p;
     mUnk_154.mUnk_18 = mUnk_ec;
     mUnk_154.mUnk_1c = mUnk_f0;
-    mUnk_154.mUnk_10 = func_02033c38(mUnk_a0->mWidthCode);
-    mUnk_154.mUnk_14 = func_02033c38(mUnk_a0->mHeightCode);
+    mUnk_154.mUnk_10 = func_02033c38(mTexture->mWidthCode);
+    mUnk_154.mUnk_14 = func_02033c38(mTexture->mHeightCode);
     mUnk_154.mUnk_58 = AllocMemory(p, 4);
     mUnk_154.mUnk_44 = a1->mUnk_48;
     s32 k = mUnk_154.mUnk_04 * sizeof(struct Unk0203d030B);
@@ -134,15 +134,15 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
         }
     }
     mUnk_e8 = 8;
-    mUnk_9e = mUnk_a8.mUnk_18;
-    func_02030d34(data_0209c344, &mUnk_148, mUnk_9e);
+    mAlpha = mMaterial.mAlpha;
+    func_02030d34(data_0209c344, &mUnk_148, mAlpha);
     if (mUnk_1ec == 0) {
         mUnk_154.mUnk_28 = 10;
-        mUnk_148.mUnk_01 = 0;
+        mUnk_148.mMode = 0;
     }
 }
 
-void CEnvEffectMorpthPrimTri::func_v9() {
+void CEnvEffectMorpthPrimTri::Release() {
     if (mUnk_154.mUnk_58 != 0) {
         delete mUnk_154.mUnk_58;
         mUnk_154.mUnk_58 = 0;
@@ -163,17 +163,17 @@ void CEnvEffectMorpthPrimTri::func_v9() {
         delete mUnk_154.mUnk_50;
         mUnk_154.mUnk_50 = 0;
     }
-    CEnvEffectPrimTri::func_v9();
+    CEnvEffectPrimTri::Release();
 }
 
-void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
+void CEnvEffectMorpthPrimTri::Update(u32 a1) {
     u16 v1;
     s32 v2;
     s32 *v3;
     s32 v5;
     s32 v6;
 
-    CEnvEffectPrimTri::func_v8(a1);
+    CEnvEffectPrimTri::Update(a1);
     if (mUnk_1e8 == 1) {
         v1 = mUnk_154.mUnk_2a;
         v2 = mUnk_154.mUnk_64 - 1;
@@ -199,7 +199,7 @@ void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
     mUnk_1e4 = (u16) (mUnk_1e4 + 1);
 }
 
-void CEnvEffectMorpthPrimTri::func_v19() {}
+void CEnvEffectMorpthPrimTri::Start() {}
 
 typedef s32 (*FN)(...);
 
@@ -212,17 +212,17 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     s32 t0;
     s32 t1;
 
-    if (mUnk_10 != 1) {
+    if (mVisible != 1) {
         return;
     }
-    if (mUnk_a8.mUnk_18 <= 0) {
+    if (mMaterial.mAlpha <= 0) {
         return;
     }
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
-    v1 = mUnk_a8.mUnk_14;
-    mUnk_a8.mUnk_14 = v1;
-    func_020292c4(&mUnk_a8);
-    MI_SendGXCommand(3, mUnk_1c, mUnk_24);
+    v1 = mMaterial.mPolygonId;
+    mMaterial.mPolygonId = v1;
+    func_020292c4(&mMaterial);
+    MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
     G3_MtxMode(3);
     G3_Identity();
     v2 = mUnk_f8;
@@ -235,11 +235,11 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     t0 = v4 / 2;
     t1 = v5 / 2;
     G3_Translate(t0, t1, 0);
-    MI_SendGXCommand(3, mUnk_154.mUnk_58, mUnk_3c[0]);
+    MI_SendGXCommand(3, mUnk_154.mUnk_58, mQuadListSizes[0]);
     if (a1) {
         a1->OnDrawDone();
     }
-    mUnk_a8.mUnk_14 = v1;
+    mMaterial.mPolygonId = v1;
     reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfef;
 }
 
@@ -300,9 +300,9 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
     mUnk_154.mUnk_08 = FinishCommandList(&sp0);
 }
 
-static inline void func_0203d128_inline(struct Unk02030ad0B *a, s16 b) {
-    a->mUnk_08 = b;
-    a->mUnk_04 = MUL_FIXED12_ROUNDED(b, 0x1f000) >> 0xc;
+static inline void func_0203d128_inline(struct AlphaRamp *a, s16 b) {
+    a->mLevel = b;
+    a->mAlpha = MUL_FIXED12_ROUNDED(b, 0x1f000) >> 0xc;
 }
 
 struct Unk0203d128K {
@@ -317,7 +317,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
     switch (v1->mUnk_28) {
         case 0xa:
             if (v1->mUnk_2a >= v1->mUnk_2e) {
-                mUnk_148.mUnk_04 = MUL_FIXED12_ROUNDED(data_0209c344[1].mUnk_04, 0x1f000) >> 0xc;
+                mUnk_148.mAlpha = MUL_FIXED12_ROUNDED(data_0209c344[1].mUnk_04, 0x1f000) >> 0xc;
                 v1->mUnk_28 = 0xb;
             }
             break;
@@ -335,7 +335,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
             break;
         case 1:
             if (v1->mUnk_2a >= v1->mUnk_2e) {
-                func_02030d34(&data_0209c344[1], &mUnk_148, mUnk_9e);
+                func_02030d34(&data_0209c344[1], &mUnk_148, mAlpha);
                 func_0203d128_inline(&mUnk_148, data_0209c344[1].mUnk_04);
                 v1->mUnk_28 = 2;
             } else {
@@ -344,12 +344,12 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
             break;
         case 2:
             if (v1->mUnk_2a >= mUnk_154.mUnk_2c) {
-                func_02030d34(data_0209c344, &mUnk_148, mUnk_9e);
+                func_02030d34(data_0209c344, &mUnk_148, mAlpha);
                 func_0203d128_inline(&mUnk_148, data_0209c344[0].mUnk_04);
                 v1->mUnk_34 = 0;
                 v1->mUnk_2a = 0;
                 v1->mUnk_28 = 0;
-                CEnvEffectBase::func_v18(1, -1);
+                CEnvEffectBase::SetVisible(1, -1);
             } else {
                 mUnk_148.func_02030e3c(0);
             }
@@ -358,21 +358,21 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
     v2 = 1;
     if (v1->mUnk_2a > mUnk_154.mUnk_60 - 1) {
         v1->mUnk_34 = v1->mUnk_70[mUnk_154.mUnk_60 - 1];
-        if (mUnk_148.mUnk_04 <= 1) {
-            CEnvEffectBase::func_v18(0, -1);
+        if (mUnk_148.mAlpha <= 1) {
+            CEnvEffectBase::SetVisible(0, -1);
         }
     } else {
         v1->mUnk_34 = v1->mUnk_70[v1->mUnk_2a];
     }
     v1->mUnk_30 = 0x1000 - v1->mUnk_34;
     v1->mUnk_2a += 2;
-    if (mUnk_9e < mUnk_148.mUnk_04) {
-        mUnk_a8.mUnk_18 = mUnk_9e;
+    if (mAlpha < mUnk_148.mAlpha) {
+        mMaterial.mAlpha = mAlpha;
     } else {
-        mUnk_a8.mUnk_18 = mUnk_148.mUnk_04;
+        mMaterial.mAlpha = mUnk_148.mAlpha;
     }
-    func_020292c4(&mUnk_a8);
-    if (mUnk_148.mUnk_04 <= 1) {
+    func_020292c4(&mMaterial);
+    if (mUnk_148.mAlpha <= 1) {
         v2 = 0;
     }
     mUnk_1f0 = v2;

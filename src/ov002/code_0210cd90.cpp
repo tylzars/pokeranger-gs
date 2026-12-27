@@ -709,7 +709,7 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
 void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     Unk0203f4a8 *a = a1;
 
-    data_020b6468.func_02022d24(a1);
+    gEnvEffectManage.LoadMapEffects(a1);
     mUnk_1f30 = a->mUnk_54;
     mUnk_1f34 = a->mUnk_50;
     func_ov002_020d6408(a, 0x1fffe0, 1);

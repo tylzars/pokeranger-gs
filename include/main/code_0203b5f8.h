@@ -15,10 +15,10 @@ public:
     virtual ~CEnvEffectRoar();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();

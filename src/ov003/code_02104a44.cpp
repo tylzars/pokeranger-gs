@@ -478,17 +478,17 @@ s32 func_ov003_021054a8(void) {
 }
 
 s32 func_ov003_021054c0(s32 *a0) {
-    data_020b6468.SetupEffectTexture(*a0, 0);
+    gEnvEffectManage.SetupEffectTexture(*a0, 0);
     return 0;
 }
 
 s32 func_ov003_021054e0(UnkS32x7 *a0) {
-    data_020b6468.func_02028b70(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 0, -1);
+    gEnvEffectManage.AddEffectAt(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 0, -1);
     return 0;
 }
 
 s32 func_ov003_02105514(s32 *a0) {
-    data_020b6468.func_020266dc(*a0, -1);
+    gEnvEffectManage.StopEffect(*a0, -1);
     return 0;
 }
 
@@ -501,14 +501,14 @@ s32 func_ov003_0210553c(UnkS32x4 *a0) {
     s32 v2;
     s32 v3;
     CSkyEnemyObject *v4;
-    UnkStruct_020287f4 *pD = &data_020b6468;
+    EnvEffectManage *pD = &gEnvEffectManage;
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
     v3 = a0->mUnk_0c;
     v4 = func_ov003_0210227c(a0->mUnk_00);
     if (v4) {
-        pD->func_02028b70(v1, v2, v3, v4, -1);
+        pD->AddEffectAt(v1, v2, v3, v4, -1);
     }
     return 0;
 }
@@ -533,17 +533,17 @@ s32 func_ov003_02105588(UnkS32x3 *a0) {
     if (v3 != 0) {
         sp0.mUnk_04 = (((s64) v3 * 0x1000) / 0x64000);
     }
-    data_020b6468.func_02025ef8(v1, &sp0, 0);
+    gEnvEffectManage.SetEffectScale(v1, &sp0, 0);
     return 0;
 }
 
 s32 func_ov003_0210561c(UnkS32x7 *a0) {
-    data_020b6468.func_02026044(a0->mUnk_00, (u16) a0->mUnk_04, 0);
+    gEnvEffectManage.SetEffectAngle(a0->mUnk_00, (u16) a0->mUnk_04, 0);
     return 0;
 }
 
 s32 func_ov003_02105644(UnkS32x7 *a0) {
-    data_020b6468.func_020260d0(a0->mUnk_00, (u16) a0->mUnk_04, 0);
+    gEnvEffectManage.SetEffectDrawOrder(a0->mUnk_00, (u16) a0->mUnk_04, 0);
     return 0;
 }
 

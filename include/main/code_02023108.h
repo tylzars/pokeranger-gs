@@ -4,8 +4,8 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-class UnkStruct_02023088;
-class UnkStruct_020287f4;
+class EnvEffectParams;
+class EnvEffectManage;
 struct Unk0202ef24V;
 struct Unk020268d4;
 
@@ -24,7 +24,7 @@ struct Unk0202f5f4 {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk02030ad0;
+struct EnvEffectParamRecord;
 
 class CEnvEffectEmitterBase {
 public:
@@ -33,7 +33,7 @@ public:
     virtual s32 func_v2();
     virtual s32 func_v3();
     virtual void func_v4(struct Unk0202ef24V *a1);
-    virtual void func_v5(class UnkStruct_02023088 *a1, struct Unk020268d4 *a2);
+    virtual void func_v5(class EnvEffectParams *a1, struct Unk020268d4 *a2);
     virtual void func_v6();
     virtual void func_v7(s32 a1);
     virtual void func_v8();
@@ -71,7 +71,7 @@ public:
     /* 7c */ s32 mUnk_7c;
     /* 80 */ u8 pad_80[0x4];
     /* 84 */ s32 mUnk_84;
-    /* 88 */ struct Unk02030ad0 *mUnk_88[4];
+    /* 88 */ struct EnvEffectParamRecord *mUnk_88[4];
     /* 98 */ struct Unk020305c4 *mUnk_98[4];
     /* a8 */ struct Unk0202f5f4 *mUnk_a8[4];
     /* b8 */ s32 mUnk_b8;
@@ -95,4 +95,4 @@ struct Unk0209704c {
     /* 06 */ u16 mUnk_06;
 };
 
-extern const struct Unk0209704c data_0209704c[130];
+extern const struct Unk0209704c gParamPrimPresets[130];

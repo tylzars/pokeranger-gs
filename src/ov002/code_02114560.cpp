@@ -365,7 +365,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     UnkStruct_021100d8 *v8;
     CCommuFieldUpper *v9;
 
-    data_020b6468.func_02022d24(a1);
+    gEnvEffectManage.LoadMapEffects(a1);
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d6408(a1, 0, 1);

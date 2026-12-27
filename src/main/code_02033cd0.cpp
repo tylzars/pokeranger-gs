@@ -35,7 +35,7 @@
 typedef s32 (*FN)(...);
 
 CEnvEffectFilterBase::CEnvEffectFilterBase() {
-    CEnvEffectBase::func_v6();
+    CEnvEffectBase::Reset();
     func_02034048();
 }
 
@@ -43,13 +43,13 @@ void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
     CEnvEffectFilterBase *a0 = this;
     s32 v1;
 
-    MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
+    MI_SendGXCommand(3, a0->mMaterialList, a0->mMaterialListSize);
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    v1 = a0->mUnk_8c;
-    G3_Translate(a0->mUnk_88, v1, 0);
-    MI_SendGXCommand(3, a0->mUnk_28[0], a0->mUnk_3c[0]);
+    v1 = a0->mY;
+    G3_Translate(a0->mX, v1, 0);
+    MI_SendGXCommand(3, a0->mQuadLists[0], a0->mQuadListSizes[0]);
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
@@ -59,7 +59,7 @@ void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
     a1->OnDrawDone();
 }
 
-void CEnvEffectFilterBase::func_v8(u32 a1) {
+void CEnvEffectFilterBase::Update(u32 a1) {
     CEnvEffectFilterBase *a0 = this;
     s32 b1 = a1;
     s32 v1;
@@ -70,7 +70,7 @@ void CEnvEffectFilterBase::func_v8(u32 a1) {
             break;
         }
         a0->func_v27();
-        a0->mUnk_9e = a0->func_02033ff8();
+        a0->mAlpha = a0->func_02033ff8();
         v1++;
     }
 }
@@ -83,26 +83,26 @@ void CEnvEffectFilterBase::func_v28(struct Unk02033dd8B *a1) {
     v1 = a1->mUnk_14;
     func_02029678(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10, v1, 0);
     func_02029624(a1->mUnk_00, a1->mUnk_04);
-    mUnk_a8.mUnk_00 = (mUnk_a0);
-    mUnk_a8.mUnk_04 = (mUnk_a4);
-    mUnk_a8.mUnk_14 = 0x3f;
-    mUnk_a8.mUnk_08 = 0;
-    mUnk_a8.mUnk_0c = 0;
-    mUnk_a8.mUnk_10 = 0;
-    mUnk_a8.mUnk_18 = mUnk_a8.mUnk_18;
-    mUnk_a8.mUnk_1c = 0;
-    func_02029298(&mUnk_a8);
+    mMaterial.mTexture = (mTexture);
+    mMaterial.mTexturePalette = (mTexturePalette);
+    mMaterial.mPolygonId = 0x3f;
+    mMaterial.mRepeatMode = 0;
+    mMaterial.mFlipMode = 0;
+    mMaterial.mPaletteIndex = 0;
+    mMaterial.mAlpha = mMaterial.mAlpha;
+    mMaterial.mPolygonFlags = 0;
+    func_02029298(&mMaterial);
     mUnk_cc.mUnk_00 = 0;
     mUnk_cc.mUnk_02 = 2;
-    mUnk_cc.mUnk_04 = 0x70;
-    mUnk_cc.mUnk_0a = 0;
-    mUnk_cc.mUnk_08 = 0;
+    mUnk_cc.mBufferSize = 0x70;
+    mUnk_cc.mTexS = 0;
+    mUnk_cc.mTexT = 0;
     mUnk_cc.mUnk_14 = 0;
     mUnk_cc.mUnk_18 = 0;
-    mUnk_cc.mUnk_0c = mUnk_90;
-    mUnk_cc.mUnk_0e = mUnk_90;
-    mUnk_cc.mUnk_10 = mUnk_80;
-    mUnk_cc.mUnk_12 = mUnk_84;
+    mUnk_cc.mWidth = mWidth;
+    mUnk_cc.mHeight = mWidth;
+    mUnk_cc.mUnk_10 = mTextureWidth;
+    mUnk_cc.mUnk_12 = mTextureHeight;
     func_020293ec(&mUnk_cc, 0);
 }
 
@@ -116,17 +116,17 @@ void CEnvEffectFilterBase::func_02033eb0(s32 a1, s32 a2) {
 
     if (a2 > 1) {
         v1 = a2 << 0xc;
-        mUnk_9e = mUnk_9c;
+        mAlpha = mMaxAlpha;
         sp0.mUnk_06 = (0x1000000 / (s64) v1);
         if (a1 == 1) {
             sp0.mUnk_00 = 1;
             v2 = 0;
-            v3 = mUnk_9c << 0xc;
+            v3 = mMaxAlpha << 0xc;
             v4 = (((s64) v3 << 0xc) / (v2 << 32 | 0x1f000));
         } else {
             sp0.mUnk_00 = 2;
             sp0.mUnk_06 = -sp0.mUnk_06;
-            v6 = mUnk_9c << 0xc;
+            v6 = mMaxAlpha << 0xc;
             v2 = (((s64) v6 << 0xc) / 0x1f000);
             v4 = 0;
         }
@@ -136,33 +136,33 @@ void CEnvEffectFilterBase::func_02033eb0(s32 a1, s32 a2) {
         return;
     }
     if (a1 == 1) {
-        mUnk_9e = mUnk_9c;
-        CEnvEffectBase::func_v18(1, -1);
+        mAlpha = mMaxAlpha;
+        CEnvEffectBase::SetVisible(1, -1);
         return;
     }
-    mUnk_9e = 1;
-    CEnvEffectBase::func_v18(0, -1);
+    mAlpha = 1;
+    CEnvEffectBase::SetVisible(0, -1);
 }
 
-void CEnvEffectFilterBase::func_v23(s32 a1) {
-    mUnk_9e = mUnk_9c;
-    CEnvEffectBase::func_v18(1, -1);
+void CEnvEffectFilterBase::FadeIn(s32 a1) {
+    mAlpha = mMaxAlpha;
+    CEnvEffectBase::SetVisible(1, -1);
 }
 
-void CEnvEffectFilterBase::func_v24(s32 a1) {
-    mUnk_9e = 1;
-    CEnvEffectBase::func_v18(0, -1);
+void CEnvEffectFilterBase::FadeOut(s32 a1) {
+    mAlpha = 1;
+    CEnvEffectBase::SetVisible(0, -1);
 }
 
 s32 CEnvEffectFilterBase::func_02033ff8() {
     u32 v1;
 
     mUnk_13c.func_02030e3c(0);
-    v1 = mUnk_13c.mUnk_04;
+    v1 = mUnk_13c.mAlpha;
     if (v1 > 1) {
-        CEnvEffectBase::func_v18(1, -1);
+        CEnvEffectBase::SetVisible(1, -1);
     } else {
-        CEnvEffectBase::func_v18(0, -1);
+        CEnvEffectBase::SetVisible(0, -1);
     }
     return v1;
 }

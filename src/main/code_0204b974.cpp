@@ -7,7 +7,7 @@ void UnkStruct_020bcf5c::func_0204b974(s32 a1) {
 }
 
 struct Unk0204b9a8 *UnkStruct_020bcf5c::func_0204b9a8(s32 a1) {
-    return (struct Unk0204b9a8 *) mUnk_00.func_02022754(a1);
+    return (struct Unk0204b9a8 *) mUnk_00.GetRow(a1);
 }
 
 static inline u32 data_020c20bc_inline_swapped(u16 m) {

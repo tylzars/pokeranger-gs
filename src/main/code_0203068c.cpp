@@ -237,26 +237,26 @@ s32 Unk020305c4B::func_02030960() {
     return v1;
 }
 
-void func_02030a88(s32 a0, struct Unk02030ad0B *a1) {
-    a1->mUnk_01 = 0;
-    a1->mUnk_08 = a0;
+void func_02030a88(s32 a0, struct AlphaRamp *a1) {
+    a1->mMode = 0;
+    a1->mLevel = a0;
     a1->mUnk_02 = 0;
-    a1->mUnk_0a = 0;
-    a1->mUnk_06 = (u16) a0;
-    a1->mUnk_04 = FX_Mul(a0, 0x1f000) >> 12;
+    a1->mLevelPerFrame = 0;
+    a1->mGoalLevel = (u16) a0;
+    a1->mAlpha = FX_Mul(a0, 0x1f000) >> 12;
 }
 
 static inline s32 Frames_i(s32 n) {
     return FX_Div_i(n << 0xc, 0x1f000);
 }
 // non-matching: regs
-void Unk02030ad0::func_02030ad0(struct Unk02030ad0B *a1, s32 a2) {
+void EnvEffectParamRecord::func_02030ad0(struct AlphaRamp *a1, s32 a2) {
     s32 v1;
     s32 v2;
     const struct Unk0209c03a *v3;
 
     if (a2 == 1) {
-        v1 = mUnk_0e;
+        v1 = mAlpha;
         v2 = mUnk_0d;
         v3 = data_0209c03a;
     } else {
@@ -266,25 +266,25 @@ void Unk02030ad0::func_02030ad0(struct Unk02030ad0B *a1, s32 a2) {
     }
     s32 v5 = Frames_i(v1);
     if (v2 == 0) {
-        a1->mUnk_01 = 0;
+        a1->mMode = 0;
     } else {
-        a1->mUnk_01 = v3[v2].mUnk_00;
+        a1->mMode = v3[v2].mUnk_00;
     }
     a1->mUnk_02 = 0;
-    a1->mUnk_08 = v5;
-    a1->mUnk_0a = v3[v2].mUnk_06;
-    a1->mUnk_06 = v3[v2].mUnk_08;
+    a1->mLevel = v5;
+    a1->mLevelPerFrame = v3[v2].mUnk_06;
+    a1->mGoalLevel = v3[v2].mUnk_08;
     s32 m = FX_Div_i(mUnk_13 << 0xc, 0x1f000);
-    if (a1->mUnk_06 > (s16) m) {
-        a1->mUnk_06 = m;
+    if (a1->mGoalLevel > (s16) m) {
+        a1->mGoalLevel = m;
     }
-    a1->mUnk_04 = FX_Mul(a1->mUnk_08, 0x1f000) >> 12;
-    if (a1->mUnk_04 > 0x1f || a1->mUnk_04 == 0) {
-        a1->mUnk_04 = 1;
+    a1->mAlpha = FX_Mul(a1->mLevel, 0x1f000) >> 12;
+    if (a1->mAlpha > 0x1f || a1->mAlpha == 0) {
+        a1->mAlpha = 1;
     }
 }
 
-void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3) {
+void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct AlphaRamp *a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -293,115 +293,115 @@ void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3) 
     v1 = a1 << 0xc;
     s32 v4 = (((s64) v1 << 0xc) / 0x1f000);
     v2 = a1;
-    a2->mUnk_01 = 3;
+    a2->mMode = 3;
     a2->mUnk_02 = 0;
-    a2->mUnk_08 = 0x10;
+    a2->mLevel = 0x10;
     v3 = (((s64) (v2 << 0xc) << 0xc) / 0x1f000);
-    a2->mUnk_0a = (((s64) v3 << 0xc) / (data_0209c026[(s32) this] << 0xc));
-    a2->mUnk_06 = v4;
-    a2->mUnk_04 = (s32) (((s64) a2->mUnk_08 * 0x1f000 + 0x800) >> 12) >> 0xc;
-    v8 = a2->mUnk_04;
+    a2->mLevelPerFrame = (((s64) v3 << 0xc) / (data_0209c026[(s32) this] << 0xc));
+    a2->mGoalLevel = v4;
+    a2->mAlpha = (s32) (((s64) a2->mLevel * 0x1f000 + 0x800) >> 12) >> 0xc;
+    v8 = a2->mAlpha;
     if (v8 <= 0x1f && v8 != 0) {
         return;
     }
-    a2->mUnk_04 = 1;
+    a2->mAlpha = 1;
 }
 
-void func_02030cc8(s32 a0, struct Unk02030ad0B *a1) {
+void func_02030cc8(s32 a0, struct AlphaRamp *a1) {
     s32 v1;
     u32 v2;
 
     func_02030dc8(&data_0209c01c, a1);
-    a1->mUnk_08 = a0 << 0xc;
-    v1 = a1->mUnk_08;
-    a1->mUnk_04 = FX_Mul(v1, 0x1f000) >> 0xc;
-    v2 = a1->mUnk_04;
+    a1->mLevel = a0 << 0xc;
+    v1 = a1->mLevel;
+    a1->mAlpha = FX_Mul(v1, 0x1f000) >> 0xc;
+    v2 = a1->mAlpha;
     if (v2 <= 0x1f && v2 != 0) {
         return;
     }
-    a1->mUnk_04 = 1;
+    a1->mAlpha = 1;
 }
 
-void func_02030d34(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1, s32 a2) {
+void func_02030d34(const struct Unk0209bdb8 *a0, struct AlphaRamp *a1, s32 a2) {
     func_02030dc8(a0, a1);
     s32 v2 = FX_Div_i(a2 << 0xc, 0x1f000);
-    if (a1->mUnk_06 > (s16) v2) {
-        a1->mUnk_06 = v2;
+    if (a1->mGoalLevel > (s16) v2) {
+        a1->mGoalLevel = v2;
     }
-    a1->mUnk_08 = v2;
-    a1->mUnk_04 = FX_Mul(a1->mUnk_08, 0x1f000) >> 12;
-    if (a1->mUnk_04 > 0x1f || a1->mUnk_04 == 0) {
-        a1->mUnk_04 = 1;
+    a1->mLevel = v2;
+    a1->mAlpha = FX_Mul(a1->mLevel, 0x1f000) >> 12;
+    if (a1->mAlpha > 0x1f || a1->mAlpha == 0) {
+        a1->mAlpha = 1;
     }
 }
 
-void func_02030dc8(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1) {
+void func_02030dc8(const struct Unk0209bdb8 *a0, struct AlphaRamp *a1) {
     s32 v1;
     u32 v2;
 
-    a1->mUnk_01 = a0->mUnk_00;
-    a1->mUnk_08 = a0->mUnk_04;
-    a1->mUnk_0a = a0->mUnk_06;
-    a1->mUnk_06 = a0->mUnk_08;
+    a1->mMode = a0->mUnk_00;
+    a1->mLevel = a0->mUnk_04;
+    a1->mLevelPerFrame = a0->mUnk_06;
+    a1->mGoalLevel = a0->mUnk_08;
     a1->mUnk_02 = 0;
-    v1 = a1->mUnk_08;
-    a1->mUnk_04 = FX_Mul(v1, 0x1f000) >> 0xc;
-    v2 = a1->mUnk_04;
+    v1 = a1->mLevel;
+    a1->mAlpha = FX_Mul(v1, 0x1f000) >> 0xc;
+    v2 = a1->mAlpha;
     if (v2 <= 0x1f && v2 != 0) {
         return;
     }
-    a1->mUnk_04 = 1;
+    a1->mAlpha = 1;
 }
 
-static inline void neg02030e3c(struct Unk02030ad0B *a0) {
-    if (a0->mUnk_0a > 0) {
-        a0->mUnk_0a = -a0->mUnk_0a;
+static inline void neg02030e3c(struct AlphaRamp *a0) {
+    if (a0->mLevelPerFrame > 0) {
+        a0->mLevelPerFrame = -a0->mLevelPerFrame;
     }
 }
-static inline void pos02030e3c(struct Unk02030ad0B *a0) {
-    if (a0->mUnk_0a < 0) {
-        a0->mUnk_0a = -a0->mUnk_0a;
+static inline void pos02030e3c(struct AlphaRamp *a0) {
+    if (a0->mLevelPerFrame < 0) {
+        a0->mLevelPerFrame = -a0->mLevelPerFrame;
     }
 }
-s32 Unk02030ad0B::func_02030e3c(s32 a1) {
+s32 AlphaRamp::func_02030e3c(s32 a1) {
     s32 v1 = 0;
 
     for (s32 v2 = 0;; v2++) {
         if (v2 == data_020b6d0c) {
             break;
         }
-        mUnk_08 = mUnk_08 + mUnk_0a;
-        switch (mUnk_01) {
+        mLevel = mLevel + mLevelPerFrame;
+        switch (mMode) {
             case 2:
-                if (mUnk_08 < mUnk_06) {
+                if (mLevel < mGoalLevel) {
                     v1 = 1;
                 }
                 break;
             case 1:
-                if (mUnk_08 > mUnk_06) {
-                    mUnk_08 = mUnk_06;
+                if (mLevel > mGoalLevel) {
+                    mLevel = mGoalLevel;
                     v1 = 1;
                 }
                 break;
             case 3:
-                mUnk_01 = 5;
+                mMode = 5;
                 pos02030e3c(this);
             case 5:
-                if (mUnk_08 >= mUnk_06) {
-                    mUnk_08 = mUnk_06;
+                if (mLevel >= mGoalLevel) {
+                    mLevel = mGoalLevel;
                     neg02030e3c(this);
-                    mUnk_01 = 6;
+                    mMode = 6;
                     v1 = 1;
                 }
                 break;
             case 4:
-                mUnk_01 = 6;
+                mMode = 6;
                 neg02030e3c(this);
             case 6:
-                if (mUnk_08 <= 0) {
-                    mUnk_08 = 1;
+                if (mLevel <= 0) {
+                    mLevel = 1;
                     pos02030e3c(this);
-                    mUnk_01 = 5;
+                    mMode = 5;
                     v1 = 1;
                 }
                 break;
@@ -410,21 +410,21 @@ s32 Unk02030ad0B::func_02030e3c(s32 a1) {
                 break;
         }
     }
-    if (mUnk_08 <= 0 && a1 == 0) {
-        mUnk_08 = 1;
+    if (mLevel <= 0 && a1 == 0) {
+        mLevel = 1;
     }
-    mUnk_04 = FX_Mul(mUnk_08, 0x1f000) >> 0xc;
-    if (mUnk_04 > 0x1f || mUnk_04 == 0) {
+    mAlpha = FX_Mul(mLevel, 0x1f000) >> 0xc;
+    if (mAlpha > 0x1f || mAlpha == 0) {
         if (a1 == 1) {
-            mUnk_04 = 0;
+            mAlpha = 0;
         } else {
-            mUnk_04 = 1;
+            mAlpha = 1;
         }
     }
     return v1;
 }
 
-void Unk02030ad0::func_02030fe4(struct Unk02030fe4 *a1) {
+void EnvEffectParamRecord::func_02030fe4(struct Unk02030fe4 *a1) {
     s32 v1;
     s32 v2;
 
@@ -441,10 +441,10 @@ void Unk02030ad0::func_02030fe4(struct Unk02030fe4 *a1) {
     if (v2 == 0) {
         a1->mUnk_05 = 1;
     }
-    a1->mUnk_06 = mUnk_0b;
-    a1->mUnk_07 = mUnk_0c;
-    a1->mUnk_08 = mUnk_09;
-    a1->mUnk_0a = mUnk_0a;
+    a1->mUnk_06 = mWidth;
+    a1->mUnk_07 = mHeight;
+    a1->mUnk_08 = mTexS;
+    a1->mUnk_0a = mTexT;
     a1->mUnk_0c = a1->mUnk_08;
     a1->mUnk_0e = a1->mUnk_0a;
 }

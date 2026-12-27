@@ -7,6 +7,6 @@
 #include "types.h"
 #include "ov002/code_020dcee0.h"
 
-class UnkStruct_02029a00;
+class EnvEffectCache;
 
-class UnkStruct_020287f4;
+class EnvEffectManage;

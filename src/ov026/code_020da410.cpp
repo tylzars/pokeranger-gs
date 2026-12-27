@@ -13,5 +13,5 @@ void UnkStruct_ov026_020e6d70::func_ov026_020da420(s32 a1) {
 }
 
 struct Unkov026_020d7db0Z *UnkStruct_ov026_020e6d70::func_ov026_020da454(s32 a1) {
-    return (struct Unkov026_020d7db0Z *) ((CCsv2BinData *) this)->func_02022754(a1);
+    return (struct Unkov026_020d7db0Z *) ((CCsv2BinData *) this)->GetRow(a1);
 }

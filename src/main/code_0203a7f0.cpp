@@ -47,12 +47,12 @@
 
 CEnvEffectEventSign::CEnvEffectEventSign() {}
 
-void CEnvEffectEventSign::func_v6() {
+void CEnvEffectEventSign::Reset() {
     s32 v1;
 
-    CEnvEffectBase::func_v6();
+    CEnvEffectBase::Reset();
     v1 = 0;
-    mUnk_78 = v1;
+    mInstanceIndex = v1;
     mUnk_100 = v1;
     do {
         mUnk_104[v1] = 0;
@@ -60,12 +60,12 @@ void CEnvEffectEventSign::func_v6() {
         v1++;
     } while (v1 < 4);
     mUnk_174 = 1;
-    mUnk_58 = 1;
+    mDepthCount = 1;
     mUnk_198 = (struct Unk0203b020Z *) (AllocMemory(mUnk_174 * 0x60, 4));
     mUnk_19c = (struct Unk0203ad40B *) (AllocMemory(mUnk_174 * 0x60, 4));
 }
 
-void CEnvEffectEventSign::func_v7(void *a1) {
+void CEnvEffectEventSign::Setup(void *a1) {
     struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
     s32 v1 __attribute__((aligned(4)));
 
@@ -76,11 +76,11 @@ void CEnvEffectEventSign::func_v7(void *a1) {
         mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
     }
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
-    mUnk_74 = mUnk_f8->mUnk_06;
-    func_v5(p1->mUnk_74);
+    mTimer = mUnk_f8->mUnk_06;
+    SetEffectId(p1->mUnk_74);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     mUnk_fc->func_020305c4(&mUnk_124);
@@ -88,11 +88,11 @@ void CEnvEffectEventSign::func_v7(void *a1) {
     mUnk_f0 = 0;
     mUnk_f4 = 0;
     func_02029290(1);
-    mUnk_a8.mUnk_14 = 0x30;
+    mMaterial.mPolygonId = 0x30;
     func_v27(0);
 }
 
-void CEnvEffectEventSign::func_v8(u32 a1) {
+void CEnvEffectEventSign::Update(u32 a1) {
     s32 v1;
 
     for (v1 = 0;; v1++) {
@@ -115,52 +115,52 @@ void CEnvEffectEventSign::func_v29() {
     s32 v13;
     s32 v14;
 
-    CEnvEffectBase::func_v18(1, -1);
+    CEnvEffectBase::SetVisible(1, -1);
     v1 = 0;
     v2 = mUnk_19c;
     while (v1 < mUnk_174) {
         v2->mUnk_54.func_02030e3c(0);
         v1++;
-        v2->mUnk_00 = v2->mUnk_54.mUnk_04;
+        v2->mUnk_00 = v2->mUnk_54.mAlpha;
         v2++;
     }
     v3 = mUnk_f0;
     if (v3 == 0) {
-        data_020b6468.func_02023648(0x7d);
+        gEnvEffectManage.AddEffect(0x7d);
         mUnk_f0 = 1;
         mUnk_f4 = 0;
     } else if (v3 == 1) {
         mUnk_164.func_02030e3c(0);
-        mUnk_a8.mUnk_18 = mUnk_164.mUnk_04;
-        func_020292c4(&mUnk_a8);
+        mMaterial.mAlpha = mUnk_164.mAlpha;
+        func_020292c4(&mMaterial);
         if (mUnk_f4 == 2) {
-            UnkStruct_02023088 sp8c;
+            EnvEffectParams sp8c;
             Unk020031acB sp8(*&mUnk_3c8);
             sp8.mUnk_00 = sp8.mUnk_00;
             sp8.mUnk_04 = sp8.mUnk_04;
-            v7 = func_v4() + 2;
+            v7 = GetEffectId() + 2;
             v8 = sp8.mUnk_00;
             v4 = sp8.mUnk_04;
-            sp8c.mUnk_34.mUnk_00 = v8;
-            sp8c.mUnk_34.mUnk_04 = v4;
-            sp8c.mUnk_02 = v7;
-            sp8c.mUnk_2c = 0;
-            sp8c.mUnk_30 = mUnk_04 + 0x40;
-            sp8c.mUnk_5c = 0x3c;
-            data_020b6468.func_020237f0(&sp8c);
+            sp8c.mPosition.mUnk_00 = v8;
+            sp8c.mPosition.mUnk_04 = v4;
+            sp8c.mEffectId = v7;
+            sp8c.mSortsByY = 0;
+            sp8c.mDrawOrder = mUnk_04 + 0x40;
+            sp8c.mPolygonId = 0x3c;
+            gEnvEffectManage.SpawnEffect(&sp8c);
         }
         if (mUnk_f4 % 0x30 == 0) {
-            UnkStruct_02023088 sp10;
+            EnvEffectParams sp10;
             Unk020031acB sp0(*&mUnk_3c8);
-            v12 = func_v4() + 1;
+            v12 = GetEffectId() + 1;
             v13 = sp0.mUnk_00;
             v14 = sp0.mUnk_04;
-            sp10.mUnk_2c = 0;
-            sp10.mUnk_02 = v12;
-            sp10.mUnk_34.mUnk_00 = v13;
-            sp10.mUnk_34.mUnk_04 = v14;
-            sp10.mUnk_30 = mUnk_04 + 0x80;
-            data_020b6468.func_020237f0(&sp10);
+            sp10.mSortsByY = 0;
+            sp10.mEffectId = v12;
+            sp10.mPosition.mUnk_00 = v13;
+            sp10.mPosition.mUnk_04 = v14;
+            sp10.mDrawOrder = mUnk_04 + 0x80;
+            gEnvEffectManage.SpawnEffect(&sp10);
         }
     }
     mUnk_f4 = mUnk_f4 + 1;
@@ -177,7 +177,7 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
     IDrawableListener *v8;
 
     v1 = a1;
-    if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
+    if (mQuadListSizes[0] != 0 && mVisible == 1) {
         v2 = 0;
         G3_MtxMode(3);
         reg_G3_MTX_IDENTITY = v2;
@@ -186,22 +186,22 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
         while (v2 < mUnk_174) {
             G3_PushMtx();
             v4 = v3->mUnk_00;
-            v5 = mUnk_9e;
+            v5 = mAlpha;
             if (v4 > v5) {
-                mUnk_a8.mUnk_18 = v5;
+                mMaterial.mAlpha = v5;
             } else {
-                mUnk_a8.mUnk_18 = v4;
+                mMaterial.mAlpha = v4;
             }
-            func_020292c4(&mUnk_a8);
-            MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-            mUnk_cc.mUnk_0a = v3->mUnk_4c;
-            mUnk_cc.mUnk_08 = v3->mUnk_4e;
-            func_02029424(&mUnk_cc, 0);
+            func_020292c4(&mMaterial);
+            MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
+            mQuad.mTexS = v3->mUnk_4c;
+            mQuad.mTexT = v3->mUnk_4e;
+            func_02029424(&mQuad, 0);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
             v7 = mUnk_124.mUnk_00.mUnk_10;
             G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v7, 0x1000);
-            MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
+            MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             v3++;
             v2++;
@@ -217,12 +217,12 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
     v8->OnDrawDone();
 }
 
-void CEnvEffectEventSign::func_v20() {
-    data_020b6468.func_020266dc(0x7d, -1);
-    data_020b6468.func_020266dc(func_v4() + 1, -1);
-    data_020b6468.func_020266dc(func_v4() + 2, -1);
-    this->CEnvEffectBase::func_v18(0, -1);
-    mUnk_0c = 1;
+void CEnvEffectEventSign::Stop() {
+    gEnvEffectManage.StopEffect(0x7d, -1);
+    gEnvEffectManage.StopEffect(GetEffectId() + 1, -1);
+    gEnvEffectManage.StopEffect(GetEffectId() + 2, -1);
+    this->CEnvEffectBase::SetVisible(0, -1);
+    mIsDone = 1;
 }
 
 void CEnvEffectEventSign::func_v27(s32 a1) {
@@ -232,15 +232,15 @@ void CEnvEffectEventSign::func_v27(s32 a1) {
 
     v1 = mUnk_19c;
     v1->mUnk_54.mUnk_00 = mUnk_164.mUnk_00;
-    v1->mUnk_54.mUnk_01 = mUnk_164.mUnk_01;
+    v1->mUnk_54.mMode = mUnk_164.mMode;
     v1->mUnk_54.mUnk_02 = mUnk_164.mUnk_02;
-    v1->mUnk_54.mUnk_04 = mUnk_164.mUnk_04;
-    v1->mUnk_54.mUnk_06 = mUnk_164.mUnk_06;
-    v1->mUnk_54.mUnk_08 = mUnk_164.mUnk_08;
-    v1->mUnk_54.mUnk_0a = mUnk_164.mUnk_0a;
-    v2 = mUnk_90;
+    v1->mUnk_54.mAlpha = mUnk_164.mAlpha;
+    v1->mUnk_54.mGoalLevel = mUnk_164.mGoalLevel;
+    v1->mUnk_54.mLevel = mUnk_164.mLevel;
+    v1->mUnk_54.mLevelPerFrame = mUnk_164.mLevelPerFrame;
+    v2 = mWidth;
     v1->mUnk_04 = 0x80 - v2 / 2;
-    v3 = mUnk_94;
+    v3 = mHeight;
     v1->mUnk_08 = 0x60 - v3 / 2;
 }
 
@@ -252,11 +252,11 @@ s32 CEnvEffectEventSign::func_v2(s32 a1, struct Unk020031ac *a2) {
 
 void CEnvEffectEventSign::func_v28() {}
 
-void CEnvEffectEventSign::func_v9() {
+void CEnvEffectEventSign::Release() {
     void *v1;
     void *v2;
 
-    CEnvEffectBase::func_v9();
+    CEnvEffectBase::Release();
     if (mUnk_198 != 0) {
         delete mUnk_198;
         mUnk_198 = 0;

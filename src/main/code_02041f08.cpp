@@ -20,7 +20,7 @@ void UnkStruct_020b7c78::func_02041f4c() {
 }
 
 struct Unkov003_020f26f4B *UnkStruct_020b7c78::func_02041f5c(s32 a1) {
-    return (struct Unkov003_020f26f4B *) mUnk_04.func_02022754(a1);
+    return (struct Unkov003_020f26f4B *) mUnk_04.GetRow(a1);
 }
 
 UnkStruct_020b7c78::~UnkStruct_020b7c78() {}
@@ -43,7 +43,7 @@ s32 func_02041f84(s32 a0, s32 a1) {
     }
     v4 = v2 + data_020b7c78.func_02041f5c(a0)->mUnk_4e * 0xa;
     v5 = 0;
-    if (data_020b7ca4.mUnk_00.func_0202272c() > 0) {
+    if (data_020b7ca4.mUnk_00.GetRowCount() > 0) {
         do {
             v6 = data_020b7ca4.func_02042074(v5);
             v7 = v6->mUnk_06;
@@ -54,7 +54,7 @@ s32 func_02041f84(s32 a0, s32 a1) {
                 }
             }
             v5++;
-        } while (data_020b7ca4.mUnk_00.func_0202272c() > v5);
+        } while (data_020b7ca4.mUnk_00.GetRowCount() > v5);
     }
     return 0;
 }

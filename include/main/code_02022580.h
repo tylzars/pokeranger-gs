@@ -23,29 +23,29 @@ class ScreenFaders;
 struct Unk01ff8050B;
 struct ScriptBlock;
 struct Unk02022610;
-struct Unk02027504;
-struct Unk0202815cB;
-struct Unk02029298B;
+struct EnvEffectModelRow;
+struct EnvEffectParamFile;
+struct EnvEffectMaterial;
 class CTexture;
-struct Unk020293ecB;
-struct Unk02029424B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
+struct EnvEffectQuad;
+struct EnvEffectCorners {
+    /* 00 */ s16 mTopLeftX;
+    /* 02 */ s16 mTopLeftY;
+    /* 04 */ s16 mBottomLeftX;
+    /* 06 */ s16 mBottomLeftY;
+    /* 08 */ s16 mBottomRightX;
+    /* 0a */ s16 mBottomRightY;
+    /* 0c */ s16 mTopRightX;
+    /* 0e */ s16 mTopRightY;
 };
-struct Unk02029a00E;
-struct Unk02029a00B;
-struct Unk02029a60;
-class UnkStruct_020287f4;
-class UnkStruct_02023088;
-class UnkStruct_02029a00;
+struct EnvCacheSlot;
+struct EnvTextureSlot;
+struct EnvEffectModelFile;
+class EnvEffectManage;
+class EnvEffectParams;
+class EnvEffectCache;
 struct Unk020305c4;
-struct Unk02030ad0;
+struct EnvEffectParamRecord;
 struct Unk0203ad40B;
 struct Unk0203b020Z;
 struct CPokemonSkillScriptManage;
@@ -53,7 +53,7 @@ struct Unk02052b14;
 struct Unk02053650;
 struct Unk02055da8C;
 struct Unk020b61a4;
-struct Unk020b6208;
+struct BackupScript;
 class CEnvEffMassPrimBase;
 class CPokemonSkill;
 class CSkyCapturePokemon;
@@ -63,35 +63,35 @@ struct Vec3;
 
 class CEnvEffectPrimTri;
 struct Unk02026a44;
-struct Unk02096e1c;
+struct MassEmitterRow;
 struct Unk020374e8B;
-struct Unk02030ad0B;
+struct AlphaRamp;
 struct Unk02030fe4;
-struct Unk02030ad0 {
-    void func_02030ad0(struct Unk02030ad0B *a1, s32 a2);
+struct EnvEffectParamRecord {
+    void func_02030ad0(struct AlphaRamp *a1, s32 a2);
     void func_02030fe4(struct Unk02030fe4 *a1);
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+    /* 00 */ u8 mTextureGroup;
+    /* 01 */ u8 mTextureNumber;
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 pad_03[0x1];
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 pad_05[0x1];
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
+    /* 09 */ u8 mTexS;
+    /* 0a */ u8 mTexT;
+    /* 0b */ u8 mWidth;
+    /* 0c */ u8 mHeight;
     /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
+    /* 0e */ u8 mAlpha;
     /* 0f */ u8 mUnk_0f;
     /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
+    /* 11 */ u8 mAnimIndex;
     /* 12 */ u8 mUnk_12;
     /* 13 */ u8 mUnk_13;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
+    /* 14 */ u8 mRed;
+    /* 15 */ u8 mGreen;
+    /* 16 */ u8 mBlue;
     /* 17 */ u8 mUnk_17;
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 pad_19[0x5];
@@ -103,60 +103,60 @@ struct Unk02030ad0 {
     /* 27 */ u8 mUnk_27;
 };
 
-struct Unk02027504 {
+struct EnvEffectModelRow {
     /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
+    /* 0c */ u16 mModelIndex;
+    /* 0e */ u8 mTextureIndex;
+    /* 0f */ u8 mDrawOrderBase;
+    /* 10 */ u8 mDrawOrderOffset;
     /* 11 */ u8 pad_11[0x7];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };
 
 // The key and value of one pool slot; each pool gives the value its own type.
-struct Unk02029a00E {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
+struct EnvCacheSlot {
+    /* 0 */ s32 mFileId;
+    /* 4 */ void *mData;
 };
 
-struct Unk02029a00B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ class CTexture *mUnk_04;
+struct EnvTextureSlot {
+    /* 0 */ s32 mFileId;
+    /* 4 */ class CTexture *mTexture;
 };
 
-struct Unk02029a00C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct TexturePalette *mUnk_04;
+struct EnvPaletteSlot {
+    /* 0 */ s32 mFileId;
+    /* 4 */ struct TexturePalette *mTexturePalette;
 };
 
-struct Unk02029a00D {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ class CBinaryFile *mUnk_04;
+struct EnvFileSlot {
+    /* 0 */ s32 mFileId;
+    /* 4 */ class CBinaryFile *mFile;
 };
 
-struct Unk02029a00F {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct ActorData *mUnk_04;
+struct EnvActorDataSlot {
+    /* 0 */ s32 mFileId;
+    /* 4 */ struct ActorData *mActorData;
 };
 
-struct Unk0202815cB {
+struct EnvEffectParamFile {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk02030ad0 mUnk_10[1];
+    /* 10 */ struct EnvEffectParamRecord mRecords[1];
 };
 
 // The second table of each pair.
-struct Unk0202815cC {
+struct EnvEffectAnimFile {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk020305c4 mUnk_10[1];
+    /* 10 */ struct Unk020305c4 mRecords[1];
 };
 
-struct Unk02029a60 {
-    /* 00 */ u16 mUnk_00;
+struct EnvEffectModelFile {
+    /* 00 */ u16 mRowCount;
     /* 02 */ u8 pad_02[0x6];
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unk02027504 mUnk_10[1];
+    /* 10 */ struct EnvEffectModelRow mRows[1];
 };
 
 struct Unk020b61a4 {
@@ -164,77 +164,77 @@ struct Unk020b61a4 {
     /* 54 */ s32 mUnk_54;
 };
 
-class UnkStruct_02023088B {
+class EnvEffectParamsBase {
 public:
-    void func_02023088();
+    void Init();
 
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+    /* 00 */ u16 mParamIndex;
+    /* 02 */ u16 mEffectId;
+    /* 04 */ u16 mDuration;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    /* 0a */ u16 mAngle;
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
+    /* 0e */ u16 mStartDelay;
+    /* 10 */ u16 mTravelFrames;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 18 */ s32 mSpeed;
+    /* 1c */ s32 mScaleX;
+    /* 20 */ s32 mScaleY;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02023f64 mUnk_34;
-    /* 3c */ struct Unk02023f64 mUnk_3c;
+    /* 2c */ BOOL mSortsByY;
+    /* 30 */ s32 mDrawOrder;
+    /* 34 */ struct Unk02023f64 mPosition;
+    /* 3c */ struct Unk02023f64 mEndPosition;
     /* 44 */ struct Unk02023f64 mUnk_44;
     /* 4c */ struct Unk02023f64 mUnk_4c;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 54 */ s32 mRepeatMode;
+    /* 58 */ s32 mFlipMode;
+    /* 5c */ s32 mPolygonId;
+    /* 60 */ s32 mFlipFlags;
     /* 64 */ u16 mUnk_64;
     /* 66 */ u16 mUnk_66;
     /* 68 */ u16 mUnk_68;
     /* 6a */ u16 mUnk_6a;
-    /* 6c */ u16 mUnk_6c;
+    /* 6c */ u16 mInstanceIndex;
     /* 6e */ u16 mUnk_6e;
     /* 70 */ u16 mUnk_70;
     /* 72 */ u16 mUnk_72;
     /* 74 */ u16 mUnk_74;
-    /* 76 */ u16 mUnk_76;
-    /* 78 */ class CSkyActor *mUnk_78;
+    /* 76 */ u16 mColor;
+    /* 78 */ class CSkyActor *mActor;
 };
 
-class UnkStruct_02023088 : public UnkStruct_02023088B {
+class EnvEffectParams : public EnvEffectParamsBase {
 public:
-    UnkStruct_02023088() {
-        func_02023088();
+    EnvEffectParams() {
+        Init();
     }
 };
 
-struct Unk02029298B {
-    /* 000 */ CTexture *mUnk_00;
-    /* 004 */ struct TexturePalette *mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u16 mUnk_20;
+struct EnvEffectMaterial {
+    /* 000 */ CTexture *mTexture;
+    /* 004 */ struct TexturePalette *mTexturePalette;
+    /* 008 */ s32 mRepeatMode;
+    /* 00c */ s32 mFlipMode;
+    /* 010 */ s32 mPaletteIndex;
+    /* 014 */ s32 mPolygonId;
+    /* 018 */ s32 mAlpha;
+    /* 01c */ s32 mPolygonFlags;
+    /* 020 */ u16 mColor;
 };
 
-struct Unk020293ecB {
+struct EnvEffectQuad {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
+    /* 04 */ s16 mBufferSize;
+    /* 06 */ s16 mFlipFlags;
+    /* 08 */ s16 mTexT;
+    /* 0a */ s16 mTexS;
+    /* 0c */ s16 mWidth;
+    /* 0e */ s16 mHeight;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ s32 mUnk_14;
@@ -257,96 +257,96 @@ struct Unk020305c4B {
     /* 3c */ s32 mUnk_3c;
 };
 
-struct Unk02030ad0B {
+struct AlphaRamp {
     s32 func_02030e3c(s32 a1);
     /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+    /* 1 */ u8 mMode;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
+    /* 4 */ u16 mAlpha;
+    /* 6 */ s16 mGoalLevel;
+    /* 8 */ s16 mLevel;
+    /* a */ s16 mLevelPerFrame;
 };
 
 struct Unk0202ed8c;
 class CEnvEffectBase : public CDrawable {
 public:
     void func_02029290(s32 a1);
-    void func_02029298(struct Unk02029298B *a1);
-    void func_02029424(struct Unk020293ecB *a1, s32 a2);
+    void func_02029298(struct EnvEffectMaterial *a1);
+    void func_02029424(struct EnvEffectQuad *a1, s32 a2);
     void func_02029624(CTexture *a1, struct TexturePalette *a2);
     void func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v10(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v11(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v12(s32 a1, s32 a2);
-    virtual void func_v13(s32 a1, s32 a2);
-    virtual void func_v14(s32 a1);
-    virtual void func_v15(s32 a1);
-    virtual void func_v16(s32 a1);
-    virtual void func_v17(s32 a1);
-    virtual void func_v18(s32 a1, s32 a2);
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v21(class UnkStruct_02023088 *a1);
-    virtual s32 func_v22();
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
-    virtual s32 func_v25(s32 a1, s32 a2);
-    virtual void func_v26(s32 a1, s32 a2, s32 a3);
-    void func_020292c4(struct Unk02029298B *a1);
-    void func_020293ec(struct Unk020293ecB *a1, s32 a2);
+    virtual s32 GetEffectId();
+    virtual void SetEffectId(s32 a1);
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
+    virtual void SetScale(struct Unk020031ac *a1, s32 a2);
+    virtual void SetAlpha(s32 a1, s32 a2);
+    virtual void SetAngle(s32 a1, s32 a2);
+    virtual void SetAngleX(s32 a1);
+    virtual void SetAngleY(s32 a1);
+    virtual void SetAngleZ(s32 a1);
+    virtual void SetEnabled(s32 a1);
+    virtual void SetVisible(s32 a1, s32 a2);
+    virtual void Start();
+    virtual void Stop();
+    virtual void SetParams(class EnvEffectParams *a1);
+    virtual s32 IsDone();
+    virtual void FadeIn(s32 a1);
+    virtual void FadeOut(s32 a1);
+    virtual s32 SetLensFlareKind(s32 a1, s32 a2);
+    virtual void SetColor(s32 a1, s32 a2, s32 a3);
+    void func_020292c4(struct EnvEffectMaterial *a1);
+    void func_020293ec(struct EnvEffectQuad *a1, s32 a2);
     s32 func_0202e4d0(struct Unk0203068c *a1);
     s32 func_0202e6f0(struct Unk0202ed8c *a1, s32 a2);
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ const struct Unk02029424B *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ void *mUnk_28[5];
-    /* 3c */ s32 mUnk_3c[5];
-    /* 50 */ s32 mUnk_50;
+    /* 0c */ BOOL mIsDone;
+    /* 10 */ BOOL mVisible;
+    /* 14 */ BOOL mEnabled;
+    /* 18 */ BOOL mFollowsCamera;
+    /* 1c */ void *mMaterialList;
+    /* 20 */ const struct EnvEffectCorners *mCornerOffsets;
+    /* 24 */ s32 mMaterialListSize;
+    /* 28 */ void *mQuadLists[5];
+    /* 3c */ s32 mQuadListSizes[5];
+    /* 50 */ s32 mQuadListIndex;
     /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
+    /* 58 */ s32 mDepthCount;
     /* 5c */ u8 pad_5c[0x14];
     /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s16 mUnk_98;
-    /* 9a */ s16 mUnk_9a;
-    /* 9c */ u16 mUnk_9c;
-    /* 9e */ u16 mUnk_9e;
-    /* a0 */ CTexture *mUnk_a0;
-    /* a4 */ struct TexturePalette *mUnk_a4;
-    /* a8 */ struct Unk02029298B mUnk_a8;
+    /* 74 */ s32 mTimer;
+    /* 78 */ s32 mInstanceIndex;
+    /* 7c */ s32 mEffectId;
+    /* 80 */ s32 mTextureWidth;
+    /* 84 */ s32 mTextureHeight;
+    /* 88 */ s32 mX;
+    /* 8c */ s32 mY;
+    /* 90 */ s32 mWidth;
+    /* 94 */ s32 mHeight;
+    /* 98 */ s16 mPivotX;
+    /* 9a */ s16 mPivotY;
+    /* 9c */ u16 mMaxAlpha;
+    /* 9e */ u16 mAlpha;
+    /* a0 */ CTexture *mTexture;
+    /* a4 */ struct TexturePalette *mTexturePalette;
+    /* a8 */ struct EnvEffectMaterial mMaterial;
 };
 
-class UnkStruct_02029a00 {
+class EnvEffectCache {
 public:
-    UnkStruct_02029a00();
-    ~UnkStruct_02029a00();
+    EnvEffectCache();
+    ~EnvEffectCache();
     CTexture *func_02029a00(s32 a1);
     struct TexturePalette *func_02029a30(s32 a1);
-    struct Unk02029a60 *func_02029a60(s32 a1);
+    struct EnvEffectModelFile *func_02029a60(s32 a1);
     void func_02029808(s32 a1, s32 a2);
     void func_02029958();
     void func_02029964();
@@ -370,135 +370,135 @@ public:
     class CActor *func_0202a30c();
     void func_0202a1c0(struct ActorData *a1);
 
-    /* 000 */ CNCGRFile mUnk_00;
-    /* 01c */ CNCLRFile mUnk_1c;
-    /* 038 */ struct Unk02029a00B mUnk_38[24];
+    /* 000 */ CNCGRFile mCharFile;
+    /* 01c */ CNCLRFile mPaletteFile;
+    /* 038 */ struct EnvTextureSlot mTextureSlots[24];
     /* 0f8 */ u8 pad_f8[0x8];
-    /* 100 */ struct Unk02029a00C mUnk_100[24];
-    /* 1c0 */ struct Unk02029a00D mUnk_1c0[16];
-    /* 240 */ struct Unk02029a00F mUnk_240[4];
-    /* 260 */ CActorDataManage mUnk_260;
-    /* 298 */ CActorManage mUnk_298;
-    /* 2ac */ u16 mUnk_2ac;
-    /* 2ae */ u16 mUnk_2ae;
-    /* 2b0 */ class CActor *mUnk_2b0[20];
+    /* 100 */ struct EnvPaletteSlot mPaletteSlots[24];
+    /* 1c0 */ struct EnvFileSlot mFileSlots[16];
+    /* 240 */ struct EnvActorDataSlot mActorDataSlots[4];
+    /* 260 */ CActorDataManage mActorDataManage;
+    /* 298 */ CActorManage mActorManage;
+    /* 2ac */ u16 mUsedActorCount;
+    /* 2ae */ u16 mActorCount;
+    /* 2b0 */ class CActor *mPreparedActors[20];
 };
 
-struct Unk02022c14B {
-    /* 00 */ s32 mUnk_00;
+struct ActorEmitter {
+    /* 00 */ BOOL mIsActive;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mAngle;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ CActor *mUnk_10;
+    /* 0c */ s32 mSpeed;
+    /* 10 */ CActor *mActor;
 };
 
 struct MapEmitterPlacement;
 struct MapEmitPrimPlacement;
 struct Unk020268d4;
-class UnkStruct_020287f4 {
+class EnvEffectManage {
 public:
-    UnkStruct_020287f4();
-    ~UnkStruct_020287f4();
-    void func_020232c8(s32 a1);
-    s32 func_020238cc(UnkStruct_02023088 *a, s32 b);
-    BOOL func_02023a98(UnkStruct_02023088 *a);
-    s32 func_02023b10(UnkStruct_02023088 *a);
-    s32 func_02023c74(s32 a, UnkStruct_02023088 *b);
-    CEnvEffectBase *func_02023f64(s32 a, UnkStruct_02023088 *b, s32 c);
-    CEnvEffectBase *func_02024ca4(s32 a, s32 b);
-    void func_020270cc(s32 a, struct Unk020270cc *b);
-    s32 func_0202730c(s32 a, UnkStruct_02023088 *b, s32 c, s32 d);
-    CEnvEffectBase *func_02027d7c(s32 a);
-    void func_02022ea0(s32 a1, s32 a2);
+    EnvEffectManage();
+    ~EnvEffectManage();
+    void Update(s32 a1);
+    s32 AddParamPrim(EnvEffectParams *a, s32 b);
+    BOOL AddEmitterForEffect(EnvEffectParams *a);
+    s32 AddMapParamPrim(EnvEffectParams *a);
+    s32 AddEmitter(s32 a, EnvEffectParams *b);
+    CEnvEffectBase *CreateEffect(s32 a, EnvEffectParams *b, s32 c);
+    CEnvEffectBase *CreateEffectInstance(s32 a, s32 b);
+    void FillEffectSetup(s32 a, struct Unk020270cc *b);
+    s32 AddPresetParamPrim(s32 a, EnvEffectParams *b, s32 c, s32 d);
+    CEnvEffectBase *CreateFilter(s32 a);
+    void LoadWeatherEffects(s32 a1, s32 a2);
     void func_02022f5c();
     void func_02022ffc();
-    s32 func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3);
-    CEnvEffectPrimTri *func_02026a44(struct Unk02026a44 *a1);
+    s32 AddPresetParamPrimWrapper(s32 a1, EnvEffectParams *a2, s32 a3);
+    CEnvEffectPrimTri *CreatePrimTri(struct Unk02026a44 *a1);
     void SetupEffectTexture(s32 a1, s32 a2);
-    s32 func_0202815c(s32 a1, s32 a2, s32 a3);
-    const struct Unk02096e1c *func_02028700(s32 a1, struct Unk020374e8B *a2);
-    void func_02028820(s32 a1, s32 a2);
+    s32 AddMassEmitter(s32 a1, s32 a2, s32 a3);
+    const struct MassEmitterRow *FillMassEmitterParams(s32 a1, struct Unk020374e8B *a2);
+    void SpawnWithParams(s32 a1, s32 a2);
     void func_020288e4(u32 a1, s32 a2);
-    void func_02028af4(s32 a1, s32 a2);
-    void func_02028b70(s32 a1, s32 a2, s32 a3, class CSkyActor *a4, s32 a5);
-    void func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_02028e3c(s32 a1);
-    s32 func_02023608(s32 a1, s32 a2);
-    s32 func_02023648(s32 a1);
-    s32 func_020237f0(UnkStruct_02023088 *a1);
-    s32 func_02025778(s32 a1);
-    void func_02025e2c(s32 a1, s32 a2, s32 a3);
-    s32 func_02025e78(s32 a1, s32 a2);
-    void func_020260d0(s32 a1, s32 a2, s32 a3);
-    void func_020261c8(s32 a1, s32 a2, s32 a3);
-    void func_0202623c(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02026408(s32 a1, s32 a2, s32 a3);
-    void func_02026428(s32 a1, s32 a2, s32 a3);
-    void func_020266bc(s32 a1, s32 a2);
-    void func_020266dc(s32 a1, s32 a2);
-    s32 func_020267c4(s32 a1, s32 a2, s32 a3);
-    void func_02026850(s32 a1, s32 a2, s32 a3);
-    void func_02023108();
-    void func_02025dfc(s32 a1, s32 a2, void *a3);
-    void func_02025fc4(s32 a1, s32 a2, s32 a3);
-    void func_02026044(s32 a1, s32 a2, s32 a3);
-    void func_02026468(s32 a1, s32 a2, s32 a3);
-    void func_02026704(s32 a1, u32 a2, class UnkStruct_02023088 *a3);
-    void func_02025d04(s32 a1, void *a2, s32 a3);
-    void func_02025ef8(s32 a1, struct Unk020031ac *a2, s32 a3);
-    void func_020287f4(struct Unk020031ac a1, struct Unk020031ac a2);
-    void func_02028880(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4);
-    void func_02028d10(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_02022d24(Unk0203f4a8 *a1);
-    s32 func_02024bb0(s32 a1, s32 a2);
-    s32 func_02028f20(s32 a1);
-    void func_020287a0(s32 a1, s32 a2);
-    s32 func_020237fc(UnkStruct_02023088 *a1);
-    void func_02026cac(s32 a1, s32 a2, s32 a3);
-    void func_02027504(s32 a1);
-    void func_02027a38(const struct MapEmitterPlacement *a1, struct UnkS16x2 *a2);
-    void func_02027cac(s32 a1);
-    void func_020288f8(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a5);
-    void func_02028980(CActor *a1);
-    void func_020289b8(s32 a1);
-    void func_02025e44(s32 a1, s32 a2, s32 a3);
-    void func_02025ea8(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02027848(const struct MapEmitPrimPlacement *a1, struct UnkS16x2 *a2);
-    void func_02027f98();
-    s32 func_02028130();
-    void func_02026448(s32 a1, s32 a2, s32 a3);
-    void func_0202359c();
-    s32 func_020268d4(struct Unk020268d4 *a1, s32 a2, s32 a3);
-    void *func_02024c78(s32 a1);
-    void func_02028fb4(s32 a1);
-    void func_0202878c();
-    s32 func_02026a20(struct Unk02030ad0 *a1);
+    void SetLensFlareKind(s32 a1, s32 a2);
+    void AddEffectAt(s32 a1, s32 a2, s32 a3, class CSkyActor *a4, s32 a5);
+    void AddEffectAtWrapper(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 LoadEffectTextureAsync(s32 a1);
+    s32 AddEffectWrapper(s32 a1, s32 a2);
+    s32 AddEffect(s32 a1);
+    s32 SpawnEffect(EnvEffectParams *a1);
+    s32 LoadEffectFiles(s32 a1);
+    void SetSlotDrawOrder(s32 a1, s32 a2, s32 a3);
+    s32 IsSlotDone(s32 a1, s32 a2);
+    void SetEffectDrawOrder(s32 a1, s32 a2, s32 a3);
+    void SetEffectVisible(s32 a1, s32 a2, s32 a3);
+    void SetEffectAxisAngle(s32 a1, s32 a2, s32 a3, s32 a4);
+    void SetEffectAngleX(s32 a1, s32 a2, s32 a3);
+    void SetEffectAngleY(s32 a1, s32 a2, s32 a3);
+    void StartEffect(s32 a1, s32 a2);
+    void StopEffect(s32 a1, s32 a2);
+    s32 FindEffectSlot(s32 a1, s32 a2, s32 a3);
+    void SetParamPrimRunning(s32 a1, s32 a2, s32 a3);
+    void ReleaseAll();
+    void SetSlotPosition(s32 a1, s32 a2, void *a3);
+    void SetEffectAlpha(s32 a1, s32 a2, s32 a3);
+    void SetEffectAngle(s32 a1, s32 a2, s32 a3);
+    void SetEffectRunning(s32 a1, s32 a2, s32 a3);
+    void SetEffectParams(s32 a1, u32 a2, class EnvEffectParams *a3);
+    void SetEffectPosition(s32 a1, void *a2, s32 a3);
+    void SetEffectScale(s32 a1, struct Unk020031ac *a2, s32 a3);
+    void SetSpawnPoints(struct Unk020031ac a1, struct Unk020031ac a2);
+    void SpawnBetween(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4);
+    void SetEffectColor(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void LoadMapEffects(Unk0203f4a8 *a1);
+    s32 AddEffectInstance(s32 a1, s32 a2);
+    BOOL IsEffectTextureLoaded(s32 a1);
+    void SetSpawnScale(s32 a1, s32 a2);
+    s32 SpawnEffectParts(EnvEffectParams *a1);
+    void AddWeather(s32 a1, s32 a2, s32 a3);
+    void AddMapPlacements(s32 a1);
+    void AddMapEmitter(const struct MapEmitterPlacement *a1, struct UnkS16x2 *a2);
+    void LoadMapTextures(s32 a1);
+    void AddActorEmitter(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a5);
+    void RemoveActorEmitter(CActor *a1);
+    void UpdateActorEmitter(s32 a1);
+    void SetSlotAlpha(s32 a1, s32 a2, s32 a3);
+    void SetSlotScale(s32 a1, s32 a2, s32 a3, s32 a4);
+    void AddEmitPrim(const struct MapEmitPrimPlacement *a1, struct UnkS16x2 *a2);
+    void InitPools();
+    s32 FindFreeSlot();
+    void SetEffectAngleZ(s32 a1, s32 a2, s32 a3);
+    void AddDrawables();
+    s32 SetupEffectFiles(struct Unk020268d4 *a1, s32 a2, s32 a3);
+    void *GetEffectActorData(s32 a1);
+    void FreeEffectTexture(s32 a1);
+    void ResetSpawnParams();
+    s32 GetTextureFileId(struct EnvEffectParamRecord *a1);
 
-    /* 000 */ CEnvEffectBase *mUnk_00[32];
-    /* 080 */ s32 mUnk_80[32];
-    /* 100 */ class CEnvEfParamPrim *mUnk_100[84];
-    /* 250 */ s32 mUnk_250[84];
-    /* 3a0 */ class CEnvEffectEmitterBase *mUnk_3a0[20];
+    /* 000 */ CEnvEffectBase *mEffects[32];
+    /* 080 */ s32 mEffectIds[32];
+    /* 100 */ class CEnvEfParamPrim *mParamPrims[84];
+    /* 250 */ s32 mParamPrimIds[84];
+    /* 3a0 */ class CEnvEffectEmitterBase *mMapEmitters[20];
     /* 3f0 */ s32 mUnk_3f0;
-    /* 3f4 */ class CEnvEffectEmitterBase *mUnk_3f4[20];
-    /* 444 */ s32 mUnk_444[20];
+    /* 3f4 */ class CEnvEffectEmitterBase *mEmitters[20];
+    /* 444 */ s32 mEmitterIds[20];
     /* 494 */ s32 mUnk_494;
-    /* 498 */ struct Unk02022c14B mUnk_498[4];
-    /* 4e8 */ UnkStruct_02029a00 mUnk_4e8;
+    /* 498 */ struct ActorEmitter mActorEmitters[4];
+    /* 4e8 */ EnvEffectCache mCache;
     /* 7e8 */ class CEnvEffectBase *mUnk_7e8;
-    /* 7ec */ u8 mUnk_7ec;
+    /* 7ec */ u8 mEmitsParticles;
     /* 7ed */ u8 mUnk_7ed;
-    /* 7ee */ u8 mUnk_7ee;
-    /* 7ef */ u8 mUnk_7ef;
+    /* 7ee */ u8 mIsFadeOutRequested;
+    /* 7ef */ u8 mIsFadeInRequested;
     /* 7f0 */ CCapturePokemon *mUnk_7f0;
     /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ UnkStruct_02023088B mUnk_7f8;
-    /* 874 */ struct Unk0202815cB *mUnk_874;
-    /* 878 */ struct Unk0202815cB *mUnk_878;
-    /* 87c */ struct Unk0202815cC *mUnk_87c;
-    /* 880 */ struct Unk0202815cC *mUnk_880;
-    /* 884 */ struct Unk0202815cB *mUnk_884;
+    /* 7f8 */ EnvEffectParamsBase mSpawnParams;
+    /* 874 */ struct EnvEffectParamFile *mParamTable;
+    /* 878 */ struct EnvEffectParamFile *mMapParamTable;
+    /* 87c */ struct EnvEffectAnimFile *mAnimTable;
+    /* 880 */ struct EnvEffectAnimFile *mMapAnimTable;
+    /* 884 */ struct EnvEffectParamFile *mEmitterTable;
     /* 888 */ s32 mUnk_888;
     /* 88c */ s32 mUnk_88c;
     /* 890 */ s32 mUnk_890;
@@ -511,35 +511,35 @@ public:
 class CEnvEffMassPrimBase : public CEnvEffectBase {
 public:
     CEnvEffMassPrimBase();
-    virtual void func_v5(s32 a1) {
-        mUnk_7c = a1;
+    virtual void SetEffectId(s32 a1) {
+        mEffectId = a1;
     }
-    virtual void func_v9();
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
+    virtual void Release();
+    virtual void FadeIn(s32 a1);
+    virtual void FadeOut(s32 a1);
     virtual void func_v27(s32 a1);
     virtual void func_v28() = 0;
     virtual void func_v29() = 0;
-    void func_02032fe8(s32 a1, struct Unk02030ad0 *a2);
+    void func_02032fe8(s32 a1, struct EnvEffectParamRecord *a2);
     void func_020330b8(s32 a1, s32 a2);
     s32 func_020331c4();
     void func_02033214();
     void func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4);
     void func_02032f8c(s32 a1, CTexture *a2, struct TexturePalette *a3);
-    void func_02032e1c(struct Unk02030ad0 *a1);
+    void func_02032e1c(struct EnvEffectParamRecord *a1);
 
-    /* 0cc */ struct Unk020293ecB mUnk_cc;
-    /* 0e8 */ s32 mUnk_e8;
+    /* 0cc */ struct EnvEffectQuad mQuad;
+    /* 0e8 */ BOOL mIsFadedIn;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ struct Unk02030ad0 *mUnk_f8;
+    /* 0f8 */ struct EnvEffectParamRecord *mUnk_f8;
     /* 0fc */ struct Unk020305c4 *mUnk_fc;
     /* 100 */ s32 mUnk_100;
-    /* 104 */ struct Unk02030ad0 *mUnk_104[4];
+    /* 104 */ struct EnvEffectParamRecord *mUnk_104[4];
     /* 114 */ struct Unk020305c4 *mUnk_114[4];
     /* 124 */ struct Unk020305c4B mUnk_124;
-    /* 164 */ struct Unk02030ad0B mUnk_164;
+    /* 164 */ struct AlphaRamp mUnk_164;
     /* 170 */ s32 mUnk_170;
     /* 174 */ s32 mUnk_174;
     /* 178 */ s32 pad_178[2];
@@ -550,20 +550,20 @@ public:
     /* 194 */ s32 mUnk_194;
     /* 198 */ struct Unk0203b020Z *mUnk_198;
     /* 19c */ struct Unk0203ad40B *mUnk_19c;
-    /* 1a0 */ CTexture *mUnk_1a0[5];
-    /* 1b4 */ struct TexturePalette *mUnk_1b4[5];
-    /* 1c8 */ s32 mUnk_1c8[5];
-    /* 1dc */ s32 mUnk_1dc[5];
+    /* 1a0 */ CTexture *mTextures[5];
+    /* 1b4 */ struct TexturePalette *mTexturePalettes[5];
+    /* 1c8 */ s32 mTextureWidths[5];
+    /* 1dc */ s32 mTextureHeights[5];
     /* 1f0 */ u8 pad_1f0[0x28];
-    /* 218 */ s32 mUnk_218[5];
-    /* 22c */ s32 mUnk_22c[5];
-    /* 240 */ s16 mUnk_240[5];
-    /* 24a */ s16 mUnk_24a[5];
+    /* 218 */ s32 mWidths[5];
+    /* 22c */ s32 mHeights[5];
+    /* 240 */ s16 mPivotXs[5];
+    /* 24a */ s16 mPivotYs[5];
     /* 254 */ s32 mUnk_254[5];
     /* 268 */ s32 mUnk_268[5];
-    /* 27c */ struct Unk02029298B mUnk_27c[5];
-    /* 330 */ struct Unk020293ecB mUnk_330[5];
-    /* 3bc */ struct Unk02030ad0B mUnk_3bc;
+    /* 27c */ struct EnvEffectMaterial mMaterials[5];
+    /* 330 */ struct EnvEffectQuad mQuads[5];
+    /* 3bc */ struct AlphaRamp mFade;
     /* 3c8 */ struct Unk020031ac mUnk_3c8;
 };
 
@@ -583,15 +583,15 @@ public:
         ReadMapData(a1, -1, a2);
     }
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ CCsv2BinData mUnk_0c;
+    /* 04 */ s32 mRows;
+    /* 08 */ s32 mRowCount;
+    /* 0c */ CCsv2BinData mFile;
 };
 
 extern struct Unk020b61a4 data_020b61a4;
-extern Unk020b6208 data_020b6208;
+extern BackupScript gBackupScript;
 
-extern UnkStruct_020287f4 data_020b6468;
+extern EnvEffectManage gEnvEffectManage;
 
 void EnableScreenFaders(void);
 void DisableScreenFaders(void);

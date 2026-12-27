@@ -216,9 +216,9 @@ void func_ov003_0210fb5c(CSkyEnemyObjectManage *a0) {
             v2->Enable();
         }
         if ((v2->mUnk_1e8 & 0x4000) != 0) {
-            data_020b6468.func_02025fc4(0xfb, 0, 0);
-            data_020b6468.func_02025fc4(0xfc, 0, 0);
-            data_020b6468.func_02025fc4(0xfa, 0, 0);
+            gEnvEffectManage.SetEffectAlpha(0xfb, 0, 0);
+            gEnvEffectManage.SetEffectAlpha(0xfc, 0, 0);
+            gEnvEffectManage.SetEffectAlpha(0xfa, 0, 0);
         }
         v1++;
     } while (v1 < a0->mCapacity);

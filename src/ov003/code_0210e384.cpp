@@ -54,7 +54,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
 
     if ((a1->mUnk_18.mUnk_258 == 1 || a1->mUnk_18.mUnk_258 == 7) && mUnk_04->mUnk_2bc != 0) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
-            data_020b6468.func_020266dc(0xef, -1);
+            gEnvEffectManage.StopEffect(0xef, -1);
         }
         gSoundManager.StartSeqArc(0x1ca);
         mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
@@ -68,7 +68,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
             mUnk_04->mUnk_b3c.func_ov003_0210df78(0x10, 5, 0x7fff);
             mUnk_14 = 0x5a;
             gSoundManager.StartSeqArc(0x1ca);
-            data_020b6468.func_020266bc(0xef, -1);
+            gEnvEffectManage.StartEffect(0xef, -1);
         } else if (mUnk_14 != 0) {
             mUnk_14--;
             if (mUnk_14 <= 0) {
@@ -78,7 +78,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         }
     } else if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
         b->mUnk_cd0 &= ~1;
-        data_020b6468.func_020266dc(0xef, -1);
+        gEnvEffectManage.StopEffect(0xef, -1);
         gSoundManager.StopSeqArc(0x1ca, 0xa);
         mUnk_1c = mUnk_20;
         mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
@@ -223,7 +223,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
     if (func_ov003_0210e3a4_inline(b, 2) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;
-            data_020b6468.func_020266dc(0xef, -1);
+            gEnvEffectManage.StopEffect(0xef, -1);
             gSoundManager.StopSeqArc(0x1ca, 0xa);
         }
         mUnk_04->mUnk_25c = 0;
@@ -238,7 +238,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
     } else if (func_ov003_0210e3a4_inline(b, 0x1000) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;
-            data_020b6468.func_020266dc(0xef, -1);
+            gEnvEffectManage.StopEffect(0xef, -1);
             gSoundManager.StopSeqArc(0x1ca, 0xa);
         }
         mUnk_1c = mUnk_20;

@@ -1988,13 +1988,13 @@ void UnkStruct_020bd2c4::func_02056738() {
 
 void *UnkStruct_020bd2c4::func_020567a0(s32 a1, s32 a2) {
     if (a2 == 0) {
-        return mUnk_00.func_02022754(a1);
+        return mUnk_00.GetRow(a1);
     }
-    return mUnk_1c.func_02022754(a1);
+    return mUnk_1c.GetRow(a1);
 }
 
 struct Unk02055da8C *UnkStruct_020bd2c4::func_020567c0(s32 a1) {
-    return (struct Unk02055da8C *) mUnk_38.func_02022754(a1);
+    return (struct Unk02055da8C *) mUnk_38.GetRow(a1);
 }
 
 void UnkStruct_020bd2c4::func_020567d0() {

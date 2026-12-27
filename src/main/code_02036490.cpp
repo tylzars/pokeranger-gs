@@ -33,25 +33,25 @@
 
 CEnvEffectSnowFilter::CEnvEffectSnowFilter() {}
 
-void CEnvEffectSnowFilter::func_v7(void *p) {
+void CEnvEffectSnowFilter::Setup(void *p) {
     struct Unk02033dd8B *a1 = (struct Unk02033dd8B *) p;
     s32 v1;
 
     mUnk_e8 = a1->mUnk_24;
-    mUnk_7c = a1->mUnk_28;
+    mEffectId = a1->mUnk_28;
     mUnk_14c = a1->mUnk_2c;
     mUnk_150 = a1->mUnk_30;
-    mUnk_a8.mUnk_20 = a1->mUnk_34;
+    mMaterial.mColor = a1->mUnk_34;
     v1 = a1->mUnk_20;
-    mUnk_9c = mUnk_a8.mUnk_18 = v1;
+    mMaxAlpha = mMaterial.mAlpha = v1;
     CEnvEffectFilterBase::func_v28(a1);
-    mUnk_a8.mUnk_08 = 3;
-    mUnk_a8.mUnk_0c = 0;
-    func_020292c4(&mUnk_a8);
+    mMaterial.mRepeatMode = 3;
+    mMaterial.mFlipMode = 0;
+    func_020292c4(&mMaterial);
     mUnk_148 = 0;
     mUnk_14c = a1->mUnk_2c;
     mUnk_150 = a1->mUnk_30;
-    this->CEnvEffectBase::func_v18(1, -1);
+    this->CEnvEffectBase::SetVisible(1, -1);
 }
 
 void CEnvEffectSnowFilter::func_v27() {
@@ -68,16 +68,16 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
     s32 t0;
     s32 t1;
 
-    if (a0->mUnk_3c[0] != 0 && a0->mUnk_10 == 1) {
-        v1 = a0->mUnk_9e;
-        v2 = a0->mUnk_9c;
+    if (a0->mQuadListSizes[0] != 0 && a0->mVisible == 1) {
+        v1 = a0->mAlpha;
+        v2 = a0->mMaxAlpha;
         if (v1 > v2) {
-            a0->mUnk_a8.mUnk_18 = v2;
+            a0->mMaterial.mAlpha = v2;
         } else {
-            a0->mUnk_a8.mUnk_18 = v1;
+            a0->mMaterial.mAlpha = v1;
         }
-        a0->func_020292c4(&a0->mUnk_a8);
-        MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
+        a0->func_020292c4(&a0->mMaterial);
+        MI_SendGXCommand(3, a0->mMaterialList, a0->mMaterialListSize);
         G3_MtxMode(3);
         G3_Identity();
         v3 = a0->mUnk_150;
@@ -88,7 +88,7 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
         t0 = (v5 % 0x800) * 0x1000;
         G3_Translate(t0, t1, 0);
         G3_MtxMode(1);
-        MI_SendGXCommand(3, a0->mUnk_28[0], a0->mUnk_3c[0]);
+        MI_SendGXCommand(3, a0->mQuadLists[0], a0->mQuadListSizes[0]);
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
@@ -99,11 +99,11 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
     a1->OnDrawDone();
 }
 
-void CEnvEffectSnowFilter::func_v24(s32 a1) {
+void CEnvEffectSnowFilter::FadeOut(s32 a1) {
     func_02033eb0(0, a1);
 }
 
-void CEnvEffectSnowFilter::func_v23(s32 a1) {
+void CEnvEffectSnowFilter::FadeIn(s32 a1) {
     func_02033eb0(1, a1);
 }
 

@@ -21,7 +21,7 @@ struct Unk02035dcc_2 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ struct Unk02030fe4 mUnk_20;
-    /* 30 */ struct Unk02030ad0B mUnk_30;
+    /* 30 */ struct AlphaRamp mUnk_30;
 };
 
 class CEnvEffectVolcano : public CEnvEffMassPrimBase {
@@ -30,14 +30,14 @@ public:
     virtual ~CEnvEffectVolcano();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void Start();
+    virtual void Stop();
+    virtual void FadeIn(s32 a1);
+    virtual void FadeOut(s32 a1);
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();

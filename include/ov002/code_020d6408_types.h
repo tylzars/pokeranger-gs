@@ -53,21 +53,21 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-struct Unk02022754B {
+struct Csv2BinHeader {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mRowSize;
+    /* 08 */ s32 mRowCount;
 };
 
 class CCsv2BinData : public CBinaryFile {
 public:
-    CCsv2BinData() : mUnk_18(0) {}
-    s32 func_0202272c();
-    s32 func_02022740();
-    void *func_02022754(s32 a1);
+    CCsv2BinData() : mHeader(0) {}
+    s32 GetRowCount();
+    s32 GetRows();
+    void *GetRow(s32 a1);
     virtual s32 OnLoad();
 
-    /* 18 */ struct Unk02022754B *mUnk_18;
+    /* 18 */ struct Csv2BinHeader *mHeader;
 };
 
 class CScriptData : public CBinaryFile {

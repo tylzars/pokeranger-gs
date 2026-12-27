@@ -257,23 +257,23 @@ void func_02057684(s32 *a0) {
     if (v1 <= 1) {
         data_020bd32c.func_0205e43c(0, 0);
     }
-    func_020227d8()->func_0202299c(v1);
+    GetBackupScript()->StartSave(v1);
 }
 
 void func_020576b8(s32 *a0) {
-    func_020227d8()->func_02022a04(*a0);
+    GetBackupScript()->StartFullLoad(*a0);
 }
 
 void func_020576d0(s32 *a0) {
-    func_020227d8()->func_02022ad4(*a0);
+    GetBackupScript()->StartHeaderCheck(*a0);
 }
 
 void func_020576e8(void) {
-    func_020227d8()->func_02022b3c();
+    GetBackupScript()->UpdateBackup();
 }
 
 s32 func_020576f8(void) {
-    return func_020227d8()->mUnk_248;
+    return GetBackupScript()->mScriptArg;
 }
 
 void func_02057708(s32 *a0) {
@@ -283,15 +283,15 @@ void func_02057708(s32 *a0) {
     if (v1 <= 1) {
         data_020bd32c.func_0205e43c(0, 0);
     }
-    func_020227d8()->func_020228ec(v1);
+    GetBackupScript()->StartSaveScript(v1);
 }
 
 void func_0205773c(s32 *a0) {
-    func_020227d8()->func_02022944(*a0);
+    GetBackupScript()->StartLoadScript(*a0);
 }
 
 s32 func_02057754(void) {
-    func_020227d8()->func_02022b84();
+    GetBackupScript()->DeleteBackupManager();
     return 0;
 }
 

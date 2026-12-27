@@ -7,7 +7,7 @@
 #include "main/code_02025fc4.h"
 
 class IDrawableListener;
-struct Unk02030ad0B;
+struct AlphaRamp;
 struct Unk02033dd8B;
 class CEnvEffectPrimTri;
 
@@ -15,21 +15,21 @@ class CEnvEffectFilterBase : public CEnvEffectBase {
 public:
     CEnvEffectFilterBase();
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
+    virtual void Update(u32 a1);
+    virtual void FadeIn(s32 a1);
+    virtual void FadeOut(s32 a1);
     virtual void func_v27();
     virtual void func_v28(struct Unk02033dd8B *a1);
     s32 func_02033ff8();
     void func_02034048();
     void func_02033eb0(s32 a1, s32 a2);
 
-    /* 0cc */ struct Unk020293ecB mUnk_cc;
+    /* 0cc */ struct EnvEffectQuad mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ u8 pad_f0[0x40];
-    /* 130 */ struct Unk02030ad0B mUnk_130;
-    /* 13c */ struct Unk02030ad0B mUnk_13c;
+    /* 130 */ struct AlphaRamp mUnk_130;
+    /* 13c */ struct AlphaRamp mUnk_13c;
 };
 
 extern const u16 data_0209c0fa[];

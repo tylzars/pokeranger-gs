@@ -425,7 +425,7 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7db0(s32 a1) {
     struct Unkov026_020d7db0Z *v3;
 
     v1 = &data_ov026_020e6d70;
-    for (v2 = 0; v2 < ((CCsv2BinData *) v1)->func_0202272c(); v2++) {
+    for (v2 = 0; v2 < ((CCsv2BinData *) v1)->GetRowCount(); v2++) {
         v3 = v1->func_ov026_020da454(v2);
         if (v3->mUnk_00 == a1) {
             return v3->mUnk_06;

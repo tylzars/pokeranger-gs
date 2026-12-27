@@ -104,9 +104,9 @@ void CSkyNormalState::Proc(CSkyContext *param_1, s32 a2) {
     mUnk_08.func_v0(a1);
 
     struct Vec3 b0 = *(Vec3 *) &data_ov003_02122cd8[0].mUnk_58.x;
-    data_020b6468.func_02026408(5, (u16) b0.x, -1);
-    data_020b6468.func_02026428(5, (u16) b0.y, -1);
-    data_020b6468.func_02026448(5, (u16) b0.z, -1);
+    gEnvEffectManage.SetEffectAngleX(5, (u16) b0.x, -1);
+    gEnvEffectManage.SetEffectAngleY(5, (u16) b0.y, -1);
+    gEnvEffectManage.SetEffectAngleZ(5, (u16) b0.z, -1);
 }
 
 void CSkyNormalState::func_v5(CSkyContext *a1) {}

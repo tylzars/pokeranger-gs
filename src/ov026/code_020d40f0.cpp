@@ -89,7 +89,7 @@ void CMultiPlayPartnerSelectScene::func_v22() {
     func_020624e4(0xe5);
     func_020624e4(0x1fb);
     func_02062474(0x31, 0x30);
-    v1 = data_ov026_020e6d70.mUnk_00.func_0202272c();
+    v1 = data_ov026_020e6d70.mUnk_00.GetRowCount();
     mUnk_23e4 = v1;
     v2 = v1 * 0x4;
     mUnk_23e0 = (s32 *) AllocMemory(v2, 4);

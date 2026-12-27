@@ -12,5 +12,5 @@
 #include "main/code_02023f64.h"
 #include "main/code_02052d68.h"
 
-void func_02022be4(void);
-void func_02022bfc(void);
+void RegisterBackupSyscalls(void);
+void RegisterStubSaveSyscalls(void);

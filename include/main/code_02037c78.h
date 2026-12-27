@@ -13,8 +13,8 @@
 struct Unk02037244X;
 struct Unk020305c4;
 struct Unk020305c4B;
-struct Unk02030ad0;
-struct Unk02030ad0B;
+struct EnvEffectParamRecord;
+struct AlphaRamp;
 struct Unk020382f0;
 struct Unk020382f0B;
 struct Unk02037244X;
@@ -28,7 +28,7 @@ struct Unk020382f0 {
     /* 0a0 */ s32 pad_a0[21];
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 pad_f8[3];
-    /* 104 */ struct Unk02030ad0 *mUnk_104[4];
+    /* 104 */ struct EnvEffectParamRecord *mUnk_104[4];
     /* 114 */ struct Unk020305c4 *mUnk_114[2];
     /* 11c */ s32 pad_11c[194];
     /* 424 */ struct UnkS16x2 *mUnk_424;

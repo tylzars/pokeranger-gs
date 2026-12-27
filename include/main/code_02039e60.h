@@ -10,7 +10,7 @@
 
 class IDrawableListener;
 struct Unk020305c4;
-struct Unk02030ad0;
+struct EnvEffectParamRecord;
 struct Unk020382f0;
 struct Unk020382f0B;
 struct Unk02037244X;
@@ -23,10 +23,10 @@ public:
     virtual ~CEnvEffectWaterGameFilter();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v19();
-    virtual void func_v20();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Start();
+    virtual void Stop();
     virtual void func_v27();
 
     /* 148 */ s32 mUnk_148;
@@ -40,11 +40,11 @@ public:
     virtual ~CEnvEffectEventSign();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v20();
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void Stop();
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();

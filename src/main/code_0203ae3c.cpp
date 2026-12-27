@@ -32,12 +32,12 @@ const struct Unk0209bdd8 data_0209c288[2] = {{0x1000, 0x1000, 0, 0xa, 0x1199, 0x
 
 CEnvEffectPokemonTeleport::CEnvEffectPokemonTeleport() {}
 
-void CEnvEffectPokemonTeleport::func_v6() {
+void CEnvEffectPokemonTeleport::Reset() {
     s32 v1;
 
-    CEnvEffectBase::func_v6();
+    CEnvEffectBase::Reset();
     v1 = 0;
-    mUnk_78 = v1;
+    mInstanceIndex = v1;
     mUnk_100 = v1;
     do {
         mUnk_104[v1] = 0;
@@ -45,12 +45,12 @@ void CEnvEffectPokemonTeleport::func_v6() {
         v1++;
     } while (v1 < 4);
     mUnk_174 = 2;
-    mUnk_58 = 2;
+    mDepthCount = 2;
     mUnk_198 = (struct Unk0203b020Z *) AllocMemory(mUnk_174 * 0x60, 4);
     mUnk_19c = (struct Unk0203ad40B *) AllocMemory(mUnk_174 * 0x60, 4);
 }
 
-void CEnvEffectPokemonTeleport::func_v7(void *a1) {
+void CEnvEffectPokemonTeleport::Setup(void *a1) {
     struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
     s32 v1 __attribute__((aligned(4)));
 
@@ -61,13 +61,13 @@ void CEnvEffectPokemonTeleport::func_v7(void *a1) {
         mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
     }
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
-    mUnk_74 = mUnk_f8->mUnk_06;
-    mUnk_88 = p1->mUnk_08;
-    mUnk_8c = p1->mUnk_0c;
-    func_v5(p1->mUnk_74);
+    mTimer = mUnk_f8->mUnk_06;
+    mX = p1->mUnk_08;
+    mY = p1->mUnk_0c;
+    SetEffectId(p1->mUnk_74);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     mUnk_114[0]->func_020305c4(&mUnk_124);
@@ -76,11 +76,11 @@ void CEnvEffectPokemonTeleport::func_v7(void *a1) {
     mUnk_f4 = 0;
     mUnk_ec = 1;
     mUnk_70 = 0;
-    mUnk_a8.mUnk_14 = 0x30;
+    mMaterial.mPolygonId = 0x30;
     func_v27(0);
 }
 
-void CEnvEffectPokemonTeleport::func_v8(u32 a1) {
+void CEnvEffectPokemonTeleport::Update(u32 a1) {
     s32 v1;
 
     for (v1 = 0;; v1++) {
@@ -105,7 +105,7 @@ void CEnvEffectPokemonTeleport::func_v29() {
     v1 = mUnk_f0;
     switch (v1) {
         case 0:
-            CEnvEffectBase::func_v18(1, -1);
+            CEnvEffectBase::SetVisible(1, -1);
             mUnk_f0 = 1;
         case 1:
             if (mUnk_124.func_020307c4(1) == 1) {
@@ -126,14 +126,14 @@ void CEnvEffectPokemonTeleport::func_v29() {
         case 4:
             if (mUnk_124.func_020307c4(1) == 1) {
                 mUnk_f0 = 2;
-                CEnvEffectBase::func_v18(0, -1);
-                mUnk_0c = 1;
+                CEnvEffectBase::SetVisible(0, -1);
+                mIsDone = 1;
             }
             break;
     }
     mUnk_164.func_02030e3c(0);
-    mUnk_a8.mUnk_18 = mUnk_164.mUnk_04;
-    func_020292c4(&mUnk_a8);
+    mMaterial.mAlpha = mUnk_164.mAlpha;
+    func_020292c4(&mMaterial);
     v4 = mUnk_198;
     v5 = mUnk_19c;
     for (v6 = 0; v6 < 2; v6++) {
@@ -167,7 +167,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
     IDrawableListener *v14;
 
     v1 = a1;
-    if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
+    if (mQuadListSizes[0] != 0 && mVisible == 1) {
         G3_MtxMode(3);
         v2 = 0;
         reg_G3_MTX_IDENTITY = v2;
@@ -176,23 +176,23 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
         v4 = mUnk_198;
         while (v2 < 2) {
             G3_PushMtx();
-            mUnk_a8.mUnk_14 = v4->mUnk_0c;
-            mUnk_a8.mUnk_18 = v3->mUnk_54.mUnk_04;
-            func_020292c4(&mUnk_a8);
-            MI_SendGXCommand(3, mUnk_1c, mUnk_24);
+            mMaterial.mPolygonId = v4->mUnk_0c;
+            mMaterial.mAlpha = v3->mUnk_54.mAlpha;
+            func_020292c4(&mMaterial);
+            MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             if (mUnk_f0 == 2) {
                 mUnk_124.mUnk_00.mUnk_0c = v4->mUnk_20.mUnk_00.mUnk_0c;
                 mUnk_124.mUnk_00.mUnk_10 = v4->mUnk_20.mUnk_00.mUnk_10;
             }
-            v5 = mUnk_98 << 0xc;
-            s32 tV21 = mUnk_9a;
+            v5 = mPivotX << 0xc;
+            s32 tV21 = mPivotY;
             v6 = mUnk_124.mUnk_00.mUnk_0c;
             v8 = tV21 << 0xc;
             v7 = FX_Mul(v5, v6) >> 0xc;
             v9 = mUnk_124.mUnk_00.mUnk_10;
             v10 = FX_Mul(v8, v9) >> 0xc;
-            v11 = mUnk_8c;
-            G3_Translate(mUnk_88, v11, 0);
+            v11 = mY;
+            G3_Translate(mX, v11, 0);
             if (v3->mUnk_0c == 1) {
                 v12 = v3->mUnk_10 >> 4 << 1;
                 G3_RotZ(FX_SinCosTable_[v12], FX_SinCosTable_[v12 + 1]);
@@ -200,7 +200,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
             G3_Translate(-v7, -v10, 0);
             v13 = mUnk_124.mUnk_00.mUnk_10;
             G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v13, 0x1000);
-            MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
+            MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             v3++;
             v4++;
@@ -217,7 +217,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
     v14->OnDrawDone();
 }
 
-void CEnvEffectPokemonTeleport::func_v20() {
+void CEnvEffectPokemonTeleport::Stop() {
     mUnk_f0 = 3;
 }
 
@@ -233,15 +233,15 @@ void CEnvEffectPokemonTeleport::func_v27(s32 a1) {
     v3 = mUnk_19c;
     while (v1 < 2) {
         v3->mUnk_54.mUnk_00 = mUnk_164.mUnk_00;
-        v3->mUnk_54.mUnk_01 = mUnk_164.mUnk_01;
+        v3->mUnk_54.mMode = mUnk_164.mMode;
         v3->mUnk_54.mUnk_02 = mUnk_164.mUnk_02;
-        v3->mUnk_54.mUnk_04 = mUnk_164.mUnk_04;
-        v3->mUnk_54.mUnk_06 = mUnk_164.mUnk_06;
-        v3->mUnk_54.mUnk_08 = mUnk_164.mUnk_08;
-        v3->mUnk_54.mUnk_0a = mUnk_164.mUnk_0a;
-        v4 = mUnk_90;
+        v3->mUnk_54.mAlpha = mUnk_164.mAlpha;
+        v3->mUnk_54.mGoalLevel = mUnk_164.mGoalLevel;
+        v3->mUnk_54.mLevel = mUnk_164.mLevel;
+        v3->mUnk_54.mLevelPerFrame = mUnk_164.mLevelPerFrame;
+        v4 = mWidth;
         v3->mUnk_04 = 0x80 - v4 / 2;
-        v5 = mUnk_94;
+        v5 = mHeight;
         v3->mUnk_08 = 0x60 - v5 / 2;
         v3->mUnk_0c = 1;
         if (v1 == 0) {
@@ -254,7 +254,7 @@ void CEnvEffectPokemonTeleport::func_v27(s32 a1) {
             func_02030dc8(&data_0209c274, &v3->mUnk_54);
         }
         v3++;
-        v2->mUnk_0c = v1 + ((mUnk_78 << 1) + 0x30);
+        v2->mUnk_0c = v1 + ((mInstanceIndex << 1) + 0x30);
         v2++;
         v1++;
     }
@@ -268,11 +268,11 @@ s32 CEnvEffectPokemonTeleport::func_v2(s32 a1, struct Unk020031ac *a2) {
 
 void CEnvEffectPokemonTeleport::func_v28() {}
 
-void CEnvEffectPokemonTeleport::func_v9() {
+void CEnvEffectPokemonTeleport::Release() {
     void *v1;
     void *v2;
 
-    CEnvEffectBase::func_v9();
+    CEnvEffectBase::Release();
     if (mUnk_198 != 0) {
         delete mUnk_198;
         mUnk_198 = 0;

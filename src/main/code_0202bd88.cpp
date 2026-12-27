@@ -47,16 +47,16 @@
 typedef s32 (*FN)(...);
 
 CEnvEffectLenzFlare::CEnvEffectLenzFlare() {
-    mUnk_80 = 0;
-    mUnk_84 = 0;
-    mUnk_8c = 0;
-    mUnk_88 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
+    mY = 0;
+    mX = 0;
 }
 
-void CEnvEffectLenzFlare::func_v6() {
-    CEnvEffectBase::func_v6();
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+void CEnvEffectLenzFlare::Reset() {
+    CEnvEffectBase::Reset();
+    mTextureWidth = 0;
+    mTextureHeight = 0;
     mUnk_ec = 0;
     mUnk_3c8.mUnk_04 = 0;
     mUnk_448 = 0;
@@ -120,8 +120,8 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
                 v2->mUnk_24 = data_0209bf3c[v1];
                 v2->mUnk_28 = v1 + 0x31;
             }
-            v2->mUnk_2c = mUnk_88;
-            v2->mUnk_30 = mUnk_8c + v1 * 0x20;
+            v2->mUnk_2c = mX;
+            v2->mUnk_30 = mY + v1 * 0x20;
             v2->mUnk_00.y = 0;
             v2->mUnk_00.z = 0;
             v2->mUnk_34 = 0x1000;
@@ -129,13 +129,13 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
             v1++;
         } while (v1 < mUnk_3f4);
     }
-    func_v25(0, 0);
+    SetLensFlareKind(0, 0);
 }
 
-void CEnvEffectLenzFlare::func_v7(void *a1) {
+void CEnvEffectLenzFlare::Setup(void *a1) {
     struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
     s32 v3;
-    struct Unk02030ad0 *v4 __attribute__((aligned(4)));
+    struct EnvEffectParamRecord *v4 __attribute__((aligned(4)));
 
     mUnk_48c.x = 0x100000;
     mUnk_48c.z = 0;
@@ -158,12 +158,12 @@ void CEnvEffectLenzFlare::func_v7(void *a1) {
         mUnk_3e8 = 0x28;
         mUnk_3ec = 1;
     }
-    func_v5(0xeb);
+    SetEffectId(0xeb);
     mUnk_440 = 0xe66;
     mUnk_444 = 0xe66;
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, 0);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
     for (v3 = 0; v3 < 4; v3++) {
@@ -171,24 +171,24 @@ void CEnvEffectLenzFlare::func_v7(void *a1) {
         if (v4 != 0) {
             mUnk_104[v3] = v4;
             mUnk_114[v3] = p1->mUnk_3c[v3];
-            mUnk_1a0[v3] = p1->mUnk_50[v3];
-            mUnk_1b4[v3] = p1->mUnk_60[v3];
-            func_02032ed8(v3, mUnk_104[v3]->mUnk_0b, mUnk_104[v3]->mUnk_0c, mUnk_104[v3]->mUnk_12);
-            func_02032f8c(v3, mUnk_1a0[v3], mUnk_1b4[v3]);
+            mTextures[v3] = p1->mUnk_50[v3];
+            mTexturePalettes[v3] = p1->mUnk_60[v3];
+            func_02032ed8(v3, mUnk_104[v3]->mWidth, mUnk_104[v3]->mHeight, mUnk_104[v3]->mUnk_12);
+            func_02032f8c(v3, mTextures[v3], mTexturePalettes[v3]);
             func_02032fe8(v3, mUnk_104[v3]);
         }
     }
     func_v27(0);
     mUnk_3c8.mUnk_00 = 0;
     mUnk_70 = 0;
-    mUnk_9e = 0x1e;
+    mAlpha = 0x1e;
     func_02033214();
-    func_v17(1);
-    func_v18(0, -1);
+    SetEnabled(1);
+    SetVisible(0, -1);
 }
 
-void CEnvEffectLenzFlare::func_v9() {
-    CEnvEffectBase::func_v9();
+void CEnvEffectLenzFlare::Release() {
+    CEnvEffectBase::Release();
     if (mUnk_4c8 == 0) {
         return;
     }
@@ -198,7 +198,7 @@ void CEnvEffectLenzFlare::func_v9() {
 
 const struct Unk0202c210Z data_0209be58 = {{0, 0, -4096}};
 
-void CEnvEffectLenzFlare::func_v8(u32 a1) {
+void CEnvEffectLenzFlare::Update(u32 a1) {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -231,16 +231,16 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
     struct Unk0202c210Z b40;
     struct Unk0202c210Z b28;
 
-    if (mUnk_14 == 0) {
+    if (mEnabled == 0) {
         return;
     }
     if (mUnk_3c8.mUnk_00 == 0) {
         mUnk_3c8.mUnk_00 = 1;
-        CEnvEffectBase::func_v18(1, -1);
+        CEnvEffectBase::SetVisible(1, -1);
         if (mUnk_3c8.mUnk_04 == 1) {
-            mUnk_78 = 0;
+            mInstanceIndex = 0;
         } else {
-            mUnk_78 = 1;
+            mInstanceIndex = 1;
         }
     }
     MTX_Identity43_(&b124);
@@ -287,26 +287,26 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
             if (mUnk_3c8.mUnk_04 == 1) {
                 func_0202ca08();
             } else if (v6 == 0) {
-                v22 = v14->mUnk_90.mUnk_08;
+                v22 = v14->mUnk_90.mLevel;
                 v21 = mUnk_3d0 == 1 ? 0xeeb : 0xf33;
                 mUnk_3e8 = mUnk_440;
                 if (mUnk_440 <= v21) {
                     if (mUnk_3d0 == 1) {
                         func_02030dc8(&data_0209be7a[0], &v14->mUnk_90);
-                        v14->mUnk_90.mUnk_08 = v22;
+                        v14->mUnk_90.mLevel = v22;
                     }
                     mUnk_3d0 = 0;
                 } else {
-                    if (mUnk_10 == 0) {
+                    if (mVisible == 0) {
                         if (mUnk_3d0 == 0) {
                             mUnk_3f0 = 0;
                             mUnk_3d0 = 1;
                             mUnk_3e8 = 0x28;
                             func_02030dc8(&data_0209be7a[1], &v14->mUnk_90);
-                            v14->mUnk_90.mUnk_08 = mUnk_4c8->mUnk_6c2;
+                            v14->mUnk_90.mLevel = mUnk_4c8->mUnk_6c2;
                         }
                     }
-                    CEnvEffectBase::func_v18(1, -1);
+                    CEnvEffectBase::SetVisible(1, -1);
                     v23 = mUnk_440;
                     v24 = v23 - mUnk_444;
                     if (v24 < 0) {
@@ -330,10 +330,10 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
                     }
                 }
                 v14->mUnk_90.func_02030e3c(0);
-                v34 = v14->mUnk_90.mUnk_04;
+                v34 = v14->mUnk_90.mAlpha;
                 v35 = v34;
                 if (v34 <= 1) {
-                    CEnvEffectBase::func_v18(0, -1);
+                    CEnvEffectBase::SetVisible(0, -1);
                 }
                 mUnk_3ec = v35;
                 v37 = mUnk_43c;
@@ -390,10 +390,10 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
 
     v1 = a1;
     v2 = 0;
-    if (mUnk_3c[0] != 0) {
-        v3 = mUnk_10;
+    if (mQuadListSizes[0] != 0) {
+        v3 = mVisible;
         if (v3 == 1) {
-            v4 = mUnk_14;
+            v4 = mEnabled;
             if (v4 == 1) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 4;
                 *(vu16 *) 0x4000340 = 1;
@@ -403,19 +403,19 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     G3_Identity();
                     G3_MtxMode(1);
                     v9 = v7->mUnk_24;
-                    v10 = mUnk_3c8.mUnk_04 == 0 ? mUnk_4c8->mUnk_6c2 : mUnk_9e;
+                    v10 = mUnk_3c8.mUnk_04 == 0 ? mUnk_4c8->mUnk_6c2 : mAlpha;
                     v11 = v7->mUnk_18;
                     if (v11 > v10) {
-                        mUnk_27c[v9].mUnk_18 = v10;
+                        mMaterials[v9].mAlpha = v10;
                     } else {
-                        mUnk_27c[v9].mUnk_18 = v11;
+                        mMaterials[v9].mAlpha = v11;
                     }
-                    mUnk_27c[v9].mUnk_20 = v7->mUnk_1a;
-                    mUnk_27c[v9].mUnk_14 = v7->mUnk_28;
-                    mUnk_27c[v9].mUnk_1c = 0x800;
-                    func_020292c4(&mUnk_27c[v9]);
-                    MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-                    func_02029424(&mUnk_330[v9], 0);
+                    mMaterials[v9].mColor = v7->mUnk_1a;
+                    mMaterials[v9].mPolygonId = v7->mUnk_28;
+                    mMaterials[v9].mPolygonFlags = 0x800;
+                    func_020292c4(&mMaterials[v9]);
+                    MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
+                    func_02029424(&mQuads[v9], 0);
                     G3_PushMtx();
                     v13 = func_0202c7e4_mul(mUnk_254[v9], v7->mUnk_34);
                     v14 = func_0202c7e4_mul(mUnk_268[v9], v7->mUnk_34);
@@ -425,7 +425,7 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     G3_Translate(-v20, -v21, 0);
                     v18 = v7->mUnk_34;
                     G3_Scale(v18, v18, 0x1000);
-                    MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
+                    MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                     G3_PopMtx(1);
                     v7++;
                     v2++;
@@ -443,11 +443,11 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
 
 void CEnvEffectLenzFlare::func_0202ca08() {
     if (mUnk_440 <= 0xb99) {
-        CEnvEffectBase::func_v18(0, -1);
+        CEnvEffectBase::SetVisible(0, -1);
     } else {
-        CEnvEffectBase::func_v18(1, -1);
+        CEnvEffectBase::SetVisible(1, -1);
     }
-    if (mUnk_10 != 0) {
+    if (mVisible != 0) {
         return;
     }
     mUnk_438 = 0x3c00;
@@ -459,7 +459,7 @@ void CEnvEffectLenzFlare::func_0202ca60() {
     u16 v4;
 
     v1 = mUnk_4c8;
-    if (mUnk_10 == 1) {
+    if (mVisible == 1) {
         if (v1->mUnk_6be < 0xc00) {
             v1->mUnk_6be += 0x10;
         } else {
@@ -481,7 +481,7 @@ const u16 data_0209be98[6][3] = {{0x1f0, 0x1f0, 0x1f0}, {0x1f0, 0x1a0, 0x180}, {
 
 const u8 data_0209be50[8] = {0xb, 0xb, 4, 3, 0, 0, 0, 0};
 
-s32 CEnvEffectLenzFlare::func_v25(s32 a1, s32 a2) {
+s32 CEnvEffectLenzFlare::SetLensFlareKind(s32 a1, s32 a2) {
     s32 v1;
     s32 v3;
     struct Unk0202cadcE *v4;
@@ -504,39 +504,39 @@ s32 CEnvEffectLenzFlare::func_v25(s32 a1, s32 a2) {
     }
 }
 
-void CEnvEffMassPrimBase::func_v24(s32 a1) {
-    mUnk_9e = 1;
-    CEnvEffectBase::func_v18(0, -1);
-    mUnk_e8 = 0;
+void CEnvEffMassPrimBase::FadeOut(s32 a1) {
+    mAlpha = 1;
+    CEnvEffectBase::SetVisible(0, -1);
+    mIsFadedIn = 0;
 }
 
-void CEnvEffMassPrimBase::func_v23(s32 a1) {
-    mUnk_9e = mUnk_9c;
-    CEnvEffectBase::func_v18(1, -1);
-    mUnk_e8 = 1;
+void CEnvEffMassPrimBase::FadeIn(s32 a1) {
+    mAlpha = mMaxAlpha;
+    CEnvEffectBase::SetVisible(1, -1);
+    mIsFadedIn = 1;
 }
 
 void CEnvEffectLenzFlare::func_v28() {}
 
-void CEnvEffectLenzFlare::func_v20() {
-    func_v17(0);
-    func_v18(0, -1);
+void CEnvEffectLenzFlare::Stop() {
+    SetEnabled(0);
+    SetVisible(0, -1);
 }
 
-void CEnvEffectLenzFlare::func_v19() {
-    func_v17(1);
-    func_v18(1, -1);
+void CEnvEffectLenzFlare::Start() {
+    SetEnabled(1);
+    SetVisible(1, -1);
 }
 
-void CEnvEffectLenzFlare::func_v16(s32 a1) {
+void CEnvEffectLenzFlare::SetAngleZ(s32 a1) {
     mUnk_404 = a1;
 }
 
-void CEnvEffectLenzFlare::func_v15(s32 a1) {
+void CEnvEffectLenzFlare::SetAngleY(s32 a1) {
     mUnk_408 = (u16) (-0x4000 - a1);
 }
 
-void CEnvEffectLenzFlare::func_v14(s32 a1) {
+void CEnvEffectLenzFlare::SetAngleX(s32 a1) {
     mUnk_40c = (u16) -a1;
 }
 

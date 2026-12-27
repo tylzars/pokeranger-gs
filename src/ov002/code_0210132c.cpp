@@ -1433,17 +1433,17 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
                         gSoundManager.StartStreamTwin(0x17c, 0x40);
                         break;
                 }
-                UnkStruct_02023088 v2 __attribute__((aligned(4)));
+                EnvEffectParams v2 __attribute__((aligned(4)));
                 s16 *v4;
 
-                v2.mUnk_02 = 0xe;
-                *(Unk020031ac *) &v2.mUnk_34 = *mUnk_08->GetPosition();
+                v2.mEffectId = 0xe;
+                *(Unk020031ac *) &v2.mPosition = *mUnk_08->GetPosition();
                 v4 = (s16 *) mUnk_08->mAnimPlayer.GetPoint(1);
                 if (v4) {
-                    v2.mUnk_34.mUnk_00 += v4[0] << 4;
-                    v2.mUnk_34.mUnk_04 += (v4[1] - v4[2]) << 4;
+                    v2.mPosition.mUnk_00 += v4[0] << 4;
+                    v2.mPosition.mUnk_04 += (v4[1] - v4[2]) << 4;
                 }
-                data_020b6468.func_020237f0((&v2));
+                gEnvEffectManage.SpawnEffect((&v2));
                 a1->mUnk_b0.mUnk_5c = 1;
                 a1->mUnk_b0.mUnk_60 = 2;
                 mUnk_08->func_v36();

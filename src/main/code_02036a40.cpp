@@ -32,53 +32,53 @@
 
 CEnvEffectPrimTriSurfaceWater::CEnvEffectPrimTriSurfaceWater() {}
 
-void CEnvEffectPrimTriSurfaceWater::func_v6() {
-    CEnvEffectPrimTri::func_v6();
+void CEnvEffectPrimTriSurfaceWater::Reset() {
+    CEnvEffectPrimTri::Reset();
 }
 
-void CEnvEffectPrimTriSurfaceWater::func_v7(void *a1) {
-    CEnvEffectPrimTri::func_v7(a1);
+void CEnvEffectPrimTriSurfaceWater::Setup(void *a1) {
+    CEnvEffectPrimTri::Setup(a1);
     mUnk_e8 = 0;
     mUnk_154 = 0;
-    CEnvEffectBase::func_v18(0, -1);
+    CEnvEffectBase::SetVisible(0, -1);
 }
 
 const u8 data_0209c1b4[12] = {3, 0, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0};
 
-void CEnvEffectPrimTriSurfaceWater::func_v8(u32 a1) {
+void CEnvEffectPrimTriSurfaceWater::Update(u32 a1) {
     s32 v1;
     s32 v2;
 
     v1 = mUnk_e8;
     switch (v1) {
         case 0:
-            CEnvEffectBase::func_v18(0, -1);
+            CEnvEffectBase::SetVisible(0, -1);
             break;
         case 1:
             func_02030dc8((const struct Unk0209bdb8 *) data_0209c1b4, &mUnk_158);
-            mUnk_a8.mUnk_18 = mUnk_158.mUnk_04;
-            CEnvEffectBase::func_v18(1, -1);
-            mUnk_74 = 0x3b;
+            mMaterial.mAlpha = mUnk_158.mAlpha;
+            CEnvEffectBase::SetVisible(1, -1);
+            mTimer = 0x3b;
             mUnk_e8 = 2;
             break;
         case 2:
-            v2 = mUnk_74;
+            v2 = mTimer;
             if (v2 == 0) {
                 mUnk_e8 = 0;
             } else {
-                mUnk_74 = v2 - 1;
+                mTimer = v2 - 1;
             }
             mUnk_158.func_02030e3c(0);
-            mUnk_a8.mUnk_18 = mUnk_158.mUnk_04;
-            func_020292c4(&mUnk_a8);
+            mMaterial.mAlpha = mUnk_158.mAlpha;
+            func_020292c4(&mMaterial);
             break;
     }
     CEnvEffectPrimTri::func_v27();
 }
 
-void CEnvEffectPrimTriSurfaceWater::func_v19() {
+void CEnvEffectPrimTriSurfaceWater::Start() {
     if (mUnk_e8 == 2) {
-        mUnk_74 = 0x3b;
+        mTimer = 0x3b;
     } else {
         mUnk_e8 = 1;
     }
@@ -88,8 +88,8 @@ void CEnvEffectPrimTriSurfaceWater::func_v3(IDrawableListener *a1) {
     CEnvEffectPrimTri::func_v3(a1);
 }
 
-void CEnvEffectPrimTriSurfaceWater::func_v9() {
-    CEnvEffectPrimTri::func_v9();
+void CEnvEffectPrimTriSurfaceWater::Release() {
+    CEnvEffectPrimTri::Release();
 }
 
 CEnvEffectPrimTriSurfaceWater::~CEnvEffectPrimTriSurfaceWater() {}

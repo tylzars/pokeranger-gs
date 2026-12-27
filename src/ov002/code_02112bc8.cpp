@@ -85,17 +85,17 @@ void CCommuTextPrimitive::func_v4() {
     func_ov002_02113408();
     func_ov002_02113460();
     func_ov002_02113628(0);
-    mUnk_3c.mUnk_00 = mUnk_fc;
-    mUnk_3c.mUnk_04 = mUnk_100;
+    mUnk_3c.mTexture = mUnk_fc;
+    mUnk_3c.mTexturePalette = mUnk_100;
     v2 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     gRandContext.mValue = v2;
-    mUnk_3c.mUnk_14 = (u16) ((v2 >> 0x10) * 0x8 >> 0x10) + 0x30;
-    mUnk_3c.mUnk_08 = 0;
-    mUnk_3c.mUnk_0c = 0;
-    mUnk_3c.mUnk_10 = 0;
-    mUnk_3c.mUnk_18 = mUnk_38;
-    mUnk_3c.mUnk_1c = 0;
-    mUnk_3c.mUnk_20 = 0x7fff;
+    mUnk_3c.mPolygonId = (u16) ((v2 >> 0x10) * 0x8 >> 0x10) + 0x30;
+    mUnk_3c.mRepeatMode = 0;
+    mUnk_3c.mFlipMode = 0;
+    mUnk_3c.mPaletteIndex = 0;
+    mUnk_3c.mAlpha = mUnk_38;
+    mUnk_3c.mPolygonFlags = 0;
+    mUnk_3c.mColor = 0x7fff;
     func_ov002_021131b0(&mUnk_3c);
     mUnk_60.mUnk_04 = 0x40;
     mUnk_60.mUnk_08 = mUnk_60.mUnk_0a = 0;
@@ -277,7 +277,7 @@ void CCommuTextPrimitive::func_v9(struct Unk020031ac a1) {
     func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
 }
 
-void CCommuTextPrimitive::func_ov002_021131b0(struct Unk02029298B *a1) {
+void CCommuTextPrimitive::func_ov002_021131b0(struct EnvEffectMaterial *a1) {
     mUnk_10 = AllocMemory(0x40, 4);
     func_ov002_021131dc(a1);
 }

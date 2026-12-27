@@ -92,12 +92,15 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     InitRandom();
     checkValue = 0x2d67901;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    checkValue +=
-        (~(u32) func_02022be4 == func_ov000_020d058c((void (*)()) CallAndComplement, func_02022be4, 0)) * 0x8c294;
-    checkValue +=
-        (~(u32) func_02022be4 == func_ov000_020d0514((void (*)()) CallAndComplement, func_02022be4, 0)) * 0x1a47bc;
-    checkValue +=
-        (~(u32) func_02022bfc == func_ov000_020d0460((void (*)()) CallAndComplement, func_02022bfc, 0)) * 0x244d;
+    checkValue += (~(u32) RegisterBackupSyscalls ==
+                   func_ov000_020d058c((void (*)()) CallAndComplement, RegisterBackupSyscalls, 0)) *
+                  0x8c294;
+    checkValue += (~(u32) RegisterBackupSyscalls ==
+                   func_ov000_020d0514((void (*)()) CallAndComplement, RegisterBackupSyscalls, 0)) *
+                  0x1a47bc;
+    checkValue += (~(u32) RegisterStubSaveSyscalls ==
+                   func_ov000_020d0460((void (*)()) CallAndComplement, RegisterStubSaveSyscalls, 0)) *
+                  0x244d;
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     InitRandomAndHeaps(params->mFirstHeapSize, params->mSecondHeapSize, checkValue);
     gHeaps.SetCurrent(0);
@@ -136,7 +139,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     gPaletteFiles.LoadPaletteFile(1, 0x1000117);
     gMessageFiles.Init();
     data_020bd2ac.func_0204efcc(-1);
-    func_020227d8()->func_02022848();
+    GetBackupScript()->Init();
     gHeaps.SetCurrent(2);
     gScreenFaders.Init();
     gScreenFaders.SetMaxBrightness(0);

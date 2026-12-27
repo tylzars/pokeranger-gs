@@ -183,29 +183,29 @@ void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
     Unk020031ac *v2;
     s32 v3;
 
-    UnkStruct_02023088 sp0;
+    EnvEffectParams sp0;
     v1 = mUnk_868;
     switch (v1) {
         case 0:
             mUnk_930 = 0x1e2;
-            sp0.mUnk_02 = 0x27;
+            sp0.mEffectId = 0x27;
             break;
         case 1:
             mUnk_930 = -1;
-            sp0.mUnk_02 = 0x28;
+            sp0.mEffectId = 0x28;
             break;
         case 2:
             mUnk_930 = 0x1e2;
-            sp0.mUnk_02 = 0x2a;
+            sp0.mEffectId = 0x2a;
             break;
     }
     v2 = GetPosition();
-    sp0.mUnk_34.mUnk_00 = v2->mUnk_00;
+    sp0.mPosition.mUnk_00 = v2->mUnk_00;
     v3 = v2->mUnk_04;
-    sp0.mUnk_04 = a1;
-    sp0.mUnk_34.mUnk_04 = v3;
-    sp0.mUnk_0a = mUnk_92c;
-    data_020b6468.func_02023a98(&sp0);
+    sp0.mDuration = a1;
+    sp0.mPosition.mUnk_04 = v3;
+    sp0.mAngle = mUnk_92c;
+    gEnvEffectManage.AddEmitterForEffect(&sp0);
 }
 
 s32 CFieldTargetObjectSpout::func_v35(s32 a1) {

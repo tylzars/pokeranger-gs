@@ -398,11 +398,11 @@ void UnkStruct_020bcf0c::func_0204b820(s32 a1) {
 }
 
 s32 *UnkStruct_020bcf0c::func_0204b854(s32 a1) {
-    return (s32 *) mUnk_00.func_02022754(a1);
+    return (s32 *) mUnk_00.GetRow(a1);
 }
 
 s32 UnkStruct_020bcf0c::func_0204b860() {
-    return mUnk_00.func_0202272c();
+    return mUnk_00.GetRowCount();
 }
 
 UnkStruct_020bcf0c data_020bcf0c;

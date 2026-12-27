@@ -89,13 +89,13 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
             return;
         }
         if (mUnk_3ffc == 0) {
-            v4 = data_020b6468.func_02023648(0xf2);
+            v4 = gEnvEffectManage.AddEffect(0xf2);
             Unk020031ac *pos = GetPosition();
             Unk020031ac from = *pos;
             from.mUnk_00 -= 0x100000;
             from.mUnk_04 += 0x18000;
-            data_020b6468.func_02025dfc(0xf2, v4, &from);
-            data_020b6468.func_02025e2c(0xf2, v4, 0x800);
+            gEnvEffectManage.SetSlotPosition(0xf2, v4, &from);
+            gEnvEffectManage.SetSlotDrawOrder(0xf2, v4, 0x800);
         }
         v7 = mUnk_3ffc + 1;
         mUnk_3ffc = v7;

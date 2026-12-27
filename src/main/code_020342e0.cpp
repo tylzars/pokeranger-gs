@@ -36,16 +36,16 @@ typedef s32 (*FN)(...);
 
 CEnvEffectSpot::CEnvEffectSpot() {
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
 }
 
-void CEnvEffectSpot::func_v6() {
-    CEnvEffectBase::func_v6();
-    mUnk_58 = 0x28;
+void CEnvEffectSpot::Reset() {
+    CEnvEffectBase::Reset();
+    mDepthCount = 0x28;
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
     mUnk_f0 = 0;
     func_0203435c(-0x40, -0x40, 0x80, 0x80);
 }
@@ -54,25 +54,25 @@ void CEnvEffectSpot::func_0203435c(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
 
-    mUnk_88 = a1;
-    mUnk_8c = a2;
-    mUnk_90 = a3;
-    mUnk_94 = a4;
-    v1 = mUnk_90;
-    mUnk_98 = v1 / 2;
-    v2 = mUnk_94;
-    mUnk_9a = v2 / 2;
+    mX = a1;
+    mY = a2;
+    mWidth = a3;
+    mHeight = a4;
+    v1 = mWidth;
+    mPivotX = v1 / 2;
+    v2 = mHeight;
+    mPivotY = v2 / 2;
 }
 
-void CEnvEffectSpot::func_v10(struct Unk020031ac *a1, s32 a2) {
-    mUnk_88 = a1->mUnk_00 >> 0xc;
-    mUnk_8c = a1->mUnk_04 >> 0xc;
+void CEnvEffectSpot::SetPosition(struct Unk020031ac *a1, s32 a2) {
+    mX = a1->mUnk_00 >> 0xc;
+    mY = a1->mUnk_04 >> 0xc;
 }
 
-void CEnvEffectSpot::func_v11(struct Unk020031ac *a1, s32 a2) {
+void CEnvEffectSpot::SetScale(struct Unk020031ac *a1, s32 a2) {
     s32 v1;
 
-    v1 = ((s64) a1->mUnk_00 & -0x1000) / mUnk_90;
+    v1 = ((s64) a1->mUnk_00 & -0x1000) / mWidth;
     mUnk_ec = v1;
     mUnk_e8 = MUL_FIXED12_ROUNDED(v1, 2);
 }
@@ -86,12 +86,12 @@ static inline void SetUnkF0_02034400(CEnvEffectSpot *a0, s32 x) {
 }
 
 #pragma opt_propagation off
-void CEnvEffectSpot::func_v7(void *a1) {
+void CEnvEffectSpot::Setup(void *a1) {
     struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1;
     CTexture *v2;
     struct TexturePalette *v3;
-    struct Unk020293ecB sp4;
+    struct EnvEffectQuad sp4;
     s32 n;
 
     func_0203435c(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10, p1->mUnk_14);
@@ -103,45 +103,45 @@ void CEnvEffectSpot::func_v7(void *a1) {
     mUnk_100[1] = v3;
     mUnk_f8[0] = p1->mUnk_24;
     mUnk_100[0] = p1->mUnk_28;
-    mUnk_80 = n << v2->mWidthCode;
-    mUnk_84 = n << v2->mHeightCode;
+    mTextureWidth = n << v2->mWidthCode;
+    mTextureHeight = n << v2->mHeightCode;
     mUnk_ec = 0x1000;
     mUnk_e8 = 0x800;
     mUnk_f4 = 0x3f;
-    mUnk_a8.mUnk_00 = v2;
-    mUnk_a8.mUnk_04 = v3;
-    mUnk_a8.mUnk_14 = mUnk_f4;
-    mUnk_a8.mUnk_08 = 0;
-    mUnk_a8.mUnk_0c = 0;
-    mUnk_a8.mUnk_10 = 0;
-    mUnk_a8.mUnk_18 = p1->mUnk_20;
-    mUnk_a8.mUnk_1c = 0x800;
-    mUnk_a8.mUnk_20 = 0x7ed6;
-    func_02029298(&mUnk_a8);
+    mMaterial.mTexture = v2;
+    mMaterial.mTexturePalette = v3;
+    mMaterial.mPolygonId = mUnk_f4;
+    mMaterial.mRepeatMode = 0;
+    mMaterial.mFlipMode = 0;
+    mMaterial.mPaletteIndex = 0;
+    mMaterial.mAlpha = p1->mUnk_20;
+    mMaterial.mPolygonFlags = 0x800;
+    mMaterial.mColor = 0x7ed6;
+    func_02029298(&mMaterial);
     sp4.mUnk_02 = 2;
     sp4.mUnk_00 = 0;
-    sp4.mUnk_0a = 0;
-    sp4.mUnk_08 = 0;
+    sp4.mTexS = 0;
+    sp4.mTexT = 0;
     sp4.mUnk_14 = 0;
     sp4.mUnk_18 = 0;
-    sp4.mUnk_04 = ((n * 2 + 3) & ~3) + n * 8 + 32;
-    sp4.mUnk_0c = mUnk_90;
-    sp4.mUnk_0e = mUnk_90;
-    sp4.mUnk_10 = mUnk_80;
-    sp4.mUnk_12 = mUnk_84;
+    sp4.mBufferSize = ((n * 2 + 3) & ~3) + n * 8 + 32;
+    sp4.mWidth = mWidth;
+    sp4.mHeight = mWidth;
+    sp4.mUnk_10 = mTextureWidth;
+    sp4.mUnk_12 = mTextureHeight;
     func_020293ec(&sp4, 0);
 }
 
 #pragma opt_propagation reset
 
-void CEnvEffectSpot::func_v9() {
-    CEnvEffectBase::func_v9();
+void CEnvEffectSpot::Release() {
+    CEnvEffectBase::Release();
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
 }
 
-void CEnvEffectSpot::func_v8(u32 a1) {
+void CEnvEffectSpot::Update(u32 a1) {
     mUnk_70 = (u16) (++mUnk_70);
 }
 
@@ -161,28 +161,28 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
     IDrawableListener *v12;
 
     v1 = a1;
-    if (mUnk_10 == 1) {
-        if (mUnk_3c[0] != 0) {
+    if (mVisible == 1) {
+        if (mQuadListSizes[0] != 0) {
             for (v2 = 0; v2 < 2; v2++) {
                 G3_MtxMode(3);
                 G3_Identity();
                 G3_MtxMode(1);
-                mUnk_a8.mUnk_00 = (mUnk_f8[v2]);
-                mUnk_a8.mUnk_04 = (mUnk_100[v2]);
+                mMaterial.mTexture = (mUnk_f8[v2]);
+                mMaterial.mTexturePalette = (mUnk_100[v2]);
                 if (v2 == 0) {
-                    mUnk_a8.mUnk_18 = 0x1f;
-                    mUnk_a8.mUnk_1c = 0;
+                    mMaterial.mAlpha = 0x1f;
+                    mMaterial.mPolygonFlags = 0;
                 } else {
-                    mUnk_a8.mUnk_18 = 1;
-                    mUnk_a8.mUnk_1c = 0x800;
+                    mMaterial.mAlpha = 1;
+                    mMaterial.mPolygonFlags = 0x800;
                 }
-                func_020292c4(&mUnk_a8);
-                DC_FlushRange(mUnk_1c, mUnk_24);
-                MI_SendGXCommand(3, mUnk_1c, mUnk_24);
+                func_020292c4(&mMaterial);
+                DC_FlushRange(mMaterialList, mMaterialListSize);
+                MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                 G3_PushMtx();
                 v3 = mUnk_ec;
-                v4 = mUnk_98 << 0xc;
-                v5 = mUnk_9a << 0xc;
+                v4 = mPivotX << 0xc;
+                v5 = mPivotY << 0xc;
                 if (v2 == 0) {
                     v11 = v3 + mUnk_e8;
                     v6 = FX_SinCosTable_[((u16) (mUnk_70 << 8) >> 4) * 2];
@@ -192,11 +192,11 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                 v8 = MUL_FIXED12_ROUNDED(v5, v3);
                 v11 = v7 >> 0xc;
                 v9 = v8 >> 0xc;
-                G3_Translate(mUnk_88 - v11, mUnk_8c - v9, 0);
+                G3_Translate(mX - v11, mY - v9, 0);
                 G3_Translate(v11, v9, 0);
                 G3_Translate(-v11, -v9, 0);
                 G3_Scale(v3, v3, 0x1000);
-                MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
+                MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                 G3_PopMtx(1);
             }
         }
@@ -215,7 +215,7 @@ s32 CEnvEffectSpot::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-s32 CEnvEffectSpot::func_v4() {
+s32 CEnvEffectSpot::GetEffectId() {
     return 0xe8;
 }
 

@@ -47,23 +47,23 @@ typedef s32 (*FN)(...);
 
 CEnvEfParamPrim::CEnvEfParamPrim() {
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
-    mUnk_58 = -4;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
+    mDepthCount = -4;
 }
 
-void CEnvEfParamPrim::func_v6() {
+void CEnvEfParamPrim::Reset() {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = 0;
     mUnk_04 = v1;
     mUnk_08 = 0;
-    mUnk_58 = 1;
-    mUnk_50 = v1;
-    mUnk_10 = v1;
+    mDepthCount = 1;
+    mQuadListIndex = v1;
+    mVisible = v1;
     mUnk_70 = v1;
-    mUnk_80 = v1;
-    mUnk_84 = v1;
+    mTextureWidth = v1;
+    mTextureHeight = v1;
     mUnk_f4 = v1;
     mUnk_f8 = v1;
     mUnk_e8 = v1;
@@ -83,69 +83,69 @@ void CEnvEfParamPrim::func_v6() {
     mUnk_f0 = v1;
     mUnk_ec = v1;
     mUnk_110 = v1;
-    mUnk_9e = 0x1f;
+    mAlpha = 0x1f;
     do {
         mUnk_134[v1] = 0;
         v1++;
     } while (v1 < 4);
     mUnk_130 = 0;
     func_02029678(0x40, 0x40, 0x80, 0x80, 0);
-    mUnk_20 = 0;
+    mCornerOffsets = 0;
 }
 
-void CEnvEfParamPrim::func_v7(void *a1) {
+void CEnvEfParamPrim::Setup(void *a1) {
     struct Unk020270cc *b1 = (struct Unk020270cc *) a1;
-    Unk02030ad0 *v1 __attribute__((aligned(4)));
+    EnvEffectParamRecord *v1 __attribute__((aligned(4)));
     CTexture *v2;
-    struct Unk02029298B *v3;
-    Unk020293ecB *v4;
+    struct EnvEffectMaterial *v3;
+    EnvEffectQuad *v4;
 
     v1 = b1->mUnk_10;
-    func_02029678(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10->mUnk_0b, v1->mUnk_0c, v1->mUnk_12);
+    func_02029678(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10->mWidth, v1->mHeight, v1->mUnk_12);
     mUnk_128 = v1;
-    mUnk_74 = v1->mUnk_06;
+    mTimer = v1->mUnk_06;
     mUnk_124 = b1->mUnk_84;
     mUnk_12c = b1->mUnk_14;
     mUnk_130 = b1->mUnk_3c[1];
     mUnk_134[3] = b1->mUnk_3c[3];
     v2 = b1->mUnk_00;
     if (v2) {
-        mUnk_a0 = v2;
-        mUnk_a4 = b1->mUnk_04;
-        mUnk_80 = 8 << mUnk_a0->mWidthCode;
-        mUnk_84 = 8 << mUnk_a0->mHeightCode;
+        mTexture = v2;
+        mTexturePalette = b1->mUnk_04;
+        mTextureWidth = 8 << mTexture->mWidthCode;
+        mTextureHeight = 8 << mTexture->mHeightCode;
     } else {
-        mUnk_84 = 0x10;
-        mUnk_80 = 0x10;
+        mTextureHeight = 0x10;
+        mTextureWidth = 0x10;
     }
-    mUnk_a8.mUnk_00 = mUnk_a0;
-    mUnk_a8.mUnk_04 = mUnk_a4;
-    mUnk_a8.mUnk_14 = 0;
-    mUnk_a8.mUnk_08 = 0;
-    mUnk_a8.mUnk_0c = 0;
-    mUnk_a8.mUnk_10 = 0;
-    mUnk_a8.mUnk_18 = b1->mUnk_10->mUnk_0e;
-    mUnk_a8.mUnk_1c = 0;
-    v3 = &mUnk_a8;
-    mUnk_a8.mUnk_20 = b1->mUnk_88;
-    if (mUnk_1c == 0) {
+    mMaterial.mTexture = mTexture;
+    mMaterial.mTexturePalette = mTexturePalette;
+    mMaterial.mPolygonId = 0;
+    mMaterial.mRepeatMode = 0;
+    mMaterial.mFlipMode = 0;
+    mMaterial.mPaletteIndex = 0;
+    mMaterial.mAlpha = b1->mUnk_10->mAlpha;
+    mMaterial.mPolygonFlags = 0;
+    v3 = &mMaterial;
+    mMaterial.mColor = b1->mUnk_88;
+    if (mMaterialList == 0) {
         func_02029298(v3);
     } else {
         func_020292c4(v3);
     }
     mUnk_cc.mUnk_00 = 0;
     mUnk_cc.mUnk_02 = 0;
-    mUnk_cc.mUnk_04 = 0x38;
+    mUnk_cc.mBufferSize = 0x38;
     mUnk_cc.mUnk_14 = 0;
     mUnk_cc.mUnk_18 = 0;
     v4 = &mUnk_cc;
-    mUnk_cc.mUnk_0a = b1->mUnk_10->mUnk_09;
-    mUnk_cc.mUnk_08 = b1->mUnk_10->mUnk_0a;
-    mUnk_cc.mUnk_0c = mUnk_90;
-    mUnk_cc.mUnk_0e = mUnk_94;
-    mUnk_cc.mUnk_10 = mUnk_80;
-    mUnk_cc.mUnk_12 = mUnk_84;
-    if (mUnk_28[0] == 0) {
+    mUnk_cc.mTexS = b1->mUnk_10->mTexS;
+    mUnk_cc.mTexT = b1->mUnk_10->mTexT;
+    mUnk_cc.mWidth = mWidth;
+    mUnk_cc.mHeight = mHeight;
+    mUnk_cc.mUnk_10 = mTextureWidth;
+    mUnk_cc.mUnk_12 = mTextureHeight;
+    if (mQuadLists[0] == 0) {
         func_020293ec(v4, 0);
     } else {
         func_02029424(v4, 0);
@@ -154,24 +154,24 @@ void CEnvEfParamPrim::func_v7(void *a1) {
     func_02029424(&mUnk_cc, 0);
     mUnk_12c->func_020305c4(&mUnk_184);
     mUnk_128->func_02030ad0(&mUnk_1c4, 1);
-    CEnvEffectBase::func_v18(0, -1);
+    CEnvEffectBase::SetVisible(0, -1);
 }
 
-void CEnvEfParamPrim::func_v9() {
-    CEnvEffectBase::func_v9();
+void CEnvEfParamPrim::Release() {
+    CEnvEffectBase::Release();
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
 }
 
-const struct Unk02029424B data_0209c00c[1] = {{0x38, 0, 0, 0, 0, 0, -0x38, 0}};
+const struct EnvEffectCorners data_0209c00c[1] = {{0x38, 0, 0, 0, 0, 0, -0x38, 0}};
 
 static inline void func_0202f9c8_inline(CEnvEfParamPrim *a0, s32 a1, s32 a2) {
     if (a0->mUnk_110 == 1) {
-        if (a0->mUnk_7c == 0x2e) {
+        if (a0->mEffectId == 0x2e) {
             a1 += 0x1f;
         }
-        if (a0->mUnk_7c == 0x2f) {
+        if (a0->mEffectId == 0x2f) {
             a1 += 0x1d;
         }
         a0->mUnk_04 = a1;
@@ -180,7 +180,7 @@ static inline void func_0202f9c8_inline(CEnvEfParamPrim *a0, s32 a1, s32 a2) {
     }
 }
 
-void CEnvEfParamPrim::func_v8(u32 a1) {
+void CEnvEfParamPrim::Update(u32 a1) {
     bool a = true;
     bool b = true;
     s32 c = 1;
@@ -193,35 +193,35 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
         if (a1 == i) {
             return;
         }
-        if (mUnk_7c == 0x2e) {
+        if (mEffectId == 0x2e) {
             c = 0;
         }
         if (mUnk_118 != 0) {
-            CEnvEffectBase::func_v18(0, -1);
+            CEnvEffectBase::SetVisible(0, -1);
             mUnk_118--;
-            if (mUnk_118 == 0 && mUnk_7c == 0x34) {
-                data_020b6468.func_020266bc(0x1d, -1);
-                data_020b6468.func_020266bc(0xb5, -1);
-                data_020b6468.func_020266bc(0xb6, -1);
+            if (mUnk_118 == 0 && mEffectId == 0x34) {
+                gEnvEffectManage.StartEffect(0x1d, -1);
+                gEnvEffectManage.StartEffect(0xb5, -1);
+                gEnvEffectManage.StartEffect(0xb6, -1);
             }
             return;
         }
         switch (mUnk_10c) {
             case 0: {
                 s32 d;
-                if (mUnk_7c == 0x88 || mUnk_7c == 0xa0 || mUnk_7c == 0x90 || mUnk_7c == 0x86) {
+                if (mEffectId == 0x88 || mEffectId == 0xa0 || mEffectId == 0x90 || mEffectId == 0x86) {
                     d = mUnk_184.func_02030888();
                 } else {
                     d = mUnk_184.func_020307c4(c);
                 }
                 mUnk_1c4.func_02030e3c(0);
-                if (mUnk_7c == 0x28 && d == 1) {
+                if (mEffectId == 0x28 && d == 1) {
                     if (mUnk_12c != mUnk_134[3]) {
                         mUnk_12c = mUnk_134[3];
                         mUnk_12c->func_020305c4(&mUnk_184);
                     }
                 }
-                if (mUnk_74 != 0 && mUnk_114 >= mUnk_74) {
+                if (mTimer != 0 && mUnk_114 >= mTimer) {
                     mUnk_114 = 0;
                     mUnk_10c = 1;
                     mUnk_128->func_02030ad0(&mUnk_1c4, 0);
@@ -234,18 +234,18 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
                 break;
             }
             case 1:
-                if (mUnk_7c == 0x86 || mUnk_7c == 0x90 || mUnk_7c == 0x33) {
+                if (mEffectId == 0x86 || mEffectId == 0x90 || mEffectId == 0x33) {
                     mUnk_184.func_02030888();
                 } else {
                     mUnk_184.func_020307c4(c);
                 }
                 if (mUnk_1c4.func_02030e3c(0) == 1 || a == 0) {
                     mUnk_10c = 2;
-                    mUnk_0c = 1;
+                    mIsDone = 1;
                 }
                 break;
             case 2:
-                mUnk_0c = 1;
+                mIsDone = 1;
                 break;
         }
         if (mUnk_f4 == 1) {
@@ -259,8 +259,8 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
                 k->mUnk_04 = m;
                 j.mUnk_00 += mUnk_154;
                 j.mUnk_04 += mUnk_158;
-                mUnk_88 = j.mUnk_00 >> 0xc;
-                mUnk_8c = j.mUnk_04 >> 0xc;
+                mX = j.mUnk_00 >> 0xc;
+                mY = j.mUnk_04 >> 0xc;
             }
         } else if (b == 1) {
             mUnk_15c = mUnk_14c;
@@ -289,45 +289,45 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
                     mUnk_150 = mUnk_f0;
                 }
             }
-            mUnk_88 = mUnk_14c >> 0xc;
-            mUnk_8c = mUnk_150 >> 0xc;
-            if (mUnk_7c == 0x2e || mUnk_7c == 0x2f) {
-                func_0202f9c8_inline(this, mUnk_8c, mUnk_8c - 0x18);
+            mX = mUnk_14c >> 0xc;
+            mY = mUnk_150 >> 0xc;
+            if (mEffectId == 0x2e || mEffectId == 0x2f) {
+                func_0202f9c8_inline(this, mY, mY - 0x18);
             } else if (mUnk_110 == 1) {
-                func_0202f9c8_inline(this, mUnk_8c, mUnk_8c);
+                func_0202f9c8_inline(this, mY, mY);
             }
         }
         if (a == 1) {
-            if (mUnk_9e < mUnk_1c4.mUnk_04) {
-                mUnk_a8.mUnk_18 = mUnk_9e;
+            if (mAlpha < mUnk_1c4.mAlpha) {
+                mMaterial.mAlpha = mAlpha;
             } else {
-                mUnk_a8.mUnk_18 = mUnk_1c4.mUnk_04;
+                mMaterial.mAlpha = mUnk_1c4.mAlpha;
             }
-            if (mUnk_a8.mUnk_18 == 0) {
+            if (mMaterial.mAlpha == 0) {
                 a = false;
             }
-            func_020292c4(&mUnk_a8);
+            func_020292c4(&mMaterial);
             mUnk_174.func_02031148();
-            mUnk_cc.mUnk_0a = mUnk_174.mUnk_08;
-            mUnk_cc.mUnk_08 = mUnk_174.mUnk_0a;
+            mUnk_cc.mTexS = mUnk_174.mUnk_08;
+            mUnk_cc.mTexT = mUnk_174.mUnk_0a;
             func_02029424(&mUnk_cc, 0);
             mUnk_16c = FX_Mul(mUnk_184.mUnk_00.mUnk_0c, mUnk_164);
             mUnk_170 = FX_Mul(mUnk_184.mUnk_00.mUnk_10, mUnk_168);
-            if (mUnk_7c == 0x33 && (mUnk_70 & 2) != 0) {
+            if (mEffectId == 0x33 && (mUnk_70 & 2) != 0) {
                 mUnk_120 -= 0x200000;
             }
-            if (mUnk_7c == 0x34 || mUnk_7c == 0x35) {
-                mUnk_cc.mUnk_06 = mUnk_70 & 2;
+            if (mEffectId == 0x34 || mEffectId == 0x35) {
+                mUnk_cc.mFlipFlags = mUnk_70 & 2;
             }
         }
-        if (mUnk_7c != 0x2e && mUnk_7c != 0x2f) {
-            CEnvEffectBase::func_v18(a, -1);
+        if (mEffectId != 0x2e && mEffectId != 0x2f) {
+            CEnvEffectBase::SetVisible(a, -1);
         }
         if (mUnk_f8 == 1) {
             mUnk_104 = mUnk_104 + mUnk_108;
         }
-        if (mUnk_7c == 0xf9 || mUnk_7c == 0xfc) {
-            mUnk_cc.mUnk_06 = mUnk_70 & 6;
+        if (mEffectId == 0xf9 || mEffectId == 0xfc) {
+            mUnk_cc.mFlipFlags = mUnk_70 & 6;
         }
         mUnk_70++;
         i++;
@@ -344,17 +344,17 @@ void CEnvEfParamPrim::func_v3(IDrawableListener *a1) {
     s32 v10;
     s32 v11;
 
-    if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
-        MI_SendGXCommand(3, mUnk_1c, mUnk_24);
+    if (mQuadListSizes[0] != 0 && mVisible == 1) {
+        MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
         G3_MtxMode(3);
         G3_Identity();
         v1 = mUnk_120;
         G3_Translate(0, v1, 0);
         G3_MtxMode(1);
-        v2 = FX_Mul(mUnk_98 << 0xc, mUnk_16c);
-        v3 = FX_Mul(mUnk_9a << 0xc, mUnk_170);
-        v7 = mUnk_8c;
-        G3_Translate(mUnk_88, v7, 0);
+        v2 = FX_Mul(mPivotX << 0xc, mUnk_16c);
+        v3 = FX_Mul(mPivotY << 0xc, mUnk_170);
+        v7 = mY;
+        G3_Translate(mX, v7, 0);
         v8 = v2 >> 0xc;
         v9 = v3 >> 0xc;
         if (mUnk_f8 == 1) {
@@ -364,43 +364,43 @@ void CEnvEfParamPrim::func_v3(IDrawableListener *a1) {
         G3_Translate(-v8, -v9, 0);
         v11 = mUnk_170;
         G3_Scale(mUnk_16c, v11, 0x1000);
-        MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
+        MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
     }
     if (a1 != 0) {
         a1->OnDrawDone();
     }
 }
 
-void CEnvEfParamPrim::func_v10(struct Unk020031ac *a1, s32 a2) {
+void CEnvEfParamPrim::SetPosition(struct Unk020031ac *a1, s32 a2) {
     mUnk_14c = a1->mUnk_00;
     mUnk_150 = a1->mUnk_04;
     mUnk_15c = mUnk_14c;
     mUnk_160 = mUnk_150;
-    mUnk_88 = a1->mUnk_00 >> 0xc;
-    mUnk_8c = a1->mUnk_04 >> 0xc;
+    mX = a1->mUnk_00 >> 0xc;
+    mY = a1->mUnk_04 >> 0xc;
 }
 
-void CEnvEfParamPrim::func_v11(struct Unk020031ac *a1, s32 a2) {
+void CEnvEfParamPrim::SetScale(struct Unk020031ac *a1, s32 a2) {
     mUnk_164 = a1->mUnk_00;
     mUnk_168 = a1->mUnk_04;
 }
 
-void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
+void CEnvEfParamPrim::func_020300d0(EnvEffectParams *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    func_v5(a1->mUnk_02);
-    mUnk_110 = a1->mUnk_2c;
-    func_v10((struct Unk020031ac *) &a1->mUnk_34, -1);
-    v1 = a1->mUnk_30;
+    SetEffectId(a1->mEffectId);
+    mUnk_110 = a1->mSortsByY;
+    SetPosition((struct Unk020031ac *) &a1->mPosition, -1);
+    v1 = a1->mDrawOrder;
     switch (mUnk_110) {
         case 1:
-            v1 = mUnk_8c;
-            if (mUnk_7c == 0x2e) {
+            v1 = mY;
+            if (mEffectId == 0x2e) {
                 v1 += 31;
             }
-            if (mUnk_7c == 0x2f) {
+            if (mEffectId == 0x2f) {
                 v1 += 29;
             }
             mUnk_04 = v1;
@@ -409,91 +409,91 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
             mUnk_04 = v1;
             break;
     }
-    mUnk_11c = a1->mUnk_0a;
+    mUnk_11c = a1->mAngle;
     mUnk_11e = a1->mUnk_0c;
-    v2 = a1->mUnk_5c;
+    v2 = a1->mPolygonId;
     if (v2 == -1) {
-        mUnk_a8.mUnk_14 = data_020c20bc_inline(8) + 40;
+        mMaterial.mPolygonId = data_020c20bc_inline(8) + 40;
     } else {
-        mUnk_a8.mUnk_14 = v2;
+        mMaterial.mPolygonId = v2;
     }
     s32 v4 __attribute__((aligned(4))) = FX_CosIdx(mUnk_11c);
     s32 v5 = FX_SinIdx(mUnk_11c);
-    v1 = a1->mUnk_18;
+    v1 = a1->mSpeed;
     mUnk_144 = FX_Mul(v1, v4);
     mUnk_148 = FX_Mul(v1, v5);
-    CEnvEffectBase::func_v18(1, -1);
-    if (a1->mUnk_3c.mUnk_00 != 0xffff) {
-        v3 = a1->mUnk_10 << 12;
-        mUnk_144 = ((s64) (a1->mUnk_3c.mUnk_00 - mUnk_14c) << 12) / v3;
-        mUnk_ec = a1->mUnk_3c.mUnk_00;
-        mUnk_148 = ((s64) (a1->mUnk_3c.mUnk_04 - mUnk_150) << 12) / v3;
-        mUnk_f0 = a1->mUnk_3c.mUnk_04;
+    CEnvEffectBase::SetVisible(1, -1);
+    if (a1->mEndPosition.mUnk_00 != 0xffff) {
+        v3 = a1->mTravelFrames << 12;
+        mUnk_144 = ((s64) (a1->mEndPosition.mUnk_00 - mUnk_14c) << 12) / v3;
+        mUnk_ec = a1->mEndPosition.mUnk_00;
+        mUnk_148 = ((s64) (a1->mEndPosition.mUnk_04 - mUnk_150) << 12) / v3;
+        mUnk_f0 = a1->mEndPosition.mUnk_04;
         mUnk_e8 = 1;
     }
-    if (a1->mUnk_04 != 0xffff) {
-        mUnk_74 = a1->mUnk_04;
+    if (a1->mDuration != 0xffff) {
+        mTimer = a1->mDuration;
     }
-    if (a1->mUnk_0e != 0xffff) {
-        mUnk_118 = a1->mUnk_0e;
+    if (a1->mStartDelay != 0xffff) {
+        mUnk_118 = a1->mStartDelay;
     }
-    if (mUnk_7c != 0x33 && mUnk_7c != 0x34 && mUnk_7c != 0x35) {
+    if (mEffectId != 0x33 && mEffectId != 0x34 && mEffectId != 0x35) {
         mUnk_100 = 0;
     } else {
-        CEnvEffectBase::func_v18(0, -1);
+        CEnvEffectBase::SetVisible(0, -1);
         mUnk_100 = 1;
     }
-    if (mUnk_7c == 0x2e || mUnk_7c == 0x2f) {
-        CEnvEffectBase::func_v18(0, -1);
-        if (mUnk_7c == 0x2f) {
-            mUnk_a8.mUnk_1c = 0x800;
+    if (mEffectId == 0x2e || mEffectId == 0x2f) {
+        CEnvEffectBase::SetVisible(0, -1);
+        if (mEffectId == 0x2f) {
+            mMaterial.mPolygonFlags = 0x800;
         }
     }
-    if (mUnk_7c == 0x83) {
-        mUnk_a8.mUnk_1c = 0x800;
+    if (mEffectId == 0x83) {
+        mMaterial.mPolygonFlags = 0x800;
     }
-    if (mUnk_7c == 0x23 || mUnk_7c == 0x85 || mUnk_7c == 0x83) {
+    if (mEffectId == 0x23 || mEffectId == 0x85 || mEffectId == 0x83) {
         mUnk_184.mUnk_00.mUnk_00 = 1;
     }
-    if (mUnk_7c == 0x86 || mUnk_7c == 0xf8 || mUnk_7c == 0xf9 || mUnk_7c == 0x99 || mUnk_7c == 0x87) {
+    if (mEffectId == 0x86 || mEffectId == 0xf8 || mEffectId == 0xf9 || mEffectId == 0x99 || mEffectId == 0x87) {
         mUnk_f4 = 1;
     }
-    if (mUnk_7c == 0xf9 || mUnk_7c == 0xfc) {
+    if (mEffectId == 0xf9 || mEffectId == 0xfc) {
         mUnk_f8 = 1;
         mUnk_108 = 4;
     }
-    if (mUnk_7c == 0x86 || mUnk_7c == 0x87) {
-        mUnk_20 = data_0209c00c;
+    if (mEffectId == 0x86 || mEffectId == 0x87) {
+        mCornerOffsets = data_0209c00c;
     }
-    if (mUnk_7c == 0x8e) {
+    if (mEffectId == 0x8e) {
         mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mUnk_34, (struct Unk020031ac *) &a1->mUnk_34, 8, 194);
+        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mPosition, (struct Unk020031ac *) &a1->mPosition, 8, 194);
     }
-    if (mUnk_7c == 0x90) {
+    if (mEffectId == 0x90) {
         mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mUnk_34, (struct Unk020031ac *) &a1->mUnk_34, 16, 20);
+        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mPosition, (struct Unk020031ac *) &a1->mPosition, 16, 20);
     }
-    if (mUnk_7c == 0x91) {
+    if (mEffectId == 0x91) {
         mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mUnk_34, (struct Unk020031ac *) &a1->mUnk_34, 10, 337);
+        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mPosition, (struct Unk020031ac *) &a1->mPosition, 10, 337);
     }
-    mUnk_a8.mUnk_08 = a1->mUnk_54;
-    mUnk_a8.mUnk_0c = a1->mUnk_58;
-    func_020292c4(&mUnk_a8);
-    mUnk_cc.mUnk_06 = a1->mUnk_60;
-    if (a1->mUnk_1c != 0) {
-        mUnk_184.mUnk_20 = a1->mUnk_1c;
+    mMaterial.mRepeatMode = a1->mRepeatMode;
+    mMaterial.mFlipMode = a1->mFlipMode;
+    func_020292c4(&mMaterial);
+    mUnk_cc.mFlipFlags = a1->mFlipFlags;
+    if (a1->mScaleX != 0) {
+        mUnk_184.mUnk_20 = a1->mScaleX;
     }
-    if (a1->mUnk_20 != 0) {
-        mUnk_184.mUnk_28 = a1->mUnk_20;
+    if (a1->mScaleY != 0) {
+        mUnk_184.mUnk_28 = a1->mScaleY;
     }
     switch (mUnk_f4) {
         case 1:
-            if (a1->mUnk_34.mUnk_00 != 0xffff) {
-                mUnk_154 = a1->mUnk_34.mUnk_00;
+            if (a1->mPosition.mUnk_00 != 0xffff) {
+                mUnk_154 = a1->mPosition.mUnk_00;
             }
-            if (a1->mUnk_34.mUnk_04 != 0xffff) {
-                mUnk_158 = a1->mUnk_34.mUnk_04;
+            if (a1->mPosition.mUnk_04 != 0xffff) {
+                mUnk_158 = a1->mPosition.mUnk_04;
             }
             break;
     }
@@ -503,25 +503,25 @@ s32 CEnvEfParamPrim::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-void CEnvEfParamPrim::func_v19() {
+void CEnvEfParamPrim::Start() {
     if (mUnk_118 == 0) {
-        CEnvEffectBase::func_v18(1, -1);
+        CEnvEffectBase::SetVisible(1, -1);
     }
     mUnk_100 = 0;
 }
 
-void CEnvEfParamPrim::func_v20() {
+void CEnvEfParamPrim::Stop() {
     s32 v1;
 
-    CEnvEffectBase::func_v18(0, -1);
+    CEnvEffectBase::SetVisible(0, -1);
     mUnk_100 = 1;
-    v1 = mUnk_7c;
+    v1 = mEffectId;
     if (v1 != 0x2e && v1 != 0x2f) {
-        mUnk_0c = 1;
+        mIsDone = 1;
     }
 }
 
-void CEnvEfParamPrim::func_v21(UnkStruct_02023088 *a1) {
+void CEnvEfParamPrim::SetParams(EnvEffectParams *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -529,19 +529,19 @@ void CEnvEfParamPrim::func_v21(UnkStruct_02023088 *a1) {
     s32 v5;
     s32 v6;
 
-    if (a1->mUnk_0a != 0xffff) {
+    if (a1->mAngle != 0xffff) {
         mUnk_f8 = 1;
-        mUnk_104 = a1->mUnk_0a;
+        mUnk_104 = a1->mAngle;
     }
-    v1 = a1->mUnk_34.mUnk_00;
+    v1 = a1->mPosition.mUnk_00;
     if (v1 != 0xffff) {
         mUnk_14c = v1;
-        mUnk_88 = v1 >> 0xc;
+        mX = v1 >> 0xc;
     }
-    v2 = a1->mUnk_34.mUnk_04;
+    v2 = a1->mPosition.mUnk_04;
     if (v2 != 0xffff) {
         mUnk_150 = v2;
-        mUnk_8c = v2 >> 0xc;
+        mY = v2 >> 0xc;
     }
     mUnk_15c = mUnk_14c;
     mUnk_160 = mUnk_150;
@@ -550,7 +550,7 @@ void CEnvEfParamPrim::func_v21(UnkStruct_02023088 *a1) {
         return;
     }
     v4 = v3 << 0xc;
-    v5 = mUnk_94 << 0xc;
+    v5 = mHeight << 0xc;
     v6 = (((s64) v4 << 0xc) / v5);
     mUnk_184.mUnk_00.mUnk_10 = v6;
     mUnk_184.mUnk_28 = v6;

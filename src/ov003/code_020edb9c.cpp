@@ -457,7 +457,7 @@ void CCapturePokemon::func_ov003_020efc34(s32 a1) {
             if (v2 == 0) {
                 return;
             }
-            data_020b6468.func_020266dc(0xa4, -1);
+            gEnvEffectManage.StopEffect(0xa4, -1);
             mUnk_2fe4.func_ov003_020f88b0();
             func_ov003_020f1c34();
             v3 = &mUnk_2e10;
@@ -1303,9 +1303,9 @@ void CCapturePokemon::func_ov003_020f1a0c() {
         v5 = GetPosition()->mUnk_04;
         sp0.mUnk_00 = GetPosition()->mUnk_00;
         sp0.mUnk_04 = v5;
-        v6 = data_020b6468.func_02023648(0xa4);
-        data_020b6468.func_02025dfc(0xa4, v6, &sp0);
-        data_020b6468.func_02025e2c(0xa4, v6, 0x845);
+        v6 = gEnvEffectManage.AddEffect(0xa4);
+        gEnvEffectManage.SetSlotPosition(0xa4, v6, &sp0);
+        gEnvEffectManage.SetSlotDrawOrder(0xa4, v6, 0x845);
         if (data_ov003_0211e224->func_ov003_020d40cc() == 0) {
             func_ov003_020ffa44(data_ov003_0211e224);
             data_020b874c.mUnk_f90 = 0;

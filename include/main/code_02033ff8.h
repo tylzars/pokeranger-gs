@@ -9,7 +9,7 @@
 #include "main/code_02033348.h"
 
 class IDrawableListener;
-struct Unk02029298B;
+struct EnvEffectMaterial;
 class CTexture;
 class CEnvEffectFilterBase;
 
@@ -19,11 +19,11 @@ public:
     virtual ~CEnvEffectFilter();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v20();
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Stop();
+    virtual void FadeIn(s32 a1);
+    virtual void FadeOut(s32 a1);
     virtual void func_v27();
 };
 
@@ -34,13 +34,13 @@ public:
     virtual ~CEnvEffectSpot();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual s32 func_v4();
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v10(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v11(struct Unk020031ac *a1, s32 a2);
+    virtual s32 GetEffectId();
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
+    virtual void SetScale(struct Unk020031ac *a1, s32 a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
@@ -74,12 +74,12 @@ public:
     virtual ~CEnvEffectSnow();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void FadeIn(s32 a1);
+    virtual void FadeOut(s32 a1);
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();

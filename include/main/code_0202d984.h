@@ -103,12 +103,12 @@ public:
     virtual ~CEnvEffectStormSmoke();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v19();
-    virtual void func_v20();
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void Start();
+    virtual void Stop();
     void func_0202dae4(struct Unk0202da6cB *a1);
     void func_0202e3fc(s32 a1, struct Unk0203068c *a2, s32 a3);
     void func_0202e69c(s32 a1, struct Unk0202ed8c *a2);
@@ -138,7 +138,7 @@ public:
 class IDrawableListener;
 class CEnvEffectEmitter;
 
-class UnkStruct_02023088;
+class EnvEffectParams;
 
 struct Unk0202ed8c;
 struct Unk0202ef24V;
@@ -148,7 +148,7 @@ class CEnvEffectStormSmoke;
 class CEnvEffectStormEdge;
 class CEnvEffectEmitterBase;
 
-struct Unk02030ad0;
+struct EnvEffectParamRecord;
 
 struct Unk0202ef24V {
     /* 00 */ struct UnkU16x2 mUnk_00[1];
@@ -163,7 +163,7 @@ struct Unk0202ef24V {
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02030ad0 *mUnk_34[4];
+    /* 34 */ struct EnvEffectParamRecord *mUnk_34[4];
     /* 44 */ struct Unk020305c4 *mUnk_44[4];
     /* 54 */ u16 *mUnk_54[4];
 };
@@ -176,10 +176,10 @@ public:
     CEnvEffectStormEdge();
     virtual ~CEnvEffectStormEdge();
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
     s32 func_0202ede0(struct Unk0202ed8c *a1, s32 a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
@@ -197,12 +197,12 @@ public:
 class CEnvEffectEmitter : public CEnvEffectEmitterBase {
 public:
     CEnvEffectEmitter();
-    void func_0202f5f4(Unk0202f5f4 *a1, class UnkStruct_02023088 *a2);
+    void func_0202f5f4(Unk0202f5f4 *a1, class EnvEffectParams *a2);
     virtual ~CEnvEffectEmitter();
     virtual s32 func_v2();
     virtual s32 func_v3();
     virtual void func_v4(struct Unk0202ef24V *a1);
-    virtual void func_v5(class UnkStruct_02023088 *a1, struct Unk020268d4 *a2);
+    virtual void func_v5(class EnvEffectParams *a1, struct Unk020268d4 *a2);
     virtual void func_v6();
     virtual void func_v7(s32 a1);
     virtual void func_v8();

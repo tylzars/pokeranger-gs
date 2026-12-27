@@ -40,45 +40,45 @@ const struct Unk0209bf7c data_0209bff8[2] = {{1, 0, 0, 0x80, 0x1000}, {2, 0, 0x1
 
 CEnvEffectStormEdge::CEnvEffectStormEdge() {
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
 }
 
-void CEnvEffectStormEdge::func_v6() {
-    CEnvEffectBase::func_v6();
+void CEnvEffectStormEdge::Reset() {
+    CEnvEffectBase::Reset();
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
 }
 
-void CEnvEffectStormEdge::func_v7(void *p) {
-    struct Unk02024ca4G *a1 = (struct Unk02024ca4G *) p;
+void CEnvEffectStormEdge::Setup(void *p) {
+    struct StormEdgeSetup *a1 = (struct StormEdgeSetup *) p;
     CTexture *v1;
     s32 v3;
     s32 v4;
 
-    v1 = a1->mUnk_00;
-    mUnk_a0 = v1;
-    mUnk_a4 = (a1->mUnk_04);
+    v1 = a1->mTexture;
+    mTexture = v1;
+    mTexturePalette = (a1->mTexturePalette);
     mUnk_ec = MATH_Rand16_i(&gRandContext, 0x20) << 11;
     mUnk_70 = 0;
-    mUnk_80 = 8 << v1->mWidthCode;
-    mUnk_84 = 8 << v1->mHeightCode;
+    mTextureWidth = 8 << v1->mWidthCode;
+    mTextureHeight = 8 << v1->mHeightCode;
     v3 = a1->mUnk_0c;
     mUnk_f0 = (UnkS16x2 *) (a1->mUnk_08);
     v4 = a1->mUnk_0c;
     mUnk_f4 = v4;
     mUnk_f8 = ((v4 << 1) + 3 & ~3) + (v4 << 3) + 0x40;
-    mUnk_28[0] = (AllocMemory(mUnk_f8, 4));
+    mQuadLists[0] = (AllocMemory(mUnk_f8, 4));
     mUnk_fc = a1->mUnk_18;
     mUnk_100 = 1;
-    mUnk_58 = v3;
+    mDepthCount = v3;
     func_0202ea08();
     mUnk_e8 = 0;
-    mUnk_74 = 0x5a;
+    mTimer = 0x5a;
     mUnk_104 = 0x1800;
     func_0202ed8c(0, &mUnk_108);
-    func_v5(0xf0);
+    SetEffectId(0xf0);
 }
 
 void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, s16 *a3, s16 *a4) {
@@ -121,23 +121,23 @@ void CEnvEffectStormEdge::func_0202ea08() {
     s16 sp14;
     struct CommandListWriter sp18;
 
-    InitCommandList(&sp18, mUnk_28[0], mUnk_f8);
+    InitCommandList(&sp18, mQuadLists[0], mUnk_f8);
     AddCommandListPolygonAttr(&sp18, 0, 0, 3, mUnk_fc, mUnk_100, 0);
     AddCommandListColor(&sp18, 0x7fff);
-    v1 = mUnk_a4;
+    v1 = mTexturePalette;
     AddCommandListTexPalette(&sp18, (u16) v1->mVramKey << 3, v1->mFormat);
-    v2 = mUnk_a0;
+    v2 = mTexture;
     AddCommandListTexImage(&sp18, v2->mFormat, 1, v2->mWidthCode, v2->mHeightCode, 3, 0, 1, (u16) v2->mVramKey << 3);
     AddCommandListBegin(&sp18, 3);
     AddCommandListTexCoord(&sp18, 0, 0);
-    v3 = (((s64) (mUnk_84 << 0xc) << 0xc) / (mUnk_f4 / 2));
+    v3 = (((s64) (mTextureHeight << 0xc) << 0xc) / (mUnk_f4 / 2));
     v4 = mUnk_f0;
     func_0202e8fc(mUnk_f0->mUnk_00, v4->mUnk_02, &sp16, &sp14);
     AddCommandListVertex(&sp18, sp16, sp14, 0);
     v5 = 1;
     if (mUnk_f4 > 1) {
         do {
-            AddCommandListTexCoord(&sp18, (v5 & 1) != 0 ? mUnk_80 << 0xc : 0,
+            AddCommandListTexCoord(&sp18, (v5 & 1) != 0 ? mTextureWidth << 0xc : 0,
                                    MUL_FIXED12_ROUNDED_S64(v3, (v5 + 1) >> 1));
             v9 = mUnk_f0;
             func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, &sp16, &sp14);
@@ -146,17 +146,17 @@ void CEnvEffectStormEdge::func_0202ea08() {
         } while (v5 < mUnk_f4);
     }
     AddCommandListEnd(&sp18);
-    mUnk_3c[0] = FinishCommandList(&sp18);
+    mQuadListSizes[0] = FinishCommandList(&sp18);
 }
 
-void CEnvEffectStormEdge::func_v9() {
-    CEnvEffectBase::func_v9();
+void CEnvEffectStormEdge::Release() {
+    CEnvEffectBase::Release();
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
 }
 
-void CEnvEffectStormEdge::func_v8(u32 a1) {
+void CEnvEffectStormEdge::Update(u32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -164,19 +164,19 @@ void CEnvEffectStormEdge::func_v8(u32 a1) {
     s32 v5;
 
     func_0202ea08();
-    CEnvEffectBase::func_v18(1, -1);
-    v1 = mUnk_74;
+    CEnvEffectBase::SetVisible(1, -1);
+    v1 = mTimer;
     if (v1 != 0) {
         v2 = v1 - 1;
-        mUnk_74 = v2;
+        mTimer = v2;
         if (v2 == 0) {
             func_0202ed8c(1, &mUnk_108);
             mUnk_e8 = 1;
         }
         func_0202ede0(&mUnk_108, 0);
     } else if (mUnk_e8 == 1 && func_0202ede0(&mUnk_108, 0) == 1) {
-        func_v9();
-        mUnk_0c = 1;
+        Release();
+        mIsDone = 1;
     }
     v3 = mUnk_108.mUnk_08;
     v4 = (s32) ((((s64) v3 * 0x1f000) + 0x800) >> 12) >> 0xc;

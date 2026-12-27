@@ -2504,12 +2504,12 @@ s32 func_ov002_0211c20c(void) {
 }
 
 s32 func_ov002_0211c270(void) {
-    data_020b6468.func_020266bc(0x32, -1);
+    gEnvEffectManage.StartEffect(0x32, -1);
     return 0;
 }
 
 s32 func_ov002_0211c290(void) {
-    data_020b6468.func_020266dc(0x32, -1);
+    gEnvEffectManage.StopEffect(0x32, -1);
     return 0;
 }
 
@@ -2525,13 +2525,13 @@ s32 func_ov002_0211c2b0(struct Unkov002_02119644 *a0) {
     v3 = a0->mUnk_08;
     v4 = a0->mUnk_0c;
     v5 = a0->mUnk_10;
-    UnkStruct_02023088 b0;
-    b0.mUnk_34.mUnk_00 = v2 << 0xc;
-    b0.mUnk_34.mUnk_04 = v3 << 0xc;
-    data_020b6468.func_02026704(0x2f, v1, &b0);
+    EnvEffectParams b0;
+    b0.mPosition.mUnk_00 = v2 << 0xc;
+    b0.mPosition.mUnk_04 = v3 << 0xc;
+    gEnvEffectManage.SetEffectParams(0x2f, v1, &b0);
     b0.mUnk_08 = v5;
-    b0.mUnk_0a = v4 + 0x4000;
-    data_020b6468.func_02026704(0x2e, v1, &b0);
+    b0.mAngle = v4 + 0x4000;
+    gEnvEffectManage.SetEffectParams(0x2e, v1, &b0);
     return 0;
 }
 
@@ -2540,11 +2540,11 @@ s32 func_ov002_0211c31c(struct Unkov002_02119644 *a0) {
 
     v1 = a0->mUnk_00;
     if (a0->mUnk_04 == 0) {
-        data_020b6468.func_020266bc(0x2e, v1);
-        data_020b6468.func_020266bc(0x2f, v1);
+        gEnvEffectManage.StartEffect(0x2e, v1);
+        gEnvEffectManage.StartEffect(0x2f, v1);
     } else {
-        data_020b6468.func_020266dc(0x2e, v1);
-        data_020b6468.func_020266dc(0x2f, v1);
+        gEnvEffectManage.StopEffect(0x2e, v1);
+        gEnvEffectManage.StopEffect(0x2f, v1);
     }
     return 0;
 }
@@ -2559,86 +2559,86 @@ s32 func_ov002_0211c37c(struct UnkS32x3 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
-    UnkStruct_02023088 sp0;
-    sp0.mUnk_02 = 0x33;
-    sp0.mUnk_34.mUnk_00 = (v1 << 0xc);
-    sp0.mUnk_34.mUnk_04 = v2 - 0xff << 0xc;
-    sp0.mUnk_0e = v3;
-    sp0.mUnk_2c = 0;
-    sp0.mUnk_30 = v2 + 8;
-    data_020b6468.func_020237f0(&sp0);
-    sp0.func_02023088();
-    sp0.mUnk_34.mUnk_00 = (v1 << 0xc);
-    sp0.mUnk_02 = 0x34;
-    sp0.mUnk_34.mUnk_04 = v2 + 4 << 0xc;
-    sp0.mUnk_0e = v3 + 5;
-    sp0.mUnk_2c = 0;
-    sp0.mUnk_30 = v2 + 0xc;
-    data_020b6468.func_020237f0(&sp0);
+    EnvEffectParams sp0;
+    sp0.mEffectId = 0x33;
+    sp0.mPosition.mUnk_00 = (v1 << 0xc);
+    sp0.mPosition.mUnk_04 = v2 - 0xff << 0xc;
+    sp0.mStartDelay = v3;
+    sp0.mSortsByY = 0;
+    sp0.mDrawOrder = v2 + 8;
+    gEnvEffectManage.SpawnEffect(&sp0);
+    sp0.Init();
+    sp0.mPosition.mUnk_00 = (v1 << 0xc);
+    sp0.mEffectId = 0x34;
+    sp0.mPosition.mUnk_04 = v2 + 4 << 0xc;
+    sp0.mStartDelay = v3 + 5;
+    sp0.mSortsByY = 0;
+    sp0.mDrawOrder = v2 + 0xc;
+    gEnvEffectManage.SpawnEffect(&sp0);
     v5 = 0;
     while (v5 < 3) {
-        sp0.mUnk_02 = 0x35;
-        sp0.mUnk_34.mUnk_00 = (v1 << 0xc);
-        sp0.mUnk_34.mUnk_04 = v2 - 7 << 0xc;
-        sp0.mUnk_0e = v3 + 7 + (v5 << 3);
-        sp0.mUnk_2c = 0;
-        sp0.mUnk_30 = -0x100;
-        data_020b6468.func_020237f0(&sp0);
+        sp0.mEffectId = 0x35;
+        sp0.mPosition.mUnk_00 = (v1 << 0xc);
+        sp0.mPosition.mUnk_04 = v2 - 7 << 0xc;
+        sp0.mStartDelay = v3 + 7 + (v5 << 3);
+        sp0.mSortsByY = 0;
+        sp0.mDrawOrder = -0x100;
+        gEnvEffectManage.SpawnEffect(&sp0);
         v5++;
     }
     v9 = data_020c20bc_inline(8) + 4;
-    sp0.mUnk_02 = 0x36;
-    sp0.mUnk_34.mUnk_00 = v1 + 4 + v9 << 0xc;
-    sp0.mUnk_34.mUnk_04 = v2 + 1 << 0xc;
-    sp0.mUnk_0e = v3 + v9;
-    sp0.mUnk_2c = 0;
-    sp0.mUnk_30 = v2 + 0xa;
-    sp0.mUnk_0a = 0xce00;
-    sp0.mUnk_18 = 0x2000;
-    data_020b6468.func_020237f0(&sp0);
+    sp0.mEffectId = 0x36;
+    sp0.mPosition.mUnk_00 = v1 + 4 + v9 << 0xc;
+    sp0.mPosition.mUnk_04 = v2 + 1 << 0xc;
+    sp0.mStartDelay = v3 + v9;
+    sp0.mSortsByY = 0;
+    sp0.mDrawOrder = v2 + 0xa;
+    sp0.mAngle = 0xce00;
+    sp0.mSpeed = 0x2000;
+    gEnvEffectManage.SpawnEffect(&sp0);
     s32 v11 = data_020c20bc_inline(8) + 4;
-    sp0.mUnk_02 = 0x36;
-    sp0.mUnk_34.mUnk_00 = v1 - 4 - v11 << 0xc;
-    sp0.mUnk_34.mUnk_04 = v2 + 1 << 0xc;
-    sp0.mUnk_0e = v3 + v11;
-    sp0.mUnk_2c = 0;
-    sp0.mUnk_30 = v2 + 0xa;
-    sp0.mUnk_60 = 2;
-    sp0.mUnk_0a = 0xb400;
-    sp0.mUnk_18 = 0x1800;
-    data_020b6468.func_020237f0(&sp0);
+    sp0.mEffectId = 0x36;
+    sp0.mPosition.mUnk_00 = v1 - 4 - v11 << 0xc;
+    sp0.mPosition.mUnk_04 = v2 + 1 << 0xc;
+    sp0.mStartDelay = v3 + v11;
+    sp0.mSortsByY = 0;
+    sp0.mDrawOrder = v2 + 0xa;
+    sp0.mFlipFlags = 2;
+    sp0.mAngle = 0xb400;
+    sp0.mSpeed = 0x1800;
+    gEnvEffectManage.SpawnEffect(&sp0);
     return 0;
 }
 
 s32 func_ov002_0211c58c(void) {
-    data_020b6468.func_020266bc(0x33, -1);
-    data_020b6468.func_020266bc(0x34, -1);
-    data_020b6468.func_020266bc(0x35, -1);
+    gEnvEffectManage.StartEffect(0x33, -1);
+    gEnvEffectManage.StartEffect(0x34, -1);
+    gEnvEffectManage.StartEffect(0x35, -1);
     return 0;
 }
 
 s32 func_ov002_0211c5cc(struct Unkov002_02119644 *a0) {
-    data_020b6468.func_02028b70(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 0, -1);
+    gEnvEffectManage.AddEffectAt(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 0, -1);
     return 0;
 }
 
 s32 func_ov002_0211c600(struct Unkov002_02119068 *a0) {
     CCapturePokemon *v1;
-    UnkStruct_020287f4 *v2;
+    EnvEffectManage *v2;
 
     v1 = a0->mUnk_04;
-    v2 = &data_020b6468;
+    v2 = &gEnvEffectManage;
     if (a0->mUnk_00 == 0) {
-        v2->mUnk_7ee = 1;
+        v2->mIsFadeOutRequested = TRUE;
     } else {
-        v2->mUnk_7ef = 1;
+        v2->mIsFadeInRequested = TRUE;
     }
     v2->mUnk_7f0 = v1;
     return 0;
 }
 
 s32 func_ov002_0211c628(s32 *a0) {
-    data_020b6468.func_020266dc(*a0, -1);
+    gEnvEffectManage.StopEffect(*a0, -1);
     return 0;
 }
 
@@ -2652,10 +2652,10 @@ s32 func_ov002_0211c648(struct Unkov002_02119644 *a0) {
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = a0->mUnk_0c;
-    UnkStruct_02023088 b0;
-    b0.mUnk_34.mUnk_00 = v3 << 0xc;
-    b0.mUnk_34.mUnk_04 = v4 - 0x1c << 0xc;
-    data_020b6468.func_02026704(v1, v2, &b0);
+    EnvEffectParams b0;
+    b0.mPosition.mUnk_00 = v3 << 0xc;
+    b0.mPosition.mUnk_04 = v4 - 0x1c << 0xc;
+    gEnvEffectManage.SetEffectParams(v1, v2, &b0);
     return 0;
 }
 
@@ -2666,15 +2666,15 @@ s32 func_ov002_0211c694(struct Unkov002_02119644 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     if (a0->mUnk_08 == 0) {
-        data_020b6468.func_020266bc(v1, v2);
+        gEnvEffectManage.StartEffect(v1, v2);
     } else {
-        data_020b6468.func_020266dc(v1, v2);
+        gEnvEffectManage.StopEffect(v1, v2);
     }
     return 0;
 }
 
 s32 func_ov002_0211c6cc(s32 *a0) {
-    data_020b6468.SetupEffectTexture(*a0, 0);
+    gEnvEffectManage.SetupEffectTexture(*a0, 0);
     return 0;
 }
 
@@ -2686,7 +2686,7 @@ s32 func_ov002_0211c6ec(s32 *a0) {
     start.mUnk_04 = a0[2] << 0xc;
     end.mUnk_00 = a0[3] << 0xc;
     end.mUnk_04 = a0[4] << 0xc;
-    data_020b6468.func_02028880(a0[0], start, end, a0[5]);
+    gEnvEffectManage.SpawnBetween(a0[0], start, end, a0[5]);
     return 0;
 }
 
@@ -2706,18 +2706,18 @@ s32 func_ov002_0211c754(struct UnkS32x7 *a0) {
         start.mUnk_04 += v3 << 0xc;
         end.mUnk_00 = start.mUnk_00 + (v4 << 0xc);
         end.mUnk_04 = start.mUnk_04 + (v5 << 0xc);
-        data_020b6468.func_02028880(v1, start, end, v6);
+        gEnvEffectManage.SpawnBetween(v1, start, end, v6);
     }
     return 0;
 }
 
 s32 func_ov002_0211c7d4(void) {
-    data_020b6468.func_0202878c();
+    gEnvEffectManage.ResetSpawnParams();
     return 0;
 }
 
 s32 func_ov002_0211c7ec(struct Unkov002_02119644 *a0) {
-    data_020b6468.func_020287a0(a0->mUnk_00, a0->mUnk_04);
+    gEnvEffectManage.SetSpawnScale(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -2729,7 +2729,7 @@ s32 func_ov002_0211c808(s32 *a0) {
     start.mUnk_04 = a0[1] << 0xc;
     end.mUnk_00 = a0[2] << 0xc;
     end.mUnk_04 = a0[3] << 0xc;
-    data_020b6468.func_020287f4(start, end);
+    gEnvEffectManage.SetSpawnPoints(start, end);
     return 0;
 }
 
@@ -2747,18 +2747,18 @@ s32 func_ov002_0211c870(struct UnkS32x5 *a0) {
         start.mUnk_04 = pos.mUnk_04 + (v2 << 0xc);
         end.mUnk_00 = start.mUnk_00 + (v3 << 0xc);
         end.mUnk_04 = start.mUnk_04 + (v4 << 0xc);
-        data_020b6468.func_020287f4(start, end);
+        gEnvEffectManage.SetSpawnPoints(start, end);
     }
     return 0;
 }
 
 s32 func_ov002_0211c904(struct Unkov002_02119644 *a0) {
-    data_020b6468.func_02028820(a0->mUnk_00, a0->mUnk_04);
+    gEnvEffectManage.SpawnWithParams(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211c920(struct Unkov002_02119644 *a0) {
-    data_020b6468.func_020288e4(a0->mUnk_00, a0->mUnk_04);
+    gEnvEffectManage.func_020288e4(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -2767,37 +2767,37 @@ s32 func_ov002_0211c93c(struct UnkS32x5 *a0) {
     s32 v2 = a0->mUnk_08;
     s32 v3 = a0->mUnk_0c;
     s32 v4 = a0->mUnk_10;
-    UnkStruct_020287f4 *d = &data_020b6468;
+    EnvEffectManage *d = &gEnvEffectManage;
     CFieldActor *v5 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v5) {
-        d->func_020288f8(v5, v1, v2, v3, v4);
+        d->AddActorEmitter(v5, v1, v2, v3, v4);
     }
     return 0;
 }
 
 s32 func_ov002_0211c998(s32 *a0) {
     CActor *v1;
-    UnkStruct_020287f4 *pD = &data_020b6468;
+    EnvEffectManage *pD = &gEnvEffectManage;
 
     v1 = (func_ov002_02118414(*a0, 1));
     if (v1) {
-        pD->func_02028980(v1);
+        pD->RemoveActorEmitter(v1);
     }
     return 0;
 }
 
 s32 func_ov002_0211c9c8(struct Unkov002_02119644 *a0) {
-    data_020b6468.func_02028cec(a0->mUnk_00, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_04);
+    gEnvEffectManage.AddEffectAtWrapper(a0->mUnk_00, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211c9f8(struct Unkov002_02119644 *a0) {
-    data_020b6468.func_020266dc(a0->mUnk_00, a0->mUnk_04);
+    gEnvEffectManage.StopEffect(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211ca14(struct Unkov002_02119644 *a0) {
-    data_020b6468.func_020260d0(a0->mUnk_00, a0->mUnk_08, a0->mUnk_04);
+    gEnvEffectManage.SetEffectDrawOrder(a0->mUnk_00, a0->mUnk_08, a0->mUnk_04);
     return 0;
 }
 
@@ -2807,23 +2807,23 @@ s32 func_ov002_0211ca34(struct UnkS32x4 *a0) {
     p.mUnk_04 = a0->mUnk_08 << 0xc;
     s32 v3 = a0->mUnk_00;
     s32 v4 = a0->mUnk_0c;
-    UnkStruct_02023088 sp8;
+    EnvEffectParams sp8;
 
-    sp8.mUnk_02 = v3;
-    sp8.mUnk_34 = *(Unk02023f64 *) &p;
-    sp8.mUnk_0a = v4;
+    sp8.mEffectId = v3;
+    sp8.mPosition = *(Unk02023f64 *) &p;
+    sp8.mAngle = v4;
     sp8.mUnk_24 = 0x3400;
-    data_020b6468.func_020237f0(&sp8);
+    gEnvEffectManage.SpawnEffect(&sp8);
     return 0;
 }
 
 s32 func_ov002_0211caa0(struct Unkov002_02119644 *a0) {
-    data_020b6468.func_02028d10(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10);
+    gEnvEffectManage.SetEffectColor(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10);
     return 0;
 }
 
 s32 func_ov002_0211cad8(s32 *a0) {
-    data_020b6468.SetupEffectTexture(*a0, 1);
+    gEnvEffectManage.SetupEffectTexture(*a0, 1);
     return 0;
 }
 
@@ -2833,8 +2833,8 @@ s32 func_ov002_0211caf8(s32 *a0) {
     s32 v3;
 
     v1 = 1;
-    v2 = data_020b6468.func_02028e3c(*a0);
-    if (data_020b6468.mUnk_4e8.func_02029d1c(v2) == 1 && data_020b6468.mUnk_4e8.func_02029f84(v2 + 1) == 1) {
+    v2 = gEnvEffectManage.LoadEffectTextureAsync(*a0);
+    if (gEnvEffectManage.mCache.func_02029d1c(v2) == 1 && gEnvEffectManage.mCache.func_02029f84(v2 + 1) == 1) {
         v3 = 1;
     } else {
         v3 = 0;

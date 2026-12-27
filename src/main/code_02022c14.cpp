@@ -84,162 +84,162 @@
 #include "code_02074ddc.h"
 #include "cache_flush_and_invalidate.h"
 
-const struct Unk02034e8cB data_02096ce8[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x32},    {0xe4, 1, 0x32},
-                                               {0x122, 1, 0x1d},   {0x123, 1, 0x1d},   {0x75, 0x18, 0x2f},
-                                               {0x75, 0x18, 0x2e}, {0x76, 0x18, 0x2f}, {0x76, 0x18, 0x2e},
-                                               {0x78, 0x18, 0x2f}, {0x78, 0x18, 0x2e}};
+const struct Unk02034e8cB gMapEffectCounts[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x32},    {0xe4, 1, 0x32},
+                                                  {0x122, 1, 0x1d},   {0x123, 1, 0x1d},   {0x75, 0x18, 0x2f},
+                                                  {0x75, 0x18, 0x2e}, {0x76, 0x18, 0x2f}, {0x76, 0x18, 0x2e},
+                                                  {0x78, 0x18, 0x2f}, {0x78, 0x18, 0x2e}};
 
-UnkStruct_020287f4::UnkStruct_020287f4() {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
+EnvEffectManage::EnvEffectManage() {
+    s32 i __attribute__((aligned(4)));
+    s32 j;
+    s32 k;
+    s32 recordIndex;
 
-    v1 = 0;
-    mUnk_89c = v1;
-    mUnk_8a0 = v1;
-    mUnk_890 = v1;
-    mUnk_894 = v1;
-    mUnk_888 = v1;
-    mUnk_88c = v1;
-    mUnk_898 = v1;
-    while (v1 < 0x20) {
-        mUnk_00[v1] = 0;
-        mUnk_80[v1] = 0;
-        v1++;
+    i = 0;
+    mUnk_89c = i;
+    mUnk_8a0 = i;
+    mUnk_890 = i;
+    mUnk_894 = i;
+    mUnk_888 = i;
+    mUnk_88c = i;
+    mUnk_898 = i;
+    while (i < 0x20) {
+        mEffects[i] = 0;
+        mEffectIds[i] = 0;
+        i++;
     }
-    for (v2 = 0; v2 < 0x14; v2++) {
-        mUnk_3a0[v2] = 0;
-        mUnk_3f4[v2] = 0;
-        mUnk_444[v2] = 0;
+    for (j = 0; j < 0x14; j++) {
+        mMapEmitters[j] = 0;
+        mEmitters[j] = 0;
+        mEmitterIds[j] = 0;
     }
-    for (v3 = 0; v3 < 0x54; v3++) {
-        mUnk_100[v3] = 0;
-        mUnk_250[v3] = 0;
+    for (k = 0; k < 0x54; k++) {
+        mParamPrims[k] = 0;
+        mParamPrimIds[k] = 0;
     }
-    v4 = 0;
-    mUnk_494 = v4;
-    while (v4 < 4) {
-        mUnk_498[v4].mUnk_00 = 0;
-        mUnk_498[v4].mUnk_10 = 0;
-        v4++;
+    recordIndex = 0;
+    mUnk_494 = recordIndex;
+    while (recordIndex < 4) {
+        mActorEmitters[recordIndex].mIsActive = FALSE;
+        mActorEmitters[recordIndex].mActor = NULL;
+        recordIndex++;
     }
-    mUnk_7e8 = 0;
-    mUnk_7ee = 0;
-    mUnk_7ef = 0;
-    mUnk_7ec = 1;
+    mUnk_7e8 = NULL;
+    mIsFadeOutRequested = FALSE;
+    mIsFadeInRequested = FALSE;
+    mEmitsParticles = TRUE;
     mUnk_7ed = 1;
 }
 
-UnkStruct_020287f4::~UnkStruct_020287f4() {
-    func_02023108();
+EnvEffectManage::~EnvEffectManage() {
+    ReleaseAll();
 }
 
-extern const struct Unk02034e8cB data_02096ce8[11];
+extern const struct Unk02034e8cB gMapEffectCounts[11];
 
-void UnkStruct_020287f4::func_02022d24(Unk0203f4a8 *a1) {
-    s32 v1;
-    s32 v2;
-    u32 v4;
-    u16 v5;
-    s32 v6;
+void EnvEffectManage::LoadMapEffects(Unk0203f4a8 *mapData) {
+    s32 createActors;
+    s32 i;
+    u32 effectCount;
+    u16 index;
+    s32 effectId;
 
-    func_02023108();
-    v1 = a1 && a1->mUnk_56 == 1;
-    mUnk_4e8.func_02029808(1, v1);
-    func_02025778(0x10e);
-    mUnk_874 = (struct Unk0202815cB *) mUnk_4e8.func_02029a60(0x211e);
-    mUnk_87c = (struct Unk0202815cC *) mUnk_4e8.func_02029a60(0x211f);
-    mUnk_884 = (struct Unk0202815cB *) mUnk_4e8.func_02029a60(0x2120);
-    mUnk_878 = (struct Unk0202815cB *) mUnk_4e8.func_02029a60(0x2121);
-    mUnk_880 = (struct Unk0202815cC *) mUnk_4e8.func_02029a60(0x2122);
-    if (v1 == 0) {
-        func_02027f98();
+    ReleaseAll();
+    createActors = mapData && mapData->mUnk_56 == 1;
+    mCache.func_02029808(1, createActors);
+    LoadEffectFiles(0x10e);
+    mParamTable = (struct EnvEffectParamFile *) mCache.func_02029a60(0x211e);
+    mAnimTable = (struct EnvEffectAnimFile *) mCache.func_02029a60(0x211f);
+    mEmitterTable = (struct EnvEffectParamFile *) mCache.func_02029a60(0x2120);
+    mMapParamTable = (struct EnvEffectParamFile *) mCache.func_02029a60(0x2121);
+    mMapAnimTable = (struct EnvEffectAnimFile *) mCache.func_02029a60(0x2122);
+    if (createActors == 0) {
+        InitPools();
     }
-    if (!a1) {
+    if (!mapData) {
         return;
     }
-    func_02026cac(a1->mUnk_74, 0, a1->mUnk_54);
-    func_02027504(a1->mUnk_54);
-    func_02027cac(a1->mUnk_54);
-    for (v2 = 0; v2 < 0xb; v2++) {
-        if (a1->mUnk_54 == data_02096ce8[v2].mUnk_00) {
-            v4 = data_02096ce8[v2].mUnk_02;
-            v5 = 0;
-            if (v5 < v4) {
-                v6 = data_02096ce8[v2].mUnk_04;
+    AddWeather(mapData->mUnk_74, 0, mapData->mUnk_54);
+    AddMapPlacements(mapData->mUnk_54);
+    LoadMapTextures(mapData->mUnk_54);
+    for (i = 0; i < 0xb; i++) {
+        if (mapData->mUnk_54 == gMapEffectCounts[i].mUnk_00) {
+            effectCount = gMapEffectCounts[i].mUnk_02;
+            index = 0;
+            if (index < effectCount) {
+                effectId = gMapEffectCounts[i].mUnk_04;
                 do {
-                    func_02024bb0(v6, v5);
-                    v5++;
-                } while (v4 > v5);
+                    AddEffectInstance(effectId, index);
+                    index++;
+                } while (effectCount > index);
             }
         }
     }
 }
 
-void UnkStruct_020287f4::func_02022ea0(s32 a1, s32 a2) {
-    func_02023108();
-    mUnk_4e8.func_02029808(1, 0);
-    func_02025778(0x10f);
-    mUnk_874 = (struct Unk0202815cB *) mUnk_4e8.func_02029a60(0x211e);
-    mUnk_87c = (struct Unk0202815cC *) mUnk_4e8.func_02029a60(0x211f);
-    mUnk_884 = (struct Unk0202815cB *) mUnk_4e8.func_02029a60(0x2120);
-    data_020b6468.func_02026cac(a1, a2, 0);
+void EnvEffectManage::LoadWeatherEffects(s32 weather, s32 drawOrder) {
+    ReleaseAll();
+    mCache.func_02029808(1, 0);
+    LoadEffectFiles(0x10f);
+    mParamTable = (struct EnvEffectParamFile *) mCache.func_02029a60(0x211e);
+    mAnimTable = (struct EnvEffectAnimFile *) mCache.func_02029a60(0x211f);
+    mEmitterTable = (struct EnvEffectParamFile *) mCache.func_02029a60(0x2120);
+    gEnvEffectManage.AddWeather(weather, drawOrder, 0);
     SetupEffectTexture(0xa2, 0);
     SetupEffectTexture(0xa4, 0);
 }
 
-void UnkStruct_020287f4::func_02022f5c() {
-    func_02023108();
-    mUnk_4e8.func_02029808(1, 0);
-    func_02025778(0x110);
-    mUnk_874 = (struct Unk0202815cB *) mUnk_4e8.func_02029a60(0x211e);
-    mUnk_87c = (struct Unk0202815cC *) mUnk_4e8.func_02029a60(0x211f);
-    mUnk_884 = (struct Unk0202815cB *) mUnk_4e8.func_02029a60(0x2120);
-    func_02027f98();
+void EnvEffectManage::func_02022f5c() {
+    ReleaseAll();
+    mCache.func_02029808(1, 0);
+    LoadEffectFiles(0x110);
+    mParamTable = (struct EnvEffectParamFile *) mCache.func_02029a60(0x211e);
+    mAnimTable = (struct EnvEffectAnimFile *) mCache.func_02029a60(0x211f);
+    mEmitterTable = (struct EnvEffectParamFile *) mCache.func_02029a60(0x2120);
+    InitPools();
     SetupEffectTexture(0xa2, 0);
     SetupEffectTexture(0xa4, 0);
 }
 
-void UnkStruct_020287f4::func_02022ffc() {
-    func_02023108();
-    mUnk_4e8.func_02029808(1, 0);
-    func_02025778(0x10f);
-    func_02025778(0x111);
-    mUnk_874 = (struct Unk0202815cB *) mUnk_4e8.func_02029a60(0x211e);
-    mUnk_87c = (struct Unk0202815cC *) mUnk_4e8.func_02029a60(0x211f);
-    func_02027f98();
-    func_02024bb0(0x1e, 0);
+void EnvEffectManage::func_02022ffc() {
+    ReleaseAll();
+    mCache.func_02029808(1, 0);
+    LoadEffectFiles(0x10f);
+    LoadEffectFiles(0x111);
+    mParamTable = (struct EnvEffectParamFile *) mCache.func_02029a60(0x211e);
+    mAnimTable = (struct EnvEffectAnimFile *) mCache.func_02029a60(0x211f);
+    InitPools();
+    AddEffectInstance(0x1e, 0);
 }
 
-void UnkStruct_02023088B::func_02023088() {
-    mUnk_2c = 1;
-    mUnk_30 = 0;
-    mUnk_0a = 0xffff;
+void EnvEffectParamsBase::Init() {
+    mSortsByY = TRUE;
+    mDrawOrder = 0;
+    mAngle = 0xffff;
     mUnk_0c = 0xffff;
-    mUnk_04 = 0xffff;
-    mUnk_0e = 0xffff;
+    mDuration = 0xffff;
+    mStartDelay = 0xffff;
     mUnk_06 = 0xffff;
     mUnk_08 = 0xffff;
-    mUnk_20 = 0;
-    mUnk_1c = 0;
-    mUnk_18 = 0;
-    mUnk_34.mUnk_00 = 0xffff;
-    mUnk_34.mUnk_04 = 0xffff;
-    mUnk_3c.mUnk_00 = 0xffff;
-    mUnk_3c.mUnk_04 = 0xffff;
-    mUnk_54 = 0;
-    mUnk_58 = 0;
-    mUnk_5c = -1;
-    mUnk_60 = 0;
-    mUnk_10 = 0x3c;
-    mUnk_6c = 0;
-    mUnk_76 = 0x7fff;
-    mUnk_78 = 0;
-    mUnk_02 = 3;
+    mScaleY = 0;
+    mScaleX = 0;
+    mSpeed = 0;
+    mPosition.mUnk_00 = 0xffff;
+    mPosition.mUnk_04 = 0xffff;
+    mEndPosition.mUnk_00 = 0xffff;
+    mEndPosition.mUnk_04 = 0xffff;
+    mRepeatMode = 0;
+    mFlipMode = 0;
+    mPolygonId = -1;
+    mFlipFlags = 0;
+    mTravelFrames = 0x3c;
+    mInstanceIndex = 0;
+    mColor = 0x7fff;
+    mActor = NULL;
+    mEffectId = 3;
 }
 
-UnkStruct_020287f4 data_020b6468;
+EnvEffectManage gEnvEffectManage;
 
 const struct UnkU16x2 data_02096c58[2] = {{0xf0, 1}, {0, 0}};
 const struct UnkU16x2 data_02096c76[3] = {{0xef, 1}, {0xf1, 1}, {0, 0}};
@@ -247,167 +247,167 @@ const struct UnkU16x2 data_02096c6a[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
 const struct UnkU16x2 data_02096c82[4] = {{0x24, 1}, {0x84, 1}, {0x85, 1}, {0, 0}};
 const struct UnkU16x2 data_02096cac[7] = {{0xef, 1}, {0xf1, 1}, {0xea, 1}, {0xeb, 1}, {0xfb, 1}, {0xfc, 1}, {0, 0}};
 
-void UnkStruct_020287f4::func_02023108() {
-    UnkStruct_020287f4 *o = this;
-    s32 v1 __attribute__((aligned(4)));
-    CEnvEffectBase *v2;
-    CEnvEffectBase *v3;
-    s32 v4;
-    CEnvEffectEmitterBase *v5;
-    CEnvEffectEmitterBase *v6;
-    CEnvEffectEmitterBase *v7;
-    CEnvEffectEmitterBase *v8;
-    s32 v9;
-    CEnvEfParamPrim *v10;
-    CEnvEfParamPrim *v11;
+void EnvEffectManage::ReleaseAll() {
+    EnvEffectManage *self = this;
+    s32 i __attribute__((aligned(4)));
+    CEnvEffectBase *effect;
+    CEnvEffectBase *deadEffect;
+    s32 j;
+    CEnvEffectEmitterBase *mapEmitter;
+    CEnvEffectEmitterBase *deadMapEmitter;
+    CEnvEffectEmitterBase *emitter;
+    CEnvEffectEmitterBase *deadEmitter;
+    s32 k;
+    CEnvEfParamPrim *paramPrim;
+    CEnvEfParamPrim *deadParamPrim;
 
-    o->mUnk_4e8.func_02029964();
-    for (v1 = 0; v1 < 0x20; v1++) {
-        v2 = o->mUnk_00[v1];
-        if (v2) {
-            v2->func_v9();
-            v3 = o->mUnk_00[v1];
-            if (v3) {
-                delete v3;
-                o->mUnk_00[v1] = 0;
+    self->mCache.func_02029964();
+    for (i = 0; i < 0x20; i++) {
+        effect = self->mEffects[i];
+        if (effect) {
+            effect->Release();
+            deadEffect = self->mEffects[i];
+            if (deadEffect) {
+                delete deadEffect;
+                self->mEffects[i] = 0;
             }
-            o->mUnk_80[v1] = 0;
+            self->mEffectIds[i] = 0;
         }
     }
-    for (v4 = 0; v4 < 0x14; v4++) {
-        v5 = o->mUnk_3a0[v4];
-        if (v5) {
-            v5->func_v6();
-            v6 = o->mUnk_3a0[v4];
-            if (v6) {
-                delete v6;
-                o->mUnk_3a0[v4] = 0;
+    for (j = 0; j < 0x14; j++) {
+        mapEmitter = self->mMapEmitters[j];
+        if (mapEmitter) {
+            mapEmitter->func_v6();
+            deadMapEmitter = self->mMapEmitters[j];
+            if (deadMapEmitter) {
+                delete deadMapEmitter;
+                self->mMapEmitters[j] = 0;
             }
         }
-        v7 = o->mUnk_3f4[v4];
-        if (v7) {
-            v7->func_v6();
-            v8 = o->mUnk_3f4[v4];
-            if (v8) {
-                delete v8;
-                o->mUnk_3f4[v4] = 0;
+        emitter = self->mEmitters[j];
+        if (emitter) {
+            emitter->func_v6();
+            deadEmitter = self->mEmitters[j];
+            if (deadEmitter) {
+                delete deadEmitter;
+                self->mEmitters[j] = 0;
             }
         }
-        o->mUnk_444[v4] = 0;
+        self->mEmitterIds[j] = 0;
     }
-    for (v9 = 0; v9 < 0x54; v9++) {
-        v10 = o->mUnk_100[v9];
-        if (v10) {
-            v10->func_v9();
-            v11 = o->mUnk_100[v9];
-            if (v11) {
-                delete v11;
-                o->mUnk_100[v9] = 0;
+    for (k = 0; k < 0x54; k++) {
+        paramPrim = self->mParamPrims[k];
+        if (paramPrim) {
+            paramPrim->Release();
+            deadParamPrim = self->mParamPrims[k];
+            if (deadParamPrim) {
+                delete deadParamPrim;
+                self->mParamPrims[k] = 0;
             }
-            o->mUnk_250[v9] = 0;
+            self->mParamPrimIds[k] = 0;
         }
     }
-    o->mUnk_7ee = 0;
-    o->mUnk_7ef = 0;
-    o->mUnk_7ec = 1;
-    o->mUnk_7ed = 1;
+    self->mIsFadeOutRequested = FALSE;
+    self->mIsFadeInRequested = FALSE;
+    self->mEmitsParticles = TRUE;
+    self->mUnk_7ed = 1;
 }
 
-void UnkStruct_020287f4::func_020232c8(s32 a1) {
-    UnkStruct_020287f4 *o = this;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    CEnvEffectEmitterBase *v15;
-    s32 v18;
-    CEnvEffectBase *v20;
-    struct Unk02022c14B *v22;
-    s32 v23;
+void EnvEffectManage::Update(s32 elapsed) {
+    EnvEffectManage *self = this;
+    s32 slot __attribute__((aligned(4)));
+    s32 particleElapsed;
+    s32 j;
+    s32 emitterId;
+    CEnvEffectEmitterBase *mapEmitter;
+    s32 paramPrimId;
+    CEnvEffectBase *checkedPrim;
+    struct ActorEmitter *actorEmitter;
+    s32 recordIndex;
 
-    v1 = 0;
+    slot = 0;
     data_020b6d0c = 1;
-    while (v1 < 0x20) {
-        if (o->mUnk_00[v1]) {
-            o->mUnk_00[v1]->func_v8(a1);
-            if (o->mUnk_00[v1]->func_v22() == 1) {
-                o->mUnk_00[v1]->func_v9();
-                if (o->mUnk_00[v1]) {
-                    delete o->mUnk_00[v1];
-                    o->mUnk_00[v1] = 0;
+    while (slot < 0x20) {
+        if (self->mEffects[slot]) {
+            self->mEffects[slot]->Update(elapsed);
+            if (self->mEffects[slot]->IsDone() == 1) {
+                self->mEffects[slot]->Release();
+                if (self->mEffects[slot]) {
+                    delete self->mEffects[slot];
+                    self->mEffects[slot] = 0;
                 }
-                o->mUnk_80[v1] = 0;
+                self->mEffectIds[slot] = 0;
             } else {
-                if (o->mUnk_7ee == 1) {
-                    o->mUnk_00[v1]->func_v24(0x1e);
+                if (self->mIsFadeOutRequested == TRUE) {
+                    self->mEffects[slot]->FadeOut(0x1e);
                 }
-                if (o->mUnk_7ef == 1) {
-                    o->mUnk_00[v1]->func_v23(0x1e);
+                if (self->mIsFadeInRequested == TRUE) {
+                    self->mEffects[slot]->FadeIn(0x1e);
                 }
             }
         }
-        v1++;
+        slot++;
     }
-    if (o->mUnk_7ed == 0) {
-        v9 = a1;
-    } else if (o->mUnk_7ec == 0) {
-        v9 = 0;
+    if (self->mUnk_7ed == 0) {
+        particleElapsed = elapsed;
+    } else if (self->mEmitsParticles == FALSE) {
+        particleElapsed = 0;
     } else {
-        v9 = a1;
+        particleElapsed = elapsed;
     }
-    for (v10 = 0; v10 < 0x14; v10++) {
-        v11 = o->mUnk_444[v10];
-        if (v11 != 0) {
-            o->mUnk_3f4[v10]->func_v7(v11 == 0x10c ? v9 : a1);
-            if (o->mUnk_3f4[v10]->func_v13() == 1) {
-                o->mUnk_3f4[v10]->func_v17();
-                o->mUnk_444[v10] = 0;
+    for (j = 0; j < 0x14; j++) {
+        emitterId = self->mEmitterIds[j];
+        if (emitterId != 0) {
+            self->mEmitters[j]->func_v7(emitterId == 0x10c ? particleElapsed : elapsed);
+            if (self->mEmitters[j]->func_v13() == 1) {
+                self->mEmitters[j]->func_v17();
+                self->mEmitterIds[j] = 0;
             }
         }
-        v15 = o->mUnk_3a0[v10];
-        if (v15) {
-            v15->func_v7(a1);
+        mapEmitter = self->mMapEmitters[j];
+        if (mapEmitter) {
+            mapEmitter->func_v7(elapsed);
         }
     }
-    s32 *v16 = o->mUnk_250;
+    s32 *paramPrimIds = self->mParamPrimIds;
     for (s32 i = 0; i < 0x54; i++) {
-        v18 = *v16;
-        if (v18 != 0) {
-            if (o->mUnk_100[i]) {
-                o->mUnk_100[i]->func_v8(v18 == 0x10b ? v9 : a1);
-                v20 = o->mUnk_100[i];
-                if (v20->func_v22() == 1) {
-                    CEnvEfParamPrim *v21 = o->mUnk_100[i];
-                    v21->mUnk_0c = 0;
-                    v21->mUnk_100 = 1;
-                    v21->CEnvEffectBase::func_v18(0, -1);
-                    o->mUnk_250[i] = 0;
+        paramPrimId = *paramPrimIds;
+        if (paramPrimId != 0) {
+            if (self->mParamPrims[i]) {
+                self->mParamPrims[i]->Update(paramPrimId == 0x10b ? particleElapsed : elapsed);
+                checkedPrim = self->mParamPrims[i];
+                if (checkedPrim->IsDone() == 1) {
+                    CEnvEfParamPrim *donePrim = self->mParamPrims[i];
+                    donePrim->mIsDone = 0;
+                    donePrim->mUnk_100 = 1;
+                    donePrim->CEnvEffectBase::SetVisible(FALSE, -1);
+                    self->mParamPrimIds[i] = 0;
                 }
             }
         }
-        v16++;
+        paramPrimIds++;
     }
-    v22 = o->mUnk_498;
-    for (v23 = 0; v23 < 4; v23++) {
-        if (v22->mUnk_00 == 1) {
-            func_020289b8(v23);
+    actorEmitter = self->mActorEmitters;
+    for (recordIndex = 0; recordIndex < 4; recordIndex++) {
+        if (actorEmitter->mIsActive == TRUE) {
+            UpdateActorEmitter(recordIndex);
         }
-        v22++;
+        actorEmitter++;
     }
-    o->mUnk_7ee = 0;
-    o->mUnk_7ef = 0;
-    o->mUnk_7f4 = 0;
+    self->mIsFadeOutRequested = FALSE;
+    self->mIsFadeInRequested = FALSE;
+    self->mUnk_7f4 = 0;
 }
 
-void CEnvEffectBase::func_v8(u32 a1) {}
+void CEnvEffectBase::Update(u32 a1) {}
 
-s32 CEnvEffectBase::func_v22() {
-    return mUnk_0c;
+s32 CEnvEffectBase::IsDone() {
+    return mIsDone;
 }
 
-void CEnvEffectBase::func_v24(s32 a1) {}
+void CEnvEffectBase::FadeOut(s32 a1) {}
 
-void CEnvEffectBase::func_v23(s32 a1) {}
+void CEnvEffectBase::FadeIn(s32 a1) {}
 
 void CEnvEffectEmitterBase::func_v7(s32 a1) {}
 
@@ -420,248 +420,248 @@ void CEnvEffectEmitterBase::func_v17() {
     mUnk_08 = 0;
 }
 
-void UnkStruct_020287f4::func_0202359c() {
+void EnvEffectManage::AddDrawables() {
     s32 i;
 
     for (i = 0; i < 0x20; i++) {
-        if (mUnk_00[i] != 0) {
-            gRenderer.AddDrawable(mUnk_00[i]);
+        if (mEffects[i] != 0) {
+            gRenderer.AddDrawable(mEffects[i]);
         }
     }
     for (i = 0; i < 0x54; i++) {
-        if (mUnk_250[i] != 0 && mUnk_100[i]) {
-            gRenderer.AddDrawable(mUnk_100[i]);
+        if (mParamPrimIds[i] != 0 && mParamPrims[i]) {
+            gRenderer.AddDrawable(mParamPrims[i]);
         }
     }
 }
 
-s32 UnkStruct_020287f4::func_02023608(s32 a1, s32 a2) {
-    if (a1 == 0xef && func_020267c4(a1, 0, 0) != -1) {
+s32 EnvEffectManage::AddEffectWrapper(s32 effectId, s32 unused) {
+    if (effectId == 0xef && FindEffectSlot(effectId, 0, 0) != -1) {
         return -1;
     }
-    return func_02023648(a1);
+    return AddEffect(effectId);
 }
 
-s32 UnkStruct_020287f4::func_02023648(s32 a1) {
-    s32 v1;
-    const struct UnkU16x2 *v2;
-    s32 v3;
-    s32 v5;
-    s32 v4;
-    s32 v6;
-    s32 v7;
+s32 EnvEffectManage::AddEffect(s32 effectId) {
+    s32 partCount;
+    const struct UnkU16x2 *parts;
+    s32 slot;
+    s32 i;
+    s32 neededCount;
+    s32 freeCount;
+    s32 j;
 
-    if (a1 == 4) {
-        v1 = 2;
-        v2 = data_02096c6a;
-    } else if (a1 == 5) {
-        v1 = 6;
-        v2 = data_02096cac;
-    } else if (a1 == 7) {
-        v1 = 2;
-        v2 = data_02096c76;
-    } else if (a1 == 6) {
-        v1 = 1;
-        v2 = data_02096c58;
-    } else if (a1 == 0xb) {
-        v1 = 3;
-        v2 = data_02096c82;
+    if (effectId == 4) {
+        partCount = 2;
+        parts = data_02096c6a;
+    } else if (effectId == 5) {
+        partCount = 6;
+        parts = data_02096cac;
+    } else if (effectId == 7) {
+        partCount = 2;
+        parts = data_02096c76;
+    } else if (effectId == 6) {
+        partCount = 1;
+        parts = data_02096c58;
+    } else if (effectId == 0xb) {
+        partCount = 3;
+        parts = data_02096c82;
     } else {
-        if ((u32) (a1 - 0xa2) <= 2) {
-            v3 = func_020267c4(a1, 0, 0);
-            if (v3 != -1) {
-                mUnk_00[v3]->func_v19();
-                return v3;
+        if ((u32) (effectId - 0xa2) <= 2) {
+            slot = FindEffectSlot(effectId, 0, 0);
+            if (slot != -1) {
+                mEffects[slot]->Start();
+                return slot;
             }
-            return func_0202815c(a1, 0x80, 0x80);
+            return AddMassEmitter(effectId, 0x80, 0x80);
         }
-        func_02025778(a1);
-        return func_02024bb0(a1, -1);
+        LoadEffectFiles(effectId);
+        return AddEffectInstance(effectId, -1);
     }
-    v4 = 0;
-    for (v5 = 0; v5 < v1; v5++) {
-        v4 += v2[v5].mUnk_02;
+    neededCount = 0;
+    for (i = 0; i < partCount; i++) {
+        neededCount += parts[i].mUnk_02;
     }
-    v6 = 0;
-    for (v7 = 0; v7 < 0x20; v7++) {
-        if (!mUnk_00[v7]) {
-            v6++;
+    freeCount = 0;
+    for (j = 0; j < 0x20; j++) {
+        if (!mEffects[j]) {
+            freeCount++;
         }
     }
-    if (v4 > v6) {
+    if (neededCount > freeCount) {
         return -1;
     }
-    for (v5 = 0; v5 < v1; v5++) {
-        for (v7 = 0; v7 < v2[v5].mUnk_02; v7++) {
-            func_02025778(v2[v5].mUnk_00);
-            if (v2[v5].mUnk_00 != 0xf1) {
-                func_02024bb0(v2[v5].mUnk_00, v7);
+    for (i = 0; i < partCount; i++) {
+        for (j = 0; j < parts[i].mUnk_02; j++) {
+            LoadEffectFiles(parts[i].mUnk_00);
+            if (parts[i].mUnk_00 != 0xf1) {
+                AddEffectInstance(parts[i].mUnk_00, j);
             }
         }
     }
     return -1;
 }
 
-void CEnvEffectBase::func_v19() {}
+void CEnvEffectBase::Start() {}
 
-s32 UnkStruct_020287f4::func_020237f0(UnkStruct_02023088 *a1) {
-    return func_020237fc(a1);
+s32 EnvEffectManage::SpawnEffect(EnvEffectParams *params) {
+    return SpawnEffectParts(params);
 }
 
-struct Unk02096cc8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
+struct EffectPartCount {
+    /* 00 */ s32 mEffectId;
+    /* 04 */ u16 mPartCount;
     /* 06 */ u8 pad_06[0x2];
 };
 
-extern const struct Unk02096cc8 data_02096cc8[4];
-const struct Unk02096cc8 data_02096cc8[4] = {{0x192, 2}, {0x196, 6}, {0x90, 3}, {0x91, 2}};
+extern const struct EffectPartCount gEffectPartCounts[4];
+const struct EffectPartCount gEffectPartCounts[4] = {{0x192, 2}, {0x196, 6}, {0x90, 3}, {0x91, 2}};
 
-s32 UnkStruct_020287f4::func_020237fc(UnkStruct_02023088 *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    const struct Unk02096cc8 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    const struct Unk0209704c *v7;
-    s32 v8;
-    CEnvEffectBase *v9;
+s32 EnvEffectManage::SpawnEffectParts(EnvEffectParams *params) {
+    s32 partCount __attribute__((aligned(4)));
+    const struct EffectPartCount *partCounts;
+    s32 i;
+    s32 partIndex;
+    s32 lastSlot;
+    const struct Unk0209704c *preset;
+    s32 slot;
+    CEnvEffectBase *effect;
 
-    v1 = 1;
-    v2 = data_02096cc8;
-    v3 = 0;
-    while (v3 < 4) {
-        v3++;
-        if (v2->mUnk_00 == a1->mUnk_02) {
-            v1 = v2->mUnk_04;
+    partCount = 1;
+    partCounts = gEffectPartCounts;
+    i = 0;
+    while (i < 4) {
+        i++;
+        if (partCounts->mEffectId == params->mEffectId) {
+            partCount = partCounts->mPartCount;
         }
-        v2++;
+        partCounts++;
     }
-    v4 = 0;
-    s32 v5 = 0;
-    v6 = v4 - 1;
-    v7 = data_0209704c;
-    while (v5 < v1) {
-        v8 = func_02028130();
-        if (v8 >= 0) {
-            v9 = func_02023f64(a1->mUnk_02, a1, v4);
-            if (v9) {
-                mUnk_00[v8] = v9;
-                v6 = v8;
-                mUnk_80[v8] = a1->mUnk_02;
+    partIndex = 0;
+    s32 j = 0;
+    lastSlot = partIndex - 1;
+    preset = gParamPrimPresets;
+    while (j < partCount) {
+        slot = FindFreeSlot();
+        if (slot >= 0) {
+            effect = CreateEffect(params->mEffectId, params, partIndex);
+            if (effect) {
+                mEffects[slot] = effect;
+                lastSlot = slot;
+                mEffectIds[slot] = params->mEffectId;
             } else {
-                v6 = func_02024b2c(a1->mUnk_02, a1, v4);
+                lastSlot = AddPresetParamPrimWrapper(params->mEffectId, params, partIndex);
             }
         }
-        v4++;
-        v7++;
-        v5++;
+        partIndex++;
+        preset++;
+        j++;
     }
-    return v6;
+    return lastSlot;
 }
 
-s32 UnkStruct_020287f4::func_020238cc(UnkStruct_02023088 *a, s32 b) {
-    u16 v3 = a->mUnk_00;
-    struct Unk020268d4 v1 __attribute__((aligned(4)));
-    s32 *v4;
+s32 EnvEffectManage::AddParamPrim(EnvEffectParams *params, s32 returnsIndex) {
+    u16 paramIndex = params->mParamIndex;
+    struct Unk020268d4 block __attribute__((aligned(4)));
+    s32 *ids;
     s32 i;
 
-    v1.mUnk_84 = (class CActor *) a->mUnk_78;
-    v1.mUnk_10 = &mUnk_874->mUnk_10[v3];
-    v1.mUnk_14 = &mUnk_87c->mUnk_10[v1.mUnk_10->mUnk_11];
-    v1.mUnk_3c[0] = &mUnk_87c->mUnk_10[v1.mUnk_10->mUnk_11];
-    v1.mUnk_3c[1] = &mUnk_87c->mUnk_10[v1.mUnk_10->mUnk_17];
-    v1.mUnk_3c[3] = &mUnk_87c->mUnk_10[33];
-    if (a->mUnk_76 != 0x7fff) {
-        v1.mUnk_88 = a->mUnk_76;
+    block.mUnk_84 = (class CActor *) params->mActor;
+    block.mUnk_10 = &mParamTable->mRecords[paramIndex];
+    block.mUnk_14 = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+    block.mUnk_3c[0] = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+    block.mUnk_3c[1] = &mAnimTable->mRecords[block.mUnk_10->mUnk_17];
+    block.mUnk_3c[3] = &mAnimTable->mRecords[33];
+    if (params->mColor != 0x7fff) {
+        block.mUnk_88 = params->mColor;
     } else {
-        v1.mUnk_88 = v1.mUnk_10->mUnk_14 | (v1.mUnk_10->mUnk_15 << 5) | (v1.mUnk_10->mUnk_16 << 10);
+        block.mUnk_88 = block.mUnk_10->mRed | (block.mUnk_10->mGreen << 5) | (block.mUnk_10->mBlue << 10);
     }
-    func_020268d4(&v1, 0, 0);
-    v4 = mUnk_250;
+    SetupEffectFiles(&block, 0, 0);
+    ids = mParamPrimIds;
     for (i = 0; i < 84; i++) {
-        if (*v4 == 0) {
-            CEnvEffectBase *v2;
+        if (*ids == 0) {
+            CEnvEffectBase *paramPrim;
 
-            if (a->mUnk_02 == 0) {
-                *v4 = 3;
-            } else if (a->mUnk_02 == 0x28) {
-                *v4 = 0x10b;
+            if (params->mEffectId == 0) {
+                *ids = 3;
+            } else if (params->mEffectId == 0x28) {
+                *ids = 0x10b;
             } else {
-                *v4 = a->mUnk_02;
+                *ids = params->mEffectId;
             }
-            v2 = mUnk_100[i];
-            v2->func_v6();
-            v2->func_v7(&v1);
-            ((CEnvEfParamPrim *) v2)->func_020300d0(a);
-            v2->mUnk_78 = a->mUnk_6c;
+            paramPrim = mParamPrims[i];
+            paramPrim->Reset();
+            paramPrim->Setup(&block);
+            ((CEnvEfParamPrim *) paramPrim)->func_020300d0(params);
+            paramPrim->mInstanceIndex = params->mInstanceIndex;
             break;
         }
-        v4++;
+        ids++;
     }
     if (i == 84) {
         i = -1;
-    } else if (!b) {
+    } else if (!returnsIndex) {
         i = -1;
     }
     return i;
 }
 
-struct UnkU16x2 data_020a304c[17] = {{1, 0x27},   {2, 0x28},   {3, 0x2a},   {4, 0x2c},    {5, 0x2d},   {6, 0x8a},
-                                     {7, 0x92},   {8, 0x93},   {9, 0x94},   {0xa, 0x193}, {0xd, 0x8e}, {0xd, 0x95},
-                                     {0xc, 0x29}, {0xb, 0x8b}, {0xb, 0x9c}, {0xb, 0x8b},  {0xb, 0x9c}};
+struct UnkU16x2 gEmitterNumbers[17] = {{1, 0x27},   {2, 0x28},   {3, 0x2a},   {4, 0x2c},    {5, 0x2d},   {6, 0x8a},
+                                       {7, 0x92},   {8, 0x93},   {9, 0x94},   {0xa, 0x193}, {0xd, 0x8e}, {0xd, 0x95},
+                                       {0xc, 0x29}, {0xb, 0x8b}, {0xb, 0x9c}, {0xb, 0x8b},  {0xb, 0x9c}};
 
-BOOL UnkStruct_020287f4::func_02023a98(UnkStruct_02023088 *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v5;
+BOOL EnvEffectManage::AddEmitterForEffect(EnvEffectParams *params) {
+    s32 effectId __attribute__((aligned(4)));
+    s32 emitsParticles;
+    s32 emitterNumber;
+    s32 slot;
 
-    v1 = a1->mUnk_02;
-    if (v1 == 0x2c || (v2 = mUnk_7ec) == 0) {
+    effectId = params->mEffectId;
+    if (effectId == 0x2c || (emitsParticles = mEmitsParticles) == 0) {
         return 0;
     }
-    v5 = -1;
-    v3 = 0;
-    s32 v4 = 0;
-    while (v4 < 0xf) {
-        if (a1->mUnk_02 == data_020a304c[v4].mUnk_02) {
-            v3 = data_020a304c[v4].mUnk_00;
+    slot = -1;
+    emitterNumber = 0;
+    s32 i = 0;
+    while (i < 0xf) {
+        if (params->mEffectId == gEmitterNumbers[i].mUnk_02) {
+            emitterNumber = gEmitterNumbers[i].mUnk_00;
             break;
         }
-        v4++;
+        i++;
     }
-    if (v3 != 0) {
-        v5 = func_02023c74(v3, a1);
+    if (emitterNumber != 0) {
+        slot = AddEmitter(emitterNumber, params);
     }
-    return v5;
+    return slot;
 }
 
-s32 UnkStruct_020287f4::func_02023b10(UnkStruct_02023088 *a) {
-    u16 v3 = a->mUnk_00;
-    struct Unk020268d4 v1 __attribute__((aligned(4)));
-    s32 *v4;
+s32 EnvEffectManage::AddMapParamPrim(EnvEffectParams *params) {
+    u16 paramIndex = params->mParamIndex;
+    struct Unk020268d4 block __attribute__((aligned(4)));
+    s32 *ids;
     s32 i;
 
-    v1.mUnk_10 = &mUnk_878->mUnk_10[v3];
-    v1.mUnk_14 = &mUnk_880->mUnk_10[v1.mUnk_10->mUnk_11];
-    v1.mUnk_3c[0] = &mUnk_880->mUnk_10[v1.mUnk_10->mUnk_11];
-    v1.mUnk_3c[1] = &mUnk_880->mUnk_10[v1.mUnk_10->mUnk_17];
-    func_020268d4(&v1, 0, 0);
-    v4 = mUnk_250;
+    block.mUnk_10 = &mMapParamTable->mRecords[paramIndex];
+    block.mUnk_14 = &mMapAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+    block.mUnk_3c[0] = &mMapAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+    block.mUnk_3c[1] = &mMapAnimTable->mRecords[block.mUnk_10->mUnk_17];
+    SetupEffectFiles(&block, 0, 0);
+    ids = mParamPrimIds;
     for (i = 0; i < 84; i++) {
-        if (*v4 == 0) {
-            CEnvEffectBase *v2;
+        if (*ids == 0) {
+            CEnvEffectBase *paramPrim;
 
-            *v4 = a->mUnk_02 == 0 ? 3 : a->mUnk_02;
-            v2 = mUnk_100[i];
-            v2->func_v6();
-            v2->func_v7(&v1);
-            ((CEnvEfParamPrim *) v2)->func_020300d0(a);
-            v2->mUnk_78 = a->mUnk_6c;
+            *ids = params->mEffectId == 0 ? 3 : params->mEffectId;
+            paramPrim = mParamPrims[i];
+            paramPrim->Reset();
+            paramPrim->Setup(&block);
+            ((CEnvEfParamPrim *) paramPrim)->func_020300d0(params);
+            paramPrim->mInstanceIndex = params->mInstanceIndex;
             break;
         }
-        v4++;
+        ids++;
     }
     if (i == 84) {
         i = -1;
@@ -669,86 +669,87 @@ s32 UnkStruct_020287f4::func_02023b10(UnkStruct_02023088 *a) {
     return i;
 }
 
-static inline struct Unk02030ad0 *func_02023c74_inline(struct Unk0202815cB *a, s32 b) {
-    return &a->mUnk_10[b];
+static inline struct EnvEffectParamRecord *AddEmitter_inline(struct EnvEffectParamFile *a, s32 b) {
+    return &a->mRecords[b];
 }
 
-s32 UnkStruct_020287f4::func_02023c74(s32 a, UnkStruct_02023088 *b) {
-    struct Unk0202815cB *c = mUnk_874;
-    struct Unk0202815cC *d = mUnk_87c;
-    struct Unk0202815cB *e = mUnk_884;
-    s32 n = -1;
+s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
+    struct EnvEffectParamFile *paramRecords = mParamTable;
+    struct EnvEffectAnimFile *animRecords = mAnimTable;
+    struct EnvEffectParamFile *emitterRecords = mEmitterTable;
+    s32 slot = -1;
     s32 i = 0;
 
-    if (a < 1) {
-        return n;
+    if (emitterNumber < 1) {
+        return slot;
     }
     for (; i < 20; i++) {
-        if (mUnk_444[i] == 0) {
-            n = i;
+        if (mEmitterIds[i] == 0) {
+            slot = i;
             break;
         }
     }
-    if (n != -1) {
-        if (a == 0x5a || a == 0x5b || a == 0x5c || a == 0x5d || a == 0x59) {
-            u16 id = b->mUnk_00;
-            Unk020268d4 f;
-            f.mUnk_10 = &mUnk_874->mUnk_10[id];
-            f.mUnk_14 = &mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
-            func_020268d4(&f, 1, 0);
-            mUnk_3f4[n]->func_v5(b, &f);
-            mUnk_444[n] = a;
+    if (slot != -1) {
+        if (emitterNumber == 0x5a || emitterNumber == 0x5b || emitterNumber == 0x5c || emitterNumber == 0x5d ||
+            emitterNumber == 0x59) {
+            u16 id = params->mParamIndex;
+            Unk020268d4 block;
+            block.mUnk_10 = &mParamTable->mRecords[id];
+            block.mUnk_14 = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+            SetupEffectFiles(&block, 1, 0);
+            mEmitters[slot]->func_v5(params, &block);
+            mEmitterIds[slot] = emitterNumber;
         } else {
-            s32 k = a - 1;
-            if (k >= 0) {
-                u16 *t = (u16 *) &e->mUnk_10[k];
-                struct Unk0202ef24V v __attribute__((aligned(4)));
-                CEnvEffectEmitterBase *o;
+            s32 recordIndex = emitterNumber - 1;
+            if (recordIndex >= 0) {
+                u16 *paramIndices = (u16 *) &emitterRecords->mRecords[recordIndex];
+                struct Unk0202ef24V emitterSetup __attribute__((aligned(4)));
+                CEnvEffectEmitterBase *emitter;
                 s32 j;
 
-                MIi_CpuClear16(0, &v, sizeof(v));
-                v.mUnk_1c = b->mUnk_34.mUnk_00;
-                v.mUnk_20 = b->mUnk_34.mUnk_04;
-                v.mUnk_00[0].mUnk_00 = b->mUnk_0a;
-                v.mUnk_06 = b->mUnk_0a;
-                v.mUnk_00[0].mUnk_02 = b->mUnk_04;
-                v.mUnk_24 = b->mUnk_2c;
-                v.mUnk_28 = b->mUnk_30;
-                v.mUnk_2c = b->mUnk_02;
-                v.mUnk_0a = b->mUnk_76;
+                MIi_CpuClear16(0, &emitterSetup, sizeof(emitterSetup));
+                emitterSetup.mUnk_1c = params->mPosition.mUnk_00;
+                emitterSetup.mUnk_20 = params->mPosition.mUnk_04;
+                emitterSetup.mUnk_00[0].mUnk_00 = params->mAngle;
+                emitterSetup.mUnk_06 = params->mAngle;
+                emitterSetup.mUnk_00[0].mUnk_02 = params->mDuration;
+                emitterSetup.mUnk_24 = params->mSortsByY;
+                emitterSetup.mUnk_28 = params->mDrawOrder;
+                emitterSetup.mUnk_2c = params->mEffectId;
+                emitterSetup.mUnk_0a = params->mColor;
                 for (j = 0; j < 3; j++) {
-                    v.mUnk_34[j] = func_02023c74_inline(c, t[j]);
-                    v.mUnk_44[j] = &d->mUnk_10[v.mUnk_34[j]->mUnk_11];
-                    v.mUnk_54[j] = t;
-                    Unk020268d4 f;
-                    f.mUnk_10 = v.mUnk_34[j];
-                    f.mUnk_14 = v.mUnk_44[j];
-                    func_020268d4(&f, 1, 0);
-                    v.mUnk_30++;
+                    emitterSetup.mUnk_34[j] = AddEmitter_inline(paramRecords, paramIndices[j]);
+                    emitterSetup.mUnk_44[j] = &animRecords->mRecords[emitterSetup.mUnk_34[j]->mAnimIndex];
+                    emitterSetup.mUnk_54[j] = paramIndices;
+                    Unk020268d4 block;
+                    block.mUnk_10 = emitterSetup.mUnk_34[j];
+                    block.mUnk_14 = emitterSetup.mUnk_44[j];
+                    SetupEffectFiles(&block, 1, 0);
+                    emitterSetup.mUnk_30++;
                 }
-                o = mUnk_3f4[n];
-                o->func_v4(&v);
-                o->mUnk_14 = b->mUnk_6c;
-                s32 m = b->mUnk_02;
-                if (m == 0x2a || m == 0x28 || m == 0x2d || m == 0x27) {
-                    mUnk_444[n] = 0x10c;
+                emitter = mEmitters[slot];
+                emitter->func_v4(&emitterSetup);
+                emitter->mUnk_14 = params->mInstanceIndex;
+                s32 effectId = params->mEffectId;
+                if (effectId == 0x2a || effectId == 0x28 || effectId == 0x2d || effectId == 0x27) {
+                    mEmitterIds[slot] = 0x10c;
                 } else {
-                    mUnk_444[n] = m;
+                    mEmitterIds[slot] = effectId;
                 }
             }
         }
     }
-    return n;
+    return slot;
 }
 
-void CEnvEffectEmitterBase::func_v5(UnkStruct_02023088 *a1, struct Unk020268d4 *a2) {}
+void CEnvEffectEmitterBase::func_v5(EnvEffectParams *a1, struct Unk020268d4 *a2) {}
 
-static inline u16 func_02023f64_inline(u32 a) {
+static inline u16 CreateEffect_inline(u32 a) {
     gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     return (gRandContext.mValue >> 16) * a >> 16;
 }
 
-static inline void func_02023f64_inline2(struct Unk02023f64 *a, struct Unk02023f64 *b) {
+static inline void CreateEffect_inline2(struct Unk02023f64 *a, struct Unk02023f64 *b) {
     s32 c[2];
 
     c[0] = a->mUnk_00 + ((s32 *) b)[0];
@@ -756,71 +757,71 @@ static inline void func_02023f64_inline2(struct Unk02023f64 *a, struct Unk02023f
     *a = *(struct Unk02023f64 *) c;
 }
 
-CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, s32 c) {
-    BOOL d = FALSE;
-    CEnvEffectBase *e = 0;
+CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *params, s32 partIndex) {
+    BOOL isHandled = FALSE;
+    CEnvEffectBase *effect = 0;
 
-    switch (a) {
+    switch (effectId) {
         case 0xe3:
         case 0xe5:
-            b->mUnk_60 = 2;
-            d = TRUE;
+            params->mFlipFlags = 2;
+            isHandled = TRUE;
             break;
         case 0xd6:
-            b->mUnk_0a = 0xc000;
-            b->mUnk_18 = 0x600;
-            d = TRUE;
+            params->mAngle = 0xc000;
+            params->mSpeed = 0x600;
+            isHandled = TRUE;
             break;
         case 0xd7:
-            b->mUnk_0a = 0xc000;
-            b->mUnk_18 = 0x800;
-            d = TRUE;
+            params->mAngle = 0xc000;
+            params->mSpeed = 0x800;
+            isHandled = TRUE;
             break;
         case 0xd8:
-            b->mUnk_0a = 0xc000;
-            b->mUnk_18 = 0x1000;
-            d = TRUE;
+            params->mAngle = 0xc000;
+            params->mSpeed = 0x1000;
+            isHandled = TRUE;
             break;
         case 0xd9:
-            b->mUnk_0a = 0xc000;
-            b->mUnk_18 = 0x1400;
-            d = TRUE;
+            params->mAngle = 0xc000;
+            params->mSpeed = 0x1400;
+            isHandled = TRUE;
             break;
         case 0xc7:
         case 0xc8:
-            b->mUnk_0a = 0xc000;
-            b->mUnk_18 = 0xa00;
-            d = TRUE;
+            params->mAngle = 0xc000;
+            params->mSpeed = 0xa00;
+            isHandled = TRUE;
             break;
         case 0x190:
         case 0x191:
         case 0x192:
-            d = TRUE;
+            isHandled = TRUE;
             break;
         case 0x194:
         case 0x195:
-            b->mUnk_0a -= 0x8000;
-            b->mUnk_18 = ((s64) b->mUnk_24 << 12) / 0x8000;
-            d = TRUE;
+            params->mAngle -= 0x8000;
+            params->mSpeed = ((s64) params->mUnk_24 << 12) / 0x8000;
+            isHandled = TRUE;
             break;
         case 0x196:
-            if (c != 0) {
-                b->mUnk_0a -= 0x8000;
-                b->mUnk_18 = ((s64) b->mUnk_24 << 12) / 0x8000;
-                b->mUnk_0e = c << 2;
+            if (partIndex != 0) {
+                params->mAngle -= 0x8000;
+                params->mSpeed = ((s64) params->mUnk_24 << 12) / 0x8000;
+                params->mStartDelay = partIndex << 2;
             }
-            d = TRUE;
+            isHandled = TRUE;
             break;
         case 0x91: {
             struct Unk02023f64 f;
-            if (c == 1) {
-                f.mUnk_00 = (8 - func_02023f64_inline(4)) << 12;
+            if (partIndex == 1) {
+                f.mUnk_00 = (8 - CreateEffect_inline(4)) << 12;
                 f.mUnk_04 = 0x4000;
             } else {
-                f.mUnk_00 = (8 - func_02023f64_inline(4)) << 12;
+                f.mUnk_00 = (8 - CreateEffect_inline(4)) << 12;
                 f.mUnk_04 = -0x1c000;
             }
-            func_02023f64_inline2(&b->mUnk_34, &f);
+            CreateEffect_inline2(&params->mPosition, &f);
             break;
         }
         case 0x8f:
@@ -828,156 +829,156 @@ CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, 
             break;
         case 0x90: {
             struct Unk02023f64 f;
-            if (c == 1) {
-                f.mUnk_00 = (12 - func_02023f64_inline(4)) << 12;
-                f.mUnk_04 = (func_02023f64_inline(4) + 4) << 12;
-            } else if (c == 2) {
-                f.mUnk_00 = (-12 - func_02023f64_inline(8)) << 12;
-                f.mUnk_04 = (-4 - func_02023f64_inline(4)) << 12;
+            if (partIndex == 1) {
+                f.mUnk_00 = (12 - CreateEffect_inline(4)) << 12;
+                f.mUnk_04 = (CreateEffect_inline(4) + 4) << 12;
+            } else if (partIndex == 2) {
+                f.mUnk_00 = (-12 - CreateEffect_inline(8)) << 12;
+                f.mUnk_04 = (-4 - CreateEffect_inline(4)) << 12;
             } else {
                 f.mUnk_00 = 0;
                 f.mUnk_04 = 0x8000;
                 gSoundManager.StartSeqArc(0xa4);
             }
-            func_02023f64_inline2(&b->mUnk_34, &f);
+            CreateEffect_inline2(&params->mPosition, &f);
             break;
         }
         case 0x193: {
-            UnkStruct_02023088 f;
-            f.mUnk_00 = 10;
-            f.mUnk_02 = b->mUnk_02;
-            f.mUnk_34 = b->mUnk_34;
-            f.mUnk_2c = 1;
-            func_02023c74(f.mUnk_00, &f);
-            d = TRUE;
+            EnvEffectParams f;
+            f.mParamIndex = 10;
+            f.mEffectId = params->mEffectId;
+            f.mPosition = params->mPosition;
+            f.mSortsByY = TRUE;
+            AddEmitter(f.mParamIndex, &f);
+            isHandled = TRUE;
             break;
         }
         case 0xe: {
             struct Unk020270cc f;
-            func_020270cc(a, &f);
-            f.mUnk_08 = b->mUnk_34.mUnk_00 >> 12;
-            f.mUnk_0c = b->mUnk_34.mUnk_04 >> 12;
-            e = new CEnvEffectRoar();
-            e->func_v6();
-            e->func_v7(&f);
-            e->mUnk_04 = 0x809;
+            FillEffectSetup(effectId, &f);
+            f.mUnk_08 = params->mPosition.mUnk_00 >> 12;
+            f.mUnk_0c = params->mPosition.mUnk_04 >> 12;
+            effect = new CEnvEffectRoar();
+            effect->Reset();
+            effect->Setup(&f);
+            effect->mUnk_04 = 0x809;
             break;
         }
         case 0x34:
             gSoundManager.StartSeqArc(0x1de);
             break;
         case 0x33:
-            b->mUnk_54 = 2;
+            params->mRepeatMode = 2;
             break;
     }
-    switch (a) {
+    switch (effectId) {
         case 0x7e:
         case 0x7f:
         case 0x80: {
             struct Unk020270cc f;
-            func_020270cc(a, &f);
-            f.mUnk_08 = b->mUnk_34.mUnk_00 >> 12;
-            f.mUnk_0c = b->mUnk_34.mUnk_04 >> 12;
-            e = new CEnvEffectPokemonTeleport();
-            e->func_v6();
-            e->mUnk_78 = b->mUnk_6c;
-            e->func_v7(&f);
-            e->mUnk_04 = f.mUnk_80;
-            e->func_v5(a);
+            FillEffectSetup(effectId, &f);
+            f.mUnk_08 = params->mPosition.mUnk_00 >> 12;
+            f.mUnk_0c = params->mPosition.mUnk_04 >> 12;
+            effect = new CEnvEffectPokemonTeleport();
+            effect->Reset();
+            effect->mInstanceIndex = params->mInstanceIndex;
+            effect->Setup(&f);
+            effect->mUnk_04 = f.mUnk_80;
+            effect->SetEffectId(effectId);
             break;
         }
         case 0x8b:
-            b->mUnk_04 = 0xb4;
-            func_02023a98(b);
+            params->mDuration = 0xb4;
+            AddEmitterForEffect(params);
             break;
         case 0x9c:
-            b->mUnk_04 = 0;
-            func_02023a98(b);
+            params->mDuration = 0;
+            AddEmitterForEffect(params);
             break;
         case 0x8a:
-            b->mUnk_2c = 0;
-            b->mUnk_30 = 0x400;
-            b->mUnk_04 = 1;
-            func_02023a98(b);
+            params->mSortsByY = FALSE;
+            params->mDrawOrder = 0x400;
+            params->mDuration = 1;
+            AddEmitterForEffect(params);
             break;
         case 0x95:
-            b->mUnk_04 = 1;
-            func_02023a98(b);
+            params->mDuration = 1;
+            AddEmitterForEffect(params);
             break;
         case 0x8e:
-            b->mUnk_04 = 8;
-            func_02023a98(b);
+            params->mDuration = 8;
+            AddEmitterForEffect(params);
             break;
         case 0xf3:
         case 0xf5: {
             struct Unk0202b244 f;
-            f.mUnk_28 = a;
-            f.mUnk_08 = b->mUnk_34.mUnk_00 >> 12;
-            f.mUnk_0c = b->mUnk_34.mUnk_04 >> 12;
+            f.mUnk_28 = effectId;
+            f.mUnk_08 = params->mPosition.mUnk_00 >> 12;
+            f.mUnk_0c = params->mPosition.mUnk_04 >> 12;
             f.mUnk_20 = 0x20;
             f.mUnk_1c = 0;
             f.mUnk_24 = 0x1f;
             f.mUnk_14 = 0x20;
             f.mUnk_18 = 0x40;
-            f.mUnk_00 = mUnk_4e8.func_02029a00(0x2019);
-            f.mUnk_04 = mUnk_4e8.func_02029a30(0x201a);
+            f.mUnk_00 = mCache.func_02029a00(0x2019);
+            f.mUnk_04 = mCache.func_02029a30(0x201a);
             f.mUnk_20 = -1;
-            e = new CEnvEffectEncounter();
-            e->func_v6();
-            e->func_v7(&f);
-            e->mUnk_04 = 0x100a;
+            effect = new CEnvEffectEncounter();
+            effect->Reset();
+            effect->Setup(&f);
+            effect->mUnk_04 = 0x100a;
             break;
         }
         case 0xf6:
         case 0xf7: {
             struct Unk0202b244 f;
-            f.mUnk_28 = a;
-            f.mUnk_08 = b->mUnk_34.mUnk_00 >> 12;
-            f.mUnk_0c = b->mUnk_34.mUnk_04 >> 12;
+            f.mUnk_28 = effectId;
+            f.mUnk_08 = params->mPosition.mUnk_00 >> 12;
+            f.mUnk_0c = params->mPosition.mUnk_04 >> 12;
             f.mUnk_20 = 0x20;
             f.mUnk_1c = 0;
             f.mUnk_24 = 0x1f;
             f.mUnk_14 = 0x60;
             f.mUnk_18 = 0x20;
-            f.mUnk_00 = mUnk_4e8.func_02029a00(0x2059);
-            f.mUnk_04 = mUnk_4e8.func_02029a30(0x205a);
+            f.mUnk_00 = mCache.func_02029a00(0x2059);
+            f.mUnk_04 = mCache.func_02029a30(0x205a);
             f.mUnk_20 = -1;
-            e = new CEnvEffectEncounter();
-            e->func_v6();
-            e->func_v7(&f);
-            e->mUnk_04 = 0x816;
+            effect = new CEnvEffectEncounter();
+            effect->Reset();
+            effect->Setup(&f);
+            effect->mUnk_04 = 0x816;
             break;
         }
         case 0x8d:
-            b->mUnk_6a = 0x10;
-            b->mUnk_04 = 1;
-            b->mUnk_76 = 0x229b;
-            b->mUnk_02 = 0x94;
-            func_02023a98(b);
+            params->mUnk_6a = 0x10;
+            params->mDuration = 1;
+            params->mColor = 0x229b;
+            params->mEffectId = 0x94;
+            AddEmitterForEffect(params);
             break;
         case 0x92:
         case 0x93:
         case 0x94:
-            b->mUnk_04 = 1;
-            b->mUnk_6a = 0x10;
-            func_02023a98(b);
+            params->mDuration = 1;
+            params->mUnk_6a = 0x10;
+            AddEmitterForEffect(params);
             break;
         case 0x108:
-            e = func_02027d7c(a);
+            effect = CreateFilter(effectId);
             break;
         case 0x5a:
         case 0x5c:
         case 0x5d:
-            b->mUnk_00 = 0x18;
-            func_02023c74(a, b);
-            return e;
+            params->mParamIndex = 0x18;
+            AddEmitter(effectId, params);
+            return effect;
         case 0x59:
         case 0x5b:
-            b->mUnk_00 = 0x19;
-            func_02023c74(a, b);
-            return e;
+            params->mParamIndex = 0x19;
+            AddEmitter(effectId, params);
+            return effect;
     }
-    switch (a) {
+    switch (effectId) {
         case 0x13:
         case 0x14:
         case 0x19:
@@ -985,71 +986,71 @@ CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, 
         case 0x1b:
         case 0x1c: {
             struct Unk020270cc f;
-            func_020270cc(a, &f);
-            e = new CEnvEffectSnow();
-            e->func_v6();
-            e->func_v5(a);
-            e->func_v7(&f);
-            e->mUnk_04 = b->mUnk_30;
+            FillEffectSetup(effectId, &f);
+            effect = new CEnvEffectSnow();
+            effect->Reset();
+            effect->SetEffectId(effectId);
+            effect->Setup(&f);
+            effect->mUnk_04 = params->mDrawOrder;
             break;
         }
         case 0x18: {
             struct Unk020270cc f;
-            func_020270cc(a, &f);
-            e = new CEnvEffectVolcano();
-            e->func_v6();
-            e->func_v7(&f);
-            e->func_v5(a);
-            e->mUnk_04 = b->mUnk_30;
+            FillEffectSetup(effectId, &f);
+            effect = new CEnvEffectVolcano();
+            effect->Reset();
+            effect->Setup(&f);
+            effect->SetEffectId(effectId);
+            effect->mUnk_04 = params->mDrawOrder;
             break;
         }
         case 0x15:
         case 0x17: {
             struct Unk020270cc f;
-            func_020270cc(a, &f);
-            f.mUnk_4e = b->mUnk_12;
-            e = new CEnvEffectVolcano();
-            e->func_v6();
-            e->func_v7(&f);
-            e->func_v5(a);
-            e->mUnk_04 = 0x1000;
+            FillEffectSetup(effectId, &f);
+            f.mUnk_4e = params->mUnk_12;
+            effect = new CEnvEffectVolcano();
+            effect->Reset();
+            effect->Setup(&f);
+            effect->SetEffectId(effectId);
+            effect->mUnk_04 = 0x1000;
             break;
         }
         case 0x12: {
             struct Unk020270cc f;
-            func_020270cc(a, &f);
-            e = new CEnvEffectRain();
-            e->func_v6();
-            e->func_v7(&f);
-            e->mUnk_04 = b->mUnk_30;
+            FillEffectSetup(effectId, &f);
+            effect = new CEnvEffectRain();
+            effect->Reset();
+            effect->Setup(&f);
+            effect->mUnk_04 = params->mDrawOrder;
             break;
         }
         case 0x16: {
             struct Unk020270cc f;
-            func_020270cc(a, &f);
+            FillEffectSetup(effectId, &f);
             CEnvEffectSnow *g = new CEnvEffectSnow();
-            g->func_v6();
-            g->func_v5(0x16);
-            g->func_v7(&f);
-            g->mUnk_04 = b->mUnk_30;
-            e = g;
+            g->Reset();
+            g->SetEffectId(0x16);
+            g->Setup(&f);
+            g->mUnk_04 = params->mDrawOrder;
+            effect = g;
             break;
         }
     }
-    if (e == 0 && !d) {
-        s32 f = func_0202730c(a, b, c, 0);
+    if (effect == 0 && !isHandled) {
+        s32 f = AddPresetParamPrim(effectId, params, partIndex, 0);
         if (f != -1) {
-            e = mUnk_00[f];
+            effect = mEffects[f];
         }
     }
-    return e;
+    return effect;
 }
 
-s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
-    s32 v1;
+s32 EnvEffectManage::AddPresetParamPrimWrapper(s32 effectId, EnvEffectParams *params, s32 presetNumber) {
+    s32 presetId;
 
-    v1 = a1;
-    switch (v1) {
+    presetId = effectId;
+    switch (presetId) {
         case 0x34:
             gSoundManager.StartSeqArc(0x1de);
             break;
@@ -1058,13 +1059,13 @@ s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
         case 0x5b:
         case 0x5c:
         case 0x5d:
-            v1 = 0;
+            presetId = 0;
             break;
     }
-    return func_0202730c(v1, a2, a3, 1);
+    return AddPresetParamPrim(presetId, params, presetNumber, 1);
 }
 
-s32 UnkStruct_020287f4::func_02024bb0(s32 a1, s32 a2) {
+s32 EnvEffectManage::AddEffectInstance(s32 effectId, s32 instanceIndex) {
     s32 v1;
     class CEnvEffectBase *v3;
     s32 v4;
@@ -1073,22 +1074,22 @@ s32 UnkStruct_020287f4::func_02024bb0(s32 a1, s32 a2) {
 
     v1 = -1;
     for (s32 v2 = 0; v2 < 0x20; v2++) {
-        if (mUnk_00[v2] == 0) {
-            v3 = func_02024ca4(a1, a2);
-            mUnk_00[v2] = v3;
+        if (mEffects[v2] == 0) {
+            v3 = CreateEffectInstance(effectId, instanceIndex);
+            mEffects[v2] = v3;
             if (v3 != 0) {
                 v5 = -1;
-                mUnk_80[v2] = a1;
-                if (a2 != -1) {
-                    mUnk_00[v2]->mUnk_78 = a2;
+                mEffectIds[v2] = effectId;
+                if (instanceIndex != -1) {
+                    mEffects[v2]->mInstanceIndex = instanceIndex;
                 }
-                if (a1 != 0xe9 && a1 != 0x104 && a1 != (v4 = 0x105) && a1 != (v5 = v4 + 1) && a1 != (v5 = v4 + 2) &&
-                    a1 != 0xf0) {
-                    v6 = mUnk_00[v2];
-                    v6->func_v18(0, -1);
+                if (effectId != 0xe9 && effectId != 0x104 && effectId != (v4 = 0x105) && effectId != (v5 = v4 + 1) &&
+                    effectId != (v5 = v4 + 2) && effectId != 0xf0) {
+                    v6 = mEffects[v2];
+                    v6->SetVisible(FALSE, -1);
                 }
                 v1 = v2;
-                mUnk_7e8 = a1 == 0xf1 ? mUnk_00[v2] : 0;
+                mUnk_7e8 = effectId == 0xf1 ? mEffects[v2] : 0;
             }
             break;
         }
@@ -1096,42 +1097,42 @@ s32 UnkStruct_020287f4::func_02024bb0(s32 a1, s32 a2) {
     return v1;
 }
 
-void *UnkStruct_020287f4::func_02024c78(s32 a1) {
-    s32 v1;
+void *EnvEffectManage::GetEffectActorData(s32 effectId) {
+    s32 fileId;
 
-    v1 = -1;
-    if (a1 == 0x10c - v1) {
-        v1 = 0x2125;
+    fileId = -1;
+    if (effectId == 0x10c - fileId) {
+        fileId = 0x2125;
     }
-    return mUnk_4e8.func_02029a94(v1);
+    return mCache.func_02029a94(fileId);
 }
 
-CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
-    struct Unk0202815cB *v1 = mUnk_874;
-    struct Unk0202815cC *v2 = mUnk_87c;
-    CEnvEffectBase *v3 = NULL;
-    UnkStruct_02023088 v4;
+CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instanceIndex) {
+    struct EnvEffectParamFile *paramRecords = mParamTable;
+    struct EnvEffectAnimFile *animRecords = mAnimTable;
+    CEnvEffectBase *effect = NULL;
+    EnvEffectParams params;
 
-    switch (a1) {
+    switch (effectId) {
         case 0xe8: {
             Unk02034400 v5;
-            v5.mUnk_00 = mUnk_4e8.func_02029a00(0x1fca);
-            v5.mUnk_04 = mUnk_4e8.func_02029a30(0x1fcb);
-            v5.mUnk_24 = mUnk_4e8.func_02029a00(0x1fd0);
-            v5.mUnk_28 = mUnk_4e8.func_02029a30(0x1fd1);
+            v5.mUnk_00 = mCache.func_02029a00(0x1fca);
+            v5.mUnk_04 = mCache.func_02029a30(0x1fcb);
+            v5.mUnk_24 = mCache.func_02029a00(0x1fd0);
+            v5.mUnk_28 = mCache.func_02029a30(0x1fd1);
             v5.mUnk_08 = v5.mUnk_0c = -64;
             v5.mUnk_20 = 1;
             v5.mUnk_18 = v5.mUnk_1c = 0;
             v5.mUnk_10 = v5.mUnk_14 = 64;
-            v3 = new CEnvEffectSpot();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = 0x80c;
+            effect = new CEnvEffectSpot();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = 0x80c;
             break;
         }
         case 0xf2: {
             Unk0202b244 v5;
-            v5.mUnk_28 = a1;
+            v5.mUnk_28 = effectId;
             v5.mUnk_08 = 128;
             v5.mUnk_0c = 128;
             v5.mUnk_20 = 32;
@@ -1139,19 +1140,19 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_24 = 31;
             v5.mUnk_14 = 32;
             v5.mUnk_18 = 64;
-            v5.mUnk_00 = mUnk_4e8.func_02029a00(0x2019);
-            v5.mUnk_04 = mUnk_4e8.func_02029a30(0x201a);
+            v5.mUnk_00 = mCache.func_02029a00(0x2019);
+            v5.mUnk_04 = mCache.func_02029a30(0x201a);
             v5.mUnk_20 = -1;
-            v3 = new CEnvEffectEncounter();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = 0x1080;
+            effect = new CEnvEffectEncounter();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = 0x1080;
             break;
         }
         case 0xf3:
         case 0xf4: {
             Unk0202b244 v5;
-            v5.mUnk_28 = a1;
+            v5.mUnk_28 = effectId;
             v5.mUnk_08 = 128;
             v5.mUnk_0c = 128;
             v5.mUnk_20 = 32;
@@ -1159,19 +1160,19 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_24 = 31;
             v5.mUnk_14 = 32;
             v5.mUnk_18 = 64;
-            v5.mUnk_00 = mUnk_4e8.func_02029a00(0x2019);
-            v5.mUnk_04 = mUnk_4e8.func_02029a30(0x201a);
+            v5.mUnk_00 = mCache.func_02029a00(0x2019);
+            v5.mUnk_04 = mCache.func_02029a30(0x201a);
             v5.mUnk_20 = -1;
-            v3 = new CEnvEffectEncounter();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = 0x816;
+            effect = new CEnvEffectEncounter();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = 0x816;
             break;
         }
         case 0xf6:
         case 0xf7: {
             Unk0202b244 v5;
-            v5.mUnk_28 = a1;
+            v5.mUnk_28 = effectId;
             v5.mUnk_08 = 128;
             v5.mUnk_0c = 128;
             v5.mUnk_20 = 32;
@@ -1179,178 +1180,178 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_24 = 31;
             v5.mUnk_14 = 96;
             v5.mUnk_18 = 32;
-            v5.mUnk_00 = mUnk_4e8.func_02029a00(0x2059);
-            v5.mUnk_04 = mUnk_4e8.func_02029a30(0x205a);
+            v5.mUnk_00 = mCache.func_02029a00(0x2059);
+            v5.mUnk_04 = mCache.func_02029a30(0x205a);
             v5.mUnk_20 = -1;
-            v3 = new CEnvEffectEncounter();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = 0x816;
+            effect = new CEnvEffectEncounter();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = 0x816;
             break;
         }
         case 0xef: {
             CEnvEffectFlyBoost *v5 = new CEnvEffectFlyBoost();
-            v3 = v5;
+            effect = v5;
             v5->func_v27(0xef);
             break;
         }
         case 0xf0: {
-            Unk0202ac50B v5;
-            v5.mUnk_2c = mUnk_4e8.func_02029a00(0x2039);
-            v5.mUnk_30 = mUnk_4e8.func_02029a30(0x203a);
-            v5.mUnk_34 = mUnk_4e8.func_02029a00(0x2035);
-            v5.mUnk_38 = mUnk_4e8.func_02029a30(0x2036);
-            v5.mUnk_08 = 128;
-            v5.mUnk_0c = 96;
+            StormSetup v5;
+            v5.mUnk_2c = mCache.func_02029a00(0x2039);
+            v5.mUnk_30 = mCache.func_02029a30(0x203a);
+            v5.mUnk_34 = mCache.func_02029a00(0x2035);
+            v5.mUnk_38 = mCache.func_02029a30(0x2036);
+            v5.mX = 128;
+            v5.mY = 96;
             v5.mUnk_20 = 15;
             v5.mUnk_1c = 0;
             v5.mUnk_24 = 31;
-            v5.mUnk_14 = 32;
-            v5.mUnk_18 = 32;
-            v3 = new CEnvEffectStorm();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = 0x80d;
+            v5.mWidth = 32;
+            v5.mHeight = 32;
+            effect = new CEnvEffectStorm();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = 0x80d;
             break;
         }
         case 0xff:
         case 0x101: {
-            Unk0202d9c8B v5;
-            v5.mUnk_00 = mUnk_4e8.func_02029a00(0x1fde);
-            v5.mUnk_04 = mUnk_4e8.func_02029a30(0x1fdf);
-            v5.mUnk_08 = 128;
-            v5.mUnk_0c = 96;
+            StormSmokeSetup v5;
+            v5.mTexture = mCache.func_02029a00(0x1fde);
+            v5.mTexturePalette = mCache.func_02029a30(0x1fdf);
+            v5.mX = 128;
+            v5.mY = 96;
             v5.mUnk_24 = 15;
-            v5.mUnk_14 = 32;
-            v5.mUnk_18 = 32;
+            v5.mWidth = 32;
+            v5.mHeight = 32;
             v5.mUnk_20 = 0;
             v5.mUnk_28 = 31;
-            v5.mUnk_1c = a1;
-            v3 = new CEnvEffectStormSmoke();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = -224;
+            v5.mEffectId = effectId;
+            effect = new CEnvEffectStormSmoke();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = -224;
             break;
         }
         case 0x100: {
-            Unk02024ca4G v5;
-            v5.mUnk_00 = mUnk_4e8.func_02029a00(0x2035);
-            v5.mUnk_04 = mUnk_4e8.func_02029a30(0x2036);
+            StormEdgeSetup v5;
+            v5.mTexture = mCache.func_02029a00(0x2035);
+            v5.mTexturePalette = mCache.func_02029a30(0x2036);
             v5.mUnk_18 = 32;
             v5.mUnk_1c = 20;
-            v5.mUnk_08 = mUnk_4e8.func_02029a60(0x211d);
+            v5.mUnk_08 = mCache.func_02029a60(0x211d);
             v5.mUnk_0c = 48;
-            v3 = new CEnvEffectStormEdge();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = -256;
-            v3->func_v18(1, -1);
+            effect = new CEnvEffectStormEdge();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = -256;
+            effect->SetVisible(TRUE, -1);
             break;
         }
         case 0xea:
         case 0xeb: {
             Unk020270cc v5;
-            func_020270cc(a1, &v5);
-            v5.mUnk_74 = a1;
-            v3 = new CEnvEffectLenzFlare();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = v5.mUnk_80;
+            FillEffectSetup(effectId, &v5);
+            v5.mUnk_74 = effectId;
+            effect = new CEnvEffectLenzFlare();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = v5.mUnk_80;
             break;
         }
         case 0xf8:
         case 0xf9:
-            v4.func_02023088();
-            v4.mUnk_02 = a1;
-            if (a1 == 0xf8) {
-                v4.mUnk_00 = 175;
+            params.Init();
+            params.mEffectId = effectId;
+            if (effectId == 0xf8) {
+                params.mParamIndex = 175;
             } else {
-                v4.mUnk_00 = 176;
+                params.mParamIndex = 176;
             }
-            v4.mUnk_2c = 0;
-            v4.mUnk_30 = 0x400;
-            v4.mUnk_34.mUnk_00 = 0x80000;
-            v4.mUnk_34.mUnk_04 = 0x30000;
-            func_0202730c(a1, &v4, 0, 0);
+            params.mSortsByY = FALSE;
+            params.mDrawOrder = 0x400;
+            params.mPosition.mUnk_00 = 0x80000;
+            params.mPosition.mUnk_04 = 0x30000;
+            AddPresetParamPrim(effectId, &params, 0, 0);
             break;
     }
-    switch (a1) {
+    switch (effectId) {
         case 55: {
             Unk020270cc v5;
-            func_020270cc(a1, &v5);
-            v3 = new CEnvEffectGimickStorm();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = 0x809;
+            FillEffectSetup(effectId, &v5);
+            effect = new CEnvEffectGimickStorm();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = 0x809;
             break;
         }
         case 46:
         case 47: {
-            s32 v5 = func_0202730c(a1, &v4, 0, 1);
+            s32 v5 = AddPresetParamPrim(effectId, &params, 0, 1);
             if (v5 != -1) {
-                CEnvEffectBase *v6 = mUnk_100[v5];
+                CEnvEffectBase *v6 = mParamPrims[v5];
                 if (v6 != NULL) {
-                    v6->mUnk_78 = a2;
+                    v6->mInstanceIndex = instanceIndex;
                 }
             }
             break;
         }
         case 50: {
-            Unk02024ca4H v5;
+            AvalancheSetup v5;
             s32 v7;
             s32 v6;
-            v5.mUnk_00 = mUnk_4e8.func_02029a00(0x2033);
-            v5.mUnk_04 = mUnk_4e8.func_02029a30(0x2034);
-            v5.mUnk_08 = v5.mUnk_0c = 0;
+            v5.mTexture = mCache.func_02029a00(0x2033);
+            v5.mTexturePalette = mCache.func_02029a30(0x2034);
+            v5.mX = v5.mY = 0;
             for (v6 = 0; v6 < 2; v6++) {
-                v5.mUnk_50[v6] = v5.mUnk_00;
-                v5.mUnk_60[v6] = v5.mUnk_04;
+                v5.mTextures[v6] = v5.mTexture;
+                v5.mTexturePalettes[v6] = v5.mTexturePalette;
             }
             v7 = 73;
-            v5.mUnk_2c[0] = &v1->mUnk_10[v7];
-            v5.mUnk_3c[0] = &v2->mUnk_10[v5.mUnk_2c[0]->mUnk_11];
+            v5.mParamRecords[0] = &paramRecords->mRecords[v7];
+            v5.mAnimRecords[0] = &animRecords->mRecords[v5.mParamRecords[0]->mAnimIndex];
             v7 = 86;
-            v5.mUnk_2c[1] = &v1->mUnk_10[v7];
-            v5.mUnk_3c[1] = &v2->mUnk_10[v5.mUnk_2c[1]->mUnk_11];
-            v3 = new CEnvEffectAvalanche();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = 0x800;
-            v3->func_02029290(1);
+            v5.mParamRecords[1] = &paramRecords->mRecords[v7];
+            v5.mAnimRecords[1] = &animRecords->mRecords[v5.mParamRecords[1]->mAnimIndex];
+            effect = new CEnvEffectAvalanche();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = 0x800;
+            effect->func_02029290(1);
             break;
         }
     }
-    switch (a1) {
+    switch (effectId) {
         case 67: {
-            UnkStruct_02023088 v5;
+            EnvEffectParams v5;
             s32 v6;
-            v5.mUnk_02 = a1;
-            v5.mUnk_00 = 60;
-            v5.mUnk_2c = 0;
-            v5.mUnk_30 = 192;
-            v5.mUnk_34.mUnk_00 = 0xe8000;
-            v5.mUnk_34.mUnk_04 = 0xd0000;
-            v6 = func_020238cc(&v5, 0);
+            v5.mEffectId = effectId;
+            v5.mParamIndex = 60;
+            v5.mSortsByY = FALSE;
+            v5.mDrawOrder = 192;
+            v5.mPosition.mUnk_00 = 0xe8000;
+            v5.mPosition.mUnk_04 = 0xd0000;
+            v6 = AddParamPrim(&v5, 0);
             if (v6 != -1) {
-                v3 = mUnk_00[v6];
+                effect = mEffects[v6];
             }
             break;
         }
         case 68: {
-            UnkStruct_02023088 v5;
+            EnvEffectParams v5;
             s32 v6;
-            v5.mUnk_02 = a1;
-            v5.mUnk_00 = 61;
-            v5.mUnk_34.mUnk_00 = 0xe0000;
-            v5.mUnk_34.mUnk_04 = 0x58000;
-            v6 = func_020238cc(&v5, 0);
+            v5.mEffectId = effectId;
+            v5.mParamIndex = 61;
+            v5.mPosition.mUnk_00 = 0xe0000;
+            v5.mPosition.mUnk_04 = 0x58000;
+            v6 = AddParamPrim(&v5, 0);
             if (v6 != -1) {
-                v3 = mUnk_00[v6];
+                effect = mEffects[v6];
             }
             break;
         }
     }
-    switch (a1) {
+    switch (effectId) {
         case 29:
         case 30:
         case 33:
@@ -1361,7 +1362,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
         case 261:
         case 262:
         case 263:
-            v3 = func_02027d7c(a1);
+            effect = CreateFilter(effectId);
             break;
         case 95:
         case 98:
@@ -1374,304 +1375,304 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
         case 119:
         case 122: {
             Unk020270cc v5;
-            func_020270cc(a1, &v5);
-            v3 = new CEnvEffectEventSign();
-            v3->func_v6();
-            v3->func_v7(&v5);
-            v3->mUnk_04 = v5.mUnk_80;
-            v3->func_v5(a1);
+            FillEffectSetup(effectId, &v5);
+            effect = new CEnvEffectEventSign();
+            effect->Reset();
+            effect->Setup(&v5);
+            effect->mUnk_04 = v5.mUnk_80;
+            effect->SetEffectId(effectId);
             break;
         }
     }
-    return v3;
+    return effect;
 }
 
-s32 UnkStruct_020287f4::func_02025778(s32 a1) {
-    switch (a1) {
+s32 EnvEffectManage::LoadEffectFiles(s32 effectId) {
+    switch (effectId) {
         case 0xe9:
-            mUnk_4e8.func_02029ac4(0x1fcc);
-            mUnk_4e8.func_02029d8c(0x1fcd);
+            mCache.func_02029ac4(0x1fcc);
+            mCache.func_02029d8c(0x1fcd);
             break;
         case 0xe8:
-            mUnk_4e8.func_02029ac4(0x1fca);
-            mUnk_4e8.func_02029d8c(0x1fcb);
-            mUnk_4e8.func_02029ac4(0x1fd0);
-            mUnk_4e8.func_02029d8c(0x1fd1);
+            mCache.func_02029ac4(0x1fca);
+            mCache.func_02029d8c(0x1fcb);
+            mCache.func_02029ac4(0x1fd0);
+            mCache.func_02029d8c(0x1fd1);
             break;
         case 0xf1:
-            mUnk_4e8.func_02029ac4(0x2019);
-            mUnk_4e8.func_02029d8c(0x201a);
-            mUnk_4e8.func_02029ac4(0x2059);
-            mUnk_4e8.func_02029d8c(0x205a);
-            mUnk_4e8.func_02029ff4(0x211d);
+            mCache.func_02029ac4(0x2019);
+            mCache.func_02029d8c(0x201a);
+            mCache.func_02029ac4(0x2059);
+            mCache.func_02029d8c(0x205a);
+            mCache.func_02029ff4(0x211d);
             break;
         case 0x24:
         case 0x25:
         case 0x26:
-            mUnk_4e8.func_02029ac4(0x2031);
-            mUnk_4e8.func_02029d8c(0x2032);
+            mCache.func_02029ac4(0x2031);
+            mCache.func_02029d8c(0x2032);
             break;
         case 0xef:
-            mUnk_4e8.func_02029ac4(0x2019);
-            mUnk_4e8.func_02029d8c(0x201a);
-            mUnk_4e8.func_02029ac4(0x1fde);
-            mUnk_4e8.func_02029d8c(0x1fdf);
-            mUnk_4e8.func_02029ac4(0x2035);
-            mUnk_4e8.func_02029d8c(0x2036);
-            mUnk_4e8.func_02029ac4(0x2039);
-            mUnk_4e8.func_02029d8c(0x203a);
-            mUnk_4e8.func_02029ac4(0x205b);
-            mUnk_4e8.func_02029d8c(0x205c);
-            mUnk_4e8.func_02029ac4(0x205d);
-            mUnk_4e8.func_02029d8c(0x205e);
+            mCache.func_02029ac4(0x2019);
+            mCache.func_02029d8c(0x201a);
+            mCache.func_02029ac4(0x1fde);
+            mCache.func_02029d8c(0x1fdf);
+            mCache.func_02029ac4(0x2035);
+            mCache.func_02029d8c(0x2036);
+            mCache.func_02029ac4(0x2039);
+            mCache.func_02029d8c(0x203a);
+            mCache.func_02029ac4(0x205b);
+            mCache.func_02029d8c(0x205c);
+            mCache.func_02029ac4(0x205d);
+            mCache.func_02029d8c(0x205e);
             break;
     }
-    switch (a1) {
+    switch (effectId) {
         case 0x10f:
         case 0x110:
-            mUnk_4e8.func_02029ff4(0x211e);
-            mUnk_4e8.func_02029ff4(0x211f);
-            mUnk_4e8.func_02029ff4(0x2120);
-            mUnk_4e8.func_02029ff4(0x230e);
+            mCache.func_02029ff4(0x211e);
+            mCache.func_02029ff4(0x211f);
+            mCache.func_02029ff4(0x2120);
+            mCache.func_02029ff4(0x230e);
             break;
         case 0x10e:
-            mUnk_4e8.func_0202a09c(0x2125);
-            mUnk_4e8.func_02029ff4(0x211e);
-            mUnk_4e8.func_02029ff4(0x211f);
-            mUnk_4e8.func_02029ff4(0x2120);
-            mUnk_4e8.func_02029ff4(0x230e);
-            mUnk_4e8.func_02029ff4(0x2121);
-            mUnk_4e8.func_02029ff4(0x2122);
-            mUnk_4e8.func_02029ff4(0x2123);
-            mUnk_4e8.func_02029ff4(0x2124);
-            mUnk_4e8.func_02029ac4(0x2029);
-            mUnk_4e8.func_02029d8c(0x202a);
-            mUnk_4e8.func_02029ac4(0x2087);
-            mUnk_4e8.func_02029d8c(0x2088);
-            mUnk_4e8.func_02029ac4(0x1fd2);
-            mUnk_4e8.func_02029d8c(0x1fd3);
-            mUnk_4e8.func_02029ac4(0x1fd4);
-            mUnk_4e8.func_02029d8c(0x1fd5);
-            mUnk_4e8.func_02029ac4(0x1fd6);
-            mUnk_4e8.func_02029d8c(0x1fd7);
-            mUnk_4e8.func_02029ac4(0x1fd8);
-            mUnk_4e8.func_02029d8c(0x1fd9);
-            mUnk_4e8.func_02029ac4(0x1fda);
-            mUnk_4e8.func_02029d8c(0x1fdb);
-            mUnk_4e8.func_02029ac4(0x1fe4);
-            mUnk_4e8.func_02029d8c(0x1fe5);
-            mUnk_4e8.func_02029ac4(0x1fec);
-            mUnk_4e8.func_02029d8c(0x1fed);
-            mUnk_4e8.func_02029ac4(0x1fee);
-            mUnk_4e8.func_02029d8c(0x1fef);
+            mCache.func_0202a09c(0x2125);
+            mCache.func_02029ff4(0x211e);
+            mCache.func_02029ff4(0x211f);
+            mCache.func_02029ff4(0x2120);
+            mCache.func_02029ff4(0x230e);
+            mCache.func_02029ff4(0x2121);
+            mCache.func_02029ff4(0x2122);
+            mCache.func_02029ff4(0x2123);
+            mCache.func_02029ff4(0x2124);
+            mCache.func_02029ac4(0x2029);
+            mCache.func_02029d8c(0x202a);
+            mCache.func_02029ac4(0x2087);
+            mCache.func_02029d8c(0x2088);
+            mCache.func_02029ac4(0x1fd2);
+            mCache.func_02029d8c(0x1fd3);
+            mCache.func_02029ac4(0x1fd4);
+            mCache.func_02029d8c(0x1fd5);
+            mCache.func_02029ac4(0x1fd6);
+            mCache.func_02029d8c(0x1fd7);
+            mCache.func_02029ac4(0x1fd8);
+            mCache.func_02029d8c(0x1fd9);
+            mCache.func_02029ac4(0x1fda);
+            mCache.func_02029d8c(0x1fdb);
+            mCache.func_02029ac4(0x1fe4);
+            mCache.func_02029d8c(0x1fe5);
+            mCache.func_02029ac4(0x1fec);
+            mCache.func_02029d8c(0x1fed);
+            mCache.func_02029ac4(0x1fee);
+            mCache.func_02029d8c(0x1fef);
             break;
         case 0x111:
-            mUnk_4e8.func_02029ac4(0x2029);
-            mUnk_4e8.func_02029d8c(0x202a);
-            mUnk_4e8.func_02029ac4(0x207b);
-            mUnk_4e8.func_02029d8c(0x207c);
-            mUnk_4e8.func_02029ac4(0x207d);
-            mUnk_4e8.func_02029d8c(0x207e);
+            mCache.func_02029ac4(0x2029);
+            mCache.func_02029d8c(0x202a);
+            mCache.func_02029ac4(0x207b);
+            mCache.func_02029d8c(0x207c);
+            mCache.func_02029ac4(0x207d);
+            mCache.func_02029d8c(0x207e);
             break;
     }
     return 1;
 }
 
-void UnkStruct_020287f4::func_02025d04(s32 a1, void *a2, s32 a3) {
+void EnvEffectManage::SetEffectPosition(s32 effectId, void *position, s32 instanceIndex) {
     if (mUnk_7e8) {
-        mUnk_7e8->func_v10((struct Unk020031ac *) a2, 0);
+        mUnk_7e8->SetPosition((struct Unk020031ac *) position, 0);
     }
     for (s32 i = 0; i < 0x20; i++) {
-        if (mUnk_00[i]) {
-            if (a1 == mUnk_00[i]->func_v4() && a3 == mUnk_00[i]->mUnk_78) {
-                mUnk_00[i]->func_v10((struct Unk020031ac *) a2, 0);
+        if (mEffects[i]) {
+            if (effectId == mEffects[i]->GetEffectId() && instanceIndex == mEffects[i]->mInstanceIndex) {
+                mEffects[i]->SetPosition((struct Unk020031ac *) position, 0);
             }
         }
     }
     for (s32 i = 0; i < 0x54; i++) {
-        if (mUnk_100[i]) {
-            if (a1 == mUnk_100[i]->func_v4() && a3 == mUnk_100[i]->mUnk_78) {
-                mUnk_100[i]->func_v10((struct Unk020031ac *) a2, 0);
+        if (mParamPrims[i]) {
+            if (effectId == mParamPrims[i]->GetEffectId() && instanceIndex == mParamPrims[i]->mInstanceIndex) {
+                mParamPrims[i]->SetPosition((struct Unk020031ac *) position, 0);
             }
         }
     }
 }
 
-void CEnvEffectBase::func_v10(struct Unk020031ac *a1, s32 a2) {}
+void CEnvEffectBase::SetPosition(struct Unk020031ac *a1, s32 a2) {}
 
-s32 CEnvEffectBase::func_v4() {
-    return mUnk_7c;
+s32 CEnvEffectBase::GetEffectId() {
+    return mEffectId;
 }
 
-void UnkStruct_020287f4::func_02025dfc(s32 a1, s32 a2, void *a3) {
-    UnkStruct_020287f4 *a0 = this;
-    CEnvEffectBase *v1;
+void EnvEffectManage::SetSlotPosition(s32 effectId, s32 slot, void *position) {
+    EnvEffectManage *a0 = this;
+    CEnvEffectBase *effect;
 
-    if (a2 < 0) {
+    if (slot < 0) {
         return;
     }
-    v1 = a0->mUnk_00[a2];
-    if (!v1) {
+    effect = a0->mEffects[slot];
+    if (!effect) {
         return;
     }
-    v1->func_v10((struct Unk020031ac *) a3, 0);
+    effect->SetPosition((struct Unk020031ac *) position, 0);
 }
 
-void UnkStruct_020287f4::func_02025e2c(s32 a1, s32 a2, s32 a3) {
-    CEnvEffectBase *v1;
+void EnvEffectManage::SetSlotDrawOrder(s32 effectId, s32 slot, s32 drawOrder) {
+    CEnvEffectBase *effect;
 
-    if (a2 < 0) {
+    if (slot < 0) {
         return;
     }
-    v1 = mUnk_00[a2];
-    if (v1) {
-        v1->mUnk_04 = a3;
+    effect = mEffects[slot];
+    if (effect) {
+        effect->mUnk_04 = drawOrder;
     }
 }
 
-void UnkStruct_020287f4::func_02025e44(s32 a1, s32 a2, s32 a3) {
-    CEnvEffectBase *v1;
+void EnvEffectManage::SetSlotAlpha(s32 effectId, s32 slot, s32 alpha) {
+    CEnvEffectBase *effect;
 
-    if (a2 < 0) {
+    if (slot < 0) {
         return;
     }
-    v1 = mUnk_00[a2];
-    if (!v1) {
+    effect = mEffects[slot];
+    if (!effect) {
         return;
     }
-    v1->func_v12(a3, -1);
+    effect->SetAlpha(alpha, -1);
 }
 
-void CEnvEffectBase::func_v12(s32 a1, s32 a2) {}
+void CEnvEffectBase::SetAlpha(s32 a1, s32 a2) {}
 
-s32 UnkStruct_020287f4::func_02025e78(s32 a1, s32 a2) {
-    CEnvEffectBase *v1;
+s32 EnvEffectManage::IsSlotDone(s32 effectId, s32 slot) {
+    CEnvEffectBase *effect;
 
-    if (a2 >= 0 && (v1 = mUnk_00[a2])) {
-        return v1->func_v22();
+    if (slot >= 0 && (effect = mEffects[slot])) {
+        return effect->IsDone();
     }
     return 1;
 }
 
-void UnkStruct_020287f4::func_02025ea8(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CEnvEffectBase *v1;
+void EnvEffectManage::SetSlotScale(s32 effectId, s32 slot, s32 scaleX, s32 scaleY) {
+    CEnvEffectBase *effect;
     struct Unk020031ac sp0;
 
-    if (a2 < 0) {
+    if (slot < 0) {
         return;
     }
-    v1 = mUnk_00[a2];
-    if (!v1) {
+    effect = mEffects[slot];
+    if (!effect) {
         return;
     }
-    sp0.mUnk_00 = a3;
-    sp0.mUnk_04 = a4;
-    v1->func_v11(&sp0, -1);
+    sp0.mUnk_00 = scaleX;
+    sp0.mUnk_04 = scaleY;
+    effect->SetScale(&sp0, -1);
 }
 
-void CEnvEffectBase::func_v11(struct Unk020031ac *a1, s32 a2) {}
+void CEnvEffectBase::SetScale(struct Unk020031ac *a1, s32 a2) {}
 
-void UnkStruct_020287f4::func_02025ef8(s32 a1, struct Unk020031ac *a2, s32 a3) {
+void EnvEffectManage::SetEffectScale(s32 effectId, struct Unk020031ac *scale, s32 instanceIndex) {
     for (s32 i = 0; i < 0x20; i++) {
-        if (mUnk_00[i]) {
-            if (a1 == mUnk_00[i]->func_v4() && a3 == mUnk_00[i]->mUnk_78) {
-                mUnk_00[i]->func_v11(a2, 0);
+        if (mEffects[i]) {
+            if (effectId == mEffects[i]->GetEffectId() && instanceIndex == mEffects[i]->mInstanceIndex) {
+                mEffects[i]->SetScale(scale, 0);
             }
         }
     }
     for (s32 i = 0; i < 0x54; i++) {
-        if (mUnk_100[i]) {
-            if (a1 == mUnk_100[i]->func_v4() && a3 == mUnk_100[i]->mUnk_78) {
-                mUnk_100[i]->func_v11(a2, 0);
+        if (mParamPrims[i]) {
+            if (effectId == mParamPrims[i]->GetEffectId() && instanceIndex == mParamPrims[i]->mInstanceIndex) {
+                mParamPrims[i]->SetScale(scale, 0);
             }
         }
     }
 }
 
-const u16 data_02096c60[5] = {0x1fca, 0x1fca, 0x2117, 0x1ff3, 0x2126};
+const u16 gTextureGroupFileIds[5] = {0x1fca, 0x1fca, 0x2117, 0x1ff3, 0x2126};
 
-void UnkStruct_020287f4::func_02025fc4(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    CEnvEffectBase *v2;
-    CEnvEffectBase *v3;
+void EnvEffectManage::SetEffectAlpha(s32 effectId, s32 alpha, s32 instanceIndex) {
+    s32 i;
+    CEnvEffectBase *candidate;
+    CEnvEffectBase *effect;
 
-    for (v1 = 0; v1 < 0x54; v1++) {
-        v2 = mUnk_100[v1];
-        if (v2 && a1 == v2->func_v4()) {
-            v3 = mUnk_100[v1];
-            if (a3 == v3->mUnk_78) {
-                v3->func_v12(a2, 0);
+    for (i = 0; i < 0x54; i++) {
+        candidate = mParamPrims[i];
+        if (candidate && effectId == candidate->GetEffectId()) {
+            effect = mParamPrims[i];
+            if (instanceIndex == effect->mInstanceIndex) {
+                effect->SetAlpha(alpha, 0);
             }
         }
     }
 }
 
-void CEnvEfParamPrim::func_v12(s32 a1, s32 a2) {
-    mUnk_9e = a1;
+void CEnvEfParamPrim::SetAlpha(s32 a1, s32 a2) {
+    mAlpha = a1;
 }
 
-void UnkStruct_020287f4::func_02026044(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    CEnvEffectBase *v2;
-    CEnvEffectBase *v3;
+void EnvEffectManage::SetEffectAngle(s32 effectId, s32 angle, s32 instanceIndex) {
+    s32 i;
+    CEnvEffectBase *candidate;
+    CEnvEffectBase *effect;
 
-    for (v1 = 0; v1 < 0x54; v1++) {
-        v2 = mUnk_100[v1];
-        if (v2 && a1 == v2->func_v4()) {
-            v3 = mUnk_100[v1];
-            if (a3 == v3->mUnk_78) {
-                v3->func_v13(a2, 0);
+    for (i = 0; i < 0x54; i++) {
+        candidate = mParamPrims[i];
+        if (candidate && effectId == candidate->GetEffectId()) {
+            effect = mParamPrims[i];
+            if (instanceIndex == effect->mInstanceIndex) {
+                effect->SetAngle(angle, 0);
             }
         }
     }
 }
 
-void CEnvEfParamPrim::func_v13(s32 a1, s32 a2) {
+void CEnvEfParamPrim::SetAngle(s32 a1, s32 a2) {
     mUnk_f8 = 1;
     mUnk_104 = a1;
 }
 
-void UnkStruct_020287f4::func_020260d0(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    CEnvEffectBase *v2;
-    s32 v3;
-    CEnvEffectBase *v4;
-    s32 v5;
-    s32 v6;
-    CEnvEffectBase *v7;
-    CEnvEffectBase *v8;
-    s32 v9;
-    CEnvEffectEmitterBase *v10;
-    CEnvEffectEmitterBase *v11;
+void EnvEffectManage::SetEffectDrawOrder(s32 effectId, s32 drawOrder, s32 instanceIndex) {
+    s32 i;
+    CEnvEffectBase *candidate;
+    s32 candidateId;
+    CEnvEffectBase *effect;
+    s32 effectIndex;
+    s32 j;
+    CEnvEffectBase *candidatePrim;
+    CEnvEffectBase *paramPrim;
+    s32 k;
+    CEnvEffectEmitterBase *candidateEmitter;
+    CEnvEffectEmitterBase *emitter;
 
-    for (v1 = 0; v1 < 0x20; v1++) {
-        v2 = mUnk_00[v1];
-        if (v2) {
-            v3 = v2->func_v4();
-            if (a1 == v3) {
-                v4 = mUnk_00[v1];
-                v5 = v4->mUnk_78;
-                if (a3 == v5) {
-                    v4->mUnk_04 = a2;
+    for (i = 0; i < 0x20; i++) {
+        candidate = mEffects[i];
+        if (candidate) {
+            candidateId = candidate->GetEffectId();
+            if (effectId == candidateId) {
+                effect = mEffects[i];
+                effectIndex = effect->mInstanceIndex;
+                if (instanceIndex == effectIndex) {
+                    effect->mUnk_04 = drawOrder;
                 }
             }
         }
     }
-    for (v6 = 0; v6 < 0x54; v6++) {
-        v7 = mUnk_100[v6];
-        if (v7 && a1 == v7->func_v4()) {
-            v8 = mUnk_100[v6];
-            if (a3 == v8->mUnk_78) {
-                v8->mUnk_04 = a2;
+    for (j = 0; j < 0x54; j++) {
+        candidatePrim = mParamPrims[j];
+        if (candidatePrim && effectId == candidatePrim->GetEffectId()) {
+            paramPrim = mParamPrims[j];
+            if (instanceIndex == paramPrim->mInstanceIndex) {
+                paramPrim->mUnk_04 = drawOrder;
             }
         }
     }
-    for (v9 = 0; v9 < 0x14; v9++) {
-        if (mUnk_444[v9] != 0) {
-            v10 = mUnk_3f4[v9];
-            if (a1 == v10->func_v2()) {
-                v11 = mUnk_3f4[v9];
-                v11->func_v15(a2);
+    for (k = 0; k < 0x14; k++) {
+        if (mEmitterIds[k] != 0) {
+            candidateEmitter = mEmitters[k];
+            if (effectId == candidateEmitter->func_v2()) {
+                emitter = mEmitters[k];
+                emitter->func_v15(drawOrder);
             }
         }
     }
@@ -1683,23 +1684,23 @@ s32 CEnvEffectEmitterBase::func_v2() {
 
 void CEnvEffectEmitterBase::func_v15(s32 a1) {}
 
-void UnkStruct_020287f4::func_020261c8(s32 a1, s32 a2, s32 a3) {
+void EnvEffectManage::SetEffectVisible(s32 effectId, s32 visible, s32 instanceIndex) {
     s32 v1;
 
-    if (a1 == 0xef) {
-        a3 = 0;
+    if (effectId == 0xef) {
+        instanceIndex = 0;
     }
     for (v1 = 0; v1 < 0x20; v1++) {
-        CEnvEffectBase **v3 = mUnk_00;
+        CEnvEffectBase **v3 = mEffects;
 
-        if (v3[v1] != 0 && a1 == v3[v1]->func_v4() && a3 == v3[v1]->mUnk_78) {
-            v3[v1]->func_v18(a2, 0);
+        if (v3[v1] != 0 && effectId == v3[v1]->GetEffectId() && instanceIndex == v3[v1]->mInstanceIndex) {
+            v3[v1]->SetVisible(visible, 0);
         }
     }
 }
 
-void UnkStruct_020287f4::func_0202623c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
+void EnvEffectManage::SetEffectAxisAngle(s32 axis, s32 effectId, s32 angle, s32 instanceIndex) {
+    s32 searchId;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -1715,83 +1716,83 @@ void UnkStruct_020287f4::func_0202623c(s32 a1, s32 a2, s32 a3, s32 a4) {
     CEnvEffectBase *v14;
     CEnvEffectBase *v15;
 
-    v1 = a2;
+    searchId = effectId;
     v2 = 1;
-    if (v1 == 5) {
+    if (searchId == 5) {
         v2 = 0xa;
-        v1 = 0xeb;
+        searchId = 0xeb;
     }
     for (v3 = 0; v3 < v2; v3++) {
-        v4 = func_020267c4(v1, v3, 0);
+        v4 = FindEffectSlot(searchId, v3, 0);
         if (v4 != -1) {
-            if (a1 == 0) {
-                v7 = mUnk_00[v4];
-                v7->func_v14(a3);
-            } else if (a1 == 1) {
-                v6 = mUnk_00[v4];
-                v6->func_v15(a3);
-            } else if (a1 == 2) {
-                v5 = mUnk_00[v4];
-                v5->func_v16(a3);
+            if (axis == 0) {
+                v7 = mEffects[v4];
+                v7->SetAngleX(angle);
+            } else if (axis == 1) {
+                v6 = mEffects[v4];
+                v6->SetAngleY(angle);
+            } else if (axis == 2) {
+                v5 = mEffects[v4];
+                v5->SetAngleZ(angle);
             }
         }
     }
-    if (v1 != 0xea) {
+    if (searchId != 0xea) {
         return;
     }
-    v8 = func_020267c4(0xf8, 0, 1);
+    v8 = FindEffectSlot(0xf8, 0, 1);
     if (v8 != -1) {
-        if (a1 == 0) {
-            v11 = mUnk_00[v8];
-            v11->func_v14(a3);
-        } else if (a1 == 1) {
-            v10 = mUnk_00[v8];
-            v10->func_v15(a3);
-        } else if (a1 == 2) {
-            v9 = mUnk_00[v8];
-            v9->func_v16(a3);
+        if (axis == 0) {
+            v11 = mEffects[v8];
+            v11->SetAngleX(angle);
+        } else if (axis == 1) {
+            v10 = mEffects[v8];
+            v10->SetAngleY(angle);
+        } else if (axis == 2) {
+            v9 = mEffects[v8];
+            v9->SetAngleZ(angle);
         }
     }
-    v12 = func_020267c4(0xf9, 0, 1);
+    v12 = FindEffectSlot(0xf9, 0, 1);
     if (v12 == -1) {
         return;
     }
-    if (a1 == 0) {
-        v13 = mUnk_00[v12];
-        v13->func_v14(a3);
+    if (axis == 0) {
+        v13 = mEffects[v12];
+        v13->SetAngleX(angle);
         return;
     }
-    if (a1 == 1) {
-        v14 = mUnk_00[v12];
-        v14->func_v15(a3);
+    if (axis == 1) {
+        v14 = mEffects[v12];
+        v14->SetAngleY(angle);
         return;
     }
-    if (a1 != 2) {
+    if (axis != 2) {
         return;
     }
-    v15 = mUnk_00[v12];
-    v15->func_v16(a3);
+    v15 = mEffects[v12];
+    v15->SetAngleZ(angle);
 }
 
-void CEnvEffectBase::func_v14(s32 a1) {}
+void CEnvEffectBase::SetAngleX(s32 a1) {}
 
-void CEnvEffectBase::func_v15(s32 a1) {}
+void CEnvEffectBase::SetAngleY(s32 a1) {}
 
-void CEnvEffectBase::func_v16(s32 a1) {}
+void CEnvEffectBase::SetAngleZ(s32 a1) {}
 
-void UnkStruct_020287f4::func_02026408(s32 a1, s32 a2, s32 a3) {
-    func_0202623c(0, a1, a2, a3);
+void EnvEffectManage::SetEffectAngleX(s32 effectId, s32 angle, s32 instanceIndex) {
+    SetEffectAxisAngle(0, effectId, angle, instanceIndex);
 }
 
-void UnkStruct_020287f4::func_02026428(s32 a1, s32 a2, s32 a3) {
-    func_0202623c(1, a1, a2, a3);
+void EnvEffectManage::SetEffectAngleY(s32 effectId, s32 angle, s32 instanceIndex) {
+    SetEffectAxisAngle(1, effectId, angle, instanceIndex);
 }
 
-void UnkStruct_020287f4::func_02026448(s32 a1, s32 a2, s32 a3) {
-    func_0202623c(2, a1, a2, a3);
+void EnvEffectManage::SetEffectAngleZ(s32 effectId, s32 angle, s32 instanceIndex) {
+    SetEffectAxisAngle(2, effectId, angle, instanceIndex);
 }
 
-void UnkStruct_020287f4::func_02026468(s32 a1, s32 a2, s32 a3) {
+void EnvEffectManage::SetEffectRunning(s32 running, s32 effectId, s32 instanceIndex) {
     s32 v1;
     s32 v4;
     CEnvEffectEmitterBase *v5;
@@ -1802,25 +1803,25 @@ void UnkStruct_020287f4::func_02026468(s32 a1, s32 a2, s32 a3) {
     s32 v14;
     s32 v15;
 
-    if (a2 == 0x9c) {
+    if (effectId == 0x9c) {
         for (v1 = 0; v1 < 0x14; v1++) {
-            if (a2 == mUnk_444[v1]) {
-                if (a3 == mUnk_3f4[v1]->func_v3()) {
-                    if (a1 == 1) {
-                        mUnk_3f4[v1]->func_v11();
+            if (effectId == mEmitterIds[v1]) {
+                if (instanceIndex == mEmitters[v1]->func_v3()) {
+                    if (running == 1) {
+                        mEmitters[v1]->func_v11();
                     } else {
-                        mUnk_3f4[v1]->func_v12();
+                        mEmitters[v1]->func_v12();
                     }
                 }
             }
         }
         return;
     }
-    if ((u32) (a2 - 0x59) <= 4) {
+    if ((u32) (effectId - 0x59) <= 4) {
         for (v4 = 0; v4 < 0x14; v4++) {
-            v5 = mUnk_3f4[v4];
-            if (v5 && a2 == mUnk_444[v4]) {
-                if (a1 == 1) {
+            v5 = mEmitters[v4];
+            if (v5 && effectId == mEmitterIds[v4]) {
+                if (running == 1) {
                     v5->func_v11();
                 } else {
                     v5->func_v12();
@@ -1829,41 +1830,41 @@ void UnkStruct_020287f4::func_02026468(s32 a1, s32 a2, s32 a3) {
         }
         return;
     }
-    if (a3 == -1) {
-        func_02026850(a2, 0, a1);
+    if (instanceIndex == -1) {
+        SetParamPrimRunning(effectId, 0, running);
     } else {
-        func_02026850(a2, a3, a1);
+        SetParamPrimRunning(effectId, instanceIndex, running);
     }
-    if (a2 >= 0xa5 && a2 <= 0xb7) {
+    if (effectId >= 0xa5 && effectId <= 0xb7) {
         for (v7 = 0; v7 < 0x20; v7++) {
-            v8 = mUnk_00[v7];
-            if (v8 && a2 == v8->func_v4()) {
-                if (a1 == 1) {
-                    mUnk_00[v7]->func_v19();
+            v8 = mEffects[v7];
+            if (v8 && effectId == v8->GetEffectId()) {
+                if (running == 1) {
+                    mEffects[v7]->Start();
                 } else {
-                    mUnk_00[v7]->func_v20();
+                    mEffects[v7]->Stop();
                 }
             }
         }
         for (v11 = 0; v11 < 0x14; v11++) {
-            v12 = mUnk_3a0[v11];
-            if (v12 && a2 == v12->func_v2()) {
-                if (a1 == 1) {
-                    mUnk_3a0[v11]->func_v11();
+            v12 = mMapEmitters[v11];
+            if (v12 && effectId == v12->func_v2()) {
+                if (running == 1) {
+                    mMapEmitters[v11]->func_v11();
                 } else {
-                    mUnk_3a0[v11]->func_v12();
+                    mMapEmitters[v11]->func_v12();
                 }
             }
         }
         return;
     }
     for (v14 = 0; v14 < 0xa; v14++) {
-        v15 = func_020267c4(a2, v14, 0);
+        v15 = FindEffectSlot(effectId, v14, 0);
         if (v15 != -1) {
-            if (a1 == 1) {
-                mUnk_00[v15]->func_v19();
+            if (running == 1) {
+                mEffects[v15]->Start();
             } else {
-                mUnk_00[v15]->func_v20();
+                mEffects[v15]->Stop();
             }
         }
     }
@@ -1879,86 +1880,88 @@ void CEnvEffectEmitterBase::func_v12() {
     func_v17();
 }
 
-void CEnvEffectBase::func_v20() {}
+void CEnvEffectBase::Stop() {}
 
-void UnkStruct_020287f4::func_020266bc(s32 a1, s32 a2) {
-    if (a1 == 5) {
-        a1 = 0xeb;
+void EnvEffectManage::StartEffect(s32 effectId, s32 instanceIndex) {
+    if (effectId == 5) {
+        effectId = 0xeb;
     }
-    func_02026468(1, a1, a2);
+    SetEffectRunning(1, effectId, instanceIndex);
 }
 
-void UnkStruct_020287f4::func_020266dc(s32 a1, s32 a2) {
-    if (a1 == 5) {
-        a1 = 0xeb;
+void EnvEffectManage::StopEffect(s32 effectId, s32 instanceIndex) {
+    if (effectId == 5) {
+        effectId = 0xeb;
     }
-    if (a1 == 0x22) {
-        a1 = 0x21;
+    if (effectId == 0x22) {
+        effectId = 0x21;
     }
-    func_02026468(0, a1, a2);
+    SetEffectRunning(0, effectId, instanceIndex);
 }
 
-void UnkStruct_020287f4::func_02026704(s32 a1, u32 a2, UnkStruct_02023088 *a3) {
-    s32 v1;
+void EnvEffectManage::SetEffectParams(s32 effectId, u32 instanceIndex, EnvEffectParams *params) {
+    s32 i;
 
-    for (v1 = 0; v1 < 0x20; v1++) {
-        if (mUnk_00[v1] != 0 && a1 == mUnk_00[v1]->func_v4() && a2 == mUnk_00[v1]->mUnk_78) {
-            mUnk_00[v1]->func_v21(a3);
+    for (i = 0; i < 0x20; i++) {
+        if (mEffects[i] != 0 && effectId == mEffects[i]->GetEffectId() &&
+            instanceIndex == mEffects[i]->mInstanceIndex) {
+            mEffects[i]->SetParams(params);
         }
     }
-    for (v1 = 0; v1 < 0x54; v1++) {
-        if (mUnk_100[v1] != 0 && a1 == mUnk_100[v1]->func_v4() && a2 == mUnk_100[v1]->mUnk_78) {
-            mUnk_100[v1]->func_v21(a3);
+    for (i = 0; i < 0x54; i++) {
+        if (mParamPrims[i] != 0 && effectId == mParamPrims[i]->GetEffectId() &&
+            instanceIndex == mParamPrims[i]->mInstanceIndex) {
+            mParamPrims[i]->SetParams(params);
         }
     }
 }
 
-void CEnvEffectBase::func_v21(UnkStruct_02023088 *a1) {}
+void CEnvEffectBase::SetParams(EnvEffectParams *a1) {}
 
-s32 UnkStruct_020287f4::func_020267c4(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    CEnvEffectBase *v3;
-    s32 v4;
+s32 EnvEffectManage::FindEffectSlot(s32 effectId, s32 instanceIndex, s32 anyIndex) {
+    s32 result;
+    s32 i;
+    CEnvEffectBase *effect;
+    s32 isMatch;
 
-    v1 = -1;
-    for (v2 = 0; v2 < 0x20; v2++) {
-        v3 = mUnk_00[v2];
-        if (v3) {
-            v4 = 0;
-            if (a1 == v3->func_v4()) {
-                if (a3 == 0) {
-                    if (a2 == mUnk_00[v2]->mUnk_78) {
-                        v4 = 1;
+    result = -1;
+    for (i = 0; i < 0x20; i++) {
+        effect = mEffects[i];
+        if (effect) {
+            isMatch = 0;
+            if (effectId == effect->GetEffectId()) {
+                if (anyIndex == 0) {
+                    if (instanceIndex == mEffects[i]->mInstanceIndex) {
+                        isMatch = 1;
                     }
                 } else {
-                    v4 = 1;
+                    isMatch = 1;
                 }
-                if (v4 == 1) {
-                    v1 = v2;
+                if (isMatch == 1) {
+                    result = i;
                     break;
                 }
             }
         }
     }
-    return v1;
+    return result;
 }
 
-void UnkStruct_020287f4::func_02026850(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    CEnvEffectBase *v2;
-    CEnvEffectBase *v3;
+void EnvEffectManage::SetParamPrimRunning(s32 effectId, s32 instanceIndex, s32 running) {
+    s32 i;
+    CEnvEffectBase *candidate;
+    CEnvEffectBase *paramPrim;
 
-    for (v1 = 0; v1 < 0x54; v1++) {
-        if (mUnk_250[v1] != 0) {
-            v2 = mUnk_100[v1];
-            if (a1 == v2->func_v4()) {
-                v3 = mUnk_100[v1];
-                if (a2 == v3->mUnk_78) {
-                    if (a3 == 1) {
-                        v3->func_v19();
+    for (i = 0; i < 0x54; i++) {
+        if (mParamPrimIds[i] != 0) {
+            candidate = mParamPrims[i];
+            if (effectId == candidate->GetEffectId()) {
+                paramPrim = mParamPrims[i];
+                if (instanceIndex == paramPrim->mInstanceIndex) {
+                    if (running == 1) {
+                        paramPrim->Start();
                     } else {
-                        v3->func_v20();
+                        paramPrim->Stop();
                     }
                 }
             }
@@ -1966,307 +1969,307 @@ void UnkStruct_020287f4::func_02026850(s32 a1, s32 a2, s32 a3) {
     }
 }
 
-s32 UnkStruct_020287f4::func_020268d4(struct Unk020268d4 *a1, s32 a2, s32 a3) {
-    s32 v1;
+s32 EnvEffectManage::SetupEffectFiles(struct Unk020268d4 *block, s32 loads, s32 deferred) {
+    s32 fileId;
     s32 v4;
-    struct Unk02030ad0 *v6;
+    struct EnvEffectParamRecord *record;
 
-    v1 = func_02026a20(a1->mUnk_10);
-    if (v1 != 0) {
-        if (a2 == 1) {
-            if (a3 == 0) {
-                mUnk_4e8.func_02029ac4(v1);
-                mUnk_4e8.func_02029d8c(v1 + 1);
+    fileId = GetTextureFileId(block->mUnk_10);
+    if (fileId != 0) {
+        if (loads == 1) {
+            if (deferred == 0) {
+                mCache.func_02029ac4(fileId);
+                mCache.func_02029d8c(fileId + 1);
             } else {
-                mUnk_4e8.func_02029c04(v1);
-                mUnk_4e8.func_02029e9c(v1 + 1);
+                mCache.func_02029c04(fileId);
+                mCache.func_02029e9c(fileId + 1);
             }
         }
-        a1->mUnk_00 = mUnk_4e8.func_02029a00(v1);
-        a1->mUnk_04 = mUnk_4e8.func_02029a30(v1 + 1);
+        block->mUnk_00 = mCache.func_02029a00(fileId);
+        block->mUnk_04 = mCache.func_02029a30(fileId + 1);
     } else {
-        a1->mUnk_00 = 0;
-        a1->mUnk_04 = 0;
+        block->mUnk_00 = 0;
+        block->mUnk_04 = 0;
     }
     for (v4 = 0; v4 < 4; v4++) {
-        a1->mUnk_50[v4] = 0;
-        a1->mUnk_60[v4] = 0;
-        v6 = a1->mUnk_2c[v4];
-        if (v6 != 0 && (v1 = func_02026a20(v6)) != 0) {
-            if (a3 == 0) {
-                mUnk_4e8.func_02029ac4(v1);
-                mUnk_4e8.func_02029d8c(v1 + 1);
+        block->mUnk_50[v4] = 0;
+        block->mUnk_60[v4] = 0;
+        record = block->mUnk_2c[v4];
+        if (record != 0 && (fileId = GetTextureFileId(record)) != 0) {
+            if (deferred == 0) {
+                mCache.func_02029ac4(fileId);
+                mCache.func_02029d8c(fileId + 1);
             } else {
-                mUnk_4e8.func_02029c04(v1);
-                mUnk_4e8.func_02029e9c(v1 + 1);
+                mCache.func_02029c04(fileId);
+                mCache.func_02029e9c(fileId + 1);
             }
-            a1->mUnk_50[v4] = mUnk_4e8.func_02029a00(v1);
-            a1->mUnk_60[v4] = mUnk_4e8.func_02029a30(v1 + 1);
+            block->mUnk_50[v4] = mCache.func_02029a00(fileId);
+            block->mUnk_60[v4] = mCache.func_02029a30(fileId + 1);
         }
     }
-    return v1;
+    return fileId;
 }
 
-extern const u16 data_02096c60[];
+extern const u16 gTextureGroupFileIds[];
 
-s32 UnkStruct_020287f4::func_02026a20(struct Unk02030ad0 *a1) {
+s32 EnvEffectManage::GetTextureFileId(struct EnvEffectParamRecord *record) {
     s32 ks;
 
-    ks = data_02096c60[a1->mUnk_00];
-    ks += (a1->mUnk_01 - 1 << 1);
+    ks = gTextureGroupFileIds[record->mTextureGroup];
+    ks += (record->mTextureNumber - 1 << 1);
     return ks;
 }
 
-CEnvEffectPrimTri *UnkStruct_020287f4::func_02026a44(struct Unk02026a44 *a1) {
-    struct Unk02029a60 *v1;
-    CEnvEffectPrimTri *v2;
+CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct Unk02026a44 *description) {
+    struct EnvEffectModelFile *modelData;
+    CEnvEffectPrimTri *effect;
     CEnvEffectPrimTri *v4;
     u32 v5;
     CEnvEffectPrimTri *v7;
     CEnvEffectPrimTri *v9;
-    struct Unk02029a60 *v10;
-    struct Unk02029a60 *v11;
+    struct EnvEffectModelFile *v10;
+    struct EnvEffectModelFile *v11;
     s32 v12;
-    struct Unk02029a60 *v13;
+    struct EnvEffectModelFile *v13;
     CEnvEffectPrimTri *v14;
     CEnvEffectPrimTri *v15;
-    struct Unk02033348B b0;
+    struct Unk02033348B setup;
 
-    b0.mUnk_08 = (struct Unk02033348D *) mUnk_4e8.func_02029a60(a1->mUnk_04);
-    b0.mUnk_00 = mUnk_4e8.func_02029a00(a1->mUnk_0c);
-    b0.mUnk_04 = mUnk_4e8.func_02029a30(a1->mUnk_0c + 1);
-    v1 = (struct Unk02029a60 *) b0.mUnk_08;
-    b0.mUnk_18 = a1->mUnk_10;
-    v2 = 0;
-    b0.mUnk_1c = a1->mUnk_00->mUnk_11;
-    b0.mUnk_20 = a1->mUnk_14;
-    b0.mUnk_24 = a1->mUnk_18;
-    b0.mUnk_28 = a1->mUnk_1c;
-    b0.mUnk_2c = a1->mUnk_00->mUnk_00 << 1;
-    b0.mUnk_30 = a1->mUnk_00->mUnk_02 << 1;
-    b0.mUnk_38 = a1->mUnk_00->mUnk_04;
-    b0.mUnk_3a = a1->mUnk_00->mUnk_06;
-    b0.mUnk_40 = a1->mUnk_00->mUnk_16;
-    b0.mUnk_41 = a1->mUnk_00->mUnk_17;
-    b0.mUnk_42 = a1->mUnk_00->mUnk_18;
-    b0.mUnk_44 = a1->mUnk_24;
-    b0.mUnk_0c = v1->mUnk_08;
-    if (a1->mUnk_26 == 0) {
-        v2 = new CEnvEffectPrimTri;
-        v4 = v2;
-        v4->func_v6();
+    setup.mUnk_08 = (struct Unk02033348D *) mCache.func_02029a60(description->mUnk_04);
+    setup.mUnk_00 = mCache.func_02029a00(description->mUnk_0c);
+    setup.mUnk_04 = mCache.func_02029a30(description->mUnk_0c + 1);
+    modelData = (struct EnvEffectModelFile *) setup.mUnk_08;
+    setup.mUnk_18 = description->mUnk_10;
+    effect = 0;
+    setup.mUnk_1c = description->mUnk_00->mUnk_11;
+    setup.mUnk_20 = description->mUnk_14;
+    setup.mUnk_24 = description->mUnk_18;
+    setup.mUnk_28 = description->mUnk_1c;
+    setup.mUnk_2c = description->mUnk_00->mUnk_00 << 1;
+    setup.mUnk_30 = description->mUnk_00->mUnk_02 << 1;
+    setup.mUnk_38 = description->mUnk_00->mUnk_04;
+    setup.mUnk_3a = description->mUnk_00->mUnk_06;
+    setup.mUnk_40 = description->mUnk_00->mUnk_16;
+    setup.mUnk_41 = description->mUnk_00->mUnk_17;
+    setup.mUnk_42 = description->mUnk_00->mUnk_18;
+    setup.mUnk_44 = description->mUnk_24;
+    setup.mUnk_0c = modelData->mUnk_08;
+    if (description->mUnk_26 == 0) {
+        effect = new CEnvEffectPrimTri;
+        v4 = effect;
+        v4->Reset();
     }
-    v5 = a1->mUnk_26;
+    v5 = description->mUnk_26;
     if (v5 >= 3) {
-        v2 = new CEnvEffectMorpthPrimTri;
-        v9 = v2;
-        v9->func_v6();
-        v10 = mUnk_4e8.func_02029a60(a1->mUnk_08);
-        b0.mUnk_48 = (struct Unk0203d030C *) v10;
-        b0.mUnk_4c = v10->mUnk_08;
-        b0.mUnk_60 = a1->mUnk_30;
-        b0.mUnk_62 = a1->mUnk_32;
-        b0.mUnk_64 = a1->mUnk_34;
-        v11 = mUnk_4e8.func_02029a60(a1->mUnk_28);
-        b0.mUnk_50 = (u8 *) v11;
-        b0.mUnk_54 = v11->mUnk_08;
-        v12 = a1->mUnk_2c;
+        effect = new CEnvEffectMorpthPrimTri;
+        v9 = effect;
+        v9->Reset();
+        v10 = mCache.func_02029a60(description->mUnk_08);
+        setup.mUnk_48 = (struct Unk0203d030C *) v10;
+        setup.mUnk_4c = v10->mUnk_08;
+        setup.mUnk_60 = description->mUnk_30;
+        setup.mUnk_62 = description->mUnk_32;
+        setup.mUnk_64 = description->mUnk_34;
+        v11 = mCache.func_02029a60(description->mUnk_28);
+        setup.mUnk_50 = (u8 *) v11;
+        setup.mUnk_54 = v11->mUnk_08;
+        v12 = description->mUnk_2c;
         if (v12 == 0) {
-            b0.mUnk_68 = 0;
+            setup.mUnk_68 = 0;
         } else {
-            v13 = mUnk_4e8.func_02029a60(v12);
-            b0.mUnk_58 = (u8 *) v13;
-            b0.mUnk_5c = v13->mUnk_08;
-            b0.mUnk_68 = 1;
+            v13 = mCache.func_02029a60(v12);
+            setup.mUnk_58 = (u8 *) v13;
+            setup.mUnk_5c = v13->mUnk_08;
+            setup.mUnk_68 = 1;
         }
-        if (a1->mUnk_26 == 3) {
-            b0.mUnk_6c = 1;
+        if (description->mUnk_26 == 3) {
+            setup.mUnk_6c = 1;
         } else {
-            b0.mUnk_6c = 0;
+            setup.mUnk_6c = 0;
         }
     } else if (v5 == 2) {
-        v2 = new CEnvEffectPrimTriSurfaceWater;
-        v7 = v2;
-        v7->func_v6();
+        effect = new CEnvEffectPrimTriSurfaceWater;
+        v7 = effect;
+        v7->Reset();
     }
-    v14 = v2;
-    v14->func_v7(&b0);
-    v15 = v2;
-    v2->mUnk_04 = a1->mUnk_20;
-    v15->func_v18(1, -1);
-    return v2;
+    v14 = effect;
+    v14->Setup(&setup);
+    v15 = effect;
+    effect->mUnk_04 = description->mUnk_20;
+    v15->SetVisible(TRUE, -1);
+    return effect;
 }
 
-void UnkStruct_020287f4::func_02026cac(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_02023088 sp0;
+void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
+    EnvEffectParams sp0;
 
-    switch (a1) {
+    switch (weather) {
         case 3:
         case 0xa:
         case 0xb:
         case 0xf:
-            mUnk_4e8.func_02029ac4(0x2115);
-            mUnk_4e8.func_02029d8c(0x2116);
-            func_02024bb0(0x106, -1);
-            if (a1 == 3) {
-                sp0.mUnk_02 = 0x14;
-            } else if (a1 == 0xf) {
-                sp0.mUnk_02 = 0x1a;
-            } else if (a1 == 0xa) {
-                sp0.mUnk_02 = 0x1b;
-            } else if (a1 == 0xb) {
-                sp0.mUnk_02 = 0x1c;
+            mCache.func_02029ac4(0x2115);
+            mCache.func_02029d8c(0x2116);
+            AddEffectInstance(0x106, -1);
+            if (weather == 3) {
+                sp0.mEffectId = 0x14;
+            } else if (weather == 0xf) {
+                sp0.mEffectId = 0x1a;
+            } else if (weather == 0xa) {
+                sp0.mEffectId = 0x1b;
+            } else if (weather == 0xb) {
+                sp0.mEffectId = 0x1c;
             }
             break;
         case 9:
-            sp0.mUnk_02 = 0x17;
+            sp0.mEffectId = 0x17;
             break;
         case 0xe:
-            sp0.mUnk_02 = 0x19;
+            sp0.mEffectId = 0x19;
             break;
         case 2:
-            sp0.mUnk_02 = 0x13;
+            sp0.mEffectId = 0x13;
             break;
         case 8:
-            mUnk_4e8.func_02029ac4(0x201b);
-            mUnk_4e8.func_02029d8c(0x201c);
-            mUnk_4e8.func_02029ac4(0x201d);
-            mUnk_4e8.func_02029d8c(0x201e);
-            sp0.mUnk_02 = 0x108;
+            mCache.func_02029ac4(0x201b);
+            mCache.func_02029d8c(0x201c);
+            mCache.func_02029ac4(0x201d);
+            mCache.func_02029d8c(0x201e);
+            sp0.mEffectId = 0x108;
             break;
         case 4:
-            sp0.mUnk_02 = 0x12;
+            sp0.mEffectId = 0x12;
             break;
         case 5:
         case 0xc:
-            mUnk_4e8.func_02029ac4(0x2115);
-            mUnk_4e8.func_02029d8c(0x2116);
-            if (a1 == 0xc) {
-                func_02024bb0(0x105, -1);
+            mCache.func_02029ac4(0x2115);
+            mCache.func_02029d8c(0x2116);
+            if (weather == 0xc) {
+                AddEffectInstance(0x105, -1);
             }
-            sp0.mUnk_02 = 0x15;
-            sp0.mUnk_12 = a1;
+            sp0.mEffectId = 0x15;
+            sp0.mUnk_12 = weather;
             break;
         case 0xd:
-            mUnk_4e8.func_02029ac4(0x2115);
-            mUnk_4e8.func_02029d8c(0x2116);
-            sp0.mUnk_02 = 0x15;
-            func_02024bb0(0x104, -1);
+            mCache.func_02029ac4(0x2115);
+            mCache.func_02029d8c(0x2116);
+            sp0.mEffectId = 0x15;
+            AddEffectInstance(0x104, -1);
             break;
         case 6:
-            sp0.mUnk_02 = 0x16;
+            sp0.mEffectId = 0x16;
             break;
         case 7:
-            sp0.mUnk_02 = 0x16;
+            sp0.mEffectId = 0x16;
             break;
     }
-    if (a2 == 0) {
-        sp0.mUnk_30 = 0x809;
+    if (drawOrder == 0) {
+        sp0.mDrawOrder = 0x809;
     } else {
-        sp0.mUnk_30 = a2;
+        sp0.mDrawOrder = drawOrder;
     }
-    func_020237f0(&sp0);
+    SpawnEffect(&sp0);
 }
 
 static inline BOOL SetupEffectTexture_inline(const CBinaryFileLoadManage *d) {
     return d->mQueueReadIndex != d->mQueueWriteIndex;
 }
 
-void UnkStruct_020287f4::SetupEffectTexture(s32 a1, s32 a2) {
-    CBinaryFileLoadManage *d __attribute__((aligned(4)));
-    const struct Unk0209745cA *e;
+void EnvEffectManage::SetupEffectTexture(s32 effectId, s32 deferred) {
+    CBinaryFileLoadManage *fileManage __attribute__((aligned(4)));
+    const struct Unk0209745cA *row;
     s32 i;
-    s32 v;
-    s32 u;
+    s32 wasAsync;
+    s32 isBusy;
 
-    CBinaryFileLoadManage *a;
-    CBinaryFileLoadManage *b;
-    d = gBinaryFileLoadManage;
-    v = d->mIsAsync;
-    u = SetupEffectTexture_inline(d);
-    if (v == 1 && u == 1) {
+    CBinaryFileLoadManage *restoreManage;
+    CBinaryFileLoadManage *syncManage;
+    fileManage = gBinaryFileLoadManage;
+    wasAsync = fileManage->mIsAsync;
+    isBusy = SetupEffectTexture_inline(fileManage);
+    if (wasAsync == 1 && isBusy == 1) {
         return;
     }
-    b = gBinaryFileLoadManage;
-    b->SetAsync(0, "EnvEffectManage.cpp", 0xf1d, __FUNCTION__);
-    for (e = data_0209745c, i = 0; i < 0x81; e++, i++) {
-        if (e->mUnk_00 == a1) {
-            Unk020268d4 f;
+    syncManage = gBinaryFileLoadManage;
+    syncManage->SetAsync(0, "EnvEffectManage.cpp", 0xf1d, __FUNCTION__);
+    for (row = gEffectTextureRows, i = 0; i < 0x81; row++, i++) {
+        if (row->mUnk_00 == effectId) {
+            Unk020268d4 block;
             u16 j;
-            f.mUnk_10 = &mUnk_874->mUnk_10[e->mUnk_04];
-            f.mUnk_14 = &mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
-            for (j = 0; j < (u32) e->mUnk_06; j++) {
-                f.mUnk_2c[j] = &mUnk_874->mUnk_10[e->mUnk_04 + j];
-                f.mUnk_3c[j] = &mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
+            block.mUnk_10 = &mParamTable->mRecords[row->mUnk_04];
+            block.mUnk_14 = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+            for (j = 0; j < (u32) row->mUnk_06; j++) {
+                block.mUnk_2c[j] = &mParamTable->mRecords[row->mUnk_04 + j];
+                block.mUnk_3c[j] = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
             }
-            if (a2 == 1) {
-                func_020268d4(&f, 1, 1);
+            if (deferred == 1) {
+                SetupEffectFiles(&block, 1, 1);
             } else {
-                func_020268d4(&f, 1, 0);
+                SetupEffectFiles(&block, 1, 0);
             }
         }
     }
-    a = gBinaryFileLoadManage;
-    a->SetAsync(v, "EnvEffectManage.cpp", 0xf3b, __FUNCTION__);
+    restoreManage = gBinaryFileLoadManage;
+    restoreManage->SetAsync(wasAsync, "EnvEffectManage.cpp", 0xf3b, __FUNCTION__);
 }
 
-void UnkStruct_020287f4::func_020270cc(s32 a, struct Unk020270cc *b) {
-    const struct Unk0209745cA *e __attribute__((aligned(4)));
+void EnvEffectManage::FillEffectSetup(s32 effectId, struct Unk020270cc *out) {
+    const struct Unk0209745cA *row __attribute__((aligned(4)));
     s32 i;
-    e = data_0209745c;
-    Unk020268d4 f;
+    row = gEffectTextureRows;
+    Unk020268d4 block;
 
-    for (i = 0; i < 0x81; e++, i++) {
-        if (e->mUnk_00 == a) {
+    for (i = 0; i < 0x81; row++, i++) {
+        if (row->mUnk_00 == effectId) {
             u16 j;
-            f.mUnk_80 = e->mUnk_08;
-            f.mUnk_10 = &mUnk_874->mUnk_10[e->mUnk_04];
-            f.mUnk_14 = &mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
-            f.mUnk_82 = e->mUnk_07;
-            f.mUnk_80 = e->mUnk_08;
-            for (j = 0; j < (u32) e->mUnk_06; j++) {
-                f.mUnk_2c[j] = &mUnk_874->mUnk_10[e->mUnk_04 + j];
-                f.mUnk_3c[j] = &mUnk_87c->mUnk_10[f.mUnk_2c[j]->mUnk_11];
+            block.mUnk_80 = row->mUnk_08;
+            block.mUnk_10 = &mParamTable->mRecords[row->mUnk_04];
+            block.mUnk_14 = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+            block.mUnk_82 = row->mUnk_07;
+            block.mUnk_80 = row->mUnk_08;
+            for (j = 0; j < (u32) row->mUnk_06; j++) {
+                block.mUnk_2c[j] = &mParamTable->mRecords[row->mUnk_04 + j];
+                block.mUnk_3c[j] = &mAnimTable->mRecords[block.mUnk_2c[j]->mAnimIndex];
             }
-            func_020268d4(&f, 1, 0);
+            SetupEffectFiles(&block, 1, 0);
             break;
         }
     }
-    *b = f;
+    *out = block;
 }
 
-s32 UnkStruct_020287f4::func_0202730c(s32 a, UnkStruct_02023088 *b, s32 c, s32 d) {
-    s32 n = 0;
-    s32 r = -1;
-    const Unk0209704c *e = data_0209704c;
-    UnkStruct_02023088 v __attribute__((aligned(4))) = *b;
+s32 EnvEffectManage::AddPresetParamPrim(s32 effectId, EnvEffectParams *params, s32 presetNumber, s32 returnsIndex) {
+    s32 matchCount = 0;
+    s32 result = -1;
+    const Unk0209704c *preset = gParamPrimPresets;
+    EnvEffectParams presetParams __attribute__((aligned(4))) = *params;
     s32 i;
 
-    for (i = 0; i < 130; e++, i++) {
-        if (e->mUnk_00 == a) {
-            if (n == c) {
-                v.mUnk_02 = a;
-                v.mUnk_00 = e->mUnk_02;
-                if (e->mUnk_04 != 0) {
-                    v.mUnk_5c = e->mUnk_04;
+    for (i = 0; i < 130; preset++, i++) {
+        if (preset->mUnk_00 == effectId) {
+            if (matchCount == presetNumber) {
+                presetParams.mEffectId = effectId;
+                presetParams.mParamIndex = preset->mUnk_02;
+                if (preset->mUnk_04 != 0) {
+                    presetParams.mPolygonId = preset->mUnk_04;
                 }
-                if (e->mUnk_06 != 0) {
-                    v.mUnk_2c = 0;
-                    v.mUnk_30 = e->mUnk_06;
+                if (preset->mUnk_06 != 0) {
+                    presetParams.mSortsByY = FALSE;
+                    presetParams.mDrawOrder = preset->mUnk_06;
                 }
-                if (e->mUnk_05 != 0) {
-                    v.mUnk_0e = e->mUnk_05;
+                if (preset->mUnk_05 != 0) {
+                    presetParams.mStartDelay = preset->mUnk_05;
                 }
-                r = func_020238cc(&v, d);
+                result = AddParamPrim(&presetParams, returnsIndex);
                 break;
             }
-            n++;
+            matchCount++;
         }
     }
-    return r;
+    return result;
 }
 
-const struct Unk0209745cA data_0209745c[129] = {
+const struct Unk0209745cA gEffectTextureRows[129] = {
     {87, 0x19, 1, 48, 0, {0, 0}},     {88, 0x18, 1, 48, 0, {0, 0}},     {89, 0x19, 1, 48, 0, {0, 0}},
     {90, 0x18, 1, 48, 0, {0, 0}},     {59, 0x10, 1, 48, 0, {0, 0}},     {60, 0x4c, 1, 48, 0, {0, 0}},
     {61, 0x4e, 1, 48, 0, {0, 0}},     {38, 0x2d, 1, 63, 1024, {0, 0}},  {65, 0x50, 1, 48, 0, {0, 0}},
@@ -2312,7 +2315,7 @@ const struct Unk0209745cA data_0209745c[129] = {
     {116, 0xf9, 1, 50, 1920, {0, 0}}, {119, 0xfc, 1, 50, 1920, {0, 0}}, {122, 0xff, 1, 50, 1920, {0, 0}},
 };
 
-const struct Unk0209704c data_0209704c[130] = {
+const struct Unk0209704c gParamPrimPresets[130] = {
     {0x58, 0x18, 0, 0, 0x0},    {0x57, 0x19, 0, 0, 0x0},    {0x5a, 0x18, 0, 0, 0x0},     {0x59, 0x19, 0, 0, 0x0},
     {0x190, 0xdc, 0, 4, 0x0},   {0x192, 0x2, 0, 4, 0x0},    {0x192, 0x4, 0, 2, 0x8},     {0x191, 0xdb, 0, 2, 0x0},
     {0xf, 0x29, 0, 0, 0x0},     {0x10, 0x2a, 0, 0, 0x0},    {0x1e, 0x66, 0, 0, 0x0},     {0xe, 0x1a, 0, 0, 0x0},
@@ -2348,9 +2351,9 @@ const struct Unk0209704c data_0209704c[130] = {
     {0x91, 0x2, 60, 6, 0x0},    {0x91, 0x2, 60, 8, 0x0},
 };
 
-extern const s32 data_02096c94[];
+extern const s32 gModelDrawOrderBases[];
 
-const struct MapEmitPrimPlacement data_02097a68[0xf6] = {
+const struct MapEmitPrimPlacement gMapEmitPrimPlacements[0xf6] = {
     {0xb, 0xb, 1, 3, 0, 0},        {0xb, 0xb, 2, 3, 0, 0},        {0x23, 0xb, 1, 4, 0, 0},
     {0x23, 0xb, 2, 4, 0, 0},       {0x24, 0xb, 1, 5, 0, 0},       {0x24, 0xb, 2, 5, 0, 0},
     {0x39, 0xa, 1, 0xf, 2, 0},     {0x39, 0xa, 2, 0xf, 2, 0},     {0x4c, 0xa, 1, 0x13, 2, 0},
@@ -2433,7 +2436,7 @@ const struct MapEmitPrimPlacement data_02097a68[0xf6] = {
     {0x161, 0x1a, 6, 0x62, 2, 2},  {0x161, 0x1c, 1, 0x62, 2, 1},  {0x161, 0x1c, 2, 0x62, 2, 1},
     {0x161, 0x1c, 3, 0x62, 2, 1},  {0x161, 0x1d, 4, 0x62, 2, 1},  {0x161, 0x1c, 5, 0x62, 2, 1},
     {0x161, 0x1d, 6, 0x62, 2, 1},  {0x16c, 0xb, 1, 3, 0, 0},      {0x16c, 0xb, 2, 3, 0, 0}};
-const struct MapEmitterPlacement data_02098218[0x96] = {
+const struct MapEmitterPlacement gMapEmitterPlacements[0x96] = {
     {0x28, 0x19, 1, 8, 1, 0, 0x1e, 2, 0xc, 4, 4, 0x10, 0, 0, 0, 0, 0, 0x800, 0xa5},
     {0x28, 0x19, 2, 8, 1, 0, 0x1e, 2, 0x18, 4, 4, 0x10, 0, 0, 0, 0, 0, 0x800, 0xa5},
     {0x28, 0x19, 3, 8, 1, 0, 0x1e, 2, 0xc, 4, 4, 0x10, 0, 0, 0, 0, 0, 0x800, 0xa5},
@@ -2584,7 +2587,7 @@ const struct MapEmitterPlacement data_02098218[0x96] = {
     {0x159, 0x11, 2, 0x51, 2, 0, 0xf, 0, 0x14, 5, 6, 2, 0, 0, 0, 0x10e, 0, 0x999, 0xa5},
     {0x159, 0x10, 1, 0x51, 2, 0, 0x19, 0, 0x28, 0xa, 2, 2, 0, 0, 0, 0x10e, 0, 0x1000, 0xa5},
     {0x159, 0x10, 2, 0x51, 2, 0, 0x19, 0, 0x28, 0xa, 2, 2, 0, 0, 0, 0x10e, 0, 0x1000, 0xa5}};
-const struct MapModelPlacement data_02099730[0x1b4] = {
+const struct MapModelPlacement gMapModelPlacements[0x1b4] = {
     {3, 0, 0, 0, 0, 0xa5, 0, 0, 0, 0, 0xc8, 0x78, 0},
     {3, 1, 0, 0, 0, 0xa5, 0, 0, 0, 0, 0xc8, 0x78, 0},
     {3, 2, 1, 3, 0, 0xa5, 4, 0, 1, 0, 0x160, 0x168, 0},
@@ -3022,310 +3025,310 @@ const struct MapModelPlacement data_02099730[0x1b4] = {
     {0x10c, 0xf4, 0, 0, 0, 0xb4, 0, 0, 0, 0, 0xc8, 0x78, 0},
     {0x10c, 0xf6, 0, 0, 0, 0xa5, 0, 0, 0, 0, 0xc8, 0x78, 0}};
 
-const s32 data_02096c94[6] = {-2147483638, -2147483618, -2147483617, 0x801, 0x801, -2147483648};
-struct MapTextureRow data_020a3090[48] = {{0xf9, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0x134, {0x2b, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0x75, {0x58, 0x59, 0x5b, 0, 0, 0, 0, 0}},
-                                          {0x76, {0x58, 0x59, 0x5b, 0, 0, 0, 0, 0}},
-                                          {0x78, {0x58, 0x59, 0x5b, 0, 0, 0, 0, 0}},
-                                          {0x4a, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
-                                          {0x4b, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
-                                          {0x122, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
-                                          {0x123, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
-                                          {0x126, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
-                                          {0x46, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
-                                          {0x48, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
-                                          {0x124, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
-                                          {0x120, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
-                                          {0xde, {0x57, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xe4, {0x57, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0x48, {0x1e, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xc9, {0, 0, 0x4f, 0, 0, 0, 0, 0}},
-                                          {0xeb, {0x3d, 0x3e, 0, 0, 0x43, 0x42, 0x41, 0}},
-                                          {0x126, {0x44, 0x45, 0x46, 0, 0, 0, 0, 0}},
-                                          {0x5c, {0x4b, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0x4a, {0x3a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0x79, {0x3a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xf3, {0x3a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0x10b, {0x3b, 0x3c, 0, 0, 0, 0, 0, 0}},
-                                          {0x5f, {0x4b, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xbd, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xc0, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xc5, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xc7, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xc1, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xc2, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xc6, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xc8, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xca, {0x4d, 0x11, 0x4f, 0, 0, 0, 0, 0}},
-                                          {0x131, {0x2b, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xbe, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0xbf, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0x21, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
-                                          {0x21, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
-                                          {0x62, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0x63, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xc3, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xc4, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xed, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0xee, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
-                                          {0x164, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
-                                          {0x150, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}}};
+const s32 gModelDrawOrderBases[6] = {-2147483638, -2147483618, -2147483617, 0x801, 0x801, -2147483648};
+struct MapTextureRow gMapTextureRows[48] = {{0xf9, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0x134, {0x2b, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0x75, {0x58, 0x59, 0x5b, 0, 0, 0, 0, 0}},
+                                            {0x76, {0x58, 0x59, 0x5b, 0, 0, 0, 0, 0}},
+                                            {0x78, {0x58, 0x59, 0x5b, 0, 0, 0, 0, 0}},
+                                            {0x4a, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
+                                            {0x4b, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
+                                            {0x122, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
+                                            {0x123, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
+                                            {0x126, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
+                                            {0x46, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
+                                            {0x48, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
+                                            {0x124, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
+                                            {0x120, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
+                                            {0xde, {0x57, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xe4, {0x57, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0x48, {0x1e, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xc9, {0, 0, 0x4f, 0, 0, 0, 0, 0}},
+                                            {0xeb, {0x3d, 0x3e, 0, 0, 0x43, 0x42, 0x41, 0}},
+                                            {0x126, {0x44, 0x45, 0x46, 0, 0, 0, 0, 0}},
+                                            {0x5c, {0x4b, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0x4a, {0x3a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0x79, {0x3a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xf3, {0x3a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0x10b, {0x3b, 0x3c, 0, 0, 0, 0, 0, 0}},
+                                            {0x5f, {0x4b, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xbd, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xc0, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xc5, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xc7, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xc1, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xc2, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xc6, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xc8, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xca, {0x4d, 0x11, 0x4f, 0, 0, 0, 0, 0}},
+                                            {0x131, {0x2b, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xbe, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0xbf, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0x21, {0x5a, 0x5c, 0, 0, 0, 0, 0, 0}},
+                                            {0x21, {0x21, 0x30, 0, 0, 0, 0, 0, 0}},
+                                            {0x62, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0x63, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xc3, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xc4, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xed, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0xee, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
+                                            {0x164, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
+                                            {0x150, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}}};
 
-static inline struct Unk02027504 *func_02027504_entry(struct Unk02029a60 *t, s32 i) {
-    return &t->mUnk_10[i];
+static inline struct EnvEffectModelRow *func_02027504_entry(struct EnvEffectModelFile *t, s32 i) {
+    return &t->mRows[i];
 }
-void UnkStruct_020287f4::func_02027504(s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
-    struct Unk02029a60 *v3;
-    u32 v4;
-    struct Unk02027504 *v5;
-    s32 v6;
-    s32 v7;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Unk02029a60 *v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    const struct MapModelPlacement *v17;
-    s32 v18;
-    const struct MapEmitPrimPlacement *v20;
-    s32 v21;
-    struct Unk02029a60 *v22;
-    s32 v23;
-    const struct MapEmitterPlacement *v25;
-    s32 v26;
-    struct Unk02029a60 *v27;
+void EnvEffectManage::AddMapPlacements(s32 mapId) {
+    s32 i __attribute__((aligned(4)));
+    struct EnvEffectModelFile *modelFile;
+    u32 rowIndex;
+    struct EnvEffectModelRow *modelRow;
+    s32 modelFileId;
+    s32 secondRowIndex;
+    s32 animFileId;
+    s32 secondAnimFileNo;
+    s32 secondAnimFileId;
+    s32 textureFileId;
+    struct EnvEffectModelFile *modelData;
+    s32 slot;
+    s32 baseOrder;
+    s32 orderOffset;
+    const struct MapModelPlacement *placement;
+    s32 j;
+    const struct MapEmitPrimPlacement *primPlacement;
+    s32 primPositionFileId;
+    struct EnvEffectModelFile *primPositionFile;
+    s32 k;
+    const struct MapEmitterPlacement *emitterPlacement;
+    s32 emitterPositionFileId;
+    struct EnvEffectModelFile *emitterPositionFile;
     struct Unk02026a44 sp0;
 
-    for (v1 = 0; v1 < 0x1b4; v1++) {
-        if (a1 == data_02099730[v1].mMapId) {
-            v3 = mUnk_4e8.func_02029a60(0x230e);
-            v4 = data_02099730[v1].mModelRowIndex;
-            if (v4 < v3->mUnk_00) {
-                v5 = &v3->mUnk_10[v4];
-                v6 = v5->mUnk_0c + 0x21fd;
-                sp0.mUnk_04 = v6;
-                mUnk_4e8.func_02029ff4(v6);
-                v7 = data_02099730[v1].mSecondModelRowIndex;
-                if (v7 != 0) {
-                    sp0.mUnk_08 = func_02027504_entry(v3, v7)->mUnk_0c + 0x21fd;
-                    mUnk_4e8.func_02029ff4(sp0.mUnk_08);
-                    v9 = data_02099730[v1].mAnimFileNo - 1;
-                    v9 += 0x22fc;
-                    sp0.mUnk_28 = v9;
-                    mUnk_4e8.func_02029ff4(v9);
-                    v10 = data_02099730[v1].mSecondAnimFileNo;
-                    if (v10 != 0) {
-                        v11 = v10 - 1;
-                        v11 += 0x22fc;
-                        sp0.mUnk_2c = v11;
-                        mUnk_4e8.func_02029ff4(v11);
+    for (i = 0; i < 0x1b4; i++) {
+        if (mapId == gMapModelPlacements[i].mMapId) {
+            modelFile = mCache.func_02029a60(0x230e);
+            rowIndex = gMapModelPlacements[i].mModelRowIndex;
+            if (rowIndex < modelFile->mRowCount) {
+                modelRow = &modelFile->mRows[rowIndex];
+                modelFileId = modelRow->mModelIndex + 0x21fd;
+                sp0.mUnk_04 = modelFileId;
+                mCache.func_02029ff4(modelFileId);
+                secondRowIndex = gMapModelPlacements[i].mSecondModelRowIndex;
+                if (secondRowIndex != 0) {
+                    sp0.mUnk_08 = func_02027504_entry(modelFile, secondRowIndex)->mModelIndex + 0x21fd;
+                    mCache.func_02029ff4(sp0.mUnk_08);
+                    animFileId = gMapModelPlacements[i].mAnimFileNo - 1;
+                    animFileId += 0x22fc;
+                    sp0.mUnk_28 = animFileId;
+                    mCache.func_02029ff4(animFileId);
+                    secondAnimFileNo = gMapModelPlacements[i].mSecondAnimFileNo;
+                    if (secondAnimFileNo != 0) {
+                        secondAnimFileId = secondAnimFileNo - 1;
+                        secondAnimFileId += 0x22fc;
+                        sp0.mUnk_2c = secondAnimFileId;
+                        mCache.func_02029ff4(secondAnimFileId);
                     } else {
                         sp0.mUnk_2c = 0;
                     }
                 } else {
                     sp0.mUnk_08 = 0;
                 }
-                v12 = v5->mUnk_0e + 0x2126;
-                sp0.mUnk_0c = v12;
-                mUnk_4e8.func_02029ac4(v12);
-                mUnk_4e8.func_02029d8c(v12 + 1);
-                v13 = mUnk_4e8.func_02029a60(sp0.mUnk_04);
-                sp0.mUnk_14 = v13->mUnk_10[0].mUnk_18;
-                sp0.mUnk_18 = v13->mUnk_10[0].mUnk_1c;
-                v14 = func_02028130();
-                if (v14 >= 0) {
-                    v15 = data_02096c94[v5->mUnk_0f];
-                    sp0.mUnk_20 = v15;
-                    v16 = v5->mUnk_10;
-                    sp0.mUnk_10 = v1 % 0xa + 0x1e;
-                    sp0.mUnk_20 = v15 + v16;
-                    v17 = &data_02099730[v1];
-                    sp0.mUnk_26 = v17->mKind;
-                    sp0.mUnk_1c = v17->mEffectId;
-                    sp0.mUnk_24 = v17->mUnk_0c;
-                    sp0.mUnk_00 = (struct Unk02026a44B *) v5;
-                    *(UnkU16x3 *) &sp0.mUnk_30 = *(UnkU16x3 *) &v17->mUnk_10;
-                    mUnk_00[v14] = func_02026a44(&sp0);
-                    mUnk_80[v14] = sp0.mUnk_1c;
+                textureFileId = modelRow->mTextureIndex + 0x2126;
+                sp0.mUnk_0c = textureFileId;
+                mCache.func_02029ac4(textureFileId);
+                mCache.func_02029d8c(textureFileId + 1);
+                modelData = mCache.func_02029a60(sp0.mUnk_04);
+                sp0.mUnk_14 = modelData->mRows[0].mUnk_18;
+                sp0.mUnk_18 = modelData->mRows[0].mUnk_1c;
+                slot = FindFreeSlot();
+                if (slot >= 0) {
+                    baseOrder = gModelDrawOrderBases[modelRow->mDrawOrderBase];
+                    sp0.mUnk_20 = baseOrder;
+                    orderOffset = modelRow->mDrawOrderOffset;
+                    sp0.mUnk_10 = i % 0xa + 0x1e;
+                    sp0.mUnk_20 = baseOrder + orderOffset;
+                    placement = &gMapModelPlacements[i];
+                    sp0.mUnk_26 = placement->mKind;
+                    sp0.mUnk_1c = placement->mEffectId;
+                    sp0.mUnk_24 = placement->mUnk_0c;
+                    sp0.mUnk_00 = (struct Unk02026a44B *) modelRow;
+                    *(UnkU16x3 *) &sp0.mUnk_30 = *(UnkU16x3 *) &placement->mUnk_10;
+                    mEffects[slot] = CreatePrimTri(&sp0);
+                    mEffectIds[slot] = sp0.mUnk_1c;
                 }
-                mUnk_4e8.func_0202a190(sp0.mUnk_04);
-                mUnk_4e8.func_0202a190(sp0.mUnk_08);
+                mCache.func_0202a190(sp0.mUnk_04);
+                mCache.func_0202a190(sp0.mUnk_08);
             }
         }
     }
-    for (v18 = 0; v18 < 0xf6; v18++) {
-        if (a1 == data_02097a68[v18].mMapId) {
-            v20 = &data_02097a68[v18];
-            v21 = v20->mPositionFileNo + 0x219a;
-            mUnk_4e8.func_02029ff4(v21);
-            mUnk_4e8.func_02029ff4(0x2122);
-            v22 = mUnk_4e8.func_02029a60(v21);
-            if (v22) {
-                func_02027848(v20, (struct UnkS16x2 *) &v22->mUnk_10[0]);
+    for (j = 0; j < 0xf6; j++) {
+        if (mapId == gMapEmitPrimPlacements[j].mMapId) {
+            primPlacement = &gMapEmitPrimPlacements[j];
+            primPositionFileId = primPlacement->mPositionFileNo + 0x219a;
+            mCache.func_02029ff4(primPositionFileId);
+            mCache.func_02029ff4(0x2122);
+            primPositionFile = mCache.func_02029a60(primPositionFileId);
+            if (primPositionFile) {
+                AddEmitPrim(primPlacement, (struct UnkS16x2 *) &primPositionFile->mRows[0]);
             }
-            mUnk_4e8.func_0202a190(v21);
+            mCache.func_0202a190(primPositionFileId);
         }
     }
-    for (v23 = 0; v23 < 0x96; v23++) {
-        if (a1 == data_02098218[v23].mMapId) {
-            v25 = &data_02098218[v23];
-            v26 = v25->mPositionFileNo + 0x219a;
-            mUnk_4e8.func_02029ff4(v26);
-            v27 = mUnk_4e8.func_02029a60(v26);
-            if (v27) {
-                func_02027a38(v25, (struct UnkS16x2 *) &v27->mUnk_10[0]);
+    for (k = 0; k < 0x96; k++) {
+        if (mapId == gMapEmitterPlacements[k].mMapId) {
+            emitterPlacement = &gMapEmitterPlacements[k];
+            emitterPositionFileId = emitterPlacement->mPositionFileNo + 0x219a;
+            mCache.func_02029ff4(emitterPositionFileId);
+            emitterPositionFile = mCache.func_02029a60(emitterPositionFileId);
+            if (emitterPositionFile) {
+                AddMapEmitter(emitterPlacement, (struct UnkS16x2 *) &emitterPositionFile->mRows[0]);
             }
-            mUnk_4e8.func_0202a190(v26);
+            mCache.func_0202a190(emitterPositionFileId);
         }
     }
 }
 
-static inline struct Unk02030ad0 *func_02027848_inline(s32 a0, struct Unk02030ad0 *a1) {
+static inline struct EnvEffectParamRecord *AddEmitPrim_inline(s32 a0, struct EnvEffectParamRecord *a1) {
     return &a1[a0];
 }
 
-void UnkStruct_020287f4::func_02027848(const struct MapEmitPrimPlacement *a1, struct UnkS16x2 *a2) {
+void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, struct UnkS16x2 *positions) {
     s32 i __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v13;
-    CEnvEffectEmitPrim *v15;
-    struct Unk02030ad0 *v9;
-    struct Unk020305c4 *v11;
+    s32 positionIndex;
+    s32 slot;
+    s32 textureFileId;
+    CEnvEffectEmitPrim *emitPrim;
+    struct EnvEffectParamRecord *record;
+    struct Unk020305c4 *animRecords;
 
-    if (a1->mPositionNo == 0) {
+    if (placement->mPositionNo == 0) {
         return;
     }
-    v2 = a1->mPositionNo - 1;
-    v3 = func_02028130();
-    if (v3 < 0) {
+    positionIndex = placement->mPositionNo - 1;
+    slot = FindFreeSlot();
+    if (slot < 0) {
         return;
     }
-    Unk020270cc v5;
+    Unk020270cc setup;
 
-    v5.mUnk_00 = 0;
-    v5.mUnk_04 = 0;
-    v5.mUnk_10 = 0;
-    v5.mUnk_14 = 0;
-    v5.mUnk_28 = 0;
+    setup.mUnk_00 = 0;
+    setup.mUnk_04 = 0;
+    setup.mUnk_10 = 0;
+    setup.mUnk_14 = 0;
+    setup.mUnk_28 = 0;
     for (i = 0; i < 4; i++) {
-        v5.mUnk_2c[i] = 0;
-        v5.mUnk_3c[i] = 0;
-        v5.mUnk_50[i] = 0;
-        v5.mUnk_60[i] = 0;
+        setup.mUnk_2c[i] = 0;
+        setup.mUnk_3c[i] = 0;
+        setup.mUnk_50[i] = 0;
+        setup.mUnk_60[i] = 0;
     }
-    v9 = func_02027848_inline(a1->mParamIndex, mUnk_878->mUnk_10);
-    v11 = mUnk_880->mUnk_10;
-    v5.mUnk_10 = v9;
-    v5.mUnk_14 = &v11[v9->mUnk_11];
-    v5.mUnk_3c[0] = &v11[v9->mUnk_11];
-    v5.mUnk_3c[1] = &v11[v9->mUnk_17];
-    if (a1->mDrawOrderOffset == 0xff) {
-        v5.mUnk_80 = 0xff;
+    record = AddEmitPrim_inline(placement->mParamIndex, mMapParamTable->mRecords);
+    animRecords = mMapAnimTable->mRecords;
+    setup.mUnk_10 = record;
+    setup.mUnk_14 = &animRecords[record->mAnimIndex];
+    setup.mUnk_3c[0] = &animRecords[record->mAnimIndex];
+    setup.mUnk_3c[1] = &animRecords[record->mUnk_17];
+    if (placement->mDrawOrderOffset == 0xff) {
+        setup.mUnk_80 = 0xff;
     }
-    v13 = func_02026a20(v5.mUnk_10);
-    if (v13 != 0) {
-        mUnk_4e8.func_02029ac4(v13);
-        mUnk_4e8.func_02029d8c(v13 + 1);
-        v5.mUnk_00 = mUnk_4e8.func_02029a00(v13);
-        v5.mUnk_04 = mUnk_4e8.func_02029a30(v13 + 1);
+    textureFileId = GetTextureFileId(setup.mUnk_10);
+    if (textureFileId != 0) {
+        mCache.func_02029ac4(textureFileId);
+        mCache.func_02029d8c(textureFileId + 1);
+        setup.mUnk_00 = mCache.func_02029a00(textureFileId);
+        setup.mUnk_04 = mCache.func_02029a30(textureFileId + 1);
     }
-    v15 = new CEnvEffectEmitPrim;
-    if (!v15) {
+    emitPrim = new CEnvEffectEmitPrim;
+    if (!emitPrim) {
         return;
     }
-    v15->func_v6();
-    v15->func_v7(&v5);
-    Unk020031ac v6;
-    s32 y = a2[v2].mUnk_02;
-    v6.mUnk_00 = a2[v2].mUnk_00 << 0xc;
-    v6.mUnk_04 = y << 0xc;
-    v15->func_v10(&v6, -1);
-    if (a1->mDrawOrderOffset != 0xff) {
-        s32 k = data_02096c94[a1->mDrawOrderBase];
-        k += a1->mDrawOrderOffset;
-        v15->mUnk_04 = k;
+    emitPrim->Reset();
+    emitPrim->Setup(&setup);
+    Unk020031ac position;
+    s32 y = positions[positionIndex].mUnk_02;
+    position.mUnk_00 = positions[positionIndex].mUnk_00 << 0xc;
+    position.mUnk_04 = y << 0xc;
+    emitPrim->SetPosition(&position, -1);
+    if (placement->mDrawOrderOffset != 0xff) {
+        s32 k = gModelDrawOrderBases[placement->mDrawOrderBase];
+        k += placement->mDrawOrderOffset;
+        emitPrim->mUnk_04 = k;
     }
-    mUnk_00[v3] = v15;
-    mUnk_80[v3] = 3;
+    mEffects[slot] = emitPrim;
+    mEffectIds[slot] = 3;
 }
 
-void UnkStruct_020287f4::func_02027a38(const struct MapEmitterPlacement *a1, struct UnkS16x2 *a2) {
-    s32 i;
-    u16 v1;
-    s32 v2;
+void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement, struct UnkS16x2 *positions) {
+    s32 slot;
+    u16 paramIndex;
+    s32 positionIndex;
     s32 v8;
-    CEnvEffectEmitterMap *v3;
+    CEnvEffectEmitterMap *emitter;
 
-    for (i = 0; i < 20; i++) {
-        if (!mUnk_3a0[i]) {
+    for (slot = 0; slot < 20; slot++) {
+        if (!mMapEmitters[slot]) {
             break;
         }
     }
-    if (i == 20) {
+    if (slot == 20) {
         return;
     }
 
-    Unk0202ef24V v4;
+    Unk0202ef24V emitterSetup;
 
-    MIi_CpuClear16(0, &v4, sizeof(v4));
+    MIi_CpuClear16(0, &emitterSetup, sizeof(emitterSetup));
 
-    v1 = a1->mParamIndex;
+    paramIndex = placement->mParamIndex;
 
-    Unk020268d4 v5;
+    Unk020268d4 block;
 
-    v5.mUnk_10 = &mUnk_878->mUnk_10[v1];
-    v5.mUnk_14 = &mUnk_880->mUnk_10[((u8 *) v5.mUnk_10)[0x11]];
-    func_020268d4(&v5, 1, 0);
+    block.mUnk_10 = &mMapParamTable->mRecords[paramIndex];
+    block.mUnk_14 = &mMapAnimTable->mRecords[((u8 *) block.mUnk_10)[0x11]];
+    SetupEffectFiles(&block, 1, 0);
 
-    UnkStruct_02023088 v6;
+    EnvEffectParams v6;
     Unk020031ac v7 __attribute__((aligned(4)));
 
-    v2 = a1->mPositionNo - 1;
-    s32 y = a2[v2].mUnk_02 << 12;
-    v7.mUnk_00 = a2[v2].mUnk_00 << 12;
+    positionIndex = placement->mPositionNo - 1;
+    s32 y = positions[positionIndex].mUnk_02 << 12;
+    v7.mUnk_00 = positions[positionIndex].mUnk_00 << 12;
     v7.mUnk_04 = y;
-    v6.mUnk_34.mUnk_00 = v7.mUnk_00;
-    v6.mUnk_34.mUnk_04 = v7.mUnk_04;
-    v6.mUnk_0a = 0;
-    if (!a1->mDuration) {
-        v6.mUnk_04 = v5.mUnk_10->mUnk_06;
+    v6.mPosition.mUnk_00 = v7.mUnk_00;
+    v6.mPosition.mUnk_04 = v7.mUnk_04;
+    v6.mAngle = 0;
+    if (!placement->mDuration) {
+        v6.mDuration = block.mUnk_10->mUnk_06;
     } else {
-        v6.mUnk_04 = a1->mDuration;
+        v6.mDuration = placement->mDuration;
     }
-    if (a1->mInterval < 8) {
+    if (placement->mInterval < 8) {
         v6.mUnk_64 = 8;
     } else {
-        v6.mUnk_64 = a1->mInterval;
+        v6.mUnk_64 = placement->mInterval;
     }
-    v6.mUnk_66 = a1->mIntervalSpread & 0xff;
-    v6.mUnk_6e = a1->mUnk_10;
-    v6.mUnk_70 = a1->mUnk_11;
+    v6.mUnk_66 = placement->mIntervalSpread & 0xff;
+    v6.mUnk_6e = placement->mUnk_10;
+    v6.mUnk_70 = placement->mUnk_11;
     v6.mUnk_72 = 0;
     v6.mUnk_74 = 0;
-    v6.mUnk_18 = 0;
-    v6.mUnk_00 = v1;
-    v8 = a1->mDrawOrderOffset;
+    v6.mSpeed = 0;
+    v6.mParamIndex = paramIndex;
+    v8 = placement->mDrawOrderOffset;
     if (v8 != 0xff) {
-        s32 speedIdx = a1->mDrawOrderBase;
-        v6.mUnk_2c = 0;
-        v6.mUnk_30 = data_02096c94[speedIdx];
-        v6.mUnk_30 += v8;
+        s32 speedIdx = placement->mDrawOrderBase;
+        v6.mSortsByY = FALSE;
+        v6.mDrawOrder = gModelDrawOrderBases[speedIdx];
+        v6.mDrawOrder += v8;
     }
-    v6.mUnk_0a = DEG_TO_ANGLE(a1->mAngleDegrees << 12);
-    v6.mUnk_24 = a1->mUnk_1c;
-    v3 = new CEnvEffectEmitterMap;
-    v3->func_v4(&v4);
-    v3->func_0203d578(&v6, &v5);
-    if (a1->mUnk_20 != 0xa5) {
-        v3->func_v16(a1->mUnk_20);
+    v6.mAngle = DEG_TO_ANGLE(placement->mAngleDegrees << 12);
+    v6.mUnk_24 = placement->mUnk_1c;
+    emitter = new CEnvEffectEmitterMap;
+    emitter->func_v4(&emitterSetup);
+    emitter->func_0203d578(&v6, &block);
+    if (placement->mUnk_20 != 0xa5) {
+        emitter->func_v16(placement->mUnk_20);
     }
-    mUnk_3a0[i] = v3;
+    mMapEmitters[slot] = emitter;
     mUnk_3f0++;
 }
 
@@ -3333,27 +3336,27 @@ void CEnvEffectEmitterBase::func_v16(s32 a1) {
     mUnk_1c = a1;
 }
 
-void UnkStruct_020287f4::func_02027cac(s32 a1) {
-    struct Unk0202815cB *v5;
-    struct MapTextureRow *v1;
-    s32 v3;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void EnvEffectManage::LoadMapTextures(s32 mapId) {
+    struct EnvEffectParamFile *paramFile;
+    struct MapTextureRow *row;
+    s32 i;
+    s32 j;
+    s32 paramNumber;
+    s32 fileId;
 
-    v5 = mUnk_874;
-    v1 = data_020a3090;
-    for (v3 = 0; v3 < 0x30; v3++, v1++) {
-        if (v1->mMapId == a1) {
-            for (v6 = 0; v6 < 8; v6++) {
-                v7 = v1->mParamNos[v6];
-                if (v7 != 0) {
-                    v8 = func_02026a20(&(v5->mUnk_10)[v7 - 1]);
-                    if (v8 != 0) {
-                        mUnk_4e8.func_02029ac4(v8);
-                        mUnk_4e8.func_02029d8c(v8 + 1);
+    paramFile = mParamTable;
+    row = gMapTextureRows;
+    for (i = 0; i < 0x30; i++, row++) {
+        if (row->mMapId == mapId) {
+            for (j = 0; j < 8; j++) {
+                paramNumber = row->mParamNos[j];
+                if (paramNumber != 0) {
+                    fileId = GetTextureFileId(&(paramFile->mRecords)[paramNumber - 1]);
+                    if (fileId != 0) {
+                        mCache.func_02029ac4(fileId);
+                        mCache.func_02029d8c(fileId + 1);
                     }
-                    if (v7 - 1 == 0x29) {
+                    if (paramNumber - 1 == 0x29) {
                         gSoundManager.LoadGroup(0x17e);
                     }
                 }
@@ -3362,26 +3365,26 @@ void UnkStruct_020287f4::func_02027cac(s32 a1) {
     }
 }
 
-struct Unk02096d40 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+struct FilterRow {
+    /* 00 */ u16 mEffectId;
+    /* 02 */ u8 mKind;
+    /* 03 */ u8 mAlpha;
+    /* 04 */ u16 mTextureFileId;
+    /* 06 */ u16 mSecondTextureFileId;
+    /* 08 */ u16 mColor;
+    /* 0a */ u16 mDrawOrder;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
 
-extern const struct Unk02096d40 data_02096d40[11];
+extern const struct FilterRow gFilterRows[11];
 
-CEnvEffectBase *UnkStruct_020287f4::func_02027d7c(s32 a1) {
-    const struct Unk02096d40 *v1 = data_02096d40;
+CEnvEffectBase *EnvEffectManage::CreateFilter(s32 effectId) {
+    const struct FilterRow *row = gFilterRows;
     struct Unk02033dd8B sp0;
 
     MIi_CpuClear16(0, &sp0, 0x40);
-    if (a1 == 0x21) {
+    if (effectId == 0x21) {
         sp0.mUnk_14 = 0x200;
         sp0.mUnk_10 = 0x200;
         sp0.mUnk_0c = -0x80;
@@ -3390,111 +3393,111 @@ CEnvEffectBase *UnkStruct_020287f4::func_02027d7c(s32 a1) {
         sp0.mUnk_14 = 0x100;
         sp0.mUnk_10 = 0x100;
     }
-    for (s32 i = 0; i < 11; i++, v1++) {
-        if (v1->mUnk_00 == a1) {
+    for (s32 i = 0; i < 11; i++, row++) {
+        if (row->mEffectId == effectId) {
             break;
         }
     }
-    sp0.mUnk_00 = mUnk_4e8.func_02029a00(v1->mUnk_04);
-    sp0.mUnk_04 = mUnk_4e8.func_02029a30(v1->mUnk_04 + 1);
-    sp0.mUnk_38 = mUnk_4e8.func_02029a00(v1->mUnk_06);
-    sp0.mUnk_3c = mUnk_4e8.func_02029a30(v1->mUnk_06 + 1);
-    sp0.mUnk_20 = v1->mUnk_03;
-    sp0.mUnk_2c = v1->mUnk_0c;
-    sp0.mUnk_30 = v1->mUnk_10;
-    sp0.mUnk_34 = v1->mUnk_08;
-    sp0.mUnk_24 = v1->mUnk_02;
-    sp0.mUnk_28 = a1;
+    sp0.mUnk_00 = mCache.func_02029a00(row->mTextureFileId);
+    sp0.mUnk_04 = mCache.func_02029a30(row->mTextureFileId + 1);
+    sp0.mUnk_38 = mCache.func_02029a00(row->mSecondTextureFileId);
+    sp0.mUnk_3c = mCache.func_02029a30(row->mSecondTextureFileId + 1);
+    sp0.mUnk_20 = row->mAlpha;
+    sp0.mUnk_2c = row->mUnk_0c;
+    sp0.mUnk_30 = row->mUnk_10;
+    sp0.mUnk_34 = row->mColor;
+    sp0.mUnk_24 = row->mKind;
+    sp0.mUnk_28 = effectId;
     CEnvEffectBase *v12;
-    if ((u32) (a1 - 0x106) <= 1) {
+    if ((u32) (effectId - 0x106) <= 1) {
         v12 = new CEnvEffectSnowFilter;
-    } else if ((u32) (a1 - 0x104) <= 1) {
+    } else if ((u32) (effectId - 0x104) <= 1) {
         v12 = new CEnvEffectVolcanoFilter;
-    } else if (a1 == 0x108) {
+    } else if (effectId == 0x108) {
         v12 = new CEnvEvRecollection;
-    } else if (a1 == 0x1d) {
+    } else if (effectId == 0x1d) {
         v12 = new CEnvEffectRuinThunderFilter;
-    } else if (a1 == 0x1e) {
+    } else if (effectId == 0x1e) {
         v12 = new CEnvEffectWaterGameFilter;
     } else {
         v12 = new CEnvEffectFilter;
     }
-    v12->func_v6();
-    v12->func_v7(&sp0);
-    v12->mUnk_04 = v1->mUnk_0a;
+    v12->Reset();
+    v12->Setup(&sp0);
+    v12->mUnk_04 = row->mDrawOrder;
     v12->func_02029290(1);
     return v12;
 }
 
-void CEnvEffectBase::func_v7(void *a1) {}
+void CEnvEffectBase::Setup(void *a1) {}
 
-void UnkStruct_020287f4::func_02027f98() {
-    Unk020270cc v5;
+void EnvEffectManage::InitPools() {
+    Unk020270cc setup;
     s32 i __attribute__((aligned(4)));
     s32 j;
     s32 k;
-    v5.mUnk_00 = 0;
-    v5.mUnk_04 = 0;
-    v5.mUnk_10 = 0;
-    v5.mUnk_14 = 0;
-    v5.mUnk_84 = 0;
-    v5.mUnk_28 = 0;
+    setup.mUnk_00 = 0;
+    setup.mUnk_04 = 0;
+    setup.mUnk_10 = 0;
+    setup.mUnk_14 = 0;
+    setup.mUnk_84 = 0;
+    setup.mUnk_28 = 0;
     for (i = 0; i < 4; i++) {
-        v5.mUnk_2c[i] = 0;
-        v5.mUnk_3c[i] = 0;
-        v5.mUnk_50[i] = 0;
-        v5.mUnk_60[i] = 0;
+        setup.mUnk_2c[i] = 0;
+        setup.mUnk_3c[i] = 0;
+        setup.mUnk_50[i] = 0;
+        setup.mUnk_60[i] = 0;
     }
-    v5.mUnk_88 = 0x7fff;
-    v5.mUnk_10 = mUnk_874->mUnk_10;
-    v5.mUnk_14 = &mUnk_87c->mUnk_10[v5.mUnk_10->mUnk_11];
-    v5.mUnk_3c[0] = &mUnk_87c->mUnk_10[v5.mUnk_10->mUnk_11];
+    setup.mUnk_88 = 0x7fff;
+    setup.mUnk_10 = mParamTable->mRecords;
+    setup.mUnk_14 = &mAnimTable->mRecords[setup.mUnk_10->mAnimIndex];
+    setup.mUnk_3c[0] = &mAnimTable->mRecords[setup.mUnk_10->mAnimIndex];
     for (j = 0; j < 0x54; j++) {
-        if (mUnk_100[j] == 0) {
-            CEnvEfParamPrim *v10 = new CEnvEfParamPrim;
-            v10->func_v6();
-            v10->func_v7(&v5);
-            mUnk_100[j] = v10;
-            mUnk_250[j] = 0;
+        if (mParamPrims[j] == 0) {
+            CEnvEfParamPrim *paramPrim = new CEnvEfParamPrim;
+            paramPrim->Reset();
+            paramPrim->Setup(&setup);
+            mParamPrims[j] = paramPrim;
+            mParamPrimIds[j] = 0;
         }
     }
-    Unk0202ef24V v4;
-    MIi_CpuClear16(0, &v4, sizeof(v4));
+    Unk0202ef24V emitterSetup;
+    MIi_CpuClear16(0, &emitterSetup, sizeof(emitterSetup));
     for (k = 0; k < 0x14; k++) {
-        if (mUnk_3f4[k] == 0) {
-            CEnvEffectEmitter *v16 = new CEnvEffectEmitter;
-            v16->func_v4(&v4);
-            mUnk_3f4[k] = v16;
-            mUnk_444[k] = 0;
+        if (mEmitters[k] == 0) {
+            CEnvEffectEmitter *emitter = new CEnvEffectEmitter;
+            emitter->func_v4(&emitterSetup);
+            mEmitters[k] = emitter;
+            mEmitterIds[k] = 0;
         }
     }
 }
 
-s32 UnkStruct_020287f4::func_02028130() {
-    s32 r = -1;
+s32 EnvEffectManage::FindFreeSlot() {
+    s32 result = -1;
 
     for (s32 i = 0; i < 0x20; i++) {
-        if (mUnk_00[i] == 0) {
-            r = i;
+        if (mEffects[i] == 0) {
+            result = i;
             break;
         }
     }
-    return r;
+    return result;
 }
 
-const struct Unk02096d40 data_02096d40[11] = {{0x106, 4, 0xc, 0x2115, 0, 0x7fff, 0x805, 0x800, 0x800},
-                                              {0x104, 4, 0xa, 0x2115, 0, 0x8d6, 0x805, 0x800, 0x800},
-                                              {0x21, 3, 0x1e, 0, 0, 0x421, 0x800, 0x1000, 0x1000},
-                                              {0x102, 1, 0x1e, 0, 0, 0, 0x810, 0x1000, 0x1000},
-                                              {0x108, 4, 0x1f, 0x201b, 0x201d, 0x7fff, 0x805, 0x1000, 0x1600},
-                                              {0x1d, 5, 0x1e, 0, 0, 0x7fff, 0x800, 0x1000, 0x1000},
-                                              {0x1e, 6, 0x10, 0x207d, 0x207d, 0x7fff, 0x800, 0x1000, 0x1000},
-                                              {0x7d, 7, 0x18, 0, 0, 0x1084, 0x760, 0x1000, 0x1000},
-                                              {0xe9, 0, 0x1e, 0x1fcc, 0, 0x7fff, 0x80d, 0x1000, 0x1000},
-                                              {0x107, 4, 7, 0x2115, 0, 0x7fff, 0x805, 0x800, 0x800},
-                                              {0x105, 4, 0xe, 0x2115, 0, 0x8d6, 0x805, 0x800, 0x800}};
+const struct FilterRow gFilterRows[11] = {{0x106, 4, 0xc, 0x2115, 0, 0x7fff, 0x805, 0x800, 0x800},
+                                          {0x104, 4, 0xa, 0x2115, 0, 0x8d6, 0x805, 0x800, 0x800},
+                                          {0x21, 3, 0x1e, 0, 0, 0x421, 0x800, 0x1000, 0x1000},
+                                          {0x102, 1, 0x1e, 0, 0, 0, 0x810, 0x1000, 0x1000},
+                                          {0x108, 4, 0x1f, 0x201b, 0x201d, 0x7fff, 0x805, 0x1000, 0x1600},
+                                          {0x1d, 5, 0x1e, 0, 0, 0x7fff, 0x800, 0x1000, 0x1000},
+                                          {0x1e, 6, 0x10, 0x207d, 0x207d, 0x7fff, 0x800, 0x1000, 0x1000},
+                                          {0x7d, 7, 0x18, 0, 0, 0x1084, 0x760, 0x1000, 0x1000},
+                                          {0xe9, 0, 0x1e, 0x1fcc, 0, 0x7fff, 0x80d, 0x1000, 0x1000},
+                                          {0x107, 4, 7, 0x2115, 0, 0x7fff, 0x805, 0x800, 0x800},
+                                          {0x105, 4, 0xe, 0x2115, 0, 0x8d6, 0x805, 0x800, 0x800}};
 
-const struct Unk02096e1c data_02096e1c[20] = {
+const struct MassEmitterRow gMassEmitterRows[20] = {
     {0x4a, 0x43, 2, 0xc, {0}, 0x37, 0x40, 0x24, 0x2c, 8, 8, -4096, 0x4000, -16384, 0x31, 0x80},
     {0x49, 0x43, 2, 0xc, {0}, 0x37, 0x40, 0x24, 0x2c, 8, 8, -4096, -16384, 0x4000, 0x30, 0x8c},
     {0x4e, 0xec, 2, 0xd, {0}, 0x28, 0x20, 0x12, 0x2c, 8, 8, -768, -16384, -10240, 0x30, 0x94},
@@ -3516,15 +3519,15 @@ const struct Unk02096e1c data_02096e1c[20] = {
     {0xa4, 0xc3, 1, 0xb, {0}, 0x2d, 0x800, 0x50, 0x70, 0x20, 0x30, -2048, 0, -1, 0x32, 0xf8},
     {0, 0, 0, 0, {0}, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
 
-static inline u16 func_0202815c_inline(u32 a0) {
+static inline u16 AddMassEmitter_inline(u32 a0) {
     gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     return (gRandContext.mValue >> 16) * a0 >> 16;
 }
 
-s32 UnkStruct_020287f4::func_0202815c(s32 a1, s32 a2, s32 a3) {
+s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
     struct Unk020374e8B b __attribute__((aligned(4)));
 
-    s32 e = func_02028130();
+    s32 e = FindFreeSlot();
     if (e < 0) {
         return -1;
     }
@@ -3536,17 +3539,17 @@ s32 UnkStruct_020287f4::func_0202815c(s32 a1, s32 a2, s32 a3) {
     }
     b.mUnk_88 = 0x30;
     b.mUnk_bc = 0;
-    b.mUnk_00 = a2;
-    b.mUnk_04 = a3;
+    b.mUnk_00 = screenX;
+    b.mUnk_04 = screenY;
     b.mUnk_60 = 0x3c;
     s32 f;
     s32 g;
-    const struct Unk02096e1c *c = func_02028700(a1, &b);
+    const struct MassEmitterRow *c = FillMassEmitterParams(effectId, &b);
     if (c != 0) {
         f = c->mUnk_02;
         g = c->mUnk_04;
     }
-    switch (a1) {
+    switch (effectId) {
         case 0x3d:
             b.mUnk_6b = 0x10;
             b.mUnk_90 = 0x800;
@@ -3593,7 +3596,7 @@ s32 UnkStruct_020287f4::func_0202815c(s32 a1, s32 a2, s32 a3) {
             b.mUnk_04 = 0xb0;
             f = 0x40;
             g = 3;
-            b.mUnk_b8 = mUnk_4e8.func_02029a60(0x2123);
+            b.mUnk_b8 = mCache.func_02029a60(0x2123);
             b.mUnk_6a = 5;
             b.mUnk_68 = 0x18;
             b.mUnk_69 = 0x1c;
@@ -3604,7 +3607,7 @@ s32 UnkStruct_020287f4::func_0202815c(s32 a1, s32 a2, s32 a3) {
             b.mUnk_04 = 0x8c;
             f = 0x40;
             g = 3;
-            b.mUnk_b8 = mUnk_4e8.func_02029a60(0x2124);
+            b.mUnk_b8 = mCache.func_02029a60(0x2124);
             b.mUnk_6a = 5;
             b.mUnk_68 = 0x14;
             b.mUnk_69 = 0x16;
@@ -3620,7 +3623,7 @@ s32 UnkStruct_020287f4::func_0202815c(s32 a1, s32 a2, s32 a3) {
             b.mUnk_90 = 0;
             b.mUnk_8c = 0x1400;
             b.mUnk_86 = 0x10;
-            b.mUnk_6b = func_0202815c_inline(0x10);
+            b.mUnk_6b = AddMassEmitter_inline(0x10);
             b.mUnk_8a = 0x30;
             b.mUnk_8b = 0x40;
             break;
@@ -3665,183 +3668,183 @@ s32 UnkStruct_020287f4::func_0202815c(s32 a1, s32 a2, s32 a3) {
             break;
     }
     for (s32 i = 0; i < g; i++) {
-        b.mUnk_1c[i] = &mUnk_874->mUnk_10[f + i];
-        b.mUnk_2c[i] = &mUnk_87c->mUnk_10[b.mUnk_1c[i]->mUnk_11];
+        b.mUnk_1c[i] = &mParamTable->mRecords[f + i];
+        b.mUnk_2c[i] = &mAnimTable->mRecords[b.mUnk_1c[i]->mAnimIndex];
     }
     for (s32 i = 0; i < g; i++) {
         b.mUnk_40[i] = 0;
         b.mUnk_50[i] = 0;
         if (b.mUnk_1c[i] != 0) {
-            s32 h = func_02026a20(b.mUnk_1c[i]);
+            s32 h = GetTextureFileId(b.mUnk_1c[i]);
             if (h != 0) {
-                b.mUnk_40[i] = mUnk_4e8.func_02029a00(h);
-                b.mUnk_50[i] = mUnk_4e8.func_02029a30(h + 1);
+                b.mUnk_40[i] = mCache.func_02029a00(h);
+                b.mUnk_50[i] = mCache.func_02029a30(h + 1);
             }
         }
     }
-    b.mUnk_64 = a1;
+    b.mUnk_64 = effectId;
     CEnvEffMassEmitter *d = new CEnvEffMassEmitter();
-    d->func_v6();
-    d->func_v7(&b);
-    d->mUnk_04 = c != 0       ? c->mUnk_1a
-                 : a1 == 0x41 ? 0x100
-                 : a1 == 0x42 ? 0x8c
-                 : a1 == 0x45 ? 0x100
-                 : a1 == 0x46 ? 0x8c
-                              : 0x800;
-    mUnk_00[e] = d;
+    d->Reset();
+    d->Setup(&b);
+    d->mUnk_04 = c != 0             ? c->mUnk_1a
+                 : effectId == 0x41 ? 0x100
+                 : effectId == 0x42 ? 0x8c
+                 : effectId == 0x45 ? 0x100
+                 : effectId == 0x46 ? 0x8c
+                                    : 0x800;
+    mEffects[e] = d;
     if (d != 0) {
-        mUnk_80[e] = a1;
+        mEffectIds[e] = effectId;
     }
     return e;
 }
 
-const struct Unk02096e1c *UnkStruct_020287f4::func_02028700(s32 a1, struct Unk020374e8B *a2) {
-    const struct Unk02096e1c *v1;
-    const struct Unk02096e1c *v2;
-    s32 v3;
+const struct MassEmitterRow *EnvEffectManage::FillMassEmitterParams(s32 effectId, struct Unk020374e8B *block) {
+    const struct MassEmitterRow *row;
+    const struct MassEmitterRow *found;
+    s32 rowId;
 
-    v1 = data_02096e1c;
-    v2 = 0;
-    for (v3 = 0x4a; v3 != 0; v3 = v1->mUnk_00) {
-        if (v3 == a1) {
-            v2 = v1;
+    row = gMassEmitterRows;
+    found = 0;
+    for (rowId = 0x4a; rowId != 0; rowId = row->mEffectId) {
+        if (rowId == effectId) {
+            found = row;
             break;
         }
-        v1++;
+        row++;
     }
-    if (!v2) {
-        return v2;
+    if (!found) {
+        return found;
     }
-    a2->mUnk_6a = v2->mUnk_06;
-    a2->mUnk_60 = v2->mUnk_08;
-    a2->mUnk_70 = v2->mUnk_0a;
-    a2->mUnk_6c = v2->mUnk_0c;
-    a2->mUnk_6e = v2->mUnk_0e;
-    a2->mUnk_68 = v2->mUnk_10;
-    a2->mUnk_69 = v2->mUnk_11;
-    a2->mUnk_74 = v2->mUnk_12;
-    a2->mUnk_78 = v2->mUnk_14;
-    a2->mUnk_7a = v2->mUnk_16;
-    a2->mUnk_88 = v2->mUnk_18;
-    return v2;
+    block->mUnk_6a = found->mUnk_06;
+    block->mUnk_60 = found->mUnk_08;
+    block->mUnk_70 = found->mUnk_0a;
+    block->mUnk_6c = found->mUnk_0c;
+    block->mUnk_6e = found->mUnk_0e;
+    block->mUnk_68 = found->mUnk_10;
+    block->mUnk_69 = found->mUnk_11;
+    block->mUnk_74 = found->mUnk_12;
+    block->mUnk_78 = found->mUnk_14;
+    block->mUnk_7a = found->mUnk_16;
+    block->mUnk_88 = found->mUnk_18;
+    return found;
 }
 
-void UnkStruct_020287f4::func_0202878c() {
-    mUnk_7f8.func_02023088();
+void EnvEffectManage::ResetSpawnParams() {
+    mSpawnParams.Init();
 }
 
-void UnkStruct_020287f4::func_020287a0(s32 a1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+void EnvEffectManage::SetSpawnScale(s32 percentX, s32 percentY) {
+    s32 fxPercentX __attribute__((aligned(4)));
+    s32 fxPercentY;
 
-    v1 = a1 << 0xc;
-    v2 = a2 << 0xc;
-    mUnk_7f8.mUnk_1c = (((s64) v1 << 0xc) / 0x64000);
-    mUnk_7f8.mUnk_20 = (((s64) v2 << 0xc) / 0x64000);
+    fxPercentX = percentX << 0xc;
+    fxPercentY = percentY << 0xc;
+    mSpawnParams.mScaleX = (((s64) fxPercentX << 0xc) / 0x64000);
+    mSpawnParams.mScaleY = (((s64) fxPercentY << 0xc) / 0x64000);
 }
 
-void UnkStruct_020287f4::func_020287f4(struct Unk020031ac a1, struct Unk020031ac a2) {
-    mUnk_7f8.mUnk_34.mUnk_00 = a1.mUnk_00;
-    mUnk_7f8.mUnk_34.mUnk_04 = a1.mUnk_04;
-    mUnk_7f8.mUnk_3c.mUnk_00 = a2.mUnk_00;
-    mUnk_7f8.mUnk_3c.mUnk_04 = a2.mUnk_04;
+void EnvEffectManage::SetSpawnPoints(struct Unk020031ac start, struct Unk020031ac end) {
+    mSpawnParams.mPosition.mUnk_00 = start.mUnk_00;
+    mSpawnParams.mPosition.mUnk_04 = start.mUnk_04;
+    mSpawnParams.mEndPosition.mUnk_00 = end.mUnk_00;
+    mSpawnParams.mEndPosition.mUnk_04 = end.mUnk_04;
 }
 
-void UnkStruct_020287f4::func_02028820(s32 a1, s32 a2) {
-    u16 v1;
+void EnvEffectManage::SpawnWithParams(s32 effectId, s32 frames) {
+    u16 travelFrames;
 
-    mUnk_7f8.mUnk_02 = a1;
-    v1 = a2;
-    mUnk_7f8.mUnk_10 = v1;
-    if (mUnk_7f8.mUnk_04 == 0xffff) {
-        mUnk_7f8.mUnk_04 = v1;
+    mSpawnParams.mEffectId = effectId;
+    travelFrames = frames;
+    mSpawnParams.mTravelFrames = travelFrames;
+    if (mSpawnParams.mDuration == 0xffff) {
+        mSpawnParams.mDuration = travelFrames;
     }
-    if (a1 == 0x26) {
-        mUnk_7f8.mUnk_2c = 0;
-        mUnk_7f8.mUnk_30 = 0x800;
+    if (effectId == 0x26) {
+        mSpawnParams.mSortsByY = FALSE;
+        mSpawnParams.mDrawOrder = 0x800;
     }
-    data_020b6468.func_020237f0(((UnkStruct_02023088 *) &mUnk_7f8));
+    gEnvEffectManage.SpawnEffect(((EnvEffectParams *) &mSpawnParams));
 }
 
-void UnkStruct_020287f4::func_02028880(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4) {
-    UnkStruct_02023088 b0;
+void EnvEffectManage::SpawnBetween(s32 effectId, struct Unk020031ac start, struct Unk020031ac end, s32 duration) {
+    EnvEffectParams params;
 
-    b0.mUnk_02 = a1;
-    b0.mUnk_34.mUnk_00 = a2.mUnk_00;
-    b0.mUnk_34.mUnk_04 = a2.mUnk_04;
-    b0.mUnk_3c.mUnk_00 = a3.mUnk_00;
-    b0.mUnk_3c.mUnk_04 = a3.mUnk_04;
-    b0.mUnk_04 = a4;
-    data_020b6468.func_020237f0(&b0);
+    params.mEffectId = effectId;
+    params.mPosition.mUnk_00 = start.mUnk_00;
+    params.mPosition.mUnk_04 = start.mUnk_04;
+    params.mEndPosition.mUnk_00 = end.mUnk_00;
+    params.mEndPosition.mUnk_04 = end.mUnk_04;
+    params.mDuration = duration;
+    gEnvEffectManage.SpawnEffect(&params);
 }
 
-void UnkStruct_020287f4::func_020288e4(u32 a1, s32 a2) {
-    mUnk_7f8.mUnk_64 = a1;
-    mUnk_7f8.mUnk_04 = a2;
+void EnvEffectManage::func_020288e4(u32 a1, s32 a2) {
+    mSpawnParams.mUnk_64 = a1;
+    mSpawnParams.mDuration = a2;
 }
 
-void UnkStruct_020287f4::func_020288f8(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a5) {
-    struct Unk02022c14B *v1 __attribute__((aligned(4)));
-    s32 v3;
+void EnvEffectManage::AddActorEmitter(CActor *actor, s32 a2, u16 angle, u16 a4, s32 speedPercent) {
+    struct ActorEmitter *record __attribute__((aligned(4)));
+    s32 i;
 
-    v1 = mUnk_498;
-    v3 = 0;
-    while (v3 < 4) {
-        if (v1->mUnk_00 == 0) {
-            v1->mUnk_0c = (((s64) (a5 << 0xc) << 0xc) / 0x64000);
-            v1->mUnk_0a = a4;
-            v1->mUnk_08 = a3;
-            v1->mUnk_04 = a2;
-            v1->mUnk_10 = a1;
-            v1->mUnk_00 = 1;
+    record = mActorEmitters;
+    i = 0;
+    while (i < 4) {
+        if (record->mIsActive == 0) {
+            record->mSpeed = (((s64) (speedPercent << 0xc) << 0xc) / 0x64000);
+            record->mUnk_0a = a4;
+            record->mAngle = angle;
+            record->mUnk_04 = a2;
+            record->mActor = actor;
+            record->mIsActive = TRUE;
         }
-        v3++;
+        i++;
     }
 }
 
-void UnkStruct_020287f4::func_02028980(CActor *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v3;
-    CActor *v4;
-    struct Unk02022c14B *v2;
+void EnvEffectManage::RemoveActorEmitter(CActor *actor) {
+    s32 i __attribute__((aligned(4)));
+    s32 isActive;
+    CActor *recordActor;
+    struct ActorEmitter *record;
 
-    v1 = 0;
-    v2 = mUnk_498;
-    while (v1 < 4) {
-        v1++;
-        v3 = v2->mUnk_00;
-        if (v3 == 1) {
-            v4 = v2->mUnk_10;
-            if (v4 == a1) {
-                v2->mUnk_10 = 0;
-                v2->mUnk_00 = 0;
+    i = 0;
+    record = mActorEmitters;
+    while (i < 4) {
+        i++;
+        isActive = record->mIsActive;
+        if (isActive == 1) {
+            recordActor = record->mActor;
+            if (recordActor == actor) {
+                record->mActor = NULL;
+                record->mIsActive = FALSE;
             }
         }
     }
 }
 
-void UnkStruct_020287f4::func_020289b8(s32 a1) {
+void EnvEffectManage::UpdateActorEmitter(s32 recordIndex) {
     s32 y;
     s32 x;
-    struct Unk02022c14B *q;
+    struct ActorEmitter *q;
     CActor *p;
     s32 m;
     s32 i;
     struct Unk020031ac v __attribute__((aligned(4)));
 
-    q = mUnk_498;
-    p = q->mUnk_10;
+    q = mActorEmitters;
+    p = q->mActor;
     v.mUnk_00 = 0;
     v.mUnk_04 = 0;
-    if (a1 > 3) {
+    if (recordIndex > 3) {
         return;
     }
     if (!p) {
         return;
     }
-    UnkStruct_02023088 f;
-    f.mUnk_02 = 0x5e;
+    EnvEffectParams f;
+    f.mEffectId = 0x5e;
     for (m = 1, i = 0; i < 4; m <<= 1, i++) {
         CellAnimPlayer *d = &p->mAnimPlayer;
         if (m & d->mNewPointMask) {
@@ -3852,168 +3855,173 @@ void UnkStruct_020287f4::func_020289b8(s32 a1) {
                 v.mUnk_00 = p->GetPosition()->mUnk_00 + (x << 4);
                 s32 h = p->mHeightMotion.mBaseHeight + p->mHeightMotion.mOffset;
                 v.mUnk_04 = p->GetPosition()->mUnk_04 - h + (y << 4);
-                f.mUnk_34.mUnk_00 = v.mUnk_00;
-                f.mUnk_34.mUnk_04 = v.mUnk_04;
-                f.mUnk_0a = q->mUnk_08;
-                f.mUnk_18 = q->mUnk_0c;
-                data_020b6468.func_020237f0((&f));
+                f.mPosition.mUnk_00 = v.mUnk_00;
+                f.mPosition.mUnk_04 = v.mUnk_04;
+                f.mAngle = q->mAngle;
+                f.mSpeed = q->mSpeed;
+                gEnvEffectManage.SpawnEffect((&f));
             }
         }
     }
     if (p->mAnimPlayer.func_ov003_020efebc_inline() == 1) {
-        func_02028980(q->mUnk_10);
+        RemoveActorEmitter(q->mActor);
     }
 }
 
-void UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
-    u32 v2;
-    CEnvEffectBase *v5;
+void EnvEffectManage::SetLensFlareKind(s32 kind, s32 value) {
+    u32 slot;
+    CEnvEffectBase *effect;
 
-    s32 v1 __attribute__((aligned(4))) = 0;
-    while (v1 < 2) {
-        v2 = func_020267c4(0xeb, v1, 0);
-        if (v2 != -1) {
-            v5 = mUnk_00[v2];
-            v5->func_v25((u16) a1, (u16) a2);
+    s32 i __attribute__((aligned(4))) = 0;
+    while (i < 2) {
+        slot = FindEffectSlot(0xeb, i, 0);
+        if (slot != -1) {
+            effect = mEffects[slot];
+            effect->SetLensFlareKind((u16) kind, (u16) value);
         }
-        v1++;
+        i++;
     }
-    mUnk_7f4 = a1;
+    mUnk_7f4 = kind;
 }
 
-s32 CEnvEffectBase::func_v25(s32 a1, s32 a2) {}
+s32 CEnvEffectBase::SetLensFlareKind(s32 a1, s32 a2) {}
 
-void UnkStruct_020287f4::func_02028b70(s32 a1, s32 a2, s32 a3, CSkyActor *a4, s32 a5) {
-    s32 v2;
-    s32 v1;
+void EnvEffectManage::AddEffectAt(s32 effectId, s32 screenX, s32 screenY, CSkyActor *actor, s32 instanceIndex) {
+    s32 fxY;
+    s32 fxX;
 
-    if (a1 == 0x3b || a1 == 0x3e || a1 == 0x3c || a1 == 0x81 || a1 == 0x82 || a1 == 0x84 || a1 == 0x41 || a1 == 0x42 ||
-        a1 == 0x45 || a1 == 0x46 || a1 == 0x49 || a1 == 0x4a || a1 == 0x4b || a1 == 0x4c || a1 == 0x4d || a1 == 0x4e ||
-        a1 == 0x4f || a1 == 0x50 || a1 == 0x51 || a1 == 0x55 || a1 == 0x56 || a1 == 0x3d) {
-        func_0202815c(a1, a2, a3);
+    if (effectId == 0x3b || effectId == 0x3e || effectId == 0x3c || effectId == 0x81 || effectId == 0x82 ||
+        effectId == 0x84 || effectId == 0x41 || effectId == 0x42 || effectId == 0x45 || effectId == 0x46 ||
+        effectId == 0x49 || effectId == 0x4a || effectId == 0x4b || effectId == 0x4c || effectId == 0x4d ||
+        effectId == 0x4e || effectId == 0x4f || effectId == 0x50 || effectId == 0x51 || effectId == 0x55 ||
+        effectId == 0x56 || effectId == 0x3d) {
+        AddMassEmitter(effectId, screenX, screenY);
         return;
     }
-    if (a1 == 0x26 || a1 == 0x83 || a1 == 0x87 || a1 == 0x86 || a1 == 0xf8 || a1 == 0xf9 || a1 == 0xfb || a1 == 0xfc ||
-        a1 == 0x17 || a1 == 0x88 || a1 == 0xa0 || a1 == 0x8a || a1 == 0x8b || a1 == 0x9c || a1 == 0x95 || a1 == 0x92 ||
-        a1 == 0x93 || a1 == 0x94 || a1 == 0x52 || a1 == 0x9e || a1 == 0x9f || a1 == 0x5b || a1 == 0x5c || a1 == 0x5d ||
-        a1 == 0x53 || a1 == 0x54 || a1 == 0x8f || a1 == 0x9b || a1 == 0xe || a1 == 0x96 || a1 == 0x97 || a1 == 0x98 ||
-        a1 == 0x99 || a1 == 0x7f || a1 == 0x80 || a1 == 0x85 || a1 == 0x7e) {
-        UnkStruct_02023088 b0;
+    if (effectId == 0x26 || effectId == 0x83 || effectId == 0x87 || effectId == 0x86 || effectId == 0xf8 ||
+        effectId == 0xf9 || effectId == 0xfb || effectId == 0xfc || effectId == 0x17 || effectId == 0x88 ||
+        effectId == 0xa0 || effectId == 0x8a || effectId == 0x8b || effectId == 0x9c || effectId == 0x95 ||
+        effectId == 0x92 || effectId == 0x93 || effectId == 0x94 || effectId == 0x52 || effectId == 0x9e ||
+        effectId == 0x9f || effectId == 0x5b || effectId == 0x5c || effectId == 0x5d || effectId == 0x53 ||
+        effectId == 0x54 || effectId == 0x8f || effectId == 0x9b || effectId == 0xe || effectId == 0x96 ||
+        effectId == 0x97 || effectId == 0x98 || effectId == 0x99 || effectId == 0x7f || effectId == 0x80 ||
+        effectId == 0x85 || effectId == 0x7e) {
+        EnvEffectParams params;
 
-        v1 = a2 << 0xc;
-        v2 = a3 << 0xc;
-        if (a5 != -1) {
-            b0.mUnk_6c = a5;
+        fxX = screenX << 0xc;
+        fxY = screenY << 0xc;
+        if (instanceIndex != -1) {
+            params.mInstanceIndex = instanceIndex;
         }
-        b0.mUnk_02 = a1;
-        b0.mUnk_34.mUnk_00 = v1;
-        b0.mUnk_34.mUnk_04 = v2;
-        b0.mUnk_78 = a4;
-        func_020237f0((&b0));
+        params.mEffectId = effectId;
+        params.mPosition.mUnk_00 = fxX;
+        params.mPosition.mUnk_04 = fxY;
+        params.mActor = actor;
+        SpawnEffect((&params));
         return;
     }
-    func_02023648(a1);
+    AddEffect(effectId);
 }
 
-void UnkStruct_020287f4::func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4) {
-    func_02028b70(a1, a2, a3, 0, a4);
+void EnvEffectManage::AddEffectAtWrapper(s32 effectId, s32 screenX, s32 screenY, s32 instanceIndex) {
+    AddEffectAt(effectId, screenX, screenY, 0, instanceIndex);
 }
 
-void UnkStruct_020287f4::func_02028d10(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 v1;
-    CEnvEffectEmitterBase *v2;
-    CEnvEffectEmitterBase *v3;
-    CEnvEffectEmitterBase *v4;
-    s32 v5;
-    CEnvEffectBase *v6;
-    CEnvEffectBase *v7;
-    s32 v8;
-    CEnvEffectBase *v9;
+void EnvEffectManage::SetEffectColor(u32 effectId, s32 instanceIndex, s32 red, s32 blue, s32 green) {
+    s32 i;
+    CEnvEffectEmitterBase *candidateEmitter;
+    CEnvEffectEmitterBase *indexEmitter;
+    CEnvEffectEmitterBase *emitter;
+    s32 j;
+    CEnvEffectBase *candidatePrim;
+    CEnvEffectBase *paramPrim;
+    s32 slot;
+    CEnvEffectBase *effect;
 
-    for (v1 = 0; v1 < 0x14; v1++) {
-        v2 = mUnk_3f4[v1];
-        if (v2 && a1 == v2->func_v2()) {
-            v3 = mUnk_3f4[v1];
-            if (a2 == v3->func_v3()) {
-                v4 = mUnk_3f4[v1];
-                v4->func_v18(a3, a5, a4);
+    for (i = 0; i < 0x14; i++) {
+        candidateEmitter = mEmitters[i];
+        if (candidateEmitter && effectId == candidateEmitter->func_v2()) {
+            indexEmitter = mEmitters[i];
+            if (instanceIndex == indexEmitter->func_v3()) {
+                emitter = mEmitters[i];
+                emitter->func_v18(red, green, blue);
             }
         }
     }
-    for (v5 = 0; v5 < 0x54; v5++) {
-        v6 = mUnk_100[v5];
-        if (v6 && a1 == v6->func_v4()) {
-            v7 = mUnk_100[v5];
-            if (a2 == v7->mUnk_78) {
-                v7->func_v26(a3, a5, a4);
+    for (j = 0; j < 0x54; j++) {
+        candidatePrim = mParamPrims[j];
+        if (candidatePrim && effectId == candidatePrim->GetEffectId()) {
+            paramPrim = mParamPrims[j];
+            if (instanceIndex == paramPrim->mInstanceIndex) {
+                paramPrim->SetColor(red, green, blue);
             }
         }
     }
-    v8 = func_020267c4(a1, a2, 0);
-    if (v8 == -1) {
+    slot = FindEffectSlot(effectId, instanceIndex, 0);
+    if (slot == -1) {
         return;
     }
-    v9 = mUnk_00[v8];
-    v9->func_v26(a3, a5, a4);
+    effect = mEffects[slot];
+    effect->SetColor(red, green, blue);
 }
 
-s32 UnkStruct_020287f4::func_02028e3c(s32 a1) {
+s32 EnvEffectManage::LoadEffectTextureAsync(s32 effectId) {
     s32 r __attribute__((aligned(4)));
     const struct Unk0209745cA *e;
     s32 i;
 
     r = -1;
-    e = data_0209745c;
+    e = gEffectTextureRows;
     for (i = 0; i < 0x81; e++, i++) {
-        if (e->mUnk_00 == a1) {
+        if (e->mUnk_00 == effectId) {
             Unk020268d4 f;
-            f.mUnk_10 = &mUnk_874->mUnk_10[e->mUnk_04];
-            f.mUnk_14 = &mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
-            r = func_020268d4(&f, 1, 1);
+            f.mUnk_10 = &mParamTable->mRecords[e->mUnk_04];
+            f.mUnk_14 = &mAnimTable->mRecords[f.mUnk_10->mAnimIndex];
+            r = SetupEffectFiles(&f, 1, 1);
             break;
         }
     }
     return r;
 }
 
-s32 UnkStruct_020287f4::func_02028f20(s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
-    const struct Unk0209745cA *v3;
-    s32 v4;
+BOOL EnvEffectManage::IsEffectTextureLoaded(s32 effectId) {
+    s32 isLoaded __attribute__((aligned(4)));
+    const struct Unk0209745cA *row;
+    s32 fileId;
 
-    v1 = 0;
-    s32 v2 = 0;
-    v3 = data_0209745c;
-    while (v2 < 0x81) {
-        if (v3->mUnk_00 == a1) {
-            v4 = func_02026a20(&mUnk_874->mUnk_10[v3->mUnk_04]);
-            if (mUnk_4e8.func_02029a00(v4) != 0 && mUnk_4e8.func_02029a30(v4 + 1) != 0) {
-                v1 = 1;
+    isLoaded = 0;
+    s32 i = 0;
+    row = gEffectTextureRows;
+    while (i < 0x81) {
+        if (row->mUnk_00 == effectId) {
+            fileId = GetTextureFileId(&mParamTable->mRecords[row->mUnk_04]);
+            if (mCache.func_02029a00(fileId) != 0 && mCache.func_02029a30(fileId + 1) != 0) {
+                isLoaded = 1;
                 break;
             }
             break;
         }
-        v3++;
-        v2++;
+        row++;
+        i++;
     }
-    return v1;
+    return isLoaded;
 }
 
-void UnkStruct_020287f4::func_02028fb4(s32 a1) {
-    const struct Unk0209745cA *v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v4;
+void EnvEffectManage::FreeEffectTexture(s32 effectId) {
+    const struct Unk0209745cA *row __attribute__((aligned(4)));
+    s32 i;
+    s32 fileId;
 
-    v1 = data_0209745c;
-    v2 = 0;
-    while (v2 < 0x81) {
-        if (v1->mUnk_00 == a1) {
-            v4 = func_02026a20(&mUnk_874->mUnk_10[v1->mUnk_04]);
-            mUnk_4e8.func_0202a130(v4);
-            mUnk_4e8.func_0202a160(v4 + 1);
+    row = gEffectTextureRows;
+    i = 0;
+    while (i < 0x81) {
+        if (row->mUnk_00 == effectId) {
+            fileId = GetTextureFileId(&mParamTable->mRecords[row->mUnk_04]);
+            mCache.func_0202a130(fileId);
+            mCache.func_0202a160(fileId + 1);
         }
-        v1++;
-        v2++;
+        row++;
+        i++;
     }
 }
 

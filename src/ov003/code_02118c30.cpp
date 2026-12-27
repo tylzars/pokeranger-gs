@@ -41,7 +41,7 @@ void CStaffrollContext::func_v5() {
     mUnk_e08.Release();
     mUnk_d24.func_ov003_0210bc7c();
     mUnk_1fd0.func_ov003_02105708();
-    data_020b6468.func_02023108();
+    gEnvEffectManage.ReleaseAll();
     mUnk_23d0.func_ov003_021193dc();
     for (v4 = 0; v4 < mUnk_2274; v4++) {
         gMessageFiles.Unload(mUnk_2254[v4]);
@@ -64,7 +64,7 @@ void CStaffrollContext::func_v1(s32 a1) {
         if (mUnk_222c & 0x40) {
             mUnk_e54->func_v6(a1);
         }
-        data_020b6468.func_020232c8(a1);
+        gEnvEffectManage.Update(a1);
         mUnk_d24.func_ov003_0210bc98(a1);
         mUnk_23d0.func_ov003_021193f4(a1);
         data_ov003_02122cd8->func_ov003_02100394(a1);
@@ -80,7 +80,7 @@ void CStaffrollContext::func_v1(s32 a1) {
 }
 
 void CStaffrollContext::func_v2() {
-    data_020b6468.func_0202359c();
+    gEnvEffectManage.AddDrawables();
     func_v7();
 }
 
@@ -112,7 +112,7 @@ void CStaffrollContext::InitBase(CScene *a1) {
     CActorDataManage *v3;
     u32 v4;
 
-    data_020b6468.func_02022f5c();
+    gEnvEffectManage.func_02022f5c();
     mUnk_d24.func_ov003_0210bb3c();
     v3 = &mUnk_e08;
     mUnk_e54->func_ov003_0210ec64(v3);
@@ -153,8 +153,8 @@ void CStaffrollContext::InitBase(CScene *a1) {
         v4 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         GXS_SetVisiblePlane(v4 | 1);
     }
-    data_020b6468.func_02023648(7);
-    data_020b6468.func_02023648(0xb);
+    gEnvEffectManage.AddEffect(7);
+    gEnvEffectManage.AddEffect(0xb);
     v3->FindOrLoadData(0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
     gBinaryFileLoadManage->SetAsync(1, "StaffrollContext.cpp", 0x106, __FUNCTION__);
     for (v1 = 0; v1 <= 0xa; v1++) {

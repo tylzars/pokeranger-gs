@@ -70,7 +70,7 @@ void CDemoContext::func_ov028_020d2410() {
             v3++;
         } while (v3 < mUnk_658);
     }
-    func_020227d8()->func_02022b84();
+    GetBackupScript()->DeleteBackupManager();
     reg_G2_BLDCNT = 0;
 }
 
@@ -228,21 +228,21 @@ s32 func_ov028_020d28c0(CDemoContext *a0, s32 a1) {
 }
 
 void CDemoContext::func_ov028_020d2924(s32 a1, s32 a2, s32 a3) {
-    Unk020b6208 *v1;
+    BackupScript *v1;
     s32 v2;
 
     mUnk_1c8 = mUnk_1c8 | 8;
-    v1 = func_020227d8();
+    v1 = GetBackupScript();
     if (a3 == 0) {
-        v1->func_02022bb8();
+        v1->DisableAsync();
     }
     mUnk_66c = a2;
     if (a2 == 1) {
-        v1->func_02022a6c(a1);
+        v1->StartErase(a1);
     } else {
         data_020bd32c.func_0205bd10();
         gSoundManager.ResetSavedStates();
-        v1->func_02022a04(a1);
+        v1->StartFullLoad(a1);
     }
     if (a3 != 0) {
         return;
@@ -251,7 +251,7 @@ void CDemoContext::func_ov028_020d2924(s32 a1, s32 a2, s32 a3) {
         func_ov028_020d29d4();
         v2 = (mUnk_1c8 & 8) != 0;
     } while (v2 == 1);
-    v1->func_02022bc4();
+    v1->EnableAsync();
 }
 
 static inline s32 Unk020d29d4_Pending(CDemoContext *a0) {
@@ -259,18 +259,18 @@ static inline s32 Unk020d29d4_Pending(CDemoContext *a0) {
 }
 
 void CDemoContext::func_ov028_020d29d4() {
-    Unk020b6208 *v2;
+    BackupScript *v2;
     s32 v3;
 
     if (!Unk020d29d4_Pending(this)) {
         return;
     }
-    v2 = func_020227d8();
-    v3 = v2->func_02022b3c();
+    v2 = GetBackupScript();
+    v3 = v2->UpdateBackup();
     if (v3 == 0) {
         return;
     }
-    v2->func_02022b84();
+    v2->DeleteBackupManager();
     mUnk_1c8 = mUnk_1c8 & ~8;
     mUnk_670 = 0;
     if ((v3 & 0x80) != 0) {

@@ -31,5 +31,5 @@ void UnkStruct_020bd37c::func_0205f228(s32 a1) {
 }
 
 Unk0205f25c *UnkStruct_020bd37c::func_0205f25c(s32 a1) {
-    return (Unk0205f25c *) mUnk_00.func_02022754(a1);
+    return (Unk0205f25c *) mUnk_00.GetRow(a1);
 }

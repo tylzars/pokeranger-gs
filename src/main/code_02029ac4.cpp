@@ -43,11 +43,11 @@ extern const u16 data_0209bca8[4];
 const u16 data_0209bca8[4] = {1, 4, 8, 0xc};
 const s32 data_0209bcb0[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
 
-s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
+s32 EnvEffectCache::func_02029ac4(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00B *v4;
-    struct Unk02029a00B *v5;
+    struct EnvTextureSlot *v4;
+    struct EnvTextureSlot *v5;
     CTexture *v6;
 
     v1 = 1;
@@ -55,15 +55,15 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
         if ((v2 = func_0202a34c(0, -1)) != -1) {
             gBinaryFileLoadManage->Load(this, a1, 0, 0);
             DC_FlushAll();
-            v4 = mUnk_38;
-            v4[v2].mUnk_00 = a1;
+            v4 = mTextureSlots;
+            v4[v2].mFileId = a1;
             v5 = &v4[v2];
             v6 = ::new CTexture;
-            v5->mUnk_04 = v6;
-            SetTextureCharData(v6, mUnk_00.mCharData, 0);
-            v5->mUnk_04->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
-            mUnk_00.Unload();
-            if (mUnk_38[v2].mUnk_04->mVramKey == 0) {
+            v5->mTexture = v6;
+            SetTextureCharData(v6, mCharFile.mCharData, 0);
+            v5->mTexture->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
+            mCharFile.Unload();
+            if (mTextureSlots[v2].mTexture->mVramKey == 0) {
                 func_0202a1d0(v2);
                 v1 = 0;
             }
@@ -74,31 +74,31 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
     return v1;
 }
 
-s32 UnkStruct_02029a00::func_02029c04(s32 a1) {
+s32 EnvEffectCache::func_02029c04(s32 a1) {
     s32 v1;
     u32 v2;
-    struct Unk02029a00B *v4;
-    struct Unk02029a00B *v5;
+    struct EnvTextureSlot *v4;
+    struct EnvTextureSlot *v5;
     CTexture *v6;
 
     v1 = -1;
     if (func_0202a34c(0, a1) == -1 && (v2 = func_0202a34c(0, -1)) != v1) {
-        v4 = mUnk_38;
+        v4 = mTextureSlots;
         v5 = &v4[v2];
         gBinaryFileLoadManage->Load(this, a1, 0, 0);
         DC_FlushAll();
-        v4[v2].mUnk_00 = a1;
+        v4[v2].mFileId = a1;
         v6 = ::new CTexture;
-        v5->mUnk_04 = v6;
-        SetTextureCharData(v6, mUnk_00.mCharData, 0);
-        v6 = v5->mUnk_04;
+        v5->mTexture = v6;
+        SetTextureCharData(v6, mCharFile.mCharData, 0);
+        v6 = v5->mTexture;
         v6->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
         v1 = v2;
     }
     return v1;
 }
 
-s32 UnkStruct_02029a00::func_02029d1c(s32 a1) {
+s32 EnvEffectCache::func_02029d1c(s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -106,8 +106,8 @@ s32 UnkStruct_02029a00::func_02029d1c(s32 a1) {
     v2 = func_0202a34c(v1, a1);
     if (v2 != -1) {
         if (GetVramTransferTotalSize() == 0) {
-            mUnk_00.Unload();
-            if (mUnk_38[v2].mUnk_04->mVramKey == 0) {
+            mCharFile.Unload();
+            if (mTextureSlots[v2].mTexture->mVramKey == 0) {
                 func_0202a1d0(v2);
             }
             v1 = 1;
@@ -118,12 +118,12 @@ s32 UnkStruct_02029a00::func_02029d1c(s32 a1) {
     return v1;
 }
 
-s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
+s32 EnvEffectCache::func_02029d8c(s32 a1) {
     s32 v1;
     s32 v2;
     CBinaryFileLoadManage *v3 __attribute__((aligned(4)));
-    struct Unk02029a00C *v4;
-    struct Unk02029a00C *v5;
+    struct EnvPaletteSlot *v4;
+    struct EnvPaletteSlot *v5;
     struct TexturePalette *v6;
 
     v1 = 1;
@@ -131,17 +131,17 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
         v2 = func_0202a34c(v1, -1);
         if (v2 != -1) {
             v3 = gBinaryFileLoadManage;
-            v3->Load(&mUnk_1c, a1, 0, 0);
+            v3->Load(&mPaletteFile, a1, 0, 0);
             DC_FlushAll();
-            v4 = mUnk_100;
-            v4[v2].mUnk_00 = a1;
+            v4 = mPaletteSlots;
+            v4[v2].mFileId = a1;
             v5 = &v4[v2];
             v6 = new TexturePalette;
-            v5->mUnk_04 = v6;
-            SetPaletteData(v6, mUnk_1c.mPaletteData);
-            LoadPaletteVram(v5->mUnk_04, &gPalettePool.mVramManagerWork, 0, 0, 0);
-            mUnk_1c.Unload();
-            if (mUnk_100[v2].mUnk_04->mVramKey == 0) {
+            v5->mTexturePalette = v6;
+            SetPaletteData(v6, mPaletteFile.mPaletteData);
+            LoadPaletteVram(v5->mTexturePalette, &gPalettePool.mVramManagerWork, 0, 0, 0);
+            mPaletteFile.Unload();
+            if (mPaletteSlots[v2].mTexturePalette->mVramKey == 0) {
                 func_0202a23c(v2);
                 v1 = 0;
             }
@@ -152,32 +152,32 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
     return v1;
 }
 
-s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
+s32 EnvEffectCache::func_02029e9c(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00C *v3;
+    struct EnvPaletteSlot *v3;
     CBinaryFileLoadManage *v4 __attribute__((aligned(4)));
-    struct Unk02029a00C *v5;
+    struct EnvPaletteSlot *v5;
     struct TexturePalette *v6;
 
     v1 = -1;
     if (func_0202a34c(1, a1) == -1 && (v2 = func_0202a34c(1, -1)) != -1) {
-        v3 = mUnk_100;
+        v3 = mPaletteSlots;
         v4 = gBinaryFileLoadManage;
         v5 = &v3[v2];
-        v4->Load(&mUnk_1c, a1, 0, 0);
+        v4->Load(&mPaletteFile, a1, 0, 0);
         DC_FlushAll();
-        v3[v2].mUnk_00 = a1;
+        v3[v2].mFileId = a1;
         v6 = new TexturePalette;
-        v5->mUnk_04 = v6;
-        SetPaletteData(v6, mUnk_1c.mPaletteData);
-        LoadPaletteVram(v5->mUnk_04, &gPalettePool.mVramManagerWork, 1, 0, 0);
+        v5->mTexturePalette = v6;
+        SetPaletteData(v6, mPaletteFile.mPaletteData);
+        LoadPaletteVram(v5->mTexturePalette, &gPalettePool.mVramManagerWork, 1, 0, 0);
         v1 = v2;
     }
     return v1;
 }
 
-s32 UnkStruct_02029a00::func_02029f84(s32 a1) {
+s32 EnvEffectCache::func_02029f84(s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -185,8 +185,8 @@ s32 UnkStruct_02029a00::func_02029f84(s32 a1) {
     v2 = func_0202a34c(1, a1);
     if (v2 != -1) {
         if (GetVramTransferTotalSize() == 0) {
-            mUnk_1c.Unload();
-            if (mUnk_100[v2].mUnk_04->mVramKey == 0) {
+            mPaletteFile.Unload();
+            if (mPaletteSlots[v2].mTexturePalette->mVramKey == 0) {
                 func_0202a23c(v2);
             }
             v1 = 1;
@@ -197,21 +197,21 @@ s32 UnkStruct_02029a00::func_02029f84(s32 a1) {
     return v1;
 }
 
-s32 UnkStruct_02029a00::func_02029ff4(s32 a1) {
+s32 EnvEffectCache::func_02029ff4(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00D *v3;
-    struct Unk02029a00D *v4;
+    struct EnvFileSlot *v3;
+    struct EnvFileSlot *v4;
 
     v1 = 1;
     if (func_0202a34c(2, a1) == -1) {
         v2 = func_0202a34c(2, -1);
         if (v2 != -1) {
-            v3 = mUnk_1c0;
-            v3[v2].mUnk_00 = a1;
+            v3 = mFileSlots;
+            v3[v2].mFileId = a1;
             v4 = &v3[v2];
-            v4->mUnk_04 = new CBinaryFile;
-            gBinaryFileLoadManage->Load(v4->mUnk_04, a1, 0, 0);
+            v4->mFile = new CBinaryFile;
+            gBinaryFileLoadManage->Load(v4->mFile, a1, 0, 0);
             DC_FlushAll();
         } else {
             v1 = 0;
@@ -220,19 +220,19 @@ s32 UnkStruct_02029a00::func_02029ff4(s32 a1) {
     return v1;
 }
 
-s32 UnkStruct_02029a00::func_0202a09c(s32 a1) {
+s32 EnvEffectCache::func_0202a09c(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00F *v3;
+    struct EnvActorDataSlot *v3;
 
     v1 = 1;
     if (func_0202a34c(3, a1) == -1) {
         v2 = func_0202a34c(3, -1);
         if (v2 != -1) {
-            v3 = mUnk_240;
-            v3[v2].mUnk_00 = a1;
+            v3 = mActorDataSlots;
+            v3[v2].mFileId = a1;
             v3 += v2;
-            v3->mUnk_04 = mUnk_260.FindOrLoadData(a1, 3, 5, 0, 0, 0, 0, 0, 0);
+            v3->mActorData = mActorDataManage.FindOrLoadData(a1, 3, 5, 0, 0, 0, 0, 0, 0);
         } else {
             v1 = 0;
         }
@@ -240,7 +240,7 @@ s32 UnkStruct_02029a00::func_0202a09c(s32 a1) {
     return v1;
 }
 
-void UnkStruct_02029a00::func_0202a130(s32 a1) {
+void EnvEffectCache::func_0202a130(s32 a1) {
     s32 v1;
 
     v1 = func_0202a34c(0, a1);
@@ -250,7 +250,7 @@ void UnkStruct_02029a00::func_0202a130(s32 a1) {
     func_0202a1d0(v1);
 }
 
-void UnkStruct_02029a00::func_0202a160(s32 a1) {
+void EnvEffectCache::func_0202a160(s32 a1) {
     s32 v1;
 
     v1 = func_0202a34c(1, a1);
@@ -260,7 +260,7 @@ void UnkStruct_02029a00::func_0202a160(s32 a1) {
     func_0202a23c(v1);
 }
 
-void UnkStruct_02029a00::func_0202a190(s32 a1) {
+void EnvEffectCache::func_0202a190(s32 a1) {
     s32 v1;
 
     v1 = func_0202a34c(2, a1);
@@ -270,124 +270,124 @@ void UnkStruct_02029a00::func_0202a190(s32 a1) {
     func_0202a290(v1);
 }
 
-void UnkStruct_02029a00::func_0202a1c0(struct ActorData *a1) {
-    mUnk_260.DeleteData(a1);
+void EnvEffectCache::func_0202a1c0(struct ActorData *a1) {
+    mActorDataManage.DeleteData(a1);
 }
 
-void UnkStruct_02029a00::func_0202a1d0(s32 a1) {
-    struct Unk02029a00B *v1;
-    struct Unk02029a00B *v2;
+void EnvEffectCache::func_0202a1d0(s32 a1) {
+    struct EnvTextureSlot *v1;
+    struct EnvTextureSlot *v2;
     u32 v3;
 
-    v1 = mUnk_38;
+    v1 = mTextureSlots;
     v2 = &v1[a1];
-    if (v1[a1].mUnk_00 == -1) {
+    if (v1[a1].mFileId == -1) {
         return;
     }
-    v3 = v2->mUnk_04->mVramKey;
+    v3 = v2->mTexture->mVramKey;
     if (v3 != 0) {
         NNS_GfdDefaultFuncFreeTexVram(v3);
     }
-    v2->mUnk_00 = -1;
-    if (v2->mUnk_04 == 0) {
+    v2->mFileId = -1;
+    if (v2->mTexture == 0) {
         return;
     }
-    delete v2->mUnk_04;
-    v2->mUnk_04 = 0;
+    delete v2->mTexture;
+    v2->mTexture = 0;
 }
 
-void UnkStruct_02029a00::func_0202a23c(s32 a1) {
-    struct Unk02029a00C *v1;
-    struct Unk02029a00C *v2;
+void EnvEffectCache::func_0202a23c(s32 a1) {
+    struct EnvPaletteSlot *v1;
+    struct EnvPaletteSlot *v2;
     s32 v3;
 
-    v1 = mUnk_100;
+    v1 = mPaletteSlots;
     v2 = &v1[a1];
-    if (v1[a1].mUnk_00 == -1) {
+    if (v1[a1].mFileId == -1) {
         return;
     }
-    v3 = v2->mUnk_04->mVramKey;
+    v3 = v2->mTexturePalette->mVramKey;
     if (v3 != 0) {
         NNS_GfdFreeLnkPlttVram(v3);
     }
-    v2->mUnk_00 = -1;
-    if (v2->mUnk_04 == 0) {
+    v2->mFileId = -1;
+    if (v2->mTexturePalette == 0) {
         return;
     }
-    delete v2->mUnk_04;
-    v2->mUnk_04 = 0;
+    delete v2->mTexturePalette;
+    v2->mTexturePalette = 0;
 }
 
-void UnkStruct_02029a00::func_0202a290(s32 a1) {
-    struct Unk02029a00D *v1;
-    struct Unk02029a00D *v2;
+void EnvEffectCache::func_0202a290(s32 a1) {
+    struct EnvFileSlot *v1;
+    struct EnvFileSlot *v2;
 
-    v1 = mUnk_1c0;
+    v1 = mFileSlots;
     v2 = &v1[a1];
-    if (v1[a1].mUnk_00 == -1) {
+    if (v1[a1].mFileId == -1) {
         return;
     }
-    v2->mUnk_00 = -1;
-    v2->mUnk_04->Unload();
-    if (v2->mUnk_04 == 0) {
+    v2->mFileId = -1;
+    v2->mFile->Unload();
+    if (v2->mFile == 0) {
         return;
     }
-    delete v2->mUnk_04;
-    v2->mUnk_04 = 0;
+    delete v2->mFile;
+    v2->mFile = 0;
 }
 
-void UnkStruct_02029a00::func_0202a2e0(s32 a1) {
-    struct Unk02029a00F *v1;
-    struct Unk02029a00F *v2;
+void EnvEffectCache::func_0202a2e0(s32 a1) {
+    struct EnvActorDataSlot *v1;
+    struct EnvActorDataSlot *v2;
 
-    v1 = mUnk_240;
+    v1 = mActorDataSlots;
     v2 = &v1[a1];
-    if (v1[a1].mUnk_00 == -1) {
+    if (v1[a1].mFileId == -1) {
         return;
     }
-    v2->mUnk_00 = -1;
-    func_0202a1c0(v2->mUnk_04);
+    v2->mFileId = -1;
+    func_0202a1c0(v2->mActorData);
 }
 
-CActor *UnkStruct_02029a00::func_0202a30c() {
+CActor *EnvEffectCache::func_0202a30c() {
     u32 v1;
     CActor *v2;
 
-    v1 = mUnk_2ac;
-    if (v1 < mUnk_2ae) {
-        v2 = mUnk_2b0[v1];
-        mUnk_2ac = v1 + 1;
+    v1 = mUsedActorCount;
+    if (v1 < mActorCount) {
+        v2 = mPreparedActors[v1];
+        mUsedActorCount = v1 + 1;
         return v2;
     }
-    return mUnk_298.AddActor(0, 1);
+    return mActorManage.AddActor(0, 1);
 }
 
-s32 UnkStruct_02029a00::func_0202a34c(s32 a1, s32 a2) {
+s32 EnvEffectCache::func_0202a34c(s32 a1, s32 a2) {
     s32 v3;
     s32 v2;
-    struct Unk02029a00E *v1;
+    struct EnvCacheSlot *v1;
 
     switch (a1) {
         case 0:
-            v1 = (struct Unk02029a00E *) mUnk_38;
+            v1 = (struct EnvCacheSlot *) mTextureSlots;
             v2 = 0x18;
             break;
         case 1:
-            v1 = (struct Unk02029a00E *) mUnk_100;
+            v1 = (struct EnvCacheSlot *) mPaletteSlots;
             v2 = 0x18;
             break;
         case 2:
-            v1 = (struct Unk02029a00E *) mUnk_1c0;
+            v1 = (struct EnvCacheSlot *) mFileSlots;
             v2 = 0x10;
             break;
         case 3:
-            v1 = (struct Unk02029a00E *) mUnk_240;
+            v1 = (struct EnvCacheSlot *) mActorDataSlots;
             v2 = 4;
             break;
     }
     v3 = 0;
     for (; v3 < v2;) {
-        if (v1->mUnk_00 == a2) {
+        if (v1->mFileId == a2) {
             break;
         }
         v3++;
@@ -403,25 +403,25 @@ CEnvEffectFlyBoost::CEnvEffectFlyBoost() {}
 
 void CEnvEffectFlyBoost::func_v27(s32 a1) {
     mUnk_e8 = a1;
-    func_v6();
+    Reset();
 }
 
 extern const u16 data_0209bca8[];
 
-void CEnvEffectFlyBoost::func_v6() {
+void CEnvEffectFlyBoost::Reset() {
     s32 v1 __attribute__((aligned(4)));
     struct Unk0202a830 *v6;
     s32 v5;
     s32 v4;
     struct Unk0202a830 *v7;
 
-    CEnvEffectBase::func_v6();
-    mUnk_78 = 0;
+    CEnvEffectBase::Reset();
+    mInstanceIndex = 0;
     mUnk_f4 = 0x100;
     mUnk_f8 = 0xc0;
     mUnk_fe = 0x46;
     mUnk_ec = 0x30;
-    mUnk_58 = mUnk_ec;
+    mDepthCount = mUnk_ec;
     mUnk_104 = (struct Unk0202a830 *) AllocMemory(mUnk_ec << 4, 4);
     mUnk_108 = (struct Unk0202a830W *) AllocMemory(mUnk_ec * 0x12, 4);
     mUnk_100 = 0xffff / mUnk_ec;
@@ -444,23 +444,23 @@ void CEnvEffectFlyBoost::func_v6() {
         v5++;
         v4++;
     }
-    mUnk_a8.mUnk_00 = 0;
-    mUnk_a8.mUnk_04 = 0;
-    mUnk_a8.mUnk_14 = 0x10;
-    mUnk_a8.mUnk_08 = 3;
-    mUnk_a8.mUnk_0c = 0;
-    mUnk_a8.mUnk_10 = 0;
-    mUnk_a8.mUnk_18 = 0x1f;
-    mUnk_a8.mUnk_1c = 0;
-    mUnk_a8.mUnk_20 = 0x7fff;
-    func_02029298(&mUnk_a8);
+    mMaterial.mTexture = 0;
+    mMaterial.mTexturePalette = 0;
+    mMaterial.mPolygonId = 0x10;
+    mMaterial.mRepeatMode = 3;
+    mMaterial.mFlipMode = 0;
+    mMaterial.mPaletteIndex = 0;
+    mMaterial.mAlpha = 0x1f;
+    mMaterial.mPolygonFlags = 0;
+    mMaterial.mColor = 0x7fff;
+    func_02029298(&mMaterial);
     func_02029290(1);
     mUnk_04 = 0x806;
-    mUnk_74 = 0xb4;
+    mTimer = 0xb4;
 }
 
-void CEnvEffectFlyBoost::func_v9() {
-    CEnvEffectBase::func_v9();
+void CEnvEffectFlyBoost::Release() {
+    CEnvEffectBase::Release();
     if (mUnk_104 != 0) {
         delete mUnk_104;
         mUnk_104 = 0;
@@ -474,13 +474,13 @@ void CEnvEffectFlyBoost::func_v9() {
 
 extern const s32 data_0209bcb0[];
 
-void CEnvEffectFlyBoost::func_v8(u32 a1) {
+void CEnvEffectFlyBoost::Update(u32 a1) {
     struct Unk0202a830 *v2;
     s32 v3;
     u32 v4;
 
-    if (mUnk_10 == 0) {
-        func_v20();
+    if (mVisible == 0) {
+        Stop();
     }
     s32 v1 = 0;
     mUnk_f0 = v1;
@@ -493,7 +493,7 @@ void CEnvEffectFlyBoost::func_v8(u32 a1) {
             } else {
                 v4 = v2->mUnk_00;
                 if (v4 > 7) {
-                    if (mUnk_74 >= 0xc) {
+                    if (mTimer >= 0xc) {
                         func_0202a97c(v1);
                     }
                 } else {
@@ -525,13 +525,13 @@ void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
     IDrawableListener *v9;
 
     v1 = a1;
-    if (mUnk_1c != 0 && mUnk_108 && mUnk_f0 != 0) {
+    if (mMaterialList != 0 && mUnk_108 && mUnk_f0 != 0) {
         for (v5 = 0; v5 < mUnk_f0; v5++) {
             struct Unk0202a830W *v8 = &mUnk_108[v5];
-            mUnk_a8.mUnk_18 = v8->mUnk_0e;
-            func_020292c4(&mUnk_a8);
-            DC_FlushRange(mUnk_1c, mUnk_24);
-            MI_SendGXCommand(3, mUnk_1c, mUnk_24);
+            mMaterial.mAlpha = v8->mUnk_0e;
+            func_020292c4(&mMaterial);
+            DC_FlushRange(mMaterialList, mMaterialListSize);
+            MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             G3_Begin(0);
             reg_G3_VTX_16 = func_0202a70c_pack_inline(v8->mUnk_00[0].mUnk_00, v8->mUnk_00[0].mUnk_02);
             reg_G3_VTX_16 = 0;
@@ -576,11 +576,11 @@ void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a83
     mUnk_f0 = mUnk_f0 + 1;
 }
 
-void CEnvEffectFlyBoost::func_v19() {
+void CEnvEffectFlyBoost::Start() {
     s32 v1;
 
-    mUnk_74 = 0xb4;
-    CEnvEffectBase::func_v18(1, -1);
+    mTimer = 0xb4;
+    CEnvEffectBase::SetVisible(1, -1);
     v1 = 0;
     if (mUnk_ec <= 0) {
         return;
@@ -591,8 +591,8 @@ void CEnvEffectFlyBoost::func_v19() {
     } while (v1 < mUnk_ec);
 }
 
-void CEnvEffectFlyBoost::func_v20() {
-    mUnk_74 = 0;
+void CEnvEffectFlyBoost::Stop() {
+    mTimer = 0;
 }
 
 void CEnvEffectFlyBoost::func_0202a97c(s32 a1) {
@@ -618,7 +618,7 @@ s32 CEnvEffectFlyBoost::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-s32 CEnvEffectFlyBoost::func_v4() {
+s32 CEnvEffectFlyBoost::GetEffectId() {
     return mUnk_e8;
 }
 

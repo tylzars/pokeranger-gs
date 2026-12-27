@@ -10,11 +10,11 @@
 #include "code_020697b0.h"
 
 class IDrawableListener;
-class UnkStruct_02029a00;
+class EnvEffectCache;
 struct Unk01ff8050B;
 void func_ov003_02101ffc(u8 *a0);
 void func_ov003_02102000(s32 a0);
-class UnkStruct_02029a00;
+class EnvEffectCache;
 struct Unk0202a830;
 struct Unkov003_02102004;
 
@@ -46,12 +46,12 @@ public:
     virtual ~CEnvEffectFlyBoost();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual s32 func_v4();
-    virtual void func_v6();
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v19();
-    virtual void func_v20();
+    virtual s32 GetEffectId();
+    virtual void Reset();
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void Start();
+    virtual void Stop();
     virtual void func_v27(s32 a1);
     void func_0202a830(struct Unk0202a830 *a1, struct Unk0202a830W *a2);
 
@@ -149,13 +149,13 @@ void DC_FlushAll(void);
 
 struct Unk0202a830W;
 struct Unk01ff8050B;
-struct Unk02029298B;
+struct EnvEffectMaterial;
 class CTexture;
 struct Unk0202ab18;
 struct Unk0202ac50D;
 struct Unk0202b684Z;
 struct Unk0202b684Y;
-struct Unk02030ad0B;
+struct AlphaRamp;
 
 struct Unk0202a830V {
     /* 00 */ s32 mUnk_00[3];
@@ -199,12 +199,12 @@ public:
     virtual ~CEnvEffectStorm();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v19();
-    virtual void func_v20();
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void Start();
+    virtual void Stop();
     void func_0202ab78(struct Unk0202ab18 *a1);
     void func_0202ab18(struct Unk0202ab18 *a1);
     void func_0202b048();
@@ -237,16 +237,16 @@ public:
     CEnvEffectEncounter();
     virtual ~CEnvEffectEncounter();
     virtual void func_v3(IDrawableListener *a1);
-    virtual s32 func_v4();
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v10(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v11(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v12(s32 a1, s32 a2);
-    virtual void func_v19();
-    virtual void func_v20();
+    virtual s32 GetEffectId();
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
+    virtual void SetScale(struct Unk020031ac *a1, s32 a2);
+    virtual void SetAlpha(s32 a1, s32 a2);
+    virtual void Start();
+    virtual void Stop();
 
     /* 0cc */ u8 pad_cc[0x20];
     /* 0ec */ s32 mUnk_ec;

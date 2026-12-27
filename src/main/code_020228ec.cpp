@@ -71,155 +71,155 @@
 #include "main/data_020a8730.h"
 #include "main/code_02012214.h"
 
-u8 data_020a3020[9] = "savemain";
-u8 data_020a302c[9] = "loadmain";
-extern u8 data_020a3020[];
+u8 gSaveFunctionName[9] = "savemain";
+u8 gLoadFunctionName[9] = "loadmain";
+extern u8 gSaveFunctionName[];
 
-s32 Unk020b6208::func_020228ec(s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 BackupScript::StartSaveScript(s32 scriptArg) {
+    s32 isLoaded;
+    s32 isStarted;
 
-    v1 = mUnk_230.mUnk_14 == 5;
-    if (v1 == 0) {
+    isLoaded = mScriptFile.mUnk_14 == 5;
+    if (isLoaded == 0) {
         return 0;
     }
     mUnk_250 = 0;
-    mUnk_248 = a1;
-    mUnk_0c.Reset();
-    v2 = mUnk_0c.StartNamedFunction(mUnk_08, data_020a3020);
-    if (v2 != 0) {
-        mUnk_00 = 1;
+    mScriptArg = scriptArg;
+    mRunner.Reset();
+    isStarted = mRunner.StartNamedFunction(mScriptBlock, gSaveFunctionName);
+    if (isStarted != 0) {
+        mIsRunning = TRUE;
     }
-    return v2;
+    return isStarted;
 }
 
-extern u8 data_020a302c[];
+extern u8 gLoadFunctionName[];
 
-s32 Unk020b6208::func_02022944(s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 BackupScript::StartLoadScript(s32 scriptArg) {
+    s32 isLoaded;
+    s32 isStarted;
 
-    v1 = mUnk_230.mUnk_14 == 5;
-    if (v1 == 0) {
+    isLoaded = mScriptFile.mUnk_14 == 5;
+    if (isLoaded == 0) {
         return 0;
     }
     mUnk_250 = 0;
-    mUnk_248 = a1;
-    mUnk_0c.Reset();
-    v2 = mUnk_0c.StartNamedFunction(mUnk_08, data_020a302c);
-    if (v2 != 0) {
-        mUnk_00 = 1;
+    mScriptArg = scriptArg;
+    mRunner.Reset();
+    isStarted = mRunner.StartNamedFunction(mScriptBlock, gLoadFunctionName);
+    if (isStarted != 0) {
+        mIsRunning = TRUE;
     }
-    return v2;
+    return isStarted;
 }
 
-void Unk020b6208::func_0202299c(s32 a1) {
-    struct BackupManager *v1;
-    struct BackupManager *v2;
+void BackupScript::StartSave(s32 tableIndex) {
+    struct BackupManager *oldManager;
+    struct BackupManager *manager;
 
     SetPowerManageMode(POWER_MANAGE_LCD_OFF);
-    v1 = mUnk_04;
-    if (v1) {
-        delete v1;
-        mUnk_04 = 0;
+    oldManager = mBackupManager;
+    if (oldManager) {
+        delete oldManager;
+        mBackupManager = NULL;
     }
-    v2 = new BackupManager(mUnk_24c);
-    mUnk_04 = v2;
-    v2->StartSave(a1);
+    manager = new BackupManager(mUseAsync);
+    mBackupManager = manager;
+    manager->StartSave(tableIndex);
 }
 
-void Unk020b6208::func_02022a04(s32 a1) {
-    struct BackupManager *v1;
-    struct BackupManager *v2;
+void BackupScript::StartFullLoad(s32 tableIndex) {
+    struct BackupManager *oldManager;
+    struct BackupManager *manager;
 
     SetPowerManageMode(POWER_MANAGE_LCD_OFF);
-    v1 = mUnk_04;
-    if (v1) {
-        delete v1;
-        mUnk_04 = 0;
+    oldManager = mBackupManager;
+    if (oldManager) {
+        delete oldManager;
+        mBackupManager = NULL;
     }
-    v2 = new BackupManager(mUnk_24c);
-    mUnk_04 = v2;
-    v2->StartFullLoad(a1);
+    manager = new BackupManager(mUseAsync);
+    mBackupManager = manager;
+    manager->StartFullLoad(tableIndex);
 }
 
-void Unk020b6208::func_02022a6c(s32 a1) {
-    struct BackupManager *v1;
-    struct BackupManager *v2;
+void BackupScript::StartErase(s32 tableIndex) {
+    struct BackupManager *oldManager;
+    struct BackupManager *manager;
 
     SetPowerManageMode(POWER_MANAGE_LCD_OFF);
-    v1 = mUnk_04;
-    if (v1) {
-        delete v1;
-        mUnk_04 = 0;
+    oldManager = mBackupManager;
+    if (oldManager) {
+        delete oldManager;
+        mBackupManager = NULL;
     }
-    v2 = new BackupManager(mUnk_24c);
-    mUnk_04 = v2;
-    v2->StartErase(a1);
+    manager = new BackupManager(mUseAsync);
+    mBackupManager = manager;
+    manager->StartErase(tableIndex);
 }
 
-void Unk020b6208::func_02022ad4(s32 a1) {
-    struct BackupManager *v1;
-    struct BackupManager *v2;
+void BackupScript::StartHeaderCheck(s32 tableIndex) {
+    struct BackupManager *oldManager;
+    struct BackupManager *manager;
 
     SetPowerManageMode(POWER_MANAGE_LCD_OFF);
-    v1 = mUnk_04;
-    if (v1) {
-        delete v1;
-        mUnk_04 = 0;
+    oldManager = mBackupManager;
+    if (oldManager) {
+        delete oldManager;
+        mBackupManager = NULL;
     }
-    v2 = new BackupManager(mUnk_24c);
-    mUnk_04 = v2;
-    v2->StartHeaderCheck(a1);
+    manager = new BackupManager(mUseAsync);
+    mBackupManager = manager;
+    manager->StartHeaderCheck(tableIndex);
 }
 
-s32 Unk020b6208::func_02022b3c() {
-    struct BackupManager *v1;
-    s32 v2;
+s32 BackupScript::UpdateBackup() {
+    struct BackupManager *manager;
+    s32 result;
 
-    v1 = mUnk_04;
-    if (v1 != 0) {
-        v2 = v1->Update();
-        if (v2 != 0) {
-            if ((v2 & BACKUP_RESULT_ERROR) != 0) {
+    manager = mBackupManager;
+    if (manager != 0) {
+        result = manager->Update();
+        if (result != 0) {
+            if ((result & BACKUP_RESULT_ERROR) != 0) {
                 mUnk_250 = 2;
             } else {
                 mUnk_250 = 1;
             }
             SetPowerManageMode(POWER_MANAGE_SLEEP);
         }
-        return v2;
+        return result;
     }
     return 0;
 }
 
-void Unk020b6208::func_02022b84() {
-    struct BackupManager *v1;
+void BackupScript::DeleteBackupManager() {
+    struct BackupManager *manager;
 
-    v1 = mUnk_04;
-    if (v1 == 0) {
+    manager = mBackupManager;
+    if (manager == 0) {
         return;
     }
-    delete v1;
-    mUnk_04 = 0;
+    delete manager;
+    mBackupManager = NULL;
 }
 
-void Unk020b6208::func_02022bb8() {
-    mUnk_24c = 0;
+void BackupScript::DisableAsync() {
+    mUseAsync = FALSE;
 }
 
-void Unk020b6208::func_02022bc4() {
-    mUnk_24c = 1;
+void BackupScript::EnableAsync() {
+    mUseAsync = TRUE;
 }
 
-s32 Unk020b6208::func_02022bd0() {
-    return mUnk_00 != 0;
+BOOL BackupScript::IsRunning() {
+    return mIsRunning != 0;
 }
 
-void func_02022be4(void) {
-    SetSyscallPage(0xb, data_020a8738);
+void RegisterBackupSyscalls(void) {
+    SetSyscallPage(0xb, gBackupSyscalls);
 }
 
-void func_02022bfc(void) {
-    SetSyscallPage(0xb, data_020a87b4);
+void RegisterStubSaveSyscalls(void) {
+    SetSyscallPage(0xb, gStubSaveSyscalls);
 }

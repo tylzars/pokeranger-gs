@@ -15,7 +15,7 @@ void UnkStruct_020b7ca4::func_02042040() {
 }
 
 struct Unk02042074 *UnkStruct_020b7ca4::func_02042074(s32 a1) {
-    return (struct Unk02042074 *) mUnk_00.func_02022754(a1);
+    return (struct Unk02042074 *) mUnk_00.GetRow(a1);
 }
 
 struct Unk02042074 *UnkStruct_020b7ca4::func_02042080(s32 a1, s32 a2) {
@@ -25,7 +25,7 @@ struct Unk02042074 *UnkStruct_020b7ca4::func_02042080(s32 a1, s32 a2) {
     s32 v4;
 
     v1 = 0;
-    if (mUnk_00.func_0202272c() > 0) {
+    if (mUnk_00.GetRowCount() > 0) {
         do {
             v2 = func_02042074(v1);
             v3 = v2->mUnk_06;
@@ -36,7 +36,7 @@ struct Unk02042074 *UnkStruct_020b7ca4::func_02042080(s32 a1, s32 a2) {
                 }
             }
             v1++;
-        } while (mUnk_00.func_0202272c() > v1);
+        } while (mUnk_00.GetRowCount() > v1);
     }
     return 0;
 }

@@ -62,8 +62,8 @@ void CWaterContext::func_ov023_020d0690() {
     v8->mUnk_1618 = 0;
     v8->func_0205a3a4(1);
     v8->func_0205a828(1);
-    data_020b6468.func_02022d24(0);
-    data_020b6468.func_02022ffc();
+    gEnvEffectManage.LoadMapEffects(0);
+    gEnvEffectManage.func_02022ffc();
 }
 
 void CWaterContext::func_ov023_020d08c0() {
@@ -119,7 +119,7 @@ void CWaterContext::func_ov023_020d09d8() {
             mUnk_1870 = 0;
         }
     }
-    data_020b6468.func_02023108();
+    gEnvEffectManage.ReleaseAll();
     v7 = 0;
     data_ov023_020d9460 = (CWaterContext *) v7;
     if (mUnk_1b00 > 0) {
@@ -163,7 +163,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
     }
     func_ov023_020d8120(&mUnk_1634, a1);
     mUnk_96c.func_ov023_020d1140(a1);
-    data_020b6468.func_020232c8(a1);
+    gEnvEffectManage.Update(a1);
 }
 
 void CWaterContext::func_ov023_020d0ca8() {
@@ -197,7 +197,7 @@ void CWaterContext::func_ov023_020d0ca8() {
         v5->func_v3();
     }
     mUnk_96c.func_ov023_020d11d4();
-    data_020b6468.func_0202359c();
+    gEnvEffectManage.AddDrawables();
 }
 
 void CWaterContext::func_ov023_020d0d94() {}

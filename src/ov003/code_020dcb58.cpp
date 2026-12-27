@@ -833,10 +833,10 @@ void CCapturePlayer::func_ov003_020de69c(s32 a1) {
             v10 = mUnk_134.mUnk_04 << 0xc;
             sp0.mUnk_00 = mUnk_134.mUnk_00 << 0xc;
             sp0.mUnk_04 = v10;
-            data_020b6468.func_02025dfc(mUnk_2724, mUnk_2728, &sp0);
+            gEnvEffectManage.SetSlotPosition(mUnk_2724, mUnk_2728, &sp0);
         }
     } else if (mUnk_2720 != 0) {
-        data_020b6468.func_020266dc(mUnk_2724, mUnk_2728);
+        gEnvEffectManage.StopEffect(mUnk_2724, mUnk_2728);
         mUnk_2720 = 0;
     }
     v11 = mUnk_15a;
@@ -1593,7 +1593,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         u32 v6 = v.mUnk_00_4;
         u32 v7 = v.mUnk_00_8;
         u32 v8 = v.mUnk_00_12;
-        s32 v9 = data_020bd4c0.mUnk_00.func_0202272c();
+        s32 v9 = data_020bd4c0.mUnk_00.GetRowCount();
         for (long v10 = 0; v10 < v9; v10++) {
             struct Unkov003_0205f578_13 *v11 = (struct Unkov003_0205f578_13 *) data_020bd4c0.func_0205f578(v10);
             if (v11->mUnk_00 == a1) {
@@ -1697,7 +1697,7 @@ s32 CCapturePlayer::func_ov003_020e00f8(s32 a1) {
     mUnk_20[mUnk_1e].mUnk_02 = 0;
     mUnk_20[mUnk_1e].mUnk_0d = 0;
     v2 = func_ov003_020ffa44(data_ov003_0211e224);
-    v3 = data_020bd4c0.mUnk_00.func_0202272c();
+    v3 = data_020bd4c0.mUnk_00.GetRowCount();
     for (v4 = 0; v4 < v3; v4++) {
         v5 = (struct Unkov003_020dcb58T *) data_020bd4c0.func_0205f578(v4);
         if (v5->mUnk_00 != a1) {
@@ -2280,7 +2280,7 @@ void CCapturePlayer::func_ov003_020e12f8() {
         return;
     }
     if (mUnk_2720 != 0) {
-        data_020b6468.func_020266dc(mUnk_2724, mUnk_2728);
+        gEnvEffectManage.StopEffect(mUnk_2724, mUnk_2728);
         mUnk_2720 = 0;
     }
     if (mUnk_2720 != 0) {
@@ -2291,9 +2291,9 @@ void CCapturePlayer::func_ov003_020e12f8() {
     sp0.mUnk_00 = (v1 << 0xc);
     v2 = mUnk_170.mUnk_48 == 0 ? 0xa2 : 0xa3;
     mUnk_2724 = v2;
-    mUnk_2728 = data_020b6468.func_02023648(v2);
-    data_020b6468.func_02025dfc(mUnk_2724, mUnk_2728, &sp0);
-    data_020b6468.func_02025e2c(mUnk_2724, mUnk_2728, 0x845);
+    mUnk_2728 = gEnvEffectManage.AddEffect(v2);
+    gEnvEffectManage.SetSlotPosition(mUnk_2724, mUnk_2728, &sp0);
+    gEnvEffectManage.SetSlotDrawOrder(mUnk_2724, mUnk_2728, 0x845);
     mUnk_2720 = 1;
 }
 

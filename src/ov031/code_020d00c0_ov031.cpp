@@ -78,7 +78,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     if (data_020bd32c.func_0205c418(v4) == 0) {
         v4 |= 0x80;
     }
-    func_020227d8()->func_020228ec(v4);
+    GetBackupScript()->StartSaveScript(v4);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 0, 1);
@@ -132,7 +132,7 @@ s32 CSaveBetweenChaptersScene::func_v2() {
     v1 = mUnk_10;
     switch (v1) {
         case 0:
-            if (func_020227d8()->func_02022800() == 0) {
+            if (GetBackupScript()->Update() == 0) {
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 1;

@@ -246,7 +246,7 @@ void CMultiPlayToFieldScene::LoadResource() {
     gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
     data_020bd32c.func_0205e43c(NULL, NULL);
-    func_020227d8()->func_020228ec(0x80);
+    GetBackupScript()->StartSaveScript(0x80);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 0, 1);
@@ -295,7 +295,7 @@ s32 CMultiPlayToFieldScene::func_v2() {
     v1 = mUnk_68;
     switch (v1) {
         case 0:
-            if (func_020227d8()->func_02022800() == 0) {
+            if (GetBackupScript()->Update() == 0) {
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_68 = 1;

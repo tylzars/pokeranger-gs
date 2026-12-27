@@ -143,7 +143,7 @@ void CFieldTeleportState::func_v4(CFieldContext *a1) {
     data_ov002_02126138.RemoveAllActors();
     a1->mUnk_1ea4.DeleteAllData();
     if (mUnk_6c != 0) {
-        data_020b6468.func_02028fb4(0x7e);
+        gEnvEffectManage.FreeEffectTexture(0x7e);
         mUnk_6c = 0;
     }
     a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
@@ -168,7 +168,7 @@ static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Unk020031
 }
 
 static inline s32 func_ov002_020e457c_inline4(s32 a) {
-    if (data_020b6468.mUnk_4e8.func_02029d1c(a) == 1 && data_020b6468.mUnk_4e8.func_02029f84(a + 1) == 1) {
+    if (gEnvEffectManage.mCache.func_02029d1c(a) == 1 && gEnvEffectManage.mCache.func_02029f84(a + 1) == 1) {
         return 1;
     }
     return 0;
@@ -223,7 +223,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             break;
         case 2:
             func_ov002_020e457c_inline(1);
-            data_020b6468.SetupEffectTexture(0x7e, 1);
+            gEnvEffectManage.SetupEffectTexture(0x7e, 1);
             func_ov002_020f6224(&mUnk_0c);
             if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, mUnk_58->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_04 = 3;
@@ -308,7 +308,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             } else {
                 mUnk_54->SetFacingAngle(0x6000);
             }
-            if (func_ov002_020e457c_inline4(data_020b6468.func_02028e3c(0x7e)) != 1) {
+            if (func_ov002_020e457c_inline4(gEnvEffectManage.LoadEffectTextureAsync(0x7e)) != 1) {
                 return;
             }
             mUnk_54->func_v5(8, 0);
@@ -330,9 +330,9 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             break;
         case 9:
             gSoundManager.StartSeqArc(0x77);
-            data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
-                                        a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
-            data_020b6468.func_020260d0(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
+                                                a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_64 = 0;
             mUnk_04 = 10;
             break;
@@ -354,7 +354,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             if (q->IsFading(1) != 0) {
                 return;
             }
-            data_020b6468.func_020266dc(0x7e, 0);
+            gEnvEffectManage.StopEffect(0x7e, 0);
             mUnk_04 = 13;
             break;
         case 13: {
@@ -413,13 +413,13 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             }
             mUnk_54->SetPosition(&w);
             mUnk_54->Enable();
-            if (data_020b6468.func_02028f20(0x7e) == 0) {
-                data_020b6468.SetupEffectTexture(0x7e, 0);
+            if (gEnvEffectManage.IsEffectTextureLoaded(0x7e) == 0) {
+                gEnvEffectManage.SetupEffectTexture(0x7e, 0);
                 mUnk_6c = 1;
             }
-            data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
-                                        a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
-            data_020b6468.func_020260d0(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
+                                                a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             gSoundManager.LoadGroup(0x152);
             gBinaryFileLoadManage->SetAsync(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);
             mUnk_64 = 0;
@@ -439,7 +439,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             if (q->IsFading(0) != 0) {
                 return;
             }
-            data_020b6468.func_020266dc(0x7e, 0);
+            gEnvEffectManage.StopEffect(0x7e, 0);
             a->mUnk_1f48->mUnk_18 = 1;
             mUnk_64 = 0;
             mUnk_04 = 16;

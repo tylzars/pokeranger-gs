@@ -40,9 +40,9 @@ void CEnvEffectEmitterMap::func_v4(struct Unk0202ef24V *a1) {
     mUnk_e0 = 0;
 }
 
-void CEnvEffectEmitterMap::func_v5(UnkStruct_02023088 *a1, struct Unk020268d4 *a2) {}
+void CEnvEffectEmitterMap::func_v5(EnvEffectParams *a1, struct Unk020268d4 *a2) {}
 
-void CEnvEffectEmitterMap::func_0203d578(UnkStruct_02023088 *a1, struct Unk020268d4 *a2) {
+void CEnvEffectEmitterMap::func_0203d578(EnvEffectParams *a1, struct Unk020268d4 *a2) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk0202f5f4 *v2;
     s32 v4;
@@ -56,31 +56,31 @@ void CEnvEffectEmitterMap::func_0203d578(UnkStruct_02023088 *a1, struct Unk02026
     v2 = &mUnk_2c;
     mUnk_88[0] = a2->mUnk_10;
     mUnk_98[0] = a2->mUnk_14;
-    mUnk_60 = a1->mUnk_34.mUnk_00;
-    mUnk_64 = a1->mUnk_34.mUnk_04;
-    mUnk_68.mUnk_00 = a1->mUnk_3c.mUnk_00;
-    mUnk_68.mUnk_04 = a1->mUnk_3c.mUnk_04;
+    mUnk_60 = a1->mPosition.mUnk_00;
+    mUnk_64 = a1->mPosition.mUnk_04;
+    mUnk_68.mUnk_00 = a1->mEndPosition.mUnk_00;
+    mUnk_68.mUnk_04 = a1->mEndPosition.mUnk_04;
     mUnk_84 = 1;
-    mUnk_18 = a1->mUnk_04;
-    mUnk_20 = a1->mUnk_1c;
-    mUnk_24 = a1->mUnk_20;
-    mUnk_78 = a1->mUnk_2c;
-    mUnk_7c = a1->mUnk_30;
+    mUnk_18 = a1->mDuration;
+    mUnk_20 = a1->mScaleX;
+    mUnk_24 = a1->mScaleY;
+    mUnk_78 = a1->mSortsByY;
+    mUnk_7c = a1->mDrawOrder;
     mUnk_70 = mUnk_60;
     mUnk_74 = mUnk_64;
-    mUnk_58 = a1->mUnk_0a;
+    mUnk_58 = a1->mAngle;
     mUnk_18 = v1;
     mUnk_10 = v1;
     mUnk_a8[0] = v2;
     v2->mUnk_18 = a1->mUnk_24;
     while (v1 < 3) {
-        ((u16 *) v2)[v1++] = a1->mUnk_00;
+        ((u16 *) v2)[v1++] = a1->mParamIndex;
     }
     v2->mUnk_11 = 1;
     v2->mUnk_06 = a1->mUnk_6e;
     v2->mUnk_08 = a1->mUnk_70;
     mUnk_28 = v2->mUnk_18;
-    v2->mUnk_0c = a1->mUnk_04;
+    v2->mUnk_0c = a1->mDuration;
     mUnk_de = a1->mUnk_64;
     mUnk_e0 = a1->mUnk_66;
     v4 = mUnk_e0;
@@ -128,19 +128,19 @@ void CEnvEffectEmitterMap::func_v8() {
     if (mUnk_08 == 1) {
         v1 = mUnk_a8[0];
         if (v1 && mUnk_bc % mUnk_dc == 0) {
-            UnkStruct_02023088 v2 __attribute__((aligned(4)));
+            EnvEffectParams v2 __attribute__((aligned(4)));
 
             if (mUnk_d4 == 1) {
-                v2.mUnk_2c = 0;
-                v2.mUnk_30 = mUnk_d8;
+                v2.mSortsByY = 0;
+                v2.mDrawOrder = mUnk_d8;
             } else {
-                v2.mUnk_2c = mUnk_78;
-                v2.mUnk_30 = mUnk_7c;
+                v2.mSortsByY = mUnk_78;
+                v2.mDrawOrder = mUnk_7c;
             }
-            v2.mUnk_0a = mUnk_58;
+            v2.mAngle = mUnk_58;
             v2.mUnk_0c = mUnk_58;
-            v2.mUnk_18 = mUnk_28;
-            v2.mUnk_00 = v1->mUnk_00[mUnk_cc % 3];
+            v2.mSpeed = mUnk_28;
+            v2.mParamIndex = v1->mUnk_00[mUnk_cc % 3];
             mUnk_cc++;
             v3 = v1->mUnk_11;
             if (!v3) {
@@ -160,22 +160,22 @@ void CEnvEffectEmitterMap::func_v8() {
                 if (v5) {
                     v7 = (MATH_Rand16_i(&gRandContext, v1->mUnk_08) - v5) << 12;
                 }
-                v2.mUnk_34.mUnk_00 = mUnk_70 + v6;
-                v2.mUnk_34.mUnk_04 = mUnk_74 + v7;
+                v2.mPosition.mUnk_00 = mUnk_70 + v6;
+                v2.mPosition.mUnk_04 = mUnk_74 + v7;
                 if (mUnk_68.mUnk_00 == 0xffff) {
-                    v2.mUnk_04 = v1->mUnk_0c;
+                    v2.mDuration = v1->mUnk_0c;
                 } else {
-                    CopyPt_i((Unk020031ac *) &v2.mUnk_3c, &mUnk_68);
-                    v2.mUnk_10 = v2.mUnk_04 = v1->mUnk_0c;
+                    CopyPt_i((Unk020031ac *) &v2.mEndPosition, &mUnk_68);
+                    v2.mTravelFrames = v2.mDuration = v1->mUnk_0c;
                 }
-                v2.mUnk_5c = mUnk_d0;
+                v2.mPolygonId = mUnk_d0;
                 v9 = mUnk_d0 + 1;
                 if (v9 > 0x3e) {
                     mUnk_d0 = 0x2f;
                 } else {
                     mUnk_d0 = v9;
                 }
-                data_020b6468.func_02023b10(&v2);
+                gEnvEffectManage.AddMapParamPrim(&v2);
             }
             v8 = mUnk_e0 / 2;
             mUnk_dc = mUnk_de;

@@ -273,7 +273,7 @@ void CMapScene::LoadResource() {
         mUnk_2460.func_0206084c();
         s32 v13;
         s32 v14;
-        s32 v12 = data_020bd444.mUnk_00.func_0202272c();
+        s32 v12 = data_020bd444.mUnk_00.GetRowCount();
         v13 = 0;
         for (v14 = 0; v14 < v12; v14++) {
             if (v11 == data_020bd444.func_0205f450(v14)->mUnk_02) {

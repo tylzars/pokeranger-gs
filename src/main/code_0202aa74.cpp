@@ -68,21 +68,21 @@ CEnvEffectStorm::CEnvEffectStorm() {
     mUnk_218 = mUnk_220 = mUnk_22c = 0;
     mUnk_228 = 0;
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
     mUnk_e8 = 0;
-    mUnk_8c = 0;
-    mUnk_88 = 0;
+    mY = 0;
+    mX = 0;
 }
 
-void CEnvEffectStorm::func_v6() {
+void CEnvEffectStorm::Reset() {
     s32 v1;
 
-    CEnvEffectBase::func_v6();
+    CEnvEffectBase::Reset();
     v1 = 0;
     mUnk_70 = v1;
-    mUnk_80 = v1;
-    mUnk_84 = v1;
+    mTextureWidth = v1;
+    mTextureHeight = v1;
     mUnk_114 = v1;
     mUnk_f8 = v1;
     do {
@@ -131,48 +131,48 @@ static inline s32 func_0202ac50_size(s32 count) {
     return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
 }
 
-void CEnvEffectStorm::func_v7(void *a1) {
-    struct Unk0202ac50B *p1 = (struct Unk0202ac50B *) a1;
+void CEnvEffectStorm::Setup(void *a1) {
+    struct StormSetup *p1 = (struct StormSetup *) a1;
     s32 v1;
     CTexture *v3;
     struct TexturePalette *v4;
     struct Unk0202ac50D *v6;
     s32 v7;
     s32 v8;
-    struct Unk020293ecB spc;
+    struct EnvEffectQuad spc;
 
-    v1 = p1->mUnk_18;
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_14, v1, 0);
+    v1 = p1->mHeight;
+    func_02029678(p1->mX, p1->mY, p1->mWidth, v1, 0);
     mUnk_f8 = p1->mUnk_1c == 0 ? 0 : 1;
     s32 count __attribute__((aligned(4))) = 8;
     v3 = p1->mUnk_2c;
     v4 = p1->mUnk_30;
-    mUnk_a0 = v3;
-    mUnk_a4 = v4;
-    mUnk_80 = count << v3->mWidthCode;
-    mUnk_84 = count << v3->mHeightCode;
-    mUnk_58 = 2;
-    mUnk_a8.mUnk_00 = mUnk_a0;
-    mUnk_a8.mUnk_04 = mUnk_a4;
-    mUnk_a8.mUnk_14 = p1->mUnk_20 + 0x10;
-    mUnk_a8.mUnk_08 = 0;
-    mUnk_a8.mUnk_0c = 0;
-    mUnk_a8.mUnk_10 = 0;
-    mUnk_a8.mUnk_18 = 0;
-    mUnk_a8.mUnk_1c = 0;
-    mUnk_a8.mUnk_20 = 0x7fff;
-    func_02029298(&mUnk_a8);
+    mTexture = v3;
+    mTexturePalette = v4;
+    mTextureWidth = count << v3->mWidthCode;
+    mTextureHeight = count << v3->mHeightCode;
+    mDepthCount = 2;
+    mMaterial.mTexture = mTexture;
+    mMaterial.mTexturePalette = mTexturePalette;
+    mMaterial.mPolygonId = p1->mUnk_20 + 0x10;
+    mMaterial.mRepeatMode = 0;
+    mMaterial.mFlipMode = 0;
+    mMaterial.mPaletteIndex = 0;
+    mMaterial.mAlpha = 0;
+    mMaterial.mPolygonFlags = 0;
+    mMaterial.mColor = 0x7fff;
+    func_02029298(&mMaterial);
     spc.mUnk_02 = 2;
     spc.mUnk_00 = 0;
-    spc.mUnk_0a = 0;
-    spc.mUnk_08 = 0;
+    spc.mTexS = 0;
+    spc.mTexT = 0;
     spc.mUnk_14 = 0;
     spc.mUnk_18 = 0;
-    spc.mUnk_04 = func_0202ac50_size(count);
-    spc.mUnk_0c = mUnk_90;
-    spc.mUnk_0e = mUnk_90;
-    spc.mUnk_10 = mUnk_80;
-    spc.mUnk_12 = mUnk_84;
+    spc.mBufferSize = func_0202ac50_size(count);
+    spc.mWidth = mWidth;
+    spc.mHeight = mWidth;
+    spc.mUnk_10 = mTextureWidth;
+    spc.mUnk_12 = mTextureHeight;
     func_020293ec(&spc, 0);
     mUnk_108 = 4;
     mUnk_10c = 8;
@@ -194,24 +194,24 @@ void CEnvEffectStorm::func_v7(void *a1) {
         }
         v6++;
     }
-    func_v5(0xf0);
+    SetEffectId(0xf0);
     func_0202b048();
     mUnk_fc = 0;
 }
 
-void CEnvEffectStorm::func_v9() {
-    CEnvEffectBase::func_v18(0, -1);
-    CEnvEffectBase::func_v9();
+void CEnvEffectStorm::Release() {
+    CEnvEffectBase::SetVisible(0, -1);
+    CEnvEffectBase::Release();
     if (mUnk_110 != 0) {
         delete mUnk_110;
         mUnk_110 = 0;
     }
     mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mTextureWidth = 0;
+    mTextureHeight = 0;
 }
 
-void CEnvEffectStorm::func_v8(u32 a1) {
+void CEnvEffectStorm::Update(u32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -219,28 +219,28 @@ void CEnvEffectStorm::func_v8(u32 a1) {
 
     if (mUnk_fc == 0) {
         mUnk_fc = 1;
-        mUnk_74 = 0x12c;
+        mTimer = 0x12c;
         return;
     }
-    v1 = mUnk_74;
+    v1 = mTimer;
     if (v1 % 0x3c == 0x1e) {
-        data_020b6468.func_02023648(0xff);
+        gEnvEffectManage.AddEffect(0xff);
     }
-    v2 = mUnk_74;
+    v2 = mTimer;
     if (v2 % 0x3c == 0x3b) {
-        data_020b6468.func_02023648(0x101);
+        gEnvEffectManage.AddEffect(0x101);
     }
-    v3 = mUnk_74;
+    v3 = mTimer;
     if (v3 % 0x14 == 0x13) {
-        data_020b6468.func_02023648(0x100);
+        gEnvEffectManage.AddEffect(0x100);
     }
-    v4 = mUnk_74;
+    v4 = mTimer;
     if (v4 != 0) {
-        mUnk_74 = v4 - 1;
+        mTimer = v4 - 1;
         return;
     }
-    func_v9();
-    mUnk_0c = 1;
+    Release();
+    mIsDone = 1;
 }
 
 void CEnvEffectStorm::func_v3(IDrawableListener *a1) {
@@ -250,11 +250,11 @@ void CEnvEffectStorm::func_v3(IDrawableListener *a1) {
     a1->OnDrawDone();
 }
 
-void CEnvEffectStorm::func_v19() {}
+void CEnvEffectStorm::Start() {}
 
-void CEnvEffectStorm::func_v20() {
+void CEnvEffectStorm::Stop() {
     mUnk_100 = 2;
-    mUnk_74 = 0x3c;
+    mTimer = 0x3c;
 }
 
 #pragma opt_strength_reduction off

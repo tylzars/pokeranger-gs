@@ -158,15 +158,15 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f331c(s32 a1, s32 a2) {
     Unk020031ac *v1;
     s32 v2;
 
-    UnkStruct_02023088 sp0;
+    EnvEffectParams sp0;
     v1 = GetPosition();
-    sp0.mUnk_34.mUnk_00 = v1->mUnk_00;
+    sp0.mPosition.mUnk_00 = v1->mUnk_00;
     v2 = v1->mUnk_04;
-    sp0.mUnk_02 = a1;
-    sp0.mUnk_04 = a2;
-    sp0.mUnk_34.mUnk_04 = v2;
+    sp0.mEffectId = a1;
+    sp0.mDuration = a2;
+    sp0.mPosition.mUnk_04 = v2;
     sp0.mUnk_68 = mUnk_868;
-    data_020b6468.func_02023a98(&sp0);
+    gEnvEffectManage.AddEmitterForEffect(&sp0);
 }
 
 s32 CFieldTargetObjectElectricFloor::func_v35(s32 a1) {

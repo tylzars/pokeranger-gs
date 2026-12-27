@@ -452,7 +452,7 @@ s32 func_02062760(s32 a0) {
 s32 func_02062810(s32 a0) {
     s32 v1;
 
-    v1 = data_020bd4c0.mUnk_00.func_0202272c();
+    v1 = data_020bd4c0.mUnk_00.GetRowCount();
     if (a0 >= 0 && a0 < v1) {
         return (s16) data_020bd4c0.func_0205f578(a0)->mUnk_00;
     }
@@ -463,7 +463,7 @@ s32 func_02062858(s32 a0) {
     s32 v2;
     s32 v1;
 
-    v1 = data_020bd4c0.mUnk_00.func_0202272c();
+    v1 = data_020bd4c0.mUnk_00.GetRowCount();
     for (v2 = 0; v2 < v1; v2++) {
         if (a0 == data_020bd4c0.func_0205f578(v2)->mUnk_00) {
             return (s16) v2;

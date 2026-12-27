@@ -462,13 +462,13 @@ s32 func_ov002_0211d3fc(s32 *a0) {
     s32 v1;
 
     v1 = *a0;
-    data_020b6468.func_020266bc(0x37, -1);
-    data_020b6468.func_02026428(0x37, v1, -1);
+    gEnvEffectManage.StartEffect(0x37, -1);
+    gEnvEffectManage.SetEffectAngleY(0x37, v1, -1);
     return 0;
 }
 
 s32 func_ov002_0211d434(void) {
-    data_020b6468.func_020266dc(0x37, -1);
+    gEnvEffectManage.StopEffect(0x37, -1);
     return 0;
 }
 

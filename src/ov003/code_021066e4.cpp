@@ -280,7 +280,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
                 func_ov003_02107494(a);
                 a->mUnk_222c = 0x3000c3;
                 func_ov003_0210fb5c(a->mUnk_e58);
-                data_020b6468.func_020266dc(5, -1);
+                gEnvEffectManage.StopEffect(5, -1);
                 mUnk_1c = 0;
                 mUnk_18 = 6;
             }

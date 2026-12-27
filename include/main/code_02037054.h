@@ -8,13 +8,13 @@
 #include "main/code_0202271c.h"
 #include "main/code_0202bfd0.h"
 #include "main/code_0202f9c8.h"
-struct Unk02030ad0;
+struct EnvEffectParamRecord;
 
 class IDrawableListener;
 struct Unk02037244X;
 struct Unk020374e8B;
 struct Unk020398bcC;
-struct Unk02029a60;
+struct EnvEffectModelFile;
 struct Unk0209bdb8;
 struct Unk0209bdd8;
 
@@ -33,14 +33,14 @@ struct Unk02037244X {
     /* 40 */ u8 pad_40[0x8];
     /* 48 */ struct Unk02030fe4 mUnk_48;
     /* 58 */ struct Unk020305c4B mUnk_58;
-    /* 98 */ struct Unk02030ad0B mUnk_98;
+    /* 98 */ struct AlphaRamp mUnk_98;
 };
 
 struct Unk020374e8B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x14];
-    /* 1c */ struct Unk02030ad0 *mUnk_1c[4];
+    /* 1c */ struct EnvEffectParamRecord *mUnk_1c[4];
     /* 2c */ struct Unk020305c4 *mUnk_2c[4];
     /* 3c */ u8 pad_3c[0x4];
     /* 40 */ CTexture *mUnk_40[4];
@@ -73,7 +73,7 @@ struct Unk020374e8B {
     /* a4 */ s16 mUnk_a4;
     /* a6 */ s16 mUnk_a6;
     /* a8 */ u8 pad_a8[0x10];
-    /* b8 */ struct Unk02029a60 *mUnk_b8;
+    /* b8 */ struct EnvEffectModelFile *mUnk_b8;
     /* bc */ s32 mUnk_bc;
 };
 
@@ -129,20 +129,20 @@ struct Unk020398bcC {
 class CEnvEffMassEmitter : public CEnvEffMassPrimBase {
 public:
     void func_020374e8(struct Unk020374e8B *a1);
-    void func_02037b38(s32 a1, struct Unk02030ad0 *a2);
+    void func_02037b38(s32 a1, struct EnvEffectParamRecord *a2);
     CEnvEffMassEmitter();
     virtual ~CEnvEffMassEmitter();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v10(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
+    virtual void Start();
+    virtual void Stop();
+    virtual void FadeIn(s32 a1);
+    virtual void FadeOut(s32 a1);
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();

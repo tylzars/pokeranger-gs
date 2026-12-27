@@ -327,18 +327,18 @@ void CCaptureContext::func_ov003_020d2320() {
         v6->mUnk_04 = -0x200;
     }
     if (p->mUnk_04 != 0) {
-        data_020b6468.func_02022ea0(p->mUnk_04, 0x100);
+        gEnvEffectManage.LoadWeatherEffects(p->mUnk_04, 0x100);
     } else {
-        data_020b6468.func_02022ea0(4, 0x100);
-        data_020b6468.mUnk_7ee = 1;
-        data_020b6468.mUnk_7f0 = 0;
+        gEnvEffectManage.LoadWeatherEffects(4, 0x100);
+        gEnvEffectManage.mIsFadeOutRequested = 1;
+        gEnvEffectManage.mUnk_7f0 = 0;
     }
-    data_020b6468.func_02023648(0xa4);
-    data_020b6468.func_020266dc(0xa4, -1);
-    data_020b6468.func_02023648(0xa2);
-    data_020b6468.func_020266dc(0xa2, -1);
-    data_020b6468.func_02023648(0xa3);
-    data_020b6468.func_020266dc(0xa3, -1);
+    gEnvEffectManage.AddEffect(0xa4);
+    gEnvEffectManage.StopEffect(0xa4, -1);
+    gEnvEffectManage.AddEffect(0xa2);
+    gEnvEffectManage.StopEffect(0xa2, -1);
+    gEnvEffectManage.AddEffect(0xa3);
+    gEnvEffectManage.StopEffect(0xa3, -1);
     {
         CActorDataManage *v2 = &data_ov003_0211e4dc;
 
@@ -447,7 +447,7 @@ void CCaptureContext::Term() {
     if (func_ov003_020d4088() == 0) {
         data_020bd2c4.func_02056808();
     }
-    data_020b6468.func_02023108();
+    gEnvEffectManage.ReleaseAll();
     data_020b7b38.func_02041adc();
     data_ov003_0211e230->func_ov003_020e472c();
     data_ov003_0211e22c->ReleaseActors();
@@ -527,7 +527,7 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
                 mUnk_04++;
             }
         }
-        data_020b6468.func_020232c8(a1);
+        gEnvEffectManage.Update(a1);
         func_ov003_020d3254(a1);
         if (mUnk_b0 != NULL) {
             mUnk_b0->func_ov003_020d56f4(a1);
@@ -855,7 +855,7 @@ void CCaptureContext::func_v8() {
     if (v1 == 0) {
         v2 = mUnk_48;
         if (v2 == 0 && (mUnk_28 & 4) != 0) {
-            data_020b6468.func_0202359c();
+            gEnvEffectManage.AddDrawables();
             data_020b7b38.func_02041d28();
             if (mUnk_200 != 0) {
                 mUnk_cc.func_02041d28();

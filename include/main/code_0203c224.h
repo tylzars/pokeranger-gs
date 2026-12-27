@@ -8,7 +8,7 @@
 #include "main/code_0203ce5c.h"
 
 struct Unk020305c4B;
-struct Unk02030ad0B;
+struct AlphaRamp;
 struct Unk0203c61c;
 struct Unk0209bdb8;
 struct Unk0209bdd8;
@@ -30,7 +30,7 @@ struct Unk0203c61c {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
     /* 34 */ u8 pad_34[0x10];
-    /* 44 */ struct Unk02030ad0B mUnk_44;
+    /* 44 */ struct AlphaRamp mUnk_44;
     /* 50 */ struct Unk020305c4B mUnk_50;
 };
 

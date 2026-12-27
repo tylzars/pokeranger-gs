@@ -11,16 +11,16 @@ class IDrawableListener;
 class CActor;
 
 struct Unk01ff8050B;
-struct Unk02030ad0;
-class UnkStruct_020287f4;
-struct Unk02029298B;
+struct EnvEffectParamRecord;
+class EnvEffectManage;
+struct EnvEffectMaterial;
 class CTexture;
-struct Unk020293ecB;
-class UnkStruct_02023088;
+struct EnvEffectQuad;
+class EnvEffectParams;
 struct Unk020305c4;
 struct Unk020305c4B;
-struct Unk02030ad0;
-struct Unk02030ad0B;
+struct EnvEffectParamRecord;
+struct AlphaRamp;
 struct Unk02030fe4;
 struct Unk02031304;
 
@@ -62,23 +62,23 @@ struct Unk02030fe4 {
 class CEnvEfParamPrim : public CEnvEffectBase {
 public:
     CEnvEfParamPrim();
-    void func_020300d0(UnkStruct_02023088 *a1);
+    void func_020300d0(EnvEffectParams *a1);
     virtual ~CEnvEfParamPrim() {}
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v10(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v11(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v12(s32 a1, s32 a2);
-    virtual void func_v13(s32 a1, s32 a2);
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v21(class UnkStruct_02023088 *a1);
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
+    virtual void SetScale(struct Unk020031ac *a1, s32 a2);
+    virtual void SetAlpha(s32 a1, s32 a2);
+    virtual void SetAngle(s32 a1, s32 a2);
+    virtual void Start();
+    virtual void Stop();
+    virtual void SetParams(class EnvEffectParams *a1);
 
-    /* 0cc */ struct Unk020293ecB mUnk_cc;
+    /* 0cc */ struct EnvEffectQuad mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ s32 mUnk_f0;
@@ -97,7 +97,7 @@ public:
     /* 11e */ u16 mUnk_11e;
     /* 120 */ s32 mUnk_120;
     /* 124 */ CActor *mUnk_124;
-    /* 128 */ struct Unk02030ad0 *mUnk_128;
+    /* 128 */ struct EnvEffectParamRecord *mUnk_128;
     /* 12c */ struct Unk020305c4 *mUnk_12c;
     /* 130 */ struct Unk020305c4 *mUnk_130;
     /* 134 */ struct Unk020305c4 *mUnk_134[4];
@@ -115,6 +115,6 @@ public:
     /* 170 */ s32 mUnk_170;
     /* 174 */ struct Unk02030fe4 mUnk_174;
     /* 184 */ struct Unk020305c4B mUnk_184;
-    /* 1c4 */ struct Unk02030ad0B mUnk_1c4;
+    /* 1c4 */ struct AlphaRamp mUnk_1c4;
     /* 1d0 */ struct Unk02031304 mUnk_1d0;
 };

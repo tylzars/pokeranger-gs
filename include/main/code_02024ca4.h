@@ -2,18 +2,18 @@
 
 #include "types.h"
 
-struct Unk02029a60;
-struct Unk02030ad0;
+struct EnvEffectModelFile;
+struct EnvEffectParamRecord;
 class CTexture;
 struct Unk020305c4;
 struct TexturePalette;
 struct Unk020031ac;
 
 // The block of CEnvEffectStormEdge.
-struct Unk02024ca4G {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ struct Unk02029a60 *mUnk_08;
+struct StormEdgeSetup {
+    /* 00 */ CTexture *mTexture;
+    /* 04 */ struct TexturePalette *mTexturePalette;
+    /* 08 */ struct EnvEffectModelFile *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -23,29 +23,29 @@ struct Unk02024ca4G {
 };
 
 // The block of CEnvEffectAvalanche.
-struct Unk02024ca4H {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct AvalancheSetup {
+    /* 00 */ CTexture *mTexture;
+    /* 04 */ struct TexturePalette *mTexturePalette;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
     /* 10 */ u8 pad_10[0x1c];
-    /* 2c */ struct Unk02030ad0 *mUnk_2c[4];
-    /* 3c */ struct Unk020305c4 *mUnk_3c[4];
+    /* 2c */ struct EnvEffectParamRecord *mParamRecords[4];
+    /* 3c */ struct Unk020305c4 *mAnimRecords[4];
     /* 4c */ u8 pad_4c[0x4];
-    /* 50 */ CTexture *mUnk_50[4];
-    /* 60 */ struct TexturePalette *mUnk_60[4];
+    /* 50 */ CTexture *mTextures[4];
+    /* 60 */ struct TexturePalette *mTexturePalettes[4];
     /* 70 */ u8 pad_70[0x4];
     /* 74 */ s32 mUnk_74 __attribute__((aligned(4)));
 };
 
 // The block of CEnvEffectStorm.
-struct Unk0202ac50B {
+struct StormSetup {
     /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ s32 mWidth;
+    /* 18 */ s32 mHeight;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
@@ -57,15 +57,15 @@ struct Unk0202ac50B {
 };
 
 // The block of CEnvEffectStormSmoke.
-struct Unk0202d9c8B {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct StormSmokeSetup {
+    /* 00 */ CTexture *mTexture;
+    /* 04 */ struct TexturePalette *mTexturePalette;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 14 */ s32 mWidth;
+    /* 18 */ s32 mHeight;
+    /* 1c */ s32 mEffectId;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;

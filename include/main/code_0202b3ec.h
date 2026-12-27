@@ -37,7 +37,7 @@ struct Unk0202b684Z {
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 pad_50[14];
     /* 88 */ struct Unk020305c4B mUnk_88;
-    /* c8 */ struct Unk02030ad0B mUnk_c8;
+    /* c8 */ struct AlphaRamp mUnk_c8;
 };
 
 struct Unk0202b684Y {
@@ -55,16 +55,16 @@ public:
     virtual ~CEnvEffectLenzFlare();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v14(s32 a1);
-    virtual void func_v15(s32 a1);
-    virtual void func_v16(s32 a1);
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual s32 func_v25(s32 a1, s32 a2);
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void SetAngleX(s32 a1);
+    virtual void SetAngleY(s32 a1);
+    virtual void SetAngleZ(s32 a1);
+    virtual void Start();
+    virtual void Stop();
+    virtual s32 SetLensFlareKind(s32 a1, s32 a2);
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();
@@ -128,7 +128,7 @@ struct Unk0202b3ecA {
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ struct Unk02030fe4 mUnk_30;
-    /* 40 */ struct Unk02030ad0B mUnk_40;
+    /* 40 */ struct AlphaRamp mUnk_40;
 };
 
 class CEnvEffectRain : public CEnvEffMassPrimBase {
@@ -138,12 +138,12 @@ public:
     virtual ~CEnvEffectRain();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void FadeIn(s32 a1);
+    virtual void FadeOut(s32 a1);
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();

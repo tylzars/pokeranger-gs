@@ -379,7 +379,7 @@ s32 UnkStruct_020601cc::func_02060aa8(s32 a1) {
     s32 v2;
 
     v1 = (data_020bd37c.func_0205f25c(a1))->mUnk_2e;
-    v2 = data_020bd444.mUnk_00.func_0202272c();
+    v2 = data_020bd444.mUnk_00.GetRowCount();
     for (v3 = 0; v3 < v2; v3++) {
         v4 = data_020bd444.func_0205f450(v3);
         if (v1 == (data_020bd37c.func_0205f25c(v4->mUnk_02))->mUnk_2e) {

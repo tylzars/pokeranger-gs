@@ -29,7 +29,7 @@ struct Unk0202cadcE {
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ struct Unk020305c4B mUnk_50;
-    /* 90 */ struct Unk02030ad0B mUnk_90;
+    /* 90 */ struct AlphaRamp mUnk_90;
 };
 
 struct Unk0202cadcB {

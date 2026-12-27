@@ -222,7 +222,7 @@ void func_ov003_0210bea8(Unkov003_0210bec8 *a0) {
 }
 
 struct Unkov003_0210beb8 *func_ov003_0210beb8(Unkov003_0210bec8 *a0, s32 a1) {
-    return (struct Unkov003_0210beb8 *) a0->mUnk_04.func_02022754(a1);
+    return (struct Unkov003_0210beb8 *) a0->mUnk_04.GetRow(a1);
 }
 
 typedef s32 (*FN)(...);

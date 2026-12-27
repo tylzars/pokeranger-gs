@@ -57,28 +57,28 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 
-void CCommuTextPrimitive::func_ov002_021131dc(struct Unk02029298B *a1) {
+void CCommuTextPrimitive::func_ov002_021131dc(struct EnvEffectMaterial *a1) {
     CTexture *v1 __attribute__((aligned(4)));
     struct TexturePalette *v2;
     struct CommandListWriter sp14;
 
     InitCommandList(&sp14, mUnk_10, 0x20);
-    AddCommandListColor(&sp14, a1->mUnk_20);
-    v1 = a1->mUnk_00;
+    AddCommandListColor(&sp14, a1->mColor);
+    v1 = a1->mTexture;
     if (v1) {
         u32 format = (u32) (v1->mVramKey << 0x10) >> 0x10;
         s32 height = v1->mHeightCode;
         s32 width = v1->mWidthCode;
         s32 address = v1->mFormat;
-        AddCommandListTexImage(&sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, format << 3);
-        v2 = a1->mUnk_04;
-        AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mVramKey << 0x10) >> 0x10) << 3),
+        AddCommandListTexImage(&sp14, address, 1, width, height, a1->mRepeatMode, a1->mFlipMode, 1, format << 3);
+        v2 = a1->mTexturePalette;
+        AddCommandListTexPalette(&sp14, (a1->mPaletteIndex * 0x10) + (((u32) (v2->mVramKey << 0x10) >> 0x10) << 3),
                                  v2->mFormat);
     } else {
         AddCommandListTexImage(&sp14, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    AddCommandListPolygonAttr(&sp14, 0, 0, 3, a1->mUnk_14, a1->mUnk_18, a1->mUnk_1c);
-    AddCommandListColor(&sp14, a1->mUnk_20);
+    AddCommandListPolygonAttr(&sp14, 0, 0, 3, a1->mPolygonId, a1->mAlpha, a1->mPolygonFlags);
+    AddCommandListColor(&sp14, a1->mColor);
     AddCommandListEnd(&sp14);
     mUnk_14 = FinishCommandList(&sp14);
     DC_FlushRange(mUnk_10, 0x20);

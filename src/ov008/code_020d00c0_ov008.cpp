@@ -141,7 +141,7 @@ void CBrowserScene::LoadResource() {
     mUnk_14 = 0;
     mUnk_18 = 0;
     mUnk_1c = 0;
-    mUnk_2b84 = data_020bd444.mUnk_00.func_0202272c();
+    mUnk_2b84 = data_020bd444.mUnk_00.GetRowCount();
     for (v2 = 0; v2 < mUnk_2b84; v2++) {
         mUnk_23b4[v2] = -1;
     }

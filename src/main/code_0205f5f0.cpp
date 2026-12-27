@@ -35,7 +35,7 @@ void UnkStruct_020bd4e8::func_0205f600(s32 a1) {
 }
 
 struct Unk0205f634 *UnkStruct_020bd4e8::func_0205f634(s32 a1) {
-    return (struct Unk0205f634 *) mUnk_00.func_02022754(a1);
+    return (struct Unk0205f634 *) mUnk_00.GetRow(a1);
 }
 
 s32 UnkStruct_020bd4e8::func_0205f640(s32 a1) {

@@ -11,7 +11,7 @@
 
 class IDrawableListener;
 struct Unk020305c4;
-struct Unk02030ad0;
+struct EnvEffectParamRecord;
 struct Unk020320b8;
 struct Unk020320b8B;
 struct Unk02032314;
@@ -52,7 +52,7 @@ struct Unk02032314 {
     /* 20 */ struct Unk020031ac mUnk_20;
     /* 28 */ struct Unk020031ac mUnk_28;
     /* 30 */ u8 pad_30[0x10];
-    /* 40 */ struct Unk02030ad0B mUnk_40;
+    /* 40 */ struct AlphaRamp mUnk_40;
     /* 4c */ struct Unk020305c4B mUnk_4c;
 };
 
@@ -63,19 +63,19 @@ public:
     virtual ~CEnvEffectAvalanche();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v6();
-    virtual void func_v7(void *a1);
-    virtual void func_v8(u32 a1);
-    virtual void func_v9();
-    virtual void func_v19();
-    virtual void func_v20();
+    virtual void Reset();
+    virtual void Setup(void *a1);
+    virtual void Update(u32 a1);
+    virtual void Release();
+    virtual void Start();
+    virtual void Stop();
     virtual void func_v27();
     void func_020318ec(s32 a1, s32 a2);
     void func_020319ac();
     void func_020320b8();
     s32 func_02032314(s32 a1, s32 a2, s32 a3);
 
-    /* 0cc */ struct Unk020293ecB mUnk_cc;
+    /* 0cc */ struct EnvEffectQuad mUnk_cc;
     /* 0e8 */ u8 pad_e8[0x4];
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ s32 mUnk_f0;
@@ -84,22 +84,22 @@ public:
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ u8 pad_100[0x8];
     /* 108 */ s32 mUnk_108;
-    /* 10c */ struct Unk02030ad0 *mUnk_10c[4];
+    /* 10c */ struct EnvEffectParamRecord *mUnk_10c[4];
     /* 11c */ struct Unk020305c4 *mUnk_11c[4];
     /* 12c */ CTexture *mUnk_12c[4];
     /* 13c */ struct TexturePalette *mUnk_13c[4];
     /* 14c */ u8 pad_14c[0x40];
     /* 18c */ struct Unk02030fe4 mUnk_18c;
     /* 19c */ u8 pad_19c[0x30];
-    /* 1cc */ struct Unk02030ad0B mUnk_1cc;
+    /* 1cc */ struct AlphaRamp mUnk_1cc;
     /* 1d8 */ u8 pad_1d8[0x4];
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ struct Unk020320b8 *mUnk_1e0;
     /* 1e4 */ struct Unk020320b8B *mUnk_1e4;
-    /* 1e8 */ struct Unk02029298B mUnk_1e8;
-    /* 20c */ struct Unk020293ecB mUnk_20c;
-    /* 228 */ struct Unk02029298B mUnk_228;
-    /* 24c */ struct Unk020293ecB mUnk_24c;
+    /* 1e8 */ struct EnvEffectMaterial mUnk_1e8;
+    /* 20c */ struct EnvEffectQuad mUnk_20c;
+    /* 228 */ struct EnvEffectMaterial mUnk_228;
+    /* 24c */ struct EnvEffectQuad mUnk_24c;
     /* 268 */ struct Unk02032314 *mUnk_268;
     /* 26c */ struct Unk020320b8B *mUnk_26c;
 };

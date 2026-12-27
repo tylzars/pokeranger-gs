@@ -32,12 +32,12 @@ const struct Unk0209bdb8 data_0209c13c = {3, {0, 0}, 0x100, 0x200, 0x400};
 
 CEnvEffectRuinThunderFilter::CEnvEffectRuinThunderFilter() {}
 
-void CEnvEffectRuinThunderFilter::func_v7(void *p) {
+void CEnvEffectRuinThunderFilter::Setup(void *p) {
     struct Unk02033dd8B *a1 = (struct Unk02033dd8B *) p;
-    mUnk_7c = a1->mUnk_28;
+    mEffectId = a1->mUnk_28;
     func_02030dc8(&data_0209c13c, &mUnk_130);
-    mUnk_a8.mUnk_18 = 1;
-    mUnk_a8.mUnk_20 = 0x7fff;
+    mMaterial.mAlpha = 1;
+    mMaterial.mColor = 0x7fff;
     CEnvEffectFilterBase::func_v28(a1);
     if (a1->mUnk_24 == 5) {
         mUnk_e8 = 3;
@@ -56,32 +56,32 @@ void CEnvEffectRuinThunderFilter::func_v27() {
     u32 v4;
     u16 v5;
 
-    a0->CEnvEffectBase::func_v18(1, -1);
+    a0->CEnvEffectBase::SetVisible(1, -1);
     v1 = a0->mUnk_e8;
     switch (v1) {
         case 3:
             a0->mUnk_14c = 0x100;
-            a0->mUnk_a8.mUnk_18 = 8;
-            a0->mUnk_a8.mUnk_20 = 0;
+            a0->mMaterial.mAlpha = 8;
+            a0->mMaterial.mColor = 0;
             a0->mUnk_e8 = 4;
             break;
         case 4:
             if (a0->mUnk_14c == 0) {
                 func_02030dc8(&data_0209c146, &a0->mUnk_130);
-                a0->mUnk_a8.mUnk_20 = 0x7fff;
-                a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
+                a0->mMaterial.mColor = 0x7fff;
+                a0->mMaterial.mAlpha = a0->mUnk_130.mAlpha;
                 a0->mUnk_e8 = 5;
             }
             break;
         case 5:
             if (a0->mUnk_130.func_02030e3c(0) == 1) {
-                a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
+                a0->mMaterial.mAlpha = a0->mUnk_130.mAlpha;
                 a0->mUnk_e8 = 3;
             }
             break;
         case 0:
-            a0->mUnk_a8.mUnk_18 = 0x10;
-            a0->mUnk_a8.mUnk_20 = 0;
+            a0->mMaterial.mAlpha = 0x10;
+            a0->mMaterial.mColor = 0;
             a0->mUnk_14c = (MATH_Rand16_i(&gRandContext, 0x2) + 2) * 0x1e;
             a0->mUnk_e8 = 1;
             break;
@@ -91,8 +91,8 @@ void CEnvEffectRuinThunderFilter::func_v27() {
                 a0->mUnk_14c = v3 - 1;
             } else {
                 func_02030dc8(&data_0209c13c, &a0->mUnk_130);
-                a0->mUnk_a8.mUnk_20 = 0x7fff;
-                a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
+                a0->mMaterial.mColor = 0x7fff;
+                a0->mMaterial.mAlpha = a0->mUnk_130.mAlpha;
                 a0->mUnk_e8 = 2;
             }
             break;
@@ -107,14 +107,14 @@ void CEnvEffectRuinThunderFilter::func_v27() {
                     a0->mUnk_e8 = 0;
                 }
             } else {
-                a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
+                a0->mMaterial.mAlpha = a0->mUnk_130.mAlpha;
             }
             break;
     }
-    a0->func_020292c4(&a0->mUnk_a8);
+    a0->func_020292c4(&a0->mMaterial);
 }
 
-void CEnvEffectRuinThunderFilter::func_v19() {
+void CEnvEffectRuinThunderFilter::Start() {
     mUnk_14c = 0;
     mUnk_e8 = 4;
 }

@@ -779,21 +779,21 @@ void CFieldPokemon::func_v39() {
     if (v2 != 0) {
         v1 = v2->GetTile(v2->GetTileIndexAtPosition(GetPosition()));
     }
-    UnkStruct_02023088 b;
+    EnvEffectParams b;
     v3 = GetPosition();
-    b.mUnk_34.mUnk_00 = v3->mUnk_00;
-    b.mUnk_34.mUnk_04 = v3->mUnk_04;
+    b.mPosition.mUnk_00 = v3->mUnk_00;
+    b.mPosition.mUnk_04 = v3->mUnk_04;
     switch (v1) {
         case 2:
         case 5:
-            b.mUnk_02 = 0x90;
-            data_020b6468.func_020237f0((&b));
-            b.mUnk_02 = 0x91;
-            data_020b6468.func_020237f0((&b));
+            b.mEffectId = 0x90;
+            gEnvEffectManage.SpawnEffect((&b));
+            b.mEffectId = 0x91;
+            gEnvEffectManage.SpawnEffect((&b));
             break;
         case 1:
-            b.mUnk_02 = 0x8e;
-            data_020b6468.func_020237f0((&b));
+            b.mEffectId = 0x8e;
+            gEnvEffectManage.SpawnEffect((&b));
             break;
         case 0:
         case 3:
@@ -801,8 +801,8 @@ void CFieldPokemon::func_v39() {
         case 8:
         case 9:
         case 0xb:
-            b.mUnk_02 = 0x8d;
-            data_020b6468.func_020237f0((&b));
+            b.mEffectId = 0x8d;
+            gEnvEffectManage.SpawnEffect((&b));
             break;
         case 6:
         case 7:

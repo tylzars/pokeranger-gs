@@ -139,7 +139,7 @@ void CSkyCaptureAfterState::Proc(CSkyContext *param_1, s32 a2) {
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            data_020b6468.func_020266bc(5, -1);
+            gEnvEffectManage.StartEffect(5, -1);
             v2 = data_020bd31c;
             v2->mUnk_1618 = 0;
             v2->func_0205a3a4(1);
