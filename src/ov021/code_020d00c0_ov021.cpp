@@ -304,7 +304,7 @@ s32 CNameEntryUsScene::Update() {
                 s32 a = -1;
                 s32 b = -1;
                 if (q->mPressed) {
-                    struct Unk020d0b0c c[2] = {
+                    struct TouchRect c[2] = {
                         {40, 93, 80, 19},
                         {136, 93, 80, 19},
                     };

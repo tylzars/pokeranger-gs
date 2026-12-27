@@ -10,7 +10,7 @@
 class CMapScene : public CScene {
 public:
     CMapScene();
-    s32 func_ov010_020d12d4();
+    BOOL UpdateAreaButtons();
     virtual ~CMapScene();
     virtual s32 Update();
     virtual void Draw();
@@ -21,20 +21,21 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ struct ScreenCopy mUnk_239c;
-    /* 23b0 */ s32 mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
+    /* 0010 */ s32 mState;
+    /* 0014 */ MenuManager mMenuManager;
+    /* 239c */ struct ScreenCopy mScreenCopy;
+    /* 23b0 */ s32 mSelectedIndex;
+    /* 23b4 */ s32 mPressedIndex;
+    /* 23b8 */ s32 mHidesFirstAreas;
+// save values 2, 3 and 4
     /* 23bc */ s32 mUnk_23bc;
     /* 23c0 */ s32 mUnk_23c0;
     /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8[35];
-    /* 2454 */ s32 mUnk_2454;
-    /* 2458 */ s32 mUnk_2458;
-    /* 245c */ s32 mUnk_245c;
-    /* 2460 */ PokemonDetail mUnk_2460;
+    /* 23c8 */ s32 mAreaFlags[35];
+    /* 2454 */ s32 mNextSceneId;
+    /* 2458 */ BOOL mShowsPokemonDetail;
+    /* 245c */ s32 mAreaButtonCount;
+    /* 2460 */ PokemonDetail mPokemonDetail;
 };
 
-extern s32 data_ov010_020d1b08[];
+extern s32 gMapMarkerPositions[];

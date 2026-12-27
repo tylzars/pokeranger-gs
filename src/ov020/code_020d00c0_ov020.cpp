@@ -284,7 +284,7 @@ s32 CNameEntryScene::Update() {
                 s32 v5 = -1;
                 s32 v6 = -1;
                 if (v4->mPressed) {
-                    Unk020d0b0c v7[2] = {{0x28, 0x5d, 0x50, 0x13}, {0x88, 0x5d, 0x50, 0x13}};
+                    TouchRect v7[2] = {{0x28, 0x5d, 0x50, 0x13}, {0x88, 0x5d, 0x50, 0x13}};
                     s32 v8;
                     s32 v9 = v4->mX;
                     s32 v10 = v4->mY;

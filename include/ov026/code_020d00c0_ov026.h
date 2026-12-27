@@ -197,6 +197,6 @@ struct TwoButtonPrompt {
     /* 20 */ s32 mState;
     /* 24 */ s32 mStateFrames;
     /* 28 */ s32 mTouchedIndex;
-    /* 2c */ struct Unk020d0b0c mFirstButtonRect;
-    /* 3c */ struct Unk020d0b0c mSecondButtonRect;
+    /* 2c */ struct TouchRect mFirstButtonRect;
+    /* 3c */ struct TouchRect mSecondButtonRect;
 };

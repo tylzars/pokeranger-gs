@@ -55,14 +55,14 @@
 #include "main/scene_ids.h"
 
 CFieldMenuScene::CFieldMenuScene() {
-    SoundManager *v1 = &gSoundManager;
+    SoundManager *sound = &gSoundManager;
 
-    v1->func_02021d7c();
-    if (v1->IsSeqPlaying(0x30) == 0) {
-        v1->LoadSeqGroupTwin(0x31);
-        v1->StartSeq(0x30, 0);
+    sound->func_02021d7c();
+    if (sound->IsSeqPlaying(0x30) == FALSE) {
+        sound->LoadSeqGroupTwin(0x31);
+        sound->StartSeq(0x30, 0);
     }
-    mUnk_239c.SetMenuManager(&mUnk_14);
+    mPartyList.SetMenuManager(&mMenuManager);
 }
 
 CFieldMenuScene::~CFieldMenuScene() {}
@@ -76,133 +76,133 @@ void CFieldMenuScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
-    BgControl b28;
-    struct BgControlParams b0;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    b28.SetBg(0);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 0;
-    b0.mCharBase = 3;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
-    b28.SetBg(2);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 3;
-    b0.mScreenBase = 1;
-    b0.mCharBase = 1;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
-    b28.SetBg(3);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 3;
-    b0.mCharBase = 1;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
+    bgControl.SetBg(0);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 3;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(2);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 3;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(3);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(0, 0);
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
     GX_SetVisiblePlane(0x1d);
-    InitPartyListSubScreen(&mUnk_239c);
+    InitPartyListSubScreen(&mPartyList);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
 }
 
 void CFieldMenuScene::LoadResource() {
-    CFieldMenuScene *a0 = this;
-    MessageFiles *v1;
-    s32 v2;
-    SaveData *v3;
-    SaveData *v4;
+    CFieldMenuScene *self = this;
+    MessageFiles *messages;
+    s32 openBits;
+    SaveData *unused;
+    SaveData *unusedSecond;
 
     gBinaryFileLoadManage->SetAsync(0, "FieldMenuScene.cpp", 0xa1, __FUNCTION__);
-    v1 = &gMessageFiles;
-    v2 = gSaveData.GetSaveValue(0xa);
-    a0->mUnk_24e8 = v2 & 1;
-    a0->mUnk_24ec = v2 & 0x40;
-    a0->mUnk_24f0 = v2 & 2;
-    a0->mUnk_24f4 = v2 & 4;
-    a0->mUnk_24f8 = v2 & 8;
-    a0->mUnk_24fc = v2 & 0x10;
-    a0->mUnk_2500 = v2 & 0x20;
-    v1->FindOrLoad(0x10000e5);
-    a0->mUnk_10 = 0;
-    a0->mUnk_2504 = -1;
-    a0->mUnk_14.Init(1, 0);
-    a0->mUnk_14.StartLoadMenu(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
-    a0->mUnk_14.SetButtonAnimation(0, 1, gSaveData.GetSaveValue_inline2());
-    a0->mUnk_14.SetButtonVisible(0, 2, gSaveData.GetSaveValue_inline()->mShowsPartner);
-    if (a0->mUnk_24e8 == 0) {
-        a0->mUnk_14.SetButtonVisible(0, 4, 0);
-        a0->mUnk_14.QueueScreenCopy(0, 0x12);
+    messages = &gMessageFiles;
+    openBits = gSaveData.GetSaveValue(0xa);
+    self->mCanOpenStylerCustom = openBits & 1;
+    self->mCanOpenSignMemo = openBits & 0x40;
+    self->mCanOpenQuest = openBits & 2;
+    self->mCanOpenBrowser = openBits & 4;
+    self->mCanOpenMap = openBits & 8;
+    self->mCanOpenDictionary = openBits & 0x10;
+    self->mCanSuspend = openBits & 0x20;
+    messages->FindOrLoad(0x10000e5);
+    self->mState = FIELD_MENU_SCENE_STATE_INPUT;
+    self->mChosenItem = -1;
+    self->mMenuManager.Init(1, 0);
+    self->mMenuManager.StartLoadMenu(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
+    self->mMenuManager.SetButtonAnimation(0, 1, gSaveData.GetSaveValue_inline2());
+    self->mMenuManager.SetButtonVisible(0, 2, gSaveData.GetSaveValue_inline()->mShowsPartner);
+    if (self->mCanOpenStylerCustom == 0) {
+        self->mMenuManager.SetButtonVisible(0, 4, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, 0x12);
     }
-    if (a0->mUnk_24ec == 0) {
-        a0->mUnk_14.SetButtonVisible(0, 5, 0);
-        a0->mUnk_14.QueueScreenCopy(0, 0x13);
+    if (self->mCanOpenSignMemo == 0) {
+        self->mMenuManager.SetButtonVisible(0, 5, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, 0x13);
     }
-    if (a0->mUnk_24f0 == 0) {
-        a0->mUnk_14.SetButtonVisible(0, 6, 0);
-        a0->mUnk_14.QueueScreenCopy(0, 0x14);
+    if (self->mCanOpenQuest == 0) {
+        self->mMenuManager.SetButtonVisible(0, 6, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, 0x14);
     }
-    if (a0->mUnk_24f4 == 0) {
-        a0->mUnk_14.SetButtonVisible(0, 7, 0);
-        a0->mUnk_14.QueueScreenCopy(0, 0x15);
+    if (self->mCanOpenBrowser == 0) {
+        self->mMenuManager.SetButtonVisible(0, 7, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, 0x15);
     }
-    if (a0->mUnk_24f8 == 0) {
-        a0->mUnk_14.SetButtonVisible(0, 8, 0);
-        a0->mUnk_14.QueueScreenCopy(0, 0x16);
+    if (self->mCanOpenMap == 0) {
+        self->mMenuManager.SetButtonVisible(0, 8, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, 0x16);
     }
-    if (a0->mUnk_24fc == 0) {
-        a0->mUnk_14.SetButtonVisible(0, 9, 0);
-        a0->mUnk_14.QueueScreenCopy(0, 0x17);
+    if (self->mCanOpenDictionary == 0) {
+        self->mMenuManager.SetButtonVisible(0, 9, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, 0x17);
     }
-    if (a0->mUnk_2500 == 0) {
-        a0->mUnk_14.QueueScreenCopy(0, 0x18);
+    if (self->mCanSuspend == 0) {
+        self->mMenuManager.QueueScreenCopy(0, 0x18);
     }
-    a0->mUnk_14.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0xc, 1, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0x12, 7, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0x13, 8, 0x1000115, -1, -1);
-    a0->mUnk_14.InitLabelTextBox(0, 0x14, 9, 0x1000115, -1, -1);
-    a0->mUnk_14.PrintLabelText(0, 0xb, v1->GetMessage(0x10000e5, 1), 0x2a, 0, 1, 1, 0);
-    a0->mUnk_14.PrintLabelText(0, 0xc, v1->GetMessage(0x10000e5, 3), 0x28, 0, 1, 1, 0);
-    if (a0->mUnk_24e8 != 0) {
-        a0->mUnk_14.PrintLabelText(0, 0xd, v1->GetMessage(0x10000e5, 2), 0x28, 0, 1, 1, 0);
+    self->mMenuManager.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0xc, 1, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x12, 7, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x13, 8, 0x1000115, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x14, 9, 0x1000115, -1, -1);
+    self->mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000e5, 1), 0x2a, 0, 1, 1, FALSE);
+    self->mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000e5, 3), 0x28, 0, 1, 1, FALSE);
+    if (self->mCanOpenStylerCustom != 0) {
+        self->mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000e5, 2), 0x28, 0, 1, 1, FALSE);
     }
-    if (a0->mUnk_24ec != 0) {
-        a0->mUnk_14.PrintLabelText(0, 0xe, v1->GetMessage(0x10000e5, 9), 0x28, 0, 1, 1, 0);
+    if (self->mCanOpenSignMemo != 0) {
+        self->mMenuManager.PrintLabelText(0, 0xe, messages->GetMessage(0x10000e5, 9), 0x28, 0, 1, 1, FALSE);
     }
-    if (a0->mUnk_24f0 != 0) {
-        a0->mUnk_14.PrintLabelText(0, 0xf, v1->GetMessage(0x10000e5, 4), 0x28, 0, 1, 1, 0);
+    if (self->mCanOpenQuest != 0) {
+        self->mMenuManager.PrintLabelText(0, 0xf, messages->GetMessage(0x10000e5, 4), 0x28, 0, 1, 1, FALSE);
     }
-    if (a0->mUnk_24f4 != 0) {
-        a0->mUnk_14.PrintLabelText(0, 0x10, v1->GetMessage(0x10000e5, 5), 0x28, 0, 1, 1, 0);
+    if (self->mCanOpenBrowser != 0) {
+        self->mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(0x10000e5, 5), 0x28, 0, 1, 1, FALSE);
     }
-    if (a0->mUnk_24f8 != 0) {
-        a0->mUnk_14.PrintLabelText(0, 0x11, v1->GetMessage(0x10000e5, 6), 0x28, 0, 1, 1, 0);
+    if (self->mCanOpenMap != 0) {
+        self->mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(0x10000e5, 6), 0x28, 0, 1, 1, FALSE);
     }
-    if (a0->mUnk_24fc != 0) {
-        a0->mUnk_14.PrintLabelText(0, 0x12, v1->GetMessage(0x10000e5, 7), 0x28, 0, 1, 1, 0);
+    if (self->mCanOpenDictionary != 0) {
+        self->mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(0x10000e5, 7), 0x28, 0, 1, 1, FALSE);
     }
-    if (a0->mUnk_2500 != 0) {
-        a0->mUnk_14.PrintLabelText(0, 0x13, v1->GetMessage(0x10000e5, 8), 0x29, 6, 1, 1, 0);
+    if (self->mCanSuspend != 0) {
+        self->mMenuManager.PrintLabelText(0, 0x13, messages->GetMessage(0x10000e5, 8), 0x29, 6, 1, 1, FALSE);
     }
-    a0->mUnk_14.PrintLabelText(0, 0x14, v1->GetMessage(0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
-    a0->mUnk_250c = -1;
-    a0->mUnk_2508 = gSaveData.GetSceneArg(0);
-    (a0)->func_ov016_020d19e0();
-    a0->mUnk_239c.Init();
+    self->mMenuManager.PrintLabelText(0, 0x14, messages->GetMessage(0x10000e5, 0xa), 0x24, 2, 3, 1, FALSE);
+    self->mPrevCursorIndex = -1;
+    self->mCursorIndex = gSaveData.GetSceneArg(0);
+    (self)->SetCursor();
+    self->mPartyList.Init();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
@@ -210,209 +210,211 @@ void CFieldMenuScene::LoadResource() {
 }
 
 void CFieldMenuScene::ReleaseResource() {
-    mUnk_14.Release();
-    ReleasePartyList(&mUnk_239c);
+    mMenuManager.Release();
+    ReleasePartyList(&mPartyList);
     gMessageFiles.UnloadAll();
 }
 
 s32 CFieldMenuScene::Update() {
-    CTouchPanel *p = gTouchInput.GetTouchPanel();
-    MessageFiles *r = &gMessageFiles;
-    SoundManager *t = &gSoundManager;
+    CTouchPanel *touch = gTouchInput.GetTouchPanel();
+    MessageFiles *messages = &gMessageFiles;
+    SoundManager *sound = &gSoundManager;
 
-    if (mUnk_10 == 0 && gScreenFaders.IsFading(0)) {
-        mUnk_14.Update(0x1000);
+    if (mState == FIELD_MENU_SCENE_STATE_INPUT && gScreenFaders.IsFading(0)) {
+        mMenuManager.Update(0x1000);
         return -2;
     }
-    mUnk_14.Update(0x1000);
-    mUnk_239c.NopPartyList();
-    if (mUnk_10 == 0) {
-        s32 a = -1;
-        mUnk_2504 = -1;
-        mUnk_24e4 = -2;
-        s32 b[9] = {-1, -1, 0, 1, 2, 3, 4, 5, 6};
-        s32 c[9] = {2, 3, 4, 5, 6, 7, 8, 8, -1};
-        s32 d[9] = {-1, 0, -1, 2, -1, 4, -1, 6, -1};
-        s32 e[9] = {1, -1, 3, -1, 5, -1, 7, -1, -1};
-        CPadKey *k = &gKeyInput.mPad;
-        if (k->func_ov016_020d0b0c_inline(0x40) || k->func_ov016_020d0b0c_inline2(0x40)) {
-            a = b[mUnk_2508];
-            if (a == 6 && (mUnk_250c == 6 || mUnk_250c == 7)) {
-                a = mUnk_250c;
+    mMenuManager.Update(0x1000);
+    mPartyList.NopPartyList();
+    if (mState == FIELD_MENU_SCENE_STATE_INPUT) {
+        s32 nextIndex = -1;
+        mChosenItem = -1;
+        mNextSceneId = -2;
+        s32 upItems[9] = {-1, -1, 0, 1, 2, 3, 4, 5, 6};
+        s32 downItems[9] = {2, 3, 4, 5, 6, 7, 8, 8, -1};
+        s32 leftItems[9] = {-1, 0, -1, 2, -1, 4, -1, 6, -1};
+        s32 rightItems[9] = {1, -1, 3, -1, 5, -1, 7, -1, -1};
+        CPadKey *keys = &gKeyInput.mPad;
+        if (keys->func_ov016_020d0b0c_inline(0x40) || keys->func_ov016_020d0b0c_inline2(0x40)) {
+            nextIndex = upItems[mCursorIndex];
+            if (nextIndex == 6 && (mPrevCursorIndex == 6 || mPrevCursorIndex == 7)) {
+                nextIndex = mPrevCursorIndex;
             }
-        } else if (k->func_ov016_020d0b0c_inline(0x80) || k->func_ov016_020d0b0c_inline2(0x80)) {
-            a = c[mUnk_2508];
-            if (a == 8 && mUnk_2500 == 0) {
-                a = -1;
+        } else if (keys->func_ov016_020d0b0c_inline(0x80) || keys->func_ov016_020d0b0c_inline2(0x80)) {
+            nextIndex = downItems[mCursorIndex];
+            if (nextIndex == 8 && mCanSuspend == 0) {
+                nextIndex = -1;
             }
-        } else if (k->func_ov016_020d0b0c_inline(0x20) || k->func_ov016_020d0b0c_inline2(0x20)) {
-            a = d[mUnk_2508];
-        } else if (k->func_ov016_020d0b0c_inline(0x10) || k->func_ov016_020d0b0c_inline2(0x10)) {
-            a = e[mUnk_2508];
+        } else if (keys->func_ov016_020d0b0c_inline(0x20) || keys->func_ov016_020d0b0c_inline2(0x20)) {
+            nextIndex = leftItems[mCursorIndex];
+        } else if (keys->func_ov016_020d0b0c_inline(0x10) || keys->func_ov016_020d0b0c_inline2(0x10)) {
+            nextIndex = rightItems[mCursorIndex];
         }
-        if (a >= 0) {
-            t->StartSeqArc(0xf2);
-            mUnk_250c = mUnk_2508;
-            mUnk_2508 = a;
-            func_ov016_020d19e0();
+        if (nextIndex >= 0) {
+            sound->StartSeqArc(0xf2);
+            mPrevCursorIndex = mCursorIndex;
+            mCursorIndex = nextIndex;
+            SetCursor();
             return -2;
         }
-        struct Unk020d0b0c f[9] = {
+        struct TouchRect rects[9] = {
             {0x08, 0x10, 0x78, 0x30}, {0x80, 0x20, 0x78, 0x20}, {0x08, 0x40, 0x78, 0x20},
             {0x80, 0x40, 0x78, 0x20}, {0x08, 0x60, 0x78, 0x20}, {0x80, 0x60, 0x78, 0x20},
             {0x08, 0x80, 0x78, 0x20}, {0x80, 0x80, 0x78, 0x20}, {0x50, 0xa0, 0x60, 0x18},
         };
-        if (p->mPressed) {
+        if (touch->mPressed) {
             s32 i;
-            s32 g = p->mX;
-            s32 h = p->mY;
+            s32 x = touch->mX;
+            s32 y = touch->mY;
             for (i = 0; i < 9; i++) {
-                if (f[i].func_ov016_020d0b0c_inline4(g, h)) {
-                    mUnk_2504 = i;
-                    mUnk_250c = mUnk_2508;
-                    mUnk_2508 = i;
-                    func_ov016_020d19e0();
+                if (rects[i].func_ov016_020d0b0c_inline4(x, y)) {
+                    mChosenItem = i;
+                    mPrevCursorIndex = mCursorIndex;
+                    mCursorIndex = i;
+                    SetCursor();
                     break;
                 }
             }
         }
-        if (!mUnk_14.GetPressedButtonId(1)) {
-            mUnk_2504 = 9;
+        if (!mMenuManager.GetPressedButtonId(1)) {
+            mChosenItem = 9;
         }
         if (gKeyInput.mPad.func_ov016_020d0b0c_inline(2)) {
-            mUnk_2504 = 9;
+            mChosenItem = 9;
         } else if (gKeyInput.mPad.func_ov016_020d0b0c_inline(1)) {
-            mUnk_2504 = mUnk_2508;
+            mChosenItem = mCursorIndex;
         }
-        switch (mUnk_2504) {
+// items: 0 player status, 1 release, 2 styler custom, 3 sign memo, 4 quest, 5 browser, 6 map, 7 dictionary, 8
+// suspend, 9 back to the field
+        switch (mChosenItem) {
             case 0:
-                mUnk_14.QueueScreenCopy(0, 1);
-                mUnk_14.ClearLabel(0, 11, 0);
-                mUnk_14.PrintLabelText(0, 11, r->GetMessage(0x010000e5, 1), 43, 2, 1, 1, 0);
-                mUnk_14.func_ov016_020d0b0c_inline5(0, 1, 1, 2);
-                mUnk_14.func_ov016_020d0b0c_inline5(0, 2, 1, 2);
-                mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                t->StartSeqArc(0xe6);
-                mUnk_24e4 = SCENE_ID_PLAYER_STATUS;
+                mMenuManager.QueueScreenCopy(0, 1);
+                mMenuManager.ClearLabel(0, 11, 0);
+                mMenuManager.PrintLabelText(0, 11, messages->GetMessage(0x010000e5, 1), 43, 2, 1, 1, FALSE);
+                mMenuManager.func_ov016_020d0b0c_inline5(0, 1, 1, 2);
+                mMenuManager.func_ov016_020d0b0c_inline5(0, 2, 1, 2);
+                mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                sound->StartSeqArc(0xe6);
+                mNextSceneId = SCENE_ID_PLAYER_STATUS;
                 break;
             case 1:
-                mUnk_14.QueueScreenCopy(0, 3);
-                mUnk_14.ClearLabel(0, 12, 0);
-                mUnk_14.PrintLabelText(0, 12, r->GetMessage(0x010000e5, 3), 41, 2, 1, 1, 0);
-                mUnk_14.func_ov016_020d0b0c_inline5(0, 3, 1, 2);
-                mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                t->StartSeqArc(0xe6);
-                mUnk_24e4 = SCENE_ID_RELEASE;
+                mMenuManager.QueueScreenCopy(0, 3);
+                mMenuManager.ClearLabel(0, 12, 0);
+                mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x010000e5, 3), 41, 2, 1, 1, FALSE);
+                mMenuManager.func_ov016_020d0b0c_inline5(0, 3, 1, 2);
+                mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                sound->StartSeqArc(0xe6);
+                mNextSceneId = SCENE_ID_RELEASE;
                 break;
             case 2:
-                if (mUnk_24e8) {
-                    mUnk_14.QueueScreenCopy(0, 5);
-                    mUnk_14.ClearLabel(0, 13, 0);
-                    mUnk_14.PrintLabelText(0, 13, r->GetMessage(0x010000e5, 2), 41, 2, 1, 1, 0);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 4, 1, 2);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    t->StartSeqArc(0xe6);
+                if (mCanOpenStylerCustom) {
+                    mMenuManager.QueueScreenCopy(0, 5);
+                    mMenuManager.ClearLabel(0, 13, 0);
+                    mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x010000e5, 2), 41, 2, 1, 1, FALSE);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 4, 1, 2);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    sound->StartSeqArc(0xe6);
                     gSaveData.SetSaveValue(0x21, 0);
-                    mUnk_24e4 = SCENE_ID_STYLER_CUSTOM;
+                    mNextSceneId = SCENE_ID_STYLER_CUSTOM;
                 } else {
-                    t->StartSeqArc(0xe1);
+                    sound->StartSeqArc(0xe1);
                 }
                 break;
             case 3:
-                if (mUnk_24ec) {
-                    mUnk_14.QueueScreenCopy(0, 7);
-                    mUnk_14.ClearLabel(0, 14, 0);
-                    mUnk_14.PrintLabelText(0, 14, r->GetMessage(0x010000e5, 9), 41, 2, 1, 1, 0);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 5, 1, 2);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    t->StartSeqArc(0xe6);
-                    mUnk_24e4 = SCENE_ID_SIGN_MEMO;
+                if (mCanOpenSignMemo) {
+                    mMenuManager.QueueScreenCopy(0, 7);
+                    mMenuManager.ClearLabel(0, 14, 0);
+                    mMenuManager.PrintLabelText(0, 14, messages->GetMessage(0x010000e5, 9), 41, 2, 1, 1, FALSE);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 5, 1, 2);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    sound->StartSeqArc(0xe6);
+                    mNextSceneId = SCENE_ID_SIGN_MEMO;
                 } else {
-                    t->StartSeqArc(0xe1);
+                    sound->StartSeqArc(0xe1);
                 }
                 break;
             case 4:
-                if (mUnk_24f0) {
-                    mUnk_14.QueueScreenCopy(0, 9);
-                    mUnk_14.ClearLabel(0, 15, 0);
-                    mUnk_14.PrintLabelText(0, 15, r->GetMessage(0x010000e5, 4), 41, 2, 1, 1, 0);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 6, 1, 2);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    t->StartSeqArc(0xe6);
-                    mUnk_24e4 = SCENE_ID_QUEST;
+                if (mCanOpenQuest) {
+                    mMenuManager.QueueScreenCopy(0, 9);
+                    mMenuManager.ClearLabel(0, 15, 0);
+                    mMenuManager.PrintLabelText(0, 15, messages->GetMessage(0x010000e5, 4), 41, 2, 1, 1, FALSE);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 6, 1, 2);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    sound->StartSeqArc(0xe6);
+                    mNextSceneId = SCENE_ID_QUEST;
                 } else {
-                    t->StartSeqArc(0xe1);
+                    sound->StartSeqArc(0xe1);
                 }
                 break;
             case 5:
-                if (mUnk_24f4) {
-                    mUnk_14.QueueScreenCopy(0, 11);
-                    mUnk_14.ClearLabel(0, 16, 0);
-                    mUnk_14.PrintLabelText(0, 16, r->GetMessage(0x010000e5, 5), 41, 2, 1, 1, 0);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 7, 1, 2);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                if (mCanOpenBrowser) {
+                    mMenuManager.QueueScreenCopy(0, 11);
+                    mMenuManager.ClearLabel(0, 16, 0);
+                    mMenuManager.PrintLabelText(0, 16, messages->GetMessage(0x010000e5, 5), 41, 2, 1, 1, FALSE);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 7, 1, 2);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
-                    t->StartSeqArc(0xe6);
-                    mUnk_24e4 = SCENE_ID_BROWSER;
+                    sound->StartSeqArc(0xe6);
+                    mNextSceneId = SCENE_ID_BROWSER;
                 } else {
-                    t->StartSeqArc(0xe1);
+                    sound->StartSeqArc(0xe1);
                 }
                 break;
             case 6:
-                if (mUnk_24f8) {
-                    mUnk_14.QueueScreenCopy(0, 13);
-                    mUnk_14.ClearLabel(0, 17, 0);
-                    mUnk_14.PrintLabelText(0, 17, r->GetMessage(0x010000e5, 6), 41, 2, 1, 1, 0);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 8, 1, 2);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                if (mCanOpenMap) {
+                    mMenuManager.QueueScreenCopy(0, 13);
+                    mMenuManager.ClearLabel(0, 17, 0);
+                    mMenuManager.PrintLabelText(0, 17, messages->GetMessage(0x010000e5, 6), 41, 2, 1, 1, FALSE);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 8, 1, 2);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
-                    t->StartSeqArc(0xe6);
-                    mUnk_24e4 = SCENE_ID_MAP;
+                    sound->StartSeqArc(0xe6);
+                    mNextSceneId = SCENE_ID_MAP;
                 } else {
-                    t->StartSeqArc(0xe1);
+                    sound->StartSeqArc(0xe1);
                 }
                 break;
             case 7:
-                if (mUnk_24fc) {
-                    mUnk_14.QueueScreenCopy(0, 15);
-                    mUnk_14.ClearLabel(0, 18, 0);
-                    mUnk_14.PrintLabelText(0, 18, r->GetMessage(0x010000e5, 7), 41, 2, 1, 1, 0);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 9, 1, 2);
-                    mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    t->StartSeqArc(0xe6);
-                    mUnk_24e4 = SCENE_ID_DICTIONARY;
+                if (mCanOpenDictionary) {
+                    mMenuManager.QueueScreenCopy(0, 15);
+                    mMenuManager.ClearLabel(0, 18, 0);
+                    mMenuManager.PrintLabelText(0, 18, messages->GetMessage(0x010000e5, 7), 41, 2, 1, 1, FALSE);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 9, 1, 2);
+                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    sound->StartSeqArc(0xe6);
+                    mNextSceneId = SCENE_ID_DICTIONARY;
                 } else {
-                    t->StartSeqArc(0xe1);
+                    sound->StartSeqArc(0xe1);
                 }
                 break;
             case 8:
-                if (mUnk_2500) {
-                    mUnk_14.QueueScreenCopy(0, 17);
-                    mUnk_14.ClearLabel(0, 19, 0);
-                    mUnk_14.PrintLabelText(0, 19, r->GetMessage(0x010000e5, 8), 41, 7, 1, 1, 0);
-                    mUnk_14.func_ov016_020d0b0c_inline3(0, 10, 0, 1);
-                    t->StartSeqArc(0xe6);
-                    mUnk_24e4 = SCENE_ID_FIELD_MENU_SUSPEND;
+                if (mCanSuspend) {
+                    mMenuManager.QueueScreenCopy(0, 17);
+                    mMenuManager.ClearLabel(0, 19, 0);
+                    mMenuManager.PrintLabelText(0, 19, messages->GetMessage(0x010000e5, 8), 41, 7, 1, 1, FALSE);
+                    mMenuManager.func_ov016_020d0b0c_inline3(0, 10, 0, 1);
+                    sound->StartSeqArc(0xe6);
+                    mNextSceneId = SCENE_ID_FIELD_MENU_SUSPEND;
                 }
                 break;
             case 9:
-                t->StartSeqArc(0xe7);
-                mUnk_14.SetButtonAnimation(0, 0, 1);
-                mUnk_24e4 = SCENE_ID_FIELD;
+                sound->StartSeqArc(0xe7);
+                mMenuManager.SetButtonAnimation(0, 0, 1);
+                mNextSceneId = SCENE_ID_FIELD;
                 break;
         }
-        if (mUnk_24e4 != -2) {
-            if (mUnk_24e4 == SCENE_ID_FIELD) {
-                t->StopSeq(30);
+        if (mNextSceneId != -2) {
+            if (mNextSceneId == SCENE_ID_FIELD) {
+                sound->StopSeq(30);
             }
             gScreenFaders.StartFadeOut(0, 30, 1);
             gScreenFaders.StartFadeOut(1, 30, 1);
-            mUnk_10 = 5;
+            mState = FIELD_MENU_SCENE_STATE_FADE_OUT;
             return -2;
         }
     }
-    if (mUnk_10 == 5 && !gScreenFaders.IsFading(0)) {
-        return mUnk_24e4;
+    if (mState == FIELD_MENU_SCENE_STATE_FADE_OUT && !gScreenFaders.IsFading(0)) {
+        return mNextSceneId;
     }
     return -2;
 }
@@ -424,29 +426,31 @@ void SetMinBrightness(ScreenFaders *a0, s32 a1);
 s32 IsFading(Unk02022610 *a0, s32 a1);
 
 void CFieldMenuScene::Draw() {
-    mUnk_14.Draw();
+    mMenuManager.Draw();
 }
 
 void CFieldMenuScene::func_v5() {
-    mUnk_14.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
-void CFieldMenuScene::UpdateAfterVBlank(s32 a1) {
-    mUnk_14.ArrangeText();
+void CFieldMenuScene::UpdateAfterVBlank(s32 unused) {
+    mMenuManager.ArrangeText();
 }
 
-struct Unkov016_020d19e0Y {
-    s32 mUnk_00[9][2];
+struct FieldMenuCursorPositions {
+    s32 mPositions[9][2];
 };
 
-struct Unkov016_020d19e0X {
-    s32 mUnk_00[9];
+struct FieldMenuCursorAnims {
+    s32 mAnimIds[9];
 };
 
-void CFieldMenuScene::func_ov016_020d19e0() {
-    struct Unkov016_020d19e0Y sp28 = {7, 15, 127, 31, 7, 63, 127, 63, 7, 95, 127, 95, 7, 127, 127, 127, 78, 164};
-    struct Unkov016_020d19e0X sp4 = {0, 1, 1, 1, 1, 1, 1, 1, 2};
+void CFieldMenuScene::SetCursor() {
+    struct FieldMenuCursorPositions positions = {7,  15,  127, 31, 7,   63,  127, 63, 7,
+                                                 95, 127, 95,  7,  127, 127, 127, 78, 164};
+    struct FieldMenuCursorAnims anims = {0, 1, 1, 1, 1, 1, 1, 1, 2};
 
-    mUnk_14.SetComponentPosition(0, 0xa, sp28.mUnk_00[mUnk_2508][0], sp28.mUnk_00[mUnk_2508][1]);
-    mUnk_14.SetButtonAnimation(0, 0xa, sp4.mUnk_00[mUnk_2508]);
+    mMenuManager.SetComponentPosition(0, 0xa, positions.mPositions[mCursorIndex][0],
+                                      positions.mPositions[mCursorIndex][1]);
+    mMenuManager.SetButtonAnimation(0, 0xa, anims.mAnimIds[mCursorIndex]);
 }

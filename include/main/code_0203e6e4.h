@@ -194,9 +194,9 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 0010 */ MenuManager mUnk_10;
-    /* 2398 */ PartyList mUnk_2398;
-    /* 24e0 */ s32 mUnk_24e0;
+    /* 0010 */ MenuManager mMenuManager;
+    /* 2398 */ PartyList mPartyList;
+    /* 24e0 */ s32 mState;
 };
 
 class CMultiPlayQuestDictionaryScene : public CMultiPlayScrollMenuScene {
@@ -1150,14 +1150,14 @@ public:
 class CDictionaryScene : public CScene {
 public:
     CDictionaryScene();
-    s32 func_ov009_020d1218();
-    s32 func_ov009_020d1764();
-    void func_ov009_020d19b0();
-    void func_ov009_020d1a44();
-    void func_ov009_020d1d04();
-    void func_ov009_020d2094();
-    void func_ov009_020d219c();
-    void func_ov009_020d26d0();
+    s32 UpdateListInput();
+    s32 UpdateEntryView();
+    void PressNextPageButton();
+    void ShowNextPage();
+    void PressPrevPageButton();
+    void CloseEntry();
+    void SetupListView();
+    void SetupEntryView();
     virtual ~CDictionaryScene();
     virtual s32 Update();
     virtual void Draw();
@@ -1167,44 +1167,44 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    void func_ov009_020d0c64();
-    void func_ov009_020d0ca8(s32 a1);
-    void func_ov009_020d0e58(s32 a1);
-    void func_ov009_020d29cc(s32 a1);
-    void func_ov009_020d2a44();
-    void func_ov009_020d2ae8(s32 a1, s32 a2, const char *a3, s32 a4, s32 a5);
-    void func_ov009_020d0b1c(s32 a1, s32 a2);
-    void func_ov009_020d0bdc(s32 a1, s32 a2);
-    void func_ov009_020d168c();
-    void func_ov009_020d1cc0();
-    void func_ov009_020d1dbc();
-    void func_ov009_020d2054();
-    void func_ov009_020d2580();
+    void UpdateScrollRows();
+    void BuildList(s32 a1);
+    void ShowListKind(s32 a1);
+    void LoadPicture(s32 a1);
+    void DrawCaptions();
+    void AddCaption(s32 a1, s32 a2, const char *a3, s32 a4, s32 a5);
+    void DrawRowName(s32 a1, s32 a2);
+    void DrawRowFrame(s32 a1, s32 a2);
+    void UpdateRowSelect();
+    void HideNextPageLabel();
+    void ShowPrevPage();
+    void HidePrevPageLabel();
+    void OpenEntry();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
+    /* 0010 */ s32 mState;
+    /* 0014 */ s32 mListKind;
+    /* 0018 */ BOOL mIsEntryOpen;
     /* 001c */ s32 mUnk_1c;
-    /* 0020 */ MenuManager mUnk_20;
-    /* 23a8 */ s32 mUnk_23a8[16];
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec[80];
-    /* 252c */ s32 mUnk_252c;
-    /* 2530 */ s32 mUnk_2530;
-    /* 2534 */ s32 mUnk_2534;
-    /* 2538 */ s32 mUnk_2538;
-    /* 253c */ struct BgFiles mUnk_253c;
-    /* 2594 */ s32 mUnk_2594;
-    /* 2598 */ s32 mUnk_2598;
-    /* 259c */ s32 mUnk_259c;
-    /* 25a0 */ COBJText *mUnk_25a0;
-    /* 25a4 */ s32 mUnk_25a4;
+    /* 0020 */ MenuManager mMenuManager;
+    /* 23a8 */ s32 mRowListIndices[16];
+    /* 23e8 */ s32 mListScrollY;
+    /* 23ec */ s32 mListedEntries[80];
+    /* 252c */ s32 mListedCount;
+    /* 2530 */ s32 mSelectedEntry;
+    /* 2534 */ s32 mPageId;
+    /* 2538 */ s32 mPictureFileId;
+    /* 253c */ struct BgFiles mBgFiles;
+    /* 2594 */ s32 mNextOamAddr;
+    /* 2598 */ s32 mNextCharIndex;
+    /* 259c */ s32 mCaptionBoxCount;
+    /* 25a0 */ COBJText *mObjText;
+    /* 25a4 */ s32 mStep;
 };
 
 class CSubMap002Scene : public CScene {
 public:
     CSubMap002Scene();
-    void func_ov012_020d0e58();
+    void UpdateAreaButtons();
     virtual ~CSubMap002Scene();
     virtual s32 Update();
     virtual void Draw();
@@ -1215,26 +1215,26 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ struct ScreenCopy mUnk_239c;
-    /* 23b0 */ s32 mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
+    /* 0010 */ s32 mState;
+    /* 0014 */ MenuManager mMenuManager;
+    /* 239c */ struct ScreenCopy mScreenCopy;
+    /* 23b0 */ s32 mSelectedIndex;
+    /* 23b4 */ s32 mPressedIndex;
+    /* 23b8 */ s32 mHidesFirstAreas;
     /* 23bc */ s32 mUnk_23bc;
     /* 23c0 */ s32 mUnk_23c0;
     /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8[35];
-    /* 2454 */ s32 mUnk_2454;
-    /* 2458 */ s32 mUnk_2458[7];
-    /* 2474 */ SubMapMarkerScreen mUnk_2474;
-    /* 2514 */ PokemonDetail mUnk_2514;
+    /* 23c8 */ s32 mAreaFlags[35];
+    /* 2454 */ s32 mShowsPokemonDetail;
+    /* 2458 */ s32 mAreaAnimIds[7];
+    /* 2474 */ SubMapMarkerScreen mMarkerScreen;
+    /* 2514 */ PokemonDetail mPokemonDetail;
 };
 
 class CSubMap003Scene : public CScene {
 public:
     CSubMap003Scene();
-    void func_ov013_020d0e44();
+    void UpdateAreaButtons();
     virtual ~CSubMap003Scene();
     virtual s32 Update();
     virtual void Draw();
@@ -1245,20 +1245,20 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ struct ScreenCopy mUnk_239c;
-    /* 23b0 */ s32 mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
+    /* 0010 */ s32 mState;
+    /* 0014 */ MenuManager mMenuManager;
+    /* 239c */ struct ScreenCopy mScreenCopy;
+    /* 23b0 */ s32 mSelectedIndex;
+    /* 23b4 */ s32 mPressedIndex;
+    /* 23b8 */ s32 mHidesFirstAreas;
     /* 23bc */ s32 mUnk_23bc;
     /* 23c0 */ s32 mUnk_23c0;
     /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8[35];
-    /* 2454 */ s32 mUnk_2454;
-    /* 2458 */ s32 mUnk_2458[7];
-    /* 2474 */ SubMapMarkerScreen mUnk_2474;
-    /* 2514 */ PokemonDetail mUnk_2514;
+    /* 23c8 */ s32 mAreaFlags[35];
+    /* 2454 */ s32 mShowsPokemonDetail;
+    /* 2458 */ s32 mAreaAnimIds[7];
+    /* 2474 */ SubMapMarkerScreen mMarkerScreen;
+    /* 2514 */ PokemonDetail mPokemonDetail;
 };
 
 class CMissionScene : public CScene {

@@ -8,11 +8,11 @@ _ZN15CSubMap001Scene6UpdateEv kind:function(arm,size=0x178) addr:0x020d0fb8
 _ZN15CSubMap001Scene4DrawEv kind:function(arm,size=0x10) addr:0x020d1130
 _ZN15CSubMap001Scene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d1140
 _ZN15CSubMap001Scene17UpdateAfterVBlankEi kind:function(arm,size=0x10) addr:0x020d1144
-_ZN15CSubMap001Scene19func_ov011_020d1154Ev kind:function(arm,size=0x24c) addr:0x020d1154
+_ZN15CSubMap001Scene17UpdateAreaButtonsEv kind:function(arm,size=0x24c) addr:0x020d1154
 @5424 kind:data(any) addr:0x020d13a0 local
 @5445 kind:data(any) addr:0x020d13dc local
 @5432 kind:data(any) addr:0x020d1420 local
-data_ov011_020d1498 kind:data(any) addr:0x020d1498 local
+gSubMap001Areas kind:data(any) addr:0x020d1498 local
 _ZTI15CSubMap001Scene kind:data(any) addr:0x020d1620 weak
 __FUNCTION__$5404 kind:data(byte[13]) addr:0x020d162c local
 _ZTS15CSubMap001Scene kind:data(byte[18]) addr:0x020d163c weak

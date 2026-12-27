@@ -589,14 +589,14 @@ TwoButtonPrompt::TwoButtonPrompt() {
     mState = TWO_BUTTON_STATE_CLOSED;
     mStateFrames = 0;
     mTouchedIndex = 3;
-    mFirstButtonRect.mUnk_00 = 0;
-    mFirstButtonRect.mUnk_04 = 0x40;
-    mFirstButtonRect.mUnk_08 = 0x68;
-    mFirstButtonRect.mUnk_0c = 0x42;
-    mSecondButtonRect.mUnk_00 = 0x98;
-    mSecondButtonRect.mUnk_04 = 0x40;
-    mSecondButtonRect.mUnk_08 = 0x68;
-    mSecondButtonRect.mUnk_0c = 0x42;
+    mFirstButtonRect.mX = 0;
+    mFirstButtonRect.mY = 0x40;
+    mFirstButtonRect.mWidth = 0x68;
+    mFirstButtonRect.mHeight = 0x42;
+    mSecondButtonRect.mX = 0x98;
+    mSecondButtonRect.mY = 0x40;
+    mSecondButtonRect.mWidth = 0x68;
+    mSecondButtonRect.mHeight = 0x42;
 }
 
 TwoButtonPrompt::~TwoButtonPrompt() {}

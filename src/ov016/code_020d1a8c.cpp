@@ -56,7 +56,7 @@
 #include "main/scene_ids.h"
 
 CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
-    mUnk_2398.SetMenuManager(&mUnk_10);
+    mPartyList.SetMenuManager(&mMenuManager);
 }
 
 CFieldMenuSuspendScene::~CFieldMenuSuspendScene() {}
@@ -69,7 +69,7 @@ void CFieldMenuSuspendScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    InitPartyListSubScreen(&mUnk_2398);
+    InitPartyListSubScreen(&mPartyList);
     GX_SetVisiblePlane(0x12);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
@@ -80,21 +80,21 @@ void CFieldMenuSuspendScene::InitGraphics() {
 }
 
 void CFieldMenuSuspendScene::LoadResource() {
-    s32 v1;
+    s32 isAsync;
 
-    v1 = gBinaryFileLoadManage->mIsAsync;
-    mUnk_24e0 = 0;
+    isAsync = gBinaryFileLoadManage->mIsAsync;
+    mState = FIELD_MENU_SUSPEND_STATE_FADE_IN;
     (gBinaryFileLoadManage)->SetAsync(0, "FieldMenuSuspendScene.cpp", 0x79, __FUNCTION__);
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
-    mUnk_10.Init(1, 0);
-    mUnk_2398.Init();
+    mMenuManager.Init(1, 0);
+    mPartyList.Init();
     gSaveData.AddElapsedPlayTime(NULL, NULL);
     GetBackupScript()->StartSaveScript(0x41);
-    ((gBinaryFileLoadManage))->SetAsync(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
+    ((gBinaryFileLoadManage))->SetAsync(isAsync, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
@@ -104,33 +104,33 @@ void CFieldMenuSuspendScene::LoadResource() {
 void CFieldMenuSuspendScene::ReleaseResource() {
     gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
-    mUnk_10.Release();
-    ReleasePartyList(&mUnk_2398);
+    mMenuManager.Release();
+    ReleasePartyList(&mPartyList);
 }
 
 s32 CFieldMenuSuspendScene::Update() {
-    s32 v1;
+    s32 state;
 
-    mUnk_10.Update(0x1000);
-    mUnk_2398.NopPartyList();
+    mMenuManager.Update(0x1000);
+    mPartyList.NopPartyList();
     gMessageWindow.Update();
-    v1 = mUnk_24e0;
-    if (v1 == 0) {
-        if (gScreenFaders.IsFading(0) == 0) {
-            mUnk_24e0 = 1;
+    state = mState;
+    if (state == FIELD_MENU_SUSPEND_STATE_FADE_IN) {
+        if (gScreenFaders.IsFading(0) == FALSE) {
+            mState = FIELD_MENU_SUSPEND_STATE_SAVE;
             return -2;
         }
     } else {
-        if (v1 == 1) {
+        if (state == FIELD_MENU_SUSPEND_STATE_SAVE) {
             if (GetBackupScript()->Update() != 0) {
                 return -2;
             }
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            mUnk_24e0 = 2;
+            mState = FIELD_MENU_SUSPEND_STATE_FADE_OUT;
             return -2;
         }
-        if (v1 == 2 && gScreenFaders.IsFading(0) == 0) {
+        if (state == FIELD_MENU_SUSPEND_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
             gSaveData.SetSceneArg(0, 8);
             return SCENE_ID_FIELD_MENU;
         }
@@ -139,17 +139,17 @@ s32 CFieldMenuSuspendScene::Update() {
 }
 
 void CFieldMenuSuspendScene::Draw() {
-    mUnk_10.Draw();
+    mMenuManager.Draw();
     gMessageWindow.Draw();
 }
 
 void CFieldMenuSuspendScene::UpdateAfterDraw() {}
 
 void CFieldMenuSuspendScene::func_v5() {
-    mUnk_10.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
-void CFieldMenuSuspendScene::UpdateAfterVBlank(s32 a1) {
-    mUnk_10.ArrangeText();
+void CFieldMenuSuspendScene::UpdateAfterVBlank(s32 unused) {
+    mMenuManager.ArrangeText();
     gMessageWindow.ArrangeText();
 }

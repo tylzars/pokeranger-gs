@@ -41,23 +41,24 @@
 #include "main/code_0200148c.h"
 #include "main/code_020218b4.h"
 #include "main/scene_ids.h"
+#include "ov011/code_020d00c0_ov011.h"
 
 CSubMap002Scene::CSubMap002Scene() {
     gSoundManager.func_02021d7c();
-    mUnk_2454 = gSaveData.GetSceneArg(0);
-    if (mUnk_2454 == 0) {
-        SetSubMapMarkerMenuManager(&mUnk_2474, &mUnk_14);
+    mShowsPokemonDetail = gSaveData.GetSceneArg(0);
+    if (mShowsPokemonDetail == 0) {
+        SetSubMapMarkerMenuManager(&mMarkerScreen, &mMenuManager);
     } else {
-        SetPokemonDetailMenuManager(&mUnk_2514, &mUnk_14);
+        SetPokemonDetailMenuManager(&mPokemonDetail, &mMenuManager);
     }
 }
 
 CSubMap002Scene::~CSubMap002Scene() {}
 
 void CSubMap002Scene::InitGraphics() {
-    s32 v1;
+    s32 isAsync;
 
-    v1 = func_020aa2d4_inline()->mIsAsync;
+    isAsync = func_020aa2d4_inline()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "SubMap002Scene.cpp", 0x49, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 0);
@@ -67,41 +68,41 @@ void CSubMap002Scene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
-    BgControl b32;
-    struct BgControlParams b4;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    b32.SetBg(0);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0;
-    b4.mCharBase = 3;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(1);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 1;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(2);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 2;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(3);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 3;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
+    bgControl.SetBg(0);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 3;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(1);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(2);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 2;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(3);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(0, 0);
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
@@ -111,71 +112,71 @@ void CSubMap002Scene::InitGraphics() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
-    if (mUnk_2454 == 0) {
-        InitSubMapMarkerSubScreen(&mUnk_2474);
+    if (mShowsPokemonDetail == 0) {
+        InitSubMapMarkerSubScreen(&mMarkerScreen);
     } else {
-        InitPokemonDetailSubScreen(&mUnk_2514);
+        InitPokemonDetailSubScreen(&mPokemonDetail);
     }
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
-    gBinaryFileLoadManage->SetAsync(v1, "SubMap002Scene.cpp", 0xb5, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(isAsync, "SubMap002Scene.cpp", 0xb5, __FUNCTION__);
 }
 
 void CSubMap002Scene::LoadResource() {
-    mUnk_10 = 0;
-    mUnk_23b0 = -1;
-    mUnk_23b4 = -1;
-    MessageFiles *v1 = &gMessageFiles;
-    v1->FindOrLoad(0x10000e7);
-    v1->FindOrLoad(0x100010a);
-    mUnk_14.Init(1, 0);
-    mUnk_14.StartLoadMenu(0, 0x137c, 0x2220, 0x3000, 0, 1, 0);
-    mUnk_23b8 = gSaveData.GetSaveValue(1);
+    mState = SUB_MAP_SCENE_STATE_INPUT;
+    mSelectedIndex = -1;
+    mPressedIndex = -1;
+    MessageFiles *messages = &gMessageFiles;
+    messages->FindOrLoad(0x10000e7);
+    messages->FindOrLoad(0x100010a);
+    mMenuManager.Init(1, 0);
+    mMenuManager.StartLoadMenu(0, 0x137c, 0x2220, 0x3000, 0, 1, 0);
+    mHidesFirstAreas = gSaveData.GetSaveValue(1);
     mUnk_23bc = gSaveData.GetSaveValue(2);
     mUnk_23c0 = gSaveData.GetSaveValue(3);
     mUnk_23c4 = gSaveData.GetSaveValue(4);
-    for (s32 v2 = 0; v2 < 35; v2++) {
-        mUnk_23c8[v2] = gSaveData.GetSaveValue_inline()->mUnk_1830[v2];
+    for (s32 i = 0; i < 35; i++) {
+        mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mUnk_1830[i];
     }
-    s32 v3[7] = {2, 6, 4, 6, 4, 6, 6};
-    for (s32 v4 = 0; v4 < 7; v4++) {
-        mUnk_2458[v4] = v3[v4];
+    s32 animIds[7] = {2, 6, 4, 6, 4, 6, 6};
+    for (s32 j = 0; j < 7; j++) {
+        mAreaAnimIds[j] = animIds[j];
     }
-    s32 v5[7][2] = {{4, -1}, {5, 0}, {6, -1}, {7, 1}, {8, -1}, {9, 2}, {10, 3}};
-    for (s32 v6 = 0, v20 = 15; v6 < 7; v6++, v20++) {
-        if (mUnk_23c8[v20] == 0) {
-            s32 v7 = v5[v6][0];
-            mUnk_14.SetButtonVisible(0, v7, 0);
-            if (v7 != -1) {
-                mUnk_14.SetButtonVisible(0, v5[v6][1], 0);
+    s32 buttonPairs[7][2] = {{4, -1}, {5, 0}, {6, -1}, {7, 1}, {8, -1}, {9, 2}, {10, 3}};
+    for (s32 k = 0, flagIndex = 15; k < 7; k++, flagIndex++) {
+        if (mAreaFlags[flagIndex] == 0) {
+            s32 buttonId = buttonPairs[k][0];
+            mMenuManager.SetButtonVisible(0, buttonId, FALSE);
+            if (buttonId != -1) {
+                mMenuManager.SetButtonVisible(0, buttonPairs[k][1], FALSE);
             }
         }
     }
-    mUnk_14.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
-    mUnk_14.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
-    s32 v8[7] = {4, 5, 6, 8, 7, 9, 10};
-    u16 v9 = gSaveData.GetSaveValue_inline()->mMapId;
-    s32 v10 = gFieldMapDataManage.GetRow(v9)->mUnk_1c;
-    s32 v16 = gFieldMapDataManage.GetRow(v9)->mUnk_1a;
-    if (v10 >= 21 && v10 <= 27) {
-        s32 v17 = v8[v10 - 21];
-        s32 v18 = mUnk_14.GetComponentX(0, v17);
-        s32 v19 = mUnk_14.GetComponentY(0, v17);
-        mUnk_14.SetComponentPosition(0, 14, v18, v19);
-        mUnk_14.SetButtonVisible(0, 14, 1);
+    mMenuManager.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
+    s32 areaButtons[7] = {4, 5, 6, 8, 7, 9, 10};
+    u16 mapId = gSaveData.GetSaveValue_inline()->mMapId;
+    s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1c;
+    s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1a;
+    if (areaNumber >= 21 && areaNumber <= 27) {
+        s32 mapButton = areaButtons[areaNumber - 21];
+        s32 x = mMenuManager.GetComponentX(0, mapButton);
+        s32 y = mMenuManager.GetComponentY(0, mapButton);
+        mMenuManager.SetComponentPosition(0, 14, x, y);
+        mMenuManager.SetButtonVisible(0, 14, TRUE);
         if (gSaveData.GetSaveValue_inline2() == 1) {
-            mUnk_14.SetButtonAnimation(0, 14, 1);
+            mMenuManager.SetButtonAnimation(0, 14, 1);
         }
-        mUnk_14.PrintLabelText(0, 12, v1->GetMessage(0x100010a, v16), 52, 6, 7, 1, 0);
-        if (mUnk_2454 == 0) {
-            mUnk_14.PrintLabelText(0, 13, v1->GetMessage(0x100010a, v10 + 13), 52, 6, 1, 1, 0);
+        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, regionNumber), 52, 6, 7, 1, FALSE);
+        if (mShowsPokemonDetail == 0) {
+            mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x100010a, areaNumber + 13), 52, 6, 1, 1, FALSE);
         }
     } else {
-        mUnk_14.SetButtonVisible(0, 14, 0);
-        mUnk_14.PrintLabelText(0, 12, v1->GetMessage(0x100010a, 3), 52, 6, 7, 1, 0);
+        mMenuManager.SetButtonVisible(0, 14, FALSE);
+        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, 3), 52, 6, 7, 1, FALSE);
     }
-    if (mUnk_2454 == 0) {
-        mUnk_2474.Init(1);
+    if (mShowsPokemonDetail == 0) {
+        mMarkerScreen.Init(1);
     } else {
         gBrowserTable.NopBrowserTable();
         if (gSaveData.GetSaveValue(37) == 1) {
@@ -183,59 +184,59 @@ void CSubMap002Scene::LoadResource() {
         } else {
             gBrowserTable.Load(0x9b5);
         }
-        v1->FindOrLoad(0x10000e4);
-        v1->FindOrLoad(0x100010c);
-        v1->FindOrLoad(0x1000106);
-        v1->FindOrLoad(0x1000108);
-        v1->FindOrLoad(0x1000109);
-        v1->FindOrLoad(0x100003d);
-        mUnk_2514.Init();
-        s32 v11 = gSaveData.GetSceneArg(5);
-        mUnk_2514.InitContents();
-        mUnk_2514.SetPokemonId(v11);
-        mUnk_2514.ReloadPokemon();
-        s32 v13;
-        s32 v14;
-        s32 v12 = gBrowserTable.mUnk_00.GetRowCount();
-        v13 = 0;
-        for (v14 = 0; v14 < v12; v14++) {
-            if (v11 == gBrowserTable.GetEntry(v14)->mPokemonId) {
-                v13 = v14;
+        messages->FindOrLoad(0x10000e4);
+        messages->FindOrLoad(0x100010c);
+        messages->FindOrLoad(0x1000106);
+        messages->FindOrLoad(0x1000108);
+        messages->FindOrLoad(0x1000109);
+        messages->FindOrLoad(0x100003d);
+        mPokemonDetail.Init();
+        s32 pokemonId = gSaveData.GetSceneArg(5);
+        mPokemonDetail.InitContents();
+        mPokemonDetail.SetPokemonId(pokemonId);
+        mPokemonDetail.ReloadPokemon();
+        s32 entryIndex;
+        s32 entry;
+        s32 entryCount = gBrowserTable.mUnk_00.GetRowCount();
+        entryIndex = 0;
+        for (entry = 0; entry < entryCount; entry++) {
+            if (pokemonId == gBrowserTable.GetEntry(entry)->mPokemonId) {
+                entryIndex = entry;
                 break;
             }
         }
-        u64 v15 = gBrowserTable.GetEntry(v13)->mMapBits;
-        if ((v15 & 0x8000) && mUnk_23c8[15] != 0) {
-            mUnk_14.SetButtonAnimation(0, 4, 3);
-            mUnk_2458[0]++;
+        u64 mapBits = gBrowserTable.GetEntry(entryIndex)->mMapBits;
+        if ((mapBits & 0x8000) && mAreaFlags[15] != 0) {
+            mMenuManager.SetButtonAnimation(0, 4, 3);
+            mAreaAnimIds[0]++;
         }
-        if ((v15 & 0x10000) && mUnk_23c8[16] != 0) {
-            mUnk_14.SetButtonAnimation(0, 5, 7);
-            mUnk_14.SetButtonAnimation(0, 0, 3);
-            mUnk_2458[1]++;
+        if ((mapBits & 0x10000) && mAreaFlags[16] != 0) {
+            mMenuManager.SetButtonAnimation(0, 5, 7);
+            mMenuManager.SetButtonAnimation(0, 0, 3);
+            mAreaAnimIds[1]++;
         }
-        if ((v15 & 0x20000) && mUnk_23c8[17] != 0) {
-            mUnk_14.SetButtonAnimation(0, 6, 5);
-            mUnk_2458[2]++;
+        if ((mapBits & 0x20000) && mAreaFlags[17] != 0) {
+            mMenuManager.SetButtonAnimation(0, 6, 5);
+            mAreaAnimIds[2]++;
         }
-        if ((v15 & 0x40000) && mUnk_23c8[18] != 0) {
-            mUnk_14.SetButtonAnimation(0, 7, 7);
-            mUnk_14.SetButtonAnimation(0, 1, 1);
-            mUnk_2458[3]++;
+        if ((mapBits & 0x40000) && mAreaFlags[18] != 0) {
+            mMenuManager.SetButtonAnimation(0, 7, 7);
+            mMenuManager.SetButtonAnimation(0, 1, 1);
+            mAreaAnimIds[3]++;
         }
-        if ((v15 & 0x80000) && mUnk_23c8[19] != 0) {
-            mUnk_14.SetButtonAnimation(0, 8, 5);
-            mUnk_2458[4]++;
+        if ((mapBits & 0x80000) && mAreaFlags[19] != 0) {
+            mMenuManager.SetButtonAnimation(0, 8, 5);
+            mAreaAnimIds[4]++;
         }
-        if ((v15 & 0x100000) && mUnk_23c8[20] != 0) {
-            mUnk_14.SetButtonAnimation(0, 9, 7);
-            mUnk_14.SetButtonAnimation(0, 2, 5);
-            mUnk_2458[5]++;
+        if ((mapBits & 0x100000) && mAreaFlags[20] != 0) {
+            mMenuManager.SetButtonAnimation(0, 9, 7);
+            mMenuManager.SetButtonAnimation(0, 2, 5);
+            mAreaAnimIds[5]++;
         }
-        if ((v15 & 0x200000) && mUnk_23c8[21] != 0) {
-            mUnk_14.SetButtonAnimation(0, 10, 7);
-            mUnk_14.SetButtonAnimation(0, 3, 7);
-            mUnk_2458[6]++;
+        if ((mapBits & 0x200000) && mAreaFlags[21] != 0) {
+            mMenuManager.SetButtonAnimation(0, 10, 7);
+            mMenuManager.SetButtonAnimation(0, 3, 7);
+            mAreaAnimIds[6]++;
         }
     }
     gScreenFaders.SetMinBrightness(0);
@@ -245,68 +246,68 @@ void CSubMap002Scene::LoadResource() {
 }
 
 void CSubMap002Scene::ReleaseResource() {
-    mUnk_14.Release();
+    mMenuManager.Release();
     gMessageFiles.UnloadAll();
-    if (mUnk_2454 == 0) {
+    if (mShowsPokemonDetail == 0) {
         return;
     }
     gBrowserTable.Unload();
 }
 
 s32 CSubMap002Scene::Update() {
-    class SoundManager *v1;
+    class SoundManager *sound;
 
-    v1 = &gSoundManager;
-    if (mUnk_10 == 0 && gScreenFaders.IsFading(0) != 0) {
-        mUnk_14.Update(0x1000);
+    sound = &gSoundManager;
+    if (mState == SUB_MAP_SCENE_STATE_INPUT && gScreenFaders.IsFading(0) != FALSE) {
+        mMenuManager.Update(0x1000);
         return -2;
     }
-    mUnk_14.Update(0x1000);
-    if (mUnk_10 == 0) {
-        (this)->func_ov012_020d0e58();
-        if (mUnk_14.GetPressedButtonId(1) == 0xb) {
-            v1->StartSeqArc(0xe7);
-            mUnk_14.SetButtonAnimation(0, 0xb, 1);
+    mMenuManager.Update(0x1000);
+    if (mState == SUB_MAP_SCENE_STATE_INPUT) {
+        (this)->UpdateAreaButtons();
+        if (mMenuManager.GetPressedButtonId(1) == 0xb) {
+            sound->StartSeqArc(0xe7);
+            mMenuManager.SetButtonAnimation(0, 0xb, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            mUnk_10 = 5;
+            mState = SUB_MAP_SCENE_STATE_FADE_OUT;
             return -2;
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
-            v1->StartSeqArc(0xe7);
-            mUnk_14.SetButtonAnimation(0, 0xb, 1);
+            sound->StartSeqArc(0xe7);
+            mMenuManager.SetButtonAnimation(0, 0xb, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            mUnk_10 = 5;
+            mState = SUB_MAP_SCENE_STATE_FADE_OUT;
             return -2;
         }
     }
-    if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
+    if (mState == SUB_MAP_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
         return SCENE_ID_MAP;
     }
     return -2;
 }
 
 void CSubMap002Scene::Draw() {
-    mUnk_14.Draw();
+    mMenuManager.Draw();
 }
 
 void CSubMap002Scene::func_v5() {}
 
-void CSubMap002Scene::UpdateAfterVBlank(s32 a1) {
-    mUnk_14.ArrangeText();
+void CSubMap002Scene::UpdateAfterVBlank(s32 unused) {
+    mMenuManager.ArrangeText();
 }
 
-struct Unkov012_020d0e58E {
-    /* 00 */ s32 mUnk_00[6];
+struct SubMap002Area {
+    /* 00 */ s32 mValues[6];
 };
 
-struct Unkov012_020d0e58T {
-    struct Unkov012_020d0e58E mUnk_00[7];
+struct SubMap002Areas {
+    struct SubMap002Area mAreas[7];
 };
 
-/* per button: message, animations and position */
-const struct Unkov012_020d0e58T data_ov012_020d10f4 = {{
+/* per area: map id, button, second button, their animations and the marked animation */
+const struct SubMap002Areas gSubMap002Areas = {{
     {78, 4, -1, 2, -1, 8},
     {92, 5, 0, 6, 2, 10},
     {100, 6, -1, 4, -1, 9},
@@ -316,34 +317,34 @@ const struct Unkov012_020d0e58T data_ov012_020d10f4 = {{
     {127, 10, 3, 6, 6, 10},
 }};
 
-void CSubMap002Scene::func_ov012_020d0e58() {
+void CSubMap002Scene::UpdateAreaButtons() {
     SoundManager *snd = &gSoundManager;
     MessageFiles *msg = &gMessageFiles;
-    s32 v2 = mUnk_14.GetPressedButtonId(1);
-    s32 v3 = -1;
-    struct Unkov012_020d0e58T tbl = data_ov012_020d10f4;
-    if (v2 >= 4 && v2 <= 0xa) {
-        s32 v5 = v2 - 4;
-        if (mUnk_23c8[v5 + 0xf] == 1 && mUnk_23b0 != v5) {
+    s32 buttonId = mMenuManager.GetPressedButtonId(1);
+    s32 mapId = -1;
+    struct SubMap002Areas tbl = gSubMap002Areas;
+    if (buttonId >= 4 && buttonId <= 0xa) {
+        s32 area = buttonId - 4;
+        if (mAreaFlags[area + 0xf] == 1 && mSelectedIndex != area) {
             snd->StartSeqArc(0xf2);
-            mUnk_23b4 = v5;
-            v3 = tbl.mUnk_00[v5].mUnk_00[0];
+            mPressedIndex = area;
+            mapId = tbl.mAreas[area].mValues[0];
         }
     }
-    if (mUnk_23b0 != mUnk_23b4 && mUnk_23b4 >= 0) {
-        if (mUnk_23b0 >= 0) {
-            mUnk_14.SetButtonAnimation(0, tbl.mUnk_00[mUnk_23b0].mUnk_00[1], mUnk_2458[mUnk_23b0]);
+    if (mSelectedIndex != mPressedIndex && mPressedIndex >= 0) {
+        if (mSelectedIndex >= 0) {
+            mMenuManager.SetButtonAnimation(0, tbl.mAreas[mSelectedIndex].mValues[1], mAreaAnimIds[mSelectedIndex]);
         }
-        mUnk_14.SetButtonAnimation(0, tbl.mUnk_00[mUnk_23b4].mUnk_00[1], tbl.mUnk_00[mUnk_23b4].mUnk_00[5]);
-        mUnk_23b0 = mUnk_23b4;
+        mMenuManager.SetButtonAnimation(0, tbl.mAreas[mPressedIndex].mValues[1], tbl.mAreas[mPressedIndex].mValues[5]);
+        mSelectedIndex = mPressedIndex;
     }
-    if (v3 < 0) {
+    if (mapId < 0) {
         return;
     }
-    s32 v9 = gFieldMapDataManage.GetRow(v3)->mUnk_1c;
-    s32 v10 = gFieldMapDataManage.GetRow(v3)->mUnk_1a;
-    mUnk_14.ClearLabel(0, 0xc, 0);
-    mUnk_14.ClearLabel(0, 0xd, 0);
-    (&mUnk_14)->PrintLabelText(0, 0xc, msg->GetMessage(0x100010a, v10), 0x34, 6, 7, 1, 0);
-    (&mUnk_14)->PrintLabelText(0, 0xd, (msg->GetMessage(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
+    s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1c;
+    s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1a;
+    mMenuManager.ClearLabel(0, 0xc, 0);
+    mMenuManager.ClearLabel(0, 0xd, 0);
+    (&mMenuManager)->PrintLabelText(0, 0xc, msg->GetMessage(0x100010a, regionNumber), 0x34, 6, 7, 1, FALSE);
+    (&mMenuManager)->PrintLabelText(0, 0xd, (msg->GetMessage(0x100010a, areaNumber + 0xd)), 0x34, 6, 1, 1, FALSE);
 }

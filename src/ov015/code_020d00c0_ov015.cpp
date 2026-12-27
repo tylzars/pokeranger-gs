@@ -58,41 +58,41 @@ void CQuestScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
-    BgControl b32;
-    struct BgControlParams b4;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    b32.SetBg(0);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0;
-    b4.mCharBase = 3;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(1);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 1;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(2);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 2;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(3);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 3;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
+    bgControl.SetBg(0);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 3;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(1);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(2);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 2;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(3);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(1, 0);
     SetBgPriority(2, 1);
     SetBgPriority(0, 2);
@@ -103,38 +103,38 @@ void CQuestScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    b32.SetBg(4);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(5);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 1;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(6);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 2;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(7);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 3;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
+    bgControl.SetBg(4);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(5);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(6);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 2;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(7);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(4, 0);
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
@@ -145,21 +145,21 @@ void CQuestScene::InitGraphics() {
 }
 
 void CQuestScene::LoadResource() {
-    MessageFiles *v1 = &gMessageFiles;
-    v1->FindOrLoad(0x1000100);
-    v1->FindOrLoad(0x1000101);
-    v1->FindOrLoad(0x1000102);
-    v1->FindOrLoad(0x1000103);
-    v1->FindOrLoad(0x100010a);
-    v1->FindOrLoad(0x100010b);
+    MessageFiles *messages = &gMessageFiles;
+    messages->FindOrLoad(0x1000100);
+    messages->FindOrLoad(0x1000101);
+    messages->FindOrLoad(0x1000102);
+    messages->FindOrLoad(0x1000103);
+    messages->FindOrLoad(0x100010a);
+    messages->FindOrLoad(0x100010b);
     mState = QUEST_SCENE_STATE_FADE_IN;
     mListKind = QUEST_LIST_ALL;
     mSelectedQuest = 0;
     mListedCount = 0;
     mOngoingCount = 0;
     mDoneCount = 0;
-    for (s32 v2 = 0; v2 < 60; v2++) {
-        mListedQuests[v2] = -1;
+    for (s32 i = 0; i < 60; i++) {
+        mListedQuests[i] = -1;
     }
     mIsQuestReloadPending = FALSE;
     mDrawnRegionNumber = -1;
@@ -168,8 +168,9 @@ void CQuestScene::LoadResource() {
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, 0x1377, 0x1500, 0x800, 0, 1, 0);
     mMenuManager.StartLoadMenu(1, 0x1376, 0x300, 0x1800, 0, 1, 0);
-    s32 v3 = GetQuestEntry(mSelectedQuest)->mIconNumber * 4;
-    mIconFiles = mMenuManager.LoadObjFiles(1, v3 + 0xd96, v3 + 0xd95, v3 + 0xd97, v3 + 0xd98, 1, 1);
+    s32 iconFileOffset = GetQuestEntry(mSelectedQuest)->mIconNumber * 4;
+    mIconFiles = mMenuManager.LoadObjFiles(1, iconFileOffset + 0xd96, iconFileOffset + 0xd95, iconFileOffset + 0xd97,
+                                           iconFileOffset + 0xd98, 1, 1);
     mMenuManager.SetExtObjAnimation(1, 1, mIconFiles, 0);
     mMenuManager.InitLabelTextBox(0, 14, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 9, 0, 0x1000115, -1, -1);
@@ -191,16 +192,16 @@ void CQuestScene::LoadResource() {
     BuildList(mListKind);
     mMenuManager.CreateScrollList(7, mListedCount, 0x100, 16, 40, 0xd0, 0x70, 5, 6, 7, 8, 3);
     mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
-    for (s32 v4 = 0; v4 < 7; v4++) {
-        DrawRow(v4, v4);
+    for (s32 row = 0; row < 7; row++) {
+        DrawRow(row, row);
     }
-    mMenuManager.PrintLabelText(0, 9, v1->GetMessage(0x1000101, 2), 38, 3, 5, 1, 0);
-    char v5[4];
-    OS_SPrintf(v5, "%02d", mOngoingCount);
-    mMenuManager.PrintLabelText(0, 10, v5, 14, 3, 5, 1, 0);
-    mMenuManager.PrintLabelText(0, 11, v1->GetMessage(0x1000101, 3), 36, 3, 5, 1, 0);
-    OS_SPrintf(v5, "%02d", mDoneCount);
-    mMenuManager.PrintLabelText(0, 12, v5, 12, 3, 5, 1, 0);
+    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(0x1000101, 2), 38, 3, 5, 1, FALSE);
+    char text[4];
+    OS_SPrintf(text, "%02d", mOngoingCount);
+    mMenuManager.PrintLabelText(0, 10, text, 14, 3, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 11, messages->GetMessage(0x1000101, 3), 36, 3, 5, 1, FALSE);
+    OS_SPrintf(text, "%02d", mDoneCount);
+    mMenuManager.PrintLabelText(0, 12, text, 12, 3, 5, 1, FALSE);
     ShowListKind(mListKind);
     if (gSaveData.GetSaveValue(1) == 1) {
         mMenuManager.QueueScreenCopy(1, 2);
@@ -209,7 +210,7 @@ void CQuestScene::LoadResource() {
         mMenuManager.QueueScreenCopy(1, 18);
     }
     ShowQuest(0);
-    mMenuManager.SetScrollListEnabled(0);
+    mMenuManager.SetScrollListEnabled(FALSE);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 30, 1);
@@ -222,22 +223,22 @@ void CQuestScene::ReleaseResource() {
 }
 
 s32 CQuestScene::Update() {
-    class SoundManager *v1;
-    BOOL v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v8;
+    class SoundManager *sound;
+    BOOL isPending;
+    s32 quest;
+    s32 buttonId;
+    s32 pressed;
+    s32 kind;
+    s32 currentKind;
 
-    v1 = &gSoundManager;
+    sound = &gSoundManager;
     if (mState == QUEST_SCENE_STATE_FADE_IN) {
-        if (gScreenFaders.IsFading(0) != 0) {
+        if (gScreenFaders.IsFading(0) != FALSE) {
             mMenuManager.Update(0x1000);
             return -2;
         }
         mState = QUEST_SCENE_STATE_INPUT;
-        mMenuManager.SetScrollListEnabled(1);
+        mMenuManager.SetScrollListEnabled(TRUE);
     }
     if (mNeedsListRebuild == TRUE) {
         RebuildList();
@@ -246,22 +247,22 @@ s32 CQuestScene::Update() {
     }
     mMenuManager.Update(0x1000);
     UpdateScrollRows();
-    v2 = mIsQuestReloadPending;
-    if (v2 == FALSE) {
-        v3 = mListedQuests[mMenuManager.GetScrollSelectedIndex()];
-        if (mSelectedQuest != v3) {
-            SelectQuest(v3);
+    isPending = mIsQuestReloadPending;
+    if (isPending == FALSE) {
+        quest = mListedQuests[mMenuManager.GetScrollSelectedIndex()];
+        if (mSelectedQuest != quest) {
+            SelectQuest(quest);
             return -2;
         }
-    } else if (v2 == TRUE) {
+    } else if (isPending == TRUE) {
         ReloadQuest();
     }
     if (mState == QUEST_SCENE_STATE_INPUT) {
-        if (mMenuManager.IsScreenMoving(0) == 1) {
+        if (mMenuManager.IsScreenMoving(0) == TRUE) {
             return -2;
         }
-        v4 = mMenuManager.GetPressedButtonId(1);
-        switch (v4) {
+        buttonId = mMenuManager.GetPressedButtonId(1);
+        switch (buttonId) {
             case 0:
                 if (mListKind != QUEST_LIST_ALL) {
                     mListKind = QUEST_LIST_ALL;
@@ -284,46 +285,46 @@ s32 CQuestScene::Update() {
                 }
                 break;
             case 3:
-                v1->StartSeqArc(0xe7);
+                sound->StartSeqArc(0xe7);
                 mMenuManager.SetButtonAnimation(0, 3, 1);
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mState = QUEST_SCENE_STATE_FADE_OUT;
-                mMenuManager.SetScrollListEnabled(0);
+                mMenuManager.SetScrollListEnabled(FALSE);
                 return -2;
         }
-        v5 = gKeyInput.GetPadKey()->mPressed;
-        if ((u16) (v5 & 2) != 0) {
-            v1->StartSeqArc(0xe7);
+        pressed = gKeyInput.GetPadKey()->mPressed;
+        if ((u16) (pressed & 2) != 0) {
+            sound->StartSeqArc(0xe7);
             mMenuManager.SetButtonAnimation(0, 3, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mState = QUEST_SCENE_STATE_FADE_OUT;
-            mMenuManager.SetScrollListEnabled(0);
+            mMenuManager.SetScrollListEnabled(FALSE);
             return -2;
         }
-        if ((u16) (v5 & 0x200) != 0) {
-            v6 = mListKind;
-            if (v6 == QUEST_LIST_ALL) {
+        if ((u16) (pressed & 0x200) != 0) {
+            kind = mListKind;
+            if (kind == QUEST_LIST_ALL) {
                 mListKind = QUEST_LIST_DONE;
             } else {
-                mListKind = v6 - 1;
+                mListKind = kind - 1;
             }
             RequestListRebuild();
             return -2;
         }
-        if ((u16) (v5 & 0x100) != 0) {
-            v8 = mListKind;
-            if (v8 == QUEST_LIST_DONE) {
+        if ((u16) (pressed & 0x100) != 0) {
+            currentKind = mListKind;
+            if (currentKind == QUEST_LIST_DONE) {
                 mListKind = QUEST_LIST_ALL;
             } else {
-                mListKind = v8 + 1;
+                mListKind = currentKind + 1;
             }
             RequestListRebuild();
             return -2;
         }
     }
-    if (mState == QUEST_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == 0) {
+    if (mState == QUEST_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
         gSaveData.SetSceneArg(0, 4);
         return SCENE_ID_FIELD_MENU;
     }
@@ -336,76 +337,77 @@ void CQuestScene::Draw() {
 
 void CQuestScene::func_v5() {}
 
-void CQuestScene::UpdateAfterVBlank(s32 a1) {
+void CQuestScene::UpdateAfterVBlank(s32 unused) {
     mMenuManager.ArrangeText();
 }
 
 void CQuestScene::RequestListRebuild() {
-    s32 v1;
+    s32 i;
 
-    for (v1 = 0; v1 < 0x10; v1++) {
-        mMenuManager.QueueScreenCopy(0, v1);
+    for (i = 0; i < 0x10; i++) {
+        mMenuManager.QueueScreenCopy(0, i);
     }
     mNeedsListRebuild = TRUE;
 }
 
 void CQuestScene::RebuildList() {
-    u8 *g617c = (u8 *) &gSoundManager;
+    u8 *soundBytes = (u8 *) &gSoundManager;
 
     BuildList(mListKind);
     mMenuManager.ResetScrollList(mListedCount);
-    for (s32 v1 = 0; v1 < 7; v1++) {
-        DrawRow(v1, v1);
+    for (s32 i = 0; i < 7; i++) {
+        DrawRow(i, i);
     }
     ShowListKind(mListKind);
-    ((SoundManager *) g617c)->StartSeqArc(0xf1);
+    ((SoundManager *) soundBytes)->StartSeqArc(0xf1);
 }
 
-void CQuestScene::DrawRow(s32 a1, s32 a2) {
-    s32 v1;
-    class MessageFiles *gp;
+void CQuestScene::DrawRow(s32 row, s32 listIndex) {
+    s32 quest;
+    class MessageFiles *messages;
 
-    gp = &gMessageFiles;
+    messages = &gMessageFiles;
 
-    v1 = mListedQuests[a2];
-    mMenuManager.ClearLabelArea(0, 0xe, 0, 0, a1 << 4, 0xb0, 0x10);
-    mMenuManager.QueueScreenCopy(0, a1);
-    if (mListedCount > a1) {
-        if (gSaveData.GetQuestValue(v1, 0) == 6) {
-            mMenuManager.QueueScreenCopy(0, a1 + 0x10);
+    quest = mListedQuests[listIndex];
+    mMenuManager.ClearLabelArea(0, 0xe, 0, 0, row << 4, 0xb0, 0x10);
+    mMenuManager.QueueScreenCopy(0, row);
+    if (mListedCount > row) {
+        if (gSaveData.GetQuestValue(quest, 0) == 6) {
+            mMenuManager.QueueScreenCopy(0, row + 0x10);
         } else {
-            mMenuManager.QueueScreenCopy(0, a1);
+            mMenuManager.QueueScreenCopy(0, row);
         }
-        mMenuManager.PrintLabelText(0, 0xe, (gp->GetMessage(0x1000103, v1 + 1)), 4, (a1 << 4) + 1, 1, 0, 0);
+        mMenuManager.PrintLabelText(0, 0xe, (messages->GetMessage(0x1000103, quest + 1)), 4, (row << 4) + 1, 1, 0,
+                                    FALSE);
         return;
     }
-    mMenuManager.QueueScreenCopy(0, a1);
+    mMenuManager.QueueScreenCopy(0, row);
 }
 
 void CQuestScene::UpdateScrollRows() {
-    struct Vec2 *v1;
-    s32 v2;
+    struct Vec2 *redraw;
+    s32 copyIndex;
 
     while (TRUE) {
-        v1 = mMenuManager.GetScrollRowToRedraw();
-        if (v1) {
-            DrawRow(v1->mX, v1->mY);
-            v1->mX = -1;
-            v1->mY = -1;
+        redraw = mMenuManager.GetScrollRowToRedraw();
+        if (redraw) {
+            DrawRow(redraw->mX, redraw->mY);
+            redraw->mX = -1;
+            redraw->mY = -1;
             continue;
         }
         break;
     }
-    v2 = mMenuManager.TakeScrollCopyIndex();
-    if (v2 < 0) {
+    copyIndex = mMenuManager.TakeScrollCopyIndex();
+    if (copyIndex < 0) {
         return;
     }
-    mMenuManager.QueueScreenCopy(0, v2);
+    mMenuManager.QueueScreenCopy(0, copyIndex);
 }
 
-void CQuestScene::BuildList(s32 a1) {
+void CQuestScene::BuildList(s32 listKind) {
     s32 i;
-    s32 v;
+    s32 value;
 
     mListedCount = 0;
     mOngoingCount = 0;
@@ -415,14 +417,14 @@ void CQuestScene::BuildList(s32 a1) {
     }
     mMenuManager.ResetPressedId();
     for (i = 0; i < 0x3c; i++) {
-        v = gSaveData.GetQuestValue(i, 0);
-        if (v > 1 && v < 6) {
+        value = gSaveData.GetQuestValue(i, 0);
+        if (value > 1 && value < 6) {
             mOngoingCount++;
-        } else if (v == 6) {
+        } else if (value == 6) {
             mDoneCount++;
         }
     }
-    switch (a1) {
+    switch (listKind) {
         case QUEST_LIST_ALL:
             for (i = 0; i < 0x3c; i++) {
                 if (gSaveData.GetQuestValue(i, 0) > 1) {
@@ -433,8 +435,8 @@ void CQuestScene::BuildList(s32 a1) {
             break;
         case QUEST_LIST_ONGOING:
             for (i = 0; i < 0x3c; i++) {
-                v = gSaveData.GetQuestValue(i, 0);
-                if (v > 1 && v < 6) {
+                value = gSaveData.GetQuestValue(i, 0);
+                if (value > 1 && value < 6) {
                     mListedQuests[mListedCount] = i;
                     mListedCount++;
                 }
@@ -451,8 +453,8 @@ void CQuestScene::BuildList(s32 a1) {
     }
 }
 
-void CQuestScene::ShowQuest(s32 a1) {
-    mSelectedQuest = a1;
+void CQuestScene::ShowQuest(s32 quest) {
+    mSelectedQuest = quest;
     ClearQuestDetails();
     if (mSelectedQuest < 0) {
         return;
@@ -460,8 +462,8 @@ void CQuestScene::ShowQuest(s32 a1) {
     PrintQuestDetails();
 }
 
-void CQuestScene::SelectQuest(s32 a1) {
-    mSelectedQuest = a1;
+void CQuestScene::SelectQuest(s32 quest) {
+    mSelectedQuest = quest;
     ClearQuestDetails();
     if (mSelectedQuest >= 0) {
         mIsQuestReloadPending = TRUE;
@@ -469,15 +471,16 @@ void CQuestScene::SelectQuest(s32 a1) {
 }
 
 void CQuestScene::ReloadQuest() {
-    s32 v1;
+    s32 iconFileOffset;
 
-    v1 = GetQuestEntry(mSelectedQuest)->mIconNumber << 2;
-    mMenuManager.ReloadObjFiles(1, mIconFiles, v1 + 0xd96, v1 + 0xd95, v1 + 0xd97, v1 + 0xd98, 1);
+    iconFileOffset = GetQuestEntry(mSelectedQuest)->mIconNumber << 2;
+    mMenuManager.ReloadObjFiles(1, mIconFiles, iconFileOffset + 0xd96, iconFileOffset + 0xd95, iconFileOffset + 0xd97,
+                                iconFileOffset + 0xd98, 1);
     PrintQuestDetails();
     mIsQuestReloadPending = FALSE;
 }
 
-s32 data_ov015_020d1b4c[124] = {
+s32 gQuestMarkerPositions[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0x25, 0x60, 0x23, 0x5d, 0x27, 0x5e, 0x2c, 0x53, 0x24, 0x53,
     0x24, 0x4f, 0x32, 0x56, 0x2f, 0x5b, 0x2f, 0x5b, 0x37, 0x53, 0x37, 0x52, 0x37, 0x4f, 0x31, 0x4f, 0x2a, 0x4d,
     0x31, 0x4b, 0x38, 0x48, 0x3e, 0x49, 0x44, 0x48, 0x48, 0x42, 0x46, 0x3f, 0x4f, 0x3f, 0x48, 0x45, 0x54, 0x41,
@@ -486,10 +489,10 @@ s32 data_ov015_020d1b4c[124] = {
     0x61, 0x18, 0x38, 0x35, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-void CQuestScene::ShowListKind(s32 a1) {
+void CQuestScene::ShowListKind(s32 listKind) {
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, (gMessageFiles.GetMessage(0x1000101, a1 + 1)), 0x28, 2, 3, 1, 0);
-    switch (a1) {
+    mMenuManager.PrintLabelText(0, 0xd, (gMessageFiles.GetMessage(0x1000101, listKind + 1)), 0x28, 2, 3, 1, FALSE);
+    switch (listKind) {
         case QUEST_LIST_ALL:
             mMenuManager.SetButtonAnimation(0, 0, 0);
             mMenuManager.SetButtonAnimation(0, 1, 4);
@@ -512,10 +515,10 @@ void CQuestScene::ShowListKind(s32 a1) {
 }
 
 void CQuestScene::DrawRegion() {
-    s32 v1;
+    s32 region;
 
-    v1 = mRegionNumber;
-    switch (v1) {
+    region = mRegionNumber;
+    switch (region) {
         case 2:
             mMenuManager.QueueScreenCopy(1, 3);
             mMenuManager.QueueScreenCopy(1, 4);
@@ -546,8 +549,8 @@ void CQuestScene::DrawRegion() {
 }
 
 void CQuestScene::ClearQuestDetails() {
-    mMenuManager.SetExtObjVisible(1, 1, 0);
-    mMenuManager.SetButtonVisible(1, 0, 0);
+    mMenuManager.SetExtObjVisible(1, 1, FALSE);
+    mMenuManager.SetButtonVisible(1, 0, FALSE);
     mMenuManager.ClearLabel(1, 2, 0);
     mMenuManager.ClearLabel(1, 3, 0);
     mMenuManager.ClearLabel(1, 4, 0);
@@ -563,7 +566,7 @@ void CQuestScene::ClearQuestDetails() {
     mMenuManager.QueueScreenCopy(1, 0x10);
 }
 
-extern s32 data_ov015_020d1b4c[];
+extern s32 gQuestMarkerPositions[];
 
 static inline s32 PrintQuestDetails_inline(MenuManager *o, s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6,
                                            s32 a7, s32 a8) {
@@ -597,11 +600,11 @@ void CQuestScene::PrintQuestDetails() {
     }
     s32 v4 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1a;
     v5 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1c;
-    mMenuManager.SetExtObjVisible(1, 1, 1);
-    v6 = data_ov015_020d1b4c;
+    mMenuManager.SetExtObjVisible(1, 1, TRUE);
+    v6 = gQuestMarkerPositions;
     v7 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1c << 1;
     mMenuManager.SetComponentPosition(1, 0, v6[v7], v6[v7 + 1] + 0x38);
-    PrintQuestDetails_inline2(&mMenuManager, 1, 0, 1);
+    PrintQuestDetails_inline2(&mMenuManager, 1, 0, TRUE);
     PrintQuestDetails_inline(&mMenuManager, 1, 2, v1->GetMessage(0x1000103, mSelectedQuest + 1), 0x58, 2, 1, 1, 0);
     PrintQuestDetails_inline(&mMenuManager, 1, 3, (v1->GetMessage(0x1000100, mSelectedQuest + 1)), 4, 0, 0xb, 0, 0);
     v8 = mSelectedQuest;
