@@ -25,39 +25,39 @@ s32 CCapturePlayer::WritePlayerRecord() {
 
     commands = gCaptureCommandManage;
     singleOrKind = mContext->IsSinglePlay();
-    if (singleOrKind != 0 || (singleOrKind = mKind) != 1) {
+    if (singleOrKind != 0 || (singleOrKind = mKind) != CAPTURE_PLAYER_KIND_OWN) {
         return singleOrKind;
     }
     record = &commands->mPlayerRecords[mPlayerIndex];
     mPrevDeltaState = mDeltaState;
-    mDeltaState = 0;
+    mDeltaState = CAPTURE_PLAYER_DELTA_NONE;
     lineBits = mLineBits;
 
-    if ((lineBits & 1) != 0) {
-        mDeltaState = 1;
+    if ((lineBits & CAPTURE_PLAYER_LINE_DRAWN) != 0) {
+        mDeltaState = CAPTURE_PLAYER_DELTA_LINE;
         if (mStylerLine.mChargeLevel == 1) {
-            mDeltaState = 2;
+            mDeltaState = CAPTURE_PLAYER_DELTA_CHARGED_LINE;
         }
-    } else if ((lineBits & 4) != 0) {
-        mDeltaState = 3;
+    } else if ((lineBits & CAPTURE_PLAYER_LINE_IN_DELTA) != 0) {
+        mDeltaState = CAPTURE_PLAYER_DELTA_IN_DELTA;
     } else if ((lineBits & 0x10) != 0) {
-        mDeltaState = 0;
+        mDeltaState = CAPTURE_PLAYER_DELTA_NONE;
     }
     record->mDeltaStateBits = mDeltaState;
-    if (mDeltaState == 3) {
+    if (mDeltaState == CAPTURE_PLAYER_DELTA_IN_DELTA) {
         record->mDeltaStateBits = record->mDeltaStateBits | (mJoinPlayerIndex << 3);
     }
     serialByte = record->mSerialBits & ~0x38;
     record->mSerialBits = serialByte;
     record->mSerialBits = (serialByte & 0xff) | (mLineSerial << 3);
-    record->mDeltaStateBits = record->mDeltaStateBits & ~0x20;
+    record->mDeltaStateBits = record->mDeltaStateBits & ~CAPTURE_RECORD_DELTA_ASSIST_LEAVE;
     assistManage = mAssistManage;
     if (assistManage != NULL && assistManage->GetAssistMotion() == ASSIST_MOTION_LEAVING) {
-        record->mDeltaStateBits = record->mDeltaStateBits | 0x20;
+        record->mDeltaStateBits = record->mDeltaStateBits | CAPTURE_RECORD_DELTA_ASSIST_LEAVE;
     }
     result = mBoostBits;
-    if ((result & 4) != 0) {
-        result = record->mDeltaStateBits | 0x80;
+    if ((result & CAPTURE_PLAYER_BOOST_ASSIST) != 0) {
+        result = record->mDeltaStateBits | CAPTURE_RECORD_DELTA_ASSIST_BOOST;
         record->mDeltaStateBits = result;
     }
     return result;
@@ -106,14 +106,14 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
             powerAssistCount = powerAssistManage->mAssistCount;
             powerAssist = powerAssistCount <= 0 ? NULL : powerAssistManage->mAssists;
             argData.mHalves[1] = powerAssist->mPower;
-            isPartnerAssist = (record->mAssistSerialBits & 4) != 0;
+            isPartnerAssist = (record->mAssistSerialBits & CAPTURE_RECORD_ASSIST_BOOSTED) != 0;
             argData.mBytes[4] = isPartnerAssist;
             argData.mBytes[5] = 1;
-            ExecCommand(0x8d, args);
+            ExecCommand(CAPTURE_PLAYER_COMMAND_ASSIST_HIT, args);
             mAssistCommandSerial = assistSerial;
         }
     }
-    if (mKind != 1) {
+    if (mKind != CAPTURE_PLAYER_KIND_OWN) {
         mPrevDeltaState = mDeltaState;
         mDeltaState = record->mDeltaStateBits & 7;
         prevState = mPrevDeltaState;
@@ -131,23 +131,24 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
                 }
             }
         }
-        if ((u32) ((mPrevDeltaState + 0xff) & 0xff) <= 1 && mDeltaState == 3) {
+        if ((u32) ((mPrevDeltaState + 0xff) & 0xff) <= 1 && mDeltaState == CAPTURE_PLAYER_DELTA_IN_DELTA) {
             JoinDelta(record->mDeltaStateBits >> 3 & 3);
         }
-        if (mPrevDeltaState == 3 && mDeltaState != 3) {
+        if (mPrevDeltaState == CAPTURE_PLAYER_DELTA_IN_DELTA && mDeltaState != CAPTURE_PLAYER_DELTA_IN_DELTA) {
             LeaveDelta();
         }
-        if (mPrevDeltaState != 0 && mLineSerial != ((record->mSerialBits >> 3) & 7)) {
+        if (mPrevDeltaState != CAPTURE_PLAYER_DELTA_NONE && mLineSerial != ((record->mSerialBits >> 3) & 7)) {
             ClearCaptureLine(this);
         }
-        if ((record->mDeltaStateBits & 0x20) != 0) {
+        if ((record->mDeltaStateBits & CAPTURE_RECORD_DELTA_ASSIST_LEAVE) != 0) {
             mAssistManage->StartAssistHitLeave();
         }
     }
     if (mContext->IsSinglePlay()) {
         return;
     }
-    if (!((record->mDeltaStateBits & 0x80) != 0) || !((boostAssistManage = mAssistManage))) {
+    if (!((record->mDeltaStateBits & CAPTURE_RECORD_DELTA_ASSIST_BOOST) != 0) ||
+        !((boostAssistManage = mAssistManage))) {
         return;
     }
     boostAssistCount = boostAssistManage->mAssistCount;

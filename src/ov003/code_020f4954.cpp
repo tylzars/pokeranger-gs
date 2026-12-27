@@ -98,7 +98,8 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
         mHitSerial = hitSerial;
         hitFlags = record->mHitFlags;
         if ((hitFlags & 0x13) != 0) {
-            hitCommand = (hitFlags & 1) != 0 ? 1 : 2;
+            hitCommand = (hitFlags & CAPTURE_RECORD_HIT_DAMAGE) != 0 ? CAPTURE_POKEMON_COMMAND_DAMAGE
+                                                                     : CAPTURE_POKEMON_COMMAND_OTHER_DAMAGE;
             args.mHalves[0] = record->mDamage;
             args.mBytes[2] = record->mStatusBits & 0x3f;
             args.mBytes[3] = 0;
@@ -107,7 +108,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
             } else {
                 args.mBytes[4] = 0;
             }
-            if ((record->mHitFlags & 1) != 0) {
+            if ((record->mHitFlags & CAPTURE_RECORD_HIT_DAMAGE) != 0) {
                 args.mBytes[3] = record->mComboCount;
             }
             ExecCommand(hitCommand, 1, &args);
@@ -123,14 +124,14 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
         } else {
             SetStatus(0, 0);
         }
-        if ((record->mStatusBits & 0x80) != 0) {
-            if (mGuardState != 1) {
-                SetGuardState(1, FALSE);
+        if ((record->mStatusBits & CAPTURE_RECORD_STATUS_GUARDING) != 0) {
+            if (mGuardState != CAPTURE_GUARD_STATE_GUARD) {
+                SetGuardState(CAPTURE_GUARD_STATE_GUARD, FALSE);
             }
-        } else if (mGuardState == 1) {
-            SetGuardState(0, FALSE);
+        } else if (mGuardState == CAPTURE_GUARD_STATE_GUARD) {
+            SetGuardState(CAPTURE_GUARD_STATE_NONE, FALSE);
         }
-        if ((record->mStatusBits & 0x40) != 0) {
+        if ((record->mStatusBits & CAPTURE_RECORD_STATUS_DELAYED_HIT) != 0) {
             mDelayedHitLockTimer = 1;
             mDelayedHitTimer = 1;
             takenRatio = record->mValue;
@@ -142,7 +143,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
         }
         mGuardPoints = record->mGuardPoints;
         mPoints = record->mPoints;
-        if (mCaptureStatus != 1 && mPoints == 0) {
+        if (mCaptureStatus != CAPTURE_POKEMON_CAPTURE_STATUS_CAPTURING && mPoints == 0) {
             StartCapture();
         }
     }

@@ -52,7 +52,7 @@
 
 CCaptureIntrusionState::CCaptureIntrusionState() {
     mIntrusionFrames = 0;
-    mIntrusionState = 8;
+    mIntrusionState = CAPTURE_INTRUSION_STATE_NONE;
     mUnused10 = 0;
     mScrollX = 0;
     mIcons = NULL;
@@ -63,7 +63,7 @@ void CCaptureIntrusionState::Init(CCaptureContext *context) {
     context->ResetForIntrusion();
     gScreenFaders.StartFadeOut(0, 5, 1);
     mIsHostDone = FALSE;
-    SetIntrusionState(0);
+    SetIntrusionState(CAPTURE_INTRUSION_STATE_SETUP);
 }
 
 void CCaptureIntrusionState::Leave(CCaptureContext *context) {

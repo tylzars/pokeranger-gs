@@ -45,24 +45,24 @@ void CSkyUpperFreeMap::InitDisplay() {
 }
 
 void CSkyUpperFreeMap::InitScreen() {
-    mLoadStep = 0;
+    mLoadStep = SKY_MAP_LOAD_STEP_START;
 }
 
 s32 CSkyUpperFreeMap::LoadScreen() {
     switch (mLoadStep) {
-        case 0:
+        case SKY_MAP_LOAD_STEP_START:
             mBgFiles.mBg = 4;
             mBgFiles.LoadFile(&mBgFiles.mCharFile, mMapFileId, NULL);
             mBgFiles.LoadFile(&mBgFiles.mPaletteFile, mMapFileId + 1, NULL);
             mBgFiles.LoadFile(&mBgFiles.mScreenFile, mMapFileId + 2, NULL);
-            mLoadStep = 1;
-        case 1:
+            mLoadStep = SKY_MAP_LOAD_STEP_UPLOAD;
+        case SKY_MAP_LOAD_STEP_UPLOAD:
             if (AreFilesLoaded() == FALSE) {
                 break;
             }
             UploadScreenFiles();
-            mLoadStep = 2;
-        case 2:
+            mLoadStep = SKY_MAP_LOAD_STEP_DONE;
+        case SKY_MAP_LOAD_STEP_DONE:
             return 1;
     }
     return 0;

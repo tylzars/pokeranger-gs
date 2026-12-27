@@ -89,7 +89,7 @@ s32 GetCapturePokemonGuardState(s32 objectId) {
     CCapturePokemon *pokemon;
 
     pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
-    return pokemon != NULL ? pokemon->mGuardState : 0;
+    return pokemon != NULL ? pokemon->mGuardState : CAPTURE_GUARD_STATE_NONE;
 }
 
 s32 GetCapturePokemonPoints(s32 objectId) {

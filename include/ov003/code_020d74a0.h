@@ -30,6 +30,27 @@ struct CaptureResultRow {
 #define CAPTURE_RESULT_FLAG_STAMP 4
 #define CAPTURE_RESULT_FLAG_LEVEL_PANEL 8
 #define CAPTURE_RESULT_FLAG_GAUGE_GAIN 0x10
+// CCaptureUpperResultScreen.mLoadStep: waits for the message files
+#define CAPTURE_RESULT_LOAD_STEP_MESSAGES 0
+#define CAPTURE_RESULT_LOAD_STEP_FIRST_MENU 1
+#define CAPTURE_RESULT_LOAD_STEP_SECOND_MENU 2
+#define CAPTURE_RESULT_LOAD_STEP_RANK_FILES 3
+#define CAPTURE_RESULT_LOAD_STEP_DONE 4
+// CCaptureUpperResultScreen.mStep while the bonuses show: the panel comes up
+#define CAPTURE_RESULT_BONUS_STEP_SHOW_PANEL 0
+#define CAPTURE_RESULT_BONUS_STEP_WAIT 1
+#define CAPTURE_RESULT_BONUS_STEP_WAIT_STAMP 2
+// CCaptureUpperResultScreen.mStep while the level goes up: starts
+#define CAPTURE_RESULT_LEVEL_STEP_START 0
+#define CAPTURE_RESULT_LEVEL_STEP_COUNT 1
+#define CAPTURE_RESULT_LEVEL_STEP_END_WAIT 2
+#define CAPTURE_RESULT_LEVEL_STEP_END 3
+// CCaptureUpperResultScreen.mStampState: not started
+#define CAPTURE_RESULT_STAMP_STATE_START 0
+#define CAPTURE_RESULT_STAMP_STATE_WAIT 1
+#define CAPTURE_RESULT_STAMP_STATE_SHRINK 2
+#define CAPTURE_RESULT_STAMP_STATE_S_RANK 3
+#define CAPTURE_RESULT_STAMP_STATE_DONE 4
 #define CAPTURE_RESULT_FLAG_POWER_GAIN 0x20
 class CCaptureUpperResultScreen : public CUpperScreenBase {
 public:

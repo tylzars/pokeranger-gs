@@ -76,7 +76,7 @@ void CSkyUpperFreeFlight::InitDisplay() {
 }
 
 void CSkyUpperFreeFlight::InitScreen() {
-    mLoadStep = 0;
+    mLoadStep = SKY_FLIGHT_LOAD_STEP_START;
     for (s32 i = 0; i < 7; i++) {
         mMarkers[i].mIsShown = FALSE;
     }
@@ -84,10 +84,10 @@ void CSkyUpperFreeFlight::InitScreen() {
 
 s32 CSkyUpperFreeFlight::LoadScreen() {
     switch (mLoadStep) {
-        case 0:
+        case SKY_FLIGHT_LOAD_STEP_START:
             LoadScreenFiles(0x251c);
-            mLoadStep = 1;
-        case 1:
+            mLoadStep = SKY_FLIGHT_LOAD_STEP_UPLOAD;
+        case SKY_FLIGHT_LOAD_STEP_UPLOAD:
             if (AreFilesLoaded() == FALSE) {
                 break;
             }
@@ -113,9 +113,9 @@ s32 CSkyUpperFreeFlight::LoadScreen() {
                         mMarkers[3 + i].mIsShown = TRUE;
                     }
                 }
-                mLoadStep = 2;
+                mLoadStep = SKY_FLIGHT_LOAD_STEP_DONE;
             }
-        case 2:
+        case SKY_FLIGHT_LOAD_STEP_DONE:
             return 1;
     }
     return 0;

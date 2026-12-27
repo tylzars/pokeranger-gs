@@ -63,7 +63,7 @@ void CCaptureWinState::Init(CCaptureContext *context) {
     gSoundManager.StartSeq(SEQ_FAN_CAP_END, 0);
     context->ResetCapture();
     gCapturePokemonManage->RemoveAllPokemon();
-    context->mProgress = 4;
+    context->mProgress = CAPTURE_PROGRESS_END;
     (gCapturePlayerManage)->StopPichuSupport();
     self->mWinFrames = 0;
 }

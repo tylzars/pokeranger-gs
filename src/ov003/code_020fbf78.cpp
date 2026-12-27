@@ -100,7 +100,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *context) {
     captureParam = mCaptureParam;
     loadFlags = 0x4c;
     for (i = 0; i < 4; i++) {
-        if (mCaptureParam->mSkillKinds[i] >= 0xf) {
+        if (mCaptureParam->mSkillKinds[i] >= CAPTURE_SKILL_ANIM_FLASHING) {
             loadFlags = 0x6c;
             break;
         }
@@ -111,7 +111,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *context) {
         actorDataManage->DeleteData(oldData);
     }
     RequestActorData(actorDataManage, mCaptureParam->mActorNumber + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
-    mReleaseState = 0;
+    mReleaseState = CAPTURE_RELEASE_STATE_WAIT_UPPER;
     mReleaseFrames = 0;
 }
 
@@ -130,7 +130,7 @@ static inline CCapturePlayer *FindPlayerZero() {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
 
-        if (player != NULL && player->mKind != 0 && player->mPlayerIndex == 0) {
+        if (player != NULL && player->mKind != CAPTURE_PLAYER_KIND_NONE && player->mPlayerIndex == 0) {
             return player;
         }
     }
@@ -146,7 +146,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
     gTouchInput.GetTouchPanel();
     player = FindPlayerZero();
     switch (mReleaseState) {
-        case 0:
+        case CAPTURE_RELEASE_STATE_WAIT_UPPER:
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 mPokemonActor->SetData(
                     (gCaptureActorDataManage.FindData(mCaptureParam->mActorNumber + 0x6b7, 0xff, 0xc)), NULL);
@@ -163,10 +163,10 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
                 mRecoveryMessageFile = gMessageFiles.FindOrLoad(0x100010e);
                 mReleaseFrames = 0;
-                mReleaseState = 1;
+                mReleaseState = CAPTURE_RELEASE_STATE_LOAD_MESSAGE;
             }
             break;
-        case 1:
+        case CAPTURE_RELEASE_STATE_LOAD_MESSAGE:
             if (mMessageFile->TryFinishLoad() != FALSE && mRecoveryMessageFile->TryFinishLoad() != FALSE) {
                 if (gCurrentCaptureContext->IsSkyCapture() == FALSE) {
                     SetBgOffset(1, 0, 0);
@@ -174,10 +174,10 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 gMessageWindow.StartMessage(0x10000e9, 0x24, 0, 1, 0, FALSE, 1, FALSE);
                 mPokemonActor->Enable();
                 mReleaseFrames = 0;
-                mReleaseState = 2;
+                mReleaseState = CAPTURE_RELEASE_STATE_ASK_PARTY;
             }
             break;
-        case 2:
+        case CAPTURE_RELEASE_STATE_ASK_PARTY:
             if (gMessageWindow.IsMessageActive() == FALSE && gMessageWindow.UpdateChoice() == 0) {
                 outcome = &gCaptureData.mOutcome;
                 canRecover = FALSE;
@@ -193,26 +193,26 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 if (canRecover && player->GetGaugeValue() < (u32) player->GetGaugeMax()) {
                     RequestActorData(&gCaptureActorDataManage, 0x1940, 1, 0x45, 0, 0, 0, 0, 0, 0);
                     mReleaseFrames = 0;
-                    mReleaseState = 4;
+                    mReleaseState = CAPTURE_RELEASE_STATE_ASK_DELAY;
                 } else {
                     gScreenFaders.StartFadeOut(0, 30, 1);
                     gScreenFaders.StartFadeOut(1, 30, 1);
                     mReleaseFrames = 0;
-                    mReleaseState = 7;
+                    mReleaseState = CAPTURE_RELEASE_STATE_FADE_OUT;
                 }
             }
             break;
-        case 4:
+        case CAPTURE_RELEASE_STATE_ASK_DELAY:
             if (++mReleaseFrames == 10) {
                 gMessageWindow.LoadYesNoButton();
             }
             if (mReleaseFrames == 20) {
                 gMessageWindow.StartMessage(0x10000e9, 0x25, 0, 1, 0, FALSE, 1, FALSE);
                 mReleaseFrames = 0;
-                mReleaseState = 5;
+                mReleaseState = CAPTURE_RELEASE_STATE_ASK_RECOVER;
             }
             break;
-        case 5:
+        case CAPTURE_RELEASE_STATE_ASK_RECOVER:
             if (gMessageWindow.IsMessageActive() == FALSE && gMessageWindow.UpdateChoice() == 0) {
                 gMessageWindow.CloseMessageWindow();
                 if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
@@ -222,21 +222,21 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                         gauge->mStateFrames = 0;
                         gauge->SetState(PLAYER_GAUGE_STATE_SHOWING);
                     }
-                    mReleaseState = 6;
-                    mRecoveryStep = 0;
+                    mReleaseState = CAPTURE_RELEASE_STATE_RECOVER;
+                    mRecoveryStep = CAPTURE_RECOVERY_STEP_EFFECT;
                     mReleaseFrames = 0;
                 } else {
                     gScreenFaders.StartFadeOut(0, 30, 1);
                     gScreenFaders.StartFadeOut(1, 30, 1);
                     mReleaseFrames = 0;
-                    mReleaseState = 7;
+                    mReleaseState = CAPTURE_RELEASE_STATE_FADE_OUT;
                 }
             }
             break;
-        case 6:
+        case CAPTURE_RELEASE_STATE_RECOVER:
             UpdateRecovery(context);
             break;
-        case 7:
+        case CAPTURE_RELEASE_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 command[1] = CAPTURE_COMMAND_LEAVE;
                 commandManage->StoreCommand(command, 1);
@@ -283,7 +283,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
     }
     step = mRecoveryStep;
     switch (step) {
-        case 0:
+        case CAPTURE_RECOVERY_STEP_EFFECT:
             mReleaseFrames++;
             if (mReleaseFrames == 1) {
                 mRecoveryActor = mActorManage.AddActor(NULL, TRUE);
@@ -306,11 +306,11 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                 gPlayerGauge->SetGaugeValueWithEffect(0, newValue);
                 gMessageWindow.SetMessageParam(0, mPokeParam->mBrowserNumber);
                 gSoundManager.StartSeqArc(SE_ACT_ELECTRIC_04);
-                mRecoveryStep = 1;
+                mRecoveryStep = CAPTURE_RECOVERY_STEP_GAUGE;
                 mReleaseFrames = 0;
             }
             break;
-        case 1:
+        case CAPTURE_RECOVERY_STEP_GAUGE:
             if ((((*&gPlayerGauge)))->IsValueEffectPlaying() == FALSE) {
                 frames = mReleaseFrames + 1;
                 mReleaseFrames = frames;
@@ -328,18 +328,18 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                     }
                 }
                 if (mReleaseFrames == 0xa) {
-                    mMoveOffStep = 0;
+                    mMoveOffStep = CAPTURE_MOVE_OFF_STEP_START;
                     gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, FALSE, 1, FALSE);
-                    mRecoveryStep = 2;
+                    mRecoveryStep = CAPTURE_RECOVERY_STEP_MOVE_OFF;
                 }
             }
             break;
-        case 2:
+        case CAPTURE_RECOVERY_STEP_MOVE_OFF:
             if (UpdatePokemonMoveOff() == FALSE) {
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mReleaseFrames = 0;
-                mReleaseState = 7;
+                mReleaseState = CAPTURE_RELEASE_STATE_FADE_OUT;
                 return TRUE;
             }
             break;
@@ -361,7 +361,7 @@ BOOL CCaptureCheckReleaseState::UpdatePokemonMoveOff() {
     SoundManager *soundManager = &gSoundManager;
 
     step = mMoveOffStep;
-    if (step == 0) {
+    if (step == CAPTURE_MOVE_OFF_STEP_START) {
         startActor = mPokemonActor;
         startActor->GetPosition();
         yActor = mPokemonActor;
@@ -374,17 +374,17 @@ BOOL CCaptureCheckReleaseState::UpdatePokemonMoveOff() {
         animActor->SetAnim(2, 0);
         mPokemonActor->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
         soundManager->StartStreamTwin(mPokeParam->mBrowserNumber, 0x40);
-        mMoveOffStep = 1;
+        mMoveOffStep = CAPTURE_MOVE_OFF_STEP_RUN;
     } else {
         switch (step) {
-            case 1:
+            case CAPTURE_MOVE_OFF_STEP_RUN:
                 distanceActor = mPokemonActor;
                 if (AbsValue(distanceActor->GetPosition()->mX - 0x80000) >= 0x60000) {
                     mPokemonActor->mHeightMotion.StartJump(0x40000, 0x20, 0x40000);
-                    mMoveOffStep = 2;
+                    mMoveOffStep = CAPTURE_MOVE_OFF_STEP_JUMP;
                 }
                 break;
-            case 2:
+            case CAPTURE_MOVE_OFF_STEP_JUMP:
                 stopActor = mPokemonActor;
                 if (stopActor->IsMoving() == 0) {
                     mPokemonActor->mDrawImp.StopAfterimages(1);
@@ -393,11 +393,11 @@ BOOL CCaptureCheckReleaseState::UpdatePokemonMoveOff() {
                     landedActor->mHeightMotion.mFlags = landedActor->mHeightMotion.mFlags & -0x80000001;
                     mPokemonActor->mFixedSortKey = 0;
                     mPokemonActor->mUsesFixedSortKey = FALSE;
-                    mMoveOffStep = 3;
+                    mMoveOffStep = CAPTURE_MOVE_OFF_STEP_DONE;
                     return FALSE;
                 }
                 break;
-            case 3:
+            case CAPTURE_MOVE_OFF_STEP_DONE:
                 return FALSE;
         }
     }

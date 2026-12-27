@@ -549,7 +549,7 @@ void CSkyPlayer::StartMoveToTarget() {
     mMoveFrames = 0;
     mMoveState = SKY_PLAYER_MOVE_TO_TARGET;
     context = gCurrentSkyContext;
-    context->mEnableFlags = context->mEnableFlags & -0x80000001;
+    context->mEnableFlags = context->mEnableFlags & ~SKY_ENABLE_AREA_TRIGGERS;
 }
 
 BOOL CSkyPlayer::UpdateMoveToTarget() {
@@ -849,10 +849,10 @@ BOOL CSkyPlayer::TakeDamage(s32 unused1, s32 unused2, s32 unused3, s32 damage) {
         mHitTimer = 0x46;
         mFlags = mFlags | SKY_PLAYER_JUST_HIT;
         context = (gCurrentSkyContext);
-        if ((context->mFlags & 0x40) != 0) {
+        if ((context->mFlags & SKY_CONTEXT_SHAKE) != 0) {
             mFlags = (mFlags | SKY_PLAYER_SHAKE_WAS_ON);
         } else {
-            *(u32 *) &context->mFlags = *(u32 *) &context->mFlags | 0x40;
+            *(u32 *) &context->mFlags = *(u32 *) &context->mFlags | SKY_CONTEXT_SHAKE;
             context->mShakeRange = 8;
             mFlags = (mFlags & ~SKY_PLAYER_SHAKE_WAS_ON);
         }
@@ -1172,7 +1172,7 @@ void CSkyPlayer::UpdateHitTimer() {
     mHitTimer = newTimer;
     if (newTimer == 0x3c) {
         if ((mFlags & SKY_PLAYER_SHAKE_WAS_ON) == 0) {
-            context->mFlags = context->mFlags & ~0x40;
+            context->mFlags = context->mFlags & ~SKY_CONTEXT_SHAKE;
         }
         mFlags = mFlags & ~SKY_PLAYER_JUST_HIT;
     }

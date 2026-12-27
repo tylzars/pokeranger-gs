@@ -208,13 +208,13 @@ void CSkyGamePlayerControl::UpdateCamera(CSkyContext *context, BOOL isMoving) {
     }
     s32 flags = context->mFlags;
 
-    if (flags & 0x10) {
+    if (flags & SKY_CONTEXT_AUTO_YAW) {
         s16 goalYaw = mGoalYaw;
         s16 yawDelta = goalYaw - yaw;
 
         if (yawDelta > 0xb6) {
             yaw += 0xb6;
-            if (flags & 0x20) {
+            if (flags & SKY_CONTEXT_AUTO_ROLL) {
                 roll += 36.408890f;
                 if (roll > 0x2000) {
                     roll = 0x2000;
@@ -222,14 +222,14 @@ void CSkyGamePlayerControl::UpdateCamera(CSkyContext *context, BOOL isMoving) {
             }
         } else if (yawDelta < -0xb6) {
             yaw -= 0xb6;
-            if (flags & 0x20) {
+            if (flags & SKY_CONTEXT_AUTO_ROLL) {
                 roll -= 36.408890f;
                 if (roll < -0x2000) {
                     roll = -0x2000;
                 }
             }
         } else {
-            if (flags & 0x20) {
+            if (flags & SKY_CONTEXT_AUTO_ROLL) {
                 if (roll > 36.408890f) {
                     roll -= 36.408890f;
                 } else if (roll < -36.408890f) {
@@ -241,7 +241,7 @@ void CSkyGamePlayerControl::UpdateCamera(CSkyContext *context, BOOL isMoving) {
             yaw = goalYaw;
         }
     }
-    if (flags & 8) {
+    if (flags & SKY_CONTEXT_AUTO_PITCH) {
         s16 goalPitch = mGoalPitch;
         s32 pitchDelta = goalPitch - pitch;
 

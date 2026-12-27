@@ -236,7 +236,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         }
         gSkyToFieldIndex = controls->mFieldIndex;
         gSoundManager.StartSeqArc(SE_FLD_SKY_DOWN_01);
-        context->mEnableFlags &= 0x7fffffff;
+        context->mEnableFlags &= ~SKY_ENABLE_AREA_TRIGGERS;
         context->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
         context->mScriptPlayer.StartFunction("descent");
     } else if (HasSkyControlFlag(controls, SKY_CONTROL_MENU) == TRUE) {
@@ -248,7 +248,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         mSpeedMax = mNormalSpeedMax;
         mPlayer->mSpeed = 0;
         mPlayer->mDrawBlur.StopAfterimages();
-        context->mEnableFlags &= 0x7fffffff;
+        context->mEnableFlags &= ~SKY_ENABLE_AREA_TRIGGERS;
         if (mPlayer->mMoveState == SKY_PLAYER_MOVE_BOOST) {
             mPlayer->mMoveState = SKY_PLAYER_MOVE_CONTROL;
         }

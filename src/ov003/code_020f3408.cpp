@@ -113,7 +113,7 @@ void CCapturePokemonManage::UpdateActors(s32 frames) {
     }
     iteratorPtr = &iterator;
     do {
-        if (pokemon->mCaptureStatus == 2) {
+        if (pokemon->mCaptureStatus == CAPTURE_POKEMON_CAPTURE_STATUS_CAPTURED) {
             pokemon->FinishCapture();
             removed = pokemon;
             removed->ReleasePokemon();
@@ -350,7 +350,7 @@ BOOL CCapturePokemonManage::IsAnyGuarding() {
     if (pokemon) {
         iteratorPtr = &iterator;
         do {
-            if (pokemon->mGuardState == 1) {
+            if (pokemon->mGuardState == CAPTURE_GUARD_STATE_GUARD) {
                 return TRUE;
             }
             pokemon = CCapturePokemonManage::Next(iteratorPtr);
@@ -393,7 +393,7 @@ s32 CCapturePokemonManage::GetCircleHitBits(CaptureHitCircle *circle) {
     pokemon = CCapturePokemonManage::Next(&iterator);
     if (pokemon) {
         do {
-            if (pokemon->mCaptureStatus == 0) {
+            if (pokemon->mCaptureStatus == CAPTURE_POKEMON_CAPTURE_STATUS_ACTIVE) {
                 actor = pokemon;
                 if (actor->IsHitByCircle(circle) != FALSE) {
                     bits = (bits | (1 << pokemon->mObjectId)) & 0xff;
@@ -418,7 +418,7 @@ s32 CCapturePokemonManage::GetSegmentHitBits(Vec2 *hitPoints, HitSegment *segmen
     pokemon = CCapturePokemonManage::Next(&iterator);
     if (pokemon) {
         do {
-            if (pokemon->mCaptureStatus == 0) {
+            if (pokemon->mCaptureStatus == CAPTURE_POKEMON_CAPTURE_STATUS_ACTIVE) {
                 actor = pokemon;
                 if (actor->IntersectSegment(nextHitPoint, segment, radius) != FALSE) {
                     nextHitPoint++;

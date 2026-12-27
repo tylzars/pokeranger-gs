@@ -103,7 +103,7 @@ void CSkyMenuState::Enter(CSkyContext *context) {
     mWindowTop = 0;
     mWindowBottom = 0;
     StartLoad();
-    context->mFlags &= ~1;
+    context->mFlags &= ~SKY_CONTEXT_PARTS_UPDATE;
     ListPlaces();
     context->mSelectedPlaceId = mPlaces[0].mPlaceId;
     context->LoadMessageFile(0x100010e);
@@ -258,8 +258,8 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             }
             break;
         case SKY_MENU_STATE_LEAVE:
-            skyContext->mFlags |= 1;
-            skyContext->mFlags |= 0x200;
+            skyContext->mFlags |= SKY_CONTEXT_PARTS_UPDATE;
+            skyContext->mFlags |= SKY_CONTEXT_KEEP_SOUNDS;
             skyContext->mNextState = SKY_STATE_NORMAL;
             break;
         case SKY_MENU_STATE_DESCEND:

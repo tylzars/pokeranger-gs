@@ -53,14 +53,14 @@ static inline BOOL IsActorDataBusy(CActorDataManage *manage) {
 }
 
 void CStaffrollContext::Update(s32 frames) {
-    if (mFlags & 1) {
-        if (mEnableFlags & 0x10) {
+    if (mFlags & SKY_CONTEXT_PARTS_UPDATE) {
+        if (mEnableFlags & SKY_ENABLE_ENEMIES_UPDATE) {
             mEnemyObjectManage->UpdateActors(frames);
         }
-        if (mEnableFlags & 4) {
+        if (mEnableFlags & SKY_ENABLE_SHOTS_UPDATE) {
             mShotObjectManage->UpdateActors(frames);
         }
-        if (mEnableFlags & 0x40) {
+        if (mEnableFlags & SKY_ENABLE_EFFECTS_UPDATE) {
             mEnvEffectManage->UpdateActors(frames);
         }
         gEnvEffectManage.Update(frames);
@@ -85,13 +85,13 @@ void CStaffrollContext::Draw() {
 
 void CStaffrollContext::DrawObjects() {
 
-    if ((mEnableFlags & 0x80) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_EFFECTS_DRAW) != 0) {
         mEnvEffectManage->Draw();
     }
-    if ((mEnableFlags & 0x20) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_ENEMIES_DRAW) != 0) {
         mEnemyObjectManage->Draw();
     }
-    if ((mEnableFlags & 8) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_SHOTS_DRAW) != 0) {
         mShotObjectManage->Draw();
     }
     mColorFilter.AddToRenderer();

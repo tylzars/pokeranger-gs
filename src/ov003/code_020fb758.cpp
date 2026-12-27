@@ -71,7 +71,7 @@ void CCaptureAddBrowserState::Init(CCaptureContext *context) {
     text->InitBoxes(1);
     mHasPlayedSeq = FALSE;
     mNextEntryIndex = 1;
-    mState = 0;
+    mState = CAPTURE_ADD_BROWSER_STATE_LOAD;
     mStateFrames = 0;
 }
 
@@ -93,11 +93,11 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                                        CaptureCommand *command) {
     gTouchInput.GetTouchPanel();
     switch (mState) {
-        case 0:
+        case CAPTURE_ADD_BROWSER_STATE_LOAD:
             if (IsCharFileLoaded(&mObjFiles) && IsPaletteFileLoaded(&mObjFiles)) {
-                SetState(1);
+                SetState(CAPTURE_ADD_BROWSER_STATE_WAIT_UPPER);
             }
-        case 1:
+        case CAPTURE_ADD_BROWSER_STATE_WAIT_UPPER:
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();
@@ -112,10 +112,10 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                 mCell.SetAnimation(0, 0x1000, 0);
                 mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
                 gSoundManager.StartSeqArc(SE_CAP_NEWPOKEGET_01);
-                SetState(2);
+                SetState(CAPTURE_ADD_BROWSER_STATE_OPEN_MESSAGE);
             }
             break;
-        case 2:
+        case CAPTURE_ADD_BROWSER_STATE_OPEN_MESSAGE:
             if (mMessageFile->TryFinishLoad() != FALSE) {
                 if (gCurrentCaptureContext->IsSkyCapture() == FALSE) {
                     SetBgOffset(1, 0, 0);
@@ -123,11 +123,11 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                 gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, FALSE, 0, FALSE);
                 InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
-                SetState(3);
+                SetState(CAPTURE_ADD_BROWSER_STATE_MESSAGE);
                 context->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             }
             break;
-        case 3:
+        case CAPTURE_ADD_BROWSER_STATE_MESSAGE:
             if (gMessageWindow.IsMessageActive() == FALSE) {
                 if (mNextEntryIndex < mAddList->mCount) {
                     gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[mNextEntryIndex]);
@@ -135,16 +135,16 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                     gSaveData.SetSceneArg(2, (s16) (u16) context->mResultBonus.GetBrowserState());
                     context->mUpper->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
                     mNextEntryIndex++;
-                    SetState(4);
+                    SetState(CAPTURE_ADD_BROWSER_STATE_SHOW_ENTRY);
                     gSoundManager.StartSeqArc(SE_CAP_YES_01);
                     mHasPlayedSeq = FALSE;
                 } else {
                     gSoundManager.StartSeqArc(SE_CAP_YES_01);
-                    SetState(5);
+                    SetState(CAPTURE_ADD_BROWSER_STATE_CLOSE);
                 }
             }
             break;
-        case 4:
+        case CAPTURE_ADD_BROWSER_STATE_SHOW_ENTRY:
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 if (mHasPlayedSeq == FALSE) {
                     gSoundManager.StartSeqArc(SE_CAP_NEWPOKEGET_01);
@@ -161,22 +161,22 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                         gSoundManager.StartSeqArc(SE_CAP_YES_01);
                     } else {
                         gSoundManager.StartSeqArc(SE_CAP_YES_01);
-                        SetState(5);
+                        SetState(CAPTURE_ADD_BROWSER_STATE_CLOSE);
                     }
                 }
             }
             break;
-        case 5:
+        case CAPTURE_ADD_BROWSER_STATE_CLOSE:
             gMessageWindow.CloseMessageWindow();
             if (context->NeedsPartyRelease() != FALSE) {
                 context->RequestState(CAPTURE_STATE_CHECK_RELEASE);
             } else {
                 gScreenFaders.StartFadeOut(0, 30, 1);
                 gScreenFaders.StartFadeOut(1, 30, 1);
-                SetState(6);
+                SetState(CAPTURE_ADD_BROWSER_STATE_FADE_OUT);
             }
             break;
-        case 6:
+        case CAPTURE_ADD_BROWSER_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 command->mCommand = CAPTURE_COMMAND_LEAVE;
                 commandManage->StoreCommand(command, 1);
@@ -185,7 +185,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
             break;
     }
     mIsBlinkLit = context->IsBlinkLit();
-    if (mState >= 3) {
+    if (mState >= CAPTURE_ADD_BROWSER_STATE_MESSAGE) {
         mCell.AdvanceAnimation();
         mText->NopTextBox(0);
     }
@@ -209,7 +209,7 @@ void CCaptureAddBrowserState::Leave(CCaptureContext *context) {
 }
 
 s32 CCaptureAddBrowserState::UpdateAfterVBlank() {
-    if (mState < 3) {
+    if (mState < CAPTURE_ADD_BROWSER_STATE_MESSAGE) {
         return;
     }
     if (mIsBlinkLit == FALSE) {
@@ -222,7 +222,7 @@ void CCaptureAddBrowserState::Draw() {
     Vec2 position;
     struct OamBuffer *oamBuffers = gScreenOamBuffers;
 
-    if (mState < 3) {
+    if (mState < CAPTURE_ADD_BROWSER_STATE_MESSAGE) {
         return;
     }
     if (mIsBlinkLit == FALSE) {

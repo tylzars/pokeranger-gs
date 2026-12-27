@@ -341,10 +341,6 @@ alias func_02021334 _ZN18SignRecognizerDataC2Ev 0
 alias func_02021694 _ZN16UnusedScriptDataD1Ev 0
 alias func_0202172c _ZN12SoundManagerC1Ev 0
 alias func_02021738 _ZN12SoundManagerD1Ev 0
-alias ResetToCommonGroup _ZN12SoundManager18ResetToCommonGroupEv 0
-alias ResetToMenuGroup _ZN12SoundManager16ResetToMenuGroupEv 0
-alias ResetToBattleGroup _ZN12SoundManager18ResetToBattleGroupEv 0
-alias ResetToResultGroup _ZN12SoundManager18ResetToResultGroupEv 0
 alias func_020226bc _ZN9CFaderSubD0Ev 0
 alias func_020226ec _ZN10CFaderMainD0Ev 0
 alias func_020232ac _ZN15CEnvEfParamPrimD0Ev 0

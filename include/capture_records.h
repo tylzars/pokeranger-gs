@@ -2,6 +2,16 @@
 
 #include "types.h"
 #include "unk_plain_types.h"
+// CapturePokemonRecord.mHitFlags: the record carries damage
+#define CAPTURE_RECORD_HIT_DAMAGE 1
+// CapturePokemonRecord.mStatusBits, above the status: a delayed hit
+#define CAPTURE_RECORD_STATUS_DELAYED_HIT 0x40
+#define CAPTURE_RECORD_STATUS_GUARDING 0x80
+// CapturePlayerRecord.mDeltaStateBits: the assist is leaving after a hit
+#define CAPTURE_RECORD_DELTA_ASSIST_LEAVE 0x20
+#define CAPTURE_RECORD_DELTA_ASSIST_BOOST 0x80
+// CapturePlayerRecord.mAssistSerialBits: the assist hit is boosted
+#define CAPTURE_RECORD_ASSIST_BOOSTED 4
 
 // State of one capture pokemon as the leader sends it to the other players
 struct CapturePokemonRecord {

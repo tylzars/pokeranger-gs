@@ -34,7 +34,7 @@ void CSkyEnvEffect::Update(s32 frames) {
 }
 
 static inline BOOL IsRatiCaptureStarted(CSkyContext *context) {
-    return (context->mFlags & 0x2000) != 0;
+    return (context->mFlags & SKY_CONTEXT_CAPTURE_RUNNING) != 0;
 }
 
 static inline void SetEffectWorldPosition(CSkyEnvEffect *effect, struct Vec3 position) {

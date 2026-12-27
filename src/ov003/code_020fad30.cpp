@@ -56,13 +56,13 @@ CCaptureLoseState::CCaptureLoseState() {}
 void CCaptureLoseState::Init(CCaptureContext *context) {
     CapturePlayerManage *playerManage;
 
-    context->mProgress = 4;
+    context->mProgress = CAPTURE_PROGRESS_END;
     playerManage = gCapturePlayerManage;
     if (playerManage != NULL) {
         playerManage->StopPichuSupportTwin();
     }
     mLoseFrames = 0;
-    mLoseState = 0;
+    mLoseState = CAPTURE_LOSE_STATE_WAIT;
 }
 
 void CCaptureLoseState::Proc(CCaptureContext *context, s32 frames) {
@@ -79,15 +79,15 @@ BOOL CCaptureLoseState::ProcMain(CCaptureContext *context, s32 frames, CCaptureC
 
     state = mLoseState;
     switch (state) {
-        case 0:
+        case CAPTURE_LOSE_STATE_WAIT:
             waitFrames = mLoseFrames + 1;
             mLoseFrames = waitFrames;
             if (waitFrames == 0x96) {
                 mLoseFrames = 0;
-                mLoseState = 1;
+                mLoseState = CAPTURE_LOSE_STATE_FADE_OUT;
             }
             break;
-        case 1:
+        case CAPTURE_LOSE_STATE_FADE_OUT:
             fadeFrames = mLoseFrames + 1;
             mLoseFrames = fadeFrames;
             if (fadeFrames == 0x48) {

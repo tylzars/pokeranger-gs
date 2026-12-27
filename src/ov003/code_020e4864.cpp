@@ -70,7 +70,7 @@ void CapturePlayerManage::Update(s32 frames) {
         player = mPlayers[index];
         if (player) {
             kind = player->mKind;
-            if (kind != 0) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE) {
                 player->Update(frames);
             }
         }
@@ -109,7 +109,7 @@ void CapturePlayerManage::Draw() {
         player = mPlayers[index];
         if (player) {
             kind = player->mKind;
-            if (kind != 0) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE) {
                 player->Draw();
             }
         }
@@ -135,7 +135,7 @@ void ExecPlayerCommand(CCapturePlayer **players, struct CaptureCommand *command,
         player = players[index];
         if (player) {
             kind = player->mKind;
-            if (kind != 0 && playerIndex == player->mPlayerIndex) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE && playerIndex == player->mPlayerIndex) {
                 break;
             }
         }
@@ -160,7 +160,7 @@ void RecoverAllGauges(CCapturePlayer **players, s32 amount, BOOL isInstant, s32 
         player = players[index];
         if (player) {
             kind = player->mKind;
-            if (kind != 0) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE) {
                 player->RecoverGauge(amount, isInstant, effectArg);
             }
         }
@@ -231,7 +231,7 @@ BOOL CapturePlayerManage::FindLinePairs() {
     secondPair = 0;
     for (i = 0; i < 4; i++) {
         player = players[i];
-        if (player == NULL || player->mKind == 0) {
+        if (player == NULL || player->mKind == CAPTURE_PLAYER_KIND_NONE) {
             continue;
         }
         if (firstPair != 0 && secondPair != 0) {
@@ -251,7 +251,7 @@ BOOL CapturePlayerManage::FindLinePairs() {
     }
     for (j = 0; j < 4; j++) {
         player = players[j];
-        if (player == NULL || player->mKind == 0) {
+        if (player == NULL || player->mKind == CAPTURE_PLAYER_KIND_NONE) {
             continue;
         }
         if (firstPair != 0) {
@@ -306,7 +306,7 @@ static inline CCapturePlayer *R6find(CapturePlayerManage *manage) {
     CCapturePlayer *player;
     for (i = 0; i < 4; i++) {
         player = manage->mPlayers[i];
-        if (player && player->mKind == 1) {
+        if (player && player->mKind == CAPTURE_PLAYER_KIND_OWN) {
             return player;
         }
     }
@@ -325,7 +325,7 @@ void CapturePlayerManage::StartDelta(s32 deltaBits) {
     index = 0;
     while (TRUE) {
         player = mPlayers[index];
-        if (!player || player->mKind != 1) {
+        if (!player || player->mKind != CAPTURE_PLAYER_KIND_OWN) {
             index++;
             if (index < 4) {
                 continue;
@@ -365,7 +365,7 @@ s32 CountPlayers(CCapturePlayer **players) {
         index++;
         if (player) {
             kind = player->mKind;
-            if (kind != 0) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE) {
                 count++;
             }
         }
@@ -386,7 +386,7 @@ s32 CapturePlayerManage::PickDrawingPlayer() {
     index = 0;
     for (; index < 4; index++) {
         player = mPlayers[index];
-        if (player && (player->mLineBits & 1) != 0) {
+        if (player && (player->mLineBits & CAPTURE_PLAYER_LINE_DRAWN) != 0) {
             candidates[count] = index;
             count++;
         }
@@ -431,7 +431,7 @@ BOOL IsAnyGaugeEmpty(CCapturePlayer **players) {
         player = players[index];
         if (player) {
             kind = player->mKind;
-            if (kind != 0 && player->HasGauge() == FALSE) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE && player->HasGauge() == FALSE) {
                 return TRUE;
             }
         }
@@ -448,7 +448,7 @@ BOOL IsOwnLineDrawn(CCapturePlayer **players) {
     index = 0;
     while (TRUE) {
         foundPlayer = players[index];
-        if (!foundPlayer || foundPlayer->mKind != 1) {
+        if (!foundPlayer || foundPlayer->mKind != CAPTURE_PLAYER_KIND_OWN) {
             index++;
             if (index < 4) {
                 continue;
@@ -462,7 +462,7 @@ BOOL IsOwnLineDrawn(CCapturePlayer **players) {
         ownIndex = 0;
         while (TRUE) {
             ownPlayer = players[ownIndex];
-            if (!ownPlayer || ownPlayer->mKind != 1) {
+            if (!ownPlayer || ownPlayer->mKind != CAPTURE_PLAYER_KIND_OWN) {
                 ownIndex++;
                 if (ownIndex < 4) {
                     continue;
@@ -472,7 +472,7 @@ BOOL IsOwnLineDrawn(CCapturePlayer **players) {
             }
             break;
         }
-        if ((ownPlayer->mLineBits & 1) != 0) {
+        if ((ownPlayer->mLineBits & CAPTURE_PLAYER_LINE_DRAWN) != 0) {
             return TRUE;
         }
     }
@@ -488,7 +488,7 @@ BOOL IsOwnLineCharging(CCapturePlayer **players) {
     index = 0;
     while (TRUE) {
         foundPlayer = players[index];
-        if (!foundPlayer || foundPlayer->mKind != 1) {
+        if (!foundPlayer || foundPlayer->mKind != CAPTURE_PLAYER_KIND_OWN) {
             index++;
             if (index < 4) {
                 continue;
@@ -502,7 +502,7 @@ BOOL IsOwnLineCharging(CCapturePlayer **players) {
         ownIndex = 0;
         while (TRUE) {
             ownPlayer = players[ownIndex];
-            if (!ownPlayer || ownPlayer->mKind != 1) {
+            if (!ownPlayer || ownPlayer->mKind != CAPTURE_PLAYER_KIND_OWN) {
                 ownIndex++;
                 if (ownIndex < 4) {
                     continue;
@@ -512,7 +512,7 @@ BOOL IsOwnLineCharging(CCapturePlayer **players) {
             }
             break;
         }
-        if ((ownPlayer->mLineBits & 2) != 0) {
+        if ((ownPlayer->mLineBits & CAPTURE_PLAYER_LINE_CHARGING) != 0) {
             return TRUE;
         }
     }

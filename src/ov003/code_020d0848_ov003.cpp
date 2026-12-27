@@ -111,18 +111,18 @@ void CCaptureCommandManage::StorePokemonRecords() {
                 mPokemonRecords[i].mPoints = GetCapturePokemonPoints(i);
                 mPokemonRecords[i].mGuardPoints = GetCapturePokemonGuardPoints(i);
                 mPokemonRecords[i].mStatusBits = GetCapturePokemonStatus(i);
-                if (GetCapturePokemonGuardState(i) == 1) {
-                    mPokemonRecords[i].mStatusBits |= 0x80;
+                if (GetCapturePokemonGuardState(i) == CAPTURE_GUARD_STATE_GUARD) {
+                    mPokemonRecords[i].mStatusBits |= CAPTURE_RECORD_STATUS_GUARDING;
                 } else {
-                    mPokemonRecords[i].mStatusBits &= ~0x80;
+                    mPokemonRecords[i].mStatusBits &= ~CAPTURE_RECORD_STATUS_GUARDING;
                 }
                 if (mContext->IsSinglePlay() == 0 && HasCapturePokemonDelayedHit(i) != 0) {
-                    mPokemonRecords[i].mStatusBits |= 0x40;
+                    mPokemonRecords[i].mStatusBits |= CAPTURE_RECORD_STATUS_DELAYED_HIT;
                     mPokemonRecords[i].mValue = GetCapturePokemonHpRatio(i);
                 }
                 if (mDamageWaitFrames[i] != 0) {
                     if (mContext->IsSinglePlay() != 0 || mDamageWaitFrames[i] == 7) {
-                        mPokemonRecords[i].mHitFlags = 1;
+                        mPokemonRecords[i].mHitFlags = CAPTURE_RECORD_HIT_DAMAGE;
                         if (mPendingDamage[i] < 0x270f) {
                             mPokemonRecords[i].mDamage = mPendingDamage[i];
                         } else {
@@ -178,7 +178,7 @@ void CCaptureCommandManage::ProcessFrame() {
 static inline CCapturePlayer *FindOwnPlayerInList(CCapturePlayer **players) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = players[i];
-        if (player != NULL && player->mKind == 1) {
+        if (player != NULL && player->mKind == CAPTURE_PLAYER_KIND_OWN) {
             return player;
         }
     }
@@ -188,7 +188,7 @@ static inline CCapturePlayer *FindOwnPlayerInList(CCapturePlayer **players) {
 static inline CCapturePlayer *FindPlayerByIndexInList(CCapturePlayer **players, u32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = players[i];
-        if (player != NULL && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
+        if (player != NULL && player->mKind != CAPTURE_PLAYER_KIND_NONE && playerIndex == player->mPlayerIndex) {
             return player;
         }
     }
@@ -210,7 +210,7 @@ static inline void LinkOrClearLines(CCaptureCommandManage *commandManage, s32 pl
         if (first->mStylerLine.CLineBase::mPointCount != 0 && second->mStylerLine.CLineBase::mPointCount != 0 &&
             firstSerial == first->mLineSerial && secondSerial == second->mLineSerial) {
             struct CaptureCommand command;
-            command.mCommand = 0x84;
+            command.mCommand = CAPTURE_PLAYER_COMMAND_LINK_LINES;
             command.mTarget = firstIndex;
             command.mArgs.mBytes[0] = secondIndex;
             commandManage->DispatchCommand(&command, 1);
@@ -290,7 +290,7 @@ void CCaptureCommandManage::ApplyPlayerRecords() {
         player = players[i];
         if (player) {
             kind = player->mKind;
-            if (kind != 0) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE) {
                 player->ReadPlayerRecord(record);
             }
         }
@@ -382,7 +382,7 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 flag) {
     CapturePlayerRecord *playerRecord;
     BOOL isSingle;
 
-    if (command->mCommand < 0x80) {
+    if (command->mCommand < CAPTURE_PLAYER_COMMAND_FIRST) {
         pokemonRecord = &mPokemonRecords[command->mTarget];
         serial = (pokemonRecord->mSerialBits & 7) + 1;
         if (serial == 8) {
@@ -396,10 +396,10 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 flag) {
         }
         return;
     }
-    if (command->mCommand < 0xc0) {
+    if (command->mCommand < CAPTURE_CONTEXT_COMMAND_FIRST) {
         playerRecord = &mPlayerRecords[command->mTarget];
         isSingle = mContext->IsSinglePlay();
-        if (isSingle || command->mCommand != 0x8d) {
+        if (isSingle || command->mCommand != CAPTURE_PLAYER_COMMAND_ASSIST_HIT) {
             serial = (playerRecord->mSerialBits & 7) + 1;
             if (serial == 8) {
                 serial = 1;
@@ -421,7 +421,7 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 flag) {
         if (command->mArgs.mBytes[4] == 0) {
             return;
         }
-        playerRecord->mAssistSerialBits |= 4;
+        playerRecord->mAssistSerialBits |= CAPTURE_RECORD_ASSIST_BOOSTED;
         return;
     }
     mPendingTarget = command->mTarget;
@@ -448,7 +448,7 @@ void CCaptureCommandManage::StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 pow
     } else {
         record->mHitFlags = record->mHitFlags | hitFlags;
     }
-    if (hitFlags != 1) {
+    if (hitFlags != CAPTURE_RECORD_HIT_DAMAGE) {
         return;
     }
     pokemon = pokemonManage->FindPokemon(pokemonIndex);
@@ -550,11 +550,11 @@ void CCaptureCommandManage::DispatchCommand(void *message, s32 flag) {
     u32 commandId;
 
     commandId = ((u8 *) message)[1];
-    if (commandId < 0x80) {
+    if (commandId < CAPTURE_PLAYER_COMMAND_FIRST) {
         GetPokemonManage()->ExecCommand((struct CaptureCommand *) message, flag);
         return;
     }
-    if (commandId < 0xc0) {
+    if (commandId < CAPTURE_CONTEXT_COMMAND_FIRST) {
         ExecPlayerCommand(GetPlayerManage()->mPlayers, (struct CaptureCommand *) message, flag);
         return;
     }
@@ -564,7 +564,7 @@ void CCaptureCommandManage::DispatchCommand(void *message, s32 flag) {
 void CCaptureCommandManage::StoreSupportHit(s32 target, s32 skillId, s32 hitMask, u16 power, u8 status, u16 duration) {
     struct CaptureCommand command;
 
-    command.mCommand = 0x8e;
+    command.mCommand = CAPTURE_PLAYER_COMMAND_PICHU_SUPPORT_HIT;
     union CaptureCommandArgs *args = &command.mArgs;
     command.mTarget = target;
     args->mHalves[0] = skillId;

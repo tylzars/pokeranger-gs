@@ -10,6 +10,10 @@ class CCaptureDataChangeState;
 class CCaptureContext;
 struct CaptureCommuNotice;
 struct CaptureIntrusionIcon;
+// CCaptureDataChangeState.mChangeState: waiting for the fade
+#define CAPTURE_DATA_CHANGE_STATE_WAIT_FADE 0
+#define CAPTURE_DATA_CHANGE_STATE_WAIT_LOAD 1
+#define CAPTURE_DATA_CHANGE_STATE_DONE 2
 
 class CCaptureDataChangeState : public CCaptureState {
 public:

@@ -11,6 +11,15 @@ struct CG2DCell;
 class CCaptureBeforeState;
 class CCaptureContext;
 struct CaptureCommuNotice;
+// CCaptureBeforeState: its CCaptureState::mState. The state starts
+#define CAPTURE_BEFORE_STATE_START 0
+#define CAPTURE_BEFORE_STATE_REVEAL 1
+#define CAPTURE_BEFORE_STATE_WAIT_ANIM 2
+#define CAPTURE_BEFORE_STATE_WAIT_MOVE 3
+#define CAPTURE_BEFORE_STATE_FLASH 5
+#define CAPTURE_BEFORE_STATE_WAIT_ANIM_END 6
+#define CAPTURE_BEFORE_STATE_DELAY 7
+#define CAPTURE_BEFORE_STATE_FADE_OUT 8
 
 class CCaptureBeforeState : public CCaptureState, private CActorManage, private CDrawable {
 public:

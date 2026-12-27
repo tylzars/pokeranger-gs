@@ -115,7 +115,7 @@ s32 CapturePokeAssistManage::Update(s32 frames) {
             released = mActiveAssist;
             released->Release();
             mActiveAssist = NULL;
-            if (mPlayer->mKind == 1) {
+            if (mPlayer->mKind == CAPTURE_PLAYER_KIND_OWN) {
                 mIsFadeInPending = TRUE;
                 gScreenFaders.StartFadeOut(0, 5, 2);
             }
@@ -183,7 +183,7 @@ BOOL CapturePokeAssistManage::StartAssist(s32 index) {
     mActiveAssist->Start();
     CCapturePlayer *player = mPlayer;
     const struct PokeAssistData *data = mActiveAssist->mData;
-    if (player->mKind == 1) {
+    if (player->mKind == CAPTURE_PLAYER_KIND_OWN) {
         s32 cost = mActiveAssist->mGaugeCost;
         mPlayer->StoreSecondGaugeValue((u8) (s8) (player->GetSecondGaugeValue() - cost));
         CPlayerGauge *gauge = gPlayerGauge;

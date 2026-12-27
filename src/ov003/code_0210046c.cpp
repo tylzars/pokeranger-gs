@@ -391,25 +391,25 @@ static inline BOOL IsActorDataBusy(CActorDataManage *manage) {
 }
 
 void CSkyContext::Update(s32 frames) {
-    if (mFlags & 1) {
+    if (mFlags & SKY_CONTEXT_PARTS_UPDATE) {
         ((CTutorialManage *) &gTutorialManage)->UpdateActors(frames);
         gSkyCameras[0].UpdateCameras(frames);
-        if (mEnableFlags & 1) {
+        if (mEnableFlags & SKY_ENABLE_PLAYER_UPDATE) {
             mPlayer.Update(frames);
         }
-        if (mEnableFlags & 0x10) {
+        if (mEnableFlags & SKY_ENABLE_ENEMIES_UPDATE) {
             mEnemyObjectManage->UpdateActors(frames);
         }
-        if (mEnableFlags & 4) {
+        if (mEnableFlags & SKY_ENABLE_SHOTS_UPDATE) {
             mShotObjectManage->UpdateActors(frames);
         }
-        if (mEnableFlags & 0x10000) {
+        if (mEnableFlags & SKY_ENABLE_CAPTION) {
             UpdateSkyCaption(&mCaption, frames);
         }
-        if (mEnableFlags & 0x80000000) {
+        if (mEnableFlags & SKY_ENABLE_AREA_TRIGGERS) {
             mAreaTriggers->Update(this);
         }
-        if (mEnableFlags & 0x40) {
+        if (mEnableFlags & SKY_ENABLE_EFFECTS_UPDATE) {
             mEnvEffectManage->UpdateActors(frames);
         }
         if (mCaptureContext) {
@@ -419,13 +419,13 @@ void CSkyContext::Update(s32 frames) {
     }
     gEnvEffectManage.Update(frames);
     mUpper.UpdateUpper();
-    if (mEnableFlags & 0x1000) {
+    if (mEnableFlags & SKY_ENABLE_MESSAGE_UPDATE) {
         mAreaMessage.Update(frames);
     }
-    if (mEnableFlags & 0x4000) {
+    if (mEnableFlags & SKY_ENABLE_CONTROLS_UPDATE) {
         mControls.Update(frames);
     }
-    if ((mEnableFlags & 0x100) && (mFlags & 4)) {
+    if ((mEnableFlags & SKY_ENABLE_GAUGE_UPDATE) && (mFlags & SKY_CONTEXT_GAUGE_SHOWN)) {
         gPlayerGauge->UpdateGauge(frames);
     }
     mColorFilter.UpdateFade(frames);
@@ -440,10 +440,10 @@ void CSkyContext::Update(s32 frames) {
 }
 
 void CSkyContext::Draw() {
-    if (mEnableFlags & 2) {
+    if (mEnableFlags & SKY_ENABLE_PLAYER_DRAW) {
         mPlayer.Draw();
     }
-    if ((mEnableFlags & 0x200) && (mFlags & 4)) {
+    if ((mEnableFlags & SKY_ENABLE_GAUGE_DRAW) && (mFlags & SKY_CONTEXT_GAUGE_SHOWN)) {
         gPlayerGauge->Draw();
     }
     gEnvEffectManage.AddDrawables();
@@ -454,19 +454,19 @@ void CSkyContext::Draw() {
 void CSkyContext::DrawObjects() {
     CSkyCaptureContext *captureContext;
 
-    if ((mEnableFlags & 0x80) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_EFFECTS_DRAW) != 0) {
         mEnvEffectManage->Draw();
     }
-    if ((mEnableFlags & 0x20) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_ENEMIES_DRAW) != 0) {
         mEnemyObjectManage->Draw();
     }
-    if ((mEnableFlags & 8) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_SHOTS_DRAW) != 0) {
         mShotObjectManage->Draw();
     }
-    if ((mEnableFlags & 0x8000) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_CONTROLS_DRAW) != 0) {
         mControls.Draw();
     }
-    if ((mEnableFlags & 0x2000) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_MESSAGE_DRAW) != 0) {
         mAreaMessage.Draw();
     }
     captureContext = mCaptureContext;
@@ -485,7 +485,7 @@ void CSkyContext::UpdateAfterDraw() {
 void CSkyContext::UpdateAfterVBlank() {
     CSkyUpper *upper;
 
-    if ((mEnableFlags & 0x2000) != 0) {
+    if ((mEnableFlags & SKY_ENABLE_MESSAGE_DRAW) != 0) {
         ArrangeSkyAreaMessage(&mAreaMessage);
     }
     mBackground.UpdateAfterVBlank();
@@ -589,7 +589,7 @@ void CSkyContext::InitBase(CScene *scene) {
     }
     if (mCaptureContext != NULL) {
         mCaptureContext->LoadSkyActorData();
-        mFlags |= 2;
+        mFlags |= SKY_CONTEXT_PLAYER_LOAD_PENDING;
     }
     mFlags |= 0x100;
 }
@@ -654,7 +654,7 @@ static inline u16 RandGlobal16Wrapper(s32 range) {
     return RandGlobal16(range);
 }
 void CSkyContext::UpdateShake() {
-    if ((mFlags & 0x40) != 0) {
+    if ((mFlags & SKY_CONTEXT_SHAKE) != 0) {
         mShakeX = RandGlobal16Wrapper(mShakeRange + 1) - (mShakeRange >> 1);
         mShakeY = RandGlobal16Wrapper(mShakeRange + 1) - (mShakeRange >> 1);
         return;

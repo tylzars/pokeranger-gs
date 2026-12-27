@@ -94,7 +94,7 @@ void CCaptureNormalState::Init(CCaptureContext *context) {
     if (context->IsSinglePlay() != FALSE) {
         gPartyAssistMenu.LoadFiles();
     }
-    mState = 0;
+    mState = CAPTURE_NORMAL_STATE_WAIT_START;
 }
 
 void CCaptureNormalState::Proc(CCaptureContext *context, s32 frames) {
@@ -110,38 +110,38 @@ BOOL CCaptureNormalState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
     ActorIterator iterator;
 
     switch (mState) {
-        case 0:
-            if (context->mProgress >= 1u) {
+        case CAPTURE_NORMAL_STATE_WAIT_START:
+            if (context->mProgress >= (u32) CAPTURE_PROGRESS_LOADED) {
                 if (context->IsSinglePlay() != FALSE) {
                     if (gScreenFaders.GetBrightness(1) != 0) {
                         if (gScreenFaders.IsFading(1) != FALSE) {
                             gScreenFaders.StartFadeIn(0, 8, 0);
-                            mState = 1;
+                            mState = CAPTURE_NORMAL_STATE_FADE_IN;
                             mStateFrames = 0;
                         }
                     } else {
                         gScreenFaders.StartFadeIn(0, 8, 0);
-                        mState = 1;
+                        mState = CAPTURE_NORMAL_STATE_FADE_IN;
                         mStateFrames = 0;
                     }
                 } else if (context->mIsPlayStarted != FALSE) {
                     gScreenFaders.StartFadeIn(1, 2, 0);
                     gScreenFaders.StartFadeIn(0, 2, 0);
-                    mState = 1;
+                    mState = CAPTURE_NORMAL_STATE_FADE_IN;
                     mStateFrames = 0;
                     mUnused08 = 0;
                 }
             }
             break;
-        case 1:
+        case CAPTURE_NORMAL_STATE_FADE_IN:
             if (context->IsSinglePlay() != FALSE) {
                 if (gScreenFaders.IsFading(0) == FALSE) {
                     if (context->IsSinglePlay() == FALSE && context->HasCaptureFlag1() != FALSE) {
                         context->StartCaptureSeq(gCaptureData.mSetup.mSeqKind);
                     }
                     pokemonManage->SetAiEnabled(1);
-                    context->mProgress = 3;
-                    mState = 2;
+                    context->mProgress = CAPTURE_PROGRESS_PLAY;
+                    mState = CAPTURE_NORMAL_STATE_PLAY;
                     mStateFrames = 0;
                     context->mIsInputEnabled = TRUE;
                 }
@@ -151,14 +151,14 @@ BOOL CCaptureNormalState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                         context->StartCaptureSeq(gCaptureData.mSetup.mSeqKind);
                     }
                     pokemonManage->SetAiEnabled(1);
-                    context->mProgress = 3;
-                    mState = 2;
+                    context->mProgress = CAPTURE_PROGRESS_PLAY;
+                    mState = CAPTURE_NORMAL_STATE_PLAY;
                     mStateFrames = 0;
                     context->mIsInputEnabled = TRUE;
                 }
             }
             break;
-        case 2:
+        case CAPTURE_NORMAL_STATE_PLAY:
             if (pokemonManage != NULL && pokemonManage->HasPokemonLeft() == FALSE) {
                 playerManage->StopPichuSupport();
             }

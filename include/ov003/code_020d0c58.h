@@ -83,6 +83,21 @@ public:
     /* d */ u8 pad_0d[0x1];
     /* e */ s16 mPower;
 };
+// CaptureCommand.mCommand: a command below this goes to the pokemon that is the target
+#define CAPTURE_PLAYER_COMMAND_FIRST 0x80
+#define CAPTURE_PLAYER_COMMAND_SKILL_HIT 0x81
+#define CAPTURE_PLAYER_COMMAND_SPECIAL_HIT 0x82
+#define CAPTURE_PLAYER_COMMAND_BODY_HIT 0x83
+#define CAPTURE_PLAYER_COMMAND_LINK_LINES 0x84
+#define CAPTURE_PLAYER_COMMAND_POKE_ASSIST 0x85
+#define CAPTURE_PLAYER_COMMAND_PARTY_ASSIST 0x86
+#define CAPTURE_PLAYER_COMMAND_LOOP 0x89
+#define CAPTURE_PLAYER_COMMAND_DELTA 0x8a
+#define CAPTURE_PLAYER_COMMAND_RECOVER_GAUGES 0x8c
+#define CAPTURE_PLAYER_COMMAND_ASSIST_HIT 0x8d
+#define CAPTURE_PLAYER_COMMAND_PICHU_SUPPORT_HIT 0x8e
+// CaptureCommand.mCommand: a command below this and not for a pokemon goes to a player
+#define CAPTURE_CONTEXT_COMMAND_FIRST 0xc0
 
 struct CaptureCommand {
     /* 0 */ u8 mTarget;

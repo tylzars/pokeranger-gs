@@ -119,14 +119,14 @@ s32 AllowScriptedChargeSyscall(void) {
 BOOL IsCaptureNotStartedSyscall(void) {
     BOOL isStarted;
 
-    isStarted = gCurrentCaptureContext->mProgress >= 3;
+    isStarted = gCurrentCaptureContext->mProgress >= CAPTURE_PROGRESS_PLAY;
     return isStarted == FALSE;
 }
 
 BOOL IsCaptureNotEndedSyscall(void) {
     BOOL isEnded;
 
-    isEnded = gCurrentCaptureContext->mProgress >= 4;
+    isEnded = gCurrentCaptureContext->mProgress >= CAPTURE_PROGRESS_END;
     return isEnded == FALSE;
 }
 
@@ -154,7 +154,7 @@ static inline CCapturePlayer *GetOwnCapturePlayer(void) {
 
     for (i = 0; i < 4; i++) {
         CCapturePlayer *player = manage->mPlayers[i];
-        if (player && player->mKind == 1) {
+        if (player && player->mKind == CAPTURE_PLAYER_KIND_OWN) {
             return player;
         }
     }
@@ -189,7 +189,7 @@ BOOL IsStylerLineDrawnSyscall(void) {
     playerManage = gCapturePlayerManage;
     while (TRUE) {
         player = playerManage->mPlayers[i];
-        if (!player || player->mKind != 1) {
+        if (!player || player->mKind != CAPTURE_PLAYER_KIND_OWN) {
             i++;
             if (i < 4) {
                 continue;

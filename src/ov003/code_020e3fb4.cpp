@@ -74,7 +74,7 @@ BOOL CCapturePlayer::ExecCircleCommand(union CaptureCommandArgs *command) {
                 if (args[1] != 0) {
                     damage = (s16) damage * 0x1334 << 4 >> 0x10;
                 }
-                commands->StoreLineHit(objectId, 1, damage, 0, self->mComboCount & 0xff,
+                commands->StoreLineHit(objectId, CAPTURE_RECORD_HIT_DAMAGE, damage, 0, self->mComboCount & 0xff,
                                        self->mStylerLine.mChargeLevel);
             }
             pokemon = CCapturePokemonManage::Next(&iterator);
@@ -154,7 +154,7 @@ BOOL CCapturePlayer::ExecAssistCommand(CaptureAssistHitArgs *command) {
                         statusBits = 1 << (statusKind - 1);
                     }
                     ratedDamage = ApplyEffectiveness(power, assistKind, pokemon->mPokeParam->mAssistRateIndex);
-                    if (pokemon->mSpecialKind == 1) {
+                    if (pokemon->mSpecialKind == CAPTURE_SPECIAL_KIND_RESISTS_ASSIST) {
                         statusBits = 0;
                         ratedDamage = ratedDamage / 0xa;
                         if (ratedDamage == 0) {
@@ -225,7 +225,7 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
 
     step = mChargeAnimStep;
     switch (step) {
-        case 1:
+        case CAPTURE_CHARGE_ANIM_APPEAR:
             scale = 0x2000 - mChargeAnimFrames * 0x333;
             actor = &mChargeMarker;
             actor->mDrawImp.mScaleX = scale;
@@ -235,23 +235,23 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
             if (frame < 8) {
                 mChargeAnimFrames = frame + 1;
             } else {
-                mChargeAnimStep = 2;
+                mChargeAnimStep = CAPTURE_CHARGE_ANIM_PLAY;
                 mChargeAnimFrames = 0;
                 mChargeEffect.SetAnim(1, 1);
                 mChargeEffect.mAlpha = 0x1f;
             }
             break;
-        case 2:
+        case CAPTURE_CHARGE_ANIM_PLAY:
             fullSizeMarker = &mChargeMarker;
             fullSizeMarker->mDrawImp.mScaleX = 0x1000;
             fullSizeMarker->mDrawImp.mScaleY = 0x1000;
             isAtStart = mChargeEffect.mAnimPlayer.mCommandPos == NULL;
             if (isAtStart != FALSE) {
-                mChargeAnimStep = 3;
+                mChargeAnimStep = CAPTURE_CHARGE_ANIM_DISAPPEAR;
                 mChargeAnimFrames = 0;
             }
             break;
-        case 3:
+        case CAPTURE_CHARGE_ANIM_DISAPPEAR:
             finishScale = 0x1666 - mChargeAnimFrames * 0x266;
             finishMarker = &mChargeMarker;
             finishMarker->mDrawImp.mScaleX = finishScale;
@@ -260,17 +260,17 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
             if (finishFrame < 8) {
                 mChargeAnimFrames = finishFrame + 1;
             } else {
-                mChargeAnimStep = 0;
+                mChargeAnimStep = CAPTURE_CHARGE_ANIM_NONE;
                 mChargeAnimFrames = 0;
                 mUnused44bb = 0;
             }
             break;
     }
-    if (mChargeAnimStep == 2) {
+    if (mChargeAnimStep == CAPTURE_CHARGE_ANIM_PLAY) {
         mChargeEffect.SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY - 0x18 << 0xc);
         mChargeEffect.Draw();
     }
-    if (mChargeAnimStep == 0) {
+    if (mChargeAnimStep == CAPTURE_CHARGE_ANIM_NONE) {
         return;
     }
     movedMarker = &mChargeMarker;
@@ -361,7 +361,7 @@ void CapturePlayerManage::Reset() {
         player = (mPlayers[index]);
         if (player) {
             kind = player->mKind;
-            if (kind != 0) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE) {
                 player->Reset();
             }
         }

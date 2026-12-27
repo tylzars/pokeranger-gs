@@ -55,7 +55,7 @@ CCaptureRewardState::CCaptureRewardState() {}
 
 void CCaptureRewardState::Init(CCaptureContext *context) {
     CCaptureRewardState *self = this;
-    self->mRewardState = 0;
+    self->mRewardState = CAPTURE_REWARD_STATE_START_FADE;
     self->mUnused08 = 0;
     gSoundManager.LoadGroup(GRP_FAN_CAP_BRIDGE);
     gSoundManager.StartSeq(SEQ_FAN_CAP_LEVELUP, 0);
@@ -73,12 +73,12 @@ BOOL CCaptureRewardState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
 
     state = mRewardState;
     switch (state) {
-        case 0:
+        case CAPTURE_REWARD_STATE_START_FADE:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            mRewardState = 1;
+            mRewardState = CAPTURE_REWARD_STATE_WAIT_FADE;
             break;
-        case 1:
+        case CAPTURE_REWARD_STATE_WAIT_FADE:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 context->RequestState(CAPTURE_STATE_LEAVE);
                 return TRUE;

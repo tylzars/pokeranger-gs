@@ -139,15 +139,15 @@ void CSkyCaptureContext::Update(s32 frames) {
 
     skyContext = gCurrentSkyContext;
     s32 enableFlags = skyContext->mEnableFlags;
-    frameFlag = enableFlags & 0x1000000;
+    frameFlag = enableFlags & SKY_ENABLE_CAPTURE_RECORDS;
     if (frameFlag != 0) {
         gCaptureCommandManage->StorePokemonRecords();
     }
-    if ((enableFlags & 0x40000) != 0) {
+    if ((enableFlags & SKY_ENABLE_CAPTURE_PLAYER_UPDATE) != 0) {
         SendTouchPoint(frames);
         gCapturePlayerManage->Update(frames);
     }
-    if ((enableFlags & 0x100000) != 0) {
+    if ((enableFlags & SKY_ENABLE_CAPTURE_POKEMON_UPDATE) != 0) {
         pokemonManage = gCapturePokemonManage;
         pokemonManage->UpdateActors(frames);
         gCapturePokemonSkillManage->Update(frames);
@@ -161,8 +161,8 @@ void CSkyCaptureContext::Update(s32 frames) {
     isLoading = gCaptureActorDataManage.mRequestCount != 0 || gCaptureActorDataManage.mPendingFreeData != NULL;
     if (isLoading != FALSE) {
         gCaptureActorDataManage.UpdateRequests();
-    } else if ((skyContext->mFlags & 2) != 0) {
-        ClearFlagBits((u32 *) &skyContext->mFlags, 2);
+    } else if ((skyContext->mFlags & SKY_CONTEXT_PLAYER_LOAD_PENDING) != 0) {
+        ClearFlagBits((u32 *) &skyContext->mFlags, SKY_CONTEXT_PLAYER_LOAD_PENDING);
         LoadOwnPlayer();
     }
     isSkillLoading = mSkillActorDataManage.mRequestCount != 0 || mSkillActorDataManage.mPendingFreeData != NULL;
@@ -175,10 +175,10 @@ void CSkyCaptureContext::Update(s32 frames) {
 void CSkyCaptureContext::Draw() {
     s32 enableFlags = gCurrentSkyContext->mEnableFlags;
 
-    if (enableFlags & 0x80000) {
+    if (enableFlags & SKY_ENABLE_CAPTURE_PLAYER_DRAW) {
         gCapturePlayerManage->Draw();
     }
-    if (enableFlags & 0x200000) {
+    if (enableFlags & SKY_ENABLE_CAPTURE_POKEMON_DRAW) {
         gCapturePokemonManage->Draw();
         gCapturePokemonSkillManage->Draw();
     }
@@ -315,7 +315,7 @@ void SetupSkyCapture(CSkyCaptureContext *skyCapture) {
         capturedIndex++;
         captured->mY = 0;
     } while (capturedIndex < 8);
-    player->Setup(0, 1);
+    player->Setup(0, CAPTURE_PLAYER_KIND_OWN);
     player->mEarnedPoints = 0;
     skyCapture->mRatiButton.ClearState();
     skyCapture->mRatiButton.Setup();

@@ -51,7 +51,7 @@ CSkyExitState gSkyExitState;
 CSkyExitState::CSkyExitState() {}
 
 void CSkyExitState::Enter(CSkyContext *context) {
-    context->mFlags = context->mFlags & ~1;
+    context->mFlags = context->mFlags & ~SKY_CONTEXT_PARTS_UPDATE;
 }
 
 void CSkyExitState::Proc(CSkyContext *context, s32 frames) {

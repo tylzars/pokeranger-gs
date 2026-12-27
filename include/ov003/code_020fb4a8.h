@@ -14,6 +14,14 @@ class CCaptureAddBrowserState;
 class CCaptureContext;
 struct CaptureCommand;
 class CCaptureCommandManage;
+// CCaptureAddBrowserState: its CCaptureState::mState. Loading
+#define CAPTURE_ADD_BROWSER_STATE_LOAD 0
+#define CAPTURE_ADD_BROWSER_STATE_WAIT_UPPER 1
+#define CAPTURE_ADD_BROWSER_STATE_OPEN_MESSAGE 2
+#define CAPTURE_ADD_BROWSER_STATE_MESSAGE 3
+#define CAPTURE_ADD_BROWSER_STATE_SHOW_ENTRY 4
+#define CAPTURE_ADD_BROWSER_STATE_CLOSE 5
+#define CAPTURE_ADD_BROWSER_STATE_FADE_OUT 6
 
 class CCaptureAddBrowserState : public CCaptureState {
 public:

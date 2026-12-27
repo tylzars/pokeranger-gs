@@ -158,7 +158,7 @@ BOOL CapturePartyAssist::UpdateRecovery() {
         playerManage = gCapturePlayerManage;
         while (TRUE) {
             player = playerManage->mPlayers[i];
-            if (!player || player->mKind != 1) {
+            if (!player || player->mKind != CAPTURE_PLAYER_KIND_OWN) {
                 i++;
                 if (i < 4) {
                     continue;

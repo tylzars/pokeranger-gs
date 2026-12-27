@@ -139,7 +139,7 @@ static inline ActorAnim *GetTableGroupEntry(SkyCaptureGroupTable *table, s32 gro
 
 void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     CSkyContext *skyContext = context;
-    skyContext->mEnableFlags &= ~0x80000000;
+    skyContext->mEnableFlags &= ~SKY_ENABLE_AREA_TRIGGERS;
     mStateFrames = 0;
     skyContext->mEnvEffectManage->mSpeed = 0x1000;
     CActorManage::InitActors(4);
@@ -194,12 +194,12 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     struct CapturePokemonParam *captureParam =
         gCapturePokemonTable.GetEntry(table->mGroups[0].mPokemon[0].mDirectionKind);
     mHasLongIntro = FALSE;
-    skyContext->mFlags &= ~0x1000;
+    skyContext->mFlags &= ~SKY_CONTEXT_BOSS;
     struct CaptureSetup *setup = &gCaptureData.mSetup;
     ResetCaptureSetup(setup);
     if (captureParam->mBarKind == 3) {
         setup->mFlags |= 1;
-        skyContext->mFlags |= 0x1000;
+        skyContext->mFlags |= SKY_CONTEXT_BOSS;
         mHasLongIntro = TRUE;
         skyContext->mCaptureContext->AddToActorDataList(table->mActorDataId, 5);
         if (skyContext->mMode == SKY_MODE_SKY) {
@@ -226,7 +226,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
     mUnusedVblankCount = SYSTEM_WORK_PTR->mVblankCount;
     *(OSTick *) &mUnusedTick = OS_GetTick();
-    mState = 0;
+    mState = SKY_BEFORE_STATE_START;
 }
 #pragma opt_loop_invariants reset
 
@@ -245,51 +245,51 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
     mStateFrames++;
     OS_GetTick();
     switch (mState) {
-        case 0:
-            mState = 1;
-        case 1:
+        case SKY_BEFORE_STATE_START:
+            mState = SKY_BEFORE_STATE_FLICKER;
+        case SKY_BEFORE_STATE_FLICKER:
             if (mStateFrames > 12) {
                 gScreenFaders.StartFadeOut(0, 8, 2);
                 mStateFrames = 0;
-                mState = 2;
+                mState = SKY_BEFORE_STATE_WAIT_FADE_OUT;
             } else if ((mStateFrames >> 1) & 1) {
                 gScreenFaders.StartFadeOut(0, 0, 2);
             } else {
                 gScreenFaders.StartFadeIn(0, 0, 0);
             }
             break;
-        case 2:
+        case SKY_BEFORE_STATE_WAIT_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 gSoundManager.ResetToBattleGroup();
                 gSoundManager.LoadGroup(GRP_ASS_HIKOU);
                 gScreenFaders.StartFadeIn(0, 4, 0);
                 mStateFrames = 0;
-                mState = 4;
+                mState = SKY_BEFORE_STATE_WAIT_FADE_IN;
             }
             break;
         case 3:
             break;
-        case 4:
+        case SKY_BEFORE_STATE_WAIT_FADE_IN:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 gScreenFaders.StartFadeOut(0, 4, 2);
-                mState = 5;
+                mState = SKY_BEFORE_STATE_ADD_POKEMON;
             }
             break;
-        case 5:
+        case SKY_BEFORE_STATE_ADD_POKEMON:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 AddFirstGroupPokemon(context);
                 context->mEnableFlags = 0x3000c3;
                 RestoreCapturedSkyEnemies(context->mEnemyObjectManage);
                 gEnvEffectManage.StopEffect(5, -1);
                 mStateFrames = 0;
-                mState = 6;
+                mState = SKY_BEFORE_STATE_START_FADE_IN;
             }
             break;
-        case 6:
+        case SKY_BEFORE_STATE_START_FADE_IN:
             gScreenFaders.StartFadeIn(0, 8, 0);
-            mState = 7;
+            mState = SKY_BEFORE_STATE_START_PLAYER;
             break;
-        case 7:
+        case SKY_BEFORE_STATE_START_PLAYER:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 CSkyPlayer *player = &context->mPlayer;
 
@@ -298,20 +298,20 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
 
                 player->StartFadeMove(startPos, goalPos, 30);
                 gSkyCameras->StartPitchChange(0x2aaa, 60);
-                mState = 8;
+                mState = SKY_BEFORE_STATE_WAIT_PLAYER;
             }
             break;
-        case 8:
+        case SKY_BEFORE_STATE_WAIT_PLAYER:
             if (!context->mPlayer.IsFadeInUnfinished()) {
                 if (mHasLongIntro == FALSE) {
-                    mState = 9;
+                    mState = SKY_BEFORE_STATE_SHOW_MESSAGE;
                 } else {
                     gScreenFaders.StartFadeOut(0, 16, 1);
-                    mState = 15;
+                    mState = SKY_BEFORE_STATE_BOSS_WAIT_FADE;
                 }
             }
             break;
-        case 9: {
+        case SKY_BEFORE_STATE_SHOW_MESSAGE: {
             struct Vec2 textPos;
 
             ShowCaptureMessage();
@@ -322,17 +322,17 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             mMessage.StartMessageMove(&textPos, 10, TRUE);
             gSoundManager.StartSeqArc(SE_CAP_ANIME_01);
             context->mUpper.ChangeScreen(SKY_UPPER_SCREEN_CAPTURE_NORMAL);
-            mState = 13;
+            mState = SKY_BEFORE_STATE_MESSAGE_IN;
             break;
         }
-        case 13:
+        case SKY_BEFORE_STATE_MESSAGE_IN:
             message = &mMessage;
             if (message->IsMoving() == 0) {
                 mStateFrames = 0;
-                mState = 14;
+                mState = SKY_BEFORE_STATE_MESSAGE_SHOWN;
             }
             break;
-        case 14:
+        case SKY_BEFORE_STATE_MESSAGE_SHOWN:
             if (mStateFrames >= 60) {
                 struct Vec2 leavePos;
 
@@ -343,31 +343,31 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 leavePos.mX = -0x80000;
                 mMessage.StartMessageMove(&leavePos, 10, TRUE);
                 gSoundManager.StartStream(STRM_CAP_ANIME_01, 64);
-                mState = 10;
+                mState = SKY_BEFORE_STATE_WAIT_SCALE;
             }
             break;
-        case 10:
+        case SKY_BEFORE_STATE_WAIT_SCALE:
             if (!GetDirectionActor(1)->IsScaleChanging()) {
                 CActorManage::GetActor(0)->Enable();
                 GetDirectionActor(0)->StartScaleChange(0x2000, 10);
                 GetDirectionActor(0)->StartAlphaChange(0, 10);
                 mStateFrames = 0;
-                mState = 11;
+                mState = SKY_BEFORE_STATE_FADE_DELAY;
             }
             break;
-        case 11:
+        case SKY_BEFORE_STATE_FADE_DELAY:
             if (mStateFrames >= 60) {
                 GetDirectionActor(1)->StartAlphaChange(0, 10);
-                mState = 12;
+                mState = SKY_BEFORE_STATE_START_CAPTURE;
             }
             break;
-        case 12:
+        case SKY_BEFORE_STATE_START_CAPTURE:
             if (!GetDirectionActor(1)->IsAlphaChanging() && !IsPitchChanging(gSkyCameras)) {
                 context->mCaptureContext->StartCaptureSeq(gSkyCaptureGroupTable.mSeqKind);
                 context->mNextState = SKY_STATE_CAPTURE;
             }
             break;
-        case 15:
+        case SKY_BEFORE_STATE_BOSS_WAIT_FADE:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 struct ActorData *actorData;
 
@@ -390,10 +390,10 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 CActorManage::GetActor(2)->SetPositionXY(0x80000, 0x120000);
                 mStateFrames = 0;
                 mRiseSpeed = 0x9000;
-                mState = 16;
+                mState = SKY_BEFORE_STATE_BOSS_RISE;
             }
             break;
-        case 16:
+        case SKY_BEFORE_STATE_BOSS_RISE:
             if (mStateFrames == 40) {
                 gSoundManager.StartSeqArc(SE_EVE_BOSS_IN_02);
             }
@@ -405,19 +405,19 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 CActorManage::GetActor(3)->mAlpha = 0;
                 GetDirectionActor(3)->StartAlphaChange(31, 30);
                 CActorManage::GetActor(3)->Enable();
-                mState = 17;
+                mState = SKY_BEFORE_STATE_BOSS_CROSSFADE;
             }
             break;
-        case 17:
+        case SKY_BEFORE_STATE_BOSS_CROSSFADE:
             if (mStateFrames == 1) {
                 gScreenFaders.StartFadeIn(0, 4, 0);
             }
             if (!GetDirectionActor(3)->IsAlphaChanging()) {
                 mStateFrames = 0;
-                mState = 18;
+                mState = SKY_BEFORE_STATE_BOSS_CRY;
             }
             break;
-        case 18:
+        case SKY_BEFORE_STATE_BOSS_CRY:
             if (mStateFrames == 60) {
                 gSoundManager.StartStreamTwin(
                     gPokeParamTable.GetEntry(gSkyCaptureGroupTable.mGroups[0].mPokemon[0].mDirectionKind)
@@ -428,12 +428,12 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 context->mColorFilter.StartFade(31, 0, 16, 0x10000);
                 GetDirectionActor(3)->StartScaleChange(0x3000, 16);
                 GetDirectionActor(3)->StartAlphaChange(0, 16);
-                mState = 19;
+                mState = SKY_BEFORE_STATE_BOSS_LEAVE;
             }
             break;
-        case 19:
+        case SKY_BEFORE_STATE_BOSS_LEAVE:
             if (!GetDirectionActor(3)->IsScaleChanging()) {
-                mState = 9;
+                mState = SKY_BEFORE_STATE_SHOW_MESSAGE;
             }
             break;
     }

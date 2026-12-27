@@ -33,7 +33,7 @@ s32 gResultBonusPoints[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8,
 static inline CCapturePlayer *FindOwnPlayer() {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
-        if (player != NULL && player->mKind == 1) {
+        if (player != NULL && player->mKind == CAPTURE_PLAYER_KIND_OWN) {
             return player;
         }
     }
@@ -46,52 +46,52 @@ void CaptureResultBonus::ComputeBonus() {
     CCapturePlayer *player = FindOwnPlayer();
 
     for (s32 i = 0; i < 8; i++) {
-        self->mBonusIds[i] = 0;
+        self->mBonusIds[i] = CAPTURE_BONUS_NONE;
     }
     self->mTotalPoints = 0;
     if (player->mStats.mHasFullTimeBonus != 0) {
-        self->mBonusIds[0] = 3;
+        self->mBonusIds[0] = CAPTURE_BONUS_FULL_TIME;
     } else if (context->mCaptureFrames < 420) {
-        self->mBonusIds[0] = 2;
+        self->mBonusIds[0] = CAPTURE_BONUS_TIME_SHORTER;
     } else if (context->mCaptureFrames < 1200) {
-        self->mBonusIds[0] = 1;
+        self->mBonusIds[0] = CAPTURE_BONUS_TIME_SHORT;
     }
     if (player->mIsUndamaged != FALSE) {
-        self->mBonusIds[1] = 4;
+        self->mBonusIds[1] = CAPTURE_BONUS_UNDAMAGED;
     }
     s32 highestCombo = player->mStats.mHighestCombo;
     if (highestCombo >= 99) {
-        self->mBonusIds[2] = 17;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_99;
     } else if (highestCombo >= 50) {
-        self->mBonusIds[2] = 16;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_50;
     } else if (highestCombo >= 45) {
-        self->mBonusIds[2] = 15;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_45;
     } else if (highestCombo >= 40) {
-        self->mBonusIds[2] = 14;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_40;
     } else if (highestCombo >= 35) {
-        self->mBonusIds[2] = 13;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_35;
     } else if (highestCombo >= 30) {
-        self->mBonusIds[2] = 12;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_30;
     } else if (highestCombo >= 25) {
-        self->mBonusIds[2] = 11;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_25;
     } else if (highestCombo >= 20) {
-        self->mBonusIds[2] = 10;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_20;
     } else if (highestCombo >= 15) {
-        self->mBonusIds[2] = 9;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_15;
     } else if (highestCombo >= 10) {
-        self->mBonusIds[2] = 8;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_10;
     } else if (highestCombo >= 5) {
-        self->mBonusIds[2] = 7;
+        self->mBonusIds[2] = CAPTURE_BONUS_COMBO_5;
     }
     s32 shortestLoopFrames = player->mStats.mShortestLoopFrames;
     if (shortestLoopFrames < 9) {
-        self->mBonusIds[3] = 19;
+        self->mBonusIds[3] = CAPTURE_BONUS_FASTEST_LOOP;
     } else if (shortestLoopFrames < 12) {
-        self->mBonusIds[3] = 18;
+        self->mBonusIds[3] = CAPTURE_BONUS_FAST_LOOP;
     }
     s32 x = player->mStats.mHighestCaptureCharge;
     if (x >= 1) {
-        self->mBonusIds[4] = 20;
+        self->mBonusIds[4] = CAPTURE_BONUS_CHARGE;
     }
     SaveData *save = &gSaveData;
     s32 milestone = 0;
@@ -109,28 +109,28 @@ void CaptureResultBonus::ComputeBonus() {
         }
     }
     if (milestone > 0) {
-        self->mBonusIds[5] = milestone + 26;
+        self->mBonusIds[5] = milestone + CAPTURE_BONUS_CAPTURE_COUNT_BASE;
     }
     if (player->mStats.mUsedEffectiveAssist != 0) {
-        self->mBonusIds[6] = 29;
+        self->mBonusIds[6] = CAPTURE_BONUS_EFFECTIVE_ASSIST;
     }
     if (player->mStats.mAssistBonusState >= CAPTURE_ASSIST_BONUS_EARNED) {
-        self->mBonusIds[7] = 30;
+        self->mBonusIds[7] = CAPTURE_BONUS_ASSIST;
     }
     for (s32 i = 0; i < 8; i++) {
-        if (self->mBonusIds[i] != 0) {
+        if (self->mBonusIds[i] != CAPTURE_BONUS_NONE) {
             self->mTotalPoints += self->GetCategoryPoints(i);
         }
     }
     if (self->mTotalPoints >= 10) {
-        self->mRank = 0;
+        self->mRank = CAPTURE_RESULT_RANK_S;
     } else if (self->mTotalPoints >= 5) {
-        self->mRank = 1;
+        self->mRank = CAPTURE_RESULT_RANK_SECOND;
     } else {
-        self->mRank = 2;
+        self->mRank = CAPTURE_RESULT_RANK_THIRD;
     }
     self->mImprovedPokemonCount = 0;
-    if (self->mRank != 0) {
+    if (self->mRank != CAPTURE_RESULT_RANK_S) {
         return;
     }
     for (s32 i = 0; i < 8; i++) {
@@ -153,11 +153,11 @@ s32 CaptureResultBonus::GetBrowserState() {
 
     rank = mRank;
     switch (rank) {
-        case 0:
+        case CAPTURE_RESULT_RANK_S:
             return 6;
-        case 1:
+        case CAPTURE_RESULT_RANK_SECOND:
             return 5;
-        case 2:
+        case CAPTURE_RESULT_RANK_THIRD:
             return 4;
         case 3:
             return 3;

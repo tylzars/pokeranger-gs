@@ -73,7 +73,7 @@ CCapturePichuSupportBigIcon::~CCapturePichuSupportBigIcon() {}
 void CCapturePichuSupportBigIcon::ResetIcon() {
     mFlags = 0;
     mBounceGravity = 0;
-    mState = 0;
+    mState = PICHU_SUPPORT_ICON_STATE_HIDDEN;
 }
 
 void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *bigIcon) {}
@@ -89,19 +89,19 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
     Vec2 centerPos;
     s32 scale;
 
-    if (!(mFlags & 1)) {
+    if (!(mFlags & PICHU_SUPPORT_ICON_ACTIVE)) {
         return;
     }
-    mFlags &= ~2;
+    mFlags &= ~PICHU_SUPPORT_ICON_TAPPED;
     switch (mState) {
-        case 2:
+        case PICHU_SUPPORT_ICON_STATE_RISE:
             if (IsMoving() == 0) {
                 StartBounce();
                 gSoundManager.StartSeqArc(SE_CAP_PARTNER_IN);
-                mState = 3;
+                mState = PICHU_SUPPORT_ICON_STATE_BOUNCE;
             }
             break;
-        case 3:
+        case PICHU_SUPPORT_ICON_STATE_BOUNCE:
             if (mHeightMotion.mBaseHeight + mHeightMotion.mOffset >= 0x28000) {
                 SetAnim(2, 0);
             }
@@ -109,57 +109,57 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
                 dropPos.mX = GetPosition()->mX;
                 dropPos.mY = 0xb0000;
                 mMover.StartMoveByFrames(&dropPos, 0xa);
-                mState = 0xc;
+                mState = PICHU_SUPPORT_ICON_STATE_SETTLE;
             }
             break;
-        case 0xc:
+        case PICHU_SUPPORT_ICON_STATE_SETTLE:
             if (IsMoving() == 0) {
                 SetAnim(4, 0);
                 mFrames = 0;
-                mState = 4;
+                mState = PICHU_SUPPORT_ICON_STATE_WAIT_TAP;
             }
             break;
-        case 4:
+        case PICHU_SUPPORT_ICON_STATE_WAIT_TAP:
             if (IsTapped(GetPosition()) == TRUE) {
                 SetAnim(1, 0);
                 mHeightMotion.StartJump(0x8000, 0x14, 0);
                 gSoundManager.StartStreamTwin(STRM_PV_172, 0x40);
-                mFlags |= 2;
+                mFlags |= PICHU_SUPPORT_ICON_TAPPED;
                 mFrames = 0;
-                mState = 5;
+                mState = PICHU_SUPPORT_ICON_STATE_TAPPED;
             } else if (!(gCurrentCaptureContext->mScriptedMode & 1) && ShouldSink() == TRUE) {
                 StartSink();
-                mState = 0xa;
+                mState = PICHU_SUPPORT_ICON_STATE_SUNK;
             }
             break;
-        case 0xa:
+        case PICHU_SUPPORT_ICON_STATE_SUNK:
             if (IsMoving() == 0 && ShouldSink() == FALSE) {
                 StartRise(0xb0000);
-                mState = 0xb;
+                mState = PICHU_SUPPORT_ICON_STATE_RISE_AGAIN;
             }
             break;
-        case 0xb:
+        case PICHU_SUPPORT_ICON_STATE_RISE_AGAIN:
             if (IsMoving() == 0) {
                 SetAnim(4, 0);
                 mFrames = 0;
-                mState = 4;
+                mState = PICHU_SUPPORT_ICON_STATE_WAIT_TAP;
             }
             break;
-        case 5:
+        case PICHU_SUPPORT_ICON_STATE_TAPPED:
             if (!mHeightMotion.IsActive()) {
                 SetAnim(4, 0);
                 mFrames = 0;
-                mState = 6;
+                mState = PICHU_SUPPORT_ICON_STATE_PAUSE;
             }
             break;
-        case 6:
+        case PICHU_SUPPORT_ICON_STATE_PAUSE:
             mFrames++;
             if (mFrames >= 0xf) {
                 SetAnim(8, 0);
-                mState = 7;
+                mState = PICHU_SUPPORT_ICON_STATE_WAIT_ANIM;
             }
             break;
-        case 7:
+        case PICHU_SUPPORT_ICON_STATE_WAIT_ANIM:
             if (mAnimPlayer.IsAnimEnded() == 1) {
                 centerPos.mX = 0x80000;
                 centerPos.mY = 0x60000;
@@ -167,24 +167,24 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
                 gSoundManager.StartSeqArc(SE_CAP_PARTNER_OUT);
                 mHeightMotion.StartJump(0x40000, 0x2d, 0);
                 mFrames = 0;
-                mState = 8;
+                mState = PICHU_SUPPORT_ICON_STATE_FLY;
             }
             break;
-        case 8:
+        case PICHU_SUPPORT_ICON_STATE_FLY:
             mFrames++;
             scale = 0x1000 - mFrames * 0x999 / 0x2d;
             mDrawImp.mScaleX = scale;
             mDrawImp.mScaleY = scale;
             if (IsMoving() == 0) {
                 SetPositionXY(0xc0000, 0xf0000);
-                mFlags &= ~1;
-                mState = 0;
+                mFlags &= ~PICHU_SUPPORT_ICON_ACTIVE;
+                mState = PICHU_SUPPORT_ICON_STATE_HIDDEN;
             }
             break;
-        case 9:
+        case PICHU_SUPPORT_ICON_STATE_LEAVE:
             if (IsMoving() == 0) {
-                mFlags &= ~1;
-                mState = 0;
+                mFlags &= ~PICHU_SUPPORT_ICON_ACTIVE;
+                mState = PICHU_SUPPORT_ICON_STATE_HIDDEN;
             }
             break;
     }
@@ -193,7 +193,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
 }
 
 void CCapturePichuSupportBigIcon::Draw() {
-    if ((mFlags & 1) == 0) {
+    if ((mFlags & PICHU_SUPPORT_ICON_ACTIVE) == 0) {
         return;
     }
     CActor::Draw();
@@ -215,8 +215,8 @@ void CCapturePichuSupportBigIcon::StartRise(s32 targetY) {
 
 void CCapturePichuSupportBigIcon::StartEnter() {
     StartRise(0xc0000);
-    mFlags = mFlags | 1;
-    mState = 2;
+    mFlags = mFlags | PICHU_SUPPORT_ICON_ACTIVE;
+    mState = PICHU_SUPPORT_ICON_STATE_RISE;
 }
 
 void CCapturePichuSupportBigIcon::StartSink() {
@@ -232,16 +232,17 @@ void CCapturePichuSupportBigIcon::StartLeave() {
     s32 state;
 
     state = mState;
-    if (!(state == 0 || state == 8 || state == 9)) {
+    if (!(state == PICHU_SUPPORT_ICON_STATE_HIDDEN || state == PICHU_SUPPORT_ICON_STATE_FLY ||
+          state == PICHU_SUPPORT_ICON_STATE_LEAVE)) {
         StartSink();
-        mState = 9;
+        mState = PICHU_SUPPORT_ICON_STATE_LEAVE;
     }
 }
 
 void CCapturePichuSupportBigIcon::Reshow() {
-    mFlags = mFlags | 1;
+    mFlags = mFlags | PICHU_SUPPORT_ICON_ACTIVE;
     SetAnim(1, 0);
-    mState = 0xa;
+    mState = PICHU_SUPPORT_ICON_STATE_SUNK;
 }
 
 static inline BOOL BoxContainsXY(s32 x, s32 y, s32 left, s32 top, s32 width, s32 height) {

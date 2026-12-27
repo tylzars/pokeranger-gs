@@ -56,7 +56,7 @@ CCaptureRunawayState::CCaptureRunawayState() {}
 void CCaptureRunawayState::Init(CCaptureContext *context) {
     CapturePlayerManage *playerManage;
 
-    context->mProgress = 4;
+    context->mProgress = CAPTURE_PROGRESS_END;
     playerManage = gCapturePlayerManage;
     if (playerManage != NULL) {
         playerManage->StopPichuSupportTwin();

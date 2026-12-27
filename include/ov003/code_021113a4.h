@@ -146,6 +146,10 @@ public:
     /* 2a0 */ s32 mEffectId;
     /* 2a4 */ CSkyShadow mShadow;
 };
+// CSkyUpperFreeMap.mLoadStep: starts the loads
+#define SKY_MAP_LOAD_STEP_START 0
+#define SKY_MAP_LOAD_STEP_UPLOAD 1
+#define SKY_MAP_LOAD_STEP_DONE 2
 
 class CSkyUpperFreeMap : public CUpperScreenBase {
 public:

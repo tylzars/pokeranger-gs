@@ -11,6 +11,23 @@ struct CG2DCell;
 class CCaptureContext;
 struct CaptureCommuNotice;
 struct CaptureIntrusionIcon;
+// CCaptureCheckReleaseState.mReleaseState: waiting for the upper screen
+#define CAPTURE_RELEASE_STATE_WAIT_UPPER 0
+#define CAPTURE_RELEASE_STATE_LOAD_MESSAGE 1
+#define CAPTURE_RELEASE_STATE_ASK_PARTY 2
+#define CAPTURE_RELEASE_STATE_ASK_DELAY 4
+#define CAPTURE_RELEASE_STATE_ASK_RECOVER 5
+#define CAPTURE_RELEASE_STATE_RECOVER 6
+#define CAPTURE_RELEASE_STATE_FADE_OUT 7
+// CCaptureCheckReleaseState.mRecoveryStep: the effect
+#define CAPTURE_RECOVERY_STEP_EFFECT 0
+#define CAPTURE_RECOVERY_STEP_GAUGE 1
+#define CAPTURE_RECOVERY_STEP_MOVE_OFF 2
+// CCaptureCheckReleaseState.mMoveOffStep: the pokemon starts to leave
+#define CAPTURE_MOVE_OFF_STEP_START 0
+#define CAPTURE_MOVE_OFF_STEP_RUN 1
+#define CAPTURE_MOVE_OFF_STEP_JUMP 2
+#define CAPTURE_MOVE_OFF_STEP_DONE 3
 
 class CCaptureCheckReleaseState : public CCaptureState {
 public:
@@ -38,6 +55,15 @@ public:
     /* 38 */ struct CapturePokemonParam *mCaptureParam;
     /* 3c */ struct PokeParam *mPokeParam;
 };
+// CCaptureIntrusionState.mIntrusionState: sets the screen up
+#define CAPTURE_INTRUSION_STATE_SETUP 0
+#define CAPTURE_INTRUSION_STATE_START_FADE_IN 1
+#define CAPTURE_INTRUSION_STATE_WAIT_FADE_IN 2
+#define CAPTURE_INTRUSION_STATE_OPEN_WINDOW 3
+#define CAPTURE_INTRUSION_STATE_WAIT_PLAYERS 4
+#define CAPTURE_INTRUSION_STATE_WAIT_FINISH 5
+#define CAPTURE_INTRUSION_STATE_FADE_OUT 6
+#define CAPTURE_INTRUSION_STATE_NONE 8
 
 class CCaptureIntrusionState : public CCaptureState {
 public:

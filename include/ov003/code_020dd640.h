@@ -56,6 +56,32 @@ struct CapturePlayerEntry;
 #define CAPTURE_STROKE_NONE 0
 #define CAPTURE_POINT_COUNT_RUNNING 0
 #define CAPTURE_POINT_COUNT_LEVEL_UP 1
+// CCapturePlayer.mLineBits: a line is drawn
+#define CAPTURE_PLAYER_LINE_DRAWN 1
+#define CAPTURE_PLAYER_LINE_CHARGING 2
+#define CAPTURE_PLAYER_LINE_IN_DELTA 4
+// CCapturePlayer.mBoostBits: stronger lines
+#define CAPTURE_PLAYER_BOOST_POWER 1
+#define CAPTURE_PLAYER_BOOST_DAMAGE_CUT 2
+#define CAPTURE_PLAYER_BOOST_ASSIST 4
+// CCapturePlayer.mDeltaState: no line
+#define CAPTURE_PLAYER_DELTA_NONE 0
+#define CAPTURE_PLAYER_DELTA_LINE 1
+#define CAPTURE_PLAYER_DELTA_CHARGED_LINE 2
+#define CAPTURE_PLAYER_DELTA_IN_DELTA 3
+// CCapturePlayer.mKind, CaptureParentPlayer.mKind: no player
+#define CAPTURE_PLAYER_KIND_NONE 0
+#define CAPTURE_PLAYER_KIND_OWN 1
+#define CAPTURE_PLAYER_KIND_OTHER 2
+// CCapturePlayer::AddAssist partnerKind: a plain party member
+#define CAPTURE_PARTNER_KIND_NONE 0
+#define CAPTURE_PARTNER_KIND_MULTI 1
+#define CAPTURE_PARTNER_KIND_SIGN 2
+// CCapturePlayer.mChargeAnimStep: no charge marker animation
+#define CAPTURE_CHARGE_ANIM_NONE 0
+#define CAPTURE_CHARGE_ANIM_APPEAR 1
+#define CAPTURE_CHARGE_ANIM_PLAY 2
+#define CAPTURE_CHARGE_ANIM_DISAPPEAR 3
 #define CAPTURE_POINT_COUNT_DONE 2
 class CCapturePlayer : public CCapturePlayerData {
 public:

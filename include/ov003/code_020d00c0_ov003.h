@@ -70,6 +70,34 @@ public:
     /* 38 */ CapturePokemonRecord mPokemonRecords[8];
     /* d8 */ u8 mPlayerStates[4];
 };
+// CaptureResultBonus.mBonusIds: no bonus in this category
+#define CAPTURE_BONUS_NONE 0
+#define CAPTURE_BONUS_TIME_SHORT 1
+#define CAPTURE_BONUS_TIME_SHORTER 2
+#define CAPTURE_BONUS_FULL_TIME 3
+#define CAPTURE_BONUS_UNDAMAGED 4
+#define CAPTURE_BONUS_COMBO_5 7
+#define CAPTURE_BONUS_COMBO_10 8
+#define CAPTURE_BONUS_COMBO_15 9
+#define CAPTURE_BONUS_COMBO_20 10
+#define CAPTURE_BONUS_COMBO_25 11
+#define CAPTURE_BONUS_COMBO_30 12
+#define CAPTURE_BONUS_COMBO_35 13
+#define CAPTURE_BONUS_COMBO_40 14
+#define CAPTURE_BONUS_COMBO_45 15
+#define CAPTURE_BONUS_COMBO_50 16
+#define CAPTURE_BONUS_COMBO_99 17
+#define CAPTURE_BONUS_FAST_LOOP 18
+#define CAPTURE_BONUS_FASTEST_LOOP 19
+#define CAPTURE_BONUS_CHARGE 20
+// added to the 1 or 2 of a capture count mark: the ids 27 (10 captures) and 28 (100)
+#define CAPTURE_BONUS_CAPTURE_COUNT_BASE 26
+#define CAPTURE_BONUS_EFFECTIVE_ASSIST 29
+#define CAPTURE_BONUS_ASSIST 30
+// CaptureResultBonus.mRank and its copy in the result screen: the S rank
+#define CAPTURE_RESULT_RANK_S 0
+#define CAPTURE_RESULT_RANK_SECOND 1
+#define CAPTURE_RESULT_RANK_THIRD 2
 
 struct CaptureResultBonus {
     CaptureResultBonus() : mIsMenuReleaseRequested(FALSE), mImprovedPokemonCount(0) {}
@@ -82,6 +110,15 @@ struct CaptureResultBonus {
     /* 028 */ u8 mIsMenuReleaseRequested;
     /* 029 */ u8 mImprovedPokemonCount;
 };
+// CCaptureContext.mProgress: loading
+#define CAPTURE_PROGRESS_LOADING 0
+#define CAPTURE_PROGRESS_LOADED 1
+#define CAPTURE_PROGRESS_PLAY 3
+#define CAPTURE_PROGRESS_END 4
+// CCaptureContext.mEnableFlags: touches are sent. The capture is updated with this and CAPTURE_ENABLE_DRAW
+#define CAPTURE_ENABLE_PLAY 2
+// CCaptureContext.mEnableFlags: the capture is drawn
+#define CAPTURE_ENABLE_DRAW 4
 
 struct CaptureCommand;
 class CCaptureContext {
@@ -89,12 +126,12 @@ public:
     void NopAfterDraw();
     CCaptureContext()
         : mPrevState(0), mState(CAPTURE_STATE_NONE), mNextState(CAPTURE_STATE_NONE), mNextSceneId(-1), mIsPaused(FALSE),
-          mUnused24(0), mEnableFlags(0xffff), mIsInputEnabled(FALSE), mProgress(0), mScriptValue(0), mScriptedMode(0),
-          mIsPlayStarted(FALSE), mMemberMask(0), mPrevMemberMask(0), mChangedMembers(0), mFrameChangedMembers(0),
-          mHostState(0), mHostStateArg(0), mIsHostNotCapturing(1), mHasSeenHostPlayStarted(0), mFreeSlotMask(0xff),
-          mNewMemberCount(0), mNewMemberMask(0), mUnused3A(0), mHostNotStartedCount(0), mHostMissingFrames(0),
-          mUnused40(0), mUnusedRestartFlag(0), mIsIntrusion(FALSE), mBlinkMode(0), mBlinkFrames(0),
-          mKeepsRunning(FALSE), mBonusPointsDisplay(0), mUnusedC8(1) {}
+          mUnused24(0), mEnableFlags(0xffff), mIsInputEnabled(FALSE), mProgress(CAPTURE_PROGRESS_LOADING),
+          mScriptValue(0), mScriptedMode(0), mIsPlayStarted(FALSE), mMemberMask(0), mPrevMemberMask(0),
+          mChangedMembers(0), mFrameChangedMembers(0), mHostState(0), mHostStateArg(0), mIsHostNotCapturing(1),
+          mHasSeenHostPlayStarted(0), mFreeSlotMask(0xff), mNewMemberCount(0), mNewMemberMask(0), mUnused3A(0),
+          mHostNotStartedCount(0), mHostMissingFrames(0), mUnused40(0), mUnusedRestartFlag(0), mIsIntrusion(FALSE),
+          mBlinkMode(0), mBlinkFrames(0), mKeepsRunning(FALSE), mBonusPointsDisplay(0), mUnusedC8(1) {}
     void InitResources();
     void StorePokemonInfo();
     void LoadGraphics();

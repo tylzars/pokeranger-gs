@@ -90,13 +90,13 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                         }
                     }
                 }
-                if (mPlayer->mKind == 1) {
+                if (mPlayer->mKind == CAPTURE_PLAYER_KIND_OWN) {
                     struct CaptureAssistHitCommand command;
                     struct CaptureAssistHitArgs *args;
                     u16 skillIndex;
 
                     command.mTarget = mPlayer->mPlayerIndex;
-                    command.mCommand = 0x8d;
+                    command.mCommand = CAPTURE_PLAYER_COMMAND_ASSIST_HIT;
                     args = &command.mArgs;
                     skillIndex = mSkillIndex;
                     args->mHitMask = hitMask;
@@ -105,7 +105,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                     if (gCurrentCaptureContext->IsSinglePlay()) {
                         args->mIsPartnerOrBoosted = mIsPartnerAssist;
                     } else {
-                        args->mIsPartnerOrBoosted = (mPlayer->mBoostBits & 4) != 0;
+                        args->mIsPartnerOrBoosted = (mPlayer->mBoostBits & CAPTURE_PLAYER_BOOST_ASSIST) != 0;
                     }
                     commandManage->StoreCommand(&command, 1);
                 }
@@ -129,13 +129,13 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                         mPlayer->mAssistManage->AddHitEffect(hitPositions);
                     }
                 }
-                if (mPlayer->mKind == 1) {
+                if (mPlayer->mKind == CAPTURE_PLAYER_KIND_OWN) {
                     struct CaptureAssistHitCommand rayCommand;
                     struct CaptureAssistHitArgs *rayArgs;
                     u16 raySkillIndex;
 
                     rayCommand.mTarget = mPlayer->mPlayerIndex;
-                    rayCommand.mCommand = 0x8d;
+                    rayCommand.mCommand = CAPTURE_PLAYER_COMMAND_ASSIST_HIT;
                     rayArgs = &rayCommand.mArgs;
                     raySkillIndex = mSkillIndex;
                     rayArgs->mHitMask = hitMask;
@@ -144,7 +144,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                     if (gCurrentCaptureContext->IsSinglePlay()) {
                         rayArgs->mIsPartnerOrBoosted = mIsPartnerAssist;
                     } else {
-                        rayArgs->mIsPartnerOrBoosted = (mPlayer->mBoostBits & 4) != 0;
+                        rayArgs->mIsPartnerOrBoosted = (mPlayer->mBoostBits & CAPTURE_PLAYER_BOOST_ASSIST) != 0;
                     }
                     commandManage->StoreCommand(&rayCommand, 1);
                 }
@@ -189,7 +189,7 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
     s32 nextSlot;
     ActorIterator iterator;
 
-    if (mPlayer->mKind != 1) {
+    if (mPlayer->mKind != CAPTURE_PLAYER_KIND_OWN) {
         return FALSE;
     }
     pokemonManage = gCapturePokemonManage;

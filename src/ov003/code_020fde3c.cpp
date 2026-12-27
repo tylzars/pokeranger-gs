@@ -82,7 +82,7 @@ s32 GetCapturePlayerSyscall(GetCapturePlayerSyscallArgs *args) {
     player = playerManage->mPlayers[args->mPlayerIndex];
     switch (query) {
         case 3:
-            return player->mKind != 0;
+            return player->mKind != CAPTURE_PLAYER_KIND_NONE;
         case 4:
             return player->mTouchPos.mX;
         case 5:

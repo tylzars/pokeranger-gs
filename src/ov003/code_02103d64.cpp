@@ -462,7 +462,7 @@ s32 EnableSkyPlayerHitsSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags | 0x80;
+    context->mFlags = context->mFlags | SKY_CONTEXT_PLAYER_HITTABLE;
     return 0;
 }
 
@@ -470,7 +470,7 @@ s32 DisableSkyPlayerHitsSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags & ~0x80;
+    context->mFlags = context->mFlags & ~SKY_CONTEXT_PLAYER_HITTABLE;
     return 0;
 }
 

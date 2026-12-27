@@ -124,20 +124,20 @@ void CapturePartyList::InitFromCapture() {
     }
     mListMessages = gMessageFiles.FindOrLoad(0x10000e4);
     mNameMessages = gMessageFiles.FindOrLoad(0x100010c);
-    mLoadStep = 0;
+    mLoadStep = CAPTURE_PARTY_LIST_LOAD_MESSAGES;
 }
 
 s32 CapturePartyList::AdvanceLoad() {
     s32 fileBase;
 
     switch (mLoadStep) {
-        case 0:
+        case CAPTURE_PARTY_LIST_LOAD_MESSAGES:
             if (mListMessages->TryFinishLoad() != 0 && mNameMessages->TryFinishLoad() != 0) {
                 mMenuManager->StartLoadMenu(1, 0x136d, 0x3900, 0x1400, 0, 1, 0);
-                mLoadStep = 1;
+                mLoadStep = CAPTURE_PARTY_LIST_LOAD_MENU;
             }
             break;
-        case 1:
+        case CAPTURE_PARTY_LIST_LOAD_MENU:
             if (mMenuManager->AdvanceMenuLoad()) {
                 mMenuManager->SetButtonPriority(1, 0, 3);
                 mMenuManager->SetButtonPriority(1, 1, 3);
@@ -176,10 +176,10 @@ s32 CapturePartyList::AdvanceLoad() {
                     s32 paletteSpec = i == 0 ? 2 : -2;
                     mAssistFiles[i] = mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
                 }
-                mLoadStep = 2;
+                mLoadStep = CAPTURE_PARTY_LIST_LOAD_OBJ_FILES;
             }
             break;
-        case 2:
+        case CAPTURE_PARTY_LIST_LOAD_OBJ_FILES:
             if (mMenuManager->AdvanceObjLoads()) {
                 MessageFiles *messages = &gMessageFiles;
                 for (s32 i = 0; i < mPokemonCount; i++) {
@@ -199,10 +199,10 @@ s32 CapturePartyList::AdvanceLoad() {
                 if (mPokemonCount < 8) {
                     SetRowVisible(7, FALSE);
                 }
-                mLoadStep = 3;
+                mLoadStep = CAPTURE_PARTY_LIST_LOAD_DONE;
             }
             break;
-        case 3:
+        case CAPTURE_PARTY_LIST_LOAD_DONE:
             return 1;
     }
     return 0;

@@ -152,7 +152,7 @@ void CSkyShotObject::UpdatePlayerHit() {
     }
     mCamera->ProjectToScreen(&position, &screenX, &screenY);
     SetPositionXY(screenX << 0xc, screenY << 0xc);
-    if ((context->mFlags & 0x80) == 0) {
+    if ((context->mFlags & SKY_CONTEXT_PLAYER_HITTABLE) == 0) {
         return;
     }
     if (IsHitting(&context->mPlayer) != TRUE) {

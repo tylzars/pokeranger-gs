@@ -53,7 +53,7 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
         context->mUnusedRestartFlag = 0;
     }
     switch (mIntrusionState) {
-        case 0:
+        case CAPTURE_INTRUSION_STATE_SETUP:
             if (mIcons == NULL) {
                 mIconCount = notice->GetIconCount();
                 mIcons = new CaptureIntrusionIcon[mIconCount];
@@ -70,9 +70,9 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
             }
             mUnused10 = 0;
             mScrollX = 0;
-            SetIntrusionState(1);
+            SetIntrusionState(CAPTURE_INTRUSION_STATE_START_FADE_IN);
             break;
-        case 1:
+        case CAPTURE_INTRUSION_STATE_START_FADE_IN:
             if (mIntrusionFrames >= 10) {
                 GX_SetVisiblePlane(0x12);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
@@ -89,19 +89,19 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
                 context->mIsPaused = TRUE;
                 context->mIsIntrusion = TRUE;
                 gSoundManager.StartSeqArc(SE_CAP_RANNYU_01);
-                SetIntrusionState(2);
+                SetIntrusionState(CAPTURE_INTRUSION_STATE_WAIT_FADE_IN);
             }
             break;
-        case 2:
+        case CAPTURE_INTRUSION_STATE_WAIT_FADE_IN:
             if (mIntrusionFrames >= 10) {
-                SetIntrusionState(3);
+                SetIntrusionState(CAPTURE_INTRUSION_STATE_OPEN_WINDOW);
             }
             break;
-        case 3:
+        case CAPTURE_INTRUSION_STATE_OPEN_WINDOW:
             if (mIntrusionFrames >= 20) {
                 reg_G2_WIN0H = 0xff;
                 reg_G2_WIN0V = 0x3090;
-                SetIntrusionState(4);
+                SetIntrusionState(CAPTURE_INTRUSION_STATE_WAIT_PLAYERS);
             } else {
                 u32 windowTop = (20 - mIntrusionFrames) * 48 / 20 + 48;
 
@@ -109,7 +109,7 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
                 reg_G2_WIN0V = ((windowTop << 8) & 0xff00) | ((0xc0 - windowTop) & 0xff);
             }
             break;
-        case 4:
+        case CAPTURE_INTRUSION_STATE_WAIT_PLAYERS:
             newPlayerMask = notice->TakeNewPlayers();
 
             if (newPlayerMask != 0) {
@@ -123,7 +123,7 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
                 if (context->IsTimeUp() != 0 || IsIntrusionFinished(context) != FALSE || mIsHostDone != FALSE) {
                     context->mChangedMembers = 0;
                     gScreenFaders.StartFadeOut(0, 5, 2);
-                    SetIntrusionState(6);
+                    SetIntrusionState(CAPTURE_INTRUSION_STATE_FADE_OUT);
                 } else {
                     mIntrusionFrames = 120;
                 }
@@ -131,14 +131,14 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
                 mIsHostDone = TRUE;
             }
             break;
-        case 5:
+        case CAPTURE_INTRUSION_STATE_WAIT_FINISH:
             if (IsIntrusionFinished(context) != FALSE) {
                 context->mChangedMembers = 0;
                 gScreenFaders.StartFadeOut(0, 5, 2);
-                SetIntrusionState(6);
+                SetIntrusionState(CAPTURE_INTRUSION_STATE_FADE_OUT);
             }
             break;
-        case 6:
+        case CAPTURE_INTRUSION_STATE_FADE_OUT:
             if (mIntrusionFrames >= 7) {
                 GX_SetVisiblePlane(0x11);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
@@ -300,7 +300,7 @@ CCaptureDataChangeState::CCaptureDataChangeState() {}
 void CCaptureDataChangeState::Init(CCaptureContext *context) {
     gScreenFaders.StartFadeOut(0, 5, 2);
     mChangeFrames = 0;
-    mChangeState = 0;
+    mChangeState = CAPTURE_DATA_CHANGE_STATE_WAIT_FADE;
 }
 
 void CCaptureDataChangeState::Proc(CCaptureContext *context, s32 frames) {
@@ -320,7 +320,7 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
     mChangeFrames = mChangeFrames + 1;
     state = mChangeState;
     switch (state) {
-        case 0:
+        case CAPTURE_DATA_CHANGE_STATE_WAIT_FADE:
             if (mChangeFrames >= 7) {
                 loadManage = (*&gBinaryFileLoadManage);
                 isLoading = loadManage->mQueueReadIndex != loadManage->mQueueWriteIndex;
@@ -349,17 +349,17 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
                         pokemonManage->ApplyBgChanges();
                     }
                     mChangeFrames = 0;
-                    mChangeState = 1;
+                    mChangeState = CAPTURE_DATA_CHANGE_STATE_WAIT_LOAD;
                 }
             }
             break;
-        case 1:
+        case CAPTURE_DATA_CHANGE_STATE_WAIT_LOAD:
             endLoadManage = (*&gBinaryFileLoadManage);
             isStillLoading = endLoadManage->mQueueReadIndex != endLoadManage->mQueueWriteIndex;
             if (isStillLoading == FALSE) {
                 gSoundManager.SaveSeventhHeapStateWrapper();
                 mChangeFrames = 0;
-                mChangeState = 2;
+                mChangeState = CAPTURE_DATA_CHANGE_STATE_DONE;
                 playerManage = gCapturePlayerManage;
                 if (playerManage) {
                     playerManage->ResumePichuSupport();
@@ -370,7 +370,7 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
                 }
             }
             break;
-        case 2:
+        case CAPTURE_DATA_CHANGE_STATE_DONE:
             break;
     }
     return FALSE;

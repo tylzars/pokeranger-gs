@@ -250,7 +250,7 @@ void CCaptureBeforeState::Init(CCaptureContext *context) {
     loadManage = gBinaryFileLoadManage;
     wasAsync = loadManage->mIsAsync;
     loadManage->SetAsync(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
-    context->mEnableFlags = context->mEnableFlags & ~4;
+    context->mEnableFlags = context->mEnableFlags & ~CAPTURE_ENABLE_DRAW;
     if (context->IsSinglePlay() != FALSE) {
         gMessageWindow.ReleaseMessageWindow();
     }
@@ -270,11 +270,11 @@ void CCaptureBeforeState::Init(CCaptureContext *context) {
     GX_SetVisiblePlane(0x7);
     CDrawable::mDrawSortKey = -0x80000001;
     mStateFrames = 0;
-    CCaptureState::mState = 0;
+    CCaptureState::mState = CAPTURE_BEFORE_STATE_START;
 }
 
 void CCaptureBeforeState::Leave(CCaptureContext *context) {
-    context->mEnableFlags = context->mEnableFlags | 4;
+    context->mEnableFlags = context->mEnableFlags | CAPTURE_ENABLE_DRAW;
     mActorDataManage.Release();
     CActorManage::ReleaseActors();
     GX_ResetBankForBG();
@@ -318,13 +318,13 @@ void CCaptureBeforeState::Proc(CCaptureContext *context, s32 frames) {
     Vec2 firstTarget;
 
     switch (CCaptureState::CCaptureState::mState) {
-        case 0:
+        case CAPTURE_BEFORE_STATE_START:
             gScreenFaders.StartFadeIn(0, 2, 0);
             mBandHeight = 0x60;
             mStateFrames = 0;
-            CCaptureState::CCaptureState::mState = 1;
+            CCaptureState::CCaptureState::mState = CAPTURE_BEFORE_STATE_REVEAL;
             mStateFrames = 0;
-        case 1:
+        case CAPTURE_BEFORE_STATE_REVEAL:
             height = mBandHeight;
             if (height != 0) {
                 newHeight = height - 6;
@@ -341,58 +341,58 @@ void CCaptureBeforeState::Proc(CCaptureContext *context, s32 frames) {
                     thirdTarget.mY = 0x90000;
                     (GetActor(2))->mMover.StartMoveByFrames(&thirdTarget, 0xf);
                     mStateFrames = 0;
-                    CCaptureState::mState = 2;
+                    CCaptureState::mState = CAPTURE_BEFORE_STATE_WAIT_ANIM;
                     mStateFrames = 0;
                 }
             }
             break;
-        case 2:
+        case CAPTURE_BEFORE_STATE_WAIT_ANIM:
             if ((GetActor(2))->mAnimPlayer.mElapsedTime >= 0x2c000) {
                 gSoundManager.StartStream(STRM_CAP_ANIME_01, 0x40);
                 ((GetActor(0)))->Enable();
                 firstTarget.mX = 0xa8000;
                 firstTarget.mY = 0x88000;
                 (GetActor(0))->mMover.StartMoveByFrames(&firstTarget, 3);
-                CCaptureState::mState = 3;
+                CCaptureState::mState = CAPTURE_BEFORE_STATE_WAIT_MOVE;
                 mStateFrames = 0;
             }
             break;
-        case 3:
+        case CAPTURE_BEFORE_STATE_WAIT_MOVE:
             if (((GetActor(0)))->IsMoving() == 0) {
                 ((GetActor(1)))->Enable();
                 (GetActor(1))->mAlpha = 0x1f;
                 mStateFrames = 0;
-                CCaptureState::mState = 5;
+                CCaptureState::mState = CAPTURE_BEFORE_STATE_FLASH;
                 mStateFrames = 0;
             }
             break;
-        case 5:
+        case CAPTURE_BEFORE_STATE_FLASH:
             mStateFrames = mStateFrames + 1;
             fadeFrames = mStateFrames;
             alpha = 0x1f - ((fadeFrames << 5) - fadeFrames) / 8;
             if (alpha <= 0) {
                 alpha = 0;
                 ((GetActor(1)))->Disable();
-                CCaptureState::mState = 6;
+                CCaptureState::mState = CAPTURE_BEFORE_STATE_WAIT_ANIM_END;
                 mStateFrames = alpha;
             }
             (GetActor(1))->mAlpha = alpha;
             break;
-        case 6:
+        case CAPTURE_BEFORE_STATE_WAIT_ANIM_END:
             if (HasActorAnimEnded(GetActor(2)) == 1) {
-                CCaptureState::mState = 7;
+                CCaptureState::mState = CAPTURE_BEFORE_STATE_DELAY;
                 mStateFrames = 0;
             }
             break;
-        case 7:
+        case CAPTURE_BEFORE_STATE_DELAY:
             mStateFrames = mStateFrames + 1;
             if (mStateFrames > 9) {
                 gScreenFaders.StartFadeOut(0, 8, 2);
-                CCaptureState::CCaptureState::mState = 8;
+                CCaptureState::CCaptureState::mState = CAPTURE_BEFORE_STATE_FADE_OUT;
                 mStateFrames = 0;
             }
             break;
-        case 8:
+        case CAPTURE_BEFORE_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 stateContext->RequestState(CAPTURE_STATE_NORMAL);
             }

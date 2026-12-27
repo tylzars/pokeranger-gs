@@ -97,7 +97,7 @@
 struct CapturePokemonParam;
 
 CCapturePlayer::CCapturePlayer() : mLinkedPlayer(NULL) {
-    mKind = 0;
+    mKind = CAPTURE_PLAYER_KIND_NONE;
     mAssistManage = NULL;
     mComboCounter = NULL;
     mLevelRow = NULL;
@@ -196,8 +196,8 @@ void CCapturePlayer::Init(s32 isFullInit) {
         otherCounter->Init();
     }
     if (mContext->IsSinglePlay() == 0) {
-        mDeltaState = 0;
-        mPrevDeltaState = 0;
+        mDeltaState = CAPTURE_PLAYER_DELTA_NONE;
+        mPrevDeltaState = CAPTURE_PLAYER_DELTA_NONE;
     }
 }
 
@@ -217,7 +217,7 @@ void CCapturePlayer::Release() {
     line->Release();
     context = mContext;
     if (context != NULL && context->IsSkyCapture() == 0) {
-        isOwn = mKind == 1;
+        isOwn = mKind == CAPTURE_PLAYER_KIND_OWN;
         if (isOwn != FALSE) {
             GetPartyMenu(this)->Release();
         }
@@ -260,11 +260,11 @@ void CCapturePlayer::Load(s32 playerIndex) {
         if ((context->mScriptedMode & 1) == 0) {
             for (index = 0; index < entry->mPartyCount; index++) {
                 if (index == entry->mMultiPartnerIndex) {
-                    AddAssist(entry->mPartyPokemonIds[index], 1);
+                    AddAssist(entry->mPartyPokemonIds[index], CAPTURE_PARTNER_KIND_MULTI);
                 } else if (index == entry->mSignPartnerIndex) {
-                    AddAssist(entry->mPartyPokemonIds[index], 2);
+                    AddAssist(entry->mPartyPokemonIds[index], CAPTURE_PARTNER_KIND_SIGN);
                 } else {
-                    AddAssist(entry->mPartyPokemonIds[index], 0);
+                    AddAssist(entry->mPartyPokemonIds[index], CAPTURE_PARTNER_KIND_NONE);
                 }
             }
         } else {
@@ -273,7 +273,7 @@ void CCapturePlayer::Load(s32 playerIndex) {
             scriptedCount = context->mScriptedPartyCount;
             if (scriptedCount > 0) {
                 do {
-                    AddAssist(scriptedParty[scriptedIndex + 1], 0);
+                    AddAssist(scriptedParty[scriptedIndex + 1], CAPTURE_PARTNER_KIND_NONE);
                     scriptedIndex++;
                 } while (scriptedIndex < *scriptedParty);
             }
@@ -363,13 +363,13 @@ static inline BOOL IsPartyMenuLoadStarted(struct PartyAssistMenu *menu) {
 }
 
 static inline BOOL IsOwnPlayer(CCapturePlayer *player) {
-    return player->mKind == 1;
+    return player->mKind == CAPTURE_PLAYER_KIND_OWN;
 }
 
 static inline class CCapturePlayer *FindOwnPlayerIn(struct CapturePlayerManage *manage) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = manage->mPlayers[i];
-        if (player && player->mKind == 1) {
+        if (player && player->mKind == CAPTURE_PLAYER_KIND_OWN) {
             return player;
         }
     }
@@ -390,11 +390,11 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
     mUnused15c = 0xff;
     mKind = kind;
     switch (kind & 0xff) {
-        case 0:
+        case CAPTURE_PLAYER_KIND_NONE:
             break;
         case 3:
             break;
-        case 1:
+        case CAPTURE_PLAYER_KIND_OWN:
             mStylerLine.mColor = 0x7fff;
             mStylerLine.mIsOwnLine = TRUE;
             mCircle.mColor = 0x7fff;
@@ -436,7 +436,7 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
                 outcome->mRecordUpdate.mUnk_0b = capture->mPlayers[ownPlayer->mPlayerIndex].mUnk_1a;
             }
             break;
-        case 2:
+        case CAPTURE_PLAYER_KIND_OTHER:
             InitMultiPlayValues();
             break;
     }
@@ -510,12 +510,12 @@ s32 CCapturePlayer::InitMultiPlayValues() {
     mLineLength = gMultiPlayLevelTable.GetLineLength(rank);
     mPowerBonus = gMultiPlayLevelTable.GetPowerBonus(rank);
     kind = mKind;
-    if (kind != 1) {
+    if (kind != CAPTURE_PLAYER_KIND_OWN) {
         return kind;
     }
     boost = (gCommuData.mIconBits & 8) != 0;
     if (boost != 0) {
-        boost = 4;
+        boost = CAPTURE_PLAYER_BOOST_ASSIST;
         mBoostBits = boost;
     }
     return boost;
@@ -528,7 +528,7 @@ void CCapturePlayer::Reset() {
     mCommandSerial = 0;
     mLineSerial = 0;
     mAssistCommandSerial = 0;
-    if (mKind == 1) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN) {
         gCaptureCommandManage->ClearPlayerRecord(mPlayerIndex);
     }
     line = &mStylerLine;
@@ -544,7 +544,7 @@ void CCapturePlayer::Reset() {
     stylerTip->SetAnim(1 << mPlayerIndex, 0);
     mPokeAssist.EndAssist();
     mAssistState = CAPTURE_ASSIST_NONE;
-    if (mKind == 1) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN) {
         GetPartyMenu(this)->CloseIfOpen();
     }
     if (mAssistManage) {
@@ -552,8 +552,8 @@ void CCapturePlayer::Reset() {
         mAssistManage->CancelCurrentAssist();
     }
     if (!mContext->IsSinglePlay()) {
-        mDeltaState = 0;
-        mPrevDeltaState = 0;
+        mDeltaState = CAPTURE_PLAYER_DELTA_NONE;
+        mPrevDeltaState = CAPTURE_PLAYER_DELTA_NONE;
     }
 }
 
@@ -620,7 +620,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
             entryBase += 0xe;
         } while (index < partyCount);
     }
-    if (player->mKind == 1) {
+    if (player->mKind == CAPTURE_PLAYER_KIND_OWN) {
         if (hasUsable == FALSE || !IsAssistStateNone(player->mAssistManage->mState) ||
             !IsPartyMenuStateLoaded((GetPartyMenu(this))->mState)) {
             if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0) {
@@ -702,7 +702,7 @@ static inline void ExpandGauge(CPlayerGauge *gauge) {
 }
 
 s32 CCapturePlayer::CheckGaugeButtons() {
-    if (mKind == 1 && mAssistState == CAPTURE_ASSIST_NONE && mTouchPointCount != 0) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN && mAssistState == CAPTURE_ASSIST_NONE && mTouchPointCount != 0) {
         if (!IsTouching()) {
             if (mTouchStateFrames >= 0xa) {
                 CPlayerGauge *gauge = mGauge;
@@ -752,15 +752,15 @@ s32 CCapturePlayer::UpdateBoostBits() {
     iconBits = gCommuData.mIconBits;
     hasCut = (iconBits & 2) != 0;
     if (hasCut != FALSE) {
-        bits = (bits | 2) & 0xff;
+        bits = (bits | CAPTURE_PLAYER_BOOST_DAMAGE_CUT) & 0xff;
     }
     hasPower = (iconBits & 4) != 0;
     if (hasPower != FALSE) {
-        bits = (bits | 1) & 0xff;
+        bits = (bits | CAPTURE_PLAYER_BOOST_POWER) & 0xff;
     }
     oldBits = mBoostBits;
-    if ((oldBits & 4) != 0) {
-        oldBits = bits | 4;
+    if ((oldBits & CAPTURE_PLAYER_BOOST_ASSIST) != 0) {
+        oldBits = bits | CAPTURE_PLAYER_BOOST_ASSIST;
         bits = oldBits & 0xff;
     }
     mBoostBits = bits;
@@ -826,10 +826,10 @@ void CCapturePlayer::UpdateParts(s32 frames) {
         counter->UpdateWrapper(frames);
     }
     if (mStylerLine.CLineBase::mPointCount != 0) {
-        mLineBits = mLineBits | 1;
+        mLineBits = mLineBits | CAPTURE_PLAYER_LINE_DRAWN;
     }
     if (mStylerLine.mChargeLevel < 3 && mChargeFrames != 0) {
-        mLineBits = mLineBits | 2;
+        mLineBits = mLineBits | CAPTURE_PLAYER_LINE_CHARGING;
         if (mHasChargeEnvEffect != FALSE) {
             touchY = mTouchPos.mY << 0xc;
             pos.mX = mTouchPos.mX << 0xc;
@@ -844,7 +844,7 @@ void CCapturePlayer::UpdateParts(s32 frames) {
     if (circleFrames != 0) {
         mCircleTimer = circleFrames - 1;
     }
-    if (mKind == 1 && (particleFrames = mParticleTimer) != 0) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN && (particleFrames = mParticleTimer) != 0) {
         mParticleTimer = particleFrames - 1;
         particle = &mLineParticles[0];
         index = 0;
@@ -866,10 +866,10 @@ void CCapturePlayer::UpdateDeltaJoin(s32 frames) {
     CaptureDeltaManage *linkedDelta;
     Vec2 firstPoint;
 
-    if (mDeltaState == 3 && IsInDelta() != FALSE) {
-        mLineBits = mLineBits | 4;
+    if (mDeltaState == CAPTURE_PLAYER_DELTA_IN_DELTA && IsInDelta() != FALSE) {
+        mLineBits = mLineBits | CAPTURE_PLAYER_LINE_IN_DELTA;
     }
-    if (mDeltaState == 2 && (delta = mPlayerManage->mDeltaManage) != NULL) {
+    if (mDeltaState == CAPTURE_PLAYER_DELTA_CHARGED_LINE && (delta = mPlayerManage->mDeltaManage) != NULL) {
         mStylerLine.GetFirstPoint(&firstPoint);
         delta->CheckPrevLink(mPlayerIndex, &firstPoint);
     }
@@ -920,11 +920,12 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
             }
             return 1;
         }
-        if (self->mKind == 1 && self->IsTouching() != FALSE && self->mStylerLine.CLineBase::mPointCount != 0) {
+        if (self->mKind == CAPTURE_PLAYER_KIND_OWN && self->IsTouching() != FALSE &&
+            self->mStylerLine.CLineBase::mPointCount != 0) {
             isHit = self->CheckSkillHit();
         }
-        if (isHit == 0 && self->mKind == 1 && self->mContext->IsSkyCapture() == 0 && self->IsTouching() != FALSE &&
-            self->mStylerLine.CLineBase::mPointCount != 0) {
+        if (isHit == 0 && self->mKind == CAPTURE_PLAYER_KIND_OWN && self->mContext->IsSkyCapture() == 0 &&
+            self->IsTouching() != FALSE && self->mStylerLine.CLineBase::mPointCount != 0) {
             isHit = self->CheckBodyHit();
         }
         if (self->mLinkedPlayer != NULL && self->mStylerLine.mLinkedLine == NULL) {
@@ -944,7 +945,7 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
                 penY = self->mTouchPos.mY << 0xc;
                 penPos.mX = self->mTouchPos.mX << 0xc;
                 penPos.mY = penY;
-                if (self->mKind == 1 && self->mDeltaState == 2) {
+                if (self->mKind == CAPTURE_PLAYER_KIND_OWN && self->mDeltaState == CAPTURE_PLAYER_DELTA_CHARGED_LINE) {
                     joinIndex = self->mPlayerManage->mDeltaManage->FindJoinTarget(self->mPlayerIndex, &penPos);
                     if (joinIndex != 0xff) {
                         self->JoinDelta(joinIndex);
@@ -966,14 +967,14 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
                 }
                 if (isLoopMade != 0) {
                     self->mCircleTimer = 0xf;
-                    if (self->mKind == 1) {
+                    if (self->mKind == CAPTURE_PLAYER_KIND_OWN) {
                         if (self->mCircle.mLinkKind == CAPTURE_LOOP_LINK_SHARED && self->mLinkedPlayer != NULL) {
                             self->HitPokemonInSharedCircle();
                         } else {
                             self->HitPokemonInCircle();
                         }
                     } else if (self->mCircle.mLinkKind == CAPTURE_LOOP_LINK_SHARED && self->mLinkedPlayer != NULL &&
-                               self->mLinkedPlayer->mKind == 1) {
+                               self->mLinkedPlayer->mKind == CAPTURE_PLAYER_KIND_OWN) {
                         self->HitPokemonInSharedCircle();
                     }
                 }
@@ -1093,7 +1094,7 @@ s32 CCapturePlayer::UpdateAssistPlacement(s32 frames) {
             }
         }
         command.mTarget = mPlayerIndex;
-        command.mCommand = 0x86;
+        command.mCommand = CAPTURE_PLAYER_COMMAND_PARTY_ASSIST;
         commandManage = gCaptureCommandManage;
         command.mArgs.mHalves[0] = mPartyIndex;
         command.mArgs.mHalves[1] = mAssistManage->mPlaceX >> 0xc;
@@ -1148,7 +1149,8 @@ void CCapturePlayer::Draw() {
 
     playerManage = mPlayerManage;
     for (playerSlot = 0; playerSlot < 4; playerSlot++) {
-        if (playerManage->mPlayers[playerSlot] != NULL && playerManage->mPlayers[playerSlot]->mKind == 1) {
+        if (playerManage->mPlayers[playerSlot] != NULL &&
+            playerManage->mPlayers[playerSlot]->mKind == CAPTURE_PLAYER_KIND_OWN) {
             break;
         }
     }
@@ -1160,7 +1162,7 @@ void CCapturePlayer::Draw() {
     mPenPoint.SetPaletteNumber(colorIndex);
     mStylerLine.SetPaletteNumber(colorIndex);
     if (mStylerLine.CLineBase::mPointCount != 0) {
-        if (mKind == 1) {
+        if (mKind == CAPTURE_PLAYER_KIND_OWN) {
             gTouchInput.GetTouchPanel();
         } else {
             mStylerTip.mDrawImp.mScaleX = 0x800;
@@ -1168,7 +1170,7 @@ void CCapturePlayer::Draw() {
             mPenPoint.mScale = 0x800;
             mChargeEffect.mDrawImp.mScaleX = 0x800;
             mChargeEffect.mDrawImp.mScaleY = 0x800;
-            if (mLinkedPlayer != NULL && mLinkedPlayer->mKind == 1) {
+            if (mLinkedPlayer != NULL && mLinkedPlayer->mKind == CAPTURE_PLAYER_KIND_OWN) {
                 mLineStartPoint.mScale = 0x1000;
             } else {
                 mLineStartPoint.mScale = 0x800;
@@ -1186,7 +1188,7 @@ void CCapturePlayer::Draw() {
         if (mContext->IsSinglePlay()) {
             mLineStartPoint.Draw(mStylerLine.mChargeLevel);
             mPenPoint.Draw(mStylerLine.mChargeLevel);
-            if (mStylerLine.mChargeLevel != 0 && mChargeAnimStep != 0) {
+            if (mStylerLine.mChargeLevel != 0 && mChargeAnimStep != CAPTURE_CHARGE_ANIM_NONE) {
                 UpdateAndDrawChargeAnim();
             }
         } else {
@@ -1202,10 +1204,10 @@ void CCapturePlayer::Draw() {
                 }
             } else {
                 mLineStartPoint.Draw(0);
-                if (mKind == 1 && mChargeFrames >= 5) {
+                if (mKind == CAPTURE_PLAYER_KIND_OWN && mChargeFrames >= 5) {
                     mDeltaChargePoint.DrawSpinning();
                 }
-                if (mKind != 1 && mContext->mState == CAPTURE_STATE_NORMAL) {
+                if (mKind != CAPTURE_PLAYER_KIND_OWN && mContext->mState == CAPTURE_STATE_NORMAL) {
                     mChargeMarker.SetPositionXY(firstPoint.mX, firstPoint.mY);
                     mChargeMarker.mDrawImp.mPaletteNumber = colorIndex;
                     mChargeMarker.Draw();
@@ -1215,7 +1217,7 @@ void CCapturePlayer::Draw() {
         }
     }
     if (!mContext->IsSinglePlay()) {
-        if (mLineBits & 4) {
+        if (mLineBits & CAPTURE_PLAYER_LINE_IN_DELTA) {
             if (mPlayerManage->mDeltaManage != NULL) {
                 joinPoint = mPlayerManage->mDeltaManage->GetLineStart(mPlayerIndex);
                 if (joinPoint != NULL) {
@@ -1230,7 +1232,7 @@ void CCapturePlayer::Draw() {
         AddStylerLineToRenderer(&mStylerLine);
     }
     if (mCircleTimer != 0) {
-        if (mKind == 1) {
+        if (mKind == CAPTURE_PLAYER_KIND_OWN) {
             penY = mCircleTimer * 0x1f / 0xf;
             mCircle.mPolygonId = mPlayerIndex + 5;
             mCircle.mAlpha = penY;
@@ -1241,7 +1243,7 @@ void CCapturePlayer::Draw() {
             mCircle.mAlpha = penY;
         }
     }
-    if (mParticleTimer != 0 && mKind == 1) {
+    if (mParticleTimer != 0 && mKind == CAPTURE_PLAYER_KIND_OWN) {
         for (index = 0; index < 0x14; index++) {
             mLineParticles[index].Draw();
         }
@@ -1251,7 +1253,7 @@ void CCapturePlayer::Draw() {
     }
     mPokeAssist.Draw();
     if (mContext->IsSkyCapture() == 0) {
-        penY = mKind == 1;
+        penY = mKind == CAPTURE_PLAYER_KIND_OWN;
         if (penY != 0) {
             GetPartyMenu(this)->Draw();
         }
@@ -1307,7 +1309,7 @@ void CCapturePlayer::DrawPartyMenu() {
     if (isSky != FALSE) {
         return;
     }
-    isOwn = mKind == 1;
+    isOwn = mKind == CAPTURE_PLAYER_KIND_OWN;
     if (isOwn == FALSE) {
         return;
     }
@@ -1316,7 +1318,7 @@ void CCapturePlayer::DrawPartyMenu() {
 }
 
 void CCapturePlayer::RecoverGauge(s32 amount, BOOL isInstant, s32 effectArg) {
-    if (mKind != 1) {
+    if (mKind != CAPTURE_PLAYER_KIND_OWN) {
         return;
     }
     if (GetGaugeValue() == 0) {
@@ -1388,7 +1390,7 @@ void CCapturePlayer::StartLine(s32 x, s32 y) {
     SetStylerTipData(0);
     mMoveDelta.mX = 0;
     mMoveDelta.mY = 0;
-    if (mKind == 1) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN) {
         return;
     }
     marker = &mChargeMarker;
@@ -1414,11 +1416,11 @@ void ClearCaptureLine(CCapturePlayer *player) {
         if (player->mLinkedPlayer) {
             player->mLinkedPlayer = NULL;
         }
-        if ((player->mLineBits & 4) == 0) {
+        if ((player->mLineBits & CAPTURE_PLAYER_LINE_IN_DELTA) == 0) {
             player->LeaveDelta();
         }
     }
-    if (player->mKind != 1) {
+    if (player->mKind != CAPTURE_PLAYER_KIND_OWN) {
         return;
     }
     gSoundManager.SetSeqTempoRatio(0x100);
@@ -1448,7 +1450,7 @@ void CCapturePlayer::ShowDamage(s32 damage, s32 hitX, s32 hitY) {
         enabledEffect = &mDamageEffect;
         enabledEffect->Enable();
     }
-    if (mKind != 1) {
+    if (mKind != CAPTURE_PLAYER_KIND_OWN) {
         return;
     }
     if (drawY < 0x10000) {
@@ -1567,10 +1569,10 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
     mParty[mPartyCount].mMaxUses = capturePokemon->mAssistUses;
     mParty[mPartyCount].mRechargeLeft = 0;
     mParty[mPartyCount].mIsRefilling = FALSE;
-    if (partnerKind != 1) {
+    if (partnerKind != CAPTURE_PARTNER_KIND_MULTI) {
         mParty[mPartyCount].mBaseRechargeFrames = capturePokemon->mAssistRechargeFrameCount;
         mParty[mPartyCount].mRechargeLength = capturePokemon->mAssistRechargeFrameCount;
-        if (partnerKind == 2) {
+        if (partnerKind == CAPTURE_PARTNER_KIND_SIGN) {
             mAssistManage->AddPartyAssist(mParty[mPartyCount].mPokemonId, GetEntry()->mHasFullSignScore != 0);
         } else {
             mAssistManage->AddPartyAssist(mParty[mPartyCount].mPokemonId, 0);
@@ -1708,7 +1710,7 @@ s32 CCapturePlayer::CheckAssistButton() {
             mGauge->PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
             StartSeqArcIfOwn(SE_CAP_TOUCH_01);
             command.mTarget = mPlayerIndex;
-            command.mCommand = 0x86;
+            command.mCommand = CAPTURE_PLAYER_COMMAND_PARTY_ASSIST;
             command.mArgs.mBytes[0] = 0;
             command.mArgs.mBytes[1] = 0;
             command.mArgs.mBytes[2] = 0;
@@ -1739,7 +1741,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
     if (mPokeAssist.GetActiveKind() != 0) {
         if (pokemonManage->HasPokemonLeft() == FALSE) {
             playerIndex = mPlayerIndex;
-            command.mCommand = 0x85;
+            command.mCommand = CAPTURE_PLAYER_COMMAND_POKE_ASSIST;
             command.mArgs.mBytes[0] = 0xff;
             command.mArgs.mBytes[2] = 0;
             command.mTarget = playerIndex;
@@ -1748,7 +1750,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
         }
         if (mPokeAssist.Update(frames) == 0) {
             endedAssistPlayerIndex = mPlayerIndex;
-            command.mCommand = 0x85;
+            command.mCommand = CAPTURE_PLAYER_COMMAND_POKE_ASSIST;
             command.mArgs.mBytes[0] = 0xff;
             command.mArgs.mBytes[2] = 0;
             command.mTarget = endedAssistPlayerIndex;
@@ -1762,7 +1764,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
 }
 
 static inline BOOL IsOwnPlayerTwin(CCapturePlayer *player) {
-    return player->mKind == 1;
+    return player->mKind == CAPTURE_PLAYER_KIND_OWN;
 }
 
 static inline BOOL IsAssistManageIdleTwin(struct CapturePartyAssistManage *assistManage) {
@@ -1840,7 +1842,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
                 mPartyIndex = -1;
             }
         } else {
-            if (mKind == 1) {
+            if (mKind == CAPTURE_PLAYER_KIND_OWN) {
                 mParty[mPartyIndex].mUsesLeft = assistManage->mCurrentAssist->mHitsLeft;
                 if (mParty[mPartyIndex].mUsesLeft != 0) {
                     mParty[mPartyIndex].mRechargeLength = mParty[mPartyIndex].mBaseRechargeFrames;
@@ -2023,7 +2025,7 @@ BOOL CCapturePlayer::CanDrawLine() {
     if (!context) {
         return FALSE;
     }
-    if (mKind == 1) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN) {
         if (context->mIsInputEnabled == FALSE) {
             return FALSE;
         }
@@ -2042,8 +2044,8 @@ s32 CCapturePlayer::TryStartLine() {
         return 0;
     }
     lineSerial = (record->mSerialBits >> 3) & 7;
-    if (mKind != 1) {
-        if ((record->mDeltaStateBits & 7) != 1) {
+    if (mKind != CAPTURE_PLAYER_KIND_OWN) {
+        if ((record->mDeltaStateBits & 7) != CAPTURE_PLAYER_DELTA_LINE) {
             return 0;
         }
         if (mLineSerial == lineSerial) {
@@ -2052,7 +2054,7 @@ s32 CCapturePlayer::TryStartLine() {
     } else if (IsTouchPressed() == FALSE) {
         return 0;
     }
-    if (mKind == 1) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN) {
         mLineSerial++;
         if (mLineSerial == 8) {
             mLineSerial = 1;
@@ -2074,9 +2076,9 @@ s32 CCapturePlayer::TryEndLine() {
     if (IsTouching() == FALSE) {
         isOver = TRUE;
     }
-    if (isOver == FALSE && mKind != 1 &&
-        (otherState = commandManage->mPlayerRecords[mPlayerIndex].mDeltaStateBits & 7) != 1 && otherState != 2 &&
-        otherState != 3) {
+    if (isOver == FALSE && mKind != CAPTURE_PLAYER_KIND_OWN &&
+        (otherState = commandManage->mPlayerRecords[mPlayerIndex].mDeltaStateBits & 7) != CAPTURE_PLAYER_DELTA_LINE &&
+        otherState != CAPTURE_PLAYER_DELTA_CHARGED_LINE && otherState != CAPTURE_PLAYER_DELTA_IN_DELTA) {
         isOver = TRUE;
     }
     if (isOver == FALSE && CanDrawLine() == FALSE) {
@@ -2134,7 +2136,8 @@ void CCapturePlayer::UpdateCharge() {
         penPos.mX = self->mTouchPos.mX << 0xc;
         penPos.mY = penYFx;
         if (self->mStylerLine.IsStillAtStart(&penPos) == FALSE) {
-            if (self->mStylerLine.mChargeLevel == 0 && self->mKind != 1 && self->mChargeMarker.mAnimId != 4) {
+            if (self->mStylerLine.mChargeLevel == 0 && self->mKind != CAPTURE_PLAYER_KIND_OWN &&
+                self->mChargeMarker.mAnimId != 4) {
                 self->mChargeMarker.SetAnim(4, 1);
             }
             self->mChargeFrames = 0;
@@ -2163,7 +2166,7 @@ void CCapturePlayer::UpdateCharge() {
                 self->mChargeEffect.mFixedSortKey = 0x846;
                 self->mChargeMarker.SetAnim(2, 1);
                 self->mChargeUpActor.SetAnim(4, 1);
-                self->mChargeAnimStep = 1;
+                self->mChargeAnimStep = CAPTURE_CHARGE_ANIM_APPEAR;
                 self->mChargeAnimFrames = 0;
                 self->StartPitchedSeqArcIfOwn(SE_CAP_LINE_01);
             }
@@ -2179,16 +2182,16 @@ void CCapturePlayer::UpdateCharge() {
                 self->mChargeEffect.mFixedSortKey = 0x846;
                 self->mChargeMarker.SetAnim(2, 1);
                 self->mChargeUpActor.SetAnim(4, 1);
-                self->mChargeAnimStep = 1;
+                self->mChargeAnimStep = CAPTURE_CHARGE_ANIM_APPEAR;
                 self->mChargeAnimFrames = 0;
                 self->StartPitchedSeqArcIfOwn(SE_CAP_LINE_01);
             }
         } else if (self->mStylerLine.mChargeLevel == 0) {
             penYFx = self->mChargeUpgrade;
-            if (self->mKind != 1 && self->mChargeFrames == 5) {
+            if (self->mKind != CAPTURE_PLAYER_KIND_OWN && self->mChargeFrames == 5) {
                 self->mChargeMarker.SetAnim(8, 1);
             }
-            if (self->mKind == 1 && self->mChargeFrames == penYFx) {
+            if (self->mKind == CAPTURE_PLAYER_KIND_OWN && self->mChargeFrames == penYFx) {
                 self->mChargeFrames = 0;
                 self->mStylerLine.mChargeLevel = 1;
                 self->mStylerLine.mLevelFrames = 0;
@@ -2197,8 +2200,8 @@ void CCapturePlayer::UpdateCharge() {
             }
         }
     } else {
-        if (self->mStylerLine.mChargeLevel == 0 && !self->mContext->IsSinglePlay() && self->mKind != 1 &&
-            self->mChargeMarker.mAnimId == 8) {
+        if (self->mStylerLine.mChargeLevel == 0 && !self->mContext->IsSinglePlay() &&
+            self->mKind != CAPTURE_PLAYER_KIND_OWN && self->mChargeMarker.mAnimId == 8) {
             self->mChargeMarker.SetAnim(4, 1);
         }
         self->mChargeFrames = 0;
@@ -2248,11 +2251,11 @@ s32 CCapturePlayer::HitPokemonInCircle() {
             struct Vec2 circlePos = pos;
 
             if (mCircle.ContainsPoint(&circlePos)) {
-                if (pokemon->mGuardState != 1) {
+                if (pokemon->mGuardState != CAPTURE_GUARD_STATE_GUARD) {
                     isAllImmune = FALSE;
                 }
                 hitBits |= 1 << (u8) pokemon->mObjectId;
-                if (mKind == 1) {
+                if (mKind == CAPTURE_PLAYER_KIND_OWN) {
                     u32 combo = mComboCount;
                     s32 particleKind = 1;
 
@@ -2271,12 +2274,12 @@ s32 CCapturePlayer::HitPokemonInCircle() {
             }
         }
     }
-    if (mKind == 1) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN) {
         if (commandManage->IsPlayerCommandTaken(mPlayerIndex) != 0) {
             command.mTarget = mPlayerIndex;
             command.mArgs.mBytes[2] = hitBits;
-            command.mCommand = 0x89;
-            command.mArgs.mBytes[1] = (mBoostBits & 1) != 0;
+            command.mCommand = CAPTURE_PLAYER_COMMAND_LOOP;
+            command.mArgs.mBytes[1] = (mBoostBits & CAPTURE_PLAYER_BOOST_POWER) != 0;
             command.mArgs.mBytes[0] = mCircle.mLinkKind;
             if (!mContext->IsSinglePlay() && (u8) (mCircle.mLinkKind + 0xff) <= 1 && mLinkedPlayer != NULL) {
                 command.mArgs.mBytes[0] |= 1 << (mLinkedPlayer->mPlayerIndex + 4);
@@ -2340,11 +2343,11 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
             struct Vec2 circlePos = pos;
 
             if (self->mCircle.ContainsPoint(&circlePos)) {
-                if (pokemon->mGuardState != 1) {
+                if (pokemon->mGuardState != CAPTURE_GUARD_STATE_GUARD) {
                     isAllImmune = FALSE;
                 }
                 hitBits |= 1 << (u8) pokemon->mObjectId;
-                if (self->mKind == 1) {
+                if (self->mKind == CAPTURE_PLAYER_KIND_OWN) {
                     self->StartParticlesToPoint(&circlePos, 0, 1, 0x7fff, 0);
                 } else {
                     self->mLinkedPlayer->StartParticlesFromGivenCircle(&circlePos, &self->mCircle, 0, 1, 0x7fff, 0);
@@ -2359,18 +2362,18 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
     u8 senderIndex;
     u8 otherIndex;
 
-    if (self->mKind == 1) {
+    if (self->mKind == CAPTURE_PLAYER_KIND_OWN) {
         senderIndex = ownIndex;
         otherIndex = linkedIndex;
     } else {
         senderIndex = linkedIndex;
         otherIndex = ownIndex;
     }
-    if (self->mKind == 1) {
+    if (self->mKind == CAPTURE_PLAYER_KIND_OWN) {
         command.mTarget = senderIndex;
         command.mArgs.mBytes[2] = hitBits;
-        command.mCommand = 0x89;
-        command.mArgs.mBytes[1] = (self->mBoostBits & 1) != 0;
+        command.mCommand = CAPTURE_PLAYER_COMMAND_LOOP;
+        command.mArgs.mBytes[1] = (self->mBoostBits & CAPTURE_PLAYER_BOOST_POWER) != 0;
         command.mArgs.mBytes[0] = self->mCircle.mLinkKind | 1 << (otherIndex + 4);
         commandManage->StoreCommand(&command, 1);
         if (hitBits != 0) {
@@ -2402,8 +2405,8 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
     } else {
         command.mTarget = senderIndex;
         command.mArgs.mBytes[2] = hitBits;
-        command.mCommand = 0x89;
-        command.mArgs.mBytes[1] = (self->mBoostBits & 1) != 0;
+        command.mCommand = CAPTURE_PLAYER_COMMAND_LOOP;
+        command.mArgs.mBytes[1] = (self->mBoostBits & CAPTURE_PLAYER_BOOST_POWER) != 0;
         command.mArgs.mBytes[0] = self->mCircle.mLinkKind | 1 << (otherIndex + 4);
         commandManage->StoreCommand(&command, 1);
         if (hitBits != 0) {
@@ -2488,14 +2491,14 @@ s32 CCapturePlayer::CheckBodyHit() {
     pokemon = CCapturePokemonManage::Next(&iterator);
     if (pokemon) {
         do {
-            if (pokemon->mCaptureStatus == 0 && pokemon->mIsHittable != FALSE) {
+            if (pokemon->mCaptureStatus == CAPTURE_POKEMON_CAPTURE_STATUS_ACTIVE && pokemon->mIsHittable != FALSE) {
                 CaptureHitCircle pos = pokemon->mHitCircle;
                 if (IsPenInCircle((Vec3 *) &pos) != FALSE ||
                     (mLinkedPlayer == NULL && mStylerLine.FindSegmentInCircle((Vec3 *) &pos))) {
                     playerIndex = mPlayerIndex;
                     hitY = pos.mY >> 0xc;
                     command.mTarget = playerIndex;
-                    command.mCommand = 0x83;
+                    command.mCommand = CAPTURE_PLAYER_COMMAND_BODY_HIT;
                     command.mArgs.mHalves[0] = 0;
                     command.mArgs.mHalves[1] = pos.mX >> 0xc;
                     command.mArgs.mHalves[2] = hitY;
@@ -2544,10 +2547,10 @@ s32 CCapturePlayer::CheckSkillHit() {
     }
     iterator.Init(pokemonManage);
     while ((pokemon = CCapturePokemonManage::Next(&iterator)) != NULL) {
-        if (pokemon->mSpecialKind == 2) {
+        if (pokemon->mSpecialKind == CAPTURE_SPECIAL_KIND_HURTS_TOUCH) {
             value = ReduceDamage((s16) pokemon->mSkillSet->mSkillDamage[2], cutLevel);
             command.mTarget = mPlayerIndex;
-            command.mCommand = 0x82;
+            command.mCommand = CAPTURE_PLAYER_COMMAND_SPECIAL_HIT;
             command.mArgs.mHalves[0] = value;
             command.mArgs.mHalves[1] = mTouchPos.mX;
             command.mArgs.mHalves[2] = mTouchPos.mY;
@@ -2580,7 +2583,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                     if (IsPenInCircle(circlePtr) != FALSE ||
                                         (mLinkedPlayer == NULL && mStylerLine.FindSegmentInCircle(circlePtr) != NULL)) {
                                         command.mTarget = mPlayerIndex;
-                                        command.mCommand = 0x81;
+                                        command.mCommand = CAPTURE_PLAYER_COMMAND_SKILL_HIT;
                                         command.mArgs.mHalves[1] = circle.x >> 0xc;
                                         command.mArgs.mHalves[2] = circle.y >> 0xc;
                                         commandManage->StoreCommand(&command, 1);
@@ -2590,7 +2593,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                 } else {
                                     if (IsPenInCircle(circlePtr) != FALSE) {
                                         command.mTarget = mPlayerIndex;
-                                        command.mCommand = 0x81;
+                                        command.mCommand = CAPTURE_PLAYER_COMMAND_SKILL_HIT;
                                         command.mArgs.mHalves[1] = mTouchPos.mX;
                                         command.mArgs.mHalves[2] = mTouchPos.mY;
                                         commandManage->StoreCommand(&command, 1);
@@ -2601,7 +2604,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                         hitSegment = mStylerLine.FindSegmentInCircle(circlePtr);
                                         if (hitSegment != NULL) {
                                             command.mTarget = mPlayerIndex;
-                                            command.mCommand = 0x81;
+                                            command.mCommand = CAPTURE_PLAYER_COMMAND_SKILL_HIT;
                                             command.mArgs.mHalves[1] = hitSegment->mStart.mX >> 0xc;
                                             command.mArgs.mHalves[2] = hitSegment->mStart.mY >> 0xc;
                                             commandManage->StoreCommand(&command, 1);
@@ -2623,7 +2626,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                             value = effect->GetMainHitRadius();
                             if (IsPenNearSegment(rayPtr, value) != 0) {
                                 command.mTarget = mPlayerIndex;
-                                command.mCommand = 0x81;
+                                command.mCommand = CAPTURE_PLAYER_COMMAND_SKILL_HIT;
                                 command.mArgs.mHalves[1] = mTouchPos.mX;
                                 command.mArgs.mHalves[2] = mTouchPos.mY;
                                 commandManage->StoreCommand(&command, 1);
@@ -2634,7 +2637,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                 hitSegment = mStylerLine.FindRayHit(rayPtr, value);
                                 if (hitSegment != NULL) {
                                     command.mTarget = mPlayerIndex;
-                                    command.mCommand = 0x81;
+                                    command.mCommand = CAPTURE_PLAYER_COMMAND_SKILL_HIT;
                                     command.mArgs.mHalves[1] = hitSegment->mStart.mX >> 0xc;
                                     command.mArgs.mHalves[2] = hitSegment->mStart.mY >> 0xc;
                                     commandManage->StoreCommand(&command, 1);
@@ -2772,37 +2775,37 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
         return 0;
     }
     otherState = playerManage->mPlayers[joinIndex]->mDeltaState;
-    if (otherState == 0) {
+    if (otherState == CAPTURE_PLAYER_DELTA_NONE) {
         ((s32(*)(...)) ClearCaptureLine)(this, ownPlayer);
         return 0;
     }
-    if (otherState == 1) {
+    if (otherState == CAPTURE_PLAYER_DELTA_LINE) {
         ClearCaptureLine(this);
         return 0;
     }
     joinResult = delta->LinkPlayers(mPlayerIndex, joinIndex);
     if (joinResult == CAPTURE_DELTA_LINK_REFUSED) {
         ClearCaptureLine(this);
-        mDeltaState = 0;
+        mDeltaState = CAPTURE_PLAYER_DELTA_NONE;
         return 0;
     }
     mJoinPlayerIndex = joinIndex;
     line = &mStylerLine;
-    mLineBits = mLineBits | 4;
-    mDeltaState = 3;
+    mLineBits = mLineBits | CAPTURE_PLAYER_LINE_IN_DELTA;
+    mDeltaState = CAPTURE_PLAYER_DELTA_IN_DELTA;
     line->Clear();
     mStylerLine.mChargeLevel = 0;
     mStylerLine.mLevelFrames = 0;
     mChargeFrames = 0;
     mLinkEffectTimer = 0;
-    if (mKind == 1) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN) {
         gSoundManager.SetSeqTempoRatio(0x100);
     }
     if (joinResult == CAPTURE_DELTA_LINK_ADDED) {
         gSoundManager.StartSeqArc(SE_CAP_GATTAI);
     }
     if (joinResult == CAPTURE_DELTA_LINK_CLOSED) {
-        if (mKind == 1) {
+        if (mKind == CAPTURE_PLAYER_KIND_OWN) {
             mPlayerManage->CloseDeltaAndHit();
             HitPokemonInDelta();
             LeaveDelta();
@@ -2811,7 +2814,7 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
             index = 0;
             while (TRUE) {
                 ownPlayer = ownManage->mPlayers[index];
-                if (!ownPlayer || ownPlayer->mKind != 1) {
+                if (!ownPlayer || ownPlayer->mKind != CAPTURE_PLAYER_KIND_OWN) {
                     index++;
                     if (index < 4) {
                         continue;
@@ -2864,7 +2867,7 @@ s32 CCapturePlayer::HitPokemonInDelta() {
     playerIndex = mPlayerIndex;
     command.mTarget = playerIndex;
     command.mArgs.mBytes[2] = hitBits;
-    command.mCommand = 0x8a;
+    command.mCommand = CAPTURE_PLAYER_COMMAND_DELTA;
     command.mArgs.mBytes[0] = 3;
     sendManage = commandManage;
     command.mArgs.mBytes[3] = mPlayerManage->mDeltaManage->mPlayerOrder;
@@ -2998,7 +3001,7 @@ s32 CCapturePlayer::ReduceDamage(s32 damage, s32 cutLevel) {
         if (damage < 1) {
             damage = 1;
         }
-    } else if ((mBoostBits & 2) != 0) {
+    } else if ((mBoostBits & CAPTURE_PLAYER_BOOST_DAMAGE_CUT) != 0) {
         s32 cutTenths = damage * 0x19 / 0xa;
         s32 remainder = cutTenths % 0xa;
         if (remainder > 0) {
@@ -3013,7 +3016,7 @@ s32 CCapturePlayer::ReduceDamage(s32 damage, s32 cutLevel) {
 }
 
 BOOL CCapturePlayer::HasGauge() {
-    if (mKind != 0 && GetGaugeValue() != 0) {
+    if (mKind != CAPTURE_PLAYER_KIND_NONE && GetGaugeValue() != 0) {
         return TRUE;
     }
     return FALSE;
@@ -3094,7 +3097,7 @@ s32 CCapturePlayer::ComputeCircleDamage(CCapturePokemon *pokemon, s32 hitKind, s
                         other = mPlayerManage->mPlayers[damage];
                         if (other) {
                             otherKind = other->mKind;
-                            if (otherKind != 0 && otherIndex == other->mPlayerIndex) {
+                            if (otherKind != CAPTURE_PLAYER_KIND_NONE && otherIndex == other->mPlayerIndex) {
                                 break;
                             }
                         }
@@ -3119,7 +3122,7 @@ s32 CCapturePlayer::ComputeCircleDamage(CCapturePokemon *pokemon, s32 hitKind, s
                         second = mPlayerManage->mPlayers[damage];
                         if (second) {
                             secondKind = second->mKind;
-                            if (secondKind != 0 && otherIndex == second->mPlayerIndex) {
+                            if (secondKind != CAPTURE_PLAYER_KIND_NONE && otherIndex == second->mPlayerIndex) {
                                 break;
                             }
                         }
@@ -3147,12 +3150,12 @@ void CCapturePlayer::StartSeqArcIfOwn(s32 seqId) {
     CCapturePlayer *linked;
     SoundManager *sound = &gSoundManager;
 
-    if (mKind != 1) {
+    if (mKind != CAPTURE_PLAYER_KIND_OWN) {
         linked = mLinkedPlayer;
         if (!linked) {
             return;
         }
-        if (linked->mKind != 1) {
+        if (linked->mKind != CAPTURE_PLAYER_KIND_OWN) {
             return;
         }
     }
@@ -3163,12 +3166,12 @@ void CCapturePlayer::StartPitchedSeqArcIfOwn(s32 seqId) {
     CCapturePlayer *linked;
     SoundManager *sound = &gSoundManager;
 
-    if (mKind != 1) {
+    if (mKind != CAPTURE_PLAYER_KIND_OWN) {
         linked = mLinkedPlayer;
         if (!linked) {
             return;
         }
-        if (linked->mKind != 1) {
+        if (linked->mKind != CAPTURE_PLAYER_KIND_OWN) {
             return;
         }
     }
@@ -3179,12 +3182,12 @@ void CCapturePlayer::StartStreamIfOwn(s32 streamId) {
     CCapturePlayer *linked;
     SoundManager *sound = &gSoundManager;
 
-    if (mKind != 1) {
+    if (mKind != CAPTURE_PLAYER_KIND_OWN) {
         linked = mLinkedPlayer;
         if (!linked) {
             return;
         }
-        if (linked->mKind != 1) {
+        if (linked->mKind != CAPTURE_PLAYER_KIND_OWN) {
             return;
         }
     }
@@ -3194,7 +3197,7 @@ void CCapturePlayer::StartStreamIfOwn(s32 streamId) {
 void CCapturePlayer::SetLineSoundPitch(s32 pitch) {
     SoundManager *sound = &gSoundManager;
 
-    if (mKind != 1) {
+    if (mKind != CAPTURE_PLAYER_KIND_OWN) {
         return;
     }
     sound->SetPitchedSeqArcPitch(pitch);

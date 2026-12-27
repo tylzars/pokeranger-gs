@@ -112,7 +112,7 @@ void CSkyCapturePokemon::Update(s32 frames) {
             mHeightMotion.StartJump(0x8000, 0x1e, 0);
         } else if (enterFrames >= 0x3c) {
             mEnterFrames = 0;
-            mCaptureStatus = 0;
+            mCaptureStatus = CAPTURE_POKEMON_CAPTURE_STATUS_ACTIVE;
             mSkyFlags &= ~SKY_CAPTURE_FLAG_ENTERING;
         }
         CCaptureActor::Update(frames);
@@ -122,7 +122,7 @@ void CSkyCapturePokemon::Update(s32 frames) {
     if ((mSkyFlags & SKY_CAPTURE_FLAG_PULLED) == 0) {
         return;
     }
-    if (mCaptureStatus != 0) {
+    if (mCaptureStatus != CAPTURE_POKEMON_CAPTURE_STATUS_ACTIVE) {
         return;
     }
     Vec2 *pos = GetPosition();

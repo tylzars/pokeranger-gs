@@ -59,10 +59,10 @@ static inline void SetupMarkerCell(CG2DCell *cell, ObjFiles *files) {
 }
 s32 CSkyUpperEventFlight::LoadScreen() {
     switch (mLoadStep) {
-        case 0:
+        case SKY_FLIGHT_LOAD_STEP_START:
             LoadScreenFiles(0x2524);
-            mLoadStep = 1;
-        case 1:
+            mLoadStep = SKY_FLIGHT_LOAD_STEP_UPLOAD;
+        case SKY_FLIGHT_LOAD_STEP_UPLOAD:
             if (AreFilesLoaded() == FALSE) {
                 break;
             }
@@ -81,8 +81,8 @@ s32 CSkyUpperEventFlight::LoadScreen() {
                     mMarkers[i + 3].mIsShown = TRUE;
                 }
             }
-            mLoadStep = 2;
-        case 2:
+            mLoadStep = SKY_FLIGHT_LOAD_STEP_DONE;
+        case SKY_FLIGHT_LOAD_STEP_DONE:
             return 1;
     }
     return 0;

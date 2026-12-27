@@ -12,6 +12,11 @@ struct CaptureSetup;
 struct CapturePichuSupportControl;
 struct CapturePichuSupportSettings;
 
+// CapturePartyList.mLoadStep: waits for the message files
+#define CAPTURE_PARTY_LIST_LOAD_MESSAGES 0
+#define CAPTURE_PARTY_LIST_LOAD_MENU 1
+#define CAPTURE_PARTY_LIST_LOAD_OBJ_FILES 2
+#define CAPTURE_PARTY_LIST_LOAD_DONE 3
 struct Vec2;
 class CapturePartyList : public PartyList {
 public:
@@ -42,6 +47,22 @@ public:
     /* 015c */ MenuManager mMenuManager;
     /* 24e4 */ BOOL mIsListInited;
 };
+// CCapturePichuSupportBigIcon.mState: not shown
+#define PICHU_SUPPORT_ICON_STATE_HIDDEN 0
+#define PICHU_SUPPORT_ICON_STATE_RISE 2
+#define PICHU_SUPPORT_ICON_STATE_BOUNCE 3
+#define PICHU_SUPPORT_ICON_STATE_WAIT_TAP 4
+#define PICHU_SUPPORT_ICON_STATE_TAPPED 5
+#define PICHU_SUPPORT_ICON_STATE_PAUSE 6
+#define PICHU_SUPPORT_ICON_STATE_WAIT_ANIM 7
+#define PICHU_SUPPORT_ICON_STATE_FLY 8
+#define PICHU_SUPPORT_ICON_STATE_LEAVE 9
+#define PICHU_SUPPORT_ICON_STATE_SUNK 0xa
+#define PICHU_SUPPORT_ICON_STATE_RISE_AGAIN 0xb
+#define PICHU_SUPPORT_ICON_STATE_SETTLE 0xc
+// CCapturePichuSupportBigIcon.mFlags: shown
+#define PICHU_SUPPORT_ICON_ACTIVE 1
+#define PICHU_SUPPORT_ICON_TAPPED 2
 
 class CCapturePichuSupportBigIcon : public CActor {
 public:
@@ -77,6 +98,18 @@ public:
 #define PICHU_SUPPORT_STATE_IDLE 0
 #define PICHU_SUPPORT_STATE_ENTER 1
 #define PICHU_SUPPORT_STATE_ATTACK 3
+// CCapturePichuSupport.mStep: the step begins
+#define PICHU_SUPPORT_STEP_START 1
+#define PICHU_SUPPORT_STEP_ATTACK_WAIT 2
+#define PICHU_SUPPORT_STEP_LEAVE_WAIT 4
+#define PICHU_SUPPORT_STEP_ENTER_WAIT 5
+#define PICHU_SUPPORT_STEP_FLY_OFF 6
+#define PICHU_SUPPORT_STEP_JUMP_OFF 7
+// CCapturePichuSupport.mFlags: in use
+#define PICHU_SUPPORT_ACTIVE 1
+#define PICHU_SUPPORT_ATTACK_DONE 2
+#define PICHU_SUPPORT_LEAVE_REQUESTED 8
+#define PICHU_SUPPORT_HIDDEN 0x10
 #define PICHU_SUPPORT_STATE_LEAVE 4
 class CCapturePichuSupport : public CCaptureActor {
 public:
@@ -120,6 +153,22 @@ public:
     /* 1434 */ CActor mShadow;
     /* 1608 */ s32 mShadowScale;
 };
+// CapturePichuSupportControl.mState: waiting until the support is wanted
+#define PICHU_SUPPORT_CONTROL_STATE_WAIT 1
+#define PICHU_SUPPORT_CONTROL_STATE_ICON_SHOWN 2
+#define PICHU_SUPPORT_CONTROL_STATE_ICON_GOING 3
+#define PICHU_SUPPORT_CONTROL_STATE_ACTING 4
+#define PICHU_SUPPORT_CONTROL_STATE_TAPPED 7
+#define PICHU_SUPPORT_CONTROL_STATE_STOP_PENDING 8
+#define PICHU_SUPPORT_CONTROL_STATE_LEAVING 9
+// CapturePichuSupportControl.mFlags: loaded
+#define PICHU_SUPPORT_CONTROL_LOADED 1
+#define PICHU_SUPPORT_CONTROL_HIT_TAKEN 2
+#define PICHU_SUPPORT_CONTROL_START_REQUESTED 4
+#define PICHU_SUPPORT_CONTROL_ENTER_PENDING 8
+#define PICHU_SUPPORT_CONTROL_STOPPING 0x10
+#define PICHU_SUPPORT_CONTROL_RESUMED 0x20
+#define PICHU_SUPPORT_CONTROL_STARTED 0x40
 
 struct CapturePichuSupportControl {
     void Init();

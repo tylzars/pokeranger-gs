@@ -427,7 +427,7 @@ void ShowSkyCaption(void) {
     u32 plane;
 
     context = gCurrentSkyContext;
-    context->mEnableFlags = context->mEnableFlags | 0x10000;
+    context->mEnableFlags = context->mEnableFlags | SKY_ENABLE_CAPTION;
     plane = GX_GetVisiblePlane();
     GX_SetVisiblePlane(plane | 8);
 }
@@ -437,7 +437,7 @@ void HideSkyCaption(void) {
     u32 plane;
 
     context = gCurrentSkyContext;
-    context->mEnableFlags = context->mEnableFlags & ~0x10000;
+    context->mEnableFlags = context->mEnableFlags & ~SKY_ENABLE_CAPTION;
     plane = GX_GetVisiblePlane();
     GX_SetVisiblePlane(plane & ~8);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);

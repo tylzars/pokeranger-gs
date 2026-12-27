@@ -536,7 +536,7 @@ s32 SetSkyGaugeShownSyscall(s32 *args) {
     s32 flags;
 
     context = (gCurrentSkyContext);
-    flags = *args != 0 ? context->mFlags | 4 : context->mFlags & ~4;
+    flags = *args != 0 ? context->mFlags | SKY_CONTEXT_GAUGE_SHOWN : context->mFlags & ~SKY_CONTEXT_GAUGE_SHOWN;
     context->mFlags = flags;
     return 0;
 }
@@ -657,7 +657,7 @@ s32 DisableSkyAutoPitchSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags & ~8;
+    context->mFlags = context->mFlags & ~SKY_CONTEXT_AUTO_PITCH;
     return 0;
 }
 
@@ -665,7 +665,7 @@ s32 DisableSkyAutoYawSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags & ~0x10;
+    context->mFlags = context->mFlags & ~SKY_CONTEXT_AUTO_YAW;
     return 0;
 }
 
@@ -673,7 +673,7 @@ s32 DisableSkyAutoRollSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags & ~0x20;
+    context->mFlags = context->mFlags & ~SKY_CONTEXT_AUTO_ROLL;
     return 0;
 }
 
@@ -681,7 +681,7 @@ s32 EnableSkyAutoPitchSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags | 8;
+    context->mFlags = context->mFlags | SKY_CONTEXT_AUTO_PITCH;
     return 0;
 }
 
@@ -689,7 +689,7 @@ s32 EnableSkyAutoYawSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags | 0x10;
+    context->mFlags = context->mFlags | SKY_CONTEXT_AUTO_YAW;
     return 0;
 }
 
@@ -697,7 +697,7 @@ s32 EnableSkyAutoRollSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags | 0x20;
+    context->mFlags = context->mFlags | SKY_CONTEXT_AUTO_ROLL;
     return 0;
 }
 
@@ -707,7 +707,7 @@ s32 StartSkyShakeSyscall(s32 *args) {
 
     range = *args;
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags | 0x40;
+    context->mFlags = context->mFlags | SKY_CONTEXT_SHAKE;
     context->mShakeRange = range;
     return 0;
 }
@@ -716,7 +716,7 @@ s32 StopSkyShakeSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags & ~0x40;
+    context->mFlags = context->mFlags & ~SKY_CONTEXT_SHAKE;
     return 0;
 }
 
@@ -772,7 +772,7 @@ s32 LoadSkyTutorialScriptSyscall(s32 *args) {
 
     gTutorialManage.LoadScript(*args);
     context = gCurrentSkyContext;
-    context->mFlags = context->mFlags | 0x800;
+    context->mFlags = context->mFlags | SKY_CONTEXT_TUTORIAL;
     return 0;
 }
 
@@ -780,7 +780,7 @@ s32 DisableSkyRatiButtonSyscall(void) {
     CSkyContext *context;
 
     context = (gCurrentSkyContext);
-    context->mFlags = context->mFlags & ~0x400;
+    context->mFlags = context->mFlags & ~SKY_CONTEXT_RATI_BUTTON_ENABLED;
     return 0;
 }
 
@@ -790,7 +790,7 @@ s32 SetSkyCaptureActorDataIdSyscall(s32 *args) {
 }
 
 BOOL IsSkyCaptureRunningSyscall(void) {
-    return (gCurrentSkyContext->mFlags & 0x2000) != 0;
+    return (gCurrentSkyContext->mFlags & SKY_CONTEXT_CAPTURE_RUNNING) != 0;
 }
 
 BOOL IsStylerLineDrawnSyscallTwin(void) {
@@ -802,7 +802,7 @@ BOOL IsStylerLineDrawnSyscallTwin(void) {
     players = (gCapturePlayerManage);
     while (TRUE) {
         player = players->mPlayers[i];
-        if (!player || player->mKind != 1) {
+        if (!player || player->mKind != CAPTURE_PLAYER_KIND_OWN) {
             i++;
             if (i < 4) {
                 continue;

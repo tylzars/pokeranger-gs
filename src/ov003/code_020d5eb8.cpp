@@ -94,7 +94,7 @@ void CCaptureUpperNormalScreen::InitDisplay() {
 }
 
 void CCaptureUpperNormalScreen::InitScreen() {
-    mLoadStep = 0;
+    mLoadStep = CAPTURE_NORMAL_LOAD_STEP_MESSAGES;
     mMessageFile = gMessageFiles.FindOrLoad(0x10000ea);
     mNameMessageFile = gMessageFiles.FindOrLoad(0x100010c);
     for (s32 i = 0; i < 4; i++) {
@@ -116,7 +116,7 @@ static inline CCapturePlayer *FindOwnPlayer() {
 
     for (i = 0; i < 4; i++) {
         player = gCapturePlayerManage->mPlayers[i];
-        if (player != NULL && player->mKind == 1) {
+        if (player != NULL && player->mKind == CAPTURE_PLAYER_KIND_OWN) {
             return player;
         }
     }
@@ -125,7 +125,7 @@ static inline CCapturePlayer *FindOwnPlayer() {
 
 s32 CCaptureUpperNormalScreen::LoadScreen() {
     switch (mLoadStep) {
-        case 0:
+        case CAPTURE_NORMAL_LOAD_STEP_MESSAGES:
             if (mMessageFile->TryFinishLoad() != 0 && mNameMessageFile->TryFinishLoad() != 0) {
                 mContext = gCurrentCaptureContext;
                 mPokemonManage = gCapturePokemonManage;
@@ -143,10 +143,10 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 mBackBgFiles.LoadFile(&mBackBgFiles.mPaletteFile, 0x1000239, 0);
                 mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
                 mMenuManager.StartLoadMenu(1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
-                mLoadStep = 1;
+                mLoadStep = CAPTURE_NORMAL_LOAD_STEP_MENU;
             }
             return 0;
-        case 1:
+        case CAPTURE_NORMAL_LOAD_STEP_MENU:
             if (mMenuManager.AdvanceMenuLoad() != 0) {
                 s32 screenSize;
                 BOOL isSecondIcon;
@@ -204,10 +204,10 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 }
                 InitTextBoxes();
                 mMenuManager.SetButtonVisible(1, 8, FALSE);
-                mLoadStep = 2;
+                mLoadStep = CAPTURE_NORMAL_LOAD_STEP_OBJ_FILES;
             }
             return 0;
-        case 2:
+        case CAPTURE_NORMAL_LOAD_STEP_OBJ_FILES:
             if (mMenuManager.AdvanceObjLoads() != 0) {
                 s32 componentX;
                 s32 i;
@@ -229,10 +229,10 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 for (i = 0; i < 4; i++) {
                     InitRow(i);
                 }
-                mLoadStep = 3;
+                mLoadStep = CAPTURE_NORMAL_LOAD_STEP_DONE;
             }
             return 0;
-        case 3:
+        case CAPTURE_NORMAL_LOAD_STEP_DONE:
             return 1;
         default:
             return 1;
@@ -259,7 +259,7 @@ s32 CCaptureUpperNormalScreen::UpdateScreen() {
         case 0:
             if (faders->IsFading(1) == 0) {
                 mState = 1;
-                mIntroStep = 0;
+                mIntroStep = CAPTURE_NORMAL_INTRO_STEP_START;
             }
             break;
         case 1:
@@ -345,7 +345,7 @@ void CCaptureUpperNormalScreen::CollectPokemonRows() {
             }
         }
     }
-    if (self->mLoadStep != 3) {
+    if (self->mLoadStep != CAPTURE_NORMAL_LOAD_STEP_DONE) {
         return;
     }
     self->LoadIconFiles();
@@ -371,7 +371,7 @@ void CCaptureUpperNormalScreen::InitTextBoxes() {
 void CCaptureUpperNormalScreen::PrintPokemonNames() {
     s32 pokemonId;
 
-    if (mLoadStep != 3) {
+    if (mLoadStep != CAPTURE_NORMAL_LOAD_STEP_DONE) {
         return;
     }
     class MessageFiles *messages = &gMessageFiles;
@@ -456,13 +456,13 @@ void CCaptureUpperNormalScreen::UpdateIntro() {
 
     introStep = mIntroStep;
     switch (introStep) {
-        case 3:
+        case CAPTURE_NORMAL_INTRO_STEP_DONE:
             break;
-        case 0:
-            mIntroStep = 1;
+        case CAPTURE_NORMAL_INTRO_STEP_START:
+            mIntroStep = CAPTURE_NORMAL_INTRO_STEP_SPIN;
             mIntroFrames = 0;
             break;
-        case 1:
+        case CAPTURE_NORMAL_INTRO_STEP_SPIN:
             speed = mSpinBgSpeed;
             if (speed > 1) {
                 mSpinBgX = mSpinBgX - speed;
@@ -474,17 +474,17 @@ void CCaptureUpperNormalScreen::UpdateIntro() {
             mSpinBgAngle = 0;
             mMenuManager.StartComponentMoveHome(1, 0, 0xa);
             mMenuManager.StartComponentMoveHome(1, 0x33, 0xa);
-            mIntroStep = 2;
+            mIntroStep = CAPTURE_NORMAL_INTRO_STEP_SLIDE;
             mIntroFrames = 0;
             break;
-        case 2:
+        case CAPTURE_NORMAL_INTRO_STEP_SLIDE:
             frames = mIntroFrames;
             mIntroFrames = frames + 1;
             if (frames != 0xa) {
                 return;
             }
             mFlags = mFlags | CAPTURE_NORMAL_FLAG_ROWS;
-            mIntroStep = 3;
+            mIntroStep = CAPTURE_NORMAL_INTRO_STEP_DONE;
             break;
     }
 }

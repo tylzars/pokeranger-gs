@@ -81,8 +81,8 @@ void CSkyCaptureAfterState::Enter(CSkyContext *context) {
     CActor *messageActor = &areaMessage->mMessage;
     areaMessage->mMessage.SetPositionXY(messageActor->GetPosition()->mX, -0x12000);
     areaMessage->mMessageIndex = -1;
-    context->mFlags |= 0x400;
-    context->mFlags &= ~0x2000;
+    context->mFlags |= SKY_CONTEXT_RATI_BUTTON_ENABLED;
+    context->mFlags &= ~SKY_CONTEXT_CAPTURE_RUNNING;
     struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
     SaveData *saveData = &gSaveData;
     SkyCaptureGroupTable *table = &gSkyCaptureGroupTable;

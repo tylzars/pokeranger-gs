@@ -19,7 +19,7 @@
 static inline CCapturePlayer *FindPlayerByIndex(struct CapturePlayerManage *manage, s32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = manage->mPlayers[i];
-        if (player != NULL && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
+        if (player != NULL && player->mKind != CAPTURE_PLAYER_KIND_NONE && playerIndex == player->mPlayerIndex) {
             return player;
         }
     }
@@ -27,12 +27,14 @@ static inline CCapturePlayer *FindPlayerByIndex(struct CapturePlayerManage *mana
 }
 
 BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
-    if (mContext->mIsInputEnabled == FALSE && (command == 0x89 || command == 0x8a || command == 0x8d)) {
+    if (mContext->mIsInputEnabled == FALSE &&
+        (command == CAPTURE_PLAYER_COMMAND_LOOP || command == CAPTURE_PLAYER_COMMAND_DELTA ||
+         command == CAPTURE_PLAYER_COMMAND_ASSIST_HIT)) {
         return FALSE;
     }
     switch (command) {
-        case 0x81:
-        case 0x82: {
+        case CAPTURE_PLAYER_COMMAND_SKILL_HIT:
+        case CAPTURE_PLAYER_COMMAND_SPECIAL_HIT: {
             s8 damage = args->mHit.mDamage;
             s32 hitX = args->mHit.mX;
             s32 hitY = args->mHit.mY;
@@ -41,11 +43,11 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             }
             StartRisingParticles();
             ClearCaptureLine(this);
-            if (command == 0x82) {
+            if (command == CAPTURE_PLAYER_COMMAND_SPECIAL_HIT) {
                 gCapturePokemonManage->LaunchHitEffect(hitX << 0xc, hitY << 0xc);
             }
             ShowDamage(damage, hitX << 0xc, hitY << 0xc);
-            if (mKind == 1) {
+            if (mKind == CAPTURE_PLAYER_KIND_OWN) {
                 s32 newGauge = GetGaugeValue() - damage;
                 if (newGauge <= 0) {
                     SetGaugeValue(0);
@@ -66,12 +68,12 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                         }
                     }
                 }
-                if (mKind == 1 && damage != 0) {
+                if (mKind == CAPTURE_PLAYER_KIND_OWN && damage != 0) {
                     mGauge->SetGaugeValue(GetGaugeValue(), TRUE);
                     mStats.mTookDamage = TRUE;
                     mIsUndamaged = FALSE;
                     if (mPichuSupport != NULL) {
-                        mPichuSupport->mFlags |= 2;
+                        mPichuSupport->mFlags |= PICHU_SUPPORT_CONTROL_HIT_TAKEN;
                     }
                 }
             } else {
@@ -79,7 +81,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             }
             return TRUE;
         }
-        case 0x83:
+        case CAPTURE_PLAYER_COMMAND_BODY_HIT:
             if (mLinkedPlayer != NULL) {
                 ClearCaptureLine(mLinkedPlayer);
             }
@@ -87,24 +89,26 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             ClearCaptureLine(this);
             StartSeqArcIfOwn(SE_CAP_LINECUT_01);
             return TRUE;
-        case 0x84: {
+        case CAPTURE_PLAYER_COMMAND_LINK_LINES: {
             CCapturePlayer *linkTarget = FindPlayerByIndex(mPlayerManage, args->mBytes[0]);
             if (mLinkedPlayer != NULL) {
                 return FALSE;
             }
-            if (!(mLineBits & 1) || linkTarget == NULL || !(linkTarget->mLineBits & 1)) {
+            if (!(mLineBits & CAPTURE_PLAYER_LINE_DRAWN) || linkTarget == NULL ||
+                !(linkTarget->mLineBits & CAPTURE_PLAYER_LINE_DRAWN)) {
                 return FALSE;
             }
-            if ((mLineBits & 1) && linkTarget != NULL && (linkTarget->mLineBits & 1)) {
+            if ((mLineBits & CAPTURE_PLAYER_LINE_DRAWN) && linkTarget != NULL &&
+                (linkTarget->mLineBits & CAPTURE_PLAYER_LINE_DRAWN)) {
                 Vec2 firstPoint;
                 mStylerLine.GetFirstPoint(&firstPoint);
                 if (linkTarget->mStylerLine.IsNearLineStart(&firstPoint) == FALSE) {
-                    if (mKind == 1) {
+                    if (mKind == CAPTURE_PLAYER_KIND_OWN) {
                         ClearCaptureLine(this);
                         ClearCaptureLine(linkTarget);
                         return TRUE;
                     }
-                    if (linkTarget->mKind == 1) {
+                    if (linkTarget->mKind == CAPTURE_PLAYER_KIND_OWN) {
                         ClearCaptureLine(this);
                         ClearCaptureLine(linkTarget);
                         return TRUE;
@@ -139,7 +143,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             }
             return TRUE;
         }
-        case 0x85: {
+        case CAPTURE_PLAYER_COMMAND_POKE_ASSIST: {
             s32 assistIndex = args->mBytes[0];
             if (mPokeAssist.mAssistCount > assistIndex) {
                 mPokeAssist.StartAssist(assistIndex);
@@ -148,7 +152,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             }
             return TRUE;
         }
-        case 0x86: {
+        case CAPTURE_PLAYER_COMMAND_PARTY_ASSIST: {
             s32 position[2];
             mPartyIndex = args->mHalves[0];
             position[0] = args->mHalves[1] << 0xc;
@@ -165,10 +169,10 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             StartSeqArcIfOwn(SE_ACT_WARP_02);
             return TRUE;
         }
-        case 0x89:
+        case CAPTURE_PLAYER_COMMAND_LOOP:
             ExecCircleCommand(args);
             break;
-        case 0x8a:
+        case CAPTURE_PLAYER_COMMAND_DELTA:
             if (mContext->IsSinglePlay() == 0) {
                 CCapturePokemonManage *pokemonManage = gCapturePokemonManage;
                 if (pokemonManage->HasPokemonLeft() == FALSE) {
@@ -196,13 +200,13 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                 }
             }
             break;
-        case 0x8c:
+        case CAPTURE_PLAYER_COMMAND_RECOVER_GAUGES:
             RecoverAllGauges(mPlayerManage->mPlayers, args->mHalves[0], FALSE, args->mHalves[1]);
             return TRUE;
-        case 0x8d:
+        case CAPTURE_PLAYER_COMMAND_ASSIST_HIT:
             ExecAssistCommand((CaptureAssistHitArgs *) args);
             break;
-        case 0x8e:
+        case CAPTURE_PLAYER_COMMAND_PICHU_SUPPORT_HIT:
             ExecPichuSupportCommand((CaptureSupportHitArgs *) args);
             break;
     }

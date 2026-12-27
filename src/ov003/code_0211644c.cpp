@@ -252,7 +252,7 @@ s32 CSkyCapturePlayer::CheckGaugeButtons() {
     CPlayerGauge *releasedGauge;
     s32 releasedState;
 
-    if (mKind == 1 && mTouchPointCount != 0) {
+    if (mKind == CAPTURE_PLAYER_KIND_OWN && mTouchPointCount != 0) {
         skyCapture = gCurrentSkyContext->mCaptureContext;
         if (IsTouching() == FALSE) {
             if (mTouchStateFrames >= 0xa) {
@@ -307,7 +307,7 @@ s32 CSkyCapturePlayer::CheckAssistButton() {
         skyCapture->mRatiButton.mFlags = skyCapture->mRatiButton.mFlags & ~SKY_RATI_BUTTON_CALLED;
         skyCapture->mRatiButton.SlideOut();
         playerIndex = mPlayerIndex;
-        command.mCommand = 0x85;
+        command.mCommand = CAPTURE_PLAYER_COMMAND_POKE_ASSIST;
         command.mArgs.mBytes[0] = 0;
         command.mArgs.mBytes[1] = 0;
         command.mArgs.mBytes[2] = 0;

@@ -54,7 +54,7 @@
 #include "main/code_02052d68.h"
 
 CapturePichuSupportControl::CapturePichuSupportControl() {
-    mState = 1;
+    mState = PICHU_SUPPORT_CONTROL_STATE_WAIT;
 }
 
 CapturePichuSupportControl::~CapturePichuSupportControl() {
@@ -65,7 +65,7 @@ void CapturePichuSupportControl::Init() {
     struct CapturePichuSupportSettings *settings;
     struct CaptureSetup *setup;
 
-    mState = 1;
+    mState = PICHU_SUPPORT_CONTROL_STATE_WAIT;
     settings = &gPichuSupportSettings;
     setup = &gCaptureData.mSetup;
     mRollWeight = settings->mRollSettings->mRollWeight;
@@ -84,7 +84,7 @@ void CapturePichuSupportControl::Init() {
 void CapturePichuSupportControl::Release() {
     mSupport.ReleaseSkills();
     NopCapturePichuSupportBigIcon(&mBigIcon);
-    mState = 1;
+    mState = PICHU_SUPPORT_CONTROL_STATE_WAIT;
 }
 
 void LoadPichuSupport(CapturePichuSupportControl *control) {
@@ -100,103 +100,103 @@ void LoadPichuSupport(CapturePichuSupportControl *control) {
     control->mSupport.LoadActors();
     control->mBigIcon.ResetIcon();
     control->mBigIcon.Load();
-    control->mFlags = control->mFlags | 1;
+    control->mFlags = control->mFlags | PICHU_SUPPORT_CONTROL_LOADED;
 }
 
 void CapturePichuSupportControl::Update(s32 frames) {
     s32 isLoaded;
     struct Vec2 center;
 
-    isLoaded = (mFlags & 1) != 0;
+    isLoaded = (mFlags & PICHU_SUPPORT_CONTROL_LOADED) != 0;
     if (isLoaded != 1) {
         return;
     }
     mSupport.Update(frames);
     mBigIcon.Update(frames);
     switch (mState) {
-        case 1: {
-            BOOL isReset = (mFlags & 2) != 0;
+        case PICHU_SUPPORT_CONTROL_STATE_WAIT: {
+            BOOL isReset = (mFlags & PICHU_SUPPORT_CONTROL_HIT_TAKEN) != 0;
             if (isReset != FALSE) {
                 mRollTimer = 0;
             }
             if (ShouldStart() == TRUE) {
                 mBigIcon.StartEnter();
-                mState = 2;
-                mFlags |= 0x40;
+                mState = PICHU_SUPPORT_CONTROL_STATE_ICON_SHOWN;
+                mFlags |= PICHU_SUPPORT_CONTROL_STARTED;
             }
             break;
         }
-        case 2: {
-            BOOL isTapped = (mBigIcon.mFlags & 2) != 0;
+        case PICHU_SUPPORT_CONTROL_STATE_ICON_SHOWN: {
+            BOOL isTapped = (mBigIcon.mFlags & PICHU_SUPPORT_ICON_TAPPED) != 0;
             if (isTapped == TRUE) {
-                mState = 7;
+                mState = PICHU_SUPPORT_CONTROL_STATE_TAPPED;
             }
             break;
         }
-        case 7: {
-            BOOL isFlying = mBigIcon.mState == 8;
+        case PICHU_SUPPORT_CONTROL_STATE_TAPPED: {
+            BOOL isFlying = mBigIcon.mState == PICHU_SUPPORT_ICON_STATE_FLY;
             if (isFlying == TRUE) {
-                mFlags |= 8;
-                mSupport.mFlags |= 0x10;
+                mFlags |= PICHU_SUPPORT_CONTROL_ENTER_PENDING;
+                mSupport.mFlags |= PICHU_SUPPORT_HIDDEN;
                 mSupport.SetPositionXY(mBigIcon.GetPosition()->mX, 0xc0000);
                 center.mX = 0x80000;
                 center.mY = 0x60000;
                 mSupport.mHeightMotion.StartLinear(0x40000, 0, 0x2d);
                 gSoundManager.MoveSeqVolume(gPichuSupportSettings.mRollSettings->mSeqVolume, 0x2d);
                 mSupport.mMover.StartMoveByFrames(&center, 0x2d);
-                mState = 3;
+                mState = PICHU_SUPPORT_CONTROL_STATE_ICON_GOING;
             }
             break;
         }
-        case 3: {
-            s32 isIconShown = (mBigIcon.mFlags & 1) != 0;
+        case PICHU_SUPPORT_CONTROL_STATE_ICON_GOING: {
+            s32 isIconShown = (mBigIcon.mFlags & PICHU_SUPPORT_ICON_ACTIVE) != 0;
             if (isIconShown == 0) {
-                mFlags &= ~8;
+                mFlags &= ~PICHU_SUPPORT_CONTROL_ENTER_PENDING;
                 mSupport.StartEnter(mBigIcon.GetPosition()->mX, 0);
-                mState = 4;
+                mState = PICHU_SUPPORT_CONTROL_STATE_ACTING;
             }
             break;
         }
-        case 4: {
+        case PICHU_SUPPORT_CONTROL_STATE_ACTING: {
             s32 isSupportBusy = mSupport.mState != PICHU_SUPPORT_STATE_IDLE;
             if (isSupportBusy == 0) {
-                mFlags &= ~0x40;
-                mState = 1;
+                mFlags &= ~PICHU_SUPPORT_CONTROL_STARTED;
+                mState = PICHU_SUPPORT_CONTROL_STATE_WAIT;
             }
             break;
         }
-        case 8: {
-            s32 isEnterPending = (mFlags & 8) != 0;
+        case PICHU_SUPPORT_CONTROL_STATE_STOP_PENDING: {
+            s32 isEnterPending = (mFlags & PICHU_SUPPORT_CONTROL_ENTER_PENDING) != 0;
             if (isEnterPending == 1) {
-                s32 isIconStillShown = (mBigIcon.mFlags & 1) != 0;
+                s32 isIconStillShown = (mBigIcon.mFlags & PICHU_SUPPORT_ICON_ACTIVE) != 0;
                 if (isIconStillShown == 0) {
-                    mFlags &= ~8;
+                    mFlags &= ~PICHU_SUPPORT_CONTROL_ENTER_PENDING;
                     mSupport.StartEnter(mBigIcon.GetPosition()->mX, 0);
                     mSupport.RequestLeave();
-                    mState = 9;
+                    mState = PICHU_SUPPORT_CONTROL_STATE_LEAVING;
                 }
             }
             break;
         }
-        case 9: {
+        case PICHU_SUPPORT_CONTROL_STATE_LEAVING: {
             s32 isSupportStillBusy = mSupport.mState != PICHU_SUPPORT_STATE_IDLE;
             if (isSupportStillBusy == 0) {
-                s32 isResumed = (mFlags & 0x20) != 0;
+                s32 isResumed = (mFlags & PICHU_SUPPORT_CONTROL_RESUMED) != 0;
                 if (isResumed != 0) {
-                    s32 isStarted = (mFlags & 0x40) != 0;
+                    s32 isStarted = (mFlags & PICHU_SUPPORT_CONTROL_STARTED) != 0;
                     if (isStarted != 0) {
                         mBigIcon.Reshow();
-                        mState = 2;
+                        mState = PICHU_SUPPORT_CONTROL_STATE_ICON_SHOWN;
                     } else {
-                        mState = 1;
+                        mState = PICHU_SUPPORT_CONTROL_STATE_WAIT;
                     }
-                    mFlags &= ~0x30;
+                    mFlags &= ~(PICHU_SUPPORT_CONTROL_STOPPING | PICHU_SUPPORT_CONTROL_RESUMED);
                 }
             }
             break;
         }
     }
-    mFlags &= ~2;
+    mFlags &= ~PICHU_SUPPORT_CONTROL_HIT_TAKEN;
 }
 
 s32 CapturePichuSupportControl::Draw() {
@@ -204,7 +204,7 @@ s32 CapturePichuSupportControl::Draw() {
     CActor *support;
     CActor *bigIcon;
 
-    isLoaded = (mFlags & 1) != 0;
+    isLoaded = (mFlags & PICHU_SUPPORT_CONTROL_LOADED) != 0;
     if (isLoaded != TRUE) {
         return isLoaded;
     }
@@ -217,12 +217,12 @@ s32 CapturePichuSupportControl::Draw() {
 void CapturePichuSupportControl::RequestStart(s32 value) {
     BOOL isLoaded;
 
-    isLoaded = (mFlags & 1) != 0;
+    isLoaded = (mFlags & PICHU_SUPPORT_CONTROL_LOADED) != 0;
     if (isLoaded != TRUE) {
         return;
     }
     mBigIcon.mUnused1d4 = value;
-    mFlags = mFlags | 4;
+    mFlags = mFlags | PICHU_SUPPORT_CONTROL_START_REQUESTED;
 }
 
 BOOL CapturePichuSupportControl::ShouldStart() {
@@ -238,11 +238,11 @@ BOOL CapturePichuSupportControl::ShouldStart() {
     BOOL isUsedUp;
 
     if ((gCurrentCaptureContext->mScriptedMode & 1) == 1) {
-        isRequested = (mFlags & 4) != 0;
+        isRequested = (mFlags & PICHU_SUPPORT_CONTROL_START_REQUESTED) != 0;
         if (isRequested == FALSE) {
             return FALSE;
         }
-        mFlags = mFlags & ~4;
+        mFlags = mFlags & ~PICHU_SUPPORT_CONTROL_START_REQUESTED;
         return TRUE;
     }
     timer = mRollTimer;
@@ -285,11 +285,11 @@ BOOL CapturePichuSupportControl::ShouldStart() {
 BOOL CapturePichuSupportControl::IsIconTapped() {
     BOOL isLoaded;
 
-    isLoaded = (mFlags & 1) != 0;
+    isLoaded = (mFlags & PICHU_SUPPORT_CONTROL_LOADED) != 0;
     if (isLoaded == FALSE) {
         return FALSE;
     }
-    return (mBigIcon.mFlags & 2) != 0;
+    return (mBigIcon.mFlags & PICHU_SUPPORT_ICON_TAPPED) != 0;
 }
 
 s32 CapturePichuSupportControl::Stop() {
@@ -299,26 +299,26 @@ s32 CapturePichuSupportControl::Stop() {
     s32 stoppingFlags;
     BOOL isCarried;
 
-    isLoaded = (mFlags & 1) != 0;
+    isLoaded = (mFlags & PICHU_SUPPORT_CONTROL_LOADED) != 0;
     if (isLoaded != 1) {
         return isLoaded;
     }
-    clearedFlags = mFlags & ~0x20;
+    clearedFlags = mFlags & ~PICHU_SUPPORT_CONTROL_RESUMED;
     mFlags = clearedFlags;
     isStopping = (clearedFlags & 0x10) != 0;
     if (isStopping != FALSE) {
         return isStopping;
     }
-    stoppingFlags = mFlags | 0x10;
+    stoppingFlags = mFlags | PICHU_SUPPORT_CONTROL_STOPPING;
     mFlags = stoppingFlags;
     isCarried = (stoppingFlags & 8) != 0;
     if (isCarried != FALSE) {
-        mState = 8;
+        mState = PICHU_SUPPORT_CONTROL_STATE_STOP_PENDING;
         return 8;
     }
     mSupport.RequestLeave();
     mBigIcon.StartLeave();
-    mState = 9;
+    mState = PICHU_SUPPORT_CONTROL_STATE_LEAVING;
     return 9;
 }
 
@@ -330,18 +330,18 @@ void CapturePichuSupportControl::Disable() {
     bigIcon->Disable();
     support = &mSupport;
     support->Disable();
-    mState = 9;
+    mState = PICHU_SUPPORT_CONTROL_STATE_LEAVING;
 }
 
 void CapturePichuSupportControl::Resume() {
-    mFlags = mFlags | 0x20;
-    mState = 9;
+    mFlags = mFlags | PICHU_SUPPORT_CONTROL_RESUMED;
+    mState = PICHU_SUPPORT_CONTROL_STATE_LEAVING;
 }
 
 void CapturePichuSupportControl::CheckSkillHits() {
     BOOL isLoaded;
 
-    isLoaded = (mFlags & 1) != 0;
+    isLoaded = (mFlags & PICHU_SUPPORT_CONTROL_LOADED) != 0;
     if (isLoaded != TRUE) {
         return;
     }

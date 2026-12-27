@@ -73,7 +73,7 @@ void CCaptureUpperResultScreen::InitDisplay() {
 }
 
 void CCaptureUpperResultScreen::InitScreen() {
-    mLoadStep = 0;
+    mLoadStep = CAPTURE_RESULT_LOAD_STEP_MESSAGES;
     mUnused23A0 = 0;
     mMessageFile = (gMessageFiles.FindOrLoad(0x10000e9));
     mNameMessageFile = (gMessageFiles.FindOrLoad(0x100010c));
@@ -96,13 +96,13 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
 
     loadStep = mLoadStep;
     switch (loadStep) {
-        case 0:
+        case CAPTURE_RESULT_LOAD_STEP_MESSAGES:
             if (mMessageFile->TryFinishLoad() != 0 && mNameMessageFile->TryFinishLoad() != 0) {
                 mContext = gCurrentCaptureContext;
                 index = 0;
                 for (;;) {
                     player = gCapturePlayerManage->mPlayers[index];
-                    if (!(!player || player->mKind != 1)) {
+                    if (!(!player || player->mKind != CAPTURE_PLAYER_KIND_OWN)) {
                         break;
                     }
                     index++;
@@ -117,34 +117,34 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                 InitValues();
                 mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
                 mMenuManager.StartLoadMenu(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
-                mLoadStep = 1;
+                mLoadStep = CAPTURE_RESULT_LOAD_STEP_FIRST_MENU;
             }
             return 0;
-        case 1:
+        case CAPTURE_RESULT_LOAD_STEP_FIRST_MENU:
             if (mMenuManager.AdvanceMenuLoad() != 0) {
                 mMenuManager.StartLoadMenu(0, 0x1375, 0x4000, 0x2000, 7, 0, 0);
-                mLoadStep = 2;
+                mLoadStep = CAPTURE_RESULT_LOAD_STEP_SECOND_MENU;
             }
             return 0;
-        case 2:
+        case CAPTURE_RESULT_LOAD_STEP_SECOND_MENU:
             if (mMenuManager.AdvanceMenuLoad() != 0) {
                 SetupBonusRows();
                 InitTextBoxes();
                 rankFileBase = mRank * 0x4;
                 mRankObjFiles = mMenuManager.LoadObjFiles(1, rankFileBase + 0xa45, rankFileBase + 0xa46,
                                                           rankFileBase + 0xa47, rankFileBase + 0xa48, 3, 1);
-                mLoadStep = 3;
+                mLoadStep = CAPTURE_RESULT_LOAD_STEP_RANK_FILES;
             }
             return 0;
-        case 3:
+        case CAPTURE_RESULT_LOAD_STEP_RANK_FILES:
             if (mMenuManager.AdvanceObjLoads() != 0) {
-                mLoadStep = 4;
+                mLoadStep = CAPTURE_RESULT_LOAD_STEP_DONE;
                 mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 0);
                 InitSlideIn();
                 InitPrompt();
             }
             return 0;
-        case 4:
+        case CAPTURE_RESULT_LOAD_STEP_DONE:
             return 1;
         default:
             return 1;
@@ -168,13 +168,13 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
         case CAPTURE_RESULT_STATE_FADE:
             if (gScreenFaders.IsFading(1) == 0) {
                 mState = CAPTURE_RESULT_STATE_BONUS;
-                mStep = 0;
+                mStep = CAPTURE_RESULT_BONUS_STEP_SHOW_PANEL;
             }
             break;
         case CAPTURE_RESULT_STATE_BONUS:
             if (player->mIsSkipRequested != FALSE) {
                 player->mIsSkipRequested = FALSE;
-                if (mStep < 2) {
+                if (mStep < CAPTURE_RESULT_BONUS_STEP_WAIT_STAMP) {
                     SkipBonusRows();
                 }
             }
@@ -183,7 +183,7 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
         case CAPTURE_RESULT_STATE_LEVEL_UP:
             if (player->mIsSkipRequested != FALSE) {
                 player->mIsSkipRequested = FALSE;
-                if (mStep < 2) {
+                if (mStep < CAPTURE_RESULT_LEVEL_STEP_END_WAIT) {
                     SkipLevelUp(FALSE);
                 }
             }
@@ -231,7 +231,7 @@ void CCaptureUpperResultScreen::UpdateAfterVBlank() {
 }
 
 void CCaptureUpperResultScreen::InitValues() {
-    mRank = 0;
+    mRank = CAPTURE_RESULT_RANK_S;
     mGainedPoints = 0;
     mLevel = 0;
     mPowerGain = 0;
@@ -276,14 +276,14 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
     while (slot < 8) {
         slotBonusId = resultBonus->mBonusIds[slot];
         slot++;
-        if (slotBonusId != 0) {
+        if (slotBonusId != CAPTURE_BONUS_NONE) {
             bonusCount++;
         }
     }
     row = (8 - bonusCount);
     for (index = 0; index < 8; index++) {
         bonusId = GetBonusId(resultBonus, index);
-        if (bonusId != 0) {
+        if (bonusId != CAPTURE_BONUS_NONE) {
             mMenuManager.SetButtonPriority(1, row, 1);
             mMenuManager.InitLabelTextBox(1, row + 8, row, 0x1000115, -1, -1);
             mMenuManager.PrintLabelText(1, row + 8, gMessageFiles.GetMessage(0x10000e9, gResultBonusMessages[bonusId]),
@@ -385,7 +385,7 @@ void CCaptureUpperResultScreen::UpdateBonusPhase() {
     switch (step) {
         case 3:
             break;
-        case 0:
+        case CAPTURE_RESULT_BONUS_STEP_SHOW_PANEL:
             mFlags = mFlags | CAPTURE_RESULT_FLAG_LEVEL_PANEL;
             mMenuManager.SetButtonsAndExtObjsVisible(0, TRUE);
             PrintPanelLabels();
@@ -397,25 +397,25 @@ void CCaptureUpperResultScreen::UpdateBonusPhase() {
             RefreshLevelDisplay();
             mFlags = mFlags | CAPTURE_RESULT_FLAG_ROWS;
             mContext->SetBlinkMode(CAPTURE_BLINK_ON);
-            mStep = 1;
+            mStep = CAPTURE_RESULT_BONUS_STEP_WAIT;
             mStepTimer = 0;
             break;
-        case 1:
+        case CAPTURE_RESULT_BONUS_STEP_WAIT:
             frames = mStepTimer;
             mStepTimer = frames + 1;
             if (frames != 0x3a) {
                 return;
             }
             mFlags = mFlags | CAPTURE_RESULT_FLAG_STAMP;
-            mStep = 2;
+            mStep = CAPTURE_RESULT_BONUS_STEP_WAIT_STAMP;
             mStepTimer = 0;
             break;
-        case 2:
-            if (mStampState != 4) {
+        case CAPTURE_RESULT_BONUS_STEP_WAIT_STAMP:
+            if (mStampState != CAPTURE_RESULT_STAMP_STATE_DONE) {
                 return;
             }
             mState = CAPTURE_RESULT_STATE_LEVEL_UP;
-            mStep = 0;
+            mStep = CAPTURE_RESULT_LEVEL_STEP_START;
             if (mIsBonusSkipped == FALSE) {
                 return;
             }
@@ -532,35 +532,35 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
     mMenuManager.mScreens[1].mCurrentMenu->FindComponent(0x11);
     stampState = mStampState;
     switch (stampState) {
-        case 0:
-            mStampState = 1;
+        case CAPTURE_RESULT_STAMP_STATE_START:
+            mStampState = CAPTURE_RESULT_STAMP_STATE_WAIT;
             mStampTimer = 0;
             break;
-        case 1:
+        case CAPTURE_RESULT_STAMP_STATE_WAIT:
             waitFrames = mStampTimer;
             mStampTimer = waitFrames + 1;
             if (waitFrames != 0x1e) {
                 return;
             }
             mStampScale = 0x1800;
-            mStampState = 2;
+            mStampState = CAPTURE_RESULT_STAMP_STATE_SHRINK;
             mStampTimer = 0;
             mSlideTimer = 0xc;
             mFlags = mFlags | CAPTURE_RESULT_FLAG_TOTAL_SLIDE;
             mBgFiles.UploadScreenMap(0x600, 0x500, 0x100);
-            if (mRank == 0) {
+            if (mRank == CAPTURE_RESULT_RANK_S) {
                 return;
             }
             gSoundManager.StartSeqArc(SE_CAP_RESULT_05);
             break;
-        case 2:
+        case CAPTURE_RESULT_STAMP_STATE_SHRINK:
             scale = mStampScale - 0x200;
             mStampScale = scale;
             if (scale < 0x1000) {
                 mStampScale = 0x1000;
-                mStampState = 4;
-                if (mRank == 0) {
-                    mStampState = 3;
+                mStampState = CAPTURE_RESULT_STAMP_STATE_DONE;
+                if (mRank == CAPTURE_RESULT_RANK_S) {
+                    mStampState = CAPTURE_RESULT_STAMP_STATE_S_RANK;
                     mStampTimer = 0x14;
                     mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 1);
                 }
@@ -571,20 +571,20 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
             halfSize = mStampScale << 5 >> 0xc;
             mMenuManager.SetComponentPosition(1, 0x11, 0xd0 - halfSize, 0xa0 - halfSize);
             break;
-        case 3:
+        case CAPTURE_RESULT_STAMP_STATE_S_RANK:
             timer = mStampTimer;
             mStampTimer = timer - 1;
             if (timer == 0) {
-                mStampState = 4;
+                mStampState = CAPTURE_RESULT_STAMP_STATE_DONE;
                 mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 0);
             }
             timeLeft = mStampTimer;
-            if (timeLeft != 0xe || (rank = mRank) != 0) {
+            if (timeLeft != 0xe || (rank = mRank) != CAPTURE_RESULT_RANK_S) {
                 return;
             }
             gSoundManager.StartSeqArc(SE_CAP_S_RANK);
             break;
-        case 4:
+        case CAPTURE_RESULT_STAMP_STATE_DONE:
         default:
             break;
     }
@@ -600,12 +600,12 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
 
     step = mStep;
     switch (step) {
-        case 0:
-            mStep = 1;
+        case CAPTURE_RESULT_LEVEL_STEP_START:
+            mStep = CAPTURE_RESULT_LEVEL_STEP_COUNT;
             mStepTimer = 0;
             gSoundManager.StartSeqArc(SE_CAP_RESULT_03);
             break;
-        case 1:
+        case CAPTURE_RESULT_LEVEL_STEP_COUNT:
             timer = mStepTimer;
             if (timer > 0) {
                 timeLeft = timer - 1;
@@ -646,11 +646,11 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
                 case CAPTURE_POINT_COUNT_DONE:
                     gSoundManager.StopSeqArc(SE_CAP_RESULT_03, 0);
                     mContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
-                    mStep = 3;
+                    mStep = CAPTURE_RESULT_LEVEL_STEP_END;
                     return;
             }
             break;
-        case 2:
+        case CAPTURE_RESULT_LEVEL_STEP_END_WAIT:
             endTimer = mStepTimer;
             if (endTimer > 0) {
                 endTimeLeft = endTimer - 1;
@@ -667,9 +667,9 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
                 return;
             }
             mContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
-            mStep = 3;
+            mStep = CAPTURE_RESULT_LEVEL_STEP_END;
             break;
-        case 3:
+        case CAPTURE_RESULT_LEVEL_STEP_END:
             mState = CAPTURE_RESULT_STATE_END;
             break;
     }
@@ -847,10 +847,10 @@ void CCaptureUpperResultScreen::UpdatePrompt() {
 void CCaptureUpperResultScreen::SkipBonusRows() {
     FinishRows();
     mFlags = mFlags | CAPTURE_RESULT_FLAG_STAMP;
-    mStep = 2;
+    mStep = CAPTURE_RESULT_BONUS_STEP_WAIT_STAMP;
     mStepTimer = 0;
     mIsBonusSkipped = TRUE;
-    mStampState = 1;
+    mStampState = CAPTURE_RESULT_STAMP_STATE_WAIT;
     mStampTimer = 0x1d;
     mSlideTimer = 0xc;
     mFlags = mFlags | CAPTURE_RESULT_FLAG_TOTAL_SLIDE;
@@ -880,18 +880,18 @@ void CCaptureUpperResultScreen::SkipLevelUp(BOOL isSilent) {
         PrintPowerGain();
         PrintGaugeMaxGain();
     }
-    mStep = 3;
+    mStep = CAPTURE_RESULT_LEVEL_STEP_END;
     mStepTimer = 0;
     RefreshLevelDisplay();
     if (hasRisen == TRUE) {
         gSoundManager.LoadSeqGroup(GRP_FAN_CAP_LEVELUP);
         gSoundManager.StartSeq(SEQ_FAN_CAP_LEVELUP, 0);
         mContext->SetBlinkMode(CAPTURE_BLINK_OFF);
-        mStep = 2;
+        mStep = CAPTURE_RESULT_LEVEL_STEP_END_WAIT;
         mStepTimer = 1;
         return;
     }
     mContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
-    mStep = 3;
+    mStep = CAPTURE_RESULT_LEVEL_STEP_END;
     mStepTimer = 0;
 }

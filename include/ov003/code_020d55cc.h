@@ -50,6 +50,16 @@ struct CaptureUpperRow {
 };
 
 // CCaptureUpperNormalScreen.mFlags
+// CCaptureUpperNormalScreen.mLoadStep: waits for the message files
+#define CAPTURE_NORMAL_LOAD_STEP_MESSAGES 0
+#define CAPTURE_NORMAL_LOAD_STEP_MENU 1
+#define CAPTURE_NORMAL_LOAD_STEP_OBJ_FILES 2
+#define CAPTURE_NORMAL_LOAD_STEP_DONE 3
+// CCaptureUpperNormalScreen.mIntroStep: starts
+#define CAPTURE_NORMAL_INTRO_STEP_START 0
+#define CAPTURE_NORMAL_INTRO_STEP_SPIN 1
+#define CAPTURE_NORMAL_INTRO_STEP_SLIDE 2
+#define CAPTURE_NORMAL_INTRO_STEP_DONE 3
 #define CAPTURE_NORMAL_FLAG_ROWS 1
 class CCaptureUpperNormalScreen : public CUpperScreenBase {
 public:

@@ -91,16 +91,16 @@ void CSkyCaptureState::Enter(CSkyContext *context) {
     gPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_LEFT);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
     skyContext->mCaptureContext->mKeepsRunning = TRUE;
-    if ((skyContext->mFlags & 0x800) != 0) {
-        *(u32 *) &skyContext->mFlags &= ~0x400;
-        skyContext->mFlags &= ~0x800;
+    if ((skyContext->mFlags & SKY_CONTEXT_TUTORIAL) != 0) {
+        *(u32 *) &skyContext->mFlags &= ~SKY_CONTEXT_RATI_BUTTON_ENABLED;
+        skyContext->mFlags &= ~SKY_CONTEXT_TUTORIAL;
         gTutorialManage.StartScriptFunction("main");
     }
     GetPokemonManage();
     self->mGroupIndex = 1;
     self->mGroupPokemonIndex = self->mSpawnTimer = 0;
     self->mRatiStartRange = 0x14;
-    if ((skyContext->mFlags & 0x1000) != 0) {
+    if ((skyContext->mFlags & SKY_CONTEXT_BOSS) != 0) {
         self->mRatiStartRange = self->mRatiStartRange - 3;
     }
     self->mRatiRange = self->mRatiStartRange;
@@ -109,7 +109,7 @@ void CSkyCaptureState::Enter(CSkyContext *context) {
     self->mUnusedGaugeValue = skyContext->mPlayer.mGaugeValue;
     self->mGroupPokemonCount = gSkyCaptureGroupTable.mGroups[self->mGroupIndex].mPokemonCount;
     self->mGroupSpawnLimit = gSkyCaptureGroupTable.mGroups[self->mGroupIndex].mSpawnLimit;
-    skyContext->mFlags = skyContext->mFlags | 0x2000;
+    skyContext->mFlags = skyContext->mFlags | SKY_CONTEXT_CAPTURE_RUNNING;
 // SKY_CAPTURE_STATE_START, and no state asked for
     self->mState = self->mNextState = 0;
 }
@@ -119,7 +119,7 @@ static inline CCapturePlayer *FindOwnPlayer() {
 
     for (i = 0; i < 4; i++) {
         CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
-        if (player != NULL && player->mKind == 1) {
+        if (player != NULL && player->mKind == CAPTURE_PLAYER_KIND_OWN) {
             return player;
         }
     }
@@ -147,7 +147,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             }
             UpdateRatiButton(context);
             if (UpdatePokemonGroups(context) == FALSE) {
-                context->mFlags &= ~0x2000;
+                context->mFlags &= ~SKY_CONTEXT_CAPTURE_RUNNING;
                 gCapturePokemonSkillManage->StopSkills();
                 mNextState = SKY_CAPTURE_STATE_WIN;
             } else if (IsAnyGaugeEmpty(GetPlayerManage()->mPlayers) != FALSE) {
@@ -377,7 +377,7 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
         pos.y = radius * sinCosTable[(angle >> 4 << 1) + 1] + 0x60000;
     }
     pokemon->SetPositionXY(pos.x + 0x100000, pos.y);
-    pokemon->mCaptureStatus = 1;
+    pokemon->mCaptureStatus = CAPTURE_POKEMON_CAPTURE_STATUS_CAPTURING;
     pokemon->mSkyFlags = pokemon->mSkyFlags | SKY_CAPTURE_FLAG_ENTERING;
     nextIndex = mGroupPokemonIndex + 1;
     mGroupPokemonIndex = nextIndex;
@@ -406,7 +406,7 @@ void CSkyCaptureState::UpdateRatiButton(CSkyContext *context) {
     if ((gSkyStartParams.mPlayerKind & 1) != 0) {
         return;
     }
-    if ((context->mFlags & 0x400) == 0) {
+    if ((context->mFlags & SKY_CONTEXT_RATI_BUTTON_ENABLED) == 0) {
         return;
     }
     skyCapture = context->mCaptureContext;

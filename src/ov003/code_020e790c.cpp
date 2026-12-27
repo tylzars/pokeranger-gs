@@ -417,14 +417,14 @@ void CaptureDeltaManage::Update(s32 frames) {
         player = players[i];
         if (player) {
             kind = player->mKind;
-            if (kind != 0) {
+            if (kind != CAPTURE_PLAYER_KIND_NONE) {
                 deltaState = player->mDeltaState;
-                if (deltaState == 2) {
+                if (deltaState == CAPTURE_PLAYER_DELTA_CHARGED_LINE) {
                     if (player->mStylerLine.GetFirstPoint(&point) != FALSE) {
                         mCorners[i].mX = point.mX;
                         mCorners[i].mY = point.mY;
                     }
-                } else if (deltaState == 3) {
+                } else if (deltaState == CAPTURE_PLAYER_DELTA_IN_DELTA) {
                     mCorners[i].mX = line->mStart.mX;
                     mCorners[i].mY = line->mStart.mY;
                 }
@@ -517,7 +517,7 @@ s32 CaptureDeltaManage::LinkPlayers(u32 player, s32 target) {
     playerManage = gCapturePlayerManage;
     playerManage->mPlayers[player]->mStylerLine.GetFirstPoint(&start);
     targetPlayer = playerManage->mPlayers[target];
-    if (targetPlayer->mDeltaState == 3) {
+    if (targetPlayer->mDeltaState == CAPTURE_PLAYER_DELTA_IN_DELTA) {
         CCaptureDeltaLine *targetLine = &mLines[target];
         end.mX = targetLine->mStart.mX;
         end.mY = targetLine->mStart.mY;
@@ -555,7 +555,7 @@ s32 CaptureDeltaManage::GetNextPlayer(s32 player) {
 static inline CCapturePlayer *FindPlayerByIndex(CapturePlayerManage *manage, s32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = manage->mPlayers[i];
-        if (player && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
+        if (player && player->mKind != CAPTURE_PLAYER_KIND_NONE && playerIndex == player->mPlayerIndex) {
             return player;
         }
     }
@@ -706,7 +706,7 @@ s32 CaptureDeltaManage::FindJoinTarget(s32 player, Vec2 *penPos) {
     for (u8 k = 0; k < 4; k++) {
         s32 i = k;
         if (player != i && (other = GetPlayerAt(playerManage, i)) != NULL) {
-            if (other->mDeltaState == 2) {
+            if (other->mDeltaState == CAPTURE_PLAYER_DELTA_CHARGED_LINE) {
                 if (mPrevPlayers[i] == 0xff) {
                     if (mPrevPlayers[player] == 0xff && i < player) {
                         touch.mX = other->mTouchPos.mX << 0xc;
@@ -719,7 +719,7 @@ s32 CaptureDeltaManage::FindJoinTarget(s32 player, Vec2 *penPos) {
                         return i;
                     }
                 }
-            } else if (other->mDeltaState == 3) {
+            } else if (other->mDeltaState == CAPTURE_PLAYER_DELTA_IN_DELTA) {
                 if (player != mNextPlayers[i] && mPrevPlayers[i] == 0xff && mPrevPlayers[player] != 0xff) {
                     line = &mLines[i];
                     offset.mX = penPos->mX - line->mStart.mX;

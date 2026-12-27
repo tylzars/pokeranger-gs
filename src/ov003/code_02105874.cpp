@@ -78,12 +78,12 @@ void CSkyNormalState::Enter(CSkyContext *context) {
         soundManager->LoadSeqGroupOtherTwin(GRP_BGM_SKY_FREE);
         soundManager->StartSeq(SEQ_BGM_SKY_FREE, 0);
     }
-    if ((skyContext->mFlags & 0x200) == 0) {
+    if ((skyContext->mFlags & SKY_CONTEXT_KEEP_SOUNDS) == 0) {
         soundManager->ResetToCommonGroup();
         soundManager->LoadGroup(GRP_FLD_SKY);
         soundManager->SaveSecondHeapState();
     }
-    skyContext->mFlags = skyContext->mFlags & ~0x200;
+    skyContext->mFlags = skyContext->mFlags & ~SKY_CONTEXT_KEEP_SOUNDS;
     self->mState = SKY_NORMAL_STATE_START;
 }
 

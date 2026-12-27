@@ -18,6 +18,10 @@ struct SkyMapMarker {
     /* 04 */ CG2DCell mCell;
     /* 8c */ Vec2 mPosition;
 };
+// CSkyUpperFreeFlight.mLoadStep: starts the loads
+#define SKY_FLIGHT_LOAD_STEP_START 0
+#define SKY_FLIGHT_LOAD_STEP_UPLOAD 1
+#define SKY_FLIGHT_LOAD_STEP_DONE 2
 
 class CSkyUpperFreeFlight : public CUpperScreenBase {
 public:

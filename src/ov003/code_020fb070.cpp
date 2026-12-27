@@ -83,7 +83,7 @@ void CCaptureResultState::Init(CCaptureContext *context) {
     playerManage = (gCapturePlayerManage);
     while (TRUE) {
         player = (playerManage->mPlayers[i]);
-        if (!player || player->mKind != 1) {
+        if (!player || player->mKind != CAPTURE_PLAYER_KIND_OWN) {
             i++;
             if (i < 4) {
                 continue;
@@ -102,7 +102,7 @@ void CCaptureResultState::Init(CCaptureContext *context) {
     text = new COBJText;
     mText = text;
     text->InitBoxes(1);
-    mState = 0;
+    mState = CAPTURE_SHOW_RESULT_WAIT_INPUT;
     mStateFrames = 0;
 }
 
@@ -132,7 +132,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
 
     state = mState;
     switch (state) {
-        case 0:
+        case CAPTURE_SHOW_RESULT_WAIT_INPUT:
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 waitFrames = mStateFrames;
                 if (waitFrames < 0xa) {
@@ -152,7 +152,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                             LoadBinaryFile(&mObjFiles.mCharFile, 0xa57);
                             LoadBinaryFile(&mObjFiles.mPaletteFile, 0xa58);
                             mCell.ResetDrawParams();
-                            mState = 1;
+                            mState = CAPTURE_SHOW_RESULT_IMPROVED_DELAY;
                             mStateFrames = 0;
                         } else {
                             ChooseNextState(context);
@@ -161,7 +161,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                 }
             }
             break;
-        case 1:
+        case CAPTURE_SHOW_RESULT_IMPROVED_DELAY:
             mStateFrames = mStateFrames + 1;
             if (mStateFrames == 0xa) {
                 gMessageWindow.Init(1, 0, 1);
@@ -170,16 +170,16 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                 gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, FALSE, 0, FALSE);
                 SetupBlinkingText();
                 context->SetBlinkMode(CAPTURE_BLINK_BLINKING);
-                mState = 2;
+                mState = CAPTURE_SHOW_RESULT_IMPROVED_MESSAGE;
             }
             break;
-        case 2:
+        case CAPTURE_SHOW_RESULT_IMPROVED_MESSAGE:
             if (gMessageWindow.IsMessageActive() == FALSE) {
                 gMessageWindow.CloseMessageWindow();
                 ChooseNextState(context);
             }
             break;
-        case 3:
+        case CAPTURE_SHOW_RESULT_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 command->mCommand = CAPTURE_COMMAND_LEAVE;
                 commandManage->StoreCommand(command, 1);
@@ -187,7 +187,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
             }
             break;
     }
-    if (mState >= 2) {
+    if (mState >= CAPTURE_SHOW_RESULT_IMPROVED_MESSAGE) {
         mIsBlinkLit = context->IsBlinkLit();
         mCell.AdvanceAnimation();
         text = mText;
@@ -230,13 +230,13 @@ void CCaptureResultState::ChooseNextState(CCaptureContext *context) {
     gScreenFaders.StartFadeOut(0, 0x1e, 1);
     gScreenFaders.StartFadeOut(1, 0x1e, 1);
     mStateFrames = 0;
-    mState = 3;
+    mState = CAPTURE_SHOW_RESULT_FADE_OUT;
 }
 
 s32 CCaptureResultState::UpdateAfterVBlank() {
     COBJText *text;
 
-    if (mState < 2) {
+    if (mState < CAPTURE_SHOW_RESULT_IMPROVED_MESSAGE) {
         return;
     }
     if (mIsBlinkLit == FALSE) {
@@ -254,7 +254,7 @@ void CCaptureResultState::Draw() {
     Vec2 position;
     struct OamBuffer *oamBuffers = gScreenOamBuffers;
 
-    if (mState < 2) {
+    if (mState < CAPTURE_SHOW_RESULT_IMPROVED_MESSAGE) {
         return;
     }
     if (mIsBlinkLit == FALSE) {

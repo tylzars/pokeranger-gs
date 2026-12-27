@@ -190,7 +190,7 @@ void CCommuCaptureContext::SetupMemberPlayers() {
 
     struct CaptureParentSnapshot *info = GetParentInfo();
     for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (info->mPlayers[playerIndex].mKind != 0) {
+        if (info->mPlayers[playerIndex].mKind != CAPTURE_PLAYER_KIND_NONE) {
             commuData = GetCommuDataManagerOtherTwin(this);
             SetMemberKind(playerIndex, commuData->GetAid());
             SetupMemberPlayer(playerIndex);
@@ -216,13 +216,13 @@ static inline CCommuDataManager *GetCommuDataManagerWrapper(CCommuCaptureContext
 }
 
 void CCommuCaptureContext::Update(s32 frames) {
-    if (UpdateOwnCommand() != FALSE && (mEnableFlags & 2) != 0) {
+    if (UpdateOwnCommand() != FALSE && (mEnableFlags & CAPTURE_ENABLE_PLAY) != 0) {
         CTouchPanel *panel = gTouchInput.GetTouchPanel();
 
         BOOL isPartner;
         u8 *touchData = (u8 *) &gCommuData.mCapturePlayers[0].mPayload.mMemberData;
         for (s32 i = 0; i < 4; i++, touchData += sizeof(struct CommuCapturePlayer)) {
-            if (gCapturePlayerManage->mPlayers[i]->mKind == 1) {
+            if (gCapturePlayerManage->mPlayers[i]->mKind == CAPTURE_PLAYER_KIND_OWN) {
                 u8 points[16];
                 u8 pointCount = panel->mPointCounts[panel->mReadIndex];
 
@@ -287,7 +287,7 @@ void CCommuCaptureContext::Update(s32 frames) {
             }
         }
     }
-    if (mProgress != 0) {
+    if (mProgress != CAPTURE_PROGRESS_LOADING) {
         NopCommuUpdate(frames);
         UpdateFrame(frames);
         if (mPrevTimeLeft < GetCommuDataManagerWrapper(this)->GetTimeLeft()) {
@@ -435,7 +435,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
                     playerMask = 0;
                     for (memberIndex = 0; memberIndex < 4; memberIndex++) {
                         kind = info->mPlayers[memberIndex].mKind;
-                        if (kind != 0) {
+                        if (kind != CAPTURE_PLAYER_KIND_NONE) {
                             playerMask |= (u8) (1 << memberIndex);
                         }
                     }
@@ -529,7 +529,8 @@ BOOL CCommuCaptureContext::AddJoinedMembers() {
         s32 self = ownAid;
         if (playerIndex != self) {
             info = GetParentInfo();
-            if ((joinedBits & ((1 << playerIndex) & 0xff)) != 0 && info->mPlayers[playerIndex].mKind == 0) {
+            if ((joinedBits & ((1 << playerIndex) & 0xff)) != 0 &&
+                info->mPlayers[playerIndex].mKind == CAPTURE_PLAYER_KIND_NONE) {
                 AddMember(playerIndex);
                 added = TRUE;
             }
