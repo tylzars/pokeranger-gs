@@ -25,15 +25,15 @@ public:
     BOOL GetPoint(Vec2 *a1, s32 a2);
     void GetLastPoint(Vec2 *a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Vec2 *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ struct LineSegment *mUnk_20;
-    /* 24 */ struct Vec2 *mUnk_24;
+    /* 04 */ s32 mCapacity;
+    /* 08 */ s32 mPointCount;
+    /* 0c */ s32 mStartIndex;
+    /* 10 */ s32 mLength;
+    /* 14 */ s32 mTotalLength;
+    /* 18 */ struct Vec2 *mPoints;
+    /* 1c */ s32 *mSegmentLengths;
+    /* 20 */ struct LineSegment *mSegments;
+    /* 24 */ struct Vec2 *mSegmentSinCos;
     /* 28 */ u8 pad_28[0x8];
 };
 

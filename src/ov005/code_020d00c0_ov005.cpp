@@ -265,11 +265,11 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     }
                 }
                 if (mAreaIndex == party) {
-                    struct Unk020400f8B *q = FindPlacementEntry(
+                    struct MapActorPlacement *q = FindPlacementEntry(
                         (CMapPlacementDataLayerActor *) file->FindLayer(MAP_LAYER_START_POINT), place);
 
-                    gCommuAreaPacket.mStartX = q->mUnk_00;
-                    gCommuAreaPacket.mStartY = q->mUnk_02;
+                    gCommuAreaPacket.mStartX = q->mX;
+                    gCommuAreaPacket.mStartY = q->mY;
                 }
                 file->Release();
                 mAreaIndex++;

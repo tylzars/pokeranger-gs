@@ -126,12 +126,12 @@ void CEnvEffectRuinThunderFilter::Start() {
     mState = RUIN_THUNDER_STATE_DARK_WAIT;
 }
 
-s32 CEnvEffectRuinThunderFilter::func_v2(s32 depth, struct Vec2 *position) {
-    CEnvEffectBase::func_v2(depth, position);
+s32 CEnvEffectRuinThunderFilter::SetupDraw(s32 depth, struct Vec2 *position) {
+    CEnvEffectBase::SetupDraw(depth, position);
 }
 
-void CEnvEffectRuinThunderFilter::func_v3(IDrawableListener *listener) {
-    CEnvEffectFilterBase::func_v3(listener);
+void CEnvEffectRuinThunderFilter::SubmitDraw(IDrawableListener *listener) {
+    CEnvEffectFilterBase::SubmitDraw(listener);
 }
 
 CEnvEffectRuinThunderFilter::~CEnvEffectRuinThunderFilter() {}

@@ -221,12 +221,12 @@ s32 GetPokemonPlacementValueSyscall(struct PokemonPlacementSyscallArgs *args) {
 
 s32 GetRunawayPointSyscall(s32 *args) {
     s32 pointIndex;
-    struct Unk020400f8B *entry;
+    struct MapActorPlacement *entry;
 
     entry = FindPlacementEntryTwin(
         (CMapPlacementDataLayerActor *) gFieldContext->mPlacementData.FindLayer(MAP_LAYER_RUNAWAY_POINT),
         (pointIndex = *args));
-    return (-0x10000 & (entry->mUnk_00 << 0x10)) | (u16) entry->mUnk_02;
+    return (-0x10000 & (entry->mX << 0x10)) | (u16) entry->mY;
 }
 
 s32 SetPokemonContactEnabledSyscall(struct PokemonContactSyscallArgs *args) {

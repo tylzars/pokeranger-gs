@@ -46,7 +46,7 @@ class CSignMemoObject : public CFieldCaptureLine {
 public:
     CSignMemoObject();
     virtual ~CSignMemoObject();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
     void Reset();
     void UnpackPoints(u8 *a1, s32 a2);
     void RefreshCenterOffset();

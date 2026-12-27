@@ -7,29 +7,40 @@
 #include "main/code_0200df78.h"
 #include "main/code_02013b3c.h"
 
-struct Unkov020_020d1918;
+struct KeyAnimRow;
 
-struct Unkov020_020d1918 {
-    /* 0 */ s32 mUnk_00[60];
+struct KeyAnimRow {
+    /* 0 */ s32 mAnimIds[60];
 };
 
-struct Unkov020_020d04e4 {
-    /* 0 */ struct Unkov020_020d1918 mUnk_00[4];
+struct KeyAnimTable {
+    /* 0 */ struct KeyAnimRow mPages[4];
 };
 
+// CNameEntryScene.mState
+#define NAME_ENTRY_STATE_INPUT 0
+#define NAME_ENTRY_STATE_CONFIRM 1
+#define NAME_ENTRY_STATE_FADE_OUT 5
+// CNameEntryScene.mConfirmStep
+#define NAME_ENTRY_STEP_SHOW 0
+#define NAME_ENTRY_STEP_CHOOSE 1
+#define NAME_ENTRY_STEP_CLOSE 2
+// CNameEntryScene.mChoiceIndex
+#define NAME_ENTRY_CHOICE_ACCEPT 0
+#define NAME_ENTRY_CHOICE_BACK 1
 class CNameEntryScene : public CScene {
 public:
     CNameEntryScene();
-    void func_ov020_020d1214();
-    void func_ov020_020d13ec();
-    void func_ov020_020d1dc4();
-    s32 func_ov020_020d1c00(s32 a1);
-    s32 func_ov020_020d14cc();
-    s32 func_ov020_020d17f4();
-    void func_ov020_020d1878();
-    void func_ov020_020d1918(s32 a1);
-    void func_ov020_020d2178();
-    void func_ov020_020d2328();
+    void UpdatePageSelect();
+    void UpdatePressedButton();
+    void DrawPageKeys();
+    s32 GetConvertedChar(s32 a1);
+    BOOL UpdateKeyInput();
+    BOOL UpdateTouchInput();
+    void UpdateCursor();
+    void PressButton(s32 a1);
+    void StoreName();
+    void TryOpenConfirm();
     virtual ~CNameEntryScene();
     virtual s32 Update();
     virtual void Draw();
@@ -39,22 +50,22 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    void func_ov020_020d1d4c();
-    void func_ov020_020d2100();
-    void func_ov020_020d1fe4(s32 a1, s32 a2, s32 a3);
+    void RefreshPageButtons();
+    void UpdateNameSlots();
+    void SetNameChar(s32 a1, s32 a2, s32 a3);
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ s32 mUnk_239c;
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ s32 mUnk_23a8;
-    /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ struct Vec2 mUnk_23b0[8];
-    /* 23f0 */ s32 mUnk_23f0;
-    /* 23f4 */ s32 mUnk_23f4;
-    /* 23f8 */ struct Unkov020_020d1918 mUnk_23f8[4];
-    /* 27b8 */ s32 mUnk_27b8;
-    /* 27bc */ s32 mUnk_27bc;
-    /* 27c0 */ s32 mUnk_27c0;
+    /* 0010 */ s32 mState;
+    /* 0014 */ MenuManager mMenuManager;
+    /* 239c */ s32 mMaxNameLength;
+    /* 23a0 */ s32 mNameLength;
+    /* 23a4 */ s32 mLastCharIndex;
+    /* 23a8 */ s32 mCursorIndex;
+    /* 23ac */ s32 mPageIndex;
+    /* 23b0 */ struct Vec2 mNameChars[8];
+    /* 23f0 */ s32 mPressedButtonId;
+    /* 23f4 */ s32 mPressTimer;
+    /* 23f8 */ struct KeyAnimRow mKeyAnimIds[4];
+    /* 27b8 */ s32 mConfirmStep;
+    /* 27bc */ s32 mChoiceIndex;
+    /* 27c0 */ s32 mConfirmTimer;
 };

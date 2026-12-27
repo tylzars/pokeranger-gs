@@ -156,8 +156,8 @@ void CSubMap002Scene::LoadResource() {
     mMenuManager.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
     s32 areaButtons[7] = {4, 5, 6, 8, 7, 9, 10};
     u16 mapId = gSaveData.GetSaveValue_inline()->mMapId;
-    s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1c;
-    s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1a;
+    s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
+    s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
     if (areaNumber >= 21 && areaNumber <= 27) {
         s32 mapButton = areaButtons[areaNumber - 21];
         s32 x = mMenuManager.GetComponentX(0, mapButton);
@@ -341,8 +341,8 @@ void CSubMap002Scene::UpdateAreaButtons() {
     if (mapId < 0) {
         return;
     }
-    s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1c;
-    s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1a;
+    s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
+    s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
     mMenuManager.ClearLabel(0, 0xc, 0);
     mMenuManager.ClearLabel(0, 0xd, 0);
     (&mMenuManager)->PrintLabelText(0, 0xc, msg->GetMessage(0x100010a, regionNumber), 0x34, 6, 7, 1, FALSE);

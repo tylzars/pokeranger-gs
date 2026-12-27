@@ -113,7 +113,7 @@ void CDemoWave::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CDemoWave::func_v2(s32 depth, Vec2 *view) {
+s32 CDemoWave::SetupDraw(s32 depth, Vec2 *view) {
     LoadCameraMatrices(mCamera);
     G3_Translate(-0x100, -0x38, -0x80);
     return 1;
@@ -123,7 +123,7 @@ static inline void SetDemoWaveTexCoord(s32 texS, s32 texT) {
     reg_G3_TEXCOORD = (u16) (s16) (texS >> 8) | ((u16) (s16) (texT >> 8) << 16);
 }
 
-void CDemoWave::func_v3(IDrawableListener *listener) {
+void CDemoWave::SubmitDraw(IDrawableListener *listener) {
     struct DemoTextureData *textureData = mTextureData;
     if (!textureData) {
         return;

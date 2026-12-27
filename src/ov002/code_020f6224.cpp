@@ -511,7 +511,7 @@ void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {
     BOOL isFixedSound;
     s32 seqArcIndex;
     s32 effectIndex;
-    struct Unk0203f478 *mapRow;
+    struct FieldMapDataRow *mapRow;
     s32 actorSeqArcIndex;
     s32 volume;
     Vec2 *position;
@@ -531,65 +531,65 @@ void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {
         switch (tile) {
             case 0:
             default:
-                seqArcIndex = mapRow->mUnk_28[0];
-                effectIndex = mapRow->mUnk_4a[0];
+                seqArcIndex = mapRow->mStepSeqArcs[0];
+                effectIndex = mapRow->mStepEffectNumbers[0];
                 break;
             case 1:
-                seqArcIndex = mapRow->mUnk_28[1];
-                effectIndex = mapRow->mUnk_4a[1];
+                seqArcIndex = mapRow->mStepSeqArcs[1];
+                effectIndex = mapRow->mStepEffectNumbers[1];
                 break;
             case 2:
-                seqArcIndex = mapRow->mUnk_28[2];
-                effectIndex = mapRow->mUnk_4a[2];
+                seqArcIndex = mapRow->mStepSeqArcs[2];
+                effectIndex = mapRow->mStepEffectNumbers[2];
                 break;
             case 3:
-                seqArcIndex = mapRow->mUnk_28[3];
-                effectIndex = mapRow->mUnk_4a[3];
+                seqArcIndex = mapRow->mStepSeqArcs[3];
+                effectIndex = mapRow->mStepEffectNumbers[3];
                 break;
             case 4:
-                seqArcIndex = mapRow->mUnk_28[4];
-                effectIndex = mapRow->mUnk_4a[4];
+                seqArcIndex = mapRow->mStepSeqArcs[4];
+                effectIndex = mapRow->mStepEffectNumbers[4];
                 break;
             case 5:
-                seqArcIndex = mapRow->mUnk_28[5];
-                effectIndex = mapRow->mUnk_4a[5];
+                seqArcIndex = mapRow->mStepSeqArcs[5];
+                effectIndex = mapRow->mStepEffectNumbers[5];
                 break;
             case 6:
-                seqArcIndex = mapRow->mUnk_28[6];
-                effectIndex = mapRow->mUnk_4a[6];
+                seqArcIndex = mapRow->mStepSeqArcs[6];
+                effectIndex = mapRow->mStepEffectNumbers[6];
                 break;
             case 7:
-                seqArcIndex = mapRow->mUnk_28[7];
-                effectIndex = mapRow->mUnk_4a[7];
+                seqArcIndex = mapRow->mStepSeqArcs[7];
+                effectIndex = mapRow->mStepEffectNumbers[7];
                 break;
             case 8:
-                seqArcIndex = mapRow->mUnk_28[8];
-                effectIndex = mapRow->mUnk_4a[8];
+                seqArcIndex = mapRow->mStepSeqArcs[8];
+                effectIndex = mapRow->mStepEffectNumbers[8];
                 break;
             case 9:
-                seqArcIndex = mapRow->mUnk_28[9];
-                effectIndex = mapRow->mUnk_4a[9];
+                seqArcIndex = mapRow->mStepSeqArcs[9];
+                effectIndex = mapRow->mStepEffectNumbers[9];
                 break;
             case 0xa:
-                seqArcIndex = mapRow->mUnk_28[10];
-                effectIndex = mapRow->mUnk_4a[10];
+                seqArcIndex = mapRow->mStepSeqArcs[10];
+                effectIndex = mapRow->mStepEffectNumbers[10];
                 break;
             case 0xb:
-                seqArcIndex = mapRow->mUnk_28[11];
-                effectIndex = mapRow->mUnk_4a[11];
+                seqArcIndex = mapRow->mStepSeqArcs[11];
+                effectIndex = mapRow->mStepEffectNumbers[11];
                 break;
             case 0xc:
-                seqArcIndex = mapRow->mUnk_28[12];
-                effectIndex = mapRow->mUnk_4a[12];
+                seqArcIndex = mapRow->mStepSeqArcs[12];
+                effectIndex = mapRow->mStepEffectNumbers[12];
                 break;
             case 0xd:
-                seqArcIndex = mapRow->mUnk_28[13];
-                effectIndex = mapRow->mUnk_4a[13];
+                seqArcIndex = mapRow->mStepSeqArcs[13];
+                effectIndex = mapRow->mStepEffectNumbers[13];
                 break;
             case 0xe:
             case 0x1f:
-                seqArcIndex = mapRow->mUnk_28[14];
-                effectIndex = mapRow->mUnk_4a[14];
+                seqArcIndex = mapRow->mStepSeqArcs[14];
+                effectIndex = mapRow->mStepEffectNumbers[14];
                 break;
             case 0xf:
             case 0x10:
@@ -599,8 +599,8 @@ void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {
             case 0x14:
             case 0x15:
             case 0x16:
-                seqArcIndex = mapRow->mUnk_28[15];
-                effectIndex = mapRow->mUnk_4a[15];
+                seqArcIndex = mapRow->mStepSeqArcs[15];
+                effectIndex = mapRow->mStepEffectNumbers[15];
                 break;
             case 0x17:
             case 0x18:
@@ -610,8 +610,8 @@ void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {
             case 0x1c:
             case 0x1d:
             case 0x1e:
-                seqArcIndex = mapRow->mUnk_28[16];
-                effectIndex = mapRow->mUnk_4a[16];
+                seqArcIndex = mapRow->mStepSeqArcs[16];
+                effectIndex = mapRow->mStepEffectNumbers[16];
                 break;
         }
     }

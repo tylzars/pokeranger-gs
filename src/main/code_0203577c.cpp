@@ -176,7 +176,7 @@ void CEnvEffectVolcano::Advance() {
     mUpdateFrames++;
 }
 
-void CEnvEffectVolcano::func_v3(IDrawableListener *listener) {
+void CEnvEffectVolcano::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *savedListener __attribute__((aligned(4)));
     struct VolcanoParticle *particle;
     s32 i;
@@ -318,7 +318,7 @@ void CEnvEffectVolcano::InitParticleFade(struct VolcanoParticle *particle, BOOL 
     particle->mAlpha = 0;
 }
 
-s32 CEnvEffectVolcano::func_v2(s32 depth, struct Vec2 *position) {
+s32 CEnvEffectVolcano::SetupDraw(s32 depth, struct Vec2 *position) {
     Vec2 point __attribute__((aligned(4)));
 
     G3_RestoreMtx(0);

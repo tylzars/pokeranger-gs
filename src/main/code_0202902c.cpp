@@ -138,7 +138,7 @@ void CEnvEffectBase::Release() {
 }
 
 // Sets the draw matrix at this depth and returns the depth units taken.
-s32 CEnvEffectBase::func_v2(s32 depth, struct Vec2 *camera) {
+s32 CEnvEffectBase::SetupDraw(s32 depth, struct Vec2 *camera) {
     struct EnvEffectPoint *cameraPos = (struct EnvEffectPoint *) camera;
     struct EnvEffectPoint position __attribute__((aligned(4)));
 
@@ -154,7 +154,7 @@ s32 CEnvEffectBase::func_v2(s32 depth, struct Vec2 *camera) {
     return mDepthCount;
 }
 
-void CEnvEffectBase::func_v3(IDrawableListener *listener) {
+void CEnvEffectBase::SubmitDraw(IDrawableListener *listener) {
     s32 size;
 
     if (mVisible == TRUE) {

@@ -122,8 +122,8 @@ public:
             mAfterimageCount = 0;
             MI_CpuFill8(&mAfterimages, 0, 0x180);
         }
-        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-        virtual void func_v3(IDrawableListener *a1);
+        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+        virtual void SubmitDraw(IDrawableListener *a1);
 
         /* 00c */ CSkyPlayer *mPlayer;
         void StartAfterimages(s32 a1, s32 a2, s32 a3);

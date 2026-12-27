@@ -234,7 +234,7 @@ void CEnvEffectGimickStorm::Update(u32 frameCount) {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectGimickStorm::func_v3(IDrawableListener *listener) {
+void CEnvEffectGimickStorm::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));
     struct GimickStormSprite *sprite;
     s32 i;
@@ -316,7 +316,7 @@ struct Unk02032cb8P : public Vec2 {
     ~Unk02032cb8P() {}
 };
 
-s32 CEnvEffectGimickStorm::func_v2(s32 depth, struct Vec2 *camera) {
+s32 CEnvEffectGimickStorm::SetupDraw(s32 depth, struct Vec2 *camera) {
     Unk02032cb8P position;
 
     G3_RestoreMtx(0);

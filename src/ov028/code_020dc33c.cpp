@@ -161,6 +161,6 @@ void CGameTitleScene::func_v14() {
     SetSyscallPage(0xe, gDemoSyscalls);
     gSoundManager.LoadGroup(0xfb);
     mUnk_14->Init();
-    mUnk_10->func_v0(mUnk_14);
+    mUnk_10->Enter(mUnk_14);
     mUnk_14->mNextState = DEMO_STATE_NONE;
 }

@@ -23,6 +23,6 @@ public:
     virtual u16 OnKeyReleased(CFieldContext *a1, u16 a2);
     virtual u16 OnKeyRepeated(CFieldContext *a1, u16 a2);
 
-    /* 2dcc */ CFieldTouchable mUnk_2dcc;
-    /* 2de0 */ CFieldButtonable mUnk_2de0;
+    /* 2dcc */ CFieldTouchable mTouchable;
+    /* 2de0 */ CFieldButtonable mButtonable;
 };

@@ -49,7 +49,7 @@
 u32 gUnusedDoubleScreenWords[8];
 
 CDoubleScreenColorFilter::CDoubleScreenColorFilter() : mFlags(0), mColor(0), mAlpha(0) {
-    mUnk_04 = 0x7fffffff;
+    mDrawSortKey = 0x7fffffff;
 }
 
 void CDoubleScreenColorFilter::StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey) {
@@ -57,7 +57,7 @@ void CDoubleScreenColorFilter::StartFade(s32 startAlpha, s32 goalAlpha, s32 fram
     mFadeFrameCount = frameCount;
     mStartAlpha = startAlpha << 0xc;
     mGoalAlpha = goalAlpha << 0xc;
-    mUnk_04 = sortKey;
+    mDrawSortKey = sortKey;
     mFlags = (mFlags | DOUBLE_SCREEN_FILTER_ON) & ~DOUBLE_SCREEN_FILTER_FADE_DONE;
 }
 
@@ -95,14 +95,14 @@ void CDoubleScreenColorFilter::AddToRenderer() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CDoubleScreenColorFilter::func_v2(s32 depth, Vec2 *unused) {
+s32 CDoubleScreenColorFilter::SetupDraw(s32 depth, Vec2 *unused) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CDoubleScreenColorFilter::func_v3(IDrawableListener *listener) {
+void CDoubleScreenColorFilter::SubmitDraw(IDrawableListener *listener) {
     if (mAlpha >> 0xc == 0) {
         return;
     }

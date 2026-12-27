@@ -57,7 +57,7 @@ void CDemoContext::Term() {
 
     state = (CDemoState *) GetState(mState);
     if (state) {
-        state->func_v5(this);
+        state->Leave(this);
     }
     gSoundManager.StopStream(0);
     manager = mObjectManage;

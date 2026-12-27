@@ -66,7 +66,7 @@ void CSkyEventFlightState::Enter(CStaffrollContext *context) {
         }
         gSkyCaptureGroupTable.Reset();
     }
-    mUnk_04 = 0x1ff0;
+    mDrawSortKey = 0x1ff0;
     sound->func_02021c8c();
     sound->LoadGroup(0x1a9);
     sound->func_02021e8c();
@@ -106,13 +106,13 @@ void CSkyEventFlightState::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CSkyEventFlightState::func_v2(s32 depth, struct Vec2 *unused) {
+s32 CSkyEventFlightState::SetupDraw(s32 depth, struct Vec2 *unused) {
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, TRUE, NULL);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
     return 0;
 }
 
-void CSkyEventFlightState::func_v3(IDrawableListener *listener) {}
+void CSkyEventFlightState::SubmitDraw(IDrawableListener *listener) {}
 
 CSkyEventFlightState::~CSkyEventFlightState() {}

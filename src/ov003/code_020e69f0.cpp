@@ -65,7 +65,7 @@
 #include "main/code_02009e6c.h"
 #include "main/code_02010668.h"
 
-struct Unkov003_020e6be4Z gChargePointGraphics;
+struct ChargePointGraphics gChargePointGraphics;
 CNCGRFile gChargePointNcgr;
 u8 gChargePointCommandList[128];
 CNCLRFile gChargePointNclr;
@@ -87,13 +87,13 @@ void LoadChargePointGraphics(void) {
     CBinaryFileLoadManage *fileManage = gBinaryFileLoadManage;
     fileManage->Load(&gChargePointNcgr, 0x1ab1, NULL, 0);
     fileManage->Load(&gChargePointNclr, 0x1ab2, NULL, 0);
-    gChargePointGraphics.mUnk_04 = (&gTexturePool)->CreateTexture(gChargePointNcgr.mCharData, 0, 1);
-    gChargePointGraphics.mUnk_08 = gPalettePool.CreatePalette(gChargePointNclr.mPaletteData, TRUE);
+    gChargePointGraphics.mTexture = (&gTexturePool)->CreateTexture(gChargePointNcgr.mCharData, 0, 1);
+    gChargePointGraphics.mTexturePalette = gPalettePool.CreatePalette(gChargePointNclr.mPaletteData, TRUE);
     InitCommandList(&writer, gChargePointCommandList, 0x80);
-    texture = gChargePointGraphics.mUnk_04;
+    texture = gChargePointGraphics.mTexture;
     LoadChargePointGraphics_inline(&writer, texture->mFormat, 1, texture->mWidthCode, texture->mHeightCode, 0, 0,
                                    texture->mUnk_08, (u16) texture->mVramKey * 0x8);
-    palette = gChargePointGraphics.mUnk_08;
+    palette = gChargePointGraphics.mTexturePalette;
     AddCommandListTexPalette(&writer, (u16) palette->mVramKey * 0x8, palette->mFormat);
     AddCommandListBegin(&writer, 1);
     AddCommandListColor(&writer, 0x7fff);
@@ -107,7 +107,7 @@ void LoadChargePointGraphics(void) {
     AddCommandListVertexXy(&writer, 8, -8);
     AddCommandListEnd(&writer);
     listLength = FinishCommandList(&writer);
-    gChargePointGraphics.mUnk_00 = listLength;
+    gChargePointGraphics.mCommandListSize = listLength;
     DC_StoreRange(gChargePointCommandList, listLength);
 }
 
@@ -115,17 +115,17 @@ void ReleaseChargePointGraphics(void) {
     CTexture *texture;
     struct TexturePalette *palette;
 
-    texture = gChargePointGraphics.mUnk_04;
+    texture = gChargePointGraphics.mTexture;
     if (texture != NULL) {
         gTexturePool.DeleteTexture(texture);
         gChargePointNcgr.Unload();
-        gChargePointGraphics.mUnk_04 = NULL;
+        gChargePointGraphics.mTexture = NULL;
     }
-    palette = gChargePointGraphics.mUnk_08;
+    palette = gChargePointGraphics.mTexturePalette;
     if (palette == NULL) {
         return;
     }
     gPalettePool.DeletePalette(palette);
     gChargePointNclr.Unload();
-    gChargePointGraphics.mUnk_08 = NULL;
+    gChargePointGraphics.mTexturePalette = NULL;
 }

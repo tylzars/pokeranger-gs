@@ -243,7 +243,7 @@ void CEnvEffectStorm::Update(u32 elapsed) {
     mIsDone = TRUE;
 }
 
-void CEnvEffectStorm::func_v3(IDrawableListener *listener) {
+void CEnvEffectStorm::SubmitDraw(IDrawableListener *listener) {
     if (!listener) {
         return;
     }
@@ -316,8 +316,8 @@ void CEnvEffectStorm::InitAnimParams(s32 rowIndex, struct ScaleAnimState *anim, 
 
 void CEnvEffectStorm::NopStormParticle(s32 unused, u8 *unused2) {}
 
-s32 CEnvEffectStorm::func_v2(s32 depth, struct Vec2 *camera) {
-    CEnvEffectBase::func_v2(depth, camera);
+s32 CEnvEffectStorm::SetupDraw(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 CEnvEffectStorm::~CEnvEffectStorm() {}

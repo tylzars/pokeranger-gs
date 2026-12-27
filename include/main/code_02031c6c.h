@@ -35,8 +35,8 @@ public:
     void InitParticles(s32 a1);
     CEnvEffectGimickStorm();
     virtual ~CEnvEffectGimickStorm();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual void SetEffectId(s32 a1);
     virtual void Reset();
     virtual void Setup(void *a1);

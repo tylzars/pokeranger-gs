@@ -64,41 +64,41 @@ void CNameEntryScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
-    BgControl b32;
-    struct BgControlParams b4;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    b32.SetBg(0);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(1);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 1;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(2);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 2;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(3);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 3;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
+    bgControl.SetBg(0);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(1);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(2);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 2;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(3);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(1, 0);
     SetBgPriority(2, 1);
     SetBgPriority(0, 2);
@@ -109,38 +109,38 @@ void CNameEntryScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    b32.SetBg(4);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(5);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 1;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(6);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 2;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(7);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 3;
-    b4.mCharBase = 1;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
+    bgControl.SetBg(4);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(5);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(6);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 2;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(7);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(4, 0);
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
@@ -151,7 +151,7 @@ void CNameEntryScene::InitGraphics() {
 }
 
 void CNameEntryScene::LoadResource() {
-    struct Unkov020_020d04e4 a = {
+    struct KeyAnimTable animTable = {
         6,  8,  6,  8,  6,  8,  6, 8, 6, 8, 6,  8,  6, 8,  6,  8,  6, 8, 6, 8, 6, 8,  6,  8,  6,  8,  6,  8,  6,  8,
         6,  8,  6,  8,  6,  8,  6, 8, 6, 8, 6,  8,  6, 10, 6,  10, 6, 8, 6, 8, 6, 8,  6,  8,  6,  10, 6,  10, 6,  8,
         6,  8,  6,  8,  6,  8,  6, 8, 6, 8, 6,  8,  6, 8,  6,  8,  6, 8, 6, 8, 6, 8,  6,  8,  6,  8,  6,  8,  6,  8,
@@ -161,58 +161,62 @@ void CNameEntryScene::LoadResource() {
         8,  8,  8,  8,  8,  8,  8, 8, 8, 8, 10, 10, 6, 6,  6,  6,  6, 6, 6, 6, 6, 10, 10, 10, 8,  8,  8,  8,  8,  8,
         10, 10, 10, 10, 10, 10, 6, 6, 6, 6, 6,  6,  6, 10, 10, 10, 6, 6, 8, 8, 8, 8,  8,  8,  8,  10, 10, 10, 8,  8};
 
-    class MessageFiles *b = &gMessageFiles;
-    b->FindOrLoad(0x10000ff);
-    mUnk_10 = 0;
-    mUnk_23a0 = 0;
-    mUnk_23a8 = 0;
-    mUnk_23ac = 0;
+    class MessageFiles *messages = &gMessageFiles;
+    messages->FindOrLoad(0x10000ff);
+    mState = NAME_ENTRY_STATE_INPUT;
+    mNameLength = 0;
+    mCursorIndex = 0;
+    mPageIndex = 0;
     for (s32 i = 0; i < 8; i++) {
-        mUnk_23b0[i].mX = -1;
-        mUnk_23b0[i].mY = -1;
+        mNameChars[i].mX = -1;
+        mNameChars[i].mY = -1;
     }
-    mUnk_23f0 = -1;
-    mUnk_23f4 = 0;
+    mPressedButtonId = -1;
+    mPressTimer = 0;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 0x3c; j++) {
-            mUnk_23f8[i].mUnk_00[j] = a.mUnk_00[i].mUnk_00[j];
+            mKeyAnimIds[i].mAnimIds[j] = animTable.mPages[i].mAnimIds[j];
         }
     }
-    mUnk_14.Init(1, 0);
-    mUnk_14.StartLoadMenu(0, 0x1379, 0x2c00, 0x1000, 0, 1, 0);
-    mUnk_14.StartLoadMenu(1, 0x135d, 0, 0, 0, 1, 0);
+    mMenuManager.Init(1, 0);
+    mMenuManager.StartLoadMenu(0, 0x1379, 0x2c00, 0x1000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(1, 0x135d, 0, 0, 0, 1, 0);
     for (s32 i = 0; i < 0x4e; i++) {
-        mUnk_14.SetButtonPriority(0, i, 3);
+        mMenuManager.SetButtonPriority(0, i, 3);
     }
     for (s32 i = 0xc; i < 0x48; i++) {
-        mUnk_14.SetButtonSize(0, i, 0x12, 0x12);
+        mMenuManager.SetButtonSize(0, i, 0x12, 0x12);
     }
     for (s32 i = 0x48; i < 0x4c; i++) {
-        mUnk_14.SetButtonSize(0, i, 0x15, 0x12);
+        mMenuManager.SetButtonSize(0, i, 0x15, 0x12);
     }
-    mUnk_14.SetButtonSize(0, 0x4c, 0x60, 0x15);
-    mUnk_239c = 5;
-    mUnk_14.SetButtonVisible(0, 6, 0);
-    mUnk_14.SetButtonVisible(0, 7, 0);
-    mUnk_14.SetButtonVisible(0, 0x55, 0);
-    mUnk_14.InitLabelTextBox(0, 0x4e, 0, 0x1000115, -1, -1);
-    mUnk_14.InitLabelTextBox(0, 0x4f, 1, 0x1000115, -1, -1);
-    mUnk_14.InitLabelTextBox(0, 0x50, 2, 0x1000115, -1, -1);
-    mUnk_14.InitLabelTextBox(0, 0x51, 3, 0x1000115, -1, -1);
-    mUnk_14.PrintLabelText(0, 0x50, b->GetMessage(0x10000ff, 1), mUnk_14.GetComponentX(0, 8) - 0xa, 7, 1, 0, 0);
-    mUnk_14.PrintLabelText(0, 0x50, b->GetMessage(0x10000ff, 2), mUnk_14.GetComponentX(0, 9) - 0xa, 7, 1, 0, 0);
-    mUnk_14.PrintLabelText(0, 0x50, b->GetMessage(0x10000ff, 3), mUnk_14.GetComponentX(0, 0xa) - 5, 7, 1, 0, 0);
-    mUnk_14.PrintLabelText(0, 0x50, b->GetMessage(0x10000ff, 4), mUnk_14.GetComponentX(0, 0xb) - 5, 7, 1, 0, 0);
-    mUnk_14.PrintLabelText(0, 0x51, b->GetMessage(0x10000ff, 5), 0x34, 7, 1, 1, 0);
-    mUnk_14.InitLabelTextBox(0, 0x52, 0, 0x1000115, -1, -1);
-    mUnk_14.InitLabelTextBox(0, 0x53, 1, 0x1000115, -1, -1);
-    mUnk_14.InitLabelTextBox(0, 0x54, 2, 0x1000115, -1, -1);
+    mMenuManager.SetButtonSize(0, 0x4c, 0x60, 0x15);
+    mMaxNameLength = 5;
+    mMenuManager.SetButtonVisible(0, 6, FALSE);
+    mMenuManager.SetButtonVisible(0, 7, FALSE);
+    mMenuManager.SetButtonVisible(0, 0x55, FALSE);
+    mMenuManager.InitLabelTextBox(0, 0x4e, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x4f, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x50, 2, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x51, 3, 0x1000115, -1, -1);
+    mMenuManager.PrintLabelText(0, 0x50, messages->GetMessage(0x10000ff, 1), mMenuManager.GetComponentX(0, 8) - 0xa, 7,
+                                1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x50, messages->GetMessage(0x10000ff, 2), mMenuManager.GetComponentX(0, 9) - 0xa, 7,
+                                1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x50, messages->GetMessage(0x10000ff, 3), mMenuManager.GetComponentX(0, 0xa) - 5, 7,
+                                1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x50, messages->GetMessage(0x10000ff, 4), mMenuManager.GetComponentX(0, 0xb) - 5, 7,
+                                1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x51, messages->GetMessage(0x10000ff, 5), 0x34, 7, 1, 1, FALSE);
+    mMenuManager.InitLabelTextBox(0, 0x52, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x53, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x54, 2, 0x1000115, -1, -1);
     if (gSaveData.GetSaveValue_inline2() == 1) {
-        mUnk_14.SetButtonAnimation(0, 0, 1);
+        mMenuManager.SetButtonAnimation(0, 0, 1);
     }
-    func_ov020_020d2100();
-    func_ov020_020d1d4c();
-    func_ov020_020d1dc4();
+    UpdateNameSlots();
+    RefreshPageButtons();
+    DrawPageKeys();
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 0x19, 0x1a, 5);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
@@ -221,736 +225,740 @@ void CNameEntryScene::LoadResource() {
 }
 
 void CNameEntryScene::ReleaseResource() {
-    mUnk_14.Release();
+    mMenuManager.Release();
     gMessageFiles.UnloadAll();
 }
 
 s32 CNameEntryScene::Update() {
-    SoundManager *v1 = &gSoundManager;
-    MessageFiles *v2 = &gMessageFiles;
-    CPadKey *v3 = gKeyInput.GetPadKey();
-    CTouchPanel *v4 = gTouchInput.GetTouchPanel();
+    SoundManager *sound = &gSoundManager;
+    MessageFiles *messages = &gMessageFiles;
+    CPadKey *padKey = gKeyInput.GetPadKey();
+    CTouchPanel *touch = gTouchInput.GetTouchPanel();
 
-    mUnk_14.Update(0x1000);
-    if (mUnk_10 == 0 && !gScreenFaders.IsFading(0)) {
-        if (mUnk_23f4 == 0 && mUnk_23f0 == -1) {
-            func_ov020_020d1214();
-            if (func_ov020_020d14cc()) {
+    mMenuManager.Update(0x1000);
+    if (mState == NAME_ENTRY_STATE_INPUT && !gScreenFaders.IsFading(0)) {
+        if (mPressTimer == 0 && mPressedButtonId == -1) {
+            UpdatePageSelect();
+            if (UpdateKeyInput()) {
                 return -2;
             }
-            if (func_ov020_020d17f4()) {
+            if (UpdateTouchInput()) {
                 return -2;
             }
         } else {
-            func_ov020_020d13ec();
+            UpdatePressedButton();
             return -2;
         }
-        if (mUnk_14.GetPressedButtonId(1) == 0x4c) {
-            func_ov020_020d2328();
+        if (mMenuManager.GetPressedButtonId(1) == 0x4c) {
+            TryOpenConfirm();
             return -2;
         }
-        if (v3->func_ov016_020d0b0c_inline(1)) {
-            if (mUnk_23a8 == 0x40) {
-                func_ov020_020d2328();
+        if (padKey->func_ov016_020d0b0c_inline(1)) {
+            if (mCursorIndex == 0x40) {
+                TryOpenConfirm();
                 return -2;
             }
-        } else if (v3->func_ov016_020d0b0c_inline(8)) {
-            func_ov020_020d2328();
+        } else if (padKey->func_ov016_020d0b0c_inline(8)) {
+            TryOpenConfirm();
             return -2;
-        } else if (v3->func_ov016_020d0b0c_inline(2)) {
-            mUnk_14.SetButtonAnimation(0, 0x4a, 14);
-            mUnk_23f0 = 0x4a;
-            mUnk_23f4 = 4;
-            if (mUnk_23a0 > 0) {
-                mUnk_23a0--;
-                func_ov020_020d2100();
-                v1->StartSeqArc(0xe7);
+        } else if (padKey->func_ov016_020d0b0c_inline(2)) {
+            mMenuManager.SetButtonAnimation(0, 0x4a, 14);
+            mPressedButtonId = 0x4a;
+            mPressTimer = 4;
+            if (mNameLength > 0) {
+                mNameLength--;
+                UpdateNameSlots();
+                sound->StartSeqArc(0xe7);
             }
-            func_ov020_020d1fe4(mUnk_23a0, -1, -1);
-            mUnk_23a4 = -1;
+            SetNameChar(mNameLength, -1, -1);
+            mLastCharIndex = -1;
         }
-    } else if (mUnk_10 == 1) {
-        switch (mUnk_27b8) {
-            case 0:
-                if (--mUnk_27c0 == 0) {
-                    mUnk_14.SetComponentPosition(0, 0x55, 0x85, 0x5b);
-                    mUnk_14.SetButtonVisible(0, 0x55, 1);
-                    mUnk_14.QueueScreenCopy(0, 1);
-                    mUnk_14.QueueScreenCopy(0, 3);
-                    mUnk_27b8 = 1;
+    } else if (mState == NAME_ENTRY_STATE_CONFIRM) {
+        switch (mConfirmStep) {
+            case NAME_ENTRY_STEP_SHOW:
+                if (--mConfirmTimer == 0) {
+                    mMenuManager.SetComponentPosition(0, 0x55, 0x85, 0x5b);
+                    mMenuManager.SetButtonVisible(0, 0x55, TRUE);
+                    mMenuManager.QueueScreenCopy(0, 1);
+                    mMenuManager.QueueScreenCopy(0, 3);
+                    mConfirmStep = NAME_ENTRY_STEP_CHOOSE;
                 }
                 break;
-            case 1: {
-                s32 v5 = -1;
-                s32 v6 = -1;
-                if (v4->mPressed) {
-                    TouchRect v7[2] = {{0x28, 0x5d, 0x50, 0x13}, {0x88, 0x5d, 0x50, 0x13}};
-                    s32 v8;
-                    s32 v9 = v4->mX;
-                    s32 v10 = v4->mY;
-                    for (v8 = 0; v8 < 2; v8++) {
-                        if (v7[v8].func_ov016_020d0b0c_inline4(v9, v10)) {
-                            v5 = v8;
-                            v6 = v8;
-                            mUnk_27bc = v8;
+            case NAME_ENTRY_STEP_CHOOSE: {
+                s32 chosen = -1;
+                s32 moved = -1;
+                if (touch->mPressed) {
+                    TouchRect choiceRects[2] = {{0x28, 0x5d, 0x50, 0x13}, {0x88, 0x5d, 0x50, 0x13}};
+                    s32 choice;
+                    s32 touchX = touch->mX;
+                    s32 touchY = touch->mY;
+                    for (choice = 0; choice < 2; choice++) {
+                        if (choiceRects[choice].func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                            chosen = choice;
+                            moved = choice;
+                            mChoiceIndex = choice;
                             break;
                         }
                     }
-                } else if (v3->func_ov016_020d0b0c_inline(1)) {
-                    v5 = mUnk_27bc;
-                } else if (v3->func_ov016_020d0b0c_inline(2)) {
-                    v5 = 1;
-                    v6 = 1;
-                    mUnk_27bc = 1;
-                } else if (v3->func_ov016_020d0b0c_inline(0x20) && mUnk_27bc == 1) {
-                    v6 = 0;
-                    mUnk_27bc = 0;
-                    v1->StartSeqArc(0xf2);
-                } else if (v3->func_ov016_020d0b0c_inline(0x10) && mUnk_27bc == 0) {
-                    v6 = 1;
-                    mUnk_27bc = 1;
-                    v1->StartSeqArc(0xf2);
+                } else if (padKey->func_ov016_020d0b0c_inline(1)) {
+                    chosen = mChoiceIndex;
+                } else if (padKey->func_ov016_020d0b0c_inline(2)) {
+                    chosen = NAME_ENTRY_CHOICE_BACK;
+                    moved = NAME_ENTRY_CHOICE_BACK;
+                    mChoiceIndex = NAME_ENTRY_CHOICE_BACK;
+                } else if (padKey->func_ov016_020d0b0c_inline(0x20) && mChoiceIndex == NAME_ENTRY_CHOICE_BACK) {
+                    moved = NAME_ENTRY_CHOICE_ACCEPT;
+                    mChoiceIndex = NAME_ENTRY_CHOICE_ACCEPT;
+                    sound->StartSeqArc(0xf2);
+                } else if (padKey->func_ov016_020d0b0c_inline(0x10) && mChoiceIndex == NAME_ENTRY_CHOICE_ACCEPT) {
+                    moved = NAME_ENTRY_CHOICE_BACK;
+                    mChoiceIndex = NAME_ENTRY_CHOICE_BACK;
+                    sound->StartSeqArc(0xf2);
                 }
-                if (v6 != -1) {
-                    if (mUnk_27bc == 0) {
-                        mUnk_14.SetComponentPosition(0, 0x55, 0x25, 0x5b);
+                if (moved != -1) {
+                    if (mChoiceIndex == NAME_ENTRY_CHOICE_ACCEPT) {
+                        mMenuManager.SetComponentPosition(0, 0x55, 0x25, 0x5b);
                     } else {
-                        mUnk_14.SetComponentPosition(0, 0x55, 0x85, 0x5b);
+                        mMenuManager.SetComponentPosition(0, 0x55, 0x85, 0x5b);
                     }
                 }
-                if (v5 != -1) {
-                    if (mUnk_27bc == 0) {
-                        v1->StartSeqArc(0xef);
-                        mUnk_14.QueueScreenCopy(0, 2);
-                        mUnk_14.SetComponentPosition(0, 0x53, mUnk_14.GetComponentX(0, 0x53),
-                                                     mUnk_14.GetComponentY(0, 0x53) + 1);
-                        mUnk_14.SetComponentPosition(0, 0x55, mUnk_14.GetComponentX(0, 0x55),
-                                                     mUnk_14.GetComponentY(0, 0x55) + 1);
-                        mUnk_10 = 5;
-                        v1->StopSeq(30);
+                if (chosen != -1) {
+                    if (mChoiceIndex == NAME_ENTRY_CHOICE_ACCEPT) {
+                        sound->StartSeqArc(0xef);
+                        mMenuManager.QueueScreenCopy(0, 2);
+                        mMenuManager.SetComponentPosition(0, 0x53, mMenuManager.GetComponentX(0, 0x53),
+                                                          mMenuManager.GetComponentY(0, 0x53) + 1);
+                        mMenuManager.SetComponentPosition(0, 0x55, mMenuManager.GetComponentX(0, 0x55),
+                                                          mMenuManager.GetComponentY(0, 0x55) + 1);
+                        mState = NAME_ENTRY_STATE_FADE_OUT;
+                        sound->StopSeq(30);
                         gScreenFaders.StartFadeOut(0, 30, 1);
                         gScreenFaders.StartFadeOut(1, 30, 1);
                     } else {
-                        v1->StartSeqArc(0xe4);
-                        mUnk_14.QueueScreenCopy(0, 4);
-                        mUnk_14.SetComponentPosition(0, 0x54, mUnk_14.GetComponentX(0, 0x54),
-                                                     mUnk_14.GetComponentY(0, 0x54) + 1);
-                        mUnk_14.SetComponentPosition(0, 0x55, mUnk_14.GetComponentX(0, 0x55),
-                                                     mUnk_14.GetComponentY(0, 0x55) + 1);
-                        mUnk_27b8 = 2;
-                        mUnk_27c0 = 10;
+                        sound->StartSeqArc(0xe4);
+                        mMenuManager.QueueScreenCopy(0, 4);
+                        mMenuManager.SetComponentPosition(0, 0x54, mMenuManager.GetComponentX(0, 0x54),
+                                                          mMenuManager.GetComponentY(0, 0x54) + 1);
+                        mMenuManager.SetComponentPosition(0, 0x55, mMenuManager.GetComponentX(0, 0x55),
+                                                          mMenuManager.GetComponentY(0, 0x55) + 1);
+                        mConfirmStep = NAME_ENTRY_STEP_CLOSE;
+                        mConfirmTimer = 10;
                     }
                 }
                 break;
             }
-            case 2:
-                if (--mUnk_27c0 == 0) {
-                    mUnk_14.ClearLabel(0, 0x52, 0);
-                    mUnk_14.ClearLabel(0, 0x53, 0);
-                    mUnk_14.ClearLabel(0, 0x54, 0);
-                    mUnk_14.ResetComponentPosition(0, 0x53);
-                    mUnk_14.ResetComponentPosition(0, 0x54);
-                    mUnk_14.SetButtonVisible(0, 0x55, 0);
+            case NAME_ENTRY_STEP_CLOSE:
+                if (--mConfirmTimer == 0) {
+                    mMenuManager.ClearLabel(0, 0x52, 0);
+                    mMenuManager.ClearLabel(0, 0x53, 0);
+                    mMenuManager.ClearLabel(0, 0x54, 0);
+                    mMenuManager.ResetComponentPosition(0, 0x53);
+                    mMenuManager.ResetComponentPosition(0, 0x54);
+                    mMenuManager.SetButtonVisible(0, 0x55, FALSE);
                     GX_SetVisiblePlane(0x19);
-                    mUnk_14.SetComponentPosition(0, 0x4d, mUnk_14.GetComponentX(0, 0x4d),
-                                                 mUnk_14.GetComponentY(0, 0x4d) - 1);
-                    mUnk_14.SetButtonAnimation(0, 0x4c, 20);
-                    mUnk_14.ClearLabel(0, 0x51, 0);
-                    mUnk_14.PrintLabelText(0, 0x51, v2->GetMessage(0x10000ff, 5), 52, 7, 1, 1, 0);
-                    mUnk_10 = 0;
+                    mMenuManager.SetComponentPosition(0, 0x4d, mMenuManager.GetComponentX(0, 0x4d),
+                                                      mMenuManager.GetComponentY(0, 0x4d) - 1);
+                    mMenuManager.SetButtonAnimation(0, 0x4c, 20);
+                    mMenuManager.ClearLabel(0, 0x51, 0);
+                    mMenuManager.PrintLabelText(0, 0x51, messages->GetMessage(0x10000ff, 5), 52, 7, 1, 1, FALSE);
+                    mState = NAME_ENTRY_STATE_INPUT;
                 }
                 break;
         }
-    } else if (mUnk_10 == 5 && !gScreenFaders.IsFading(0)) {
+    } else if (mState == NAME_ENTRY_STATE_FADE_OUT && !gScreenFaders.IsFading(0)) {
         return SCENE_ID_FIELD;
     }
     return -2;
 }
 
 void CNameEntryScene::Draw() {
-    mUnk_14.Draw();
+    mMenuManager.Draw();
 }
 
 void CNameEntryScene::func_v5() {}
 
 void CNameEntryScene::UpdateAfterVBlank(s32 a1) {
-    mUnk_14.ArrangeText();
+    mMenuManager.ArrangeText();
 }
 
-void CNameEntryScene::func_ov020_020d1214() {
-    class SoundManager *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v9;
+void CNameEntryScene::UpdatePageSelect() {
+    class SoundManager *sound;
+    s32 pressTimer;
+    s32 pressedId;
+    s32 keys;
+    s32 pageOnL;
+    s32 pageOnR;
+    s32 tab;
 
-    v1 = &gSoundManager;
-    v2 = mUnk_23f4;
-    if (v2 != 0 || (v3 = mUnk_23f0) != -1) {
+    sound = &gSoundManager;
+    pressTimer = mPressTimer;
+    if (pressTimer != 0 || (pressedId = mPressedButtonId) != -1) {
         return;
     }
-    v4 = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (v4 & 0x200) != 0) {
-        v5 = mUnk_23ac;
-        if (v5 == 0) {
-            mUnk_23ac = 3;
+    keys = gKeyInput.GetPadKey()->mPressed;
+    if ((u16) (keys & 0x200) != 0) {
+        pageOnL = mPageIndex;
+        if (pageOnL == 0) {
+            mPageIndex = 3;
         } else {
-            mUnk_23ac = v5 - 1;
+            mPageIndex = pageOnL - 1;
         }
-        func_ov020_020d1d4c();
-        func_ov020_020d1dc4();
-        v1->StartSeqArc(0xf1);
+        RefreshPageButtons();
+        DrawPageKeys();
+        sound->StartSeqArc(0xf1);
         return;
     }
-    if ((u16) (v4 & 0x100) != 0) {
-        v7 = mUnk_23ac;
-        if (v7 == 3) {
-            mUnk_23ac = 0;
+    if ((u16) (keys & 0x100) != 0) {
+        pageOnR = mPageIndex;
+        if (pageOnR == 3) {
+            mPageIndex = 0;
         } else {
-            mUnk_23ac = v7 + 1;
+            mPageIndex = pageOnR + 1;
         }
-        func_ov020_020d1d4c();
-        func_ov020_020d1dc4();
-        v1->StartSeqArc(0xf1);
+        RefreshPageButtons();
+        DrawPageKeys();
+        sound->StartSeqArc(0xf1);
         return;
     }
-    v9 = mUnk_14.GetPressedButtonId(1) - 8;
-    switch (v9) {
+    tab = mMenuManager.GetPressedButtonId(1) - 8;
+    switch (tab) {
         case 0:
-            if (mUnk_23ac == 0) {
+            if (mPageIndex == 0) {
                 return;
             }
-            mUnk_23ac = 0;
-            func_ov020_020d1d4c();
-            func_ov020_020d1dc4();
-            v1->StartSeqArc(0xf1);
+            mPageIndex = 0;
+            RefreshPageButtons();
+            DrawPageKeys();
+            sound->StartSeqArc(0xf1);
             break;
         case 1:
-            if (mUnk_23ac == 1) {
+            if (mPageIndex == 1) {
                 return;
             }
-            mUnk_23ac = 1;
-            func_ov020_020d1d4c();
-            func_ov020_020d1dc4();
-            v1->StartSeqArc(0xf1);
+            mPageIndex = 1;
+            RefreshPageButtons();
+            DrawPageKeys();
+            sound->StartSeqArc(0xf1);
             break;
         case 2:
-            if (mUnk_23ac == 2) {
+            if (mPageIndex == 2) {
                 return;
             }
-            mUnk_23ac = 2;
-            func_ov020_020d1d4c();
-            func_ov020_020d1dc4();
-            v1->StartSeqArc(0xf1);
+            mPageIndex = 2;
+            RefreshPageButtons();
+            DrawPageKeys();
+            sound->StartSeqArc(0xf1);
             break;
         case 3:
-            if (mUnk_23ac == 3) {
+            if (mPageIndex == 3) {
                 return;
             }
-            mUnk_23ac = 3;
-            func_ov020_020d1d4c();
-            func_ov020_020d1dc4();
-            v1->StartSeqArc(0xf1);
+            mPageIndex = 3;
+            RefreshPageButtons();
+            DrawPageKeys();
+            sound->StartSeqArc(0xf1);
             break;
     }
 }
 
-void CNameEntryScene::func_ov020_020d13ec() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CNameEntryScene::UpdatePressedButton() {
+    s32 pressTimer;
+    s32 pressedId;
+    s32 framesLeft;
+    s32 buttonId;
 
-    v1 = mUnk_23f4;
-    if (v1 == 0 || (v2 = mUnk_23f0) == -1) {
+    pressTimer = mPressTimer;
+    if (pressTimer == 0 || (pressedId = mPressedButtonId) == -1) {
         return;
     }
-    v3 = v1 - 1;
-    mUnk_23f4 = v3;
-    if (v3 != 0) {
+    framesLeft = pressTimer - 1;
+    mPressTimer = framesLeft;
+    if (framesLeft != 0) {
         return;
     }
-    v4 = mUnk_23f0;
-    if (v4 < 0x48) {
-        mUnk_14.SetButtonAnimation(0, v4, mUnk_23f8[mUnk_23ac].mUnk_00[v4 - 0xc]);
-    } else if (v4 == 0x48) {
-        mUnk_14.SetButtonAnimation(0, v4, 0xb);
-    } else if (v4 == 0x49) {
-        mUnk_14.SetButtonAnimation(0, v4, 0xb);
-    } else if (v4 == 0x4a) {
-        mUnk_14.SetButtonAnimation(0, v4, 0xd);
-    } else if (v4 == 0x4b) {
-        mUnk_14.SetButtonAnimation(0, v4, 0xf);
+    buttonId = mPressedButtonId;
+    if (buttonId < 0x48) {
+        mMenuManager.SetButtonAnimation(0, buttonId, mKeyAnimIds[mPageIndex].mAnimIds[buttonId - 0xc]);
+    } else if (buttonId == 0x48) {
+        mMenuManager.SetButtonAnimation(0, buttonId, 0xb);
+    } else if (buttonId == 0x49) {
+        mMenuManager.SetButtonAnimation(0, buttonId, 0xb);
+    } else if (buttonId == 0x4a) {
+        mMenuManager.SetButtonAnimation(0, buttonId, 0xd);
+    } else if (buttonId == 0x4b) {
+        mMenuManager.SetButtonAnimation(0, buttonId, 0xf);
     }
-    mUnk_23f0 = -1;
+    mPressedButtonId = -1;
 }
 
-s32 CNameEntryScene::func_ov020_020d14cc() {
-    SoundManager *t = &gSoundManager;
-    s32 a = mUnk_23a8;
-    CPadKey *p = gKeyInput.GetPadKey();
+BOOL CNameEntryScene::UpdateKeyInput() {
+    SoundManager *sound = &gSoundManager;
+    s32 prevCursorIndex = mCursorIndex;
+    CPadKey *padKey = gKeyInput.GetPadKey();
 
-    if (p->func_ov016_020d0b0c_inline(1) && mUnk_23f0 == -1) {
-        func_ov020_020d1918(mUnk_23a8 + 12);
+    if (padKey->func_ov016_020d0b0c_inline(1) && mPressedButtonId == -1) {
+        PressButton(mCursorIndex + 12);
     }
-    if (p->func_ov016_020d0b0c_inline(0x40) || p->func_ov016_020d0b0c_inline2(0x40)) {
-        if (mUnk_23a8 < 60) {
-            if (mUnk_23a8 > 11) {
-                mUnk_23a8 -= 12;
+    if (padKey->func_ov016_020d0b0c_inline(0x40) || padKey->func_ov016_020d0b0c_inline2(0x40)) {
+        if (mCursorIndex < 60) {
+            if (mCursorIndex > 11) {
+                mCursorIndex -= 12;
             }
         } else {
-            switch (mUnk_23a8 + 12) {
+            switch (mCursorIndex + 12) {
                 case 72:
-                    mUnk_23a8 = 62;
+                    mCursorIndex = 62;
                     break;
                 case 73:
-                    mUnk_23a8 = 60;
+                    mCursorIndex = 60;
                     break;
                 case 75:
-                    mUnk_23a8 = 61;
+                    mCursorIndex = 61;
                     break;
                 case 76:
-                    mUnk_23a8 = 54;
+                    mCursorIndex = 54;
                     break;
             }
         }
-    } else if (p->func_ov016_020d0b0c_inline(0x80) || p->func_ov016_020d0b0c_inline2(0x80)) {
-        if (mUnk_23a8 < 48) {
-            mUnk_23a8 += 12;
-        } else if (mUnk_23a8 < 60) {
-            mUnk_23a8 = 64;
+    } else if (padKey->func_ov016_020d0b0c_inline(0x80) || padKey->func_ov016_020d0b0c_inline2(0x80)) {
+        if (mCursorIndex < 48) {
+            mCursorIndex += 12;
+        } else if (mCursorIndex < 60) {
+            mCursorIndex = 64;
         } else {
-            switch (mUnk_23a8 + 12) {
+            switch (mCursorIndex + 12) {
                 case 74:
-                    mUnk_23a8 = 60;
+                    mCursorIndex = 60;
                     break;
                 case 72:
-                    mUnk_23a8 = 61;
+                    mCursorIndex = 61;
                     break;
                 case 73:
-                    mUnk_23a8 = 63;
+                    mCursorIndex = 63;
                     break;
                 case 75:
-                    mUnk_23a8 = 64;
+                    mCursorIndex = 64;
                     break;
             }
         }
-    } else if (p->func_ov016_020d0b0c_inline(0x10) || p->func_ov016_020d0b0c_inline2(0x10)) {
-        if (mUnk_23a8 < 60) {
-            if (mUnk_23a8 % 12 < 11) {
-                mUnk_23a8++;
+    } else if (padKey->func_ov016_020d0b0c_inline(0x10) || padKey->func_ov016_020d0b0c_inline2(0x10)) {
+        if (mCursorIndex < 60) {
+            if (mCursorIndex % 12 < 11) {
+                mCursorIndex++;
             } else {
-                switch (mUnk_23a8 + 12) {
+                switch (mCursorIndex + 12) {
                     case 23:
-                        mUnk_23a8 = 62;
+                        mCursorIndex = 62;
                         break;
                     case 47:
-                        mUnk_23a8 = 60;
+                        mCursorIndex = 60;
                         break;
                     case 59:
-                        mUnk_23a8 = 61;
+                        mCursorIndex = 61;
                         break;
                     case 71:
-                        mUnk_23a8 = 63;
+                        mCursorIndex = 63;
                         break;
                 }
             }
         }
-    } else if (p->func_ov016_020d0b0c_inline(0x20) || p->func_ov016_020d0b0c_inline2(0x20)) {
-        if (mUnk_23a8 < 60) {
-            if (mUnk_23a8 % 12 > 0) {
-                mUnk_23a8--;
+    } else if (padKey->func_ov016_020d0b0c_inline(0x20) || padKey->func_ov016_020d0b0c_inline2(0x20)) {
+        if (mCursorIndex < 60) {
+            if (mCursorIndex % 12 > 0) {
+                mCursorIndex--;
             }
         } else {
-            switch (mUnk_23a8 + 12) {
+            switch (mCursorIndex + 12) {
                 case 74:
-                    mUnk_23a8 = 11;
+                    mCursorIndex = 11;
                     break;
                 case 72:
-                    mUnk_23a8 = 35;
+                    mCursorIndex = 35;
                     break;
                 case 73:
-                    mUnk_23a8 = 47;
+                    mCursorIndex = 47;
                     break;
                 case 75:
-                    mUnk_23a8 = 59;
+                    mCursorIndex = 59;
                     break;
             }
         }
     }
-    if (a == mUnk_23a8) {
-        return 0;
+    if (prevCursorIndex == mCursorIndex) {
+        return FALSE;
     }
-    func_ov020_020d1878();
-    t->StartSeqArc(0xf2);
-    return 1;
+    UpdateCursor();
+    sound->StartSeqArc(0xf2);
+    return TRUE;
 }
 
-s32 CNameEntryScene::func_ov020_020d17f4() {
-    s32 v1;
-    s32 v2;
+BOOL CNameEntryScene::UpdateTouchInput() {
+    s32 prevCursorIndex;
+    s32 buttonId;
 
     gTouchInput.GetTouchPanel();
-    v1 = mUnk_23a8;
-    v2 = mUnk_14.GetPressedButtonId(1);
-    if (v2 >= 0xc && v2 < 0x4c) {
-        if (mUnk_23f0 == -1) {
-            mUnk_23a8 = v2 - 0xc;
-            func_ov020_020d1918(v2);
+    prevCursorIndex = mCursorIndex;
+    buttonId = mMenuManager.GetPressedButtonId(1);
+    if (buttonId >= 0xc && buttonId < 0x4c) {
+        if (mPressedButtonId == -1) {
+            mCursorIndex = buttonId - 0xc;
+            PressButton(buttonId);
         }
     }
-    if (v1 == mUnk_23a8) {
-        return 0;
+    if (prevCursorIndex == mCursorIndex) {
+        return FALSE;
     }
-    func_ov020_020d1878();
-    return 1;
+    UpdateCursor();
+    return TRUE;
 }
 
-void CNameEntryScene::func_ov020_020d1878() {
-    s32 v1;
-    s32 v2;
-    MenuManager *v3;
+void CNameEntryScene::UpdateCursor() {
+    s32 x;
+    s32 cursorIndex;
+    MenuManager *menuManager;
 
-    v1 = mUnk_14.GetComponentX(0, mUnk_23a8 + 0xc);
-    mUnk_14.SetComponentPosition(0, 0x4d, v1, mUnk_14.GetComponentY(0, mUnk_23a8 + 0xc));
-    v2 = mUnk_23a8;
-    if (v2 < 0x3c) {
-        mUnk_14.SetButtonAnimation(0, 0x4d, 0x11);
+    x = mMenuManager.GetComponentX(0, mCursorIndex + 0xc);
+    mMenuManager.SetComponentPosition(0, 0x4d, x, mMenuManager.GetComponentY(0, mCursorIndex + 0xc));
+    cursorIndex = mCursorIndex;
+    if (cursorIndex < 0x3c) {
+        mMenuManager.SetButtonAnimation(0, 0x4d, 0x11);
         return;
     }
-    v3 = &mUnk_14;
-    if (v2 < 0x40) {
-        v3->SetButtonAnimation(0, 0x4d, 0x12);
+    menuManager = &mMenuManager;
+    if (cursorIndex < 0x40) {
+        menuManager->SetButtonAnimation(0, 0x4d, 0x12);
         return;
     }
-    v3->SetButtonAnimation(0, 0x4d, 0x13);
+    menuManager->SetButtonAnimation(0, 0x4d, 0x13);
 }
 
-void CNameEntryScene::func_ov020_020d1918(s32 a1) {
-    SoundManager *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+void CNameEntryScene::PressButton(s32 buttonId) {
+    SoundManager *sound;
+    s32 animId;
+    s32 length;
+    s32 charNumber;
+    s32 writtenLength;
+    s32 converted;
+    s32 lastIndex;
+    s32 secondConverted;
+    s32 secondLastIndex;
+    s32 erasedLength;
+    s32 spaceLength;
+    s32 nextLength;
 
-    v1 = &gSoundManager;
-    if (a1 < 0x48) {
-        v2 = mUnk_23f8[mUnk_23ac].mUnk_00[a1 - 0xc];
-        if (v2 == 0xa) {
+    sound = &gSoundManager;
+    if (buttonId < 0x48) {
+        animId = mKeyAnimIds[mPageIndex].mAnimIds[buttonId - 0xc];
+        if (animId == 0xa) {
             return;
         }
-        mUnk_14.SetButtonAnimation(0, a1, v2 + 1);
-        mUnk_23f0 = a1;
-        mUnk_23f4 = 4;
-        v3 = mUnk_23a0;
-        v4 = a1 - 0xb;
-        if (v3 >= mUnk_239c) {
-            mUnk_23a0 = v3 - 1;
+        mMenuManager.SetButtonAnimation(0, buttonId, animId + 1);
+        mPressedButtonId = buttonId;
+        mPressTimer = 4;
+        length = mNameLength;
+        charNumber = buttonId - 0xb;
+        if (length >= mMaxNameLength) {
+            mNameLength = length - 1;
         }
-        func_ov020_020d1fe4(mUnk_23a0, mUnk_23ac, v4);
-        mUnk_23a4 = mUnk_23a0;
-        v5 = mUnk_23a0;
-        if (v5 >= mUnk_239c) {
+        SetNameChar(mNameLength, mPageIndex, charNumber);
+        mLastCharIndex = mNameLength;
+        writtenLength = mNameLength;
+        if (writtenLength >= mMaxNameLength) {
             return;
         }
-        mUnk_23a0 = v5 + 1;
-        func_ov020_020d2100();
-        v1->StartSeqArc(0xe6);
+        mNameLength = writtenLength + 1;
+        UpdateNameSlots();
+        sound->StartSeqArc(0xe6);
         return;
     }
-    if (a1 == 0x48 && mUnk_14.GetButtonAnimation(0, 0x48) != 0x16) {
-        mUnk_14.SetButtonAnimation(0, a1, 0xc);
-        mUnk_23f0 = a1;
-        mUnk_23f4 = 4;
-        v6 = func_ov020_020d1c00(0);
-        if (v6 == 0) {
+    if (buttonId == 0x48 && mMenuManager.GetButtonAnimation(0, 0x48) != 0x16) {
+        mMenuManager.SetButtonAnimation(0, buttonId, 0xc);
+        mPressedButtonId = buttonId;
+        mPressTimer = 4;
+        converted = GetConvertedChar(0);
+        if (converted == 0) {
             return;
         }
-        v7 = mUnk_23a4;
-        func_ov020_020d1fe4(v7, mUnk_23b0[v7].mX, v6);
-        v1->StartSeqArc(0xe6);
+        lastIndex = mLastCharIndex;
+        SetNameChar(lastIndex, mNameChars[lastIndex].mX, converted);
+        sound->StartSeqArc(0xe6);
         return;
     }
-    if (a1 == 0x49 && mUnk_14.GetButtonAnimation(0, 0x49) != 0x16) {
-        mUnk_14.SetButtonAnimation(0, a1, 0xc);
-        mUnk_23f0 = a1;
-        mUnk_23f4 = 4;
-        v8 = func_ov020_020d1c00(1);
-        if (v8 == 0) {
+    if (buttonId == 0x49 && mMenuManager.GetButtonAnimation(0, 0x49) != 0x16) {
+        mMenuManager.SetButtonAnimation(0, buttonId, 0xc);
+        mPressedButtonId = buttonId;
+        mPressTimer = 4;
+        secondConverted = GetConvertedChar(1);
+        if (secondConverted == 0) {
             return;
         }
-        v9 = mUnk_23a4;
-        func_ov020_020d1fe4(v9, mUnk_23b0[v9].mX, v8);
-        v1->StartSeqArc(0xe6);
+        secondLastIndex = mLastCharIndex;
+        SetNameChar(secondLastIndex, mNameChars[secondLastIndex].mX, secondConverted);
+        sound->StartSeqArc(0xe6);
         return;
     }
-    if (a1 == 0x4a) {
-        mUnk_14.SetButtonAnimation(0, a1, 0xe);
-        mUnk_23f0 = a1;
-        mUnk_23f4 = 4;
-        v10 = mUnk_23a0;
-        if (v10 > 0) {
-            mUnk_23a0 = v10 - 1;
-            func_ov020_020d2100();
-            v1->StartSeqArc(0xe7);
+    if (buttonId == 0x4a) {
+        mMenuManager.SetButtonAnimation(0, buttonId, 0xe);
+        mPressedButtonId = buttonId;
+        mPressTimer = 4;
+        erasedLength = mNameLength;
+        if (erasedLength > 0) {
+            mNameLength = erasedLength - 1;
+            UpdateNameSlots();
+            sound->StartSeqArc(0xe7);
         }
-        func_ov020_020d1fe4(mUnk_23a0, -1, -1);
-        mUnk_23a4 = -1;
+        SetNameChar(mNameLength, -1, -1);
+        mLastCharIndex = -1;
         return;
     }
-    if (a1 != 0x4b) {
+    if (buttonId != 0x4b) {
         return;
     }
-    mUnk_14.SetButtonAnimation(0, a1, 0x10);
-    mUnk_23f0 = a1;
-    mUnk_23f4 = 4;
-    v11 = mUnk_23a0;
-    if (v11 >= mUnk_239c) {
-        mUnk_23a0 = v11 - 1;
+    mMenuManager.SetButtonAnimation(0, buttonId, 0x10);
+    mPressedButtonId = buttonId;
+    mPressTimer = 4;
+    spaceLength = mNameLength;
+    if (spaceLength >= mMaxNameLength) {
+        mNameLength = spaceLength - 1;
     }
-    func_ov020_020d1fe4(mUnk_23a0, mUnk_23ac, 0);
-    mUnk_23a4 = mUnk_23a0;
-    v12 = mUnk_23a0;
-    if (v12 >= mUnk_239c) {
+    SetNameChar(mNameLength, mPageIndex, 0);
+    mLastCharIndex = mNameLength;
+    nextLength = mNameLength;
+    if (nextLength >= mMaxNameLength) {
         return;
     }
-    mUnk_23a0 = v12 + 1;
-    func_ov020_020d2100();
-    v1->StartSeqArc(0xe6);
+    mNameLength = nextLength + 1;
+    UpdateNameSlots();
+    sound->StartSeqArc(0xe6);
 }
 
-struct Unkov020_020d1c00A {
-    s32 mUnk_00[61];
+struct ConvertedCharTable {
+    s32 mCharNumbers[61];
 };
 
-struct Unkov020_020d1c00B {
-    s32 mUnk_00[26];
+struct BaseCharTable {
+    s32 mCharNumbers[26];
 };
 
-s32 CNameEntryScene::func_ov020_020d1c00(s32 a1) {
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unkov020_020d1c00A sp68 = {0,  0, 61, 66, 71, 0,  76, 0,  0,  0,  0,  0, 0,  0, 62, 67, 72, 0,  77, 0,  0,
-                                      0,  0, 0,  0,  0,  63, 68, 73, 0,  78, 0,  0, 0,  0, 0,  0,  0,  64, 69, 74, 0,
-                                      79, 0, 0,  0,  0,  0,  0,  0,  65, 70, 75, 0, 80, 0, 0,  0,  0,  0,  0};
-    struct Unkov020_020d1c00B sp0 = {0,  2,  14, 26, 38, 50, 3,  15, 27, 39, 51, 4,  16,
-                                     28, 40, 52, 6,  18, 30, 42, 54, 6,  18, 30, 42, 54};
+s32 CNameEntryScene::GetConvertedChar(s32 convertKey) {
+    s32 lastIndex;
+    s32 charNumber;
+    s32 converted;
+    struct ConvertedCharTable convertedTable = {
+        0, 0, 61, 66, 71, 0, 76, 0,  0,  0,  0, 0,  0, 0, 62, 67, 72, 0, 77, 0,  0,  0,  0, 0,  0, 0, 63, 68, 73, 0, 78,
+        0, 0, 0,  0,  0,  0, 0,  64, 69, 74, 0, 79, 0, 0, 0,  0,  0,  0, 0,  65, 70, 75, 0, 80, 0, 0, 0,  0,  0,  0};
+    struct BaseCharTable baseTable = {0,  2,  14, 26, 38, 50, 3,  15, 27, 39, 51, 4,  16,
+                                      28, 40, 52, 6,  18, 30, 42, 54, 6,  18, 30, 42, 54};
 
-    v5 = mUnk_23a4;
-    if (v5 == -1) {
+    lastIndex = mLastCharIndex;
+    if (lastIndex == -1) {
         return 0;
     }
-    if (mUnk_23b0[v5].mX > 1) {
+    if (mNameChars[lastIndex].mX > 1) {
         return 0;
     }
-    v6 = mUnk_23b0[v5].mY;
-    if (v6 > 0x3c) {
-        if (a1 == 0 && v6 > 0x50) {
-            return v6 - 5;
+    charNumber = mNameChars[lastIndex].mY;
+    if (charNumber > 0x3c) {
+        if (convertKey == 0 && charNumber > 0x50) {
+            return charNumber - 5;
         }
-        if (a1 == 1 && v6 > 0x4b && v6 < 0x51) {
-            return v6 + 5;
+        if (convertKey == 1 && charNumber > 0x4b && charNumber < 0x51) {
+            return charNumber + 5;
         }
-        if (a1 == 1 && v6 > 0x50) {
-            return sp0.mUnk_00[v6 - 0x3c];
+        if (convertKey == 1 && charNumber > 0x50) {
+            return baseTable.mCharNumbers[charNumber - 0x3c];
         }
-        if (a1 == 0) {
-            return sp0.mUnk_00[v6 - 0x3c];
+        if (convertKey == 0) {
+            return baseTable.mCharNumbers[charNumber - 0x3c];
         }
     } else {
-        v7 = sp68.mUnk_00[v6];
-        if (a1 == 0) {
-            return v7;
+        converted = convertedTable.mCharNumbers[charNumber];
+        if (convertKey == 0) {
+            return converted;
         }
-        if (v7 > 0x4b) {
-            return v7 + 5;
+        if (converted > 0x4b) {
+            return converted + 5;
         }
     }
     return 0;
 }
 
-void CNameEntryScene::func_ov020_020d1d4c() {
-    mUnk_14.SetButtonAnimation(0, 8, 5);
-    mUnk_14.SetButtonAnimation(0, 9, 5);
-    mUnk_14.SetButtonAnimation(0, 0xa, 5);
-    mUnk_14.SetButtonAnimation(0, 0xb, 5);
-    mUnk_14.SetButtonAnimation(0, mUnk_23ac + 8, 4);
+void CNameEntryScene::RefreshPageButtons() {
+    mMenuManager.SetButtonAnimation(0, 8, 5);
+    mMenuManager.SetButtonAnimation(0, 9, 5);
+    mMenuManager.SetButtonAnimation(0, 0xa, 5);
+    mMenuManager.SetButtonAnimation(0, 0xb, 5);
+    mMenuManager.SetButtonAnimation(0, mPageIndex + 8, 4);
 }
 
-void CNameEntryScene::func_ov020_020d1dc4() {
-    MessageFiles *v1;
-    s32 v2;
-    const char *v3;
-    s32 v4;
-    const char *v5;
-    s32 v6;
-    const char *v7;
-    s32 v8;
+void CNameEntryScene::DrawPageKeys() {
+    MessageFiles *messages;
+    s32 i;
+    const char *pageChars;
+    s32 x;
+    const char *firstLabel;
+    s32 firstX;
+    const char *secondLabel;
+    s32 secondX;
 
-    v1 = &gMessageFiles;
-    mUnk_14.ClearLabel(0, 0x4f, 0);
-    for (v2 = 0; v2 < 0x3c; v2++) {
-        v3 = v1->GetMessage(0x10000ff, mUnk_23ac + 8);
-        v4 = mUnk_14.GetComponentX(0, v2 + 0xc);
-        mUnk_14.PrintLabelChar(0, 0x4f, v3, v4 + 1, mUnk_14.GetComponentY(0, v2 + 0xc) - 0x25, 1, v2 + 1, 1);
-        mUnk_14.SetButtonAnimation(0, v2 + 0xc, mUnk_23f8[mUnk_23ac].mUnk_00[v2]);
+    messages = &gMessageFiles;
+    mMenuManager.ClearLabel(0, 0x4f, 0);
+    for (i = 0; i < 0x3c; i++) {
+        pageChars = messages->GetMessage(0x10000ff, mPageIndex + 8);
+        x = mMenuManager.GetComponentX(0, i + 0xc);
+        mMenuManager.PrintLabelChar(0, 0x4f, pageChars, x + 1, mMenuManager.GetComponentY(0, i + 0xc) - 0x25, 1, i + 1,
+                                    1);
+        mMenuManager.SetButtonAnimation(0, i + 0xc, mKeyAnimIds[mPageIndex].mAnimIds[i]);
     }
-    if (mUnk_23ac < 2) {
-        v5 = v1->GetMessage(0x10000ff, 6);
-        v6 = mUnk_14.GetComponentX(0, 0x48);
-        mUnk_14.PrintLabelText(0, 0x4f, v5, v6 - 5, mUnk_14.GetComponentY(0, 0x48) - 0x25, 1, 0, 0);
-        v7 = v1->GetMessage(0x10000ff, 7);
-        v8 = mUnk_14.GetComponentX(0, 0x49);
-        mUnk_14.PrintLabelText(0, 0x4f, v7, v8 - 5, mUnk_14.GetComponentY(0, 0x49) - 0x25, 1, 0, 0);
-        mUnk_14.SetButtonAnimation(0, 0x48, 0xb);
-        mUnk_14.SetButtonAnimation(0, 0x49, 0xb);
+    if (mPageIndex < 2) {
+        firstLabel = messages->GetMessage(0x10000ff, 6);
+        firstX = mMenuManager.GetComponentX(0, 0x48);
+        mMenuManager.PrintLabelText(0, 0x4f, firstLabel, firstX - 5, mMenuManager.GetComponentY(0, 0x48) - 0x25, 1, 0,
+                                    FALSE);
+        secondLabel = messages->GetMessage(0x10000ff, 7);
+        secondX = mMenuManager.GetComponentX(0, 0x49);
+        mMenuManager.PrintLabelText(0, 0x4f, secondLabel, secondX - 5, mMenuManager.GetComponentY(0, 0x49) - 0x25, 1, 0,
+                                    FALSE);
+        mMenuManager.SetButtonAnimation(0, 0x48, 0xb);
+        mMenuManager.SetButtonAnimation(0, 0x49, 0xb);
         return;
     }
-    mUnk_14.SetButtonAnimation(0, 0x48, 0x16);
-    mUnk_14.SetButtonAnimation(0, 0x49, 0x16);
+    mMenuManager.SetButtonAnimation(0, 0x48, 0x16);
+    mMenuManager.SetButtonAnimation(0, 0x49, 0x16);
 }
 
-void CNameEntryScene::func_ov020_020d1fe4(s32 a1, s32 a2, s32 a3) {
-    MenuManager *v1;
-    s32 v2;
-    const char *v3;
-    s32 v4;
-    class MessageFiles *gp;
+void CNameEntryScene::SetNameChar(s32 position, s32 page, s32 charNumber) {
+    MenuManager *menuManager;
+    s32 slotId;
+    const char *pageChars;
+    s32 x;
+    class MessageFiles *messages;
 
-    gp = &gMessageFiles;
+    messages = &gMessageFiles;
 
-    mUnk_23b0[a1].mX = a2;
-    mUnk_23b0[a1].mY = a3;
-    v1 = &mUnk_14;
-    v2 = a1 + 1;
-    if (a3 <= 0) {
-        mUnk_14.ClearLabelArea(0, 0x4e, 0, v1->GetComponentX(0, v2) - 0x55, 0, 0x10, 0x10);
+    mNameChars[position].mX = page;
+    mNameChars[position].mY = charNumber;
+    menuManager = &mMenuManager;
+    slotId = position + 1;
+    if (charNumber <= 0) {
+        mMenuManager.ClearLabelArea(0, 0x4e, 0, menuManager->GetComponentX(0, slotId) - 0x55, 0, 0x10, 0x10);
         return;
     }
-    mUnk_14.ClearLabelArea(0, 0x4e, 0, v1->GetComponentX(0, v2) - 0x55, 0, 0x10, 0x10);
-    v3 = gp->GetMessage(0x10000ff, a2 + 8);
-    v4 = mUnk_14.GetComponentX(0, a1 + 1);
-    mUnk_14.PrintLabelChar(0, 0x4e, v3, v4 - 0x4f, mUnk_14.GetComponentY(0, a1 + 1) - 0xd, 1, a3, 1);
+    mMenuManager.ClearLabelArea(0, 0x4e, 0, menuManager->GetComponentX(0, slotId) - 0x55, 0, 0x10, 0x10);
+    pageChars = messages->GetMessage(0x10000ff, page + 8);
+    x = mMenuManager.GetComponentX(0, position + 1);
+    mMenuManager.PrintLabelChar(0, 0x4e, pageChars, x - 0x4f, mMenuManager.GetComponentY(0, position + 1) - 0xd, 1,
+                                charNumber, 1);
 }
 
-void CNameEntryScene::func_ov020_020d2100() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    class MenuManager *v4;
+void CNameEntryScene::UpdateNameSlots() {
+    s32 maxLength;
+    s32 i;
+    s32 length;
+    class MenuManager *menuManager;
 
-    v1 = mUnk_239c;
-    for (v2 = 0; v2 < v1; v2++) {
-        mUnk_14.SetButtonAnimation(0, v2 + 1, 2);
-        v1 = mUnk_239c;
+    maxLength = mMaxNameLength;
+    for (i = 0; i < maxLength; i++) {
+        mMenuManager.SetButtonAnimation(0, i + 1, 2);
+        maxLength = mMaxNameLength;
     }
-    v3 = mUnk_23a0;
-    v4 = &mUnk_14;
-    if (v1 == v3) {
-        v4->SetButtonAnimation(0, v3, 3);
+    length = mNameLength;
+    menuManager = &mMenuManager;
+    if (maxLength == length) {
+        menuManager->SetButtonAnimation(0, length, 3);
         return;
     }
-    v4->SetButtonAnimation(0, v3 + 1, 3);
+    menuManager->SetButtonAnimation(0, length + 1, 3);
 }
 
-void CNameEntryScene::func_ov020_020d2178() {
-    MessageFiles *pD = &gMessageFiles;
+void CNameEntryScene::StoreName() {
+    MessageFiles *messages = &gMessageFiles;
 
-    if (mUnk_23b0[0].mX == -1) {
+    if (mNameChars[0].mX == -1) {
         if (gSaveData.GetSaveValue_inline2() == 0) {
-            struct Unkov020_020d2178Z b60 = {1, 1, 1, 5, 28, 8};
+            struct DefaultNameChars defaultName0 = {1, 1, 1, 5, 28, 8};
             for (s32 i = 0; i < 3; i++) {
-                func_ov020_020d1fe4(i, b60.mUnk_00[i], b60.mUnk_00[i + 3]);
+                SetNameChar(i, defaultName0.mValues[i], defaultName0.mValues[i + 3]);
             }
         } else {
-            struct Unkov020_020d2178Z b36 = {1, 1, 1, 19, 5, 19};
+            struct DefaultNameChars defaultName1 = {1, 1, 1, 19, 5, 19};
             for (s32 i = 0; i < 3; i++) {
-                func_ov020_020d1fe4(i, b36.mUnk_00[i], b36.mUnk_00[i + 3]);
+                SetNameChar(i, defaultName1.mValues[i], defaultName1.mValues[i + 3]);
             }
         }
-        mUnk_23a0 = 3;
-        func_ov020_020d2100();
+        mNameLength = 3;
+        UpdateNameSlots();
     }
-    char b4[32];
-    char *d;
-    s32 v5;
-    v5 = 0;
-    d = b4;
-    if (v5 < mUnk_23a0) {
-        d = b4;
+    char name[32];
+    char *out;
+    s32 position;
+    position = 0;
+    out = name;
+    if (position < mNameLength) {
+        out = name;
         do {
-            s8 *s =
-                (s8 *) mUnk_14.GetLabelChar(0, 0x4e, pD->GetMessage(0x10000ff, mUnk_23b0[v5].mX + 8), mUnk_23b0[v5].mY);
+            s8 *chars = (s8 *) mMenuManager.GetLabelChar(
+                0, 0x4e, messages->GetMessage(0x10000ff, mNameChars[position].mX + 8), mNameChars[position].mY);
             for (s32 j = 0;;) {
-                if (s[j] == 0) {
+                if (chars[j] == 0) {
                     break;
                 }
-                *d++ = s[j];
+                *out++ = chars[j];
                 j++;
             }
-            *d = 0;
-            v5++;
-        } while (v5 < mUnk_23a0);
+            *out = 0;
+            position++;
+        } while (position < mNameLength);
     }
-    CopyStringUpToSize(gSaveData.GetSaveValue_inline()->mPlayerName, b4, 0x1f);
+    CopyStringUpToSize(gSaveData.GetSaveValue_inline()->mPlayerName, name, 0x1f);
 }
 
-void CNameEntryScene::func_ov020_020d2328() {
-    s32 v1;
-    SoundManager *v2;
-    class MessageFiles *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    SaveData *v7;
-    SaveBlock *v8;
-    char sp14[52];
+void CNameEntryScene::TryOpenConfirm() {
+    s32 charCount;
+    SoundManager *sound;
+    class MessageFiles *messages;
+    s32 i;
+    s32 charNumber;
+    s32 x;
+    SaveData *saveData;
+    SaveBlock *save;
+    char prompt[52];
 
-    v1 = 0;
-    v2 = &gSoundManager;
-    v3 = &gMessageFiles;
-    v4 = 0;
-    while (v4 < 8) {
-        v5 = mUnk_23b0[v4].mY;
-        v4++;
-        if (v5 > 0) {
-            v1++;
+    charCount = 0;
+    sound = &gSoundManager;
+    messages = &gMessageFiles;
+    i = 0;
+    while (i < 8) {
+        charNumber = mNameChars[i].mY;
+        i++;
+        if (charNumber > 0) {
+            charCount++;
         }
     }
-    if (v1 > 0 || mUnk_23b0[0].mY == -1) {
-        v2->StartSeqArc(0xe5);
-        mUnk_14.SetButtonAnimation(0, 0x4c, 0x15);
-        mUnk_23a8 = 0x40;
-        func_ov020_020d1878();
-        v6 = mUnk_14.GetComponentX(0, 0x4d);
-        mUnk_14.SetComponentPosition(0, 0x4d, v6, mUnk_14.GetComponentY(0, 0x4d) + 1);
-        mUnk_14.ClearLabel(0, 0x51, 0);
-        mUnk_14.PrintLabelText(0, 0x51, v3->GetMessage(0x10000ff, 5), 0x34, 8, 1, 1, 0);
-        mUnk_10 = 1;
-        func_ov020_020d2178();
-        mUnk_27b8 = 0;
-        mUnk_27bc = 1;
-        mUnk_27c0 = 0xf;
-        mUnk_14.QueueScreenCopy(0, 2);
-        mUnk_14.QueueScreenCopy(0, 4);
-        v7 = &gSaveData;
+    if (charCount > 0 || mNameChars[0].mY == -1) {
+        sound->StartSeqArc(0xe5);
+        mMenuManager.SetButtonAnimation(0, 0x4c, 0x15);
+        mCursorIndex = 0x40;
+        UpdateCursor();
+        x = mMenuManager.GetComponentX(0, 0x4d);
+        mMenuManager.SetComponentPosition(0, 0x4d, x, mMenuManager.GetComponentY(0, 0x4d) + 1);
+        mMenuManager.ClearLabel(0, 0x51, 0);
+        mMenuManager.PrintLabelText(0, 0x51, messages->GetMessage(0x10000ff, 5), 0x34, 8, 1, 1, FALSE);
+        mState = NAME_ENTRY_STATE_CONFIRM;
+        StoreName();
+        mConfirmStep = NAME_ENTRY_STEP_SHOW;
+        mChoiceIndex = NAME_ENTRY_CHOICE_BACK;
+        mConfirmTimer = 0xf;
+        mMenuManager.QueueScreenCopy(0, 2);
+        mMenuManager.QueueScreenCopy(0, 4);
+        saveData = &gSaveData;
         GX_SetVisiblePlane(0x1f);
-        v8 = v7->GetSaveValue_inline();
-        OS_SPrintf(sp14, "%s%s", v8->mPlayerName, v3->GetMessage(0x10000ff, 0xe));
-        mUnk_14.PrintLabelText(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);
-        mUnk_14.PrintLabelText(0, 0x53, v3->GetMessage(0x10000ff, 0xf), 0x20, 2, 1, 1, 0);
-        mUnk_14.PrintLabelText(0, 0x54, v3->GetMessage(0x10000ff, 0x10), 0x20, 2, 1, 1, 0);
+        save = saveData->GetSaveValue_inline();
+        OS_SPrintf(prompt, "%s%s", save->mPlayerName, messages->GetMessage(0x10000ff, 0xe));
+        mMenuManager.PrintLabelText(0, 0x52, prompt, 0x60, 0, 0xb, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x53, messages->GetMessage(0x10000ff, 0xf), 0x20, 2, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x54, messages->GetMessage(0x10000ff, 0x10), 0x20, 2, 1, 1, FALSE);
         return;
     }
-    v2->StartSeqArc(0xe1);
+    sound->StartSeqArc(0xe1);
 }

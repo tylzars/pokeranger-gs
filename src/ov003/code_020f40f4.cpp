@@ -61,10 +61,10 @@ void CCapturePokemonHPBar::SetBar(s32 x, s32 y, s32 ratio, u16 color) {
     }
     mRatio = ratio;
     mColor = color;
-    mUnk_04 = 0x84a;
+    mDrawSortKey = 0x84a;
 }
 
-s32 CCapturePokemonHPBar::func_v2(s32 depth, Vec2 *position) {
+s32 CCapturePokemonHPBar::SetupDraw(s32 depth, Vec2 *position) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, depth + 1);
     return 1;
@@ -78,7 +78,7 @@ struct CaptureHPBarSize {
 
 struct CaptureHPBarSize *GetCaptureHPBarSize(s32 barKind);
 
-void CCapturePokemonHPBar::func_v3(IDrawableListener *listener) {
+void CCapturePokemonHPBar::SubmitDraw(IDrawableListener *listener) {
     CCapturePokemonHPBar *self = this;
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
     struct CaptureHPBarSize *size = GetCaptureHPBarSize(self->mBarKind);

@@ -152,8 +152,8 @@ public:
     BOOL ContainsPoint(struct Vec2 *a1);
     CCaptureCircle();
     virtual ~CCaptureCircle();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     void Alloc(s32 a1);
     void Release();
     void ComputeBounds();
@@ -179,8 +179,8 @@ class CCaptureDeltaLine : public CDrawable {
 public:
     CCaptureDeltaLine() {}
     virtual ~CCaptureDeltaLine() {}
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     s32 SetEnds(Vec2 *a1, Vec2 *a2);
     void Clear();
     void FindActorData();

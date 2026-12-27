@@ -21,11 +21,11 @@ public:
         mHasLandingPoint = FALSE;
         mLandingPosition.mX = 0;
         mLandingPosition.mY = 0;
-        mTouchable.mUnk_0c = 0x80000000;
-        mTouchable.mUnk_04 = this;
-        mTouchable.mUnk_10 = 1;
-        mButtonable.mUnk_0c = 0x80000000;
-        mButtonable.mUnk_04 = this;
+        mTouchable.mPriority = 0x80000000;
+        mTouchable.mListener = this;
+        mTouchable.mAcceptsHeldPen = TRUE;
+        mButtonable.mPriority = 0x80000000;
+        mButtonable.mListener = this;
     }
     void AddTouchable();
     void AddButtonable(CFieldContext *a1);

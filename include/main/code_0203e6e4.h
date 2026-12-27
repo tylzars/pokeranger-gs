@@ -132,6 +132,17 @@ public:
     /* 14 */ class CCaptureState *mUnk_14;
 };
 
+// CRetryScene.mState
+#define RETRY_STATE_LOAD 0
+#define RETRY_STATE_WAIT_LOAD 1
+#define RETRY_STATE_ASK 2
+#define RETRY_STATE_WAIT_CHOICE 3
+#define RETRY_STATE_WAIT_FADE 5
+#define RETRY_STATE_ERROR_MESSAGE 6
+#define RETRY_STATE_HALT 7
+#define RETRY_STATE_ERASE 8
+#define RETRY_STATE_WAIT_ERASE 9
+#define RETRY_STATE_WAIT_MESSAGE 0xa
 class CRetryScene : public CScene {
 public:
     virtual ~CRetryScene() {}
@@ -143,9 +154,9 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 10 */ s32 mState;
+    /* 14 */ s32 mNextSceneId;
+    /* 18 */ s32 mEraseCount;
 };
 
 class CDownloadMissionStartScene : public CScene {
@@ -160,9 +171,21 @@ public:
     virtual s32 GetSceneId();
 
     /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mMissionIndex;
 };
 
+// CDownloadMissionRestartScene.mState
+#define DOWNLOAD_RESTART_STATE_LOAD 0
+#define DOWNLOAD_RESTART_STATE_WAIT_LOAD 1
+#define DOWNLOAD_RESTART_STATE_DONE 2
+#define DOWNLOAD_RESTART_STATE_ERASE 3
+#define DOWNLOAD_RESTART_STATE_WAIT_ERASE 4
+#define DOWNLOAD_RESTART_STATE_WAIT_MESSAGE 5
+#define DOWNLOAD_RESTART_STATE_AFTER_MESSAGE 6
+#define DOWNLOAD_RESTART_STATE_ERROR_MESSAGE 7
+#define DOWNLOAD_RESTART_STATE_HALT 8
+#define DOWNLOAD_RESTART_STATE_FADE_OUT 9
+#define DOWNLOAD_RESTART_STATE_WAIT_FADE 0xa
 class CDownloadMissionRestartScene : public CScene {
 public:
     CDownloadMissionRestartScene() {}
@@ -175,9 +198,9 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct BgFiles mUnk_18;
+    /* 10 */ s32 mState;
+    /* 14 */ s32 mMissionIndex;
+    /* 18 */ struct BgFiles mBgFiles;
 };
 
 class CFieldMenuSuspendScene : public CScene {
@@ -921,7 +944,7 @@ public:
 class CFieldScene : public CScene {
 public:
     CFieldScene();
-    void InitData(struct Unk02113de0 *a1, s32 a2);
+    void InitData(struct MapEnterParams *a1, s32 a2);
     s32 UpdateContext(CFieldContext *a1, CCommuDataManager *a2);
     void DrawFieldGraphics();
     virtual ~CFieldScene();
@@ -937,8 +960,8 @@ public:
 
     void func_ov002_020d1cec_inline(s32 a);
 
-    /* 10 */ class CFieldState *mUnk_10;
-    /* 14 */ class CFieldContext *mUnk_14;
+    /* 10 */ class CFieldState *mState;
+    /* 14 */ class CFieldContext *mContext;
     /* 18 */ s32 mUnk_18;
 };
 
@@ -1287,6 +1310,17 @@ public:
     virtual s32 GetSceneId();
 };
 
+// CBossProduceScene.mState with a boss index
+#define BOSS_PRODUCE_STATE_SLIDE 0
+#define BOSS_PRODUCE_STATE_ZOOM 1
+#define BOSS_PRODUCE_STATE_START_STREAM 2
+#define BOSS_PRODUCE_STATE_START_FADE_OUT 3
+#define BOSS_PRODUCE_STATE_SECOND_ZOOM 4
+#define BOSS_PRODUCE_STATE_WAIT_STREAM 5
+// CBossProduceScene.mState without a boss index
+#define BOSS_ZOOM_STATE_FAST 0
+#define BOSS_ZOOM_STATE_SLOW 1
+#define BOSS_ZOOM_STATE_LAST 2
 class CBossProduceScene : public CScene {
 public:
     CBossProduceScene();
@@ -1300,14 +1334,14 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ s32 mUnk_24;
-    /* 0028 */ MenuManager mUnk_28;
-    /* 23b0 */ struct BgFiles mUnk_23b0;
+    /* 0010 */ s32 mState;
+    /* 0014 */ s32 mScrollY;
+    /* 0018 */ s32 mFrames;
+    /* 001c */ s32 mScale;
+    /* 0020 */ s32 mBossIndex;
+    /* 0024 */ s32 mNextBossIndex;
+    /* 0028 */ MenuManager mMenuManager;
+    /* 23b0 */ struct BgFiles mUnusedBgFiles;
 };
 
 class CWaterScene : public CScene {
@@ -1330,10 +1364,23 @@ public:
     /* 14 */ CWaterContext *mUnk_14;
 };
 
+// CPlayerSelectScene.mState
+#define PLAYER_SELECT_STATE_FADE_IN 0
+#define PLAYER_SELECT_STATE_SELECT 1
+#define PLAYER_SELECT_STATE_TURN 2
+#define PLAYER_SELECT_STATE_CHOICE 3
+#define PLAYER_SELECT_STATE_TURN_BACK 4
+#define PLAYER_SELECT_STATE_FADE_OTHERS 5
+#define PLAYER_SELECT_STATE_SHRINK 6
+#define PLAYER_SELECT_STATE_START_ANIM 7
+#define PLAYER_SELECT_STATE_WAIT_ANIM 8
+#define PLAYER_SELECT_STATE_START_FADE_OUT 9
+#define PLAYER_SELECT_STATE_WAIT_FADE_OUT 10
+#define PLAYER_SELECT_STATE_PLAY_SOUND 11
 class CPlayerSelectScene : public CScene, private CActorManage {
 public:
     CPlayerSelectScene();
-    void func_ov024_020d1030();
+    void ShowOutlineActors();
     virtual ~CPlayerSelectScene();
     virtual s32 Update();
     virtual void Draw();
@@ -1343,18 +1390,18 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 func_ov024_020d0d18();
-    s32 func_ov024_020d0eb8();
-    void func_ov024_020d05a4();
+    BOOL UpdateSelectInput();
+    BOOL UpdateTurn();
+    void CreateActors();
 
-    /* 24 */ CActorDataManage mUnk_24;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
+    /* 24 */ CActorDataManage mActorDataManage;
+    /* 5c */ s32 mAngle;
+    /* 60 */ s32 mStartAngle;
+    /* 64 */ s32 mEndAngle;
+    /* 68 */ s32 mSelectedIndex;
+    /* 6c */ s32 mState;
+    /* 70 */ s32 mFrames;
+    /* 74 */ s32 mDuration;
     /* 78 */ s32 mUnk_78;
 };
 
@@ -1400,6 +1447,9 @@ public:
     /* 241c */ s32 mListedCount;
 };
 
+// CMultiPlayToFieldScene.mState
+#define TO_FIELD_STATE_SAVING 0
+#define TO_FIELD_STATE_FADING 1
 class CMultiPlayToFieldScene : public CScene {
 public:
     CMultiPlayToFieldScene() {}
@@ -1412,10 +1462,13 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 10 */ struct BgFiles mUnk_10;
-    /* 68 */ s32 mUnk_68;
+    /* 10 */ struct BgFiles mBgFiles;
+    /* 68 */ s32 mState;
 };
 
+// CSaveBetweenChaptersScene.mState
+#define CHAPTER_SAVE_STATE_SAVING 0
+#define CHAPTER_SAVE_STATE_FADING 1
 class CSaveBetweenChaptersScene : public CScene {
 public:
     virtual ~CSaveBetweenChaptersScene() {}
@@ -1427,10 +1480,23 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 10 */ s32 mState;
+    /* 14 */ s32 mNextSceneId;
 };
 
+// CDownloadMissionEndScene.mState
+#define DOWNLOAD_END_STATE_LOAD 0
+#define DOWNLOAD_END_STATE_WAIT_LOAD 1
+#define DOWNLOAD_END_STATE_RESTORE 2
+#define DOWNLOAD_END_STATE_START_SAVE 3
+#define DOWNLOAD_END_STATE_WAIT_SAVE 4
+#define DOWNLOAD_END_STATE_WAIT_FADE 5
+#define DOWNLOAD_END_STATE_BROKEN_MESSAGE 6
+#define DOWNLOAD_END_STATE_WAIT_MESSAGE 7
+#define DOWNLOAD_END_STATE_ERROR_MESSAGE 8
+#define DOWNLOAD_END_STATE_HALT 9
+#define DOWNLOAD_END_STATE_START_FADE_OUT 10
+#define DOWNLOAD_END_STATE_WAIT_FADE_OUT 11
 class CDownloadMissionEndScene : public CScene {
 public:
     CDownloadMissionEndScene() {}
@@ -1443,22 +1509,22 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s16 mUnk_18;
-    /* 001a */ u8 mUnk_1a;
-    /* 001b */ u8 mUnk_1b[7];
+    /* 0010 */ s32 mState;
+    /* 0014 */ s32 mSavedLevelPoints;
+    /* 0018 */ s16 mSavedCustomPoints;
+    /* 001a */ u8 mSavedLevel;
+    /* 001b */ u8 mSavedUpgradeLevels[7];
     /* 0022 */ u8 mUnk_22;
     /* 0023 */ u8 mUnk_23;
-    /* 0024 */ struct UnkU8x2 mUnk_24[500];
-    /* 040c */ u8 mUnk_40c[0x1f][0x200];
-    /* 420c */ u8 mUnk_420c[0x1f];
+    /* 0024 */ struct UnkU8x2 mSavedBrowser[500];
+    /* 040c */ u8 mSavedLinePoints[0x1f][0x200];
+    /* 420c */ u8 mSavedLineLengths[0x1f];
     /* 422b */ u8 pad_422b[0x1];
-    /* 422c */ s32 mUnk_422c;
-    /* 4230 */ u8 mUnk_4230[3];
+    /* 422c */ s32 mSavedPlayHours;
+    /* 4230 */ u8 mSavedPlayClock[3];
     /* 4233 */ u8 pad_4233[0x1];
-    /* 4234 */ s32 mUnk_4234;
-    /* 4238 */ struct BgFiles mUnk_4238;
+    /* 4234 */ s32 mMissionIndex;
+    /* 4238 */ struct BgFiles mBgFiles;
 };
 
 extern class CRenderer gRenderer;

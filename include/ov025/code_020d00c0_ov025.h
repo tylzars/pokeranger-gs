@@ -29,8 +29,8 @@ public:
     void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
     CDoubleScreenColorFilter();
     virtual ~CDoubleScreenColorFilter() {}
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     void UpdateFade(s32 a1);
     void AddToRenderer();
 

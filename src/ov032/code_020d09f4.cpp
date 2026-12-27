@@ -39,56 +39,58 @@
 #include "main/code_0205b768.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
+#include "main/code_02005188.h"
 
 void CDownloadMissionEndScene::LoadResource() {
-    SaveData *v2 = &gSaveData;
+    SaveData *saveData = &gSaveData;
 
-    mUnk_14 = v2->GetSaveValue_inline5();
-    mUnk_18 = v2->GetSaveValue_inline()->mCustomPoints ^ v2->GetSaveValue_inline()->mCustomPointsKey;
-    mUnk_1a = v2->GetSaveValue_inline3();
+    mSavedLevelPoints = saveData->GetSaveValue_inline5();
+    mSavedCustomPoints =
+        saveData->GetSaveValue_inline()->mCustomPoints ^ saveData->GetSaveValue_inline()->mCustomPointsKey;
+    mSavedLevel = saveData->GetSaveValue_inline3();
     for (s32 i = 0; i < 7; i++) {
-        mUnk_1b[i] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[i];
+        mSavedUpgradeLevels[i] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[i];
     }
     mUnk_22 = gSaveData.GetSaveValue_inline()->mUnk_47;
     mUnk_23 = gSaveData.GetSaveValue_inline()->mUnk_48;
     for (s32 i = 0; i < 500; i++) {
-        struct UnkU8x2 *v1 = v2->GetBrowserEntry(i);
+        struct UnkU8x2 *entry = saveData->GetBrowserEntry(i);
 
-        mUnk_24[i].mUnk_00 = v1->mUnk_00;
-        mUnk_24[i].mUnk_01 = v1->mUnk_01;
+        mSavedBrowser[i].mUnk_00 = entry->mUnk_00;
+        mSavedBrowser[i].mUnk_01 = entry->mUnk_01;
     }
     for (s32 i = 0; i < 31; i++) {
         for (s32 j = 0; j < 0x200; j++) {
-            mUnk_40c[i][j] = gSaveData.GetSaveValue_inline()->mDrawnLinePoints[i][j];
+            mSavedLinePoints[i][j] = gSaveData.GetSaveValue_inline()->mDrawnLinePoints[i][j];
         }
-        mUnk_420c[i] = gSaveData.GetSaveValue_inline()->mDrawnLineLengths[i];
+        mSavedLineLengths[i] = gSaveData.GetSaveValue_inline()->mDrawnLineLengths[i];
     }
-    v2->StopPlayTime();
-    mUnk_422c = gSaveData.GetSaveValue_inline()->mPlayHours;
-    mUnk_4230[0] = gSaveData.GetSaveValue_inline()->mPlayMinutes;
-    mUnk_4230[1] = gSaveData.GetSaveValue_inline()->mPlaySeconds;
-    mUnk_4230[2] = gSaveData.GetSaveValue_inline()->mIsPlayTimeFull;
-    mUnk_4234 = gSaveData.GetSaveValue_inline()->mChapter - 0x2d;
+    saveData->StopPlayTime();
+    mSavedPlayHours = gSaveData.GetSaveValue_inline()->mPlayHours;
+    mSavedPlayClock[0] = gSaveData.GetSaveValue_inline()->mPlayMinutes;
+    mSavedPlayClock[1] = gSaveData.GetSaveValue_inline()->mPlaySeconds;
+    mSavedPlayClock[2] = gSaveData.GetSaveValue_inline()->mIsPlayTimeFull;
+    mMissionIndex = gSaveData.GetSaveValue_inline()->mChapter - 0x2d;
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
-    mUnk_10 = 0;
+    mState = DOWNLOAD_END_STATE_LOAD;
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    mUnk_4238.Unload();
-    mUnk_4238.mBg = 4;
-    mUnk_4238.LoadFile(&mUnk_4238.mCharFile, 0xb72, 0);
-    mUnk_4238.LoadFile(&mUnk_4238.mScreenFile, 0xb71, 0);
-    mUnk_4238.LoadFile(&mUnk_4238.mPaletteFile, 0xb73, 0);
+    mBgFiles.Unload();
+    mBgFiles.mBg = 4;
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0xb72, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0xb71, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0xb73, NULL);
     DC_StoreAll();
-    mUnk_4238.UploadChars(0, 0, 0);
-    mUnk_4238.UploadScreenMap(0, 0, 0);
-    mUnk_4238.UploadPalette(0, 0, 0);
-    mUnk_4238.UnloadCharFile();
-    mUnk_4238.UnloadScreenFile();
-    mUnk_4238.UnloadPaletteFile();
+    mBgFiles.UploadChars(0, 0, 0);
+    mBgFiles.UploadScreenMap(0, 0, 0);
+    mBgFiles.UploadPalette(0, 0, 0);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadScreenFile();
+    mBgFiles.UnloadPaletteFile();
 }
 
 void CDownloadMissionEndScene::ReleaseResource() {
@@ -103,70 +105,70 @@ static inline struct SaveBlock *func_ov032_020d0d84_inline() {
 }
 
 s32 CDownloadMissionEndScene::Update() {
-    MessageWindow *v1 = &gMessageWindow;
+    MessageWindow *messageWindow = &gMessageWindow;
 
-    v1->Update();
-    switch (mUnk_10) {
-        case 0:
+    messageWindow->Update();
+    switch (mState) {
+        case DOWNLOAD_END_STATE_LOAD:
             GetBackupScript()->StartFullLoad(0);
-            mUnk_10 = 1;
+            mState = DOWNLOAD_END_STATE_WAIT_LOAD;
             break;
-        case 1: {
-            u8 v2 = GetBackupScript()->UpdateBackup();
-            if (v2 == 0) {
+        case DOWNLOAD_END_STATE_WAIT_LOAD: {
+            u8 result = GetBackupScript()->UpdateBackup();
+            if (result == BACKUP_RESULT_BUSY) {
                 break;
             }
-            if (v2 & 0x80) {
-                switch (v2 & ~0x80) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 8:
-                        mUnk_10 = 8;
+            if (result & BACKUP_RESULT_ERROR) {
+                switch (result & ~BACKUP_RESULT_ERROR) {
+                    case BACKUP_ERROR_NONE:
+                    case BACKUP_ERROR_OPEN:
+                    case BACKUP_ERROR_HEADER_READ_START:
+                    case BACKUP_ERROR_DATA_READ_START:
+                        mState = DOWNLOAD_END_STATE_ERROR_MESSAGE;
                         break;
-                    case 10:
-                        mUnk_10 = 6;
+                    case BACKUP_ERROR_NO_SAVE:
+                        mState = DOWNLOAD_END_STATE_BROKEN_MESSAGE;
                         break;
-                    case 3:
-                    case 9:
-                    case 11:
-                        mUnk_10 = 6;
+                    case BACKUP_ERROR_HEADER_READ:
+                    case BACKUP_ERROR_DATA_READ:
+                    case BACKUP_ERROR_DATA_CHECKSUM:
+                        mState = DOWNLOAD_END_STATE_BROKEN_MESSAGE;
                         break;
                 }
             } else {
-                mUnk_10 = 2;
+                mState = DOWNLOAD_END_STATE_RESTORE;
             }
             GetBackupScript()->DeleteBackupManager();
             break;
         }
-        case 2: {
-            s32 v4;
-            SaveData *v3 = &gSaveData;
+        case DOWNLOAD_END_STATE_RESTORE: {
+            s32 i;
+            SaveData *saveData = &gSaveData;
 
-            v3->SetLevelPoints(mUnk_14);
-            v3->SetCustomPoints(mUnk_18);
-            v3->SetLevel(mUnk_1a);
-            for (v4 = 0; v4 < 7; v4++) {
-                v3->SetCustomUpgradeLevel(v4, mUnk_1b[v4]);
+            saveData->SetLevelPoints(mSavedLevelPoints);
+            saveData->SetCustomPoints(mSavedCustomPoints);
+            saveData->SetLevel(mSavedLevel);
+            for (i = 0; i < 7; i++) {
+                saveData->SetCustomUpgradeLevel(i, mSavedUpgradeLevels[i]);
             }
             func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
-            for (v4 = 0; v4 < 0x1f4; v4++) {
-                SetCaptureCount(v3, v4, mUnk_24[v4].mUnk_01);
-                v3->SetBrowserState(v4, mUnk_24[v4].mUnk_00, FALSE);
+            for (i = 0; i < 0x1f4; i++) {
+                SetCaptureCount(saveData, i, mSavedBrowser[i].mUnk_01);
+                saveData->SetBrowserState(i, mSavedBrowser[i].mUnk_00, FALSE);
             }
-            for (s32 v6 = 0; v6 < 0x1f; v6++) {
-                for (s32 v7 = 0; v7 < 0x200; v7++) {
-                    func_ov032_020d0d84_inline()->mDrawnLinePoints[v6][v7] = mUnk_40c[v6][v7];
+            for (s32 line = 0; line < 0x1f; line++) {
+                for (s32 point = 0; point < 0x200; point++) {
+                    func_ov032_020d0d84_inline()->mDrawnLinePoints[line][point] = mSavedLinePoints[line][point];
                 }
-                func_ov032_020d0d84_inline()->func_ov032_020d0d84_inline2()[v6] = mUnk_420c[v6];
+                func_ov032_020d0d84_inline()->func_ov032_020d0d84_inline2()[line] = mSavedLineLengths[line];
             }
-            func_ov032_020d0d84_inline()->mPlayHours = mUnk_422c;
-            func_ov032_020d0d84_inline()->mPlayMinutes = mUnk_4230[0];
-            func_ov032_020d0d84_inline()->mPlaySeconds = mUnk_4230[1];
-            func_ov032_020d0d84_inline()->mIsPlayTimeFull = mUnk_4230[2];
-            gRangerNetMissionFlags.SetCompleted(mUnk_4234, TRUE);
-            switch (mUnk_4234) {
+            func_ov032_020d0d84_inline()->mPlayHours = mSavedPlayHours;
+            func_ov032_020d0d84_inline()->mPlayMinutes = mSavedPlayClock[0];
+            func_ov032_020d0d84_inline()->mPlaySeconds = mSavedPlayClock[1];
+            func_ov032_020d0d84_inline()->mIsPlayTimeFull = mSavedPlayClock[2];
+            gRangerNetMissionFlags.SetCompleted(mMissionIndex, TRUE);
+            switch (mMissionIndex) {
                 case 0:
                     gRangerNetMissionFlags.SetHasResult(0, TRUE);
                     break;
@@ -181,54 +183,54 @@ s32 CDownloadMissionEndScene::Update() {
                 case 5:
                     break;
             }
-            mUnk_10 = 3;
+            mState = DOWNLOAD_END_STATE_START_SAVE;
             break;
         }
-        case 3:
+        case DOWNLOAD_END_STATE_START_SAVE:
             gScreenFaders.StartFadeIn(0, 0, 1);
             gScreenFaders.StartFadeIn(1, 0, 1);
             GetBackupScript()->StartSaveScript(0x80);
-            mUnk_10 = 4;
+            mState = DOWNLOAD_END_STATE_WAIT_SAVE;
             break;
-        case 4:
-            if (GetBackupScript()->Update() == 0) {
+        case DOWNLOAD_END_STATE_WAIT_SAVE:
+            if (GetBackupScript()->Update() == FALSE) {
                 gScreenFaders.StartFadeOut(0, 30, 1);
                 gScreenFaders.StartFadeOut(1, 30, 1);
-                mUnk_10 = 5;
+                mState = DOWNLOAD_END_STATE_WAIT_FADE;
             }
             break;
-        case 5:
-            if (gScreenFaders.IsFading(0) == 0) {
+        case DOWNLOAD_END_STATE_WAIT_FADE:
+            if (gScreenFaders.IsFading(0) == FALSE) {
                 return SCENE_ID_DEMO;
             }
             break;
-        case 6:
-            v1->StartMessage(0x0100010e, 0x3e, 0, 1, 0, TRUE, 1, FALSE);
+        case DOWNLOAD_END_STATE_BROKEN_MESSAGE:
+            messageWindow->StartMessage(0x0100010e, 0x3e, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
-            mUnk_10 = 7;
+            mState = DOWNLOAD_END_STATE_WAIT_MESSAGE;
             break;
-        case 7:
-            if (v1->IsMessageActive() == 0) {
-                v1->CloseMessageWindow();
-                mUnk_10 = 10;
+        case DOWNLOAD_END_STATE_WAIT_MESSAGE:
+            if (messageWindow->IsMessageActive() == FALSE) {
+                messageWindow->CloseMessageWindow();
+                mState = DOWNLOAD_END_STATE_START_FADE_OUT;
             }
             break;
-        case 8:
-            v1->StartMessage(0x010000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
+        case DOWNLOAD_END_STATE_ERROR_MESSAGE:
+            messageWindow->StartMessage(0x010000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
-            mUnk_10 = 9;
+            mState = DOWNLOAD_END_STATE_HALT;
             break;
-        case 9:
+        case DOWNLOAD_END_STATE_HALT:
             break;
-        case 10:
+        case DOWNLOAD_END_STATE_START_FADE_OUT:
             gScreenFaders.StartFadeOut(0, 30, 1);
             gScreenFaders.StartFadeOut(1, 30, 1);
-            mUnk_10 = 11;
+            mState = DOWNLOAD_END_STATE_WAIT_FADE_OUT;
             break;
-        case 11:
-            if (gScreenFaders.IsFading(0) == 0 && gScreenFaders.IsFading(1) == 0) {
+        case DOWNLOAD_END_STATE_WAIT_FADE_OUT:
+            if (gScreenFaders.IsFading(0) == FALSE && gScreenFaders.IsFading(1) == FALSE) {
                 return SCENE_ID_DEMO;
             }
             break;
@@ -260,22 +262,22 @@ void CDownloadMissionEndScene::InitGraphics() {
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
     SetBgPriority(1, 1);
-    BgControl sp20;
-    struct BgControlParams sp4;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    sp20.SetBg(4);
-    sp4.mKind = 0;
-    sp4.mCharBase = 0;
-    sp4.mColorMode = 0;
-    sp4.mSizeCode = 2;
-    sp4.mScreenBase = 0;
-    sp4.mExtPlttSlot = 0;
-    sp4.mAreaOver = 0;
-    sp4.mKind = BG_KIND_TEXT;
-    sp4.mSizeCode = 2;
-    sp4.mScreenBase = 7;
-    sp4.mCharBase = 0;
-    sp4.mColorMode = 0;
-    sp20.SetControl(&sp4);
+    bgControl.SetBg(4);
+    bgParams.mKind = 0;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mExtPlttSlot = 0;
+    bgParams.mAreaOver = 0;
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 7;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     GXS_SetVisiblePlane(0x1);
 }

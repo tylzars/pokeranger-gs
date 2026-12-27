@@ -88,14 +88,14 @@ void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokem
 }
 
 void CFieldPartnerPokemonState::OnTouchRelease(CFieldContext *context, CFieldPokemon *pokemon) {
-    if (gFieldTouchManage.mUnk_14 != &pokemon->mTouchable) {
+    if (gFieldTouchManage.mExclusiveTouchable != &pokemon->mTouchable) {
         return;
     }
     gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
 void CFieldPartnerPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon *pokemon) {
-    if (gFieldTouchManage.mUnk_14 != &pokemon->mTouchable) {
+    if (gFieldTouchManage.mExclusiveTouchable != &pokemon->mTouchable) {
         return;
     }
     gFieldTouchManage.SetExclusiveTouchable(NULL);
@@ -286,7 +286,7 @@ void FieldCompanionManage::SetPartner(CFieldPokemon *pokemon) {
         return;
     }
     pokemon->mState = mPartnerState;
-    pokemon->mTouchable.mUnk_0c = 0x64;
+    pokemon->mTouchable.mPriority = 0x64;
 }
 
 void FieldCompanionManage::AddFollower(CFieldPokemon *pokemon) {

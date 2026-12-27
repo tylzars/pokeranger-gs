@@ -73,8 +73,8 @@ void CEnvEffectSpot::SetScale(struct Vec2 *scale, s32 a2) {
     s32 newScale;
 
     newScale = ((s64) scale->mX & -0x1000) / mWidth;
-    mUnk_ec = newScale;
-    mUnk_e8 = MUL_FIXED12_ROUNDED(newScale, 2);
+    mScale = newScale;
+    mPulseScaleOffset = MUL_FIXED12_ROUNDED(newScale, 2);
 }
 
 static inline void SetUnkF0_02034400(CEnvEffectSpot *spot, s32 x) {
@@ -99,18 +99,18 @@ void CEnvEffectSpot::Setup(void *data) {
     n = 8;
     texture = setup->mTexture;
     texturePalette = setup->mTexturePalette;
-    mUnk_f8[1] = texture;
-    mUnk_100[1] = texturePalette;
-    mUnk_f8[0] = setup->mPulseTexture;
-    mUnk_100[0] = setup->mPulseTexturePalette;
+    mTextures[1] = texture;
+    mTexturePalettes[1] = texturePalette;
+    mTextures[0] = setup->mPulseTexture;
+    mTexturePalettes[0] = setup->mPulseTexturePalette;
     mTextureWidth = n << texture->mWidthCode;
     mTextureHeight = n << texture->mHeightCode;
-    mUnk_ec = 0x1000;
-    mUnk_e8 = 0x800;
-    mUnk_f4 = 0x3f;
+    mScale = 0x1000;
+    mPulseScaleOffset = 0x800;
+    mPolygonId = 0x3f;
     mMaterial.mTexture = texture;
     mMaterial.mTexturePalette = texturePalette;
-    mMaterial.mPolygonId = mUnk_f4;
+    mMaterial.mPolygonId = mPolygonId;
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
@@ -147,7 +147,7 @@ void CEnvEffectSpot::Update(u32 a1) {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectSpot::func_v3(IDrawableListener *listener) {
+void CEnvEffectSpot::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));
     s32 i;
     s32 scale;
@@ -167,8 +167,8 @@ void CEnvEffectSpot::func_v3(IDrawableListener *listener) {
                 G3_MtxMode(3);
                 G3_Identity();
                 G3_MtxMode(1);
-                mMaterial.mTexture = (mUnk_f8[i]);
-                mMaterial.mTexturePalette = (mUnk_100[i]);
+                mMaterial.mTexture = (mTextures[i]);
+                mMaterial.mTexturePalette = (mTexturePalettes[i]);
                 if (i == 0) {
                     mMaterial.mAlpha = 0x1f;
                     mMaterial.mPolygonFlags = 0;
@@ -180,11 +180,11 @@ void CEnvEffectSpot::func_v3(IDrawableListener *listener) {
                 DC_FlushRange(mMaterialList, mMaterialListSize);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                 G3_PushMtx();
-                scale = mUnk_ec;
+                scale = mScale;
                 pivotX = mPivotX << 0xc;
                 pivotY = mPivotY << 0xc;
                 if (i == 0) {
-                    offsetX = scale + mUnk_e8;
+                    offsetX = scale + mPulseScaleOffset;
                     sine = FX_SinCosTable_[((u16) (mCounter << 8) >> 4) * 2];
                     scale = offsetX + (MUL_FIXED12_ROUNDED(sine, 0x114) + 0x114);
                 }
@@ -211,8 +211,8 @@ void CEnvEffectSpot::func_v3(IDrawableListener *listener) {
     doneListener->OnDrawDone();
 }
 
-s32 CEnvEffectSpot::func_v2(s32 depth, struct Vec2 *camera) {
-    CEnvEffectBase::func_v2(depth, camera);
+s32 CEnvEffectSpot::SetupDraw(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 s32 CEnvEffectSpot::GetEffectId() {

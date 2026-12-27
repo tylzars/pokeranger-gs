@@ -6,22 +6,22 @@ _ZN22CMultiPlayToFieldScene4DrawEv kind:function(arm,size=0x14) addr:0x020d09f4
 _ZN22CMultiPlayToFieldScene17UpdateAfterVBlankEi kind:function(arm,size=0x14) addr:0x020d0a08
 _ZN22CMultiPlayToFieldSceneD0Ev kind:function(arm,size=0x20) addr:0x020d0a1c weak
 _ZN22CMultiPlayToFieldSceneD1Ev kind:function(arm,size=0x18) addr:0x020d0a3c weak
-data_ov029_020d0a60 kind:data(any) addr:0x020d0a60
-data_ov029_020d0a68 kind:data(any) addr:0x020d0a68
-data_ov029_020d0a70 kind:data(any) addr:0x020d0a70
-data_ov029_020d0a78 kind:data(any) addr:0x020d0a78
-data_ov029_020d0a80 kind:data(any) addr:0x020d0a80
-data_ov029_020d0a88 kind:data(any) addr:0x020d0a88
-data_ov029_020d0a90 kind:data(any) addr:0x020d0a90
-data_ov029_020d0a98 kind:data(any) addr:0x020d0a98
-data_ov029_020d0aa0 kind:data(any) addr:0x020d0aa0
-data_ov029_020d0aa8 kind:data(any) addr:0x020d0aa8
-data_ov029_020d0ab0 kind:data(any) addr:0x020d0ab0
-data_ov029_020d0ac0 kind:data(any) addr:0x020d0ac0
-data_ov029_020d0ad0 kind:data(any) addr:0x020d0ad0
-data_ov029_020d0ae0 kind:data(any) addr:0x020d0ae0
-data_ov029_020d0af0 kind:data(any) addr:0x020d0af0
-data_ov029_020d0ce4 kind:data(any) addr:0x020d0ce4
+gNeededQuests4 kind:data(any) addr:0x020d0a60
+gNeededQuests1 kind:data(any) addr:0x020d0a68
+gNeededQuests5 kind:data(any) addr:0x020d0a70
+gNeededQuests6 kind:data(any) addr:0x020d0a78
+gNeededQuests3 kind:data(any) addr:0x020d0a80
+gNeededQuests14 kind:data(any) addr:0x020d0a88
+gNeededQuests22 kind:data(any) addr:0x020d0a90
+gNeededQuests10 kind:data(any) addr:0x020d0a98
+gNeededQuests18 kind:data(any) addr:0x020d0aa0
+gNeededQuests2 kind:data(any) addr:0x020d0aa8
+gNeededQuests7To9 kind:data(any) addr:0x020d0ab0
+gNeededQuests11To13 kind:data(any) addr:0x020d0ac0
+gNeededQuests15To17 kind:data(any) addr:0x020d0ad0
+gNeededQuests19To21 kind:data(any) addr:0x020d0ae0
+gQuestFailReturns kind:data(any) addr:0x020d0af0
+gQuestClearReturns kind:data(any) addr:0x020d0ce4
 _ZTI22CMultiPlayToFieldScene kind:data(any) addr:0x020d0ed8 weak
 @5547 kind:data(byte[13]) addr:0x020d0ee4 local
 @5548 kind:data(byte[13]) addr:0x020d0ef4 local

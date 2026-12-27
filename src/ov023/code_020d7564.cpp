@@ -57,7 +57,7 @@ void CWaterGauge::UpdatePosition(s32 unused) {
 
 void CWaterGauge::Setup(CActor *actor, s32 sortKey) {
     mOwner = actor;
-    mUnk_04 = sortKey;
+    mDrawSortKey = sortKey;
 }
 
 void CWaterGauge::SetOffset(s32 x, s32 y, s32 height) {
@@ -74,7 +74,7 @@ void CDrawable::AddToRendererOtherTwin() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CWaterGauge::func_v2(s32 depth, Vec2 *unused) {
+s32 CWaterGauge::SetupDraw(s32 depth, Vec2 *unused) {
     s32 screenY;
 
     G3_RestoreMtx(0);
@@ -83,7 +83,7 @@ s32 CWaterGauge::func_v2(s32 depth, Vec2 *unused) {
     return 3;
 }
 
-void CWaterGauge::func_v3(IDrawableListener *listener) {
+void CWaterGauge::SubmitDraw(IDrawableListener *listener) {
     s32 barColor;
     s16 barX;
 

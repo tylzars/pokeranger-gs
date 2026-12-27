@@ -9,7 +9,7 @@ class CCapturePlayer;
 struct CapturePokeAssistIcon;
 struct CapturePartyAssist;
 class CPokemonSkill;
-struct Unkov003_020e99d0Z;
+struct SkyCapturePokemonView;
 
 // poke assist kind, the row of the assist table
 #define CAPTURE_POKE_ASSIST_MAELSTROM 6
@@ -111,11 +111,11 @@ struct CapturePokeAssistManage : public CapturePokeAssistManageBase {
     /* c68 */ CCapturePlayer *mPlayer;
 };
 
-struct Unkov003_020e99d0Z {
+struct SkyCapturePokemonView {
     /* 0000 */ s32 pad_00[1];
     /* 0004 */ u32 mEnabled : 1;
     /* 0008 */ s32 pad_08[4094];
-    /* 4000 */ s32 mUnk_4000;
+    /* 4000 */ s32 mSkyFlags;
 };
 
 extern const struct PokeAssistData gPokeAssistData[7];

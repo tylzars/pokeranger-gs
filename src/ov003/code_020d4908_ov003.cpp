@@ -163,7 +163,7 @@ void CCaptureParticle::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureParticle::func_v2(s32 depth, struct Vec2 *camera) {
+s32 CCaptureParticle::SetupDraw(s32 depth, struct Vec2 *camera) {
     s32 positionY;
     s32 scaleY;
 
@@ -175,7 +175,7 @@ s32 CCaptureParticle::func_v2(s32 depth, struct Vec2 *camera) {
     return 1;
 }
 
-void CCaptureParticle::func_v3(IDrawableListener *listener) {
+void CCaptureParticle::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
     G3_Color(mColor);

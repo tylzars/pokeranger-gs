@@ -38,7 +38,7 @@ void CWaterContext::Init() {
     effects = mEnvEffectManage;
     effects->InitActors(0x40);
     mFlags = WATER_FLAG_UPDATE | WATER_FLAG_GAUGE_SHOWN | 1;
-    mColorFilter.mUnk_04 = -1;
+    mColorFilter.mDrawSortKey = -1;
     mNextSceneId = -1;
     mEnableFlags = -1;
     dataId = 0x6aa;

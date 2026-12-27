@@ -40,11 +40,11 @@ static inline void Set31_(struct Vec2 *p, s32 a, s32 b) {
     p->mY = b;
 }
 void CSaveBetweenChaptersScene::LoadResource() {
-    s32 v1;
-    struct ChapterStartRow *v2;
-    s32 v3;
-    s32 v4;
-    char sp0[32];
+    s32 chapter;
+    struct ChapterStartRow *startRow;
+    s32 unused;
+    s32 saveFlags;
+    char scriptName[32];
 
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
@@ -52,43 +52,43 @@ void CSaveBetweenChaptersScene::LoadResource() {
     gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
     gSaveData.AddElapsedPlayTime(NULL, NULL);
-    struct BgFiles b0;
-    b0.Unload();
-    b0.mBg = 4;
-    b0.LoadFile(&b0.mCharFile, 0xb72, 0);
-    b0.LoadFile(&b0.mScreenFile, 0xb71, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0xb73, 0);
+    struct BgFiles bgFiles;
+    bgFiles.Unload();
+    bgFiles.mBg = 4;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0xb72, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0xb71, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0xb73, NULL);
     DC_StoreAll();
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
-    v1 = gSaveData.GetSaveValue_inline()->mChapter;
-    v2 = gChapterStartTable.GetEntry(v1);
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
+    chapter = gSaveData.GetSaveValue_inline()->mChapter;
+    startRow = gChapterStartTable.GetEntry(chapter);
     gSaveData.ClearChapterValues();
     gSaveData.ResetMapState();
-    gSaveData.GetSaveValue_inline()->mMapId = v2->mMapId;
-    Set31_(&gSaveData.GetSaveValue_inline()->mFieldPosition, v2->mX << 0xc, v2->mY << 0xc);
+    gSaveData.GetSaveValue_inline()->mMapId = startRow->mMapId;
+    Set31_(&gSaveData.GetSaveValue_inline()->mFieldPosition, startRow->mX << 0xc, startRow->mY << 0xc);
     gSaveData.GetSaveValue_inline()->mFacingAngle = 0;
-    OS_SPrintf(sp0, "c%03d_start", v2->mStartNo);
-    gSaveData.SetNextScriptFunction(sp0, 1);
-    v4 = 0;
+    OS_SPrintf(scriptName, "c%03d_start", startRow->mStartNo);
+    gSaveData.SetNextScriptFunction(scriptName, 1);
+    saveFlags = 0;
     gSaveData.GetSaveValue_inline()->mNeedsMapReset = 1;
-    if (gSaveData.GetSceneArg(v4) == 0) {
-        v4 |= 0x80;
+    if (gSaveData.GetSceneArg(saveFlags) == 0) {
+        saveFlags |= 0x80;
     }
-    GetBackupScript()->StartSaveScript(v4);
+    GetBackupScript()->StartSaveScript(saveFlags);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 0, 1);
     gScreenFaders.StartFadeIn(1, 0, 1);
-    mUnk_10 = 0;
-    if (v1 == 0x2a && gSaveData.GetSceneArg(0) == 0) {
-        mUnk_14 = SCENE_ID_DEMO;
+    mState = CHAPTER_SAVE_STATE_SAVING;
+    if (chapter == 0x2a && gSaveData.GetSceneArg(0) == 0) {
+        mNextSceneId = SCENE_ID_DEMO;
     } else {
-        mUnk_14 = SCENE_ID_FIELD;
+        mNextSceneId = SCENE_ID_FIELD;
     }
 }
 
@@ -108,16 +108,16 @@ void CSaveBetweenChaptersScene::InitGraphics() {
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
     SetBgPriority(1, 1);
-    BgControl sp20;
-    BgControlParams sp4;
-    sp20.SetBg(4);
-    sp4.SetControl_inline();
-    sp4.mKind = BG_KIND_TEXT;
-    sp4.mSizeCode = 2;
-    sp4.mScreenBase = 7;
-    sp4.mCharBase = 0;
-    sp4.mColorMode = 0;
-    sp20.SetControl(&sp4);
+    BgControl bgControl;
+    BgControlParams bgParams;
+    bgControl.SetBg(4);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 7;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     GXS_SetVisiblePlane(0x1);
 }
 
@@ -127,21 +127,21 @@ void CSaveBetweenChaptersScene::ReleaseResource() {
 }
 
 s32 CSaveBetweenChaptersScene::Update() {
-    s32 v1;
+    s32 state;
 
     gMessageWindow.Update();
-    v1 = mUnk_10;
-    switch (v1) {
-        case 0:
-            if (GetBackupScript()->Update() == 0) {
+    state = mState;
+    switch (state) {
+        case CHAPTER_SAVE_STATE_SAVING:
+            if (GetBackupScript()->Update() == FALSE) {
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
-                mUnk_10 = 1;
+                mState = CHAPTER_SAVE_STATE_FADING;
             }
             break;
-        case 1:
-            if (gScreenFaders.IsFading(0) == 0) {
-                return mUnk_14;
+        case CHAPTER_SAVE_STATE_FADING:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                return mNextSceneId;
             }
             break;
     }

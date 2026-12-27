@@ -82,7 +82,7 @@
 
 CDemoMenuState::CDemoMenuState() {}
 
-void CDemoMenuState::func_v0(CDemoContext *contextParam) {
+void CDemoMenuState::Enter(CDemoContext *contextParam) {
     CDemoContext *context = contextParam;
     CDemoColorFilter *colorFilter;
 
@@ -107,7 +107,7 @@ void CDemoMenuState::func_v0(CDemoContext *contextParam) {
     mState = DEMO_MENU_STATE_FADE_IN;
 }
 
-void CDemoMenuState::func_v1(CDemoContext *context, s32 frames) {
+void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
     switch (mState) {
         case DEMO_MENU_STATE_FADE_IN:
             if (gScreenFaders.IsFading(0) == FALSE) {
@@ -229,18 +229,18 @@ void CDemoMenuState::func_v1(CDemoContext *context, s32 frames) {
     mUnk_0c.Update(frames);
 }
 
-void CDemoMenuState::func_v5(CDemoContext *context) {
+void CDemoMenuState::Leave(CDemoContext *context) {
     ReleaseResources(context);
 }
 
-void CDemoMenuState::func_v3() {
+void CDemoMenuState::Draw() {
     if (mShowsMessageWindow != FALSE) {
         gMessageWindow.Draw();
     }
     mUnk_0c.Draw();
 }
 
-void CDemoMenuState::func_v4() {
+void CDemoMenuState::UpdateAfterVBlank() {
     if (mShowsMessageWindow != FALSE) {
         gMessageWindow.ArrangeText();
     }

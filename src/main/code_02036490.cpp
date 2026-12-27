@@ -58,7 +58,7 @@ void CEnvEffectSnowFilter::Advance() {
     mScrollDistance = mScrollDistance + 0x10;
 }
 
-void CEnvEffectSnowFilter::func_v3(IDrawableListener *listener) {
+void CEnvEffectSnowFilter::SubmitDraw(IDrawableListener *listener) {
     CEnvEffectSnowFilter *self = this;
     u32 alpha;
     u32 maxAlpha;
@@ -107,8 +107,8 @@ void CEnvEffectSnowFilter::FadeIn(s32 frameCount) {
     StartFade(TRUE, frameCount);
 }
 
-s32 CEnvEffectSnowFilter::func_v2(s32 depth, struct Vec2 *position) {
-    CEnvEffectBase::func_v2(depth, position);
+s32 CEnvEffectSnowFilter::SetupDraw(s32 depth, struct Vec2 *position) {
+    CEnvEffectBase::SetupDraw(depth, position);
 }
 
 CEnvEffectSnowFilter::~CEnvEffectSnowFilter() {}

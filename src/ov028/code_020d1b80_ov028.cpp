@@ -100,7 +100,7 @@ void CDemoScene::func_v14() {
     gSoundManager.LoadGroup(0x1fc);
     gSoundManager.StopSeq(0);
     mUnk_14->Init();
-    mUnk_10->func_v0(mUnk_14);
+    mUnk_10->Enter(mUnk_14);
     mUnk_14->mNextState = DEMO_STATE_NONE;
 }
 
@@ -129,12 +129,12 @@ s32 CDemoScene::UpdateContext(CDemoContext *context, s32 unused) {
     state = mUnk_10;
     nextSceneId = -2;
     if (state) {
-        state->func_v1(context, 1);
+        state->Proc(context, 1);
     }
     context->Update(1, 0);
     afterState = mUnk_10;
     if (afterState) {
-        afterState->func_v2(context, 1);
+        afterState->UpdateAfterContext(context, 1);
     }
     s32 nextStateId = context->mNextState;
     if (nextStateId != DEMO_STATE_NONE) {
@@ -142,13 +142,13 @@ s32 CDemoScene::UpdateContext(CDemoContext *context, s32 unused) {
         oldState = mUnk_10;
         if (newState != oldState) {
             if (oldState) {
-                oldState->func_v5(context);
+                oldState->Leave(context);
             }
             mUnk_10 = newState;
             context->mState = nextStateId;
             enterState = mUnk_10;
             if (enterState) {
-                enterState->func_v0(context);
+                enterState->Enter(context);
             }
         }
         context->mNextState = DEMO_STATE_NONE;
@@ -187,7 +187,7 @@ void CDemoScene::DrawDemoGraphics() {
     context->Draw();
     CDemoState *state = mUnk_10;
     if (state) {
-        state->func_v3();
+        state->Draw();
     }
     renderer->Draw();
     *&context->mCamera.mView.mPos = saved;
@@ -204,7 +204,7 @@ void CDemoScene::UpdateAfterVBlank(s32 frames) {
 
     state = mUnk_10;
     if (state) {
-        state->func_v4();
+        state->UpdateAfterVBlank();
     }
     context = mUnk_14;
     if (context == NULL) {

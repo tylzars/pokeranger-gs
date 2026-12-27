@@ -19,8 +19,8 @@ class CCaptureBG : public CDrawable {
 public:
     CCaptureBG() : mTexture(0), mTexturePalette(0), mDepth(0), mLoadState(0), mAlpha(0x1f), mPolygonId(0) {}
     virtual ~CCaptureBG() {}
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     s32 Load(s32 a1, s32 a2);
     void Release();
     void BuildCommandLists();

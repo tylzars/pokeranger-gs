@@ -5,7 +5,7 @@
 #include "ov002/code_0210bb3c_ov002.h"
 
 struct ActorData;
-Unk0203f4a8;
+FieldMapParams;
 class CCommuDataManager;
 class CCommuWaitingRoomContext;
 
@@ -20,11 +20,11 @@ public:
     void UpdateRoomPlayers();
     s32 CheckPresentPlayers();
     virtual ~CCommuWaitingRoomContext();
-    virtual void InitField(Unk0203f4a8 *a1);
+    virtual void InitField(FieldMapParams *a1);
     virtual void ReleaseField();
     virtual void UpdateField(s32 a1, CCommuDataManager *a2);
     virtual void DrawField();
-    virtual void SetupMap(Unk0203f4a8 *a1);
+    virtual void SetupMap(FieldMapParams *a1);
     virtual void UpdateFieldAfterVBlank();
     virtual void InitPlayerPartner(s32 a1, s32 a2);
     virtual void WritePlayerState(CCommuDataManager *a1, s32 a2);

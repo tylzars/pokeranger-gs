@@ -31,8 +31,8 @@ public:
     public:
         CDrawPers(CActor *actor) : mActor(actor) {}
         void UpdateDrawParams(s32 x, s32 y, s32 scale, s32 sortKey, class CActorDLCell *cell, s32 unused);
-        virtual s32 func_v2(s32 z, struct Vec2 *unused);
-        virtual void func_v3(IDrawableListener *listener);
+        virtual s32 SetupDraw(s32 z, struct Vec2 *unused);
+        virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;

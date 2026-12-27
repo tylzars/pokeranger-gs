@@ -44,45 +44,45 @@ void CFieldMapDataManage::Load() {
     mRowCount = mFile.GetRowCount();
 }
 
-struct Unk0203f478 *CFieldMapDataManage::GetRow(s32 mapId) {
+struct FieldMapDataRow *CFieldMapDataManage::GetRow(s32 mapId) {
     if (mRows != 0 && mapId < mRowCount) {
-        return (struct Unk0203f478 *) mFile.GetRow(mapId);
+        return (struct FieldMapDataRow *) mFile.GetRow(mapId);
     }
     return NULL;
 }
 
-void CFieldMapDataManage::ReadMapData(s32 mapId, s32 startPointNo, struct Unk0203f4a8 *data) {
-    struct Unk0203f478 *record;
+void CFieldMapDataManage::ReadMapData(s32 mapId, s32 startPointNo, struct FieldMapParams *data) {
+    struct FieldMapDataRow *record;
     BOOL isFlagSet;
     s32 screenNo;
     s32 screenFileId;
 
     record = GetRow(mapId);
-    data->mUnk_54 = mapId;
-    data->mUnk_56 = record->mUnk_00;
-    data->mUnk_57 = record->mUnk_01;
-    data->mUnk_58 = record->mUnk_02;
-    data->mUnk_60 = record->mUnk_08;
-    data->mUnk_62 = record->mUnk_08;
-    data->mUnk_64 = record->mUnk_0a;
-    data->mUnk_66 = record->mUnk_0c;
+    data->mMapId = mapId;
+    data->mMapLetterIndex = record->mMapLetterIndex;
+    data->mMapNumber = record->mMapNumber;
+    data->mMapSubNumber = record->mMapSubNumber;
+    data->mCollisionFileNumber = record->mDataFileNumber;
+    data->mPlacementFileNumber = record->mDataFileNumber;
+    data->mMapScriptNumber = record->mMapScriptNumber;
+    data->mEventRectScriptNumber = record->mEventRectScriptNumber;
     data->mUnk_68 = record->mUnk_0e;
-    data->mUnk_6a = record->mUnk_10;
-    data->mUnk_6c = record->mUnk_14;
-    data->mUnk_6e = record->mUnk_18;
-    data->mUnk_70 = record->mUnk_16;
-    data->mUnk_72 = record->mUnk_05;
-    data->mUnk_74 = record->mUnk_06;
-    data->mUnk_76 = record->mUnk_1a;
-    data->mUnk_78 = record->mUnk_1c;
-    data->mUnk_7a = record->mUnk_03;
-    isFlagSet = (record->mUnk_04 & 1) != 0;
-    data->mUnk_7b = isFlagSet;
-    screenNo = record->mUnk_12;
+    data->mEventScriptNumber = record->mEventScriptNumber;
+    data->mNpcScriptNumber = record->mNpcScriptNumber;
+    data->mTargetObjectScriptNumber = record->mTargetObjectScriptNumber;
+    data->mMessageFileNumber = record->mMessageFileNumber;
+    data->mMapKind = record->mMapKind;
+    data->mWeather = record->mWeather;
+    data->mRegionNumber = record->mRegionNumber;
+    data->mAreaNumber = record->mAreaNumber;
+    data->mHasDoubleMapScale = record->mHasDoubleMapScale;
+    isFlagSet = (record->mFlags & 1) != 0;
+    data->mIsTallMap = isFlagSet;
+    screenNo = record->mUpperScreenFileNumber;
     screenFileId = screenNo != 0xffff ? screenNo + 0x234e : 0x234e;
-    data->mUnk_50 = screenFileId;
-    data->mUnk_59 = startPointNo;
-    data->mUnk_a4 = record;
+    data->mUpperScreenFileId = screenFileId;
+    data->mStartPointNumber = startPointNo;
+    data->mMapDataRow = record;
 }
 
 CFieldMapDataManage gFieldMapDataManage;

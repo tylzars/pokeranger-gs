@@ -64,8 +64,8 @@ void CEnvEffectEventSign::Reset() {
     } while (v1 < 4);
     mParticleCount = 1;
     mDepthCount = 1;
-    mParticles = (struct Unk0203b020Z *) (AllocMemory(mParticleCount * 0x60, 4));
-    mParticleSprites = (struct Unk0203ad40B *) (AllocMemory(mParticleCount * 0x60, 4));
+    mParticles = (struct EffectParticle *) (AllocMemory(mParticleCount * 0x60, 4));
+    mParticleSprites = (struct EffectSprite *) (AllocMemory(mParticleCount * 0x60, 4));
 }
 
 void CEnvEffectEventSign::Setup(void *data) {
@@ -107,7 +107,7 @@ void CEnvEffectEventSign::Update(u32 frameCount) {
 }
 
 void CEnvEffectEventSign::Advance() {
-    struct Unk0203ad40B *sprite;
+    struct EffectSprite *sprite;
     s32 i __attribute__((aligned(4)));
     s32 state;
     s32 onceY;
@@ -122,9 +122,9 @@ void CEnvEffectEventSign::Advance() {
     i = 0;
     sprite = mParticleSprites;
     while (i < mParticleCount) {
-        sprite->mUnk_54.Advance(FALSE);
+        sprite->mFade.Advance(FALSE);
         i++;
-        sprite->mUnk_00 = sprite->mUnk_54.mAlpha;
+        sprite->mAlpha = sprite->mFade.mAlpha;
         sprite++;
     }
     state = mState;
@@ -148,7 +148,7 @@ void CEnvEffectEventSign::Advance() {
             onceParams.mPosition.mY = onceY;
             onceParams.mEffectId = onceEffectId;
             onceParams.mSortsByY = FALSE;
-            onceParams.mDrawOrder = mUnk_04 + 0x40;
+            onceParams.mDrawOrder = mDrawSortKey + 0x40;
             onceParams.mPolygonId = 0x3c;
             gEnvEffectManage.SpawnEffect(&onceParams);
         }
@@ -162,16 +162,16 @@ void CEnvEffectEventSign::Advance() {
             repeatParams.mEffectId = repeatEffectId;
             repeatParams.mPosition.mX = repeatX;
             repeatParams.mPosition.mY = repeatY;
-            repeatParams.mDrawOrder = mUnk_04 + 0x80;
+            repeatParams.mDrawOrder = mDrawSortKey + 0x80;
             gEnvEffectManage.SpawnEffect(&repeatParams);
         }
     }
     mUpdateFrames = mUpdateFrames + 1;
 }
 
-void CEnvEffectEventSign::func_v3(IDrawableListener *listener) {
+void CEnvEffectEventSign::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));
-    Unk0203ad40B *sprite;
+    EffectSprite *sprite;
     s32 i;
     u32 spriteAlpha;
     u32 alphaLimit;
@@ -188,7 +188,7 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *listener) {
         sprite = mParticleSprites;
         while (i < mParticleCount) {
             G3_PushMtx();
-            spriteAlpha = sprite->mUnk_00;
+            spriteAlpha = sprite->mAlpha;
             alphaLimit = mAlpha;
             if (spriteAlpha > alphaLimit) {
                 mMaterial.mAlpha = alphaLimit;
@@ -197,11 +197,11 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *listener) {
             }
             BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-            mQuad.mTexS = sprite->mUnk_4c;
-            mQuad.mTexT = sprite->mUnk_4e;
+            mQuad.mTexS = sprite->mTexS;
+            mQuad.mTexT = sprite->mTexT;
             BuildQuad(&mQuad, 0);
-            translateY = sprite->mUnk_08;
-            G3_Translate(sprite->mUnk_04, translateY, 0);
+            translateY = sprite->mY;
+            G3_Translate(sprite->mX, translateY, 0);
             scaleY = mScaleAnim.mValues.mScaleY;
             G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
@@ -229,28 +229,28 @@ void CEnvEffectEventSign::Stop() {
 }
 
 void CEnvEffectEventSign::InitParticles(s32 unused) {
-    struct Unk0203ad40B *sprite;
+    struct EffectSprite *sprite;
     s32 width;
     s32 height;
 
     sprite = mParticleSprites;
-    sprite->mUnk_54.mPresetIndex = mAlphaRamp.mPresetIndex;
-    sprite->mUnk_54.mMode = mAlphaRamp.mMode;
-    sprite->mUnk_54.mUnk_02 = mAlphaRamp.mUnk_02;
-    sprite->mUnk_54.mAlpha = mAlphaRamp.mAlpha;
-    sprite->mUnk_54.mGoalLevel = mAlphaRamp.mGoalLevel;
-    sprite->mUnk_54.mLevel = mAlphaRamp.mLevel;
-    sprite->mUnk_54.mLevelPerFrame = mAlphaRamp.mLevelPerFrame;
+    sprite->mFade.mPresetIndex = mAlphaRamp.mPresetIndex;
+    sprite->mFade.mMode = mAlphaRamp.mMode;
+    sprite->mFade.mUnk_02 = mAlphaRamp.mUnk_02;
+    sprite->mFade.mAlpha = mAlphaRamp.mAlpha;
+    sprite->mFade.mGoalLevel = mAlphaRamp.mGoalLevel;
+    sprite->mFade.mLevel = mAlphaRamp.mLevel;
+    sprite->mFade.mLevelPerFrame = mAlphaRamp.mLevelPerFrame;
     width = mWidth;
-    sprite->mUnk_04 = 0x80 - width / 2;
+    sprite->mX = 0x80 - width / 2;
     height = mHeight;
-    sprite->mUnk_08 = 0x60 - height / 2;
+    sprite->mY = 0x60 - height / 2;
 }
 
-s32 CEnvEffectEventSign::func_v2(s32 depth, struct Vec2 *camera) {
+s32 CEnvEffectEventSign::SetupDraw(s32 depth, struct Vec2 *camera) {
     mUnk_3c8.mX = camera->mX;
     mUnk_3c8.mY = camera->mY;
-    CEnvEffectBase::func_v2(depth, camera);
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 void CEnvEffectEventSign::func_v28() {}

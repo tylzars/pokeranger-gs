@@ -129,7 +129,7 @@
 
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
-void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *mapParams) {
+void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
     CSkyEnvEffectManage *playerManage;
     s32 aid;
     s32 i;
@@ -158,8 +158,8 @@ void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *mapParams) {
     mPlayerGauge->StartLoad();
     mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
     mPlayerGauge->SetButtonMask(0);
-    mMapId = mapParams->mUnk_54;
-    mMapScreenFileId = mapParams->mUnk_50;
+    mMapId = mapParams->mMapId;
+    mMapScreenFileId = mapParams->mUpperScreenFileId;
     InitManagers(&capacities);
     gHeaps.GetHeap(2)->SetGroupId(1);
     gCommuPlayerManage.InitActors(4);
@@ -355,8 +355,8 @@ void CCommuWaitingRoomContext::WritePlayerState(CCommuDataManager *dataManager, 
     dataManager->SavePlayerPosition(aid);
 }
 
-void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *paramsArg) {
-    Unk0203f4a8 *params = paramsArg;
+void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
+    FieldMapParams *params = paramsArg;
     CCommuDataManager *dataManager;
     void *startLayer;
     struct CommuPlayerState *state;
@@ -367,11 +367,11 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *paramsArg) {
     CCommuFieldUpper *markerUpper;
 
     gEnvEffectManage.LoadMapEffects(params);
-    mMapId = params->mUnk_54;
-    mMapScreenFileId = params->mUnk_50;
+    mMapId = params->mMapId;
+    mMapScreenFileId = params->mUpperScreenFileId;
     LoadMapContents(params, 0, TRUE);
-    dataManager = params->mUnk_7c;
-    dataManager->mAreaMap.GetArea(params->mUnk_54);
+    dataManager = params->mCommuDataManager;
+    dataManager->mAreaMap.GetArea(params->mMapId);
     startLayer = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
     u8 mapId = mMapId;
     state = &gCommuData.mPlayers[dataManager->GetAid()].mPlayerState;

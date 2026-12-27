@@ -284,7 +284,7 @@ s32 SaveData::AddPartyPokemon(s32 pokemonId, s32 objectId, s32 party) {
     s32 j;
 
     if (party < 0) {
-        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mUnk_05;
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mMapKind;
         switch (mapKind) {
             case 1:
                 party = 1;
@@ -322,7 +322,7 @@ BOOL RemovePartyPokemonAt(void *save, s32 position, s32 party) {
 
     slot = position;
     if (party < 0) {
-        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mUnk_05;
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mMapKind;
         switch (mapKind) {
             case 1:
                 party = 1;
@@ -397,7 +397,7 @@ s32 SaveData::GetPartyCount(s32 party) {
     s32 i;
 
     if (party < 0) {
-        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mUnk_05;
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mMapKind;
         switch (mapKind) {
             case 1:
                 party = 1;
@@ -425,7 +425,7 @@ s32 SaveData::GetPartyPokemonId(s32 index, s32 party) {
     s32 mapKind;
 
     if (party < 0) {
-        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mUnk_05;
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mMapKind;
         switch (mapKind) {
             case 1:
                 party = 1;
@@ -448,7 +448,7 @@ u32 SaveData::GetPartyObjectId(s32 index, s32 party) {
     s32 mapKind;
 
     if (party < 0) {
-        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mUnk_05;
+        mapKind = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId)->mMapKind;
         switch (mapKind) {
             case 1:
                 party = 1;
@@ -798,17 +798,17 @@ s32 SaveData::GetLevelPointsRemaining() {
 }
 
 s32 SaveData::GetMapSeqGroup() {
-    struct Unk0203f478 *row;
+    struct FieldMapDataRow *row;
 
     row = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId);
-    return row != NULL ? row->mUnk_22 + 1 : 0;
+    return row != NULL ? row->mSeqNumber + 1 : 0;
 }
 
 s32 SaveData::GetMapSeqNumber() {
-    struct Unk0203f478 *row;
+    struct FieldMapDataRow *row;
 
     row = gFieldMapDataManage.GetRow(GetSaveValue_inline7()->mMapId);
-    return row != NULL ? row->mUnk_22 : 0;
+    return row != NULL ? row->mSeqNumber : 0;
 }
 
 struct UnkU8x2 *SaveData::GetBrowserEntry(s32 numberArg) {

@@ -12,7 +12,7 @@ public:
     virtual void Leave(CFieldContext *a1);
     void StartJumpFadeIn();
 
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mJumpStep;
 };
 
 class CCommuFieldClearState : public CFieldMapJumpState {
@@ -23,7 +23,7 @@ public:
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
 
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mClearStep;
     /* 14 */ s32 mUnk_14;
 };
 
@@ -35,8 +35,8 @@ public:
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
 
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 10 */ s32 mGameOverStep;
+    /* 14 */ s32 mWaitFrames;
 };
 
 class CCommuFieldToCaptureState : public CFieldMapJumpState {
@@ -48,5 +48,5 @@ public:
     virtual void Leave(CFieldContext *a1);
     void StartCaptureFadeOut();
 
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mCaptureStep;
 };

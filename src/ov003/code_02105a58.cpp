@@ -379,7 +379,7 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
     }
     pokemon->SetPositionXY(pos.x + 0x100000, pos.y);
     pokemon->mCaptureStatus = 1;
-    pokemon->mUnk_4000 = pokemon->mUnk_4000 | 2;
+    pokemon->mSkyFlags = pokemon->mSkyFlags | SKY_CAPTURE_FLAG_ENTERING;
     nextIndex = mGroupPokemonIndex + 1;
     mGroupPokemonIndex = nextIndex;
     if (nextIndex >= mGroupPokemonCount) {

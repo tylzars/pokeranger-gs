@@ -65,7 +65,7 @@ void CCaptureBG::Release() {
         mPaletteFile.Unload();
         mTexturePalette = NULL;
     }
-    mUnk_04 = -1;
+    mDrawSortKey = -1;
     mLoadState = 0;
     mDepth = 0;
     mAlpha = 0x1f;
@@ -140,7 +140,7 @@ void CCaptureBG::Update() {
     }
 }
 
-s32 CCaptureBG::func_v2(s32 depth, struct Vec2 *params) {
+s32 CCaptureBG::SetupDraw(s32 depth, struct Vec2 *params) {
     s32 y;
 
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -151,7 +151,7 @@ s32 CCaptureBG::func_v2(s32 depth, struct Vec2 *params) {
     return 1;
 }
 
-void CCaptureBG::func_v3(IDrawableListener *listener) {
+void CCaptureBG::SubmitDraw(IDrawableListener *listener) {
     G3_PushMtx();
     MI_SendGXCommand(3, mSetupList, mSetupListSize);
     MI_SendGXCommand(3, mQuadList, mQuadListSize);

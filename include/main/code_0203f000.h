@@ -7,4 +7,4 @@
 #include "main/code_0202271c.h"
 #include "main/code_0205c43c.h"
 
-Unk0203f4a8;
+FieldMapParams;

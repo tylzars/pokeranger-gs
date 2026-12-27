@@ -40,8 +40,8 @@ struct CaptureDeltaFanTable {
 class CCaptureDeltaPolygon : public CDrawable {
 public:
     virtual ~CCaptureDeltaPolygon() {}
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     void Setup(Vec2 *a1, s32 a2);
     void DrawTriangle();
     void DrawQuad();

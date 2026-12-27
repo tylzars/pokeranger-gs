@@ -63,7 +63,7 @@ void CEnvEffectVolcanoFilter::Advance() {
     mScrollDistance = mScrollDistance + 0x10;
 }
 
-void CEnvEffectVolcanoFilter::func_v3(IDrawableListener *listener) {
+void CEnvEffectVolcanoFilter::SubmitDraw(IDrawableListener *listener) {
     CEnvEffectVolcanoFilter *self = this;
     u32 alpha;
     u32 maxAlpha;
@@ -112,8 +112,8 @@ void CEnvEffectVolcanoFilter::FadeIn(s32 frameCount) {
     StartFade(TRUE, frameCount);
 }
 
-s32 CEnvEffectVolcanoFilter::func_v2(s32 depth, struct Vec2 *position) {
-    CEnvEffectBase::func_v2(depth, position);
+s32 CEnvEffectVolcanoFilter::SetupDraw(s32 depth, struct Vec2 *position) {
+    CEnvEffectBase::SetupDraw(depth, position);
 }
 
 CEnvEffectVolcanoFilter::~CEnvEffectVolcanoFilter() {}

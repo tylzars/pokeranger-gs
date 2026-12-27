@@ -126,14 +126,14 @@ void CCommuWaitingRoom::ReleaseResource() {
 
     (gBinaryFileLoadManage)->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "CommuWaitingRoom.cpp", 0xa5, __FUNCTION__);
-    state = mUnk_10;
+    state = mState;
     if (state) {
-        state->Leave(mUnk_14);
+        state->Leave(mContext);
     }
-    context = mUnk_14;
+    context = mContext;
     if (context) {
         context->ReleaseField();
-        mUnk_14 = NULL;
+        mContext = NULL;
     }
     NopRandom();
     gSoundManager.StopSeq(0x14);
@@ -150,49 +150,49 @@ void CCommuWaitingRoom::LoadResource() {
     context->SetFieldContext();
     mCommuDataManager = gCommuDataManager;
     gCommuData.mShowsPlayerText = 1;
-    mUnk_14 = gFieldContext;
-    mUnk_10 = (CFieldState *) &gCommuWaitingRoomState;
-    mUnk_14->mStateId = 26;
-    Unk02113de0 sceneData;
+    mContext = gFieldContext;
+    mState = (CFieldState *) &gCommuWaitingRoomState;
+    mContext->mStateId = 26;
+    MapEnterParams sceneData;
     MIi_CpuClearFast(0, &sceneData, sizeof(sceneData));
-    sceneData.mUnk_7c = mCommuDataManager;
-    sceneData.mUnk_54 = 0;
-    sceneData.mUnk_56 = 1;
-    sceneData.mUnk_57 = 5;
-    sceneData.mUnk_58 = 0;
-    sceneData.mUnk_60 = 0x76;
-    sceneData.mUnk_62 = 0x18b;
-    sceneData.mUnk_64 = -1;
-    sceneData.mUnk_66 = -1;
+    sceneData.mCommuDataManager = mCommuDataManager;
+    sceneData.mMapId = 0;
+    sceneData.mMapLetterIndex = 1;
+    sceneData.mMapNumber = 5;
+    sceneData.mMapSubNumber = 0;
+    sceneData.mCollisionFileNumber = 0x76;
+    sceneData.mPlacementFileNumber = 0x18b;
+    sceneData.mMapScriptNumber = -1;
+    sceneData.mEventRectScriptNumber = -1;
     sceneData.mUnk_68 = -1;
-    sceneData.mUnk_6a = -1;
-    sceneData.mUnk_50 = 0x24c6;
-    sceneData.mUnk_6c = -1;
-    sceneData.mUnk_6e = -1;
-    sceneData.mUnk_70 = -1;
-    sceneData.mUnk_72 = 0;
-    sceneData.mUnk_74 = 0;
-    sceneData.mUnk_5e = 0x4000;
-    sceneData.mUnk_80 = mCommuDataManager->GetAid();
+    sceneData.mEventScriptNumber = -1;
+    sceneData.mUpperScreenFileId = 0x24c6;
+    sceneData.mNpcScriptNumber = -1;
+    sceneData.mTargetObjectScriptNumber = -1;
+    sceneData.mMessageFileNumber = -1;
+    sceneData.mMapKind = 0;
+    sceneData.mWeather = 0;
+    sceneData.mFacingAngle = 0x4000;
+    sceneData.mAid = mCommuDataManager->GetAid();
     InitOwnPlayerState();
     for (s32 i = 0; i < 4; i++) {
-        sceneData.mUnk_00_a[i].mUnk_00 = 1;
+        sceneData.mPlayers[i].mIsSet = 1;
         s32 x, y;
         x = GetPlayerState(i)->mPosition[0];
         y = GetPlayerState(i)->mPosition[1];
         x <<= 12;
         y = (s32) (y << 12);
-        sceneData.mUnk_00_a[i].mUnk_08.mX = x;
-        sceneData.mUnk_00_a[i].mUnk_08.mY = y;
-        sceneData.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
+        sceneData.mPlayers[i].mPosition.mX = x;
+        sceneData.mPlayers[i].mPosition.mY = y;
+        sceneData.mPlayers[i].mPokemonId = GetPlayer(i)->mPokemonId;
     }
-    sceneData.mUnk_40 = NULL;
-    sceneData.mUnk_44 = 0;
-    sceneData.mUnk_48 = 0x20000000;
+    sceneData.mPokemonPlacements = NULL;
+    sceneData.mPokemonPlacementCount = 0;
+    sceneData.mFirstObjectId = 0x20000000;
     InitData(&sceneData, TRUE);
     gSoundManager.LoadSeqGroupTwin(0x4a);
     gSoundManager.StartSeq(0x49, 0);
-    mPlayer = mUnk_14->GetPlayer(-1);
+    mPlayer = mContext->GetPlayer(-1);
     gScreenFaders.StartFadeIn(0, 30, 1);
     gScreenFaders.StartFadeIn(1, 30, 1);
     DisableScreenFaders();
@@ -208,7 +208,7 @@ BOOL CCommuWaitingRoom::Load() {
 s32 CCommuWaitingRoom::Update() {
     EnableScreenFaders();
     gMessageWindow.Update();
-    UpdateContext(mUnk_14, mCommuDataManager);
+    UpdateContext(mContext, mCommuDataManager);
 }
 
 void CCommuWaitingRoom::Draw() {

@@ -269,7 +269,7 @@ void CCaptureBeforeState::Init(CCaptureContext *context) {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     GX_SetVisiblePlane(0x7);
-    CDrawable::mUnk_04 = -0x80000001;
+    CDrawable::mDrawSortKey = -0x80000001;
     mStateFrames = 0;
     CCaptureState::mState = 0;
 }
@@ -612,13 +612,13 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     }
 }
 
-s32 CCaptureBeforeState::func_v2(s32 depth, struct Vec2 *unused) {
+s32 CCaptureBeforeState::SetupDraw(s32 depth, struct Vec2 *unused) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CCaptureBeforeState::func_v3(IDrawableListener *listener) {
+void CCaptureBeforeState::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_Color(0);

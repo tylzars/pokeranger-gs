@@ -196,11 +196,11 @@ void CEnvEffectStormEdge::Update(u32 elapsed) {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectStormEdge::func_v3(IDrawableListener *listener) {
+void CEnvEffectStormEdge::SubmitDraw(IDrawableListener *listener) {
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    CEnvEffectBase::func_v3(NULL);
+    CEnvEffectBase::SubmitDraw(NULL);
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);

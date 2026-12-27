@@ -6,32 +6,32 @@
 
 class IDrawableListener;
 struct MapPlacementData;
-struct Unk0203f478;
-struct Unk0203f4a8;
-struct Unk020400f8B;
+struct FieldMapDataRow;
+struct FieldMapParams;
+struct MapActorPlacement;
 
-struct Unk020400f8B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
+struct MapActorPlacement {
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
+    /* 04 */ u8 mFacingQuarter;
+    /* 05 */ u8 mScriptIndex;
+    /* 06 */ u16 mParamIndex;
+    /* 08 */ u16 mScriptNumber;
+    /* 0a */ u16 mTouchScriptNumber;
+    /* 0c */ u8 mIsPokemon;
+    /* 0e */ u16 mId;
+    /* 10 */ u16 mFirstLinkId;
+    /* 12 */ u16 mSecondLinkId;
+    /* 14 */ u16 mThirdLinkId;
+    /* 16 */ u16 mFourthLinkId;
+    /* 18 */ u16 mFirstBehaviorWeight;
+    /* 1a */ u16 mSecondBehaviorWeight;
+    /* 1c */ u16 mThirdBehaviorWeight;
 };
 
-struct Unk0203f478 {
+struct FieldMapDataRow {
     s32 func_ov002_020dfacc_inline() {
-        switch (mUnk_05) {
+        switch (mMapKind) {
             case 1:
                 return 1;
             case 7:
@@ -42,100 +42,100 @@ struct Unk0203f478 {
         return 0;
     }
 
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
+    /* 00 */ u8 mMapLetterIndex;
+    /* 01 */ u8 mMapNumber;
+    /* 02 */ u8 mMapSubNumber;
+    /* 03 */ u8 mHasDoubleMapScale;
+    /* 04 */ u8 mFlags;
+    /* 05 */ u8 mMapKind;
+    /* 06 */ u16 mWeather;
+    /* 08 */ u16 mDataFileNumber;
+    /* 0a */ u16 mMapScriptNumber;
+    /* 0c */ u16 mEventRectScriptNumber;
     /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s16 mUnk_28[17];
-    /* 4a */ s16 mUnk_4a[17];
-    /* 6c */ u8 mUnk_6c[14];
-    /* 7a */ u8 mUnk_7a;
-    /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 mUnk_7c;
+    /* 10 */ u16 mEventScriptNumber;
+    /* 12 */ u16 mUpperScreenFileNumber;
+    /* 14 */ u16 mNpcScriptNumber;
+    /* 16 */ u16 mMessageFileNumber;
+    /* 18 */ u16 mTargetObjectScriptNumber;
+    /* 1a */ u16 mRegionNumber;
+    /* 1c */ u16 mAreaNumber;
+    /* 1e */ s16 mSkyStartX;
+    /* 20 */ s16 mSkyStartY;
+    /* 22 */ s16 mSeqNumber;
+    /* 24 */ s16 mSoundGroup;
+    /* 26 */ s16 mSeqArcNumber;
+    /* 28 */ s16 mStepSeqArcs[17];
+    /* 4a */ s16 mStepEffectNumbers[17];
+    /* 6c */ u8 mCaptureBgIndices[14];
+    /* 7a */ u8 mOtherCaptureBgIndex;
+    /* 7b */ u8 mSecondCaptureBgIndex;
+    /* 7c */ u8 mThirdCaptureBgIndex;
 };
 
-struct Unk020d6408L {
-    /* 00 */ u8 mUnk_00;
+struct MapEnterPlayer {
+    /* 00 */ u8 mIsSet;
     /* 01 */ u8 pad_01[0x3];
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mPokemonId;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct Vec2 mUnk_08;
+    /* 08 */ struct Vec2 mPosition;
 };
 
 // Which map to enter and how.
-struct Unk02113de0 {
+struct MapEnterParams {
     /* 00 */ union {
         struct {
-            /* 00 */ u8 mUnk_00;
+            /* 00 */ u8 mIsSet;
             /* 01 */ u8 pad_01[0x7];
-            /* 08 */ struct Vec2 mUnk_08;
+            /* 08 */ struct Vec2 mPosition;
         };
-        struct Unk020d6408L mUnk_00_a[4];
+        struct MapEnterPlayer mPlayers[4];
     };
-    /* 40 */ struct Unkov002_0212c268 *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 mUnk_56;
-    /* 57 */ u8 mUnk_57;
-    /* 58 */ u8 mUnk_58;
-    /* 59 */ s8 mUnk_59;
-    /* 5a */ s16 mUnk_5a;
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ u16 mUnk_5e;
-    /* 60 */ u16 mUnk_60;
-    /* 62 */ u16 mUnk_62;
-    /* 64 */ u16 mUnk_64;
-    /* 66 */ u16 mUnk_66;
+    /* 40 */ struct Unkov002_0212c268 *mPokemonPlacements;
+    /* 44 */ s32 mPokemonPlacementCount;
+    /* 48 */ s32 mFirstObjectId;
+    /* 4c */ s32 mFirstNpcId;
+    /* 50 */ s32 mUpperScreenFileId;
+    /* 54 */ u16 mMapId;
+    /* 56 */ u8 mMapLetterIndex;
+    /* 57 */ u8 mMapNumber;
+    /* 58 */ u8 mMapSubNumber;
+    /* 59 */ s8 mStartPointNumber;
+    /* 5a */ s16 mStartX;
+    /* 5c */ s16 mStartY;
+    /* 5e */ u16 mFacingAngle;
+    /* 60 */ u16 mCollisionFileNumber;
+    /* 62 */ u16 mPlacementFileNumber;
+    /* 64 */ u16 mMapScriptNumber;
+    /* 66 */ u16 mEventRectScriptNumber;
     /* 68 */ u16 mUnk_68;
-    /* 6a */ u16 mUnk_6a;
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u16 mUnk_6e;
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u16 mUnk_72;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u16 mUnk_76;
-    /* 78 */ u16 mUnk_78;
-    /* 7a */ u8 mUnk_7a;
-    /* 7b */ u8 mUnk_7b;
-    /* 7c */ class CCommuDataManager *mUnk_7c;
-    /* 80 */ u8 mUnk_80;
+    /* 6a */ u16 mEventScriptNumber;
+    /* 6c */ u16 mNpcScriptNumber;
+    /* 6e */ u16 mTargetObjectScriptNumber;
+    /* 70 */ u16 mMessageFileNumber;
+    /* 72 */ u16 mMapKind;
+    /* 74 */ u16 mWeather;
+    /* 76 */ u16 mRegionNumber;
+    /* 78 */ u16 mAreaNumber;
+    /* 7a */ u8 mHasDoubleMapScale;
+    /* 7b */ u8 mIsTallMap;
+    /* 7c */ class CCommuDataManager *mCommuDataManager;
+    /* 80 */ u8 mAid;
 };
 
 // What CFieldMapDataManage makes of it, kept by the field context.
-struct Unk0203f4a8 : public Unk02113de0 {
+struct FieldMapParams : public MapEnterParams {
     /* 84 */ u8 pad_84[0x20];
-    /* a4 */ struct Unk0203f478 *mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
+    /* a4 */ struct FieldMapDataRow *mMapDataRow;
+    /* a8 */ s32 mRideFileId;
 };
 
-struct Unk020d6408I {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+struct MapEventRectPlacement {
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
+    /* 04 */ s16 mWidth;
+    /* 06 */ s16 mHeight;
+    /* 08 */ u16 mScriptNumber;
 };
 
 // CMapPlacementDataLayerBase::GetLayerKind
@@ -172,17 +172,17 @@ public:
     virtual void Release();
     BOOL LoadEntries(u8 *a1, const struct UnkU8x2 *a2, s32 a3);
 
-    /* 8 */ struct Unk020400f8B *mEntries;
+    /* 8 */ struct MapActorPlacement *mEntries;
 };
 
 class CFieldTargetLine : public CDrawable {
 public:
     CFieldTargetLine() : mUnk_0c(0) {
         mColor = 0x7fff;
-        mUnk_04 = 0x7fffffff;
+        mDrawSortKey = 0x7fffffff;
     }
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mStartX;

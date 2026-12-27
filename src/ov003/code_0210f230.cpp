@@ -156,14 +156,14 @@ s32 CSkyEnvEffect::GetPerspectiveScale(Vec3 *position) {
 }
 
 void CSkyEnvEffect::CDrawPers::UpdateDrawParams(s32 x, s32 y, s32 scale, s32 sortKey, CActorDLCell *cell, s32 unused) {
-    mUnk_04 = sortKey;
+    mDrawSortKey = sortKey;
     mX = x;
     mY = y;
     mScale = scale;
     mCell = cell;
 }
 
-s32 CSkyEnvEffect::CDrawPers::func_v2(s32 z, Vec2 *unused) {
+s32 CSkyEnvEffect::CDrawPers::SetupDraw(s32 z, Vec2 *unused) {
     s32 oamCount;
     s32 y;
     s32 scale;
@@ -177,9 +177,9 @@ s32 CSkyEnvEffect::CDrawPers::func_v2(s32 z, Vec2 *unused) {
     return oamCount;
 }
 
-void CSkyEnvEffect::CDrawPers::func_v3(IDrawableListener *listener) {
+void CSkyEnvEffect::CDrawPers::SubmitDraw(IDrawableListener *listener) {
     CActor::CDrawImp *drawImp;
 
     drawImp = &mActor->mDrawImp;
-    drawImp->func_v3(listener);
+    drawImp->SubmitDraw(listener);
 }

@@ -86,7 +86,7 @@ void CDemoCloud::Init() {
         }
     }
     this->Update(1);
-    mUnk_04 = -0x1000;
+    mDrawSortKey = -0x1000;
 }
 
 void CDemoCloud::Release() {
@@ -126,7 +126,7 @@ void CDemoCloud::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CDemoCloud::func_v2(s32 depth, Vec2 *view) {
+s32 CDemoCloud::SetupDraw(s32 depth, Vec2 *view) {
     G3_RestoreMtx(0);
     G3_Translate(0x80, 0x50, depth + 1);
     G3_RotZ(SIN_OF_ANGLE(DEG_TO_ANGLE(340 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(340 << 12)));
@@ -137,7 +137,7 @@ static inline void SetDemoCloudTexCoord(s16 texS, s16 texT) {
     reg_G3_TEXCOORD = (u16) texS | ((u16) texT << 16);
 }
 
-void CDemoCloud::func_v3(IDrawableListener *listener) {
+void CDemoCloud::SubmitDraw(IDrawableListener *listener) {
     G3_MtxMode(3);
     G3_Identity();
     G3_Translate(mTexS << 4, 0, 0);

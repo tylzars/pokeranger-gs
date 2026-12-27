@@ -3,20 +3,20 @@ _ZN18CPlayerSelectSceneD1Ev kind:function(arm,size=0x20) addr:0x020d014c
 _ZN18CPlayerSelectSceneD0Ev kind:function(arm,size=0x28) addr:0x020d016c
 _ZN18CPlayerSelectScene12InitGraphicsEv kind:function(arm,size=0x1ac) addr:0x020d0194
 _ZN18CPlayerSelectScene12LoadResourceEv kind:function(arm,size=0x264) addr:0x020d0340
-_ZN18CPlayerSelectScene19func_ov024_020d05a4Ev kind:function(arm,size=0x1a0) addr:0x020d05a4
+_ZN18CPlayerSelectScene12CreateActorsEv kind:function(arm,size=0x1a0) addr:0x020d05a4
 _ZN18CPlayerSelectScene15ReleaseResourceEv kind:function(arm,size=0x38) addr:0x020d0744
 _ZN18CPlayerSelectScene6UpdateEv kind:function(arm,size=0x534) addr:0x020d077c
 _ZN18CPlayerSelectScene4DrawEv kind:function(arm,size=0x50) addr:0x020d0cb0
 _ZN18CPlayerSelectScene15UpdateAfterDrawEv kind:function(arm,size=0x4) addr:0x020d0d00
 _ZN18CPlayerSelectScene17UpdateAfterVBlankEi kind:function(arm,size=0x14) addr:0x020d0d04
-_ZN18CPlayerSelectScene19func_ov024_020d0d18Ev kind:function(arm,size=0x1a0) addr:0x020d0d18
-_ZN18CPlayerSelectScene19func_ov024_020d0eb8Ev kind:function(arm,size=0x178) addr:0x020d0eb8
-_ZN18CPlayerSelectScene19func_ov024_020d1030Ev kind:function(arm,size=0xa8) addr:0x020d1030
+_ZN18CPlayerSelectScene17UpdateSelectInputEv kind:function(arm,size=0x1a0) addr:0x020d0d18
+_ZN18CPlayerSelectScene10UpdateTurnEv kind:function(arm,size=0x178) addr:0x020d0eb8
+_ZN18CPlayerSelectScene17ShowOutlineActorsEv kind:function(arm,size=0xa8) addr:0x020d1030
 _ZThn16_N18CPlayerSelectSceneD0Ev kind:function(arm,size=0x10) addr:0x020d10d8 weak
 _ZThn16_N18CPlayerSelectScene4DrawEv kind:function(arm,size=0x10) addr:0x020d10e8 weak
 _ZThn16_N18CPlayerSelectSceneD1Ev kind:function(arm,size=0x10) addr:0x020d10f8 weak
-data_ov024_020d1108 kind:data(any) addr:0x020d1108
-data_ov024_020d1118 kind:data(any) addr:0x020d1118
+gPlayerSelectTouchRects kind:data(any) addr:0x020d1108
+gPlayerSelectActors kind:data(any) addr:0x020d1118
 __FUNCTION__$5582 kind:data(byte[13]) addr:0x020d11e0 local
 _ZTS18CPlayerSelectScene kind:data(byte[21]) addr:0x020d11f0 weak
 _ZTI18CPlayerSelectScene kind:data(any) addr:0x020d1208 weak

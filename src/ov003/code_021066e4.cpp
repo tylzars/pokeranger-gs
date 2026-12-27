@@ -467,7 +467,7 @@ void CSkyCaptureBeforeState::AddFirstGroupPokemon(CSkyContext *skyContext) {
         CActor *enemy = skyContext->mEnemyObjectManage->FindActor(groupEntry->mId | 0x10000000);
         if (enemy) {
             pokemon->SetFacingAngle(enemy->mFacingAngle);
-            pokemon->mUnk_4000 |= 4;
+            pokemon->mSkyFlags |= SKY_CAPTURE_FLAG_FACING_PENDING;
         }
     }
 }

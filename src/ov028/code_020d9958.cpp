@@ -83,7 +83,7 @@
 
 CDemoContinueState::CDemoContinueState() {}
 
-void CDemoContinueState::func_v0(CDemoContext *contextParam) {
+void CDemoContinueState::Enter(CDemoContext *contextParam) {
     CDemoContext *context = contextParam;
     CDemoColorFilter *colorFilter;
 
@@ -107,7 +107,7 @@ void CDemoContinueState::func_v0(CDemoContext *contextParam) {
     mState = DEMO_CONTINUE_STATE_FADE_IN;
 }
 
-void CDemoContinueState::func_v1(CDemoContext *context, s32 frames) {
+void CDemoContinueState::Proc(CDemoContext *context, s32 frames) {
     s32 state __attribute__((aligned(4)));
     class MessageWindow *messageWindow;
     BOOL isBackupPending;
@@ -193,18 +193,18 @@ void CDemoContinueState::func_v1(CDemoContext *context, s32 frames) {
     gMessageWindow.Update();
 }
 
-void CDemoContinueState::func_v5(CDemoContext *context) {
+void CDemoContinueState::Leave(CDemoContext *context) {
     ReleaseResources(context);
 }
 
-void CDemoContinueState::func_v3() {
+void CDemoContinueState::Draw() {
     if (mShowsMessageWindow == FALSE) {
         return;
     }
     gMessageWindow.Draw();
 }
 
-void CDemoContinueState::func_v4() {
+void CDemoContinueState::UpdateAfterVBlank() {
     u32 lowerPlanes;
     u32 upperPlanes;
 

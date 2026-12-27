@@ -235,14 +235,14 @@ void CSkyActor::RequestData(CActorDataManage *actorDataManage, s32 fileId, s32 k
 }
 
 void CSkyActor::CDrawPers::UpdateDrawParams(s32 x, s32 y, s32 scale, s32 sortKey, CActorDLCell *cell, s32 unused) {
-    mUnk_04 = sortKey;
+    mDrawSortKey = sortKey;
     mX = x;
     mY = y;
     mScale = scale;
     mCell = cell;
 }
 
-s32 CSkyActor::CDrawPers::func_v2(s32 depth, Vec2 *unused) {
+s32 CSkyActor::CDrawPers::SetupDraw(s32 depth, Vec2 *unused) {
     s32 v1;
     s32 oamCount;
     s32 drawFlags;
@@ -284,9 +284,9 @@ s32 CSkyActor::CDrawPers::func_v2(s32 depth, Vec2 *unused) {
     return depthCount;
 }
 
-void CSkyActor::CDrawPers::func_v3(IDrawableListener *listener) {
+void CSkyActor::CDrawPers::SubmitDraw(IDrawableListener *listener) {
     CActor::CDrawImp *drawImp;
 
     drawImp = &mActor->mDrawImp;
-    drawImp->func_v3(listener);
+    drawImp->SubmitDraw(listener);
 }

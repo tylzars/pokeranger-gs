@@ -32,13 +32,13 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-s32 CFieldTargetLine::func_v2(s32 depth, struct Vec2 *position) {
+s32 CFieldTargetLine::SetupDraw(s32 depth, struct Vec2 *position) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CFieldTargetLine::func_v3(IDrawableListener *listener) {
+void CFieldTargetLine::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     s32 ex = mEndX;

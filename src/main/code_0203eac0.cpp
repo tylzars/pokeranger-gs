@@ -152,7 +152,7 @@ void CFieldCaptureLine::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CFieldCaptureLine::func_v2(s32 depth, struct Vec2 *position) {
+s32 CFieldCaptureLine::SetupDraw(s32 depth, struct Vec2 *position) {
     u32 segmentCount;
 
     G3_RestoreMtx(0);
@@ -183,7 +183,7 @@ static inline void func_0203ed84_inline6(s16 a0, s16 a1) {
     reg_G3_TEXCOORD = a0 | ((u16) a1 << 0x10);
 }
 
-void CFieldCaptureLine::func_v3(IDrawableListener *listener) {
+void CFieldCaptureLine::SubmitDraw(IDrawableListener *listener) {
     struct Vec2 normals[256];
     CTextureBase *texture;
     u32 i;

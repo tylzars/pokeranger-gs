@@ -13,8 +13,8 @@ CFieldTargetObject::CFieldTargetObject() : mState(0), mParamFlags(0) {
     mTouchRect.mUnk_04 = 0;
     mTouchRect.mUnk_08 = 0;
     mTouchRect.mUnk_0c = 0;
-    mTouchable.mUnk_04 = this;
-    mTouchable.mUnk_0c = 0x5000;
+    mTouchable.mListener = this;
+    mTouchable.mPriority = 0x5000;
     mAreaShape.mListener = this;
     mBlockShape.mListener = this;
     mFieldFlags &= ~FIELD_ACTOR_AUTO_WALK_ANIM;
@@ -416,14 +416,14 @@ void CFieldTargetObject::OnTouchEntered(CFieldContext *context, s32 x, s32 y) {
 }
 
 void CFieldTargetObject::OnTouchExited(CFieldContext *context, s32 x, s32 y) {
-    if (gFieldTouchManage.mUnk_14 != &mTouchable) {
+    if (gFieldTouchManage.mExclusiveTouchable != &mTouchable) {
         return;
     }
     gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
 s32 CFieldTargetObject::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
-    if (gFieldTouchManage.mUnk_14 != &mTouchable) {
+    if (gFieldTouchManage.mExclusiveTouchable != &mTouchable) {
         return 0;
     }
     gFieldTouchManage.SetExclusiveTouchable(NULL);

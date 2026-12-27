@@ -598,11 +598,11 @@ void CQuestScene::PrintQuestDetails() {
     if (v3 < 0) {
         return;
     }
-    s32 v4 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1a;
-    v5 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1c;
+    s32 v4 = gFieldMapDataManage.GetRow(v2->mMapId)->mRegionNumber;
+    v5 = gFieldMapDataManage.GetRow(v2->mMapId)->mAreaNumber;
     mMenuManager.SetExtObjVisible(1, 1, TRUE);
     v6 = gQuestMarkerPositions;
-    v7 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1c << 1;
+    v7 = gFieldMapDataManage.GetRow(v2->mMapId)->mAreaNumber << 1;
     mMenuManager.SetComponentPosition(1, 0, v6[v7], v6[v7 + 1] + 0x38);
     PrintQuestDetails_inline2(&mMenuManager, 1, 0, TRUE);
     PrintQuestDetails_inline(&mMenuManager, 1, 2, v1->GetMessage(0x1000103, mSelectedQuest + 1), 0x58, 2, 1, 1, 0);
@@ -613,6 +613,6 @@ void CQuestScene::PrintQuestDetails() {
     PrintQuestDetails_inline(&mMenuManager, 1, 5, v1->GetMessage(0x100010a, v4), 0x30, 1, 7, 1, 0);
     PrintQuestDetails_inline(&mMenuManager, 1, 6, (v1->GetMessage(0x100010a, v5 + 0xd)), 0x30, 0, 1, 1, 0);
     PrintQuestDetails_inline(&mMenuManager, 1, 7, v1->GetMessage(0x100010b, v2->mMessageNumber), 0x23, 1, 1, 1, 0);
-    mRegionNumber = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1a;
+    mRegionNumber = gFieldMapDataManage.GetRow(v2->mMapId)->mRegionNumber;
     DrawRegion();
 }

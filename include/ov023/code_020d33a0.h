@@ -34,8 +34,8 @@ public:
     public:
         CDrawBlur(CWaterActor *actor) : mActor(actor), mAfterimageCount(0) {}
         virtual ~CDrawBlur() {}
-        virtual s32 func_v2(s32 depth, struct Vec2 *unused);
-        virtual void func_v3(IDrawableListener *listener);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
+        virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 00c */ CWaterActor *mActor;
         /* 010 */ WaterAfterimage mAfterimages[16];

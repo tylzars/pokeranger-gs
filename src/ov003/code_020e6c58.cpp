@@ -74,40 +74,40 @@ const s32 gHighChargePulseScales[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0
 void CCaptureStylerChargePoint::DrawPulse(s32 level) {
     u32 frame;
 
-    mUnk_04 = 0x801;
-    frame = mUnk_1c + 1;
-    mUnk_1c = frame;
+    mDrawSortKey = 0x801;
+    frame = mPulseFrame + 1;
+    mPulseFrame = frame;
     if (frame >= 7) {
-        mUnk_1c = 0;
+        mPulseFrame = 0;
     }
-    mUnk_18 = 0x1000;
+    mPulseScale = 0x1000;
     if (level == 1) {
-        mUnk_18 = gChargePulseScales[mUnk_1c];
+        mPulseScale = gChargePulseScales[mPulseFrame];
     } else if (level >= 2) {
-        mUnk_18 = gHighChargePulseScales[mUnk_1c];
+        mPulseScale = gHighChargePulseScales[mPulseFrame];
     }
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureStylerChargePoint::func_v2(s32 depth, struct Vec2 *origin) {
+s32 CCaptureStylerChargePoint::SetupDraw(s32 depth, struct Vec2 *origin) {
     s32 y;
     s32 pulseScale;
     s32 baseScale;
     s32 scale;
 
     G3_RestoreMtx(0);
-    y = mUnk_10;
-    G3_Translate(mUnk_0c >> 0xc, y >> 0xc, depth + 1);
-    pulseScale = mUnk_18;
-    baseScale = mUnk_14;
+    y = mY;
+    G3_Translate(mX >> 0xc, y >> 0xc, depth + 1);
+    pulseScale = mPulseScale;
+    baseScale = mBaseScale;
     scale = FX_Mul(pulseScale, baseScale);
     G3_Scale(scale, scale, 0x1000);
     return 1;
 }
 
-void CCaptureStylerChargePoint::func_v3(IDrawableListener *listener) {
+void CCaptureStylerChargePoint::SubmitDraw(IDrawableListener *listener) {
     G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
-    MI_SendGXCommand(3, gChargePointCommandList, gChargePointGraphics.mUnk_00);
+    MI_SendGXCommand(3, gChargePointCommandList, gChargePointGraphics.mCommandListSize);
     if (!listener) {
         return;
     }
@@ -117,32 +117,32 @@ void CCaptureStylerChargePoint::func_v3(IDrawableListener *listener) {
 void CCaptureDeltaChargePoint::DrawSpinning() {
     s32 cosine;
 
-    mUnk_04 = 0x801;
-    mUnk_1c += 0x800;
-    mUnk_14 = FX_SinCosTable_[(mUnk_1c >> 4) * 2];
-    cosine = FX_SinCosTable_[(mUnk_1c >> 4) * 2 + 1];
-    mUnk_18 = cosine;
+    mDrawSortKey = 0x801;
+    mAngle += 0x800;
+    mSin = FX_SinCosTable_[(mAngle >> 4) * 2];
+    cosine = FX_SinCosTable_[(mAngle >> 4) * 2 + 1];
+    mCos = cosine;
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureDeltaChargePoint::func_v2(s32 depth, Vec2 *origin) {
+s32 CCaptureDeltaChargePoint::SetupDraw(s32 depth, Vec2 *origin) {
     s32 y;
 
     G3_RestoreMtx(0);
-    y = mUnk_10;
-    G3_Translate(mUnk_0c >> 0xc, y >> 0xc, depth + 1);
+    y = mY;
+    G3_Translate(mX >> 0xc, y >> 0xc, depth + 1);
     G3_Scale(0x1000, 0x800, 0x1000);
     return 3;
 }
 
-void CCaptureDeltaChargePoint::func_v3(IDrawableListener *listener) {
+void CCaptureDeltaChargePoint::SubmitDraw(IDrawableListener *listener) {
     s32 sine;
     s32 cosine;
     s32 angleIndex;
 
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
     G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
-    angleIndex = mUnk_1c >> 4 << 1;
+    angleIndex = mAngle >> 4 << 1;
     G3_RotZ(FX_SinCosTable_[angleIndex], FX_SinCosTable_[angleIndex + 1]);
     sine = SIN_OF_ANGLE(0x5300);
     cosine = COS_OF_ANGLE(0x5300);
@@ -195,7 +195,7 @@ void CaptureStylerPoint::Draw(s32 level) {
     mActor.mDrawImp.mScaleX = scale;
     mActor.mDrawImp.mScaleY = scale;
     drawLevel = level;
-    mChargePoint.mUnk_14 = mScale;
+    mChargePoint.mBaseScale = mScale;
     if (!gCurrentCaptureContext->IsSinglePlay()) {
         drawLevel = 0;
     }
@@ -206,20 +206,20 @@ void CaptureStylerPoint::Draw(s32 level) {
             break;
         case 1:
             pointY1 = mY;
-            mChargePoint.mUnk_0c = mX;
-            mChargePoint.mUnk_10 = pointY1;
+            mChargePoint.mX = mX;
+            mChargePoint.mY = pointY1;
             mChargePoint.DrawPulse(drawLevel);
             break;
         case 2:
             pointY2 = mY;
-            mChargePoint.mUnk_0c = mX;
-            mChargePoint.mUnk_10 = pointY2;
+            mChargePoint.mX = mX;
+            mChargePoint.mY = pointY2;
             mChargePoint.DrawPulse(drawLevel);
             break;
         case 3:
             pointY3 = mY;
-            mChargePoint.mUnk_0c = mX;
-            mChargePoint.mUnk_10 = pointY3;
+            mChargePoint.mX = mX;
+            mChargePoint.mY = pointY3;
             mChargePoint.DrawPulse(drawLevel);
             break;
     }

@@ -1329,7 +1329,7 @@ void CCapturePokemon::SpawnCaptureParticles() {
         s32 x = GetPosition()->mX;
         mCaptureParticles[i].mX = x;
         mCaptureParticles[i].mY = y;
-        mCaptureParticles[i].mUnk_04 = 0x200;
+        mCaptureParticles[i].mDrawSortKey = 0x200;
         s32 speed = data_020c20bc_inline(3) << 0xc;
         mCaptureParticles[i].mVelocityX = 0;
         mCaptureParticles[i].mVelocityY = speed;

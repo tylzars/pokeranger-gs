@@ -27,8 +27,8 @@ public:
     void StartAlphaChange(s32 alpha, s32 frameCount);
     void UpdateAlphaChange();
     virtual ~CDemoLine();
-    virtual s32 func_v2(s32 depth, struct Vec2 *view);
-    virtual void func_v3(IDrawableListener *listener);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
     void FindActorData();
 
     /* 00c */ s32 mColorFrame;
@@ -59,11 +59,11 @@ class CDemoSignState : public CDemoState {
 public:
     CDemoSignState();
     ~CDemoSignState() {}
-    virtual void func_v0(CDemoContext *context);
-    virtual void func_v1(CDemoContext *context, s32 frames);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(CDemoContext *context);
+    virtual void Enter(CDemoContext *context);
+    virtual void Proc(CDemoContext *context, s32 frames);
+    virtual void Draw();
+    virtual void UpdateAfterVBlank();
+    virtual void Leave(CDemoContext *context);
 
     /* 004 */ s32 mState;
     /* 008 */ u8 pad_08[0x4];

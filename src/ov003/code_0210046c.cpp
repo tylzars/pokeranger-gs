@@ -319,7 +319,7 @@ void CSkyContext::Init(CScene *scene) {
     shots = mShotObjectManage;
     shots->InitActors(0x20);
     mFlags = 0x4bd;
-    mColorFilter.mUnk_04 = -1;
+    mColorFilter.mDrawSortKey = -1;
     mNextSceneId = -1;
     mExitSceneId = -1;
     index = 0;

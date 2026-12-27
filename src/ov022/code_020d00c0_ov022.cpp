@@ -39,33 +39,33 @@ void CBossProduceScene::InitGraphics() {
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
-    BgControl sp20;
-    struct BgControlParams screen;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    sp20.SetBg(1);
-    screen.SetControl_inline();
-    screen.mKind = BG_KIND_TEXT;
-    screen.mSizeCode = 2;
-    screen.mScreenBase = 0x1c;
-    screen.mCharBase = 0;
-    screen.mColorMode = 1;
-    sp20.SetControl(&screen);
-    sp20.SetBg(2);
-    screen.SetControl_inline();
-    screen.mKind = BG_KIND_256X16_PLTT;
-    screen.mSizeCode = 2;
-    screen.mScreenBase = 0x1d;
-    screen.mCharBase = 0;
-    screen.mColorMode = 1;
-    sp20.SetControl(&screen);
-    sp20.SetBg(3);
-    screen.SetControl_inline();
-    screen.mKind = BG_KIND_256X16_PLTT;
-    screen.mSizeCode = 2;
-    screen.mScreenBase = 0x1e;
-    screen.mCharBase = 0;
-    screen.mColorMode = 1;
-    sp20.SetControl(&screen);
+    bgControl.SetBg(1);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0x1c;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 1;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(2);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_256X16_PLTT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0x1d;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 1;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(3);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_256X16_PLTT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0x1e;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 1;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(2, 0);
     SetBgPriority(3, 1);
     SetBgPriority(1, 2);
@@ -76,15 +76,15 @@ void CBossProduceScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    sp20.SetBg(7);
-    screen.mKind = 0;
-    screen.SetControl_inline();
-    screen.mKind = BG_KIND_TEXT;
-    screen.mSizeCode = 2;
-    screen.mScreenBase = 3;
-    screen.mCharBase = 1;
-    screen.mColorMode = 0;
-    sp20.SetControl(&screen);
+    bgControl.SetBg(7);
+    bgParams.mKind = 0;
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(4, 0);
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
@@ -96,28 +96,28 @@ void CBossProduceScene::InitGraphics() {
 }
 
 void CBossProduceScene::LoadResource() {
-    CBossProduceScene *a0 = this;
-    struct UnkS32x4 sp20;
-    struct UnkS32x4 sp10;
+    CBossProduceScene *scene = this;
+    struct UnkS32x4 affine;
+    struct UnkS32x4 zoomAffine;
 
-    a0->mUnk_10 = 0;
-    a0->mUnk_20 = gSaveData.GetSceneArg(0);
-    a0->mUnk_24 = gSaveData.GetSceneArg(1);
-    a0->mUnk_28.Init(1, 0);
-    if (a0->mUnk_20 >= 0) {
+    scene->mState = BOSS_PRODUCE_STATE_SLIDE;
+    scene->mBossIndex = gSaveData.GetSceneArg(0);
+    scene->mNextBossIndex = gSaveData.GetSceneArg(1);
+    scene->mMenuManager.Init(1, 0);
+    if (scene->mBossIndex >= 0) {
         gSoundManager.func_02021d7c();
         gSoundManager.LoadGroup(0x150);
         gSoundManager.LoadGroup(0x151);
-        a0->mUnk_28.StartLoadMenu(0, a0->mUnk_20 + 0x1395, 0, 0, 0, 0, 0);
-        a0->mUnk_28.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
-        a0->mUnk_14 = -0xc0;
-        a0->mUnk_18 = 0;
-        sp20.mUnk_04 = 0;
-        sp20.mUnk_08 = 0;
-        sp20.mUnk_00 = 0x1000;
-        sp20.mUnk_0c = 0x1000;
-        G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &sp20, 0x80, 0xa0, 0, a0->mUnk_14);
-        G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &sp20, 0x80, 0xa0, 0, 0x40);
+        scene->mMenuManager.StartLoadMenu(0, scene->mBossIndex + 0x1395, 0, 0, 0, 0, 0);
+        scene->mMenuManager.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
+        scene->mScrollY = -0xc0;
+        scene->mFrames = 0;
+        affine.mUnk_04 = 0;
+        affine.mUnk_08 = 0;
+        affine.mUnk_00 = 0x1000;
+        affine.mUnk_0c = 0x1000;
+        G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &affine, 0x80, 0xa0, 0, scene->mScrollY);
+        G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &affine, 0x80, 0xa0, 0, 0x40);
         gScreenFaders.SetMinBrightness(0);
         gScreenFaders.SetMinBrightness(1);
         gScreenFaders.StartFadeIn(0, 0x1e, 1);
@@ -126,15 +126,15 @@ void CBossProduceScene::LoadResource() {
         return;
     }
     GX_SetVisiblePlane(0xc);
-    a0->mUnk_28.StartLoadMenu(0, 0x13af, 0, 0, 0, 0, 0);
-    a0->mUnk_28.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    sp10.mUnk_00 = a0->mUnk_1c = 0x2000;
-    sp10.mUnk_04 = 0;
-    sp10.mUnk_08 = 0;
-    sp10.mUnk_0c = a0->mUnk_1c;
-    G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &sp10, 0x80, 0x60, 0, 0);
+    scene->mMenuManager.StartLoadMenu(0, 0x13af, 0, 0, 0, 0, 0);
+    scene->mMenuManager.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
+    scene->mScrollY = 0;
+    scene->mFrames = 0;
+    zoomAffine.mUnk_00 = scene->mScale = 0x2000;
+    zoomAffine.mUnk_04 = 0;
+    zoomAffine.mUnk_08 = 0;
+    zoomAffine.mUnk_0c = scene->mScale;
+    G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &zoomAffine, 0x80, 0x60, 0, 0);
     GX_SetVisiblePlane(0xc);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
@@ -143,140 +143,140 @@ void CBossProduceScene::LoadResource() {
 }
 
 void CBossProduceScene::ReleaseResource() {
-    mUnk_28.Release();
+    mMenuManager.Release();
 }
 
 s32 CBossProduceScene::Update() {
-    SoundManager *v1 = &gSoundManager;
+    SoundManager *sound = &gSoundManager;
 
-    mUnk_28.Update(0x1000);
-    if (mUnk_20 >= 0) {
-        switch (mUnk_10) {
-            case 0: {
-                mUnk_14 += 8;
-                s32 a[4];
-                a[0] = 0x1000;
-                a[1] = 0;
-                a[2] = 0;
-                a[3] = 0x1000;
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, a, 0x80, 0xa0, 0, mUnk_14);
-                if (mUnk_14 == 0x40) {
-                    mUnk_10 = 1;
+    mMenuManager.Update(0x1000);
+    if (mBossIndex >= 0) {
+        switch (mState) {
+            case BOSS_PRODUCE_STATE_SLIDE: {
+                mScrollY += 8;
+                s32 matrix[4];
+                matrix[0] = 0x1000;
+                matrix[1] = 0;
+                matrix[2] = 0;
+                matrix[3] = 0x1000;
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0x80, 0xa0, 0, mScrollY);
+                if (mScrollY == 0x40) {
+                    mState = BOSS_PRODUCE_STATE_ZOOM;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 0xa, 6, 0x19);
                     GX_SetVisiblePlane(0xe);
                     gScreenFaders.SetMaxBrightness(0);
                     gScreenFaders.SetMaxBrightness(1);
                     gScreenFaders.StartFadeIn(0, 0x1e, 2);
                     gScreenFaders.StartFadeIn(1, 0x1e, 2);
-                    mUnk_18 = 0;
+                    mFrames = 0;
                 }
                 break;
             }
-            case 1: {
-                mUnk_18++;
-                s32 b = 0x1000 - mUnk_18 * 0x66;
-                s32 a[4];
-                a[0] = b;
-                a[1] = 0;
-                a[2] = 0;
-                a[3] = b;
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, a, 0x80, 0xa0, 0, mUnk_14);
-                if (mUnk_18 == 0x14) {
-                    v1->StartSeqArc(0x76);
+            case BOSS_PRODUCE_STATE_ZOOM: {
+                mFrames++;
+                s32 scale = 0x1000 - mFrames * 0x66;
+                s32 zoomMatrix[4];
+                zoomMatrix[0] = scale;
+                zoomMatrix[1] = 0;
+                zoomMatrix[2] = 0;
+                zoomMatrix[3] = scale;
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, zoomMatrix, 0x80, 0xa0, 0, mScrollY);
+                if (mFrames == 0x14) {
+                    sound->StartSeqArc(0x76);
                 }
-                if (mUnk_18 == 0x1e) {
-                    mUnk_10 = 2;
+                if (mFrames == 0x1e) {
+                    mState = BOSS_PRODUCE_STATE_START_STREAM;
                     GX_SetVisiblePlane(0xa);
-                    mUnk_18 = 0;
+                    mFrames = 0;
                 }
                 break;
             }
-            case 2: {
-                struct Unkov022_020d0b60 a = {243, 154, 244, 160, 6,   245, 157, 445, 380, 381, 376, 250, 132,
-                                              486, 169, 150, 146, 145, 144, 249, 485, 251, 487, 493, -1};
-                if (++mUnk_18 == 0x3c) {
-                    mUnk_10 = 3;
-                    mUnk_18 = 0;
-                    v1->StartStreamTwin(a.mUnk_00[mUnk_20], 0x40);
+            case BOSS_PRODUCE_STATE_START_STREAM: {
+                struct BossStreamIds streamIds = {243, 154, 244, 160, 6,   245, 157, 445, 380, 381, 376, 250, 132,
+                                                  486, 169, 150, 146, 145, 144, 249, 485, 251, 487, 493, -1};
+                if (++mFrames == 0x3c) {
+                    mState = BOSS_PRODUCE_STATE_START_FADE_OUT;
+                    mFrames = 0;
+                    sound->StartStreamTwin(streamIds.mIds[mBossIndex], 0x40);
                 }
                 break;
             }
-            case 3:
-                if (++mUnk_18 == 0x1e) {
-                    mUnk_10 = 4;
-                    mUnk_18 = 0;
+            case BOSS_PRODUCE_STATE_START_FADE_OUT:
+                if (++mFrames == 0x1e) {
+                    mState = BOSS_PRODUCE_STATE_SECOND_ZOOM;
+                    mFrames = 0;
                     gScreenFaders.StartFadeOut(0, 0x1e, 1);
                     gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 }
                 break;
-            case 4: {
-                mUnk_18++;
-                s32 b = 0x1000 - mUnk_18 * 0x66;
-                s32 a[4];
-                a[0] = b;
-                a[1] = 0;
-                a[2] = 0;
-                a[3] = b;
-                G2x_SetBGyAffine_(&reg_G2_BG3PA, a, 0x80, 0xa0, 0, 0x40);
-                if (mUnk_18 == 0x1e) {
-                    mUnk_10 = 5;
+            case BOSS_PRODUCE_STATE_SECOND_ZOOM: {
+                mFrames++;
+                s32 secondScale = 0x1000 - mFrames * 0x66;
+                s32 secondMatrix[4];
+                secondMatrix[0] = secondScale;
+                secondMatrix[1] = 0;
+                secondMatrix[2] = 0;
+                secondMatrix[3] = secondScale;
+                G2x_SetBGyAffine_(&reg_G2_BG3PA, secondMatrix, 0x80, 0xa0, 0, 0x40);
+                if (mFrames == 0x1e) {
+                    mState = BOSS_PRODUCE_STATE_WAIT_STREAM;
                 }
                 break;
             }
-            case 5:
-                if (v1->IsStreamPlaying() == 0) {
+            case BOSS_PRODUCE_STATE_WAIT_STREAM:
+                if (sound->IsStreamPlaying() == FALSE) {
                     return SCENE_ID_CAPTURE;
                 }
                 break;
         }
     } else {
-        switch (mUnk_10) {
-            case 0: {
-                mUnk_18++;
-                mUnk_1c -= 0x199;
-                s32 a[4];
-                a[0] = mUnk_1c;
-                a[1] = 0;
-                a[2] = 0;
-                a[3] = mUnk_1c;
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, a, 0x80, 0x60, 0, 0);
-                if (mUnk_18 == 10) {
-                    mUnk_10 = 1;
+        switch (mState) {
+            case BOSS_ZOOM_STATE_FAST: {
+                mFrames++;
+                mScale -= 0x199;
+                s32 fastMatrix[4];
+                fastMatrix[0] = mScale;
+                fastMatrix[1] = 0;
+                fastMatrix[2] = 0;
+                fastMatrix[3] = mScale;
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, fastMatrix, 0x80, 0x60, 0, 0);
+                if (mFrames == 10) {
+                    mState = BOSS_ZOOM_STATE_SLOW;
                 }
                 break;
             }
-            case 1: {
-                mUnk_18++;
-                mUnk_1c -= 0x28;
-                s32 a[4];
-                a[0] = mUnk_1c;
-                a[1] = 0;
-                a[2] = 0;
-                a[3] = mUnk_1c;
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, a, 0x80, 0x60, 0, 0);
-                if (mUnk_18 == 20) {
-                    mUnk_10 = 2;
+            case BOSS_ZOOM_STATE_SLOW: {
+                mFrames++;
+                mScale -= 0x28;
+                s32 slowMatrix[4];
+                slowMatrix[0] = mScale;
+                slowMatrix[1] = 0;
+                slowMatrix[2] = 0;
+                slowMatrix[3] = mScale;
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, slowMatrix, 0x80, 0x60, 0, 0);
+                if (mFrames == 20) {
+                    mState = BOSS_ZOOM_STATE_LAST;
                 }
                 break;
             }
-            case 2: {
-                mUnk_18++;
-                mUnk_1c -= 0xcc;
-                s32 a[4];
-                a[0] = mUnk_1c;
-                a[1] = 0;
-                a[2] = 0;
-                a[3] = mUnk_1c;
-                G2x_SetBGyAffine_(&reg_G2_BG2PA, a, 0x80, 0x60, 0, 0);
-                if (mUnk_18 == 30) {
+            case BOSS_ZOOM_STATE_LAST: {
+                mFrames++;
+                mScale -= 0xcc;
+                s32 finishMatrix[4];
+                finishMatrix[0] = mScale;
+                finishMatrix[1] = 0;
+                finishMatrix[2] = 0;
+                finishMatrix[3] = mScale;
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, finishMatrix, 0x80, 0x60, 0, 0);
+                if (mFrames == 30) {
                     gScreenFaders.StartFadeOut(0, 5, 1);
                     gScreenFaders.StartFadeOut(1, 5, 1);
                 }
-                if (mUnk_18 == 35) {
-                    if (mUnk_24 < 0) {
+                if (mFrames == 35) {
+                    if (mNextBossIndex < 0) {
                         return SCENE_ID_CAPTURE;
                     }
-                    gSaveData.SetSceneArg(0, (s16) mUnk_24);
+                    gSaveData.SetSceneArg(0, (s16) mNextBossIndex);
                     return SCENE_ID_BOSS_PRODUCE;
                 }
                 break;
@@ -287,11 +287,11 @@ s32 CBossProduceScene::Update() {
 }
 
 void CBossProduceScene::Draw() {
-    mUnk_28.Draw();
+    mMenuManager.Draw();
 }
 
 void CBossProduceScene::func_v5() {}
 
 void CBossProduceScene::UpdateAfterVBlank(s32 a1) {
-    mUnk_28.ArrangeText();
+    mMenuManager.ArrangeText();
 }

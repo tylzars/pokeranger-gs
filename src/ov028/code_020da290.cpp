@@ -236,7 +236,7 @@ void CDemoWave::Init() {
     mCamera = &gCurrentDemoContext->mCamera;
     mRowWaveAngle = MATH_Rand16_i(&gRandContext, 0);
     MIi_CpuClear32(0, mHeights, 0x8c4);
-    mUnk_04 = 0x10001;
+    mDrawSortKey = 0x10001;
 }
 
 void CDemoWave::Release() {

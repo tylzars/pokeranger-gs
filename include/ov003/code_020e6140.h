@@ -6,50 +6,50 @@
 #include "main/code_02012fcc.h"
 
 class IDrawableListener;
-struct Unkov003_020e6be4Z;
+struct ChargePointGraphics;
 
 class CCaptureStylerChargePoint : public CDrawable {
 public:
-    CCaptureStylerChargePoint() : mUnk_14(0x1000), mUnk_1c(0) {}
+    CCaptureStylerChargePoint() : mBaseScale(0x1000), mPulseFrame(0) {}
     virtual ~CCaptureStylerChargePoint() {}
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     void DrawPulse(s32 a1);
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 0c */ s32 mX;
+    /* 10 */ s32 mY;
+    /* 14 */ s32 mBaseScale;
+    /* 18 */ s32 mPulseScale;
+    /* 1c */ s32 mPulseFrame;
 };
 
 class CCaptureDeltaChargePoint : public CDrawable {
 public:
     CCaptureDeltaChargePoint() {}
     virtual ~CCaptureDeltaChargePoint() {}
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     void DrawSpinning();
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
+    /* 0c */ s32 mX;
+    /* 10 */ s32 mY;
+    /* 14 */ s32 mSin;
+    /* 18 */ s32 mCos;
+    /* 1c */ u16 mAngle;
     /* 1e */ u8 pad_1e[0x2];
 };
 
 struct TexturePalette;
 
-struct Unkov003_020e6be4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ class CTexture *mUnk_04;
-    /* 8 */ struct TexturePalette *mUnk_08;
+struct ChargePointGraphics {
+    /* 0 */ s32 mCommandListSize;
+    /* 4 */ class CTexture *mTexture;
+    /* 8 */ struct TexturePalette *mTexturePalette;
 };
 
 extern const s32 gChargePulseScales[];
 extern const s32 gHighChargePulseScales[];
-extern struct Unkov003_020e6be4Z gChargePointGraphics;
+extern struct ChargePointGraphics gChargePointGraphics;
 class CNCGRFile;
 class CNCLRFile;
 extern class CNCLRFile gChargePointNclr;

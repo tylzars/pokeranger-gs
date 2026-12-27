@@ -8,19 +8,19 @@ _ZN15CNameEntryScene6UpdateEv kind:function(arm,size=0x748) addr:0x020d0aa8
 _ZN15CNameEntryScene4DrawEv kind:function(arm,size=0x10) addr:0x020d11f0
 _ZN15CNameEntryScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d1200
 _ZN15CNameEntryScene17UpdateAfterVBlankEi kind:function(arm,size=0x10) addr:0x020d1204
-_ZN15CNameEntryScene19func_ov020_020d1214Ev kind:function(arm,size=0x1d8) addr:0x020d1214
-_ZN15CNameEntryScene19func_ov020_020d13ecEv kind:function(arm,size=0xe0) addr:0x020d13ec
-_ZN15CNameEntryScene19func_ov020_020d14ccEv kind:function(arm,size=0x328) addr:0x020d14cc
-_ZN15CNameEntryScene19func_ov020_020d17f4Ev kind:function(arm,size=0x84) addr:0x020d17f4
-_ZN15CNameEntryScene19func_ov020_020d1878Ev kind:function(arm,size=0xa0) addr:0x020d1878
-_ZN15CNameEntryScene19func_ov020_020d1918Ei kind:function(arm,size=0x2e8) addr:0x020d1918
-_ZN15CNameEntryScene19func_ov020_020d1c00Ei kind:function(arm,size=0x14c) addr:0x020d1c00
-_ZN15CNameEntryScene19func_ov020_020d1d4cEv kind:function(arm,size=0x78) addr:0x020d1d4c
-_ZN15CNameEntryScene19func_ov020_020d1dc4Ev kind:function(arm,size=0x220) addr:0x020d1dc4
-_ZN15CNameEntryScene19func_ov020_020d1fe4Eiii kind:function(arm,size=0x11c) addr:0x020d1fe4
-_ZN15CNameEntryScene19func_ov020_020d2100Ev kind:function(arm,size=0x78) addr:0x020d2100
-_ZN15CNameEntryScene19func_ov020_020d2178Ev kind:function(arm,size=0x1b0) addr:0x020d2178
-_ZN15CNameEntryScene19func_ov020_020d2328Ev kind:function(arm,size=0x298) addr:0x020d2328
+_ZN15CNameEntryScene16UpdatePageSelectEv kind:function(arm,size=0x1d8) addr:0x020d1214
+_ZN15CNameEntryScene19UpdatePressedButtonEv kind:function(arm,size=0xe0) addr:0x020d13ec
+_ZN15CNameEntryScene14UpdateKeyInputEv kind:function(arm,size=0x328) addr:0x020d14cc
+_ZN15CNameEntryScene16UpdateTouchInputEv kind:function(arm,size=0x84) addr:0x020d17f4
+_ZN15CNameEntryScene12UpdateCursorEv kind:function(arm,size=0xa0) addr:0x020d1878
+_ZN15CNameEntryScene11PressButtonEi kind:function(arm,size=0x2e8) addr:0x020d1918
+_ZN15CNameEntryScene16GetConvertedCharEi kind:function(arm,size=0x14c) addr:0x020d1c00
+_ZN15CNameEntryScene18RefreshPageButtonsEv kind:function(arm,size=0x78) addr:0x020d1d4c
+_ZN15CNameEntryScene12DrawPageKeysEv kind:function(arm,size=0x220) addr:0x020d1dc4
+_ZN15CNameEntryScene11SetNameCharEiii kind:function(arm,size=0x11c) addr:0x020d1fe4
+_ZN15CNameEntryScene15UpdateNameSlotsEv kind:function(arm,size=0x78) addr:0x020d2100
+_ZN15CNameEntryScene9StoreNameEv kind:function(arm,size=0x1b0) addr:0x020d2178
+_ZN15CNameEntryScene14TryOpenConfirmEv kind:function(arm,size=0x298) addr:0x020d2328
 @5211 kind:data(any) addr:0x020d25c0 local
 @5202 kind:data(any) addr:0x020d25d8 local
 @4849 kind:data(any) addr:0x020d25f0 local

@@ -52,8 +52,8 @@ void CEnvEffectPokemonTeleport::Reset() {
     } while (v1 < 4);
     mParticleCount = 2;
     mDepthCount = 2;
-    mParticles = (struct Unk0203b020Z *) AllocMemory(mParticleCount * 0x60, 4);
-    mParticleSprites = (struct Unk0203ad40B *) AllocMemory(mParticleCount * 0x60, 4);
+    mParticles = (struct EffectParticle *) AllocMemory(mParticleCount * 0x60, 4);
+    mParticleSprites = (struct EffectSprite *) AllocMemory(mParticleCount * 0x60, 4);
 }
 
 void CEnvEffectPokemonTeleport::Setup(void *data) {
@@ -102,10 +102,10 @@ const struct AlphaRampPreset gTeleportSecondAlphaRamp = {0, {0, 0}, 0x800, 0, 0}
 
 void CEnvEffectPokemonTeleport::Advance() {
     s32 state __attribute__((aligned(4)));
-    Unk0203b020Z *startParticle;
+    EffectParticle *startParticle;
     s32 i;
-    Unk0203b020Z *particle;
-    struct Unk0203ad40B *sprite;
+    EffectParticle *particle;
+    struct EffectSprite *sprite;
     s32 j;
 
     state = mState;
@@ -118,8 +118,8 @@ void CEnvEffectPokemonTeleport::Advance() {
                 mState = TELEPORT_STATE_SHOWN;
                 startParticle = mParticles;
                 for (i = 0; i < 2; i++) {
-                    InitScaleAnimFromPreset(&gTeleportScaleAnims[i], &startParticle->mUnk_20);
-                    startParticle->mUnk_20.mValues.mIsPingPong = TRUE;
+                    InitScaleAnimFromPreset(&gTeleportScaleAnims[i], &startParticle->mScaleAnim);
+                    startParticle->mScaleAnim.mValues.mIsPingPong = TRUE;
                     startParticle++;
                 }
             }
@@ -143,23 +143,23 @@ void CEnvEffectPokemonTeleport::Advance() {
     particle = mParticles;
     sprite = mParticleSprites;
     for (j = 0; j < 2; j++) {
-        if (sprite->mUnk_0c == TRUE) {
-            sprite->mUnk_10 = sprite->mUnk_10 + sprite->mUnk_12;
+        if (sprite->mIsRotated == TRUE) {
+            sprite->mAngle = sprite->mAngle + sprite->mAnglePerCall;
         }
         if (mState == TELEPORT_STATE_SHOWN) {
-            particle->mUnk_20.AdvanceUniform(TRUE);
-            mScaleAnim.mValues.mScaleX = particle->mUnk_20.mValues.mScaleX;
-            mScaleAnim.mValues.mScaleY = particle->mUnk_20.mValues.mScaleY;
+            particle->mScaleAnim.AdvanceUniform(TRUE);
+            mScaleAnim.mValues.mScaleX = particle->mScaleAnim.mValues.mScaleX;
+            mScaleAnim.mValues.mScaleY = particle->mScaleAnim.mValues.mScaleY;
         }
         sprite++;
         particle++;
     }
 }
 
-void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *listener) {
+void CEnvEffectPokemonTeleport::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));
-    struct Unk0203ad40B *sprite;
-    struct Unk0203b020Z *particle;
+    struct EffectSprite *sprite;
+    struct EffectParticle *particle;
     s32 i;
     s32 fixedPivotX;
     s32 pivotScaleX;
@@ -182,13 +182,13 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *listener) {
         particle = mParticles;
         while (i < 2) {
             G3_PushMtx();
-            mMaterial.mPolygonId = particle->mUnk_0c;
-            mMaterial.mAlpha = sprite->mUnk_54.mAlpha;
+            mMaterial.mPolygonId = particle->mPolygonId;
+            mMaterial.mAlpha = sprite->mFade.mAlpha;
             BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             if (mState == TELEPORT_STATE_SHOWN) {
-                mScaleAnim.mValues.mScaleX = particle->mUnk_20.mValues.mScaleX;
-                mScaleAnim.mValues.mScaleY = particle->mUnk_20.mValues.mScaleY;
+                mScaleAnim.mValues.mScaleX = particle->mScaleAnim.mValues.mScaleX;
+                mScaleAnim.mValues.mScaleY = particle->mScaleAnim.mValues.mScaleY;
             }
             fixedPivotX = mPivotX << 0xc;
             s32 pivotY = mPivotY;
@@ -199,8 +199,8 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *listener) {
             scaledPivotY = FX_Mul(fixedPivotY, pivotScaleY) >> 0xc;
             translateY = mY;
             G3_Translate(mX, translateY, 0);
-            if (sprite->mUnk_0c == TRUE) {
-                angleIndex = sprite->mUnk_10 >> 4 << 1;
+            if (sprite->mIsRotated == TRUE) {
+                angleIndex = sprite->mAngle >> 4 << 1;
                 G3_RotZ(FX_SinCosTable_[angleIndex], FX_SinCosTable_[angleIndex + 1]);
             }
             G3_Translate(-scaledPivotX, -scaledPivotY, 0);
@@ -228,8 +228,8 @@ void CEnvEffectPokemonTeleport::Stop() {
 }
 
 void CEnvEffectPokemonTeleport::InitParticles(s32 unused) {
-    struct Unk0203b020Z *particle __attribute__((aligned(4)));
-    struct Unk0203ad40B *sprite;
+    struct EffectParticle *particle __attribute__((aligned(4)));
+    struct EffectSprite *sprite;
     s32 i;
     s32 width;
     s32 height;
@@ -238,38 +238,38 @@ void CEnvEffectPokemonTeleport::InitParticles(s32 unused) {
     particle = mParticles;
     sprite = mParticleSprites;
     while (i < 2) {
-        sprite->mUnk_54.mPresetIndex = mAlphaRamp.mPresetIndex;
-        sprite->mUnk_54.mMode = mAlphaRamp.mMode;
-        sprite->mUnk_54.mUnk_02 = mAlphaRamp.mUnk_02;
-        sprite->mUnk_54.mAlpha = mAlphaRamp.mAlpha;
-        sprite->mUnk_54.mGoalLevel = mAlphaRamp.mGoalLevel;
-        sprite->mUnk_54.mLevel = mAlphaRamp.mLevel;
-        sprite->mUnk_54.mLevelPerFrame = mAlphaRamp.mLevelPerFrame;
+        sprite->mFade.mPresetIndex = mAlphaRamp.mPresetIndex;
+        sprite->mFade.mMode = mAlphaRamp.mMode;
+        sprite->mFade.mUnk_02 = mAlphaRamp.mUnk_02;
+        sprite->mFade.mAlpha = mAlphaRamp.mAlpha;
+        sprite->mFade.mGoalLevel = mAlphaRamp.mGoalLevel;
+        sprite->mFade.mLevel = mAlphaRamp.mLevel;
+        sprite->mFade.mLevelPerFrame = mAlphaRamp.mLevelPerFrame;
         width = mWidth;
-        sprite->mUnk_04 = 0x80 - width / 2;
+        sprite->mX = 0x80 - width / 2;
         height = mHeight;
-        sprite->mUnk_08 = 0x60 - height / 2;
-        sprite->mUnk_0c = TRUE;
+        sprite->mY = 0x60 - height / 2;
+        sprite->mIsRotated = TRUE;
         if (i == 0) {
-            sprite->mUnk_10 = 0;
-            sprite->mUnk_12 = 0x80;
-            InitAlphaRamp(&gTeleportFirstAlphaRamp, &sprite->mUnk_54);
+            sprite->mAngle = 0;
+            sprite->mAnglePerCall = 0x80;
+            InitAlphaRamp(&gTeleportFirstAlphaRamp, &sprite->mFade);
         } else {
-            sprite->mUnk_10 = 0x4000;
-            sprite->mUnk_12 = 0x110;
-            InitAlphaRamp(&gTeleportSecondAlphaRamp, &sprite->mUnk_54);
+            sprite->mAngle = 0x4000;
+            sprite->mAnglePerCall = 0x110;
+            InitAlphaRamp(&gTeleportSecondAlphaRamp, &sprite->mFade);
         }
         sprite++;
-        particle->mUnk_0c = i + ((mInstanceIndex << 1) + 0x30);
+        particle->mPolygonId = i + ((mInstanceIndex << 1) + 0x30);
         particle++;
         i++;
     }
 }
 
-s32 CEnvEffectPokemonTeleport::func_v2(s32 depth, struct Vec2 *camera) {
+s32 CEnvEffectPokemonTeleport::SetupDraw(s32 depth, struct Vec2 *camera) {
     mUnk_3c8.mX = camera->mX;
     mUnk_3c8.mY = camera->mY;
-    CEnvEffectBase::func_v2(depth, camera);
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 void CEnvEffectPokemonTeleport::func_v28() {}

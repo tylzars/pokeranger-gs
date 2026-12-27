@@ -16,8 +16,8 @@ public:
                            s32 isColor0Transparent);
     CDemoLargeBmpMapLayerPlane();
     virtual ~CDemoLargeBmpMapLayerPlane();
-    virtual s32 func_v2(s32 depth, struct Vec2 *position);
-    virtual void func_v3(IDrawableListener *listener);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
     void SetTilePalette(s32 tileIndex, s32 plttAddress, s32 texFormat);
 
     /* 000c */ u8 mSetupList[0x60];
@@ -48,8 +48,8 @@ class CDemoLargeBmpMapLayerObjects : public CDrawable {
 public:
     CDemoLargeBmpMapLayerObjects();
     virtual ~CDemoLargeBmpMapLayerObjects();
-    virtual s32 func_v2(s32 depth, struct Vec2 *position);
-    virtual void func_v3(IDrawableListener *listener);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
     void AddObject(struct DemoLargeBmpMapObject *object, s32 layer);
 
     /* 0c */ struct DemoLargeBmpMapObject *mFirstObject;

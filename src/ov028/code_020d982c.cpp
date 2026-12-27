@@ -82,7 +82,7 @@
 
 CDemoGameTitleState::CDemoGameTitleState() {}
 
-void CDemoGameTitleState::func_v0(CDemoContext *contextParam) {
+void CDemoGameTitleState::Enter(CDemoContext *contextParam) {
     CDemoContext *context = contextParam;
     DemoScenery *scenery;
 
@@ -102,7 +102,7 @@ void CDemoGameTitleState::func_v0(CDemoContext *contextParam) {
     mState = DEMO_GAME_TITLE_STATE_SCRIPT;
 }
 
-void CDemoGameTitleState::func_v1(CDemoContext *context, s32 frames) {
+void CDemoGameTitleState::Proc(CDemoContext *context, s32 frames) {
     s32 nextSceneId;
     s32 exitSceneId;
 
@@ -124,11 +124,11 @@ void CDemoGameTitleState::func_v1(CDemoContext *context, s32 frames) {
     }
 }
 
-void CDemoGameTitleState::func_v5(CDemoContext *context) {}
+void CDemoGameTitleState::Leave(CDemoContext *context) {}
 
-void CDemoGameTitleState::func_v3() {}
+void CDemoGameTitleState::Draw() {}
 
-void CDemoGameTitleState::func_v4() {}
+void CDemoGameTitleState::UpdateAfterVBlank() {}
 
 void CDemoGameTitleState::NopReleaseResources(CDemoContext *context) {}
 

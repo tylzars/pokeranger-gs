@@ -99,7 +99,7 @@ static inline u8 func_ov002_0210d3ec_inline(u8 a) {
     return gCommuData.mPlayers[a].mPlayerSex;
 }
 
-void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
+void CCommuContext::InitField(FieldMapParams *mapParams) {
     gHeaps.SetCurrent(2);
     CCommuDataManager *commuData = gCommuDataManager;
     mPlayer = NULL;
@@ -144,12 +144,12 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     mapLocation->mAreaCount = commuData->mAreaMap.mAreaCount;
     mapLocation->mOwnAid = commuData->GetAid();
     mapLocation->mLockedExitArea = commuData->mAreaMap.mLockedExitArea;
-    mMapId = mapParams->mUnk_54;
-    mMapScreenFileId = mapParams->mUnk_50;
+    mMapId = mapParams->mMapId;
+    mMapScreenFileId = mapParams->mUpperScreenFileId;
     InitManagers(&capacities);
     gCommuPlayerManage.InitActors(4);
     mWarpPointManage->InitActors(9);
-    s32 ownIndex = mapParams->mUnk_80;
+    s32 ownIndex = mapParams->mAid;
     struct CActorDataManage *playerDataManage = &mPlayerDataManage;
     struct ActorData *treasureEffectData = playerDataManage->FindOrLoadData(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
     struct ActorData *firstSexData = playerDataManage->FindOrLoadData(0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
@@ -175,8 +175,8 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
             commuPlayer->HideText();
             continue;
         }
-        commuPlayer->SetPosition(&mapParams->mUnk_00_a[i].mUnk_08);
-        commuPlayer->mUnk_894 = mapParams->mUnk_00_a[i].mUnk_08;
+        commuPlayer->SetPosition(&mapParams->mPlayers[i].mPosition);
+        commuPlayer->mUnk_894 = mapParams->mPlayers[i].mPosition;
         commuPlayer->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
         gCommuData.mPlayers[i].mShownArea = 0xff;
         if (func_ov002_0210d3ec_inline(i) == 0) {
@@ -184,7 +184,7 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
         } else {
             commuPlayer->SetData(otherSexData, NULL);
         }
-        if (mapParams->mUnk_00_a[i].mUnk_00 != 0) {
+        if (mapParams->mPlayers[i].mIsSet != 0) {
             commuPlayer->Enable();
             commuPlayer->mMaxSpeed = 0x1800;
             if (func_ov002_0210d3ec_inline2(v12)) {
@@ -592,42 +592,42 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     s32 v3;
     s32 v2;
     CommuArea *area;
-    Unk02113de0 mapParams;
+    MapEnterParams mapParams;
 
     gFieldTouchManage.Reset();
     gFieldButtonManage.Reset();
     UnloadMap();
     MIi_CpuClearFast(0, &mapParams, sizeof(mapParams));
-    mapParams.mUnk_7c = commuData;
-    mapParams.mUnk_80 = commuData->GetAid();
+    mapParams.mCommuDataManager = commuData;
+    mapParams.mAid = commuData->GetAid();
     area = commuData->mAreaMap.GetArea(areaIndex);
-    mapParams.mUnk_54 = areaIndex;
-    mapParams.mUnk_56 = 1;
-    mapParams.mUnk_57 = area->mMapNumber;
-    mapParams.mUnk_58 = area->mMapSubNumber;
-    mapParams.mUnk_60 = area->mCollisionFileNumber;
-    mapParams.mUnk_62 = area->mPlacementFileNumber;
-    mapParams.mUnk_64 = 0xffff;
-    mapParams.mUnk_66 = 0xffff;
+    mapParams.mMapId = areaIndex;
+    mapParams.mMapLetterIndex = 1;
+    mapParams.mMapNumber = area->mMapNumber;
+    mapParams.mMapSubNumber = area->mMapSubNumber;
+    mapParams.mCollisionFileNumber = area->mCollisionFileNumber;
+    mapParams.mPlacementFileNumber = area->mPlacementFileNumber;
+    mapParams.mMapScriptNumber = 0xffff;
+    mapParams.mEventRectScriptNumber = 0xffff;
     mapParams.mUnk_68 = 0xffff;
-    mapParams.mUnk_6a = 0xffff;
-    mapParams.mUnk_59 = startPoint;
-    mapParams.mUnk_50 = area->mScreenFileId;
-    mapParams.mUnk_72 = 0;
-    mapParams.mUnk_74 = 0;
-    mapParams.mUnk_5a = 0;
-    mapParams.mUnk_5c = 0;
-    mapParams.mUnk_4c = 0x30000000;
-    mapParams.mUnk_6c = 0xffff;
-    mapParams.mUnk_6e = 0xffff;
-    mapParams.mUnk_70 = 0xffff;
+    mapParams.mEventScriptNumber = 0xffff;
+    mapParams.mStartPointNumber = startPoint;
+    mapParams.mUpperScreenFileId = area->mScreenFileId;
+    mapParams.mMapKind = 0;
+    mapParams.mWeather = 0;
+    mapParams.mStartX = 0;
+    mapParams.mStartY = 0;
+    mapParams.mFirstNpcId = 0x30000000;
+    mapParams.mNpcScriptNumber = 0xffff;
+    mapParams.mTargetObjectScriptNumber = 0xffff;
+    mapParams.mMessageFileNumber = 0xffff;
     if ((gCommuJumpPokemonPlacementsGuard & 1) == 0) {
         gCommuJumpPokemonPlacementsGuard |= 1;
     }
-    mapParams.mUnk_44 = FillPokemonPlacements(mapParams.mUnk_54, gCommuJumpPokemonPlacements, commuData);
-    mapParams.mUnk_40 = gCommuJumpPokemonPlacements;
-    mapParams.mUnk_48 = area->mFirstActorIndex + 0x20000000;
-    SetupMap((Unk0203f4a8 *) &mapParams);
+    mapParams.mPokemonPlacementCount = FillPokemonPlacements(mapParams.mMapId, gCommuJumpPokemonPlacements, commuData);
+    mapParams.mPokemonPlacements = gCommuJumpPokemonPlacements;
+    mapParams.mFirstObjectId = area->mFirstActorIndex + 0x20000000;
+    SetupMap((FieldMapParams *) &mapParams);
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (commuData->IsConnected(playerIndex) != 0) {
             party = GetPlayerParty(playerIndex);
@@ -711,16 +711,16 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
 
-void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
-    Unk0203f4a8 *params = mapParams;
+void CCommuContext::SetupMap(FieldMapParams *mapParams) {
+    FieldMapParams *params = mapParams;
 
     gEnvEffectManage.LoadMapEffects(mapParams);
-    mMapId = params->mUnk_54;
-    mMapScreenFileId = params->mUnk_50;
+    mMapId = params->mMapId;
+    mMapScreenFileId = params->mUpperScreenFileId;
     LoadMapContents(params, 0x1fffe0, TRUE);
 
-    CCommuDataManager *commuData = params->mUnk_7c;
-    commuData->mAreaMap.GetArea(params->mUnk_54);
+    CCommuDataManager *commuData = params->mCommuDataManager;
+    commuData->mAreaMap.GetArea(params->mMapId);
     void *startLayer = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
     u8 mapId = mMapId;
     struct CommuPlayerState *playerState = &gCommuData.mPlayers[commuData->GetAid()].mPlayerState;
@@ -756,7 +756,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
                     type = 3;
                     break;
                 default:
-                    if (params->mUnk_54 == commuData->mAreaMap.mGoalArea) {
+                    if (params->mMapId == commuData->mAreaMap.mGoalArea) {
                         markerData = lockedOrGoalData;
                         type = 1;
                     } else {
@@ -799,11 +799,11 @@ void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
     CFieldTargetObjectManage *targetObjects = func_v9_inline();
     struct ActorData *boxData = mMapActorDataManage.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     objectCount = gCommuData.mAreaObjectCount;
-    nextObjectId = params->mUnk_48 + targetObjects->mActorCount;
+    nextObjectId = params->mFirstObjectId + targetObjects->mActorCount;
     TargetObjectParam *boxParam = gTargetObjectParamTable.GetEntry(0x10c);
 
     for (s32 i = 0; i < objectCount; i++) {
-        if (params->mUnk_54 == gCommuData.mAreaObjects[i].mArea) {
+        if (params->mMapId == gCommuData.mAreaObjects[i].mArea) {
             CFieldTargetObject *box = targetObjects->AddTargetObject(26);
             box->mUnk_08 = nextObjectId;
             nextObjectId++;

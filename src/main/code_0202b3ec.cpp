@@ -289,7 +289,7 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
 typedef s32 (*FN)(...);
 
 // non-matching: regs, sched
-void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
+void CEnvEffectEncounter::SubmitDraw(IDrawableListener *a1) {
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
     struct EncounterParticleGroup *v2;

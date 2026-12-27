@@ -98,17 +98,17 @@ s32 FieldButtonManage::Add(CFieldButtonable *buttonable, BOOL isFront) {
     if (isAdded != 0) {
         nextNode = mListHead;
         previousNode = NULL;
-        for (; nextNode; nextNode = nextNode->mUnk_08) {
-            if (nextNode->mUnk_0c <= buttonable->mUnk_0c) {
+        for (; nextNode; nextNode = nextNode->mNext) {
+            if (nextNode->mPriority <= buttonable->mPriority) {
                 break;
             }
             previousNode = nextNode;
         }
-        buttonable->mUnk_08 = nextNode;
+        buttonable->mNext = nextNode;
         if (!previousNode) {
             mListHead = buttonable;
         } else {
-            previousNode->mUnk_08 = buttonable;
+            previousNode->mNext = buttonable;
         }
     }
     return 0;
@@ -138,8 +138,8 @@ void FieldButtonManage::Update(CFieldContext *context) {
     repeatKeys = padKey->mRepeat & 0x2fff;
     activeKeys = pressedKeys | downKeys | releasedKeys | repeatKeys;
     if (activeKeys != 0) {
-        for (buttonable = self->mListHead; buttonable && activeKeys != 0; buttonable = buttonable->mUnk_08) {
-            listener = buttonable->mUnk_04;
+        for (buttonable = self->mListHead; buttonable && activeKeys != 0; buttonable = buttonable->mNext) {
+            listener = buttonable->mListener;
             if (listener) {
                 wantedKeys = listener->GetWantedKeys(activeKeys);
                 if (wantedKeys != 0) {

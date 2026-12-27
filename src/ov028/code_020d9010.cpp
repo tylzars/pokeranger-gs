@@ -93,7 +93,7 @@ static inline void SetVisiblePlane_inline(s32 planes) {
 static inline void RunDemoScriptFunction_inline(CDemoContext *context, const char *name) {
     context->mScriptPlayer.RunFunction((s8 *) name);
 }
-void CDemoTitleState::func_v0(CDemoContext *contextParam) {
+void CDemoTitleState::Enter(CDemoContext *contextParam) {
     CDemoContext *context = contextParam;
     CDemoColorFilter *colorFilter;
 
@@ -113,14 +113,14 @@ void CDemoTitleState::func_v0(CDemoContext *contextParam) {
     context->mFlags |= (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
     RunDemoScriptFunction_inline(context, "init");
     context->mScriptPlayer.StartFunction((s8 *) "title_scene");
-    mUnk_04 = DEMO_TITLE_STATE_SCRIPT;
+    mState = DEMO_TITLE_STATE_SCRIPT;
 }
 
-void CDemoTitleState::func_v1(CDemoContext *contextParam, s32 frames) {
+void CDemoTitleState::Proc(CDemoContext *contextParam, s32 frames) {
     CDemoContext *context = contextParam;
     s32 state;
 
-    state = mUnk_04;
+    state = mState;
     switch (state) {
         case DEMO_TITLE_STATE_SCRIPT:
             if (context->mScriptPlayer.Update() == 2) {
@@ -135,7 +135,7 @@ void CDemoTitleState::func_v1(CDemoContext *contextParam, s32 frames) {
             }
             gScreenFaders.StartFadeOut(0, 8, 1);
             gScreenFaders.StartFadeOut(1, 8, 1);
-            mUnk_04 = DEMO_TITLE_STATE_FADE_OUT;
+            mState = DEMO_TITLE_STATE_FADE_OUT;
             break;
         case DEMO_TITLE_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) != FALSE) {
@@ -151,11 +151,11 @@ void CDemoTitleState::func_v1(CDemoContext *contextParam, s32 frames) {
     }
 }
 
-void CDemoTitleState::func_v5(CDemoContext *context) {}
+void CDemoTitleState::Leave(CDemoContext *context) {}
 
-void CDemoTitleState::func_v3() {}
+void CDemoTitleState::Draw() {}
 
-void CDemoTitleState::func_v4() {}
+void CDemoTitleState::UpdateAfterVBlank() {}
 
 void CDemoTitleState::ReleaseResources(CDemoContext *context) {
     context->mActorDataManage.DeleteAllData();

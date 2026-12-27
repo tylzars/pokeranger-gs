@@ -82,7 +82,7 @@
 
 CDemoSignState::CDemoSignState() {}
 
-void CDemoSignState::func_v0(CDemoContext *contextParam) {
+void CDemoSignState::Enter(CDemoContext *contextParam) {
     CDemoContext *context = contextParam;
     CDemoColorFilter *colorFilter;
     s32 backupError;
@@ -131,7 +131,7 @@ void CDemoSignState::func_v0(CDemoContext *contextParam) {
     }
 }
 
-void CDemoSignState::func_v1(CDemoContext *contextParam, s32 frames) {
+void CDemoSignState::Proc(CDemoContext *contextParam, s32 frames) {
     CDemoContext *context = contextParam;
     s32 state;
 
@@ -168,18 +168,18 @@ void CDemoSignState::func_v1(CDemoContext *contextParam, s32 frames) {
     }
 }
 
-void CDemoSignState::func_v5(CDemoContext *context) {
+void CDemoSignState::Leave(CDemoContext *context) {
     gTutorialManage.ReleaseTutorial();
     context->mActorDataManage.DeleteAllData();
     context->mObjectManage->DisableAllObjects();
 }
 
-void CDemoSignState::func_v3() {
+void CDemoSignState::Draw() {
     ((CTutorialManage *) &gTutorialManage)->Draw();
     mLine.Draw();
 }
 
-void CDemoSignState::func_v4() {
+void CDemoSignState::UpdateAfterVBlank() {
     if (mNeedsVramSetup == FALSE) {
         return;
     }

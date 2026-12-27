@@ -78,18 +78,18 @@ void CRenderer::AddDrawable(CDrawable *drawable) {
     prev = NULL;
     if (next) {
         for (; next;) {
-            if (next->mUnk_04 > drawable->mUnk_04) {
+            if (next->mDrawSortKey > drawable->mDrawSortKey) {
                 break;
             }
             prev = next;
-            next = next->mUnk_08;
+            next = next->mNext;
         }
     }
-    drawable->mUnk_08 = next;
+    drawable->mNext = next;
     if (!prev) {
         mFirstDrawable = drawable;
     } else {
-        prev->mUnk_08 = drawable;
+        prev->mNext = drawable;
     }
 }
 
@@ -110,11 +110,11 @@ void CRenderer::Draw() {
     }
     s32 matrixIndex = 0;
     reg_G3_MTX_PUSH = matrixIndex;
-    for (drawable = mFirstDrawable; drawable; drawable = drawable->mUnk_08) {
+    for (drawable = mFirstDrawable; drawable; drawable = drawable->mNext) {
         current = drawable;
-        matrixIndex += current->func_v2(matrixIndex, (struct Vec2 *) mCamera);
+        matrixIndex += current->SetupDraw(matrixIndex, (struct Vec2 *) mCamera);
         drawn = drawable;
-        drawn->func_v3(NULL);
+        drawn->SubmitDraw(NULL);
     }
     G3_PopMtx(1);
 }

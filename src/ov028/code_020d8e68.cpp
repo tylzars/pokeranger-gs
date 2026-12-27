@@ -85,7 +85,7 @@
 #define DEMO_SKY_STATE_FADE_OUT 2
 CDemoSkyState::CDemoSkyState() {}
 
-void CDemoSkyState::func_v0(CDemoContext *contextParam) {
+void CDemoSkyState::Enter(CDemoContext *contextParam) {
     CDemoContext *context = contextParam;
     DemoScenery *scenery;
     u32 visiblePlanes;
@@ -102,29 +102,29 @@ void CDemoSkyState::func_v0(CDemoContext *contextParam) {
     GX_SetVisiblePlane(visiblePlanes | 2);
     context->mFlags = context->mFlags | DEMO_FLAG_LOOP_SOUND;
     context->mScriptPlayer.StartFunction((s8 *) "sky_scene");
-    mUnk_04 = DEMO_SKY_STATE_SCRIPT;
+    mState = DEMO_SKY_STATE_SCRIPT;
 }
 
-void CDemoSkyState::func_v1(CDemoContext *contextParam, s32 frames) {
+void CDemoSkyState::Proc(CDemoContext *contextParam, s32 frames) {
     CDemoContext *context = contextParam;
     s32 state;
 
-    state = mUnk_04;
+    state = mState;
     switch (state) {
         case DEMO_SKY_STATE_SCRIPT:
             if (context->mScriptPlayer.Update() == 2) {
-                mUnk_04 = DEMO_SKY_STATE_START_FADE_OUT;
+                mState = DEMO_SKY_STATE_START_FADE_OUT;
                 return;
             }
             if (PlaySoundIfInputPressed(context, 0x2fff) == TRUE) {
-                mUnk_04 = DEMO_SKY_STATE_START_FADE_OUT;
+                mState = DEMO_SKY_STATE_START_FADE_OUT;
             }
             break;
         case DEMO_SKY_STATE_START_FADE_OUT:
             context->mFlags = context->mFlags & ~DEMO_FLAG_KEEP_STREAM;
             gScreenFaders.StartFadeOut(0, 4, 2);
             gScreenFaders.StartFadeOut(1, 4, 2);
-            mUnk_04 = DEMO_SKY_STATE_FADE_OUT;
+            mState = DEMO_SKY_STATE_FADE_OUT;
             break;
         case DEMO_SKY_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
@@ -134,15 +134,15 @@ void CDemoSkyState::func_v1(CDemoContext *contextParam, s32 frames) {
     }
 }
 
-void CDemoSkyState::func_v5(CDemoContext *context) {
+void CDemoSkyState::Leave(CDemoContext *context) {
     context->mActorDataManage.DeleteAllData();
     context->mTextureDataManage.DeleteAllData();
     context->mObjectManage->DisableAllObjects();
     context->mScenery->Release();
 }
 
-void CDemoSkyState::func_v3() {}
+void CDemoSkyState::Draw() {}
 
-void CDemoSkyState::func_v4() {}
+void CDemoSkyState::UpdateAfterVBlank() {}
 
 CDemoSkyState gDemoSkyState;

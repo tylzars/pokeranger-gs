@@ -81,11 +81,11 @@
 
 CDemoWaterState::CDemoWaterState() {}
 
-void CDemoWaterState::func_v0(CDemoContext *contextParam) {
+void CDemoWaterState::Enter(CDemoContext *contextParam) {
     CDemoContext *context = contextParam;
     u32 visiblePlanes;
 
-    mMap.mUnk_04 = 0x80000000;
+    mMap.mDrawSortKey = 0x80000000;
     context->mCamera.mView.mPos.mX = 0x100000;
     context->mCamera.mView.mPos.mY = 0x270000;
     mMap.LoadMap(0, 1, 0, 0x100, 0x2f0);
@@ -99,7 +99,7 @@ void CDemoWaterState::func_v0(CDemoContext *contextParam) {
 }
 
 // non-matching: sched
-void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
+void CDemoWaterState::Proc(CDemoContext *param_1, s32 a2) {
     CDemoContext *a1 = param_1;
     s32 v2;
     s32 v3;
@@ -130,13 +130,13 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
     }
 }
 
-void CDemoWaterState::func_v5(CDemoContext *context) {
+void CDemoWaterState::Leave(CDemoContext *context) {
     mMap.ReleaseDataWrapper();
     context->mActorDataManage.DeleteAllData();
     context->mObjectManage->DisableAllObjects();
 }
 
-void CDemoWaterState::func_v3() {
+void CDemoWaterState::Draw() {
     mMap.AddDrawablesAt(&gCurrentDemoContext->mCamera.mView.mPos);
 }
 

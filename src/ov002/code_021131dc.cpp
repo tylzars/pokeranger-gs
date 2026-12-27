@@ -225,15 +225,15 @@ void CCommuTextPrimitive::SetScale(struct Vec2 scale) {
 }
 
 CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
-    mUnk_2dcc.mUnk_04 = this;
-    mUnk_2dcc.mUnk_0c = 0x9000;
-    mUnk_2de0.mUnk_04 = this;
+    mTouchable.mListener = this;
+    mTouchable.mPriority = 0x9000;
+    mButtonable.mListener = this;
 }
 
 void CCommuFieldPlayerGauge::UpdateGauge(s32 frameStep) {
     CPlayerGauge::UpdateGauge(frameStep);
-    gFieldTouchManage.Add(&mUnk_2dcc, TRUE);
-    gFieldButtonManage.Add(&mUnk_2de0, TRUE);
+    gFieldTouchManage.Add(&mTouchable, TRUE);
+    gFieldButtonManage.Add(&mButtonable, TRUE);
 }
 
 s32 CCommuFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
@@ -243,8 +243,8 @@ s32 CCommuFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
     worldPos.mX = x;
     worldPos.mY = y;
     WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &worldPos, &screenPos);
-    mUnk_2de0.mUnk_10 = CheckEnabledButtonTouchAt(screenPos.mX >> 12, screenPos.mY >> 12, FALSE);
-    switch (mUnk_2de0.mUnk_10) {
+    mButtonable.mTouchState = CheckEnabledButtonTouchAt(screenPos.mX >> 12, screenPos.mY >> 12, FALSE);
+    switch (mButtonable.mTouchState) {
         case PLAYER_GAUGE_BUTTON_RIGHT:
             return 1;
     }
@@ -254,13 +254,13 @@ s32 CCommuFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
 s32 CCommuFieldPlayerGauge::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
 
     if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != FALSE &&
-        mUnk_2de0.mUnk_10 == PLAYER_GAUGE_BUTTON_RIGHT) {
+        mButtonable.mTouchState == PLAYER_GAUGE_BUTTON_RIGHT) {
         if (mButtonVariant == 0) {
             gCommuData.mShowsPlayerText = 0;
         } else {
             gCommuData.mShowsPlayerText = 1;
         }
-        PressButton(mUnk_2de0.mUnk_10);
+        PressButton(mButtonable.mTouchState);
     }
     return 1;
 }

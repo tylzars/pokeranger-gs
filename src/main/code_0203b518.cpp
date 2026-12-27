@@ -45,8 +45,8 @@ void CEnvEffectEmitPrim::Reset() {
     s32 v1;
 
     v1 = 0;
-    self->mUnk_04 = v1;
-    self->mUnk_08 = 0;
+    self->mDrawSortKey = v1;
+    self->mNext = 0;
     self->mDepthCount = 1;
     self->mQuadListIndex = v1;
     self->mVisible = v1;
@@ -251,9 +251,9 @@ void CEnvEffectEmitPrim::Update(u32 frameCount) {
                     if (mEffectId == 0x2f) {
                         sortY += 0x1d;
                     }
-                    mUnk_04 = sortY;
+                    mDrawSortKey = sortY;
                 } else {
-                    mUnk_04 = sortY;
+                    mDrawSortKey = sortY;
                 }
             }
         }
@@ -273,7 +273,7 @@ void CEnvEffectEmitPrim::Update(u32 frameCount) {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectEmitPrim::func_v3(IDrawableListener *listener) {
+void CEnvEffectEmitPrim::SubmitDraw(IDrawableListener *listener) {
     CEnvEffectEmitPrim *self = this;
     s32 pivotX;
     s32 pivotY;
@@ -319,14 +319,14 @@ void CEnvEffectEmitPrim::SetPosition(struct Vec2 *position, s32 unused) {
     mY = position->mY >> 0xc;
 }
 
-s32 CEnvEffectEmitPrim::func_v2(s32 depth, struct Vec2 *camera) {
+s32 CEnvEffectEmitPrim::SetupDraw(s32 depth, struct Vec2 *camera) {
     Vec2 *cameraPos = camera;
     Vec2 cameraCopy = *cameraPos;
     mViewX = cameraCopy.mX >> 0xc;
     mViewY = cameraCopy.mY >> 0xc;
     mViewX = mViewX - 0x80;
     mViewY = mViewY - 0x60;
-    CEnvEffectBase::func_v2(depth, cameraPos);
+    CEnvEffectBase::SetupDraw(depth, cameraPos);
 }
 
 void CEnvEffectEmitPrim::Start() {

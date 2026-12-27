@@ -54,8 +54,8 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *actor) : mActor(actor) {}
-        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-        virtual void func_v3(IDrawableListener *a1);
+        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+        virtual void SubmitDraw(IDrawableListener *a1);
 
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;
@@ -87,8 +87,8 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *actor) : mActor(actor) {}
-        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-        virtual void func_v3(IDrawableListener *a1);
+        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+        virtual void SubmitDraw(IDrawableListener *a1);
 
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;

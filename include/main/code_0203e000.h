@@ -10,10 +10,10 @@ struct ActorData;
 class CFieldCaptureLine : public CDrawable {
 public:
     CFieldCaptureLine() : mPointCount(0), mLengthLimit(0x400000), mColor(0x3ff) {
-        mUnk_04 = 0x7fffffff;
+        mDrawSortKey = 0x7fffffff;
     }
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     void Clear();
     void SetData(struct ActorData *a1);
     BOOL ExtendTo(s32 a1, s32 a2);

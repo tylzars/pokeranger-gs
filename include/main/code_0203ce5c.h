@@ -23,13 +23,13 @@ public:
     virtual void SetDrawOrder(s32 a1);
     void SetupFromMapParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
 
-    /* cc */ s32 mUnk_cc;
-    /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mUnk_d4;
-    /* d8 */ s32 mUnk_d8;
-    /* dc */ s16 mUnk_dc;
-    /* de */ s16 mUnk_de;
-    /* e0 */ s16 mUnk_e0;
+    /* cc */ s32 mBurstCount;
+    /* d0 */ s32 mNextPolygonId;
+    /* d4 */ BOOL mHasForcedDrawOrder;
+    /* d8 */ s32 mForcedDrawOrder;
+    /* dc */ s16 mInterval;
+    /* de */ s16 mBaseInterval;
+    /* e0 */ s16 mIntervalSpread;
     /* e2 */ u8 pad_e2[0x2];
 };
 

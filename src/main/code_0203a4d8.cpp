@@ -117,7 +117,7 @@ void CEnvEffectWaterGameFilter::Advance() {
     mUpdateFrames = 0;
 }
 
-void CEnvEffectWaterGameFilter::func_v3(IDrawableListener *listener) {
+void CEnvEffectWaterGameFilter::SubmitDraw(IDrawableListener *listener) {
     s32 scaleY;
     s32 scrollY;
 
@@ -152,8 +152,8 @@ void CEnvEffectWaterGameFilter::Stop() {
     mState = WATER_FILTER_STATE_FADE_OUT;
 }
 
-s32 CEnvEffectWaterGameFilter::func_v2(s32 depth, struct Vec2 *position) {
-    CEnvEffectBase::func_v2(depth, position);
+s32 CEnvEffectWaterGameFilter::SetupDraw(s32 depth, struct Vec2 *position) {
+    CEnvEffectBase::SetupDraw(depth, position);
 }
 
 CEnvEffectWaterGameFilter::~CEnvEffectWaterGameFilter() {}

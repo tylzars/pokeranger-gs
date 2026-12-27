@@ -10,38 +10,38 @@
 
 class IDrawableListener;
 struct AlphaRamp;
-struct Unk0203ad40B;
-struct Unk0203b020Z;
+struct EffectSprite;
+struct EffectParticle;
 struct AlphaRampPreset;
 
-struct Unk0203ad40B {
-    /* 00 */ u16 mUnk_00;
+struct EffectSprite {
+    /* 00 */ u16 mAlpha;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ BOOL mIsRotated;
+    /* 10 */ u16 mAngle;
+    /* 12 */ u16 mAnglePerCall;
     /* 14 */ u8 pad_14[0x38];
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ u16 mUnk_4e;
+    /* 4c */ u16 mTexS;
+    /* 4e */ u16 mTexT;
     /* 50 */ u8 pad_50[0x4];
-    /* 54 */ struct AlphaRamp mUnk_54;
+    /* 54 */ struct AlphaRamp mFade;
 };
 
-struct Unk0203b020Z {
+struct EffectParticle {
     /* 0 */ u8 pad_00[0xc];
-    /* c */ u16 mUnk_0c;
+    /* c */ u16 mPolygonId;
     /* e */ u8 pad_0e[0x12];
-    /* 20 */ struct ScaleAnim mUnk_20;
+    /* 20 */ struct ScaleAnim mScaleAnim;
 };
 
 class CEnvEffectPokemonTeleport : public CEnvEffMassPrimBase {
 public:
     CEnvEffectPokemonTeleport();
     virtual ~CEnvEffectPokemonTeleport();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);

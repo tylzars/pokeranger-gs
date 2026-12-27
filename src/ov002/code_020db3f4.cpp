@@ -13,7 +13,7 @@ void CFieldNormalStateBase::Enter(CFieldContext *context) {
     if (mPlayerControl) {
         player = fieldContext->GetPlayer(-1);
         control = mPlayerControl;
-        control->mButtonable.mUnk_10 = 0;
+        control->mButtonable.mTouchState = 0;
         control->mHasKeyInput = FALSE;
         control->mPlayer = player;
         control->mCamera = &fieldContext->mCamera;

@@ -32,13 +32,14 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
+#include "main/code_02005188.h"
 
 void CRetryScene::LoadResource() {
-    CRetryScene *a0 = this;
-    s32 v1;
-    s32 v2;
+    CRetryScene *scene = this;
+    s32 isDownloadMission;
+    s32 firstState;
 
-    v1 = gSaveData.GetSaveValue_inline()->mIsDownloadMission;
+    isDownloadMission = gSaveData.GetSaveValue_inline()->mIsDownloadMission;
     gSaveData.ResetSaveData();
     gSoundManager.ResetSavedStates();
     gMessageWindow.Init(1, 0, 1);
@@ -49,23 +50,23 @@ void CRetryScene::LoadResource() {
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    struct BgFiles b0;
-    b0.Unload();
-    b0.mBg = 4;
-    b0.LoadFile(&b0.mCharFile, 0xb72, 0);
-    b0.LoadFile(&b0.mScreenFile, 0xb71, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0xb73, 0);
+    struct BgFiles bgFiles;
+    bgFiles.Unload();
+    bgFiles.mBg = 4;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0xb72, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0xb71, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0xb73, NULL);
     DC_StoreAll();
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
-    v2 = v1 != 0 ? 5 : 0;
-    a0->mUnk_10 = v2;
-    a0->mUnk_14 = SCENE_ID_DEMO;
-    a0->mUnk_18 = 0;
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
+    firstState = isDownloadMission != 0 ? RETRY_STATE_WAIT_FADE : RETRY_STATE_LOAD;
+    scene->mState = firstState;
+    scene->mNextSceneId = SCENE_ID_DEMO;
+    scene->mEraseCount = 0;
 }
 
 void CRetryScene::ReleaseResource() {
@@ -76,103 +77,103 @@ void CRetryScene::ReleaseResource() {
 }
 
 s32 CRetryScene::Update() {
-    MessageWindow *v1 = &gMessageWindow;
-    s32 v2;
+    MessageWindow *messageWindow = &gMessageWindow;
+    s32 result;
 
-    v1->Update();
-    switch (mUnk_10) {
-        case 0:
+    messageWindow->Update();
+    switch (mState) {
+        case RETRY_STATE_LOAD:
             GetBackupScript()->StartFullLoad(0);
-            mUnk_10 = 1;
+            mState = RETRY_STATE_WAIT_LOAD;
             break;
-        case 1:
-            v2 = GetBackupScript()->UpdateBackup() & 0xff;
-            if (v2 != 0) {
-                if (v2 & 0x80) {
-                    switch (v2 & ~0x80) {
-                        case 0:
-                        case 1:
-                        case 2:
-                        case 8:
-                            mUnk_10 = 6;
+        case RETRY_STATE_WAIT_LOAD:
+            result = GetBackupScript()->UpdateBackup() & 0xff;
+            if (result != BACKUP_RESULT_BUSY) {
+                if (result & BACKUP_RESULT_ERROR) {
+                    switch (result & ~BACKUP_RESULT_ERROR) {
+                        case BACKUP_ERROR_NONE:
+                        case BACKUP_ERROR_OPEN:
+                        case BACKUP_ERROR_HEADER_READ_START:
+                        case BACKUP_ERROR_DATA_READ_START:
+                            mState = RETRY_STATE_ERROR_MESSAGE;
                             break;
-                        case 0xa:
-                            mUnk_10 = 5;
+                        case BACKUP_ERROR_NO_SAVE:
+                            mState = RETRY_STATE_WAIT_FADE;
                             break;
-                        case 3:
-                        case 9:
+                        case BACKUP_ERROR_HEADER_READ:
+                        case BACKUP_ERROR_DATA_READ:
                         case 0xb:
-                            mUnk_10 = 8;
+                            mState = RETRY_STATE_ERASE;
                             break;
                     }
                 } else {
-                    mUnk_10 = 2;
+                    mState = RETRY_STATE_ASK;
                 }
                 GetBackupScript()->DeleteBackupManager();
             }
             break;
-        case 2:
+        case RETRY_STATE_ASK:
             gScreenFaders.StartFadeIn(0, 0, 0);
             gScreenFaders.StartFadeIn(1, 0, 0);
-            v1->StartMessage(0x100010e, 0x3f, 0, 1, 0, TRUE, 1, FALSE);
-            mUnk_10 = 3;
+            messageWindow->StartMessage(0x100010e, 0x3f, 0, 1, 0, TRUE, 1, FALSE);
+            mState = RETRY_STATE_WAIT_CHOICE;
             break;
-        case 3:
-            if (v1->IsMessageActive() == 0 && v1->UpdateChoice() == 0) {
-                if (v1->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    mUnk_14 = SCENE_ID_FIELD;
+        case RETRY_STATE_WAIT_CHOICE:
+            if (messageWindow->IsMessageActive() == FALSE && messageWindow->UpdateChoice() == 0) {
+                if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
+                    mNextSceneId = SCENE_ID_FIELD;
                 } else {
-                    mUnk_14 = SCENE_ID_DEMO;
+                    mNextSceneId = SCENE_ID_DEMO;
                 }
-                v1->CloseMessageWindow();
+                messageWindow->CloseMessageWindow();
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
-                mUnk_10 = 5;
+                mState = RETRY_STATE_WAIT_FADE;
             }
             break;
-        case 5:
-            if (gScreenFaders.IsFading(0) == 0 && gScreenFaders.IsFading(1) == 0) {
-                if (mUnk_14 == SCENE_ID_FIELD) {
+        case RETRY_STATE_WAIT_FADE:
+            if (gScreenFaders.IsFading(0) == FALSE && gScreenFaders.IsFading(1) == FALSE) {
+                if (mNextSceneId == SCENE_ID_FIELD) {
                     gSaveData.StartPlayTime();
                 }
-                return mUnk_14;
+                return mNextSceneId;
             }
             break;
-        case 8:
+        case RETRY_STATE_ERASE:
             GetBackupScript()->StartErase(0);
-            mUnk_10 = 9;
+            mState = RETRY_STATE_WAIT_ERASE;
             break;
-        case 9:
-            if (GetBackupScript()->UpdateBackup() != 0) {
+        case RETRY_STATE_WAIT_ERASE:
+            if (GetBackupScript()->UpdateBackup() != BACKUP_RESULT_BUSY) {
                 gScreenFaders.StartFadeIn(0, 0, 0);
                 gScreenFaders.StartFadeIn(1, 0, 0);
-                mUnk_18++;
-                if (mUnk_18 <= 1) {
-                    v1->StartMessage(0x10000e8, 0xf, 0, 1, 0, TRUE, 1, FALSE);
+                mEraseCount++;
+                if (mEraseCount <= 1) {
+                    messageWindow->StartMessage(0x10000e8, 0xf, 0, 1, 0, TRUE, 1, FALSE);
                 } else {
-                    v1->StartMessage(0x10000e8, 0x10, 0, 1, 0, TRUE, 1, FALSE);
+                    messageWindow->StartMessage(0x10000e8, 0x10, 0, 1, 0, TRUE, 1, FALSE);
                 }
-                mUnk_10 = 0xa;
+                mState = RETRY_STATE_WAIT_MESSAGE;
             }
             break;
-        case 0xa:
-            if (v1->IsMessageActive() == 0) {
-                v1->CloseMessageWindow();
-                if (mUnk_18 <= 1) {
-                    mUnk_10 = 0;
+        case RETRY_STATE_WAIT_MESSAGE:
+            if (messageWindow->IsMessageActive() == FALSE) {
+                messageWindow->CloseMessageWindow();
+                if (mEraseCount <= 1) {
+                    mState = RETRY_STATE_LOAD;
                 } else {
-                    mUnk_14 = SCENE_ID_DEMO;
+                    mNextSceneId = SCENE_ID_DEMO;
                     gScreenFaders.StartFadeOut(0, 0x1e, 1);
                     gScreenFaders.StartFadeOut(1, 0x1e, 1);
-                    mUnk_10 = 5;
+                    mState = RETRY_STATE_WAIT_FADE;
                 }
             }
             break;
-        case 6:
+        case RETRY_STATE_ERROR_MESSAGE:
             gScreenFaders.StartFadeIn(0, 0, 0);
             gScreenFaders.StartFadeIn(1, 0, 0);
-            v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
-            mUnk_10 = 7;
+            messageWindow->StartMessage(0x10000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
+            mState = RETRY_STATE_HALT;
             break;
     }
     return -2;
@@ -202,22 +203,22 @@ void CRetryScene::InitGraphics() {
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
     SetBgPriority(1, 1);
-    BgControl sp20;
-    struct BgControlParams sp4;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    sp20.SetBg(4);
-    sp4.mKind = 0;
-    sp4.mCharBase = 0;
-    sp4.mColorMode = 0;
-    sp4.mSizeCode = 2;
-    sp4.mScreenBase = 0;
-    sp4.mExtPlttSlot = 0;
-    sp4.mAreaOver = 0;
-    sp4.mKind = BG_KIND_TEXT;
-    sp4.mSizeCode = 2;
-    sp4.mScreenBase = 7;
-    sp4.mCharBase = 0;
-    sp4.mColorMode = 0;
-    sp20.SetControl(&sp4);
+    bgControl.SetBg(4);
+    bgParams.mKind = 0;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mExtPlttSlot = 0;
+    bgParams.mAreaOver = 0;
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 7;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     GXS_SetVisiblePlane(0x1);
 }

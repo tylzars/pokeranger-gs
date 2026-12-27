@@ -139,11 +139,11 @@ void ReportFieldEvent(IFieldSystemEventListener **listenerSlot, s32 event, void 
     if (!listener) {
         return;
     }
-    listener->func_v0(event, source);
+    listener->OnFieldEvent(event, source);
 }
 
 CFieldColorFilter::CFieldColorFilter() : mFilterFlags(0), mColor(0), mAlpha(0) {
-    mUnk_04 = 0x7fffffff;
+    mDrawSortKey = 0x7fffffff;
 }
 
 void CFieldColorFilter::Update(s32 frames) {
@@ -175,14 +175,14 @@ void CFieldColorFilter::AddFilterDrawable() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CFieldColorFilter::func_v2(s32 depth, struct Vec2 *position) {
+s32 CFieldColorFilter::SetupDraw(s32 depth, struct Vec2 *position) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CFieldColorFilter::func_v3(IDrawableListener *listener) {
+void CFieldColorFilter::SubmitDraw(IDrawableListener *listener) {
     CFieldColorFilter *filter = this;
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = (filter->mAlpha >> 0xc << 0x10) | 0xc0;

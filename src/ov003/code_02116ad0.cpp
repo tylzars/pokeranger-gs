@@ -74,21 +74,21 @@ void CSkyCapturePokemon::Update(s32 frames) {
     s32 delay;
     s32 effectSlot;
     s32 enterFrames;
-    s32 flags __attribute__((aligned(4))) = mUnk_4000;
-    if ((flags & 4) != 0) {
+    s32 flags __attribute__((aligned(4))) = mSkyFlags;
+    if ((flags & SKY_CAPTURE_FLAG_FACING_PENDING) != 0) {
         data = mData;
         if (data != NULL) {
             SetFacingAngle(mFacingAngle);
-            mUnk_4000 &= ~4;
+            mSkyFlags &= ~SKY_CAPTURE_FLAG_FACING_PENDING;
         }
     }
-    if ((mUnk_4000 & 2) != 0) {
-        delay = mUnk_3ff8;
+    if ((mSkyFlags & SKY_CAPTURE_FLAG_ENTERING) != 0) {
+        delay = mEntryDelay;
         if (delay != 0) {
-            mUnk_3ff8 = delay - 1;
+            mEntryDelay = delay - 1;
             return;
         }
-        if (mUnk_3ffc == 0) {
+        if (mEnterFrames == 0) {
             effectSlot = gEnvEffectManage.AddEffect(0xf2);
             Vec2 *pos = GetPosition();
             Vec2 from = *pos;
@@ -97,8 +97,8 @@ void CSkyCapturePokemon::Update(s32 frames) {
             gEnvEffectManage.SetSlotPosition(0xf2, effectSlot, &from);
             gEnvEffectManage.SetSlotDrawOrder(0xf2, effectSlot, 0x800);
         }
-        enterFrames = mUnk_3ffc + 1;
-        mUnk_3ffc = enterFrames;
+        enterFrames = mEnterFrames + 1;
+        mEnterFrames = enterFrames;
         if (enterFrames == 0xf) {
             gSoundManager.StartSeqArc(0x167);
         } else if (enterFrames == 0x1e) {
@@ -111,15 +111,15 @@ void CSkyCapturePokemon::Update(s32 frames) {
             SetPosition(&to);
             mHeightMotion.StartJump(0x8000, 0x1e, 0);
         } else if (enterFrames >= 0x3c) {
-            mUnk_3ffc = 0;
+            mEnterFrames = 0;
             mCaptureStatus = 0;
-            mUnk_4000 &= ~2;
+            mSkyFlags &= ~SKY_CAPTURE_FLAG_ENTERING;
         }
         CCaptureActor::Update(frames);
         return;
     }
     UpdatePokemon(frames);
-    if ((mUnk_4000 & 1) == 0) {
+    if ((mSkyFlags & SKY_CAPTURE_FLAG_PULLED) == 0) {
         return;
     }
     if (mCaptureStatus != 0) {

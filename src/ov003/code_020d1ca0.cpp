@@ -325,7 +325,7 @@ void CCaptureContext::LoadGraphics() {
         CCaptureBG *background = (CCaptureBG *) &gCaptureBG;
 
         background->LoadByIndex(setup->mCaptureBgIndex);
-        background->mUnk_04 = -0x200;
+        background->mDrawSortKey = -0x200;
     }
     if (setup->mWeather != 0) {
         gEnvEffectManage.LoadWeatherEffects(setup->mWeather, 0x100);
@@ -998,8 +998,8 @@ void CCaptureContext::InitResultBG() {
     mResultBG.mAlpha = 0x10;
     mResultBG.mPolygonId = 0x10;
     mResultBG.mDepth = 1;
-    mResultBG.mUnk_04 = 1;
-    gCaptureBG.mUnk_04 = 0;
+    mResultBG.mDrawSortKey = 1;
+    gCaptureBG.mDrawSortKey = 0;
     mResultBG.mColor = 0x7fff;
     if (mResultBG.mLoadState == 3) {
         mResultBG.BuildCommandLists();

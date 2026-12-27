@@ -20,19 +20,23 @@ class CSkyCapturePokemon;
 
 struct SkillEffectRecord;
 
+// bits of CSkyCapturePokemon.mSkyFlags
+#define SKY_CAPTURE_FLAG_PULLED 1
+#define SKY_CAPTURE_FLAG_ENTERING 2
+#define SKY_CAPTURE_FLAG_FACING_PENDING 4
 class CSkyCapturePokemon : public CCapturePokemon {
 public:
     CSkyCapturePokemon() {
-        mUnk_3ff8 = 0;
-        mUnk_3ffc = 0;
-        mUnk_4000 = 0;
+        mEntryDelay = 0;
+        mEnterFrames = 0;
+        mSkyFlags = 0;
     }
     virtual ~CSkyCapturePokemon() {}
     virtual void Update(s32 a1);
 
-    /* 3ff8 */ s32 mUnk_3ff8;
-    /* 3ffc */ s32 mUnk_3ffc;
-    /* 4000 */ s32 mUnk_4000;
+    /* 3ff8 */ s32 mEntryDelay;
+    /* 3ffc */ s32 mEnterFrames;
+    /* 4000 */ s32 mSkyFlags;
 };
 
 BOOL IsSkillScriptRunning(CPokemonSkill *skill);

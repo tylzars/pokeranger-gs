@@ -5,20 +5,31 @@
 #include "main/code_02013b3c.h"
 #include "types.h"
 
+// CNameEntryUsScene.mState
+#define NAME_ENTRY_US_STATE_INPUT 0
+#define NAME_ENTRY_US_STATE_CONFIRM 1
+#define NAME_ENTRY_US_STATE_FADE_OUT 5
+// CNameEntryUsScene.mConfirmStep
+#define NAME_ENTRY_US_STEP_SHOW 0
+#define NAME_ENTRY_US_STEP_CHOOSE 1
+#define NAME_ENTRY_US_STEP_CLOSE 2
+// CNameEntryUsScene.mChoiceIndex
+#define NAME_ENTRY_US_CHOICE_ACCEPT 0
+#define NAME_ENTRY_US_CHOICE_BACK 1
 class CNameEntryUsScene : public CScene {
 public:
     CNameEntryUsScene();
-    void func_ov021_020d1350();
-    void func_ov021_020d14ec();
-    s32 func_ov021_020d1598();
-    s32 func_ov021_020d1810();
-    void func_ov021_020d1894();
-    void func_ov021_020d1934(s32 a1);
-    void func_ov021_020d1b14();
-    void func_ov021_020d1b78();
-    void func_ov021_020d1d98(s32 a1, s32 a2, s32 a3);
-    void func_ov021_020d1f2c();
-    void func_ov021_020d20f8();
+    void UpdatePageSelect();
+    void UpdatePressedButton();
+    BOOL UpdateKeyInput();
+    BOOL UpdateTouchInput();
+    void UpdateCursor();
+    void PressButton(s32 a1);
+    void RefreshPageButtons();
+    void DrawPageKeys();
+    void SetNameChar(s32 a1, s32 a2, s32 a3);
+    void StoreName();
+    void TryOpenConfirm();
     virtual ~CNameEntryUsScene();
     virtual s32 Update();
     virtual void Draw();
@@ -28,20 +39,20 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    void func_ov021_020d1eb4();
+    void UpdateNameSlots();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ s32 mUnk_239c;
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ s32 mUnk_23a8;
-    /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ struct Vec2 mUnk_23b0[8];
-    /* 23f0 */ s32 mUnk_23f0;
-    /* 23f4 */ s32 mUnk_23f4;
-    /* 23f8 */ s32 mUnk_23f8[3][60];
-    /* 26c8 */ s32 mUnk_26c8;
-    /* 26cc */ s32 mUnk_26cc;
-    /* 26d0 */ s32 mUnk_26d0;
+    /* 0010 */ s32 mState;
+    /* 0014 */ MenuManager mMenuManager;
+    /* 239c */ s32 mMaxNameLength;
+    /* 23a0 */ s32 mNameLength;
+    /* 23a4 */ s32 mLastCharIndex;
+    /* 23a8 */ s32 mCursorIndex;
+    /* 23ac */ s32 mPageIndex;
+    /* 23b0 */ struct Vec2 mNameChars[8];
+    /* 23f0 */ s32 mPressedButtonId;
+    /* 23f4 */ s32 mPressTimer;
+    /* 23f8 */ s32 mKeyAnimIds[3][60];
+    /* 26c8 */ s32 mConfirmStep;
+    /* 26cc */ s32 mChoiceIndex;
+    /* 26d0 */ s32 mConfirmTimer;
 };

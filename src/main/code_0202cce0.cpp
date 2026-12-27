@@ -193,7 +193,7 @@ void CEnvEffectRain::Advance() {
     mUpdateFrames++;
 }
 
-void CEnvEffectRain::func_v3(IDrawableListener *listener) {
+void CEnvEffectRain::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *savedListener __attribute__((aligned(4)));
     RainSprite *drop;
     u32 dropAlpha;
@@ -335,7 +335,7 @@ void CEnvEffectRain::func_v28() {
     BuildQuad(&mQuad, 0);
 }
 
-s32 CEnvEffectRain::func_v2(s32 baseDepth, struct Vec2 *viewPosition) {
+s32 CEnvEffectRain::SetupDraw(s32 baseDepth, struct Vec2 *viewPosition) {
     struct EnvEffectPoint point __attribute__((aligned(4)));
     struct EnvEffectPoint *position = (struct EnvEffectPoint *) viewPosition;
     s32 viewX;

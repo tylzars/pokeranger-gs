@@ -201,7 +201,7 @@ s32 CFieldUpperNormal::LoadScreen() {
                 break;
             }
             QueueScreenCopies();
-            QueueAreaScreenCopy(gFieldContext->GetMapParams()->mUnk_76);
+            QueueAreaScreenCopy(gFieldContext->GetMapParams()->mRegionNumber);
             {
                 CFieldUpperMap *map = mMap;
                 if (map != NULL) {
@@ -247,7 +247,7 @@ s32 CFieldUpperNormal::TryFinishScreenLoad() {
     }
     QueueScreenCopies();
     ShowAreaNamesAndMarker();
-    QueueAreaScreenCopy(gFieldContext->GetMapParams()->mUnk_76);
+    QueueAreaScreenCopy(gFieldContext->GetMapParams()->mRegionNumber);
     SetPlayerIconVisible(gSaveData.mUpperPlayerIconVisible);
     return 1;
 }
@@ -486,8 +486,8 @@ void CFieldUpperNormal::ShowAreaNamesAndMarker() {
     if (!context) {
         return;
     }
-    nameIndex = context->GetMapParams()->mUnk_76;
-    secondNameIndex = context->GetMapParams()->mUnk_78;
+    nameIndex = context->GetMapParams()->mRegionNumber;
+    secondNameIndex = context->GetMapParams()->mAreaNumber;
     mMenuManager.ClearLabel(1, 0, 0);
     mMenuManager.ClearLabel(1, 1, 0);
     if (nameIndex != 0 && nameIndex >= 0) {
@@ -561,7 +561,7 @@ void CFieldUpperNormal::PlaceAreaMarker() {
     if (!ctx) {
         return;
     }
-    nameIndex = ctx->GetMapParams()->mUnk_78;
+    nameIndex = ctx->GetMapParams()->mAreaNumber;
     marker = mMenuManager.mScreens[1].mCurrentMenu->FindComponent(9);
     isShown = TRUE;
     if (nameIndex == 0 || nameIndex == 2 || nameIndex == 3) {
@@ -663,5 +663,5 @@ s32 CFieldUpperNormal::GetMapScale() {
     if (context == NULL) {
         return 0;
     }
-    return context->GetMapParams()->mUnk_7a != 0 ? 8 : 4;
+    return context->GetMapParams()->mHasDoubleMapScale != 0 ? 8 : 4;
 }

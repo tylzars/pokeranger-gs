@@ -67,9 +67,9 @@ BOOL CMapPlacementDataLayerActor::LoadEntries(u8 *data, const struct UnkU8x2 *co
 
     MI_CpuCopy8(cursor, &entryCount, 4);
     cursor += 4;
-    mEntries = (struct Unk020400f8B *) AllocMemory(entryCount * sizeof(struct Unk020400f8B), 4);
+    mEntries = (struct MapActorPlacement *) AllocMemory(entryCount * sizeof(struct MapActorPlacement), 4);
     mEntryCount = entryCount;
-    MIi_CpuClear16(0, mEntries, entryCount * sizeof(struct Unk020400f8B));
+    MIi_CpuClear16(0, mEntries, entryCount * sizeof(struct MapActorPlacement));
     for (i = 0; i < entryCount; i++) {
         for (j = 0; j < columnCount; j++) {
             value = 0;
@@ -90,52 +90,52 @@ BOOL CMapPlacementDataLayerActor::LoadEntries(u8 *data, const struct UnkU8x2 *co
             cursor = cursor + columns[j].mUnk_01;
             switch (field) {
                 case 0:
-                    mEntries[i].mUnk_00 = value;
+                    mEntries[i].mX = value;
                     break;
                 case 1:
-                    mEntries[i].mUnk_02 = value;
+                    mEntries[i].mY = value;
                     break;
                 case 2:
-                    mEntries[i].mUnk_04 = value;
+                    mEntries[i].mFacingQuarter = value;
                     break;
                 case 3:
-                    mEntries[i].mUnk_05 = value;
+                    mEntries[i].mScriptIndex = value;
                     break;
                 case 4:
-                    mEntries[i].mUnk_06 = value;
+                    mEntries[i].mParamIndex = value;
                     break;
                 case 5:
-                    mEntries[i].mUnk_08 = value;
+                    mEntries[i].mScriptNumber = value;
                     break;
                 case 6:
-                    mEntries[i].mUnk_0a = value;
+                    mEntries[i].mTouchScriptNumber = value;
                     break;
                 case 7:
-                    mEntries[i].mUnk_0c = value;
+                    mEntries[i].mIsPokemon = value;
                     break;
                 case 8:
-                    mEntries[i].mUnk_0e = value;
+                    mEntries[i].mId = value;
                     break;
                 case 9:
-                    mEntries[i].mUnk_10 = value;
+                    mEntries[i].mFirstLinkId = value;
                     break;
                 case 0xa:
-                    mEntries[i].mUnk_12 = value;
+                    mEntries[i].mSecondLinkId = value;
                     break;
                 case 0xb:
-                    mEntries[i].mUnk_14 = value;
+                    mEntries[i].mThirdLinkId = value;
                     break;
                 case 0xc:
-                    mEntries[i].mUnk_16 = value;
+                    mEntries[i].mFourthLinkId = value;
                     break;
                 case 0xd:
-                    mEntries[i].mUnk_18 = value;
+                    mEntries[i].mFirstBehaviorWeight = value;
                     break;
                 case 0xe:
-                    mEntries[i].mUnk_1a = value;
+                    mEntries[i].mSecondBehaviorWeight = value;
                     break;
                 case 0xf:
-                    mEntries[i].mUnk_1c = value;
+                    mEntries[i].mThirdBehaviorWeight = value;
                     break;
             }
         }

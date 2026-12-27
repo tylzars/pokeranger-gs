@@ -42,7 +42,7 @@ void CEnvEffectPrimTriSurfaceWater::Reset() {
 
 void CEnvEffectPrimTriSurfaceWater::Setup(void *data) {
     CEnvEffectPrimTri::Setup(data);
-    mUnk_e8 = SURFACE_WATER_STATE_HIDDEN;
+    mState = SURFACE_WATER_STATE_HIDDEN;
     mUnk_154 = 0;
     CEnvEffectBase::SetVisible(FALSE, -1);
 }
@@ -53,7 +53,7 @@ void CEnvEffectPrimTriSurfaceWater::Update(u32 frameCount) {
     s32 state;
     s32 timer;
 
-    state = mUnk_e8;
+    state = mState;
     switch (state) {
         case SURFACE_WATER_STATE_HIDDEN:
             CEnvEffectBase::SetVisible(FALSE, -1);
@@ -63,12 +63,12 @@ void CEnvEffectPrimTriSurfaceWater::Update(u32 frameCount) {
             mMaterial.mAlpha = mFlashRamp.mAlpha;
             CEnvEffectBase::SetVisible(TRUE, -1);
             mTimer = 0x3b;
-            mUnk_e8 = SURFACE_WATER_STATE_FLASH;
+            mState = SURFACE_WATER_STATE_FLASH;
             break;
         case SURFACE_WATER_STATE_FLASH:
             timer = mTimer;
             if (timer == 0) {
-                mUnk_e8 = SURFACE_WATER_STATE_HIDDEN;
+                mState = SURFACE_WATER_STATE_HIDDEN;
             } else {
                 mTimer = timer - 1;
             }
@@ -81,15 +81,15 @@ void CEnvEffectPrimTriSurfaceWater::Update(u32 frameCount) {
 }
 
 void CEnvEffectPrimTriSurfaceWater::Start() {
-    if (mUnk_e8 == SURFACE_WATER_STATE_FLASH) {
+    if (mState == SURFACE_WATER_STATE_FLASH) {
         mTimer = 0x3b;
     } else {
-        mUnk_e8 = SURFACE_WATER_STATE_START;
+        mState = SURFACE_WATER_STATE_START;
     }
 }
 
-void CEnvEffectPrimTriSurfaceWater::func_v3(IDrawableListener *listener) {
-    CEnvEffectPrimTri::func_v3(listener);
+void CEnvEffectPrimTriSurfaceWater::SubmitDraw(IDrawableListener *listener) {
+    CEnvEffectPrimTri::SubmitDraw(listener);
 }
 
 void CEnvEffectPrimTriSurfaceWater::Release() {

@@ -46,10 +46,10 @@ CSignMemoObject::~CSignMemoObject() {}
 void CSignMemoObject::Reset() {
     Clear();
     mColor = 0x7fff;
-    mUnk_04 = 0x1000;
+    mDrawSortKey = 0x1000;
 }
 
-s32 CSignMemoObject::func_v2(s32 depth, Vec2 *unused) {
+s32 CSignMemoObject::SetupDraw(s32 depth, Vec2 *unused) {
     s32 positionY;
     s32 scale;
     s32 offsetY;

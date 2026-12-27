@@ -25,10 +25,10 @@ BOOL CMapPlacementDataLayerObject::LoadData(u8 *data) {
     return LoadEntries(data, gObjectEntryColumns, 0xb);
 }
 
-struct Unk020400f8B *FindPlacementEntry(class CMapPlacementDataLayerActor *layer, s32 pointId) {
+struct MapActorPlacement *FindPlacementEntry(class CMapPlacementDataLayerActor *layer, s32 pointId) {
     s32 i;
-    struct Unk020400f8B *entry;
-    struct Unk020400f8B *entries;
+    struct MapActorPlacement *entry;
+    struct MapActorPlacement *entries;
     s32 count;
 
     count = layer->mEntryCount;
@@ -37,7 +37,7 @@ struct Unk020400f8B *FindPlacementEntry(class CMapPlacementDataLayerActor *layer
         entries = layer->mEntries;
         entry = entries;
         do {
-            if (pointId == entry->mUnk_0e) {
+            if (pointId == entry->mId) {
                 return &entries[i];
             }
             i++;
@@ -47,9 +47,9 @@ struct Unk020400f8B *FindPlacementEntry(class CMapPlacementDataLayerActor *layer
     return NULL;
 }
 
-struct Unk020400f8B *FindPlacementEntryTwin(class CMapPlacementDataLayerActor *layer, s32 pointId) {
+struct MapActorPlacement *FindPlacementEntryTwin(class CMapPlacementDataLayerActor *layer, s32 pointId) {
     for (s32 i = 0; i < layer->mEntryCount; i++) {
-        if (pointId == layer->mEntries[i].mUnk_0e) {
+        if (pointId == layer->mEntries[i].mId) {
             return &layer->mEntries[i];
         }
     }
@@ -58,7 +58,7 @@ struct Unk020400f8B *FindPlacementEntryTwin(class CMapPlacementDataLayerActor *l
 
 s32 CMapPlacementDataLayerRunawayPoint::FindEntryIndex(s32 pointId) {
     s32 i;
-    struct Unk020400f8B *entry;
+    struct MapActorPlacement *entry;
     s32 count;
 
     count = mEntryCount;
@@ -66,7 +66,7 @@ s32 CMapPlacementDataLayerRunawayPoint::FindEntryIndex(s32 pointId) {
     if (count > 0) {
         entry = mEntries;
         do {
-            if (pointId == entry->mUnk_0e) {
+            if (pointId == entry->mId) {
                 return i;
             }
             i++;
@@ -180,7 +180,7 @@ void CMapPlacementDataLayerRunawayPoint::FreeSpotByIndex(s32 index, s32 spot) {
 }
 
 void GetRunawaySpotPosition(CMapPlacementDataLayerActor *layer, s32 pointId, s32 spot, s16 *outX, s16 *outY) {
-    struct Unk020400f8B *entry;
+    struct MapActorPlacement *entry;
     s32 degrees;
     struct SpotOffset offset;
 
@@ -188,8 +188,8 @@ void GetRunawaySpotPosition(CMapPlacementDataLayerActor *layer, s32 pointId, s32
     if (!entry) {
         return;
     }
-    *outX = entry->mUnk_00;
-    *outY = entry->mUnk_02;
+    *outX = entry->mX;
+    *outY = entry->mY;
     if (spot == 0) {
         return;
     }

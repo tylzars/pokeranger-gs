@@ -112,7 +112,7 @@ void CPlayerMapLocation::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CPlayerMapLocation::func_v2(s32 depth, struct Vec2 *position) {
+s32 CPlayerMapLocation::SetupDraw(s32 depth, struct Vec2 *position) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, depth + 1);
     return mAreaCount;
@@ -146,7 +146,7 @@ void CPlayerMapLocation::BuildMapCommandList() {
     DC_StoreRange(mCommandList, mCommandListSize);
 }
 
-void CPlayerMapLocation::func_v3(IDrawableListener *listener) {
+void CPlayerMapLocation::SubmitDraw(IDrawableListener *listener) {
     MI_SendGXCommand(3, mCommandList, mCommandListSize);
     if (listener != NULL) {
         listener->OnDrawDone();

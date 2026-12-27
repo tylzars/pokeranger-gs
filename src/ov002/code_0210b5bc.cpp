@@ -189,7 +189,7 @@ s32 CCommuPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
     }
     if (player->CFieldPlayer::KnockBack(speedX, speedY, frameCount, finalDamage, invincibleFrames, animId) != 0) {
         context = (CCommuContext *) gFieldContext;
-        state = gCommuField->mUnk_10;
+        state = gCommuField->mState;
         if (state == context->GetState(0x18)) {
             context->mNextStateId = 1;
             context->mNextStateArg = 0;

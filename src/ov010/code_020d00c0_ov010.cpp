@@ -234,7 +234,7 @@ void CMapScene::LoadResource() {
     mMenuManager.SetButtonVisible(0, 8, FALSE);
     mMenuManager.SetButtonVisible(0, 9, FALSE);
     u16 mapId = gSaveData.GetSaveValue_inline()->mMapId;
-    s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1c;
+    s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
     if (gMapMarkerPositions[areaNumber * 2] != 0) {
         mMenuManager.SetComponentPosition(0, 10, gMapMarkerPositions[areaNumber * 2] - 8,
                                           gMapMarkerPositions[areaNumber * 2 + 1] - 16);
@@ -245,7 +245,7 @@ void CMapScene::LoadResource() {
     } else {
         mMenuManager.SetButtonVisible(0, 10, FALSE);
     }
-    s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1a;
+    s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
     mMenuManager.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
     if (mShowsPokemonDetail == FALSE) {
@@ -542,8 +542,8 @@ BOOL CMapScene::UpdateAreaButtons() {
         mSelectedIndex = mPressedIndex;
     }
     if (mapId >= 0 && mapId != 99) {
-        s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1a;
-        s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mUnk_1c;
+        s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
+        s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
         mMenuManager.ClearLabel(0, 12, 0);
         mMenuManager.ClearLabel(0, 13, 0);
         mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, regionNumber), 52, 6, 7, 1, FALSE);

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unkov022_020d0b60 {
-    /* 00 */ s32 mUnk_00[25];
+struct BossStreamIds {
+    /* 00 */ s32 mIds[25];
 };

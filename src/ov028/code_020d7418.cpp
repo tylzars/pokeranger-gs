@@ -51,7 +51,7 @@ static inline void func_ov028_020d7418_inline(struct DemoLargeBmpMapObject *obje
 
 extern "C" void MTX_Identity44_(void *a0);
 
-s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 depth, struct Vec2 *position) {
+s32 CDemoLargeBmpMapLayerObjects::SetupDraw(s32 depth, struct Vec2 *position) {
     struct Camera *view = (struct Camera *) position;
     mDepth = depth + 1;
     Vec2 offset = view->mPos;
@@ -77,7 +77,7 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 depth, struct Vec2 *position) {
     return 1;
 }
 
-void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *listener) {
+void CDemoLargeBmpMapLayerObjects::SubmitDraw(IDrawableListener *listener) {
     struct DemoLargeBmpMapObject *object;
     u8 projection[64];
 
@@ -169,11 +169,11 @@ BOOL CDemoLargeBmpMap::ReadEntry(s32 index, void *dest) {
 }
 
 void CDemoLargeBmpMap::SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3) {
-    mPlane.mUnk_04 = planeSortKey;
-    mObjectLayers[0].mUnk_04 = sortKey0;
-    mObjectLayers[1].mUnk_04 = sortKey1;
-    mObjectLayers[2].mUnk_04 = sortKey2;
-    mObjectLayers[3].mUnk_04 = sortKey3;
+    mPlane.mDrawSortKey = planeSortKey;
+    mObjectLayers[0].mDrawSortKey = sortKey0;
+    mObjectLayers[1].mDrawSortKey = sortKey1;
+    mObjectLayers[2].mDrawSortKey = sortKey2;
+    mObjectLayers[3].mDrawSortKey = sortKey3;
 }
 
 DemoScriptPlayer::DemoScriptPlayer() {}

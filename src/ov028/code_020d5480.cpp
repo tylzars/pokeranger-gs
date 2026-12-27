@@ -83,14 +83,14 @@ void CDemoActor::Draw() {
 }
 
 void SetDemoActorDrawParams(CDemoActor::CDraw *draw, s32 x, s32 y, s32 scale, CActorDLCell *cell, s32 sortKey) {
-    draw->mUnk_04 = sortKey;
+    draw->mDrawSortKey = sortKey;
     draw->mX = x;
     draw->mY = y;
     draw->mCell = cell;
     draw->mSortKey = sortKey;
 }
 
-s32 CDemoActor::CDraw::func_v2(s32 depth, struct Vec2 *view) {
+s32 CDemoActor::CDraw::SetupDraw(s32 depth, struct Vec2 *view) {
     s32 oamCount;
     s32 translateZ;
     s32 translateY;
@@ -103,9 +103,9 @@ s32 CDemoActor::CDraw::func_v2(s32 depth, struct Vec2 *view) {
     return 0;
 }
 
-void CDemoActor::CDraw::func_v3(IDrawableListener *listener) {
+void CDemoActor::CDraw::SubmitDraw(IDrawableListener *listener) {
     CActor::CDrawImp *drawImp;
 
     drawImp = &mActor->mDrawImp;
-    drawImp->func_v3(listener);
+    drawImp->SubmitDraw(listener);
 }

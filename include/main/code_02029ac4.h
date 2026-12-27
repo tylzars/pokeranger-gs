@@ -45,8 +45,8 @@ public:
     void ResetRay(s32 a1);
     CEnvEffectFlyBoost();
     virtual ~CEnvEffectFlyBoost();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual s32 GetEffectId();
     virtual void Reset();
     virtual void Update(u32 a1);
@@ -203,8 +203,8 @@ class CEnvEffectStorm : public CEnvEffectBase {
 public:
     CEnvEffectStorm();
     virtual ~CEnvEffectStorm();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
@@ -243,7 +243,7 @@ public:
     void InitParticle(struct EncounterParticle *a1);
     CEnvEffectEncounter();
     virtual ~CEnvEffectEncounter();
-    virtual void func_v3(IDrawableListener *a1);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual s32 GetEffectId();
     virtual void Reset();
     virtual void Setup(void *a1);

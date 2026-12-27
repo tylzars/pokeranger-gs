@@ -457,7 +457,7 @@ void CEnvEffectFlyBoost::Reset() {
     mMaterial.mColor = 0x7fff;
     InitMaterial(&mMaterial);
     SetFollowsCamera(TRUE);
-    mUnk_04 = 0x806;
+    mDrawSortKey = 0x806;
     mTimer = 0xb4;
 }
 
@@ -521,7 +521,7 @@ static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
     return ((u16) (s16) x) | ((u32) (y << 16) >> 16 << 16);
 }
 
-void CEnvEffectFlyBoost::func_v3(IDrawableListener *listener) {
+void CEnvEffectFlyBoost::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));
     s32 i;
     IDrawableListener *doneListener;
@@ -616,8 +616,8 @@ void CEnvEffectFlyBoost::ResetRay(s32 index) {
     ray->mUnk_0e = 0x7fff;
 }
 
-s32 CEnvEffectFlyBoost::func_v2(s32 depth, struct Vec2 *camera) {
-    CEnvEffectBase::func_v2(depth, camera);
+s32 CEnvEffectFlyBoost::SetupDraw(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 s32 CEnvEffectFlyBoost::GetEffectId() {

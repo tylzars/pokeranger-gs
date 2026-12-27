@@ -56,8 +56,8 @@ void CEnvEfParamPrim::Reset() {
     s32 zero __attribute__((aligned(4)));
 
     zero = 0;
-    mUnk_04 = zero;
-    mUnk_08 = NULL;
+    mDrawSortKey = zero;
+    mNext = NULL;
     mDepthCount = 1;
     mQuadListIndex = zero;
     mVisible = zero;
@@ -174,9 +174,9 @@ static inline void func_0202f9c8_inline(CEnvEfParamPrim *prim, s32 sortY, s32 ot
         if (prim->mEffectId == 0x2f) {
             sortY += 0x1d;
         }
-        prim->mUnk_04 = sortY;
+        prim->mDrawSortKey = sortY;
     } else {
-        prim->mUnk_04 = otherKey;
+        prim->mDrawSortKey = otherKey;
     }
 }
 
@@ -334,7 +334,7 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
     }
 }
 
-void CEnvEfParamPrim::func_v3(IDrawableListener *listener) {
+void CEnvEfParamPrim::SubmitDraw(IDrawableListener *listener) {
     s32 texOffsetT;
     s32 scaledPivotX;
     s32 scaledPivotY;
@@ -403,10 +403,10 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
             if (mEffectId == 0x2f) {
                 value += 29;
             }
-            mUnk_04 = value;
+            mDrawSortKey = value;
             break;
         default:
-            mUnk_04 = value;
+            mDrawSortKey = value;
             break;
     }
     mVelocityAngle = params->mAngle;
@@ -499,8 +499,8 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     }
 }
 
-s32 CEnvEfParamPrim::func_v2(s32 baseDepth, struct Vec2 *viewPosition) {
-    CEnvEffectBase::func_v2(baseDepth, viewPosition);
+s32 CEnvEfParamPrim::SetupDraw(s32 baseDepth, struct Vec2 *viewPosition) {
+    CEnvEffectBase::SetupDraw(baseDepth, viewPosition);
 }
 
 void CEnvEfParamPrim::Start() {

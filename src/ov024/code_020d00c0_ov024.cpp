@@ -53,8 +53,8 @@
 extern u8 data_ov024_020d1230[];
 
 CPlayerSelectScene::CPlayerSelectScene() {
-    mUnk_68 = -1;
-    mUnk_6c = 0;
+    mSelectedIndex = -1;
+    mState = PLAYER_SELECT_STATE_FADE_IN;
 }
 
 extern u8 data_ov024_020d1230[];
@@ -92,33 +92,33 @@ void CPlayerSelectScene::InitGraphics() {
 }
 
 void CPlayerSelectScene::LoadResource() {
-    struct BgFiles b0;
+    struct BgFiles bgFiles;
     gBinaryFileLoadManage->SetAsync(0, "PlayerSelectScene.cpp", 0x8f, __FUNCTION__);
-    b0.mBg = 2;
-    b0.LoadFile(&b0.mCharFile, 0x253c, 0);
-    b0.LoadFile(&b0.mScreenFile, 0x253e, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0x253d, 0);
+    bgFiles.mBg = 2;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0x253c, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x253e, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x253d, NULL);
     DC_StoreAll();
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
-    b0.mBg = 5;
-    b0.LoadFile(&b0.mCharFile, 0xb72, 0);
-    b0.LoadFile(&b0.mScreenFile, 0xb71, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0xb73, 0);
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
+    bgFiles.mBg = 5;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0xb72, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0xb71, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0xb73, NULL);
     DC_StoreAll();
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0xc00;
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
     gMessageFiles.FindOrLoad(0x10000e8);
-    func_ov024_020d05a4();
+    CreateActors();
     gSoundManager.LoadSeqGroupTwin(0x33);
     gSoundManager.StartSeq(0x32, 0);
     gSoundManager.func_02021d7c();
@@ -126,52 +126,52 @@ void CPlayerSelectScene::LoadResource() {
     gSoundManager.LoadGroup(0x112);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
     gScreenFaders.StartFadeIn(1, 0x1e, 1);
-    gRenderer.SetCamera(0);
+    gRenderer.SetCamera(NULL);
     gDisplaySystem.EnableDisplays();
 }
 
-void CPlayerSelectScene::func_ov024_020d05a4() {
-    s32 v1;
-    const struct UnkS32x5 *v2;
-    ActorData *v3;
-    CActor *v4;
-    CActor *v5;
-    CActor *v6;
-    CActor *v7;
-    s32 v8;
-    CActor *v9;
+void CPlayerSelectScene::CreateActors() {
+    s32 i;
+    const struct UnkS32x5 *row;
+    ActorData *actorData;
+    CActor *actor;
+    CActor *firstPlayer;
+    CActor *secondPlayer;
+    CActor *frontOutline;
+    s32 j;
+    CActor *outline;
 
-    mUnk_24.Init(8);
+    mActorDataManage.Init(8);
     CActorManage::InitActors(9);
-    v1 = 0;
-    v2 = data_ov024_020d1118;
-    for (; v1 < 9; v1++) {
-        v3 = mUnk_24.FindOrLoadData(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-        v4 = AddActor(0, TRUE);
-        v4->SetData(v3, 0);
-        v4->SetAnim(v2->mUnk_10, 0);
-        v4->mUsesFixedSortKey = 1;
-        v4->mFixedSortKey = v2->mUnk_0c;
-        v4->SetPositionXY(v2->mUnk_04, v2->mUnk_08);
-        v2++;
+    i = 0;
+    row = gPlayerSelectActors;
+    for (; i < 9; i++) {
+        actorData = mActorDataManage.FindOrLoadData(row->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+        actor = AddActor(NULL, TRUE);
+        actor->SetData(actorData, NULL);
+        actor->SetAnim(row->mUnk_10, 0);
+        actor->mUsesFixedSortKey = TRUE;
+        actor->mFixedSortKey = row->mUnk_0c;
+        actor->SetPositionXY(row->mUnk_04, row->mUnk_08);
+        row++;
     }
-    v5 = GetActor(0);
-    v5->Enable();
-    v6 = GetActor(1);
-    v6->Enable();
-    v7 = GetActor(2);
-    v7->SetSolidColor(0x7fff);
-    v8 = 3;
+    firstPlayer = GetActor(0);
+    firstPlayer->Enable();
+    secondPlayer = GetActor(1);
+    secondPlayer->Enable();
+    frontOutline = GetActor(2);
+    frontOutline->SetSolidColor(0x7fff);
+    j = 3;
     do {
-        v9 = GetActor(v8);
-        v9->SetSolidColor(0x7f20);
-        v8++;
-        v9->mAlpha = 0;
-    } while (v8 <= 6);
+        outline = GetActor(j);
+        outline->SetSolidColor(0x7f20);
+        j++;
+        outline->mAlpha = 0;
+    } while (j <= 6);
     gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, TRUE, 1, FALSE);
 }
 
-const struct UnkS32x5 data_ov024_020d1118[9] = {
+const struct UnkS32x5 gPlayerSelectActors[9] = {
     {0x253f, 0x54000, 0x54000, 0x1000, 1}, {0x253f, 0xac000, 0x54000, 0x1000, 2}, {0x253f, 0x80000, 0x54000, 0x2000, 1},
     {0x253f, 0x7e000, 0x54000, 0, 1},      {0x253f, 0x82000, 0x54000, 0, 1},      {0x253f, 0x80000, 0x52000, 0, 1},
     {0x253f, 0x80000, 0x56000, 0, 1},      {0x6a1, 0x80000, 0x64000, 0, 1},       {0x6ac, 0x80000, 0x64000, 0, 1},
@@ -179,133 +179,133 @@ const struct UnkS32x5 data_ov024_020d1118[9] = {
 
 void CPlayerSelectScene::ReleaseResource() {
     NopRandom();
-    mUnk_24.Release();
+    mActorDataManage.Release();
     gMessageFiles.Unload(0x10000e8);
     gMessageWindow.ReleaseMessageWindow();
 }
 
 s32 CPlayerSelectScene::Update() {
-    switch (mUnk_6c) {
-        case 0:
-            if (gScreenFaders.IsFading(0) == 0) {
-                mUnk_6c = 1;
+    switch (mState) {
+        case PLAYER_SELECT_STATE_FADE_IN:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                mState = PLAYER_SELECT_STATE_SELECT;
             }
             break;
-        case 1:
-            if (func_ov024_020d0d18() == 1) {
-                mUnk_60 = mUnk_5c;
-                mUnk_64 = mUnk_68 != 0 ? 0x4000 : -0x4000;
-                mUnk_70 = 0;
-                mUnk_74 = 30;
-                mUnk_6c = 2;
-                gMessageWindow.StartMessage(0x10000e8, mUnk_68 != 0 ? 3 : 2, 0, 1, 0, TRUE, 1, FALSE);
+        case PLAYER_SELECT_STATE_SELECT:
+            if (UpdateSelectInput() == TRUE) {
+                mStartAngle = mAngle;
+                mEndAngle = mSelectedIndex != 0 ? 0x4000 : -0x4000;
+                mFrames = 0;
+                mDuration = 30;
+                mState = PLAYER_SELECT_STATE_TURN;
+                gMessageWindow.StartMessage(0x10000e8, mSelectedIndex != 0 ? 3 : 2, 0, 1, 0, TRUE, 1, FALSE);
             }
             break;
-        case 2:
-            if (func_ov024_020d0eb8() == 1 && gMessageWindow.IsMessageActive() == 0) {
-                GetActor(mUnk_68)->mDrawImp.ClearOutline();
-                mUnk_6c = 3;
+        case PLAYER_SELECT_STATE_TURN:
+            if (UpdateTurn() == TRUE && gMessageWindow.IsMessageActive() == FALSE) {
+                GetActor(mSelectedIndex)->mDrawImp.ClearOutline();
+                mState = PLAYER_SELECT_STATE_CHOICE;
             }
             break;
-        case 3:
+        case PLAYER_SELECT_STATE_CHOICE:
             if (gMessageWindow.UpdateChoice() == 0) {
-                s32 a = gMessageWindow.GetChoice();
-                if (a != 0) {
-                    if (a == MESSAGE_CHOICE_LEFT) {
+                s32 choice = gMessageWindow.GetChoice();
+                if (choice != 0) {
+                    if (choice == MESSAGE_CHOICE_LEFT) {
                         mUnk_78 = 0;
-                        mUnk_70 = 0;
-                        mUnk_74 = 16;
-                        func_ov024_020d1030();
-                        mUnk_6c = 5;
+                        mFrames = 0;
+                        mDuration = 16;
+                        ShowOutlineActors();
+                        mState = PLAYER_SELECT_STATE_FADE_OTHERS;
                     } else {
                         gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, TRUE, 1, FALSE);
-                        mUnk_60 = mUnk_5c;
-                        mUnk_64 = 0;
-                        mUnk_70 = 0;
-                        mUnk_74 = 30;
-                        mUnk_6c = 4;
+                        mStartAngle = mAngle;
+                        mEndAngle = 0;
+                        mFrames = 0;
+                        mDuration = 30;
+                        mState = PLAYER_SELECT_STATE_TURN_BACK;
                     }
                 }
             }
             break;
-        case 4:
-            if (func_ov024_020d0eb8() == 1) {
-                mUnk_68 = -1;
-                mUnk_6c = 1;
+        case PLAYER_SELECT_STATE_TURN_BACK:
+            if (UpdateTurn() == TRUE) {
+                mSelectedIndex = -1;
+                mState = PLAYER_SELECT_STATE_SELECT;
             }
             break;
-        case 5: {
-            s32 i = 2;
-            s32 a = ++mUnk_70 * 31 / mUnk_74;
-            for (; i < 6; i++) {
-                GetActor(i)->mAlpha = a;
+        case PLAYER_SELECT_STATE_FADE_OTHERS: {
+            s32 actorIndex = 2;
+            s32 alpha = ++mFrames * 31 / mDuration;
+            for (; actorIndex < 6; actorIndex++) {
+                GetActor(actorIndex)->mAlpha = alpha;
             }
-            G2x_SetBlendBrightnessExt_(&reg_G2_BLDCNT, 0x16, 5, 0x1d, 2, -(mUnk_70 * 16) / mUnk_74);
-            if (mUnk_70 >= mUnk_74) {
+            G2x_SetBlendBrightnessExt_(&reg_G2_BLDCNT, 0x16, 5, 0x1d, 2, -(mFrames * 16) / mDuration);
+            if (mFrames >= mDuration) {
                 gMessageWindow.CloseMessageWindow();
                 GetActor(2)->mDrawImp.SetOutline(0x7f20);
                 GetActor(2)->mDrawImp.SetOutline(0x7f20);
-                for (s32 i = 0; i <= 6; i++) {
-                    if (i != 2) {
-                        GetActor(i)->Disable();
+                for (s32 actorIndex = 0; actorIndex <= 6; actorIndex++) {
+                    if (actorIndex != 2) {
+                        GetActor(actorIndex)->Disable();
                     }
                 }
-                mUnk_70 = 0;
-                mUnk_74 = 30;
-                mUnk_6c = 6;
+                mFrames = 0;
+                mDuration = 30;
+                mState = PLAYER_SELECT_STATE_SHRINK;
             }
             break;
         }
-        case 6:
-            if (++mUnk_70 >= mUnk_74) {
+        case PLAYER_SELECT_STATE_SHRINK:
+            if (++mFrames >= mDuration) {
                 GetActor(2)->Disable();
-                GetActor(mUnk_68 + 7)->Enable();
-                mUnk_70 = 0;
-                mUnk_6c = 11;
+                GetActor(mSelectedIndex + 7)->Enable();
+                mFrames = 0;
+                mState = PLAYER_SELECT_STATE_PLAY_SOUND;
             } else {
-                s32 a = (((mUnk_74 - mUnk_70) << 0xc) + (mUnk_70 << 0xa)) / mUnk_74;
-                CActor *b = GetActor(2);
-                b->mDrawImp.mScaleX = a;
-                b->mDrawImp.mScaleY = a;
+                s32 scale = (((mDuration - mFrames) << 0xc) + (mFrames << 0xa)) / mDuration;
+                CActor *shrinking = GetActor(2);
+                shrinking->mDrawImp.mScaleX = scale;
+                shrinking->mDrawImp.mScaleY = scale;
             }
             break;
-        case 11: {
-            s32 a = 13;
-            if (mUnk_68 != 0) {
-                a = 10;
+        case PLAYER_SELECT_STATE_PLAY_SOUND: {
+            s32 waitFrames = 13;
+            if (mSelectedIndex != 0) {
+                waitFrames = 10;
             }
-            if (++mUnk_70 >= a) {
-                if (mUnk_68 != 0) {
+            if (++mFrames >= waitFrames) {
+                if (mSelectedIndex != 0) {
                     gSoundManager.StartSeqArc(0x37);
                 } else {
                     gSoundManager.StartSeqArc(0x36);
                 }
-                mUnk_6c = 7;
+                mState = PLAYER_SELECT_STATE_START_ANIM;
             }
             break;
         }
-        case 7:
-            if (++mUnk_70 >= 30) {
-                GetActor(mUnk_68 + 7)->SetAnim(0x20, 0);
-                mUnk_6c = 8;
+        case PLAYER_SELECT_STATE_START_ANIM:
+            if (++mFrames >= 30) {
+                GetActor(mSelectedIndex + 7)->SetAnim(0x20, 0);
+                mState = PLAYER_SELECT_STATE_WAIT_ANIM;
             }
             break;
-        case 8:
-            if (GetActor(mUnk_68 + 7)->mAnimPlayer.UpdateAction_inline() == TRUE) {
-                gSaveData.SetPlayerSexAndDefaultName((u8) mUnk_68);
-                mUnk_6c = 9;
+        case PLAYER_SELECT_STATE_WAIT_ANIM:
+            if (GetActor(mSelectedIndex + 7)->mAnimPlayer.UpdateAction_inline() == TRUE) {
+                gSaveData.SetPlayerSexAndDefaultName((u8) mSelectedIndex);
+                mState = PLAYER_SELECT_STATE_START_FADE_OUT;
             }
             break;
-        case 9:
+        case PLAYER_SELECT_STATE_START_FADE_OUT:
             gScreenFaders.StartFadeOut(0, 30, 1);
             gScreenFaders.StartFadeOut(1, 30, 1);
             gSoundManager.StopSeq(30);
-            mUnk_6c = 10;
+            mState = PLAYER_SELECT_STATE_WAIT_FADE_OUT;
             break;
-        case 10:
-            if (gScreenFaders.IsFading(0) == 0) {
+        case PLAYER_SELECT_STATE_WAIT_FADE_OUT:
+            if (gScreenFaders.IsFading(0) == FALSE) {
                 gSaveData.GetSaveValue_inline()->mChapter = 1;
-                gSkyStartParams.func_ov024_020d077c_inline(0, mUnk_68 * 2 + 1, 0x80, 0x60, 1);
+                gSkyStartParams.func_ov024_020d077c_inline(0, mSelectedIndex * 2 + 1, 0x80, 0x60, 1);
                 return SCENE_ID_SKY_GAME;
             }
             break;
@@ -331,9 +331,9 @@ void CPlayerSelectScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }
 
-const struct UnkS16x4 data_ov024_020d1108[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
+const struct UnkS16x4 gPlayerSelectTouchRects[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
 
-static inline BOOL func_ov024_020d0d18_inline(const struct UnkS16x4 *r, s16 x, s16 y) {
+static inline BOOL UpdateSelectInput_inline(const struct UnkS16x4 *r, s16 x, s16 y) {
     if (x >= r->mUnk_00 && x < (s16) (r->mUnk_00 + r->mUnk_04)) {
         if (y >= r->mUnk_02 && y < (s16) (r->mUnk_02 + r->mUnk_06)) {
             return TRUE;
@@ -342,98 +342,98 @@ static inline BOOL func_ov024_020d0d18_inline(const struct UnkS16x4 *r, s16 x, s
     return FALSE;
 }
 
-static inline s32 func_ov024_020d0d18_inline2(CPlayerSelectScene *a0) {
-    return a0->mUnk_68;
+static inline s32 UpdateSelectInput_inline2(CPlayerSelectScene *a0) {
+    return a0->mSelectedIndex;
 }
-s32 CPlayerSelectScene::func_ov024_020d0d18() {
+BOOL CPlayerSelectScene::UpdateSelectInput() {
     u32 i;
-    CTouchPanel *v1 = gTouchInput.GetTouchPanel();
-    SoundManager *v5 = &gSoundManager;
-    CPadKey *v2 = gKeyInput.GetPadKey();
-    s32 v3 = func_ov024_020d0d18_inline2(this);
-    s32 v4 = 0;
+    CTouchPanel *touch = gTouchInput.GetTouchPanel();
+    SoundManager *sound = &gSoundManager;
+    CPadKey *padKey = gKeyInput.GetPadKey();
+    s32 prevSelected = UpdateSelectInput_inline2(this);
+    BOOL chosen = FALSE;
 
-    if (v1->mPressed != 0) {
-        s16 x = v1->mX;
-        s16 y = v1->mY;
+    if (touch->mPressed != 0) {
+        s16 x = touch->mX;
+        s16 y = touch->mY;
         for (i = 0; i < 2; i++) {
-            if (func_ov024_020d0d18_inline(&data_ov024_020d1108[i], x, y) == 1) {
-                mUnk_68 = i;
-                v4 = 1;
+            if (UpdateSelectInput_inline(&gPlayerSelectTouchRects[i], x, y) == TRUE) {
+                mSelectedIndex = i;
+                chosen = TRUE;
                 break;
             }
         }
     } else {
-        if ((u16) (v2->mPressed & 1) != 0) {
-            if (v3 >= 0) {
-                v4 = 1;
+        if ((u16) (padKey->mPressed & 1) != 0) {
+            if (prevSelected >= 0) {
+                chosen = TRUE;
             }
-        } else if ((u16) (v2->mPressed & 0x20) != 0) {
-            mUnk_68 = 0;
-        } else if ((u16) (v2->mPressed & 0x10) != 0) {
-            mUnk_68 = 1;
+        } else if ((u16) (padKey->mPressed & 0x20) != 0) {
+            mSelectedIndex = 0;
+        } else if ((u16) (padKey->mPressed & 0x10) != 0) {
+            mSelectedIndex = 1;
         }
     }
-    if (v4 == 1) {
-        v5->StartSeqArc(0xe3);
-    } else if (mUnk_68 >= 0 && mUnk_68 != v3) {
-        v5->StartSeqArc(0xf2);
+    if (chosen == TRUE) {
+        sound->StartSeqArc(0xe3);
+    } else if (mSelectedIndex >= 0 && mSelectedIndex != prevSelected) {
+        sound->StartSeqArc(0xf2);
     }
     for (s32 i = 0; i <= 1; i++) {
-        if (i == mUnk_68) {
+        if (i == mSelectedIndex) {
             GetActor(i)->mDrawImp.SetOutline(0x7f20);
         } else {
             GetActor(i)->mDrawImp.ClearOutline();
         }
     }
-    return v4;
+    return chosen;
 }
 
-s32 CPlayerSelectScene::func_ov024_020d0eb8() {
-    s32 v1 = 0;
+BOOL CPlayerSelectScene::UpdateTurn() {
+    BOOL done = FALSE;
 
-    mUnk_70++;
-    if (mUnk_70 >= mUnk_74) {
-        mUnk_70 = mUnk_74;
-        v1 = 1;
+    mFrames++;
+    if (mFrames >= mDuration) {
+        mFrames = mDuration;
+        done = TRUE;
     }
-    mUnk_5c = (mUnk_60 * (mUnk_74 - mUnk_70) + mUnk_64 * mUnk_70) / mUnk_74;
-    s32 v6;
-    s32 v2 = 0xc000;
+    mAngle = (mStartAngle * (mDuration - mFrames) + mEndAngle * mFrames) / mDuration;
+    s32 xOffset;
+    s32 baseAngle = 0xc000;
     for (s32 i = 0; i <= 1; i++) {
-        CActor *v3 = GetActor(i);
-        u16 v5 = v2 + mUnk_5c;
-        v6 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(v5 >> 4) * 2], 0x2c000);
-        s32 v4 = 0x1000;
-        s32 v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(v5 >> 4) * 2 + 1], 0x2c000);
-        v2 += 0x8000;
-        s32 v8 = 0x1f;
-        if (v7 > 0) {
-            v8 = (0x2c000 - v7) * 31 / 0x2c000;
-            v4 = 0x2c000000 / (s64) (v7 + 0x2c000);
+        CActor *actor = GetActor(i);
+        u16 angle = baseAngle + mAngle;
+        xOffset = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2], 0x2c000);
+        s32 scale = 0x1000;
+        s32 depth = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2 + 1], 0x2c000);
+        baseAngle += 0x8000;
+        s32 alpha = 0x1f;
+        if (depth > 0) {
+            alpha = (0x2c000 - depth) * 31 / 0x2c000;
+            scale = 0x2c000000 / (s64) (depth + 0x2c000);
         }
-        v3->mAlpha = v8;
-        v3->SetPositionXY(v6 + 0x80000, 0x54000);
-        v3->mFixedSortKey = v4;
-        v3->mDrawImp.mScaleX = v4;
-        v3->mDrawImp.mScaleY = v4;
+        actor->mAlpha = alpha;
+        actor->SetPositionXY(xOffset + 0x80000, 0x54000);
+        actor->mFixedSortKey = scale;
+        actor->mDrawImp.mScaleX = scale;
+        actor->mDrawImp.mScaleY = scale;
     }
-    return v1;
+    return done;
 }
 
-void CPlayerSelectScene::func_ov024_020d1030() {
-    CActor *v1;
-    s32 v2;
-    CActor *v3;
+void CPlayerSelectScene::ShowOutlineActors() {
+    CActor *actor;
+    s32 i;
+    CActor *outline;
 
-    v1 = GetActor(2);
-    v1->SetAnim(1 << mUnk_68, 0);
-    v1->mAlpha = 0;
-    v1->Enable();
-    for (v2 = 3; v2 <= 6; v2++) {
-        v3 = GetActor(v2);
-        v3->SetAnim(1 << mUnk_68, 0);
-        v3->mAlpha = 0;
-        v3->Enable();
+    actor = GetActor(2);
+    actor->SetAnim(1 << mSelectedIndex, 0);
+    actor->mAlpha = 0;
+    actor->Enable();
+    for (i = 3; i <= 6; i++) {
+        outline = GetActor(i);
+        outline->SetAnim(1 << mSelectedIndex, 0);
+        outline->mAlpha = 0;
+        outline->Enable();
     }
 }

@@ -812,7 +812,7 @@ BOOL IsStylerLineDrawnSyscallTwin(void) {
         }
         break;
     }
-    return player->mStylerLine.CLineBase::mUnk_08 != 0;
+    return player->mStylerLine.CLineBase::mPointCount != 0;
 }
 
 s32 SetSkyMarkerPositionSyscall(IndexedPositionSyscallArgs *args) {

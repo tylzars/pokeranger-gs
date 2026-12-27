@@ -63,116 +63,119 @@ static inline s16 func_0203c828_inline(s32 a0) {
 }
 
 void CEnvEffectMorpthPrimTri::Setup(void *data) {
-    struct Unk02033348B *setup = (struct Unk02033348B *) data;
+    struct PrimTriSetup *setup = (struct PrimTriSetup *) data;
     CEnvEffectPrimTri::Setup(setup);
-    mUnk_154.mUnk_2c = setup->mUnk_60;
-    mUnk_154.mUnk_2e = setup->mUnk_62;
-    mUnk_154.mUnk_60 = setup->mUnk_54 * 2;
-    mUnk_154.mUnk_64 = setup->mUnk_5c * 2;
-    mUnk_154.mUnk_70 = (s32 *) (setup->mUnk_50 + 0x10);
-    mUnk_1e8 = setup->mUnk_68;
-    if (mUnk_1e8 == TRUE) {
-        mUnk_154.mUnk_74 = (s32 *) (setup->mUnk_58 + 0x10);
+    mMorph.mEndFrame = setup->mEndFrame;
+    mMorph.mFadeOutFrame = setup->mFadeOutFrame;
+    mMorph.mWeightCount = setup->mWeightCount * 2;
+    mMorph.mScrollCount = setup->mScrollCount * 2;
+    mMorph.mWeights = (s32 *) (setup->mWeightFile + 0x10);
+    mHasScrollTable = setup->mHasScrollTable;
+    if (mHasScrollTable == TRUE) {
+        mMorph.mScrolls = (s32 *) (setup->mScrollFile + 0x10);
     } else {
-        mUnk_154.mUnk_74 = NULL;
-        mUnk_154.mUnk_64 = 0x270f;
+        mMorph.mScrolls = NULL;
+        mMorph.mScrollCount = 0x270f;
     }
-    mUnk_1ec = setup->mUnk_6c;
-    s32 triangleCount = setup->mUnk_4c;
+    mFades = setup->mFades;
+    s32 triangleCount = setup->mGoalTriangleCount;
     s16 bufferSize = func_0203c828_inline(triangleCount);
-    s32 width = mUnk_ec;
-    s32 height = mUnk_f0;
+    s32 width = mMeshWidth;
+    s32 height = mMeshHeight;
     s32 sShift = GetTextureSizeShift(mTexture->mWidthCode);
     s32 tShift = GetTextureSizeShift(mTexture->mHeightCode);
     mQuadLists[1] = AllocMemory(bufferSize, 4);
-    struct Unk0203d030B *triangle = setup->mUnk_48->mUnk_10;
+    struct MorphTriangle *triangle = setup->mGoalFile->mTriangles;
     struct CommandListWriter writer __attribute__((aligned(4)));
     InitCommandList(&writer, mQuadLists[1], bufferSize);
     AddCommandListBegin(&writer, 0);
     for (s32 j = 0; j < triangleCount; j++) {
-        AddCommandListTexCoord(&writer, triangle->mUnk_0c[0].mUnk_00 << sShift, triangle->mUnk_0c[0].mUnk_02 << tShift);
-        AddCommandListVertex(&writer, (s16) (triangle->mUnk_00[0].mUnk_00 + width / 2),
-                             triangle->mUnk_00[0].mUnk_02 + height / 2, 0);
-        AddCommandListTexCoord(&writer, triangle->mUnk_0c[1].mUnk_00 << sShift, triangle->mUnk_0c[1].mUnk_02 << tShift);
-        AddCommandListVertexXy(&writer, triangle->mUnk_00[1].mUnk_00 + width / 2,
-                               triangle->mUnk_00[1].mUnk_02 + height / 2);
-        AddCommandListTexCoord(&writer, triangle->mUnk_0c[2].mUnk_00 << sShift, triangle->mUnk_0c[2].mUnk_02 << tShift);
-        AddCommandListVertexXy(&writer, triangle->mUnk_00[2].mUnk_00 + width / 2,
-                               triangle->mUnk_00[2].mUnk_02 + height / 2);
+        AddCommandListTexCoord(&writer, triangle->mTexCoords[0].mUnk_00 << sShift,
+                               triangle->mTexCoords[0].mUnk_02 << tShift);
+        AddCommandListVertex(&writer, (s16) (triangle->mVertices[0].mUnk_00 + width / 2),
+                             triangle->mVertices[0].mUnk_02 + height / 2, 0);
+        AddCommandListTexCoord(&writer, triangle->mTexCoords[1].mUnk_00 << sShift,
+                               triangle->mTexCoords[1].mUnk_02 << tShift);
+        AddCommandListVertexXy(&writer, triangle->mVertices[1].mUnk_00 + width / 2,
+                               triangle->mVertices[1].mUnk_02 + height / 2);
+        AddCommandListTexCoord(&writer, triangle->mTexCoords[2].mUnk_00 << sShift,
+                               triangle->mTexCoords[2].mUnk_02 << tShift);
+        AddCommandListVertexXy(&writer, triangle->mVertices[2].mUnk_00 + width / 2,
+                               triangle->mVertices[2].mUnk_02 + height / 2);
         triangle++;
     }
     AddCommandListEnd(&writer);
     mQuadListSizes[1] = FinishCommandList(&writer);
-    mUnk_154.mUnk_58 = NULL;
-    mUnk_154.mUnk_5c = NULL;
-    mUnk_154.mUnk_4c = NULL;
-    mUnk_154.mUnk_48 = NULL;
-    mUnk_154.mUnk_50 = NULL;
-    mUnk_154.mUnk_28 = MORPTH_STATE_FADING_IN;
-    mUnk_154.mUnk_34 = 0x1000;
-    mUnk_154.mUnk_30 = 0x1000;
-    mUnk_154.mUnk_38 = 4;
-    mUnk_154.mUnk_3c = 5;
-    mUnk_154.mUnk_40 = 0x66;
-    mUnk_1e4 = 0;
-    mUnk_1f0 = FALSE;
-    mUnk_154.mUnk_04 = setup->mUnk_4c;
-    s16 morphBufferSize = func_0203c828_inline(mUnk_154.mUnk_04);
-    mUnk_154.mUnk_00 = morphBufferSize;
-    mUnk_154.mUnk_18 = mUnk_ec;
-    mUnk_154.mUnk_1c = mUnk_f0;
-    mUnk_154.mUnk_10 = GetTextureSizeShift(mTexture->mWidthCode);
-    mUnk_154.mUnk_14 = GetTextureSizeShift(mTexture->mHeightCode);
-    mUnk_154.mUnk_58 = AllocMemory(morphBufferSize, 4);
-    mUnk_154.mUnk_44 = setup->mUnk_48;
-    s32 trianglesSize = mUnk_154.mUnk_04 * sizeof(struct Unk0203d030B);
-    mUnk_154.mUnk_4c = (struct Unk0203d030B *) AllocMemory(trianglesSize, 4);
-    mUnk_154.mUnk_48 = (struct Unk0203d030B *) AllocMemory(trianglesSize, 4);
-    mUnk_154.mUnk_50 = (struct Unk0203d030B *) AllocMemory(trianglesSize, 4);
-    struct Unk0203d030B *startTriangles = ((struct Unk0203d030C *) setup->mUnk_08)->mUnk_10;
-    for (s32 j = 0; j < mUnk_154.mUnk_04; j++) {
-        mUnk_154.mUnk_4c[j] = startTriangles[j];
-        mUnk_154.mUnk_50[j] = startTriangles[j];
+    mMorph.mCommandList = NULL;
+    mMorph.mUnk_5c = NULL;
+    mMorph.mStartTriangles = NULL;
+    mMorph.mDeltaTriangles = NULL;
+    mMorph.mTriangles = NULL;
+    mMorph.mState = MORPTH_STATE_FADING_IN;
+    mMorph.mStartWeight = 0x1000;
+    mMorph.mGoalWeight = 0x1000;
+    mMorph.mUnk_38 = 4;
+    mMorph.mUnk_3c = 5;
+    mMorph.mUnk_40 = 0x66;
+    mUpdateCount = 0;
+    mIsVisible = FALSE;
+    mMorph.mTriangleCount = setup->mGoalTriangleCount;
+    s16 morphBufferSize = func_0203c828_inline(mMorph.mTriangleCount);
+    mMorph.mBufferSize = morphBufferSize;
+    mMorph.mWidth = mMeshWidth;
+    mMorph.mHeight = mMeshHeight;
+    mMorph.mSShift = GetTextureSizeShift(mTexture->mWidthCode);
+    mMorph.mTShift = GetTextureSizeShift(mTexture->mHeightCode);
+    mMorph.mCommandList = AllocMemory(morphBufferSize, 4);
+    mMorph.mGoalFile = setup->mGoalFile;
+    s32 trianglesSize = mMorph.mTriangleCount * sizeof(struct MorphTriangle);
+    mMorph.mStartTriangles = (struct MorphTriangle *) AllocMemory(trianglesSize, 4);
+    mMorph.mDeltaTriangles = (struct MorphTriangle *) AllocMemory(trianglesSize, 4);
+    mMorph.mTriangles = (struct MorphTriangle *) AllocMemory(trianglesSize, 4);
+    struct MorphTriangle *startTriangles = ((struct MorphModelFile *) setup->mModelFile)->mTriangles;
+    for (s32 j = 0; j < mMorph.mTriangleCount; j++) {
+        mMorph.mStartTriangles[j] = startTriangles[j];
+        mMorph.mTriangles[j] = startTriangles[j];
     }
-    struct Unk0203d030B *goalTriangles = setup->mUnk_48->mUnk_10;
-    for (s32 j = 0; j < mUnk_154.mUnk_04; j++) {
-        mUnk_154.mUnk_48[j] = goalTriangles[j];
+    struct MorphTriangle *goalTriangles = setup->mGoalFile->mTriangles;
+    for (s32 j = 0; j < mMorph.mTriangleCount; j++) {
+        mMorph.mDeltaTriangles[j] = goalTriangles[j];
         for (s32 vertex = 0; vertex < 3; vertex++) {
-            mUnk_154.mUnk_48[j].mUnk_00[vertex].mUnk_00 =
-                goalTriangles[j].mUnk_00[vertex].mUnk_00 - startTriangles[j].mUnk_00[vertex].mUnk_00;
-            mUnk_154.mUnk_48[j].mUnk_00[vertex].mUnk_02 =
-                goalTriangles[j].mUnk_00[vertex].mUnk_02 - startTriangles[j].mUnk_00[vertex].mUnk_02;
+            mMorph.mDeltaTriangles[j].mVertices[vertex].mUnk_00 =
+                goalTriangles[j].mVertices[vertex].mUnk_00 - startTriangles[j].mVertices[vertex].mUnk_00;
+            mMorph.mDeltaTriangles[j].mVertices[vertex].mUnk_02 =
+                goalTriangles[j].mVertices[vertex].mUnk_02 - startTriangles[j].mVertices[vertex].mUnk_02;
         }
     }
-    mUnk_e8 = 8;
+    mState = 8;
     mAlpha = mMaterial.mAlpha;
-    InitAlphaRampFromAlpha(gMorpthPrimTriAlphaRamps, &mUnk_148, mAlpha);
-    if (mUnk_1ec == FALSE) {
-        mUnk_154.mUnk_28 = MORPTH_STATE_NO_FADE_FIRST;
-        mUnk_148.mMode = ALPHA_RAMP_HOLD;
+    InitAlphaRampFromAlpha(gMorpthPrimTriAlphaRamps, &mAlphaRamp, mAlpha);
+    if (mFades == FALSE) {
+        mMorph.mState = MORPTH_STATE_NO_FADE_FIRST;
+        mAlphaRamp.mMode = ALPHA_RAMP_HOLD;
     }
 }
 
 void CEnvEffectMorpthPrimTri::Release() {
-    if (mUnk_154.mUnk_58 != NULL) {
-        delete mUnk_154.mUnk_58;
-        mUnk_154.mUnk_58 = NULL;
+    if (mMorph.mCommandList != NULL) {
+        delete mMorph.mCommandList;
+        mMorph.mCommandList = NULL;
     }
-    if (mUnk_154.mUnk_5c != NULL) {
-        delete mUnk_154.mUnk_5c;
-        mUnk_154.mUnk_5c = NULL;
+    if (mMorph.mUnk_5c != NULL) {
+        delete mMorph.mUnk_5c;
+        mMorph.mUnk_5c = NULL;
     }
-    if (mUnk_154.mUnk_4c != NULL) {
-        delete mUnk_154.mUnk_4c;
-        mUnk_154.mUnk_4c = NULL;
+    if (mMorph.mStartTriangles != NULL) {
+        delete mMorph.mStartTriangles;
+        mMorph.mStartTriangles = NULL;
     }
-    if (mUnk_154.mUnk_48 != NULL) {
-        delete mUnk_154.mUnk_48;
-        mUnk_154.mUnk_48 = NULL;
+    if (mMorph.mDeltaTriangles != NULL) {
+        delete mMorph.mDeltaTriangles;
+        mMorph.mDeltaTriangles = NULL;
     }
-    if (mUnk_154.mUnk_50 != NULL) {
-        delete mUnk_154.mUnk_50;
-        mUnk_154.mUnk_50 = NULL;
+    if (mMorph.mTriangles != NULL) {
+        delete mMorph.mTriangles;
+        mMorph.mTriangles = NULL;
     }
     CEnvEffectPrimTri::Release();
 }
@@ -185,36 +188,36 @@ void CEnvEffectMorpthPrimTri::Update(u32 frameCount) {
     s32 scrollDelay;
 
     CEnvEffectPrimTri::Update(frameCount);
-    if (mUnk_1e8 == TRUE) {
-        frame = mUnk_154.mUnk_2a;
-        lastFrame = mUnk_154.mUnk_64 - 1;
-        scrollTable = mUnk_154.mUnk_74;
+    if (mHasScrollTable == TRUE) {
+        frame = mMorph.mFrame;
+        lastFrame = mMorph.mScrollCount - 1;
+        scrollTable = mMorph.mScrolls;
         if (frame > lastFrame) {
             frame = lastFrame;
         }
-        mUnk_100 = ((((s64) scrollTable[frame] << 0x17) + 0x800) >> 12);
+        mScrollY = ((((s64) scrollTable[frame] << 0x17) + 0x800) >> 12);
     }
     isStepped = TRUE;
-    if (frameCount < 2 && (mUnk_1e4 & 1) != 0) {
+    if (frameCount < 2 && (mUpdateCount & 1) != 0) {
         isStepped = FALSE;
     }
     if (isStepped == TRUE) {
-        scrollDelay = mUnk_146;
+        scrollDelay = mScrollDelayTimer;
         if (scrollDelay == 0) {
             AdvanceMorph();
-            if (mUnk_1f0 == TRUE) {
+            if (mIsVisible == TRUE) {
                 BuildCommandList();
             }
         }
     }
-    mUnk_1e4 = (u16) (mUnk_1e4 + 1);
+    mUpdateCount = (u16) (mUpdateCount + 1);
 }
 
 void CEnvEffectMorpthPrimTri::Start() {}
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *listener) {
+void CEnvEffectMorpthPrimTri::SubmitDraw(IDrawableListener *listener) {
     s32 polygonId;
     s32 scaleY;
     s32 translateY;
@@ -236,17 +239,17 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *listener) {
     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
     G3_MtxMode(3);
     G3_Identity();
-    scaleY = mUnk_f8;
-    G3_Scale(mUnk_f4, scaleY, 0);
-    translateY = mUnk_100;
-    G3_Translate(mUnk_fc, translateY, 0);
+    scaleY = mTexScaleY;
+    G3_Scale(mTexScaleX, scaleY, 0);
+    translateY = mScrollY;
+    G3_Translate(mScrollX, translateY, 0);
     G3_MtxMode(1);
-    width = mUnk_154.mUnk_18;
-    height = mUnk_154.mUnk_1c;
+    width = mMorph.mWidth;
+    height = mMorph.mHeight;
     centerX = width / 2;
     centerY = height / 2;
     G3_Translate(centerX, centerY, 0);
-    MI_SendGXCommand(3, mUnk_154.mUnk_58, mQuadListSizes[0]);
+    MI_SendGXCommand(3, mMorph.mCommandList, mQuadListSizes[0]);
     if (listener) {
         listener->OnDrawDone();
     }
@@ -280,13 +283,13 @@ void CEnvEffectMorpthPrimTri::BuildCommandList() {
     u32 texS;
     u32 texT;
 
-    triangle = (struct MorphTriangleView *) mUnk_154.mUnk_50;
-    sShift = mUnk_154.mUnk_10;
-    tShift = mUnk_154.mUnk_14;
-    InitCommandList(&writer, mUnk_154.mUnk_58, mUnk_154.mUnk_00);
+    triangle = (struct MorphTriangleView *) mMorph.mTriangles;
+    sShift = mMorph.mSShift;
+    tShift = mMorph.mTShift;
+    InitCommandList(&writer, mMorph.mCommandList, mMorph.mBufferSize);
     AddCommandListBegin(&writer, 0);
     i = 0;
-    if (mUnk_154.mUnk_04 > 0) {
+    if (mMorph.mTriangleCount > 0) {
         writerPointer = &writer;
         do {
             AddCommandListTexCoord(writerPointer, triangle->mFirstTexS << sShift, triangle->mFirstTexT << tShift);
@@ -305,10 +308,10 @@ void CEnvEffectMorpthPrimTri::BuildCommandList() {
             AddCommandListVertexXy(writerPointer, triangle->mThirdX, triangle->mThirdY);
             triangle++;
             i++;
-        } while (i < mUnk_154.mUnk_04);
+        } while (i < mMorph.mTriangleCount);
     }
     AddCommandListEnd(&writer);
-    mUnk_154.mUnk_08 = FinishCommandList(&writer);
+    mMorph.mCommandListSize = FinishCommandList(&writer);
 }
 
 static inline void AdvanceMorph_inline(struct AlphaRamp *a, s16 b) {
@@ -321,84 +324,84 @@ struct MorphTriangleVerticesView {
 };
 
 void CEnvEffectMorpthPrimTri::AdvanceMorph() {
-    struct Unk0203d128B *morph __attribute__((aligned(4)));
+    struct MorphState *morph __attribute__((aligned(4)));
     BOOL isVisible;
 
-    morph = &mUnk_154;
-    switch (morph->mUnk_28) {
+    morph = &mMorph;
+    switch (morph->mState) {
         case MORPTH_STATE_NO_FADE_FIRST:
-            if (morph->mUnk_2a >= morph->mUnk_2e) {
-                mUnk_148.mAlpha = MUL_FIXED12_ROUNDED(gMorpthPrimTriAlphaRamps[1].mLevel, 0x1f000) >> 0xc;
-                morph->mUnk_28 = MORPTH_STATE_NO_FADE_SECOND;
+            if (morph->mFrame >= morph->mFadeOutFrame) {
+                mAlphaRamp.mAlpha = MUL_FIXED12_ROUNDED(gMorpthPrimTriAlphaRamps[1].mLevel, 0x1f000) >> 0xc;
+                morph->mState = MORPTH_STATE_NO_FADE_SECOND;
             }
             break;
         case MORPTH_STATE_NO_FADE_SECOND:
-            if (morph->mUnk_2a >= mUnk_154.mUnk_2c) {
-                morph->mUnk_34 = 0;
-                morph->mUnk_2a = 0;
-                morph->mUnk_28 = MORPTH_STATE_NO_FADE_FIRST;
+            if (morph->mFrame >= mMorph.mEndFrame) {
+                morph->mStartWeight = 0;
+                morph->mFrame = 0;
+                morph->mState = MORPTH_STATE_NO_FADE_FIRST;
             }
             break;
         case MORPTH_STATE_FADING_IN:
-            if (mUnk_148.Advance(FALSE) == TRUE) {
-                morph->mUnk_28 = MORPTH_STATE_SHOWN;
+            if (mAlphaRamp.Advance(FALSE) == TRUE) {
+                morph->mState = MORPTH_STATE_SHOWN;
             }
             break;
         case MORPTH_STATE_SHOWN:
-            if (morph->mUnk_2a >= morph->mUnk_2e) {
-                InitAlphaRampFromAlpha(&gMorpthPrimTriAlphaRamps[1], &mUnk_148, mAlpha);
-                AdvanceMorph_inline(&mUnk_148, gMorpthPrimTriAlphaRamps[1].mLevel);
-                morph->mUnk_28 = MORPTH_STATE_FADING_OUT;
+            if (morph->mFrame >= morph->mFadeOutFrame) {
+                InitAlphaRampFromAlpha(&gMorpthPrimTriAlphaRamps[1], &mAlphaRamp, mAlpha);
+                AdvanceMorph_inline(&mAlphaRamp, gMorpthPrimTriAlphaRamps[1].mLevel);
+                morph->mState = MORPTH_STATE_FADING_OUT;
             } else {
-                mUnk_148.Advance(FALSE);
+                mAlphaRamp.Advance(FALSE);
             }
             break;
         case MORPTH_STATE_FADING_OUT:
-            if (morph->mUnk_2a >= mUnk_154.mUnk_2c) {
-                InitAlphaRampFromAlpha(gMorpthPrimTriAlphaRamps, &mUnk_148, mAlpha);
-                AdvanceMorph_inline(&mUnk_148, gMorpthPrimTriAlphaRamps[0].mLevel);
-                morph->mUnk_34 = 0;
-                morph->mUnk_2a = 0;
-                morph->mUnk_28 = MORPTH_STATE_FADING_IN;
+            if (morph->mFrame >= mMorph.mEndFrame) {
+                InitAlphaRampFromAlpha(gMorpthPrimTriAlphaRamps, &mAlphaRamp, mAlpha);
+                AdvanceMorph_inline(&mAlphaRamp, gMorpthPrimTriAlphaRamps[0].mLevel);
+                morph->mStartWeight = 0;
+                morph->mFrame = 0;
+                morph->mState = MORPTH_STATE_FADING_IN;
                 CEnvEffectBase::SetVisible(TRUE, -1);
             } else {
-                mUnk_148.Advance(FALSE);
+                mAlphaRamp.Advance(FALSE);
             }
             break;
     }
     isVisible = TRUE;
-    if (morph->mUnk_2a > mUnk_154.mUnk_60 - 1) {
-        morph->mUnk_34 = morph->mUnk_70[mUnk_154.mUnk_60 - 1];
-        if (mUnk_148.mAlpha <= 1) {
+    if (morph->mFrame > mMorph.mWeightCount - 1) {
+        morph->mStartWeight = morph->mWeights[mMorph.mWeightCount - 1];
+        if (mAlphaRamp.mAlpha <= 1) {
             CEnvEffectBase::SetVisible(FALSE, -1);
         }
     } else {
-        morph->mUnk_34 = morph->mUnk_70[morph->mUnk_2a];
+        morph->mStartWeight = morph->mWeights[morph->mFrame];
     }
-    morph->mUnk_30 = 0x1000 - morph->mUnk_34;
-    morph->mUnk_2a += 2;
-    if (mAlpha < mUnk_148.mAlpha) {
+    morph->mGoalWeight = 0x1000 - morph->mStartWeight;
+    morph->mFrame += 2;
+    if (mAlpha < mAlphaRamp.mAlpha) {
         mMaterial.mAlpha = mAlpha;
     } else {
-        mMaterial.mAlpha = mUnk_148.mAlpha;
+        mMaterial.mAlpha = mAlphaRamp.mAlpha;
     }
     BuildMaterial(&mMaterial);
-    if (mUnk_148.mAlpha <= 1) {
+    if (mAlphaRamp.mAlpha <= 1) {
         isVisible = FALSE;
     }
-    mUnk_1f0 = isVisible;
+    mIsVisible = isVisible;
     if (isVisible != TRUE) {
         return;
     }
-    struct MorphTriangleVerticesView *start = (struct MorphTriangleVerticesView *) morph->mUnk_4c;
-    struct MorphTriangleVerticesView *delta = (struct MorphTriangleVerticesView *) morph->mUnk_48;
-    struct MorphTriangleVerticesView *current = (struct MorphTriangleVerticesView *) morph->mUnk_50;
-    for (s32 i = 0; i < morph->mUnk_04; i++) {
+    struct MorphTriangleVerticesView *start = (struct MorphTriangleVerticesView *) morph->mStartTriangles;
+    struct MorphTriangleVerticesView *delta = (struct MorphTriangleVerticesView *) morph->mDeltaTriangles;
+    struct MorphTriangleVerticesView *current = (struct MorphTriangleVerticesView *) morph->mTriangles;
+    for (s32 i = 0; i < morph->mTriangleCount; i++) {
         for (s32 j = 0; j < 3; j++) {
             s32 x = delta->mVertices[j].mUnk_00;
             s32 y = delta->mVertices[j].mUnk_02;
-            s32 dx = FX_Mul(x, morph->mUnk_30);
-            s32 dy = FX_Mul(y, morph->mUnk_30);
+            s32 dx = FX_Mul(x, morph->mGoalWeight);
+            s32 dy = FX_Mul(y, morph->mGoalWeight);
             current->mVertices[j].mUnk_00 = start->mVertices[j].mUnk_00 + (s16) dx;
             current->mVertices[j].mUnk_02 = start->mVertices[j].mUnk_02 + (s16) dy;
         }

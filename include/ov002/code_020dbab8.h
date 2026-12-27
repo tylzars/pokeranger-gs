@@ -198,30 +198,30 @@ public:
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
-    virtual void func_v0(s32 event, void *source);
+    virtual void OnFieldEvent(s32 event, void *source);
     void UpdateSkills();
     void SpawnClearEffect(s32 a1, struct Vec2 a2, s32 a3);
     void AddSkillArrival(s32 a1, struct Vec2 *a2);
     virtual ~CFieldTargetClearState() {}
     void func_ov002_020dbcd4_inline(Vec2 *a) {
-        mLineHandle.mUnk_0c = a->mX;
-        mLineHandle.mUnk_10 = a->mY;
-        mLineHandle.mUnk_04 = a->mX;
-        mLineHandle.mUnk_08 = a->mY;
-        mLineHandle.mUnk_04 += 0x1000;
-        mLineHandle.mUnk_70.mStartX = a->mX;
-        mLineHandle.mUnk_70.mStartY = a->mY;
-        mLineHandle.mUnk_70.mEndX = a->mX;
-        mLineHandle.mUnk_70.mEndY = a->mY;
-        mLineHandle.mUnk_70.mUnk_0c = 1;
-        if (mLineHandle.mUnk_28 != 0) {
-            mLineHandle.mUnk_28->Enable();
-            mLineHandle.mUnk_28->SetPositionXY(a->mX, a->mY);
+        mLineHandle.mEndX = a->mX;
+        mLineHandle.mEndY = a->mY;
+        mLineHandle.mStartX = a->mX;
+        mLineHandle.mStartY = a->mY;
+        mLineHandle.mStartX += 0x1000;
+        mLineHandle.mTargetLine.mStartX = a->mX;
+        mLineHandle.mTargetLine.mStartY = a->mY;
+        mLineHandle.mTargetLine.mEndX = a->mX;
+        mLineHandle.mTargetLine.mEndY = a->mY;
+        mLineHandle.mTargetLine.mUnk_0c = 1;
+        if (mLineHandle.mHeadActor != 0) {
+            mLineHandle.mHeadActor->Enable();
+            mLineHandle.mHeadActor->SetPositionXY(a->mX, a->mY);
         }
         for (s32 i = 0; i < 17; i++) {
-            if (mLineHandle.mUnk_2c[i] != 0) {
-                mLineHandle.mUnk_2c[i]->Enable();
-                mLineHandle.mUnk_2c[i]->SetPositionXY(a->mX, a->mY);
+            if (mLineHandle.mSegmentActors[i] != 0) {
+                mLineHandle.mSegmentActors[i]->Enable();
+                mLineHandle.mSegmentActors[i]->SetPositionXY(a->mX, a->mY);
             }
         }
     }

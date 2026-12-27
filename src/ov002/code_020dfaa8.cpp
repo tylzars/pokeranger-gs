@@ -118,7 +118,7 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
                 screenFaders->StartFadeOut(1, 15, 1);
             }
 
-            s32 seqArcIndex = (gFieldMapDataManage.GetRow(context->mMapId))->mUnk_26;
+            s32 seqArcIndex = (gFieldMapDataManage.GetRow(context->mMapId))->mSeqArcNumber;
 
             if (seqArcIndex >= 0) {
                 gSoundManager.StopSeqArc(seqArcIndex, 15);
@@ -138,8 +138,8 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
                 context->mUpper->mUsesFade = TRUE;
             }
 
-            struct Unk0203f478 *fromMap = gFieldMapDataManage.GetRow(context->mMapId);
-            struct Unk0203f478 *toMap = gFieldMapDataManage.GetRow(context->mJumpMapId);
+            struct FieldMapDataRow *fromMap = gFieldMapDataManage.GetRow(context->mMapId);
+            struct FieldMapDataRow *toMap = gFieldMapDataManage.GetRow(context->mJumpMapId);
 
             if (context->mJumpStartPoint >= 0) {
                 context->JumpToStartPoint(context->mJumpMapId, context->mJumpStartPoint, NULL);

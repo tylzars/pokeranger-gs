@@ -603,7 +603,7 @@ CCaptureStylerLine::CCaptureStylerLine() {
     mColor = 0x7fff;
     mPaletteNumber = 0;
     mLinkedLine = NULL;
-    CDrawable::mUnk_04 = 0x60000000;
+    CDrawable::mDrawSortKey = 0x60000000;
 }
 
 CCaptureStylerLine::~CCaptureStylerLine() {
@@ -614,7 +614,7 @@ void CCaptureStylerLine::Init(s32 capacity) {
     Release();
     CLineBase::Init(capacity);
     mChargeLevel = 0;
-    CDrawable::mUnk_04 = -1;
+    CDrawable::mDrawSortKey = -1;
     mColor = 0x7fff;
 }
 
@@ -644,19 +644,19 @@ void CCaptureStylerLine::AddPoint(s32 x, s32 y) {
     s32 sinCos;
     s32 startIndex;
 
-    oldStartIndex = CLineBase::mUnk_0c;
+    oldStartIndex = CLineBase::mStartIndex;
     CLineBase::AddPoint(x, y);
-    count = CLineBase::mUnk_08;
+    count = CLineBase::mPointCount;
     if (count < 2) {
         return;
     }
-    index = count - 2 + CLineBase::mUnk_0c;
-    capacity = CLineBase::mUnk_04;
-    points = (s32) CLineBase::mUnk_18;
+    index = count - 2 + CLineBase::mStartIndex;
+    capacity = CLineBase::mCapacity;
+    points = (s32) CLineBase::mPoints;
     if (index >= capacity) {
         index -= capacity;
     }
-    segments = CLineBase::mUnk_20;
+    segments = CLineBase::mSegments;
     *(s32 *) ((u8 *) segments + (index << 4)) = *(s32 *) ((u8 *) points + (index << 3));
     segment = &(segments)[index];
     *(s32 *) ((u8 *) segment + 4) = *(s32 *) ((u8 *) points + (index << 3) + 4);
@@ -664,10 +664,10 @@ void CCaptureStylerLine::AddPoint(s32 x, s32 y) {
     segment->mEnd.mY = y;
     angleIndex = FX_Atan2Idx(y - segment->mStart.mY, segment->mEnd.mX - (segments)[index].mStart.mX) >> 4 << 1;
     sine = FX_SinCosTable_[angleIndex];
-    sinCos = (s32) CLineBase::mUnk_24;
+    sinCos = (s32) CLineBase::mSegmentSinCos;
     *(s32 *) ((u8 *) sinCos + (index << 3)) = sine;
     *(s32 *) ((u8 *) sinCos + (index << 3) + 4) = (*(s16 *) ((u8 *) FX_SinCosTable_ + (angleIndex + 1 << 1)));
-    startIndex = CLineBase::mUnk_0c;
+    startIndex = CLineBase::mStartIndex;
     if (oldStartIndex != startIndex) {
         CCaptureStylerLine *linkedLine = mLinkedLine;
         if (linkedLine != NULL) {
@@ -694,14 +694,14 @@ BOOL CCaptureStylerLine::FindSelfCrossing(struct Segment *segment) {
     s32 position;
     u32 index;
 
-    for (position = 0; position < CLineBase::mUnk_08 - 3; position++) {
-        index = position + mUnk_0c;
-        if (index >= CLineBase::mUnk_04) {
-            index -= CLineBase::mUnk_04;
+    for (position = 0; position < CLineBase::mPointCount - 3; position++) {
+        index = position + mStartIndex;
+        if (index >= CLineBase::mCapacity) {
+            index -= CLineBase::mCapacity;
         }
-        if (DoSegmentsIntersect(*segment, mUnk_20[index]) != FALSE) {
+        if (DoSegmentsIntersect(*segment, mSegments[index]) != FALSE) {
             mCrossingPos = position;
-            mLoopSegmentCount = CLineBase::mUnk_08 - mCrossingPos - 1;
+            mLoopSegmentCount = CLineBase::mPointCount - mCrossingPos - 1;
             return TRUE;
         }
     }
@@ -712,10 +712,10 @@ BOOL CCaptureStylerLine::FindSelfCrossing(struct Segment *segment) {
 #include "main/code_02009e6c.h"
 
 inline u32 CCaptureStylerLine::GetLoopStartIndex() {
-    u32 i = mCrossingPos + mUnk_0c;
+    u32 i = mCrossingPos + mStartIndex;
     u32 r = i;
-    if (i >= CLineBase::mUnk_04) {
-        r = i - CLineBase::mUnk_04;
+    if (i >= CLineBase::mCapacity) {
+        r = i - CLineBase::mCapacity;
     }
     return r;
 }
@@ -731,16 +731,16 @@ void CCaptureStylerLine::CloseLoop(CCaptureCircle *circle) {
     struct Segment *segments = circle->mSegments;
     struct Vec2 *sinCos = circle->mSegmentSinCos;
 
-    if (count + GetLoopStartIndex() <= CLineBase::mUnk_04) {
-        MIi_CpuCopyFast(&mUnk_20[GetLoopStartIndex()], segments, count << 4);
-        MIi_CpuCopyFast(&mUnk_24[GetLoopStartIndex()], sinCos, mLoopSegmentCount << 3);
+    if (count + GetLoopStartIndex() <= CLineBase::mCapacity) {
+        MIi_CpuCopyFast(&mSegments[GetLoopStartIndex()], segments, count << 4);
+        MIi_CpuCopyFast(&mSegmentSinCos[GetLoopStartIndex()], sinCos, mLoopSegmentCount << 3);
     } else {
-        u32 first = CLineBase::mUnk_04 - GetLoopStartIndex();
+        u32 first = CLineBase::mCapacity - GetLoopStartIndex();
         rest = count - first;
-        MIi_CpuCopyFast(&mUnk_20[GetLoopStartIndex()], segments, first << 4);
-        MIi_CpuCopyFast(&mUnk_24[GetLoopStartIndex()], sinCos, first << 3);
-        MIi_CpuCopyFast(mUnk_20, &segments[first], rest << 4);
-        MIi_CpuCopyFast(mUnk_24, &sinCos[first], rest << 3);
+        MIi_CpuCopyFast(&mSegments[GetLoopStartIndex()], segments, first << 4);
+        MIi_CpuCopyFast(&mSegmentSinCos[GetLoopStartIndex()], sinCos, first << 3);
+        MIi_CpuCopyFast(mSegments, &segments[first], rest << 4);
+        MIi_CpuCopyFast(mSegmentSinCos, &sinCos[first], rest << 3);
     }
     segments[mLoopSegmentCount].mStart = segments[mLoopSegmentCount - 1].mEnd;
     segments[mLoopSegmentCount].mEnd = segments[0].mStart;
@@ -767,15 +767,15 @@ void CCaptureStylerLine::CloseLinkedLoop(CCaptureCircle *circle) {
     count = mLoopSegmentCount;
     segments = circle->mSegments;
     struct Vec2 *sinCos = circle->mSegmentSinCos;
-    if ((u32) (mUnk_0c + count) <= CLineBase::mUnk_04) {
-        MIi_CpuCopyFast(mUnk_20 + mUnk_0c, segments, count * sizeof(struct Segment));
-        MIi_CpuCopyFast(mUnk_24 + mUnk_0c, sinCos, mLoopSegmentCount * sizeof(struct Vec2));
+    if ((u32) (mStartIndex + count) <= CLineBase::mCapacity) {
+        MIi_CpuCopyFast(mSegments + mStartIndex, segments, count * sizeof(struct Segment));
+        MIi_CpuCopyFast(mSegmentSinCos + mStartIndex, sinCos, mLoopSegmentCount * sizeof(struct Vec2));
     } else {
-        s32 firstCount = CLineBase::mUnk_04 - mUnk_0c;
-        MIi_CpuCopyFast(mUnk_20 + mUnk_0c, segments, firstCount * sizeof(struct Segment));
-        MIi_CpuCopyFast(mUnk_20, segments + firstCount, (count - firstCount) * sizeof(struct Segment));
-        MIi_CpuCopyFast(mUnk_20, segments + firstCount, (count - firstCount) * sizeof(struct Segment));
-        MIi_CpuCopyFast(mUnk_24, sinCos + firstCount, (count - firstCount) * sizeof(struct Vec2));
+        s32 firstCount = CLineBase::mCapacity - mStartIndex;
+        MIi_CpuCopyFast(mSegments + mStartIndex, segments, firstCount * sizeof(struct Segment));
+        MIi_CpuCopyFast(mSegments, segments + firstCount, (count - firstCount) * sizeof(struct Segment));
+        MIi_CpuCopyFast(mSegments, segments + firstCount, (count - firstCount) * sizeof(struct Segment));
+        MIi_CpuCopyFast(mSegmentSinCos, sinCos + firstCount, (count - firstCount) * sizeof(struct Vec2));
     }
     linkedCount = mLinkedLine->mLoopSegmentCount;
     mLinkedLine->TakeLoopSegments(linkedSegments);
@@ -783,7 +783,7 @@ void CCaptureStylerLine::CloseLinkedLoop(CCaptureCircle *circle) {
         segments[count].mStart = (&segments[count])[-1].mEnd;
         segments[count].mEnd = (&linkedSegments[linkedCount])[-1].mEnd;
     } else {
-        segments[count].mStart = *mUnk_18;
+        segments[count].mStart = *mPoints;
         segments[count].mEnd = (&linkedSegments[linkedCount])[-1].mEnd;
     }
     for (u32 i = 0; i < linkedCount; i++) {
@@ -813,7 +813,7 @@ s32 CCaptureStylerLine::ExtendTo(s32 x, s32 y, CCaptureCircle *circle, s32 *didC
     s32 stepCount;
 
     *didClose = 0;
-    if (CLineBase::mUnk_08 == 0) {
+    if (CLineBase::mPointCount == 0) {
         AddPoint(x, y);
         return 1;
     }
@@ -822,11 +822,11 @@ s32 CCaptureStylerLine::ExtendTo(s32 x, s32 y, CCaptureCircle *circle, s32 *didC
     segment.mEnd.mX = x;
     segment.mEnd.mY = y;
     segment.mStart.mY = lastPoint.mY;
-    if (CLineBase::mUnk_08 >= 3 && FindSelfCrossing(&segment) != FALSE) {
+    if (CLineBase::mPointCount >= 3 && FindSelfCrossing(&segment) != FALSE) {
         CloseLoop(circle);
         *didClose = 1;
-    } else if (mLinkedLine != NULL && mLinkedLine->FindLinkedCrossing(&segment, CLineBase::mUnk_08) != FALSE) {
-        mLoopSegmentCount = CLineBase::mUnk_08 - 1;
+    } else if (mLinkedLine != NULL && mLinkedLine->FindLinkedCrossing(&segment, CLineBase::mPointCount) != FALSE) {
+        mLoopSegmentCount = CLineBase::mPointCount - 1;
         CloseLinkedLoop(circle);
         *didClose = 1;
         CLineBase::Clear();
@@ -846,7 +846,7 @@ s32 CCaptureStylerLine::ExtendTo(s32 x, s32 y, CCaptureCircle *circle, s32 *didC
             s32 stepY = MUL_FIXED12_ROUNDED(dirY, 0x8000);
             s32 stepX = MUL_FIXED12_ROUNDED(dirX, 0x8000);
             for (; i < stepCount; i++) {
-                while (mUnk_10 + 0x8000 > mMaxLength) {
+                while (mLength + 0x8000 > mMaxLength) {
                     RemovePoints(1);
                     if (mLinkedLine != NULL) {
                         mLinkedLine->mLinkedLine = NULL;
@@ -868,22 +868,22 @@ LineSegment *CCaptureStylerLine::FindSegmentInCircle(struct Vec3 *circle) {
     u32 index;
     u32 hitIndex;
 
-    count = CLineBase::mUnk_08;
+    count = CLineBase::mPointCount;
     if (count < 2) {
         return NULL;
     }
     position = 0;
-    while (position < CLineBase::mUnk_08 - 1) {
-        index = position + mUnk_0c;
-        if (index >= CLineBase::mUnk_04) {
-            index -= CLineBase::mUnk_04;
+    while (position < CLineBase::mPointCount - 1) {
+        index = position + mStartIndex;
+        if (index >= CLineBase::mCapacity) {
+            index -= CLineBase::mCapacity;
         }
-        if (DoesCircleOverlapSegment(&mUnk_20[index], (struct UnkS32x3 *) circle) != 0) {
-            hitIndex = position + mUnk_0c;
-            if (hitIndex >= CLineBase::mUnk_04) {
-                hitIndex -= CLineBase::mUnk_04;
+        if (DoesCircleOverlapSegment(&mSegments[index], (struct UnkS32x3 *) circle) != 0) {
+            hitIndex = position + mStartIndex;
+            if (hitIndex >= CLineBase::mCapacity) {
+                hitIndex -= CLineBase::mCapacity;
             }
-            return &mUnk_20[hitIndex];
+            return &mSegments[hitIndex];
             break;
         }
         position++;
@@ -892,9 +892,9 @@ LineSegment *CCaptureStylerLine::FindSegmentInCircle(struct Vec3 *circle) {
 }
 
 static inline u32 FindRayHit_inline(CCaptureStylerLine *r, u32 i) {
-    u32 n = i + r->mUnk_0c;
-    if (n >= r->CLineBase::mUnk_04) {
-        n -= r->CLineBase::mUnk_04;
+    u32 n = i + r->mStartIndex;
+    if (n >= r->CLineBase::mCapacity) {
+        n -= r->CLineBase::mCapacity;
     }
     return n;
 }
@@ -908,20 +908,20 @@ LineSegment *CCaptureStylerLine::FindRayHit(struct Segment *ray, s32 radius) {
         s32 z;
     } startCircle;
 
-    if (CLineBase::mUnk_08 < 2) {
+    if (CLineBase::mPointCount < 2) {
         return NULL;
     }
     startCircle.z = radius + 0x1000;
-    for (position = 0; position < CLineBase::mUnk_08 - 1; position++) {
-        struct LineSegment *segments = mUnk_20;
+    for (position = 0; position < CLineBase::mPointCount - 1; position++) {
+        struct LineSegment *segments = mSegments;
         index = FindRayHit_inline(this, position);
         startCircle.x = *(s32 *) &segments[index];
         startCircle.y = *((s32 *) &segments[index] + 1);
         index = FindRayHit_inline(this, position);
-        if (DoSegmentsIntersect(*ray, mUnk_20[index]) != FALSE &&
+        if (DoSegmentsIntersect(*ray, mSegments[index]) != FALSE &&
             DoesCircleOverlapSegment(ray, (struct UnkS32x3 *) &startCircle) != 0) {
             index = FindRayHit_inline(this, position);
-            return &mUnk_20[index];
+            return &mSegments[index];
         }
     }
     return NULL;
@@ -963,13 +963,13 @@ BOOL CCaptureStylerLine::IsNearLineStart(struct Vec2 *point) {
     struct Vec2 *firstPoint;
     Vec2 delta;
 
-    if (CLineBase::mUnk_08 == 0) {
+    if (CLineBase::mPointCount == 0) {
         return FALSE;
     }
     if (mLinkedLine != NULL) {
         return FALSE;
     }
-    firstPoint = &mUnk_18[mUnk_0c];
+    firstPoint = &mPoints[mStartIndex];
     delta.mX = point->mX - firstPoint->mX;
     delta.mY = point->mY - firstPoint->mY;
     return delta.LengthSquared() < 0x100000;
@@ -980,13 +980,13 @@ BOOL CCaptureStylerLine::FindLinkedCrossing(struct Segment *segment, s32 otherCo
     s32 position;
     u32 index;
 
-    count = CLineBase::mUnk_08;
-    for (position = otherCount < 2; position < CLineBase::mUnk_08 - 1; position++) {
-        index = position + mUnk_0c;
-        if (index >= (CLineBase::mUnk_04)) {
-            index -= (CLineBase::mUnk_04);
+    count = CLineBase::mPointCount;
+    for (position = otherCount < 2; position < CLineBase::mPointCount - 1; position++) {
+        index = position + mStartIndex;
+        if (index >= (CLineBase::mCapacity)) {
+            index -= (CLineBase::mCapacity);
         }
-        if (DoSegmentsIntersect(*segment, mUnk_20[index]) != FALSE) {
+        if (DoSegmentsIntersect(*segment, mSegments[index]) != FALSE) {
             mCrossingPos = position;
             mLoopSegmentCount = position + 1;
             return TRUE;
@@ -1002,14 +1002,14 @@ void CCaptureStylerLine::TakeLoopSegments(Segment *outSegments) {
     s32 firstCount;
 
     count = mLoopSegmentCount;
-    startIndex = mUnk_0c;
-    capacity = CLineBase::mUnk_04;
+    startIndex = mStartIndex;
+    capacity = CLineBase::mCapacity;
     if ((startIndex + count) <= capacity) {
-        MIi_CpuCopyFast(&mUnk_20[startIndex], outSegments, count << 4);
+        MIi_CpuCopyFast(&mSegments[startIndex], outSegments, count << 4);
     } else {
         firstCount = capacity - startIndex;
-        MIi_CpuCopyFast(&mUnk_20[startIndex], outSegments, firstCount << 4);
-        MIi_CpuCopyFast(mUnk_20, outSegments + firstCount, count - firstCount << 4);
+        MIi_CpuCopyFast(&mSegments[startIndex], outSegments, firstCount << 4);
+        MIi_CpuCopyFast(mSegments, outSegments + firstCount, count - firstCount << 4);
     }
     RemovePoints(mLoopSegmentCount);
 }
@@ -1018,8 +1018,8 @@ BOOL CCaptureStylerLine::IsStillAtStart(struct Vec2 *point) {
     struct Vec2 *firstPoint;
     Vec2 delta;
 
-    if ((u32) CLineBase::mUnk_08 <= 2) {
-        firstPoint = &mUnk_18[mUnk_0c];
+    if ((u32) CLineBase::mPointCount <= 2) {
+        firstPoint = &mPoints[mStartIndex];
         delta.mX = point->mX - firstPoint->mX;
         delta.mY = point->mY - firstPoint->mY;
         if (delta.LengthSquared() < 0x40000) {
@@ -1039,8 +1039,8 @@ BOOL CCaptureStylerLine::IsNearFirstChargeStart(struct Vec2 *point) {
     Vec2 delta;
 
     if (IsFirstChargeLevel() != FALSE) {
-        points = mUnk_18;
-        startIndex = mUnk_0c;
+        points = mPoints;
+        startIndex = mStartIndex;
         __typeof__(points[startIndex]) *firstPoint = &points[startIndex];
         delta.mX = point->mX - firstPoint->mX;
         delta.mY = point->mY - firstPoint->mY;
@@ -1055,13 +1055,13 @@ void AddStylerLineToRenderer(CCaptureStylerLine *line) {
     gRenderer.AddDrawable(line);
 }
 
-s32 CCaptureStylerLine::func_v2(s32 a1, struct Vec2 *a2) {
+s32 CCaptureStylerLine::SetupDraw(s32 a1, struct Vec2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     if (mChargeLevel == 0) {
-        v1 = CLineBase::mUnk_08 - 1;
+        v1 = CLineBase::mPointCount - 1;
         if (v1 <= 1) {
             v1 = 1;
         }
@@ -1073,10 +1073,10 @@ s32 CCaptureStylerLine::func_v2(s32 a1, struct Vec2 *a2) {
 const u16 gStylerLineColors[12] = {0x421f, 0x431f, 0x43ff, 0x43f8, 0x43f0, 0x63f0,
                                    0x7ff0, 0x7f10, 0x7e10, 0x7e18, 0x7e1f, 0x621f};
 
-void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
+void CCaptureStylerLine::SubmitDraw(IDrawableListener *a1) {
     s32 v1;
 
-    if (CLineBase::mUnk_08 < 2) {
+    if (CLineBase::mPointCount < 2) {
         if (a1 != NULL) {
             a1->OnDrawDone();
         }
@@ -1343,6 +1343,6 @@ void CCaptureStylerLine::DrawHighCharged() {
 s32 CCaptureStylerLine::GetLength() {
     s32 count;
 
-    count = CLineBase::mUnk_08;
+    count = CLineBase::mPointCount;
     return count > 0 ? count - 1 << 0xf : 0;
 }

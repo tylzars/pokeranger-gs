@@ -52,9 +52,9 @@
 #include "registers.h"
 
 CFieldPlayerGauge::CFieldPlayerGauge() {
-    mTouchable.mUnk_04 = this;
-    mTouchable.mUnk_0c = 0x9000;
-    mButtonable.mUnk_04 = this;
+    mTouchable.mListener = this;
+    mTouchable.mPriority = 0x9000;
+    mButtonable.mListener = this;
 }
 
 void CFieldPlayerGauge::UpdateGauge(s32 a1) {
@@ -84,8 +84,8 @@ s32 CFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
     worldPoint.mX = x;
     worldPoint.mY = y;
     WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &worldPoint, &screenPoint);
-    mButtonable.mUnk_10 = CheckEnabledButtonTouchAt(screenPoint.mX >> 12, screenPoint.mY >> 12, FALSE);
-    switch (mButtonable.mUnk_10) {
+    mButtonable.mTouchState = CheckEnabledButtonTouchAt(screenPoint.mX >> 12, screenPoint.mY >> 12, FALSE);
+    switch (mButtonable.mTouchState) {
         case PLAYER_GAUGE_BUTTON_LEFT:
             return 1;
         case PLAYER_GAUGE_BUTTON_RIGHT:
@@ -96,8 +96,8 @@ s32 CFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
 
 s32 CFieldPlayerGauge::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     if (func_ov002_021051b4_inline(context)) {
-        PressButton(mButtonable.mUnk_10);
-        switch (mButtonable.mUnk_10) {
+        PressButton(mButtonable.mTouchState);
+        switch (mButtonable.mTouchState) {
             case PLAYER_GAUGE_BUTTON_LEFT:
                 if (mButtonVariant == 0) {
                     context->mTouchFlags.mStartsSign = TRUE;

@@ -380,7 +380,7 @@ void CActor::Disable() {
     mEnabled = 0;
 }
 
-s32 CActor::CDrawImp::func_v2(s32 depth, struct Vec2 *unused) {
+s32 CActor::CDrawImp::SetupDraw(s32 depth, struct Vec2 *unused) {
     s32 flags;
     s32 oamCount;
     s32 depthCount;
@@ -454,7 +454,7 @@ static inline s32 func_v3_inline8(CActorDLCell *a) {
     return a->mOamCount;
 }
 
-void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
+void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
     s32 i;
     BOOL hasTint = (mDrawFlags & 2) != 0;
     BOOL hasOutline = (mDrawFlags & 1) != 0;
@@ -684,7 +684,7 @@ void CActor::CDrawImp::UpdateDrawParams(s32 x, s32 y, s32 sortKey, CActorDLCell 
     mY = y;
     mCell = cell;
     mPlainCell = plainCell;
-    mUnk_04 = sortKey;
+    mDrawSortKey = sortKey;
 }
 
 void CActor::Reset() {

@@ -173,7 +173,7 @@ void CEnvEffectRoar::Advance() {
     mIsDone = TRUE;
 }
 
-void CEnvEffectRoar::func_v3(IDrawableListener *listener) {
+void CEnvEffectRoar::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));
     struct RoarParticle *particle;
     s32 i;
@@ -295,8 +295,8 @@ void CEnvEffectRoar::InitParticles(s32 unused) {}
 
 void CEnvEffectRoar::func_v28() {}
 
-s32 CEnvEffectRoar::func_v2(s32 depth, struct Vec2 *camera) {
-    CEnvEffectBase::func_v2(depth, camera);
+s32 CEnvEffectRoar::SetupDraw(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 CEnvEffectRoar::~CEnvEffectRoar() {}

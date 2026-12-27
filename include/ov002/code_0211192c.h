@@ -86,7 +86,7 @@ public:
     virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
-    virtual void func_v0(s32 a1, void *a2);
+    virtual void OnFieldEvent(s32 a1, void *a2);
     virtual ~CCommuFieldTargetClearState() {}
     void StartTargetClear();
     BOOL IsSelectionAllowed();

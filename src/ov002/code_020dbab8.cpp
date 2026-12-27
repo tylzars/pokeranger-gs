@@ -138,7 +138,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
     }
     switch (mState) {
         case TARGET_CLEAR_STATE_WAIT_LINE:
-            if (mLineHandle.mUnk_a8 == 1) {
+            if (mLineHandle.mIsDragging == TRUE) {
                 gSoundManager.StartSeqArc(4);
                 mSelectedPokemon->StartOutlineFlash(0x7fca, -1);
                 mIsPokemonInfoRequested = TRUE;
@@ -164,8 +164,8 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
                 mState = TARGET_CLEAR_STATE_ASK_QUIT;
             } else {
                 Vec2 *position = mSelectedPokemon->GetPosition();
-                mLineHandle.mUnk_04 = position->mX;
-                mLineHandle.mUnk_08 = position->mY;
+                mLineHandle.mStartX = position->mX;
+                mLineHandle.mStartY = position->mY;
             }
             break;
         case TARGET_CLEAR_STATE_CONFIRM_DELAY:
@@ -713,7 +713,7 @@ void CFieldTargetClearState::ReleaseEventActors(CFieldContext *context) {
     context->mStateDataManage.DeleteAllData();
 }
 
-void CFieldTargetClearState::func_v0(s32 event, void *source) {
+void CFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
     BOOL isGathered;
     s32 i;
     struct TargetObjectParam *targetRow;
@@ -785,13 +785,13 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
                     mState = TARGET_CLEAR_STATE_CONFIRM_DELAY;
                 }
             }
-            mLineHandle.mUnk_70.mUnk_0c = 0;
-            if (mLineHandle.mUnk_28 != NULL) {
-                mLineHandle.mUnk_28->Disable();
+            mLineHandle.mTargetLine.mUnk_0c = 0;
+            if (mLineHandle.mHeadActor != NULL) {
+                mLineHandle.mHeadActor->Disable();
             }
             for (i = 0; i < 17; i++) {
-                if (mLineHandle.mUnk_2c[i] != NULL) {
-                    mLineHandle.mUnk_28->Disable();
+                if (mLineHandle.mSegmentActors[i] != NULL) {
+                    mLineHandle.mHeadActor->Disable();
                 }
             }
             break;
@@ -1467,12 +1467,12 @@ void CFieldTargetClearState::CreateLineActors() {
         actor->mUsesFixedSortKey = 1;
         actor->mFixedSortKey = sortKey;
         actor->Disable();
-        if (mLineHandle.mUnk_24 == 0) {
-            mLineHandle.mUnk_28 = actor;
+        if (mLineHandle.mActorCount == 0) {
+            mLineHandle.mHeadActor = actor;
         } else {
-            mLineHandle.mUnk_2c[mLineHandle.mUnk_24 - 1] = actor;
+            mLineHandle.mSegmentActors[mLineHandle.mActorCount - 1] = actor;
         }
-        mLineHandle.mUnk_24 = mLineHandle.mUnk_24 + 1;
+        mLineHandle.mActorCount = mLineHandle.mActorCount + 1;
     }
 }
 
@@ -1613,14 +1613,14 @@ void CFieldTargetClearState::CancelLine() {
     s32 i;
 
     mSelectedPokemon = NULL;
-    mLineHandle.mUnk_70.mUnk_0c = 0;
-    firstActor = mLineHandle.mUnk_28;
+    mLineHandle.mTargetLine.mUnk_0c = 0;
+    firstActor = mLineHandle.mHeadActor;
     if (firstActor) {
         firstActor->Disable();
     }
     for (i = 0; i < 0x11; i++) {
-        if (mLineHandle.mUnk_2c[i] != NULL) {
-            mLineHandle.mUnk_28->Disable();
+        if (mLineHandle.mSegmentActors[i] != NULL) {
+            mLineHandle.mHeadActor->Disable();
         }
     }
     mIsPokemonTouched = FALSE;

@@ -9,184 +9,184 @@
 
 class IDrawableListener;
 class EnvEffectParams;
-struct Unk02026a44;
-struct Unk02026a44B;
+struct PrimTriDescription;
+struct PrimTriRowView;
 class EnvEffectManage;
 struct EnvEffectMaterial;
 class CTexture;
 struct EnvEffectModelFile;
 struct AlphaRamp;
-struct Unk02033348B;
-struct Unk02033348D;
-struct Unk02033348E;
-struct Unk02033a30Z;
-struct Unk0203d128B;
+struct PrimTriSetup;
+struct PrimTriModelFile;
+struct PrimTriTriangle;
+struct TexFrameAnim;
+struct MorphState;
 class CEnvEffectPrimTri;
 
-struct Unk0209745cA {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 mUnk_07;
-    /* 8 */ s16 mUnk_08;
+struct EffectTextureRow {
+    /* 0 */ s32 mEffectId;
+    /* 4 */ u16 mParamIndex;
+    /* 6 */ u8 mParamCount;
+    /* 7 */ u8 mPolygonId;
+    /* 8 */ s16 mDrawOrder;
     /* a */ u8 pad_0a[0x2];
 };
 
-extern const struct Unk0209745cA gEffectTextureRows[];
+extern const struct EffectTextureRow gEffectTextureRows[];
 
-struct Unk02026a44 {
-    /* 00 */ struct Unk02026a44B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u8 mUnk_26;
+struct PrimTriDescription {
+    /* 00 */ struct PrimTriRowView *mModelRow;
+    /* 04 */ s32 mModelFileId;
+    /* 08 */ s32 mGoalFileId;
+    /* 0c */ s32 mTextureFileId;
+    /* 10 */ s32 mPolygonId;
+    /* 14 */ s32 mWidth;
+    /* 18 */ s32 mHeight;
+    /* 1c */ s32 mEffectId;
+    /* 20 */ s32 mDrawOrder;
+    /* 24 */ u16 mScrollDelay;
+    /* 26 */ u8 mKind;
     /* 27 */ u8 pad_27[0x1];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
+    /* 28 */ s32 mWeightFileId;
+    /* 2c */ s32 mScrollFileId;
+    /* 30 */ u16 mEndFrame;
+    /* 32 */ u16 mFadeOutFrame;
     /* 34 */ u16 mUnk_34;
     /* 36 */ u8 pad_36[0x6];
 };
 
-struct Unk02026a44B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+struct PrimTriRowView {
+    /* 00 */ u16 mTexScaleX;
+    /* 02 */ u16 mTexScaleY;
+    /* 04 */ u16 mScrollDegrees;
+    /* 06 */ u16 mScrollSpeed;
     /* 08 */ u8 pad_08[0x9];
-    /* 11 */ u8 mUnk_11;
+    /* 11 */ u8 mAlpha;
     /* 12 */ u8 pad_12[0x4];
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
+    /* 16 */ u8 mFrameAnimKind;
+    /* 17 */ u8 mFrameCount;
+    /* 18 */ u8 mFrameDelay;
 };
 
-struct Unk0203d030B {
-    /* 00 */ struct UnkU16x2 mUnk_00[3];
-    /* 0c */ struct UnkS16x2 mUnk_0c[3];
+struct MorphTriangle {
+    /* 00 */ struct UnkU16x2 mVertices[3];
+    /* 0c */ struct UnkS16x2 mTexCoords[3];
     /* 18 */ struct Vec2 mUnk_18;
 };
 
-struct Unk0203d030C {
+struct MorphModelFile {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk0203d030B mUnk_10[1];
+    /* 10 */ struct MorphTriangle mTriangles[1];
 };
 
 // The block of CEnvEffectPrimTri and CEnvEffectMorpthPrimTri.
-struct Unk02033348B {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ struct Unk02033348D *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct PrimTriSetup {
+    /* 00 */ CTexture *mTexture;
+    /* 04 */ struct TexturePalette *mTexturePalette;
+    /* 08 */ struct PrimTriModelFile *mModelFile;
+    /* 0c */ s32 mTriangleCount;
     /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 18 */ s32 mPolygonId;
+    /* 1c */ s32 mAlpha;
+    /* 20 */ s32 mWidth;
+    /* 24 */ s32 mHeight;
+    /* 28 */ s32 mEffectId;
+    /* 2c */ s32 mTexScaleX;
+    /* 30 */ s32 mTexScaleY;
     /* 34 */ u8 pad_34[0x4];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
+    /* 38 */ u16 mScrollDegrees;
+    /* 3a */ s16 mScrollSpeed;
     /* 3c */ u16 mUnk_3c;
     /* 3e */ s16 mUnk_3e;
-    /* 40 */ u8 mUnk_40;
-    /* 41 */ u8 mUnk_41;
-    /* 42 */ u8 mUnk_42;
+    /* 40 */ u8 mFrameAnimKind;
+    /* 41 */ u8 mFrameCount;
+    /* 42 */ u8 mFrameDelay;
     /* 43 */ u8 pad_43[0x1];
-    /* 44 */ u16 mUnk_44;
+    /* 44 */ u16 mScrollDelay;
     /* 46 */ u8 pad_46[0x2];
-    /* 48 */ struct Unk0203d030C *mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 *mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 *mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ u16 mUnk_60;
-    /* 62 */ u16 mUnk_62;
+    /* 48 */ struct MorphModelFile *mGoalFile;
+    /* 4c */ s32 mGoalTriangleCount;
+    /* 50 */ u8 *mWeightFile;
+    /* 54 */ s32 mWeightCount;
+    /* 58 */ u8 *mScrollFile;
+    /* 5c */ s32 mScrollCount;
+    /* 60 */ u16 mEndFrame;
+    /* 62 */ u16 mFadeOutFrame;
     /* 64 */ u16 mUnk_64;
     /* 66 */ u8 pad_66[0x2];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
+    /* 68 */ BOOL mHasScrollTable;
+    /* 6c */ BOOL mFades;
 };
 
-struct Unk02033348E {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
+struct PrimTriTriangle {
+    /* 00 */ u16 mFirstX;
+    /* 02 */ u16 mFirstY;
+    /* 04 */ u16 mSecondX;
+    /* 06 */ u16 mSecondY;
+    /* 08 */ u16 mThirdX;
+    /* 0a */ u16 mThirdY;
+    /* 0c */ s16 mFirstTexS;
+    /* 0e */ s16 mFirstTexT;
+    /* 10 */ s16 mSecondTexS;
+    /* 12 */ s16 mSecondTexT;
+    /* 14 */ s16 mThirdTexS;
+    /* 16 */ s16 mThirdTexT;
     /* 18 */ u8 pad_18[0x8];
 };
 
-struct Unk02033348D {
+struct PrimTriModelFile {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk02033348E mUnk_10;
+    /* 10 */ struct PrimTriTriangle mTriangles;
 };
 
-struct Unk02033a30Z {
-    /* 0 */ u8 mUnk_00;
+struct TexFrameAnim {
+    /* 0 */ u8 mKind;
     /* 1 */ u8 pad_01[0x1];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
+    /* 2 */ u16 mFrameIndex;
+    /* 4 */ u16 mFrameCount;
+    /* 6 */ u16 mTicks;
+    /* 8 */ u16 mFrameDelay;
 };
 
-struct Unk0203d128B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct MorphState {
+    /* 00 */ s32 mBufferSize;
+    /* 04 */ s32 mTriangleCount;
+    /* 08 */ s32 mCommandListSize;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 10 */ s32 mSShift;
+    /* 14 */ s32 mTShift;
+    /* 18 */ s32 mWidth;
+    /* 1c */ s32 mHeight;
     /* 20 */ u8 pad_20[0x8];
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 28 */ u16 mState;
+    /* 2a */ u16 mFrame;
+    /* 2c */ u16 mEndFrame;
+    /* 2e */ u16 mFadeOutFrame;
+    /* 30 */ s32 mGoalWeight;
+    /* 34 */ s32 mStartWeight;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;
-    /* 44 */ struct Unk0203d030C *mUnk_44;
-    /* 48 */ struct Unk0203d030B *mUnk_48;
-    /* 4c */ struct Unk0203d030B *mUnk_4c;
-    /* 50 */ struct Unk0203d030B *mUnk_50;
+    /* 44 */ struct MorphModelFile *mGoalFile;
+    /* 48 */ struct MorphTriangle *mDeltaTriangles;
+    /* 4c */ struct MorphTriangle *mStartTriangles;
+    /* 50 */ struct MorphTriangle *mTriangles;
     /* 54 */ u8 pad_54[0x4];
-    /* 58 */ void *mUnk_58;
+    /* 58 */ void *mCommandList;
     /* 5c */ void *mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
+    /* 60 */ s32 mWeightCount;
+    /* 64 */ s32 mScrollCount;
     /* 68 */ u8 pad_68[0x8];
-    /* 70 */ s32 *mUnk_70;
-    /* 74 */ s32 *mUnk_74;
+    /* 70 */ s32 *mWeights;
+    /* 74 */ s32 *mScrolls;
 };
 
 class CEnvEffectPrimTri : public CEnvEffectBase {
 public:
     void ResetScrollDelayTimer();
     CEnvEffectPrimTri();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
@@ -198,32 +198,32 @@ public:
     s32 GetTextureSizeShift(s32 a1);
 
     /* 0cc */ u8 pad_cc[0x1c];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ u16 mUnk_114;
+    /* 0e8 */ s32 mState;
+    /* 0ec */ s32 mMeshWidth;
+    /* 0f0 */ s32 mMeshHeight;
+    /* 0f4 */ s32 mTexScaleX;
+    /* 0f8 */ s32 mTexScaleY;
+    /* 0fc */ s32 mScrollX;
+    /* 100 */ s32 mScrollY;
+    /* 104 */ s32 mMaxScrollX;
+    /* 108 */ s32 mMinScrollX;
+    /* 10c */ s32 mMaxScrollY;
+    /* 110 */ s32 mMinScrollY;
+    /* 114 */ u16 mScrollAngle;
     /* 116 */ u16 mUnk_116;
-    /* 118 */ s32 mUnk_118;
+    /* 118 */ s32 mScrollSpeed;
     /* 11c */ u16 mUnk_11c;
     /* 11e */ u8 pad_11e[0x2];
     /* 120 */ s32 mUnk_120;
-    /* 124 */ struct Unk02033a30Z mUnk_124;
+    /* 124 */ struct TexFrameAnim mFrameAnim;
     /* 12e */ u8 pad_12e[0x6];
     /* 134 */ s32 mUnk_134;
-    /* 138 */ s32 mUnk_138;
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 mUnk_140;
-    /* 144 */ u16 mUnk_144;
-    /* 146 */ u16 mUnk_146;
-    /* 148 */ struct AlphaRamp mUnk_148;
+    /* 138 */ s32 mStopFrames;
+    /* 13c */ s32 mScrollPeriod;
+    /* 140 */ s32 mScrollTicks;
+    /* 144 */ u16 mScrollDelay;
+    /* 146 */ u16 mScrollDelayTimer;
+    /* 148 */ struct AlphaRamp mAlphaRamp;
 };
 
 class CEnvEffectMorpthPrimTri : public CEnvEffectPrimTri {
@@ -232,16 +232,16 @@ public:
     void BuildCommandList();
     void AdvanceMorph();
     virtual ~CEnvEffectMorpthPrimTri();
-    virtual void func_v3(IDrawableListener *a1);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
     virtual void Start();
 
-    /* 154 */ struct Unk0203d128B mUnk_154;
+    /* 154 */ struct MorphState mMorph;
     /* 1cc */ u8 pad_1cc[0x18];
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s32 mUnk_1f0;
+    /* 1e4 */ s32 mUpdateCount;
+    /* 1e8 */ BOOL mHasScrollTable;
+    /* 1ec */ BOOL mFades;
+    /* 1f0 */ BOOL mIsVisible;
 };

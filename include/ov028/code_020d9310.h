@@ -70,11 +70,11 @@ class CDemoMenuState : public CDemoState {
 public:
     CDemoMenuState();
     ~CDemoMenuState();
-    virtual void func_v0(CDemoContext *a1);
-    virtual void func_v1(CDemoContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(CDemoContext *a1);
+    virtual void Enter(CDemoContext *a1);
+    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Draw();
+    virtual void UpdateAfterVBlank();
+    virtual void Leave(CDemoContext *a1);
     void ReleaseResources(CDemoContext *a1);
 
     /* 004 */ s32 mState;
@@ -91,11 +91,11 @@ class CDemoGameTitleState : public CDemoState {
 public:
     CDemoGameTitleState();
     ~CDemoGameTitleState() {}
-    virtual void func_v0(CDemoContext *a1);
-    virtual void func_v1(CDemoContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(CDemoContext *a1);
+    virtual void Enter(CDemoContext *a1);
+    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Draw();
+    virtual void UpdateAfterVBlank();
+    virtual void Leave(CDemoContext *a1);
     void NopReleaseResources(CDemoContext *a1);
 
     /* 4 */ s32 mState;
@@ -119,11 +119,11 @@ public:
     CDemoContinueState();
     ~CDemoContinueState() {}
     void ReleaseResources(CDemoContext *a1);
-    virtual void func_v0(CDemoContext *a1);
-    virtual void func_v1(CDemoContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(CDemoContext *a1);
+    virtual void Enter(CDemoContext *a1);
+    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Draw();
+    virtual void UpdateAfterVBlank();
+    virtual void Leave(CDemoContext *a1);
 
     /* 04 */ s32 mState;
     /* 08 */ s32 mChoiceFlags;

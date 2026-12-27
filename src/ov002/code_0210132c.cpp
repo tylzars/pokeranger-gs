@@ -130,14 +130,14 @@ s32 CFieldPlayerControl::OnTouchHeld(CFieldContext *context, s32 touchX, s32 tou
             s32 i = FX_Atan2Idx(dy, dx) >> 4;
             mTouchDirection.mX = FX_Mul(FX_SinCosTable_[i * 2 + 1], 0xa000);
             mTouchDirection.mY = FX_Mul(FX_SinCosTable_[i * 2], 0xa000);
-            mButtonable.mUnk_10 = 1;
+            mButtonable.mTouchState = 1;
         }
     }
     return 1;
 }
 
 s32 CFieldPlayerControl::OnTouchReleased(CFieldContext *context, s32 touchX, s32 touchY) {
-    mButtonable.mUnk_10 = 0;
+    mButtonable.mTouchState = 0;
     gFieldTouchManage.SetExclusiveTouchable(NULL);
     mReleasedFrames = 0;
     if (mReleaseGapFrames >= 0x14) {
@@ -351,7 +351,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                 isMoving = TRUE;
                 move = mKeyDirection;
                 inputKind = 2;
-            } else if (mButtonable.mUnk_10 != 0) {
+            } else if (mButtonable.mTouchState != 0) {
                 isMoving = TRUE;
                 move = mTouchDirection;
                 inputKind = 1;
@@ -534,7 +534,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     }
                     case 23: {
                         mHasKeyInput = FALSE;
-                        mButtonable.mUnk_10 = 0;
+                        mButtonable.mTouchState = 0;
                         isMoving = TRUE;
                         s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mX - 0x8000),
                                                                  -carrySpeed, carrySpeed);
@@ -545,7 +545,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     }
                     case 24: {
                         mHasKeyInput = FALSE;
-                        mButtonable.mUnk_10 = 0;
+                        mButtonable.mTouchState = 0;
                         isMoving = TRUE;
                         s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mY - 0x8000),
                                                                  -carrySpeed, carrySpeed);
@@ -556,7 +556,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     }
                     case 25: {
                         mHasKeyInput = FALSE;
-                        mButtonable.mUnk_10 = 0;
+                        mButtonable.mTouchState = 0;
                         isMoving = TRUE;
                         s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mX - 0x8000),
                                                                  -carrySpeed, carrySpeed);
@@ -567,7 +567,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     }
                     case 26: {
                         mHasKeyInput = FALSE;
-                        mButtonable.mUnk_10 = 0;
+                        mButtonable.mTouchState = 0;
                         isMoving = TRUE;
                         s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mY - 0x8000),
                                                                  -carrySpeed, carrySpeed);
@@ -578,7 +578,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     }
                     case 27: {
                         mHasKeyInput = FALSE;
-                        mButtonable.mUnk_10 = 0;
+                        mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
                         func_ov002_02101bac_inline5(move, diagonal, -diagonal);
                         speed = carrySpeed;
@@ -587,7 +587,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     }
                     case 28: {
                         mHasKeyInput = FALSE;
-                        mButtonable.mUnk_10 = 0;
+                        mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
                         func_ov002_02101bac_inline5(move, diagonal, diagonal);
                         speed = carrySpeed;
@@ -596,7 +596,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     }
                     case 29: {
                         mHasKeyInput = FALSE;
-                        mButtonable.mUnk_10 = 0;
+                        mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
                         func_ov002_02101bac_inline5(move, -diagonal, diagonal);
                         speed = carrySpeed;
@@ -605,7 +605,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     }
                     case 30: {
                         mHasKeyInput = FALSE;
-                        mButtonable.mUnk_10 = 0;
+                        mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
                         func_ov002_02101bac_inline5(move, -diagonal, -diagonal);
                         speed = carrySpeed;
@@ -660,7 +660,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
     }
     struct CPlayerGauge *gauge = context->mPlayerGauge;
     if (gauge->mState != PLAYER_GAUGE_STATE_HIDDEN) {
-        if (mHasKeyInput != FALSE || mButtonable.mUnk_10 != 0 || mIsDashRequested != FALSE) {
+        if (mHasKeyInput != FALSE || mButtonable.mTouchState != 0 || mIsDashRequested != FALSE) {
             gauge->func_ov002_02101bac_inline();
             mNoInputFrames = 0;
         } else if (gauge->mState == PLAYER_GAUGE_STATE_SMALL && mPlayer->mRideActionState == 0) {
@@ -671,7 +671,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
         }
     }
     mHasKeyInput = FALSE;
-    mButtonable.mUnk_10 = 0;
+    mButtonable.mTouchState = 0;
     mIsDashRequested = FALSE;
     if (mReleaseGapFrames < 360) {
         mReleaseGapFrames += frames;
@@ -695,7 +695,7 @@ void CFieldPlayerControl::UpdateWalk(BOOL isMoving, CFieldContext *context, Vec2
     frames = context->mFramesPerUpdate;
     if (isMoving != 0) {
         mPlayer->mSpeed = speed;
-        animId = mHasKeyInput != FALSE || mButtonable.mUnk_10 != 0 ? 2 : 1;
+        animId = mHasKeyInput != FALSE || mButtonable.mTouchState != 0 ? 2 : 1;
         position = mPlayer->GetPosition();
         goal.mX = move->mX + position->mX;
         goal.mY = move->mY + position->mY;
@@ -747,7 +747,7 @@ void CFieldPlayerControl::UpdateInertiaWalk(BOOL isMoving, CFieldContext *contex
     if (mHasKeyInput != FALSE) {
         animId = 2;
         mPlayer->SetFacingAngle(FX_Atan2Idx(mKeyDirection.mY, mKeyDirection.mX));
-    } else if (mButtonable.mUnk_10 == 0) {
+    } else if (mButtonable.mTouchState == 0) {
         animId = 1;
     } else {
         animId = 2;
@@ -1309,7 +1309,7 @@ void CFieldPlayerControl::UpdateCameraOffset(CFieldContext *context, struct Vec2
 void CFieldPlayerControl::ResetMovement() {
     CFieldPlayer *player;
 
-    mButtonable.mUnk_10 = 0;
+    mButtonable.mTouchState = 0;
     mHasKeyInput = FALSE;
     mVelocity.mX = 0;
     mVelocity.mY = 0;

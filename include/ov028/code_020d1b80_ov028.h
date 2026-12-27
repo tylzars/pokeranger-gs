@@ -167,8 +167,8 @@ public:
     void LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuffer *buffer, BOOL isDirect);
     void SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3);
     virtual ~CDemoLargeBmpMap();
-    virtual s32 func_v2(s32 depth, struct Vec2 *view);
-    virtual void func_v3(IDrawableListener *listener);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
     void LoadBlockRow(s32 column, s32 row, BOOL isDirect);
     void AddDrawablesAt(struct Vec2 *center);
     void LoadFile(void *name);
@@ -227,10 +227,10 @@ class CDemoWaterState : public CDemoState {
 public:
     CDemoWaterState();
     ~CDemoWaterState() {}
-    virtual void func_v0(CDemoContext *context);
-    virtual void func_v1(CDemoContext *context, s32 frames);
-    virtual void func_v3();
-    virtual void func_v5(CDemoContext *context);
+    virtual void Enter(CDemoContext *context);
+    virtual void Proc(CDemoContext *context, s32 frames);
+    virtual void Draw();
+    virtual void Leave(CDemoContext *context);
 
     /* 0004 */ s32 mState;
     /* 0008 */ u8 pad_08[0x4];

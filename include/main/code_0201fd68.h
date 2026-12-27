@@ -19,30 +19,30 @@ public:
     virtual void func_v6(s32 a1);
 };
 
-struct Unk0201fd68C {
+struct SignMarker {
     void SetAnim(s32 anim) {
-        mUnk_04 = anim;
-        mUnk_00->SetAnim(1 << mUnk_04, 0);
+        mMarkerAnim = anim;
+        mMarkerActor->SetAnim(1 << mMarkerAnim, 0);
     }
 
-    /* 0 */ CActor *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ CActor *mMarkerActor;
+    /* 4 */ s32 mMarkerAnim;
     /* 8 */ u8 pad_08[0x8];
 };
 
-struct Unk0201fd68E {
+struct PrototypeEntryView {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mPatternIndex;
     /* a */ u8 pad_0a[0x2];
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mEntryIndex;
 };
 
-struct Unk0201fd68D {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ StrokePointList mUnk_04;
-    /* 0010 */ StrokePoint mUnk_10[0x400];
-    /* 1010 */ Unk0201fd68E *mUnk_1010[1];
-    /* 1014 */ s32 mUnk_1014[1];
-    /* 1018 */ StrokePointList mUnk_1018;
-    /* 1024 */ StrokePoint mUnk_1024[0x28];
+struct RecognitionJob {
+    /* 0000 */ BOOL mIsDone;
+    /* 0004 */ StrokePointList mStroke;
+    /* 0010 */ StrokePoint mStrokePoints[0x400];
+    /* 1010 */ PrototypeEntryView *mEntries[1];
+    /* 1014 */ s32 mScores[1];
+    /* 1018 */ StrokePointList mInputStroke;
+    /* 1024 */ StrokePoint mInputPoints[0x28];
 };

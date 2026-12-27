@@ -76,8 +76,8 @@ void SignRecognizer::Update() {
     mIsStrokeEnded = FALSE;
     if (panel->mPressed != 0 && mStatus == SIGN_STATUS_WAITING) {
         if (mIsMemoMode == FALSE) {
-            mPenMarker.mUnk_00->Enable();
-            mStartMarker.mUnk_00->Enable();
+            mPenMarker.mMarkerActor->Enable();
+            mStartMarker.mMarkerActor->Enable();
         }
         mIsDrawing = TRUE;
         mPatternIndex = -1;
@@ -94,9 +94,9 @@ void SignRecognizer::Update() {
         mStroke.mCount = 0;
         gFieldCaptureLine.ExtendTo(panel->mX << 12, panel->mY << 12);
         AddStrokePoint(&mStroke, panel->mX, panel->mY);
-        mPenMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
-        mStartMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
-        mHoldMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
+        mPenMarker.mMarkerActor->SetPositionXY(panel->mX << 12, panel->mY << 12);
+        mStartMarker.mMarkerActor->SetPositionXY(panel->mX << 12, panel->mY << 12);
+        mHoldMarker.mMarkerActor->SetPositionXY(panel->mX << 12, panel->mY << 12);
         mPrevX = panel->mX;
         mPrevY = panel->mY;
         mStartX = panel->mX;
@@ -138,7 +138,7 @@ void SignRecognizer::Update() {
                     mPenMarker.SetAnim(0);
                 }
             } else if (mHoldStatus == SIGN_HOLD_DONE) {
-                if (IsActorAnimEnded(mPenMarker.mUnk_00) == TRUE) {
+                if (IsActorAnimEnded(mPenMarker.mMarkerActor) == TRUE) {
                     mHoldStatus = SIGN_HOLD_ANIM_DONE;
                     mPenMarker.SetAnim(3);
                 }
@@ -146,7 +146,7 @@ void SignRecognizer::Update() {
             mStatus = SIGN_STATUS_DRAWING;
             prevPointCount = gFieldCaptureLine.mPointCount;
             if (gFieldCaptureLine.ExtendTo(panel->mX << 12, panel->mY << 12) == 1) {
-                mPenMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
+                mPenMarker.mMarkerActor->SetPositionXY(panel->mX << 12, panel->mY << 12);
                 if (prevPointCount != gFieldCaptureLine.mPointCount) {
                     s32 x;
                     s32 y;
@@ -199,8 +199,8 @@ void SignRecognizer::Update() {
         mStatus = SIGN_STATUS_WAITING;
     }
     if (mIsStrokeEnded != FALSE && !IsStrokeEmpty(&mStroke) && mJobCount < 2) {
-        CopyStrokePointList(&mStroke, &mJobs[mWriteJobIndex].mUnk_04);
-        mJobs[mWriteJobIndex].mUnk_00 = 0;
+        CopyStrokePointList(&mStroke, &mJobs[mWriteJobIndex].mStroke);
+        mJobs[mWriteJobIndex].mIsDone = FALSE;
         if (SendJob(&mJobs[mWriteJobIndex])) {
             mWriteJobIndex++;
             mJobCount++;
@@ -210,26 +210,26 @@ void SignRecognizer::Update() {
             mStroke.mCount = 0;
         }
     }
-    if (mJobCount > 0 && mJobs[mReadJobIndex].mUnk_00 == 1) {
+    if (mJobCount > 0 && mJobs[mReadJobIndex].mIsDone == TRUE) {
         StrokePointList prototypeStroke;
-        Unk0201fd68E **entries;
+        PrototypeEntryView **entries;
         s32 *scores;
         s32 width;
         s32 height;
         gSoundManager.StopSeqArc(0xf3, 0);
         mPenMarker.SetAnim(0);
         ShowStartMarker(FALSE);
-        mPenMarker.mUnk_00->Disable();
-        mStartMarker.mUnk_00->Disable();
-        mHoldMarker.mUnk_00->Disable();
+        mPenMarker.mMarkerActor->Disable();
+        mStartMarker.mMarkerActor->Disable();
+        mHoldMarker.mMarkerActor->Disable();
         mIsDrawing = FALSE;
-        entries = mJobs[mReadJobIndex].mUnk_1010;
-        scores = mJobs[mReadJobIndex].mUnk_1014;
+        entries = mJobs[mReadJobIndex].mEntries;
+        scores = mJobs[mReadJobIndex].mScores;
         if (mShowsInputStrokes == TRUE) {
-            AddPointsToLine(&mJobs[mReadJobIndex].mUnk_1018, 0, 0);
+            AddPointsToLine(&mJobs[mReadJobIndex].mInputStroke, 0, 0);
         }
         if (entries[0] != NULL) {
-            GetPrototypeStrokePoints(&prototypeStroke, &mPrototypes, &mPrototypes.mEntries[entries[0]->mUnk_0c]);
+            GetPrototypeStrokePoints(&prototypeStroke, &mPrototypes, &mPrototypes.mEntries[entries[0]->mEntryIndex]);
         }
         width = mMaxX - mMinX;
         height = mMaxY - mMinY;
@@ -410,16 +410,16 @@ void SignRecognizer::DiscardStroke() {
     CActor *holdMarker;
 
 // Also sets the pen marker to animation 0.
-    mPenMarker.mUnk_04 = mHoldStatus = 0;
-    animMarker = mPenMarker.mUnk_00;
-    animMarker->SetAnim(1 << mPenMarker.mUnk_04, 0);
+    mPenMarker.mMarkerAnim = mHoldStatus = 0;
+    animMarker = mPenMarker.mMarkerActor;
+    animMarker->SetAnim(1 << mPenMarker.mMarkerAnim, 0);
     SetLineData(0);
     ShowStartMarker(FALSE);
-    penMarker = mPenMarker.mUnk_00;
+    penMarker = mPenMarker.mMarkerActor;
     penMarker->Disable();
-    startMarker = mStartMarker.mUnk_00;
+    startMarker = mStartMarker.mMarkerActor;
     startMarker->Disable();
-    holdMarker = mHoldMarker.mUnk_00;
+    holdMarker = mHoldMarker.mMarkerActor;
     holdMarker->Disable();
     mIsDrawing = FALSE;
     mIsPenIgnored = TRUE;
@@ -478,7 +478,7 @@ void SignRecognizer::AddPointsToLine(StrokePointList *points, s32 offsetX, s32 o
     } while (i < points->mCount);
 }
 
-s32 SignRecognizer::PickPattern(Unk0201fd68E **entries, s32 *scores) {
+s32 SignRecognizer::PickPattern(PrototypeEntryView **entries, s32 *scores) {
     s32 i;
 
     if (*entries) {
@@ -489,7 +489,7 @@ s32 SignRecognizer::PickPattern(Unk0201fd68E **entries, s32 *scores) {
             }
             mScore = (scores[i] & 0xfff) * 0x3e8 / 0x1000;
             if (scores[i] >> 0xc == 1 || mScore >= 0x352) {
-                s32 patternIndex = entries[i] ? entries[i]->mUnk_08 : -1;
+                s32 patternIndex = entries[i] ? entries[i]->mPatternIndex : -1;
                 if (mHoldStatus == SIGN_HOLD_ANIM_DONE) {
                     mScore = 0x3e8;
                 }
@@ -511,12 +511,12 @@ void SignRecognizer::ShowStartMarker(BOOL isHeld) {
         return;
     }
     if (isHeld == 0) {
-        mStartMarker.mUnk_00->Enable();
-        mHoldMarker.mUnk_00->Disable();
+        mStartMarker.mMarkerActor->Enable();
+        mHoldMarker.mMarkerActor->Disable();
         return;
     }
-    mStartMarker.mUnk_00->Disable();
-    mHoldMarker.mUnk_00->Enable();
+    mStartMarker.mMarkerActor->Disable();
+    mHoldMarker.mMarkerActor->Enable();
 }
 
 void SignRecognizer::InitRecognition() {
@@ -545,7 +545,7 @@ void SignRecognizer::ReleaseRecognition() {
     gHeaps.Free(mPatternSetBuffer);
 }
 
-BOOL SignRecognizer::SendJob(Unk0201fd68D *job) {
+BOOL SignRecognizer::SendJob(RecognitionJob *job) {
     if (job == NULL) {
         return FALSE;
     }
@@ -553,9 +553,9 @@ BOOL SignRecognizer::SendJob(Unk0201fd68D *job) {
 }
 
 void SignRecognizer::RecognitionLoop(s32 unused) {
-    Unk0201fd68D *job;
+    RecognitionJob *job;
     s32 normalizeSize;
-    Unk0201fd68D *message;
+    RecognitionJob *message;
     struct InputPatternParam param;
     StrokePointList strokes;
 
@@ -569,17 +569,17 @@ void SignRecognizer::RecognitionLoop(s32 unused) {
         if (!job) {
             break;
         }
-        if (InitInputPattern(&mInputPattern, mInputPatternBuffer, &job->mUnk_04, 0x28, 0x14, &param) != 0) {
-            ((s32(*)(...)) RecognizeStrokePattern)(job->mUnk_1010, job->mUnk_1014, 1, mWorkBuffer, &mInputPattern,
+        if (InitInputPattern(&mInputPattern, mInputPatternBuffer, &job->mStroke, 0x28, 0x14, &param) != 0) {
+            ((s32(*)(...)) RecognizeStrokePattern)(job->mEntries, job->mScores, 1, mWorkBuffer, &mInputPattern,
                                                    &mPatternSet, -1, 0);
             GetInputPatternStrokes(&strokes, &mInputPattern);
-            CopyStrokePointList(&strokes, &job->mUnk_1018);
+            CopyStrokePointList(&strokes, &job->mInputStroke);
         } else {
-            job->mUnk_1018.mCount = 0;
-            job->mUnk_1010[0] = NULL;
-            job->mUnk_1014[0] = 0;
+            job->mInputStroke.mCount = 0;
+            job->mEntries[0] = NULL;
+            job->mScores[0] = 0;
         }
-        job->mUnk_00 = 1;
+        job->mIsDone = 1;
     }
 }
 
@@ -604,7 +604,7 @@ void SignRecognizer::InitMarkers() {
         penMarker->mUsesFixedSortKey = TRUE;
         penMarker->mFixedSortKey = 0x3000;
     }
-    mPenMarker.mUnk_00 = penMarker;
+    mPenMarker.mMarkerActor = penMarker;
     mPenMarker.SetAnim(0);
     mStartMarkerData = LoadMarkerData(0x1900, 0xf);
     startMarker = mActorManage.AddActor(0, TRUE);
@@ -616,7 +616,7 @@ void SignRecognizer::InitMarkers() {
         startMarker->mUsesFixedSortKey = TRUE;
         startMarker->mFixedSortKey = 0x2000;
     }
-    mStartMarker.mUnk_00 = startMarker;
+    mStartMarker.mMarkerActor = startMarker;
     mStartMarker.SetAnim(1);
     mHoldMarkerData = LoadMarkerData(0x1901, 0xf);
     holdMarker = mActorManage.AddActor(0, TRUE);
@@ -628,7 +628,7 @@ void SignRecognizer::InitMarkers() {
         holdMarker->mUsesFixedSortKey = TRUE;
         holdMarker->mFixedSortKey = 0x2000;
     }
-    mHoldMarker.mUnk_00 = holdMarker;
+    mHoldMarker.mMarkerActor = holdMarker;
     mHoldMarker.SetAnim(1);
 }
 

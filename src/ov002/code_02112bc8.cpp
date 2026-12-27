@@ -104,7 +104,7 @@ void CCommuTextPrimitive::Init() {
     mUnk_70 = 0x80;
     mUnk_72 = 0x10;
     CreateQuadCommands(&mQuad);
-    mUnk_04 = 0xf80;
+    mDrawSortKey = 0xf80;
 }
 
 void CCommuTextPrimitive::Release() {
@@ -213,7 +213,7 @@ void CCommuTextPrimitive::Update(s32 frameStep) {
     QueueTextureTransfer();
 }
 
-s32 CCommuTextPrimitive::func_v2(s32 matrixIndex, struct Vec2 *camera) {
+s32 CCommuTextPrimitive::SetupDraw(s32 matrixIndex, struct Vec2 *camera) {
     s32 depth;
 
     G3_RestoreMtx(0);
@@ -226,7 +226,7 @@ void CCommuTextPrimitive::AddToRenderer() {
     gRenderer.AddDrawable(this);
 }
 
-void CCommuTextPrimitive::func_v3(IDrawableListener *listener) {
+void CCommuTextPrimitive::SubmitDraw(IDrawableListener *listener) {
     CCommuTextPrimitive *self = this;
     void *commands;
     s32 pivotX;

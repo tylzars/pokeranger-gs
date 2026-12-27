@@ -54,8 +54,8 @@ static inline s32 func_ov002_020fffb4_inline_j(const u16 *a) {
 CFieldPlayer::CFieldPlayer()
     : mMoveState(0), mSpeed(0x1ccc), mMaxSpeed(0x1ccc), mCollisionRadius(0x7000), mUnk_804(0x14000), mIsRiding(FALSE),
       mIdleFrames(0), mRideKind(-1), mIsDashing(FALSE) {
-    mTouchable.mUnk_04 = this;
-    mTouchable.mUnk_0c = 0x8000;
+    mTouchable.mListener = this;
+    mTouchable.mPriority = 0x8000;
     mFieldFlags |= (FIELD_ACTOR_CAN_BE_SHADED | FIELD_ACTOR_FOOTSTEPS);
     mMoveStateTimer = 0;
     mRideActionTimer = 0;

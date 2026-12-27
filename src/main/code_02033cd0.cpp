@@ -39,7 +39,7 @@ CEnvEffectFilterBase::CEnvEffectFilterBase() {
     ResetFade();
 }
 
-void CEnvEffectFilterBase::func_v3(IDrawableListener *listener) {
+void CEnvEffectFilterBase::SubmitDraw(IDrawableListener *listener) {
     CEnvEffectFilterBase *self = this;
     s32 y;
 

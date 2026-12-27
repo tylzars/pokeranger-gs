@@ -17,8 +17,8 @@ class CWaterGauge : public CDrawable {
 public:
     CWaterGauge();
     virtual ~CWaterGauge();
-    virtual s32 func_v2(s32 depth, struct Vec2 *unused);
-    virtual void func_v3(IDrawableListener *listener);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
+    virtual void SubmitDraw(IDrawableListener *listener);
     void UpdatePosition(s32 unused);
     void Setup(class CActor *actor, s32 sortKey);
     void SetOffset(s32 x, s32 y, s32 height);

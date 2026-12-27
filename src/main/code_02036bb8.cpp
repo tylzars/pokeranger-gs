@@ -264,7 +264,7 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
 }
 
 // non-matching: size
-void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
+void CEnvEffMassEmitter::SubmitDraw(IDrawableListener *a1) {
     if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
         G3_MtxMode(3);
         G3_Identity();
@@ -588,8 +588,8 @@ void CEnvEffMassEmitter::InitParticles(s32 a1) {
     } while (i < mPartParticleCounts);
 }
 
-s32 CEnvEffMassEmitter::func_v2(s32 depth, struct Vec2 *position) {
-    CEnvEffectBase::func_v2(depth, position);
+s32 CEnvEffMassEmitter::SetupDraw(s32 depth, struct Vec2 *position) {
+    CEnvEffectBase::SetupDraw(depth, position);
 }
 
 void CEnvEffMassEmitter::SetupPartMaterialAndQuad(s32 part, struct EnvEffectParamRecord *record) {

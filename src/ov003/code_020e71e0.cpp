@@ -111,7 +111,7 @@ void CCaptureCircle::AddToRenderer() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureCircle::func_v2(s32 depth, Vec2 *view) {
+s32 CCaptureCircle::SetupDraw(s32 depth, Vec2 *view) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, depth + 1);
     return 1;
@@ -121,7 +121,7 @@ static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s3
     reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
 
-void CCaptureCircle::func_v3(IDrawableListener *listener) {
+void CCaptureCircle::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     func_ov003_020e7488_inline0(0, 0, 3, mPolygonId, mAlpha, 0);
     G3_Color(mColor);

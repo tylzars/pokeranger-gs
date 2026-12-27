@@ -441,13 +441,13 @@ void CDemoObject::StartCircleMove(s32 radius, s32 startAngle, s32 goalAngle, s32
 }
 
 void SetDemoObjectDrawParams(CDemoObject::CDraw *draw, s32 x, s32 y, s32 scale, s32 sortKey) {
-    draw->mUnk_04 = sortKey;
+    draw->mDrawSortKey = sortKey;
     draw->mX = x;
     draw->mY = y;
     draw->mSortKey = sortKey;
 }
 
-s32 CDemoObject::CDraw::func_v2(s32 depth, struct Vec2 *view) {
+s32 CDemoObject::CDraw::SetupDraw(s32 depth, struct Vec2 *view) {
     s32 sortKey;
 
     G3_RestoreMtx(0);
@@ -461,7 +461,7 @@ s32 CDemoObject::CDraw::func_v2(s32 depth, struct Vec2 *view) {
 }
 
 // non-matching: regs, sched
-void CDemoObject::CDraw::func_v3(IDrawableListener *listener) {
+void CDemoObject::CDraw::SubmitDraw(IDrawableListener *listener) {
     struct DemoTextureData *textureData;
     struct TexturePalette *palette;
     s32 vramKey;

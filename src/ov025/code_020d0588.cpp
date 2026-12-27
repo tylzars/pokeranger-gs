@@ -60,7 +60,7 @@ void CDoubleScreenContext::Init() {
     objectManage = mSceneControl.mObjectManage;
     objectManage->InitActors(0x80);
     mBackground.Reset();
-    mColorFilter.mUnk_04 = -1;
+    mColorFilter.mDrawSortKey = -1;
     mSceneControl.mNextSceneId = -1;
     mSceneControl.mEnableFlags = -1;
 }

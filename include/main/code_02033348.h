@@ -14,7 +14,7 @@ class CEnvEffectPrimTri;
 class CEnvEffectFilterBase : public CEnvEffectBase {
 public:
     CEnvEffectFilterBase();
-    virtual void func_v3(IDrawableListener *a1);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual void Update(u32 a1);
     virtual void FadeIn(s32 a1);
     virtual void FadeOut(s32 a1);

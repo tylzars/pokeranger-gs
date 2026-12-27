@@ -43,9 +43,9 @@
 
 void CCommuFieldClearState::Enter(CFieldContext *context) {
     if (gCommuData.mExitKind == 2) {
-        mUnk_10 = 6;
+        mClearStep = 6;
     } else {
-        mUnk_10 = 0;
+        mClearStep = 0;
     }
     gCommuDataManager->SendFieldSignal(4);
     mUnk_14 = 0;
@@ -66,15 +66,15 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
 
     context->GetPlayer(-1);
     dataManager = GetCommuDataManager();
-    switch (mUnk_10) {
+    switch (mClearStep) {
         case 0:
             gCommuData.mSyncSteps[dataManager->GetAid()] = 1;
-            mUnk_10 = 5;
+            mClearStep = 5;
             break;
         case 5:
             canLeave = FALSE;
             if (dataManager->IsDisconnected() != 0) {
-                mUnk_10 = 6;
+                mClearStep = 6;
                 break;
             }
             if (dataManager->GetAid() == 0) {
@@ -108,11 +108,11 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
-            mUnk_10 = 8;
+            mClearStep = 8;
             break;
         case 6:
             dataManager->Disconnect();
-            mUnk_10 = 7;
+            mClearStep = 7;
         case 7:
             if (dataManager->IsIdle() == 0) {
                 break;
@@ -124,7 +124,7 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
-            mUnk_10 = 8;
+            mClearStep = 8;
             break;
         case 1:
         case 2:

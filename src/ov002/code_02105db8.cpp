@@ -87,8 +87,8 @@ CFieldNpc::CFieldNpc() {
     mUnk_7f4.mX = 0;
     mUnk_7f4.mY = 0;
     mTouchRadius = 0x8000;
-    mTouchable.mUnk_04 = this;
-    mTouchable.mUnk_0c = 0x6000;
+    mTouchable.mListener = this;
+    mTouchable.mPriority = 0x6000;
     mScriptRunner.Init(mScriptStack, 0x20);
     mFieldFlags |= FIELD_ACTOR_CAN_BE_SHADED;
     mCollisionShape.mListener = this;
@@ -102,7 +102,7 @@ void CFieldNpc::Reset() {
     mUnk_7f4.mX = 0;
     mUnk_7f4.mY = 0;
     mTouchRadius = 0x8000;
-    mTouchable.mUnk_0c = 0x6000;
+    mTouchable.mPriority = 0x6000;
     mFieldFlags |= FIELD_ACTOR_CAN_BE_SHADED;
     mCollisionShape.mListener = this;
 }

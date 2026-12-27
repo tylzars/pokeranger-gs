@@ -43,25 +43,26 @@
 #include "registers.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
+#include "main/code_02053fac.h"
 
 void CCapturePokeAssistMaelstrom::Setup() {}
 
 void CCapturePokeAssistMaelstrom::Release() {}
 
 s32 CCapturePokeAssistMaelstrom::Update(s32 frames) {
-    struct Unkov003_020e99d0Z *pokemon;
+    struct SkyCapturePokemonView *pokemon;
     ActorIterator *iteratorPtr;
     ActorIterator iterator;
 
     iterator.Init(gCapturePokemonManage);
-    pokemon = (Unkov003_020e99d0Z *) iterator.Next();
+    pokemon = (SkyCapturePokemonView *) iterator.Next();
     if (pokemon) {
         iteratorPtr = &iterator;
         do {
             if (pokemon->mEnabled) {
-                pokemon->mUnk_4000 = pokemon->mUnk_4000 | 1;
+                pokemon->mSkyFlags = pokemon->mSkyFlags | SKY_CAPTURE_FLAG_PULLED;
             }
-            pokemon = (Unkov003_020e99d0Z *) iteratorPtr->Next();
+            pokemon = (SkyCapturePokemonView *) iteratorPtr->Next();
         } while (pokemon);
     }
     return 1;
@@ -79,19 +80,19 @@ s32 CCapturePokeAssistMaelstrom::func_v4() {
 }
 
 void CCapturePokeAssistMaelstrom::Stop() {
-    struct Unkov003_020e99d0Z *pokemon;
+    struct SkyCapturePokemonView *pokemon;
     ActorIterator *iteratorPtr;
     ActorIterator iterator;
 
     iterator.Init(gCapturePokemonManage);
-    pokemon = (Unkov003_020e99d0Z *) iterator.Next();
+    pokemon = (SkyCapturePokemonView *) iterator.Next();
     if (pokemon) {
         iteratorPtr = &iterator;
         do {
             if (pokemon->mEnabled) {
-                pokemon->mUnk_4000 = pokemon->mUnk_4000 & ~1;
+                pokemon->mSkyFlags = pokemon->mSkyFlags & ~SKY_CAPTURE_FLAG_PULLED;
             }
-            pokemon = (Unkov003_020e99d0Z *) iteratorPtr->Next();
+            pokemon = (SkyCapturePokemonView *) iteratorPtr->Next();
         } while (pokemon);
     }
     gEnvEffectManage.StopEffect(0xf0, -1);

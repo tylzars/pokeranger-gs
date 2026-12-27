@@ -107,19 +107,19 @@ s32 CFieldTargetLineHandle::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
 }
 
 s32 CFieldTargetLineHandle::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
-    mUnk_0c = x;
-    mUnk_10 = y;
-    mUnk_70.mEndX = x;
-    mUnk_70.mEndY = y;
-    if (mUnk_28) {
-        mUnk_28->SetPositionXY(x, y);
+    mEndX = x;
+    mEndY = y;
+    mTargetLine.mEndX = x;
+    mTargetLine.mEndY = y;
+    if (mHeadActor) {
+        mHeadActor->SetPositionXY(x, y);
     }
-    mUnk_a8 = 1;
+    mIsDragging = TRUE;
     return TRUE;
 }
 
 s32 CFieldTargetLineHandle::OnTouchReleased(CFieldContext *context, s32 a2, s32 a3) {
-    mUnk_a8 = 0;
+    mIsDragging = FALSE;
     ReportFieldEvent(&context->mEventListener, 3, this);
     return 1;
 }
@@ -129,14 +129,14 @@ void CFieldTargetLineHandle::DrawFrom(Vec2 *start) {
     s32 i;
     CActor *segment;
 
-    mUnk_70.mStartX = start->mX;
-    mUnk_70.mStartY = start->mY;
-    head = mUnk_28;
+    mTargetLine.mStartX = start->mX;
+    mTargetLine.mStartY = start->mY;
+    head = mHeadActor;
     if (head) {
         head->Draw();
     }
     for (i = 0; i < 0x11; i++) {
-        segment = mUnk_2c[i];
+        segment = mSegmentActors[i];
         if (segment && segment->mEnabled == 1) {
             segment->Draw();
         }
@@ -144,68 +144,68 @@ void CFieldTargetLineHandle::DrawFrom(Vec2 *start) {
 }
 
 void CFieldTargetLineHandle::AddTouchable() {
-    gFieldTouchManage.Add(&mUnk_94, TRUE);
+    gFieldTouchManage.Add(&mTouchable, TRUE);
 }
 
 void CFieldTargetLineHandle::UpdateActors() {
     CFieldTargetLineHandle *line = this;
 
     for (s32 i = 0; i < 0x11; i++) {
-        if (line->mUnk_2c[i]) {
-            line->mUnk_2c[i]->Disable();
+        if (line->mSegmentActors[i]) {
+            line->mSegmentActors[i]->Disable();
         }
     }
     Vec2 diff;
-    diff.mX = AbsValue(line->mUnk_0c - line->mUnk_04);
-    diff.mY = AbsValue(line->mUnk_10 - line->mUnk_08);
+    diff.mX = AbsValue(line->mEndX - line->mStartX);
+    diff.mY = AbsValue(line->mEndY - line->mStartY);
     s32 distance = FX_Sqrt(diff.LengthSquared());
-    line->mUnk_1c = (s32) (((s64) distance << 0xc) / 0x10000) >> 0xc;
-    if (line->mUnk_1c >= 0x10) {
-        line->mUnk_1c = 0x10;
+    line->mSegmentCount = (s32) (((s64) distance << 0xc) / 0x10000) >> 0xc;
+    if (line->mSegmentCount >= 0x10) {
+        line->mSegmentCount = 0x10;
     }
-    s32 dx = line->mUnk_0c;
-    dx -= line->mUnk_04;
-    s32 dy = line->mUnk_10;
-    dy -= line->mUnk_08;
+    s32 dx = line->mEndX;
+    dx -= line->mStartX;
+    s32 dy = line->mEndY;
+    dy -= line->mStartY;
     u16 angle = FX_Atan2Idx(dy, dx);
-    s32 radius = line->mUnk_20;
+    s32 radius = line->mScrollOffset;
     s32 i = 0;
-    if (i < line->mUnk_1c) {
+    if (i < line->mSegmentCount) {
         s32 cs = FX_SinCosTable_[(angle >> 4) * 2 + 1];
         s32 sn = FX_SinCosTable_[(angle >> 4) * 2];
-        for (; i < line->mUnk_1c; i++) {
-            line->mUnk_14 = FX_Mul(radius, cs);
-            line->mUnk_18 = FX_Mul(radius, sn);
-            line->mUnk_14 += line->mUnk_04;
-            line->mUnk_18 += line->mUnk_08;
+        for (; i < line->mSegmentCount; i++) {
+            line->mSegmentX = FX_Mul(radius, cs);
+            line->mSegmentY = FX_Mul(radius, sn);
+            line->mSegmentX += line->mStartX;
+            line->mSegmentY += line->mStartY;
             radius += 0x10000;
-            if (line->mUnk_2c[i]) {
-                line->mUnk_2c[i]->SetPositionXY(line->mUnk_14, line->mUnk_18);
-                line->mUnk_2c[i]->Enable();
+            if (line->mSegmentActors[i]) {
+                line->mSegmentActors[i]->SetPositionXY(line->mSegmentX, line->mSegmentY);
+                line->mSegmentActors[i]->Enable();
             }
         }
     }
-    if (line->mUnk_28) {
-        line->mUnk_28->Update(1);
+    if (line->mHeadActor) {
+        line->mHeadActor->Update(1);
     }
     for (s32 i = 0; i < 0x11; i++) {
-        if (line->mUnk_2c[i]) {
-            line->mUnk_2c[i]->Update(1);
+        if (line->mSegmentActors[i]) {
+            line->mSegmentActors[i]->Update(1);
         }
     }
-    line->mUnk_20 = (u16) (line->mUnk_20 + 0x400);
+    line->mScrollOffset = (u16) (line->mScrollOffset + 0x400);
 }
 
 void CFieldTargetLineHandle::ClearActors() {
     s32 i;
 
     i = 0;
-    mUnk_20 = i;
-    mUnk_24 = i;
-    mUnk_28 = (CActor *) i;
+    mScrollOffset = i;
+    mActorCount = i;
+    mHeadActor = (CActor *) i;
     do {
-        mUnk_2c[i] = NULL;
+        mSegmentActors[i] = NULL;
         i++;
     } while (i < 0x11);
-    mUnk_a8 = 0;
+    mIsDragging = FALSE;
 }

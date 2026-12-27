@@ -29,13 +29,13 @@ public:
 
 class CFieldTouchable {
 public:
-    CFieldTouchable() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    CFieldTouchable() : mListener(0), mNext(0), mPriority(0), mAcceptsHeldPen(FALSE) {}
     virtual ~CFieldTouchable() {}
 
-    /* 04 */ IFieldTouchInputListener *mUnk_04;
-    /* 08 */ CFieldTouchable *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ IFieldTouchInputListener *mListener;
+    /* 08 */ CFieldTouchable *mNext;
+    /* 0c */ s32 mPriority;
+    /* 10 */ BOOL mAcceptsHeldPen;
 };
 
 class IFieldButtonInputListener {
@@ -57,18 +57,18 @@ public:
 
 class CFieldButtonable {
 public:
-    CFieldButtonable() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    CFieldButtonable() : mListener(0), mNext(0), mPriority(0), mTouchState(0) {}
     virtual ~CFieldButtonable() {}
 
-    /* 04 */ IFieldButtonInputListener *mUnk_04;
-    /* 08 */ CFieldButtonable *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ IFieldButtonInputListener *mListener;
+    /* 08 */ CFieldButtonable *mNext;
+    /* 0c */ s32 mPriority;
+    /* 10 */ s32 mTouchState;
 };
 
-struct Unkov002_020ec7a8 {
-    Unkov002_020ec7a8();
-    ~Unkov002_020ec7a8();
+struct FieldTouchManage {
+    FieldTouchManage();
+    ~FieldTouchManage();
     void Init(s32 a1);
     void Release();
     void Reset();
@@ -76,27 +76,27 @@ struct Unkov002_020ec7a8 {
     void Update(CFieldContext *a1);
     void SetExclusiveTouchable(CFieldTouchable *a1);
 
-    /* 00 */ CFieldTouchable **mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ CFieldTouchable *mUnk_10;
-    /* 14 */ CFieldTouchable *mUnk_14;
-    /* 18 */ CFieldTouchable *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ CFieldTouchable **mTouchables;
+    /* 04 */ s32 mCapacity;
+    /* 08 */ s32 mFrontCount;
+    /* 0c */ s32 mBackIndex;
+    /* 10 */ CFieldTouchable *mListHead;
+    /* 14 */ CFieldTouchable *mExclusiveTouchable;
+    /* 18 */ CFieldTouchable *mHoveredTouchable;
+    /* 1c */ BOOL mWasDown;
 };
 
 class CFieldTargetLineHandle : public IFieldTouchInputListener {
 public:
     CFieldTargetLineHandle() {
-        mUnk_94.mUnk_0c = 0x80000000;
-        mUnk_94.mUnk_04 = this;
-        mUnk_20 = 0;
-        mUnk_24 = 0;
-        mUnk_28 = 0;
-        mUnk_a8 = 0;
+        mTouchable.mPriority = 0x80000000;
+        mTouchable.mListener = this;
+        mScrollOffset = 0;
+        mActorCount = 0;
+        mHeadActor = 0;
+        mIsDragging = FALSE;
         for (s32 i = 0; i < 17; i++) {
-            mUnk_2c[i] = 0;
+            mSegmentActors[i] = 0;
         }
     }
     void UpdateActors();
@@ -108,22 +108,22 @@ public:
     void ClearActors();
     void DrawFrom(Vec2 *a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ CActor *mUnk_28;
-    /* 2c */ CActor *mUnk_2c[17];
-    /* 70 */ CFieldTargetLine mUnk_70;
-    /* 94 */ CFieldTouchable mUnk_94;
-    /* a8 */ s32 mUnk_a8;
+    /* 04 */ s32 mStartX;
+    /* 08 */ s32 mStartY;
+    /* 0c */ s32 mEndX;
+    /* 10 */ s32 mEndY;
+    /* 14 */ s32 mSegmentX;
+    /* 18 */ s32 mSegmentY;
+    /* 1c */ s32 mSegmentCount;
+    /* 20 */ s32 mScrollOffset;
+    /* 24 */ s32 mActorCount;
+    /* 28 */ CActor *mHeadActor;
+    /* 2c */ CActor *mSegmentActors[17];
+    /* 70 */ CFieldTargetLine mTargetLine;
+    /* 94 */ CFieldTouchable mTouchable;
+    /* a8 */ BOOL mIsDragging;
 };
 
-extern struct Unkov002_020ec7a8 gFieldTouchManage;
+extern struct FieldTouchManage gFieldTouchManage;
 
 void DeleteFieldContext(void);

@@ -460,7 +460,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                                       joinParam->mBodyHeight);
                                 pokemon->mPokemonId = joinPokemonId;
                                 pokemon->mDrawImp.mPolygonId = 4;
-                                pokemon->mTouchable.mUnk_0c = 0x4000;
+                                pokemon->mTouchable.mPriority = 0x4000;
                                 context->GetCompanions(-1)->AddFollower(pokemon);
                                 func_ov002_020e58f0_inline4(pokemon, (joinParam->mShadowScale << 12) / 64);
                                 pokemon->ShowShadow();

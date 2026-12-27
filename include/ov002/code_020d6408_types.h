@@ -21,7 +21,7 @@ class CActorEffect;
 class CMapPlacementDataLayerBase;
 
 class IDrawableListener;
-Unk0203f4a8;
+FieldMapParams;
 class CFieldContext;
 class CSkyCapturePokemon;
 class CCommuDataManager;
@@ -420,8 +420,8 @@ public:
     void Update(s32 a1);
     void AddFilterDrawable();
     virtual ~CFieldColorFilter();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
 
     /* 0c */ s32 mFilterFlags;
     /* 10 */ u16 mColor;
@@ -460,8 +460,8 @@ class CLargeBmpMapLayerPlane : public CDrawable {
 public:
     CLargeBmpMapLayerPlane();
     virtual ~CLargeBmpMapLayerPlane();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     void InitBuffers(BOOL a1);
     void ReleaseBuffers();
     void BuildCommandLists(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -491,8 +491,8 @@ class CLargeBmpMapLayerObjects : public CDrawable {
 public:
     CLargeBmpMapLayerObjects();
     virtual ~CLargeBmpMapLayerObjects();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
 
     void SetIsTall(BOOL a1);
     void NopLargeBmpMapLayerObjects();
@@ -516,8 +516,8 @@ public:
 struct CLargeBmpMapBase : public CDrawable {
     CLargeBmpMapBase();
     virtual ~CLargeBmpMapBase();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     void LoadMap(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     void LoadFile(char *a1, s32 a2);
     void LoadMapData(void *a1, s32 a2);
@@ -779,21 +779,21 @@ struct RideJumpPoint {
 class CFieldContext {
 public:
     CFieldContext();
-    void LoadMapContents(Unk0203f4a8 *a, s32 b, BOOL c);
+    void LoadMapContents(FieldMapParams *a, s32 b, BOOL c);
     void SetRide0JumpPoint(s32 a1, s32 a2, s32 a3, s32 a4);
     void ClearRide0JumpPoints();
     void SetRide2JumpPoint(s32 a1, s32 a2, s32 a3, s32 a4);
     void ClearRide2JumpPoints();
     s32 ComputeDistanceVolume(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
     inline virtual ~CFieldContext();
-    virtual void InitField(Unk0203f4a8 *a);
+    virtual void InitField(FieldMapParams *a);
     virtual void ReleaseField();
     virtual void UpdateField(s32 a, CCommuDataManager *b);
     virtual void DrawField();
     virtual void UpdateAfterSwap();
     virtual void JumpToStartPoint(s32 a, s32 b, class CCommuDataManager *c);
     virtual void JumpToPosition(s32 a, s32 b, s32 c, u16 d, s32 e);
-    virtual void SetupMap(Unk0203f4a8 *a);
+    virtual void SetupMap(FieldMapParams *a);
     virtual void UnloadMap();
     virtual CFieldPlayer *GetPlayer(s32 a);
     virtual class CActor *GetPlayerActor(s32 a);
@@ -817,7 +817,7 @@ public:
     virtual void func_v28();
     virtual s32 IsHiddenMineShown();
     virtual s32 GetMapFrames();
-    virtual Unk0203f4a8 *GetMapParams();
+    virtual FieldMapParams *GetMapParams();
     virtual class CActor *GetPartnerPokemon(s32 a);
     virtual s32 GetFramesPerUpdate();
     virtual CFieldWildPokemon *CreateWildPokemon();
@@ -885,7 +885,7 @@ public:
     void LoadPartyForMapKind();
     void StartPartyLoad();
 
-    /* 0004 */ Unk0203f4a8 mUnk_04;
+    /* 0004 */ FieldMapParams mUnk_04;
     /* 00b0 */ struct FieldCamera mCamera;
     /* 0128 */ CFieldPlayer *mPlayer;
     /* 012c */ CFieldPokemon *mPartnerPokemon;

@@ -96,7 +96,7 @@ CDemoLine::CDemoLine() : mColorFrame(0), mColor(0x7fff) {}
 CDemoLine::~CDemoLine() {}
 
 void CDemoLine::Reset() {
-    mUnk_04 = 0;
+    mDrawSortKey = 0;
     mPointCount = 0;
     mScale = 0x1000;
     mAlpha = 0x1f;
@@ -197,7 +197,7 @@ void CDemoLine::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CDemoLine::func_v2(s32 depth, struct Vec2 *view) {
+s32 CDemoLine::SetupDraw(s32 depth, struct Vec2 *view) {
     s32 scale;
 
     G3_RestoreMtx(0);
@@ -233,7 +233,7 @@ static inline void func_ov028_020d7cac_inline6(s32 x, s32 y) {
     G3_End();
 }
 
-void CDemoLine::func_v3(IDrawableListener *listener) {
+void CDemoLine::SubmitDraw(IDrawableListener *listener) {
     if (mPointCount >= 2) {
         struct TextureView *texture = func_ov003_020e7934_inline(mActorData, 0);
         struct Vec2 *palette = mActorData->mPalette;

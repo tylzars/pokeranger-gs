@@ -72,11 +72,11 @@ CDemoLargeBmpMap::CDemoLargeBmpMap() {
     mPlttSize = 0;
     mTexVramKey = -1;
     mPlttVramKey = -1;
-    mPlane.mUnk_04 = 0x8000000a;
-    mObjectLayers[0].mUnk_04 = 0x8000001e;
-    mObjectLayers[1].mUnk_04 = 0x8000001f;
-    mObjectLayers[2].mUnk_04 = 0x801;
-    mObjectLayers[3].mUnk_04 = 0x80000000;
+    mPlane.mDrawSortKey = 0x8000000a;
+    mObjectLayers[0].mDrawSortKey = 0x8000001e;
+    mObjectLayers[1].mDrawSortKey = 0x8000001f;
+    mObjectLayers[2].mDrawSortKey = 0x801;
+    mObjectLayers[3].mDrawSortKey = 0x80000000;
     mHeader = NULL;
     mArchive = NULL;
     mHeaderBuffer = NULL;
@@ -461,7 +461,7 @@ void CDemoLargeBmpMap::ScrollTo(s32 x, s32 y) {
     LoadBlockRow(loadedX / 0x20, edge / 0x20, FALSE);
 }
 
-s32 CDemoLargeBmpMap::func_v2(s32 depth, struct Vec2 *view) {
+s32 CDemoLargeBmpMap::SetupDraw(s32 depth, struct Vec2 *view) {
     mEndDepth = depth + (mDepthCount = 5);
     for (s32 i = 0; (u32) i < 160; i++) {
         if (mObjectUsedBits[i >> 5] & (1 << (i & 0x1f))) {
@@ -471,26 +471,26 @@ s32 CDemoLargeBmpMap::func_v2(s32 depth, struct Vec2 *view) {
             (&mObjectLayers[mObjects[i].mLayerIndex])->AddObject(object, mObjects[i].mLayerIndex);
         }
     }
-    mPlane.func_v2(mEndDepth - 3, view);
-    mObjectLayers[0].func_v2(mEndDepth - 2, view);
-    mObjectLayers[1].func_v2(mEndDepth - 1, view);
-    mObjectLayers[2].func_v2(mEndDepth, view);
-    mObjectLayers[3].func_v2(mEndDepth - 10, view);
+    mPlane.SetupDraw(mEndDepth - 3, view);
+    mObjectLayers[0].SetupDraw(mEndDepth - 2, view);
+    mObjectLayers[1].SetupDraw(mEndDepth - 1, view);
+    mObjectLayers[2].SetupDraw(mEndDepth, view);
+    mObjectLayers[3].SetupDraw(mEndDepth - 10, view);
     return mDepthCount;
 }
 
-void CDemoLargeBmpMap::func_v3(IDrawableListener *listener) {
+void CDemoLargeBmpMap::SubmitDraw(IDrawableListener *listener) {
     CDemoLargeBmpMapLayerPlane *plane;
     u32 i;
     CDemoLargeBmpMapLayerObjects *drawable;
 
     plane = &mPlane;
-    plane->func_v3(listener);
+    plane->SubmitDraw(listener);
     CDemoLargeBmpMapLayerObjects *layer = mObjectLayers;
     i = 0;
     do {
         drawable = layer;
-        drawable->func_v3(listener);
+        drawable->SubmitDraw(listener);
         i++;
         layer++;
     } while (i < 4);
@@ -652,7 +652,7 @@ CDemoLargeBmpMapLayerPlane::CDemoLargeBmpMapLayerPlane() {}
 
 CDemoLargeBmpMapLayerPlane::~CDemoLargeBmpMapLayerPlane() {}
 
-s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 depth, struct Vec2 *position) {
+s32 CDemoLargeBmpMapLayerPlane::SetupDraw(s32 depth, struct Vec2 *position) {
     struct Camera *view = (struct Camera *) position;
     u8 rotation[48];
 
@@ -676,7 +676,7 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 depth, struct Vec2 *position) {
     return 1;
 }
 
-void CDemoLargeBmpMapLayerPlane::func_v3(IDrawableListener *listener) {
+void CDemoLargeBmpMapLayerPlane::SubmitDraw(IDrawableListener *listener) {
     G3_PushMtx();
     MI_SendGXCommand(3, mSetupList, mSetupListSize);
     MI_SendGXCommand(3, mTileList, mTileListSize);

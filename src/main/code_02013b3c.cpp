@@ -250,11 +250,11 @@ CLargeBmpMapBase::CLargeBmpMapBase() {
     mPlttSize = 0;
     mTexVramKey = -1;
     mPlttVramKey = -1;
-    mPlane.mUnk_04 = 0x8000000a;
-    mObjectLayers[0].mUnk_04 = 0x8000001e;
-    mObjectLayers[1].mUnk_04 = 0x8000001f;
-    mObjectLayers[2].mUnk_04 = 0x801;
-    mObjectLayers[3].mUnk_04 = 0x80000000;
+    mPlane.mDrawSortKey = 0x8000000a;
+    mObjectLayers[0].mDrawSortKey = 0x8000001e;
+    mObjectLayers[1].mDrawSortKey = 0x8000001f;
+    mObjectLayers[2].mDrawSortKey = 0x801;
+    mObjectLayers[3].mDrawSortKey = 0x80000000;
     mHeader = NULL;
     mArchive = NULL;
     mHeaderBuffer = NULL;
@@ -711,7 +711,7 @@ void CLargeBmpMapBase::ScrollTo(s32 x, s32 y) {
     }
 }
 
-s32 CLargeBmpMapBase::func_v2(s32 depth, struct Vec2 *view) {
+s32 CLargeBmpMapBase::SetupDraw(s32 depth, struct Vec2 *view) {
     s32 index;
     s32 layer;
     struct LargeBmpMapObject *object;
@@ -726,26 +726,26 @@ s32 CLargeBmpMapBase::func_v2(s32 depth, struct Vec2 *view) {
         }
         object++;
     }
-    mPlane.func_v2(mEndDepth - 3, view);
-    mObjectLayers[0].func_v2(mEndDepth - 2, view);
-    mObjectLayers[1].func_v2(mEndDepth - 1, view);
-    mObjectLayers[2].func_v2(mEndDepth, view);
-    mObjectLayers[3].func_v2(mEndDepth - 0xa, view);
+    mPlane.SetupDraw(mEndDepth - 3, view);
+    mObjectLayers[0].SetupDraw(mEndDepth - 2, view);
+    mObjectLayers[1].SetupDraw(mEndDepth - 1, view);
+    mObjectLayers[2].SetupDraw(mEndDepth, view);
+    mObjectLayers[3].SetupDraw(mEndDepth - 0xa, view);
     return mDepthCount;
 }
 
-void CLargeBmpMapBase::func_v3(IDrawableListener *listener) {
+void CLargeBmpMapBase::SubmitDraw(IDrawableListener *listener) {
     CDrawable *plane;
     u32 index;
     CDrawable *drawable;
 
     plane = &mPlane;
-    plane->func_v3(listener);
+    plane->SubmitDraw(listener);
     CLargeBmpMapLayerObjects *layer = mObjectLayers;
     index = 0;
     do {
         drawable = layer;
-        drawable->func_v3(listener);
+        drawable->SubmitDraw(listener);
         index++;
         layer++;
     } while (index < 4);
@@ -968,7 +968,7 @@ void CLargeBmpMapLayerPlane::ReleaseBuffers() {
     mTileList = NULL;
 }
 
-s32 CLargeBmpMapLayerPlane::func_v2(s32 depth, struct Vec2 *position) {
+s32 CLargeBmpMapLayerPlane::SetupDraw(s32 depth, struct Vec2 *position) {
     struct LargeBmpMapView *view = (struct LargeBmpMapView *) position;
     MtxFx43 *moveMtx;
     MtxFx43 *rotateMtx;
@@ -1002,7 +1002,7 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 depth, struct Vec2 *position) {
     return 1;
 }
 
-void CLargeBmpMapLayerPlane::func_v3(IDrawableListener *listener) {
+void CLargeBmpMapLayerPlane::SubmitDraw(IDrawableListener *listener) {
     s32 height;
 
     G3_PushMtx();
@@ -1120,7 +1120,7 @@ void CLargeBmpMapLayerObjects::AddObject(struct LargeBmpMapObject *object, s32 l
     }
 }
 
-s32 CLargeBmpMapLayerObjects::func_v2(s32 depth, struct Vec2 *position) {
+s32 CLargeBmpMapLayerObjects::SetupDraw(s32 depth, struct Vec2 *position) {
     struct LargeBmpMapView *view = (struct LargeBmpMapView *) position;
     s16 left;
     s16 top;
@@ -1157,7 +1157,7 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 depth, struct Vec2 *position) {
     return 1;
 }
 
-void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *listener) {
+void CLargeBmpMapLayerObjects::SubmitDraw(IDrawableListener *listener) {
     struct LargeBmpMapObject *object;
     s32 x;
     s32 y;
@@ -1260,11 +1260,11 @@ BOOL CLargeBmpMapBase::ReadEntry(s32 index, void *dest) {
 }
 
 void CLargeBmpMapBase::SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3) {
-    mPlane.mUnk_04 = planeSortKey;
-    mObjectLayers[0].mUnk_04 = sortKey0;
-    mObjectLayers[1].mUnk_04 = sortKey1;
-    mObjectLayers[2].mUnk_04 = sortKey2;
-    mObjectLayers[3].mUnk_04 = sortKey3;
+    mPlane.mDrawSortKey = planeSortKey;
+    mObjectLayers[0].mDrawSortKey = sortKey0;
+    mObjectLayers[1].mDrawSortKey = sortKey1;
+    mObjectLayers[2].mDrawSortKey = sortKey2;
+    mObjectLayers[3].mDrawSortKey = sortKey3;
 }
 
 CMenuComponent *CreateMenuButton(void) {

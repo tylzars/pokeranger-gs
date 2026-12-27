@@ -289,7 +289,7 @@ void CEnvEffectAvalanche::DrawTrails() {
     G3_MtxMode(1);
 }
 
-void CEnvEffectAvalanche::func_v3(IDrawableListener *listener) {
+void CEnvEffectAvalanche::SubmitDraw(IDrawableListener *listener) {
     struct AvalancheParticle *particle;
     s32 alpha;
 
@@ -523,8 +523,8 @@ s32 CEnvEffectAvalanche::AddTrail(s32 particleIndex, s32 x, s32 y) {
     return present;
 }
 
-s32 CEnvEffectAvalanche::func_v2(s32 depth, struct Vec2 *camera) {
-    CEnvEffectBase::func_v2(depth, camera);
+s32 CEnvEffectAvalanche::SetupDraw(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 CEnvEffectAvalanche::~CEnvEffectAvalanche() {}

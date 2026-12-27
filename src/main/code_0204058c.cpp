@@ -22,15 +22,15 @@ BOOL CMapPlacementDataLayerEventRect::LoadData(u8 *data) {
 
     MI_CpuCopy8(data, &entryCount, 4);
     data += 4;
-    mEntries = (struct Unk020d6408I *) AllocMemory(entryCount * 0xa, 4);
+    mEntries = (struct MapEventRectPlacement *) AllocMemory(entryCount * 0xa, 4);
     i = 0;
     mEntryCount = entryCount;
     for (; i < entryCount; data += 0xa, i++) {
-        MI_CpuCopy8(data, &mEntries[i].mUnk_00, 2);
-        MI_CpuCopy8(data + 2, &mEntries[i].mUnk_02, 2);
-        MI_CpuCopy8(data + 4, &mEntries[i].mUnk_04, 2);
-        MI_CpuCopy8(data + 6, &mEntries[i].mUnk_06, 2);
-        MI_CpuCopy8(data + 8, &mEntries[i].mUnk_08, 2);
+        MI_CpuCopy8(data, &mEntries[i].mX, 2);
+        MI_CpuCopy8(data + 2, &mEntries[i].mY, 2);
+        MI_CpuCopy8(data + 4, &mEntries[i].mWidth, 2);
+        MI_CpuCopy8(data + 6, &mEntries[i].mHeight, 2);
+        MI_CpuCopy8(data + 8, &mEntries[i].mScriptNumber, 2);
     }
     return TRUE;
 }

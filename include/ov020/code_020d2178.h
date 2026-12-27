@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unkov020_020d2178Z;
+struct DefaultNameChars;
 
-struct Unkov020_020d2178Z {
-    /* 0 */ s32 mUnk_00[6];
+struct DefaultNameChars {
+    /* 0 */ s32 mValues[6];
 };

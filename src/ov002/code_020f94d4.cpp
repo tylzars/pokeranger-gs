@@ -150,8 +150,8 @@ CFieldPokemon::CFieldPokemon()
     : mState(NULL), mActionState(POKEMON_ACTION_WAIT), mMoveCommand(1), mMoveSpeed(0x1ccc),
       mTouchRect(func_ov002_020f97d4_inline()), mPokemonId(0), mBehaviorIndex(0), mIsStateSuspended(0),
       mIsPartyMember(0), mIsPartnerShown(1) {
-    mTouchable.mUnk_04 = this;
-    mTouchable.mUnk_0c = 0x2000;
+    mTouchable.mListener = this;
+    mTouchable.mPriority = 0x2000;
     mFieldFlags |= FIELD_ACTOR_CAN_BE_SHADED;
 }
 
@@ -189,7 +189,7 @@ void CFieldPokemon::ResetPokemonFields() {
     mHopXPerFrame = 0;
     mHopYPerFrame = 0;
     mIsStateSuspended = 0;
-    mTouchable.mUnk_0c = 0x2000;
+    mTouchable.mPriority = 0x2000;
 }
 
 void CFieldPokemon::Reset() {

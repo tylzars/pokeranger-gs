@@ -14,7 +14,7 @@
 
 struct Unk01ff8050B;
 struct Vec2;
-Unk0203f4a8;
+FieldMapParams;
 class CCommuDataManager;
 class CFieldPartyManage;
 class CFieldTargetObjectManage;
@@ -53,12 +53,12 @@ public:
     BOOL IsEveryPlayerNear(struct Vec2 a1, s32 a2, s32 a3);
     s32 RequestCaptureStart(u16 a1, u16 a2, BOOL a3);
     virtual ~CCommuContext();
-    virtual void InitField(Unk0203f4a8 *a1);
+    virtual void InitField(FieldMapParams *a1);
     virtual void ReleaseField();
     virtual void UpdateField(s32 a1, CCommuDataManager *a2);
     virtual void DrawField();
     virtual void JumpToStartPoint(s32 a1, s32 a2, class CCommuDataManager *a3);
-    virtual void SetupMap(Unk0203f4a8 *a1);
+    virtual void SetupMap(FieldMapParams *a1);
     virtual void UnloadMap();
     virtual CFieldPlayer *GetPlayer(s32 a1);
     virtual class CActor *GetPlayerActor(s32 a1);
@@ -77,7 +77,7 @@ public:
     virtual void SetSecondGauge(s32 a1);
     virtual void func_v28();
     virtual s32 IsHiddenMineShown();
-    virtual Unk0203f4a8 *GetMapParams();
+    virtual FieldMapParams *GetMapParams();
     virtual class CActor *GetPartnerPokemon(s32 a1);
     virtual s32 GetFramesPerUpdate();
     virtual CFieldWildPokemon *CreateWildPokemon();

@@ -133,14 +133,14 @@ s32 CFieldPokemon::IsShown() {
 }
 
 void CFieldEnemyPokemonState::OnTouchRelease(CFieldContext *context, CFieldPokemon *pokemon) {
-    if (gFieldTouchManage.mUnk_14 != &pokemon->mTouchable) {
+    if (gFieldTouchManage.mExclusiveTouchable != &pokemon->mTouchable) {
         return;
     }
     gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
 void CFieldEnemyPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon *pokemon) {
-    if (gFieldTouchManage.mUnk_14 != &pokemon->mTouchable) {
+    if (gFieldTouchManage.mExclusiveTouchable != &pokemon->mTouchable) {
         return;
     }
     gFieldTouchManage.SetExclusiveTouchable(NULL);

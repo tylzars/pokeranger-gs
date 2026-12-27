@@ -17,7 +17,7 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "fx_mtx44.h"
 
-Unkov002_020ec7a8 gFieldTouchManage;
+FieldTouchManage gFieldTouchManage;
 
 void CFieldFollowTrail::ComputeNextPosition(struct Vec2 *position, struct Vec2 *followedPosition,
                                             struct Vec2 *outPosition, s32 minGap, s32 maxStep, BOOL keepsGap) {
@@ -225,53 +225,53 @@ BOOL CFieldFollowTrail::IsLeaderMoving() {
     return isMoving;
 }
 
-Unkov002_020ec7a8::Unkov002_020ec7a8() {
-    mUnk_00 = NULL;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = NULL;
-    mUnk_18 = NULL;
-    mUnk_1c = FALSE;
+FieldTouchManage::FieldTouchManage() {
+    mTouchables = NULL;
+    mCapacity = 0;
+    mFrontCount = 0;
+    mBackIndex = 0;
+    mListHead = NULL;
+    mHoveredTouchable = NULL;
+    mWasDown = FALSE;
 }
 
-Unkov002_020ec7a8::~Unkov002_020ec7a8() {}
+FieldTouchManage::~FieldTouchManage() {}
 
-void Unkov002_020ec7a8::Init(s32 capacity) {
-    if (mUnk_00 != NULL) {
-        delete[] mUnk_00;
-        mUnk_00 = NULL;
+void FieldTouchManage::Init(s32 capacity) {
+    if (mTouchables != NULL) {
+        delete[] mTouchables;
+        mTouchables = NULL;
     }
-    mUnk_04 = capacity;
+    mCapacity = capacity;
     if (capacity != 0) {
-        mUnk_00 = new CFieldTouchable *[capacity];
-        mUnk_08 = 0;
-        mUnk_0c = capacity - 1;
+        mTouchables = new CFieldTouchable *[capacity];
+        mFrontCount = 0;
+        mBackIndex = capacity - 1;
     }
-    mUnk_10 = NULL;
-    mUnk_18 = NULL;
-    mUnk_14 = NULL;
-    mUnk_1c = FALSE;
+    mListHead = NULL;
+    mHoveredTouchable = NULL;
+    mExclusiveTouchable = NULL;
+    mWasDown = FALSE;
 }
 
-void Unkov002_020ec7a8::Release() {
-    if (mUnk_00 == NULL) {
+void FieldTouchManage::Release() {
+    if (mTouchables == NULL) {
         return;
     }
-    delete[] mUnk_00;
-    mUnk_00 = NULL;
+    delete[] mTouchables;
+    mTouchables = NULL;
 }
 
-void Unkov002_020ec7a8::Reset() {
-    mUnk_08 = 0;
-    mUnk_0c = mUnk_04 - 1;
-    mUnk_10 = NULL;
-    mUnk_14 = NULL;
-    mUnk_18 = NULL;
-    mUnk_1c = FALSE;
+void FieldTouchManage::Reset() {
+    mFrontCount = 0;
+    mBackIndex = mCapacity - 1;
+    mListHead = NULL;
+    mExclusiveTouchable = NULL;
+    mHoveredTouchable = NULL;
+    mWasDown = FALSE;
 }
 
-s32 Unkov002_020ec7a8::Add(CFieldTouchable *touchable, BOOL isFront) {
+s32 FieldTouchManage::Add(CFieldTouchable *touchable, BOOL isFront) {
     BOOL isAdded;
     s32 frontIndex;
     s32 backIndex;
@@ -280,46 +280,46 @@ s32 Unkov002_020ec7a8::Add(CFieldTouchable *touchable, BOOL isFront) {
 
     isAdded = FALSE;
     if (isFront != 0) {
-        frontIndex = mUnk_08;
-        if (frontIndex <= mUnk_0c) {
-            mUnk_08 = frontIndex + 1;
+        frontIndex = mFrontCount;
+        if (frontIndex <= mBackIndex) {
+            mFrontCount = frontIndex + 1;
             isAdded = TRUE;
-            mUnk_00[frontIndex] = touchable;
+            mTouchables[frontIndex] = touchable;
         }
     } else {
-        backIndex = mUnk_0c;
-        if (backIndex >= mUnk_08) {
-            mUnk_0c = backIndex - 1;
+        backIndex = mBackIndex;
+        if (backIndex >= mFrontCount) {
+            mBackIndex = backIndex - 1;
             isAdded = TRUE;
-            mUnk_00[backIndex] = touchable;
+            mTouchables[backIndex] = touchable;
         }
     }
     if (isAdded != 0) {
-        nextNode = mUnk_10;
+        nextNode = mListHead;
         previousNode = NULL;
-        for (; nextNode; nextNode = nextNode->mUnk_08) {
-            if (nextNode->mUnk_0c <= touchable->mUnk_0c) {
+        for (; nextNode; nextNode = nextNode->mNext) {
+            if (nextNode->mPriority <= touchable->mPriority) {
                 break;
             }
             previousNode = nextNode;
         }
-        touchable->mUnk_08 = nextNode;
+        touchable->mNext = nextNode;
         if (!previousNode) {
-            mUnk_10 = touchable;
+            mListHead = touchable;
         } else {
-            previousNode->mUnk_08 = touchable;
+            previousNode->mNext = touchable;
         }
     }
     return 0;
 }
 
-void Unkov002_020ec7a8::Update(CFieldContext *context) {
+void FieldTouchManage::Update(CFieldContext *context) {
     CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
     BOOL isLifted = FALSE;
     if (touchPanel->mPressed != 0 || touchPanel->mDown != 0) {
-        mUnk_1c = TRUE;
-    } else if (mUnk_1c != 0) {
-        mUnk_1c = isLifted;
+        mWasDown = TRUE;
+    } else if (mWasDown != FALSE) {
+        mWasDown = isLifted;
         isLifted = TRUE;
     }
     if (touchPanel->mPressed != 0 || touchPanel->mDown != 0 || touchPanel->mReleased != 0 || isLifted != 0) {
@@ -331,8 +331,8 @@ void Unkov002_020ec7a8::Update(CFieldContext *context) {
         ScreenToWorld(&context->mCamera.mCamera.mPos, &screenPosition, &worldPosition);
         s32 x = worldPosition.mX;
         s32 y = worldPosition.mY;
-        if (mUnk_14) {
-            IFieldTouchInputListener *listener = mUnk_14->mUnk_04;
+        if (mExclusiveTouchable) {
+            IFieldTouchInputListener *listener = mExclusiveTouchable->mListener;
             if (listener) {
                 if (touchPanel->mPressed != 0) {
                     listener->OnTouchPressed(context, x, y);
@@ -342,12 +342,12 @@ void Unkov002_020ec7a8::Update(CFieldContext *context) {
                     listener->OnTouchReleased(context, x, y);
                 }
             }
-            mUnk_18 = mUnk_14;
+            mHoveredTouchable = mExclusiveTouchable;
         } else {
-            CFieldTouchable *touchable = mUnk_10;
+            CFieldTouchable *touchable = mListHead;
             CFieldTouchable *hovered = NULL;
             while (touchable) {
-                IFieldTouchInputListener *listener = touchable->mUnk_04;
+                IFieldTouchInputListener *listener = touchable->mListener;
                 if (listener) {
                     if (listener->IsTouchHit(x, y) != 0) {
                         s32 result = 0;
@@ -355,15 +355,15 @@ void Unkov002_020ec7a8::Update(CFieldContext *context) {
                             if (touchPanel->mPressed != 0 && !touchPanel->mHeldSinceReset) {
                                 result = listener->OnTouchPressed(context, x, y);
                             } else if (touchPanel->mDown != 0 &&
-                                       (!touchPanel->mHeldSinceReset || touchable->mUnk_10 != 0)) {
+                                       (!touchPanel->mHeldSinceReset || touchable->mAcceptsHeldPen != FALSE)) {
                                 result = listener->OnTouchHeld(context, x, y);
                                 if (hovered == NULL || result != 0) {
                                     hovered = touchable;
                                 }
                             } else if ((touchPanel->mReleased != 0 || isLifted != 0) && !touchPanel->mHeldSinceReset) {
                                 result = listener->OnTouchReleased(context, x, y);
-                                if (touchable == mUnk_18) {
-                                    mUnk_18 = NULL;
+                                if (touchable == mHoveredTouchable) {
+                                    mHoveredTouchable = NULL;
                                 }
                             }
                         }
@@ -372,23 +372,23 @@ void Unkov002_020ec7a8::Update(CFieldContext *context) {
                         }
                     }
                 }
-                touchable = touchable->mUnk_08;
+                touchable = touchable->mNext;
             }
-            if (hovered != mUnk_18) {
-                if (mUnk_18) {
-                    mUnk_18->mUnk_04->OnTouchExited(context, x, y);
+            if (hovered != mHoveredTouchable) {
+                if (mHoveredTouchable) {
+                    mHoveredTouchable->mListener->OnTouchExited(context, x, y);
                 }
-                mUnk_18 = hovered;
+                mHoveredTouchable = hovered;
                 if (hovered) {
-                    hovered->mUnk_04->OnTouchEntered(context, x, y);
+                    hovered->mListener->OnTouchEntered(context, x, y);
                 }
             }
         }
     }
-    mUnk_08 = 0;
-    mUnk_10 = NULL;
+    mFrontCount = 0;
+    mListHead = NULL;
 }
 
-void Unkov002_020ec7a8::SetExclusiveTouchable(CFieldTouchable *touchable) {
-    mUnk_14 = touchable;
+void FieldTouchManage::SetExclusiveTouchable(CFieldTouchable *touchable) {
+    mExclusiveTouchable = touchable;
 }

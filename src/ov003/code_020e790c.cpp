@@ -46,7 +46,7 @@
 #include "main/code_020528fc.h"
 #include "ov003/code_021198c8.h"
 
-s32 CCaptureDeltaLine::func_v2(s32 depth, Vec2 *view) {
+s32 CCaptureDeltaLine::SetupDraw(s32 depth, Vec2 *view) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, depth + 1);
     return 1;
@@ -57,7 +57,7 @@ static inline void func_ov003_020e7934_inline2(u32 a, int f) {
     reg_G3_TEXPLTT_BASE = a >> s;
 }
 
-void CCaptureDeltaLine::func_v3(IDrawableListener *listener) {
+void CCaptureDeltaLine::SubmitDraw(IDrawableListener *listener) {
     s32 halfWidth;
     s32 paletteIndex;
     struct TextureView *texture;
@@ -234,7 +234,7 @@ static inline void DrawTriangle_inline3(int a1, int a2, int a3, int a4, int a5, 
     reg_G3_POLYGON_ATTR = a1 | (a2 << 4) | (a3 << 6) | (a4 << 0x18) | (a5 << 0x10) | a6;
 }
 
-s32 CCaptureDeltaPolygon::func_v2(s32 depth, struct Vec2 *view) {
+s32 CCaptureDeltaPolygon::SetupDraw(s32 depth, struct Vec2 *view) {
     s32 angleIndex;
     s32 centerY;
     s32 sin;
@@ -250,7 +250,7 @@ s32 CCaptureDeltaPolygon::func_v2(s32 depth, struct Vec2 *view) {
     return 4;
 }
 
-void CCaptureDeltaPolygon::func_v3(IDrawableListener *listener) {
+void CCaptureDeltaPolygon::SubmitDraw(IDrawableListener *listener) {
     s32 shape;
 
     reg_G3_TEXIMAGE_PARAM = 0x40000000;

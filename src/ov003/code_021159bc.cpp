@@ -158,7 +158,7 @@ s32 CSkyObjMessage::MeasureText(const u8 *message) {
     return NNSi_G2dFontGetStringWidth(gFonts.FindFont(mFontId), (charSpacing = mCharSpacing), message, NULL);
 }
 
-s32 CSkyObjMessage::CDrawWindow::func_v2(s32 depth, Vec2 *a2) {
+s32 CSkyObjMessage::CDrawWindow::SetupDraw(s32 depth, Vec2 *a2) {
     CActor *actor;
     s32 pixelY;
 
@@ -176,7 +176,7 @@ static inline void func_ov003_02115f94_inline3(s16 a0, s16 a1, s16 a2, s16 a3) {
     G3_VtxXY(a0, a3);
 }
 
-void CSkyObjMessage::CDrawWindow::func_v3(IDrawableListener *listener) {
+void CSkyObjMessage::CDrawWindow::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     reg_G3_POLYGON_ATTR = (mActor->mAlpha << 16) | 0xc0;
     G3_Color(0);

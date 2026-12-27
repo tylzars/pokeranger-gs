@@ -57,46 +57,46 @@ void CEnvEffectPrimTri::Reset() {
 }
 
 void CEnvEffectPrimTri::Setup(void *data) {
-    struct Unk02033348B *setup = (struct Unk02033348B *) data;
+    struct PrimTriSetup *setup = (struct PrimTriSetup *) data;
     CTexture *texture;
     s32 sShift;
     s32 tShift;
     s32 triangleCount;
     s32 width;
     s32 height;
-    struct Unk02033348E *triangle;
+    struct PrimTriTriangle *triangle;
     s16 bufferSize;
     struct TexturePalette *texturePalette;
     s32 i;
     struct CommandListWriter writer __attribute__((aligned(4)));
 
-    mUnk_ec = setup->mUnk_20;
-    mUnk_f0 = setup->mUnk_24;
-    SetEffectId(setup->mUnk_28);
-    mUnk_144 = setup->mUnk_44;
-    mUnk_f4 = setup->mUnk_2c;
-    mUnk_f8 = setup->mUnk_30;
-    mUnk_114 = func_02033348_inline(setup->mUnk_38);
-    mUnk_116 = setup->mUnk_3a << 1;
-    mUnk_118 = FX_Mul(setup->mUnk_3a, 0x2000);
-    mUnk_fc = 0;
-    mUnk_100 = 0;
-    mUnk_104 = 0x1000000000LL / mUnk_f4;
-    mUnk_108 = -0x1000000000LL / mUnk_f4;
-    mUnk_10c = 0x1000000000LL / mUnk_f8;
-    mUnk_110 = -0x1000000000LL / mUnk_f8;
-    mUnk_138 = 0;
-    mUnk_13c = 1;
-    mUnk_140 = 0;
-    mUnk_124.mUnk_00 = setup->mUnk_40;
-    mUnk_124.mUnk_04 = setup->mUnk_41;
-    mUnk_124.mUnk_08 = setup->mUnk_42;
-    mUnk_124.mUnk_06 = 0;
-    mUnk_124.mUnk_02 = 0;
+    mMeshWidth = setup->mWidth;
+    mMeshHeight = setup->mHeight;
+    SetEffectId(setup->mEffectId);
+    mScrollDelay = setup->mScrollDelay;
+    mTexScaleX = setup->mTexScaleX;
+    mTexScaleY = setup->mTexScaleY;
+    mScrollAngle = func_02033348_inline(setup->mScrollDegrees);
+    mUnk_116 = setup->mScrollSpeed << 1;
+    mScrollSpeed = FX_Mul(setup->mScrollSpeed, 0x2000);
+    mScrollX = 0;
+    mScrollY = 0;
+    mMaxScrollX = 0x1000000000LL / mTexScaleX;
+    mMinScrollX = -0x1000000000LL / mTexScaleX;
+    mMaxScrollY = 0x1000000000LL / mTexScaleY;
+    mMinScrollY = -0x1000000000LL / mTexScaleY;
+    mStopFrames = 0;
+    mScrollPeriod = 1;
+    mScrollTicks = 0;
+    mFrameAnim.mKind = setup->mFrameAnimKind;
+    mFrameAnim.mFrameCount = setup->mFrameCount;
+    mFrameAnim.mFrameDelay = setup->mFrameDelay;
+    mFrameAnim.mTicks = 0;
+    mFrameAnim.mFrameIndex = 0;
     mUnk_11c = setup->mUnk_3c;
     mUnk_120 = setup->mUnk_3e;
-    texture = setup->mUnk_00;
-    texturePalette = setup->mUnk_04;
+    texture = setup->mTexture;
+    texturePalette = setup->mTexturePalette;
     mTexture = texture;
     mTexturePalette = texturePalette;
     mTextureWidth = 8 << texture->mWidthCode;
@@ -106,37 +106,37 @@ void CEnvEffectPrimTri::Setup(void *data) {
     struct EnvEffectMaterial *material = &mMaterial;
     material->mTexture = mTexture;
     material->mTexturePalette = mTexturePalette;
-    material->mPolygonId = setup->mUnk_18;
+    material->mPolygonId = setup->mPolygonId;
     material->mRepeatMode = 3;
     material->mFlipMode = 0;
     material->mPaletteIndex = 0;
-    material->mAlpha = setup->mUnk_1c;
+    material->mAlpha = setup->mAlpha;
     material->mPolygonFlags = 0;
     material->mColor = 0x7fff;
-    InitAlphaRampHold(setup->mUnk_1c, &mUnk_148);
+    InitAlphaRampHold(setup->mAlpha, &mAlphaRamp);
     InitMaterial(&mMaterial);
-    triangleCount = setup->mUnk_0c;
-    width = mUnk_ec;
-    height = mUnk_f0;
+    triangleCount = setup->mTriangleCount;
+    width = mMeshWidth;
+    height = mMeshHeight;
     bufferSize = ((triangleCount * 2 + 3) & ~3) + triangleCount * 0x20 + 0x20;
     mQuadLists[0] = AllocMemory(bufferSize, 4);
-    struct Unk02033348D *modelFile = setup->mUnk_08;
-    triangle = &modelFile->mUnk_10;
+    struct PrimTriModelFile *modelFile = setup->mModelFile;
+    triangle = &modelFile->mTriangles;
     InitCommandList(&writer, mQuadLists[0], bufferSize);
     AddCommandListBegin(&writer, 0);
     for (i = 0; i < triangleCount; i++) {
-        AddCommandListTexCoord(&writer, triangle->mUnk_0c << sShift, triangle->mUnk_0e << tShift);
-        AddCommandListVertex(&writer, (s16) (triangle->mUnk_00 + width / 2), triangle->mUnk_02 + height / 2, 0);
-        AddCommandListTexCoord(&writer, triangle->mUnk_10 << sShift, triangle->mUnk_12 << tShift);
-        AddCommandListVertexXy(&writer, triangle->mUnk_04 + width / 2, triangle->mUnk_06 + height / 2);
-        AddCommandListTexCoord(&writer, triangle->mUnk_14 << sShift, triangle->mUnk_16 << tShift);
-        AddCommandListVertexXy(&writer, triangle->mUnk_08 + width / 2, triangle->mUnk_0a + height / 2);
+        AddCommandListTexCoord(&writer, triangle->mFirstTexS << sShift, triangle->mFirstTexT << tShift);
+        AddCommandListVertex(&writer, (s16) (triangle->mFirstX + width / 2), triangle->mFirstY + height / 2, 0);
+        AddCommandListTexCoord(&writer, triangle->mSecondTexS << sShift, triangle->mSecondTexT << tShift);
+        AddCommandListVertexXy(&writer, triangle->mSecondX + width / 2, triangle->mSecondY + height / 2);
+        AddCommandListTexCoord(&writer, triangle->mThirdTexS << sShift, triangle->mThirdTexT << tShift);
+        AddCommandListVertexXy(&writer, triangle->mThirdX + width / 2, triangle->mThirdY + height / 2);
         triangle++;
     }
     AddCommandListEnd(&writer);
     mQuadListSizes[0] = FinishCommandList(&writer);
     ResetScrollDelayTimer();
-    mUnk_e8 = 0;
+    mState = 0;
 }
 
 extern const struct AlphaRampPreset gPrimTriFadeOutRamp;
@@ -155,53 +155,53 @@ void CEnvEffectPrimTri::Update(u32 frameCount) {
     s32 fadeFrames;
     s32 i;
 
-    state = self->mUnk_e8;
+    state = self->mState;
     switch (state) {
         case 0:
             if (self->GetEffectId() >= 0xa7 && self->GetEffectId() <= 0xad) {
                 self->CEnvEffectBase::SetVisible(FALSE, -1);
-                self->mUnk_e8 = 2;
+                self->mState = 2;
             } else {
                 self->CEnvEffectBase::SetVisible(TRUE, -1);
-                self->mUnk_e8 = 1;
+                self->mState = 1;
             }
             break;
         case 2:
             self->CEnvEffectBase::SetVisible(FALSE, -1);
-            self->mUnk_e8 = 2;
+            self->mState = 2;
             break;
         case 3:
-            InitAlphaRampFromAlpha(&gPrimTriStopRamp, &self->mUnk_148, self->mMaterial.mAlpha);
-            self->mUnk_e8 = 4;
+            InitAlphaRampFromAlpha(&gPrimTriStopRamp, &self->mAlphaRamp, self->mMaterial.mAlpha);
+            self->mState = 4;
         case 4:
-            if (self->mUnk_148.Advance(0) == 1) {
-                self->mUnk_e8 = 2;
+            if (self->mAlphaRamp.Advance(0) == 1) {
+                self->mState = 2;
             } else {
-                self->mMaterial.mAlpha = self->mUnk_148.mAlpha;
+                self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->BuildMaterial(&self->mMaterial);
             }
-            fadeFrames = self->mUnk_138;
-            self->mUnk_13c = fadeFrames / 0x10 + 1;
-            self->mUnk_140 = self->mUnk_140 + 1;
-            self->mUnk_138 = self->mUnk_138 + 1;
+            fadeFrames = self->mStopFrames;
+            self->mScrollPeriod = fadeFrames / 0x10 + 1;
+            self->mScrollTicks = self->mScrollTicks + 1;
+            self->mStopFrames = self->mStopFrames + 1;
             break;
         case 6:
             if (self->mTimer != 0) {
-                self->mUnk_148.Advance(0);
-                self->mMaterial.mAlpha = self->mUnk_148.mAlpha;
+                self->mAlphaRamp.Advance(0);
+                self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->BuildMaterial(&self->mMaterial);
                 self->mTimer = self->mTimer - 1;
             } else {
-                InitAlphaRamp(&gPrimTriFadeOutRamp, &self->mUnk_148);
-                self->mUnk_e8 = 7;
+                InitAlphaRamp(&gPrimTriFadeOutRamp, &self->mAlphaRamp);
+                self->mState = 7;
             }
             break;
         case 7:
-            if (self->mUnk_148.Advance(0) == 1) {
-                self->mUnk_e8 = 5;
+            if (self->mAlphaRamp.Advance(0) == 1) {
+                self->mState = 5;
                 self->CEnvEffectBase::SetVisible(FALSE, -1);
             } else {
-                self->mMaterial.mAlpha = self->mUnk_148.mAlpha;
+                self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->BuildMaterial(&self->mMaterial);
             }
             break;
@@ -210,8 +210,8 @@ void CEnvEffectPrimTri::Update(u32 frameCount) {
         if (frameCount == i) {
             break;
         }
-        if (self->mUnk_146 != 0) {
-            self->mUnk_146--;
+        if (self->mScrollDelayTimer != 0) {
+            self->mScrollDelayTimer--;
         } else {
             self->AdvanceTextureScroll();
         }
@@ -226,19 +226,19 @@ void CEnvEffectPrimTri::Stop() {
 
     effectId = self->GetEffectId();
     if (effectId == 0xb0 || effectId == 0xb1 || effectId == 0xb2 || effectId == 0xa6) {
-        if (self->mUnk_e8 != 3) {
-            self->mUnk_e8 = 3;
+        if (self->mState != 3) {
+            self->mState = 3;
             return;
         }
         self->CEnvEffectBase::SetVisible(FALSE, -1);
         return;
     }
-    self->mUnk_e8 = 2;
+    self->mState = 2;
 }
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectPrimTri::func_v3(IDrawableListener *listener) {
+void CEnvEffectPrimTri::SubmitDraw(IDrawableListener *listener) {
     CEnvEffectPrimTri *self = this;
     s32 scaleY;
     s32 translateY;
@@ -253,10 +253,10 @@ void CEnvEffectPrimTri::func_v3(IDrawableListener *listener) {
     MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
     G3_MtxMode(3);
     G3_Identity();
-    scaleY = self->mUnk_f8;
-    G3_Scale(self->mUnk_f4, scaleY, 0);
-    translateY = self->mUnk_100;
-    G3_Translate(self->mUnk_fc, translateY, 0);
+    scaleY = self->mTexScaleY;
+    G3_Scale(self->mTexScaleX, scaleY, 0);
+    translateY = self->mScrollY;
+    G3_Translate(self->mScrollX, translateY, 0);
     G3_MtxMode(1);
     MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
     if (!listener) {
@@ -267,12 +267,12 @@ void CEnvEffectPrimTri::func_v3(IDrawableListener *listener) {
 
 void CEnvEffectPrimTri::AdvanceTextureScroll() {
     CEnvEffectPrimTri *self = this;
-    Unk02033a30Z *anim;
+    TexFrameAnim *anim;
     s32 speed;
     s32 angleIndex;
     s32 cosine;
     s32 sine;
-    Unk02033a30Z *frameAnim;
+    TexFrameAnim *frameAnim;
     s32 speedX;
     s32 speedY;
     s32 textureWidth;
@@ -288,61 +288,61 @@ void CEnvEffectPrimTri::AdvanceTextureScroll() {
     s32 fixedCounterY;
     s32 offsetY;
 
-    anim = &self->mUnk_124;
-    if (anim->mUnk_08 == anim->mUnk_06) {
-        anim->mUnk_06 = 0;
-        anim->mUnk_02 = anim->mUnk_02 + 1;
-        if (anim->mUnk_04 == anim->mUnk_02) {
-            anim->mUnk_02 = 0;
+    anim = &self->mFrameAnim;
+    if (anim->mFrameDelay == anim->mTicks) {
+        anim->mTicks = 0;
+        anim->mFrameIndex = anim->mFrameIndex + 1;
+        if (anim->mFrameCount == anim->mFrameIndex) {
+            anim->mFrameIndex = 0;
         }
     } else {
-        anim->mUnk_06++;
+        anim->mTicks++;
     }
-    speed = self->mUnk_118;
-    angleIndex = self->mUnk_114 >> 4 << 1;
+    speed = self->mScrollSpeed;
+    angleIndex = self->mScrollAngle >> 4 << 1;
     cosine = FX_SinCosTable_[angleIndex + 1];
     sine = FX_SinCosTable_[angleIndex];
-    frameAnim = &self->mUnk_124;
+    frameAnim = &self->mFrameAnim;
     speedX = FX_Mul(speed, cosine);
     speedY = FX_Mul(speed, sine);
-    if (self->mUnk_140 % self->mUnk_13c == 0) {
+    if (self->mScrollTicks % self->mScrollPeriod == 0) {
         self->mCounter = self->mCounter + 1;
     }
-    if (frameAnim->mUnk_00 == 1) {
+    if (frameAnim->mKind == 1) {
         textureWidth = self->mTextureWidth;
-        frameWidth = textureWidth / frameAnim->mUnk_04;
+        frameWidth = textureWidth / frameAnim->mFrameCount;
         fixedTextureWidth = textureWidth * 0x1000;
         quarterFrameWidth = frameWidth / 4 * 0x1000;
         offsetPerFrameX = FX_Mul(fixedTextureWidth, quarterFrameWidth);
-        frameX = frameAnim->mUnk_02 * 0x1000;
-        self->mUnk_fc = FX_Mul(offsetPerFrameX, frameX);
+        frameX = frameAnim->mFrameIndex * 0x1000;
+        self->mScrollX = FX_Mul(offsetPerFrameX, frameX);
     } else {
         fixedCounterX = self->mCounter * 0x1000;
         offsetX = FX_Mul(fixedCounterX, speedX);
-        self->mUnk_fc = offsetX;
-        if (self->mUnk_104 < offsetX || self->mUnk_108 > offsetX) {
-            self->mUnk_fc = 0;
+        self->mScrollX = offsetX;
+        if (self->mMaxScrollX < offsetX || self->mMinScrollX > offsetX) {
+            self->mScrollX = 0;
             self->mCounter = 0;
         }
     }
-    if (frameAnim->mUnk_00 == 2) {
-        offsetPerFrameY = self->mTextureWidth * frameAnim->mUnk_04 << 0xc;
-        frameY = frameAnim->mUnk_02 << 0xc;
-        self->mUnk_100 = FX_Mul(offsetPerFrameY, frameY);
+    if (frameAnim->mKind == 2) {
+        offsetPerFrameY = self->mTextureWidth * frameAnim->mFrameCount << 0xc;
+        frameY = frameAnim->mFrameIndex << 0xc;
+        self->mScrollY = FX_Mul(offsetPerFrameY, frameY);
         return;
     }
     fixedCounterY = self->mCounter << 0xc;
     offsetY = FX_Mul(fixedCounterY, speedY);
-    self->mUnk_100 = offsetY;
-    if (self->mUnk_10c >= offsetY && self->mUnk_110 <= offsetY) {
+    self->mScrollY = offsetY;
+    if (self->mMaxScrollY >= offsetY && self->mMinScrollY <= offsetY) {
         return;
     }
-    self->mUnk_100 = 0;
+    self->mScrollY = 0;
     self->mCounter = 0;
 }
 
 void CEnvEffectPrimTri::ResetScrollDelayTimer() {
-    mUnk_146 = mUnk_144;
+    mScrollDelayTimer = mScrollDelay;
 }
 
 s32 CEnvEffectPrimTri::GetTextureSizeShift(s32 sizeCode) {
@@ -353,17 +353,17 @@ extern const struct AlphaRampPreset gPrimTriFadeInRamp;
 
 void CEnvEffectPrimTri::FadeIn(s32 holdFrames) {
     CEnvEffectPrimTri *self = this;
-    if (self->mUnk_e8 != 5) {
+    if (self->mState != 5) {
         return;
     }
-    InitAlphaRamp(&gPrimTriFadeInRamp, &self->mUnk_148);
+    InitAlphaRamp(&gPrimTriFadeInRamp, &self->mAlphaRamp);
     self->CEnvEffectBase::SetVisible(TRUE, -1);
     self->mTimer = holdFrames;
-    self->mUnk_e8 = 6;
+    self->mState = 6;
 }
 
-s32 CEnvEffectPrimTri::func_v2(s32 depth, struct Vec2 *camera) {
-    CEnvEffectBase::func_v2(depth, camera);
+s32 CEnvEffectPrimTri::SetupDraw(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 const struct AlphaRampPreset gPrimTriStopRamp = {2, {0, 0}, 0x1000, -16, 0};

@@ -43,7 +43,7 @@ public:
     /* 0048 */ s8 *mPatternNames[0x40];
     /* 0148 */ StrokePoint mStrokePoints[0x400];
     /* 1148 */ StrokePointList mStroke;
-    /* 1154 */ Unk0201fd68D mJobs[2];
+    /* 1154 */ RecognitionJob mJobs[2];
     /* 32dc */ s32 mReadJobIndex;
     /* 32e0 */ s32 mWriteJobIndex;
     /* 32e4 */ s32 mJobCount;
@@ -93,12 +93,12 @@ public:
     s32 GetScore();
     s32 GetStatus();
     void AddPointsToLine(StrokePointList *a1, s32 a2, s32 a3);
-    s32 PickPattern(Unk0201fd68E **a1, s32 *a2);
+    s32 PickPattern(PrototypeEntryView **a1, s32 *a2);
     void SetLineData(s32 a1);
     void ShowStartMarker(BOOL a1);
     void InitRecognition();
     void ReleaseRecognition();
-    BOOL SendJob(Unk0201fd68D *a1);
+    BOOL SendJob(RecognitionJob *a1);
     void RecognitionLoop(s32 a1);
     void InitMarkers();
     struct ActorData *LoadMarkerData(s32 a1, s32 a2);
@@ -110,9 +110,9 @@ public:
     /* 34e0 */ struct ActorData *mStartMarkerData;
     /* 34e4 */ struct ActorData *mHoldMarkerData;
     /* 34e8 */ CActorManage mActorManage;
-    /* 34fc */ Unk0201fd68C mPenMarker;
-    /* 350c */ Unk0201fd68C mStartMarker;
-    /* 351c */ Unk0201fd68C mHoldMarker;
+    /* 34fc */ SignMarker mPenMarker;
+    /* 350c */ SignMarker mStartMarker;
+    /* 351c */ SignMarker mHoldMarker;
     /* 352c */ struct ActorData *mLineData[2];
     /* 3534 */ s32 mHoldStatus;
     /* 3538 */ s32 mHoldFrames;

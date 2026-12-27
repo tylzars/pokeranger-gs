@@ -1296,14 +1296,14 @@ void CSkyPlayer::CDrawBlur::UpdateAfterimages(CActorDLCell *cell, struct Vec3 *p
             }
         }
     }
-    mUnk_04 = 0xc00;
+    mDrawSortKey = 0xc00;
     mAfterimages[0].mCell = cell;
     mAfterimages[0].mAlpha = 0x1f;
     mAfterimages[0].mAngle = mPlayer->mAngle;
     mAfterimages[0].mWorldPosition = *position;
 }
 
-s32 CSkyPlayer::CDrawBlur::func_v2(s32 depth, Vec2 *unused) {
+s32 CSkyPlayer::CDrawBlur::SetupDraw(s32 depth, Vec2 *unused) {
     s32 oamCount;
     s32 depthCount;
 
@@ -1314,7 +1314,7 @@ s32 CSkyPlayer::CDrawBlur::func_v2(s32 depth, Vec2 *unused) {
     return depthCount;
 }
 
-void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *listener) {
+void CSkyPlayer::CDrawBlur::SubmitDraw(IDrawableListener *listener) {
     s32 i;
     s32 screenX;
     s32 screenY;

@@ -375,7 +375,7 @@ static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
     return FX_Mul(a0, a1);
 }
 
-void CEnvEffectLenzFlare::func_v3(IDrawableListener *listener) {
+void CEnvEffectLenzFlare::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));
     s32 isVisible;
     s32 isEnabled;
@@ -541,8 +541,8 @@ void CEnvEffectLenzFlare::SetAngleX(s32 angle) {
     mSourcePitch = (u16) -angle;
 }
 
-s32 CEnvEffectLenzFlare::func_v2(s32 depth, struct Vec2 *camera) {
-    CEnvEffectBase::func_v2(depth, camera);
+s32 CEnvEffectLenzFlare::SetupDraw(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
 void CEnvEffectLenzFlare::Advance() {}

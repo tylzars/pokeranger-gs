@@ -5,7 +5,7 @@
 #include "ov002/code_020d6408_types.h"
 
 struct Unk01ff8050B;
-Unk0203f4a8;
+FieldMapParams;
 class CCommuDataManager;
 class CFieldContext;
 class CFieldWildPokemon;

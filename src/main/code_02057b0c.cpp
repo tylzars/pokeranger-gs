@@ -785,7 +785,7 @@ void CPlayerGauge::SetSortKey(s32 sortKey) {
     }
     mapLocation = mMapLocation;
     if (mapLocation != NULL) {
-        mapLocation->mUnk_04 = sortKey;
+        mapLocation->mDrawSortKey = sortKey;
     }
 }
 

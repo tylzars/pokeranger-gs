@@ -81,22 +81,22 @@ s32 gPokemonSkillScriptFileIds[168] = {
     0x68b, 0x68c, 0x68d, 0x68e, 0x690, 0x691, 0x692, 0x693};
 
 void CLineBase::Clear() {
-    mUnk_0c = 0;
-    mUnk_08 = 0;
-    mUnk_10 = 0;
+    mStartIndex = 0;
+    mPointCount = 0;
+    mLength = 0;
 }
 
 BOOL CLineBase::GetPoint(Vec2 *out, s32 position) {
     u32 index;
 
-    if (position >= mUnk_08) {
+    if (position >= mPointCount) {
         return FALSE;
     }
-    index = position + mUnk_0c;
-    if (index >= mUnk_04) {
-        index -= mUnk_04;
+    index = position + mStartIndex;
+    if (index >= mCapacity) {
+        index -= mCapacity;
     }
-    *out = mUnk_18[index];
+    *out = mPoints[index];
     return TRUE;
 }
 
@@ -104,11 +104,11 @@ BOOL CCaptureStylerLine::GetFirstPoint(struct Vec2 *out) {
     struct Vec2 *points;
     s32 start;
 
-    if (CLineBase::mUnk_08 == 0) {
+    if (CLineBase::mPointCount == 0) {
         return FALSE;
     }
-    points = CLineBase::mUnk_18;
-    start = mUnk_0c;
+    points = CLineBase::mPoints;
+    start = mStartIndex;
     struct P2s32 {
         s32 x, y;
     };
@@ -117,11 +117,11 @@ BOOL CCaptureStylerLine::GetFirstPoint(struct Vec2 *out) {
 }
 
 void CLineBase::GetLastPoint(Vec2 *out) {
-    GetPoint(out, mUnk_08 - 1);
+    GetPoint(out, mPointCount - 1);
 }
 
 s32 CLineBase::GetLength() {
-    return mUnk_10;
+    return mLength;
 }
 
 s32 CLineBase::GetSegmentLength(s32 position) {
@@ -129,9 +129,9 @@ s32 CLineBase::GetSegmentLength(s32 position) {
     u32 capacity;
     s32 *lengths;
 
-    index = position + mUnk_0c;
-    capacity = mUnk_04;
-    lengths = mUnk_1c;
+    index = position + mStartIndex;
+    capacity = mCapacity;
+    lengths = mSegmentLengths;
     if (index >= capacity) {
         index -= capacity;
     }

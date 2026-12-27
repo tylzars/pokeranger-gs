@@ -102,6 +102,6 @@ extern u8 data_020a4954[];
 extern u8 data_020a4958[];
 extern u8 data_020a495c[];
 
-struct Unk020400f8B *FindPlacementEntry(class CMapPlacementDataLayerActor *layer, s32 pointId);
-struct Unk020400f8B *FindPlacementEntryTwin(class CMapPlacementDataLayerActor *layer, s32 pointId);
+struct MapActorPlacement *FindPlacementEntry(class CMapPlacementDataLayerActor *layer, s32 pointId);
+struct MapActorPlacement *FindPlacementEntryTwin(class CMapPlacementDataLayerActor *layer, s32 pointId);
 void GetRunawaySpotPosition(CMapPlacementDataLayerActor *layer, s32 pointId, s32 spot, s16 *outX, s16 *outY);

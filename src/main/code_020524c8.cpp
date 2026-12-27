@@ -22,10 +22,10 @@
 #include "fx_sincos.h"
 
 CLineBase::CLineBase() {
-    mUnk_18 = NULL;
-    mUnk_1c = NULL;
-    mUnk_20 = NULL;
-    mUnk_24 = NULL;
+    mPoints = NULL;
+    mSegmentLengths = NULL;
+    mSegments = NULL;
+    mSegmentSinCos = NULL;
 }
 
 CLineBase::~CLineBase() {
@@ -34,13 +34,13 @@ CLineBase::~CLineBase() {
 
 void CLineBase::Init(s32 capacity) {
     Release();
-    mUnk_04 = capacity;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = new LinePoint[capacity];
-    mUnk_1c = new s32[capacity];
-    mUnk_20 = new LineSegment[capacity];
-    mUnk_24 = new LinePoint[capacity];
+    mCapacity = capacity;
+    mLength = 0;
+    mTotalLength = 0;
+    mPoints = new LinePoint[capacity];
+    mSegmentLengths = new s32[capacity];
+    mSegments = new LineSegment[capacity];
+    mSegmentSinCos = new LinePoint[capacity];
 }
 
 LinePoint::LinePoint() {}
@@ -48,35 +48,35 @@ LinePoint::LinePoint() {}
 LineSegment::LineSegment() {}
 
 void CLineBase::Release() {
-    if (mUnk_24 != NULL) {
-        delete[] mUnk_24;
-        mUnk_24 = NULL;
+    if (mSegmentSinCos != NULL) {
+        delete[] mSegmentSinCos;
+        mSegmentSinCos = NULL;
     }
-    if (mUnk_20 != NULL) {
-        delete[] mUnk_20;
-        mUnk_20 = NULL;
+    if (mSegments != NULL) {
+        delete[] mSegments;
+        mSegments = NULL;
     }
-    if (mUnk_1c != NULL) {
-        delete[] mUnk_1c;
-        mUnk_1c = NULL;
+    if (mSegmentLengths != NULL) {
+        delete[] mSegmentLengths;
+        mSegmentLengths = NULL;
     }
-    if (mUnk_18 != NULL) {
-        delete[] mUnk_18;
-        mUnk_18 = NULL;
+    if (mPoints != NULL) {
+        delete[] mPoints;
+        mPoints = NULL;
     }
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
+    mLength = 0;
+    mTotalLength = 0;
+    mCapacity = 0;
+    mPointCount = 0;
+    mStartIndex = 0;
 }
 
 static inline u32 func_02052688_inline(CLineBase *a0, s32 a1) {
     u32 v1;
 
-    v1 = a1 + a0->mUnk_0c;
-    if (v1 >= a0->mUnk_04) {
-        v1 -= a0->mUnk_04;
+    v1 = a1 + a0->mStartIndex;
+    if (v1 >= a0->mCapacity) {
+        v1 -= a0->mCapacity;
     }
     return v1;
 }
@@ -92,9 +92,9 @@ void CLineBase::AddPoint(s32 x, s32 y) {
     s32 total;
     s32 angleIndex;
 
-    if (mUnk_08 == 0) {
-        index = mUnk_08++;
-        p1 = &mUnk_18[index];
+    if (mPointCount == 0) {
+        index = mPointCount++;
+        p1 = &mPoints[index];
         p1->mX = x;
         p1->mY = y;
         return;
@@ -113,32 +113,32 @@ void CLineBase::AddPoint(s32 x, s32 y) {
     } else {
         length = ComputeApproxLength(distanceX, distanceY);
     }
-    if (mUnk_08 == mUnk_04) {
+    if (mPointCount == mCapacity) {
         RemovePoints(1);
     }
-    index = func_02052688_inline(this, mUnk_08);
-    p1 = &mUnk_18[index];
+    index = func_02052688_inline(this, mPointCount);
+    p1 = &mPoints[index];
     p1->mX = x;
     p1->mY = y;
-    mUnk_1c[func_02052688_inline(this, mUnk_08 - 1)] = length;
-    mUnk_10 += length;
-    total = mUnk_14 + length;
+    mSegmentLengths[func_02052688_inline(this, mPointCount - 1)] = length;
+    mLength += length;
+    total = mTotalLength + length;
     if (total >= 0) {
-        mUnk_14 = total;
+        mTotalLength = total;
         if (total >= 0x1869f000) {
-            mUnk_14 = 0x1869f000;
+            mTotalLength = 0x1869f000;
         }
     }
-    mUnk_08++;
-    index = func_02052688_inline(this, mUnk_08 - 2);
-    segment = &mUnk_20[index];
-    p1 = &mUnk_18[index];
+    mPointCount++;
+    index = func_02052688_inline(this, mPointCount - 2);
+    segment = &mSegments[index];
+    p1 = &mPoints[index];
     segment->mStart.mX = p1->mX;
     segment->mStart.mY = p1->mY;
     segment->mEnd.mX = x;
     segment->mEnd.mY = y;
     angleIndex = FX_Atan2Idx(y - segment->mStart.mY, segment->mEnd.mX - segment->mStart.mX) >> 4;
-    p1 = &mUnk_24[index];
+    p1 = &mSegmentSinCos[index];
     p1->mX = FX_SinCosTable_[angleIndex << 1];
     p1->mY = FX_SinCosTable_[(angleIndex << 1) + 1];
 }
@@ -152,7 +152,7 @@ void CLineBase::RemovePoints(s32 count) {
 
     removeCount = count;
     fromOldest = removeCount > 0;
-    pointCount = mUnk_08;
+    pointCount = mPointCount;
     if (removeCount < 0) {
         removeCount = -removeCount;
     }
@@ -163,16 +163,16 @@ void CLineBase::RemovePoints(s32 count) {
     i = 0;
     while (i < removeCount) {
         if (fromOldest == FALSE) {
-            mUnk_10 = mUnk_10 - GetSegmentLength(mUnk_08 - 2);
+            mLength = mLength - GetSegmentLength(mPointCount - 2);
         } else {
-            mUnk_10 = mUnk_10 - GetSegmentLength(0);
-            start = mUnk_0c + 1;
-            mUnk_0c = start;
-            if (start >= mUnk_04) {
-                mUnk_0c = 0;
+            mLength = mLength - GetSegmentLength(0);
+            start = mStartIndex + 1;
+            mStartIndex = start;
+            if (start >= mCapacity) {
+                mStartIndex = 0;
             }
         }
         i++;
-        mUnk_08 = mUnk_08 - 1;
+        mPointCount = mPointCount - 1;
     }
 }

@@ -260,8 +260,8 @@ BOOL CCommuContext::IsEveryPlayerNear(struct Vec2 center, s32 rangeX, s32 rangeY
     return TRUE;
 }
 
-Unk0203f4a8 *CCommuContext::GetMapParams() {
-    return (Unk0203f4a8 *) mMapParams;
+FieldMapParams *CCommuContext::GetMapParams() {
+    return (FieldMapParams *) mMapParams;
 }
 
 static inline BOOL func_ov002_02110668_inline2() {

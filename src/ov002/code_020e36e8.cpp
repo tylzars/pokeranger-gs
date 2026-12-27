@@ -63,15 +63,15 @@ void CFieldToFreeSkyState::Leave(CFieldContext *context) {}
 
 void CFieldToFreeSkyState::Proc(CFieldContext *context, s32 frameStep) {
     s32 skyPlayerKind;
-    struct Unk0203f478 *mapRow;
+    struct FieldMapDataRow *mapRow;
     s32 skyY;
     s32 skyX;
     BOOL removesPokemon;
 
     skyPlayerKind = gSkyStartParams.mPlayerKind;
     mapRow = gFieldMapDataManage.GetRow(context->mMapId);
-    skyY = mapRow->mUnk_20;
-    skyX = mapRow->mUnk_1e;
+    skyY = mapRow->mSkyStartY;
+    skyX = mapRow->mSkyStartX;
     gSkyStartParams.mScriptIndex = 0;
     gSkyStartParams.mPlayerKind = skyPlayerKind;
     gSkyStartParams.mStartX = skyX;

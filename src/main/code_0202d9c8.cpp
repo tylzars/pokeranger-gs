@@ -297,7 +297,7 @@ s32 CompareSmokeSortEntries(struct SmokeSortEntry **entryA, struct SmokeSortEntr
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectStormSmoke::func_v3(IDrawableListener *listener) {
+void CEnvEffectStormSmoke::SubmitDraw(IDrawableListener *listener) {
     if (mQuadListSizes[0] != 0 && mVisible == 1) {
         s32 i __attribute__((aligned(4)));
         for (i = 0; i < mSortEntryCount; i++) {
@@ -515,8 +515,8 @@ s32 CEnvEffectBase::AdvanceLevelRamp(struct AlphaRamp *ramp, BOOL allowsZero) {
     return reachedGoal;
 }
 
-s32 CEnvEffectStormSmoke::func_v2(s32 baseDepth, struct Vec2 *viewPosition) {
-    CEnvEffectBase::func_v2(baseDepth, viewPosition);
+s32 CEnvEffectStormSmoke::SetupDraw(s32 baseDepth, struct Vec2 *viewPosition) {
+    CEnvEffectBase::SetupDraw(baseDepth, viewPosition);
 }
 
 CEnvEffectStormSmoke::~CEnvEffectStormSmoke() {}

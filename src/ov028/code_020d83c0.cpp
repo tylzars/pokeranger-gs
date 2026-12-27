@@ -82,7 +82,7 @@
 
 CDemoLogoState::CDemoLogoState() {}
 
-void CDemoLogoState::func_v0(CDemoContext *context) {
+void CDemoLogoState::Enter(CDemoContext *context) {
     s32 fadeMode;
 
     LoadLogoBg(1, 0x2566, FALSE);
@@ -100,7 +100,7 @@ void CDemoLogoState::func_v0(CDemoContext *context) {
     mState = DEMO_LOGO_STATE_FADE_IN;
 }
 
-void CDemoLogoState::func_v1(CDemoContext *contextParam, s32 frames) {
+void CDemoLogoState::Proc(CDemoContext *contextParam, s32 frames) {
     CDemoContext *context = contextParam;
     BOOL isSkipped;
     s32 state;
@@ -214,11 +214,11 @@ void CDemoLogoState::func_v1(CDemoContext *contextParam, s32 frames) {
     }
 }
 
-void CDemoLogoState::func_v5(CDemoContext *context) {}
+void CDemoLogoState::Leave(CDemoContext *context) {}
 
-void CDemoLogoState::func_v3() {}
+void CDemoLogoState::Draw() {}
 
-void CDemoLogoState::func_v4() {}
+void CDemoLogoState::UpdateAfterVBlank() {}
 
 void CDemoLogoState::LoadLogoBg(s32 bgIndex, s32 fileId, BOOL isSub) {
     struct BgFiles bgFiles;

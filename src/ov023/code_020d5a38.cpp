@@ -164,14 +164,14 @@ void UpdateWaterAfterimages(CWaterActor::CDrawBlur *blur, s32 x, s32 y, s32 sort
             }
         }
     }
-    blur->mUnk_04 = sortKey;
+    blur->mDrawSortKey = sortKey;
     blur->mAfterimages[0].mX = x;
     blur->mAfterimages[0].mY = y;
     blur->mAfterimages[0].mCell = cell;
     blur->mAfterimages[0].mAlpha = 0x1f;
 }
 
-s32 CWaterActor::CDrawBlur::func_v2(s32 depth, Vec2 *unused) {
+s32 CWaterActor::CDrawBlur::SetupDraw(s32 depth, Vec2 *unused) {
     s32 oamTotal;
     s32 oamCount;
     s32 y;
@@ -197,7 +197,7 @@ static inline void func_ov023_020d5d88_inline3(struct TexturePalette *a0) {
     reg_G3_TEXPLTT_BASE = func_ov023_020d5d88_inline(a0) >> (4 - func_ov023_020d5d88_inline2(a0));
 }
 
-void CWaterActor::CDrawBlur::func_v3(IDrawableListener *listener) {
+void CWaterActor::CDrawBlur::SubmitDraw(IDrawableListener *listener) {
     struct TexturePalette *palette;
     s32 i;
 

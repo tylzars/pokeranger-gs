@@ -207,18 +207,18 @@ static inline void HandleLinePairs_inline3(u8 a, u8 *b) {
 static inline void HandleLinePairs_inline4(CCaptureCommandManage *a, s32 e, s32 k, s32 l, s32 i, s32 j,
                                            CCapturePlayer *g, CCapturePlayer *h) {
     if (g->mLinkedPlayer == NULL && h->mLinkedPlayer == NULL) {
-        if (g->mStylerLine.CLineBase::mUnk_08 != 0 && h->mStylerLine.CLineBase::mUnk_08 != 0 && k == g->mLineSerial &&
-            l == h->mLineSerial) {
+        if (g->mStylerLine.CLineBase::mPointCount != 0 && h->mStylerLine.CLineBase::mPointCount != 0 &&
+            k == g->mLineSerial && l == h->mLineSerial) {
             struct CaptureCommand v;
             v.mCommand = 0x84;
             v.mTarget = i;
             v.mArgs.mBytes[0] = j;
             a->DispatchCommand(&v, 1);
         } else if (e == i) {
-            if (k == g->mLineSerial && g->mStylerLine.CLineBase::mUnk_08 != 0) {
+            if (k == g->mLineSerial && g->mStylerLine.CLineBase::mPointCount != 0) {
                 ClearCaptureLine(g);
             }
-        } else if (e == j && l == h->mLineSerial && h->mStylerLine.CLineBase::mUnk_08 != 0) {
+        } else if (e == j && l == h->mLineSerial && h->mStylerLine.CLineBase::mPointCount != 0) {
             ClearCaptureLine(h);
         }
     }

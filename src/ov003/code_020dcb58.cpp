@@ -825,7 +825,7 @@ void CCapturePlayer::UpdateParts(s32 frames) {
     if (counter != NULL) {
         counter->UpdateWrapper(frames);
     }
-    if (mStylerLine.CLineBase::mUnk_08 != 0) {
+    if (mStylerLine.CLineBase::mPointCount != 0) {
         mLineBits = mLineBits | 1;
     }
     if (mStylerLine.mChargeLevel < 3 && mChargeFrames != 0) {
@@ -896,7 +896,7 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
     if (self->GetGaugeValue() == 0) {
         return isHit;
     }
-    self->mStrokeState = self->mStylerLine.CLineBase::mUnk_08 != 0 ? CAPTURE_STROKE_DRAWING : CAPTURE_STROKE_NONE;
+    self->mStrokeState = self->mStylerLine.CLineBase::mPointCount != 0 ? CAPTURE_STROKE_DRAWING : CAPTURE_STROKE_NONE;
     if (IsAnyGaugeEmpty(self->mPlayerManage->mPlayers) != FALSE) {
         if (self->mStrokeState == CAPTURE_STROKE_DRAWING) {
             self->mStrokeState = CAPTURE_STROKE_ENDED;
@@ -920,11 +920,11 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
             }
             return 1;
         }
-        if (self->mKind == 1 && self->IsTouching() != FALSE && self->mStylerLine.CLineBase::mUnk_08 != 0) {
+        if (self->mKind == 1 && self->IsTouching() != FALSE && self->mStylerLine.CLineBase::mPointCount != 0) {
             isHit = self->CheckSkillHit();
         }
         if (isHit == 0 && self->mKind == 1 && self->mContext->IsSkyCapture() == 0 && self->IsTouching() != FALSE &&
-            self->mStylerLine.CLineBase::mUnk_08 != 0) {
+            self->mStylerLine.CLineBase::mPointCount != 0) {
             isHit = self->CheckBodyHit();
         }
         if (self->mLinkedPlayer != NULL && self->mStylerLine.mLinkedLine == NULL) {
@@ -937,7 +937,7 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
             if (self->TryEndLine() != 0) {
                 return 0;
             }
-            if (self->mStylerLine.CLineBase::mUnk_08 == 0) {
+            if (self->mStylerLine.CLineBase::mPointCount == 0) {
                 return self->TryStartLine();
             }
             if (!self->mContext->IsSinglePlay()) {
@@ -1159,7 +1159,7 @@ void CCapturePlayer::Draw() {
     mLineStartPoint.SetPaletteNumber(colorIndex);
     mPenPoint.SetPaletteNumber(colorIndex);
     mStylerLine.SetPaletteNumber(colorIndex);
-    if (mStylerLine.CLineBase::mUnk_08 != 0) {
+    if (mStylerLine.CLineBase::mPointCount != 0) {
         if (mKind == 1) {
             gTouchInput.GetTouchPanel();
         } else {
@@ -1191,8 +1191,8 @@ void CCapturePlayer::Draw() {
             }
         } else {
             penY = mTouchPos.mY - 1 << 0xc;
-            mDeltaChargePoint.mUnk_0c = mTouchPos.mX << 0xc;
-            mDeltaChargePoint.mUnk_10 = penY;
+            mDeltaChargePoint.mX = mTouchPos.mX << 0xc;
+            mDeltaChargePoint.mY = penY;
             if (mLinkedPlayer != NULL) {
                 mChargeEffect.SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY << 0xc);
                 mChargeEffect.mAlpha = 0x1f;
@@ -2784,7 +2784,7 @@ void CCapturePlayer::StartRisingParticles() {
     CCapturePlayer *playerStep;
     Vec2 pos;
 
-    pointCount = player->mStylerLine.CLineBase::mUnk_08;
+    pointCount = player->mStylerLine.CLineBase::mPointCount;
     playerStep = player;
     particle = player->mLineParticles;
     index = 0;

@@ -69,7 +69,7 @@
 #include "main/scene_ids.h"
 
 void CCommuFieldToCaptureState::Enter(CFieldContext *context) {
-    mUnk_10 = 0;
+    mCaptureStep = 0;
 }
 
 void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
@@ -84,7 +84,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
     aid = dataManager->GetAid();
     captureTarget = ((CCommuContext *) context)->mCaptureTarget;
     pokemonId = ((CCommuContext *) context)->mCapturePokemonId;
-    switch (mUnk_10) {
+    switch (mCaptureStep) {
         case 0:
             struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
             status->mKindAndTime = status->mKindAndTime & ~0xff000000 | 0x7000000;
@@ -95,7 +95,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
             if (faders->IsFading(0) != FALSE) {
                 break;
             }
-            mUnk_10 = 2;
+            mCaptureStep = 2;
         case 2:
             if (dataManager->GetPlayerMode(aid) != 2) {
                 dataManager->RequestCapture(captureTarget);
@@ -134,7 +134,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_COMMU_CAPTURE;
             }
-            mUnk_10 = 5;
+            mCaptureStep = 5;
             break;
         case 3:
             if (dataManager->GetPlayerMode(aid) != 2) {
@@ -143,11 +143,11 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_COMMU_CAPTURE;
             }
-            mUnk_10 = 5;
+            mCaptureStep = 5;
             break;
         case 4:
             if (faders->IsFading(0) == FALSE) {
-                mUnk_10 = 5;
+                mCaptureStep = 5;
             }
             break;
         case 5:
@@ -166,7 +166,7 @@ void CCommuFieldToCaptureState::StartCaptureFadeOut() {
     gScreenFaders.StartFadeOut(0, 0xf, 1);
     gScreenFaders.StartFadeOut(1, 0xf, 1);
     gSoundManager.StartSeqArc(0x1f9);
-    mUnk_10 = 1;
+    mCaptureStep = 1;
 }
 
 void CCommuFieldToCaptureState::DrawState() {}

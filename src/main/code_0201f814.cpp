@@ -162,15 +162,15 @@ void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
     }
     init0201fad4(&mStroke, mStrokePoints, 0x400);
     for (s32 j = 0; j < 2; j++) {
-        init0201fad4(&mJobs[j].mUnk_04, mJobs[j].mUnk_10, 0x400);
-        init0201fad4(&mJobs[j].mUnk_1018, mJobs[j].mUnk_1024, 0x28);
+        init0201fad4(&mJobs[j].mStroke, mJobs[j].mStrokePoints, 0x400);
+        init0201fad4(&mJobs[j].mInputStroke, mJobs[j].mInputPoints, 0x28);
     }
     mReadJobIndex = 0;
     mWriteJobIndex = 0;
     mJobCount = 0;
     gRenderer.Init();
     gFieldCaptureLine.Clear();
-    gFieldCaptureLine.mUnk_04 = 0x1000;
+    gFieldCaptureLine.mDrawSortKey = 0x1000;
     gFieldCaptureLine.mColor = 0x7fff;
     SumTexVramBlockSizes();
     Stop();

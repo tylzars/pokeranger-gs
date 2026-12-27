@@ -46,8 +46,8 @@ class EnvEffectParams;
 class EnvEffectCache;
 struct EnvEffectAnimRecord;
 struct EnvEffectParamRecord;
-struct Unk0203ad40B;
-struct Unk0203b020Z;
+struct EffectSprite;
+struct EffectParticle;
 struct CPokemonSkillScriptManage;
 struct PokemonSkillScriptSlot;
 struct PokemonSkillData;
@@ -62,7 +62,7 @@ class CCaptureActorDataManage;
 struct Vec3;
 
 class CEnvEffectPrimTri;
-struct Unk02026a44;
+struct PrimTriDescription;
 struct MassEmitterRow;
 struct MassEmitterSetup;
 struct AlphaRamp;
@@ -294,8 +294,8 @@ public:
     void SetRectAndPivot(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
-    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-    virtual void func_v3(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual void SubmitDraw(IDrawableListener *a1);
     virtual s32 GetEffectId();
     virtual void SetEffectId(s32 a1);
     virtual void Reset();
@@ -435,7 +435,7 @@ public:
     void func_02022f5c();
     void func_02022ffc();
     s32 AddPresetParamPrimWrapper(s32 a1, EnvEffectParams *a2, s32 a3);
-    CEnvEffectPrimTri *CreatePrimTri(struct Unk02026a44 *a1);
+    CEnvEffectPrimTri *CreatePrimTri(struct PrimTriDescription *a1);
     void SetupEffectTexture(s32 a1, s32 a2);
     s32 AddMassEmitter(s32 a1, s32 a2, s32 a3);
     const struct MassEmitterRow *FillMassEmitterParams(s32 a1, struct MassEmitterSetup *a2);
@@ -471,7 +471,7 @@ public:
     void SetSpawnPoints(struct Vec2 a1, struct Vec2 a2);
     void SpawnBetween(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4);
     void SetEffectColor(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void LoadMapEffects(Unk0203f4a8 *a1);
+    void LoadMapEffects(FieldMapParams *a1);
     s32 AddEffectInstance(s32 a1, s32 a2);
     BOOL IsEffectTextureLoaded(s32 a1);
     void SetSpawnScale(s32 a1, s32 a2);
@@ -569,8 +569,8 @@ public:
     /* 188 */ u8 pad_188[0x8];
     /* 190 */ s32 mViewX;
     /* 194 */ s32 mViewY;
-    /* 198 */ struct Unk0203b020Z *mParticles;
-    /* 19c */ struct Unk0203ad40B *mParticleSprites;
+    /* 198 */ struct EffectParticle *mParticles;
+    /* 19c */ struct EffectSprite *mParticleSprites;
     /* 1a0 */ CTexture *mTextures[5];
     /* 1b4 */ struct TexturePalette *mTexturePalettes[5];
     /* 1c8 */ s32 mTextureWidths[5];
@@ -588,19 +588,19 @@ public:
     /* 3c8 */ struct Vec2 mUnk_3c8;
 };
 
-struct Unk0203f478;
-Unk0203f4a8;
+struct FieldMapDataRow;
+FieldMapParams;
 
 class CFieldMapDataManage {
 public:
     CFieldMapDataManage();
     ~CFieldMapDataManage();
     void Load();
-    struct Unk0203f478 *GetRow(s32 a1);
+    struct FieldMapDataRow *GetRow(s32 a1);
     void JumpToChapterStart(s32 a1);
-    virtual void ReadMapData(s32 a1, s32 a2, struct Unk0203f4a8 *a3);
+    virtual void ReadMapData(s32 a1, s32 a2, struct FieldMapParams *a3);
 
-    void func_ov002_020d1cec_inline(s32 a1, Unk0203f4a8 *a2) {
+    void func_ov002_020d1cec_inline(s32 a1, FieldMapParams *a2) {
         ReadMapData(a1, -1, a2);
     }
 

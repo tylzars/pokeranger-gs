@@ -82,7 +82,7 @@
 
 CDemoErrorState::CDemoErrorState() {}
 
-void CDemoErrorState::func_v0(CDemoContext *context) {
+void CDemoErrorState::Enter(CDemoContext *context) {
     MessageWindow *messageWindow;
     s32 messageIndex;
     s32 messageFileId;
@@ -167,7 +167,7 @@ void CDemoErrorState::func_v0(CDemoContext *context) {
     mState = DEMO_ERROR_STATE_FADE_IN;
 }
 
-void CDemoErrorState::func_v1(CDemoContext *contextParam, s32 frames) {
+void CDemoErrorState::Proc(CDemoContext *contextParam, s32 frames) {
     CDemoContext *context = contextParam;
     s32 state;
     BOOL isBackupPending;
@@ -198,15 +198,15 @@ void CDemoErrorState::func_v1(CDemoContext *contextParam, s32 frames) {
     gMessageWindow.Update();
 }
 
-void CDemoErrorState::func_v5(CDemoContext *context) {
+void CDemoErrorState::Leave(CDemoContext *context) {
     ReleaseResources(context);
 }
 
-void CDemoErrorState::func_v3() {
+void CDemoErrorState::Draw() {
     gMessageWindow.Draw();
 }
 
-void CDemoErrorState::func_v4() {
+void CDemoErrorState::UpdateAfterVBlank() {
     gMessageWindow.ArrangeText();
 }
 

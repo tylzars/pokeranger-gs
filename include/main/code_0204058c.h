@@ -29,7 +29,7 @@ public:
     virtual BOOL LoadData(u8 *a1);
     virtual void Release();
 
-    /* 8 */ struct Unk020d6408I *mEntries;
+    /* 8 */ struct MapEventRectPlacement *mEntries;
 };
 
 class CMapPlacementDataLayerFloorAttribute : public CMapPlacementDataLayerBase {

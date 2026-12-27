@@ -1371,16 +1371,16 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                             s32 slot;
 
                             for (slot = 0; slot < 2; slot++) {
-                                struct Unk020400f8B *entry = FindPlacementEntryTwin(pointLayer, slot);
-                                UpdateRunaway_inline6(&points[slot], entry->mUnk_00 << 12, entry->mUnk_02 << 12);
+                                struct MapActorPlacement *entry = FindPlacementEntryTwin(pointLayer, slot);
+                                UpdateRunaway_inline6(&points[slot], entry->mX << 12, entry->mY << 12);
                                 q[slot] = ComputeApproxLength(points[slot].mX - GetPosition()->mX,
                                                               points[slot].mY - GetPosition()->mY);
                                 indices[slot] = slot;
                             }
                             for (slot = 2; slot < pointLayer->mEntryCount; slot++) {
-                                struct Unk020400f8B *otherEntry = FindPlacementEntryTwin(pointLayer, slot);
+                                struct MapActorPlacement *otherEntry = FindPlacementEntryTwin(pointLayer, slot);
                                 struct Vec2 point;
-                                UpdateRunaway_inline6(&point, otherEntry->mUnk_00 << 12, otherEntry->mUnk_02 << 12);
+                                UpdateRunaway_inline6(&point, otherEntry->mX << 12, otherEntry->mY << 12);
                                 s32 pointGap =
                                     ComputeApproxLength(point.mX - GetPosition()->mX, point.mY - GetPosition()->mY);
                                 for (s32 keptSlot = 0; keptSlot < 2; keptSlot++) {
@@ -1406,38 +1406,38 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                             pointIndex = 0;
                         }
                     } else {
-                        struct Unk020400f8B *links[4];
+                        struct MapActorPlacement *links[4];
                         s32 linkIndices[4];
-                        struct Unk020400f8B *current = FindPlacementEntryTwin(pointLayer, pointIndex);
+                        struct MapActorPlacement *current = FindPlacementEntryTwin(pointLayer, pointIndex);
                         s32 linkCount = 0;
-                        if (current->mUnk_10 != 0xffff) {
-                            linkIndices[linkCount] = current->mUnk_10;
-                            links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mUnk_10);
+                        if (current->mFirstLinkId != 0xffff) {
+                            linkIndices[linkCount] = current->mFirstLinkId;
+                            links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mFirstLinkId);
                             linkCount++;
                         }
-                        if (current->mUnk_12 != 0xffff) {
-                            linkIndices[linkCount] = current->mUnk_12;
-                            links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mUnk_12);
+                        if (current->mSecondLinkId != 0xffff) {
+                            linkIndices[linkCount] = current->mSecondLinkId;
+                            links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mSecondLinkId);
                             linkCount++;
                         }
-                        if (current->mUnk_14 != 0xffff) {
-                            linkIndices[linkCount] = current->mUnk_14;
-                            links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mUnk_14);
+                        if (current->mThirdLinkId != 0xffff) {
+                            linkIndices[linkCount] = current->mThirdLinkId;
+                            links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mThirdLinkId);
                             linkCount++;
                         }
-                        if (current->mUnk_16 != 0xffff) {
-                            linkIndices[linkCount] = current->mUnk_16;
-                            links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mUnk_16);
+                        if (current->mFourthLinkId != 0xffff) {
+                            linkIndices[linkCount] = current->mFourthLinkId;
+                            links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mFourthLinkId);
                             linkCount++;
                         }
                         s32 bestGain = -0x3e8000;
                         for (s32 q = 0; q < linkCount; q++) {
-                            struct Unk020400f8B *link = links[q];
+                            struct MapActorPlacement *link = links[q];
                             if (link != NULL) {
-                                s32 playerGap = ComputeApproxLength((link->mUnk_00 << 12) - k->GetPosition()->mX,
-                                                                    (link->mUnk_02 << 12) - k->GetPosition()->mY);
-                                s32 gain = playerGap - ComputeApproxLength((link->mUnk_00 << 12) - GetPosition()->mX,
-                                                                           (link->mUnk_02 << 12) - GetPosition()->mY);
+                                s32 playerGap = ComputeApproxLength((link->mX << 12) - k->GetPosition()->mX,
+                                                                    (link->mY << 12) - k->GetPosition()->mY);
+                                s32 gain = playerGap - ComputeApproxLength((link->mX << 12) - GetPosition()->mX,
+                                                                           (link->mY << 12) - GetPosition()->mY);
                                 if (pointIndex < 0 || bestGain < gain) {
                                     pointIndex = linkIndices[q];
                                     bestGain = gain;
@@ -1461,16 +1461,16 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
             if (wanderLayer != NULL && wanderLayer->mEntryCount > 0) {
                 if (wanderIndex < 0) {
                     if (wanderLayer->mEntryCount >= 2) {
-                        struct Unk020400f8B *firstEntry = FindPlacementEntryTwin(wanderLayer, 0);
+                        struct MapActorPlacement *firstEntry = FindPlacementEntryTwin(wanderLayer, 0);
                         struct Vec2 firstPoint;
-                        UpdateRunaway_inline6(&firstPoint, firstEntry->mUnk_00 << 12, firstEntry->mUnk_02 << 12);
+                        UpdateRunaway_inline6(&firstPoint, firstEntry->mX << 12, firstEntry->mY << 12);
                         s32 nearestGap =
                             ComputeApproxLength(firstPoint.mX - GetPosition()->mX, firstPoint.mY - GetPosition()->mY);
                         wanderIndex = 0;
                         for (s32 k = 1; k < wanderLayer->mEntryCount; k++) {
-                            struct Unk020400f8B *nextEntry = FindPlacementEntryTwin(wanderLayer, k);
+                            struct MapActorPlacement *nextEntry = FindPlacementEntryTwin(wanderLayer, k);
                             struct Vec2 nextPoint;
-                            UpdateRunaway_inline6(&nextPoint, nextEntry->mUnk_00 << 12, nextEntry->mUnk_02 << 12);
+                            UpdateRunaway_inline6(&nextPoint, nextEntry->mX << 12, nextEntry->mY << 12);
                             s32 nextGap =
                                 ComputeApproxLength(nextPoint.mX - GetPosition()->mX, nextPoint.mY - GetPosition()->mY);
                             if (nearestGap > nextGap) {
@@ -1483,26 +1483,26 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     }
                 } else {
                     s32 wanderLinks[4];
-                    struct Unk020400f8B *wanderEntry = FindPlacementEntryTwin(wanderLayer, wanderIndex);
+                    struct MapActorPlacement *wanderEntry = FindPlacementEntryTwin(wanderLayer, wanderIndex);
                     s32 wanderCount = 0;
-                    if (wanderEntry->mUnk_10 != 0xffff) {
-                        wanderLinks[wanderCount] = wanderEntry->mUnk_10;
-                        FindPlacementEntryTwin(wanderLayer, wanderEntry->mUnk_10);
+                    if (wanderEntry->mFirstLinkId != 0xffff) {
+                        wanderLinks[wanderCount] = wanderEntry->mFirstLinkId;
+                        FindPlacementEntryTwin(wanderLayer, wanderEntry->mFirstLinkId);
                         wanderCount++;
                     }
-                    if (wanderEntry->mUnk_12 != 0xffff) {
-                        wanderLinks[wanderCount] = wanderEntry->mUnk_12;
-                        FindPlacementEntryTwin(wanderLayer, wanderEntry->mUnk_12);
+                    if (wanderEntry->mSecondLinkId != 0xffff) {
+                        wanderLinks[wanderCount] = wanderEntry->mSecondLinkId;
+                        FindPlacementEntryTwin(wanderLayer, wanderEntry->mSecondLinkId);
                         wanderCount++;
                     }
-                    if (wanderEntry->mUnk_14 != 0xffff) {
-                        wanderLinks[wanderCount] = wanderEntry->mUnk_14;
-                        FindPlacementEntryTwin(wanderLayer, wanderEntry->mUnk_14);
+                    if (wanderEntry->mThirdLinkId != 0xffff) {
+                        wanderLinks[wanderCount] = wanderEntry->mThirdLinkId;
+                        FindPlacementEntryTwin(wanderLayer, wanderEntry->mThirdLinkId);
                         wanderCount++;
                     }
-                    if (wanderEntry->mUnk_16 != 0xffff) {
-                        wanderLinks[wanderCount] = wanderEntry->mUnk_16;
-                        FindPlacementEntryTwin(wanderLayer, wanderEntry->mUnk_16);
+                    if (wanderEntry->mFourthLinkId != 0xffff) {
+                        wanderLinks[wanderCount] = wanderEntry->mFourthLinkId;
+                        FindPlacementEntryTwin(wanderLayer, wanderEntry->mFourthLinkId);
                         wanderCount++;
                     }
                     u16 randomLink = MATH_Rand16_i(&gRandContext, wanderCount);

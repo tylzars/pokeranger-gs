@@ -42,10 +42,10 @@
 #include "main/scene_ids.h"
 
 void CCommuFieldGameOverState::Enter(CFieldContext *context) {
-    mUnk_10 = 0;
-    mUnk_14 = 0;
+    mGameOverStep = 0;
+    mWaitFrames = 0;
     gCommuData.mIsTimerRunning = FALSE;
-    mUnk_14 = 0;
+    mWaitFrames = 0;
     gSoundManager.StopSeq(0);
     gSoundManager.LoadSeqGroupTwin(0x35);
     gSoundManager.StartSeq(0x34, 0);
@@ -60,7 +60,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
 
     context->GetPlayer(-1);
     dataManager = GetCommuDataManager();
-    switch (mUnk_10) {
+    switch (mGameOverStep) {
         case 0:
             isHost = dataManager->GetAid() == 0;
             for (i = 0; i < 4; i++) {
@@ -74,11 +74,11 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
             if (isHost != FALSE) {
                 dataManager->SendFieldSignal(1);
             }
-            mUnk_10 = 1;
+            mGameOverStep = 1;
             gCommuData.mQuestState = 3;
             break;
         case 1:
-            mUnk_14++;
+            mWaitFrames++;
             isHost = dataManager->GetAid() == 0;
             if (isHost != FALSE) {
                 for (i = 1; i < 4; i++) {
@@ -91,12 +91,12 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
                     break;
                 }
             }
-            if (mUnk_14 < 0xf0) {
+            if (mWaitFrames < 0xf0) {
                 break;
             }
             gCommuData.mSyncSteps[dataManager->GetAid()] = 1;
             SetRequest(5, 0);
-            mUnk_10 = 5;
+            mGameOverStep = 5;
             faders->StartFadeOut(1, 0x3c, 1);
             faders->StartFadeOut(0, 0x3c, 1);
             break;
@@ -109,7 +109,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
             }
             CCommuDataManager *manager = GetCommuDataManager();
             if (manager->IsDisconnected() != 0) {
-                mUnk_10 = 7;
+                mGameOverStep = 7;
                 break;
             }
             s32 j;
@@ -123,14 +123,14 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
                 if (context->mNextSceneId < 0) {
                     context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
                 }
-                mUnk_10 = 6;
+                mGameOverStep = 6;
             } else {
                 SetRequest(5, 0);
             }
             break;
         case 7:
             dataManager->Disconnect();
-            mUnk_10 = 8;
+            mGameOverStep = 8;
             break;
         case 8:
             if (dataManager->IsIdle() == 0) {
@@ -141,7 +141,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
             }
-            mUnk_10 = 6;
+            mGameOverStep = 6;
             break;
         case 2:
         case 3:

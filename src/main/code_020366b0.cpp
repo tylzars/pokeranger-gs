@@ -98,7 +98,7 @@ void CEnvEvRecollection::Advance() {
     mUnk_148 += 0x10;
 }
 
-void CEnvEvRecollection::func_v3(IDrawableListener *listener) {
+void CEnvEvRecollection::SubmitDraw(IDrawableListener *listener) {
     s32 i;
     s32 scaleY;
     s32 scaledHalfWidth;
@@ -144,8 +144,8 @@ void CEnvEvRecollection::func_v3(IDrawableListener *listener) {
 
 void CEnvEvRecollection::Stop() {}
 
-s32 CEnvEvRecollection::func_v2(s32 depth, struct Vec2 *position) {
-    CEnvEffectBase::func_v2(depth, position);
+s32 CEnvEvRecollection::SetupDraw(s32 depth, struct Vec2 *position) {
+    CEnvEffectBase::SetupDraw(depth, position);
 }
 
 CEnvEvRecollection::~CEnvEvRecollection() {}

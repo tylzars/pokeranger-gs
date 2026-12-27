@@ -14,7 +14,7 @@ CDemoColorFilter::CDraw::CDraw() {}
 
 CDemoColorFilter::CDemoColorFilter() : mFlags(0), mAlpha(0) {
     mDraws[0].mPolygonId = 0;
-    mDraws[1].mUnk_04 = -0x10000;
+    mDraws[1].mDrawSortKey = -0x10000;
     mDraws[1].mPolygonId = 0x1f;
     mDraws[0].mColor = 0;
     mDraws[1].mColor = 0;
@@ -25,7 +25,7 @@ void CDemoColorFilter::StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, 
     mFadeFrameCount = frameCount;
     mStartAlpha = startAlpha << 0xc;
     mGoalAlpha = goalAlpha << 0xc;
-    mDraws[0].mUnk_04 = sortKey;
+    mDraws[0].mDrawSortKey = sortKey;
     mFlags = (mFlags | DEMO_FILTER_ON) & ~DEMO_FILTER_FADE_DONE;
 }
 
@@ -65,14 +65,14 @@ void AddColorFilterToRenderer(CDemoColorFilter *filter) {
     gRenderer.AddDrawable(&filter->mDraws[1]);
 }
 
-s32 CDemoColorFilter::CDraw::func_v2(s32 depth, Vec2 *unused) {
+s32 CDemoColorFilter::CDraw::SetupDraw(s32 depth, Vec2 *unused) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CDemoColorFilter::CDraw::func_v3(IDrawableListener *listener) {
+void CDemoColorFilter::CDraw::SubmitDraw(IDrawableListener *listener) {
     s32 attribute;
 
     if (mAlpha >> 0xc == 0) {

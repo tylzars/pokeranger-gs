@@ -113,12 +113,12 @@ void CEnvEffectFilter::FadeIn(s32 frameCount) {
     StartFade(TRUE, frameCount);
 }
 
-s32 CEnvEffectFilter::func_v2(s32 depth, struct Vec2 *camera) {
-    CEnvEffectBase::func_v2(depth, camera);
+s32 CEnvEffectFilter::SetupDraw(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::SetupDraw(depth, camera);
 }
 
-void CEnvEffectFilter::func_v3(IDrawableListener *listener) {
-    CEnvEffectFilterBase::func_v3(listener);
+void CEnvEffectFilter::SubmitDraw(IDrawableListener *listener) {
+    CEnvEffectFilterBase::SubmitDraw(listener);
 }
 
 CEnvEffectFilter::~CEnvEffectFilter() {}
