@@ -20,8 +20,6 @@ class CSignMemoContext;
 class CSignMemoListState;
 struct Unkov030_020d0f5c;
 
-inline CFieldCaptureLine::~CFieldCaptureLine() {}
-
 class CSignMemoObject : public CFieldCaptureLine {
 public:
     CSignMemoObject();

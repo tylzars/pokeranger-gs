@@ -9355,7 +9355,7 @@ alias func_ov030_020d4eb4 _ZN15CSignMemoObjectC2Ev 0
 alias func_ov030_020d4f1c _ZN15CSignMemoObjectC1Ev 0
 alias func_ov030_020d4f84 _ZN15CSignMemoObjectD1Ev 0
 alias func_ov030_020d4f88 _ZN15CSignMemoObjectD0Ev 0
-alias func_ov030_020d4f9c _ZN17CFieldCaptureLineD2Ev 0
+alias func_ov030_020d4f9c _ZN15CSignMemoObjectD2Ev 0
 alias func_ov030_020d5038 _ZN15CSignMemoObject19func_ov030_020d5038EP7UnkU8x2i 0
 alias func_ov030_020d5088 _ZN15CSignMemoObject19func_ov030_020d5088Ev 0
 alias func_ov030_020d5114 _ZN15CSignMemoWindowC1Ev 0
@@ -9927,7 +9927,6 @@ alias data_020a86c0 _ZTV24CActorEffectPokemonSkill 8
 alias data_020a8840 _ZTV12CPlayerGauge 8
 alias data_ov032_020d14d4 _ZTV26CDownloadMissionStartScene 8
 
-alias _ZN15CSignMemoObjectD2Ev _ZN17CFieldCaptureLineD2Ev 0
 
 
 

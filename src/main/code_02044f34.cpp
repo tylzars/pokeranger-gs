@@ -13,8 +13,6 @@
 #include "main/code_02043bdc.h"
 #include "ov026/code_020dbe04.h"
 #include "main/code_02046510.h"
-#include "ov003/code_020d9970.h"
-#include "ov023/code_020d1a58.h"
 #include "code_0208cf44.h"
 #include "cache_flush_and_invalidate.h"
 #include "main/code_0204a018.h"
@@ -555,98 +553,53 @@ void CCommuScene::func_02045f5c() {
 }
 
 struct Unk0204601cSrc {
-    /* 00 */ u8 pad_00[0x1f];
+    /* 00 */ u8 mUnk_00[0x1f];
     /* 1f */ u8 mUnk_1f;
     /* 20 */ u8 mUnk_20;
 };
 
 void CCommuScene::func_0204601c() {
-    s32 v1 __attribute__((aligned(4)));
-    u32 v3;
-    s32 v4;
-    CCommuDataManager *v5;
-    s32 v6;
-    CCommuDataManager *v7;
-    struct Unk0204601cSrc *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    CCommuDataManager *v13;
-    s32 v14;
-    CCommuDataManager *v15;
-    s32 v16;
-    CCommuDataManager *v17;
-    struct Unk020422a4N *v18;
-    CCommuDataManager *v19;
-    struct Unk020422a4N *v20;
-    CCommuDataManager *v21;
-    Unkov026_020d20e0Z sp0;
-    Unkov026_020d20e0Z sp27[14];
-
-    v1 = (s32) mUnk_334.mUnk_04;
+    CMultiPlayQuestSelectMemberScene *v1 = (CMultiPlayQuestSelectMemberScene *) mUnk_334.mUnk_04;
     if (v1 == 0) {
         func_02046a30();
         return;
     }
-    u32 v2 = (s32) sp27;
-    v3 = (s32) (sp27 + 14);
-    do {
-        func_ov023_020d20cc(v2);
-        v2 += 0x27;
-    } while (v2 < v3);
-    func_ov023_020d21c8((s32) sp27);
-    v4 = 0;
-    v5 = data_020b99f8;
-    if (v5->func_v10() > 0) {
-        v6 = (s32) sp27;
-        do {
-            v7 = data_020b99f8;
-            v8 = (struct Unk0204601cSrc *) v7->func_v22(v4);
-            *((u8 *) v6) = v8->mUnk_1f;
-            *((u8 *) v6 + 1) = v8->mUnk_20;
-            CopyString((void *) (v6 + 2), v8);
-            v9 = (s32) func_0204467c(data_020b99f8, v4);
-            v10 = 0;
-            do {
-                v11 = *(s8 *) ((u8 *) v9 + v10);
-                v12 = v6 + v10;
-                v10++;
-                *((u8 *) v12 + 0x21) = v11;
-            } while (v10 < 6);
-            v13 = data_020b99f8;
-            v4++;
-            v6 += 0x27;
-        } while (v4 < v13->func_v10());
+    UnkStruct_020dc1ecB sp27[14];
+    func_ov026_020d21c8(sp27);
+    for (s32 v4 = 0; v4 < data_020b99f8->func_v10(); v4++) {
+        struct Unk0204601cSrc *v8 = (struct Unk0204601cSrc *) data_020b99f8->func_v22(v4);
+        sp27[v4].mUnk_00 = v8->mUnk_1f;
+        sp27[v4].mUnk_01 = v8->mUnk_20;
+        CopyString(sp27[v4].mUnk_02, v8->mUnk_00);
+        s8 *v9 = func_0204467c(data_020b99f8, v4);
+        for (s32 v10 = 0; v10 < 6; v10++) {
+            sp27[v4].mUnk_21[v10] = v9[v10];
+        }
     }
-    ((CCapturePichuSupportBigIcon *) v1)->CCapturePichuSupportBigIcon::func_v2((s32) sp27);
-    v14 = mUnk_334.func_0200e2a4();
-    switch (v14) {
+    v1->func_ov026_020dc3b0(sp27);
+    switch (mUnk_334.func_0200e2a4()) {
         case -3:
             if (data_020b874c.mUnk_1028 != 0) {
-                v15 = data_020b99f8;
-                v15->func_v11();
+                data_020b99f8->func_v11();
             }
             func_02046a30();
             break;
-        case -4:
-            v16 = (s32) mUnk_334.mUnk_04;
+        case -4: {
+            Unkov026_020d20e0Z sp0;
+            CMultiPlayQuestSelectMemberScene *v16 = (CMultiPlayQuestSelectMemberScene *) mUnk_334.mUnk_04;
             if (v16 == 0) {
                 func_02046a30();
                 return;
             }
-            func_ov026_020dc368(&sp0, (CMultiPlayQuestSelectMemberScene *) v16);
-            v17 = data_020b99f8;
-            v18 = v17->func_v33();
+            func_ov026_020dc368(&sp0, v16);
+            struct Unk020422a4N *v18 = data_020b99f8->func_v33();
             MIi_CpuClearFast(0, v18, 0x68);
             DC_FlushRange(v18, 0x68);
-            v19 = data_020b99f8;
-            v20 = v19->func_v34();
+            struct Unk020422a4N *v20 = data_020b99f8->func_v34();
             MIi_CpuClearFast(0, v20, 0x68);
             DC_FlushRange(v20, 0x68);
             func_0204b450();
-            v21 = data_020b99f8;
-            if (v21->func_v8(sp0.mUnk_21) != 0) {
+            if (data_020b99f8->func_v8(sp0.mUnk_21) != 0) {
                 mUnk_334.func_0200e218();
                 func_02046b28();
                 return;
@@ -654,6 +607,7 @@ void CCommuScene::func_0204601c() {
             data_020b874c.mUnk_1194 = 4;
             func_020462dc();
             break;
+        }
     }
 }
 

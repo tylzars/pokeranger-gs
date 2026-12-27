@@ -12,7 +12,6 @@ public:
     CFieldCaptureLine() : mUnk_c08(0), mUnk_c10(0x400000), mUnk_c14(0x3ff) {
         mUnk_04 = 0x7fffffff;
     }
-    virtual ~CFieldCaptureLine();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_0203eac0();

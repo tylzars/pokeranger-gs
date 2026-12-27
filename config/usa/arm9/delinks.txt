@@ -764,6 +764,7 @@ src/main/code_0203e6e4.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0203eac0.cpp:
+    complete
     .text       start:0x0203eac0 end:0x0203f1e8
     .init       start:0x02095eb0 end:0x02095f28
     .ctor       start:0x020a1bcc end:0x020a1bd0

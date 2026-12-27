@@ -98,7 +98,7 @@ _ZN15CSignMemoObjectC2Ev kind:function(arm,size=0x68) addr:0x020d4eb4
 _ZN15CSignMemoObjectC1Ev kind:function(arm,size=0x68) addr:0x020d4f1c
 _ZN15CSignMemoObjectD1Ev kind:function(arm,size=0x4) addr:0x020d4f84
 _ZN15CSignMemoObjectD0Ev kind:function(arm,size=0x14) addr:0x020d4f88
-_ZN17CFieldCaptureLineD2Ev kind:function(arm,size=0x4) addr:0x020d4f9c
+_ZN15CSignMemoObjectD2Ev kind:function(arm,size=0x4) addr:0x020d4f9c
 _ZN15CSignMemoObject19func_ov030_020d4fa0Ev kind:function(arm,size=0x28) addr:0x020d4fa0
 _ZN15CSignMemoObject7func_v2EiP11Unk020031ac kind:function(arm,size=0x70) addr:0x020d4fc8
 _ZN15CSignMemoObject19func_ov030_020d5038EP7UnkU8x2i kind:function(arm,size=0x50) addr:0x020d5038
@@ -137,11 +137,11 @@ __sinit_code_020d48c4.cpp kind:function(arm,size=0x2c) addr:0x020d5948 local
 .p__sinit_code_020d4054.cpp kind:data(word) addr:0x020d5984
 .p__sinit_code_020d48c4.cpp kind:data(word) addr:0x020d5988
 _ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0 weak
-__FUNCTION__$5515 kind:data(byte[13]) addr:0x020d59ac local
-__FUNCTION__$5523 kind:data(any) addr:0x020d59bc local
+__FUNCTION__$5507 kind:data(byte[13]) addr:0x020d59ac local
+__FUNCTION__$5515 kind:data(any) addr:0x020d59bc local
 _ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc weak
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
-@5629 kind:data(byte[18]) addr:0x020d5a2c local
+@5621 kind:data(byte[18]) addr:0x020d5a2c local
 _ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40 weak
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
 _ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54 weak

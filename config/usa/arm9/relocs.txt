@@ -5943,11 +5943,11 @@ from:0x02046010 kind:load to:0x020b874c module:main
 from:0x02046014 kind:load to:0x020b99f4 module:main
 from:0x02046018 kind:load to:0x020b874c add:0x1000 module:main
 from:0x02046034 kind:arm_call to:0x02046a30 module:main
-from:0x02046050 kind:arm_call to:0x020d20cc module:overlays(23,26)
-from:0x02046064 kind:arm_call to:0x020d21c8 module:overlays(23,26)
+from:0x02046050 kind:arm_call to:0x020d20cc module:overlay(26)
+from:0x02046064 kind:arm_call to:0x020d21c8 module:overlay(26)
 from:0x020460c0 kind:arm_call to:0x0208cf44 module:main
 from:0x020460cc kind:arm_call to:0x0204467c module:main
-from:0x02046114 kind:arm_call to:0x020dc3b0 module:overlays(3,26)
+from:0x02046114 kind:arm_call to:0x020dc3b0 module:overlay(26)
 from:0x0204611c kind:arm_call to:0x0200e2a4 module:main
 from:0x02046164 kind:arm_call to:0x02046a30 module:main
 from:0x02046180 kind:arm_call to:0x02046a30 module:main

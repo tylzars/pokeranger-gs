@@ -449,7 +449,6 @@ struct UnkStruct_020dc1ecB : public Unkov026_020d20e0Z {
 class CMultiPlayQuestSelectMemberScene : public CMultiPlayQuestSelectScene {
 public:
     CMultiPlayQuestSelectMemberScene();
-    void func_ov026_020dc3b0(s32 a1);
     virtual ~CMultiPlayQuestSelectMemberScene();
     virtual s32 func_v13();
     virtual void func_v21();

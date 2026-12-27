@@ -277,5 +277,3 @@ void CFieldCaptureLine::func_0203f0f0(s32 a1, s32 a2) {
         func_0205c3a4_inline7()->mUnk_1f0c[a1][v3 * 2 + 1] = mUnk_0c[v3].mUnk_04 >> 0xc;
     }
 }
-
-CFieldCaptureLine::~CFieldCaptureLine() {}

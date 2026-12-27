@@ -35,7 +35,7 @@ extern s32 data_020b99f0;
 s32 func_020445a8(void *a0, s32 a1);
 s32 func_020445c4(void *a0, s32 a1);
 s32 func_020445e0(void *a0, s32 a1);
-u8 *func_0204467c(void *a0, s32 a1);
+s8 *func_0204467c(void *a0, s32 a1);
 u8 *func_0204463c(s32 a0, s8 *a1);
 s32 func_02044758(void *a0, s32 a1);
 void func_02044ec8(s32 a0, s32 a1);

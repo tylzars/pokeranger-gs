@@ -1093,8 +1093,8 @@ UserGameInfo *CCommuDataManager::func_v22(s32 a1) {
     return &data_020b7ccc[a1].mGameInfo.mUserGameInfo;
 }
 
-u8 *func_0204467c(void *a0, s32 a1) {
-    return data_020b7ccc[a1].mBssid;
+s8 *func_0204467c(void *a0, s32 a1) {
+    return (s8 *) data_020b7ccc[a1].mBssid;
 }
 
 s32 CCommuDataManager::func_02044694() {
