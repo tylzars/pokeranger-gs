@@ -187,7 +187,7 @@ void CCommuWireless::UpdateScan() {
     step = mStep;
     switch (step) {
         case 0:
-            WhStartScanForParent(UpdateHostList, (struct UnkU16x3 *) gScanBssid, 0);
+            WhStartScanForParent(UpdateHostList, gScanBssid, 0);
             mStep = 1;
             break;
         case 1:

@@ -93,7 +93,7 @@
 
 CapturePichuSupportSettings gPichuSupportSettings;
 
-const UnkU16x4 gPichuSupportRollSettings = {1, 20, 180, 50};
+const struct CapturePichuSupportRollSetting gPichuSupportRollSettings = {1, 20, 180, 50};
 
 const struct CapturePichuSupportSkillSetting gPichuSupportSkillSettings[4] = {
     {0, 0, 120, 3276, 3276, 60},

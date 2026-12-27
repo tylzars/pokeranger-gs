@@ -69,4 +69,14 @@ public:
     /* 78 */ Vec2 mLandingPosition;
 };
 
-extern struct UnkS32x7 gPlayerControlParams[];
+struct PlayerControlParams {
+    /* 00 */ s32 mCameraOffsetScale;
+    /* 04 */ s32 mDashCameraSpeed;
+    /* 08 */ s32 mDashSpeedThreshold;
+    /* 0c */ s32 mCameraDeadZoneX;
+    /* 10 */ s32 mMovingCameraSpeed;
+    /* 14 */ s32 mStillCameraSpeed;
+    /* 18 */ s32 mDashStartCameraScale;
+};
+
+extern struct PlayerControlParams gPlayerControlParams[];

@@ -16,5 +16,5 @@ BOOL WhEndParentMpTwin(void);
 void WhEndParentMpCallbackTwin(WirelessMessage *message);
 BOOL WhEndParentTwin(void);
 void WhEndParentCallbackTwin(WirelessMessage *message);
-BOOL WhStartScanForParent(void (*callback)(WMBssDesc *), struct UnkU16x3 *bssid, s32 channel);
+BOOL WhStartScanForParent(void (*callback)(WMBssDesc *), const u8 *bssid, s32 channel);
 BOOL WhStartScan(void);

@@ -515,7 +515,6 @@ void RangerNetButtonGroup::LeaveDownloadMenuForMissions() {
 }
 
 void RangerNetButtonGroup::ShowMissionPage(s32 *missions, BOOL showsHeading, s32 action) {
-    struct UnkS32x3 *missionList = (struct UnkS32x3 *) missions;
     RangerNetButton *firstButton;
     RangerNetButton *secondButton;
     RangerNetButton *thirdButton;
@@ -537,7 +536,7 @@ void RangerNetButtonGroup::ShowMissionPage(s32 *missions, BOOL showsHeading, s32
     firstButton->QueueWait();
     secondButton->QueuePlace(0xd);
     secondButton->QueueNormalAnim();
-    firstMission = missionList->mUnk_00;
+    firstMission = missions[0];
     secondButton->QueueSetContent(firstMission + 0xe, firstMission + RANGER_NET_ACTION_PICK_MISSION,
                                   RANGER_NET_MARKER_NONE);
     secondButton->QueueMove(9, 0xa);
@@ -545,7 +544,7 @@ void RangerNetButtonGroup::ShowMissionPage(s32 *missions, BOOL showsHeading, s32
     secondButton->QueueSelectedAnim();
     thirdButton->QueuePlace(0xd);
     thirdButton->QueueNormalAnim();
-    secondMission = missionList->mUnk_04;
+    secondMission = missions[1];
     if (secondMission >= 0) {
         thirdButton->QueueSetContent(secondMission + 0xe, secondMission + RANGER_NET_ACTION_PICK_MISSION,
                                      RANGER_NET_MARKER_NONE);
@@ -557,7 +556,7 @@ void RangerNetButtonGroup::ShowMissionPage(s32 *missions, BOOL showsHeading, s32
     thirdButton->QueueWait();
     fourthButton->QueuePlace(0xd);
     fourthButton->QueueNormalAnim();
-    thirdMission = missionList->mUnk_08;
+    thirdMission = missions[2];
     if (thirdMission >= 0) {
         fourthButton->QueueSetContent(thirdMission + 0xe, thirdMission + RANGER_NET_ACTION_PICK_MISSION,
                                       RANGER_NET_MARKER_NONE);

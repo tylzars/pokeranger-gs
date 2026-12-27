@@ -429,19 +429,19 @@ void CMenu::StartLoad(s32 fileId) {
 
     if (loader->mIsAsync == 0) {
         loader->Load(this, fileId, NULL, 0);
-        struct UnkU32x2 *header = (struct UnkU32x2 *) mFile.mData;
-        if (header->mUnk_00 != MENU_TAG_TADM) {
-            struct UnkU32x2 *chunk;
+        struct MenuFileHeader *header = (struct MenuFileHeader *) mFile.mData;
+        if (header->mTag != MENU_TAG_TADM) {
+            struct MenuChunk *chunk;
             u32 i;
 
-            chunk = header + 1;
-            mChunkCount = header->mUnk_04;
+            chunk = (struct MenuChunk *) (header + 1);
+            mChunkCount = header->mChunkCount;
             for (i = 0; i < mChunkCount; i++) {
-                u32 tag = chunk->mUnk_00;
-                u32 size = chunk->mUnk_04;
+                u32 tag = chunk->mTag;
+                u32 size = chunk->mSize;
 
-                LoadChunk(tag, chunk + 1);
-                chunk = (struct UnkU32x2 *) ((u8 *) chunk + size);
+                LoadChunk(tag, chunk->mData);
+                chunk = (struct MenuChunk *) ((u8 *) chunk + size);
             }
         }
     } else {
@@ -553,9 +553,16 @@ void CMenu::LoadChunk(u32 tag, void *data) {
     }
 }
 
+struct ObjFilesEntry {
+    /* 00 */ u16 mCellNumber;
+    /* 02 */ u16 mCharNumber;
+    /* 04 */ u16 mPaletteNumber;
+    /* 06 */ u16 mPaletteCount;
+};
+
 struct ObjFilesChunk {
     /* 00 */ s32 mCount;
-    /* 04 */ struct UnkU16x4 mEntries;
+    /* 04 */ struct ObjFilesEntry mEntries[1];
 };
 
 #pragma opt_strength_reduction off
@@ -565,10 +572,10 @@ void CMenu::LoadObjFilesChunk(struct ObjFilesChunk *chunk) {
     u32 count = *p++;
     for (u32 i = 0; i < count; i++) {
         u16 charNumber, paletteNumber, paletteCount, cellNumber;
-        cellNumber = ((struct UnkU16x4 *) p)->mUnk_00;
-        charNumber = ((struct UnkU16x4 *) p)->mUnk_02;
-        paletteNumber = ((struct UnkU16x4 *) p)->mUnk_04;
-        paletteCount = ((struct UnkU16x4 *) p)->mUnk_06;
+        cellNumber = ((struct ObjFilesEntry *) p)->mCellNumber;
+        charNumber = ((struct ObjFilesEntry *) p)->mCharNumber;
+        paletteNumber = ((struct ObjFilesEntry *) p)->mPaletteNumber;
+        paletteCount = ((struct ObjFilesEntry *) p)->mPaletteCount;
         p += 2;
         s32 cellId = GetLocalizedObjFileId((cellNumber << 2) + 0x9e1);
         s32 animId = GetLocalizedObjFileId((cellNumber << 2) + 0x9e2);

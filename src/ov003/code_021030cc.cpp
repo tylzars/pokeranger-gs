@@ -228,10 +228,10 @@ s32 EnableSkyEnemySyscall(s32 *args) {
     return 0;
 }
 
-s32 GetSkyEnemyDistanceSyscall(UnkS32x7 *args, s32 argCount) {
+s32 GetSkyEnemyDistanceSyscall(SkyEnemyArcSyscallArgs *args, s32 argCount) {
     CSkyActor *enemy;
 
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (!enemy) {
         return 0;
     }

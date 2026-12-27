@@ -220,3 +220,10 @@ struct PointSyscallArgs {
     /* 0 */ s32 mX;
     /* 4 */ s32 mY;
 };
+
+// The distance and angle commands of the sky enemies: the first two read only the enemy
+struct SkyEnemyArcSyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mAngleLimit;
+    /* 08 */ s32 mDistanceLimit;
+};

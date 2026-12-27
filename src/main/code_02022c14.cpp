@@ -3163,7 +3163,9 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                     sp0.mEffectId = placement->mEffectId;
                     sp0.mScrollDelay = placement->mScrollDelay;
                     sp0.mModelRow = (struct PrimTriRowView *) modelRow;
-                    *(UnkU16x3 *) &sp0.mEndFrame = *(UnkU16x3 *) &placement->mEndFrame;
+                    sp0.mEndFrame = placement->mEndFrame;
+                    sp0.mFadeOutFrame = placement->mFadeOutFrame;
+                    sp0.mUnk_34 = placement->mUnused14;
                     mEffects[slot] = CreatePrimTri(&sp0);
                     mEffectIds[slot] = sp0.mEffectId;
                 }

@@ -39,29 +39,14 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-struct StormAnimRow {
-    u8 mUnk_00;
-    u8 mRepeatLimit;
-    u8 mUnk_02;
-    u8 mUnk_03;
-};
-
-struct StormAnimValues {
-    s32 mUnk_00;
-    s32 mUnk_04;
-    s32 mUnk_08;
-    s32 mUnk_0c;
-    s32 mUnk_10;
-};
-
-extern const struct StormAnimRow gStormAnimRows[1];
-extern const struct StormAnimValues gStormAnimValues[1];
-const struct StormAnimRow gStormAnimRows[1] = {{2, 0x18, 0, 0}};
-extern const s32 data_0209bd84[4];
-const s32 data_0209bd84[4] = {0x1000, 0x1000, 0x1000, 0x399};
-extern const s32 data_0209bd94[4];
-const s32 data_0209bd94[4] = {-0x33, 0x100, 0, 0};
-const struct StormAnimValues gStormAnimValues[1] = {{0xe00, 0xe00, 0xe00, 0x33, 5}};
+extern const struct StormSmokeScalePreset gStormAnimRows[1];
+extern const struct StormSmokeScaleStart gStormAnimValues[1];
+const struct StormSmokeScalePreset gStormAnimRows[1] = {{2, 0x18, 0, 0}};
+extern const struct ScaleLimits gStormScaleLimits[1];
+const struct ScaleLimits gStormScaleLimits[1] = {{0x1000, 0x1000, 0x1000, 0x399}};
+extern const struct ScaleStepDeltas gStormScaleDeltas[1];
+const struct ScaleStepDeltas gStormScaleDeltas[1] = {{-0x33, 0x100, 0, 0}};
+const struct StormSmokeScaleStart gStormAnimValues[1] = {{0xe00, 0xe00, 0xe00, 0x33, 5}};
 
 // non-matching: sched
 CEnvEffectStorm::CEnvEffectStorm() {
@@ -293,25 +278,22 @@ void CEnvEffectStorm::BuildSpiralPoints() {
 }
 #pragma opt_strength_reduction reset
 
-extern const s32 data_0209bd84[];
-extern const s32 data_0209bd94[];
-
 void CEnvEffectStorm::InitAnimParams(s32 rowIndex, struct ScaleAnimState *anim, s32 setsValues) {
-    u8 v1 = gStormAnimRows[rowIndex].mUnk_00;
-    u8 repeatLimit = gStormAnimRows[rowIndex].mRepeatLimit;
+    u8 v1 = gStormAnimRows[rowIndex].mStepKind;
+    u8 repeatLimit = gStormAnimRows[rowIndex].mCountLimit;
     anim->mIsPingPong = rowIndex;
     anim->mStepKind = v1;
     anim->mCountLimit = repeatLimit;
     anim->mCount = 0;
     if (setsValues == TRUE) {
-        anim->mScaleX = gStormAnimValues[rowIndex].mUnk_00;
-        anim->mScaleY = gStormAnimValues[rowIndex].mUnk_04;
-        anim->mScaleZ = gStormAnimValues[rowIndex].mUnk_08;
+        anim->mScaleX = gStormAnimValues[rowIndex].mScaleX;
+        anim->mScaleY = gStormAnimValues[rowIndex].mScaleY;
+        anim->mScaleZ = gStormAnimValues[rowIndex].mScaleZ;
     }
-    anim->mAcceleration = gStormAnimValues[rowIndex].mUnk_0c;
-    anim->mSpeed = gStormAnimValues[rowIndex].mUnk_10;
-    anim->mDeltas = (struct UnkS32x4 *) data_0209bd94 + gStormAnimRows[rowIndex].mUnk_02;
-    anim->mLimits = (struct ScaleLimits *) data_0209bd84 + gStormAnimRows[rowIndex].mUnk_03;
+    anim->mAcceleration = gStormAnimValues[rowIndex].mAcceleration;
+    anim->mSpeed = gStormAnimValues[rowIndex].mSpeed;
+    anim->mDeltas = &gStormScaleDeltas[gStormAnimRows[rowIndex].mDeltaIndex];
+    anim->mLimits = (struct ScaleLimits *) &gStormScaleLimits[gStormAnimRows[rowIndex].mLimitIndex];
 }
 
 void CEnvEffectStorm::NopStormParticle(s32 unused, u8 *unused2) {}

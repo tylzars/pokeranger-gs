@@ -18,11 +18,18 @@ struct CapturePichuSupportSkillSetting {
     /* 0c */ s32 mLeaveFrameCount;
 };
 
+struct CapturePichuSupportRollSetting {
+    /* 00 */ u16 mRollWeight;
+    /* 02 */ u16 mBaseRollRange;
+    /* 04 */ u16 mRollFrameCount;
+    /* 06 */ u16 mSeqVolume;
+};
+
 struct CapturePichuSupportSettings {
     CapturePichuSupportSettings();
     ~CapturePichuSupportSettings() {}
     /* 0 */ const struct CapturePichuSupportSkillSetting *mSkillSettings;
-    /* 4 */ const struct UnkU16x4 *mRollSettings;
+    /* 4 */ const struct CapturePichuSupportRollSetting *mRollSettings;
 };
 
 class CCaptureLineParticle : public CActor {
@@ -51,5 +58,5 @@ struct CaptureStylerPoint {
     /* 1e4 */ CCaptureStylerChargePoint mChargePoint;
 };
 
-extern const struct UnkU16x4 gPichuSupportRollSettings;
+extern const struct CapturePichuSupportRollSetting gPichuSupportRollSettings;
 extern const struct CapturePichuSupportSkillSetting gPichuSupportSkillSettings[4];

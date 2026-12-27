@@ -37,7 +37,7 @@
 
 const struct StormSmokeScalePreset gStormSmokeScalePresets[2] = {{0, 0x50, 0, 0}, {0, 0x28, 1, 1}};
 const struct AlphaRampPreset gStormSmokeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0xaaa}, {2, {0, 0}, 0xaaa, -0x200, 0}};
-const struct UnkS32x4 gStormSmokeScaleDeltas[2] = {{-0xc, -0xc, -0xc, -5}, {-0x1b, -0x1b, -0x1b, -5}};
+const struct ScaleStepDeltas gStormSmokeScaleDeltas[2] = {{-0xc, -0xc, -0xc, -5}, {-0x1b, -0x1b, -0x1b, -5}};
 const struct ScaleLimits gStormSmokeScaleLimits[2] = {{0x200, 0x200, 0x200, 0x399}, {0x866, 0x866, 0x866, 0x399}};
 const struct StormSmokeScaleStart gStormSmokeScaleStarts[2] = {{0xa00, 0xa00, 0xa00, 0x1b, 0},
                                                                {0x1000, 0x1000, 0x1000, 0x1b, 0}};
@@ -360,7 +360,7 @@ void CEnvEffectStormSmoke::InitPuffScaleAnim(s32 presetIndex, struct ScaleAnimSt
     }
     anim->mAcceleration = gStormSmokeScaleStarts[presetIndex].mAcceleration;
     anim->mSpeed = gStormSmokeScaleStarts[presetIndex].mSpeed;
-    anim->mDeltas = (struct UnkS32x4 *) &gStormSmokeScaleDeltas[gStormSmokeScalePresets[presetIndex].mDeltaIndex];
+    anim->mDeltas = &gStormSmokeScaleDeltas[gStormSmokeScalePresets[presetIndex].mDeltaIndex];
     anim->mLimits = (struct ScaleLimits *) &gStormSmokeScaleLimits[gStormSmokeScalePresets[presetIndex].mLimitIndex];
 }
 
@@ -392,9 +392,9 @@ s32 CEnvEffectBase::AdvanceScaleAnim(struct ScaleAnimState *anim) {
         stepKind = anim->mStepKind;
         switch (stepKind) {
             case SCALE_STEP_DELTAS:
-                anim->mScaleX = anim->mScaleX + anim->mDeltas->mUnk_00;
-                anim->mScaleY = anim->mScaleY + anim->mDeltas->mUnk_04;
-                anim->mScaleZ = anim->mScaleZ + anim->mDeltas->mUnk_08;
+                anim->mScaleX = anim->mScaleX + anim->mDeltas->mScaleX;
+                anim->mScaleY = anim->mScaleY + anim->mDeltas->mScaleY;
+                anim->mScaleZ = anim->mScaleZ + anim->mDeltas->mScaleZ;
                 minScaleX = anim->mLimits->mLimitX;
                 if (anim->mScaleX < minScaleX) {
                     anim->mScaleX = minScaleX;
@@ -403,7 +403,7 @@ s32 CEnvEffectBase::AdvanceScaleAnim(struct ScaleAnimState *anim) {
                 if (anim->mScaleY < minScaleY) {
                     anim->mScaleY = minScaleY;
                 }
-                anim->mAcceleration = anim->mAcceleration + anim->mDeltas->mUnk_0c;
+                anim->mAcceleration = anim->mAcceleration + anim->mDeltas->mAcceleration;
                 break;
             case SCALE_STEP_UNIFORM:
                 nextScaleX = anim->mScaleX + anim->mSpeed;

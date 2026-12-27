@@ -87,10 +87,10 @@ s32 MoveSkyEnemyAtAngleSyscall(EnemyAngleSyscallArgs *args) {
     return 0;
 }
 
-s32 GetSkyEnemyAngleFromCameraSyscall(UnkS32x7 *args, s32 unused) {
+s32 GetSkyEnemyAngleFromCameraSyscall(SkyEnemyArcSyscallArgs *args, s32 unused) {
     CSkyEnemyObject *enemy;
 
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (!enemy) {
         return 0;
     }
@@ -101,11 +101,11 @@ s32 GetSkyEnemyAngleFromCameraSyscall(UnkS32x7 *args, s32 unused) {
            0x10;
 }
 
-s32 GetSkyEnemyAngleFromTargetSyscall(UnkS32x7 *args, s32 unused) {
+s32 GetSkyEnemyAngleFromTargetSyscall(SkyEnemyArcSyscallArgs *args, s32 unused) {
     CSkyEnemyObject *enemy;
     Vec3 *target;
 
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (!enemy) {
         return 0;
     }
@@ -134,14 +134,14 @@ s32 DropSkyEnemyAwaySyscall(s32 *args) {
     return 0;
 }
 
-BOOL IsSkyEnemyOutsideTargetArcSyscall(UnkS32x7 *args, s32 unused) {
+BOOL IsSkyEnemyOutsideTargetArcSyscall(SkyEnemyArcSyscallArgs *args, s32 unused) {
     s32 angleLimit;
     s32 distanceLimit;
     s32 angle;
 
-    angleLimit = args->mUnk_04;
-    distanceLimit = args->mUnk_08;
-    if (FindSkyEnemyObject(args->mUnk_00) && GetSkyEnemyDistanceSyscall(args, unused) < distanceLimit) {
+    angleLimit = args->mAngleLimit;
+    distanceLimit = args->mDistanceLimit;
+    if (FindSkyEnemyObject(args->mEnemyId) && GetSkyEnemyDistanceSyscall(args, unused) < distanceLimit) {
         angle = GetSkyEnemyAngleFromTargetSyscall(args, unused);
         if (angle < 0) {
             angle = -angle;
@@ -153,14 +153,14 @@ BOOL IsSkyEnemyOutsideTargetArcSyscall(UnkS32x7 *args, s32 unused) {
     return TRUE;
 }
 
-BOOL IsSkyEnemyOutsideCameraArcSyscall(UnkS32x7 *args, s32 unused) {
+BOOL IsSkyEnemyOutsideCameraArcSyscall(SkyEnemyArcSyscallArgs *args, s32 unused) {
     s32 angleLimit;
     s32 distanceLimit;
     s32 angle;
 
-    angleLimit = args->mUnk_04;
-    distanceLimit = args->mUnk_08;
-    if (FindSkyEnemyObject(args->mUnk_00) && GetSkyEnemyDistanceSyscall(args, unused) < distanceLimit) {
+    angleLimit = args->mAngleLimit;
+    distanceLimit = args->mDistanceLimit;
+    if (FindSkyEnemyObject(args->mEnemyId) && GetSkyEnemyDistanceSyscall(args, unused) < distanceLimit) {
         angle = GetSkyEnemyAngleFromCameraSyscall(args, unused);
         if (angle < 0) {
             angle = -angle;

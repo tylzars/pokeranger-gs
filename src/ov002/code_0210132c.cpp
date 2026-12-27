@@ -92,7 +92,7 @@ s32 CFieldPlayerControl::OnTouchPressed(CFieldContext *context, s32 touchX, s32 
     struct RideJumpPoint *ride2Point;
 
     gFieldTouchManage.SetExclusiveTouchable(&mTouchable);
-    if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mUnk_08) {
+    if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mDashSpeedThreshold) {
         if (context->GetPlayer(-1)->mMoveState != 0) {
             offsetX = touchX - mPlayer->GetPosition()->mX;
             angleOrRide = FX_Atan2Idx(touchY - mPlayer->GetPosition()->mY, offsetX);
@@ -249,7 +249,7 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
         if (pressedKeys & 0x800) {
             CFieldPlayer *player = mPlayer;
             if (player->mIsRiding != FALSE) {
-                if (player->mSpeed >= gPlayerControlParams->mUnk_08 && player->mMoveState != 0) {
+                if (player->mSpeed >= gPlayerControlParams->mDashSpeedThreshold && player->mMoveState != 0) {
                     mIsDashRequested = TRUE;
                     return 0x800;
                 }
@@ -780,8 +780,8 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
     Vec2 delta;
     SoundManager *soundManager = &gSoundManager;
 
-    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mUnk_08 && mPlayer->mMoveState != 0 &&
-        (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
+    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
+        mPlayer->mMoveState != 0 && (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
         mPlayer->mRideActionState = 1;
         if (gSaveData.GetBlock()->mUnk_00_7 == 0) {
             context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -800,8 +800,9 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 delta.mY = 0;
             }
             UpdateCameraOffset(context, &delta,
-                               isMoving != 0 ? gPlayerControlParams->mUnk_10 : gPlayerControlParams->mUnk_14);
-            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mUnk_08) {
+                               isMoving != 0 ? gPlayerControlParams->mMovingCameraSpeed
+                                             : gPlayerControlParams->mStillCameraSpeed);
+            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mDashSpeedThreshold) {
                 mPlayer->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
                 mPlayer->mDrawImp.ClearAfterimages();
@@ -821,7 +822,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 }
                 delta.mX = mLastMove.mX;
                 delta.mY = mLastMove.mY;
-                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mUnk_18);
+                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mDashStartCameraScale);
                 UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
@@ -898,7 +899,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 delta.mX = mPlayer->mMover.mGoal.mX - delta.mX;
                 delta.mX = MUL_FIXED12_ROUNDED(delta.mX, -0x800);
                 delta.mY = 0;
-                UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_04);
+                UpdateCameraOffset(context, &delta, gPlayerControlParams->mDashCameraSpeed);
                 return;
             }
         }
@@ -914,7 +915,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             delta = *mPlayer->GetPosition();
             MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
             UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
-            UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_10);
+            UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
         case 5:
         case 6:
@@ -932,8 +933,8 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
     s32 step = context->mFramesPerUpdate;
     Vec2 delta;
 
-    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mUnk_08 && mPlayer->mMoveState != 0 &&
-        mPlayer->mRideActionState == 0) {
+    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
+        mPlayer->mMoveState != 0 && mPlayer->mRideActionState == 0) {
         mPlayer->mRideActionState = 1;
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
@@ -950,8 +951,9 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
                 delta.mY = 0;
             }
             UpdateCameraOffset(context, &delta,
-                               isMoving != 0 ? gPlayerControlParams->mUnk_10 : gPlayerControlParams->mUnk_14);
-            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mUnk_08) {
+                               isMoving != 0 ? gPlayerControlParams->mMovingCameraSpeed
+                                             : gPlayerControlParams->mStillCameraSpeed);
+            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mDashSpeedThreshold) {
                 mPlayer->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
                 mPlayer->mDrawImp.ClearAfterimages();
@@ -969,7 +971,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
             if (!UpdateRide0_inline(mPlayer)) {
                 delta.mX = mLastMove.mX;
                 delta.mY = mLastMove.mY;
-                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mUnk_18);
+                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mDashStartCameraScale);
                 UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
@@ -989,7 +991,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
                 cameraDelta.mX = mLastMove.mX;
                 cameraDelta.mX = MUL_FIXED12_ROUNDED(cameraDelta.mX, -0x800);
                 cameraDelta.mY = 0;
-                UpdateCameraOffset(context, &cameraDelta, gPlayerControlParams->mUnk_04);
+                UpdateCameraOffset(context, &cameraDelta, gPlayerControlParams->mDashCameraSpeed);
                 return;
             }
         case 4:
@@ -1002,7 +1004,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
             delta = *mPlayer->GetPosition();
             MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
             UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
-            UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_10);
+            UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
         case 5:
         case 6:
@@ -1026,8 +1028,8 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
     Vec2 delta;
     SaveData *saveData = &gSaveData;
 
-    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mUnk_08 && mPlayer->mMoveState != 0 &&
-        (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
+    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
+        mPlayer->mMoveState != 0 && (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
         mPlayer->mRideActionState = 1;
         if (saveData->GetBlock()->mUnk_00_7 == 0) {
             context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -1046,8 +1048,9 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 delta.mY = 0;
             }
             UpdateCameraOffset(context, &delta,
-                               isMoving != 0 ? gPlayerControlParams->mUnk_10 : gPlayerControlParams->mUnk_14);
-            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mUnk_08) {
+                               isMoving != 0 ? gPlayerControlParams->mMovingCameraSpeed
+                                             : gPlayerControlParams->mStillCameraSpeed);
+            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mDashSpeedThreshold) {
                 mPlayer->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
                 mPlayer->mDrawImp.ClearAfterimages();
@@ -1067,7 +1070,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 }
                 delta.mX = mLastMove.mX;
                 delta.mY = mLastMove.mY;
-                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mUnk_18);
+                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mDashStartCameraScale);
                 UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
@@ -1134,7 +1137,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 delta.mX = mPlayer->mMover.mGoal.mX - delta.mX;
                 delta.mX = MUL_FIXED12_ROUNDED(delta.mX, -0x800);
                 delta.mY = 0;
-                UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_04);
+                UpdateCameraOffset(context, &delta, gPlayerControlParams->mDashCameraSpeed);
                 return;
             }
         }
@@ -1150,7 +1153,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             delta = *mPlayer->GetPosition();
             MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
             UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
-            UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_10);
+            UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
         case 5:
         case 6:
@@ -1282,17 +1285,17 @@ void CFieldPlayerControl::UpdateCameraOffset(CFieldContext *context, struct Vec2
         delta.mY = UpdateCameraOffset_inline(delta.mY, frames << 12);
     }
     distance = AbsValue(delta.mX);
-    if (distance > UpdateCameraOffset_inline(*(const s32 *) &gPlayerControlParams->mUnk_0c, frames << 12)) {
+    if (distance > UpdateCameraOffset_inline(*(const s32 *) &gPlayerControlParams->mCameraDeadZoneX, frames << 12)) {
         Vec2 goalOffset;
 
         if (move->mX > 0) {
-            goalOffset.mX = FX_Mul(
-                delta.mX - UpdateCameraOffset_inline(gPlayerControlParams->mUnk_0c, context->mFramesPerUpdate << 12),
-                gPlayerControlParams->mUnk_00);
+            goalOffset.mX = FX_Mul(delta.mX - UpdateCameraOffset_inline(gPlayerControlParams->mCameraDeadZoneX,
+                                                                        context->mFramesPerUpdate << 12),
+                                   gPlayerControlParams->mCameraOffsetScale);
         } else {
-            goalOffset.mX = FX_Mul(
-                delta.mX + UpdateCameraOffset_inline(gPlayerControlParams->mUnk_0c, context->mFramesPerUpdate << 12),
-                gPlayerControlParams->mUnk_00);
+            goalOffset.mX = FX_Mul(delta.mX + UpdateCameraOffset_inline(gPlayerControlParams->mCameraDeadZoneX,
+                                                                        context->mFramesPerUpdate << 12),
+                                   gPlayerControlParams->mCameraOffsetScale);
         }
         goalOffset.mY = 0;
         context->mCamera.SetGoalOffset(goalOffset, MUL_FIXED12_ROUNDED(cameraSpeed, context->mFramesPerUpdate << 12));

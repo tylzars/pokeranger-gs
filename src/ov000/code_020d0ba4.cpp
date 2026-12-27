@@ -35,7 +35,7 @@ s32 GetInstructionKind(u32 instruction) {
     return 0;
 }
 
-void DecryptFunctions(struct UnkU32x2 *entry) {
+void DecryptFunctions(struct EncryptedFunctionEntry *entry) {
     u32 *header;
     s32 size;
     u32 *end;
@@ -45,11 +45,11 @@ void DecryptFunctions(struct UnkU32x2 *entry) {
     header = (u32 *) entry - 3;
     header[0] = header[1] = header[2] = 0;
     do {
-        word = (u32 *) (entry->mUnk_00 - 0x1600);
-        size = entry->mUnk_04 - (u32) DSProt_BSS - 0x1600;
+        word = (u32 *) (entry->mEncodedStart - 0x1600);
+        size = entry->mEncodedSize - (u32) DSProt_BSS - 0x1600;
         end = (u32 *) ((u8 *) word + (size & ~3));
         key = 0xf0618c46;
-        for (word = (u32 *) (entry->mUnk_00 - 0x1600); word < end; word++) {
+        for (word = (u32 *) (entry->mEncodedStart - 0x1600); word < end; word++) {
             switch (GetInstructionKind(*word)) {
                 case 1:
                 case 3: {
@@ -68,41 +68,41 @@ void DecryptFunctions(struct UnkU32x2 *entry) {
                 }
             }
         }
-        FlushCodeRange(entry->mUnk_00 - 0x1600, size);
-        entry->mUnk_04 = 0;
-        entry->mUnk_00 = 0;
+        FlushCodeRange(entry->mEncodedStart - 0x1600, size);
+        entry->mEncodedSize = 0;
+        entry->mEncodedStart = 0;
         entry++;
-    } while (entry->mUnk_00 != 0);
+    } while (entry->mEncodedStart != 0);
 }
 
 s32 DecryptFunction(u32 keyWord, s32 function, u32 sizeWord) {
     u32 seed;
     u32 size;
-    struct UnkS32x4 key;
+    u32 key[4];
 
     seed = keyWord - ((u32) DSProt_BSS + 0x1600);
     size = sizeWord;
     size -= (u32) DSProt_BSS + 0x1600;
-    key.mUnk_00 = seed ^ size;
-    key.mUnk_04 = size ^ RotateLeft(seed, 8);
-    key.mUnk_08 = size ^ RotateLeft(seed, 0x10);
-    key.mUnk_0c = size ^ RotateLeft(seed, 0x18);
-    DecryptWithKey((u8 *) &key, (u8 *) (function - 0x1600), (u8 *) (function - 0x1600), size);
+    key[0] = seed ^ size;
+    key[1] = size ^ RotateLeft(seed, 8);
+    key[2] = size ^ RotateLeft(seed, 0x10);
+    key[3] = size ^ RotateLeft(seed, 0x18);
+    DecryptWithKey((u8 *) key, (u8 *) (function - 0x1600), (u8 *) (function - 0x1600), size);
     FlushCodeRange(function - 0x1600, size);
     return function - 0x1600;
 }
 
 s32 EncryptFunction(u32 keyWord, s32 function, u32 sizeWord) {
-    struct UnkS32x4 key;
+    u32 key[4];
 
     keyWord -= (u32) &DSProt_BSS + 0x1600;
     keyWord += (u32) function >> 20;
     sizeWord -= (u32) &DSProt_BSS + 0x1600;
-    key.mUnk_00 = keyWord ^ sizeWord;
-    key.mUnk_04 = sizeWord ^ RotateLeft(keyWord, 8);
-    key.mUnk_08 = sizeWord ^ RotateLeft(keyWord, 0x10);
-    key.mUnk_0c = sizeWord ^ RotateLeft(keyWord, 0x18);
-    EncryptWithKey((u8 *) &key, (u8 *) (function - 0x1600), (u8 *) (function - 0x1600), sizeWord);
+    key[0] = keyWord ^ sizeWord;
+    key[1] = sizeWord ^ RotateLeft(keyWord, 8);
+    key[2] = sizeWord ^ RotateLeft(keyWord, 0x10);
+    key[3] = sizeWord ^ RotateLeft(keyWord, 0x18);
+    EncryptWithKey((u8 *) key, (u8 *) (function - 0x1600), (u8 *) (function - 0x1600), sizeWord);
     FlushCodeRange(function - 0x1600, sizeWord);
     return keyWord + ((u32) &DSProt_BSS + 0x1600);
 }

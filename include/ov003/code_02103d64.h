@@ -259,12 +259,12 @@ struct StartSkyPlayerBobSyscallArgs {
 
 s32 MoveSkyEnemyToPointSyscall(struct MoveSkyEnemyToPointSyscallArgs *args);
 s32 MoveSkyEnemyAtAngleSyscall(struct EnemyAngleSyscallArgs *args);
-s32 GetSkyEnemyAngleFromCameraSyscall(struct UnkS32x7 *args, s32 unused);
-s32 GetSkyEnemyAngleFromTargetSyscall(struct UnkS32x7 *args, s32 unused);
+s32 GetSkyEnemyAngleFromCameraSyscall(struct SkyEnemyArcSyscallArgs *args, s32 unused);
+s32 GetSkyEnemyAngleFromTargetSyscall(struct SkyEnemyArcSyscallArgs *args, s32 unused);
 s32 IsSkyEnemyOutOfMapSyscall(s32 *args);
 s32 DropSkyEnemyAwaySyscall(s32 *args);
-BOOL IsSkyEnemyOutsideTargetArcSyscall(struct UnkS32x7 *args, s32 unused);
-BOOL IsSkyEnemyOutsideCameraArcSyscall(struct UnkS32x7 *args, s32 unused);
+BOOL IsSkyEnemyOutsideTargetArcSyscall(struct SkyEnemyArcSyscallArgs *args, s32 unused);
+BOOL IsSkyEnemyOutsideCameraArcSyscall(struct SkyEnemyArcSyscallArgs *args, s32 unused);
 s32 SetSkyEnemyPositionAndHomeSyscall(struct EnemyMapPositionSyscallArgs *args);
 s32 StartSkyEnemyAppearSyscall(s32 *args);
 BOOL IsSkyEnemyScriptRunningSyscall(s32 *args);

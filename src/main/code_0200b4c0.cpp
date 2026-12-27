@@ -271,11 +271,11 @@ void OamBuffer::StoreCache() {
     DC_StoreRange(this, 0x400);
 }
 
-BOOL OamBuffer::ReserveEntries(struct UnkU8x4 *range, s32 oamCount, s32 affineCount) {
-    range->mUnk_02 = oamCount;
-    range->mUnk_03 = affineCount;
-    range->mUnk_00 = 0x80 - mReservedOamCount - oamCount;
-    range->mUnk_01 = 0x20 - mReservedAffineCount - affineCount;
+BOOL OamBuffer::ReserveEntries(struct OamReservation *reservation, s32 oamCount, s32 affineCount) {
+    reservation->mOamCount = oamCount;
+    reservation->mAffineCount = affineCount;
+    reservation->mFirstOamIndex = 0x80 - mReservedOamCount - oamCount;
+    reservation->mFirstAffineIndex = 0x20 - mReservedAffineCount - affineCount;
     mReservedOamCount = mReservedOamCount + oamCount;
     mReservedAffineCount = mReservedAffineCount + affineCount;
     return TRUE;

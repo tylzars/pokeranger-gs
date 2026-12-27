@@ -201,7 +201,7 @@ s32 StartSkyEnemyScriptFunctionSyscall(struct SkyEnemyScriptSyscallArgs *args);
 s32 GetUpdatingSkyEnemyIdSyscall(void);
 s32 EnableSkyEnemySyscall(s32 *args);
 s32 SetSkyEnemyMapPositionSyscall(struct EnemyMapPositionSyscallArgs *args);
-s32 GetSkyEnemyDistanceSyscall(struct UnkS32x7 *args, s32 argCount);
+s32 GetSkyEnemyDistanceSyscall(struct SkyEnemyArcSyscallArgs *args, s32 argCount);
 s32 DisableSkyEnemySyscall(s32 *args);
 s32 ResumeSkyEnemyScriptSyscall(s32 *args);
 s32 SuspendSkyEnemyScriptSyscall(s32 *args);

@@ -68,8 +68,8 @@ void CapturePichuSupportControl::Init() {
     mState = 1;
     settings = &gPichuSupportSettings;
     setup = &gCaptureData.mSetup;
-    mRollWeight = settings->mRollSettings->mUnk_00;
-    mBaseRollRange = settings->mRollSettings->mUnk_02;
+    mRollWeight = settings->mRollSettings->mRollWeight;
+    mBaseRollRange = settings->mRollSettings->mBaseRollRange;
     if ((setup->mFlags & 1) != 0) {
         mBaseRollRange = mBaseRollRange - 3;
     }
@@ -142,7 +142,7 @@ void CapturePichuSupportControl::Update(s32 frames) {
                 center.mX = 0x80000;
                 center.mY = 0x60000;
                 mSupport.mHeightMotion.StartLinear(0x40000, 0, 0x2d);
-                gSoundManager.MoveSeqVolume(gPichuSupportSettings.mRollSettings->mUnk_06, 0x2d);
+                gSoundManager.MoveSeqVolume(gPichuSupportSettings.mRollSettings->mSeqVolume, 0x2d);
                 mSupport.mMover.StartMoveByFrames(&center, 0x2d);
                 mState = 3;
             }
@@ -249,7 +249,7 @@ BOOL CapturePichuSupportControl::ShouldStart() {
     if (timer != 0) {
         mRollTimer = timer - 1;
     } else {
-        mRollTimer = gPichuSupportSettings.mRollSettings->mUnk_04;
+        mRollTimer = gPichuSupportSettings.mRollSettings->mRollFrameCount;
         weight = mRollWeight;
         if (gCapturePokemonManage->IsAnyGuarding() != FALSE) {
             weight <<= 1;

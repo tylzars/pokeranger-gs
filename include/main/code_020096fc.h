@@ -30,7 +30,14 @@ public:
 
 struct Unk02009dfc;
 struct OamBuffer;
-struct UnkU8x4;
+// The entries ReserveEntries kept at the end of an OamBuffer
+struct OamReservation {
+    /* 00 */ u8 mFirstOamIndex;
+    /* 01 */ u8 mFirstAffineIndex;
+    /* 02 */ u8 mOamCount;
+    /* 03 */ u8 mAffineCount;
+};
+
 struct TexturePool;
 struct PalettePool;
 
@@ -58,7 +65,7 @@ struct OamBuffer {
     void Upload();
     void StoreCache();
     void ClearReservations();
-    BOOL ReserveEntries(struct UnkU8x4 *range, s32 oamCount, s32 affineCount);
+    BOOL ReserveEntries(struct OamReservation *reservation, s32 oamCount, s32 affineCount);
 
     /* 000 */ GXOamAttr mOam[0x80];
     /* 400 */ s32 mOamCount;

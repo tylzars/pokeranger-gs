@@ -793,10 +793,10 @@ _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 gCommandDequeMaxSize kind:data(any) addr:0x020eabdc
 _ZZ15NewCommandBlockvEs kind:data(byte[26]) addr:0x020eabe0 weak
 @5965 kind:data(byte[21]) addr:0x020eabfc local
-@8066 kind:data(byte[14]) addr:0x020eac14 local
-@8067 kind:data(byte[2]) addr:0x020eac24 local
-@8072 kind:data(byte[6]) addr:0x020eac28 local
-@8079 kind:data(any) addr:0x020eac30 local
+@8065 kind:data(byte[14]) addr:0x020eac14 local
+@8066 kind:data(byte[2]) addr:0x020eac24 local
+@8071 kind:data(byte[6]) addr:0x020eac28 local
+@8078 kind:data(any) addr:0x020eac30 local
 gMissionDownloadResult kind:data(any) addr:0x020eac38
 @6629 kind:data(byte[5]) addr:0x020eac3c local
 @6630 kind:data(byte[17]) addr:0x020eac44 local

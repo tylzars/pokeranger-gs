@@ -22,6 +22,12 @@ class CDoubleDigitCounter;
 class CTripleDigitCounter;
 struct CMultiPlayPartnerInfo;
 
+// Start of a menu file, before its chunks
+struct MenuFileHeader {
+    /* 00 */ u32 mTag;
+    /* 04 */ u32 mChunkCount;
+};
+
 struct MenuChunk {
     /* 0 */ s32 mTag;
     /* 4 */ s32 mSize;

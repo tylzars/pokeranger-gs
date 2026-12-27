@@ -480,16 +480,16 @@ void PrintBufferSizes(void) {
     }
 }
 
-BOOL WhStartScanForParent(void (*callback)(WMBssDesc *), struct UnkU16x3 *bssid, s32 channel) {
+BOOL WhStartScanForParent(void (*callback)(WMBssDesc *), const u8 *bssid, s32 channel) {
     gWhSysState == WH_SYSSTATE_IDLE || (OS_Terminate(), 0);
     WhSetSysStateTwin(WH_SYSSTATE_SCANNING);
     gWhScanCallback = callback;
     gWhScanChannel = channel;
     gWhScanParam.mChannel = 0;
     gWhIsAutoConnect = 0;
-    ((struct UnkU16x3 *) gWhScanParam.mBssid)->mUnk_04 = bssid->mUnk_04;
-    ((struct UnkU16x3 *) gWhScanParam.mBssid)->mUnk_02 = bssid->mUnk_02;
-    ((struct UnkU16x3 *) gWhScanParam.mBssid)->mUnk_00 = bssid->mUnk_00;
+    *(u16 *) &gWhScanParam.mBssid[4] = *(const u16 *) &bssid[4];
+    *(u16 *) &gWhScanParam.mBssid[2] = *(const u16 *) &bssid[2];
+    *(u16 *) &gWhScanParam.mBssid[0] = *(const u16 *) &bssid[0];
     if (WhStartScan() != FALSE) {
         return TRUE;
     }
