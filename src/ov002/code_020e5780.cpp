@@ -289,7 +289,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             struct Unk020031ac w;
             struct Unk020031acB v(t->mUnk_04 << 12, t->mUnk_06 << 12);
-            func_0200d114((struct Unk020031ac *) &a1->mUnk_b0, &v, &w);
+            func_0200d114(&a1->mUnk_b0.mUnk_00.mUnk_00, &v, &w);
             for (s32 i = 0; i < mUnk_0c; i++) {
                 if (mUnk_18[i].mUnk_00 && func_ov002_020e58f0_inline3(&mUnk_18[i].mUnk_04, &w)) {
                     mUnk_1c = i;

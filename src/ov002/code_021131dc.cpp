@@ -115,17 +115,17 @@ void CCommuTextPrimitive::func_ov002_02113304(struct Unkov002_02113304 *a1) {
 }
 
 void CCommuTextPrimitive::func_ov002_02113408() {
-    struct Unkov002_02113408 *v1;
-    void *v2;
+    NNSG2dCharCanvas *v1;
+    NNSG2dFont *v2;
 
     NNS_G2dCharCanvasInitForBG(&mUnk_d4, mUnk_104, 0x10, 2, 4);
     v1 = &mUnk_d4;
     v2 = mUnk_d0;
-    mUnk_ec = v1;
-    mUnk_f0 = v2;
-    mUnk_f4 = 0;
-    mUnk_f8 = 0;
-    mUnk_e8->mUnk_04(v1, 0);
+    mUnk_ec.mCharCanvas = v1;
+    mUnk_ec.mFont = v2;
+    mUnk_ec.mCharSpacing = 0;
+    mUnk_ec.mLineSpacing = 0;
+    mUnk_d4.mVtable->mPClear(v1, 0);
 }
 
 void CCommuTextPrimitive::func_ov002_02113460() {
@@ -181,11 +181,11 @@ void CCommuTextPrimitive::func_ov002_02113628(s32 a1) {
     s32 v8;
     s32 v9;
 
-    mUnk_e8->mUnk_04(&mUnk_d4, 0);
+    mUnk_d4.mVtable->mPClear(&mUnk_d4, 0);
     if (a1 != 0) {
-        s32 p = (s32) mUnk_f0;
+        NNSG2dFont *p = mUnk_ec.mFont;
         Unk02113628 d = {0, 0};
-        switch (*(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) (p) + 8) + 7)) {
+        switch (p->mPRes->mPGlyph->mFlags) {
             case 0:
             case 7:
                 d.mUnk_00 = 1;
@@ -244,7 +244,7 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 
     v2.mUnk_00 = a1;
     v2.mUnk_04 = a2;
-    func_0200d140((struct Unk020031ac *) &data_ov002_021260e0->mUnk_b0, &v2, &v1);
+    func_0200d140(&data_ov002_021260e0->mUnk_b0.mUnk_00.mUnk_00, &v2, &v1);
     mUnk_2de0.mUnk_10 = func_0205adb4(v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
     switch (mUnk_2de0.mUnk_10) {
         case 2:

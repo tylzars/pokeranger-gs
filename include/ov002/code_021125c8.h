@@ -3,18 +3,14 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02012314.h"
+#include "code_0206c0ec.h"
 #include "ov002/code_020d2f50.h"
 #include "main/code_020646d4.h"
 
 class IDrawableListener;
-struct Unk01ff8050B;
 struct Unk0200cef8;
 struct Unkov002_02113304;
-struct Unkov002_02113408;
 
-struct Unkov002_02113408 {
-    /* 0 */ u8 pad_00[0x1];
-};
 
 struct Unkov002_02113304 {
     /* 0 */ u8 pad_00[0x4];
@@ -94,14 +90,9 @@ public:
     /* 0074 */ s32 mUnk_74;
     /* 0078 */ u8 mUnk_78[0x40];
     /* 00b8 */ struct Unkov002_02112ea8C mUnk_b8;
-    /* 00d0 */ void *mUnk_d0;
-    /* 00d4 */ struct Unkov002_02113408 mUnk_d4;
-    /* 00d5 */ u8 pad_d5[0x13];
-    /* 00e8 */ struct Unk01ff8050B *mUnk_e8;
-    /* 00ec */ struct Unkov002_02113408 *mUnk_ec;
-    /* 00f0 */ void *mUnk_f0;
-    /* 00f4 */ s32 mUnk_f4;
-    /* 00f8 */ s32 mUnk_f8;
+    /* 00d0 */ NNSG2dFont *mUnk_d0;
+    /* 00d4 */ NNSG2dCharCanvas mUnk_d4;
+    /* 00ec */ TextCanvas mUnk_ec;
     /* 00fc */ CTexture *mUnk_fc;
     /* 0100 */ struct Unkov002_02113460Y *mUnk_100;
     /* 0104 */ u8 mUnk_104[0x800];

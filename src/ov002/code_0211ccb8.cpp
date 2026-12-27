@@ -633,7 +633,7 @@ u32 func_ov002_0211d6e0(struct Unk020031ac *a0) {
 
     b8.mUnk_00 = x << 0xc;
     b8.mUnk_04 = y << 0xc;
-    func_0200d140((struct Unk020031ac *) &data_ov002_021260e0->mUnk_b0, &b8, &b0);
+    func_0200d140(&data_ov002_021260e0->mUnk_b0.mUnk_00.mUnk_00, &b8, &b0);
     v2 = b0.mUnk_04 >> 0xc;
     v1 = b0.mUnk_00 >> 0xc;
     return (u16) v1 | ((u16) v2 << 0x10);

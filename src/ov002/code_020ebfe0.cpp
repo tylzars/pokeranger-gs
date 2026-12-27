@@ -334,7 +334,7 @@ void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
         s32 v9 = v1->mUnk_06 << 0xc;
         spc.mUnk_00 = v1->mUnk_04 << 0xc;
         spc.mUnk_04 = v9;
-        func_0200d114((struct Unk020031ac *) ((s32) a1 + 0xb0), &spc, (struct Unk020031ac *) &sp4);
+        func_0200d114(&a1->mUnk_b0.mUnk_00.mUnk_00, &spc, (struct Unk020031ac *) &sp4);
         s32 x = sp4.mUnk_00;
         s32 y = sp4.mUnk_04;
         if (mUnk_14) {

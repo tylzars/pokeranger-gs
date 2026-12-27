@@ -251,7 +251,7 @@ void func_ov002_0211e9c8(CFieldPokemon **a0) {
     CFieldContext *v2;
 
     v2 = data_ov002_021260e0;
-    func_0200d16c((struct Unk020031ac *) &v2->mUnk_b0, (*a0)->func_v11(), (*a0)->mUnk_838->mUnk_19);
+    func_0200d16c(&v2->mUnk_b0.mUnk_00.mUnk_00, (*a0)->func_v11(), (*a0)->mUnk_838->mUnk_19);
 }
 
 s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {
