@@ -235,7 +235,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         gSoundManager.StartSeqArc(0x1c8);
         a1->mEnableFlags &= 0x7fffffff;
         a1->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
-        a1->mScriptPlayer.func_ov003_0210576c("descent");
+        a1->mScriptPlayer.StartFunction("descent");
     } else if (func_ov003_0210e3a4_inline(b, 0x1000) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;

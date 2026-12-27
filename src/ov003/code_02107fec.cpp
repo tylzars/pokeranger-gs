@@ -88,14 +88,14 @@ void CSkyEventFlightState::Proc(CSkyContext *a1, s32 a2) {
             state->mUnk_10 = 1;
         case 1:
             if (ctx->mPlayer.mUnk_2ac <= 0) {
-                ctx->mScriptPlayer.func_ov003_0210576c("gameover");
+                ctx->mScriptPlayer.StartFunction("gameover");
                 state->mUnk_10 = 2;
             }
             break;
         case 2:
             break;
     }
-    if (ctx->mScriptPlayer.func_ov003_02105838() == 2) {
+    if (ctx->mScriptPlayer.Update() == 2) {
         ctx->mNextState = SKY_STATE_EXIT;
     }
     v2 = &state->mUnk_14;

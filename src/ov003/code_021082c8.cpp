@@ -264,7 +264,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
             p1->mNextState = SKY_STATE_NORMAL;
             break;
         case 4:
-            if (p1->mScriptPlayer.func_ov003_02105838() == 2) {
+            if (p1->mScriptPlayer.Update() == 2) {
                 p1->mNextState = SKY_STATE_EXIT;
             }
             break;
@@ -285,7 +285,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
                     gSkyToFieldIndex = mUnk_10[mUnk_fc].mUnk_08;
                     gSoundManager.StartSeqArc(0x1c8);
                     p1->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
-                    p1->mScriptPlayer.func_ov003_0210576c("descent");
+                    p1->mScriptPlayer.StartFunction("descent");
                     mUnk_04 = 4;
                 } else {
                     mUnk_b0.PrintText(0, 0, mUnk_fc * 16 + 1, 1,

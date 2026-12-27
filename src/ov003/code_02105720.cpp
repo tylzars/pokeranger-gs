@@ -65,32 +65,32 @@
 u8 data_ov003_0211cd98[5] = "init";
 char data_ov003_0211cda0[5] = "main";
 
-void Unkov003_0210566c::func_ov003_02105720() {
+void SkyScriptPlayer::Start() {
     mUnk_30.Init(mUnk_54, 0x80);
     mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), data_ov003_0211cd98, 0);
-    func_ov003_0210576c(data_ov003_0211cda0);
+    StartFunction(data_ov003_0211cda0);
 }
 
-void Unkov003_0210566c::func_ov003_0210576c(const char *a1) {
+void SkyScriptPlayer::StartFunction(const char *a1) {
     mUnk_30.Reset();
     mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
 }
 
-void Unkov003_0210566c::func_ov003_0210579c(const char *a1) {
+void SkyScriptPlayer::RunCommonOrOwnFunction(const char *a1) {
     if (mUnk_30.RunNamedFunction(mUnk_18.GetScriptBlock(), a1, 0) != -1) {
         return;
     }
     mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), a1, 0);
 }
 
-void Unkov003_0210566c::func_ov003_021057f0(const char *a1) {
+void SkyScriptPlayer::StartCommonOrOwnFunction(const char *a1) {
     if (mUnk_30.StartNamedFunction(mUnk_18.GetScriptBlock(), a1) != 0) {
         return;
     }
     mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
 }
 
-s32 Unkov003_0210566c::func_ov003_02105838() {
+s32 SkyScriptPlayer::Update() {
     s32 v1;
     s32 v2;
 

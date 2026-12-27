@@ -50,121 +50,123 @@
 #include "ov003/code_0210fc5c.h"
 #include "ov003/code_020e3874.h"
 
-s32 func_ov003_02104a44(s32 *a0) {
-    struct Vec3 b0;
+s32 SetSkyPlayerMapPositionSyscall(s32 *args) {
+    struct Vec3 position;
 
-    b0.x = (a0[0] * 0x2200 / 0x100 - 0x1100) << 0xc;
-    b0.y = 0;
-    b0.z = (a0[1] * 0x1980 / 0xc0 - 0xcc0) << 0xc;
-    CSkyContext *v3 = gCurrentSkyContext;
-    v3->mPlayer.mUnk_280.x = b0.x;
-    v3->mPlayer.mUnk_280.y = b0.y;
-    v3->mPlayer.mUnk_280.z = b0.z;
-    struct Vec3 b1 = b0;
-    v3->mPlayer.mWorldPosition.x = b1.x;
-    v3->mPlayer.mWorldPosition.y = b1.y;
-    v3->mPlayer.mWorldPosition.z = b1.z;
+    position.x = (args[0] * 0x2200 / 0x100 - 0x1100) << 0xc;
+    position.y = 0;
+    position.z = (args[1] * 0x1980 / 0xc0 - 0xcc0) << 0xc;
+    CSkyContext *context = gCurrentSkyContext;
+    context->mPlayer.mUnk_280.x = position.x;
+    context->mPlayer.mUnk_280.y = position.y;
+    context->mPlayer.mUnk_280.z = position.z;
+    struct Vec3 positionCopy = position;
+    context->mPlayer.mWorldPosition.x = positionCopy.x;
+    context->mPlayer.mWorldPosition.y = positionCopy.y;
+    context->mPlayer.mWorldPosition.z = positionCopy.z;
     return 0;
 }
 
-s32 func_ov003_02104af0(void) {
-    s32 v1;
+s32 GetSkyPlayerMapXSyscall(void) {
+    s32 offsetX;
 
-    v1 = gCurrentSkyContext->mPlayer.mUnk_280.x + 0x1100000;
-    return v1 / 0x2200 << 8 >> 0xc;
+    offsetX = gCurrentSkyContext->mPlayer.mUnk_280.x + 0x1100000;
+    return offsetX / 0x2200 << 8 >> 0xc;
 }
 
-s32 func_ov003_02104b24(void) {
-    s32 v1;
+s32 GetSkyPlayerMapYSyscall(void) {
+    s32 offsetZ;
 
-    v1 = gCurrentSkyContext->mPlayer.mUnk_280.z + 0xcc0000;
-    return v1 / 0x1980 * 0xc0 >> 0xc;
+    offsetZ = gCurrentSkyContext->mPlayer.mUnk_280.z + 0xcc0000;
+    return offsetZ / 0x1980 * 0xc0 >> 0xc;
 }
 
-s32 func_ov003_02104b60(s32 *a0) {
-    s32 v1;
-    Unkov003_0211617c *v2;
-    Unkov003_0211644c *v3;
+s32 EnableSkyTriggerSyscall(s32 *args) {
+    s32 index;
+    Unkov003_0211617c *triggers;
+    Unkov003_0211644c *trigger;
 
-    v1 = *a0;
-    v2 = gCurrentSkyContext->mAreaTriggers;
-    v3 = v1 < v2->mUnk_00 ? &v2->mUnk_04[v1] : 0;
-    if (v3) {
-        v3->mUnk_10 = 1;
+    index = *args;
+    triggers = gCurrentSkyContext->mAreaTriggers;
+    trigger = index < triggers->mUnk_00 ? &triggers->mUnk_04[index] : NULL;
+    if (trigger) {
+        trigger->mUnk_10 = 1;
     }
     return 0;
 }
 
-s32 func_ov003_02104ba8(s32 *a0) {
-    s32 v1;
-    Unkov003_0211617c *v2;
-    Unkov003_0211644c *v3;
+s32 DisableSkyTriggerSyscall(s32 *args) {
+    s32 index;
+    Unkov003_0211617c *triggers;
+    Unkov003_0211644c *trigger;
 
-    v1 = *a0;
-    v2 = gCurrentSkyContext->mAreaTriggers;
-    v3 = v1 < v2->mUnk_00 ? &v2->mUnk_04[v1] : 0;
-    if (v3) {
-        v3->mUnk_10 = 0;
+    index = *args;
+    triggers = gCurrentSkyContext->mAreaTriggers;
+    trigger = index < triggers->mUnk_00 ? &triggers->mUnk_04[index] : NULL;
+    if (trigger) {
+        trigger->mUnk_10 = 0;
     }
     return 0;
 }
 
-struct S02104bf0 {
-    s32 mUnk_00, mUnk_04, mUnk_08, mUnk_0c, mUnk_10, mUnk_14, mUnk_18;
+struct SkyRectTriggerSyscallArgs {
+    s32 mIndex, mCenterX, mCenterY, mWidth, mHeight, mIsInverted, mFunctionName;
 };
 
-static inline void func_ov003_02104bf0_inline(RectS32 *r, s32 x, s32 y, s32 w, s32 h) {
+static inline void AddSkyRectTriggerSyscall_inline(RectS32 *r, s32 x, s32 y, s32 w, s32 h) {
     r->x = x - (w >> 1);
     r->y = y - (h >> 1);
     r->w = w;
     r->h = h;
 }
 
-s32 func_ov003_02104bf0(S02104bf0 *a0) {
-    struct S02104bf0 *t = a0;
-    RectS32 r;
-    func_ov003_02104bf0_inline(&r, t->mUnk_04, t->mUnk_08, t->mUnk_0c, t->mUnk_10);
-    gCurrentSkyContext->mAreaTriggers->func_ov003_021162cc(t->mUnk_00, r, t->mUnk_14, t->mUnk_18);
+s32 AddSkyRectTriggerSyscall(SkyRectTriggerSyscallArgs *args) {
+    struct SkyRectTriggerSyscallArgs *triggerArgs = args;
+    RectS32 rect;
+    AddSkyRectTriggerSyscall_inline(&rect, triggerArgs->mCenterX, triggerArgs->mCenterY, triggerArgs->mWidth,
+                                    triggerArgs->mHeight);
+    gCurrentSkyContext->mAreaTriggers->func_ov003_021162cc(triggerArgs->mIndex, rect, triggerArgs->mIsInverted,
+                                                           triggerArgs->mFunctionName);
     return 0;
 }
 
-s32 func_ov003_02104c68(s32 *a0) {
-    s32 v1;
-    Unkov003_0211617c *v2;
-    Unkov003_0211644c *v3;
+s32 InvertSkyTriggerSyscall(s32 *args) {
+    s32 index;
+    Unkov003_0211617c *triggers;
+    Unkov003_0211644c *trigger;
 
-    v1 = *a0;
-    v2 = gCurrentSkyContext->mAreaTriggers;
-    v3 = v1 < v2->mUnk_00 ? &v2->mUnk_04[v1] : 0;
-    if (v3) {
-        if ((*(u32 *) &v3->mUnk_258 & 1) != 0) {
-            v3->mUnk_258 &= ~1;
+    index = *args;
+    triggers = gCurrentSkyContext->mAreaTriggers;
+    trigger = index < triggers->mUnk_00 ? &triggers->mUnk_04[index] : NULL;
+    if (trigger) {
+        if ((*(u32 *) &trigger->mUnk_258 & 1) != 0) {
+            trigger->mUnk_258 &= ~1;
         } else {
-            v3->mUnk_258 |= 1;
+            trigger->mUnk_258 |= 1;
         }
     }
     return 0;
 }
 
-s32 func_ov003_02104cc8(s32 *a0) {
-    s32 v1;
-    Unkov003_0211617c *v2;
-    Unkov003_0211644c *v3;
+s32 IsSkyTriggerInvertedSyscall(s32 *args) {
+    s32 index;
+    Unkov003_0211617c *triggers;
+    Unkov003_0211644c *trigger;
 
-    v1 = *a0;
-    v2 = gCurrentSkyContext->mAreaTriggers;
-    v3 = v1 < v2->mUnk_00 ? &v2->mUnk_04[v1] : 0;
-    return v3 ? v3->mUnk_258 : 0;
+    index = *args;
+    triggers = gCurrentSkyContext->mAreaTriggers;
+    trigger = index < triggers->mUnk_00 ? &triggers->mUnk_04[index] : NULL;
+    return trigger ? trigger->mUnk_258 : 0;
 }
 
-struct Unkov003_02104d0cA {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Vec3 mUnk_04;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct SkyCircleTriggerSyscallArgs {
+    /* 00 */ s32 mIndex;
+    /* 04 */ struct Vec3 mCircle;
+    /* 10 */ s32 mIsInverted;
+    /* 14 */ s32 mFunctionName;
 };
 
-static inline void func_ov003_02104d0c_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+static inline void AddSkyCircleTriggerSyscall_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Vec3 b0;
 
     b0.x = a1;
@@ -182,386 +184,387 @@ static inline void func_ov003_02104d0c_inline_j(s32 a0, s32 a1, s32 a2, s32 a3, 
     gCurrentSkyContext->mAreaTriggers->func_ov003_02116348(a0, b0, a4, a5);
 }
 
-s32 func_ov003_02104d0c(Unkov003_02104d0cA *a0) {
-    func_ov003_02104d0c_inline_j(a0->mUnk_00, a0->mUnk_04.x, a0->mUnk_04.y, a0->mUnk_04.z, a0->mUnk_10, a0->mUnk_14);
+s32 AddSkyCircleTriggerSyscall(SkyCircleTriggerSyscallArgs *args) {
+    func_ov003_02104d0c_inline_j(args->mIndex, args->mCircle.x, args->mCircle.y, args->mCircle.z, args->mIsInverted,
+                                 args->mFunctionName);
     return 0;
 }
 
-s32 func_ov003_02104d7c(s32 *args) {
+s32 AddSkyMessageTriggerSyscall(s32 *args) {
     gCurrentSkyContext->mAreaTriggers->func_ov003_021163c4(args[0], args[1], args[2]);
     return 0;
 }
 
-s32 func_ov003_02104da8(s32 *args) {
-    s32 v1;
-    CSkyContext *v2;
+s32 SetSkyBgOrMapFileIdSyscall(s32 *args) {
+    s32 fileId;
+    CSkyContext *context;
 
-    v1 = args[1];
-    v2 = gCurrentSkyContext;
+    fileId = args[1];
+    context = gCurrentSkyContext;
     if (args[0] == 0) {
-        v2->mBackgroundFileId = v1;
+        context->mBackgroundFileId = fileId;
     } else {
-        v2->mMapFileId = v1;
+        context->mMapFileId = fileId;
     }
     return 0;
 }
 
-s32 func_ov003_02104dd4(void) {
+s32 DetachSkyBackgroundCameraSyscall(void) {
     gCurrentSkyContext->mBackground.mUnk_00 = 0;
     return 0;
 }
 
-s32 func_ov003_02104dec(s32 *a0) {
-    u32 pl0;
+s32 ShowSkySubPlaneSyscall(s32 *args) {
+    u32 visiblePlanes;
 
-    pl0 = GXS_GetVisiblePlane();
-    GXS_SetVisiblePlane(pl0 | (1 << *a0));
+    visiblePlanes = GXS_GetVisiblePlane();
+    GXS_SetVisiblePlane(visiblePlanes | (1 << *args));
     return 0;
 }
 
-s32 func_ov003_02104e24(s32 *a0) {
-    u32 pl0;
+s32 HideSkySubPlaneSyscall(s32 *args) {
+    u32 visiblePlanes;
 
-    pl0 = GXS_GetVisiblePlane();
-    GXS_SetVisiblePlane(pl0 & ~(1 << *a0));
+    visiblePlanes = GXS_GetVisiblePlane();
+    GXS_SetVisiblePlane(visiblePlanes & ~(1 << *args));
     return 0;
 }
 
-s32 func_ov003_02104e5c(s32 *args) {
+s32 ScrollSkyBackgroundSyscall(s32 *args) {
     gCurrentSkyContext->mBackground.func_ov003_0210be38(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov003_02104e88(s32 *args) {
+s32 LoadSkySeqGroupSyscall(s32 *args) {
     gSoundManager.LoadSeqGroupOtherTwin(args[0]);
     return 0;
 }
 
-s32 func_ov003_02104ea4(s32 *args) {
+s32 StartSkySeqSyscall(s32 *args) {
     gSoundManager.StartSeq(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov003_02104ec0(s32 *args) {
+s32 StopSkySeqSyscall(s32 *args) {
     gSoundManager.StopSeq(args[0]);
     return 0;
 }
 
-void func_ov003_02104edc(s32 *args) {
+void IsSkySeqPlayingSyscall(s32 *args) {
     gSoundManager.IsSeqPlaying(args[0]);
 }
 
-s32 func_ov003_02104ef4(s32 *args) {
+s32 SetSkySeqTempoRatioSyscall(s32 *args) {
     gSoundManager.SetSeqTempoRatio(args[0]);
     return 0;
 }
 
-s32 func_ov003_02104f10(s32 *args) {
+s32 SetSkySeqVolumeSyscall(s32 *args) {
     gSoundManager.SetSeqVolume(args[0]);
     return 0;
 }
 
-s32 func_ov003_02104f2c(s32 *args) {
+s32 LoadSkySoundGroupSyscall(s32 *args) {
     gSoundManager.LoadGroup(args[0]);
     return 0;
 }
 
-s32 func_ov003_02104f48(s32 *args) {
+s32 StartSkySeqArcSyscall(s32 *args) {
     gSoundManager.StartSeqArc(args[0]);
     return 0;
 }
 
-s32 func_ov003_02104f64(s32 *args) {
+s32 StartSkySeqArcWithVolumeSyscall(s32 *args) {
     gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov003_02104f80(s32 *args) {
+s32 StopSkySeqArcSyscall(s32 *args) {
     gSoundManager.StopSeqArc(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov003_02104f9c(s32 *args) {
+s32 StartSkyStreamSyscall(s32 *args) {
     gSoundManager.StartStreamTwin(args[0], 0x40);
     return 0;
 }
 
-s32 func_ov003_02104fbc(s32 *args) {
+s32 StopSkyStreamSyscall(s32 *args) {
     gSoundManager.StopStream(args[0]);
     return 0;
 }
 
-s32 func_ov003_02104fd8(Vec2 *a0) {
-    gMessageWindow.SetName(a0->mX, a0->mY);
+s32 SetSkyMessageNameSyscall(Vec2 *args) {
+    gMessageWindow.SetName(args->mX, args->mY);
     return 0;
 }
 
-s32 func_ov003_02104ff4(UnkS32x7 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+s32 StartSkyBottomMessageSyscall(UnkS32x7 *args) {
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, 1, 1, 0);
     return 0;
 }
 
-s32 func_ov003_02105030(UnkS32x7 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
+s32 StartSkyBottomMessageTwinSyscall(UnkS32x7 *args) {
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 1, 1, 1, 0);
     return 0;
 }
 
-s32 func_ov003_02105070(UnkS32x7 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
+s32 StartSkyBottomMessageOtherTwinSyscall(UnkS32x7 *args) {
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 2, 1, 1, 0);
     return 0;
 }
 
-s32 func_ov003_021050b0(UnkS32x7 *a0) {
-    CSkyEnemyObject *v1;
+s32 StartSkyEnemyMessageSyscall(UnkS32x7 *args) {
+    CSkyEnemyObject *enemy;
 
-    v1 = FindSkyEnemyObject(a0->mUnk_00);
-    if (v1 != 0) {
-        v1->mDrawImp.SetOutline(0x3f9);
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (enemy != NULL) {
+        enemy->mDrawImp.SetOutline(0x3f9);
     }
-    gMessageWindow.StartMessage(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(args->mUnk_04, args->mUnk_08, args->mUnk_0c, 1, 0, 1, 1, 0);
     return 0;
 }
 
-void func_ov003_02105110(void) {
+void IsSkyMessageActiveSyscall(void) {
     gMessageWindow.IsMessageActive();
 }
 
-s32 func_ov003_02105124(void) {
+s32 CloseSkyMessageWindowSyscall(void) {
     gMessageWindow.CloseMessageWindow();
     return 0;
 }
 
-s32 func_ov003_0210513c(s32 *a0) {
-    CSkyEnemyObject *v1;
+s32 CloseSkyEnemyMessageSyscall(s32 *args) {
+    CSkyEnemyObject *enemy;
 
-    v1 = FindSkyEnemyObject(*a0);
-    if (v1 != 0) {
-        v1->mDrawImp.ClearOutline();
+    enemy = FindSkyEnemyObject(*args);
+    if (enemy != NULL) {
+        enemy->mDrawImp.ClearOutline();
     }
     gMessageWindow.CloseMessageWindow();
     return 0;
 }
 
-s32 func_ov003_0210516c(UnkS32x7 *a0) {
-    gMessageWindow.SetMessageParam(a0->mUnk_00, a0->mUnk_04);
+s32 SetSkyMessageParamSyscall(UnkS32x7 *args) {
+    gMessageWindow.SetMessageParam(args->mUnk_00, args->mUnk_04);
     return 0;
 }
 
-s32 func_ov003_02105188(void) {
+s32 ForceSkyCharIntervalSyscall(void) {
     gMessageWindow.ForceCharInterval();
     return 0;
 }
 
-s32 func_ov003_021051a0(void) {
+s32 UnforceSkyCharIntervalSyscall(void) {
     gMessageWindow.UnforceCharInterval();
     return 0;
 }
 
-s32 func_ov003_021051b8(s32 *a0) {
-    gMessageWindow.SetAutoAdvance(*a0);
+s32 SetSkyAutoAdvanceSyscall(s32 *args) {
+    gMessageWindow.SetAutoAdvance(*args);
     return 0;
 }
 
-s32 func_ov003_021051d4(void) {
+s32 ClearSkyAutoAdvanceSyscall(void) {
     gMessageWindow.ClearAutoAdvance();
     return 0;
 }
 
-s32 func_ov003_021051ec(s32 *a0) {
-    gMessageWindow.SetAutoClose(*a0);
+s32 SetSkyAutoCloseSyscall(s32 *args) {
+    gMessageWindow.SetAutoClose(*args);
     return 0;
 }
 
-s32 func_ov003_02105208(void) {
+s32 ClearSkyAutoCloseSyscall(void) {
     gMessageWindow.ClearAutoClose();
     return 0;
 }
 
-s32 func_ov003_02105220(void) {
+s32 NopSkySyscall211(void) {
     return 0;
 }
 
-void func_ov003_02105228(void) {
+void UpdateSkyChoiceSyscall(void) {
     gMessageWindow.UpdateChoice();
 }
 
-void func_ov003_0210523c(void) {
+void GetSkyChoiceSyscall(void) {
     gMessageWindow.GetChoice();
 }
 
-s32 func_ov003_02105250(s32 *args) {
+s32 LoadSkyMessageFileSyscall(s32 *args) {
     ((CStaffrollContext *) gCurrentSkyContext)->LoadMessageFile(args[0]);
     return 0;
 }
 
-s32 func_ov003_02105274(void) {
+BOOL IsSkyMessageFileLoadingSyscall(void) {
     return gCurrentSkyContext->mLoadingMessageFile != 0;
 }
 
-s32 func_ov003_02105298(void) {
+s32 GetSkyChapterSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mChapter;
 }
 
-void func_ov003_021052b4(s32 *a0) {
-    gSaveData.GetChapterValue(*a0);
+void GetSkyChapterValueSyscall(s32 *args) {
+    gSaveData.GetChapterValue(*args);
 }
 
-s32 func_ov003_021052cc(UnkS32x7 *a0) {
-    gSaveData.SetChapterValue(a0->mUnk_00, a0->mUnk_04 & 0xff);
+s32 SetSkyChapterValueSyscall(UnkS32x7 *args) {
+    gSaveData.SetChapterValue(args->mUnk_00, args->mUnk_04 & 0xff);
     return 0;
 }
 
-void func_ov003_021052ec(UnkS32x7 *a0) {
-    gSaveData.GetQuestValue(a0->mUnk_00, a0->mUnk_04);
+void GetSkyQuestValueSyscall(UnkS32x7 *args) {
+    gSaveData.GetQuestValue(args->mUnk_00, args->mUnk_04);
 }
 
-s32 func_ov003_02105304(UnkS32x7 *a0) {
-    gSaveData.SetQuestValue(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 & 0xff);
+s32 SetSkyQuestValueSyscall(UnkS32x7 *args) {
+    gSaveData.SetQuestValue(args->mUnk_00, args->mUnk_04, args->mUnk_08 & 0xff);
     return 0;
 }
 
-void func_ov003_02105324(s32 *a0) {
-    gSaveData.GetSaveValue(*a0);
+void GetSkySaveValueSyscall(s32 *args) {
+    gSaveData.GetSaveValue(*args);
 }
 
-s32 func_ov003_0210533c(UnkS32x7 *a0) {
-    gSaveData.SetSaveValue(a0->mUnk_00, a0->mUnk_04 & 0xff);
+s32 SetSkySaveValueSyscall(UnkS32x7 *args) {
+    gSaveData.SetSaveValue(args->mUnk_00, args->mUnk_04 & 0xff);
     return 0;
 }
 
-s32 func_ov003_0210535c(s32 *a0) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1c96[*a0];
+s32 GetSkySaveArrayByteSyscall(s32 *args) {
+    return gSaveData.GetSaveValue_inline()->mUnk_1c96[*args];
 }
 
-s32 func_ov003_02105384(Vec2 *a0) {
-    gSaveData.GetSaveValue_inline()->mUnk_1c96[a0->mX] = a0->mY;
+s32 SetSkySaveArrayByteSyscall(Vec2 *args) {
+    gSaveData.GetSaveValue_inline()->mUnk_1c96[args->mX] = args->mY;
     return 0;
 }
 
-s32 func_ov003_021053b0(s32 *a0) {
-    ((CStaffrollContext *) gCurrentSkyContext)->mRollText.mUnk_ac = *a0;
+s32 SetSkyRollTextSpeedSyscall(s32 *args) {
+    ((CStaffrollContext *) gCurrentSkyContext)->mRollText.mUnk_ac = *args;
     return 0;
 }
 
-s32 func_ov003_021053d0(void) {
-    CSkyCaptureContext *v1;
+s32 EnableSkyRatiButtonSyscall(void) {
+    CSkyCaptureContext *captureContext;
 
-    v1 = gCurrentSkyContext->mCaptureContext;
-    v1->mUnk_388.mUnk_1d4 = v1->mUnk_388.mUnk_1d4 | 8;
+    captureContext = gCurrentSkyContext->mCaptureContext;
+    captureContext->mUnk_388.mUnk_1d4 = captureContext->mUnk_388.mUnk_1d4 | 8;
     return 0;
 }
 
-s32 func_ov003_021053f8(void) {
+s32 RequestSkyRunawaySyscall(void) {
     data_ov003_02125564.mUnk_08 = 6;
     return 0;
 }
 
-s32 func_ov003_02105410(void) {
+s32 StartSkyScriptedModeSyscall(void) {
     gCurrentCaptureContext->StartScriptedMode();
     return 0;
 }
 
-s32 func_ov003_0210542c(void) {
+s32 EndSkyScriptedModeSyscall(void) {
     gCurrentCaptureContext->EndScriptedMode();
     return 0;
 }
 
-s32 func_ov003_02105448(void) {
+s32 HideSkyGaugeAndBlockInputSyscall(void) {
     gPlayerGauge->func_ov002_020d4140_inline2();
     gCurrentCaptureContext->mIsInputBlocked = TRUE;
     return 0;
 }
 
-s32 func_ov003_021054a8(void) {
+s32 UnblockSkyCaptureInputSyscall(void) {
     gCurrentCaptureContext->mIsInputBlocked = FALSE;
     return 0;
 }
 
-s32 func_ov003_021054c0(s32 *a0) {
-    gEnvEffectManage.SetupEffectTexture(*a0, 0);
+s32 SetupSkyEffectTextureSyscall(s32 *args) {
+    gEnvEffectManage.SetupEffectTexture(*args, 0);
     return 0;
 }
 
-s32 func_ov003_021054e0(UnkS32x7 *a0) {
-    gEnvEffectManage.AddEffectAt(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 0, -1);
+s32 AddSkyEffectAtSyscall(UnkS32x7 *args) {
+    gEnvEffectManage.AddEffectAt(args->mUnk_00, args->mUnk_04, args->mUnk_08, 0, -1);
     return 0;
 }
 
-s32 func_ov003_02105514(s32 *a0) {
-    gEnvEffectManage.StopEffect(*a0, -1);
+s32 StopSkyEffectSyscall(s32 *args) {
+    gEnvEffectManage.StopEffect(*args, -1);
     return 0;
 }
 
-s32 func_ov003_02105534(void) {
+s32 NopSkySyscall235(void) {
     return 0;
 }
 
-s32 func_ov003_0210553c(UnkS32x4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CSkyEnemyObject *v4;
-    EnvEffectManage *pD = &gEnvEffectManage;
+s32 AddSkyEnemyEffectSyscall(UnkS32x4 *args) {
+    s32 effectId;
+    s32 x;
+    s32 y;
+    CSkyEnemyObject *enemy;
+    EnvEffectManage *effectManage = &gEnvEffectManage;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = a0->mUnk_0c;
-    v4 = FindSkyEnemyObject(a0->mUnk_00);
-    if (v4) {
-        pD->AddEffectAt(v1, v2, v3, v4, -1);
+    effectId = args->mUnk_04;
+    x = args->mUnk_08;
+    y = args->mUnk_0c;
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (enemy) {
+        effectManage->AddEffectAt(effectId, x, y, enemy, -1);
     }
     return 0;
 }
 
-s32 func_ov003_02105588(UnkS32x3 *a0) {
-    s32 v1;
-    s32 v3;
-    struct Vec2 sp0;
-    s32 t0;
-    s32 t1;
+s32 SetSkyEffectScaleSyscall(UnkS32x3 *args) {
+    s32 effectId;
+    s32 scaledY;
+    struct Vec2 scale;
+    s32 x;
+    s32 y;
 
-    v1 = a0->mUnk_00;
-    s32 tV4 = a0->mUnk_08;
-    t0 = a0->mUnk_04 * 0x1000;
-    t1 = tV4 * 0x1000;
-    sp0.mX = t0;
-    sp0.mY = t1;
-    if (sp0.mX != 0) {
-        sp0.mX = (((s64) sp0.mX * 0x1000) / 0x64000);
+    effectId = args->mUnk_00;
+    s32 percentY = args->mUnk_08;
+    x = args->mUnk_04 * 0x1000;
+    y = percentY * 0x1000;
+    scale.mX = x;
+    scale.mY = y;
+    if (scale.mX != 0) {
+        scale.mX = (((s64) scale.mX * 0x1000) / 0x64000);
     }
-    v3 = sp0.mY;
-    if (v3 != 0) {
-        sp0.mY = (((s64) v3 * 0x1000) / 0x64000);
+    scaledY = scale.mY;
+    if (scaledY != 0) {
+        scale.mY = (((s64) scaledY * 0x1000) / 0x64000);
     }
-    gEnvEffectManage.SetEffectScale(v1, &sp0, 0);
+    gEnvEffectManage.SetEffectScale(effectId, &scale, 0);
     return 0;
 }
 
-s32 func_ov003_0210561c(UnkS32x7 *a0) {
-    gEnvEffectManage.SetEffectAngle(a0->mUnk_00, (u16) a0->mUnk_04, 0);
+s32 SetSkyEffectAngleSyscall(UnkS32x7 *args) {
+    gEnvEffectManage.SetEffectAngle(args->mUnk_00, (u16) args->mUnk_04, 0);
     return 0;
 }
 
-s32 func_ov003_02105644(UnkS32x7 *a0) {
-    gEnvEffectManage.SetEffectDrawOrder(a0->mUnk_00, (u16) a0->mUnk_04, 0);
+s32 SetSkyEffectDrawOrderSyscall(UnkS32x7 *args) {
+    gEnvEffectManage.SetEffectDrawOrder(args->mUnk_00, (u16) args->mUnk_04, 0);
     return 0;
 }
 
-Unkov003_0210566c::Unkov003_0210566c() {}
+SkyScriptPlayer::SkyScriptPlayer() {}
 
-Unkov003_0210566c::~Unkov003_0210566c() {
-    func_ov003_02105708();
+SkyScriptPlayer::~SkyScriptPlayer() {
+    Unload();
 }
 
-void Unkov003_0210566c::func_ov003_021056ac(s32 a1) {
-    CBinaryFileLoadManage *v2;
+void SkyScriptPlayer::Load(s32 fileId) {
+    CBinaryFileLoadManage *fileLoadManage;
 
-    v2 = func_020aa2d4_inline();
-    gBinaryFileLoadManage->Load(&mUnk_00, a1, 0, 0);
-    v2->Load(&mUnk_18, 0x513, 0, 0);
+    fileLoadManage = func_020aa2d4_inline();
+    gBinaryFileLoadManage->Load(&mUnk_00, fileId, 0, 0);
+    fileLoadManage->Load(&mUnk_18, 0x513, 0, 0);
 }
 
-void Unkov003_0210566c::func_ov003_02105708() {
+void SkyScriptPlayer::Unload() {
     mUnk_00.Unload();
     mUnk_18.Unload();
 }

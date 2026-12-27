@@ -371,7 +371,7 @@ void CSkyContext::Term() {
     gPlayerGauge->Release();
     DeletePlayerGauge();
     gPokemonSkillDataTables.ReleaseExtraSkillTable();
-    mScriptPlayer.func_ov003_02105708();
+    mScriptPlayer.Unload();
     gEnvEffectManage.ReleaseAll();
     mAreaTriggers->func_ov003_0211621c();
     captureContext = mCaptureContext;
@@ -548,10 +548,10 @@ void CSkyContext::InitBase(CScene *scene) {
         gEnvEffectManage.SetEffectAngleY(5, 0, -1);
         gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
         mAreaTriggers->func_ov003_021161a0(0x40);
-        mScriptPlayer.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x533);
-        mScriptPlayer.func_ov003_02105720();
+        mScriptPlayer.Load(gSkyStartParams.mScriptIndex + 0x533);
+        mScriptPlayer.Start();
         if (gSkyStartParams.mRunsStartFunction == 1) {
-            mScriptPlayer.func_ov003_0210576c("start");
+            mScriptPlayer.StartFunction("start");
         }
         mEnvEffectManage->func_ov003_0210f150();
         mUpper.func_v2();
@@ -568,11 +568,11 @@ void CSkyContext::InitBase(CScene *scene) {
         func_ov003_021156e8(&mCaption);
         mMapFileId = 0;
         if (mMode == SKY_MODE_GAME) {
-            mScriptPlayer.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x514);
+            mScriptPlayer.Load(gSkyStartParams.mScriptIndex + 0x514);
         } else {
-            mScriptPlayer.func_ov003_021056ac(gSkyStartParams.mScriptIndex + 0x534);
+            mScriptPlayer.Load(gSkyStartParams.mScriptIndex + 0x534);
         }
-        mScriptPlayer.func_ov003_02105720();
+        mScriptPlayer.Start();
         mEnvEffectManage->func_ov003_0210f150();
         if (mMapFileId != 0) {
             mUpper.func_ov003_02112be4(3);

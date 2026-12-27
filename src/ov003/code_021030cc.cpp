@@ -46,7 +46,7 @@ s32 MoveSkyEnemyInArcToDepthSyscall(UnkS32x7 *args) {
         goal.x = args->mUnk_04 << 0xc;
         goal.y = args->mUnk_08 << 0xc;
         goal.z = -(args->mUnk_0c << 0xc);
-        enemy->func_ov003_02111480(&goal, arcHeight, frames);
+        enemy->StartArcMove(&goal, arcHeight, frames);
     }
     return 0;
 }
@@ -78,7 +78,7 @@ s32 SetSkyEnemyDepthSpeedSyscall(UnkS32x7 *args) {
     speed = args->mUnk_04;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->mUnk_76c = speed;
+        enemy->mDepthSpeed = speed;
     }
     return 0;
 }
@@ -210,7 +210,7 @@ s32 StartSkyEnemyScriptFunctionSyscall(SkyEnemyScriptSyscallArgs *args) {
     functionName = args->mFunctionName;
     enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
-        enemy->func_ov003_021119ec(functionName);
+        enemy->StartScriptFunction(functionName);
     }
     return 0;
 }
@@ -322,7 +322,7 @@ s32 ShowSkyEnemyIconSyscall(Vec2 *args) {
     kind = args->mY;
     enemy = FindSkyEnemyObject(args->mX);
     if (enemy != NULL) {
-        enemy->func_ov003_02111268(kind);
+        enemy->ShowIcon(kind);
     }
     return 0;
 }
@@ -332,7 +332,7 @@ s32 HideSkyEnemyIconSyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->func_ov003_021112d4();
+        enemy->HideIcon();
     }
     return 0;
 }
@@ -344,7 +344,7 @@ s32 SetSkyEnemyScaleSyscall(UnkS32x7 *args) {
     scale = args->mUnk_04;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->func_ov003_02111a94(scale, 0);
+        enemy->StartScaleChange(scale, 0);
     }
     return 0;
 }
@@ -402,7 +402,7 @@ s32 StartSkyEnemyScaleChangeSyscall(UnkS32x7 *args) {
     frames = args->mUnk_08;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->func_ov003_02111a94(scale, frames);
+        enemy->StartScaleChange(scale, frames);
     }
     return 0;
 }
@@ -416,7 +416,7 @@ s32 StartSkyEnemyAlphaChangeSyscall(UnkS32x7 *args) {
     frames = args->mUnk_08;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->func_ov003_02111b78(alpha, frames);
+        enemy->StartAlphaChange(alpha, frames);
     }
     return 0;
 }
@@ -442,7 +442,7 @@ s32 StartSkyEnemyBobSyscall(UnkS32x7 *args) {
     height = args->mUnk_04 << 0xc;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->func_ov003_02110c40(height, firstFrames, totalFrames);
+        enemy->StartBob(height, firstFrames, totalFrames);
     }
     return 0;
 }
@@ -452,7 +452,7 @@ s32 RestartSkyEnemyBobSyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->func_ov003_02110c84();
+        enemy->RestartBob();
     }
     return 0;
 }
@@ -484,7 +484,7 @@ s32 StartSkyEnemyBobSweepSyscall(UnkS32x7 *args) {
     endAngle = (endDegrees << 0x10) / 0x168;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->func_ov003_02110cb4(height, frames, startAngle, endAngle);
+        enemy->StartBobSweep(height, frames, startAngle, endAngle);
     }
     return 0;
 }
@@ -498,7 +498,7 @@ s32 ChangeSkyEnemyHeightSyscall(UnkS32x7 *args) {
     height = args->mUnk_04 << 0xc;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->func_ov003_02110ce8(height, frames);
+        enemy->StartHeightChange(height, frames);
     }
     return 0;
 }
@@ -524,7 +524,7 @@ s32 StartSkyEnemyRotationSyscall(UnkS32x7 *args) {
     angle = (degrees << 0x10) / 0x168;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->func_ov003_02110dac(angle, frames);
+        enemy->StartRotation(angle, frames);
     }
     return 0;
 }
@@ -567,7 +567,7 @@ s32 DisableSkyEnemySwaySyscall(s32 *args) {
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
         enemy->mFlags = enemy->mFlags & ~0x4000000;
-        enemy->func_ov003_02110dac(0, 0x3c);
+        enemy->StartRotation(0, 0x3c);
     }
     return 0;
 }
@@ -663,7 +663,7 @@ s32 SetSkyEnemyShadowSizeSyscall(UnkS32x7 *args) {
     size = args->mUnk_04;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        (((&enemy->mUnk_a30)))->func_ov003_0210b4e0(size);
+        (((&enemy->mShadow)))->func_ov003_0210b4e0(size);
     }
     return 0;
 }

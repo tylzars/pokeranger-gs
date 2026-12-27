@@ -95,7 +95,7 @@ void CSkyNormalState::Proc(CSkyContext *param_1, s32 a2) {
             a1->mEnableFlags = 0x8000ffff;
             mUnk_04 = 1;
         case 1:
-            if (a1->mScriptPlayer.func_ov003_02105838() == 2) {
+            if (a1->mScriptPlayer.Update() == 2) {
                 a1->mNextState = SKY_STATE_EXIT;
             }
             break;

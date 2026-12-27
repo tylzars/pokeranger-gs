@@ -105,7 +105,7 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *param_1) {
         if (param_1->mMode == SKY_MODE_SKY) {
             CSkyEnemyObject *partner = param_1->mPlayer.mUnk_2bc;
             partner->Disable();
-            player->AddPokePortId(partner->mUnk_9c4 & 0xff);
+            player->AddPokePortId(partner->mPokePortId & 0xff);
         }
     } else {
         player->func_0205db34(0);

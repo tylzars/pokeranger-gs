@@ -28,237 +28,239 @@
 #include "ov002/code_0211ccb8.h"
 #include "main/code_0205f000.h"
 
-extern char data_ov003_0211cd8c[];
+extern char gSkyEnemyFunctionNameFormat[];
 
-char data_ov003_0211cd8c[10] = "enemy%03d";
+char gSkyEnemyFunctionNameFormat[10] = "enemy%03d";
 
-s32 func_ov003_02103d64(UnkS32x3 *a0) {
-    s32 v2;
-    u16 v1;
-    CSkyEnemyObjectManage *v3;
-    s32 v4;
-    struct PokePortRow *v5;
-    CSkyEnemyObject *v6;
-    u8 sp10[12];
+s32 AddSkyPokePortEnemySyscall(UnkS32x3 *args) {
+    s32 enemyId;
+    u16 pokePortId;
+    CSkyEnemyObjectManage *enemyManage;
+    s32 y;
+    struct PokePortRow *row;
+    CSkyEnemyObject *enemy;
+    u8 functionName[12];
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_00;
-    v4 = a0->mUnk_08 << 0xc;
-    v3 = gCurrentSkyContext->mEnemyObjectManage;
-    v5 = gPokePortTable.GetEntry(v1);
-    v6 = v3->func_ov003_0210f810(v2, v5->mActorNumber + 0x6b7, v5->mEnemyX << 0xc, v4, v5->mEnemyZ << 0xc, 5, -1);
-    v6->mUnk_9c6 = v5->mPokemonId;
-    v6->mUnk_9c4 = v1;
-    OS_SPrintf((char *) sp10, data_ov003_0211cd8c, v5->mEnemyScriptNumber);
-    v6->func_ov003_021119ec(sp10);
+    pokePortId = args->mUnk_04;
+    enemyId = args->mUnk_00;
+    y = args->mUnk_08 << 0xc;
+    enemyManage = gCurrentSkyContext->mEnemyObjectManage;
+    row = gPokePortTable.GetEntry(pokePortId);
+    enemy = enemyManage->func_ov003_0210f810(enemyId, row->mActorNumber + 0x6b7, row->mEnemyX << 0xc, y,
+                                             row->mEnemyZ << 0xc, 5, -1);
+    enemy->mPokemonId = row->mPokemonId;
+    enemy->mPokePortId = pokePortId;
+    OS_SPrintf((char *) functionName, gSkyEnemyFunctionNameFormat, row->mEnemyScriptNumber);
+    enemy->StartScriptFunction(functionName);
     return 0;
 }
 
-s32 func_ov003_02103e28(UnkS32x7 *a0) {
-    s32 v1;
-    CSkyEnemyObject *v2;
-    struct Vec3 b0;
+s32 MoveSkyEnemyToPointSyscall(UnkS32x7 *args) {
+    s32 frames;
+    CSkyEnemyObject *enemy;
+    struct Vec3 goal;
 
-    v1 = a0->mUnk_10;
-    v2 = FindSkyEnemyObject(a0->mUnk_00);
-    if (v2) {
-        b0.x = a0->mUnk_04 << 0xc;
-        b0.y = a0->mUnk_08 << 0xc;
-        b0.z = a0->mUnk_0c << 0xc;
-        v2->func_ov003_02111550(&b0, v1);
+    frames = args->mUnk_10;
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (enemy) {
+        goal.x = args->mUnk_04 << 0xc;
+        goal.y = args->mUnk_08 << 0xc;
+        goal.z = args->mUnk_0c << 0xc;
+        enemy->StartMoveToPoint(&goal, frames);
     }
     return 0;
 }
 
-s32 func_ov003_02103e84(UnkS32x7 *a0) {
-    CSkyEnemyObject *v4;
-    s32 v3;
-    s32 v2;
-    s32 v1;
+s32 MoveSkyEnemyAtAngleSyscall(UnkS32x7 *args) {
+    CSkyEnemyObject *enemy;
+    s32 angle;
+    s32 frames;
+    s32 degrees;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = (v1 << 0x10) / 0x168;
-    v4 = FindSkyEnemyObject(a0->mUnk_00);
-    if (v4) {
-        v4->func_ov003_0211159c(v3, v2);
+    degrees = args->mUnk_04;
+    frames = args->mUnk_08;
+    angle = (degrees << 0x10) / 0x168;
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (enemy) {
+        enemy->StartMoveAtAngle(angle, frames);
     }
     return 0;
 }
 
-s32 func_ov003_02103ed0(UnkS32x7 *a0, s32 a1) {
-    CSkyEnemyObject *v1;
+s32 GetSkyEnemyAngleFromCameraSyscall(UnkS32x7 *args, s32 unused) {
+    CSkyEnemyObject *enemy;
 
-    v1 = FindSkyEnemyObject(a0->mUnk_00);
-    if (!v1) {
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (!enemy) {
         return 0;
     }
-    return (s16) (FX_Atan2Idx(-(v1->mWorldPosition.x - gSkyCameras[0].mPosition.x),
-                              -(v1->mWorldPosition.z - gSkyCameras[0].mPosition.z)) -
+    return (s16) (FX_Atan2Idx(-(enemy->mWorldPosition.x - gSkyCameras[0].mPosition.x),
+                              -(enemy->mWorldPosition.z - gSkyCameras[0].mPosition.z)) -
                   gSkyCameras[0].mAngles.y) *
                0x168 >>
            0x10;
 }
 
-s32 func_ov003_02103f30(UnkS32x7 *a0, s32 a1) {
-    CSkyEnemyObject *v1;
-    Vec3 *v2;
+s32 GetSkyEnemyAngleFromTargetSyscall(UnkS32x7 *args, s32 unused) {
+    CSkyEnemyObject *enemy;
+    Vec3 *target;
 
-    v1 = FindSkyEnemyObject(a0->mUnk_00);
-    if (!v1) {
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (!enemy) {
         return 0;
     }
-    v2 = gSkyCameras[0].mTarget;
-    return (s16) (FX_Atan2Idx(-(v1->mWorldPosition.x - v2->x), -(v1->mWorldPosition.z - v2->z)) -
+    target = gSkyCameras[0].mTarget;
+    return (s16) (FX_Atan2Idx(-(enemy->mWorldPosition.x - target->x), -(enemy->mWorldPosition.z - target->z)) -
                   gSkyCameras[0].mAngles.y) *
                0x168 >>
            0x10;
 }
 
-s32 func_ov003_02103f94(s32 *a0) {
-    CSkyEnemyObject *v1;
+// The drop away that follows the bounds test clears this flag again in the same call.
+s32 IsSkyEnemyOutOfMapSyscall(s32 *args) {
+    CSkyEnemyObject *enemy;
 
-    v1 = FindSkyEnemyObject(*a0);
-    return v1 ? v1->mFlags & 0x400000 : 0;
+    enemy = FindSkyEnemyObject(*args);
+    return enemy ? enemy->mFlags & 0x400000 : 0;
 }
 
-s32 func_ov003_02103fb4(s32 *a0) {
-    CSkyEnemyObject *v1;
+s32 DropSkyEnemyAwaySyscall(s32 *args) {
+    CSkyEnemyObject *enemy;
 
-    v1 = FindSkyEnemyObject(*a0);
-    if (v1) {
-        v1->func_ov003_021105c4();
+    enemy = FindSkyEnemyObject(*args);
+    if (enemy) {
+        enemy->StartDropAway();
     }
     return 0;
 }
 
-s32 func_ov003_02103fd4(UnkS32x7 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+BOOL IsSkyEnemyOutsideTargetArcSyscall(UnkS32x7 *args, s32 unused) {
+    s32 angleLimit;
+    s32 distanceLimit;
+    s32 angle;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    if (FindSkyEnemyObject(a0->mUnk_00) && GetSkyEnemyDistanceSyscall(a0, a1) < v2) {
-        v3 = func_ov003_02103f30(a0, a1);
-        if (v3 < 0) {
-            v3 = -v3;
+    angleLimit = args->mUnk_04;
+    distanceLimit = args->mUnk_08;
+    if (FindSkyEnemyObject(args->mUnk_00) && GetSkyEnemyDistanceSyscall(args, unused) < distanceLimit) {
+        angle = GetSkyEnemyAngleFromTargetSyscall(args, unused);
+        if (angle < 0) {
+            angle = -angle;
         }
-        if (v3 < v1) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-s32 func_ov003_0210402c(UnkS32x7 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    if (FindSkyEnemyObject(a0->mUnk_00) && GetSkyEnemyDistanceSyscall(a0, a1) < v2) {
-        v3 = func_ov003_02103ed0(a0, a1);
-        if (v3 < 0) {
-            v3 = -v3;
-        }
-        if (v3 < v1) {
-            return 0;
+        if (angle < angleLimit) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_ov003_02104084(UnkS32x7 *a0) {
-    s32 v1;
-    CSkyEnemyObject *v2;
+BOOL IsSkyEnemyOutsideCameraArcSyscall(UnkS32x7 *args, s32 unused) {
+    s32 angleLimit;
+    s32 distanceLimit;
+    s32 angle;
 
-    v1 = a0->mUnk_00;
-    SetSkyEnemyMapPositionSyscall(a0);
-    v2 = FindSkyEnemyObject(v1);
-    if (v2) {
-        struct Vec3 b0 = v2->mWorldPosition;
+    angleLimit = args->mUnk_04;
+    distanceLimit = args->mUnk_08;
+    if (FindSkyEnemyObject(args->mUnk_00) && GetSkyEnemyDistanceSyscall(args, unused) < distanceLimit) {
+        angle = GetSkyEnemyAngleFromCameraSyscall(args, unused);
+        if (angle < 0) {
+            angle = -angle;
+        }
+        if (angle < angleLimit) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
 
-        v2->mUnk_740.x = b0.x;
-        v2->mUnk_740.y = b0.y;
-        v2->mUnk_740.z = b0.z;
+s32 SetSkyEnemyPositionAndHomeSyscall(UnkS32x7 *args) {
+    s32 enemyId;
+    CSkyEnemyObject *enemy;
+
+    enemyId = args->mUnk_00;
+    SetSkyEnemyMapPositionSyscall(args);
+    enemy = FindSkyEnemyObject(enemyId);
+    if (enemy) {
+        struct Vec3 position = enemy->mWorldPosition;
+
+        enemy->mHomePos.x = position.x;
+        enemy->mHomePos.y = position.y;
+        enemy->mHomePos.z = position.z;
     }
     return 0;
 }
 
-s32 func_ov003_021040d8(s32 *a0) {
-    CSkyEnemyObject *v1;
+s32 StartSkyEnemyAppearSyscall(s32 *args) {
+    CSkyEnemyObject *enemy;
 
-    v1 = FindSkyEnemyObject(*a0);
-    if (v1) {
-        v1->func_ov003_0211099c();
+    enemy = FindSkyEnemyObject(*args);
+    if (enemy) {
+        enemy->StartAppear();
     }
     return 0;
 }
 
-s32 func_ov003_021040f8(s32 *a0) {
-    CSkyEnemyObject *v1;
+BOOL IsSkyEnemyScriptRunningSyscall(s32 *args) {
+    CSkyEnemyObject *enemy;
 
-    v1 = FindSkyEnemyObject(*a0);
-    if (v1) {
-        return (v1->mFlags & 0x10000000) != 0;
+    enemy = FindSkyEnemyObject(*args);
+    if (enemy) {
+        return (enemy->mFlags & 0x10000000) != 0;
+    }
+    return FALSE;
+}
+
+s32 DisableSkyEnemyTargetingSyscall(s32 *args) {
+    CSkyEnemyObject *enemy;
+
+    enemy = FindSkyEnemyObject(*args);
+    if (enemy) {
+        enemy->mFlags = enemy->mFlags | 0x2000;
     }
     return 0;
 }
 
-s32 func_ov003_02104128(s32 *a0) {
-    CSkyEnemyObject *v1;
+s32 FireSkyEnemyShotSyscall(UnkS32x7 *args) {
+    s32 enemyId;
+    s32 goalY;
+    s32 pointIndex;
+    s32 shotKind;
+    CSkyEnemyObject *enemy;
+    struct Vec2 goal;
 
-    v1 = FindSkyEnemyObject(*a0);
-    if (v1) {
-        v1->mFlags = v1->mFlags | 0x2000;
+    enemyId = args->mUnk_00;
+    goalY = args->mUnk_08 << 0xc;
+    goal.mX = args->mUnk_04 << 0xc;
+    goal.mY = goalY;
+    pointIndex = args->mUnk_0c;
+    shotKind = args->mUnk_10;
+    enemy = FindSkyEnemyObject(enemyId);
+    if (enemy) {
+        enemy->FireShot(&goal, pointIndex, shotKind);
     }
     return 0;
 }
 
-s32 func_ov003_0210414c(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CSkyEnemyObject *v5;
-    struct Vec2 b0;
-
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    b0.mX = a0->mUnk_04 << 0xc;
-    b0.mY = v2;
-    v3 = a0->mUnk_0c;
-    v4 = a0->mUnk_10;
-    v5 = FindSkyEnemyObject(v1);
-    if (v5) {
-        v5->func_ov003_021112fc(&b0, v3, v4);
-    }
-    return 0;
-}
-
-s32 func_ov003_021041a0(s32 *args) {
+s32 SetSkyShotParamsSyscall(s32 *args) {
     gCurrentSkyContext->mShotObjectManage->func_ov003_02112084(args[0], args[1], args[2], (u32) args[3] >> 1 << 0xc,
                                                                args[4], args[5], args[6]);
     return 0;
 }
 
-s32 func_ov003_021041f8(UnkS32x4 *a0) {
-    u16 v1;
-    s32 v2;
-    CSkyEnemyObject *v3;
-    struct Vec2 sp4;
+s32 SpawnSkyEnemyChargeEffectSyscall(UnkS32x4 *args) {
+    u16 duration;
+    s32 drawOrder;
+    CSkyEnemyObject *enemy;
+    struct Vec2 position;
 
-    sp4.mX = a0->mUnk_04 * 0x1000;
-    sp4.mY = a0->mUnk_08 * 0x1000;
-    v1 = a0->mUnk_0c;
-    v2 = 0xb80;
-    v3 = (FindSkyEnemyObject(a0->mUnk_00));
-    if (v3) {
-        v2 = v3->GetSortKey() + 1;
+    position.mX = args->mUnk_04 * 0x1000;
+    position.mY = args->mUnk_08 * 0x1000;
+    duration = args->mUnk_0c;
+    drawOrder = 0xb80;
+    enemy = (FindSkyEnemyObject(args->mUnk_00));
+    if (enemy) {
+        drawOrder = enemy->GetSortKey() + 1;
     }
-    gCurrentSkyContext->mShotObjectManage->func_ov003_021120fc(sp4, v1, v2);
+    gCurrentSkyContext->mShotObjectManage->func_ov003_021120fc(position, duration, drawOrder);
     return 0;
 }
 
@@ -269,145 +271,145 @@ s32 CSkyEnemyObject::GetSortKey() {
 void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6,
                          s32 a7);
 
-s32 func_ov003_02104284(UnkS32x8 *a0) {
-    s32 v1;
-    s32 v2;
-    u16 v5;
-    s32 v6;
-    CSkyEnemyObject *v7;
-    struct Vec2 sp20;
-    struct Vec2 sp18;
+s32 FireSkyEnemyRaySyscall(UnkS32x8 *args) {
+    s32 shotKind;
+    s32 damage;
+    u16 duration;
+    s32 drawOrder;
+    CSkyEnemyObject *enemy;
+    struct Vec2 start;
+    struct Vec2 goal;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_1c;
-    sp20.mX = a0->mUnk_08 << 0xc;
-    sp20.mY = a0->mUnk_0c << 0xc;
-    sp18.mX = a0->mUnk_10 << 0xc;
-    sp18.mY = a0->mUnk_14 << 0xc;
-    v5 = a0->mUnk_18;
-    v6 = 0xb80;
-    v7 = (FindSkyEnemyObject(a0->mUnk_00));
-    if (v7) {
-        v6 = v7->GetSortKey() + 1;
+    shotKind = args->mUnk_04;
+    damage = args->mUnk_1c;
+    start.mX = args->mUnk_08 << 0xc;
+    start.mY = args->mUnk_0c << 0xc;
+    goal.mX = args->mUnk_10 << 0xc;
+    goal.mY = args->mUnk_14 << 0xc;
+    duration = args->mUnk_18;
+    drawOrder = 0xb80;
+    enemy = (FindSkyEnemyObject(args->mUnk_00));
+    if (enemy) {
+        drawOrder = enemy->GetSortKey() + 1;
     }
-    gCurrentSkyContext->mShotObjectManage->func_ov003_02112160(v1, sp20, sp18, v5, v2, v6, 0);
+    gCurrentSkyContext->mShotObjectManage->func_ov003_02112160(shotKind, start, goal, duration, damage, drawOrder, 0);
     return 0;
 }
 
-s32 func_ov003_02104340(UnkS32x9 *a0) {
-    s32 v1;
-    u16 v5;
-    s32 v2;
-    u16 v6;
-    s32 v7;
-    CSkyShotObjectManage *v10;
-    CSkyEnemyObject *v8;
-    struct Vec2 sp20;
-    struct Vec2 sp18;
+s32 FireSkyEnemyChargedRaySyscall(UnkS32x9 *args) {
+    s32 shotKind;
+    u16 duration;
+    s32 damage;
+    u16 chargeFrames;
+    s32 drawOrder;
+    CSkyShotObjectManage *shotManage;
+    CSkyEnemyObject *enemy;
+    struct Vec2 start;
+    struct Vec2 goal;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_1c;
-    sp20.mX = a0->mUnk_08 << 0xc;
-    sp20.mY = a0->mUnk_0c << 0xc;
-    sp18.mX = a0->mUnk_10 << 0xc;
-    sp18.mY = a0->mUnk_14 << 0xc;
-    v5 = a0->mUnk_18;
-    v6 = a0->mUnk_20;
-    v7 = 0xb80;
-    v8 = (FindSkyEnemyObject(a0->mUnk_00));
-    if (v8) {
-        v7 = v8->GetSortKey() + 1;
+    shotKind = args->mUnk_04;
+    damage = args->mUnk_1c;
+    start.mX = args->mUnk_08 << 0xc;
+    start.mY = args->mUnk_0c << 0xc;
+    goal.mX = args->mUnk_10 << 0xc;
+    goal.mY = args->mUnk_14 << 0xc;
+    duration = args->mUnk_18;
+    chargeFrames = args->mUnk_20;
+    drawOrder = 0xb80;
+    enemy = (FindSkyEnemyObject(args->mUnk_00));
+    if (enemy) {
+        drawOrder = enemy->GetSortKey() + 1;
     }
-    v10 = gCurrentSkyContext->mShotObjectManage;
-    v10->func_ov003_021120fc(sp20, v6, v7);
-    v10->func_ov003_02112160(v1, sp20, sp18, v5, v2, v7, v6);
+    shotManage = gCurrentSkyContext->mShotObjectManage;
+    shotManage->func_ov003_021120fc(start, chargeFrames, drawOrder);
+    shotManage->func_ov003_02112160(shotKind, start, goal, duration, damage, drawOrder, chargeFrames);
     return 0;
 }
 
-s32 func_ov003_02104418(void) {
-    CSkyContext *v1 = gCurrentSkyContext;
-    Unk020031acB b0(v1->mPlayer.mUnk_698);
-    Unk020031acB b1(v1->mPlayer.mUnk_6a0);
+s32 StartSkyPlayerFadeInSyscall(void) {
+    CSkyContext *context = gCurrentSkyContext;
+    Unk020031acB endPosition(context->mPlayer.mUnk_698);
+    Unk020031acB startPosition(context->mPlayer.mUnk_6a0);
 
-    v1->mPlayer.func_ov003_0210cff4(b0, b1, -0x3c);
+    context->mPlayer.func_ov003_0210cff4(endPosition, startPosition, -0x3c);
     return 0;
 }
 
-s32 func_ov003_02104480(void) {
+BOOL IsSkyPlayerFadeInUnfinishedSyscall(void) {
     return gCurrentSkyContext->mPlayer.mUnk_258 != 3;
 }
 
-s32 func_ov003_021044a0(Vec2 *a0) {
-    CSkyContext *v1;
-    CSkyPlayer *v2;
+s32 SetSkyPlayerPositionSyscall(Vec2 *args) {
+    CSkyContext *context;
+    CSkyPlayer *player;
 
-    v1 = gCurrentSkyContext;
-    v2 = &v1->mPlayer;
-    v2->SetPositionXY(a0->mX << 0xc, a0->mY << 0xc);
-    v1->mPlayer.mScale = 0x1000;
-    v1->mPlayer.mViewDepth = 0xa646e;
+    context = gCurrentSkyContext;
+    player = &context->mPlayer;
+    player->SetPositionXY(args->mX << 0xc, args->mY << 0xc);
+    context->mPlayer.mScale = 0x1000;
+    context->mPlayer.mViewDepth = 0xa646e;
     return 0;
 }
 
-s32 func_ov003_021044ec(void) {
-    CSkyContext *v1;
-    CSkyPlayer *v2;
+s32 GetSkyPlayerXSyscall(void) {
+    CSkyContext *context;
+    CSkyPlayer *player;
 
-    v1 = gCurrentSkyContext;
-    v2 = &v1->mPlayer;
-    return v2->GetPosition()->mX >> 0xc;
+    context = gCurrentSkyContext;
+    player = &context->mPlayer;
+    return player->GetPosition()->mX >> 0xc;
 }
 
-s32 func_ov003_02104514(void) {
-    CSkyContext *v1;
-    CSkyPlayer *v2;
+s32 GetSkyPlayerYSyscall(void) {
+    CSkyContext *context;
+    CSkyPlayer *player;
 
-    v1 = gCurrentSkyContext;
-    v2 = &v1->mPlayer;
-    return v2->GetPosition()->mY >> 0xc;
+    context = gCurrentSkyContext;
+    player = &context->mPlayer;
+    return player->GetPosition()->mY >> 0xc;
 }
 
-s32 func_ov003_0210453c(void) {
-    CSkyContext *v1;
-    s32 v2;
+s32 EnableSkyControlSyscall(void) {
+    CSkyContext *context;
+    s32 state;
 
-    v1 = gCurrentSkyContext;
-    v2 = v1->mMode == SKY_MODE_GAME ? 0xc : 1;
-    v1->mPlayer.mUnk_258 = v2;
-    v1->mControls.mUnk_cd4 = v1->mControls.mUnk_cd4 | 0x80000000;
+    context = gCurrentSkyContext;
+    state = context->mMode == SKY_MODE_GAME ? 0xc : 1;
+    context->mPlayer.mUnk_258 = state;
+    context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 | 0x80000000;
     return 0;
 }
 
-s32 func_ov003_02104578(void) {
-    CSkyContext *v1;
+s32 DisableSkyControlSyscall(void) {
+    CSkyContext *context;
 
-    v1 = gCurrentSkyContext;
-    v1->mPlayer.mUnk_258 = 0;
-    v1->mControls.mUnk_cd4 = v1->mControls.mUnk_cd4 & -0x80000001;
+    context = gCurrentSkyContext;
+    context->mPlayer.mUnk_258 = 0;
+    context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 & -0x80000001;
     return 0;
 }
 
-s32 func_ov003_021045a0(UnkS32x3 *a0) {
-    s32 v1;
-    CSkyContext *v2;
-    Vec3 sp0;
+s32 MoveSkyPlayerByFramesSyscall(UnkS32x3 *args) {
+    s32 frames;
+    CSkyContext *context;
+    Vec3 goal;
 
-    v1 = a0->mUnk_08;
-    sp0.x = a0->mUnk_00 << 0xc;
-    sp0.y = a0->mUnk_04 << 0xc;
-    v2 = gCurrentSkyContext;
-    sp0.z = v2->mPlayer.mViewDepth;
-    v2->mPlayer.func_ov003_0210d198((UnkS32x3 *) &sp0, v1);
+    frames = args->mUnk_08;
+    goal.x = args->mUnk_00 << 0xc;
+    goal.y = args->mUnk_04 << 0xc;
+    context = gCurrentSkyContext;
+    goal.z = context->mPlayer.mViewDepth;
+    context->mPlayer.func_ov003_0210d198((UnkS32x3 *) &goal, frames);
     return 0;
 }
 
-s32 func_ov003_021045f0(s32 *args) {
-    struct UnkS32x3 b0;
+s32 MoveSkyPlayerWithDepthSyscall(s32 *args) {
+    struct UnkS32x3 goal;
 
-    b0.mUnk_00 = args[0] << 0xc;
-    b0.mUnk_04 = args[1] << 0xc;
-    b0.mUnk_08 = (args[2] << 0xc) + 0xa646e;
-    gCurrentSkyContext->mPlayer.func_ov003_0210d198(&b0, args[3]);
+    goal.mUnk_00 = args[0] << 0xc;
+    goal.mUnk_04 = args[1] << 0xc;
+    goal.mUnk_08 = (args[2] << 0xc) + 0xa646e;
+    gCurrentSkyContext->mPlayer.func_ov003_0210d198(&goal, args[3]);
     return 0;
 }
 
@@ -416,185 +418,185 @@ static inline void func_ov003_0210464c_inline_k(Vec2 *a0, s32 a1, s32 a2) {
     a0->mY = a2;
 }
 
-s32 func_ov003_0210464c(s32 *a0) {
-    Vec2 b0;
+s32 MoveSkyPlayerInArcSyscall(s32 *args) {
+    Vec2 goal;
 
-    func_ov003_0210464c_inline_k(&b0, a0[0] << 0xc, a0[1] << 0xc);
-    gCurrentSkyContext->mPlayer.func_ov003_0210d288(&b0, a0[2] << 0xc, a0[3]);
+    func_ov003_0210464c_inline_k(&goal, args[0] << 0xc, args[1] << 0xc);
+    gCurrentSkyContext->mPlayer.func_ov003_0210d288(&goal, args[2] << 0xc, args[3]);
     return 0;
 }
 
-s32 func_ov003_02104698(void) {
+BOOL IsSkyPlayerBusySyscall(void) {
     return gCurrentSkyContext->mPlayer.mUnk_258 != 0;
 }
 
-s32 func_ov003_021046b8(void) {
-    CSkyContext *v1;
+s32 StopSkyPlayerSyscall(void) {
+    CSkyContext *context;
 
-    v1 = gCurrentSkyContext;
-    v1->mPlayer.func_ov003_0210daac();
-    v1->mControls.mUnk_cd4 = v1->mControls.mUnk_cd4 & -0x80000001;
+    context = gCurrentSkyContext;
+    context->mPlayer.func_ov003_0210daac();
+    context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 & -0x80000001;
     return 0;
 }
 
-s32 func_ov003_021046e8(s32 *args) {
-    s32 v1;
+s32 TurnSkyPlayerSyscall(s32 *args) {
+    s32 degrees;
 
-    v1 = args[0];
-    gCurrentSkyContext->mPlayer.func_ov003_0210dae4((v1 << 0x10) / 0x168, args[1]);
+    degrees = args[0];
+    gCurrentSkyContext->mPlayer.func_ov003_0210dae4((degrees << 0x10) / 0x168, args[1]);
     return 0;
 }
 
-s32 func_ov003_0210472c(s32 *args) {
+s32 FlySkyPlayerForwardSyscall(s32 *args) {
     gCurrentSkyContext->mPlayer.func_ov003_0210db94(args[0] << 0xc, args[1] << 0xc);
     return 0;
 }
 
-s32 func_ov003_02104758(void) {
-    struct SkyStartParams *v1;
-    s32 v2;
-    s32 v3;
+s32 GetSkyPlayerVariantTwinSyscall(void) {
+    struct SkyStartParams *params;
+    s32 playerKind;
+    s32 playerKindAgain;
 
-    v1 = &gSkyStartParams;
-    v2 = v1->mPlayerKind;
-    return v2 == 1 || (v3 = v1->mPlayerKind) == 3;
+    params = &gSkyStartParams;
+    playerKind = params->mPlayerKind;
+    return playerKind == 1 || (playerKindAgain = params->mPlayerKind) == 3;
 }
 
-s32 func_ov003_0210477c(void) {
-    CSkyContext *v1;
+s32 EnableSkyPlayerHitsSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags | 0x80;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags | 0x80;
     return 0;
 }
 
-s32 func_ov003_0210479c(void) {
-    CSkyContext *v1;
+s32 DisableSkyPlayerHitsSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags & ~0x80;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags & ~0x80;
     return 0;
 }
 
-s32 func_ov003_021047bc(s32 *args) {
+s32 ShowSkyPlayerIconSyscall(s32 *args) {
     gCurrentSkyContext->mPlayer.func_ov003_0210dbcc(args[0]);
     return 0;
 }
 
-s32 func_ov003_021047e0(void) {
+s32 HideSkyPlayerIconSyscall(void) {
     gCurrentSkyContext->mPlayer.func_ov003_0210dc38();
     return 0;
 }
 
-s32 func_ov003_02104800(void) {
+BOOL IsSkyPlayerBoostingSyscall(void) {
     return (gCurrentSkyContext->mControls.mUnk_cd0 & 1) != 0;
 }
 
-s32 func_ov003_02104824(void) {
+s32 GetSkyCameraYawSyscall(void) {
     return gSkyCameras[0].mAngles.y * 0x168 >> 0x10;
 }
 
-s32 func_ov003_02104840(Vec2 *a0) {
-    CSkyContext *v3;
+s32 SetSkyPlayerFadeInEndSyscall(Vec2 *args) {
+    CSkyContext *context;
 
-    struct Vec2 w0;
+    struct Vec2 position;
 
-    w0.mX = a0->mX << 0xc;
-    w0.mY = a0->mY << 0xc;
-    struct Vec2 w1 = w0;
-    v3 = gCurrentSkyContext;
-    v3->mPlayer.mUnk_698.mX = w1.mX;
-    v3->mPlayer.mUnk_698.mY = w1.mY;
+    position.mX = args->mX << 0xc;
+    position.mY = args->mY << 0xc;
+    struct Vec2 positionCopy = position;
+    context = gCurrentSkyContext;
+    context->mPlayer.mUnk_698.mX = positionCopy.mX;
+    context->mPlayer.mUnk_698.mY = positionCopy.mY;
     return 0;
 }
 
-s32 func_ov003_02104884(Vec2 *a0) {
-    CSkyContext *v3;
+s32 SetSkyPlayerFadeInStartSyscall(Vec2 *args) {
+    CSkyContext *context;
 
-    struct Vec2 w0;
+    struct Vec2 position;
 
-    w0.mX = a0->mX << 0xc;
-    w0.mY = a0->mY << 0xc;
-    struct Vec2 w1 = w0;
-    v3 = gCurrentSkyContext;
-    v3->mPlayer.mUnk_6a0.mX = w1.mX;
-    v3->mPlayer.mUnk_6a0.mY = w1.mY;
+    position.mX = args->mX << 0xc;
+    position.mY = args->mY << 0xc;
+    struct Vec2 positionCopy = position;
+    context = gCurrentSkyContext;
+    context->mPlayer.mUnk_6a0.mX = positionCopy.mX;
+    context->mPlayer.mUnk_6a0.mY = positionCopy.mY;
     return 0;
 }
 
-s32 func_ov003_021048c8(s32 *args) {
-    s32 v1;
+s32 StartSkyPlayerRotationSyscall(s32 *args) {
+    s32 degrees;
 
-    v1 = args[0];
-    gCurrentSkyContext->mPlayer.func_ov003_0210dce8((v1 << 0x10) / 0x168, args[1]);
+    degrees = args[0];
+    gCurrentSkyContext->mPlayer.func_ov003_0210dce8((degrees << 0x10) / 0x168, args[1]);
     return 0;
 }
 
-s32 func_ov003_0210490c(void) {
+s32 GetSkyPlayerAngleSyscall(void) {
     return gCurrentSkyContext->mPlayer.mAngle * 0x168 >> 0x10;
 }
 
-s32 func_ov003_0210492c(s32 *args) {
-    s32 v1;
-    CSkyContext *v2;
+s32 SetSkyPlayerAnimSequenceSyscall(s32 *args) {
+    s32 sequence;
+    CSkyContext *context;
 
-    v1 = args[0];
-    v2 = gCurrentSkyContext;
-    if (v2->mPlayer.mUnk_8a0 != v1) {
-        v2->mPlayer.mUnk_8a4 = v1;
+    sequence = args[0];
+    context = gCurrentSkyContext;
+    if (context->mPlayer.mUnk_8a0 != sequence) {
+        context->mPlayer.mUnk_8a4 = sequence;
     }
     return 0;
 }
 
-s32 func_ov003_02104950(s32 *a0) {
-    struct Unkov003_02104950Z *v1;
-    s32 v2;
+BOOL IsSkyPlayerSequenceUnfinishedSyscall(s32 *args) {
+    struct SkyContextPlayerView *view;
+    BOOL isUnfinished;
 
-    v1 = (Unkov003_02104950Z *) gCurrentSkyContext;
-    v2 = 1;
-    if (*a0 != v1->mUnk_8b8) {
-        return v2;
+    view = (SkyContextPlayerView *) gCurrentSkyContext;
+    isUnfinished = TRUE;
+    if (*args != view->mPlayerAnimSequence) {
+        return isUnfinished;
     }
-    if ((v1->mUnk_200 & 0x1000000) != 0) {
-        v2 = 0;
+    if ((view->mPlayerFlags & 0x1000000) != 0) {
+        isUnfinished = FALSE;
     }
-    return v2;
+    return isUnfinished;
 }
 
-s32 func_ov003_02104980(void) {
+s32 GetSkyPlayerAnimSequenceSyscall(void) {
     return gCurrentSkyContext->mPlayer.mUnk_8a0;
 }
 
-s32 func_ov003_02104994(void) {
-    CSkyContext *v1;
+s32 ShowSkyPlayerShadowSyscall(void) {
+    CSkyContext *context;
 
-    v1 = gCurrentSkyContext;
-    v1->mPlayer.mFlags = v1->mPlayer.mFlags | SKY_ACTOR_HAS_SHADOW;
+    context = gCurrentSkyContext;
+    context->mPlayer.mFlags = context->mPlayer.mFlags | SKY_ACTOR_HAS_SHADOW;
     return 0;
 }
 
-s32 func_ov003_021049b4(void) {
-    CSkyContext *v1;
+s32 HideSkyPlayerShadowSyscall(void) {
+    CSkyContext *context;
 
-    v1 = gCurrentSkyContext;
-    v1->mPlayer.mFlags = v1->mPlayer.mFlags & ~SKY_ACTOR_HAS_SHADOW;
+    context = gCurrentSkyContext;
+    context->mPlayer.mFlags = context->mPlayer.mFlags & ~SKY_ACTOR_HAS_SHADOW;
     return 0;
 }
 
-s32 func_ov003_021049d4(s32 *args) {
+s32 SetSkyPlayerShadowSizeSyscall(s32 *args) {
     gCurrentSkyContext->mPlayer.mUnk_8b4.func_ov003_0210b4e0(args[0]);
     return 0;
 }
 
-s32 func_ov003_021049fc(s32 *args) {
+s32 StartSkyPlayerBobSyscall(s32 *args) {
     gCurrentSkyContext->mPlayer.func_ov003_0210df34(args[0] << 0xc, args[1]);
     return 0;
 }
 
-s32 func_ov003_02104a24(void) {
-    CSkyContext *v1;
+s32 StopSkyPlayerBobSyscall(void) {
+    CSkyContext *context;
 
-    v1 = gCurrentSkyContext;
-    v1->mPlayer.mFlags = v1->mPlayer.mFlags | 0x400000;
+    context = gCurrentSkyContext;
+    context->mPlayer.mFlags = context->mPlayer.mFlags | 0x400000;
     return 0;
 }

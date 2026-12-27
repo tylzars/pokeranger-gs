@@ -150,7 +150,7 @@ public:
     /* 0e60 */ UnkStruct_02113da0 mAreaMessage;
     /* 128c */ UnkStruct_ov003_02114138 mControls;
     /* 1f70 */ struct Unkov003_02115698 mCaption;
-    /* 1fd0 */ struct Unkov003_0210566c mScriptPlayer;
+    /* 1fd0 */ struct SkyScriptPlayer mScriptPlayer;
     /* 2228 */ struct Unkov003_0211617c *mAreaTriggers;
     // Bits, update / draw: 1 / 2 player, 0x10 / 0x20 enemies, 4 / 8 shots, 0x40 / 0x80 effects, 0x100 / 0x200 gauge,
     // 0x1000 / 0x2000 area message, 0x4000 / 0x8000 controls; update only: 0x10000 caption, 0x80000000 area triggers

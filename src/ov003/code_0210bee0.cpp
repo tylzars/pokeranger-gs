@@ -539,8 +539,8 @@ void CSkyPlayer::func_ov003_0210caf0() {
     v1 = mUnk_2bc;
     v1->mState = 6;
     v1->mFlags = v1->mFlags | 0x8000000;
-    v1->func_ov003_02110dac(0, 0x14);
-    v1->func_ov003_02110ce8(0, 0x14);
+    v1->StartRotation(0, 0x14);
+    v1->StartHeightChange(0, 0x14);
     mUnk_28c = mUnk_280.x;
     mUnk_290 = GetPosition()->mY;
     mUnk_294 = mUnk_280.z;
@@ -987,7 +987,7 @@ s32 CSkyPlayer::func_ov003_0210d938(CSkyEnemyObject *a1, s32 a2) {
 
     if ((mFlags & 0x80000000) == 0) {
         v1 = mUnk_2bc;
-        if (v1 && v1 != a1 && a2 < v1->mUnk_79c) {
+        if (v1 && v1 != a1 && a2 < v1->mFlatDepthFromTarget) {
             return 0;
         }
         mUnk_2bc = a1;

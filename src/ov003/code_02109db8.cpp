@@ -142,7 +142,7 @@ s32 CSkyActor::GetPerspectiveScale(Vec3 *a1) {
     return (0xa646e000 / (s64) v1);
 }
 
-s32 CSkyEnemyObject::func_ov003_0210a658(Vec3 *a1) {
+s32 CSkyEnemyObject::GetFlatDepthFromTarget(Vec3 *a1) {
     if ((mFlags & SKY_ACTOR_DEPTH_FROM_Z) != 0) {
         return -a1->z;
     }

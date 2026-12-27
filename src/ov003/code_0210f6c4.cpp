@@ -58,7 +58,7 @@ void CSkyEnemyObjectManage::func_ov003_0210f6e0(SkyCamera *a1) {
     v2 = 0;
     for (; v2 < mCapacity; v2++) {
         v3 = (CSkyEnemyObject *) AddActor(0, 1);
-        v3->func_ov003_0210fc8c(a1);
+        v3->Init(a1);
         v3->mUsesFixedSortKey = 1;
         v3->mFixedSortKey = 0xb00;
         v3->mDrawImp.mPolygonId = v1;
@@ -120,23 +120,23 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
         v1->mFlags = v1->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) | 0x2000000;
         v1->SetAnim(1, 0);
         v1->Disable();
-        v1->mUnk_76c = 0;
-        v1->mUnk_a00 = 0xb00;
+        v1->mDepthSpeed = 0;
+        v1->mUnusedA00 = 0xb00;
         if (v2->mMode == SKY_MODE_SKY) {
             v3 = (a5 >> 0xc) * 0x1980;
             sp10.mUnk_00 = a3 / 0x100 * 0x2200 - 0x1100000;
             sp10.mUnk_04 = a4;
             sp10.mUnk_08 = v3 / 0xc0 - 0xcc0 << 0xc;
         } else {
-            v1->mUnk_a30.mFlags = v1->mUnk_a30.mFlags | 0x80000000;
+            v1->mShadow.mFlags = v1->mShadow.mFlags | 0x80000000;
             v1->mFlags = v1->mFlags | SKY_ACTOR_DEPTH_FROM_Z;
             sp10.mUnk_00 = a3 - 0x80000;
             sp10.mUnk_04 = 0x60000 - a4;
             sp10.mUnk_08 = -a5;
         }
-        v1->mUnk_740.x = sp10.mUnk_00;
-        v1->mUnk_740.y = sp10.mUnk_04;
-        v1->mUnk_740.z = sp10.mUnk_08;
+        v1->mHomePos.x = sp10.mUnk_00;
+        v1->mHomePos.y = sp10.mUnk_04;
+        v1->mHomePos.z = sp10.mUnk_08;
         func_ov003_0210f810_inline_b(v1, sp10);
         v1->mViewDepth = v1->mCamera->GetViewDepth((Vec3 *) &sp10);
         switch (a6) {
@@ -145,7 +145,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
                 v1->mState = 8;
                 break;
             case 1:
-                v1->mUnk_a00 = 0xc00;
+                v1->mUnusedA00 = 0xc00;
                 v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD;
                 v1->mState = 9;
                 v1->mFlags = (v1->mFlags & ~SKY_ACTOR_HAS_SHADOW) | 4;
@@ -185,7 +185,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
             case 5:
                 v1->Enable();
                 v1->SetAnim(1, 0);
-                v1->mUnk_a00 = 0xc00;
+                v1->mUnusedA00 = 0xc00;
                 v1->mFlags = 0;
                 v1->mFlags = v1->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) | 0x43000000;
                 v1->mState = 0xd;

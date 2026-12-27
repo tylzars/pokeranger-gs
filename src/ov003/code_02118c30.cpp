@@ -40,7 +40,7 @@ void CStaffrollContext::Term() {
     mShotObjectManage->ReleaseActors();
     mActorDataManage.Release();
     mBackground.func_ov003_0210bc7c();
-    mScriptPlayer.func_ov003_02105708();
+    mScriptPlayer.Unload();
     gEnvEffectManage.ReleaseAll();
     mRollText.func_ov003_021193dc();
     for (v4 = 0; v4 < mMessageFileCount; v4++) {
@@ -123,8 +123,8 @@ void CStaffrollContext::InitBase(CScene *a1) {
     mEnemyObjectManage->func_ov003_0210f6e0(v5);
     mShotObjectManage->func_ov003_02111d68();
     mMapFileId = 0;
-    mScriptPlayer.func_ov003_021056ac(0x536);
-    mScriptPlayer.func_ov003_02105720();
+    mScriptPlayer.Load(0x536);
+    mScriptPlayer.Start();
     mEnvEffectManage->func_ov003_0210f150();
     {
         struct BgFiles v2;

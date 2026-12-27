@@ -9,7 +9,7 @@
 
 class CStaffrollContext;
 class CSkyContext;
-struct Unkov003_0210566c;
+struct SkyScriptPlayer;
 class CSkyContext;
 
 class CSkyNormalState : public CSkyState {

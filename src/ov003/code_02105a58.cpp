@@ -263,7 +263,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
                     v9->func_ov003_02112be4(2);
                 }
                 (gBinaryFileLoadManage)->SetAsync(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
-                a1->mScriptPlayer.func_ov003_0210576c("gameover");
+                a1->mScriptPlayer.StartFunction("gameover");
                 a1->mNextState = SKY_STATE_CAPTURE_AFTER;
             }
             break;
