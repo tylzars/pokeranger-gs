@@ -4,6 +4,5 @@
 #include "main/code_0203e6e4.h"
 #include "ov030/code_020d0b7c_ov030.h"
 
-struct Unkov030_020d5088B;
-struct Unk0200cef8;
-void func_ov030_020d51f0(Unk0200cef8 *a0, Unkov030_020d5088B *a1);
+class CSignMemoWindow;
+void func_ov030_020d51f0(CSignMemoWindow *a0, struct Unk020031ac *a1);

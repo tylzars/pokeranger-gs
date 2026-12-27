@@ -16,11 +16,9 @@
 
 struct Unk0200a910;
 class UnkStruct_0201fa34;
+class CSignMemoContext;
 class CSignMemoListState;
-struct Unkov030_020d05e0;
 struct Unkov030_020d0f5c;
-struct Unkov030_020d4494B;
-struct Unkov030_020d44f4Y;
 
 inline CFieldCaptureLine::~CFieldCaptureLine() {}
 
@@ -56,53 +54,31 @@ public:
     /* d4c */ u8 pad_d4c[0x4];
 };
 
-struct Unkov030_020d05e0 {
-    s32 func_ov030_020d08a8(s32 a1);
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ class CActorDataManage mUnk_18;
-    /* 50 */ u8 mUnk_50[0x4];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 pad_5c[0x4];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 pad_68[0x4];
-    /* 6c */ s32 mUnk_6c[8];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ u8 pad_90[0x4];
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-};
-
 class CSignMemoState {
 public:
-    virtual void func_v0(struct Unkov030_020d05e0 *a1) = 0;
-    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2) = 0;
-    virtual void func_v2(struct Unkov030_020d05e0 *a1, s32 a2);
+    virtual void func_v0(CSignMemoContext *a1) = 0;
+    virtual void func_v1(CSignMemoContext *a1, s32 a2) = 0;
+    virtual void func_v2(CSignMemoContext *a1, s32 a2);
     virtual void func_v3() = 0;
     virtual void func_v4() = 0;
-    virtual void func_v5(struct Unkov030_020d05e0 *a1) = 0;
+    virtual void func_v5(CSignMemoContext *a1) = 0;
 };
 
 class CSignMemoInputState : public CSignMemoState {
 public:
     CSignMemoInputState();
     ~CSignMemoInputState() {}
-    virtual void func_v0(struct Unkov030_020d05e0 *a1);
-    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
+    virtual void func_v0(CSignMemoContext *a1);
+    virtual void func_v1(CSignMemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov030_020d05e0 *a1);
+    virtual void func_v5(CSignMemoContext *a1);
     virtual void func_v6(s32 a1);
     virtual s32 func_v7(s32 a1);
-    virtual s32 func_v8(struct Unkov030_020d4494B *a1);
+    virtual s32 func_v8(CSignMemoContext *a1);
     virtual s32 func_v9();
-    virtual void func_v10(struct Unkov030_020d05e0 *a1, s32 a2);
-    virtual void func_v11(struct Unkov030_020d44f4Y *a1);
+    virtual void func_v10(CSignMemoContext *a1, s32 a2);
+    virtual void func_v11(CSignMemoContext *a1);
     virtual void func_v12();
     virtual void func_v13(s32 a1);
     virtual void func_v14();
@@ -131,10 +107,10 @@ class CSignMemoNewState : public CSignMemoInputState {
 public:
     CSignMemoNewState();
     ~CSignMemoNewState() {}
-    virtual void func_v0(struct Unkov030_020d05e0 *a1);
-    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
+    virtual void func_v0(CSignMemoContext *a1);
+    virtual void func_v1(CSignMemoContext *a1, s32 a2);
     virtual void func_v3();
-    virtual s32 func_v8(struct Unkov030_020d4494B *a1);
+    virtual s32 func_v8(CSignMemoContext *a1);
     virtual void func_v16();
     virtual void func_v17();
     void func_ov030_020d3fa0();
@@ -144,11 +120,11 @@ class CSignMemoOverwriteState : public CSignMemoInputState {
 public:
     CSignMemoOverwriteState();
     ~CSignMemoOverwriteState() {}
-    virtual void func_v0(struct Unkov030_020d05e0 *a1);
-    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
+    virtual void func_v0(CSignMemoContext *a1);
+    virtual void func_v1(CSignMemoContext *a1, s32 a2);
     virtual void func_v3();
-    virtual s32 func_v8(struct Unkov030_020d4494B *a1);
-    virtual void func_v11(struct Unkov030_020d44f4Y *a1);
+    virtual s32 func_v8(CSignMemoContext *a1);
+    virtual void func_v11(CSignMemoContext *a1);
     virtual void func_v16();
     virtual void func_v17();
 
@@ -168,11 +144,11 @@ class CSignMemoListState : public CSignMemoState {
 public:
     CSignMemoListState();
     ~CSignMemoListState() {}
-    virtual void func_v0(struct Unkov030_020d05e0 *a1);
-    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
+    virtual void func_v0(CSignMemoContext *a1);
+    virtual void func_v1(CSignMemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov030_020d05e0 *a1);
+    virtual void func_v5(CSignMemoContext *a1);
     void func_ov030_020d1564();
     void func_ov030_020d1864();
     void func_ov030_020d17ac(struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
@@ -182,7 +158,7 @@ public:
     void func_ov030_020d21e8();
     void func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov030_020d1ad0();
-    s32 func_ov030_020d226c(struct Unkov030_020d05e0 *a1);
+    s32 func_ov030_020d226c(CSignMemoContext *a1);
     void func_ov030_020d1ecc(s32 a1);
     void func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_ov030_020d2b4c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

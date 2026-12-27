@@ -81,7 +81,7 @@
 
 CSignMemoNewState::CSignMemoNewState() {}
 
-void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
+void CSignMemoNewState::func_v0(CSignMemoContext *param_1) {
     CSignMemoNewState *a0 = this;
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
@@ -96,9 +96,9 @@ void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
 
 CSignMemoNewState data_ov030_020f1100;
 
-void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
+void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
     CSignMemoNewState *a0 = this;
-    CSignMemoContext *a1 = (CSignMemoContext *) param_1;
+    CSignMemoContext *a1 = param_1;
     class UnkStruct_020b61b0 *v1;
     s32 v2;
     s32 v3;
@@ -114,7 +114,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v13;
 
     v1 = &data_020b61b0;
-    a0->CSignMemoInputState::func_v1((struct Unkov030_020d05e0 *) (a1), a2);
+    a0->CSignMemoInputState::func_v1(a1, a2);
     v2 = a0->mUnk_04;
     switch (v2) {
         case 5:
@@ -192,7 +192,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     }
 }
 
-s32 CSignMemoNewState::func_v8(struct Unkov030_020d4494B *a1) {
+s32 CSignMemoNewState::func_v8(CSignMemoContext *a1) {
     CSignMemoNewState *a0 = this;
     s32 v1;
     s32 v2;

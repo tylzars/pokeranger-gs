@@ -47,7 +47,7 @@ CSignMemoOverwriteState data_ov030_020f1d9c;
 
 CSignMemoOverwriteState::CSignMemoOverwriteState() {}
 
-void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
+void CSignMemoOverwriteState::func_v0(CSignMemoContext *a1) {
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(8);
@@ -60,7 +60,7 @@ void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
     mUnk_04 = 1;
 }
 
-void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
+void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v1 = &data_020b61b0;
     s32 v2;
     s32 v3;
@@ -153,7 +153,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
     }
 }
 
-s32 CSignMemoOverwriteState::func_v8(struct Unkov030_020d4494B *a1) {
+s32 CSignMemoOverwriteState::func_v8(CSignMemoContext *a1) {
     mUnk_0c->func_02020bc8();
     return mUnk_3c == a1->mUnk_9c;
 }
@@ -168,7 +168,7 @@ void CSignMemoOverwriteState::func_v3() {
     CSignMemoInputState::func_v3();
 }
 
-void CSignMemoOverwriteState::func_v11(struct Unkov030_020d44f4Y *a1) {
+void CSignMemoOverwriteState::func_v11(CSignMemoContext *a1) {
     struct Unk02010668 *v1;
     s32 v2;
     s32 v3;

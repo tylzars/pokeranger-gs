@@ -33,11 +33,6 @@
 #include "main/code_0203e000.h"
 #include "registers.h"
 
-struct Unkov030_020d5088B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 CSignMemoWindow::CSignMemoWindow() {}
 
 CSignMemoWindow::~CSignMemoWindow() {}
@@ -53,18 +48,18 @@ void CSignMemoWindow::func_ov030_020d51b4() {
     mUnk_cd4.func_0200ac0c();
 }
 
-static inline void set020d51f0(Unkov030_020d5088B *p, s32 x, s32 y) {
+static inline void set020d51f0(Unk020031ac *p, s32 x, s32 y) {
     p->mUnk_00 = x;
     p->mUnk_04 = y;
 }
 static inline s32 mode020d51f0() {
     return reg_GX_DISPCNT & 0x300010;
 }
-void func_ov030_020d51f0(Unk0200cef8 *a0, Unkov030_020d5088B *a1) {
+void func_ov030_020d51f0(CSignMemoWindow *a0, Unk020031ac *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov030_020d5088B sp0;
+    struct Unk020031ac sp0;
 
     v2 = a0->mUnk_ccc + a1->mUnk_00;
     v1 = a0->mUnk_cd0 + a1->mUnk_04;
@@ -79,7 +74,8 @@ void func_ov030_020d51f0(Unk0200cef8 *a0, Unkov030_020d5088B *a1) {
     sp0.mUnk_04 = v1 + 0x24000;
     a0->mUnk_c2c = v3;
     a0->mUnk_c30 = sp0.mUnk_04;
-    ((CFieldCaptureLine *) a0)->func_0203ed2c();
+    a0->func_0203ed2c();
     set020d51f0(&sp0, v2 + 0xc000, v1 + 0x3000);
-    func_0200b91c(a0->mUnk_c40, mode020d51f0(), (Unk0200b91c *) (&data_020aa7d4), &sp0);
+    CG2DCell &cell = *a0;
+    func_0200b91c(&cell, mode020d51f0(), (Unk0200b91c *) (&data_020aa7d4), (void *) &sp0);
 }

@@ -38,7 +38,7 @@ CSignMemoRegisterState data_ov030_020f3678;
 
 CSignMemoRegisterState::CSignMemoRegisterState() {}
 
-void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
+void CSignMemoRegisterState::func_v0(CSignMemoContext *param_1) {
     CActor *v2;
 
     CSignMemoInputState::func_v0(param_1);
@@ -52,7 +52,7 @@ void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
+void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
     class UnkStruct_020b61b0 *v1;
     s32 v2;
     s32 v3;
@@ -150,7 +150,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
     }
 }
 
-s32 CSignMemoRegisterState::func_v8(Unkov030_020d4494B *a1) {
+s32 CSignMemoRegisterState::func_v8(CSignMemoContext *a1) {
     mUnk_0c->func_02020bc8();
     return mUnk_3c == a1->mUnk_9c;
 }

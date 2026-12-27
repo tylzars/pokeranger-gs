@@ -10,10 +10,6 @@
 #include "main/code_0200d218.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov030_020d05e0;
-struct Unkov030_020d05e0Z;
-struct Unkov030_020d0790;
-struct Unkov030_020d1564Y;
 struct Unkov030_020d55c4;
 
 class CSignMemoContext {
@@ -22,6 +18,10 @@ public:
     virtual void *func_v0(s32 a1);
     void func_ov030_020d0700();
     void func_ov030_020d06dc();
+    void func_ov030_020d05e0();
+    void func_ov030_020d0640();
+    void func_ov030_020d0790();
+    s32 func_ov030_020d08a8(s32 a1);
 
     /* 04 */ struct Unk0200d080 mUnk_04;
     /* 18 */ CActorDataManage mUnk_18;
@@ -31,49 +31,13 @@ public:
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 pad_68[0x4];
-    /* 6c */ s32 mUnk_6c[8];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-};
-
-struct Unkov030_020d05e0Z {
-    void func_ov030_020d05e0();
-    void func_ov030_020d0640();
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[3];
-    /* 18 */ class CActorDataManage mUnk_18;
-    /* 50 */ u8 mUnk_50[0x8];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 pad_5c[1];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 pad_64[1];
     /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 pad_6c[10];
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-};
-
-struct Unkov030_020d0790 {
-    void func_ov030_020d0790();
-    /* 00 */ u8 pad_00[0x58];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 pad_5c[0x10];
     /* 6c */ s32 mUnk_6c[8];
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
-};
-
-struct Unkov030_020d1564Y {
-    /* 00 */ struct Unkov030_020d05e0 *mUnk_00;
-    /* 04 */ u8 pad_04[0x54];
-    /* 58 */ s32 mUnk_58;
+    /* 94 */ s32 mUnk_94;
+    /* 98 */ s32 mUnk_98;
+    /* 9c */ s32 mUnk_9c;
 };
 
 struct Unkov030_020d55c4 {
@@ -91,12 +55,12 @@ public:
     s32 func_ov030_020d09ac(s32 a1);
     s32 func_ov030_020d0a00(s32 a1);
     s32 func_ov030_020d0a58(s32 a1);
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ const struct Unkov030_020d55c4 *mUnk_00;
 };
 
 extern const struct Unkov030_020d55c4 data_ov030_020d55b8;
 extern const struct Unkov030_020d55c4 data_ov030_020d55c4[31];
-extern struct Unkov030_020d1564Y *data_ov030_020d5e20;
+extern CSignMemoContext *data_ov030_020d5e20;
 extern CSignMemoContext data_ov030_020d5e30;
 extern class CSignMemoListState data_ov030_020d5eec;
 extern class CSignMemoNewState data_ov030_020f1100;

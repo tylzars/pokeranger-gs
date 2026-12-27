@@ -54,10 +54,10 @@ void CSignMemoScene::func_v15() {
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0x1fc);
     data_020b617c.func_02021d6c(0x1fb);
-    ((struct Unkov030_020d05e0Z *) mUnk_14)->func_ov030_020d05e0();
+    mUnk_14->func_ov030_020d05e0();
     mUnk_14->mUnk_64 = mUnk_04;
     mUnk_14->mUnk_58 |= 8;
-    mUnk_10->func_v0((struct Unkov030_020d05e0 *) mUnk_14);
+    mUnk_10->func_v0(mUnk_14);
     mUnk_14->mUnk_54 = 0;
 }
 
@@ -79,23 +79,23 @@ s32 CSignMemoScene::func_v14(s32 a1, s32 a2) {
     s32 v2;
 
     if (mUnk_10 != 0) {
-        mUnk_10->func_v1((struct Unkov030_020d05e0 *) a1, 1);
+        mUnk_10->func_v1((CSignMemoContext *) a1, 1);
     }
     func_ov030_020d06d4(a1, 1, 0);
     if (mUnk_10 != 0) {
-        mUnk_10->func_v2((struct Unkov030_020d05e0 *) a1, 1);
+        mUnk_10->func_v2((CSignMemoContext *) a1, 1);
     }
     v2 = ((CSignMemoContext *) a1)->mUnk_54;
     if (v2 != 0) {
         v3 = (CSignMemoState *) ((CSignMemoContext *) a1)->func_v0(v2);
         if (v3 != mUnk_10) {
             if (mUnk_10 != 0) {
-                mUnk_10->func_v5((struct Unkov030_020d05e0 *) a1);
+                mUnk_10->func_v5((CSignMemoContext *) a1);
             }
             mUnk_10 = v3;
             ((CSignMemoContext *) a1)->mUnk_50 = v2;
             if (mUnk_10 != 0) {
-                mUnk_10->func_v0((struct Unkov030_020d05e0 *) a1);
+                mUnk_10->func_v0((CSignMemoContext *) a1);
             }
         }
         ((CSignMemoContext *) a1)->mUnk_54 = 0;
@@ -106,7 +106,7 @@ s32 CSignMemoScene::func_v14(s32 a1, s32 a2) {
     return v1;
 }
 
-void CSignMemoState::func_v2(struct Unkov030_020d05e0 *a1, s32 a2) {}
+void CSignMemoState::func_v2(CSignMemoContext *a1, s32 a2) {}
 
 void CSignMemoScene::func_v3() {
     func_v16();
@@ -133,12 +133,12 @@ void CSignMemoScene::func_v4() {
 }
 
 void CSignMemoScene::func_v7(s32 a1) {
-    struct Unkov030_020d0790 *v2;
+    CSignMemoContext *v2;
 
     if (mUnk_10) {
         mUnk_10->func_v4();
     }
-    v2 = (struct Unkov030_020d0790 *) mUnk_14;
+    v2 = mUnk_14;
     if (v2 == 0) {
         return;
     }

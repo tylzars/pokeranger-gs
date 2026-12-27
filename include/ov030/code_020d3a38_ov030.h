@@ -7,5 +7,3 @@
 class CSignMemoNewState;
 
 struct Unk01ff8050B;
-struct Unkov030_020d05e0;
-struct Unkov030_020d4494B;

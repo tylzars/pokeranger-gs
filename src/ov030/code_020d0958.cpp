@@ -45,7 +45,7 @@ UnkStruct_020d0958 data_ov030_020d5ed0;
 const struct Unkov030_020d55c4 data_ov030_020d55b8 = {0xfb, 5, 0, 0x25ab};
 
 UnkStruct_020d0958::UnkStruct_020d0958() {
-    *(const struct Unkov030_020d55c4 **) this = data_ov030_020d55c4;
+    mUnk_00 = data_ov030_020d55c4;
 }
 
 static inline u8 func_ov030_020d0968_inline(void) {
