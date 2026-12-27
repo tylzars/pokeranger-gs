@@ -350,7 +350,7 @@ _ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
 _ZTS11CWaterState kind:data(byte[14]) addr:0x020d8e18 weak
 _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
-@8195 kind:data(byte[5]) addr:0x020d8e58 local
+@8190 kind:data(byte[5]) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
 _ZTS16CWaterEventState kind:data(byte[19]) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80

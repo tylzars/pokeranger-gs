@@ -454,20 +454,20 @@ _ZTV14CDemoLogoState kind:data(any) addr:0x020dd2f4
 _ZTI14CDemoSignState kind:data(any) addr:0x020dd314 weak
 _ZTS14CDemoSignState kind:data(byte[17]) addr:0x020dd320 weak
 _ZTV14CDemoSignState kind:data(any) addr:0x020dd334
-@7493 kind:data(byte[11]) addr:0x020dd354 local
+@7488 kind:data(byte[11]) addr:0x020dd354 local
 _ZTI15CDemoWaterState kind:data(any) addr:0x020dd360 weak
 _ZTS15CDemoWaterState kind:data(byte[18]) addr:0x020dd36c weak
 _ZTV15CDemoWaterState kind:data(any) addr:0x020dd380
-@7453 kind:data(any) addr:0x020dd3a0 local
+@7448 kind:data(any) addr:0x020dd3a0 local
 _ZTI13CDemoSkyState kind:data(any) addr:0x020dd3ac weak
 _ZTS13CDemoSkyState kind:data(any) addr:0x020dd3b8 weak
 _ZTV13CDemoSkyState kind:data(any) addr:0x020dd3c8
-@7464 kind:data(byte[10]) addr:0x020dd3e8 local
+@7459 kind:data(byte[10]) addr:0x020dd3e8 local
 _ZTI15CDemoTitleState kind:data(any) addr:0x020dd3f4 weak
 _ZTS15CDemoTitleState kind:data(byte[18]) addr:0x020dd400 weak
 _ZTV15CDemoTitleState kind:data(any) addr:0x020dd414
-@7488 kind:data(byte[5]) addr:0x020dd434 local
-@7489 kind:data(any) addr:0x020dd43c local
+@7483 kind:data(byte[5]) addr:0x020dd434 local
+@7484 kind:data(any) addr:0x020dd43c local
 _ZTI14CDemoMenuState kind:data(any) addr:0x020dd448 weak
 _ZTS14CDemoMenuState kind:data(byte[17]) addr:0x020dd454 weak
 _ZTV14CDemoMenuState kind:data(any) addr:0x020dd468

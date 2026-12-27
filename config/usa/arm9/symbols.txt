@@ -5331,9 +5331,9 @@ _ZTS28CMapPlacementDataLayerObject kind:data(byte[31]) addr:0x020a48c8 weak
 _ZTS28CMapPlacementDataLayerShadow kind:data(byte[31]) addr:0x020a48e8 weak
 _ZTS32CMapPlacementDataLayerStartPoint kind:data(byte[35]) addr:0x020a4908 weak
 _ZTS35CMapPlacementDataLayerWallAttribute kind:data(byte[38]) addr:0x020a492c weak
-@5966 kind:data(any) addr:0x020a4954 local
-@5967 kind:data(any) addr:0x020a4958 local
-@5968 kind:data(any) addr:0x020a495c local
+@5961 kind:data(any) addr:0x020a4954 local
+@5962 kind:data(any) addr:0x020a4958 local
+@5963 kind:data(any) addr:0x020a495c local
 _ZTI25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4960 weak
 _ZTS25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a496c weak
 _ZTV25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4988
@@ -5828,7 +5828,7 @@ data_020ab014 kind:bss(size=0x210) addr:0x020ab014
 data_020ab224 kind:bss addr:0x020ab224
 @2481 kind:bss addr:0x020ab228 local
 data_020ab234 kind:bss(size=0x210) addr:0x020ab234
-@2398 kind:bss addr:0x020ab444 local
+@2395 kind:bss addr:0x020ab444 local
 gDLChainProcessor kind:bss(size=0x24) addr:0x020ab450
 @4142 kind:bss addr:0x020ab474 local
 @4143 kind:bss addr:0x020ab480 local
