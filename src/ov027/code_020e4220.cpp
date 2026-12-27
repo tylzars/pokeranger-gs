@@ -77,24 +77,24 @@ void RangerNetButton::func_ov027_020e4350(s32 a1) {
     v1->SetButtonVisible(0, mThirdMarkerId, 0);
 }
 
-void func_ov027_020e4408(Deque *a0, UnkS32x5 *a1, s32 a2) {
+void Deque::func_ov027_020e4408(const RangerNetCommand &a1, Unkov027_020e40a4E a2) {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mBlocks.mCount;
+    v1 = mBlocks.mCount;
     v2 = v1 == 0 ? 0 : (v1 - 1) * 0x33;
-    if (v2 - (a0->mStart + a0->mSize) == 0) {
-        a0->func_ov027_020e44a8(1);
+    if (v2 - (mStart + mSize) == 0) {
+        func_ov027_020e44a8(1);
     }
-    struct UnkS32x5 *v3 = a0->func_ov027_020e52d0(a0->mSize).mElement;
+    RangerNetCommand *v3 = func_ov027_020e52d0(mSize).mElement;
     if (v3) {
-        v3->mUnk_00 = a1->mUnk_00;
-        v3->mUnk_04 = a1->mUnk_04;
-        v3->mUnk_08 = a1->mUnk_08;
-        v3->mUnk_0c = a1->mUnk_0c;
-        v3->mUnk_10 = a1->mUnk_10;
+        v3->mType = a1.mType;
+        v3->mDelay = a1.mDelay;
+        v3->mArg0 = a1.mArg0;
+        v3->mArg1 = a1.mArg1;
+        v3->mArg2 = a1.mArg2;
     }
-    a0->mSize = a0->mSize + 1;
+    mSize = mSize + 1;
 }
 
 static inline u32 func_ov027_020e44a8_inline() {

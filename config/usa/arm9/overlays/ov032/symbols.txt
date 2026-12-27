@@ -25,7 +25,7 @@ _ZN24CDownloadMissionEndSceneD1Ev kind:function(arm,size=0x1c) addr:0x020d146c w
 _ZTI26CDownloadMissionStartScene kind:data(any) addr:0x020d14a0 weak
 _ZTS26CDownloadMissionStartScene kind:data(byte[29]) addr:0x020d14ac weak
 _ZTV26CDownloadMissionStartScene kind:data(any) addr:0x020d14cc
-@5661 kind:data(any) addr:0x020d150c local
+@5670 kind:data(any) addr:0x020d150c local
 _ZTI28CDownloadMissionRestartScene kind:data(any) addr:0x020d1518 weak
 _ZTS28CDownloadMissionRestartScene kind:data(byte[31]) addr:0x020d1524 weak
 _ZTV28CDownloadMissionRestartScene kind:data(any) addr:0x020d1544

@@ -227,8 +227,8 @@ void RangerNetButton::Init(CRangerNetScene *scene, MenuManager *menuManager, Mes
     mDelayTimer = 0;
 }
 
-static inline Unkov027_020e3ac0 &Update_inline(Deque *v1) {
-    return ((Unkov027_020e3ac0 *) v1->mBlocks.func_ov027_020dec64_inline(v1->mStart / 0x33u))[v1->mStart % 0x33u];
+static inline RangerNetCommand &Update_inline(Deque *v1) {
+    return ((RangerNetCommand *) v1->mBlocks.func_ov027_020dec64_inline(v1->mStart / 0x33u))[v1->mStart % 0x33u];
 }
 
 void RangerNetButton::Update() {
@@ -243,13 +243,13 @@ void RangerNetButton::Update() {
         if (mIsWaiting != FALSE) {
             return;
         }
-        Unkov027_020e3ac0 item = Update_inline(&mCommands);
+        RangerNetCommand item = Update_inline(&mCommands);
         mCommands.func_ov027_020e4984(1, Unkov027_020e3a00E());
-        mCommand = item.mUnk_00;
-        mDelayTimer = item.mUnk_04;
-        mArg0 = item.mUnk_08;
-        mArg1 = item.mUnk_0c;
-        mArg2 = item.mUnk_10;
+        mCommand = item.mType;
+        mDelayTimer = item.mDelay;
+        mArg0 = item.mArg0;
+        mArg1 = item.mArg1;
+        mArg2 = item.mArg2;
         RunCommand();
         return;
     }
@@ -451,23 +451,9 @@ void RangerNetButton::Hide() {
     mMenuManager->SetButtonVisible(0, mThirdMarkerId, 0);
 }
 
-struct RangerNetCommand {
-    /* 00 */ s32 mType;
-    /* 04 */ s32 mDelay;
-    /* 08 */ UnkS32x3 mArgs;
-};
-
-struct Unkov027_020e40a4E {};
-
-// non-matching: sched
+// non-matching: regs
 void RangerNetButton::QueueCommand(s32 a1, s32 a2, struct UnkS32x3 a3) {
-    const Unkov027_020e40a4E &tag = Unkov027_020e40a4E();
-    struct RangerNetCommand sp4;
-
-    sp4.mArgs = a3;
-    sp4.mType = a1;
-    sp4.mDelay = a2;
-    ((void (*)(...)) func_ov027_020e4408)(&mCommands, &sp4, tag);
+    mCommands.func_ov027_020e4408(RangerNetCommand(a1, a2, a3), Unkov027_020e40a4E());
 }
 
 void RangerNetButton::RunCommand() {

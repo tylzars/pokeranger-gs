@@ -106,6 +106,6 @@ struct CommandDequeRef Deque::func_ov027_020e52d0(u32 a1) {
     a1 += mStart;
     CircularDequeIterator v1 = mBlocks.func_ov027_020dec64_inline3().Advance_inline5(a1 / 0x33);
     CircularDequeIterator v2 = v1;
-    UnkS32x5 *v3 = mBlocks.mCount == 0 ? 0 : (UnkS32x5 *) *v2.mPtr;
+    RangerNetCommand *v3 = mBlocks.mCount == 0 ? 0 : (RangerNetCommand *) *v2.mPtr;
     return CommandDequeRef(v2, v3 + a1 % 0x33);
 }

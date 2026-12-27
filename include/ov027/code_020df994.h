@@ -209,11 +209,28 @@ struct DequeElementRef {
     /* 10 */ s32 *mElement;
 };
 
+// one queued step of a Ranger Net button
+struct RangerNetCommand {
+    RangerNetCommand(s32 type, s32 delay, const UnkS32x3 &args)
+        : mType(type), mDelay(delay), mArg0(args.mUnk_00), mArg1(args.mUnk_04), mArg2(args.mUnk_08) {}
+    RangerNetCommand(const RangerNetCommand &a)
+        : mType(a.mType), mDelay(a.mDelay), mArg0(a.mArg0), mArg1(a.mArg1), mArg2(a.mArg2) {}
+    ~RangerNetCommand() {}
+
+    /* 00 */ s32 mType;
+    /* 04 */ s32 mDelay;
+    /* 08 */ s32 mArg0;
+    /* 0c */ s32 mArg1;
+    /* 10 */ s32 mArg2;
+};
+
+struct Unkov027_020e40a4E {};
+
 struct CommandDequeRef {
-    CommandDequeRef(const CircularDequeIterator &a, UnkS32x5 *b) : mBlock(a), mElement(b) {}
+    CommandDequeRef(const CircularDequeIterator &a, RangerNetCommand *b) : mBlock(a), mElement(b) {}
 
     /* 00 */ CircularDequeIterator mBlock;
-    /* 10 */ UnkS32x5 *mElement;
+    /* 10 */ RangerNetCommand *mElement;
 };
 
 struct Unkov027_020df91cC;
@@ -234,6 +251,7 @@ struct Deque {
     void PopFront(s32 a1, DequeTag a2);
     void ReserveBack(u32 a1);
     struct Deque *Release();
+    void func_ov027_020e4408(const RangerNetCommand &a1, Unkov027_020e40a4E a2);
     void func_ov027_020e44a8(u32 a1);
     void func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2);
     struct Deque *func_ov027_020e4a28();
