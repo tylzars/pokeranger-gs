@@ -304,13 +304,13 @@ void CSkyEnemyObject::UpdateAppearOnAdd() {
 struct P478 {
     s32 x, y;
 };
-static inline s32 len478(struct P478 p) {
-    return ComputeApproxLength(p.x, p.y);
+static inline s32 len478(struct P478 offset) {
+    return ComputeApproxLength(offset.x, offset.y);
 }
-static inline void set478(Vec3 *d, Vec3 v) {
-    d->x = v.x;
-    d->y = v.y;
-    d->z = v.z;
+static inline void set478(Vec3 *destination, Vec3 vector) {
+    destination->x = vector.x;
+    destination->y = vector.y;
+    destination->z = vector.z;
 }
 s32 CSkyEnemyObject::UpdateReappear() {
     BOOL isPitchChanging;

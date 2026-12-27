@@ -168,9 +168,9 @@ struct Quad_b4f4 {
     struct V_b4f4 xy;
     struct V_b4f4 zw;
 };
-static inline void set_xy_b4f4(struct Circle *d, s32 x, s32 y) {
-    d->mY = y;
-    d->mX = x;
+static inline void set_xy_b4f4(struct Circle *circle, s32 x, s32 y) {
+    circle->mY = y;
+    circle->mX = x;
 }
 BOOL CapturePartyAssist::CheckHitsTaken() {
     CCapturePokemonManage *pokemonManage;

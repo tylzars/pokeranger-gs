@@ -43,11 +43,11 @@
 #include "fs_file_seek.h"
 
 static inline void ClearU16Pair(PointU16 *pair) {
-    PointU16 t __attribute__((aligned(4)));
-    PointU16 *p = &t;
-    p->mX = 0;
-    p->mY = 0;
-    *pair = t;
+    PointU16 zeroPoint __attribute__((aligned(4)));
+    PointU16 *zeroPointPtr = &zeroPoint;
+    zeroPointPtr->mX = 0;
+    zeroPointPtr->mY = 0;
+    *pair = zeroPoint;
 }
 
 CTouchPanel::CTouchPanel() {

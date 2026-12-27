@@ -13,11 +13,11 @@ InetConnect::InetConnect() {
 }
 
 InetConnect::~InetConnect() {
-    void *v1;
+    void *work;
 
-    v1 = mDwcWork;
-    if (v1 != 0) {
-        FreeMemory(v1);
+    work = mDwcWork;
+    if (work != 0) {
+        FreeMemory(work);
     }
 }
 
@@ -25,17 +25,17 @@ void InetConnect::func_ov004_0226c034() {
     mDwcWork = 0;
 }
 
-s32 func_ov004_0226c040(void *a0) {
-    void *v1;
-    s32 v2;
+s32 func_ov004_0226c040(void *unused) {
+    void *work;
+    s32 result;
 
-    v1 = AllocMemory(0x700, 0x20);
-    v2 = DWC_Init(v1);
+    work = AllocMemory(0x700, 0x20);
+    result = DWC_Init(work);
     DWC_ClearError();
-    if (v1 != 0) {
-        FreeMemory(v1);
+    if (work != 0) {
+        FreeMemory(work);
     }
     data_ov004_022b32b8.CHeap::Create(data_ov004_022b3340, 0x3c000);
     DWC_SetMemFunc((void *(*) (u32, u32, s32)) AllocDwcMemory, (void (*)(u32, void *, u32)) FreeDwcMemory);
-    return v2;
+    return result;
 }

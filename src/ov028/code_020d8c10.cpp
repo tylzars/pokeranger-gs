@@ -98,24 +98,25 @@ void CDemoWaterState::Enter(CDemoContext *contextParam) {
 }
 
 // non-matching: sched
-void CDemoWaterState::Proc(CDemoContext *param_1, s32 a2) {
-    CDemoContext *a1 = param_1;
-    s32 v2;
-    s32 v3;
+void CDemoWaterState::Proc(CDemoContext *contextArg, s32 frames) {
+    CDemoContext *context = contextArg;
+    s32 cameraX;
+    s32 state;
 
-    v2 = a1->mCamera.mView.mPos.mX;
-    mMap.ScrollToCenter(a2, v2 >> 0xc, (a1->mCamera.mView.mPos.mY >> 0xc) + 0x60, v2, a1->mCamera.mView.mPos.mY);
-    v3 = mState;
-    switch (v3) {
+    cameraX = context->mCamera.mView.mPos.mX;
+    mMap.ScrollToCenter(frames, cameraX >> 0xc, (context->mCamera.mView.mPos.mY >> 0xc) + 0x60, cameraX,
+                        context->mCamera.mView.mPos.mY);
+    state = mState;
+    switch (state) {
         case DEMO_WATER_STATE_SCRIPT:
-            if (a1->mScriptPlayer.Update() == 2) {
-                a1->mNextState = DEMO_STATE_SKY;
+            if (context->mScriptPlayer.Update() == 2) {
+                context->mNextState = DEMO_STATE_SKY;
                 return;
             }
-            if (PlaySoundIfInputPressed(a1, 0x2fff) != TRUE) {
+            if (PlaySoundIfInputPressed(context, 0x2fff) != TRUE) {
                 return;
             }
-            a1->mFlags = a1->mFlags & ~DEMO_FLAG_KEEP_STREAM;
+            context->mFlags = context->mFlags & ~DEMO_FLAG_KEEP_STREAM;
             gSoundManager.StopSeqArc(0xce, 4);
             gScreenFaders.StartFadeOut(0, 4, 2);
             gScreenFaders.StartFadeOut(1, 4, 2);
@@ -123,7 +124,7 @@ void CDemoWaterState::Proc(CDemoContext *param_1, s32 a2) {
             break;
         case DEMO_WATER_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                a1->mNextState = DEMO_STATE_TITLE;
+                context->mNextState = DEMO_STATE_TITLE;
             }
             break;
     }

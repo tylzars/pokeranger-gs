@@ -21,8 +21,8 @@ const struct AlphaFadePreset gFadeOutPresets[7] = {{2, {0, 0, 0, 0x10}, 0, 0x100
                                                    {2, {0, 0, 0, 0x10}, -128, 0},   {2, {0, 0, 0, 0x10}, -64, 0},
                                                    {2, {0, 0, 0, 0x10}, -32, 0}};
 
-static inline s32 FX_Div_i(s32 a, s32 b) {
-    return (((s64) a << 12) / b);
+static inline s32 FX_Div_i(s32 numerator, s32 denominator) {
+    return (((s64) numerator << 12) / denominator);
 }
 
 void ScaleAnim::AdvanceRandomly(s32 range) {
@@ -250,37 +250,37 @@ static inline s32 Frames_i(s32 alpha) {
     return FX_Div_i(alpha << 0xc, 0x1f000);
 }
 // non-matching: regs
-void EnvEffectParamRecord::InitFade(struct AlphaRamp *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    const struct AlphaFadePreset *v3;
+void EnvEffectParamRecord::InitFade(struct AlphaRamp *ramp, s32 isFadeIn) {
+    s32 alpha;
+    s32 fadeKind;
+    const struct AlphaFadePreset *presets;
 
-    if (a2 == 1) {
-        v1 = mAlpha;
-        v2 = mFadeInKind;
-        v3 = gFadeInPresets;
+    if (isFadeIn == 1) {
+        alpha = mAlpha;
+        fadeKind = mFadeInKind;
+        presets = gFadeInPresets;
     } else {
-        v1 = mFadeOutAlpha;
-        v2 = mFadeOutKind;
-        v3 = gFadeOutPresets;
+        alpha = mFadeOutAlpha;
+        fadeKind = mFadeOutKind;
+        presets = gFadeOutPresets;
     }
-    s32 v5 = Frames_i(v1);
-    if (v2 == 0) {
-        a1->mMode = ALPHA_RAMP_HOLD;
+    s32 level = Frames_i(alpha);
+    if (fadeKind == 0) {
+        ramp->mMode = ALPHA_RAMP_HOLD;
     } else {
-        a1->mMode = v3[v2].mMode;
+        ramp->mMode = presets[fadeKind].mMode;
     }
-    a1->mUnused02 = 0;
-    a1->mLevel = v5;
-    a1->mLevelPerFrame = v3[v2].mLevelPerFrame;
-    a1->mGoalLevel = v3[v2].mGoalLevel;
-    s32 m = FX_Div_i(mMaxAlpha << 0xc, 0x1f000);
-    if (a1->mGoalLevel > (s16) m) {
-        a1->mGoalLevel = m;
+    ramp->mUnused02 = 0;
+    ramp->mLevel = level;
+    ramp->mLevelPerFrame = presets[fadeKind].mLevelPerFrame;
+    ramp->mGoalLevel = presets[fadeKind].mGoalLevel;
+    s32 maxLevel = FX_Div_i(mMaxAlpha << 0xc, 0x1f000);
+    if (ramp->mGoalLevel > (s16) maxLevel) {
+        ramp->mGoalLevel = maxLevel;
     }
-    a1->mAlpha = FX_Mul(a1->mLevel, 0x1f000) >> 12;
-    if (a1->mAlpha > 0x1f || a1->mAlpha == 0) {
-        a1->mAlpha = 1;
+    ramp->mAlpha = FX_Mul(ramp->mLevel, 0x1f000) >> 12;
+    if (ramp->mAlpha > 0x1f || ramp->mAlpha == 0) {
+        ramp->mAlpha = 1;
     }
 }
 

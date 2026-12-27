@@ -28,7 +28,7 @@ static inline void InitCellBank(struct ActorCellBank *bank, s32 charsIndex, u32 
 
 CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive, struct ActorFileHeader *header,
                              CActorDLCell **cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
-                             s32 cellBuffer, s32 a9) {
+                             s32 cellBuffer, s32 unused) {
     unsigned long firstCellFile = header->mFirstCellFileIndex;
     struct ActorCellBankInfo *infos = header->mCellBankInfos;
     s32 workSize = 0;

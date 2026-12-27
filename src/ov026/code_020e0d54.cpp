@@ -414,8 +414,8 @@ void InitQuestResultTextBoxes(CMultiPlayMenuScene *scene) {
 
 void NopQuestResultScene(void *scene) {}
 
-static inline s32 sel(s32 a, s32 i) {
-    return a - 3 == i;
+static inline s32 sel(s32 questState, s32 i) {
+    return questState - 3 == i;
 }
 void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
     s32 i;

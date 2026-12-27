@@ -416,84 +416,85 @@ s32 CCommuFieldUpperNormal::UpdatePlayers() {
 }
 
 // non-matching: regs, order
-void CCommuFieldUpperNormal::SetupPlayerSlot(s32 a1, s32 a2) {
-    s32 v2;
-    CMenu *v3 = mMenuManager->mScreens[1].mCurrentMenu;
-    if (v3 == NULL) {
+void CCommuFieldUpperNormal::SetupPlayerSlot(s32 slot, s32 aid) {
+    s32 shownAid;
+    CMenu *menu = mMenuManager->mScreens[1].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    if (a2 < 0) {
-        if (a1 > 0) {
-            mMenuManager->ClearLabel(1, gCommuNameLabelIds[a1], 0);
-            v3->QueueScreenCopy(gCommuEmptySlotCopies[a1 - 1]);
-            s32 v4 = gCommuValueMarkIds[a1];
+    if (aid < 0) {
+        if (slot > 0) {
+            mMenuManager->ClearLabel(1, gCommuNameLabelIds[slot], 0);
+            menu->QueueScreenCopy(gCommuEmptySlotCopies[slot - 1]);
+            s32 buttonId = gCommuValueMarkIds[slot];
             for (s32 i = 0; i < 3; i++) {
-                mMenuManager->SetButtonVisible(1, v4 + i, FALSE);
+                mMenuManager->SetButtonVisible(1, buttonId + i, FALSE);
             }
-            v4 = gCommuLevelButtonIds[a1];
+            buttonId = gCommuLevelButtonIds[slot];
             for (s32 j = 0; j < 3; j++) {
-                mMenuManager->SetButtonVisible(1, v4 + j, FALSE);
+                mMenuManager->SetButtonVisible(1, buttonId + j, FALSE);
             }
             return;
         }
-    } else if (a1 > 0) {
-        v3->QueueScreenCopy(gCommuUsedSlotCopies[a1 - 1]);
-        ShowPlayerLevel(a2, gCommuLevelButtonIds[a1], 0x1e);
+    } else if (slot > 0) {
+        menu->QueueScreenCopy(gCommuUsedSlotCopies[slot - 1]);
+        ShowPlayerLevel(aid, gCommuLevelButtonIds[slot], 0x1e);
     } else {
-        ShowPlayerLevel(a2, 0x27, 0xf);
+        ShowPlayerLevel(aid, 0x27, 0xf);
     }
-    PlacePlayerValueMarks(a2, gCommuValueMarkIds[a1]);
-    s32 v5 = mCommuDataManager->GetAid();
-    s32 v6 = -1;
-    v2 = -1;
-    switch (a1) {
+    PlacePlayerValueMarks(aid, gCommuValueMarkIds[slot]);
+    s32 ownAid = mCommuDataManager->GetAid();
+    s32 slotCopyIndex = -1;
+    shownAid = -1;
+    switch (slot) {
         case 0:
-            v6 = v5;
-            v2 = v5;
+            slotCopyIndex = ownAid;
+            shownAid = ownAid;
             break;
         case 1:
         case 2:
         case 3:
-            v2 = a2;
-            v6 = a2 + a1 * 4;
+            shownAid = aid;
+            slotCopyIndex = aid + slot * 4;
             break;
     }
-    if (v6 >= 0) {
-        s32 v7 = gCommuSlotCopies[0][v6];
-        if (v7 >= 0) {
-            v3->QueueScreenCopy(v7);
+    if (slotCopyIndex >= 0) {
+        s32 screenCopyId = gCommuSlotCopies[0][slotCopyIndex];
+        if (screenCopyId >= 0) {
+            menu->QueueScreenCopy(screenCopyId);
         }
     }
-    if (a1 > 0 && v2 >= 0) {
-        struct CommuPlayer *v8 = &gCommuData.mPlayers[(u8) a2];
-        mStateButtons[a1]->mCell.mPaletteNumber = v2;
-        s32 v9 = v8->mPlayerSex;
-        if (v9 != mShownPlayerSexes[a1]) {
-            mShownPlayerSexes[a1] = v9;
-            s32 v10 = (v2 + 2) << 5;
-            NNS_GfdRegisterNewVramTransferTask(0x1e, v10, mStateIconPalettes + ((v9 == 0 ? v2 : v2 + 4) << 5), 0x20);
+    if (slot > 0 && shownAid >= 0) {
+        struct CommuPlayer *player = &gCommuData.mPlayers[(u8) aid];
+        mStateButtons[slot]->mCell.mPaletteNumber = shownAid;
+        s32 sex = player->mPlayerSex;
+        if (sex != mShownPlayerSexes[slot]) {
+            mShownPlayerSexes[slot] = sex;
+            s32 paletteOffset = (shownAid + 2) << 5;
+            NNS_GfdRegisterNewVramTransferTask(0x1e, paletteOffset,
+                                               mStateIconPalettes + ((sex == 0 ? shownAid : shownAid + 4) << 5), 0x20);
         }
     }
-    if (v2 < 0) {
+    if (shownAid < 0) {
         return;
     }
-    s32 v11;
+    s32 textLeft;
     switch (gSaveData.GetLanguage()) {
         case 1:
-            v11 = 0;
+            textLeft = 0;
             break;
         default:
-            v11 = 0;
+            textLeft = 0;
             break;
     }
-    s32 v12 = 3;
-    if (a1 == 0) {
-        v12 = 2;
+    s32 textTop = 3;
+    if (slot == 0) {
+        textTop = 2;
     }
-    CCommuDataManager *v13 = mCommuDataManager;
-    mMenuManager->ClearLabel(1, gCommuNameLabelIds[a1], 0);
-    char *v14 = a1 == 0 ? v13->GetOwnName() : v13->GetPlayerName(v2);
-    mMenuManager->PrintLabelText(1, gCommuNameLabelIds[a1], v14, v11, v12, 0xb, 0, FALSE);
+    CCommuDataManager *manager = mCommuDataManager;
+    mMenuManager->ClearLabel(1, gCommuNameLabelIds[slot], 0);
+    char *playerName = slot == 0 ? manager->GetOwnName() : manager->GetPlayerName(shownAid);
+    mMenuManager->PrintLabelText(1, gCommuNameLabelIds[slot], playerName, textLeft, textTop, 0xb, 0, FALSE);
 }
 
 static inline s32 data_020b974c_isFlag178() {

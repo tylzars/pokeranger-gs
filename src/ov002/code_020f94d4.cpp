@@ -557,8 +557,8 @@ void CFieldPokemon::UpdateStretchMove(s32 elapsedFrames) {
     }
 }
 
-static inline BOOL IsSameVector(const Vec2 &a, const Vec2 &b) {
-    return a.mX == b.mX && a.mY == b.mY;
+static inline BOOL IsSameVector(const Vec2 &first, const Vec2 &second) {
+    return first.mX == second.mX && first.mY == second.mY;
 }
 static inline void MeasureDistanceTwin(const Vec2 &from, const Vec2 &to) {
     ComputeApproxLength(from.mX - to.mX, from.mY - to.mY);

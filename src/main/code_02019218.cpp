@@ -365,7 +365,7 @@ void CMenu::Update(s32 updateArg) {
     }
 }
 
-void CMenuComponent::Update(s32 a1) {}
+void CMenuComponent::Update(s32 updateArg) {}
 
 void CMenu::AdvanceMoves() {
     u32 i;

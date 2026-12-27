@@ -2010,46 +2010,46 @@ static inline void PrependAllButLast(CircularDeque *deque, const CircularDeque *
 }
 
 // non-matching: frame, regs, order
-void Deque::ReserveBack(u32 a1) {
-    u32 v1 = a1 / 0x100 + (a1 % 0x100 ? 1 : 0);
+void Deque::ReserveBack(u32 elementCount) {
+    u32 blockCount = elementCount / 0x100 + (elementCount % 0x100 ? 1 : 0);
 
-    for (; v1 != 0 && (u32) mStart >= 0x100; --v1, mStart -= 0x100) {
-        s32 *v2 = mBlocks.mBuffer[mBlocks.mHead];
+    for (; blockCount != 0 && (u32) mStart >= 0x100; --blockCount, mStart -= 0x100) {
+        s32 *block = mBlocks.mBuffer[mBlocks.mHead];
         mBlocks.DropFront(DequeTag());
-        mBlocks.GetLastElement() = v2;
+        mBlocks.GetLastElement() = block;
         mBlocks.PushBack(NULL);
     }
-    if (v1 == 0) {
+    if (blockCount == 0) {
         return;
     }
-    if (v1 * 0x100 > GetMaxDequeSize() ||
-        (mBlocks.mCount == 0 ? 0 : (mBlocks.mCount - 1) * 0x100) > GetMaxDequeSize() - v1 * 0x100) {
+    if (blockCount * 0x100 > GetMaxDequeSize() ||
+        (mBlocks.mCount == 0 ? 0 : (mBlocks.mCount - 1) * 0x100) > GetMaxDequeSize() - blockCount * 0x100) {
         AbortWithMessage("deque:: length error");
     }
-    u32 v3 = mBlocks.GetCapacity();
-    if (v1 + mBlocks.mCount <= v3) {
-        for (; v1 != 0; --v1) {
-            s32 *v4 = NewDequeBlock();
-            mBlocks.GetLastElement() = v4;
+    u32 capacity = mBlocks.GetCapacity();
+    if (blockCount + mBlocks.mCount <= capacity) {
+        for (; blockCount != 0; --blockCount) {
+            s32 *newBlock = NewDequeBlock();
+            mBlocks.GetLastElement() = newBlock;
             mBlocks.PushBack(NULL);
         }
         return;
     }
-    Deque v5;
-    CircularDeque &v7 = v5.mBlocks;
-    v7.Reserve(MaxValue(mBlocks.GetCapacity() * 2, v1 + mBlocks.mCount + 1));
-    v7.PushBack(NULL);
-    for (; v1 != 0; --v1) {
-        s32 *v4 = NewDequeBlock();
-        v7.GetLastElement() = v4;
-        v7.PushBack(NULL);
+    Deque grown;
+    CircularDeque &grownBlocks = grown.mBlocks;
+    grownBlocks.Reserve(MaxValue(mBlocks.GetCapacity() * 2, blockCount + mBlocks.mCount + 1));
+    grownBlocks.PushBack(NULL);
+    for (; blockCount != 0; --blockCount) {
+        s32 *newBlock = NewDequeBlock();
+        grownBlocks.GetLastElement() = newBlock;
+        grownBlocks.PushBack(NULL);
     }
     if (mBlocks.mCount != 0) {
-        PrependAllButLast(&v7, &mBlocks);
+        PrependAllButLast(&grownBlocks, &mBlocks);
     }
-    mBlocks.Swap(v7);
-    DropAllElements(&v7);
-    v5.Release();
+    mBlocks.Swap(grownBlocks);
+    DropAllElements(&grownBlocks);
+    grown.Release();
 }
 
 void Deque::PopFront(s32 count, DequeTag tag) {
@@ -2087,24 +2087,24 @@ void Deque::PopFront(s32 count, DequeTag tag) {
 
 static inline void DeleteQueueBlocks(struct ActionQueue *queue, DequeTag tag) {
     queue->mSize = 0;
-    struct CircularDeque *q = &queue->mBlocks;
-    if (q->mCount != 0) {
-        u32 v3 = q->GetEndIndex();
-        s32 **v4;
-        s32 **v5;
-        s32 **p;
-        s32 **v6;
-        v5 = q->mBuffer;
-        v6 = &v5[v3];
-        v4 = &v5[q->mSlotCount];
-        p = &v5[q->mHead];
-        while (p != v6) {
-            if (*p != NULL) {
-                operator delete(*p);
+    struct CircularDeque *blocks = &queue->mBlocks;
+    if (blocks->mCount != 0) {
+        u32 endIndex = blocks->GetEndIndex();
+        s32 **bufferEnd;
+        s32 **buffer;
+        s32 **slot;
+        s32 **endSlot;
+        buffer = blocks->mBuffer;
+        endSlot = &buffer[endIndex];
+        bufferEnd = &buffer[blocks->mSlotCount];
+        slot = &buffer[blocks->mHead];
+        while (slot != endSlot) {
+            if (*slot != NULL) {
+                operator delete(*slot);
             }
-            p++;
-            if (p == v4) {
-                p = v5;
+            slot++;
+            if (slot == bufferEnd) {
+                slot = buffer;
             }
         }
     }
@@ -2132,8 +2132,8 @@ void CircularDeque::Reserve(u32 capacity) {
     buffer.ReleaseTwin();
 }
 
-static inline void AllocateDequeBuffer(CircularDeque *deque, u32 capacity, DequeTag b = DequeTag()) {
-    deque->AllocateBuffer(capacity, b);
+static inline void AllocateDequeBuffer(CircularDeque *deque, u32 capacity, DequeTag tag = DequeTag()) {
+    deque->AllocateBuffer(capacity, tag);
 }
 
 static inline void AllocateDequeBufferWrapper(CircularDeque *deque, u32 capacity) {
@@ -2435,8 +2435,8 @@ static inline const s32 &MinValueTwin(const s32 &first, const s32 &second) {
 }
 
 static inline CircularDequeConstIterator GetAdvancedCopy(const CircularDequeConstIterator &position, s32 count) {
-    CircularDequeConstIterator t = position;
-    return t.Advance(count);
+    CircularDequeConstIterator copy = position;
+    return copy.Advance(count);
 }
 
 void CircularDeque::AppendConstRange(const struct CircularDequeConstIterator &sourceFirst,
@@ -2459,13 +2459,16 @@ void CircularDeque::AppendConstRange(const struct CircularDequeConstIterator &so
 }
 
 // non-matching: frame, regs, sched
-s32 **CopyConstRange(struct CircularDequeConstIterator a0, struct CircularDequeConstIterator a1, s32 **a2) {
-    while (a0.mPtr != a1.mPtr) {
-        s32 v1 = (a0.mPtr >= a0.mHeadPtr) == (a1.mPtr >= a1.mHeadPtr) ? a1.mPtr - a0.mPtr : a0.mBufferEnd - a0.mPtr;
-        a2 = MoveElements(a0.mPtr, a0.mPtr + v1, a2);
-        a0.StepForward(v1);
+s32 **CopyConstRange(struct CircularDequeConstIterator first, struct CircularDequeConstIterator last,
+                     s32 **destination) {
+    while (first.mPtr != last.mPtr) {
+        s32 segmentLength = (first.mPtr >= first.mHeadPtr) == (last.mPtr >= last.mHeadPtr)
+                                ? last.mPtr - first.mPtr
+                                : first.mBufferEnd - first.mPtr;
+        destination = MoveElements(first.mPtr, first.mPtr + segmentLength, destination);
+        first.StepForward(segmentLength);
     }
-    return a2;
+    return destination;
 }
 
 void CircularDeque::AllocateBufferTwin(u32 capacity, struct DequeTag tag) {

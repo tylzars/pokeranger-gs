@@ -89,6 +89,6 @@ void CWaterEventState::Proc(CWaterContext *context, s32 frames) {
     }
 }
 
-void CWaterEventState::Leave(CWaterContext *a1) {}
+void CWaterEventState::Leave(CWaterContext *context) {}
 
 void CWaterEventState::Draw() {}

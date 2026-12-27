@@ -466,8 +466,8 @@ s32 GetSkyPlayerVariantSyscall(void) {
     return gSkyStartParams.mPlayerKind & 1;
 }
 
-static inline s32 twice(u8 v) {
-    return v << 1;
+static inline s32 twice(u8 value) {
+    return value << 1;
 }
 s32 SetSkyPlayerVariantSyscall(s32 *args) {
     s32 playerSex = gSaveData.GetPlayerSex();

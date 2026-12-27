@@ -35,9 +35,9 @@
 #include "main/scene_ids.h"
 
 extern class ChapterStartTable gChapterStartTable;
-static inline void Set31_(struct Vec2 *p, s32 a, s32 b) {
-    p->mX = a;
-    p->mY = b;
+static inline void Set31_(struct Vec2 *position, s32 x, s32 y) {
+    position->mX = x;
+    position->mY = y;
 }
 void CSaveBetweenChaptersScene::LoadResource() {
     s32 chapter;

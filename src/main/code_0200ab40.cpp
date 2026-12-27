@@ -88,7 +88,7 @@ s32 ObjFiles::UploadPalette(s32 screen, s32 srcOffset, s32 destOffset, s32 size)
 }
 
 s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos,
-                           s32 paletteNumber, s32 priority, s32 a8) {
+                           s32 paletteNumber, s32 priority, s32 isBlended) {
     s32 made __attribute__((aligned(4)));
     s32 isLoaded;
     GXOamAttr *cellOams;
@@ -169,7 +169,7 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
                 } while (priorityLoop < made);
             }
         }
-        if (a8 != 0) {
+        if (isBlended != 0) {
             modeLoop = 0;
             if (made > 0) {
                 do {
@@ -185,7 +185,7 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
 
 s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos,
                                  MtxFx22 *cellMtx, s32 affineIndex, BOOL isDoubleSize, s32 paletteNumber, s32 priority,
-                                 s32 a11) {
+                                 s32 isBlended) {
     s32 made __attribute__((aligned(4)));
     s32 isLoaded;
     GXOamAttr *cellOams;
@@ -266,7 +266,7 @@ s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams
                 } while (priorityLoop < made);
             }
         }
-        if (a11 != 0) {
+        if (isBlended != 0) {
             modeLoop = 0;
             if (made > 0) {
                 do {

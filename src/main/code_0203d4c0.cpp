@@ -39,7 +39,7 @@ void CEnvEffectEmitterMap::Setup(struct EnvEmitterSetup *setup) {
     mIntervalSpread = 0;
 }
 
-void CEnvEffectEmitterMap::SetupFromParams(EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2) {}
+void CEnvEffectEmitterMap::SetupFromParams(EnvEffectParams *params, struct ZeroedEnvParticleSetup *block) {}
 
 void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct ZeroedEnvParticleSetup *files) {
     s32 v1 __attribute__((aligned(4)));
@@ -108,9 +108,9 @@ void CEnvEffectEmitterMap::Update(s32 frameCount) {
     }
 }
 
-static inline void CopyPt_i(Vec2 *d, const Vec2 *s) {
-    d->mX = s->mX;
-    d->mY = s->mY;
+static inline void CopyPt_i(Vec2 *destination, const Vec2 *source) {
+    destination->mX = source->mX;
+    destination->mY = source->mY;
 }
 
 void CEnvEffectEmitterMap::UpdateFrame() {

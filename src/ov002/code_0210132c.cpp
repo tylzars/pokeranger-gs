@@ -1169,93 +1169,94 @@ static inline s32 GetVectorLengthOtherTwin(struct Vec2 vector) {
 }
 
 // non-matching: regs, sched
-void CFieldPlayerControl::MoveByInertia(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
-                                        s32 a9) {
-    CFieldContext *g = a2;
-    struct Vec2 *p = a3;
-    s32 d = g->mFramesPerUpdate;
-    s32 h = mPlayer->mSpeed;
-    struct Vec2 v;
-    struct Vec2 r;
+void CFieldPlayerControl::MoveByInertia(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 maxSpeed, s32 accel,
+                                        s32 friction, s32 animId, s32 blendsVelocity, s32 setsFacing) {
+    CFieldContext *fieldContext = context;
+    struct Vec2 *input = move;
+    s32 frames = fieldContext->mFramesPerUpdate;
+    s32 speed = mPlayer->mSpeed;
+    struct Vec2 velocity;
+    struct Vec2 nextPosition;
 
-    if (a1 != 0) {
-        if (a8 != 0) {
-            s64 m = GetVectorLengthOtherTwin(mVelocity);
-            s32 x = MUL_FIXED12_ROUNDED(mVelocity.mX, h);
-            s32 y = MUL_FIXED12_ROUNDED(mVelocity.mY, h);
-            s32 n = GetVectorLengthOtherTwin(*p);
-            s32 z = p->mX;
-            s32 w = p->mY;
-            s32 k = a5 * d;
-            z = MUL_FIXED12_ROUNDED(z, k);
-            w = MUL_FIXED12_ROUNDED(w, k);
+    if (isMoving != 0) {
+        if (blendsVelocity != 0) {
+            s64 velocityLength = GetVectorLengthOtherTwin(mVelocity);
+            s32 x = MUL_FIXED12_ROUNDED(mVelocity.mX, speed);
+            s32 y = MUL_FIXED12_ROUNDED(mVelocity.mY, speed);
+            s32 inputLength = GetVectorLengthOtherTwin(*input);
+            s32 inputX = input->mX;
+            s32 inputY = input->mY;
+            s32 accelStep = accel * frames;
+            inputX = MUL_FIXED12_ROUNDED(inputX, accelStep);
+            inputY = MUL_FIXED12_ROUNDED(inputY, accelStep);
 
-            v.mX = ((s64) z << 12) / n;
-            v.mY = ((s64) w << 12) / n;
-            v.mX += (s32) (((s64) x << 12) / m);
-            v.mY += (s32) (((s64) y << 12) / m);
-            h = GetVectorLengthOtherTwin(v);
-            mVelocity = v;
-            if (h > a4) {
-                h = a4;
+            velocity.mX = ((s64) inputX << 12) / inputLength;
+            velocity.mY = ((s64) inputY << 12) / inputLength;
+            velocity.mX += (s32) (((s64) x << 12) / velocityLength);
+            velocity.mY += (s32) (((s64) y << 12) / velocityLength);
+            speed = GetVectorLengthOtherTwin(velocity);
+            mVelocity = velocity;
+            if (speed > maxSpeed) {
+                speed = maxSpeed;
             }
-            mPlayer->mSpeed = h;
+            mPlayer->mSpeed = speed;
 
-            struct Vec2 *q = mPlayer->GetPosition();
-            struct Vec2 u;
+            struct Vec2 *position = mPlayer->GetPosition();
+            struct Vec2 target;
 
-            u.mX = v.mX + q->mX;
-            u.mY = v.mY + q->mY;
-            mPlayer->MoveTowardPoint(g->mMapCollision, &u, a7, d, a9);
+            target.mX = velocity.mX + position->mX;
+            target.mY = velocity.mY + position->mY;
+            mPlayer->MoveTowardPoint(fieldContext->mMapCollision, &target, animId, frames, setsFacing);
             mPlayer->GetPosition();
         } else {
-            h += a5 * d;
-            if (h > a4) {
-                h = a4;
+            speed += accel * frames;
+            if (speed > maxSpeed) {
+                speed = maxSpeed;
             }
-            mVelocity = *p;
-            mPlayer->mSpeed = h;
+            mVelocity = *input;
+            mPlayer->mSpeed = speed;
 
-            struct Vec2 *q = mPlayer->GetPosition();
-            struct Vec2 u;
+            struct Vec2 *position = mPlayer->GetPosition();
+            struct Vec2 target;
 
-            u.mX = p->mX + q->mX;
-            u.mY = p->mY + q->mY;
-            mPlayer->MoveTowardPoint(g->mMapCollision, &u, a7, d, a9);
-            q = mPlayer->GetPosition();
+            target.mX = input->mX + position->mX;
+            target.mY = input->mY + position->mY;
+            mPlayer->MoveTowardPoint(fieldContext->mMapCollision, &target, animId, frames, setsFacing);
+            position = mPlayer->GetPosition();
 
-            CFieldPlayer *o = mPlayer;
-            s32 y = o->mMover.mGoal.mY;
-            s32 w = q->mY;
+            CFieldPlayer *player = mPlayer;
+            s32 y = player->mMover.mGoal.mY;
+            s32 positionY = position->mY;
 
-            mLastMove.mX = o->mMover.mGoal.mX - q->mX;
-            mLastMove.mY = y - w;
+            mLastMove.mX = player->mMover.mGoal.mX - position->mX;
+            mLastMove.mY = y - positionY;
         }
     } else if (mPlayer->mMoveState != 0) {
         if (mReleasedFrames > 5) {
-            h -= a6 * d;
+            speed -= friction * frames;
         }
-        if (h > a4) {
-            h = a4;
+        if (speed > maxSpeed) {
+            speed = maxSpeed;
         }
-        if (h > 0) {
-            struct Vec2 *q = mPlayer->GetPosition();
+        if (speed > 0) {
+            struct Vec2 *position = mPlayer->GetPosition();
 
-            r.mX = q->mX + mVelocity.mX;
-            r.mY = q->mY + mVelocity.mY;
-            mPlayer->mSpeed = h;
-            q = mPlayer->GetPosition();
+            nextPosition.mX = position->mX + mVelocity.mX;
+            nextPosition.mY = position->mY + mVelocity.mY;
+            mPlayer->mSpeed = speed;
+            position = mPlayer->GetPosition();
 
-            s32 x = q->mX;
-            s32 y = q->mY;
+            s32 x = position->mX;
+            s32 y = position->mY;
 
-            mPlayer->MoveTowardPoint(mPlayer->mHasJumpPoint != FALSE ? NULL : g->mMapCollision, &r, a7, d, a9);
+            mPlayer->MoveTowardPoint(mPlayer->mHasJumpPoint != FALSE ? NULL : fieldContext->mMapCollision,
+                                     &nextPosition, animId, frames, setsFacing);
 
-            CFieldPlayer *o = mPlayer;
-            s32 w = o->mMover.mGoal.mY;
+            CFieldPlayer *player = mPlayer;
+            s32 goalY = player->mMover.mGoal.mY;
 
-            mLastMove.mX = o->mMover.mGoal.mX - x;
-            mLastMove.mY = w - y;
+            mLastMove.mX = player->mMover.mGoal.mX - x;
+            mLastMove.mY = goalY - y;
         } else {
             mPlayer->mSpeed = 0;
             mPlayer->StopMoving();

@@ -185,14 +185,14 @@ s32 GetScreenCorner(Vec2 *position) {
     return CAPTURE_SCREEN_CORNER_NONE;
 }
 
-static inline BOOL IsPositionInBox(s32 x, s32 y, s32 l, s32 t, s32 w, s32 h) {
-    if (x >= l && x < l + w && y >= t && y < t + h) {
+static inline BOOL IsPositionInBox(s32 x, s32 y, s32 left, s32 top, s32 width, s32 height) {
+    if (x >= left && x < left + width && y >= top && y < top + height) {
         return TRUE;
     }
     return FALSE;
 }
-static inline BOOL IsPositionRefInBox(const s32 &x, const s32 &y, s32 l, s32 t, s32 w, s32 h) {
-    if (x >= l && x < l + w && y >= t && y < t + h) {
+static inline BOOL IsPositionRefInBox(const s32 &x, const s32 &y, s32 left, s32 top, s32 width, s32 height) {
+    if (x >= left && x < left + width && y >= top && y < top + height) {
         return TRUE;
     }
     return FALSE;

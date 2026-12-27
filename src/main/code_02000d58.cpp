@@ -187,7 +187,7 @@ s32 HeapSet::GetFreeSize(s32 index) {
     return heap->GetFreeSize();
 }
 
-void HeapSet::NopHeapSet(s32 a1) {}
+void HeapSet::NopHeapSet(s32 unused) {}
 
 void HeapSet::SetHeap(s32 index, CHeap *heap) {
     if (index < 0) {

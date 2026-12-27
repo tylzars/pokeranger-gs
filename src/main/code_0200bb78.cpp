@@ -21,7 +21,7 @@
 #include "ov002/code_021125c8.h"
 #include "ov002/code_02112bc8.h"
 
-void CTextureBase::SetCharData(NNSG2dCharacterData *charData, s32 a2) {
+void CTextureBase::SetCharData(NNSG2dCharacterData *charData, s32 unused) {
     u8 *size;
 
     if (charData) {
@@ -35,17 +35,17 @@ void CTextureBase::SetCharData(NNSG2dCharacterData *charData, s32 a2) {
     }
     mSize = (int) size;
     mColor0Transparent = 1;
-    mUnk_18 = a2;
+    mUnk_18 = unused;
     mUnk_1a = 0;
 }
 
-void SetTextureCharData(CTexture *texture, NNSG2dCharacterData *charData, s32 a2) {
+void SetTextureCharData(CTexture *texture, NNSG2dCharacterData *charData, s32 unused) {
     s32 width;
     s32 widthCode;
     s32 height;
     s32 heightCode;
 
-    texture->SetCharData(charData, a2);
+    texture->SetCharData(charData, unused);
     width = charData->mW;
     switch (width) {
         case 1:
@@ -124,8 +124,8 @@ void CTexture::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s
     texture->mVramKey = vramKey;
 }
 
-void SetTexture1DCharData(CTextureBase *texture, NNSG2dCharacterData *charData, s32 a2) {
-    texture->SetCharData(charData, a2);
+void SetTexture1DCharData(CTextureBase *texture, NNSG2dCharacterData *charData, s32 unused) {
+    texture->SetCharData(charData, unused);
 }
 
 void CTexture1D::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 unused) {
@@ -155,8 +155,8 @@ void CTexture1D::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask,
     texture->mVramKey = key;
 }
 
-void CTextureVramBlock::SetSize(s32 size, s32 a2) {
-    SetCharData(NULL, a2);
+void CTextureVramBlock::SetSize(s32 size, s32 unused) {
+    SetCharData(NULL, unused);
     mBlockSize = size;
 }
 

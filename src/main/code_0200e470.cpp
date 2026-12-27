@@ -499,8 +499,8 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
     if (mCellBankCount != 0) {
         mCellBanks = (struct ActorCellBank *) cursor;
         cursor += mCellBankCount * sizeof(struct ActorCellBank);
-        for (u32 n = 0; n < mCellBankCount; n++) {
-            struct ActorCellBank *bank = &mCellBanks[n];
+        for (u32 bankIndex = 0; bankIndex < mCellBankCount; bankIndex++) {
+            struct ActorCellBank *bank = &mCellBanks[bankIndex];
             if (bank != NULL) {
                 bank->mCharsIndex = 0;
                 bank->mCellCount = 0;

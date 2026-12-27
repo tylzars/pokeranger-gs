@@ -305,8 +305,8 @@ BOOL CWaterPlayer::TakeDamage(s32 knockback, s32 damage) {
     return FALSE;
 }
 
-static inline CActor *Get_(CActor *p, s32 i) {
-    return i < 2 ? &p[i] : NULL;
+static inline CActor *Get_(CActor *actors, s32 index) {
+    return index < 2 ? &actors[index] : NULL;
 }
 void CWaterPlayer::Init(s32 x, s32 y) {
     Enable();

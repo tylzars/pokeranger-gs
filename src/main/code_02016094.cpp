@@ -1181,17 +1181,17 @@ s32 MenuManager::GetListRow() {
 }
 
 static inline void ReleaseMenuScreen(struct MenuScreenData *screen) {
-    u32 v3;
-    class CMenu *v4;
-    u32 v6;
-    u32 v8;
+    u32 menuIndex;
+    class CMenu *menu;
+    u32 menuFilesIndex;
+    u32 objFilesIndex;
 
     if (screen->mMenus) {
-        for (v3 = 0; v3 < screen->mMenuCount; v3++) {
-            v4 = screen->mMenus[v3];
-            if (v4 != NULL) {
-                delete v4;
-                screen->mMenus[v3] = NULL;
+        for (menuIndex = 0; menuIndex < screen->mMenuCount; menuIndex++) {
+            menu = screen->mMenus[menuIndex];
+            if (menu != NULL) {
+                delete menu;
+                screen->mMenus[menuIndex] = NULL;
             }
         }
         if (screen->mMenus) {
@@ -1201,13 +1201,13 @@ static inline void ReleaseMenuScreen(struct MenuScreenData *screen) {
     }
     screen->mCurrentMenu = NULL;
     screen->mMenuCount = 0;
-    for (v6 = 0; v6 < 8; v6++) {
-        screen->mMenuObjFiles[v6].Unload();
+    for (menuFilesIndex = 0; menuFilesIndex < 8; menuFilesIndex++) {
+        screen->mMenuObjFiles[menuFilesIndex].Unload();
     }
-    for (v8 = 0; v8 < 0x18; v8++) {
-        screen->mObjFiles[v8].Unload();
-        screen->mObjFilesCharOffsets[v8] = 0;
-        screen->mObjFilesPaletteOffsets[v8] = 0;
+    for (objFilesIndex = 0; objFilesIndex < 0x18; objFilesIndex++) {
+        screen->mObjFiles[objFilesIndex].Unload();
+        screen->mObjFilesCharOffsets[objFilesIndex] = 0;
+        screen->mObjFilesPaletteOffsets[objFilesIndex] = 0;
     }
     screen->mNextCharOffset = 0;
     screen->mObjTextOffset = 0;

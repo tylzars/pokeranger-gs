@@ -760,11 +760,11 @@ static inline u16 RandGlobalBelowTwin(u32 max) {
 }
 
 static inline void AddToPoint(struct EnvEffectPoint *point, struct EnvEffectPoint *offset) {
-    s32 c[2];
+    s32 sum[2];
 
-    c[0] = point->mX + ((s32 *) offset)[0];
-    c[1] = point->mY + ((s32 *) offset)[1];
-    *point = *(struct EnvEffectPoint *) c;
+    sum[0] = point->mX + ((s32 *) offset)[0];
+    sum[1] = point->mY + ((s32 *) offset)[1];
+    *point = *(struct EnvEffectPoint *) sum;
 }
 
 CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *params, s32 partIndex) {

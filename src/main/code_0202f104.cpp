@@ -115,19 +115,19 @@ void CEnvEffectEmitter::Update(s32 frameCount) {
 }
 
 static inline u16 RandGlobal16Twin(u16 max) {
-    u32 v1;
+    u32 nextValue;
 
-    v1 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
-    gRandContext.mValue = v1;
+    nextValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
+    gRandContext.mValue = nextValue;
     if (max == 0) {
-        return v1 >> 0x10;
+        return nextValue >> 0x10;
     }
-    return ((v1 >> 0x10) * max) >> 0x10;
+    return ((nextValue >> 0x10) * max) >> 0x10;
 }
 
-static inline void CopyPt_i(Vec2 *d, const Vec2 *s) {
-    d->mX = s->mX;
-    d->mY = s->mY;
+static inline void CopyPt_i(Vec2 *destination, const Vec2 *source) {
+    destination->mX = source->mX;
+    destination->mY = source->mY;
 }
 void CEnvEffectEmitter::UpdateFrame() {
     struct EnvEmitterRecord *record;

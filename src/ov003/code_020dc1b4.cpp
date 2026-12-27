@@ -76,7 +76,7 @@ void CCapturePichuSupportBigIcon::ResetIcon() {
     mState = 0;
 }
 
-void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *a0) {}
+void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *bigIcon) {}
 
 void CCapturePichuSupportBigIcon::Load() {
     SetData(gCaptureActorDataManage.FindData(0x1aae, 0xff, 0x4c), NULL);

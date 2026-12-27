@@ -94,6 +94,6 @@ extern struct TexturePalette *gWhitePalette;
 void SumTexVramBlockSizesWrapper(TexVramManagerWork *work);
 void SetPaletteData(struct TexturePalette *palette, NNSG2dPaletteData *plttData);
 void LoadPaletteVram(struct TexturePalette *palette, PlttVramManagerWork *work, s32 useTransferTask, s32 vramKey,
-                     s32 a4);
+                     s32 unused);
 void NopDestructPlttVramManagerWork(PlttVramManagerWork *work);
 void SumPlttVramBlockSizesWrapper(PlttVramManagerWork *work);

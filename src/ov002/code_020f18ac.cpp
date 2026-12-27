@@ -83,8 +83,8 @@ void CFieldTargetObjectPokeSwitch::UpdateLocally(CFieldContext *context, CCommuD
     TurnOnIfActorNear(context);
 }
 
-static inline s32 has020f1a(ActorIterator *p) {
-    return p->mIndex >= 0;
+static inline s32 has020f1a(ActorIterator *iterator) {
+    return iterator->mIndex >= 0;
 }
 static inline void sub020f1a(Vec2 &offset, CActor *actor) {
     Vec2 *position = actor->GetPosition();

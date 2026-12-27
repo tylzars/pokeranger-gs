@@ -56,19 +56,19 @@ void StartMultiBootParentFromIdle(MBGameRegistry *gameRegistry, u16 channel) {
     }
 }
 
-static inline void AcceptMultiBootChildRequest_inline(s32 param_1) {
-    u16 a0;
-    OSIntrMode v1;
+static inline void AcceptMultiBootChildRequest_inline(s32 childAid) {
+    u16 keepMask;
+    OSIntrMode interrupts;
 
-    a0 = ~(1 << param_1);
-    v1 = OS_DisableInterrupts();
-    gMultiBootParent->mConnectedMask &= a0;
-    gMultiBootParent->mRequestedMask &= a0;
-    gMultiBootParent->mDownloadPendingMask &= a0;
-    gMultiBootParent->mDownloadStartedMask &= a0;
-    gMultiBootParent->mSendCompleteMask &= a0;
-    gMultiBootParent->mBootedMask &= a0;
-    OS_RestoreInterrupts(v1);
+    keepMask = ~(1 << childAid);
+    interrupts = OS_DisableInterrupts();
+    gMultiBootParent->mConnectedMask &= keepMask;
+    gMultiBootParent->mRequestedMask &= keepMask;
+    gMultiBootParent->mDownloadPendingMask &= keepMask;
+    gMultiBootParent->mDownloadStartedMask &= keepMask;
+    gMultiBootParent->mSendCompleteMask &= keepMask;
+    gMultiBootParent->mBootedMask &= keepMask;
+    OS_RestoreInterrupts(interrupts);
 }
 
 BOOL RegisterMultiBootFile(MBGameRegistry *gameRegistry) {

@@ -1101,11 +1101,11 @@ void CCommuContext::PlaceTreasureBox(s32 objectIndex, BOOL enablesBox) {
     box->Disable();
 }
 
-static inline BOOL Has64_(u64 *p, u64 m) {
-    return (*p & m) != 0;
+static inline BOOL Has64_(u64 *flags, u64 mask) {
+    return (*flags & mask) != 0;
 }
-template <class T> static inline T *At_(T *p, s32 i) {
-    return &p[i];
+template <class T> static inline T *At_(T *entries, s32 index) {
+    return &entries[index];
 }
 void CCommuContext::UpdateQuestProgress() {
     struct CommuQuest *quest;

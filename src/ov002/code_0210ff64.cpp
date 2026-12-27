@@ -156,68 +156,71 @@ static inline BOOL IsExitOpen(s32 isExitBlocked) {
 void CCommuContext::ShowNormalUpperScreen(BOOL isImmediate) {}
 
 // non-matching: regs, order
-void CCommuContext::UpdateWarpPoints(s32 a1) {
-    CCommuWarpPoint *h;
-    CCommuDataManager *b = (CCommuDataManager *) gCommuDataManager;
-    CActorManage *j = mWarpPointManage;
-    s32 c = b->GetAid();
-    ActorIterator d;
-    d.Init(j);
-    CFieldPlayer *e = GetPlayer(-1);
-    BOOL f = FALSE;
-    BOOL g = FALSE;
+void CCommuContext::UpdateWarpPoints(s32 frameStep) {
+    CCommuWarpPoint *warpPoint;
+    CCommuDataManager *commuDataManager = (CCommuDataManager *) gCommuDataManager;
+    CActorManage *warpPointManage = mWarpPointManage;
+    s32 aid = commuDataManager->GetAid();
+    ActorIterator iterator;
+    iterator.Init(warpPointManage);
+    CFieldPlayer *player = GetPlayer(-1);
+    BOOL isAreaRequested = FALSE;
+    BOOL isInExit = FALSE;
 
-    while (d.IsValid()) {
-        h = (CCommuWarpPoint *) d.Next();
-        switch (h->mTargetArea) {
+    while (iterator.IsValid()) {
+        warpPoint = (CCommuWarpPoint *) iterator.Next();
+        switch (warpPoint->mTargetArea) {
             case (u8) COMMU_EXIT_START:
-                if (IsActorInBox(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
-                    g = TRUE;
-                    s32 i = mHealFrames + a1;
-                    if (i >= 60) {
-                        if (HealPlayerGauge(b->GetAid())) {
+                if (IsActorInBox(player, warpPoint->GetPosition()->mX, warpPoint->GetPosition()->mY, 0x20000,
+                                 0x18000)) {
+                    isInExit = TRUE;
+                    s32 healFrames = mHealFrames + frameStep;
+                    if (healFrames >= 60) {
+                        if (HealPlayerGauge(commuDataManager->GetAid())) {
                             gSoundManager.StartSeqArc(0x1f7);
                         }
-                        i = 0;
+                        healFrames = 0;
                     }
-                    mHealFrames = i;
+                    mHealFrames = healFrames;
                 }
                 break;
             case (u8) COMMU_EXIT_GOAL:
-                if (c == 0) {
-                    s32 k = GetGoalRangeY(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalSeqKind);
-                    if (IsEveryPlayerNear(*h->GetPosition(), 0xa8000, k)) {
+                if (aid == 0) {
+                    s32 goalRangeY = GetGoalRangeY(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalSeqKind);
+                    if (IsEveryPlayerNear(*warpPoint->GetPosition(), 0xa8000, goalRangeY)) {
                         gCommuData.mIsTimerRunning = FALSE;
-                        GetPlayerStatus(c)->mFlags |= 1ULL << 49;
+                        GetPlayerStatus(aid)->mFlags |= 1ULL << 49;
                     }
                 }
                 break;
             case (u8) COMMU_EXIT_LOCKED:
-                if (HasPlayerStatusFlag(c, 1ULL << 48)) {
-                    if (IsActorInBox(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x20000)) {
-                        g = TRUE;
+                if (HasPlayerStatusFlag(aid, 1ULL << 48)) {
+                    if (IsActorInBox(player, warpPoint->GetPosition()->mX, warpPoint->GetPosition()->mY, 0x20000,
+                                     0x20000)) {
+                        isInExit = TRUE;
                         if (IsExitOpen(mIsExitBlocked)) {
-                            b->RequestAreaChange(h->mEntrance, 0);
-                            f = TRUE;
+                            commuDataManager->RequestAreaChange(warpPoint->mEntrance, 0);
+                            isAreaRequested = TRUE;
                         }
                     }
                 }
                 break;
             default:
-                if (IsActorInBox(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
-                    g = TRUE;
+                if (IsActorInBox(player, warpPoint->GetPosition()->mX, warpPoint->GetPosition()->mY, 0x20000,
+                                 0x18000)) {
+                    isInExit = TRUE;
                     if (IsExitOpen(mIsExitBlocked)) {
-                        b->RequestAreaChange(h->mTargetArea, h->mEntrance);
-                        f = TRUE;
+                        commuDataManager->RequestAreaChange(warpPoint->mTargetArea, warpPoint->mEntrance);
+                        isAreaRequested = TRUE;
                     }
                 }
                 break;
         }
-        if (f) {
+        if (isAreaRequested) {
             break;
         }
     }
-    if (g) {
+    if (isInExit) {
         return;
     }
     mIsExitBlocked = FALSE;

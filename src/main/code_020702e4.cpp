@@ -18,44 +18,44 @@ const s16 sStepSizes[90] = {
     0x315b, 0x364b, 0x3bb9, 0x41b2, 0x4844, 0x4f7e, 0x5771, 0x602f, 0x69ce, 0x7462, 0x7fff, 0};
 
 static inline s16 DecodeSample(struct DecoderState *decoder, u32 code) {
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 stepSize;
+    s32 sample;
+    s32 stepIndex;
+    s32 difference;
 
-    v4 = decoder->mSample;
-    v5 = decoder->mStepIndex;
-    v3 = sStepSizes[v5];
-    v6 = v3 >> 3;
+    sample = decoder->mSample;
+    stepIndex = decoder->mStepIndex;
+    stepSize = sStepSizes[stepIndex];
+    difference = stepSize >> 3;
     if (code & 4) {
-        v6 += v3;
+        difference += stepSize;
     }
     if (code & 2) {
-        v6 += v3 >> 1;
+        difference += stepSize >> 1;
     }
     if (code & 1) {
-        v6 += v3 >> 2;
+        difference += stepSize >> 2;
     }
     if (code & 8) {
-        v4 -= v6;
-        if (v4 < -0x8000) {
-            v4 = -0x8000;
+        sample -= difference;
+        if (sample < -0x8000) {
+            sample = -0x8000;
         }
     } else {
-        v4 += v6;
-        if (v4 > 0x7fff) {
-            v4 = 0x7fff;
+        sample += difference;
+        if (sample > 0x7fff) {
+            sample = 0x7fff;
         }
     }
-    v5 += sStepIndexDeltas[code];
-    if (v5 < 0) {
-        v5 = 0;
-    } else if (v5 > 88) {
-        v5 = 88;
+    stepIndex += sStepIndexDeltas[code];
+    if (stepIndex < 0) {
+        stepIndex = 0;
+    } else if (stepIndex > 88) {
+        stepIndex = 88;
     }
-    decoder->mSample = v4;
-    decoder->mStepIndex = v5;
-    return v4;
+    decoder->mSample = sample;
+    decoder->mStepIndex = stepIndex;
+    return sample;
 }
 
 void ExecLoadCommand(LoadCommand *command) {

@@ -379,8 +379,8 @@ void InitWirelessLink(struct LinkParams *params, void *buffer) {
     s32 afterReceive;
     s32 sendPacketAddress;
     u32 i;
-    s32 v11;
-    s32 v12;
+    s32 unused;
+    s32 unusedSecond;
     u16 *firstWords;
     u16 *secondWords;
     u8 macAddress[8];

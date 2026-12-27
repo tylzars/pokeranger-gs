@@ -117,7 +117,7 @@ char *DWC_Http_GetResult(struct Http *http, const char *label);
 s32 DWC_Http_GetBase64DecodedResult(struct Http *http, const char *label, char *buffer, u32 bufferSize);
 s32 DWC_Http_GetRawResult(struct Http *http, const char *label, char *buffer, s32 bufferSize);
 void FreeHttpLabelValues(struct Http *http, struct DWCHttpLabelValue *entries, s32 count);
-u32 DWC_Netcheck_Create(DWCNetcheckParam *a0);
+u32 DWC_Netcheck_Create(DWCNetcheckParam *param);
 void DWC_Netcheck_Destroy(void);
 void DWC_Netcheck_Abort(void);
 u32 DWC_Netcheck_GetError(void);

@@ -1165,17 +1165,17 @@ struct Trail6200 {
     Tex6200 *mActorData;
     Ref6200 *mLinkedLine;
 };
-static inline void TexCoord_6200(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | (u16) t << 16;
+static inline void TexCoord_6200(s16 texCoordS, s16 texCoordT) {
+    reg_G3_TEXCOORD = (u16) texCoordS | (u16) texCoordT << 16;
 }
-static inline Img6200 *GetImg_6200(Tex6200 *t, u32 i = 0) {
-    if (t->mChars != NULL && t->mCharsCount > i) {
-        return t->mChars[i];
+static inline Img6200 *GetImg_6200(Tex6200 *actorData, u32 charIndex = 0) {
+    if (actorData->mChars != NULL && actorData->mCharsCount > charIndex) {
+        return actorData->mChars[charIndex];
     }
     return NULL;
 }
-static inline u32 PlttAddr_6200(Pltt6200 *p) {
-    return (u16) p->mVramKey << 3;
+static inline u32 PlttAddr_6200(Pltt6200 *palette) {
+    return (u16) palette->mVramKey << 3;
 }
 static inline void PlttBase_6200(u32 addr, s32 fmt) {
     reg_G3_TEXPLTT_BASE = addr >> (4 - (fmt == 2));

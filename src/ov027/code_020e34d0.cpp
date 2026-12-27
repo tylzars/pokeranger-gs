@@ -86,36 +86,36 @@ void RangerNetPageButtons::Update() {
 }
 
 BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
-    s32 v1;
+    s32 isHandled;
 
     if (mState != RANGER_NET_PAGE_BUTTONS_READY) {
         return FALSE;
     }
-    v1 = 1;
+    isHandled = 1;
     switch (buttonId) {
         case 0x21:
             mScene->StartSeqArcWrapper(0xf1);
-            mScene->RequestAction(v1, FALSE);
+            mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x21, 0xd);
-            mScene->ShowPromptCursor(v1);
+            mScene->ShowPromptCursor(isHandled);
             mPageIndex = mPageIndex - 1;
-            mState = v1;
+            mState = isHandled;
             mPressFrames = 0;
             break;
         case 0x22:
             mScene->StartSeqArcWrapper(0xf1);
-            mScene->RequestAction(v1, FALSE);
+            mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x22, 0xf);
             mScene->ShowPromptCursor(FALSE);
             mPageIndex = mPageIndex + 1;
-            mState = v1;
+            mState = isHandled;
             mPressFrames = 0;
             break;
         default:
-            v1 = 0;
+            isHandled = 0;
             break;
     }
-    return v1;
+    return isHandled;
 }
 
 RangerNetBackButton::RangerNetBackButton() {
@@ -170,23 +170,23 @@ BOOL RangerNetBackButton::OnButtonPressed(s32 buttonId) {
     if (IsShown() == FALSE) {
         return FALSE;
     }
-    s32 v1 = 1;
+    s32 isHandled = 1;
     switch (buttonId) {
         case 0x19:
             mScene->StartSeqArcWrapper(6);
-            mMenuManager->SetButtonAnimation(0, 0x19, v1);
+            mMenuManager->SetButtonAnimation(0, 0x19, isHandled);
             mScene->RequestAction(mAction, FALSE);
             break;
         case 4:
             mScene->StartSeqArcWrapper(6);
-            mMenuManager->SetButtonAnimation(0, 4, v1);
+            mMenuManager->SetButtonAnimation(0, 4, isHandled);
             mScene->RequestAction(mAction, FALSE);
             break;
         default:
-            v1 = 0;
+            isHandled = 0;
             break;
     }
-    return v1;
+    return isHandled;
 }
 
 BOOL RangerNetBackButton::IsShown() {
@@ -452,8 +452,8 @@ void RangerNetButton::Hide() {
 }
 
 // non-matching: regs
-void RangerNetButton::QueueCommand(s32 command, s32 a2, struct RangerNetCommandArgs a3) {
-    mCommands.PushBackCommand(RangerNetCommand(command, a2, a3), DequeTag());
+void RangerNetButton::QueueCommand(s32 command, s32 delay, struct RangerNetCommandArgs args) {
+    mCommands.PushBackCommand(RangerNetCommand(command, delay, args), DequeTag());
 }
 
 void RangerNetButton::RunCommand() {

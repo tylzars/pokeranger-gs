@@ -153,22 +153,22 @@ CCapturePokemonManage *GetPokemonManage(void) {
 
 // non-matching: regs
 void CCaptureCommandManage::ProcessFrame() {
-    s32 v1;
+    s32 isDispatched;
 
     if (mContext == NULL) {
         return;
     }
     mFrameCounter = mContext->GetFrameCounter();
-    v1 = 0;
+    isDispatched = 0;
     if (mPendingCommand != 0) {
         if (mPendingCommand == CAPTURE_COMMAND_LINE_PAIRS) {
             HandleLinePairs();
         } else {
             DispatchCommand(&mPendingTarget, 1);
-            v1 = 1;
+            isDispatched = 1;
         }
     }
-    if (v1 == 0 && mContext->mIsPlayStarted != FALSE && IsHostCapturing()) {
+    if (isDispatched == 0 && mContext->mIsPlayStarted != FALSE && IsHostCapturing()) {
         ApplyPlayerRecords();
         ApplyPokemonRecords();
     }
@@ -196,9 +196,9 @@ static inline CCapturePlayer *FindPlayerByIndexInList(CCapturePlayer **players, 
 }
 
 static inline void ListSetBits(u8 mask, u8 *indices) {
-    for (u8 c = 0; c < 4; c++) {
-        if (mask & (1 << c)) {
-            *indices++ = c;
+    for (u8 bitIndex = 0; bitIndex < 4; bitIndex++) {
+        if (mask & (1 << bitIndex)) {
+            *indices++ = bitIndex;
         }
     }
 }
@@ -227,41 +227,43 @@ static inline void LinkOrClearLines(CCaptureCommandManage *commandManage, s32 pl
 
 // non-matching: regs, sched
 void CCaptureCommandManage::HandleLinePairs() {
-    u8 b[2];
+    u8 indices[2];
     if (mContext->mState != CAPTURE_STATE_NORMAL) {
         return;
     }
-    CCapturePlayer **c = GetPlayerManage()->mPlayers;
-    CCapturePlayer *d = FindOwnPlayerInList(c);
-    u8 f = mPendingTarget;
-    u8 e = d->mPlayerIndex;
-    if (f == 0) {
+    CCapturePlayer **players = GetPlayerManage()->mPlayers;
+    CCapturePlayer *ownPlayer = FindOwnPlayerInList(players);
+    u8 linkMask = mPendingTarget;
+    u8 ownIndex = ownPlayer->mPlayerIndex;
+    if (linkMask == 0) {
         return;
     }
-    ListSetBits(f & 0xf, b);
-    s32 i = b[0];
-    CCapturePlayer *g = FindPlayerByIndexInList(c, i);
-    s32 j = b[1];
-    CCapturePlayer *h = FindPlayerByIndexInList(c, j);
-    if (g == NULL || h == NULL) {
+    ListSetBits(linkMask & 0xf, indices);
+    s32 firstIndex = indices[0];
+    CCapturePlayer *firstPlayer = FindPlayerByIndexInList(players, firstIndex);
+    s32 secondIndex = indices[1];
+    CCapturePlayer *secondPlayer = FindPlayerByIndexInList(players, secondIndex);
+    if (firstPlayer == NULL || secondPlayer == NULL) {
         return;
     }
-    LinkOrClearLines(this, e, mFirstPairSerials & 7, (mFirstPairSerials >> 3) & 7, i, j, g, h);
-    u8 m = (f & 0xf0) >> 4;
-    if (m == 0) {
+    LinkOrClearLines(this, ownIndex, mFirstPairSerials & 7, (mFirstPairSerials >> 3) & 7, firstIndex, secondIndex,
+                     firstPlayer, secondPlayer);
+    u8 secondPairMask = (linkMask & 0xf0) >> 4;
+    if (secondPairMask == 0) {
         return;
     }
-    ListSetBits(m, b);
-    s32 p = b[0];
-    CCapturePlayer *n = FindPlayerByIndexInList(c, p);
-    s32 q = b[1];
-    CCapturePlayer *o = FindPlayerByIndexInList(c, q);
-    if (n == NULL || o == NULL) {
+    ListSetBits(secondPairMask, indices);
+    s32 secondPairFirstIndex = indices[0];
+    CCapturePlayer *secondPairFirstPlayer = FindPlayerByIndexInList(players, secondPairFirstIndex);
+    s32 secondPairSecondIndex = indices[1];
+    CCapturePlayer *secondPairSecondPlayer = FindPlayerByIndexInList(players, secondPairSecondIndex);
+    if (secondPairFirstPlayer == NULL || secondPairSecondPlayer == NULL) {
         return;
     }
-    s32 r = mSecondPairSerials & 7;
-    s32 s = (mSecondPairSerials >> 3) & 7;
-    LinkOrClearLines(this, e, r, s, p, q, n, o);
+    s32 secondPairFirstSerial = mSecondPairSerials & 7;
+    s32 secondPairSecondSerial = (mSecondPairSerials >> 3) & 7;
+    LinkOrClearLines(this, ownIndex, secondPairFirstSerial, secondPairSecondSerial, secondPairFirstIndex,
+                     secondPairSecondIndex, secondPairFirstPlayer, secondPairSecondPlayer);
 }
 
 struct CapturePlayerManage *GetPlayerManage(void) {

@@ -39,13 +39,13 @@ static inline void SetResultCountBits(u16 count) {
 
 static inline void BumpResultCount(void) {
     struct RangerNetMissionRecord *record;
-    s32 v2;
+    s32 bits;
 
     record = GetMissionRecord();
-    v2 = record->mResultBits;
-    record->mResultBits = v2 & ~0x180;
-    v2 = (((v2 >> 7) & 3) + 1) & 3;
-    SetResultCountBits(v2);
+    bits = record->mResultBits;
+    record->mResultBits = bits & ~0x180;
+    bits = (((bits >> 7) & 3) + 1) & 3;
+    SetResultCountBits(bits);
 }
 
 void AllocRangerNetMissionRecord(void) {

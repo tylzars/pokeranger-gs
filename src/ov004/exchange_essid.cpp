@@ -2350,31 +2350,35 @@ void FinishHash(u8 *digest, HashContext *context) {
     FillBytesWithLoop(context, 0, sizeof(HashContext));
 }
 
-static inline u32 ProcessHashBlock_inline(u32 a, u32 b, u32 c, u32 d, u32 x, u32 s, u32 constant) {
-    a += ((b & c) | (~b & d)) + x + constant;
-    u32 r = (a << s) | (a >> (32 - s));
+static inline u32 ProcessHashBlock_inline(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
+                                          u32 constant) {
+    wordA += ((wordB & wordC) | (~wordB & wordD)) + blockWord + constant;
+    u32 rotated = (wordA << shift) | (wordA >> (32 - shift));
 
-    return r + b;
+    return rotated + wordB;
 }
 
-static inline u32 ProcessHashBlock_inline2(u32 a, u32 b, u32 c, u32 d, u32 x, u32 s, u32 constant) {
-    a += ((b & d) | (c & ~d)) + x + constant;
-    u32 r = (a << s) | (a >> (32 - s));
+static inline u32 ProcessHashBlock_inline2(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
+                                           u32 constant) {
+    wordA += ((wordB & wordD) | (wordC & ~wordD)) + blockWord + constant;
+    u32 rotated = (wordA << shift) | (wordA >> (32 - shift));
 
-    return r + b;
+    return rotated + wordB;
 }
 
-static inline u32 ProcessHashBlock_inline3(u32 a, u32 b, u32 c, u32 d, u32 x, u32 s, u32 constant) {
-    a += (b ^ c ^ d) + x + constant;
-    u32 r = (a << s) | (a >> (32 - s));
+static inline u32 ProcessHashBlock_inline3(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
+                                           u32 constant) {
+    wordA += (wordB ^ wordC ^ wordD) + blockWord + constant;
+    u32 rotated = (wordA << shift) | (wordA >> (32 - shift));
 
-    return r + b;
+    return rotated + wordB;
 }
 
-static inline u32 ProcessHashBlock_inline4(u32 a, u32 b, u32 c, u32 d, u32 x, u32 s, u32 constant) {
-    a += (c ^ (b | ~d)) + x + constant;
-    a = (a << s) | (a >> (32 - s));
-    return a + b;
+static inline u32 ProcessHashBlock_inline4(u32 wordA, u32 wordB, u32 wordC, u32 wordD, u32 blockWord, u32 shift,
+                                           u32 constant) {
+    wordA += (wordC ^ (wordB | ~wordD)) + blockWord + constant;
+    wordA = (wordA << shift) | (wordA >> (32 - shift));
+    return wordA + wordB;
 }
 
 void ProcessHashBlock(HashContext *context, u8 *block) {

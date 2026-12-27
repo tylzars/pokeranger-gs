@@ -126,8 +126,8 @@ void CSkyCaptureContext::Term() {
     mSkillActorDataManage.Release();
 }
 
-static inline void Clr_(u32 *p, u32 m) {
-    *p &= ~m;
+static inline void Clr_(u32 *flags, u32 mask) {
+    *flags &= ~mask;
 }
 void CSkyCaptureContext::Update(s32 frames) {
     s32 frameFlag;

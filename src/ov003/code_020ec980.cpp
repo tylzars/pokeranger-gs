@@ -25,8 +25,8 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_020e9ebc.h"
 
-static inline s32 InArea980(const Vec2 &p) {
-    return p.mX >= -0x40000 && p.mX < 0x140000 && p.mY >= -0x40000 && p.mY < 0x140000;
+static inline s32 InArea980(const Vec2 &position) {
+    return position.mX >= -0x40000 && position.mX < 0x140000 && position.mY >= -0x40000 && position.mY < 0x140000;
 }
 CActor *FindNearestPokemonActor(CapturePartyAssistManage *unused, CapturePartyAssistManage *origin) {
     CActor *actor;

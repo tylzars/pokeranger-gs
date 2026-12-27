@@ -265,8 +265,8 @@ struct ObjFiles *CTutorialManage::FindOrLoadObjFiles(s32 fileId) {
     return NULL;
 }
 
-static inline s32 isBusy(CActorDataManage *v1) {
-    return v1->mRequestCount != 0 || v1->mPendingFreeData != NULL;
+static inline s32 isBusy(CActorDataManage *actorDataManage) {
+    return actorDataManage->mRequestCount != 0 || actorDataManage->mPendingFreeData != NULL;
 }
 
 static inline s32 isDone(CBinaryFile &file) {

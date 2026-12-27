@@ -1421,8 +1421,8 @@ s32 GetCameraYSyscall(void) {
     return camera != NULL ? camera->mCenter.mY >> 0xc : 0;
 }
 
-static inline s32 len(Vec2 v) {
-    return ComputeApproxLength(v.mX, v.mY);
+static inline s32 len(Vec2 vector) {
+    return ComputeApproxLength(vector.mX, vector.mY);
 }
 static inline Vec2 sub(const Vec2 &left, const Vec2 &right) {
     Vec2 difference;

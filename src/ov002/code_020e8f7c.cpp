@@ -156,11 +156,11 @@ void CFieldEnemyPokemonState::Reset() {
     mUnk_28 = -1;
 }
 
-void CFieldPokemonState::OnCollision(CFieldActor *actor, s32 a2) {}
+void CFieldPokemonState::OnCollision(CFieldActor *actor, s32 contactState) {}
 
 void CFieldPokemonState::Reset() {}
 
-void CFieldPokemonState::func_v7(s32 a1, CFieldPokemon *a2) {}
+void CFieldPokemonState::func_v7(s32 frameStep, CFieldPokemon *pokemon) {}
 
 void CFieldPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon *pokemon) {}
 

@@ -87,16 +87,16 @@ void TexturePool::Release() {
     gRampTexture = 0;
 }
 
-CTexture *TexturePool::CreateTexture(NNSG2dCharacterData *charData, s32 a2, s32 isUpload) {
+CTexture *TexturePool::CreateTexture(NNSG2dCharacterData *charData, s32 unused, s32 isUpload) {
     CTexture *texture;
     CTexture *newTexture;
     void *slot;
 
     texture = NULL;
-    if (charData != NULL && (slot = AllocSlot((s32) charData, a2, isUpload))) {
+    if (charData != NULL && (slot = AllocSlot((s32) charData, unused, isUpload))) {
         newTexture = new (slot) CTexture;
         texture = newTexture;
-        SetTextureCharData(newTexture, charData, a2);
+        SetTextureCharData(newTexture, charData, unused);
         if (isUpload != 0) {
             SetupTextureVram(newTexture, 0, 0, 0);
         }
@@ -104,16 +104,16 @@ CTexture *TexturePool::CreateTexture(NNSG2dCharacterData *charData, s32 a2, s32 
     return texture;
 }
 
-CTexture1D *TexturePool::CreateTexture1D(NNSG2dCharacterData *charData, s32 a2, BOOL isUpload) {
+CTexture1D *TexturePool::CreateTexture1D(NNSG2dCharacterData *charData, s32 unused, BOOL isUpload) {
     CTexture1D *texture;
     CTexture1D *newTexture;
     void *slot;
 
     texture = NULL;
-    if (charData != NULL && (slot = AllocSlot((s32) charData, a2, isUpload))) {
+    if (charData != NULL && (slot = AllocSlot((s32) charData, unused, isUpload))) {
         newTexture = new (slot) CTexture1D;
         texture = newTexture;
-        SetTexture1DCharData(newTexture, charData, a2);
+        SetTexture1DCharData(newTexture, charData, unused);
         if (isUpload != 0) {
             SetupTextureVram(newTexture, 0, 0, 0);
         }
@@ -121,16 +121,16 @@ CTexture1D *TexturePool::CreateTexture1D(NNSG2dCharacterData *charData, s32 a2, 
     return texture;
 }
 
-CTextureVramBlock *TexturePool::CreateVramBlock(s32 size, s32 a2, BOOL isAlloc) {
+CTextureVramBlock *TexturePool::CreateVramBlock(s32 size, s32 unused, BOOL isAlloc) {
     CTextureVramBlock *result;
     CTextureVramBlock *vramBlock;
     void *slot;
 
     result = 0;
-    if (size != 0 && (slot = AllocSlot(size, a2, isAlloc)) != NULL) {
+    if (size != 0 && (slot = AllocSlot(size, unused, isAlloc)) != NULL) {
         vramBlock = new (slot) CTextureVramBlock;
         result = vramBlock;
-        vramBlock->SetSize(size, a2);
+        vramBlock->SetSize(size, unused);
         if (isAlloc != 0) {
             SetupTextureVram(vramBlock, 0, 0, 0);
         }
@@ -143,30 +143,30 @@ static inline void *TakeFreeTextureSlot(struct TexturePoolBlock *block) {
         u32 free = ~block->mUsedMask[i];
         if (free != 0) {
             u32 bit = 1;
-            struct TextureSlot *p = &block->mSlots[i * 32];
+            struct TextureSlot *slot = &block->mSlots[i * 32];
             while (free != 0) {
                 if ((free & 1) != 0) {
                     block->mUsedMask[i] |= bit;
-                    return p;
+                    return slot;
                 }
                 free >>= 1;
                 bit <<= 1;
-                p++;
+                slot++;
             }
         }
     }
     return NULL;
 }
 static inline struct TexturePoolBlock *TakeFreeTextureBlock(struct TexturePool *pool) {
-    struct TexturePoolBlock *n = NULL;
+    struct TexturePoolBlock *freeBlock = NULL;
     for (s32 i = 0; i < 4; i++) {
         if ((pool->mUsedBlockMask & (1 << i)) == 0) {
-            n = &pool->mBlocks[i];
+            freeBlock = &pool->mBlocks[i];
             pool->mUsedBlockMask |= 1 << i;
             break;
         }
     }
-    return n;
+    return freeBlock;
 }
 void *TexturePool::AllocSlot(s32 unused, s32 unusedSecond, s32 unusedThird) {
     void *slot = NULL;
@@ -209,16 +209,16 @@ static inline BOOL IsTextureBlockEmpty(struct TexturePoolBlock *block) {
     return TRUE;
 }
 static inline void RemoveTextureBlock(struct TexturePool *pool, struct TexturePoolBlock *block) {
-    struct TexturePoolBlock *p = block->mPrev;
-    struct TexturePoolBlock *n = block->mNext;
-    if (p != NULL) {
-        p->mNext = n;
+    struct TexturePoolBlock *prevBlock = block->mPrev;
+    struct TexturePoolBlock *nextBlock = block->mNext;
+    if (prevBlock != NULL) {
+        prevBlock->mNext = nextBlock;
     }
-    if (n != NULL) {
-        n->mPrev = p;
+    if (nextBlock != NULL) {
+        nextBlock->mPrev = prevBlock;
     }
     if (block == pool->mFirstBlock) {
-        pool->mFirstBlock = n;
+        pool->mFirstBlock = nextBlock;
     }
     for (s32 i = 0; i < 4; i++) {
         if (&pool->mBlocks[i] == block) {

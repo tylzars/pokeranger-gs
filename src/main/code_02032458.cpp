@@ -522,4 +522,4 @@ void CEnvEffMassPrimBase::Release() {
     mParticleSprites = NULL;
 }
 
-void CEnvEffMassPrimBase::InitParticles(s32 a1) {}
+void CEnvEffMassPrimBase::InitParticles(s32 unused) {}

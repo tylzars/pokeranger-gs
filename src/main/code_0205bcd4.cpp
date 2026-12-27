@@ -152,15 +152,15 @@ void SaveData::ResetSaveData() {
 }
 
 // non-matching: regs, sched
-void SaveData::SetPlayerSexAndDefaultName(s32 a1) {
-    struct SaveBlock *v1;
-    s8 *v3;
+void SaveData::SetPlayerSexAndDefaultName(s32 sex) {
+    struct SaveBlock *saveBlock;
+    s8 *defaultName;
 
-    v1 = GetSaveBlock();
-    v3 = gDefaultNames[a1];
-    v1->mPlayerSex = a1;
-    for (u32 v4 = 0; v4 < 9; v4++) {
-        GetSaveBlock()->mPlayerName[v4] = *v3++;
+    saveBlock = GetSaveBlock();
+    defaultName = gDefaultNames[sex];
+    saveBlock->mPlayerSex = sex;
+    for (u32 charIndex = 0; charIndex < 9; charIndex++) {
+        GetSaveBlock()->mPlayerName[charIndex] = *defaultName++;
     }
     GetSaveBlock()->mPlayerName[9] = 0;
 }
@@ -622,13 +622,13 @@ void SaveData::SetTargetObjectDisabled(s32 mapId, s32 target, BOOL isDisabled) {
 }
 
 static inline s32 IsTargetObjectBitSet(s32 area, s32 objectIndex) {
-    s32 v1;
+    s32 isSet;
 
-    v1 = 1;
-    if ((GetSaveBlock()->mTargetObjectDisabledBits[area][objectIndex >> 3] & (v1 << (objectIndex & 7))) == 0) {
-        v1 = 0;
+    isSet = 1;
+    if ((GetSaveBlock()->mTargetObjectDisabledBits[area][objectIndex >> 3] & (isSet << (objectIndex & 7))) == 0) {
+        isSet = 0;
     }
-    return v1;
+    return isSet;
 }
 
 BOOL SaveData::IsTargetObjectDisabled(s32 mapId, s32 target) {

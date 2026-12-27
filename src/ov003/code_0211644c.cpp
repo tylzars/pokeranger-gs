@@ -328,6 +328,6 @@ void CSkyCapturePlayer::EndPokeAssist() {
 
 #include "ov003/code_020ef41c.h"
 
-static inline s32 Mul12_(s32 a) {
-    return ((a << 12) + 0x800) >> 12;
+static inline s32 Mul12_(s32 value) {
+    return ((value << 12) + 0x800) >> 12;
 }

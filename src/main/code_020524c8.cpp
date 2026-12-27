@@ -71,13 +71,13 @@ void CLineBase::Release() {
 }
 
 static inline u32 GetPointSlot(CLineBase *line, s32 index) {
-    u32 v1;
+    u32 slotIndex;
 
-    v1 = index + line->mStartIndex;
-    if (v1 >= line->mCapacity) {
-        v1 -= line->mCapacity;
+    slotIndex = index + line->mStartIndex;
+    if (slotIndex >= line->mCapacity) {
+        slotIndex -= line->mCapacity;
     }
-    return v1;
+    return slotIndex;
 }
 
 void CLineBase::AddPoint(s32 x, s32 y) {

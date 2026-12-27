@@ -59,9 +59,9 @@ void CFieldToGameOverState::Enter(CFieldContext *context) {
 
 void CFieldToGameOverState::Leave(CFieldContext *context) {}
 
-static inline void AddPos(struct Vec2 *r, const struct Vec2 &p, const struct Vec2 &q) {
-    r->mX = p.mX + q.mX;
-    r->mY = p.mY + q.mY;
+static inline void AddPos(struct Vec2 *result, const struct Vec2 &position, const struct Vec2 &offset) {
+    result->mX = position.mX + offset.mX;
+    result->mY = position.mY + offset.mY;
 }
 
 void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {

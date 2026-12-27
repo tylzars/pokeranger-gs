@@ -100,12 +100,12 @@ static inline Vec2 Add41e0(const Vec2 &left, const Vec2 &right) {
     sum.mY = left.mY + right.mY;
     return sum;
 }
-static inline void SetSpeed41e0(CWaterShotObject *o, Vec2 v) {
-    o->mGoalPosition = v;
+static inline void SetSpeed41e0(CWaterShotObject *shot, Vec2 position) {
+    shot->mGoalPosition = position;
 }
-static inline void Place41e0(CWaterShotObject *v, Vec2 p) {
-    v->mStartPosition = p;
-    v->SetPosition(&p);
+static inline void Place41e0(CWaterShotObject *shot, Vec2 position) {
+    shot->mStartPosition = position;
+    shot->SetPosition(&position);
 }
 
 s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterShotRequest request) {

@@ -119,17 +119,17 @@ CSkyShotObject *CSkyShotObjectManage::FindFreeShot() {
     return NULL;
 }
 
-static inline void set1dc_(CSkyShotObject *o, Vec3 v) {
-    o->mWorldPosition = v;
+static inline void set1dc_(CSkyShotObject *shot, Vec3 position) {
+    shot->mWorldPosition = position;
 }
-static inline void set264_(CSkyShotObject *o, Vec3 v) {
-    o->mStartPosition = v;
+static inline void set264_(CSkyShotObject *shot, Vec3 position) {
+    shot->mStartPosition = position;
 }
-static inline void set284_(CSkyShotObject *o, Vec3 v) {
-    o->mGoalPosition = v;
+static inline void set284_(CSkyShotObject *shot, Vec3 position) {
+    shot->mGoalPosition = position;
 }
-static inline void set278_(CSkyShotObject *o, Vec3 v) {
-    o->mDirection = v;
+static inline void set278_(CSkyShotObject *shot, Vec3 direction) {
+    shot->mDirection = direction;
 }
 CSkyShotObject *CSkyShotObjectManage::FireShot(Vec2 start, Vec2 goal, s32 viewDepth, s32 shotKind) {
     CSkyShotObject **unusedShots;

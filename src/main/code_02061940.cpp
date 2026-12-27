@@ -50,16 +50,16 @@ static inline s32 GetMapKindParty(s32 mapKind) {
             return 0;
     }
 }
-static inline void Set48(u8 v) {
-    gSaveData.GetBlock()->mUnk_48 = v;
+static inline void Set48(u8 value) {
+    gSaveData.GetBlock()->mUnk_48 = value;
 }
-static inline void Set3e(u8 v) {
-    gSaveData.GetBlock()->mSecondGauge = v;
+static inline void Set3e(u8 gauge) {
+    gSaveData.GetBlock()->mSecondGauge = gauge;
 }
 
 static inline struct CapturePokemonEntry *GetCaptureEntry(struct CaptureData *captureData, u32 index) {
-    struct CapturePokemonEntry *v1 = captureData->mPokemon;
-    return &v1[index];
+    struct CapturePokemonEntry *entries = captureData->mPokemon;
+    return &entries[index];
 }
 
 s32 CCaptureToFieldScene::Update() {

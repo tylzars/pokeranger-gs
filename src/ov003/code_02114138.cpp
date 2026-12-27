@@ -194,8 +194,8 @@ void SkyControls::Draw() {
     mMenuButton.Draw();
 }
 
-static inline BOOL IsPointInBounds(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    if (a >= c && a < d && b >= e && b < f) {
+static inline BOOL IsPointInBounds(s32 x, s32 y, s32 minX, s32 maxX, s32 minY, s32 maxY) {
+    if (x >= minX && x < maxX && y >= minY && y < maxY) {
         return TRUE;
     }
     return FALSE;

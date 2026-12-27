@@ -21,7 +21,7 @@ s32 DWC_Free(s32 name, void *ptr, s32 size);
 s32 GetSslLowThreadPriority(void);
 
 void func_ov004_02275bc0(void);
-void func_ov004_02275c74(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_ov004_02275c74(s32 ssid, s32 wepKey, s32 wepMode, s32 postalCode, s32 apType);
 s32 func_ov004_02275cd0(void);
 void func_ov004_02275d28(void);
 s32 func_ov004_02275e44(void);

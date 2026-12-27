@@ -274,17 +274,17 @@ void MessageWindow::CloseMessageWindow() {
 }
 
 inline void SoundManager::StartSeqArcByKind(s32 kind, s32 first, s32 second, s32 third) {
-    SoundManager *p = this;
+    SoundManager *soundManager = this;
 
     switch (kind) {
         case 0:
-            p->StartSeqArc(first);
+            soundManager->StartSeqArc(first);
             break;
         case 1:
-            p->StartSeqArc(second);
+            soundManager->StartSeqArc(second);
             break;
         case 2:
-            p->StartSeqArc(third);
+            soundManager->StartSeqArc(third);
             break;
     }
 }

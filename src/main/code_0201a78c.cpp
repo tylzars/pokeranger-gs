@@ -72,7 +72,7 @@ void CMenuButton::Draw() {
     mCell.DrawToOamBuffer(vramMode, oamBuffer, &position);
 }
 
-void CMenuButton::OnHit(s32 a1, s32 a2) {}
+void CMenuButton::OnHit(s32 unused, s32 unusedSecond) {}
 
 void CMenuButton::InitCell(s32 fileIndex, s32 seqIndex) {
     mCell.mFiles = mMenu->mObjFiles[fileIndex];

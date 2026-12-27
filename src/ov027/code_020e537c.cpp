@@ -1803,25 +1803,25 @@ BOOL RangerNetConfirmButton::IsShown() {
 }
 
 BOOL RangerNetConfirmButton::OnButtonPressed(s32 buttonId) {
-    s32 v1;
+    s32 isHandled;
 
     if (IsShown() == FALSE) {
         return FALSE;
     }
-    v1 = 1;
+    isHandled = 1;
     switch (buttonId) {
         case 0x23:
             mScene->StartSeqArcWrapper(5);
-            mScene->RequestAction(v1, FALSE);
+            mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x23, 0xb);
             mPressFrames = 0;
-            mState = v1;
+            mState = isHandled;
             break;
         default:
-            v1 = 0;
+            isHandled = 0;
             break;
     }
-    return v1;
+    return isHandled;
 }
 
 void RangerNetConfirmButton::Update() {

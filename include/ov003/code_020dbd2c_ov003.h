@@ -6,4 +6,4 @@ class CCapturePichuSupport;
 struct Vec2;
 class CCapturePichuSupportBigIcon;
 
-void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *a0);
+void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *bigIcon);

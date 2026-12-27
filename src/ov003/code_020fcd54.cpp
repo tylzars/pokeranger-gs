@@ -238,33 +238,33 @@ void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid) {
 }
 
 // non-matching: regs
-void UpdateCaptureIntrusionIcon(CaptureIntrusionIcon *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void UpdateCaptureIntrusionIcon(CaptureIntrusionIcon *icon) {
+    s32 slideFrames __attribute__((aligned(4)));
+    s32 startY;
+    s32 distanceX;
+    s32 scaledX;
+    s32 distanceY;
+    s32 scaledY;
 
-    if (a0->mState != CAPTURE_INTRUSION_ICON_SLIDING) {
+    if (icon->mState != CAPTURE_INTRUSION_ICON_SLIDING) {
         return;
     }
-    v1 = a0->mSlideFrames;
-    if (v1 >= 0xa) {
-        a0->mX = a0->mTargetX;
-        a0->mY = a0->mTargetY;
-        a0->mCommuNotice->PrintPlayerMessage(a0->mTextBoxIndex, a0->mAid);
-        SetCaptureIntrusionIconState(a0, CAPTURE_INTRUSION_ICON_SHOWN);
+    slideFrames = icon->mSlideFrames;
+    if (slideFrames >= 0xa) {
+        icon->mX = icon->mTargetX;
+        icon->mY = icon->mTargetY;
+        icon->mCommuNotice->PrintPlayerMessage(icon->mTextBoxIndex, icon->mAid);
+        SetCaptureIntrusionIconState(icon, CAPTURE_INTRUSION_ICON_SHOWN);
         return;
     }
-    v2 = a0->mStartY;
-    v3 = a0->mTargetX - a0->mStartX;
-    v4 = FX_Mul(v3, v1);
-    v5 = a0->mTargetY - v2;
-    v6 = FX_Mul(v5, v1);
-    a0->mX = a0->mStartX + (s32) ((((s64) v4 << 0xc) / 0xa));
-    a0->mY = v2 + (s32) ((((s64) v6 << 0xc) / 0xa));
-    a0->mSlideFrames = a0->mSlideFrames + 1;
+    startY = icon->mStartY;
+    distanceX = icon->mTargetX - icon->mStartX;
+    scaledX = FX_Mul(distanceX, slideFrames);
+    distanceY = icon->mTargetY - startY;
+    scaledY = FX_Mul(distanceY, slideFrames);
+    icon->mX = icon->mStartX + (s32) ((((s64) scaledX << 0xc) / 0xa));
+    icon->mY = startY + (s32) ((((s64) scaledY << 0xc) / 0xa));
+    icon->mSlideFrames = icon->mSlideFrames + 1;
 }
 
 void CaptureIntrusionIcon::Draw() {

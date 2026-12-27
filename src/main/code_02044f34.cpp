@@ -842,36 +842,36 @@ s32 gSoloQuestId = -1;
 
 // non-matching: order
 void CCommuScene::OpenFirstScene() {
-    s32 v1 __attribute__((aligned(4)));
-    CCommuDataManager *v2;
-    CCommuFieldUpper *v3;
-    CCommuFieldUpper *v4;
-    CCommuFieldUpper *v5;
+    s32 questId __attribute__((aligned(4)));
+    CCommuDataManager *commuDataManager;
+    CCommuFieldUpper *releasedUpper;
+    CCommuFieldUpper *initedUpper;
+    CCommuFieldUpper *loadingUpper;
 
-    v1 = gSoloQuestId;
-    if (v1 < 0) {
+    questId = gSoloQuestId;
+    if (questId < 0) {
         mNextSceneId = SCENE_ID_MULTI_PLAY_MODE_SELECT;
         SetSysMode(COMMU_SYS_MODE_MENU);
         return;
     }
     gCommuData.mUseWireless = FALSE;
-    v2 = gCommuDataManager;
-    gCommuData.mQuestId = v1;
-    gCommuData.mStartMemberMask = v2->GetConnectedMask();
+    commuDataManager = gCommuDataManager;
+    gCommuData.mQuestId = questId;
+    gCommuData.mStartMemberMask = commuDataManager->GetConnectedMask();
     mNextSceneId = SCENE_ID_COMMU_AREA_CHANGE;
     mSceneManage.ChangeScene(SCENE_ID_COMMU_AREA_CHANGE);
     mSceneManage.LoadScene();
     SetOwnPlayerRecord();
-    v3 = gCommuFieldUpper;
-    if (v3) {
-        v3->Release();
+    releasedUpper = gCommuFieldUpper;
+    if (releasedUpper) {
+        releasedUpper->Release();
     }
-    v4 = gCommuFieldUpper;
-    if (v4) {
-        v4->Init();
+    initedUpper = gCommuFieldUpper;
+    if (initedUpper) {
+        initedUpper->Init();
         do {
-            v5 = gCommuFieldUpper;
-        } while (v5->Load() == 0);
+            loadingUpper = gCommuFieldUpper;
+        } while (loadingUpper->Load() == 0);
     }
     mNextSceneId = -2;
     SetSysMode(COMMU_SYS_MODE_QUEST);

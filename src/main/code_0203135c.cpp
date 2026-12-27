@@ -334,80 +334,80 @@ void CEnvEffectAvalanche::Stop() {
 // non-matching: regs
 void CEnvEffectAvalanche::InitParticlesAndTrails() {
     u16 angle;
-    struct AvalancheSprite *b = mParticleSprites;
-    struct AvalancheParticle *c = mParticles;
+    struct AvalancheSprite *sprite = mParticleSprites;
+    struct AvalancheParticle *particle = mParticles;
     s32 i;
 
     angle = RandGlobal16(0x10) << 0xd;
     for (i = 0; i < 0x40; i++) {
-        b->mAlpha = 0x1f;
-        b->mColor = 0x7fff;
-        b->mScaleX = 0x1000;
-        b->mScaleY = 0x1000;
-        c->mVelocity.mX = gZeroVector.mX;
-        c->mVelocity.mY = gZeroVector.mY;
-        c->mAcceleration.mX = gZeroVector.mX;
-        c->mAcceleration.mY = gZeroVector.mY;
-        c->mStartDelayTimer = 0;
+        sprite->mAlpha = 0x1f;
+        sprite->mColor = 0x7fff;
+        sprite->mScaleX = 0x1000;
+        sprite->mScaleY = 0x1000;
+        particle->mVelocity.mX = gZeroVector.mX;
+        particle->mVelocity.mY = gZeroVector.mY;
+        particle->mAcceleration.mX = gZeroVector.mX;
+        particle->mAcceleration.mY = gZeroVector.mY;
+        particle->mStartDelayTimer = 0;
         if (i < 8) {
-            b->mX = i % 8 * 0x20 - 0x20;
-            b->mY = (MUL_FIXED12_ROUNDED(FX_SinCosTable_[angle >> 4 << 1], 0x10000) >> 12) - 0x80;
+            sprite->mX = i % 8 * 0x20 - 0x20;
+            sprite->mY = (MUL_FIXED12_ROUNDED(FX_SinCosTable_[angle >> 4 << 1], 0x10000) >> 12) - 0x80;
             angle += 0x2800;
-            c->mFallDistanceLimit = 0x280000;
-            c->mFallDistance = 0;
-            c->mVelocity.mY = 0x1400;
-            c->mAcceleration.mY = 0x40;
+            particle->mFallDistanceLimit = 0x280000;
+            particle->mFallDistance = 0;
+            particle->mVelocity.mY = 0x1400;
+            particle->mAcceleration.mY = 0x40;
         } else if (i < 0xa) {
-            b->mX = 0;
-            b->mY = -0x180;
-            b->mScaleX = 0x1800;
-            b->mScaleY = 0x1800;
-            c->mFallDistanceLimit = 0x180000;
-            c->mFallDistance = 0;
-            c->mUnk_0c = 0x1000;
-            c->mVelocity.mY = 0x1400;
-            c->mAcceleration.mY = 0x40;
+            sprite->mX = 0;
+            sprite->mY = -0x180;
+            sprite->mScaleX = 0x1800;
+            sprite->mScaleY = 0x1800;
+            particle->mFallDistanceLimit = 0x180000;
+            particle->mFallDistance = 0;
+            particle->mUnk_0c = 0x1000;
+            particle->mVelocity.mY = 0x1400;
+            particle->mAcceleration.mY = 0x40;
         } else {
-            s32 n = i - 8;
-            c->mStartDelayTimer = n / 4 * 0xc + 0x30 + RandGlobal16(0x20);
-            b->mX = n > 0x10 ? n % 3 * 0x18 + 0x40 : n % 4 * 0x40 - 0x20;
-            b->mY = n / 4 * -8 - 0x40;
-            c->mFallDistanceLimit = 0x1c0000;
-            c->mFallDistance = 0;
-            c->mUnk_0c = 0;
+            s32 scatterIndex = i - 8;
+            particle->mStartDelayTimer = scatterIndex / 4 * 0xc + 0x30 + RandGlobal16(0x20);
+            sprite->mX = scatterIndex > 0x10 ? scatterIndex % 3 * 0x18 + 0x40 : scatterIndex % 4 * 0x40 - 0x20;
+            sprite->mY = scatterIndex / 4 * -8 - 0x40;
+            particle->mFallDistanceLimit = 0x1c0000;
+            particle->mFallDistance = 0;
+            particle->mUnk_0c = 0;
             u16 dir = RandGlobal16(0x20) * 0x40 + 0x3c00;
             s64 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
             s64 sin = FX_SinCosTable_[dir >> 4 << 1];
-            c->mVelocity.mX = MUL_FIXED12_ROUNDED(0x1400, cos);
-            c->mVelocity.mY = MUL_FIXED12_ROUNDED(0x1400, sin);
+            particle->mVelocity.mX = MUL_FIXED12_ROUNDED(0x1400, cos);
+            particle->mVelocity.mY = MUL_FIXED12_ROUNDED(0x1400, sin);
             s32 speed = MUL_FIXED12_ROUNDED((RandGlobal16(0) & 0x7fff) >> 3, 0x200) + 0x40;
-            c->mAcceleration.mX = MUL_FIXED12_ROUNDED(cos, speed);
-            c->mAcceleration.mY = MUL_FIXED12_ROUNDED(sin, speed);
+            particle->mAcceleration.mX = MUL_FIXED12_ROUNDED(cos, speed);
+            particle->mAcceleration.mY = MUL_FIXED12_ROUNDED(sin, speed);
         }
-        c->mTrailFrames = RandGlobal16(0x40);
-        b->mPosition.mX = b->mX << 0xc;
-        b->mPosition.mY = b->mY << 0xc;
-        b++;
-        mParamRecords[0]->InitTexAnim(&c->mTexAnim);
-        AdvanceTexAnimRandomly(&c->mTexAnim, 0x100);
-        c++;
+        particle->mTrailFrames = RandGlobal16(0x40);
+        sprite->mPosition.mX = sprite->mX << 0xc;
+        sprite->mPosition.mY = sprite->mY << 0xc;
+        sprite++;
+        mParamRecords[0]->InitTexAnim(&particle->mTexAnim);
+        AdvanceTexAnimRandomly(&particle->mTexAnim, 0x100);
+        particle++;
     }
     SetAlphaRampLevel(0x1000, &mFade);
 
-    struct AvalancheSprite *d = mTrailSprites;
-    struct AvalancheTrail *e = mTrails;
+    struct AvalancheSprite *trailSprite = mTrailSprites;
+    struct AvalancheTrail *trail = mTrails;
     RandGlobal16(0);
     for (i = 0; i < 0x40; i++) {
-        d->mAlpha = 0x1f;
-        d->mColor = 0x7fff;
-        d->mScaleX = 0x1000;
-        d->mScaleY = 0x1000;
-        d->mPresent = FALSE;
-        d->mPolygonId = i % 0x10 + 0x1f;
-        e->mFadeDelayTimer = 0;
-        mAnimRecords[1]->InitScaleAnim(&e->mScaleAnim);
-        d++;
-        e++;
+        trailSprite->mAlpha = 0x1f;
+        trailSprite->mColor = 0x7fff;
+        trailSprite->mScaleX = 0x1000;
+        trailSprite->mScaleY = 0x1000;
+        trailSprite->mPresent = FALSE;
+        trailSprite->mPolygonId = i % 0x10 + 0x1f;
+        trail->mFadeDelayTimer = 0;
+        mAnimRecords[1]->InitScaleAnim(&trail->mScaleAnim);
+        trailSprite++;
+        trail++;
     }
 }
 

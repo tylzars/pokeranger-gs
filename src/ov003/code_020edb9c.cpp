@@ -262,37 +262,37 @@ static inline CaptureHitCircle GetHitCircle(CCapturePokemon *pokemon) {
 }
 
 // non-matching: frame, order
-void CCapturePokemon::UpdateParts(s32 a1) {
+void CCapturePokemon::UpdateParts(s32 frames) {
     CCapturePokemon *obj = this;
 
     UpdateSkillMark();
-    UpdateShadow(a1);
-    UpdateGuardEffect(a1);
-    obj->UpdateHeightChange(a1);
-    UpdateSpecialBlink(a1);
+    UpdateShadow(frames);
+    UpdateGuardEffect(frames);
+    obj->UpdateHeightChange(frames);
+    UpdateSpecialBlink(frames);
     if (obj->mUnusedActor.mEnabled != FALSE) {
         obj->mUnusedActor.SetPosition(obj->GetPosition());
-        obj->mUnusedActor.Update(a1);
+        obj->mUnusedActor.Update(frames);
     }
-    CaptureHitCircle w = GetHitCircle(obj);
-    SetActorPosition(&obj->mGuardEffectActor, GetCircleCenter(w));
-    AnimPointPosition *v8 = obj->mAnimPlayer.GetPoint(0);
-    if (v8 != NULL) {
+    CaptureHitCircle hitCircle = GetHitCircle(obj);
+    SetActorPosition(&obj->mGuardEffectActor, GetCircleCenter(hitCircle));
+    AnimPointPosition *animPoint = obj->mAnimPlayer.GetPoint(0);
+    if (animPoint != NULL) {
         fx32 scale = obj->mSizeScale;
-        fx32 x = v8->mX << 4;
-        fx32 z = v8->mZ << 4;
-        fx32 y = v8->mY << 4;
+        fx32 x = animPoint->mX << 4;
+        fx32 z = animPoint->mZ << 4;
+        fx32 y = animPoint->mY << 4;
         x = FX_Mul(x, scale);
         y = FX_Mul(y, scale);
         z = FX_Mul(z, scale);
         obj->mGuardIcon.SetOffset(x, 0, y - z);
     }
-    obj->mGuardIcon.Update(a1);
-    obj->mSkillMarkActor.Update(a1);
-    obj->mHPDisplay.Update(a1);
-    obj->mStatusActor.Update(a1);
-    obj->mGuardEffectActor.Update(a1);
-    obj->mCapturedEffect.Update(a1);
+    obj->mGuardIcon.Update(frames);
+    obj->mSkillMarkActor.Update(frames);
+    obj->mHPDisplay.Update(frames);
+    obj->mStatusActor.Update(frames);
+    obj->mGuardEffectActor.Update(frames);
+    obj->mCapturedEffect.Update(frames);
 }
 
 void CCapturePokemon::UpdateHeightChange(s32 frames) {

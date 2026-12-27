@@ -9,7 +9,8 @@ class CActor;
 
 extern const s32 gRangerNetBannerActorIds[];
 
-s32 **CopyConstRange(struct CircularDequeConstIterator a0, struct CircularDequeConstIterator a1, s32 **a2);
+s32 **CopyConstRange(struct CircularDequeConstIterator first, struct CircularDequeConstIterator last,
+                     s32 **destination);
 
 static inline void AppendRangeWrapper(CircularDeque *deque, const CircularDequeIterator &first,
                                       const CircularDequeIterator &last) {

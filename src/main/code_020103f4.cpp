@@ -140,12 +140,12 @@ s32 CActor::GetSortKey() {
     return mSortOffsetY + (GetPosition()->mY >> 0xc);
 }
 
-static inline CActorDLCell *GetFrame(struct ActorCellBank *a, s32 i) {
-    return a->mPlainCells ? a->mPlainCells[i] : NULL;
+static inline CActorDLCell *GetFrame(struct ActorCellBank *bank, s32 cellIndex) {
+    return bank->mPlainCells ? bank->mPlainCells[cellIndex] : NULL;
 }
 
-static inline CActorDLCell *GetCell(struct ActorCellBank *a, s32 i) {
-    return a->mCells[i];
+static inline CActorDLCell *GetCell(struct ActorCellBank *bank, s32 cellIndex) {
+    return bank->mCells[cellIndex];
 }
 
 static inline s32 GetAnimHeight(CActor *actor) {
@@ -446,8 +446,10 @@ static inline void SetPaletteBaseAt(struct TexturePalette *palette, s32 paletteN
     reg_G3_TEXPLTT_BASE = (GetPlttVramAddress(palette) + (paletteNumber << 5)) >> (4 - IsFormatTwoPalette(palette));
 }
 
-static inline void SetPolygonAttr(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);
+static inline void SetPolygonAttr(s32 lightMask, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha,
+                                  s32 miscFlags) {
+    reg_G3_POLYGON_ATTR =
+        lightMask | (polygonMode << 4) | (cullMode << 6) | miscFlags | (polygonId << 24) | (alpha << 16);
 }
 
 static inline s32 GetCellOamCount(CActorDLCell *cell) {

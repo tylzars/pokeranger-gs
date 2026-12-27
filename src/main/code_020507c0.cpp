@@ -276,16 +276,17 @@ static inline BOOL IsHeightMotionActive(CActorEffect *effect) {
 }
 
 static inline void SetRayEnd(CActorEffect *effect, u16 angle, s32 length) {
-    s32 d = FX_CosIdx(angle);
-    effect->mRayEnd.mX = effect->mRayStart.mX + FX_Mul(d, length);
-    d = FX_SinIdx(angle);
-    effect->mRayEnd.mY = effect->mRayStart.mY + FX_Mul(d, length);
+    s32 trigValue = FX_CosIdx(angle);
+    effect->mRayEnd.mX = effect->mRayStart.mX + FX_Mul(trigValue, length);
+    trigValue = FX_SinIdx(angle);
+    effect->mRayEnd.mY = effect->mRayStart.mY + FX_Mul(trigValue, length);
 }
 
 static inline void PlaceAroundWaveCenter(CActorEffect *effect, CActorEffect *center, u16 angle, s32 radius) {
-    s32 e = FX_CosIdx(angle);
-    s32 f = GetSinValue(angle);
-    effect->SetPositionXY(center->mWaveCenter.mX + FX_Mul(e, radius), center->mWaveCenter.mY + FX_Mul(f, radius));
+    s32 cosValue = FX_CosIdx(angle);
+    s32 sinValue = GetSinValue(angle);
+    effect->SetPositionXY(center->mWaveCenter.mX + FX_Mul(cosValue, radius),
+                          center->mWaveCenter.mY + FX_Mul(sinValue, radius));
 }
 
 void CActorEffect::UpdateMotion(s32 elapsedFrames) {

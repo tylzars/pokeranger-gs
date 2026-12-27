@@ -105,30 +105,30 @@ static inline SaveBlock *GetSaveBlockWrapper() {
 }
 
 static inline void SetSavedFieldPositionXY(s32 x, s32 y) {
-    SaveBlock *v1 = GetSaveBlockWrapper();
-    v1->mFieldPosition.mX = x << 12;
-    v1->mFieldPosition.mY = y << 12;
+    SaveBlock *saveBlock = GetSaveBlockWrapper();
+    saveBlock->mFieldPosition.mX = x << 12;
+    saveBlock->mFieldPosition.mY = y << 12;
 }
 
 static inline void ApplyQuestReturn(SaveData *saveData, const struct QuestReturnRow *rows, u32 questIndex,
                                     BOOL *hasNewMap) {
     if (questIndex < 25) {
-        const struct QuestReturnRow *v1 = &rows[questIndex];
-        if (v1->mMapId >= 0 && v1->mScriptName != NULL) {
-            if (v1->mMapId >= 0) {
+        const struct QuestReturnRow *returnRow = &rows[questIndex];
+        if (returnRow->mMapId >= 0 && returnRow->mScriptName != NULL) {
+            if (returnRow->mMapId >= 0) {
                 *hasNewMap = TRUE;
-                GetSaveBlockWrapper()->mMapId = v1->mMapId;
-                SetSavedFieldPositionXY(v1->mX, v1->mY);
+                GetSaveBlockWrapper()->mMapId = returnRow->mMapId;
+                SetSavedFieldPositionXY(returnRow->mX, returnRow->mY);
                 GetSaveBlockWrapper()->mFacingAngle = 0;
             }
-            saveData->SetNextScriptFunction(v1->mScriptName, 1);
+            saveData->SetNextScriptFunction(returnRow->mScriptName, 1);
         }
     }
 }
 
 static inline s32 GetSavedMultiPlayPoints() {
-    SaveBlock *v1 = GetSaveBlockWrapper();
-    return v1->mMultiPlayPoints ^ v1->mMultiPlayPointsKey;
+    SaveBlock *saveBlock = GetSaveBlockWrapper();
+    return saveBlock->mMultiPlayPoints ^ saveBlock->mMultiPlayPointsKey;
 }
 
 void CMultiPlayToFieldScene::LoadResource() {

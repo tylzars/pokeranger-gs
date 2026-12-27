@@ -294,7 +294,7 @@ BOOL PokemonDetail::AdvanceLoad() {
     }
 }
 
-void NopPokemonDetail(PokemonDetail *detail, s32 a1) {}
+void NopPokemonDetail(PokemonDetail *detail, s32 unused) {}
 
 void PokemonDetail::InitContents() {
     mImageFiles = mMenuManager->LoadObjFiles(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 1);

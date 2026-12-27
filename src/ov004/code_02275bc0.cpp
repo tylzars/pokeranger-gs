@@ -16,22 +16,22 @@
 #include "code_02275ab8.h"
 
 void func_ov004_02275bc0(void) {
-    DWCInetControl *v1;
-    DWCInetControl *v2;
+    DWCInetControl *control;
+    DWCInetControl *configControl;
     struct DWCACConfig config;
 
-    v1 = data_ov004_022ef470.mInetControl;
-    if (v1) {
-        if (v1->mState != 1) {
+    control = data_ov004_022ef470.mInetControl;
+    if (control) {
+        if (control->mState != 1) {
             return;
         }
         MI_CpuFill8(&config, 0, 0xc);
-        v2 = data_ov004_022ef470.mInetControl;
-        config.mDmaNo = v2->mDmaNo;
-        config.mPowerMode = v2->mPowerMode;
+        configControl = data_ov004_022ef470.mInetControl;
+        config.mDmaNo = configControl->mDmaNo;
+        config.mPowerMode = configControl->mPowerMode;
         config.mAlloc = (SocketAllocFn) DWC_Alloc;
         config.mFree = (SocketFreeFn) DWC_Free;
-        v2->mState = 2;
+        configControl->mState = 2;
         if (DWC_AC_Create(&config) != 0) {
             return;
         }
@@ -41,29 +41,29 @@ void func_ov004_02275bc0(void) {
     DWCi_SetError(9, 0xffff3be9);
 }
 
-void func_ov004_02275c74(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    DWCInetControl *v1;
+void func_ov004_02275c74(s32 ssid, s32 wepKey, s32 wepMode, s32 postalCode, s32 apType) {
+    DWCInetControl *control;
 
     func_ov004_02275bc0();
-    v1 = data_ov004_022ef470.mInetControl;
-    if (v1) {
-        v1->mUnk_0c = 1;
+    control = data_ov004_022ef470.mInetControl;
+    if (control) {
+        control->mUnk_0c = 1;
     }
     if (func_ov004_02275e44() != 2) {
         return;
     }
-    SetSpecifiedApWithPostalCode(a0, a1, a2, a3, a4);
+    SetSpecifiedApWithPostalCode(ssid, wepKey, wepMode, postalCode, apType);
 }
 
 s32 func_ov004_02275cd0(void) {
-    DWCInetControl *v1;
+    DWCInetControl *control;
 
-    v1 = data_ov004_022ef470.mInetControl;
-    if (!v1) {
+    control = data_ov004_022ef470.mInetControl;
+    if (!control) {
         return 0;
     }
-    if (v1->mAcState != 0) {
-        v1->mState = 3;
+    if (control->mAcState != 0) {
+        control->mState = 3;
         func_ov004_02275e44();
         return data_ov004_022ef470.mInetControl->mUnk_0c != 0;
     }
@@ -71,28 +71,28 @@ s32 func_ov004_02275cd0(void) {
 }
 
 void func_ov004_02275d28(void) {
-    DWCInetControl *v1;
-    s32 v2;
-    DWCInetControl *v4;
-    s32 v6;
-    s32 v8;
-    s32 v9;
+    DWCInetControl *control;
+    s32 usbSearchState;
+    DWCInetControl *usbControl;
+    s32 state;
+    s32 isOnline;
+    s32 phase;
 
-    v1 = data_ov004_022ef470.mInetControl;
-    if (v1 == 0) {
+    control = data_ov004_022ef470.mInetControl;
+    if (control == 0) {
         return;
     }
-    v2 = v1->mUnk_10;
-    switch (v2) {
+    usbSearchState = control->mUnk_10;
+    switch (usbSearchState) {
         case 1:
-            v1->mAcState = 0;
+            control->mAcState = 0;
             data_ov004_022ef470.mInetControl->mUnk_10 = UpdateUsbApSearch();
             return;
         case 2:
             ReleaseUsbApSearch();
-            v4 = data_ov004_022ef470.mInetControl;
-            func_ov004_02275c74((s32) v4->mUsbAp.mSsid, (s32) v4->mUsbAp.mWepKey, v4->mUsbAp.mWepMode,
-                                (s32) v4->mUsbAp.mUnk_44, 8);
+            usbControl = data_ov004_022ef470.mInetControl;
+            func_ov004_02275c74((s32) usbControl->mUsbAp.mSsid, (s32) usbControl->mUsbAp.mWepKey,
+                                usbControl->mUsbAp.mWepMode, (s32) usbControl->mUsbAp.mUnk_44, 8);
             data_ov004_022ef470.mInetControl->mUnk_10 = 0;
             return;
         case 3:
@@ -104,20 +104,20 @@ void func_ov004_02275d28(void) {
         case 5:
             return;
     }
-    v6 = v1->mState;
-    if (v6 == 2) {
+    state = control->mState;
+    if (state == 2) {
         data_ov004_022ef470.mInetControl->mAcState = DWC_AC_Process();
         return;
     }
-    if (v6 != 4) {
+    if (state != 4) {
         return;
     }
-    v8 = v1->mOnline;
-    if (v8 == 0) {
+    isOnline = control->mOnline;
+    if (isOnline == 0) {
         return;
     }
-    v9 = WCM_GetPhase();
-    if (v9 == 9) {
+    phase = WCM_GetPhase();
+    if (phase == 9) {
         return;
     }
     data_ov004_022ef470.mInetControl->mOnline = 0;
@@ -126,21 +126,21 @@ void func_ov004_02275d28(void) {
 
 // non-matching: regs, sched
 s32 func_ov004_02275e44(void) {
-    DWCInetControl *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    DWCInetControl *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    DWCInetControl *control;
+    s32 usbSearchState;
+    s32 state;
+    s32 acStatus;
+    DWCInetControl *failedControl;
+    s32 dmaNo;
+    s32 threadPriority;
+    s32 previousError;
 
-    v1 = data_ov004_022ef470.mInetControl;
-    if (!v1) {
+    control = data_ov004_022ef470.mInetControl;
+    if (!control) {
         return 0;
     }
-    v2 = v1->mUnk_10;
-    switch (v2) {
+    usbSearchState = control->mUnk_10;
+    switch (usbSearchState) {
         case 1:
             return 2;
         case 2:
@@ -156,41 +156,41 @@ s32 func_ov004_02275e44(void) {
         case 5:
             return 5;
     }
-    v3 = v1->mState;
-    if (v3 == 1) {
-        return v3;
+    state = control->mState;
+    if (state == 1) {
+        return state;
     }
-    v4 = DWC_AC_GetStatus();
-    if (v4 == 5) {
+    acStatus = DWC_AC_GetStatus();
+    if (acStatus == 5) {
         data_ov004_022ef470.mInetControl->mState = 4;
         data_ov004_022ef470.mInetControl->mOnline = 1;
         data_ov004_022ef470.mInetControl->mUnk_0c = 1;
         return 4;
     }
-    if (v4 < 0) {
-        if (v4 >= -0xa) {
+    if (acStatus < 0) {
+        if (acStatus >= -0xa) {
             data_ov004_022ef470.mInetControl->mUnk_0c = 1;
             DWCi_SetError(9, 0xffff3be9);
             data_ov004_022ef470.mInetControl->mState = 8;
             return 8;
         }
-        v5 = data_ov004_022ef470.mInetControl;
+        failedControl = data_ov004_022ef470.mInetControl;
         if ((data_ov004_022ef470.mInetControl)->mUnk_0c == 0) {
-            v6 = v5->mDmaNo;
-            v7 = GetSslLowThreadPriority();
-            data_ov004_022ef470.mErrorCode = v4;
+            dmaNo = failedControl->mDmaNo;
+            threadPriority = GetSslLowThreadPriority();
+            data_ov004_022ef470.mErrorCode = acStatus;
             func_ov004_02276018();
-            DWC_InitInetEx(v5, v6, 1, (u16) v7);
+            DWC_InitInetEx(failedControl, dmaNo, 1, (u16) threadPriority);
             InitUsbApSearch(&data_ov004_022ef470.mInetControl->mUsbAp, 1);
             data_ov004_022ef470.mInetControl->mUnk_10 = 1;
             data_ov004_022ef470.mInetControl->mAcState = 0;
             return 2;
         }
-        v8 = data_ov004_022ef470.mErrorCode;
-        if (v8 < v4) {
-            v4 = v8;
+        previousError = data_ov004_022ef470.mErrorCode;
+        if (previousError < acStatus) {
+            acStatus = previousError;
         }
-        DWCi_SetError(5, v4);
+        DWCi_SetError(5, acStatus);
         data_ov004_022ef470.mInetControl->mState = 7;
         return 7;
     }
@@ -198,19 +198,19 @@ s32 func_ov004_02275e44(void) {
 }
 
 void func_ov004_02276018(void) {
-    DWCInetControl *v1;
-    u32 v2;
+    DWCInetControl *control;
+    u32 searchResult;
 
-    v1 = data_ov004_022ef470.mInetControl;
-    if (!v1) {
+    control = data_ov004_022ef470.mInetControl;
+    if (!control) {
         return;
     }
-    if (v1->mState == 1) {
-        if (v1->mUnk_10 == 1) {
+    if (control->mState == 1) {
+        if (control->mUnk_10 == 1) {
             FinishUsbApScanWait();
             do {
-                v2 = UpdateUsbApSearch() - 2;
-            } while (v2 > 2);
+                searchResult = UpdateUsbApSearch() - 2;
+            } while (searchResult > 2);
             ReleaseUsbApSearch();
         }
         data_ov004_022ef470.mInetControl = 0;
@@ -223,39 +223,39 @@ void func_ov004_02276018(void) {
 }
 
 s32 func_ov004_022760a4(void) {
-    DWCInetControl *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    DWCInetControl *control;
+    s32 state;
+    s32 usbSearchState;
+    s32 searchResult;
 
-    v1 = data_ov004_022ef470.mInetControl;
-    if (!v1) {
+    control = data_ov004_022ef470.mInetControl;
+    if (!control) {
         return 1;
     }
-    v2 = v1->mState;
-    if (v2 == 8) {
+    state = control->mState;
+    if (state == 8) {
         return 1;
     }
-    if (v2 == 1) {
-        v3 = v1->mUnk_10;
-        if (v3 == 1) {
+    if (state == 1) {
+        usbSearchState = control->mUnk_10;
+        if (usbSearchState == 1) {
             FinishUsbApScanWait();
             data_ov004_022ef470.mInetControl->mUnk_10 = 5;
             return 0;
         }
-        if (v3 == 5) {
-            v4 = UpdateUsbApSearch();
-            if (v4 == 1) {
+        if (usbSearchState == 5) {
+            searchResult = UpdateUsbApSearch();
+            if (searchResult == 1) {
                 return 0;
             }
-            if ((u32) (v4 - 2) <= 2) {
+            if ((u32) (searchResult - 2) <= 2) {
                 ReleaseUsbApSearch();
             }
         }
         data_ov004_022ef470.mInetControl = 0;
         return 1;
     }
-    v1->mState = 5;
+    control->mState = 5;
     if (DWC_AC_Destroy() == 0) {
         return 0;
     }
@@ -264,10 +264,10 @@ s32 func_ov004_022760a4(void) {
 }
 
 s32 func_ov004_02276168(void) {
-    DWCInetControl *v1;
+    DWCInetControl *control;
 
-    v1 = data_ov004_022ef470.mInetControl;
-    if (v1 && v1->mState == 6) {
+    control = data_ov004_022ef470.mInetControl;
+    if (control && control->mState == 6) {
         return 1;
     }
     return 0;
@@ -361,11 +361,11 @@ BOOL StartServiceLocate(char *serviceCode, void *result) {
 }
 
 s32 UpdateServiceLocate(void) {
-    s32 v1;
+    s32 locateState;
 
-    v1 = UpdateSvcLoc();
-    if ((u32) (v1 - 3) <= 2) {
+    locateState = UpdateSvcLoc();
+    if ((u32) (locateState - 3) <= 2) {
         ReleaseSvcLoc();
     }
-    return v1;
+    return locateState;
 }

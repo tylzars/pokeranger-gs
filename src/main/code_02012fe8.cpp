@@ -122,8 +122,8 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
             *oamStartWord = (list->mCurrent - list->mStart) / 4;
         }
 
-        s32 px = 0;
-        s32 py = 0;
+        s32 previousRight = 0;
+        s32 previousTop = 0;
         u32 offset = 0;
 
         for (u16 i = 0; i < cell->mNumOAMAttrs; i++) {
@@ -148,10 +148,10 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                 t1 = -0x1000;
             }
 
-            u32 x0 = GetOamX(&oam);
-            u32 y0 = GetOamY(&oam);
-            s32 x = SignExtendOamX(x0);
-            s32 y = SignExtendOamY(y0);
+            u32 oamX = GetOamX(&oam);
+            u32 oamY = GetOamY(&oam);
+            s32 x = SignExtendOamX(oamX);
+            s32 y = SignExtendOamY(oamY);
 
             if (texture != NULL) {
                 u32 addr;
@@ -182,7 +182,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
             if (i == 0) {
                 AddCommandListVertex(list, (s16) x, y, 0);
             } else {
-                AddCommandListVertexDiff(list, x - px, y - py, -0x1000 >> 12);
+                AddCommandListVertexDiff(list, x - previousRight, y - previousTop, -0x1000 >> 12);
             }
             AddCommandListTexCoord(list, s0, t1);
             AddCommandListVertexXy(list, x, y + height);
@@ -192,8 +192,8 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
             AddCommandListVertexXy(list, x + width, y);
             AddCommandListEnd(list);
             PadCommandList(list);
-            px = x + width;
-            py = y;
+            previousRight = x + width;
+            previousTop = y;
         }
         list->Finish();
         s32 end = (s32) list->mCurrent;
@@ -307,13 +307,13 @@ void Mover::Reset() {
     mMoveFrames = 0;
 }
 
-static inline s32 LerpClamped(s32 from, s32 to, s32 t, s32 max) {
-    if (t > 0) {
-        if (t >= max) {
+static inline s32 LerpClamped(s32 from, s32 to, s32 frames, s32 max) {
+    if (frames > 0) {
+        if (frames >= max) {
             from = to;
         } else {
             s32 delta = to - from;
-            from += (s32) (((s64) FX_Mul(delta, t << 0xc) << 0xc) / (max << 0xc));
+            from += (s32) (((s64) FX_Mul(delta, frames << 0xc) << 0xc) / (max << 0xc));
         }
     }
     return from;

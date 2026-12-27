@@ -178,8 +178,8 @@ static inline void SetTexPlttBase(u32 address, s32 format) {
     reg_G3_TEXPLTT_BASE = address >> (4 - (format == 2));
 }
 
-static inline void SetTexCoord(s16 s, s16 t) {
-    reg_G3_TEXCOORD = s | ((u16) t << 0x10);
+static inline void SetTexCoord(s16 texCoordS, s16 texCoordT) {
+    reg_G3_TEXCOORD = texCoordS | ((u16) texCoordT << 0x10);
 }
 
 void CFieldCaptureLine::SubmitDraw(IDrawableListener *listener) {

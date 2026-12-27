@@ -7,7 +7,7 @@
 #include "code_0208cf44.h"
 #include "ov002/code_0210b420.h"
 
-void NopPrint(const char *a0, ...) {}
+void NopPrint(const char *format, ...) {}
 
 CommuChunkTransfer::CommuChunkTransfer() {
     mState = CHUNK_TRANSFER_WAIT;

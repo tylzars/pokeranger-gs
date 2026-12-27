@@ -581,37 +581,40 @@ static inline s32 SetQuestButtonVisible(MenuManager *menuManager, s32 screen, s3
 
 // non-matching: regs, sched
 void CQuestScene::PrintQuestDetails() {
-    s32 v5;
-    s32 *v6;
-    s32 v7;
-    s32 v8;
-    MessageFiles *v1;
-    struct QuestEntry *v2;
-    s32 v3;
+    s32 areaNumber;
+    s32 *markerPositions;
+    s32 markerIndex;
+    s32 questIndex;
+    MessageFiles *messages;
+    struct QuestEntry *quest;
+    s32 progress;
 
     if (mListedCount == 0) {
         return;
     }
-    v1 = &gMessageFiles;
-    v2 = GetQuestEntry(mSelectedQuest);
-    v3 = gSaveData.GetQuestValue(mSelectedQuest, 0) - 2;
-    if (v3 < 0) {
+    messages = &gMessageFiles;
+    quest = GetQuestEntry(mSelectedQuest);
+    progress = gSaveData.GetQuestValue(mSelectedQuest, 0) - 2;
+    if (progress < 0) {
         return;
     }
-    s32 v4 = gFieldMapDataManage.GetRow(v2->mMapId)->mRegionNumber;
-    v5 = gFieldMapDataManage.GetRow(v2->mMapId)->mAreaNumber;
+    s32 regionNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mRegionNumber;
+    areaNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mAreaNumber;
     mMenuManager.SetExtObjVisible(1, 1, TRUE);
-    v6 = gQuestMarkerPositions;
-    v7 = gFieldMapDataManage.GetRow(v2->mMapId)->mAreaNumber << 1;
-    mMenuManager.SetComponentPosition(1, 0, v6[v7], v6[v7 + 1] + 0x38);
+    markerPositions = gQuestMarkerPositions;
+    markerIndex = gFieldMapDataManage.GetRow(quest->mMapId)->mAreaNumber << 1;
+    mMenuManager.SetComponentPosition(1, 0, markerPositions[markerIndex], markerPositions[markerIndex + 1] + 0x38);
     SetQuestButtonVisible(&mMenuManager, 1, 0, TRUE);
-    PrintLabelTextWrapper(&mMenuManager, 1, 2, v1->GetMessage(0x1000103, mSelectedQuest + 1), 0x58, 2, 1, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 3, (v1->GetMessage(0x1000100, mSelectedQuest + 1)), 4, 0, 0xb, 0, 0);
-    v8 = mSelectedQuest;
-    PrintLabelTextWrapper(&mMenuManager, 1, 4, (v1->GetMessage(0x1000102, v3 + (v8 + (v8 << 2) + 1))), 4, 0, 0xb, 0, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 5, v1->GetMessage(0x100010a, v4), 0x30, 1, 7, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 6, (v1->GetMessage(0x100010a, v5 + 0xd)), 0x30, 0, 1, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 7, v1->GetMessage(0x100010b, v2->mMessageNumber), 0x23, 1, 1, 1, 0);
-    mRegionNumber = gFieldMapDataManage.GetRow(v2->mMapId)->mRegionNumber;
+    PrintLabelTextWrapper(&mMenuManager, 1, 2, messages->GetMessage(0x1000103, mSelectedQuest + 1), 0x58, 2, 1, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 3, (messages->GetMessage(0x1000100, mSelectedQuest + 1)), 4, 0, 0xb, 0, 0);
+    questIndex = mSelectedQuest;
+    PrintLabelTextWrapper(&mMenuManager, 1, 4,
+                          (messages->GetMessage(0x1000102, progress + (questIndex + (questIndex << 2) + 1))), 4, 0, 0xb,
+                          0, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 5, messages->GetMessage(0x100010a, regionNumber), 0x30, 1, 7, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 6, (messages->GetMessage(0x100010a, areaNumber + 0xd)), 0x30, 0, 1, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 7, messages->GetMessage(0x100010b, quest->mMessageNumber), 0x23, 1, 1, 1,
+                          0);
+    mRegionNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mRegionNumber;
     DrawRegion();
 }

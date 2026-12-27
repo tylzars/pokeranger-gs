@@ -516,9 +516,9 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
     }
 }
 
-static inline Vec2WithConstructors Sub2bd(const Vec2 &a, const Vec2 &b) {
-    s32 x = a.mX - b.mX;
-    s32 y = a.mY - b.mY;
+static inline Vec2WithConstructors Sub2bd(const Vec2 &first, const Vec2 &second) {
+    s32 x = first.mX - second.mX;
+    s32 y = first.mY - second.mY;
     return Vec2WithConstructors(x, y);
 }
 

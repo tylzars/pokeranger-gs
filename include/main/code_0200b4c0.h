@@ -91,5 +91,5 @@ void DC_StoreRange(const void *, u32);
 #endif
 
 s32 DrawOamsToOamBuffer(void *cell, s32 vramMode, struct OamBuffer *buffer, void *position);
-void SetTextureCharData(CTexture *texture, NNSG2dCharacterData *charData, s32 a2);
-void SetTexture1DCharData(CTextureBase *texture, NNSG2dCharacterData *charData, s32 a2);
+void SetTextureCharData(CTexture *texture, NNSG2dCharacterData *charData, s32 unused);
+void SetTexture1DCharData(CTextureBase *texture, NNSG2dCharacterData *charData, s32 unused);

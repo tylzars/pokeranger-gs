@@ -42,15 +42,15 @@ CEnvEffectEmitterBase::~CEnvEffectEmitterBase() {
 }
 
 // non-matching: sched
-void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    struct EnvEmitterRecord *v5;
-    s32 v6;
-    s32 v9;
+void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *setup) {
+    s32 color __attribute__((aligned(4)));
+    s32 recordIndex;
+    struct EnvEmitterRecord *emitterRecord;
+    s32 angle;
+    s32 duration;
 
     Release();
-    mEffectId = a1->mEffectId;
+    mEffectId = setup->mEffectId;
     mInstanceIndex = 0;
     mHasDuration = TRUE;
     mTimer = 0x3c;
@@ -58,37 +58,37 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *a1) {
     mIsDone = FALSE;
     mUnusedB8 = 0;
     mElapsedFrames = 0;
-    v1 = a1->mColor;
-    if (v1 == 0) {
-        v1 = 0x7fff;
+    color = setup->mColor;
+    if (color == 0) {
+        color = 0x7fff;
     }
-    mColor = v1;
-    mPositionX = a1->mPositionX;
-    mPositionY = a1->mPositionY;
+    mColor = color;
+    mPositionX = setup->mPositionX;
+    mPositionY = setup->mPositionY;
     mEndPosition.mX = 0xffff;
-    mRecordCount = a1->mRecordCount;
-    for (v2 = 0; v2 < 4; v2++) {
-        mParamRecords[v2] = a1->mParamRecords[v2];
-        mAnimRecords[v2] = a1->mAnimRecords[v2];
-        mEmitterRecords[v2] = (struct EnvEmitterRecord *) a1->mEmitterRecords[v2];
+    mRecordCount = setup->mRecordCount;
+    for (recordIndex = 0; recordIndex < 4; recordIndex++) {
+        mParamRecords[recordIndex] = setup->mParamRecords[recordIndex];
+        mAnimRecords[recordIndex] = setup->mAnimRecords[recordIndex];
+        mEmitterRecords[recordIndex] = (struct EnvEmitterRecord *) setup->mEmitterRecords[recordIndex];
     }
-    mSortsByY = a1->mSortsByY;
-    mDrawOrder = a1->mDrawOrder;
-    v5 = mEmitterRecords[0];
-    if (a1->mOverrides.mAngle != 0xffff) {
-        v6 = a1->mAngle;
+    mSortsByY = setup->mSortsByY;
+    mDrawOrder = setup->mDrawOrder;
+    emitterRecord = mEmitterRecords[0];
+    if (setup->mOverrides.mAngle != 0xffff) {
+        angle = setup->mAngle;
     } else {
-        v6 = (((-v5->mAngleDegrees * 0x1000) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
+        angle = (((-emitterRecord->mAngleDegrees * 0x1000) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
     }
-    mAngle = v6;
-    if (v5) {
-        mSpeed = v5->mSpeed;
+    mAngle = angle;
+    if (emitterRecord) {
+        mSpeed = emitterRecord->mSpeed;
     }
-    v9 = a1->mOverrides.mDuration;
-    if (v9 != 0xffff) {
-        mTimer = v9;
+    duration = setup->mOverrides.mDuration;
+    if (duration != 0xffff) {
+        mTimer = duration;
     } else {
-        mTimer = v5->mDuration;
+        mTimer = emitterRecord->mDuration;
     }
     if (mTimer == 0) {
         mHasDuration = FALSE;

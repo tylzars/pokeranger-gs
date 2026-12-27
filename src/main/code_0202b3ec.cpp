@@ -288,78 +288,78 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
 typedef s32 (*FN)(...);
 
 // non-matching: regs, sched
-void CEnvEffectEncounter::SubmitDraw(IDrawableListener *a1) {
-    IDrawableListener *p1 = a1;
-    IDrawableListener *v1 __attribute__((aligned(4)));
-    struct EncounterParticleGroup *v2;
-    s32 v3;
-    struct EncounterParticle *v5;
-    s32 v4;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    IDrawableListener *v15;
+void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
+    IDrawableListener *listenerCopy = listener;
+    IDrawableListener *savedListener __attribute__((aligned(4)));
+    struct EncounterParticleGroup *group;
+    s32 groupIndex;
+    struct EncounterParticle *particle;
+    s32 particleIndex;
+    s32 particleCount;
+    s32 effectAlpha;
+    s32 pivotX;
+    s32 particleScaleX;
+    s32 pivotY;
+    s32 particleScaleY;
+    s32 drawY;
+    s32 drawScaleY;
+    IDrawableListener *doneListener;
 
-    v1 = p1;
+    savedListener = listenerCopy;
     if (mQuadListSizes[0] != 0) {
-        v2 = mGroups;
-        for (v3 = mGroupCount - 1; v3 >= 0; v3--) {
-            if (v2->mDelayTimer != 0) {
-                v2++;
+        group = mGroups;
+        for (groupIndex = mGroupCount - 1; groupIndex >= 0; groupIndex--) {
+            if (group->mDelayTimer != 0) {
+                group++;
             } else {
-                v4 = 0;
-                v5 = v2->mParticles;
-                while (v4 < (v7 = v2->mParticleCount)) {
-                    if (v5->mDelayTimer != 0) {
-                        v5++;
+                particleIndex = 0;
+                particle = group->mParticles;
+                while (particleIndex < (particleCount = group->mParticleCount)) {
+                    if (particle->mDelayTimer != 0) {
+                        particle++;
                     } else {
-                        v8 = mAlpha;
-                        if (v8 < v5->mAlpha) {
-                            v5->mAlpha = v8;
+                        effectAlpha = mAlpha;
+                        if (effectAlpha < particle->mAlpha) {
+                            particle->mAlpha = effectAlpha;
                         }
-                        if (v5->mAlpha != 0) {
+                        if (particle->mAlpha != 0) {
                             G3_MtxMode(3);
                             G3_Identity();
                             G3_MtxMode(1);
-                            mMaterial.mPolygonId = (0x20 - v3);
-                            mMaterial.mAlpha = v5->mAlpha;
+                            mMaterial.mPolygonId = (0x20 - groupIndex);
+                            mMaterial.mAlpha = particle->mAlpha;
                             BuildMaterial(&mMaterial);
                             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                             G3_PushMtx();
-                            v9 = mPivotX * 0x1000;
-                            v11 = mPivotY * 0x1000;
-                            v10 = v5->mScaleX;
-                            v12 = v5->mScaleY;
-                            v13 = v5->mY + (v5->mOffsetY >> 0xc);
-                            G3_Translate((v5->mOffsetX >> 0xc) + v5->mX, v13, v3);
-                            G3_Translate(-(FX_Mul(v9, v10) >> 0xc), -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc),
-                                         0);
-                            v14 = v5->mScaleY;
-                            G3_Scale(v5->mScaleX, v14, 0x1000);
+                            pivotX = mPivotX * 0x1000;
+                            pivotY = mPivotY * 0x1000;
+                            particleScaleX = particle->mScaleX;
+                            particleScaleY = particle->mScaleY;
+                            drawY = particle->mY + (particle->mOffsetY >> 0xc);
+                            G3_Translate((particle->mOffsetX >> 0xc) + particle->mX, drawY, groupIndex);
+                            G3_Translate(-(FX_Mul(pivotX, particleScaleX) >> 0xc),
+                                         -((s32) (((s64) pivotY * particleScaleY + 0x800) >> 12) >> 0xc), 0);
+                            drawScaleY = particle->mScaleY;
+                            G3_Scale(particle->mScaleX, drawScaleY, 0x1000);
                             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                             G3_PopMtx(1);
-                            v5++;
+                            particle++;
                         }
                     }
-                    v4++;
+                    particleIndex++;
                 }
-                v2++;
+                group++;
             }
         }
     }
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    v15 = v1;
-    if (!v15) {
+    doneListener = savedListener;
+    if (!doneListener) {
         return;
     }
-    v15->OnDrawDone();
+    doneListener->OnDrawDone();
 }
 
 void CEnvEffectEncounter::Start() {

@@ -38,8 +38,8 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "code_02079d64.h"
 
-void CActorG2dCell::Draw(IDrawableListener *a1, s32 a2) {}
+void CActorG2dCell::Draw(IDrawableListener *listener, s32 ownAttr) {}
 
-void CActorG2dCell::SetTextureAddress(CTextureVramBlock *a1) {}
+void CActorG2dCell::SetTextureAddress(CTextureVramBlock *texture) {}
 
 CActorG2dCell::~CActorG2dCell() {}

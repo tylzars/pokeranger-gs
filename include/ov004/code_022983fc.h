@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_022983fc(u16 *a0, u8 *a1, s32 a2);
+s32 func_ov004_022983fc(u16 *dest, u8 *text, s32 maxLength);
 
 #ifdef __cplusplus
 }

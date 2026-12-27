@@ -35,16 +35,16 @@ const s32 gRangerNetWindowMessages[162] = {
     0x10000f9, 0x53, 0x10000f9, 0x35, 0x10000f9, 0x34, 0x10000f9, 0x35, 0x10000f9, 0x49, 0x10000f9, 0x42,
     0x10000f9, 0x45, 0x10000f9, 0x59, 0x10000f9, 0x43};
 BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
-    s32 v1;
+    s32 isHandled;
 
     if (mState != RANGER_NET_PROMPT_READY) {
         return FALSE;
     }
-    v1 = 1;
+    isHandled = 1;
     switch (buttonId) {
         case 0x1f:
             mScene->StartSeqArcWrapper(5);
-            mScene->RequestAction(v1, FALSE);
+            mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x1f, 7);
             mState = RANGER_NET_PROMPT_FIRST_PRESSED;
             mPressFrames = 0;
@@ -52,17 +52,17 @@ BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
             break;
         case 0x20:
             mScene->StartSeqArcWrapper(6);
-            mScene->RequestAction(v1, FALSE);
+            mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x20, 9);
             mState = RANGER_NET_PROMPT_SECOND_PRESSED;
             mPressFrames = 0;
             mScene->ShowPromptCursor(FALSE);
             break;
         default:
-            v1 = 0;
+            isHandled = 0;
             break;
     }
-    return v1;
+    return isHandled;
 }
 
 RangerNetPromptCursor::RangerNetPromptCursor() {

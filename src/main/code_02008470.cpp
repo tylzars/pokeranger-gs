@@ -104,90 +104,90 @@ static inline u8 ReadScriptNibble(u8 **cursor) {
 
 // non-matching: regs
 BOOL MessagePrinter::InsertPokemonNameByIndex() {
-    s32 v;
+    s32 messageIndex;
 
     mText++;
-    v = ReadScriptNibble(&mText);
-    v = v * 100 + ReadScriptNibble(&mText) * 10;
-    v += ReadScriptNibble(&mText);
+    messageIndex = ReadScriptNibble(&mText);
+    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
+    messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010c, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010c, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
 
 // non-matching: regs
 BOOL MessagePrinter::InsertNpcNameByIndex() {
-    s32 v;
+    s32 messageIndex;
 
     mText++;
-    v = ReadScriptNibble(&mText);
-    v = v * 100 + ReadScriptNibble(&mText) * 10;
-    v += ReadScriptNibble(&mText);
+    messageIndex = ReadScriptNibble(&mText);
+    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
+    messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010b, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010b, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
 
 // non-matching: regs
 BOOL MessagePrinter::InsertTagFByIndex() {
-    s32 v;
+    s32 messageIndex;
 
     mText++;
-    v = ReadScriptNibble(&mText);
-    v = v * 100 + ReadScriptNibble(&mText) * 10;
-    v += ReadScriptNibble(&mText);
+    messageIndex = ReadScriptNibble(&mText);
+    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
+    messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010a, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010a, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
 
 // non-matching: regs
 BOOL MessagePrinter::InsertTagTByIndex() {
-    s32 v;
+    s32 messageIndex;
 
     mText++;
-    v = ReadScriptNibble(&mText);
-    v = v * 100 + ReadScriptNibble(&mText) * 10;
-    v += ReadScriptNibble(&mText);
+    messageIndex = ReadScriptNibble(&mText);
+    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
+    messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010d, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x100010d, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
 
 // non-matching: regs
 BOOL MessagePrinter::InsertTagZByIndex() {
-    s32 v;
+    s32 messageIndex;
 
     mText++;
-    v = ReadScriptNibble(&mText);
-    v = v * 100 + ReadScriptNibble(&mText) * 10;
-    v += ReadScriptNibble(&mText);
+    messageIndex = ReadScriptNibble(&mText);
+    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
+    messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x1000108, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x1000108, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
 
 // non-matching: regs
 BOOL MessagePrinter::InsertTagXByIndex() {
-    s32 v;
+    s32 messageIndex;
 
     mText++;
-    v = ReadScriptNibble(&mText);
-    v = v * 100 + ReadScriptNibble(&mText) * 10;
-    v += ReadScriptNibble(&mText);
+    messageIndex = ReadScriptNibble(&mText);
+    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
+    messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x1000107, v);
+    mText = (u8 *) gMessageFiles.GetMessage(0x1000107, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }

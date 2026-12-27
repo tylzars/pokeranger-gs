@@ -81,7 +81,7 @@ void CMenuLabel::ArrangeText() {
     text->ArrangeBox(mBoxIndex);
 }
 
-void CMenuLabel::OnHit(s32 a1, s32 a2) {}
+void CMenuLabel::OnHit(s32 unused, s32 unusedSecond) {}
 
 void CMenuLabel::InitTextBox(s32 boxIndex, s32 fontId, s32 x, s32 y) {
     mBoxIndex = boxIndex;

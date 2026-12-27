@@ -492,9 +492,9 @@ void SetEditAddrKeyboardRowY(int row, u32 yPos) {
     }
 }
 
-static inline void SetEditAddrKeyboardKeyHighlight_inline(OamEntry *a, int b) {
-    a->mAttr01 = a->mAttr01 & ~0xc00;
-    a->mAttr2 = (a->mAttr2 & ~0xf000) | (b << 12);
+static inline void SetEditAddrKeyboardKeyHighlight_inline(OamEntry *oam, int paletteNumber) {
+    oam->mAttr01 = oam->mAttr01 & ~0xc00;
+    oam->mAttr2 = (oam->mAttr2 & ~0xf000) | (paletteNumber << 12);
 }
 
 void SetEditAddrKeyboardKeyHighlight(int keyIndex, int highlight) {

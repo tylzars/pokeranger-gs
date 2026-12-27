@@ -34,7 +34,7 @@ extern u8 data_ov004_022b3340[];
 extern struct AutoConnectMemoryBlocks data_ov004_022ef340;
 void DWCi_AC_FreeAll(void);
 
-s32 func_ov004_0226c040(void *a0);
+s32 func_ov004_0226c040(void *unused);
 s32 UpdateInetConnect(struct InetConnect *work);
 void *AllocDwcMemory(s32 name, s32 size, s32 align);
 void FreeDwcMemory(s32 a0, void *a1);

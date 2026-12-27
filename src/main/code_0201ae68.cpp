@@ -86,7 +86,7 @@ void CMenuExtObj::Draw() {
     mCell.DrawAt(mX * 0x1000, mY * 0x1000, mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1]);
 }
 
-void CMenuExtObj::OnHit(s32 a1, s32 a2) {}
+void CMenuExtObj::OnHit(s32 unused, s32 unusedSecond) {}
 
 void CMenuExtObj::SetCellAnimation(struct ObjFiles *files, s32 seqIndex) {
     mCell.mFiles = files;

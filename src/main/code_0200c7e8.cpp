@@ -96,30 +96,30 @@ static inline struct TexturePalette *TakeFreePaletteSlot(struct PalettePoolBlock
         u32 free = ~block->mUsedMask[i];
         if (free != 0) {
             u32 bit = 1;
-            struct TexturePalette *p = &block->mSlots[i * 32];
+            struct TexturePalette *slot = &block->mSlots[i * 32];
             while (free != 0) {
                 if ((free & 1) != 0) {
                     block->mUsedMask[i] |= bit;
-                    return p;
+                    return slot;
                 }
                 free >>= 1;
                 bit <<= 1;
-                p++;
+                slot++;
             }
         }
     }
     return NULL;
 }
 static inline struct PalettePoolBlock *TakeFreePaletteBlock(struct PalettePool *pool) {
-    struct PalettePoolBlock *n = NULL;
+    struct PalettePoolBlock *freeBlock = NULL;
     for (s32 i = 0; i < 4; i++) {
         if ((pool->mUsedBlockMask & (1 << i)) == 0) {
-            n = &pool->mBlocks[i];
+            freeBlock = &pool->mBlocks[i];
             pool->mUsedBlockMask |= 1 << i;
             break;
         }
     }
-    return n;
+    return freeBlock;
 }
 struct TexturePalette *PalettePool::CreatePalette(NNSG2dPaletteData *plttData, BOOL isUpload) {
     struct TexturePalette *palette = NULL;
@@ -170,16 +170,16 @@ static inline BOOL IsPaletteBlockEmpty(struct PalettePoolBlock *block) {
     return TRUE;
 }
 static inline void RemovePaletteBlock(struct PalettePool *pool, struct PalettePoolBlock *block) {
-    struct PalettePoolBlock *p = block->mPrev;
-    struct PalettePoolBlock *n = block->mNext;
-    if (p != NULL) {
-        p->mNext = n;
+    struct PalettePoolBlock *prevBlock = block->mPrev;
+    struct PalettePoolBlock *nextBlock = block->mNext;
+    if (prevBlock != NULL) {
+        prevBlock->mNext = nextBlock;
     }
-    if (n != NULL) {
-        n->mPrev = p;
+    if (nextBlock != NULL) {
+        nextBlock->mPrev = prevBlock;
     }
     if (block == pool->mFirstBlock) {
-        pool->mFirstBlock = n;
+        pool->mFirstBlock = nextBlock;
     }
     for (s32 i = 0; i < 4; i++) {
         if (&pool->mBlocks[i] == block) {

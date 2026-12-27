@@ -441,12 +441,12 @@ void CSignMemoListState::InitTexts() {
 }
 
 static inline void UploadSpriteFiles(ObjFiles *files, s32 *charOffset, s32 *paletteOffset, s32 paletteArg) {
-    s32 b = files->UploadChars(0, 0, *charOffset, 0);
-    s32 c = files->UploadPalette(0, 0, *paletteOffset, paletteArg);
-    *charOffset += b;
+    s32 charBytes = files->UploadChars(0, 0, *charOffset, 0);
+    s32 paletteBytes = files->UploadPalette(0, 0, *paletteOffset, paletteArg);
+    *charOffset += charBytes;
     files->UnloadCharFile();
     files->UnloadPaletteFile();
-    *paletteOffset += c;
+    *paletteOffset += paletteBytes;
 }
 
 static inline void PlaceSpriteAt(SignMemoListSprite *sprite, s32 x, s32 y) {
@@ -457,10 +457,10 @@ static inline void PlaceSpriteAt(SignMemoListSprite *sprite, s32 x, s32 y) {
 
 // non-matching: size
 void CSignMemoListState::InitSprites() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 charOffset;
+    s32 paletteOffset;
+    s32 unused;
+    s32 unusedSecond;
 
     LoadBinaryFile(&mSpriteFiles[0].mCellFile, 0xa69);
     LoadBinaryFile(&mSpriteFiles[0].mAnimFile, 0xa6a);
@@ -475,11 +475,11 @@ void CSignMemoListState::InitSprites() {
     LoadBinaryFile(&mSpriteFiles[2], 0x25a0);
     LoadBinaryFile(&mSpriteFiles[2].mPaletteFile, 0x25a1);
     DC_StoreAll();
-    v1 = 0;
-    v2 = 0;
-    UploadSpriteFiles(&mSpriteFiles[0], &v1, &v2, 0x40);
-    UploadSpriteFiles(&mSpriteFiles[1], &v1, &v2, 0x20);
-    mSpriteFiles[2].UploadChars(0, 0, v1, 0);
+    charOffset = 0;
+    paletteOffset = 0;
+    UploadSpriteFiles(&mSpriteFiles[0], &charOffset, &paletteOffset, 0x40);
+    UploadSpriteFiles(&mSpriteFiles[1], &charOffset, &paletteOffset, 0x20);
+    mSpriteFiles[2].UploadChars(0, 0, charOffset, 0);
     mSpriteFiles[2].UploadPalette(0, 0, 0x1e0, 0x20);
     mSpriteFiles[2].UnloadCharFile();
     mSpriteFiles[2].UnloadPaletteFile();

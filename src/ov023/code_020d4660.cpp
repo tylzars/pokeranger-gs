@@ -207,8 +207,9 @@ void CWaterShotObject::UpdateDelayed() {
     gSoundManager.StartSeqArc(0x1be);
 }
 
-static inline BOOL In4bf4(Vec2 *p, s32 t, s32 b) {
-    if (p->mX >= -0x100000 && p->mX < 0x1c0000 && p->mY >= t << 1 && p->mY < b + (t << 1)) {
+static inline BOOL In4bf4(Vec2 *position, s32 top, s32 height) {
+    if (position->mX >= -0x100000 && position->mX < 0x1c0000 && position->mY >= top << 1 &&
+        position->mY < height + (top << 1)) {
         return TRUE;
     }
     return FALSE;
