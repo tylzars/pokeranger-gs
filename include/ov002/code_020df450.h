@@ -6,28 +6,6 @@
 
 class CFieldToCaptureState;
 
-struct Unk020df450A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0x3];
-    /* 11 */ u8 mUnk_11[7];
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20[1];
-};
-
 class CFieldToCaptureStateP : public CFieldToCaptureState {
 public:
     virtual void func_v0(CFieldContext *a1);

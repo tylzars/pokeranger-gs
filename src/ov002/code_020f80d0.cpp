@@ -204,19 +204,19 @@ void UnkStruct_020f80d0::func_ov002_020f8558() {
     } while (v1);
 }
 
-struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
+UnkStruct_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
     u32 v1;
-    struct Unkov002_020f8694W *v6;
+    struct Unk020f88acG *v6;
     struct Unkov002_020f8580B *v7;
 
-    v6 = (struct Unkov002_020f8694W *) a0;
+    v6 = (struct Unk020f88acG *) a0;
     v6->mUnk_10 = OFFSET_PTR(struct UnkU16x2, v6->mUnk_10, a0);
     v1 = a0 + a1;
-    v6->mUnk_18 = OFFSET_PTR(struct Unkov002_020f8694Y, v6->mUnk_18, a0);
-    struct Unkov002_020f8694X *x = OFFSET_PTR(struct Unkov002_020f8694X, v6->mUnk_1c, a0);
+    v6->mUnk_18 = OFFSET_PTR(struct UnkU16x3, v6->mUnk_18, a0);
+    struct Unk020f88acE *x = OFFSET_PTR(struct Unk020f88acE, v6->mUnk_1c, a0);
     v6->mUnk_1c = x;
-    x->mUnk_0c += a0;
-    x->mUnk_14 += a0;
+    x->mUnk_0c = OFFSET_PTR(struct UnkU16x2, x->mUnk_0c, a0);
+    x->mUnk_14 = OFFSET_PTR(u16, x->mUnk_14, a0);
     a0 += v6->mUnk_04;
     struct Unkov002_020f8580B *v4 = (struct Unkov002_020f8580B *) a0;
     if (a0 >= v1 || v4->mUnk_00 != 0x4c43424f) {
@@ -235,10 +235,10 @@ struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
         v7->mUnk_14 += a0;
         v7->mUnk_18 += a0;
     }
-    return new Unkov002_020f8854(v6, v4, v7);
+    return new UnkStruct_020f8854(v6, v4, v7);
 }
 
-Unkov002_020f8854::Unkov002_020f8854(struct Unkov002_020f8694W *a1, struct Unkov002_020f8580B *a2,
+UnkStruct_020f8854::UnkStruct_020f8854(struct Unk020f88acG *a1, struct Unkov002_020f8580B *a2,
                                      struct Unkov002_020f8580B *a3) {
     u32 i;
 
@@ -252,7 +252,7 @@ Unkov002_020f8854::Unkov002_020f8854(struct Unkov002_020f8694W *a1, struct Unkov
         mUnk_14 = a1->mUnk_1c->mUnk_04;
         mUnk_18 = a1->mUnk_1c->mUnk_08;
         if (a1->mUnk_14 != 0) {
-            mUnk_0c = new Unk020f80d0[a1->mUnk_14];
+            mUnk_0c = (struct Unk020f88acH *) new Unk020f80d0[a1->mUnk_14];
             for (i = 0; i < a1->mUnk_14; i++) {
                 struct UnkU16x2 *pts = a1->mUnk_10;
                 struct UnkU16x2 *q0 = &pts[a1->mUnk_18[i].mUnk_00];
@@ -264,7 +264,7 @@ Unkov002_020f8854::Unkov002_020f8854(struct Unkov002_020f8694W *a1, struct Unkov
                 s32 c = -FX_SinCosTable_[idx * 2 + 1];
                 s32 dot = q0->mUnk_00 * sn + q0->mUnk_02 * c;
                 s32 len = FX_Sqrt(dx * dx + dy * dy << 0xc);
-                struct UnkS32x4 *e = &mUnk_0c[i];
+                struct UnkS32x4 *e = (struct UnkS32x4 *) &mUnk_0c[i];
                 e->mUnk_00 = sn;
                 e->mUnk_04 = c;
                 e->mUnk_08 = dot;

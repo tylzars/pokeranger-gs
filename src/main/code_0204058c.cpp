@@ -22,15 +22,15 @@ s32 CMapPlacementDataLayerEventRect::func_v3(u8 *a1) {
 
     MI_CpuCopy8(a1, &sp0, 4);
     a1 += 4;
-    mUnk_08 = (struct Unk0204058cB *) func_020010ec(sp0 * 0xa, 4);
+    mUnk_08 = (struct Unk020d6408I *) func_020010ec(sp0 * 0xa, 4);
     v2 = 0;
     mUnk_04 = sp0;
     for (; v2 < sp0; a1 += 0xa, v2++) {
-        MI_CpuCopy8(a1, &mUnk_08[v2].mUnk_00[0], 2);
-        MI_CpuCopy8(a1 + 2, &mUnk_08[v2].mUnk_00[1], 2);
-        MI_CpuCopy8(a1 + 4, &mUnk_08[v2].mUnk_00[2], 2);
-        MI_CpuCopy8(a1 + 6, &mUnk_08[v2].mUnk_00[3], 2);
-        MI_CpuCopy8(a1 + 8, &mUnk_08[v2].mUnk_00[4], 2);
+        MI_CpuCopy8(a1, &mUnk_08[v2].mUnk_00, 2);
+        MI_CpuCopy8(a1 + 2, &mUnk_08[v2].mUnk_02, 2);
+        MI_CpuCopy8(a1 + 4, &mUnk_08[v2].mUnk_04, 2);
+        MI_CpuCopy8(a1 + 6, &mUnk_08[v2].mUnk_06, 2);
+        MI_CpuCopy8(a1 + 8, &mUnk_08[v2].mUnk_08, 2);
     }
     return 1;
 }

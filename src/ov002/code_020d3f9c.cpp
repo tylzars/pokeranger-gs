@@ -1074,11 +1074,11 @@ static inline struct Unk020400f8B *func_ov002_020d6408_inline12(CMapPlacementDat
     return NULL;
 }
 
-static inline BOOL func_ov002_020d6408_inline3(struct Unk020d6408J *a, s32 b) {
+static inline BOOL func_ov002_020d6408_inline3(CMapPlacementDataLayerEventRect *a, s32 b) {
     return a->mUnk_08 != NULL && b < a->mUnk_04;
 }
 
-static inline struct Unk020d6408I *func_ov002_020d6408_inline4(struct Unk020d6408J *a, s32 b) {
+static inline struct Unk020d6408I *func_ov002_020d6408_inline4(CMapPlacementDataLayerEventRect *a, s32 b) {
     return func_ov002_020d6408_inline3(a, b) ? &a->mUnk_08[b] : NULL;
 }
 
@@ -1249,7 +1249,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
         struct UnkStruct_020f8854 *f;
 
         n->func_v0(&mUnk_1f4c, a->mUnk_60 + (a->mUnk_56 == 0 ? 0x1ac0 : 0x1c2e), 0, 0);
-        f = (struct UnkStruct_020f8854 *) func_ov002_020f8580((s32) mUnk_1f4c.mUnk_0c, mUnk_1f4c.mUnk_04);
+        f = func_ov002_020f8580((s32) mUnk_1f4c.mUnk_0c, mUnk_1f4c.mUnk_04);
         func_ov002_020d6408_inline10(&mUnk_1df4);
         mUnk_1df4 = f;
     } else {
@@ -1624,7 +1624,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     }
     k = 0;
     if (a->mUnk_66 != 0xffff) {
-        struct Unk020d6408J *l = (struct Unk020d6408J *) mUnk_1f74.func_0203fdd8(4);
+        CMapPlacementDataLayerEventRect *l = (CMapPlacementDataLayerEventRect *) mUnk_1f74.func_0203fdd8(4);
 
         if (l != NULL && l->mUnk_04 > 0) {
             mUnk_1f98.func_ov002_02105938(l->mUnk_04);

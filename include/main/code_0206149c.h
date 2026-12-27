@@ -104,16 +104,17 @@ struct Unk020418d4Z {
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mUnk_0b;
     /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x4];
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 pad_0e[0x3];
     /* 11 */ u8 mUnk_11[7];
-    /* 18 */ u8 pad_18[0x1];
+    /* 18 */ u8 mUnk_18;
     /* 19 */ u8 mUnk_19;
     /* 1a */ u8 mUnk_1a;
     /* 1b */ u8 mUnk_1b;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 mUnk_1d;
     /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
+    /* 20 */ u16 mUnk_20[1];
     /* 22 */ u8 pad_22[0x12];
 };
 

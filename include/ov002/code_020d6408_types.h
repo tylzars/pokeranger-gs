@@ -675,20 +675,6 @@ struct UnkStruct_020d3894 : public Unk0200d080 {
     /* 70 */ struct Unk020031ac mUnk_70;
 };
 
-struct Unk020d6408I {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-};
-
-struct Unk020d6408J {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020d6408I *mUnk_08;
-};
-
 struct UnkStruct_020ea1a0 {
     UnkStruct_020ea1a0();
     ~UnkStruct_020ea1a0();

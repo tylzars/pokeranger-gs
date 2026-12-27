@@ -13,10 +13,6 @@ class CMapPlacementDataLayerFloorAttribute;
 struct Unk020031ac;
 class CFieldUpperMap;
 
-struct Unk0204058cB {
-    /* 0 */ u16 mUnk_00[5];
-};
-
 class CMapPlacementDataLayerEventRect : public CMapPlacementDataLayerBase {
 public:
     CMapPlacementDataLayerEventRect() {
@@ -33,7 +29,7 @@ public:
     virtual s32 func_v3(u8 *a1);
     virtual void func_v4();
 
-    /* 8 */ struct Unk0204058cB *mUnk_08;
+    /* 8 */ struct Unk020d6408I *mUnk_08;
 };
 
 class CMapPlacementDataLayerFloorAttribute : public CMapPlacementDataLayerBase {

@@ -123,7 +123,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                     if (v1->func_v18(i) != 0) {
                         s32 j = i;
                         d->mUnk_6c[j].mUnk_1e = 1;
-                        d->mUnk_6c[j].mUnk_20 = data_020b874c.mUnk_12c[j].mUnk_08;
+                        d->mUnk_6c[j].mUnk_20[0] = data_020b874c.mUnk_12c[j].mUnk_08;
                     }
                 }
                 struct Unk020418d4Z *e = &d->mUnk_6c[v5];

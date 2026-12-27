@@ -130,6 +130,14 @@ struct Unk0203f4a8 : public Unk02113de0 {
     /* a8 */ s32 mUnk_a8;
 };
 
+struct Unk020d6408I {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ u16 mUnk_08;
+};
+
 class CMapPlacementDataLayerBase {
 public:
     virtual s32 func_v0() = 0;
