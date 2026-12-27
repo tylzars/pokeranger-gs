@@ -34,154 +34,154 @@ CWaterInfoState gWaterInfoState;
 
 CWaterInfoState::CWaterInfoState() {}
 
-void CWaterInfoState::Enter(CWaterContext *a1) {
-    class MessageFiles *v1;
-    const char *v2;
+void CWaterInfoState::Enter(CWaterContext *context) {
+    class MessageFiles *messageFiles;
+    const char *message;
 
-    a1->mEnableFlags = 0;
+    context->mEnableFlags = 0;
     GXS_SetVisiblePlane(1);
-    mUnk_08.SetData(a1->mActorDataManage.FindOrLoadData(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
-    mUnk_08.Enable();
-    a1->mBackground.func_ov023_020d5f00();
-    a1->LoadMessageFile(0x100010f);
+    mActor.SetData(context->mActorDataManage.FindOrLoadData(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), NULL);
+    mActor.Enable();
+    context->mBackground.func_ov023_020d5f00();
+    context->LoadMessageFile(0x100010f);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
-    mUnk_1dc[0].SetupBg(1, 2, 5);
-    mUnk_1dc[0].InitBoxes(1);
-    mUnk_1dc[0].InitBox(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);
-    mUnk_1dc[1].SetupBg(2, 4, 6);
-    mUnk_1dc[1].InitBoxes(1);
-    mUnk_1dc[1].InitBox(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, 0x1000114, 0);
+    mTexts[0].SetupBg(1, 2, 5);
+    mTexts[0].InitBoxes(1);
+    mTexts[0].InitBox(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);
+    mTexts[1].SetupBg(2, 4, 6);
+    mTexts[1].InitBoxes(1);
+    mTexts[1].InitBox(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, 0x1000114, 0);
     gFonts.FindFont(0x1000114);
-    v1 = &gMessageFiles;
-    if (a1->mProgress == WATER_PROGRESS_START) {
-        v2 = v1->GetMessage(0x100010f, 1);
-        mUnk_1dc[0].PrintText(0, 0x80, 0x40, 1, v2, 1);
-        v2 = v1->GetMessage(0x100010f, 2);
-        mUnk_1dc[0].PrintText(0, 0x80, 0x50, 1, v2, 1);
-        func_ov023_020d2f58(1, 0x60, 5);
-        func_ov023_020d2f58(1, 0x50, 6);
-        mUnk_08.SetAnim(2, 0);
-        mUnk_08.SetPositionXY(0x50000, 0x80000);
+    messageFiles = &gMessageFiles;
+    if (context->mProgress == WATER_PROGRESS_START) {
+        message = messageFiles->GetMessage(0x100010f, 1);
+        mTexts[0].PrintText(0, 0x80, 0x40, 1, message, 1);
+        message = messageFiles->GetMessage(0x100010f, 2);
+        mTexts[0].PrintText(0, 0x80, 0x50, 1, message, 1);
+        PrintCenteredMessage(1, 0x60, 5);
+        PrintCenteredMessage(1, 0x50, 6);
+        mActor.SetAnim(2, 0);
+        mActor.SetPositionXY(0x50000, 0x80000);
         GX_SetVisiblePlane(3);
-        mUnk_278 = 5;
+        mNextVisiblePlanes = 5;
     } else {
-        v2 = v1->GetMessage(0x100010f, 5);
-        mUnk_1dc[0].PrintText(0, 0x80, 0, 1, v2, 1);
-        v2 = v1->GetMessage(0x100010f, 6);
-        mUnk_1dc[0].PrintText(0, 0x80, 0x10, 1, v2, 1);
-        func_ov023_020d2f58(1, 0x20, 3);
-        func_ov023_020d2f58(1, 0x10, 4);
-        mUnk_08.SetAnim(1, 0);
-        mUnk_08.SetPositionXY(0x60000, 0x70000);
+        message = messageFiles->GetMessage(0x100010f, 5);
+        mTexts[0].PrintText(0, 0x80, 0, 1, message, 1);
+        message = messageFiles->GetMessage(0x100010f, 6);
+        mTexts[0].PrintText(0, 0x80, 0x10, 1, message, 1);
+        PrintCenteredMessage(1, 0x20, 3);
+        PrintCenteredMessage(1, 0x10, 4);
+        mActor.SetAnim(1, 0);
+        mActor.SetPositionXY(0x60000, 0x70000);
         GX_SetVisiblePlane(5);
-        mUnk_278 = 3;
+        mNextVisiblePlanes = 3;
     }
     *(vu16 *) HW_BG_PLTT = 0;
-    mUnk_274 = 0;
+    mWaitFrames = 0;
     gScreenFaders.StartFadeIn(0, 0x1e, 0);
     gScreenFaders.StartFadeIn(1, 0x1e, 0);
-    mUnk_04 = 1;
+    mState = WATER_INFO_STATE_FADE_IN;
 }
 
-void CWaterInfoState::Proc(CWaterContext *a1, s32 a2) {
-    CTouchPanel *v1;
-    s32 v2;
-    s32 v3;
-    CActor *v4;
-    s32 v5;
-    CActor *v6;
+void CWaterInfoState::Proc(CWaterContext *context, s32 frames) {
+    CTouchPanel *touchPanel;
+    s32 state;
+    s32 waitFrames;
+    CActor *actor;
+    s32 unused;
+    CActor *updatedActor;
 
-    v1 = gTouchInput.GetTouchPanel();
+    touchPanel = gTouchInput.GetTouchPanel();
     gKeyInput.GetPadKey();
-    v2 = mUnk_04;
-    switch (v2) {
-        case 1:
-            if (gScreenFaders.IsFading(0) == 0) {
-                mUnk_274 = 0;
-                mUnk_04 = 2;
+    state = mState;
+    switch (state) {
+        case WATER_INFO_STATE_FADE_IN:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                mWaitFrames = 0;
+                mState = WATER_INFO_STATE_SHOW_ACTOR;
             }
             break;
-        case 2:
-            v3 = mUnk_274 + 1;
-            mUnk_274 = v3;
-            if (v3 > 0x78) {
-                v4 = &mUnk_08;
-                v4->Disable();
-                GX_SetVisiblePlane(mUnk_278);
-                mUnk_04 = 3;
+        case WATER_INFO_STATE_SHOW_ACTOR:
+            waitFrames = mWaitFrames + 1;
+            mWaitFrames = waitFrames;
+            if (waitFrames > 0x78) {
+                actor = &mActor;
+                actor->Disable();
+                GX_SetVisiblePlane(mNextVisiblePlanes);
+                mState = WATER_INFO_STATE_WAIT_TOUCH;
             }
             break;
-        case 3:
-            if (v1->mPressed != 0) {
+        case WATER_INFO_STATE_WAIT_TOUCH:
+            if (touchPanel->mPressed != 0) {
                 gSoundManager.StartSeqArc(4);
-                if (a1->mProgress != WATER_PROGRESS_START) {
-                    mUnk_04 = 5;
+                if (context->mProgress != WATER_PROGRESS_START) {
+                    mState = WATER_INFO_STATE_START_FADE_OUT;
                 } else {
-                    mUnk_274 = 0;
+                    mWaitFrames = 0;
                     GX_SetVisiblePlane(8);
-                    mUnk_04 = 4;
+                    mState = WATER_INFO_STATE_SHOW_INFO_TEXT;
                 }
             }
             break;
-        case 4:
-            if (mUnk_274 < 0x12c) {
-                mUnk_274++;
-                if (v1->mPressed == 0) {
+        case WATER_INFO_STATE_SHOW_INFO_TEXT:
+            if (mWaitFrames < 0x12c) {
+                mWaitFrames++;
+                if (touchPanel->mPressed == 0) {
                     break;
                 }
                 gSoundManager.StartSeqArc(4);
             }
-            mUnk_04 = 5;
+            mState = WATER_INFO_STATE_START_FADE_OUT;
             break;
-        case 5:
+        case WATER_INFO_STATE_START_FADE_OUT:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            mUnk_04 = 6;
+            mState = WATER_INFO_STATE_FADE_OUT;
             break;
-        case 6:
-            if (gScreenFaders.IsFading(0) == 0) {
-                if (a1->mProgress == WATER_PROGRESS_START) {
+        case WATER_INFO_STATE_FADE_OUT:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                if (context->mProgress == WATER_PROGRESS_START) {
                     GX_SetVisiblePlane(1);
                     GXS_SetVisiblePlane(8);
-                    a1->mNextState = WATER_STATE_EVENT;
-                } else if (a1->mNextSceneId < 0) {
-                    a1->mNextSceneId = SCENE_ID_SKY_TO_FIELD;
+                    context->mNextState = WATER_STATE_EVENT;
+                } else if (context->mNextSceneId < 0) {
+                    context->mNextSceneId = SCENE_ID_SKY_TO_FIELD;
                 }
             }
             break;
     }
-    v6 = &mUnk_08;
-    v6->Update(1);
+    updatedActor = &mActor;
+    updatedActor->Update(1);
 }
 
-void CWaterInfoState::Leave(CWaterContext *a1) {
-    mUnk_1dc[0].Release();
-    mUnk_1dc[1].Release();
+void CWaterInfoState::Leave(CWaterContext *context) {
+    mTexts[0].Release();
+    mTexts[1].Release();
 }
 
 void CWaterInfoState::Draw() {
-    CActor *v1;
+    CActor *actor;
 
-    if (mUnk_08.mEnabled == 0) {
+    if (mActor.mEnabled == 0) {
         return;
     }
-    v1 = &mUnk_08;
-    v1->Draw();
+    actor = &mActor;
+    actor->Draw();
 }
 
-s32 func_ov023_020d2f28(CWaterInfoState *a0, NNSG2dFont *a1, const char *a2) {
-    s32 v1;
+s32 GetWaterCenteredTextY(CWaterInfoState *unused, NNSG2dFont *font, const char *text) {
+    s32 width;
 
-    return 0x60 - ((v1 = NNSi_G2dFontGetStringWidth(a1, 0, (const u8 *) a2, 0)) % 2 + v1 / 2);
+    return 0x60 - ((width = NNSi_G2dFontGetStringWidth(font, 0, (const u8 *) text, NULL)) % 2 + width / 2);
 }
 
-void CWaterInfoState::func_ov023_020d2f58(s32 a1, s32 a2, s32 a3) {
-    NNSG2dFont *v1;
-    const char *v2;
-    CBGText *v3;
+void CWaterInfoState::PrintCenteredMessage(s32 textIndex, s32 x, s32 messageIndex) {
+    NNSG2dFont *font;
+    const char *message;
+    CBGText *text;
 
-    v1 = gFonts.FindFont(0x1000114);
-    v2 = gMessageFiles.GetMessage(0x100010f, a3);
-    v3 = &mUnk_1dc[a1];
-    v3->PrintText(0, a2, func_ov023_020d2f28(this, v1, v2), 1, v2, 0);
+    font = gFonts.FindFont(0x1000114);
+    message = gMessageFiles.GetMessage(0x100010f, messageIndex);
+    text = &mTexts[textIndex];
+    text->PrintText(0, x, GetWaterCenteredTextY(this, font, message), 1, message, 0);
 }

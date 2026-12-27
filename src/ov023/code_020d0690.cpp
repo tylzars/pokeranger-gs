@@ -11,8 +11,8 @@
 CWaterContext *gCurrentWaterContext;
 const u8 gWaterInfoMessageIds[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
 
-extern CWaterEnemyObjectManage data_ov023_020db2d4;
-extern CWaterShotObjectManage data_ov023_020db2f8;
+extern CWaterEnemyObjectManage gWaterEnemyObjectManage;
+extern CWaterShotObjectManage gWaterShotObjectManage;
 extern CWaterEnvEffectManage data_ov023_020db480;
 
 void CWaterContext::Init() {
@@ -25,8 +25,8 @@ void CWaterContext::Init() {
     s32 gaugeMax;
     CPlayerGauge *shownGauge;
 
-    mEnemyObjectManage = &data_ov023_020db2d4;
-    mShotObjectManage = &data_ov023_020db2f8;
+    mEnemyObjectManage = &gWaterEnemyObjectManage;
+    mShotObjectManage = &gWaterShotObjectManage;
     mEnvEffectManage = &data_ov023_020db480;
     ClearEventFunctionName();
     gCurrentWaterContext = this;
@@ -76,8 +76,8 @@ void CWaterContext::LoadResources() {
         dataManage->FindOrLoadData(i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     dataManage->FindOrLoadData(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
-    mEnemyObjectManage->func_ov023_020d33a0();
-    mShotObjectManage->func_ov023_020d40b8();
+    mEnemyObjectManage->InitEnemies();
+    mShotObjectManage->InitShots();
     mEnvEffectManage->func_ov023_020d7a78(dataManage);
     course = data_020bd504.mUnk_00;
     mScriptPlayer.func_ov023_020d7e3c(course + 0x508);
@@ -217,7 +217,7 @@ void *CWaterContext::GetState(s32 stateId) {
         case WATER_STATE_NORMAL:
             mProgress = WATER_PROGRESS_PLAY;
             mBackground.mUnk_90 = mBackground.mUnk_90 | 1;
-            mPlayer.mUnk_1d8 = mPlayer.mUnk_1d8 | 0x40000000;
+            mPlayer.mFlags = mPlayer.mFlags | 0x40000000;
             return &gWaterNormalState;
         case WATER_STATE_EVENT:
             mBackground.mUnk_90 = mBackground.mUnk_90 & ~1;
@@ -248,7 +248,7 @@ void CWaterContext::StartClearEvent() {
     SetEventFunctionName("clear");
     mProgress = WATER_PROGRESS_CLEAR;
     mNextState = WATER_STATE_EVENT;
-    mPlayer.mUnk_1d8 = mPlayer.mUnk_1d8 & ~0x40000000;
+    mPlayer.mFlags = mPlayer.mFlags & ~0x40000000;
     mFlags = mFlags & ~WATER_FLAG_CONTROL;
 }
 
@@ -257,7 +257,7 @@ void CWaterContext::StartGameOverEvent() {
     SetEventFunctionName("gameover");
     mProgress = WATER_PROGRESS_GAME_OVER;
     mNextState = WATER_STATE_EVENT;
-    mPlayer.mUnk_1d8 = mPlayer.mUnk_1d8 | 0x80000000;
+    mPlayer.mFlags = mPlayer.mFlags | 0x80000000;
     mFlags = mFlags & ~WATER_FLAG_CONTROL;
 }
 
@@ -288,8 +288,8 @@ void CWaterContext::SetStartAndSpeedY(s32 startY, s32 unused, s32 speedY) {
         return;
     }
     mIsUpward = TRUE;
-    mPlayer.mUnk_1e8 = 0;
-    mPlayer.mUnk_1ec = -0x10000;
+    mPlayer.mHitOffsetX = 0;
+    mPlayer.mHitOffsetY = -0x10000;
 }
 
 void CWaterContext::StoreGaugeValue() {

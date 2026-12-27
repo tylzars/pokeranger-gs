@@ -8,115 +8,105 @@
 
 class CActor;
 
-struct Unkov023_020d41e0B;
+struct WaterShotRequest;
 struct ActorData;
 struct Unk020a1e78;
 struct Unk02057ec8D;
 struct Unk02057ec8E;
 
-struct Unkov023_020d5214 {
-    /* 00 */ struct ActorData *mUnk_00;
-    /* 04 */ struct ActorData *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+// WaterShotParams.mKind
+#define WATER_SHOT_KIND_STRAIGHT 0
+#define WATER_SHOT_KIND_SWAY 1
+#define WATER_SHOT_KIND_DELAYED 2
+#define WATER_SHOT_KIND_LASER 3
+struct WaterShotParams {
+    /* 00 */ struct ActorData *mActorData;
+    /* 04 */ struct ActorData *mExtraActorData;
+    /* 08 */ s32 mHitRadius;
+    /* 0c */ s32 mSpeed;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 14 */ s32 mDamage;
+    /* 18 */ s32 mKind;
+    /* 1c */ s32 mScale;
+    /* 20 */ s32 mKindValueX;
+    /* 24 */ s32 mKindValueY;
+    /* 28 */ s32 mKnockback;
 };
 
+// CWaterShotObjectManage.FindFreeShot type: a CWaterShotObject
+#define WATER_SHOT_TYPE_OBJECT 0
+// CWaterShotObjectManage.FindFreeShot type: the CWaterLaser
+#define WATER_SHOT_TYPE_LASER 1
 class CWaterShotObjectManage : public CActorManage {
 public:
     CWaterShotObjectManage();
     virtual ~CWaterShotObjectManage() {}
-    void func_ov023_020d40b8();
-    CActor *func_ov023_020d4184(s32 a1);
-    void func_ov023_020d449c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void func_ov023_020d4574(s32 a1, s32 a2, struct Vec2 *a3);
-    void func_ov023_020d45a4(s32 a1, s32 a2);
-    struct Unkov023_020d5214 *func_ov023_020d45bc(s32 a1);
-    s32 func_ov023_020d45d8(s32 a1);
+    void InitShots();
+    CActor *FindFreeShot(s32 type);
+    void SetShotParams(s32 paramsIndex, s32 actorDataId, s32 extraDataId, s32 hitRadius, s32 speed, s32 damage,
+                       s32 scale);
+    void SetShotKind(s32 paramsIndex, s32 kind, struct Vec2 *kindValues);
+    void SetShotKnockback(s32 paramsIndex, s32 knockback);
+    struct WaterShotParams *GetShotParams(s32 paramsIndex);
+    BOOL IsShotActive(s32 shotIndex);
 
     /* 014 */ u8 pad_14[0x4];
-    /* 018 */ struct Unkov023_020d5214 mUnk_18[8];
-    /* 178 */ s32 mUnk_178;
+    /* 018 */ struct WaterShotParams mShotParams[8];
+    /* 178 */ s32 mUnused178;
 };
 
+// CWaterShotObject.mState: not fired
+#define WATER_SHOT_STATE_NONE 0
+// CWaterShotObject.mState: has hit the player
+#define WATER_SHOT_STATE_DONE 1
+// CWaterShotObject.mState: moves along y
+#define WATER_SHOT_STATE_FLY 2
+// CWaterShotObject.mState: eases from mStartPosition to mGoalPosition
+#define WATER_SHOT_STATE_GOAL_MOVE 3
+// CWaterShotObject.mState: moves along y and sways along x
+#define WATER_SHOT_STATE_SWAY 6
+// CWaterShotObject.mState: moves along y; a touch starts a delay before the hit
+#define WATER_SHOT_STATE_DELAYED 7
+// CWaterShotObject.mState: stops after 0x78 frames; only the laser kind sets it, which does not reach it
+#define WATER_SHOT_STATE_TIMED 8
+// CWaterShotObject.mFlags: the player is tested
+#define WATER_SHOT_HIT_ON 2
+// CWaterShotObject.mFlags: has been inside the area
+#define WATER_SHOT_WAS_IN_AREA 4
+// CWaterShotObject.mFlags: still scaling up
+#define WATER_SHOT_GROWING 8
+// CWaterShotObject.mFlags: the delay of the delayed kind has started
+#define WATER_SHOT_DELAY_STARTED 0x10
 class CWaterShotObject : public CActorEffect {
 public:
     CWaterShotObject();
-    void func_ov023_020d4798();
-    void func_ov023_020d48bc();
-    void func_ov023_020d4968();
-    void func_ov023_020d4a74();
-    void func_ov023_020d4cd4();
-    s32 func_ov023_020d4cf8();
+    void UpdateGoalMove();
+    void UpdateFlight();
+    void UpdateSway();
+    void UpdateDelayed();
+    void SetupShot();
+    BOOL IsHittingPlayer();
     virtual ~CWaterShotObject();
-    virtual void Update(s32 a1);
-    void func_ov023_020d4bf4();
+    virtual void Update(s32 frames);
+    void StopOutsideArea();
 
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ s32 mUnk_270;
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ s32 mUnk_278;
-    /* 27c */ s32 mUnk_27c;
-    /* 280 */ u16 mUnk_280;
+    /* 26c */ s32 mState;
+    /* 270 */ s32 mFlags;
+    /* 274 */ s32 mNextState;
+    /* 278 */ s32 mShotFrames;
+    /* 27c */ s32 mDamage;
+    /* 280 */ u16 mSwayAngle;
     /* 282 */ u8 pad_282[0x2];
-    /* 284 */ Vec2 mUnk_284;
+    /* 284 */ Vec2 mStartPosition;
     /* 28c */ u8 pad_28c[0x4];
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ s32 mUnk_294;
-    /* 298 */ Vec2 mUnk_298;
-    /* 2a0 */ struct Unkov023_020d5214 *mUnk_2a0;
+    /* 290 */ s32 mSpeedY;
+    /* 294 */ s32 mMoveFrameCount;
+    /* 298 */ Vec2 mGoalPosition;
+    /* 2a0 */ struct WaterShotParams *mParams;
     /* 2a4 */ u8 pad_2a4[0x4];
-    /* 2a8 */ s32 mUnk_2a8;
+    /* 2a8 */ s32 mScaleFrames;
 };
 
 extern class CWaterContext *gCurrentWaterContext;
 
-s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_020d41e0B a2);
-
-struct Unkov023_020d4660 : public Unk02057ec8D {
-    /* 01d4 */ s32 mUnk_1d4;
-    /* 01d8 */ s32 mUnk_1d8;
-    /* 01dc */ s32 mUnk_1dc;
-    /* 01e0 */ s32 mUnk_1e0;
-    /* 01e4 */ s32 mUnk_1e4;
-    /* 01e8 */ s32 mUnk_1e8;
-    /* 01ec */ s32 mUnk_1ec;
-    /* 01f0 */ s32 mUnk_1f0;
-    /* 01f4 */ u8 pad_1f4[0x20];
-    /* 0214 */ struct Unk020a1e78 *mUnk_214;
-    /* 0218 */ s32 mUnk_218;
-    /* 021c */ s32 mUnk_21c;
-    /* 0220 */ struct Unkov023_020d4660 *mUnk_220;
-    /* 0224 */ u8 mUnk_224[0x48];
-    /* 026c */ s32 mUnk_26c;
-    /* 0270 */ s32 mUnk_270;
-    /* 0274 */ s32 mUnk_274;
-    /* 0278 */ s32 mUnk_278;
-    /* 027c */ s32 mUnk_27c;
-    /* 0280 */ u16 mUnk_280;
-    /* 0282 */ u8 pad_282[0x2];
-    /* 0284 */ s32 mUnk_284;
-    /* 0288 */ s32 mUnk_288;
-    /* 028c */ u8 pad_28c[0x4];
-    /* 0290 */ s32 mUnk_290;
-    /* 0294 */ s32 mUnk_294;
-    /* 0298 */ s32 mUnk_298;
-    /* 029c */ s32 mUnk_29c;
-    /* 02a0 */ struct Unkov023_020d5214 *mUnk_2a0;
-    /* 02a4 */ u8 pad_2a4[0x4];
-    /* 02a8 */ s32 mUnk_2a8;
-    /* 02ac */ u8 pad_2ac[0x80];
-    /* 032c */ s32 mUnk_32c;
-    /* 0330 */ u8 pad_330[0x8];
-    /* 0338 */ s32 mUnk_338;
-    /* 033c */ u8 mUnk_33c[0x2838];
-    /* 2b74 */ struct Unk02057ec8D mUnk_2b74;
-    /* 2d48 */ u8 pad_2d48[0x4];
-    /* 2d4c */ s32 mUnk_2d4c;
-};
+s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterShotRequest request);

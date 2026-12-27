@@ -27,224 +27,224 @@
 #include "fx_sincos.h"
 
 CWaterShotObject::CWaterShotObject() {
-    func_ov023_020d4cd4();
+    SetupShot();
 }
 
-void CWaterShotObject::Update(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CWaterShotObject::Update(s32 frames) {
+    s32 state;
+    s32 shotFrames;
+    s32 scaleFrames;
+    s32 scale;
 
     GetPosition();
-    v1 = mUnk_26c;
-    switch (v1) {
-        case 2:
-            func_ov023_020d48bc();
+    state = mState;
+    switch (state) {
+        case WATER_SHOT_STATE_FLY:
+            UpdateFlight();
             break;
-        case 3:
-            func_ov023_020d4798();
+        case WATER_SHOT_STATE_GOAL_MOVE:
+            UpdateGoalMove();
             break;
-        case 6:
-            func_ov023_020d4968();
+        case WATER_SHOT_STATE_SWAY:
+            UpdateSway();
             break;
-        case 7:
-            func_ov023_020d4a74();
+        case WATER_SHOT_STATE_DELAYED:
+            UpdateDelayed();
             break;
-        case 8:
-            v2 = mUnk_278 + 1;
-            mUnk_278 = v2;
-            if (v2 > 0x78) {
+        case WATER_SHOT_STATE_TIMED:
+            shotFrames = mShotFrames + 1;
+            mShotFrames = shotFrames;
+            if (shotFrames > 0x78) {
                 StopEffect(0);
             }
             break;
     }
-    if ((mUnk_270 & 8) != 0) {
-        v3 = mUnk_2a8 + 1;
-        mUnk_2a8 = v3;
-        if (v3 >= 0xa) {
-            mUnk_270 = mUnk_270 & ~8;
-            mUnk_2a8 = 0xa;
+    if ((mFlags & WATER_SHOT_GROWING) != 0) {
+        scaleFrames = mScaleFrames + 1;
+        mScaleFrames = scaleFrames;
+        if (scaleFrames >= 0xa) {
+            mFlags = mFlags & ~WATER_SHOT_GROWING;
+            mScaleFrames = 0xa;
         }
-        v4 = mUnk_2a8 * mUnk_2a0->mUnk_1c;
-        mFadeScale = v4 / 0xa;
+        scale = mScaleFrames * mParams->mScale;
+        mFadeScale = scale / 0xa;
     }
-    CActorEffect::Update(a1);
+    CActorEffect::Update(frames);
 }
 
-void CWaterShotObject::func_ov023_020d4798() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s64 v9;
-    s64 v10;
+void CWaterShotObject::UpdateGoalMove() {
+    s32 shotFrames;
+    s32 x;
+    s32 y;
+    s32 deltaY;
+    s32 deltaX;
+    s32 distance;
+    s32 sine;
+    s32 traveled;
+    s64 scaledDeltaX;
+    s64 scaledDeltaY;
 
-    v1 = mUnk_278 + 1;
-    mUnk_278 = v1;
-    if (v1 >= mUnk_294) {
-        v2 = mUnk_298.mX;
-        v3 = mUnk_298.mY;
-        mUnk_284.mX = v2;
-        mUnk_284.mY = mUnk_298.mY;
-        mUnk_270 = mUnk_270 | 2;
-        mUnk_26c = mUnk_274;
+    shotFrames = mShotFrames + 1;
+    mShotFrames = shotFrames;
+    if (shotFrames >= mMoveFrameCount) {
+        x = mGoalPosition.mX;
+        y = mGoalPosition.mY;
+        mStartPosition.mX = x;
+        mStartPosition.mY = mGoalPosition.mY;
+        mFlags = mFlags | WATER_SHOT_HIT_ON;
+        mState = mNextState;
     } else {
-        v4 = mUnk_298.mY - mUnk_284.mY;
-        v5 = mUnk_298.mX - mUnk_284.mX;
-        v6 = FX_Sqrt(FX_Mul(v5, v5) + FX_Mul(v4, v4));
-        v7 = FX_SinIdx((u16) ((mUnk_278 << 0xf) / (mUnk_294 << 1)));
-        v8 = FX_Mul(v7, v6);
-        v9 = (s64) v5 * v8;
-        v2 = mUnk_284.mX + (s32) ((v9 / v6));
-        v10 = (s64) v4 * v8;
-        v3 = mUnk_284.mY + (s32) ((v10 / v6));
+        deltaY = mGoalPosition.mY - mStartPosition.mY;
+        deltaX = mGoalPosition.mX - mStartPosition.mX;
+        distance = FX_Sqrt(FX_Mul(deltaX, deltaX) + FX_Mul(deltaY, deltaY));
+        sine = FX_SinIdx((u16) ((mShotFrames << 0xf) / (mMoveFrameCount << 1)));
+        traveled = FX_Mul(sine, distance);
+        scaledDeltaX = (s64) deltaX * traveled;
+        x = mStartPosition.mX + (s32) ((scaledDeltaX / distance));
+        scaledDeltaY = (s64) deltaY * traveled;
+        y = mStartPosition.mY + (s32) ((scaledDeltaY / distance));
     }
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mX = v2;
-    mMover.mGoal.mY = v3;
+    mMover.mGoal.mX = x;
+    mMover.mGoal.mY = y;
 }
 
-void CWaterShotObject::func_ov023_020d48bc() {
-    Vec2 *v1;
-    s32 v2;
-    Vec2 sp0;
+void CWaterShotObject::UpdateFlight() {
+    Vec2 *position;
+    s32 y;
+    Vec2 newPosition;
 
-    v1 = GetPosition();
-    v2 = v1->mY;
-    sp0.mX = v1->mX;
-    sp0.mY = v2;
-    sp0.mY = v2 + mUnk_290;
-    SetPosition(&sp0);
-    func_ov023_020d4bf4();
-    if (func_ov023_020d4cf8() != 1) {
+    position = GetPosition();
+    y = position->mY;
+    newPosition.mX = position->mX;
+    newPosition.mY = y;
+    newPosition.mY = y + mSpeedY;
+    SetPosition(&newPosition);
+    StopOutsideArea();
+    if (IsHittingPlayer() != TRUE) {
         return;
     }
-    mUnk_270 = mUnk_270 & ~2;
-    gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
-    mUnk_26c = 1;
+    mFlags = mFlags & ~WATER_SHOT_HIT_ON;
+    gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mParams->mKnockback, mDamage);
+    mState = WATER_SHOT_STATE_DONE;
     StopEffect(1);
 }
 
-void CWaterShotObject::func_ov023_020d4968() {
-    Vec2 *v1;
-    s32 v2;
-    Vec2 sp0;
-    s32 t0;
-    s32 t1;
+void CWaterShotObject::UpdateSway() {
+    Vec2 *position;
+    s32 y;
+    Vec2 newPosition;
+    s32 x;
+    s32 currentY;
 
-    v1 = GetPosition();
-    v2 = v1->mY;
-    t0 = v1->mX;
-    t1 = v2;
-    sp0.mY = t1;
-    sp0.mX = t0;
-    mUnk_280 = mUnk_280 + mUnk_2a0->mUnk_24;
-    sp0.mX = mUnk_284.mX + FX_Mul(mUnk_2a0->mUnk_20, FX_SinIdx(mUnk_280));
-    sp0.mY = sp0.mY + mUnk_290;
-    SetPosition(&sp0);
-    func_ov023_020d4bf4();
-    if (func_ov023_020d4cf8() != 1) {
+    position = GetPosition();
+    y = position->mY;
+    x = position->mX;
+    currentY = y;
+    newPosition.mY = currentY;
+    newPosition.mX = x;
+    mSwayAngle = mSwayAngle + mParams->mKindValueY;
+    newPosition.mX = mStartPosition.mX + FX_Mul(mParams->mKindValueX, FX_SinIdx(mSwayAngle));
+    newPosition.mY = newPosition.mY + mSpeedY;
+    SetPosition(&newPosition);
+    StopOutsideArea();
+    if (IsHittingPlayer() != TRUE) {
         return;
     }
-    mUnk_270 = mUnk_270 & ~2;
-    gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
-    mUnk_26c = 1;
+    mFlags = mFlags & ~WATER_SHOT_HIT_ON;
+    gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mParams->mKnockback, mDamage);
+    mState = WATER_SHOT_STATE_DONE;
     StopEffect(1);
 }
 
-void CWaterShotObject::func_ov023_020d4a74() {
-    Vec2 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    Vec2 sp0;
+void CWaterShotObject::UpdateDelayed() {
+    Vec2 *position;
+    s32 y;
+    s32 delayFrames;
+    s32 nextFrames;
+    BOOL isAnimEnded;
+    s32 flags;
+    s32 clearedFlags;
+    Vec2 newPosition;
 
-    v1 = GetPosition();
-    v2 = v1->mY;
-    sp0.mX = v1->mX;
-    sp0.mY = v2;
-    sp0.mY = v2 + mUnk_290;
-    SetPosition(&sp0);
-    func_ov023_020d4bf4();
-    if ((mUnk_270 & 0x10) != 0) {
-        v3 = mUnk_278;
-        if (v3 < mUnk_2a0->mUnk_24) {
-            v4 = v3 + 1;
-            mUnk_278 = v4;
-            if (v4 >= mUnk_2a0->mUnk_24) {
+    position = GetPosition();
+    y = position->mY;
+    newPosition.mX = position->mX;
+    newPosition.mY = y;
+    newPosition.mY = y + mSpeedY;
+    SetPosition(&newPosition);
+    StopOutsideArea();
+    if ((mFlags & WATER_SHOT_DELAY_STARTED) != 0) {
+        delayFrames = mShotFrames;
+        if (delayFrames < mParams->mKindValueY) {
+            nextFrames = delayFrames + 1;
+            mShotFrames = nextFrames;
+            if (nextFrames >= mParams->mKindValueY) {
                 gSoundManager.StartSeqArc(0x1bf);
-                mUnk_270 = mUnk_270 | 2;
+                mFlags = mFlags | WATER_SHOT_HIT_ON;
                 SetAnim(8, 0);
             }
         } else {
-            v5 = mAnimPlayer.mCommandPos == 0;
-            if (v5 == 1) {
+            isAnimEnded = mAnimPlayer.mCommandPos == NULL;
+            if (isAnimEnded == TRUE) {
                 Disable();
             }
         }
     }
-    if (func_ov023_020d4cf8() != 1) {
+    if (IsHittingPlayer() != TRUE) {
         return;
     }
-    v6 = mUnk_270;
-    v7 = v6 & ~2;
-    if ((v6 & 0x10) != 0) {
-        mUnk_270 = v7;
-        gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
+    flags = mFlags;
+    clearedFlags = flags & ~WATER_SHOT_HIT_ON;
+    if ((flags & WATER_SHOT_DELAY_STARTED) != 0) {
+        mFlags = clearedFlags;
+        gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mParams->mKnockback, mDamage);
         return;
     }
-    mUnk_270 = v7 | 0x10;
-    mHitRadius = mUnk_2a0->mUnk_08;
-    mUnk_278 = 0;
+    mFlags = clearedFlags | WATER_SHOT_DELAY_STARTED;
+    mHitRadius = mParams->mHitRadius;
+    mShotFrames = 0;
     SetAnim(2, 0);
     gSoundManager.StartSeqArc(0x1be);
 }
 
-static inline s32 In4bf4(Vec2 *p, s32 t, s32 b) {
+static inline BOOL In4bf4(Vec2 *p, s32 t, s32 b) {
     if (p->mX >= -0x100000 && p->mX < 0x1c0000 && p->mY >= t << 1 && p->mY < b + (t << 1)) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
-void CWaterShotObject::func_ov023_020d4bf4() {
-    s32 h = mHitRadius;
-    s32 t, b;
-    b = (h << 2) + 0x100000;
-    t = -h;
-    if ((mUnk_270 & 4) != 0) {
-        if (In4bf4(GetPosition(), t, b)) {
+void CWaterShotObject::StopOutsideArea() {
+    s32 radius = mHitRadius;
+    s32 edge, height;
+    height = (radius << 2) + 0x100000;
+    edge = -radius;
+    if ((mFlags & WATER_SHOT_WAS_IN_AREA) != 0) {
+        if (In4bf4(GetPosition(), edge, height)) {
             return;
         }
         StopEffect(0);
         return;
     }
-    if (In4bf4(GetPosition(), t, b)) {
-        mUnk_270 |= 4;
+    if (In4bf4(GetPosition(), edge, height)) {
+        mFlags |= WATER_SHOT_WAS_IN_AREA;
     }
 }
 
-void CWaterShotObject::func_ov023_020d4cd4() {
-    mUnk_26c = 0;
-    mUnk_274 = 0;
-    mUnk_270 = 0;
-    mUnk_278 = 0;
-    mUnk_280 = 0;
-    mUnk_2a8 = 0;
+void CWaterShotObject::SetupShot() {
+    mState = WATER_SHOT_STATE_NONE;
+    mNextState = WATER_SHOT_STATE_NONE;
+    mFlags = 0;
+    mShotFrames = 0;
+    mSwayAngle = 0;
+    mScaleFrames = 0;
 }
 
-s32 CWaterShotObject::func_ov023_020d4cf8() {
-    if ((mUnk_270 & 2) == 0) {
-        return 0;
+BOOL CWaterShotObject::IsHittingPlayer() {
+    if ((mFlags & WATER_SHOT_HIT_ON) == 0) {
+        return FALSE;
     }
-    return gCurrentWaterContext->mPlayer.func_ov023_020d5a7c((struct UnkS32x3 *) &mHitX);
+    return gCurrentWaterContext->mPlayer.IsHitting((struct UnkS32x3 *) &mHitX);
 }
 
 CWaterShotObject::~CWaterShotObject() {}

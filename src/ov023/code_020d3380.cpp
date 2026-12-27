@@ -50,65 +50,66 @@ CActor *CWaterEnemyObjectManage::CreateActor() {
     return new CWaterEnemyObject;
 }
 
-void CWaterEnemyObjectManage::func_ov023_020d33a0() {
-    s32 v1;
-    u32 v2;
-    CActor *v3;
+void CWaterEnemyObjectManage::InitEnemies() {
+    s32 polygonId;
+    u32 i;
+    CActor *actor;
 
-    if (mActors == 0) {
+    if (mActors == NULL) {
         return;
     }
-    v1 = 4;
-    v2 = 0;
-    while (v2 < mCapacity) {
-        v3 = AddActor(0, 1);
-        v3->Disable();
-        v3->mUnk_08 = v2 | 0x10000000;
-        v3->mDrawImp.mPolygonId = v1;
-        v1++;
-        v2++;
-        if (v1 >= 0x20) {
-            v1 = 4;
+    polygonId = 4;
+    i = 0;
+    while (i < mCapacity) {
+        actor = AddActor(NULL, 1);
+        actor->Disable();
+        actor->mUnk_08 = i | 0x10000000;
+        actor->mDrawImp.mPolygonId = polygonId;
+        polygonId++;
+        i++;
+        if (polygonId >= 0x20) {
+            polygonId = 4;
         }
     }
 }
 
-void CWaterEnemyObjectManage::UpdateActors(s32 a1) {
-    u32 v1;
-    CActor *v2;
-    CActor *v3;
+void CWaterEnemyObjectManage::UpdateActors(s32 frames) {
+    u32 i;
+    CActor *actor;
+    CActor *updatedActor;
 
     if (mActors) {
-        for (v1 = 0; v1 < mCapacity; v1++) {
-            v2 = mActors[v1];
-            if (v2 && v2->mEnabled != 0) {
-                mUnk_14 = (u16) v2->mUnk_08;
-                v3 = mActors[v1];
-                v3->Update(1);
+        for (i = 0; i < mCapacity; i++) {
+            actor = mActors[i];
+            if (actor && actor->mEnabled != 0) {
+                mUpdatingEnemyId = (u16) actor->mUnk_08;
+                updatedActor = mActors[i];
+                updatedActor->Update(1);
             }
         }
     }
-    mUnk_14 = -1;
+    mUpdatingEnemyId = -1;
 }
 
-CWaterEnemyObject *CWaterEnemyObjectManage::func_ov023_020d34ac(s32 a1, s32 a2) {
-    CWaterEnemyObject *v1;
+CWaterEnemyObject *CWaterEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId) {
+    CWaterEnemyObject *enemy;
 
-    v1 = (CWaterEnemyObject *) GetActor(a1);
-    if (v1) {
-        v1->SetData(gWaterContextObject.mActorDataManage.FindOrLoadData(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
-        v1->Enable();
-        v1->SetAnim(2, 0);
-        v1->mUnk_1d4 = 1;
-        v1->mUnk_1d8 = 0;
-        v1->mUnk_1d8 |= 2;
-        v1->mUsesFixedSortKey = 0;
-        if (a1 != 0) {
-            v1->mUnk_1d8 = v1->mUnk_1d8 | 0x40000000;
+    enemy = (CWaterEnemyObject *) GetActor(enemyId);
+    if (enemy) {
+        enemy->SetData(gWaterContextObject.mActorDataManage.FindOrLoadData(dataFileId, 0xff, 5, 0, 0, 0, 0, 0, 0),
+                       NULL);
+        enemy->Enable();
+        enemy->SetAnim(2, 0);
+        enemy->mState = WATER_ACTOR_STATE_IDLE;
+        enemy->mFlags = 0;
+        enemy->mFlags |= 2;
+        enemy->mUsesFixedSortKey = FALSE;
+        if (enemyId != 0) {
+            enemy->mFlags = enemy->mFlags | WATER_ENEMY_HITS_PLAYER;
         }
-        v1->SetFacingMode(0, 0);
+        enemy->SetFacingMode(0, NULL);
     }
-    return v1;
+    return enemy;
 }
 
-CWaterEnemyObjectManage data_ov023_020db2d4;
+CWaterEnemyObjectManage gWaterEnemyObjectManage;

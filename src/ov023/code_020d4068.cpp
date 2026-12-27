@@ -27,72 +27,72 @@
 #include "fx_sincos.h"
 
 CWaterShotObjectManage::CWaterShotObjectManage() {
-    MIi_CpuClear32(0, mUnk_18, 0x160);
-    mUnk_178 = 0;
+    MIi_CpuClear32(0, mShotParams, 0x160);
+    mUnused178 = 0;
 }
 
-void CWaterShotObjectManage::func_ov023_020d40b8() {
-    u32 v2;
-    u32 v3;
-    CActorEffect *v5;
-    CActorEffect *v7;
-    u32 v8;
+void CWaterShotObjectManage::InitShots() {
+    u32 capacity;
+    u32 i;
+    CActorEffect *shot;
+    CActorEffect *actor;
+    u32 shotCount;
 
-    if (mActors == 0) {
+    if (mActors == NULL) {
         return;
     }
-    v2 = mCapacity;
-    v3 = 0;
-    if (v3 >= v2) {
+    capacity = mCapacity;
+    i = 0;
+    if (i >= capacity) {
         return;
     }
     do {
-        if (v3 == 0) {
-            v5 = (CActorEffect *) new CWaterLaser;
-            v5->mUnk_08 = v3 | 0x20010000;
+        if (i == 0) {
+            shot = (CActorEffect *) new CWaterLaser;
+            shot->mUnk_08 = i | 0x20010000;
         } else {
-            v5 = new CWaterShotObject;
-            v5->mUnk_08 = v3 | 0x20000000;
+            shot = new CWaterShotObject;
+            shot->mUnk_08 = i | 0x20000000;
         }
-        v5->mUsesFixedSortKey = 1;
-        v7 = v5;
-        v5->mFixedSortKey = 0x200;
-        v7->Disable();
-        mActors[v3] = v5;
-        v3++;
+        shot->mUsesFixedSortKey = TRUE;
+        actor = shot;
+        shot->mFixedSortKey = 0x200;
+        actor->Disable();
+        mActors[i] = shot;
+        i++;
         mActorCount = mActorCount + 1;
-        v8 = mCapacity;
-    } while (v3 < v8);
+        shotCount = mCapacity;
+    } while (i < shotCount);
 }
 
-CActor *CWaterShotObjectManage::func_ov023_020d4184(s32 a1) {
-    u32 v3;
-    CActor *v4;
-    CActor **v1;
-    u32 v2;
+CActor *CWaterShotObjectManage::FindFreeShot(s32 type) {
+    u32 i;
+    CActor *actor;
+    CActor **actors;
+    u32 capacity;
 
-    v1 = mActors;
-    if (v1) {
-        v2 = mCapacity;
-        for (v3 = 0; v3 < v2; v3++) {
-            v4 = v1[v3];
-            if (v4->mEnabled == 0) {
-                if (a1 == (0xfff & ((u32) v4->mUnk_08 >> 0x10))) {
-                    return v4;
+    actors = mActors;
+    if (actors) {
+        capacity = mCapacity;
+        for (i = 0; i < capacity; i++) {
+            actor = actors[i];
+            if (actor->mEnabled == 0) {
+                if (type == (0xfff & ((u32) actor->mUnk_08 >> 0x10))) {
+                    return actor;
                 }
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-struct Unkov023_020d41e0B {
-    s32 x;
-    s32 y;
-    s32 w;
-    s32 h;
-    s32 mUnk_10;
-    s32 mUnk_14;
+struct WaterShotRequest {
+    s32 mOffsetX;
+    s32 mOffsetY;
+    s32 mGoalX;
+    s32 mGoalY;
+    s32 mMoveFrameCount;
+    s32 mParamsIndex;
 };
 // The third argument is a struct passed by value: symbols.txt still has the u8* mangling.
 static inline Vec2 Add41e0(const Vec2 &a, const Vec2 &b) {
@@ -102,170 +102,173 @@ static inline Vec2 Add41e0(const Vec2 &a, const Vec2 &b) {
     return r;
 }
 static inline void SetSpeed41e0(CWaterShotObject *o, Vec2 v) {
-    o->mUnk_298 = v;
+    o->mGoalPosition = v;
 }
 static inline void Place41e0(CWaterShotObject *v, Vec2 p) {
-    v->mUnk_284 = p;
+    v->mStartPosition = p;
     v->SetPosition(&p);
 }
 
-s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_020d41e0B a2) {
-    struct Unkov023_020d5214 *v1;
-    CWaterLaser *v2;
-    s32 v3;
-    CWaterShotObject *v4;
-    ActorData *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 (*v11)(...);
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    u8 spc[16];
-    u8 x1[64];
+s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterShotRequest request) {
+    struct WaterShotParams *params;
+    CWaterLaser *laser;
+    s32 unusedIndex;
+    CWaterShotObject *shot;
+    ActorData *extraData;
+    s32 unusedX;
+    s32 unusedY;
+    s32 unusedSpeedX;
+    s32 unusedSpeedY;
+    s32 unusedFrames;
+    s32 (*unusedFunc)(...);
+    s32 unusedState;
+    s32 unusedFlags;
+    s32 unusedKind;
+    s32 unusedDamage;
+    s32 scale;
+    s32 unusedRadius;
+    s32 kind;
+    u8 unusedBuffer[16];
+    u8 unusedStack[64];
 
-    v1 = a0->func_ov023_020d45bc(a2.mUnk_14);
-    if (v1) {
-        if (v1->mUnk_18 == 3) {
-            v2 = (CWaterLaser *) a0->func_ov023_020d4184(1);
-            if (v2) {
-                v2->mUnk_1dc.mUnk_08 = v1->mUnk_08;
-                v2->mUnk_1f0 = v1->mUnk_0c;
-                v2->mUnk_2d4c = v1->mUnk_14;
-                func_ov023_020d5214(v2, a1, v1, *(Vec2 *) &a2);
-                return (u16) v2->mUnk_08;
+    params = manage->GetShotParams(request.mParamsIndex);
+    if (params) {
+        if (params->mKind == WATER_SHOT_KIND_LASER) {
+            laser = (CWaterLaser *) manage->FindFreeShot(WATER_SHOT_TYPE_LASER);
+            if (laser) {
+                laser->mHitCircle.mUnk_08 = params->mHitRadius;
+                laser->mSpeed = params->mSpeed;
+                laser->mUnk_2d4c = params->mDamage;
+                func_ov023_020d5214(laser, shooter, params, *(Vec2 *) &request);
+                return (u16) laser->mUnk_08;
             }
         } else {
-            v4 = (CWaterShotObject *) a0->func_ov023_020d4184(0);
-            if (v4) {
-                v4->mUnk_2a0 = v1;
-                v4->SetStateData(1, v1->mUnk_00);
-                v5 = v1->mUnk_04;
-                if (v5 != 0) {
-                    v4->SetStateData(2, v5);
+            shot = (CWaterShotObject *) manage->FindFreeShot(WATER_SHOT_TYPE_OBJECT);
+            if (shot) {
+                shot->mParams = params;
+                shot->SetStateData(1, params->mActorData);
+                extraData = params->mExtraActorData;
+                if (extraData != NULL) {
+                    shot->SetStateData(2, extraData);
                 }
-                v4->func_ov023_020d4cd4();
-                v4->mHitRadius = v1->mUnk_08;
-                v4->mUnk_290 = v1->mUnk_0c;
-                v4->mUnk_27c = v1->mUnk_14;
-                Vec2 pos = Add41e0(*a1->GetPosition(), *(Vec2 *) &a2);
-                Place41e0(v4, pos);
-                SetSpeed41e0(v4, *(Vec2 *) &a2.w);
-                v4->mUnk_26c = 3;
-                v4->mUnk_294 = a2.mUnk_10;
-                v16 = v1->mUnk_1c;
-                v4->func_ov002_020f63c8_inline(v16, v16);
-                v4->func_02053858_inline2(0);
-                v4->StartEffect(0, -1, 0);
-                v18 = v1->mUnk_18;
-                switch (v18) {
-                    case 0:
-                        v4->mUnk_274 = 2;
-                        v4->mUnk_270 |= 8;
+                shot->SetupShot();
+                shot->mHitRadius = params->mHitRadius;
+                shot->mSpeedY = params->mSpeed;
+                shot->mDamage = params->mDamage;
+                Vec2 position = Add41e0(*shooter->GetPosition(), *(Vec2 *) &request);
+                Place41e0(shot, position);
+                SetSpeed41e0(shot, *(Vec2 *) &request.mGoalX);
+                shot->mState = WATER_SHOT_STATE_GOAL_MOVE;
+                shot->mMoveFrameCount = request.mMoveFrameCount;
+                scale = params->mScale;
+                shot->func_ov002_020f63c8_inline(scale, scale);
+                shot->func_02053858_inline2(0);
+                shot->StartEffect(0, -1, 0);
+                kind = params->mKind;
+                switch (kind) {
+                    case WATER_SHOT_KIND_STRAIGHT:
+                        shot->mNextState = WATER_SHOT_STATE_FLY;
+                        shot->mFlags |= WATER_SHOT_GROWING;
                         break;
-                    case 1:
-                        v4->mUnk_274 = 6;
-                        v4->mUnk_270 |= 8;
+                    case WATER_SHOT_KIND_SWAY:
+                        shot->mNextState = WATER_SHOT_STATE_SWAY;
+                        shot->mFlags |= WATER_SHOT_GROWING;
                         break;
-                    case 2:
-                        v4->mHitRadius = v1->mUnk_20 >> 1;
-                        v4->mUnk_274 = 7;
+                    case WATER_SHOT_KIND_DELAYED:
+                        shot->mHitRadius = params->mKindValueX >> 1;
+                        shot->mNextState = WATER_SHOT_STATE_DELAYED;
                         break;
-                    case 3:
-                        v4->mUnk_26c = 8;
-                        v4->func_02053858_inline2(0x4000);
+// not reached: the laser kind takes the branch above
+                    case WATER_SHOT_KIND_LASER:
+                        shot->mState = WATER_SHOT_STATE_TIMED;
+                        shot->func_02053858_inline2(0x4000);
                         break;
                 }
-                return (u16) v4->mUnk_08;
+                return (u16) shot->mUnk_08;
             }
         }
     }
     return -1;
 }
 
-void CWaterShotObjectManage::func_ov023_020d449c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    struct Unkov023_020d5214 *v1;
-    class CActorDataManage *v2;
+void CWaterShotObjectManage::SetShotParams(s32 paramsIndex, s32 actorDataId, s32 extraDataId, s32 hitRadius, s32 speed,
+                                           s32 damage, s32 scale) {
+    struct WaterShotParams *params;
+    class CActorDataManage *dataManage;
 
-    v1 = func_ov023_020d45bc(a1);
-    if (!v1) {
+    params = GetShotParams(paramsIndex);
+    if (!params) {
         return;
     }
-    v2 = &gWaterContextObject.mActorDataManage;
-    v1->mUnk_00 = v2->FindOrLoadData(a2, -1, 5, 0, 0, 0, 0, 0, 0);
-    if (a3 != 0) {
-        v1->mUnk_04 = v2->FindOrLoadData(a3, -1, 5, 0, 0, 0, 0, 0, 0);
+    dataManage = &gWaterContextObject.mActorDataManage;
+    params->mActorData = dataManage->FindOrLoadData(actorDataId, -1, 5, 0, 0, 0, 0, 0, 0);
+    if (extraDataId != 0) {
+        params->mExtraActorData = dataManage->FindOrLoadData(extraDataId, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    v1->mUnk_08 = a4;
-    v1->mUnk_0c = a5;
-    v1->mUnk_14 = a6;
-    v1->mUnk_18 = 0;
-    v1->mUnk_1c = a7;
-    v1->mUnk_20 = 0;
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0x30000;
+    params->mHitRadius = hitRadius;
+    params->mSpeed = speed;
+    params->mDamage = damage;
+    params->mKind = WATER_SHOT_KIND_STRAIGHT;
+    params->mScale = scale;
+    params->mKindValueX = 0;
+    params->mKindValueY = 0;
+    params->mKnockback = 0x30000;
 }
 
-void CWaterShotObjectManage::func_ov023_020d4574(s32 a1, s32 a2, struct Vec2 *a3) {
-    struct Unkov023_020d5214 *v1;
+void CWaterShotObjectManage::SetShotKind(s32 paramsIndex, s32 kind, struct Vec2 *kindValues) {
+    struct WaterShotParams *params;
 
-    v1 = func_ov023_020d45bc(a1);
-    if (!v1) {
+    params = GetShotParams(paramsIndex);
+    if (!params) {
         return;
     }
-    v1->mUnk_18 = a2;
-    v1->mUnk_20 = a3->mX;
-    v1->mUnk_24 = a3->mY;
+    params->mKind = kind;
+    params->mKindValueX = kindValues->mX;
+    params->mKindValueY = kindValues->mY;
 }
 
-void CWaterShotObjectManage::func_ov023_020d45a4(s32 a1, s32 a2) {
-    struct Unkov023_020d5214 *v1;
+void CWaterShotObjectManage::SetShotKnockback(s32 paramsIndex, s32 knockback) {
+    struct WaterShotParams *params;
 
-    v1 = func_ov023_020d45bc(a1);
-    if (v1) {
-        v1->mUnk_28 = a2;
+    params = GetShotParams(paramsIndex);
+    if (params) {
+        params->mKnockback = knockback;
     }
 }
 
-struct Unkov023_020d5214 *CWaterShotObjectManage::func_ov023_020d45bc(s32 a1) {
-    if (a1 < 8) {
-        return &mUnk_18[a1];
+struct WaterShotParams *CWaterShotObjectManage::GetShotParams(s32 paramsIndex) {
+    if (paramsIndex < 8) {
+        return &mShotParams[paramsIndex];
     }
-    return 0;
+    return NULL;
 }
 
-s32 CWaterShotObjectManage::func_ov023_020d45d8(s32 a1) {
-    CActor **v1;
-    s32 v2;
-    CActor *v3;
-    s32 v4;
+BOOL CWaterShotObjectManage::IsShotActive(s32 shotIndex) {
+    CActor **actors;
+    s32 state;
+    CActor *actor;
+    s32 type;
 
-    v1 = mActors;
-    v2 = 0;
-    if (v1) {
-        v3 = v1[a1];
-        v4 = 0xfff & ((u32) v3->mUnk_08 >> 0x10);
-        switch (v4) {
-            case 0:
-                if (v3) {
-                    v2 = ((CWaterShotObject *) v3)->mUnk_26c;
+    actors = mActors;
+    state = 0;
+    if (actors) {
+        actor = actors[shotIndex];
+        type = 0xfff & ((u32) actor->mUnk_08 >> 0x10);
+        switch (type) {
+            case WATER_SHOT_TYPE_OBJECT:
+                if (actor) {
+                    state = ((CWaterShotObject *) actor)->mState;
                 }
                 break;
-            case 1:
-                if (v3) {
-                    v2 = ((CWaterLaser *) v3)->mUnk_1d4;
+            case WATER_SHOT_TYPE_LASER:
+                if (actor) {
+                    state = ((CWaterLaser *) actor)->mState;
                 }
                 break;
         }
     }
-    return v2 != 1;
+// 1: a shot that has hit, or a laser that is not extending or leaving
+    return state != 1;
 }
 
-CWaterShotObjectManage data_ov023_020db2f8;
+CWaterShotObjectManage gWaterShotObjectManage;

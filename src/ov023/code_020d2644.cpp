@@ -44,47 +44,47 @@ CWaterEventState gWaterEventState;
 
 CWaterEventState::CWaterEventState() {}
 
-void CWaterEventState::Enter(CWaterContext *a1) {
-    struct Unkov023_020d5ed8 *v1;
+void CWaterEventState::Enter(CWaterContext *context) {
+    struct Unkov023_020d5ed8 *background;
 
-    a1->mEnableFlags = 0x7fff;
-    if (a1->mProgress == WATER_PROGRESS_START) {
-        v1 = &a1->mBackground;
-        if (v1) {
-            v1->func_ov023_020d5f00();
-            v1->func_ov023_020d5f58();
+    context->mEnableFlags = 0x7fff;
+    if (context->mProgress == WATER_PROGRESS_START) {
+        background = &context->mBackground;
+        if (background) {
+            background->func_ov023_020d5f00();
+            background->func_ov023_020d5f58();
         }
-        a1->mScriptPlayer.func_ov023_020d7ec0();
+        context->mScriptPlayer.func_ov023_020d7ec0();
     }
-    a1->mScriptPlayer.func_ov023_020d7efc(a1->GetEventFunctionName());
+    context->mScriptPlayer.func_ov023_020d7efc(context->GetEventFunctionName());
 }
 
-void CWaterEventState::Proc(CWaterContext *a1, s32 a2) {
-    s32 v1;
+void CWaterEventState::Proc(CWaterContext *context, s32 frames) {
+    s32 progress;
 
-    v1 = a1->mProgress;
-    switch (v1) {
+    progress = context->mProgress;
+    switch (progress) {
         default:
             break;
         case WATER_PROGRESS_PLAY:
             break;
         case WATER_PROGRESS_START:
-            if (a1->mScriptPlayer.func_ov023_020d7fc8() != 2) {
+            if (context->mScriptPlayer.func_ov023_020d7fc8() != 2) {
                 return;
             }
-            a1->mNextState = WATER_STATE_NORMAL;
+            context->mNextState = WATER_STATE_NORMAL;
             break;
         case WATER_PROGRESS_CLEAR:
         case 4:
-            if (a1->mScriptPlayer.func_ov023_020d7fc8() != 2) {
+            if (context->mScriptPlayer.func_ov023_020d7fc8() != 2) {
                 return;
             }
-            a1->StoreGaugeValue();
-            a1->mNextState = WATER_STATE_INFO;
+            context->StoreGaugeValue();
+            context->mNextState = WATER_STATE_INFO;
             break;
         case WATER_PROGRESS_GAME_OVER:
-            if (a1->mScriptPlayer.func_ov023_020d7fc8() == 2) {
-                a1->mNextState = WATER_STATE_GAME_OVER;
+            if (context->mScriptPlayer.func_ov023_020d7fc8() == 2) {
+                context->mNextState = WATER_STATE_GAME_OVER;
             }
             break;
     }

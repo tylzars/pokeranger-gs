@@ -150,13 +150,13 @@ s32 HideWaterTitleSyscall(void) {
 }
 
 BOOL IsWaterDoubleTapSyscall(void) {
-    return (gWaterContextObject.mPlayer.mUnk_1d8 & 0x20000000) != 0;
+    return (gWaterContextObject.mPlayer.mFlags & 0x20000000) != 0;
 }
 
 s32 GetWaterEnemyDistanceSyscall(void) {
     s32 distance;
 
-    distance = (FindWaterEnemyObject(0))->mUnk_1dc.mUnk_04 - gWaterContextObject.mPlayer.mUnk_1dc.mUnk_04;
+    distance = (FindWaterEnemyObject(0))->mHitCircle.mUnk_04 - gWaterContextObject.mPlayer.mHitCircle.mUnk_04;
     if (distance < 0) {
         distance = -distance;
     }
@@ -182,9 +182,9 @@ s32 MoveWaterEnemyByDistanceSyscall(UnkS32x4 *args) {
         if (angle == 0xc000) {
             distance = -distance;
         }
-        enemy->mUnk_1f0 = distance / frames;
-        enemy->mUnk_1f4 = frames;
-        enemy->mUnk_1d4 = 6;
+        enemy->mSpeed = distance / frames;
+        enemy->mMoveFrameCount = frames;
+        enemy->mState = WATER_ENEMY_STATE_MOVE_BY_DISTANCE;
     }
     return 0;
 }
@@ -209,9 +209,9 @@ s32 MoveWaterEnemyToXSyscall(UnkS32x3 *args) {
         if (x < current.mX) {
             speed = -speed;
         }
-        enemy->mUnk_1f0 = speed;
-        enemy->mUnk_1f8 = x;
-        enemy->mUnk_1d4 = 5;
+        enemy->mSpeed = speed;
+        enemy->mGoalX = x;
+        enemy->mState = WATER_ENEMY_STATE_MOVE_TO_X;
     }
     return 0;
 }
@@ -231,7 +231,7 @@ s32 MoveWaterEnemySyscall(UnkS32x4 *args) {
     enemy = FindWaterEnemyObject(enemyId);
     if (enemy) {
         enemy->mMover.StartMoveByFrames(&goal, frames);
-        enemy->mUnk_1d4 = 4;
+        enemy->mState = WATER_ENEMY_STATE_MOVE;
     }
     return 0;
 }
@@ -255,7 +255,7 @@ s32 MoveWaterEnemyInArcSyscall(UnkS32x5 *args) {
     arcHeight = args->mUnk_0c << 0xc;
     enemy = FindWaterEnemyObject(enemyId);
     if (enemy) {
-        enemy->func_ov023_020d3e08(&goal, arcHeight, frames);
+        enemy->StartArcMove(&goal, arcHeight, frames);
     }
     return 0;
 }
@@ -269,7 +269,7 @@ s32 StartWaterEnemySwaySyscall(UnkS32x3 *args) {
     radius = args->mUnk_08 << 0xc;
     enemy = FindWaterEnemyObject(args->mUnk_00);
     if (enemy != NULL) {
-        enemy->func_ov023_020d3ed0(angleSpeed, radius);
+        enemy->StartSway(angleSpeed, radius);
     }
     return 0;
 }
@@ -279,7 +279,7 @@ s32 StopWaterEnemySyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy != NULL) {
-        enemy->func_ov023_020d5a44(2);
+        enemy->StopWithAnim(2);
     }
     return 0;
 }
@@ -289,7 +289,7 @@ s32 IsWaterEnemyBusySyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        return enemy->mUnk_1d4 != 1;
+        return enemy->mState != WATER_ACTOR_STATE_IDLE;
     }
     return -1;
 }
@@ -301,7 +301,7 @@ s32 SetWaterEnemySpeedSyscall(Vec2 *args) {
     speed = args->mY;
     enemy = FindWaterEnemyObject(args->mX);
     if (enemy) {
-        enemy->mUnk_1f0 = speed;
+        enemy->mSpeed = speed;
     }
     return 0;
 }
@@ -382,17 +382,17 @@ s32 SpawnWaterEnemySyscall(s32 *args) {
     size = args[2];
     radius = size / 2 << 0xc;
     offsetY = args[3] << 0xc;
-    enemy = gWaterContextObject.mEnemyObjectManage->func_ov023_020d34ac(args[0], args[1]);
+    enemy = gWaterContextObject.mEnemyObjectManage->SpawnEnemy(args[0], args[1]);
     if (enemy != NULL) {
-        enemy->mUnk_1dc.mUnk_08 = radius;
-        enemy->mUnk_1e8 = 0;
-        enemy->mUnk_1ec = offsetY;
+        enemy->mHitCircle.mUnk_08 = radius;
+        enemy->mHitOffsetX = 0;
+        enemy->mHitOffsetY = offsetY;
     }
     return 0;
 }
 
 s32 GetUpdatingWaterEnemyIdSyscall(void) {
-    return gWaterContextObject.mEnemyObjectManage->mUnk_14;
+    return gWaterContextObject.mEnemyObjectManage->mUpdatingEnemyId;
 }
 
 s32 StartWaterEnemyScriptFunctionSyscall(WaterEnemyScriptSyscallArgs *args) {
@@ -404,9 +404,9 @@ s32 StartWaterEnemyScriptFunctionSyscall(WaterEnemyScriptSyscallArgs *args) {
     enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         script = gWaterContextObject.mScriptPlayer.mUnk_00.GetScriptBlock();
-        enemy->mUnk_720.Init(enemy->mUnk_744, 0x80);
-        enemy->mUnk_720.Reset();
-        enemy->mUnk_720.StartNamedFunction(script, functionName);
+        enemy->mScriptRunner.Init(enemy->mScriptStack, 0x80);
+        enemy->mScriptRunner.Reset();
+        enemy->mScriptRunner.StartNamedFunction(script, functionName);
     }
     return 0;
 }
@@ -416,7 +416,7 @@ s32 ResumeWaterEnemyScriptSyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x20000000;
+        enemy->mFlags = enemy->mFlags | WATER_ENEMY_SCRIPT_RUNNING;
     }
     return 0;
 }
@@ -426,7 +426,7 @@ s32 SuspendWaterEnemyScriptSyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        enemy->mUnk_1d8 = enemy->mUnk_1d8 & ~0x20000000;
+        enemy->mFlags = enemy->mFlags & ~WATER_ENEMY_SCRIPT_RUNNING;
     }
     return 0;
 }

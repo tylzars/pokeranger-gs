@@ -29,11 +29,11 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-CWaterEnemyObject::CWaterEnemyObject() : mUnk_71c(0), mUnk_71e(0), mUnk_948(0), mUnk_956(0) {
-    mUnk_33c.Setup(&gCurrentWaterContext->mActorDataManage, this, 0, 0, 0x20000);
+CWaterEnemyObject::CWaterEnemyObject() : mSwayAngle(0), mSwayAnglePerCall(0), mScaleFrameCount(0), mAlphaFrameCount(0) {
+    mIcon.Setup(&gCurrentWaterContext->mActorDataManage, this, 0, 0, 0x20000);
 }
 
-static inline s32 func_ov023_020d37d4_inline(s32 a0) {
+static inline BOOL func_ov023_020d37d4_inline(s32 a0) {
     return (a0 & WATER_FLAG_CONTROL) != 0;
 }
 
@@ -41,74 +41,74 @@ static inline s32 func_ov023_020d37d4_inline2(s32 a, s32 b) {
     return a + b;
 }
 
-void CWaterEnemyObject::Update(s32 a1) {
-    CActorIcon *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CWaterEnemyObject::Update(s32 frames) {
+    CActorIcon *icon;
+    BOOL isMoving;
+    s32 moveKind;
+    s32 unused;
 
-    if (func_ov023_020d37d4_inline(gWaterContextObject.mFlags) == 1 && (mUnk_1d8 & 0x20000000) != 0) {
-        mUnk_720.ExecInstructions(0xfffff);
+    if (func_ov023_020d37d4_inline(gWaterContextObject.mFlags) == TRUE && (mFlags & WATER_ENEMY_SCRIPT_RUNNING) != 0) {
+        mScriptRunner.ExecInstructions(0xfffff);
     }
-    switch (mUnk_1d4) {
-        case 6:
-            func_ov023_020d395c();
+    switch (mState) {
+        case WATER_ENEMY_STATE_MOVE_BY_DISTANCE:
+            UpdateMoveByDistance();
             break;
-        case 5:
-            func_ov023_020d39c4();
+        case WATER_ENEMY_STATE_MOVE_TO_X:
+            UpdateMoveToX();
             break;
-        case 4:
-            v2 = 0;
-            v3 = mMover.mMoveKind;
-            if (v3 != MOVER_KIND_NONE && v3 != 6) {
-                v2 = 1;
+        case WATER_ENEMY_STATE_MOVE:
+            isMoving = FALSE;
+            moveKind = mMover.mMoveKind;
+            if (moveKind != MOVER_KIND_NONE && moveKind != 6) {
+                isMoving = TRUE;
             }
-            if (v2 == 0) {
-                mUnk_1d4 = 1;
+            if (isMoving == FALSE) {
+                mState = WATER_ACTOR_STATE_IDLE;
             }
             break;
-        case 7:
-            func_ov023_020d3a60();
+        case WATER_ENEMY_STATE_ARC_MOVE:
+            UpdateArcMove();
             break;
-        case 8:
-            func_ov023_020d3bcc();
+        case WATER_ENEMY_STATE_SWAY:
+            UpdateSway();
             break;
     }
-    if (mUnk_1d8 & 0x4000000) {
-        SetFacingMode(1, 0);
-    } else if ((mUnk_1d8 & 0x10000000) == 0) {
-        func_ov023_020d3ccc();
+    if (mFlags & WATER_ENEMY_FACES_MOVEMENT) {
+        SetFacingMode(1, NULL);
+    } else if ((mFlags & WATER_ENEMY_NO_AUTO_FACING) == 0) {
+        UpdateFacing();
     }
-    CActor::Update(a1);
-    v1 = &mUnk_33c;
-    v1->Update(a1);
-    mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mX;
-    mUnk_1dc.mUnk_04 =
-        func_ov023_020d37d4_inline2(mUnk_1ec + GetPosition()->mY, mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
-    func_ov023_020d3c90();
-    func_ov023_020d3f3c();
-    func_ov023_020d3fbc();
+    CActor::Update(frames);
+    icon = &mIcon;
+    icon->Update(frames);
+    mHitCircle.mUnk_00 = mHitOffsetX + GetPosition()->mX;
+    mHitCircle.mUnk_04 =
+        func_ov023_020d37d4_inline2(mHitOffsetY + GetPosition()->mY, mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+    UpdatePlayerHit();
+    UpdateScaleChange();
+    UpdateAlphaChange();
 }
 
-void CWaterEnemyObject::func_ov023_020d395c() {
-    s32 v1;
-    Vec2 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CWaterEnemyObject::UpdateMoveByDistance() {
+    s32 framesRemaining;
+    Vec2 *unusedPosition;
+    s32 unusedX;
+    s32 unusedY;
+    s32 unusedSpeed;
+    s32 unusedGoal;
 
-    v1 = mUnk_1f4;
-    if (v1 == 0) {
-        mUnk_1d4 = 1;
+    framesRemaining = mMoveFrameCount;
+    if (framesRemaining == 0) {
+        mState = WATER_ACTOR_STATE_IDLE;
         return;
     }
-    mUnk_1f4 = v1 - 1;
-    Vec2 p = *GetPosition();
-    p.mX += mUnk_1f0;
+    mMoveFrameCount = framesRemaining - 1;
+    Vec2 position = *GetPosition();
+    position.mX += mSpeed;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mX = p.mX;
-    mMover.mGoal.mY = p.mY;
+    mMover.mGoal.mX = position.mX;
+    mMover.mGoal.mY = position.mY;
 }
 
 static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
@@ -116,253 +116,253 @@ static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
     a0->mMover.mGoal.mX = x;
     a0->mMover.mGoal.mY = y;
 }
-void CWaterEnemyObject::func_ov023_020d39c4() {
-    s32 v9;
-    s32 v8;
-    s32 v7;
-    s32 v6;
-    s32 v5;
-    s32 v2;
-    Vec2 *v1;
+void CWaterEnemyObject::UpdateMoveToX() {
+    s32 y;
+    s32 x;
+    s32 goalX;
+    s32 newX;
+    s32 step;
+    s32 speed;
+    Vec2 *position;
 
-    v1 = GetPosition();
-    v2 = mUnk_1f0;
-    struct Vec2 w = *v1;
-    v5 = v2;
-    if ((mUnk_1d8 & 0x80000000) != 0) {
-        v5 = v2 + (v2 >> 1);
+    position = GetPosition();
+    speed = mSpeed;
+    struct Vec2 current = *position;
+    step = speed;
+    if ((mFlags & WATER_ENEMY_ICON_SHOWN) != 0) {
+        step = speed + (speed >> 1);
     }
-    v6 = w.mX + v5;
-    w.mX = v6;
-    v7 = mUnk_1f8;
-    if (v2 < 0) {
-        if (v6 <= v7) {
-            w.mX = v7;
-            mUnk_1d4 = 1;
+    newX = current.mX + step;
+    current.mX = newX;
+    goalX = mGoalX;
+    if (speed < 0) {
+        if (newX <= goalX) {
+            current.mX = goalX;
+            mState = WATER_ACTOR_STATE_IDLE;
         }
-    } else if (v6 >= v7) {
-        w.mX = v7;
-        mUnk_1d4 = 1;
+    } else if (newX >= goalX) {
+        current.mX = goalX;
+        mState = WATER_ACTOR_STATE_IDLE;
     }
-    v8 = w.mX;
+    x = current.mX;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    v9 = w.mY;
-    mMover.mGoal.mX = v8;
-    mMover.mGoal.mY = v9;
+    y = current.mY;
+    mMover.mGoal.mX = x;
+    mMover.mGoal.mY = y;
 }
 
-void CWaterEnemyObject::func_ov023_020d3a60() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    struct UnkS32x4 sp0;
+void CWaterEnemyObject::UpdateArcMove() {
+    s32 moveFrames;
+    s32 frameCount;
+    s32 angleIndex;
+    s32 cosine;
+    s32 halfLength;
+    s32 sine;
+    s32 arcHeight;
+    s32 along;
+    s32 across;
+    s32 directionIndex;
+    s32 unusedX;
+    s32 unusedY;
+    s32 unusedAngle;
+    s32 x;
+    s32 y;
+    s32 unused;
+    struct UnkS32x4 rotation;
 
-    v1 = mUnk_200 + 1;
-    mUnk_200 = v1;
-    v2 = mUnk_1f4;
-    if (v1 >= v2) {
-        mUnk_200 = v2;
-        mUnk_1d4 = 1;
+    moveFrames = mMoveFrames + 1;
+    mMoveFrames = moveFrames;
+    frameCount = mMoveFrameCount;
+    if (moveFrames >= frameCount) {
+        mMoveFrames = frameCount;
+        mState = WATER_ACTOR_STATE_IDLE;
     }
-    v3 = (u16) ((mUnk_200 << 0xf) / mUnk_1f4) >> 4 << 1;
-    v4 = FX_SinCosTable_[v3 + 1];
-    v5 = mUnk_714;
-    v6 = FX_SinCosTable_[v3];
-    v7 = mUnk_718;
-    v8 = FX_Mul(v4, v5);
-    v9 = FX_Mul(v6, v7);
-    v10 = FX_Atan2Idx(mUnk_210 - mUnk_204.mY, mUnk_20c - mUnk_204.mX) >> 4 << 1;
-    func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = mUnk_204.mX;
-    v15 = mUnk_204.mY;
-    v14 += (FX_Mul(sp0.mUnk_00, v8) + FX_Mul(sp0.mUnk_08, v9));
-    v15 += (FX_Mul(sp0.mUnk_04, v8) + FX_Mul(sp0.mUnk_0c, v9));
-    s3a60(this, v14, v15);
+    angleIndex = (u16) ((mMoveFrames << 0xf) / mMoveFrameCount) >> 4 << 1;
+    cosine = FX_SinCosTable_[angleIndex + 1];
+    halfLength = mArcHalfLength;
+    sine = FX_SinCosTable_[angleIndex];
+    arcHeight = mArcHeight;
+    along = FX_Mul(cosine, halfLength);
+    across = FX_Mul(sine, arcHeight);
+    directionIndex = FX_Atan2Idx(mArcGoalY - mMoveCenter.mY, mArcGoalX - mMoveCenter.mX) >> 4 << 1;
+    func_02070dfc(&rotation, FX_SinCosTable_[directionIndex], FX_SinCosTable_[directionIndex + 1]);
+    x = mMoveCenter.mX;
+    y = mMoveCenter.mY;
+    x += (FX_Mul(rotation.mUnk_00, along) + FX_Mul(rotation.mUnk_08, across));
+    y += (FX_Mul(rotation.mUnk_04, along) + FX_Mul(rotation.mUnk_0c, across));
+    s3a60(this, x, y);
 }
 
-void CWaterEnemyObject::func_ov023_020d3bcc() {
-    Vec2 v1 = *GetPosition();
+void CWaterEnemyObject::UpdateSway() {
+    Vec2 position = *GetPosition();
 
-    mUnk_71c += mUnk_71e;
-    v1.mX = mUnk_204.mX + FX_Mul(mUnk_714, FX_SinIdx(mUnk_71c));
-    v1.mY += mUnk_1f0;
-    mMover.func_ov025_020d1a34_inline(&v1);
+    mSwayAngle += mSwayAnglePerCall;
+    position.mX = mMoveCenter.mX + FX_Mul(mArcHalfLength, FX_SinIdx(mSwayAngle));
+    position.mY += mSpeed;
+    mMover.func_ov025_020d1a34_inline(&position);
 }
 
 void CWaterEnemyObject::Draw() {
-    if ((mUnk_1d8 & 0x2000000) == 0) {
-        mUnk_33c.Draw();
+    if ((mFlags & WATER_ENEMY_ICON_HIDDEN) == 0) {
+        mIcon.Draw();
     }
     CWaterActor::Draw();
 }
 
-void CWaterEnemyObject::func_ov023_020d3c90() {
-    if ((mUnk_1d8 & 0x40000000) == 0) {
+void CWaterEnemyObject::UpdatePlayerHit() {
+    if ((mFlags & WATER_ENEMY_HITS_PLAYER) == 0) {
         return;
     }
-    if (func_ov023_020d5a7c((struct UnkS32x3 *) ((s32) &gWaterContextObject.mPlayer + 0x1dc)) != 1) {
+    if (IsHitting((struct UnkS32x3 *) ((s32) &gWaterContextObject.mPlayer + 0x1dc)) != TRUE) {
         return;
     }
     ((CWaterPlayer *) (((s32) &gWaterContextObject.mPlayer)))->func_ov023_020d6cc8(0x30000, 1);
 }
 
-void CWaterEnemyObject::func_ov023_020d3ccc() {
-    s32 v1;
-    s32 v2;
+void CWaterEnemyObject::UpdateFacing() {
+    s32 x;
+    s32 goalX;
 
-    v1 = GetPosition()->mX;
-    v2 = mMover.mGoal.mX;
-    if (v1 == v2) {
+    x = GetPosition()->mX;
+    goalX = mMover.mGoal.mX;
+    if (x == goalX) {
         return;
     }
-    if ((mUnk_1d8 & 0x8000000) == 0) {
+    if ((mFlags & WATER_ENEMY_KEEPS_ANIM) == 0) {
         SetAnim(2, 0);
     }
     if (gWaterContextObject.mIsUpward != FALSE) {
-        if (v2 > v1) {
+        if (goalX > x) {
             SetFacingAngle(0xe000);
             return;
         }
         SetFacingAngle(0xa000);
         return;
     }
-    if (v2 > v1) {
+    if (goalX > x) {
         SetFacingAngle(0x2000);
         return;
     }
     SetFacingAngle(0x6000);
 }
 
-void CWaterEnemyObject::func_ov023_020d3d70() {
-    s32 v1;
-    struct UnkS16x3 *v2;
+void CWaterEnemyObject::ShowIcon() {
+    s32 flags;
+    struct UnkS16x3 *point;
 
-    v1 = mUnk_1d8;
-    if ((v1 & 0x2000000) != 0) {
+    flags = mFlags;
+    if ((flags & WATER_ENEMY_ICON_HIDDEN) != 0) {
         return;
     }
-    if ((v1 & 0x80000000) != 0) {
+    if ((flags & WATER_ENEMY_ICON_SHOWN) != 0) {
         return;
     }
-    v2 = mAnimPlayer.GetPoint(0);
-    if (v2) {
-        mUnk_33c.SetOffset(v2->mUnk_00 << 4, 0, v2->mUnk_04 - v2->mUnk_02 << 4);
+    point = mAnimPlayer.GetPoint(0);
+    if (point) {
+        mIcon.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
     }
-    mUnk_1d8 = mUnk_1d8 | 0x80000000;
-    mUnk_33c.Show(3);
+    mFlags = mFlags | WATER_ENEMY_ICON_SHOWN;
+    mIcon.Show(3);
 }
 
-void CWaterEnemyObject::func_ov023_020d3de0() {
-    if ((mUnk_1d8 & 0x80000000) == 0) {
+void CWaterEnemyObject::HideIcon() {
+    if ((mFlags & WATER_ENEMY_ICON_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mUnk_1d8 = *(u32 *) &mUnk_1d8 & -0x80000001;
-    mUnk_33c.Hide();
+    *(u32 *) &mFlags = *(u32 *) &mFlags & ~WATER_ENEMY_ICON_SHOWN;
+    mIcon.Hide();
 }
 
-void CWaterEnemyObject::func_ov023_020d3e08(Vec2 *a1, s32 a2, s32 a3) {
-    s32 v2;
+void CWaterEnemyObject::StartArcMove(Vec2 *goal, s32 arcHeight, s32 frames) {
+    s32 deltaX;
 
-    s32 v1 = a1->mY - GetPosition()->mY;
-    v2 = a1->mX - GetPosition()->mX;
-    mUnk_204.mX = GetPosition()->mX + (v2 >> 1);
-    mUnk_204.mY = GetPosition()->mY + (v1 >> 1);
-    mUnk_714 = -ComputeApproxLength(v2, v1) >> 1;
-    mUnk_718 = -a2;
-    mUnk_20c = a1->mX;
-    mUnk_210 = a1->mY;
-    mUnk_1f4 = a3;
-    mUnk_200 = 0;
-    mUnk_1d4 = 7;
+    s32 deltaY = goal->mY - GetPosition()->mY;
+    deltaX = goal->mX - GetPosition()->mX;
+    mMoveCenter.mX = GetPosition()->mX + (deltaX >> 1);
+    mMoveCenter.mY = GetPosition()->mY + (deltaY >> 1);
+    mArcHalfLength = -ComputeApproxLength(deltaX, deltaY) >> 1;
+    mArcHeight = -arcHeight;
+    mArcGoalX = goal->mX;
+    mArcGoalY = goal->mY;
+    mMoveFrameCount = frames;
+    mMoveFrames = 0;
+    mState = WATER_ENEMY_STATE_ARC_MOVE;
 }
 
-void CWaterEnemyObject::func_ov023_020d3ed0(s32 a1, s32 a2) {
-    Vec2 *v1;
+void CWaterEnemyObject::StartSway(s32 anglePerCall, s32 radius) {
+    Vec2 *position;
 
-    mUnk_71c = 0;
-    mUnk_71e = a1;
-    mUnk_714 = a2;
-    v1 = GetPosition();
-    mUnk_204.mX = v1->mX;
-    mUnk_204.mY = v1->mY;
-    mUnk_1d4 = 8;
+    mSwayAngle = 0;
+    mSwayAnglePerCall = anglePerCall;
+    mArcHalfLength = radius;
+    position = GetPosition();
+    mMoveCenter.mX = position->mX;
+    mMoveCenter.mY = position->mY;
+    mState = WATER_ENEMY_STATE_SWAY;
 }
 
-void CWaterEnemyObject::func_ov023_020d3f14(s32 a1, s32 a2, s32 a3) {
-    if (a3 == 0) {
-        mDrawImp.mScaleX = a2;
-        mDrawImp.mScaleY = a2;
+void CWaterEnemyObject::StartScaleChange(s32 startScale, s32 goalScale, s32 frames) {
+    if (frames == 0) {
+        mDrawImp.mScaleX = goalScale;
+        mDrawImp.mScaleY = goalScale;
         return;
     }
-    mUnk_944 = 0;
-    mUnk_948 = a3;
-    mUnk_94c = a1;
-    mUnk_950 = a2;
+    mScaleFrames = 0;
+    mScaleFrameCount = frames;
+    mStartScale = startScale;
+    mGoalScale = goalScale;
 }
 
-void CWaterEnemyObject::func_ov023_020d3f3c() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CWaterEnemyObject::UpdateScaleChange() {
+    s32 frames;
+    s32 frameCount;
+    s32 scale;
 
-    if (mUnk_948 == 0) {
+    if (mScaleFrameCount == 0) {
         return;
     }
-    v1 = mUnk_944 + 1;
-    mUnk_944 = v1;
-    v2 = mUnk_948;
-    v3 = mUnk_950;
-    if (v1 >= v2) {
-        mUnk_948 = 0;
+    frames = mScaleFrames + 1;
+    mScaleFrames = frames;
+    frameCount = mScaleFrameCount;
+    scale = mGoalScale;
+    if (frames >= frameCount) {
+        mScaleFrameCount = 0;
     } else {
-        v3 = (mUnk_94c * (v2 - v1) + v3 * v1) / v2;
+        scale = (mStartScale * (frameCount - frames) + scale * frames) / frameCount;
     }
-    mDrawImp.mScaleX = v3;
-    mDrawImp.mScaleY = v3;
+    mDrawImp.mScaleX = scale;
+    mDrawImp.mScaleY = scale;
 }
 
-void CWaterEnemyObject::func_ov023_020d3f94(s32 a1, s32 a2, s32 a3) {
-    if (a3 == 0) {
-        mAlpha = a2;
+void CWaterEnemyObject::StartAlphaChange(s32 startAlpha, s32 goalAlpha, s32 frames) {
+    if (frames == 0) {
+        mAlpha = goalAlpha;
         return;
     }
-    mUnk_954 = 0;
-    mUnk_956 = a3;
-    mUnk_958 = a1;
-    mUnk_95a = a2;
+    mAlphaFrames = 0;
+    mAlphaFrameCount = frames;
+    mStartAlpha = startAlpha;
+    mGoalAlpha = goalAlpha;
 }
 
 static inline s32 Interpolate(s32 from, s32 to, s32 time, s32 duration) {
     return (from * (duration - time) + to * time) / duration;
 }
 
-void CWaterEnemyObject::func_ov023_020d3fbc() {
-    s16 v1;
+void CWaterEnemyObject::UpdateAlphaChange() {
+    s16 alpha;
 
-    if (mUnk_956 == 0) {
+    if (mAlphaFrameCount == 0) {
         return;
     }
-    mUnk_954++;
-    if (mUnk_954 >= mUnk_956) {
-        v1 = mUnk_95a;
-        mUnk_956 = 0;
+    mAlphaFrames++;
+    if (mAlphaFrames >= mAlphaFrameCount) {
+        alpha = mGoalAlpha;
+        mAlphaFrameCount = 0;
     } else {
-        v1 = Interpolate(mUnk_958, mUnk_95a, mUnk_954, mUnk_956);
+        alpha = Interpolate(mStartAlpha, mGoalAlpha, mAlphaFrames, mAlphaFrameCount);
     }
-    mAlpha = v1;
+    mAlpha = alpha;
 }
 
 CWaterEnemyObject::~CWaterEnemyObject() {}

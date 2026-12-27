@@ -11,45 +11,56 @@ class CWaterInfoState;
 struct Unk01ff8050B;
 class CWaterContext;
 
+// CWaterInfoState.mState
+#define WATER_INFO_STATE_FADE_IN 1
+#define WATER_INFO_STATE_SHOW_ACTOR 2
+#define WATER_INFO_STATE_WAIT_TOUCH 3
+#define WATER_INFO_STATE_SHOW_INFO_TEXT 4
+#define WATER_INFO_STATE_START_FADE_OUT 5
+#define WATER_INFO_STATE_FADE_OUT 6
 class CWaterInfoState : public CWaterState {
 public:
     CWaterInfoState();
     ~CWaterInfoState() {}
-    virtual void Enter(CWaterContext *a1);
-    virtual void Proc(CWaterContext *a1, s32 a2);
+    virtual void Enter(CWaterContext *context);
+    virtual void Proc(CWaterContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(CWaterContext *a1);
-    void func_ov023_020d2f58(s32 a1, s32 a2, s32 a3);
+    virtual void Leave(CWaterContext *context);
+    void PrintCenteredMessage(s32 textIndex, s32 x, s32 messageIndex);
 
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ CActor mUnk_08;
-    /* 1dc */ CBGText mUnk_1dc[2];
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ s32 mUnk_278;
+    /* 004 */ s32 mState;
+    /* 008 */ CActor mActor;
+    /* 1dc */ CBGText mTexts[2];
+    /* 274 */ s32 mWaitFrames;
+    /* 278 */ s32 mNextVisiblePlanes;
 };
 
+// CWaterGameOverState.mState
+#define WATER_GAME_OVER_STATE_FADE_IN 1
+#define WATER_GAME_OVER_STATE_WAIT 2
+#define WATER_GAME_OVER_STATE_FADE_OUT 3
 class CWaterGameOverState : public CWaterState {
 public:
     CWaterGameOverState();
     ~CWaterGameOverState() {}
-    virtual void Enter(CWaterContext *a1);
-    virtual void Proc(CWaterContext *a1, s32 a2);
+    virtual void Enter(CWaterContext *context);
+    virtual void Proc(CWaterContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(CWaterContext *a1);
+    virtual void Leave(CWaterContext *context);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ CBGText mUnk_08;
-    /* 54 */ s32 mUnk_54;
+    /* 04 */ s32 mState;
+    /* 08 */ CBGText mText;
+    /* 54 */ s32 mWaitFrames;
 };
 
 class CWaterEnemyObjectManage : public CActorManage {
 public:
-    CWaterEnemyObjectManage() : mUnk_14(-1) {}
+    CWaterEnemyObjectManage() : mUpdatingEnemyId(-1) {}
     virtual ~CWaterEnemyObjectManage() {}
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frames);
     virtual CActor *CreateActor();
-    void func_ov023_020d33a0();
-    class CWaterEnemyObject *func_ov023_020d34ac(s32 a1, s32 a2);
+    void InitEnemies();
+    class CWaterEnemyObject *SpawnEnemy(s32 enemyId, s32 dataFileId);
 
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mUpdatingEnemyId;
 };

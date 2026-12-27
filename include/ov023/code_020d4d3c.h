@@ -20,7 +20,7 @@ public:
 
     /* 033c */ CActor mUnk_33c[22];
     /* 2b74 */ CActor mUnk_2b74;
-    /* 2d48 */ struct Unkov023_020d5214 *mUnk_2d48;
+    /* 2d48 */ struct WaterShotParams *mUnk_2d48;
     /* 2d4c */ s32 mUnk_2d4c;
     /* 2d50 */ s32 mUnk_2d50;
     /* 2d54 */ Vec2 mUnk_2d54;
@@ -32,4 +32,4 @@ public:
     /* 2d70 */ s32 mUnk_2d70;
 };
 
-void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct Unkov023_020d5214 *a2, Vec2 a3);
+void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct WaterShotParams *a2, Vec2 a3);

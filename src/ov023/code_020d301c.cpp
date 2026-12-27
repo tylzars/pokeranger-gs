@@ -30,86 +30,77 @@
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
 
-struct Unkov023_020d10d0 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-};
 
 CWaterGameOverState::CWaterGameOverState() {}
 
-void CWaterGameOverState::Enter(CWaterContext *param_1) {
-    CWaterContext *a1 = param_1;
-    NNSG2dFont *v1;
-    const char *v2;
-    s32 v3;
-    const char *v4;
-    s32 v5;
+void CWaterGameOverState::Enter(CWaterContext *contextArg) {
+    CWaterContext *context = contextArg;
+    NNSG2dFont *font;
+    const char *message;
+    s32 width;
+    const char *secondMessage;
+    s32 secondWidth;
 
-    a1->mEnableFlags = 0;
-    a1->mBackground.func_ov023_020d5f00();
-    a1->LoadMessageFile(0x100010f);
+    context->mEnableFlags = 0;
+    context->mBackground.func_ov023_020d5f00();
+    context->LoadMessageFile(0x100010f);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     *(vu16 *) HW_BG_PLTT = 0;
-    mUnk_08.SetupBg(2, 4, 6);
-    mUnk_08.InitBoxes(1);
-    mUnk_08.InitBox(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
-    v1 = gFonts.FindFont(0x1000114);
-    v2 = gMessageFiles.GetMessage(0x100010f, 0xe);
-    v3 = NNSi_G2dFontGetStringWidth(v1, 1, (const u8 *) v2, 0);
-    mUnk_08.PrintText(0, 0x20, 0x60 - (v3 / 2 + v3 % 2), 1, v2, 0);
-    v4 = gMessageFiles.GetMessage(0x100010f, 0xf);
-    v5 = NNSi_G2dFontGetStringWidth(v1, 1, (const u8 *) v4, 0);
-    mUnk_08.PrintText(0, 0x10, 0x60 - (v5 / 2 + v5 % 2), 1, v4, 0);
+    mText.SetupBg(2, 4, 6);
+    mText.InitBoxes(1);
+    mText.InitBox(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
+    font = gFonts.FindFont(0x1000114);
+    message = gMessageFiles.GetMessage(0x100010f, 0xe);
+    width = NNSi_G2dFontGetStringWidth(font, 1, (const u8 *) message, NULL);
+    mText.PrintText(0, 0x20, 0x60 - (width / 2 + width % 2), 1, message, 0);
+    secondMessage = gMessageFiles.GetMessage(0x100010f, 0xf);
+    secondWidth = NNSi_G2dFontGetStringWidth(font, 1, (const u8 *) secondMessage, NULL);
+    mText.PrintText(0, 0x10, 0x60 - (secondWidth / 2 + secondWidth % 2), 1, secondMessage, 0);
     GX_SetVisiblePlane(4);
     GXS_SetVisiblePlane(1);
     gSoundManager.LoadSeqGroupOtherTwin(0x35);
     gSoundManager.StartSeq(0x34, 0);
     gScreenFaders.StartFadeIn(0, 0x1e, 0);
     gScreenFaders.StartFadeIn(1, 0x1e, 0);
-    mUnk_04 = 1;
+    mState = WATER_GAME_OVER_STATE_FADE_IN;
 }
 
-void CWaterGameOverState::Proc(CWaterContext *param_1, s32 a2) {
-    s32 v1;
-    s32 v2;
+void CWaterGameOverState::Proc(CWaterContext *context, s32 frames) {
+    s32 state;
+    s32 waitFrames;
 
-    v1 = mUnk_04;
-    switch (v1) {
-        case 1:
-            if (gScreenFaders.IsFading(0) != 0) {
+    state = mState;
+    switch (state) {
+        case WATER_GAME_OVER_STATE_FADE_IN:
+            if (gScreenFaders.IsFading(0) != FALSE) {
                 return;
             }
-            mUnk_54 = 0;
-            mUnk_04 = 2;
+            mWaitFrames = 0;
+            mState = WATER_GAME_OVER_STATE_WAIT;
             break;
-        case 2:
-            v2 = mUnk_54 + 1;
-            mUnk_54 = v2;
-            if (v2 < 0xb4) {
+        case WATER_GAME_OVER_STATE_WAIT:
+            waitFrames = mWaitFrames + 1;
+            mWaitFrames = waitFrames;
+            if (waitFrames < 0xb4) {
                 return;
             }
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            mUnk_04 = 3;
+            mState = WATER_GAME_OVER_STATE_FADE_OUT;
             break;
-        case 3:
-            if (gScreenFaders.IsFading(0) != 0) {
+        case WATER_GAME_OVER_STATE_FADE_OUT:
+            if (gScreenFaders.IsFading(0) != FALSE) {
                 return;
             }
-            if (param_1->mNextSceneId < 0) {
-                param_1->mNextSceneId = SCENE_ID_RETRY;
+            if (context->mNextSceneId < 0) {
+                context->mNextSceneId = SCENE_ID_RETRY;
             }
             break;
     }
 }
 
-void CWaterGameOverState::Leave(CWaterContext *a1) {
-    mUnk_08.Release();
+void CWaterGameOverState::Leave(CWaterContext *context) {
+    mText.Release();
 }
 
 void CWaterGameOverState::Draw() {}

@@ -82,9 +82,9 @@ void CWaterEnvEffectManage::UpdateActors(s32 a1) {
             s32 x = (MATH_Rand16_i(&gRandContext, 0xb8) << 12) + 0x4000;
             v2->Enable();
             v2->SetPositionXY(x, y);
-            v2->mUnk_1f0 = mUnk_18;
+            v2->mSpeed = mUnk_18;
             v2->SetAnim(1 << MATH_Rand16_i(&gRandContext, 3), 0);
-            v2->mUnk_1dc.mUnk_08 = 0x4000;
+            v2->mHitCircle.mUnk_08 = 0x4000;
         }
     }
     CActorManage::UpdateActors(a1);

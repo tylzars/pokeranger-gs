@@ -50,7 +50,7 @@
 
 void CWaterPlayerControl::func_ov023_020d734c(CWaterPlayer *a1) {
     mUnk_04 = a1;
-    a1->mUnk_1f0 = 0x1ccc;
+    a1->mSpeed = 0x1ccc;
     mUnk_04->mUnk_33c = 0;
     mUnk_1c = 0xff000;
 }
@@ -69,7 +69,7 @@ void CWaterPlayerControl::func_v0(CWaterContext *a1) {
     b0.mY = v2->mY;
     b0.mX = v3;
     v4 = mUnk_04;
-    v4->mUnk_1d8 = v4->mUnk_1d8 & ~0x20000000;
+    v4->mFlags = v4->mFlags & ~0x20000000;
     v5 = a1->mPlayer.mUnk_33c;
     if (v5 != 0 && v5 != 3) {
         return;
@@ -112,7 +112,7 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(CWaterContext *a1) {
     Vec2 b0;
 
     v1 = gTouchInput.GetTouchPanel();
-    if ((mUnk_04->mUnk_1d8 & 0x1000000) == 0) {
+    if ((mUnk_04->mFlags & 0x1000000) == 0) {
         if (v1->mDown != 0) {
             v2 = v1->mY << 0xc;
             v3 = v1->mX << 0xc;
@@ -121,7 +121,7 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(CWaterContext *a1) {
                 b0.mY = mUnk_1c - v2;
                 if (b0.LengthSquared() < 0x90000) {
                     v4 = mUnk_04;
-                    v4->mUnk_1d8 = v4->mUnk_1d8 | 0x20000000;
+                    v4->mFlags = v4->mFlags | 0x20000000;
                 }
             }
             mUnk_18 = v3;

@@ -45,12 +45,12 @@
 void CWaterEnvEffect::Update(s32 a1) {
     struct Vec2 *v2;
 
-    if (func_ov023_020d5b18(0) == 1) {
+    if (HasLeftArea(0) == TRUE) {
         Disable();
     } else {
         v2 = (GetPosition());
         Vec2 rp = *v2;
-        SetPositionXY(rp.mX, rp.mY + mUnk_1f0);
+        SetPositionXY(rp.mX, rp.mY + mSpeed);
     }
     CActor::Update(a1);
 }

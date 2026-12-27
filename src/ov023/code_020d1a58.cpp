@@ -65,7 +65,7 @@ s32 EnableWaterEnemyAutoFacingSyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        enemy->mUnk_1d8 = enemy->mUnk_1d8 & ~0x10000000;
+        enemy->mFlags = enemy->mFlags & ~WATER_ENEMY_NO_AUTO_FACING;
     }
     return 0;
 }
@@ -75,7 +75,7 @@ s32 DisableWaterEnemyAutoFacingSyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x10000000;
+        enemy->mFlags = enemy->mFlags | WATER_ENEMY_NO_AUTO_FACING;
     }
     return 0;
 }
@@ -85,7 +85,7 @@ s32 EnableWaterEnemyAutoAnimSyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        enemy->mUnk_1d8 = enemy->mUnk_1d8 & ~0x8000000;
+        enemy->mFlags = enemy->mFlags & ~WATER_ENEMY_KEEPS_ANIM;
     }
     return 0;
 }
@@ -95,7 +95,7 @@ s32 DisableWaterEnemyAutoAnimSyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x8000000;
+        enemy->mFlags = enemy->mFlags | WATER_ENEMY_KEEPS_ANIM;
     }
     return 0;
 }
@@ -105,7 +105,7 @@ s32 EnableWaterEnemyMoveFacingSyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x4000000;
+        enemy->mFlags = enemy->mFlags | WATER_ENEMY_FACES_MOVEMENT;
     }
     return 0;
 }
@@ -121,7 +121,7 @@ s32 StartWaterEnemyScaleChangeSyscall(UnkS32x4 *args) {
     frames = args->mUnk_0c;
     enemy = FindWaterEnemyObject(args->mUnk_00);
     if (enemy != NULL) {
-        enemy->func_ov023_020d3f14(startScale, goalScale, frames);
+        enemy->StartScaleChange(startScale, goalScale, frames);
     }
     return 0;
 }
@@ -137,7 +137,7 @@ s32 StartWaterEnemyAlphaChangeSyscall(UnkS32x4 *args) {
     frames = args->mUnk_0c;
     enemy = FindWaterEnemyObject(args->mUnk_00);
     if (enemy != NULL) {
-        enemy->func_ov023_020d3f94(startAlpha, goalAlpha, frames);
+        enemy->StartAlphaChange(startAlpha, goalAlpha, frames);
     }
     return 0;
 }
@@ -194,7 +194,7 @@ s32 HideWaterEnemyIconSyscall(s32 *args) {
 
     enemy = FindWaterEnemyObject(*args);
     if (enemy) {
-        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x2000000;
+        enemy->mFlags = enemy->mFlags | WATER_ENEMY_ICON_HIDDEN;
     }
     return 0;
 }
@@ -234,7 +234,7 @@ s32 FireWaterEnemyShotSyscall(UnkS32x5 *args) {
             pointOffset.mY = point->mUnk_02 << 4;
         }
         goal.mY += pointOffset.mY;
-        return ((s32(*)(...)) func_ov023_020d41e0)(shots, enemy, pointOffset, goal, frames, paramsIndex);
+        return ((s32(*)(...)) FireWaterShot)(shots, enemy, pointOffset, goal, frames, paramsIndex);
     }
     return -1;
 }
@@ -258,7 +258,7 @@ s32 SetWaterShotParamsSyscall(WaterShotParamsSyscallArgs *args) {
     scale = args->mScale;
     shots = gWaterContextObject.mShotObjectManage;
     if (shots) {
-        shots->func_ov023_020d449c(paramsIndex, actorDataId, extraDataId, radius, speed, damage, scale);
+        shots->SetShotParams(paramsIndex, actorDataId, extraDataId, radius, speed, damage, scale);
     }
     return 0;
 }
@@ -275,7 +275,7 @@ s32 SetWaterShotKindSyscall(UnkS32x4 *args) {
     kindValues.mY = args->mUnk_0c;
     CWaterShotObjectManage *shots = gWaterContextObject.mShotObjectManage;
     if (shots != NULL) {
-        shots->func_ov023_020d4574(paramsIndex, kind, (&kindValues));
+        shots->SetShotKind(paramsIndex, kind, (&kindValues));
     }
     return 0;
 }
@@ -289,7 +289,7 @@ s32 SetWaterShotKnockbackSyscall(Vec2 *args) {
     knockback = args->mY << 0xc;
     shots = gWaterContextObject.mShotObjectManage;
     if (shots) {
-        shots->func_ov023_020d45a4(paramsIndex, knockback);
+        shots->SetShotKnockback(paramsIndex, knockback);
     }
     return 0;
 }
@@ -303,7 +303,7 @@ s32 IsWaterShotActiveSyscall(s32 *args) {
     if (shots == NULL) {
         return -1;
     }
-    return shots->func_ov023_020d45d8(shotIndex);
+    return shots->IsShotActive(shotIndex);
 }
 
 s32 StopWaterLaserSyscall(s32 *args) {
@@ -311,7 +311,7 @@ s32 StopWaterLaserSyscall(s32 *args) {
 
     shot = gWaterContextObject.mShotObjectManage->GetActor(args[0]);
     if (shot != NULL) {
-        ((CWaterActor *) shot)->mUnk_1d4 = 7;
+        ((CWaterActor *) shot)->mState = 7;
     }
     return 0;
 }
@@ -415,7 +415,7 @@ s32 ClearWaterPlayerOutlineSyscall(void) {
 }
 
 s32 SetWaterPlayerSpeedXSyscall(s32 *args) {
-    gWaterContextObject.mPlayer.mUnk_1f0 = *args;
+    gWaterContextObject.mPlayer.mSpeed = *args;
     return 0;
 }
 
@@ -457,14 +457,14 @@ s32 ClearWaterPlayerSolidColorSyscall(void) {
 }
 
 s32 StartWaterPlayerBlurSyscall(void) {
-    func_ov023_020d5c4c(&gWaterContextObject.mPlayer.mUnk_214, 5, 0x10, 0x7fff);
+    StartWaterAfterimages(&gWaterContextObject.mPlayer.mDrawBlur, 5, 0x10, 0x7fff);
     gEnvEffectManage.StartEffect(0x1e, -1);
     gEnvEffectManage.StartEffect(0x1f, -1);
     return 0;
 }
 
 s32 StopWaterPlayerBlurSyscall(s32 args) {
-    func_ov023_020d5c8c(&gWaterContextObject.mPlayer.mUnk_214);
+    StopWaterAfterimages(&gWaterContextObject.mPlayer.mDrawBlur);
     gEnvEffectManage.StopEffect(0x1e, -1);
     gEnvEffectManage.StopEffect(0x1f, -1);
     return 0;
@@ -584,7 +584,7 @@ BOOL CWaterNormalState::UpdatePlay(CWaterContext *context) {
             return TRUE;
         }
         enemy = (CWaterEnemyObject *) context->mEnemyObjectManage->FindActor(0x10000000);
-        distance = enemy->mUnk_1dc.mUnk_04 - context->mPlayer.mUnk_1dc.mUnk_04;
+        distance = enemy->mHitCircle.mUnk_04 - context->mPlayer.mHitCircle.mUnk_04;
         speedY = context->mPlayerSpeedY;
         if (context->mIsUpward != FALSE) {
             distance = -distance;
@@ -595,16 +595,16 @@ BOOL CWaterNormalState::UpdatePlay(CWaterContext *context) {
         context->mPlayer.mUnk_720 = speedY;
         if (distance <= context->mNearDistance) {
             mFlags = mFlags | WATER_NORMAL_ENEMY_NEAR;
-            enemy->func_ov023_020d3d70();
+            enemy->ShowIcon();
             mNearLevel++;
         } else {
             mFlags = mFlags & ~WATER_NORMAL_ENEMY_NEAR;
-            enemy->func_ov023_020d3de0();
+            enemy->HideIcon();
             mNearLevel--;
         }
         UpdateTempoRatio();
-        if (context->mPlayer.func_ov023_020d5a7c(&enemy->mUnk_1dc) == 1) {
-            enemy->func_ov023_020d5a44(2);
+        if (context->mPlayer.IsHitting(&enemy->mHitCircle) == TRUE) {
+            enemy->StopWithAnim(2);
             context->StartClearEvent();
             return TRUE;
         }
