@@ -135,21 +135,20 @@ s32 FieldMapCollision::GetCellIndex(s32 cellX, s32 cellY) {
     return index;
 }
 
-static inline struct RectS32 func_ov002_020f97d4_inline() {
-    struct RectS32 a;
-    s32 *b = (s32 *) &a;
+static inline struct RectS32 GetEmptyRect() {
+    struct RectS32 rect;
+    s32 *words = (s32 *) &rect;
 
-    b[0] = 0;
-    b[1] = 0;
-    b[2] = 0;
-    b[3] = 0;
-    return a;
+    words[0] = 0;
+    words[1] = 0;
+    words[2] = 0;
+    words[3] = 0;
+    return rect;
 }
 
 CFieldPokemon::CFieldPokemon()
-    : mState(NULL), mActionState(POKEMON_ACTION_WAIT), mMoveCommand(1), mMoveSpeed(0x1ccc),
-      mTouchRect(func_ov002_020f97d4_inline()), mPokemonId(0), mBehaviorIndex(0), mIsStateSuspended(0),
-      mIsPartyMember(0), mIsPartnerShown(1) {
+    : mState(NULL), mActionState(POKEMON_ACTION_WAIT), mMoveCommand(1), mMoveSpeed(0x1ccc), mTouchRect(GetEmptyRect()),
+      mPokemonId(0), mBehaviorIndex(0), mIsStateSuspended(0), mIsPartyMember(0), mIsPartnerShown(1) {
     mTouchable.mListener = this;
     mTouchable.mPriority = 0x2000;
     mFieldFlags |= FIELD_ACTOR_CAN_BE_SHADED;
@@ -178,7 +177,7 @@ void CFieldPokemon::ResetPokemonFields() {
     mIsPartyMember = 0;
     mIsPartnerShown = 1;
     mFieldFlags = mFieldFlags | FIELD_ACTOR_CAN_BE_SHADED;
-    mUnk_85e = 0;
+    mIconCode = 0;
     mPokeParam = NULL;
     mShownPosition.mX = 0;
     mShownPosition.mY = 0;
@@ -272,8 +271,9 @@ void CFieldPokemon::SetTouchRect(s32 centerX, s32 centerY, s32 width, s32 height
     mTouchRect.mHeight = height << 12;
 }
 
-static inline BOOL func_ov002_020f9d40_inline(const RectS32 &a, const struct Vec2 &b) {
-    if (b.mX >= a.mX && b.mX < a.mX + a.mWidth && b.mY >= a.mY && b.mY < a.mY + a.mHeight) {
+static inline BOOL IsPointInRect(const RectS32 &rect, const struct Vec2 &point) {
+    if (point.mX >= rect.mX && point.mX < rect.mX + rect.mWidth && point.mY >= rect.mY &&
+        point.mY < rect.mY + rect.mHeight) {
         return TRUE;
     }
     return FALSE;
@@ -286,7 +286,7 @@ s32 CFieldPokemon::IsTouchHit(s32 x, s32 y) {
     touchRect.mX += GetPosition()->mX;
     height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     touchRect.mY += GetPosition()->mY - height;
-    return func_ov002_020f9d40_inline(touchRect, Unk020031acB(x, y));
+    return IsPointInRect(touchRect, Unk020031acB(x, y));
 }
 
 s32 CFieldPokemon::OnTouchPressed(CFieldContext *context, s32 a2, s32 a3) {
@@ -341,20 +341,20 @@ void CFieldPokemon::SetRoamCenter(struct Vec2 *center, s32 radius) {
     radiusSquared = ((s64) radius * radius + 0x800);
     mRoamCenter.mX = center->mX;
     mRoamCenter.mY = center->mY;
-    mUnk_7fc = radius;
-    mUnk_800 = radiusSquared >> 12;
+    mRoamRadius = radius;
+    mRoamRadiusSquared = radiusSquared >> 12;
 }
 
 void CFieldPokemon::func_v35(s32 a1) {
     Enable();
 }
 
-BOOL CFieldPokemon::func_ov002_020f9f84() {
+BOOL CFieldPokemon::ClearIconCodeIfSet() {
     CFieldPokemon *pokemon = this;
     CFieldPokemonState *state;
 
-    if (pokemon->mUnk_85e != 0) {
-        pokemon->mUnk_85e = 0;
+    if (pokemon->mIconCode != 0) {
+        pokemon->mIconCode = 0;
         ShowIconForCode(0);
         state = pokemon->mState;
         if (state) {
@@ -367,13 +367,13 @@ BOOL CFieldPokemon::func_ov002_020f9f84() {
     return FALSE;
 }
 
-BOOL CFieldPokemon::func_ov002_020f9ff8() {
+BOOL CFieldPokemon::ClearIconCode() {
     s32 v1;
     CFieldPokemonState *v2;
 
-    v1 = mUnk_85e;
+    v1 = mIconCode;
     if (v1 != 0) {
-        mUnk_85e = 0;
+        mIconCode = 0;
         ShowIconForCode(0);
         v2 = mState;
         if (v2) {
@@ -441,15 +441,15 @@ void CFieldPokemon::UpdateShownPositionTwin(s32 elapsedFrames) {
     mShownPosition.mY = mMover.mPosition.mY;
 }
 
-static inline void func_ov002_020fa160_dist(const Vec2 &a, Vec2 b) {
-    ComputeApproxLength(a.mX - b.mX, a.mY - b.mY);
+static inline void MeasureDistance(const Vec2 &from, Vec2 to) {
+    ComputeApproxLength(from.mX - to.mX, from.mY - to.mY);
 }
 
 void CFieldPokemon::UpdateFadeMove(s32 elapsedFrames) {
     Vec2 cur = *&mShownPosition;
     Vec2 target = mMover.mPosition;
     CFieldPlayer *player = gFieldContext->GetPlayer(0);
-    func_ov002_020fa160_dist(target, *player->GetPosition());
+    MeasureDistance(target, *player->GetPosition());
     switch (mShownMoveState) {
         default:
             mAlpha = 0x1f;
@@ -498,7 +498,7 @@ void CFieldPokemon::UpdateStretchMove(s32 elapsedFrames) {
     Vec2 cur = *&mShownPosition;
     Vec2 target = mMover.mPosition;
     CFieldPlayer *player = gFieldContext->GetPlayer(0);
-    func_ov002_020fa160_dist(target, *player->GetPosition());
+    MeasureDistance(target, *player->GetPosition());
     switch (mShownMoveState) {
         default:
             mDrawImp.mScaleX = 0x1000;

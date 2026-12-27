@@ -139,7 +139,7 @@ s32 GetCapturePokemonStatus(s32 objectId);
 s32 GetCapturePokemonGuardPoints(s32 objectId);
 s32 GetCapturePokemonGuardState(s32 objectId);
 s32 GetCapturePokemonPoints(s32 objectId);
-s32 func_ov003_020d179c(s32 objectId);
+s32 GetCapturePokemonHpRatio(s32 objectId);
 struct Vec2 *GetCapturePokemonPosition(s32 objectId);
 BOOL IsCapturePokemonActive(s32 objectId);
 BOOL HasCapturePokemonDelayedHit(s32 objectId);

@@ -256,7 +256,7 @@ void CCaptureContext::InitResources() {
         soundManager->LoadGroup(0xd4);
     }
     soundManager->SetSeqTempoRatio(0x100);
-    if (IsSinglePlay() != 0 || func_ov003_020d40fc() == 0) {
+    if (IsSinglePlay() != 0 || HasCaptureFlag1() == 0) {
         StartCaptureSeq(setup->mSeqKind);
     }
     if (IsSinglePlay() != 0) {
@@ -291,7 +291,7 @@ void CCaptureContext::StorePokemonInfo() {
         tableEntry = gCapturePokemonTable.GetEntry(pokemonId);
         records[i].mObjectId = i;
         record->mStatus = 0;
-        record->mUnk_02 = 0;
+        record->mUnused02 = 0;
         record->mPoints = tableEntry->mMaxPoints;
         i = (i + 1) & 0xff;
         record->mX = 0x80;
@@ -1347,11 +1347,11 @@ BOOL CCaptureContext::IsSinglePlay() {
     return mIsCommu == FALSE;
 }
 
-BOOL func_ov003_020d40e0(CCaptureContext *context) {
+BOOL IsCaptureOnMapKind1(CCaptureContext *context) {
     return gCaptureData.mSetup.mMapKind == 1;
 }
 
-BOOL CCaptureContext::func_ov003_020d40fc() {
+BOOL CCaptureContext::HasCaptureFlag1() {
     return gCaptureData.mSetup.mFlags & 1;
 }
 

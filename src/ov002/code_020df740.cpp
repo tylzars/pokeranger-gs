@@ -91,8 +91,8 @@ CFieldToCaptureStateP gFieldToCaptureStateP;
 
 CFieldToCaptureState::CFieldToCaptureState() {}
 
-static inline BOOL func_ov002_020df760_inline2(u16 a0, s32 a1) {
-    return a0 != a1;
+static inline BOOL IsDifferent(u16 value, s32 other) {
+    return value != other;
 }
 
 void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
@@ -139,10 +139,10 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     mapKind = context->mMapKind;
     usesExtraValues = FALSE;
     showsPartner = FALSE;
-    if (func_ov002_020df760_inline2(mapKind, 1) && gSaveData.GetSaveValue_inline()->mShowsPartner) {
+    if (IsDifferent(mapKind, 1) && gSaveData.GetSaveValue_inline()->mShowsPartner) {
         showsPartner = TRUE;
     }
-    if (showsPartner && func_ov002_020df760_inline2(mapKind, 10)) {
+    if (showsPartner && IsDifferent(mapKind, 10)) {
         usesExtraValues = TRUE;
     }
     setup->mUsesPartner = usesExtraValues;
@@ -182,7 +182,7 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
         }
     }
     player->mPartyCount = partySaveData->GetPartyCount(partyIndex);
-    mUnk_04 = 0;
+    mUnused04 = 0;
 }
 
 void CFieldToCaptureState::Leave(CFieldContext *context) {}

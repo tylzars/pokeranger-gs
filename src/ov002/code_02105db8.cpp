@@ -84,8 +84,8 @@ CFieldNpc::CFieldNpc() {
     mTouchOffsetY = -0x1e;
     mTouchWidth = 0x1c;
     mTouchHeight = 0x28;
-    mUnk_7f4.mX = 0;
-    mUnk_7f4.mY = 0;
+    mUnused7F4.mX = 0;
+    mUnused7F4.mY = 0;
     mTouchRadius = 0x8000;
     mTouchable.mListener = this;
     mTouchable.mPriority = 0x6000;
@@ -99,8 +99,8 @@ void CFieldNpc::Reset() {
     mTouchOffsetY = -0x1e;
     mTouchWidth = 0x1c;
     mTouchHeight = 0x28;
-    mUnk_7f4.mX = 0;
-    mUnk_7f4.mY = 0;
+    mUnused7F4.mX = 0;
+    mUnused7F4.mY = 0;
     mTouchRadius = 0x8000;
     mTouchable.mPriority = 0x6000;
     mFieldFlags |= FIELD_ACTOR_CAN_BE_SHADED;
@@ -160,8 +160,8 @@ void CFieldNpc::SetTouchRect(s32 offsetX, s32 offsetY, s16 width, s16 height) {
     mTouchRadius = 0;
 }
 
-static inline BOOL func_ov002_021061a4_inline(s32 a, s32 b, s32 c, s32 d, const struct Vec2 &e) {
-    if (e.mX >= a && e.mX < a + c && e.mY >= b && e.mY < b + d) {
+static inline BOOL IsPointInBox(s32 left, s32 top, s32 width, s32 height, const struct Vec2 &point) {
+    if (point.mX >= left && point.mX < left + width && point.mY >= top && point.mY < top + height) {
         return TRUE;
     }
     return FALSE;
@@ -178,7 +178,7 @@ s32 CFieldNpc::IsTouchHit(s32 x, s32 y) {
     top = GetPosition()->mY + (mTouchOffsetY << 0xc);
     width = mTouchWidth << 0xc;
     height = mTouchHeight << 0xc;
-    return func_ov002_021061a4_inline(left, top, width, height, Unk020031acB(x, y));
+    return IsPointInBox(left, top, width, height, Unk020031acB(x, y));
 }
 
 s32 CFieldNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {

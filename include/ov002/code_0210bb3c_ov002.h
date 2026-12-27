@@ -31,8 +31,10 @@ public:
     virtual void Leave(CFieldContext *a1);
 
     /* 08 */ CCommuPlayerControl mCommuPlayerControl;
-    /* 88 */ u8 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
+// set, never read
+    /* 88 */ u8 mUnused88;
+// set, never read
+    /* 8c */ s32 mUnused8C;
 };
 
 class CCommuContext : public CFieldContext {

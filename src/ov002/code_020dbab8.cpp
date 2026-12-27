@@ -388,7 +388,7 @@ void CFieldTargetClearState::StartTargetClear(s32 needsSeveral) {
         skillState->mArrivalCount = 0;
         skillState->mArrivalLimit = 0;
         skillState->mIsSkillRunning = 0;
-        skillState->mUnk_14 = 0;
+        skillState->mUnused14 = 0;
         pokemon = mPokemon[i];
         if (pokemon) {
             skillState->mArrivalLimit = pokemon->mPokeParam->mArrivalSpotDigits / 0xa;
@@ -1489,7 +1489,7 @@ void CFieldTargetClearState::InitSpots() {
         work->mSpots[i].mSkillTargetPos = targetPos;
     }
     mWork.mIsFirstFacingPending = FALSE;
-    mWork.mEffects.mUnk_bc = targetPos;
+    mWork.mEffects.mEffectPos = targetPos;
 }
 
 void CFieldTargetClearState::InitSkills() {
@@ -1816,8 +1816,8 @@ void CFieldTargetClearState::SpawnPointEffects() {
     s32 height = mTargetObject->mHeightMotion.mBaseHeight + mTargetObject->mHeightMotion.mOffset;
     pos.mY = mTargetObject->GetPosition()->mY - height + y;
     pos.mX += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
-    mWork.mEffects.mUnk_bc.mX = pos.mX;
-    mWork.mEffects.mUnk_bc.mY = pos.mY;
+    mWork.mEffects.mEffectPos.mX = pos.mX;
+    mWork.mEffects.mEffectPos.mY = pos.mY;
 }
 
 struct ShakeBasePosWords {

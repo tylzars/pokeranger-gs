@@ -74,7 +74,7 @@ void CCaptureUpperResultScreen::InitDisplay() {
 
 void CCaptureUpperResultScreen::InitScreen() {
     mLoadStep = 0;
-    mUnk_23a0 = 0;
+    mUnused23A0 = 0;
     mMessageFile = (gMessageFiles.FindOrLoad(0x10000e9));
     mNameMessageFile = (gMessageFiles.FindOrLoad(0x100010c));
     gSoundManager.func_02021e1c();

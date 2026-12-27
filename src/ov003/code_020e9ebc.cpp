@@ -139,7 +139,7 @@ void CapturePartyAssist::BoostSkill() {
     mSkill->ClearSkill();
     mSkill->mActorDataManage = &gCaptureActorDataManage;
     mSkill->LoadSkill(mSkillParam->mUnk_00);
-    mUnk_06 = mUnk_06 | 1;
+    mBoostFlags = mBoostFlags | 1;
 }
 
 void CapturePartyAssist::RequestFiles() {
@@ -230,7 +230,7 @@ void CapturePartyAssist::UnloadFiles() {
 
     mActorDataManage.CancelRequests();
     mScript->Unload();
-    mUnk_f0 = 0;
+    mUnusedF0 = 0;
     data = mActor.mData;
     if (data != NULL) {
         mActorDataManage.DeleteData(data);

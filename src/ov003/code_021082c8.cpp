@@ -310,11 +310,11 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
     }
 }
 
-static inline s32 func_ov003_02108c90_inline() {
+static inline s32 GetVisiblePlane() {
     return GX_GetVisiblePlane();
 }
 
-static inline s32 func_ov003_02108d38_inline() {
+static inline s32 GetObjCharVramMode() {
     return reg_GX_DISPCNT & 0x300010;
 }
 
@@ -323,7 +323,7 @@ void CSkyMenuState::Leave(CSkyContext *context) {
     MI_StopDma(2);
     reg_G2_BG3OFS = 0;
     GX_SetVisibleWnd(0);
-    GX_SetVisiblePlane(func_ov003_02108c90_inline() & ~8);
+    GX_SetVisiblePlane(GetVisiblePlane() & ~8);
     mText.Release();
     mBgFiles.UnloadScreenFile();
     for (s32 i = 0; i < 2; i++) {
@@ -340,8 +340,8 @@ void CSkyMenuState::Draw() {
 
     backPos.mX = 0xe6000;
     backPos.mY = 0x2000;
-    DrawOamsToOamBuffer(&mCells[0], func_ov003_02108d38_inline(), gScreenOamBuffers, &backPos);
-    DrawOamsToOamBuffer(&mCells[1], func_ov003_02108d38_inline(), gScreenOamBuffers, &mCursorPos);
+    DrawOamsToOamBuffer(&mCells[0], GetObjCharVramMode(), gScreenOamBuffers, &backPos);
+    DrawOamsToOamBuffer(&mCells[1], GetObjCharVramMode(), gScreenOamBuffers, &mCursorPos);
 }
 
 static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {

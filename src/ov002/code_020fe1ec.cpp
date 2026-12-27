@@ -212,28 +212,28 @@ void CFieldWildPokemon::SaveState(struct ActorSaveState *actorState) {
 
     CFieldPokemon::SaveState(actorState);
     pokemonState->mSkillEffects = mSkillEffects;
-    pokemonState->mUnk_1b4 = mStartActKind;
-    pokemonState->mUnk_1b8 = mActKind;
+    pokemonState->mStartActKind = mStartActKind;
+    pokemonState->mActKind = mActKind;
     s32 targetX = mTargetPosition.mX;
     targetY = mTargetPosition.mY;
-    pokemonState->mUnk_1bc = targetX;
-    pokemonState->mUnk_1c0 = targetY;
-    pokemonState->mUnk_1c4 = mTargetAngle;
-    pokemonState->mUnk_1c6 = mMoveAngle;
-    pokemonState->mUnk_1c8 = mLastMoveSpeed;
+    pokemonState->mTargetPositionX = targetX;
+    pokemonState->mTargetPositionY = targetY;
+    pokemonState->mTargetAngle = mTargetAngle;
+    pokemonState->mMoveAngle = mMoveAngle;
+    pokemonState->mLastMoveSpeed = mLastMoveSpeed;
     pokemonState->mUnk_1cc = mUnk_bbc;
-    pokemonState->mUnk_1d0 = mBehavior;
-    pokemonState->mUnk_1d4 = mTargetPlayerIndex;
-    pokemonState->mUnk_1d5 = mActionStep;
-    pokemonState->mUnk_1d8 = mStepTimer;
-    pokemonState->mUnk_1dc = mAfterTimer;
-    pokemonState->mUnk_1e0 = mRunawayState;
-    pokemonState->mUnk_1e1 = mIsShown;
-    pokemonState->mUnk_1e2 = mRunawayPointIndex;
-    pokemonState->mUnk_1e3 = mRunawaySpotIndex;
-    pokemonState->mUnk_1e4 = mFleeFrames;
-    pokemonState->mUnk_1e8 = mScriptValues;
-    pokemonState->mUnk_210 = mIsContactEnabled;
+    pokemonState->mBehavior = mBehavior;
+    pokemonState->mTargetPlayerIndex = mTargetPlayerIndex;
+    pokemonState->mActionStep = mActionStep;
+    pokemonState->mStepTimer = mStepTimer;
+    pokemonState->mAfterTimer = mAfterTimer;
+    pokemonState->mRunawayState = mRunawayState;
+    pokemonState->mIsShown = mIsShown;
+    pokemonState->mRunawayPointIndex = mRunawayPointIndex;
+    pokemonState->mRunawaySpotIndex = mRunawaySpotIndex;
+    pokemonState->mFleeFrames = mFleeFrames;
+    pokemonState->mScriptValues = mScriptValues;
+    pokemonState->mIsContactEnabled = mIsContactEnabled;
     if (mPokeParam->mFieldActorKind == 1) {
         skill = mAttachedSkill;
         if (skill == NULL) {
@@ -253,28 +253,28 @@ void CFieldWildPokemon::RestoreState(struct ActorSaveState *actorState) {
 
     CFieldPokemon::RestoreState(actorState);
     mSkillEffects = pokemonState->mSkillEffects;
-    mStartActKind = pokemonState->mUnk_1b4;
-    mActKind = pokemonState->mUnk_1b8;
-    s32 targetX = pokemonState->mUnk_1bc;
-    targetY = pokemonState->mUnk_1c0;
+    mStartActKind = pokemonState->mStartActKind;
+    mActKind = pokemonState->mActKind;
+    s32 targetX = pokemonState->mTargetPositionX;
+    targetY = pokemonState->mTargetPositionY;
     mTargetPosition.mX = targetX;
     mTargetPosition.mY = targetY;
-    mTargetAngle = pokemonState->mUnk_1c4;
-    mMoveAngle = pokemonState->mUnk_1c6;
-    mLastMoveSpeed = pokemonState->mUnk_1c8;
+    mTargetAngle = pokemonState->mTargetAngle;
+    mMoveAngle = pokemonState->mMoveAngle;
+    mLastMoveSpeed = pokemonState->mLastMoveSpeed;
     mUnk_bbc = pokemonState->mUnk_1cc;
-    mBehavior = pokemonState->mUnk_1d0;
-    mTargetPlayerIndex = pokemonState->mUnk_1d4;
-    mActionStep = pokemonState->mUnk_1d5;
-    mStepTimer = pokemonState->mUnk_1d8;
-    mAfterTimer = pokemonState->mUnk_1dc;
-    mRunawayState = pokemonState->mUnk_1e0;
-    mIsShown = pokemonState->mUnk_1e1;
-    mRunawayPointIndex = pokemonState->mUnk_1e2;
-    mRunawaySpotIndex = pokemonState->mUnk_1e3;
-    mFleeFrames = pokemonState->mUnk_1e4;
-    mScriptValues = pokemonState->mUnk_1e8;
-    mIsContactEnabled = pokemonState->mUnk_210;
+    mBehavior = pokemonState->mBehavior;
+    mTargetPlayerIndex = pokemonState->mTargetPlayerIndex;
+    mActionStep = pokemonState->mActionStep;
+    mStepTimer = pokemonState->mStepTimer;
+    mAfterTimer = pokemonState->mAfterTimer;
+    mRunawayState = pokemonState->mRunawayState;
+    mIsShown = pokemonState->mIsShown;
+    mRunawayPointIndex = pokemonState->mRunawayPointIndex;
+    mRunawaySpotIndex = pokemonState->mRunawaySpotIndex;
+    mFleeFrames = pokemonState->mFleeFrames;
+    mScriptValues = pokemonState->mScriptValues;
+    mIsContactEnabled = pokemonState->mIsContactEnabled;
     if (IsDisabledOrInParty() != 0) {
         Disable();
     } else {
@@ -955,6 +955,6 @@ struct ScriptBlock *CFieldPokemonScriptManage::GetScriptBlock(s32 scriptNumber) 
     return slot->mScript.GetScriptBlock();
 }
 
-static inline s32 func_ov002_020fffb4_inline(s32 a) {
-    return !a;
+static inline s32 IsZeroValue(s32 value) {
+    return !value;
 }

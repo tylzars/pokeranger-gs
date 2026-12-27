@@ -252,14 +252,14 @@ void CCapturePokemon::UpdatePokemon(u32 frames) {
     UpdateParts(frames);
 }
 
-static inline struct Vec2 func_ov003_020ef740_xy(CaptureHitCircle v) {
-    return v;
+static inline struct Vec2 GetCircleCenter(CaptureHitCircle circle) {
+    return circle;
 }
-static inline void func_ov003_020ef740_put(CActor *a, struct Vec2 p) {
-    a->SetPositionXY(p.mX, p.mY);
+static inline void SetActorPosition(CActor *actor, struct Vec2 position) {
+    actor->SetPositionXY(position.mX, position.mY);
 }
-static inline CaptureHitCircle func_ov003_020ef740_pos(CCapturePokemon *a) {
-    return a->mHitCircle;
+static inline CaptureHitCircle GetHitCircle(CCapturePokemon *pokemon) {
+    return pokemon->mHitCircle;
 }
 
 // non-matching: frame, order
@@ -275,8 +275,8 @@ void CCapturePokemon::UpdateParts(s32 a1) {
         obj->mUnusedActor.SetPosition(obj->GetPosition());
         obj->mUnusedActor.Update(a1);
     }
-    CaptureHitCircle w = func_ov003_020ef740_pos(obj);
-    func_ov003_020ef740_put(&obj->mGuardEffectActor, func_ov003_020ef740_xy(w));
+    CaptureHitCircle w = GetHitCircle(obj);
+    SetActorPosition(&obj->mGuardEffectActor, GetCircleCenter(w));
     AnimPointPosition *v8 = obj->mAnimPlayer.GetPoint(0);
     if (v8 != NULL) {
         fx32 scale = obj->mSizeScale;
@@ -1121,10 +1121,10 @@ void CCapturePokemon::SetGuardState(s32 guardState, BOOL skipsOnEffect) {
     mGuardIcon.Hide();
 }
 
-static inline void func_020f147c_set(CCapturePokemon *a0, Vec2 p, Vec2 d, s32 h) {
-    a0->mHitCircle.mX = p.mX;
-    a0->mHitCircle.mY = p.mY;
-    a0->mHitCircle.mRadius = h;
+static inline void SetHitCircle(CCapturePokemon *pokemon, Vec2 position, Vec2 unused, s32 radius) {
+    pokemon->mHitCircle.mX = position.mX;
+    pokemon->mHitCircle.mY = position.mY;
+    pokemon->mHitCircle.mRadius = radius;
 }
 
 void CCapturePokemon::SetSizeScale(s32 scale) {
@@ -1138,7 +1138,7 @@ void CCapturePokemon::SetSizeScale(s32 scale) {
     position.mY = 0;
     unusedPosition.mX = 0;
     unusedPosition.mY = 0;
-    func_020f147c_set(this, position, unusedPosition, bodyHeight);
+    SetHitCircle(this, position, unusedPosition, bodyHeight);
 }
 
 void RequestCapturePokemonFiles(s32 pokemonId, CCaptureActorDataManage *dataManage) {
@@ -1714,12 +1714,12 @@ s32 CCapturePokemon::ExecCommand(s32 command, s32 flag, CaptureCommandArgs *args
     return 0;
 }
 
-static inline void func_ov003_020f26f4_inline(CCapturePokemon *a0) {
-    a0->mScriptRunners[1].Reset();
-    Unk02065970B *v1 = a0->mScriptRunners[1].Reset_inline();
-    v1->mUnk_00 = a0;
-    v1->mUnk_04 = a0->mAction;
-    a0->mScriptRunners[1].StartNamedFunction(a0->mScriptBlock, "proc_Action");
+static inline void StartActionScript(CCapturePokemon *pokemon) {
+    pokemon->mScriptRunners[1].Reset();
+    Unk02065970B *actionArgs = pokemon->mScriptRunners[1].Reset_inline();
+    actionArgs->mUnk_00 = pokemon;
+    actionArgs->mUnk_04 = pokemon->mAction;
+    pokemon->mScriptRunners[1].StartNamedFunction(pokemon->mScriptBlock, "proc_Action");
 }
 
 BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
@@ -1739,7 +1739,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             }
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             return TRUE;
         case 5:
             mAction = 2;
@@ -1766,7 +1766,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             }
             mMover.StartMoveByFrames(&goal, moveFrames);
             RefreshForNewAction(1);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             return TRUE;
         }
         case 7: {
@@ -1786,7 +1786,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             mMover.StartMoveByFrames(&riseGoal, riseFrames);
             StartHeightChange(args->mMove.mHeight << 12, riseFrames);
             RefreshForNewAction(1);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             return TRUE;
         }
         case 10: {
@@ -1802,7 +1802,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             mHeightMotion.StartJump(args->mMove.mHeight << 12, jumpFrames, 0);
             mSoundManager->StartSeqArc(0x114);
             RefreshForNewAction(1);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             return TRUE;
         }
         case 11:
@@ -1846,7 +1846,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             SetAnim(2, 0);
             mMover.StartAngleMove(mFacingAngle, mActionSpeed);
             RefreshForNewAction(1);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             return TRUE;
         }
         case 13:
@@ -1857,7 +1857,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             SetFacingAngle(mFacingAngle);
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             return TRUE;
         case 14:
             mAction = 10;
@@ -1872,7 +1872,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             ShowSkillMark(mActionArg);
             RefreshForNewAction(1);
             mSoundManager->StartStreamTwin(mPokeParam->mBrowserNumber, 64);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             return TRUE;
         case 17:
             mAction = 11;
@@ -1917,7 +1917,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
             UseSkillAt(mActionArg, &aimGoal, mSecondActionArg);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             return TRUE;
         }
         case 19: {
@@ -1938,7 +1938,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             SetFacingMode(0, NULL);
             RefreshForNewAction(1);
             UseSkill(mActionArg, mSecondActionArg, mThirdActionArg);
-            func_ov003_020f26f4_inline(this);
+            StartActionScript(this);
             break;
         }
         case 16:

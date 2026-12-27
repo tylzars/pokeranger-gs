@@ -261,7 +261,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                     packet->mField.mPokemon[i] = *pokemon;
                 }
                 gCommuData.mSendPokemonGroupIndex = mSendPokemonGroupIndex = (mSendPokemonGroupIndex + 1) % 11;
-                ((CCommuPlayer *) gCommuField->mPlayer)->mUnk_890 = 2;
+                ((CCommuPlayer *) gCommuField->mPlayer)->mUnused890 = 2;
             }
             break;
         case 2:

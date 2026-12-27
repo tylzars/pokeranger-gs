@@ -100,7 +100,7 @@ s32 GetCapturePokemonPoints(s32 objectId) {
     return pokemon != NULL ? pokemon->mPoints : 0;
 }
 
-s32 func_ov003_020d179c(s32 objectId) {
+s32 GetCapturePokemonHpRatio(s32 objectId) {
     CCapturePokemon *pokemon;
 
     pokemon = gCapturePokemonManageObject.FindPokemon(objectId);

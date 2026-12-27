@@ -82,10 +82,10 @@ s32 FindAssistSkillIndex(s32 pokemonId, s32 numberOverride) {
 }
 
 CapturePartyAssist::CapturePartyAssist() {
-    mUnk_06 = 0;
+    mBoostFlags = 0;
     mSkill = NULL;
     mScriptBlock = NULL;
-    mUnk_f0 = 0;
+    mUnusedF0 = 0;
 }
 
 CapturePartyAssist::~CapturePartyAssist() {
@@ -94,7 +94,7 @@ CapturePartyAssist::~CapturePartyAssist() {
 
 void CapturePartyAssist::Init(CCapturePlayer *player, CPokemonSkill *skill) {
     Release();
-    mUnk_06 = 0;
+    mBoostFlags = 0;
     mActorDataManage.Init(0xa);
     mPlayer = player;
     mExitEffect.mUsesFixedSortKey = 1;

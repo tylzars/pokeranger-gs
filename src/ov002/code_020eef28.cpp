@@ -133,16 +133,16 @@ void CFieldTargetObjectSwitchOnce::UpdateLocally(CFieldContext *context, CCommuD
     CheckPressed(context);
 }
 
-static inline s32 func_ov002_020ef150_dist(CActor *a0, CActor *obj) {
-    Vec2 d = *obj->GetPosition();
-    Vec2 *o = a0->GetPosition();
-    d.mX -= o->mX;
-    d.mY -= o->mY;
-    return ComputeApproxLength(d.mX, d.mY);
+static inline s32 GetActorDistance(CActor *actor, CActor *obj) {
+    Vec2 delta = *obj->GetPosition();
+    Vec2 *origin = actor->GetPosition();
+    delta.mX -= origin->mX;
+    delta.mY -= origin->mY;
+    return ComputeApproxLength(delta.mX, delta.mY);
 }
 
-static inline BOOL func_ov002_020ef150_valid(ActorIterator *it) {
-    return it->mIndex >= 0;
+static inline BOOL IsIteratorValid(ActorIterator *iterator) {
+    return iterator->mIndex >= 0;
 }
 
 void CFieldTargetObjectSwitchOnce::CheckPressed(CFieldContext *context) {
@@ -154,19 +154,19 @@ void CFieldTargetObjectSwitchOnce::CheckPressed(CFieldContext *context) {
     if (context->mCommuPlayerManage != NULL) {
         ActorIterator iterator;
         iterator.Init(context->mCommuPlayerManage);
-        while (func_ov002_020ef150_valid(&iterator)) {
+        while (IsIteratorValid(&iterator)) {
             CActor *player = iterator.Next();
-            if (player && player->mEnabled && func_ov002_020ef150_dist(obj, player) <= 0xc000) {
+            if (player && player->mEnabled && GetActorDistance(obj, player) <= 0xc000) {
                 isPressed = TRUE;
                 break;
             }
         }
     } else {
-        if (func_ov002_020ef150_dist(obj, context->GetPlayer(isPressed - 1)) <= 0xc000) {
+        if (GetActorDistance(obj, context->GetPlayer(isPressed - 1)) <= 0xc000) {
             isPressed = TRUE;
         } else {
             CActor *companion = context->GetCompanions(-1)->mFollowers[0];
-            if (companion && companion->mEnabled && func_ov002_020ef150_dist(obj, companion) <= 0xc000) {
+            if (companion && companion->mEnabled && GetActorDistance(obj, companion) <= 0xc000) {
                 isPressed = TRUE;
             }
         }

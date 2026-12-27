@@ -43,8 +43,8 @@ static inline void sub020f5834(Vec2 &diff, CActor *actor) {
     diff.mY -= position->mY;
 }
 
-static inline s32 func_ov002_020f5834_inline(CFieldContext *c) {
-    return c->mFramesPerUpdate;
+static inline s32 GetContextFramesPerUpdate(CFieldContext *context) {
+    return context->mFramesPerUpdate;
 }
 
 void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
@@ -67,7 +67,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
     u32 mapFrames;
     s32 frames;
 
-    frames = func_ov002_020f5834_inline(fieldContext);
+    frames = GetContextFramesPerUpdate(fieldContext);
     mapFrames = fieldContext->GetMapFrames();
     SoundManager *sound = &gSoundManager;
     if (mIsDropped == FALSE) {

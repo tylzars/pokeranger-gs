@@ -392,8 +392,8 @@ void CSkyContext::Term() {
     gCurrentSkyContext = NULL;
 }
 
-static inline BOOL func_ov003_02100de4_inline(CActorDataManage *a0) {
-    return a0->mRequestCount || a0->mPendingFreeData;
+static inline BOOL IsActorDataBusy(CActorDataManage *manage) {
+    return manage->mRequestCount || manage->mPendingFreeData;
 }
 
 void CSkyContext::Update(s32 frames) {

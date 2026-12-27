@@ -71,7 +71,8 @@ public:
     /* 2394 */ struct LoadedMessageFile *mMessageFile;
     /* 2398 */ struct LoadedMessageFile *mNameMessageFile;
     /* 239c */ s32 mLoadStep;
-    /* 23a0 */ s32 mUnk_23a0;
+// set, never read
+    /* 23a0 */ s32 mUnused23A0;
     /* 23a4 */ s32 mFlags;
     /* 23a8 */ s32 mState;
     /* 23ac */ s32 mStep;

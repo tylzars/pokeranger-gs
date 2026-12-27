@@ -101,10 +101,10 @@ void CSkyEnemyObject::Init(SkyCamera *camera) {
     mShadow.SetSize(0x20);
 }
 
-static inline void func_ov003_0210fd6c_inline(CSkyEnemyObject *a0, Vec3 a1) {
-    a0->mWorldPosition.x = a1.x;
-    a0->mWorldPosition.y = a1.y;
-    a0->mWorldPosition.z = a1.z;
+static inline void SetEnemyWorldPosition(CSkyEnemyObject *enemy, Vec3 position) {
+    enemy->mWorldPosition.x = position.x;
+    enemy->mWorldPosition.y = position.y;
+    enemy->mWorldPosition.z = position.z;
 }
 
 void CSkyEnemyObject::Update(s32 frames) {
@@ -122,7 +122,7 @@ void CSkyEnemyObject::Update(s32 frames) {
             Vec3 position = mWorldPosition;
 
             position.z += mDepthSpeed;
-            func_ov003_0210fd6c_inline(this, position);
+            SetEnemyWorldPosition(this, position);
             break;
         }
         case SKY_ENEMY_STATE_FLY_DEPTH_HIT: {
@@ -132,7 +132,7 @@ void CSkyEnemyObject::Update(s32 frames) {
                 gCurrentSkyContext->mPlayer.TakeDamage(0, 0, 0x3c, 5);
             }
             position.z += mDepthSpeed;
-            func_ov003_0210fd6c_inline(this, position);
+            SetEnemyWorldPosition(this, position);
             break;
         }
         case SKY_ENEMY_STATE_SCREEN_MOVE:
@@ -1026,8 +1026,8 @@ void CSkyEnemyObject::UpdatePlayerNearSide() {
     }
     position = *(Unkov003_021118c8Z *) &mWorldPosition;
     cameraTarget = mCamera->mTarget;
-    offsetX = position.mUnk_00[0] - cameraTarget->x;
-    offsetZ = position.mUnk_00[2] - cameraTarget->z;
+    offsetX = position.mPosition[0] - cameraTarget->x;
+    offsetZ = position.mPosition[2] - cameraTarget->z;
     context = gCurrentSkyContext;
     if (ComputeApproxLength(offsetX, offsetZ) >= 0x60000) {
         return;

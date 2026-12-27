@@ -147,7 +147,7 @@ void CCommuPlayer::SetClearingObject(s32 objectId) {
     mClearingObjectId = objectId;
 }
 
-static inline BOOL func_ov002_0210b784_inline() {
+static inline BOOL HasExtraDamageIcon() {
     return (gCommuData.mIconBits & 2) != 0;
 }
 
@@ -175,7 +175,7 @@ s32 CCommuPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
             return 0;
     }
     finalDamage = damage;
-    if (func_ov002_0210b784_inline()) {
+    if (HasExtraDamageIcon()) {
         finalDamage *= 25;
         finalDamage /= 10;
         remainder = finalDamage % 10;

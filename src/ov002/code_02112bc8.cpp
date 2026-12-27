@@ -101,8 +101,8 @@ void CCommuTextPrimitive::Init() {
     mQuad.mTexT = mQuad.mTexS = 0;
     mQuad.mWidth = 0x80;
     mQuad.mHeight = 0x10;
-    mUnk_70 = 0x80;
-    mUnk_72 = 0x10;
+    mWidth = 0x80;
+    mHeight = 0x10;
     CreateQuadCommands(&mQuad);
     mDrawSortKey = 0xf80;
 }

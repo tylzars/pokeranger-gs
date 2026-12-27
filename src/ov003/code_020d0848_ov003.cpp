@@ -119,7 +119,7 @@ void CCaptureCommandManage::StorePokemonRecords() {
                 }
                 if (mContext->IsSinglePlay() == 0 && HasCapturePokemonDelayedHit(i) != 0) {
                     mPokemonRecords[i].mStatusBits |= 0x40;
-                    mPokemonRecords[i].mUnk_0a = func_ov003_020d179c(i);
+                    mPokemonRecords[i].mValue = GetCapturePokemonHpRatio(i);
                 }
                 if (mDamageWaitFrames[i] != 0) {
                     if (mContext->IsSinglePlay() != 0 || mDamageWaitFrames[i] == 7) {
@@ -468,7 +468,7 @@ void CCaptureCommandManage::StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 pow
         return;
     }
     record->mComboCount = combo;
-    record->mUnk_0a = lineValue;
+    record->mValue = lineValue;
 }
 
 void CCaptureCommandManage::StoreSkillHit(s32 pokemonIndex, s32 power, s32 status, u16 duration) {

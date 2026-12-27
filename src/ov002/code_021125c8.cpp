@@ -57,18 +57,18 @@ void CCommuFieldAuthoringEventState::Enter(CFieldContext *contextArg) {
     context->mActiveFlags = 0xcb2cf;
     mScriptRunner.Init(mScriptStack, 0x80);
     context->GetPlayer(-1)->SetFacingMode(1, NULL);
-    mUnk_54 = 0;
+    mUnused54 = 0;
     state = &gCommuData.mPlayers[(u8) gCommuDataManager->GetAid()].mPlayerState;
     state->mState &= 0x7f;
     state->mState |= 0x80;
 }
 
-static inline BOOL func_ov002_02112670_inline(u8 a) {
-    return (GetPlayerState(a)->mState & 0x80) ? TRUE : FALSE;
+static inline BOOL IsPlayerInEvent(u8 aid) {
+    return (GetPlayerState(aid)->mState & 0x80) ? TRUE : FALSE;
 }
 
-static inline void func_ov002_02112670_inline2(u8 a) {
-    GetPlayerState(a)->mState &= 0x7f;
+static inline void ClearPlayerInEvent(u8 aid) {
+    GetPlayerState(aid)->mState &= 0x7f;
 }
 
 void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
@@ -112,7 +112,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
                 s32 ownAid = dataManager->GetAid();
                 s32 i;
                 for (i = 0; i < 4; i++) {
-                    if (i != ownAid && dataManager->IsConnected(i) && !func_ov002_02112670_inline(i)) {
+                    if (i != ownAid && dataManager->IsConnected(i) && !IsPlayerInEvent(i)) {
                         break;
                     }
                 }
@@ -148,7 +148,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
         case 8: {
             CCommuDataManager *manager = gCommuDataManager;
             s32 aid = manager->GetAid();
-            func_ov002_02112670_inline2(aid);
+            ClearPlayerInEvent(aid);
             if (commuContext->mNextStateId != 0) {
                 return;
             }
@@ -156,7 +156,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
                 if (!manager->IsIdle()) {
                     s32 i;
                     for (i = 0; i < 4; i++) {
-                        if (i != aid && manager->IsConnected(i) && func_ov002_02112670_inline(i)) {
+                        if (i != aid && manager->IsConnected(i) && IsPlayerInEvent(i)) {
                             break;
                         }
                     }

@@ -91,12 +91,12 @@ CCommuContext::~CCommuContext() {
     }
 }
 
-static inline BOOL func_ov002_0210d3ec_inline2(s8 *a) {
-    return *a == 1;
+static inline BOOL IsPlayerTextFlagSet(s8 *showsText) {
+    return *showsText == 1;
 }
 
-static inline u8 func_ov002_0210d3ec_inline(u8 a) {
-    return gCommuData.mPlayers[a].mPlayerSex;
+static inline u8 GetCommuPlayerSex(u8 aid) {
+    return gCommuData.mPlayers[aid].mPlayerSex;
 }
 
 void CCommuContext::InitField(FieldMapParams *mapParams) {
@@ -131,7 +131,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
     mPlayerGauge->SetGaugeValue(gaugeValue, FALSE);
     if (commuData->CountConnected() > 1) {
         mPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
-        if (func_ov002_0210d3ec_inline2(&gCommuData.mShowsPlayerText)) {
+        if (IsPlayerTextFlagSet(&gCommuData.mShowsPlayerText)) {
             mPlayerGauge->SetButtonVariant(0);
         } else {
             mPlayerGauge->SetButtonVariant(1);
@@ -176,10 +176,10 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
             continue;
         }
         commuPlayer->SetPosition(&mapParams->mPlayers[i].mPosition);
-        commuPlayer->mUnk_894 = mapParams->mPlayers[i].mPosition;
+        commuPlayer->mPlacedPosition = mapParams->mPlayers[i].mPosition;
         commuPlayer->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
         gCommuData.mPlayers[i].mShownArea = 0xff;
-        if (func_ov002_0210d3ec_inline(i) == 0) {
+        if (GetCommuPlayerSex(i) == 0) {
             commuPlayer->SetData(firstSexData, NULL);
         } else {
             commuPlayer->SetData(otherSexData, NULL);
@@ -187,7 +187,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         if (mapParams->mPlayers[i].mIsSet != 0) {
             commuPlayer->Enable();
             commuPlayer->mMaxSpeed = 0x1800;
-            if (func_ov002_0210d3ec_inline2(v12)) {
+            if (IsPlayerTextFlagSet(v12)) {
                 commuPlayer->ShowText();
             } else {
                 commuPlayer->HideText();
@@ -199,9 +199,9 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         commuPlayer->StopMoving();
         s32 y = commuPlayer->GetPosition()->mY;
         s32 x = commuPlayer->GetPosition()->mX;
-        commuPlayer->mUnk_89c.mX = x;
-        commuPlayer->mUnk_89c.mY = y;
-        commuPlayer->mUnk_8a8 = commuPlayer->mFacingAngle;
+        commuPlayer->mLastPosition.mX = x;
+        commuPlayer->mLastPosition.mY = y;
+        commuPlayer->mLastFacingAngle = commuPlayer->mFacingAngle;
         commuPlayer->mDrawImp.mPaletteNumber = i;
         if (ownIndex == i) {
             mPlayer = commuPlayer;
@@ -257,41 +257,41 @@ void CCommuContext::ReleaseField() {
     mPlayer = NULL;
 }
 
-static inline u8 func_ov002_0210dccc_inline(struct CommuPlayerState *a) {
-    return a->mAreaAndIcons & 0xf;
+static inline u8 GetStateArea(struct CommuPlayerState *state) {
+    return state->mAreaAndIcons & 0xf;
 }
 
-static inline BOOL func_ov002_0210dccc_inline2(u8 a, struct CommuPlayerState *b) {
-    return gCommuData.mPlayers[a].mShownArea != func_ov002_0210dccc_inline(b);
+static inline BOOL HasShownAreaChanged(u8 aid, struct CommuPlayerState *state) {
+    return gCommuData.mPlayers[aid].mShownArea != GetStateArea(state);
 }
 
-static inline BOOL func_ov002_0210dccc_inline3(u32 a, u16 b) {
-    return (a & (1 << b)) != 0;
+static inline BOOL IsBitInMask(u32 mask, u16 bit) {
+    return (mask & (1 << bit)) != 0;
 }
 
-static inline BOOL func_ov002_0210dccc_inline4() {
+static inline BOOL HasSpeedIcon() {
     return (gCommuData.mIconBits & 1) != 0;
 }
 
-static inline void func_ov002_0210dccc_inline5(CCommuPokemonManage *a, s32 b, CCommuDataManager *c) {
-    a->UpdateCommu(b, c);
+static inline void UpdateCommuPokemonWrapper(CCommuPokemonManage *manage, s32 frames, CCommuDataManager *commuData) {
+    manage->UpdateCommu(frames, commuData);
 }
 
-static inline void func_ov002_0210dccc_inlinePlayer(CCommuPlayerManage *a, s32 b, CCommuDataManager *c) {
-    a->UpdateCommu(b, c);
+static inline void UpdateCommuPlayersWrapper(CCommuPlayerManage *manage, s32 frames, CCommuDataManager *commuData) {
+    manage->UpdateCommu(frames, commuData);
 }
 
-static inline void func_ov002_0210dccc_inline6(CPlayerMapLocation *a, s32 b, u8 c) {
-    a->mPlayerMask |= 1 << b;
-    a->mPlayerAreas[b] = c;
+static inline void SetPlayerArea(CPlayerMapLocation *location, s32 playerIndex, u8 area) {
+    location->mPlayerMask |= 1 << playerIndex;
+    location->mPlayerAreas[playerIndex] = area;
 }
 
-static inline BOOL func_ov002_0210dccc_inline7(u64 a) {
-    return (gCommuData.mPlayerStatuses[0].mFlags & a) != 0;
+static inline BOOL HasStatusFlag(u64 flag) {
+    return (gCommuData.mPlayerStatuses[0].mFlags & flag) != 0;
 }
 
-static inline BOOL func_ov002_0210dccc_inline8(s32 b) {
-    return ((1 << b) & gCommuData.mSharedMasks.mCaughtBits) != 0;
+static inline BOOL IsCaughtBit(s32 pokemonIndex) {
+    return ((1 << pokemonIndex) & gCommuData.mSharedMasks.mCaughtBits) != 0;
 }
 
 void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData) {
@@ -340,7 +340,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                                commuPlayer->mIcon.mKind == 4) {
                         commuPlayer->HideCapturingIcon();
                     }
-                    if (!wasEnabled || func_ov002_0210dccc_inline2(i, playerState)) {
+                    if (!wasEnabled || HasShownAreaChanged(i, playerState)) {
                         commuPlayer->StopMoving();
                         commuPlayer->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
                                                    gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
@@ -355,7 +355,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             }
         }
         CCommuPlayer *ownPlayer = (CCommuPlayer *) gCommuPlayerManage.GetActor(aid);
-        if (func_ov002_0210dccc_inline4()) {
+        if (HasSpeedIcon()) {
             ownPlayer->mMaxSpeed = 0x1e66;
         }
         if (mFieldFrames < 120) {
@@ -375,8 +375,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             continue;
         }
         u16 pokemonIndex = pokemon->mUnk_08;
-        if (func_ov002_0210dccc_inline3(shownBits, pokemonIndex) &&
-            !func_ov002_0210dccc_inline3(caughtBits, pokemonIndex)) {
+        if (IsBitInMask(shownBits, pokemonIndex) && !IsBitInMask(caughtBits, pokemonIndex)) {
             if (!pokemon->mEnabled) {
                 pokemon->mAlpha = 0;
                 pokemon->StartAlphaFade(31, 30);
@@ -392,8 +391,8 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
         gFieldTouchManage.Update(this);
     }
     if (mUpdateFlags & 2) {
-        func_ov002_0210dccc_inlinePlayer(&gCommuPlayerManage, elapsedFrames, commuData);
-        func_ov002_0210dccc_inline5(&gCommuPokemonManage, elapsedFrames, commuData);
+        UpdateCommuPlayersWrapper(&gCommuPlayerManage, elapsedFrames, commuData);
+        UpdateCommuPokemonWrapper(&gCommuPokemonManage, elapsedFrames, commuData);
         if (mNpcManage != NULL) {
             mNpcManage->UpdateActors(elapsedFrames);
         }
@@ -408,8 +407,8 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             if (gCommuData.mAreaObjectCount > 0) {
                 struct CommuPlayerState *ownState = &gCommuData.mPlayers[aid].mPlayerState;
                 for (; i < gCommuData.mAreaObjectCount; i++) {
-                    if (gCommuData.mAreaObjects[i].mArea == func_ov002_0210dccc_inline(ownState)) {
-                        if (!func_ov002_0210dccc_inline8(gCommuData.mAreaObjects[i].mPokemonIndex)) {
+                    if (gCommuData.mAreaObjects[i].mArea == GetStateArea(ownState)) {
+                        if (!IsCaughtBit(gCommuData.mAreaObjects[i].mPokemonIndex)) {
                             mTargetObjectManage->GetActor(gCommuData.mAreaObjects[i].mActorIndex)->Disable();
                         } else if (commuData->GetActorState(gCommuData.mAreaObjects[i].mBoxIndex) != 2) {
                             PlaceTreasureBox(i, TRUE);
@@ -462,12 +461,12 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
     mPrevTimeLeft = commuData->GetTimeLeft();
     s32 playerIndex;
     CPlayerMapLocation *mapLocation = mPlayerGauge->mMapLocation;
-    if (!func_ov002_0210dccc_inline7((u64) 1 << 49)) {
+    if (!HasStatusFlag((u64) 1 << 49)) {
         mapLocation->mVisible = TRUE;
         for (playerIndex = 0; playerIndex < 4; playerIndex++) {
             struct CommuPlayerState *mapPlayerState = &gCommuData.mPlayers[playerIndex].mPlayerState;
             if (commuData->IsConnected(playerIndex)) {
-                func_ov002_0210dccc_inline6(mapLocation, playerIndex, func_ov002_0210dccc_inline(mapPlayerState));
+                SetPlayerArea(mapLocation, playerIndex, GetStateArea(mapPlayerState));
             }
         }
     } else {
@@ -707,8 +706,8 @@ void *CCommuContext::GetState(s32 stateId) {
 
 CMapPlacementDataLayerActor;
 
-static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
-    return (a & (1 << b)) != 0;
+static inline BOOL IsBitInMaskTwin(u32 mask, u16 bit) {
+    return (mask & (1 << bit)) != 0;
 }
 
 void CCommuContext::SetupMap(FieldMapParams *mapParams) {
@@ -842,8 +841,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
             continue;
         }
         u16 pokemonIndex = pokemon->mUnk_08;
-        if (func_ov002_0210ec20_inline3(shownBits, pokemonIndex) &&
-            !func_ov002_0210ec20_inline3(caughtBits, pokemonIndex)) {
+        if (IsBitInMaskTwin(shownBits, pokemonIndex) && !IsBitInMaskTwin(caughtBits, pokemonIndex)) {
             pokemon->Enable();
             pokemon->mIsShown = 1;
         } else {

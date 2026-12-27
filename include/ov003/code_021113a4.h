@@ -47,7 +47,7 @@ public:
 };
 
 struct Unkov003_021118c8Z {
-    /* 0 */ s32 mUnk_00[3];
+    /* 0 */ s32 mPosition[3];
 };
 
 #include "ov003/code_020d55cc.h"

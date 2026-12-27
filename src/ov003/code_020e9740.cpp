@@ -40,7 +40,7 @@ void CapturePokeAssistManage::InitActors() {
     actorManage = &mActorManage;
     actorManage->InitActors(0x10);
     mIconCount = 0;
-    mUnk_f0 = 0;
+    mSkipsActorUpdate = FALSE;
 }
 
 void CapturePokeAssistManage::ReleaseActors() {
@@ -57,7 +57,7 @@ void CapturePokeAssistManage::UpdateActors(s32 frames, s32 skipActors) {
     s32 i;
     struct CapturePokeAssistIcon *icon;
 
-    if (mUnk_f0 != 0) {
+    if (mSkipsActorUpdate != FALSE) {
         NopCapturePokeAssistManage();
         return;
     }

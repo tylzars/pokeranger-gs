@@ -127,7 +127,7 @@ ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) StartStreamTwinSyscall,
     (ScriptSyscallFunc) StartStreamSyscall,
     (ScriptSyscallFunc) StopStreamSyscall,
-    (ScriptSyscallFunc) func_ov002_02118b50,
+    (ScriptSyscallFunc) LoadGroupOnThirdStateSyscall,
     (ScriptSyscallFunc) StartSeqArcTwinSyscall,
     (ScriptSyscallFunc) StopSeqArcTwinSyscall,
     (ScriptSyscallFunc) SaveSeqSyscall,
@@ -166,9 +166,9 @@ ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) SetQuestValueSyscall,
     (ScriptSyscallFunc) GetSceneArgSyscall,
     (ScriptSyscallFunc) SetSceneArgSyscall,
-    (ScriptSyscallFunc) func_ov002_02119040,
-    (ScriptSyscallFunc) func_ov002_02119068,
-    (ScriptSyscallFunc) func_ov002_02119094,
+    (ScriptSyscallFunc) GetSaveArrayByteSyscall,
+    (ScriptSyscallFunc) SetSaveArrayByteSyscall,
+    (ScriptSyscallFunc) SetPichuSkillCountSyscall,
     (ScriptSyscallFunc) SetDictionaryQuestStateSyscall,
     (ScriptSyscallFunc) GetDictionaryQuestStateSyscall,
     (ScriptSyscallFunc) SetDictionaryEntryStateSyscall,
@@ -265,17 +265,17 @@ ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) AddCapturePokemonWithValueSyscall,
     (ScriptSyscallFunc) SetCaptureSeqKindSyscall,
     (ScriptSyscallFunc) SetCaptureFlag2Syscall,
-    (ScriptSyscallFunc) func_ov002_0211a658,
+    (ScriptSyscallFunc) SetUnusedCaptureValueSyscall,
     (ScriptSyscallFunc) SetCaptureMessageIndexSyscall,
     (ScriptSyscallFunc) SetCaptureFlag1Syscall,
     (ScriptSyscallFunc) SetCaptureTutorialIndexSyscall,
     (ScriptSyscallFunc) RequestCaptureSyscall,
     (ScriptSyscallFunc) RequestCaptureWithArgSyscall,
     (ScriptSyscallFunc) GetCaptureResultSyscall,
-    (ScriptSyscallFunc) func_ov002_0211a7c8,
-    (ScriptSyscallFunc) func_ov002_0211a7e0,
+    (ScriptSyscallFunc) SetCaptureBgIndexSyscall,
+    (ScriptSyscallFunc) SetCaptureWeatherSyscall,
     (ScriptSyscallFunc) SetCaptureFlag4Syscall,
-    (ScriptSyscallFunc) func_ov002_0211a814,
+    (ScriptSyscallFunc) SetSaveFlag8Syscall,
     (ScriptSyscallFunc) StartBannerSyscall,
     (ScriptSyscallFunc) GetBannerStateSyscall,
     (ScriptSyscallFunc) ReleaseBannerSyscall,
@@ -310,8 +310,8 @@ ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) RestoreNormalUpperScreenSyscall,
     (ScriptSyscallFunc) ShowNormalUpperScreenSyscall,
     (ScriptSyscallFunc) GetUpperSwitchStateSyscall,
-    (ScriptSyscallFunc) func_ov002_0211b2ec,
-    (ScriptSyscallFunc) func_ov002_0211b310,
+    (ScriptSyscallFunc) SetMaxChargeLevelSyscall,
+    (ScriptSyscallFunc) GetMaxChargeLevelSyscall,
     (ScriptSyscallFunc) StartSignSceneSyscall,
     (ScriptSyscallFunc) StartSignSceneNoFadeSyscall,
     (ScriptSyscallFunc) GetSignIndexSyscall,
@@ -347,13 +347,13 @@ ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) GetPartyObjectIdSyscall,
     (ScriptSyscallFunc) NopFieldSyscall249,
     (ScriptSyscallFunc) NopFieldSyscall250,
-    (ScriptSyscallFunc) func_ov002_0211be48,
+    (ScriptSyscallFunc) SetShowsPartnerSyscall,
     (ScriptSyscallFunc) NopFieldSyscall252,
     (ScriptSyscallFunc) NopFieldSyscall253,
     (ScriptSyscallFunc) SuspendPokemonStateSyscall,
     (ScriptSyscallFunc) ResumePokemonStateSyscall,
-    (ScriptSyscallFunc) func_ov002_0211bf7c,
-    (ScriptSyscallFunc) func_ov002_0211bfa0,
+    (ScriptSyscallFunc) SetShowsPartnerTwinSyscall,
+    (ScriptSyscallFunc) ClearShowsPartnerSyscall,
     (ScriptSyscallFunc) GetShowsPartnerTwinSyscall,
     (ScriptSyscallFunc) RemovePartyPokemonSyscall,
     (ScriptSyscallFunc) RemovePartyObjectSyscall,
@@ -518,16 +518,16 @@ s32 SetSceneArgSyscall(struct IndexedValueSyscallArgs *args) {
     return 0;
 }
 
-s32 func_ov002_02119040(s32 *args) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1c96[*args];
+s32 GetSaveArrayByteSyscall(s32 *args) {
+    return gSaveData.GetSaveValue_inline()->mDictionaryReadStates[*args];
 }
 
-s32 func_ov002_02119068(struct Vec2 *args) {
-    gSaveData.GetSaveValue_inline()->mUnk_1c96[args->mX] = args->mY;
+s32 SetSaveArrayByteSyscall(struct Vec2 *args) {
+    gSaveData.GetSaveValue_inline()->mDictionaryReadStates[args->mX] = args->mY;
     return 0;
 }
 
-s32 func_ov002_02119094(s32 *args) {
+s32 SetPichuSkillCountSyscall(s32 *args) {
     gSaveData.GetSaveValue_inline()->mUnk_47 = *args;
     return 0;
 }
@@ -1655,7 +1655,7 @@ s32 SetCaptureFlag2Syscall(void) {
     return 0;
 }
 
-s32 func_ov002_0211a658(s32 *args) {
+s32 SetUnusedCaptureValueSyscall(s32 *args) {
     gCaptureData.mSetup.mUnk_1a = *args;
     return 0;
 }
@@ -1684,7 +1684,7 @@ s32 RequestCaptureSyscall(void) {
         gSaveData.SetSceneArg(1, -1);
         gFieldAuthoringEventState.RequestToCapture();
         context->mUpdateFlags = context->mUpdateFlags & ~3;
-        context->mEffectManage.mUnk_30 = -1;
+        context->mEffectManage.mCaptureSceneArg = -1;
     }
     return 0;
 }
@@ -1701,7 +1701,7 @@ s32 RequestCaptureWithArgSyscall(s32 *args) {
         saveData->SetSceneArg(1, (s16) *args);
         gFieldAuthoringEventState.RequestToCapture();
         context->mUpdateFlags = context->mUpdateFlags & ~3;
-        context->mEffectManage.mUnk_30 = *args;
+        context->mEffectManage.mCaptureSceneArg = *args;
     }
     return 0;
 }
@@ -1710,12 +1710,12 @@ s32 GetCaptureResultSyscall(void) {
     return gCaptureData.mOutcome.mResult;
 }
 
-s32 func_ov002_0211a7c8(s32 *args) {
+s32 SetCaptureBgIndexSyscall(s32 *args) {
     gCaptureData.mSetup.mCaptureBgIndex = *args;
     return 0;
 }
 
-s32 func_ov002_0211a7e0(s32 *args) {
+s32 SetCaptureWeatherSyscall(s32 *args) {
     gCaptureData.mSetup.mWeather = *args;
     return 0;
 }
@@ -1725,7 +1725,7 @@ s32 SetCaptureFlag4Syscall(void) {
     return 0;
 }
 
-s32 func_ov002_0211a814(void) {
+s32 SetSaveFlag8Syscall(void) {
     gSaveData.mFlags = gSaveData.mFlags | 8;
     return 0;
 }
@@ -2071,12 +2071,12 @@ s32 GetUpperSwitchStateSyscall(void) {
     return upper ? upper->mSwitchState : FIELD_UPPER_SWITCH_NONE;
 }
 
-s32 func_ov002_0211b2ec(s32 *args) {
+s32 SetMaxChargeLevelSyscall(s32 *args) {
     gSaveData.GetSaveValue_inline()->mUnk_3f = *args;
     return 0;
 }
 
-s32 func_ov002_0211b310(void) {
+s32 GetMaxChargeLevelSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mUnk_3f;
 }
 
@@ -2516,7 +2516,7 @@ s32 NopFieldSyscall250(void) {
     return 0;
 }
 
-s32 func_ov002_0211be48(void) {
+s32 SetShowsPartnerSyscall(void) {
 
     gSaveData.GetSaveValue_inline()->mShowsPartner = TRUE;
     return 0;
@@ -2578,13 +2578,13 @@ s32 ResumePokemonStateSyscall(s32 *args) {
     return 0;
 }
 
-s32 func_ov002_0211bf7c(void) {
+s32 SetShowsPartnerTwinSyscall(void) {
 
     gSaveData.GetSaveValue_inline()->mShowsPartner = TRUE;
     return 0;
 }
 
-s32 func_ov002_0211bfa0(void) {
+s32 ClearShowsPartnerSyscall(void) {
 
     gSaveData.GetSaveValue_inline()->mShowsPartner = FALSE;
     return 0;
@@ -2795,7 +2795,7 @@ s32 RequestEffectFadeSyscall(struct EffectFadeSyscallArgs *args) {
     CCapturePokemon *value;
     EnvEffectManage *effectManage;
 
-    value = args->mUnk_04;
+    value = args->mPokemon;
     effectManage = &gEnvEffectManage;
     if (args->mIsFadeIn == 0) {
         effectManage->mIsFadeOutRequested = TRUE;

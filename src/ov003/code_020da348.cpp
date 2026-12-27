@@ -88,7 +88,7 @@ void CapturePichuSupportControl::Release() {
 }
 
 void LoadPichuSupport(CapturePichuSupportControl *control) {
-    if (gCurrentCaptureContext->func_ov003_020d40e0() != 0) {
+    if (gCurrentCaptureContext->IsCaptureOnMapKind1() != 0) {
         return;
     }
     if (gCaptureData.mPlayers[0].mPichuSkillCount == 0) {

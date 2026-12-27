@@ -236,14 +236,14 @@ s32 SetUnusedStringSyscall(s32 *args) {
     return 0;
 }
 
-static inline void func_ov003_021023c8_inline_j(u16 a1, s32 a3, s32 a4, s32 a5) {
-    struct SkyStartParams *p = &gSkyStartParams;
+static inline void StoreSkyStartParams(u16 scriptIndex, s32 startX, s32 startY, s32 runsStartFunction) {
+    struct SkyStartParams *params = &gSkyStartParams;
 
-    if (a3 < 0) {
-        a3 = p->mStartX;
-        a4 = p->mStartY;
+    if (startX < 0) {
+        startX = params->mStartX;
+        startY = params->mStartY;
     }
-    p->func_ov024_020d077c_inline(a1, p->mPlayerKind, a3, a4, a5);
+    params->func_ov024_020d077c_inline(scriptIndex, params->mPlayerKind, startX, startY, runsStartFunction);
 }
 
 s32 RequestSkySceneSyscall(RequestSkySceneSyscallArgs *args) {
@@ -254,7 +254,7 @@ s32 RequestSkySceneSyscall(RequestSkySceneSyscallArgs *args) {
     CSkyContext *context = gCurrentSkyContext;
 
     context->mExitSceneId = SCENE_ID_SKY;
-    func_ov003_021023c8_inline_j(scriptIndex, startX, startY, runsStartFunction);
+    StoreSkyStartParams(scriptIndex, startX, startY, runsStartFunction);
     context->mNextState = SKY_STATE_EXIT;
     return 0;
 }

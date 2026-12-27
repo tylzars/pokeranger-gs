@@ -51,11 +51,11 @@ void CCommuFieldClearState::Enter(CFieldContext *context) {
     mUnk_14 = 0;
 }
 
-static inline s32 func_ov002_02110fd4_inline(CCommuDataManager *a, s32 b) {
-    if (b < 0) {
-        b = a->GetAid();
+static inline s32 GetSyncStep(CCommuDataManager *manager, s32 aid) {
+    if (aid < 0) {
+        aid = manager->GetAid();
     }
-    return gCommuData.mSyncSteps[b];
+    return gCommuData.mSyncSteps[aid];
 }
 
 void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
@@ -81,8 +81,7 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
                 if (dataManager->GetPlayerMode(0) != 5) {
                     for (i = 1; i < 4; i++) {
                         if (dataManager->IsConnected(i) != 0) {
-                            if (gCommuData.mPlayerCommands[i].mCommand != 0x13 ||
-                                func_ov002_02110fd4_inline(dataManager, i) != 1) {
+                            if (gCommuData.mPlayerCommands[i].mCommand != 0x13 || GetSyncStep(dataManager, i) != 1) {
                                 break;
                             }
                         }

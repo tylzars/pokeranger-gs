@@ -279,7 +279,7 @@ void CDictionaryScene::DrawRowFrame(s32 row, s32 listIndex) {
 
     entry = mListedEntries[listIndex];
     if (mListedCount > row) {
-        if (gSaveData.GetSaveValue_inline()->mUnk_1c96[entry - 1] == 1) {
+        if (gSaveData.GetSaveValue_inline()->mDictionaryReadStates[entry - 1] == 1) {
             mMenuManager.QueueScreenCopy(0, row + 0x10);
             return;
         }
@@ -866,7 +866,7 @@ void CDictionaryScene::OpenEntry() {
     mMenuManager.SetScrollListEnabled(FALSE);
     entry = mListedEntries[mMenuManager.GetScrollSelectedIndex()];
     mSelectedEntry = entry;
-    gSaveData.GetSaveValue_inline()->mUnk_1c96[mSelectedEntry - 1] = 2;
+    gSaveData.GetSaveValue_inline()->mDictionaryReadStates[mSelectedEntry - 1] = 2;
     mPageId = gOpenPageRanges[mSelectedEntry << 1];
     mMenuManager.SetButtonVisible(0, 1, FALSE);
     mMenuManager.SetButtonVisible(0, 2, FALSE);

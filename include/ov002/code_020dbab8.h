@@ -83,7 +83,8 @@ struct TargetClearSkillState {
     /* 0d */ u8 mArrivalLimit;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ BOOL mIsSkillRunning;
-    /* 14 */ s32 mUnk_14;
+// set, never read
+    /* 14 */ s32 mUnused14;
     /* 18 */ u8 pad_18[0x4];
 };
 
@@ -107,19 +108,23 @@ struct TargetHitScatter {
     /* 00 */ u8 mAxes;
     /* 01 */ s8 mRange;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+// set, never read
+    /* 04 */ u16 mUnused04;
+// set, never read
+    /* 06 */ u16 mUnused06;
 };
 
 struct TargetClearEffects {
     /* 00 */ struct TargetPointEffect mPointEffects[4];
-    /* 50 */ u8 mUnk_50;
+// set, never read
+    /* 50 */ u8 mUnused50;
     /* 51 */ u8 pad_51[0x1];
     /* 52 */ u8 mIsShaking;
     /* 53 */ u8 mShakeRequest;
     /* 54 */ struct TargetShake mShakes[3];
     /* b4 */ struct TargetHitScatter mHitScatter;
-    /* bc */ Vec2 mUnk_bc;
+// set, never read
+    /* bc */ Vec2 mEffectPos;
 };
 
 struct TargetClearWork {

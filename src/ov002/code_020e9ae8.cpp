@@ -234,7 +234,7 @@ void CFieldPartnerPokemonState::ResetAnimState() {
 }
 
 FieldCompanionManage::FieldCompanionManage()
-    : mLeader(NULL), mMaxFollowers(0), mFollowerCount(0), mUnk_2c(0), mPartnerState(NULL) {}
+    : mLeader(NULL), mMaxFollowers(0), mFollowerCount(0), mUnused2C(0), mPartnerState(NULL) {}
 
 FieldCompanionManage::~FieldCompanionManage() {
     ReleaseStates();
@@ -268,7 +268,7 @@ void FieldCompanionManage::Init(CFieldPlayer *leader, CFieldCompanionState *part
     flagState = mPartnerState;
     flagState->mFollowFlags = flagState->mFollowFlags | COMPANION_FLAG_PARTNER;
     mFollowerCount = 0;
-    mUnk_2c = 0;
+    mUnused2C = 0;
 }
 
 void FieldCompanionManage::ReleaseStates() {

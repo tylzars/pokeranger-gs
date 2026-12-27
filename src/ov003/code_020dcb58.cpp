@@ -177,7 +177,7 @@ void CCapturePlayer::Init(s32 isFullInit) {
     if (mContext->IsSkyCapture() == 0) {
         if (mContext->IsSinglePlay() != 0) {
             GetPartyMenu(this)->Init();
-            isLocal = mContext->func_ov003_020d40e0() == 0;
+            isLocal = mContext->IsCaptureOnMapKind1() == 0;
             assist = new CapturePartyAssistManage();
             mAssistManage = assist;
             mAssistManage->Init(7, this, isLocal);
@@ -359,27 +359,27 @@ void CCapturePlayer::LoadActors() {
     mChargeEffectData = dataManage->FindData(0x100016f, 7, 0x45);
 }
 
-static inline BOOL func_ov003_020ddbf0_inline(struct PartyAssistMenu *p) {
-    return p->mState >= PARTY_MENU_STATE_LOADING;
+static inline BOOL IsPartyMenuLoadStarted(struct PartyAssistMenu *menu) {
+    return menu->mState >= PARTY_MENU_STATE_LOADING;
 }
 
-static inline BOOL func_ov003_020ddbf0_inline2(CCapturePlayer *p) {
-    return p->mKind == 1;
+static inline BOOL IsOwnPlayer(CCapturePlayer *player) {
+    return player->mKind == 1;
 }
 
-static inline class CCapturePlayer *func_ov003_020ddbf0_find(struct CapturePlayerManage *a) {
+static inline class CCapturePlayer *FindOwnPlayerIn(struct CapturePlayerManage *manage) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *p = a->mPlayers[i];
-        if (p && p->mKind == 1) {
-            return p;
+        CCapturePlayer *player = manage->mPlayers[i];
+        if (player && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;
 }
 
-static inline struct CaptureOutcome *func_ov003_020ddbf0_inline3() {
-    struct CaptureData &v1 = gCaptureData;
-    return &v1.mOutcome;
+static inline struct CaptureOutcome *GetCaptureOutcome() {
+    struct CaptureData &capture = gCaptureData;
+    return &capture.mOutcome;
 }
 
 void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
@@ -423,8 +423,8 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
             mGauge->SetGaugeValue(GetGaugeValue(), FALSE);
             SetSecondGaugeValue(mGauge, GetSecondGaugeValue());
             if (mContext->IsSinglePlay() == 0) {
-                if (!func_ov003_020ddbf0_inline(GetPartyMenu(this))) {
-                    if (func_ov003_020ddbf0_inline2(this)) {
+                if (!IsPartyMenuLoadStarted(GetPartyMenu(this))) {
+                    if (IsOwnPlayer(this)) {
                         GetPartyMenu(this)->AddItem(mParty[0].mPokemonId, FALSE);
                         GetPartyMenu(this)->LoadFiles();
                     }
@@ -432,8 +432,8 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
             }
             {
                 CaptureData *capture = &gCaptureData;
-                struct CaptureOutcome *outcome = func_ov003_020ddbf0_inline3();
-                class CCapturePlayer *ownPlayer = func_ov003_020ddbf0_find(mPlayerManage);
+                struct CaptureOutcome *outcome = GetCaptureOutcome();
+                class CCapturePlayer *ownPlayer = FindOwnPlayerIn(mPlayerManage);
                 outcome->mRecordUpdate.mUnk_0b = capture->mPlayers[ownPlayer->mPlayerIndex].mUnk_1a;
             }
             break;
@@ -694,10 +694,10 @@ void CCapturePlayer::UpdateTouchHistory() {
     }
 }
 
-static inline void func_ov003_020de4d4_inline(CPlayerGauge *p) {
-    if (p->mState == PLAYER_GAUGE_STATE_SMALL) {
-        p->mStateFrames = 0;
-        p->SetState(PLAYER_GAUGE_STATE_SHOWING);
+static inline void ExpandGauge(CPlayerGauge *gauge) {
+    if (gauge->mState == PLAYER_GAUGE_STATE_SMALL) {
+        gauge->mStateFrames = 0;
+        gauge->SetState(PLAYER_GAUGE_STATE_SHOWING);
     }
 }
 
@@ -707,7 +707,7 @@ s32 CCapturePlayer::CheckGaugeButtons() {
             if (mTouchStateFrames >= 0xa) {
                 CPlayerGauge *gauge = mGauge;
                 if (gauge->mState == PLAYER_GAUGE_STATE_SMALL) {
-                    func_ov003_020de4d4_inline(gauge);
+                    ExpandGauge(gauge);
                 } else if (gauge->mState == PLAYER_GAUGE_STATE_HIDDEN) {
                     gauge->mStateFrames = 0;
                     gauge->SetState(PLAYER_GAUGE_STATE_SHOWING);
@@ -1559,11 +1559,11 @@ struct Unkov003_020dfe24V {
     /* 0 */ u16 mUnk_00_12 : 4;
 };
 
-static inline struct CapturePartyAssist *func_ov003_020dfe24_get(struct CapturePartyAssistManage *p, s32 i) {
-    if (i >= p->mAssistCount) {
+static inline struct CapturePartyAssist *GetPartyAssist(struct CapturePartyAssistManage *manage, s32 i) {
+    if (i >= manage->mAssistCount) {
         return NULL;
     }
-    return &p->mAssists[i];
+    return &manage->mAssists[i];
 }
 
 s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
@@ -1612,7 +1612,7 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         }
     }
     mParty[mPartyCount].mAssistKind =
-        (gPokemonSkillTable.GetEntry(func_ov003_020dfe24_get(mAssistManage, mPartyCount)->mSkillIndex))->mUnk_06;
+        (gPokemonSkillTable.GetEntry(GetPartyAssist(mAssistManage, mPartyCount)->mSkillIndex))->mUnk_06;
     if (mContext->IsSinglePlay() != 0) {
         GetPartyMenu(this)->AddItem((u16) pokemonId, partnerKind ? 1 : 0);
     }
@@ -1723,16 +1723,16 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     return 0;
 }
 
-static inline struct PartyAssistMenuItem *func_ov003_020e02a8_get(struct PartyAssistMenu *p, s32 i) {
-    return i < p->mItemCount ? &p->mItems[i] : NULL;
+static inline struct PartyAssistMenuItem *GetMenuItem(struct PartyAssistMenu *menu, s32 i) {
+    return i < menu->mItemCount ? &menu->mItems[i] : NULL;
 }
 
-static inline BOOL func_ov003_020e02a8_isClear(struct CapturePartyAssistManage *p) {
-    return p->mState == ASSIST_MANAGE_STATE_NONE;
+static inline BOOL IsAssistManageIdle(struct CapturePartyAssistManage *manage) {
+    return manage->mState == ASSIST_MANAGE_STATE_NONE;
 }
 
-static inline BOOL func_ov003_020e02a8_isTwo(struct PartyAssistMenu *p) {
-    return p->mState >= PARTY_MENU_STATE_CLOSED;
+static inline BOOL IsPartyMenuLoaded(struct PartyAssistMenu *menu) {
+    return menu->mState >= PARTY_MENU_STATE_CLOSED;
 }
 
 s32 CCapturePlayer::CheckAssistButton() {
@@ -1757,15 +1757,15 @@ s32 CCapturePlayer::CheckAssistButton() {
     button = mGauge->CheckButtonTouch(&mTouchPos, FALSE);
     if (button == PLAYER_GAUGE_BUTTON_RIGHT) {
         if (mContext->IsSkyCapture() == 0) {
-            if (!func_ov003_020e02a8_isClear(mAssistManage)) {
+            if (!IsAssistManageIdle(mAssistManage)) {
                 return 0;
             }
-            if (!func_ov003_020e02a8_isTwo(GetPartyMenu(this))) {
+            if (!IsPartyMenuLoaded(GetPartyMenu(this))) {
                 return 1;
             }
             for (index = 0; index < mPartyCount; index++) {
                 menu = GetPartyMenu(this);
-                menuItem = func_ov003_020e02a8_get(menu, index);
+                menuItem = GetMenuItem(menu, index);
                 menuItem->mIsUsable = mParty[index].mUsesLeft != 0;
             }
             mPartyIndex = -1;

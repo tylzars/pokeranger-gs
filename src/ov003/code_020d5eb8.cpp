@@ -110,14 +110,14 @@ void CCaptureUpperNormalScreen::InitScreen() {
     mFlags = 0;
 }
 
-static inline CCapturePlayer *func_ov003_020d6144_inline() {
+static inline CCapturePlayer *FindOwnPlayer() {
     s32 i;
-    CCapturePlayer *v0;
+    CCapturePlayer *player;
 
     for (i = 0; i < 4; i++) {
-        v0 = gCapturePlayerManage->mPlayers[i];
-        if (v0 != NULL && v0->mKind == 1) {
-            return v0;
+        player = gCapturePlayerManage->mPlayers[i];
+        if (player != NULL && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;
@@ -129,7 +129,7 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
             if (mMessageFile->TryFinishLoad() != 0 && mNameMessageFile->TryFinishLoad() != 0) {
                 mContext = gCurrentCaptureContext;
                 mPokemonManage = gCapturePokemonManage;
-                mPlayer = func_ov003_020d6144_inline();
+                mPlayer = FindOwnPlayer();
                 CollectPokemonRows();
                 mSpinBgFiles.Unload();
                 mSpinBgFiles.mBg = 7;

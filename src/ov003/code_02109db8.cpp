@@ -46,12 +46,12 @@ CSkyActor::CSkyActor()
     mHitY = 0;
 }
 
-static inline s32 func_ov003_0210a16c_inline(CActorDataManage *a0) {
-    return a0->mRequestCount != 0 || a0->mPendingFreeData != NULL;
+static inline BOOL IsActorDataBusy(CActorDataManage *manage) {
+    return manage->mRequestCount != 0 || manage->mPendingFreeData != NULL;
 }
 
 void CSkyActor::Update(s32 frames) {
-    if (mData == NULL && (mFlags & SKY_ACTOR_SKIPS_DATA_LOOKUP) == 0 && !func_ov003_0210a16c_inline(mActorDataManage)) {
+    if (mData == NULL && (mFlags & SKY_ACTOR_SKIPS_DATA_LOOKUP) == 0 && !IsActorDataBusy(mActorDataManage)) {
         struct ActorData *data = mActorDataManage->FindData(mDataFileId, mDataKindMask, mDataLoadFlags);
         s32 animId = mRequestedAnimId;
 

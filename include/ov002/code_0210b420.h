@@ -33,11 +33,15 @@ public:
     virtual void ResetMoveState();
     void PrintContentsMessage(s32 a1);
 
-    /* 890 */ s32 mUnk_890;
-    /* 894 */ Vec2 mUnk_894;
-    /* 89c */ Vec2 mUnk_89c;
+// set, never read
+    /* 890 */ s32 mUnused890;
+// set, never read
+    /* 894 */ Vec2 mPlacedPosition;
+// set, never read
+    /* 89c */ Vec2 mLastPosition;
     /* 8a4 */ s32 mClearingObjectId;
-    /* 8a8 */ u16 mUnk_8a8;
+// set, never read
+    /* 8a8 */ u16 mLastFacingAngle;
     /* 8aa */ u8 mAid;
     /* 8ac */ CFieldPokemon mUnk_8ac;
     /* 1110 */ struct UnkStruct_0210b5bcB mUnk_1110;

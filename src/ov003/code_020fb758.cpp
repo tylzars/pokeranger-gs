@@ -81,12 +81,12 @@ void CCaptureAddBrowserState::Proc(CCaptureContext *context, s32 frames) {
     ProcMain(context, frames, gCaptureCommandManage, &command);
 }
 
-static inline BOOL func_ov003_020fb8a8_inline(ObjFiles *a0) {
-    return a0->mCharFile.mFileLoadState == 5;
+static inline BOOL IsCharFileLoaded(ObjFiles *files) {
+    return files->mCharFile.mFileLoadState == 5;
 }
 
-static inline BOOL func_ov003_020fb8a8_inline2(ObjFiles *a0) {
-    return a0->mPaletteFile.mFileLoadState == 5;
+static inline BOOL IsPaletteFileLoaded(ObjFiles *files) {
+    return files->mPaletteFile.mFileLoadState == 5;
 }
 
 BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
@@ -94,7 +94,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
     gTouchInput.GetTouchPanel();
     switch (mState) {
         case 0:
-            if (::func_ov003_020fb8a8_inline(&mObjFiles) && func_ov003_020fb8a8_inline2(&mObjFiles)) {
+            if (IsCharFileLoaded(&mObjFiles) && IsPaletteFileLoaded(&mObjFiles)) {
                 func_ov003_020fb8a8_inline(1);
             }
         case 1:

@@ -509,7 +509,7 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
     position.mY = state->mPosition[1] << 12;
 
     player->SetPosition(&position);
-    player->mUnk_894 = position;
+    player->mPlacedPosition = position;
     player->SetFacingAngle(0x4000);
     player->Enable();
     player->mMaxSpeed = 0x1800;
@@ -521,8 +521,8 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
         player->SetData(mSexOneActorData, NULL);
     }
     player->StopMoving();
-    player->mUnk_89c = position;
-    player->mUnk_8a8 = player->mFacingAngle;
+    player->mLastPosition = position;
+    player->mLastFacingAngle = player->mFacingAngle;
     player->mDrawImp.mPaletteNumber = aid;
     player->Enable();
     player->ShowText();

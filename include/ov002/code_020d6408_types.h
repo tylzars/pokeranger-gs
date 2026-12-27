@@ -233,7 +233,8 @@ public:
     virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3);
     virtual ~CFieldNpc() {}
 
-    /* 7f4 */ struct Vec2 mUnk_7f4;
+// set, never read
+    /* 7f4 */ struct Vec2 mUnused7F4;
     /* 7fc */ s16 mTouchOffsetX;
     /* 7fe */ s16 mTouchOffsetY;
     /* 800 */ s16 mTouchWidth;
@@ -259,7 +260,8 @@ public:
     /* 904 */ CFieldFollowTrail mFollowTrail;
     /* a1c */ BOOL mIsAbsorbing;
     /* a20 */ s32 mFollowFlags;
-    /* a24 */ s32 mUnk_a24;
+// set, never read
+    /* a24 */ s32 mUnusedA24;
 };
 
 class CFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, public IFieldButtonInputListener {
@@ -294,8 +296,8 @@ struct CFieldPokemonScriptManage {
     /* 04 */ struct PokemonScriptSlot *mSlots;
 };
 
-struct Unkov002_020fe7dcC {
-    /* 0 */ s32 mUnk_00[0xa];
+struct FieldPokemonScriptValues {
+    /* 0 */ s32 mValues[0xa];
 };
 
 struct Unk0200bb78;
@@ -306,7 +308,7 @@ public:
     CFieldPokemon();
     virtual ~CFieldPokemon() {}
     void ResetPokemonFields();
-    BOOL func_ov002_020f9ff8();
+    BOOL ClearIconCode();
     void UpdateShownPosition(s32 a1);
     void UpdateShownPositionTwin(s32 a1);
     void UpdateFadeMove(s32 a1);
@@ -342,12 +344,14 @@ public:
     virtual void SpawnFloorEffect();
     void SetTouchRect(s32 b, s32 c, s32 d, s32 e);
     void StartPokemonStream();
-    BOOL func_ov002_020f9f84();
+    BOOL ClearIconCodeIfSet();
     void ResetShownPosition();
 
     /* 07f4 */ struct Vec2 mRoamCenter;
-    /* 07fc */ s32 mUnk_7fc;
-    /* 0800 */ s32 mUnk_800;
+// set, never read
+    /* 07fc */ s32 mRoamRadius;
+// set, never read
+    /* 0800 */ s32 mRoamRadiusSquared;
     /* 0804 */ class CFieldPokemonState *mState;
     /* 0808 */ s32 mActionState;
     /* 080c */ s32 mMoveCommand;
@@ -362,7 +366,8 @@ public:
     /* 0854 */ s32 mHopXPerFrame;
     /* 0858 */ s32 mHopYPerFrame;
     /* 085c */ u16 mPokemonId;
-    /* 085e */ u8 mUnk_85e;
+// only ever 0
+    /* 085e */ u8 mIconCode;
     /* 085f */ s8 mBehaviorIndex;
     /* 0860 */ u32 mIsStateSuspended : 1;
     /* 0860 */ u32 mIsPartyMember : 1;
@@ -473,7 +478,8 @@ public:
     /* 72 */ u8 pad_72[0x2];
     /* 74 */ s32 mSetupListSize;
     /* 78 */ s32 mTileListSize;
-    /* 7c */ s32 mUnk_7c;
+// set, never read
+    /* 7c */ s32 mUnused7C;
     /* 80 */ s32 mPlttAddress;
     /* 84 */ struct CommandListWriter mMatrixWriter;
     /* 98 */ struct CommandListWriter mTranslateWriter;
@@ -539,7 +545,8 @@ struct CLargeBmpMapBase : public CDrawable {
     void SetSortKeys(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
     /* 000c */ CBinaryFile mPaletteFile;
-    /* 0024 */ CBinaryFile mUnk_24;
+// only unloaded, never loaded
+    /* 0024 */ CBinaryFile mUnusedFile;
     /* 003c */ struct LargeBmpMapHeader *mHeader;
     /* 0040 */ u8 **mRowBuffers;
     /* 0044 */ u8 **mColumnBuffers;
@@ -632,7 +639,8 @@ struct FieldCompanionManage {
     /* 004 */ class CFieldPokemon *mFollowers[8];
     /* 024 */ s32 mMaxFollowers;
     /* 028 */ u32 mFollowerCount;
-    /* 02c */ s32 mUnk_2c;
+// set, never read
+    /* 02c */ s32 mUnused2C;
     /* 030 */ s32 mUsedStateMask;
     /* 034 */ CFieldCompanionState mStates[8];
     /* 9d4 */ CFieldCompanionState *mPartnerState;
@@ -710,7 +718,8 @@ public:
     /* 24 */ s32 mFadeState;
     /* 28 */ s32 mFadeFrames;
     /* 2c */ s32 mFadeFrameCount;
-    /* 30 */ s16 mUnk_30;
+// set, never read
+    /* 30 */ s16 mCaptureSceneArg;
     /* 32 */ u8 pad_32[0x2];
     /* 34 */ s32 mRideObjectId;
 };

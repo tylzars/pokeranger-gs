@@ -105,17 +105,17 @@ void CFieldScene::InitGraphics() {
     SetBgPriority(3, 0);
 }
 
-static inline BOOL func_ov002_020d1cec_inline6(s32 a) {
-    BOOL b = a != 0;
-    if (b) {
-        b = a % 0xb65 == 0;
+static inline BOOL IsValidCheckSum(s32 checkSum) {
+    BOOL isValid = checkSum != 0;
+    if (isValid) {
+        isValid = checkSum % 0xb65 == 0;
     }
-    return b;
+    return isValid;
 }
 
-inline void CFieldScene::func_ov002_020d1cec_inline(s32 a) {
-    mState = (CFieldState *) mContext->GetState(a);
-    mContext->mStateId = a;
+inline void CFieldScene::ChangeState(s32 stateId) {
+    mState = (CFieldState *) mContext->GetState(stateId);
+    mContext->mStateId = stateId;
 }
 
 void CFieldScene::LoadResource() {
@@ -143,7 +143,7 @@ void CFieldScene::LoadResource() {
     s32 mapId = gSaveData.GetSaveValue_inline()->mMapId;
     FieldMapDataRow *mapRow = gFieldMapDataManage.GetRow(mapId);
     CFieldContext *context;
-    if (func_ov002_020d1cec_inline6(checkSum)) {
+    if (IsValidCheckSum(checkSum)) {
         context = new CFieldContext();
     } else {
         context = new CFieldContextP();
@@ -172,7 +172,7 @@ void CFieldScene::LoadResource() {
     BOOL isRideAfterSign = FALSE;
     if (scriptName[0] != 0) {
         mContext->SetScriptFunction(scriptName, isScriptArg, 0);
-        func_ov002_020d1cec_inline(7);
+        ChangeState(7);
         saveData->ClearNextScriptFunction();
     } else if (mPrevSceneId == SCENE_ID_SIGN) {
         s32 v;
@@ -180,17 +180,17 @@ void CFieldScene::LoadResource() {
             case 0:
             case 1:
             case 2:
-                func_ov002_020d1cec_inline(5);
+                ChangeState(5);
                 isRideAfterSign = TRUE;
                 break;
             case 3:
                 v = gSignSceneData.GetSignScore();
                 gSaveData.GetSaveValue_inline()->mRideScore = v;
                 mContext->SetScriptFunction("sRideRatys", FALSE, 0);
-                func_ov002_020d1cec_inline(7);
+                ChangeState(7);
                 break;
             case 24:
-                func_ov002_020d1cec_inline(20);
+                ChangeState(20);
                 break;
             default:
                 if (gSignSceneData.GetSignIndex() >= 10) {
@@ -198,21 +198,21 @@ void CFieldScene::LoadResource() {
                     v = gSignSceneData.GetSignIndex() - 10;
                     OS_SPrintf(j, "sSecSign%02d", v);
                     mContext->SetScriptFunction(j, FALSE, 0);
-                    func_ov002_020d1cec_inline(7);
+                    ChangeState(7);
                 } else if (gSignSceneData.GetSignIndex() >= 5) {
                     char k[32];
                     v = gSignSceneData.GetSignIndex() - 5;
                     OS_SPrintf(k, "sLegSign%02d", v);
                     mContext->SetScriptFunction(k, FALSE, 0);
-                    func_ov002_020d1cec_inline(7);
+                    ChangeState(7);
                 } else {
                     mContext->SetScriptFunction("sRetNoSign", FALSE, 0);
-                    func_ov002_020d1cec_inline(7);
+                    ChangeState(7);
                 }
                 break;
         }
     } else {
-        func_ov002_020d1cec_inline(1);
+        ChangeState(1);
     }
 
     if (!isGameOver) {
@@ -332,7 +332,7 @@ void CFieldScene::LoadResource() {
         if (gSaveData.GetSaveValue_inline()->func_ov002_020d1cec_inline3(q)) {
             CActor *r = wildPokemons->GetActor(q);
             if (r != NULL) {
-                ((CFieldPokemon *) r)->func_ov002_020f9ff8();
+                ((CFieldPokemon *) r)->ClearIconCode();
             }
         }
     }
@@ -352,12 +352,12 @@ FieldMapParams *CFieldContext::GetMapParams() {
     return &mUnk_04;
 }
 
-static inline void func_ov002_020d31d4_inline_j(struct Vec2 a0) {
-    SaveBlock *p;
+static inline void SetSavedFieldPosition(struct Vec2 position) {
+    SaveBlock *saveBlock;
 
-    p = gSaveData.GetSaveValue_inline();
-    p->mFieldPosition.mX = a0.mX;
-    p->mFieldPosition.mY = a0.mY;
+    saveBlock = gSaveData.GetSaveValue_inline();
+    saveBlock->mFieldPosition.mX = position.mX;
+    saveBlock->mFieldPosition.mY = position.mY;
 }
 
 void CFieldScene::InitData(MapEnterParams *mapParams, s32 initsMessage) {
@@ -423,7 +423,7 @@ s32 CFieldScene::Update() {
     mContext->mUpdateCount++;
     context = mContext;
     if (context->mFramesPerUpdate == 1 || !(context->mUpdateCount & 1)) {
-        func_ov002_020d31d4_inline_j(*context->GetPlayer(-1)->GetPosition());
+        SetSavedFieldPosition(*context->GetPlayer(-1)->GetPosition());
         angle = mContext->GetPlayer(-1)->mFacingAngle >> 8;
         gSaveData.GetSaveValue_inline()->mFacingAngle = angle;
         mapId = mContext->mMapId;
@@ -449,12 +449,12 @@ s32 CFieldScene::Update() {
     return nextSceneId;
 }
 
-static inline void func_ov002_020d31d4_inline(struct Vec2 a0) {
-    SaveBlock *p;
+static inline void SetSavedFieldPositionTwin(struct Vec2 position) {
+    SaveBlock *saveBlock;
 
-    p = gSaveData.GetSaveValue_inline();
-    p->mFieldPosition.mX = a0.mX;
-    p->mFieldPosition.mY = a0.mY;
+    saveBlock = gSaveData.GetSaveValue_inline();
+    saveBlock->mFieldPosition.mX = position.mX;
+    saveBlock->mFieldPosition.mY = position.mY;
 }
 
 s32 CFieldScene::UpdateContext(CFieldContext *context, CCommuDataManager *commuData) {
@@ -662,13 +662,13 @@ void FieldCamera::MoveTo(const struct Vec2 &position, s32 frames) {
     mMoveYPerFrame = diffY / frames;
 }
 
-static inline void func_ov002_020d3894_approach(s32 *cur, s32 d, const s32 &t, const s32 &st) {
-    if (d > st) {
-        *cur += st;
-    } else if (d < -st) {
-        *cur -= st;
+static inline void ApproachValue(s32 *value, s32 diff, const s32 &target, const s32 &step) {
+    if (diff > step) {
+        *value += step;
+    } else if (diff < -step) {
+        *value -= step;
     } else {
-        *cur = t;
+        *value = target;
     }
 }
 void FieldCamera::Update(s32 frames) {
@@ -687,8 +687,8 @@ void FieldCamera::Update(s32 frames) {
         Vec2 *offset = &mOffset;
         diffX = mGoalOffsetX - mOffset.mX;
         diffY = mGoalOffsetY - mOffset.mY;
-        func_ov002_020d3894_approach(&offset->mX, diffX, mGoalOffsetX, mOffsetSpeed);
-        func_ov002_020d3894_approach(&offset->mY, diffY, mGoalOffsetY, mOffsetSpeed);
+        ApproachValue(&offset->mX, diffX, mGoalOffsetX, mOffsetSpeed);
+        ApproachValue(&offset->mY, diffY, mGoalOffsetY, mOffsetSpeed);
         targetPosition = mTargetActor->GetPosition();
         s32 x = targetPosition->mX + mOffset.mX;
         s32 y = targetPosition->mY + mOffset.mY;

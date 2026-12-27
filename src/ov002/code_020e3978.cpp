@@ -126,16 +126,16 @@ void CFieldChargeState::Leave(CFieldContext *context) {
 
 CFieldChargeState gFieldChargeState;
 
-static inline void func_ov002_020e3c00_inline(CFieldActor *a, struct Vec2 b) {
-    a->mShadowOffset = b;
+static inline void SetActorShadowOffset(CFieldActor *actor, struct Vec2 offset) {
+    actor->mShadowOffset = offset;
 }
 
-static inline BOOL func_ov002_020e3c00_inline2(CFieldActor *a) {
-    return a->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
+static inline BOOL IsActorLeaving(CFieldActor *actor) {
+    return actor->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
-static inline BOOL func_ov002_020e3c00_inline3(CFieldContext *a) {
-    return a->mCamera.mMoveFrameCount == 0;
+static inline BOOL IsCameraMoveDone(CFieldContext *context) {
+    return context->mCamera.mMoveFrameCount == 0;
 }
 
 void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
@@ -190,7 +190,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mMapKind == 1) {
                 mActor->mShadow.Disable();
             } else {
-                func_ov002_020e3c00_inline(mActor, mPokemon->mShadowOffset);
+                SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
                 mActor->func_ov002_020e71a8_inline(mPokemon->mShadowScaleX);
             }
             context->mCamera.mTargetActor = NULL;
@@ -199,7 +199,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 5;
             break;
         case 5:
-            if (func_ov002_020e3c00_inline3(context)) {
+            if (IsCameraMoveDone(context)) {
                 mState = 6;
             }
             break;
@@ -243,7 +243,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 10;
             break;
         case 10:
-            if (!func_ov002_020e3c00_inline3(context)) {
+            if (!IsCameraMoveDone(context)) {
                 return;
             }
             context->mCamera.mTargetActor = context->GetPlayer(-1);
@@ -265,7 +265,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 12;
             break;
         case 12:
-            if (func_ov002_020e3c00_inline2(mPokemon)) {
+            if (IsActorLeaving(mPokemon)) {
                 return;
             }
             mRemovesPokemon = TRUE;

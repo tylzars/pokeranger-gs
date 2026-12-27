@@ -558,7 +558,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     SetupActors_inline(1)->mFixedSortKey = 0x201;
     SetupActors_inline(1)->SetPositionXY(0xa8000, 0x88000);
     SetupActors_inline(1)->SetSolidColor(0x7fff);
-    if (context->func_ov003_020d40e0() != 0) {
+    if (context->IsCaptureOnMapKind1() != 0) {
         idOrCount = !gSaveData.GetSaveValue_inline2() ? 0x2559 : 0x255a;
     } else {
         idOrCount = !gSaveData.GetSaveValue_inline2() ? 0x2557 : 0x2558;

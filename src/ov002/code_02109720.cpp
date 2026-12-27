@@ -133,8 +133,8 @@ void CFieldUpperLobby::InitScreen() {
 
 const struct LevelPointsBarLayout gLevelPointsBarLayout = {0x3c, {1, 0xb}};
 
-static inline u8 func_ov002_02109980_inline2(const SaveBlock *a) {
-    return a->mPlayerSex;
+static inline u8 GetBlockPlayerSex(const SaveBlock *saveBlock) {
+    return saveBlock->mPlayerSex;
 }
 
 s32 CFieldUpperLobby::LoadScreen() {
@@ -183,7 +183,7 @@ s32 CFieldUpperLobby::LoadScreen() {
             mMenuManager.PrintLabelText(1, 0x28, messages->GetMessage(0x10000e4, 14), 0x29, 6, 1, 1, FALSE);
             mMenuManager.PrintLabelText(1, 0x29, messages->GetMessage(0x10000e4, 15), 0x29, 6, 1, 1, FALSE);
             mMenuManager.PrintLabelText(1, 0x2a, messages->GetMessage(0x100010c, mBrowserNumber), 0x21, 3, 1, 1, TRUE);
-            mMenuManager.QueueScreenCopy(1, func_ov002_02109980_inline2(gSaveData.GetSaveValue_inline()));
+            mMenuManager.QueueScreenCopy(1, GetBlockPlayerSex(gSaveData.GetSaveValue_inline()));
             mMenuManager.SetButtonAnimation(1, 2, mMultiPlayPoints / 10000 % 10);
             mMenuManager.SetButtonAnimation(1, 3, mMultiPlayPoints / 1000 % 10);
             mMenuManager.SetButtonAnimation(1, 4, mMultiPlayPoints / 100 % 10);

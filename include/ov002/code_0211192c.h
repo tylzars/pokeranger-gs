@@ -96,13 +96,16 @@ public:
     /* 010 */ CFieldTargetLineHandle mLineHandle;
     /* 0bc */ s32 mState;
     /* 0c0 */ s32 mPokemonCount;
-    /* 0c4 */ s32 mUnk_c4[1];
+    /* 0c4 */ s32 mSkillIds[1];
     /* 0c8 */ u8 pad_c8[0x1fc];
-    /* 2c4 */ s32 mUnk_2c4;
-    /* 2c8 */ s32 mUnk_2c8;
+// set, never read
+    /* 2c4 */ s32 mUnused2C4;
+// set, never read
+    /* 2c8 */ s32 mUnused2C8;
     /* 2cc */ s32 mClearStep;
     /* 2d0 */ BOOL mIsPokemonTouched;
-    /* 2d4 */ s32 mUnk_2d4;
+// set, never read
+    /* 2d4 */ s32 mUnused2D4;
     /* 2d8 */ s32 mNoDragFrames;
 };
 

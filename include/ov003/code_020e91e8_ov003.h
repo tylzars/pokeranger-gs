@@ -76,7 +76,8 @@ struct CapturePokeAssistManageBase {
     ~CapturePokeAssistManageBase();
 
     /* 000 */ ObjFiles mUnk_00[2];
-    /* 0f0 */ s32 mUnk_f0;
+// only ever FALSE
+    /* 0f0 */ BOOL mSkipsActorUpdate;
     /* 0f4 */ CActorManage mActorManage;
     /* 108 */ s32 mIconCount;
     /* 10c */ u8 pad_10c[0x4];
@@ -102,12 +103,13 @@ struct CapturePokeAssistManage : public CapturePokeAssistManageBase {
     s32 Update(s32 a1);
     void SetActiveAssist(s32 i);
 
-    /* c38 */ CCapturePokeAssist *mUnk_c38[7];
+    /* c38 */ CCapturePokeAssist *mUnusedAssists[7];
     /* c54 */ CCapturePokeAssist *mActiveAssist;
     /* c58 */ s32 mAssistCount;
     /* c5c */ s32 mTimer;
     /* c60 */ BOOL mIsFadeInPending;
-    /* c64 */ s32 mUnk_c64;
+// only ever FALSE
+    /* c64 */ BOOL mShowsIcons;
     /* c68 */ CCapturePlayer *mPlayer;
 };
 

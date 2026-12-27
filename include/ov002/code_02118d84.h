@@ -113,9 +113,9 @@ struct FaceActorsToEachOtherSyscallArgs {
 };
 
 /* script system calls */
-s32 func_ov002_02119040(s32 *args);
-s32 func_ov002_02119068(struct Vec2 *args);
-s32 func_ov002_02119094(s32 *args);
+s32 GetSaveArrayByteSyscall(s32 *args);
+s32 SetSaveArrayByteSyscall(struct Vec2 *args);
+s32 SetPichuSkillCountSyscall(s32 *args);
 s32 MoveActorSyscall(struct ObjectPositionSyscallArgs *args);
 s32 MoveActorFastSyscall(struct ObjectPositionSyscallArgs *args);
 s32 MoveActorSlowSyscall(struct ObjectPositionSyscallArgs *args);

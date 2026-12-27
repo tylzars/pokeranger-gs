@@ -80,27 +80,28 @@ void CFieldPokePortState::Enter(CFieldContext *context) {
     player->ResetMoveState();
 }
 
-static inline s32 func_ov002_020e58f0_inline(CFieldContext *a) {
-    return a->mCamera.mMoveFrameCount == 0;
+static inline BOOL IsCameraMoveDone(CFieldContext *context) {
+    return context->mCamera.mMoveFrameCount == 0;
 }
 
-static inline void func_ov002_020e58f0_inline2(struct RectS32 *a, s32 x, s32 y, s32 w, s32 h) {
-    a->mX = x - (w >> 1);
-    a->mY = y - (h >> 1);
-    a->mWidth = w;
-    a->mHeight = h;
+static inline void SetCenteredRect(struct RectS32 *rect, s32 x, s32 y, s32 width, s32 height) {
+    rect->mX = x - (width >> 1);
+    rect->mY = y - (height >> 1);
+    rect->mWidth = width;
+    rect->mHeight = height;
 }
 
-static inline s32 func_ov002_020e58f0_inline3(struct RectS32 *a, struct Vec2 *b) {
-    if (b->mX >= a->mX && b->mX < a->mX + a->mWidth && b->mY >= a->mY && b->mY < a->mY + a->mHeight) {
+static inline s32 RectContainsPoint(struct RectS32 *rect, struct Vec2 *point) {
+    if (point->mX >= rect->mX && point->mX < rect->mX + rect->mWidth && point->mY >= rect->mY &&
+        point->mY < rect->mY + rect->mHeight) {
         return 1;
     }
     return 0;
 }
 
-static inline void func_ov002_020e58f0_inline4(CFieldActor *a, s32 b) {
-    a->mShadowScaleX = b;
-    a->mShadowScaleY = b;
+static inline void SetActorShadowScale(CFieldActor *actor, s32 scale) {
+    actor->mShadowScaleX = scale;
+    actor->mShadowScaleY = scale;
 }
 
 void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
@@ -109,7 +110,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
 
     switch (mState) {
         case 0:
-            if (func_ov002_020e58f0_inline(context)) {
+            if (IsCameraMoveDone(context)) {
                 mState = 1;
             }
             return;
@@ -195,15 +196,14 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 actor->SetAnim(2, 0);
                 actor->SetFacingAngle(0x6000);
                 actor->Enable();
-                func_ov002_020e58f0_inline4(actor, (pokemonParam->mShadowScale << 12) / 64);
+                SetActorShadowScale(actor, (pokemonParam->mShadowScale << 12) / 64);
                 actor->mUnk_08 = i + 0x80;
                 mPokemons[i].mIsWaiting = TRUE;
                 mPokemons[i].mPokePortId = portId;
                 mPokemons[i].mPokemonId = pokemonId;
-                func_ov002_020e58f0_inline2(&mPokemons[i].mTouchRect,
-                                            actor->GetPosition()->mX + (pokemonParam->mBodyX << 12),
-                                            actor->GetPosition()->mY + (pokemonParam->mBodyY << 12),
-                                            pokemonParam->mBodyWidth << 12, pokemonParam->mBodyHeight << 12);
+                SetCenteredRect(&mPokemons[i].mTouchRect, actor->GetPosition()->mX + (pokemonParam->mBodyX << 12),
+                                actor->GetPosition()->mY + (pokemonParam->mBodyY << 12), pokemonParam->mBodyWidth << 12,
+                                pokemonParam->mBodyHeight << 12);
                 mPokemons[i].mBrowserNumber = pokemonParam->mBrowserNumber;
                 mPokemons[i].mPickOrder = -1;
                 actor->SetPositionXY(position.mX + ((i * 0x10 + 0x20) << 12), position.mY - ((i * 8 + 0x40) << 12));
@@ -224,7 +224,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             return;
         }
         case 11:
-            if (!func_ov002_020e58f0_inline(context)) {
+            if (!IsCameraMoveDone(context)) {
                 return;
             }
             context->GetPlayer(-1)->SetFacingAngle(0);
@@ -292,7 +292,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             struct Unk020031acB penPosition(touchPanel->mX << 12, touchPanel->mY << 12);
             ScreenToWorld(&context->mCamera.mCamera.mPos, &penPosition, &worldPosition);
             for (s32 i = 0; i < mPokemonCount; i++) {
-                if (mPokemons[i].mIsWaiting && func_ov002_020e58f0_inline3(&mPokemons[i].mTouchRect, &worldPosition)) {
+                if (mPokemons[i].mIsWaiting && RectContainsPoint(&mPokemons[i].mTouchRect, &worldPosition)) {
                     mSelectedIndex = i;
                     mSelectedActor = gFieldEventActorManage.FindActor(i + 0x80);
                     gSaveData.SetSceneArg(0, mPokemons[mSelectedIndex].mPokemonId);
@@ -461,7 +461,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                 pokemon->mDrawImp.mPolygonId = 4;
                                 pokemon->mTouchable.mPriority = 0x4000;
                                 context->GetCompanions(-1)->AddFollower(pokemon);
-                                func_ov002_020e58f0_inline4(pokemon, (joinParam->mShadowScale << 12) / 64);
+                                SetActorShadowScale(pokemon, (joinParam->mShadowScale << 12) / 64);
                                 pokemon->ShowShadow();
                             }
                             gSaveData.AddPartyPokemon(joinPokemonId, newObjectId, -1);
@@ -479,7 +479,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 31;
             return;
         case 31:
-            if (!func_ov002_020e58f0_inline(context)) {
+            if (!IsCameraMoveDone(context)) {
                 return;
             }
             context->mCamera.mTargetActor = context->GetPlayer(-1);

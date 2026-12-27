@@ -12,7 +12,7 @@ struct CapturePokemonRecord {
     /* 07 */ u8 mHitFlags;
     /* 08 */ u8 mStatusBits;
     /* 09 */ u8 mComboCount;
-    /* 0a */ u8 mUnk_0a;
+    /* 0a */ u8 mValue;
     /* 0b */ u8 mSerialBits;
     /* 0c */ union CaptureCommandArgs mArgs;
 };

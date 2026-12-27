@@ -123,61 +123,61 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
     mScriptRunner.Init(mScriptStack, 0x80);
     context->GetPlayer(-1)->SetFacingMode(1, NULL);
     context->mNpcManage->HideQuestIcons();
-    mUnk_178 = FALSE;
+    mHasAddedPartyMember = FALSE;
     mHiddenFlags &= ~1;
     mHiddenFlags &= ~2;
     mHiddenFlags &= ~4;
     context->SaveWildPokemonStates();
 }
 
-static inline u8 func_ov002_020e18b4_inline2(SaveData *a) {
-    return a->GetSaveValue_inline()->mPlayerSex;
+static inline u8 GetSavedPlayerSex(SaveData *saveData) {
+    return saveData->GetSaveValue_inline()->mPlayerSex;
 }
 
-static inline s32 func_ov002_020e18b4_inline3(CBinaryFileLoadManage *a) {
-    return a->mQueueReadIndex != a->mQueueWriteIndex;
+static inline s32 HasQueuedLoad(CBinaryFileLoadManage *manage) {
+    return manage->mQueueReadIndex != manage->mQueueWriteIndex;
 }
 
-static inline s32 func_ov002_020e18b4_inline4(CFieldContext *a, s32 b) {
-    return !(a->mUpdateFlags & b);
+static inline s32 AreUpdateFlagsClear(CFieldContext *context, s32 flags) {
+    return !(context->mUpdateFlags & flags);
 }
 
-static inline void func_ov002_020e18b4_inline5(s32 a) {
-    if (a) {
+static inline void SetUpperPlayerIconVisible(s32 isVisible) {
+    if (isVisible) {
         gSaveData.mUpperPlayerIconVisible = TRUE;
     } else {
         gSaveData.mUpperPlayerIconVisible = FALSE;
     }
-    const CFieldUpper *p = &gFieldUpper;
-    if (p->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && p->mScreen) {
-        ((CFieldUpperNormal *) p->mScreen)->SetPlayerIconVisible(a);
+    const CFieldUpper *upper = &gFieldUpper;
+    if (upper->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && upper->mScreen) {
+        ((CFieldUpperNormal *) upper->mScreen)->SetPlayerIconVisible(isVisible);
     }
 }
 
-static inline void func_ov002_020e18b4_inline6(CFieldActor *a, s32 b) {
-    a->mShadowScaleX = b;
-    a->mShadowScaleY = b;
+static inline void SetActorShadowScale(CFieldActor *actor, s32 scale) {
+    actor->mShadowScaleX = scale;
+    actor->mShadowScaleY = scale;
 }
 
-static inline void func_ov002_020e18b4_inline7(s32 a) {
-    gBinaryFileLoadManage->SetAsync(a, "BinaryFileLoadManage.h", 0x18a, "");
+static inline void SetFileLoadAsync(s32 async) {
+    gBinaryFileLoadManage->SetAsync(async, "BinaryFileLoadManage.h", 0x18a, "");
 }
 
-static inline void func_ov002_020e18b4_inline8(SaveData *a, u32 b) {
-    a->GetSaveValue_inline()->mHasFullSignScore = b;
+static inline void SetHasFullSignScore(SaveData *saveData, u32 hasFullScore) {
+    saveData->GetSaveValue_inline()->mHasFullSignScore = hasFullScore;
 }
 
-static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
-    PartyNpcParamTable *p = &gPartyNpcParamTable;
-    if (a != 0x7fff) {
-        *b = p->GetEntry(a)->mActorNumber + 0x82c;
-        *c = 3;
-    } else if (!func_ov002_020e18b4_inline2(&gSaveData)) {
-        *b = 0x6ac;
-        *c = 3;
+static inline void GetPartyNpcActorFile(s32 npcId, s32 *fileId, s32 *kindMask) {
+    PartyNpcParamTable *table = &gPartyNpcParamTable;
+    if (npcId != 0x7fff) {
+        *fileId = table->GetEntry(npcId)->mActorNumber + 0x82c;
+        *kindMask = 3;
+    } else if (!GetSavedPlayerSex(&gSaveData)) {
+        *fileId = 0x6ac;
+        *kindMask = 3;
     } else {
-        *b = 0x6a1;
-        *c = 3;
+        *fileId = 0x6a1;
+        *kindMask = 3;
     }
 }
 
@@ -236,7 +236,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         case 1: {
             struct Vec2 w = a1->mCamera.mOffset;
             if (w.mX != 0 || w.mY != 0) {
-                if (!func_ov002_020e18b4_inline4(a1, 2)) {
+                if (!AreUpdateFlagsClear(a1, 2)) {
                     return;
                 }
             }
@@ -276,7 +276,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         }
         case 4: {
             s32 b = 0;
-            if (gScreenFaders.IsFadedOut(0) == TRUE && !func_ov002_020e18b4_inline3((*&gBinaryFileLoadManage))) {
+            if (gScreenFaders.IsFadedOut(0) == TRUE && !HasQueuedLoad((*&gBinaryFileLoadManage))) {
                 CBinaryFileLoadManage *m = gBinaryFileLoadManage;
                 s32 o = m->mIsAsync;
                 m->SetAsync(FALSE, "BinaryFileLoadManage.h", 0x18a, "");
@@ -288,7 +288,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             d = gPartyNpcParamTable.GetEntry(mPartyNpcIds[i])->mActorNumber + 0x82c;
                             c = 3;
                         } else {
-                            d = func_ov002_020e18b4_inline2(&gSaveData) == 0 ? 0x6ac : 0x6a1;
+                            d = GetSavedPlayerSex(&gSaveData) == 0 ? 0x6ac : 0x6a1;
                             c = 3;
                         }
                         struct ActorData *r = a1->mPartyDataManage.FindOrLoadData(
@@ -312,7 +312,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             s->ShowShadow();
                         }
                         mPartyNpcIds[i] = -1;
-                        mUnk_178 = TRUE;
+                        mHasAddedPartyMember = TRUE;
                     }
                 }
                 for (s32 i = 0; i < 10; i++) {
@@ -333,7 +333,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         mPartyPokemonIds[i] = -1;
                         mLoadingRequest = n << 4 | 0x2000 | i;
                         if (((u32) mPartyObjectIds[i] >> 16 & 0xfff) == 0x803) {
-                            func_ov002_020e18b4_inline8(&gSaveData, gSignSceneData.GetSignScore() == 1000);
+                            SetHasFullSignScore(&gSaveData, gSignSceneData.GetSignScore() == 1000);
                         }
                         s->SetData(r, a1->GetPartyVramBlock(n));
                         s->Enable();
@@ -347,10 +347,10 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         if (a1->mMapKind == 1) {
                             s->mShadow.Disable();
                         } else {
-                            func_ov002_020e18b4_inline6(s, (d->mShadowScale << 12) / 64);
+                            SetActorShadowScale(s, (d->mShadowScale << 12) / 64);
                             s->ShowShadow();
                         }
-                        mUnk_178 = TRUE;
+                        mHasAddedPartyMember = TRUE;
                     }
                 }
                 for (s32 i = 0; i < 16; i++) {
@@ -372,13 +372,13 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         mEventActorKindMasks[i] = 0;
                     }
                 }
-                func_ov002_020e18b4_inline7(o);
+                SetFileLoadAsync(o);
             } else {
                 for (s32 i = 0; i < 2; i++) {
                     if (mPartyNpcIds[i] != -1) {
                         s32 c;
                         s32 d;
-                        func_ov002_020e18b4_inline9(mPartyNpcIds[i], &d, &c);
+                        GetPartyNpcActorFile(mPartyNpcIds[i], &d, &c);
                         mActorDataLoader.StartLoad(&a1->mPartyDataManage, d, c, 12, a1->GetPartyNpcActorBuffer(i),
                                                    a1->GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
                         gSaveData.SetPartyNpc(i, mPartyNpcIds[i], mPartyNpcObjectIds[i], mPartyNpcNames[i]);
@@ -386,7 +386,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         mState = 5;
                         mLoadingRequest = i | 0x1000;
                         b = 1;
-                        mUnk_178 = TRUE;
+                        mHasAddedPartyMember = TRUE;
                         break;
                     }
                 }
@@ -411,9 +411,9 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             b = 1;
                             mLoadingRequest = n << 4 | 0x2000 | i;
                             if (((u32) mPartyObjectIds[i] >> 16 & 0xfff) == 0x803) {
-                                func_ov002_020e18b4_inline8(&gSaveData, gSignSceneData.GetSignScore() == 1000);
+                                SetHasFullSignScore(&gSaveData, gSignSceneData.GetSignScore() == 1000);
                             }
-                            mUnk_178 = TRUE;
+                            mHasAddedPartyMember = TRUE;
                             break;
                         }
                     }
@@ -439,7 +439,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             if (gScreenFaders.IsFadedOut(0) == TRUE) {
                 gScreenFaders.StartFadeIn(0, 0x1e, 0);
                 if (mUsesFade) {
-                    func_ov002_020e18b4_inline5(0);
+                    SetUpperPlayerIconVisible(0);
                 }
                 mState = 6;
                 return;
@@ -470,7 +470,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     if (a1->mMapKind == 1) {
                         s->mShadow.Disable();
                     } else {
-                        func_ov002_020e18b4_inline6(s, (d->mShadowScale << 12) / 64);
+                        SetActorShadowScale(s, (d->mShadowScale << 12) / 64);
                         s->ShowShadow();
                     }
                     mState = 4;
@@ -524,7 +524,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             a1->mActiveFlags = 0xc8aff;
-            func_ov002_020e18b4_inline5(1);
+            SetUpperPlayerIconVisible(1);
             if (!gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
             }

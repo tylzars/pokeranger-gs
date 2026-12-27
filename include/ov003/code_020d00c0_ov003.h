@@ -153,8 +153,8 @@ public:
     void StartCaptureSeq(s32 a1);
     BOOL NeedsExtraBuffers();
     void StoreRecordUpdate();
-    s32 func_ov003_020d40e0();
-    BOOL func_ov003_020d40fc();
+    s32 IsCaptureOnMapKind1();
+    BOOL HasCaptureFlag1();
     BOOL IsCaptureOngoing();
     s32 RequestState(s32 a1);
     BOOL AreMembersReady();
@@ -244,7 +244,8 @@ struct CaptureParentPlayer {
 struct CaptureParentPokemon {
     /* 0 */ u8 mObjectId;
     /* 1 */ u8 mStatus;
-    /* 2 */ u8 mUnk_02;
+// set, never read
+    /* 2 */ u8 mUnused02;
     /* 3 */ u8 pad_03[0x1];
     /* 4 */ u16 mPokemonId;
     /* 6 */ u16 mPoints;

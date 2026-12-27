@@ -185,11 +185,11 @@ s32 GetPokemonBehaviorSyscall(CFieldWildPokemon **args) {
 }
 
 s32 GetPokemonScriptValueSyscall(struct PokemonScriptValueGetSyscallArgs *args) {
-    return args->mPokemon->mScriptValues.mUnk_00[args->mIndex];
+    return args->mPokemon->mScriptValues.mValues[args->mIndex];
 }
 
 s32 SetPokemonScriptValueSyscall(struct PokemonScriptValueSetSyscallArgs *args) {
-    args->mPokemon->mScriptValues.mUnk_00[args->mIndex] = args->mValue;
+    args->mPokemon->mScriptValues.mValues[args->mIndex] = args->mValue;
     return 0;
 }
 
@@ -517,8 +517,8 @@ s32 SetHitScatterSecondPairSyscall(struct SetHitScatterSecondPairSyscallArgs *ar
     TargetHitScatter *scatter = &gFieldTargetClearState.mWork.mEffects.mHitScatter;
     s32 first = args->mFirst;
     s32 second = args->mSecond;
-    scatter->mUnk_04 = first;
-    scatter->mUnk_06 = second;
+    scatter->mUnused04 = first;
+    scatter->mUnused06 = second;
     return 0;
 }
 
@@ -582,7 +582,7 @@ s32 SetClearEffectSideOffsetSyscall(struct SetClearEffectSideOffsetSyscallArgs *
 }
 
 s32 SetClearEffectByteSyscall(s32 *args) {
-    gFieldTargetClearState.mWork.mEffects.mUnk_50 = *args;
+    gFieldTargetClearState.mWork.mEffects.mUnused50 = *args;
     return 0;
 }
 

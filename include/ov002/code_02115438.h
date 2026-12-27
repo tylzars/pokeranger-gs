@@ -33,7 +33,8 @@ public:
     s32 UpdateExitFade(CFieldContext *a1, CCommuDataManager *a2);
     s32 UpdateWalk(class CCommuWaitingRoomContext *a1, class CCommuDataManager *a2);
 
-    /* 90 */ s32 mUnk_90;
+// set, never read
+    /* 90 */ BOOL mIsExiting;
     /* 94 */ s32 mExitSceneId;
     /* 98 */ s32 mState;
     /* 9c */ u8 mConnectedMask;

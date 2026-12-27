@@ -48,7 +48,7 @@ CapturePokeAssistManage::CapturePokeAssistManage() {
 
     for (s32 i = 0; i < 7; i++) {
         mAssists[i] = NULL;
-        mUnk_c38[i] = NULL;
+        mUnusedAssists[i] = NULL;
     }
     mActiveAssist = NULL;
     mAssistCount = 0;
@@ -63,7 +63,7 @@ void CapturePokeAssistManage::Init(CCapturePlayer *player) {
     Release();
     mPlayer = player;
     mIsFadeInPending = FALSE;
-    mUnk_c64 = 0;
+    mShowsIcons = FALSE;
     InitActors();
 }
 
@@ -83,10 +83,10 @@ void CapturePokeAssistManage::Release() {
             delete assist;
             mAssists[i] = NULL;
         }
-        other = mUnk_c38[i];
+        other = mUnusedAssists[i];
         if (other) {
             delete other;
-            mUnk_c38[i] = NULL;
+            mUnusedAssists[i] = NULL;
         }
     }
     mActiveAssist = NULL;
@@ -125,7 +125,7 @@ s32 CapturePokeAssistManage::Update(s32 frames) {
         gScreenFaders.StartFadeIn(0, 5, 2);
         mIsFadeInPending = FALSE;
     }
-    skipActors = mUnk_c64 == 1;
+    skipActors = mShowsIcons == TRUE;
     UpdateActors(frames, skipActors);
     return result;
 }
@@ -133,7 +133,7 @@ s32 CapturePokeAssistManage::Update(s32 frames) {
 void CapturePokeAssistManage::Draw() {
     CCapturePokeAssist *active;
 
-    if (mUnk_c64 == 1) {
+    if (mShowsIcons == TRUE) {
         DrawIcons();
     }
     active = mActiveAssist;

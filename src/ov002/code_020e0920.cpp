@@ -42,11 +42,11 @@
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105b6c.h"
 
-static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Vec2 *a1) {
-    CFieldPlayer *v1 = a0->GetPlayer(-1);
-    FieldMapCollision *v2 = a0->mMapCollision;
-    return v2->SweepCircle(a0->GetPlayer(-1)->GetPosition(), a1, v1->mCollisionRadius,
-                           FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
+static inline BOOL IsPlayerPathBlocked(CFieldContext *context, Vec2 *goal) {
+    CFieldPlayer *player = context->GetPlayer(-1);
+    FieldMapCollision *mapCollision = context->mMapCollision;
+    return mapCollision->SweepCircle(context->GetPlayer(-1)->GetPosition(), goal, player->mCollisionRadius,
+                                     FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 
 void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
@@ -87,19 +87,19 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
     Vec2 testPosition = *context->GetPlayer(-1)->GetPosition();
     testPosition.mX += 0xa000;
     testPosition.mY -= 0xa000;
-    if (func_ov002_020e0920_inline(context, &testPosition)) {
+    if (IsPlayerPathBlocked(context, &testPosition)) {
         testPosition = *context->GetPlayer(-1)->GetPosition();
         testPosition.mX -= 0xa000;
         testPosition.mY -= 0xa000;
-        if (func_ov002_020e0920_inline(context, &testPosition)) {
+        if (IsPlayerPathBlocked(context, &testPosition)) {
             testPosition = *context->GetPlayer(-1)->GetPosition();
             testPosition.mX += 0xc000;
             testPosition.mY += 0x10000;
-            if (func_ov002_020e0920_inline(context, &testPosition)) {
+            if (IsPlayerPathBlocked(context, &testPosition)) {
                 testPosition = *context->GetPlayer(-1)->GetPosition();
                 testPosition.mX -= 0xc000;
                 testPosition.mY += 0x10000;
-                if (func_ov002_020e0920_inline(context, &testPosition)) {
+                if (IsPlayerPathBlocked(context, &testPosition)) {
                     mExitDirection = 0;
                 } else {
                     mExitDirection = 3;
@@ -118,25 +118,25 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
 
 CFieldGetoffPokemonState gFieldGetoffPokemonState;
 
-static inline BOOL func_ov002_020e0dc4_inline(CFieldActor *a) {
-    return a->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
+static inline BOOL IsActorLeaving(CFieldActor *actor) {
+    return actor->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
-static inline void func_ov002_020e0dc4_inline2(CActorManage *a, CFieldActor *b) {
-    a->RemoveActor(b);
+static inline void RemoveActorFrom(CActorManage *manage, CFieldActor *actor) {
+    manage->RemoveActor(actor);
 }
 
-static inline void func_ov002_020e0dc4_inline3(struct FieldCamera *a, s32 b, s32 c, s32 d) {
-    struct Vec2 v;
+static inline void SetCameraGoalOffset(struct FieldCamera *camera, s32 x, s32 y, s32 speed) {
+    struct Vec2 offset;
 
-    v.mX = b;
-    v.mY = c;
-    a->SetGoalOffset(v, d);
+    offset.mX = x;
+    offset.mY = y;
+    camera->SetGoalOffset(offset, speed);
 }
 
 void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
     if (mState <= 4) {
-        func_ov002_020e0dc4_inline3(&context->mCamera, 0, 0, 0x3000);
+        SetCameraGoalOffset(&context->mCamera, 0, 0, 0x3000);
     }
     switch (mState) {
         case 0:
@@ -263,12 +263,12 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             gSoundManager.StopSeq(60);
             break;
         case 11:
-            if (!func_ov002_020e0dc4_inline(mPokemonActor)) {
+            if (!IsActorLeaving(mPokemonActor)) {
                 mState = 12;
             }
             break;
         case 12:
-            func_ov002_020e0dc4_inline2(&gFieldEventActorManage, mPokemonActor);
+            RemoveActorFrom(&gFieldEventActorManage, mPokemonActor);
             context->mStateDataManage.DeleteAllData();
             mState = 13;
             break;

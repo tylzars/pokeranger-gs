@@ -13,9 +13,9 @@ typedef s32 (*FN)(...);
 
 CCommuWaitingRoomState::CCommuWaitingRoomState() {
     mPlayerControl = &mCommuPlayerControl;
-    mUnk_88 = 0;
-    mUnk_8c = 0;
-    mUnk_90 = 0;
+    mUnused88 = 0;
+    mUnused8C = 0;
+    mIsExiting = FALSE;
     mExitSceneId = -2;
 }
 
@@ -257,7 +257,7 @@ BOOL CCommuWaitingRoomState::CheckConnectionLost(CCommuDataManager *dataManager)
 void CCommuWaitingRoomState::StartExit(s32 sceneId) {
     gScreenFaders.StartFadeOut(0, 0x1e, 1);
     gScreenFaders.StartFadeOut(1, 0x1e, 1);
-    mUnk_90 = 1;
+    mIsExiting = TRUE;
     mExitSceneId = sceneId;
     mState = COMMU_ROOM_STATE_EXIT_FADE;
 }

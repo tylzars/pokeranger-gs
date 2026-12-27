@@ -17,7 +17,7 @@ struct ActorSaveState;
 struct Vec2;
 class CActorEffectPokemonSkill;
 struct SkillEffectRecord;
-struct Unkov002_020fe7dcC;
+struct FieldPokemonScriptValues;
 struct ActorData;
 struct CFieldPokemonScriptManage;
 
@@ -206,7 +206,7 @@ public:
     /* 0bd3 */ s8 mRunawaySpotIndex;
     /* 0bd4 */ s16 mFleeFrames;
     /* 0bd6 */ u8 pad_bd6[0x2];
-    /* 0bd8 */ struct Unkov002_020fe7dcC mScriptValues;
+    /* 0bd8 */ struct FieldPokemonScriptValues mScriptValues;
     /* 0c00 */ s8 mIsContactEnabled;
     /* 0c01 */ u8 pad_c01[0x3];
     /* 0c04 */ CPokemonSkill *mAttachedSkill;

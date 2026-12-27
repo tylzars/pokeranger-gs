@@ -33,8 +33,8 @@
 
 CCommuFieldState::CCommuFieldState() {
     mPlayerControl = &mCommuPlayerControl;
-    mUnk_88 = 0;
-    mUnk_8c = 0;
+    mUnused88 = 0;
+    mUnused8C = 0;
 }
 
 void CCommuFieldState::Proc(CFieldContext *baseContext, s32 frames) {

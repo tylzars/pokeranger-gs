@@ -105,7 +105,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
             args.mBytes[2] = record->mStatusBits & 0x3f;
             args.mBytes[3] = 0;
             if (gCurrentCaptureContext->IsSinglePlay()) {
-                args.mBytes[4] = record->mUnk_0a;
+                args.mBytes[4] = record->mValue;
             } else {
                 args.mBytes[4] = 0;
             }
@@ -135,7 +135,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
         if ((record->mStatusBits & 0x40) != 0) {
             mDelayedHitLockTimer = 1;
             mDelayedHitTimer = 1;
-            takenRatio = record->mUnk_0a;
+            takenRatio = record->mValue;
             mShownPoints = (0xff - takenRatio) * GetMaxPoints() / 0xff;
         } else {
             mDelayedHitLockTimer = 0;
@@ -155,7 +155,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
     mRecordHitFlags = record->mHitFlags;
     mRecordStatusBits = record->mStatusBits;
     mRecordComboCount = record->mComboCount;
-    mRecordValue = record->mUnk_0a;
+    mRecordValue = record->mValue;
     mRecordSerialBits = record->mSerialBits;
     mRecordArgs = record->mArgs;
 }

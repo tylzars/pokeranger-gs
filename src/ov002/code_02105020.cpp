@@ -63,18 +63,18 @@ void CFieldPlayerGauge::UpdateGauge(s32 a1) {
     gFieldButtonManage.Add(&mButtonable, TRUE);
 }
 
-static inline BOOL func_ov002_021051b4_inline(CFieldContext *a1) {
-    BOOL b = TRUE;
-    if (a1->mStateId != 1 || a1->mNextStateId != 0) {
-        b = FALSE;
-    } else if (a1->GetPlayer(-1)->mRideKind < 0) {
-        if (a1->GetPlayer(-1)->mMoveState != 0 && a1->GetPlayer(-1)->mMoveState != 1) {
-            b = FALSE;
+static inline BOOL CanUsePlayerGauge(CFieldContext *context) {
+    BOOL canUse = TRUE;
+    if (context->mStateId != 1 || context->mNextStateId != 0) {
+        canUse = FALSE;
+    } else if (context->GetPlayer(-1)->mRideKind < 0) {
+        if (context->GetPlayer(-1)->mMoveState != 0 && context->GetPlayer(-1)->mMoveState != 1) {
+            canUse = FALSE;
         }
-    } else if (a1->GetPlayer(-1)->mRideActionState != 0) {
-        b = FALSE;
+    } else if (context->GetPlayer(-1)->mRideActionState != 0) {
+        canUse = FALSE;
     }
-    return b;
+    return canUse;
 }
 
 s32 CFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
@@ -95,7 +95,7 @@ s32 CFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
 }
 
 s32 CFieldPlayerGauge::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
-    if (func_ov002_021051b4_inline(context)) {
+    if (CanUsePlayerGauge(context)) {
         PressButton(mButtonable.mTouchState);
         switch (mButtonable.mTouchState) {
             case PLAYER_GAUGE_BUTTON_LEFT:
@@ -128,7 +128,7 @@ u16 CFieldPlayerGauge::GetWantedKeys(u16 activeKeys) {
 }
 
 u16 CFieldPlayerGauge::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
-    if (mState == PLAYER_GAUGE_STATE_SHOWN && func_ov002_021051b4_inline(context)) {
+    if (mState == PLAYER_GAUGE_STATE_SHOWN && CanUsePlayerGauge(context)) {
         if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (pressedKeys & PAD_KEY_R)) {
             PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
             context->mTouchFlags.mStartsMenu = TRUE;

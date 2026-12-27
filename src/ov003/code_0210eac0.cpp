@@ -141,15 +141,15 @@ CSkyEnvEffect *CSkyEnvEffectManage::FindFreeEffect() {
     return NULL;
 }
 
-static inline void func_ov003_0210ef20_inline_a(CSkyEnvEffect *a0, struct Vec3 a1) {
-    a0->mWorldPosition.x = a1.x;
-    a0->mWorldPosition.y = a1.y;
-    a0->mWorldPosition.z = a1.z;
+static inline void SetEffectWorldPosition(CSkyEnvEffect *effect, struct Vec3 position) {
+    effect->mWorldPosition.x = position.x;
+    effect->mWorldPosition.y = position.y;
+    effect->mWorldPosition.z = position.z;
 }
-static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct Vec3 a1) {
-    a0->mSpawnPosX = a1.x;
-    a0->mSpawnPosY = a1.y;
-    a0->mSpawnPosZ = a1.z;
+static inline void SetEffectSpawnPosition(CSkyEnvEffect *effect, struct Vec3 position) {
+    effect->mSpawnPosX = position.x;
+    effect->mSpawnPosY = position.y;
+    effect->mSpawnPosZ = position.z;
 }
 
 void CSkyEnvEffectManage::SpawnEffects() {
@@ -164,8 +164,8 @@ void CSkyEnvEffectManage::SpawnEffects() {
     pos.y = y;
     pos.z = z;
     if (effect) {
-        func_ov003_0210ef20_inline_a(effect, pos);
-        func_ov003_0210ef20_inline_b(effect, pos);
+        SetEffectWorldPosition(effect, pos);
+        SetEffectSpawnPosition(effect, pos);
         effect->Enable();
         effect->SetAlphaToMin();
     }
@@ -179,8 +179,8 @@ void CSkyEnvEffectManage::SpawnEffects() {
             pos.x = mSpawnX + (secondRandomX << 0xc);
             pos.y = secondY;
             pos.z = secondZ;
-            func_ov003_0210ef20_inline_a(secondEffect, pos);
-            func_ov003_0210ef20_inline_b(secondEffect, pos);
+            SetEffectWorldPosition(secondEffect, pos);
+            SetEffectSpawnPosition(secondEffect, pos);
             secondEffect->Enable();
             secondEffect->SetAlphaToMin();
         }

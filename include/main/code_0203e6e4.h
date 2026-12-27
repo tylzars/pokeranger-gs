@@ -959,7 +959,7 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    void func_ov002_020d1cec_inline(s32 a);
+    void ChangeState(s32 stateId);
 
     /* 10 */ class CFieldState *mState;
     /* 14 */ class CFieldContext *mContext;

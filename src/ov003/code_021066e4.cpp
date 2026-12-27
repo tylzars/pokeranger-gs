@@ -123,14 +123,14 @@ static inline u8 func_v0_inline6(SaveData *a, s32 b) {
     return func_v0_inline(a)->mCustomUpgradeLevels[b];
 }
 
-static inline void func_ov003_02106744_inline(struct CaptureSetup *p) {
-    p->mSeqKind = 0;
-    p->mCaptureBgIndex = 0xffff;
-    p->mWeather = 0;
-    p->mFlags = 0;
-    p->mUsesPartner = 1;
-    p->mTutorialIndex = 0;
-    p->mMessageIndex = 1;
+static inline void ResetCaptureSetup(struct CaptureSetup *setup) {
+    setup->mSeqKind = 0;
+    setup->mCaptureBgIndex = 0xffff;
+    setup->mWeather = 0;
+    setup->mFlags = 0;
+    setup->mUsesPartner = 1;
+    setup->mTutorialIndex = 0;
+    setup->mMessageIndex = 1;
 }
 #pragma opt_loop_invariants off
 static inline ActorAnim *GetTableGroupEntry(SkyCaptureGroupTable *table, s32 groupIndex, s32 entryIndex) {
@@ -197,7 +197,7 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     mHasLongIntro = FALSE;
     skyContext->mFlags &= ~0x1000;
     struct CaptureSetup *setup = &gCaptureData.mSetup;
-    func_ov003_02106744_inline(setup);
+    ResetCaptureSetup(setup);
     if (captureParam->mBarKind == 3) {
         setup->mFlags |= 1;
         skyContext->mFlags |= 0x1000;

@@ -90,8 +90,8 @@ void CFieldWildPokemon::ResetScriptAndParam() {
 
 void CFieldWildPokemon::Reset() {
     mUnk_bbc = 0;
-    mUnk_7fc = 0xc000;
-    mUnk_800 = 0x90000;
+    mRoamRadius = 0xc000;
+    mRoamRadiusSquared = 0x90000;
     mActionStep = 7;
     mStepTimer = 0;
     mPokeParam = NULL;
@@ -1190,19 +1190,19 @@ void CFieldWildPokemon::UpdateFallAttack(s32 elapsedFrames) {
     }
 }
 
-static inline s32 func_ov002_020fd168_mul(s32 a0, s64 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
+static inline s32 MulRounded(s32 value, s64 scale) {
+    return MUL_FIXED12_ROUNDED(value, scale);
 }
 
 static inline s32 UpdateFlyByAttack_inline2(const struct MtxFx22 &a0, u32 a1, s32 a2) {
-    s32 v1 = func_ov002_020fd168_mul(a0._[3], a1);
+    s32 v1 = MulRounded(a0._[3], a1);
     s32 v2 = FX_Mul(a2, a0._[1]);
     return v2 + v1;
 }
 
-static inline Unk020031acB func_ov002_020fd168_add(const Vec2 &a0, const Vec2 &a1) {
-    s32 x = a0.mX + a1.mX;
-    s32 y = a0.mY + a1.mY;
+static inline Unk020031acB AddVec2(const Vec2 &first, const Vec2 &second) {
+    s32 x = first.mX + second.mX;
+    s32 y = first.mY + second.mY;
     return Unk020031acB(x, y);
 }
 
@@ -1232,7 +1232,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             ahead.mY = distance;
             ahead.mY = UpdateFlyByAttack_inline2(rotation, ahead.mX, ahead.mY);
             playerPosition = player->GetPosition();
-            ahead = func_ov002_020fd168_add(*playerPosition, ahead);
+            ahead = AddVec2(*playerPosition, ahead);
             Unk020031acB toPoint = Sub2bd(ahead, *GetPosition());
             SetFacingAngle(FX_Atan2Idx(toPoint.mY, toPoint.mX));
             mMover.StartMoveByFrames_inline();

@@ -73,8 +73,8 @@ struct UnusedCommuCaptureBlock {
 
 // nothing reads the word, the block, the camera or the second touch data
 UnusedCommuCaptureWord gUnusedCommuCaptureWord;
-struct Unkov003_020fefb4B gCaptureTouchData;
-struct Unkov003_020fefb4B gUnusedCaptureTouchData;
+struct CaptureTouchDataBuffer gCaptureTouchData;
+struct CaptureTouchDataBuffer gUnusedCaptureTouchData;
 UnusedCommuCaptureBlock gUnusedCommuCaptureBlock;
 CameraHolder gUnusedCommuCaptureCamera;
 
@@ -409,7 +409,7 @@ s32 CCommuCaptureScene::Update() {
     aid = GetCommuDataManagerTwin()->GetAid();
     GetCommuDataManagerTwin();
     GetCaptureMemberData(aid)->mPlayerState = playerState;
-    gCaptureTouchData.mUnk_02 = GetCaptureMemberData(aid)->mPlayerState;
+    gCaptureTouchData.mPlayerState = GetCaptureMemberData(aid)->mPlayerState;
     if (GetCommuDataManagerTwin()->GetPlayerMode(GetCommuDataManagerTwin()->GetAid()) == 1) {
         CaptureData *state = &gCaptureData;
         NopPrint("DMODE : Field!\n");

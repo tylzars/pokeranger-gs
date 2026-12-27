@@ -503,7 +503,7 @@ void CLargeBmpMapBase::ReleaseData() {
     s32 unused3;
 
     mHeader = NULL;
-    mUnk_24.Unload();
+    mUnusedFile.Unload();
     if (mBlockBuffer != NULL) {
         FreeMemory(mBlockBuffer);
         mBlockBuffer = NULL;
@@ -1038,7 +1038,7 @@ void CLargeBmpMapLayerPlane::BuildCommandLists(s32 texAddress, s32 plttAddress, 
     transparent = isColor0Transparent != 0;
     texBase = texAddress;
     mSetupListSize = 0;
-    mUnk_7c = mTileListSize = 0;
+    mUnused7C = mTileListSize = 0;
     mPlttAddress = pltt;
     InitCommandList(&writer, mSetupList, 0x60);
     AddCommandListViewport(&writer, 0, 0, 0xff, 0xbf);

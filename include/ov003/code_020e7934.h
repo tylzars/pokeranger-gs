@@ -34,7 +34,7 @@ struct CaptureDeltaEcho {
 };
 
 struct CaptureDeltaFanTable {
-    /* 00 */ s32 mUnk_00[4][3];
+    /* 00 */ s32 mCornerIndices[4][3];
 };
 
 class CCaptureDeltaPolygon : public CDrawable {

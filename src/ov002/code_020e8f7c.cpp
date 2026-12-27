@@ -147,7 +147,7 @@ void CFieldEnemyPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon
 }
 
 void CFieldEnemyPokemonState::func_v7(s32 frameStep, CFieldPokemon *pokemon) {
-    pokemon->func_ov002_020f9ff8();
+    pokemon->ClearIconCode();
 }
 
 void CFieldEnemyPokemonState::Reset() {

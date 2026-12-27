@@ -14,13 +14,13 @@
 #include "fx_mtx44.h"
 
 FieldMapCollision::~FieldMapCollision() {
-    if (mUnk_34) {
-        delete[] mUnk_34;
-        mUnk_34 = NULL;
+    if (mSecondErclArray) {
+        delete[] mSecondErclArray;
+        mSecondErclArray = NULL;
     }
-    if (mUnk_30) {
-        delete[] mUnk_30;
-        mUnk_30 = NULL;
+    if (mFirstErclArray) {
+        delete[] mFirstErclArray;
+        mFirstErclArray = NULL;
     }
     if (mLineData) {
         delete[] mLineData;

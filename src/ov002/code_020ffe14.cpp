@@ -47,8 +47,8 @@
 #include "main/code_02010668.h"
 #include "fx_mtx44.h"
 
-static inline s32 func_ov002_020fffb4_inline_j(const u16 *a) {
-    return !a;
+static inline s32 IsNullCommand(const u16 *commandPos) {
+    return !commandPos;
 }
 
 CFieldPlayer::CFieldPlayer()
@@ -75,7 +75,7 @@ void CFieldPlayer::Update(s32 frames) {
                 SetAnim(8, 0);
                 mIdleFrames = 0;
             }
-        } else if (mAnimId == 8 && func_ov002_020fffb4_inline_j(mAnimPlayer.mCommandPos)) {
+        } else if (mAnimId == 8 && IsNullCommand(mAnimPlayer.mCommandPos)) {
             SetAnim(1, 0);
         } else {
             mIdleFrames = 0;
@@ -326,14 +326,14 @@ s32 CFieldPlayer::OnTouchReleased(CFieldContext *context, s32 touchX, s32 touchY
 
 void CFieldPlayer::OnTouchExited(CFieldContext *context, s32 touchX, s32 touchY) {}
 
-static inline BOOL func_ov002_02100890_inline(s32 a) {
-    return a != 0;
+static inline BOOL IsTimerRunning(s32 timer) {
+    return timer != 0;
 }
 
 s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, s32 invincibleFrames, s32 animId) {
     CFieldContext *context = gFieldContext;
-    if (mMoveState != 3 && mMoveState != 6 && context->GetGauge(-1) != 0 &&
-        !func_ov002_02100890_inline(mInvincibleTimer) && (mRideKind != 2 || mIsDashing == FALSE)) {
+    if (mMoveState != 3 && mMoveState != 6 && context->GetGauge(-1) != 0 && !IsTimerRunning(mInvincibleTimer) &&
+        (mRideKind != 2 || mIsDashing == FALSE)) {
         if (mRideKind >= 0 && mIsDashing != FALSE) {
             SaveBlock *saveData = gSaveData.GetSaveValue_inline();
             if (!saveData->mIsLeftButtonLocked && context->mMapKind == 0 && !saveData->mUnk_00_7) {

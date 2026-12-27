@@ -68,7 +68,8 @@ struct CapturePartyAssist {
     /* 000 */ u16 mPokemonId;
     /* 002 */ u16 mSkillIndex;
     /* 004 */ u16 mPower;
-    /* 006 */ u8 mUnk_06;
+// set, never read
+    /* 006 */ u8 mBoostFlags;
     /* 007 */ u8 pad_07[0x1];
     /* 008 */ s32 mX;
     /* 00c */ s32 mY;
@@ -91,7 +92,8 @@ struct CapturePartyAssist {
     /* 054 */ u8 mScriptStack[0x80];
     /* 0d4 */ s32 mScriptFileId;
     /* 0d8 */ CScriptData mScript[1];
-    /* 0f0 */ s32 mUnk_f0;
+// set, never read
+    /* 0f0 */ s32 mUnusedF0;
     /* 0f4 */ CPokemonSkill *mSkill;
     /* 0f8 */ CCaptureActor mActor;
     /* 2dc */ CActor *mEntryActor;

@@ -132,7 +132,7 @@ void CCaptureScene::LoadResourceBase() {
             scriptedContext->mPrevState = scriptedContext->mState;
             scriptedContext->mState = CAPTURE_STATE_NORMAL;
         }
-    } else if (context->func_ov003_020d40fc() == 0) {
+    } else if (context->HasCaptureFlag1() == 0) {
         mUnk_14 = &gCaptureNormalState;
         mUnk_14->Init(gCaptureContext);
         commuContext = gCaptureContext;

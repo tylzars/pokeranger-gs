@@ -54,7 +54,7 @@ s32 StopSeqArcSyscall(struct SeqArcFadeSyscallArgs *args);
 s32 StartStreamTwinSyscall(struct StreamPanSyscallArgs *args);
 s32 StartStreamSyscall(struct StreamPanSyscallArgs *args);
 s32 StopStreamSyscall(s32 *args);
-s32 func_ov002_02118b50(s32 *args);
+s32 LoadGroupOnThirdStateSyscall(s32 *args);
 s32 StartSeqArcTwinSyscall(s32 *args);
 s32 StopSeqArcTwinSyscall(struct SeqArcFadeSyscallArgs *args);
 s32 SaveSeqSyscall(void);

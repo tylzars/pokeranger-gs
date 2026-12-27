@@ -9,11 +9,11 @@ class CCommuCaptureContext;
 struct CaptureParentInfo;
 struct CaptureParentSnapshot;
 
-struct Unkov003_020fefb4B {
-    Unkov003_020fefb4B() {}
+struct CaptureTouchDataBuffer {
+    CaptureTouchDataBuffer() {}
 
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u8 mUnk_02;
+    /* 2 */ u8 mPlayerState;
     /* 3 */ u8 mPointCount;
     /* 4 */ u8 mPoints[0x10];
 };
@@ -49,7 +49,7 @@ public:
     virtual s32 GetParentInfoSize();
 
     /* 204 */ CCommuIcon *mCommuIcon;
-    /* 208 */ struct Unkov003_020fefb4B *mTouchData;
+    /* 208 */ struct CaptureTouchDataBuffer *mTouchData;
     /* 20c */ s32 mUnused20C;
     /* 210 */ BOOL mIsCapturing;
     /* 214 */ BOOL mIsCaptureLoaded;

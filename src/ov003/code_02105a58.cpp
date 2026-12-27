@@ -115,13 +115,13 @@ void CSkyCaptureState::Enter(CStaffrollContext *context) {
     self->mState = self->mNextState = 0;
 }
 
-static inline CCapturePlayer *func_ov003_02105c30_inline() {
+static inline CCapturePlayer *FindOwnPlayer() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        CCapturePlayer *p = gCapturePlayerManage->mPlayers[i];
-        if (p != NULL && p->mKind == 1) {
-            return p;
+        CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
+        if (player != NULL && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;
@@ -166,7 +166,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             if (gScreenFaders.GetBrightness(0) != 0) {
                 gScreenFaders.StartFadeIn(0, 1, 0);
             }
-            func_ov003_02105c30_inline()->InitResultValues();
+            FindOwnPlayer()->InitResultValues();
             gSoundManager.LoadSeqGroup(0x57);
             gSoundManager.StartSeq(0x56, 0);
             context->mCaptureContext->mState = CAPTURE_STATE_WIN;
@@ -194,7 +194,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                     if (touchPanel->mPressed == 0 && (u16) (pad->mPressed & 1) == 0) {
                         break;
                     }
-                    CCapturePlayer *player = func_ov003_02105c30_inline();
+                    CCapturePlayer *player = FindOwnPlayer();
                     if (player->mIsResultDone == FALSE) {
                         player->mIsSkipRequested = TRUE;
                     } else {

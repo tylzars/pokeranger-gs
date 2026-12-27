@@ -411,15 +411,15 @@ s32 MoveSkyPlayerWithDepthSyscall(MoveSkyPlayerWithDepthSyscallArgs *args) {
     return 0;
 }
 
-static inline void func_ov003_0210464c_inline_k(Vec2 *a0, s32 a1, s32 a2) {
-    a0->mX = a1;
-    a0->mY = a2;
+static inline void SetVec2Values(Vec2 *vector, s32 x, s32 y) {
+    vector->mX = x;
+    vector->mY = y;
 }
 
 s32 MoveSkyPlayerInArcSyscall(MoveTutorialTouchInArcSyscallArgs *args) {
     Vec2 goal;
 
-    func_ov003_0210464c_inline_k(&goal, args->mX << 0xc, args->mY << 0xc);
+    SetVec2Values(&goal, args->mX << 0xc, args->mY << 0xc);
     gCurrentSkyContext->mPlayer.StartArcMove(&goal, args->mArcHeight << 0xc, args->mFrames);
     return 0;
 }

@@ -126,12 +126,12 @@ void CCaptureCheckReleaseState::Proc(CCaptureContext *context, s32 frames) {
 
 CCaptureCheckReleaseState gCaptureCheckReleaseState;
 
-static inline CCapturePlayer *func_ov003_020fc174_inline() {
+static inline CCapturePlayer *FindPlayerZero() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *a = gCapturePlayerManage->mPlayers[i];
+        CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
 
-        if (a != NULL && a->mKind != 0 && a->mPlayerIndex == 0) {
-            return a;
+        if (player != NULL && player->mKind != 0 && player->mPlayerIndex == 0) {
+            return player;
         }
     }
     return NULL;
@@ -144,7 +144,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
     struct CaptureOutcome *outcome;
 
     gTouchInput.GetTouchPanel();
-    player = func_ov003_020fc174_inline();
+    player = FindPlayerZero();
     switch (mReleaseState) {
         case 0:
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {

@@ -81,8 +81,10 @@ public:
     /* 003a */ u8 pad_3a[0x2];
     /* 003c */ struct EnvEffectMaterial mMaterial;
     /* 0060 */ struct CommuTextQuad mQuad;
-    /* 0070 */ u16 mUnk_70;
-    /* 0072 */ u16 mUnk_72;
+// set, never read
+    /* 0070 */ u16 mWidth;
+// set, never read
+    /* 0072 */ u16 mHeight;
     /* 0074 */ s32 mPlayerNameLength;
     /* 0078 */ u8 mPlayerName[0x40];
     /* 00b8 */ struct CommuTextQueue mQueue;
@@ -109,7 +111,8 @@ public:
     /* 48 */ s32 mState;
     /* 4c */ u8 pad_4c[0x4];
     /* 50 */ BOOL mUsesFade;
-    /* 54 */ s32 mUnk_54;
+// set, never read
+    /* 54 */ s32 mUnused54;
     /* 58 */ class ScriptRunner mScriptRunner;
     /* 7c */ u8 mScriptStack[0x4];
 };

@@ -175,18 +175,18 @@ static inline void AddSkyCircleTriggerSyscall_inline(s32 a0, s32 a1, s32 a2, s32
     gCurrentSkyContext->mAreaTriggers->AddCircle(a0, b0, a4, a5);
 }
 
-static inline void func_ov003_02104d0c_inline_j(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Vec3 b0;
+static inline void AddAreaCircle(s32 index, s32 x, s32 y, s32 z, s32 isInverted, s32 functionName) {
+    struct Vec3 center;
 
-    b0.x = a1;
-    b0.y = a2;
-    b0.z = a3;
-    gCurrentSkyContext->mAreaTriggers->AddCircle(a0, b0, a4, a5);
+    center.x = x;
+    center.y = y;
+    center.z = z;
+    gCurrentSkyContext->mAreaTriggers->AddCircle(index, center, isInverted, functionName);
 }
 
 s32 AddSkyCircleTriggerSyscall(SkyCircleTriggerSyscallArgs *args) {
-    func_ov003_02104d0c_inline_j(args->mIndex, args->mCircle.x, args->mCircle.y, args->mCircle.z, args->mIsInverted,
-                                 args->mFunctionName);
+    AddAreaCircle(args->mIndex, args->mCircle.x, args->mCircle.y, args->mCircle.z, args->mIsInverted,
+                  args->mFunctionName);
     return 0;
 }
 
@@ -433,11 +433,11 @@ s32 SetSkySaveValueSyscall(IndexedValueSyscallArgs *args) {
 }
 
 s32 GetSkySaveArrayByteSyscall(s32 *args) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1c96[*args];
+    return gSaveData.GetSaveValue_inline()->mDictionaryReadStates[*args];
 }
 
 s32 SetSkySaveArrayByteSyscall(IndexedValueSyscallArgs *args) {
-    gSaveData.GetSaveValue_inline()->mUnk_1c96[args->mIndex] = args->mValue;
+    gSaveData.GetSaveValue_inline()->mDictionaryReadStates[args->mIndex] = args->mValue;
     return 0;
 }
 

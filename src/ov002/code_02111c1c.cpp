@@ -194,7 +194,7 @@ void CCommuFieldTargetClearState::ClearSelection() {
     mSelectedPokemon = (CFieldPokemon *) i;
     if (mPokemonCount > 0) {
         do {
-            mUnk_c4[i] = 0;
+            mSkillIds[i] = 0;
             i++;
         } while (i < mPokemonCount);
     }
@@ -302,7 +302,7 @@ void CCommuFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
                 return;
             }
             mTargetObject = (CFieldTargetObject *) source;
-            mUnk_2d4 = 0x801;
+            mUnused2D4 = 0x801;
             StartTargetClear();
             mSelectedPokemon->StartOutlineFlash(0x21f, -1);
             mLineHandle.mTargetLine.mUnk_0c = 0;
@@ -339,12 +339,12 @@ void CCommuFieldTargetClearState::CheckTouchRelease() {
 }
 
 void CCommuFieldTargetClearState::ResetWork() {
-    mUnk_2c8 = 0;
-    mUnk_c4[0] = 0;
+    mUnused2C8 = 0;
+    mSkillIds[0] = 0;
     mTargetObject = NULL;
     mIsPokemonTouched = FALSE;
-    mUnk_2d4 = 0;
-    mUnk_2c4 = 0;
+    mUnused2D4 = 0;
+    mUnused2C4 = 0;
     mPokemonCount = 0;
     mState = COMMU_TARGET_CLEAR_STATE_WAIT_LINE;
     mClearStep = COMMU_TARGET_CLEAR_STEP_NONE;

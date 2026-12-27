@@ -34,8 +34,8 @@ void CSkyEnvEffect::Update(s32 frames) {
     UpdatePositionAndAlpha();
 }
 
-static inline BOOL func_ov003_0210f248_flag(CSkyContext *a0) {
-    return (a0->mFlags & 0x2000) != 0;
+static inline BOOL IsRatiCaptureStarted(CSkyContext *context) {
+    return (context->mFlags & 0x2000) != 0;
 }
 
 static inline void UpdatePositionAndAlpha_inline(CSkyEnvEffect *a0, struct Vec3 a1) {
@@ -70,7 +70,7 @@ void CSkyEnvEffect::UpdatePositionAndAlpha() {
     pos.z += effectManage->mSpeed;
     pos.y = mSpawnPosY + effectManage->mOffsetY;
     UpdatePositionAndAlpha_inline(this, pos);
-    if (func_ov003_0210f248_flag(context) && pos.z > 0x80000) {
+    if (IsRatiCaptureStarted(context) && pos.z > 0x80000) {
         Disable();
         return;
     }
@@ -92,7 +92,7 @@ void CSkyEnvEffect::UpdatePositionAndAlpha() {
         } else {
             mAlpha = 0x1e;
         }
-        if (context->mMode != SKY_MODE_SKY && !func_ov003_0210f248_flag(context)) {
+        if (context->mMode != SKY_MODE_SKY && !IsRatiCaptureStarted(context)) {
             return;
         }
         if (AbsValue(pos.x) - 0x20000 > depth) {

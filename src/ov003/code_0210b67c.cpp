@@ -50,8 +50,8 @@ void CSkyDirectionActor::Update(s32 frames) {
 
 extern "C" s32 SetScaleMatrix2x2(void *a0, s32 a1, s32 a2);
 
-static inline s32 func_ov003_0210b824_inline(CActor *a0) {
-    return a0->mAnimPlayer.mHeight;
+static inline s32 GetAnimHeight(CActor *actor) {
+    return actor->mAnimPlayer.mHeight;
 }
 
 void CSkyDirectionActor::Draw() {
@@ -97,7 +97,7 @@ void CSkyDirectionActor::Draw() {
     position = GetPosition();
     screenX = position->mX + mAnimPlayer.mOffset.mX >> 0xc;
     screenY = position->mY + mAnimPlayer.mOffset.mY -
-                  (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov003_0210b824_inline(this)) >>
+                  (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + GetAnimHeight(this)) >>
               0xc;
     SetScaleMatrix2x2(matrix, mDrawImp.mScaleX, mDrawImp.mScaleY);
     fromCenterY = screenY - 0x60;

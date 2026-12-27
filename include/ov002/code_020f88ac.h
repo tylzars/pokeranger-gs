@@ -74,8 +74,9 @@ public:
     /* 20 */ s32 mMaxCellX;
     /* 24 */ s32 mMinCellY;
     /* 28 */ s32 mMaxCellY;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 *mUnk_30;
-    /* 34 */ s32 *mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 2c */ s32 mErclCount;
+    /* 30 */ s32 *mFirstErclArray;
+    /* 34 */ s32 *mSecondErclArray;
+// set, never read
+    /* 38 */ s32 mUnused38;
 };

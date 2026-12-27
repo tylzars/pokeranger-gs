@@ -37,8 +37,8 @@ s32 CFieldTargetObjectFallVertical::UpdateTargetObject(s32 frames) {
 void CFieldTargetObjectFallVertical::UpdateFromCommuState(CFieldContext *context, s32 commuState,
                                                           CCommuDataManager *commuData) {}
 
-static inline BOOL func_ov002_020f5d08_inline(s32 a) {
-    return (a & FIELD_SHAPE_ENABLED) != 0;
+static inline BOOL IsShapeEnabled(s32 shapeFlags) {
+    return (shapeFlags & FIELD_SHAPE_ENABLED) != 0;
 }
 
 void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
@@ -89,7 +89,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
                 SetState(0, -1);
                 return;
             }
-            if (!func_ov002_020f5d08_inline(mAreaShape.mFlags)) {
+            if (!IsShapeEnabled(mAreaShape.mFlags)) {
                 return;
             }
             CFieldPlayer *player = fieldContext->GetPlayer(-1);

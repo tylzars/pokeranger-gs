@@ -49,5 +49,5 @@ struct CaptureDeltaManage {
 };
 
 struct CaptureDeltaCrossTable {
-    /* 00 */ s32 mUnk_00[2][4];
+    /* 00 */ s32 mCornerIndices[2][4];
 };

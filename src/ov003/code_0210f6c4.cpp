@@ -90,10 +90,10 @@ void CSkyEnemyObjectManage::UpdateActors(s32 frames) {
     mUpdatingEnemyId = -1;
 }
 
-static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct Vec3 a1) {
-    a0->mWorldPosition.x = a1.x;
-    a0->mWorldPosition.y = a1.y;
-    a0->mWorldPosition.z = a1.z;
+static inline void SetEnemyPositionWords(CSkyEnemyObject *enemy, struct Vec3 position) {
+    enemy->mWorldPosition.x = position.x;
+    enemy->mWorldPosition.y = position.y;
+    enemy->mWorldPosition.z = position.z;
 }
 
 CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, s32 x, s32 y, s32 z, s32 addPattern,
@@ -138,7 +138,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, 
         enemy->mHomePos.x = position.x;
         enemy->mHomePos.y = position.y;
         enemy->mHomePos.z = position.z;
-        func_ov003_0210f810_inline_b(enemy, position);
+        SetEnemyPositionWords(enemy, position);
         enemy->mViewDepth = enemy->mCamera->GetViewDepth((Vec3 *) &position);
         switch (addPattern) {
             case SKY_ENEMY_ADD_FLY_DEPTH:

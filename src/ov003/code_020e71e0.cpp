@@ -117,13 +117,13 @@ s32 CCaptureCircle::SetupDraw(s32 depth, Vec2 *view) {
     return 1;
 }
 
-static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
+static inline void SetPolygonAttr(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
     reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
 
 void CCaptureCircle::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    func_ov003_020e7488_inline0(0, 0, 3, mPolygonId, mAlpha, 0);
+    SetPolygonAttr(0, 0, 3, mPolygonId, mAlpha, 0);
     G3_Color(mColor);
     G3_Begin(2);
     struct LineSegment *p = mSegments;

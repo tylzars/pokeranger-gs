@@ -139,7 +139,7 @@ BOOL CCaptureNormalState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
         case 1:
             if (context->IsSinglePlay() != FALSE) {
                 if (gScreenFaders.IsFading(0) == FALSE) {
-                    if (context->IsSinglePlay() == FALSE && context->func_ov003_020d40fc() != FALSE) {
+                    if (context->IsSinglePlay() == FALSE && context->HasCaptureFlag1() != FALSE) {
                         context->StartCaptureSeq(gCaptureData.mSetup.mSeqKind);
                     }
                     pokemonManage->SetAiEnabled(1);
@@ -150,7 +150,7 @@ BOOL CCaptureNormalState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                 }
             } else {
                 if (gScreenFaders.IsFading(0) == FALSE) {
-                    if (context->IsSinglePlay() == FALSE && context->func_ov003_020d40fc() != FALSE) {
+                    if (context->IsSinglePlay() == FALSE && context->HasCaptureFlag1() != FALSE) {
                         context->StartCaptureSeq(gCaptureData.mSetup.mSeqKind);
                     }
                     pokemonManage->SetAiEnabled(1);

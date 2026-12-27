@@ -264,38 +264,38 @@ FieldMapParams *CCommuContext::GetMapParams() {
     return (FieldMapParams *) mMapParams;
 }
 
-static inline BOOL func_ov002_02110668_inline2() {
+static inline BOOL IsQuestStateSet() {
     return gCommuData.mQuestState != 0;
 }
 
-static inline BOOL func_ov002_02110668_inline3() {
+static inline BOOL HasSignalBit2() {
     return (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
 }
 
-static inline BOOL func_ov002_02110668_inline4() {
+static inline BOOL IsPlayerTextShown() {
     return gCommuData.mShowsPlayerText == 1;
 }
 
-static inline void func_ov002_02110668_inline(Vec2 &a, long b) {
-    a.mX = gCommuData.mPlayers[b].mPlayerState.mPosition[0] << 12;
-    a.mY = gCommuData.mPlayers[b].mPlayerState.mPosition[1] << 12;
+static inline void GetPlayerStatePosition(Vec2 &position, long aid) {
+    position.mX = gCommuData.mPlayers[aid].mPlayerState.mPosition[0] << 12;
+    position.mY = gCommuData.mPlayers[aid].mPlayerState.mPosition[1] << 12;
 }
 
-static inline s32 func_ov002_02110668_inline6(long a) {
-    return gCommuData.mPlayers[a].mPlayerState.mAngle;
+static inline s32 GetPlayerStateAngle(long aid) {
+    return gCommuData.mPlayers[aid].mPlayerState.mAngle;
 }
 
-static inline void func_ov002_02110668_inline5(Vec2 &a, s32 b, s32 c) {
-    a.mX = b;
-    a.mY = c;
+static inline void SetVec2(Vec2 &vector, s32 x, s32 y) {
+    vector.mX = x;
+    vector.mY = y;
 }
 
-static inline const CommuPlayerState *func_ov002_02110668_inline7(int a) {
-    return &gCommuData.mPlayers[a].mPlayerState;
+static inline const CommuPlayerState *GetConstPlayerState(int aid) {
+    return &gCommuData.mPlayers[aid].mPlayerState;
 }
 
-static inline s32 func_ov002_02110668_inline8(const CommuPlayerState *a) {
-    return a->mState & 0x7f;
+static inline s32 GetStateKindOf(const CommuPlayerState *state) {
+    return state->mState & 0x7f;
 }
 
 void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData) {
@@ -305,9 +305,9 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
     for (u32 i = 0; i < 4; i++) {
         CCommuPlayer *player = (CCommuPlayer *) GetActor(i);
         if (player != NULL && player->mEnabled) {
-            if (!func_ov002_02110668_inline2() || func_ov002_02110668_inline3()) {
+            if (!IsQuestStateSet() || HasSignalBit2()) {
                 if (i != aid) {
-                    if (func_ov002_02110668_inline4() && isQuestRunning) {
+                    if (IsPlayerTextShown() && isQuestRunning) {
                         player->ShowText();
                     } else {
                         player->HideText();
@@ -315,11 +315,11 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                 }
                 if (i != aid && gCommuData.mPlayers[(int) i].mIsReceived != 0) {
                     s32 moveState = player->mMoveState;
-                    switch (func_ov002_02110668_inline8(func_ov002_02110668_inline7(i))) {
+                    switch (GetStateKindOf(GetConstPlayerState(i))) {
                         case 1: {
                             player->ResetColorAndTimers();
                             Vec2 walkGoal;
-                            func_ov002_02110668_inline(walkGoal, i);
+                            GetPlayerStatePosition(walkGoal, i);
                             player->SetFacingMode(1, NULL);
                             player->mMover.StartMoveByFrames(&walkGoal, (s16) gCommuData.mMoveFrameCount);
                             player->SetAnim(2, 0);
@@ -327,7 +327,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                         }
                         case 10: {
                             Vec2 moveGoal;
-                            func_ov002_02110668_inline(moveGoal, i);
+                            GetPlayerStatePosition(moveGoal, i);
                             player->SetFacingMode(1, NULL);
                             player->mMover.StartMoveByFrames(&moveGoal, (s16) gCommuData.mMoveFrameCount);
                             player->SetAnim(2, 0);
@@ -336,22 +336,22 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                         case 0: {
                             player->ResetColorAndTimers();
                             Vec2 position;
-                            func_ov002_02110668_inline(position, i);
+                            GetPlayerStatePosition(position, i);
                             player->SetFacingMode(0, NULL);
-                            player->mUnk_894 = position;
+                            player->mPlacedPosition = position;
                             player->SetPosition(&position);
-                            player->SetFacingAngle(func_ov002_02110668_inline6(i));
+                            player->SetFacingAngle(GetPlayerStateAngle(i));
                             player->StopMoving();
                             break;
                         }
                         case 4: {
                             player->ResetColorAndTimers();
                             Vec2 capturePosition;
-                            func_ov002_02110668_inline(capturePosition, i);
+                            GetPlayerStatePosition(capturePosition, i);
                             player->SetFacingMode(0, NULL);
-                            player->mUnk_894 = capturePosition;
+                            player->mPlacedPosition = capturePosition;
                             player->SetPosition(&capturePosition);
-                            player->SetFacingAngle(func_ov002_02110668_inline6(i));
+                            player->SetFacingAngle(GetPlayerStateAngle(i));
                             player->SetCapturing();
                             break;
                         }
@@ -362,10 +362,10 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                                     29, context->ComputeDistanceVolume(player->GetPosition(), 48, 96, 0x260));
                             }
                             Vec2 knockGoal;
-                            func_ov002_02110668_inline(knockGoal, i);
+                            GetPlayerStatePosition(knockGoal, i);
                             player->SetFacingMode(0, NULL);
                             player->mMover.StartMoveByFrames(&knockGoal, (s16) gCommuData.mMoveFrameCount);
-                            player->SetFacingAngle(func_ov002_02110668_inline6(i));
+                            player->SetFacingAngle(GetPlayerStateAngle(i));
                             player->mMoveStateTimer = 10;
                             player->StartKnockBack();
                             break;
@@ -373,29 +373,29 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                         case 5: {
                             player->ResetColorAndTimers();
                             Vec2 gameOverPosition;
-                            func_ov002_02110668_inline(gameOverPosition, i);
+                            GetPlayerStatePosition(gameOverPosition, i);
                             player->SetFacingMode(0, NULL);
-                            player->mUnk_894 = gameOverPosition;
+                            player->mPlacedPosition = gameOverPosition;
                             player->SetPosition(&gameOverPosition);
                             player->SetAnim(64, 0);
-                            player->SetFacingAngle(func_ov002_02110668_inline6(i));
+                            player->SetFacingAngle(GetPlayerStateAngle(i));
                             break;
                         }
                         case 9: {
                             player->ResetColorAndTimers();
                             Vec2 clearingPosition;
-                            func_ov002_02110668_inline(clearingPosition, i);
-                            player->mUnk_894 = clearingPosition;
+                            GetPlayerStatePosition(clearingPosition, i);
+                            player->mPlacedPosition = clearingPosition;
                             player->SetPosition(&clearingPosition);
                             player->SetFacingMode(1, NULL);
                             player->StopMoving();
-                            (player)->SetClearingObject(func_ov002_02110668_inline6(i) + 0x20000000);
+                            (player)->SetClearingObject(GetPlayerStateAngle(i) + 0x20000000);
                             break;
                         }
                     }
                     player->Update(elapsedFrames);
-                    func_ov002_02110668_inline5(player->mUnk_89c, player->GetPosition()->mX, player->GetPosition()->mY);
-                    player->mUnk_8a8 = player->mFacingAngle;
+                    SetVec2(player->mLastPosition, player->GetPosition()->mX, player->GetPosition()->mY);
+                    player->mLastFacingAngle = player->mFacingAngle;
                     continue;
                 }
             } else {

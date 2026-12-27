@@ -169,11 +169,11 @@ s32 CSkyObjMessage::CDrawWindow::SetupDraw(s32 depth, Vec2 *a2) {
     return 1;
 }
 
-static inline void func_ov003_02115f94_inline3(s16 a0, s16 a1, s16 a2, s16 a3) {
-    G3_Vtx(a0, a1, 0);
-    G3_VtxXY(a2, a1);
-    G3_VtxXY(a2, a3);
-    G3_VtxXY(a0, a3);
+static inline void DrawQuadVertices(s16 left, s16 top, s16 right, s16 bottom) {
+    G3_Vtx(left, top, 0);
+    G3_VtxXY(right, top);
+    G3_VtxXY(right, bottom);
+    G3_VtxXY(left, bottom);
 }
 
 void CSkyObjMessage::CDrawWindow::SubmitDraw(IDrawableListener *listener) {
@@ -192,7 +192,7 @@ void CSkyObjMessage::CDrawWindow::SubmitDraw(IDrawableListener *listener) {
     for (s32 i = 0; i < 4; i++) {
         s16 halfHeight = gSkyMessageEndHalfHeights[i];
 
-        func_ov003_02115f94_inline3(-i, -halfHeight, -(i + 1), halfHeight);
+        DrawQuadVertices(-i, -halfHeight, -(i + 1), halfHeight);
     }
     G3_End();
     G3_Translate(boxWidth, 0, 0);
@@ -200,7 +200,7 @@ void CSkyObjMessage::CDrawWindow::SubmitDraw(IDrawableListener *listener) {
     for (s32 i = 0; i < 4; i++) {
         s16 halfHeight = gSkyMessageEndHalfHeights[i];
 
-        func_ov003_02115f94_inline3(i, -halfHeight, i + 1, halfHeight);
+        DrawQuadVertices(i, -halfHeight, i + 1, halfHeight);
     }
     G3_End();
 }

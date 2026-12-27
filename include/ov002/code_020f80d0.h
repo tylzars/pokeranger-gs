@@ -15,9 +15,12 @@ struct FieldCollisionBlock {
     /* 00 */ s32 mMagic;
     /* 04 */ s32 mSize;
     /* 08 */ u8 pad_08[0x8];
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
+// set, never read
+    /* 10 */ u32 mFirstOffset;
+// set, never read
+    /* 14 */ u32 mSecondOffset;
+// set, never read
+    /* 18 */ u32 mThirdOffset;
 };
 
 // The empty-constructed form of FieldCollisionLine that the array is allocated with.

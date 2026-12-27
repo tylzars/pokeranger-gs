@@ -50,13 +50,13 @@
 #include "main/code_02023108.h"
 #include "ov002/code_020d8404_ov002.h"
 
-static inline void func_ov002_0210173c_inline(Vec2 &c, const Vec2 &a, const Vec2 &b) {
-    c.mX = a.mX - b.mX;
-    c.mY = a.mY - b.mY;
+static inline void SubVec2Into(Vec2 &result, const Vec2 &first, const Vec2 &second) {
+    result.mX = first.mX - second.mX;
+    result.mY = first.mY - second.mY;
 }
 
-static inline s32 func_ov002_0210173c_inline2(Vec2 a) {
-    return ComputeApproxLength(a.mX, a.mY);
+static inline s32 GetVectorLength(Vec2 offset) {
+    return ComputeApproxLength(offset.mX, offset.mY);
 }
 
 s32 CFieldPlayerControl::IsTouchHit(s32 touchX, s32 touchY) {
@@ -207,8 +207,8 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
                 CFieldNpc *npc = (CFieldNpc *) npcs->GetActor(index);
                 if (npc->mEnabled) {
                     Vec2 offset;
-                    func_ov002_0210173c_inline(offset, *npc->GetPosition(), position);
-                    s32 distance = func_ov002_0210173c_inline2(offset);
+                    SubVec2Into(offset, *npc->GetPosition(), position);
+                    s32 distance = GetVectorLength(offset);
                     if (distance < npcDistance && distance <= reach + npc->mTouchRadius) {
                         u16 angle = FX_Atan2Idx(offset.mY, offset.mX) - facing;
                         if (angle <= 0x2000 || angle >= 0xe000) {
@@ -230,8 +230,8 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
                 CFieldTargetObject *targetObject = targetObjects->GetActor(index);
                 if (targetObject->mEnabled && targetObject->GetTouchRadius() > 0) {
                     Vec2 offset;
-                    func_ov002_0210173c_inline(offset, *targetObject->GetPosition(), position);
-                    s32 distance = func_ov002_0210173c_inline2(offset);
+                    SubVec2Into(offset, *targetObject->GetPosition(), position);
+                    s32 distance = GetVectorLength(offset);
                     if (distance < targetDistance && distance <= reach + targetObject->GetTouchRadius()) {
                         u16 angle = FX_Atan2Idx(offset.mY, offset.mX) - facing;
                         if (angle <= 0x2000 || angle >= 0xe000) {
@@ -276,29 +276,29 @@ void CFieldPlayerControl::AddButtonable(CFieldContext *context) {
     gFieldButtonManage.Add(&mButtonable, TRUE);
 }
 
-static inline s32 func_ov002_02101bac_inline3(s32 a, s32 b, s32 c) {
-    if (a < b) {
-        a = b;
-    } else if (a > c) {
-        a = c;
+static inline s32 ClampValue(s32 value, s32 minValue, s32 maxValue) {
+    if (value < minValue) {
+        value = minValue;
+    } else if (value > maxValue) {
+        value = maxValue;
     }
-    return a;
+    return value;
 }
 
-static inline void func_ov002_02101bac_inline4(Vec2 &c, const Vec2 &a, const Vec2 &b) {
-    s32 d = a.mX + b.mX;
-    s32 e = a.mY + b.mY;
-    c.mX = d;
-    c.mY = e;
+static inline void AddVec2Into(Vec2 &result, const Vec2 &first, const Vec2 &second) {
+    s32 sumX = first.mX + second.mX;
+    s32 sumY = first.mY + second.mY;
+    result.mX = sumX;
+    result.mY = sumY;
 }
 
-static inline void func_ov002_02101bac_inline5(Vec2 &c, s32 a, s32 b) {
-    c.mX = a;
-    c.mY = b;
+static inline void SetVec2(Vec2 &vector, s32 x, s32 y) {
+    vector.mX = x;
+    vector.mY = y;
 }
 
-static inline s32 func_ov002_02101bac_inline6(Vec2 a) {
-    return ComputeApproxLength(a.mX, a.mY);
+static inline s32 GetVectorLengthTwin(Vec2 vector) {
+    return ComputeApproxLength(vector.mX, vector.mY);
 }
 
 s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
@@ -324,7 +324,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
     move.mY = 0;
     switch (context->GetPlayer(-1)->mMoveState) {
         case 3:
-            func_ov002_02101bac_inline4(move, *mPlayer->GetPosition(), mPlayer->mMoveVelocity);
+            AddVec2Into(move, *mPlayer->GetPosition(), mPlayer->mMoveVelocity);
             if (mPlayer->mMoveVelocity.mX != 0 || mPlayer->mMoveVelocity.mY != 0) {
                 mPlayer->mSpeed = 0x3800;
             }
@@ -356,7 +356,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                 move = mTouchDirection;
                 inputKind = 1;
             }
-            s32 length = func_ov002_02101bac_inline6(move);
+            s32 length = GetVectorLengthTwin(move);
             s32 speed;
             switch (mPlayer->mRideKind) {
                 case 0:
@@ -536,10 +536,9 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         isMoving = TRUE;
-                        s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mX - 0x8000),
-                                                                 -carrySpeed, carrySpeed);
+                        s32 offset = ClampValue(-((u16) mPlayer->GetPosition()->mX - 0x8000), -carrySpeed, carrySpeed);
                         mPlayer->SetPositionXY(offset + mPlayer->GetPosition()->mX, mPlayer->GetPosition()->mY);
-                        func_ov002_02101bac_inline5(move, 0, -carrySpeed);
+                        SetVec2(move, 0, -carrySpeed);
                         speed = carrySpeed;
                         break;
                     }
@@ -547,10 +546,9 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         isMoving = TRUE;
-                        s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mY - 0x8000),
-                                                                 -carrySpeed, carrySpeed);
+                        s32 offset = ClampValue(-((u16) mPlayer->GetPosition()->mY - 0x8000), -carrySpeed, carrySpeed);
                         mPlayer->SetPositionXY(mPlayer->GetPosition()->mX, offset + mPlayer->GetPosition()->mY);
-                        func_ov002_02101bac_inline5(move, carrySpeed, 0);
+                        SetVec2(move, carrySpeed, 0);
                         speed = carrySpeed;
                         break;
                     }
@@ -558,10 +556,9 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         isMoving = TRUE;
-                        s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mX - 0x8000),
-                                                                 -carrySpeed, carrySpeed);
+                        s32 offset = ClampValue(-((u16) mPlayer->GetPosition()->mX - 0x8000), -carrySpeed, carrySpeed);
                         mPlayer->SetPositionXY(offset + mPlayer->GetPosition()->mX, mPlayer->GetPosition()->mY);
-                        func_ov002_02101bac_inline5(move, 0, carrySpeed);
+                        SetVec2(move, 0, carrySpeed);
                         speed = carrySpeed;
                         break;
                     }
@@ -569,10 +566,9 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         isMoving = TRUE;
-                        s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mY - 0x8000),
-                                                                 -carrySpeed, carrySpeed);
+                        s32 offset = ClampValue(-((u16) mPlayer->GetPosition()->mY - 0x8000), -carrySpeed, carrySpeed);
                         mPlayer->SetPositionXY(mPlayer->GetPosition()->mX, offset + mPlayer->GetPosition()->mY);
-                        func_ov002_02101bac_inline5(move, -carrySpeed, 0);
+                        SetVec2(move, -carrySpeed, 0);
                         speed = carrySpeed;
                         break;
                     }
@@ -580,7 +576,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
-                        func_ov002_02101bac_inline5(move, diagonal, -diagonal);
+                        SetVec2(move, diagonal, -diagonal);
                         speed = carrySpeed;
                         isMoving = TRUE;
                         break;
@@ -589,7 +585,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
-                        func_ov002_02101bac_inline5(move, diagonal, diagonal);
+                        SetVec2(move, diagonal, diagonal);
                         speed = carrySpeed;
                         isMoving = TRUE;
                         break;
@@ -598,7 +594,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
-                        func_ov002_02101bac_inline5(move, -diagonal, diagonal);
+                        SetVec2(move, -diagonal, diagonal);
                         speed = carrySpeed;
                         isMoving = TRUE;
                         break;
@@ -607,7 +603,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
-                        func_ov002_02101bac_inline5(move, -diagonal, -diagonal);
+                        SetVec2(move, -diagonal, -diagonal);
                         speed = carrySpeed;
                         isMoving = TRUE;
                         break;
@@ -630,7 +626,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                 isMoving = TRUE;
             }
             if (isMoving) {
-                speed = func_ov002_02101bac_inline6(move);
+                speed = GetVectorLengthTwin(move);
             }
             mPlayer->mAnimSpeed = 0x1000;
             switch (mPlayer->mRideKind) {

@@ -22,13 +22,13 @@ s32 NopFieldSyscall246(void);
 s32 GetPartyObjectIdSyscall(struct NthPokemonSyscallArgs *args);
 s32 NopFieldSyscall249(void);
 s32 NopFieldSyscall250(void);
-s32 func_ov002_0211be48(void);
+s32 SetShowsPartnerSyscall(void);
 s32 NopFieldSyscall252(void);
 s32 NopFieldSyscall253(void);
 s32 SuspendPokemonStateSyscall(s32 *args);
 s32 ResumePokemonStateSyscall(s32 *args);
-s32 func_ov002_0211bf7c(void);
-s32 func_ov002_0211bfa0(void);
+s32 SetShowsPartnerTwinSyscall(void);
+s32 ClearShowsPartnerSyscall(void);
 
 /* script system calls */
 s32 ShowPlayerIconSyscall(void);

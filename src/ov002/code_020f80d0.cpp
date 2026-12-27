@@ -145,8 +145,8 @@ BOOL FieldCollisionList::CollideCircle(struct Segment *segment, s32 radius, s32 
     return FALSE;
 }
 
-static inline s32 func_ov002_020f83c4_len(struct Vec2 v) {
-    return ComputeApproxLength(v.mX, v.mY);
+static inline s32 GetVectorLength(struct Vec2 vector) {
+    return ComputeApproxLength(vector.mX, vector.mY);
 }
 
 BOOL FieldCollisionList::PushCircleOut(struct Vec2 *position, s32 radius, struct Vec2 *outPosition) {
@@ -175,7 +175,7 @@ BOOL FieldCollisionList::PushCircleOut(struct Vec2 *position, s32 radius, struct
             }
         }
         if (hit != 0) {
-            s32 len = func_ov002_020f83c4_len(normalSum);
+            s32 len = GetVectorLength(normalSum);
             if (len > 0) {
                 normalSum.mX = (((s64) normalSum.mX << 0xc) / len);
                 normalSum.mY = (((s64) normalSum.mY << 0xc) / len);
@@ -225,18 +225,18 @@ FieldMapCollision *CreateFieldMapCollision(s32 address, s32 fileSize) {
     if (address >= fileEnd || obclBlock->mMagic != FIELD_COLLISION_OBCL_TAG) {
         obclBlock = NULL;
     } else {
-        obclBlock->mUnk_10 += address;
-        obclBlock->mUnk_14 += address;
-        obclBlock->mUnk_18 += address;
+        obclBlock->mFirstOffset += address;
+        obclBlock->mSecondOffset += address;
+        obclBlock->mThirdOffset += address;
         address += obclBlock->mSize;
     }
     erclBlock = (struct FieldCollisionBlock *) address;
     if (address >= fileEnd || erclBlock->mMagic != FIELD_COLLISION_ERCL_TAG) {
         erclBlock = NULL;
     } else {
-        erclBlock->mUnk_10 += address;
-        erclBlock->mUnk_14 += address;
-        erclBlock->mUnk_18 += address;
+        erclBlock->mFirstOffset += address;
+        erclBlock->mSecondOffset += address;
+        erclBlock->mThirdOffset += address;
     }
     return new FieldMapCollision(collisionData, obclBlock, erclBlock);
 }
@@ -249,7 +249,7 @@ FieldMapCollision::FieldMapCollision(struct FieldCollisionData *data, struct Fie
     mObclBlock = obclBlock;
     mErclBlock = erclBlock;
     mLineData = NULL;
-    mUnk_38 = 0;
+    mUnused38 = 0;
     if (data) {
         mCellTableSize = data->mGrid->mCellTableSize;
         mHashFactorX = data->mGrid->mHashFactorX;
@@ -276,15 +276,15 @@ FieldMapCollision::FieldMapCollision(struct FieldCollisionData *data, struct Fie
         }
     }
     if (mErclBlock != NULL) {
-        mUnk_2c = 2;
-        mUnk_30 = new s32[mUnk_2c];
-        MI_CpuFill8(mUnk_30, 0, mUnk_2c * 4);
-        mUnk_34 = new s32[mUnk_2c];
-        MI_CpuFill8(mUnk_34, 0, mUnk_2c * 4);
+        mErclCount = 2;
+        mFirstErclArray = new s32[mErclCount];
+        MI_CpuFill8(mFirstErclArray, 0, mErclCount * 4);
+        mSecondErclArray = new s32[mErclCount];
+        MI_CpuFill8(mSecondErclArray, 0, mErclCount * 4);
     } else {
-        mUnk_2c = 0;
-        mUnk_30 = NULL;
-        mUnk_34 = NULL;
+        mErclCount = 0;
+        mFirstErclArray = NULL;
+        mSecondErclArray = NULL;
     }
 }
 

@@ -1143,7 +1143,7 @@ s32 StopStreamSyscall(s32 *args) {
     return 0;
 }
 
-s32 func_ov002_02118b50(s32 *args) {
+s32 LoadGroupOnThirdStateSyscall(s32 *args) {
     gSoundManager.func_02021d0c(args[0]);
     return 0;
 }

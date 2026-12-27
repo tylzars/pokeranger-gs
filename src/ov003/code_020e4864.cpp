@@ -720,9 +720,9 @@ inline u32 CCaptureStylerLine::GetLoopStartIndex() {
     return r;
 }
 
-static inline void func_ov003_020e5580_set(struct Vec2 *p, s32 x, s32 y) {
-    p->mX = x;
-    p->mY = y;
+static inline void SetVec2Values(struct Vec2 *vector, s32 x, s32 y) {
+    vector->mX = x;
+    vector->mY = y;
 }
 
 void CCaptureStylerLine::CloseLoop(CCaptureCircle *circle) {
@@ -746,8 +746,7 @@ void CCaptureStylerLine::CloseLoop(CCaptureCircle *circle) {
     segments[mLoopSegmentCount].mEnd = segments[0].mStart;
     u16 angle = FX_Atan2Idx(segments[mLoopSegmentCount].mEnd.mY - segments[mLoopSegmentCount].mStart.mY,
                             segments[mLoopSegmentCount].mEnd.mX - segments[mLoopSegmentCount].mStart.mX);
-    func_ov003_020e5580_set(&sinCos[mLoopSegmentCount], FX_SinCosTable_[(angle >> 4) * 2],
-                            FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+    SetVec2Values(&sinCos[mLoopSegmentCount], FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
     circle->mSegmentCount = mLoopSegmentCount + 1;
     if (mLinkedLine != NULL) {
         circle->mLinkKind = CAPTURE_LOOP_LINK_LINKED;

@@ -75,7 +75,8 @@ public:
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
 
-    /* 4 */ s32 mUnk_04;
+// set, never read
+    /* 4 */ s32 mUnused04;
 };
 
 extern class CFieldNormalState gFieldNormalState;

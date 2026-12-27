@@ -112,20 +112,20 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     mFreesEffectTexture = FALSE;
 }
 
-static inline s32 func_ov002_020e71a8_inline2(s32 a) {
-    return (a << 12) / 64;
+static inline s32 ToShadowScale(s32 paramScale) {
+    return (paramScale << 12) / 64;
 }
 
-static inline BOOL func_ov002_020e71a8_inline() {
-    s32 a = gEnvEffectManage.LoadEffectTextureAsync(0x7e);
-    return gEnvEffectManage.mCache.FinishTextureLoad(a) == TRUE &&
-           gEnvEffectManage.mCache.FinishPaletteLoad(a + 1) == TRUE;
+static inline BOOL LoadAndFinishEffectFiles() {
+    s32 dataId = gEnvEffectManage.LoadEffectTextureAsync(0x7e);
+    return gEnvEffectManage.mCache.FinishTextureLoad(dataId) == TRUE &&
+           gEnvEffectManage.mCache.FinishPaletteLoad(dataId + 1) == TRUE;
 }
 
-static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Vec2 *c) {
-    FieldMapCollision *d = a->mMapCollision;
-    return d->SweepCircle(a->GetPlayer(-1)->GetPosition(), c, b->mCollisionRadius,
-                          FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
+static inline BOOL IsPathFromPlayerBlocked(CFieldContext *context, CFieldPlayer *player, struct Vec2 *goal) {
+    FieldMapCollision *mapCollision = context->mMapCollision;
+    return mapCollision->SweepCircle(context->GetPlayer(-1)->GetPosition(), goal, player->mCollisionRadius,
+                                     FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 
 void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frameStep) {
@@ -166,7 +166,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
                                   partnerParam->mBodyHeight);
             context->GetCompanions(-1)->AddFollower(partner);
-            partner->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(partnerParam->mShadowScale));
+            partner->func_ov002_020e71a8_inline(ToShadowScale(partnerParam->mShadowScale));
             partner->ShowShadow();
             mState = 2;
             return;
@@ -183,21 +183,21 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             besidePlayer.mX += 0x10000;
             besidePlayer.mY += 0x10000;
             mSideIndex = 0;
-            if (!func_ov002_020e71a8_inline3(context, context->GetPlayer(-1), &besidePlayer)) {
+            if (!IsPathFromPlayerBlocked(context, context->GetPlayer(-1), &besidePlayer)) {
                 return;
             }
             besidePlayer = *context->GetPlayer(-1)->GetPosition();
             besidePlayer.mX -= 0x10000;
             besidePlayer.mY += 0x10000;
-            if (func_ov002_020e71a8_inline3(context, context->GetPlayer(-1), &besidePlayer)) {
+            if (IsPathFromPlayerBlocked(context, context->GetPlayer(-1), &besidePlayer)) {
                 besidePlayer = *context->GetPlayer(-1)->GetPosition();
                 besidePlayer.mX += 0x10000;
                 besidePlayer.mY -= 0x10000;
-                if (func_ov002_020e71a8_inline3(context, context->GetPlayer(-1), &besidePlayer)) {
+                if (IsPathFromPlayerBlocked(context, context->GetPlayer(-1), &besidePlayer)) {
                     besidePlayer = *context->GetPlayer(-1)->GetPosition();
                     besidePlayer.mX -= 0x10000;
                     besidePlayer.mY -= 0x10000;
-                    if (!func_ov002_020e71a8_inline3(context, context->GetPlayer(-1), &besidePlayer)) {
+                    if (!IsPathFromPlayerBlocked(context, context->GetPlayer(-1), &besidePlayer)) {
                         mSideIndex = 3;
                     }
                 } else {
@@ -243,7 +243,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor->SetData(mActorData, NULL);
             mPartnerActor->SetAnim(1, 0);
             mPartnerActor->SetFacingMode(1, NULL);
-            mPartnerActor->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(partnerParam->mShadowScale));
+            mPartnerActor->func_ov002_020e71a8_inline(ToShadowScale(partnerParam->mShadowScale));
             mPartnerActor->ShowShadow();
             if (mAddResult == PARTNER_ADD_IN_PARTY) {
                 mPartnerActor->Enable();
@@ -332,7 +332,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->SetData(mSecondActorData, NULL);
             mSecondActor->SetAnim(1, 0);
             mSecondActor->SetFacingMode(1, NULL);
-            mSecondActor->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(secondParam->mShadowScale));
+            mSecondActor->func_ov002_020e71a8_inline(ToShadowScale(secondParam->mShadowScale));
             mSecondActor->ShowShadow();
             if (!gEnvEffectManage.IsEffectTextureLoaded(0x7e)) {
                 gEnvEffectManage.SetupEffectTexture(0x7e, 1);
@@ -347,7 +347,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             return;
         }
         case 5:
-            if (func_ov002_020e71a8_inline() != TRUE) {
+            if (LoadAndFinishEffectFiles() != TRUE) {
                 return;
             }
             gSoundManager.LoadGroup(0x152);

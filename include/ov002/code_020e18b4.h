@@ -43,7 +43,8 @@ public:
 // Request being loaded: bits 12-15 are 1 party npc, 2 party pokemon, 0 event actor; bits 0-3 its index.
     /* 170 */ s32 mLoadingRequest;
     /* 174 */ BOOL mUsesFade;
-    /* 178 */ BOOL mUnk_178;
+// set, never read
+    /* 178 */ BOOL mHasAddedPartyMember;
     /* 17c */ class ScriptRunner mScriptRunner;
     /* 1a0 */ u8 mScriptStack[0x200];
     union {

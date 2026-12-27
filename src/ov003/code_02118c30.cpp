@@ -49,8 +49,8 @@ void CStaffrollContext::Term() {
     gCurrentSkyContext = NULL;
 }
 
-static inline s32 func_ov003_02118cf8_inline(CActorDataManage *a0) {
-    return a0->mRequestCount != 0 || a0->mPendingFreeData != NULL;
+static inline BOOL IsActorDataBusy(CActorDataManage *manage) {
+    return manage->mRequestCount != 0 || manage->mPendingFreeData != NULL;
 }
 
 void CStaffrollContext::Update(s32 frames) {
@@ -74,7 +74,7 @@ void CStaffrollContext::Update(s32 frames) {
         mLoadingMessageFile = NULL;
     }
     CActorDataManage *actorDataManage = &mActorDataManage;
-    if (func_ov003_02118cf8_inline(actorDataManage)) {
+    if (IsActorDataBusy(actorDataManage)) {
         mActorDataManage.UpdateRequests();
     }
 }

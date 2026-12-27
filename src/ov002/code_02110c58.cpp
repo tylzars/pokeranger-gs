@@ -76,8 +76,8 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             mJumpStep = 3;
             context->RestoreTargetStates(dataManager);
             position = (player->GetPosition());
-            player->mUnk_894.mX = position->mX;
-            player->mUnk_894.mY = position->mY;
+            player->mPlacedPosition.mX = position->mX;
+            player->mPlacedPosition.mY = position->mY;
             goalPosition = (player->GetPosition());
             player->mMover.mGoal.mX = goalPosition->mX;
             player->mMover.mGoal.mY = goalPosition->mY;

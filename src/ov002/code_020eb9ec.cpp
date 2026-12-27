@@ -41,7 +41,7 @@ CFieldPartyNpc::CFieldPartyNpc() {
     mFollowTrail.mLeaderOffset.mY = 0;
     mIsAbsorbing = FALSE;
     mFollowFlags = 0;
-    mUnk_a24 = 0;
+    mUnusedA24 = 0;
 }
 
 static inline Unk020031acB CFieldPartyNpc_func_v2_delta(const Vec2 &a0, const Vec2 &a1) {

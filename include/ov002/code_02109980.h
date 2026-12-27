@@ -9,7 +9,8 @@
 
 // Where the lobby upper screen draws the level points bar.
 struct LevelPointsBarLayout {
-    /* 0 */ s32 mUnk_00;
+// set, never read
+    /* 0 */ s32 mUnused00;
     /* 4 */ struct Vec2 mTilePosition;
 };
 

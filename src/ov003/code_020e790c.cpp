@@ -52,9 +52,9 @@ s32 CCaptureDeltaLine::SetupDraw(s32 depth, Vec2 *view) {
     return 1;
 }
 
-static inline void func_ov003_020e7934_inline2(u32 a, int f) {
-    u32 s = 4 - (f == 2);
-    reg_G3_TEXPLTT_BASE = a >> s;
+static inline void SetTexPlttBase(u32 address, int format) {
+    u32 shift = 4 - (format == 2);
+    reg_G3_TEXPLTT_BASE = address >> shift;
 }
 
 void CCaptureDeltaLine::SubmitDraw(IDrawableListener *listener) {
@@ -74,7 +74,7 @@ void CCaptureDeltaLine::SubmitDraw(IDrawableListener *listener) {
     texture = func_ov003_020e7934_inline(mActorData, 0);
     palette = mActorData->mPalette;
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x1200000 | 0x20000000;
-    func_ov003_020e7934_inline2((u16) palette->mY * 8 + (paletteIndex << 5), palette->mX);
+    SetTexPlttBase((u16) palette->mY * 8 + (paletteIndex << 5), palette->mX);
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_Begin(1);
@@ -319,9 +319,9 @@ void CCaptureDeltaPolygon::DrawQuad() {
 
 void CCaptureDeltaPolygon::DrawConcave() {
     struct CaptureDeltaFanTable fanTable = {1, 2, 3, 2, 3, 0, 3, 0, 1, 0, 1, 2};
-    s32 first = fanTable.mUnk_00[mInnerCorner][0];
-    s32 second = fanTable.mUnk_00[mInnerCorner][1];
-    s32 third = fanTable.mUnk_00[mInnerCorner][2];
+    s32 first = fanTable.mCornerIndices[mInnerCorner][0];
+    s32 second = fanTable.mCornerIndices[mInnerCorner][1];
+    s32 third = fanTable.mCornerIndices[mInnerCorner][2];
 
     for (s32 i = 0; i < 5; i++) {
         if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
@@ -363,12 +363,16 @@ void CCaptureDeltaPolygon::DrawCrossed() {
             G3_Begin(0);
             G3_Color(0x3ff);
             G3_Vtx(mCrossPoint.mX >> 0xc, mCrossPoint.mY >> 0xc, 1);
-            G3_VtxXY(mCorners[crossTable.mUnk_00[row][0]].mX >> 0xc, mCorners[crossTable.mUnk_00[row][0]].mY >> 0xc);
-            G3_VtxXY(mCorners[crossTable.mUnk_00[row][1]].mX >> 0xc, mCorners[crossTable.mUnk_00[row][1]].mY >> 0xc);
+            G3_VtxXY(mCorners[crossTable.mCornerIndices[row][0]].mX >> 0xc,
+                     mCorners[crossTable.mCornerIndices[row][0]].mY >> 0xc);
+            G3_VtxXY(mCorners[crossTable.mCornerIndices[row][1]].mX >> 0xc,
+                     mCorners[crossTable.mCornerIndices[row][1]].mY >> 0xc);
             G3_Color(0x3ff);
             G3_Vtx(mCrossPoint.mX >> 0xc, mCrossPoint.mY >> 0xc, 1);
-            G3_VtxXY(mCorners[crossTable.mUnk_00[row][2]].mX >> 0xc, mCorners[crossTable.mUnk_00[row][2]].mY >> 0xc);
-            G3_VtxXY(mCorners[crossTable.mUnk_00[row][3]].mX >> 0xc, mCorners[crossTable.mUnk_00[row][3]].mY >> 0xc);
+            G3_VtxXY(mCorners[crossTable.mCornerIndices[row][2]].mX >> 0xc,
+                     mCorners[crossTable.mCornerIndices[row][2]].mY >> 0xc);
+            G3_VtxXY(mCorners[crossTable.mCornerIndices[row][3]].mX >> 0xc,
+                     mCorners[crossTable.mCornerIndices[row][3]].mY >> 0xc);
             G3_End();
             G3_PopMtx(1);
         }

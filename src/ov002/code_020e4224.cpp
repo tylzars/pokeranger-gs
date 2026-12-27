@@ -149,49 +149,49 @@ void CFieldTeleportState::Leave(CFieldContext *context) {
     context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
 }
 
-static inline void func_ov002_020e457c_inline(s32 a) {
+static inline void SetPartyAbsorbing(s32 isAbsorbing) {
     if (gSaveData.GetSaveValue_inline()->mShowsPartner) {
-        gFieldPartyManage.SetAbsorbing(a, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
+        gFieldPartyManage.SetAbsorbing(isAbsorbing, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
     } else {
-        gFieldPartyManage.SetAbsorbing(a, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS);
+        gFieldPartyManage.SetAbsorbing(isAbsorbing, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS);
     }
 }
 
-static inline void func_ov002_020e457c_inline2(CFieldActor *a, struct Vec2 b) {
-    a->mShadowOffset = b;
+static inline void SetActorShadowOffset(CFieldActor *actor, struct Vec2 offset) {
+    actor->mShadowOffset = offset;
 }
 
-static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Vec2 *b) {
-    CFieldPlayer *c = a->GetPlayer(-1);
-    FieldMapCollision *d = a->mMapCollision;
-    return d->SweepCircle(a->GetPlayer(-1)->GetPosition(), b, c->mCollisionRadius,
-                          FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
+static inline BOOL IsPlayerPathBlocked(CFieldContext *context, struct Vec2 *goal) {
+    CFieldPlayer *player = context->GetPlayer(-1);
+    FieldMapCollision *mapCollision = context->mMapCollision;
+    return mapCollision->SweepCircle(context->GetPlayer(-1)->GetPosition(), goal, player->mCollisionRadius,
+                                     FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 
-static inline s32 func_ov002_020e457c_inline4(s32 a) {
-    if (gEnvEffectManage.mCache.FinishTextureLoad(a) == TRUE &&
-        gEnvEffectManage.mCache.FinishPaletteLoad(a + 1) == TRUE) {
+static inline s32 FinishEffectFileLoads(s32 dataId) {
+    if (gEnvEffectManage.mCache.FinishTextureLoad(dataId) == TRUE &&
+        gEnvEffectManage.mCache.FinishPaletteLoad(dataId + 1) == TRUE) {
         return 1;
     }
     return 0;
 }
 
-static inline BOOL func_ov002_020e457c_inline5(CFieldActor *a) {
-    return a->mAnimPlayer.mCommandPos == NULL;
+static inline BOOL IsFieldActorAnimEnded(CFieldActor *actor) {
+    return actor->mAnimPlayer.mCommandPos == NULL;
 }
 
-static inline BOOL func_ov002_020e457c_inline6(CFieldActor *a) {
-    return a->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
+static inline BOOL IsActorLeaving(CFieldActor *actor) {
+    return actor->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
-static inline void func_ov002_020e457c_inline7(CFieldActor *a, s32 b) {
-    a->mShadowScaleX = b;
-    a->mShadowScaleY = b;
+static inline void SetActorShadowScale(CFieldActor *actor, s32 scale) {
+    actor->mShadowScaleX = scale;
+    actor->mShadowScaleY = scale;
 }
 
-static inline void func_ov002_020e457c_inline8(ScreenFaders *a, s32 b, s32 c, s32 d) {
-    if (a->IsFadedOut(b) != 1) {
-        a->StartFadeOut(b, c, d);
+static inline void StartFadeOutIfNotDone(ScreenFaders *faders, s32 screen, s32 frames, s32 mode) {
+    if (faders->IsFadedOut(screen) != 1) {
+        faders->StartFadeOut(screen, frames, mode);
     }
 }
 
@@ -224,7 +224,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemon->mDrawImp.ClearOutline();
             break;
         case 2:
-            func_ov002_020e457c_inline(1);
+            SetPartyAbsorbing(1);
             gEnvEffectManage.SetupEffectTexture(0x7e, 1);
             ResetActorDataLoader(&mActorDataLoader);
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0,
@@ -249,8 +249,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetAnim(1, 0);
             mActor->SetFacingAngle(0x6000);
             mActor->SetFacingMode(1, NULL);
-            func_ov002_020e457c_inline2(mActor, mPokemon->mShadowOffset);
-            func_ov002_020e457c_inline7(mActor, mPokemon->mShadowScaleX);
+            SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
+            SetActorShadowScale(mActor, mPokemon->mShadowScaleX);
             mState = 5;
             break;
         case 5: {
@@ -269,25 +269,25 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             goal.mX = x;
             mActor->SetFacingAngle(0x6000);
             mSideIndex = 0;
-            if (func_ov002_020e457c_inline3(context, &goal) != 0) {
+            if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                 goal = *context->GetPlayer(-1)->GetPosition();
                 goal.mX -= 0x18000;
                 goal.mY += 0x10000;
                 mActor->SetFacingAngle(0x2000);
                 mSideIndex = 1;
-                if (func_ov002_020e457c_inline3(context, &goal) != 0) {
+                if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                     goal = *context->GetPlayer(-1)->GetPosition();
                     goal.mX += 0x18000;
                     goal.mY -= 0x10000;
                     mActor->SetFacingAngle(0x6000);
                     mSideIndex = 2;
-                    if (func_ov002_020e457c_inline3(context, &goal) != 0) {
+                    if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                         goal = *context->GetPlayer(-1)->GetPosition();
                         goal.mX -= 0x18000;
                         goal.mY -= 0x10000;
                         mActor->SetFacingAngle(0x2000);
                         mSideIndex = 3;
-                        if (func_ov002_020e457c_inline3(context, &goal) != 0) {
+                        if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                             goal = *context->GetPlayer(-1)->GetPosition();
                             goal.mX += 0x18000;
                             goal.mY += 0x10000;
@@ -311,14 +311,14 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             } else {
                 mActor->SetFacingAngle(0x6000);
             }
-            if (func_ov002_020e457c_inline4(gEnvEffectManage.LoadEffectTextureAsync(0x7e)) != 1) {
+            if (FinishEffectFileLoads(gEnvEffectManage.LoadEffectTextureAsync(0x7e)) != 1) {
                 return;
             }
             mActor->SetAnim(8, 0);
             mState = 7;
             break;
         case 7:
-            if (!func_ov002_020e457c_inline5(mActor) && mActor->mAnimPlayer.mLooped == FALSE) {
+            if (!IsFieldActorAnimEnded(mActor) && mActor->mAnimPlayer.mLooped == FALSE) {
                 return;
             }
             mActor->SetAnim(0x10, 0);
@@ -346,8 +346,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         case 11:
             context->mUpper->mUsesFade = FALSE;
-            func_ov002_020e457c_inline8(screenFaders, 0, 0x2d, 2);
-            func_ov002_020e457c_inline8(screenFaders, 1, 0x2d, 2);
+            StartFadeOutIfNotDone(screenFaders, 0, 0x2d, 2);
+            StartFadeOutIfNotDone(screenFaders, 1, 0x2d, 2);
             mState = 12;
             break;
         case 12:
@@ -377,8 +377,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(0x10, 0);
             mActor->SetFacingMode(1, NULL);
-            func_ov002_020e457c_inline2(mActor, mPokemon->mShadowOffset);
-            func_ov002_020e457c_inline7(mActor, mPokemon->mShadowScaleX);
+            SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
+            SetActorShadowScale(mActor, mPokemon->mShadowScaleX);
             playerPosition = context->GetPlayer(-1)->GetPosition();
             y = playerPosition->mY + 0x10000;
             x = playerPosition->mX + 0x18000;
@@ -386,25 +386,25 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             startPosition.mX = x;
             mActor->SetFacingAngle(0x6000);
             mSideIndex = 0;
-            if (func_ov002_020e457c_inline3(context, &startPosition) != 0) {
+            if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                 startPosition = *context->GetPlayer(-1)->GetPosition();
                 startPosition.mX -= 0x18000;
                 startPosition.mY += 0x10000;
                 mActor->SetFacingAngle(0x2000);
                 mSideIndex = 1;
-                if (func_ov002_020e457c_inline3(context, &startPosition) != 0) {
+                if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                     startPosition = *context->GetPlayer(-1)->GetPosition();
                     startPosition.mX += 0x18000;
                     startPosition.mY -= 0x10000;
                     mActor->SetFacingAngle(0x6000);
                     mSideIndex = 2;
-                    if (func_ov002_020e457c_inline3(context, &startPosition) != 0) {
+                    if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                         startPosition = *context->GetPlayer(-1)->GetPosition();
                         startPosition.mX -= 0x18000;
                         startPosition.mY -= 0x10000;
                         mActor->SetFacingAngle(0x2000);
                         mSideIndex = 3;
-                        if (func_ov002_020e457c_inline3(context, &startPosition) != 0) {
+                        if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                             startPosition = *context->GetPlayer(-1)->GetPosition();
                             startPosition.mX += 0x18000;
                             startPosition.mY += 0x10000;
@@ -460,7 +460,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 17:
-            if (!func_ov002_020e457c_inline5(mActor)) {
+            if (!IsFieldActorAnimEnded(mActor)) {
                 return;
             }
             mActor->SetAnim(1, 0);
@@ -480,11 +480,11 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 20;
             break;
         case 20:
-            if (func_ov002_020e457c_inline6(mActor)) {
+            if (IsActorLeaving(mActor)) {
                 return;
             }
             mRemovesPokemon = TRUE;
-            func_ov002_020e457c_inline(0);
+            SetPartyAbsorbing(0);
             mState = 21;
             break;
         case 21:

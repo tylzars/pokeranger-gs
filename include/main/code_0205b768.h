@@ -53,7 +53,7 @@ struct SaveBlock {
         return (mUnk_1cec & (1 << a)) != 0;
     }
     u8 *GetSaveValue_inline9() {
-        return mUnk_1c96;
+        return mDictionaryReadStates;
     }
     u8 func_ov002_020d1cec_inline4() {
         return mGauge ^ mGaugeKey;
@@ -138,7 +138,7 @@ struct SaveBlock {
         /* 1c8a */ s16 mSceneArgs[0x2f];
         struct {
             /* 1c8a */ u8 pad_1c8a[0xc];
-            /* 1c96 */ u8 mUnk_1c96[0x52];
+            /* 1c96 */ u8 mDictionaryReadStates[0x52];
         };
     };
     /* 1ce8 */ u32 mDisabledWildPokemonBits;

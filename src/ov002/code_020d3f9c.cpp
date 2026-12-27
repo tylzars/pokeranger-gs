@@ -541,9 +541,9 @@ void CFieldContext::UpdateTouchManagers(s32 frames) {
     gFieldButtonManage.Update(this);
 }
 
-static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
+static inline BOOL IsPlayerJumpingOrKnockedBack(CFieldContext *context) {
     BOOL ret = TRUE;
-    if (a->GetPlayer(-1)->mMoveState != 6 && a->GetPlayer(-1)->mMoveState != 3) {
+    if (context->GetPlayer(-1)->mMoveState != 6 && context->GetPlayer(-1)->mMoveState != 3) {
         ret = FALSE;
     }
     return ret;
@@ -555,7 +555,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
     }
     u32 i;
     BOOL isUpdatingCompanions = FALSE;
-    if (mStateId == 1 && func_ov002_020d51ac_inline(this)) {
+    if (mStateId == 1 && IsPlayerJumpingOrKnockedBack(this)) {
         isUpdatingCompanions = TRUE;
     }
     isUpdatingCompanions = !isUpdatingCompanions;
@@ -656,7 +656,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         gSoundManager.StartSeq(0x54, 0);
         SetScriptFunction("sToCapture", FALSE, 0);
         func_ov002_020dfacc_inline(7, 0);
-        mEffectManage.mUnk_30 = -1;
+        mEffectManage.mCaptureSceneArg = -1;
         gSaveData.SetSceneArg(0, -1);
         gSaveData.SetSceneArg(1, -1);
         mUpdateFlags &= ~3;
@@ -1457,7 +1457,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 p->mUnk_08 = v2;
                 p->mPokemonId = e->mParamIndex;
                 p->mPokeParam = d;
-                p->func_ov002_020f9f84();
+                p->ClearIconCodeIfSet();
                 if (params->mMapKind == 1) {
                     p->mShadow.Disable();
                 } else {

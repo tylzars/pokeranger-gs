@@ -105,17 +105,17 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **scene) {
     mUnusedState = 0;
     mIsCaptureLoaded = FALSE;
     gSoundManager.func_02021e1c();
-    mTouchData = (struct Unkov003_020fefb4B *) gCaptureTouchData;
+    mTouchData = (struct CaptureTouchDataBuffer *) gCaptureTouchData;
     InitResources();
     commuData = GetCommuDataManagerOtherTwin(this);
     mapLocation = gPlayerGauge->mMapLocation;
-    if (mapLocation && func_ov003_020d40fc() == 0) {
+    if (mapLocation && HasCaptureFlag1() == 0) {
         mapLocation->mVisible = TRUE;
         mapLocation->mAreaCount = commuData->mAreaMap.mAreaCount;
         mapLocation->mOwnAid = commuData->GetAid();
         mapLocation->mLockedExitArea = commuData->mAreaMap.mLockedExitArea;
     }
-    if (func_ov003_020d40fc() != 0) {
+    if (HasCaptureFlag1() != 0) {
         gCommuData.mIsTimerRunning = 1;
     }
     aidCommuData = GetCommuDataManagerOtherTwin(this);
@@ -215,8 +215,8 @@ void CCommuCaptureContext::Term() {
     NopPrint("TERM_END!\n");
 }
 
-static inline CCommuDataManager *func_ov003_020fefb4_inline(CCommuCaptureContext *a0) {
-    return GetCommuDataManagerOtherTwin(a0);
+static inline CCommuDataManager *GetCommuDataManagerWrapper(CCommuCaptureContext *context) {
+    return GetCommuDataManagerOtherTwin(context);
 }
 
 void CCommuCaptureContext::Update(s32 frames) {
@@ -248,14 +248,14 @@ void CCommuCaptureContext::Update(s32 frames) {
                 }
             } else {
                 isPartner = FALSE;
-                s32 ownAid = func_ov003_020fefb4_inline(this)->GetAid();
-                func_ov003_020fefb4_inline(this);
+                s32 ownAid = GetCommuDataManagerWrapper(this)->GetAid();
+                GetCommuDataManagerWrapper(this);
                 s32 ownCommandId = GetPlayerCommandId(ownAid);
-                func_ov003_020fefb4_inline(this);
+                GetCommuDataManagerWrapper(this);
                 s32 ownArg = GetPlayerCommandArg(ownAid);
-                func_ov003_020fefb4_inline(this);
+                GetCommuDataManagerWrapper(this);
                 s32 otherCommandId = GetPlayerCommandId(i);
-                func_ov003_020fefb4_inline(this);
+                GetCommuDataManagerWrapper(this);
                 s32 otherArg = GetPlayerCommandArg(i);
 
                 switch (ownCommandId) {
@@ -284,8 +284,8 @@ void CCommuCaptureContext::Update(s32 frames) {
                         break;
                 }
                 if (isPartner) {
-                    func_ov003_020fefb4_inline(this);
-                    func_ov003_020fefb4_inline(this);
+                    GetCommuDataManagerWrapper(this);
+                    GetCommuDataManagerWrapper(this);
                     SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct PointU8 *) (touchData + 4), touchData[3]);
                 }
             }
@@ -294,17 +294,17 @@ void CCommuCaptureContext::Update(s32 frames) {
     if (mProgress != 0) {
         NopCommuUpdate(frames);
         UpdateFrame(frames);
-        if (mPrevTimeLeft < func_ov003_020fefb4_inline(this)->GetTimeLeft()) {
+        if (mPrevTimeLeft < GetCommuDataManagerWrapper(this)->GetTimeLeft()) {
             gPlayerGauge->StartTimeIcon();
         }
-        mPrevTimeLeft = func_ov003_020fefb4_inline(this)->GetTimeLeft();
+        mPrevTimeLeft = GetCommuDataManagerWrapper(this)->GetTimeLeft();
         CPlayerGauge *gauge = gPlayerGauge;
-        gauge->SetTimeLeft(func_ov003_020fefb4_inline(this)->GetTimeLeft());
+        gauge->SetTimeLeft(GetCommuDataManagerWrapper(this)->GetTimeLeft());
         s32 i;
         CPlayerMapLocation *mapLocation = gPlayerGauge->mMapLocation;
         for (i = 0; i < 4; i++) {
-            if (func_ov003_020fefb4_inline(this)->IsConnected(i) != 0) {
-                func_ov003_020fefb4_inline(this);
+            if (GetCommuDataManagerWrapper(this)->IsConnected(i) != 0) {
+                GetCommuDataManagerWrapper(this);
                 u8 *stateBytes = (u8 *) &gCommuData.mPlayers[i].mPlayerState;
                 mapLocation->func_ov003_020fefb4_inline(i, stateBytes[1] & 0xf);
             }
@@ -316,35 +316,35 @@ void CCommuCaptureContext::Update(s32 frames) {
     }
     if (IsCaptureHost() != 0) {
         u8 isOngoing = IsCaptureOngoing();
-        s32 aid = func_ov003_020fefb4_inline(this)->GetAid();
-        func_ov003_020fefb4_inline(this);
+        s32 aid = GetCommuDataManagerWrapper(this)->GetAid();
+        GetCommuDataManagerWrapper(this);
         struct CommuPacketHeader *header = &gCommuData.mHeaders[aid];
         header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | (isOngoing << 4 & 0xf0);
-        aid = func_ov003_020fefb4_inline(this)->GetAid();
-        func_ov003_020fefb4_inline(this);
+        aid = GetCommuDataManagerWrapper(this)->GetAid();
+        GetCommuDataManagerWrapper(this);
         header = &gCommuData.mHeaders[aid];
         if ((u8) (header->mAidAndCaptureOngoing >> 4 & 0xf) == 0 && gCaptureData.mOutcome.mResult == 1) {
-            aid = func_ov003_020fefb4_inline(this)->GetAid();
-            func_ov003_020fefb4_inline(this);
+            aid = GetCommuDataManagerWrapper(this)->GetAid();
+            GetCommuDataManagerWrapper(this);
             s32 target = gCommuData.mSharedMasks.mCaptureTargets[aid];
 
             if (target != -1) {
-                aid = func_ov003_020fefb4_inline(this)->GetAid();
-                func_ov003_020fefb4_inline(this);
+                aid = GetCommuDataManagerWrapper(this)->GetAid();
+                GetCommuDataManagerWrapper(this);
                 struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
                 status->mKindAndTime = (status->mKindAndTime & -0xff000001) | 0x5000000;
                 status->mArg = 1 << target;
             }
         }
     }
-    func_ov003_020fefb4_inline(this);
+    GetCommuDataManagerWrapper(this);
     if (gCommuData.mQuestState == 1 && gCaptureData.mOutcome.mResult == 1) {
-        func_ov003_020fefb4_inline(this);
+        GetCommuDataManagerWrapper(this);
         gCommuData.mQuestState = 2;
     }
-    func_ov003_020fefb4_inline(this);
+    GetCommuDataManagerWrapper(this);
     struct CommuQuest *quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
-    CountAndFindNewCatch(func_ov003_020fefb4_inline(this), quest->mTargetPokemonId);
+    CountAndFindNewCatch(GetCommuDataManagerWrapper(this), quest->mTargetPokemonId);
 }
 
 s32 GetPlayerCommandArg(s32 aid) {

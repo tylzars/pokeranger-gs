@@ -4,10 +4,10 @@
 #include "main/code_0204e55c.h"
 
 s32 GetCaptureResultSyscall(void);
-s32 func_ov002_0211a7c8(s32 *args);
-s32 func_ov002_0211a7e0(s32 *args);
+s32 SetCaptureBgIndexSyscall(s32 *args);
+s32 SetCaptureWeatherSyscall(s32 *args);
 s32 SetCaptureFlag4Syscall(void);
-s32 func_ov002_0211a814(void);
+s32 SetSaveFlag8Syscall(void);
 s32 StartBannerSyscall(s32 *args);
 void GetBannerStateSyscall(void);
 s32 ReleaseBannerSyscall(void);
@@ -33,7 +33,7 @@ s32 GetCustomPointsSyscall(void);
 void AddCustomPointsSyscall(s32 *args);
 s32 SetCustomPointsSyscall(s32 *args);
 s32 ShowSingleUpperScreenSyscall(s32 *args);
-s32 func_ov002_0211b310(void);
+s32 GetMaxChargeLevelSyscall(void);
 void GetSignIndexSyscall(void);
 
 struct StartChapterSyscallArgs {
@@ -52,6 +52,6 @@ s32 WaitPartyLoadSyscall(void);
 s32 RestoreNormalUpperScreenSyscall(void);
 s32 ShowNormalUpperScreenSyscall(void);
 s32 GetUpperSwitchStateSyscall(void);
-s32 func_ov002_0211b2ec(s32 *args);
+s32 SetMaxChargeLevelSyscall(s32 *args);
 s32 StartSignSceneSyscall(char **args);
 s32 StartSignSceneNoFadeSyscall(char **args);
