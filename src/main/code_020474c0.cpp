@@ -51,7 +51,7 @@ s32 Unk020474cc::func_0204751c() {
             if (data_020b99f8->func_02043d20(v3) != 6) {
                 func_02043f14(v3, 0, 0);
                 func_02043c74(6, 0);
-                func_02047798((u16) mUnk_3c);
+                func_02047798(mUnk_3c);
                 break;
             }
             mUnk_00 = 2;

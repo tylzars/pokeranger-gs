@@ -1006,9 +1006,6 @@ void CCommuScene::func_02046e7c(CMultiPlayQuestFailureScene *a1) {
     a1->func_ov026_020dfe38(data_020b874c.mUnk_1190);
 }
 
-struct Unk02046f1cY {
-    /* 00 */ s32 mUnk_00[16];
-};
 
 struct Unk02046f1cScore : public Unk020031ac {
     Unk02046f1cScore() {
@@ -1106,7 +1103,7 @@ void CCommuScene::func_02046f1c(CMultiPlayQuestResultScene *a1) {
         v9.mUnk_00[n].mUnk_00 = -1;
         v9.mUnk_00[n].mUnk_04 = 0;
     }
-    ((s32(*)(...)) func_ov026_020e1048)(a1, *(struct Unk02046f1cY *) &v9);
+    func_ov026_020e1048(a1, *(struct Unkov026_020de35cX *) &v9);
 }
 
 s32 CCommuScene::func_02047264(CMultiPlayTradeScene *a1) {

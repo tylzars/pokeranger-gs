@@ -114,8 +114,8 @@ s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct Unk020031ac *
         } else {
             v13 = a0->mUnk_00;
             v14 = a0->mUnk_0c - a0->mUnk_04;
-            a2->mUnk_00 = v13 + FX_Mul(a0->mUnk_08 - v13, (s32) (((s64) v11 << 0xc) / v12));
-            a2->mUnk_04 = a0->mUnk_04 + FX_Mul(v14, (s32) (((s64) v11 << 0xc) / v12));
+            a2->mUnk_00 = v13 + FX_Mul(a0->mUnk_08 - v13, (((s64) v11 << 0xc) / v12));
+            a2->mUnk_04 = a0->mUnk_04 + FX_Mul(v14, (((s64) v11 << 0xc) / v12));
         }
     }
     return 1;
