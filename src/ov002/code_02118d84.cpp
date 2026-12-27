@@ -2460,7 +2460,7 @@ s32 func_ov002_0211c11c(s32 *a0) {
             if (v3) {
                 v4 = data_ov002_021260e0;
                 v5 = v3->mUnk_1c;
-                ((CFieldContext *) v4)->func_v13(-1)->func_ov002_020ea54c(v3);
+                v4->func_v13(-1)->func_ov002_020ea54c(v3);
                 data_020bd32c.func_0205ca38(v1);
                 v2->func_v5(v3);
                 data_ov002_021260e0->mUnk_1e34.func_0200e920(v5);
