@@ -1010,7 +1010,7 @@ void CCommuDataManager::ClearPlayerPokemonLists() {
     }
 }
 
-s32 CCommuDataManager::func_020443e8(s32 pokemonId) {
+s32 CCommuDataManager::GetFieldMoveKind(s32 pokemonId) {
     s32 value;
 
     value = (gPokeParamTable.GetEntry(pokemonId))->mFieldMoveKind;
@@ -1066,15 +1066,15 @@ s32 CCommuDataManager::MovePokemonIds(s32 fromPlayer, struct PokemonIdList *move
     return 1;
 }
 
-s32 func_020445a8(void *manager, s32 aid) {
+s32 GetPlayerFirstLevel(void *manager, s32 aid) {
     return (u32) (gCommuData.mPlayerPartners[aid].mPartnerState << 0x18) >> 0x1c;
 }
 
-s32 func_020445c4(void *manager, s32 aid) {
+s32 GetPlayerSecondLevel(void *manager, s32 aid) {
     return (u32) (gCommuData.mPlayerPartners[aid].mPartnerState << 0x14) >> 0x1c;
 }
 
-s32 func_020445e0(void *manager, s32 aid) {
+s32 GetPlayerThirdLevel(void *manager, s32 aid) {
     return (u32) (gCommuData.mPlayerPartners[aid].mPartnerState << 0x10) >> 0x1c;
 }
 

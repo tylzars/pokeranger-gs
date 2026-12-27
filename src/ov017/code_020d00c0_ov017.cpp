@@ -221,7 +221,7 @@ void CPlayerStatusScene::LoadResource() {
     if (gauge > gaugeMax) {
         gauge = gaugeMax;
     }
-    s32 power = gSaveData.func_0205d804();
+    s32 power = gSaveData.GetPower();
     s32 shownCount = gSaveData.GetSaveValue_inline()->mUnk_3f;
     s32 levelPoints = gSaveData.GetSaveValue_inline5();
     s32 pointsNeeded = gSaveData.GetLevelPointsNeeded();

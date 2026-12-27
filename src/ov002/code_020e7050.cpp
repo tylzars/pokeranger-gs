@@ -94,7 +94,7 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     mState = 2;
     if (isInParty != FALSE) {
         mAddResult = PARTNER_ADD_IN_PARTY;
-    } else if (saveData->func_0205e970() != 0) {
+    } else if (saveData->FindMarkedPartyObject() != 0) {
         mAddResult = PARTNER_ADD_BLOCKED;
     } else if (gSaveData.GetPartyCount(-1) >= 7) {
         mAddResult = PARTNER_ADD_PARTY_FULL;

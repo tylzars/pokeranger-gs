@@ -446,8 +446,8 @@ public:
     s32 AddPresetParamPrim(s32 a, EnvEffectParams *b, s32 c, s32 d);
     CEnvEffectBase *CreateFilter(s32 a);
     void LoadWeatherEffects(s32 a1, s32 a2);
-    void func_02022f5c();
-    void func_02022ffc();
+    void LoadBaseEffects();
+    void LoadWaterEffects();
     s32 AddPresetParamPrimWrapper(s32 a1, EnvEffectParams *a2, s32 a3);
     CEnvEffectPrimTri *CreatePrimTri(struct PrimTriDescription *a1);
     void SetupEffectTexture(s32 a1, s32 a2);

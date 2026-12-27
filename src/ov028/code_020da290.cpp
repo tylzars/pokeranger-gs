@@ -104,7 +104,7 @@ void DemoScenery::Setup() {
     MI_CpuFill8(&mEffectAngleChange, 0, 0x10);
     hasEffect = (mFlags & DEMO_SCENERY_HAS_EFFECT) != 0;
     if (hasEffect == TRUE) {
-        gEnvEffectManage.func_02022f5c();
+        gEnvEffectManage.LoadBaseEffects();
     }
     Load();
 }

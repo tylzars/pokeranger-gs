@@ -63,7 +63,7 @@ void CWaterContext::Init() {
     shownGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
     shownGauge->SetSmall(TRUE);
     gEnvEffectManage.LoadMapEffects(NULL);
-    gEnvEffectManage.func_02022ffc();
+    gEnvEffectManage.LoadWaterEffects();
 }
 
 void CWaterContext::LoadResources() {

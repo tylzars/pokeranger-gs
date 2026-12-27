@@ -647,7 +647,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
 
         InitCaptureData(q);
         n = mContactPokemon->mBehaviorIndex;
-        if (gSaveData.func_0205e3f8()) {
+        if (gSaveData.HasHighRideScore()) {
             n = 2;
         }
         p = mContactPokemon;
@@ -990,7 +990,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
         gSoundManager.LoadGroupTwin(seqArcNo + 0x30);
         gSoundManager.StartSeqArc(mapRow->mSeqArcNumber);
     }
-    gSoundManager.func_02021ce4();
+    gSoundManager.SaveSecondHeapStateWrapper();
     if (mapRow) {
         seqGroup = mapRow->mSoundGroup;
         if (seqGroup >= 0) {
@@ -1006,21 +1006,21 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
         gSoundManager.LoadGroupOtherTwin(0x1b5);
     }
     LoadMapContents(params, 0, FALSE);
-    gSoundManager.func_02021d00();
-    gSoundManager.func_02021d0c(-1);
+    gSoundManager.SaveThirdHeapStateWrapper();
+    gSoundManager.LoadGroupOnThirdState(-1);
     rideKind = GetPlayer(-1)->mRideKind;
     switch (rideKind) {
         case 0:
-            gSoundManager.func_02021d3c(0xe7);
+            gSoundManager.LoadGroupOnFourthState(0xe7);
             break;
         case 1:
-            gSoundManager.func_02021d3c(0xe6);
+            gSoundManager.LoadGroupOnFourthState(0xe6);
             break;
         case 2:
-            gSoundManager.func_02021d3c(0xe8);
+            gSoundManager.LoadGroupOnFourthState(0xe8);
             break;
         default:
-            gSoundManager.func_02021d3c(-1);
+            gSoundManager.LoadGroupOnFourthState(-1);
             floorLayer = (CMapPlacementDataLayerFloorAttribute *) gFieldContext->mPlacementData.FindLayer(
                 MAP_LAYER_FLOOR_ATTRIBUTE);
             if (floorLayer) {
@@ -1748,7 +1748,7 @@ void CFieldContext::FinishMapChange() {
     }
     gFieldPartyManage.PlaceAt(GetPlayer(-1)->GetPosition());
     gFieldPartyNpcManage.PlaceAt(GetPlayer(-1)->GetPosition());
-    if (!gSoundManager.func_02021c0c() && !gSoundManager.HasStoredSeq()) {
+    if (!gSoundManager.HasRideSeqFlag() && !gSoundManager.HasStoredSeq()) {
         gSoundManager.LoadMapSeqGroup();
         gSoundManager.StartMapSeq(0);
     }

@@ -53,7 +53,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
     mSecondActorHeight = 0;
     switch (rideKind) {
         case 0:
-            gSoundManager.func_02021d3c(0xe7);
+            gSoundManager.LoadGroupOnFourthState(0xe7);
             mPokemonFileId = 0x761;
             kindZeroFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6ae : 0x6a3;
             mRideFileId = kindZeroFileId;
@@ -65,7 +65,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             pokemonParam = gPokeParamTable.GetEntry(0xb5);
             break;
         case 1:
-            gSoundManager.func_02021d3c(0xe6);
+            gSoundManager.LoadGroupOnFourthState(0xe6);
             mPokemonFileId = 0x766;
             kindOneFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6af : 0x6a4;
             mRideFileId = kindOneFileId;
@@ -76,7 +76,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             pokemonParam = gPokeParamTable.GetEntry(0xba);
             break;
         case 2:
-            gSoundManager.func_02021d3c(0xe8);
+            gSoundManager.LoadGroupOnFourthState(0xe8);
             mPokemonFileId = 0x767;
             kindTwoFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6b0 : 0x6a5;
             mRideFileId = kindTwoFileId;
@@ -132,8 +132,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
     state = mState;
     switch (state) {
         case 0:
-            gSoundManager.func_02021b98();
-            gSoundManager.func_02021bd0(0);
+            gSoundManager.SetRideSeqFlag();
+            gSoundManager.StartRideSeq(0);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x80000;
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             hiddenPlayer = context->GetPlayer(-1);

@@ -283,7 +283,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->mIsRiding = FALSE;
             context->mNextStateId = 1;
             context->mNextStateArg = 0;
-            gSoundManager.func_02021bb4();
+            gSoundManager.ClearRideSeqFlag();
             if (gSoundManager.HasStoredSeq()) {
                 gSoundManager.LoadStoredSeqGroup();
                 gSoundManager.StartStoredSeq(0);

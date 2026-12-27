@@ -857,7 +857,7 @@ void CCommuFieldUpperNormal::LoadPlayerIcons(s32 aid) {
         return;
     }
     struct CommuPlayer *player = &gCommuData.mPlayers[aid];
-    s32 kind = manager->func_020443e8((s16) player->mPokemonId);
+    s32 kind = manager->GetFieldMoveKind((s16) player->mPokemonId);
     if (kind != mKindIconNumbers[aid]) {
         mPendingIconMask = mPendingIconMask | aidBit;
         kindFiles = mIconFiles[aid];
@@ -1048,9 +1048,9 @@ void CCommuFieldUpperNormal::PlacePlayerValueMarks(s32 aid, s32 componentId) {
     s32 thirdValue;
     s32 homeX;
 
-    firstValue = func_020445a8(mCommuDataManager, aid);
-    secondValue = func_020445c4(mCommuDataManager, aid);
-    thirdValue = func_020445e0(mCommuDataManager, aid);
+    firstValue = GetPlayerFirstLevel(mCommuDataManager, aid);
+    secondValue = GetPlayerSecondLevel(mCommuDataManager, aid);
+    thirdValue = GetPlayerThirdLevel(mCommuDataManager, aid);
     homeX = mMenuManager->mScreens[1].mCurrentMenu->FindComponent(componentId)->mHomeX;
     mMenuManager->SetComponentPosition(1, componentId, homeX + (firstValue << 1),
                                        mMenuManager->GetComponentY(1, componentId));

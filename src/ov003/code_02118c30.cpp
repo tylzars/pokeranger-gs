@@ -110,7 +110,7 @@ void CStaffrollContext::InitBase(CScene *scene) {
     CActorDataManage *actorDataManage;
     u32 planes;
 
-    gEnvEffectManage.func_02022f5c();
+    gEnvEffectManage.LoadBaseEffects();
     mBackground.Load();
     actorDataManage = &mActorDataManage;
     mEnvEffectManage->InitEffects(actorDataManage);

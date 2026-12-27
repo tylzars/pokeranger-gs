@@ -684,25 +684,25 @@ void GetMultiQuestStateSyscall(s32 *args) {
 }
 
 void HasMultiQuestFlag80Syscall(s32 *args) {
-    gSaveData.func_0205e2c0(*args);
+    gSaveData.HasMultiQuestFlag80(*args);
 }
 
 void HasMultiQuestFlag40Syscall(s32 *args) {
-    gSaveData.func_0205e234(*args);
+    gSaveData.HasMultiQuestFlag40(*args);
 }
 
 s32 SetMultiQuestFlag80Syscall(struct QuestFlagSyscallArgs *args) {
-    gSaveData.func_0205e1d8(args->mQuest, args->mIsSet);
+    gSaveData.SetMultiQuestFlag80(args->mQuest, args->mIsSet);
     return 0;
 }
 
 s32 SetMultiQuestFlag40Syscall(struct QuestFlagSyscallArgs *args) {
-    gSaveData.func_0205e264(args->mQuest, args->mIsSet);
+    gSaveData.SetMultiQuestFlag40(args->mQuest, args->mIsSet);
     return 0;
 }
 
 void FindMarkedPartyObjectSyscall(void) {
-    gSaveData.func_0205e970();
+    gSaveData.FindMarkedPartyObject();
 }
 
 s32 StartUpperReturnTimerSyscall(void) {

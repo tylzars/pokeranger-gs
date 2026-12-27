@@ -749,7 +749,7 @@ void MessageWindow::SetMessageParam(u32 index, s32 value) {
     window->mPrinters[2].SetMessageParam(index, value);
 }
 
-void MessageWindow::func_0201df40(s32 a1) {
+void MessageWindow::StartBanner(s32 a1) {
     s32 isOpen;
     s32 isBusy;
 
@@ -760,11 +760,11 @@ void MessageWindow::func_0201df40(s32 a1) {
     mBanner.Start(a1);
 }
 
-s32 MessageWindow::func_0201df68() {
+s32 MessageWindow::GetBannerState() {
     return mBanner.mState;
 }
 
-void MessageWindow::func_0201df70() {
+void MessageWindow::ReleaseBanner() {
     s32 bgNumber;
 
     mBanner.Release();

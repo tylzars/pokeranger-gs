@@ -1130,7 +1130,7 @@ void CStylerCustomScene::DrawStatusValues() {
     gaugeTens = gaugeMax / 0xa;
     mMenuManager.SetButtonAnimation(1, 1, gaugeTens % 0xa);
     mMenuManager.SetButtonAnimation(1, 2, gaugeMax % 0xa);
-    power = gSaveData.func_0205d804();
+    power = gSaveData.GetPower();
     if (power < 0x64) {
         mMenuManager.SetButtonVisible(1, 3, FALSE);
     } else {

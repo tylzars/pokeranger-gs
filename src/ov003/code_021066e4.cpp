@@ -168,8 +168,8 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     SaveData *saveData = &gSaveData;
     struct CapturePlayerEntry *playerEntry = gCaptureData.mPlayers;
     playerEntry->mLevelPoints = func_v0_inline2(saveData);
-    playerEntry->mPower = saveData->func_0205d804();
-    playerEntry->mLineLength = saveData->func_0205d860();
+    playerEntry->mPower = saveData->GetPower();
+    playerEntry->mLineLength = saveData->GetLineLength();
     playerEntry->mLevel = func_v0_inline3(saveData);
     playerEntry->mGaugeValue = skyContext->mPlayer.mGaugeValue;
     playerEntry->mGaugeMax = skyContext->mPlayer.mGaugeMax;

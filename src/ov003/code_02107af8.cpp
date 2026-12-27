@@ -101,14 +101,14 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
         }
         saveData->SetLevel(outcome->mRecordUpdate.mLevel);
         saveData->SetLevelPoints(outcome->mRecordUpdate.mLevelPoints);
-        saveData->func_0205db34(outcome->mRecordUpdate.mIsUndamaged);
+        saveData->SetUndamaged(outcome->mRecordUpdate.mIsUndamaged);
         if (context->mMode == SKY_MODE_SKY) {
             CSkyEnemyObject *enemy = context->mPlayer.mTargetEnemy;
             enemy->Disable();
             saveData->AddPokePortId(enemy->mPokePortId & 0xff);
         }
     } else {
-        saveData->func_0205db34(0);
+        saveData->SetUndamaged(0);
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mGroups[i].mPokemonCount; j++) {
                 saveData->SetBrowserState(

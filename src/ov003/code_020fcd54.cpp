@@ -357,7 +357,7 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
             endLoadManage = (*&gBinaryFileLoadManage);
             isStillLoading = endLoadManage->mQueueReadIndex != endLoadManage->mQueueWriteIndex;
             if (isStillLoading == FALSE) {
-                gSoundManager.func_02021e10();
+                gSoundManager.SaveSeventhHeapStateWrapper();
                 mChangeFrames = 0;
                 mChangeState = 2;
                 playerManage = gCapturePlayerManage;

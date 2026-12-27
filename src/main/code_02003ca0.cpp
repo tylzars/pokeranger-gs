@@ -208,23 +208,23 @@ BOOL TryIdentifyBackup(struct BackupScript *owner) {
 }
 
 #pragma opt_common_subs reset
-void *func_020042c0(void) {
+void *GetRangerNetOffsetData(void) {
     return &gRangerNetMissionFlags.mRecordOffset;
 }
 
-void *func_020042cc(void) {
+void *GetRangerNetBufferData(void) {
     return gRangerNetMissionFlags.mBuffer;
 }
 
-void *func_020042dc(void) {
+void *GetSaveOffsetData(void) {
     return &gSaveData.mWordOffset;
 }
 
-void *func_020042e8(void) {
+void *GetSaveBlockData(void) {
     return gSaveData.mBlock;
 }
 
-void *func_020042f8(void) {
+void *GetBackupSlotData(void) {
     return &gBackupSlotBuffer;
 }
 

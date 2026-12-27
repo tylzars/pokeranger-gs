@@ -195,7 +195,7 @@ void EnvEffectManage::LoadWeatherEffects(s32 weather, s32 drawOrder) {
     SetupEffectTexture(0xa4, 0);
 }
 
-void EnvEffectManage::func_02022f5c() {
+void EnvEffectManage::LoadBaseEffects() {
     ReleaseAll();
     mCache.Setup(TRUE, FALSE);
     LoadEffectFiles(0x110);
@@ -207,7 +207,7 @@ void EnvEffectManage::func_02022f5c() {
     SetupEffectTexture(0xa4, 0);
 }
 
-void EnvEffectManage::func_02022ffc() {
+void EnvEffectManage::LoadWaterEffects() {
     ReleaseAll();
     mCache.Setup(TRUE, FALSE);
     LoadEffectFiles(0x10f);

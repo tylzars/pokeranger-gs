@@ -32,9 +32,9 @@ public:
 
 extern s32 gWirelessState;
 
-s32 func_020445a8(void *manager, s32 aid);
-s32 func_020445c4(void *manager, s32 aid);
-s32 func_020445e0(void *manager, s32 aid);
+s32 GetPlayerFirstLevel(void *manager, s32 aid);
+s32 GetPlayerSecondLevel(void *manager, s32 aid);
+s32 GetPlayerThirdLevel(void *manager, s32 aid);
 s8 *GetHostBssid(void *manager, s32 host);
 u8 *SetOwnName(CCommuDataManager *manager, s8 *name);
 s32 HasQuestMark(void *manager, s32 mark);

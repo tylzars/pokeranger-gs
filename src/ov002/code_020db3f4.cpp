@@ -19,7 +19,7 @@ void CFieldNormalStateBase::Enter(CFieldContext *context) {
         control->mCamera = &fieldContext->mCamera;
         control->mNoInputFrames = 0;
     }
-    gSoundManager.func_02022028();
+    gSoundManager.LoadFifthHeapState();
     fieldContext->mPlayerGauge->func_ov002_02116a40_inline();
     fieldContext->mCamera.mIsShaking = FALSE;
 }

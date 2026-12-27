@@ -445,7 +445,7 @@ public:
     void SetTimeLimit(s32 a1, s32 a2);
     void ClearOwnPokemonList();
     void ClearPlayerPokemonLists();
-    s32 func_020443e8(s32 a1);
+    s32 GetFieldMoveKind(s32 a1);
     void ClearQuestMarks();
     void SetQuestMark(s32 a1);
     s32 GetCaptureTarget(s32 a1);

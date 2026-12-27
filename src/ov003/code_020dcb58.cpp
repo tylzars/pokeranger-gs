@@ -505,11 +505,11 @@ s32 CCapturePlayer::InitMultiPlayValues() {
     GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
     rank = gCommuData.mPlayerPartners[mPlayerIndex].mMultiPlayLevel;
     mPower = gMultiPlayLevelTable.GetPower(rank);
-    mDamageCutUpgrade = gMultiPlayLevelTable.func_0205f678(rank);
-    mChargeUpgrade = gMultiPlayLevelTable.func_0205f680(rank);
-    mLowGaugeUpgrade = gMultiPlayLevelTable.func_0205f690(rank);
+    mDamageCutUpgrade = gMultiPlayLevelTable.GetDamageCutUpgrade(rank);
+    mChargeUpgrade = gMultiPlayLevelTable.GetChargeUpgrade(rank);
+    mLowGaugeUpgrade = gMultiPlayLevelTable.GetLowGaugeUpgrade(rank);
     mLineLength = gMultiPlayLevelTable.GetLineLength(rank);
-    mPowerBonus = gMultiPlayLevelTable.func_0205f688(rank);
+    mPowerBonus = gMultiPlayLevelTable.GetPowerBonus(rank);
     kind = mKind;
     if (kind != 1) {
         return kind;
@@ -1705,9 +1705,9 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
         if (row->mUnk_00 != pokemonId) {
             continue;
         }
-        skillNumber = func_020445a8(record, mPlayerIndex);
-        secondLevel = func_020445c4(record, mPlayerIndex);
-        power = row->mUnk_h.mUnk_02[func_020445e0(record, mPlayerIndex)];
+        skillNumber = GetPlayerFirstLevel(record, mPlayerIndex);
+        secondLevel = GetPlayerSecondLevel(record, mPlayerIndex);
+        power = row->mUnk_h.mUnk_02[GetPlayerThirdLevel(record, mPlayerIndex)];
         frames = row->mUnk_h.mUnk_0c[secondLevel];
         mParty[mPartyCount].mBaseRechargeFrames = frames;
         mParty[mPartyCount].mRechargeLength = frames;

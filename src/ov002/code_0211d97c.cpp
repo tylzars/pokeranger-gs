@@ -612,7 +612,7 @@ void FindNearestPlayerSyscall(CFieldWildPokemon **args) {
 }
 
 void HasHighRideScoreSyscall(void) {
-    gSaveData.func_0205e3f8();
+    gSaveData.HasHighRideScore();
 }
 
 s32 SetPokemonAnimSyscall(struct PokemonValueSyscallArgs *args) {

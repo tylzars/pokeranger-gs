@@ -148,7 +148,7 @@ void CapturePartyAssist::RequestFiles() {
 
     shadowData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
-        gSoundManager.func_02022058();
+        gSoundManager.LoadSeventhHeapState();
         gHeaps.SetCurrent(3);
         RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         skill = mSkillParam;

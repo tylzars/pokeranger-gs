@@ -56,19 +56,19 @@ s32 MultiPlayLevelTable::GetPower(s32 level) {
     return row ? row->mPower : 1;
 }
 
-s32 MultiPlayLevelTable::func_0205f678(s32 level) {
+s32 MultiPlayLevelTable::GetDamageCutUpgrade(s32 level) {
     return 0;
 }
 
-s32 MultiPlayLevelTable::func_0205f680(s32 level) {
+s32 MultiPlayLevelTable::GetChargeUpgrade(s32 level) {
     return 0x3c;
 }
 
-s32 MultiPlayLevelTable::func_0205f688(s32 level) {
+s32 MultiPlayLevelTable::GetPowerBonus(s32 level) {
     return 0;
 }
 
-s32 MultiPlayLevelTable::func_0205f690(s32 level) {
+s32 MultiPlayLevelTable::GetLowGaugeUpgrade(s32 level) {
     return 0;
 }
 

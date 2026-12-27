@@ -592,16 +592,16 @@ s32 AddSkyEncounterEffectAtOrderSyscall(AddSkyEncounterEffectAtOrderSyscallArgs 
 }
 
 s32 StartBannerSyscallTwin(s32 *args) {
-    gMessageWindow.func_0201df40(*args);
+    gMessageWindow.StartBanner(*args);
     return 0;
 }
 
 void GetBannerStateSyscallTwin(void) {
-    gMessageWindow.func_0201df68();
+    gMessageWindow.GetBannerState();
 }
 
 s32 ReleaseBannerSyscallTwin(void) {
-    gMessageWindow.func_0201df70();
+    gMessageWindow.ReleaseBanner();
     return 0;
 }
 

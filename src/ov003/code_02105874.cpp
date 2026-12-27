@@ -82,7 +82,7 @@ void CSkyNormalState::Enter(CStaffrollContext *context) {
     if ((skyContext->mFlags & 0x200) == 0) {
         soundManager->func_02021c8c();
         soundManager->LoadGroup(0x1a9);
-        soundManager->func_02021e8c();
+        soundManager->SaveSecondHeapState();
     }
     skyContext->mFlags = skyContext->mFlags & ~0x200;
     self->mState = SKY_NORMAL_STATE_START;

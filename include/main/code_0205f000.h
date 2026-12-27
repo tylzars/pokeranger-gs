@@ -225,10 +225,10 @@ public:
     s32 GetGaugeMax(s32 a1);
     s32 GetLineLength(s32 a1);
     s32 GetPower(s32 a1);
-    s32 func_0205f678(s32 a1);
-    s32 func_0205f680(s32 a1);
-    s32 func_0205f688(s32 a1);
-    s32 func_0205f690(s32 a1);
+    s32 GetDamageCutUpgrade(s32 a1);
+    s32 GetChargeUpgrade(s32 a1);
+    s32 GetPowerBonus(s32 a1);
+    s32 GetLowGaugeUpgrade(s32 a1);
     s32 GetLevelPointsNeeded(s32 a1);
 
     /* 00 */ CCsv2BinData mFile;

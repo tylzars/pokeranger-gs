@@ -100,10 +100,10 @@ s32 CCaptureToFieldScene::Update() {
             }
             saveData->SetLevel(recordUpdate->mLevel);
             saveData->SetLevelPoints(recordUpdate->mLevelPoints);
-            saveData->func_0205db34(recordUpdate->mIsUndamaged);
+            saveData->SetUndamaged(recordUpdate->mIsUndamaged);
         } else {
             saveData->mFlags = (saveData->mFlags & ~1) | 1;
-            saveData->func_0205db34(0);
+            saveData->SetUndamaged(0);
             for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
                 saveData->SetBrowserState(
                     (gPokeParamTable.GetEntry(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId))

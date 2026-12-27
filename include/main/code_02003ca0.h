@@ -111,8 +111,8 @@ BOOL IntersectSegmentCircle(struct Vec2 *outPoint, s32 segment, s32 margin, stru
 s32 GetPointSideOfLine(struct Segment *line, struct Vec2 *point);
 BOOL IntersectSegments(struct Segment *segmentA, struct Segment *segmentB, struct Vec2 *outPoint);
 BOOL TryIdentifyBackup(struct BackupScript *owner);
-void *func_020042c0(void);
-void *func_020042cc(void);
-void *func_020042dc(void);
-void *func_020042e8(void);
-void *func_020042f8(void);
+void *GetRangerNetOffsetData(void);
+void *GetRangerNetBufferData(void);
+void *GetSaveOffsetData(void);
+void *GetSaveBlockData(void);
+void *GetBackupSlotData(void);

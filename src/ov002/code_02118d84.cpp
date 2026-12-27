@@ -1731,16 +1731,16 @@ s32 SetSaveFlag8Syscall(void) {
 }
 
 s32 StartBannerSyscall(s32 *args) {
-    gMessageWindow.func_0201df40(*args);
+    gMessageWindow.StartBanner(*args);
     return 0;
 }
 
 void GetBannerStateSyscall(void) {
-    gMessageWindow.func_0201df68();
+    gMessageWindow.GetBannerState();
 }
 
 s32 ReleaseBannerSyscall(void) {
-    gMessageWindow.func_0201df70();
+    gMessageWindow.ReleaseBanner();
     return 0;
 }
 
@@ -1886,7 +1886,7 @@ s32 EndRideSyscall(void) {
             partner->SetPosition(playerNow->GetPosition());
         }
         player->mIsRiding = FALSE;
-        gSoundManager.func_02021bb4();
+        gSoundManager.ClearRideSeqFlag();
         if (gSoundManager.HasStoredSeq() != 0) {
             gSoundManager.LoadStoredSeqGroup();
             gSoundManager.StartStoredSeq(0);
@@ -1952,7 +1952,7 @@ s32 EndRideStagedLoadSyscall(void) {
             gIsRidePartyLoadPending = TRUE;
         }
         player->mIsRiding = FALSE;
-        gSoundManager.func_02021bb4();
+        gSoundManager.ClearRideSeqFlag();
         if (gSoundManager.HasStoredSeq() != 0) {
             gSoundManager.LoadStoredSeqGroup();
             gSoundManager.StartStoredSeq(0);

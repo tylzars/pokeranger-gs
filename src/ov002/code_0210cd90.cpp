@@ -851,7 +851,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
     }
     gSoundManager.LoadGroupTwin(0x1b5);
     gSoundManager.LoadGroupTwin(0x1cd);
-    gSoundManager.func_02021ce4();
+    gSoundManager.SaveSecondHeapStateWrapper();
     mIsExitBlocked = TRUE;
 }
 

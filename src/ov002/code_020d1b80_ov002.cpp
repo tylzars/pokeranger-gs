@@ -220,8 +220,8 @@ void CFieldScene::LoadResource() {
         if (soundManager->HasSavedSeq()) {
             soundManager->LoadSavedSeqGroup();
             soundManager->StartSavedSeq(0);
-        } else if (soundManager->func_02021c0c()) {
-            soundManager->func_02021bd0(0);
+        } else if (soundManager->HasRideSeqFlag()) {
+            soundManager->StartRideSeq(0);
         } else if (soundManager->HasStoredSeq()) {
             soundManager->LoadStoredSeqGroup();
             soundManager->StartStoredSeq(0);

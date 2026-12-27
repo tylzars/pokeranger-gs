@@ -194,7 +194,7 @@ void CFieldTargetObjectTreasureBox::StartTreasureEffect(s32 playerIndex) {
 
     commuData = gCommuDataManager;
     context = gFieldContext;
-    effectKind = commuData->func_020443e8((s16) GetPlayer(playerIndex)->mPokemonId) - 1;
+    effectKind = commuData->GetFieldMoveKind((s16) GetPlayer(playerIndex)->mPokemonId) - 1;
     if (effectKind < 0) {
         effectKind = 0;
     }
@@ -326,7 +326,7 @@ void CFieldTargetObjectTreasureBox::UpdateState(CFieldContext *context) {
                 fieldMoveKind = 0;
             }
             if (fieldMoveKind != 0 &&
-                fieldMoveKind == gCommuDataManager->func_020443e8((s16) GetPlayer(playerIndex)->mPokemonId)) {
+                fieldMoveKind == gCommuDataManager->GetFieldMoveKind((s16) GetPlayer(playerIndex)->mPokemonId)) {
                 OpenByMatchingFieldMove(playerIndex);
                 return;
             }

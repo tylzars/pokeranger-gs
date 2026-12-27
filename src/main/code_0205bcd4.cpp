@@ -771,14 +771,14 @@ s32 SaveData::GetSecondGaugeMax() {
     return 0;
 }
 
-s32 SaveData::func_0205d804() {
+s32 SaveData::GetPower() {
     s32 base;
 
     base = gLevelTable.GetEntry((GetSaveValue_inline7()->mLevel ^ GetSaveValue_inline7()->mLevelKey) & 0xff)->mPower;
     return base + GetSaveValue_inline7()->mCustomUpgradeLevels[1] * 5;
 }
 
-s32 SaveData::func_0205d860() {
+s32 SaveData::GetLineLength() {
     return (GetSaveValue_inline7()->mCustomUpgradeLevels[2] << 4) + 0x1c0;
 }
 
@@ -871,7 +871,7 @@ void SaveData::SetBrowserState(s32 numberArg, s32 state, BOOL isForced) {
     }
 }
 
-void SaveData::func_0205db34(s32 value) {
+void SaveData::SetUndamaged(s32 value) {
     if (value > 2) {
         value = 2;
     } else if (value < 0) {
@@ -1039,7 +1039,7 @@ s32 SaveData::GetMultiQuestState(s32 quest) {
     return GetSaveValue_inline7()->mMultiQuestStates[quest] & 0xf;
 }
 
-void SaveData::func_0205e1d8(s32 quest, BOOL isSet) {
+void SaveData::SetMultiQuestFlag80(s32 quest, BOOL isSet) {
     if (isSet != 0) {
         GetSaveValue_inline7()->mMultiQuestStates[quest] |= 0x80;
         return;
@@ -1047,11 +1047,11 @@ void SaveData::func_0205e1d8(s32 quest, BOOL isSet) {
     GetSaveValue_inline7()->mMultiQuestStates[quest] &= ~0x80;
 }
 
-BOOL SaveData::func_0205e234(s32 quest) {
+BOOL SaveData::HasMultiQuestFlag40(s32 quest) {
     return (GetSaveValue_inline7()->mMultiQuestStates[quest] & 0x40) != 0;
 }
 
-void SaveData::func_0205e264(s32 quest, BOOL isSet) {
+void SaveData::SetMultiQuestFlag40(s32 quest, BOOL isSet) {
     if (isSet != 0) {
         GetSaveValue_inline7()->mMultiQuestStates[quest] |= 0x40;
         return;
@@ -1059,7 +1059,7 @@ void SaveData::func_0205e264(s32 quest, BOOL isSet) {
     GetSaveValue_inline7()->mMultiQuestStates[quest] &= ~0x40;
 }
 
-BOOL SaveData::func_0205e2c0(s32 quest) {
+BOOL SaveData::HasMultiQuestFlag80(s32 quest) {
     return (GetSaveValue_inline7()->mMultiQuestStates[quest] & 0x80) != 0;
 }
 
@@ -1086,7 +1086,7 @@ s32 SaveData::GetMultiPartnerIndex() {
     return GetSaveValue_inline7()->mMultiPartnerIndex;
 }
 
-BOOL SaveData::func_0205e3f8() {
+BOOL SaveData::HasHighRideScore() {
     s32 value;
 
     value = GetSaveValue_inline7()->mRideKind;
@@ -1256,7 +1256,7 @@ void SaveData::StopPlayTime() {
     mFlags = mFlags & ~4;
 }
 
-s32 SaveData::func_0205e970() {
+s32 SaveData::FindMarkedPartyObject() {
     s32 i;
     u32 objectId;
     s32 kind;

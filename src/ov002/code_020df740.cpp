@@ -124,8 +124,8 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     setup->mMapKind = context->mMapKind;
     captureData->mPlayers[0].mLevelPoints = gSaveData.GetSaveValue_inline5();
     player = &captureData->mPlayers[0];
-    player->mPower = saveData->func_0205d804();
-    player->mLineLength = saveData->func_0205d860();
+    player->mPower = saveData->GetPower();
+    player->mLineLength = saveData->GetLineLength();
     player->mLevel = gSaveData.GetSaveValue_inline3();
     player->mGaugeValue = gSaveData.GetSaveValue_inline4();
     player->mGaugeMax = saveData->GetGaugeMax();

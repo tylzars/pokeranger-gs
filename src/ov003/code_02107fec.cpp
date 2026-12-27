@@ -69,7 +69,7 @@ void CSkyEventFlightState::Enter(CStaffrollContext *context) {
     mDrawSortKey = 0x1ff0;
     sound->func_02021c8c();
     sound->LoadGroup(0x1a9);
-    sound->func_02021e8c();
+    sound->SaveSecondHeapState();
     mState = SKY_EVENT_FLIGHT_STATE_START;
 }
 

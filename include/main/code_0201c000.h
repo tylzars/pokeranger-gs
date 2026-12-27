@@ -40,13 +40,13 @@ public:
     void ClearAutoAdvance();
     void SetAutoClose(s32 a1);
     void ClearAutoClose();
-    s32 func_0201df68();
-    void func_0201df70();
+    s32 GetBannerState();
+    void ReleaseBanner();
     void ArrangeText();
     void InitGraphics(s32 a1, s32 a2);
     void Init(s32 a1, s32 a2, s32 a3);
     void Draw();
-    void func_0201df40(s32 a1);
+    void StartBanner(s32 a1);
     void AdvanceAnimations();
     void QueueScreenCopy(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     void ReleaseMessageWindow();

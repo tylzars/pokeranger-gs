@@ -123,7 +123,7 @@ void SoundManager::LoadMapSeqGroup() {
     if (HasStoredSeq() != 0) {
         return;
     }
-    if (func_02021c0c() != 0) {
+    if (HasRideSeqFlag() != 0) {
         return;
     }
     seqGroup = gSaveData.GetMapSeqGroup();
@@ -141,7 +141,7 @@ void SoundManager::RestoreMapSeqGroup() {
 
     seqGroup = gSaveData.GetMapSeqGroup();
     ClearStoredSeq();
-    func_02021bb4();
+    ClearRideSeqFlag();
     mSoundSystem->StopSeq(0);
     mSoundSystem->ClearSeqHeap();
     mSoundSystem->LoadSeqGroup(seqGroup);
@@ -235,22 +235,22 @@ void SoundManager::ClearStoredSeq() {
     gSaveData.SetSaveValue(6, 0);
 }
 
-void SoundManager::func_02021b98() {
+void SoundManager::SetRideSeqFlag() {
     gSaveData.SetSaveValue(0x1a, 1);
 }
 
-void SoundManager::func_02021bb4() {
+void SoundManager::ClearRideSeqFlag() {
     gSaveData.SetSaveValue(0x1a, 0);
 }
 
-void SoundManager::func_02021bd0(s32 unused) {
+void SoundManager::StartRideSeq(s32 unused) {
     mSoundSystem->StopSeq(0);
     mSoundSystem->ClearSeqHeap();
     mSoundSystem->LoadSeqGroup(0x19);
     mSoundSystem->StartSeq(0x18, 0);
 }
 
-BOOL SoundManager::func_02021c0c() {
+BOOL SoundManager::HasRideSeqFlag() {
     return gSaveData.GetSaveValue(0x1a) == 1;
 }
 
@@ -295,32 +295,32 @@ void SoundManager::LoadGroupTwin(s32 group) {
     mSoundSystem->LoadGroup(group);
 }
 
-void SoundManager::func_02021ce4() {
-    func_02021e8c();
+void SoundManager::SaveSecondHeapStateWrapper() {
+    SaveSecondHeapState();
 }
 
 void SoundManager::LoadGroupOtherTwin(s32 group) {
     mSoundSystem->LoadGroup(group);
 }
 
-void SoundManager::func_02021d00() {
-    func_02021eb4();
+void SoundManager::SaveThirdHeapStateWrapper() {
+    SaveThirdHeapState();
 }
 
-void SoundManager::func_02021d0c(s32 group) {
-    func_02021fbc();
+void SoundManager::LoadGroupOnThirdState(s32 group) {
+    LoadThirdHeapState();
     if (group >= 0) {
         mSoundSystem->LoadGroup(group);
     }
-    func_02021edc();
+    SaveFourthHeapState();
 }
 
-void SoundManager::func_02021d3c(s32 group) {
-    func_02021ff4();
+void SoundManager::LoadGroupOnFourthState(s32 group) {
+    LoadFourthHeapState();
     if (group >= 0) {
         mSoundSystem->LoadGroup(group);
     }
-    func_02021f04();
+    SaveFifthHeapState();
 }
 
 void SoundManager::LoadGroup(s32 group) {
@@ -350,11 +350,11 @@ void SoundManager::func_02021dc8() {
     mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
     mSoundSystem->LoadGroup(0xd0);
-    func_02021f2c();
+    SaveSixthHeapState();
 }
 
-void SoundManager::func_02021e10() {
-    func_02021f54();
+void SoundManager::SaveSeventhHeapStateWrapper() {
+    SaveSeventhHeapState();
 }
 
 void SoundManager::func_02021e1c() {
@@ -367,7 +367,7 @@ void SoundManager::func_02021e1c() {
     mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
     mSoundSystem->LoadGroup(0xd1);
-    func_02021f2c();
+    SaveSixthHeapState();
 }
 
 void SoundManager::SaveBaseHeapState() {
@@ -377,42 +377,42 @@ void SoundManager::SaveBaseHeapState() {
     mBaseHeapState = mSoundSystem->SaveHeapState();
 }
 
-void SoundManager::func_02021e8c() {
+void SoundManager::SaveSecondHeapState() {
     if (mSecondHeapState != -1) {
         return;
     }
     mSecondHeapState = mSoundSystem->SaveHeapState();
 }
 
-void SoundManager::func_02021eb4() {
+void SoundManager::SaveThirdHeapState() {
     if (mThirdHeapState != -1) {
         return;
     }
     mThirdHeapState = mSoundSystem->SaveHeapState();
 }
 
-void SoundManager::func_02021edc() {
+void SoundManager::SaveFourthHeapState() {
     if (mFourthHeapState != -1) {
         return;
     }
     mFourthHeapState = mSoundSystem->SaveHeapState();
 }
 
-void SoundManager::func_02021f04() {
+void SoundManager::SaveFifthHeapState() {
     if (mFifthHeapState != -1) {
         return;
     }
     mFifthHeapState = mSoundSystem->SaveHeapState();
 }
 
-void SoundManager::func_02021f2c() {
+void SoundManager::SaveSixthHeapState() {
     if (mSixthHeapState != -1) {
         return;
     }
     mSixthHeapState = mSoundSystem->SaveHeapState();
 }
 
-void SoundManager::func_02021f54() {
+void SoundManager::SaveSeventhHeapState() {
     if (mSeventhHeapState != -1) {
         return;
     }
@@ -435,7 +435,7 @@ void SoundManager::LoadBaseHeapState() {
     mSeventhHeapState = -1;
 }
 
-void SoundManager::func_02021fbc() {
+void SoundManager::LoadThirdHeapState() {
     s32 level;
 
     level = mThirdHeapState;
@@ -449,7 +449,7 @@ void SoundManager::func_02021fbc() {
     mSeventhHeapState = -1;
 }
 
-void SoundManager::func_02021ff4() {
+void SoundManager::LoadFourthHeapState() {
     s32 level;
 
     level = mFourthHeapState;
@@ -462,7 +462,7 @@ void SoundManager::func_02021ff4() {
     mSeventhHeapState = -1;
 }
 
-void SoundManager::func_02022028() {
+void SoundManager::LoadFifthHeapState() {
     s32 level;
 
     level = mFifthHeapState;
@@ -474,7 +474,7 @@ void SoundManager::func_02022028() {
     mSeventhHeapState = -1;
 }
 
-void SoundManager::func_02022058() {
+void SoundManager::LoadSeventhHeapState() {
     s32 level;
 
     level = mSeventhHeapState;

@@ -506,7 +506,7 @@ void CSkyContext::InitBase(CScene *scene) {
     gPokemonSkillDataTables.LoadCaptureSkillTable();
     mCaptureContext = new CSkyCaptureContext();
     mCaptureContext->Init((struct Unk01ff8050B **) scene);
-    gEnvEffectManage.func_02022f5c();
+    gEnvEffectManage.LoadBaseEffects();
     ((CTutorialManage *) &gTutorialManage)->Setup();
     mBackground.mCamera = gSkyCameras;
     CActorDataManage *dataManage = &mActorDataManage;

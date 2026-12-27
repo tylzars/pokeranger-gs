@@ -15,13 +15,19 @@
 #include "main/code_020620e8.h"
 #include "unk_virtuals.h"
 
-struct BackupRegion gSlotBackupRegions[2] = {{func_020042f8, 0x4000}, {0, 1}};
+struct BackupRegion gSlotBackupRegions[2] = {{GetBackupSlotData, 0x4000}, {0, 1}};
 
-struct BackupRegion gSingleCopyBackupRegions[5] = {
-    {func_020042e8, 0x8b9c}, {func_020042dc, 4}, {func_020042cc, 0x88}, {func_020042c0, 4}, {0, 1}};
+struct BackupRegion gSingleCopyBackupRegions[5] = {{GetSaveBlockData, 0x8b9c},
+                                                   {GetSaveOffsetData, 4},
+                                                   {GetRangerNetBufferData, 0x88},
+                                                   {GetRangerNetOffsetData, 4},
+                                                   {0, 1}};
 
-struct BackupRegion gTwoCopyBackupRegions[5] = {
-    {func_020042e8, 0x8b9c}, {func_020042dc, 4}, {func_020042cc, 0x88}, {func_020042c0, 4}, {0, 2}};
+struct BackupRegion gTwoCopyBackupRegions[5] = {{GetSaveBlockData, 0x8b9c},
+                                                {GetSaveOffsetData, 4},
+                                                {GetRangerNetBufferData, 0x88},
+                                                {GetRangerNetOffsetData, 4},
+                                                {0, 2}};
 
 struct BackupRegion *gBackupRegionTables[9] = {gTwoCopyBackupRegions, gSingleCopyBackupRegions, gSlotBackupRegions,
                                                gSlotBackupRegions,    gSlotBackupRegions,       gSlotBackupRegions,

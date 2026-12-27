@@ -1144,7 +1144,7 @@ s32 StopStreamSyscall(s32 *args) {
 }
 
 s32 LoadGroupOnThirdStateSyscall(s32 *args) {
-    gSoundManager.func_02021d0c(args[0]);
+    gSoundManager.LoadGroupOnThirdState(args[0]);
     return 0;
 }
 
@@ -1192,8 +1192,8 @@ void HasStoredSeqSyscall(void) {
 }
 
 s32 RestartFieldSeqSyscall(s32 *args) {
-    if (gSoundManager.func_02021c0c() == 1) {
-        gSoundManager.func_02021bd0(0);
+    if (gSoundManager.HasRideSeqFlag() == 1) {
+        gSoundManager.StartRideSeq(0);
     } else if (gSoundManager.HasStoredSeq() == 1) {
         gSoundManager.LoadStoredSeqGroup();
         gSoundManager.StartStoredSeq(*args);

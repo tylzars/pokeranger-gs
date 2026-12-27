@@ -107,16 +107,16 @@ s32 SetWaterPlayerSpeedYSyscall(s32 *args) {
 }
 
 s32 StartWaterBannerSyscall(s32 *args) {
-    gMessageWindow.func_0201df40(*args);
+    gMessageWindow.StartBanner(*args);
     return 0;
 }
 
 void GetWaterBannerStateSyscall(void) {
-    gMessageWindow.func_0201df68();
+    gMessageWindow.GetBannerState();
 }
 
 s32 ReleaseWaterBannerSyscall(void) {
-    gMessageWindow.func_0201df70();
+    gMessageWindow.ReleaseBanner();
     return 0;
 }
 

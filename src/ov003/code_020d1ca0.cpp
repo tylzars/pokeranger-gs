@@ -369,7 +369,7 @@ void CCaptureContext::SetupCapture() {
         gCapturePlayerManage->mHostPlayerIndex = 0;
     }
     (this)->SpawnPokemon();
-    gSoundManager.func_02021e10();
+    gSoundManager.SaveSeventhHeapStateWrapper();
 }
 
 void CCaptureContext::SpawnPokemon() {
@@ -404,7 +404,7 @@ void CCaptureContext::SpawnPokemon() {
     if (!IsSinglePlay()) {
         return;
     }
-    gSoundManager.func_02021e10();
+    gSoundManager.SaveSeventhHeapStateWrapper();
 }
 
 void CCaptureContext::SetupAsJoiner() {}
@@ -420,7 +420,7 @@ void CCaptureContext::Term() {
 
     mResultBG.Release();
     gSoundManager.StopPitchedSeqArc();
-    gSoundManager.func_02022058();
+    gSoundManager.LoadSeventhHeapState();
     if (IsSinglePlay()) {
         mUpper->Release();
         mUpper = NULL;
