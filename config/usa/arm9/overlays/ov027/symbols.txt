@@ -783,7 +783,7 @@ _ZTS15CRangerNetScene kind:data(byte[18]) addr:0x020eaab8 weak
 _ZZ19ReserveBack_inline2vEs kind:data(byte[26]) addr:0x020eaacc weak
 _ZZ22AllocateBuffer_inline2jEs kind:data(byte[26]) addr:0x020eaae8 weak
 _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
-@11051 kind:data(byte[21]) addr:0x020eab7c local
+@11049 kind:data(byte[21]) addr:0x020eab7c local
 @11244 kind:data(any) addr:0x020eab94 local
 @4849 kind:data(byte[13]) addr:0x020eaba8 local
 @4223 kind:data(byte[13]) addr:0x020eabb8 local
@@ -792,7 +792,7 @@ _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 @4243 kind:data(any) addr:0x020eabd4 local
 gCommandDequeMaxSize kind:data(any) addr:0x020eabdc
 _ZZ27ReserveBackCommands_inline2vEs kind:data(byte[26]) addr:0x020eabe0 weak
-@5969 kind:data(byte[21]) addr:0x020eabfc local
+@5967 kind:data(byte[21]) addr:0x020eabfc local
 @8069 kind:data(byte[14]) addr:0x020eac14 local
 @8070 kind:data(byte[2]) addr:0x020eac24 local
 @8075 kind:data(byte[6]) addr:0x020eac28 local

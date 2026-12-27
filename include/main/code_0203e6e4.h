@@ -1172,7 +1172,7 @@ public:
     void ShowListKind(s32 a1);
     void LoadPicture(s32 a1);
     void DrawCaptions();
-    void AddCaption(s32 a1, s32 a2, const char *a3, s32 a4, s32 a5);
+    void AddCaption(s32 a1, s32 a2, const char *a3, s32 a4, BOOL a5);
     void DrawRowName(s32 a1, s32 a2);
     void DrawRowFrame(s32 a1, s32 a2);
     void UpdateRowSelect();

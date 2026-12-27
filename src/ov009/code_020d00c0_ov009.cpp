@@ -977,7 +977,7 @@ void CDictionaryScene::DrawCaptions() {
     }
 }
 
-void CDictionaryScene::AddCaption(s32 x, s32 y, const char *text, s32 color, s32 hasFrame) {
+void CDictionaryScene::AddCaption(s32 x, s32 y, const char *text, s32 color, BOOL hasFrame) {
     s32 textWidth = mObjText->GetStringWidth(0x1000115, (void *) text);
     s32 boxWidth = textWidth / 8 + 2;
     s32 frameBoxIndex;
