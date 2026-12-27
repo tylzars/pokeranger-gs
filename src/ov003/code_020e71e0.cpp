@@ -98,8 +98,8 @@ s32 CCaptureCircle::func_ov003_020e7380(struct Unk020031ac *a1) {
         return 0;
     }
     s32 n = 0;
-    for (u32 i = 0; i < *(u32 *) ((u8 *) (s32) this + 0x18); i++) {
-        if (func_ov003_020e7130(*a1, (*(Unk020524c8C **) ((u8 *) (s32) this + 0x10))[i]) != 0) {
+    for (u32 i = 0; i < *(u32 *) ((u8 *) this + 0x18); i++) {
+        if (func_ov003_020e7130(*a1, (*(Unk020524c8C **) ((u8 *) this + 0x10))[i]) != 0) {
             n++;
         }
     }
@@ -129,15 +129,15 @@ void CCaptureCircle::func_v3(IDrawableListener *a1) {
     struct Unk020031ac *d = mUnk_14;
     s32 dy = d[0].mUnk_04;
     s32 dx = d[0].mUnk_00;
-    func_ov003_020e7488_vtx16((p[0].mUnk_00.mUnk_00 + (dx << 1)) >> 0xc, (p[0].mUnk_00.mUnk_04 - (dy << 1)) >> 0xc, 0);
-    func_ov003_020e7488_vtxXY((p[0].mUnk_00.mUnk_00 - (dx << 1)) >> 0xc, (p[0].mUnk_00.mUnk_04 + (dy << 1)) >> 0xc);
+    G3_Vtx((p[0].mUnk_00.mUnk_00 + (dx << 1)) >> 0xc, (p[0].mUnk_00.mUnk_04 - (dy << 1)) >> 0xc, 0);
+    G3_VtxXY((p[0].mUnk_00.mUnk_00 - (dx << 1)) >> 0xc, (p[0].mUnk_00.mUnk_04 + (dy << 1)) >> 0xc);
     for (u32 i = 0; i < (dx = mUnk_18); i++) {
         struct Unk020524c8C *q = &mUnk_10[i];
         struct Unk020031ac *t = &mUnk_14[i];
         s32 ey = t->mUnk_04;
         u32 ex = t->mUnk_00;
-        func_ov003_020e7488_vtxXY((q->mUnk_08.mUnk_00 + (ex << 1)) >> 0xc, (q->mUnk_08.mUnk_04 - (ey << 1)) >> 0xc);
-        func_ov003_020e7488_vtxXY((q->mUnk_08.mUnk_00 - (ex * 2)) >> 0xc, (q->mUnk_08.mUnk_04 + (ey << 1)) >> 0xc);
+        G3_VtxXY((q->mUnk_08.mUnk_00 + (ex << 1)) >> 0xc, (q->mUnk_08.mUnk_04 - (ey << 1)) >> 0xc);
+        G3_VtxXY((q->mUnk_08.mUnk_00 - (ex * 2)) >> 0xc, (q->mUnk_08.mUnk_04 + (ey << 1)) >> 0xc);
     }
     G3_End();
     if (a1) {
@@ -218,7 +218,7 @@ void CCaptureDeltaLine::func_ov003_020e78b8() {
 }
 
 void CCaptureDeltaLine::func_ov003_020e78c8() {
-    mUnk_28 = (Unkov003_020e7934C *) ((&data_ov003_0211e4dc))->func_0200e61c(0x18ff, 0xff, 0x65);
+    mUnk_28 = (Unkov003_020e7934C *) data_ov003_0211e4dc.func_0200e61c(0x18ff, 0xff, 0x65);
 }
 
 void CDrawable::func_ov003_020e78f4() {

@@ -160,7 +160,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
             mUnk_174[1].mUnk_04.func_0200b874(0);
             mUnk_174[2].mUnk_00 = 1;
         }
-        v3 = func_ov003_0210beb8((s32) &data_ov003_02126308, (s32) (u16) v1->mUnk_23b4);
+        v3 = func_ov003_0210beb8((s32) &data_ov003_02126308, (u16) v1->mUnk_23b4);
         v4 = v3->mUnk_04;
         mUnk_174[2].mUnk_8c.mUnk_00 = v3->mUnk_02 << 0xc;
         mUnk_174[2].mUnk_8c.mUnk_04 = v4 << 0xc;

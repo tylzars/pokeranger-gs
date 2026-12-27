@@ -16,4 +16,3 @@ typedef s32 (*FN)(...);
 struct Unk020031ac;
 struct Unkov003_020e16d0V;
 struct Unkov003_020eb170D;
-

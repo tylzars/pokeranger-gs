@@ -79,4 +79,3 @@ void Unk020b797c::func_02041998(s32 a1, s32 a2, s32 a3, u16 a4) {
 void Unk020b797c::func_020419d0(s32 a1, s32 a2) {
     func_02041998(a1, 0, a2, 0);
 }
-

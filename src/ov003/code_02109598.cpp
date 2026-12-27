@@ -118,7 +118,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, s32
                 data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 1, 0);
                 func_02006de4(mUnk_94, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mUnk_94->func_v3(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
-                this->func_ov003_02109744_inline(3);
+                func_ov003_02109744_inline(3);
                 a1->mUnk_23b0->func_ov003_020d41c8(2);
             }
             break;

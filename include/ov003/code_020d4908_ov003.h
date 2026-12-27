@@ -70,5 +70,4 @@ struct UnkStruct_020d5304 {
     /* 981 */ u8 pad_981[0x3];
 };
 
-
 extern s32 data_ov003_0211abac[];

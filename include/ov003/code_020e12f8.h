@@ -7,7 +7,6 @@
 
 class CCapturePlayer;
 
-
 struct Unkov003_020e16d0W {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;

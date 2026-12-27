@@ -220,7 +220,7 @@ void CCapturePlayer::func_ov003_020e3164() {
         v3 = func_v4();
         v2 = mUnk_44bc;
         v2->mUnk_1638 = v3;
-        v2->mUnk_1c44.func_0205b2d0((s32) v3, (s32) 1);
+        v2->mUnk_1c44.func_0205b2d0(v3, (s32) 1);
         func_ov003_020df8bc((s32) (func_v4()));
     }
     mUnk_10e = (mUnk_f8 != 0) & 0xff;
@@ -285,7 +285,7 @@ s32 CCapturePlayer::func_ov003_020e3298() {
             v11 = func_v4();
             v12 = mUnk_44bc;
             v12->mUnk_1638 = v11;
-            v12->mUnk_1c44.func_0205b2d0((s32) v11, (s32) v2);
+            v12->mUnk_1c44.func_0205b2d0(v11, v2);
             func_ov003_020df8bc((s32) (func_v4()));
             mUnk_10e = mUnk_10e + 1;
             mUnk_114 = v10->mUnk_00;

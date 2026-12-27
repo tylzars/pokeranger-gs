@@ -65,6 +65,8 @@
 #include "main/code_02056bc8.h"
 #include "ov003/code_020ed44c.h"
 #include "main/code_02001000.h"
+#include "fx_mtx44.h"
+
 #include "ov003/code_020edb9c.h"
 
 u16 data_ov003_0211b044[4] = {0x369, 0x36a, 0x36b, 0x36c};
@@ -545,12 +547,9 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
     }
 }
 
-static inline s32 func_ov003_020dbd2c_inline(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
 s32 CCapturePichuSupport::func_ov003_020dbd2c() {
     CCapturePichuSupport *self = this;
+
     CCapturePokemonManage *v2 = data_ov003_0211e22c_inline();
     CCaptureCommandManage *v4 = data_ov003_0211e234;
     for (s32 i = 0; i < 4; i++) {
@@ -580,17 +579,15 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                         v9->mUnk_270 = 0x1e;
                         for (s32 k = 0; k < 8; k++) {
                             if ((hit & (1 << k)) != 0) {
-                                CCapturePokemon *v20 = (CCapturePokemon *) v2->func_ov003_020f3408(k);
+                                CCapturePokemon *v20 = v2->func_ov003_020f3408(k);
                                 s32 v24;
                                 if (v20->mUnk_1e8 == 1) {
-                                    v24 = func_ov003_020dbd2c_inline(
-                                        data_ov003_0211e538.mUnk_00[i].mUnk_08, self->mUnk_1430);
+                                    v24 = FX_Mul(data_ov003_0211e538.mUnk_00[i].mUnk_08, self->mUnk_1430);
                                 } else {
-                                    v24 = func_ov003_020dbd2c_inline(
-                                        data_ov003_0211e538.mUnk_00[i].mUnk_04, self->mUnk_1430);
+                                    v24 = FX_Mul(data_ov003_0211e538.mUnk_00[i].mUnk_04, self->mUnk_1430);
                                 }
-                                s32 v25 = func_ov003_020edb3c(
-                                    data_ov003_0211e538.mUnk_00[i].mUnk_00, v20->mUnk_24c->mUnk_3e);
+                                s32 v25 =
+                                    func_ov003_020edb3c(data_ov003_0211e538.mUnk_00[i].mUnk_00, v20->mUnk_24c->mUnk_3e);
                                 u16 v27 = self->mUnk_142c * (s32) (((s64) v24 * v25 + 0x800) >> 12) >> 0xc;
                                 if (v27 < 1) {
                                     v27 = 1;

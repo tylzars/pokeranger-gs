@@ -215,7 +215,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
             if (!v5) {
                 v6 = 0;
             } else {
-                v6 = (CPokemonSkill *) v5->mUnk_18[v3];
+                v6 = v5->mUnk_18[v3];
             }
             if (v6) {
                 v7 = v6->mUnk_0f;

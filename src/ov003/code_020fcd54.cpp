@@ -232,7 +232,7 @@ void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1) {
         v7->func_0200b874(1);
         a0->mUnk_0c->mUnk_7c = v6 + 3;
     }
-    func_ov003_020fd494((Unkov003_020fd260 *) a0, 1);
+    func_ov003_020fd494(a0, 1);
 }
 
 // non-matching: regs
@@ -252,7 +252,7 @@ void func_ov003_020fd36c(Unkov003_020fd260 *a0) {
         a0->mUnk_20 = a0->mUnk_18;
         a0->mUnk_24 = a0->mUnk_1c;
         a0->mUnk_04->func_ov003_020f92a4(a0->mUnk_08, a0->mUnk_2c);
-        func_ov003_020fd494((Unkov003_020fd260 *) a0, 2);
+        func_ov003_020fd494(a0, 2);
         return;
     }
     v2 = a0->mUnk_14;

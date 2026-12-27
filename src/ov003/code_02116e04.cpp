@@ -320,7 +320,7 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
         v4++;
         v7->mUnk_04 = 0;
     } while (v4 < 8);
-    ((UnkVirtuals *) v5)->func_v12(0, 1);
+    v5->func_v12(0, 1);
     v5->mUnk_ec = 0;
     a0->mUnk_388.func_ov003_021176e4();
     a0->mUnk_388.func_ov003_021176f8();

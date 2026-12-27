@@ -6,4 +6,3 @@ class CCapturePlayer;
 
 class CCapturePlayer;
 class CCapturePlayer;
-

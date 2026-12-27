@@ -92,7 +92,6 @@ struct Unkov003_020d0c58B {
     /* 5 */ u8 pad_05[0x7];
 };
 
-
 struct Unkov003_020d1578B {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;

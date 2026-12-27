@@ -933,7 +933,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
     if (!v4) {
         return;
     }
-    mUnk_b3c.func_ov003_0210dfd4(v4, (struct Vec3 *) &mUnk_1dc);
+    mUnk_b3c.func_ov003_0210dfd4(v4, &mUnk_1dc);
     data_020ab4a0.func_0200ce9c(&mUnk_b3c);
 }
 
@@ -1357,7 +1357,7 @@ void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
             v9 = mUnk_0c->func_ov003_0210a634(&((CDrawBlur *) this)->mUnk_10[i].mUnk_08);
             G3_Scale(v9, v9, 0x1000);
             reg_G3_POLYGON_ATTR = 0x10000c0 | (mUnk_10[i].mUnk_04 << 0x10);
-            ((CActorDLCell *) mUnk_10[i].mUnk_00)->func_v2(a1, 1);
+            mUnk_10[i].mUnk_00->func_v2(a1, 1);
         }
     }
 }

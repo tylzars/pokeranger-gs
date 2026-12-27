@@ -7,4 +7,3 @@
 #include "ov003/code_020d0c58.h"
 
 struct Unk020108b8;
-

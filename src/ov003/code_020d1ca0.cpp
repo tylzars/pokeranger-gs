@@ -286,7 +286,7 @@ void CCaptureContext::func_ov003_020d2284() {
         v6 = v1->mUnk_0c[v5].mUnk_04;
         v7 = &v4[v5];
         v7->mUnk_04 = v6;
-        v8 = data_020b7c78.func_02041f5c((s32) v6);
+        v8 = data_020b7c78.func_02041f5c(v6);
         v4[v5].mUnk_00 = v5;
         v7->mUnk_01 = 0;
         v7->mUnk_02 = 0;
@@ -369,7 +369,6 @@ void CCaptureContext::func_v11() {
     (this)->func_ov003_020d2644();
     data_020b617c.func_02021e10();
 }
-
 
 void CCaptureContext::func_ov003_020d2644() {
     struct Unkov003_0211de30B *a;

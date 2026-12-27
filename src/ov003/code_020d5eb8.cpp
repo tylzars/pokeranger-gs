@@ -496,8 +496,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
         mUnk_24d0[i] = 0;
     }
     b0.func_02012f04(mUnk_2534);
-    for (v1 = (CCapturePokemon *) b0.func_02012f54(); v1 != 0;
-         v1 = (CCapturePokemon *) b0.func_02012f54()) {
+    for (v1 = (CCapturePokemon *) b0.func_02012f54(); v1 != 0; v1 = (CCapturePokemon *) b0.func_02012f54()) {
         v2 = v1->mUnk_1e6;
         for (s32 i = 0; i < 4; i++) {
             if (v2 == mUnk_24c0[i]) {

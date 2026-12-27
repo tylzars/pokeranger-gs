@@ -51,7 +51,6 @@ struct UnkStruct_020dce30 {
     /* 1e4 */ CCaptureStylerChargePoint mUnk_1e4;
 };
 
-
 extern const s16 data_ov003_021195e0[4];
 extern const struct Unkov003_021195e8 data_ov003_021195e8[4];
 

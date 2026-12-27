@@ -7,4 +7,3 @@ class CCaptureStylerLine;
 class CCaptureCircle;
 
 void func_ov003_020e60dc(s32 a0);
-

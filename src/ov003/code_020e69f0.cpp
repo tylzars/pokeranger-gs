@@ -94,11 +94,8 @@ void func_ov003_020e69f0(void) {
     v1->func_v0(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
     v1->func_v0(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
     data_ov003_0211e57c.mUnk_04 =
-        (struct Unkov003_020e69f0Z *) (&data_020ab014)
-            ->func_0200bff4((struct Unk0200bbbcY *) data_ov003_0211e5bc.mUnk_18, 0,
-                            1);
-    data_ov003_0211e57c.mUnk_08 =
-        data_020ab234.func_0200c9e4(data_ov003_0211e5a0.mUnk_18, 1);
+        (struct Unkov003_020e69f0Z *) (&data_020ab014)->func_0200bff4(data_ov003_0211e5bc.mUnk_18, 0, 1);
+    data_ov003_0211e57c.mUnk_08 = data_020ab234.func_0200c9e4(data_ov003_0211e5a0.mUnk_18, 1);
     InitCommandList(&sp14, data_ov003_0211e5d8, 0x80);
     v2 = data_ov003_0211e57c.mUnk_04;
     func_ov003_020e69f0_inline(&sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
@@ -175,7 +172,7 @@ s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020031ac *a2) {
 }
 
 void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
-    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
+    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
     MI_SendGXCommand(3, data_ov003_0211e5d8, data_ov003_0211e57c.mUnk_00);
     if (!a1) {
         return;

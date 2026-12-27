@@ -289,8 +289,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
                 if (d) {
                     func_ov003_020fefb4_inline(this);
                     func_ov003_020fefb4_inline(this);
-                    func_ov003_020e4824((CCapturePlayer **) data_ov003_0211e230, i,
-                                        (struct UnkU8x2 *) (p + 4), p[3]);
+                    func_ov003_020e4824((CCapturePlayer **) data_ov003_0211e230, i, (struct UnkU8x2 *) (p + 4), p[3]);
                 }
             }
         }
@@ -357,8 +356,6 @@ s32 func_ov003_020ff4a0(s32 a0) {
     v1 = &data_020b874c.mUnk_34[a0];
     return v1->mUnk_02;
 }
-
-s32 func_0205a868(...);
 
 s32 CCommuCaptureContext::func_ov003_020ff4b8() {
     CCommuDataManager *v1;
@@ -514,8 +511,6 @@ void CCommuCaptureContext::func_ov003_020ff8a8(s32 a1) {
     func_02043f14(v2->mUnk_00->mUnk_74(v2), 6, 0);
     mUnk_210 = 0;
 }
-
-s32 func_ov003_020ff8a8(...);
 
 s32 CCommuCaptureContext::func_ov003_020ff918() {
     CCommuDataManager *v1;

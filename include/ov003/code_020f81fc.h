@@ -73,4 +73,3 @@ struct Unkov003_0211c0b4 {
 };
 
 extern struct Unkov003_0211c0b4 data_ov003_0211c0b4[10];
-

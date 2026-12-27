@@ -355,8 +355,8 @@ void func_ov003_021156d8(s32 a0) {
 
 void func_ov003_021156e8(Unkov003_02115698 *a0) {
     data_020aa714.func_02008e30(0, 0, 0xc, 0x1000116);
-    ((CBGText *) &a0->mUnk_10)->func_02006544(3, 5, 1);
-    ((CBGText *) &a0->mUnk_10)->func_v2(1);
+    a0->mUnk_10.func_02006544(3, 5, 1);
+    a0->mUnk_10.func_v2(1);
 }
 
 void func_ov003_02115748(void *a0, s32 a1) {
@@ -398,10 +398,6 @@ void func_ov003_021157ac(struct UnkS32x4 *a0) {
 
 static inline s32 func_ov003_02115828_inline() {
     return GX_GetVisiblePlane();
-}
-
-static inline void func_ov003_02115828_inline2(s32 a0) {
-    GX_SetVisiblePlane(a0);
 }
 
 void Unkov003_02115698::func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4) {

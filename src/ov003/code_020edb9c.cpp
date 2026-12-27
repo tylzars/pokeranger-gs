@@ -861,7 +861,7 @@ void CCapturePokemon::func_ov003_020f0a7c(s32 a1) {
     }
     CCaptureActor::func_v2(a1);
     func_ov003_020f8dd4(mUnk_248->mUnk_45 << 0xc, mUnk_248->mUnk_46 << 0xc);
-    func_ov003_020ef740((s32) a1);
+    func_ov003_020ef740(a1);
 }
 
 struct Unk0204f508_7 {
@@ -1158,7 +1158,7 @@ void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
     Unkov003_020f26f4B *v1;
     s32 v2;
 
-    v1 = data_020b7c78.func_02041f5c((s32) a1);
+    v1 = data_020b7c78.func_02041f5c(a1);
     mUnk_24c = data_020bd37c.func_0205f25c(a1);
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {
@@ -1349,7 +1349,7 @@ void CCapturePokemon::func_ov003_020f147c(s32 a1) {
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
     struct Unkov003_020f26f4B *v1;
 
-    v1 = data_020b7c78.func_02041f5c((s32) a0);
+    v1 = data_020b7c78.func_02041f5c(a0);
     s32 color = 0x4c;
     for (s32 i = 0; i < 4; i++) {
         if (v1->mUnk_40[i] >= 0xf) {
@@ -1421,7 +1421,7 @@ void CCapturePokemon::func_ov003_020f1798(s32 a1, Unk020031ac *a2, s32 a3) {
         return;
     }
     pokemon->mUnk_224 = a1;
-    pokemon->mUnk_2c38->func_ov003_020f80cc(a1, pokemon, (Unk020031ac *) a2, a3);
+    pokemon->mUnk_2c38->func_ov003_020f80cc(a1, pokemon, a2, a3);
     pokemon->mUnk_222 = pokemon->mUnk_2c38->mUnk_0c[a1];
     CPokemonSkill *skill = pokemon->mUnk_2c38 != 0 ? pokemon->mUnk_2c38->mUnk_30 : 0;
     if (skill == 0) {
@@ -1560,7 +1560,7 @@ static inline CCapturePlayer *func_ov003_020f1d14_inline() {
 void CCapturePokemon::func_ov003_020f1d14() {
     CCaptureContext *v1;
 
-    ((UnkVirtuals *) func_ov003_020f1d14_inline())->func_v14(this);
+    func_ov003_020f1d14_inline()->func_v14(this);
     v1 = data_ov003_0211e224;
     if (v1->func_ov003_020d40cc()) {
         v1->func_ov003_020d3c10(mUnk_1e6);

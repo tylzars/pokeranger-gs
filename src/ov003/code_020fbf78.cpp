@@ -72,9 +72,6 @@
 
 struct Unkov003_020f26f4B;
 
-s32 func_02021c7c(...);
-s32 func_02021b1c(...);
-
 CCaptureCheckReleaseState::CCaptureCheckReleaseState() {}
 
 void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
@@ -97,7 +94,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v1 = &mUnk_1c;
     v1->func_v3(2);
     mUnk_30 = mUnk_1c.func_02012934(0, 1);
-    mUnk_38 = data_020b7c78.func_02041f5c((s32) (u16) mUnk_14);
+    mUnk_38 = data_020b7c78.func_02041f5c((u16) mUnk_14);
     mUnk_3c = data_020bd37c.func_0205f25c((u16) mUnk_14);
     v2 = mUnk_38;
     v3 = 0x4c;
@@ -251,12 +248,6 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
     }
     return 0;
 }
-
-s32 func_02021c8c(...);
-s32 func_02021d6c(...);
-s32 func_02021c7c(...);
-s32 func_02021b1c(...);
-
 
 s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(struct Unkov003_020fc174B *a1) {
     s32 v11;

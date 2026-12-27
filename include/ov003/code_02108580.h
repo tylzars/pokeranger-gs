@@ -5,4 +5,3 @@
 #include "ov003/code_02105720.h"
 
 class CSkyMenuState;
-

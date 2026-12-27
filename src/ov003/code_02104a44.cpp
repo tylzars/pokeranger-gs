@@ -476,7 +476,7 @@ s32 func_ov003_021053b0(s32 *a0) {
 s32 func_ov003_021053d0(void) {
     CSkyCaptureContext *v1;
 
-    v1 = (CSkyCaptureContext *) (data_ov003_02123148->mUnk_23b0);
+    v1 = data_ov003_02123148->mUnk_23b0;
     v1->mUnk_388.mUnk_1d4 = v1->mUnk_388.mUnk_1d4 | 8;
     return 0;
 }

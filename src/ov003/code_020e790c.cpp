@@ -51,15 +51,6 @@ s32 CCaptureDeltaLine::func_v2(s32 a1, Unk020031ac *a2) {
     return 1;
 }
 
-static inline void func_ov003_020e8028_inline(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | (u16) y << 0x10;
-}
-
-static inline void func_ov003_020e8028_inline2(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | (u16) y << 0x10;
-    reg_G3_VTX_16 = (u16) z;
-}
-
 static inline void func_ov003_020e7934_inline2(u32 a, int f) {
     u32 s = 4 - (f == 2);
     reg_G3_TEXPLTT_BASE = a >> s;
@@ -242,7 +233,7 @@ void func_ov003_020e7e10(CCaptureDeltaPolygon *a0) {
             }
             break;
     }
-    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
+    data_020ab4a0.func_0200ce9c(a0);
 }
 
 static inline void func_ov003_020e8028_inline3(int a1, int a2, int a3, int a4, int a5, int a6) {
@@ -538,7 +529,7 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
     }
     func_ov003_020e78a0(&mUnk_1c[a1]);
     mUnk_1c[a1].mUnk_24 = 0;
-    mUnk_1c[a1].func_ov003_020e7b3c((Unk020031ac *) sp8, (Unk020031ac *) &sp0);
+    mUnk_1c[a1].func_ov003_020e7b3c((Unk020031ac *) sp8, &sp0);
     return v3 != 0 ? 2 : 1;
 }
 #pragma opt_propagation reset
@@ -690,7 +681,7 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(Unk020031ac *a1) {
             sp8.mUnk_00.mUnk_00.mUnk_04 = v5->mUnk_0c.mUnk_04;
             sp8.mUnk_00.mUnk_08.mUnk_00 = v5->mUnk_14;
             sp8.mUnk_00.mUnk_08.mUnk_04 = v5->mUnk_18;
-            if (func_ov003_020e76a0(*a1, *&sp8.mUnk_00) != 0) {
+            if (func_ov003_020e76a0(*a1, sp8.mUnk_00) != 0) {
                 v3++;
             }
         }

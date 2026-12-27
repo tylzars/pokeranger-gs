@@ -37,7 +37,7 @@ CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
     sp8.func_02012f04((*&data_ov003_0211e22c));
     v1 = 0;
     v2 = 0x400000;
-    for (v3 = (CActor *) sp8.func_02012f54(); v3; v3 = (CActor *) sp8.func_02012f54()) {
+    for (v3 = sp8.func_02012f54(); v3; v3 = sp8.func_02012f54()) {
         Unk020031ac p = *v3->func_v11();
         if (InArea980(p)) {
             s32 dy = p.mUnk_04 - a1->mUnk_04;
