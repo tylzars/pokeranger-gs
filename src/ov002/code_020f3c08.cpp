@@ -55,8 +55,8 @@ void CFieldTargetObjectSpout::func_v49(CFieldContext *a1, s32 a2) {
     func_ov002_020f3c80(p1);
 }
 
-const s16 data_ov002_0211fae2[3] = {3, 4, 4};
 const s16 data_ov002_0211fadc[3] = {0x14, 0, 0x14};
+const s16 data_ov002_0211fae2[3] = {3, 4, 4};
 
 void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
     s32 v1;
