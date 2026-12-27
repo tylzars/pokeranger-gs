@@ -294,7 +294,7 @@ void CSubMap002Scene::Draw() {
 
 void CSubMap002Scene::func_v5() {}
 
-void CSubMap002Scene::UpdateAfterVBlank(s32 unused) {
+void CSubMap002Scene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

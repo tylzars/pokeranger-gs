@@ -22,7 +22,6 @@ struct ActorIterator {
     /* 00 */ CActorManage *mManager;
     /* 04 */ s32 mIndex;
 };
-struct Unk01ff8050B;
 class CFieldPartyNpc;
 class CSkyEnvEffectManage;
 

@@ -286,7 +286,7 @@ void CStylerCustomScene::Draw() {
 
 void CStylerCustomScene::func_v5() {}
 
-void CStylerCustomScene::UpdateAfterVBlank(s32 unused) {
+void CStylerCustomScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
     gMessageWindow.ArrangeText();
 }

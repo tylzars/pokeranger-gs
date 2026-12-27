@@ -130,7 +130,7 @@ void CSignMemoScene::UpdateAfterDraw() {
     mContext->UpdateAfterDraw();
 }
 
-void CSignMemoScene::UpdateAfterVBlank(s32 elapsed) {
+void CSignMemoScene::UpdateAfterVBlank() {
     CSignMemoContext *context;
 
     if (mCurrentState) {

@@ -408,7 +408,7 @@ struct ActorData *ActorData::Release() {
     return this;
 }
 
-void ActorData::Uncompress(s32 *src, struct Unk0200bb78 **dest) {
+void ActorData::Uncompress(s32 *src, void *dest) {
     s32 type;
 
     type = *src & 0xf0;
@@ -450,7 +450,7 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
         } else {
             block = (NNSG2dBinaryFileHeader *) AllocMemory(GetAcfFileSize(archive, 1), -4);
         }
-        Uncompress(fileData, (struct Unk0200bb78 **) block);
+        Uncompress(fileData, block);
         GetUnpackedPaletteData(block, &paletteData);
         DC_StoreRange(paletteData->mRawData, paletteData->mSzByte);
         mPalette.mData = block;
@@ -479,7 +479,7 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
                 } else {
                     block = (NNSG2dBinaryFileHeader *) AllocMemory(GetAcfFileSize(archive, i), -4);
                 }
-                Uncompress(charsFile, (struct Unk0200bb78 **) block);
+                Uncompress(charsFile, block);
                 UnpackBgCharsFile(block, &charData);
                 mChars[loadedCount].mData = block;
                 CreateCharsTexture(&mChars[loadedCount].mTexture, charData, 0);
@@ -530,7 +530,7 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
         if (kindMask & header->mAnimInfos[animIndex].mX) {
             s32 *animFile = (s32 *) FindAcfFileData(archive, i);
             if (animFile != NULL) {
-                Uncompress(animFile, (struct Unk0200bb78 **) cursor);
+                Uncompress(animFile, (void *) cursor);
                 struct ActorAnimBlock *animBlock =
                     (struct ActorAnimBlock *) FindPartByTag((NNSG2dBinaryFileHeader *) cursor, 0x534d4f43);
                 animBlock->mCommands += (s32) animBlock;

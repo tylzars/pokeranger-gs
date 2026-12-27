@@ -149,6 +149,6 @@ void CCommuErrorMessageScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CCommuErrorMessageScene::UpdateAfterVBlank(s32 unused) {
+void CCommuErrorMessageScene::UpdateAfterVBlank() {
     gMessageWindow.ArrangeText();
 }

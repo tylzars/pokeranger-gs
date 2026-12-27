@@ -12,7 +12,6 @@
 #include "ov002/code_0211192c.h"
 #include "ov002/code_0210ff64.h"
 
-struct Unk01ff8050B;
 struct Vec2;
 FieldMapParams;
 class CCommuDataManager;

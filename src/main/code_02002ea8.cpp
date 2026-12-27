@@ -4,7 +4,7 @@
 
 struct UncompReadBuffer gUncompReadBuffer __attribute__((aligned(32)));
 
-void UncompStream::Start(FSFile *file, s32 compression, struct Unk0200bb78 **dest, s32 chunkSize) {
+void UncompStream::Start(FSFile *file, s32 compression, void *dest, s32 chunkSize) {
     s32 type;
 
     mFile = file;

@@ -9,18 +9,18 @@ _ZN10CSignScene13UpdateButtonsEv kind:function(arm,size=0x2b0) addr:0x020d12a4
 _ZN10CSignScene13UpdateDrawingEv kind:function(arm,size=0x288) addr:0x020d1554
 _ZN10CSignScene4DrawEv kind:function(arm,size=0x98) addr:0x020d17dc
 _ZN10CSignScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d1874
-_ZN10CSignScene17UpdateAfterVBlankEi kind:function(arm,size=0x20) addr:0x020d1878
+_ZN10CSignScene17UpdateAfterVBlankEv kind:function(arm,size=0x20) addr:0x020d1878
 _ZN10CSignScene15LoadSignPictureEi kind:function(arm,size=0x21c) addr:0x020d1898
 _ZN10CSignScene12CreateActorsEi kind:function(arm,size=0x2e8) addr:0x020d1ab4
 _ZN10CSignScene19FindOrLoadActorDataEii kind:function(arm,size=0x3c) addr:0x020d1d9c
 _ZN10CSignScene13DrawTimeGaugeEv kind:function(arm,size=0xe4) addr:0x020d1dd8
 _ZN10CSignScene12LoadModeMenuEv kind:function(arm,size=0x4d0) addr:0x020d1ebc
 _ZN10CSignScene15QueueScreenCopyEiiittttt kind:function(arm,size=0x54) addr:0x020d238c
-@6579 kind:data(any) addr:0x020d23e0 local
-@6379 kind:data(any) addr:0x020d23f0 local
-@6405 kind:data(any) addr:0x020d2450 local
+@6536 kind:data(any) addr:0x020d23e0 local
+@6337 kind:data(any) addr:0x020d23f0 local
+@6363 kind:data(any) addr:0x020d2450 local
 _ZTI10CSignScene kind:data(any) addr:0x020d24e0 weak
 _ZTS10CSignScene kind:data(byte[13]) addr:0x020d24ec weak
 gLoadResourceString kind:data(any) addr:0x020d24fc
 _ZTV10CSignScene kind:data(any) addr:0x020d250c
-@7090 kind:data(byte[14]) addr:0x020d254c local
+@7047 kind:data(byte[14]) addr:0x020d254c local

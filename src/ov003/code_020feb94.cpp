@@ -84,7 +84,7 @@ extern CCommuCaptureCommandManage gCommuCaptureCommandManageObject;
 
 extern struct CaptureParentInfo gCaptureParentInfo;
 
-void CCommuCaptureContext::Init(struct Unk01ff8050B **scene) {
+void CCommuCaptureContext::Init(CScene *scene) {
     CCommuDataManager *commuData;
     CPlayerMapLocation *mapLocation;
     CCommuDataManager *aidCommuData;
@@ -497,16 +497,22 @@ void CCommuCaptureContext::InitManagers() {
     gCurrentCaptureContext = (this);
 }
 
+// GetAid is called through the table here: a virtual call loads the arguments of SetMemberKind in another order
+struct CommuDataManagerTable {
+    /* 0 */ s32 (**mFuncs)(...);
+};
+#define COMMU_DATA_MANAGER_GET_AID 0x1d
+
 void CCommuCaptureContext::AddMember(s32 memberIndex) {
-    struct CommuDataManagerView *view;
-    struct CommuDataManagerView *ownView;
+    struct CommuDataManagerTable *manager;
+    CCommuDataManager *ownManager;
 
     NopPrint("Add Child!! no:%d\n");
-    view = (CommuDataManagerView *) GetCommuDataManagerOtherTwin(this);
-    SetMemberKind(memberIndex, view->mVtable->mUnk_74(view));
+    manager = (struct CommuDataManagerTable *) GetCommuDataManagerOtherTwin(this);
+    SetMemberKind(memberIndex, manager->mFuncs[COMMU_DATA_MANAGER_GET_AID](manager));
     GetCommuDataManagerOtherTwin(this);
-    ownView = (CommuDataManagerView *) GetCommuDataManagerOtherTwin(this);
-    SetLocalCommand(ownView->mVtable->mUnk_74(ownView), 6, FALSE);
+    ownManager = GetCommuDataManagerOtherTwin(this);
+    SetLocalCommand(ownManager->GetAid(), 6, FALSE);
     mIsCapturing = FALSE;
 }
 

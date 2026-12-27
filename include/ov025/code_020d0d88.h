@@ -5,7 +5,6 @@
 #include "script_args.h"
 #include "main/code_02012314.h"
 
-struct Unk01ff8050B;
 class CSkyCapturePokemon;
 class CFieldPartyNpc;
 class CDoubleScreenObject;

@@ -237,18 +237,12 @@ void LinkParentParameterCallback(WirelessMessage *message) {
     ResetLinkOnError();
 }
 
-struct Unkov027_020d8e40 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a[0x6];
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ u32 mUnk_14_0 : 8;
-    /* 15 */ u32 mUnk_14_8 : 4;
-    /* 16 */ u32 mUnk_14_12 : 20;
-    /* 18 */ u32 mUnk_18;
+// The tag a child sends along when it connects
+struct LinkTagWords {
+    /* 0 */ u32 mMagic : 8;
+    /* 1 */ u32 mVersion : 4;
+    /* 1 */ u32 mRest : 20;
+    /* 4 */ u32 mMatchIdWord;
 };
 
 struct MacAddressTail {
@@ -275,7 +269,7 @@ static inline struct MacAddressHead GetMacAddressHead(u8 *macAddress) {
 
 enum func_ov027_020d8e40_inline3_enum { func_ov027_020d8e40_inline3_enum_0, func_ov027_020d8e40_inline3_enum_1 };
 
-void StartLinkParentCallback(Unkov027_020d8e40 *message) {
+void StartLinkParentCallback(struct WirelessMessage *message) {
     struct LinkParentWork *work;
     struct LinkMember *members;
     struct MacAddressTail tail;
@@ -283,8 +277,8 @@ void StartLinkParentCallback(Unkov027_020d8e40 *message) {
     s32 i;
     enum func_ov027_020d8e40_inline3_enum memberTail;
 
-    NopLinkState(message->mUnk_08);
-    if (message->mUnk_02 == 0) {
+    NopLinkState(message->mReplyState);
+    if (message->mResultCode == 0) {
         work = GetChildTable();
         SetWirelessState(LINK_STATE_PARENT_STARTED);
         if (ResetLinkIfEndRequested() != FALSE) {
@@ -293,7 +287,7 @@ void StartLinkParentCallback(Unkov027_020d8e40 *message) {
         if (work->mStatus == LINK_PARENT_STATUS_STARTING) {
             work->mStatus = LINK_PARENT_STATUS_STARTED;
         }
-        switch (message->mUnk_08) {
+        switch (message->mReplyState) {
             case RANGER_NET_LINK_EVENT_PARENT_STARTED:
                 if (RequestLinkStartMP() == 0) {
                     ResetLinkOnError();
@@ -309,41 +303,41 @@ void StartLinkParentCallback(Unkov027_020d8e40 *message) {
                 if (work->mStatus != LINK_PARENT_STATUS_STARTED) {
                     return;
                 }
-                if (GetLinkTagProtocolId() != message->mUnk_14_0) {
+                if (GetLinkTagProtocolId() != ((struct LinkTagWords *) message->mPeerBytes)->mMagic) {
                     return;
                 }
-                if (GetLinkTagVersion() < message->mUnk_14_8) {
+                if (GetLinkTagVersion() < ((struct LinkTagWords *) message->mPeerBytes)->mVersion) {
                     return;
                 }
-                if (GetGameTagMatchId() != message->mUnk_18 >> 0x10) {
+                if (GetGameTagMatchId() != ((struct LinkTagWords *) message->mPeerBytes)->mMatchIdWord >> 0x10) {
                     return;
                 }
                 members = GetChildTable()->mMembers;
-                tail = GetMacAddressTail(message->mUnk_0a);
-                head = GetMacAddressHead(message->mUnk_0a);
+                tail = GetMacAddressTail(message->mMacAddress);
+                head = GetMacAddressHead(message->mMacAddress);
                 for (i = 0; i < 1; i++) {
                     memberTail = (enum func_ov027_020d8e40_inline3_enum) members[i].mMacAddressTail;
                     if (memberTail == tail.mValue) {
-                        members[i].mAid = message->mUnk_10;
+                        members[i].mAid = message->mConnectedAid;
                         members[i].mConnected = 1;
                         return;
                     }
                     if (members[i].mMacAddressTail == 0) {
                         members[i].mMacAddressTail = tail.mValue;
                         members[i].mMacAddressHead = head.mValue;
-                        members[i].mAid = message->mUnk_10;
+                        members[i].mAid = message->mConnectedAid;
                         members[i].mConnected = 1;
                         return;
                     }
                 }
                 return;
             case RANGER_NET_LINK_EVENT_DISCONNECTED:
-                DisconnectLinkMember(message->mUnk_10);
+                DisconnectLinkMember(message->mConnectedAid);
                 return;
         }
         return;
     }
-    NopLinkError(message->mUnk_02);
+    NopLinkError(message->mResultCode);
     ResetLinkOnError();
 }
 

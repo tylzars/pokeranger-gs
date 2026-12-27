@@ -46,7 +46,7 @@ public:
     virtual void Draw();
     virtual void func_v5();
     virtual s32 GetSceneId();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();

@@ -148,10 +148,10 @@ s32 RequestLinkSetParentParameter(void) {
     return 0;
 }
 
-s32 _Z23StartLinkParentCallbackP17Unkov027_020d8e40();
+s32 _Z23StartLinkParentCallbackP15WirelessMessage();
 
 s32 RequestLinkStartParent(void) {
-    if (WM_StartParent((WirelessMessageCallback) _Z23StartLinkParentCallbackP17Unkov027_020d8e40) == 2) {
+    if (WM_StartParent((WirelessMessageCallback) _Z23StartLinkParentCallbackP15WirelessMessage) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();

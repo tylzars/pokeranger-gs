@@ -4,7 +4,6 @@
 #include "main/code_0200ab40.h"
 #include "main/code_02010000.h"
 
-struct Unk01ff8050B;
 class CCapturePlayer;
 struct CapturePokeAssistIcon;
 struct CapturePartyAssist;

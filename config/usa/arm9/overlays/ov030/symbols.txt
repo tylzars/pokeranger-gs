@@ -13,7 +13,7 @@ _ZN14CSignMemoState18UpdateAfterContextEP16CSignMemoContexti kind:function(arm,s
 _ZN14CSignMemoScene4DrawEv kind:function(arm,size=0x14) addr:0x020d0518
 _ZN14CSignMemoScene20DrawSignMemoGraphicsEv kind:function(arm,size=0x70) addr:0x020d052c
 _ZN14CSignMemoScene15UpdateAfterDrawEv kind:function(arm,size=0x10) addr:0x020d059c
-_ZN14CSignMemoScene17UpdateAfterVBlankEi kind:function(arm,size=0x34) addr:0x020d05ac
+_ZN14CSignMemoScene17UpdateAfterVBlankEv kind:function(arm,size=0x34) addr:0x020d05ac
 _ZN16CSignMemoContext4InitEv kind:function(arm,size=0x60) addr:0x020d05e0
 _ZN16CSignMemoContext16NopLoadResourcesEv kind:function(arm,size=0x4) addr:0x020d0640
 _Z19TermSignMemoContextP16CSignMemoContext kind:function(arm,size=0x90) addr:0x020d0644
@@ -137,11 +137,11 @@ __sinit_code_020d48c4.cpp kind:function(arm,size=0x2c) addr:0x020d5948 local
 .p__sinit_code_020d4054.cpp kind:data(word) addr:0x020d5984 local
 .p__sinit_code_020d48c4.cpp kind:data(word) addr:0x020d5988 local
 _ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0 weak
-__FUNCTION__$5519 kind:data(byte[13]) addr:0x020d59ac local
-__FUNCTION__$5527 kind:data(any) addr:0x020d59bc local
+__FUNCTION__$5478 kind:data(byte[13]) addr:0x020d59ac local
+__FUNCTION__$5486 kind:data(any) addr:0x020d59bc local
 _ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc weak
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
-@5633 kind:data(byte[18]) addr:0x020d5a2c local
+@5591 kind:data(byte[18]) addr:0x020d5a2c local
 _ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40 weak
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
 _ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54 weak
@@ -172,20 +172,20 @@ _ZTI14CSignListScene kind:data(any) addr:0x020d5d10 weak
 _ZTS14CSignListScene kind:data(byte[17]) addr:0x020d5d1c weak
 _ZTV14CSignListScene kind:data(any) addr:0x020d5d30
 _ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c weak
-__FUNCTION__$5556 kind:data(byte[13]) addr:0x020d5d88 local
+__FUNCTION__$5515 kind:data(byte[13]) addr:0x020d5d88 local
 _ZTS18CSignRegisterScene kind:data(byte[21]) addr:0x020d5d98 weak
 _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
-@5574 kind:data(byte[22]) addr:0x020d5dfc local
+@5533 kind:data(byte[22]) addr:0x020d5dfc local
 gCurrentSignMemoContext kind:bss addr:0x020d5e20
-@5506 kind:bss addr:0x020d5e24 local
+@5465 kind:bss addr:0x020d5e24 local
 gSignMemoContextObject kind:bss(size=0xa0) addr:0x020d5e30
 gSignMemoParamTable kind:bss addr:0x020d5ed0
-@5648 kind:bss(size=0xc) addr:0x020d5ed4 local
-@7924 kind:bss addr:0x020d5ee0 local
+@5607 kind:bss(size=0xc) addr:0x020d5ed4 local
+@7882 kind:bss addr:0x020d5ee0 local
 gSignMemoListState kind:bss(size=0x1b208) addr:0x020d5eec
-@6489 kind:bss addr:0x020f10f4 local
+@6447 kind:bss addr:0x020f10f4 local
 gSignMemoNewState kind:bss(size=0xc90) addr:0x020f1100
-@5819 kind:bss addr:0x020f1d90 local
+@5777 kind:bss addr:0x020f1d90 local
 gSignMemoOverwriteState kind:bss(size=0x18d0) addr:0x020f1d9c
-@5792 kind:bss addr:0x020f366c local
+@5750 kind:bss addr:0x020f366c local
 gSignMemoRegisterState kind:bss(size=0xc90) addr:0x020f3678

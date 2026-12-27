@@ -3,7 +3,6 @@
 #include "types.h"
 
 class MenuManager;
-struct Unk01ff8050B;
 class CSingleDigitCounter;
 class CQuadrupleDigitCounter;
 class CDoubleDigitCounter;
@@ -91,7 +90,6 @@ BOOL IsMenuScreenMoving(CMultiPlayMenuScene *scene);
 
 #include "ov016/code_020d0b0c_types.h"
 
-struct Unk01ff8050B;
 class CQuintupleDigitCounter;
 struct TwoButtonPrompt;
 

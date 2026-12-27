@@ -269,9 +269,9 @@ void CCommuField::UpdateAfterDraw() {
     CFieldScene::UpdateAfterDraw();
 }
 
-void CCommuField::UpdateAfterVBlank(s32 unused) {
+void CCommuField::UpdateAfterVBlank() {
     CCommuField *field = this;
-    field->CFieldScene::UpdateAfterVBlank(unused);
+    field->CFieldScene::UpdateAfterVBlank();
     field->mContext->mFramesPerUpdate = field->mCommuDataManager->mElapsedFrames;
     field->mCommuDataManager->mElapsedFrames = 0;
 }

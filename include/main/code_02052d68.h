@@ -6,7 +6,6 @@
 #include "types.h"
 #include "fixed_arctangent.h"
 
-struct Unk01ff8050B;
 struct ScriptBlock;
 struct PokemonSkillData;
 struct PokemonSkillEffectData;

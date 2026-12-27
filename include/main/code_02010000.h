@@ -11,7 +11,6 @@
 
 class CTextureBase;
 
-struct Unk01ff8050B;
 struct ActorSaveState;
 // ScaleAnimValues.mValues
 #define EFFECT_SCALE_VALUE_START 0

@@ -146,7 +146,7 @@ _ZN21CBinaryFileLoadManage13CancelRequestEP11LoadRequest kind:function(arm,size=
 _ZN21CBinaryFileLoadManage12AdvanceQueueEv kind:function(arm,size=0x74) addr:0x02002d9c
 _ZN21CBinaryFileLoadManage15StartLoadThreadEv kind:function(arm,size=0x94) addr:0x02002e10
 _ZN21CBinaryFileLoadManage11NopOnVBlankEv kind:function(arm,size=0x4) addr:0x02002ea4
-_ZN12UncompStream5StartEP6FSFileiPP11Unk0200bb78i kind:function(arm,size=0x90) addr:0x02002ea8
+_ZN12UncompStream5StartEP6FSFileiPvi kind:function(arm,size=0x90) addr:0x02002ea8
 _ZN12UncompStream6ReadLzEv kind:function(arm,size=0x48) addr:0x02002f38
 _Z12ReadLzThreadP12UncompStream kind:function(arm,size=0xc) addr:0x02002f80
 _ZN12UncompStream11ReadHuffmanEv kind:function(arm,size=0x54) addr:0x02002f8c
@@ -393,7 +393,7 @@ _ZN12MessageFiles6RemoveEP17LoadedMessageFile kind:function(arm,size=0x14) addr:
 _ZN12MessageFiles15GetMessageCountEi kind:function(arm,size=0x1c) addr:0x02009200
 _ZN17LoadedMessageFileC1Ev kind:function(arm,size=0x20) addr:0x0200921c
 _ZN17LoadedMessageFileD1Ev kind:function(arm,size=0x20) addr:0x0200923c
-_ZN17LoadedMessageFile4LoadEiPP11Unk0200bb78 kind:function(arm,size=0xdc) addr:0x0200925c
+_ZN17LoadedMessageFile4LoadEiPv kind:function(arm,size=0xdc) addr:0x0200925c
 _ZN17LoadedMessageFile6UnloadEv kind:function(arm,size=0x1c) addr:0x02009338
 _ZN17LoadedMessageFile10GetMessageEj kind:function(arm,size=0x1c) addr:0x02009354
 _ZN17LoadedMessageFile15GetMessageCountEv kind:function(arm,size=0xc) addr:0x02009370
@@ -515,7 +515,7 @@ _ZN9OamBuffer6UploadEv kind:function(arm,size=0x34) addr:0x0200baa8
 _ZN9OamBuffer10StoreCacheEv kind:function(arm,size=0x1c) addr:0x0200badc
 _ZN9OamBuffer14ReserveEntriesEP14OamReservationii kind:function(arm,size=0x48) addr:0x0200baf8
 _ZN9OamBuffer17ClearReservationsEv kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$5528 kind:function(arm,size=0x28) addr:0x0200bb50 local
+__arraydtor$5487 kind:function(arm,size=0x28) addr:0x0200bb50 local
 _ZN12CTextureBase11SetCharDataEP19NNSG2dCharacterDatai kind:function(arm,size=0x44) addr:0x0200bb78
 _Z18SetTextureCharDataP8CTextureP19NNSG2dCharacterDatai kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture9SetupVramEP18TexVramManagerWorkiii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -644,7 +644,7 @@ _ZN6CScene15UpdateAfterDrawEv kind:function(arm,size=0x4) addr:0x0200df40 weak
 _ZN6CSceneD0Ev kind:function(arm,size=0x14) addr:0x0200df44 weak
 _ZN6CScene15ReleaseResourceEv kind:function(arm,size=0x4) addr:0x0200df58 weak
 _ZN6CScene12InitGraphicsEv kind:function(arm,size=0x4) addr:0x0200df5c weak
-_ZN6CScene17UpdateAfterVBlankEi kind:function(arm,size=0x4) addr:0x0200df60 weak
+_ZN6CScene17UpdateAfterVBlankEv kind:function(arm,size=0x4) addr:0x0200df60 weak
 _ZN6CScene7func_v5Ev kind:function(arm,size=0x4) addr:0x0200df64 weak
 _ZN6CScene4DrawEv kind:function(arm,size=0x4) addr:0x0200df68 weak
 _ZN6CScene6UpdateEv kind:function(arm,size=0x8) addr:0x0200df6c weak
@@ -660,7 +660,7 @@ _ZN12CSceneManage4DrawEv kind:function(arm,size=0x28) addr:0x0200e2d0
 _ZN12CSceneManage15UpdateAfterDrawEv kind:function(arm,size=0x28) addr:0x0200e2f8
 _ZN12CSceneManage13func_0200e320Ev kind:function(arm,size=0x28) addr:0x0200e320
 _ZN12CSceneManage18UpdateBeforeVBlankEv kind:function(arm,size=0x28) addr:0x0200e348
-_ZN12CSceneManage17UpdateAfterVBlankEi kind:function(arm,size=0x28) addr:0x0200e370
+_ZN12CSceneManage17UpdateAfterVBlankEv kind:function(arm,size=0x28) addr:0x0200e370
 _ZN12CSceneManage15UpdateAtLoopEndEv kind:function(arm,size=0x28) addr:0x0200e398
 _Z15SetSceneCreatorP12CSceneManagePFP6CSceneiE kind:function(arm,size=0x58) addr:0x0200e3c0
 _Z22StoreSceneHeapCallbackP12CSceneManagePFiiPPvS2_E kind:function(arm,size=0x58) addr:0x0200e418
@@ -682,7 +682,7 @@ _ZN16CActorDataManage14CancelRequestsEv kind:function(arm,size=0x5c) addr:0x0200
 _ZN9ActorData13IsMemoryOwnedEv kind:function(arm,size=0x14) addr:0x0200ed34
 _Z18ConstructActorDataP9ActorDataiiiii kind:function(arm,size=0x5c) addr:0x0200ed48
 _ZN9ActorData7ReleaseEv kind:function(arm,size=0x14) addr:0x0200eda4
-_ZN9ActorData10UncompressEPiPP11Unk0200bb78 kind:function(arm,size=0x58) addr:0x0200edb8
+_ZN9ActorData10UncompressEPiPv kind:function(arm,size=0x58) addr:0x0200edb8
 _ZN9ActorData8LoadDataEPP9AcfHeaderiiiiiiiii kind:function(arm,size=0x54c) addr:0x0200ee10
 _Z19FreeActorSourceDataP9ActorData kind:function(arm,size=0x5c) addr:0x0200f35c
 _Z16ReleaseActorDataP9ActorData kind:function(arm,size=0x90) addr:0x0200f3b8
@@ -2232,12 +2232,12 @@ _ZN11CCommuScene10UpdateMenuEv kind:function(arm,size=0x80) addr:0x0204625c
 _ZN11CCommuScene12TryStartExitEv kind:function(arm,size=0xf0) addr:0x020462dc
 _Z16UpdateDisconnectv kind:function(arm,size=0x78) addr:0x020463cc
 _ZN11CCommuScene13UpdateSysModeEi kind:function(arm,size=0xbc) addr:0x02046444
-_ZN11CCommuScene22UpdateSceneAfterVBlankEi kind:function(arm,size=0x10) addr:0x02046500
+_ZN11CCommuScene22UpdateSceneAfterVBlankEv kind:function(arm,size=0x10) addr:0x02046500
 _Z13OnCommuVBlankv kind:function(arm,size=0x520) addr:0x02046510
 _ZN11CCommuScene14OpenFirstSceneEv kind:function(arm,size=0xf8) addr:0x02046a30
 _ZN11CCommuScene14UpdateRoomJoinEv kind:function(arm,size=0x13c) addr:0x02046b28
 _ZN11CCommuScene17StartMemberSelectEv kind:function(arm,size=0x54) addr:0x02046c64
-_ZN11CCommuScene17UpdateAfterVBlankEi kind:function(arm,size=0xc) addr:0x02046cb8
+_ZN11CCommuScene17UpdateAfterVBlankEv kind:function(arm,size=0xc) addr:0x02046cb8
 _ZN11CCommuScene18SetOwnPlayerRecordEv kind:function(arm,size=0xa4) addr:0x02046cc4
 _ZN11CCommuScene16ShouldSendPacketEv kind:function(arm,size=0x44) addr:0x02046d68
 _ZN11CCommuScene20SetupQuestStartSceneEP25CMultiPlayQuestStartScene kind:function(arm,size=0xd0) addr:0x02046dac
@@ -3042,7 +3042,7 @@ _ZN19CMultiPlayMenuScene22IsSceneChangeRequestedEv kind:function(arm,size=0x1c) 
 _ZN19CMultiPlayMenuScene16IsResourceLoadedEv kind:function(arm,size=0xc) addr:0x02062540
 _ZN19CMultiPlayMenuScene4DrawEv kind:function(arm,size=0x10) addr:0x0206254c
 _ZN19CMultiPlayMenuScene7func_v5Ev kind:function(arm,size=0x10) addr:0x0206255c
-_ZN19CMultiPlayMenuScene17UpdateAfterVBlankEi kind:function(arm,size=0x10) addr:0x0206256c
+_ZN19CMultiPlayMenuScene17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x0206256c
 _ZN19CMultiPlayMenuScene13OnPromptEventEi kind:function(arm,size=0x4) addr:0x0206257c
 _ZN19CMultiPlayMenuScene14SetDisplaySwapEv kind:function(arm,size=0x18) addr:0x02062580
 _ZN15CRangerNetScene16SetUsesBlackFadeEi kind:function(arm,size=0x18) addr:0x02062598
@@ -4799,8 +4799,8 @@ gMessageIconSpaces kind:data(any) addr:0x02096b60 local
 @3326 kind:data(any) addr:0x02096b7c local
 gBgVramTransferTypes kind:data(any) addr:0x02096bac
 gBgControlOffsets kind:data(any) addr:0x02096c0c
-@6014 kind:data(any) addr:0x02096c28 local
-@5787 kind:data(any) addr:0x02096c40 local
+@5973 kind:data(any) addr:0x02096c28 local
+@5746 kind:data(any) addr:0x02096c40 local
 gEffectParts06 kind:data(any) addr:0x02096c58
 gTextureGroupFileIds kind:data(byte[10]) addr:0x02096c60 local
 gEffectParts04 kind:data(any) addr:0x02096c6a
@@ -4879,7 +4879,7 @@ gWaterGameFadeOutRamp kind:data(byte[10]) addr:0x0209c26a
 gTeleportSecondAlphaRamp kind:data(byte[10]) addr:0x0209c274
 gTeleportFirstAlphaRamp kind:data(byte[10]) addr:0x0209c27e
 gTeleportScaleAnims kind:data(any) addr:0x0209c288 local
-@4303 kind:data(byte[6]) addr:0x0209c2d8 local
+@4300 kind:data(byte[6]) addr:0x0209c2d8 local
 gRoarCenterAlphaRamp kind:data(byte[10]) addr:0x0209c2de
 gRoarOutwardAlphaRamp kind:data(byte[10]) addr:0x0209c2e8
 gRoarCenterScaleAnim kind:data(any) addr:0x0209c2f4
@@ -4889,22 +4889,22 @@ gNpcEntryColumns kind:data(any) addr:0x0209c358
 gEnemyEntryColumns kind:data(any) addr:0x0209c370
 gObjectEntryColumns kind:data(byte[22]) addr:0x0209c38c
 gScanBssid kind:data(any) addr:0x0209c3a4 local
-@5291 kind:data(any) addr:0x0209c3ac local
-@5211 kind:data(any) addr:0x0209c3d4 local
-@5213 kind:data(any) addr:0x0209c3fc local
-@5250 kind:data(any) addr:0x0209c424 local
-@5252 kind:data(any) addr:0x0209c44c local
-@5289 kind:data(any) addr:0x0209c474 local
+@5286 kind:data(any) addr:0x0209c3ac local
+@5206 kind:data(any) addr:0x0209c3d4 local
+@5208 kind:data(any) addr:0x0209c3fc local
+@5245 kind:data(any) addr:0x0209c424 local
+@5247 kind:data(any) addr:0x0209c44c local
+@5284 kind:data(any) addr:0x0209c474 local
 gSkillLaunchAngleTable kind:data(any) addr:0x0209c49c
-@6248 kind:data(any) addr:0x0209c4e4 local
-@5981 kind:data(any) addr:0x0209c50c local
-@6011 kind:data(any) addr:0x0209c514 local
+@6207 kind:data(any) addr:0x0209c4e4 local
+@5940 kind:data(any) addr:0x0209c50c local
+@5970 kind:data(any) addr:0x0209c514 local
 gCustomUpgradeLimits kind:data(any) addr:0x0209c51c
 gDefaultNameNatsumi kind:data(any) addr:0x0209c524
 gDefaultNameNatsuya kind:data(any) addr:0x0209c530
 gSkyToFieldTable kind:data(byte[944]) addr:0x0209c53c
 data_0209c8ec kind:data(any) addr:0x0209c8ec
-@6089 kind:data(any) addr:0x0209c8f0 local
+@6048 kind:data(any) addr:0x0209c8f0 local
 gTransferFunctions kind:data(any) addr:0x0209c900
 @175 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
@@ -4990,9 +4990,9 @@ data_020a1a6c kind:data(any) addr:0x020a1a6c
 .p__sinit_code_02062d28.cpp kind:data(word) addr:0x020a1c40 local
 .p__sinit_code_02064f0c.cpp kind:data(word) addr:0x020a1c44 local
 gArchiveNames kind:data(any) addr:0x020a1c60
-@3378 kind:data(byte[13]) addr:0x020a1c6c local
-@3379 kind:data(byte[17]) addr:0x020a1c7c local
-@3402 kind:data(byte[5]) addr:0x020a1c90 local
+@3375 kind:data(byte[13]) addr:0x020a1c6c local
+@3376 kind:data(byte[17]) addr:0x020a1c7c local
+@3399 kind:data(byte[5]) addr:0x020a1c90 local
 _ZTS5CHeap kind:data(byte[7]) addr:0x020a1c98 weak
 _ZTI5CHeap kind:data(any) addr:0x020a1ca0 weak
 _ZTS6CHeapP kind:data(any) addr:0x020a1ca8 weak
@@ -5057,8 +5057,8 @@ _ZTS8COBJText kind:data(byte[10]) addr:0x020a20cc weak
 _ZTI8COBJText kind:data(any) addr:0x020a20d8 weak
 _ZTV8COBJText kind:data(any) addr:0x020a20e4
 gNumberFormat kind:data(byte[3]) addr:0x020a2120
-__FUNCTION__$3309 kind:data(byte[13]) addr:0x020a2124 local
-@3663 kind:data(byte[13]) addr:0x020a2134 local
+__FUNCTION__$3306 kind:data(byte[13]) addr:0x020a2124 local
+@3660 kind:data(byte[13]) addr:0x020a2134 local
 gScreenFuncs kind:data(any) addr:0x020a2144
 gBgControlSetters kind:data(any) addr:0x020a227c
 _ZTI12CTextureBase kind:data(any) addr:0x020a229c weak
@@ -5099,11 +5099,11 @@ _ZTS9CNANRFile kind:data(byte[11]) addr:0x020a26a4 weak
 _ZTI9CNANRFile kind:data(any) addr:0x020a26b0 weak
 _ZTV9CNANRFile kind:data(any) addr:0x020a26bc
 _ZTI11CGameSystem kind:data(any) addr:0x020a26d0 weak
-__FUNCTION__$4275 kind:data(byte[11]) addr:0x020a26d8 local
+__FUNCTION__$4272 kind:data(byte[11]) addr:0x020a26d8 local
 _ZTS11CGameSystem kind:data(byte[14]) addr:0x020a26e4 weak
 _ZTV11CGameSystem kind:data(any) addr:0x020a26f4
-@4486 kind:data(byte[10]) addr:0x020a2704 local
-@4487 kind:data(byte[15]) addr:0x020a2710 local
+@4483 kind:data(byte[10]) addr:0x020a2704 local
+@4484 kind:data(byte[15]) addr:0x020a2710 local
 _ZTS6CScene kind:data(any) addr:0x020a2720 weak
 _ZTI6CScene kind:data(any) addr:0x020a2728 weak
 _ZTV6CScene kind:data(any) addr:0x020a2730 weak
@@ -5111,10 +5111,10 @@ _ZTI12CSceneManage kind:data(any) addr:0x020a2770 weak
 _ZTS12CSceneManage kind:data(byte[15]) addr:0x020a2778 weak
 _ZTV12CSceneManage kind:data(any) addr:0x020a2788
 _ZTI16CActorDataManage kind:data(any) addr:0x020a2798 weak
-__FUNCTION__$3919 kind:data(any) addr:0x020a27a0 local
+__FUNCTION__$3916 kind:data(any) addr:0x020a27a0 local
 _ZTV16CActorDataManage kind:data(any) addr:0x020a27ac
 _ZTS16CActorDataManage kind:data(byte[19]) addr:0x020a27bc weak
-@4309 kind:data(any) addr:0x020a27d0 local
+@4306 kind:data(any) addr:0x020a27d0 local
 _ZTI9CCellData kind:data(any) addr:0x020a27e4 weak
 _ZTS9CCellData kind:data(byte[11]) addr:0x020a27ec weak
 _ZTV9CCellData kind:data(any) addr:0x020a27f8 weak
@@ -5154,8 +5154,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@8524 kind:data(byte[17]) addr:0x020a2a98 local
-@8611 kind:data(any) addr:0x020a2aac local
+@8483 kind:data(byte[17]) addr:0x020a2a98 local
+@8570 kind:data(any) addr:0x020a2aac local
 gLocalizedObjSourceIds kind:data(any) addr:0x020a2ab8
 gLocalizedBgSourceIds kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5170,14 +5170,14 @@ _ZTV10CMenuLabel kind:data(any) addr:0x020a2dfc
 _ZTI11CMenuExtObj kind:data(any) addr:0x020a2e28 weak
 _ZTS11CMenuExtObj kind:data(byte[14]) addr:0x020a2e34 weak
 _ZTV11CMenuExtObj kind:data(any) addr:0x020a2e44
-__FUNCTION__$5711 kind:data(byte[5]) addr:0x020a2e70 local
-__FUNCTION__$5987 kind:data(byte[11]) addr:0x020a2e78 local
-__FUNCTION__$5740 kind:data(byte[13]) addr:0x020a2e84 local
-__FUNCTION__$6000 kind:data(byte[15]) addr:0x020a2e94 local
-__FUNCTION__$6156 kind:data(byte[15]) addr:0x020a2ea4 local
-__FUNCTION__$6132 kind:data(any) addr:0x020a2eb4 local
-__FUNCTION__$6144 kind:data(byte[18]) addr:0x020a2ec4 local
-@6485 kind:data(byte[18]) addr:0x020a2ed8 local
+__FUNCTION__$5670 kind:data(byte[5]) addr:0x020a2e70 local
+__FUNCTION__$5946 kind:data(byte[11]) addr:0x020a2e78 local
+__FUNCTION__$5699 kind:data(byte[13]) addr:0x020a2e84 local
+__FUNCTION__$5959 kind:data(byte[15]) addr:0x020a2e94 local
+__FUNCTION__$6115 kind:data(byte[15]) addr:0x020a2ea4 local
+__FUNCTION__$6091 kind:data(any) addr:0x020a2eb4 local
+__FUNCTION__$6103 kind:data(byte[18]) addr:0x020a2ec4 local
+@6444 kind:data(byte[18]) addr:0x020a2ed8 local
 gLoadPatNameString kind:data(any) addr:0x020a2eec
 gLoadPatternsString kind:data(byte[13]) addr:0x020a2ef8
 gPatternsFileName kind:data(any) addr:0x020a2f08
@@ -5199,10 +5199,10 @@ _ZTS12CCsv2BinData kind:data(byte[15]) addr:0x020a2ffc weak
 _ZTV12CCsv2BinData kind:data(any) addr:0x020a300c
 gSaveFunctionName kind:data(byte[9]) addr:0x020a3020
 gLoadFunctionName kind:data(byte[9]) addr:0x020a302c
-__FUNCTION__$7549 kind:data(byte[19]) addr:0x020a3038 local
+__FUNCTION__$7508 kind:data(byte[19]) addr:0x020a3038 local
 gEmitterNumbers kind:data(any) addr:0x020a304c
 gMapTextureRows kind:data(any) addr:0x020a3090
-@10453 kind:data(any) addr:0x020a3270 local
+@10412 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4
@@ -5331,9 +5331,9 @@ _ZTS28CMapPlacementDataLayerObject kind:data(byte[31]) addr:0x020a48c8 weak
 _ZTS28CMapPlacementDataLayerShadow kind:data(byte[31]) addr:0x020a48e8 weak
 _ZTS32CMapPlacementDataLayerStartPoint kind:data(byte[35]) addr:0x020a4908 weak
 _ZTS35CMapPlacementDataLayerWallAttribute kind:data(byte[38]) addr:0x020a492c weak
-@5929 kind:data(any) addr:0x020a4954 local
-@5930 kind:data(any) addr:0x020a4958 local
-@5931 kind:data(any) addr:0x020a495c local
+@5888 kind:data(any) addr:0x020a4954 local
+@5889 kind:data(any) addr:0x020a4958 local
+@5890 kind:data(any) addr:0x020a495c local
 _ZTI25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4960 weak
 _ZTS25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a496c weak
 _ZTV25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4988
@@ -5377,17 +5377,17 @@ _ZTV17CCommuConnectBase kind:data(any) addr:0x020a4dc0
 @2487 kind:data(byte[19]) addr:0x020a4e14 local
 gSoloQuestId kind:data(any) addr:0x020a4e28
 _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
-__FUNCTION__$5722 kind:data(byte[13]) addr:0x020a4e38 local
+__FUNCTION__$5679 kind:data(byte[13]) addr:0x020a4e38 local
 _ZTS11CCommuScene kind:data(byte[14]) addr:0x020a4e48 weak
 _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
-@6996 kind:data(byte[15]) addr:0x020a4e9c local
-@7069 kind:data(byte[14]) addr:0x020a4eac local
+@6951 kind:data(byte[15]) addr:0x020a4e9c local
+@7024 kind:data(byte[14]) addr:0x020a4eac local
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
-@6343 kind:data(byte[42]) addr:0x020a4f24 local
-@6344 kind:data(any) addr:0x020a4f50 local
-@6345 kind:data(byte[14]) addr:0x020a4f60 local
+@6300 kind:data(byte[42]) addr:0x020a4f24 local
+@6301 kind:data(any) addr:0x020a4f50 local
+@6302 kind:data(byte[14]) addr:0x020a4f60 local
 _ZTI14CCommuWireless kind:data(any) addr:0x020a4f70 weak
 _ZTS14CCommuWireless kind:data(byte[17]) addr:0x020a4f7c weak
 _ZTV14CCommuWireless kind:data(any) addr:0x020a4f90
@@ -5544,14 +5544,14 @@ _ZTV22CCommuFieldUpperNormal kind:data(any) addr:0x020a7e20
 _ZTI19CCommuFieldUpperMap kind:data(any) addr:0x020a7e60 weak
 _ZTS19CCommuFieldUpperMap kind:data(byte[22]) addr:0x020a7e6c weak
 _ZTV19CCommuFieldUpperMap kind:data(any) addr:0x020a7e84
-@4801 kind:data(byte[13]) addr:0x020a7eb4 local
-@4802 kind:data(byte[13]) addr:0x020a7ec4 local
-@4803 kind:data(byte[2]) addr:0x020a7ed4 local
-@4804 kind:data(byte[2]) addr:0x020a7ed8 local
-@4805 kind:data(byte[15]) addr:0x020a7edc local
-@4806 kind:data(byte[11]) addr:0x020a7eec local
-@4807 kind:data(byte[3]) addr:0x020a7ef8 local
-@4808 kind:data(byte[11]) addr:0x020a7efc local
+@4796 kind:data(byte[13]) addr:0x020a7eb4 local
+@4797 kind:data(byte[13]) addr:0x020a7ec4 local
+@4798 kind:data(byte[2]) addr:0x020a7ed4 local
+@4799 kind:data(byte[2]) addr:0x020a7ed8 local
+@4800 kind:data(byte[15]) addr:0x020a7edc local
+@4801 kind:data(byte[11]) addr:0x020a7eec local
+@4802 kind:data(byte[3]) addr:0x020a7ef8 local
+@4803 kind:data(byte[11]) addr:0x020a7efc local
 _ZTI10CActorIcon kind:data(any) addr:0x020a7f08 weak
 _ZTV10CActorIcon kind:data(any) addr:0x020a7f10
 _ZTS10CActorIcon kind:data(byte[13]) addr:0x020a7f1c weak
@@ -5587,7 +5587,7 @@ gRepeatedSeqArcIndices kind:data(any) addr:0x020a833c
 gPokemonSkillScriptFileIds kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@10301 kind:data(byte[5]) addr:0x020a8688 local
+@10260 kind:data(byte[5]) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5607,53 +5607,53 @@ gQuestEntries kind:data(any) addr:0x020a88c0
 recoveries$4119 kind:data(any) addr:0x020a8c80 local
 sNumberFormat kind:data(byte[5]) addr:0x020a8c88 local
 gSubMapMarkerPositions kind:data(any) addr:0x020a8c90
-@5497 kind:data(byte[10]) addr:0x020a8e80 local
-@5467 kind:data(byte[11]) addr:0x020a8e8c local
-@5466 kind:data(byte[11]) addr:0x020a8e98 local
-@5452 kind:data(byte[11]) addr:0x020a8ea4 local
+@5456 kind:data(byte[10]) addr:0x020a8e80 local
+@5426 kind:data(byte[11]) addr:0x020a8e8c local
+@5425 kind:data(byte[11]) addr:0x020a8e98 local
+@5411 kind:data(byte[11]) addr:0x020a8ea4 local
 _ZTI16CSkyToFieldScene kind:data(any) addr:0x020a8eb0 weak
-@5476 kind:data(any) addr:0x020a8ebc local
-@5455 kind:data(any) addr:0x020a8ec8 local
-@5457 kind:data(any) addr:0x020a8ed4 local
-@5474 kind:data(any) addr:0x020a8ee0 local
-@5460 kind:data(any) addr:0x020a8eec local
-@5462 kind:data(any) addr:0x020a8ef8 local
-@5470 kind:data(any) addr:0x020a8f04 local
-@5456 kind:data(any) addr:0x020a8f10 local
-@5468 kind:data(any) addr:0x020a8f1c local
-@5469 kind:data(any) addr:0x020a8f28 local
-@5463 kind:data(any) addr:0x020a8f34 local
-@5454 kind:data(any) addr:0x020a8f40 local
-@5458 kind:data(any) addr:0x020a8f4c local
-@5465 kind:data(any) addr:0x020a8f58 local
-@5453 kind:data(any) addr:0x020a8f64 local
-@5490 kind:data(byte[13]) addr:0x020a8f70 local
-@5477 kind:data(byte[13]) addr:0x020a8f80 local
-@5491 kind:data(byte[13]) addr:0x020a8f90 local
-@5478 kind:data(byte[13]) addr:0x020a8fa0 local
-@5479 kind:data(byte[13]) addr:0x020a8fb0 local
-@5475 kind:data(byte[13]) addr:0x020a8fc0 local
-@5492 kind:data(byte[13]) addr:0x020a8fd0 local
-@5480 kind:data(byte[13]) addr:0x020a8fe0 local
-@5493 kind:data(byte[13]) addr:0x020a8ff0 local
-@5494 kind:data(byte[13]) addr:0x020a9000 local
-@5461 kind:data(byte[13]) addr:0x020a9010 local
-@5464 kind:data(byte[13]) addr:0x020a9020 local
-@5459 kind:data(byte[13]) addr:0x020a9030 local
-@5471 kind:data(byte[13]) addr:0x020a9040 local
-@5472 kind:data(byte[13]) addr:0x020a9050 local
-@5473 kind:data(byte[13]) addr:0x020a9060 local
-@5481 kind:data(byte[14]) addr:0x020a9070 local
-@5482 kind:data(byte[14]) addr:0x020a9080 local
-@5483 kind:data(byte[14]) addr:0x020a9090 local
-@5484 kind:data(byte[14]) addr:0x020a90a0 local
-@5485 kind:data(byte[14]) addr:0x020a90b0 local
-@5486 kind:data(byte[14]) addr:0x020a90c0 local
-@5487 kind:data(byte[14]) addr:0x020a90d0 local
-@5488 kind:data(byte[14]) addr:0x020a90e0 local
-@5489 kind:data(byte[14]) addr:0x020a90f0 local
-@5495 kind:data(byte[18]) addr:0x020a9100 local
-@5496 kind:data(byte[18]) addr:0x020a9114 local
+@5435 kind:data(any) addr:0x020a8ebc local
+@5414 kind:data(any) addr:0x020a8ec8 local
+@5416 kind:data(any) addr:0x020a8ed4 local
+@5433 kind:data(any) addr:0x020a8ee0 local
+@5419 kind:data(any) addr:0x020a8eec local
+@5421 kind:data(any) addr:0x020a8ef8 local
+@5429 kind:data(any) addr:0x020a8f04 local
+@5415 kind:data(any) addr:0x020a8f10 local
+@5427 kind:data(any) addr:0x020a8f1c local
+@5428 kind:data(any) addr:0x020a8f28 local
+@5422 kind:data(any) addr:0x020a8f34 local
+@5413 kind:data(any) addr:0x020a8f40 local
+@5417 kind:data(any) addr:0x020a8f4c local
+@5424 kind:data(any) addr:0x020a8f58 local
+@5412 kind:data(any) addr:0x020a8f64 local
+@5449 kind:data(byte[13]) addr:0x020a8f70 local
+@5436 kind:data(byte[13]) addr:0x020a8f80 local
+@5450 kind:data(byte[13]) addr:0x020a8f90 local
+@5437 kind:data(byte[13]) addr:0x020a8fa0 local
+@5438 kind:data(byte[13]) addr:0x020a8fb0 local
+@5434 kind:data(byte[13]) addr:0x020a8fc0 local
+@5451 kind:data(byte[13]) addr:0x020a8fd0 local
+@5439 kind:data(byte[13]) addr:0x020a8fe0 local
+@5452 kind:data(byte[13]) addr:0x020a8ff0 local
+@5453 kind:data(byte[13]) addr:0x020a9000 local
+@5420 kind:data(byte[13]) addr:0x020a9010 local
+@5423 kind:data(byte[13]) addr:0x020a9020 local
+@5418 kind:data(byte[13]) addr:0x020a9030 local
+@5430 kind:data(byte[13]) addr:0x020a9040 local
+@5431 kind:data(byte[13]) addr:0x020a9050 local
+@5432 kind:data(byte[13]) addr:0x020a9060 local
+@5440 kind:data(byte[14]) addr:0x020a9070 local
+@5441 kind:data(byte[14]) addr:0x020a9080 local
+@5442 kind:data(byte[14]) addr:0x020a9090 local
+@5443 kind:data(byte[14]) addr:0x020a90a0 local
+@5444 kind:data(byte[14]) addr:0x020a90b0 local
+@5445 kind:data(byte[14]) addr:0x020a90c0 local
+@5446 kind:data(byte[14]) addr:0x020a90d0 local
+@5447 kind:data(byte[14]) addr:0x020a90e0 local
+@5448 kind:data(byte[14]) addr:0x020a90f0 local
+@5454 kind:data(byte[18]) addr:0x020a9100 local
+@5455 kind:data(byte[18]) addr:0x020a9114 local
 _ZTS16CSkyToFieldScene kind:data(byte[19]) addr:0x020a9128 weak
 _ZTV16CSkyToFieldScene kind:data(any) addr:0x020a913c
 _ZTI20CCaptureToFieldScene kind:data(any) addr:0x020a917c weak
@@ -5663,13 +5663,13 @@ _ZTS21CCaptureToFieldSceneP kind:data(any) addr:0x020a91ac weak
 _ZTV20CCaptureToFieldScene kind:data(any) addr:0x020a91c4
 _ZTV21CCaptureToFieldSceneP kind:data(any) addr:0x020a9204
 _ZTI19CMultiPlayMenuScene kind:data(any) addr:0x020a9244 weak
-__FUNCTION__$5903 kind:data(byte[13]) addr:0x020a9250 local
+__FUNCTION__$5862 kind:data(byte[13]) addr:0x020a9250 local
 _ZTS19CMultiPlayMenuScene kind:data(byte[22]) addr:0x020a9260 weak
 _ZTV19CMultiPlayMenuScene kind:data(any) addr:0x020a9278
-@6222 kind:data(byte[18]) addr:0x020a92f0 local
-@6307 kind:data(any) addr:0x020a9304 local
-@6308 kind:data(byte[18]) addr:0x020a9308 local
-@6309 kind:data(byte[7]) addr:0x020a931c local
+@6180 kind:data(byte[18]) addr:0x020a92f0 local
+@6266 kind:data(any) addr:0x020a9304 local
+@6267 kind:data(byte[18]) addr:0x020a9308 local
+@6268 kind:data(byte[7]) addr:0x020a931c local
 _ZTI15CTutorialManage kind:data(any) addr:0x020a9324 weak
 _ZTS15CTutorialManage kind:data(byte[18]) addr:0x020a9330 weak
 _ZTV15CTutorialManage kind:data(any) addr:0x020a9344
@@ -5794,12 +5794,12 @@ _ZTSN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020aa054
 data_020aa07c kind:data(any) addr:0x020aa07c
 data_020aa084 kind:data(any) addr:0x020aa084
 gGameSystemSetup kind:bss(size=0x1c) addr:0x020aa0a0
-@3333 kind:bss addr:0x020aa0bc local
+@3330 kind:bss addr:0x020aa0bc local
 gHeaps kind:bss(size=0x20) addr:0x020aa0c8
-@3447 kind:bss addr:0x020aa0e8 local
+@3444 kind:bss addr:0x020aa0e8 local
 gKeyInput kind:bss(size=0x98) addr:0x020aa0f4
 gTouchPanelDirect kind:bss addr:0x020aa18c
-@3663 kind:bss addr:0x020aa190 local
+@3660 kind:bss addr:0x020aa190 local
 gTouchInput kind:bss(size=0x128) addr:0x020aa19c
 gIrqControl kind:bss addr:0x020aa2c4
 @2238 kind:bss(size=0xc) addr:0x020aa2c8 local
@@ -5810,58 +5810,58 @@ gBackupPageSize kind:bss addr:0x020aa6e4
 gBackupTotalSize kind:bss(size=0x4) addr:0x020aa6e8
 @3921 kind:bss addr:0x020aa6ec local
 gPowerManage kind:bss(size=0x10) addr:0x020aa6f8
-@3102 kind:bss addr:0x020aa708 local
+@3099 kind:bss addr:0x020aa708 local
 gPaletteFiles kind:bss(size=0x3c) addr:0x020aa714
 gFonts kind:bss addr:0x020aa750
-@3102 kind:bss(size=0xc) addr:0x020aa758 local
-@3234 kind:bss addr:0x020aa764 local
+@3099 kind:bss(size=0xc) addr:0x020aa758 local
+@3231 kind:bss addr:0x020aa764 local
 gMessageFiles kind:bss(size=0x30) addr:0x020aa770
 gDisplaySystem kind:bss addr:0x020aa7a0
 @2577 kind:bss(size=0xc) addr:0x020aa7a4 local
 data_020aa7b0 kind:bss(size=0x9) addr:0x020aa7b0
 @2577 kind:bss(size=0xc) addr:0x020aa7bc local
-@5529 kind:bss addr:0x020aa7c8 local
+@5488 kind:bss addr:0x020aa7c8 local
 gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
 gRampTexture kind:bss addr:0x020ab004
-@5421 kind:bss addr:0x020ab008 local
+@5380 kind:bss addr:0x020ab008 local
 gTexturePool kind:bss(size=0x210) addr:0x020ab014
 gWhitePalette kind:bss addr:0x020ab224
 @2486 kind:bss addr:0x020ab228 local
 gPalettePool kind:bss(size=0x210) addr:0x020ab234
-@2401 kind:bss addr:0x020ab444 local
+@2398 kind:bss addr:0x020ab444 local
 gDLChainProcessor kind:bss(size=0x24) addr:0x020ab450
-@4137 kind:bss addr:0x020ab474 local
-@4138 kind:bss addr:0x020ab480 local
+@4134 kind:bss addr:0x020ab474 local
+@4135 kind:bss addr:0x020ab480 local
 gDefaultCamera kind:bss addr:0x020ab48c
 gRenderer kind:bss(size=0x18) addr:0x020ab4a0
 gVramThreadStack kind:bss addr:0x020ab4b8
-@4296 kind:bss addr:0x020ab4bc local
+@4293 kind:bss addr:0x020ab4bc local
 gVramThread kind:bss addr:0x020ab4c8
 gGameSystem kind:bss(size=0x9800) addr:0x020ab588
 gSceneCallbacks kind:bss addr:0x020b4d88
 data_020b4d90 kind:bss addr:0x020b4d90
 data_020b4d94 kind:bss addr:0x020b4d94
-@6028 kind:bss addr:0x020b4d98 local
+@5987 kind:bss addr:0x020b4d98 local
 gMessageWindow kind:bss(size=0x13b4) addr:0x020b4da4
 gSignThreadArg kind:bss(size=0x8) addr:0x020b6158
 data_020b6160 kind:bss addr:0x020b6160
-@5531 kind:bss(size=0xc) addr:0x020b6164 local
-@4945 kind:bss addr:0x020b6170 local
+@5490 kind:bss(size=0xc) addr:0x020b6164 local
+@4904 kind:bss addr:0x020b6170 local
 gSoundManager kind:bss(size=0x28) addr:0x020b617c
-@6016 kind:bss addr:0x020b61a4 local
+@5975 kind:bss addr:0x020b61a4 local
 gScreenFaders kind:bss(size=0x4c) addr:0x020b61b0
-@3744 kind:bss addr:0x020b61fc local
+@3741 kind:bss addr:0x020b61fc local
 gBackupScript kind:bss(size=0x254) addr:0x020b6208
-@6162 kind:bss addr:0x020b645c local
+@6121 kind:bss addr:0x020b645c local
 gEnvEffectManage kind:bss(size=0x8a4) addr:0x020b6468
 gEnvAnimStepCount kind:bss(size=0x4) addr:0x020b6d0c
 gIsWifiOverlayLoaded kind:bss(size=0x4) addr:0x020b6d10
-@5802 kind:bss addr:0x020b6d14 local
+@5757 kind:bss addr:0x020b6d14 local
 gFieldCaptureLine kind:bss(size=0xc28) addr:0x020b6d20
-@5051 kind:bss addr:0x020b7948 local
+@5010 kind:bss addr:0x020b7948 local
 gFieldMapDataManage kind:bss(size=0x28) addr:0x020b7954
 gCaptureData kind:bss(size=0x1b0) addr:0x020b797c
-@4865 kind:bss addr:0x020b7b2c local
+@4824 kind:bss addr:0x020b7b2c local
 gCaptureBG kind:bss(size=0x134) addr:0x020b7b38
 @3605 kind:bss addr:0x020b7c6c local
 gCapturePokemonTable kind:bss(size=0x20) addr:0x020b7c78
@@ -5926,15 +5926,15 @@ gCommuAreaChoiceTable kind:bss(size=0x1c) addr:0x020bcf0c
 gCommuQuestTable kind:bss(size=0x1c) addr:0x020bcf34
 @3398 kind:bss addr:0x020bcf50 local
 gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
-@5768 kind:bss addr:0x020bcf78 local
+@5727 kind:bss addr:0x020bcf78 local
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2143 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
-@7674 kind:bss addr:0x020bd2b8 local
+@7633 kind:bss addr:0x020bd2b8 local
 gPokemonSkillDataTables kind:bss(size=0x54) addr:0x020bd2c4
 gStubSaveFrames kind:bss(size=0x4) addr:0x020bd318
 gPlayerGauge kind:bss(size=0x4) addr:0x020bd31c
-@4501 kind:bss addr:0x020bd320 local
+@4498 kind:bss addr:0x020bd320 local
 gSaveData kind:bss(size=0x2c) addr:0x020bd32c
 gRangerNetMissionFlags kind:bss addr:0x020bd358
 @4115 kind:bss(size=0xc) addr:0x020bd360 local
@@ -5963,10 +5963,10 @@ gWaterSceneParams kind:bss(size=0x4) addr:0x020bd504
 gSkyStartParams kind:bss(size=0x10) addr:0x020bd508
 gSkyToFieldIndex kind:bss(size=0x4) addr:0x020bd518
 gDoubleScreenSceneParams kind:bss(size=0x2) addr:0x020bd51c
-@6071 kind:bss addr:0x020bd520 local
+@6030 kind:bss addr:0x020bd520 local
 gBackupSlotBuffer kind:bss addr:0x020bd52c
 gChapterArchive kind:bss(size=0x68) addr:0x020c1534
-@7399 kind:bss addr:0x020c159c local
+@7358 kind:bss addr:0x020c159c local
 gTutorialManage kind:bss(size=0x6c0) addr:0x020c15a8
 @4016 kind:bss addr:0x020c1c68 local
 gMultiQuestResult kind:bss(size=0x34) addr:0x020c1c74

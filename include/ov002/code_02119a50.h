@@ -4,7 +4,6 @@
 #include "types.h"
 #include "script_args.h"
 
-struct Unk01ff8050B;
 struct PartyNpcSyscallArgs;
 
 struct SignRegisterSyscallArgs {

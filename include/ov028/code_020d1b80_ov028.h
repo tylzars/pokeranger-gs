@@ -20,7 +20,6 @@
 #include "ov028/code_020dab74.h"
 
 class IDrawableListener;
-struct Unk01ff8050B;
 class CDemoScene;
 class CDemoColorFilter;
 struct DemoLargeBmpMapHeader;

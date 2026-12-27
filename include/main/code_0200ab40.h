@@ -10,7 +10,6 @@ struct ObjFiles;
 #include "screen_data_unpack.h"
 #include "code_02069ec0.h"
 
-struct Unk01ff8050B;
 struct CG2DCell;
 
 struct OamBuffer;

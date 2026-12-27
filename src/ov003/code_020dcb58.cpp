@@ -1552,13 +1552,6 @@ struct Unkov003_0205f578_13 {
     /* 0c */ u16 mUnk_0c[1];
 };
 
-struct Unkov003_020dfe24V {
-    /* 0 */ u16 mUnk_00_0 : 4;
-    /* 0 */ u16 mUnk_00_4 : 4;
-    /* 0 */ u16 mUnk_00_8 : 4;
-    /* 0 */ u16 mUnk_00_12 : 4;
-};
-
 static inline struct CapturePartyAssist *GetPartyAssist(struct CapturePartyAssistManage *manage, s32 i) {
     if (i >= manage->mAssistCount) {
         return NULL;
@@ -1590,11 +1583,10 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         }
     } else {
         s32 partnerIndex = gSaveData.GetMultiPartnerIndex();
-        struct Unkov003_020dfe24V &partner =
-            ((struct Unkov003_020dfe24V *) gSaveData.GetBlock()->mMultiPartners)[partnerIndex];
-        u32 firstLevel = partner.mUnk_00_4;
-        u32 secondLevel = partner.mUnk_00_8;
-        u32 thirdLevel = partner.mUnk_00_12;
+        struct MultiPartnerState &partner = gSaveData.GetBlock()->mMultiPartners[partnerIndex];
+        u32 firstLevel = partner.mFirstLevel;
+        u32 secondLevel = partner.mSecondLevel;
+        u32 thirdLevel = partner.mThirdLevel;
         s32 rowCount = gMultiPartnerTable.mFile.GetRowCount();
         for (long row = 0; row < rowCount; row++) {
             struct Unkov003_0205f578_13 *partnerRow = (struct Unkov003_0205f578_13 *) gMultiPartnerTable.GetEntry(row);
@@ -1644,52 +1636,6 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     s32 rowIndex;
     struct CapturePokemonParam *capturePokemon;
     s32 rowCount;
-
-    struct Unkov002_02117438_6 {
-        /* 00 */ s32 mUnk_00;
-        /* 04 */ u8 pad_04[0x8];
-        /* 0c */ u16 mUnk_0c;
-        /* 0e */ u16 mUnk_0e;
-        /* 10 */ u16 mUnk_10;
-        /* 12 */ u16 mUnk_12;
-        /* 14 */ u16 mUnk_14;
-        /* 16 */ u16 mUnk_16;
-        /* 18 */ u8 pad_18[0x1];
-        /* 19 */ u8 mUnk_19;
-        /* 1a */ u8 mUnk_1a;
-        /* 1b */ u8 pad_1b[0x1];
-        /* 1c */ s32 mUnk_1c;
-        /* 20 */ u16 mUnk_20;
-        /* 22 */ u8 mUnk_22;
-        /* 23 */ s8 mUnk_23;
-        /* 24 */ s8 mUnk_24;
-        /* 25 */ s8 mUnk_25;
-        /* 26 */ s16 mUnk_26;
-        /* 28 */ s16 mUnk_28;
-        /* 2a */ s16 mUnk_2a;
-        /* 2c */ u16 mUnk_2c;
-        /* 2e */ u16 mUnk_2e;
-        /* 30 */ u8 mUnk_30;
-        /* 31 */ u8 mUnk_31;
-        /* 32 */ u8 mUnk_32;
-        /* 33 */ u8 mUnk_33;
-        /* 34 */ s32 mUnk_34;
-        /* 38 */ s32 mUnk_38;
-        /* 3c */ u16 mUnk_3c;
-        /* 3e */ u8 mUnk_3e;
-        /* 3f */ u8 mUnk_3f;
-        /* 40 */ u16 mUnk_40;
-        /* 42 */ u8 pad_42[0x2];
-        /* 44 */ u16 mUnk_44;
-        /* 46 */ u8 pad_46[0x4];
-        /* 4a */ s8 mUnk_4a;
-        /* 4b */ s8 mUnk_4b;
-        /* 4c */ u8 mUnk_4c;
-        /* 4d */ u8 mUnk_4d;
-        /* 4e */ u8 mUnk_4e;
-        /* 4f */ u8 pad_4f[0x4];
-        /* 53 */ u8 mUnk_53;
-    };
 
     gPokeParamTable.GetEntry(pokemonId);
     capturePokemon = gCapturePokemonTable.GetEntry((u16) pokemonId);
@@ -2193,7 +2139,7 @@ void CCapturePlayer::UpdateCharge() {
     s32 penYFx;
     struct Vec2 penPos;
 
-    (*self->mContext->mScene)->mUnk_34(self->mContext->mScene);
+    self->mContext->mScene->GetSceneId();
     moveX = self->mMoveDelta.mX >> 0xc;
     moveY = self->mMoveDelta.mY >> 0xc;
     if (!self->mContext->IsSinglePlay()) {

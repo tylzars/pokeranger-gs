@@ -3,7 +3,6 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unk01ff8050B;
 class CPokemonSkill;
 class CSkyCapturePokemon;
 

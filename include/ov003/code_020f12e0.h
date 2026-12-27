@@ -10,7 +10,6 @@
 class CCapturePokemonState;
 
 class CCapturePokemon;
-struct Unk01ff8050B;
 class CCapturePokemon;
 class CCapturePokemon;
 struct CapturePokemonParam;

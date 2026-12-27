@@ -29,7 +29,7 @@ public:
     BOOL AddJoinedMembers();
     void AdvanceUnusedState();
     virtual ~CCommuCaptureContext() {}
-    virtual void Init(struct Unk01ff8050B **scene);
+    virtual void Init(class CScene *scene);
     virtual void Term();
     virtual void Update(s32 frames);
     virtual void Draw();
@@ -80,10 +80,8 @@ s32 GetPlayerCommandArg(s32 aid);
 class CCaptureContext;
 class CCapturePokemon;
 struct SkyCamera;
-struct Unk01ff8050B;
 struct Camera;
 class CStaffrollContext;
-struct CommuDataManagerView;
 class CSkyContext;
 struct Vec3;
 
@@ -123,14 +121,6 @@ public:
     virtual void UpdateAfterVBlank() {}
     virtual void Leave(class CSkyContext *context) = 0;
     virtual void UpdateBeforeProc(class CSkyContext *context, s32 frames) {}
-};
-
-struct CommuDataManagerView {
-    /* 000 */ struct Unk01ff8050B *mVtable;
-    /* 004 */ u8 pad_04[0xfb];
-    /* 0ff */ u8 mUnk_ff;
-    /* 100 */ u8 pad_100[0x4];
-    /* 104 */ s32 mUnk_104;
 };
 
 // SkyCamera.mFlags

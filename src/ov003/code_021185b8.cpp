@@ -203,7 +203,7 @@ void CStaffrollScene::UpdateAfterDraw() {
     mContext->UpdateAfterDraw();
 }
 
-void CStaffrollScene::UpdateAfterVBlank(s32 frames) {
+void CStaffrollScene::UpdateAfterVBlank() {
     if (!mContext) {
         return;
     }

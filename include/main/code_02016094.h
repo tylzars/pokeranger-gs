@@ -9,7 +9,6 @@
 #include "main/code_02018650.h"
 
 class MenuManager;
-struct Unk01ff8050B;
 struct LoadedMessageFile;
 struct PaletteFiles;
 

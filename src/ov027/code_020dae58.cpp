@@ -331,7 +331,7 @@ void CRangerNetScene::RequestAction(s32 action, BOOL isNow) {
         RunAction(action);
         return;
     }
-    mActions.PushBack((struct Vec2 *) &action, Unkov027_020df91cC());
+    mActions.PushBack((struct Vec2 *) &action, DequeTag());
 }
 
 void CRangerNetScene::RunAction(s32 action) {
@@ -1989,7 +1989,7 @@ void CRangerNetScene::UpdateSendBinSender() {
     mSendBinSender->Update();
 }
 
-void Deque::PushBack(struct Vec2 *value, struct Unkov027_020df91cC tag) {
+void Deque::PushBack(struct Vec2 *value, struct DequeTag tag) {
     s32 blockCount;
     s32 capacity;
 
@@ -2086,9 +2086,7 @@ void Deque::PopFront(s32 count, DequeTag tag) {
     }
 }
 
-struct Unkov027_020dfef4Tag {};
-
-static inline void DeleteQueueBlocks(struct ActionQueue *queue, Unkov027_020dfef4Tag tag) {
+static inline void DeleteQueueBlocks(struct ActionQueue *queue, DequeTag tag) {
     queue->mSize = 0;
     struct CircularDeque *q = &queue->mBlocks;
     if (q->mCount != 0) {
@@ -2114,7 +2112,7 @@ static inline void DeleteQueueBlocks(struct ActionQueue *queue, Unkov027_020dfef
 }
 
 ActionQueue::~ActionQueue() {
-    DeleteQueueBlocks(this, Unkov027_020dfef4Tag());
+    DeleteQueueBlocks(this, DequeTag());
     mBlocks.Release();
 }
 

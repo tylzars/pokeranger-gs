@@ -9,7 +9,7 @@
 struct BgControlParams;
 struct BgFiles;
 struct BgFilesView;
-struct ScreenMapData;
+struct NNSG2dScreenData;
 
 class BgControl;
 
@@ -72,7 +72,7 @@ public:
     virtual ~CNSCRFile();
     virtual s32 OnLoad();
 
-    /* 18 */ struct ScreenMapData *mScreenData;
+    /* 18 */ struct NNSG2dScreenData *mScreenData;
     u16 *GetRawData();
     s32 GetDataSize();
 };
@@ -102,7 +102,7 @@ struct BgFilesView {
     /* 3c */ CNCLRFile mPaletteFile;
 };
 
-struct ScreenMapData {
+struct NNSG2dScreenData {
     /* 0 */ u16 mWidth;
     /* 2 */ u16 mHeight;
     /* 4 */ u16 mColorMode;

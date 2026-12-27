@@ -282,7 +282,7 @@ void CGameSystem::Update() {
     }
     isStopped = self->mIsSceneStopped;
     if (isStopped == FALSE) {
-        self->mSceneManage->UpdateAfterVBlank(isStopped);
+        self->mSceneManage->UpdateAfterVBlank();
         self->mSceneManage->UpdateAtLoopEnd();
         gScreenOamBuffers->Clear(0);
         gScreenOamBuffers[1].Clear(0);

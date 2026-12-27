@@ -7,7 +7,7 @@ _ZN16CDictionaryScene15ReleaseResourceEv kind:function(arm,size=0x4c) addr:0x020
 _ZN16CDictionaryScene6UpdateEv kind:function(arm,size=0x170) addr:0x020d094c
 _ZN16CDictionaryScene4DrawEv kind:function(arm,size=0x4c) addr:0x020d0abc
 _ZN16CDictionaryScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0b08
-_ZN16CDictionaryScene17UpdateAfterVBlankEi kind:function(arm,size=0x10) addr:0x020d0b0c
+_ZN16CDictionaryScene17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x020d0b0c
 _ZN16CDictionaryScene11DrawRowNameEii kind:function(arm,size=0xc0) addr:0x020d0b1c
 _ZN16CDictionaryScene12DrawRowFrameEii kind:function(arm,size=0x88) addr:0x020d0bdc
 _ZN16CDictionaryScene16UpdateScrollRowsEv kind:function(arm,size=0x44) addr:0x020d0c64
@@ -31,14 +31,14 @@ _ZN16CDictionaryScene11LoadPictureEi kind:function(arm,size=0x78) addr:0x020d29c
 _ZN16CDictionaryScene12DrawCaptionsEv kind:function(arm,size=0xa4) addr:0x020d2a44
 _ZN16CDictionaryScene10AddCaptionEiiPKcii kind:function(arm,size=0x290) addr:0x020d2ae8
 _ZTI16CDictionaryScene kind:data(any) addr:0x020d2d80 weak
-__FUNCTION__$4905 kind:data(byte[13]) addr:0x020d2d8c local
+__FUNCTION__$4864 kind:data(byte[13]) addr:0x020d2d8c local
 _ZTS16CDictionaryScene kind:data(byte[19]) addr:0x020d2d9c weak
 _ZTV16CDictionaryScene kind:data(any) addr:0x020d2db0
 gPrevButtonPageRanges kind:data(any) addr:0x020d2df0
 gPrevPageRanges kind:data(any) addr:0x020d2fe0
 gFirstPageRanges kind:data(any) addr:0x020d31d0
 gOpenPageRanges kind:data(any) addr:0x020d33c0
-gUnusedPageRanges$5251 kind:data(any) addr:0x020d35b0 local
+gUnusedPageRanges$5209 kind:data(any) addr:0x020d35b0 local
 gNextPageRanges kind:data(any) addr:0x020d37a0
 gLastPageRanges kind:data(any) addr:0x020d3990
 gViewPageRanges kind:data(any) addr:0x020d3b80
@@ -46,5 +46,5 @@ gPrevPagePictureIds kind:data(any) addr:0x020d3d70
 gOpenPagePictureIds kind:data(any) addr:0x020d3fd4
 gNextPagePictureIds kind:data(any) addr:0x020d4238
 gPictureCaptions kind:data(any) addr:0x020d449c
-@5634 kind:data(any) addr:0x020d4920 local
-@5892 kind:data(byte[3]) addr:0x020d4934 local
+@5592 kind:data(any) addr:0x020d4920 local
+@5850 kind:data(byte[3]) addr:0x020d4934 local

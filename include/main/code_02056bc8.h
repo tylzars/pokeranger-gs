@@ -7,7 +7,6 @@
 #include "main/code_0201c000.h"
 
 class CActorEffectPokemonSkill;
-struct Unk01ff8050B;
 struct ScriptBlock;
 class CActorEffectPokemonSkill;
 struct SkillEffectRecord;
@@ -32,7 +31,7 @@ struct SkillCommand {
 
 struct SkillEffectCommand {
     /* 0 */ s32 mCommand;
-    /* 4 */ struct Unk01ff8050B **mEffect;
+    /* 4 */ class CActorEffect *mEffect;
     /* 8 */ s32 mX;
     /* c */ s32 mY;
 };

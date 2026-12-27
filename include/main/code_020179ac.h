@@ -12,7 +12,6 @@
 #include "ov027/code_020df994.h"
 #include "main/code_0201ab68.h"
 
-struct Unk01ff8050B;
 struct MenuChunk;
 struct ScreenCopy;
 struct ScrollList;
@@ -110,7 +109,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -295,7 +294,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 unused);
+    virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();

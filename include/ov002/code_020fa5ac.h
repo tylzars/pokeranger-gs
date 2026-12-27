@@ -7,7 +7,6 @@
 
 class CFieldPokemon;
 
-struct Unk01ff8050B;
 class CFieldWildPokemon;
 struct FieldPokemonSaveState;
 struct FieldPokemonScriptValues;

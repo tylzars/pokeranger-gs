@@ -5,7 +5,6 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk01ff8050B;
 class CCommuDataManager;
 
 class CCommuPlayerManage : public CActorManage {

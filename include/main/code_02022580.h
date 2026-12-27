@@ -20,7 +20,6 @@ class CCapturePokemon;
 
 class IDrawableListener;
 class ScreenFaders;
-struct Unk01ff8050B;
 struct ScriptBlock;
 struct EnvEffectModelRow;
 struct EnvEffectParamFile;

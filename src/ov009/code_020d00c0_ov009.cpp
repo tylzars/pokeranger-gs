@@ -254,7 +254,7 @@ void CDictionaryScene::Draw() {
 
 void CDictionaryScene::func_v5() {}
 
-void CDictionaryScene::UpdateAfterVBlank(s32 unused) {
+void CDictionaryScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

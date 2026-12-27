@@ -135,8 +135,8 @@ void CRenderer::SetupMatrices() {
 void CRenderer::NopRenderer() {}
 
 void CRenderer::OnDrawDone() {
-    struct DrawableView *next;
-    struct DrawableView *drawable;
+    CDrawable *next;
+    CDrawable *drawable;
 
     next = mChainDrawable->mNext;
     mChainDrawable = next;
@@ -144,9 +144,9 @@ void CRenderer::OnDrawDone() {
         mIsChainDone = TRUE;
         return;
     }
-    mChainMatrixIndex = mChainMatrixIndex - next->mFuncs->mUnk_08(next, mChainMatrixIndex, mCamera);
+    mChainMatrixIndex = mChainMatrixIndex - next->SetupDraw(mChainMatrixIndex, (struct Vec2 *) mCamera);
     drawable = mChainDrawable;
-    drawable->mFuncs->mUnk_0c(drawable, this);
+    drawable->SubmitDraw(this);
 }
 
 CRenderer::~CRenderer() {}

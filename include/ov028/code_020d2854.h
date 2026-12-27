@@ -9,7 +9,6 @@
 
 class CDemoContext;
 class IDrawableListener;
-struct Unk01ff8050B;
 class CDemoColorFilter;
 
 #define DEMO_FILTER_ON 1

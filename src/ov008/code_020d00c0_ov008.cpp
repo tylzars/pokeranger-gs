@@ -779,7 +779,7 @@ void CBrowserScene::Draw() {
 
 void CBrowserScene::func_v5() {}
 
-void CBrowserScene::UpdateAfterVBlank(s32 unused) {
+void CBrowserScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

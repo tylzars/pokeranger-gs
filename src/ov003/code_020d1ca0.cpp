@@ -126,7 +126,7 @@ ActorDataRow gCaptureActorDataList[23] = {
     {0x18e4, 1, 0x65},    {0x190e, 1, 0x45},      {0x190f, 1, 0x45},
 };
 
-void CCaptureContext::Init(struct Unk01ff8050B **scene) {
+void CCaptureContext::Init(CScene *scene) {
     mScene = scene;
     InitManagers();
     gCaptureActorDataManage.Init(0x80);
@@ -1334,8 +1334,8 @@ void CCaptureContext::LoadActorDataList(struct ActorDataRow *list, s32 count) {
 }
 
 BOOL CCaptureContext::IsSkyCapture() {
-    if ((*mScene)->mUnk_34(mScene) != SCENE_ID_SKY) {
-        if ((*mScene)->mUnk_34(mScene) != SCENE_ID_SKY_GAME) {
+    if (mScene->GetSceneId() != SCENE_ID_SKY) {
+        if (mScene->GetSceneId() != SCENE_ID_SKY_GAME) {
             return FALSE;
         }
     }

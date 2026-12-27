@@ -14,7 +14,6 @@ class IDrawableListener;
 class CLineBase;
 struct Segment;
 class CCaptureCircle;
-struct Unk01ff8050B;
 Vec2;
 struct PokemonSkillScriptSlot;
 class CPokemonSkill;

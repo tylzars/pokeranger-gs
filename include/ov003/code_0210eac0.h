@@ -16,7 +16,6 @@ class CActorDataManage;
 
 class IDrawableListener;
 struct SkyCamera;
-struct Unk01ff8050B;
 struct ActorData;
 class CActorDLCell;
 class CSkyEnvEffectManage;

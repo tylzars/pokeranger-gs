@@ -9,7 +9,6 @@
 #include "ov003/code_021030cc.h"
 #include "main/code_02012214.h"
 
-struct Unk01ff8050B;
 struct SkyContextPlayerView;
 // CSkyEnemyObject.mState: nothing steps it
 #define SKY_ENEMY_STATE_IDLE 1

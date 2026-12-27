@@ -377,7 +377,7 @@ void CNameEntryScene::Draw() {
 
 void CNameEntryScene::func_v5() {}
 
-void CNameEntryScene::UpdateAfterVBlank(s32 unused) {
+void CNameEntryScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

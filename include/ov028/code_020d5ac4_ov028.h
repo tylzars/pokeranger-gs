@@ -8,5 +8,4 @@ struct DemoBackground;
 #include "code_02069b44.h"
 #include "ov028/code_020d1b80_ov028.h"
 
-struct Unk01ff8050B;
 class CDemoLargeBmpMap;

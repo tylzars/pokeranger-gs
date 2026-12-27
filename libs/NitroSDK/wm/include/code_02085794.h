@@ -87,6 +87,7 @@ struct WirelessMessage {
     };
     union {
         /* 10 */ u16 mLength;
+        /* 10 */ u16 mConnectedAid;
         /* 10 */ u8 mUnk_10_b[2];
     };
     union {

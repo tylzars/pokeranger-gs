@@ -94,7 +94,7 @@ typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_021
 
 void SkyBackground::Load() {
     s32 fileId;
-    struct ScreenMapData *screenData;
+    struct NNSG2dScreenData *screenData;
     s32 width;
     u32 planes;
 

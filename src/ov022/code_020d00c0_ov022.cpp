@@ -293,6 +293,6 @@ void CBossProduceScene::Draw() {
 
 void CBossProduceScene::func_v5() {}
 
-void CBossProduceScene::UpdateAfterVBlank(s32 unused) {
+void CBossProduceScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }

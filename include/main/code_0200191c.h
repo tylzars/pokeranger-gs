@@ -8,11 +8,8 @@
 #include "code_0207a20c.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk01ff8050B;
 struct ReadFileArgs;
 struct AcfArchive;
-struct Unk0200bb78;
-struct Unk020a2310;
 class CBinaryFileLoadManage;
 class CBinaryFile;
 
@@ -33,12 +30,12 @@ struct ReadFileArgs {
 };
 
 struct UncompStream {
-    void Start(FSFile *file, s32 compression, struct Unk0200bb78 **dest, s32 chunkSize);
+    void Start(FSFile *file, s32 compression, void *dest, s32 chunkSize);
     void ReadLz();
     void ReadHuffman();
     void ReadRunLength();
     /* 000 */ FSFile *mFile;
-    /* 004 */ struct Unk0200bb78 **mDest;
+    /* 004 */ void *mDest;
     /* 008 */ s32 mChunkSize;
     /* 00c */ s32 mCompressionType;
     /* 010 */ union {
@@ -70,24 +67,6 @@ struct AcfArchive {
     /* 64 */ u8 pad_64[0xc];
     /* 70 */ void *mTable;
     /* 74 */ BOOL mIsOpen;
-};
-
-struct Unk0200bb78 {
-    /* 00 */ struct Unk020a2310 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
-struct Unk020a2310 {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 (*mUnk_08)(...);
 };
 
 // Values of TouchInput.mSourceKind.

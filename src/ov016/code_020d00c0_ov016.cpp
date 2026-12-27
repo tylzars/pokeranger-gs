@@ -431,7 +431,7 @@ void CFieldMenuScene::func_v5() {
     mMenuManager.NopMenuManager();
 }
 
-void CFieldMenuScene::UpdateAfterVBlank(s32 unused) {
+void CFieldMenuScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

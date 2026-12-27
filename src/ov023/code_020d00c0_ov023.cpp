@@ -169,7 +169,7 @@ void CWaterScene::UpdateAfterDraw() {
     mContext->UpdateAfterDraw();
 }
 
-void CWaterScene::UpdateAfterVBlank(s32 frames) {
+void CWaterScene::UpdateAfterVBlank() {
     CWaterContext *context = mContext;
     if (!context) {
         return;

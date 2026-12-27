@@ -12,10 +12,8 @@ class CActorEffect;
 #include "main/code_02012214.h"
 #include "main/code_02010668.h"
 
-struct Unk01ff8050B;
 struct LoadedMessageFile;
 struct MessageFileData;
-struct Unk0200bb78;
 struct ActorData;
 struct BgTransferTypeRow;
 class CPlayerMapLocation;

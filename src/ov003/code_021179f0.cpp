@@ -267,7 +267,7 @@ void CSkyGameScene::UpdateAfterDraw() {
     mContext->UpdateAfterDraw();
 }
 
-void CSkyGameScene::UpdateAfterVBlank(s32 frames) {
+void CSkyGameScene::UpdateAfterVBlank() {
     gMessageWindow.ArrangeText();
     if (mContext != NULL) {
         mContext->UpdateAfterVBlank();

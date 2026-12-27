@@ -19,7 +19,7 @@ s32 WhStartInitialize(void) {
     return 0;
 }
 
-void WhStartInitializeCallback(struct Unkov027_020d6464 *message) {
+void WhStartInitializeCallback(struct WirelessMessage *message) {
     s32 result;
 
     if (message->mResultCode != 0) {

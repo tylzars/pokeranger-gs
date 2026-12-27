@@ -3,7 +3,6 @@
 #include "types.h"
 #include "ov003/code_021030cc.h"
 
-struct Unk01ff8050B;
 class CActorDataManage;
 class CSkyActorIcon;
 struct SkyCamera;

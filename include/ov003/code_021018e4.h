@@ -28,14 +28,12 @@
 
 class IDrawableListener;
 struct TexturePaletteView;
-struct Unk01ff8050B;
 struct LoadedMessageFile;
 struct LoadedMessageFile;
 class CSkyContext;
 class CStaffrollContext;
 class CSkyCaptureContext;
 class CSkyEnemyObject;
-struct SkyObjMessageView;
 struct SkyAreaTriggerList;
 struct SkyCamera;
 
@@ -63,32 +61,6 @@ public:
     /* 1c */ s32 mGoalAlpha;
     /* 20 */ s32 mFadeFrameCount;
     /* 24 */ s32 mFadeFrames;
-};
-
-struct SkyObjMessageView {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0xac];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 mUnk_b4;
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ u8 pad_bc[0x2c];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ u8 pad_100[0x3c];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x94];
-    /* 1d4 */ struct Unk01ff8050B *mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x44];
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 mUnk_224;
-    /* 228 */ s32 mUnk_228;
-    /* 22c */ s32 mUnk_22c;
-    /* 230 */ s32 mUnk_230;
 };
 
 // CSkyContext.mState and mNextState

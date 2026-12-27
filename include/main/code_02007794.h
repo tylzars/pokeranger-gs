@@ -7,7 +7,6 @@
 
 struct NNSG2dCharCanvas;
 struct CG2DCell;
-struct Unk01ff8050B;
 // MessagePrinter.mState, returned by UpdateMessage
 #define MESSAGE_STATE_STOPPED 0
 #define MESSAGE_STATE_TYPING 1

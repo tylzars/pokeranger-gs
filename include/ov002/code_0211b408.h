@@ -6,8 +6,6 @@
 
 struct SignRegisterSyscallArgs;
 
-struct Unk01ff8050B;
-
 void GetSignScoreSyscall(void);
 s32 RequestScriptFunctionSyscall(char **args);
 s32 NopFieldSyscall228(void);

@@ -14,7 +14,6 @@ class CCaptureActorDataManage;
 
 class CActorDataManage;
 class CActorDataManage;
-struct Unk01ff8050B;
 struct SceneCallbacks;
 class CScene;
 struct GameSystemParams;
@@ -80,7 +79,7 @@ public:
     virtual void UpdateAfterDraw() {}
     virtual void func_v5() {}
     virtual void UpdateBeforeVBlank() {}
-    virtual void UpdateAfterVBlank(s32 a1) {}
+    virtual void UpdateAfterVBlank() {}
     virtual void UpdateAtLoopEnd() {}
     virtual void InitGraphics() {}
     virtual void LoadResource() {}
@@ -106,7 +105,7 @@ public:
     CScene *ChangeScene(s32 sceneId);
     void ReleaseScene();
     BOOL LoadScene();
-    void UpdateAfterVBlank(s32 unused);
+    void UpdateAfterVBlank();
     s32 Update();
     void Draw();
     void UpdateAfterDraw();

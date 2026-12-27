@@ -8,7 +8,6 @@
 
 struct ScriptFunction;
 
-struct Unk01ff8050B;
 struct PrintOutputState;
 struct ScriptNameText;
 struct ScriptNameWords;
@@ -217,7 +216,6 @@ public:
 };
 
 class ScriptRunner;
-struct Unk01ff8050B;
 struct ReportedPrintArgs;
 
 static inline s32 GetCharCode(s8 character) {
@@ -298,11 +296,9 @@ extern ScriptSyscallFunc *gSyscallPages[];
 s32 FindFunctionCode(struct ScriptBlock *block, const s8 *name);
 void RelocateScriptBlock(s32 data, s32 unused, s32 extra, s32 secondExtra);
 s32 SetSyscallPage(s32 page, void *table);
-struct Unk01ff8050B *ReportError(const char *format, ...);
+s32 ReportError(const char *format, ...);
 
-struct Unk01ff8050B;
-
-struct Unk01ff8050B *ReportError(const char *format, ...);
+s32 ReportError(const char *format, ...);
 
 // one script instruction word; mOperand is its upper halfword
 union ScriptInstruction {

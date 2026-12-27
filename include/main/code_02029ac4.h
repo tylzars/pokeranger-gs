@@ -11,7 +11,6 @@
 
 class IDrawableListener;
 class EnvEffectCache;
-struct Unk01ff8050B;
 void func_ov003_02101ffc(u8 *a0);
 void func_ov003_02102000(s32 a0);
 class EnvEffectCache;
@@ -159,7 +158,6 @@ void DC_FlushAll(void);
 #endif
 
 struct FlyBoostTriangle;
-struct Unk01ff8050B;
 struct EnvEffectMaterial;
 class CTexture;
 struct StormParticle;

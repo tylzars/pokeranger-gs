@@ -599,7 +599,7 @@ void CSignScene::Draw() {
 
 void CSignScene::func_v5() {}
 
-void CSignScene::UpdateAfterVBlank(s32 unused) {
+void CSignScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
     gMessageWindow.ArrangeText();
 }

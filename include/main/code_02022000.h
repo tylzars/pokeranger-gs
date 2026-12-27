@@ -3,8 +3,6 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk01ff8050B;
-
 // Owns the SoundSystem, its saved heap states (-1 is none) and a saved sequence.
 class SoundManager {
 public:

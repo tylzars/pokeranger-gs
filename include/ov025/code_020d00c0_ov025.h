@@ -15,7 +15,6 @@
 #include "main/code_0200d218.h"
 
 class IDrawableListener;
-struct Unk01ff8050B;
 class CFieldPartyNpc;
 class CDoubleScreenObject;
 class CDoubleScreenContext;

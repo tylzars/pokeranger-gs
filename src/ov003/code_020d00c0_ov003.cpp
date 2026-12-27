@@ -116,7 +116,7 @@ void CCaptureScene::LoadResourceBase() {
 
     gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0xef, __FUNCTION__);
     initContext = gCaptureContext;
-    initContext->Init((struct Unk01ff8050B **) this);
+    initContext->Init(this);
     context = gCaptureContext;
     if (context->mIsCommu == FALSE) {
         if ((context->mScriptedMode & 1) == 0) {
@@ -293,7 +293,7 @@ void CCaptureScene::func_v5() {
     gCaptureContext->func_v6();
 }
 
-void CCaptureScene::UpdateAfterVBlank(s32 unused) {
+void CCaptureScene::UpdateAfterVBlank() {
     CCaptureState *state;
 
     state = mState;

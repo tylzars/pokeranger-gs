@@ -8,7 +8,6 @@
 #include "main/code_02012314.h"
 
 class CWaterInfoState;
-struct Unk01ff8050B;
 class CWaterContext;
 
 // CWaterInfoState.mState

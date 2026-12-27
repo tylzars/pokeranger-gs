@@ -10,13 +10,11 @@
 #include "code_0206abb0.h"
 #include "main/code_02009000.h"
 
-struct Unk01ff8050B;
 struct MessagePrinter;
 struct TextFont;
 struct Fonts;
 struct MessageFileData;
 struct CG2DCell;
-struct Unk0200bb78;
 struct PaletteFiles;
 
 // One loaded font, looked up by its file id.

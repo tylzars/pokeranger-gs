@@ -9,7 +9,6 @@
 class CFieldContext;
 
 class CFieldTargetObject;
-struct Unk01ff8050B;
 
 class CFieldTargetObjectDropItem1P : public CFieldTargetObjectDropItem {
 public:

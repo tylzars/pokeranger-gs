@@ -236,16 +236,16 @@ s32 RunSkillCommandSyscall(struct SkillCommand *args) {
 
 s32 RunSkillEffectSyscall(struct SkillEffectCommand *args) {
     s32 command;
-    struct Unk01ff8050B **effect;
+    CActorEffect *effect;
 
     command = args->mCommand;
     effect = args->mEffect;
     switch (command) {
         case 0:
-            (*effect)->mUnk_24(effect, args->mX, args->mY);
+            effect->SetPositionXY(args->mX, args->mY);
             break;
         case 1:
-            (*effect)->mUnk_5c(effect, 0);
+            effect->StopEffect(0);
             break;
     }
     return 0;

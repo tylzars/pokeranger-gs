@@ -154,7 +154,7 @@ LoadedMessageFile::~LoadedMessageFile() {
     mFile.Unload();
 }
 
-void LoadedMessageFile::Load(s32 fileId, struct Unk0200bb78 **buffer) {
+void LoadedMessageFile::Load(s32 fileId, void *buffer) {
     if (mData != NULL) {
         mFile.Unload();
     }

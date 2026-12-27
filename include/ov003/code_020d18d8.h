@@ -6,7 +6,6 @@
 #include "script_args.h"
 #include "main/code_020646d4.h"
 
-struct Unk01ff8050B;
 struct CaptureBuffers;
 class CPokemonSkill;
 
@@ -32,7 +31,6 @@ void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill);
 #include "main/code_02010000.h"
 #include "ov003/code_020e6140.h"
 
-struct Unk01ff8050B;
 struct CG2DCell;
 struct ActorData;
 class CPokemonSkill;
@@ -131,7 +129,6 @@ s32 GetPlayerCommandId(s32 playerIndex);
 
 class IDrawableListener;
 class CCaptureContext;
-struct Unk01ff8050B;
 class CCaptureDeltaChargePoint;
 class CCaptureCircle;
 class CCaptureDeltaLine;

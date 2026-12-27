@@ -6,7 +6,6 @@ class CSkyPlayer;
 class CStaffrollContext;
 class CSkyContext;
 struct SkyCamera;
-struct Unk01ff8050B;
 class CStaffrollScene;
 class CSkyGamePlayerControl {
 public:

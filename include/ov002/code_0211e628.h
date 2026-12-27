@@ -11,7 +11,6 @@ class CFieldActor;
 class CFieldPokemon;
 class CFieldWildPokemon;
 class CFieldWildPokemon;
-struct Unk01ff8050B;
 class CFieldWildPokemon;
 struct PokemonScriptValueGetSyscallArgs;
 struct PokemonScriptValueSetSyscallArgs;

@@ -303,7 +303,6 @@ struct FieldPokemonScriptValues {
     /* 0 */ s32 mValues[0xa];
 };
 
-struct Unk0200bb78;
 class CFieldPokemon : public CFieldActor, public IFieldTouchInputListener {
 public:
     BOOL ShowIconForCode(s32 code);
@@ -991,8 +990,8 @@ public:
     /* 2364 */ CTextureVramBlock *mSharedVramBlock;
     /* 2368 */ CTextureVramBlock *mPartyVramBlocks;
     /* 236c */ CTextureVramBlock **mPartyNpcVramBlocks;
-    /* 2370 */ struct Unk0200bb78 **mChapterScriptBuffer;
-    /* 2374 */ struct Unk0200bb78 **mChapterMessageBuffer;
+    /* 2370 */ void *mChapterScriptBuffer;
+    /* 2374 */ void *mChapterMessageBuffer;
     /* 2378 */ struct LoadedMessageFile *mChapterMessageFile;
 };
 

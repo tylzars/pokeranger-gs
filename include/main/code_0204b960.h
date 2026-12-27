@@ -7,7 +7,6 @@
 
 class CActorDataManage;
 class MenuManager;
-struct Unk01ff8050B;
 struct CommuAreaObjectEntry;
 class CommuMessageBar;
 class CCommuDataManager;

@@ -186,8 +186,8 @@ void CFieldContext::InitField(FieldMapParams *params) {
     for (s32 i = 0; i < 2; i++) {
         mPartyNpcVramBlocks[i] = gTexturePool.CreateVramBlock(0xc00, 0, TRUE);
     }
-    mChapterScriptBuffer = (struct Unk0200bb78 **) AllocMemory(0xf000, 4);
-    mChapterMessageBuffer = (struct Unk0200bb78 **) AllocMemory(0x9000, 4);
+    mChapterScriptBuffer = AllocMemory(0xf000, 4);
+    mChapterMessageBuffer = AllocMemory(0x9000, 4);
     mChapterMessageFile = new LoadedMessageFile();
     {
         s32 chapter = gSaveData.GetBlock()->mChapter;

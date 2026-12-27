@@ -6,7 +6,7 @@
 s32 WhEndParent(void) {
     s32 v1;
 
-    v1 = WM_EndParent((WirelessMessageCallback) WhEndParentCallback);
+    v1 = WM_EndParent(WhEndParentCallback);
     if (v1 == 2) {
         return 1;
     }
@@ -14,9 +14,9 @@ s32 WhEndParent(void) {
     return 0;
 }
 
-void WhEndParentCallback(struct Unkov027_020d5bd0 *message) {
-    if (message->mUnk_02 != 0) {
-        WhSetError(message->mUnk_02);
+void WhEndParentCallback(struct WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        WhSetError(message->mResultCode);
         return;
     }
     WhSetSysState(1);

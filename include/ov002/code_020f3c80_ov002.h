@@ -7,8 +7,6 @@
 class CFieldContext;
 class CFieldTargetObjectTreasureBox;
 
-struct Unk01ff8050B;
-
 class CFieldTargetObjectTreasureBox : private CFieldTargetObject {
 public:
     CFieldTargetObjectTreasureBox();

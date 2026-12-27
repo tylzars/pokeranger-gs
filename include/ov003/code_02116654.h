@@ -16,7 +16,7 @@ class CSkyCaptureContext : public CCaptureContext {
 public:
     CSkyCaptureContext() : mActorDataCount(0) {}
     virtual ~CSkyCaptureContext() {}
-    virtual void Init(struct Unk01ff8050B **scene);
+    virtual void Init(class CScene *scene);
     virtual void Term();
     virtual void Update(s32 frames);
     virtual void Draw();

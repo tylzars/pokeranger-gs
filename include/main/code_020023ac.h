@@ -9,7 +9,6 @@
 
 struct UncompStream;
 struct AcfHeader;
-struct Unk0200bb78;
 struct UncompReadHalf;
 struct UncompReadBuffer;
 class CBinaryFileLoadManage;

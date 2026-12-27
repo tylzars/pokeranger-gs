@@ -70,9 +70,7 @@ struct CircularDequeConstIterator {
 };
 
 struct CircularDequeIterator;
-struct Unkov027_020e3a00E;
 struct DequeMoveIterator;
-struct Unkov027_020df91cC;
 struct CircularDeque {
     CircularDeque() : mBuffer(0), mHead(0), mCount(0), mSlotCount(0) {}
     CircularDeque(s32 a) {}
@@ -230,8 +228,6 @@ struct RangerNetCommand {
     /* 10 */ s32 mArg2;
 };
 
-struct Unkov027_020e40a4E {};
-
 struct CommandDequeRef {
     CommandDequeRef(const CircularDequeIterator &a, RangerNetCommand *b) : mBlock(a), mElement(b) {}
 
@@ -239,7 +235,6 @@ struct CommandDequeRef {
     /* 10 */ RangerNetCommand *mElement;
 };
 
-struct Unkov027_020df91cC;
 struct Deque {
     Deque() : mStart(0), mSize(0), mBlocks(OwnedCircularDeque()) {}
     Deque(s32 a) : mStart(a), mBlocks(a) {
@@ -257,12 +252,12 @@ struct Deque {
     void PopFront(s32 count, DequeTag tag);
     void ReserveBack(u32 a1);
     struct Deque *Release();
-    void PushBackCommand(const RangerNetCommand &command, Unkov027_020e40a4E tag);
+    void PushBackCommand(const RangerNetCommand &command, DequeTag tag);
     void ReserveBackCommands(u32 a1);
-    void PopFrontCommands(s32 count, struct Unkov027_020e3a00E tag);
+    void PopFrontCommands(s32 count, struct DequeTag tag);
     struct Deque *ReleaseTwin();
     struct Deque *ReleaseOtherTwin();
-    void PushBack(struct Vec2 *value, struct Unkov027_020df91cC tag);
+    void PushBack(struct Vec2 *value, struct DequeTag tag);
 
     void PopFrontOne() {
         PopFront(1, DequeTag());

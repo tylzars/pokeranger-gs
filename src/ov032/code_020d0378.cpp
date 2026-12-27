@@ -176,7 +176,7 @@ void CDownloadMissionRestartScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CDownloadMissionRestartScene::UpdateAfterVBlank(s32 unused) {
+void CDownloadMissionRestartScene::UpdateAfterVBlank() {
     if (mMissionIndex < 0) {
         return;
     }

@@ -158,7 +158,7 @@ void CDoubleScreenScene::UpdateAfterDraw() {
     mContext->UpdateAfterDraw();
 }
 
-void CDoubleScreenScene::UpdateAfterVBlank(s32 frames) {
+void CDoubleScreenScene::UpdateAfterVBlank() {
     BOOL showsLowerHalf;
     CDoubleScreenContext *context;
     CDoubleScreenContext *currentContext;

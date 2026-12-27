@@ -430,7 +430,7 @@ void CPlayerStatusScene::Draw() {
 
 void CPlayerStatusScene::func_v5() {}
 
-void CPlayerStatusScene::UpdateAfterVBlank(s32 unused) {
+void CPlayerStatusScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

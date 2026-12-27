@@ -241,7 +241,7 @@ void CDownloadMissionEndScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CDownloadMissionEndScene::UpdateAfterVBlank(s32 unused) {
+void CDownloadMissionEndScene::UpdateAfterVBlank() {
     gMessageWindow.ArrangeText();
 }
 

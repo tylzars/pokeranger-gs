@@ -12,7 +12,6 @@ class CActorDLCell;
 class CWaterEnemyObjectManage;
 
 class IDrawableListener;
-struct Unk01ff8050B;
 class CSkyCapturePokemon;
 class CWaterEnemyObject;
 

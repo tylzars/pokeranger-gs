@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_02022000.h"
 
-struct Unk01ff8050B;
 struct SoundSystem;
 class ScreenFaders;
 

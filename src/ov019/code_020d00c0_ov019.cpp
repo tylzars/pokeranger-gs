@@ -24,4 +24,4 @@ void CSCustomTutoScene::Draw() {}
 
 void CSCustomTutoScene::func_v5() {}
 
-void CSCustomTutoScene::UpdateAfterVBlank(s32 a1) {}
+void CSCustomTutoScene::UpdateAfterVBlank() {}

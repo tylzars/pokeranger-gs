@@ -10,7 +10,6 @@
 #include "main/code_0201fd68.h"
 #include "main/code_02062d28.h"
 
-struct Unk01ff8050B;
 struct MessageBanner;
 class SignRecognizer;
 

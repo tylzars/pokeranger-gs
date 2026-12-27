@@ -9,7 +9,7 @@ s32 WhEndChildMp(void) {
     s32 v1;
 
     WhSetSysState(3);
-    v1 = WM_EndMP((WirelessMessageCallback) WhEndChildMpCallback);
+    v1 = WM_EndMP(WhEndChildMpCallback);
     if (v1 == 2) {
         return 1;
     }
@@ -17,9 +17,9 @@ s32 WhEndChildMp(void) {
     return 0;
 }
 
-void WhEndChildMpCallback(struct Unkov027_020d5c58 *message) {
-    if (message->mUnk_02 != 0) {
-        WhSetError(message->mUnk_02);
+void WhEndChildMpCallback(struct WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        WhSetError(message->mResultCode);
         WhFinalize();
         return;
     }
@@ -32,7 +32,7 @@ s32 WhEndChild(void) {
     s32 v1;
 
     WhSetSysState(3);
-    v1 = WM_Disconnect((WirelessMessageCallback) WhEndChildCallback, 0);
+    v1 = WM_Disconnect(WhEndChildCallback, 0);
     if (v1 == 2) {
         return 1;
     }
@@ -41,9 +41,9 @@ s32 WhEndChild(void) {
     return 0;
 }
 
-void WhEndChildCallback(struct Unkov027_020d5cc4 *message) {
-    if (message->mUnk_02 != 0) {
-        WhSetError(message->mUnk_02);
+void WhEndChildCallback(struct WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        WhSetError(message->mResultCode);
         return;
     }
     WhSetSysState(1);
@@ -53,7 +53,7 @@ s32 WhStartShutDown(void) {
     s32 v1;
 
     WhSetSysState(3);
-    v1 = WM_Reset((WirelessMessageCallback) WhShutDownCallback);
+    v1 = WM_Reset(WhShutDownCallback);
     if (v1 == 2) {
         return 1;
     }
@@ -61,7 +61,7 @@ s32 WhStartShutDown(void) {
     return 0;
 }
 
-void WhShutDownCallback(struct Unkov027_020d5d18 *message) {
+void WhShutDownCallback(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {
         WhSetSysState(9);
         WhSetError(message->mResultCode);

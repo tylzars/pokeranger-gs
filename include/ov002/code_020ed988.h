@@ -8,7 +8,6 @@
 #include "ov002/code_020db61c.h"
 #include "main/code_020646d4.h"
 
-struct Unk01ff8050B;
 struct Vec2;
 
 class CFieldContext;

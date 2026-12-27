@@ -7,7 +7,6 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020edb9c.h"
 
-struct Unk01ff8050B;
 class CCaptureContext;
 struct CaptureCommand;
 class CCapturePokemon;

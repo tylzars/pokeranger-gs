@@ -212,7 +212,7 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
             data = (flags & 1) != 0 ? AllocMemory(entry.mSize, -4) : AllocMemory(entry.mSize, 4);
         }
         FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mOffset, 0);
-        stream.Start(&archive->mFsFile, entry.mCompressedSize, (struct Unk0200bb78 **) data, 0x400);
+        stream.Start(&archive->mFsFile, entry.mCompressedSize, data, 0x400);
         switch (stream.mCompressionType) {
             case COMPRESSION_TYPE_LZ:
                 while (stream.mStatus == UNCOMP_STATUS_READING) {
@@ -441,7 +441,7 @@ BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
             MIi_CpuCopyFast(request->mEntry, &mEntryOffset, 0xc);
             if (mEntryCompression != 0) {
                 FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
-                mStream.Start(&request->mFsFile, mEntryCompression, (struct Unk0200bb78 **) file->mData, 0x80);
+                mStream.Start(&request->mFsFile, mEntryCompression, file->mData, 0x80);
                 nextState = 2;
             } else {
                 mReadRemaining = mEntrySize;

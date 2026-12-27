@@ -11,7 +11,6 @@
 
 class CCaptureScene;
 
-struct Unk01ff8050B;
 class CActor;
 class CCaptureContext;
 class CCaptureCommandManage;
@@ -112,7 +111,7 @@ public:
     BOOL IsSkyCapture();
     BOOL IsSinglePlay();
     virtual ~CCaptureContext() {}
-    virtual void Init(struct Unk01ff8050B **scene);
+    virtual void Init(class CScene *scene);
     virtual void Term();
     virtual void ResetCapture();
     virtual void Update(s32 frames);
@@ -204,7 +203,7 @@ public:
     /* 04d */ u8 mBlinkFrames;
     /* 04e */ u8 mKeepsRunning;
     /* 04f */ u8 mIsCommu;
-    /* 050 */ struct Unk01ff8050B **mScene;
+    /* 050 */ class CScene *mScene;
     /* 054 */ struct CaptureCommuNotice *mCommuNotice;
     /* 058 */ s32 mShakeHeight;
     /* 05c */ u16 mShakeTimer;

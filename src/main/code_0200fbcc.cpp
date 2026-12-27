@@ -79,7 +79,7 @@ s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, stru
             s32 *data = (s32 *) FindAcfFileData(archive, base + (s32) i);
             if (data != NULL) {
                 u16 *bank;
-                actorData->Uncompress(data, (struct Unk0200bb78 **) cells);
+                actorData->Uncompress(data, cells);
                 UnpackCellBankFile(cells, (NNSG2dCellDataBank **) &bank);
                 InitG2dCellBank(&actorData->mCellBanks[bankIndex], charsSlots[entries[bankIndex].mCharsIndex], *bank,
                                 cellArray, (loadFlags & 0x40) != 0);

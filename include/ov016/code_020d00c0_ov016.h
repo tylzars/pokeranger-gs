@@ -18,7 +18,7 @@ public:
     virtual void ReleaseResource();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 unused);
+    virtual void UpdateAfterVBlank();
     void SetCursor();
 
     /* 0010 */ s32 mState;

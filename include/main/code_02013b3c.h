@@ -4,7 +4,6 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk01ff8050B;
 FieldMapParams;
 class CCommuDataManager;
 class CFieldContext;
@@ -16,7 +15,6 @@ extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 #include "main/code_02012314.h"
 
 struct CLargeBmpMapBase;
-struct Unk01ff8050B;
 struct LargeBmpMapObject;
 struct CLargeBmpMapBase;
 class CFieldContext;
@@ -25,7 +23,6 @@ class CFieldContext;
 #include "main/code_0200910c.h"
 #include "code_02079c48.h"
 
-struct Unk01ff8050B;
 struct AcfHeader;
 class COBJText;
 class CTextBase;

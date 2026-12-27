@@ -408,7 +408,7 @@ void CMapScene::Draw() {
 
 void CMapScene::func_v5() {}
 
-void CMapScene::UpdateAfterVBlank(s32 unused) {
+void CMapScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

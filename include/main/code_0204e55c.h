@@ -6,7 +6,6 @@
 #include "main/code_02040710.h"
 
 class MenuManager;
-struct Unk01ff8050B;
 struct SignSceneDataBase;
 class CActor;
 class CActorIcon;

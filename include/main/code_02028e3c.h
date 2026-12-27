@@ -10,7 +10,6 @@ class IDrawableListener;
 
 typedef s32 (*FN)(...);
 
-struct Unk01ff8050B;
 class EnvEffectManage;
 struct EnvEffectMaterial;
 struct EnvEffectPoint;

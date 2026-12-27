@@ -51,7 +51,7 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
         if (kindMask & header->mCellBankInfos[i].mKindMask) {
             s32 *cellFile = (s32 *) FindAcfFileData(archive, firstCellFile + i);
             if (cellFile != NULL) {
-                data->Uncompress(cellFile, (struct Unk0200bb78 **) fileBuffer);
+                data->Uncompress(cellFile, fileBuffer);
                 UnpackCellBankFile(fileBuffer, &bank);
                 banks[bankCount] = bank;
                 extBlocks[bankCount] = NULL;

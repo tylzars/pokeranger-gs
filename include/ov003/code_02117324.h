@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "main/code_0200fbcc.h"
-struct Unk01ff8050B;
 class CSkyCaptureContext;
 
 // CSkyRatiButton.mFlags: Setup gave it its data

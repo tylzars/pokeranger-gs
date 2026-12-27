@@ -6,7 +6,6 @@
 #include "main/code_02010668.h"
 
 struct AcfHeader;
-struct Unk0200bb78;
 class CActorDataManage;
 struct ActorChars;
 struct ActorData;

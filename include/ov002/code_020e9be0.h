@@ -11,6 +11,5 @@ class CFieldPartyManage;
 
 class CFieldCompanionState;
 
-struct Unk01ff8050B;
 struct Vec2;
 struct ActorData;

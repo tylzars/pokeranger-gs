@@ -452,8 +452,8 @@ void CMultiPlayQuestResultScene::func_v5() {
     self->mSecondMenuManager->NopMenuManager();
 }
 
-void CMultiPlayQuestResultScene::UpdateAfterVBlank(s32 frames) {
-    this->CMultiPlayMenuScene::UpdateAfterVBlank(frames);
+void CMultiPlayQuestResultScene::UpdateAfterVBlank() {
+    this->CMultiPlayMenuScene::UpdateAfterVBlank();
     mSecondMenuManager->ArrangeText();
 }
 

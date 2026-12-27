@@ -451,7 +451,7 @@ void CCommuCaptureScene::UpdateAfterDraw() {
     CCaptureScene::UpdateAfterDraw();
 }
 
-void CCommuCaptureScene::UpdateAfterVBlank(s32 unused) {
+void CCommuCaptureScene::UpdateAfterVBlank() {
     class CCaptureState *state;
     class CCaptureContext *context;
 

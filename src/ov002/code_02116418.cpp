@@ -383,7 +383,7 @@ void CReleaseScene::func_v5() {
     mMenuManager.NopMenuManager();
 }
 
-void CReleaseScene::UpdateAfterVBlank(s32 unused) {
+void CReleaseScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
     gMessageWindow.ArrangeText();
 }

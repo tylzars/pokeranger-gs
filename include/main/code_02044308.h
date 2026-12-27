@@ -6,7 +6,6 @@
 #include "code_02085794.h"
 
 class CCommuDataManager;
-struct Unk01ff8050B;
 class CCommuDataManager;
 
 struct CommuMenuItem {

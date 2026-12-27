@@ -10,21 +10,13 @@
 #include "main/code_0200df78.h"
 #include "main/code_02022000.h"
 
-struct Unk01ff8050B;
 class CDrawable;
-struct DrawableView;
 struct Camera;
 class CNCGRFile;
 class CNCLRFile;
 class CNCERFile;
 class CNSCRFile;
 class CNANRFile;
-
-struct DrawableView {
-    /* 0 */ struct Unk01ff8050B *mFuncs;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ struct DrawableView *mNext;
-};
 
 struct CameraHolder {
     CameraHolder() {}
@@ -74,7 +66,7 @@ public:
     void DrawWrapper();
 
     /* 04 */ class CDrawable *mFirstDrawable;
-    /* 08 */ struct DrawableView *mChainDrawable;
+    /* 08 */ class CDrawable *mChainDrawable;
     /* 0c */ BOOL mIsChainDone;
     /* 10 */ s32 mChainMatrixIndex;
     /* 14 */ struct Camera *mCamera;

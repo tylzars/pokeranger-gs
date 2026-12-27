@@ -10,7 +10,6 @@ class CActorEffect;
 #include "main/code_02010000.h"
 
 struct ActorAnim;
-struct Unk0200bb78;
 class CFieldCompanionState;
 struct Vec2;
 

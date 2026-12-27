@@ -159,15 +159,15 @@ void ScriptRunner::Reset() {
     mWaitTimer = 0;
 }
 
-struct Unk01ff8050B *ReportError(const char *format, ...) {
-    struct Unk01ff8050B *page;
+s32 ReportError(const char *format, ...) {
+    ScriptSyscallFunc *page;
     struct ReportedPrintArgs printArgs;
 
-    page = (struct Unk01ff8050B *) gSyscallPages[0];
+    page = gSyscallPages[0];
     printArgs.mFormat = format;
     printArgs.mArgs = (&format + 1);
     if (!page) {
-        return page;
+        return (s32) page;
     }
-    return (struct Unk01ff8050B *) page->mUnk_08(&printArgs, 1);
+    return page[2]((s32 *) &printArgs, 1);
 }

@@ -8,7 +8,6 @@
 #include "ov003/code_020feb94.h"
 
 class IDrawableListener;
-struct Unk01ff8050B;
 class CActorDLCell;
 struct SkyEnemyScriptSyscallArgs;
 // CSkyActor.mFlags: placed by the world position and projected by the camera

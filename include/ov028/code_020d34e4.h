@@ -12,7 +12,6 @@ class CActorDLCell;
 #include "ov028/code_020d4e70.h"
 
 class IDrawableListener;
-struct Unk01ff8050B;
 struct Vec2;
 class CSkyEnvEffectManage;
 

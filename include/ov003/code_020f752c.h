@@ -3,7 +3,6 @@
 #include "types.h"
 
 class CCapturePokemonScriptManage;
-struct Unk01ff8050B;
 class CPokemonSkill;
 class CCapturePokemon;
 struct CapturePokemonSkillSet;

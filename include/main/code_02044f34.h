@@ -32,7 +32,7 @@ public:
     virtual void Draw();
     virtual void UpdateAfterDraw();
     virtual void UpdateBeforeVBlank();
-    virtual void UpdateAfterVBlank(s32 unused);
+    virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -53,7 +53,7 @@ public:
     s32 UpdateMenu();
     BOOL TryStartExit();
     s32 UpdateSysMode(s32 nextSceneId);
-    void UpdateSceneAfterVBlank(s32 unused);
+    void UpdateSceneAfterVBlank();
     void OpenFirstScene();
     void UpdateRoomJoin();
     void StartMemberSelect();

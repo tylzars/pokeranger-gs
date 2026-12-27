@@ -6,7 +6,6 @@
 
 class CCaptureResultState;
 class CCaptureContext;
-struct Unk01ff8050B;
 struct CaptureCommand;
 class CCapturePlayer;
 class CCaptureCommandManage;

@@ -95,7 +95,7 @@
 #include "gx_inlines.h"
 #include "ov002/code_020e4224.h"
 
-void CSkyCaptureContext::Init(struct Unk01ff8050B **scene) {
+void CSkyCaptureContext::Init(CScene *scene) {
     SetSyscallPage(8, gCapturePokemonPlayerSyscalls);
     RegisterPokemonSkillSyscalls();
     mScene = scene;

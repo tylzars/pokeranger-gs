@@ -8,7 +8,6 @@ class CSkyShadow;
 
 class CSkyActor;
 
-struct Unk01ff8050B;
 class CSkyEnemyObject;
 class CSkyActor;
 class CCaptureActorDataManage;

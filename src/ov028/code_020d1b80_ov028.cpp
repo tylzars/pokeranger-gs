@@ -198,7 +198,7 @@ void CDemoScene::UpdateAfterDraw() {
     mContext->UpdateAfterDraw();
 }
 
-void CDemoScene::UpdateAfterVBlank(s32 frames) {
+void CDemoScene::UpdateAfterVBlank() {
     CDemoState *state;
     CDemoContext *context;
 

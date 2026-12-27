@@ -10,7 +10,6 @@
 
 class CCommuContext;
 
-struct Unk01ff8050B;
 struct CommuChunkTransfer;
 class CCommuWarpPoint;
 

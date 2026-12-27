@@ -10,7 +10,6 @@
 #include "main/code_0200910c.h"
 #include "ov023/code_020d59f4.h"
 
-struct Unk01ff8050B;
 class CWaterContext;
 struct WaterBackground;
 

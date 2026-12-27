@@ -7,7 +7,6 @@
 #include "ov003/code_020feb94.h"
 
 class IDrawableListener;
-struct Unk01ff8050B;
 struct LoadedMessageFile;
 class CActorDataManage;
 class CStaffrollContext;

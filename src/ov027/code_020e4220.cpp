@@ -79,7 +79,7 @@ void RangerNetButton::SetMarker(s32 marker) {
     menuManager->SetButtonVisible(0, mThirdMarkerId, FALSE);
 }
 
-void Deque::PushBackCommand(const RangerNetCommand &command, Unkov027_020e40a4E tag) {
+void Deque::PushBackCommand(const RangerNetCommand &command, DequeTag tag) {
     s32 blockCount;
     s32 capacity;
 
@@ -167,7 +167,7 @@ void Deque::ReserveBackCommands(u32 a1) {
     v5.ReleaseOtherTwin();
 }
 
-void Deque::PopFrontCommands(s32 count, struct Unkov027_020e3a00E tag) {
+void Deque::PopFrontCommands(s32 count, struct DequeTag tag) {
     u32 start;
     u8 *discard;
     s32 head;

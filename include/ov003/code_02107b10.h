@@ -13,7 +13,6 @@
 #include "main/code_0200ab40.h"
 
 class IDrawableListener;
-struct Unk01ff8050B;
 class CSkyMenuState;
 class CStaffrollContext;
 class CSkyContext;

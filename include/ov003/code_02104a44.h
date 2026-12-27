@@ -8,7 +8,6 @@
 #include "main/script_player.h"
 
 struct SkyScriptPlayer;
-struct Unk01ff8050B;
 struct SkyCircleTriggerSyscallArgs;
 class SkyRectTriggerSyscallArgs;
 

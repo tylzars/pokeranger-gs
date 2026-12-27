@@ -12,7 +12,6 @@
 
 class CCaptureActorDataManage;
 class CPokemonSkill;
-struct Unk01ff8050B;
 struct ActorSaveState;
 struct Vec2;
 class CActorEffectPokemonSkill;

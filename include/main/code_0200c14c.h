@@ -12,7 +12,6 @@ struct TexturePoolBlock;
 struct TexVramManagerWork;
 struct PlttVramManagerWork;
 struct CommandListBuffer;
-struct Unk020a2310;
 struct TexturePool;
 struct PalettePool;
 struct TexturePalette;

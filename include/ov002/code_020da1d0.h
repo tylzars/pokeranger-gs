@@ -10,7 +10,6 @@
 
 class CFieldContext;
 class CFieldStationedActorDataManage;
-struct Unk01ff8050B;
 
 class CFieldContextP : public CFieldContext {
 public:

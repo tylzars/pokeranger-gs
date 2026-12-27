@@ -10,7 +10,6 @@
 class IDrawableListener;
 class CActor;
 
-struct Unk01ff8050B;
 struct EnvEffectParamRecord;
 class EnvEffectManage;
 struct EnvEffectMaterial;

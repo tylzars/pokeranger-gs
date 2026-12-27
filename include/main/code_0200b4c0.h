@@ -11,9 +11,7 @@
 struct OamAffineEntry;
 struct OamBuffer;
 struct CG2DCell;
-struct Unk020a2310;
 struct TexturePool;
-struct Unk0200bb78;
 
 struct OamAffineEntry {
     /* 00 */ u8 pad_00[0x6];

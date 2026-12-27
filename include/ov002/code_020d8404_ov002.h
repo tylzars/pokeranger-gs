@@ -8,7 +8,6 @@
 
 class CFieldContext;
 
-struct Unk01ff8050B;
 class CFieldToCaptureState;
 
 // which groups CFieldPartyManage absorbs or releases, as bits

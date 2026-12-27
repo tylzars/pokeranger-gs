@@ -148,7 +148,7 @@ void DoubleScreenBackground::UpdateAfterVBlank() {
 
 void DoubleScreenBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
     s32 idOrColorMode __attribute__((aligned(4)));
-    struct ScreenMapData *screenData;
+    struct NNSG2dScreenData *screenData;
     s32 screenSize;
     s32 planes;
 

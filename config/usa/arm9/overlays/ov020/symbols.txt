@@ -7,7 +7,7 @@ _ZN15CNameEntryScene15ReleaseResourceEv kind:function(arm,size=0x1c) addr:0x020d
 _ZN15CNameEntryScene6UpdateEv kind:function(arm,size=0x748) addr:0x020d0aa8
 _ZN15CNameEntryScene4DrawEv kind:function(arm,size=0x10) addr:0x020d11f0
 _ZN15CNameEntryScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d1200
-_ZN15CNameEntryScene17UpdateAfterVBlankEi kind:function(arm,size=0x10) addr:0x020d1204
+_ZN15CNameEntryScene17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x020d1204
 _ZN15CNameEntryScene16UpdatePageSelectEv kind:function(arm,size=0x1d8) addr:0x020d1214
 _ZN15CNameEntryScene19UpdatePressedButtonEv kind:function(arm,size=0xe0) addr:0x020d13ec
 _ZN15CNameEntryScene14UpdateKeyInputEv kind:function(arm,size=0x328) addr:0x020d14cc
@@ -21,15 +21,15 @@ _ZN15CNameEntryScene11SetNameCharEiii kind:function(arm,size=0x11c) addr:0x020d1
 _ZN15CNameEntryScene15UpdateNameSlotsEv kind:function(arm,size=0x78) addr:0x020d2100
 _ZN15CNameEntryScene9StoreNameEv kind:function(arm,size=0x1b0) addr:0x020d2178
 _ZN15CNameEntryScene14TryOpenConfirmEv kind:function(arm,size=0x298) addr:0x020d2328
-@5212 kind:data(any) addr:0x020d25c0 local
-@5203 kind:data(any) addr:0x020d25d8 local
-@4850 kind:data(any) addr:0x020d25f0 local
-@5117 kind:data(any) addr:0x020d2610 local
-@5115 kind:data(any) addr:0x020d2678 local
-@4760 kind:data(any) addr:0x020d276c local
+@5204 kind:data(any) addr:0x020d25c0 local
+@5195 kind:data(any) addr:0x020d25d8 local
+@4843 kind:data(any) addr:0x020d25f0 local
+@5109 kind:data(any) addr:0x020d2610 local
+@5107 kind:data(any) addr:0x020d2678 local
+@4753 kind:data(any) addr:0x020d276c local
 _ZTI15CNameEntryScene kind:data(any) addr:0x020d2b40 weak
-__FUNCTION__$4751 kind:data(byte[13]) addr:0x020d2b4c local
+__FUNCTION__$4744 kind:data(byte[13]) addr:0x020d2b4c local
 _ZTS15CNameEntryScene kind:data(byte[18]) addr:0x020d2b5c weak
 _ZTV15CNameEntryScene kind:data(any) addr:0x020d2b70
-@5688 kind:data(byte[19]) addr:0x020d2bb0 local
-@6089 kind:data(byte[5]) addr:0x020d2bc4 local
+@5680 kind:data(byte[19]) addr:0x020d2bb0 local
+@6081 kind:data(byte[5]) addr:0x020d2bc4 local

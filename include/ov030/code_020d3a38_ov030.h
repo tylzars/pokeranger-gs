@@ -5,5 +5,3 @@
 #include "ov007/code_020d0b1c.h"
 
 class CSignMemoNewState;
-
-struct Unk01ff8050B;

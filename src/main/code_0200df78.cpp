@@ -190,7 +190,7 @@ void CSceneManage::UpdateBeforeVBlank() {
     scene->UpdateBeforeVBlank();
 }
 
-void CSceneManage::UpdateAfterVBlank(s32 unused) {
+void CSceneManage::UpdateAfterVBlank() {
     CScene *scene;
     BOOL isLoaded;
 
@@ -198,7 +198,7 @@ void CSceneManage::UpdateAfterVBlank(s32 unused) {
     if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
         return;
     }
-    (*(struct Unk01ff8050B **) scene)->mUnk_1c(scene);
+    scene->UpdateAfterVBlank();
 }
 
 void CSceneManage::UpdateAtLoopEnd() {

@@ -8,7 +8,6 @@
 
 class IDrawableListener;
 class CActor;
-struct Unk01ff8050B;
 struct Vec3;
 
 struct DemoTextureData;

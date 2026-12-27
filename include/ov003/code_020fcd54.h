@@ -4,7 +4,6 @@
 #include "main/code_02010000.h"
 #include "ov003/code_020d00c0_ov003.h"
 
-struct Unk01ff8050B;
 struct CG2DCell;
 class CCaptureIntrusionState;
 class CCaptureDataChangeState;

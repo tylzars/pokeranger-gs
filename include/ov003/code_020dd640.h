@@ -11,7 +11,6 @@
 
 class CCaptureContext;
 class CCapturePokemon;
-struct Unk01ff8050B;
 struct ActorData;
 struct NumberActors;
 struct CaptureComboCounter;

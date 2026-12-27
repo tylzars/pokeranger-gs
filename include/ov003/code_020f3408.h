@@ -8,7 +8,6 @@ struct CaptureHitCircle;
 
 class CCapturePokemon;
 struct CaptureParentPokemon;
-struct Unk01ff8050B;
 class CCapturePokemon;
 class CSkyEnvEffectManage;
 struct CaptureCommand;

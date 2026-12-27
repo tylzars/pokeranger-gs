@@ -18,9 +18,7 @@ class CSkyCaptureContext;
 #include "ov002/code_020d6408.h"
 #include "main/code_02012214.h"
 
-struct Unk01ff8050B;
 struct CG2DCell;
-struct Unk0200bb78;
 struct ActorData;
 class CMapPlacementDataLayerActor;
 class CActor;

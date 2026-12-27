@@ -6,7 +6,6 @@
 #include "ov002/code_020d6408_types.h"
 
 struct ReadFileArgs;
-struct Unk0200bb78;
 class CBinaryFileLoadManage;
 void SetVBlankIntrFlag(void);
 void SetHBlankIntrFlag(void);

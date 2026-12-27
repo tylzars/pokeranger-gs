@@ -6,6 +6,5 @@
 
 class CFieldWildPokemon;
 class CFieldWildPokemon;
-struct Unk01ff8050B;
 class CFieldPokemon;
 struct Vec2;

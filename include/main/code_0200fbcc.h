@@ -12,7 +12,6 @@ class CFieldCompanionState;
 #include "main/code_0200c14c.h"
 
 class CActorDLCell;
-struct Unk01ff8050B;
 struct AcfHeader;
 struct ActorData;
 struct ActorFileHeader;

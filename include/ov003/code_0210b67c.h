@@ -15,7 +15,6 @@
 #include "main/code_02029ac4.h"
 
 class IDrawableListener;
-struct Unk01ff8050B;
 class CSkyDirectionActor;
 struct SkyBackground;
 

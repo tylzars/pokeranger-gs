@@ -722,8 +722,8 @@ s32 CCommuScene::UpdateSysMode(s32 nextSceneId) {
     return result;
 }
 
-void CCommuScene::UpdateSceneAfterVBlank(s32 unused) {
-    mSceneManage.UpdateAfterVBlank(unused);
+void CCommuScene::UpdateSceneAfterVBlank() {
+    mSceneManage.UpdateAfterVBlank();
 }
 
 static inline void SetLow48Bits(u64 *word, u64 value) {
@@ -930,8 +930,8 @@ void CCommuScene::StartMemberSelect() {
     SetSysMode(COMMU_SYS_MODE_MEMBER_SELECT);
 }
 
-void CCommuScene::UpdateAfterVBlank(s32 unused) {
-    UpdateSceneAfterVBlank(unused);
+void CCommuScene::UpdateAfterVBlank() {
+    UpdateSceneAfterVBlank();
 }
 
 void CCommuScene::SetOwnPlayerRecord() {

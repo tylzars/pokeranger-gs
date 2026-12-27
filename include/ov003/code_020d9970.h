@@ -6,7 +6,6 @@
 #include "main/code_02053fac.h"
 #include "ov003/code_020d55cc.h"
 
-struct Unk01ff8050B;
 class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;
 struct CaptureSetup;

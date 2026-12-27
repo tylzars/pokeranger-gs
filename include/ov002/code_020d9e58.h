@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk01ff8050B;
 struct AcfHeader;
 class CActorDataManage;
 struct ActorDataRequest;

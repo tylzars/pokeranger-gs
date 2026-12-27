@@ -13,7 +13,6 @@
 #include "main/code_02012314.h"
 #include "main/code_02012214.h"
 
-struct Unk01ff8050B;
 struct ActorAnim;
 struct ScriptBlock;
 struct LoadedMessageFile;
@@ -150,7 +149,6 @@ public:
     virtual void Update(s32 frames);
 };
 
-struct Unk01ff8050B;
 class CTutorialManage;
 
 extern CTutorialManage gTutorialManage;

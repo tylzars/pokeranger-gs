@@ -312,7 +312,7 @@ _Z18EnableLinkCallbackP15WirelessMessage kind:function(arm,size=0x5c) addr:0x020
 _Z19DisableLinkCallbackP15WirelessMessage kind:function(arm,size=0x54) addr:0x020d8d24
 _Z26MeasureLinkChannelCallbackP15WirelessMessage kind:function(arm,size=0x8c) addr:0x020d8d78
 _Z27LinkParentParameterCallbackP15WirelessMessage kind:function(arm,size=0x3c) addr:0x020d8e04
-_Z23StartLinkParentCallbackP17Unkov027_020d8e40 kind:function(arm,size=0x1f0) addr:0x020d8e40
+_Z23StartLinkParentCallbackP15WirelessMessage kind:function(arm,size=0x1f0) addr:0x020d8e40
 _Z14AddFoundParentP15WirelessMessageP11LinkBssDesc kind:function(arm,size=0x11c) addr:0x020d9030
 _Z19ScanNextLinkChannelv kind:function(arm,size=0x1c) addr:0x020d914c
 _Z21ProcessLinkScanResultP15WirelessMessage kind:function(arm,size=0x150) addr:0x020d9168
@@ -480,7 +480,7 @@ _ZN15CRangerNetScene15StopIdleTimeoutEv kind:function(arm,size=0x20) addr:0x020d
 _ZN15CRangerNetScene16UpdateSendByKindEv kind:function(arm,size=0x24) addr:0x020df8d0
 _ZN15CRangerNetScene14UpdateWirelessEv kind:function(arm,size=0x14) addr:0x020df8f4
 _ZN15CRangerNetScene19UpdateSendBinSenderEv kind:function(arm,size=0x14) addr:0x020df908
-_ZN5Deque8PushBackEP4Vec218Unkov027_020df91cC kind:function(arm,size=0x78) addr:0x020df91c
+_ZN5Deque8PushBackEP4Vec28DequeTag kind:function(arm,size=0x78) addr:0x020df91c
 _ZN5Deque11ReserveBackEj kind:function(arm,size=0x4bc) addr:0x020df994
 _ZN5Deque8PopFrontEi8DequeTag kind:function(arm,size=0xa4) addr:0x020dfe50
 _ZN11ActionQueueD1Ev kind:function(arm,size=0x9c) addr:0x020dfef4
@@ -625,9 +625,9 @@ _ZN15RangerNetButton9MoveLabelEii kind:function(arm,size=0x4c) addr:0x020e41d4
 _ZN15RangerNetButton10MoveButtonEii kind:function(arm,size=0xa0) addr:0x020e4220
 _ZN15RangerNetButton8SetLabelEi kind:function(arm,size=0x90) addr:0x020e42c0
 _ZN15RangerNetButton9SetMarkerEi kind:function(arm,size=0xb8) addr:0x020e4350
-_ZN5Deque15PushBackCommandERK16RangerNetCommand18Unkov027_020e40a4E kind:function(arm,size=0xa0) addr:0x020e4408
+_ZN5Deque15PushBackCommandERK16RangerNetCommand8DequeTag kind:function(arm,size=0xa0) addr:0x020e4408
 _ZN5Deque19ReserveBackCommandsEj kind:function(arm,size=0x4dc) addr:0x020e44a8
-_ZN5Deque16PopFrontCommandsEi18Unkov027_020e3a00E kind:function(arm,size=0xa4) addr:0x020e4984
+_ZN5Deque16PopFrontCommandsEi8DequeTag kind:function(arm,size=0xa4) addr:0x020e4984
 _ZN5Deque11ReleaseTwinEv kind:function(arm,size=0x9c) addr:0x020e4a28
 _ZN13CircularDeque10InsertTwinE21CircularDequeIterator17DequeMoveIteratorS1_8DequeTag kind:function(arm,size=0x5a0) addr:0x020e4ac4
 _Z13CopyRangeTwin17DequeMoveIteratorS_21CircularDequeIterator kind:function(arm,size=0x1d0) addr:0x020e5064
@@ -732,7 +732,7 @@ gShareCommands kind:data(any) addr:0x020e9f7c
 gModeMaxEntries kind:data(any) addr:0x020e9f94
 data_ov027_020e9fc8 kind:data(word) addr:0x020e9fc8
 gRangerNetLinkParams kind:data(any) addr:0x020e9fcc
-@4906 kind:data(any) addr:0x020e9fd8 local
+@4901 kind:data(any) addr:0x020e9fd8 local
 gRangerNetBannerActorIds kind:data(any) addr:0x020e9fe8
 gRangerNetTitleMessages kind:data(any) addr:0x020ea004
 gRangerNetWindowCopyStarts kind:data(any) addr:0x020ea01c local
@@ -769,9 +769,9 @@ gJoinAcceptText kind:data(byte[6]) addr:0x020ea9d0
 gJoinFullText kind:data(byte[6]) addr:0x020ea9d8
 gSendStates kind:data(byte[2]) addr:0x020ea9e0
 @228 kind:data(byte[3]) addr:0x020ea9e4 local
-@5473 kind:data(byte[11]) addr:0x020ea9e8 local
-@5502 kind:data(byte[11]) addr:0x020ea9f4 local
-@5555 kind:data(byte[25]) addr:0x020eaa00 local
+@5468 kind:data(byte[11]) addr:0x020ea9e8 local
+@5497 kind:data(byte[11]) addr:0x020ea9f4 local
+@5550 kind:data(byte[25]) addr:0x020eaa00 local
 gSendBinFileIds kind:data(any) addr:0x020eaa1c
 gRangerNetCharCodeRanges kind:data(any) addr:0x020eaa34
 gLinkParentParameter kind:data(any) addr:0x020eaa60
@@ -784,24 +784,24 @@ _ZZ13NewDequeBlockvEs kind:data(byte[26]) addr:0x020eaacc weak
 _ZZ13NewBlockArrayjEs kind:data(byte[26]) addr:0x020eaae8 weak
 _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 @11047 kind:data(byte[21]) addr:0x020eab7c local
-@11241 kind:data(any) addr:0x020eab94 local
-@4848 kind:data(byte[13]) addr:0x020eaba8 local
-@4222 kind:data(byte[13]) addr:0x020eabb8 local
-@4223 kind:data(byte[2]) addr:0x020eabc8 local
-@4228 kind:data(byte[6]) addr:0x020eabcc local
-@4242 kind:data(any) addr:0x020eabd4 local
+@11200 kind:data(any) addr:0x020eab94 local
+@4843 kind:data(byte[13]) addr:0x020eaba8 local
+@4217 kind:data(byte[13]) addr:0x020eabb8 local
+@4218 kind:data(byte[2]) addr:0x020eabc8 local
+@4223 kind:data(byte[6]) addr:0x020eabcc local
+@4237 kind:data(any) addr:0x020eabd4 local
 gCommandDequeMaxSize kind:data(any) addr:0x020eabdc
 _ZZ15NewCommandBlockvEs kind:data(byte[26]) addr:0x020eabe0 weak
 @5965 kind:data(byte[21]) addr:0x020eabfc local
-@8065 kind:data(byte[14]) addr:0x020eac14 local
-@8066 kind:data(byte[2]) addr:0x020eac24 local
-@8071 kind:data(byte[6]) addr:0x020eac28 local
-@8078 kind:data(any) addr:0x020eac30 local
+@8024 kind:data(byte[14]) addr:0x020eac14 local
+@8025 kind:data(byte[2]) addr:0x020eac24 local
+@8030 kind:data(byte[6]) addr:0x020eac28 local
+@8037 kind:data(any) addr:0x020eac30 local
 gMissionDownloadResult kind:data(any) addr:0x020eac38
-@6629 kind:data(byte[5]) addr:0x020eac3c local
-@6630 kind:data(byte[17]) addr:0x020eac44 local
-@6631 kind:data(byte[25]) addr:0x020eac58 local
-@6648 kind:data(byte[1]) addr:0x020eac74 local
+@6588 kind:data(byte[5]) addr:0x020eac3c local
+@6589 kind:data(byte[17]) addr:0x020eac44 local
+@6590 kind:data(byte[25]) addr:0x020eac58 local
+@6607 kind:data(byte[1]) addr:0x020eac74 local
 data_ov027_020eac80 kind:bss(size=0xc) addr:0x020eac80
 gCommandTable kind:bss(size=0x4) addr:0x020eac8c
 gPlayerTable kind:bss(size=0x4) addr:0x020eac90

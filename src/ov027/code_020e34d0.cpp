@@ -221,7 +221,7 @@ void RangerNetButton::Init(CRangerNetScene *scene, MenuManager *menuManager, Mes
     MoveLabel(buttonId + columnOffset, 1);
     MoveButton(buttonId + columnOffset, 1);
     while (mCommands.mSize != 0) {
-        mCommands.PopFrontCommands(1, Unkov027_020e3a00E());
+        mCommands.PopFrontCommands(1, DequeTag());
     }
     mCommand = RANGER_NET_COMMAND_NONE;
     mDelayTimer = 0;
@@ -244,7 +244,7 @@ void RangerNetButton::Update() {
             return;
         }
         RangerNetCommand item = GetFrontCommand(&mCommands);
-        mCommands.PopFrontCommands(1, Unkov027_020e3a00E());
+        mCommands.PopFrontCommands(1, DequeTag());
         mCommand = item.mType;
         mDelayTimer = item.mDelay;
         mArg0 = item.mArg0;
@@ -453,7 +453,7 @@ void RangerNetButton::Hide() {
 
 // non-matching: regs
 void RangerNetButton::QueueCommand(s32 command, s32 a2, struct RangerNetCommandArgs a3) {
-    mCommands.PushBackCommand(RangerNetCommand(command, a2, a3), Unkov027_020e40a4E());
+    mCommands.PushBackCommand(RangerNetCommand(command, a2, a3), DequeTag());
 }
 
 void RangerNetButton::RunCommand() {

@@ -337,7 +337,7 @@ void CQuestScene::Draw() {
 
 void CQuestScene::func_v5() {}
 
-void CQuestScene::UpdateAfterVBlank(s32 unused) {
+void CQuestScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
 }
 

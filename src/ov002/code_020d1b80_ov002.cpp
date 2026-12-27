@@ -595,7 +595,7 @@ void CFieldScene::UpdateAfterDraw() {
     mContext->UpdateAfterSwap();
 }
 
-void CFieldScene::UpdateAfterVBlank(s32 unused) {
+void CFieldScene::UpdateAfterVBlank() {
     CFieldContext *context;
 
     gMessageWindow.ArrangeText();

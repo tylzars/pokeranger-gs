@@ -8,7 +8,6 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 
-struct Unk01ff8050B;
 class CCommuFieldUpperNormal;
 
 s32 LoadScreenWrapper(CCommuFieldUpperNormal *screen);

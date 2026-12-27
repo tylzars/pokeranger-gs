@@ -149,7 +149,7 @@ void CFieldMenuSuspendScene::func_v5() {
     mMenuManager.NopMenuManager();
 }
 
-void CFieldMenuSuspendScene::UpdateAfterVBlank(s32 unused) {
+void CFieldMenuSuspendScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();
     gMessageWindow.ArrangeText();
 }

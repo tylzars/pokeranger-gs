@@ -62,14 +62,14 @@ s32 CNSCRFile::OnLoad() {
 }
 
 u16 *CNSCRFile::GetRawData() {
-    struct ScreenMapData *screenData;
+    struct NNSG2dScreenData *screenData;
 
     screenData = mScreenData;
     return screenData ? &screenData->mData : NULL;
 }
 
 s32 CNSCRFile::GetDataSize() {
-    struct ScreenMapData *screenData;
+    struct NNSG2dScreenData *screenData;
 
     screenData = mScreenData;
     return screenData ? screenData->mDataSize : 0;

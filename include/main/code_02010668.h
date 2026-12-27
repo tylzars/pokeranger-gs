@@ -4,7 +4,6 @@
 #include "unk_plain_types.h"
 
 struct AcfHeader;
-struct Unk0200bb78;
 struct ActorAnim;
 struct ActorCellBank;
 class CTextureBase;
@@ -24,7 +23,7 @@ struct ActorData {
     BOOL IsMemoryOwned();
     struct ActorAnim *FindAnim(s32 animId);
     struct ActorData *Release();
-    void Uncompress(s32 *src, struct Unk0200bb78 **dest);
+    void Uncompress(s32 *src, void *dest);
     void Delete();
     s32 LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s32 loadFlags, s32 cellBuffer, s32 bufferSize,
                  s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
