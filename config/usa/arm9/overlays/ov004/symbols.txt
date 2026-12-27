@@ -2446,9 +2446,9 @@ gWhStateNames kind:data(any) addr:0x022b2a64
 gLzFileSuffix kind:data(byte[3]) addr:0x022b2cb8
 gTextCanvasKcNftrNames kind:data(any) addr:0x022b2cbc
 gTextCanvasNftrNames kind:data(any) addr:0x022b2cc4
-@2973 kind:data(any) addr:0x022b2ccc local
-@2972 kind:data(any) addr:0x022b2cdc local
-@2974 kind:data(any) addr:0x022b2cec local
+@2976 kind:data(any) addr:0x022b2ccc local
+@2975 kind:data(any) addr:0x022b2cdc local
+@2977 kind:data(any) addr:0x022b2cec local
 @1250 kind:data(any) addr:0x022b2cfc local
 @1251 kind:data(byte[9]) addr:0x022b2d04 local
 @1364 kind:data(byte[15]) addr:0x022b2d10 local
