@@ -97,36 +97,36 @@ void Unkov025_020d1fc8::func_ov025_020d2060() {
     s32 v9;
     s32 v10;
 
-    struct Unk02031304 *v1 = &mUnk_00[1];
+    struct BgLayerScroll *layer = &mLayers[1];
     v2 = 1;
     for (; v2 < 4; v2++) {
-        if (v1->mUnk_28 == 1) {
-            if (v1->mUnk_24 != 0) {
-                v3 = v1->mUnk_20 + 1;
-                v1->mUnk_20 = v3;
-                v4 = v1->mUnk_24;
+        if (layer->mIsScrolling == TRUE) {
+            if (layer->mBlendFrameCount != 0) {
+                v3 = layer->mBlendFrame + 1;
+                layer->mBlendFrame = v3;
+                v4 = layer->mBlendFrameCount;
                 if (v3 >= v4) {
-                    v1->mUnk_24 = 0;
-                    v1->mUnk_08 = v1->mUnk_18;
-                    v1->mUnk_0c = v1->mUnk_1c;
+                    layer->mBlendFrameCount = 0;
+                    layer->mSpeedX = layer->mEndSpeedX;
+                    layer->mSpeedY = layer->mEndSpeedY;
                 } else {
-                    v1->mUnk_08 = v1->mUnk_10 * (v4 - v3) + v1->mUnk_18 * v3;
-                    v6 = v1->mUnk_24;
-                    v7 = v1->mUnk_08 < 0 ? -(-v1->mUnk_08 / v6) : v1->mUnk_08 / v6;
-                    v1->mUnk_08 = v7;
-                    v8 = v1->mUnk_20;
-                    v1->mUnk_0c = (v1->mUnk_24 - v8) * v1->mUnk_14 + v1->mUnk_1c * v8;
-                    if (v1->mUnk_0c < 0) {
-                        v1->mUnk_0c = -(-v1->mUnk_0c / v1->mUnk_24);
+                    layer->mSpeedX = layer->mStartSpeedX * (v4 - v3) + layer->mEndSpeedX * v3;
+                    v6 = layer->mBlendFrameCount;
+                    v7 = layer->mSpeedX < 0 ? -(-layer->mSpeedX / v6) : layer->mSpeedX / v6;
+                    layer->mSpeedX = v7;
+                    v8 = layer->mBlendFrame;
+                    layer->mSpeedY = (layer->mBlendFrameCount - v8) * layer->mStartSpeedY + layer->mEndSpeedY * v8;
+                    if (layer->mSpeedY < 0) {
+                        layer->mSpeedY = -(-layer->mSpeedY / layer->mBlendFrameCount);
                     } else {
-                        v1->mUnk_0c = v1->mUnk_0c / v1->mUnk_24;
+                        layer->mSpeedY = layer->mSpeedY / layer->mBlendFrameCount;
                     }
                 }
             }
-            v1->mUnk_00 = v1->mUnk_00 + v1->mUnk_08;
-            v1->mUnk_04 = v1->mUnk_04 + v1->mUnk_0c;
+            layer->mX = layer->mX + layer->mSpeedX;
+            layer->mY = layer->mY + layer->mSpeedY;
         }
-        v1++;
+        layer++;
     }
 }
 
@@ -137,9 +137,9 @@ void Unkov025_020d1fc8::func_ov025_020d2168() {
     if (data_ov025_020d2b10.mUnk_3dc != 0) {
         v1 += 0xc0;
     }
-    reg_G2_BG1OFS = (0x1ff & (mUnk_00[1].mUnk_00 >> 0xc)) | (0x1ff0000 & (v1 + (mUnk_00[1].mUnk_04 >> 0xc) << 0x10));
-    reg_G2_BG2OFS = (0x1ff & (mUnk_00[2].mUnk_00 >> 0xc)) | (0x1ff0000 & (v1 + (mUnk_00[2].mUnk_04 >> 0xc) << 0x10));
-    reg_G2_BG3OFS = (0x1ff & (mUnk_00[3].mUnk_00 >> 0xc)) | (0x1ff0000 & (v1 + (mUnk_00[3].mUnk_04 >> 0xc) << 0x10));
+    reg_G2_BG1OFS = (0x1ff & (mLayers[1].mX >> 0xc)) | (0x1ff0000 & (v1 + (mLayers[1].mY >> 0xc) << 0x10));
+    reg_G2_BG2OFS = (0x1ff & (mLayers[2].mX >> 0xc)) | (0x1ff0000 & (v1 + (mLayers[2].mY >> 0xc) << 0x10));
+    reg_G2_BG3OFS = (0x1ff & (mLayers[3].mX >> 0xc)) | (0x1ff0000 & (v1 + (mLayers[3].mY >> 0xc) << 0x10));
 }
 
 void Unkov025_020d1fc8::func_ov025_020d21f8(s32 a1, s32 a2, s32 a3) {
@@ -191,29 +191,29 @@ void Unkov025_020d1fc8::func_ov025_020d21f8(s32 a1, s32 a2, s32 a3) {
 }
 
 void Unkov025_020d1fc8::func_ov025_020d2454(s32 a1, s32 a2, s32 a3) {
-    struct Unk02031304 *v1;
+    struct BgLayerScroll *layer;
 
-    v1 = &mUnk_00[a1];
-    v1->mUnk_08 = a2;
-    v1->mUnk_0c = a3;
-    v1->mUnk_28 = 1;
+    layer = &mLayers[a1];
+    layer->mSpeedX = a2;
+    layer->mSpeedY = a3;
+    layer->mIsScrolling = TRUE;
 }
 
 void Unkov025_020d1fc8::func_ov025_020d2470(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02031304 *v1;
+    struct BgLayerScroll *layer;
 
-    v1 = &mUnk_00[a1];
-    v1->mUnk_20 = 0;
-    v1->mUnk_24 = a4;
+    layer = &mLayers[a1];
+    layer->mBlendFrame = 0;
+    layer->mBlendFrameCount = a4;
     if (a4 == 0) {
-        v1->mUnk_08 = a2;
-        v1->mUnk_0c = a3;
+        layer->mSpeedX = a2;
+        layer->mSpeedY = a3;
         return;
     }
-    v1->mUnk_10 = v1->mUnk_08;
-    v1->mUnk_14 = v1->mUnk_0c;
-    v1->mUnk_18 = a2;
-    v1->mUnk_1c = a3;
+    layer->mStartSpeedX = layer->mSpeedX;
+    layer->mStartSpeedY = layer->mSpeedY;
+    layer->mEndSpeedX = a2;
+    layer->mEndSpeedY = a3;
 }
 
 s32 Unkov025_020d1fc8::func_ov025_020d24b4(const Unkov023_020d63d4Y *a1, s32 a2, s32 a3) {

@@ -72,6 +72,20 @@ public:
     /* 82e */ s16 mUnk_82e;
 };
 
+struct BgLayerScroll {
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
+    /* 08 */ s32 mSpeedX;
+    /* 0c */ s32 mSpeedY;
+    /* 10 */ s32 mStartSpeedX;
+    /* 14 */ s32 mStartSpeedY;
+    /* 18 */ s32 mEndSpeedX;
+    /* 1c */ s32 mEndSpeedY;
+    /* 20 */ s32 mBlendFrame;
+    /* 24 */ s32 mBlendFrameCount;
+    /* 28 */ BOOL mIsScrolling;
+};
+
 struct Unkov025_020d1fc8 {
     Unkov025_020d1fc8();
     ~Unkov025_020d1fc8();
@@ -85,7 +99,7 @@ struct Unkov025_020d1fc8 {
     void func_ov025_020d2470(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_ov025_020d24b4(const struct Unkov023_020d63d4Y *a1, s32 a2, s32 a3);
 
-    /* 00 */ struct Unk02031304 mUnk_00[4];
+    /* 00 */ struct BgLayerScroll mLayers[4];
     /* b0 */ s32 mUnk_b0;
 };
 
