@@ -147,39 +147,39 @@ void CDictionaryScene::LoadResource() {
     }
     mUnk_2538 = -1;
     mUnk_25a4 = 0;
-    mUnk_20.func_0201620c(1, 0);
-    mUnk_20.mUnk_274 = 0;
-    mUnk_20.func_02018354(0, 0x137e, 0x19c0, 0x800, 0, 1, 0);
-    mUnk_20.func_02016704(0, 0xa, 0, 0x1000115, -1, -1);
-    mUnk_20.func_02016704(0, 0xb, 0, 0x1000115, -1, -1);
-    mUnk_20.func_02016704(0, 0xc, 1, 0x1000115, -1, -1);
-    mUnk_20.func_02016704(0, 0xd, 2, 0x1000115, -1, -1);
-    mUnk_20.func_02016704(0, 0xe, 3, 0x1000115, -1, -1);
-    mUnk_20.func_02016704(0, 0xf, 4, 0x1000115, -1, -1);
-    mUnk_20.func_02016704(0, 0x10, 5, 0x1000115, -1, -1);
-    mUnk_20.func_02016704(0, 0x11, 6, 0x1000115, -1, -1);
-    mUnk_20.func_0201734c(0, 0xf, mUnk_20.func_02017408(0, 0xf), mUnk_20.func_020174a8(0, 0xf) - 1);
-    mUnk_20.func_0201734c(0, 0x10, mUnk_20.func_02017408(0, 0x10), mUnk_20.func_020174a8(0, 0x10) - 1);
+    mUnk_20.Init(1, 0);
+    mUnk_20.mAdvancesBgTextOffset = FALSE;
+    mUnk_20.StartLoadMenu(0, 0x137e, 0x19c0, 0x800, 0, 1, 0);
+    mUnk_20.InitLabelTextBox(0, 0xa, 0, 0x1000115, -1, -1);
+    mUnk_20.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
+    mUnk_20.InitLabelTextBox(0, 0xc, 1, 0x1000115, -1, -1);
+    mUnk_20.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
+    mUnk_20.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
+    mUnk_20.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
+    mUnk_20.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
+    mUnk_20.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
+    mUnk_20.SetComponentPosition(0, 0xf, mUnk_20.GetComponentX(0, 0xf), mUnk_20.GetComponentY(0, 0xf) - 1);
+    mUnk_20.SetComponentPosition(0, 0x10, mUnk_20.GetComponentX(0, 0x10), mUnk_20.GetComponentY(0, 0x10) - 1);
     func_ov009_020d0ca8(mUnk_14);
-    mUnk_20.func_02017b80(8, mUnk_252c, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
-    mUnk_20.func_02017c30(2, 1, 0, 5, 4, 3);
+    mUnk_20.CreateScrollList(8, mUnk_252c, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
+    mUnk_20.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
     for (s32 i = 0; i < 8; i++) {
         func_ov009_020d0b1c(i, i);
         func_ov009_020d0bdc(i, i);
     }
     func_ov009_020d0e58(mUnk_14);
-    mUnk_20.func_02016dfc(0, 9, 3);
-    mUnk_20.func_02016dfc(0, 8, 3);
-    mUnk_20.func_02016dfc(0, 5, 1);
-    mUnk_20.func_02016dfc(0, 6, 1);
-    mUnk_20.func_02016dfc(0, 7, 1);
-    mUnk_20.func_02016d6c(0, 8, 0);
-    mUnk_20.func_02016d6c(0, 9, 0);
-    mUnk_20.func_02016e40(0, 4, 0xe0, 0x12);
+    mUnk_20.SetButtonPriority(0, 9, 3);
+    mUnk_20.SetButtonPriority(0, 8, 3);
+    mUnk_20.SetButtonPriority(0, 5, 1);
+    mUnk_20.SetButtonPriority(0, 6, 1);
+    mUnk_20.SetButtonPriority(0, 7, 1);
+    mUnk_20.SetButtonVisible(0, 8, 0);
+    mUnk_20.SetButtonVisible(0, 9, 0);
+    mUnk_20.SetButtonSize(0, 4, 0xe0, 0x12);
     mUnk_25a0 = new COBJText();
     mUnk_25a0->InitBoxes(0xa);
     func_ov009_020d29cc(0x13b3);
-    mUnk_20.func_02017c64(0);
+    mUnk_20.SetScrollListEnabled(0);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 0x1e, 1);
@@ -189,7 +189,7 @@ void CDictionaryScene::LoadResource() {
 void CDictionaryScene::ReleaseResource() {
     COBJText *v1;
 
-    mUnk_20.func_02017d5c();
+    mUnk_20.Release();
     gMessageFiles.UnloadAll();
     v1 = mUnk_25a0;
     if (!v1) {
@@ -206,17 +206,17 @@ s32 CDictionaryScene::func_v2() {
 
     if (mUnk_10 == -1) {
         if (data_020b61b0.func_02022664(0) != 0) {
-            mUnk_20.func_02017f4c(0x1000);
+            mUnk_20.Update(0x1000);
             return -2;
         }
         mUnk_10 = 0;
-        mUnk_20.func_02017c64(1);
+        mUnk_20.SetScrollListEnabled(1);
     }
     for (v1 = 0; v1 < mUnk_259c; v1++) {
         v2 = mUnk_25a0;
         v2->func_v9(v1);
     }
-    mUnk_20.func_02017f4c(0x1000);
+    mUnk_20.Update(0x1000);
     v3 = mUnk_10;
     if (v3 == 0) {
         if (mUnk_18 == 0) {
@@ -233,7 +233,7 @@ s32 CDictionaryScene::func_v2() {
             mUnk_25a4 = 0;
             return -2;
         }
-        mUnk_20.func_02017f4c(0x1000);
+        mUnk_20.Update(0x1000);
         return func_ov009_020d1764();
     }
     if (v3 == 5 && data_020b61b0.func_02022664(0) == 0) {
@@ -247,13 +247,13 @@ void CDictionaryScene::func_v3() {
     for (s32 i = 0; i < mUnk_259c; i++) {
         mUnk_25a0->ArrangeBox(i);
     }
-    mUnk_20.func_020182e8();
+    mUnk_20.Draw();
 }
 
 void CDictionaryScene::func_v5() {}
 
 void CDictionaryScene::func_v7(s32 a1) {
-    mUnk_20.func_02018320();
+    mUnk_20.ArrangeText();
 }
 
 void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {
@@ -262,11 +262,11 @@ void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {
     MessageFiles *pD = &gMessageFiles;
     v1 = mUnk_23ec[a2];
     mUnk_23a8[a1] = a2;
-    mUnk_20.func_020168ac(0, 0xa, 0, 0, a1 * 0x10, 0xb0, 0x10);
+    mUnk_20.ClearLabelArea(0, 0xa, 0, 0, a1 * 0x10, 0xb0, 0x10);
     if (mUnk_252c <= a1) {
         return;
     }
-    mUnk_20.func_02016750(0, 0xa, pD->GetMessage(0x10000e0, v1), 0, (a1 << 4) + 1, 1, 0, 0);
+    mUnk_20.PrintLabelText(0, 0xa, pD->GetMessage(0x10000e0, v1), 0, (a1 << 4) + 1, 1, 0, 0);
 }
 
 void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
@@ -275,20 +275,20 @@ void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
     v1 = mUnk_23ec[a2];
     if (mUnk_252c > a1) {
         if (data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[v1 - 1] == 1) {
-            mUnk_20.func_02016900(0, a1 + 0x10);
+            mUnk_20.QueueScreenCopy(0, a1 + 0x10);
             return;
         }
-        mUnk_20.func_02016900(0, a1);
+        mUnk_20.QueueScreenCopy(0, a1);
         return;
     }
-    mUnk_20.func_02016900(0, a1);
+    mUnk_20.QueueScreenCopy(0, a1);
 }
 
 void CDictionaryScene::func_ov009_020d0c64() {
     struct Unk020031ac *p;
 
     for (;;) {
-        p = mUnk_20.func_02017ca0();
+        p = mUnk_20.GetScrollRowToRedraw();
         if (!p) {
             return;
         }
@@ -307,7 +307,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
     for (i = 0; i < 0x50; i++) {
         mUnk_23ec[i] = -1;
     }
-    mUnk_20.func_02017c94();
+    mUnk_20.ResetPressedId();
     switch (a1) {
         case 0:
             for (i = 0; i < 0x50; i++) {
@@ -340,40 +340,40 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
 void CDictionaryScene::func_ov009_020d0e58(s32 a1) {
     MessageFiles *v1 = &gMessageFiles;
 
-    mUnk_20.func_02016878(0, 0xb, 0);
-    mUnk_20.func_02016878(0, 0xc, 0);
-    mUnk_20.func_02016878(0, 0xd, 0);
+    mUnk_20.ClearLabel(0, 0xb, 0);
+    mUnk_20.ClearLabel(0, 0xc, 0);
+    mUnk_20.ClearLabel(0, 0xd, 0);
     switch (a1) {
         case 0:
-            mUnk_20.func_02016c84(0, 5, 5);
-            mUnk_20.func_02016c84(0, 6, 4);
-            mUnk_20.func_02016c84(0, 7, 4);
-            mUnk_20.func_02016750(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 3, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, 0);
+            mUnk_20.SetButtonAnimation(0, 5, 5);
+            mUnk_20.SetButtonAnimation(0, 6, 4);
+            mUnk_20.SetButtonAnimation(0, 7, 4);
+            mUnk_20.PrintLabelText(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 3, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 1:
-            mUnk_20.func_02016c84(0, 5, 4);
-            mUnk_20.func_02016c84(0, 6, 5);
-            mUnk_20.func_02016c84(0, 7, 4);
-            mUnk_20.func_02016750(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 3, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, 0);
+            mUnk_20.SetButtonAnimation(0, 5, 4);
+            mUnk_20.SetButtonAnimation(0, 6, 5);
+            mUnk_20.SetButtonAnimation(0, 7, 4);
+            mUnk_20.PrintLabelText(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 3, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 2:
-            mUnk_20.func_02016c84(0, 5, 4);
-            mUnk_20.func_02016c84(0, 6, 4);
-            mUnk_20.func_02016c84(0, 7, 5);
-            mUnk_20.func_02016750(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 3, 1, 0);
+            mUnk_20.SetButtonAnimation(0, 5, 4);
+            mUnk_20.SetButtonAnimation(0, 6, 4);
+            mUnk_20.SetButtonAnimation(0, 7, 5);
+            mUnk_20.PrintLabelText(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 3, 1, 0);
             break;
     }
 }
 
 static inline void func_ov009_020d1218_inline(CDictionaryScene *a0) {
     a0->func_ov009_020d0ca8(a0->mUnk_14);
-    a0->mUnk_20.func_02017c1c(a0->mUnk_252c);
+    a0->mUnk_20.ResetScrollList(a0->mUnk_252c);
     for (s32 i = 0; i < 0x10; i++) {
         a0->mUnk_23a8[i] = 0;
     }
@@ -384,11 +384,11 @@ static inline void func_ov009_020d1218_inline(CDictionaryScene *a0) {
 }
 
 s32 CDictionaryScene::func_ov009_020d1218() {
-    if (mUnk_20.func_02017a6c(0) == 1) {
+    if (mUnk_20.IsScreenMoving(0) == 1) {
         return -2;
     }
     UnkStruct_020b617c *a = &data_020b617c;
-    switch (mUnk_20.func_0201692c(1)) {
+    switch (mUnk_20.GetPressedButtonId(1)) {
         case 5:
             if (mUnk_14 != 0) {
                 mUnk_14 = 0;
@@ -418,21 +418,21 @@ s32 CDictionaryScene::func_ov009_020d1218() {
             break;
         case 0:
             a->func_0202208c(0xe7);
-            mUnk_20.func_02016c84(0, 0, 1);
+            mUnk_20.SetButtonAnimation(0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_10 = 5;
-            mUnk_20.func_02017c64(0);
+            mUnk_20.SetScrollListEnabled(0);
             return -2;
     }
     CPadKey *b = gKeyInput.GetPadKey();
     if (b->func_ov016_020d0b0c_inline(2)) {
         a->func_0202208c(0xe7);
-        mUnk_20.func_02016c84(0, 0, 1);
+        mUnk_20.SetButtonAnimation(0, 0, 1);
         data_020b61b0.func_02022538(0, 0x1e, 1);
         data_020b61b0.func_02022538(1, 0x1e, 1);
         mUnk_10 = 5;
-        mUnk_20.func_02017c64(0);
+        mUnk_20.SetScrollListEnabled(0);
         return -2;
     }
     if (b->func_ov016_020d0b0c_inline(0x200)) {
@@ -463,11 +463,11 @@ s32 CDictionaryScene::func_ov009_020d1218() {
 void CDictionaryScene::func_ov009_020d168c() {
     UnkStruct_020b617c *v1;
 
-    if (mUnk_20.func_02017a6c(0) == 1) {
+    if (mUnk_20.IsScreenMoving(0) == 1) {
         return;
     }
     v1 = &data_020b617c;
-    if (mUnk_20.func_0201692c(1) == 4 && mUnk_20.func_02017a6c(0) == 0) {
+    if (mUnk_20.GetPressedButtonId(1) == 4 && mUnk_20.IsScreenMoving(0) == 0) {
         v1->func_0202208c(0xe6);
         func_ov009_020d2580();
         mUnk_25a4 = 1;
@@ -476,7 +476,7 @@ void CDictionaryScene::func_ov009_020d168c() {
     if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) == 0) {
         return;
     }
-    if (mUnk_20.func_02017a6c(0) != 0) {
+    if (mUnk_20.IsScreenMoving(0) != 0) {
         return;
     }
     if (mUnk_252c <= 0) {
@@ -498,11 +498,11 @@ s32 CDictionaryScene::func_ov009_020d1764() {
     v2 = &data_020b617c;
     switch (v1) {
         case 0:
-            v3 = mUnk_20.func_0201692c(1);
+            v3 = mUnk_20.GetPressedButtonId(1);
             switch (v3) {
                 case 0:
                     v2->func_0202208c(0xe7);
-                    mUnk_20.func_02016c84(0, 0, 1);
+                    mUnk_20.SetButtonAnimation(0, 0, 1);
                     func_ov009_020d2094();
                     mUnk_25a4 = 1;
                     return -2;
@@ -519,17 +519,17 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                     v5 = v4->mPressed;
                     if ((u16) (v5 & 2) != 0) {
                         v2->func_0202208c(0xe7);
-                        mUnk_20.func_02016c84(0, 0, 1);
+                        mUnk_20.SetButtonAnimation(0, 0, 1);
                         func_ov009_020d2094();
                         mUnk_25a4 = 1;
                         return -2;
                     }
-                    if ((u16) (v5 & 0x20) != 0 && mUnk_20.func_02016db0(0, 9) != 0) {
+                    if ((u16) (v5 & 0x20) != 0 && mUnk_20.IsButtonVisible(0, 9) != 0) {
                         func_ov009_020d1d04();
                         mUnk_25a4 = 2;
                         return -2;
                     }
-                    if ((u16) (v4->mPressed & 0x10) != 0 && mUnk_20.func_02016db0(0, 8) != 0) {
+                    if ((u16) (v4->mPressed & 0x10) != 0 && mUnk_20.IsButtonVisible(0, 8) != 0) {
                         func_ov009_020d19b0();
                         mUnk_25a4 = 4;
                         return -2;
@@ -538,7 +538,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
             }
             break;
         case 1:
-            mUnk_20.func_02016c84(0, 0, 0);
+            mUnk_20.SetButtonAnimation(0, 0, 0);
             mUnk_18 = 0;
             func_ov009_020d219c();
             mUnk_25a4 = 0;
@@ -568,10 +568,10 @@ void CDictionaryScene::func_ov009_020d19b0() {
 
     data_020b617c.func_0202208c(0xf1);
     mUnk_2534++;
-    mUnk_20.func_02016c84(0, 8, 1);
-    v1 = mUnk_20.func_02017408(0, 0x10);
-    mUnk_20.func_0201734c(0, 0x10, v1, mUnk_20.func_020174a8(0, 0x10) + 1);
-    mUnk_20.func_02016d6c(0, 9, 1);
+    mUnk_20.SetButtonAnimation(0, 8, 1);
+    v1 = mUnk_20.GetComponentX(0, 0x10);
+    mUnk_20.SetComponentPosition(0, 0x10, v1, mUnk_20.GetComponentY(0, 0x10) + 1);
+    mUnk_20.SetButtonVisible(0, 9, 1);
 }
 
 s32 data_ov009_020d4238[153] = {
@@ -612,15 +612,15 @@ void CDictionaryScene::func_ov009_020d1a44() {
     char sp14[4];
 
     v1 = &gMessageFiles;
-    mUnk_20.func_02016c84(0, 8, 0);
-    v2 = mUnk_20.func_02017408(0, 0x10);
-    mUnk_20.func_0201734c(0, 0x10, v2, mUnk_20.func_020174a8(0, 0x10) - 1);
+    mUnk_20.SetButtonAnimation(0, 8, 0);
+    v2 = mUnk_20.GetComponentX(0, 0x10);
+    mUnk_20.SetComponentPosition(0, 0x10, v2, mUnk_20.GetComponentY(0, 0x10) - 1);
     if (mUnk_2534 == data_ov009_020d37a0[(mUnk_2530 << 1) + 1]) {
-        mUnk_20.func_02016d6c(0, 8, 0);
+        mUnk_20.SetButtonVisible(0, 8, 0);
     }
-    mUnk_20.func_02016750(0, 0xf, v1->GetMessage(0x10000df, 4), 0x28, 1, 1, 1, 0);
-    mUnk_20.func_02016878(0, 0x11, 0);
-    mUnk_20.func_02016750(0, 0x11, v1->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, 0);
+    mUnk_20.PrintLabelText(0, 0xf, v1->GetMessage(0x10000df, 4), 0x28, 1, 1, 1, 0);
+    mUnk_20.ClearLabel(0, 0x11, 0);
+    mUnk_20.PrintLabelText(0, 0x11, v1->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, 0);
     v3 = mUnk_2530 << 1;
     v4 = data_ov009_020d37a0;
     v5 = v4[v3];
@@ -631,11 +631,11 @@ void CDictionaryScene::func_ov009_020d1a44() {
         v6 = (v4[v3 + 1]) - v5 + 1;
     }
     OS_SPrintf(sp14, "%d", v7);
-    mUnk_20.func_02016750(0, 0x11, sp14, 6, 4, 1, 0, 0);
+    mUnk_20.PrintLabelText(0, 0x11, sp14, 6, 4, 1, 0, 0);
     OS_SPrintf(sp14, "%d", v6);
-    mUnk_20.func_02016750(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
-    mUnk_20.func_02016878(0, 0x12, 0);
-    mUnk_20.func_02016750(0, 0x12, v1->GetMessage(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
+    mUnk_20.PrintLabelText(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
+    mUnk_20.ClearLabel(0, 0x12, 0);
+    mUnk_20.PrintLabelText(0, 0x12, v1->GetMessage(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
     func_ov009_020d29cc(data_ov009_020d4238[mUnk_2534]);
 }
 
@@ -652,7 +652,7 @@ void CDictionaryScene::func_ov009_020d1cc0() {
     if (mUnk_2534 != data_ov009_020d3990[(mUnk_2530 << 1) + 1]) {
         return;
     }
-    mUnk_20.func_02016878(0, 0x10, 0);
+    mUnk_20.ClearLabel(0, 0x10, 0);
 }
 
 s32 data_ov009_020d2df0[124] = {
@@ -669,13 +669,13 @@ void CDictionaryScene::func_ov009_020d1d04() {
 
     data_020b617c.func_0202208c(0xf1);
     mUnk_2534--;
-    mUnk_20.func_02016c84(0, 9, 3);
-    v1 = mUnk_20.func_02017408(0, 0xf);
-    mUnk_20.func_0201734c(0, 0xf, v1, mUnk_20.func_020174a8(0, 0xf) + 1);
+    mUnk_20.SetButtonAnimation(0, 9, 3);
+    v1 = mUnk_20.GetComponentX(0, 0xf);
+    mUnk_20.SetComponentPosition(0, 0xf, v1, mUnk_20.GetComponentY(0, 0xf) + 1);
     if (data_ov009_020d2df0[(mUnk_2530 << 1) + 1] == 0) {
         return;
     }
-    mUnk_20.func_02016d6c(0, 8, 1);
+    mUnk_20.SetButtonVisible(0, 8, 1);
 }
 
 s32 data_ov009_020d3d70[153] = {
@@ -716,17 +716,17 @@ void CDictionaryScene::func_ov009_020d1dbc() {
     char sp14[4];
 
     v1 = &gMessageFiles;
-    mUnk_20.func_02016c84(0, 9, 2);
-    v2 = mUnk_20.func_02017408(0, 0xf);
-    mUnk_20.func_0201734c(0, 0xf, v2, mUnk_20.func_020174a8(0, 0xf) - 1);
+    mUnk_20.SetButtonAnimation(0, 9, 2);
+    v2 = mUnk_20.GetComponentX(0, 0xf);
+    mUnk_20.SetComponentPosition(0, 0xf, v2, mUnk_20.GetComponentY(0, 0xf) - 1);
     if (mUnk_2534 == data_ov009_020d2fe0[mUnk_2530 << 1]) {
-        mUnk_20.func_02016d6c(0, 9, 0);
+        mUnk_20.SetButtonVisible(0, 9, 0);
     }
     if (data_ov009_020d2fe0[(mUnk_2530 << 1) + 1] != 0) {
-        mUnk_20.func_02016750(0, 0x10, v1->GetMessage(0x10000df, 5), 0x28, 1, 1, 1, 0);
+        mUnk_20.PrintLabelText(0, 0x10, v1->GetMessage(0x10000df, 5), 0x28, 1, 1, 1, 0);
     }
-    mUnk_20.func_02016878(0, 0x11, 0);
-    mUnk_20.func_02016750(0, 0x11, v1->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, 0);
+    mUnk_20.ClearLabel(0, 0x11, 0);
+    mUnk_20.PrintLabelText(0, 0x11, v1->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, 0);
     v4 = mUnk_2530 << 1;
     v3 = data_ov009_020d2fe0;
     v6 = v3[v4];
@@ -738,11 +738,11 @@ void CDictionaryScene::func_ov009_020d1dbc() {
         v7 = v5 - v6 + 1;
     }
     OS_SPrintf(sp14, "%d", v9);
-    mUnk_20.func_02016750(0, 0x11, sp14, 6, 4, 1, 0, 0);
+    mUnk_20.PrintLabelText(0, 0x11, sp14, 6, 4, 1, 0, 0);
     OS_SPrintf(sp14, "%d", v7);
-    mUnk_20.func_02016750(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
-    mUnk_20.func_02016878(0, 0x12, 0);
-    mUnk_20.func_02016750(0, 0x12, v1->GetMessage(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
+    mUnk_20.PrintLabelText(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
+    mUnk_20.ClearLabel(0, 0x12, 0);
+    mUnk_20.PrintLabelText(0, 0x12, v1->GetMessage(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
     func_ov009_020d29cc(data_ov009_020d3d70[mUnk_2534]);
 }
 
@@ -759,23 +759,23 @@ void CDictionaryScene::func_ov009_020d2054() {
     if (mUnk_2534 != data_ov009_020d31d0[mUnk_2530 << 1]) {
         return;
     }
-    mUnk_20.func_02016878(0, 0xf, 0);
+    mUnk_20.ClearLabel(0, 0xf, 0);
 }
 
 void CDictionaryScene::func_ov009_020d2094() {
     s32 v1;
 
-    mUnk_20.func_02016d6c(0, 8, 0);
-    mUnk_20.func_02016d6c(0, 9, 0);
-    mUnk_20.func_02016d6c(0, 1, 1);
-    mUnk_20.func_02016d6c(0, 2, 1);
+    mUnk_20.SetButtonVisible(0, 8, 0);
+    mUnk_20.SetButtonVisible(0, 9, 0);
+    mUnk_20.SetButtonVisible(0, 1, 1);
+    mUnk_20.SetButtonVisible(0, 2, 1);
     if (mUnk_252c > 8) {
-        mUnk_20.func_02016d6c(0, 3, 1);
+        mUnk_20.SetButtonVisible(0, 3, 1);
     }
-    mUnk_20.func_02016d6c(0, 4, 1);
-    mUnk_20.func_02016d6c(0, 5, 1);
-    mUnk_20.func_02016d6c(0, 6, 1);
-    mUnk_20.func_02016d6c(0, 7, 1);
+    mUnk_20.SetButtonVisible(0, 4, 1);
+    mUnk_20.SetButtonVisible(0, 5, 1);
+    mUnk_20.SetButtonVisible(0, 6, 1);
+    mUnk_20.SetButtonVisible(0, 7, 1);
     for (v1 = 0; v1 < 0x10; v1++) {
         func_ov009_020d0bdc(v1, mUnk_23a8[v1]);
     }
@@ -786,35 +786,35 @@ void CDictionaryScene::func_ov009_020d219c() {
     class MessageFiles *v1;
     s32 i;
 
-    mUnk_20.func_02017c64(1);
+    mUnk_20.SetScrollListEnabled(1);
     v1 = &gMessageFiles;
-    mUnk_20.func_020177e0(0, 0, 0, mUnk_23e8);
+    mUnk_20.SetBgScroll(0, 0, 0, mUnk_23e8);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
-    mUnk_20.func_02016878(0, 0xe, 0);
-    mUnk_20.func_02016878(0, 0xf, 0);
-    mUnk_20.func_02016878(0, 0x10, 0);
-    mUnk_20.func_02016878(0, 0x11, 0);
-    mUnk_20.func_02016878(0, 0x12, 0);
+    mUnk_20.ClearLabel(0, 0xe, 0);
+    mUnk_20.ClearLabel(0, 0xf, 0);
+    mUnk_20.ClearLabel(0, 0x10, 0);
+    mUnk_20.ClearLabel(0, 0x11, 0);
+    mUnk_20.ClearLabel(0, 0x12, 0);
     switch (mUnk_14) {
         case 0:
-            mUnk_20.func_02016750(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 3, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 3, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 1:
-            mUnk_20.func_02016750(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 3, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 3, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 2:
-            mUnk_20.func_02016750(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 3, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xb, v1->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xc, v1->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, 0);
+            mUnk_20.PrintLabelText(0, 0xd, v1->GetMessage(0x10000df, 3), 0x20, 3, 3, 1, 0);
             break;
     }
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
-    mUnk_20.func_02016704(0, 0xa, 0, 0x1000115, -1, -1);
-    mUnk_20.func_02016878(0, 0xa, 0);
+    mUnk_20.InitLabelTextBox(0, 0xa, 0, 0x1000115, -1, -1);
+    mUnk_20.ClearLabel(0, 0xa, 0);
     for (i = 0; i < 0x10; i++) {
         func_ov009_020d0b1c(i, mUnk_23a8[i]);
     }
@@ -863,20 +863,20 @@ void CDictionaryScene::func_ov009_020d2580() {
         0x66, 0x6d, 0x6e, 0x71, 0x72, 0x7a, 0x7b, 0x82, 0x83, 0x87, 0x8b, 0x8c, 0x8e, 0x90, 0x95, 0};
     s32 v1;
 
-    mUnk_20.func_02017c64(0);
-    v1 = mUnk_23ec[mUnk_20.func_02017cc0()];
+    mUnk_20.SetScrollListEnabled(0);
+    v1 = mUnk_23ec[mUnk_20.GetScrollSelectedIndex()];
     mUnk_2530 = v1;
     data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[mUnk_2530 - 1] = 2;
     mUnk_2534 = data_ov009_020d33c0[mUnk_2530 << 1];
-    mUnk_20.func_02016d6c(0, 1, 0);
-    mUnk_20.func_02016d6c(0, 2, 0);
-    mUnk_20.func_02016d6c(0, 3, 0);
-    mUnk_20.func_02016d6c(0, 4, 0);
-    mUnk_20.func_02016d6c(0, 5, 0);
-    mUnk_20.func_02016d6c(0, 6, 0);
-    mUnk_20.func_02016d6c(0, 7, 0);
+    mUnk_20.SetButtonVisible(0, 1, 0);
+    mUnk_20.SetButtonVisible(0, 2, 0);
+    mUnk_20.SetButtonVisible(0, 3, 0);
+    mUnk_20.SetButtonVisible(0, 4, 0);
+    mUnk_20.SetButtonVisible(0, 5, 0);
+    mUnk_20.SetButtonVisible(0, 6, 0);
+    mUnk_20.SetButtonVisible(0, 7, 0);
     if (data_ov009_020d33c0[(mUnk_2530 << 1) + 1] != 0) {
-        mUnk_20.func_02016d6c(0, 8, 1);
+        mUnk_20.SetButtonVisible(0, 8, 1);
     }
     func_ov009_020d29cc(data_ov009_020d3fd4[mUnk_2534]);
 }
@@ -898,18 +898,18 @@ void CDictionaryScene::func_ov009_020d26d0() {
     char sp14[4];
 
     v1 = &gMessageFiles;
-    mUnk_23e8 = mUnk_20.func_02017988(0, 0);
-    mUnk_20.func_020177e0(0, 0, 0, 0);
+    mUnk_23e8 = mUnk_20.GetBgScrollY(0, 0);
+    mUnk_20.SetBgScroll(0, 0, 0, 0);
     GX_SetVisiblePlane(0x19);
-    mUnk_20.func_02016878(0, 0xa, 0);
-    mUnk_20.func_02016878(0, 0xb, 0);
-    mUnk_20.func_02016878(0, 0xc, 0);
-    mUnk_20.func_02016878(0, 0xd, 0);
+    mUnk_20.ClearLabel(0, 0xa, 0);
+    mUnk_20.ClearLabel(0, 0xb, 0);
+    mUnk_20.ClearLabel(0, 0xc, 0);
+    mUnk_20.ClearLabel(0, 0xd, 0);
     if (data_ov009_020d3b80[(mUnk_2530 << 1) + 1] != 0) {
-        mUnk_20.func_02016750(0, 0x10, v1->GetMessage(0x10000df, 5), 0x28, 1, 1, 1, 0);
+        mUnk_20.PrintLabelText(0, 0x10, v1->GetMessage(0x10000df, 5), 0x28, 1, 1, 1, 0);
     }
-    mUnk_20.func_02016750(0, 0xe, v1->GetMessage(0x10000e0, mUnk_2530), 0x58, 2, 3, 1, 0);
-    mUnk_20.func_02016750(0, 0x11, v1->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, 0);
+    mUnk_20.PrintLabelText(0, 0xe, v1->GetMessage(0x10000e0, mUnk_2530), 0x58, 2, 3, 1, 0);
+    mUnk_20.PrintLabelText(0, 0x11, v1->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, 0);
     v3 = mUnk_2530 << 1;
     v4 = data_ov009_020d3b80[v3 + 1];
     v5 = 1;
@@ -917,13 +917,13 @@ void CDictionaryScene::func_ov009_020d26d0() {
         v5 = v4 - data_ov009_020d3b80[v3] + 1;
     }
     OS_SPrintf(sp14, "%d", 1);
-    mUnk_20.func_02016750(0, 0x11, sp14, 6, 4, 1, 0, 0);
+    mUnk_20.PrintLabelText(0, 0x11, sp14, 6, 4, 1, 0, 0);
     OS_SPrintf(sp14, "%d", v5);
-    mUnk_20.func_02016750(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
+    mUnk_20.PrintLabelText(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
-    mUnk_20.func_02016704(0, 0x12, 1, 0x1000115, -1, -1);
-    mUnk_20.func_02016878(0, 0x12, 0);
-    mUnk_20.func_02016750(0, 0x12, v1->GetMessage(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
+    mUnk_20.InitLabelTextBox(0, 0x12, 1, 0x1000115, -1, -1);
+    mUnk_20.ClearLabel(0, 0x12, 0);
+    mUnk_20.PrintLabelText(0, 0x12, v1->GetMessage(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
 }
 
 void CDictionaryScene::func_ov009_020d29cc(s32 a1) {

@@ -7,8 +7,7 @@ class UnkStruct_ov027_020e2ba8;
 class UnkStruct_ov027_020e2acc;
 class UnkStruct_ov027_020e2978;
 
-class UnkStruct_02016094;
+class MenuManager;
 
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea004[6];
-

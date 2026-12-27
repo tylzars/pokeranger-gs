@@ -3,7 +3,7 @@
 #include "types.h"
 
 class CMultiPlayCaptureInfo;
-class UnkStruct_02016094;
+class MenuManager;
 class CMultiPlayQuestExperience;
 
 CMultiPlayQuestExperience *func_ov026_020ded50(CMultiPlayQuestExperience *a0);

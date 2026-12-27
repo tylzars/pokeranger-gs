@@ -126,62 +126,62 @@ s32 CFieldUpperSingle::func_v5() {
 
     switch (mUnk_2390) {
         case 0:
-            mUnk_08.func_0201620c(1, 0);
-            mUnk_08.func_02018354(1, mUnk_2394 + 0x135c, 0, 0, 0, 1, 0);
+            mUnk_08.Init(1, 0);
+            mUnk_08.StartLoadMenu(1, mUnk_2394 + 0x135c, 0, 0, 0, 1, 0);
             mUnk_2390 = 1;
             return 0;
         case 1:
-            if (mUnk_08.func_0201849c() != 0) {
+            if (mUnk_08.AdvanceMenuLoad() != 0) {
                 if (mUnk_2394 == 6) {
                     mUnk_23a0 = 0;
                     v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
                     if (v2 == 0x21) {
-                        mUnk_08.func_02016d6c(1, 0, 1);
-                        mUnk_08.func_02016d6c(1, 1, 1);
-                        mUnk_08.func_02016d6c(1, 2, 1);
-                        mUnk_08.func_02016d6c(1, 3, 1);
-                        mUnk_08.func_02016d6c(1, 4, 1);
+                        mUnk_08.SetButtonVisible(1, 0, 1);
+                        mUnk_08.SetButtonVisible(1, 1, 1);
+                        mUnk_08.SetButtonVisible(1, 2, 1);
+                        mUnk_08.SetButtonVisible(1, 3, 1);
+                        mUnk_08.SetButtonVisible(1, 4, 1);
                         if (data_020bd32c.func_0205c3c8(0) == 1) {
-                            mUnk_08.func_02016c84(1, 0, 2);
+                            mUnk_08.SetButtonAnimation(1, 0, 2);
                             mUnk_23a0 |= 1;
                         }
                         if (data_020bd32c.func_0205c3c8(1) == 1) {
-                            mUnk_08.func_02016c84(1, 1, 2);
+                            mUnk_08.SetButtonAnimation(1, 1, 2);
                             mUnk_23a0 |= 2;
                         }
                         if (data_020bd32c.func_0205c3c8(2) == 1) {
-                            mUnk_08.func_02016c84(1, 2, 2);
+                            mUnk_08.SetButtonAnimation(1, 2, 2);
                             mUnk_23a0 |= 4;
                         }
                         if (data_020bd32c.func_0205c3c8(4) == 1) {
-                            mUnk_08.func_02016c84(1, 3, 2);
+                            mUnk_08.SetButtonAnimation(1, 3, 2);
                             mUnk_23a0 |= 8;
                         }
                         if (data_020bd32c.func_0205c3c8(5) == 5) {
-                            mUnk_08.func_02016c84(1, 4, 2);
+                            mUnk_08.SetButtonAnimation(1, 4, 2);
                             mUnk_23a0 |= 0x10;
                         }
                         v3 = mUnk_23a0;
                         if ((v3 & 0x1f) == 0x1f) {
-                            mUnk_08.func_02016c84(1, 5, 6);
+                            mUnk_08.SetButtonAnimation(1, 5, 6);
                         } else if ((v3 & 0xf) == 0xf) {
-                            mUnk_08.func_02016c84(1, 5, 5);
+                            mUnk_08.SetButtonAnimation(1, 5, 5);
                         } else if ((v3 & 7) == 7) {
-                            mUnk_08.func_02016c84(1, 5, 4);
+                            mUnk_08.SetButtonAnimation(1, 5, 4);
                         } else {
                             if ((v3 & 3) == 3) {
-                                mUnk_08.func_02016c84(1, 5, 3);
+                                mUnk_08.SetButtonAnimation(1, 5, 3);
                             } else {
-                                mUnk_08.func_02016d6c(1, 5, 0);
+                                mUnk_08.SetButtonVisible(1, 5, 0);
                             }
                         }
                     } else if (v2 > 0x21) {
-                        mUnk_08.func_02016c84(1, 0, 2);
-                        mUnk_08.func_02016c84(1, 1, 2);
-                        mUnk_08.func_02016c84(1, 2, 2);
-                        mUnk_08.func_02016c84(1, 3, 2);
-                        mUnk_08.func_02016c84(1, 4, 2);
-                        mUnk_08.func_02016c84(1, 5, 6);
+                        mUnk_08.SetButtonAnimation(1, 0, 2);
+                        mUnk_08.SetButtonAnimation(1, 1, 2);
+                        mUnk_08.SetButtonAnimation(1, 2, 2);
+                        mUnk_08.SetButtonAnimation(1, 3, 2);
+                        mUnk_08.SetButtonAnimation(1, 4, 2);
+                        mUnk_08.SetButtonAnimation(1, 5, 6);
                     }
                 }
                 mUnk_2390 = 2;
@@ -195,5 +195,5 @@ s32 CFieldUpperSingle::func_v5() {
 }
 
 void CFieldUpperSingle::func_v6() {
-    mUnk_08.func_02017d5c();
+    mUnk_08.Release();
 }

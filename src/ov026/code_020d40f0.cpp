@@ -98,15 +98,15 @@ void CMultiPlayPartnerSelectScene::func_v22() {
     mUnk_2398->FindOrLoad(0x100010c);
     mUnk_2398->FindOrLoad(0x1000106);
     mUnk_2398->FindOrLoad(0x1000108);
-    mUnk_10.func_02018354(0, 0x1385, 0x3000, 0x4000, 0, 1, 0);
+    mUnk_10.StartLoadMenu(0, 0x1385, 0x3000, 0x4000, 0, 1, 0);
     func_ov026_020d4640();
     func_ov026_020d4430();
     mUnk_25f4.func_ov026_020d67a0(&mUnk_10, 0);
-    mUnk_10.func_02017b80(7, mUnk_23e4, 0x100, 0x10, 0x28, 0xd0, 0x70, 2, 4, 3, 1, 2);
-    mUnk_10.func_02017c30(2, 1, 0, 5, 4, 3);
-    mUnk_10.func_02016dfc(0, 0xd, 3);
-    mUnk_10.func_02016dfc(0, 0xe, 3);
-    mUnk_10.func_02016dfc(0, 0xf, 3);
+    mUnk_10.CreateScrollList(7, mUnk_23e4, 0x100, 0x10, 0x28, 0xd0, 0x70, 2, 4, 3, 1, 2);
+    mUnk_10.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
+    mUnk_10.SetButtonPriority(0, 0xd, 3);
+    mUnk_10.SetButtonPriority(0, 0xe, 3);
+    mUnk_10.SetButtonPriority(0, 0xf, 3);
     func_ov026_020d60a4(0);
     func_ov026_020d5314();
     mUnk_2630 = 1;
@@ -191,25 +191,25 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d453c() {
 void CMultiPlayPartnerSelectScene::func_ov026_020d4640() {
     s32 v1;
 
-    mUnk_10.func_02016704(0, 5, 0, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 6, 1, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0xc, 0, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x10, 1, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x11, 2, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x12, 3, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x13, 4, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x14, 5, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x15, 6, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x16, 7, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x17, 8, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x18, 9, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x19, 0xa, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x1a, 0xb, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x1b, 0xc, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x1c, 0xd, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x1d, 0xe, 0x1000115, -1, -1);
-    v1 = mUnk_10.func_02017408(0, 0xc);
-    mUnk_10.func_0201734c(0, 0xc, v1, mUnk_10.func_020174a8(0, 0xc) + 3);
+    mUnk_10.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0xc, 0, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x10, 1, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x11, 2, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x12, 3, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x13, 4, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x14, 5, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x15, 6, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x16, 7, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x17, 8, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x18, 9, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x19, 0xa, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x1a, 0xb, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x1b, 0xc, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x1c, 0xd, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x1d, 0xe, 0x1000115, -1, -1);
+    v1 = mUnk_10.GetComponentX(0, 0xc);
+    mUnk_10.SetComponentPosition(0, 0xc, v1, mUnk_10.GetComponentY(0, 0xc) + 3);
 }
 
 void CMultiPlayPartnerSelectScene::func_v23() {
@@ -250,8 +250,8 @@ void CMultiPlayPartnerSelectScene::func_v24() {
         func_ov026_020d5b9c(0);
         return;
     }
-    if (mUnk_23dc != mUnk_10.func_02017cc0()) {
-        v2 = mUnk_10.func_02017cc0();
+    if (mUnk_23dc != mUnk_10.GetScrollSelectedIndex()) {
+        v2 = mUnk_10.GetScrollSelectedIndex();
         mUnk_23dc = v2;
         if (v2 < 0) {
             mUnk_23dc = 0;
@@ -265,7 +265,7 @@ void CMultiPlayPartnerSelectScene::func_v24() {
             }
             func_ov026_020d63c0();
             func_ov026_020d62d8();
-            mUnk_10.func_02016878(0, 0x13, 0);
+            mUnk_10.ClearLabel(0, 0x13, 0);
             GX_SetVisiblePlane(0x17);
         } else {
             GX_SetVisiblePlane(0x1a);
@@ -278,7 +278,7 @@ void CMultiPlayPartnerSelectScene::func_v24() {
     if (func_ov026_020d4b14() != 0) {
         return;
     }
-    func_ov026_020d4f2c(mUnk_10.func_0201692c(1));
+    func_ov026_020d4f2c(mUnk_10.GetPressedButtonId(1));
     func_ov026_020d50d8(func_ov026_020d453c());
 }
 
@@ -379,7 +379,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4f2c(s32 a1) {
     v1 = 1;
     switch (a1) {
         case 7:
-            v2 = mUnk_10.func_02016cd0(0, 7) == 1;
+            v2 = mUnk_10.GetButtonAnimation(0, 7) == 1;
             if (v2 != 0) {
                 func_ov026_020d54d0(-1);
                 func_ov026_020d5d18();
@@ -405,7 +405,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4f2c(s32 a1) {
             break;
         case 0xd:
             func_020624f8(0xe6);
-            mUnk_10.func_02016c84(0, 0xd, v1);
+            mUnk_10.SetButtonAnimation(0, 0xd, v1);
             if (mUnk_2400 == 1) {
                 func_ov026_020d54d0(mUnk_25e4 - 2);
             } else {
@@ -415,7 +415,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4f2c(s32 a1) {
             break;
         case 0:
             func_020624f8(6);
-            mUnk_10.func_02016c84(0, 0, v1);
+            mUnk_10.SetButtonAnimation(0, 0, v1);
             func_ov026_020d664c();
             func_v27(v1);
             break;
@@ -443,11 +443,11 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
             return;
         }
         func_020624f8(4);
-        mUnk_10.func_02016900(0, 0x4f);
-        mUnk_10.func_0201734c(0, 0x10, 0x10, 0xa9);
+        mUnk_10.QueueScreenCopy(0, 0x4f);
+        mUnk_10.SetComponentPosition(0, 0x10, 0x10, 0xa9);
         data_020bd32c.func_0205c4b0(0, (s16) mUnk_23e0[mUnk_23dc]);
-        data_020bd32c.func_0205c4b0(1, (s16) mUnk_10.func_02017d1c());
-        data_020bd32c.func_0205c4b0(2, (s16) mUnk_10.func_02017d3c());
+        data_020bd32c.func_0205c4b0(1, (s16) mUnk_10.GetListScroll());
+        data_020bd32c.func_0205c4b0(2, (s16) mUnk_10.GetListRow());
         data_020bd32c.func_0205c4b0(3, (s16) mUnk_23f0);
         data_020bd32c.func_0205c4b0(4, (s16) mUnk_23f4);
         data_020bd32c.func_0205c4b0(5, (s16) mUnk_23dc);
@@ -457,8 +457,8 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
             return;
         }
         func_020624f8(5);
-        mUnk_10.func_02016900(0, 0x52);
-        mUnk_10.func_0201734c(0, 0x11, 0xa0, 0xa9);
+        mUnk_10.QueueScreenCopy(0, 0x52);
+        mUnk_10.SetComponentPosition(0, 0x11, 0xa0, 0xa9);
         data_020bd32c.func_0205e2f0(func_02062858(mUnk_23e0[mUnk_23dc]));
         func_ov026_020d664c();
         func_v27(1);
@@ -597,10 +597,10 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
 void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
     struct Unk020031ac *v1;
 
-    if (mUnk_10.func_02017c84() == 0) {
+    if (mUnk_10.IsScrollListEnabled() == 0) {
         return;
     }
-    v1 = mUnk_10.func_02017ca0();
+    v1 = mUnk_10.GetScrollRowToRedraw();
     if (v1 == 0) {
         return;
     }
@@ -608,7 +608,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
         func_ov026_020d56ac(v1->mUnk_00, v1->mUnk_04);
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = mUnk_10.func_02017ca0();
+        v1 = mUnk_10.GetScrollRowToRedraw();
     } while (v1 != 0);
 }
 
@@ -628,8 +628,8 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
     s32 v17;
     char sp14[24];
 
-    mUnk_10.func_020168ac(0, 5, 0, 0, a1 << 4, 0x40, 0x10);
-    mUnk_10.func_020168ac(0, 6, 0, 0, a1 << 4, 0x40, 0x10);
+    mUnk_10.ClearLabelArea(0, 5, 0, 0, a1 << 4, 0x40, 0x10);
+    mUnk_10.ClearLabelArea(0, 6, 0, 0, a1 << 4, 0x40, 0x10);
     if (a2 < mUnk_23e8) {
         v1 = &data_020bd32c;
         v2 = mUnk_23e0[a2];
@@ -643,13 +643,13 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
         }
         OS_SPrintf(sp14, "%s%03d", v5, v6);
         v7 = (a1 << 4) + 1;
-        mUnk_10.func_02016750(0, 5, sp14, 5, v7, 1, 0, 0);
+        mUnk_10.PrintLabelText(0, 5, sp14, 5, v7, 1, 0, 0);
         if (v1->func_0205dff8(v3) != 0) {
-            mUnk_10.func_02016750(
+            mUnk_10.PrintLabelText(
                 0, 6, (mUnk_2398->GetMessage(0x100010c, data_020bd37c.func_0205f25c(mUnk_23e0[a2])->mUnk_2e)), 0, v7, 1,
                 0, 1);
         } else {
-            mUnk_10.func_02016750(0, 6, mUnk_2398->GetMessage(0x100010c, 0), 0, v7, 1, 0, 0);
+            mUnk_10.PrintLabelText(0, 6, mUnk_2398->GetMessage(0x100010c, 0), 0, v7, 1, 0, 0);
         }
         v8 = v1->func_0205e068(v3);
         v9 = v1->func_0205e0d0(v3);
@@ -689,7 +689,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d597c() {
 void CMultiPlayPartnerSelectScene::func_ov026_020d5a04() {
     s32 v1;
     s32 v3;
-    class UnkStruct_02016094 *v4;
+    class MenuManager *v4;
 
     v1 = mUnk_23e8 > 0;
     if (mUnk_2400 == 0 && v1) {
@@ -698,7 +698,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5a04() {
         v3 = 0;
     }
     if (v1) {
-        v4 = (UnkStruct_02016094 *) data_020bd32c.func_0205dff8(func_02062858(mUnk_23e0[mUnk_23dc]));
+        v4 = (MenuManager *) data_020bd32c.func_0205dff8(func_02062858(mUnk_23e0[mUnk_23dc]));
         if (v3 && v4) {
             v3 = 1;
         } else {
@@ -708,17 +708,17 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5a04() {
     if (mUnk_25f0 == v3) {
         return;
     }
-    mUnk_10.func_02016878(0, 0x10, 0);
-    mUnk_10.func_02016878(0, 0x11, 0);
+    mUnk_10.ClearLabel(0, 0x10, 0);
+    mUnk_10.ClearLabel(0, 0x11, 0);
     v4 = &mUnk_10;
     if (v3 != 0) {
-        v4->func_02016900(0, 0x4e);
-        mUnk_10.func_02016900(0, 0x51);
-        mUnk_10.func_02016750(0, 0x10, (mUnk_2398->GetMessage(0x10000fe, 0x17)), 0x28, 0, 1, 1, 0);
-        mUnk_10.func_02016750(0, 0x11, (mUnk_2398->GetMessage(0x10000fe, 0x18)), 0x28, 0, 1, 1, 0);
+        v4->QueueScreenCopy(0, 0x4e);
+        mUnk_10.QueueScreenCopy(0, 0x51);
+        mUnk_10.PrintLabelText(0, 0x10, (mUnk_2398->GetMessage(0x10000fe, 0x17)), 0x28, 0, 1, 1, 0);
+        mUnk_10.PrintLabelText(0, 0x11, (mUnk_2398->GetMessage(0x10000fe, 0x18)), 0x28, 0, 1, 1, 0);
     } else {
-        v4->func_02016900(0, 0x50);
-        mUnk_10.func_02016900(0, 0x53);
+        v4->QueueScreenCopy(0, 0x50);
+        mUnk_10.QueueScreenCopy(0, 0x53);
     }
     mUnk_25f0 = v3;
 }
@@ -742,7 +742,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d5b9c(s32 a1) {
                     func_ov026_020d5f98(0);
                     func_ov026_020d61a4(0);
                 }
-                mUnk_10.func_02016c84(0, 0xd, 0);
+                mUnk_10.SetButtonAnimation(0, 0xd, 0);
                 func_ov026_020d5d28(1);
                 break;
             case 1:
@@ -786,32 +786,32 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5d28(s32 a1) {
     mUnk_23ec = a1;
     v1 = mUnk_23e8 > 0;
     v2 = mUnk_23e8 > 7;
-    mUnk_10.func_02017c64(a1 && v1);
-    mUnk_10.func_02016d6c(0, 2, a1 && v2);
-    mUnk_10.func_02016d6c(0, 4, a1 && v2);
-    mUnk_10.func_02016d6c(0, 3, a1 && v2);
-    mUnk_10.func_02016d6c(0, 1, a1 && v1);
-    mUnk_10.func_02016d6c(0, 0xd, !a1);
+    mUnk_10.SetScrollListEnabled(a1 && v1);
+    mUnk_10.SetButtonVisible(0, 2, a1 && v2);
+    mUnk_10.SetButtonVisible(0, 4, a1 && v2);
+    mUnk_10.SetButtonVisible(0, 3, a1 && v2);
+    mUnk_10.SetButtonVisible(0, 1, a1 && v1);
+    mUnk_10.SetButtonVisible(0, 0xd, !a1);
     if (a1) {
         if (v2) {
-            mUnk_10.func_02016900(0, 0);
-            mUnk_10.func_02016900(0, 1);
+            mUnk_10.QueueScreenCopy(0, 0);
+            mUnk_10.QueueScreenCopy(0, 1);
         } else {
-            mUnk_10.func_02016900(0, 2);
-            mUnk_10.func_02016900(0, 3);
+            mUnk_10.QueueScreenCopy(0, 2);
+            mUnk_10.QueueScreenCopy(0, 3);
         }
-        mUnk_10.func_02017c1c(mUnk_23e8);
+        mUnk_10.ResetScrollList(mUnk_23e8);
         for (s32 i = mUnk_23f8; i < 7; i++) {
             func_ov026_020d56ac(i, i);
         }
-        mUnk_10.func_02017d00(mUnk_23f8, mUnk_23fc);
+        mUnk_10.SetListScrollAndRow(mUnk_23f8, mUnk_23fc);
         mUnk_23f8 = 0;
         mUnk_23fc = 0;
         mUnk_262c = 1;
     } else {
-        mUnk_10.func_02016900(0, 2);
-        mUnk_10.func_02016900(0, 3);
-        mUnk_10.func_02016750(0, 0x13, (mUnk_2398->GetMessage(0x10000fe, 0xc)), 0x38, 0, 1, 1, 0);
+        mUnk_10.QueueScreenCopy(0, 2);
+        mUnk_10.QueueScreenCopy(0, 3);
+        mUnk_10.PrintLabelText(0, 0x13, (mUnk_2398->GetMessage(0x10000fe, 0xc)), 0x38, 0, 1, 1, 0);
         GX_SetVisiblePlane(0x1a);
     }
     func_ov026_020d5964();
@@ -822,9 +822,9 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5f54(s32 a1) {
     s32 v2;
 
     v1 = a1 == 0;
-    mUnk_10.func_02016d6c(0, 0xe, v1);
+    mUnk_10.SetButtonVisible(0, 0xe, v1);
     v2 = a1 == 1;
-    mUnk_10.func_02016d6c(0, 0xf, v2);
+    mUnk_10.SetButtonVisible(0, 0xf, v2);
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d5f98(s32 a1) {
@@ -865,28 +865,28 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d6080(s32 a1) {
     if (a1 == 4) {
         return;
     }
-    mUnk_10.func_02016c84(0, 0xb, a1 + 0xc);
+    mUnk_10.SetButtonAnimation(0, 0xb, a1 + 0xc);
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d60a4(s32 a1) {
     if (a1 == 4) {
         return;
     }
-    mUnk_10.func_02016878(0, 0xc, 0);
-    mUnk_10.func_02016750(0, 0xc, (mUnk_2398->GetMessage(0x10000fe, a1 + 8)), 0x28, 1, 3, 1, 0);
+    mUnk_10.ClearLabel(0, 0xc, 0);
+    mUnk_10.PrintLabelText(0, 0xc, (mUnk_2398->GetMessage(0x10000fe, a1 + 8)), 0x28, 1, 3, 1, 0);
 }
 
 s32 CMultiPlayPartnerSelectScene::func_ov026_020d6128() {
-    if (mUnk_10.func_02016cd0(0, 7) == 0) {
+    if (mUnk_10.GetButtonAnimation(0, 7) == 0) {
         return 0;
     }
-    if (mUnk_10.func_02016cd0(0, 8) == 3) {
+    if (mUnk_10.GetButtonAnimation(0, 8) == 3) {
         return 1;
     }
-    if (mUnk_10.func_02016cd0(0, 9) == 6) {
+    if (mUnk_10.GetButtonAnimation(0, 9) == 6) {
         return 3;
     }
-    return mUnk_10.func_02016cd0(0, 0xa) == 9 ? 2 : 4;
+    return mUnk_10.GetButtonAnimation(0, 0xa) == 9 ? 2 : 4;
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d61a4(s32 a1) {
@@ -896,21 +896,21 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d61a4(s32 a1) {
     s32 v4 __attribute__((aligned(4)));
 
     v1 = a1 == 0 ? 0 : 1;
-    mUnk_10.func_02016c84(0, 7, v1);
+    mUnk_10.SetButtonAnimation(0, 7, v1);
     v2 = a1 == 1 ? 3 : 4;
-    mUnk_10.func_02016c84(0, 8, v2);
+    mUnk_10.SetButtonAnimation(0, 8, v2);
     v3 = a1 == 3 ? 6 : 7;
-    mUnk_10.func_02016c84(0, 9, v3);
+    mUnk_10.SetButtonAnimation(0, 9, v3);
     v4 = a1 == 2 ? 9 : 0xa;
-    mUnk_10.func_02016c84(0, 0xa, v4);
+    mUnk_10.SetButtonAnimation(0, 0xa, v4);
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d6220() {
     s32 v1;
 
     for (v1 = 0; v1 < 9; v1++) {
-        mUnk_10.func_02016900(0, v1 + 4);
-        mUnk_10.func_02016750(0, v1 + 0x14, (mUnk_2398->GetMessage(0x10000fe, v1 + 0xd)), 8, 0, 1, 1, 0);
+        mUnk_10.QueueScreenCopy(0, v1 + 4);
+        mUnk_10.PrintLabelText(0, v1 + 0x14, (mUnk_2398->GetMessage(0x10000fe, v1 + 0xd)), 8, 0, 1, 1, 0);
     }
 }
 
@@ -918,7 +918,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d62a8() {
     s32 v1;
 
     for (v1 = 0; v1 < 9; v1++) {
-        mUnk_10.func_02016900(0, v1 + 0xe);
+        mUnk_10.QueueScreenCopy(0, v1 + 0xe);
     }
 }
 
@@ -926,7 +926,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d62d8() {
     s32 v1;
 
     for (v1 = 0; v1 < 9; v1++) {
-        mUnk_10.func_02016878(0, v1 + 0x14, 0);
+        mUnk_10.ClearLabel(0, v1 + 0x14, 0);
     }
 }
 
@@ -934,7 +934,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d630c() {
     s32 v1;
 
     for (v1 = 0; v1 < 0x11; v1++) {
-        mUnk_10.func_02016900(0, v1 + 0x2a);
+        mUnk_10.QueueScreenCopy(0, v1 + 0x2a);
     }
 }
 
@@ -943,10 +943,10 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d633c() {
     s32 v2;
 
     for (v1 = 0; v1 < 7; v1++) {
-        mUnk_10.func_02016900(0, v1 + 0x18);
+        mUnk_10.QueueScreenCopy(0, v1 + 0x18);
     }
     for (v2 = 7; v2 < 0x11; v2++) {
-        mUnk_10.func_02016900(0, v2 + 0x3c);
+        mUnk_10.QueueScreenCopy(0, v2 + 0x3c);
     }
 }
 
@@ -954,12 +954,12 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d6390() {
     s32 v1;
 
     for (v1 = 0; v1 < 0x11; v1++) {
-        mUnk_10.func_02016900(0, v1 + 0x3c);
+        mUnk_10.QueueScreenCopy(0, v1 + 0x3c);
     }
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d63c0() {
-    mUnk_10.func_02016878(0, 0x12, 0);
+    mUnk_10.ClearLabel(0, 0x12, 0);
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d63dc(s32 a1) {
@@ -970,7 +970,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d63dc(s32 a1) {
     }
     v1 = a1 - 2;
     mUnk_25e4 = a1;
-    mUnk_10.func_020175b4(0, 0xe, (v1 % 5 << 5) + 0x28, (v1 / 5 << 5) + 0x40, 1);
+    mUnk_10.StartComponentMove(0, 0xe, (v1 % 5 << 5) + 0x28, (v1 / 5 << 5) + 0x40, 1);
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d645c(s32 a1) {
@@ -979,14 +979,14 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d645c(s32 a1) {
 
     v1 = a1 - 0xc;
     mUnk_25e4 = a1;
-    mUnk_10.func_020175b4(0, 0xf, (v1 % 6 << 5) + 0x18, v1 / 6 * 0x18 + 0x38, 1);
-    mUnk_10.func_02016878(0, 0x12, 0);
+    mUnk_10.StartComponentMove(0, 0xf, (v1 % 6 << 5) + 0x18, v1 / 6 * 0x18 + 0x38, 1);
+    mUnk_10.ClearLabel(0, 0x12, 0);
     v2 = mUnk_25e4;
     if (mUnk_2400 == 3) {
-        mUnk_10.func_02016750(0, 0x12, mUnk_2398->GetMessage(0x1000106, v2 - 0xb), 0x28, 0, 1, 1, 0);
+        mUnk_10.PrintLabelText(0, 0x12, mUnk_2398->GetMessage(0x1000106, v2 - 0xb), 0x28, 0, 1, 1, 0);
         return;
     }
-    mUnk_10.func_02016750(0, 0x12, mUnk_2398->GetMessage(0x1000108, v2 - 0xa), 0x28, 0, 1, 1, 0);
+    mUnk_10.PrintLabelText(0, 0x12, mUnk_2398->GetMessage(0x1000108, v2 - 0xa), 0x28, 0, 1, 1, 0);
 }
 
 s32 CMultiPlayPartnerSelectScene::func_ov026_020d6584(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {

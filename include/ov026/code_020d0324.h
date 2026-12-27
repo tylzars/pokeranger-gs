@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov016/code_020d0b0c_types.h"
 
-class UnkStruct_02016094;
+class MenuManager;
 class CDoubleDigitCounter;
 class CSingleDigitCounter;
 class CDoubleDigitCounter;

@@ -51,28 +51,28 @@ void CMultiPlayScrollMenuScene::func_v20() {
 }
 
 void CMultiPlayScrollMenuScene::func_v27(s32 a1) {
-    mUnk_10.func_02017c64(0);
+    mUnk_10.SetScrollListEnabled(0);
     CMultiPlayMenuScene::func_v27(a1);
 }
 
 void CMultiPlayQuestSelectScene::func_ov026_020d0204() {
     struct Unk020031ac *v1;
 
-    v1 = mUnk_10.func_02017ca0();
+    v1 = mUnk_10.GetScrollRowToRedraw();
     if (!v1) {
         return;
     }
     do {
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = mUnk_10.func_02017ca0();
+        v1 = mUnk_10.GetScrollRowToRedraw();
     } while (v1);
 }
 
 s32 func_ov026_020d023c(CMultiPlayMenuScene *a0) {
-    return a0->mUnk_10.func_02017a6c(0);
+    return a0->mUnk_10.IsScreenMoving(0);
 }
 
 void CMultiPlayScrollMenuScene::func_v25() {
-    mUnk_10.func_02017c64(1);
+    mUnk_10.SetScrollListEnabled(1);
 }

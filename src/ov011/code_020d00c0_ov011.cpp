@@ -125,8 +125,8 @@ void CSubMap001Scene::LoadResource() {
     MessageFiles *v1 = &gMessageFiles;
     v1->FindOrLoad(0x10000e7);
     v1->FindOrLoad(0x100010a);
-    mUnk_14.func_0201620c(1, 0);
-    mUnk_14.func_02018354(0, 0x137b, 0x2220, 0x4000, 0, 1, 0);
+    mUnk_14.Init(1, 0);
+    mUnk_14.StartLoadMenu(0, 0x137b, 0x2220, 0x4000, 0, 1, 0);
     mUnk_23b8 = data_020bd32c.func_0205c3a4(1);
     mUnk_23bc = data_020bd32c.func_0205c3a4(2);
     mUnk_23c0 = data_020bd32c.func_0205c3a4(3);
@@ -145,41 +145,41 @@ void CSubMap001Scene::LoadResource() {
     for (s32 v6 = 0; v6 < 15; v6++) {
         if (mUnk_23c8[v6] == 0) {
             s32 v7 = v5[v6][0];
-            mUnk_14.func_02016d6c(0, v7, 0);
+            mUnk_14.SetButtonVisible(0, v7, 0);
             if (v7 != -1) {
-                mUnk_14.func_02016d6c(0, v5[v6][1], 0);
+                mUnk_14.SetButtonVisible(0, v5[v6][1], 0);
             }
         }
     }
-    mUnk_14.func_02016704(0, 25, 0, 0x1000115, -1, -1);
-    mUnk_14.func_02016704(0, 26, 1, 0x1000115, -1, -1);
+    mUnk_14.InitLabelTextBox(0, 25, 0, 0x1000115, -1, -1);
+    mUnk_14.InitLabelTextBox(0, 26, 1, 0x1000115, -1, -1);
     s32 v8[17] = {9, 10, 11, 12, 13, 14, 15, 16, 16, -1, 17, 18, 19, 21, 20, 22, 23};
     u16 v9 = data_020bd32c.func_0205c3a4_inline()->mUnk_2c;
     s32 v10 = data_020b7954.func_0203f478(v9)->mUnk_1c;
     s32 v16 = data_020b7954.func_0203f478(v9)->mUnk_1a;
     if (v10 >= 4 && v10 <= 20 && v10 != 13) {
         s32 v17 = v8[v10 - 4];
-        s32 v18 = mUnk_14.func_02017408(0, v17);
-        s32 v19 = mUnk_14.func_020174a8(0, v17);
-        mUnk_14.func_0201734c(0, 27, v18, v19);
-        mUnk_14.func_02016d6c(0, 27, 1);
+        s32 v18 = mUnk_14.GetComponentX(0, v17);
+        s32 v19 = mUnk_14.GetComponentY(0, v17);
+        mUnk_14.SetComponentPosition(0, 27, v18, v19);
+        mUnk_14.SetButtonVisible(0, 27, 1);
         if (data_020bd32c.func_0205c3a4_inline2() == 1) {
-            mUnk_14.func_02016c84(0, 27, 1);
+            mUnk_14.SetButtonAnimation(0, 27, 1);
         }
-        mUnk_14.func_02016750(0, 25, v1->GetMessage(0x100010a, v16), 52, 6, 7, 1, 0);
+        mUnk_14.PrintLabelText(0, 25, v1->GetMessage(0x100010a, v16), 52, 6, 7, 1, 0);
         if (mUnk_2454 == 0) {
-            mUnk_14.func_02016750(0, 26, v1->GetMessage(0x100010a, v10 + 13), 52, 6, 1, 1, 0);
+            mUnk_14.PrintLabelText(0, 26, v1->GetMessage(0x100010a, v10 + 13), 52, 6, 1, 1, 0);
         }
     } else {
-        mUnk_14.func_02016d6c(0, 27, 0);
-        mUnk_14.func_02016750(0, 25, v1->GetMessage(0x100010a, 2), 52, 6, 7, 1, 0);
+        mUnk_14.SetButtonVisible(0, 27, 0);
+        mUnk_14.PrintLabelText(0, 25, v1->GetMessage(0x100010a, 2), 52, 6, 7, 1, 0);
     }
     if (mUnk_23b8 == 1) {
-        mUnk_14.func_02016900(0, 0);
-        mUnk_14.func_02016d6c(0, 9, 0);
-        mUnk_14.func_02016d6c(0, 10, 0);
-        mUnk_14.func_02016d6c(0, 11, 0);
-        mUnk_14.func_02016d6c(0, 0, 0);
+        mUnk_14.QueueScreenCopy(0, 0);
+        mUnk_14.SetButtonVisible(0, 9, 0);
+        mUnk_14.SetButtonVisible(0, 10, 0);
+        mUnk_14.SetButtonVisible(0, 11, 0);
+        mUnk_14.SetButtonVisible(0, 0, 0);
     }
     if (mUnk_2454 == 0) {
         mUnk_2494.func_0206149c(0);
@@ -213,72 +213,72 @@ void CSubMap001Scene::LoadResource() {
         }
         u64 v15 = data_020bd444.func_0205f450(v13)->mUnk_08;
         if ((v15 & 0x1) && mUnk_23c8[0] != 0) {
-            mUnk_14.func_02016c84(0, 9, 7);
+            mUnk_14.SetButtonAnimation(0, 9, 7);
             mUnk_2458[0]++;
         }
         if ((v15 & 0x2) && mUnk_23c8[1] != 0) {
-            mUnk_14.func_02016c84(0, 10, 7);
-            mUnk_14.func_02016c84(0, 0, 1);
+            mUnk_14.SetButtonAnimation(0, 10, 7);
+            mUnk_14.SetButtonAnimation(0, 0, 1);
             mUnk_2458[1]++;
         }
         if ((v15 & 0x4) && mUnk_23c8[2] != 0) {
-            mUnk_14.func_02016c84(0, 11, 7);
+            mUnk_14.SetButtonAnimation(0, 11, 7);
             mUnk_2458[2]++;
         }
         if ((v15 & 0x8) && mUnk_23c8[3] != 0) {
-            mUnk_14.func_02016c84(0, 12, 3);
+            mUnk_14.SetButtonAnimation(0, 12, 3);
             mUnk_2458[3]++;
         }
         if ((v15 & 0x10) && mUnk_23c8[4] != 0) {
-            mUnk_14.func_02016c84(0, 13, 7);
-            mUnk_14.func_02016c84(0, 1, 3);
+            mUnk_14.SetButtonAnimation(0, 13, 7);
+            mUnk_14.SetButtonAnimation(0, 1, 3);
             mUnk_2458[4]++;
         }
         if ((v15 & 0x20) && mUnk_23c8[5] != 0) {
-            mUnk_14.func_02016c84(0, 14, 5);
+            mUnk_14.SetButtonAnimation(0, 14, 5);
             mUnk_2458[5]++;
         }
         if ((v15 & 0x40) && mUnk_23c8[6] != 0) {
-            mUnk_14.func_02016c84(0, 15, 7);
-            mUnk_14.func_02016c84(0, 2, 5);
+            mUnk_14.SetButtonAnimation(0, 15, 7);
+            mUnk_14.SetButtonAnimation(0, 2, 5);
             mUnk_2458[6]++;
         }
         if ((v15 & 0x80) && mUnk_23c8[7] != 0) {
-            mUnk_14.func_02016c84(0, 16, 5);
-            mUnk_14.func_02016c84(0, 3, 7);
+            mUnk_14.SetButtonAnimation(0, 16, 5);
+            mUnk_14.SetButtonAnimation(0, 3, 7);
             mUnk_2458[7]++;
         }
         if ((v15 & 0x100) && mUnk_23c8[8] != 0) {
-            mUnk_14.func_02016c84(0, 17, 7);
-            mUnk_14.func_02016c84(0, 4, 9);
+            mUnk_14.SetButtonAnimation(0, 17, 7);
+            mUnk_14.SetButtonAnimation(0, 4, 9);
             mUnk_2458[8]++;
         }
         if ((v15 & 0x200) && mUnk_23c8[9] != 0) {
-            mUnk_14.func_02016c84(0, 18, 3);
+            mUnk_14.SetButtonAnimation(0, 18, 3);
             mUnk_2458[9]++;
         }
         if ((v15 & 0x400) && mUnk_23c8[10] != 0) {
-            mUnk_14.func_02016c84(0, 19, 7);
-            mUnk_14.func_02016c84(0, 5, 11);
+            mUnk_14.SetButtonAnimation(0, 19, 7);
+            mUnk_14.SetButtonAnimation(0, 5, 11);
             mUnk_2458[10]++;
         }
         if ((v15 & 0x800) && mUnk_23c8[11] != 0) {
-            mUnk_14.func_02016c84(0, 20, 7);
-            mUnk_14.func_02016c84(0, 6, 13);
+            mUnk_14.SetButtonAnimation(0, 20, 7);
+            mUnk_14.SetButtonAnimation(0, 6, 13);
             mUnk_2458[11]++;
         }
         if ((v15 & 0x1000) && mUnk_23c8[12] != 0) {
-            mUnk_14.func_02016c84(0, 21, 5);
+            mUnk_14.SetButtonAnimation(0, 21, 5);
             mUnk_2458[12]++;
         }
         if ((v15 & 0x2000) && mUnk_23c8[13] != 0) {
-            mUnk_14.func_02016c84(0, 22, 7);
-            mUnk_14.func_02016c84(0, 7, 17);
+            mUnk_14.SetButtonAnimation(0, 22, 7);
+            mUnk_14.SetButtonAnimation(0, 7, 17);
             mUnk_2458[13]++;
         }
         if ((v15 & 0x4000) && mUnk_23c8[14] != 0) {
-            mUnk_14.func_02016c84(0, 23, 7);
-            mUnk_14.func_02016c84(0, 8, 15);
+            mUnk_14.SetButtonAnimation(0, 23, 7);
+            mUnk_14.SetButtonAnimation(0, 8, 15);
             mUnk_2458[14]++;
         }
     }
@@ -289,7 +289,7 @@ void CSubMap001Scene::LoadResource() {
 }
 
 void CSubMap001Scene::ReleaseResource() {
-    mUnk_14.func_02017d5c();
+    mUnk_14.Release();
     gMessageFiles.UnloadAll();
     if (mUnk_2454 == 0) {
         return;
@@ -302,15 +302,15 @@ s32 CSubMap001Scene::func_v2() {
 
     v1 = &data_020b617c;
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
-        mUnk_14.func_02017f4c(0x1000);
+        mUnk_14.Update(0x1000);
         return -2;
     }
-    mUnk_14.func_02017f4c(0x1000);
+    mUnk_14.Update(0x1000);
     if (mUnk_10 == 0) {
         (this)->func_ov011_020d1154();
-        if (mUnk_14.func_0201692c(1) == 0x18) {
+        if (mUnk_14.GetPressedButtonId(1) == 0x18) {
             v1->func_0202208c(0xe7);
-            mUnk_14.func_02016c84(0, 0x18, 1);
+            mUnk_14.SetButtonAnimation(0, 0x18, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_10 = 5;
@@ -318,7 +318,7 @@ s32 CSubMap001Scene::func_v2() {
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
             v1->func_0202208c(0xe7);
-            mUnk_14.func_02016c84(0, 0x18, 1);
+            mUnk_14.SetButtonAnimation(0, 0x18, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_10 = 5;
@@ -332,13 +332,13 @@ s32 CSubMap001Scene::func_v2() {
 }
 
 void CSubMap001Scene::func_v3() {
-    mUnk_14.func_020182e8();
+    mUnk_14.Draw();
 }
 
 void CSubMap001Scene::func_v5() {}
 
 void CSubMap001Scene::func_v7(s32 a1) {
-    mUnk_14.func_02018320();
+    mUnk_14.ArrangeText();
 }
 
 struct Unkov011_020d1154E {
@@ -371,7 +371,7 @@ const struct Unkov011_020d1154T data_ov011_020d1498 = {{
 void CSubMap001Scene::func_ov011_020d1154() {
     UnkStruct_020b617c *snd = &data_020b617c;
     MessageFiles *msg = &gMessageFiles;
-    s32 v2 = mUnk_14.func_0201692c(1);
+    s32 v2 = mUnk_14.GetPressedButtonId(1);
     s32 v3 = -1;
     struct Unkov011_020d1154T tbl = data_ov011_020d1498;
     if (mUnk_23b8 == 1 && v2 >= 9 && v2 <= 0xb) {
@@ -387,9 +387,9 @@ void CSubMap001Scene::func_ov011_020d1154() {
     }
     if (mUnk_23b0 != mUnk_23b4 && mUnk_23b4 >= 0) {
         if (mUnk_23b0 >= 0) {
-            mUnk_14.func_02016c84(0, tbl.mUnk_00[mUnk_23b0].mUnk_00[1], mUnk_2458[mUnk_23b0]);
+            mUnk_14.SetButtonAnimation(0, tbl.mUnk_00[mUnk_23b0].mUnk_00[1], mUnk_2458[mUnk_23b0]);
         }
-        mUnk_14.func_02016c84(0, tbl.mUnk_00[mUnk_23b4].mUnk_00[1], tbl.mUnk_00[mUnk_23b4].mUnk_00[5]);
+        mUnk_14.SetButtonAnimation(0, tbl.mUnk_00[mUnk_23b4].mUnk_00[1], tbl.mUnk_00[mUnk_23b4].mUnk_00[5]);
         mUnk_23b0 = mUnk_23b4;
     }
     if (v3 < 0) {
@@ -397,8 +397,8 @@ void CSubMap001Scene::func_ov011_020d1154() {
     }
     s32 v9 = data_020b7954.func_0203f478(v3)->mUnk_1c;
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
-    mUnk_14.func_02016878(0, 0x19, 0);
-    mUnk_14.func_02016878(0, 0x1a, 0);
-    (&mUnk_14)->func_02016750(0, 0x19, msg->GetMessage(0x100010a, v10), 0x34, 6, 7, 1, 0);
-    (&mUnk_14)->func_02016750(0, 0x1a, (msg->GetMessage(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
+    mUnk_14.ClearLabel(0, 0x19, 0);
+    mUnk_14.ClearLabel(0, 0x1a, 0);
+    (&mUnk_14)->PrintLabelText(0, 0x19, msg->GetMessage(0x100010a, v10), 0x34, 6, 7, 1, 0);
+    (&mUnk_14)->PrintLabelText(0, 0x1a, (msg->GetMessage(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
 }

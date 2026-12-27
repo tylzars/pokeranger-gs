@@ -5,7 +5,7 @@
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 
-class UnkStruct_02016094;
+class MenuManager;
 struct Unk01ff8050B;
 struct Unk0204efdc;
 class CActor;
@@ -15,7 +15,7 @@ class UnkStruct_0204e5d0 {
 public:
     UnkStruct_0204e5d0();
     ~UnkStruct_0204e5d0();
-    void func_0204e5d8(class UnkStruct_02016094 *a1, class CCommuDataManager *a2);
+    void func_0204e5d8(class MenuManager *a1, class CCommuDataManager *a2);
     void func_0204e620();
     void func_0204e640();
     void func_0204e650(char *a1, s32 a2, s32 a3, s32 a4);
@@ -26,7 +26,7 @@ public:
     void func_0204ef24(const void *a1);
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ class UnkStruct_02016094 *mUnk_04;
+    /* 04 */ class MenuManager *mUnk_04;
     /* 08 */ class CCommuDataManager *mUnk_08;
     /* 0c */ char mUnk_0c[0x40];
     /* 4c */ s32 mUnk_4c;

@@ -21,7 +21,7 @@ public:
     void func_ov011_020d1154();
 
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ UnkStruct_02016094 mUnk_14;
+    /* 0014 */ MenuManager mUnk_14;
     /* 239c */ struct Unk0201b440 mUnk_239c;
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;

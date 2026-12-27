@@ -7,7 +7,7 @@ struct Unk020bd358;
 
 class Unk020bd32c;
 struct Unk0205f4b0;
-class UnkStruct_02016094;
+class MenuManager;
 struct Unkov003_020e2fa4X;
 
 struct Unk0205f2b4 {

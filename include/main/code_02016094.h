@@ -8,7 +8,7 @@
 #include "main/code_02009e6c.h"
 #include "main/code_02018650.h"
 
-class UnkStruct_02016094;
+class MenuManager;
 struct Unk01ff8050B;
 struct LoadedMessageFile;
 struct Unk0201620cY;

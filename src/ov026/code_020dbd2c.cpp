@@ -96,18 +96,18 @@ void CMultiPlayQuestSelectLeaderScene::func_v29() {
     a0->mUnk_2414 = (s32 *) AllocMemory(v2, 4);
     MIi_CpuClearFast(0, a0->mUnk_2414, v2);
     a0->func_ov026_020dc144();
-    a0->mUnk_10.func_02017b80(7, a0->mUnk_241c, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
-    a0->mUnk_10.func_02017c30(2, 1, 0, 5, 4, 3);
+    a0->mUnk_10.CreateScrollList(7, a0->mUnk_241c, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
+    a0->mUnk_10.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v30() {
-    mUnk_10.func_02016d6c(0, 2, 1);
-    mUnk_10.func_02016d6c(1, 0x16, 0);
+    mUnk_10.SetButtonVisible(0, 2, 1);
+    mUnk_10.SetButtonVisible(1, 0x16, 0);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v31() {
-    mUnk_10.func_02016750(0, 4, mUnk_2398->GetMessage(0x10000f3, 5), 0x34, 0, 3, 1, 0);
-    mUnk_10.func_02016750(0, 5, mUnk_2398->GetMessage(0x10000f3, 6), 0x48, 0, 1, 1, 0);
+    mUnk_10.PrintLabelText(0, 4, mUnk_2398->GetMessage(0x10000f3, 5), 0x34, 0, 3, 1, 0);
+    mUnk_10.PrintLabelText(0, 5, mUnk_2398->GetMessage(0x10000f3, 6), 0x48, 0, 1, 1, 0);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
@@ -115,7 +115,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
 
-    mUnk_10.func_020168ac(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
+    mUnk_10.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
     if (a2 < mUnk_241c) {
         v1 = mUnk_2414[a2];
         v2 = func_02062760(v1);
@@ -124,7 +124,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
         if (v3 != 0) {
             func_ov026_020dbcc0(v2, a1);
         }
-        mUnk_10.func_02016750(0, 0xa, mUnk_2398->GetMessage(0x10000f4, v1), 3, (a1 << 4) + 1, 1, 0, 0);
+        mUnk_10.PrintLabelText(0, 0xa, mUnk_2398->GetMessage(0x10000f4, v1), 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
     func_ov026_020dbc54(8, a1);

@@ -44,7 +44,7 @@ public:
     void func_ov020_020d1fe4(s32 a1, s32 a2, s32 a3);
 
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ UnkStruct_02016094 mUnk_14;
+    /* 0014 */ MenuManager mUnk_14;
     /* 239c */ s32 mUnk_239c;
     /* 23a0 */ s32 mUnk_23a0;
     /* 23a4 */ s32 mUnk_23a4;

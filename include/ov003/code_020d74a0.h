@@ -50,7 +50,7 @@ public:
     void func_ov003_020d7ff0();
     void func_ov003_020d9744(s32 a1);
 
-    /* 0008 */ UnkStruct_02016094 mUnk_08;
+    /* 0008 */ MenuManager mUnk_08;
     /* 2390 */ struct ObjFiles *mUnk_2390;
     /* 2394 */ struct LoadedMessageFile *mUnk_2394;
     /* 2398 */ struct LoadedMessageFile *mUnk_2398;

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_02016094;
+class MenuManager;
 struct CMultiPlayPartnerInfo;
 
 void func_ov026_020d6ee4(struct CMultiPlayPartnerInfo *a0);

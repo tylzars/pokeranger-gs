@@ -88,7 +88,7 @@ CMultiPlayPartnerInfo::~CMultiPlayPartnerInfo() {
     }
 }
 
-void CMultiPlayPartnerInfo::func_ov026_020d67a0(UnkStruct_02016094 *a1, s32 a2) {
+void CMultiPlayPartnerInfo::func_ov026_020d67a0(MenuManager *a1, s32 a2) {
 
     mUnk_04 = a1;
     data_020b7c78.func_02041f08();
@@ -100,7 +100,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d67a0(UnkStruct_02016094 *a1, s32 a2) 
     mUnk_08->FindOrLoad(0x100010c);
     mUnk_08->FindOrLoad(0x1000106);
     mUnk_08->FindOrLoad(0x1000108);
-    mUnk_04->func_02018354(1, 0x1386, 0x3500, 0x1000, 0, 1, 0);
+    mUnk_04->StartLoadMenu(1, 0x1386, 0x3500, 0x1000, 0, 1, 0);
     func_ov026_020d6ab8();
     func_ov026_020d6cb0();
     func_ov026_020d6ee4();
@@ -144,110 +144,110 @@ void CMultiPlayPartnerInfo::func_ov026_020d6a10() {
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d6ab8() {
-    mUnk_04->func_02016704(1, 0, 0, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 1, 1, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 3, 2, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 4, 3, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 5, 4, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 6, 5, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 7, 6, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 8, 7, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 9, 8, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 0xa, 9, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 0x20, 0xa, 0x1000115, -1, -1);
-    mUnk_04->func_02016704(1, 2, 0, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 3, 2, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 4, 3, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 5, 4, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 6, 5, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 7, 6, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 8, 7, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 9, 8, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 0xa, 9, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 0x20, 0xa, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 2, 0, 0x1000115, -1, -1);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d6cb0() {
-    mUnk_0c = mUnk_04->func_02018cb0(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
-    mUnk_04->func_02016f68(1, 0xb, mUnk_0c, 0);
+    mUnk_0c = mUnk_04->LoadObjFiles(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
+    mUnk_04->SetExtObjAnimation(1, 0xb, mUnk_0c, 0);
     mUnk_04->func_0201704c(1, 0xb);
-    mUnk_10 = mUnk_04->func_02018cb0(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
-    mUnk_04->func_02016f68(1, 0xc, mUnk_10, 0);
-    mUnk_14 = mUnk_04->func_02018cb0(1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
-    mUnk_04->func_02016f68(1, 0xd, mUnk_14, 0);
+    mUnk_10 = mUnk_04->LoadObjFiles(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
+    mUnk_04->SetExtObjAnimation(1, 0xc, mUnk_10, 0);
+    mUnk_14 = mUnk_04->LoadObjFiles(1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
+    mUnk_04->SetExtObjAnimation(1, 0xd, mUnk_14, 0);
     mUnk_04->func_0201704c(1, 0xd);
-    mUnk_18 = mUnk_04->func_02018cb0(1, 0xe06, 0xe05, 0xe07, 0xe08, -2, 1);
-    mUnk_04->func_02016f68(1, 0xe, mUnk_18, 0);
-    mUnk_1c = mUnk_04->func_02018cb0(1, 0xe4a, 0xe49, 0xe4b, 0xe4c, 2, 1);
-    mUnk_04->func_02016f68(1, 0xf, mUnk_1c, 0);
+    mUnk_18 = mUnk_04->LoadObjFiles(1, 0xe06, 0xe05, 0xe07, 0xe08, -2, 1);
+    mUnk_04->SetExtObjAnimation(1, 0xe, mUnk_18, 0);
+    mUnk_1c = mUnk_04->LoadObjFiles(1, 0xe4a, 0xe49, 0xe4b, 0xe4c, 2, 1);
+    mUnk_04->SetExtObjAnimation(1, 0xf, mUnk_1c, 0);
     mUnk_04->func_0201704c(1, 0xf);
-    mUnk_20 = mUnk_04->func_02018cb0(1, 0xe4e, 0xe4d, 0xe4f, 0xe50, -2, 1);
-    mUnk_04->func_02016f68(1, 0x10, mUnk_20, 0);
+    mUnk_20 = mUnk_04->LoadObjFiles(1, 0xe4e, 0xe4d, 0xe4f, 0xe50, -2, 1);
+    mUnk_04->SetExtObjAnimation(1, 0x10, mUnk_20, 0);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d6ee4() {
-    mUnk_04->func_02016750(1, 0, mUnk_08->GetMessage(0x10000fe, 0x19), 0x38, 0, 3, 1, 0);
-    mUnk_04->func_02016750(1, 1, mUnk_08->GetMessage(0x10000fe, 0x1a), 0x48, 0, 3, 1, 0);
-    mUnk_04->func_02016750(1, 4, mUnk_08->GetMessage(0x10000fe, 2), 0x28, 0, 1, 1, 0);
-    mUnk_04->func_02016750(1, 5, mUnk_08->GetMessage(0x10000fe, 5), 0x28, 0, 1, 1, 0);
-    mUnk_04->func_02016750(1, 6, mUnk_08->GetMessage(0x10000fe, 4), 0x28, 0, 1, 1, 0);
-    mUnk_04->func_02016750(1, 8, mUnk_08->GetMessage(0x10000fe, 1), 0x28, 0, 3, 1, 0);
-    mUnk_04->func_02016750(1, 0xa, mUnk_08->GetMessage(0x10000fe, 3), 0x28, 0, 3, 1, 0);
+    mUnk_04->PrintLabelText(1, 0, mUnk_08->GetMessage(0x10000fe, 0x19), 0x38, 0, 3, 1, 0);
+    mUnk_04->PrintLabelText(1, 1, mUnk_08->GetMessage(0x10000fe, 0x1a), 0x48, 0, 3, 1, 0);
+    mUnk_04->PrintLabelText(1, 4, mUnk_08->GetMessage(0x10000fe, 2), 0x28, 0, 1, 1, 0);
+    mUnk_04->PrintLabelText(1, 5, mUnk_08->GetMessage(0x10000fe, 5), 0x28, 0, 1, 1, 0);
+    mUnk_04->PrintLabelText(1, 6, mUnk_08->GetMessage(0x10000fe, 4), 0x28, 0, 1, 1, 0);
+    mUnk_04->PrintLabelText(1, 8, mUnk_08->GetMessage(0x10000fe, 1), 0x28, 0, 3, 1, 0);
+    mUnk_04->PrintLabelText(1, 0xa, mUnk_08->GetMessage(0x10000fe, 3), 0x28, 0, 3, 1, 0);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
-    mUnk_04->func_02016878(1, 2, 0);
-    mUnk_04->func_02016878(1, 3, 0);
-    mUnk_04->func_02016878(1, 7, 0);
-    mUnk_04->func_02016878(1, 9, 0);
-    mUnk_04->func_02016878(1, 32, 0);
+    mUnk_04->ClearLabel(1, 2, 0);
+    mUnk_04->ClearLabel(1, 3, 0);
+    mUnk_04->ClearLabel(1, 7, 0);
+    mUnk_04->ClearLabel(1, 9, 0);
+    mUnk_04->ClearLabel(1, 32, 0);
     Unk020bd32c *p = &data_020bd32c;
     UnkStruct_020bd37c *q = &data_020bd37c;
     Unk0205f25c *r = q->func_0205f25c(p->func_0205e3b0());
     s32 b = r->mUnk_32;
     s32 c = r->mUnk_30;
-    mUnk_04->func_02016750(1, 2, mUnk_08->GetMessage(0x0100010c, r->mUnk_2e), 32, 4, 1, 1, 1);
+    mUnk_04->PrintLabelText(1, 2, mUnk_08->GetMessage(0x0100010c, r->mUnk_2e), 32, 4, 1, 1, 1);
     s32 d = r->mUnk_40;
     if (d == 0xffff) {
         d = 0;
     }
-    mUnk_04->func_02019218(1, mUnk_0c, 0x143a, 0x1439, d * 2 + 0x143b, d * 2 + 0x143c, 1);
-    mUnk_04->func_02019218(1, mUnk_14, b * 4 + 0xe02, b * 4 + 0xe01, b * 4 + 0xe03, b * 4 + 0xe04, -2);
-    mUnk_04->func_02019218(1, mUnk_1c, c * 4 + 0xe4a, c * 4 + 0xe49, c * 4 + 0xe4b, c * 4 + 0xe4c, -2);
+    mUnk_04->ReloadObjFiles(1, mUnk_0c, 0x143a, 0x1439, d * 2 + 0x143b, d * 2 + 0x143c, 1);
+    mUnk_04->ReloadObjFiles(1, mUnk_14, b * 4 + 0xe02, b * 4 + 0xe01, b * 4 + 0xe03, b * 4 + 0xe04, -2);
+    mUnk_04->ReloadObjFiles(1, mUnk_1c, c * 4 + 0xe4a, c * 4 + 0xe49, c * 4 + 0xe4b, c * 4 + 0xe4c, -2);
     if (a1 != 0) {
         Unk0205f25c *s = q->func_0205f25c(a2);
         s32 e = func_02062858(a2);
         s32 f = s->mUnk_32;
         s32 g = s->mUnk_30;
-        mUnk_04->func_02016750(1, 3, mUnk_08->GetMessage(0x0100010c, s->mUnk_2e), 32, 0, 1, 1, 1);
+        mUnk_04->PrintLabelText(1, 3, mUnk_08->GetMessage(0x0100010c, s->mUnk_2e), 32, 0, 1, 1, 1);
         s32 h = s->mUnk_40;
         if (h == 0xffff) {
             h = 0;
         }
-        mUnk_04->func_02019218(1, mUnk_10, 0x143a, 0x1439, h * 2 + 0x143b, h * 2 + 0x143c, 1);
-        mUnk_04->func_02019218(1, mUnk_18, f * 4 + 0xe02, f * 4 + 0xe01, f * 4 + 0xe03, f * 4 + 0xe04, -2);
-        mUnk_04->func_02019218(1, mUnk_20, g * 4 + 0xe4a, g * 4 + 0xe49, g * 4 + 0xe4b, g * 4 + 0xe4c, -2);
-        mUnk_04->func_02016750(1, 7, mUnk_08->GetMessage(0x01000106, f + 1), 40, 0, 1, 1, 0);
-        mUnk_04->func_02016750(1, 9, mUnk_08->GetMessage(0x01000108, g + 1), 40, 0, 1, 1, 0);
+        mUnk_04->ReloadObjFiles(1, mUnk_10, 0x143a, 0x1439, h * 2 + 0x143b, h * 2 + 0x143c, 1);
+        mUnk_04->ReloadObjFiles(1, mUnk_18, f * 4 + 0xe02, f * 4 + 0xe01, f * 4 + 0xe03, f * 4 + 0xe04, -2);
+        mUnk_04->ReloadObjFiles(1, mUnk_20, g * 4 + 0xe4a, g * 4 + 0xe49, g * 4 + 0xe4b, g * 4 + 0xe4c, -2);
+        mUnk_04->PrintLabelText(1, 7, mUnk_08->GetMessage(0x01000106, f + 1), 40, 0, 1, 1, 0);
+        mUnk_04->PrintLabelText(1, 9, mUnk_08->GetMessage(0x01000108, g + 1), 40, 0, 1, 1, 0);
         s32 i = p->func_0205e068(e);
         mUnk_24[0]->func_ov026_020d03c8(i);
         if (i == 5) {
-            mUnk_04->func_02016d6c(1, 17, 0);
-            mUnk_04->func_0201734c(1, 18, 143, mUnk_04->func_020174a8(1, 18));
+            mUnk_04->SetButtonVisible(1, 17, 0);
+            mUnk_04->SetComponentPosition(1, 18, 143, mUnk_04->GetComponentY(1, 18));
         } else {
-            mUnk_04->func_02016d6c(1, 17, 1);
-            mUnk_04->func_0201734c(1, 18, 157, mUnk_04->func_020174a8(1, 18));
+            mUnk_04->SetButtonVisible(1, 17, 1);
+            mUnk_04->SetComponentPosition(1, 18, 157, mUnk_04->GetComponentY(1, 18));
         }
         func_ov026_020d7cb0(0, i, i);
         s32 j = p->func_0205e0d0(e);
         mUnk_24[1]->func_ov026_020d03c8(j);
         if (j == 5) {
-            mUnk_04->func_02016d6c(1, 19, 0);
-            mUnk_04->func_0201734c(1, 20, 143, mUnk_04->func_020174a8(1, 20));
+            mUnk_04->SetButtonVisible(1, 19, 0);
+            mUnk_04->SetComponentPosition(1, 20, 143, mUnk_04->GetComponentY(1, 20));
         } else {
-            mUnk_04->func_02016d6c(1, 19, 1);
-            mUnk_04->func_0201734c(1, 20, 157, mUnk_04->func_020174a8(1, 20));
+            mUnk_04->SetButtonVisible(1, 19, 1);
+            mUnk_04->SetComponentPosition(1, 20, 157, mUnk_04->GetComponentY(1, 20));
         }
         func_ov026_020d7cb0(1, j, j);
         s32 k = p->func_0205e138(e);
         mUnk_24[2]->func_ov026_020d03c8(k);
         if (k == 5) {
-            mUnk_04->func_02016d6c(1, 21, 0);
-            mUnk_04->func_0201734c(1, 22, 143, mUnk_04->func_020174a8(1, 22));
+            mUnk_04->SetButtonVisible(1, 21, 0);
+            mUnk_04->SetComponentPosition(1, 22, 143, mUnk_04->GetComponentY(1, 22));
         } else {
-            mUnk_04->func_02016d6c(1, 21, 1);
-            mUnk_04->func_0201734c(1, 22, 157, mUnk_04->func_020174a8(1, 22));
+            mUnk_04->SetButtonVisible(1, 21, 1);
+            mUnk_04->SetComponentPosition(1, 22, 157, mUnk_04->GetComponentY(1, 22));
         }
         func_ov026_020d7cb0(2, k, k);
         struct Unkov026_020d7d48 *l = data_020bd4c0.func_0205f578(e);
@@ -263,20 +263,20 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
             u = 999;
         }
         mUnk_34->func_ov026_020d08d0(u, 0);
-        mUnk_04->func_02016750(1, 32, mUnk_08->GetMessage(0x010000fd, func_ov026_020d7db0(a2)), 0, 0, 11, 0, 0);
+        mUnk_04->PrintLabelText(1, 32, mUnk_08->GetMessage(0x010000fd, func_ov026_020d7db0(a2)), 0, 0, 11, 0, 0);
     } else {
         for (s32 i = 0; i < 3; i++) {
-            mUnk_04->func_02016d6c(1, i * 2 + 17, 1);
-            mUnk_04->func_0201734c(1, i * 2 + 18, 157, mUnk_04->func_020174a8(1, i * 2 + 18));
+            mUnk_04->SetButtonVisible(1, i * 2 + 17, 1);
+            mUnk_04->SetComponentPosition(1, i * 2 + 18, 157, mUnk_04->GetComponentY(1, i * 2 + 18));
             func_ov026_020d7cb0(i, 0, 0);
             mUnk_24[i]->func_ov026_020d0424(12);
         }
         mUnk_30->func_ov026_020d08d0(0, 0);
         mUnk_34->func_ov026_020d08d0(0, 0);
     }
-    mUnk_04->func_02016fb8(1, 12, a1);
-    mUnk_04->func_02016fb8(1, 14, a1);
-    mUnk_04->func_02016fb8(1, 16, a1);
+    mUnk_04->SetExtObjVisible(1, 12, a1);
+    mUnk_04->SetExtObjVisible(1, 14, a1);
+    mUnk_04->SetExtObjVisible(1, 16, a1);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -294,29 +294,29 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
     v2 = func_02062858(a1);
     mUnk_24[0]->func_ov026_020d03c8(a2);
     if (a2 == 5) {
-        mUnk_04->func_02016d6c(1, 0x11, 0);
-        mUnk_04->func_0201734c(1, 0x12, 0x8f, mUnk_04->func_020174a8(1, 0x12));
+        mUnk_04->SetButtonVisible(1, 0x11, 0);
+        mUnk_04->SetComponentPosition(1, 0x12, 0x8f, mUnk_04->GetComponentY(1, 0x12));
     } else {
-        mUnk_04->func_02016d6c(1, 0x11, 1);
-        mUnk_04->func_0201734c(1, 0x12, 0x9d, mUnk_04->func_020174a8(1, 0x12));
+        mUnk_04->SetButtonVisible(1, 0x11, 1);
+        mUnk_04->SetComponentPosition(1, 0x12, 0x9d, mUnk_04->GetComponentY(1, 0x12));
     }
     func_ov026_020d7cb0(0, v1->func_0205e068(v2), a2);
     mUnk_24[1]->func_ov026_020d03c8(a3);
     if (a3 == 5) {
-        mUnk_04->func_02016d6c(1, 0x13, 0);
-        mUnk_04->func_0201734c(1, 0x14, 0x8f, mUnk_04->func_020174a8(1, 0x14));
+        mUnk_04->SetButtonVisible(1, 0x13, 0);
+        mUnk_04->SetComponentPosition(1, 0x14, 0x8f, mUnk_04->GetComponentY(1, 0x14));
     } else {
-        mUnk_04->func_02016d6c(1, 0x13, 1);
-        mUnk_04->func_0201734c(1, 0x14, 0x9d, mUnk_04->func_020174a8(1, 0x14));
+        mUnk_04->SetButtonVisible(1, 0x13, 1);
+        mUnk_04->SetComponentPosition(1, 0x14, 0x9d, mUnk_04->GetComponentY(1, 0x14));
     }
     func_ov026_020d7cb0(1, v1->func_0205e0d0(v2), a3);
     mUnk_24[2]->func_ov026_020d03c8(a4);
     if (a4 == 5) {
-        mUnk_04->func_02016d6c(1, 0x15, 0);
-        mUnk_04->func_0201734c(1, 0x16, 0x8f, mUnk_04->func_020174a8(1, 0x16));
+        mUnk_04->SetButtonVisible(1, 0x15, 0);
+        mUnk_04->SetComponentPosition(1, 0x16, 0x8f, mUnk_04->GetComponentY(1, 0x16));
     } else {
-        mUnk_04->func_02016d6c(1, 0x15, 1);
-        mUnk_04->func_0201734c(1, 0x16, 0x9d, mUnk_04->func_020174a8(1, 0x16));
+        mUnk_04->SetButtonVisible(1, 0x15, 1);
+        mUnk_04->SetComponentPosition(1, 0x16, 0x9d, mUnk_04->GetComponentY(1, 0x16));
     }
     func_ov026_020d7cb0(2, v1->func_0205e138(v2), a4);
     v6 = data_020bd4c0.func_0205f578(v2);
@@ -337,21 +337,21 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d7b70() {
-    mUnk_04->func_02016fb8(1, 0xc, 0);
-    mUnk_04->func_02016fb8(1, 0xe, 0);
-    mUnk_04->func_02016fb8(1, 0x10, 0);
+    mUnk_04->SetExtObjVisible(1, 0xc, 0);
+    mUnk_04->SetExtObjVisible(1, 0xe, 0);
+    mUnk_04->SetExtObjVisible(1, 0x10, 0);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d7bb8(s32 a1) {
     s32 v1;
-    class UnkStruct_02016094 *v2;
+    class MenuManager *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
         v2 = mUnk_04;
         if (v1 == a1) {
-            v2->func_02016900(1, v1);
+            v2->QueueScreenCopy(1, v1);
         } else {
-            v2->func_02016900(1, v1 + 3);
+            v2->QueueScreenCopy(1, v1 + 3);
         }
     }
 }
@@ -382,14 +382,14 @@ void CMultiPlayPartnerInfo::func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
 
-    mUnk_04->func_02016900(1, (a1 + 1) * 6);
+    mUnk_04->QueueScreenCopy(1, (a1 + 1) * 6);
     if (a2 > 0) {
-        mUnk_04->func_02016900(1, (a1 * 6 + 6) + a2);
+        mUnk_04->QueueScreenCopy(1, (a1 * 6 + 6) + a2);
     }
     v2 = a1 + (a1 << 2) + 0x30;
     for (s32 v1 = 0; v1 < 5; v1++) {
         v3 = v1 >= a2 && v1 < a3;
-        mUnk_04->func_02016d6c(1, v2 + v1, v3);
+        mUnk_04->SetButtonVisible(1, v2 + v1, v3);
     }
 }
 

@@ -38,7 +38,7 @@ void CCaptureUpperPokemonScreen::func_v4() {
     mUnk_10 = gMessageFiles.FindOrLoad(0x1000108);
     mUnk_14 = gMessageFiles.FindOrLoad(0x1000109);
     mUnk_18 = gMessageFiles.FindOrLoad(0x100003d);
-    mUnk_54.func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
+    mUnk_54.Init(1, data_ov003_0211e224->func_ov003_020d4088());
     mUnk_23e0 = 0;
 }
 
@@ -71,24 +71,24 @@ void CCaptureUpperPokemonScreen::func_v6() {
         v1++;
     } while (v1 < 5);
     func_0206063c(&mUnk_1c, 0);
-    mUnk_54.func_02017d5c();
+    mUnk_54.Release();
 }
 
 s32 CCaptureUpperPokemonScreen::func_v7() {
-    mUnk_54.func_02017f4c(0x1000);
+    mUnk_54.Update(0x1000);
     return -2;
 }
 
 void CCaptureUpperPokemonScreen::func_v8() {
-    mUnk_54.func_020182e8();
+    mUnk_54.Draw();
 }
 
 void CCaptureUpperPokemonScreen::func_v9() {
-    mUnk_54.func_0201831c();
+    mUnk_54.NopMenuManager();
 }
 
 void CCaptureUpperPokemonScreen::func_v10() {
-    mUnk_54.func_02018320();
+    mUnk_54.ArrangeText();
 }
 
 void UnkStruct_ov003_020d9b80::func_ov003_020d9b80() {
@@ -133,27 +133,27 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
     switch (mUnk_148) {
         case 0:
             if (mUnk_14c->TryFinishLoad() != 0 && mUnk_150->TryFinishLoad() != 0) {
-                mUnk_e4->func_02018354(1, 0x136d, 0x3900, 0x1400, 0, 1, 0);
+                mUnk_e4->StartLoadMenu(1, 0x136d, 0x3900, 0x1400, 0, 1, 0);
                 mUnk_148 = 1;
             }
             break;
         case 1:
-            if (mUnk_e4->func_0201849c()) {
-                mUnk_e4->func_02016dfc(1, 0, 3);
-                mUnk_e4->func_02016dfc(1, 1, 3);
-                mUnk_e4->func_02016dfc(1, 2, 3);
-                mUnk_e4->func_02016dfc(1, 3, 3);
-                mUnk_e4->func_02016dfc(1, 4, 3);
-                mUnk_e4->func_02016dfc(1, 5, 3);
-                mUnk_e4->func_02016dfc(1, 6, 3);
-                mUnk_e4->func_02016dfc(1, 7, 3);
+            if (mUnk_e4->AdvanceMenuLoad()) {
+                mUnk_e4->SetButtonPriority(1, 0, 3);
+                mUnk_e4->SetButtonPriority(1, 1, 3);
+                mUnk_e4->SetButtonPriority(1, 2, 3);
+                mUnk_e4->SetButtonPriority(1, 3, 3);
+                mUnk_e4->SetButtonPriority(1, 4, 3);
+                mUnk_e4->SetButtonPriority(1, 5, 3);
+                mUnk_e4->SetButtonPriority(1, 6, 3);
+                mUnk_e4->SetButtonPriority(1, 7, 3);
                 for (s32 i = mUnk_00; i < 8; i++) {
-                    mUnk_e4->func_02016d6c(1, i, 0);
-                    mUnk_e4->func_02016d6c(1, i + 8, 0);
+                    mUnk_e4->SetButtonVisible(1, i, 0);
+                    mUnk_e4->SetButtonVisible(1, i + 8, 0);
                 }
                 for (s32 i = 0; i < mUnk_00; i++) {
                     v1 = mUnk_44[i] * 4;
-                    mUnk_e8[i] = mUnk_e4->func_02018cb0(1, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 1, 1);
+                    mUnk_e8[i] = mUnk_e4->LoadObjFiles(1, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 1, 1);
                 }
                 for (s32 i = 0; i < mUnk_00; i++) {
                     v1 = mUnk_64[i] * 4;
@@ -162,8 +162,8 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
                     s32 v4 = v1 + 0xe4b;
                     s32 v5 = v1 + 0xe4c;
                     s32 v6 = i == 0 ? 2 : -2;
-                    mUnk_108[i] = mUnk_e4->func_02018cb0(1, v2, v3, v4, v5, v6, 1);
-                    mUnk_e4->func_02016c84(1, i + 8, mUnk_84[i]);
+                    mUnk_108[i] = mUnk_e4->LoadObjFiles(1, v2, v3, v4, v5, v6, 1);
+                    mUnk_e4->SetButtonAnimation(1, i + 8, mUnk_84[i]);
                 }
                 for (s32 i = 0; i < mUnk_00; i++) {
                     v1 = mUnk_a4[i] * 4;
@@ -172,26 +172,27 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
                     s32 v4 = v1 + 0xe03;
                     s32 v5 = v1 + 0xe04;
                     s32 v6 = i == 0 ? 2 : -2;
-                    mUnk_128[i] = mUnk_e4->func_02018cb0(1, v2, v3, v4, v5, v6, 1);
+                    mUnk_128[i] = mUnk_e4->LoadObjFiles(1, v2, v3, v4, v5, v6, 1);
                 }
                 mUnk_148 = 2;
             }
             break;
         case 2:
-            if (mUnk_e4->func_02018fc4()) {
+            if (mUnk_e4->AdvanceObjLoads()) {
                 MessageFiles *v2 = &gMessageFiles;
                 for (s32 i = 0; i < mUnk_00; i++) {
-                    mUnk_e4->func_02016f68(1, i + 0x20, mUnk_e8[i], 0);
+                    mUnk_e4->SetExtObjAnimation(1, i + 0x20, mUnk_e8[i], 0);
                 }
                 for (s32 i = 0; i < mUnk_00; i++) {
-                    mUnk_e4->func_02016f68(1, i + 0x10, mUnk_108[i], 0);
+                    mUnk_e4->SetExtObjAnimation(1, i + 0x10, mUnk_108[i], 0);
                 }
                 for (s32 i = 0; i < mUnk_00; i++) {
-                    mUnk_e4->func_02016f68(1, i + 0x18, mUnk_128[i], 0);
+                    mUnk_e4->SetExtObjAnimation(1, i + 0x18, mUnk_128[i], 0);
                 }
-                mUnk_e4->func_02016704(1, 0x29, 0, 0x1000115, -1, -1);
+                mUnk_e4->InitLabelTextBox(1, 0x29, 0, 0x1000115, -1, -1);
                 for (s32 i = 0; i < mUnk_00; i++) {
-                    mUnk_e4->func_02016750(1, 0x29, v2->GetMessage(0x100010c, mUnk_04[i]), 0x29, i * 0x16 - 1, 1, 1, 1);
+                    mUnk_e4->PrintLabelText(1, 0x29, v2->GetMessage(0x100010c, mUnk_04[i]), 0x29, i * 0x16 - 1, 1, 1,
+                                            1);
                 }
                 if (mUnk_00 < 8) {
                     func_02060044(7, 0);
@@ -218,7 +219,7 @@ void CCaptureUpperPartyScreen::func_v3() {
 }
 
 void CCaptureUpperPartyScreen::func_v4() {
-    mUnk_15c.func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
+    mUnk_15c.Init(1, data_ov003_0211e224->func_ov003_020d4088());
     mUnk_24e4 = 0;
 }
 
@@ -237,22 +238,22 @@ s32 CCaptureUpperPartyScreen::func_v5() {
 
 void CCaptureUpperPartyScreen::func_v6() {
     func_02060010(&mUnk_08);
-    mUnk_15c.func_02017d5c();
+    mUnk_15c.Release();
 }
 
 s32 CCaptureUpperPartyScreen::func_v7() {
-    mUnk_15c.func_02017f4c(0x1000);
+    mUnk_15c.Update(0x1000);
     return -2;
 }
 
 void CCaptureUpperPartyScreen::func_v8() {
-    mUnk_15c.func_020182e8();
+    mUnk_15c.Draw();
 }
 
 void CCaptureUpperPartyScreen::func_v9() {
-    mUnk_15c.func_0201831c();
+    mUnk_15c.NopMenuManager();
 }
 
 void CCaptureUpperPartyScreen::func_v10() {
-    mUnk_15c.func_02018320();
+    mUnk_15c.ArrangeText();
 }

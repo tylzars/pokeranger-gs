@@ -40,8 +40,8 @@ void Unkov026_020d1cd4Z::func_ov026_020d1898() {
         case 0:
             break;
         case 1: {
-            s32 a = mUnk_04->func_02017408(mUnk_08, mUnk_0c);
-            s32 b = mUnk_04->func_02017408(mUnk_08, mUnk_10);
+            s32 a = mUnk_04->GetComponentX(mUnk_08, mUnk_0c);
+            s32 b = mUnk_04->GetComponentX(mUnk_08, mUnk_10);
             if (a == 0 && b == 0x98) {
                 func_ov026_020d1cd4(2);
             }
@@ -52,8 +52,8 @@ void Unkov026_020d1cd4Z::func_ov026_020d1898() {
                 mUnk_24++;
             } else {
                 mUnk_00->func_020624f8(0xf5);
-                mUnk_04->func_02016c84(mUnk_08, mUnk_0c, 0);
-                mUnk_04->func_02016c84(mUnk_08, mUnk_10, 2);
+                mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 0);
+                mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 2);
                 func_ov026_020d1cd4(3);
             }
             break;
@@ -69,10 +69,10 @@ void Unkov026_020d1cd4Z::func_ov026_020d1898() {
                     s32 c = b->mX;
                     s32 d = b->mY;
                     if (mUnk_2c.func_ov016_020d0b0c_inline4(c, d)) {
-                        mUnk_04->func_02016c84(mUnk_08, mUnk_0c, 1);
+                        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 1);
                         mUnk_28 = 0;
                     } else if (mUnk_3c.func_ov016_020d0b0c_inline4(c, d)) {
-                        mUnk_04->func_02016c84(mUnk_08, mUnk_10, 3);
+                        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 3);
                         mUnk_28 = 1;
                     }
                 }
@@ -85,21 +85,21 @@ void Unkov026_020d1cd4Z::func_ov026_020d1898() {
                     func_ov026_020d1ce4(0);
                 } else {
                     mUnk_28 = 3;
-                    mUnk_04->func_02016c84(mUnk_08, mUnk_0c, 0);
-                    mUnk_04->func_02016c84(mUnk_08, mUnk_10, 2);
+                    mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 0);
+                    mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 2);
                 }
             }
             break;
         }
         case 4:
             if (mUnk_24 >= 0xf) {
-                s32 a = mUnk_04->func_02017408(mUnk_08, mUnk_0c);
-                s32 b = mUnk_04->func_02017408(mUnk_08, mUnk_10);
+                s32 a = mUnk_04->GetComponentX(mUnk_08, mUnk_0c);
+                s32 b = mUnk_04->GetComponentX(mUnk_08, mUnk_10);
                 if (a == -0x68) {
-                    mUnk_04->func_020175b4(mUnk_08, mUnk_10, 0x100, mUnk_18, 0xa);
+                    mUnk_04->StartComponentMove(mUnk_08, mUnk_10, 0x100, mUnk_18, 0xa);
                     func_ov026_020d1cd4(5);
                 } else if (b == 0x100) {
-                    mUnk_04->func_020175b4(mUnk_08, mUnk_0c, -0x68, mUnk_14, 0xa);
+                    mUnk_04->StartComponentMove(mUnk_08, mUnk_0c, -0x68, mUnk_14, 0xa);
                     func_ov026_020d1cd4(5);
                 }
             } else {
@@ -107,8 +107,8 @@ void Unkov026_020d1cd4Z::func_ov026_020d1898() {
             }
             break;
         case 5: {
-            s32 a = mUnk_04->func_02017408(mUnk_08, mUnk_0c);
-            s32 b = mUnk_04->func_02017408(mUnk_08, mUnk_10);
+            s32 a = mUnk_04->GetComponentX(mUnk_08, mUnk_0c);
+            s32 b = mUnk_04->GetComponentX(mUnk_08, mUnk_10);
             if (a == -0x68 && b == 0x100) {
                 mUnk_00->func_v14(mUnk_1c == mUnk_0c ? 2 : 3);
                 func_ov026_020d1cd4(0);
@@ -125,13 +125,13 @@ void Unkov026_020d1cd4Z::func_ov026_020d1cd4(s32 a1) {
 
 void Unkov026_020d1cd4Z::func_ov026_020d1ce4(s32 a1) {
     if (a1 != 0) {
-        mUnk_04->func_02016c84(mUnk_08, mUnk_0c, 1);
-        mUnk_04->func_020175b4(mUnk_08, mUnk_10, 0x100, mUnk_18, 0xa);
+        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 1);
+        mUnk_04->StartComponentMove(mUnk_08, mUnk_10, 0x100, mUnk_18, 0xa);
         mUnk_1c = mUnk_0c;
         mUnk_00->func_v14(0);
     } else {
-        mUnk_04->func_02016c84(mUnk_08, mUnk_10, 3);
-        mUnk_04->func_020175b4(mUnk_08, mUnk_0c, -0x68, mUnk_14, 0xa);
+        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 3);
+        mUnk_04->StartComponentMove(mUnk_08, mUnk_0c, -0x68, mUnk_14, 0xa);
         mUnk_1c = mUnk_10;
         mUnk_00->func_v14(1);
     }

@@ -51,7 +51,7 @@ public:
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24;
     /* 0028 */ s32 mUnk_28;
-    /* 002c */ UnkStruct_02016094 mUnk_2c;
+    /* 002c */ MenuManager mUnk_2c;
     /* 23b4 */ s32 mUnk_23b4[500];
     /* 2b84 */ s32 mUnk_2b84;
     /* 2b88 */ s32 mUnk_2b88;

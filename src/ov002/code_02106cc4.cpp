@@ -179,19 +179,19 @@ s32 CFieldUpperNormal::func_v5() {
     switch (mUnk_23f4) {
         case 0: {
             DC_StoreAll();
-            mUnk_08.func_0201620c(1, 0);
+            mUnk_08.Init(1, 0);
             CMenu *p = mUnk_23fc;
             if (p != 0) {
                 delete p;
                 mUnk_23fc = 0;
             }
             func_v15();
-            mUnk_08.func_02018354(1, 0x1358, 0, 0x1c00, 0xc, 0, 0);
+            mUnk_08.StartLoadMenu(1, 0x1358, 0, 0x1c00, 0xc, 0, 0);
             mUnk_23f4 = 1;
             mUnk_240c = 0;
         }
         case 1:
-            if (mUnk_08.func_0201849c() == 0) {
+            if (mUnk_08.AdvanceMenuLoad() == 0) {
                 break;
             }
             func_ov002_021077b8();
@@ -213,8 +213,8 @@ s32 CFieldUpperNormal::func_v5() {
             mUnk_23e8->func_v5(0x65, 2, 0xa0, 0x90);
             mUnk_23f4 = 0x66;
         case 0x66:
-            mUnk_08.func_02016704(1, 0, 0, 0x1000115, -1, -1);
-            mUnk_08.func_02016704(1, 1, 1, 0x1000115, -1, -1);
+            mUnk_08.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
+            mUnk_08.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
             func_ov002_02107cd8();
             mUnk_23f4 = 2;
             func_ov002_0210779c(data_020bd32c.mUnk_08_1);
@@ -264,7 +264,7 @@ void CFieldUpperNormal::func_v6() {
         mUnk_23e8 = 0;
     }
     mUnk_23f4 = 0;
-    mUnk_08.func_02017d5c();
+    mUnk_08.Release();
 }
 
 void CFieldUpperNormal::func_v17(s32 a1, s32 a2) {
@@ -295,7 +295,7 @@ s32 CFieldUpperNormal::func_v7() {
         v4 = func_ov002_02108184();
         func_ov002_021075b0((v3->mUnk_00 >> 0xc) / v4, (v3->mUnk_04 >> 0xc) / v4, v4);
     }
-    mUnk_08.func_02017f4c(0x1000);
+    mUnk_08.Update(0x1000);
     func_ov002_02107f5c();
     if (mUnk_23e8 != 0) {
         func_020411ac();
@@ -304,7 +304,7 @@ s32 CFieldUpperNormal::func_v7() {
 }
 
 void CFieldUpperNormal::func_v8() {
-    mUnk_08.func_020182e8();
+    mUnk_08.Draw();
     if (!mUnk_23e8) {
         return;
     }
@@ -346,12 +346,12 @@ void CFieldUpperNormal::func_v16() {
 
     v1 = data_ov002_021247b4.mUnk_04;
     v2 = data_ov002_021247b4.mUnk_00;
-    mUnk_08.func_02016d6c(1, 0xa, 1);
-    mUnk_08.func_0201734c(1, 0xa, v1, v2);
+    mUnk_08.SetButtonVisible(1, 0xa, 1);
+    mUnk_08.SetComponentPosition(1, 0xa, v1, v2);
 }
 
 void CFieldUpperNormal::func_ov002_0210779c(s32 a1) {
-    mUnk_08.func_02016fb8(1, 0xa, a1);
+    mUnk_08.SetExtObjVisible(1, 0xa, a1);
 }
 
 void CFieldUpperNormal::func_ov002_021077b8() {
@@ -362,7 +362,7 @@ void CFieldUpperNormal::func_ov002_021077b8() {
         v1 = 1;
     }
     mUnk_2878 =
-        mUnk_08.func_02018cb0(1, (v1 << 2) + 0xd8e, (v1 << 2) + 0xd8d, (v1 << 2) + 0xd8f, (v1 << 2) + 0xd90, 1, 1);
+        mUnk_08.LoadObjFiles(1, (v1 << 2) + 0xd8e, (v1 << 2) + 0xd8d, (v1 << 2) + 0xd8f, (v1 << 2) + 0xd90, 1, 1);
     func_ov002_02107a0c();
 }
 
@@ -375,15 +375,15 @@ s32 CFieldUpperNormal::func_ov002_0210783c() {
     s32 v4;
     s32 v5;
 
-    if (mUnk_08.func_02018fc4() != 0) {
-        mUnk_08.mUnk_27c[1].mUnk_fe0->func_0201a5f8(0x2c)->mUnk_04 = 0;
-        mUnk_08.func_02016f68(1, 0xa, mUnk_2878, 0);
+    if (mUnk_08.AdvanceObjLoads() != 0) {
+        mUnk_08.mScreens[1].mCurrentMenu->FindComponent(0x2c)->mVisible = 0;
+        mUnk_08.SetExtObjAnimation(1, 0xa, mUnk_2878, 0);
         v1 = &data_020bd32c;
         v2 = 0;
         for (; v2 < v1->func_0205cbb4(-1); v2++) {
             v3 = data_020bd37c.func_0205f25c(v1->func_0205cc5c(v2, -1));
-            mUnk_08.func_02016f68(1, data_ov002_021247d8[v2], mUnk_287c[v2], 0);
-            mUnk_08.func_02016f68(1, data_ov002_021247bc[v2], mUnk_2898[v2], 0);
+            mUnk_08.SetExtObjAnimation(1, data_ov002_021247d8[v2], mUnk_287c[v2], 0);
+            mUnk_08.SetExtObjAnimation(1, data_ov002_021247bc[v2], mUnk_2898[v2], 0);
             v4 = v3->mUnk_31;
             v5 = v1->func_0205ccf0(v2, -1) == 0x58010fff || (0xfff & (v1->func_0205ccf0(v2, -1) >> 0x10)) == 0x801 ||
                  (0xfff & (v1->func_0205ccf0(v2, -1) >> 0x10)) == 0x803;
@@ -407,14 +407,14 @@ void CFieldUpperNormal::func_ov002_02107a0c() {
         Unk0205f25c *v2 = (d->func_0205f25c(g->func_0205cc5c(i, -1)));
         if (v2) {
             s32 v3 = v2->mUnk_3c * 0x4;
-            mUnk_287c[i] = mUnk_08.func_02018cb0(1, v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1, 1);
+            mUnk_287c[i] = mUnk_08.LoadObjFiles(1, v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1, 1);
         }
     }
     s32 v5 = 3;
     s32 j;
     for (j = 0; j < g->func_0205cbb4(-1); j++) {
         s32 v6 = (d->func_0205f25c(g->func_0205cc5c(j, -1)))->mUnk_30 * 0x4;
-        mUnk_2898[j] = mUnk_08.func_02018cb0(1, v6 + 0xe4a, v6 + 0xe49, v6 + 0xe4b, v6 + 0xe4c, v5, 1);
+        mUnk_2898[j] = mUnk_08.LoadObjFiles(1, v6 + 0xe4a, v6 + 0xe49, v6 + 0xe4b, v6 + 0xe4c, v5, 1);
         v5 = -3;
     }
     for (; j < 7; j++) {
@@ -428,7 +428,7 @@ struct Unkov002_02107bb0Z {
 };
 
 static inline CMenu *func_ov002_02107bb0_inline(CFieldUpperNormal *a0) {
-    return a0->mUnk_08.mUnk_27c[1].mUnk_fe0;
+    return a0->mUnk_08.mScreens[1].mCurrentMenu;
 }
 
 void CFieldUpperNormal::func_ov002_02107bb0(s32 a1, s32 a2, s32 a3) {
@@ -441,35 +441,35 @@ void CFieldUpperNormal::func_ov002_02107bb0(s32 a1, s32 a2, s32 a3) {
     struct Unkov002_02107bb0Z sp0 = {2, 3, 4, 5, 6, 7, 8};
 
     v2 = func_ov002_02107bb0_inline(this);
-    v3 = v2->func_0201a5f8(sp1c.mUnk_00[a1]);
-    v4 = v2->func_0201a5f8(sp0.mUnk_00[a1]);
+    v3 = v2->FindComponent(sp1c.mUnk_00[a1]);
+    v4 = v2->FindComponent(sp0.mUnk_00[a1]);
     if (a2 < 0) {
-        v3->mUnk_04 = 0;
-        v4->mUnk_04 = 0;
+        v3->mVisible = 0;
+        v4->mVisible = 0;
     } else {
-        v4->mUnk_04 = 1;
-        v3->mUnk_04 = 1;
-        ((CMenuButton *) v3)->func_0201a96c(a2);
+        v4->mVisible = 1;
+        v3->mVisible = 1;
+        ((CMenuButton *) v3)->SetAnimation(a2);
     }
     if (a3 == 0) {
         return;
     }
-    v5 = v2->func_0201a5f8(0x2c);
-    v5->mUnk_04 = 1;
-    v6 = v4->mUnk_18;
-    v5->mUnk_14 = v4->mUnk_14;
-    v5->mUnk_18 = v6;
+    v5 = v2->FindComponent(0x2c);
+    v5->mVisible = 1;
+    v6 = v4->mY;
+    v5->mX = v4->mX;
+    v5->mY = v6;
 }
 
 void CFieldUpperNormal::func_ov002_02107c98() {
     CMenu *v1;
 
-    v1 = mUnk_08.mUnk_27c[1].mUnk_fe0;
-    v1->func_0201a6e0(0);
+    v1 = mUnk_08.mScreens[1].mCurrentMenu;
+    v1->QueueScreenCopy(0);
     if (data_020bd32c.func_0205c3a4(1) == 0) {
         return;
     }
-    v1->func_0201a6e0(9);
+    v1->QueueScreenCopy(9);
 }
 
 void CFieldUpperNormal::func_ov002_02107cd8() {
@@ -484,13 +484,13 @@ void CFieldUpperNormal::func_ov002_02107cd8() {
     }
     v3 = v2->func_v31()->mUnk_76;
     v4 = v2->func_v31()->mUnk_78;
-    mUnk_08.func_02016878(1, 0, 0);
-    mUnk_08.func_02016878(1, 1, 0);
+    mUnk_08.ClearLabel(1, 0, 0);
+    mUnk_08.ClearLabel(1, 1, 0);
     if (v3 != 0 && v3 >= 0) {
-        mUnk_08.func_02016750(1, 0, v1->GetMessage(0x100010a, v3), 0x38, 0, 7, 1, 0);
+        mUnk_08.PrintLabelText(1, 0, v1->GetMessage(0x100010a, v3), 0x38, 0, 7, 1, 0);
     }
     if (v4 != 0 && v4 >= 0) {
-        mUnk_08.func_02016750(1, 1, (v1->GetMessage(0x100010a, v4 + 0xd)), 0x38, 0, 1, 1, 0);
+        mUnk_08.PrintLabelText(1, 1, (v1->GetMessage(0x100010a, v4 + 0xd)), 0x38, 0, 1, 1, 0);
     }
     func_ov002_02107ebc();
 }
@@ -499,7 +499,7 @@ void CFieldUpperNormal::func_ov002_02107e00(s32 a1) {
     CMenu *v1;
     s32 v2;
 
-    v1 = mUnk_08.mUnk_27c[1].mUnk_fe0;
+    v1 = mUnk_08.mScreens[1].mCurrentMenu;
     v2 = -1;
     switch (a1) {
         case 0:
@@ -509,7 +509,7 @@ void CFieldUpperNormal::func_ov002_02107e00(s32 a1) {
             v2 = 7;
             break;
         case 2:
-            v1->func_0201a6e0(0xa);
+            v1->QueueScreenCopy(0xa);
             v2 = 5;
             break;
         case 3:
@@ -534,7 +534,7 @@ void CFieldUpperNormal::func_ov002_02107e00(s32 a1) {
     if (v2 == -1) {
         return;
     }
-    v1->func_0201a6e0(v2);
+    v1->QueueScreenCopy(v2);
 }
 
 void CFieldUpperNormal::func_ov002_02107ebc() {
@@ -557,20 +557,20 @@ void CFieldUpperNormal::func_ov002_02107ebc() {
         return;
     }
     v2 = ctx->func_v31()->mUnk_78;
-    v3 = mUnk_08.mUnk_27c[1].mUnk_fe0->func_0201a5f8(9);
+    v3 = mUnk_08.mScreens[1].mCurrentMenu->FindComponent(9);
     v4 = 1;
     if (v2 == 0 || v2 == 2 || v2 == 3) {
         v4 = 0;
     }
     if (v4 != 0 && v2 >= 0 && (u32) v2 < 0x3e) {
-        v3->mUnk_04 = 1;
+        v3->mVisible = 1;
         v5 = data_ov002_021247f4[v2 * 0x2];
         v6 = data_ov002_021247f4[(v2 << 1) + 1];
-        v3->mUnk_14 = v5;
-        v3->mUnk_18 = v6;
+        v3->mX = v5;
+        v3->mY = v6;
         return;
     }
-    v3->mUnk_04 = 0;
+    v3->mVisible = 0;
 }
 /* nothing reads it */
 s32 data_ov002_021299a0;
@@ -595,11 +595,11 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
     s32 v17;
 
     s32 sp10[8] = {36, 37, 38, 39, 40, 41, 42, 43};
-    v2 = mUnk_08.mUnk_27c[1].mUnk_fe0;
+    v2 = mUnk_08.mScreens[1].mCurrentMenu;
     if (v2 == 0) {
         return;
     }
-    v3 = v2->func_0201a5f8(0xa);
+    v3 = v2->FindComponent(0xa);
     if (v3 == 0 || (v1 = data_ov002_021260e0) == 0) {
         return;
     }
@@ -625,20 +625,20 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
                 default:
                     continue;
             }
-            v15 = (CMenuButton *) v2->func_0201a5f8(sp10[v10]);
+            v15 = (CMenuButton *) v2->FindComponent(sp10[v10]);
             s32 x = v12->func_v11()->mUnk_00;
             s32 y = v12->func_v11()->mUnk_04;
             v17 = (x >> 0xc) / v7 + 8 - mUnk_23ec;
-            v17 += v3->mUnk_14;
+            v17 += v3->mX;
             v18 = (y >> 0xc) / v7 + 8 - mUnk_23f0;
-            v18 += v3->mUnk_18;
+            v18 += v3->mY;
             if (v17 >= 0x69 && v18 >= 4 && v17 <= 0xfd && v18 <= 0x8d) {
-                v15->mUnk_04 = 1;
-                v15->func_0201a96c(v14);
-                v15->mUnk_34.mPriority = 2;
-                v15->mUnk_14 = v17;
+                v15->mVisible = 1;
+                v15->SetAnimation(v14);
+                v15->mCell.mPriority = 2;
+                v15->mX = v17;
                 v10++;
-                v15->mUnk_18 = v18;
+                v15->mY = v18;
                 if (v10 >= 8) {
                     break;
                 }
@@ -646,8 +646,8 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
         }
     }
     for (; v10 < 8; v10++) {
-        v20 = v2->func_0201a5f8(sp10[v10]);
-        v20->mUnk_04 = 0;
+        v20 = v2->FindComponent(sp10[v10]);
+        v20->mVisible = 0;
     }
 }
 

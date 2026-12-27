@@ -40,48 +40,48 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-UnkStruct_02016094::UnkStruct_02016094() {
-    s32 v1;
-    s32 v2;
+MenuManager::MenuManager() {
+    s32 screen;
+    s32 bgNumber;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        mUnk_27c[v1].mUnk_00 = 0;
-        mUnk_27c[v1].mUnk_04 = 0;
-        mUnk_27c[v1].mUnk_3c8 = 0;
-        mUnk_27c[v1].mUnk_3cc = 0;
-        mUnk_27c[v1].mUnk_3d0 = 0;
-        mUnk_27c[v1].mUnk_3d4 = 0;
-        mUnk_27c[v1].mUnk_fd8 = 0;
-        mUnk_27c[v1].mUnk_fdc = 0;
-        mUnk_27c[v1].mUnk_fe0 = 0;
-        for (v2 = 0; v2 < 4; v2++) {
-            mUnk_27c[v1].mUnk_fe4[v2].mUnk_00 = 0;
-            mUnk_27c[v1].mUnk_fe4[v2].mUnk_0c = 0;
-            mUnk_27c[v1].mUnk_fe4[v2].mUnk_10 = 0;
+    for (screen = 0; screen < 2; screen++) {
+        mScreens[screen].mObjText = NULL;
+        mScreens[screen].mBgText = NULL;
+        mScreens[screen].mNextCharOffset = 0;
+        mScreens[screen].mObjTextOffset = 0;
+        mScreens[screen].mBgTextOffset = 0;
+        mScreens[screen].mNextPaletteOffset = 0;
+        mScreens[screen].mMenuCount = 0;
+        mScreens[screen].mMenus = NULL;
+        mScreens[screen].mCurrentMenu = NULL;
+        for (bgNumber = 0; bgNumber < 4; bgNumber++) {
+            mScreens[screen].mBgScrolls[bgNumber].mIsScrolling = FALSE;
+            mScreens[screen].mBgScrolls[bgNumber].mScrollX = 0;
+            mScreens[screen].mBgScrolls[bgNumber].mScrollY = 0;
         }
     }
-    mUnk_2364 = 0;
+    mScrollList = NULL;
 }
 
-UnkStruct_02016148::UnkStruct_02016148() {}
+MenuScreenData::MenuScreenData() {}
 
-UnkStruct_02016148::~UnkStruct_02016148() {}
+MenuScreenData::~MenuScreenData() {}
 
-UnkStruct_02016094::~UnkStruct_02016094() {
-    func_02017d5c();
+MenuManager::~MenuManager() {
+    Release();
 }
 
-void UnkStruct_02016094::func_0201620c(u32 a1, s32 a2) {
-    s32 v1;
-    struct UnkStruct_02016148 *v2;
-    s32 v3;
-    u32 v4;
+void MenuManager::Init(u32 menuCount, s32 keepsBgRegisters) {
+    s32 screen;
+    struct MenuScreenData *menuScreen;
+    s32 menuBytes;
+    u32 i;
 
-    mUnk_278 = a2;
-    func_02017d5c();
-    mUnk_2368[1] = func_02016040;
-    mUnk_2368[2] = func_0201605c;
-    mUnk_2368[3] = func_02016078;
+    mKeepsBgRegisters = keepsBgRegisters;
+    Release();
+    mComponentFactories[MENU_KIND_BUTTON] = func_02016040;
+    mComponentFactories[MENU_KIND_LABEL] = func_0201605c;
+    mComponentFactories[MENU_KIND_EXT_OBJ] = func_02016078;
     reg_G2S_DB_WIN0H = 0;
     reg_G2S_DB_WIN0V = 0xc0;
     reg_G2S_DB_WIN1H = 0;
@@ -92,7 +92,7 @@ void UnkStruct_02016094::func_0201620c(u32 a1, s32 a2) {
     reg_G2_WIN1H = 0;
     reg_G2_WIN1V = 0xc0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
-    if (mUnk_278 == 0) {
+    if (mKeepsBgRegisters == FALSE) {
         reg_G2_BG0OFS = 0;
         reg_G2_BG1OFS = 0;
         reg_G2_BG2OFS = 0;
@@ -102,236 +102,238 @@ void UnkStruct_02016094::func_0201620c(u32 a1, s32 a2) {
         reg_G2S_DB_BG2OFS = 0;
         reg_G2S_DB_BG3OFS = 0;
     }
-    v1 = 0;
-    v2 = mUnk_27c;
-    v3 = a1 << 2;
-    for (; v1 < 2; v1++) {
-        if (a1 != 0) {
-            v2->mUnk_fdc = new CMenu *[a1];
-            for (v4 = 0; v4 < a1; v4++) {
-                v2->mUnk_fdc[v4] = 0;
+    screen = 0;
+    menuScreen = mScreens;
+    menuBytes = menuCount << 2;
+    for (; screen < 2; screen++) {
+        if (menuCount != 0) {
+            menuScreen->mMenus = new CMenu *[menuCount];
+            for (i = 0; i < menuCount; i++) {
+                menuScreen->mMenus[i] = NULL;
             }
-            v2->mUnk_fd8 = a1;
+            menuScreen->mMenuCount = menuCount;
         }
-        v2++;
+        menuScreen++;
     }
-    mUnk_274 = 1;
+    mAdvancesBgTextOffset = TRUE;
 }
 
-void UnkStruct_02016094::func_0201633c(s32 a1, s32 a2, s32 a3) {
-    struct UnkStruct_02016148 *v1;
-    COBJText *v2;
+void MenuManager::CreateObjText(s32 screen, s32 boxCount, s32 charOffset) {
+    struct MenuScreenData *menuScreen;
+    COBJText *objText;
 
-    if (a2 == 0) {
-        mUnk_270 = 2;
+    if (boxCount == 0) {
+        mTextPaletteState = MENU_PALETTE_DONE;
         return;
     }
-    v1 = &mUnk_27c[a1];
-    v2 = new COBJText;
-    v1->mUnk_00 = v2;
-    v2->InitBoxes(a2);
-    v1->mUnk_3cc = a3;
-    mUnk_270 = 0;
-    func_020164b0(a1);
+    menuScreen = &mScreens[screen];
+    objText = new COBJText;
+    menuScreen->mObjText = objText;
+    objText->InitBoxes(boxCount);
+    menuScreen->mObjTextOffset = charOffset;
+    mTextPaletteState = MENU_PALETTE_FIRST_ROW;
+    UploadObjTextPalettes(screen);
 }
 
-void UnkStruct_02016094::func_020163b0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct UnkStruct_02016148 *v1;
-    CBGText *v2;
-    CBGText *v3;
+void MenuManager::CreateBgText(s32 screen, s32 boxCount, s32 charOffset, s32 scrBase, s32 charBase, s32 bgNumber) {
+    struct MenuScreenData *menuScreen;
+    CBGText *bgText;
+    CBGText *text;
 
-    if (a2 == 0) {
-        mUnk_270 = 2;
+    if (boxCount == 0) {
+        mTextPaletteState = MENU_PALETTE_DONE;
         return;
     }
-    v1 = &mUnk_27c[a1];
-    v2 = new CBGText;
-    v1->mUnk_04 = v2;
-    v2->SetupBg(a6 + (a1 << 2), a4, a5);
-    v3 = v1->mUnk_04;
-    v3->InitBoxes(a2);
-    v1->mUnk_3d0 = a3;
-    mUnk_270 = 0;
-    func_020165d8(a1);
+    menuScreen = &mScreens[screen];
+    bgText = new CBGText;
+    menuScreen->mBgText = bgText;
+    bgText->SetupBg(bgNumber + (screen << 2), scrBase, charBase);
+    text = menuScreen->mBgText;
+    text->InitBoxes(boxCount);
+    menuScreen->mBgTextOffset = charOffset;
+    mTextPaletteState = MENU_PALETTE_FIRST_ROW;
+    UploadBgTextPalettes(screen);
 }
 
-void UnkStruct_02016094::func_0201643c(s32 a1, s32 a2) {
-    func_0201633c(a1, (*mUnk_27c[a1].mUnk_fdc)->mUnk_34, a2);
+void MenuManager::CreateMenuObjText(s32 screen, s32 charOffset) {
+    CreateObjText(screen, (*mScreens[screen].mMenus)->mObjLabelCount, charOffset);
 }
 
-void UnkStruct_02016094::func_02016468(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_020163b0(a1, (*mUnk_27c[a1].mUnk_fdc)->mUnk_30, a2, a3, a4, a5);
+void MenuManager::CreateMenuBgText(s32 screen, s32 charOffset, s32 scrBase, s32 charBase, s32 bgNumber) {
+    CreateBgText(screen, (*mScreens[screen].mMenus)->mBgLabelCount, charOffset, scrBase, charBase, bgNumber);
 }
 
-void UnkStruct_02016094::func_020164b0(s32 a1) {
+void MenuManager::UploadObjTextPalettes(s32 screen) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        gPaletteFiles.UploadRowByFileId(1, a1, 0xe, 0x1000117);
-        gPaletteFiles.UploadRowByFileId(1, a1, 0xf, 0x1000116);
+        gPaletteFiles.UploadRowByFileId(1, screen, 0xe, 0x1000117);
+        gPaletteFiles.UploadRowByFileId(1, screen, 0xf, 0x1000116);
         return;
     }
-    gPaletteFiles.UploadRowByFileId(1, a1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(1, screen, 0xe, 0x1000117);
 }
 
-s32 UnkStruct_02016094::func_02016538() {
-    s32 v1;
+BOOL MenuManager::AdvanceObjTextPalettes() {
+    s32 state;
 
-    v1 = mUnk_270;
-    switch (v1) {
-        case 0:
+    state = mTextPaletteState;
+    switch (state) {
+        case MENU_PALETTE_FIRST_ROW:
             if (gPaletteFiles.IsReady() != 0) {
-                mUnk_270 = 1;
-                gPaletteFiles.UploadRowByFileId(1, mUnk_254, 0xf, 0x1000116);
+                mTextPaletteState = MENU_PALETTE_SECOND_ROW;
+                gPaletteFiles.UploadRowByFileId(1, mLoadScreen, 0xf, 0x1000116);
             }
-            return 0;
-        case 1:
+            return FALSE;
+        case MENU_PALETTE_SECOND_ROW:
             if (gPaletteFiles.IsReady() == 0) {
-                return 0;
+                return FALSE;
             }
-            mUnk_270 = 2;
-            return 1;
+            mTextPaletteState = MENU_PALETTE_DONE;
+            return TRUE;
         default:
-            return 1;
+            return TRUE;
     }
 }
 
-void UnkStruct_02016094::func_020165d8(s32 a1) {
+void MenuManager::UploadBgTextPalettes(s32 screen) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        gPaletteFiles.UploadRowByFileId(0, a1, 0xe, 0x1000117);
-        gPaletteFiles.UploadRowByFileId(0, a1, 0xf, 0x1000116);
+        gPaletteFiles.UploadRowByFileId(0, screen, 0xe, 0x1000117);
+        gPaletteFiles.UploadRowByFileId(0, screen, 0xf, 0x1000116);
         return;
     }
-    gPaletteFiles.UploadRowByFileId(0, a1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(0, screen, 0xe, 0x1000117);
 }
 
-s32 UnkStruct_02016094::func_02016660() {
-    s32 v1;
+BOOL MenuManager::AdvanceBgTextPalettes() {
+    s32 state;
 
-    v1 = mUnk_270;
-    switch (v1) {
-        case 0:
+    state = mTextPaletteState;
+    switch (state) {
+        case MENU_PALETTE_FIRST_ROW:
             if (gPaletteFiles.IsReady() != 0) {
-                mUnk_270 = 1;
-                gPaletteFiles.UploadRowByFileId(0, mUnk_254, 0xf, 0x1000116);
+                mTextPaletteState = MENU_PALETTE_SECOND_ROW;
+                gPaletteFiles.UploadRowByFileId(0, mLoadScreen, 0xf, 0x1000116);
             }
-            return 0;
-        case 1:
+            return FALSE;
+        case MENU_PALETTE_SECOND_ROW:
             if (gPaletteFiles.IsReady() == 0) {
-                return 0;
+                return FALSE;
             }
-            mUnk_270 = 2;
-            return 1;
+            mTextPaletteState = MENU_PALETTE_DONE;
+            return TRUE;
         default:
-            return 1;
+            return TRUE;
     }
 }
 
-void UnkStruct_02016094::func_02016704(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201ab94(a3, a4, a5, a6);
+void MenuManager::InitLabelTextBox(s32 screen, s32 componentId, s32 boxIndex, s32 fontId, s32 x, s32 y) {
+    (*mScreens[screen].mMenus)->FindLabel(componentId)->InitTextBox(boxIndex, fontId, x, y);
 }
 
-void UnkStruct_02016094::func_02016750(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201ac14(a3, a4, a5, a6, a7, a8);
+void MenuManager::PrintLabelText(s32 screen, s32 componentId, const void *text, s32 left, s32 top, s32 color,
+                                 s32 centered, s32 isUppercase) {
+    (*mScreens[screen].mMenus)->FindLabel(componentId)->PrintText(text, left, top, color, centered, isUppercase);
 }
 
-void UnkStruct_02016094::func_020167ac(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201acb0(a3, a4, a5, a6, a7, a8);
+void MenuManager::PrintLabelChar(s32 screen, s32 componentId, const void *text, s32 left, s32 top, s32 color,
+                                 s32 charIndex, s32 centered) {
+    (*mScreens[screen].mMenus)->FindLabel(componentId)->PrintChar(text, left, top, color, charIndex, centered);
 }
 
-u8 *UnkStruct_02016094::func_02016808(s32 a1, s32 a2, const void *a3, s32 a4) {
-    return (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201acf4(a3, a4);
+u8 *MenuManager::GetLabelChar(s32 screen, s32 componentId, const void *text, s32 charIndex) {
+    return (*mScreens[screen].mMenus)->FindLabel(componentId)->GetChar(text, charIndex);
 }
 
-void UnkStruct_02016094::func_02016840(s32 a1, s32 a2, s32 a3, s32 a4) {
-    (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201ad9c(a3, a4);
+void MenuManager::SetLabelInsertId(s32 screen, s32 componentId, s32 slot, s32 insertId) {
+    (*mScreens[screen].mMenus)->FindLabel(componentId)->SetInsertId(slot, insertId);
 }
 
-void UnkStruct_02016094::func_02016878(s32 a1, s32 a2, s32 a3) {
-    (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201ad20(a3);
+void MenuManager::ClearLabel(s32 screen, s32 componentId, s32 color) {
+    (*mScreens[screen].mMenus)->FindLabel(componentId)->ClearBox(color);
 }
 
-void UnkStruct_02016094::func_020168ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201ad44(a3, a4, a5, a6, a7);
+void MenuManager::ClearLabelArea(s32 screen, s32 componentId, s32 color, s32 left, s32 top, s32 width, s32 height) {
+    (*mScreens[screen].mMenus)->FindLabel(componentId)->ClearBoxArea(color, left, top, width, height);
 }
 
-void UnkStruct_02016094::func_02016900(s32 a1, s32 a2) {
-    CMenu *v1;
+void MenuManager::QueueScreenCopy(s32 screen, s32 index) {
+    CMenu *menu;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v1->func_0201a6e0(a2);
+    menu->QueueScreenCopy(index);
 }
 
-s32 UnkStruct_02016094::func_0201692c(s32 a1) {
-    CTouchPanel *v1;
-    s32 v2;
-    struct Unk020031ac b0;
+s32 MenuManager::GetPressedButtonId(s32 visibleOnly) {
+    CTouchPanel *touch;
+    s32 componentId;
+    struct Unk020031ac point;
 
-    v1 = gTouchInput.GetTouchPanel();
-    if (mUnk_27c[0].mUnk_fe0 == 0) {
+    touch = gTouchInput.GetTouchPanel();
+    if (mScreens[0].mCurrentMenu == NULL) {
         return -1;
     }
-    if (v1->mPressed != 0) {
-        b0.mUnk_00 = v1->mX;
-        b0.mUnk_04 = v1->mY;
-        v2 = func_02016a28(&b0, a1);
-        if (v2 >= 0) {
-            mUnk_00 = v2;
-            return v2;
+    if (touch->mPressed != 0) {
+        point.mUnk_00 = touch->mX;
+        point.mUnk_04 = touch->mY;
+        componentId = FindButtonIdAt(&point, visibleOnly);
+        if (componentId >= 0) {
+            mPressedId = componentId;
+            return componentId;
         }
     }
     return -1;
 }
 
-s32 UnkStruct_02016094::func_020169a8() {
-    CTouchPanel *v1;
-    s32 v2;
-    struct Unk020031ac b0;
+s32 MenuManager::GetRepeatedButtonId() {
+    CTouchPanel *touch;
+    s32 componentId;
+    struct Unk020031ac point;
 
-    v1 = gTouchInput.GetTouchPanel();
-    if (mUnk_27c[0].mUnk_fe0 == 0) {
+    touch = gTouchInput.GetTouchPanel();
+    if (mScreens[0].mCurrentMenu == NULL) {
         return -1;
     }
-    if (v1->mRepeat != 0) {
-        b0.mUnk_00 = v1->mX;
-        b0.mUnk_04 = v1->mY;
-        v2 = func_02016a28(&b0, 1);
-        if (v2 >= 0 && mUnk_00 == v2) {
-            return v2;
+    if (touch->mRepeat != 0) {
+        point.mUnk_00 = touch->mX;
+        point.mUnk_04 = touch->mY;
+        componentId = FindButtonIdAt(&point, 1);
+        if (componentId >= 0 && mPressedId == componentId) {
+            return componentId;
         }
     }
     return -1;
 }
 
-s32 UnkStruct_02016094::func_02016a28(Unk020031ac *a1, s32 a2) {
-    u32 v3;
-    CMenuButton *v4;
-    s32 v5;
-    s32 v6;
-    CMenu *v1;
-    u32 v2;
+s32 MenuManager::FindButtonIdAt(Unk020031ac *point, s32 visibleOnly) {
+    u32 i;
+    CMenuButton *button;
+    s32 kind;
+    s32 touchable;
+    CMenu *menu;
+    u32 count;
 
-    v1 = mUnk_27c[0].mUnk_fe0;
-    if (!v1) {
+    menu = mScreens[0].mCurrentMenu;
+    if (!menu) {
         return -1;
     }
-    v2 = v1->mUnk_5c;
-    for (v3 = 0; v3 < v2; v3++) {
-        v4 = (CMenuButton *) v1->func_0201a5f8(v1->func_0201a644(v3));
-        if (v4) {
-            v5 = v4->mUnk_0c;
-            if (v5 == 1) {
-                v6 = v4->mUnk_bc;
-                if (v6 == 1) {
-                    if (a2 != 0) {
-                        if (v4->mUnk_04 != 0 && v4->func_v7(a1) != 0) {
-                            v4->func_v8(0, 0);
-                            return v4->mUnk_08;
+    count = menu->mComponentCount;
+    for (i = 0; i < count; i++) {
+        button = (CMenuButton *) menu->FindComponent(menu->GetComponentId(i));
+        if (button) {
+            kind = button->mKind;
+            if (kind == MENU_KIND_BUTTON) {
+                touchable = button->mTouchable;
+                if (touchable == 1) {
+                    if (visibleOnly != 0) {
+                        if (button->mVisible != 0 && button->Contains(point) != 0) {
+                            button->OnHit(0, 0);
+                            return button->mId;
                         }
-                    } else if (v4->func_v7(a1) != 0) {
-                        v4->func_v8(0, 0);
-                        return v4->mUnk_08;
+                    } else if (button->Contains(point) != 0) {
+                        button->OnHit(0, 0);
+                        return button->mId;
                     }
                 }
             }
@@ -340,895 +342,902 @@ s32 UnkStruct_02016094::func_02016a28(Unk020031ac *a1, s32 a2) {
     return -1;
 }
 
-void UnkStruct_02016094::func_02016b24(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CMenu *v1;
-    CMenuButton *v2;
+void MenuManager::SetButtonPosition(s32 screen, s32 componentId, s32 x, s32 y) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c == 1) {
-        v2->mUnk_14 = a3;
-        v2->mUnk_18 = a4;
+    if (button->mKind == MENU_KIND_BUTTON) {
+        button->mX = x;
+        button->mY = y;
     }
 }
 
-s32 UnkStruct_02016094::func_02016b70(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuButton *v2;
+s32 MenuManager::GetButtonX(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return -1;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (v2 && v2->mUnk_0c == 1) {
-        return v2->mUnk_14;
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (button && button->mKind == MENU_KIND_BUTTON) {
+        return button->mX;
     }
     return -1;
 }
 
-s32 UnkStruct_02016094::func_02016bbc(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuButton *v2;
+s32 MenuManager::GetButtonY(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return -1;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (v2 && v2->mUnk_0c == 1) {
-        return v2->mUnk_18;
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (button && button->mKind == MENU_KIND_BUTTON) {
+        return button->mY;
     }
     return -1;
 }
 
-void UnkStruct_02016094::func_02016c08(s32 a1, s32 a2) {
-    u32 v3;
-    u32 v4;
-    CMenuComponent *v5;
-    s32 v6;
+void MenuManager::SetButtonsAndExtObjsVisible(s32 screen, s32 isVisible) {
+    u32 count;
+    u32 i;
+    CMenuComponent *component;
+    s32 kind;
 
-    CMenu *v2 = mUnk_27c[a1].mUnk_fe0;
-    if (!v2) {
+    CMenu *menu = mScreens[screen].mCurrentMenu;
+    if (!menu) {
         return;
     }
-    v3 = v2->mUnk_5c;
-    v4 = 0;
-    if (v4 >= v3) {
+    count = menu->mComponentCount;
+    i = 0;
+    if (i >= count) {
         return;
     }
     do {
-        v5 = v2->func_0201a5f8(v2->func_0201a644(v4));
-        if (v5) {
-            v6 = v5->mUnk_0c;
-            if (v6 == 1) {
-                v5->mUnk_04 = a2;
-            } else if (v6 == 3) {
-                v5->mUnk_04 = a2;
+        component = menu->FindComponent(menu->GetComponentId(i));
+        if (component) {
+            kind = component->mKind;
+            if (kind == MENU_KIND_BUTTON) {
+                component->mVisible = isVisible;
+            } else if (kind == MENU_KIND_EXT_OBJ) {
+                component->mVisible = isVisible;
             }
         }
-        v4++;
-    } while (v4 < v3);
+        i++;
+    } while (i < count);
 }
 
-void UnkStruct_02016094::func_02016c84(s32 a1, s32 a2, s32 a3) {
-    CMenu *v1;
-    CMenuButton *v2;
+void MenuManager::SetButtonAnimation(s32 screen, s32 componentId, s32 seqIndex) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c != 1) {
+    if (button->mKind != MENU_KIND_BUTTON) {
         return;
     }
-    v2->func_0201a96c(a3);
+    button->SetAnimation(seqIndex);
 }
 
-s32 UnkStruct_02016094::func_02016cd0(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuButton *v2;
+s32 MenuManager::GetButtonAnimation(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return -1;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (v2 && v2->mUnk_0c == 1) {
-        return v2->mUnk_34.mSourceIndex;
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (button && button->mKind == MENU_KIND_BUTTON) {
+        return button->mCell.mSourceIndex;
     }
     return -1;
 }
 
-void UnkStruct_02016094::func_02016d1c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CMenu *v1;
-    CMenuButton *v2;
+void MenuManager::SetButtonScale(s32 screen, s32 componentId, s32 scaleX, s32 scaleY) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c != 1) {
+    if (button->mKind != MENU_KIND_BUTTON) {
         return;
     }
-    v2->func_0201a99c(a3, a4);
+    button->SetScale(scaleX, scaleY);
 }
 
-void UnkStruct_02016094::func_02016d6c(s32 a1, s32 a2, s32 a3) {
-    CMenu *v1;
-    CMenuButton *v2;
+void MenuManager::SetButtonVisible(s32 screen, s32 componentId, s32 isVisible) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c == 1) {
-        v2->mUnk_04 = a3;
-    }
-}
-
-s32 UnkStruct_02016094::func_02016db0(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuButton *v2;
-
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
-        return 0;
-    }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (v2 && v2->mUnk_0c == 1) {
-        return v2->mUnk_04;
-    }
-    return 0;
-}
-
-void UnkStruct_02016094::func_02016dfc(s32 a1, s32 a2, s32 a3) {
-    CMenu *v1;
-    CMenuButton *v2;
-
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
-        return;
-    }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
-        return;
-    }
-    if (v2->mUnk_0c == 1) {
-        v2->mUnk_34.mPriority = a3;
+    if (button->mKind == MENU_KIND_BUTTON) {
+        button->mVisible = isVisible;
     }
 }
 
-void UnkStruct_02016094::func_02016e40(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CMenu *v1;
-    CMenuButton *v2;
+BOOL MenuManager::IsButtonVisible(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
+        return FALSE;
+    }
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (button && button->mKind == MENU_KIND_BUTTON) {
+        return button->mVisible;
+    }
+    return FALSE;
+}
+
+void MenuManager::SetButtonPriority(s32 screen, s32 componentId, s32 priority) {
+    CMenu *menu;
+    CMenuButton *button;
+
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c == 1) {
-        v2->mUnk_1c = a3;
-        v2->mUnk_20 = a4;
+    if (button->mKind == MENU_KIND_BUTTON) {
+        button->mCell.mPriority = priority;
     }
 }
 
-void UnkStruct_02016094::func_02016e8c(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuButton *v2;
+void MenuManager::SetButtonSize(s32 screen, s32 componentId, s32 width, s32 height) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c != 1) {
-        return;
-    }
-    v2->func_0201a9a8();
-}
-
-void UnkStruct_02016094::func_02016ed0(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuButton *v2;
-
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
-        return;
-    }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
-        return;
-    }
-    if (v2->mUnk_0c != 1) {
-        return;
-    }
-    v2->func_0201a9b4();
-}
-
-void UnkStruct_02016094::func_02016f14(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    CMenu *v1;
-    CMenuButton *v2;
-
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
-        return;
-    }
-    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
-    if (!v2) {
-        return;
-    }
-    if (v2->mUnk_0c != 1) {
-        return;
-    }
-    v2->func_0201a9c0(a3, a4, a5);
-}
-
-void UnkStruct_02016094::func_02016f68(s32 a1, s32 a2, void *a3, s32 a4) {
-    CMenu *v1;
-    CMenuExtObj *v2;
-
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
-        return;
-    }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (!v2) {
-        return;
-    }
-    if (v2->mUnk_0c != 3) {
-        return;
-    }
-    v2->func_0201b014((struct ObjFiles *) a3, a4);
-}
-
-void UnkStruct_02016094::func_02016fb8(s32 a1, s32 a2, s32 a3) {
-    CMenu *v1;
-    CMenuExtObj *v2;
-
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
-        return;
-    }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (!v2) {
-        return;
-    }
-    if (v2->mUnk_0c == 3) {
-        v2->mUnk_04 = a3;
+    if (button->mKind == MENU_KIND_BUTTON) {
+        button->mWidth = width;
+        button->mHeight = height;
     }
 }
 
-void UnkStruct_02016094::func_02016ffc(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CMenu *v1;
-    CMenuExtObj *v2;
+void MenuManager::func_02016e8c(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c != 3) {
+    if (button->mKind != MENU_KIND_BUTTON) {
         return;
     }
-    v2->func_0201b03c(a3, a4);
+    button->func_0201a9a8();
 }
 
-void UnkStruct_02016094::func_0201704c(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuExtObj *v2;
+void MenuManager::func_02016ed0(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (!v1) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c != 3) {
+    if (button->mKind != MENU_KIND_BUTTON) {
         return;
     }
-    v2->func_0201b048();
+    button->func_0201a9b4();
 }
 
-void UnkStruct_02016094::func_02017090(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuExtObj *v2;
+void MenuManager::StartButtonMove(s32 screen, s32 componentId, s32 x, s32 y, s32 frames) {
+    CMenu *menu;
+    CMenuButton *button;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    button = (CMenuButton *) menu->FindComponent(componentId);
+    if (!button) {
         return;
     }
-    if (v2->mUnk_0c != 3) {
+    if (button->mKind != MENU_KIND_BUTTON) {
         return;
     }
-    v2->func_0201b054();
+    button->StartMove(x, y, frames);
 }
 
-void UnkStruct_02016094::func_020170d4(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CMenu *v1;
-    CMenuExtObj *v2;
+void MenuManager::SetExtObjAnimation(s32 screen, s32 componentId, void *files, s32 seqIndex) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (!extObj) {
         return;
     }
-    if (v2->mUnk_0c == 3) {
-        v2->mUnk_14 = a3;
-        v2->mUnk_18 = a4;
+    if (extObj->mKind != MENU_KIND_EXT_OBJ) {
+        return;
+    }
+    extObj->SetCellAnimation((struct ObjFiles *) files, seqIndex);
+}
+
+void MenuManager::SetExtObjVisible(s32 screen, s32 componentId, s32 isVisible) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
+
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
+        return;
+    }
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (!extObj) {
+        return;
+    }
+    if (extObj->mKind == MENU_KIND_EXT_OBJ) {
+        extObj->mVisible = isVisible;
     }
 }
 
-s32 UnkStruct_02016094::func_02017120(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuExtObj *v2;
+void MenuManager::SetExtObjScale(s32 screen, s32 componentId, s32 scaleX, s32 scaleY) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
+        return;
+    }
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (!extObj) {
+        return;
+    }
+    if (extObj->mKind != MENU_KIND_EXT_OBJ) {
+        return;
+    }
+    extObj->SetScale(scaleX, scaleY);
+}
+
+void MenuManager::func_0201704c(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
+
+    menu = mScreens[screen].mCurrentMenu;
+    if (!menu) {
+        return;
+    }
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (!extObj) {
+        return;
+    }
+    if (extObj->mKind != MENU_KIND_EXT_OBJ) {
+        return;
+    }
+    extObj->func_0201b048();
+}
+
+void MenuManager::func_02017090(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
+
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
+        return;
+    }
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (!extObj) {
+        return;
+    }
+    if (extObj->mKind != MENU_KIND_EXT_OBJ) {
+        return;
+    }
+    extObj->func_0201b054();
+}
+
+void MenuManager::SetExtObjPosition(s32 screen, s32 componentId, s32 x, s32 y) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
+
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
+        return;
+    }
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (!extObj) {
+        return;
+    }
+    if (extObj->mKind == MENU_KIND_EXT_OBJ) {
+        extObj->mX = x;
+        extObj->mY = y;
+    }
+}
+
+s32 MenuManager::GetExtObjX(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
+
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return -1;
     }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (v2 && v2->mUnk_0c == 3) {
-        return v2->mUnk_14;
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (extObj && extObj->mKind == MENU_KIND_EXT_OBJ) {
+        return extObj->mX;
     }
     return -1;
 }
 
-s32 UnkStruct_02016094::func_0201716c(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuExtObj *v2;
+s32 MenuManager::GetExtObjY(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return -1;
     }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (v2 && v2->mUnk_0c == 3) {
-        return v2->mUnk_18;
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (extObj && extObj->mKind == MENU_KIND_EXT_OBJ) {
+        return extObj->mY;
     }
     return -1;
 }
 
-void UnkStruct_02016094::func_020171b8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    CMenu *v1;
-    CMenuExtObj *v2;
+void MenuManager::StartExtObjMove(s32 screen, s32 componentId, s32 x, s32 y, s32 frames) {
+    CMenu *menu;
+    CMenuExtObj *extObj;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
-    if (!v2) {
+    extObj = (CMenuExtObj *) menu->FindComponent(componentId);
+    if (!extObj) {
         return;
     }
-    if (v2->mUnk_0c != 3) {
+    if (extObj->mKind != MENU_KIND_EXT_OBJ) {
         return;
     }
-    v2->func_0201b060(a3, a4, a5);
+    extObj->StartMove(x, y, frames);
 }
 
-void UnkStruct_02016094::func_0201720c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct UnkStruct_02016148 *v1;
-    CMenuLabel *v2;
+void MenuManager::SetLabelPosition(s32 screen, s32 componentId, s32 x, s32 y) {
+    struct MenuScreenData *menuScreen;
+    CMenuLabel *label;
 
-    v1 = &mUnk_27c[a1];
-    v2 = (*v1->mUnk_fdc)->func_0201a694(a2);
-    if (v2->mUnk_40 != 1) {
+    menuScreen = &mScreens[screen];
+    label = (*menuScreen->mMenus)->FindLabel(componentId);
+    if (label->mTextKind != MENU_TEXT_OBJ) {
         return;
     }
-    v1->mUnk_00->SetBoxPosition(v2->mUnk_38, a3, a4);
+    menuScreen->mObjText->SetBoxPosition(label->mBoxIndex, x, y);
 }
 
-s32 UnkStruct_02016094::func_0201725c(s32 a1, s32 a2) {
-    struct UnkStruct_02016148 *v1;
-    CMenuLabel *v2;
+s32 MenuManager::GetLabelX(s32 screen, s32 componentId) {
+    struct MenuScreenData *menuScreen;
+    CMenuLabel *label;
 
-    v1 = &mUnk_27c[a1];
-    v2 = (*v1->mUnk_fdc)->func_0201a694(a2);
-    if (v2->mUnk_40 != 1) {
+    menuScreen = &mScreens[screen];
+    label = (*menuScreen->mMenus)->FindLabel(componentId);
+    if (label->mTextKind != MENU_TEXT_OBJ) {
         return -1;
     }
-    return v1->mUnk_00->mBoxes[v2->mUnk_38].mX;
+    return menuScreen->mObjText->mBoxes[label->mBoxIndex].mX;
 }
 
-s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
-    struct UnkStruct_02016148 *v1;
-    CMenuLabel *v2;
+s32 MenuManager::GetLabelY(s32 screen, s32 componentId) {
+    struct MenuScreenData *menuScreen;
+    CMenuLabel *label;
 
-    v1 = &mUnk_27c[a1];
-    v2 = (*v1->mUnk_fdc)->func_0201a694(a2);
-    if (v2->mUnk_40 != 1) {
+    menuScreen = &mScreens[screen];
+    label = (*menuScreen->mMenus)->FindLabel(componentId);
+    if (label->mTextKind != MENU_TEXT_OBJ) {
         return -1;
     }
-    return v1->mUnk_00->mBoxes[v2->mUnk_38].mY;
+    return menuScreen->mObjText->mBoxes[label->mBoxIndex].mY;
 }
 
-void UnkStruct_02016094::func_020172fc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct UnkStruct_02016148 *v1;
-    CMenuLabel *v2;
+void MenuManager::StartLabelMove(s32 screen, s32 componentId, s32 x, s32 y, s32 frames) {
+    struct MenuScreenData *menuScreen;
+    CMenuLabel *label;
 
-    v1 = &mUnk_27c[a1];
-    v2 = (*v1->mUnk_fdc)->func_0201a694(a2);
-    if (v2->mUnk_40 != 1) {
+    menuScreen = &mScreens[screen];
+    label = (*menuScreen->mMenus)->FindLabel(componentId);
+    if (label->mTextKind != MENU_TEXT_OBJ) {
         return;
     }
-    v2->func_0201adb4(v1->mUnk_00, a3, a4, a5);
+    label->StartMove(menuScreen->mObjText, x, y, frames);
 }
 
-void UnkStruct_02016094::func_0201734c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CMenu *v1;
-    CMenuComponent *v2;
-    s32 v3;
+void MenuManager::SetComponentPosition(s32 screen, s32 componentId, s32 x, s32 y) {
+    CMenu *menu;
+    CMenuComponent *component;
+    s32 kind;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = v1->func_0201a5f8(a2);
-    if (!v2) {
+    component = menu->FindComponent(componentId);
+    if (!component) {
         return;
     }
-    v3 = v2->mUnk_0c;
-    if (v3 == 1) {
-        func_02016b24(a1, a2, a3, a4);
+    kind = component->mKind;
+    if (kind == MENU_KIND_BUTTON) {
+        SetButtonPosition(screen, componentId, x, y);
         return;
     }
-    if (v3 == 2) {
-        func_0201720c(a1, a2, a3, a4);
+    if (kind == MENU_KIND_LABEL) {
+        SetLabelPosition(screen, componentId, x, y);
         return;
     }
-    if (v3 != 3) {
+    if (kind != MENU_KIND_EXT_OBJ) {
         return;
     }
-    func_020170d4(a1, a2, a3, a4);
+    SetExtObjPosition(screen, componentId, x, y);
 }
 
-s32 UnkStruct_02016094::func_02017408(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuComponent *v2;
-    s32 v3;
+s32 MenuManager::GetComponentX(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuComponent *component;
+    s32 kind;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return -1;
     }
-    v2 = v1->func_0201a5f8(a2);
-    if (v2) {
-        v3 = v2->mUnk_0c;
-        if (v3 == 1) {
-            return func_02016b70(a1, a2);
+    component = menu->FindComponent(componentId);
+    if (component) {
+        kind = component->mKind;
+        if (kind == MENU_KIND_BUTTON) {
+            return GetButtonX(screen, componentId);
         }
-        if (v3 == 2) {
-            return func_0201725c(a1, a2);
+        if (kind == MENU_KIND_LABEL) {
+            return GetLabelX(screen, componentId);
         }
-        if (v3 == 3) {
-            return func_02017120(a1, a2);
-        }
-    }
-    return -1;
-}
-
-s32 UnkStruct_02016094::func_020174a8(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuComponent *v2;
-    s32 v3;
-
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
-        return -1;
-    }
-    v2 = v1->func_0201a5f8(a2);
-    if (v2) {
-        v3 = v2->mUnk_0c;
-        if (v3 == 1) {
-            return func_02016bbc(a1, a2);
-        }
-        if (v3 == 2) {
-            return func_020172ac(a1, a2);
-        }
-        if (v3 == 3) {
-            return func_0201716c(a1, a2);
+        if (kind == MENU_KIND_EXT_OBJ) {
+            return GetExtObjX(screen, componentId);
         }
     }
     return -1;
 }
 
-void UnkStruct_02016094::func_02017548(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuComponent *v2;
+s32 MenuManager::GetComponentY(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuComponent *component;
+    s32 kind;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
-        return;
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
+        return -1;
     }
-    v2 = v1->func_0201a5f8(a2);
-    if (!v2) {
-        return;
+    component = menu->FindComponent(componentId);
+    if (component) {
+        kind = component->mKind;
+        if (kind == MENU_KIND_BUTTON) {
+            return GetButtonY(screen, componentId);
+        }
+        if (kind == MENU_KIND_LABEL) {
+            return GetLabelY(screen, componentId);
+        }
+        if (kind == MENU_KIND_EXT_OBJ) {
+            return GetExtObjY(screen, componentId);
+        }
     }
-    func_0201734c(a1, a2, v2->mUnk_24, v2->mUnk_28);
+    return -1;
 }
 
-void UnkStruct_02016094::func_020175b4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    CMenu *v1;
-    CMenuComponent *v2;
-    s32 v3;
+void MenuManager::ResetComponentPosition(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuComponent *component;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = v1->func_0201a5f8(a2);
-    if (!v2) {
+    component = menu->FindComponent(componentId);
+    if (!component) {
         return;
     }
-    v3 = v2->mUnk_0c;
-    if (v3 == 1) {
-        func_02016f14(a1, a2, a3, a4, a5);
-        return;
-    }
-    if (v3 == 2) {
-        func_020172fc(a1, a2, a3, a4, a5);
-        return;
-    }
-    if (v3 != 3) {
-        return;
-    }
-    func_020171b8(a1, a2, a3, a4, a5);
+    SetComponentPosition(screen, componentId, component->mHomeX, component->mHomeY);
 }
 
-void UnkStruct_02016094::func_020176a4(s32 a1, s32 a2) {
-    CMenu *v1;
-    CMenuComponent *v2;
-    s32 v3;
+void MenuManager::StartComponentMove(s32 screen, s32 componentId, s32 x, s32 y, s32 frames) {
+    CMenu *menu;
+    CMenuComponent *component;
+    s32 kind;
 
-    v1 = mUnk_27c[a1].mUnk_fe0;
-    if (v1 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v2 = v1->func_0201a5f8(a2);
-    if (!v2) {
+    component = menu->FindComponent(componentId);
+    if (!component) {
         return;
     }
-    v3 = v2->mUnk_0c;
-    if (v3 == 1) {
-        (((CMenuButton *) v2)->mUnk_34).ClearCell();
+    kind = component->mKind;
+    if (kind == MENU_KIND_BUTTON) {
+        StartButtonMove(screen, componentId, x, y, frames);
         return;
     }
-    if (v3 == 2) {
+    if (kind == MENU_KIND_LABEL) {
+        StartLabelMove(screen, componentId, x, y, frames);
         return;
     }
-    if (v3 != 3) {
+    if (kind != MENU_KIND_EXT_OBJ) {
         return;
     }
-    (((CMenuExtObj *) v2)->mUnk_34).ClearCell();
+    StartExtObjMove(screen, componentId, x, y, frames);
 }
 
-void UnkStruct_02016094::func_02017708(s32 a1, s32 a2, s32 a3) {
-    CMenuComponent *v3;
-    s32 v4;
-    CMenu *v2;
-    s32 v5;
-    s32 v6;
-    struct UnkStruct_02016148 *v1;
-    CMenuLabel *v7;
+void MenuManager::ClearComponentCell(s32 screen, s32 componentId) {
+    CMenu *menu;
+    CMenuComponent *component;
+    s32 kind;
 
-    v1 = &mUnk_27c[a1];
-    v2 = v1->mUnk_fe0;
-    if (v2 == 0) {
+    menu = mScreens[screen].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v3 = v2->func_0201a5f8(a2);
-    if (!v3) {
+    component = menu->FindComponent(componentId);
+    if (!component) {
         return;
     }
-    v4 = v3->mUnk_0c;
-    v5 = v3->mUnk_24;
-    v6 = v3->mUnk_28;
-    if (v4 == 1) {
-        ((CMenuButton *) v3)->func_0201a9c0(v5, v6, a3);
+    kind = component->mKind;
+    if (kind == MENU_KIND_BUTTON) {
+        (((CMenuButton *) component)->mCell).ClearCell();
         return;
     }
-    if (v4 == 2) {
-        v7 = (*v1->mUnk_fdc)->func_0201a694(a2);
-        if (v7->mUnk_40 != 1) {
+    if (kind == MENU_KIND_LABEL) {
+        return;
+    }
+    if (kind != MENU_KIND_EXT_OBJ) {
+        return;
+    }
+    (((CMenuExtObj *) component)->mCell).ClearCell();
+}
+
+void MenuManager::StartComponentMoveHome(s32 screen, s32 componentId, s32 frames) {
+    CMenuComponent *component;
+    s32 kind;
+    CMenu *menu;
+    s32 homeX;
+    s32 homeY;
+    struct MenuScreenData *menuScreen;
+    CMenuLabel *label;
+
+    menuScreen = &mScreens[screen];
+    menu = menuScreen->mCurrentMenu;
+    if (menu == NULL) {
+        return;
+    }
+    component = menu->FindComponent(componentId);
+    if (!component) {
+        return;
+    }
+    kind = component->mKind;
+    homeX = component->mHomeX;
+    homeY = component->mHomeY;
+    if (kind == MENU_KIND_BUTTON) {
+        ((CMenuButton *) component)->StartMove(homeX, homeY, frames);
+        return;
+    }
+    if (kind == MENU_KIND_LABEL) {
+        label = (*menuScreen->mMenus)->FindLabel(componentId);
+        if (label->mTextKind != MENU_TEXT_OBJ) {
             return;
         }
-        v7->func_0201adb4(v1->mUnk_00, v5, v6, a3);
+        label->StartMove(menuScreen->mObjText, homeX, homeY, frames);
         return;
     }
-    if (v4 != 3) {
+    if (kind != MENU_KIND_EXT_OBJ) {
         return;
     }
-    ((CMenuExtObj *) v3)->func_0201b060(v5, v6, a3);
+    ((CMenuExtObj *) component)->StartMove(homeX, homeY, frames);
 }
 
-void UnkStruct_02016094::func_020177e0(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct UnkStruct_02016148 *sc = &mUnk_27c[a1];
-    sc->mUnk_fe4[a2].mUnk_0c = a3 * 0x1000;
-    sc->mUnk_fe4[a2].mUnk_10 = a4 * 0x1000;
-    switch (a2 + a1 * 4) {
+void MenuManager::SetBgScroll(s32 screen, s32 bgNumber, s32 x, s32 y) {
+    struct MenuScreenData *menuScreen = &mScreens[screen];
+    menuScreen->mBgScrolls[bgNumber].mScrollX = x * 0x1000;
+    menuScreen->mBgScrolls[bgNumber].mScrollY = y * 0x1000;
+    switch (bgNumber + screen * 4) {
         case 0:
-            reg_G2_BG0OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2_BG0OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
         case 1:
-            reg_G2_BG1OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2_BG1OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
         case 2:
-            reg_G2_BG2OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2_BG2OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
         case 3:
-            reg_G2_BG3OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2_BG3OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
         case 4:
-            reg_G2S_DB_BG0OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2S_DB_BG0OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
         case 5:
-            reg_G2S_DB_BG1OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2S_DB_BG1OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
         case 6:
-            reg_G2S_DB_BG2OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2S_DB_BG2OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
         case 7:
-            reg_G2S_DB_BG3OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2S_DB_BG3OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
     }
 }
 
-s32 UnkStruct_02016094::func_02017964(s32 a1, s32 a2) {
-    return mUnk_27c[a1].mUnk_fe4[a2].mUnk_0c >> 0xc;
+s32 MenuManager::GetBgScrollX(s32 screen, s32 bgNumber) {
+    return mScreens[screen].mBgScrolls[bgNumber].mScrollX >> 0xc;
 }
 
-s32 UnkStruct_02016094::func_02017988(s32 a1, s32 a2) {
-    return mUnk_27c[a1].mUnk_fe4[a2].mUnk_10 >> 0xc;
+s32 MenuManager::GetBgScrollY(s32 screen, s32 bgNumber) {
+    return mScreens[screen].mBgScrolls[bgNumber].mScrollY >> 0xc;
 }
 
-void UnkStruct_02016094::func_020179ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct UnkStruct_02016148 *v1;
+void MenuManager::StartBgScroll(s32 screen, s32 bgNumber, s32 x, s32 y, s32 frames, s32 delay) {
+    struct MenuScreenData *menuScreen;
 
-    if (a5 <= 0) {
-        a5 = 1;
+    if (frames <= 0) {
+        frames = 1;
     }
-    if (a6 < 0) {
-        a6 = 0;
+    if (delay < 0) {
+        delay = 0;
     }
-    v1 = &mUnk_27c[a1];
-    v1->mUnk_fe4[a2].mUnk_00 = 1;
-    v1->mUnk_fe4[a2].mUnk_04 = a3 << 12;
-    v1->mUnk_fe4[a2].mUnk_08 = a4 << 12;
-    v1->mUnk_fe4[a2].mUnk_1c = a5;
-    v1->mUnk_fe4[a2].mUnk_20 = a6;
-    v1->mUnk_fe4[a2].mUnk_14 = (v1->mUnk_fe4[a2].mUnk_04 - v1->mUnk_fe4[a2].mUnk_0c) / v1->mUnk_fe4[a2].mUnk_1c;
-    v1->mUnk_fe4[a2].mUnk_18 = (v1->mUnk_fe4[a2].mUnk_08 - v1->mUnk_fe4[a2].mUnk_10) / v1->mUnk_fe4[a2].mUnk_1c;
+    menuScreen = &mScreens[screen];
+    menuScreen->mBgScrolls[bgNumber].mIsScrolling = TRUE;
+    menuScreen->mBgScrolls[bgNumber].mTargetX = x << 12;
+    menuScreen->mBgScrolls[bgNumber].mTargetY = y << 12;
+    menuScreen->mBgScrolls[bgNumber].mTimer = frames;
+    menuScreen->mBgScrolls[bgNumber].mDelayTimer = delay;
+    menuScreen->mBgScrolls[bgNumber].mScrollXPerFrame =
+        (menuScreen->mBgScrolls[bgNumber].mTargetX - menuScreen->mBgScrolls[bgNumber].mScrollX) /
+        menuScreen->mBgScrolls[bgNumber].mTimer;
+    menuScreen->mBgScrolls[bgNumber].mScrollYPerFrame =
+        (menuScreen->mBgScrolls[bgNumber].mTargetY - menuScreen->mBgScrolls[bgNumber].mScrollY) /
+        menuScreen->mBgScrolls[bgNumber].mTimer;
 }
 
-s32 UnkStruct_02016094::func_02017a6c(s32 a1) {
-    s32 v3;
-    u32 v6;
-    CMenu *v4;
-    u32 v5;
-    s32 v8;
-    CMenuComponent *v9;
-    s32 v10;
-    CMenuLabel *v11;
+BOOL MenuManager::IsScreenMoving(s32 screen) {
+    s32 i;
+    u32 j;
+    CMenu *menu;
+    u32 count;
+    s32 componentId;
+    CMenuComponent *component;
+    s32 kind;
+    CMenuLabel *label;
 
-    s32 v2 = ((s32) this + 0x27c + a1 * 0x1074);
-    v3 = 0;
+    s32 screenAddress = ((s32) this + 0x27c + screen * 0x1074);
+    i = 0;
     do {
-        if (((struct UnkStruct_02016148 *) v2)->mUnk_fe4[0].mUnk_00 != 0) {
-            return 1;
+        if (((struct MenuScreenData *) screenAddress)->mBgScrolls[0].mIsScrolling != 0) {
+            return TRUE;
         }
-        v3++;
-        v2 += 0x24;
-    } while (v3 < 4);
-    v4 = *(CMenu **) ((u8 *) ((s32) this + 0x27c + a1 * 0x1074) + 0xfe0);
-    if (v4 == 0) {
-        return 0;
+        i++;
+        screenAddress += 0x24;
+    } while (i < 4);
+    menu = *(CMenu **) ((u8 *) ((s32) this + 0x27c + screen * 0x1074) + 0xfe0);
+    if (menu == NULL) {
+        return FALSE;
     }
-    v5 = v4->mUnk_5c;
-    for (v6 = 0; v6 < v5; v6++) {
-        v8 = v4->func_0201a644(v6);
-        v9 = v4->func_0201a5f8(v8);
-        if (v9) {
-            v10 = v9->mUnk_0c;
-            if (v10 == 1) {
-                if (((CMenuButton *) v9)->mUnk_c0 != 0) {
-                    return 1;
+    count = menu->mComponentCount;
+    for (j = 0; j < count; j++) {
+        componentId = menu->GetComponentId(j);
+        component = menu->FindComponent(componentId);
+        if (component) {
+            kind = component->mKind;
+            if (kind == MENU_KIND_BUTTON) {
+                if (((CMenuButton *) component)->mIsMoving != 0) {
+                    return TRUE;
                 }
-            } else if (v10 == 2) {
-                v11 = (**(CMenu ***) ((s32) this + a1 * 0x1074 + 0x1258))->func_0201a694(v8);
-                if (v11->mUnk_40 == 1 && v11->mUnk_48 != 0) {
-                    return 1;
+            } else if (kind == MENU_KIND_LABEL) {
+                label = (**(CMenu ***) ((s32) this + screen * 0x1074 + 0x1258))->FindLabel(componentId);
+                if (label->mTextKind == MENU_TEXT_OBJ && label->mIsMoving != 0) {
+                    return TRUE;
                 }
-            } else if (v10 == 3 && ((CMenuExtObj *) v9)->mUnk_bc != 0) {
-                return 1;
+            } else if (kind == MENU_KIND_EXT_OBJ && ((CMenuExtObj *) component)->mIsMoving != 0) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_02016094::func_02017b80(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
-                                       s32 a11, s32 a12) {
-    mUnk_2364 = new Unk0201b7f8Y;
-    mUnk_2364->func_0201b624(this, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+void MenuManager::CreateScrollList(s32 visibleRowCount, s32 itemCount, s32 maxDragRows, s32 x, s32 y, s32 width,
+                                   s32 height, s32 upButtonId, s32 downButtonId, s32 barButtonId, s32 cursorId,
+                                   s32 listBg) {
+    mScrollList = new Unk0201b7f8Y;
+    mScrollList->func_0201b624(this, visibleRowCount, itemCount, maxDragRows, x, y, width, height, upButtonId,
+                               downButtonId, barButtonId, cursorId, listBg);
 }
 
-void UnkStruct_02016094::func_02017c1c(s32 a1) {
-    mUnk_2364->func_0201b7f8(a1);
+void MenuManager::ResetScrollList(s32 itemCount) {
+    mScrollList->func_0201b7f8(itemCount);
 }
 
-void UnkStruct_02016094::func_02017c30(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    mUnk_2364->func_0201b9b8(a1, a2, a3, a4, a5, a6);
+void MenuManager::SetScrollButtonAnimations(s32 upPressedAnim, s32 upAnim, s32 upDisabledAnim, s32 downPressedAnim,
+                                            s32 downAnim, s32 downDisabledAnim) {
+    mScrollList->func_0201b9b8(upPressedAnim, upAnim, upDisabledAnim, downPressedAnim, downAnim, downDisabledAnim);
 }
 
-void UnkStruct_02016094::func_02017c64(s32 a1) {
-    func_02017c94();
-    mUnk_2364->mUnk_74 = a1;
+void MenuManager::SetScrollListEnabled(s32 isEnabled) {
+    ResetPressedId();
+    mScrollList->mUnk_74 = isEnabled;
 }
 
-s32 UnkStruct_02016094::func_02017c84() {
-    return mUnk_2364->mUnk_74;
+BOOL MenuManager::IsScrollListEnabled() {
+    return mScrollList->mUnk_74;
 }
 
-void UnkStruct_02016094::func_02017c94() {
-    mUnk_00 = -1;
+void MenuManager::ResetPressedId() {
+    mPressedId = -1;
 }
 
-Unk020031ac *UnkStruct_02016094::func_02017ca0() {
-    struct Unk0201b7f8Y *v1;
+Unk020031ac *MenuManager::GetScrollRowToRedraw() {
+    struct Unk0201b7f8Y *scrollList;
 
-    v1 = mUnk_2364;
-    if (v1 == 0) {
-        return 0;
+    scrollList = mScrollList;
+    if (scrollList == NULL) {
+        return NULL;
     }
-    return v1->func_0201c428();
+    return scrollList->func_0201c428();
 }
 
-s32 UnkStruct_02016094::func_02017cc0() {
-    struct Unk0201b7f8Y *v1;
+s32 MenuManager::GetScrollSelectedIndex() {
+    struct Unk0201b7f8Y *scrollList;
 
-    v1 = mUnk_2364;
-    if (v1 == 0) {
+    scrollList = mScrollList;
+    if (scrollList == NULL) {
         return -1;
     }
-    return v1->func_0201c458();
+    return scrollList->func_0201c458();
 }
 
-s32 UnkStruct_02016094::func_02017ce0() {
-    struct Unk0201b7f8Y *v1;
+s32 MenuManager::TakeScrollCopyIndex() {
+    struct Unk0201b7f8Y *scrollList;
 
-    v1 = mUnk_2364;
-    if (v1 == 0) {
+    scrollList = mScrollList;
+    if (scrollList == NULL) {
         return -1;
     }
-    return v1->func_0201c468();
+    return scrollList->func_0201c468();
 }
 
-void UnkStruct_02016094::func_02017d00(s32 a1, s32 a2) {
-    struct Unk0201b7f8Y *v1;
+void MenuManager::SetListScrollAndRow(s32 scroll, s32 row) {
+    struct Unk0201b7f8Y *scrollList;
 
-    v1 = mUnk_2364;
-    if (v1 == 0) {
+    scrollList = mScrollList;
+    if (scrollList == NULL) {
         return;
     }
-    v1->func_0201c47c(a1, a2);
+    scrollList->func_0201c47c(scroll, row);
 }
 
-s32 UnkStruct_02016094::func_02017d1c() {
-    struct Unk0201b7f8Y *v1;
+s32 MenuManager::GetListScroll() {
+    struct Unk0201b7f8Y *scrollList;
 
-    v1 = mUnk_2364;
-    if (v1 == 0) {
+    scrollList = mScrollList;
+    if (scrollList == NULL) {
         return 0;
     }
-    return v1->func_0201c510();
+    return scrollList->func_0201c510();
 }
 
-s32 UnkStruct_02016094::func_02017d3c() {
-    struct Unk0201b7f8Y *v1;
+s32 MenuManager::GetListRow() {
+    struct Unk0201b7f8Y *scrollList;
 
-    v1 = mUnk_2364;
-    if (v1 == 0) {
+    scrollList = mScrollList;
+    if (scrollList == NULL) {
         return 0;
     }
-    return v1->func_0201c518();
+    return scrollList->func_0201c518();
 }
 
-static inline void func_02017d5c_inline(struct UnkStruct_02016148 *v1) {
+static inline void Release_inline(struct MenuScreenData *v1) {
     u32 v3;
     class CMenu *v4;
     u32 v6;
     u32 v8;
 
-    if (v1->mUnk_fdc) {
-        for (v3 = 0; v3 < v1->mUnk_fd8; v3++) {
-            v4 = v1->mUnk_fdc[v3];
-            if (v4 != 0) {
+    if (v1->mMenus) {
+        for (v3 = 0; v3 < v1->mMenuCount; v3++) {
+            v4 = v1->mMenus[v3];
+            if (v4 != NULL) {
                 delete v4;
-                v1->mUnk_fdc[v3] = 0;
+                v1->mMenus[v3] = NULL;
             }
         }
-        if (v1->mUnk_fdc) {
-            delete[] v1->mUnk_fdc;
-            v1->mUnk_fdc = 0;
+        if (v1->mMenus) {
+            delete[] v1->mMenus;
+            v1->mMenus = NULL;
         }
     }
-    v1->mUnk_fe0 = 0;
-    v1->mUnk_fd8 = 0;
+    v1->mCurrentMenu = NULL;
+    v1->mMenuCount = 0;
     for (v6 = 0; v6 < 8; v6++) {
-        v1->mUnk_08[v6].Unload();
+        v1->mMenuObjFiles[v6].Unload();
     }
     for (v8 = 0; v8 < 0x18; v8++) {
-        v1->mUnk_3d8[v8].Unload();
-        v1->mUnk_f18[v8] = 0;
-        v1->mUnk_f78[v8] = 0;
+        v1->mObjFiles[v8].Unload();
+        v1->mObjFilesCharOffsets[v8] = 0;
+        v1->mObjFilesPaletteOffsets[v8] = 0;
     }
-    v1->mUnk_3c8 = 0;
-    v1->mUnk_3cc = 0;
-    v1->mUnk_3d0 = 0x20;
-    v1->mUnk_3d4 = 0;
-    if (v1->mUnk_00) {
-        delete v1->mUnk_00;
-        v1->mUnk_00 = 0;
+    v1->mNextCharOffset = 0;
+    v1->mObjTextOffset = 0;
+    v1->mBgTextOffset = 0x20;
+    v1->mNextPaletteOffset = 0;
+    if (v1->mObjText) {
+        delete v1->mObjText;
+        v1->mObjText = NULL;
     }
-    if (v1->mUnk_04) {
-        delete v1->mUnk_04;
-        v1->mUnk_04 = 0;
+    if (v1->mBgText) {
+        delete v1->mBgText;
+        v1->mBgText = NULL;
     }
 }
 
-void UnkStruct_02016094::func_02017d5c() {
-    s32 v2;
-    s32 v13;
+void MenuManager::Release() {
+    s32 i;
+    s32 unused;
 
-    for (v2 = 0; v2 < 2; v2++) {
-        func_02017d5c_inline((struct UnkStruct_02016148 *) (s32) &mUnk_27c[v2]);
+    for (i = 0; i < 2; i++) {
+        Release_inline((struct MenuScreenData *) (s32) &mScreens[i]);
     }
-    MIi_CpuClearFast(0, mUnk_2368, 0x20);
-    if (mUnk_2364 != 0) {
-        delete mUnk_2364;
-        mUnk_2364 = 0;
+    MIi_CpuClearFast(0, mComponentFactories, 0x20);
+    if (mScrollList != NULL) {
+        delete mScrollList;
+        mScrollList = NULL;
     }
     gScreenOamBuffers[0].ClearReservations();
     gScreenOamBuffers[1].ClearReservations();
-    if (mUnk_278 != 0) {
+    if (mKeepsBgRegisters != 0) {
         return;
     }
     reg_G2_BG0OFS = 0;
@@ -1241,562 +1250,587 @@ void UnkStruct_02016094::func_02017d5c() {
     reg_G2S_DB_BG3OFS = 0;
 }
 
-void UnkStruct_02016094::func_02017f4c(s32 a1) {
-    struct Unk0201b7f8Y *v1;
+void MenuManager::Update(s32 updateArg) {
+    struct Unk0201b7f8Y *scrollList;
 
-    v1 = mUnk_2364;
-    if (v1 != 0) {
-        v1->func_0201ba20();
+    scrollList = mScrollList;
+    if (scrollList != NULL) {
+        scrollList->func_0201ba20();
     }
-    func_02017f7c(a1);
+    UpdateMenusAndBgScrolls(updateArg);
 }
 
-void UnkStruct_02016094::func_02017f7c(s32 a1) {
-    s32 v2;
-    CMenu *v3;
-    struct UnkStruct_02016148 *v1;
+void MenuManager::UpdateMenusAndBgScrolls(s32 updateArg) {
+    s32 i;
+    CMenu *menu;
+    struct MenuScreenData *menuScreen;
 
-    v1 = mUnk_27c;
-    for (v2 = 0; v2 < 2; v2++) {
-        v3 = v1->mUnk_fe0;
-        if (v3 != 0) {
-            v3->func_02019d1c(a1);
+    menuScreen = mScreens;
+    for (i = 0; i < 2; i++) {
+        menu = menuScreen->mCurrentMenu;
+        if (menu != NULL) {
+            menu->Update(updateArg);
         }
-        v1++;
+        menuScreen++;
     }
     if (gTouchInput.GetTouchPanel()->mReleased == 1) {
-        mUnk_00 = -1;
+        mPressedId = -1;
     }
-    func_0201803c();
+    UpdateBgScrolls();
 }
 
-void UnkStruct_02016094::func_02017fe0() {
-    s32 v2;
-    CMenu *v3;
-    struct UnkStruct_02016148 *v1;
+void MenuManager::AdvanceMoves() {
+    s32 i;
+    CMenu *menu;
+    struct MenuScreenData *menuScreen;
 
-    v1 = mUnk_27c;
-    for (v2 = 0; v2 < 2; v2++) {
-        v3 = v1->mUnk_fe0;
-        if (v3 != 0) {
-            v3->func_02019d7c();
+    menuScreen = mScreens;
+    for (i = 0; i < 2; i++) {
+        menu = menuScreen->mCurrentMenu;
+        if (menu != NULL) {
+            menu->AdvanceMoves();
         }
-        v1++;
+        menuScreen++;
     }
     if (gTouchInput.GetTouchPanel()->mReleased == 1) {
-        mUnk_00 = -1;
+        mPressedId = -1;
     }
-    func_02018248();
+    AdvanceBgScrolls();
 }
 
-void UnkStruct_02016094::func_0201803c() {
-    s32 v4;
-    s32 v1;
-    s32 v2;
-    struct UnkStruct_02016148 *v3;
+void MenuManager::UpdateBgScrolls() {
+    s32 bgNumber;
+    s32 bgBase;
+    s32 screen;
+    struct MenuScreenData *menuScreen;
 
-    v1 = 0;
-    v3 = mUnk_27c;
-    for (v2 = 0; v2 < 2; v2++) {
-        for (v4 = 0; v4 < 4; v4++) {
-            if (v3->mUnk_fe4[v4].mUnk_00 == 1) {
-                if (v3->mUnk_fe4[v4].mUnk_20 > 0) {
-                    v3->mUnk_fe4[v4].mUnk_20--;
+    bgBase = 0;
+    menuScreen = mScreens;
+    for (screen = 0; screen < 2; screen++) {
+        for (bgNumber = 0; bgNumber < 4; bgNumber++) {
+            if (menuScreen->mBgScrolls[bgNumber].mIsScrolling == TRUE) {
+                if (menuScreen->mBgScrolls[bgNumber].mDelayTimer > 0) {
+                    menuScreen->mBgScrolls[bgNumber].mDelayTimer--;
                 } else {
-                    v3->mUnk_fe4[v4].mUnk_0c += v3->mUnk_fe4[v4].mUnk_14;
-                    v3->mUnk_fe4[v4].mUnk_10 += v3->mUnk_fe4[v4].mUnk_18;
-                    if (v3->mUnk_fe4[v4].mUnk_1c != 0) {
-                        v3->mUnk_fe4[v4].mUnk_1c--;
+                    menuScreen->mBgScrolls[bgNumber].mScrollX += menuScreen->mBgScrolls[bgNumber].mScrollXPerFrame;
+                    menuScreen->mBgScrolls[bgNumber].mScrollY += menuScreen->mBgScrolls[bgNumber].mScrollYPerFrame;
+                    if (menuScreen->mBgScrolls[bgNumber].mTimer != 0) {
+                        menuScreen->mBgScrolls[bgNumber].mTimer--;
                     }
-                    if (v3->mUnk_fe4[v4].mUnk_1c == 0) {
-                        v3->mUnk_fe4[v4].mUnk_00 = 0;
-                        v3->mUnk_fe4[v4].mUnk_0c = v3->mUnk_fe4[v4].mUnk_04;
-                        v3->mUnk_fe4[v4].mUnk_10 = v3->mUnk_fe4[v4].mUnk_08;
+                    if (menuScreen->mBgScrolls[bgNumber].mTimer == 0) {
+                        menuScreen->mBgScrolls[bgNumber].mIsScrolling = FALSE;
+                        menuScreen->mBgScrolls[bgNumber].mScrollX = menuScreen->mBgScrolls[bgNumber].mTargetX;
+                        menuScreen->mBgScrolls[bgNumber].mScrollY = menuScreen->mBgScrolls[bgNumber].mTargetY;
                     }
-                    s32 v9 = v3->mUnk_fe4[v4].mUnk_0c;
-                    s32 v10 = v3->mUnk_fe4[v4].mUnk_10 >> 0xc;
-                    switch (v4 + v1) {
+                    s32 scrollX = menuScreen->mBgScrolls[bgNumber].mScrollX;
+                    s32 scrollY = menuScreen->mBgScrolls[bgNumber].mScrollY >> 0xc;
+                    switch (bgNumber + bgBase) {
                         case 0:
-                            reg_G2_BG0OFS = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
+                            reg_G2_BG0OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                         case 1:
-                            reg_G2_BG1OFS = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
+                            reg_G2_BG1OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                         case 2:
-                            reg_G2_BG2OFS = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
+                            reg_G2_BG2OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                         case 3:
-                            reg_G2_BG3OFS = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
+                            reg_G2_BG3OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                         case 4:
-                            reg_G2S_DB_BG0OFS = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
+                            reg_G2S_DB_BG0OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                         case 5:
-                            reg_G2S_DB_BG1OFS = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
+                            reg_G2S_DB_BG1OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                         case 6:
-                            reg_G2S_DB_BG2OFS = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
+                            reg_G2S_DB_BG2OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                         case 7:
-                            reg_G2S_DB_BG3OFS = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
+                            reg_G2S_DB_BG3OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                     }
                 }
             }
         }
-        v1 += 4;
-        v3++;
+        bgBase += 4;
+        menuScreen++;
     }
 }
 
-void UnkStruct_02016094::func_02018248() {
-    s32 v1;
-    s32 v3;
-    s32 v5;
-    struct UnkStruct_02016148 *v2;
+void MenuManager::AdvanceBgScrolls() {
+    s32 screen;
+    s32 bgNumber;
+    s32 timer;
+    struct MenuScreenData *menuScreen;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        v2 = &mUnk_27c[v1];
-        for (v3 = 0; v3 < 4; v3++) {
-            if (v2->mUnk_fe4[v3].mUnk_00 == 1) {
-                v2->mUnk_fe4[v3].mUnk_0c += v2->mUnk_fe4[v3].mUnk_14;
-                v2->mUnk_fe4[v3].mUnk_10 += v2->mUnk_fe4[v3].mUnk_18;
-                v5 = v2->mUnk_fe4[v3].mUnk_1c;
-                if (v5 != 0) {
-                    v2->mUnk_fe4[v3].mUnk_1c = v5 - 1;
+    for (screen = 0; screen < 2; screen++) {
+        menuScreen = &mScreens[screen];
+        for (bgNumber = 0; bgNumber < 4; bgNumber++) {
+            if (menuScreen->mBgScrolls[bgNumber].mIsScrolling == TRUE) {
+                menuScreen->mBgScrolls[bgNumber].mScrollX += menuScreen->mBgScrolls[bgNumber].mScrollXPerFrame;
+                menuScreen->mBgScrolls[bgNumber].mScrollY += menuScreen->mBgScrolls[bgNumber].mScrollYPerFrame;
+                timer = menuScreen->mBgScrolls[bgNumber].mTimer;
+                if (timer != 0) {
+                    menuScreen->mBgScrolls[bgNumber].mTimer = timer - 1;
                 }
-                if (v2->mUnk_fe4[v3].mUnk_1c == 0) {
-                    v2->mUnk_fe4[v3].mUnk_0c = v2->mUnk_fe4[v3].mUnk_04;
-                    v2->mUnk_fe4[v3].mUnk_10 = v2->mUnk_fe4[v3].mUnk_08;
+                if (menuScreen->mBgScrolls[bgNumber].mTimer == 0) {
+                    menuScreen->mBgScrolls[bgNumber].mScrollX = menuScreen->mBgScrolls[bgNumber].mTargetX;
+                    menuScreen->mBgScrolls[bgNumber].mScrollY = menuScreen->mBgScrolls[bgNumber].mTargetY;
                 }
             }
         }
     }
 }
 
-void UnkStruct_02016094::func_020182e8() {
-    s32 v2;
-    CMenu *v3;
-    struct UnkStruct_02016148 *v1;
+void MenuManager::Draw() {
+    s32 i;
+    CMenu *menu;
+    struct MenuScreenData *menuScreen;
 
-    v1 = mUnk_27c;
-    for (v2 = 0; v2 < 2; v2++) {
-        v3 = v1->mUnk_fe0;
-        if (v3 != 0) {
-            v3->func_02019dd4();
+    menuScreen = mScreens;
+    for (i = 0; i < 2; i++) {
+        menu = menuScreen->mCurrentMenu;
+        if (menu != NULL) {
+            menu->Draw();
         }
-        v1++;
+        menuScreen++;
     }
 }
 
-void UnkStruct_02016094::func_0201831c() {}
+void MenuManager::NopMenuManager() {}
 
-void UnkStruct_02016094::func_02018320() {
-    s32 v2;
-    CMenu *v3;
+void MenuManager::ArrangeText() {
+    s32 i;
+    CMenu *menu;
 
-    struct UnkStruct_02016148 *v1 = mUnk_27c;
-    v2 = 0;
-    for (; v2 < 2; v2++) {
-        v3 = v1->mUnk_fe0;
-        if (v3) {
-            v3->func_02019e3c();
+    struct MenuScreenData *menuScreen = mScreens;
+    i = 0;
+    for (; i < 2; i++) {
+        menu = menuScreen->mCurrentMenu;
+        if (menu) {
+            menu->ArrangeText();
         }
-        v1++;
+        menuScreen++;
     }
 }
 
-void UnkStruct_02016094::func_02018354(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    s32 v1;
-    s32 v3;
-    s32 v5;
+void MenuManager::StartLoadMenu(s32 screen, s32 fileId, s32 objTextOffset, s32 bgTextOffset, s32 scrBase, s32 charBase,
+                                s32 bgNumber) {
+    s32 i;
+    s32 j;
+    s32 screenIndex;
 
-    mUnk_254 = a1;
-    mUnk_258 = a2;
-    mUnk_25c = a3;
-    mUnk_260 = a4;
-    mUnk_268 = a5;
-    mUnk_26c = a6;
-    mUnk_264 = a7;
-    mUnk_04 = 0;
-    for (v1 = 0; v1 < 8; v1++) {
-        mUnk_08[v1] = -1;
+    mLoadScreen = screen;
+    mLoadFileId = fileId;
+    mLoadObjTextOffset = objTextOffset;
+    mLoadBgTextOffset = bgTextOffset;
+    mLoadScrBase = scrBase;
+    mLoadCharBase = charBase;
+    mLoadBgNumber = bgNumber;
+    mMenuObjLoadCount = 0;
+    for (i = 0; i < 8; i++) {
+        mMenuObjLoadSlots[i] = -1;
     }
-    mUnk_68 = 0;
-    for (v3 = 0; v3 < 0x18; v3++) {
-        mUnk_6c[v3] = -1;
-        mUnk_18c[v3] = -1;
-        mUnk_1ec[v3] = 0;
+    mObjLoadCount = 0;
+    for (j = 0; j < 0x18; j++) {
+        mPendingObjLoads[j] = -1;
+        mObjReloadFlags[j] = -1;
+        mObjSlotStatuses[j] = MENU_OBJ_SLOT_EMPTY;
     }
-    if (mUnk_278 == 0) {
-        if (mUnk_254 == 0) {
+    if (mKeepsBgRegisters == FALSE) {
+        if (mLoadScreen == 0) {
             reg_G2_BLDCNT = 0;
         } else {
             reg_G2S_DB_BLDCNT = 0;
         }
     }
-    v5 = mUnk_254;
+    screenIndex = mLoadScreen;
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        mUnk_24c = func_02018574(v5, 0);
-        mUnk_24c->func_02019e94(mUnk_258);
-        func_0201643c(mUnk_254, mUnk_25c);
-        func_02016468(mUnk_254, mUnk_260, mUnk_268, mUnk_26c, mUnk_264);
-        mUnk_250 = 3;
+        mLoadingMenu = CreateMenu(screenIndex, 0);
+        mLoadingMenu->StartLoad(mLoadFileId);
+        CreateMenuObjText(mLoadScreen, mLoadObjTextOffset);
+        CreateMenuBgText(mLoadScreen, mLoadBgTextOffset, mLoadScrBase, mLoadCharBase, mLoadBgNumber);
+        mLoadState = MENU_LOAD_DONE;
         return;
     }
-    mUnk_24c = func_02018574(v5, 0);
-    mUnk_24c->func_02019e94(mUnk_258);
-    mUnk_250 = 0;
+    mLoadingMenu = CreateMenu(screenIndex, 0);
+    mLoadingMenu->StartLoad(mLoadFileId);
+    mLoadState = MENU_LOAD_WAIT_MENU;
 }
 
-s32 UnkStruct_02016094::func_0201849c() {
-    s32 v1;
+BOOL MenuManager::AdvanceMenuLoad() {
+    s32 state;
 
-    v1 = mUnk_250;
-    switch (v1) {
-        case 0:
-            if (mUnk_24c->func_02019f44() != 0) {
-                func_0201643c(mUnk_254, mUnk_25c);
-                mUnk_250 = 1;
+    state = mLoadState;
+    switch (state) {
+        case MENU_LOAD_WAIT_MENU:
+            if (mLoadingMenu->AdvanceLoad() != 0) {
+                CreateMenuObjText(mLoadScreen, mLoadObjTextOffset);
+                mLoadState = MENU_LOAD_WAIT_OBJ_PALETTES;
             }
-            return 0;
-        case 1:
-            if (func_02016538() != 0) {
-                func_02016468(mUnk_254, mUnk_260, mUnk_268, mUnk_26c, mUnk_264);
-                mUnk_250 = 2;
+            return FALSE;
+        case MENU_LOAD_WAIT_OBJ_PALETTES:
+            if (AdvanceObjTextPalettes() != 0) {
+                CreateMenuBgText(mLoadScreen, mLoadBgTextOffset, mLoadScrBase, mLoadCharBase, mLoadBgNumber);
+                mLoadState = MENU_LOAD_WAIT_BG_PALETTES;
             }
-            return 0;
-        case 2:
-            if (func_02016660() == 0) {
-                return 0;
+            return FALSE;
+        case MENU_LOAD_WAIT_BG_PALETTES:
+            if (AdvanceBgTextPalettes() == FALSE) {
+                return FALSE;
             }
-            mUnk_250 = 3;
-            return 1;
+            mLoadState = MENU_LOAD_DONE;
+            return TRUE;
         default:
-            return 1;
+            return TRUE;
     }
 }
 
-CMenu *UnkStruct_02016094::func_02018574(s32 a1, s32 a2) {
-    struct UnkStruct_02016148 *v1;
-    CMenu **v2;
-    CMenu *v3;
-    CMenu *v4;
+CMenu *MenuManager::CreateMenu(s32 screen, s32 index) {
+    struct MenuScreenData *menuScreen;
+    CMenu **menus;
+    CMenu *oldMenu;
+    CMenu *menu;
 
-    v1 = &mUnk_27c[a1];
-    v2 = v1->mUnk_fdc;
-    if (v2) {
-        v3 = v2[a2];
-        if (v3) {
-            delete v3;
-            v1->mUnk_fdc[a2] = 0;
+    menuScreen = &mScreens[screen];
+    menus = menuScreen->mMenus;
+    if (menus) {
+        oldMenu = menus[index];
+        if (oldMenu) {
+            delete oldMenu;
+            menuScreen->mMenus[index] = NULL;
         }
-        v4 = new CMenu;
-        v1->mUnk_fdc[a2] = v4;
-        v1->mUnk_fdc[a2]->mUnk_28 = a2;
-        v1->mUnk_fdc[a2]->mUnk_2c = a1;
-        v1->mUnk_fdc[a2]->mUnk_38 = this;
+        menu = new CMenu;
+        menuScreen->mMenus[index] = menu;
+        menuScreen->mMenus[index]->mMenuIndex = index;
+        menuScreen->mMenus[index]->mScreen = screen;
+        menuScreen->mMenus[index]->mManager = this;
     }
-    v1->mUnk_fe0 = v1->mUnk_fdc[a2];
-    return v1->mUnk_fdc[a2];
+    menuScreen->mCurrentMenu = menuScreen->mMenus[index];
+    return menuScreen->mMenus[index];
 }
 
-CMenuComponent *UnkStruct_02016094::func_02018624(s32 a1, s32 a2) {
-    CMenuComponent *(*v1)();
-    CMenuComponent *v2;
+CMenuComponent *MenuManager::CreateComponent(s32 componentId, s32 kind) {
+    CMenuComponent *(*factory)();
+    CMenuComponent *component;
 
-    v1 = mUnk_2368[a2];
-    if (v1 == 0) {
-        return 0;
+    factory = mComponentFactories[kind];
+    if (factory == NULL) {
+        return NULL;
     }
-    v2 = v1();
-    v2->mUnk_08 = a1;
-    return v2;
+    component = factory();
+    component->mId = componentId;
+    return component;
 }
 
 static inline BOOL used02018650(struct ObjFiles *p) {
     return p->mCellFile.mUnk_14 == 5;
 }
-struct ObjFiles *UnkStruct_02016094::func_02018650(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    u32 v16;
-    struct ObjFiles *v15;
-    s32 v14;
-    struct ObjFiles *v13;
-    struct UnkStruct_02016148 *v11;
-    u32 v12;
-    s32 v10;
-    void *v9;
-    s32 v8;
-    struct ObjFiles *v7;
-    u32 v6;
-    s32 v5;
-    struct ObjFiles *v4;
-    u32 v3;
-    struct UnkStruct_02016148 *v2;
+struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId,
+                                               s32 paletteCount) {
+    u32 slot;
+    struct ObjFiles *nextFiles;
+    s32 unused3;
+    struct ObjFiles *loadedFiles;
+    struct MenuScreenData *asyncScreen;
+    u32 k;
+    s32 paletteSize;
+    void *data;
+    s32 unused2;
+    struct ObjFiles *freeFiles;
+    u32 j;
+    s32 unused1;
+    struct ObjFiles *files;
+    u32 i;
+    struct MenuScreenData *menuScreen;
 
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        v2 = &mUnk_27c[a1];
-        for (v3 = 0; v3 < 8; v3++) {
-            v4 = &v2->mUnk_08[v3];
-            if (used02018650(v4) && a2 == v4->mCellFile.mUnk_10) {
-                return v4;
+        menuScreen = &mScreens[screen];
+        for (i = 0; i < 8; i++) {
+            files = &menuScreen->mMenuObjFiles[i];
+            if (used02018650(files) && cellId == files->mCellFile.mUnk_10) {
+                return files;
             }
         }
-        for (v6 = 0; v6 < 8; v6++) {
-            v7 = &v2->mUnk_08[v6];
-            if (!used02018650(v7)) {
-                LoadBinaryFile(&v7->mCellFile, a2);
-                LoadBinaryFile(&v7->mAnimFile, a3);
-                LoadBinaryFile(v7, a4);
-                LoadBinaryFile(&v7->mPaletteFile, a5);
-                v9 = v7->mCharFile.GetRawData();
-                DC_FlushRange(v9, v7->mCharFile.GetDataSize());
-                v2->mUnk_3c8 = v2->mUnk_3c8 + v7->UploadChars(a1, 0, v2->mUnk_3c8, 0);
-                v10 = a6 * 0x20;
-                DC_FlushRange(v7->mPaletteFile.GetRawData(), v10);
-                v2->mUnk_3d4 = v2->mUnk_3d4 + v7->UploadPalette(a1, 0, v2->mUnk_3d4, v10);
-                v7->UnloadCharFile();
-                v7->UnloadPaletteFile();
-                return v7;
+        for (j = 0; j < 8; j++) {
+            freeFiles = &menuScreen->mMenuObjFiles[j];
+            if (!used02018650(freeFiles)) {
+                LoadBinaryFile(&freeFiles->mCellFile, cellId);
+                LoadBinaryFile(&freeFiles->mAnimFile, animId);
+                LoadBinaryFile(freeFiles, charId);
+                LoadBinaryFile(&freeFiles->mPaletteFile, paletteId);
+                data = freeFiles->mCharFile.GetRawData();
+                DC_FlushRange(data, freeFiles->mCharFile.GetDataSize());
+                menuScreen->mNextCharOffset =
+                    menuScreen->mNextCharOffset + freeFiles->UploadChars(screen, 0, menuScreen->mNextCharOffset, 0);
+                paletteSize = paletteCount * 0x20;
+                DC_FlushRange(freeFiles->mPaletteFile.GetRawData(), paletteSize);
+                menuScreen->mNextPaletteOffset =
+                    menuScreen->mNextPaletteOffset +
+                    freeFiles->UploadPalette(screen, 0, menuScreen->mNextPaletteOffset, paletteSize);
+                freeFiles->UnloadCharFile();
+                freeFiles->UnloadPaletteFile();
+                return freeFiles;
             }
         }
     } else {
-        v11 = &mUnk_27c[a1];
-        for (v12 = 0; v12 < 8; v12++) {
-            v13 = &v11->mUnk_08[v12];
-            if (used02018650(v13) && a2 == v13->mCellFile.mUnk_10) {
-                return v13;
+        asyncScreen = &mScreens[screen];
+        for (k = 0; k < 8; k++) {
+            loadedFiles = &asyncScreen->mMenuObjFiles[k];
+            if (used02018650(loadedFiles) && cellId == loadedFiles->mCellFile.mUnk_10) {
+                return loadedFiles;
             }
         }
-        v15 = v11->mUnk_08;
-        for (v16 = 0; v16 < 8; v16++, v15++) {
-            if (v15->mCellFile.mUnk_14 == 0) {
-                LoadBinaryFile(&v15->mCellFile, a2);
-                LoadBinaryFile(&v15->mAnimFile, a3);
-                LoadBinaryFile(v15, a4);
-                LoadBinaryFile(&v15->mPaletteFile, a5);
-                mUnk_08[mUnk_04] = v16;
-                mUnk_04 = mUnk_04 + 1;
-                mUnk_28[v16] = a1;
-                mUnk_48[v16] = a6;
-                return v15;
+        nextFiles = asyncScreen->mMenuObjFiles;
+        for (slot = 0; slot < 8; slot++, nextFiles++) {
+            if (nextFiles->mCellFile.mUnk_14 == 0) {
+                LoadBinaryFile(&nextFiles->mCellFile, cellId);
+                LoadBinaryFile(&nextFiles->mAnimFile, animId);
+                LoadBinaryFile(nextFiles, charId);
+                LoadBinaryFile(&nextFiles->mPaletteFile, paletteId);
+                mMenuObjLoadSlots[mMenuObjLoadCount] = slot;
+                mMenuObjLoadCount = mMenuObjLoadCount + 1;
+                mMenuObjLoadScreens[slot] = screen;
+                mMenuObjLoadPaletteCounts[slot] = paletteCount;
+                return nextFiles;
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 UnkStruct_02016094::func_020188bc() {
-    s32 v1;
-    struct UnkStruct_02016148 *v2;
-    s32 v3;
-    struct UnkStruct_02016148 *v4;
-    struct ObjFiles *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    void *v10;
+BOOL MenuManager::AdvanceMenuObjLoads() {
+    s32 i;
+    struct MenuScreenData *screens;
+    s32 slot;
+    struct MenuScreenData *menuScreen;
+    struct ObjFiles *files;
+    s32 isCharLoaded;
+    s32 isPaletteLoaded;
+    s32 isCellLoaded;
+    s32 isAnimLoaded;
+    void *data;
 
-    v1 = 0;
-    if (mUnk_04 > 0) {
-        v2 = mUnk_27c;
+    i = 0;
+    if (mMenuObjLoadCount > 0) {
+        screens = mScreens;
         do {
-            v3 = mUnk_08[v1];
-            if (v3 >= 0) {
-                v4 = &v2[mUnk_28[v3]];
-                v5 = &v4->mUnk_08[v3];
-                if ((v6 = v5->mCharFile.mUnk_14 == 5) != 0 && (v7 = v5->mPaletteFile.mUnk_14 == 5) != 0 &&
-                    (v8 = v5->mCellFile.mUnk_14 == 5) != 0 && (v9 = v5->mAnimFile.mUnk_14 == 5) != 0) {
-                    v10 = v5->mCharFile.GetRawData();
-                    DC_FlushRange(v10, v5->mCharFile.GetDataSize());
-                    v4->mUnk_3c8 = v4->mUnk_3c8 + v5->UploadChars(mUnk_28[v3], 0, v4->mUnk_3c8, 0);
-                    DC_FlushRange(v5->mPaletteFile.GetRawData(), mUnk_48[v3] << 5);
-                    v4->mUnk_3d4 = v4->mUnk_3d4 + v5->UploadPalette(mUnk_28[v3], 0, v4->mUnk_3d4, mUnk_48[v3] << 5);
-                    v5->UnloadCharFile();
-                    v5->UnloadPaletteFile();
-                    mUnk_08[v1] = -1;
+            slot = mMenuObjLoadSlots[i];
+            if (slot >= 0) {
+                menuScreen = &screens[mMenuObjLoadScreens[slot]];
+                files = &menuScreen->mMenuObjFiles[slot];
+                if ((isCharLoaded = files->mCharFile.mUnk_14 == 5) != 0 &&
+                    (isPaletteLoaded = files->mPaletteFile.mUnk_14 == 5) != 0 &&
+                    (isCellLoaded = files->mCellFile.mUnk_14 == 5) != 0 &&
+                    (isAnimLoaded = files->mAnimFile.mUnk_14 == 5) != 0) {
+                    data = files->mCharFile.GetRawData();
+                    DC_FlushRange(data, files->mCharFile.GetDataSize());
+                    menuScreen->mNextCharOffset =
+                        menuScreen->mNextCharOffset +
+                        files->UploadChars(mMenuObjLoadScreens[slot], 0, menuScreen->mNextCharOffset, 0);
+                    DC_FlushRange(files->mPaletteFile.GetRawData(), mMenuObjLoadPaletteCounts[slot] << 5);
+                    menuScreen->mNextPaletteOffset =
+                        menuScreen->mNextPaletteOffset + files->UploadPalette(mMenuObjLoadScreens[slot], 0,
+                                                                              menuScreen->mNextPaletteOffset,
+                                                                              mMenuObjLoadPaletteCounts[slot] << 5);
+                    files->UnloadCharFile();
+                    files->UnloadPaletteFile();
+                    mMenuObjLoadSlots[i] = -1;
                 } else {
-                    return 0;
+                    return FALSE;
                 }
             }
-            v1++;
-        } while (v1 < mUnk_04);
+            i++;
+        } while (i < mMenuObjLoadCount);
     }
-    return 1;
+    return TRUE;
 }
 
-COBJText *UnkStruct_02016094::func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4) {
-    COBJText *v1;
-    struct UnkU8x4 b44;
+COBJText *MenuManager::AddObjTextBox(s32 screen, s32 boxIndex, struct UnkS32x4 *rect, s32 fontId) {
+    COBJText *objText;
+    struct UnkU8x4 reserved;
 
-    v1 = mUnk_27c[a1].mUnk_00;
-    (a1 == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1])
-        ->ReserveEntries(&b44, NNSi_G2dCalcRequiredOBJ(a3->mUnk_08 >> 3, a3->mUnk_0c >> 3), 0);
-    if (v1 != 0) {
-        if (a1 == 0) {
-            InitObjTextBox(v1, a2, 0, (b44.mUnk_00 << 3) + 0x7000000, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00,
-                           a3->mUnk_04, (u32) mUnk_27c[a1].mUnk_3cc >> 5, -1, 2, 0xe, a4, 0, 0);
+    objText = mScreens[screen].mObjText;
+    (screen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1])
+        ->ReserveEntries(&reserved, NNSi_G2dCalcRequiredOBJ(rect->mUnk_08 >> 3, rect->mUnk_0c >> 3), 0);
+    if (objText != NULL) {
+        if (screen == 0) {
+            InitObjTextBox(objText, boxIndex, 0, (reserved.mUnk_00 << 3) + 0x7000000, rect->mUnk_08 >> 3,
+                           rect->mUnk_0c >> 3, rect->mUnk_00, rect->mUnk_04, (u32) mScreens[screen].mObjTextOffset >> 5,
+                           -1, 2, 0xe, fontId, 0, 0);
         } else {
-            InitObjTextBox(v1, a2, 1, (b44.mUnk_00 << 3) + 0x7000400, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00,
-                           a3->mUnk_04, (u32) mUnk_27c[a1].mUnk_3cc >> 5, -1, 2, 0xe, a4, 0, 0);
+            InitObjTextBox(objText, boxIndex, 1, (reserved.mUnk_00 << 3) + 0x7000400, rect->mUnk_08 >> 3,
+                           rect->mUnk_0c >> 3, rect->mUnk_00, rect->mUnk_04, (u32) mScreens[screen].mObjTextOffset >> 5,
+                           -1, 2, 0xe, fontId, 0, 0);
         }
     }
-    mUnk_27c[a1].mUnk_3cc += (a3->mUnk_08 >> 3) * (a3->mUnk_0c >> 3) << 5;
-    return v1;
+    mScreens[screen].mObjTextOffset += (rect->mUnk_08 >> 3) * (rect->mUnk_0c >> 3) << 5;
+    return objText;
 }
 
-CBGText *UnkStruct_02016094::func_02018bdc(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4) {
-    CBGText *v2;
+CBGText *MenuManager::AddBgTextBox(s32 screen, s32 boxIndex, struct UnkS32x4 *rect, s32 fontId) {
+    CBGText *bgText;
 
-    v2 = mUnk_27c[a1].mUnk_04;
-    if (v2 != 0) {
-        v2->InitBox(a2, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00 >> 3, a3->mUnk_04 >> 3,
-                    (u32) mUnk_27c[a1].mUnk_3d0 >> 5, -1, 2, 0xe, a4, 0);
+    bgText = mScreens[screen].mBgText;
+    if (bgText != NULL) {
+        bgText->InitBox(boxIndex, rect->mUnk_08 >> 3, rect->mUnk_0c >> 3, rect->mUnk_00 >> 3, rect->mUnk_04 >> 3,
+                        (u32) mScreens[screen].mBgTextOffset >> 5, -1, 2, 0xe, fontId, 0);
     }
-    if (mUnk_274 == 1) {
-        mUnk_27c[a1].mUnk_3d0 += (a3->mUnk_08 >> 3) * (a3->mUnk_0c >> 3) << 5;
+    if (mAdvancesBgTextOffset == TRUE) {
+        mScreens[screen].mBgTextOffset += (rect->mUnk_08 >> 3) * (rect->mUnk_0c >> 3) << 5;
     }
-    return v2;
+    return bgText;
 }
 
-static inline BOOL func_02018cb0_inline(struct ObjFiles *a) {
+static inline BOOL LoadObjFiles_inline(struct ObjFiles *a) {
     return a->mCellFile.mUnk_14 == 5;
 }
 
-struct ObjFiles *UnkStruct_02016094::func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId,
+                                           s32 paletteSpec, s32 isShared) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        struct UnkStruct_02016148 *y = &mUnk_27c[a1];
-        struct ObjFiles *z;
+        struct MenuScreenData *menuScreen = &mScreens[screen];
+        struct ObjFiles *files;
         u32 i;
 
-        if (a7 != 0) {
-            for (i = 0, z = y->mUnk_3d8; i < 0x18; i++, z++) {
-                if (func_02018cb0_inline(z) && a2 == z->mCellFile.mUnk_10) {
-                    return z;
+        if (isShared != 0) {
+            for (i = 0, files = menuScreen->mObjFiles; i < 0x18; i++, files++) {
+                if (LoadObjFiles_inline(files) && cellId == files->mCellFile.mUnk_10) {
+                    return files;
                 }
             }
         }
-        for (i = 0, z = y->mUnk_3d8; i < 0x18; i++, z++) {
-            if (!func_02018cb0_inline(z)) {
-                LoadBinaryFile(&z->mCellFile, a2);
-                LoadBinaryFile(&z->mAnimFile, a3);
-                LoadBinaryFile(z, a4);
-                LoadBinaryFile(&z->mPaletteFile, a5);
-                void *p = z->mCharFile.GetRawData();
-                DC_FlushRange(p, z->mCharFile.GetDataSize());
-                y->mUnk_f18[i] = y->mUnk_3c8;
-                y->mUnk_f78[i] = y->mUnk_3d4;
-                y->mUnk_3c8 += z->UploadChars(a1, 0, y->mUnk_3c8, 0);
-                if (a6 >= 0x100) {
-                    u32 n = (a6 & 0xf) * 0x20;
-                    DC_FlushRange(z->mPaletteFile.GetRawData(), n);
-                    z->UploadPalette(a1, 0, ((a6 & 0xf0) >> 4) * 0x20, n);
-                } else if (a6 >= 0) {
-                    s32 n = a6 * 0x20;
-                    DC_FlushRange(z->mPaletteFile.GetRawData(), n);
-                    y->mUnk_3d4 += z->UploadPalette(a1, 0, y->mUnk_3d4, n);
+        for (i = 0, files = menuScreen->mObjFiles; i < 0x18; i++, files++) {
+            if (!LoadObjFiles_inline(files)) {
+                LoadBinaryFile(&files->mCellFile, cellId);
+                LoadBinaryFile(&files->mAnimFile, animId);
+                LoadBinaryFile(files, charId);
+                LoadBinaryFile(&files->mPaletteFile, paletteId);
+                void *data = files->mCharFile.GetRawData();
+                DC_FlushRange(data, files->mCharFile.GetDataSize());
+                menuScreen->mObjFilesCharOffsets[i] = menuScreen->mNextCharOffset;
+                menuScreen->mObjFilesPaletteOffsets[i] = menuScreen->mNextPaletteOffset;
+                menuScreen->mNextCharOffset += files->UploadChars(screen, 0, menuScreen->mNextCharOffset, 0);
+                if (paletteSpec >= 0x100) {
+                    u32 packedSize = (paletteSpec & 0xf) * 0x20;
+                    DC_FlushRange(files->mPaletteFile.GetRawData(), packedSize);
+                    files->UploadPalette(screen, 0, ((paletteSpec & 0xf0) >> 4) * 0x20, packedSize);
+                } else if (paletteSpec >= 0) {
+                    s32 size = paletteSpec * 0x20;
+                    DC_FlushRange(files->mPaletteFile.GetRawData(), size);
+                    menuScreen->mNextPaletteOffset +=
+                        files->UploadPalette(screen, 0, menuScreen->mNextPaletteOffset, size);
                 } else {
-                    s32 n = -a6 * 0x20;
-                    DC_FlushRange(z->mPaletteFile.GetRawData(), n);
-                    y->mUnk_3d4 -= -a6 * 0x20;
-                    y->mUnk_3d4 += z->UploadPalette(a1, 0, y->mUnk_3d4, n);
+                    s32 backSize = -paletteSpec * 0x20;
+                    DC_FlushRange(files->mPaletteFile.GetRawData(), backSize);
+                    menuScreen->mNextPaletteOffset -= -paletteSpec * 0x20;
+                    menuScreen->mNextPaletteOffset +=
+                        files->UploadPalette(screen, 0, menuScreen->mNextPaletteOffset, backSize);
                 }
-                z->UnloadCharFile();
-                z->UnloadPaletteFile();
-                return z;
+                files->UnloadCharFile();
+                files->UnloadPaletteFile();
+                return files;
             }
         }
     } else {
-        struct UnkStruct_02016148 *y = &mUnk_27c[a1];
-        struct ObjFiles *z;
+        struct MenuScreenData *asyncScreen = &mScreens[screen];
+        struct ObjFiles *asyncFiles;
         u32 i;
 
-        if (a7 != 0) {
-            for (i = 0, z = y->mUnk_3d8; i < 0x18; i++, z++) {
-                if (func_02018cb0_inline(z) && a2 == z->mCellFile.mUnk_10) {
-                    return z;
+        if (isShared != 0) {
+            for (i = 0, asyncFiles = asyncScreen->mObjFiles; i < 0x18; i++, asyncFiles++) {
+                if (LoadObjFiles_inline(asyncFiles) && cellId == asyncFiles->mCellFile.mUnk_10) {
+                    return asyncFiles;
                 }
             }
         }
-        for (i = 0, z = y->mUnk_3d8; i < 0x18; i++, z++) {
-            if (z->mCellFile.mUnk_14 == 0) {
-                LoadBinaryFile(&z->mCellFile, a2);
-                LoadBinaryFile(&z->mAnimFile, a3);
-                LoadBinaryFile(z, a4);
-                LoadBinaryFile(&z->mPaletteFile, a5);
-                mUnk_6c[mUnk_68] = i;
-                mUnk_68++;
-                mUnk_cc[i] = a1;
-                mUnk_12c[i] = a6;
-                return z;
+        for (i = 0, asyncFiles = asyncScreen->mObjFiles; i < 0x18; i++, asyncFiles++) {
+            if (asyncFiles->mCellFile.mUnk_14 == 0) {
+                LoadBinaryFile(&asyncFiles->mCellFile, cellId);
+                LoadBinaryFile(&asyncFiles->mAnimFile, animId);
+                LoadBinaryFile(asyncFiles, charId);
+                LoadBinaryFile(&asyncFiles->mPaletteFile, paletteId);
+                mPendingObjLoads[mObjLoadCount] = i;
+                mObjLoadCount++;
+                mObjLoadScreens[i] = screen;
+                mObjLoadPaletteSpecs[i] = paletteSpec;
+                return asyncFiles;
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 UnkStruct_02016094::func_02018fc4() {
-    s32 v1;
-    struct UnkStruct_02016148 *v2;
-    s32 v3;
-    s32 v4;
-    struct UnkStruct_02016148 *v5;
-    struct ObjFiles *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    void *v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
+BOOL MenuManager::AdvanceObjLoads() {
+    s32 i;
+    struct MenuScreenData *screens;
+    s32 doneMark;
+    s32 slot;
+    struct MenuScreenData *menuScreen;
+    struct ObjFiles *files;
+    s32 isCharLoaded;
+    s32 isPaletteLoaded;
+    s32 isCellLoaded;
+    s32 isAnimLoaded;
+    void *data;
+    s32 paletteSpec;
+    s32 count;
+    s32 size;
+    s32 paletteOffset;
+    s32 paletteSize;
 
-    v1 = 0;
-    if (mUnk_68 > 0) {
-        v2 = mUnk_27c;
-        v3 = -1;
+    i = 0;
+    if (mObjLoadCount > 0) {
+        screens = mScreens;
+        doneMark = -1;
         do {
-            v4 = mUnk_6c[v1];
-            if (v4 >= 0) {
-                v5 = &v2[mUnk_cc[v4]];
-                v6 = &v5->mUnk_3d8[v4];
-                if ((v7 = v6->mCharFile.mUnk_14 == 5) != 0 && (v8 = v6->mPaletteFile.mUnk_14 == 5) != 0 &&
-                    (v9 = v6->mCellFile.mUnk_14 == 5) != 0 && (v10 = v6->mAnimFile.mUnk_14 == 5) != 0) {
-                    v5->mUnk_f18[v4] = v5->mUnk_3c8;
-                    v5->mUnk_f78[v4] = v5->mUnk_3d4;
-                    v11 = v6->mCharFile.GetRawData();
-                    DC_FlushRange(v11, v6->mCharFile.GetDataSize());
-                    v5->mUnk_3c8 = v5->mUnk_3c8 + v6->UploadChars(mUnk_cc[v4], 0, v5->mUnk_3c8, 0);
-                    v12 = mUnk_12c[v4];
-                    if (v12 >= 0x100) {
-                        v15 = (v12 & 0xf0) >> 4 << 5;
-                        v5->mUnk_f78[v4] = v15;
-                        v16 = (u32) (v12 << 0x1c) >> 0x17;
-                        DC_FlushRange(v6->mPaletteFile.GetRawData(), v16);
-                        v6->UploadPalette(mUnk_cc[v4], 0, v15, v16);
-                    } else if (v12 >= 0) {
-                        DC_FlushRange(v6->mPaletteFile.GetRawData(), v12 << 5);
-                        v5->mUnk_3d4 =
-                            v5->mUnk_3d4 + v6->UploadPalette(mUnk_cc[v4], 0, v5->mUnk_3d4, mUnk_12c[v4] << 5);
+            slot = mPendingObjLoads[i];
+            if (slot >= 0) {
+                menuScreen = &screens[mObjLoadScreens[slot]];
+                files = &menuScreen->mObjFiles[slot];
+                if ((isCharLoaded = files->mCharFile.mUnk_14 == 5) != 0 &&
+                    (isPaletteLoaded = files->mPaletteFile.mUnk_14 == 5) != 0 &&
+                    (isCellLoaded = files->mCellFile.mUnk_14 == 5) != 0 &&
+                    (isAnimLoaded = files->mAnimFile.mUnk_14 == 5) != 0) {
+                    menuScreen->mObjFilesCharOffsets[slot] = menuScreen->mNextCharOffset;
+                    menuScreen->mObjFilesPaletteOffsets[slot] = menuScreen->mNextPaletteOffset;
+                    data = files->mCharFile.GetRawData();
+                    DC_FlushRange(data, files->mCharFile.GetDataSize());
+                    menuScreen->mNextCharOffset =
+                        menuScreen->mNextCharOffset +
+                        files->UploadChars(mObjLoadScreens[slot], 0, menuScreen->mNextCharOffset, 0);
+                    paletteSpec = mObjLoadPaletteSpecs[slot];
+                    if (paletteSpec >= 0x100) {
+                        paletteOffset = (paletteSpec & 0xf0) >> 4 << 5;
+                        menuScreen->mObjFilesPaletteOffsets[slot] = paletteOffset;
+                        paletteSize = (u32) (paletteSpec << 0x1c) >> 0x17;
+                        DC_FlushRange(files->mPaletteFile.GetRawData(), paletteSize);
+                        files->UploadPalette(mObjLoadScreens[slot], 0, paletteOffset, paletteSize);
+                    } else if (paletteSpec >= 0) {
+                        DC_FlushRange(files->mPaletteFile.GetRawData(), paletteSpec << 5);
+                        menuScreen->mNextPaletteOffset =
+                            menuScreen->mNextPaletteOffset + files->UploadPalette(mObjLoadScreens[slot], 0,
+                                                                                  menuScreen->mNextPaletteOffset,
+                                                                                  mObjLoadPaletteSpecs[slot] << 5);
                     } else {
-                        v13 = -v12;
-                        v14 = v13 << 5;
-                        DC_FlushRange(v6->mPaletteFile.GetRawData(), v14);
-                        v5->mUnk_3d4 = v5->mUnk_3d4 - (v13 << 5);
-                        v5->mUnk_3d4 = v5->mUnk_3d4 + v6->UploadPalette(mUnk_cc[v4], 0, v5->mUnk_3d4, v14);
+                        count = -paletteSpec;
+                        size = count << 5;
+                        DC_FlushRange(files->mPaletteFile.GetRawData(), size);
+                        menuScreen->mNextPaletteOffset = menuScreen->mNextPaletteOffset - (count << 5);
+                        menuScreen->mNextPaletteOffset =
+                            menuScreen->mNextPaletteOffset +
+                            files->UploadPalette(mObjLoadScreens[slot], 0, menuScreen->mNextPaletteOffset, size);
                     }
-                    v6->UnloadCharFile();
-                    v6->UnloadPaletteFile();
-                    mUnk_6c[v1] = v3;
+                    files->UnloadCharFile();
+                    files->UnloadPaletteFile();
+                    mPendingObjLoads[i] = doneMark;
                 } else {
-                    return 0;
+                    return FALSE;
                 }
             }
-            v1++;
-        } while (v1 < mUnk_68);
+            i++;
+        } while (i < mObjLoadCount);
     }
-    return 1;
+    return TRUE;
 }

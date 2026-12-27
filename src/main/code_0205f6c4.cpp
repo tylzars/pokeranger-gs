@@ -25,6 +25,6 @@ UnkStruct_0205f6c8::UnkStruct_0205f6c8() {}
 
 UnkStruct_0205f6c8::~UnkStruct_0205f6c8() {}
 
-void UnkStruct_0206003c::func_0205f6d4(UnkStruct_02016094 *a1) {
+void UnkStruct_0206003c::func_0205f6d4(MenuManager *a1) {
     mUnk_e4 = a1;
 }

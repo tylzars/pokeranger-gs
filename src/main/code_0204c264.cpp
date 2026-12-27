@@ -143,7 +143,7 @@ static inline BOOL func_0204c5f8_inline3(ObjFiles *a) {
 s32 CCommuFieldUpperNormal::func_v5() {
     s32 b;
     CMenuButton *d;
-    class UnkStruct_02016094 *e;
+    class MenuManager *e;
     ObjFiles *g;
     CCommuDataManager *f;
 
@@ -155,7 +155,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             s32 a = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             if (!mUnk_29c) {
-                mUnk_29c = new UnkStruct_02016094();
+                mUnk_29c = new MenuManager();
             }
             if (mUnk_16c) {
                 delete mUnk_16c;
@@ -178,15 +178,15 @@ s32 CCommuFieldUpperNormal::func_v5() {
             mUnk_304 = 3;
             s32 a = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            mUnk_29c->func_0201620c(1, 0);
-            mUnk_29c->func_02018354(1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
+            mUnk_29c->Init(1, 0);
+            mUnk_29c->StartLoadMenu(1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
             gHeaps.SetCurrent(a);
             g = new ObjFiles;
             mUnk_180 = g;
             LoadBinaryFile(&mUnk_180->mPaletteFile, 0xac8);
         }
         case 3: {
-            if (mUnk_29c->func_0201849c() == 0) {
+            if (mUnk_29c->AdvanceMenuLoad() == 0) {
                 break;
             }
             s32 a = gHeaps.mCurrentIndex;
@@ -219,41 +219,41 @@ s32 CCommuFieldUpperNormal::func_v5() {
             s32 a = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             s32 i;
-            CMenu *c = mUnk_29c->mUnk_27c[1].mUnk_fe0;
-            mUnk_08 = (CMenuButton *) c->func_0201a5f8(55);
+            CMenu *c = mUnk_29c->mScreens[1].mCurrentMenu;
+            mUnk_08 = (CMenuButton *) c->FindComponent(55);
             if (mUnk_04) {
                 for (i = 0; i < 4; i++) {
                     if (i > 0) {
-                        mUnk_0c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7ce4[i - 1]);
-                        mUnk_0c[i]->mUnk_04 = 0;
+                        mUnk_0c[i] = (CMenuButton *) c->FindComponent(data_020a7ce4[i - 1]);
+                        mUnk_0c[i]->mVisible = 0;
                     }
                     mUnk_170[i] = 0;
-                    mUnk_1c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7d78[i * 2]);
-                    mUnk_2c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7d78[i * 2 + 1]);
-                    mUnk_1c[i]->mUnk_34.mPriority = 2;
-                    mUnk_2c[i]->mUnk_34.mPriority = 2;
-                    mUnk_29c->func_02016704(1, data_020a7d38[i], i, 0x1000115, -1, -1);
-                    mUnk_3c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7d08[i]);
-                    mUnk_3c[i]->mUnk_34.mPriority = 2;
-                    mUnk_3c[i]->mUnk_04 = 0;
+                    mUnk_1c[i] = (CMenuButton *) c->FindComponent(data_020a7d78[i * 2]);
+                    mUnk_2c[i] = (CMenuButton *) c->FindComponent(data_020a7d78[i * 2 + 1]);
+                    mUnk_1c[i]->mCell.mPriority = 2;
+                    mUnk_2c[i]->mCell.mPriority = 2;
+                    mUnk_29c->InitLabelTextBox(1, data_020a7d38[i], i, 0x1000115, -1, -1);
+                    mUnk_3c[i] = (CMenuButton *) c->FindComponent(data_020a7d08[i]);
+                    mUnk_3c[i]->mCell.mPriority = 2;
+                    mUnk_3c[i]->mVisible = 0;
                     mUnk_15c[i] = -2;
                 }
                 for (i = 0; i < 9; i++) {
-                    mUnk_3c[i + 4] = (CMenuButton *) c->func_0201a5f8(data_020a7d98[i]);
-                    mUnk_3c[i + 4]->mUnk_34.mPriority = 2;
+                    mUnk_3c[i + 4] = (CMenuButton *) c->FindComponent(data_020a7d98[i]);
+                    mUnk_3c[i + 4]->mCell.mPriority = 2;
                 }
                 for (i = 0; i < 3; i++) {
-                    mUnk_29c->func_02016d6c(1, i + 43, 0);
+                    mUnk_29c->SetButtonVisible(1, i + 43, 0);
                 }
                 for (s32 i = 0; i < 8; i++) {
-                    d = (CMenuButton *) c->func_0201a5f8(i + 46);
-                    d->mUnk_34.mPriority = 2;
-                    d->mUnk_04 = 0;
+                    d = (CMenuButton *) c->FindComponent(i + 46);
+                    d->mCell.mPriority = 2;
+                    d->mVisible = 0;
                 }
                 for (s32 i = 0; i < 4; i++) {
                     b = data_020a7d48[i];
                     for (s32 j = 0; j < 3; j++) {
-                        mUnk_29c->func_02016dfc(1, b + j, 2);
+                        mUnk_29c->SetButtonPriority(1, b + j, 2);
                     }
                 }
             }
@@ -324,7 +324,7 @@ void CCommuFieldUpperNormal::func_v6() {
         mUnk_16c = 0;
     }
     mUnk_304 = 0;
-    mUnk_29c->func_02017d5c();
+    mUnk_29c->Release();
 }
 
 s32 CCommuFieldUpperNormal::func_v7() {
@@ -341,7 +341,7 @@ s32 CCommuFieldUpperNormal::func_v7() {
     func_0204df14((v2 >> 0xc) / v4, (v3 >> 0xc) / v4, v4);
     v5 = gHeaps.mCurrentIndex;
     gHeaps.SetCurrent(1);
-    mUnk_29c->func_02017f4c(0x1000);
+    mUnk_29c->Update(0x1000);
     gHeaps.SetCurrent(v5);
     if (mUnk_2f8 != 0) {
         func_020411ac();
@@ -366,7 +366,7 @@ void CCommuFieldUpperNormal::func_v8() {
 
     v1 = gHeaps.mCurrentIndex;
     gHeaps.SetCurrent(1);
-    mUnk_29c->func_020182e8();
+    mUnk_29c->Draw();
     gHeaps.SetCurrent(v1);
     v2 = mUnk_2f8;
     if (!v2) {
@@ -418,26 +418,26 @@ s32 CCommuFieldUpperNormal::func_0204cf2c() {
 // non-matching: regs, order
 void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
     s32 v2;
-    CMenu *v3 = mUnk_29c->mUnk_27c[1].mUnk_fe0;
+    CMenu *v3 = mUnk_29c->mScreens[1].mCurrentMenu;
     if (v3 == 0) {
         return;
     }
     if (a2 < 0) {
         if (a1 > 0) {
-            mUnk_29c->func_02016878(1, data_020a7d38[a1], 0);
-            v3->func_0201a6e0(data_020a7cf0[a1 - 1]);
+            mUnk_29c->ClearLabel(1, data_020a7d38[a1], 0);
+            v3->QueueScreenCopy(data_020a7cf0[a1 - 1]);
             s32 v4 = data_020a7d48[a1];
             for (s32 i = 0; i < 3; i++) {
-                mUnk_29c->func_02016d6c(1, v4 + i, 0);
+                mUnk_29c->SetButtonVisible(1, v4 + i, 0);
             }
             v4 = data_020a7d68[a1];
             for (s32 j = 0; j < 3; j++) {
-                mUnk_29c->func_02016d6c(1, v4 + j, 0);
+                mUnk_29c->SetButtonVisible(1, v4 + j, 0);
             }
             return;
         }
     } else if (a1 > 0) {
-        v3->func_0201a6e0(data_020a7cfc[a1 - 1]);
+        v3->QueueScreenCopy(data_020a7cfc[a1 - 1]);
         func_0204e110(a2, data_020a7d68[a1], 0x1e);
     } else {
         func_0204e110(a2, 0x27, 0xf);
@@ -461,12 +461,12 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
     if (v6 >= 0) {
         s32 v7 = data_020a7dbc[0][v6];
         if (v7 >= 0) {
-            v3->func_0201a6e0(v7);
+            v3->QueueScreenCopy(v7);
         }
     }
     if (a1 > 0 && v2 >= 0) {
         struct Unk020b8878 *v8 = &data_020b874c.mUnk_12c[(u8) a2];
-        mUnk_0c[a1]->mUnk_34.mPaletteNumber = v2;
+        mUnk_0c[a1]->mCell.mPaletteNumber = v2;
         s32 v9 = v8->mUnk_0a;
         if (v9 != mUnk_170[a1]) {
             mUnk_170[a1] = v9;
@@ -491,9 +491,9 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
         v12 = 2;
     }
     CCommuDataManager *v13 = mUnk_04;
-    mUnk_29c->func_02016878(1, data_020a7d38[a1], 0);
+    mUnk_29c->ClearLabel(1, data_020a7d38[a1], 0);
     char *v14 = a1 == 0 ? v13->func_02044630() : v13->func_020445fc(v2);
-    mUnk_29c->func_02016750(1, data_020a7d38[a1], v14, v11, v12, 0xb, 0, 0);
+    mUnk_29c->PrintLabelText(1, data_020a7d38[a1], v14, v11, v12, 0xb, 0, 0);
 }
 
 static inline s32 data_020b974c_isFlag178() {
@@ -516,7 +516,7 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     if (mUnk_2f8 == 0 || !v1) {
         return;
     }
-    if (mUnk_29c->mUnk_27c[1].mUnk_fe0 == 0) {
+    if (mUnk_29c->mScreens[1].mCurrentMenu == 0) {
         return;
     }
     v1->func_v29();
@@ -546,9 +546,9 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     if (a1 <= 0) {
         return;
     }
-    mUnk_0c[a1]->mUnk_04 = 0;
-    mUnk_1c[a1]->mUnk_04 = 0;
-    mUnk_2c[a1]->mUnk_04 = 0;
+    mUnk_0c[a1]->mVisible = 0;
+    mUnk_1c[a1]->mVisible = 0;
+    mUnk_2c[a1]->mVisible = 0;
 }
 
 static inline u8 func_0204d45c_inline(s32 a0) {
@@ -572,16 +572,16 @@ void CCommuFieldUpperNormal::func_0204d45c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     }
     if (v3 == 0 || v1 <= data_020a7ce0 - 4 || v1 >= data_020a7cd4 + 4 || v2 <= data_020a7cdc - 4 ||
         v2 >= data_020a7cd0 + 4) {
-        v4->mUnk_04 = 0;
+        v4->mVisible = 0;
         return;
     }
-    v4->mUnk_04 = 1;
-    v4->mUnk_14 = v1;
+    v4->mVisible = 1;
+    v4->mX = v1;
     if (a2 == 4) {
         a3 += 4;
     }
-    v4->mUnk_18 = v2;
-    v4->func_0201a96c(a3);
+    v4->mY = v2;
+    v4->SetAnimation(a3);
 }
 
 void CCommuFieldUpperNormal::func_0204d550() {
@@ -605,7 +605,7 @@ void CCommuFieldUpperNormal::func_0204d550() {
     do {
         v9 = mUnk_3c[v7];
         v7++;
-        v9->mUnk_04 = 0;
+        v9->mVisible = 0;
     } while (v7 < 4);
     for (s32 v8 = 0; v8 < 4; v8++) {
         v10 = func_0204e0f8(v8);
@@ -645,12 +645,12 @@ void CCommuFieldUpperNormal::func_0204d668(CCommuDataManager *a1) {
         s32 x = data_020a7cd8 + ((s16) mUnk_70[i].mUnk_00 / v4 - v5) - 4;
         s32 y = data_020a7ccc + ((s16) mUnk_70[i].mUnk_02 / v4 - v7) - 4;
         if (!(x > data_020a7ce0 - 4 && x < data_020a7cd4 && y > data_020a7cdc - 4 && y < data_020a7cd0)) {
-            mUnk_3c[4 + i]->mUnk_04 = 0;
+            mUnk_3c[4 + i]->mVisible = 0;
         } else {
-            mUnk_3c[4 + i]->mUnk_04 = 1;
+            mUnk_3c[4 + i]->mVisible = 1;
             CMenuButton *p = mUnk_3c[4 + i];
-            p->mUnk_14 = x;
-            p->mUnk_18 = y;
+            p->mX = x;
+            p->mY = y;
             s32 v6 = 8;
             switch (mUnk_70[i].mUnk_04) {
                 case 1:
@@ -661,11 +661,11 @@ void CCommuFieldUpperNormal::func_0204d668(CCommuDataManager *a1) {
                     v6 = 0x29;
                     break;
             }
-            mUnk_3c[4 + i]->func_0201a96c(v6);
+            mUnk_3c[4 + i]->SetAnimation(v6);
         }
     }
     for (; i < 9; i++) {
-        mUnk_3c[4 + i]->mUnk_04 = 0;
+        mUnk_3c[4 + i]->mVisible = 0;
     }
 }
 
@@ -695,8 +695,8 @@ void CCommuFieldUpperNormal::func_0204d800(s32 a1, s32 a2, s32 a3) {
     if (a3 != 0) {
         v1++;
     }
-    v2->func_0201a96c(v1);
-    mUnk_0c[a1]->mUnk_04 = 1;
+    v2->SetAnimation(v1);
+    mUnk_0c[a1]->mVisible = 1;
 }
 
 void CCommuFieldUpperNormal::func_0204d88c(s32 a1, s32 a2, s32 a3) {
@@ -717,50 +717,50 @@ void CCommuFieldUpperNormal::func_0204d88c(s32 a1, s32 a2, s32 a3) {
         v3 = (((s64) v1 << 0xc) / v2);
         v4 = ((((s64) v3 * 0x38000) + 0x800) >> 12);
         if (v3 <= 0x333) {
-            mUnk_2c[a1]->mUnk_04 = 0;
-            mUnk_1c[a1]->func_0201a96c(0xd);
+            mUnk_2c[a1]->mVisible = 0;
+            mUnk_1c[a1]->SetAnimation(0xd);
         } else if (v3 <= 0x666) {
-            mUnk_2c[a1]->mUnk_04 = 0;
-            mUnk_1c[a1]->func_0201a96c(0xc);
+            mUnk_2c[a1]->mVisible = 0;
+            mUnk_1c[a1]->SetAnimation(0xc);
         } else if (v4 <= 0x18000) {
-            mUnk_2c[a1]->mUnk_04 = 0;
-            mUnk_1c[a1]->func_0201a96c(0xb);
+            mUnk_2c[a1]->mVisible = 0;
+            mUnk_1c[a1]->SetAnimation(0xb);
         } else {
-            mUnk_1c[a1]->func_0201a96c(0xb);
-            mUnk_2c[a1]->mUnk_04 = 1;
+            mUnk_1c[a1]->SetAnimation(0xb);
+            mUnk_2c[a1]->mVisible = 1;
         }
-        mUnk_1c[a1]->mUnk_04 = 1;
+        mUnk_1c[a1]->mVisible = 1;
         if (v4 < 0x18000) {
-            mUnk_2c[a1]->mUnk_04 = 0;
+            mUnk_2c[a1]->mVisible = 0;
             v5 = mUnk_1c[a1];
-            v6 = v5->mUnk_18;
-            v5->mUnk_14 = (v4 >> 0xc) + 0x10;
-            v5->mUnk_18 = v6;
+            v6 = v5->mY;
+            v5->mX = (v4 >> 0xc) + 0x10;
+            v5->mY = v6;
             return;
         }
         v7 = mUnk_2c[a1];
-        v8 = v7->mUnk_18;
-        v7->mUnk_14 = v4 + 0x10000 >> 0xc;
-        v7->mUnk_18 = v8;
+        v8 = v7->mY;
+        v7->mX = v4 + 0x10000 >> 0xc;
+        v7->mY = v8;
         v9 = mUnk_1c[a1];
-        v10 = v9->mUnk_18;
-        v9->mUnk_14 = 0x28;
-        v9->mUnk_18 = v10;
+        v10 = v9->mY;
+        v9->mX = 0x28;
+        v9->mY = v10;
         return;
     }
-    mUnk_1c[a1]->mUnk_04 = 0;
-    mUnk_2c[a1]->mUnk_04 = 0;
+    mUnk_1c[a1]->mVisible = 0;
+    mUnk_2c[a1]->mVisible = 0;
 }
 
 void CCommuFieldUpperNormal::func_0204da00() {
     if (data_020b874c.mUnk_1028 == 0) {
-        mUnk_08->mUnk_04 = 0;
+        mUnk_08->mVisible = 0;
         return;
     }
     if (!mUnk_08) {
         return;
     }
-    mUnk_08->func_0201a96c(func_02042298());
+    mUnk_08->SetAnimation(func_02042298());
 }
 
 s32 CCommuFieldUpperNormal::func_0204da44() {
@@ -769,7 +769,7 @@ s32 CCommuFieldUpperNormal::func_0204da44() {
     if (mUnk_148 == 0) {
         return 1;
     }
-    if (mUnk_29c->func_0201973c() == 0) {
+    if (mUnk_29c->AdvanceSlotObjLoads() == 0) {
         return 0;
     }
     mUnk_149 = mUnk_149 | mUnk_148;
@@ -780,31 +780,31 @@ s32 CCommuFieldUpperNormal::func_0204da44() {
 }
 
 void CCommuFieldUpperNormal::func_0204daa0(s32 a1, s32 a2) {
-    UnkStruct_02016094 *v1;
+    MenuManager *v1;
     void *v2;
     void *v3;
     s32 v4 = data_020a7d28[a1];
 
     v1 = mUnk_29c;
     if (a2 < 0) {
-        v1->func_02016fb8(1, data_020a7d58[a1], 0);
-        mUnk_29c->func_02016fb8(1, data_020a7d18[a1], 0);
-        mUnk_29c->func_020176a4(1, data_020a7d58[a1]);
-        mUnk_29c->func_020176a4(1, data_020a7d18[a1]);
+        v1->SetExtObjVisible(1, data_020a7d58[a1], 0);
+        mUnk_29c->SetExtObjVisible(1, data_020a7d18[a1], 0);
+        mUnk_29c->ClearComponentCell(1, data_020a7d58[a1]);
+        mUnk_29c->ClearComponentCell(1, data_020a7d18[a1]);
         return;
     }
     v2 = mUnk_e0[a2];
     if (v2 != 0) {
-        v1->func_02016f68(1, data_020a7d58[a1], v2, 0);
-        mUnk_29c->func_02016fb8(1, data_020a7d58[a1], 1);
+        v1->SetExtObjAnimation(1, data_020a7d58[a1], v2, 0);
+        mUnk_29c->SetExtObjVisible(1, data_020a7d58[a1], 1);
         mUnk_149 = mUnk_149 | (1 << a2);
     }
     v3 = mUnk_f0[a2];
     if (v3 == 0) {
         return;
     }
-    mUnk_29c->func_02016f68(1, data_020a7d18[a1], v3, 0);
-    mUnk_29c->func_02016fb8(1, data_020a7d18[a1], 1);
+    mUnk_29c->SetExtObjAnimation(1, data_020a7d18[a1], v3, 0);
+    mUnk_29c->SetExtObjVisible(1, data_020a7d18[a1], 1);
     mUnk_149 = mUnk_149 | (1 << a2);
 }
 
@@ -812,16 +812,16 @@ void CCommuFieldUpperNormal::func_0204dbd0() {
     s32 v1;
 
     v1 = (data_020bd37c.func_0205f25c(data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_08))->mUnk_3c << 2;
-    mUnk_f0[4] = mUnk_29c->func_02019348(1, 0, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 0x1d1);
+    mUnk_f0[4] = mUnk_29c->LoadObjFilesAt(1, 0, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 0x1d1);
 }
 
 s32 CCommuFieldUpperNormal::func_0204dc60() {
-    if (mUnk_29c->func_0201973c() == 0) {
+    if (mUnk_29c->AdvanceSlotObjLoads() == 0) {
         return 0;
     }
-    mUnk_29c->func_02016f68(1, 0x3a, mUnk_f0[4], 0);
-    mUnk_29c->func_02016fb8(1, 0x3a, 1);
-    mUnk_f0[5] = (struct ObjFiles *) mUnk_29c->func_02017120(1, 0x3a);
+    mUnk_29c->SetExtObjAnimation(1, 0x3a, mUnk_f0[4], 0);
+    mUnk_29c->SetExtObjVisible(1, 0x3a, 1);
+    mUnk_f0[5] = (struct ObjFiles *) mUnk_29c->GetExtObjX(1, 0x3a);
     return 1;
 }
 
@@ -863,7 +863,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
         if (v6) {
             v6->Unload();
         }
-        mUnk_f0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
+        mUnk_f0[a1] = mUnk_29c->LoadObjFilesAt(1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
         mUnk_128[a1] = v5;
     }
     v11 = data_020bd37c.func_0205f25c(v4->mUnk_08);
@@ -884,7 +884,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     if (v13) {
         v13->Unload();
     }
-    mUnk_e0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 2, v14 + 0xe00, v15, v16, v17, v18);
+    mUnk_e0[a1] = mUnk_29c->LoadObjFilesAt(1, (a1 << 2) + 2, v14 + 0xe00, v15, v16, v17, v18);
     mUnk_118[a1] = v12;
 }
 
@@ -948,7 +948,7 @@ void CCommuFieldUpperNormal::func_0204df28() {
         mUnk_a6[v3].mUnk_00 = 0;
         mUnk_a6[v3].mUnk_02 = 0;
         mUnk_a6[v3].mUnk_04 = -1;
-        mUnk_29c->func_02016d6c(1, v3 + 0x2e, 0);
+        mUnk_29c->SetButtonVisible(1, v3 + 0x2e, 0);
     }
     mUnk_dc = 0;
 }
@@ -1024,15 +1024,15 @@ s32 CCommuFieldUpperNormal::func_0204e0f8(s32 a1) {
 void CCommuFieldUpperNormal::func_0204e110(s32 a1, s32 a2, s32 a3) {
     s32 v1;
 
-    mUnk_29c->func_02016d6c(1, a2, 1);
+    mUnk_29c->SetButtonVisible(1, a2, 1);
     v1 = data_020b874c.mUnk_10a0[a1].mUnk_02;
     if (v1 > 0x63) {
         v1 = 0x63;
     }
-    mUnk_29c->func_02016c84(1, a2 + 1, v1 / 0xa + a3);
-    mUnk_29c->func_02016d6c(1, a2 + 1, 1);
-    mUnk_29c->func_02016c84(1, a2 + 2, v1 % 0xa + a3);
-    mUnk_29c->func_02016d6c(1, a2 + 2, 1);
+    mUnk_29c->SetButtonAnimation(1, a2 + 1, v1 / 0xa + a3);
+    mUnk_29c->SetButtonVisible(1, a2 + 1, 1);
+    mUnk_29c->SetButtonAnimation(1, a2 + 2, v1 % 0xa + a3);
+    mUnk_29c->SetButtonVisible(1, a2 + 2, 1);
 }
 
 void CCommuFieldUpperNormal::func_0204e1cc(s32 a1, s32 a2) {
@@ -1044,13 +1044,13 @@ void CCommuFieldUpperNormal::func_0204e1cc(s32 a1, s32 a2) {
     v1 = func_020445a8(mUnk_04, a1);
     v2 = func_020445c4(mUnk_04, a1);
     v3 = func_020445e0(mUnk_04, a1);
-    v4 = mUnk_29c->mUnk_27c[1].mUnk_fe0->func_0201a5f8(a2)->mUnk_24;
-    mUnk_29c->func_0201734c(1, a2, v4 + (v1 << 1), mUnk_29c->func_020174a8(1, a2));
-    mUnk_29c->func_02016d6c(1, a2, 1);
-    mUnk_29c->func_0201734c(1, a2 + 1, v4 + (v2 << 1), mUnk_29c->func_020174a8(1, a2 + 1));
-    mUnk_29c->func_02016d6c(1, a2 + 1, 1);
-    mUnk_29c->func_0201734c(1, a2 + 2, v4 + (v3 << 1), mUnk_29c->func_020174a8(1, a2 + 2));
-    mUnk_29c->func_02016d6c(1, a2 + 2, 1);
+    v4 = mUnk_29c->mScreens[1].mCurrentMenu->FindComponent(a2)->mHomeX;
+    mUnk_29c->SetComponentPosition(1, a2, v4 + (v1 << 1), mUnk_29c->GetComponentY(1, a2));
+    mUnk_29c->SetButtonVisible(1, a2, 1);
+    mUnk_29c->SetComponentPosition(1, a2 + 1, v4 + (v2 << 1), mUnk_29c->GetComponentY(1, a2 + 1));
+    mUnk_29c->SetButtonVisible(1, a2 + 1, 1);
+    mUnk_29c->SetComponentPosition(1, a2 + 2, v4 + (v3 << 1), mUnk_29c->GetComponentY(1, a2 + 2));
+    mUnk_29c->SetButtonVisible(1, a2 + 2, 1);
 }
 
 void CCommuFieldUpperNormal::func_0204e2d8(CCommuDataManager *a1) {
@@ -1080,10 +1080,10 @@ void CCommuFieldUpperNormal::func_0204e2d8(CCommuDataManager *a1) {
             v10 = data_020a7cd8 + ((s16) mUnk_a6[v7].mUnk_00 / v4 - v5) - 4;
             v11 = data_020a7ccc + ((s16) mUnk_a6[v7].mUnk_02 / v4 - v6) - 4;
             if (!(v10 > data_020a7ce0 - 4 && v10 < data_020a7cd4 && v11 > data_020a7cdc - 4 && v11 < data_020a7cd0)) {
-                mUnk_29c->func_02016d6c(1, v7 + 0x2e, 0);
+                mUnk_29c->SetButtonVisible(1, v7 + 0x2e, 0);
             } else {
-                mUnk_29c->func_02016d6c(1, v7 + 0x2e, 1);
-                mUnk_29c->func_0201734c(1, v7 + 0x2e, v10, v11);
+                mUnk_29c->SetButtonVisible(1, v7 + 0x2e, 1);
+                mUnk_29c->SetComponentPosition(1, v7 + 0x2e, v10, v11);
             }
         }
         v7++;
@@ -1096,7 +1096,7 @@ void CCommuFieldUpperNormal::func_0204e45c(CCommuDataManager *a1) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        mUnk_29c->func_02016d6c(1, i + 0x2b, 0);
+        mUnk_29c->SetButtonVisible(1, i + 0x2b, 0);
     }
     v1 = a1->func_v29();
     if ((data_020b874c.mUnk_12c[v1].mUnk_21a.mUnk_00 & 0x7f) != 4) {
@@ -1108,7 +1108,7 @@ void CCommuFieldUpperNormal::func_0204e45c(CCommuDataManager *a1) {
     }
     for (i = 1; i < 4; i++) {
         if (v2 == a1->func_020448dc(func_0204e0f8(i))) {
-            mUnk_29c->func_02016d6c(1, i + 0x2a, 1);
+            mUnk_29c->SetButtonVisible(1, i + 0x2a, 1);
         }
     }
 }

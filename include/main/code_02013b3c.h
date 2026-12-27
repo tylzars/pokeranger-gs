@@ -42,164 +42,216 @@ struct Unkov009_020d2ae8D;
 
 class CMenuComponent;
 
+// CMenuComponent mKind: button
+#define MENU_KIND_BUTTON 1
+// CMenuComponent mKind: label
+#define MENU_KIND_LABEL 2
+// CMenuComponent mKind: extra OBJ
+#define MENU_KIND_EXT_OBJ 3
+// CMenuLabel mTextKind: text on a BG
+#define MENU_TEXT_BG 0
+// CMenuLabel mTextKind: text made of OBJs
+#define MENU_TEXT_OBJ 1
+// MenuManager mObjSlotStatuses: slot free
+#define MENU_OBJ_SLOT_EMPTY 0
+// MenuManager mObjSlotStatuses: files loading
+#define MENU_OBJ_SLOT_LOADING 1
+// MenuManager mObjSlotStatuses: files in VRAM
+#define MENU_OBJ_SLOT_LOADED 2
+// CMenu mLoadState: waits for the menu file
+#define MENU_FILE_WAIT 0
+// CMenu mLoadState: loads the first chunk
+#define MENU_FILE_FIRST_CHUNK 1
+// CMenu mLoadState: waits for the OBJ files
+#define MENU_FILE_WAIT_OBJ 2
+// CMenu mLoadState: loads the next chunk
+#define MENU_FILE_NEXT_CHUNK 3
+// CMenu mLoadState: waits for the BG files
+#define MENU_FILE_WAIT_BG 4
+// CMenu mLoadState: loaded
+#define MENU_FILE_DONE 5
+// first word of a menu data file with no chunks to load
+#define MENU_TAG_TADM 0x4d444154
+// menu file chunk tags: OBJ file sets
+#define MENU_TAG_NCER 0x5245434e
+// menu file chunk tags: components
+#define MENU_TAG_COMP 0x504d4f43
+// menu file chunk tags: BG files
+#define MENU_TAG_NSCR 0x5243534e
+// menu file chunk tags: screen copies
+#define MENU_TAG_SCPY 0x59504353
+// MenuManager mLoadState: waits for the menu
+#define MENU_LOAD_WAIT_MENU 0
+// MenuManager mLoadState: waits for the OBJ text palettes
+#define MENU_LOAD_WAIT_OBJ_PALETTES 1
+// MenuManager mLoadState: waits for the BG text palettes
+#define MENU_LOAD_WAIT_BG_PALETTES 2
+// MenuManager mLoadState: loaded
+#define MENU_LOAD_DONE 3
+// MenuManager mTextPaletteState: first row loading
+#define MENU_PALETTE_FIRST_ROW 0
+// MenuManager mTextPaletteState: second row loading
+#define MENU_PALETTE_SECOND_ROW 1
+// MenuManager mTextPaletteState: done
+#define MENU_PALETTE_DONE 2
 class CMenu {
 public:
     CMenu();
     ~CMenu();
-    void func_02019ba4(u32 a1);
-    void func_02019bec();
-    void func_02019c38();
-    void func_02019d1c(s32 a1);
-    void func_02019d7c();
-    void func_02019dd4();
-    void func_02019e3c();
-    void func_02019e94(s32 a1);
-    s32 func_02019f44();
-    void func_0201a0e0(u32 a1, void *a2);
-    void func_0201a190(struct Unk0201a190W *a1);
-    s32 func_0201a248();
-    void func_0201a264(void *a1);
-    void func_0201a3c8(u16 *a1);
-    void func_0201a4d0(struct Unk0201a4d0 *a1);
-    s32 func_0201a574(CMenuComponent *a1);
-    CMenuComponent *func_0201a5cc(s32 a1, s32 a2);
-    CMenuComponent *func_0201a5f8(s32 a1);
-    s32 func_0201a644(u32 a1);
-    class CMenuLabel *func_0201a694(s32 a1);
-    void func_0201a6e0(s32 a1);
+    void InitComponents(u32 a1);
+    void CreateBgFileSet();
+    void Release();
+    void Update(s32 a1);
+    void AdvanceMoves();
+    void Draw();
+    void ArrangeText();
+    void StartLoad(s32 a1);
+    BOOL AdvanceLoad();
+    void LoadChunk(u32 a1, void *a2);
+    void LoadObjFilesChunk(struct Unk0201a190W *a1);
+    BOOL AdvanceObjLoads();
+    void LoadComponentChunk(void *a1);
+    void LoadBgFilesChunk(u16 *a1);
+    void LoadScreenCopyChunk(struct Unk0201a4d0 *a1);
+    BOOL AddComponent(CMenuComponent *a1);
+    CMenuComponent *CreateComponent(s32 a1, s32 a2);
+    CMenuComponent *FindComponent(s32 a1);
+    s32 GetComponentId(u32 a1);
+    class CMenuLabel *FindLabel(s32 a1);
+    void QueueScreenCopy(s32 a1);
 
-    /* 00 */ CBinaryFile mUnk_00;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk02019f44B *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ class UnkStruct_02016094 *mUnk_38;
-    /* 3c */ struct ObjFiles *mUnk_3c[8];
-    /* 5c */ u32 mUnk_5c;
-    /* 60 */ CMenuComponent **mUnk_60;
-    /* 64 */ struct UnkStruct_0201b0f0 *mUnk_64;
-    /* 68 */ struct Unk0201b440 *mUnk_68;
+    /* 00 */ CBinaryFile mFile;
+    /* 18 */ s32 mLoadState;
+    /* 1c */ struct Unk02019f44B *mChunk;
+    /* 20 */ s32 mChunkTag;
+    /* 24 */ u32 mChunkCount;
+    /* 28 */ s32 mMenuIndex;
+    /* 2c */ s32 mScreen;
+    /* 30 */ s32 mBgLabelCount;
+    /* 34 */ s32 mObjLabelCount;
+    /* 38 */ class MenuManager *mManager;
+    /* 3c */ struct ObjFiles *mObjFiles[8];
+    /* 5c */ u32 mComponentCount;
+    /* 60 */ CMenuComponent **mComponents;
+    /* 64 */ struct UnkStruct_0201b0f0 *mBgFileSet;
+    /* 68 */ struct Unk0201b440 *mScreenCopies;
 };
 
 class CMenuComponent {
 public:
     CMenuComponent();
     virtual ~CMenuComponent();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v4();
+    virtual void Update(s32 a1);
+    virtual void AdvanceMove();
+    virtual void Draw();
     virtual void func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7(struct Unk020031ac *a1);
-    virtual void func_v8(s32 a1, s32 a2) = 0;
+    virtual void ArrangeText();
+    virtual s32 Contains(struct Unk020031ac *a1);
+    virtual void OnHit(s32 a1, s32 a2) = 0;
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ CMenu *mUnk_2c;
-    /* 30 */ class UnkStruct_02016094 *mUnk_30;
+    /* 04 */ s32 mVisible;
+    /* 08 */ s32 mId;
+    /* 0c */ s32 mKind;
+    /* 10 */ s32 mDrawLayer;
+    /* 14 */ s32 mX;
+    /* 18 */ s32 mY;
+    /* 1c */ s32 mWidth;
+    /* 20 */ s32 mHeight;
+    /* 24 */ s32 mHomeX;
+    /* 28 */ s32 mHomeY;
+    /* 2c */ CMenu *mMenu;
+    /* 30 */ class MenuManager *mManager;
 };
 
 class CMenuButton : public CMenuComponent {
 public:
     CMenuButton();
     virtual ~CMenuButton();
-    void func_0201a940(s32 a1, s32 a2);
-    void func_0201a96c(s32 a1);
-    void func_0201a990(s32 a1, s32 a2);
-    void func_0201a99c(s32 a1, s32 a2);
+    void InitCell(s32 a1, s32 a2);
+    void SetAnimation(s32 a1);
+    void SetTouchableAndDrawLayer(s32 a1, s32 a2);
+    void SetScale(s32 a1, s32 a2);
     void func_0201a9a8();
     void func_0201a9b4();
-    void func_0201a9c0(s32 a1, s32 a2, s32 a3);
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v8(s32 a1, s32 a2);
+    void StartMove(s32 a1, s32 a2, s32 a3);
+    virtual void Update(s32 a1);
+    virtual void AdvanceMove();
+    virtual void Draw();
+    virtual void OnHit(s32 a1, s32 a2);
 
-    /* 34 */ struct CG2DCell mUnk_34;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ s32 mUnk_cc;
-    /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mUnk_d4;
-    /* d8 */ s32 mUnk_d8;
-    /* dc */ s32 mUnk_dc;
-    /* e0 */ s32 mUnk_e0;
+    /* 34 */ struct CG2DCell mCell;
+    /* bc */ s32 mTouchable;
+    /* c0 */ BOOL mIsMoving;
+    /* c4 */ s32 mTargetX;
+    /* c8 */ s32 mTargetY;
+    /* cc */ s32 mMoveX;
+    /* d0 */ s32 mMoveY;
+    /* d4 */ s32 mMoveXPerFrame;
+    /* d8 */ s32 mMoveYPerFrame;
+    /* dc */ s32 mMoveTimer;
+    /* e0 */ s32 mMoveDelayTimer;
 };
 
 class CMenuLabel : public CMenuComponent {
 public:
     CMenuLabel();
     virtual ~CMenuLabel();
-    void func_0201ab94(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_0201ac14(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void func_0201acb0(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    u8 *func_0201acf4(const void *a1, s32 a2);
-    void func_0201ad20(s32 a1);
-    void func_0201ad44(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    CMenuLabel *func_0201ad8c(s32 a1);
-    void func_0201ad9c(s32 a1, s32 a2);
-    void func_0201adb4(class COBJText *a1, s32 a2, s32 a3, s32 a4);
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v6();
-    virtual void func_v8(s32 a1, s32 a2);
+    void InitTextBox(s32 a1, s32 a2, s32 a3, s32 a4);
+    void PrintText(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void PrintChar(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    u8 *GetChar(const void *a1, s32 a2);
+    void ClearBox(s32 a1);
+    void ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    CMenuLabel *SetTextKind(s32 a1);
+    void SetInsertId(s32 a1, s32 a2);
+    void StartMove(class COBJText *a1, s32 a2, s32 a3, s32 a4);
+    virtual void Update(s32 a1);
+    virtual void AdvanceMove();
+    virtual void Draw();
+    virtual void ArrangeText();
+    virtual void OnHit(s32 a1, s32 a2);
 
-    /* 34 */ class CTextBase *mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 34 */ class CTextBase *mText;
+    /* 38 */ s32 mBoxIndex;
     /* 3c */ u8 pad_3c[0x4];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ COBJText *mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
+    /* 40 */ s32 mTextKind;
+    /* 44 */ COBJText *mObjText;
+    /* 48 */ BOOL mIsMoving;
+    /* 4c */ s32 mTargetX;
+    /* 50 */ s32 mTargetY;
+    /* 54 */ s32 mMoveX;
+    /* 58 */ s32 mMoveY;
+    /* 5c */ s32 mMoveXPerFrame;
+    /* 60 */ s32 mMoveYPerFrame;
+    /* 64 */ s32 mMoveTimer;
+    /* 68 */ s32 mMoveDelayTimer;
 };
 
 class CMenuExtObj : public CMenuComponent {
 public:
     CMenuExtObj();
     virtual ~CMenuExtObj();
-    void func_0201b014(struct ObjFiles *a1, s32 a2);
-    void func_0201b034(s32 a1);
-    void func_0201b03c(s32 a1, s32 a2);
+    void SetCellAnimation(struct ObjFiles *a1, s32 a2);
+    void SetDrawLayer(s32 a1);
+    void SetScale(s32 a1, s32 a2);
     void func_0201b048();
     void func_0201b054();
-    void func_0201b060(s32 a1, s32 a2, s32 a3);
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v8(s32 a1, s32 a2);
+    void StartMove(s32 a1, s32 a2, s32 a3);
+    virtual void Update(s32 a1);
+    virtual void AdvanceMove();
+    virtual void Draw();
+    virtual void OnHit(s32 a1, s32 a2);
 
-    /* 34 */ struct CG2DCell mUnk_34;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ s32 mUnk_cc;
-    /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mUnk_d4;
-    /* d8 */ s32 mUnk_d8;
-    /* dc */ s32 mUnk_dc;
+    /* 34 */ struct CG2DCell mCell;
+    /* bc */ BOOL mIsMoving;
+    /* c0 */ s32 mTargetX;
+    /* c4 */ s32 mTargetY;
+    /* c8 */ s32 mMoveX;
+    /* cc */ s32 mMoveY;
+    /* d0 */ s32 mMoveXPerFrame;
+    /* d4 */ s32 mMoveYPerFrame;
+    /* d8 */ s32 mMoveTimer;
+    /* dc */ s32 mMoveDelayTimer;
 };
 
 struct Unkov003_021159bcA : public Unk02057ec8D {
@@ -238,12 +290,12 @@ class CMenuComponent *func_02016040(void);
 class CMenuComponent *func_0201605c(void);
 class CMenuComponent *func_02016078(void);
 
-struct Unk02015bfcB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ fx32 mUnk_08;
-    /* 0c */ fx32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+struct LargeBmpMapView {
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
+    /* 08 */ fx32 mSin;
+    /* 0c */ fx32 mCos;
+    /* 10 */ u16 mIsRotated;
 };
 
 struct Unk0201b7f8Y;
@@ -254,178 +306,178 @@ struct ObjFiles;
 void *operator new(unsigned long a);
 void operator delete(void *a) throw();
 
-struct UnkStruct_02016148B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+struct BgScroll {
+    /* 00 */ BOOL mIsScrolling;
+    /* 04 */ s32 mTargetX;
+    /* 08 */ s32 mTargetY;
+    /* 0c */ s32 mScrollX;
+    /* 10 */ s32 mScrollY;
+    /* 14 */ s32 mScrollXPerFrame;
+    /* 18 */ s32 mScrollYPerFrame;
+    /* 1c */ s32 mTimer;
+    /* 20 */ s32 mDelayTimer;
 };
 
-struct UnkStruct_02016148 {
-    UnkStruct_02016148();
-    ~UnkStruct_02016148();
+struct MenuScreenData {
+    MenuScreenData();
+    ~MenuScreenData();
 
-    /* 0000 */ class COBJText *mUnk_00;
-    /* 0004 */ class CBGText *mUnk_04;
-    /* 0008 */ struct ObjFiles mUnk_08[8];
-    /* 03c8 */ s32 mUnk_3c8;
-    /* 03cc */ s32 mUnk_3cc;
-    /* 03d0 */ s32 mUnk_3d0;
-    /* 03d4 */ s32 mUnk_3d4;
-    /* 03d8 */ struct ObjFiles mUnk_3d8[24];
-    /* 0f18 */ s32 mUnk_f18[24];
-    /* 0f78 */ s32 mUnk_f78[24];
-    /* 0fd8 */ s32 mUnk_fd8;
-    /* 0fdc */ class CMenu **mUnk_fdc;
-    /* 0fe0 */ class CMenu *mUnk_fe0;
-    /* 0fe4 */ struct UnkStruct_02016148B mUnk_fe4[4];
+    /* 0000 */ class COBJText *mObjText;
+    /* 0004 */ class CBGText *mBgText;
+    /* 0008 */ struct ObjFiles mMenuObjFiles[8];
+    /* 03c8 */ s32 mNextCharOffset;
+    /* 03cc */ s32 mObjTextOffset;
+    /* 03d0 */ s32 mBgTextOffset;
+    /* 03d4 */ s32 mNextPaletteOffset;
+    /* 03d8 */ struct ObjFiles mObjFiles[24];
+    /* 0f18 */ s32 mObjFilesCharOffsets[24];
+    /* 0f78 */ s32 mObjFilesPaletteOffsets[24];
+    /* 0fd8 */ s32 mMenuCount;
+    /* 0fdc */ class CMenu **mMenus;
+    /* 0fe0 */ class CMenu *mCurrentMenu;
+    /* 0fe4 */ struct BgScroll mBgScrolls[4];
 };
 
-class UnkStruct_02016094 {
+class MenuManager {
 public:
-    UnkStruct_02016094();
-    ~UnkStruct_02016094();
-    void func_0201620c(u32 a1, s32 a2);
-    void func_02016704(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void func_02016750(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-    void func_02016840(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02016878(s32 a1, s32 a2, s32 a3);
-    void func_02016900(s32 a1, s32 a2);
-    s32 func_0201692c(s32 a1);
-    void func_02016c84(s32 a1, s32 a2, s32 a3);
-    void func_02016d6c(s32 a1, s32 a2, s32 a3);
-    void func_02016dfc(s32 a1, s32 a2, s32 a3);
-    void func_02016e40(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02016f68(s32 a1, s32 a2, void *a3, s32 a4);
-    void func_02016fb8(s32 a1, s32 a2, s32 a3);
-    void func_0201734c(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_02017408(s32 a1, s32 a2);
-    s32 func_020174a8(s32 a1, s32 a2);
-    void func_02017548(s32 a1, s32 a2);
-    void func_020175b4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    s32 func_02017a6c(s32 a1);
-    void func_02017b80(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
-                       s32 a12);
-    void func_02017c1c(s32 a1);
-    void func_02017c30(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void func_02017c64(s32 a1);
-    s32 func_02017cc0();
-    s32 func_02017ce0();
-    void func_02017d00(s32 a1, s32 a2);
-    s32 func_02017d1c();
-    s32 func_02017d3c();
-    void func_02017f4c(s32 a1);
-    void func_02018354(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    s32 func_0201849c();
-    struct ObjFiles *func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    s32 func_02018fc4();
-    void func_02019218(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    MenuManager();
+    ~MenuManager();
+    void Init(u32 a1, s32 a2);
+    void InitLabelTextBox(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void PrintLabelText(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    void SetLabelInsertId(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ClearLabel(s32 a1, s32 a2, s32 a3);
+    void QueueScreenCopy(s32 a1, s32 a2);
+    s32 GetPressedButtonId(s32 a1);
+    void SetButtonAnimation(s32 a1, s32 a2, s32 a3);
+    void SetButtonVisible(s32 a1, s32 a2, s32 a3);
+    void SetButtonPriority(s32 a1, s32 a2, s32 a3);
+    void SetButtonSize(s32 a1, s32 a2, s32 a3, s32 a4);
+    void SetExtObjAnimation(s32 a1, s32 a2, void *a3, s32 a4);
+    void SetExtObjVisible(s32 a1, s32 a2, s32 a3);
+    void SetComponentPosition(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 GetComponentX(s32 a1, s32 a2);
+    s32 GetComponentY(s32 a1, s32 a2);
+    void ResetComponentPosition(s32 a1, s32 a2);
+    void StartComponentMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    BOOL IsScreenMoving(s32 a1);
+    void CreateScrollList(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
+                          s32 a12);
+    void ResetScrollList(s32 a1);
+    void SetScrollButtonAnimations(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void SetScrollListEnabled(s32 a1);
+    s32 GetScrollSelectedIndex();
+    s32 TakeScrollCopyIndex();
+    void SetListScrollAndRow(s32 a1, s32 a2);
+    s32 GetListScroll();
+    s32 GetListRow();
+    void Update(s32 a1);
+    void StartLoadMenu(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    BOOL AdvanceMenuLoad();
+    struct ObjFiles *LoadObjFiles(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    BOOL AdvanceObjLoads();
+    void ReloadObjFiles(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
-    void func_0201633c(s32 a1, s32 a2, s32 a3);
-    void func_020163b0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void func_0201643c(s32 a1, s32 a2);
-    void func_02016468(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_020164b0(s32 a1);
-    s32 func_02016538();
-    void func_020165d8(s32 a1);
-    s32 func_02016660();
-    void func_020167ac(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-    u8 *func_02016808(s32 a1, s32 a2, const void *a3, s32 a4);
-    void func_020168ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    s32 func_020169a8();
-    s32 func_02016a28(class Unk020031ac *a1, s32 a2);
-    void func_02016b24(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_02016b70(s32 a1, s32 a2);
-    s32 func_02016bbc(s32 a1, s32 a2);
-    void func_02016c08(s32 a1, s32 a2);
-    s32 func_02016cd0(s32 a1, s32 a2);
-    void func_02016d1c(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_02016db0(s32 a1, s32 a2);
-    void func_02016f14(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_02016ffc(s32 a1, s32 a2, s32 a3, s32 a4);
+    void CreateObjText(s32 a1, s32 a2, s32 a3);
+    void CreateBgText(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void CreateMenuObjText(s32 a1, s32 a2);
+    void CreateMenuBgText(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void UploadObjTextPalettes(s32 a1);
+    BOOL AdvanceObjTextPalettes();
+    void UploadBgTextPalettes(s32 a1);
+    BOOL AdvanceBgTextPalettes();
+    void PrintLabelChar(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    u8 *GetLabelChar(s32 a1, s32 a2, const void *a3, s32 a4);
+    void ClearLabelArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 GetRepeatedButtonId();
+    s32 FindButtonIdAt(class Unk020031ac *a1, s32 a2);
+    void SetButtonPosition(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 GetButtonX(s32 a1, s32 a2);
+    s32 GetButtonY(s32 a1, s32 a2);
+    void SetButtonsAndExtObjsVisible(s32 a1, s32 a2);
+    s32 GetButtonAnimation(s32 a1, s32 a2);
+    void SetButtonScale(s32 a1, s32 a2, s32 a3, s32 a4);
+    BOOL IsButtonVisible(s32 a1, s32 a2);
+    void StartButtonMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void SetExtObjScale(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_0201704c(s32 a1, s32 a2);
     void func_02017090(s32 a1, s32 a2);
-    void func_020170d4(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_02017120(s32 a1, s32 a2);
-    s32 func_0201716c(s32 a1, s32 a2);
-    void func_020171b8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_0201720c(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_0201725c(s32 a1, s32 a2);
-    s32 func_020172ac(s32 a1, s32 a2);
-    void func_020172fc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_020176a4(s32 a1, s32 a2);
-    void func_02017708(s32 a1, s32 a2, s32 a3);
-    void func_020177e0(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_02017964(s32 a1, s32 a2);
-    s32 func_02017988(s32 a1, s32 a2);
-    void func_020179ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s32 func_02017c84();
-    void func_02017c94();
-    struct Unk020031ac *func_02017ca0();
-    void func_02017f7c(s32 a1);
-    void func_02017fe0();
-    void func_0201803c();
-    void func_02018248();
-    void func_020182e8();
-    void func_0201831c();
-    void func_02018320();
-    class CMenu *func_02018574(s32 a1, s32 a2);
-    class CMenuComponent *func_02018624(s32 a1, s32 a2);
-    struct ObjFiles *func_02018650(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s32 func_020188bc();
-    class COBJText *func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
-    CBGText *func_02018bdc(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
-    struct ObjFiles *func_02019348(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    s32 func_0201973c();
+    void SetExtObjPosition(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 GetExtObjX(s32 a1, s32 a2);
+    s32 GetExtObjY(s32 a1, s32 a2);
+    void StartExtObjMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void SetLabelPosition(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 GetLabelX(s32 a1, s32 a2);
+    s32 GetLabelY(s32 a1, s32 a2);
+    void StartLabelMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void ClearComponentCell(s32 a1, s32 a2);
+    void StartComponentMoveHome(s32 a1, s32 a2, s32 a3);
+    void SetBgScroll(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 GetBgScrollX(s32 a1, s32 a2);
+    s32 GetBgScrollY(s32 a1, s32 a2);
+    void StartBgScroll(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    BOOL IsScrollListEnabled();
+    void ResetPressedId();
+    struct Unk020031ac *GetScrollRowToRedraw();
+    void UpdateMenusAndBgScrolls(s32 a1);
+    void AdvanceMoves();
+    void UpdateBgScrolls();
+    void AdvanceBgScrolls();
+    void Draw();
+    void NopMenuManager();
+    void ArrangeText();
+    class CMenu *CreateMenu(s32 a1, s32 a2);
+    class CMenuComponent *CreateComponent(s32 a1, s32 a2);
+    struct ObjFiles *LoadMenuObjFiles(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    BOOL AdvanceMenuObjLoads();
+    class COBJText *AddObjTextBox(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
+    CBGText *AddBgTextBox(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
+    struct ObjFiles *LoadObjFilesAt(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    BOOL AdvanceSlotObjLoads();
 
     inline void func_ov016_020d0b0c_inline3(s32 a, s32 b, s32 c, s32 d) {
-        s32 e = func_02017408(a, b);
-        s32 f = func_020174a8(a, b);
+        s32 e = GetComponentX(a, b);
+        s32 f = GetComponentY(a, b);
         f += d;
-        func_0201734c(a, b, e + c, f);
+        SetComponentPosition(a, b, e + c, f);
     }
     inline void func_ov016_020d0b0c_inline5(s32 a, s32 b, s32 c, s32 d) {
-        func_0201734c(a, b, func_02017408(a, b) + c, func_020174a8(a, b) + d);
+        SetComponentPosition(a, b, GetComponentX(a, b) + c, GetComponentY(a, b) + d);
     }
-    static void *operator new(unsigned long a1) {
-        return ::operator new(a1);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     static void operator delete(void *a1) {
         delete a1;
     }
     void func_02016e8c(s32 a1, s32 a2);
     void func_02016ed0(s32 a1, s32 a2);
-    void func_02017d5c();
+    void Release();
 
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08[8];
-    /* 0028 */ s32 mUnk_28[8];
-    /* 0048 */ s32 mUnk_48[8];
-    /* 0068 */ s32 mUnk_68;
-    /* 006c */ s32 mUnk_6c[24];
-    /* 00cc */ s32 mUnk_cc[24];
-    /* 012c */ s32 mUnk_12c[24];
-    /* 018c */ s32 mUnk_18c[24];
-    /* 01ec */ s32 mUnk_1ec[24];
-    /* 024c */ class CMenu *mUnk_24c;
-    /* 0250 */ s32 mUnk_250;
-    /* 0254 */ s32 mUnk_254;
-    /* 0258 */ s32 mUnk_258;
-    /* 025c */ s32 mUnk_25c;
-    /* 0260 */ s32 mUnk_260;
-    /* 0264 */ s32 mUnk_264;
-    /* 0268 */ s32 mUnk_268;
-    /* 026c */ s32 mUnk_26c;
-    /* 0270 */ s32 mUnk_270;
-    /* 0274 */ s32 mUnk_274;
-    /* 0278 */ s32 mUnk_278;
-    /* 027c */ struct UnkStruct_02016148 mUnk_27c[2];
-    /* 2364 */ struct Unk0201b7f8Y *mUnk_2364;
-    /* 2368 */ class CMenuComponent *(*mUnk_2368[8])();
+    /* 0000 */ s32 mPressedId;
+    /* 0004 */ s32 mMenuObjLoadCount;
+    /* 0008 */ s32 mMenuObjLoadSlots[8];
+    /* 0028 */ s32 mMenuObjLoadScreens[8];
+    /* 0048 */ s32 mMenuObjLoadPaletteCounts[8];
+    /* 0068 */ s32 mObjLoadCount;
+    /* 006c */ s32 mPendingObjLoads[24];
+    /* 00cc */ s32 mObjLoadScreens[24];
+    /* 012c */ s32 mObjLoadPaletteSpecs[24];
+    /* 018c */ s32 mObjReloadFlags[24];
+    /* 01ec */ s32 mObjSlotStatuses[24];
+    /* 024c */ class CMenu *mLoadingMenu;
+    /* 0250 */ s32 mLoadState;
+    /* 0254 */ s32 mLoadScreen;
+    /* 0258 */ s32 mLoadFileId;
+    /* 025c */ s32 mLoadObjTextOffset;
+    /* 0260 */ s32 mLoadBgTextOffset;
+    /* 0264 */ s32 mLoadBgNumber;
+    /* 0268 */ s32 mLoadScrBase;
+    /* 026c */ s32 mLoadCharBase;
+    /* 0270 */ s32 mTextPaletteState;
+    /* 0274 */ BOOL mAdvancesBgTextOffset;
+    /* 0278 */ BOOL mKeepsBgRegisters;
+    /* 027c */ struct MenuScreenData mScreens[2];
+    /* 2364 */ struct Unk0201b7f8Y *mScrollList;
+    /* 2368 */ class CMenuComponent *(*mComponentFactories[8])();
 };

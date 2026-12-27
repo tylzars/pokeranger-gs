@@ -102,13 +102,13 @@ void CBossProduceScene::LoadResource() {
     a0->mUnk_10 = 0;
     a0->mUnk_20 = data_020bd32c.func_0205c418(0);
     a0->mUnk_24 = data_020bd32c.func_0205c418(1);
-    a0->mUnk_28.func_0201620c(1, 0);
+    a0->mUnk_28.Init(1, 0);
     if (a0->mUnk_20 >= 0) {
         data_020b617c.func_02021d7c();
         data_020b617c.func_02021d6c(0x150);
         data_020b617c.func_02021d6c(0x151);
-        a0->mUnk_28.func_02018354(0, a0->mUnk_20 + 0x1395, 0, 0, 0, 0, 0);
-        a0->mUnk_28.func_02018354(1, 0x1365, 0, 0, 0, 1, 0);
+        a0->mUnk_28.StartLoadMenu(0, a0->mUnk_20 + 0x1395, 0, 0, 0, 0, 0);
+        a0->mUnk_28.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
         a0->mUnk_14 = -0xc0;
         a0->mUnk_18 = 0;
         sp20.mUnk_04 = 0;
@@ -125,8 +125,8 @@ void CBossProduceScene::LoadResource() {
         return;
     }
     GX_SetVisiblePlane(0xc);
-    a0->mUnk_28.func_02018354(0, 0x13af, 0, 0, 0, 0, 0);
-    a0->mUnk_28.func_02018354(1, 0x1365, 0, 0, 0, 1, 0);
+    a0->mUnk_28.StartLoadMenu(0, 0x13af, 0, 0, 0, 0, 0);
+    a0->mUnk_28.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0;
     sp10.mUnk_00 = a0->mUnk_1c = 0x2000;
@@ -142,13 +142,13 @@ void CBossProduceScene::LoadResource() {
 }
 
 void CBossProduceScene::ReleaseResource() {
-    mUnk_28.func_02017d5c();
+    mUnk_28.Release();
 }
 
 s32 CBossProduceScene::func_v2() {
     UnkStruct_020b617c *v1 = &data_020b617c;
 
-    mUnk_28.func_02017f4c(0x1000);
+    mUnk_28.Update(0x1000);
     if (mUnk_20 >= 0) {
         switch (mUnk_10) {
             case 0: {
@@ -286,11 +286,11 @@ s32 CBossProduceScene::func_v2() {
 }
 
 void CBossProduceScene::func_v3() {
-    mUnk_28.func_020182e8();
+    mUnk_28.Draw();
 }
 
 void CBossProduceScene::func_v5() {}
 
 void CBossProduceScene::func_v7(s32 a1) {
-    mUnk_28.func_02018320();
+    mUnk_28.ArrangeText();
 }

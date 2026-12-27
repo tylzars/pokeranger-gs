@@ -7,7 +7,7 @@ public:
     s32 func_0206003c();
     void func_02060044(s32 a1, s32 a2);
     void func_02060148(s32 a1, s32 a2);
-    void func_0205f6d4(class UnkStruct_02016094 *a1);
+    void func_0205f6d4(class MenuManager *a1);
     void func_0205f88c();
 
     /* 000 */ s32 mUnk_00;
@@ -18,7 +18,7 @@ public:
     /* 084 */ s32 mUnk_84[8];
     /* 0a4 */ s32 mUnk_a4[8];
     /* 0c4 */ s32 mUnk_c4[8];
-    /* 0e4 */ class UnkStruct_02016094 *mUnk_e4;
+    /* 0e4 */ class MenuManager *mUnk_e4;
     /* 0e8 */ struct ObjFiles *mUnk_e8[8];
     /* 108 */ struct ObjFiles *mUnk_108[8];
     /* 128 */ struct ObjFiles *mUnk_128[8];
@@ -47,7 +47,7 @@ public:
     void func_02060e54();
     void func_02061200();
 
-    /* 00 */ class UnkStruct_02016094 *mUnk_00;
+    /* 00 */ class MenuManager *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ struct ObjFiles *mUnk_08;
     /* 0c */ struct ObjFiles *mUnk_0c;
@@ -69,7 +69,7 @@ public:
     ~UnkStruct_0206149c();
     void func_0206149c(s32 a1);
 
-    /* 00 */ UnkStruct_02016094 *mUnk_00;
+    /* 00 */ MenuManager *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

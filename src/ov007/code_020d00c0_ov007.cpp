@@ -252,7 +252,7 @@ void CSignScene::ReleaseResource() {
     }
     mUnk_10.func_0201fd58();
     mUnk_10.func_0201fcec();
-    mUnk_3558.func_02017d5c();
+    mUnk_3558.Release();
     data_020b7b38.func_02041adc();
     (&mUnk_5a24)->func_02012868();
     mUnk_59e0.func_0200e588();
@@ -264,7 +264,7 @@ s32 CSignScene::func_v2() {
     CTouchPanel *p = gTouchInput.GetTouchPanel();
     UnkStruct_020b617c *q = &data_020b617c;
 
-    mUnk_3558.func_02017f4c(0x1000);
+    mUnk_3558.Update(0x1000);
     data_020b4da4.func_0201d5b4();
     if (mUnk_5a68 != mUnk_5a64) {
         func_ov007_020d1dd8();
@@ -583,7 +583,7 @@ void CSignScene::func_v3() {
     v1 = &mUnk_5a24;
     v1->func_v3();
     mUnk_10.func_02020b80();
-    mUnk_3558.func_020182e8();
+    mUnk_3558.Draw();
     data_020b4da4.func_0201dd18();
     data_020b7b38.func_02041d28();
     gRenderer.DrawWrapper();
@@ -595,7 +595,7 @@ void CSignScene::func_v3() {
 void CSignScene::func_v5() {}
 
 void CSignScene::func_v7(s32 a1) {
-    mUnk_3558.func_02018320();
+    mUnk_3558.ArrangeText();
     data_020b4da4.func_0201d6b4();
 }
 
@@ -757,81 +757,81 @@ void CSignScene::func_ov007_020d1dd8() {
 }
 
 void CSignScene::func_ov007_020d1ebc() {
-    mUnk_3558.func_0201620c(1, 0);
+    mUnk_3558.Init(1, 0);
     switch (mUnk_591c) {
         case 0:
         case 2:
         case 4:
         case 5:
             mUnk_5918 = 0x1366;
-            mUnk_3558.func_02018354(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
+            mUnk_3558.StartLoadMenu(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
             break;
         case 1:
             mUnk_5918 = 0x135d;
-            mUnk_3558.func_02018354(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
+            mUnk_3558.StartLoadMenu(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
             break;
         case 3:
             mUnk_5918 = 0x136f;
-            mUnk_3558.func_02018354(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
-            mUnk_3558.func_02016d6c(1, 0, 0);
-            mUnk_3558.func_02016d6c(1, 1, 0);
-            mUnk_3558.func_02016d6c(1, 2, 0);
+            mUnk_3558.StartLoadMenu(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
+            mUnk_3558.SetButtonVisible(1, 0, 0);
+            mUnk_3558.SetButtonVisible(1, 1, 0);
+            mUnk_3558.SetButtonVisible(1, 2, 0);
             if (mUnk_5920 & 1) {
-                mUnk_3558.func_02016d6c(1, 0, 1);
+                mUnk_3558.SetButtonVisible(1, 0, 1);
             }
             if (mUnk_5920 & 4) {
-                mUnk_3558.func_02016d6c(1, 1, 1);
+                mUnk_3558.SetButtonVisible(1, 1, 1);
             }
             if (mUnk_5920 & 2) {
-                mUnk_3558.func_02016d6c(1, 2, 1);
+                mUnk_3558.SetButtonVisible(1, 2, 1);
             }
             break;
         case 6: {
             s32 a = 1;
             mUnk_5918 = 0x1370;
-            mUnk_3558.func_02018354(1, mUnk_5918, 0, 0x6000, 0, 1, 0);
+            mUnk_3558.StartLoadMenu(1, mUnk_5918, 0, 0x6000, 0, 1, 0);
             u16 b = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
             if (b == 0x21) {
-                mUnk_3558.func_02016d6c(1, 0, 1);
-                mUnk_3558.func_02016d6c(1, 1, 1);
-                mUnk_3558.func_02016d6c(1, 2, 1);
-                mUnk_3558.func_02016d6c(1, 3, 1);
-                mUnk_3558.func_02016d6c(1, 4, 1);
-                mUnk_3558.func_02016c84(1, 0, 2);
+                mUnk_3558.SetButtonVisible(1, 0, 1);
+                mUnk_3558.SetButtonVisible(1, 1, 1);
+                mUnk_3558.SetButtonVisible(1, 2, 1);
+                mUnk_3558.SetButtonVisible(1, 3, 1);
+                mUnk_3558.SetButtonVisible(1, 4, 1);
+                mUnk_3558.SetButtonAnimation(1, 0, 2);
                 if (data_020bd32c.func_0205c3c8(1) == 1) {
-                    mUnk_3558.func_02016c84(1, 1, 2);
+                    mUnk_3558.SetButtonAnimation(1, 1, 2);
                     a |= 2;
                 }
                 if (data_020bd32c.func_0205c3c8(2) == 1) {
-                    mUnk_3558.func_02016c84(1, 2, 2);
+                    mUnk_3558.SetButtonAnimation(1, 2, 2);
                     a |= 4;
                 }
                 if (data_020bd32c.func_0205c3c8(4) == 1) {
-                    mUnk_3558.func_02016c84(1, 3, 2);
+                    mUnk_3558.SetButtonAnimation(1, 3, 2);
                     a |= 8;
                 }
                 if (data_020bd32c.func_0205c3c8(5) == 5) {
-                    mUnk_3558.func_02016c84(1, 4, 2);
+                    mUnk_3558.SetButtonAnimation(1, 4, 2);
                     a |= 0x10;
                 }
                 if ((a & 0x1f) == 0x1f) {
-                    mUnk_3558.func_02016c84(1, 5, 6);
+                    mUnk_3558.SetButtonAnimation(1, 5, 6);
                 } else if ((a & 0xf) == 0xf) {
-                    mUnk_3558.func_02016c84(1, 5, 5);
+                    mUnk_3558.SetButtonAnimation(1, 5, 5);
                 } else if ((a & 7) == 7) {
-                    mUnk_3558.func_02016c84(1, 5, 4);
+                    mUnk_3558.SetButtonAnimation(1, 5, 4);
                 } else if ((a & 3) == 3) {
-                    mUnk_3558.func_02016c84(1, 5, 3);
+                    mUnk_3558.SetButtonAnimation(1, 5, 3);
                 } else {
-                    mUnk_3558.func_02016d6c(1, 5, 0);
+                    mUnk_3558.SetButtonVisible(1, 5, 0);
                 }
             } else if (b > 0x21) {
-                mUnk_3558.func_02016c84(1, 0, 2);
-                mUnk_3558.func_02016c84(1, 1, 2);
-                mUnk_3558.func_02016c84(1, 2, 2);
-                mUnk_3558.func_02016c84(1, 3, 2);
-                mUnk_3558.func_02016c84(1, 4, 2);
-                mUnk_3558.func_02016c84(1, 5, 6);
+                mUnk_3558.SetButtonAnimation(1, 0, 2);
+                mUnk_3558.SetButtonAnimation(1, 1, 2);
+                mUnk_3558.SetButtonAnimation(1, 2, 2);
+                mUnk_3558.SetButtonAnimation(1, 3, 2);
+                mUnk_3558.SetButtonAnimation(1, 4, 2);
+                mUnk_3558.SetButtonAnimation(1, 5, 6);
             }
             break;
         }

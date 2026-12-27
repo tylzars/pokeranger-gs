@@ -164,51 +164,51 @@ void CQuestScene::LoadResource() {
     mUnk_24a0 = -1;
     mUnk_24a4 = 0;
     mUnk_24b0 = 0;
-    mUnk_18.func_0201620c(1, 0);
-    mUnk_18.func_02018354(0, 0x1377, 0x1500, 0x800, 0, 1, 0);
-    mUnk_18.func_02018354(1, 0x1376, 0x300, 0x1800, 0, 1, 0);
+    mUnk_18.Init(1, 0);
+    mUnk_18.StartLoadMenu(0, 0x1377, 0x1500, 0x800, 0, 1, 0);
+    mUnk_18.StartLoadMenu(1, 0x1376, 0x300, 0x1800, 0, 1, 0);
     s32 v3 = func_0205f3e4(mUnk_249c)->mUnk_0c * 4;
-    mUnk_24a8 = mUnk_18.func_02018cb0(1, v3 + 0xd96, v3 + 0xd95, v3 + 0xd97, v3 + 0xd98, 1, 1);
-    mUnk_18.func_02016f68(1, 1, mUnk_24a8, 0);
-    mUnk_18.func_02016704(0, 14, 0, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(0, 9, 0, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(0, 10, 1, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(0, 11, 2, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(0, 12, 3, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(0, 13, 4, 0x1000115, -1, -1);
-    mUnk_18.func_0201734c(0, 9, mUnk_18.func_02017408(0, 9), mUnk_18.func_020174a8(0, 9) - 2);
-    mUnk_18.func_0201734c(0, 10, mUnk_18.func_02017408(0, 10), mUnk_18.func_020174a8(0, 10) - 2);
-    mUnk_18.func_0201734c(0, 11, mUnk_18.func_02017408(0, 11), mUnk_18.func_020174a8(0, 11) - 2);
-    mUnk_18.func_0201734c(0, 12, mUnk_18.func_02017408(0, 12), mUnk_18.func_020174a8(0, 12) - 2);
-    mUnk_18.func_02016704(1, 2, 0, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(1, 3, 1, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(1, 4, 0, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(1, 5, 1, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(1, 6, 2, 0x1000115, -1, -1);
-    mUnk_18.func_02016704(1, 7, 3, 0x1000115, -1, -1);
-    mUnk_18.func_0201734c(1, 3, mUnk_18.func_02017408(1, 3), mUnk_18.func_020174a8(1, 3) - 1);
+    mUnk_24a8 = mUnk_18.LoadObjFiles(1, v3 + 0xd96, v3 + 0xd95, v3 + 0xd97, v3 + 0xd98, 1, 1);
+    mUnk_18.SetExtObjAnimation(1, 1, mUnk_24a8, 0);
+    mUnk_18.InitLabelTextBox(0, 14, 0, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(0, 9, 0, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(0, 10, 1, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(0, 11, 2, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(0, 12, 3, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(0, 13, 4, 0x1000115, -1, -1);
+    mUnk_18.SetComponentPosition(0, 9, mUnk_18.GetComponentX(0, 9), mUnk_18.GetComponentY(0, 9) - 2);
+    mUnk_18.SetComponentPosition(0, 10, mUnk_18.GetComponentX(0, 10), mUnk_18.GetComponentY(0, 10) - 2);
+    mUnk_18.SetComponentPosition(0, 11, mUnk_18.GetComponentX(0, 11), mUnk_18.GetComponentY(0, 11) - 2);
+    mUnk_18.SetComponentPosition(0, 12, mUnk_18.GetComponentX(0, 12), mUnk_18.GetComponentY(0, 12) - 2);
+    mUnk_18.InitLabelTextBox(1, 2, 0, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(1, 3, 1, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(1, 4, 0, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(1, 5, 1, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(1, 6, 2, 0x1000115, -1, -1);
+    mUnk_18.InitLabelTextBox(1, 7, 3, 0x1000115, -1, -1);
+    mUnk_18.SetComponentPosition(1, 3, mUnk_18.GetComponentX(1, 3), mUnk_18.GetComponentY(1, 3) - 1);
     func_ov015_020d1198(mUnk_14);
-    mUnk_18.func_02017b80(7, mUnk_2490, 0x100, 16, 40, 0xd0, 0x70, 5, 6, 7, 8, 3);
-    mUnk_18.func_02017c30(2, 1, 0, 5, 4, 3);
+    mUnk_18.CreateScrollList(7, mUnk_2490, 0x100, 16, 40, 0xd0, 0x70, 5, 6, 7, 8, 3);
+    mUnk_18.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
     for (s32 v4 = 0; v4 < 7; v4++) {
         func_ov015_020d102c(v4, v4);
     }
-    mUnk_18.func_02016750(0, 9, v1->GetMessage(0x1000101, 2), 38, 3, 5, 1, 0);
+    mUnk_18.PrintLabelText(0, 9, v1->GetMessage(0x1000101, 2), 38, 3, 5, 1, 0);
     char v5[4];
     OS_SPrintf(v5, "%02d", mUnk_2494);
-    mUnk_18.func_02016750(0, 10, v5, 14, 3, 5, 1, 0);
-    mUnk_18.func_02016750(0, 11, v1->GetMessage(0x1000101, 3), 36, 3, 5, 1, 0);
+    mUnk_18.PrintLabelText(0, 10, v5, 14, 3, 5, 1, 0);
+    mUnk_18.PrintLabelText(0, 11, v1->GetMessage(0x1000101, 3), 36, 3, 5, 1, 0);
     OS_SPrintf(v5, "%02d", mUnk_2498);
-    mUnk_18.func_02016750(0, 12, v5, 12, 3, 5, 1, 0);
+    mUnk_18.PrintLabelText(0, 12, v5, 12, 3, 5, 1, 0);
     func_ov015_020d145c(mUnk_14);
     if (data_020bd32c.func_0205c3a4(1) == 1) {
-        mUnk_18.func_02016900(1, 2);
+        mUnk_18.QueueScreenCopy(1, 2);
     }
     if (data_020bd32c.func_0205c3a4(3) == 1) {
-        mUnk_18.func_02016900(1, 18);
+        mUnk_18.QueueScreenCopy(1, 18);
     }
     func_ov015_020d1380(0);
-    mUnk_18.func_02017c64(0);
+    mUnk_18.SetScrollListEnabled(0);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 30, 1);
@@ -216,7 +216,7 @@ void CQuestScene::LoadResource() {
 }
 
 void CQuestScene::ReleaseResource() {
-    mUnk_18.func_02017d5c();
+    mUnk_18.Release();
     gMessageFiles.UnloadAll();
 }
 
@@ -232,22 +232,22 @@ s32 CQuestScene::func_v2() {
     v1 = &data_020b617c;
     if (mUnk_10 == -1) {
         if (data_020b61b0.func_02022664(0) != 0) {
-            mUnk_18.func_02017f4c(0x1000);
+            mUnk_18.Update(0x1000);
             return -2;
         }
         mUnk_10 = 0;
-        mUnk_18.func_02017c64(1);
+        mUnk_18.SetScrollListEnabled(1);
     }
     if (mUnk_24b0 == 1) {
         func_ov015_020d0fc8();
         mUnk_24b0 = 0;
         return -2;
     }
-    mUnk_18.func_02017f4c(0x1000);
+    mUnk_18.Update(0x1000);
     func_ov015_020d1144();
     v2 = mUnk_24ac;
     if (v2 == 0) {
-        v3 = mUnk_23a0[mUnk_18.func_02017cc0()];
+        v3 = mUnk_23a0[mUnk_18.GetScrollSelectedIndex()];
         if (mUnk_249c != v3) {
             func_ov015_020d13b0(v3);
             return -2;
@@ -256,10 +256,10 @@ s32 CQuestScene::func_v2() {
         func_ov015_020d13dc();
     }
     if (mUnk_10 == 0) {
-        if (mUnk_18.func_02017a6c(0) == 1) {
+        if (mUnk_18.IsScreenMoving(0) == 1) {
             return -2;
         }
-        v4 = mUnk_18.func_0201692c(1);
+        v4 = mUnk_18.GetPressedButtonId(1);
         switch (v4) {
             case 0:
                 if (mUnk_14 != 0) {
@@ -284,21 +284,21 @@ s32 CQuestScene::func_v2() {
                 break;
             case 3:
                 v1->func_0202208c(0xe7);
-                mUnk_18.func_02016c84(0, 3, 1);
+                mUnk_18.SetButtonAnimation(0, 3, 1);
                 data_020b61b0.func_02022538(0, 0x1e, 1);
                 data_020b61b0.func_02022538(1, 0x1e, 1);
                 mUnk_10 = 5;
-                mUnk_18.func_02017c64(0);
+                mUnk_18.SetScrollListEnabled(0);
                 return -2;
         }
         v5 = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (v5 & 2) != 0) {
             v1->func_0202208c(0xe7);
-            mUnk_18.func_02016c84(0, 3, 1);
+            mUnk_18.SetButtonAnimation(0, 3, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_10 = 5;
-            mUnk_18.func_02017c64(0);
+            mUnk_18.SetScrollListEnabled(0);
             return -2;
         }
         if ((u16) (v5 & 0x200) != 0) {
@@ -330,20 +330,20 @@ s32 CQuestScene::func_v2() {
 }
 
 void CQuestScene::func_v3() {
-    mUnk_18.func_020182e8();
+    mUnk_18.Draw();
 }
 
 void CQuestScene::func_v5() {}
 
 void CQuestScene::func_v7(s32 a1) {
-    mUnk_18.func_02018320();
+    mUnk_18.ArrangeText();
 }
 
 void CQuestScene::func_ov015_020d0f8c() {
     s32 v1;
 
     for (v1 = 0; v1 < 0x10; v1++) {
-        mUnk_18.func_02016900(0, v1);
+        mUnk_18.QueueScreenCopy(0, v1);
     }
     mUnk_24b0 = 1;
 }
@@ -352,7 +352,7 @@ void CQuestScene::func_ov015_020d0fc8() {
     u8 *g617c = (u8 *) &data_020b617c;
 
     func_ov015_020d1198(mUnk_14);
-    mUnk_18.func_02017c1c(mUnk_2490);
+    mUnk_18.ResetScrollList(mUnk_2490);
     for (s32 v1 = 0; v1 < 7; v1++) {
         func_ov015_020d102c(v1, v1);
     }
@@ -367,18 +367,18 @@ void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {
     gp = &gMessageFiles;
 
     v1 = mUnk_23a0[a2];
-    mUnk_18.func_020168ac(0, 0xe, 0, 0, a1 << 4, 0xb0, 0x10);
-    mUnk_18.func_02016900(0, a1);
+    mUnk_18.ClearLabelArea(0, 0xe, 0, 0, a1 << 4, 0xb0, 0x10);
+    mUnk_18.QueueScreenCopy(0, a1);
     if (mUnk_2490 > a1) {
         if (data_020bd32c.func_0205c3ec(v1, 0) == 6) {
-            mUnk_18.func_02016900(0, a1 + 0x10);
+            mUnk_18.QueueScreenCopy(0, a1 + 0x10);
         } else {
-            mUnk_18.func_02016900(0, a1);
+            mUnk_18.QueueScreenCopy(0, a1);
         }
-        mUnk_18.func_02016750(0, 0xe, (gp->GetMessage(0x1000103, v1 + 1)), 4, (a1 << 4) + 1, 1, 0, 0);
+        mUnk_18.PrintLabelText(0, 0xe, (gp->GetMessage(0x1000103, v1 + 1)), 4, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
-    mUnk_18.func_02016900(0, a1);
+    mUnk_18.QueueScreenCopy(0, a1);
 }
 
 void CQuestScene::func_ov015_020d1144() {
@@ -386,7 +386,7 @@ void CQuestScene::func_ov015_020d1144() {
     s32 v2;
 
     while (TRUE) {
-        v1 = mUnk_18.func_02017ca0();
+        v1 = mUnk_18.GetScrollRowToRedraw();
         if (v1) {
             func_ov015_020d102c(v1->mUnk_00, v1->mUnk_04);
             v1->mUnk_00 = -1;
@@ -395,11 +395,11 @@ void CQuestScene::func_ov015_020d1144() {
         }
         break;
     }
-    v2 = mUnk_18.func_02017ce0();
+    v2 = mUnk_18.TakeScrollCopyIndex();
     if (v2 < 0) {
         return;
     }
-    mUnk_18.func_02016900(0, v2);
+    mUnk_18.QueueScreenCopy(0, v2);
 }
 
 void CQuestScene::func_ov015_020d1198(s32 a1) {
@@ -412,7 +412,7 @@ void CQuestScene::func_ov015_020d1198(s32 a1) {
     for (i = 0; i < 0x3c; i++) {
         mUnk_23a0[i] = -1;
     }
-    mUnk_18.func_02017c94();
+    mUnk_18.ResetPressedId();
     for (i = 0; i < 0x3c; i++) {
         v = data_020bd32c.func_0205c3ec(i, 0);
         if (v > 1 && v < 6) {
@@ -471,7 +471,7 @@ void CQuestScene::func_ov015_020d13dc() {
     s32 v1;
 
     v1 = func_0205f3e4(mUnk_249c)->mUnk_0c << 2;
-    mUnk_18.func_02019218(1, mUnk_24a8, v1 + 0xd96, v1 + 0xd95, v1 + 0xd97, v1 + 0xd98, 1);
+    mUnk_18.ReloadObjFiles(1, mUnk_24a8, v1 + 0xd96, v1 + 0xd95, v1 + 0xd97, v1 + 0xd98, 1);
     func_ov015_020d1800();
     mUnk_24ac = 0;
 }
@@ -486,26 +486,26 @@ s32 data_ov015_020d1b4c[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 void CQuestScene::func_ov015_020d145c(s32 a1) {
-    mUnk_18.func_02016878(0, 0xd, 0);
-    mUnk_18.func_02016750(0, 0xd, (gMessageFiles.GetMessage(0x1000101, a1 + 1)), 0x28, 2, 3, 1, 0);
+    mUnk_18.ClearLabel(0, 0xd, 0);
+    mUnk_18.PrintLabelText(0, 0xd, (gMessageFiles.GetMessage(0x1000101, a1 + 1)), 0x28, 2, 3, 1, 0);
     switch (a1) {
         case 0:
-            mUnk_18.func_02016c84(0, 0, 0);
-            mUnk_18.func_02016c84(0, 1, 4);
-            mUnk_18.func_02016c84(0, 2, 7);
-            mUnk_18.func_02016c84(0, 4, 9);
+            mUnk_18.SetButtonAnimation(0, 0, 0);
+            mUnk_18.SetButtonAnimation(0, 1, 4);
+            mUnk_18.SetButtonAnimation(0, 2, 7);
+            mUnk_18.SetButtonAnimation(0, 4, 9);
             break;
         case 1:
-            mUnk_18.func_02016c84(0, 0, 1);
-            mUnk_18.func_02016c84(0, 1, 3);
-            mUnk_18.func_02016c84(0, 2, 7);
-            mUnk_18.func_02016c84(0, 4, 0xa);
+            mUnk_18.SetButtonAnimation(0, 0, 1);
+            mUnk_18.SetButtonAnimation(0, 1, 3);
+            mUnk_18.SetButtonAnimation(0, 2, 7);
+            mUnk_18.SetButtonAnimation(0, 4, 0xa);
             break;
         case 2:
-            mUnk_18.func_02016c84(0, 0, 1);
-            mUnk_18.func_02016c84(0, 1, 4);
-            mUnk_18.func_02016c84(0, 2, 6);
-            mUnk_18.func_02016c84(0, 4, 0xb);
+            mUnk_18.SetButtonAnimation(0, 0, 1);
+            mUnk_18.SetButtonAnimation(0, 1, 4);
+            mUnk_18.SetButtonAnimation(0, 2, 6);
+            mUnk_18.SetButtonAnimation(0, 4, 0xb);
             break;
     }
 }
@@ -516,23 +516,23 @@ void CQuestScene::func_ov015_020d15f8() {
     v1 = mUnk_24a4;
     switch (v1) {
         case 2:
-            mUnk_18.func_02016900(1, 3);
-            mUnk_18.func_02016900(1, 4);
+            mUnk_18.QueueScreenCopy(1, 3);
+            mUnk_18.QueueScreenCopy(1, 4);
             break;
         case 3:
-            mUnk_18.func_02016900(1, 7);
+            mUnk_18.QueueScreenCopy(1, 7);
             break;
         case 4:
-            mUnk_18.func_02016900(1, 9);
+            mUnk_18.QueueScreenCopy(1, 9);
             break;
         case 5:
-            mUnk_18.func_02016900(1, 0xb);
+            mUnk_18.QueueScreenCopy(1, 0xb);
             break;
         case 6:
-            mUnk_18.func_02016900(1, 0xd);
+            mUnk_18.QueueScreenCopy(1, 0xd);
             break;
         case 7:
-            mUnk_18.func_02016900(1, 0xf);
+            mUnk_18.QueueScreenCopy(1, 0xf);
             break;
         case 9:
             break;
@@ -545,33 +545,33 @@ void CQuestScene::func_ov015_020d15f8() {
 }
 
 void CQuestScene::func_ov015_020d16e4() {
-    mUnk_18.func_02016fb8(1, 1, 0);
-    mUnk_18.func_02016d6c(1, 0, 0);
-    mUnk_18.func_02016878(1, 2, 0);
-    mUnk_18.func_02016878(1, 3, 0);
-    mUnk_18.func_02016878(1, 4, 0);
-    mUnk_18.func_02016878(1, 5, 0);
-    mUnk_18.func_02016878(1, 6, 0);
-    mUnk_18.func_02016878(1, 7, 0);
-    mUnk_18.func_02016900(1, 5);
-    mUnk_18.func_02016900(1, 6);
-    mUnk_18.func_02016900(1, 8);
-    mUnk_18.func_02016900(1, 0xa);
-    mUnk_18.func_02016900(1, 0xc);
-    mUnk_18.func_02016900(1, 0xe);
-    mUnk_18.func_02016900(1, 0x10);
+    mUnk_18.SetExtObjVisible(1, 1, 0);
+    mUnk_18.SetButtonVisible(1, 0, 0);
+    mUnk_18.ClearLabel(1, 2, 0);
+    mUnk_18.ClearLabel(1, 3, 0);
+    mUnk_18.ClearLabel(1, 4, 0);
+    mUnk_18.ClearLabel(1, 5, 0);
+    mUnk_18.ClearLabel(1, 6, 0);
+    mUnk_18.ClearLabel(1, 7, 0);
+    mUnk_18.QueueScreenCopy(1, 5);
+    mUnk_18.QueueScreenCopy(1, 6);
+    mUnk_18.QueueScreenCopy(1, 8);
+    mUnk_18.QueueScreenCopy(1, 0xa);
+    mUnk_18.QueueScreenCopy(1, 0xc);
+    mUnk_18.QueueScreenCopy(1, 0xe);
+    mUnk_18.QueueScreenCopy(1, 0x10);
 }
 
 extern s32 data_ov015_020d1b4c[];
 
-static inline s32 func_ov015_020d1800_inline(UnkStruct_02016094 *o, s32 a1, s32 a2, const void *a3, s32 a4, s32 a5,
-                                             s32 a6, s32 a7, s32 a8) {
-    o->func_02016750(a1, a2, a3, a4, a5, a6, a7, a8);
+static inline s32 func_ov015_020d1800_inline(MenuManager *o, s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6,
+                                             s32 a7, s32 a8) {
+    o->PrintLabelText(a1, a2, a3, a4, a5, a6, a7, a8);
     return 0;
 }
 
-static inline s32 func_ov015_020d1800_inline2(UnkStruct_02016094 *o, s32 a1, s32 a2, s32 a3) {
-    o->func_02016d6c(a1, a2, a3);
+static inline s32 func_ov015_020d1800_inline2(MenuManager *o, s32 a1, s32 a2, s32 a3) {
+    o->SetButtonVisible(a1, a2, a3);
     return 0;
 }
 
@@ -596,10 +596,10 @@ void CQuestScene::func_ov015_020d1800() {
     }
     s32 v4 = data_020b7954.func_0203f478(v2->mUnk_04)->mUnk_1a;
     v5 = data_020b7954.func_0203f478(v2->mUnk_04)->mUnk_1c;
-    mUnk_18.func_02016fb8(1, 1, 1);
+    mUnk_18.SetExtObjVisible(1, 1, 1);
     v6 = data_ov015_020d1b4c;
     v7 = data_020b7954.func_0203f478(v2->mUnk_04)->mUnk_1c << 1;
-    mUnk_18.func_0201734c(1, 0, v6[v7], v6[v7 + 1] + 0x38);
+    mUnk_18.SetComponentPosition(1, 0, v6[v7], v6[v7 + 1] + 0x38);
     func_ov015_020d1800_inline2(&mUnk_18, 1, 0, 1);
     func_ov015_020d1800_inline(&mUnk_18, 1, 2, v1->GetMessage(0x1000103, mUnk_249c + 1), 0x58, 2, 1, 1, 0);
     func_ov015_020d1800_inline(&mUnk_18, 1, 3, (v1->GetMessage(0x1000100, mUnk_249c + 1)), 4, 0, 0xb, 0, 0);

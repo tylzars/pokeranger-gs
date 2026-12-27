@@ -89,7 +89,7 @@ void CFieldMenuSuspendScene::LoadResource() {
     gMessageFiles.FindOrLoad(0x10000eb);
     data_020b617c.func_02021c8c();
     gDisplaySystem.EnableDisplays();
-    mUnk_10.func_0201620c(1, 0);
+    mUnk_10.Init(1, 0);
     mUnk_2398.func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);
     func_020227d8()->func_020228ec(0x41);
@@ -103,14 +103,14 @@ void CFieldMenuSuspendScene::LoadResource() {
 void CFieldMenuSuspendScene::ReleaseResource() {
     data_020b4da4.func_0201da34();
     gMessageFiles.UnloadAll();
-    mUnk_10.func_02017d5c();
+    mUnk_10.Release();
     func_02060010(&mUnk_2398);
 }
 
 s32 CFieldMenuSuspendScene::func_v2() {
     s32 v1;
 
-    mUnk_10.func_02017f4c(0x1000);
+    mUnk_10.Update(0x1000);
     mUnk_2398.func_0206003c();
     data_020b4da4.func_0201d5b4();
     v1 = mUnk_24e0;
@@ -138,17 +138,17 @@ s32 CFieldMenuSuspendScene::func_v2() {
 }
 
 void CFieldMenuSuspendScene::func_v3() {
-    mUnk_10.func_020182e8();
+    mUnk_10.Draw();
     data_020b4da4.func_0201dd18();
 }
 
 void CFieldMenuSuspendScene::func_v4() {}
 
 void CFieldMenuSuspendScene::func_v5() {
-    mUnk_10.func_0201831c();
+    mUnk_10.NopMenuManager();
 }
 
 void CFieldMenuSuspendScene::func_v7(s32 a1) {
-    mUnk_10.func_02018320();
+    mUnk_10.ArrangeText();
     data_020b4da4.func_0201d6b4();
 }

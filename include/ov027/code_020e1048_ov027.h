@@ -4,7 +4,7 @@
 #include "types.h"
 #include "ov027/code_020df994.h"
 
-class UnkStruct_02016094;
+class MenuManager;
 class CActor;
 
 extern const s32 data_ov027_020e9fe8[];

@@ -179,10 +179,10 @@ struct Unk0201b7f8Y {
     void func_0201c47c(s32 a1, s32 a2);
     s32 func_0201c510();
     s32 func_0201c518();
-    void func_0201b624(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                       s32 a10, s32 a11, s32 a12, s32 a13);
+    void func_0201b624(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
+                       s32 a11, s32 a12, s32 a13);
 
-    /* 00 */ class UnkStruct_02016094 *mUnk_00;
+    /* 00 */ class MenuManager *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -257,7 +257,7 @@ public:
     s32 func_02062524();
     s32 func_02062540();
 
-    /* 0010 */ UnkStruct_02016094 mUnk_10;
+    /* 0010 */ MenuManager mUnk_10;
     /* 2398 */ class MessageFiles *mUnk_2398;
     /* 239c */ UnkStruct_020b617c *mUnk_239c;
     /* 23a0 */ s32 mUnk_23a0;
@@ -291,7 +291,7 @@ struct CMultiPlayPartnerInfo {
     void func_ov026_020d7b70();
     void func_ov026_020d7bb8(s32 a1);
     void func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3);
-    void func_ov026_020d67a0(class UnkStruct_02016094 *a1, s32 a2);
+    void func_ov026_020d67a0(class MenuManager *a1, s32 a2);
     void func_ov026_020d6ab8();
     void func_ov026_020d6cb0();
     s32 func_ov026_020d7c08();
@@ -300,7 +300,7 @@ struct CMultiPlayPartnerInfo {
     void func_ov026_020d6a10();
     void func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4);
 
-    /* 04 */ class UnkStruct_02016094 *mUnk_04;
+    /* 04 */ class MenuManager *mUnk_04;
     /* 08 */ class MessageFiles *mUnk_08;
     /* 0c */ struct ObjFiles *mUnk_0c;
     /* 10 */ struct ObjFiles *mUnk_10;
@@ -407,7 +407,7 @@ public:
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;
-    /* 0018 */ UnkStruct_02016094 mUnk_18;
+    /* 0018 */ MenuManager mUnk_18;
     /* 23a0 */ s32 mUnk_23a0[60];
     /* 2490 */ s32 mUnk_2490;
     /* 2494 */ s32 mUnk_2494;

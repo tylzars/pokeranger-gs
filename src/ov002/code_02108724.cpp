@@ -29,12 +29,12 @@ s32 CFieldUpperSingle::func_v7() {
     u32 v3;
     s32 v4;
 
-    mUnk_08.func_02017f4c(0x1000);
+    mUnk_08.Update(0x1000);
     if (mUnk_2394 == 6) {
         if (mUnk_239c == 0 && data_020b61b0.func_02022664(1) == 0) {
             v1 = mUnk_2398;
             if (v1 >= 0) {
-                mUnk_08.func_02016c84(1, v1, 1);
+                mUnk_08.SetButtonAnimation(1, v1, 1);
             }
             mUnk_239c = 1;
         }
@@ -44,34 +44,34 @@ s32 CFieldUpperSingle::func_v7() {
         } else if (v2 == 0x1e) {
             if (mUnk_2398 >= 0) {
                 data_020b617c.func_0202208c(5);
-                mUnk_08.func_02016c84(1, mUnk_2398, 2);
+                mUnk_08.SetButtonAnimation(1, mUnk_2398, 2);
             }
             mUnk_23a0 = mUnk_23a0 | (1 << mUnk_2398);
             v3 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
             if (v3 == 0x21) {
                 v4 = mUnk_23a0;
                 if ((v4 & 0x1f) == 0x1f) {
-                    mUnk_08.func_02016d6c(1, 5, 1);
-                    mUnk_08.func_02016c84(1, 5, 6);
+                    mUnk_08.SetButtonVisible(1, 5, 1);
+                    mUnk_08.SetButtonAnimation(1, 5, 6);
                 } else if ((v4 & 0xf) == 0xf) {
-                    mUnk_08.func_02016d6c(1, 5, 1);
-                    mUnk_08.func_02016c84(1, 5, 5);
+                    mUnk_08.SetButtonVisible(1, 5, 1);
+                    mUnk_08.SetButtonAnimation(1, 5, 5);
                 } else if ((v4 & 7) == 7) {
-                    mUnk_08.func_02016d6c(1, 5, 1);
-                    mUnk_08.func_02016c84(1, 5, 4);
+                    mUnk_08.SetButtonVisible(1, 5, 1);
+                    mUnk_08.SetButtonAnimation(1, 5, 4);
                 } else if ((v4 & 3) == 3) {
-                    mUnk_08.func_02016d6c(1, 5, 1);
-                    mUnk_08.func_02016c84(1, 5, 3);
+                    mUnk_08.SetButtonVisible(1, 5, 1);
+                    mUnk_08.SetButtonAnimation(1, 5, 3);
                 } else {
-                    mUnk_08.func_02016d6c(1, 5, 0);
+                    mUnk_08.SetButtonVisible(1, 5, 0);
                 }
             } else if (v3 > 0x21) {
-                mUnk_08.func_02016c84(1, 0, 2);
-                mUnk_08.func_02016c84(1, 1, 2);
-                mUnk_08.func_02016c84(1, 2, 2);
-                mUnk_08.func_02016c84(1, 3, 2);
-                mUnk_08.func_02016c84(1, 4, 2);
-                mUnk_08.func_02016c84(1, 5, 6);
+                mUnk_08.SetButtonAnimation(1, 0, 2);
+                mUnk_08.SetButtonAnimation(1, 1, 2);
+                mUnk_08.SetButtonAnimation(1, 2, 2);
+                mUnk_08.SetButtonAnimation(1, 3, 2);
+                mUnk_08.SetButtonAnimation(1, 4, 2);
+                mUnk_08.SetButtonAnimation(1, 5, 6);
             }
             mUnk_239c = 0x1f;
         }
@@ -80,15 +80,15 @@ s32 CFieldUpperSingle::func_v7() {
 }
 
 void CFieldUpperSingle::func_v8() {
-    mUnk_08.func_020182e8();
+    mUnk_08.Draw();
 }
 
 void CFieldUpperSingle::func_v9() {
-    mUnk_08.func_0201831c();
+    mUnk_08.NopMenuManager();
 }
 
 void CFieldUpperSingle::func_v10() {
-    mUnk_08.func_02018320();
+    mUnk_08.ArrangeText();
 }
 
 CFieldUpperPokemon::CFieldUpperPokemon() {
@@ -104,7 +104,7 @@ void CFieldUpperPokemon::func_v3() {
 }
 
 void CFieldUpperPokemon::func_v4() {
-    mUnk_40.func_0201620c(1, 0);
+    mUnk_40.Init(1, 0);
     mUnk_08.func_0206038c();
 }
 
@@ -113,22 +113,22 @@ s32 CFieldUpperPokemon::func_v5() {
 }
 
 void CFieldUpperPokemon::func_v6() {
-    mUnk_40.func_02017d5c();
+    mUnk_40.Release();
 }
 
 s32 CFieldUpperPokemon::func_v7() {
-    mUnk_40.func_02017f4c(0x1000);
+    mUnk_40.Update(0x1000);
     return -2;
 }
 
 void CFieldUpperPokemon::func_v8() {
-    mUnk_40.func_020182e8();
+    mUnk_40.Draw();
 }
 
 void CFieldUpperPokemon::func_v9() {
-    mUnk_40.func_0201831c();
+    mUnk_40.NopMenuManager();
 }
 
 void CFieldUpperPokemon::func_v10() {
-    mUnk_40.func_02018320();
+    mUnk_40.ArrangeText();
 }

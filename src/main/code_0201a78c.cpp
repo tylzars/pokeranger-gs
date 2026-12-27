@@ -22,99 +22,99 @@
 #pragma optimization_level 3
 
 CMenuButton::CMenuButton() {
-    mUnk_0c = 1;
-    mUnk_34.ResetDrawParams();
-    mUnk_c0 = 0;
+    mKind = MENU_KIND_BUTTON;
+    mCell.ResetDrawParams();
+    mIsMoving = FALSE;
 }
 
 CMenuButton::~CMenuButton() {}
 
-void CMenuButton::func_v2(s32 a1) {
-    mUnk_34.AdvanceAnimation();
-    func_v3();
+void CMenuButton::Update(s32 a1) {
+    mCell.AdvanceAnimation();
+    AdvanceMove();
 }
 
-void CMenuButton::func_v3() {
+void CMenuButton::AdvanceMove() {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    if (mUnk_c0 != 1) {
+    if (mIsMoving != TRUE) {
         return;
     }
-    v1 = mUnk_e0;
+    v1 = mMoveDelayTimer;
     if (v1 > 0) {
-        mUnk_e0 = v1 - 1;
+        mMoveDelayTimer = v1 - 1;
         return;
     }
-    mUnk_cc = mUnk_cc + mUnk_d4;
-    mUnk_d0 = mUnk_d0 + mUnk_d8;
-    v2 = mUnk_dc;
+    mMoveX = mMoveX + mMoveXPerFrame;
+    mMoveY = mMoveY + mMoveYPerFrame;
+    v2 = mMoveTimer;
     if (v2 != 0) {
-        mUnk_dc = v2 - 1;
+        mMoveTimer = v2 - 1;
     }
-    if (mUnk_dc == 0) {
-        mUnk_c0 = 0;
-        mUnk_cc = mUnk_c4;
-        mUnk_d0 = mUnk_c8;
+    if (mMoveTimer == 0) {
+        mIsMoving = FALSE;
+        mMoveX = mTargetX;
+        mMoveY = mTargetY;
     }
-    v3 = mUnk_d0;
-    mUnk_14 = mUnk_cc >> 0xc;
-    mUnk_18 = v3 >> 0xc;
+    v3 = mMoveY;
+    mX = mMoveX >> 0xc;
+    mY = v3 >> 0xc;
 }
 
-void CMenuButton::func_v4() {
-    if (mUnk_04 == 0) {
+void CMenuButton::Draw() {
+    if (mVisible == 0) {
         return;
     }
-    OamBuffer *d = mUnk_2c->mUnk_2c == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1];
-    Unk020031acB sp0(mUnk_14 << 0xc, mUnk_18 << 0xc);
+    OamBuffer *d = mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1];
+    Unk020031acB sp0(mX << 0xc, mY << 0xc);
     s32 m = reg_GX_DISPCNT & 0x300010;
-    mUnk_34.DrawToOamBuffer(m, d, &sp0);
+    mCell.DrawToOamBuffer(m, d, &sp0);
 }
 
-void CMenuButton::func_v8(s32 a1, s32 a2) {}
+void CMenuButton::OnHit(s32 a1, s32 a2) {}
 
-void CMenuButton::func_0201a940(s32 a1, s32 a2) {
-    mUnk_34.mFiles = mUnk_2c->mUnk_3c[a1];
-    mUnk_34.SetAnimation(a2, 0x1000, 0);
+void CMenuButton::InitCell(s32 a1, s32 a2) {
+    mCell.mFiles = mMenu->mObjFiles[a1];
+    mCell.SetAnimation(a2, 0x1000, 0);
 }
 
-void CMenuButton::func_0201a96c(s32 a1) {
-    if (a1 == mUnk_34.mSourceIndex) {
+void CMenuButton::SetAnimation(s32 a1) {
+    if (a1 == mCell.mSourceIndex) {
         return;
     }
-    mUnk_34.SetAnimation(a1, 0x1000, 0);
+    mCell.SetAnimation(a1, 0x1000, 0);
 }
 
-void CMenuButton::func_0201a990(s32 a1, s32 a2) {
-    mUnk_bc = a1;
-    mUnk_10 = a2;
+void CMenuButton::SetTouchableAndDrawLayer(s32 a1, s32 a2) {
+    mTouchable = a1;
+    mDrawLayer = a2;
 }
 
-void CMenuButton::func_0201a99c(s32 a1, s32 a2) {
-    mUnk_34.mScaleX = a1;
-    mUnk_34.mScaleY = a2;
+void CMenuButton::SetScale(s32 a1, s32 a2) {
+    mCell.mScaleX = a1;
+    mCell.mScaleY = a2;
 }
 
 void CMenuButton::func_0201a9a8() {
-    mUnk_34.mUnk_84 = 1;
+    mCell.mUnk_84 = 1;
 }
 
 void CMenuButton::func_0201a9b4() {
-    mUnk_34.mUnk_84 = 0;
+    mCell.mUnk_84 = 0;
 }
 
-void CMenuButton::func_0201a9c0(s32 a1, s32 a2, s32 a3) {
+void CMenuButton::StartMove(s32 a1, s32 a2, s32 a3) {
     a3 = a3 > 0 ? a3 : 1;
-    mUnk_c0 = 1;
-    mUnk_c4 = a1 * 0x1000;
-    mUnk_c8 = a2 * 0x1000;
-    mUnk_cc = mUnk_14 * 0x1000;
-    mUnk_d0 = mUnk_18 * 0x1000;
-    mUnk_dc = a3;
-    mUnk_e0 = 0;
-    mUnk_d4 = (mUnk_c4 - mUnk_cc) / mUnk_dc;
-    mUnk_d8 = (mUnk_c8 - mUnk_d0) / mUnk_dc;
-    func_v3();
+    mIsMoving = TRUE;
+    mTargetX = a1 * 0x1000;
+    mTargetY = a2 * 0x1000;
+    mMoveX = mX * 0x1000;
+    mMoveY = mY * 0x1000;
+    mMoveTimer = a3;
+    mMoveDelayTimer = 0;
+    mMoveXPerFrame = (mTargetX - mMoveX) / mMoveTimer;
+    mMoveYPerFrame = (mTargetY - mMoveY) / mMoveTimer;
+    AdvanceMove();
 }

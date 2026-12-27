@@ -152,7 +152,7 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(struct Unkov026_020d2
     func_ov026_020d20e0(&mUnk_2642);
     if (func_ov026_020d22b8(mUnk_2420) > 0) {
         func_ov026_020d2118(&mUnk_2642, func_ov026_020d22f0(mUnk_2420, mUnk_23c8));
-        mUnk_266c = mUnk_10.func_02017d3c();
+        mUnk_266c = mUnk_10.GetListRow();
     }
     if (func_ov026_020d21f0(mUnk_2420, a1) == 0) {
         return;
@@ -161,14 +161,14 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(struct Unkov026_020d2
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v29() {
-    mUnk_10.func_02017b80(7, 0, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
-    mUnk_10.func_02017c30(2, 1, 0, 5, 4, 3);
+    mUnk_10.CreateScrollList(7, 0, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
+    mUnk_10.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
     func_ov026_020dcaec();
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v30() {
-    mUnk_10.func_02016d6c(0, 2, 0);
-    mUnk_10.func_02016d6c(1, 0x16, 1);
+    mUnk_10.SetButtonVisible(0, 2, 0);
+    mUnk_10.SetButtonVisible(1, 0x16, 1);
     func_02062400(1, 0x16, 0);
 }
 
@@ -178,12 +178,12 @@ void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
     struct Unkov026_020d20e0Z *v1;
     char sp14[56];
 
-    mUnk_10.func_020168ac(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
+    mUnk_10.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
     if (a2 < func_ov026_020d22b8(mUnk_2420)) {
         v1 = func_ov026_020d22f0(mUnk_2420, a2);
         func_ov026_020dbc54(func_02062760(v1->mUnk_01), a1);
         OS_SPrintf(sp14, "%s", v1->mUnk_02);
-        mUnk_10.func_02016750(0, 0xa, sp14, 3, (a1 << 4) + 1, 1, 0, 0);
+        mUnk_10.PrintLabelText(0, 0xa, sp14, 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
     func_ov026_020dbc54(8, a1);
@@ -219,46 +219,46 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
         return;
     }
     mUnk_241c = a1;
-    mUnk_10.func_02016878(0, 4, 0);
-    mUnk_10.func_02016878(0, 0xb, 0);
+    mUnk_10.ClearLabel(0, 4, 0);
+    mUnk_10.ClearLabel(0, 0xb, 0);
     switch (mUnk_241c) {
         case 1:
             GX_SetVisiblePlane(0x1d);
-            mUnk_10.func_02017c64(1);
-            mUnk_10.func_02016750(0, 4, mUnk_2398->GetMessage(0x10000f3, 7), 0x34, 0, 3, 1, 0);
-            mUnk_10.func_02016750(0, 5, mUnk_2398->GetMessage(0x10000f3, 8), 0x48, 0, 1, 1, 0);
-            mUnk_10.func_02016d6c(0, 0, 1);
-            mUnk_10.func_02016d6c(0, 1, 1);
-            mUnk_10.func_02016d6c(0, 7, 1);
-            mUnk_10.func_02016d6c(0, 8, 1);
-            mUnk_10.func_02016d6c(0, 9, 1);
-            mUnk_10.func_02016d6c(0, 6, 1);
+            mUnk_10.SetScrollListEnabled(1);
+            mUnk_10.PrintLabelText(0, 4, mUnk_2398->GetMessage(0x10000f3, 7), 0x34, 0, 3, 1, 0);
+            mUnk_10.PrintLabelText(0, 5, mUnk_2398->GetMessage(0x10000f3, 8), 0x48, 0, 1, 1, 0);
+            mUnk_10.SetButtonVisible(0, 0, 1);
+            mUnk_10.SetButtonVisible(0, 1, 1);
+            mUnk_10.SetButtonVisible(0, 7, 1);
+            mUnk_10.SetButtonVisible(0, 8, 1);
+            mUnk_10.SetButtonVisible(0, 9, 1);
+            mUnk_10.SetButtonVisible(0, 6, 1);
             break;
         case 0:
             GX_SetVisiblePlane(0x14);
-            mUnk_10.func_02017c64(0);
-            mUnk_10.func_02016750(0, 4, mUnk_2398->GetMessage(0x10000f3, 9), 0x34, 0, 3, 1, 0);
-            mUnk_10.func_02016750(0, 0xb, mUnk_2398->GetMessage(0x10000f3, 0xa), 0, 0, 1, 0, 0);
-            mUnk_10.func_02016878(0, 5, 0);
-            mUnk_10.func_02016d6c(0, 0, 1);
-            mUnk_10.func_02016d6c(0, 1, 0);
-            mUnk_10.func_02016d6c(0, 7, 0);
-            mUnk_10.func_02016d6c(0, 8, 0);
-            mUnk_10.func_02016d6c(0, 9, 0);
-            mUnk_10.func_02016d6c(0, 6, 0);
+            mUnk_10.SetScrollListEnabled(0);
+            mUnk_10.PrintLabelText(0, 4, mUnk_2398->GetMessage(0x10000f3, 9), 0x34, 0, 3, 1, 0);
+            mUnk_10.PrintLabelText(0, 0xb, mUnk_2398->GetMessage(0x10000f3, 0xa), 0, 0, 1, 0, 0);
+            mUnk_10.ClearLabel(0, 5, 0);
+            mUnk_10.SetButtonVisible(0, 0, 1);
+            mUnk_10.SetButtonVisible(0, 1, 0);
+            mUnk_10.SetButtonVisible(0, 7, 0);
+            mUnk_10.SetButtonVisible(0, 8, 0);
+            mUnk_10.SetButtonVisible(0, 9, 0);
+            mUnk_10.SetButtonVisible(0, 6, 0);
             break;
         case 2:
             GX_SetVisiblePlane(0x14);
-            mUnk_10.func_02017c64(0);
-            mUnk_10.func_02016750(0, 4, mUnk_2398->GetMessage(0x10000f3, 0xc), 0x34, 0, 3, 1, 0);
-            mUnk_10.func_02016750(0, 0xb, mUnk_2398->GetMessage(0x10000f3, 0xd), 0, 0, 1, 0, 0);
-            mUnk_10.func_02016878(0, 5, 0);
-            mUnk_10.func_02016d6c(0, 0, 0);
-            mUnk_10.func_02016d6c(0, 1, 0);
-            mUnk_10.func_02016d6c(0, 7, 0);
-            mUnk_10.func_02016d6c(0, 8, 0);
-            mUnk_10.func_02016d6c(0, 9, 0);
-            mUnk_10.func_02016d6c(0, 6, 0);
+            mUnk_10.SetScrollListEnabled(0);
+            mUnk_10.PrintLabelText(0, 4, mUnk_2398->GetMessage(0x10000f3, 0xc), 0x34, 0, 3, 1, 0);
+            mUnk_10.PrintLabelText(0, 0xb, mUnk_2398->GetMessage(0x10000f3, 0xd), 0, 0, 1, 0, 0);
+            mUnk_10.ClearLabel(0, 5, 0);
+            mUnk_10.SetButtonVisible(0, 0, 0);
+            mUnk_10.SetButtonVisible(0, 1, 0);
+            mUnk_10.SetButtonVisible(0, 7, 0);
+            mUnk_10.SetButtonVisible(0, 8, 0);
+            mUnk_10.SetButtonVisible(0, 9, 0);
+            mUnk_10.SetButtonVisible(0, 6, 0);
             break;
     }
 }
@@ -296,9 +296,9 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dcaec() {
         }
         mUnk_23cc = 1;
     }
-    mUnk_10.func_02017c1c(v3);
+    mUnk_10.ResetScrollList(v3);
     for (i = v1; i < 7; i++) {
         func_v32(i, i);
     }
-    mUnk_10.func_02017d00(v1, v2);
+    mUnk_10.SetListScrollAndRow(v1, v2);
 }

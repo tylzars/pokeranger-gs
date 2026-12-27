@@ -33,13 +33,13 @@ UnkStruct_0204e5d0::UnkStruct_0204e5d0() {}
 
 UnkStruct_0204e5d0::~UnkStruct_0204e5d0() {}
 
-void UnkStruct_0204e5d0::func_0204e5d8(UnkStruct_02016094 *a1, CCommuDataManager *a2) {
+void UnkStruct_0204e5d0::func_0204e5d8(MenuManager *a1, CCommuDataManager *a2) {
     mUnk_04 = a1;
     mUnk_08 = a2;
     mUnk_00 = 0;
     mUnk_50 = -1;
     mUnk_54 = -1;
-    mUnk_04->func_02016704(1, 0x36, 0, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, 0x36, 0, 0x1000115, -1, -1);
 }
 
 void UnkStruct_0204e5d0::func_0204e620() {
@@ -49,7 +49,7 @@ void UnkStruct_0204e5d0::func_0204e620() {
 }
 
 void UnkStruct_0204e5d0::func_0204e640() {
-    mUnk_04->func_02018320();
+    mUnk_04->ArrangeText();
 }
 
 void UnkStruct_0204e5d0::func_0204e650(char *a1, s32 a2, s32 a3, s32 a4) {
@@ -226,9 +226,9 @@ void UnkStruct_0204e5d0::func_0204ec14() {
     s32 v4;
     s32 v5;
 
-    if (mUnk_04->func_02017a6c(1) == 0) {
-        v1 = mUnk_04->func_02017408(1, 0x36);
-        v2 = mUnk_04->func_020174a8(1, 0x36);
+    if (mUnk_04->IsScreenMoving(1) == 0) {
+        v1 = mUnk_04->GetComponentX(1, 0x36);
+        v2 = mUnk_04->GetComponentY(1, 0x36);
         if (v1 == -0x100) {
             mUnk_00 = mUnk_00 & ~0x12;
             return;
@@ -236,7 +236,7 @@ void UnkStruct_0204e5d0::func_0204ec14() {
         v3 = (mUnk_00 & 1) != 0;
         if (v3 == 1) {
             mUnk_00 = mUnk_00 | 4;
-            mUnk_04->func_020175b4(1, 0x36, -0x100, v2, 0x1e);
+            mUnk_04->StartComponentMove(1, 0x36, -0x100, v2, 0x1e);
             return;
         }
         mUnk_00 = mUnk_00 & ~4;
@@ -249,7 +249,7 @@ void UnkStruct_0204e5d0::func_0204ec14() {
         if (v5 > 0) {
             return;
         }
-        mUnk_04->func_020175b4(1, 0x36, -0x100, v2, 0x1e);
+        mUnk_04->StartComponentMove(1, 0x36, -0x100, v2, 0x1e);
         mUnk_00 = mUnk_00 | 0x25;
         return;
     }
@@ -265,7 +265,7 @@ void UnkStruct_0204e5d0::func_0204ed38() {
     s32 v6;
     s32 v7;
     s32 v8;
-    UnkStruct_02016094 *v9;
+    MenuManager *v9;
     s32 v10;
     s32 v12;
 
@@ -290,25 +290,25 @@ void UnkStruct_0204e5d0::func_0204ed38() {
             }
             func_0204ef24(v5);
             mUnk_00 |= 6;
-            v7 = mUnk_04->func_020174a8(1, 0x36);
-            mUnk_04->func_0201734c(1, 0x36, 0x100, v7);
-            mUnk_04->func_020175b4(1, 0x36, 8, v7, 0x1e);
+            v7 = mUnk_04->GetComponentY(1, 0x36);
+            mUnk_04->SetComponentPosition(1, 0x36, 0x100, v7);
+            mUnk_04->StartComponentMove(1, 0x36, 8, v7, 0x1e);
         }
     }
     v8 = (mUnk_00 & 0x10) != 0;
     v9 = mUnk_04;
     if (v8 != 0) {
-        v10 = v9->func_02017408(1, 0x36);
+        v10 = v9->GetComponentX(1, 0x36);
         v10 = mUnk_60 + v10;
-        v12 = mUnk_04->func_0201716c(1, 0x3a);
-        mUnk_04->func_020170d4(1, 0x3a, v10, v12);
-        mUnk_04->func_02016fb8(1, 0x3a, 1);
-        mUnk_04->func_0201734c(1, 0x39, v10, v12);
-        mUnk_04->func_02016d6c(1, 0x39, 1);
+        v12 = mUnk_04->GetExtObjY(1, 0x3a);
+        mUnk_04->SetExtObjPosition(1, 0x3a, v10, v12);
+        mUnk_04->SetExtObjVisible(1, 0x3a, 1);
+        mUnk_04->SetComponentPosition(1, 0x39, v10, v12);
+        mUnk_04->SetButtonVisible(1, 0x39, 1);
         return;
     }
-    v9->func_02016fb8(1, 0x3a, 0);
-    mUnk_04->func_02016d6c(1, 0x39, 0);
+    v9->SetExtObjVisible(1, 0x3a, 0);
+    mUnk_04->SetButtonVisible(1, 0x39, 0);
 }
 
 void UnkStruct_0204e5d0::func_0204ef0c(s32 a1) {
@@ -333,6 +333,6 @@ void UnkStruct_0204e5d0::func_0204ef24(const void *a1) {
             mUnk_00 = mUnk_00 | 0x10;
         }
     }
-    mUnk_04->func_02016878(1, 0x36, 0);
-    mUnk_04->func_02016750(1, 0x36, (void *) a1, 0, 1, 1, 0, 0);
+    mUnk_04->ClearLabel(1, 0x36, 0);
+    mUnk_04->PrintLabelText(1, 0x36, (void *) a1, 0, 1, 1, 0, 0);
 }

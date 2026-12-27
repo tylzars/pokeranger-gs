@@ -133,71 +133,71 @@ void CFieldMenuScene::LoadResource() {
     v1->FindOrLoad(0x10000e5);
     a0->mUnk_10 = 0;
     a0->mUnk_2504 = -1;
-    a0->mUnk_14.func_0201620c(1, 0);
-    a0->mUnk_14.func_02018354(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
-    a0->mUnk_14.func_02016c84(0, 1, data_020bd32c.func_0205c3a4_inline2());
-    a0->mUnk_14.func_02016d6c(0, 2, data_020bd32c.func_0205c3a4_inline()->mUnk_00_1);
+    a0->mUnk_14.Init(1, 0);
+    a0->mUnk_14.StartLoadMenu(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
+    a0->mUnk_14.SetButtonAnimation(0, 1, data_020bd32c.func_0205c3a4_inline2());
+    a0->mUnk_14.SetButtonVisible(0, 2, data_020bd32c.func_0205c3a4_inline()->mUnk_00_1);
     if (a0->mUnk_24e8 == 0) {
-        a0->mUnk_14.func_02016d6c(0, 4, 0);
-        a0->mUnk_14.func_02016900(0, 0x12);
+        a0->mUnk_14.SetButtonVisible(0, 4, 0);
+        a0->mUnk_14.QueueScreenCopy(0, 0x12);
     }
     if (a0->mUnk_24ec == 0) {
-        a0->mUnk_14.func_02016d6c(0, 5, 0);
-        a0->mUnk_14.func_02016900(0, 0x13);
+        a0->mUnk_14.SetButtonVisible(0, 5, 0);
+        a0->mUnk_14.QueueScreenCopy(0, 0x13);
     }
     if (a0->mUnk_24f0 == 0) {
-        a0->mUnk_14.func_02016d6c(0, 6, 0);
-        a0->mUnk_14.func_02016900(0, 0x14);
+        a0->mUnk_14.SetButtonVisible(0, 6, 0);
+        a0->mUnk_14.QueueScreenCopy(0, 0x14);
     }
     if (a0->mUnk_24f4 == 0) {
-        a0->mUnk_14.func_02016d6c(0, 7, 0);
-        a0->mUnk_14.func_02016900(0, 0x15);
+        a0->mUnk_14.SetButtonVisible(0, 7, 0);
+        a0->mUnk_14.QueueScreenCopy(0, 0x15);
     }
     if (a0->mUnk_24f8 == 0) {
-        a0->mUnk_14.func_02016d6c(0, 8, 0);
-        a0->mUnk_14.func_02016900(0, 0x16);
+        a0->mUnk_14.SetButtonVisible(0, 8, 0);
+        a0->mUnk_14.QueueScreenCopy(0, 0x16);
     }
     if (a0->mUnk_24fc == 0) {
-        a0->mUnk_14.func_02016d6c(0, 9, 0);
-        a0->mUnk_14.func_02016900(0, 0x17);
+        a0->mUnk_14.SetButtonVisible(0, 9, 0);
+        a0->mUnk_14.QueueScreenCopy(0, 0x17);
     }
     if (a0->mUnk_2500 == 0) {
-        a0->mUnk_14.func_02016900(0, 0x18);
+        a0->mUnk_14.QueueScreenCopy(0, 0x18);
     }
-    a0->mUnk_14.func_02016704(0, 0xb, 0, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0xc, 1, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0xd, 2, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0xe, 3, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0xf, 4, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0x10, 5, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0x11, 6, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0x12, 7, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0x13, 8, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016704(0, 0x14, 9, 0x1000115, -1, -1);
-    a0->mUnk_14.func_02016750(0, 0xb, v1->GetMessage(0x10000e5, 1), 0x2a, 0, 1, 1, 0);
-    a0->mUnk_14.func_02016750(0, 0xc, v1->GetMessage(0x10000e5, 3), 0x28, 0, 1, 1, 0);
+    a0->mUnk_14.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0xc, 1, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0x12, 7, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0x13, 8, 0x1000115, -1, -1);
+    a0->mUnk_14.InitLabelTextBox(0, 0x14, 9, 0x1000115, -1, -1);
+    a0->mUnk_14.PrintLabelText(0, 0xb, v1->GetMessage(0x10000e5, 1), 0x2a, 0, 1, 1, 0);
+    a0->mUnk_14.PrintLabelText(0, 0xc, v1->GetMessage(0x10000e5, 3), 0x28, 0, 1, 1, 0);
     if (a0->mUnk_24e8 != 0) {
-        a0->mUnk_14.func_02016750(0, 0xd, v1->GetMessage(0x10000e5, 2), 0x28, 0, 1, 1, 0);
+        a0->mUnk_14.PrintLabelText(0, 0xd, v1->GetMessage(0x10000e5, 2), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24ec != 0) {
-        a0->mUnk_14.func_02016750(0, 0xe, v1->GetMessage(0x10000e5, 9), 0x28, 0, 1, 1, 0);
+        a0->mUnk_14.PrintLabelText(0, 0xe, v1->GetMessage(0x10000e5, 9), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24f0 != 0) {
-        a0->mUnk_14.func_02016750(0, 0xf, v1->GetMessage(0x10000e5, 4), 0x28, 0, 1, 1, 0);
+        a0->mUnk_14.PrintLabelText(0, 0xf, v1->GetMessage(0x10000e5, 4), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24f4 != 0) {
-        a0->mUnk_14.func_02016750(0, 0x10, v1->GetMessage(0x10000e5, 5), 0x28, 0, 1, 1, 0);
+        a0->mUnk_14.PrintLabelText(0, 0x10, v1->GetMessage(0x10000e5, 5), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24f8 != 0) {
-        a0->mUnk_14.func_02016750(0, 0x11, v1->GetMessage(0x10000e5, 6), 0x28, 0, 1, 1, 0);
+        a0->mUnk_14.PrintLabelText(0, 0x11, v1->GetMessage(0x10000e5, 6), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24fc != 0) {
-        a0->mUnk_14.func_02016750(0, 0x12, v1->GetMessage(0x10000e5, 7), 0x28, 0, 1, 1, 0);
+        a0->mUnk_14.PrintLabelText(0, 0x12, v1->GetMessage(0x10000e5, 7), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_2500 != 0) {
-        a0->mUnk_14.func_02016750(0, 0x13, v1->GetMessage(0x10000e5, 8), 0x29, 6, 1, 1, 0);
+        a0->mUnk_14.PrintLabelText(0, 0x13, v1->GetMessage(0x10000e5, 8), 0x29, 6, 1, 1, 0);
     }
-    a0->mUnk_14.func_02016750(0, 0x14, v1->GetMessage(0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
+    a0->mUnk_14.PrintLabelText(0, 0x14, v1->GetMessage(0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
     a0->mUnk_250c = -1;
     a0->mUnk_2508 = data_020bd32c.func_0205c418(0);
     (a0)->func_ov016_020d19e0();
@@ -209,7 +209,7 @@ void CFieldMenuScene::LoadResource() {
 }
 
 void CFieldMenuScene::ReleaseResource() {
-    mUnk_14.func_02017d5c();
+    mUnk_14.Release();
     func_02060010(&mUnk_239c);
     gMessageFiles.UnloadAll();
 }
@@ -220,10 +220,10 @@ s32 CFieldMenuScene::func_v2() {
     UnkStruct_020b617c *t = &data_020b617c;
 
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0)) {
-        mUnk_14.func_02017f4c(0x1000);
+        mUnk_14.Update(0x1000);
         return -2;
     }
-    mUnk_14.func_02017f4c(0x1000);
+    mUnk_14.Update(0x1000);
     mUnk_239c.func_0206003c();
     if (mUnk_10 == 0) {
         s32 a = -1;
@@ -275,7 +275,7 @@ s32 CFieldMenuScene::func_v2() {
                 }
             }
         }
-        if (!mUnk_14.func_0201692c(1)) {
+        if (!mUnk_14.GetPressedButtonId(1)) {
             mUnk_2504 = 9;
         }
         if (gKeyInput.mPad.func_ov016_020d0b0c_inline(2)) {
@@ -285,9 +285,9 @@ s32 CFieldMenuScene::func_v2() {
         }
         switch (mUnk_2504) {
             case 0:
-                mUnk_14.func_02016900(0, 1);
-                mUnk_14.func_02016878(0, 11, 0);
-                mUnk_14.func_02016750(0, 11, r->GetMessage(0x010000e5, 1), 43, 2, 1, 1, 0);
+                mUnk_14.QueueScreenCopy(0, 1);
+                mUnk_14.ClearLabel(0, 11, 0);
+                mUnk_14.PrintLabelText(0, 11, r->GetMessage(0x010000e5, 1), 43, 2, 1, 1, 0);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 1, 1, 2);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 2, 1, 2);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
@@ -295,9 +295,9 @@ s32 CFieldMenuScene::func_v2() {
                 mUnk_24e4 = 16;
                 break;
             case 1:
-                mUnk_14.func_02016900(0, 3);
-                mUnk_14.func_02016878(0, 12, 0);
-                mUnk_14.func_02016750(0, 12, r->GetMessage(0x010000e5, 3), 41, 2, 1, 1, 0);
+                mUnk_14.QueueScreenCopy(0, 3);
+                mUnk_14.ClearLabel(0, 12, 0);
+                mUnk_14.PrintLabelText(0, 12, r->GetMessage(0x010000e5, 3), 41, 2, 1, 1, 0);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 3, 1, 2);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                 t->func_0202208c(0xe6);
@@ -305,9 +305,9 @@ s32 CFieldMenuScene::func_v2() {
                 break;
             case 2:
                 if (mUnk_24e8) {
-                    mUnk_14.func_02016900(0, 5);
-                    mUnk_14.func_02016878(0, 13, 0);
-                    mUnk_14.func_02016750(0, 13, r->GetMessage(0x010000e5, 2), 41, 2, 1, 1, 0);
+                    mUnk_14.QueueScreenCopy(0, 5);
+                    mUnk_14.ClearLabel(0, 13, 0);
+                    mUnk_14.PrintLabelText(0, 13, r->GetMessage(0x010000e5, 2), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 4, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->func_0202208c(0xe6);
@@ -319,9 +319,9 @@ s32 CFieldMenuScene::func_v2() {
                 break;
             case 3:
                 if (mUnk_24ec) {
-                    mUnk_14.func_02016900(0, 7);
-                    mUnk_14.func_02016878(0, 14, 0);
-                    mUnk_14.func_02016750(0, 14, r->GetMessage(0x010000e5, 9), 41, 2, 1, 1, 0);
+                    mUnk_14.QueueScreenCopy(0, 7);
+                    mUnk_14.ClearLabel(0, 14, 0);
+                    mUnk_14.PrintLabelText(0, 14, r->GetMessage(0x010000e5, 9), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 5, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->func_0202208c(0xe6);
@@ -332,9 +332,9 @@ s32 CFieldMenuScene::func_v2() {
                 break;
             case 4:
                 if (mUnk_24f0) {
-                    mUnk_14.func_02016900(0, 9);
-                    mUnk_14.func_02016878(0, 15, 0);
-                    mUnk_14.func_02016750(0, 15, r->GetMessage(0x010000e5, 4), 41, 2, 1, 1, 0);
+                    mUnk_14.QueueScreenCopy(0, 9);
+                    mUnk_14.ClearLabel(0, 15, 0);
+                    mUnk_14.PrintLabelText(0, 15, r->GetMessage(0x010000e5, 4), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 6, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->func_0202208c(0xe6);
@@ -345,9 +345,9 @@ s32 CFieldMenuScene::func_v2() {
                 break;
             case 5:
                 if (mUnk_24f4) {
-                    mUnk_14.func_02016900(0, 11);
-                    mUnk_14.func_02016878(0, 16, 0);
-                    mUnk_14.func_02016750(0, 16, r->GetMessage(0x010000e5, 5), 41, 2, 1, 1, 0);
+                    mUnk_14.QueueScreenCopy(0, 11);
+                    mUnk_14.ClearLabel(0, 16, 0);
+                    mUnk_14.PrintLabelText(0, 16, r->GetMessage(0x010000e5, 5), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 7, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     data_020bd32c.func_0205c4b0(0, 0);
@@ -359,9 +359,9 @@ s32 CFieldMenuScene::func_v2() {
                 break;
             case 6:
                 if (mUnk_24f8) {
-                    mUnk_14.func_02016900(0, 13);
-                    mUnk_14.func_02016878(0, 17, 0);
-                    mUnk_14.func_02016750(0, 17, r->GetMessage(0x010000e5, 6), 41, 2, 1, 1, 0);
+                    mUnk_14.QueueScreenCopy(0, 13);
+                    mUnk_14.ClearLabel(0, 17, 0);
+                    mUnk_14.PrintLabelText(0, 17, r->GetMessage(0x010000e5, 6), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 8, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     data_020bd32c.func_0205c4b0(0, 0);
@@ -373,9 +373,9 @@ s32 CFieldMenuScene::func_v2() {
                 break;
             case 7:
                 if (mUnk_24fc) {
-                    mUnk_14.func_02016900(0, 15);
-                    mUnk_14.func_02016878(0, 18, 0);
-                    mUnk_14.func_02016750(0, 18, r->GetMessage(0x010000e5, 7), 41, 2, 1, 1, 0);
+                    mUnk_14.QueueScreenCopy(0, 15);
+                    mUnk_14.ClearLabel(0, 18, 0);
+                    mUnk_14.PrintLabelText(0, 18, r->GetMessage(0x010000e5, 7), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 9, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     t->func_0202208c(0xe6);
@@ -386,9 +386,9 @@ s32 CFieldMenuScene::func_v2() {
                 break;
             case 8:
                 if (mUnk_2500) {
-                    mUnk_14.func_02016900(0, 17);
-                    mUnk_14.func_02016878(0, 19, 0);
-                    mUnk_14.func_02016750(0, 19, r->GetMessage(0x010000e5, 8), 41, 7, 1, 1, 0);
+                    mUnk_14.QueueScreenCopy(0, 17);
+                    mUnk_14.ClearLabel(0, 19, 0);
+                    mUnk_14.PrintLabelText(0, 19, r->GetMessage(0x010000e5, 8), 41, 7, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline3(0, 10, 0, 1);
                     t->func_0202208c(0xe6);
                     mUnk_24e4 = 21;
@@ -396,7 +396,7 @@ s32 CFieldMenuScene::func_v2() {
                 break;
             case 9:
                 t->func_0202208c(0xe7);
-                mUnk_14.func_02016c84(0, 0, 1);
+                mUnk_14.SetButtonAnimation(0, 0, 1);
                 mUnk_24e4 = 1;
                 break;
         }
@@ -423,15 +423,15 @@ void func_020225a0(UnkStruct_020b61b0 *a0, s32 a1);
 s32 func_02022664(Unk02022610 *a0, s32 a1);
 
 void CFieldMenuScene::func_v3() {
-    mUnk_14.func_020182e8();
+    mUnk_14.Draw();
 }
 
 void CFieldMenuScene::func_v5() {
-    mUnk_14.func_0201831c();
+    mUnk_14.NopMenuManager();
 }
 
 void CFieldMenuScene::func_v7(s32 a1) {
-    mUnk_14.func_02018320();
+    mUnk_14.ArrangeText();
 }
 
 struct Unkov016_020d19e0Y {
@@ -446,6 +446,6 @@ void CFieldMenuScene::func_ov016_020d19e0() {
     struct Unkov016_020d19e0Y sp28 = {7, 15, 127, 31, 7, 63, 127, 63, 7, 95, 127, 95, 7, 127, 127, 127, 78, 164};
     struct Unkov016_020d19e0X sp4 = {0, 1, 1, 1, 1, 1, 1, 1, 2};
 
-    mUnk_14.func_0201734c(0, 0xa, sp28.mUnk_00[mUnk_2508][0], sp28.mUnk_00[mUnk_2508][1]);
-    mUnk_14.func_02016c84(0, 0xa, sp4.mUnk_00[mUnk_2508]);
+    mUnk_14.SetComponentPosition(0, 0xa, sp28.mUnk_00[mUnk_2508][0], sp28.mUnk_00[mUnk_2508][1]);
+    mUnk_14.SetButtonAnimation(0, 0xa, sp4.mUnk_00[mUnk_2508]);
 }

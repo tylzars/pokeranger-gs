@@ -195,7 +195,7 @@ public:
     virtual void ReleaseResource();
     virtual s32 func_v13();
 
-    /* 0010 */ UnkStruct_02016094 mUnk_10;
+    /* 0010 */ MenuManager mUnk_10;
     /* 2398 */ UnkStruct_0205f6c8 mUnk_2398;
     /* 24e0 */ s32 mUnk_24e0;
 };
@@ -574,7 +574,7 @@ class CMultiPlayCaptureInfo {
 public:
     void func_ov026_020debf0();
     void func_ov026_020dec38(s32 a1, s32 a2);
-    void func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2);
+    void func_ov026_020de274(MenuManager *a1, s32 a2);
     void func_ov026_020de3ec();
     s32 func_ov026_020de4c0();
     void func_ov026_020de60c();
@@ -590,7 +590,7 @@ public:
     void func_ov026_020de3ac(s32 a1);
     s32 func_ov026_020de3b4();
 
-    /* 04 */ class UnkStruct_02016094 *mUnk_04;
+    /* 04 */ class MenuManager *mUnk_04;
     /* 08 */ class MessageFiles *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -625,7 +625,7 @@ public:
     void func_ov026_020df8d8(s32 a1);
     void func_ov026_020df91c(s32 a1, s32 a2, s32 a3);
     void func_ov026_020dfb2c(s32 a1);
-    void func_ov026_020ded98(class CMultiPlayMenuScene *a1, UnkStruct_02016094 *a2, s32 a3);
+    void func_ov026_020ded98(class CMultiPlayMenuScene *a1, MenuManager *a2, s32 a3);
     void func_ov026_020df2a4();
     void func_ov026_020df2e4();
     void func_ov026_020df3c4();
@@ -633,7 +633,7 @@ public:
     void func_ov026_020df85c(s32 a1);
 
     /* 04 */ class CMultiPlayMenuScene *mUnk_04;
-    /* 08 */ class UnkStruct_02016094 *mUnk_08;
+    /* 08 */ class MenuManager *mUnk_08;
     /* 0c */ class MessageFiles *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -688,7 +688,7 @@ public:
     void func_ov026_020dfe38(s32 a1);
     void func_ov026_020dfe18(struct Unkov026_020d201c a1);
 
-    /* 23c4 */ UnkStruct_02016094 *mUnk_23c4;
+    /* 23c4 */ MenuManager *mUnk_23c4;
     /* 23c8 */ CMultiPlayQuestExperience mUnk_23c8;
     /* 244c */ s32 mUnk_244c;
     /* 2450 */ s32 mUnk_2450;
@@ -761,7 +761,7 @@ public:
     void func_ov026_020e0f8c(struct Unkov026_020d201c a1);
     void func_ov026_020e1730();
 
-    /* 23c4 */ UnkStruct_02016094 *mUnk_23c4;
+    /* 23c4 */ MenuManager *mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ UnkStruct_020dfbb0B mUnk_23cc;
     /* 23dc */ s32 mUnk_23dc;
@@ -801,13 +801,13 @@ public:
     void func_ov026_020e3550(s32 a1, u16 a2, u16 a3);
     CMultiPlaySealInfo();
     virtual ~CMultiPlaySealInfo();
-    void func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s32 a3);
+    void func_ov026_020e2cb0(MenuManager *a1, s32 *a2, s32 a3);
     struct Unk020031ac *func_ov026_020e2d64();
     s32 func_ov026_020e2da8();
     void func_ov026_020e2d60();
     void func_ov026_020e2d6c(struct Unkov026_020de35cX a1);
 
-    /* 004 */ UnkStruct_02016094 *mUnk_04;
+    /* 004 */ MenuManager *mUnk_04;
     /* 008 */ class MessageFiles *mUnk_08;
     /* 00c */ struct Unk0201b440 mUnk_0c;
     /* 020 */ struct Unkov026_020de35cX mUnk_20;
@@ -1028,7 +1028,7 @@ public:
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24[8];
     /* 0044 */ s32 mUnk_44[8];
-    /* 0064 */ UnkStruct_02016094 mUnk_64;
+    /* 0064 */ MenuManager mUnk_64;
     /* 23ec */ UnkStruct_0205f6c8 mUnk_23ec;
     /* 2534 */ s32 mUnk_2534[8];
     /* 2554 */ s32 mUnk_2554[8];
@@ -1167,7 +1167,7 @@ public:
     /* 0014 */ s32 mUnk_14;
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 mUnk_1c;
-    /* 0020 */ UnkStruct_02016094 mUnk_20;
+    /* 0020 */ MenuManager mUnk_20;
     /* 23a8 */ s32 mUnk_23a8[16];
     /* 23e8 */ s32 mUnk_23e8;
     /* 23ec */ s32 mUnk_23ec[80];
@@ -1198,7 +1198,7 @@ public:
     virtual s32 func_v13();
 
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ UnkStruct_02016094 mUnk_14;
+    /* 0014 */ MenuManager mUnk_14;
     /* 239c */ struct Unk0201b440 mUnk_239c;
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
@@ -1228,7 +1228,7 @@ public:
     virtual s32 func_v13();
 
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ UnkStruct_02016094 mUnk_14;
+    /* 0014 */ MenuManager mUnk_14;
     /* 239c */ struct Unk0201b440 mUnk_239c;
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
@@ -1288,7 +1288,7 @@ public:
     /* 001c */ s32 mUnk_1c;
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24;
-    /* 0028 */ UnkStruct_02016094 mUnk_28;
+    /* 0028 */ MenuManager mUnk_28;
     /* 23b0 */ struct BgFiles mUnk_23b0;
 };
 

@@ -128,7 +128,7 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     mUnk_2398->FindOrLoad(0x10000ed);
     mUnk_2398->FindOrLoad(0x10000ee);
     mUnk_2398->FindOrLoad(0x10000f4);
-    mUnk_10.func_02018354(0, 0x1389, 0x3000, 0x800, 0, 1, 0);
+    mUnk_10.StartLoadMenu(0, 0x1389, 0x3000, 0x800, 0, 1, 0);
     v1 = new COBJText();
     mUnk_2474 = v1;
     mUnk_2474->InitBoxes(0xa);
@@ -136,12 +136,12 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     gPaletteFiles.UploadRowByFileId(1, 1, 0xf, 0x1000116);
     func_ov026_020d289c();
     func_ov026_020d29ec();
-    mUnk_10.func_02016dfc(0, 0x17, 1);
-    mUnk_10.func_02016dfc(0, 0x18, 1);
-    mUnk_10.func_02016dfc(0, 0x15, 1);
-    mUnk_10.func_02016dfc(0, 0x16, 1);
+    mUnk_10.SetButtonPriority(0, 0x17, 1);
+    mUnk_10.SetButtonPriority(0, 0x18, 1);
+    mUnk_10.SetButtonPriority(0, 0x15, 1);
+    mUnk_10.SetButtonPriority(0, 0x16, 1);
     func_ov026_020d3668(0);
-    mUnk_10.func_02017c64(0);
+    mUnk_10.SetScrollListEnabled(0);
 }
 
 void CMultiPlayQuestDictionaryScene::func_v23() {
@@ -165,14 +165,14 @@ void CMultiPlayQuestDictionaryScene::func_v23() {
 }
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d289c() {
-    mUnk_10.func_02016704(0, 0xb, 0, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x19, 0, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x1a, 1, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0xd, 2, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0xe, 3, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0xf, 4, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x10, 5, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x11, 6, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x19, 0, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x1a, 1, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
 }
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d29ec() {
@@ -191,8 +191,8 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d29ec() {
     mUnk_23d8[1] = (s32 *) AllocMemory(v4, 4);
     MIi_CpuClearFast(0, mUnk_23d8[1], v4);
     func_ov026_020d2b34();
-    mUnk_10.func_02017b80(8, mUnk_23e8, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
-    mUnk_10.func_02017c30(2, 1, 0, 5, 4, 3);
+    mUnk_10.CreateScrollList(8, mUnk_23e8, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
+    mUnk_10.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
 }
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d2b34() {
@@ -234,7 +234,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
     s32 v5;
     s32 v6;
 
-    mUnk_10.func_020168ac(0, 0xb, 0, 0, a1 << 4, 0xb0, 0x10);
+    mUnk_10.ClearLabelArea(0, 0xb, 0, 0, a1 << 4, 0xb0, 0x10);
     v1 = mUnk_23cc;
     v2 = &data_020bd32c;
     if (a2 < mUnk_23e4[v1]) {
@@ -243,25 +243,25 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
                 v3 = mUnk_23d8[v1][a2];
                 v4 = v2->func_0205d6e8(v3) == 2;
                 if (v4 != 0) {
-                    mUnk_10.func_02016900(0, a1);
+                    mUnk_10.QueueScreenCopy(0, a1);
                 } else {
-                    mUnk_10.func_02016900(0, a1 + 0x10);
+                    mUnk_10.QueueScreenCopy(0, a1 + 0x10);
                 }
-                mUnk_10.func_02016750(0, 0xb, (mUnk_2398->GetMessage(0x10000ee, v3 + 1)), 0, (a1 << 4) + 1, 1, 0, 0);
+                mUnk_10.PrintLabelText(0, 0xb, (mUnk_2398->GetMessage(0x10000ee, v3 + 1)), 0, (a1 << 4) + 1, 1, 0, 0);
                 break;
             case 1:
                 v5 = mUnk_23d8[v1][a2];
                 v6 = v2->func_0205d614(v5) == 2;
                 if (v6 != 0) {
-                    mUnk_10.func_02016900(0, a1);
+                    mUnk_10.QueueScreenCopy(0, a1);
                 } else {
-                    mUnk_10.func_02016900(0, a1 + 0x10);
+                    mUnk_10.QueueScreenCopy(0, a1 + 0x10);
                 }
-                mUnk_10.func_02016750(0, 0xb, mUnk_2398->GetMessage(0x10000f4, v5), 0, (a1 << 4) + 1, 1, 0, 0);
+                mUnk_10.PrintLabelText(0, 0xb, mUnk_2398->GetMessage(0x10000f4, v5), 0, (a1 << 4) + 1, 1, 0, 0);
                 break;
         }
     } else {
-        mUnk_10.func_02016900(0, a1);
+        mUnk_10.QueueScreenCopy(0, a1);
     }
 }
 
@@ -274,21 +274,21 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d2ddc(s32 a1, s32 a2) {
         mUnk_23cc = a1;
         switch (a1) {
             case 0:
-                mUnk_10.func_02016c84(0, 0x17, 5);
-                mUnk_10.func_02016c84(0, 0x18, 4);
+                mUnk_10.SetButtonAnimation(0, 0x17, 5);
+                mUnk_10.SetButtonAnimation(0, 0x18, 4);
                 break;
             case 1:
-                mUnk_10.func_02016c84(0, 0x17, 4);
-                mUnk_10.func_02016c84(0, 0x18, 5);
+                mUnk_10.SetButtonAnimation(0, 0x17, 4);
+                mUnk_10.SetButtonAnimation(0, 0x18, 5);
                 break;
         }
-        mUnk_10.func_02017c94();
+        mUnk_10.ResetPressedId();
         if (a2 != 0) {
-            mUnk_10.func_02017c1c(mUnk_23e4[mUnk_23cc]);
+            mUnk_10.ResetScrollList(mUnk_23e4[mUnk_23cc]);
             for (v1 = 0; v1 < 8; v1++) {
                 func_ov026_020d2c14(v1, v1);
             }
-            mUnk_10.func_02017d00(mUnk_23ec, mUnk_23f0);
+            mUnk_10.SetListScrollAndRow(mUnk_23ec, mUnk_23f0);
             mUnk_23ec = 0;
             mUnk_23f0 = 0;
         }
@@ -305,35 +305,35 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2ee0() {
     v1 = mUnk_23c8;
     switch (v1) {
         case 0:
-            mUnk_10.func_02016878(0, 0xd, 0);
-            mUnk_10.func_02016878(0, 0xe, 0);
-            mUnk_10.func_02016878(0, 0xf, 0);
-            mUnk_10.func_02016878(0, 0x10, 0);
-            mUnk_10.func_02016878(0, 0x11, 0);
-            mUnk_10.func_02016878(0, 0x19, 0);
-            mUnk_10.func_02016878(0, 0x1a, 0);
+            mUnk_10.ClearLabel(0, 0xd, 0);
+            mUnk_10.ClearLabel(0, 0xe, 0);
+            mUnk_10.ClearLabel(0, 0xf, 0);
+            mUnk_10.ClearLabel(0, 0x10, 0);
+            mUnk_10.ClearLabel(0, 0x11, 0);
+            mUnk_10.ClearLabel(0, 0x19, 0);
+            mUnk_10.ClearLabel(0, 0x1a, 0);
             v2 = mUnk_23cc;
             switch (v2) {
                 default:
                     return;
                 case 0:
-                    mUnk_10.func_02016750(0, 0x19, mUnk_2398->GetMessage(0x10000ed, 5), 0x20, 0, 3, 1, 0);
-                    mUnk_10.func_02016750(0, 0x1a, mUnk_2398->GetMessage(0x10000ed, 1), 0x20, 0, 7, 1, 0);
+                    mUnk_10.PrintLabelText(0, 0x19, mUnk_2398->GetMessage(0x10000ed, 5), 0x20, 0, 3, 1, 0);
+                    mUnk_10.PrintLabelText(0, 0x1a, mUnk_2398->GetMessage(0x10000ed, 1), 0x20, 0, 7, 1, 0);
                     return;
                 case 1:
-                    mUnk_10.func_02016750(0, 0x19, mUnk_2398->GetMessage(0x10000ed, 5), 0x20, 0, 7, 1, 0);
-                    mUnk_10.func_02016750(0, 0x1a, mUnk_2398->GetMessage(0x10000ed, 1), 0x20, 0, 3, 1, 0);
+                    mUnk_10.PrintLabelText(0, 0x19, mUnk_2398->GetMessage(0x10000ed, 5), 0x20, 0, 7, 1, 0);
+                    mUnk_10.PrintLabelText(0, 0x1a, mUnk_2398->GetMessage(0x10000ed, 1), 0x20, 0, 3, 1, 0);
                     return;
             }
             break;
         case 1:
-            mUnk_10.func_02016878(0, 0xd, 0);
-            mUnk_10.func_02016878(0, 0xb, 0);
-            mUnk_10.func_02016878(0, 0x19, 0);
-            mUnk_10.func_02016878(0, 0x1a, 0);
+            mUnk_10.ClearLabel(0, 0xd, 0);
+            mUnk_10.ClearLabel(0, 0xb, 0);
+            mUnk_10.ClearLabel(0, 0x19, 0);
+            mUnk_10.ClearLabel(0, 0x1a, 0);
             v3 = mUnk_23cc == 0 ? mUnk_2398->GetMessage(0x10000ee, mUnk_23f4 + 1)
                                 : mUnk_2398->GetMessage(0x10000f4, mUnk_23f4);
-            mUnk_10.func_02016750(0, 0xd, v3, 0x60, 0, 3, 1, 0);
+            mUnk_10.PrintLabelText(0, 0xd, v3, 0x60, 0, 3, 1, 0);
             func_ov026_020d38f4();
             break;
     }
@@ -389,7 +389,7 @@ void CMultiPlayQuestDictionaryScene::func_v24() {
             GX_SetVisiblePlane(0x18);
         }
         func_ov026_020d2ee0();
-        mUnk_10.func_02016c84(0, 0, 0);
+        mUnk_10.SetButtonAnimation(0, 0, 0);
         mUnk_240c = 0;
     }
     if (mUnk_2410 != 0) {
@@ -398,7 +398,7 @@ void CMultiPlayQuestDictionaryScene::func_v24() {
     }
     func_ov026_020d3334();
     if (func_ov026_020d023c(this) == 0 && func_ov026_020d33d4() == 0) {
-        func_ov026_020d3530(mUnk_10.func_0201692c(1));
+        func_ov026_020d3530(mUnk_10.GetPressedButtonId(1));
     }
     func_ov026_020d3c94();
 }
@@ -406,13 +406,13 @@ void CMultiPlayQuestDictionaryScene::func_v24() {
 void CMultiPlayQuestDictionaryScene::func_ov026_020d3334() {
     struct Unk020031ac *v1;
 
-    if (mUnk_23d0[mUnk_23cc] != mUnk_10.func_02017cc0()) {
-        mUnk_23d0[mUnk_23cc] = mUnk_10.func_02017cc0();
+    if (mUnk_23d0[mUnk_23cc] != mUnk_10.GetScrollSelectedIndex()) {
+        mUnk_23d0[mUnk_23cc] = mUnk_10.GetScrollSelectedIndex();
         if (mUnk_23d0[mUnk_23cc] < 0) {
             mUnk_23d0[mUnk_23cc] = 0;
         }
     }
-    v1 = mUnk_10.func_02017ca0();
+    v1 = mUnk_10.GetScrollRowToRedraw();
     if (!v1) {
         return;
     }
@@ -420,7 +420,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3334() {
         func_ov026_020d2c14(v1->mUnk_00, v1->mUnk_04);
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = mUnk_10.func_02017ca0();
+        v1 = mUnk_10.GetScrollRowToRedraw();
     } while (v1);
 }
 
@@ -475,7 +475,7 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3530(s32 a1) {
             break;
         case 0:
             func_020624f8(0xe7);
-            mUnk_10.func_02016c84(0, 0, 1);
+            mUnk_10.SetButtonAnimation(0, 0, 1);
             if (mUnk_23c8 == 0) {
                 func_v27(1);
             } else {
@@ -514,15 +514,15 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3668(s32 a1) {
     v1 = mUnk_23c8;
     switch (v1) {
         case 0:
-            mUnk_10.func_02016d6c(0, 1, 1);
-            mUnk_10.func_02016d6c(0, 2, 1);
-            mUnk_10.func_02016d6c(0, 3, 1);
-            mUnk_10.func_02016d6c(0, 4, 1);
-            mUnk_10.func_02016d6c(0, 0x17, 1);
-            mUnk_10.func_02016d6c(0, 0x18, 1);
-            mUnk_10.func_02016d6c(0, 0x15, 0);
-            mUnk_10.func_02016d6c(0, 0x16, 0);
-            mUnk_10.func_02017c64(1);
+            mUnk_10.SetButtonVisible(0, 1, 1);
+            mUnk_10.SetButtonVisible(0, 2, 1);
+            mUnk_10.SetButtonVisible(0, 3, 1);
+            mUnk_10.SetButtonVisible(0, 4, 1);
+            mUnk_10.SetButtonVisible(0, 0x17, 1);
+            mUnk_10.SetButtonVisible(0, 0x18, 1);
+            mUnk_10.SetButtonVisible(0, 0x15, 0);
+            mUnk_10.SetButtonVisible(0, 0x16, 0);
+            mUnk_10.SetScrollListEnabled(1);
             v2 = mUnk_23cc;
             if (v2 == 3) {
                 func_ov026_020d2ddc(0, 1);
@@ -530,22 +530,22 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3668(s32 a1) {
             } else {
                 mUnk_23cc = 3;
                 func_ov026_020d2ddc(v2, 1);
-                mUnk_10.func_02017f4c(0x1000);
+                mUnk_10.Update(0x1000);
                 func_ov026_020d3334();
             }
             mUnk_2400 = 0;
             func_ov026_020d3d3c();
             break;
         case 1:
-            mUnk_10.func_02016d6c(0, 1, 0);
-            mUnk_10.func_02016d6c(0, 2, 0);
-            mUnk_10.func_02016d6c(0, 3, 0);
-            mUnk_10.func_02016d6c(0, 4, 0);
-            mUnk_10.func_02016d6c(0, 0x17, 0);
-            mUnk_10.func_02016d6c(0, 0x18, 0);
-            mUnk_10.func_02017c64(0);
-            mUnk_23ec = mUnk_10.func_02017d1c();
-            mUnk_23f0 = mUnk_10.func_02017d3c();
+            mUnk_10.SetButtonVisible(0, 1, 0);
+            mUnk_10.SetButtonVisible(0, 2, 0);
+            mUnk_10.SetButtonVisible(0, 3, 0);
+            mUnk_10.SetButtonVisible(0, 4, 0);
+            mUnk_10.SetButtonVisible(0, 0x17, 0);
+            mUnk_10.SetButtonVisible(0, 0x18, 0);
+            mUnk_10.SetScrollListEnabled(0);
+            mUnk_23ec = mUnk_10.GetListScroll();
+            mUnk_23f0 = mUnk_10.GetListRow();
             v3 = mUnk_23cc;
             mUnk_23f4 = mUnk_23d8[v3][mUnk_23d0[v3]];
             func_ov026_020d38ac();
@@ -580,40 +580,40 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d38f4() {
     char v5[24];
     s32 v4;
 
-    mUnk_10.func_02016878(0, 0x10, 0);
-    mUnk_10.func_02016750(0, 0x10, mUnk_2398->GetMessage(0x10000ec, mUnk_2400), 0, 0, 0xb, 0, 0);
+    mUnk_10.ClearLabel(0, 0x10, 0);
+    mUnk_10.PrintLabelText(0, 0x10, mUnk_2398->GetMessage(0x10000ec, mUnk_2400), 0, 0, 0xb, 0, 0);
     if (func_ov026_020d3b5c() != 0) {
-        mUnk_10.func_02016d6c(0, 0x15, 1);
+        mUnk_10.SetButtonVisible(0, 0x15, 1);
     } else {
-        mUnk_10.func_02016d6c(0, 0x15, 0);
+        mUnk_10.SetButtonVisible(0, 0x15, 0);
     }
     if (func_ov026_020d3b78() != 0) {
-        mUnk_10.func_02016d6c(0, 0x16, 1);
+        mUnk_10.SetButtonVisible(0, 0x16, 1);
     } else {
-        mUnk_10.func_02016d6c(0, 0x16, 0);
+        mUnk_10.SetButtonVisible(0, 0x16, 0);
     }
     v1 = mUnk_23f8;
     v2 = mUnk_2400 - v1;
     v3 = mUnk_23fc - v1 + 1;
     v4 = v2 + 1;
     OS_SPrintf(v5, "%d%s%d", v4, mUnk_2398->GetMessage(0x10000ed, 4), v3);
-    mUnk_10.func_02016878(0, 0x11, 0);
-    mUnk_10.func_02016750(0, 0x11, v5, 0x10, 0, 1, 1, 0);
+    mUnk_10.ClearLabel(0, 0x11, 0);
+    mUnk_10.PrintLabelText(0, 0x11, v5, 0x10, 0, 1, 1, 0);
     func_ov026_020d3d3c();
     mUnk_2410 = 1;
 }
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d3a6c() {
     if (func_ov026_020d3b5c() != 0) {
-        mUnk_10.func_02016750(0, 0xe, mUnk_2398->GetMessage(0x10000ed, 2), 0x34, 0, 1, 1, 0);
+        mUnk_10.PrintLabelText(0, 0xe, mUnk_2398->GetMessage(0x10000ed, 2), 0x34, 0, 1, 1, 0);
     } else {
-        mUnk_10.func_02016878(0, 0xe, 0);
+        mUnk_10.ClearLabel(0, 0xe, 0);
     }
     if (func_ov026_020d3b78() != 0) {
-        mUnk_10.func_02016750(0, 0xf, mUnk_2398->GetMessage(0x10000ed, 3), 0x34, 0, 1, 1, 0);
+        mUnk_10.PrintLabelText(0, 0xf, mUnk_2398->GetMessage(0x10000ed, 3), 0x34, 0, 1, 1, 0);
         return;
     }
-    mUnk_10.func_02016878(0, 0xf, 0);
+    mUnk_10.ClearLabel(0, 0xf, 0);
 }
 
 s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3b5c() {
@@ -629,8 +629,8 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3b94() {
         return;
     }
     func_020624f8(0xf1);
-    mUnk_10.func_02016c84(0, 0x15, 3);
-    mUnk_10.func_0201734c(0, 0xe, 0, 0xa7);
+    mUnk_10.SetButtonAnimation(0, 0x15, 3);
+    mUnk_10.SetComponentPosition(0, 0xe, 0, 0xa7);
     mUnk_2404 = 5;
     mUnk_2400--;
     func_ov026_020d38f4();
@@ -641,8 +641,8 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3c14() {
         return;
     }
     func_020624f8(0xf1);
-    mUnk_10.func_02016c84(0, 0x16, 1);
-    mUnk_10.func_0201734c(0, 0xf, 0x98, 0xa7);
+    mUnk_10.SetButtonAnimation(0, 0x16, 1);
+    mUnk_10.SetComponentPosition(0, 0xf, 0x98, 0xa7);
     mUnk_2408 = 5;
     mUnk_2400++;
     func_ov026_020d38f4();
@@ -656,16 +656,16 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3c94() {
     if (v1 > 0) {
         mUnk_2404 = v1 - 1;
     } else {
-        mUnk_10.func_02016c84(0, 0x15, 2);
-        mUnk_10.func_0201734c(0, 0xe, 0, 0xa6);
+        mUnk_10.SetButtonAnimation(0, 0x15, 2);
+        mUnk_10.SetComponentPosition(0, 0xe, 0, 0xa6);
     }
     v2 = mUnk_2408;
     if (v2 > 0) {
         mUnk_2408 = v2 - 1;
         return;
     }
-    mUnk_10.func_02016c84(0, 0x16, 0);
-    mUnk_10.func_0201734c(0, 0xf, 0x98, 0xa6);
+    mUnk_10.SetButtonAnimation(0, 0x16, 0);
+    mUnk_10.SetComponentPosition(0, 0xf, 0x98, 0xa6);
 }
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d3d3c() {

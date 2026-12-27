@@ -68,21 +68,21 @@ void UnkStruct_020601cc::func_02060b20() {
 }
 
 void UnkStruct_020601cc::func_02060bfc() {
-    mUnk_00->func_02016704(1, 0, 0, 0x1000115, -1, -1);
-    mUnk_00->func_02016704(1, 1, 1, 0x1000115, -1, -1);
-    mUnk_00->func_02016704(1, 2, 2, 0x1000115, -1, -1);
-    mUnk_00->func_02016704(1, 3, 3, 0x1000115, -1, -1);
-    mUnk_00->func_02016704(1, 4, 4, 0x1000115, -1, -1);
-    mUnk_00->func_02016704(1, 5, 5, 0x1000115, -1, -1);
-    mUnk_00->func_02016704(1, 6, 6, 0x1000115, -1, -1);
-    mUnk_00->func_02016704(1, 7, 7, 0x1000115, -1, -1);
-    mUnk_00->func_02016704(1, 0xa, 8, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 2, 2, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 3, 3, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 4, 4, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 5, 5, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 6, 6, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 7, 7, 0x1000115, -1, -1);
+    mUnk_00->InitLabelTextBox(1, 0xa, 8, 0x1000115, -1, -1);
 }
 
 void UnkStruct_020601cc::func_02060d7c() {
-    mUnk_00->func_02016750(1, 0, gMessageFiles.GetMessage(0x10000e4, 3), 0, 1, 3, 0, 0);
-    mUnk_00->func_02016750(1, 2, gMessageFiles.GetMessage(0x10000e4, 4), 0, 1, 3, 0, 0);
-    mUnk_00->func_02016750(1, 4, gMessageFiles.GetMessage(0x10000e4, 2), 0, 1, 3, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, gMessageFiles.GetMessage(0x10000e4, 3), 0, 1, 3, 0, 0);
+    mUnk_00->PrintLabelText(1, 2, gMessageFiles.GetMessage(0x10000e4, 4), 0, 1, 3, 0, 0);
+    mUnk_00->PrintLabelText(1, 4, gMessageFiles.GetMessage(0x10000e4, 2), 0, 1, 3, 0, 0);
 }
 
 void UnkStruct_020601cc::func_02060e54() {
@@ -92,66 +92,66 @@ void UnkStruct_020601cc::func_02060e54() {
 
     v1 = &gMessageFiles;
     if (mUnk_30 > 1) {
-        mUnk_00->func_02016750(1, 1, v1->GetMessage(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1, 0);
+        mUnk_00->PrintLabelText(1, 1, v1->GetMessage(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 2) {
-        mUnk_00->func_02016750(1, 3, v1->GetMessage(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1, 0);
+        mUnk_00->PrintLabelText(1, 3, v1->GetMessage(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 2) {
-        mUnk_00->func_02016750(1, 5, v1->GetMessage(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1, 0);
+        mUnk_00->PrintLabelText(1, 5, v1->GetMessage(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 0) {
-        mUnk_00->func_02016750(1, 6, v1->GetMessage(0x100010c, mUnk_18), 0x22, 2, 1, 1, 1);
+        mUnk_00->PrintLabelText(1, 6, v1->GetMessage(0x100010c, mUnk_18), 0x22, 2, 1, 1, 1);
     }
     v2 = func_02060aa8(mUnk_14);
     if (mUnk_14 >= 0x1f4) {
         v2 = data_020bd32c.func_0205e3d8() + 1;
         if (v2 == 0xdf) {
             v2 = 1;
-            mUnk_00->func_02016750(v2, 7, v1->GetMessage(0x10000e4, 0x10), 0xe, 0, 7, 0, 0);
+            mUnk_00->PrintLabelText(v2, 7, v1->GetMessage(0x10000e4, 0x10), 0xe, 0, 7, 0, 0);
         } else {
-            mUnk_00->func_02016750(1, 7, v1->GetMessage(0x10000e4, 8), 0xe, 0, 7, 0, 0);
+            mUnk_00->PrintLabelText(1, 7, v1->GetMessage(0x10000e4, 8), 0xe, 0, 7, 0, 0);
         }
     } else if (v2 <= 0x12d) {
-        mUnk_00->func_02016750(1, 7, v1->GetMessage(0x10000e4, 5), 0xe, 0, 7, 0, 0);
+        mUnk_00->PrintLabelText(1, 7, v1->GetMessage(0x10000e4, 5), 0xe, 0, 7, 0, 0);
     } else {
         v2 -= 0x12d;
-        mUnk_00->func_02016750(1, 7, v1->GetMessage(0x10000e4, 7), 0xe, 0, 7, 0, 0);
+        mUnk_00->PrintLabelText(1, 7, v1->GetMessage(0x10000e4, 7), 0xe, 0, 7, 0, 0);
     }
     OS_SPrintf(b20, sScoreFormat, v2);
-    mUnk_00->func_02016750(1, 7, b20, 0x1b, 0, 7, 0, 0);
+    mUnk_00->PrintLabelText(1, 7, b20, 0x1b, 0, 7, 0, 0);
     if (mUnk_14 >= 0x1f4) {
-        mUnk_00->func_02016750(1, 0xa, v1->GetMessage(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
+        mUnk_00->PrintLabelText(1, 0xa, v1->GetMessage(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
         return;
     }
     if (mUnk_30 <= 2) {
         return;
     }
-    mUnk_00->func_02016750(1, 0xa, v1->GetMessage(0x100003d, mUnk_18), 4, 1, 0xb, 0, 0);
+    mUnk_00->PrintLabelText(1, 0xa, v1->GetMessage(0x100003d, mUnk_18), 4, 1, 0xb, 0, 0);
 }
 
 void UnkStruct_020601cc::func_02061200() {
-    mUnk_00->func_02016d6c(1, 0xb, 0);
-    mUnk_00->func_02016fb8(1, 0xe, 0);
-    mUnk_00->func_02016fb8(1, 0xd, 0);
-    mUnk_00->func_02016fb8(1, 0xc, 0);
+    mUnk_00->SetButtonVisible(1, 0xb, 0);
+    mUnk_00->SetExtObjVisible(1, 0xe, 0);
+    mUnk_00->SetExtObjVisible(1, 0xd, 0);
+    mUnk_00->SetExtObjVisible(1, 0xc, 0);
     if (mUnk_30 > 2) {
-        mUnk_00->func_02016c84(1, 0xb, mUnk_24);
-        mUnk_00->func_02016d6c(1, 0xb, 1);
-        mUnk_00->func_02016fb8(1, 0xd, 1);
-        mUnk_00->func_02016fb8(1, 0xc, 1);
+        mUnk_00->SetButtonAnimation(1, 0xb, mUnk_24);
+        mUnk_00->SetButtonVisible(1, 0xb, 1);
+        mUnk_00->SetExtObjVisible(1, 0xd, 1);
+        mUnk_00->SetExtObjVisible(1, 0xc, 1);
     }
     if (mUnk_30 <= 0) {
         return;
     }
-    mUnk_00->func_02016fb8(1, 0xe, 1);
+    mUnk_00->SetExtObjVisible(1, 0xe, 1);
 }
 
 UnkStruct_0206149c::UnkStruct_0206149c() {}
 
 UnkStruct_0206149c::~UnkStruct_0206149c() {}
 
-void func_020612e0(UnkStruct_0206149c *a0, UnkStruct_02016094 *a1) {
+void func_020612e0(UnkStruct_0206149c *a0, MenuManager *a1) {
     a0->mUnk_00 = a1;
 }
 
@@ -215,64 +215,64 @@ void UnkStruct_0206149c::func_0206149c(s32 a1) {
     for (v1 = 0; v1 < 35; v1++) {
         mUnk_14[v1] = func_0205c3a4_inline7()->mUnk_1830[v1];
     }
-    mUnk_00->func_02018354(1, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
+    mUnk_00->StartLoadMenu(1, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
     if (mUnk_04 == 1) {
-        mUnk_00->func_02016900(1, 0);
-        mUnk_00->func_02016c84(1, 0, 12);
+        mUnk_00->QueueScreenCopy(1, 0);
+        mUnk_00->SetButtonAnimation(1, 0, 12);
     }
     if (mUnk_14[3] == 0) {
-        mUnk_00->func_02016900(1, 1);
-        mUnk_00->func_02016900(1, 2);
+        mUnk_00->QueueScreenCopy(1, 1);
+        mUnk_00->QueueScreenCopy(1, 2);
     }
     if (mUnk_14[15] == 0) {
-        mUnk_00->func_02016900(1, 3);
+        mUnk_00->QueueScreenCopy(1, 3);
     }
     if (mUnk_14[22] == 0) {
-        mUnk_00->func_02016900(1, 4);
+        mUnk_00->QueueScreenCopy(1, 4);
     }
     if (mUnk_14[23] == 0) {
-        mUnk_00->func_02016900(1, 5);
+        mUnk_00->QueueScreenCopy(1, 5);
     }
     if (mUnk_14[30] == 0) {
-        mUnk_00->func_02016900(1, 6);
+        mUnk_00->QueueScreenCopy(1, 6);
     }
     if (mUnk_08 == 1) {
-        mUnk_00->func_02016900(1, 7);
+        mUnk_00->QueueScreenCopy(1, 7);
     }
     if (mUnk_14[32] == 0) {
-        mUnk_00->func_02016900(1, 8);
+        mUnk_00->QueueScreenCopy(1, 8);
     }
     if (mUnk_0c != 0) {
-        mUnk_00->func_02016900(1, 9);
+        mUnk_00->QueueScreenCopy(1, 9);
     }
     if (mUnk_10 != 0) {
-        mUnk_00->func_02016900(1, 10);
+        mUnk_00->QueueScreenCopy(1, 10);
     }
-    mUnk_00->func_02016d6c(1, 0, 0);
-    mUnk_00->func_02016d6c(1, 1, 0);
-    mUnk_00->func_02016d6c(1, 2, 0);
-    mUnk_00->func_02016d6c(1, 3, 0);
-    mUnk_00->func_02016d6c(1, 4, 0);
-    mUnk_00->func_02016d6c(1, 5, 0);
-    mUnk_00->func_02016d6c(1, 6, 0);
-    mUnk_00->func_02016d6c(1, 7, 0);
-    mUnk_00->func_02016d6c(1, 8, 0);
-    mUnk_00->func_02016d6c(1, 9, 0);
-    mUnk_00->func_02016d6c(1, 11, 0);
-    mUnk_00->func_02016d6c(1, a1, 1);
+    mUnk_00->SetButtonVisible(1, 0, 0);
+    mUnk_00->SetButtonVisible(1, 1, 0);
+    mUnk_00->SetButtonVisible(1, 2, 0);
+    mUnk_00->SetButtonVisible(1, 3, 0);
+    mUnk_00->SetButtonVisible(1, 4, 0);
+    mUnk_00->SetButtonVisible(1, 5, 0);
+    mUnk_00->SetButtonVisible(1, 6, 0);
+    mUnk_00->SetButtonVisible(1, 7, 0);
+    mUnk_00->SetButtonVisible(1, 8, 0);
+    mUnk_00->SetButtonVisible(1, 9, 0);
+    mUnk_00->SetButtonVisible(1, 11, 0);
+    mUnk_00->SetButtonVisible(1, a1, 1);
     v2 = func_0205c3a4_inline7()->mUnk_2c;
     v3 = data_020b7954.func_0203f478(v2)->mUnk_1c * 2;
     v4 = data_020a8c90[v3];
     if (v4 != 0) {
-        mUnk_00->func_0201734c(1, 10, v4 - 8, data_020a8c90[v3 + 1] - 16);
-        mUnk_00->func_02016d6c(1, 10, 1);
+        mUnk_00->SetComponentPosition(1, 10, v4 - 8, data_020a8c90[v3 + 1] - 16);
+        mUnk_00->SetButtonVisible(1, 10, 1);
         if (func_0206149c_inline(func_0205c3a4_inline7()) == 1) {
-            mUnk_00->func_02016c84(1, 10, 1);
+            mUnk_00->SetButtonAnimation(1, 10, 1);
         }
     } else {
-        mUnk_00->func_02016d6c(1, 10, 0);
+        mUnk_00->SetButtonVisible(1, 10, 0);
     }
     data_020b7954.func_0203f478(v2);
-    mUnk_00->func_02016704(1, 12, 0, 0x1000115, -1, -1);
-    mUnk_00->func_02016900(1, 12);
+    mUnk_00->InitLabelTextBox(1, 12, 0, 0x1000115, -1, -1);
+    mUnk_00->QueueScreenCopy(1, 12);
 }

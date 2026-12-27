@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_02016094;
+class MenuManager;
 struct Unk0201b7f8Y;
 struct ObjFiles;
 class CMenuExtObj;

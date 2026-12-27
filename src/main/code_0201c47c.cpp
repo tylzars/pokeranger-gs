@@ -43,7 +43,7 @@ void Unk0201b7f8Y::func_0201c47c(s32 a1, s32 a2) {
     if (a1 > 0) {
         do {
             func_0201bfb8(2, 1, 0);
-            mUnk_00->func_02017fe0();
+            mUnk_00->AdvanceMoves();
             v1++;
         } while (v1 < a1);
     }

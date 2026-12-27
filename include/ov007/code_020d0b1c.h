@@ -33,7 +33,7 @@ public:
     struct Unk02010668 *func_ov007_020d1d9c(s32 a1, s32 a2);
 
     /* 0010 */ UnkStruct_0201fa34 mUnk_10;
-    /* 3558 */ UnkStruct_02016094 mUnk_3558;
+    /* 3558 */ MenuManager mUnk_3558;
     /* 58e0 */ struct Unk0201b440 mUnk_58e0;
     /* 58f4 */ s32 mUnk_58f4;
     /* 58f8 */ s32 mUnk_58f8;

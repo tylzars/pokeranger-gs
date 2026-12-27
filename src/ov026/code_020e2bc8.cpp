@@ -104,7 +104,7 @@ void func_ov026_020e2c94(void *a0) {
     GXS_SetVisiblePlane(0x1f);
 }
 
-void CMultiPlaySealInfo::func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s32 a3) {
+void CMultiPlaySealInfo::func_ov026_020e2cb0(MenuManager *a1, s32 *a2, s32 a3) {
     s32 v1;
     s32 v2;
 
@@ -118,7 +118,7 @@ void CMultiPlaySealInfo::func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s3
         } while (v1 < a3);
     }
     mUnk_6c = a3;
-    mUnk_04->func_02018354(1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
+    mUnk_04->StartLoadMenu(1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
     func_ov026_020e3294();
     func_ov026_020e335c();
     func_ov026_020e34a8();
@@ -162,14 +162,14 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
                 v8 = v5 * 3 + 0x15;
             }
             for (s32 v9 = 0; v9 < 3; v9++) {
-                mUnk_04->func_02016900(1, v8 + v9);
+                mUnk_04->QueueScreenCopy(1, v8 + v9);
             }
             if (v5 == a1) {
-                mUnk_04->func_02016878(1, v5 + 1, 0);
-                mUnk_04->func_02016750(1, v5 + 0x1d, data_020b99f8->func_020445fc(v7), 0x20, 1, 0xb, 1, 0);
+                mUnk_04->ClearLabel(1, v5 + 1, 0);
+                mUnk_04->PrintLabelText(1, v5 + 0x1d, data_020b99f8->func_020445fc(v7), 0x20, 1, 0xb, 1, 0);
             } else {
-                mUnk_04->func_02016878(1, v5 + 0x1d, 0);
-                mUnk_04->func_02016750(1, v5 + 1, data_020b99f8->func_020445fc(v7), 0x20, 1, 0xb, 1, 0);
+                mUnk_04->ClearLabel(1, v5 + 0x1d, 0);
+                mUnk_04->PrintLabelText(1, v5 + 1, data_020b99f8->func_020445fc(v7), 0x20, 1, 0xb, 1, 0);
             }
         }
         func_ov026_020d1fac(&v6, mUnk_20.mUnk_00, v7);
@@ -184,15 +184,15 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
             v11 = func_02062858(v10);
             v12 = data_020bd37c.func_0205f25c(v10);
             v13 = v12->mUnk_3c << 2;
-            mUnk_04->func_02019218(1, mUnk_70[v4], v13 + 0xe7a, v13 + 0xe79, v13 + 0xe7b, v13 + 0xe7c, 1);
+            mUnk_04->ReloadObjFiles(1, mUnk_70[v4], v13 + 0xe7a, v13 + 0xe79, v13 + 0xe7b, v13 + 0xe7c, 1);
             v14 = v12->mUnk_32 << 2;
-            mUnk_04->func_02019218(1, mUnk_90[v4], v14 + 0xe02, v14 + 0xe01, v14 + 0xe03, v14 + 0xe04, -2);
-            mUnk_04->func_02016fb8(1, v4 + 4, 1);
-            mUnk_04->func_0201734c(1, v4 + 4, v1, v2);
-            mUnk_04->func_02016fb8(1, v4 + 0xc, 1);
-            mUnk_04->func_0201734c(1, v4 + 0xc, v1 + 0x18, v2);
-            mUnk_04->func_02016d6c(1, v4 + 0x14, data_020bd32c.func_0205dff8(v11) == 0);
-            mUnk_04->func_0201734c(1, v4 + 0x14, v1 + 0x10, v2 + 4);
+            mUnk_04->ReloadObjFiles(1, mUnk_90[v4], v14 + 0xe02, v14 + 0xe01, v14 + 0xe03, v14 + 0xe04, -2);
+            mUnk_04->SetExtObjVisible(1, v4 + 4, 1);
+            mUnk_04->SetComponentPosition(1, v4 + 4, v1, v2);
+            mUnk_04->SetExtObjVisible(1, v4 + 0xc, 1);
+            mUnk_04->SetComponentPosition(1, v4 + 0xc, v1 + 0x18, v2);
+            mUnk_04->SetButtonVisible(1, v4 + 0x14, data_020bd32c.func_0205dff8(v11) == 0);
+            mUnk_04->SetComponentPosition(1, v4 + 0x14, v1 + 0x10, v2 + 4);
             if (v5 == a1) {
                 mUnk_04->func_02017090(1, v4 + 4);
                 mUnk_04->func_02017090(1, v4 + 0xc);
@@ -210,9 +210,9 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
         v2 = 0x38;
     }
     for (; v4 < 8; v4++) {
-        mUnk_04->func_02016fb8(1, v4 + 4, 0);
-        mUnk_04->func_02016fb8(1, v4 + 0xc, 0);
-        mUnk_04->func_02016d6c(1, v4 + 0x14, 0);
+        mUnk_04->SetExtObjVisible(1, v4 + 4, 0);
+        mUnk_04->SetExtObjVisible(1, v4 + 0xc, 0);
+        mUnk_04->SetButtonVisible(1, v4 + 0x14, 0);
     }
     mUnk_b4 = a1;
     mUnk_b0 = 0;
@@ -223,9 +223,9 @@ void CMultiPlaySealInfo::func_ov026_020e3220() {
 
     func_ov026_020e3504();
     for (v1 = 0; v1 < 8; v1++) {
-        mUnk_04->func_02016fb8(1, v1 + 4, 0);
-        mUnk_04->func_02016fb8(1, v1 + 0xc, 0);
-        mUnk_04->func_02016d6c(1, v1 + 0x14, 0);
+        mUnk_04->SetExtObjVisible(1, v1 + 4, 0);
+        mUnk_04->SetExtObjVisible(1, v1 + 0xc, 0);
+        mUnk_04->SetButtonVisible(1, v1 + 0x14, 0);
     }
 }
 
@@ -235,13 +235,13 @@ void CMultiPlaySealInfo::func_ov026_020e3294() {
     s32 v3;
     s32 v4;
     v1 = 0;
-    mUnk_04->func_02016704(1, v1++, 0, 0x1000115, -1, -1);
+    mUnk_04->InitLabelTextBox(1, v1++, 0, 0x1000115, -1, -1);
     for (v2 = 0; v2 < 3; v2++) {
-        mUnk_04->func_02016704(1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
+        mUnk_04->InitLabelTextBox(1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
     }
     v3 = 0;
     for (v4 = 0; v4 < 3; v4++) {
-        mUnk_04->func_02016704(1, v4 + 1, v3++, 0x1000115, -1, -1);
+        mUnk_04->InitLabelTextBox(1, v4 + 1, v3++, 0x1000115, -1, -1);
     }
 }
 
@@ -250,21 +250,21 @@ void CMultiPlaySealInfo::func_ov026_020e335c() {
     s32 j;
 
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_70[i] = mUnk_04->func_02018cb0(1, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
-        mUnk_04->func_02016f68(1, i + 4, mUnk_70[i], 0);
-        mUnk_04->func_02016fb8(1, i + 4, 0);
+        mUnk_70[i] = mUnk_04->LoadObjFiles(1, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
+        mUnk_04->SetExtObjAnimation(1, i + 4, mUnk_70[i], 0);
+        mUnk_04->SetExtObjVisible(1, i + 4, 0);
         j += 4;
     }
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_90[i] = mUnk_04->func_02018cb0(1, j + 0xe02, j + 0xe01, j + 0xe03, j + 0xe04, i == 0 ? 2 : -2, 1);
-        mUnk_04->func_02016f68(1, i + 0xc, mUnk_90[i], 0);
-        mUnk_04->func_02016fb8(1, i + 0xc, 0);
+        mUnk_90[i] = mUnk_04->LoadObjFiles(1, j + 0xe02, j + 0xe01, j + 0xe03, j + 0xe04, i == 0 ? 2 : -2, 1);
+        mUnk_04->SetExtObjAnimation(1, i + 0xc, mUnk_90[i], 0);
+        mUnk_04->SetExtObjVisible(1, i + 0xc, 0);
         j += 4;
     }
 }
 
 void CMultiPlaySealInfo::func_ov026_020e34a8() {
-    mUnk_04->func_02016750(1, 0, mUnk_08->GetMessage(0x10000f6, 6), 0x38, 6, 3, 1, 0);
+    mUnk_04->PrintLabelText(1, 0, mUnk_08->GetMessage(0x10000f6, 6), 0x38, 6, 3, 1, 0);
 }
 
 void CMultiPlaySealInfo::func_ov026_020e3504() {
@@ -277,7 +277,7 @@ void CMultiPlaySealInfo::func_ov026_020e3504() {
     }
     do {
         v2 = mUnk_60[v1] * 3;
-        mUnk_04->func_02016900(1, v2 + v1);
+        mUnk_04->QueueScreenCopy(1, v2 + v1);
         v1++;
     } while (v1 < mUnk_6c);
 }

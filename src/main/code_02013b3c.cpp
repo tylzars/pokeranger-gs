@@ -960,7 +960,7 @@ void CLargeBmpMapLayerPlane::func_020155d8() {
 }
 
 s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *p2) {
-    struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
+    struct LargeBmpMapView *a2 = (struct LargeBmpMapView *) p2;
     MtxFx43 *v3;
     MtxFx43 *v4;
     MtxFx43 *v5;
@@ -972,8 +972,8 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *p2) {
     rp.mUnk_00 -= 0x80000;
     rp.mUnk_04 -= 0x60000;
     MTX_Identity43_(&mUnk_b8);
-    if (a2->mUnk_10 != 0) {
-        MTX_RotZ43_(&spc, a2->mUnk_08, a2->mUnk_0c);
+    if (a2->mIsRotated != 0) {
+        MTX_RotZ43_(&spc, a2->mSin, a2->mCos);
         v3 = &mUnk_b8;
         TranslateApplyMatrix4x3(v3, v3, 0x80000, 0x60000, 0);
         v4 = &mUnk_b8;
@@ -1110,7 +1110,7 @@ void CLargeBmpMapLayerObjects::func_02015be8(struct Unk02015be8B *a1, s32 a2) {
 }
 
 s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *p2) {
-    struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
+    struct LargeBmpMapView *a2 = (struct LargeBmpMapView *) p2;
     s16 v2;
     s16 v3;
     struct Unk02015be8B *v4;
@@ -1125,14 +1125,14 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *p2) {
     G3_PushMtx();
     G3_Identity();
     G3_Translate(0x80000, 0x60000, mUnk_10);
-    if (a2->mUnk_10 != 0) {
-        G3_RotZ(a2->mUnk_08, a2->mUnk_0c);
+    if (a2->mIsRotated != 0) {
+        G3_RotZ(a2->mSin, a2->mCos);
     }
     G3_Translate(-0x80000, -0x60000, 0);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Color(0x7fff);
-    v1.mUnk_00 = a2->mUnk_00 - (((u32) mUnk_24 >> 1) << 12);
-    v1.mUnk_04 = a2->mUnk_04 - (((u32) mUnk_26 >> 1) << 12);
+    v1.mUnk_00 = a2->mX - (((u32) mUnk_24 >> 1) << 12);
+    v1.mUnk_04 = a2->mY - (((u32) mUnk_26 >> 1) << 12);
     v2 = v1.mUnk_00 >> 12;
     v3 = v1.mUnk_04 >> 12;
     v4 = mUnk_0c;

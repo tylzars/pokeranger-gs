@@ -31,125 +31,125 @@
 #pragma optimization_level 3
 
 CMenuLabel::CMenuLabel() {
-    mUnk_0c = 2;
-    mUnk_34 = 0;
-    mUnk_48 = 0;
+    mKind = MENU_KIND_LABEL;
+    mText = 0;
+    mIsMoving = FALSE;
 }
 
 CMenuLabel::~CMenuLabel() {}
 
-void CMenuLabel::func_v2(s32 a1) {
-    func_v3();
+void CMenuLabel::Update(s32 a1) {
+    AdvanceMove();
 }
 
-void CMenuLabel::func_v3() {
+void CMenuLabel::AdvanceMove() {
     s32 v1;
     s32 v2;
 
-    if (mUnk_48 != 1) {
+    if (mIsMoving != TRUE) {
         return;
     }
-    v1 = mUnk_68;
+    v1 = mMoveDelayTimer;
     if (v1 > 0) {
-        mUnk_68 = v1 - 1;
+        mMoveDelayTimer = v1 - 1;
         return;
     }
-    mUnk_54 = mUnk_54 + mUnk_5c;
-    mUnk_58 = mUnk_58 + mUnk_60;
-    v2 = mUnk_64;
+    mMoveX = mMoveX + mMoveXPerFrame;
+    mMoveY = mMoveY + mMoveYPerFrame;
+    v2 = mMoveTimer;
     if (v2 != 0) {
-        mUnk_64 = v2 - 1;
+        mMoveTimer = v2 - 1;
     }
-    if (mUnk_64 == 0) {
-        mUnk_48 = 0;
-        mUnk_54 = mUnk_4c;
-        mUnk_58 = mUnk_50;
+    if (mMoveTimer == 0) {
+        mIsMoving = FALSE;
+        mMoveX = mTargetX;
+        mMoveY = mTargetY;
     }
-    mUnk_44->SetBoxPosition(mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
+    mObjText->SetBoxPosition(mBoxIndex, mMoveX >> 0xc, mMoveY >> 0xc);
 }
 
-void CMenuLabel::func_v4() {}
+void CMenuLabel::Draw() {}
 
 #pragma optimization_level 4
 
-void CMenuLabel::func_v6() {
+void CMenuLabel::ArrangeText() {
     CTextBase *v1;
 
-    v1 = mUnk_34;
+    v1 = mText;
     if (!v1) {
         return;
     }
-    v1->ArrangeBox(mUnk_38);
+    v1->ArrangeBox(mBoxIndex);
 }
 
-void CMenuLabel::func_v8(s32 a1, s32 a2) {}
+void CMenuLabel::OnHit(s32 a1, s32 a2) {}
 
-void CMenuLabel::func_0201ab94(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_38 = a1;
+void CMenuLabel::InitTextBox(s32 a1, s32 a2, s32 a3, s32 a4) {
+    mBoxIndex = a1;
     s32 v2;
     if (a3 > -1 && (v2 = a4) > -1) {
-        mUnk_14 = a3;
-        mUnk_18 = v2;
+        mX = a3;
+        mY = v2;
     }
-    if (mUnk_40 == 0) {
-        mUnk_34 = mUnk_30->func_02018bdc(mUnk_2c->mUnk_2c, a1, (struct UnkS32x4 *) &mUnk_14, a2);
+    if (mTextKind == MENU_TEXT_BG) {
+        mText = mManager->AddBgTextBox(mMenu->mScreen, a1, (struct UnkS32x4 *) &mX, a2);
     } else {
-        mUnk_34 = mUnk_30->func_02018a3c(mUnk_2c->mUnk_2c, a1, (struct UnkS32x4 *) &mUnk_14, a2);
+        mText = mManager->AddObjTextBox(mMenu->mScreen, a1, (struct UnkS32x4 *) &mX, a2);
     }
 }
 
-void CMenuLabel::func_0201ac14(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void CMenuLabel::PrintText(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     if (a6 != 0) {
         u8 b0[20];
 
         CopyUppercase((s8 *) a1, b0, -1);
-        mUnk_34->PrintText(mUnk_38, a2, a3, a4, b0, a5);
+        mText->PrintText(mBoxIndex, a2, a3, a4, b0, a5);
         return;
     }
-    mUnk_34->PrintText(mUnk_38, a2, a3, a4, a1, a5);
+    mText->PrintText(mBoxIndex, a2, a3, a4, a1, a5);
 }
 
-void CMenuLabel::func_0201acb0(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    mUnk_34->PrintChar(mUnk_38, a2, a3, a4, a1, a5, a6);
+void CMenuLabel::PrintChar(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    mText->PrintChar(mBoxIndex, a2, a3, a4, a1, a5, a6);
 }
 
-u8 *CMenuLabel::func_0201acf4(const void *a1, s32 a2) {
-    return mUnk_34->GetChar(mUnk_38, a1, a2);
+u8 *CMenuLabel::GetChar(const void *a1, s32 a2) {
+    return mText->GetChar(mBoxIndex, a1, a2);
 }
 
-void CMenuLabel::func_0201ad20(s32 a1) {
-    mUnk_34->ClearBox(mUnk_38, a1);
+void CMenuLabel::ClearBox(s32 a1) {
+    mText->ClearBox(mBoxIndex, a1);
 }
 
-void CMenuLabel::func_0201ad44(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    mUnk_34->ClearBoxArea(mUnk_38, a1, a2, a3, a4, a5);
+void CMenuLabel::ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    mText->ClearBoxArea(mBoxIndex, a1, a2, a3, a4, a5);
 }
 
-CMenuLabel *CMenuLabel::func_0201ad8c(s32 a1) {
-    mUnk_40 = a1;
-    mUnk_10 = 0;
+CMenuLabel *CMenuLabel::SetTextKind(s32 a1) {
+    mTextKind = a1;
+    mDrawLayer = 0;
     return this;
 }
 
-void CMenuLabel::func_0201ad9c(s32 a1, s32 a2) {
-    mUnk_34->SetInsertId(a1, a2);
+void CMenuLabel::SetInsertId(s32 a1, s32 a2) {
+    mText->SetInsertId(a1, a2);
 }
 
-void CMenuLabel::func_0201adb4(COBJText *a1, s32 a2, s32 a3, s32 a4) {
+void CMenuLabel::StartMove(COBJText *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
 
     if (a4 <= 0) {
         a4 = 1;
     }
-    mUnk_44 = a1;
-    mUnk_48 = 1;
-    mUnk_4c = a2 << 0xc;
-    mUnk_50 = a3 << 0xc;
+    mObjText = a1;
+    mIsMoving = TRUE;
+    mTargetX = a2 << 0xc;
+    mTargetY = a3 << 0xc;
     v1 = a4;
-    mUnk_54 = mUnk_44->mBoxes[mUnk_38].mX << 0xc;
-    mUnk_58 = mUnk_44->mBoxes[mUnk_38].mY << 0xc;
-    mUnk_64 = v1;
-    mUnk_68 = 0;
-    mUnk_5c = (mUnk_4c - mUnk_54) / mUnk_64;
-    mUnk_60 = (mUnk_50 - mUnk_58) / mUnk_64;
+    mMoveX = mObjText->mBoxes[mBoxIndex].mX << 0xc;
+    mMoveY = mObjText->mBoxes[mBoxIndex].mY << 0xc;
+    mMoveTimer = v1;
+    mMoveDelayTimer = 0;
+    mMoveXPerFrame = (mTargetX - mMoveX) / mMoveTimer;
+    mMoveYPerFrame = (mTargetY - mMoveY) / mMoveTimer;
 }

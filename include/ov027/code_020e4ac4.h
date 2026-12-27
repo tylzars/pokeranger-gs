@@ -5,7 +5,7 @@
 
 struct Unkov027_020e12dc;
 class UnkStruct_ov027_020e537c;
-class UnkStruct_02016094;
+class MenuManager;
 class MessageFiles;
 class CRangerNetScene;
 

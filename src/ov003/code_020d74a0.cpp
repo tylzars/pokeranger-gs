@@ -56,26 +56,26 @@ void CCaptureUpperNormalScreen::func_ov003_020d74a0(s32 a1) {
     v1 = &data_ov003_0211ad9c[a1];
     v3 = mUnk_24ec;
     v3[a1].mUnk_00 = 0;
-    mUnk_08.func_02016878(1, v1->mUnk_0c[3], 0);
+    mUnk_08.ClearLabel(1, v1->mUnk_0c[3], 0);
     if (v4 != 0xffff && v2 > 0) {
-        mUnk_08.func_02016c84(1, v1->mUnk_08, v2);
-        mUnk_08.func_02016c84(1, v1->mUnk_00[0], 1);
-        mUnk_08.func_02016dfc(1, v1->mUnk_00[0], 1);
+        mUnk_08.SetButtonAnimation(1, v1->mUnk_08, v2);
+        mUnk_08.SetButtonAnimation(1, v1->mUnk_00[0], 1);
+        mUnk_08.SetButtonPriority(1, v1->mUnk_00[0], 1);
         for (v5 = 1; v5 < 7; v5++) {
-            mUnk_08.func_02016d6c(1, v1->mUnk_00[v5], 1);
-            mUnk_08.func_02016fb8(1, v1->mUnk_00[v5], 1);
+            mUnk_08.SetButtonVisible(1, v1->mUnk_00[v5], 1);
+            mUnk_08.SetExtObjVisible(1, v1->mUnk_00[v5], 1);
         }
-        mUnk_08.func_02016750(1, v1->mUnk_0c[3],
-                              (gp->GetMessage(0x100010c, (data_020bd37c.func_0205f25c(mUnk_24c0[a1]))->mUnk_2e)), 0x20,
-                              1, 1, 1, 1);
+        mUnk_08.PrintLabelText(1, v1->mUnk_0c[3],
+                               (gp->GetMessage(0x100010c, (data_020bd37c.func_0205f25c(mUnk_24c0[a1]))->mUnk_2e)), 0x20,
+                               1, 1, 1, 1);
         v3[a1].mUnk_00 = 1;
         return;
     }
     mUnk_24c0[a1] = 0xffff;
-    mUnk_08.func_02016c84(1, v1->mUnk_00[0], 2);
+    mUnk_08.SetButtonAnimation(1, v1->mUnk_00[0], 2);
     for (v6 = 1; v6 < 7; v6++) {
-        mUnk_08.func_02016d6c(1, v1->mUnk_00[v6], 0);
-        mUnk_08.func_02016fb8(1, v1->mUnk_00[v6], 0);
+        mUnk_08.SetButtonVisible(1, v1->mUnk_00[v6], 0);
+        mUnk_08.SetExtObjVisible(1, v1->mUnk_00[v6], 0);
     }
 }
 
@@ -118,13 +118,15 @@ void CCaptureUpperNormalScreen::func_ov003_020d7698(s32 a1) {
             v1->mUnk_06 = v5 - 1;
             if (v5 != 0) {
                 for (v6 = 0; v6 < 7; v6++) {
-                    mUnk_08.func_0201734c(1, v3->mUnk_00[v6], mUnk_250c[v6] + (((v7 = v1->mUnk_06) + 1 << 1) * v7 >> 1),
-                                          mUnk_08.func_020174a8(1, v3->mUnk_00[v6]));
+                    mUnk_08.SetComponentPosition(1, v3->mUnk_00[v6],
+                                                 mUnk_250c[v6] + (((v7 = v1->mUnk_06) + 1 << 1) * v7 >> 1),
+                                                 mUnk_08.GetComponentY(1, v3->mUnk_00[v6]));
                 }
                 return;
             }
             for (v6 = 0; v6 < 7; v6++) {
-                (&mUnk_08)->func_0201734c(1, v3->mUnk_00[v6], mUnk_250c[v6], mUnk_08.func_020174a8(1, v3->mUnk_00[v6]));
+                (&mUnk_08)->SetComponentPosition(1, v3->mUnk_00[v6], mUnk_250c[v6],
+                                                 mUnk_08.GetComponentY(1, v3->mUnk_00[v6]));
             }
             v1->mUnk_04 = 2;
             break;
@@ -134,8 +136,8 @@ void CCaptureUpperNormalScreen::func_ov003_020d7698(s32 a1) {
                     return;
                 }
                 for (v8 = 0; v8 < 7; v8++) {
-                    mUnk_08.func_020175b4(1, v3->mUnk_00[v8], mUnk_250c[v8] + 0xf0,
-                                          mUnk_08.func_020174a8(1, v3->mUnk_00[v8]), 0xf);
+                    mUnk_08.StartComponentMove(1, v3->mUnk_00[v8], mUnk_250c[v8] + 0xf0,
+                                               mUnk_08.GetComponentY(1, v3->mUnk_00[v8]), 0xf);
                 }
                 v1->mUnk_04 = 3;
                 v1->mUnk_06 = 0xb;
@@ -145,8 +147,8 @@ void CCaptureUpperNormalScreen::func_ov003_020d7698(s32 a1) {
                 return;
             }
             for (v9 = 0; v9 < 7; v9++) {
-                (&mUnk_08)->func_020175b4(1, v3->mUnk_00[v9], mUnk_250c[v9] + 0xf0,
-                                          mUnk_08.func_020174a8(1, v3->mUnk_00[v9]), 0xf);
+                (&mUnk_08)->StartComponentMove(1, v3->mUnk_00[v9], mUnk_250c[v9] + 0xf0,
+                                               mUnk_08.GetComponentY(1, v3->mUnk_00[v9]), 0xf);
             }
             v1->mUnk_04 = 3;
             v1->mUnk_06 = 0xf;

@@ -45,9 +45,9 @@ s32 data_020a2bec[89] = {0xb8d, 0xb8e, 0xb8c, 0xb8f, 0xb92, 0xb6f, 0xb70, 0xb6e,
                          0xb7d, 0xb80, 0xb9f, 0xba0, 0xb9e, 0xba1, 0xba4, 0xd3b, 0xd3a, 0xd39, 0xd3c, 0xbfa, 0xbf9,
                          0xbf8, 0xbfb, 0xbc7, 0xbc6, 0xbc5, 0xbc8, 0xd35, 0xd34, 0xd33, 0xd36, 0};
 
-void UnkStruct_02016094::func_02019218(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void MenuManager::ReloadObjFiles(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 v2;
-    struct UnkStruct_02016148 *v1 __attribute__((aligned(4)));
+    struct MenuScreenData *v1 __attribute__((aligned(4)));
     u32 v8;
     s32 v3;
     s32 v5;
@@ -55,11 +55,11 @@ void UnkStruct_02016094::func_02019218(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32
     s32 v7;
     u8 *v9;
 
-    v1 = &mUnk_27c[a1];
+    v1 = &mScreens[a1];
     v2 = a4;
     v3 = a5;
     v5 = a6;
-    v6 = v1->mUnk_3d8;
+    v6 = v1->mObjFiles;
     v7 = a7 << 5;
     v8 = 0;
     do {
@@ -73,11 +73,11 @@ void UnkStruct_02016094::func_02019218(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32
             LoadBinaryFile(&v6->mPaletteFile, v5);
             v9 = v6->mCharFile.GetRawData();
             DC_FlushRange(v9, v6->mCharFile.GetDataSize());
-            v6->UploadChars(a1, 0, v1->mUnk_f18[v8], 0);
+            v6->UploadChars(a1, 0, v1->mObjFilesCharOffsets[v8], 0);
             if (a7 > 0) {
                 s32 v11 = a7 << 5;
                 DC_FlushRange(v6->mPaletteFile.GetRawData(), v11);
-                v6->UploadPalette(a1, 0, v1->mUnk_f78[v8], v11);
+                v6->UploadPalette(a1, 0, v1->mObjFilesPaletteOffsets[v8], v11);
             }
             v6->UnloadCharFile();
             v6->UnloadPaletteFile();
@@ -87,8 +87,8 @@ void UnkStruct_02016094::func_02019218(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32
     } while (v8 < 0x18);
 }
 
-struct ObjFiles *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    struct UnkStruct_02016148 *v1;
+struct ObjFiles *MenuManager::LoadObjFilesAt(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    struct MenuScreenData *v1;
     struct ObjFiles *v2;
     void *v3;
     s32 v4;
@@ -98,9 +98,9 @@ struct ObjFiles *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32 a3, s32 a
         return 0;
     }
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        v1 = &mUnk_27c[a1];
-        v2 = &v1->mUnk_3d8[a2];
-        if (mUnk_1ec[a2] == 1) {
+        v1 = &mScreens[a1];
+        v2 = &v1->mObjFiles[a2];
+        if (mObjSlotStatuses[a2] == MENU_OBJ_SLOT_LOADING) {
             v2->Unload();
             LoadBinaryFile(&v2->mCellFile, a3);
             LoadBinaryFile(&v2->mAnimFile, a4);
@@ -108,144 +108,150 @@ struct ObjFiles *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32 a3, s32 a
             LoadBinaryFile(&v2->mPaletteFile, a6);
             v3 = v2->mCharFile.GetRawData();
             DC_FlushRange(v3, v2->mCharFile.GetDataSize());
-            v2->UploadChars(a1, 0, v1->mUnk_f18[a2], 0);
+            v2->UploadChars(a1, 0, v1->mObjFilesCharOffsets[a2], 0);
             if (a7 > 0) {
                 v4 = a7 << 5;
                 DC_FlushRange(v2->mPaletteFile.GetRawData(), v4);
-                v2->UploadPalette(a1, 0, v1->mUnk_f78[a2], v4);
+                v2->UploadPalette(a1, 0, v1->mObjFilesPaletteOffsets[a2], v4);
             }
         } else {
             LoadBinaryFile(&v2->mCellFile, a3);
             LoadBinaryFile(&v2->mAnimFile, a4);
             LoadBinaryFile(v2, a5);
             LoadBinaryFile(&v2->mPaletteFile, a6);
-            mUnk_cc[a2] = a1;
-            mUnk_12c[a2] = a7;
-            v1->mUnk_f18[a2] = v1->mUnk_3c8;
+            mObjLoadScreens[a2] = a1;
+            mObjLoadPaletteSpecs[a2] = a7;
+            v1->mObjFilesCharOffsets[a2] = v1->mNextCharOffset;
             v3 = v2->mCharFile.GetRawData();
             DC_FlushRange(v3, v2->mCharFile.GetDataSize());
-            v1->mUnk_3c8 += v2->UploadChars(mUnk_cc[a2], 0, v1->mUnk_3c8, 0);
-            v5 = mUnk_12c[a2];
+            v1->mNextCharOffset += v2->UploadChars(mObjLoadScreens[a2], 0, v1->mNextCharOffset, 0);
+            v5 = mObjLoadPaletteSpecs[a2];
             if (v5 >= 0x100) {
-                v1->mUnk_f78[a2] = (v5 & 0xf0) >> 4 << 5;
+                v1->mObjFilesPaletteOffsets[a2] = (v5 & 0xf0) >> 4 << 5;
                 v4 = (u32) (v5 << 28) >> 23;
                 DC_FlushRange(v2->mPaletteFile.GetRawData(), v4);
-                v2->UploadPalette(mUnk_cc[a2], 0, v1->mUnk_f78[a2], v4);
+                v2->UploadPalette(mObjLoadScreens[a2], 0, v1->mObjFilesPaletteOffsets[a2], v4);
             } else if (v5 >= 0) {
                 DC_FlushRange(v2->mPaletteFile.GetRawData(), v5 << 5);
-                v1->mUnk_f78[a2] = v1->mUnk_3d4;
-                v1->mUnk_3d4 += v2->UploadPalette(mUnk_cc[a2], 0, v1->mUnk_3d4, mUnk_12c[a2] << 5);
+                v1->mObjFilesPaletteOffsets[a2] = v1->mNextPaletteOffset;
+                v1->mNextPaletteOffset +=
+                    v2->UploadPalette(mObjLoadScreens[a2], 0, v1->mNextPaletteOffset, mObjLoadPaletteSpecs[a2] << 5);
             } else {
                 v5 = -v5;
                 v4 = v5 << 5;
                 DC_FlushRange(v2->mPaletteFile.GetRawData(), v4);
-                v1->mUnk_3d4 -= v5 << 5;
-                v1->mUnk_f78[a2] = v1->mUnk_3d4;
-                v1->mUnk_3d4 += v2->UploadPalette(mUnk_cc[a2], 0, v1->mUnk_3d4, v4);
+                v1->mNextPaletteOffset -= v5 << 5;
+                v1->mObjFilesPaletteOffsets[a2] = v1->mNextPaletteOffset;
+                v1->mNextPaletteOffset += v2->UploadPalette(mObjLoadScreens[a2], 0, v1->mNextPaletteOffset, v4);
             }
-            mUnk_1ec[a2] = 2;
+            mObjSlotStatuses[a2] = MENU_OBJ_SLOT_LOADED;
         }
         v2->UnloadCharFile();
         v2->UnloadPaletteFile();
         return v2;
     }
-    v1 = &mUnk_27c[a1];
-    v2 = &v1->mUnk_3d8[a2];
+    v1 = &mScreens[a1];
+    v2 = &v1->mObjFiles[a2];
     if (v2->mCellFile.mUnk_14 != 0) {
         return 0;
     }
-    if (mUnk_1ec[a2] == 2) {
+    if (mObjSlotStatuses[a2] == MENU_OBJ_SLOT_LOADED) {
         v2->Unload();
-        mUnk_18c[a2] = 1;
-        mUnk_1ec[a2] = 1;
+        mObjReloadFlags[a2] = 1;
+        mObjSlotStatuses[a2] = MENU_OBJ_SLOT_LOADING;
         LoadBinaryFile(&v2->mCellFile, a3);
         LoadBinaryFile(&v2->mAnimFile, a4);
         LoadBinaryFile(v2, a5);
         LoadBinaryFile(&v2->mPaletteFile, a6);
-        mUnk_6c[a2] = 1;
-        mUnk_cc[a2] = a1;
-        mUnk_12c[a2] = a7;
+        mPendingObjLoads[a2] = 1;
+        mObjLoadScreens[a2] = a1;
+        mObjLoadPaletteSpecs[a2] = a7;
         return v2;
     }
-    if (mUnk_1ec[a2] != 0) {
+    if (mObjSlotStatuses[a2] != MENU_OBJ_SLOT_EMPTY) {
         return 0;
     }
     LoadBinaryFile(&v2->mCellFile, a3);
     LoadBinaryFile(&v2->mAnimFile, a4);
     LoadBinaryFile(v2, a5);
     LoadBinaryFile(&v2->mPaletteFile, a6);
-    mUnk_6c[a2] = 1;
-    mUnk_cc[a2] = a1;
-    mUnk_12c[a2] = a7;
-    mUnk_1ec[a2] = 1;
+    mPendingObjLoads[a2] = 1;
+    mObjLoadScreens[a2] = a1;
+    mObjLoadPaletteSpecs[a2] = a7;
+    mObjSlotStatuses[a2] = MENU_OBJ_SLOT_LOADING;
     return v2;
 }
 
-static inline BOOL func_0201973c_inline(s32 a) {
+static inline BOOL AdvanceSlotObjLoads_inline(s32 a) {
     return a == 5;
 }
 
-s32 UnkStruct_02016094::func_0201973c() {
+BOOL MenuManager::AdvanceSlotObjLoads() {
     s32 i;
 
     for (i = 0; i < 24; i++) {
-        if (mUnk_6c[i] == 1) {
-            struct UnkStruct_02016148 *v1 = &mUnk_27c[mUnk_cc[i]];
-            struct ObjFiles *v2 = &v1->mUnk_3d8[i];
+        if (mPendingObjLoads[i] == 1) {
+            struct MenuScreenData *v1 = &mScreens[mObjLoadScreens[i]];
+            struct ObjFiles *v2 = &v1->mObjFiles[i];
             s32 v3;
             s32 v4;
 
-            if (func_0201973c_inline(v2->mCharFile.mUnk_14) && func_0201973c_inline(v2->mPaletteFile.mUnk_14) &&
-                func_0201973c_inline(v2->mCellFile.mUnk_14) && func_0201973c_inline(v2->mAnimFile.mUnk_14)) {
-                mUnk_1ec[i] = 2;
-                if (mUnk_18c[i] == 1) {
+            if (AdvanceSlotObjLoads_inline(v2->mCharFile.mUnk_14) &&
+                AdvanceSlotObjLoads_inline(v2->mPaletteFile.mUnk_14) &&
+                AdvanceSlotObjLoads_inline(v2->mCellFile.mUnk_14) &&
+                AdvanceSlotObjLoads_inline(v2->mAnimFile.mUnk_14)) {
+                mObjSlotStatuses[i] = MENU_OBJ_SLOT_LOADED;
+                if (mObjReloadFlags[i] == 1) {
                     DC_FlushRange(v2->mCharFile.GetRawData(), v2->mCharFile.GetDataSize());
-                    v2->UploadChars(mUnk_cc[i], 0, v1->mUnk_f18[i], 0);
-                    v3 = mUnk_12c[i];
+                    v2->UploadChars(mObjLoadScreens[i], 0, v1->mObjFilesCharOffsets[i], 0);
+                    v3 = mObjLoadPaletteSpecs[i];
                     if (v3 >= 0x100) {
                         v4 = (v3 & 0xf) << 5;
                         DC_FlushRange(v2->mPaletteFile.GetRawData(), v4);
-                        v2->UploadPalette(mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
+                        v2->UploadPalette(mObjLoadScreens[i], 0, v1->mObjFilesPaletteOffsets[i], v4);
                     } else if (v3 >= 0) {
                         DC_FlushRange(v2->mPaletteFile.GetRawData(), v3 << 5);
-                        v2->UploadPalette(mUnk_cc[i], 0, v1->mUnk_f78[i], mUnk_12c[i] << 5);
+                        v2->UploadPalette(mObjLoadScreens[i], 0, v1->mObjFilesPaletteOffsets[i],
+                                          mObjLoadPaletteSpecs[i] << 5);
                     } else {
                         v3 = -v3;
                         DC_FlushRange(v2->mPaletteFile.GetRawData(), v3 << 5);
-                        v2->UploadPalette(mUnk_cc[i], 0, v1->mUnk_f78[i], v3 << 5);
+                        v2->UploadPalette(mObjLoadScreens[i], 0, v1->mObjFilesPaletteOffsets[i], v3 << 5);
                     }
                 } else {
-                    v1->mUnk_f18[i] = v1->mUnk_3c8;
+                    v1->mObjFilesCharOffsets[i] = v1->mNextCharOffset;
                     DC_FlushRange(v2->mCharFile.GetRawData(), v2->mCharFile.GetDataSize());
-                    v1->mUnk_3c8 += v2->UploadChars(mUnk_cc[i], 0, v1->mUnk_3c8, 0);
-                    v3 = mUnk_12c[i];
+                    v1->mNextCharOffset += v2->UploadChars(mObjLoadScreens[i], 0, v1->mNextCharOffset, 0);
+                    v3 = mObjLoadPaletteSpecs[i];
                     if (v3 >= 0x100) {
-                        v1->mUnk_f78[i] = ((v3 & 0xf0) >> 4) << 5;
+                        v1->mObjFilesPaletteOffsets[i] = ((v3 & 0xf0) >> 4) << 5;
                         v4 = (v3 & 0xf) << 5;
                         DC_FlushRange(v2->mPaletteFile.GetRawData(), v4);
-                        v2->UploadPalette(mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
+                        v2->UploadPalette(mObjLoadScreens[i], 0, v1->mObjFilesPaletteOffsets[i], v4);
                     } else if (v3 >= 0) {
                         DC_FlushRange(v2->mPaletteFile.GetRawData(), v3 << 5);
-                        v1->mUnk_f78[i] = v1->mUnk_3d4;
-                        v1->mUnk_3d4 += v2->UploadPalette(mUnk_cc[i], 0, v1->mUnk_3d4, mUnk_12c[i] << 5);
+                        v1->mObjFilesPaletteOffsets[i] = v1->mNextPaletteOffset;
+                        v1->mNextPaletteOffset += v2->UploadPalette(mObjLoadScreens[i], 0, v1->mNextPaletteOffset,
+                                                                    mObjLoadPaletteSpecs[i] << 5);
                     } else {
                         v3 = -v3;
                         DC_FlushRange(v2->mPaletteFile.GetRawData(), v3 << 5);
-                        v1->mUnk_3d4 -= v3 << 5;
-                        v1->mUnk_f78[i] = v1->mUnk_3d4;
-                        v1->mUnk_3d4 += v2->UploadPalette(mUnk_cc[i], 0, v1->mUnk_3d4, v3 << 5);
+                        v1->mNextPaletteOffset -= v3 << 5;
+                        v1->mObjFilesPaletteOffsets[i] = v1->mNextPaletteOffset;
+                        v1->mNextPaletteOffset +=
+                            v2->UploadPalette(mObjLoadScreens[i], 0, v1->mNextPaletteOffset, v3 << 5);
                     }
                 }
                 v2->UnloadCharFile();
                 v2->UnloadPaletteFile();
-                mUnk_6c[i] = -1;
-                mUnk_18c[i] = -1;
+                mPendingObjLoads[i] = -1;
+                mObjReloadFlags[i] = -1;
             } else {
-                return 0;
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 func_02019abc(s32 a0) {
@@ -276,168 +282,168 @@ s32 func_02019b08(s32 a0) {
 }
 
 CMenu::CMenu() {
-    mUnk_5c = 0;
-    mUnk_60 = 0;
-    mUnk_38 = 0;
-    mUnk_64 = 0;
-    mUnk_68 = 0;
-    mUnk_30 = 0;
-    mUnk_34 = 0;
+    mComponentCount = 0;
+    mComponents = 0;
+    mManager = 0;
+    mBgFileSet = 0;
+    mScreenCopies = 0;
+    mBgLabelCount = 0;
+    mObjLabelCount = 0;
 }
 
 CMenu::~CMenu() {
-    func_02019c38();
+    Release();
 }
 
-void CMenu::func_02019ba4(u32 a1) {
+void CMenu::InitComponents(u32 a1) {
     u32 v1;
 
     if (a1 == 0) {
         return;
     }
-    mUnk_60 = new CMenuComponent *[a1];
+    mComponents = new CMenuComponent *[a1];
     for (v1 = 0; v1 < a1; v1++) {
-        mUnk_60[v1] = 0;
+        mComponents[v1] = 0;
     }
-    mUnk_5c = a1;
+    mComponentCount = a1;
 }
 
-void CMenu::func_02019bec() {
-    if (mUnk_64 != 0) {
-        delete mUnk_64;
-        mUnk_64 = 0;
+void CMenu::CreateBgFileSet() {
+    if (mBgFileSet != 0) {
+        delete mBgFileSet;
+        mBgFileSet = 0;
     }
-    mUnk_64 = new UnkStruct_0201b0f0;
+    mBgFileSet = new UnkStruct_0201b0f0;
 }
 
-void CMenu::func_02019c38() {
+void CMenu::Release() {
     u32 v1;
 
-    if (mUnk_60) {
-        for (v1 = 0; v1 < mUnk_5c; v1++) {
-            if (mUnk_60[v1] != 0) {
-                delete mUnk_60[v1];
-                mUnk_60[v1] = 0;
+    if (mComponents) {
+        for (v1 = 0; v1 < mComponentCount; v1++) {
+            if (mComponents[v1] != 0) {
+                delete mComponents[v1];
+                mComponents[v1] = 0;
             }
         }
-        if (mUnk_60 != 0) {
-            delete[] mUnk_60;
-            mUnk_60 = 0;
+        if (mComponents != 0) {
+            delete[] mComponents;
+            mComponents = 0;
         }
     }
-    mUnk_5c = 0;
-    if (mUnk_64 != 0) {
-        delete mUnk_64;
-        mUnk_64 = 0;
+    mComponentCount = 0;
+    if (mBgFileSet != 0) {
+        delete mBgFileSet;
+        mBgFileSet = 0;
     }
-    if (mUnk_68 != 0) {
-        delete[] mUnk_68;
-        mUnk_68 = 0;
+    if (mScreenCopies != 0) {
+        delete[] mScreenCopies;
+        mScreenCopies = 0;
     }
-    MIi_CpuClearFast(0, mUnk_3c, 0x20);
+    MIi_CpuClearFast(0, mObjFiles, 0x20);
 }
 
-void CMenu::func_02019d1c(s32 a1) {
+void CMenu::Update(s32 a1) {
     u32 v1;
     CMenuComponent *v2;
 
-    if (!mUnk_60) {
+    if (!mComponents) {
         return;
     }
     v1 = 0;
-    for (; v1 < mUnk_5c; v1++) {
-        v2 = mUnk_60[v1];
+    for (; v1 < mComponentCount; v1++) {
+        v2 = mComponents[v1];
         if (v2) {
-            v2->func_v2(a1);
+            v2->Update(a1);
         }
     }
 }
 
-void CMenuComponent::func_v2(s32 a1) {}
+void CMenuComponent::Update(s32 a1) {}
 
-void CMenu::func_02019d7c() {
+void CMenu::AdvanceMoves() {
     u32 v1;
     CMenuComponent *v2;
 
-    if (!mUnk_60) {
+    if (!mComponents) {
         return;
     }
     v1 = 0;
-    for (; v1 < mUnk_5c; v1++) {
-        v2 = mUnk_60[v1];
+    for (; v1 < mComponentCount; v1++) {
+        v2 = mComponents[v1];
         if (v2) {
-            v2->func_v3();
+            v2->AdvanceMove();
         }
     }
 }
 
-void CMenuComponent::func_v3() {}
+void CMenuComponent::AdvanceMove() {}
 
-void CMenu::func_02019dd4() {
+void CMenu::Draw() {
     s32 v1;
     s32 v2;
     CMenuComponent *v3;
 
-    if (!mUnk_60) {
+    if (!mComponents) {
         return;
     }
     for (v1 = 0; v1 < 3; v1++) {
-        for (v2 = mUnk_5c - 1; v2 >= 0; v2--) {
-            v3 = mUnk_60[v2];
-            if (v3 && v1 == v3->mUnk_10) {
-                v3->func_v4();
+        for (v2 = mComponentCount - 1; v2 >= 0; v2--) {
+            v3 = mComponents[v2];
+            if (v3 && v1 == v3->mDrawLayer) {
+                v3->Draw();
             }
         }
     }
 }
 
-void CMenuComponent::func_v4() {}
+void CMenuComponent::Draw() {}
 
-void CMenu::func_02019e3c() {
+void CMenu::ArrangeText() {
     u32 v1;
     CMenuComponent *v2;
 
-    if (!mUnk_60) {
+    if (!mComponents) {
         return;
     }
     v1 = 0;
-    for (; v1 < mUnk_5c; v1++) {
-        v2 = mUnk_60[v1];
+    for (; v1 < mComponentCount; v1++) {
+        v2 = mComponents[v1];
         if (v2) {
-            v2->func_v6();
+            v2->ArrangeText();
         }
     }
 }
 
-void CMenuComponent::func_v6() {}
+void CMenuComponent::ArrangeText() {}
 
-void CMenu::func_02019e94(s32 a1) {
+void CMenu::StartLoad(s32 a1) {
     CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
 
     if (v1->mIsAsync == 0) {
         v1->Load(this, a1, 0, 0);
-        struct UnkU32x2 *v2 = (struct UnkU32x2 *) mUnk_00.mUnk_0c;
-        if (v2->mUnk_00 != 0x4d444154) {
+        struct UnkU32x2 *v2 = (struct UnkU32x2 *) mFile.mUnk_0c;
+        if (v2->mUnk_00 != MENU_TAG_TADM) {
             struct UnkU32x2 *v3;
             u32 i;
 
             v3 = v2 + 1;
-            mUnk_24 = v2->mUnk_04;
-            for (i = 0; i < mUnk_24; i++) {
+            mChunkCount = v2->mUnk_04;
+            for (i = 0; i < mChunkCount; i++) {
                 u32 v4 = v3->mUnk_00;
                 u32 v5 = v3->mUnk_04;
 
-                func_0201a0e0(v4, v3 + 1);
+                LoadChunk(v4, v3 + 1);
                 v3 = (struct UnkU32x2 *) ((u8 *) v3 + v5);
             }
         }
     } else {
         v1->Load(this, a1, 0, 0);
-        mUnk_18 = 0;
+        mLoadState = MENU_FILE_WAIT;
     }
 }
 
-s32 CMenu::func_02019f44() {
+BOOL CMenu::AdvanceLoad() {
     s32 v2;
     struct Unk02019f44B *v3;
     s32 v4;
@@ -454,88 +460,88 @@ s32 CMenu::func_02019f44() {
     struct Unk02019f44B *v16;
     s32 v17;
 
-    switch (mUnk_18) {
-        case 0:
-            v2 = mUnk_00.mUnk_14 == 5;
+    switch (mLoadState) {
+        case MENU_FILE_WAIT:
+            v2 = mFile.mUnk_14 == 5;
             if (v2 != 0) {
-                v3 = (struct Unk02019f44B *) mUnk_00.mUnk_0c;
-                mUnk_1c = v3;
+                v3 = (struct Unk02019f44B *) mFile.mUnk_0c;
+                mChunk = v3;
                 v4 = v3->mUnk_00;
-                mUnk_20 = v4;
-                if (v4 == 0x4d444154) {
-                    return 1;
+                mChunkTag = v4;
+                if (v4 == MENU_TAG_TADM) {
+                    return TRUE;
                 }
-                mUnk_1c = (struct Unk02019f44B *) &mUnk_1c->mUnk_04;
-                mUnk_24 = mUnk_1c->mUnk_00;
-                mUnk_1c = (struct Unk02019f44B *) &mUnk_1c->mUnk_04;
-                mUnk_18 = 1;
+                mChunk = (struct Unk02019f44B *) &mChunk->mUnk_04;
+                mChunkCount = mChunk->mUnk_00;
+                mChunk = (struct Unk02019f44B *) &mChunk->mUnk_04;
+                mLoadState = MENU_FILE_FIRST_CHUNK;
             }
-            return 0;
-        case 1:
-            v6 = mUnk_1c->mUnk_00;
-            mUnk_20 = v6;
-            v7 = mUnk_1c;
+            return FALSE;
+        case MENU_FILE_FIRST_CHUNK:
+            v6 = mChunk->mUnk_00;
+            mChunkTag = v6;
+            v7 = mChunk;
             v8 = v7->mUnk_04;
-            func_0201a0e0(v6, v7->mUnk_08);
-            mUnk_1c = (struct Unk02019f44B *) ((u8 *) mUnk_1c + v8);
-            return 0;
-        case 2:
-            if (func_0201a248() != 0) {
-                v9 = mUnk_1c->mUnk_00;
-                mUnk_20 = v9;
-                v10 = mUnk_1c;
+            LoadChunk(v6, v7->mUnk_08);
+            mChunk = (struct Unk02019f44B *) ((u8 *) mChunk + v8);
+            return FALSE;
+        case MENU_FILE_WAIT_OBJ:
+            if (AdvanceObjLoads() != 0) {
+                v9 = mChunk->mUnk_00;
+                mChunkTag = v9;
+                v10 = mChunk;
                 v11 = v10->mUnk_04;
-                func_0201a0e0(v9, v10->mUnk_08);
-                mUnk_1c = (struct Unk02019f44B *) ((u8 *) mUnk_1c + v11);
+                LoadChunk(v9, v10->mUnk_08);
+                mChunk = (struct Unk02019f44B *) ((u8 *) mChunk + v11);
             }
-            return 0;
-        case 3:
-            v12 = mUnk_1c->mUnk_00;
-            mUnk_20 = v12;
-            v13 = mUnk_1c;
+            return FALSE;
+        case MENU_FILE_NEXT_CHUNK:
+            v12 = mChunk->mUnk_00;
+            mChunkTag = v12;
+            v13 = mChunk;
             v14 = v13->mUnk_04;
-            func_0201a0e0(v12, v13->mUnk_08);
-            mUnk_1c = (struct Unk02019f44B *) ((u8 *) mUnk_1c + v14);
-            return 0;
-        case 4:
-            if (mUnk_64->func_0201b328() != 0) {
-                if (mUnk_24 < 4) {
-                    mUnk_18 = 5;
-                    return 1;
+            LoadChunk(v12, v13->mUnk_08);
+            mChunk = (struct Unk02019f44B *) ((u8 *) mChunk + v14);
+            return FALSE;
+        case MENU_FILE_WAIT_BG:
+            if (mBgFileSet->func_0201b328() != 0) {
+                if (mChunkCount < 4) {
+                    mLoadState = MENU_FILE_DONE;
+                    return TRUE;
                 }
-                v15 = mUnk_1c->mUnk_00;
-                mUnk_20 = v15;
-                v16 = mUnk_1c;
+                v15 = mChunk->mUnk_00;
+                mChunkTag = v15;
+                v16 = mChunk;
                 v17 = v16->mUnk_04;
-                func_0201a0e0(v15, v16->mUnk_08);
-                mUnk_1c = (struct Unk02019f44B *) ((u8 *) mUnk_1c + v17);
+                LoadChunk(v15, v16->mUnk_08);
+                mChunk = (struct Unk02019f44B *) ((u8 *) mChunk + v17);
             }
-            return 0;
+            return FALSE;
         default:
-            return 1;
+            return TRUE;
     }
 }
 
-void CMenu::func_0201a0e0(u32 a1, void *a2) {
+void CMenu::LoadChunk(u32 a1, void *a2) {
     switch (a1) {
-        case 0x5245434e:
-            mUnk_18 = 2;
-            func_0201a190((struct Unk0201a190W *) a2);
+        case MENU_TAG_NCER:
+            mLoadState = MENU_FILE_WAIT_OBJ;
+            LoadObjFilesChunk((struct Unk0201a190W *) a2);
             break;
-        case 0x504d4f43:
-            mUnk_18 = 3;
-            func_0201a264(a2);
+        case MENU_TAG_COMP:
+            mLoadState = MENU_FILE_NEXT_CHUNK;
+            LoadComponentChunk(a2);
             break;
-        case 0x5243534e:
-            mUnk_18 = 4;
-            func_0201a3c8((u16 *) a2);
+        case MENU_TAG_NSCR:
+            mLoadState = MENU_FILE_WAIT_BG;
+            LoadBgFilesChunk((u16 *) a2);
             break;
-        case 0x59504353:
-            mUnk_18 = 5;
-            func_0201a4d0((struct Unk0201a4d0 *) a2);
+        case MENU_TAG_SCPY:
+            mLoadState = MENU_FILE_DONE;
+            LoadScreenCopyChunk((struct Unk0201a4d0 *) a2);
             break;
         default:
-            mUnk_18 = 5;
+            mLoadState = MENU_FILE_DONE;
             break;
     }
 }
@@ -547,7 +553,7 @@ struct Unk0201a190W {
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-void CMenu::func_0201a190(struct Unk0201a190W *a1) {
+void CMenu::LoadObjFilesChunk(struct Unk0201a190W *a1) {
     u32 *p = (u32 *) a1;
     u32 n = *p++;
     for (u32 i = 0; i < n; i++) {
@@ -561,22 +567,22 @@ void CMenu::func_0201a190(struct Unk0201a190W *a1) {
         s32 v9 = func_02019b08((v4 << 2) + 0x9e2);
         s32 v10 = func_02019b08((v5 << 2) + 0x9e3);
         s32 v11 = func_02019b08((v6 << 2) + 0x9e4);
-        mUnk_3c[i] = mUnk_38->func_02018650(mUnk_2c, v8, v9, v10, v11, v7);
+        mObjFiles[i] = mManager->LoadMenuObjFiles(mScreen, v8, v9, v10, v11, v7);
     }
 }
 
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 
-s32 CMenu::func_0201a248() {
-    return mUnk_38->func_020188bc() != 0;
+BOOL CMenu::AdvanceObjLoads() {
+    return mManager->AdvanceMenuObjLoads() != 0;
 }
 
-void CMenu::func_0201a264(void *a1) {
+void CMenu::LoadComponentChunk(void *a1) {
     u16 *p = (u16 *) a1;
     u32 n = *(u32 *) p;
     p += 2;
-    func_02019ba4(n);
+    InitComponents(n);
     for (u32 i = 0; i < n; i++) {
         u16 type = p[1];
         u16 id = p[0];
@@ -586,54 +592,54 @@ void CMenu::func_0201a264(void *a1) {
         u16 w = p[5];
         p += 6;
         switch (type) {
-            case 1: {
-                CMenuButton *e = (CMenuButton *) func_0201a5cc(id, 1);
-                e->mUnk_04 = 1;
-                e->mUnk_34.mPriority = 0;
-                e->mUnk_14 = x;
-                e->mUnk_18 = y;
-                e->mUnk_1c = z;
-                e->mUnk_20 = w;
-                e->mUnk_24 = x;
-                e->mUnk_28 = y;
-                e->func_0201a940(p[0], p[1]);
+            case MENU_KIND_BUTTON: {
+                CMenuButton *e = (CMenuButton *) CreateComponent(id, MENU_KIND_BUTTON);
+                e->mVisible = 1;
+                e->mCell.mPriority = 0;
+                e->mX = x;
+                e->mY = y;
+                e->mWidth = z;
+                e->mHeight = w;
+                e->mHomeX = x;
+                e->mHomeY = y;
+                e->InitCell(p[0], p[1]);
                 s32 b0 = p[2];
                 s32 b1 = p[3];
                 p += 4;
-                e->func_0201a990(b0, b1);
+                e->SetTouchableAndDrawLayer(b0, b1);
                 break;
             }
-            case 2: {
-                CMenuLabel *e = (CMenuLabel *) func_0201a5cc(id, 2);
-                e->mUnk_04 = 1;
-                e->mUnk_14 = x;
-                e->mUnk_18 = y;
-                e->mUnk_1c = z;
-                e->mUnk_20 = w;
-                e->mUnk_24 = x;
-                e->mUnk_28 = y;
+            case MENU_KIND_LABEL: {
+                CMenuLabel *e = (CMenuLabel *) CreateComponent(id, MENU_KIND_LABEL);
+                e->mVisible = 1;
+                e->mX = x;
+                e->mY = y;
+                e->mWidth = z;
+                e->mHeight = w;
+                e->mHomeX = x;
+                e->mHomeY = y;
                 s32 v = *p;
-                e->func_0201ad8c(v);
-                if (v == 0) {
-                    mUnk_30++;
+                e->SetTextKind(v);
+                if (v == MENU_TEXT_BG) {
+                    mBgLabelCount++;
                 } else {
-                    mUnk_34++;
+                    mObjLabelCount++;
                 }
                 p += 2;
                 break;
             }
-            case 3: {
-                CMenuExtObj *e = (CMenuExtObj *) func_0201a5cc(id, 3);
-                e->mUnk_04 = 1;
-                e->mUnk_14 = x;
-                e->mUnk_18 = y;
-                e->mUnk_1c = z;
-                e->mUnk_20 = w;
-                e->mUnk_24 = x;
-                e->mUnk_28 = y;
+            case MENU_KIND_EXT_OBJ: {
+                CMenuExtObj *e = (CMenuExtObj *) CreateComponent(id, MENU_KIND_EXT_OBJ);
+                e->mVisible = 1;
+                e->mX = x;
+                e->mY = y;
+                e->mWidth = z;
+                e->mHeight = w;
+                e->mHomeX = x;
+                e->mHomeY = y;
                 s32 v = *p;
                 p += 2;
-                e->func_0201b034(v);
+                e->SetDrawLayer(v);
                 break;
             }
         }
@@ -650,7 +656,7 @@ struct Unk0201a4d0B {
     /* 0e */ u16 mUnk_0e;
 };
 
-void CMenu::func_0201a3c8(u16 *a1) {
+void CMenu::LoadBgFilesChunk(u16 *a1) {
     u16 v1;
     u16 v2;
     s32 v3[4];
@@ -658,7 +664,7 @@ void CMenu::func_0201a3c8(u16 *a1) {
     s32 v5;
     s32 i;
 
-    func_02019bec();
+    CreateBgFileSet();
     v1 = a1[0];
     v2 = a1[1];
     a1 += 2;
@@ -686,7 +692,7 @@ void CMenu::func_0201a3c8(u16 *a1) {
             s32 t2 = func_02019abc(v7 * 3 + 0xb2a);
             s32 t3 = func_02019abc(v8 * 3 + 0xb2b);
 
-            mUnk_64->func_0201b19c(mUnk_2c, v5, t1, t2, t3);
+            mBgFileSet->func_0201b19c(mScreen, v5, t1, t2, t3);
         }
     }
 }
@@ -700,10 +706,10 @@ struct Unk0201a4d0 {
 
 #pragma optimization_level 3
 
-void CMenu::func_0201a4d0(struct Unk0201a4d0 *a1) {
+void CMenu::LoadScreenCopyChunk(struct Unk0201a4d0 *a1) {
     struct Unk0201a4d0B *v3 = (struct Unk0201a4d0B *) a1;
     u32 n = *((u32 *) v3)++;
-    mUnk_68 = new Unk0201b440[n];
+    mScreenCopies = new Unk0201b440[n];
     for (s32 i = 0; i < n; i++) {
         u16 v5 = v3->mUnk_04;
         u16 v6 = v3->mUnk_06;
@@ -713,48 +719,48 @@ void CMenu::func_0201a4d0(struct Unk0201a4d0 *a1) {
         u16 v10 = v3->mUnk_0e;
         s32 v11 = v3->mUnk_00;
         v3++;
-        mUnk_68[i].func_0201b470(mUnk_2c, v11, v5, v6, v7, v8, v9, v10);
+        mScreenCopies[i].func_0201b470(mScreen, v11, v5, v6, v7, v8, v9, v10);
     }
 }
 #pragma optimization_level reset
 #pragma opt_propagation reset
 
-s32 CMenu::func_0201a574(CMenuComponent *a1) {
+BOOL CMenu::AddComponent(CMenuComponent *a1) {
     u32 i;
 
-    if (mUnk_60) {
-        for (i = 0; i < mUnk_5c; i++) {
-            if (!mUnk_60[i]) {
-                mUnk_60[i] = a1;
-                a1->mUnk_2c = this;
-                a1->mUnk_30 = mUnk_38;
-                return 1;
+    if (mComponents) {
+        for (i = 0; i < mComponentCount; i++) {
+            if (!mComponents[i]) {
+                mComponents[i] = a1;
+                a1->mMenu = this;
+                a1->mManager = mManager;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-CMenuComponent *CMenu::func_0201a5cc(s32 a1, s32 a2) {
+CMenuComponent *CMenu::CreateComponent(s32 a1, s32 a2) {
     CMenuComponent *v1;
 
-    v1 = mUnk_38->func_02018624(a1, a2);
+    v1 = mManager->CreateComponent(a1, a2);
     if (v1) {
-        func_0201a574(v1);
+        AddComponent(v1);
     }
     return v1;
 }
 
-CMenuComponent *CMenu::func_0201a5f8(s32 a1) {
+CMenuComponent *CMenu::FindComponent(s32 a1) {
     CMenuComponent *v4;
     u32 v3;
     CMenuComponent **v1;
 
-    v1 = mUnk_60;
+    v1 = mComponents;
     if (v1) {
-        for (v3 = 0; v3 < mUnk_5c; v3++) {
+        for (v3 = 0; v3 < mComponentCount; v3++) {
             v4 = v1[v3];
-            if (v4 && a1 == v4->mUnk_08) {
+            if (v4 && a1 == v4->mId) {
                 return v4;
             }
         }
@@ -762,20 +768,20 @@ CMenuComponent *CMenu::func_0201a5f8(s32 a1) {
     return 0;
 }
 
-s32 CMenu::func_0201a644(u32 a1) {
+s32 CMenu::GetComponentId(u32 a1) {
     CMenuComponent *v4;
     u32 v3;
     u32 v2;
     CMenuComponent **v1;
 
-    v1 = mUnk_60;
+    v1 = mComponents;
     if (v1) {
-        v2 = mUnk_5c;
+        v2 = mComponentCount;
         if (a1 < v2) {
             for (v3 = 0; v3 < v2; v3++) {
                 v4 = v1[v3];
                 if (v4 && v3 == a1) {
-                    return v4->mUnk_08;
+                    return v4->mId;
                 }
             }
         }
@@ -783,16 +789,16 @@ s32 CMenu::func_0201a644(u32 a1) {
     return -1;
 }
 
-CMenuLabel *CMenu::func_0201a694(s32 a1) {
+CMenuLabel *CMenu::FindLabel(s32 a1) {
     CMenuComponent *v4;
     u32 v3;
     CMenuComponent **v1;
 
-    v1 = mUnk_60;
+    v1 = mComponents;
     if (v1) {
-        for (v3 = 0; v3 < mUnk_5c; v3++) {
+        for (v3 = 0; v3 < mComponentCount; v3++) {
             v4 = v1[v3];
-            if (v4 && a1 == v4->mUnk_08) {
+            if (v4 && a1 == v4->mId) {
                 return (CMenuLabel *) v4;
             }
         }
@@ -800,10 +806,10 @@ CMenuLabel *CMenu::func_0201a694(s32 a1) {
     return 0;
 }
 
-void CMenu::func_0201a6e0(s32 a1) {
+void CMenu::QueueScreenCopy(s32 a1) {
     Unk0201b440 *v1;
 
-    v1 = mUnk_68;
+    v1 = mScreenCopies;
     if (v1 == 0) {
         return;
     }

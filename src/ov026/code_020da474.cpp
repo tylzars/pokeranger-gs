@@ -96,7 +96,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
 }
 
 void CMultiPlayDeokisisCheckScene::ReleaseResource() {
-    mUnk_10.func_02017d5c();
+    mUnk_10.Release();
     data_020b4da4.func_0201da34();
     mUnk_2398->UnloadAll();
     func_v23();

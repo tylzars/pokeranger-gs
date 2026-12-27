@@ -21,7 +21,7 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e30fc() {
 
     v1 = func_ov027_020e3254(mUnk_14, 1);
     OS_SPrintf(b20, "%s%04d%s%04d", mUnk_08->GetMessage(0x10000f9, 0x3b), mUnk_18, "-", mUnk_1c);
-    mUnk_04->func_02016750(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
+    mUnk_04->PrintLabelText(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
     if (mUnk_20 != 0) {
         func_ov027_020e3384(5, 1);
         return;
@@ -35,7 +35,7 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e31c0() {
 
     v1 = func_ov027_020e3254(mUnk_14, 0);
     OS_SPrintf(b20, "%s %s", mUnk_08->GetMessage(0x10000f9, 0x3d), mUnk_24);
-    mUnk_04->func_02016750(0, 0x16, b20, 0x14, v1 + 0x10, 0xd, 0, 0);
+    mUnk_04->PrintLabelText(0, 0x16, b20, 0x14, v1 + 0x10, 0xd, 0, 0);
     func_ov027_020e3384(mUnk_28, 0);
 }
 
@@ -45,17 +45,17 @@ s32 UnkStruct_ov027_020e2ba8::func_ov027_020e3254(s32 a1, s32 a2) {
     MessageFiles *v3;
     char b20[52];
 
-    mUnk_04->func_02016878(0, 0x16, 0);
+    mUnk_04->ClearLabel(0, 0x16, 0);
     v1 = a2 != 0 ? 2 : 0x14;
     v2 = 0x50;
     v3 = mUnk_08;
     if (a2 != 0) {
         v2 += 0x12;
     }
-    mUnk_04->func_02016750(0, 0x16, v3->GetMessage(0x10000f9, 0x39), v1 + v2, 5, 3, 1, 0);
-    mUnk_04->func_02016750(0, 0x16, mUnk_08->GetMessage(0x10000f9, 0x3a), v1, 0x15, 0xd, 0, 0);
+    mUnk_04->PrintLabelText(0, 0x16, v3->GetMessage(0x10000f9, 0x39), v1 + v2, 5, 3, 1, 0);
+    mUnk_04->PrintLabelText(0, 0x16, mUnk_08->GetMessage(0x10000f9, 0x3a), v1, 0x15, 0xd, 0, 0);
     OS_SPrintf(b20, "%s %05d", mUnk_08->GetMessage(0x10000f9, 0x3c), a1);
-    mUnk_04->func_02016750(0, 0x16, b20, v1, 0x25, 0xd, 0, 0);
+    mUnk_04->PrintLabelText(0, 0x16, b20, v1, 0x25, 0xd, 0, 0);
     return 0x25;
 }
 
@@ -78,7 +78,7 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e3384(s32 a1, s32 a2) {
         v3 = mUnk_08;
         v2 = a1 == 3 ? v3->GetMessage(0x10000f9, 0x54) : v3->GetMessage(0x10000f9, 0x41);
     }
-    mUnk_04->func_02016750(0, 0x16, v2, v1, 0x55, 0xd, 0, 0);
+    mUnk_04->PrintLabelText(0, 0x16, v2, v1, 0x55, 0xd, 0, 0);
 }
 
 UnkStruct_ov027_020e3460::UnkStruct_ov027_020e3460() {
@@ -92,10 +92,10 @@ UnkStruct_ov027_020e3460::UnkStruct_ov027_020e3460() {
 
 UnkStruct_ov027_020e3460::~UnkStruct_ov027_020e3460() {}
 
-void UnkStruct_ov027_020e3460::func_ov027_020e348c(CRangerNetScene *a1, UnkStruct_02016094 *a2) {
+void UnkStruct_ov027_020e3460::func_ov027_020e348c(CRangerNetScene *a1, MenuManager *a2) {
     mUnk_08 = a1;
     mUnk_0c = a2;
-    a2->func_02016dfc(0, 0x21, 1);
-    mUnk_0c->func_02016dfc(0, 0x22, 1);
+    a2->SetButtonPriority(0, 0x21, 1);
+    mUnk_0c->SetButtonPriority(0, 0x22, 1);
     func_ov027_020e3550();
 }

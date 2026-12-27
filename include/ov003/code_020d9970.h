@@ -40,7 +40,7 @@ public:
     virtual void func_v10();
 
     /* 0008 */ UnkStruct_ov003_020d9b80 mUnk_08;
-    /* 015c */ UnkStruct_02016094 mUnk_15c;
+    /* 015c */ MenuManager mUnk_15c;
     /* 24e4 */ s32 mUnk_24e4;
 };
 

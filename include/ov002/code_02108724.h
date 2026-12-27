@@ -31,7 +31,7 @@ public:
     virtual void func_v10();
 
     /* 08 */ UnkStruct_020601cc mUnk_08;
-    /* 40 */ UnkStruct_02016094 mUnk_40;
+    /* 40 */ MenuManager mUnk_40;
 };
 
 class CFieldUpperTarget : public CUpperScreenBase {
@@ -51,7 +51,7 @@ public:
     void func_ov002_02109674(s32 a1, s32 a2);
     void func_ov002_02109704(s32 a1, s32 a2);
 
-    /* 0008 */ UnkStruct_02016094 mUnk_08;
+    /* 0008 */ MenuManager mUnk_08;
     /* 2390 */ s32 mUnk_2390;
     /* 2394 */ ObjFiles *mUnk_2394[16];
     /* 23d4 */ u8 pad_23d4[0x4];

@@ -92,14 +92,14 @@ void CMultiPlayMenuScene::InitGraphics() {
 
 void CMultiPlayMenuScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
-    mUnk_10.func_0201620c(1, 0);
+    mUnk_10.Init(1, 0);
     mUnk_239c->func_0202210c();
     func_v22();
     mUnk_23a8 = 1;
 }
 
 void CMultiPlayMenuScene::ReleaseResource() {
-    mUnk_10.func_02017d5c();
+    mUnk_10.Release();
     mUnk_2398->UnloadAll();
     func_v23();
 }
@@ -202,7 +202,7 @@ void CMultiPlayMenuScene::func_v18() {
 s32 CMultiPlayMenuScene::func_v2() {
     s32 v1;
 
-    mUnk_10.func_02017f4c(0x1000);
+    mUnk_10.Update(0x1000);
     if (func_020626d0()) {
         return -2;
     }
@@ -222,7 +222,7 @@ s32 CMultiPlayMenuScene::func_v2() {
                 v1 = func_v26();
                 break;
         }
-        mUnk_10.func_02016c84(mUnk_23ac, mUnk_23b0, v1);
+        mUnk_10.SetButtonAnimation(mUnk_23ac, mUnk_23b0, v1);
     }
     if (mUnk_23a4 == 0) {
         if (mUnk_23c0 == 0) {
@@ -331,15 +331,15 @@ s32 CMultiPlayMenuScene::func_02062540() {
 }
 
 void CMultiPlayMenuScene::func_v3() {
-    mUnk_10.func_020182e8();
+    mUnk_10.Draw();
 }
 
 void CMultiPlayMenuScene::func_v5() {
-    mUnk_10.func_0201831c();
+    mUnk_10.NopMenuManager();
 }
 
 void CMultiPlayMenuScene::func_v7(s32 a1) {
-    mUnk_10.func_02018320();
+    mUnk_10.ArrangeText();
 }
 
 void CMultiPlayMenuScene::func_v14(s32 a1) {}

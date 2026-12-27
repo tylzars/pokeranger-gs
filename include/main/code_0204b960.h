@@ -6,7 +6,7 @@
 #include "main/code_020422a4.h"
 
 class CActorDataManage;
-class UnkStruct_02016094;
+class MenuManager;
 struct Unk01ff8050B;
 struct Unk02016538;
 struct Unk0204b9a8;
@@ -136,7 +136,7 @@ public:
     /* 180 */ struct ObjFiles *mUnk_180;
     /* 184 */ u8 mUnk_184[0x100];
     /* 284 */ u8 mUnk_284[4][6];
-    /* 29c */ class UnkStruct_02016094 *mUnk_29c;
+    /* 29c */ class MenuManager *mUnk_29c;
     /* 2a0 */ struct BgFiles mUnk_2a0;
     /* 2f8 */ CCommuFieldUpperMap *mUnk_2f8;
     /* 2fc */ s32 mUnk_2fc;

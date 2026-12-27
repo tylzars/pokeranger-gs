@@ -40,7 +40,7 @@ UnkStruct_ov027_020e537c::UnkStruct_ov027_020e537c() : mUnk_00(0), mUnk_04(0), m
 
 UnkStruct_ov027_020e537c::~UnkStruct_ov027_020e537c() {}
 
-void UnkStruct_ov027_020e537c::func_ov027_020e53f0(CRangerNetScene *a1, UnkStruct_02016094 *a2, MessageFiles *a3) {
+void UnkStruct_ov027_020e537c::func_ov027_020e53f0(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
     s32 v2;
 
     mUnk_00 = a1;
@@ -1755,35 +1755,35 @@ UnkStruct_ov027_020e8268::UnkStruct_ov027_020e8268() {
 
 UnkStruct_ov027_020e8268::~UnkStruct_ov027_020e8268() {}
 
-void UnkStruct_ov027_020e8268::func_ov027_020e8294(CRangerNetScene *a1, UnkStruct_02016094 *a2, MessageFiles *a3) {
+void UnkStruct_ov027_020e8268::func_ov027_020e8294(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
     mUnk_08 = a1;
     mUnk_0c = a2;
     mUnk_10 = a3;
-    mUnk_0c->func_02016dfc(0, 0x23, 1);
+    mUnk_0c->SetButtonPriority(0, 0x23, 1);
     func_ov027_020e839c();
 }
 
 extern const s32 data_ov027_020ea464[];
 
 void UnkStruct_ov027_020e8268::func_ov027_020e82c8(s32 a1, s32 a2, s32 a3) {
-    mUnk_0c->func_02016d6c(0, 0x23, 1);
-    mUnk_0c->func_02016c84(0, 0x23, 0xa);
-    mUnk_0c->func_02016878(0, 0x1a, 0);
-    mUnk_0c->func_02016750(0, 0x1a,
-                           ((mUnk_10->GetMessage(data_ov027_020ea464[a1 << 1], data_ov027_020ea464[(a1 << 1) + 1]))),
-                           0x5c, 0, 1, 1, 0);
+    mUnk_0c->SetButtonVisible(0, 0x23, 1);
+    mUnk_0c->SetButtonAnimation(0, 0x23, 0xa);
+    mUnk_0c->ClearLabel(0, 0x1a, 0);
+    mUnk_0c->PrintLabelText(0, 0x1a,
+                            ((mUnk_10->GetMessage(data_ov027_020ea464[a1 << 1], data_ov027_020ea464[(a1 << 1) + 1]))),
+                            0x5c, 0, 1, 1, 0);
     mUnk_14 = a2;
     if (a3 != 0) {
-        mUnk_0c->func_02016d6c(0, 0x24, 1);
+        mUnk_0c->SetButtonVisible(0, 0x24, 1);
     }
     mUnk_00 = 0;
 }
 
 void UnkStruct_ov027_020e8268::func_ov027_020e839c() {
-    mUnk_0c->func_02016d6c(0, 0x23, 0);
-    mUnk_0c->func_02016c84(0, 0x23, 0xa);
-    mUnk_0c->func_02016878(0, 0x1a, 0);
-    mUnk_0c->func_02016d6c(0, 0x24, 0);
+    mUnk_0c->SetButtonVisible(0, 0x23, 0);
+    mUnk_0c->SetButtonAnimation(0, 0x23, 0xa);
+    mUnk_0c->ClearLabel(0, 0x1a, 0);
+    mUnk_0c->SetButtonVisible(0, 0x24, 0);
     mUnk_00 = 2;
 }
 
@@ -1802,7 +1802,7 @@ s32 UnkStruct_ov027_020e8268::func_ov027_020e8414(s32 a1) {
         case 0x23:
             mUnk_08->func_ov027_020de150(5);
             mUnk_08->func_ov027_020db608(v1, 0);
-            mUnk_0c->func_02016c84(0, 0x23, 0xb);
+            mUnk_0c->SetButtonAnimation(0, 0x23, 0xb);
             mUnk_04 = 0;
             mUnk_00 = v1;
             break;
@@ -1844,12 +1844,12 @@ UnkStruct_ov027_020e84e0::UnkStruct_ov027_020e84e0() {
 
 UnkStruct_ov027_020e84e0::~UnkStruct_ov027_020e84e0() {}
 
-void UnkStruct_ov027_020e84e0::func_ov027_020e84f8(UnkStruct_02016094 *a1, MessageFiles *a2) {
+void UnkStruct_ov027_020e84e0::func_ov027_020e84f8(MenuManager *a1, MessageFiles *a2) {
     mUnk_00 = a1;
     mUnk_04 = a2;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 6, 8, 4, 0xc);
-    mUnk_08 = mUnk_00->func_02018cb0(1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
-    mUnk_00->func_02016f68(1, 1, mUnk_08, 0);
+    mUnk_08 = mUnk_00->LoadObjFiles(1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
+    mUnk_00->SetExtObjAnimation(1, 1, mUnk_08, 0);
     func_ov027_020e8c50(0);
 }
 
@@ -1866,33 +1866,33 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8598(s32 a1) {
     s32 v1;
 
     func_ov027_020e8c50(3);
-    mUnk_00->func_02016878(1, 0, 0);
+    mUnk_00->ClearLabel(1, 0, 0);
     v1 = (a1 << 1) + 1;
-    mUnk_00->func_02016750(1, 0, (mUnk_04->GetMessage(data_ov027_020ea4c4[a1 << 1], data_ov027_020ea4c4[v1])), 0x70, 1,
-                           3, 1, 0);
-    mUnk_00->func_02019218(1, mUnk_08, data_ov027_020ea594[(a1 << 2) + 1], data_ov027_020ea594[a1 << 2],
-                           data_ov027_020ea594[(a1 << 2) + 2], data_ov027_020ea594[(a1 << 2) + 3], 1);
-    mUnk_00->func_02016750(1, 0, (mUnk_04->GetMessage(data_ov027_020ea494[a1 << 1], data_ov027_020ea494[v1])), 0x80,
-                           0x21, 1, 1, 0);
-    mUnk_00->func_02016750(1, 0, (mUnk_04->GetMessage(data_ov027_020ea4f4[a1 << 1], data_ov027_020ea4f4[v1])), 8, 0x46,
-                           1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, (mUnk_04->GetMessage(data_ov027_020ea4c4[a1 << 1], data_ov027_020ea4c4[v1])), 0x70, 1,
+                            3, 1, 0);
+    mUnk_00->ReloadObjFiles(1, mUnk_08, data_ov027_020ea594[(a1 << 2) + 1], data_ov027_020ea594[a1 << 2],
+                            data_ov027_020ea594[(a1 << 2) + 2], data_ov027_020ea594[(a1 << 2) + 3], 1);
+    mUnk_00->PrintLabelText(1, 0, (mUnk_04->GetMessage(data_ov027_020ea494[a1 << 1], data_ov027_020ea494[v1])), 0x80,
+                            0x21, 1, 1, 0);
+    mUnk_00->PrintLabelText(1, 0, (mUnk_04->GetMessage(data_ov027_020ea4f4[a1 << 1], data_ov027_020ea4f4[v1])), 8, 0x46,
+                            1, 0, 0);
 }
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e86f4(s32 a1) {
     func_ov027_020e8c50(1);
-    mUnk_00->func_02016878(1, 0, 0);
-    mUnk_00->func_02016750(1, 0,
-                           (mUnk_04->GetMessage(data_ov027_020ea524[a1 << 1], data_ov027_020ea524[(a1 << 1) + 1])), 8,
-                           0x10, 1, 0, 0);
+    mUnk_00->ClearLabel(1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0,
+                            (mUnk_04->GetMessage(data_ov027_020ea524[a1 << 1], data_ov027_020ea524[(a1 << 1) + 1])), 8,
+                            0x10, 1, 0, 0);
 }
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8778(s32 a1) {
     func_ov027_020e8c50(1);
-    mUnk_00->func_02016878(1, 0, 0);
-    mUnk_00->func_02016750(1, 0, mUnk_04->GetMessage(0x10000f9, 0xc), 8, 4, 3, 0, 0);
-    mUnk_00->func_02016750(1, 0,
-                           (mUnk_04->GetMessage(data_ov027_020ea474[a1 << 1], data_ov027_020ea474[(a1 << 1) + 1])), 8,
-                           0x14, 1, 0, 0);
+    mUnk_00->ClearLabel(1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0xc), 8, 4, 3, 0, 0);
+    mUnk_00->PrintLabelText(1, 0,
+                            (mUnk_04->GetMessage(data_ov027_020ea474[a1 << 1], data_ov027_020ea474[(a1 << 1) + 1])), 8,
+                            0x14, 1, 0, 0);
 }
 
 const s32 data_ov027_020ea5f8[147] = {
@@ -1914,11 +1914,11 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8844(s32 a1) {
     class MessageFiles *v1;
 
     func_ov027_020e8c50(1);
-    mUnk_00->func_02016878(1, 0, 0);
-    mUnk_00->func_02016750(1, 0, mUnk_04->GetMessage(0x10000f9, 0xc), 0x70, 4, 3, 1, 0);
-    mUnk_00->func_02016750(1, 0,
-                           (mUnk_04->GetMessage(data_ov027_020ea55c[a1 << 1], data_ov027_020ea55c[(a1 << 1) + 1])), 8,
-                           0x14, 1, 0, 0);
+    mUnk_00->ClearLabel(1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0xc), 0x70, 4, 3, 1, 0);
+    mUnk_00->PrintLabelText(1, 0,
+                            (mUnk_04->GetMessage(data_ov027_020ea55c[a1 << 1], data_ov027_020ea55c[(a1 << 1) + 1])), 8,
+                            0x14, 1, 0, 0);
     mUnk_04->GetMessage(0x10000f9, 0x4a);
     mUnk_04->GetMessage(0x10000f9, 0x3c);
     v1 = mUnk_04;
@@ -1935,7 +1935,7 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {
 
     v1 = func_ov027_020e8a70(a1);
     OS_SPrintf(b20, "%s %04d%s%04d", mUnk_04->GetMessage(0x10000f9, 0x3b), a2, "-", a3);
-    mUnk_00->func_02016750(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
     func_ov027_020e8b88();
 }
 
@@ -1945,7 +1945,7 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e89ec(s32 a1, char *ba2) {
 
     v1 = func_ov027_020e8a70(a1);
     OS_SPrintf(b20, "%s %s", mUnk_04->GetMessage(0x10000f9, 0x3d), ba2);
-    mUnk_00->func_02016750(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
     func_ov027_020e8b88();
 }
 
@@ -1953,41 +1953,41 @@ s32 UnkStruct_ov027_020e84e0::func_ov027_020e8a70(s32 a1) {
     char b20[52];
 
     func_ov027_020e8c50(2);
-    mUnk_00->func_02016878(1, 0, 0);
-    mUnk_00->func_02016750(1, 0, mUnk_04->GetMessage(0x10000f9, 0x39), 0x70, 4, 3, 1, 0);
-    mUnk_00->func_02016750(1, 0, mUnk_04->GetMessage(0x10000f9, 0x3a), 8, 0x24, 1, 0, 0);
+    mUnk_00->ClearLabel(1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0x39), 0x70, 4, 3, 1, 0);
+    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0x3a), 8, 0x24, 1, 0, 0);
     OS_SPrintf(b20, "%s %05d", mUnk_04->GetMessage(0x10000f9, 0x3c), a1);
-    mUnk_00->func_02016750(1, 0, b20, 8, 0x34, 1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, b20, 8, 0x34, 1, 0, 0);
     return 0x34;
 }
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8b88() {
     char sp14[32];
 
-    mUnk_00->func_02016750(1, 0, mUnk_04->GetMessage(0x10000f9, 0x4c), 0x70, 0x64, 3, 1, 0);
+    mUnk_00->PrintLabelText(1, 0, mUnk_04->GetMessage(0x10000f9, 0x4c), 0x70, 0x64, 3, 1, 0);
     OS_SPrintf(sp14, "%s %s", mUnk_04->GetMessage(0x10000f9, 0x3d), data_020bd32c.func_0205c3a4_inline()->mUnk_04);
-    mUnk_00->func_02016750(1, 0, sp14, 8, 0x84, 1, 0, 0);
+    mUnk_00->PrintLabelText(1, 0, sp14, 8, 0x84, 1, 0, 0);
 }
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8c50(s32 a1) {
     switch (a1) {
         case 0:
             GXS_SetVisiblePlane(0x8);
-            (mUnk_00)->func_02016fb8(1, 1, 0);
+            (mUnk_00)->SetExtObjVisible(1, 1, 0);
             break;
         case 1:
             GXS_SetVisiblePlane(0x1c);
-            (mUnk_00)->func_02016900(1, 1);
-            (mUnk_00)->func_02016fb8(1, 1, 0);
+            (mUnk_00)->QueueScreenCopy(1, 1);
+            (mUnk_00)->SetExtObjVisible(1, 1, 0);
             break;
         case 2:
             GXS_SetVisiblePlane(0x1c);
-            (mUnk_00)->func_02016900(1, 0);
-            (mUnk_00)->func_02016fb8(1, 1, 0);
+            (mUnk_00)->QueueScreenCopy(1, 0);
+            (mUnk_00)->SetExtObjVisible(1, 1, 0);
             break;
         case 3:
             GXS_SetVisiblePlane(0x1a);
-            (mUnk_00)->func_02016fb8(1, 1, 1);
+            (mUnk_00)->SetExtObjVisible(1, 1, 1);
             break;
     }
 }

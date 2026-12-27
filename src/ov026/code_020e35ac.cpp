@@ -233,17 +233,17 @@ void CMultiPlayTradeScene::func_v22() {
     func_02062474(0x33, 0x32);
     mUnk_2398->FindOrLoad(0x100010c);
     mUnk_2398->FindOrLoad(0x10000f6);
-    mUnk_10.func_02018354(0, 0x1388, 0x3000, 0x1000, 0, 1, 0);
+    mUnk_10.StartLoadMenu(0, 0x1388, 0x3000, 0x1000, 0, 1, 0);
     func_ov026_020e3d54();
     func_ov026_020e3e88();
     func_ov026_020e3ffc();
     func_ov026_020e4104();
     func_ov026_020e4168();
     mUnk_23c8.func_ov026_020e2cb0(&mUnk_10, mUnk_248c, mUnk_2484);
-    mUnk_10.func_02016dfc(0, 5, 1);
-    mUnk_10.func_02016dfc(0, 6, 1);
-    mUnk_10.func_02016dfc(0, 0x28, 1);
-    mUnk_10.func_02016dfc(0, 0x34, 1);
+    mUnk_10.SetButtonPriority(0, 5, 1);
+    mUnk_10.SetButtonPriority(0, 6, 1);
+    mUnk_10.SetButtonPriority(0, 0x28, 1);
+    mUnk_10.SetButtonPriority(0, 0x34, 1);
     func_ov026_020e4198();
     func_ov026_020e4214();
     func_ov026_020e5ae0();
@@ -261,16 +261,16 @@ void CMultiPlayTradeScene::func_ov026_020e3d54() {
     s32 i;
     s32 n = 0;
 
-    mUnk_10.func_02016704(0, 0x17, n++, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x17, n++, 0x1000115, -1, -1);
     for (i = 0; i < 3; i++) {
-        mUnk_10.func_02016704(0, i + 0x18, n++, 0x1000115, -1, -1);
+        mUnk_10.InitLabelTextBox(0, i + 0x18, n++, 0x1000115, -1, -1);
     }
-    mUnk_10.func_02016704(0, 0x1b, n++, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x1b, n++, 0x1000115, -1, -1);
     for (i = 0; i < 8; i++) {
-        mUnk_10.func_02016704(0, i + 0x1c, n++, 0x1000115, -1, -1);
+        mUnk_10.InitLabelTextBox(0, i + 0x1c, n++, 0x1000115, -1, -1);
     }
-    mUnk_10.func_02016704(0, 0x24, n++, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x25, n, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x24, n++, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x25, n, 0x1000115, -1, -1);
 }
 
 void CMultiPlayTradeScene::func_ov026_020e3e88() {
@@ -280,16 +280,16 @@ void CMultiPlayTradeScene::func_ov026_020e3e88() {
     s32 l;
 
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_2594[i] = mUnk_10.func_02018cb0(0, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
-        mUnk_10.func_02016f68(0, i + 7, mUnk_2594[i], 0);
-        mUnk_10.func_02016fb8(0, i + 7, 0);
+        mUnk_2594[i] = mUnk_10.LoadObjFiles(0, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
+        mUnk_10.SetExtObjAnimation(0, i + 7, mUnk_2594[i], 0);
+        mUnk_10.SetExtObjVisible(0, i + 7, 0);
         mUnk_10.func_0201704c(0, i + 7);
         j += 4;
     }
     for (k = 0, l = 0; k < 8; k++) {
-        mUnk_25b4[k] = mUnk_10.func_02018cb0(0, l + 0xe02, l + 0xe01, l + 0xe03, l + 0xe04, k == 0 ? 2 : -2, 1);
-        mUnk_10.func_02016f68(0, k + 0xf, mUnk_25b4[k], 0);
-        mUnk_10.func_02016fb8(0, k + 0xf, 0);
+        mUnk_25b4[k] = mUnk_10.LoadObjFiles(0, l + 0xe02, l + 0xe01, l + 0xe03, l + 0xe04, k == 0 ? 2 : -2, 1);
+        mUnk_10.SetExtObjAnimation(0, k + 0xf, mUnk_25b4[k], 0);
+        mUnk_10.SetExtObjVisible(0, k + 0xf, 0);
         mUnk_10.func_0201704c(0, k + 0xf);
         l += 4;
     }
@@ -301,16 +301,16 @@ void CMultiPlayTradeScene::func_ov026_020e3ffc() {
 
     for (i = 0, j = 2; i < 3; j += 2, i++) {
         if (i < mUnk_2484) {
-            mUnk_10.func_02016d6c(0, i, 1);
-            mUnk_10.func_02016c84(0, i, mUnk_248c[i]);
-            mUnk_10.func_02016878(0, i + 0x18, 0);
+            mUnk_10.SetButtonVisible(0, i, 1);
+            mUnk_10.SetButtonAnimation(0, i, mUnk_248c[i]);
+            mUnk_10.ClearLabel(0, i + 0x18, 0);
             if (i < mUnk_2484) {
-                mUnk_10.func_02016750(0, i + 0x18, data_020b99f8->func_020445fc(mUnk_248c[i]), mUnk_25d4[j],
-                                      mUnk_25d4[j + 1], 1, 1, 0);
+                mUnk_10.PrintLabelText(0, i + 0x18, data_020b99f8->func_020445fc(mUnk_248c[i]), mUnk_25d4[j],
+                                       mUnk_25d4[j + 1], 1, 1, 0);
             }
-            mUnk_10.func_02016dfc(0, i, 1);
+            mUnk_10.SetButtonPriority(0, i, 1);
         } else {
-            mUnk_10.func_02016d6c(0, i, 0);
+            mUnk_10.SetButtonVisible(0, i, 0);
         }
     }
 }
@@ -338,8 +338,8 @@ void CMultiPlayTradeScene::func_ov026_020e4168() {
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4198() {
-    mUnk_10.func_02016878(0, 0x1b, 0);
-    mUnk_10.func_02016750(0, 0x1b, mUnk_2398->GetMessage(0x10000f6, 0xc), mUnk_25d4[8], mUnk_25d4[9], 3, 1, 0);
+    mUnk_10.ClearLabel(0, 0x1b, 0);
+    mUnk_10.PrintLabelText(0, 0x1b, mUnk_2398->GetMessage(0x10000f6, 0xc), mUnk_25d4[8], mUnk_25d4[9], 3, 1, 0);
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4214() {
@@ -350,20 +350,20 @@ void CMultiPlayTradeScene::func_ov026_020e4214() {
     for (i = 0; i < n; i++) {
         s32 j = i * 2 + 10;
         Unk0205f25c *v6 = data_020bd37c.func_0205f25c(func_ov026_020d1f3c(&mUnk_24b8, i));
-        mUnk_10.func_02016878(0, i + 0x1c, 0);
-        mUnk_10.func_02016fb8(0, i + 7, 1);
-        mUnk_10.func_02016fb8(0, i + 0xf, 1);
+        mUnk_10.ClearLabel(0, i + 0x1c, 0);
+        mUnk_10.SetExtObjVisible(0, i + 7, 1);
+        mUnk_10.SetExtObjVisible(0, i + 0xf, 1);
         s32 v7 = v6->mUnk_3c << 2;
-        mUnk_10.func_02019218(0, mUnk_2594[i], v7 + 0xe7a, v7 + 0xe79, v7 + 0xe7b, v7 + 0xe7c, 1);
+        mUnk_10.ReloadObjFiles(0, mUnk_2594[i], v7 + 0xe7a, v7 + 0xe79, v7 + 0xe7b, v7 + 0xe7c, 1);
         s32 v8 = v6->mUnk_32 << 2;
-        mUnk_10.func_02019218(0, mUnk_25b4[i], v8 + 0xe02, v8 + 0xe01, v8 + 0xe03, v8 + 0xe04, -2);
-        mUnk_10.func_02016750(0, i + 0x1c, mUnk_2398->GetMessage(0x100010c, v6->mUnk_2e), mUnk_25d4[j],
-                              mUnk_25d4[j + 1], 1, 1, 1);
+        mUnk_10.ReloadObjFiles(0, mUnk_25b4[i], v8 + 0xe02, v8 + 0xe01, v8 + 0xe03, v8 + 0xe04, -2);
+        mUnk_10.PrintLabelText(0, i + 0x1c, mUnk_2398->GetMessage(0x100010c, v6->mUnk_2e), mUnk_25d4[j],
+                               mUnk_25d4[j + 1], 1, 1, 1);
     }
     for (; n < 8; n++) {
-        mUnk_10.func_02016878(0, n + 0x1c, 0);
-        mUnk_10.func_02016fb8(0, n + 7, 0);
-        mUnk_10.func_02016fb8(0, n + 0xf, 0);
+        mUnk_10.ClearLabel(0, n + 0x1c, 0);
+        mUnk_10.SetExtObjVisible(0, n + 7, 0);
+        mUnk_10.SetExtObjVisible(0, n + 0xf, 0);
     }
 }
 
@@ -373,19 +373,19 @@ void CMultiPlayTradeScene::func_ov026_020e4424() {
 
     if (mUnk_2588 != 0 || func_ov026_020d1f34(&mUnk_24b8) <= 0) {
         for (v1 = 0; v1 < 3; v1++) {
-            mUnk_10.func_02016c84(0, v1, mUnk_248c[v1] + 8);
+            mUnk_10.SetButtonAnimation(0, v1, mUnk_248c[v1] + 8);
         }
         return;
     }
     for (v2 = 0; v2 < 3; v2++) {
         if (v2 < mUnk_2484) {
             if (v2 == mUnk_2504) {
-                mUnk_10.func_02016c84(0, v2, mUnk_248c[v2] + 4);
+                mUnk_10.SetButtonAnimation(0, v2, mUnk_248c[v2] + 4);
             } else {
-                mUnk_10.func_02016c84(0, v2, mUnk_248c[v2]);
+                mUnk_10.SetButtonAnimation(0, v2, mUnk_248c[v2]);
             }
         } else {
-            mUnk_10.func_02016c84(0, v2, mUnk_248c[v2] + 8);
+            mUnk_10.SetButtonAnimation(0, v2, mUnk_248c[v2] + 8);
         }
     }
 }
@@ -397,55 +397,55 @@ void CMultiPlayTradeScene::func_ov026_020e4520() {
     for (v1 = 0; v1 < 8; v1++) {
         if (mUnk_2504 == 3) {
             if (v1 < func_ov026_020d1f34(&mUnk_24b8)) {
-                mUnk_10.func_02016900(0, v1);
+                mUnk_10.QueueScreenCopy(0, v1);
             } else {
-                mUnk_10.func_02016900(0, v1 + 0x30);
+                mUnk_10.QueueScreenCopy(0, v1 + 0x30);
             }
         } else if (v1 < func_ov026_020d1f34(&mUnk_24b8)) {
             if (func_ov026_020d2088(mUnk_2498, v1) != 0) {
                 t5 = func_ov026_020e3934() << 3;
-                mUnk_10.func_02016900(0, t5 + 0x10 + v1);
+                mUnk_10.QueueScreenCopy(0, t5 + 0x10 + v1);
             } else {
-                mUnk_10.func_02016900(0, v1);
+                mUnk_10.QueueScreenCopy(0, v1);
             }
         } else {
-            mUnk_10.func_02016900(0, v1 + 0x30);
+            mUnk_10.QueueScreenCopy(0, v1 + 0x30);
         }
     }
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4600() {
-    mUnk_10.func_02016878(0, 0x24, 0);
-    mUnk_10.func_02016878(0, 0x25, 0);
-    mUnk_10.func_02016878(0, 0x17, 0);
-    mUnk_10.func_02016d6c(0, 5, 0);
-    mUnk_10.func_02016d6c(0, 6, 0);
-    mUnk_10.func_02016d6c(0, 0x28, 0);
-    mUnk_10.func_02016c84(0, 5, 0);
-    mUnk_10.func_02016c84(0, 6, 0);
-    mUnk_10.func_02016c84(0, 0x28, 0);
+    mUnk_10.ClearLabel(0, 0x24, 0);
+    mUnk_10.ClearLabel(0, 0x25, 0);
+    mUnk_10.ClearLabel(0, 0x17, 0);
+    mUnk_10.SetButtonVisible(0, 5, 0);
+    mUnk_10.SetButtonVisible(0, 6, 0);
+    mUnk_10.SetButtonVisible(0, 0x28, 0);
+    mUnk_10.SetButtonAnimation(0, 5, 0);
+    mUnk_10.SetButtonAnimation(0, 6, 0);
+    mUnk_10.SetButtonAnimation(0, 0x28, 0);
     if (func_ov026_020d2060(mUnk_2498)) {
-        mUnk_10.func_02016d6c(0, 5, 1);
-        mUnk_10.func_02016750(0, 0x24, mUnk_2398->GetMessage(0x10000f6, 0xf), mUnk_25d4[26], mUnk_25d4[27], 1, 1, 0);
-        mUnk_10.func_02016d6c(0, 6, 1);
-        mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
-        mUnk_10.func_02016750(0, 0x17, mUnk_2398->GetMessage(0x10000f6, 0xa), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
+        mUnk_10.SetButtonVisible(0, 5, 1);
+        mUnk_10.PrintLabelText(0, 0x24, mUnk_2398->GetMessage(0x10000f6, 0xf), mUnk_25d4[26], mUnk_25d4[27], 1, 1, 0);
+        mUnk_10.SetButtonVisible(0, 6, 1);
+        mUnk_10.PrintLabelText(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+        mUnk_10.PrintLabelText(0, 0x17, mUnk_2398->GetMessage(0x10000f6, 0xa), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
     } else if (mUnk_2588 != 0) {
-        mUnk_10.func_02016d6c(0, 0x28, 1);
-        mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
-        mUnk_10.func_02016750(0, 0x17, mUnk_2398->GetMessage(0x10000f6, 9), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
+        mUnk_10.SetButtonVisible(0, 0x28, 1);
+        mUnk_10.PrintLabelText(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+        mUnk_10.PrintLabelText(0, 0x17, mUnk_2398->GetMessage(0x10000f6, 9), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
     } else {
         s32 v1;
 
-        mUnk_10.func_02016d6c(0, 6, 1);
-        mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+        mUnk_10.SetButtonVisible(0, 6, 1);
+        mUnk_10.PrintLabelText(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
         v1 = 8;
         if (func_ov026_020d1f34(&mUnk_24b8) == 0) {
             v1 = 0xb;
         } else if (mUnk_2504 != 3) {
             v1 = 0xa;
         }
-        mUnk_10.func_02016750(0, 0x17, mUnk_2398->GetMessage(0x10000f6, v1), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
+        mUnk_10.PrintLabelText(0, 0x17, mUnk_2398->GetMessage(0x10000f6, v1), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0, 0);
     }
 }
 
@@ -457,7 +457,7 @@ void CMultiPlayTradeScene::func_ov026_020e4974() {
     if (func_ov026_020d1f34(&mUnk_24b8) > 0) {
         do {
             v3 = data_020bd32c.func_0205dff8(func_02062858(func_ov026_020d1f3c(&mUnk_24b8, v1))) == 0;
-            mUnk_10.func_02016d6c(0, v1 + 0x2c, v3);
+            mUnk_10.SetButtonVisible(0, v1 + 0x2c, v3);
             v1++;
         } while (v1 < func_ov026_020d1f34(&mUnk_24b8));
     }
@@ -465,7 +465,7 @@ void CMultiPlayTradeScene::func_ov026_020e4974() {
         return;
     }
     do {
-        mUnk_10.func_02016d6c(0, v1 + 0x2c, 0);
+        mUnk_10.SetButtonVisible(0, v1 + 0x2c, 0);
         v1++;
     } while (v1 < 8);
 }
@@ -533,7 +533,7 @@ void CMultiPlayTradeScene::func_v24() {
     }
     if (mUnk_258c != 0 && func_02062524() == 0) {
         func_020624f8(6);
-        mUnk_10.func_02016c84(0, 0x28, 1);
+        mUnk_10.SetButtonAnimation(0, 0x28, 1);
         if (func_ov026_020e4a28(3, 0) != 0) {
             mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
         }
@@ -542,7 +542,7 @@ void CMultiPlayTradeScene::func_v24() {
     if (func_ov026_020e4f90() != 0) {
         return;
     }
-    if (func_ov026_020e50e0(mUnk_10.func_0201692c(1)) != 0) {
+    if (func_ov026_020e50e0(mUnk_10.GetPressedButtonId(1)) != 0) {
         return;
     }
     func_ov026_020e5458(func_ov026_020e54a8());
@@ -633,8 +633,8 @@ l_end:
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4f18() {
-    mUnk_10.func_02016878(0, 0x25, 0);
-    mUnk_10.func_02016750(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+    mUnk_10.ClearLabel(0, 0x25, 0);
+    mUnk_10.PrintLabelText(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e4f90() {
@@ -748,7 +748,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
                 data_020b874c.mUnk_101c[mUnk_2488]++;
             }
             mUnk_2500 = 1;
-            mUnk_10.func_02016c84(0, 5, 1);
+            mUnk_10.SetButtonAnimation(0, 5, 1);
             func_ov026_020e4a28(3, 1);
             break;
         }
@@ -756,7 +756,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
             func_020624f8(5);
             mUnk_2588 = 1;
             mUnk_258c = 0;
-            mUnk_10.func_02016c84(0, 6, 1);
+            mUnk_10.SetButtonAnimation(0, 6, 1);
             if (func_ov026_020e4a28(3, 0)) {
                 mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
             }
@@ -842,13 +842,13 @@ void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
     mUnk_2590 = a1;
     if (a1 >= 0 && a1 <= 2) {
         func_ov026_020e5afc(0);
-        mUnk_10.func_0201734c(0, 0x29, a1 * 0x4f + 8, 0);
+        mUnk_10.SetComponentPosition(0, 0x29, a1 * 0x4f + 8, 0);
         return;
     }
     if (a1 >= 3 && a1 <= 0xa) {
         func_ov026_020e5afc(1);
         v1 = a1 - 3;
-        mUnk_10.func_0201734c(0, 0x2a, v1 % 2 * 0x78 + 8, v1 / 2 * 0x18 + 0x17);
+        mUnk_10.SetComponentPosition(0, 0x2a, v1 % 2 * 0x78 + 8, v1 / 2 * 0x18 + 0x17);
         return;
     }
     if (a1 < 0xb) {
@@ -858,7 +858,7 @@ void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
         return;
     }
     func_ov026_020e5afc(2);
-    mUnk_10.func_0201734c(0, 0x2b, (a1 - 0xb) * 0x78 + 0xa, 0x87);
+    mUnk_10.SetComponentPosition(0, 0x2b, (a1 - 0xb) * 0x78 + 0xa, 0x87);
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
@@ -972,17 +972,17 @@ s32 CMultiPlayTradeScene::func_ov026_020e5a1c(s32 a1) {
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e5a38() {
-    if (mUnk_10.func_02016db0(0, 0x29) != 0 || mUnk_10.func_02016db0(0, 0x2a) != 0 ||
-        mUnk_10.func_02016db0(0, 0x2b) != 0) {
+    if (mUnk_10.IsButtonVisible(0, 0x29) != 0 || mUnk_10.IsButtonVisible(0, 0x2a) != 0 ||
+        mUnk_10.IsButtonVisible(0, 0x2b) != 0) {
         return 1;
     }
     return 0;
 }
 
 void CMultiPlayTradeScene::func_ov026_020e5a98() {
-    mUnk_10.func_02016d6c(0, 0x29, 0);
-    mUnk_10.func_02016d6c(0, 0x2a, 0);
-    mUnk_10.func_02016d6c(0, 0x2b, 0);
+    mUnk_10.SetButtonVisible(0, 0x29, 0);
+    mUnk_10.SetButtonVisible(0, 0x2a, 0);
+    mUnk_10.SetButtonVisible(0, 0x2b, 0);
 }
 
 void CMultiPlayTradeScene::func_ov026_020e5ae0() {
@@ -992,7 +992,7 @@ void CMultiPlayTradeScene::func_ov026_020e5ae0() {
 
 void CMultiPlayTradeScene::func_ov026_020e5afc(s32 a1) {
     func_ov026_020e5a98();
-    mUnk_10.func_02016d6c(0, a1 + 0x29, 1);
+    mUnk_10.SetButtonVisible(0, a1 + 0x29, 1);
 }
 
 void CMultiPlayTradeScene::func_ov026_020e5b24() {

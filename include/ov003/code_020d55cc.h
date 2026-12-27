@@ -69,7 +69,7 @@ public:
     void func_ov003_020d6c44();
     void func_ov003_020d6ee8();
 
-    /* 0008 */ UnkStruct_02016094 mUnk_08;
+    /* 0008 */ MenuManager mUnk_08;
     /* 2390 */ BgFiles mUnk_2390;
     /* 23e8 */ BgFiles mUnk_23e8;
     /* 2440 */ struct ObjFiles *mUnk_2440[8];

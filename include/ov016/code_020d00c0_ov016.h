@@ -22,7 +22,7 @@ public:
     void func_ov016_020d19e0();
 
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ UnkStruct_02016094 mUnk_14;
+    /* 0014 */ MenuManager mUnk_14;
     /* 239c */ UnkStruct_0205f6c8 mUnk_239c;
     /* 24e4 */ s32 mUnk_24e4;
     /* 24e8 */ s32 mUnk_24e8;

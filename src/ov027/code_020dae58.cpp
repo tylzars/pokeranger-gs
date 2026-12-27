@@ -1473,17 +1473,17 @@ void CRangerNetScene::func_v22() {
     mUnk_2398->FindOrLoad(0x010000f1);
     mUnk_2398->FindOrLoad(0x0100010b);
     mUnk_2398->FindOrLoad(0x01000041);
-    mUnk_10.func_02018354(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
-    mUnk_10.func_02018354(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
+    mUnk_10.StartLoadMenu(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
+    mUnk_10.StartLoadMenu(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
     func_ov027_020deae8();
     func_ov027_020dec10();
     for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_10.func_02016dfc(0, v1, 3);
-        mUnk_10.func_02016dfc(0, v1 + 10, 3);
-        mUnk_10.func_02016dfc(0, v1 + 14, 3);
-        mUnk_10.func_02016dfc(0, v1 + 18, 3);
+        mUnk_10.SetButtonPriority(0, v1, 3);
+        mUnk_10.SetButtonPriority(0, v1 + 10, 3);
+        mUnk_10.SetButtonPriority(0, v1 + 14, 3);
+        mUnk_10.SetButtonPriority(0, v1 + 18, 3);
     }
-    mUnk_10.func_02016d6c(0, 25, 0);
+    mUnk_10.SetButtonVisible(0, 25, 0);
     func_ov027_020df73c(0);
     struct BackupManager *v2 = new BackupManager(1);
     mUnk_23c4 = v2;
@@ -1622,13 +1622,13 @@ void CRangerNetScene::func_v23() {
 }
 
 void CMultiPlayMenuScene::func_ov027_020deae8() {
-    mUnk_10.func_02016704(0, 5, 0, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 6, 1, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 7, 2, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 8, 3, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x1a, 4, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(0, 0x16, 0, 0x1000115, -1, -1);
-    mUnk_10.func_02016704(1, 0, 0, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x1a, 4, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(0, 0x16, 0, 0x1000115, -1, -1);
+    mUnk_10.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
 }
 
 void CRangerNetScene::func_ov027_020dec10() {
@@ -1812,7 +1812,7 @@ void CRangerNetScene::func_v24() {
             break;
         case 23:
             func_ov027_020df8d0();
-            if (mUnk_10.func_0201692c(1) != 4 && func_ov027_020dec64_inline()) {
+            if (mUnk_10.GetPressedButtonId(1) != 4 && func_ov027_020dec64_inline()) {
                 func_ov027_020db608(mUnk_2428 + 0xc0, 0);
             }
             break;
@@ -1844,7 +1844,7 @@ void CRangerNetScene::func_v24() {
             if (mUnk_245c != 0) {
                 mUnk_2460++;
             }
-            if (func_ov027_020df480() || func_ov027_020df6ac(mUnk_10.func_0201692c(1))) {
+            if (func_ov027_020df480() || func_ov027_020df6ac(mUnk_10.GetPressedButtonId(1))) {
                 mUnk_2460 = 0;
             }
         }
@@ -1922,23 +1922,23 @@ s32 CRangerNetScene::func_ov027_020df6ac(s32 a1) {
 void CRangerNetScene::func_ov027_020df73c(s32 a1) {
     switch (a1) {
         case 0:
-            mUnk_10.func_02016d6c(0, 0x17, 0);
-            mUnk_10.func_02016d6c(0, 0x18, 0);
+            mUnk_10.SetButtonVisible(0, 0x17, 0);
+            mUnk_10.SetButtonVisible(0, 0x18, 0);
             func_02062414();
             break;
         case 1:
-            mUnk_10.func_02016d6c(0, 0x17, 0);
-            mUnk_10.func_02016d6c(0, 0x18, 1);
+            mUnk_10.SetButtonVisible(0, 0x17, 0);
+            mUnk_10.SetButtonVisible(0, 0x18, 1);
             func_02062400(0, 0x18, 2);
             break;
         case 2:
-            mUnk_10.func_02016d6c(0, 0x17, 1);
-            mUnk_10.func_02016d6c(0, 0x18, 0);
+            mUnk_10.SetButtonVisible(0, 0x17, 1);
+            mUnk_10.SetButtonVisible(0, 0x18, 0);
             func_02062400(0, 0x17, 1);
             break;
         case 3:
-            mUnk_10.func_02016d6c(0, 0x17, 1);
-            mUnk_10.func_02016d6c(0, 0x18, 0);
+            mUnk_10.SetButtonVisible(0, 0x17, 1);
+            mUnk_10.SetButtonVisible(0, 0x18, 0);
             func_02062400(0, 0x17, 3);
             break;
     }
@@ -2521,7 +2521,7 @@ UnkStruct_ov027_020e1754::~UnkStruct_ov027_020e1754() {
     func_ov027_020e1bd4();
 }
 
-void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, UnkStruct_02016094 *a2) {
+void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, MenuManager *a2) {
     s32 v1;
     struct Unk02010668 *v2;
 
@@ -2540,8 +2540,8 @@ void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, UnkStruc
         mUnk_5c[v1] = new CActor();
         mUnk_5c[v1]->func_02010668(v3, 0);
     }
-    mUnk_04->func_02016dfc(0, 0x2f, 3);
-    mUnk_04->func_02016d6c(0, 0x2f, 0);
+    mUnk_04->SetButtonPriority(0, 0x2f, 3);
+    mUnk_04->SetButtonVisible(0, 0x2f, 0);
 }
 
 void UnkStruct_ov027_020e1754::func_ov027_020e1bd4() {
@@ -2586,7 +2586,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
     }
     if (func_ov027_020e24ac(0x80)) {
         if (mUnk_84 >= 60) {
-            mUnk_04->func_02016d1c(0, 0x2f, 0x1000, 0x1000);
+            mUnk_04->SetButtonScale(0, 0x2f, 0x1000, 0x1000);
             func_ov027_020e2498(0x80);
             if (mUnk_80 != 0) {
                 func_ov027_020e2488(0x110);
@@ -2597,7 +2597,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
         } else {
             v2 = ((s64) (mUnk_84 << 12) << 12) / 0x3c000;
             if (v2 > 0) {
-                mUnk_04->func_02016d1c(0, 0x2f, v2, 0x1000);
+                mUnk_04->SetButtonScale(0, 0x2f, v2, 0x1000);
             }
             mUnk_84++;
         }
@@ -2606,35 +2606,35 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
         v2 = ((s64) (0xa000 - (mUnk_84 << 12)) << 12) / 0xa000;
         v2 = FX_Mul(v2, 0x4cd) + 0xb33;
         if (v2 <= 0xb33) {
-            mUnk_04->func_02016d1c(0, 0x2f, 0xb33, 0x1000);
+            mUnk_04->SetButtonScale(0, 0x2f, 0xb33, 0x1000);
             func_ov027_020e2498(0x100);
             func_ov027_020e2488(0x200);
             mUnk_84 = 0;
         } else {
-            mUnk_04->func_02016d1c(0, 0x2f, v2, 0x1000);
+            mUnk_04->SetButtonScale(0, 0x2f, v2, 0x1000);
             mUnk_84++;
         }
     } else if (func_ov027_020e24ac(0x200)) {
         v2 = ((s64) (mUnk_84 << 12) << 12) / 0xa000;
         v2 = FX_Mul(v2, 0x4cd) + 0xb33;
         if (v2 >= 0x1000) {
-            mUnk_04->func_02016d1c(0, 0x2f, 0x1000, 0x1000);
+            mUnk_04->SetButtonScale(0, 0x2f, 0x1000, 0x1000);
             func_ov027_020e2498(0x200);
             func_ov027_020e2488(0x100);
             mUnk_84 = 0;
         } else {
-            mUnk_04->func_02016d1c(0, 0x2f, v2, 0x1000);
+            mUnk_04->SetButtonScale(0, 0x2f, v2, 0x1000);
             mUnk_84++;
         }
     }
     if (func_ov027_020e24ac(0x400)) {
         if (mUnk_84 >= 30) {
-            mUnk_04->func_02016d6c(0, 0x2f, 0);
+            mUnk_04->SetButtonVisible(0, 0x2f, 0);
             func_ov027_020e2498(0x400);
         } else {
             v2 = ((s64) ((30 - mUnk_84) << 12) << 12) / 0x3c000;
             if (v2 > 0) {
-                mUnk_04->func_02016d1c(0, 0x2f, v2, 0x1000);
+                mUnk_04->SetButtonScale(0, 0x2f, v2, 0x1000);
             }
             mUnk_84++;
         }
@@ -2724,8 +2724,8 @@ void UnkStruct_ov027_020e1754::func_ov027_020e22e4(s32 a1) {
     v3->func_v9(0, 0);
     mUnk_7c = 0;
     mUnk_80 = 1;
-    mUnk_04->func_02016d6c(0, 0x2f, 1);
-    mUnk_04->func_02016d1c(0, 0x2f, 0x32, 0x1000);
+    mUnk_04->SetButtonVisible(0, 0x2f, 1);
+    mUnk_04->SetButtonScale(0, 0x2f, 0x32, 0x1000);
     mUnk_84 = 0;
 }
 
@@ -2746,8 +2746,8 @@ void UnkStruct_ov027_020e1754::func_ov027_020e2388(s32 a1) {
     v3->func_v9(0, -0x80000);
     mUnk_7c = 0;
     mUnk_80 = 0;
-    mUnk_04->func_02016d6c(0, 0x2f, 1);
-    mUnk_04->func_02016d1c(0, 0x2f, 0x32, 0x1000);
+    mUnk_04->SetButtonVisible(0, 0x2f, 1);
+    mUnk_04->SetButtonScale(0, 0x2f, 0x32, 0x1000);
     mUnk_84 = 0;
 }
 
@@ -2760,7 +2760,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e2448() {
     mUnk_78 = 0;
     mUnk_7c = 0;
     mUnk_84 = 0;
-    mUnk_04->func_02016d6c(0, 0x2f, 0);
+    mUnk_04->SetButtonVisible(0, 0x2f, 0);
     func_ov027_020e2194();
 }
 
@@ -2788,7 +2788,7 @@ UnkStruct_ov027_020e24d4::UnkStruct_ov027_020e24d4() {
 
 UnkStruct_ov027_020e24d4::~UnkStruct_ov027_020e24d4() {}
 
-void UnkStruct_ov027_020e24d4::func_ov027_020e24ec(UnkStruct_02016094 *a1) {
+void UnkStruct_ov027_020e24d4::func_ov027_020e24ec(MenuManager *a1) {
     mUnk_00 = a1;
     func_ov027_020e2528();
 }
@@ -2825,7 +2825,7 @@ void UnkStruct_ov027_020e24d4::func_ov027_020e2584(s32 a1) {
     s32 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        mUnk_00->func_02016d6c(0, v1 + 0x2b, a1);
+        mUnk_00->SetButtonVisible(0, v1 + 0x2b, a1);
     }
 }
 
@@ -2844,9 +2844,9 @@ void UnkStruct_ov027_020e24d4::func_ov027_020e25d4() {
 
     for (v1 = 0; v1 < 3; v1++) {
         if (mUnk_04 == v1) {
-            mUnk_00->func_02016c84(0, v1 + 0x2b, 0x11);
+            mUnk_00->SetButtonAnimation(0, v1 + 0x2b, 0x11);
         } else {
-            mUnk_00->func_02016c84(0, v1 + 0x2b, 0x10);
+            mUnk_00->SetButtonAnimation(0, v1 + 0x2b, 0x10);
         }
     }
 }
@@ -2863,34 +2863,34 @@ UnkStruct_ov027_020e2634::UnkStruct_ov027_020e2634() {
 
 UnkStruct_ov027_020e2634::~UnkStruct_ov027_020e2634() {}
 
-void UnkStruct_ov027_020e2634::func_ov027_020e2664(CRangerNetScene *a1, UnkStruct_02016094 *a2, MessageFiles *a3) {
+void UnkStruct_ov027_020e2634::func_ov027_020e2664(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
     mUnk_08 = a1;
     mUnk_0c = a2;
     mUnk_10 = a3;
-    mUnk_0c->func_02016dfc(0, 0x1f, 1);
-    mUnk_0c->func_02016dfc(0, 0x20, 1);
+    mUnk_0c->SetButtonPriority(0, 0x1f, 1);
+    mUnk_0c->SetButtonPriority(0, 0x20, 1);
     func_ov027_020e27ac();
 }
 
 void UnkStruct_ov027_020e2634::func_ov027_020e26ac(s32 a1, s32 a2) {
     mUnk_14 = a1;
     mUnk_18 = a2;
-    mUnk_0c->func_02016d6c(0, 0x1f, 1);
-    mUnk_0c->func_02016c84(0, 0x1f, 6);
-    mUnk_0c->func_02016750(0, 0x1a, mUnk_10->GetMessage(0x10000f9, 8), 0x2c, 0, 1, 1, 0);
-    mUnk_0c->func_02016d6c(0, 0x20, 1);
-    mUnk_0c->func_02016c84(0, 0x20, 8);
-    mUnk_0c->func_02016750(0, 0x1a, mUnk_10->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, 0);
+    mUnk_0c->SetButtonVisible(0, 0x1f, 1);
+    mUnk_0c->SetButtonAnimation(0, 0x1f, 6);
+    mUnk_0c->PrintLabelText(0, 0x1a, mUnk_10->GetMessage(0x10000f9, 8), 0x2c, 0, 1, 1, 0);
+    mUnk_0c->SetButtonVisible(0, 0x20, 1);
+    mUnk_0c->SetButtonAnimation(0, 0x20, 8);
+    mUnk_0c->PrintLabelText(0, 0x1a, mUnk_10->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, 0);
     mUnk_00 = 0;
     mUnk_08->func_ov027_020de084(0);
 }
 
 void UnkStruct_ov027_020e2634::func_ov027_020e27ac() {
-    mUnk_0c->func_02016d6c(0, 0x1f, 0);
-    mUnk_0c->func_02016c84(0, 0x1f, 6);
-    mUnk_0c->func_02016d6c(0, 0x20, 0);
-    mUnk_0c->func_02016c84(0, 0x20, 8);
-    mUnk_0c->func_02016878(0, 0x1a, 0);
+    mUnk_0c->SetButtonVisible(0, 0x1f, 0);
+    mUnk_0c->SetButtonAnimation(0, 0x1f, 6);
+    mUnk_0c->SetButtonVisible(0, 0x20, 0);
+    mUnk_0c->SetButtonAnimation(0, 0x20, 8);
+    mUnk_0c->ClearLabel(0, 0x1a, 0);
     mUnk_00 = 3;
     mUnk_08->func_ov027_020de098();
 }
