@@ -207,7 +207,7 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
 
 // Send result callback of the data sharing sends: records the sequence number on success and the retry or error state
 // otherwise.
-void WmDataSharingSetDataCallback(Unk02086bc0 *callback) {
+void WmDataSharingSetDataCallback(PortSendCallbackMessage *callback) {
     WMArm9Buf *work = GetSystemWork();
     WirelessMessageCallback cb = work->indCb[callback->mPort];
     WMDataSharing *share = work->indArg[callback->mPort];
@@ -219,7 +219,7 @@ void WmDataSharingSetDataCallback(Unk02086bc0 *callback) {
     if (share == 0) {
         return;
     }
-    if (share != callback->mArg) {
+    if (share != (WMDataSharing *) callback->mArg) {
         return;
     }
     aid = WM_GetAID();
@@ -397,8 +397,8 @@ void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
         }
         OS_RestoreInterrupts(enabled);
         result = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo,
-                                      (u8 *) dsInfo + (cur * 0x200), dsInfo->mDataSetLength, dsInfo->mMemberMask & ready,
-                                      dsInfo->mPort, 1);
+                                      (u8 *) dsInfo + (cur * 0x200), dsInfo->mDataSetLength,
+                                      dsInfo->mMemberMask & ready, dsInfo->mPort, 1);
         if (result == 7) {
             dsInfo->mSeqNum[cur] = 0xffff;
             dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;

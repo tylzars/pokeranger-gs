@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02085048.h"
+#include "code_02085794.h"
 #include "code_0206ef2c.h"
 
 #define WIRELESS_DATA_SHARING_MAX_SET_LENGTH 0x1fc
@@ -77,22 +78,11 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
 }
 #endif
 
-typedef struct {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mResultCode;
-    /* 04 */ u8 pad_04[0x6];
-    /* 0a */ u16 mPort;
-    /* 0c */ u8 pad_0c[0xe];
-    /* 1a */ u16 mSeqNo;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ void *mArg;
-} Unk02086bc0;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void WmDataSharingSetDataCallback(Unk02086bc0 *callback);
+void WmDataSharingSetDataCallback(PortSendCallbackMessage *callback);
 
 #ifdef __cplusplus
 }

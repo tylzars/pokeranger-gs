@@ -2061,28 +2061,28 @@ gBehaviorScriptNumbers kind:data(any) addr:0x0211fae8
 @7850 kind:data(any) addr:0x0211fb4c local
 @7940 kind:data(any) addr:0x0211fb68 local
 gLevelPointsBarLayout kind:data(any) addr:0x0211fb88
-@8471 kind:data(any) addr:0x0211fb94 local
+@8470 kind:data(any) addr:0x0211fb94 local
 gCommuPlayerTextMessageNumbers kind:data(byte[5]) addr:0x0211fbc4 local
-@7505 kind:data(any) addr:0x0211fbcc local
-@7624 kind:data(any) addr:0x0211fbfc local
-@7649 kind:data(any) addr:0x0211fc00 local
-@7651 kind:data(any) addr:0x0211fc04 local
-@7626 kind:data(any) addr:0x0211fc0c local
-@7530 kind:data(any) addr:0x0211fc14 local
-@7506 kind:data(any) addr:0x0211fc1c local
-@7653 kind:data(any) addr:0x0211fc24 local
-@7628 kind:data(any) addr:0x0211fc30 local
-@7655 kind:data(any) addr:0x0211fc3c local
-@7630 kind:data(any) addr:0x0211fc4c local
-@7657 kind:data(any) addr:0x0211fc5c local
-@7632 kind:data(any) addr:0x0211fc70 local
-@7659 kind:data(any) addr:0x0211fc84 local
-@7634 kind:data(any) addr:0x0211fc9c local
-@7636 kind:data(any) addr:0x0211fcb4 local
-@7661 kind:data(any) addr:0x0211fcd0 local
-@7638 kind:data(any) addr:0x0211fcec local
-@7663 kind:data(any) addr:0x0211fd0c local
-@7589 kind:data(any) addr:0x0211fd2c local
+@7504 kind:data(any) addr:0x0211fbcc local
+@7623 kind:data(any) addr:0x0211fbfc local
+@7648 kind:data(any) addr:0x0211fc00 local
+@7650 kind:data(any) addr:0x0211fc04 local
+@7625 kind:data(any) addr:0x0211fc0c local
+@7529 kind:data(any) addr:0x0211fc14 local
+@7505 kind:data(any) addr:0x0211fc1c local
+@7652 kind:data(any) addr:0x0211fc24 local
+@7627 kind:data(any) addr:0x0211fc30 local
+@7654 kind:data(any) addr:0x0211fc3c local
+@7629 kind:data(any) addr:0x0211fc4c local
+@7656 kind:data(any) addr:0x0211fc5c local
+@7631 kind:data(any) addr:0x0211fc70 local
+@7658 kind:data(any) addr:0x0211fc84 local
+@7633 kind:data(any) addr:0x0211fc9c local
+@7635 kind:data(any) addr:0x0211fcb4 local
+@7660 kind:data(any) addr:0x0211fcd0 local
+@7637 kind:data(any) addr:0x0211fcec local
+@7662 kind:data(any) addr:0x0211fd0c local
+@7588 kind:data(any) addr:0x0211fd2c local
 __sinit_code_020dad98.cpp kind:function(arm,size=0x70) addr:0x0211fd8c local
 __sinit_code_020dae90.cpp kind:function(arm,size=0x58) addr:0x0211fdfc local
 __sinit_code_020db3f4.cpp kind:function(arm,size=0x2c) addr:0x0211fe54 local
@@ -2530,9 +2530,9 @@ _ZTS16CFieldUpperLobby kind:data(byte[19]) addr:0x02124c50 weak
 _ZTV16CFieldUpperLobby kind:data(any) addr:0x02124c64
 _ZTI11CCommuField kind:data(any) addr:0x02124ca4 weak
 _ZTS11CCommuField kind:data(byte[14]) addr:0x02124cb0 weak
-__FUNCTION__$6834 kind:data(any) addr:0x02124cc0 local
+__FUNCTION__$6833 kind:data(any) addr:0x02124cc0 local
 _ZTV11CCommuField kind:data(any) addr:0x02124cd0
-@7054 kind:data(byte[15]) addr:0x02124d14 local
+@7053 kind:data(byte[15]) addr:0x02124d14 local
 _ZTI12CCommuPlayer kind:data(any) addr:0x02124d24 weak
 _ZTS12CCommuPlayer kind:data(byte[15]) addr:0x02124d30 weak
 _ZTV12CCommuPlayer kind:data(any) addr:0x02124d40
@@ -2548,19 +2548,19 @@ _ZTV19CCommuPokemonManage kind:data(any) addr:0x02124f88
 _ZTI13CCommuContext kind:data(any) addr:0x02124fb8 weak
 _ZTS13CCommuContext kind:data(any) addr:0x02124fc4 weak
 _ZTV13CCommuContext kind:data(any) addr:0x02124fd4
-@10628 kind:data(byte[9]) addr:0x02125088 local
-@10629 kind:data(byte[5]) addr:0x02125094 local
+@10627 kind:data(byte[9]) addr:0x02125088 local
+@10628 kind:data(byte[5]) addr:0x02125094 local
 _ZTI18CCommuPlayerManage kind:data(any) addr:0x0212509c weak
 _ZTS18CCommuPlayerManage kind:data(byte[21]) addr:0x021250a8 weak
 _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
 _ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0 weak
 _ZTS19CCommuPlayerControl kind:data(byte[22]) addr:0x021250fc weak
 _ZTV19CCommuPlayerControl kind:data(any) addr:0x02125114
-__FUNCTION__$6638 kind:data(byte[5]) addr:0x02125160 local
+__FUNCTION__$6637 kind:data(byte[5]) addr:0x02125160 local
 _ZTI23CCommuFieldMapJumpState kind:data(any) addr:0x02125168 weak
 _ZTS23CCommuFieldMapJumpState kind:data(byte[26]) addr:0x02125174 weak
 _ZTV23CCommuFieldMapJumpState kind:data(any) addr:0x02125190
-@6730 kind:data(byte[27]) addr:0x021251b0 local
+@6729 kind:data(byte[27]) addr:0x021251b0 local
 _ZTI21CCommuFieldClearState kind:data(any) addr:0x021251cc weak
 _ZTS21CCommuFieldClearState kind:data(any) addr:0x021251d8 weak
 _ZTV21CCommuFieldClearState kind:data(any) addr:0x021251f0
@@ -2607,10 +2607,10 @@ _ZTI22CCommuWaitingRoomState kind:data(any) addr:0x0212577c weak
 _ZTS22CCommuWaitingRoomState kind:data(byte[25]) addr:0x02125788 weak
 _ZTV22CCommuWaitingRoomState kind:data(any) addr:0x021257a4
 _ZTI13CReleaseScene kind:data(any) addr:0x021257c4 weak
-__FUNCTION__$7229 kind:data(byte[13]) addr:0x021257d0 local
+__FUNCTION__$7228 kind:data(byte[13]) addr:0x021257d0 local
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
-@8436 kind:data(byte[17]) addr:0x02125830 local
+@8435 kind:data(byte[17]) addr:0x02125830 local
 __FUNCTION__$9828 kind:data(any) addr:0x02125844 local
 gFieldSyscalls kind:data(any) addr:0x02125860
 @11001 kind:data(byte[23]) addr:0x02125d00 local
@@ -2697,15 +2697,15 @@ gCommuPokemonManage kind:bss(size=0x14) addr:0x0212c590
 gUnusedCommuJumpWord kind:bss addr:0x0212c5a4
 gCommuJumpPokemonPlacementsGuard kind:bss addr:0x0212c5a8
 gCommuJumpPokemonPlacements kind:bss(size=0x280) addr:0x0212c5ac
-@6895 kind:bss addr:0x0212c82c local
+@6894 kind:bss addr:0x0212c82c local
 gCommuPlayerManage kind:bss(size=0x14) addr:0x0212c838
-@6678 kind:bss addr:0x0212c84c local
+@6677 kind:bss addr:0x0212c84c local
 gCommuFieldMapJumpState kind:bss(size=0x14) addr:0x0212c858
-@6708 kind:bss addr:0x0212c86c local
+@6707 kind:bss addr:0x0212c86c local
 gCommuFieldClearState kind:bss(size=0x18) addr:0x0212c878
-@6714 kind:bss addr:0x0212c890 local
+@6713 kind:bss addr:0x0212c890 local
 gCommuFieldGameOverState kind:bss(size=0x18) addr:0x0212c89c
-@7021 kind:bss addr:0x0212c8b4 local
+@7020 kind:bss addr:0x0212c8b4 local
 gCommuFieldToCaptureState kind:bss(size=0x14) addr:0x0212c8c0
 @6340 kind:bss addr:0x0212c8d4 local
 gCommuFieldAreaChangeState kind:bss(size=0x7c) addr:0x0212c8e0

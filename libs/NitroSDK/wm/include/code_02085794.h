@@ -114,7 +114,10 @@ struct WirelessMessage {
 typedef struct PortSendCallbackMessage {
     /* 00 */ u16 mCommand;
     /* 02 */ u16 mResultCode;
-    /* 04 */ u8 mUnk_04[0x18];
+    /* 04 */ u8 pad_04[0x6];
+    /* 0a */ u16 mPort;
+    /* 0c */ u8 pad_0c[0xe];
+    /* 1a */ u16 mSeqNo;
     /* 1c */ void *mCallback;
     /* 20 */ void (*mArg)(s32 isSent, s32 errorCode);
 } PortSendCallbackMessage;

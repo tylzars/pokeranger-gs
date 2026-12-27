@@ -2268,8 +2268,8 @@ _ZTV18CCommuCaptureScene kind:data(any) addr:0x0211c6a0
 _ZTI20CCommuCaptureContext kind:data(any) addr:0x0211c6f4 weak
 _ZTS20CCommuCaptureContext kind:data(byte[23]) addr:0x0211c700 weak
 _ZTV20CCommuCaptureContext kind:data(any) addr:0x0211c718
-@8410 kind:data(byte[11]) addr:0x0211c778 local
-@8635 kind:data(byte[19]) addr:0x0211c784 local
+@8409 kind:data(byte[11]) addr:0x0211c778 local
+@8634 kind:data(byte[19]) addr:0x0211c784 local
 _ZTI31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c798 weak
 _ZTV31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c7a4
 _ZTS31CCommuCapturePokemonNormalState kind:data(byte[34]) addr:0x0211c7b8 weak
@@ -2281,10 +2281,10 @@ _ZTS19CCommuCapturePlayer kind:data(byte[22]) addr:0x0211c834 weak
 _ZTV19CCommuCapturePlayer kind:data(any) addr:0x0211c84c
 _ZTS9CSkyScene kind:data(byte[11]) addr:0x0211c898 weak
 _ZTI9CSkyScene kind:data(any) addr:0x0211c8a4 weak
-__FUNCTION__$7777 kind:data(byte[13]) addr:0x0211c8b0 local
-__FUNCTION__$7785 kind:data(any) addr:0x0211c8c0 local
+__FUNCTION__$7776 kind:data(byte[13]) addr:0x0211c8b0 local
+__FUNCTION__$7784 kind:data(any) addr:0x0211c8c0 local
 _ZTV9CSkyScene kind:data(any) addr:0x0211c8d0
-@7958 kind:data(byte[13]) addr:0x0211c910 local
+@7957 kind:data(byte[13]) addr:0x0211c910 local
 _ZTI11CSkyContext kind:data(any) addr:0x0211c920 weak
 __FUNCTION__$7914 kind:data(byte[9]) addr:0x0211c928 local
 _ZTS11CSkyContext kind:data(byte[14]) addr:0x0211c934 weak
@@ -2505,11 +2505,11 @@ gCaptureTouchData kind:bss addr:0x0212282c
 gUnusedCaptureTouchData kind:bss addr:0x02122840
 gUnusedCommuCaptureCamera kind:bss addr:0x02122854
 gUnusedCommuCaptureBlock kind:bss(size=0x30) addr:0x02122868
-@7760 kind:bss addr:0x02122898 local
+@7759 kind:bss addr:0x02122898 local
 gCommuCaptureContextObject kind:bss(size=0x230) addr:0x021228a4
-@7760 kind:bss addr:0x02122ad4 local
+@7759 kind:bss addr:0x02122ad4 local
 gCommuCaptureCommandManageObject kind:bss(size=0x1ec) addr:0x02122ae0
-@7760 kind:bss addr:0x02122ccc local
+@7759 kind:bss addr:0x02122ccc local
 gSkyCameras kind:bss(size=0x470) addr:0x02122cd8
 gCurrentSkyContext kind:bss addr:0x02123148
 @7684 kind:bss addr:0x0212314c local
