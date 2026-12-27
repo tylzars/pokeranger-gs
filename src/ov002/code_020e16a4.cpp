@@ -168,9 +168,9 @@ static inline void func_ov002_020e18b4_inline8(Unk020bd32c *a, u32 b) {
 }
 
 static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
-    const UnkStruct_020bd3cc *p = &data_020bd3cc;
+    UnkStruct_020bd3cc *p = &data_020bd3cc;
     if (a != 0x7fff) {
-        *b = ((UnkStruct_020bd3cc *) p)->func_0205f30c(a)->mUnk_00 + 0x82c;
+        *b = p->func_0205f30c(a)->mUnk_00 + 0x82c;
         *c = 3;
     } else if (!func_ov002_020e18b4_inline2(&data_020bd32c)) {
         *b = 0x6ac;

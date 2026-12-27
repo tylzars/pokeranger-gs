@@ -617,7 +617,7 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
         case 2:
             if (func_ov002_020e9be0_inline(0x10)) {
                 mUnk_bc8 = 10;
-                func_02013df8((struct UnkS32x8 *) &mUnk_f0);
+                mUnk_f0.func_02013df8();
                 mUnk_bc5 = 6;
                 func_ov002_020fc0fc_inline(mUnk_838->mUnk_24, 2);
                 func_02010a04(0, 0);

@@ -355,7 +355,7 @@ void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
 }
 
 void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
-    Unk0203f4a8 *a1 = (Unk0203f4a8 *) param_1;
+    Unk0203f4a8 *a1 = param_1;
     CCommuDataManager *v1;
     s32 v2;
     struct Unk020422a4B *v4;

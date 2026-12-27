@@ -30,7 +30,8 @@ struct Unkov003_020efc34B;
 struct Unkov003_020f1a0c;
 struct Unkov003_020f1e6c;
 struct Unkov003_020f26f4B;
-struct Unkov003_020f7d70;
+struct Unkov003_020f26f4C;
+struct Unkov003_020f8084;
 struct Unkov003_020f8770;
 
 class CCaptureActorDataManage;

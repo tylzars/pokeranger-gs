@@ -579,7 +579,7 @@ public:
     virtual void func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3);
 
     void func_ov002_020d1cec_inline(s32 a1, Unk0203f4a8 *a2) {
-        func_v0(a1, -1, (struct Unk0203f4a8 *) a2);
+        func_v0(a1, -1, a2);
     }
 
     /* 04 */ s32 mUnk_04;

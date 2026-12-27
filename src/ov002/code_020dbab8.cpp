@@ -1319,7 +1319,7 @@ void CFieldTargetClearState::func_ov002_020de014() {
             v1->mUnk_02++;
         }
         if (v4 == 1) {
-            if (func_02055e38(&mUnk_85c[i]) == 1) {
+            if (func_02055e38((CPokemonSkill *) &mUnk_85c[i]) == 1) {
                 mUnk_85c[i].func_v9();
             }
             func_ov002_020ddd6c(i, 1);

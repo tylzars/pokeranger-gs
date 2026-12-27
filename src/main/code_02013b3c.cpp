@@ -181,18 +181,18 @@ void UnkStruct_02013d90::func_02013d90(s32 a1, s32 a2, s32 a3) {
     mUnk_1c = 0x8000 - func_02072fc0(v1, v1 >> 32);
 }
 
-void func_02013df8(struct UnkS32x8 *a0) {
+void UnkStruct_02013d90::func_02013df8() {
     s32 v1;
 
-    a0->mUnk_00 &= ~0xf;
+    mUnk_00 &= ~0xf;
 
-    a0->mUnk_00 |= 0x1;
+    mUnk_00 |= 0x1;
 
-    a0->mUnk_00 |= 0x80000000;
-    v1 = a0->mUnk_0c - a0->mUnk_10;
-    a0->mUnk_10 = v1;
+    mUnk_00 |= 0x80000000;
+    v1 = mUnk_0c - mUnk_10;
+    mUnk_10 = v1;
     if (v1 < 0) {
-        a0->mUnk_10 = 0;
+        mUnk_10 = 0;
     }
 }
 

@@ -692,9 +692,9 @@ void CReleaseScene::func_ov002_02117d90() {
         if (mUnk_24[v1] >= 0) {
             v4 = v1;
             if (mUnk_24[v1] > 0) {
-                func_02060148((struct Unk02060148 *) &mUnk_23ec, v4, 1);
+                mUnk_23ec.func_02060148(v4, 1);
             } else {
-                func_02060148((struct Unk02060148 *) &mUnk_23ec, v4, 0);
+                mUnk_23ec.func_02060148(v4, 0);
             }
         }
         v1++;

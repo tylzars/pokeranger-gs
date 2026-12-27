@@ -35,6 +35,7 @@ public:
     void func_02013e24(s32 a1, s32 a2, s32 a3);
     void func_02013ea8(s32 a1, s32 a2, s32 a3);
     void func_02013b3c(s32 a1);
+    void func_02013df8();
 
     BOOL func_ov002_020e71a8_inline() {
         return (mUnk_00 & 0x80000000) != 0;

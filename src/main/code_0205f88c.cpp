@@ -160,20 +160,20 @@ void UnkStruct_0206003c::func_02060044(s32 a1, s32 a2) {
     mUnk_e4->func_02016d6c(1, 0x28, a2);
 }
 
-void func_02060148(struct Unk02060148 *a0, s32 a1, s32 a2) {
+void UnkStruct_0206003c::func_02060148(s32 a1, s32 a2) {
     if (a2 == 1) {
-        a0->mUnk_e4->func_02016c84(1, a1, 1);
-        if (a0->mUnk_c4[a1] != 1) {
+        mUnk_e4->func_02016c84(1, a1, 1);
+        if (mUnk_c4[a1] != 1) {
             return;
         }
-        a0->mUnk_e4->func_02016c84(1, 0x2d, 4);
+        mUnk_e4->func_02016c84(1, 0x2d, 4);
         return;
     }
-    a0->mUnk_e4->func_02016c84(1, a1, 0);
-    if (a0->mUnk_c4[a1] != 1) {
+    mUnk_e4->func_02016c84(1, a1, 0);
+    if (mUnk_c4[a1] != 1) {
         return;
     }
-    a0->mUnk_e4->func_02016c84(1, 0x2d, 3);
+    mUnk_e4->func_02016c84(1, 0x2d, 3);
 }
 
 UnkStruct_020601cc::UnkStruct_020601cc() {}
