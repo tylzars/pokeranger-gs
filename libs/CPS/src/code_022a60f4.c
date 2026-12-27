@@ -19,7 +19,7 @@ void ParseOfferMessageWithThreeByteValues(HttpsState *httpsState, u8 *message) {
             httpsState->mReusedEntry = 0;
             message += valueListLength + 8 + idLength;
             if (blockLength >= 0x20) {
-                MI_CpuCopy8(message, httpsState->mOfferBlock, 0x20);
+                MI_CpuCopy8(message, httpsState->mOfferBlock, sizeof(httpsState->mOfferBlock));
             } else {
                 MI_CpuFill8(httpsState->mOfferBlock, 0, 0x20 - blockLength);
                 MI_CpuCopy8(message, httpsState->mAnswerBlock - blockLength, blockLength);

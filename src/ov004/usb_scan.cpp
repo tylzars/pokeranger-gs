@@ -132,7 +132,7 @@ void StoreUsbScanEntries(WMStartScanExCallback *scanResult) {
 
     for (i = 0; i < scanResult->mBssDescCount; i++) {
         bssDesc = scanResult->mBssDesc[i];
-        DC_InvalidateRange(bssDesc, 0xc0);
+        DC_InvalidateRange(bssDesc, sizeof(*bssDesc));
         if (memcmp(bssDesc->mSsid, gUsbSsidPrefix, 8) == 0) {
             scan = gUsbScan;
             for (j = 0; j < 16; j++) {
@@ -148,7 +148,7 @@ void StoreUsbScanEntries(WMStartScanExCallback *scanResult) {
             }
             for (j = 0; j < 16; j++) {
                 if (memcmp(scan->mEntries[j].mBssid, gUsbScanEmptyBssid, 6) == 0) {
-                    MI_CpuCopy8(bssDesc->mBssid, scan->mEntries[j].mBssid, 6);
+                    MI_CpuCopy8(bssDesc->mBssid, scan->mEntries[j].mBssid, sizeof(scan->mEntries[j].mBssid));
                     gUsbScan->mEntries[j].mFlag = (bssDesc->mSsid[9] & 1) ? 1 : 0;
                     break;
                 }
@@ -173,7 +173,7 @@ void CheckUsbScanEntries(WMStartScanExCallback *scanResult) {
         }
         return;
     }
-    DC_InvalidateRange(scan->mScanBuf, 0x400);
+    DC_InvalidateRange(scan->mScanBuf, sizeof(scan->mScanBuf));
     descCount = scanResult->mBssDescCount;
     i = 0;
     if (descCount > 0) {

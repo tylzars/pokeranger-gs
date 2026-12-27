@@ -63,11 +63,11 @@ void CARDi_InitCommon(void) {
     common->mLockTarget = 0;
     common->mCmd = &gRequestBlock;
     MIi_CpuClearFast(0, &gRequestBlock, sizeof(gRequestBlock));
-    DC_FlushRange(&gRequestBlock, 0x60);
+    DC_FlushRange(&gRequestBlock, sizeof(gRequestBlock));
     common->mFlushThresholdIc = -1;
     common->mFlushThresholdDc = -1;
     if (!IsBootTypeMultiboot()) {
-        MI_CpuCopy8(&SYSTEM_WORK_PTR->mRomHeader, (void *) 0x27ffa80, 0x160);
+        MI_CpuCopy8(&SYSTEM_WORK_PTR->mRomHeader, (void *) 0x27ffa80, sizeof(SYSTEM_WORK_PTR->mRomHeader));
     }
     common->mPriority = 4;
     common->mLockQueue.mTail = 0;

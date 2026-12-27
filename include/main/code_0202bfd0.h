@@ -58,11 +58,11 @@ struct AlphaRampPreset {
     /* 8 */ s16 mGoalLevel;
 };
 
-extern "C" s32 MTX_Identity43_(void *a0, ...);
+extern "C" s32 MTX_Identity43_(void *matrix, ...);
 extern "C" void MTX_Identity44_(void *matrix);
-extern "C" s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
-extern "C" s32 MTX_RotY43_(void *a0, s32 a1, s32 a2);
-extern "C" s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
+extern "C" s32 MTX_RotX43_(void *matrix, s32 sine, s32 cosine);
+extern "C" s32 MTX_RotY43_(void *matrix, s32 sine, s32 cosine);
+extern "C" s32 MTX_RotZ43_(void *matrix, s32 sine, s32 cosine);
 extern const struct LenzFlareAxis gLenzFlareNegZAxis;
 
 extern const u16 gLenzFlareKindColors[6][3];

@@ -77,7 +77,7 @@ static inline void StorePointAt(CFieldFollowTrail *trail, struct Vec2 *point, s3
 void CFieldFollowTrail::AddPoint(struct Vec2 *point) {
     s32 index;
     s32 droppedCount;
-    u32 v7 __attribute__((aligned(4)));
+    u32 unused __attribute__((aligned(4)));
     s32 cellX;
     s32 cellY;
     s32 count;

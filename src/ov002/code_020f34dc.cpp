@@ -132,11 +132,11 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
     return ComputeApproxLength(endPosition->mX - mStartPosition.mX, endPosition->mY - mStartPosition.mY) > 0x200000;
 }
 
-void CFieldTargetObjectThrowRock::SetPlacementData(s32 kind, s32 waitFrames, s32 speed, u16 damage, u16 value4,
-                                                   u16 value5) {
+void CFieldTargetObjectThrowRock::SetPlacementData(s32 kind, s32 waitFrames, s32 speed, u16 damage, u16 placementValue4,
+                                                   u16 placementValue5) {
     Vec2 *position;
 
-    CFieldTargetObject::SetPlacementData(kind, waitFrames, speed, damage, value4, value5);
+    CFieldTargetObject::SetPlacementData(kind, waitFrames, speed, damage, placementValue4, placementValue5);
     position = GetPosition();
     mStartPosition.mX = position->mX;
     mStartPosition.mY = position->mY;

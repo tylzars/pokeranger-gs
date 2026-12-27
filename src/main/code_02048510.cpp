@@ -40,14 +40,14 @@ void CCommuWireless::Reset() {
     mConnectState = i;
     gCommuData.mSendPokemonGroupIndex = i;
     while (i < 0xe) {
-        MI_CpuFill8(&gHostList[i], 0, 0xc0);
+        MI_CpuFill8(&gHostList[i], 0, sizeof(gHostList[i]));
         gHostUnseenFrames[i] = 0;
         i++;
     }
-    MI_CpuFill8(gSendBuffers[0], 0, 0x1c0);
-    MI_CpuFill8(gSendBuffers[1], 0, 0x1c0);
-    MI_CpuFill8(gReceiveBuffers[0], 0, 0x3c0);
-    MI_CpuFill8(gReceiveBuffers[1], 0, 0x3c0);
+    MI_CpuFill8(gSendBuffers[0], 0, sizeof(gSendBuffers[0]));
+    MI_CpuFill8(gSendBuffers[1], 0, sizeof(gSendBuffers[1]));
+    MI_CpuFill8(gReceiveBuffers[0], 0, sizeof(gReceiveBuffers[0]));
+    MI_CpuFill8(gReceiveBuffers[1], 0, sizeof(gReceiveBuffers[1]));
     SetSendBufferIndex(0);
     SetReceiveBufferIndex(0);
     i = 0;
@@ -316,7 +316,7 @@ void CCommuWireless::StartScan(s32 unused) {
     host = gHostList;
     gHostCount = i;
     do {
-        MI_CpuFill8(host, 0, 0xc0);
+        MI_CpuFill8(host, 0, sizeof(*host));
         gHostUnseenFrames[i] = 0;
         i++;
         host++;

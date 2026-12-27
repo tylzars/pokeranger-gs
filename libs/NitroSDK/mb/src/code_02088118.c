@@ -63,7 +63,8 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     message.mFid = candidateFile;
     sendBlock = MBi_MakeParentSendBuffer(&message, mbc->mSendBuffer);
     if (sendBlock != 0) {
-        MI_CpuCopy8(&mbc->mFiles[candidateFile].mDownloadInfo, sendBlock, 0xe4);
+        MI_CpuCopy8(&mbc->mFiles[candidateFile].mDownloadInfo, sendBlock,
+                    sizeof(mbc->mFiles[candidateFile].mDownloadInfo));
     }
     return MBi_BlockHeaderEnd(0xea, childMask, mbc);
 }

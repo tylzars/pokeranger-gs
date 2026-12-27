@@ -15,7 +15,7 @@ void CreateSyncWork(s32 unused) {
     if (!gSyncWork) {
         work = AllocMemory(0x253, 4);
         gSyncWork = work;
-        MI_CpuFill8(work, 0, 0x253);
+        MI_CpuFill8(work, 0, sizeof(*work));
     }
     for (i = 0; i < 8; i++) {
         gSyncWork->mAidSyncValue[i] = 0xff;

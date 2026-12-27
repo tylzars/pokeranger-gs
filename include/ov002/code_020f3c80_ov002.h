@@ -20,7 +20,7 @@ public:
     virtual s32 ResetState(s32 seqArcIndex);
     virtual BOOL IsOnState(s32 state);
     virtual BOOL HasTurnedOn();
-    virtual s32 OnTouchPressed(CFieldContext *context, s32 value1, s32 value2);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     virtual s32 GetCommuState();

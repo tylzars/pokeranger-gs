@@ -629,7 +629,7 @@ void CSkyContext::SetUnusedString(void *text) {
 }
 
 void CSkyContext::ClearUnusedString() {
-    MI_CpuFill8(mUnusedString, 0, 0x20);
+    MI_CpuFill8(mUnusedString, 0, sizeof(mUnusedString));
 }
 
 struct LoadedMessageFile *CSkyContext::LoadMessageFile(s32 fileId) {

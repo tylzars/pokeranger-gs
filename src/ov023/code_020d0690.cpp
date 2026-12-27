@@ -240,7 +240,7 @@ s8 *CWaterContext::GetEventFunctionName() {
 }
 
 void CWaterContext::ClearEventFunctionName() {
-    MI_CpuFill8(mEventFunctionName, 0, 0x20);
+    MI_CpuFill8(mEventFunctionName, 0, sizeof(mEventFunctionName));
 }
 
 void CWaterContext::StartClearEvent() {

@@ -196,7 +196,7 @@ void CDemoContext::SetUnusedString(void *string) {
 }
 
 void CDemoContext::ClearUnusedString() {
-    MI_CpuFill8(mUnusedString, 0, 0x20);
+    MI_CpuFill8(mUnusedString, 0, sizeof(mUnusedString));
 }
 
 BOOL CDemoContext::LoadMessageFile(s32 fileId) {

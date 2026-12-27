@@ -129,10 +129,10 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
 }
 
 void CFieldTargetObjectElectricFloor::SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame,
-                                                       u16 value4, u16 value5) {
+                                                       u16 placementValue4, u16 placementValue5) {
     s32 hurtEndFrame;
 
-    CFieldTargetObject::SetPlacementData(kind, restFrames, hurtFrames, startFrame, value4, value5);
+    CFieldTargetObject::SetPlacementData(kind, restFrames, hurtFrames, startFrame, placementValue4, placementValue5);
     hurtEndFrame = mPlacementValue2 + 0x1e;
     mHurtEndFrame = hurtEndFrame;
     mCycleFrameCount = hurtEndFrame + mPlacementValue1;

@@ -125,7 +125,7 @@ SendBinSender::SendBinSender(CRangerNetScene *scene, MessageFiles *messageFiles)
     mIsWaiting = FALSE;
     mEndStep = SEND_BIN_END_STEP_NONE;
     mEndAction = RANGER_NET_ACTION_NONE;
-    MI_CpuFill8(mReceiverName, 0, 0x33);
+    MI_CpuFill8(mReceiverName, 0, sizeof(mReceiverName));
     InitWork();
 }
 
@@ -138,7 +138,7 @@ SendBinSender::~SendBinSender() {
 
 void SendBinSender::InitWork() {
     mWork = (SendBinSenderWork *) AllocMemory(0x1e24, 4);
-    memset(mWork, 0, 0x1e24);
+    memset(mWork, 0, sizeof(*mWork));
     mWork->mUnused1AC0 = 1;
     mWork->mState = SEND_BIN_STATE_IDLE;
 }
@@ -384,10 +384,10 @@ u8 *SendBinSender::LoadSendBin(s32 fileId) {
     u8 *data;
     Rc4State rc4;
 
-    MI_CpuFill8(mSendBin, 0, 0x3a8);
+    MI_CpuFill8(mSendBin, 0, sizeof(mSendBin));
     CBinaryFile file;
     gBinaryFileLoadManage->Load(&file, fileId, NULL, 1);
-    memcpy(mSendBin, file.mData, 0x3a8);
+    memcpy(mSendBin, file.mData, sizeof(mSendBin));
     struct SendBinRc4Key rc4Key = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
     rc4.Init((const u8 *) &rc4Key, 0x10);
     data = mSendBin;
@@ -455,7 +455,7 @@ void SendBinSender::DecodeReceiverName() {
     s32 j;
     const s8 *ch;
 
-    MI_CpuFill8(mReceiverName, 0, 0x33);
+    MI_CpuFill8(mReceiverName, 0, sizeof(mReceiverName));
     src = (u16 *) mReceiver;
     if (!src) {
         return;

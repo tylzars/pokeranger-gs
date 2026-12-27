@@ -7,12 +7,12 @@
 #include "code_0229db68.h"
 
 static inline s32 SOCL_SocketIsCreated(SOCLSocket *socket) {
-    s32 v1 = 0;
+    s32 isCreated = 0;
 
     if (socket != 0) {
-        v1 = (socket->mStatusFlags & 1) != 0;
+        isCreated = (socket->mStatusFlags & 1) != 0;
     }
-    return v1;
+    return isCreated;
 }
 
 #ifdef __cplusplus

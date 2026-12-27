@@ -294,7 +294,7 @@ SelectFlags::SelectFlags() {
 }
 
 void SelectFlags::Clear() {
-    MI_CpuFill8(mFlags, 0, 0x20);
+    MI_CpuFill8(mFlags, 0, sizeof(mFlags));
 }
 
 BOOL SelectFlags::HasAny() {
@@ -338,15 +338,15 @@ CommuHost::CommuHost() {
 void CommuHost::Clear() {
     mChannel = 0;
     mQuestId = 0xff;
-    MI_CpuFill8(mName, 0, 0x1f);
-    MI_CpuFill8(mBssid, 0, 6);
+    MI_CpuFill8(mName, 0, sizeof(mName));
+    MI_CpuFill8(mBssid, 0, sizeof(mBssid));
 }
 
 void CommuHost::Copy(CommuHost *source) {
     mChannel = source->mChannel;
     mQuestId = source->mQuestId;
-    MI_CpuCopy8(source->mName, mName, 0x1f);
-    MI_CpuCopy8(source->mBssid, mBssid, 6);
+    MI_CpuCopy8(source->mName, mName, sizeof(mName));
+    MI_CpuCopy8(source->mBssid, mBssid, sizeof(mBssid));
 }
 
 BOOL CommuHost::IsSame(CommuHost *other) {

@@ -27,11 +27,11 @@ public:
         return (CCapturePokemon *) it->Next();
     }
 
-    class CCapturePokemon *AddActor(CActor *a1, BOOL a2) {
-        return (class CCapturePokemon *) CActorManage::AddActor(a1, a2);
+    class CCapturePokemon *AddActor(CActor *actor, BOOL isOwned) {
+        return (class CCapturePokemon *) CActorManage::AddActor(actor, isOwned);
     }
-    class CCapturePokemon *GetActor(u32 a1) {
-        return (class CCapturePokemon *) CActorManage::GetActor(a1);
+    class CCapturePokemon *GetActor(u32 index) {
+        return (class CCapturePokemon *) CActorManage::GetActor(index);
     }
 
     CCapturePokemon *FindPokemon(s32 objectId);

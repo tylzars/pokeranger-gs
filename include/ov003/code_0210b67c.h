@@ -116,8 +116,8 @@ class CSkyPlayer : public CSkyActor {
 public:
     class CDrawBlur : public CDrawable {
     public:
-        CDrawBlur(CSkyPlayer *a1) {
-            mPlayer = a1;
+        CDrawBlur(CSkyPlayer *player) {
+            mPlayer = player;
             mAfterimageCount = 0;
             MI_CpuFill8(&mAfterimages, 0, 0x180);
         }

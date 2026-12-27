@@ -72,7 +72,7 @@ CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
     mThirdValueCounter = NULL;
     mSecondTimeCounter = NULL;
     MI_CpuFill8(&mCurrentImageFiles, 0, 0x18);
-    MI_CpuFill8(mLevelCounters, 0, 0xc);
+    MI_CpuFill8(mLevelCounters, 0, sizeof(mLevelCounters));
     mMessages = &gMessageFiles;
 }
 

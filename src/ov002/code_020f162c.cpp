@@ -94,12 +94,13 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
     }
 }
 
-void CFieldTargetObjectClumbleFloor::SetPlacementData(s32 kind, s32 collapseFrames, s32 value2, u16 value3, u16 value4,
-                                                      u16 value5) {
+void CFieldTargetObjectClumbleFloor::SetPlacementData(s32 kind, s32 collapseFrames, s32 placementValue2,
+                                                      u16 placementValue3, u16 placementValue4, u16 placementValue5) {
     if (collapseFrames == 0xffff) {
         collapseFrames = 0x78;
     }
-    CFieldTargetObject::SetPlacementData(kind, collapseFrames, value2, value3, value4, value5);
+    CFieldTargetObject::SetPlacementData(kind, collapseFrames, placementValue2, placementValue3, placementValue4,
+                                         placementValue5);
 }
 
 s32 CFieldTargetObjectClumbleFloor::SetState(s32 newState, s32 seqArcIndex) {

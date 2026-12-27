@@ -26,9 +26,9 @@ public:
     void UpdateHitCircle(s32 offsetX, s32 offsetY);
 
     Vec2 GetHitCenter() {
-        struct CaptureHitCircle v1;
-        v1 = mHitCircle;
-        return v1;
+        struct CaptureHitCircle hitCircle;
+        hitCircle = mHitCircle;
+        return hitCircle;
     }
 
     /* 1d4 */ CaptureHitCircle mHitCircle;

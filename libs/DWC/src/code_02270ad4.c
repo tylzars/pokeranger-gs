@@ -33,7 +33,7 @@ s32 FillAuthPostData(struct AuthPostData *postData, DWCWiFiInfo *wifiInfo) {
     RTCTime time;
     OSOwnerInfo owner;
 
-    MI_CpuFill8(postData, 0, 0x94);
+    MI_CpuFill8(postData, 0, sizeof(*postData));
     if (wifiInfo->mAttestedUserId != 0) {
         OS_SNPrintf(postData->mUserid, 0xe, (u8 *) "%013llu", wifiInfo->mAttestedUserId);
     } else {
@@ -65,7 +65,7 @@ s32 FillAuthPostData(struct AuthPostData *postData, DWCWiFiInfo *wifiInfo) {
         owner.language = 1;
     }
     OS_SNPrintf(postData->mLang, 3, (u8 *) "%02x", owner.language);
-    MI_CpuCopy8(owner.nickName, postData->mDevname, 0x14);
+    MI_CpuCopy8(owner.nickName, postData->mDevname, sizeof(postData->mDevname));
     OS_SNPrintf(postData->mBirth, 5, (u8 *) "%02x%02x", owner.birthMonth, owner.birthDay);
     if (GetDateAndTime(&date, &time) != 0) {
         return 0;

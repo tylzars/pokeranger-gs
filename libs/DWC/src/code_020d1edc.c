@@ -15,7 +15,7 @@ void CreateShareWork(s32 context) {
     CreateShareCommandTable(context);
     work = AllocMemory(0x3d0, 4);
     gShareWork = work;
-    MI_CpuFill8(work, 0, 0x3d0);
+    MI_CpuFill8(work, 0, sizeof(*work));
     gShareWork->mUnused20 = 0x32;
     gShareWork->mContext = context;
     SeedRandomFromClock(&gShareWork->mRand);

@@ -142,11 +142,11 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
     return FALSE;
 }
 
-void CFieldTargetObjectFlyingPlate::SetPlacementData(s32 kind, s32 range, s32 speed, u16 damage, u16 value4,
-                                                     u16 value5) {
+void CFieldTargetObjectFlyingPlate::SetPlacementData(s32 kind, s32 range, s32 speed, u16 damage, u16 placementValue4,
+                                                     u16 placementValue5) {
     Vec2 *position;
 
-    CFieldTargetObject::SetPlacementData(kind, range, speed, damage, value4, value5);
+    CFieldTargetObject::SetPlacementData(kind, range, speed, damage, placementValue4, placementValue5);
     position = GetPosition();
     mStartX = position->mX;
     mStartY = position->mY;

@@ -47,7 +47,7 @@ WaterBackground::~WaterBackground() {
 
 void WaterBackground::Reset() {
     MI_CpuFill8(this, 0, 0x90);
-    MIi_CpuClear16(0, mLineScrolls, 0xc00);
+    MIi_CpuClear16(0, mLineScrolls, sizeof(mLineScrolls));
     mUnusedC98 = 0;
     mLineScrollIndex = 0;
     mFlags = 0;
@@ -128,30 +128,32 @@ void WaterBackground::UpdateAfterVBlank() {
 }
 
 void WaterBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 firstFileId __attribute__((aligned(4)));
     struct NNSG2dScreenData *screenData;
     s32 screenSize;
     s32 planes;
 
     struct BgFiles bgFiles;
-    v1 = fileId;
-    bgFiles.LoadFile(&bgFiles.mCharFile, v1, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, v1 + 1, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, v1 + 2, NULL);
+    firstFileId = fileId;
+    bgFiles.LoadFile(&bgFiles.mCharFile, firstFileId, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, firstFileId + 1, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, firstFileId + 2, NULL);
     DC_StoreAll();
     screenData = bgFiles.mScreenFile.mScreenData;
-    v1 = !screenData->mColorMode ? 0 : 1;
+    firstFileId = !screenData->mColorMode ? 0 : 1;
     screenSize = FindScreenSize(gWaterBackgroundScreenSizes, screenData->mWidth, screenData->mHeight);
     switch (bgPlane) {
         case 1:
-            reg_G2_BG1CNT =
-                (reg_G2_BG1CNT & 0x43) | (screenSize << 0xe) | (v1 << 7) | 0x200 | (mNextCharBase << 2) | 0x2000;
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (screenSize << 0xe) | (firstFileId << 7) | 0x200 |
+                            (mNextCharBase << 2) | 0x2000;
             break;
         case 2:
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (screenSize << 0xe) | (v1 << 7) | 0x400 | (mNextCharBase << 2);
+            reg_G2_BG2CNT =
+                (reg_G2_BG2CNT & 0x43) | (screenSize << 0xe) | (firstFileId << 7) | 0x400 | (mNextCharBase << 2);
             break;
         case 3:
-            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (screenSize << 0xe) | (v1 << 7) | 0x600 | (mNextCharBase << 2);
+            reg_G2_BG3CNT =
+                (reg_G2_BG3CNT & 0x43) | (screenSize << 0xe) | (firstFileId << 7) | 0x600 | (mNextCharBase << 2);
             break;
         case 0x13:
             reg_G2_BG3CNT =
@@ -165,7 +167,7 @@ void WaterBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
     bgFiles.mBg = bgPlane | (screen << 2);
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
-    if (v1 == 1 && GetBgExtPlttVramBanks() != 0) {
+    if (firstFileId == 1 && GetBgExtPlttVramBanks() != 0) {
         UploadBgFilesExtPalette((BgFilesView *) &bgFiles, 0, 0);
     } else {
         bgFiles.UploadPalette(0, 0, 0);

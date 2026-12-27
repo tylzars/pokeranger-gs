@@ -5,12 +5,12 @@
 #include "code_020680f0.h"
 
 static inline void SetBitField(u16 *attribute, int shift, int width, u32 bits) {
-    u32 v1;
+    u32 mask;
 
-    v1 = (1 << width) - 1;
-    bits &= v1;
-    v1 <<= shift;
-    *attribute &= ~v1;
+    mask = (1 << width) - 1;
+    bits &= mask;
+    mask <<= shift;
+    *attribute &= ~mask;
     *attribute |= bits << shift;
 }
 

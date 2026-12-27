@@ -35,7 +35,7 @@ s32 CreateTransferWork(s32 allocate, s32 bufferSize) {
         CreateSyncWork(isReused);
         work = AllocMemory(0x688, 4);
         gTransferState.mWork = work;
-        MI_CpuFill8(work, isReused, 0x688);
+        MI_CpuFill8(work, isReused, sizeof(*work));
         gTransferState.mWork->mRingSize = bufferSize + 0x40;
         gTransferState.mWork->mRelayState = isReused;
         gTransferState.mWork->mUnused67a = 0x1b;

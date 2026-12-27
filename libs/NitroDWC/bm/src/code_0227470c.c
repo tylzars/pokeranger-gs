@@ -272,7 +272,7 @@ s32 DWC_BM_Init(void *work) {
     s32 valid[4];
 
     pages = work;
-    MI_CpuFill8(pages, 0, 0x700);
+    MI_CpuFill8(pages, 0, sizeof(*pages));
     if (ReadNvramEntriesOffset(pages) == 0) {
         return -0x2711;
     }
@@ -280,7 +280,7 @@ s32 DWC_BM_Init(void *work) {
     if (ReadNvramEntries(pages) == FALSE) {
         return -0x2711;
     }
-    MI_CpuFill8(valid, 0, 0x10);
+    MI_CpuFill8(valid, 0, sizeof(valid));
     for (i = 0; i < 3; i++) {
         crc = MATH_CalcCRC16(pages->mCrcTable, &pages->mPages[i], 0xfe);
         if (crc == pages->mPages[i].mCrc && checkAp(&((ApPage *) pages)[i]) != FALSE) {
@@ -309,11 +309,13 @@ s32 DWC_BM_Init(void *work) {
     }
     if (valid[0] == 0) {
         initPage(pages->mPages, 0);
-        MI_CpuCopy8(pages->mPages[1].mPackedWiFiInfo, pages->mPages[0].mPackedWiFiInfo, 0xe);
+        MI_CpuCopy8(pages->mPages[1].mPackedWiFiInfo, pages->mPages[0].mPackedWiFiInfo,
+                    sizeof(pages->mPages[0].mPackedWiFiInfo));
         pages->mPages[0].mEntry.mEntrySetBits = pages->mPages[1].mEntry.mEntrySetBits;
     } else if (valid[1] == 0) {
         initPage(pages->mPages, 1);
-        MI_CpuCopy8(pages->mPages[0].mPackedWiFiInfo, pages->mPages[1].mPackedWiFiInfo, 0xe);
+        MI_CpuCopy8(pages->mPages[0].mPackedWiFiInfo, pages->mPages[1].mPackedWiFiInfo,
+                    sizeof(pages->mPages[1].mPackedWiFiInfo));
         pages->mPages[1].mEntry.mEntrySetBits = pages->mPages[0].mEntry.mEntrySetBits;
     }
     WritePackedWiFiInfo(pages->mPages[0].mPackedWiFiInfo);
@@ -321,7 +323,7 @@ s32 DWC_BM_Init(void *work) {
         initPage(pages->mPages, 2);
     }
     if (valid[3] == 0) {
-        MIi_CpuClear16(0, &pages->mPages[3], 0x100);
+        MIi_CpuClear16(0, &pages->mPages[3], sizeof(pages->mPages[3]));
     }
     dropped = 0;
     for (i = 0; i < 3; i++) {
@@ -383,12 +385,12 @@ s32 InitNvramEntries(ApPage *pages) {
     DWCi_AUTH_GetNewWiFiInfo(&info);
     packed = DWCi_BACKUPlConvWifiInfo(&info);
     for (pageIndex = 0; pageIndex < 2; pageIndex++) {
-        MI_CpuCopy8(packed, pages[pageIndex].mPackedWiFiInfo, 0xe);
+        MI_CpuCopy8(packed, pages[pageIndex].mPackedWiFiInfo, sizeof(pages[pageIndex].mPackedWiFiInfo));
     }
     return 0;
 }
 
 void initPage(ApPage *pages, s32 page) {
-    MIi_CpuClear16(0, &pages[page], 0x100);
+    MIi_CpuClear16(0, &pages[page], sizeof(pages[page]));
     pages[page].mEntry.mSetType = AP_SET_TYPE_EMPTY;
 }

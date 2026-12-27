@@ -126,10 +126,10 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 frameStep) 
         if (context->GetGauge(-1) != 0) {
             if (context->GetPlayer(-1)->mMoveState != 0) {
                 if (context->GetPlayer(-1)->mMoveState == 1) {
-                    goto l29;
+                    goto checkMenu;
                 }
             } else {
-            l29:;
+            checkMenu:;
                 if (context->mTouchFlags.mStartsMenu) {
                     context->mNextStateId = 0xd;
                     context->mNextStateArg = 0;

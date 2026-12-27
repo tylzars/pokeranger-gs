@@ -1785,7 +1785,7 @@ void CFieldContext::JumpToStartPoint(s32 mapId, s32 startPoint, CCommuDataManage
 
     PrepareMapChange(mapId);
     params = (GetMapParams());
-    MIi_CpuClearFast(0, params, 0xac);
+    MIi_CpuClearFast(0, params, sizeof(*params));
     CFieldMapDataManage *mapDataManage = &gFieldMapDataManage;
     mapDataManage->ReadMapData(mapId, startPoint, params);
     objectIdBase = mapId << 0x10;
@@ -1802,7 +1802,7 @@ void CFieldContext::JumpToPosition(s32 mapId, s32 x, s32 y, u16 angle, s32 commu
 
     fieldContext->PrepareMapChange(mapId);
     params = (fieldContext->GetMapParams());
-    MIi_CpuClearFast(0, params, 0xac);
+    MIi_CpuClearFast(0, params, sizeof(*params));
     gFieldMapDataManage.ReadMapDataWrapper(mapId, params);
     params->mStartX = x;
     params->mStartY = y;
@@ -1825,7 +1825,7 @@ void CFieldContext::JumpToChapterStart(s32 chapter) {
     UnloadChapterFiles();
     LoadChapterFiles(chapter);
     params = (GetMapParams());
-    MIi_CpuClearFast(0, params, 0xac);
+    MIi_CpuClearFast(0, params, sizeof(*params));
     gFieldMapDataManage.ReadMapDataWrapper(chapterRow->mMapId, params);
     params->mStartX = chapterRow->mX;
     params->mStartY = chapterRow->mY;
@@ -1895,7 +1895,7 @@ s8 *CFieldContext::GetScriptFunction() {
 }
 
 void CFieldContext::ClearScriptFunction() {
-    MI_CpuFill8(mScriptFunction, 0, 0x20);
+    MI_CpuFill8(mScriptFunction, 0, sizeof(mScriptFunction));
     mScriptUsesFade = TRUE;
 }
 

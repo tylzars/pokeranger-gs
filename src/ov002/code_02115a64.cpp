@@ -200,7 +200,7 @@ s32 CCommuWaitingRoomState::UpdateExitFade(CFieldContext *context, CCommuDataMan
         if (dataManager->IsDisconnected()) {
             gCommuData.mExitKind = 1;
         } else if (!dataManager->GetAid() && dataManager->CountConnected() <= 1) {
-            goto l1;
+            goto disconnect;
         }
         sceneId = mExitSceneId;
         if (context->mNextSceneId < 0) {
@@ -208,7 +208,7 @@ s32 CCommuWaitingRoomState::UpdateExitFade(CFieldContext *context, CCommuDataMan
         }
         return 1;
     }
-l1:
+disconnect:
     mState = COMMU_ROOM_STATE_DISCONNECT;
     return 1;
 }

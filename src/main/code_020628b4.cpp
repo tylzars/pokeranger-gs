@@ -285,7 +285,7 @@ s32 BackupSlotBuffer::LoadEncrypted(void **data) {
     }
     u8 *body = (u8 *) &mBody;
     s8 checksum[4];
-    MI_CpuFill8(checksum, 0, 4);
+    MI_CpuFill8(checksum, 0, sizeof(checksum));
     for (s32 i = 0; i < bodySize; i += 4) {
         u8 *word = body + i;
         for (s32 j = 0; j < 4; j++) {

@@ -417,8 +417,8 @@ public:
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
-    static void operator delete(void *a1) {
-        delete a1;
+    static void operator delete(void *memory) {
+        delete memory;
     }
     void EnableButtonBlend(s32 screen, s32 componentId);
     void DisableButtonBlend(s32 screen, s32 componentId);

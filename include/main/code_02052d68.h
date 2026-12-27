@@ -113,13 +113,13 @@ public:
         mIsRotatedToMotion = isRotatedToMotion;
     }
 
-    void SetDropMotion(struct Vec2 a1, s32 a2, s32 a3, s32 a4) {
+    void SetDropMotion(struct Vec2 position, s32 offsetX, s32 height, s32 frameCount) {
         mMotionKind = EFFECT_MOTION_DROP;
-        mMotionParams.mDrop.mX = a1.mX;
-        mMotionParams.mDrop.mY = a1.mY;
-        mMotionParams.mDrop.mOffsetX = a2;
-        mMotionParams.mDrop.mHeight = a3;
-        mMotionParams.mDrop.mFrameCount = a4;
+        mMotionParams.mDrop.mX = position.mX;
+        mMotionParams.mDrop.mY = position.mY;
+        mMotionParams.mDrop.mOffsetX = offsetX;
+        mMotionParams.mDrop.mHeight = height;
+        mMotionParams.mDrop.mFrameCount = frameCount;
     }
 
     virtual ~CPokemonSkill();

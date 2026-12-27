@@ -12,36 +12,36 @@ inline u32 GetMaxU32() {
 }
 
 inline u32 GetMaxBlockCount() {
-    static u32 v1 = GetMaxU32() / 4 - 1;
-    return v1;
+    static u32 maxCount = GetMaxU32() / 4 - 1;
+    return maxCount;
 }
 
 inline u32 GetMaxDequeSize() {
-    static u32 v1 = GetMaxU32() - 0x1ff;
-    return v1;
+    static u32 maxSize = GetMaxU32() - 0x1ff;
+    return maxSize;
 }
 
 inline s32 *NewDequeBlock() {
-    s32 *v1 = (s32 *) operator new(0x400);
-    if (!v1) {
+    s32 *block = (s32 *) operator new(0x400);
+    if (!block) {
         printf("Memory allocation failure");
         abort();
     }
-    return v1;
+    return block;
 }
 
 inline u32 GetMaxBlockCountTwin() {
-    static u32 v1 = GetMaxU32() / 4 - 1;
-    return v1;
+    static u32 maxCount = GetMaxU32() / 4 - 1;
+    return maxCount;
 }
 
 inline s32 **NewBlockArray(u32 count) {
-    s32 **v1 = (s32 **) operator new(count << 2);
-    if (!v1) {
+    s32 **blocks = (s32 **) operator new(count << 2);
+    if (!blocks) {
         printf("Memory allocation failure");
         abort();
     }
-    return v1;
+    return blocks;
 }
 
 #pragma explicit_zero_data reset

@@ -89,4 +89,4 @@ BOOL IsSquareOnScreen(struct Vec2 *cameraPos, struct Vec2 *worldPos, s32 halfSiz
 void NNS_G2dUnpackNCG(NNSG2dCharacterData *charData);
 extern "C" u32 RunIfRomReadsDiffer(void (*a)(), void (*b)(), s32 c);
 extern "C" u32 RunUnlessListedConsole(void (*a)(), void (*b)(), s32 c);
-extern "C" u32 RunAlways(void (*a0)(), void (*a1)(), s32 a2);
+extern "C" u32 RunAlways(void (*function)(), void (*argument)(), s32 secondArgument);

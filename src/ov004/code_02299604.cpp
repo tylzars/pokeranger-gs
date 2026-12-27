@@ -51,23 +51,23 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
     request = NULL;
     if (method != HTTP_METHOD_GET && method != HTTP_METHOD_POST && method != HTTP_METHOD_HEAD) {
         gHttpError = HTTP_ERROR_PARAM;
-        goto l1;
+        goto failed;
     }
     if (bodySize == 0) {
         gHttpError = HTTP_ERROR_PARAM;
-        goto l1;
+        goto failed;
     }
     request = (struct HttpRequest *) gHttpAlloc(sizeof(struct HttpRequest), 4);
     if (request == NULL) {
         gHttpError = HTTP_ERROR_ALLOC;
-        goto l1;
+        goto failed;
     }
     ClearHttpMemory(request, sizeof(struct HttpRequest));
     response = (struct HttpResponse *) gHttpAlloc(sizeof(struct HttpResponse), 4);
     request->mResponse = response;
     if (response == NULL) {
         gHttpError = HTTP_ERROR_ALLOC;
-        goto l1;
+        goto failed;
     }
     ClearHttpMemory(response, sizeof(struct HttpResponse));
     request->mResponse->mBody = body;
@@ -75,14 +75,14 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
     urlLength = GetHttpStringLength(url);
     if (urlLength <= 7) {
         gHttpError = HTTP_ERROR_URL;
-        goto l1;
+        goto failed;
     }
     schemeLength = 7;
     request->mPort = 0x50;
     if (CompareHttpStringNoCase(url, "http://", schemeLength) != 0) {
         if (CompareHttpStringNoCase(url, "https://", 8) != 0) {
             gHttpError = HTTP_ERROR_URL;
-            goto l1;
+            goto failed;
         }
         request->mUseSsl = TRUE;
         request->mPort = 0x1bb;
@@ -92,7 +92,7 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
     hostPart = url + schemeLength;
     if (urlLength <= 0) {
         gHttpError = HTTP_ERROR_URL;
-        goto l1;
+        goto failed;
     }
     pos = 0;
     escapesOrPos = pos;
@@ -105,7 +105,7 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
             hexLeft--;
             if (escapedChr < 0) {
                 gHttpError = HTTP_ERROR_URL;
-                goto l1;
+                goto failed;
             }
             if (escapedChr == 0x2f) {
                 escapesOrPos--;
@@ -119,13 +119,13 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
     }
     if (hexLeft != 0) {
         gHttpError = HTTP_ERROR_URL;
-        goto l1;
+        goto failed;
     }
     urlCopy = (char *) gHttpAlloc(schemeLength + urlLength - (escapesOrPos << 1) + 1, 4);
     request->mUrl = urlCopy;
     if (urlCopy == NULL) {
         gHttpError = HTTP_ERROR_ALLOC;
-        goto l1;
+        goto failed;
     }
     CopyHttpData(urlCopy, url, schemeLength);
     escapesOrPos = 0;
@@ -185,7 +185,7 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
                 port = request->mPort;
             } else if (port > 0xffff) {
                 gHttpError = HTTP_ERROR_URL;
-                goto l1;
+                goto failed;
             }
             request->mPort = (u16) port;
         }
@@ -195,13 +195,13 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
         request->mHttpsState = (struct HttpsState *) gHttpAlloc(sizeof(struct HttpsState), 4);
         if (request->mHttpsState == NULL) {
             gHttpError = HTTP_ERROR_ALLOC;
-            goto l1;
+            goto failed;
         }
         ClearHttpMemory(request->mHttpsState, sizeof(struct HttpsState));
         request->mHttpsState->mHost = (s8 *) gHttpAlloc(hostLength + 1, 4);
         if (request->mHttpsState->mHost == NULL) {
             gHttpError = HTTP_ERROR_ALLOC;
-            goto l1;
+            goto failed;
         }
         CopyHttpData(request->mHttpsState->mHost, request->mUrl + schemeLength, hostLength);
         request->mHttpsState->mHost[hostLength] = 0;
@@ -212,7 +212,7 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
     request->mCallback = callback;
     return request;
 
-l1:
+failed:
     if (request != NULL) {
         httpsState = request->mHttpsState;
         if (httpsState != NULL) {

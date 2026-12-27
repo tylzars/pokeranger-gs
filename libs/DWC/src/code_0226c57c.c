@@ -28,9 +28,9 @@ void SetSpecifiedApWithPostalCode(const u8 *ssid, const u8 *wepKey, s32 wepMode,
 
     hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     if (postalCode != 0) {
-        MI_CpuCopy8(postalCode, hold->mPostalCode, 0xa);
+        MI_CpuCopy8(postalCode, hold->mPostalCode, sizeof(hold->mPostalCode));
     } else {
-        MI_CpuFill8(hold->mPostalCode, 0, 0xa);
+        MI_CpuFill8(hold->mPostalCode, 0, sizeof(hold->mPostalCode));
     }
     hold->mSpecifiedApType = apType;
     SetSpecifiedAp(ssid, wepKey, wepMode);

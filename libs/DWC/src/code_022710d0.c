@@ -310,7 +310,7 @@ void ReleaseHttp(struct Http *httpContext) {
         freeFunc("FREE http->lowsendbuf", httpContext->mLowSendBuffer, 0);
         httpContext->mLowSendBuffer = NULL;
     }
-    MI_CpuFill8(httpContext, 0, 0x1c14);
+    MI_CpuFill8(httpContext, 0, sizeof(*httpContext));
 }
 
 s32 DWCi_Http_WriteBasicHeader(struct Http *http) {
@@ -478,7 +478,7 @@ s32 DWCi_Http_SetHostinfo(struct Http *http, const char *url) {
     if (strlen(url) >= 0x100) {
         return 0;
     }
-    strncpy(http->mUrl, url, 0x100);
+    strncpy(http->mUrl, url, sizeof(http->mUrl));
     if (strlen(url) != strlen(http->mUrl)) {
         return 0;
     }

@@ -63,8 +63,8 @@ class CActor {
 public:
     class CDrawImp : public CDrawable {
     public:
-        CDrawImp(CActor *a1)
-            : mActor(a1), mX(0), mY(0), mScaleX(0x1000), mScaleY(0x1000), mAlpha(0x1f), mPaletteNumber(-1), mCell(0),
+        CDrawImp(CActor *actor)
+            : mActor(actor), mX(0), mY(0), mScaleX(0x1000), mScaleY(0x1000), mAlpha(0x1f), mPaletteNumber(-1), mCell(0),
               mPlainCell(0), mVramBlock(0), mColor(0x7fff), mOutlineColor(0x7fff), mDrawFlags(0), mOwnsTexture(0),
               mPolygonId(0) {
             mAngle = 0;

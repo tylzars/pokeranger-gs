@@ -1055,7 +1055,7 @@ void CSkyEnemyObject::UpdatePlayerNearSide() {
 }
 
 void CSkyEnemyObject::StartScriptFunction(void *name) {
-    MI_CpuFill8(mScriptFunctionName, 0, 0x20);
+    MI_CpuFill8(mScriptFunctionName, 0, sizeof(mScriptFunctionName));
     MI_CpuCopy8(name, mScriptFunctionName, GetStringLength(name));
     mFlags = mFlags | SKY_ENEMY_HAS_SCRIPT;
     StartScript();

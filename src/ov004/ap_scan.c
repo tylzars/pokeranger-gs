@@ -40,7 +40,7 @@ void ReleaseApScan(void) {
 }
 
 BOOL InitApScan(void) {
-    MIi_CpuClear16(0, gApScan->mEntries, 0x348);
+    MIi_CpuClear16(0, gApScan->mEntries, sizeof(gApScan->mEntries));
     if (WM_Initialize(gApScan, ApScanCallback, 3) != WIRELESS_RESULT_OCCUPIED) {
         return FALSE;
     }
@@ -128,7 +128,7 @@ void StoreApScanEntries(WMStartScanExCallback *scanResult) {
     s32 elementIndex;
     s32 elementCount;
 
-    DC_InvalidateRange(gApScan->mScanBuf, 0x400);
+    DC_InvalidateRange(gApScan->mScanBuf, sizeof(gApScan->mScanBuf));
     for (descIndex = 0; descIndex < scanResult->mBssDescCount; descIndex++) {
         bssDesc = scanResult->mBssDesc[descIndex];
         if (bssDesc->mSsid[0] != 0 && bssDesc->mGameInfoLength == 0) {
@@ -147,8 +147,8 @@ void StoreApScanEntries(WMStartScanExCallback *scanResult) {
                     return;
                 }
             }
-            MI_CpuCopy8(bssDesc->mBssid, entries[entryIndex].mBssid, 6);
-            MI_CpuCopy8(bssDesc->mSsid, entries[entryIndex].mSsid, 0x20);
+            MI_CpuCopy8(bssDesc->mBssid, entries[entryIndex].mBssid, sizeof(entries[entryIndex].mBssid));
+            MI_CpuCopy8(bssDesc->mSsid, entries[entryIndex].mSsid, sizeof(entries[entryIndex].mSsid));
             entries[entryIndex].mLinkLevel = scanResult->mLinkLevel[descIndex];
             if ((bssDesc->mCapaInfo & AP_SCAN_CAPA_INFO_ENCRYPTED) == 0) {
                 entries[entryIndex].mCapaLevel = AP_CAPA_LEVEL_NOT_ENCRYPTED;

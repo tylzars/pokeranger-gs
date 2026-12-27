@@ -52,7 +52,7 @@ s32 UpdateInetConnect(struct InetConnect *work) {
 }
 
 s32 _ZN5CHeap5AllocEii();
-s32 _ZN5CHeap4FreeEPv(void *heap, void *a1);
+s32 _ZN5CHeap4FreeEPv(void *heap, void *block);
 
 void *AllocDwcMemory(s32 name, s32 size, s32 align) {
     OSIntrMode intrMode;
@@ -87,7 +87,7 @@ s32 DWC_AC_Create(struct DWCACConfig *config) {
     s32 result;
 
     gAutoConnectMemoryBlocks.mHold = config->mAlloc(1, 0x24);
-    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mHold, 0x24);
+    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mHold, sizeof(*gAutoConnectMemoryBlocks.mHold));
     hold = gAutoConnectMemoryBlocks.mHold;
     hold->mAlloc = config->mAlloc;
     hold->mFree = config->mFree;
@@ -98,10 +98,10 @@ s32 DWC_AC_Create(struct DWCACConfig *config) {
     gAutoConnectMemoryBlocks.mWcmBuffer = DWCi_AC_Alloc(2, 0x2300);
     gAutoConnectMemoryBlocks.mSocConfig = DWCi_AC_Alloc(4, 0x58);
     gAutoConnectMemoryBlocks.mNetcheckParam = DWCi_AC_Alloc(8, 0xc);
-    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWork, 0xd18);
-    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWcmBuffer, 0x2300);
-    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mSocConfig, 0x58);
-    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);
+    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWork, sizeof(*gAutoConnectMemoryBlocks.mWork));
+    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWcmBuffer, sizeof(*gAutoConnectMemoryBlocks.mWcmBuffer));
+    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mSocConfig, sizeof(*gAutoConnectMemoryBlocks.mSocConfig));
+    MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mNetcheckParam, sizeof(*gAutoConnectMemoryBlocks.mNetcheckParam));
     work = gAutoConnectMemoryBlocks.mWork;
     work->mDmaNo = config->mDmaNo;
     work->mPowerMode = config->mPowerMode;

@@ -321,7 +321,7 @@ void CCommuCaptureScene::ReceiveRecordsAsHost() {
                 GetCommuDataManagerTwin();
                 playerRecords = &gCaptureCommandManage->mPlayerRecords[0];
                 GetCommuDataManagerTwin();
-                MI_CpuCopy8(memberData->mPlayerRecord, &playerRecords[i], 0xc);
+                MI_CpuCopy8(memberData->mPlayerRecord, &playerRecords[i], sizeof(playerRecords[i]));
             }
         }
     }
@@ -344,7 +344,7 @@ void CCommuCaptureScene::ReceiveRecordsAsMember() {
             GetCommuDataManagerTwin();
             playerRecords = gCaptureCommandManage->mPlayerRecords;
             GetCommuDataManagerTwin();
-            MI_CpuCopy8(memberData->mPlayerRecord, &playerRecords[i], 0xc);
+            MI_CpuCopy8(memberData->mPlayerRecord, &playerRecords[i], sizeof(playerRecords[i]));
             GetCommuDataManagerTwin();
             aidDataManager = GetCommuDataManagerTwin();
             if (i == (GetPlayerCommandOtherTwin(aidDataManager->GetAid())->mArg & 0xff)) {
@@ -360,7 +360,8 @@ void CCommuCaptureScene::ReceiveRecordsAsMember() {
                 }
                 recordManage = gCaptureCommandManage;
                 GetCommuDataManagerTwin();
-                MI_CpuCopy8(&GetCaptureLeaderData(i)->mDamage, recordManage->mPokemonRecords, 0x14);
+                MI_CpuCopy8(&GetCaptureLeaderData(i)->mDamage, recordManage->mPokemonRecords,
+                            sizeof(*recordManage->mPokemonRecords));
             }
         }
     }
@@ -375,11 +376,14 @@ void CCommuCaptureScene::SendOwnRecords() {
     dataManager = GetCommuDataManagerTwin();
     aid = dataManager->GetAid();
     GetCommuDataManagerTwin();
-    MI_CpuCopy8(&commandManage->mPendingTarget, GetCaptureHeader(aid)->mPendingCommandData, 4);
+    MI_CpuCopy8(&commandManage->mPendingTarget, GetCaptureHeader(aid)->mPendingCommandData,
+                sizeof(GetCaptureHeader(aid)->mPendingCommandData));
     GetCommuDataManagerTwin();
-    MI_CpuCopy8(&commandManage->mPlayerRecords[aid], GetCaptureMemberData(aid)->mPlayerRecord, 0xc);
+    MI_CpuCopy8(&commandManage->mPlayerRecords[aid], GetCaptureMemberData(aid)->mPlayerRecord,
+                sizeof(GetCaptureMemberData(aid)->mPlayerRecord));
     GetCommuDataManagerTwin();
-    MI_CpuCopy8(commandManage->mPokemonRecords, &GetCaptureLeaderData(aid)->mDamage, 0x14);
+    MI_CpuCopy8(commandManage->mPokemonRecords, &GetCaptureLeaderData(aid)->mDamage,
+                sizeof(*commandManage->mPokemonRecords));
 }
 
 #pragma opt_propagation off

@@ -15,13 +15,13 @@ extern "C" {
 }
 #endif
 
-s32 NopLinkError(s32 a0);
-void NopLinkState(s32 a0);
-void NopLinkPacket(struct LinkPacket *a0);
-s32 RequestLinkSetData(void *a0, s32 a1, u16 a2);
+s32 NopLinkError(s32 error);
+void NopLinkState(s32 state);
+void NopLinkPacket(struct LinkPacket *packet);
+s32 RequestLinkSetData(void *data, s32 size, u16 port);
 s32 RequestLinkEnable(void);
 s32 RequestLinkDisable(void);
-s32 RequestLinkMeasureChannel(s32 a0);
+s32 RequestLinkMeasureChannel(s32 channel);
 s32 RequestLinkStartScan(void);
 s32 RequestLinkPowerOff(void);
 s32 RequestLinkReset(void);

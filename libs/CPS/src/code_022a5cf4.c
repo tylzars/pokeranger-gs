@@ -112,7 +112,7 @@ void ParseAnswerMessage(HttpsState *httpsState, u8 *cursor) {
     u8 reusedEntry;
     u8 *fieldCursor;
 
-    MI_CpuCopy8(cursor + 2, httpsState->mAnswerBlock, 0x20);
+    MI_CpuCopy8(cursor + 2, httpsState->mAnswerBlock, sizeof(httpsState->mAnswerBlock));
     reusedEntry = httpsState->mReusedEntry;
     fieldCursor = cursor + 0x22;
     cursor = (u8 *) cursor + 0x23;

@@ -28,13 +28,13 @@ static inline BOOL ShouldAnmCtrlMoveNext_(struct NNSG2dAnimController *animCtrl)
 }
 
 static inline BOOL IsAnimPastEnd(struct NNSG2dAnimController *animCtrl) {
-    NNSG2dAnimFrameData *v1;
+    NNSG2dAnimFrameData *current;
 
-    v1 = animCtrl->mPCurrent;
+    current = animCtrl->mPCurrent;
     if (((animCtrl->mSpeed > 0) ^ animCtrl->mReverse) != 0) {
-        return v1 >= animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mNumFrames;
+        return current >= animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mNumFrames;
     }
-    return v1 <= animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mLoopStartFrameIdx - 1;
+    return current <= animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mLoopStartFrameIdx - 1;
 }
 
 #ifdef __cplusplus

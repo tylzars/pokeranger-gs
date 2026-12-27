@@ -481,7 +481,7 @@ void PrintApListEntryText(s32 entryIndex, s32 row) {
     if (textLength <= 0x10) {
         yPos += 6;
     }
-    MI_CpuFill8(lineText, 0, 0x22);
+    MI_CpuFill8(lineText, 0, sizeof(lineText));
     lineLength = textLength <= 0x10 ? textLength : 0x10;
     for (charIndex = 0; charIndex < lineLength; charIndex++) {
         lineText[charIndex] = gApList->mEntries[entryIndex].mSsid[charIndex];
@@ -490,7 +490,7 @@ void PrintApListEntryText(s32 entryIndex, s32 row) {
     if (textLength <= 0x10) {
         return;
     }
-    MI_CpuFill8(lineText, 0, 0x22);
+    MI_CpuFill8(lineText, 0, sizeof(lineText));
     lineLength = textLength - 0x10;
     for (charIndex = 0; charIndex < lineLength; charIndex++) {
         lineText[charIndex] = gApList->mEntries[entryIndex].mSsid[charIndex + 0x10];

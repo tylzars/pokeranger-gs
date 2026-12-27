@@ -135,8 +135,8 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mMultiPlayLevelPoints = 0;
     GetSaveBlock()->mMultiPlayLevelPointsKey = 0;
     GetSaveBlock()->mMultiPartnerThirdValue = 0xf;
-    MI_CpuFill8(GetSaveBlock()->mDictionaryQuestStates, 0, 0x1e);
-    MI_CpuFill8(GetSaveBlock()->mDictionaryEntryStates, 0, 0x14);
+    MI_CpuFill8(GetSaveBlock()->mDictionaryQuestStates, 0, sizeof(GetSaveBlock()->mDictionaryQuestStates));
+    MI_CpuFill8(GetSaveBlock()->mDictionaryEntryStates, 0, sizeof(GetSaveBlock()->mDictionaryEntryStates));
     GetSaveBlock()->mIsDownloadMission = FALSE;
     for (index = 0; index < 0x1f; index++) {
         GetSaveBlock()->mDrawnLineLengths[index] = 0;
@@ -250,7 +250,7 @@ void SaveData::GetNextScriptFunction(char *name) {
 
 void SaveData::ClearNextScriptFunction() {
 
-    MI_CpuFill8(GetSaveBlock()->mNextScriptFunction, 0, 0x20);
+    MI_CpuFill8(GetSaveBlock()->mNextScriptFunction, 0, sizeof(GetSaveBlock()->mNextScriptFunction));
     for (u32 i = 0; i < 0x20; i++) {
         GetSaveBlock()->mNextScriptFunctionKey[i] = RandomBelow(0xff);
         GetSaveBlock()->mNextScriptFunction[i] ^= GetSaveBlock()->mNextScriptFunctionKey[i];

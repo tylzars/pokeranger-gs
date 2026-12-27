@@ -61,7 +61,7 @@ void GetArcFileId(FSFileID *fileIdOut);
 }
 #endif
 
-u32 GetArcFileOffset(u32 a0);
+u32 GetArcFileOffset(u32 fileId);
 #ifdef __cplusplus
 extern "C" {
 #endif

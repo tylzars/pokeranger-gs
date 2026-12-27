@@ -12,7 +12,8 @@ public:
     virtual ~CFieldTargetObjectThrowRock();
     virtual void Update(s32 frames);
     virtual s32 UpdateTargetObject(s32 frames);
-    virtual void SetPlacementData(s32 kind, s32 waitFrames, s32 speed, u16 damage, u16 value4, u16 value5);
+    virtual void SetPlacementData(s32 kind, s32 waitFrames, s32 speed, u16 damage, u16 placementValue4,
+                                  u16 placementValue5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     BOOL CheckFlightEnd(CFieldContext *context);
@@ -28,7 +29,8 @@ public:
     virtual ~CFieldTargetObjectMagmaFloor();
     virtual void Update(s32 frames);
     virtual s32 UpdateTargetObject(s32 frames);
-    virtual void SetPlacementData(s32 kind, s32 width, s32 height, u16 damage, u16 value4, u16 value5);
+    virtual void SetPlacementData(s32 kind, s32 width, s32 height, u16 damage, u16 placementValue4,
+                                  u16 placementValue5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     void UpdateState(CFieldContext *context);

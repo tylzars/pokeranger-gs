@@ -119,9 +119,9 @@ CMultiPlayQuestResultScene::CMultiPlayQuestResultScene()
     mStateFrames = 0;
     mWaitFrameCount = 0;
     mIsSkippable = FALSE;
-    MI_CpuFill8(mMemberActors, 0, 0x10);
-    MI_CpuFill8(mMemberPositions, 0, 0x20);
-    MI_CpuFill8(mMemberAids, 0, 0x10);
+    MI_CpuFill8(mMemberActors, 0, sizeof(mMemberActors));
+    MI_CpuFill8(mMemberPositions, 0, sizeof(mMemberPositions));
+    MI_CpuFill8(mMemberAids, 0, sizeof(mMemberAids));
     self->mMemberPositions[0] = -0x28;
     self->mMemberPositions[1] = -0xa;
     self->mMemberPositions[2] = 0x28;

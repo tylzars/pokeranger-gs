@@ -121,7 +121,7 @@ s32 CreateSvcLoc(void *(*alloc)(char *, s32), void (*freeFunc)(char *, void *, s
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    MI_CpuFill8(gSvcLocWork, 0, 0x1c20);
+    MI_CpuFill8(gSvcLocWork, 0, sizeof(*gSvcLocWork));
     gSvcLocWork->mAlloc = alloc;
     gSvcLocWork->mFree = freeFunc;
     return 1;

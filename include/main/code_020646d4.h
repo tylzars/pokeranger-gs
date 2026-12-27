@@ -244,43 +244,43 @@ static inline s32 GetCharCode(s8 character) {
 }
 
 static inline s32 TakeCharCode(const s8 *&name) {
-    s32 v1;
+    s32 charCode;
 
-    v1 = GetCharCode(*name);
-    if (v1 != 0) {
+    charCode = GetCharCode(*name);
+    if (charCode != 0) {
         name++;
     }
-    return v1;
+    return charCode;
 }
 
 static inline s32 TakeNameWord(const s8 *&name) {
-    s32 v1;
+    s32 word;
 
-    v1 = TakeCharCode(name);
-    v1 *= 0x28;
-    v1 += TakeCharCode(name);
-    v1 *= 0x28;
-    v1 += TakeCharCode(name);
-    v1 *= 0x28;
-    v1 += TakeCharCode(name);
-    v1 *= 0x28;
-    v1 += TakeCharCode(name);
-    v1 *= 0x28;
-    v1 += TakeCharCode(name);
-    return v1;
+    word = TakeCharCode(name);
+    word *= 0x28;
+    word += TakeCharCode(name);
+    word *= 0x28;
+    word += TakeCharCode(name);
+    word *= 0x28;
+    word += TakeCharCode(name);
+    word *= 0x28;
+    word += TakeCharCode(name);
+    word *= 0x28;
+    word += TakeCharCode(name);
+    return word;
 }
 
 struct ScriptNameWords {
-    ScriptNameWords(const s8 *a1) {
-        SetFromName(a1);
+    ScriptNameWords(const s8 *name) {
+        SetFromName(name);
     }
 
     void SetFromName(const s8 *name) {
-        s32 *v1;
+        s32 *word;
 
-        v1 = &mFirstWord;
-        *v1++ = TakeNameWord(name);
-        *v1 = TakeNameWord(name);
+        word = &mFirstWord;
+        *word++ = TakeNameWord(name);
+        *word = TakeNameWord(name);
     }
 
     /* 0 */ s32 mFirstWord;

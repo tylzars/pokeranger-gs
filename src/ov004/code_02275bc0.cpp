@@ -25,7 +25,7 @@ void DWC_ConnectInetAsync(void) {
         if (control->mState != 1) {
             return;
         }
-        MI_CpuFill8(&config, 0, 0xc);
+        MI_CpuFill8(&config, 0, sizeof(config));
         configControl = gInetGlobals.mInetControl;
         config.mDmaNo = configControl->mDmaNo;
         config.mPowerMode = configControl->mPowerMode;
@@ -289,7 +289,7 @@ BOOL ReadApInfo(struct ApInfo *apInfo) {
     u16 essidLength;
     u8 postalCode[10];
 
-    MI_CpuFill8(apInfo, 0, 0x3c);
+    MI_CpuFill8(apInfo, 0, sizeof(*apInfo));
     apInfo->mPostalCodeDigit = 0xff;
     if (DWC_GetInetStatus() != 4) {
         return FALSE;

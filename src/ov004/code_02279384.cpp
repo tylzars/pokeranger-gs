@@ -242,7 +242,7 @@ s32 CopyEssidScanRecords(WMBssDesc *records, s32 maxCount) {
                 if (recordIndex >= maxCount) {
                     break;
                 }
-                MIi_CpuCopy32(WCM_PointApList(recordIndex), cursor, 0xc0);
+                MIi_CpuCopy32(WCM_PointApList(recordIndex), cursor, sizeof(*cursor));
                 recordIndex++;
                 cursor++;
             } while (recordIndex < count);
@@ -278,7 +278,7 @@ BOOL StartEssidSearch(const u8 *address, const u8 *essid, s32 essidLength, s32 o
         }
         gEssidSearchEssid = gEssidSearchEssidBytes;
     } else {
-        MI_CpuFill8(gEssidSearchEssidBytes, 0xff, 0x20);
+        MI_CpuFill8(gEssidSearchEssidBytes, 0xff, sizeof(gEssidSearchEssidBytes));
         gEssidSearchEssid = (u8 *) WCM_Essid_Any;
     }
     if (gEssidWcmState == EXCHANGE_WCM_STATE_IDLE) {
@@ -354,7 +354,7 @@ BOOL ConnectEssidToEntry(WMBssDesc *entry, WCMWepDesc *wepDesc, s32 option) {
     } else {
         MI_CpuFill8(gEssidConnectBlock, 0, 0x50);
     }
-    MIi_CpuCopy32(entry, gEssidConnectRecord, 0xc0);
+    MIi_CpuCopy32(entry, gEssidConnectRecord, sizeof(*gEssidConnectRecord));
     if (StartEssidReturnToIdle() == TRUE) {
         gEssidWcmState = EXCHANGE_WCM_STATE_CONNECT_PENDING;
         OS_RestoreInterrupts(savedInterrupts);

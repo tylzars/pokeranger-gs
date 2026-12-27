@@ -37,7 +37,7 @@ void CCommuDataManager::Reset() {
     s32 unusedThird;
     s32 unusedFourth;
 
-    MI_CpuFill8(&gCommuData, 0, 0x126c);
+    MI_CpuFill8(&gCommuData, 0, sizeof(gCommuData));
     for (s32 i = 0; i < 4; i++) {
         gCommuData.mPlayers[i].mPacketCounter = -1;
         gCommuData.mPlayers[i].mShownArea = 0xff;
@@ -225,7 +225,8 @@ void CCommuDataManager::UnpackPackets() {
                         break;
                     case 6:
                     case 7:
-                        MIi_CpuCopyFast(&packet->mCapture, &gCommuData.mParentInfos[i], 0x2c);
+                        MIi_CpuCopyFast(&packet->mCapture, &gCommuData.mParentInfos[i],
+                                        sizeof(gCommuData.mParentInfos[i]));
                         gCommuData.mCapturePlayers[i].mPayload.mHeader.mCaptureTarget =
                             gCommuData.mPlayerCommands[ownAid].mArg;
                         break;

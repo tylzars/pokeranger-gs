@@ -88,7 +88,7 @@ void reset_network_vars(u32 reason) {
     if (!hadAddress) {
         return;
     }
-    MI_CpuFill8(gArpCache, 0, 0x60);
+    MI_CpuFill8(gArpCache, 0, sizeof(gArpCache));
     for (thread = OSi_ThreadInfo.mListHead; thread != NULL; thread = thread->mNext) {
         socket = thread->mSpecific[0];
         if (socket != NULL && socket->mThread != NULL) {
@@ -506,13 +506,13 @@ void send_arprequest(u32 address) {
 
     MI_CpuFill8(&frame, 0, sizeof(frame));
     MI_CpuFill8(&frame, 0xff, 6);
-    MI_CpuCopy8(CPSMyMac, frame.mSourceMac, 6);
+    MI_CpuCopy8(CPSMyMac, frame.mSourceMac, sizeof(frame.mSourceMac));
     frame.mFrameType = 0x608;
     frame.mHardwareType = 1;
     frame.mProtocolType = 8;
     frame.mAddressLengths = 0x406;
     frame.mOpcode = 1;
-    MI_CpuCopy8(CPSMyMac, frame.mSenderMac, 6);
+    MI_CpuCopy8(CPSMyMac, frame.mSenderMac, sizeof(frame.mSenderMac));
     myIp = CPSMyIp;
     frame.mSenderIpHigh = ((u16) (myIp >> 16) >> 8) | ((u16) (myIp >> 16) << 8);
     frame.mSenderIpLow = ((u16) myIp >> 8) | ((u16) myIp << 8);
@@ -556,7 +556,7 @@ void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry) {
     for (index = 0; index < 8; index++) {
         if (address == gArpCache[index].mIp) {
             gArpCache[index].mWhen = now;
-            MI_CpuCopy8(mac, gArpCache[index].mMac, 6);
+            MI_CpuCopy8(mac, gArpCache[index].mMac, sizeof(gArpCache[index].mMac));
             return;
         }
     }
@@ -575,7 +575,7 @@ void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry) {
             entry++;
         }
         gArpCache[victimIndex].mIp = address;
-        MI_CpuCopy8(mac, gArpCache[victimIndex].mMac, 6);
+        MI_CpuCopy8(mac, gArpCache[victimIndex].mMac, sizeof(gArpCache[victimIndex].mMac));
         gArpCache[victimIndex].mWhen = now;
     }
 }
@@ -608,7 +608,7 @@ void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 ad
         header[-0xa] = addressTo >> 8;
         header[-9] = addressTo;
     }
-    MI_CpuCopy8(CPSMyMac, header - 8, 6);
+    MI_CpuCopy8(CPSMyMac, header - 8, sizeof(CPSMyMac));
     send_packet(header - 0xe, headerLength + 0xe, body, bodyLength);
 }
 
@@ -845,11 +845,11 @@ void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) 
 void reply_arp(struct ArpPacket *packet) {
     packet->mOperation = 0x200;
     MI_CpuCopy8(packet->mSenderMac, packet->mTargetMac, 10);
-    MI_CpuCopy8(CPSMyMac, packet->mSenderMac, 6);
+    MI_CpuCopy8(CPSMyMac, packet->mSenderMac, sizeof(packet->mSenderMac));
     packet->mSenderAddressHigh = ((u16) (CPSMyIp >> 16) >> 8) | ((u16) (CPSMyIp >> 16) << 8);
     packet->mSenderAddressLow = ((u16) CPSMyIp >> 8) | ((u16) CPSMyIp << 8);
-    MI_CpuCopy8(packet->mTargetMac, (u8 *) packet - 0xe, 6);
-    MI_CpuCopy8(CPSMyMac, (u8 *) packet - 8, 6);
+    MI_CpuCopy8(packet->mTargetMac, (u8 *) packet - 0xe, sizeof(packet->mTargetMac));
+    MI_CpuCopy8(CPSMyMac, (u8 *) packet - 8, sizeof(CPSMyMac));
     send_packet((u8 *) packet - 0xe, 0x2a, 0, 0);
 }
 
@@ -2355,7 +2355,7 @@ u8 *dhcp_setcommon(struct DhcpRequestMessage *buffer, s32 type, s32 *transaction
     buffer->mTransactionIdLow = (u16) transactionId >> 8 | (u16) transactionId << 8;
     buffer->mMyAddressHigh = (u16) (CPSMyIp >> 16) >> 8 | (u16) (CPSMyIp >> 16) << 8;
     buffer->mMyAddressLow = (u16) CPSMyIp >> 8 | (u16) CPSMyIp << 8;
-    MI_CpuCopy8(CPSMyMac, buffer->mMyMac, 6);
+    MI_CpuCopy8(CPSMyMac, buffer->mMyMac, sizeof(CPSMyMac));
     buffer->mMagicHigh = 0x8263;
     buffer->mMagicLow = 0x6353;
     buffer->mMessageTypeCodeAndLength = 0x135;
@@ -2363,10 +2363,10 @@ u8 *dhcp_setcommon(struct DhcpRequestMessage *buffer, s32 type, s32 *transaction
     buffer->mMacOptionCode = 0x3d;
     buffer->mMacOptionLength = 7;
     buffer->mMacOptionType = 1;
-    MI_CpuCopy8(CPSMyMac, buffer->mMacOptionAddress, 6);
+    MI_CpuCopy8(CPSMyMac, buffer->mMacOptionAddress, sizeof(buffer->mMacOptionAddress));
     buffer->mHostNameCode = 0xc;
     buffer->mHostNameLength = 10;
-    MI_CpuCopy8((u8 *) "NintendoDS", buffer->mHostName, 10);
+    MI_CpuCopy8((u8 *) "NintendoDS", buffer->mHostName, sizeof(buffer->mHostName));
     buffer->mParameterListCode = 0x37;
     buffer->mParameterListLength = 3;
     buffer->mRequestedNetMask = 1;

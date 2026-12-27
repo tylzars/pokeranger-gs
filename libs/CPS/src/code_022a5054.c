@@ -20,8 +20,9 @@ void ReuseHttpsEntryBySessionId(HttpsState *httpsState) {
     entry = gHttpsEntries;
     httpsState->mReusedEntry = 0;
     for (; entryIndex < 4; entryIndex++) {
-        if (entry->mInUse != 0 && entry->mRemoteIp == 0 && entry->mRemotePort == 0 && memcmp(entry, httpsState->mDerivedBytes, 0x20) == 0) {
-            MI_CpuCopy8(entry->mMasterSecret, httpsState->mMasterSecret, 0x30);
+        if (entry->mInUse != 0 && entry->mRemoteIp == 0 && entry->mRemotePort == 0 &&
+            memcmp(entry, httpsState->mDerivedBytes, 0x20) == 0) {
+            MI_CpuCopy8(entry->mMasterSecret, httpsState->mMasterSecret, sizeof(httpsState->mMasterSecret));
             httpsState->mReusedEntry = 1;
             break;
         }
@@ -42,7 +43,7 @@ void ReuseHttpsEntryByAddress(HttpsState *httpsState, s32 remoteIp, s32 remotePo
     for (; entryIndex < 4; entryIndex++) {
         if (entry->mInUse != 0 && entry->mRemoteIp == remoteIp && entry->mRemotePort == remotePort) {
             MI_CpuCopy8(entry, httpsState->mDerivedBytes, 0x20);
-            MI_CpuCopy8(entry->mMasterSecret, httpsState->mMasterSecret, 0x30);
+            MI_CpuCopy8(entry->mMasterSecret, httpsState->mMasterSecret, sizeof(httpsState->mMasterSecret));
             entry->mLastUseTime = OS_GetTick() >> 16;
             httpsState->mReusedEntry = 1;
             break;
@@ -92,7 +93,7 @@ void AddEntryOrReplaceLongestUnused(HttpsState *httpsState, s32 remoteIp, s32 re
         entry++;
     } while (entryIndex < 4);
     MI_CpuCopy8(httpsState->mDerivedBytes, chosen, 0x20);
-    MI_CpuCopy8(httpsState->mMasterSecret, chosen->mMasterSecret, 0x30);
+    MI_CpuCopy8(httpsState->mMasterSecret, chosen->mMasterSecret, sizeof(chosen->mMasterSecret));
     chosen->mLastUseTime = now;
     chosen->mInUse = 1;
     chosen->mRemoteIp = remoteIp;

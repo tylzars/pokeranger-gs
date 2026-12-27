@@ -95,7 +95,7 @@ void CellAnimPlayer::StartAnim(ActorAnim *anim) {
     mAccelerationX = 0;
     mAlpha = 0x1f000;
     mAlphaPerFrame = 0;
-    MI_CpuFill8(mPoints, 0, 0x30);
+    MI_CpuFill8(mPoints, 0, sizeof(mPoints));
     mPendingPointMask = 0;
     mElapsedTime = 0;
     mLooped = FALSE;

@@ -231,8 +231,8 @@ extern CIrqControl gIrqControl;
 extern CBinaryFileLoadManage *gBinaryFileLoadManage;
 
 static inline CBinaryFileLoadManage *GetLoadManage() {
-    CBinaryFileLoadManage *const &v1 = gBinaryFileLoadManage;
-    return v1;
+    CBinaryFileLoadManage *const &loadManage = gBinaryFileLoadManage;
+    return loadManage;
 }
 
 void UpdateTouchPoints(void);

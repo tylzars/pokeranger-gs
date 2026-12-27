@@ -85,15 +85,15 @@ BOOL CFieldTargetObjectMagmaFloor::CheckPlayerHit(CFieldContext *context) {
     return FALSE;
 }
 
-void CFieldTargetObjectMagmaFloor::SetPlacementData(s32 kind, s32 width, s32 height, u16 damage, u16 value4,
-                                                    u16 value5) {
+void CFieldTargetObjectMagmaFloor::SetPlacementData(s32 kind, s32 width, s32 height, u16 damage, u16 placementValue4,
+                                                    u16 placementValue5) {
     s32 newHeight;
     s32 oldWidth;
     s32 newWidth;
     s32 oldHeight;
     s32 centerY;
 
-    CFieldTargetObject::SetPlacementData(kind, width, height, damage, value4, value5);
+    CFieldTargetObject::SetPlacementData(kind, width, height, damage, placementValue4, placementValue5);
     newWidth = width << 0xc;
     newHeight = height << 0xc;
     oldWidth = mBlockShape.mRect.mWidth;

@@ -23,7 +23,7 @@ void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
     u16 offeredValue;
 
     if (IsFirstArgumentThree(message[0], message[1]) != 0) {
-        MI_CpuCopy8(message + 2, httpsState->mOfferBlock, 0x20);
+        MI_CpuCopy8(message + 2, httpsState->mOfferBlock, sizeof(httpsState->mOfferBlock));
         idLength = message[0x22];
         message += 0x23;
         if (idLength != 0x20) {
@@ -121,7 +121,7 @@ void DeriveMasterSecret(HttpsState *httpsState) {
     ComputeLabeledDigest16(digestA, (u8 *) "A", httpsState);
     ComputeLabeledDigest16(digestBB, "BB", httpsState);
     ComputeLabeledDigest16(digestCCC, "CCC", httpsState);
-    MI_CpuCopy8(digestA, httpsState->mMasterSecret, 0x30);
+    MI_CpuCopy8(digestA, httpsState->mMasterSecret, sizeof(httpsState->mMasterSecret));
 }
 
 void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState) {
@@ -204,12 +204,12 @@ void ComputeLabeledMessageDigest16(HttpsState *httpsState, u8 *digest, u32 fromO
         CPSi_md5_calc(&httpsState->mMessageHash16, "CLNT", 4);
     }
     CPSi_md5_calc(&httpsState->mMessageHash16, httpsState->mMasterSecret, 0x30);
-    MI_CpuFill8(padBytes, 0x36, 0x30);
+    MI_CpuFill8(padBytes, 0x36, sizeof(padBytes));
     CPSi_md5_calc(&httpsState->mMessageHash16, padBytes, 0x30);
     CPSi_md5_result(&httpsState->mMessageHash16, digest);
     CPSi_md5_init(&httpsState->mMessageHash16);
     CPSi_md5_calc(&httpsState->mMessageHash16, httpsState->mMasterSecret, 0x30);
-    MI_CpuFill8(padBytes, 0x5c, 0x30);
+    MI_CpuFill8(padBytes, 0x5c, sizeof(padBytes));
     CPSi_md5_calc(&httpsState->mMessageHash16, padBytes, 0x30);
     CPSi_md5_calc(&httpsState->mMessageHash16, digest, 0x10);
     CPSi_md5_result(&httpsState->mMessageHash16, digest);
@@ -224,12 +224,12 @@ void ComputeLabeledMessageDigest20(HttpsState *httpsState, u8 *digest, u32 fromO
         CPSi_sha1_calc(&httpsState->mMessageHash20, "CLNT", 4);
     }
     CPSi_sha1_calc(&httpsState->mMessageHash20, httpsState->mMasterSecret, 0x30);
-    MI_CpuFill8(padBytes, 0x36, 0x28);
+    MI_CpuFill8(padBytes, 0x36, sizeof(padBytes));
     CPSi_sha1_calc(&httpsState->mMessageHash20, padBytes, 0x28);
     CPSi_sha1_result(&httpsState->mMessageHash20, digest);
     CPSi_sha1_init(&httpsState->mMessageHash20);
     CPSi_sha1_calc(&httpsState->mMessageHash20, httpsState->mMasterSecret, 0x30);
-    MI_CpuFill8(padBytes, 0x5c, 0x28);
+    MI_CpuFill8(padBytes, 0x5c, sizeof(padBytes));
     CPSi_sha1_calc(&httpsState->mMessageHash20, padBytes, 0x28);
     CPSi_sha1_calc(&httpsState->mMessageHash20, digest, 0x14);
     CPSi_sha1_result(&httpsState->mMessageHash20, digest);
@@ -238,16 +238,16 @@ void ComputeLabeledMessageDigest20(HttpsState *httpsState, u8 *digest, u32 fromO
 void CheckMessageDigestsAndSetState(HttpsState *httpsState, u8 *receivedDigests) {
     u8 computedDigest[0x14];
 
-    MI_CpuCopy8(&httpsState->mMessageHash16, &httpsState->mScratchHash16, 0x58);
+    MI_CpuCopy8(&httpsState->mMessageHash16, &httpsState->mScratchHash16, sizeof(httpsState->mScratchHash16));
     ComputeLabeledMessageDigest16(httpsState, computedDigest, 1);
-    MI_CpuCopy8(&httpsState->mScratchHash16, &httpsState->mMessageHash16, 0x58);
+    MI_CpuCopy8(&httpsState->mScratchHash16, &httpsState->mMessageHash16, sizeof(httpsState->mMessageHash16));
     if (memcmp(receivedDigests, computedDigest, 0x10) != 0) {
         httpsState->mSetupState = 9;
         return;
     }
-    MI_CpuCopy8(&httpsState->mMessageHash20, &httpsState->mScratchHash20, 0x5c);
+    MI_CpuCopy8(&httpsState->mMessageHash20, &httpsState->mScratchHash20, sizeof(httpsState->mScratchHash20));
     ComputeLabeledMessageDigest20(httpsState, computedDigest, 1);
-    MI_CpuCopy8(&httpsState->mScratchHash20, &httpsState->mMessageHash20, 0x5c);
+    MI_CpuCopy8(&httpsState->mScratchHash20, &httpsState->mMessageHash20, sizeof(httpsState->mMessageHash20));
     if (memcmp(receivedDigests + 0x10, computedDigest, 0x14) != 0) {
         httpsState->mSetupState = 9;
     } else {
@@ -290,7 +290,7 @@ s32 XorReceivedRecordWithKeyStreamAndCheckDigest(HttpsState *httpsState, u8 *rec
             record[4] = payloadLength;
             CPSi_md5_init(&httpsState->mScratchHash16);
             CPSi_md5_calc(&httpsState->mScratchHash16, httpsState->mReceiveDigestBytes, 0x10);
-            MI_CpuFill8(padBytes, 0x36, 0x30);
+            MI_CpuFill8(padBytes, 0x36, sizeof(padBytes));
             CPSi_md5_calc(&httpsState->mScratchHash16, padBytes, 0x30);
             CPSi_md5_calc(&httpsState->mScratchHash16, httpsState->mReceiveRecordCount, 8);
             CPSi_md5_calc(&httpsState->mScratchHash16, record, 1);
@@ -298,7 +298,7 @@ s32 XorReceivedRecordWithKeyStreamAndCheckDigest(HttpsState *httpsState, u8 *rec
             CPSi_md5_result(&httpsState->mScratchHash16, computedDigest);
             CPSi_md5_init(&httpsState->mScratchHash16);
             CPSi_md5_calc(&httpsState->mScratchHash16, httpsState->mReceiveDigestBytes, 0x10);
-            MI_CpuFill8(padBytes, 0x5c, 0x30);
+            MI_CpuFill8(padBytes, 0x5c, sizeof(padBytes));
             CPSi_md5_calc(&httpsState->mScratchHash16, padBytes, 0x30);
             CPSi_md5_calc(&httpsState->mScratchHash16, computedDigest, 0x10);
             CPSi_md5_result(&httpsState->mScratchHash16, computedDigest);
@@ -343,7 +343,7 @@ s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *httpsState, u8 *record
         case 4:
             CPSi_md5_init(&httpsState->mScratchHash16);
             CPSi_md5_calc(&httpsState->mScratchHash16, httpsState->mSendDigestBytes, 0x10);
-            MI_CpuFill8(padBytes, 0x36, 0x30);
+            MI_CpuFill8(padBytes, 0x36, sizeof(padBytes));
             CPSi_md5_calc(&httpsState->mScratchHash16, padBytes, 0x30);
             CPSi_md5_calc(&httpsState->mScratchHash16, httpsState->mSendRecordCount, 8);
             CPSi_md5_calc(&httpsState->mScratchHash16, record, 1);
@@ -351,7 +351,7 @@ s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *httpsState, u8 *record
             CPSi_md5_result(&httpsState->mScratchHash16, payload + payloadLength);
             CPSi_md5_init(&httpsState->mScratchHash16);
             CPSi_md5_calc(&httpsState->mScratchHash16, httpsState->mSendDigestBytes, 0x10);
-            MI_CpuFill8(padBytes, 0x5c, 0x30);
+            MI_CpuFill8(padBytes, 0x5c, sizeof(padBytes));
             CPSi_md5_calc(&httpsState->mScratchHash16, padBytes, 0x30);
             CPSi_md5_calc(&httpsState->mScratchHash16, payload + payloadLength, 0x10);
             CPSi_md5_result(&httpsState->mScratchHash16, payload + payloadLength);

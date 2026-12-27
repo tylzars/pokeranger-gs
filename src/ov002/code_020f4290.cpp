@@ -718,7 +718,7 @@ s32 CActor::FindClearingCommuPlayer() {
     return -1;
 }
 
-s32 CFieldTargetObjectTreasureBox::OnTouchPressed(CFieldContext *context, s32 value1, s32 value2) {
+s32 CFieldTargetObjectTreasureBox::OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY) {
     return 0;
 }
 

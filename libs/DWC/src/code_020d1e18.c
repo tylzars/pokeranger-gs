@@ -8,7 +8,7 @@ void SetLinkMacAddress(void *macAddress, s32 aid) {
     if (gLinkState.mWork == 0) {
         return;
     }
-    MI_CpuCopy8(macAddress, gLinkState.mWork->mMacAddresses[aid], 6);
+    MI_CpuCopy8(macAddress, gLinkState.mWork->mMacAddresses[aid], sizeof(gLinkState.mWork->mMacAddresses[aid]));
 }
 
 s32 IsLinkWorkEndRequested(void) {
@@ -27,6 +27,6 @@ void UpdateLinkGameInfo(void) {
 }
 
 void SetLinkBeaconData(void *beaconData) {
-    MI_CpuCopy8(beaconData, gLinkState.mWork->mBeaconData, 0x54);
+    MI_CpuCopy8(beaconData, gLinkState.mWork->mBeaconData, sizeof(gLinkState.mWork->mBeaconData));
     UpdateLinkGameInfo();
 }

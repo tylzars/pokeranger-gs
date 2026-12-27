@@ -39,7 +39,7 @@ const SOCConfig gDefaultSocConfig = {{0, 0, 0, 1},
 void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config) {
     DWCMemPage *info;
 
-    MI_CpuCopy8(&gDefaultSocConfig, config, 0x58);
+    MI_CpuCopy8(&gDefaultSocConfig, config, sizeof(*config));
     config->mAlloc = hold->mAlloc;
     config->mFree = hold->mFree;
     if (work->mConnectApType >= 6) {

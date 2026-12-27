@@ -42,7 +42,7 @@ void CEnvEffectEmitterMap::Setup(struct EnvEmitterSetup *setup) {
 void CEnvEffectEmitterMap::SetupFromParams(EnvEffectParams *params, struct ZeroedEnvParticleSetup *block) {}
 
 void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct ZeroedEnvParticleSetup *files) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 recordIndex __attribute__((aligned(4)));
     struct EnvEmitterRecord *record;
     s32 spread;
     s32 halfSpread;
@@ -50,8 +50,8 @@ void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Ze
     Release();
     mHasDuration = TRUE;
     mIsActive = TRUE;
-    v1 = 0;
-    mIsDone = v1;
+    recordIndex = 0;
+    mIsDone = recordIndex;
     record = &mOwnEmitterRecord;
     mParamRecords[0] = files->mParamRecord;
     mAnimRecords[0] = files->mAnimRecord;
@@ -68,12 +68,12 @@ void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Ze
     mPositionX = mStartPositionX;
     mPositionY = mStartPositionY;
     mAngle = params->mAngle;
-    mTimer = v1;
-    mHasDuration = v1;
+    mTimer = recordIndex;
+    mHasDuration = recordIndex;
     mEmitterRecords[0] = record;
     record->mSpeed = params->mEmitSpeed;
-    while (v1 < 3) {
-        ((u16 *) record)[v1++] = params->mParamIndex;
+    while (recordIndex < 3) {
+        ((u16 *) record)[recordIndex++] = params->mParamIndex;
     }
     record->mPrimsPerBurst = 1;
     record->mSpreadX = params->mSpreadX;

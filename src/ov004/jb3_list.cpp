@@ -500,13 +500,13 @@ void UpdateJb3ListRelease(void) {
             record = GetApWorkCopy();
             record->mEntry.mNetmaskCidr = DWCi_BACKUPlConvMaskCidr(record->mNetmask);
             if (record->mIpNone != 0) {
-                MI_CpuFill8(record->mEntry.mIp, 0, 4);
-                MI_CpuFill8(record->mEntry.mGateway, 0, 4);
-                MI_CpuFill8(record->mNetmask, 0, 4);
+                MI_CpuFill8(record->mEntry.mIp, 0, sizeof(record->mEntry.mIp));
+                MI_CpuFill8(record->mEntry.mGateway, 0, sizeof(record->mEntry.mGateway));
+                MI_CpuFill8(record->mNetmask, 0, sizeof(record->mNetmask));
                 record->mEntry.mNetmaskCidr = 0;
             }
             if (record->mDnsNone != 0) {
-                MI_CpuFill8(record->mEntry.mDns, 0, 8);
+                MI_CpuFill8(record->mEntry.mDns, 0, sizeof(record->mEntry.mDns));
             }
             SetPrimaryMenuPair(2, 0);
             SetSecondaryMenuPair(0, 0);
@@ -791,7 +791,7 @@ void PrintJb3ListEntryString(u8 *bytes, s32 row) {
     s32 charIndex;
     s32 yPosition;
 
-    MI_CpuFill8(text, 0, 0x22);
+    MI_CpuFill8(text, 0, sizeof(text));
     length = GetStringLengthWithLimit(bytes, 0x20);
     shownLength = length <= 0x10 ? length : 0x10;
     for (charIndex = 0; charIndex < shownLength; charIndex++) {
@@ -809,7 +809,7 @@ void PrintJb3ListEntryString(u8 *bytes, s32 row) {
     if (length <= 0x10) {
         return;
     }
-    MI_CpuFill8(text, 0, 0x22);
+    MI_CpuFill8(text, 0, sizeof(text));
     shownLength = length - 0x10;
     for (charIndex = 0; charIndex < shownLength; charIndex++) {
         if (bytes[charIndex + 0x10] == 0x20) {

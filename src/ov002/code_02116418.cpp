@@ -397,7 +397,7 @@ void CReleaseScene::ResetActors() {
     mActorDataManage.Init(0x20);
     actorManageAgain = &mActorManage;
     actorManageAgain->InitActors(0x20);
-    MI_CpuFill8(mActorData, 0, 0x34);
+    MI_CpuFill8(mActorData, 0, sizeof(mActorData));
     MI_CpuFill8(&mActors[0], 0, 0x1c0);
 }
 

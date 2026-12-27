@@ -143,7 +143,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     digest[0x12] = stateWord4 >> 8;
     digest[0x13] = stateWord4;
     ctx->mBufferLen = 0;
-    MIi_CpuClear32(0, &ctx, 4);
+    MIi_CpuClear32(0, &ctx, sizeof(ctx));
 }
 
 extern const HmacHashFuncs gHmacHashFuncsTemplates[3];

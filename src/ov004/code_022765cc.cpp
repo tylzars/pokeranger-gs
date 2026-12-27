@@ -121,7 +121,7 @@ BOOL StartDownload(DownloadCallback callback, char *gameCode, char *password) {
     }
     gDownloadWork = (struct DownloadWork *) DownloadAlloc(0xa80, 0x20);
     gDownloadWork->mStarted = FALSE;
-    MI_CpuFill8(gDownloadWork, 0, 0xa80);
+    MI_CpuFill8(gDownloadWork, 0, sizeof(*gDownloadWork));
     gDownloadWork->mCallback = callback;
     strncpy(gDownloadWork->mGameCode, gameCode, 0x1f);
     strncpy(gDownloadWork->mPassword, password, 0x1f);

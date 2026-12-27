@@ -94,8 +94,8 @@ CMultiPlayQuestFailureScene::CMultiPlayQuestFailureScene()
     mActorAlpha = 0;
     mIsSkippable = FALSE;
     mAreActorsVisible = FALSE;
-    MI_CpuFill8(mMemberActors, 0, 0x10);
-    MI_CpuFill8(mMemberAids, 0, 0x10);
+    MI_CpuFill8(mMemberActors, 0, sizeof(mMemberActors));
+    MI_CpuFill8(mMemberAids, 0, sizeof(mMemberAids));
     MI_CpuFill8(mOneMemberX, 0, 0x28);
     mOneMemberX[0] = 0;
     mTwoMemberX[0] = -0x18;

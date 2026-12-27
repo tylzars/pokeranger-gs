@@ -570,7 +570,7 @@ void WhStartScanCallback(WirelessMessage *message) {
                          message->mMacAddress[1], message->mMacAddress[2], message->mMacAddress[3],
                          message->mMacAddress[4], message->mMacAddress[5]);
         }
-        DC_InvalidateRange(&gWhBssDesc, 0xc0);
+        DC_InvalidateRange(&gWhBssDesc, sizeof(gWhBssDesc));
         if (gWhIsPictochatSearch != FALSE && IsScanGameInfoMatch(&gWhBssDesc) != 0) {
             printPictochat = gWhPrintFunc;
             if (printPictochat != NULL) {
@@ -1170,7 +1170,7 @@ void WhClearSettings(void) {
     gWhErrorCode = 0;
     gWhParentParam.mUserGameInfo = NULL;
     gWhParentParam.mUserGameInfoLength = 0;
-    MI_CpuFill8(gWhSsid, 0, 0x18);
+    MI_CpuFill8(gWhSsid, 0, sizeof(gWhSsid));
     gWhConnectCallback = NULL;
 }
 
@@ -1320,8 +1320,8 @@ BOOL WhConnectAsChild(s32 connectMode, WMBssDesc *bssDesc) {
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     if (connectMode == WH_CONNECT_MODE_CHILD || connectMode == WH_CONNECT_MODE_CHILD_KEYSHARING ||
         connectMode == WH_CONNECT_MODE_CHILD_DATASHARING) {
-        MI_CpuCopy8(bssDesc, &gWhBssDesc, 0xc0);
-        DC_FlushRange(&gWhBssDesc, 0xc0);
+        MI_CpuCopy8(bssDesc, &gWhBssDesc, sizeof(gWhBssDesc));
+        DC_FlushRange(&gWhBssDesc, sizeof(gWhBssDesc));
         DC_WaitWriteBufferEmpty();
         if (gWhChildWepKeyFunc != NULL) {
             return WhSetChildWepKey();
@@ -1475,8 +1475,8 @@ void WhSetIndicationCallback(WirelessMessageCallback callback) {
 }
 
 void WhClearSendBuffer(void) {
-    MIi_CpuClearFast(0, gWhSendBuffer, 0x1c0);
-    DC_FlushRange(gWhSendBuffer, 0x1c0);
+    MIi_CpuClearFast(0, gWhSendBuffer, sizeof(gWhSendBuffer));
+    DC_FlushRange(gWhSendBuffer, sizeof(gWhSendBuffer));
 }
 
 void ResetEntriesWrapper(CommuAreaMap *areaMap) {

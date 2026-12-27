@@ -116,8 +116,8 @@ BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
 }
 
 void CFieldTargetObjectSplinterFloor::SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame,
-                                                       u16 value4, u16 value5) {
-    CFieldTargetObject::SetPlacementData(kind, restFrames, hurtFrames, startFrame, value4, value5);
+                                                       u16 placementValue4, u16 placementValue5) {
+    CFieldTargetObject::SetPlacementData(kind, restFrames, hurtFrames, startFrame, placementValue4, placementValue5);
     mHurtFrameCount = mPlacementValue2;
     mCycleFrameCount = mPlacementValue1 + mPlacementValue2;
 }

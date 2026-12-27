@@ -70,8 +70,8 @@ public:
 
 class CActorG2dCell : public CCellData {
 public:
-    CActorG2dCell(NNSG2dCellDataWithBR *a1) : mCellData(a1) {
-        mOamCount = a1->mNumOAMAttrs;
+    CActorG2dCell(NNSG2dCellDataWithBR *cellData) : mCellData(cellData) {
+        mOamCount = cellData->mNumOAMAttrs;
     }
     virtual ~CActorG2dCell();
     virtual void Draw(class IDrawableListener *listener, s32 ownAttr);

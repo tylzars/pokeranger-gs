@@ -65,7 +65,7 @@ s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
     if (auth == 0) {
         return 2;
     }
-    MI_CpuFill8(auth, 0, 0x13f4);
+    MI_CpuFill8(auth, 0, sizeof(*auth));
     gAuthGlobals.mAuth->mHttp = http;
     gAuthGlobals.mAuthState = 0;
     MI_CpuFill8(&gAuthGlobals.mAuth->mReturncode, 0, 0x1c4);

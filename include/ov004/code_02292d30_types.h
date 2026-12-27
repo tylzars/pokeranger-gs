@@ -13,7 +13,7 @@ struct WhWork {
     /* 0040 */ s32 mState;
     /* 0044 */ s32 mConnectMode;
     /* 0048 */ s32 mUnused48;
-    /* 004c */ u32 (*mConnectCallback)(WirelessMessage *a0);
+    /* 004c */ u32 (*mConnectCallback)(WirelessMessage *message);
     /* 0050 */ u16 mAid;
     /* 0052 */ u16 mConnectedMask;
     /* 0054 */ s32 mErrorCode;

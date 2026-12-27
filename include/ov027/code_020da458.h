@@ -15,7 +15,7 @@ struct LinkTransfer;
 struct LinkPacket;
 struct WirelessLink;
 
-extern "C" s32 GetCRC16(s32 a0, u8 *a1, s32 a2);
+extern "C" s32 GetCRC16(s32 seed, u8 *data, s32 size);
 
 void EndWirelessLink(void);
 BOOL IsLinkEnded(void);

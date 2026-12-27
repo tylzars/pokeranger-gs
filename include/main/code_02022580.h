@@ -551,8 +551,8 @@ public:
 class CEnvEffMassPrimBase : public CEnvEffectBase {
 public:
     CEnvEffMassPrimBase();
-    virtual void SetEffectId(s32 a1) {
-        mEffectId = a1;
+    virtual void SetEffectId(s32 effectId) {
+        mEffectId = effectId;
     }
     virtual void Release();
     virtual void FadeIn(s32 unused);

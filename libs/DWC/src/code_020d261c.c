@@ -8,7 +8,7 @@ void InitCommandQueue(struct SendQueue *queue, s32 itemCount, struct RingBuffer 
     s32 itemBytes;
     struct SendItem *items;
 
-    MI_CpuFill8(queue, 0, 0x20);
+    MI_CpuFill8(queue, 0, sizeof(*queue));
     itemBytes = itemCount << 4;
     items = AllocMemory(itemBytes, 4);
     queue->mItems = items;

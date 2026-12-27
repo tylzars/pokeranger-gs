@@ -80,10 +80,10 @@ CMultiPlayLevelUpScene::CMultiPlayLevelUpScene() : CMultiPlayMenuScene(TRUE), mP
     mResetTimer = 0;
     MI_CpuFill8(&mIsResetPressed, 0, 8);
     MI_CpuFill8(&mDrawnResetPressed, 0, 8);
-    MI_CpuFill8(mCostCounters, 0, 0xc);
-    MI_CpuFill8(mNextLevelCounters, 0, 0xc);
+    MI_CpuFill8(mCostCounters, 0, sizeof(mCostCounters));
+    MI_CpuFill8(mNextLevelCounters, 0, sizeof(mNextLevelCounters));
     MI_CpuFill8(&mFirstLevel, 0, 0xc);
-    MI_CpuFill8(mButtonPressTimers, 0, 0x18);
+    MI_CpuFill8(mButtonPressTimers, 0, sizeof(mButtonPressTimers));
 }
 
 CMultiPlayLevelUpScene::~CMultiPlayLevelUpScene() {}

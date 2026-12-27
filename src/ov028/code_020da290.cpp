@@ -96,11 +96,11 @@ void DemoScenery::Setup() {
         return;
     }
     mFlags = mFlags | DEMO_SCENERY_INITIALIZED;
-    MI_CpuFill8(&mWaveSpeedChange, 0, 0x10);
+    MI_CpuFill8(&mWaveSpeedChange, 0, sizeof(mWaveSpeedChange));
     mWave.Init();
     mCloud.Init();
     mSky.Init();
-    MI_CpuFill8(&mEffectAngleChange, 0, 0x10);
+    MI_CpuFill8(&mEffectAngleChange, 0, sizeof(mEffectAngleChange));
     hasEffect = (mFlags & DEMO_SCENERY_HAS_EFFECT) != 0;
     if (hasEffect == TRUE) {
         gEnvEffectManage.LoadBaseEffects();
@@ -234,7 +234,7 @@ void CDemoWave::Init() {
     mTexT = 0;
     mCamera = &gCurrentDemoContext->mCamera;
     mRowWaveAngle = RandFromContext16(&gRandContext, 0);
-    MIi_CpuClear32(0, mHeights, 0x8c4);
+    MIi_CpuClear32(0, mHeights, sizeof(mHeights));
     mDrawSortKey = 0x10001;
 }
 

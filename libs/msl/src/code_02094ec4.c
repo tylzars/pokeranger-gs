@@ -118,7 +118,7 @@ void __cxa_vec_cleanup(void *array, s32 count, s32 size, s32 (*destructor)(...))
     }
 }
 
-void operator delete[](void *a0) throw();
+void operator delete[](void *memory) throw();
 
 void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
     if (a == NULL) {

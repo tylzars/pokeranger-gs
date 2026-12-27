@@ -200,18 +200,18 @@ void WriteApWorkCopy(void) {
     ApEntry *entry = &gApStore->mPages[workCopy->mEntryIndex].mEntry;
     *entry = workCopy->mEntry;
     if (workCopy->mIpNone != 0) {
-        MI_CpuFill8(entry->mIp, 0, 4);
-        MI_CpuFill8(entry->mGateway, 0, 4);
+        MI_CpuFill8(entry->mIp, 0, sizeof(entry->mIp));
+        MI_CpuFill8(entry->mGateway, 0, sizeof(entry->mGateway));
         entry->mNetmaskCidr = 0;
     } else {
-        MI_CpuCopy8(workCopy->mEntry.mIp, entry->mIp, 4);
-        MI_CpuCopy8(workCopy->mEntry.mGateway, entry->mGateway, 4);
+        MI_CpuCopy8(workCopy->mEntry.mIp, entry->mIp, sizeof(entry->mIp));
+        MI_CpuCopy8(workCopy->mEntry.mGateway, entry->mGateway, sizeof(entry->mGateway));
         entry->mNetmaskCidr = DWCi_BACKUPlConvMaskCidr(workCopy->mNetmask);
     }
     if (workCopy->mDnsNone != 0) {
-        MI_CpuFill8(entry->mDns, 0, 8);
+        MI_CpuFill8(entry->mDns, 0, sizeof(entry->mDns));
     } else {
-        MI_CpuCopy8(workCopy->mEntry.mDns, entry->mDns, 8);
+        MI_CpuCopy8(workCopy->mEntry.mDns, entry->mDns, sizeof(entry->mDns));
     }
     WriteApEntryToNvram(workCopy->mEntryIndex);
 }
@@ -222,7 +222,7 @@ void WriteApWorkFromExchangeResult(const ExchangeResult *exchangeResult) {
     s32 keyIndex;
 
     MI_CpuFill8(&store->mWorkCopy.mEntry, 0, 0xef);
-    MI_CpuCopy8(exchangeResult, store->mWorkCopy.mEntry.mSsids, 0x20);
+    MI_CpuCopy8(exchangeResult, store->mWorkCopy.mEntry.mSsids, sizeof(*store->mWorkCopy.mEntry.mSsids));
     switch (exchangeResult->mKind) {
         case EXCHANGE_RESULT_KIND_WEP_KEY_5_BYTES:
             keyLength = 5;
@@ -246,7 +246,7 @@ void WriteApWorkFromExchangeResult(const ExchangeResult *exchangeResult) {
         MI_CpuCopy8(exchangeResult->mValueBytes[keyIndex], store->mWorkCopy.mEntry.mWepKeys[keyIndex], keyLength);
     }
     store->mWorkCopy.mEntry.mSetType = AP_SET_TYPE_EXCHANGED;
-    MI_CpuFill8(store->mWorkCopy.mNetmask, 0, 4);
+    MI_CpuFill8(store->mWorkCopy.mNetmask, 0, sizeof(store->mWorkCopy.mNetmask));
     store->mWorkCopy.mIpNone = TRUE;
     store->mWorkCopy.mDnsNone = TRUE;
     WriteApWorkCopy();
@@ -256,21 +256,21 @@ void WriteApWorkFromAossResult(const u8 *response) {
     ApWorkCopy *work = &gApStore->mWorkCopy;
 
     MI_CpuFill8(work, 0, 239);
-    MI_CpuCopy8(response, work->mEntry.mWep2Keys[0], 5);
-    MI_CpuCopy8(response + 6, work->mEntry.mWep2Keys[1], 5);
-    MI_CpuCopy8(response + 12, work->mEntry.mWep2Keys[2], 5);
-    MI_CpuCopy8(response + 18, work->mEntry.mWep2Keys[3], 5);
-    MI_CpuCopy8(response + 24, work->mEntry.mSsids[1], 32);
+    MI_CpuCopy8(response, work->mEntry.mWep2Keys[0], sizeof(work->mEntry.mWep2Keys[0]));
+    MI_CpuCopy8(response + 6, work->mEntry.mWep2Keys[1], sizeof(work->mEntry.mWep2Keys[1]));
+    MI_CpuCopy8(response + 12, work->mEntry.mWep2Keys[2], sizeof(work->mEntry.mWep2Keys[2]));
+    MI_CpuCopy8(response + 18, work->mEntry.mWep2Keys[3], sizeof(work->mEntry.mWep2Keys[3]));
+    MI_CpuCopy8(response + 24, work->mEntry.mSsids[1], sizeof(work->mEntry.mSsids[1]));
     MI_CpuCopy8(response + 57, work->mEntry.mWepKeys[0], 13);
     MI_CpuCopy8(response + 71, work->mEntry.mWepKeys[1], 13);
     MI_CpuCopy8(response + 85, work->mEntry.mWepKeys[2], 13);
     MI_CpuCopy8(response + 99, work->mEntry.mWepKeys[3], 13);
     response += 113;
-    MI_CpuCopy8(response, work->mEntry.mSsids[0], 32);
+    MI_CpuCopy8(response, work->mEntry.mSsids[0], sizeof(work->mEntry.mSsids[0]));
     work->mEntry.mWepMode = AP_WEP_MODE_KEY_13_BYTES;
     work->mEntry.mWepNotation = 0;
     work->mEntry.mSetType = AP_SET_TYPE_AOSS;
-    MI_CpuFill8(work->mNetmask, 0, 4);
+    MI_CpuFill8(work->mNetmask, 0, sizeof(work->mNetmask));
     work->mIpNone = TRUE;
     work->mDnsNone = TRUE;
     WriteApWorkCopy();
@@ -301,7 +301,7 @@ void ResetApEntries(void) {
     DWCi_AUTH_GetNewWiFiInfo(&wifiInfo);
     packedWifiInfo = DWCi_BACKUPlConvWifiInfo(&wifiInfo);
     for (i = 0; i < 2; i++) {
-        MI_CpuCopy8(packedWifiInfo, gApStore->mPages[i].mPackedWiFiInfo, 0xe);
+        MI_CpuCopy8(packedWifiInfo, gApStore->mPages[i].mPackedWiFiInfo, sizeof(gApStore->mPages[i].mPackedWiFiInfo));
     }
     for (pageIndex = 0; pageIndex < 4; pageIndex++) {
         WriteApEntryToNvram(pageIndex);
@@ -351,7 +351,7 @@ void ParseAddressText(const char *input, u8 *output) {
     s32 groupIndex;
     s32 charIndex;
     u8 *cursor;
-    MI_CpuFill8(group, 0, 4);
+    MI_CpuFill8(group, 0, sizeof(group));
     for (groupIndex = 0; groupIndex < 4; groupIndex++) {
         MI_CpuCopy8(input + groupIndex * 3, group, 3);
         charIndex = 0;

@@ -83,8 +83,8 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
     mNeedsFullRedraw = FALSE;
     mShownSelectedIndex = TRADE_MEMBER_NONE;
     MI_CpuFill8(&mCatches + 1, 0, 0xc);
-    MI_CpuFill8(mIconFiles, 0, 0x20);
-    MI_CpuFill8(mAssistIconFiles, 0, 0x20);
+    MI_CpuFill8(mIconFiles, 0, sizeof(mIconFiles));
+    MI_CpuFill8(mAssistIconFiles, 0, sizeof(mAssistIconFiles));
     mMessages = &gMessageFiles;
 }
 

@@ -24,7 +24,7 @@ class CSkyObjMessage : public CActor {
 public:
     class CDrawWindow : public CDrawable {
     public:
-        CDrawWindow(CActor *a1) : mActor(a1) {}
+        CDrawWindow(CActor *actor) : mActor(actor) {}
         virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
         virtual void SubmitDraw(IDrawableListener *listener);
 

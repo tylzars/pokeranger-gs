@@ -4,16 +4,16 @@
 #include "code_020d2934.h"
 
 static inline s32 IsSameSixBytes(u8 *first, u8 *second) {
-    s32 v1 = 1;
+    s32 isSame = 1;
     u32 i;
 
     for (i = 0; i < 6; i++) {
         if (first[i] != second[i]) {
-            v1 = 0;
+            isSame = 0;
             break;
         }
     }
-    return v1;
+    return isSame;
 }
 
 #ifdef __cplusplus

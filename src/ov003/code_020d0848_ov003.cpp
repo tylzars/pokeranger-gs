@@ -143,7 +143,7 @@ void CCaptureCommandManage::StorePokemonRecords() {
             }
         }
     } else {
-        MI_CpuFill8(mPokemonRecords, 0, 0xa0);
+        MI_CpuFill8(mPokemonRecords, 0, sizeof(mPokemonRecords));
     }
 }
 
@@ -314,9 +314,9 @@ void CCaptureCommandManage::ApplyPokemonRecords() {
 
 void CCaptureCommandManage::CopyData() {
     MIi_CpuCopyFast(&mPendingTarget, &mDataCopy.mPendingTarget, 4);
-    MIi_CpuCopyFast(mPlayerRecords, mDataCopy.mPlayerRecords, 0x30);
-    MIi_CpuCopyFast(mPokemonRecords, mDataCopy.mPokemonRecords, 0xa0);
-    MIi_CpuCopyFast(mPlayerStates, mDataCopy.mPlayerStates, 4);
+    MIi_CpuCopyFast(mPlayerRecords, mDataCopy.mPlayerRecords, sizeof(mDataCopy.mPlayerRecords));
+    MIi_CpuCopyFast(mPokemonRecords, mDataCopy.mPokemonRecords, sizeof(mDataCopy.mPokemonRecords));
+    MIi_CpuCopyFast(mPlayerStates, mDataCopy.mPlayerStates, sizeof(mDataCopy.mPlayerStates));
 }
 
 BOOL CCaptureCommandManage::IsHostCapturing() {

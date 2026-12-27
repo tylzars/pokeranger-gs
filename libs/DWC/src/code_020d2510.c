@@ -42,7 +42,7 @@ s32 FillPacketFromQueue(struct SendQueue *queue, struct PacketCursor *writer, s3
             queue->mUnfinishedItem = item;
             return 0;
         }
-        MI_CpuFill8(item, 0, 0x10);
+        MI_CpuFill8(item, 0, sizeof(*item));
         allowSplit = allowSplitNext;
     }
     for (i = 0; i < writer->mRemaining; i++) {

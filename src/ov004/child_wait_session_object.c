@@ -93,7 +93,8 @@ void AdvanceChildWaitSession(TaskEntry *task, void *arg) {
             if (changed == 0) {
                 return;
             }
-            MI_CpuCopy16(GetChildWaitChildUser(), &gChildWaitSession->mChildUser, 0x16);
+            MI_CpuCopy16(GetChildWaitChildUser(), &gChildWaitSession->mChildUser,
+                         sizeof(gChildWaitSession->mChildUser));
             if (gChildWaitSession->mCallback == NULL) {
                 gChildWaitSession->mEventPending = 1;
                 return;

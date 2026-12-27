@@ -1917,7 +1917,7 @@ BOOL CFieldTargetClearState::UpdateShake(TargetShake *shake) {
             shake->mBasePos.mX = targetPos->mX;
             shake->mBasePos.mY = targetPos->mY;
             shake->mState = TARGET_SHAKE_RUNNING;
-        l59:;
+        updateShake:;
             Vec2 position = shake->mBasePos;
             timer = shake->mTimer;
             if (timer != 0) {
@@ -1970,7 +1970,7 @@ BOOL CFieldTargetClearState::UpdateShake(TargetShake *shake) {
             shaken->SetPosition(&position);
             break;
         case TARGET_SHAKE_RUNNING:
-            goto l59;
+            goto updateShake;
     }
     return isRunning;
 }

@@ -18,7 +18,7 @@ void CreateSessionWork(s32 mode) {
     }
     work = AllocMemory(0x44, 4);
     gSessionWork = work;
-    MI_CpuFill8(work, 0, 0x44);
+    MI_CpuFill8(work, 0, sizeof(*work));
     gSessionWork->mWaitTimer = 0x32;
     gSessionWork->mUnused37 = 1;
     gSessionWork->mOpenData = (struct SessionOpenData *) gDefaultSessionOpenData;

@@ -95,7 +95,7 @@ CRangerNetScene::CRangerNetScene()
       mSendKind(RANGER_NET_RESULT_KIND_NONE), mMissionIndex(-1), mSlotIndex(-1), mDelayTimer(0), mReturnsToPages(TRUE),
       mIsIdleTimeoutOn(FALSE), mIdleFrames(0), mIdleLimit(0), mIdleAction(RANGER_NET_ACTION_NONE),
       mSkipsFirstResetCheck(TRUE), mIsEnding(FALSE) {
-    MI_CpuFill8(mSlotStates, RANGER_NET_SLOT_UNKNOWN, 0x1c);
+    MI_CpuFill8(mSlotStates, RANGER_NET_SLOT_UNKNOWN, sizeof(mSlotStates));
 }
 
 CRangerNetScene::~CRangerNetScene() {}
@@ -2512,7 +2512,7 @@ s32 CircularDequeConstIterator::DistanceFrom(const CircularDequeConstIterator &o
 RangerNetBanner::RangerNetBanner()
     : mScene(NULL), mMenuManager(NULL), mScrollActor(NULL), mScrollFrames(0), mBannerActor(NULL), mIsRising(TRUE),
       mScaleFrames(0), mFlags(0) {
-    MI_CpuFill8(mBannerActors, 0, 0x1c);
+    MI_CpuFill8(mBannerActors, 0, sizeof(mBannerActors));
 }
 
 RangerNetBanner::~RangerNetBanner() {

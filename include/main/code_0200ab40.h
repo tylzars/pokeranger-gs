@@ -67,7 +67,7 @@ struct CG2DCell {
 class CNCERFile : public CBinaryFile {
 public:
     CNCERFile();
-    s32 UnpackCellBankFile(NNSG2dCellDataBank **a1);
+    s32 UnpackCellBankFile(NNSG2dCellDataBank **bank);
     virtual ~CNCERFile();
     virtual s32 OnLoad();
 

@@ -443,10 +443,10 @@ void AdvanceEditKeyboardTouchDown(void) {
             ComputeRectFromOriginAndSize(&gEditKeyboardKeyPositions[i].mX, gEditKeyboardKeySize, &keyRect);
             if (IsTouchDownInRect(&keyRect)) {
                 if (gEditKeyboard->mPressedKeyIndex != i) {
-                    goto l1;
+                    goto clearHighlight;
                 }
                 ChangeEditKeyboardHighlight(i);
-                goto l2;
+                goto resetRepeat;
             }
         }
         for (i = 2; i < 4; i++) {
@@ -454,7 +454,7 @@ void AdvanceEditKeyboardTouchDown(void) {
                                          &keyRect);
             if (IsTouchDownInRect(&keyRect)) {
                 if (gEditKeyboard->mPressedKeyIndex != i + EDIT_KEY_MAIN_COUNT) {
-                    goto l1;
+                    goto clearHighlight;
                 }
                 ChangeEditKeyboardHighlight(i + EDIT_KEY_MAIN_COUNT);
                 if (i != 3) {
@@ -477,16 +477,16 @@ void AdvanceEditKeyboardTouchDown(void) {
             ComputeRectFromOriginAndSize(&gEditKeyboardRow4KeyPositions[i].mX, gEditKeyboardRow4KeySize, &keyRect);
             if (IsTouchDownInRect(&keyRect)) {
                 if (gEditKeyboard->mPressedKeyIndex != i + EDIT_KEY_BOTTOM_LEFT) {
-                    goto l1;
+                    goto clearHighlight;
                 }
                 ChangeEditKeyboardHighlight(i + EDIT_KEY_BOTTOM_LEFT);
-                goto l2;
+                goto resetRepeat;
             }
         }
     }
-l1:
+clearHighlight:
     ChangeEditKeyboardHighlight(-1);
-l2:
+resetRepeat:
     gEditKeyboard->mRepeatCalls = 0;
 }
 

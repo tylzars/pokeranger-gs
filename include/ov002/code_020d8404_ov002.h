@@ -29,14 +29,14 @@ public:
     static class CFieldPokemon *Next(ActorIterator *it) {
         return (class CFieldPokemon *) it->Next();
     }
-    class CFieldPokemon *AddActor(CActor *a1, BOOL a2) {
-        return (class CFieldPokemon *) CActorManage::AddActor(a1, a2);
+    class CFieldPokemon *AddActor(CActor *actor, BOOL isOwned) {
+        return (class CFieldPokemon *) CActorManage::AddActor(actor, isOwned);
     }
-    class CFieldPokemon *GetActor(u32 a1) {
-        return (class CFieldPokemon *) CActorManage::GetActor(a1);
+    class CFieldPokemon *GetActor(u32 index) {
+        return (class CFieldPokemon *) CActorManage::GetActor(index);
     }
-    class CFieldPokemon *FindActor(s32 a1) {
-        return (class CFieldPokemon *) CActorManage::FindActor(a1);
+    class CFieldPokemon *FindActor(s32 objectId) {
+        return (class CFieldPokemon *) CActorManage::FindActor(objectId);
     }
     void SetAbsorbing(s32 isAbsorbing, s32 absorbMask);
     BOOL IsAbsorbChangePending();

@@ -59,9 +59,9 @@ CMultiPlayTradeScene::CMultiPlayTradeScene()
     mIsCancelPending = FALSE;
     mCursorIndex = TRADE_CURSOR_NONE;
     mNeedsSealInfoRedraw = FALSE;
-    MI_CpuFill8(mOtherMemberAids, 0, 0xc);
-    MI_CpuFill8(mIconFiles, 0, 0x20);
-    MI_CpuFill8(mAssistIconFiles, 0, 0x20);
+    MI_CpuFill8(mOtherMemberAids, 0, sizeof(mOtherMemberAids));
+    MI_CpuFill8(mIconFiles, 0, sizeof(mIconFiles));
+    MI_CpuFill8(mAssistIconFiles, 0, sizeof(mAssistIconFiles));
     mLabelPositions[0] = 0;
     mLabelPositions[1] = 1;
     mLabelPositions[2] = 0x20;

@@ -132,7 +132,7 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
             switch (gBackupSlotBuffer.LoadEncrypted(&data)) {
                 case 0:
                     gCommuData.mHasCustomAreas = TRUE;
-                    MI_CpuCopy8(data, gCommuData.mCustomAreas, 0x16);
+                    MI_CpuCopy8(data, gCommuData.mCustomAreas, sizeof(gCommuData.mCustomAreas));
                     SetState(DEOKISIS_STATE_NEXT_SCENE);
                     break;
                 case 1:

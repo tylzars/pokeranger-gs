@@ -247,7 +247,7 @@ void FieldCompanionManage::Init(CFieldPlayer *leader, CFieldCompanionState *part
 
     mLeader = leader;
     mMaxFollowers = 8;
-    MI_CpuFill8(mFollowers, 0, 0x20);
+    MI_CpuFill8(mFollowers, 0, sizeof(mFollowers));
     if (!partnerState) {
         mPartnerState = &mOwnPartnerState;
     } else {

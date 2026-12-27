@@ -216,4 +216,4 @@ public:
     /* d4 */ s32 mForcedDrawOrder;
 };
 
-extern "C" s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
+extern "C" s32 MTX_Scale43_(void *matrix, s32 scaleX, s32 scaleY, s32 scaleZ);

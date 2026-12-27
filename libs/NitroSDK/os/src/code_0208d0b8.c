@@ -323,11 +323,11 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
                 break;
             case 10:
                 if ((value >> 32) == 0) {
-                    u32 value32 = value;
-                    while (value32 != 0) {
-                        u32 quotient = value32 / 10;
-                        int digit = value32 - quotient * 10;
-                        value32 = quotient;
+                    u32 lowValue = value;
+                    while (lowValue != 0) {
+                        u32 quotient = lowValue / 10;
+                        int digit = lowValue - quotient * 10;
+                        lowValue = quotient;
                         digits[digitCount++] = digit + '0';
                     }
                 } else {

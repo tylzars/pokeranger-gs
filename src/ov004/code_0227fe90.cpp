@@ -339,10 +339,10 @@ void AdvanceEditAddrKeyboardTouchDown(void) {
                                          &keyRect);
             if (IsTouchDownInRect(&keyRect)) {
                 if (gEditAddrKeyboard->mPressedKeyIndex != i) {
-                    goto l1;
+                    goto clearHighlight;
                 }
                 ChangeEditAddrKeyboardHighlight(i);
-                goto l2;
+                goto resetRepeat;
             }
         }
         for (i = 0; i < 2; i++) {
@@ -350,11 +350,11 @@ void AdvanceEditAddrKeyboardTouchDown(void) {
                                          &keyRect);
             if (IsTouchDownInRect(&keyRect)) {
                 if (gEditAddrKeyboard->mPressedKeyIndex != i + EDIT_ADDR_KEY_REMOVE_CHAR) {
-                    goto l1;
+                    goto clearHighlight;
                 }
                 ChangeEditAddrKeyboardHighlight(i + EDIT_ADDR_KEY_REMOVE_CHAR);
                 if (i != 0) {
-                    goto l2;
+                    goto resetRepeat;
                 }
                 gEditAddrKeyboard->mRepeatCalls++;
                 if (gEditAddrKeyboard->mRepeatCalls < EDIT_KEYBOARD_REPEAT_DELAY_CALLS) {
@@ -375,16 +375,16 @@ void AdvanceEditAddrKeyboardTouchDown(void) {
                                          &keyRect);
             if (IsTouchDownInRect(&keyRect)) {
                 if (gEditAddrKeyboard->mPressedKeyIndex != i + EDIT_ADDR_KEY_CANCEL) {
-                    goto l1;
+                    goto clearHighlight;
                 }
                 ChangeEditAddrKeyboardHighlight(i + EDIT_ADDR_KEY_CANCEL);
-                goto l2;
+                goto resetRepeat;
             }
         }
     }
-l1:
+clearHighlight:
     ChangeEditAddrKeyboardHighlight(-1);
-l2:
+resetRepeat:
     gEditAddrKeyboard->mRepeatCalls = 0;
 }
 

@@ -645,7 +645,7 @@ s32 CopyExchangeScanRecords(WMBssDesc *output, s32 maxCount) {
                 if (recordIndex >= maxCount) {
                     break;
                 }
-                MIi_CpuCopy32(WCM_PointApList(recordIndex), cursor, 0xc0);
+                MIi_CpuCopy32(WCM_PointApList(recordIndex), cursor, sizeof(*cursor));
                 recordIndex++;
                 cursor++;
             } while (recordIndex < count);
@@ -682,7 +682,7 @@ BOOL StartExchangeSearch(const u8 *address, const u8 *essid, s32 essidLength, s3
             gExchangeSearchEssidBytes[i] = 0;
         }
     } else {
-        MI_CpuFill8(gExchangeSearchEssidBytes, 0xff, 0x20);
+        MI_CpuFill8(gExchangeSearchEssidBytes, 0xff, sizeof(gExchangeSearchEssidBytes));
         gExchangeSearchEssid = (u8 *) WCM_Essid_Any;
     }
     if (gExchangeWcmState == EXCHANGE_WCM_STATE_IDLE) {
@@ -747,7 +747,7 @@ BOOL ConnectExchangeToEntry(WMBssDesc *entry, WCMWepDesc *wepDesc, s32 option) {
     } else {
         MI_CpuFill8(gExchangeConnectBlock, 0, 0x60);
     }
-    MIi_CpuCopy32(entry, gExchangeConnectRecord, 0xc0);
+    MIi_CpuCopy32(entry, gExchangeConnectRecord, sizeof(*gExchangeConnectRecord));
     if (StartExchangeReturnToIdle() == TRUE) {
         gExchangeWcmState = EXCHANGE_WCM_STATE_CONNECT_PENDING;
         OS_RestoreInterrupts(savedInterrupts);
@@ -1066,7 +1066,7 @@ BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *
     for (; index < current->mCount; index++) {
         char currentName[0x22] = {0};
 
-        memcpy(currentName, currentEntry->mSsid, 0x20);
+        memcpy(currentName, currentEntry->mSsid, sizeof(currentEntry->mSsid));
         currentName[currentEntry->mSsidLength] = 0;
         previousCount = previous->mCount;
         previousIndex = 0;
@@ -1104,7 +1104,7 @@ BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *
         currentEntry = current->mEntries;
         previousEntry = previous->mEntries;
         for (previousIndex = 0; previousIndex < previous->mCount; previousIndex++, previousEntry++) {
-            memcpy(entryName, previousEntry->mSsid, 0x20);
+            memcpy(entryName, previousEntry->mSsid, sizeof(previousEntry->mSsid));
             entryName[previousEntry->mSsidLength] = 0;
             if (memcmp(entryName, gSixAsterisksString, strlen(gSixAsterisksString)) == 0 &&
                 previousEntry->mBit4Set == 0) {
@@ -1113,7 +1113,7 @@ BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *
             }
         }
         for (index = 0; index < current->mCount; index++, currentEntry++) {
-            memcpy(entryName, currentEntry->mSsid, 0x20);
+            memcpy(entryName, currentEntry->mSsid, sizeof(currentEntry->mSsid));
             entryName[currentEntry->mSsidLength] = 0;
             if (strlen(entryName) == strlen(gSixAsterisksString) &&
                 memcmp(entryName, gSixAsterisksString, strlen(gSixAsterisksString)) == 0 &&
@@ -1160,11 +1160,11 @@ s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void) {
     listSize = gEntryCountMax * 0x30 + 0x34;
     currentList = (EntrySummaryList *) CallAllocFunctionAndClear(1, listSize);
     if (currentList == NULL) {
-        goto L1;
+        goto freeLists;
     }
     previousList = (EntrySummaryList *) CallAllocFunctionAndClear(1, listSize);
     if (previousList == NULL) {
-        goto L1;
+        goto freeLists;
     }
     for (round = 0; round < 30 && gStopRequested == 0; round++) {
         if (GetTickMilliseconds() >= gTimeoutAtMs) {
@@ -1172,7 +1172,7 @@ s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void) {
         }
         if (StartExchangeSearch(NULL, NULL, 0, 0x30bffe) == FALSE) {
             countOrResult = -2;
-            goto L1;
+            goto freeLists;
         }
         OS_CreateAlarm(&alarm);
         OS_SetAlarm(&alarm, 0xffb10, EnqueueEvent, (void *) EXCHANGE_EVENT_SEARCH_TIMEOUT);
@@ -1232,13 +1232,13 @@ s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void) {
         index = 0;
         if (countOrResult >= gEntryCountMax) {
             countOrResult = -6;
-            goto L1;
+            goto freeLists;
         }
         copied = 0;
         rawEntry = gRawEntries;
         if (countOrResult > 0) {
             for (; copied < countOrResult; copied++) {
-                memcpy(currentList->mEntries[index].mSsid, rawEntry->mSsid, 0x20);
+                memcpy(currentList->mEntries[index].mSsid, rawEntry->mSsid, sizeof(currentList->mEntries[index].mSsid));
                 currentList->mEntries[index].mSsidLength = rawEntry->mSsidLength;
                 currentList->mEntries[index].mSsid[rawEntry->mSsidLength] = 0;
                 currentList->mEntries[index].mBit4Set = (rawEntry->mCapaInfo & AP_SCAN_CAPA_INFO_ENCRYPTED) ? 1 : 0;
@@ -1268,7 +1268,7 @@ s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void) {
     } else {
         countOrResult = 1;
     }
-L1:
+freeLists:
     if (currentList != NULL) {
         CallFreeFunction(currentList);
     }
@@ -1685,7 +1685,8 @@ s32 FillExchangeResultFromItems(void) {
                 char valueBuffer[0x21];
                 char *valueText = valueBuffer;
 
-                memcpy(valueBuffer, gExchangeResultItems.mValues[valueIndex].mText, 0x20);
+                memcpy(valueBuffer, gExchangeResultItems.mValues[valueIndex].mText,
+                       sizeof(gExchangeResultItems.mValues[valueIndex].mText));
                 valueBuffer[0x20] = 0;
                 switch (strlen(valueBuffer)) {
                     case 0:

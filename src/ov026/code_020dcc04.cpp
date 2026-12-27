@@ -104,8 +104,8 @@ CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
       mTargetPokemonId(0), mTargetCount(0), mTimeCounter(NULL) {
     mTargetIconFiles = NULL;
     mStateFrames = 0;
-    MI_CpuFill8(mMemberActors, 0, 0x10);
-    MI_CpuFill8(mMemberAids, 0, 0x10);
+    MI_CpuFill8(mMemberActors, 0, sizeof(mMemberActors));
+    MI_CpuFill8(mMemberAids, 0, sizeof(mMemberAids));
     MI_CpuFill8(mOneMemberX, 0, 0x28);
     mOneMemberX[0] = 0;
     mTwoMemberX[0] = -0x10;

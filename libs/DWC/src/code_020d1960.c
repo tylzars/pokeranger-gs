@@ -29,7 +29,7 @@ void BuildLinkGameInfo(void) {
         beaconWork->mUnk_00 = openData->mUnk_10;
         beaconWork->mMode = GetSessionMode();
         beaconWork->mUserGameInfoByte = GetSessionUserGameInfoByte();
-        MI_CpuCopy8(gLinkState.mWork->mBeaconData, beaconWork->mBeaconInfoCopy, 0x54);
+        MI_CpuCopy8(gLinkState.mWork->mBeaconData, beaconWork->mBeaconInfoCopy, sizeof(gLinkState.mWork->mBeaconData));
     }
     DC_FlushRange(gLinkState.mWork, 0x5c);
     WhSetUserGameInfo(gLinkState.mWork, 0x5c);

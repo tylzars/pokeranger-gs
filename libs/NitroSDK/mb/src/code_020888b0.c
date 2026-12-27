@@ -233,7 +233,7 @@ s32 MB_RegisterFile(MBGameRegistry *registry, SegmentBuffer *source) {
     mbc->mFiles[fileNo].mGameReg = registry;
     entry = &mbc->mFiles[fileNo];
     MBi_MakeDownloadFileInfo(&entry->mDownloadInfo, source);
-    MI_CpuCopy8(registry->mUserParam, entry->mDownloadInfo.mReserved, 0x20);
+    MI_CpuCopy8(registry->mUserParam, entry->mDownloadInfo.mReserved, sizeof(entry->mDownloadInfo.mReserved));
     if (MBi_MakeBlockInfoTable(&mbc->mFiles[fileNo].mBlockInfoTable, &entry->mDownloadInfo) == 0) {
         OS_RestoreInterrupts(savedInterrupts);
         return 0;
@@ -279,5 +279,5 @@ void MBi_MakeDownloadFileInfo(MBDownloadFileInfo *record, SegmentBuffer *source)
         s++;
         t++;
     }
-    MI_CpuCopy8(src, record->mAuthCode, 136);
+    MI_CpuCopy8(src, record->mAuthCode, sizeof(record->mAuthCode));
 }

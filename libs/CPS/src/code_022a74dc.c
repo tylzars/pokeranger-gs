@@ -29,7 +29,7 @@ void SendOneByteRecordAndMessageDigests(CPSSoc *connection) {
     message[3] = 0;
     message[4] = 1;
     message[5] = 1;
-    MI_CpuFill8(httpsState->mSendRecordCount, 0, 8);
+    MI_CpuFill8(httpsState->mSendRecordCount, 0, sizeof(httpsState->mSendRecordCount));
     message[6] = 0x16;
     message[7] = 3;
     message[8] = 0;

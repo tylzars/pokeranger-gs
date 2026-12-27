@@ -293,19 +293,19 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
             if (mapGroup != 3) {
                 if (context->GetPlayer(-1)->mMoveState != 0) {
                     if (context->GetPlayer(-1)->mMoveState == 1) {
-                        goto l57;
+                        goto checkRide;
                     }
                     if (context->GetPlayer(-1)->mMoveState == 2) {
-                        goto l57;
+                        goto checkRide;
                     }
                 } else {
-                l57:;
+                checkRide:;
                     if (context->GetPlayer(-1)->mRideKind >= 0) {
                         if (context->GetPlayer(-1)->mRideActionState == 0) {
-                            goto l74;
+                            goto checkFieldMove;
                         }
                     } else {
-                    l74:;
+                    checkFieldMove:;
                         fieldMoveKind = pokemon->mPokeParam->mFieldMoveKind;
                         switch (fieldMoveKind) {
                             case 9:

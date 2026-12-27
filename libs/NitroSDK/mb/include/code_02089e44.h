@@ -27,7 +27,7 @@ struct MBiParam {
     /* 50e */ u8 pad_50e[0xa];
     /* 518 */ u16 mSendBufferSize;
     /* 51a */ u16 mReceiveBufferSize;
-    /* 51c */ void (*mCallback)(s32 a0, void *a1);
+    /* 51c */ void (*mCallback)(s32 result, void *message);
     /* 520 */ u16 *mPInfo;
     /* 524 */ u16 mMode;
     /* 526 */ u16 mEndStarted;

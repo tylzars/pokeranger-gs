@@ -72,8 +72,8 @@ CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() : mMenuManager(NULL) {
     mOwnAid = -1;
     mHasTrade = FALSE;
     mNextLabelOffsetY = 0;
-    MI_CpuFill8(mIconFiles, 0, 0x24);
-    MI_CpuFill8(mAssistIconFiles, 0, 0x24);
+    MI_CpuFill8(mIconFiles, 0, sizeof(mIconFiles));
+    MI_CpuFill8(mAssistIconFiles, 0, sizeof(mAssistIconFiles));
     mMessages = &gMessageFiles;
 }
 

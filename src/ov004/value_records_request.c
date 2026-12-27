@@ -22,7 +22,7 @@ void InitValueRecordsRequest(void) {
     MIi_CpuClear16(0, &item, sizeof(item));
     item.mItemType = 0x50;
     item.mItemLength = sizeof(gNintendoDsItemBytes);
-    MI_CpuCopy8(gNintendoDsItemBytes, item.mItemBytes, 0xc);
+    MI_CpuCopy8(gNintendoDsItemBytes, item.mItemBytes, sizeof(gNintendoDsItemBytes));
     gValueRecordsRequest->mWantedRecordMask = VALUE_RECORD_MASK_KEY_SET_FIRST | VALUE_RECORD_MASK_KEY_SET_SECOND;
     request = gValueRecordsRequest;
     request->mItem = item;

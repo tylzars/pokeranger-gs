@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void MTX_Identity22_(void *a0);
+void MTX_Identity22_(void *matrix);
 
 #ifdef __cplusplus
 }

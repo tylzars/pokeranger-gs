@@ -140,9 +140,9 @@ void *AllocMemory(s32 size, s32 alignment);
 void SetCurrentHeap(s32 index);
 s32 GetCurrentHeap(void);
 void *operator new(unsigned long size);
-void *operator new[](unsigned long a0);
+void *operator new[](unsigned long size);
 void operator delete(void *block) throw();
-void operator delete[](void *a0) throw();
+void operator delete[](void *memory) throw();
 
 extern u8 gStationedParamDataManage[];
 

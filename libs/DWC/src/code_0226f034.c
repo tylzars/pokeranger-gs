@@ -110,7 +110,7 @@ static inline BOOL IsTgidRecorded(WMBssDesc *entry) {
 void UsbApScanCallback(WMStartScanExCallback *scanResult) {
     u32 i;
 
-    DC_InvalidateRange(WORK->mScanBuf, 0x400);
+    DC_InvalidateRange(WORK->mScanBuf, sizeof(WORK->mScanBuf));
     if (scanResult->mErrcode == 0 && scanResult->mState == 5) {
         for (i = 0; i < scanResult->mBssDescCount; i++) {
             WMBssDesc *entry = scanResult->mBssDesc[i];
@@ -121,9 +121,10 @@ void UsbApScanCallback(WMStartScanExCallback *scanResult) {
                 u16 *data;
                 u16 crc;
 
-                MI_CpuCopy8(&entry->mGameInfo.mUserGameInfo, &WORK->mRecords[WORK->mNextRecord], 0x70);
-                MI_CpuCopy8(gUsbApKeyBytes, key, 4);
-                MI_CpuCopy8(&scanResult->mBssDesc[i]->mBssid[2], mac, 4);
+                MI_CpuCopy8(&entry->mGameInfo.mUserGameInfo, &WORK->mRecords[WORK->mNextRecord],
+                            sizeof(WORK->mRecords[WORK->mNextRecord]));
+                MI_CpuCopy8(gUsbApKeyBytes, key, sizeof(key));
+                MI_CpuCopy8(&scanResult->mBssDesc[i]->mBssid[2], mac, sizeof(mac));
                 _Z16InitRc4ByteStateP12Rc4ByteStatePhj(&WORK->mRc4State, key, 8);
                 CryptRc4Bytes(&WORK->mRc4State, &WORK->mRecords[WORK->mNextRecord], 0x70,
                               &WORK->mRecords[WORK->mNextRecord]);
@@ -131,7 +132,7 @@ void UsbApScanCallback(WMStartScanExCallback *scanResult) {
                 MATHi_CRC16UpdateRev(&WORK->mCrcTable, &WORK->mCrcContext, data, 0x6e);
                 crc = MATH_CalcCRC16(&WORK->mCrcTable, data, 0x6e);
                 if (crc != WORK->mRecords[WORK->mNextRecord].mCrc && WORK->mRecords[WORK->mNextRecord].mCrc != 0) {
-                    MI_CpuFill8(&WORK->mRecords[WORK->mNextRecord], 0, 0x70);
+                    MI_CpuFill8(&WORK->mRecords[WORK->mNextRecord], 0, sizeof(WORK->mRecords[WORK->mNextRecord]));
                 } else {
                     WORK->mLinkLevels[WORK->mNextRecord] = CalcUsbApLinkLevel(scanResult->mBssDesc[i]->mRssi & 0xff);
                     WORK->mTgids[WORK->mNextRecord] = scanResult->mBssDesc[i]->mGameInfo.mTgid;
@@ -198,7 +199,7 @@ s32 StartUsbApScan(void (*callback)()) {
     WORK->mScanExParam.mChannelList = WM_GetAllowedChannel();
     WORK->mScanExParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
     WORK->mScanExParam.mScanType = 1;
-    MI_CpuFill8(WORK->mScanExParam.mBssid, 0xff, 6);
+    MI_CpuFill8(WORK->mScanExParam.mBssid, 0xff, sizeof(WORK->mScanExParam.mBssid));
     WORK->mScanCallback = (s32(*)()) callback;
     WORK->mState = 1;
     result = WM_StartScanEx((WirelessMessageCallback) UsbApScanCallback, &WORK->mScanExParam);
@@ -229,10 +230,10 @@ s32 GetUsbApEntry(s32 index, struct UsbApEntry *entry) {
     if (index < 0 || index >= WORK->mRecordCount) {
         return -1;
     }
-    MI_CpuFill8(entry, 0, 0x78);
+    MI_CpuFill8(entry, 0, sizeof(*entry));
     entry->mIsValid = 1;
     entry->mLinkLevel = WORK->mLinkLevels[index];
-    MI_CpuCopy8(&WORK->mRecords[index], &entry->mRecord, 0x70);
+    MI_CpuCopy8(&WORK->mRecords[index], &entry->mRecord, sizeof(entry->mRecord));
     return 0;
 }
 
@@ -262,7 +263,7 @@ s32 InitUsbApSearch(struct UsbApResult *resultInfo, s32 omitFlag) {
     gUsbApSearchGlobals.mScanWork = DWC_Alloc(1, GetUsbApScanWorkSize());
     work = DWC_Alloc(1, 0x794);
     gUsbApSearchGlobals.mWork = work;
-    MI_CpuFill8(work, 0, 0x794);
+    MI_CpuFill8(work, 0, sizeof(*work));
     gUsbApSearchGlobals.mWork->mResult = resultInfo;
     gUsbApSearchGlobals.mWork->mOmitFlag = omitFlag;
     gUsbApSearchGlobals.mState = 0;
@@ -352,14 +353,17 @@ s32 UpdateUsbApSearch(void) {
             if (bestIndex < 0) {
                 gUsbApSearchGlobals.mState = 0xb;
             } else {
-                MI_CpuCopy8(work->mEntries[bestIndex].mRecord.mSsid, work->mResult->mSsid, 0x20);
+                MI_CpuCopy8(work->mEntries[bestIndex].mRecord.mSsid, work->mResult->mSsid,
+                            sizeof(work->mResult->mSsid));
                 MI_CpuCopy8(gUsbApSearchGlobals.mWork->mEntries[gUsbApSearchGlobals.mWork->mBestIndex].mRecord.mWepKey,
-                            gUsbApSearchGlobals.mWork->mResult->mWepKey, 0x20);
+                            gUsbApSearchGlobals.mWork->mResult->mWepKey,
+                            sizeof(gUsbApSearchGlobals.mWork->mResult->mWepKey));
                 gUsbApSearchGlobals.mWork->mResult->mWepMode =
                     gUsbApSearchGlobals.mWork->mEntries[gUsbApSearchGlobals.mWork->mBestIndex].mRecord.mWepMode;
                 MI_CpuCopy8(
                     gUsbApSearchGlobals.mWork->mEntries[gUsbApSearchGlobals.mWork->mBestIndex].mRecord.mPostalCode,
-                    gUsbApSearchGlobals.mWork->mResult->mPostalCode, 0xa);
+                    gUsbApSearchGlobals.mWork->mResult->mPostalCode,
+                    sizeof(gUsbApSearchGlobals.mWork->mResult->mPostalCode));
                 status = 2;
             }
             break;

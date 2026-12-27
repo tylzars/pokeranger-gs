@@ -43,7 +43,8 @@ public:
     virtual void OnTouchExited(CFieldContext *context, s32 x, s32 y);
     virtual s32 OnTouchReleased(CFieldContext *context, s32 x, s32 y);
     virtual void OnCollision(CFieldActor *other, s32 arg);
-    virtual void SetPlacementData(s32 kind, s32 value1OrFlag, s32 value2, u16 value3, u16 value4, u16 value5);
+    virtual void SetPlacementData(s32 kind, s32 placementValue1OrFlag, s32 placementValue2, u16 placementValue3,
+                                  u16 placementValue4, u16 placementValue5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     virtual void func_v51();
