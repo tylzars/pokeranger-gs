@@ -136,7 +136,7 @@ void CCapturePlayer::Init(s32 isFullInit) {
         return;
     }
     line = &mStylerLine;
-    line->func_v2(0x100);
+    line->Init(0x100);
     mCircle.Alloc(0x100);
     func_ov003_020e78a0(&mDeltaLine);
     mCircleTimer = 0;
@@ -215,7 +215,7 @@ void CCapturePlayer::Release() {
     mDeltaLine.Clear();
     mCircle.Release();
     line = &mStylerLine;
-    line->func_v3();
+    line->Release();
     context = mContext;
     if (context != NULL && context->IsSkyCapture() == 0) {
         isOwn = mKind == 1;

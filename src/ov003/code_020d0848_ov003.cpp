@@ -551,7 +551,7 @@ void CCaptureCommandManage::DispatchCommand(void *message, s32 flag) {
         return;
     }
     if (commandId < 0xc0) {
-        ExecPlayerCommand(GetPlayerManage()->mPlayers, (struct Unkov003_020e498cY *) message, flag);
+        ExecPlayerCommand(GetPlayerManage()->mPlayers, (struct CaptureCommand *) message, flag);
         return;
     }
     mContext->HandleCommand((struct CaptureCommand *) message);

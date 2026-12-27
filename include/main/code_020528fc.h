@@ -48,8 +48,8 @@ public:
     CCaptureStylerLine();
     virtual s32 GetLength();
     virtual ~CCaptureStylerLine();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Init(s32 a1);
+    virtual void Release();
     virtual void AddPoint(s32 a1, s32 a2);
     virtual void Clear();
     virtual s32 ExtendTo(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);

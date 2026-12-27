@@ -21,7 +21,7 @@
 #include "ov003/code_020e3874.h"
 #include "ov003/code_020dd640.h"
 
-s32 CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *command) {
+BOOL CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *command) {
     CCapturePlayer *self = this;
     u8 *args = command->mUnk_00_3;
     s32 packed;
@@ -95,7 +95,7 @@ static inline s32 BitE413c(s32 n) {
 static inline u8 BitE413d(s32 b, s32 n) {
     return b << n;
 }
-s32 CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *command) {
+BOOL CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *command) {
     s32 skillId;
     CCaptureCommandManage *commands;
     CCapturePokemonManage *pokemonManage;
@@ -178,7 +178,7 @@ struct Unkov003_020e433c {
     /* 07 */ u8 mUnk_07;
 };
 
-s32 CCapturePlayer::ExecPichuSupportCommand(Unkov003_020e433c *command) {
+BOOL CCapturePlayer::ExecPichuSupportCommand(Unkov003_020e433c *command) {
     CCaptureCommandManage *commands;
     s32 statusBits;
     u16 duration;

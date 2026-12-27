@@ -8,10 +8,10 @@ class CCapturePlayer;
 class CCaptureContext;
 struct CapturePlayerManage;
 struct CapturePlayerManage;
-struct Unkov003_020e498cY;
+struct CaptureCommand;
 struct CapturePlayerManage;
 
-void ExecPlayerCommand(CCapturePlayer **players, struct Unkov003_020e498cY *command, s32 unused);
+void ExecPlayerCommand(CCapturePlayer **players, struct CaptureCommand *command, s32 unused);
 void RecoverAllGauges(CCapturePlayer **players, s32 amount, s32 isInstant, s32 effectArg);
 s32 CountPlayers(CCapturePlayer **players);
 BOOL IsAnyGaugeEmpty(CCapturePlayer **players);

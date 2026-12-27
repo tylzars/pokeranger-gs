@@ -181,7 +181,7 @@ data_ov030_020d5e20 kind:bss addr:0x020d5e20
 data_ov030_020d5e30 kind:bss(size=0xa0) addr:0x020d5e30
 data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
 @5681 kind:bss(size=0xc) addr:0x020d5ed4 local
-@7951 kind:bss addr:0x020d5ee0 local
+@7950 kind:bss addr:0x020d5ee0 local
 data_ov030_020d5eec kind:bss(size=0x1b208) addr:0x020d5eec
 @6527 kind:bss addr:0x020f10f4 local
 data_ov030_020f1100 kind:bss(size=0xc90) addr:0x020f1100

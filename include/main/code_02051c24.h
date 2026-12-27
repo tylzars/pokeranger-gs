@@ -15,8 +15,8 @@ class CLineBase {
 public:
     CLineBase();
     virtual ~CLineBase();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Init(s32 a1);
+    virtual void Release();
     virtual void AddPoint(s32 a1, s32 a2);
     virtual void RemovePoints(s32 a1);
     virtual void Clear();

@@ -122,15 +122,15 @@ void CapturePlayerManage::Draw() {
     deltaManage->func_ov003_020e884c();
 }
 
-void ExecPlayerCommand(CCapturePlayer **players, Unkov003_020e498cY *command, s32 unused) {
+void ExecPlayerCommand(CCapturePlayer **players, struct CaptureCommand *command, s32 unused) {
     s32 commandId;
     class CCapturePlayer *player;
     s32 index;
     s32 playerIndex;
     s32 kind;
 
-    commandId = command->mUnk_01;
-    playerIndex = command->mUnk_00;
+    commandId = command->mCommand;
+    playerIndex = command->mTarget;
     index = 0;
     while (TRUE) {
         player = players[index];
@@ -149,7 +149,7 @@ void ExecPlayerCommand(CCapturePlayer **players, Unkov003_020e498cY *command, s3
     if (!player) {
         return;
     }
-    player->ExecCommand(commandId, (union Unkov003_020e3874 *) &command->mUnk_04);
+    player->ExecCommand(commandId, (union Unkov003_020e3874 *) &command->mArgs);
 }
 
 void RecoverAllGauges(CCapturePlayer **players, s32 amount, s32 isInstant, s32 effectArg) {
@@ -607,20 +607,20 @@ CCaptureStylerLine::CCaptureStylerLine() {
 }
 
 CCaptureStylerLine::~CCaptureStylerLine() {
-    func_v3();
+    Release();
 }
 
-void CCaptureStylerLine::func_v2(s32 capacity) {
-    func_v3();
-    CLineBase::func_v2(capacity);
+void CCaptureStylerLine::Init(s32 capacity) {
+    Release();
+    CLineBase::Init(capacity);
     mChargeLevel = 0;
     CDrawable::mUnk_04 = -1;
     mColor = 0x7fff;
 }
 
-void CCaptureStylerLine::func_v3() {
+void CCaptureStylerLine::Release() {
     mLoopSegmentCount = 0;
-    CLineBase::func_v3();
+    CLineBase::Release();
 }
 
 void CCaptureStylerLine::SetActorData(ActorData *actorData) {

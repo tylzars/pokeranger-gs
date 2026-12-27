@@ -88,11 +88,11 @@ public:
     s32 ReduceDamage(s32 a1, s32 a2);
     void AddEarnedPoints(s32 a1);
     s32 WritePlayerRecord();
-    s32 ExecCommand(s32 a1, union Unkov003_020e3874 *a2);
-    s32 ExecCircleCommand(union Unkov003_020e3874 *a1);
+    BOOL ExecCommand(s32 a1, union Unkov003_020e3874 *a2);
+    BOOL ExecCircleCommand(union Unkov003_020e3874 *a1);
     struct Unkov003_020ea56cV *GetActiveAssist();
-    s32 ExecAssistCommand(Unkov003_020eb170B *a1);
-    s32 ExecPichuSupportCommand(Unkov003_020e433c *a1);
+    BOOL ExecAssistCommand(Unkov003_020eb170B *a1);
+    BOOL ExecPichuSupportCommand(Unkov003_020e433c *a1);
     CCapturePlayer();
     virtual ~CCapturePlayer();
     virtual void Load(s32 a1);

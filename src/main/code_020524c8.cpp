@@ -29,11 +29,11 @@ CLineBase::CLineBase() {
 }
 
 CLineBase::~CLineBase() {
-    func_v3();
+    Release();
 }
 
-void CLineBase::func_v2(s32 capacity) {
-    func_v3();
+void CLineBase::Init(s32 capacity) {
+    Release();
     mUnk_04 = capacity;
     mUnk_10 = 0;
     mUnk_14 = 0;
@@ -47,7 +47,7 @@ LinePoint::LinePoint() {}
 
 LineSegment::LineSegment() {}
 
-void CLineBase::func_v3() {
+void CLineBase::Release() {
     if (mUnk_24 != NULL) {
         delete[] mUnk_24;
         mUnk_24 = NULL;

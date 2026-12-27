@@ -12,7 +12,6 @@ struct Unk0204f2c4;
 class CCaptureContext;
 struct CaptureCommand;
 struct Unkov003_020d1634;
-struct Unkov003_020e498cY;
 class CCapturePokemon;
 union Unkov003_020f26f4;
 
@@ -132,13 +131,6 @@ struct CaptureBuffers {
     /* e4 */ s32 mFlags;
     /* e8 */ void *mHeapMemory;
     /* ec */ s32 mHeapSize;
-};
-
-struct Unkov003_020e498cY {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u8 mUnk_04[0x4];
 };
 
 extern struct CapturePlayerManage gCapturePlayerManageObject;

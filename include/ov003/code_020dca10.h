@@ -53,6 +53,3 @@ struct CaptureStylerPoint {
 
 extern const struct UnkU16x4 gPichuSupportRollSettings;
 extern const struct CapturePichuSupportSkillSetting gPichuSupportSkillSettings[4];
-
-void func_ov003_020dcb38(struct CapturePichuSupportSettings *a0);
-void func_ov003_020dcb54(void);

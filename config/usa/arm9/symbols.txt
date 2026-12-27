@@ -2582,10 +2582,10 @@ _ZN9CLineBaseC2Ev kind:function(arm,size=0x24) addr:0x020524c8
 _ZN9CLineBaseD1Ev kind:function(arm,size=0x28) addr:0x020524ec
 _ZN9CLineBaseD0Ev kind:function(arm,size=0x30) addr:0x02052514
 _ZN9CLineBaseD2Ev kind:function(arm,size=0x28) addr:0x02052544
-_ZN9CLineBase7func_v2Ei kind:function(arm,size=0x90) addr:0x0205256c
+_ZN9CLineBase4InitEi kind:function(arm,size=0x90) addr:0x0205256c
 _ZN9LinePointC1Ev kind:function(arm,size=0x4) addr:0x020525fc
 _ZN11LineSegmentC1Ev kind:function(arm,size=0x4) addr:0x02052600
-_ZN9CLineBase7func_v3Ev kind:function(arm,size=0x84) addr:0x02052604
+_ZN9CLineBase7ReleaseEv kind:function(arm,size=0x84) addr:0x02052604
 _ZN9CLineBase8AddPointEii kind:function(arm,size=0x1a4) addr:0x02052688
 _ZN9CLineBase12RemovePointsEi kind:function(arm,size=0xd0) addr:0x0205282c
 _ZN9CLineBase5ClearEv kind:function(arm,size=0x14) addr:0x020528fc
@@ -5154,8 +5154,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@8524 kind:data(byte[17]) addr:0x020a2a98 local
-@8611 kind:data(any) addr:0x020a2aac local
+@8523 kind:data(byte[17]) addr:0x020a2a98 local
+@8610 kind:data(any) addr:0x020a2aac local
 gLocalizedObjSourceIds kind:data(any) addr:0x020a2ab8
 gLocalizedBgSourceIds kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5587,7 +5587,7 @@ gRepeatedSeqArcIndices kind:data(any) addr:0x020a833c
 gPokemonSkillScriptFileIds kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@10331 kind:data(byte[5]) addr:0x020a8688 local
+@10330 kind:data(byte[5]) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5930,7 +5930,7 @@ gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2145 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
-@7704 kind:bss addr:0x020bd2b8 local
+@7703 kind:bss addr:0x020bd2b8 local
 gPokemonSkillDataTables kind:bss(size=0x54) addr:0x020bd2c4
 gStubSaveFrames kind:bss(size=0x4) addr:0x020bd318
 gPlayerGauge kind:bss(size=0x4) addr:0x020bd31c
@@ -5966,7 +5966,7 @@ data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
 @6103 kind:bss addr:0x020bd520 local
 gBackupSlotBuffer kind:bss addr:0x020bd52c
 gChapterArchive kind:bss(size=0x68) addr:0x020c1534
-@7428 kind:bss addr:0x020c159c local
+@7427 kind:bss addr:0x020c159c local
 gTutorialManage kind:bss(size=0x6c0) addr:0x020c15a8
 @4021 kind:bss addr:0x020c1c68 local
 gMultiQuestResult kind:bss(size=0x34) addr:0x020c1c74
