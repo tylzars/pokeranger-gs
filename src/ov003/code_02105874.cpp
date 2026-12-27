@@ -101,7 +101,7 @@ void CSkyNormalState::Proc(CSkyContext *context, s32 frames) {
             break;
     }
     skyContext->mEnvEffectManage->mSpeed = skyContext->mPlayer.mUnk_25c * 5 + 0x199;
-    mPlayerControl.func_v0(skyContext);
+    mPlayerControl.Update(skyContext);
 
     struct Vec3 angles = *(Vec3 *) &gSkyCameras[0].mAngles.x;
     gEnvEffectManage.SetEffectAngleX(5, (u16) angles.x, -1);

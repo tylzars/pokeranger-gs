@@ -31,7 +31,7 @@
 #include "ov003/code_02114138.h"
 #include "main/scene_ids.h"
 
-void CSkyPlayerControl::func_v0(CSkyContext *context) {
+void CSkyPlayerControl::Update(CSkyContext *context) {
     s32 moveState;
 
     moveState = context->mPlayer.mUnk_258;

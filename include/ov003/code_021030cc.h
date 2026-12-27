@@ -121,7 +121,7 @@ s32 RestartSkyEnemyBobSyscall(s32 *args);
 s32 StopSkyEnemyBobSyscall(s32 *args);
 s32 StartSkyEnemyBobSweepSyscall(struct UnkS32x7 *args);
 s32 ChangeSkyEnemyHeightSyscall(struct UnkS32x7 *args);
-BOOL func_ov003_021039a0(s32 *args);
+BOOL IsSkyEnemyBobCycleUnfinishedSyscall(s32 *args);
 s32 StartSkyEnemyRotationSyscall(struct UnkS32x7 *args);
 s32 GetSkyEnemyAngleSyscall(s32 *args);
 s32 SetSkyEnemyAnimSpeedSyscall(struct UnkS32x7 *args);

@@ -130,7 +130,7 @@ void CSkyGamePlayerControl::func_ov003_02118014(CSkyPlayer *a1, SkyCamera *a2) {
     mUnk_04->func_ov003_0210c6e4(1);
 }
 
-void CSkyGamePlayerControl::func_v0(CSkyContext *a1) {
+void CSkyGamePlayerControl::Update(CSkyContext *a1) {
     s32 v1;
 
     v1 = 0;

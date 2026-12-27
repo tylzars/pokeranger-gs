@@ -99,7 +99,7 @@ void CSkyEventFlightState::Proc(CSkyContext *a1, s32 a2) {
         ctx->mNextState = SKY_STATE_EXIT;
     }
     v2 = &state->mUnk_14;
-    v2->func_v0(a1);
+    v2->Update(a1);
 }
 
 void CSkyEventFlightState::Leave(CSkyContext *a1) {}

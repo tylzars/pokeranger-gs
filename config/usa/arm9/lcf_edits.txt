@@ -728,7 +728,6 @@ alias func_ov003_02100448 _ZN12SkyCameraSetD1Ev 0
 alias func_ov003_02101d80 _ZN11CSkyContextD1Ev 0
 alias func_ov003_02101ffc _ZN16PaletteCrossFadeC1Ev 0
 alias func_ov003_02102000 _ZN16PaletteCrossFadeD1Ev 0
-alias func_ov003_021039a0 _Z19func_ov003_021039a0Pi 0
 alias func_ov003_0210566c _ZN15SkyScriptPlayerC1Ev 0
 alias func_ov003_02105688 _ZN15SkyScriptPlayerD1Ev 0
 alias func_ov003_02105a54 _ZN15CSkyNormalStateD1Ev 0

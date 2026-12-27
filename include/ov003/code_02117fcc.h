@@ -16,7 +16,7 @@ public:
     void func_ov003_021181a0(CSkyContext *a1, s32 a2);
     s32 func_ov003_02118410();
     s32 func_ov003_021184d4();
-    virtual void func_v0(CSkyContext *a1);
+    virtual void Update(CSkyContext *a1);
 
     /* 04 */ class CSkyPlayer *mUnk_04;
     /* 08 */ struct SkyCamera *mUnk_08;

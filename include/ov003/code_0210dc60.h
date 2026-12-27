@@ -15,7 +15,7 @@ public:
     CSkyPlayerControl() : mPlayer(NULL), mRollAngle(0), mIsTurnSeqArcReady(FALSE) {}
     void Init(CSkyContext *context);
     void UpdateByControls(CSkyContext *context);
-    virtual void func_v0(CSkyContext *context);
+    virtual void Update(CSkyContext *context);
 
     /* 04 */ class CSkyPlayer *mPlayer;
     /* 08 */ struct SkyCamera *mCamera;

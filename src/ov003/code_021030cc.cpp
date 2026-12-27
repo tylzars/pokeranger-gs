@@ -502,7 +502,7 @@ s32 ChangeSkyEnemyHeightSyscall(UnkS32x7 *args) {
     return 0;
 }
 
-BOOL func_ov003_021039a0(s32 *args) {
+BOOL IsSkyEnemyBobCycleUnfinishedSyscall(s32 *args) {
     CSkyEnemyObject *enemy;
 
     enemy = FindSkyEnemyObject(*args);

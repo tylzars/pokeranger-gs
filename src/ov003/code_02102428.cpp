@@ -147,7 +147,7 @@ ScriptSyscallFunc gSkySyscalls[241] = {
     (ScriptSyscallFunc) StopSkyEnemyBobSyscall,
     (ScriptSyscallFunc) StartSkyEnemyBobSweepSyscall,
     (ScriptSyscallFunc) ChangeSkyEnemyHeightSyscall,
-    (ScriptSyscallFunc) func_ov003_021039a0,
+    (ScriptSyscallFunc) IsSkyEnemyBobCycleUnfinishedSyscall,
     (ScriptSyscallFunc) StartSkyEnemyRotationSyscall,
     (ScriptSyscallFunc) GetSkyEnemyAngleSyscall,
     (ScriptSyscallFunc) SetSkyEnemyAnimSpeedSyscall,
