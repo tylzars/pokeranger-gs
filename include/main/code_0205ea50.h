@@ -49,8 +49,15 @@ struct BrowserNameOrderRow {
     /* 12 */ u16 mNameGroupLanguage5;
 };
 
+struct QuestEntry {
+    /* 0 */ s32 mMessageNumber;
+    /* 4 */ s32 mMapId;
+    /* 8 */ s32 mClientActorId;
+    /* c */ s32 mIconNumber;
+};
+
 extern char gStationedParamInitName[];
-extern struct UnkS32x4 gQuestEntries[];
+extern struct QuestEntry gQuestEntries[];
 extern u8 data_020a8c80[];
 extern class ChapterStartTable gChapterStartTable;
 extern class MultiPlayLevelTable gMultiPlayLevelTable;
@@ -59,7 +66,7 @@ void SetMultiPlayLevelPoints(SaveData *save, s32 points);
 void AllocRangerNetMissionRecord(void);
 BOOL IsRangerNetMissionRecordValid(void);
 void InitStationedParamData(u8 *manage);
-struct UnkS32x4 *GetQuestEntry(u32 questNo);
+struct QuestEntry *GetQuestEntry(u32 questNo);
 s32 GetGaugeRecovery(s32 level);
 void func_0205f6c4(u8 *a0);
 void **func_0205f6b0(void **a0);

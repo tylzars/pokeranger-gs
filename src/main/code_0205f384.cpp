@@ -24,7 +24,7 @@
 
 LevelTable gLevelTable;
 
-struct UnkS32x4 gQuestEntries[60] = {
+struct QuestEntry gQuestEntries[60] = {
     {0xe, 0x11, 0x30110002, 0xf},   {0x24, 0xc, 0x300c0003, 2},     {0x2b, 0x10, 0x30100003, 0xc},
     {0x29, 0xc, 0x300c0009, 8},     {0xe, 0x11, 0x30110002, 0xf},   {0x25, 0x24, 0x30240003, 3},
     {0x29, 0x27, 0x30270000, 7},    {0x2c, 0x13, 0x30130001, 0xd},  {0x27, 0x42, 0x30420004, 5},
@@ -60,6 +60,6 @@ struct LevelRow *LevelTable::GetEntry(s32 level) {
 
 LevelTable::~LevelTable() {}
 
-struct UnkS32x4 *GetQuestEntry(u32 questNo) {
+struct QuestEntry *GetQuestEntry(u32 questNo) {
     return questNo < 0x3c ? &gQuestEntries[questNo] : NULL;
 }

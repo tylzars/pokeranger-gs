@@ -75,7 +75,7 @@ void CFieldActorManage::func_ov002_02105c3c() {
 
 void CFieldActorManage::func_ov002_02105cac() {
     s32 v1;
-    struct UnkS32x4 *v3;
+    struct QuestEntry *v3;
     s32 v4;
     s32 v5;
     s32 v2;
@@ -87,7 +87,7 @@ void CFieldActorManage::func_ov002_02105cac() {
     v2 = data_ov002_021260e0->mUnk_1f30;
     for (v1 = 0; v1 < 0x3c; v1++) {
         v3 = GetQuestEntry(v1);
-        if (v3->mUnk_04 == v2) {
+        if (v3->mMapId == v2) {
             v4 = gSaveData.GetQuestValue(v1, 0);
             v5 = -1;
             switch (v4) {
@@ -103,7 +103,7 @@ void CFieldActorManage::func_ov002_02105cac() {
                 case 6:
                     break;
             }
-            if (v5 > 0 && (v6 = (CFieldNpc *) FindActor(v3->mUnk_08))) {
+            if (v5 > 0 && (v6 = (CFieldNpc *) FindActor(v3->mClientActorId))) {
                 v6->mUnk_1d8.Show(v5);
                 v6->func_ov002_020f7fdc();
             }

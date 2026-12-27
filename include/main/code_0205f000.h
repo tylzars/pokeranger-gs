@@ -209,13 +209,19 @@ public:
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
+struct MultiPlayLevelRow {
+    /* 0 */ s32 mLevelPointsNeeded;
+    /* 4 */ u16 mGaugeMax;
+    /* 6 */ u16 mPower;
+};
+
 class MultiPlayLevelTable {
 public:
     ~MultiPlayLevelTable() {}
     void NopMultiPlayLevelTable();
     void Unload();
     void Load(s32 a1);
-    struct Unk0205f634 *GetEntry(s32 a1);
+    struct MultiPlayLevelRow *GetEntry(s32 a1);
     s32 GetGaugeMax(s32 a1);
     s32 GetLineLength(s32 a1);
     s32 GetPower(s32 a1);

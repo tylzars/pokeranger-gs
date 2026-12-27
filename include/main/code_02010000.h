@@ -213,6 +213,12 @@ struct EffectAngleParams {
     /* 4 */ u16 mAngle;
 };
 
+struct EffectCurveParams {
+    /* 0 */ s32 mSpeed;
+    /* 4 */ u16 mAngle;
+    /* 6 */ u16 mAnglePerCall;
+};
+
 struct EffectGoalParams {
     /* 0 */ s32 mSpeed;
     /* 4 */ Vec2 mGoal;
@@ -321,7 +327,7 @@ union EffectMotionParams {
     EffectDropParams mDrop;
     EffectRayStartParams mRayStart;
     EffectOrbitParams mOrbit;
-    struct Unk0205f634 mCurve;
+    EffectCurveParams mCurve;
     struct EffectJumpAngleView mJumpAngle;
     struct EffectRayParams mRay;
     struct EffectOrbitGrowParams mOrbitGrow;

@@ -34,15 +34,15 @@ void MultiPlayLevelTable::Load(s32 fileId) {
     gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-struct Unk0205f634 *MultiPlayLevelTable::GetEntry(s32 level) {
-    return (struct Unk0205f634 *) mUnk_00.GetRow(level);
+struct MultiPlayLevelRow *MultiPlayLevelTable::GetEntry(s32 level) {
+    return (struct MultiPlayLevelRow *) mUnk_00.GetRow(level);
 }
 
 s32 MultiPlayLevelTable::GetGaugeMax(s32 level) {
-    struct Unk0205f634 *row;
+    struct MultiPlayLevelRow *row;
 
     row = GetEntry(level);
-    return row ? row->mUnk_04 : 0xa;
+    return row ? row->mGaugeMax : 0xa;
 }
 
 s32 MultiPlayLevelTable::GetLineLength(s32 level) {
@@ -50,10 +50,10 @@ s32 MultiPlayLevelTable::GetLineLength(s32 level) {
 }
 
 s32 MultiPlayLevelTable::GetPower(s32 level) {
-    struct Unk0205f634 *row;
+    struct MultiPlayLevelRow *row;
 
     row = GetEntry(level);
-    return row ? row->mUnk_06 : 1;
+    return row ? row->mPower : 1;
 }
 
 s32 MultiPlayLevelTable::func_0205f678(s32 level) {
@@ -73,8 +73,8 @@ s32 MultiPlayLevelTable::func_0205f690(s32 level) {
 }
 
 s32 MultiPlayLevelTable::GetLevelPointsNeeded(s32 level) {
-    struct Unk0205f634 *row;
+    struct MultiPlayLevelRow *row;
 
     row = GetEntry(level);
-    return row ? row->mUnk_00 : -1;
+    return row ? row->mLevelPointsNeeded : -1;
 }

@@ -60,12 +60,6 @@ struct ChapterStartRow {
     /* 8 */ u8 mStartNo;
 };
 
-struct Unk0205f634 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
 struct RectS32 {
     s32 x, y, w, h;
 };

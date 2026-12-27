@@ -168,7 +168,7 @@ void CQuestScene::LoadResource() {
     mUnk_18.Init(1, 0);
     mUnk_18.StartLoadMenu(0, 0x1377, 0x1500, 0x800, 0, 1, 0);
     mUnk_18.StartLoadMenu(1, 0x1376, 0x300, 0x1800, 0, 1, 0);
-    s32 v3 = GetQuestEntry(mUnk_249c)->mUnk_0c * 4;
+    s32 v3 = GetQuestEntry(mUnk_249c)->mIconNumber * 4;
     mUnk_24a8 = mUnk_18.LoadObjFiles(1, v3 + 0xd96, v3 + 0xd95, v3 + 0xd97, v3 + 0xd98, 1, 1);
     mUnk_18.SetExtObjAnimation(1, 1, mUnk_24a8, 0);
     mUnk_18.InitLabelTextBox(0, 14, 0, 0x1000115, -1, -1);
@@ -471,7 +471,7 @@ void CQuestScene::func_ov015_020d13b0(s32 a1) {
 void CQuestScene::func_ov015_020d13dc() {
     s32 v1;
 
-    v1 = GetQuestEntry(mUnk_249c)->mUnk_0c << 2;
+    v1 = GetQuestEntry(mUnk_249c)->mIconNumber << 2;
     mUnk_18.ReloadObjFiles(1, mUnk_24a8, v1 + 0xd96, v1 + 0xd95, v1 + 0xd97, v1 + 0xd98, 1);
     func_ov015_020d1800();
     mUnk_24ac = 0;
@@ -583,7 +583,7 @@ void CQuestScene::func_ov015_020d1800() {
     s32 v7;
     s32 v8;
     MessageFiles *v1;
-    struct UnkS32x4 *v2;
+    struct QuestEntry *v2;
     s32 v3;
 
     if (mUnk_2490 == 0) {
@@ -595,11 +595,11 @@ void CQuestScene::func_ov015_020d1800() {
     if (v3 < 0) {
         return;
     }
-    s32 v4 = gFieldMapDataManage.GetRow(v2->mUnk_04)->mUnk_1a;
-    v5 = gFieldMapDataManage.GetRow(v2->mUnk_04)->mUnk_1c;
+    s32 v4 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1a;
+    v5 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1c;
     mUnk_18.SetExtObjVisible(1, 1, 1);
     v6 = data_ov015_020d1b4c;
-    v7 = gFieldMapDataManage.GetRow(v2->mUnk_04)->mUnk_1c << 1;
+    v7 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1c << 1;
     mUnk_18.SetComponentPosition(1, 0, v6[v7], v6[v7 + 1] + 0x38);
     func_ov015_020d1800_inline2(&mUnk_18, 1, 0, 1);
     func_ov015_020d1800_inline(&mUnk_18, 1, 2, v1->GetMessage(0x1000103, mUnk_249c + 1), 0x58, 2, 1, 1, 0);
@@ -608,7 +608,7 @@ void CQuestScene::func_ov015_020d1800() {
     func_ov015_020d1800_inline(&mUnk_18, 1, 4, (v1->GetMessage(0x1000102, v3 + (v8 + (v8 << 2) + 1))), 4, 0, 0xb, 0, 0);
     func_ov015_020d1800_inline(&mUnk_18, 1, 5, v1->GetMessage(0x100010a, v4), 0x30, 1, 7, 1, 0);
     func_ov015_020d1800_inline(&mUnk_18, 1, 6, (v1->GetMessage(0x100010a, v5 + 0xd)), 0x30, 0, 1, 1, 0);
-    func_ov015_020d1800_inline(&mUnk_18, 1, 7, v1->GetMessage(0x100010b, v2->mUnk_00), 0x23, 1, 1, 1, 0);
-    mUnk_24a4 = gFieldMapDataManage.GetRow(v2->mUnk_04)->mUnk_1a;
+    func_ov015_020d1800_inline(&mUnk_18, 1, 7, v1->GetMessage(0x100010b, v2->mMessageNumber), 0x23, 1, 1, 1, 0);
+    mUnk_24a4 = gFieldMapDataManage.GetRow(v2->mMapId)->mUnk_1a;
     func_ov015_020d15f8();
 }

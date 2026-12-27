@@ -320,11 +320,11 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
             }
             break;
         case EFFECT_MOTION_CURVE: {
-            struct Unk0205f634 *curve = &self->mMotionParams.mCurve;
-            curve->mUnk_04 += curve->mUnk_06;
-            self->mMover.StartAngleMove(curve->mUnk_04, self->mMotionSpeed);
+            EffectCurveParams *curve = &self->mMotionParams.mCurve;
+            curve->mAngle += curve->mAnglePerCall;
+            self->mMover.StartAngleMove(curve->mAngle, self->mMotionSpeed);
             if (self->mIsRotatedToMotion != FALSE) {
-                func_0205103c_inline(self, curve->mUnk_04 - 0x4000);
+                func_0205103c_inline(self, curve->mAngle - 0x4000);
             }
             break;
         }
@@ -678,7 +678,7 @@ void CActorEffect::StartMotion() {
             break;
         }
         case EFFECT_MOTION_CURVE: {
-            EffectAngleParams *curveParams = &mMotionParams.mAngle;
+            EffectCurveParams *curveParams = &mMotionParams.mCurve;
             mMover.StartAngleMove(curveParams->mAngle, curveParams->mSpeed);
             StartMotion_inline(this, curveParams->mAngle);
             mMotionSpeed = curveParams->mSpeed;
