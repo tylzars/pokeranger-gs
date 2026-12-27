@@ -162,8 +162,8 @@ _ZTV23CSignMemoOverwriteState kind:data(any) addr:0x020d5bcc
 _ZTI22CSignMemoRegisterState kind:data(any) addr:0x020d5c1c weak
 _ZTS22CSignMemoRegisterState kind:data(byte[25]) addr:0x020d5c28 weak
 _ZTV22CSignMemoRegisterState kind:data(any) addr:0x020d5c44
-_ZTI15CSignMemoObject kind:data(any) addr:0x020d5c8c
-_ZTS15CSignMemoObject kind:data(byte[18]) addr:0x020d5c98
+_ZTI15CSignMemoObject kind:data(any) addr:0x020d5c8c weak
+_ZTS15CSignMemoObject kind:data(byte[18]) addr:0x020d5c98 weak
 _ZTV15CSignMemoObject kind:data(any) addr:0x020d5cac
 _ZTS15CSignMemoWindow kind:data(byte[18]) addr:0x020d5cc4 weak
 _ZTV15CSignMemoWindow kind:data(any) addr:0x020d5cd8

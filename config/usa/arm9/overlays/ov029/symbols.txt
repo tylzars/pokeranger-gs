@@ -22,7 +22,7 @@ data_ov029_020d0ad0 kind:data(any) addr:0x020d0ad0
 data_ov029_020d0ae0 kind:data(any) addr:0x020d0ae0
 data_ov029_020d0af0 kind:data(any) addr:0x020d0af0
 data_ov029_020d0ce4 kind:data(any) addr:0x020d0ce4
-_ZTI22CMultiPlayToFieldScene kind:data(any) addr:0x020d0ed8
+_ZTI22CMultiPlayToFieldScene kind:data(any) addr:0x020d0ed8 weak
 data_ov029_020d0ee4 kind:data(any) addr:0x020d0ee4
 data_ov029_020d0ef4 kind:data(any) addr:0x020d0ef4
 data_ov029_020d0f04 kind:data(any) addr:0x020d0f04

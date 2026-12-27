@@ -2149,12 +2149,12 @@ _ZTV20CCapturePichuSupport kind:data(any) addr:0x0211b08c
 _ZTI27CCapturePichuSupportBigIcon kind:data(any) addr:0x0211b0fc weak
 _ZTS27CCapturePichuSupportBigIcon kind:data(byte[30]) addr:0x0211b108 weak
 _ZTV27CCapturePichuSupportBigIcon kind:data(any) addr:0x0211b128
-_ZTI18CCapturePlayerData kind:data(any) addr:0x0211b188
-_ZTI20CCaptureLineParticle kind:data(any) addr:0x0211b190
-_ZTI14CCapturePlayer kind:data(any) addr:0x0211b19c
-_ZTS14CCapturePlayer kind:data(byte[17]) addr:0x0211b1a8
-_ZTS18CCapturePlayerData kind:data(byte[21]) addr:0x0211b1bc
-_ZTS20CCaptureLineParticle kind:data(byte[23]) addr:0x0211b1d4
+_ZTI18CCapturePlayerData kind:data(any) addr:0x0211b188 weak
+_ZTI20CCaptureLineParticle kind:data(any) addr:0x0211b190 weak
+_ZTI14CCapturePlayer kind:data(any) addr:0x0211b19c weak
+_ZTS14CCapturePlayer kind:data(byte[17]) addr:0x0211b1a8 weak
+_ZTS18CCapturePlayerData kind:data(byte[21]) addr:0x0211b1bc weak
+_ZTS20CCaptureLineParticle kind:data(byte[23]) addr:0x0211b1d4 weak
 _ZTV18CCapturePlayerData kind:data(any) addr:0x0211b1ec
 _ZTV14CCapturePlayer kind:data(any) addr:0x0211b21c
 _ZTV20CCaptureLineParticle kind:data(any) addr:0x0211b268 weak
@@ -2350,11 +2350,11 @@ _ZTV10CSkyShadow kind:data(any) addr:0x0211d1e4
 _ZTI18CSkyDirectionActor kind:data(any) addr:0x0211d244 weak
 _ZTS18CSkyDirectionActor kind:data(byte[21]) addr:0x0211d250 weak
 _ZTV18CSkyDirectionActor kind:data(any) addr:0x0211d268
-_ZTI10CSkyPlayer kind:data(any) addr:0x0211d2c8
-_ZTIN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2d4
-_ZTS10CSkyPlayer kind:data(byte[13]) addr:0x0211d2e0
+_ZTI10CSkyPlayer kind:data(any) addr:0x0211d2c8 weak
+_ZTIN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2d4 weak
+_ZTS10CSkyPlayer kind:data(byte[13]) addr:0x0211d2e0 weak
 _ZTVN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2f0
-_ZTSN10CSkyPlayer9CDrawBlurE kind:data(byte[25]) addr:0x0211d308
+_ZTSN10CSkyPlayer9CDrawBlurE kind:data(byte[25]) addr:0x0211d308 weak
 data_ov003_0211d324 kind:data(any) addr:0x0211d324
 data_ov003_0211d350 kind:data(any) addr:0x0211d350
 _ZTV10CSkyPlayer kind:data(any) addr:0x0211d37c

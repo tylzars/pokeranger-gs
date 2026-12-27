@@ -32,7 +32,8 @@ public:
     }
 };
 
-void func_ov002_020dabcc(class IFieldSystemEventListener **a0, s32 a1, void *a2);
+class IFieldSystemEventListener;
+void func_ov002_020dabcc(IFieldSystemEventListener **a0, s32 a1, void *a2);
 
 extern struct Unk020031ac data_ov002_02120b8c[10];
 extern struct Unk020031ac data_ov002_02120bdc[13];

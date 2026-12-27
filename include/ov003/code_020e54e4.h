@@ -6,4 +6,4 @@
 class CCaptureStylerLine;
 class CCaptureCircle;
 
-void func_ov003_020e60dc(class CCaptureStylerLine *a0);
+void func_ov003_020e60dc(CCaptureStylerLine *a0);

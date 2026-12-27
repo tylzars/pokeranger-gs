@@ -2193,10 +2193,10 @@ _ZTI22CFieldTargetLineHandle kind:data(any) addr:0x02120974 weak
 _ZTS22CFieldTargetLineHandle kind:data(byte[25]) addr:0x02120980 weak
 _ZTS24IFieldTouchInputListener kind:data(byte[27]) addr:0x0212099c weak
 _ZTV22CFieldTargetLineHandle kind:data(any) addr:0x021209b8
-_ZTI13CFieldContext kind:data(any) addr:0x021209d8
-_ZTI14CFieldContextP kind:data(any) addr:0x021209e0
-_ZTS13CFieldContext kind:data(any) addr:0x021209ec
-_ZTS14CFieldContextP kind:data(byte[17]) addr:0x021209fc
+_ZTI13CFieldContext kind:data(any) addr:0x021209d8 weak
+_ZTI14CFieldContextP kind:data(any) addr:0x021209e0 weak
+_ZTS13CFieldContext kind:data(any) addr:0x021209ec weak
+_ZTS14CFieldContextP kind:data(byte[17]) addr:0x021209fc weak
 _ZTV13CFieldContext kind:data(any) addr:0x02120a10
 _ZTV14CFieldContextP kind:data(any) addr:0x02120aa8
 @11820 kind:data(byte[11]) addr:0x02120b40 local

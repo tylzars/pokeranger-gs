@@ -81,7 +81,8 @@ public:
     /* 008 */ CDoubleDigitCounter *mUnk_08;
 };
 
-s32 func_ov026_020d023c(class CMultiPlayMenuScene *a0);
+class CMultiPlayMenuScene;
+s32 func_ov026_020d023c(CMultiPlayMenuScene *a0);
 
 #include "ov016/code_020d0b0c_types.h"
 

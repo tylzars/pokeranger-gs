@@ -417,12 +417,12 @@ data_ov028_020dceb4 kind:data(any) addr:0x020dceb4
 _ZTI17CDemoObjectManage kind:data(any) addr:0x020dcfbc weak
 _ZTS17CDemoObjectManage kind:data(any) addr:0x020dcfc8 weak
 _ZTV17CDemoObjectManage kind:data(any) addr:0x020dcfdc
-_ZTI11CDemoObject kind:data(any) addr:0x020dd008
-_ZTIN11CDemoObject5CDrawE kind:data(any) addr:0x020dd014
-_ZTI10CDemoActor kind:data(any) addr:0x020dd020
-_ZTS10CDemoActor kind:data(byte[13]) addr:0x020dd02c
-_ZTS11CDemoObject kind:data(byte[14]) addr:0x020dd03c
-_ZTSN11CDemoObject5CDrawE kind:data(byte[22]) addr:0x020dd04c
+_ZTI11CDemoObject kind:data(any) addr:0x020dd008 weak
+_ZTIN11CDemoObject5CDrawE kind:data(any) addr:0x020dd014 weak
+_ZTI10CDemoActor kind:data(any) addr:0x020dd020 weak
+_ZTS10CDemoActor kind:data(byte[13]) addr:0x020dd02c weak
+_ZTS11CDemoObject kind:data(byte[14]) addr:0x020dd03c weak
+_ZTSN11CDemoObject5CDrawE kind:data(byte[22]) addr:0x020dd04c weak
 _ZTVN11CDemoObject5CDrawE kind:data(any) addr:0x020dd064
 _ZTV11CDemoObject kind:data(any) addr:0x020dd07c
 _ZTIN10CDemoActor5CDrawE kind:data(any) addr:0x020dd0dc weak
