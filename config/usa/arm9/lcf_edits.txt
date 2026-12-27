@@ -1428,7 +1428,7 @@ alias func_02062b88 _ZN11Unk020628b413func_02062b88Ei 0
 alias func_02062c5c _Z13func_02062c5ciiPv 0
 alias func_02062f84 _ZN18UnkStruct_02062f84C1Ev 0
 alias func_02062f98 _ZN18UnkStruct_02062f84D1Ev 0
-alias func_0206394c _ZN15CTutorialManage13func_0206394cEPa 0
+alias func_0206394c _ZN15CTutorialManage13func_0206394cEPKv 0
 alias func_020639a4 _ZN15CTutorialManage13func_020639a4Ei 0
 alias func_020642e0 _ZN15CTutorialObject13func_020642e0Eii 0
 alias func_02064434 _ZN15CTutorialObject13func_02064434Eii 0
@@ -6820,7 +6820,7 @@ alias func_02063570 _ZN15CTutorialManage13func_02063570Ei 0
 alias func_02063620 _ZN15CTutorialManage13func_02063620Ev 0
 alias func_02063768 _ZN15CTutorialManage13func_02063768Ei 0
 alias func_02063814 _ZN15CTutorialManage13func_02063814Ei 0
-alias func_02063894 _ZN15CTutorialManage13func_02063894EPh 0
+alias func_02063894 _ZN15CTutorialManage13func_02063894EPKv 0
 alias func_02063a30 _ZN15CTutorialObjectC2Ev 0
 alias func_02063bac _ZN15CTutorialObjectC1Ev 0
 alias func_02063d28 _ZN15CTutorialObject7func_v2Ei 0

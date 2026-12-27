@@ -232,8 +232,8 @@ void CCaptureContext::func_ov003_020d1d38() {
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     if (v2->mUnk_14 > 0) {
         data_020c15a8.func_02063814(v2->mUnk_14 + 0x5e1);
-        data_020c15a8.func_0206394c((s8 *) "init");
-        data_020c15a8.func_02063894((u8 *) "main");
+        data_020c15a8.func_0206394c("init");
+        data_020c15a8.func_02063894("main");
     }
     mUnk_58 = 0;
     mUnk_5c = 0;
@@ -339,16 +339,16 @@ void CCaptureContext::func_ov003_020d2320() {
     data_020b6468.func_02023648(0xa3);
     data_020b6468.func_020266dc(0xa3, -1);
     {
-        s32 v2 = (s32) &data_ov003_0211e4dc;
+        CActorDataManage *v2 = &data_ov003_0211e4dc;
 
-        func_0200e9cc((void *) v2, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
-        func_0200e9cc((void *) v2, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
+        func_0200e9cc(v2, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
+        func_0200e9cc(v2, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     func_ov003_020d3ff8((s32) this, data_ov003_0211a914, 0x17);
     if (func_ov003_020d40cc() != 0) {
         func_ov003_020d3ff8((s32) this, data_ov003_0211a89c, 4);
         func_0200e9cc(&data_ov003_0211e46c, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
-        ((CCaptureBG *) (((u8 *) this + 0xcc)))->func_020419e8(0x1aac, 0x1aad);
+        (&mUnk_cc)->func_020419e8(0x1aac, 0x1aad);
         return;
     }
     func_ov003_020d3ff8((s32) this, data_ov003_0211a8cc, 6);
@@ -464,7 +464,7 @@ void CCaptureContext::Term() {
     data_ov003_0211e4dc.func_0200e588();
     data_020aa2d4->func_02002960(0, "CaptureContext.cpp", 0x2f3, __FUNCTION__);
     mUnk_1c = 0;
-    ((CPlayerGauge *) (*(UnkStruct_020b617c **) &data_020bd31c))->func_02058584();
+    data_020bd31c->func_02058584();
     func_02057ad0();
     data_ov003_0211e134.func_ov003_020d1ac4();
 }
@@ -864,7 +864,7 @@ void CCaptureContext::func_v8() {
             data_ov003_0211e230->func_ov003_020e4948();
             data_ov003_0211e22c->func_v3();
             data_ov003_0211e228->func_ov003_020f83a8();
-            ((CPlayerGauge *) (*(UnkStruct_020b617c **) &data_020bd31c))->func_02059f14();
+            data_020bd31c->func_02059f14();
             v4 = mUnk_b0;
             if (v4 != 0) {
                 v4->func_ov003_020d5830();

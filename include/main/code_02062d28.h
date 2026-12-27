@@ -318,8 +318,8 @@ public:
     virtual void func_02012868();
     virtual void func_v6(s32 a1);
     virtual void func_v3();
-    s32 func_02063894(u8 *a1);
-    void func_0206394c(s8 *a1);
+    s32 func_02063894(const void *a1);
+    void func_0206394c(const void *a1);
     class CTutorialObject *func_020639a4(s32 a1);
     void func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     struct UnkStruct_0200ab40 *func_02063570(s32 a1);
