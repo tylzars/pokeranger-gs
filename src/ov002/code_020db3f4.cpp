@@ -181,32 +181,4 @@ void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
 
 void CFieldNormalStateBase::func_v3() {}
 
-u16 IFieldButtonInputListener::func_v4(CFieldContext *a1, u16 a2) {
-    return 0;
-}
-
-u16 IFieldButtonInputListener::func_v3(CFieldContext *a1, u16 a2) {
-    return 0;
-}
-
-u16 IFieldButtonInputListener::func_v2(CFieldContext *a1, u16 a2) {
-    return 0;
-}
-
-u16 IFieldButtonInputListener::func_v1(CFieldContext *a1, u16 a2) {
-    return 0;
-}
-
-s32 IFieldTouchInputListener::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
-    return 0;
-}
-
-s32 IFieldTouchInputListener::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
-    return 0;
-}
-
-s32 IFieldTouchInputListener::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
-    return 0;
-}
-
 CFieldNormalState data_ov002_02126158;

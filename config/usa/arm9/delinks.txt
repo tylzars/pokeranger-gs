@@ -9,6 +9,7 @@
 
 // provisional: file name and boundaries
 src/main/bios_calls.s:
+    complete
     .text       start:0x02000000 end:0x02000800
 
 // provisional: file name and boundaries
@@ -18,6 +19,7 @@ src/main/entry.s:
 
 // provisional: file name and boundaries
 src/main/code_02000954.s:
+    complete
     .text       start:0x02000954 end:0x02000970
 
 // provisional: file name and boundaries
@@ -278,7 +280,7 @@ src/main/code_0200ce64.cpp:
     .text       start:0x0200ce64 end:0x0200d218
     .init       start:0x02095cf4 end:0x02095d6c
     .ctor       start:0x020a1ba8 end:0x020a1bac
-    .data       start:0x020a25bc end:0x020a25f4
+    .data       start:0x020a25d0 end:0x020a25f4
     .bss        start:0x020ab474 end:0x020ab4b8
 
 // provisional: file name and boundaries
@@ -1812,6 +1814,7 @@ libs/NitroSDK/fx/src/code_02070fdc.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/matrix_4x3_scale.s:
+    complete
     .text       start:0x02071088 end:0x020710a0
 
 // provisional: file name and boundaries
@@ -1821,6 +1824,7 @@ libs/NitroSDK/fx/src/matrix_4x3_basic_2.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/matrix_4x3_rotation.s:
+    complete
     .text       start:0x020710d4 end:0x0207112c
 
 // provisional: file name and boundaries
@@ -2338,6 +2342,7 @@ libs/NitroSDK/os/src/code_020790cc.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/leading_zero_bit_count.s:
+    complete
     .text       start:0x0207916c end:0x02079174
 
 // provisional: file name and boundaries
@@ -2419,6 +2424,7 @@ libs/NitroSDK/mi/src/atomic_word_exchange.s:
 
 // provisional: file name and boundaries
 libs/NitroSDK/mi/src/code_02079fa8.s:
+    complete
     .text       start:0x02079fa8 end:0x0207a0a8
 
 // provisional: file name and boundaries
@@ -3123,6 +3129,7 @@ libs/NitroSDK/math/src/code_0208cacc.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/math/src/code_0208cbbc.s:
+    complete
     .text       start:0x0208cbbc end:0x0208ceac
 
 // provisional: file name and boundaries
@@ -3278,6 +3285,7 @@ libs/msl/src/float_greater_compare.s:
 
 // provisional: file name and boundaries
 libs/msl/src/float_less_compare.s:
+    complete
     .text       start:0x02092ddc end:0x02092e38
 
 // provisional: file name and boundaries

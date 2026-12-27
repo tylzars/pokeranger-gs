@@ -1559,10 +1559,12 @@ libs/NitroWiFi/src/code_022ab16c.c:
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/set_bit_count.s:
+    complete
     .text       start:0x022ab17c end:0x022ab1a8
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ab1a8.s:
+    complete
     .text       start:0x022ab1a8 end:0x022ab1b0
 
 // provisional: file name and boundaries

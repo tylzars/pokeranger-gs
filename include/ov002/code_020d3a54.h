@@ -14,11 +14,17 @@ struct Unk020031ac;
 class IFieldTouchInputListener {
 public:
     virtual s32 func_v0(s32 a1, s32 a2) = 0;
-    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void func_v4(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+        return 0;
+    }
+    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3) {
+        return 0;
+    }
+    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+        return 0;
+    }
+    virtual void func_v4(CFieldContext *a1, s32 a2, s32 a3) {}
+    virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
 };
 
 class CFieldTouchable {
@@ -35,10 +41,18 @@ public:
 class IFieldButtonInputListener {
 public:
     virtual u16 func_v0(u16 a1) = 0;
-    virtual u16 func_v1(CFieldContext *a1, u16 a2);
-    virtual u16 func_v2(CFieldContext *a1, u16 a2);
-    virtual u16 func_v3(CFieldContext *a1, u16 a2);
-    virtual u16 func_v4(CFieldContext *a1, u16 a2);
+    virtual u16 func_v1(CFieldContext *a1, u16 a2) {
+        return 0;
+    }
+    virtual u16 func_v2(CFieldContext *a1, u16 a2) {
+        return 0;
+    }
+    virtual u16 func_v3(CFieldContext *a1, u16 a2) {
+        return 0;
+    }
+    virtual u16 func_v4(CFieldContext *a1, u16 a2) {
+        return 0;
+    }
 };
 
 class CFieldButtonable {

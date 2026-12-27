@@ -208,7 +208,3 @@ void CFieldTargetLineHandle::func_ov002_020d3f64() {
     } while (v1 < 0x11);
     mUnk_a8 = 0;
 }
-
-void IFieldTouchInputListener::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
-
-void IFieldTouchInputListener::func_v4(CFieldContext *a1, s32 a2, s32 a3) {}
