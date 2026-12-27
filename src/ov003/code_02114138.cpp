@@ -349,8 +349,8 @@ Unkov003_02115698::Unkov003_02115698() {
 
 Unkov003_02115698::~Unkov003_02115698() {}
 
-void func_ov003_021156d8(s32 a0) {
-    ((CBGText *) (a0 + 0x10))->func_0200650c();
+void func_ov003_021156d8(Unkov003_02115698 *a0) {
+    a0->mUnk_10.func_0200650c();
 }
 
 void func_ov003_021156e8(Unkov003_02115698 *a0) {
@@ -359,8 +359,8 @@ void func_ov003_021156e8(Unkov003_02115698 *a0) {
     a0->mUnk_10.func_v2(1);
 }
 
-void func_ov003_02115748(void *a0, s32 a1) {
-    func_ov003_021157ac((struct UnkS32x4 *) a0);
+void func_ov003_02115748(Unkov003_02115698 *a0, s32 a1) {
+    func_ov003_021157ac(a0);
 }
 
 void Unkov003_02115698::func_ov003_02115754(s32 a1, s32 a2) {
@@ -374,7 +374,7 @@ void Unkov003_02115698::func_ov003_02115754(s32 a1, s32 a2) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, a1, 0x1f - a1);
 }
 
-void func_ov003_021157ac(struct UnkS32x4 *a0) {
+void func_ov003_021157ac(Unkov003_02115698 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

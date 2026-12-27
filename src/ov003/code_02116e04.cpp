@@ -299,7 +299,7 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
         v2->mUnk_00[v1] = 0xffff;
         v3 = &v2->mUnk_00[v1];
         v1++;
-        *(u16 *) ((u8 *) v3 + 0x10) = 0xffff;
+        v3[8] = 0xffff;
     } while (v1 < 8);
     v4 = 0;
     v2->mUnk_20 = v4;
