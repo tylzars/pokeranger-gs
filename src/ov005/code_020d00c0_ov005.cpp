@@ -172,7 +172,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             }
             v4->func_0204b484(data_020b874c.mUnk_20,
                               data_020c20bc_inline((s32) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_17),
-                              (s32) data_020b874c.mUnk_1254);
+                              data_020b874c.mUnk_1254);
             data_ov005_020d13a0.mUnk_bc = data_020b874c.mUnk_20;
             data_ov005_020d13a0.mUnk_ac = 0;
             data_ov005_020d13a0.mUnk_b0 = 0;

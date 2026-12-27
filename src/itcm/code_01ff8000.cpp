@@ -17,7 +17,7 @@ void func_01ff8000(struct Unk0200cdd8 *a0, s32 a1, s32 a2, s32 a3) {
         MI_SendGXCommandAsyncFast(3, a0->mUnk_14 + a2, a0->mUnk_1c - (a2 << 2), (void (*)(u32)) func_01ff8050, a1);
         return;
     }
-    MI_SendGXCommandAsync(3, (s32) a0->mUnk_14, a0->mUnk_1c - (a2 << 2), (s32(*)())(void (*)(...)) func_01ff8050, a1);
+    MI_SendGXCommandAsync(3, (s32) a0->mUnk_14, a0->mUnk_1c - (a2 << 2), (s32(*)()) func_01ff8050, a1);
 }
 
 void func_01ff8050(s32 (***a0)(...)) {

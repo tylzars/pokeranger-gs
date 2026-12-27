@@ -346,7 +346,7 @@ class UnkStruct_0204b7b4 {
 public:
     ~UnkStruct_0204b7b4();
     struct Unk0204b7b4 *func_0204b7b4(s32 a);
-    void func_0204b484(s32 a1, s32 a2, s32 a3);
+    void func_0204b484(s32 a1, s32 a2, u16 *a3);
     s32 func_0204b698(s32 a1, s32 a2);
     s32 func_0204b72c(s32 a1);
     struct UnkS16x2 *func_0204b7cc(s32 a1, s32 a2);

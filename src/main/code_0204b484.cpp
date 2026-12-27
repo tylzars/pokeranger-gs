@@ -261,7 +261,7 @@ struct UnkS32x5 data_020a7250[128] = {{0x1e1b, 0x1c2e, 0, 0, 0x244d},    {0x1e1c
                                       {0x1fbd, 0x1caa, 6, 5, 0x24cc},    {0x1fc1, 0x1cab, 6, 6, 0x24cd},
                                       {0x1fc2, 0x1cac, 6, 7, 0x24ce},    {0x1fc3, 0, 6, 7, 0}};
 
-void UnkStruct_0204b7b4::func_0204b484(s32 a1, s32 a2, s32 a3) {
+void UnkStruct_0204b7b4::func_0204b484(s32 a1, s32 a2, u16 *a3) {
     s32 i;
     s32 j;
     s32 k;
@@ -272,14 +272,14 @@ void UnkStruct_0204b7b4::func_0204b484(s32 a1, s32 a2, s32 a3) {
     func_0204b7ec();
     mUnk_00 = a1;
     if (a1 == 0x18) {
-        mUnk_08 = ((u16 *) a3)[10];
+        mUnk_08 = a3[10];
     } else {
         mUnk_08 = data_020a5ff4[mUnk_00].mUnk_04;
     }
     v1 = &data_020bcf0c;
     for (i = 0; i < mUnk_08; i++) {
         if (a1 == 0x18) {
-            v = ((u16 *) a3)[i];
+            v = a3[i];
         } else {
             n = func_0204b698(mUnk_00, i);
             v = *v1->func_0204b854(n + (a2 < func_0204b72c(n) ? a2 : 0) + 1);
