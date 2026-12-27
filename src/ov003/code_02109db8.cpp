@@ -67,13 +67,13 @@ void CSkyActor::func_v3() {
     if (a == 0) {
         return;
     }
-    s32 b = mAnimPlayer.mUnk_22;
+    s32 b = mAnimPlayer.mCellIndex;
     class CActorDLCell *c = a->mCells[b];
     CActorDLCell *d = a->func_ov003_0210a200_inline(b);
     if (c == 0) {
         return;
     }
-    s32 e = mAnimPlayer.mUnk_48;
+    s32 e = mAnimPlayer.mAlpha;
     if ((u32) mAlpha < 0x1f) {
         e = e * mAlpha / 0x1f;
     }
@@ -91,9 +91,9 @@ void CSkyActor::func_v3() {
         mDrawImp.func_ov003_0210a200_inline(f);
     }
     s32 m[4];
-    s32 g = mUnk_200 + mAnimPlayer.mUnk_24.mUnk_00;
-    s32 h =
-        mUnk_204 + mAnimPlayer.mUnk_24.mUnk_04 - mAnimPlayer.mUnk_2c - (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08);
+    s32 g = mUnk_200 + mAnimPlayer.mOffset.mUnk_00;
+    s32 h = mUnk_204 + mAnimPlayer.mOffset.mUnk_04 - mAnimPlayer.mHeight -
+            (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     func_02070dfc(m, FX_SinCosTable_[((u16) f >> 4) * 2], FX_SinCosTable_[((u16) f >> 4) * 2 + 1]);
     s32 i;
     s32 j;
@@ -104,8 +104,8 @@ void CSkyActor::func_v3() {
         i = MUL_FIXED12_ROUNDED(g, mUnk_214);
         j = MUL_FIXED12_ROUNDED(h, mUnk_214);
     }
-    s32 k = (mMover.mUnk_04.mUnk_00 + MUL_FIXED12_ROUNDED(m[0], i) + MUL_FIXED12_ROUNDED(m[2], j)) >> 0xc;
-    s32 l = (mMover.mUnk_04.mUnk_04 + MUL_FIXED12_ROUNDED(m[1], i) + MUL_FIXED12_ROUNDED(m[3], j)) >> 0xc;
+    s32 k = (mMover.mPosition.mUnk_00 + MUL_FIXED12_ROUNDED(m[0], i) + MUL_FIXED12_ROUNDED(m[2], j)) >> 0xc;
+    s32 l = (mMover.mPosition.mUnk_04 + MUL_FIXED12_ROUNDED(m[1], i) + MUL_FIXED12_ROUNDED(m[3], j)) >> 0xc;
     mDrawImp.UpdateDrawParams(k, l, CActor::GetSortKey(), c, d, 1);
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8 != 0) {
         mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &k, &l);
@@ -163,7 +163,7 @@ void CSkyActor::func_ov003_0210a6ac(s32 a1, s32 a2) {
     mUnk_1ec = v1->mUnk_00;
     mUnk_1f0 = v1->mUnk_04;
     mUnk_1ec = mUnk_1ec + a1;
-    mUnk_1f0 = mUnk_1f0 + (a2 + (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08));
+    mUnk_1f0 = mUnk_1f0 + (a2 + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset));
 }
 
 void CSkyActor::func_ov003_0210a704() {
@@ -194,8 +194,9 @@ void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
         v2 -= v1->mUnk_58.z;
     }
     func_02070dfc(&sp8, FX_SinCosTable_[(u16) v2 >> 4 << 1], FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
-    v6 = mUnk_200 + mAnimPlayer.mUnk_24.mUnk_00;
-    v7 = mUnk_204 + mAnimPlayer.mUnk_24.mUnk_04 - mAnimPlayer.mUnk_2c - (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08);
+    v6 = mUnk_200 + mAnimPlayer.mOffset.mUnk_00;
+    v7 = mUnk_204 + mAnimPlayer.mOffset.mUnk_04 - mAnimPlayer.mHeight -
+         (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     v6 += a1->mUnk_00;
     v7 += a1->mUnk_04;
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8) {
@@ -204,8 +205,8 @@ void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
         a2->mUnk_04 = sp0 << 0xc;
         v8 = func_ov003_0210a634(&mUnk_1dc);
     } else {
-        a2->mUnk_00 = mMover.mUnk_04.mUnk_00;
-        a2->mUnk_04 = mMover.mUnk_04.mUnk_04;
+        a2->mUnk_00 = mMover.mPosition.mUnk_00;
+        a2->mUnk_04 = mMover.mPosition.mUnk_04;
         v8 = mUnk_214;
     }
     if (v8 != 0x1000) {

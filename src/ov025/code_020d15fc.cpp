@@ -70,8 +70,8 @@ void CDoubleScreenObject::func_v2(s32 a1) {
     switch (mUnk_1d4) {
         case 4:
             v2 = 0;
-            v3 = mMover.mUnk_00;
-            if (v3 != 0 && v3 != 6) {
+            v3 = mMover.mMoveKind;
+            if (v3 != MOVER_KIND_NONE && v3 != 6) {
                 v2 = 1;
             }
             if (v2 == 0) {
@@ -97,9 +97,9 @@ void CDoubleScreenObject::func_v2(s32 a1) {
 }
 
 static inline void Unk020d18c8_SetPosition(CDoubleScreenObject *a0, s32 x, s32 y) {
-    a0->mMover.mUnk_00 = 1;
-    a0->mMover.mUnk_14.mUnk_00 = x;
-    a0->mMover.mUnk_14.mUnk_04 = y;
+    a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    a0->mMover.mGoal.mUnk_00 = x;
+    a0->mMover.mGoal.mUnk_04 = y;
 }
 
 void CDoubleScreenObject::func_ov025_020d18c8() {
@@ -203,7 +203,7 @@ void CDoubleScreenObject::StartMoveBySpeed(struct Unk020031ac *a1, s32 a2) {
     v1 = GetPosition();
     v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
     mUnk_1dc = a2;
-    mMover.func_02013a88(v2, a2);
+    mMover.StartAngleMove(v2, a2);
     mUnk_1d4 = 9;
 }
 
@@ -332,8 +332,8 @@ void CDoubleScreenObject::func_ov025_020d1f4c(s32 a1) {
     v1 = mFacingAngle;
     func_v5(a1, 0);
     SetFacingAngle(v1);
-    mMover.mUnk_00 = 6;
-    mMover.mUnk_3c = 0;
-    mMover.mUnk_38 = 0;
+    mMover.mMoveKind = 6;
+    mMover.mMoveFrames = 0;
+    mMover.mMoveFrameCount = 0;
     mUnk_1d4 = 1;
 }

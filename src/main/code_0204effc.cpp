@@ -78,7 +78,7 @@ void CActorIcon::func_0204f230(CActorDataManage *a1, CActor *a2, s32 a3, s32 a4,
     v2 = mUnk_3b0;
     mUnk_3c8 = mUnk_3bc + v2->GetPosition()->mUnk_04;
     v3 = mUnk_3b0;
-    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mUnk_04 + v3->mHeightMotion.mUnk_08);
+    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mBaseHeight + v3->mHeightMotion.mOffset);
 }
 
 void CActorIcon::func_0204f2c4(s32 a1, s32 a2, s32 a3) {
@@ -97,7 +97,7 @@ void CActorIcon::func_0204f2c4(s32 a1, s32 a2, s32 a3) {
     v2 = mUnk_3b0;
     mUnk_3c8 = mUnk_3bc + v2->GetPosition()->mUnk_04;
     v3 = mUnk_3b0;
-    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mUnk_04 + v3->mHeightMotion.mUnk_08);
+    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mBaseHeight + v3->mHeightMotion.mOffset);
 }
 
 void CActorIcon::func_0204f340() {
@@ -139,8 +139,8 @@ void CActorIcon::func_0204f3a8(s32 a1) {
     v2 = mUnk_3b0;
     mUnk_3c8 = mUnk_3bc + v2->GetPosition()->mUnk_04;
     v3 = mUnk_3b0;
-    v4 = v3->mHeightMotion.mUnk_04;
-    mUnk_3cc = mUnk_3c0 + (v4 + v3->mHeightMotion.mUnk_08);
+    v4 = v3->mHeightMotion.mBaseHeight;
+    mUnk_3cc = mUnk_3c0 + (v4 + v3->mHeightMotion.mOffset);
     switch (a1) {
         case 0:
             func_0204f75c(v4);
@@ -214,7 +214,7 @@ void CActorIcon::func_v0(s32 a1) {
     v2 = mUnk_3b0;
     mUnk_3c8 = mUnk_3bc + v2->GetPosition()->mUnk_04;
     v3 = mUnk_3b0;
-    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mUnk_04 + v3->mHeightMotion.mUnk_08);
+    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mBaseHeight + v3->mHeightMotion.mOffset);
     v4 = mUnk_3b4;
     switch (v4) {
         case 0:

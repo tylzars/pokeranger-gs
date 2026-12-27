@@ -51,13 +51,13 @@ void CSkyEnemyObjectManage::func_ov003_0210f6e0(Unkov003_02122cd8 *a1) {
     u32 v2;
     CSkyEnemyObject *v3;
 
-    if (mUnk_08 == 0) {
+    if (mActors == 0) {
         return;
     }
     v1 = 7;
     v2 = 0;
-    for (; v2 < mUnk_04; v2++) {
-        v3 = (CSkyEnemyObject *) func_02012934(0, 1);
+    for (; v2 < mCapacity; v2++) {
+        v3 = (CSkyEnemyObject *) AddActor(0, 1);
         v3->func_ov003_0210fc8c(a1);
         v3->mUsesFixedSortKey = 1;
         v3->mFixedSortKey = 0xb00;
@@ -77,12 +77,12 @@ void CSkyEnemyObjectManage::func_v6(s32 a1) {
     CActor *v2;
     CActor *v3;
 
-    if (mUnk_08) {
-        for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = mUnk_08[v1];
+    if (mActors) {
+        for (v1 = 0; v1 < mCapacity; v1++) {
+            v2 = mActors[v1];
             if (v2 && v2->mEnabled) {
                 mUnk_14 = (u16) v2->mUnk_08;
-                v3 = mUnk_08[v1];
+                v3 = mActors[v1];
                 v3->func_v2(1);
             }
         }
@@ -112,7 +112,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
     struct UnkS32x3 sp10;
     struct UnkS32x3 sp4;
 
-    v1 = (CSkyEnemyObject *) func_02012dd0(a1);
+    v1 = (CSkyEnemyObject *) GetActor(a1);
     if (v1) {
         v2 = data_ov003_02123148;
         v1->func_ov003_0210a90c(&v2->mUnk_e08, a2, a7, 5);
@@ -204,11 +204,11 @@ void func_ov003_0210fb5c(CSkyEnemyObjectManage *a0) {
     CSkyEnemyObject *v2;
 
     v1 = 0;
-    if (v1 >= a0->mUnk_04) {
+    if (v1 >= a0->mCapacity) {
         return;
     }
     do {
-        v2 = (CSkyEnemyObject *) a0->mUnk_08[v1];
+        v2 = (CSkyEnemyObject *) a0->mActors[v1];
         if ((*(u32 *) &v2->mUnk_1e8 & 0x8000000) != 0) {
             v2->mUnk_1e8 = (v2->mUnk_1e8 | 1 | 0x42000000) & 0xc79fffff;
             v2->mUnk_1d4 = 0xd;
@@ -221,7 +221,7 @@ void func_ov003_0210fb5c(CSkyEnemyObjectManage *a0) {
             data_020b6468.func_02025fc4(0xfa, 0, 0);
         }
         v1++;
-    } while (v1 < a0->mUnk_04);
+    } while (v1 < a0->mCapacity);
 }
 
 CSkyEnemyObjectManage data_ov003_021263fc;

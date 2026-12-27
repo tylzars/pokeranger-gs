@@ -9,7 +9,7 @@ class CSkyActor;
 
 class CSkyEnemyObject;
 class CSkyEnvEffectManage;
-UnkStruct_020139a0;
+Mover;
 struct Unk020a1e78;
 struct Unkov003_02109db8A;
 struct Unk02057ec8E;

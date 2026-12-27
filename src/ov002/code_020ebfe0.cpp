@@ -167,7 +167,7 @@ void CFieldFollowTrail::func_ov002_020ec3c4(struct Unk020031ac *a1, struct Unk02
 Unk020031ac *CFieldFollowTrail::func_ov002_020ec5a4(CFieldActor *a1) {
     switch ((((u32) a1->mUnk_08 >> 0x1c) & 0xf)) {
         case 1:
-            return &a1->mMover.mUnk_04;
+            return &a1->mMover.mPosition;
     }
     return a1->GetPosition();
 }

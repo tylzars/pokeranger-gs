@@ -111,7 +111,7 @@ s32 func_02064684(struct UnkS32x3 *a0) {
     b0.mUnk_04 = v1;
     v2 = a0->mUnk_08;
     v3 = func_020645c8(0);
-    v3->mMover.func_020139a0((&b0), v2);
+    v3->mMover.StartMoveByFrames((&b0), v2);
     v3->mUnk_25c = 2;
     return 0;
 }
@@ -149,7 +149,7 @@ s32 func_02064774(void) {
     CTutorialObject *v1;
 
     v1 = func_020645c8(0);
-    v1->mMover.func_020139a0_inline();
+    v1->mMover.StartMoveByFrames_inline();
     v1->mUnk_25c = 1;
     return 0;
 }
@@ -259,7 +259,7 @@ s32 func_02064954(struct UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_020645c8(v1);
     if (v4) {
-        v4->mMover.func_020139a0((&b0), v3);
+        v4->mMover.StartMoveByFrames((&b0), v3);
         v4->mUnk_25c = 2;
     }
     return 0;
@@ -314,7 +314,7 @@ s32 func_02064a60(s32 *a0) {
 
     v1 = func_020645c8(*a0);
     if (v1) {
-        v1->mMover.func_020139a0_inline();
+        v1->mMover.StartMoveByFrames_inline();
         v1->mUnk_25c = 1;
     }
     return 0;

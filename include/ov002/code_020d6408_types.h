@@ -274,7 +274,7 @@ public:
     /* 2de0 */ CFieldButtonable mUnk_2de0;
 };
 
-struct UnkStruct_020ffbc8;
+struct PokemonScriptSlot;
 
 struct CFieldPokemonScriptManage {
     CFieldPokemonScriptManage();
@@ -284,7 +284,7 @@ struct CFieldPokemonScriptManage {
     s32 func_ov002_020ffc84(s32 a1, s32 a2);
     struct ScriptBlock *func_ov002_020ffd3c(s32 a1);
 
-    /* 04 */ struct UnkStruct_020ffbc8 *mUnk_04;
+    /* 04 */ struct PokemonScriptSlot *mUnk_04;
 };
 
 struct Unkov002_020fe7dcC {
@@ -413,56 +413,60 @@ public:
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unk020d6408D {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+// Header of a large bitmap map: size in pixels and the format and palettes of each layer.
+struct LargeBmpMapHeader {
+    /* 00 */ u16 mWidth;
+    /* 02 */ u16 mHeight;
+    /* 04 */ u16 mBlockSize;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u8 mUnk_08[6];
-    /* 0e */ u8 mUnk_0e[6];
+    /* 08 */ u8 mLayerFormats[6];
+    /* 0e */ u8 mLayerPlttCounts[6];
 };
 
-struct Unk02015be8B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ struct Unk02015be8B *mUnk_10;
-    /* 14 */ s32 mUnk_14;
+// One loaded piece of a CLargeBmpMapLayerObjects layer.
+struct LargeBmpMapObject {
+    /* 00 */ s32 mTexAddress;
+    /* 04 */ s32 mPlttIndex;
+    /* 08 */ s16 mX;
+    /* 0a */ s16 mY;
+    /* 0c */ s16 mDrawX;
+    /* 0e */ s16 mDrawY;
+    /* 10 */ struct LargeBmpMapObject *mNext;
+    /* 14 */ s32 mLayerIndex;
 };
 
+// Grid of 16 pixel textured quads drawn from command lists.
 class CLargeBmpMapLayerPlane : public CDrawable {
 public:
     CLargeBmpMapLayerPlane();
     virtual ~CLargeBmpMapLayerPlane();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_02015534(s32 a1);
-    void func_020155d8();
-    void func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void func_02015ef4(s32 a1, s32 a2, s32 a3);
+    void InitBuffers(s32 a1);
+    void ReleaseBuffers();
+    void BuildCommandLists(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void SetTilePalette(s32 a1, s32 a2, s32 a3);
 
-    /* 0c */ u8 mUnk_0c[0x60];
-    /* 6c */ void *mUnk_6c;
-    /* 70 */ u16 mUnk_70;
+    /* 0c */ u8 mSetupList[0x60];
+    /* 6c */ void *mTileList;
+    /* 70 */ u16 mTileListCapacity;
     /* 72 */ u8 pad_72[0x2];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
+    /* 74 */ s32 mSetupListSize;
+    /* 78 */ s32 mTileListSize;
     /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ struct CommandListWriter mUnk_84;
-    /* 98 */ struct CommandListWriter mUnk_98;
+    /* 80 */ s32 mPlttAddress;
+    /* 84 */ struct CommandListWriter mMatrixWriter;
+    /* 98 */ struct CommandListWriter mTranslateWriter;
     /* ac */ u8 pad_ac[0x8];
-    /* b4 */ s32 **mUnk_b4;
-    /* b8 */ MtxFx43 mUnk_b8;
-    /* e8 */ u16 mUnk_e8;
-    /* ea */ u16 mUnk_ea;
-    /* ec */ u16 mUnk_ec;
-    /* ee */ u16 mUnk_ee;
+    /* b4 */ s32 **mTilePaletteWords;
+    /* b8 */ MtxFx43 mMatrix;
+    /* e8 */ u16 mViewWidth;
+    /* ea */ u16 mViewHeight;
+    /* ec */ u16 mTileColumns;
+    /* ee */ u16 mTileRows;
 };
 
+// Layer of loose 32 pixel pieces.
 class CLargeBmpMapLayerObjects : public CDrawable {
 public:
     CLargeBmpMapLayerObjects();
@@ -470,92 +474,93 @@ public:
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
 
-    void func_02015bc4(s32 a1);
-    void func_02015be4();
-    void func_02015be8(struct Unk02015be8B *a1, s32 a2);
+    void SetIsTall(s32 a1);
+    void NopLargeBmpMapLayerObjects();
+    void AddObject(struct LargeBmpMapObject *a1, s32 a2);
 
-    /* 0c */ struct Unk02015be8B *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
+    /* 0c */ struct LargeBmpMapObject *mFirstObject;
+    /* 10 */ s32 mDepth;
+    /* 14 */ u16 mScreenX;
+    /* 16 */ u16 mScreenY;
+    /* 18 */ s32 mTexFormat;
+    /* 1c */ u8 mPolygonId;
+    /* 1d */ u8 mAlpha;
     /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
+    /* 20 */ s32 mPlttAddress;
+    /* 24 */ u16 mViewWidth;
+    /* 26 */ u16 mViewHeight;
+    /* 28 */ BOOL mIsTall;
 };
 
+// Map bigger than the screen: one plane and four piece layers, streamed in 32 pixel blocks while scrolling.
 struct CLargeBmpMapBase : public CDrawable {
     CLargeBmpMapBase();
     virtual ~CLargeBmpMapBase();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void func_0201406c(char *a1, s32 a2);
-    void func_020141a8(void *a1, s32 a2);
-    void func_020142d0(struct Unk020d6408D *a1, s32 a2);
-    void func_02014748();
-    void func_02014890();
-    void func_0201489c(s32 a1, s32 a2);
-    void func_02014adc(s32 a1, s32 a2);
-    void func_02014fac();
-    void func_02014fb0(s32 a1, s32 a2, u8 **a3, s32 a4);
-    void func_02015308(s32 a1, s32 a2, s32 a3);
-    void func_020153d4(struct Unk020031ac *a1);
-    void func_02015418(s32 a1, s32 a2, s32 a3);
-    s32 func_02015f20(s32 a1);
-    s32 func_02015f6c(s32 a1, void *a2);
-    void func_02014944(s32 a1, s32 a2);
-    void func_02015258(s32 a1, s32 a2, s32 a3);
-    void func_020153b8(s32 a1, s32 a2, s32 a3);
-    void func_02016020(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void LoadMap(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void LoadFile(char *a1, s32 a2);
+    void LoadMapData(void *a1, s32 a2);
+    void InitMap(struct LargeBmpMapHeader *a1, s32 a2);
+    void ReleaseData();
+    void ReleaseDataWrapper();
+    void SetupLayers(s32 a1, s32 a2);
+    void ScrollTo(s32 a1, s32 a2);
+    void NopLargeBmpMap();
+    void LoadBlock(s32 a1, s32 a2, u8 **a3, s32 a4);
+    void LoadBlockColumn(s32 a1, s32 a2, s32 a3);
+    void AddDrawablesAt(struct Unk020031ac *a1);
+    void AddDrawables(s32 a1, s32 a2, s32 a3);
+    s32 GetEntrySize(s32 a1);
+    BOOL ReadEntry(s32 a1, void *a2);
+    void LoadView(s32 a1, s32 a2);
+    void LoadBlockRow(s32 a1, s32 a2, s32 a3);
+    void ScrollToCenter(s32 a1, s32 a2, s32 a3);
+    void SetSortKeys(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
-    /* 000c */ CBinaryFile mUnk_0c;
+    /* 000c */ CBinaryFile mPaletteFile;
     /* 0024 */ CBinaryFile mUnk_24;
-    /* 003c */ struct Unk020d6408D *mUnk_3c;
-    /* 0040 */ u8 **mUnk_40;
-    /* 0044 */ u8 **mUnk_44;
-    /* 0048 */ s32 mUnk_48;
-    /* 004c */ s32 mUnk_4c;
-    /* 0050 */ u16 mUnk_50;
-    /* 0052 */ u16 mUnk_52;
-    /* 0054 */ u16 mUnk_54;
-    /* 0056 */ u16 mUnk_56;
-    /* 0058 */ CLargeBmpMapLayerPlane mUnk_58;
-    /* 0148 */ CLargeBmpMapLayerObjects mUnk_148[4];
-    /* 01f8 */ struct Unk02015be8B mUnk_1f8[0xa0];
-    /* 10f8 */ u8 *mUnk_10f8;
-    /* 10fc */ u32 mUnk_10fc[5];
-    /* 1110 */ s32 mUnk_1110;
-    /* 1114 */ s32 mUnk_1114;
-    /* 1118 */ s32 mUnk_1118;
-    /* 111c */ s32 mUnk_111c;
-    /* 1120 */ s32 mUnk_1120;
-    /* 1124 */ s32 mUnk_1124;
-    /* 1128 */ s32 mUnk_1128;
-    /* 112c */ s32 mUnk_112c;
-    /* 1130 */ s32 mUnk_1130;
-    /* 1134 */ s32 mUnk_1134;
-    /* 1138 */ s32 mUnk_1138;
-    /* 113c */ s32 mUnk_113c;
-    /* 1140 */ s32 mUnk_1140;
-    /* 1144 */ s32 mUnk_1144;
-    /* 1148 */ s32 mUnk_1148;
-    /* 114c */ s32 mUnk_114c;
-    /* 1150 */ s32 mUnk_1150;
-    /* 1154 */ s32 mUnk_1154;
-    /* 1158 */ s32 mUnk_1158;
-    /* 115c */ s32 mUnk_115c;
-    /* 1160 */ s32 mUnk_1160;
-    /* 1164 */ s32 mUnk_1164;
-    /* 1168 */ s32 mUnk_1168;
-    /* 116c */ struct AcfHeader *mUnk_116c;
-    /* 1170 */ void *mUnk_1170;
-    /* 1174 */ s32 mUnk_1174;
-    /* 1178 */ s32 mUnk_1178;
+    /* 003c */ struct LargeBmpMapHeader *mHeader;
+    /* 0040 */ u8 **mRowBuffers;
+    /* 0044 */ u8 **mColumnBuffers;
+    /* 0048 */ s32 mBlockColumns;
+    /* 004c */ s32 mBlockRows;
+    /* 0050 */ u16 mViewWidth;
+    /* 0052 */ u16 mViewHeight;
+    /* 0054 */ u16 mTileColumns;
+    /* 0056 */ u16 mTileRows;
+    /* 0058 */ CLargeBmpMapLayerPlane mPlane;
+    /* 0148 */ CLargeBmpMapLayerObjects mObjectLayers[4];
+    /* 01f8 */ struct LargeBmpMapObject mObjects[0xa0];
+    /* 10f8 */ u8 *mBlockBuffer;
+    /* 10fc */ u32 mObjectUsedBits[5];
+    /* 1110 */ s32 mWidthInTiles;
+    /* 1114 */ s32 mHeightInTiles;
+    /* 1118 */ s32 mWidthInBlocks;
+    /* 111c */ s32 mHeightInBlocks;
+    /* 1120 */ s32 mScrollX;
+    /* 1124 */ s32 mScrollY;
+    /* 1128 */ s32 mLoadedX;
+    /* 112c */ s32 mLoadedY;
+    /* 1130 */ s32 mScrollFrames;
+    /* 1134 */ s32 mTileRowSize;
+    /* 1138 */ s32 mMapRowSize;
+    /* 113c */ s32 mViewRowSize;
+    /* 1140 */ s32 mTexAddress;
+    /* 1144 */ s32 mPlttAddress;
+    /* 1148 */ s32 mTexSize;
+    /* 114c */ s32 mPlttSize;
+    /* 1150 */ s32 mDepthCount;
+    /* 1154 */ s32 mEndDepth;
+    /* 1158 */ s32 mTexVramKey;
+    /* 115c */ s32 mPlttVramKey;
+    /* 1160 */ s32 mMapLetterIndex;
+    /* 1164 */ s32 mMapNumber;
+    /* 1168 */ s32 mMapSubNumber;
+    /* 116c */ struct AcfHeader *mArchive;
+    /* 1170 */ void *mHeaderBuffer;
+    /* 1174 */ BOOL mHasLoaded;
+    /* 1178 */ BOOL mIsTall;
 };
 
 struct UnkStruct_020d3894 {
@@ -669,7 +674,7 @@ public:
     CFieldActorEffectManage();
     virtual ~CFieldActorEffectManage() {}
     virtual void func_v3(s32 a);
-    virtual void func_02012868();
+    virtual void ReleaseActors();
     virtual void func_v6(s32 a);
     virtual void func_v3();
     virtual CActorEffect *func_v9(s32 a);

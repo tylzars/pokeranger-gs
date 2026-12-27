@@ -59,8 +59,8 @@ void CWaterEnemyObject::func_v2(s32 a1) {
             break;
         case 4:
             v2 = 0;
-            v3 = mMover.mUnk_00;
-            if (v3 != 0 && v3 != 6) {
+            v3 = mMover.mMoveKind;
+            if (v3 != MOVER_KIND_NONE && v3 != 6) {
                 v2 = 1;
             }
             if (v2 == 0) {
@@ -83,8 +83,8 @@ void CWaterEnemyObject::func_v2(s32 a1) {
     v1 = &mUnk_33c;
     v1->func_v0(a1);
     mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mUnk_00;
-    mUnk_1dc.mUnk_04 =
-        func_ov023_020d37d4_inline2(mUnk_1ec + GetPosition()->mUnk_04, mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08);
+    mUnk_1dc.mUnk_04 = func_ov023_020d37d4_inline2(mUnk_1ec + GetPosition()->mUnk_04,
+                                                   mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     func_ov023_020d3c90();
     func_ov023_020d3f3c();
     func_ov023_020d3fbc();
@@ -106,15 +106,15 @@ void CWaterEnemyObject::func_ov023_020d395c() {
     mUnk_1f4 = v1 - 1;
     Unk020031ac p = *GetPosition();
     p.mUnk_00 += mUnk_1f0;
-    mMover.mUnk_00 = 1;
-    mMover.mUnk_14.mUnk_00 = p.mUnk_00;
-    mMover.mUnk_14.mUnk_04 = p.mUnk_04;
+    mMover.mMoveKind = MOVER_KIND_INSTANT;
+    mMover.mGoal.mUnk_00 = p.mUnk_00;
+    mMover.mGoal.mUnk_04 = p.mUnk_04;
 }
 
 static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
-    a0->mMover.mUnk_00 = 1;
-    a0->mMover.mUnk_14.mUnk_00 = x;
-    a0->mMover.mUnk_14.mUnk_04 = y;
+    a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    a0->mMover.mGoal.mUnk_00 = x;
+    a0->mMover.mGoal.mUnk_04 = y;
 }
 void CWaterEnemyObject::func_ov023_020d39c4() {
     s32 v9;
@@ -145,10 +145,10 @@ void CWaterEnemyObject::func_ov023_020d39c4() {
         mUnk_1d4 = 1;
     }
     v8 = w.mUnk_00;
-    mMover.mUnk_00 = 1;
+    mMover.mMoveKind = MOVER_KIND_INSTANT;
     v9 = w.mUnk_04;
-    mMover.mUnk_14.mUnk_00 = v8;
-    mMover.mUnk_14.mUnk_04 = v9;
+    mMover.mGoal.mUnk_00 = v8;
+    mMover.mGoal.mUnk_04 = v9;
 }
 
 void CWaterEnemyObject::func_ov023_020d3a60() {
@@ -224,7 +224,7 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
     s32 v2;
 
     v1 = GetPosition()->mUnk_00;
-    v2 = mMover.mUnk_14.mUnk_00;
+    v2 = mMover.mGoal.mUnk_00;
     if (v1 == v2) {
         return;
     }
@@ -257,7 +257,7 @@ void CWaterEnemyObject::func_ov023_020d3d70() {
     if ((v1 & 0x80000000) != 0) {
         return;
     }
-    v2 = mAnimPlayer.func_020126e4(0);
+    v2 = mAnimPlayer.GetPoint(0);
     if (v2) {
         mUnk_33c.func_0204f2c4(v2->mUnk_00 << 4, 0, v2->mUnk_04 - v2->mUnk_02 << 4);
     }

@@ -99,7 +99,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 2;
             break;
         case 2: {
-            mUnk_10 = data_ov002_02126138.func_02012934(NULL, 1);
+            mUnk_10 = data_ov002_02126138.AddActor(NULL, 1);
 
             struct Unk020031ac *p = a1->func_v11(-1)->GetPosition();
 
@@ -128,7 +128,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             mUnk_10->func_v5(0x4000, 0);
-            mUnk_10->mHeightMotion.func_02013d90(0x100000, 90, 0);
+            mUnk_10->mHeightMotion.StartJump(0x100000, 90, 0);
             data_020b617c.func_02021d6c(0xe9);
             data_020b617c.func_0202208c(0x22);
             data_020b61b0.func_02022538(0, 15, 2);

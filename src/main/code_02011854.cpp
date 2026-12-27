@@ -22,465 +22,497 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020d8404_ov002.h"
 
-UnkStruct_020126e4::UnkStruct_020126e4() {
-    mUnk_04 = 0;
-    mUnk_08 = -1;
-    mUnk_0c = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-    mUnk_22 = 0;
-    mUnk_88 = 0;
-    mUnk_8c = 0;
+// CellAnimPlayer commands, the low byte of a command word
+#define ANIM_COMMAND_NOP 0
+#define ANIM_COMMAND_FRAME 1
+#define ANIM_COMMAND_SET_REPEATS 2
+#define ANIM_COMMAND_REPEAT 3
+#define ANIM_COMMAND_END 0xff
+#define ANIM_COMMAND_X 4
+#define ANIM_COMMAND_X_VELOCITY 5
+#define ANIM_COMMAND_X_ACCELERATION 6
+#define ANIM_COMMAND_Y 7
+#define ANIM_COMMAND_Y_VELOCITY 8
+#define ANIM_COMMAND_Y_ACCELERATION 9
+#define ANIM_COMMAND_HEIGHT 0xe
+#define ANIM_COMMAND_HEIGHT_VELOCITY 0xf
+#define ANIM_COMMAND_HEIGHT_ACCELERATION 0x10
+#define ANIM_COMMAND_ALPHA 0xa
+#define ANIM_COMMAND_ALPHA_PER_FRAME 0xb
+#define ANIM_COMMAND_SKIP 0xc
+#define ANIM_COMMAND_LOOP 0x1b
+#define ANIM_COMMAND_JUMP 0xd
+#define ANIM_COMMAND_POINT_0 0x11
+#define ANIM_COMMAND_POINT_1 0x12
+#define ANIM_COMMAND_POINT_2 0x13
+#define ANIM_COMMAND_POINT_3 0x14
+#define ANIM_COMMAND_RAW_X_VELOCITY 0x15
+#define ANIM_COMMAND_RAW_X_ACCELERATION 0x16
+#define ANIM_COMMAND_RAW_Y_VELOCITY 0x17
+#define ANIM_COMMAND_RAW_Y_ACCELERATION 0x18
+#define ANIM_COMMAND_RAW_HEIGHT_VELOCITY 0x19
+#define ANIM_COMMAND_RAW_HEIGHT_ACCEL 0x1a
+CellAnimPlayer::CellAnimPlayer() {
+    mCommandPos = NULL;
+    mDirectionKind = -1;
+    mLoops = FALSE;
+    mDirection = 0;
+    mFrameCommand = NULL;
+    mFrameTimer = 0;
+    mCellIndex = 0;
+    mElapsedTime = 0;
+    mLooped = FALSE;
 }
 
-void UnkStruct_020126e4::func_02011884(ActorAnim *a1) {
-    s32 v1;
-    s32 v2;
+void CellAnimPlayer::StartAnim(ActorAnim *anim) {
+    s32 commands;
+    BOOL loops;
 
-    if (a1) {
-        v1 = a1->mCommands;
-        mUnk_04 = (u16 *) v1;
-        mUnk_00 = (u16 *) v1;
-        mUnk_08 = a1->mDirectionKind;
-        v2 = a1->mLoops != 0;
-        mUnk_0c = v2;
+    if (anim) {
+        commands = anim->mCommands;
+        mCommandPos = (u16 *) commands;
+        mCommands = (u16 *) commands;
+        mDirectionKind = anim->mDirectionKind;
+        loops = anim->mLoops != 0;
+        mLoops = loops;
     } else {
-        mUnk_04 = 0;
-        mUnk_00 = 0;
-        mUnk_08 = -1;
-        mUnk_0c = 0;
+        mCommandPos = NULL;
+        mCommands = NULL;
+        mDirectionKind = -1;
+        mLoops = FALSE;
     }
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_22 = 0;
-    mUnk_2c = 0;
-    mUnk_24.mUnk_04 = 0;
-    mUnk_24.mUnk_00 = 0;
-    mUnk_38 = 0;
-    mUnk_34 = 0;
-    mUnk_30 = 0;
-    mUnk_44 = 0;
-    mUnk_40 = 0;
-    mUnk_3c = 0;
-    mUnk_48 = 0x1f000;
-    mUnk_4c = 0;
-    MI_CpuFill8(mUnk_50, 0, 0x30);
-    mUnk_80 = 0;
-    mUnk_88 = 0;
-    mUnk_8c = 0;
-    func_02011948(0, 1);
+    mFrameCommand = NULL;
+    mFrameTimer = 0;
+    mRepeatsRemaining = 0;
+    mCellIndex = 0;
+    mHeight = 0;
+    mOffset.mUnk_04 = 0;
+    mOffset.mUnk_00 = 0;
+    mHeightVelocity = 0;
+    mVelocityY = 0;
+    mVelocityX = 0;
+    mHeightAcceleration = 0;
+    mAccelerationY = 0;
+    mAccelerationX = 0;
+    mAlpha = 0x1f000;
+    mAlphaPerFrame = 0;
+    MI_CpuFill8(mPoints, 0, 0x30);
+    mPendingPointMask = 0;
+    mElapsedTime = 0;
+    mLooped = FALSE;
+    Advance(0, TRUE);
 }
 
-static inline s32 func_02011948_inline(UnkStruct_020126e4 *a0) {
-    return a0->func_0201238c(a0->mUnk_14, (s16 *) a0->mUnk_04);
+static inline s32 Advance_inline(CellAnimPlayer *player) {
+    return player->GetDirectionValue(player->mDirection, (s16 *) player->mCommandPos);
 }
 
-s32 UnkStruct_020126e4::func_02011948(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    struct Unk020126e4Z *v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v10;
-    s32 v6;
-    s32 v26;
-    s32 v28;
-    s32 v29;
-    s32 v31;
-    s32 v32;
-    s32 v36;
-    s32 v38;
-    s32 v39;
-    s32 v40;
-    s32 v41;
+BOOL CellAnimPlayer::Advance(s32 elapsed, s32 isForced) {
+    s32 prevElapsed;
+    s32 pointIndex;
+    struct AnimPoint *point;
+    s32 timer;
+    s32 timeLeft;
+    s32 stepLessFrame;
+    s32 stepLessFrameSquared;
+    s32 frameTime;
+    s32 wholeFrames;
+    BOOL shouldStop;
+    BOOL hasEnded;
+    s32 command;
+    s32 duration;
+    s32 target;
+    s32 mask0;
+    s32 mask1;
+    s32 mask2;
+    s32 mask3;
 
-    if (mUnk_8c != 0) {
-        mUnk_8c = 0;
-        a2 = 1;
+    if (mLooped != 0) {
+        mLooped = FALSE;
+        isForced = 1;
     }
-    if (mUnk_04 == 0) {
-        return 1;
+    if (mCommandPos == NULL) {
+        return TRUE;
     }
-    v1 = mUnk_88;
-    mUnk_88 = v1 + a1;
-    if (v1 == 0 && a2 == 0) {
-        return 0;
+    prevElapsed = mElapsedTime;
+    mElapsedTime = prevElapsed + elapsed;
+    if (prevElapsed == 0 && isForced == 0) {
+        return FALSE;
     }
-    v2 = 0;
-    mUnk_84 = v2;
-    if (mUnk_80 != 0) {
-        v3 = mUnk_50;
+    pointIndex = 0;
+    mNewPointMask = pointIndex;
+    if (mPendingPointMask != 0) {
+        point = mPoints;
         do {
-            v4 = v3->mUnk_00;
-            if (v4 > 0) {
-                v5 = v4 - a1;
-                v3->mUnk_00 = v5;
-                if (v5 <= 0) {
-                    v3->mUnk_08 = v3->mUnk_04;
-                    mUnk_84 |= 1 << v2;
-                    mUnk_80 &= ~(1 << v2);
+            timer = point->mTimer;
+            if (timer > 0) {
+                timeLeft = timer - elapsed;
+                point->mTimer = timeLeft;
+                if (timeLeft <= 0) {
+                    point->mTable = point->mPendingTable;
+                    mNewPointMask |= 1 << pointIndex;
+                    mPendingPointMask &= ~(1 << pointIndex);
                 }
             }
-            v2++;
-            v3++;
-        } while (v2 < 4);
+            pointIndex++;
+            point++;
+        } while (pointIndex < 4);
     }
-    v6 = mUnk_1c;
-    if (v6 > 0) {
-        if (a1 != 0) {
-            v7 = a1 - 0x1000;
-            mUnk_1c = v6 - a1;
-            v10 = MUL_FIXED12_ROUNDED(v7, v7);
-            if (mUnk_30 != 0) {
-                mUnk_24.mUnk_00 += MUL_FIXED12_ROUNDED(mUnk_30, a1) + FX_Mul(mUnk_3c, v10);
+    frameTime = mFrameTimer;
+    if (frameTime > 0) {
+        if (elapsed != 0) {
+            stepLessFrame = elapsed - 0x1000;
+            mFrameTimer = frameTime - elapsed;
+            stepLessFrameSquared = MUL_FIXED12_ROUNDED(stepLessFrame, stepLessFrame);
+            if (mVelocityX != 0) {
+                mOffset.mUnk_00 +=
+                    MUL_FIXED12_ROUNDED(mVelocityX, elapsed) + FX_Mul(mAccelerationX, stepLessFrameSquared);
             }
-            if (mUnk_34 != 0) {
-                mUnk_24.mUnk_04 += FX_Mul(mUnk_34, a1) + FX_Mul(mUnk_40, v10);
+            if (mVelocityY != 0) {
+                mOffset.mUnk_04 += FX_Mul(mVelocityY, elapsed) + FX_Mul(mAccelerationY, stepLessFrameSquared);
             }
-            if (mUnk_38 != 0) {
-                mUnk_2c += FX_Mul(mUnk_38, a1) + FX_Mul(mUnk_44, v10);
+            if (mHeightVelocity != 0) {
+                mHeight += FX_Mul(mHeightVelocity, elapsed) + FX_Mul(mHeightAcceleration, stepLessFrameSquared);
             }
-            if (mUnk_3c != 0) {
-                mUnk_30 += FX_Mul(mUnk_3c, a1);
+            if (mAccelerationX != 0) {
+                mVelocityX += FX_Mul(mAccelerationX, elapsed);
             }
-            if (mUnk_40 != 0) {
-                mUnk_34 += FX_Mul(mUnk_40, a1);
+            if (mAccelerationY != 0) {
+                mVelocityY += FX_Mul(mAccelerationY, elapsed);
             }
-            if (mUnk_44 != 0) {
-                mUnk_38 += FX_Mul(mUnk_44, a1);
+            if (mHeightAcceleration != 0) {
+                mHeightVelocity += FX_Mul(mHeightAcceleration, elapsed);
             }
-            v26 = (v6 >> 0xc) - (mUnk_1c >> 0xc);
-            if (mUnk_4c != 0 && v26 != 0) {
-                mUnk_48 += mUnk_4c * v26;
-                if (mUnk_48 > 0x1f000) {
-                    mUnk_48 = 0x1f000;
+            wholeFrames = (frameTime >> 0xc) - (mFrameTimer >> 0xc);
+            if (mAlphaPerFrame != 0 && wholeFrames != 0) {
+                mAlpha += mAlphaPerFrame * wholeFrames;
+                if (mAlpha > 0x1f000) {
+                    mAlpha = 0x1f000;
                 }
             }
         }
-        if (mUnk_1c > 0) {
-            return 0;
+        if (mFrameTimer > 0) {
+            return FALSE;
         }
     }
-    v28 = 0;
-    v29 = 0;
+    shouldStop = FALSE;
+    hasEnded = FALSE;
     do {
-        v31 = *mUnk_04++;
-        switch (v31 & 0xff) {
-            case 0:
+        command = *mCommandPos++;
+        switch (command & 0xff) {
+            case ANIM_COMMAND_NOP:
                 break;
-            case 1:
-                v32 = *mUnk_04 << 0xc;
-                mUnk_1c = v32;
-                if (v32 != 0) {
-                    mUnk_18 = mUnk_04 - 1;
-                    mUnk_22 = func_02012314(mUnk_14);
-                    v28 = 1;
+            case ANIM_COMMAND_FRAME:
+                duration = *mCommandPos << 0xc;
+                mFrameTimer = duration;
+                if (duration != 0) {
+                    mFrameCommand = mCommandPos - 1;
+                    mCellIndex = GetDirectionCell(mDirection);
+                    shouldStop = TRUE;
                 }
-                mUnk_04 += v31 >> 0xc;
+                mCommandPos += command >> 0xc;
                 break;
-            case 2:
-                mUnk_20 = *mUnk_04++;
+            case ANIM_COMMAND_SET_REPEATS:
+                mRepeatsRemaining = *mCommandPos++;
                 break;
-            case 3:
-                v36 = *mUnk_04++;
-                if (mUnk_20 != 0 && --mUnk_20 != 0) {
-                    mUnk_04 = mUnk_00 + v36;
+            case ANIM_COMMAND_REPEAT:
+                target = *mCommandPos++;
+                if (mRepeatsRemaining != 0 && --mRepeatsRemaining != 0) {
+                    mCommandPos = mCommands + target;
                 }
                 break;
-            case 0xff:
-                if (mUnk_0c != 0) {
-                    mUnk_04 = mUnk_00;
-                    mUnk_88 = 0;
-                    mUnk_8c = 1;
+            case ANIM_COMMAND_END:
+                if (mLoops != 0) {
+                    mCommandPos = mCommands;
+                    mElapsedTime = 0;
+                    mLooped = TRUE;
                 } else {
-                    v28 = 1;
-                    v29 = 1;
-                    mUnk_04 = 0;
+                    shouldStop = TRUE;
+                    hasEnded = TRUE;
+                    mCommandPos = NULL;
                 }
                 break;
-            case 4:
-                mUnk_24.mUnk_00 = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_X:
+                mOffset.mUnk_00 = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 5:
-                mUnk_30 = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_X_VELOCITY:
+                mVelocityX = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 6:
-                mUnk_3c = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_X_ACCELERATION:
+                mAccelerationX = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 7:
-                mUnk_24.mUnk_04 = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_Y:
+                mOffset.mUnk_04 = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 8:
-                mUnk_34 = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_Y_VELOCITY:
+                mVelocityY = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 9:
-                mUnk_40 = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_Y_ACCELERATION:
+                mAccelerationY = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0xe:
-                mUnk_2c = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_HEIGHT:
+                mHeight = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0xf:
-                mUnk_38 = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_HEIGHT_VELOCITY:
+                mHeightVelocity = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x10:
-                mUnk_44 = func_02011948_inline(this) << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_HEIGHT_ACCELERATION:
+                mHeightAcceleration = Advance_inline(this) << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0xa:
-                mUnk_48 = *mUnk_04 << 0xc;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_ALPHA:
+                mAlpha = *mCommandPos << 0xc;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0xb:
-                mUnk_4c = *(s16 *) mUnk_04 << 4;
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_ALPHA_PER_FRAME:
+                mAlphaPerFrame = *(s16 *) mCommandPos << 4;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0xc:
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_SKIP:
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x1b:
-                mUnk_8c = 1;
-            case 0xd:
-                v36 = *mUnk_04++;
-                mUnk_04 = mUnk_00 + v36;
+            case ANIM_COMMAND_LOOP:
+                mLooped = TRUE;
+            case ANIM_COMMAND_JUMP:
+                target = *mCommandPos++;
+                mCommandPos = mCommands + target;
                 break;
-            case 0x11:
-                mUnk_50[0].mUnk_00 = *mUnk_04 << 0xc;
-                mUnk_50[0].mUnk_04 = mUnk_04 + 1;
-                if (mUnk_50[0].mUnk_00 != 0) {
-                    v38 = mUnk_80 | 1;
+            case ANIM_COMMAND_POINT_0:
+                mPoints[0].mTimer = *mCommandPos << 0xc;
+                mPoints[0].mPendingTable = mCommandPos + 1;
+                if (mPoints[0].mTimer != 0) {
+                    mask0 = mPendingPointMask | 1;
                 } else {
-                    mUnk_50[0].mUnk_08 = mUnk_50[0].mUnk_04;
-                    mUnk_84 |= 1;
-                    v38 = mUnk_80 & ~1;
+                    mPoints[0].mTable = mPoints[0].mPendingTable;
+                    mNewPointMask |= 1;
+                    mask0 = mPendingPointMask & ~1;
                 }
-                mUnk_80 = v38;
-                mUnk_04 += v31 >> 0xc;
+                mPendingPointMask = mask0;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x12:
-                mUnk_50[1].mUnk_00 = *mUnk_04 << 0xc;
-                mUnk_50[1].mUnk_04 = mUnk_04 + 1;
-                if (mUnk_50[1].mUnk_00 != 0) {
-                    v39 = mUnk_80 | 2;
+            case ANIM_COMMAND_POINT_1:
+                mPoints[1].mTimer = *mCommandPos << 0xc;
+                mPoints[1].mPendingTable = mCommandPos + 1;
+                if (mPoints[1].mTimer != 0) {
+                    mask1 = mPendingPointMask | 2;
                 } else {
-                    mUnk_50[1].mUnk_08 = mUnk_50[1].mUnk_04;
-                    mUnk_84 |= 2;
-                    v39 = mUnk_80 & ~2;
+                    mPoints[1].mTable = mPoints[1].mPendingTable;
+                    mNewPointMask |= 2;
+                    mask1 = mPendingPointMask & ~2;
                 }
-                mUnk_80 = v39;
-                mUnk_04 += v31 >> 0xc;
+                mPendingPointMask = mask1;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x13:
-                mUnk_50[2].mUnk_00 = *mUnk_04 << 0xc;
-                mUnk_50[2].mUnk_04 = mUnk_04 + 1;
-                if (mUnk_50[2].mUnk_00 != 0) {
-                    v40 = mUnk_80 | 4;
+            case ANIM_COMMAND_POINT_2:
+                mPoints[2].mTimer = *mCommandPos << 0xc;
+                mPoints[2].mPendingTable = mCommandPos + 1;
+                if (mPoints[2].mTimer != 0) {
+                    mask2 = mPendingPointMask | 4;
                 } else {
-                    mUnk_50[2].mUnk_08 = mUnk_50[2].mUnk_04;
-                    mUnk_84 |= 4;
-                    v40 = mUnk_80 & ~4;
+                    mPoints[2].mTable = mPoints[2].mPendingTable;
+                    mNewPointMask |= 4;
+                    mask2 = mPendingPointMask & ~4;
                 }
-                mUnk_80 = v40;
-                mUnk_04 += v31 >> 0xc;
+                mPendingPointMask = mask2;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x14:
-                mUnk_50[3].mUnk_00 = *mUnk_04 << 0xc;
-                mUnk_50[3].mUnk_04 = mUnk_04 + 1;
-                if (mUnk_50[3].mUnk_00 != 0) {
-                    v41 = mUnk_80 | 8;
+            case ANIM_COMMAND_POINT_3:
+                mPoints[3].mTimer = *mCommandPos << 0xc;
+                mPoints[3].mPendingTable = mCommandPos + 1;
+                if (mPoints[3].mTimer != 0) {
+                    mask3 = mPendingPointMask | 8;
                 } else {
-                    mUnk_50[3].mUnk_08 = mUnk_50[3].mUnk_04;
-                    mUnk_84 |= 8;
-                    v41 = mUnk_80 & ~8;
+                    mPoints[3].mTable = mPoints[3].mPendingTable;
+                    mNewPointMask |= 8;
+                    mask3 = mPendingPointMask & ~8;
                 }
-                mUnk_80 = v41;
-                mUnk_04 += v31 >> 0xc;
+                mPendingPointMask = mask3;
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x15:
-                mUnk_30 = func_02011948_inline(this);
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_RAW_X_VELOCITY:
+                mVelocityX = Advance_inline(this);
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x16:
-                mUnk_3c = func_02011948_inline(this);
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_RAW_X_ACCELERATION:
+                mAccelerationX = Advance_inline(this);
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x17:
-                mUnk_34 = func_02011948_inline(this);
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_RAW_Y_VELOCITY:
+                mVelocityY = Advance_inline(this);
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x18:
-                mUnk_40 = func_02011948_inline(this);
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_RAW_Y_ACCELERATION:
+                mAccelerationY = Advance_inline(this);
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x19:
-                mUnk_38 = func_02011948_inline(this);
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_RAW_HEIGHT_VELOCITY:
+                mHeightVelocity = Advance_inline(this);
+                mCommandPos += command >> 0xc;
                 break;
-            case 0x1a:
-                mUnk_44 = func_02011948_inline(this);
-                mUnk_04 += v31 >> 0xc;
+            case ANIM_COMMAND_RAW_HEIGHT_ACCEL:
+                mHeightAcceleration = Advance_inline(this);
+                mCommandPos += command >> 0xc;
                 break;
             default:
                 OS_Terminate();
                 break;
         }
-    } while (v28 == 0);
-    return v29;
+    } while (shouldStop == FALSE);
+    return hasEnded;
 }
 
-void UnkStruct_020126e4::func_02012214(u32 a1) {
-    s32 v1;
+void CellAnimPlayer::SetDirection(u32 direction) {
+    s32 kind;
 
-    v1 = mUnk_08;
-    switch (v1) {
+    kind = mDirectionKind;
+    switch (kind) {
         case 0:
         default:
-            a1 = 0;
+            direction = 0;
             break;
         case 1:
         case 2:
         case 3:
         case 4:
-            a1 = (a1 - 0x4000 << 0x10) >> 0x1d;
+            direction = (direction - 0x4000 << 0x10) >> 0x1d;
             break;
         case 7:
-            a1 = (a1 - 0x3000 << 0x10) >> 0x1d;
+            direction = (direction - 0x3000 << 0x10) >> 0x1d;
             break;
         case 5:
-            a1 = (a1 >= 0x3000 && a1 < 0x5000) ? 0 : (a1 - 0x4000 << 0x10) >> 0x1d;
+            direction = (direction >= 0x3000 && direction < 0x5000) ? 0 : (direction - 0x4000 << 0x10) >> 0x1d;
             break;
         case 6:
-            a1 = (a1 <= 0xb000 && a1 < 0xd000) ? (a1 - 0x4000 << 0x10) >> 0x1d : (a1 - 0x3000 << 0x10) >> 0x1d;
+            direction = (direction <= 0xb000 && direction < 0xd000) ? (direction - 0x4000 << 0x10) >> 0x1d
+                                                                    : (direction - 0x3000 << 0x10) >> 0x1d;
             break;
     }
-    if (a1 == mUnk_14) {
+    if (direction == mDirection) {
         return;
     }
-    if (mUnk_18) {
-        mUnk_22 = func_02012314(a1);
+    if (mFrameCommand) {
+        mCellIndex = GetDirectionCell(direction);
     }
-    mUnk_14 = a1;
-    mUnk_24.mUnk_00 = mUnk_24.mUnk_04 = 0;
-    mUnk_30 = mUnk_34 = 0;
-    mUnk_3c = mUnk_40 = 0;
+    mDirection = direction;
+    mOffset.mUnk_00 = mOffset.mUnk_04 = 0;
+    mVelocityX = mVelocityY = 0;
+    mAccelerationX = mAccelerationY = 0;
 }
 
-s32 UnkStruct_020126e4::func_02012314(u32 a1) {
-    s32 v1;
-    s32 v2;
+s32 CellAnimPlayer::GetDirectionCell(u32 direction) {
+    s32 kind;
+    s32 cell;
 
-    v1 = mUnk_08;
-    v2 = 0;
-    switch (v1) {
+    kind = mDirectionKind;
+    cell = 0;
+    switch (kind) {
         case 1:
-            v2 = a1 >> 2;
+            cell = direction >> 2;
             break;
         case 2:
-            v2 = (a1 + 2) >> 2 & 1;
+            cell = (direction + 2) >> 2 & 1;
             break;
         case 3:
-            v2 = (a1 + 1) >> 1 & 3;
+            cell = (direction + 1) >> 1 & 3;
             break;
         case 4:
-            v2 = a1 >> 1;
+            cell = direction >> 1;
             break;
         case 7:
-            v2 = a1;
+            cell = direction;
             break;
     }
-    return (mUnk_18 + 2)[v2];
+    return (mFrameCommand + 2)[cell];
 }
 
-s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s16 v7;
+s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
+    s32 kind;
+    s32 index;
+    s32 isNegated;
+    s32 layout;
+    s32 quarterA;
+    s32 quarterB;
+    s16 value;
 
-    v1 = mUnk_08;
-    v2 = 0;
-    v3 = 0;
-    v4 = (*(u16 *) ((u8 *) a2 - 2) >> 8) & 0xf;
-    switch (v1) {
+    kind = mDirectionKind;
+    index = 0;
+    isNegated = 0;
+    layout = (*(u16 *) ((u8 *) values - 2) >> 8) & 0xf;
+    switch (kind) {
         case 1:
-            if (v4 != 1) {
-                if (v4 == 0xa) {
-                    if ((a1 & 4) != 0) {
-                        v3 = 1;
+            if (layout != 1) {
+                if (layout == 0xa) {
+                    if ((direction & 4) != 0) {
+                        isNegated = 1;
                     }
                 } else {
-                    v2 = a1 >> 2;
+                    index = direction >> 2;
                 }
             }
             break;
         case 2:
-            if (v4 != 1) {
-                if (v4 == 0xb) {
-                    if (((a1 + 2) & 4) != 0) {
-                        v3 = 1;
+            if (layout != 1) {
+                if (layout == 0xb) {
+                    if (((direction + 2) & 4) != 0) {
+                        isNegated = 1;
                     }
                 } else {
-                    v2 = (a1 + 2) >> 2 & 1;
+                    index = (direction + 2) >> 2 & 1;
                 }
             }
             break;
         case 3:
-            switch (v4) {
+            switch (layout) {
                 case 0xa:
-                    v5 = (a1 + 1) >> 1 & 3;
-                    switch (v5) {
+                    quarterA = (direction + 1) >> 1 & 3;
+                    switch (quarterA) {
                         case 0:
-                            v2 = 1;
+                            index = 1;
                             break;
                         case 2:
-                            v2 = 2;
+                            index = 2;
                             break;
                         default:
-                            if (v5 == 3) {
-                                v3 = 1;
+                            if (quarterA == 3) {
+                                isNegated = 1;
                             }
                             break;
                     }
                     break;
                 case 0xb:
-                    v6 = (a1 + 1) >> 1 & 3;
-                    switch (v6) {
+                    quarterB = (direction + 1) >> 1 & 3;
+                    switch (quarterB) {
                         case 1:
-                            v2 = 1;
+                            index = 1;
                             break;
                         case 3:
-                            v2 = 2;
+                            index = 2;
                             break;
                         default:
-                            if (v6 == 2) {
-                                v3 = 1;
+                            if (quarterB == 2) {
+                                isNegated = 1;
                             }
                             break;
                     }
                     break;
                 case 0xc:
-                    if (((a1 + 1) >> 1 & 1) != 0) {
-                        v3 = 1;
+                    if (((direction + 1) >> 1 & 1) != 0) {
+                        isNegated = 1;
                     }
                     break;
                 case 1:
-                    v2 = 0;
+                    index = 0;
                     break;
                 case 4:
-                    v2 = (a1 + 1) >> 1 & 1;
+                    index = (direction + 1) >> 1 & 1;
                     break;
                 case 0:
                 case 2:
@@ -491,38 +523,38 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                 case 8:
                 case 9:
                 default:
-                    v2 = (a1 + 1) >> 1 & 3;
+                    index = (direction + 1) >> 1 & 3;
                     break;
             }
             break;
         case 4:
-            switch (v4) {
+            switch (layout) {
                 case 0xa:
-                    if ((a1 & 4) != 0) {
-                        v3 = 1;
+                    if ((direction & 4) != 0) {
+                        isNegated = 1;
                     }
                     break;
                 case 0xb:
-                    if (((a1 + 2) & 4) != 0) {
-                        v3 = 1;
+                    if (((direction + 2) & 4) != 0) {
+                        isNegated = 1;
                     }
                     break;
                 case 0xc:
-                    if ((a1 & 2) != 0) {
-                        v3 = 1;
+                    if ((direction & 2) != 0) {
+                        isNegated = 1;
                     }
                     break;
                 case 1:
-                    v2 = 0;
+                    index = 0;
                     break;
                 case 2:
-                    v2 = a1 >> 2;
+                    index = direction >> 2;
                     break;
                 case 3:
-                    v2 = (a1 + 2) >> 2 & 1;
+                    index = (direction + 2) >> 2 & 1;
                     break;
                 case 4:
-                    v2 = (a1 >> 1) & 1;
+                    index = (direction >> 1) & 1;
                     break;
                 case 0:
                 case 5:
@@ -531,80 +563,80 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                 case 8:
                 case 9:
                 default:
-                    v2 = a1 >> 1;
+                    index = direction >> 1;
                     break;
             }
             break;
         case 7:
-            switch (v4) {
+            switch (layout) {
                 case 0xa:
-                    switch (a1) {
+                    switch (direction) {
                         case 0:
-                            v2 = 1;
+                            index = 1;
                             break;
                         case 4:
-                            v2 = 2;
+                            index = 2;
                             break;
                         default:
-                            if ((a1 & 4) != 0) {
-                                v3 = 1;
+                            if ((direction & 4) != 0) {
+                                isNegated = 1;
                             }
                             break;
                     }
                     break;
                 case 0xb:
-                    switch (a1) {
+                    switch (direction) {
                         case 2:
-                            v2 = 1;
+                            index = 1;
                             break;
                         case 6:
-                            v2 = 2;
+                            index = 2;
                             break;
                         default:
-                            if (((a1 + 2) & 4) != 0) {
-                                v3 = 1;
+                            if (((direction + 2) & 4) != 0) {
+                                isNegated = 1;
                             }
                             break;
                     }
                     break;
                 case 0xc:
-                    v2 = a1 & 3;
-                    if (v2 == 3) {
-                        v2 = 1;
-                        v3 = 1;
+                    index = direction & 3;
+                    if (index == 3) {
+                        index = 1;
+                        isNegated = 1;
                     }
                     break;
                 case 1:
-                    v2 = 0;
+                    index = 0;
                     break;
                 case 2:
-                    switch (a1) {
+                    switch (direction) {
                         case 0:
-                            v2 = 2;
+                            index = 2;
                             break;
                         case 4:
-                            v2 = 3;
+                            index = 3;
                             break;
                         default:
-                            v2 = a1 >> 2;
+                            index = direction >> 2;
                             break;
                     }
                     break;
                 case 3:
-                    switch (a1) {
+                    switch (direction) {
                         case 2:
-                            v2 = 2;
+                            index = 2;
                             break;
                         case 6:
-                            v2 = 3;
+                            index = 3;
                             break;
                         default:
-                            v2 = (a1 + 2) >> 2 & 1;
+                            index = (direction + 2) >> 2 & 1;
                             break;
                     }
                     break;
                 case 4:
-                    v2 = a1 & 3;
+                    index = direction & 3;
                     break;
                 case 0:
                 case 5:
@@ -613,202 +645,202 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                 case 8:
                 case 9:
                 default:
-                    v2 = a1;
+                    index = direction;
                     break;
             }
             break;
     }
-    v7 = a2[v2];
-    if (v3 != 0) {
-        v7 = -v7;
+    value = values[index];
+    if (isNegated != 0) {
+        value = -value;
     }
-    return v7;
+    return value;
 }
 
-UnkS16x3 *UnkStruct_020126e4::func_020126e4(s32 a1) {
-    u16 *v1;
-    s32 v2;
-    s32 v3;
+UnkS16x3 *CellAnimPlayer::GetPoint(s32 pointIndex) {
+    u16 *table;
+    s32 kind;
+    s32 slot;
 
-    v1 = mUnk_50[a1].mUnk_08;
-    if (v1 != 0) {
-        v2 = mUnk_08;
-        v3 = mUnk_14;
-        switch (v2) {
+    table = mPoints[pointIndex].mTable;
+    if (table != NULL) {
+        kind = mDirectionKind;
+        slot = mDirection;
+        switch (kind) {
             case 7:
                 break;
             case 0:
             case 5:
             case 6:
             default:
-                v3 = 0;
+                slot = 0;
                 break;
             case 1:
-                v3 >>= 2;
+                slot >>= 2;
                 break;
             case 2:
-                v3 = (v3 + 2 >> 2) & 1;
+                slot = (slot + 2 >> 2) & 1;
                 break;
             case 3:
             case 4:
-                v3 >>= 1;
+                slot >>= 1;
                 break;
         }
-        return (struct UnkS16x3 *) (v1 + (v3 + (v3 << 1)));
+        return (struct UnkS16x3 *) (table + (slot + (slot << 1)));
     }
-    return 0;
+    return NULL;
 }
 
 CActorManage::~CActorManage() {
-    func_02012868();
+    ReleaseActors();
 }
 
-void CActorManage::func_v3(s32 a1) {
-    s32 v1;
+void CActorManage::func_v3(s32 capacity) {
+    s32 wordCount;
     s32 i;
 
-    func_02012868();
-    if (a1 != 0) {
-        mUnk_08 = new CActor *[a1];
-        MI_CpuFill8(mUnk_08, 0, a1 << 2);
-        v1 = (u32) (a1 + 31) >> 5;
-        mUnk_04 = a1;
-        mUnk_10 = (s32 *) AllocMemory(v1 << 2, 4);
-        for (i = 0; i < v1; i++) {
-            mUnk_10[i] = 0;
+    ReleaseActors();
+    if (capacity != 0) {
+        mActors = new CActor *[capacity];
+        MI_CpuFill8(mActors, 0, capacity << 2);
+        wordCount = (u32) (capacity + 31) >> 5;
+        mCapacity = capacity;
+        mUnownedMask = (s32 *) AllocMemory(wordCount << 2, 4);
+        for (i = 0; i < wordCount; i++) {
+            mUnownedMask[i] = 0;
         }
     }
-    mUnk_0c = 0;
+    mActorCount = 0;
 }
 
-void CActorManage::func_02012868() {
-    u32 v1;
-    CActor **v2;
-    CActor *v3;
-    s32 *v5;
+void CActorManage::ReleaseActors() {
+    u32 slot;
+    CActor **actors;
+    CActor *actor;
+    s32 *bits;
 
-    if (mUnk_08) {
-        for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = mUnk_08;
-            if ((mUnk_10[v1 >> 5] & (1 << (v1 & 0x1f))) != 0) {
-                v2[v1] = 0;
+    if (mActors) {
+        for (slot = 0; slot < mCapacity; slot++) {
+            actors = mActors;
+            if ((mUnownedMask[slot >> 5] & (1 << (slot & 0x1f))) != 0) {
+                actors[slot] = NULL;
             } else {
-                v3 = v2[v1];
-                if (v3) {
-                    delete v3;
-                    mUnk_08[v1] = 0;
+                actor = actors[slot];
+                if (actor) {
+                    delete actor;
+                    mActors[slot] = NULL;
                 }
             }
         }
-        if (mUnk_08 != 0) {
-            delete[] mUnk_08;
-            mUnk_08 = 0;
+        if (mActors != NULL) {
+            delete[] mActors;
+            mActors = NULL;
         }
-        mUnk_08 = 0;
-        mUnk_0c = 0;
+        mActors = NULL;
+        mActorCount = 0;
     }
-    v5 = mUnk_10;
-    if (v5) {
-        FreeMemory(v5);
-        mUnk_10 = 0;
+    bits = mUnownedMask;
+    if (bits) {
+        FreeMemory(bits);
+        mUnownedMask = NULL;
     }
-    mUnk_04 = 0;
+    mCapacity = 0;
 }
 
-CActor *CActorManage::func_02012934(CActor *a1, s32 a2) {
-    CActor *r;
-    CActor **v1 = mUnk_08;
-    r = 0;
-    if (!v1) {
-        return r;
+CActor *CActorManage::AddActor(CActor *actor, s32 isOwned) {
+    CActor *result;
+    CActor **actors = mActors;
+    result = NULL;
+    if (!actors) {
+        return result;
     }
-    u32 n = mUnk_04;
-    for (u32 i = 0; i < n; i++) {
-        if (!v1[i]) {
-            if (!a1) {
-                mUnk_08[i] = func_v8();
+    u32 capacity = mCapacity;
+    for (u32 i = 0; i < capacity; i++) {
+        if (!actors[i]) {
+            if (!actor) {
+                mActors[i] = func_v8();
             } else {
-                v1[i] = a1;
-                a1->func_v4();
+                actors[i] = actor;
+                actor->func_v4();
             }
-            if (a2 != 0) {
-                mUnk_10[i >> 5] &= ~(1 << (i & 0x1f));
+            if (isOwned != 0) {
+                mUnownedMask[i >> 5] &= ~(1 << (i & 0x1f));
             } else {
-                mUnk_10[i >> 5] |= 1 << (i & 0x1f);
+                mUnownedMask[i >> 5] |= 1 << (i & 0x1f);
             }
-            r = mUnk_08[i];
-            mUnk_0c = mUnk_0c + 1;
+            result = mActors[i];
+            mActorCount = mActorCount + 1;
             break;
         }
     }
-    return r;
+    return result;
 }
 
-void CActorManage::func_v5(CActor *a1) {
-    s32 v2;
+void CActorManage::func_v5(CActor *actor) {
+    s32 word;
     s32 i;
-    CActor *v1;
+    CActor *current;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
-    for (i = 0; i < mUnk_04; i++) {
-        v1 = mUnk_08[i];
-        if (v1 && v1 == a1) {
-            v2 = i >> 5;
-            if ((mUnk_10[v2] & (1 << (i & 0x1f))) != 0) {
-                (mUnk_08[i])->func_v4();
-                mUnk_08[i] = 0;
-                mUnk_10[v2] &= ~(1 << (i & 0x1f));
-            } else if (v1) {
-                if (v1) {
-                    delete v1;
+    for (i = 0; i < mCapacity; i++) {
+        current = mActors[i];
+        if (current && current == actor) {
+            word = i >> 5;
+            if ((mUnownedMask[word] & (1 << (i & 0x1f))) != 0) {
+                (mActors[i])->func_v4();
+                mActors[i] = NULL;
+                mUnownedMask[word] &= ~(1 << (i & 0x1f));
+            } else if (current) {
+                if (current) {
+                    delete current;
                 }
-                mUnk_08[i] = 0;
+                mActors[i] = NULL;
             }
-            mUnk_0c--;
+            mActorCount--;
         }
     }
 }
 
-void CActorManage::func_02012ae0() {
-    unsigned long v1;
-    s32 v2;
-    s32 v3;
+void CActorManage::RemoveAllActors() {
+    unsigned long slot;
+    s32 word;
+    s32 bit;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
-    for (v1 = 0; v1 < mUnk_04; v1++) {
-        v2 = v1 >> 5;
-        v3 = v1 & 0x1f;
-        if ((mUnk_10[v2] & (1 << v3)) != 0) {
-            (mUnk_08[v1])->func_v4();
-            mUnk_08[v1] = 0;
-            mUnk_10[v2] = mUnk_10[v2] & ~(1 << v3);
-        } else if (mUnk_08[v1]) {
-            delete mUnk_08[v1];
-            mUnk_08[v1] = 0;
+    for (slot = 0; slot < mCapacity; slot++) {
+        word = slot >> 5;
+        bit = slot & 0x1f;
+        if ((mUnownedMask[word] & (1 << bit)) != 0) {
+            (mActors[slot])->func_v4();
+            mActors[slot] = NULL;
+            mUnownedMask[word] = mUnownedMask[word] & ~(1 << bit);
+        } else if (mActors[slot]) {
+            delete mActors[slot];
+            mActors[slot] = NULL;
         }
     }
-    mUnk_0c = 0;
+    mActorCount = 0;
 }
 
 CActor *CActorManage::func_v8() {
     return new CActor;
 }
 
-void CActorManage::func_v6(s32 a1) {
+void CActorManage::func_v6(s32 elapsed) {
     u32 i;
-    CActor *v1;
+    CActor *actor;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
-    for (i = 0; i < mUnk_04; i++) {
-        v1 = mUnk_08[i];
-        if (v1 && v1->mEnabled) {
-            v1->func_v2(a1);
+    for (i = 0; i < mCapacity; i++) {
+        actor = mActors[i];
+        if (actor && actor->mEnabled) {
+            actor->func_v2(elapsed);
         }
     }
 }
@@ -817,115 +849,115 @@ void CActorManage::func_v3() {
     u32 i;
     CActor *v1;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
-    for (i = 0; i < mUnk_04; i++) {
-        v1 = mUnk_08[i];
+    for (i = 0; i < mCapacity; i++) {
+        v1 = mActors[i];
         if (v1 && v1->mEnabled) {
             v1->func_v3();
         }
     }
 }
 
-CActor *CActorManage::func_02012dd0(u32 a1) {
-    return (a1 >= mUnk_04 ? 0 : mUnk_08[a1]);
+CActor *CActorManage::GetActor(u32 slot) {
+    return (slot >= mCapacity ? NULL : mActors[slot]);
 }
 
-CActor *CActorManage::func_02012de8(s32 a1) {
-    s32 v2;
-    u32 v3;
+CActor *CActorManage::GetActorTwin(s32 slot) {
+    s32 seen;
+    u32 index;
 
-    v2 = 0;
-    for (v3 = 0; v3 < mUnk_04; v3++) {
-        if (mUnk_08[a1] != 0) {
-            if (v2 == a1) {
-                return mUnk_08[a1];
+    seen = 0;
+    for (index = 0; index < mCapacity; index++) {
+        if (mActors[slot] != NULL) {
+            if (seen == slot) {
+                return mActors[slot];
             }
-            v2++;
+            seen++;
         }
     }
-    return 0;
+    return NULL;
 }
 
-CActor *CActorManage::func_02012e2c(s32 a1) {
-    u32 v2;
-    CActor *v4;
+CActor *CActorManage::FindActor(s32 actorId) {
+    u32 index;
+    CActor *actor;
 
-    for (v2 = 0; v2 < mUnk_04; v2++) {
-        v4 = mUnk_08[v2];
-        if (v4 && a1 == v4->mUnk_08) {
-            return v4;
+    for (index = 0; index < mCapacity; index++) {
+        actor = mActors[index];
+        if (actor && actorId == actor->mUnk_08) {
+            return actor;
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 func_02012e70(CActorManage *a0, CActorEffect *a1) {
-    u32 v2;
-    CActor *v91;
+s32 FindActorIndex(CActorManage *manager, CActorEffect *actor) {
+    u32 index;
+    CActor *current;
 
-    if (a1 == 0) {
+    if (actor == NULL) {
         return -1;
     }
-    for (v2 = 0; v2 < a0->mUnk_04; v2++) {
-        v91 = a0->mUnk_08[v2];
-        if (v91 == a1) {
-            return v2;
+    for (index = 0; index < manager->mCapacity; index++) {
+        current = manager->mActors[index];
+        if (current == actor) {
+            return index;
         }
     }
     return -1;
 }
 
-s32 func_02012eb4(CActorManage *a0, void *a1) {
+BOOL IsActorDataUsed(CActorManage *manager, void *data) {
     u32 i;
 
-    if (a0->mUnk_08 && a1) {
-        for (i = 0; i < a0->mUnk_04; i++) {
-            if (a0->mUnk_08[i] && a0->mUnk_08[i]->mData == a1) {
-                return 1;
+    if (manager->mActors && data) {
+        for (i = 0; i < manager->mCapacity; i++) {
+            if (manager->mActors[i] && manager->mActors[i]->mData == data) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-struct Unk02012f04_2 *Unk02012f04_2::func_02012f04(CActorManage *a1) {
-    u32 v3;
+struct ActorIterator *ActorIterator::Init(CActorManage *manager) {
+    u32 index;
 
-    mUnk_00 = a1;
-    mUnk_04 = -1;
-    if (!mUnk_00->mUnk_08) {
+    mManager = manager;
+    mIndex = -1;
+    if (!mManager->mActors) {
         return this;
     }
-    for (v3 = 0; v3 < *(volatile u32 *) &mUnk_00->mUnk_04; v3++) {
-        if (mUnk_00->mUnk_08[v3] != 0) {
-            mUnk_04 = v3;
+    for (index = 0; index < *(volatile u32 *) &mManager->mCapacity; index++) {
+        if (mManager->mActors[index] != NULL) {
+            mIndex = index;
             return this;
         }
     }
     return this;
 }
 
-CActor *Unk02012f04_2::func_02012f54() {
-    s32 v1 = mUnk_04;
-    CActor *v2 = 0;
+CActor *ActorIterator::Next() {
+    s32 index = mIndex;
+    CActor *actor = NULL;
 
-    if (v1 >= 0) {
-        u32 v3 = v1 + 1;
-        v2 = mUnk_00->mUnk_08[v1];
-        mUnk_04 = v3;
-        CActorManage *v4;
-        for (v4 = mUnk_00; v3 < v4->mUnk_04; v4 = mUnk_00) {
-            if (v4->mUnk_08[v3] != 0) {
+    if (index >= 0) {
+        u32 next = index + 1;
+        actor = mManager->mActors[index];
+        mIndex = next;
+        CActorManage *manager;
+        for (manager = mManager; next < manager->mCapacity; manager = mManager) {
+            if (manager->mActors[next] != NULL) {
                 break;
             }
-            v3 = mUnk_04 + 1;
-            mUnk_04 = v3;
+            next = mIndex + 1;
+            mIndex = next;
         }
-        if (v3 >= *(const u32 *) &v4->mUnk_04) {
-            mUnk_04 = -1;
+        if (next >= *(const u32 *) &manager->mCapacity) {
+            mIndex = -1;
         }
     }
-    return v2;
+    return actor;
 }

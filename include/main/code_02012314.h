@@ -11,15 +11,16 @@ class CActorEffect;
 class CActor;
 
 class CActorManage;
-struct Unk02012f04_2 {
-    struct Unk02012f04_2 *func_02012f04(CActorManage *a1);
-    CActor *func_02012f54();
-    BOOL func_02012f04_inline() {
-        return mUnk_04 >= 0;
+// Walks the filled slots of a CActorManage.
+struct ActorIterator {
+    struct ActorIterator *Init(CActorManage *a1);
+    CActor *Next();
+    BOOL Init_inline() {
+        return mIndex >= 0;
     }
 
-    /* 00 */ CActorManage *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ CActorManage *mManager;
+    /* 04 */ s32 mIndex;
 };
 struct Unk01ff8050B;
 struct Unk02012764Z;
@@ -27,5 +28,5 @@ class CFieldPartyNpc;
 class CSkyEnvEffectManage;
 
 struct Unk02012764Z **func_02012764(struct Unk02012764Z **a0);
-s32 func_02012e70(CActorManage *a0, CActorEffect *a1);
-s32 func_02012eb4(CActorManage *a0, void *a1);
+s32 FindActorIndex(CActorManage *manager, CActorEffect *actor);
+BOOL IsActorDataUsed(CActorManage *manager, void *data);

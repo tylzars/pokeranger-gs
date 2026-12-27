@@ -141,9 +141,9 @@ void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
                 mUnk_04.SetPositionXY(mUnk_1610.GetPosition()->mUnk_00, 0xc0000);
                 b0.mUnk_00 = 0x80000;
                 b0.mUnk_04 = 0x60000;
-                mUnk_04.mHeightMotion.func_02013e24(0x40000, 0, 0x2d);
+                mUnk_04.mHeightMotion.StartLinear(0x40000, 0, 0x2d);
                 data_020b617c.func_02021c60(data_ov003_0211e538.mUnk_04->mUnk_06, 0x2d);
-                mUnk_04.mMover.func_020139a0(&b0, 0x2d);
+                mUnk_04.mMover.StartMoveByFrames(&b0, 0x2d);
                 mUnk_00 = 3;
             }
             break;

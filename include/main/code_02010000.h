@@ -26,33 +26,34 @@ struct ActorAnim;
 class IDrawableListener;
 
 class CCaptureActorDataManage;
-class UnkStruct_02013d90 {
+// Height an actor is drawn at, driven by a jump, an even change, an accelerated change or an ease.
+class HeightMotion {
 public:
-    UnkStruct_02013d90() : mUnk_00(0), mUnk_04(0), mUnk_08(0) {}
-    void func_02013d90(s32 a1, s32 a2, s32 a3);
-    void func_02013e58(s32 a1, s32 a2);
-    void func_02013e78(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02013e24(s32 a1, s32 a2, s32 a3);
-    void func_02013ea8(s32 a1, s32 a2, s32 a3);
-    void func_02013b3c(s32 a1);
-    void func_02013df8();
+    HeightMotion() : mFlags(0), mBaseHeight(0), mOffset(0) {}
+    void StartJump(s32 a1, s32 a2, s32 a3);
+    void StartFall(s32 a1, s32 a2);
+    void StartAccelerated(s32 a1, s32 a2, s32 a3, s32 a4);
+    void StartLinear(s32 a1, s32 a2, s32 a3);
+    void StartEase(s32 a1, s32 a2, s32 a3);
+    void Advance(s32 a1);
+    void ReverseJump();
 
     BOOL func_ov002_020e71a8_inline() {
-        return (mUnk_00 & 0x80000000) != 0;
+        return (mFlags & 0x80000000) != 0;
     }
 
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ u32 mFlags;
+    /* 04 */ s32 mBaseHeight;
+    /* 08 */ s32 mOffset;
+    /* 0c */ s32 mFrameCount;
+    /* 10 */ s32 mFrames;
+    /* 14 */ s32 mStartOrPeakHeight;
+    /* 18 */ s32 mEndHeight;
+    /* 1c */ s32 mSweepAngle;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 28 */ s32 mSpeed;
+    /* 2c */ s32 mAcceleration;
 };
 
 class CActor {
@@ -161,8 +162,8 @@ public:
         mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4) * 2 + 1];
     }
     void func_02053858_inline5(s32 a1, s32 a2) {
-        mMover.mUnk_24 = a1;
-        mMover.mUnk_28 = a2;
+        mMover.mCenterX = a1;
+        mMover.mCenterY = a2;
     }
     void func_02053858_inline4(s32 a1, s32 a2) {
         mDrawImp.mScaleX = a1;
@@ -172,7 +173,7 @@ public:
     void SetFacingMode(s32 a1, CActor *a2);
 
     BOOL func_ov026_020e19e8_inline() {
-        return mAnimPlayer.mUnk_04 != 0;
+        return mAnimPlayer.mCommandPos != 0;
     }
 
     void func_ov002_020f63c8_inline(s32 a1, s32 a2) {
@@ -191,9 +192,9 @@ public:
     /* 014 */ s32 mAnimSpeed;
     /* 018 */ s32 mTransferredCellIndex;
     /* 01c */ struct ActorData *mData;
-    /* 020 */ UnkStruct_020126e4 mAnimPlayer;
-    /* 0b0 */ UnkStruct_020139a0 mMover;
-    /* 0f0 */ UnkStruct_02013d90 mHeightMotion;
+    /* 020 */ CellAnimPlayer mAnimPlayer;
+    /* 0b0 */ Mover mMover;
+    /* 0f0 */ HeightMotion mHeightMotion;
     /* 120 */ s32 mFacingMode;
     /* 124 */ u16 mFacingAngle;
     /* 126 */ u8 pad_126[0x2];
@@ -355,24 +356,26 @@ public:
 
 class CActorManage {
 public:
-    CActorManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    CActorManage() : mCapacity(0), mActors(0), mActorCount(0), mUnownedMask(0) {}
     virtual ~CActorManage();
-    virtual void func_02012fe4();
+    virtual void Setup();
     virtual void func_v3(s32 a1);
-    virtual void func_02012868();
+    virtual void ReleaseActors();
     virtual void func_v5(CActor *a1);
     virtual void func_v6(s32 a1);
     virtual void func_v3();
     virtual CActor *func_v8();
-    CActor *func_02012dd0(u32 a1);
-    CActor *func_02012e2c(s32 a1);
-    CActor *func_02012934(CActor *a1, s32 a2);
-    CActor *func_02012de8(s32 a1);
+    CActor *GetActor(u32 a1);
+    CActor *FindActor(s32 a1);
+    CActor *AddActor(CActor *a1, s32 a2);
+// Same result as GetActor, reached by a loop.
+    CActor *GetActorTwin(s32 a1);
     s32 func_ov002_020ea8c0(s32 a1, s32 a2);
-    void func_02012ae0();
+    void RemoveAllActors();
 
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ CActor **mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
+    /* 04 */ u32 mCapacity;
+    /* 08 */ CActor **mActors;
+    /* 0c */ u32 mActorCount;
+// One bit per slot; a set bit keeps the manager from deleting that actor.
+    /* 10 */ s32 *mUnownedMask;
 };

@@ -46,7 +46,7 @@ void Unkov003_020e92ac::func_ov003_020e9890() {
     CActorManage *v1;
 
     v1 = &mUnk_f4;
-    v1->func_02012868();
+    v1->ReleaseActors();
     mUnk_c1c[0] = 0;
     mUnk_c1c[2] = 0;
 }

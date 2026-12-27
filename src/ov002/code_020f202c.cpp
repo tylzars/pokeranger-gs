@@ -38,8 +38,8 @@
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 
-static inline s32 has020f1a(Unk02012f04_2 *p) {
-    return p->mUnk_04 >= 0;
+static inline s32 has020f1a(ActorIterator *p) {
+    return p->mIndex >= 0;
 }
 static inline void sub020f1a(Unk020031ac &p, CActor *a) {
     Unk020031ac *q = a->GetPosition();
@@ -55,10 +55,10 @@ void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, CCommuDataManager *
     CActorManage *v1 = p1->mUnk_1f40;
     s32 found = 0;
     if (v1 != 0) {
-        Unk02012f04_2 sp18;
-        sp18.func_02012f04(v1);
+        ActorIterator sp18;
+        sp18.Init(v1);
         while (has020f1a(&sp18)) {
-            CActor *v5 = sp18.func_02012f54();
+            CActor *v5 = sp18.Next();
             if (v5 && v5->mEnabled != 0) {
                 Unk020031ac p = *v5->GetPosition();
                 sub020f1a(p, this);

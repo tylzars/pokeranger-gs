@@ -27,7 +27,7 @@ void CFieldTargetObjectTreasureEffect::func_v2(s32 a1) {
     s32 v1;
 
     CActor::func_v2(a1);
-    v1 = mAnimPlayer.mUnk_04 == 0;
+    v1 = mAnimPlayer.mCommandPos == 0;
     if (v1 == 0) {
         return;
     }

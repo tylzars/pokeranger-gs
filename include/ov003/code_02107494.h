@@ -84,7 +84,7 @@ public:
     BOOL func_ov003_02107998();
     void func_ov003_02107494(CSkyContext *a1);
     CSkyDirectionActor *func_ov003_02106bbc_inline(u32 a) {
-        return (CSkyDirectionActor *) CActorManage::func_02012dd0(a);
+        return (CSkyDirectionActor *) CActorManage::GetActor(a);
     }
 
     /* 018 */ s32 mUnk_18;

@@ -95,7 +95,7 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
                 return;
             }
             GX_SetBankForSubBG(4);
-            (mUnk_10.func_02012dd0(1))->Disable();
+            (mUnk_10.GetActor(1))->Disable();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x4);
             data_020b6d20.mUnk_c14 = 0x7fff;
@@ -140,7 +140,7 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
             }
             GXS_SetVisiblePlane(0x10);
             mUnk_0c->func_02020abc();
-            (mUnk_10.func_02012dd0(1))->Enable();
+            (mUnk_10.GetActor(1))->Enable();
             v1->func_020224f0(0, 0xf, 1);
             v1->func_020224f0(1, 0xf, 1);
             mUnk_04 = 1;

@@ -447,7 +447,7 @@ s32 func_ov002_0211d34c(s32 *a0) {
 s32 func_ov002_0211d3ac(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021298fc.func_02012e2c(*a0);
+    v1 = data_ov002_021298fc.FindActor(*a0);
     if (!v1) {
         return 0;
     }
@@ -475,7 +475,7 @@ s32 func_ov002_0211d434(void) {
 s32 func_ov002_0211d454(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021298fc.func_02012e2c(*a0);
+    v1 = data_ov002_021298fc.FindActor(*a0);
     if (!v1) {
         return 0;
     }
@@ -485,7 +485,7 @@ s32 func_ov002_0211d454(s32 *a0) {
 s32 func_ov002_0211d488(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021298fc.func_02012e2c(*a0);
+    v1 = data_ov002_021298fc.FindActor(*a0);
     if (!v1) {
         return 0;
     }
@@ -495,7 +495,7 @@ s32 func_ov002_0211d488(s32 *a0) {
 s32 func_ov002_0211d4bc(s32 *a0) {
     CFieldTargetObject *v1;
 
-    v1 = data_ov002_021298fc.func_02012e2c(*a0);
+    v1 = data_ov002_021298fc.FindActor(*a0);
     if (!v1) {
         return 0;
     }
@@ -584,7 +584,7 @@ s32 func_ov002_0211d654(s32 *a0) {
 
     v1 = *a0;
     CTutorialManage *p = &data_020c15a8;
-    p->func_02012fe4();
+    p->Setup();
     data_020c15a8.func_02063814(v1);
     return 0;
 }

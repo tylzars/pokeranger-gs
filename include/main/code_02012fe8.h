@@ -17,14 +17,14 @@ struct Unk020031ac;
 struct Unk02013568Y;
 struct Unk020136c4;
 
-s32 func_02013018(struct NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct TexturePalette *a2,
-                  struct CommandListBuffer *a3, s32 a4, s32 *a5);
+s32 BuildCellCommandList(struct NNSG2dCellDataWithBR *cell, CTextureBase *texture, struct TexturePalette *palette,
+                         struct CommandListBuffer *list, s32 usesCharTransfers, s32 *oamStartWord);
 
 struct Unk02013568Y {
     /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mVramKey;
 };
 
 #include "fx_sincos.h"
 
-s32 func_02012fe8(s32 a0, s32 a1, s32 a2);
+s32 MeasureCellCommandList(s32 oamCount, s32 hasTexture, s32 omitsPalette);

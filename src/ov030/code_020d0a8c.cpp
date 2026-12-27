@@ -102,12 +102,12 @@ static inline void CSignMemoListState_func_v0_inline(CSignMemoWindow *a, s32 b) 
     a->mUnk_cd0 = (b >> 2) * 0x38000 + 0x28000;
 }
 
-static inline void CSignMemoListState_func_v0_inline3(UnkStruct_020139a0 *a, s32 b, s32 c, s32 d) {
-    a->mUnk_00 = b;
-    a->mUnk_04.mUnk_00 = c;
-    a->mUnk_04.mUnk_04 = d;
-    a->mUnk_3c = 0;
-    a->mUnk_38 = 0;
+static inline void CSignMemoListState_func_v0_inline3(Mover *a, s32 b, s32 c, s32 d) {
+    a->mMoveKind = b;
+    a->mPosition.mUnk_00 = c;
+    a->mPosition.mUnk_04 = d;
+    a->mMoveFrames = 0;
+    a->mMoveFrameCount = 0;
 }
 
 static inline BOOL CSignMemoListState_func_v0_inline2(CSignMemoContext *a) {
@@ -135,7 +135,7 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
     mUnk_1b1f4 = mUnk_1b1f0 & 3;
     mUnk_1b1f8 = (mUnk_1b1f0 - (mUnk_1b1fc << 2)) >> 2;
     mUnk_1b204 = -1;
-    CSignMemoListState_func_v0_inline3(&mUnk_1b1ac, 0, 0, mUnk_1b1fc * -0x38000);
+    CSignMemoListState_func_v0_inline3(&mUnk_1b1ac, MOVER_KIND_NONE, 0, mUnk_1b1fc * -0x38000);
     a1->mUnk_58 |= 4;
     v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
     mUnk_1b1ec = 0;
@@ -256,14 +256,14 @@ void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
             }
             break;
     }
-    if (mUnk_1b1ac.mUnk_00 != 0) {
-        mUnk_1b1ac.func_02013794(a2);
+    if (mUnk_1b1ac.mMoveKind != MOVER_KIND_NONE) {
+        mUnk_1b1ac.AdvanceMove(a2);
     }
     for (v4 = 0; v4 < 5; v4++) {
         if (mUnk_1adb0[v4].mUnk_00 == 1) {
             mUnk_1adb0[v4].mUnk_04.AdvanceAnimation();
-            if (mUnk_1adb0[v4].mUnk_8c.mUnk_00 != 0) {
-                mUnk_1adb0[v4].mUnk_8c.func_02013794(a2);
+            if (mUnk_1adb0[v4].mUnk_8c.mMoveKind != MOVER_KIND_NONE) {
+                mUnk_1adb0[v4].mUnk_8c.AdvanceMove(a2);
             }
         }
     }
@@ -316,12 +316,12 @@ void CSignMemoListState::func_v3() {
     }
     h = (struct OamBuffer *) &gScreenOamBuffers;
     for (v2 = 0; v2 < mUnk_1b1ec; v2++) {
-        func_ov030_020d51f0(&mUnk_c50[v2], &mUnk_1b1ac.mUnk_04);
+        func_ov030_020d51f0(&mUnk_c50[v2], &mUnk_1b1ac.mPosition);
     }
     for (v7 = 0; v7 < 5; v7++) {
         if (mUnk_1adb0[v7].mUnk_00 == 1) {
-            UnkStruct_020139a0 *v5 = &mUnk_1adb0[v7].mUnk_8c;
-            Unk020d1480Pos pos = *(Unk020d1480Pos *) &v5->mUnk_04;
+            Mover *v5 = &mUnk_1adb0[v7].mUnk_8c;
+            Unk020d1480Pos pos = *(Unk020d1480Pos *) &v5->mPosition;
             DrawOamsToOamBuffer(&mUnk_1adb0[v7].mUnk_04, reg_GX_DISPCNT & 0x300010, h, &pos);
         }
     }
@@ -342,7 +342,7 @@ void CSignMemoListState::func_v4() {
         reg_G2_BG2OFS = 0;
     } else {
         reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
-        struct Unk020d1480Pos pos = *(struct Unk020d1480Pos *) &mUnk_1b1ac.mUnk_04;
+        struct Unk020d1480Pos pos = *(struct Unk020d1480Pos *) &mUnk_1b1ac.mPosition;
         reg_G2_BG1OFS = 0x1ff0000 & (-pos.y >> 0xc) - 0x28 << 0x10;
         reg_G2_BG2OFS = 0x100;
         v1 |= 0x18;
@@ -450,9 +450,9 @@ static inline void func_ov030_020d1ad0_inline2(ObjFiles *a0, s32 *a1, s32 *a2, s
 }
 
 static inline void func_ov030_020d1ad0_inline(Unkov030_020d0f5c *a0, s32 a1, s32 a2) {
-    a0->mUnk_8c.mUnk_00 = 0;
-    a0->mUnk_8c.mUnk_04.mUnk_00 = a1;
-    a0->mUnk_8c.mUnk_04.mUnk_04 = a2;
+    a0->mUnk_8c.mMoveKind = MOVER_KIND_NONE;
+    a0->mUnk_8c.mPosition.mUnk_00 = a1;
+    a0->mUnk_8c.mPosition.mUnk_04 = a2;
 }
 
 // non-matching: size
@@ -485,21 +485,21 @@ void CSignMemoListState::func_ov030_020d1ad0() {
     mUnk_1a900[2].UnloadPaletteFile();
     mUnk_1adb0[0].mUnk_04.mFiles = &mUnk_1a900[0];
     func_ov030_020d1ad0_inline(&mUnk_1adb0[0], 0xec000, 0x28000);
-    mUnk_1adb0[0].mUnk_8c.mUnk_3c = 0;
-    mUnk_1adb0[0].mUnk_8c.mUnk_38 = 0;
+    mUnk_1adb0[0].mUnk_8c.mMoveFrames = 0;
+    mUnk_1adb0[0].mUnk_8c.mMoveFrameCount = 0;
     mUnk_1adb0[0].mUnk_00 = 1;
     mUnk_1adb0[1].mUnk_04.mFiles = &mUnk_1a900[0];
     func_ov030_020d1ad0_inline(&mUnk_1adb0[1], 0xec000, 0x88000);
-    mUnk_1adb0[1].mUnk_8c.mUnk_3c = 0;
-    mUnk_1adb0[1].mUnk_8c.mUnk_38 = 0;
+    mUnk_1adb0[1].mUnk_8c.mMoveFrames = 0;
+    mUnk_1adb0[1].mUnk_8c.mMoveFrameCount = 0;
     mUnk_1adb0[1].mUnk_00 = 1;
     if (mUnk_1b200 != 0) {
         mUnk_1adb0[2].mUnk_04.mFiles = &mUnk_1a900[0];
         mUnk_1adb0[2].mUnk_04.SetAnimation(6, 0x1000, 0);
         func_ov030_020d1ad0_inline(&mUnk_1adb0[2], 0xec000,
                                    (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000);
-        mUnk_1adb0[2].mUnk_8c.mUnk_3c = 0;
-        mUnk_1adb0[2].mUnk_8c.mUnk_38 = 0;
+        mUnk_1adb0[2].mUnk_8c.mMoveFrames = 0;
+        mUnk_1adb0[2].mUnk_8c.mMoveFrameCount = 0;
         mUnk_1adb0[2].mUnk_00 = 1;
         mUnk_1adb0[0].mUnk_04.SetAnimation(1, 0x1000, 0);
         mUnk_1adb0[1].mUnk_04.SetAnimation(4, 0x1000, 0);
@@ -510,14 +510,14 @@ void CSignMemoListState::func_ov030_020d1ad0() {
     mUnk_1adb0[3].mUnk_04.mFiles = &mUnk_1a900[1];
     mUnk_1adb0[3].mUnk_04.SetAnimation(0, 0x1000, 0);
     func_ov030_020d1ad0_inline(&mUnk_1adb0[3], 0xe6000, 0x2000);
-    mUnk_1adb0[3].mUnk_8c.mUnk_3c = 0;
-    mUnk_1adb0[3].mUnk_8c.mUnk_38 = 0;
+    mUnk_1adb0[3].mUnk_8c.mMoveFrames = 0;
+    mUnk_1adb0[3].mUnk_8c.mMoveFrameCount = 0;
     mUnk_1adb0[3].mUnk_00 = 1;
     mUnk_1adb0[4].mUnk_04.mFiles = &mUnk_1a900[2];
     mUnk_1adb0[4].mUnk_04.SetAnimation(0, 0x1000, 0);
     func_ov030_020d1ad0_inline(&mUnk_1adb0[4], mUnk_1b1f4 * 0x30000 + 0x17000, mUnk_1b1f8 * 0x38000 + 0x27000);
-    mUnk_1adb0[4].mUnk_8c.mUnk_3c = 0;
-    mUnk_1adb0[4].mUnk_8c.mUnk_38 = 0;
+    mUnk_1adb0[4].mUnk_8c.mMoveFrames = 0;
+    mUnk_1adb0[4].mUnk_8c.mMoveFrameCount = 0;
     mUnk_1adb0[4].mUnk_00 = 1;
 }
 
@@ -701,8 +701,8 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
             v20 = mUnk_1b200;
             if (v20 != 0) {
                 if (mUnk_1b204 != 0x63) {
-                    s16 v21 = mUnk_1adb0[2].mUnk_8c.mUnk_04.mUnk_00 >> 12;
-                    s16 v23 = mUnk_1adb0[2].mUnk_8c.mUnk_04.mUnk_04 >> 12;
+                    s16 v21 = mUnk_1adb0[2].mUnk_8c.mPosition.mUnk_00 >> 12;
+                    s16 v23 = mUnk_1adb0[2].mUnk_8c.mPosition.mUnk_04 >> 12;
                     if (v10 >= v21 && v10 < (s16) (v21 + 0x10) && v8 >= v23 && v8 < (s16) (v23 + 0x10)) {
                         v24 = 1;
                     } else {
@@ -714,7 +714,7 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
                 } else {
                     v25 = v20 << 0xc;
                     v26 = (0x40000000 / (s64) v25);
-                    v27 = (v1->mY << 0xc) - 0xa000 - mUnk_1adb0[2].mUnk_8c.mUnk_04.mUnk_04;
+                    v27 = (v1->mY << 0xc) - 0xa000 - mUnk_1adb0[2].mUnk_8c.mPosition.mUnk_04;
                     if (v27 < 0) {
                         v28 = -v27;
                     } else {
@@ -795,7 +795,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     Unk020031ac b8;
     Unk020031ac b0;
 
-    v1 = mUnk_1b1ac.mUnk_00;
+    v1 = mUnk_1b1ac.mMoveKind;
     v2 = 0;
     if (v1 != 0 && v1 != 6) {
         v2 = 1;
@@ -864,18 +864,18 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     mUnk_1b1f0 = mUnk_1b1f4 + (mUnk_1b1fc + mUnk_1b1f8 << 2);
     if (mUnk_1b1fc != v7) {
-        v14 = mUnk_1b1ac.mUnk_04.mUnk_00;
-        b8.mUnk_04 = mUnk_1b1ac.mUnk_04.mUnk_04;
+        v14 = mUnk_1b1ac.mPosition.mUnk_00;
+        b8.mUnk_04 = mUnk_1b1ac.mPosition.mUnk_04;
         b8.mUnk_00 = v14;
         b8.mUnk_04 = mUnk_1b1fc * -0x38000;
-        mUnk_1b1ac.func_020139a0(&b8, a4);
+        mUnk_1b1ac.StartMoveByFrames(&b8, a4);
         func_ov030_020d1ecc(mUnk_1b1fc << 2);
         if (mUnk_1b200 != 0) {
-            struct Unk020031ac *p = &mUnk_1adb0[2].mUnk_8c.mUnk_04;
-            b8.mUnk_00 = mUnk_1adb0[2].mUnk_8c.mUnk_04.mUnk_00;
+            struct Unk020031ac *p = &mUnk_1adb0[2].mUnk_8c.mPosition;
+            b8.mUnk_00 = mUnk_1adb0[2].mUnk_8c.mPosition.mUnk_00;
             b8.mUnk_04 = p->mUnk_04;
             b8.mUnk_04 = (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000;
-            mUnk_1adb0[2].mUnk_8c.func_020139a0(&b8, a4);
+            mUnk_1adb0[2].mUnk_8c.StartMoveByFrames(&b8, a4);
         }
         data_020b617c.func_0202208c(0xf2);
     }
@@ -887,7 +887,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     b0.mUnk_00 = (v18 + (v18 << 1) << 0x10) + 0x17000;
     b0.mUnk_04 = v17 * 0x38000 + 0x27000;
-    mUnk_1adb0[4].mUnk_8c.func_020139a0(&b0, a3);
+    mUnk_1adb0[4].mUnk_8c.StartMoveByFrames(&b0, a3);
     data_020b617c.func_0202208c(0xf2);
 }
 

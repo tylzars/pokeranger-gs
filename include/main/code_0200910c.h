@@ -122,7 +122,7 @@ struct Unk0204f3a8 {
 
 struct Unk02057ec8 {
     /* 000 */ u8 pad_00[0x10];
-    /* 010 */ UnkStruct_020139a0 mUnk_10;
+    /* 010 */ Mover mUnk_10;
     /* 058 */ u8 mUnk_58[0x4];
 };
 
@@ -196,7 +196,7 @@ struct Unk02057ec8D {
     /* 088 */ s32 mUnk_88;
     /* 08c */ s32 mUnk_8c;
     /* 090 */ u8 pad_90[0x20];
-    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
+    /* 0b0 */ Mover mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -300,7 +300,7 @@ struct Unk020bd31c {
     /* 0014 */ struct Unk01ff8050B *mUnk_14;
     /* 0018 */ struct Unk0200925c *mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ UnkStruct_020126e4 mUnk_20;
+    /* 0020 */ CellAnimPlayer mUnk_20;
     /* 00b0 */ s32 mUnk_b0;
     /* 00b4 */ struct UnkS32x4 mUnk_b4;
     /* 00c4 */ s32 mUnk_c4;

@@ -179,7 +179,7 @@ void UnkStruct_ov003_020ee51c::func_ov003_020f4420(s32 a1, s32 a2) {
             v5->Enable();
             v6 = v2;
             v6->func_v5(1 << (u16) (v1 % 0xa), 1);
-            v2->mHeightMotion.func_02013d90(0xf000, 0xf, 0);
+            v2->mHeightMotion.StartJump(0xf000, 0xf, 0);
             v1 = (u16) (v1 / 0xa);
         } else {
             v4 = v2;

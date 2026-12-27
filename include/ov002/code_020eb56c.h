@@ -73,7 +73,7 @@ public:
         mUnk_7c8 = a1;
     }
     s32 func_ov002_020f7514_inline() {
-        return mAnimPlayer.mUnk_2c;
+        return mAnimPlayer.mHeight;
     }
     void func_ov002_020f7fdc();
     void func_ov002_020f6cf8();
@@ -122,17 +122,17 @@ class CFieldTargetObjectManage : public CFieldActorManage {
 public:
     virtual ~CFieldTargetObjectManage() {}
     virtual CActor *func_v8();
-    class CFieldTargetObject *func_02012dd0(u32 a1) {
-        return (class CFieldTargetObject *) CActorManage::func_02012dd0(a1);
+    class CFieldTargetObject *GetActor(u32 a1) {
+        return (class CFieldTargetObject *) CActorManage::GetActor(a1);
     }
-    class CFieldTargetObject *func_02012e2c(s32 a1) {
-        return (class CFieldTargetObject *) CActorManage::func_02012e2c(a1);
+    class CFieldTargetObject *FindActor(s32 a1) {
+        return (class CFieldTargetObject *) CActorManage::FindActor(a1);
     }
-    static class CFieldTargetObject *func_02012f54(struct Unk02012f04_2 *it) {
-        return (class CFieldTargetObject *) it->func_02012f54();
+    static class CFieldTargetObject *Next(struct ActorIterator *it) {
+        return (class CFieldTargetObject *) it->Next();
     }
     class CFieldTargetObject *GetUnk08(s32 i) {
-        return (class CFieldTargetObject *) mUnk_08[i];
+        return (class CFieldTargetObject *) mActors[i];
     }
     void func_ov002_020ed57c(class CCommuDataManager *a1);
     void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);

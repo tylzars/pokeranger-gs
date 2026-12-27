@@ -81,7 +81,7 @@ void CDoubleScreenContext::func_ov025_020d06a0() {
     s32 v2;
 
     v1 = mUnk_12c.mUnk_1c;
-    v1->func_02012868();
+    v1->ReleaseActors();
     mUnk_f4.Release();
     mUnk_150.func_ov025_020d2570();
     mUnk_40.func_ov025_020d2028();

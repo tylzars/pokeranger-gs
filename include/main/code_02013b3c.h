@@ -17,7 +17,7 @@ extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 
 struct CLargeBmpMapBase;
 struct Unk01ff8050B;
-struct Unk02015be8B;
+struct LargeBmpMapObject;
 struct CLargeBmpMapBase;
 class CFieldContext;
 
@@ -30,8 +30,8 @@ struct AcfHeader;
 struct Unk02057ec8D;
 class COBJText;
 class CTextBase;
-UnkStruct_020139a0;
-struct Unk02015be8B;
+Mover;
+struct LargeBmpMapObject;
 struct Unk020a1e78;
 struct Unkov003_021159bcA;
 struct Unk02057ec8E;
@@ -286,9 +286,9 @@ extern "C" {
 }
 #endif
 
-class CMenuComponent *func_02016040(void);
-class CMenuComponent *func_0201605c(void);
-class CMenuComponent *func_02016078(void);
+class CMenuComponent *CreateMenuButton(void);
+class CMenuComponent *CreateMenuLabel(void);
+class CMenuComponent *CreateMenuExtObj(void);
 
 struct LargeBmpMapView {
     /* 00 */ s32 mX;

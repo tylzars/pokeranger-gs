@@ -195,7 +195,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     s32 v22;
     s32 v23;
     s32 v24;
-    Unk02012f04_2 sp8;
+    ActorIterator sp8;
 
     if (mUnk_4ec->mUnk_159 != 1) {
         return 0;
@@ -207,8 +207,8 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     if (mUnk_26 >= 4) {
         return 0;
     }
-    sp8.func_02012f04(v1);
-    for (v2 = CCapturePokemonManage::func_02012f54(&sp8); v2; v2 = CCapturePokemonManage::func_02012f54(&sp8)) {
+    sp8.Init(v1);
+    for (v2 = CCapturePokemonManage::Next(&sp8); v2; v2 = CCapturePokemonManage::Next(&sp8)) {
         v3 = 0;
         do {
             v5 = v2->mUnk_2c38;

@@ -83,8 +83,8 @@ void CFieldTargetObjectPokeSwitch::func_v49(CFieldContext *a1, CCommuDataManager
     func_ov002_020f1a90(a1);
 }
 
-static inline s32 has020f1a(Unk02012f04_2 *p) {
-    return p->mUnk_04 >= 0;
+static inline s32 has020f1a(ActorIterator *p) {
+    return p->mIndex >= 0;
 }
 static inline void sub020f1a(Unk020031ac &p, CActor *a) {
     Unk020031ac *q = a->GetPosition();
@@ -98,10 +98,10 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
     CActorManage *v1 = a1->mUnk_1f40;
     s32 found = 0;
     if (v1 != 0) {
-        Unk02012f04_2 sp18;
-        sp18.func_02012f04(v1);
+        ActorIterator sp18;
+        sp18.Init(v1);
         while (has020f1a(&sp18)) {
-            CActor *v5 = sp18.func_02012f54();
+            CActor *v5 = sp18.Next();
             if (v5 && v5->mEnabled != 0) {
                 Unk020031ac p = *v5->GetPosition();
                 sub020f1a(p, this);
@@ -152,7 +152,7 @@ void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
     }
     for (s32 i = 0; i < 5; i++) {
         if ((&mUnk_85c)[i] != 0xffff) {
-            CFieldWildPokemon *v3 = v2->func_02012dd0((&mUnk_85c)[i]);
+            CFieldWildPokemon *v3 = v2->GetActor((&mUnk_85c)[i]);
             if (!func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4.mUnk_08, v3->mUnk_08) &&
                 !func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4.mUnk_00, v3->mUnk_08)) {
                 s32 v4 = v3->mUnk_08;

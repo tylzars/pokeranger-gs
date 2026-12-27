@@ -68,7 +68,7 @@ s32 CFieldPlayerControl::func_v0(s32 a1, s32 a2) {
     CFieldPlayer *b = mUnk_08;
 
     d = b->mUnk_83c;
-    y = p->mUnk_04 - (b->mHeightMotion.mUnk_04 + b->mHeightMotion.mUnk_08);
+    y = p->mUnk_04 - (b->mHeightMotion.mBaseHeight + b->mHeightMotion.mOffset);
     x = p->mUnk_00;
     switch (d) {
         case 0:
@@ -202,8 +202,8 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
             s32 e = 0x100000;
             u32 i;
 
-            for (i = 0; i < h->mUnk_0c; i++) {
-                CFieldNpc *j = (CFieldNpc *) h->func_02012dd0(i);
+            for (i = 0; i < h->mActorCount; i++) {
+                CFieldNpc *j = (CFieldNpc *) h->GetActor(i);
                 if (j->mEnabled) {
                     Unk020031ac k;
                     func_ov002_0210173c_inline(k, *j->GetPosition(), b);
@@ -225,8 +225,8 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
             CFieldTargetObjectManage *n = a1->mUnk_1f3c;
             s32 p = 0x100000;
             CFieldTargetObject *o = NULL;
-            for (u32 i = 0; i < n->mUnk_0c; i++) {
-                CFieldTargetObject *j = n->func_02012dd0(i);
+            for (u32 i = 0; i < n->mActorCount; i++) {
+                CFieldTargetObject *j = n->GetActor(i);
                 if (j->mEnabled && j->func_ov002_020ee90c() > 0) {
                     Unk020031ac k;
                     func_ov002_0210173c_inline(k, *j->GetPosition(), b);
@@ -258,7 +258,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                     return 0x800;
                 }
             } else if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
-                       a1->mUnk_22b8 != 11 && data_ov002_0212981c.mUnk_0c != 0) {
+                       a1->mUnk_22b8 != 11 && data_ov002_0212981c.mActorCount != 0) {
                 switch (c->mUnk_7f4) {
                     case 0:
                     case 1:
@@ -740,7 +740,7 @@ void CFieldPlayerControl::func_ov002_02102e44(BOOL a1, CFieldContext *a2, Unk020
 }
 
 static inline BOOL func_ov002_02102f0c_inline(CFieldPlayer *a) {
-    return a->mAnimPlayer.mUnk_04 == 0;
+    return a->mAnimPlayer.mCommandPos == 0;
 }
 
 static inline s32 func_ov002_02102f0c_inline3(s32 a, s32 b) {
@@ -781,7 +781,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
             d = *mUnk_08->GetPosition();
             func_ov002_02104334(a1, a2, a3, a4, 0x199, 0x147, 2, 0, 1);
             if (a1 != 0 || (mUnk_08->mUnk_7f4 != 0 && mUnk_60 <= 5)) {
-                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mUnk_14, d);
+                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
             } else {
                 d.mUnk_00 = 0;
                 d.mUnk_04 = 0;
@@ -802,7 +802,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
             mUnk_08->mUnk_840 = 1;
         case 2:
             if (!func_ov002_02102f0c_inline(mUnk_08)) {
-                if (mUnk_08->mAnimPlayer.mUnk_0c != 0) {
+                if (mUnk_08->mAnimPlayer.mLoops != FALSE) {
                     mUnk_08->mUnk_870 = 0;
                 }
                 d.mUnk_00 = mUnk_54.mUnk_00;
@@ -869,7 +869,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
             if (t > n) {
                 mUnk_08->mUnk_870 = 4;
                 mUnk_08->mUnk_874 = 0;
-                mUnk_08->mHeightMotion.mUnk_04 = 0;
+                mUnk_08->mHeightMotion.mBaseHeight = 0;
                 mUnk_08->func_v5(0x8000, 0);
                 mUnk_08->mUnk_87c = 0;
                 if (mUnk_74 != 0) {
@@ -878,10 +878,10 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
                 }
                 player->func_0202208c(0x10);
             } else {
-                mUnk_08->mHeightMotion.mUnk_04 = h;
+                mUnk_08->mHeightMotion.mBaseHeight = h;
                 d = *mUnk_08->GetPosition();
                 func_ov002_02104334(0, a2, a3, 0x4800, 0, -0x4800, 0x4000, 0, 1);
-                d.mUnk_00 = mUnk_08->mMover.mUnk_14.mUnk_00 - d.mUnk_00;
+                d.mUnk_00 = mUnk_08->mMover.mGoal.mUnk_00 - d.mUnk_00;
                 d.mUnk_00 = MUL_FIXED12_ROUNDED(d.mUnk_00, -0x800);
                 d.mUnk_04 = 0;
                 func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_04);
@@ -899,7 +899,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
             }
             d = *mUnk_08->GetPosition();
             func_ov002_02104334(0, a2, a3, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mUnk_14, d);
+            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
             func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_10);
             return;
         case 5:
@@ -930,7 +930,7 @@ void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Unk020
             d = *mUnk_08->GetPosition();
             func_ov002_02104334(a1, a2, a3, a4, 0x199, 0x147, 2, 0, 1);
             if (a1 != 0 || (mUnk_08->mUnk_7f4 != 0 && mUnk_60 <= 5)) {
-                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mUnk_14, d);
+                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
             } else {
                 d.mUnk_00 = 0;
                 d.mUnk_04 = 0;
@@ -986,7 +986,7 @@ void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Unk020
             }
             d = *mUnk_08->GetPosition();
             func_ov002_02104334(0, a2, a3, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mUnk_14, d);
+            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
             func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_10);
             return;
         case 5:
@@ -1025,7 +1025,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
             d = *mUnk_08->GetPosition();
             func_ov002_02104334(a1, a2, a3, a4, 0x199, 0x147, 2, 0, 1);
             if (a1 != 0 || (mUnk_08->mUnk_7f4 != 0 && mUnk_60 <= 5)) {
-                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mUnk_14, d);
+                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
             } else {
                 d.mUnk_00 = 0;
                 d.mUnk_04 = 0;
@@ -1046,7 +1046,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
             mUnk_08->mUnk_840 = 1;
         case 2:
             if (!func_ov002_02102f0c_inline(mUnk_08)) {
-                if (mUnk_08->mAnimPlayer.mUnk_0c != 0) {
+                if (mUnk_08->mAnimPlayer.mLoops != FALSE) {
                     mUnk_08->mUnk_870 = 0;
                 }
                 d.mUnk_00 = mUnk_54.mUnk_00;
@@ -1102,7 +1102,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
             if (mUnk_08->mUnk_874 > mUnk_08->mUnk_878) {
                 mUnk_08->mUnk_870 = 4;
                 mUnk_08->mUnk_874 = 0;
-                mUnk_08->mHeightMotion.mUnk_04 = 0;
+                mUnk_08->mHeightMotion.mBaseHeight = 0;
                 mUnk_08->func_v5(0x8000, 0);
                 mUnk_08->mUnk_87c = 0;
                 if (mUnk_74 != 0) {
@@ -1112,10 +1112,10 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
                 mUnk_08->mAlpha = 0x1f;
                 data_020b617c.func_0202208c(0x15);
             } else {
-                mUnk_08->mHeightMotion.mUnk_04 = h;
+                mUnk_08->mHeightMotion.mBaseHeight = h;
                 d = *mUnk_08->GetPosition();
                 func_ov002_02104334(0, a2, a3, 0x4000, 0, -0x4000, 0x4000, 0, 1);
-                d.mUnk_00 = mUnk_08->mMover.mUnk_14.mUnk_00 - d.mUnk_00;
+                d.mUnk_00 = mUnk_08->mMover.mGoal.mUnk_00 - d.mUnk_00;
                 d.mUnk_00 = MUL_FIXED12_ROUNDED(d.mUnk_00, -0x800);
                 d.mUnk_04 = 0;
                 func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_04);
@@ -1133,7 +1133,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
             }
             d = *mUnk_08->GetPosition();
             func_ov002_02104334(0, a2, a3, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mUnk_14, d);
+            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
             func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_10);
             return;
         case 5:
@@ -1208,10 +1208,10 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk020
             q = mUnk_08->GetPosition();
 
             CFieldPlayer *o = mUnk_08;
-            s32 y = o->mMover.mUnk_14.mUnk_04;
+            s32 y = o->mMover.mGoal.mUnk_04;
             s32 w = q->mUnk_04;
 
-            mUnk_54.mUnk_00 = o->mMover.mUnk_14.mUnk_00 - q->mUnk_00;
+            mUnk_54.mUnk_00 = o->mMover.mGoal.mUnk_00 - q->mUnk_00;
             mUnk_54.mUnk_04 = y - w;
         }
     } else if (mUnk_08->mUnk_7f4 != 0) {
@@ -1235,9 +1235,9 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk020
             mUnk_08->func_ov002_0210026c(mUnk_08->mUnk_87c != 0 ? NULL : g->mUnk_1df4, &r, a7, d, a9);
 
             CFieldPlayer *o = mUnk_08;
-            s32 w = o->mMover.mUnk_14.mUnk_04;
+            s32 w = o->mMover.mGoal.mUnk_04;
 
-            mUnk_54.mUnk_00 = o->mMover.mUnk_14.mUnk_00 - x;
+            mUnk_54.mUnk_00 = o->mMover.mGoal.mUnk_00 - x;
             mUnk_54.mUnk_04 = w - y;
         } else {
             mUnk_08->mUnk_7f8 = 0;
@@ -1311,8 +1311,8 @@ void CFieldPlayerControl::func_ov002_021048f4() {
     mUnk_08->func_ov002_02100c50();
 }
 
-static inline s32 func_ov002_0210496c_inline(const UnkStruct_02013d90 &a) {
-    return a.mUnk_04 + a.mUnk_08;
+static inline s32 func_ov002_0210496c_inline(const HeightMotion &a) {
+    return a.mBaseHeight + a.mOffset;
 }
 
 static inline void func_ov002_0210496c_inline2(Unk020031ac &c, s32 a, s32 b) {
@@ -1328,7 +1328,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
         case 0: {
             Unk020031ac *g = b->GetPosition();
             mUnk_08->SetPositionXY(g->mUnk_00 + c * b->mUnk_834.mUnk_00, b->GetPosition()->mUnk_04);
-            mUnk_08->mHeightMotion.mUnk_04 =
+            mUnk_08->mHeightMotion.mBaseHeight =
                 func_ov002_0210496c_inline(mUnk_08->mHeightMotion) - c * mUnk_08->mUnk_834.mUnk_04;
             mUnk_08->mUnk_834.mUnk_04 += c * mUnk_08->mUnk_864;
             if (mUnk_08->mUnk_834.mUnk_04 > mUnk_08->mUnk_868) {
@@ -1360,9 +1360,9 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
             data_020b617c.func_0202208c(8);
             return;
         case 1: {
-            b->mHeightMotion.mUnk_04 = func_ov002_0210496c_inline(b->mHeightMotion) - c * b->mUnk_834.mUnk_04;
+            b->mHeightMotion.mBaseHeight = func_ov002_0210496c_inline(b->mHeightMotion) - c * b->mUnk_834.mUnk_04;
             if (func_ov002_0210496c_inline(mUnk_08->mHeightMotion) <= 0) {
-                mUnk_08->mHeightMotion.mUnk_04 = 0;
+                mUnk_08->mHeightMotion.mBaseHeight = 0;
                 a->mUnk_b0.func_ov002_020d3bc8();
                 mUnk_08->mUnk_854 = 2;
                 mUnk_08->func_v5(0x200, 0);
@@ -1416,7 +1416,7 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
             mUnk_08->set_878_inline(0x28);
             mUnk_08->set_874_inline(0);
         case 7:
-            if (mUnk_08->mAnimPlayer.mUnk_84 & 2) {
+            if (mUnk_08->mAnimPlayer.mNewPointMask & 2) {
                 switch (mUnk_08->mUnk_83c) {
                     case 0:
                         data_020b617c.func_020220cc(0xf3, 0x40);
@@ -1436,7 +1436,7 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
 
                 v2.mUnk_02 = 0xe;
                 *(Unk020031ac *) &v2.mUnk_34 = *mUnk_08->GetPosition();
-                v4 = (s16 *) mUnk_08->mAnimPlayer.func_020126e4(1);
+                v4 = (s16 *) mUnk_08->mAnimPlayer.GetPoint(1);
                 if (v4) {
                     v2.mUnk_34.mUnk_00 += v4[0] << 4;
                     v2.mUnk_34.mUnk_04 += (v4[1] - v4[2]) << 4;

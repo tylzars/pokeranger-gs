@@ -195,7 +195,7 @@ void CReleaseScene::LoadResource() {
 }
 
 void CReleaseScene::ReleaseResource() {
-    mUnk_25e8.func_02012868();
+    mUnk_25e8.ReleaseActors();
     mUnk_257c.Release();
     data_020b7b38.func_02041adc();
     data_020b4da4.func_0201da34();
@@ -390,7 +390,7 @@ void CReleaseScene::func_ov002_021172d0() {
     CActorManage *v2;
 
     v1 = &mUnk_25e8;
-    v1->func_02012868();
+    v1->ReleaseActors();
     mUnk_257c.Release();
     mUnk_257c.Init(0x20);
     v2 = &mUnk_25e8;
@@ -449,7 +449,7 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3) {
         mUnk_25b4[a1] = func_ov002_02117598(a2, 3);
     }
     mUnk_25fc[a1].mUnk_0c = 0x6000;
-    v2 = mUnk_25e8.func_02012934(0, 1);
+    v2 = mUnk_25e8.AddActor(0, 1);
     if (v2) {
         v2->SetData(mUnk_25b4[a1], 0);
         v3 = func_ov002_02117e00(a1);
@@ -655,7 +655,7 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (a2 >= 0x14) {
         i = a2 - 0x14;
     }
-    p = mUnk_25e8.func_02012934(0, 1);
+    p = mUnk_25e8.AddActor(0, 1);
     if (p != 0) {
         p->SetData(mUnk_25b4[a1], 0);
         if (i > 7) {
@@ -750,9 +750,9 @@ void CReleaseScene::func_ov002_02118040() {
     }
 }
 
-static inline void func_ov002_021180a8_inline(UnkStruct_02013d90 *a0) {
-    a0->mUnk_08 = 0;
-    a0->mUnk_00 &= ~0x80000000;
+static inline void func_ov002_021180a8_inline(HeightMotion *a0) {
+    a0->mOffset = 0;
+    a0->mFlags &= ~0x80000000;
 }
 
 void CReleaseScene::func_ov002_021180a8() {
@@ -803,7 +803,7 @@ void CReleaseScene::func_ov002_021180a8() {
                          mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_00 - mUnk_2574.mUnk_00 >= 0x60000) ||
                         (mUnk_25fc[i].mUnk_00->mMoveDirection.mUnk_00 < 0 &&
                          mUnk_2574.mUnk_00 - mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_00 >= 0x60000)) {
-                        mUnk_25fc[i].mUnk_00->mHeightMotion.func_02013d90(0x40000, 0x20, 0x40000);
+                        mUnk_25fc[i].mUnk_00->mHeightMotion.StartJump(0x40000, 0x20, 0x40000);
                         mUnk_2534[i] = 2;
                     }
                     break;
@@ -824,7 +824,7 @@ void CReleaseScene::func_ov002_021180a8() {
 }
 
 CActor *func_ov002_021183fc(u32 a0) {
-    return data_ov002_02126138.func_02012dd0(a0);
+    return data_ov002_02126138.GetActor(a0);
 }
 
 CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
@@ -866,33 +866,33 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
             switch ((a0 >> 0x1c) & 0xf) {
                 case 1:
                     if (a1 != 0) {
-                        v = data_ov002_0212981c.func_02012e2c(a0);
+                        v = data_ov002_0212981c.FindActor(a0);
                     }
                     if (!v && p->mUnk_1f38 != 0) {
-                        v = p->mUnk_1f38->func_02012e2c(a0);
+                        v = p->mUnk_1f38->FindActor(a0);
                     }
                     break;
                 case 2:
                     if (p->mUnk_1f3c != 0) {
-                        v = p->mUnk_1f3c->func_02012e2c(a0);
+                        v = p->mUnk_1f3c->FindActor(a0);
                     }
                     break;
                 case 3:
                     if (p->mUnk_1f44 != 0) {
-                        v = p->mUnk_1f44->func_02012e2c(a0);
+                        v = p->mUnk_1f44->FindActor(a0);
                     }
                     break;
                 case 6:
-                    v = data_ov002_02129858.func_02012e2c(a0);
+                    v = data_ov002_02129858.FindActor(a0);
                     break;
                 case 5:
-                    v = data_ov002_0212981c.func_02012e2c(a0);
+                    v = data_ov002_0212981c.FindActor(a0);
                     if (!v) {
-                        v = data_ov002_0212981c.func_02012e2c(a0);
+                        v = data_ov002_0212981c.FindActor(a0);
                     }
                     break;
                 default:
-                    v = data_ov002_02126138.func_02012e2c((u16) a0 | 0x40000000);
+                    v = data_ov002_02126138.FindActor((u16) a0 | 0x40000000);
                     break;
             }
             break;
@@ -957,7 +957,7 @@ s32 func_ov002_0211874c(struct Unkov002_02119644 *a0) {
     if (v4) {
         b0.mUnk_00 = v2;
         b0.mUnk_04 = v3;
-        v4->mMover.func_020139a0(&b0, v1);
+        v4->mMover.StartMoveByFrames(&b0, v1);
     }
     return 0;
 }
@@ -1012,7 +1012,7 @@ s32 func_ov002_0211887c(struct UnkS32x3 *a0) {
     CFieldContext *v1;
     s32 v3;
     s32 v4;
-    UnkStruct_020139a0 *v5;
+    Mover *v5;
     Unk020031ac sp0;
 
     v1 = data_ov002_021260e0;
@@ -1022,7 +1022,7 @@ s32 func_ov002_0211887c(struct UnkS32x3 *a0) {
     v5 = &v1->func_v11(-1)->mMover;
     sp0.mUnk_00 = v3;
     sp0.mUnk_04 = v4;
-    v5->func_020139a0(&sp0, v2);
+    v5->StartMoveByFrames(&sp0, v2);
     return 0;
 }
 

@@ -152,14 +152,14 @@ void CCapturePichuSupport::func_v2(s32 a1) {
             func_ov003_020db620();
             break;
     }
-    if (mAnimPlayer.mUnk_2c < 0x60000) {
+    if (mAnimPlayer.mHeight < 0x60000) {
         Unk020031ac sp0 = *GetPosition();
-        sp0.mUnk_00 += mAnimPlayer.mUnk_24.mUnk_00;
+        sp0.mUnk_00 += mAnimPlayer.mOffset.mUnk_00;
         CActor *v9 = &mUnk_1434;
-        sp0.mUnk_04 += mAnimPlayer.mUnk_24.mUnk_04;
+        sp0.mUnk_04 += mAnimPlayer.mOffset.mUnk_04;
         v9->SetPosition(&sp0);
-        s32 v10 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
-        v10 = 0x100000 - (v10 + mAnimPlayer.mUnk_2c);
+        s32 v10 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
+        v10 = 0x100000 - (v10 + mAnimPlayer.mHeight);
         s32 v11 = mUnk_1608;
         s32 v12 = (((s64) v10 << 0xc) / 0x100000);
         s64 v13 = (s64) v11 * v12;
@@ -227,7 +227,7 @@ void CCapturePichuSupport::func_ov003_020db440() {
     v1 = mUnk_1f4;
     switch (v1) {
         case 1:
-            v2 = mAnimPlayer.mUnk_04 == 0;
+            v2 = mAnimPlayer.mCommandPos == 0;
             if (v2 != 1) {
                 return;
             }
@@ -291,7 +291,7 @@ void CCapturePichuSupport::func_ov003_020db620() {
             if (GetPosition()->mUnk_04 <= 0xa0000) {
                 return;
             }
-            mHeightMotion.func_02013d90(0x20000, 0x1e, 0);
+            mHeightMotion.StartJump(0x20000, 0x1e, 0);
             mUnk_1f4 = 7;
             break;
         case 7:
@@ -346,7 +346,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
     s32 v14;
     s32 v15;
     s32 v16;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
     v1 = mUnk_1f4;
     switch (v1) {
@@ -360,8 +360,8 @@ void CCapturePichuSupport::func_ov003_020db71c() {
         case 2: {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
                 v4 = 0x400000;
-                sp0.func_02012f04(data_ov003_0211e22c);
-                v5 = CCapturePokemonManage::func_02012f54(&sp0);
+                sp0.Init(data_ov003_0211e22c);
+                v5 = CCapturePokemonManage::Next(&sp0);
                 if (v5) {
                     do {
                         v7 = GetPosition();
@@ -373,7 +373,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                             v4 = v13;
                             mUnk_1f6 = FX_Atan2Idx(v11, v10);
                         }
-                        v5 = CCapturePokemonManage::func_02012f54(&sp0);
+                        v5 = CCapturePokemonManage::Next(&sp0);
                     } while (v5);
                 }
                 if (v4 >= 0x400000) {
@@ -637,7 +637,7 @@ void CCapturePichuSupport::Disable() {
     }
     data_020b617c.func_02021c60(0x7f, 1);
     mUnk_1e8 = 0;
-    mHeightMotion.func_02013d90(0, 0, 0);
+    mHeightMotion.StartJump(0, 0, 0);
     SetPositionAndHeight(0x40000, 0xe0000, 0);
     this->CCaptureActor::func_v2(1);
     mUnk_1e4 = 0;

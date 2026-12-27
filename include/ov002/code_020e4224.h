@@ -5,7 +5,7 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d6408_types.h"
 
-class UnkStruct_020139a0;
+class Mover;
 
 class CFieldTeleportState : public CFieldState {
 public:

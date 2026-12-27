@@ -131,7 +131,7 @@ s32 func_ov003_020d2ea8(s32 a0);
 class IDrawableListener;
 class CCaptureContext;
 struct Unk01ff8050B;
-UnkStruct_020139a0;
+Mover;
 struct Unk020a1e78;
 class CCaptureDeltaChargePoint;
 class CCaptureCircle;

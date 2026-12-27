@@ -56,12 +56,12 @@ void CFieldActorManage::func_ov002_02105c3c() {
     u32 v1;
     CFieldNpc *v2;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
     v1 = 0;
-    for (; v1 < mUnk_04; v1++) {
-        v2 = (CFieldNpc *) mUnk_08[v1];
+    for (; v1 < mCapacity; v1++) {
+        v2 = (CFieldNpc *) mActors[v1];
         if (v2 && v2->mEnabled != 0) {
             switch (v2->mUnk_1d8.mUnk_3b4) {
                 case 7:
@@ -81,7 +81,7 @@ void CFieldActorManage::func_ov002_02105cac() {
     s32 v2;
     CFieldNpc *v6;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
     v2 = data_ov002_021260e0->mUnk_1f30;
@@ -103,7 +103,7 @@ void CFieldActorManage::func_ov002_02105cac() {
                 case 6:
                     break;
             }
-            if (v5 > 0 && (v6 = (CFieldNpc *) func_02012e2c(v3->mUnk_08))) {
+            if (v5 > 0 && (v6 = (CFieldNpc *) FindActor(v3->mUnk_08))) {
                 v6->mUnk_1d8.func_0204f3a8(v5);
                 v6->func_ov002_020f7fdc();
             }

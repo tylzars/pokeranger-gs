@@ -41,18 +41,18 @@ void CFieldPartyNpcManage::func_ov002_020eb454(struct Unk020031ac *a1) {
     s32 v1;
     CFieldPartyNpc *v3;
     s32 v4;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
-    sp0.func_02012f04(this);
-    v1 = sp0.mUnk_04 >= 0;
+    sp0.Init(this);
+    v1 = sp0.mIndex >= 0;
     if (v1 != 0) {
         do {
-            v3 = (CFieldPartyNpc *) sp0.func_02012f54();
+            v3 = (CFieldPartyNpc *) sp0.Next();
             func_ov002_020eb798(v3);
             v3->SetPosition(a1);
             v3->SetFacingAngle(0x4000);
             v3->mUnk_a20 = v3->mUnk_a20 | 4;
-            v4 = sp0.mUnk_04 >= 0;
+            v4 = sp0.mIndex >= 0;
         } while (v4 != 0);
     }
     func_ov002_020eb56c(a1);
@@ -98,7 +98,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
     s32 v19;
     s32 v22;
     Unk020031ac sp14;
-    Unk02012f04_2 spc;
+    ActorIterator spc;
 
     v10 = 0;
     for (v14 = 0; v14 < 7; v14++) {
@@ -108,13 +108,13 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
             v10 = v10 | (1 << v14);
         }
     }
-    spc.func_02012f04(this);
-    v13 = spc.mUnk_04 >= 0;
+    spc.Init(this);
+    v13 = spc.mIndex >= 0;
     if (v13 == 0) {
         return v13;
     }
     do {
-        v15 = (CFieldPartyNpc *) spc.func_02012f54();
+        v15 = (CFieldPartyNpc *) spc.Next();
         v14 = 0;
         v15->mUnk_904.mUnk_110.mUnk_00 = v14;
         v15->mUnk_904.mUnk_110.mUnk_04 = v14;
@@ -135,7 +135,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
             v10 = v10 & (~(1 << v17));
             setOffset020eb56c(v15, offsets[v17].mUnk_00, offsets[v17].mUnk_04);
         }
-        v22 = spc.mUnk_04 >= 0;
+        v22 = spc.mIndex >= 0;
     } while (v22 != 0);
     return v22;
 }
@@ -148,7 +148,7 @@ void CFieldPartyNpcManage::func_ov002_020eb798(CFieldPartyNpc *a1) {
     a1->mUnk_904.mUnk_108 = v2;
     v3 = (u16) a1->mUnk_08 - 1;
     if (v3 >= 0) {
-        v2 = (CFieldPlayer *) func_02012e2c(data_020bd32c.func_0205c3a4_inline()->mUnk_160[v3]);
+        v2 = (CFieldPlayer *) FindActor(data_020bd32c.func_0205c3a4_inline()->mUnk_160[v3]);
     }
     a1->mUnk_904.mUnk_10c = v2;
     a1->mUnk_904.mUnk_100 = 0;
@@ -159,15 +159,15 @@ s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
     CFieldPartyNpc *v3;
     CActor *v4;
     s32 v5;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
-    sp0.func_02012f04(this);
-    v1 = sp0.mUnk_04 >= 0;
+    sp0.Init(this);
+    v1 = sp0.mIndex >= 0;
     if (!v1) {
         return v1;
     }
     do {
-        v3 = (CFieldPartyNpc *) sp0.func_02012f54();
+        v3 = (CFieldPartyNpc *) sp0.Next();
         v3->mUnk_a1c = a1;
         v3->mUnk_a20 = 0;
         if (a1 == 0) {
@@ -180,7 +180,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
                 v3->SetPosition(v4->GetPosition());
             }
         }
-        v5 = sp0.mUnk_04 >= 0;
+        v5 = sp0.mIndex >= 0;
     } while (v5);
     return v5;
 }
@@ -188,16 +188,16 @@ s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
 s32 CFieldPartyNpcManage::func_ov002_020eb8e0() {
     s32 v1;
     s32 v3;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
-    sp0.func_02012f04(this);
-    v1 = sp0.mUnk_04 >= 0;
+    sp0.Init(this);
+    v1 = sp0.mIndex >= 0;
     if (v1 != 0) {
         do {
-            if ((((CFieldPartyNpc *) sp0.func_02012f54())->mUnk_a20 & 2) == 0) {
+            if ((((CFieldPartyNpc *) sp0.Next())->mUnk_a20 & 2) == 0) {
                 return 1;
             }
-            v3 = sp0.mUnk_04 >= 0;
+            v3 = sp0.mIndex >= 0;
         } while (v3 != 0);
     }
     return 0;
@@ -206,16 +206,16 @@ s32 CFieldPartyNpcManage::func_ov002_020eb8e0() {
 s32 CFieldPartyNpcManage::func_ov002_020eb958() {
     s32 v1;
     s32 v3;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
-    sp0.func_02012f04(this);
-    v1 = sp0.mUnk_04 >= 0;
+    sp0.Init(this);
+    v1 = sp0.mIndex >= 0;
     if (v1 != 0) {
         do {
-            if ((((CFieldPartyNpc *) sp0.func_02012f54())->mUnk_a20 & 1) == 0) {
+            if ((((CFieldPartyNpc *) sp0.Next())->mUnk_a20 & 1) == 0) {
                 return 1;
             }
-            v3 = sp0.mUnk_04 >= 0;
+            v3 = sp0.mIndex >= 0;
         } while (v3 != 0);
     }
     return 0;

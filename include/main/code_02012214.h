@@ -6,48 +6,50 @@
 
 struct ActorAnim;
 
-struct Unk020126e4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 *mUnk_04;
-    /* 8 */ u16 *mUnk_08;
+// A point table an animation command puts into effect after a delay, one x, y, z triple per direction group.
+struct AnimPoint {
+    /* 0 */ s32 mTimer;
+    /* 4 */ u16 *mPendingTable;
+    /* 8 */ u16 *mTable;
 };
 
-struct UnkStruct_020126e4 {
-    UnkStruct_020126e4();
-    void func_02011884(ActorAnim *a1);
-    s32 func_02011948(s32 a1, s32 a2);
-    void func_02012214(u32 a1);
-    s32 func_02012314(u32 a1);
-    s32 func_0201238c(u32 a1, s16 *a2);
-    UnkS16x3 *func_020126e4(s32 a1);
+// Runs the command stream of an actor animation: cell, direction, offset, height, alpha and points.
+struct CellAnimPlayer {
+    CellAnimPlayer();
+    void StartAnim(ActorAnim *a1);
+    BOOL Advance(s32 a1, s32 a2);
+    void SetDirection(u32 a1);
+    s32 GetDirectionCell(u32 a1);
+    s32 GetDirectionValue(u32 a1, s16 *a2);
+    UnkS16x3 *GetPoint(s32 a1);
 
     BOOL func_ov003_020efebc_inline() {
-        return mUnk_04 == 0;
+        return mCommandPos == 0;
     }
 
-    /* 00 */ u16 *mUnk_00;
-    /* 04 */ u16 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ u16 *mCommands;
+    /* 04 */ u16 *mCommandPos;
+    /* 08 */ s32 mDirectionKind;
+    /* 0c */ BOOL mLoops;
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ Unk020031ac mUnk_24;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ Unk020126e4Z mUnk_50[4];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
+    /* 14 */ s32 mDirection;
+    /* 18 */ u16 *mFrameCommand;
+    /* 1c */ s32 mFrameTimer;
+    /* 20 */ u16 mRepeatsRemaining;
+    /* 22 */ u16 mCellIndex;
+    /* 24 */ Unk020031ac mOffset;
+    /* 2c */ s32 mHeight;
+    /* 30 */ s32 mVelocityX;
+    /* 34 */ s32 mVelocityY;
+    /* 38 */ s32 mHeightVelocity;
+    /* 3c */ s32 mAccelerationX;
+    /* 40 */ s32 mAccelerationY;
+    /* 44 */ s32 mHeightAcceleration;
+    /* 48 */ s32 mAlpha;
+    /* 4c */ s32 mAlphaPerFrame;
+    /* 50 */ AnimPoint mPoints[4];
+    /* 80 */ s32 mPendingPointMask;
+    /* 84 */ s32 mNewPointMask;
+    /* 88 */ s32 mElapsedTime;
+    /* 8c */ BOOL mLooped;
 };

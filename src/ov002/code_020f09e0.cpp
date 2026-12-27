@@ -31,7 +31,7 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
     }
     if (mUnk_928 == 0 && (t - mUnk_85c) % mUnk_860 == 0) {
         mUnk_928 = 1;
-        mHeightMotion.mUnk_04 = mUnk_864 << 12;
+        mHeightMotion.mBaseHeight = mUnk_864 << 12;
         func_v35(-1);
         if (mUnk_930 != 0) {
             SetPosition(g->func_v11(-1)->GetPosition());
@@ -47,14 +47,14 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
         return;
     }
 
-    s32 h = ((mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08) >> 12) - mUnk_868 * d;
+    s32 h = ((mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 12) - mUnk_868 * d;
 
     if (mUnk_92c != 0 && h <= 0) {
-        mHeightMotion.mUnk_04 = 0;
+        mHeightMotion.mBaseHeight = 0;
         func_v33(-1);
         return;
     }
-    mHeightMotion.mUnk_04 = h << 12;
+    mHeightMotion.mBaseHeight = h << 12;
     if (h > -24 && h < 48) {
         CFieldPlayer *e = g->func_v11(-1);
 

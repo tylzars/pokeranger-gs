@@ -198,9 +198,9 @@ s32 func_ov002_0211dc44(struct Unkov002_0211dc44 *a0) {
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
-    v3 = (v2 << 0xc) - (v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08);
+    v3 = (v2 << 0xc) - (v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset);
     v4 = v1->mUnk_838->mUnk_38;
-    v1->mHeightMotion.func_02013e58(v2 << 0xc, FX_Sqrt((((s64) v3 << 0xc) / v4)) >> 0xc);
+    v1->mHeightMotion.StartFall(v2 << 0xc, FX_Sqrt((((s64) v3 << 0xc) / v4)) >> 0xc);
     v1->func_v48(0xc);
     return 0;
 }
@@ -411,7 +411,7 @@ s32 func_ov002_0211e168(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mMover.func_020139a0_inline();
+    v1->mMover.StartMoveByFrames_inline();
     v1->func_v59(v1->mUnk_bc4);
     return 0;
 }
@@ -420,7 +420,7 @@ s32 func_ov002_0211e1a0(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mMover.func_020139a0_inline();
+    v1->mMover.StartMoveByFrames_inline();
     v1->func_v62(v1->mUnk_bc4);
     return 0;
 }
@@ -430,7 +430,7 @@ s32 func_ov002_0211e1d8(struct Unkov002_0211dcb4 *a0) {
     Unk020031ac sp0;
 
     v1 = a0->mUnk_00;
-    v1->mMover.func_020139a0_inline();
+    v1->mMover.StartMoveByFrames_inline();
     s32 tV6 = a0->mUnk_08;
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV6;
@@ -443,7 +443,7 @@ s32 func_ov002_0211e224(struct Unkov002_0211dcb4 *a0) {
     Unk020031ac sp0;
 
     v1 = a0->mUnk_00;
-    v1->mMover.func_020139a0_inline();
+    v1->mMover.StartMoveByFrames_inline();
     s32 tV6 = a0->mUnk_08;
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV6;
@@ -455,7 +455,7 @@ s32 func_ov002_0211e270(struct Unkov002_0211de58 *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->mMover.func_020139a0_inline();
+    v1->mMover.StartMoveByFrames_inline();
     v1->func_v61((u16) a0->mUnk_04);
     return 0;
 }
@@ -464,7 +464,7 @@ s32 func_ov002_0211e2b0(struct Unkov002_0211de58 *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->mMover.func_020139a0_inline();
+    v1->mMover.StartMoveByFrames_inline();
     v1->func_v64((u16) a0->mUnk_04);
     return 0;
 }
@@ -473,7 +473,7 @@ s32 func_ov002_0211e2f0(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mMover.func_020139a0_inline();
+    v1->mMover.StartMoveByFrames_inline();
     v1->func_v48(0xd);
     return 0;
 }

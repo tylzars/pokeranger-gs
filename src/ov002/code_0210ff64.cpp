@@ -161,14 +161,14 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     CCommuDataManager *b = (CCommuDataManager *) data_020b99f8;
     CActorManage *j = mUnk_237c;
     s32 c = b->func_v29();
-    Unk02012f04_2 d;
-    d.func_02012f04(j);
+    ActorIterator d;
+    d.Init(j);
     CFieldPlayer *e = func_v11(-1);
     BOOL f = FALSE;
     BOOL g = FALSE;
 
-    while (d.func_02012f04_inline()) {
-        h = (UnkStruct_021100d8 *) d.func_02012f54();
+    while (d.Init_inline()) {
+        h = (UnkStruct_021100d8 *) d.Next();
         switch (h->mUnk_7f0) {
             case 0xfe:
                 if (func_ov002_021100d8_inline5(e, h->GetPosition()->mUnk_00, h->GetPosition()->mUnk_04, 0x20000,
@@ -304,7 +304,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
     BOOL c = data_020b874c.mUnk_1178 == 0;
 
     for (u32 i = 0; i < 4; i++) {
-        CCommuPlayer *d = (CCommuPlayer *) func_02012dd0(i);
+        CCommuPlayer *d = (CCommuPlayer *) GetActor(i);
         if (d != NULL && d->mEnabled) {
             if (!func_ov002_02110668_inline2() || func_ov002_02110668_inline3()) {
                 if (i != b) {
@@ -322,7 +322,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
-                            d->mMover.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
+                            d->mMover.StartMoveByFrames(&h, (s16) data_020b874c.mUnk_0a);
                             d->func_v5(2, 0);
                             break;
                         }
@@ -330,7 +330,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
-                            d->mMover.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
+                            d->mMover.StartMoveByFrames(&h, (s16) data_020b874c.mUnk_0a);
                             d->func_v5(2, 0);
                             break;
                         }
@@ -365,7 +365,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
-                            d->mMover.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
+                            d->mMover.StartMoveByFrames(&h, (s16) data_020b874c.mUnk_0a);
                             d->SetFacingAngle(func_ov002_02110668_inline6(i));
                             d->mUnk_82c = 10;
                             d->func_ov002_0210069c();

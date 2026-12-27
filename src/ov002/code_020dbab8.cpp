@@ -221,7 +221,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             func_ov002_020dc53c();
             func_ov002_020dd0b8(a1);
             data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-            data_020b6468.mUnk_4e8.mUnk_298.func_02012ae0();
+            data_020b6468.mUnk_4e8.mUnk_298.RemoveAllActors();
             mUnk_7b0.func_ov002_020d3f64();
             CFieldUpper *v6 = a1->mUnk_1f48;
             switch (v6->mUnk_04) {
@@ -317,7 +317,7 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     mUnk_7ac = 0;
     mUnk_7b0.func_ov002_020d3f64();
     data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-    data_020b6468.mUnk_4e8.mUnk_298.func_02012ae0();
+    data_020b6468.mUnk_4e8.mUnk_298.RemoveAllActors();
     data_020bd2c4.func_02056808();
     mUnk_2e4.Unload();
 }
@@ -676,7 +676,7 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
     } else if (!mUnk_29c[v1]) {
         if (mUnk_08.func_ov002_020f62f8() == 1) {
             v3 = mUnk_08.mUnk_24;
-            v4 = (CFieldPokemon *) data_ov002_02126138.func_02012934((CActor *) v2, 1);
+            v4 = (CFieldPokemon *) data_ov002_02126138.AddActor((CActor *) v2, 1);
             v4->SetData(v3, NULL);
             v4->mUnk_08 = v1 | 0x40000000;
             v4->SetFacingMode(0, 0);
@@ -690,7 +690,7 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
             v6 = mUnk_78[v1];
             v4->SetPosition(v6->GetPosition());
             v4->SetFacingAngle(mUnk_78[v1]->mFacingAngle);
-            v4->mHeightMotion.mUnk_04 = mUnk_78[v1]->mUnk_838->mUnk_53 << 0xc;
+            v4->mHeightMotion.mBaseHeight = mUnk_78[v1]->mUnk_838->mUnk_53 << 0xc;
             v4->Disable();
             mUnk_29c[v1] = v4;
             mUnk_2e0 = v2;
@@ -705,7 +705,7 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
 }
 
 void CFieldTargetClearState::func_ov002_020dd0b8(CFieldContext *a1) {
-    data_ov002_02126138.func_02012ae0();
+    data_ov002_02126138.RemoveAllActors();
     a1->mUnk_1ea4.DeleteAllData();
 }
 
@@ -1051,7 +1051,7 @@ s32 CFieldTargetClearState::func_ov002_020dd998() {
     for (v4 = 0; v4 < mUnk_74; v4++) {
         CFieldPokemon *v6 = mUnk_78[v4];
         if (v6) {
-            struct Unk020031ac pos = v6->mMover.mUnk_14;
+            struct Unk020031ac pos = v6->mMover.mGoal;
             struct Unk020031ac *home = v6->GetPosition();
             struct Unk020031acB to(home);
             struct Unk020031ac d;
@@ -1275,8 +1275,8 @@ void CFieldTargetClearState::func_ov002_020de014() {
         if (v1->mUnk_00 > 2) {
             v4 = 1;
         }
-        if (v3->mAnimPlayer.mUnk_0c == 1) {
-            if (v1->mUnk_02 > v1->mUnk_04 && v3->mAnimPlayer.mUnk_8c == 1) {
+        if (v3->mAnimPlayer.mLoops == TRUE) {
+            if (v1->mUnk_02 > v1->mUnk_04 && v3->mAnimPlayer.mLooped == TRUE) {
                 v5 = 1;
             }
         } else {
@@ -1294,7 +1294,7 @@ void CFieldTargetClearState::func_ov002_020de014() {
             u16 v6 = data_ov002_0211fa40[v1->mUnk_00];
             if (v6 != 0 && v3->HasAnim(v6)) {
                 func_ov002_020ddd6c(i, v6);
-                if (v1->mUnk_00 == 1 && v3->mAnimPlayer.mUnk_0c == 0) {
+                if (v1->mUnk_00 == 1 && v3->mAnimPlayer.mLoops == FALSE) {
                     v1->mUnk_06 = v2->mUnk_838->mUnk_54;
                 }
             } else {
@@ -1559,7 +1559,7 @@ void CFieldTargetClearState::func_ov002_020de7f0() {
                         CFieldPokemon *f = mUnk_29c[i];
                         s32 k = 3;
                         s32 m = 8;
-                        if ((m & f->mAnimPlayer.mUnk_84) != 0 && f->mAnimPlayer.func_020126e4(k) != 0) {
+                        if ((m & f->mAnimPlayer.mNewPointMask) != 0 && f->mAnimPlayer.GetPoint(k) != 0) {
                             func_ov002_020df450(i, 0);
                         }
                         m <<= 1;
@@ -1717,11 +1717,11 @@ static inline s32 func_ov002_020dece0_inline(CActor *item) {
 }
 
 void CFieldTargetClearState::func_ov002_020dece0(s32 a1) {
-    s32 count = data_ov002_0212981c.mUnk_04;
+    s32 count = data_ov002_0212981c.mCapacity;
     s32 i;
 
     for (i = 0; i < count; i++) {
-        CActor *item = data_ov002_0212981c.func_02012de8(i);
+        CActor *item = data_ov002_0212981c.GetActorTwin(i);
         if (item) {
             s32 j;
             for (j = 0; j < mUnk_74; j++) {
@@ -1787,28 +1787,28 @@ void CFieldTargetClearState::func_ov002_020dedf4() {
         return;
     }
     for (s32 mask = 2, i = 1; i < 4; i++) {
-        if ((mask & mUnk_7ac->mAnimPlayer.mUnk_84) != 0 && (anim = mUnk_7ac->mAnimPlayer.func_020126e4(i))) {
+        if ((mask & mUnk_7ac->mAnimPlayer.mNewPointMask) != 0 && (anim = mUnk_7ac->mAnimPlayer.GetPoint(i))) {
             s32 x = anim->mUnk_00 << 4;
             s32 y = anim->mUnk_02 << 4;
             pos.mUnk_00 = mUnk_7ac->GetPosition()->mUnk_00 + x;
-            s32 base = mUnk_7ac->mHeightMotion.mUnk_04 + mUnk_7ac->mHeightMotion.mUnk_08;
+            s32 base = mUnk_7ac->mHeightMotion.mBaseHeight + mUnk_7ac->mHeightMotion.mOffset;
             pos.mUnk_04 = mUnk_7ac->GetPosition()->mUnk_04 - base + y;
             pos.mUnk_00 += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
             func_ov002_020df30c(v1[i].mUnk_00, pos, 0);
         }
         mask <<= 1;
     }
-    if ((mUnk_7ac->mAnimPlayer.mUnk_84 & 1) == 0) {
+    if ((mUnk_7ac->mAnimPlayer.mNewPointMask & 1) == 0) {
         return;
     }
-    anim = mUnk_7ac->mAnimPlayer.func_020126e4(0);
+    anim = mUnk_7ac->mAnimPlayer.GetPoint(0);
     if (!anim) {
         return;
     }
     s32 x = anim->mUnk_00 << 4;
     s32 y = anim->mUnk_02 << 4;
     pos.mUnk_00 = mUnk_7ac->GetPosition()->mUnk_00 + x;
-    s32 base = mUnk_7ac->mHeightMotion.mUnk_04 + mUnk_7ac->mHeightMotion.mUnk_08;
+    s32 base = mUnk_7ac->mHeightMotion.mBaseHeight + mUnk_7ac->mHeightMotion.mOffset;
     pos.mUnk_04 = mUnk_7ac->GetPosition()->mUnk_04 - base + y;
     pos.mUnk_00 += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
     mUnk_350.mUnk_160.mUnk_bc.mUnk_00 = pos.mUnk_00;

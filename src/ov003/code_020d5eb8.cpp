@@ -314,13 +314,13 @@ void CCaptureUpperNormalScreen::func_ov003_020d6958() {
     s32 v5;
     s32 v6;
     s32 v7;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
     for (v1 = 0; v1 < 4; v1++) {
         a0->mUnk_24d0[v1] = 0;
     }
-    sp0.func_02012f04(a0->mUnk_2534);
-    for (v3 = CCapturePokemonManage::func_02012f54(&sp0); v3 != 0; v3 = CCapturePokemonManage::func_02012f54(&sp0)) {
+    sp0.Init(a0->mUnk_2534);
+    for (v3 = CCapturePokemonManage::Next(&sp0); v3 != 0; v3 = CCapturePokemonManage::Next(&sp0)) {
         u16 v4 = v3->mUnk_1e6;
         v5 = 0;
         for (v6 = 0; v6 < 4; v6++) {
@@ -490,13 +490,13 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
     s32 v4;
     s32 v3;
     s32 v2;
-    Unk02012f04_2 b0;
+    ActorIterator b0;
 
     for (s32 i = 0; i < 4; i++) {
         mUnk_24d0[i] = 0;
     }
-    b0.func_02012f04(mUnk_2534);
-    for (v1 = CCapturePokemonManage::func_02012f54(&b0); v1 != 0; v1 = CCapturePokemonManage::func_02012f54(&b0)) {
+    b0.Init(mUnk_2534);
+    for (v1 = CCapturePokemonManage::Next(&b0); v1 != 0; v1 = CCapturePokemonManage::Next(&b0)) {
         v2 = v1->mUnk_1e6;
         for (s32 i = 0; i < 4; i++) {
             if (v2 == mUnk_24c0[i]) {

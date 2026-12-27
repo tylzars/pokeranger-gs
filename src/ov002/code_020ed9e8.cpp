@@ -43,13 +43,13 @@ s32 CFieldTargetObject::func_v30(s32 a1) {
 
     v1 = mUnk_858;
     if (v1 == 1) {
-        v2 = mAnimPlayer.mUnk_04 == 0;
+        v2 = mAnimPlayer.mCommandPos == 0;
         if (v2 != 0) {
             func_v53(2, -1);
         }
     }
     if (mUnk_858 == 3) {
-        v3 = mAnimPlayer.mUnk_04 == 0;
+        v3 = mAnimPlayer.mCommandPos == 0;
         if (v3 != 0) {
             func_v53(4, -1);
         }

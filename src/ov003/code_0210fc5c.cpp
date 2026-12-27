@@ -548,7 +548,7 @@ void CSkyEnemyObject::func_ov003_02110ad4() {
         v4 = mUnk_a10;
         v5 = FX_SinCosTable_[((u16) (v4 + mUnk_a08 * (mUnk_a14 - v4) / mUnk_a0c) >> 4 << 1) + 1] - 0x1000;
         v6 = mUnk_a04;
-        mHeightMotion.mUnk_04 = -FX_Mul(v5, v6);
+        mHeightMotion.mBaseHeight = -FX_Mul(v5, v6);
         return;
     }
     if (mUnk_a08 >= v2) {
@@ -559,7 +559,7 @@ void CSkyEnemyObject::func_ov003_02110ad4() {
     v9 = mUnk_a08 << 0xc;
     v10 = FX_Mul(v8, v9);
     v11 = mUnk_a0c << 0xc;
-    mHeightMotion.mUnk_04 = v7 + (s32) ((((s64) v10 << 0xc) / v11));
+    mHeightMotion.mBaseHeight = v7 + (s32) ((((s64) v10 << 0xc) / v11));
 }
 
 void CSkyEnemyObject::func_ov003_02110c40(s32 a1, s32 a2, s32 a3) {
@@ -594,7 +594,7 @@ void CSkyEnemyObject::func_ov003_02110ce8(s32 a1, s32 a2) {
     mUnk_1e8 = (mUnk_1e8 & ~0xc0000) | 0x100000;
     mUnk_a08 = 0;
     mUnk_a0c = a2;
-    mUnk_a10 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
+    mUnk_a10 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     mUnk_a14 = a1;
 }
 
@@ -812,7 +812,7 @@ void CSkyEnemyObject::func_ov003_02111268(s32 a1) {
     if ((mUnk_1e8 & 0x80000000) != 0) {
         return;
     }
-    v1 = mAnimPlayer.func_020126e4(0);
+    v1 = mAnimPlayer.GetPoint(0);
     if (v1 != 0) {
         mUnk_258.func_ov003_0210abf0(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
@@ -833,7 +833,7 @@ void CSkyEnemyObject::func_ov003_021112fc(Unk020031ac *a1, s32 a2, s32 a3) {
 
     b.mUnk_00 = 0;
     b.mUnk_04 = 0;
-    UnkS16x3 *c = mAnimPlayer.func_020126e4(a2);
+    UnkS16x3 *c = mAnimPlayer.GetPoint(a2);
 
     if (c) {
         b.mUnk_00 = c->mUnk_00 << 4;
@@ -865,7 +865,7 @@ void CSkyActor::func_ov003_021113a4() {
 
 void CSkyEnemyObject::func_ov003_02111408(Vec3 *a1, s32 a2) {
 
-    mMover.func_020139a0(&Unk020031acB(a1->x, a1->y), a2);
+    mMover.StartMoveByFrames(&Unk020031acB(a1->x, a1->y), a2);
     mUnk_74c = mUnk_1dc;
     mUnk_758 = *a1;
     mUnk_764 = a2;

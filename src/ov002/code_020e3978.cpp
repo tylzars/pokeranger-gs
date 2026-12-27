@@ -119,7 +119,7 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
         param_1->mUnk_1e34.DeleteData(v3);
     }
     mUnk_64 = 0;
-    data_ov002_02126138.func_02012ae0();
+    data_ov002_02126138.RemoveAllActors();
     param_1->mUnk_1ea4.DeleteAllData();
     param_1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
 }
@@ -179,9 +179,9 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 4;
             break;
         case 4:
-            mUnk_5c = data_ov002_02126138.func_02012934(NULL, 1);
+            mUnk_5c = data_ov002_02126138.AddActor(NULL, 1);
             mUnk_5c->SetPosition(mUnk_64->GetPosition());
-            mUnk_5c->mHeightMotion.mUnk_04 = mUnk_64->mHeightMotion.mUnk_04 + mUnk_64->mHeightMotion.mUnk_08;
+            mUnk_5c->mHeightMotion.mBaseHeight = mUnk_64->mHeightMotion.mBaseHeight + mUnk_64->mHeightMotion.mOffset;
             mUnk_5c->SetData(mUnk_58, 0);
             mUnk_5c->func_v5(1, 0);
             mUnk_5c->SetFacingAngle(0x6000);
@@ -212,7 +212,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 7:
             if (!mUnk_5c->mAnimPlayer.func_ov003_020efebc_inline()) {
-                if (mUnk_5c->mAnimPlayer.mUnk_0c == 0) {
+                if (mUnk_5c->mAnimPlayer.mLoops == FALSE) {
                     return;
                 }
                 if (mUnk_60++ <= 40) {

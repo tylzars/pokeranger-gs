@@ -356,7 +356,7 @@ void UnkStruct_02029a00::func_02029808(s32 a1, s32 a2) {
         return;
     }
     for (v10 = 0; v10 < 0x14; v10++) {
-        mUnk_2b0[mUnk_2ae] = mUnk_298.func_02012934(0, 1);
+        mUnk_2b0[mUnk_2ae] = mUnk_298.AddActor(0, 1);
         if (mUnk_2b0[mUnk_2ae] != 0) {
             mUnk_2ae++;
         }
@@ -386,9 +386,9 @@ void UnkStruct_02029a00::func_02029964() {
     for (v4 = 0; v4 < 4; v4++) {
         func_0202a2e0(v4);
     }
-    mUnk_298.func_02012ae0();
+    mUnk_298.RemoveAllActors();
     v5 = &mUnk_298;
-    v5->func_02012868();
+    v5->ReleaseActors();
     mUnk_260.Release();
 }
 

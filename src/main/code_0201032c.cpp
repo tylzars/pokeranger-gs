@@ -60,5 +60,5 @@ void CActorDLCell::Draw(IDrawableListener *listener, s32 ownAttr) {
 }
 
 void CActorDLCell::SetTextureAddress(CTextureVramBlock *texture) {
-    mCommandList.func_02013568((struct Unk02013568Y *) texture, this, mOmitsPalette);
+    mCommandList.SetTextureAddresses((struct Unk02013568Y *) texture, this, mOmitsPalette);
 }

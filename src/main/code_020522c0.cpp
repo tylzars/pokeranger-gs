@@ -33,14 +33,14 @@ CActorEffect *CActorEffectManage::func_v9(s32 a1) {
     CActorEffect *v1;
 
     v1 = 0;
-    if (!mUnk_08) {
+    if (!mActors) {
         return v1;
     }
-    for (i = 0; i < mUnk_04; i++) {
-        if (!mUnk_08[i]) {
-            mUnk_08[i] = func_020523b8(a1);
-            v1 = (CActorEffect *) mUnk_08[i];
-            mUnk_0c++;
+    for (i = 0; i < mCapacity; i++) {
+        if (!mActors[i]) {
+            mActors[i] = func_020523b8(a1);
+            v1 = (CActorEffect *) mActors[i];
+            mActorCount++;
             break;
         }
     }

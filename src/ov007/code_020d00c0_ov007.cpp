@@ -254,7 +254,7 @@ void CSignScene::ReleaseResource() {
     mUnk_10.func_0201fcec();
     mUnk_3558.Release();
     data_020b7b38.func_02041adc();
-    (&mUnk_5a24)->func_02012868();
+    (&mUnk_5a24)->ReleaseActors();
     mUnk_59e0.Release();
     data_020b4da4.func_0201da34();
     func_0206515c();
@@ -674,7 +674,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     CActor *v5;
     struct Unkov007_020d1ab4U sp0 = {9016, 6383, 6386, -1};
 
-    mUnk_5a24.func_02012868();
+    mUnk_5a24.ReleaseActors();
     mUnk_59e0.Release();
     mUnk_59e0.Init(0x20);
     v2 = &mUnk_5a24;
@@ -685,7 +685,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     mUnk_5a1c = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[1], -1);
     mUnk_5a20 = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[2], -1);
     mUnk_5a3c = 0;
-    v3 = mUnk_5a24.func_02012934(0, 1);
+    v3 = mUnk_5a24.AddActor(0, 1);
     if (v3) {
         v3->SetData(mUnk_5a18, 0);
         v3->func_v5(1 << mUnk_5a3c, 0);
@@ -700,7 +700,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     mUnk_5a54 = 0;
     mUnk_5a50 = 0;
     mUnk_5a44 = 0;
-    v4 = mUnk_5a24.func_02012934(0, 1);
+    v4 = mUnk_5a24.AddActor(0, 1);
     if (v4) {
         v4->SetData(mUnk_5a1c, 0);
         v4->func_v5(1 << mUnk_5a44, 0);
@@ -715,7 +715,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     }
     mUnk_5a40 = v4;
     mUnk_5a4c = 0;
-    v5 = mUnk_5a24.func_02012934(0, 1);
+    v5 = mUnk_5a24.AddActor(0, 1);
     if (v5) {
         v5->SetData(mUnk_5a20, 0);
         v5->func_v5(1 << mUnk_5a4c, 0);

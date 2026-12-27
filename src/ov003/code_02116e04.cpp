@@ -118,9 +118,9 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
 
 void CSkyCaptureContext::Term() {
     data_ov003_0211e230->func_ov003_020e472c();
-    data_ov003_0211e22c->func_02012868();
+    data_ov003_0211e22c->ReleaseActors();
     data_ov003_0211e228->func_ov003_020f82d4();
-    data_ov003_0211e22c->func_02012868();
+    data_ov003_0211e22c->ReleaseActors();
     data_020b7c78.func_02041f4c();
     data_ov003_0211e4dc.Release();
     mUnk_388.func_ov003_021176f4();

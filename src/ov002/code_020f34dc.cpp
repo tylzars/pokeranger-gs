@@ -57,7 +57,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
                     if (v4 >= mUnk_85c) {
                         v5 = p1->func_v11(-1);
                         v6 = v5->GetPosition();
-                        mMover.func_02013a88(
+                        mMover.StartAngleMove(
                             FX_Atan2Idx(v6->mUnk_04 - mUnk_92c.mUnk_04, v6->mUnk_00 - mUnk_92c.mUnk_00),
                             mUnk_860 << 0xc);
                         data_020b617c.func_0202208c(0x1c2);
@@ -74,7 +74,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
             }
             break;
         case 1:
-            v7 = mAnimPlayer.mUnk_04 == 0;
+            v7 = mAnimPlayer.mCommandPos == 0;
             if (v7 != 0) {
                 func_v53(0, -1);
                 SetPosition(&mUnk_92c);
@@ -118,7 +118,7 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     s32 v9 = v7->mUnk_04 - v6->mUnk_04;
     v10 = v3 + v5->mUnk_800;
     if (ComputeApproxLength(v8, v9) <= v10) {
-        mMover.func_020139a0_inline();
+        mMover.StartMoveByFrames_inline();
         if (v5->mUnk_7f4 != 3) {
             v11 = mUnk_864;
             if (v5->func_v34(v8, v9, 0x14, v11, 0x1e, 0x10) != 0) {

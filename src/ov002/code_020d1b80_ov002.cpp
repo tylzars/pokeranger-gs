@@ -304,8 +304,8 @@ void CFieldScene::LoadResource() {
     } else {
         mUnk_14->mUnk_2048.func_ov002_02105b14();
         mUnk_14->func_ov002_020da68c();
-        for (q = 0; q < o->mUnk_0c; q++) {
-            CActor *r = o->func_02012dd0(q);
+        for (q = 0; q < o->mActorCount; q++) {
+            CActor *r = o->GetActor(q);
             if (r != 0) {
                 if (data_020bd32c.func_0205c3a4_inline()->func_ov002_020d1cec_inline(q)) {
                     r->Enable();
@@ -314,8 +314,8 @@ void CFieldScene::LoadResource() {
                 }
             }
         }
-        for (q = 0; q < p->mUnk_0c; q++) {
-            CActor *r = p->func_02012dd0(q);
+        for (q = 0; q < p->mActorCount; q++) {
+            CActor *r = p->GetActor(q);
             if (r != 0) {
                 r->SetPosition(e->func_0205cffc(q));
             }
@@ -323,13 +323,13 @@ void CFieldScene::LoadResource() {
     }
     for (s32 q = 0; q < 32; q++) {
         if (data_020bd32c.func_0205c3a4_inline()->func_ov002_020d1cec_inline2(q)) {
-            CActor *r = n->func_02012dd0(q);
+            CActor *r = n->GetActor(q);
             if (r != 0) {
                 r->Disable();
             }
         }
         if (data_020bd32c.func_0205c3a4_inline()->func_ov002_020d1cec_inline3(q)) {
-            CActor *r = n->func_02012dd0(q);
+            CActor *r = n->GetActor(q);
             if (r != 0) {
                 ((CFieldPokemon *) r)->func_ov002_020f9ff8();
             }
@@ -433,8 +433,8 @@ s32 CFieldScene::func_v2() {
         gGameSystem.mFlags.mUpdatesInput = 0;
     }
     q = mUnk_14->mUnk_1f3c;
-    for (i = 0; i < q->mUnk_0c; i++) {
-        e = q->func_02012dd0(i);
+    for (i = 0; i < q->mActorCount; i++) {
+        e = q->GetActor(i);
         if (e) {
             func_0205cfc8(d, i, e->GetPosition());
         }
@@ -580,7 +580,7 @@ void CFieldScene::func_ov002_020d3660() {
     G3X_Reset();
     v1->Reset();
     v1->SetCamera(&v2->mUnk_b0.mUnk_00);
-    v2->mUnk_c50.func_020153d4(&v2->mUnk_b0.mUnk_00.mPos);
+    v2->mUnk_c50.AddDrawablesAt(&v2->mUnk_b0.mUnk_00.mPos);
     v2->func_v5();
     v3 = mUnk_10;
     if (v3) {

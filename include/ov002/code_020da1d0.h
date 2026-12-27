@@ -21,14 +21,14 @@ class CFieldEventActorManage : public CActorManage {
 public:
     virtual ~CFieldEventActorManage() {}
     virtual CActor *func_v8();
-    class CFieldActor *func_02012934(CActor *a1, s32 a2) {
-        return (class CFieldActor *) CActorManage::func_02012934(a1, a2);
+    class CFieldActor *AddActor(CActor *actor, s32 isOwned) {
+        return (class CFieldActor *) CActorManage::AddActor(actor, isOwned);
     }
-    class CFieldActor *func_02012dd0(u32 a1) {
-        return (class CFieldActor *) CActorManage::func_02012dd0(a1);
+    class CFieldActor *GetActor(u32 slot) {
+        return (class CFieldActor *) CActorManage::GetActor(slot);
     }
-    class CFieldActor *func_02012e2c(s32 a1) {
-        return (class CFieldActor *) CActorManage::func_02012e2c(a1);
+    class CFieldActor *FindActor(s32 actorId) {
+        return (class CFieldActor *) CActorManage::FindActor(actorId);
     }
 };
 
@@ -64,7 +64,7 @@ public:
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v5(CFieldContext *a1, s32 a2);
 
-    /* 4 */ class CFieldPlayerControl *mUnk_04;
+    /* 4 */ class CFieldPlayerControl *mPlayerControl;
 };
 
 class CFieldNormalState : public CFieldNormalStateBase {
@@ -75,5 +75,5 @@ public:
     virtual void func_v2(CFieldContext *a1, s32 a2);
     virtual void func_v4(CFieldContext *a1);
 
-    /* 8 */ CFieldPlayerControl mUnk_08;
+    /* 8 */ CFieldPlayerControl mOwnPlayerControl;
 };

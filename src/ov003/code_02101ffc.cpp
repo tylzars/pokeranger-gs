@@ -171,7 +171,7 @@ void Unkov003_02102004::func_ov003_02102248() {
 }
 
 CSkyEnemyObject *func_ov003_0210227c(s32 a0) {
-    return (CSkyEnemyObject *) data_ov003_02123148->mUnk_e58->func_02012e2c(a0 | 0x10000000);
+    return (CSkyEnemyObject *) data_ov003_02123148->mUnk_e58->FindActor(a0 | 0x10000000);
 }
 
 s32 func_ov003_0210229c(s32 *a0) {

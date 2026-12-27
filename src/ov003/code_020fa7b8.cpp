@@ -109,7 +109,7 @@ void CCaptureNormalState::func_v1(CCaptureContext *a1, s32 a2) {
 s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, s32 *a4) {
     CCapturePokemonManage *v1 = data_ov003_0211e22c;
     struct Unkov003_020e45d8 *v2 = data_ov003_0211e230;
-    Unk02012f04_2 v3;
+    ActorIterator v3;
 
     switch (mUnk_04) {
         case 0:
@@ -167,8 +167,8 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             break;
     }
     if (func_ov003_020d1634() != 0) {
-        v3.func_02012f04(v1);
-        if (v3.func_02012f54() == 0) {
+        v3.Init(v1);
+        if (v3.Next() == 0) {
             if ((a1->mUnk_2d & 1) == 0) {
                 a1->func_ov003_020d3d80(2);
                 return 1;

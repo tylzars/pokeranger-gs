@@ -79,8 +79,8 @@ void CDemoObject::func_v2(s32 a1) {
     switch (v1) {
         case 4:
             v2 = 0;
-            v3 = mMover.mUnk_00;
-            if (v3 != 0 && v3 != 6) {
+            v3 = mMover.mMoveKind;
+            if (v3 != MOVER_KIND_NONE && v3 != 6) {
                 v2 = 1;
             }
             if (v2 == 0) {
@@ -108,9 +108,9 @@ void CDemoObject::func_v2(s32 a1) {
 }
 
 static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
-    a->mMover.mUnk_00 = 1;
-    a->mMover.mUnk_14.mUnk_00 = x;
-    a->mMover.mUnk_14.mUnk_04 = y;
+    a->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    a->mMover.mGoal.mUnk_00 = x;
+    a->mMover.mGoal.mUnk_04 = y;
 }
 
 void CDemoObject::func_ov028_020d48e4() {
@@ -173,9 +173,9 @@ void CDemoObject::func_ov028_020d4a50() {
         pos.mUnk_00 += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx + 1]);
         pos.mUnk_04 += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx]);
     }
-    mMover.mUnk_00 = 1;
-    mMover.mUnk_14.mUnk_00 = pos.mUnk_00;
-    mMover.mUnk_14.mUnk_04 = pos.mUnk_04;
+    mMover.mMoveKind = MOVER_KIND_INSTANT;
+    mMover.mGoal.mUnk_00 = pos.mUnk_00;
+    mMover.mGoal.mUnk_04 = pos.mUnk_04;
 }
 
 void CDemoObject::func_ov028_020d4b58() {
@@ -184,9 +184,9 @@ void CDemoObject::func_ov028_020d4b58() {
     mUnk_228 += mUnk_22a;
     v.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_220, FX_SinCosTable_[(mUnk_228 >> 4) << 1]);
     v.mUnk_04 += mUnk_1dc;
-    mMover.mUnk_00 = 1;
-    mMover.mUnk_14.mUnk_00 = v.mUnk_00;
-    mMover.mUnk_14.mUnk_04 = v.mUnk_04;
+    mMover.mMoveKind = MOVER_KIND_INSTANT;
+    mMover.mGoal.mUnk_00 = v.mUnk_00;
+    mMover.mGoal.mUnk_04 = v.mUnk_04;
 }
 
 void CDemoObject::func_v3() {
@@ -202,7 +202,7 @@ void CDemoObject::func_v3() {
         v1 = GetPosition();
         v2 = mDrawImp.mScaleX;
         v3 = v1->mUnk_00 >> 0xc;
-        v4 = v1->mUnk_04 - (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08) >> 0xc;
+        v4 = v1->mUnk_04 - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 0xc;
         func_ov028_020d5238(&mUnk_49c, v3, v4, v2, GetSortKey());
         gRenderer.AddDrawable(&mUnk_49c);
         return;
@@ -238,7 +238,7 @@ void CDemoObject::StartMoveBySpeed(Unk020031ac *a1, s32 a2) {
     v1 = GetPosition();
     v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
     mUnk_1dc = a2;
-    mMover.func_02013a88(v2, a2);
+    mMover.StartAngleMove(v2, a2);
     mUnk_1d4 = 9;
 }
 
@@ -396,9 +396,9 @@ void CDemoObject::func_ov028_020d5000() {
 }
 
 static inline void Unk_SetPos(CActor *o, s32 x, s32 y) {
-    o->mMover.mUnk_00 = 1;
-    o->mMover.mUnk_14.mUnk_00 = x;
-    o->mMover.mUnk_14.mUnk_04 = y;
+    o->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    o->mMover.mGoal.mUnk_00 = x;
+    o->mMover.mGoal.mUnk_04 = y;
 }
 static inline s32 Unk_Sin(u16 a) {
     return (FX_SinCosTable_)[(a >> 4) * 2];

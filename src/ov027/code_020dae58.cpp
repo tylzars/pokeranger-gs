@@ -2700,7 +2700,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e22a0() {
 }
 
 s32 UnkStruct_ov027_020e1754::func_ov027_020e22b0() {
-    return mUnk_54->mAnimPlayer.mUnk_04 == 0;
+    return mUnk_54->mAnimPlayer.mCommandPos == 0;
 }
 
 void UnkStruct_ov027_020e1754::func_ov027_020e22c8() {

@@ -42,13 +42,13 @@ void CFieldActorEffectManage::func_v3(s32 a1) {
     mUnk_20 = (s32 *) AllocMemory(v5, 4);
 }
 
-void CFieldActorEffectManage::func_02012868() {
+void CFieldActorEffectManage::ReleaseActors() {
     s32 *v1;
     s32 *v2;
     s32 *v3;
     s32 *v4;
 
-    CActorManage::func_02012868();
+    CActorManage::ReleaseActors();
     v1 = mUnk_14;
     if (v1 != 0) {
         FreeMemory(v1);
@@ -80,18 +80,18 @@ void CFieldActorEffectManage::func_v6(s32 a1) {
     s32 v5;
     u32 v6;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
-    v1 = mUnk_04;
+    v1 = mCapacity;
     for (v2 = 0; v2 < v1; v2++) {
-        v3 = mUnk_08[v2];
+        v3 = mActors[v2];
         v4 = v2 / 0x20;
         v5 = v2 % 0x20;
         if (v3 && v3->mEnabled != 0 && ((mUnk_14[v4] | mUnk_1c[v4]) & (1 << v5)) != 0) {
             v3->func_v2(1);
         }
-        v1 = mUnk_04;
+        v1 = mCapacity;
     }
     v6 = 0;
     if ((v1 + 0x1f) >> 5 == 0) {
@@ -100,7 +100,7 @@ void CFieldActorEffectManage::func_v6(s32 a1) {
     do {
         mUnk_1c[v6] = 0;
         v6++;
-    } while (v6 < ((mUnk_04 + 0x1f) >> 5));
+    } while (v6 < ((mCapacity + 0x1f) >> 5));
 }
 
 void CFieldActorEffectManage::func_v3() {
@@ -111,18 +111,18 @@ void CFieldActorEffectManage::func_v3() {
     s32 v5;
     u32 v6;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
-    v1 = mUnk_04;
+    v1 = mCapacity;
     for (v2 = 0; v2 < v1; v2++) {
-        v3 = mUnk_08[v2];
+        v3 = mActors[v2];
         v4 = v2 / 0x20;
         v5 = v2 % 0x20;
         if (v3 && v3->mEnabled != 0 && ((mUnk_18[v4] | mUnk_20[v4]) & (1 << v5)) != 0) {
             v3->func_v3();
         }
-        v1 = mUnk_04;
+        v1 = mCapacity;
     }
     v6 = 0;
     if ((v1 + 0x1f) >> 5 == 0) {
@@ -131,7 +131,7 @@ void CFieldActorEffectManage::func_v3() {
     do {
         mUnk_20[v6] = 0;
         v6++;
-    } while (v6 < ((mUnk_04 + 0x1f) >> 5));
+    } while (v6 < ((mCapacity + 0x1f) >> 5));
 }
 
 CActorEffect *CFieldActorEffectManage::func_v9(s32 a1) {
@@ -143,7 +143,7 @@ CActorEffect *CFieldActorEffectManage::func_v9(s32 a1) {
     s32 *v6;
 
     v1 = CActorEffectManage::func_v9(a1);
-    v2 = func_02012e70(this, v1);
+    v2 = FindActorIndex(this, v1);
     if (v2 >= 0) {
         v3 = mUnk_14;
         v4 = v2 / 0x20;
@@ -161,7 +161,7 @@ void CFieldActorEffectManage::func_ov002_020db248(CActorEffect *a1, s32 a2) {
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70(this, a1);
+    v1 = FindActorIndex(this, a1);
     if (v1 < 0) {
         return;
     }
@@ -181,7 +181,7 @@ void CFieldActorEffectManage::func_ov002_020db2ac(CActorEffect *a1, s32 a2) {
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70(this, a1);
+    v1 = FindActorIndex(this, a1);
     if (v1 < 0) {
         return;
     }
@@ -201,7 +201,7 @@ void CFieldActorEffectManage::func_ov002_020db310(CActorEffect *a1, s32 a2) {
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70(this, a1);
+    v1 = FindActorIndex(this, a1);
     if (v1 < 0) {
         return;
     }
@@ -221,7 +221,7 @@ void CFieldActorEffectManage::func_ov002_020db374(CActorEffect *a1, s32 a2) {
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70(this, a1);
+    v1 = FindActorIndex(this, a1);
     if (v1 < 0) {
         return;
     }

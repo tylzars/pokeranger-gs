@@ -209,7 +209,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             return v2->mUnk_188->mFacingAngle;
         case 0xb:
             v21 = v2->mUnk_188;
-            return v21->mHeightMotion.mUnk_04 + v21->mHeightMotion.mUnk_08;
+            return v21->mHeightMotion.mBaseHeight + v21->mHeightMotion.mOffset;
         case 0x11:
             return v2->mUnk_180->mUnk_1a[a0->mUnk_08];
         case 0x15:

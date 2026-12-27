@@ -38,10 +38,10 @@ void CWaterShotObjectManage::func_ov023_020d40b8() {
     CActorEffect *v7;
     u32 v8;
 
-    if (mUnk_08 == 0) {
+    if (mActors == 0) {
         return;
     }
-    v2 = mUnk_04;
+    v2 = mCapacity;
     v3 = 0;
     if (v3 >= v2) {
         return;
@@ -58,10 +58,10 @@ void CWaterShotObjectManage::func_ov023_020d40b8() {
         v7 = v5;
         v5->mFixedSortKey = 0x200;
         v7->Disable();
-        mUnk_08[v3] = v5;
+        mActors[v3] = v5;
         v3++;
-        mUnk_0c = mUnk_0c + 1;
-        v8 = mUnk_04;
+        mActorCount = mActorCount + 1;
+        v8 = mCapacity;
     } while (v3 < v8);
 }
 
@@ -71,9 +71,9 @@ CActor *CWaterShotObjectManage::func_ov023_020d4184(s32 a1) {
     CActor **v1;
     u32 v2;
 
-    v1 = mUnk_08;
+    v1 = mActors;
     if (v1) {
-        v2 = mUnk_04;
+        v2 = mCapacity;
         for (v3 = 0; v3 < v2; v3++) {
             v4 = v1[v3];
             if (v4->mEnabled == 0) {
@@ -247,7 +247,7 @@ s32 CWaterShotObjectManage::func_ov023_020d45d8(s32 a1) {
     CActor *v3;
     s32 v4;
 
-    v1 = mUnk_08;
+    v1 = mActors;
     v2 = 0;
     if (v1) {
         v3 = v1[a1];

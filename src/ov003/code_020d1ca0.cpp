@@ -230,7 +230,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     mUnk_c3 = 0;
     mUnk_c4 = 0;
     mUnk_c5 = 0;
-    ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
+    ((CTutorialManage *) &data_020c15a8)->Setup();
     if (v2->mUnk_14 > 0) {
         data_020c15a8.func_02063814(v2->mUnk_14 + 0x5e1);
         data_020c15a8.func_0206394c("init");
@@ -423,7 +423,7 @@ void CCaptureContext::Term() {
     if (func_ov003_020d40cc()) {
         mUnk_08->func_v4();
         mUnk_08 = 0;
-        ((CTutorialManage *) &data_020c15a8)->func_02012868();
+        ((CTutorialManage *) &data_020c15a8)->ReleaseActors();
         data_020b4da4.func_0201da34();
         data_020bd444.func_0205f410();
     } else {
@@ -450,7 +450,7 @@ void CCaptureContext::Term() {
     data_020b6468.func_02023108();
     data_020b7b38.func_02041adc();
     data_ov003_0211e230->func_ov003_020e472c();
-    data_ov003_0211e22c->func_02012868();
+    data_ov003_0211e22c->ReleaseActors();
     if (func_ov003_020d4088() == 0) {
         v5 = data_ov003_02122164;
         if (v5 != 0) {

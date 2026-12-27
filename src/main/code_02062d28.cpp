@@ -57,10 +57,10 @@ UnkStruct_02062f84::UnkStruct_02062f84() {}
 UnkStruct_02062f84::~UnkStruct_02062f84() {}
 
 CTutorialManage::~CTutorialManage() {
-    func_02012868();
+    ReleaseActors();
 }
 
-void CTutorialManage::func_02012fe4() {
+void CTutorialManage::Setup() {
     u32 v1;
     CActor *v2;
     CActorDataManage *v3;
@@ -69,15 +69,15 @@ void CTutorialManage::func_02012fe4() {
     func_020639b0(1);
     func_02063264();
     CActorManage::func_v3(8);
-    for (v1 = 0; v1 < mUnk_04; v1++) {
-        if (!mUnk_08[v1]) {
+    for (v1 = 0; v1 < mCapacity; v1++) {
+        if (!mActors[v1]) {
             if (v1 == 0) {
                 v2 = mUnk_14 = new CTouchEmulation;
             } else {
                 v2 = new CTutorialObject;
             }
-            mUnk_08[v1] = v2;
-            mUnk_0c = mUnk_0c + 1;
+            mActors[v1] = v2;
+            mActorCount = mActorCount + 1;
         }
     }
     v3 = new CActorDataManage;
@@ -130,7 +130,7 @@ s32 CTutorialManage::func_020631c4() {
     return v4;
 }
 
-void CTutorialManage::func_02012868() {
+void CTutorialManage::ReleaseActors() {
     func_02063264();
 }
 
@@ -148,7 +148,7 @@ void CTutorialManage::func_02063264() {
     if (v1 != 0) {
         v1->func_02064558();
     }
-    CActorManage::func_02012868();
+    CActorManage::ReleaseActors();
     if (self->mUnk_28 != 0) {
         delete self->mUnk_28;
         self->mUnk_28 = 0;
@@ -356,7 +356,7 @@ void CTutorialManage::func_0206394c(const char *a1) {
 }
 
 CTutorialObject *CTutorialManage::func_020639a4(s32 a1) {
-    return (CTutorialObject *) func_02012dd0(a1);
+    return (CTutorialObject *) GetActor(a1);
 }
 
 void CTutorialManage::func_020639b0(s32 a1) {

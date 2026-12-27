@@ -187,7 +187,7 @@ void UnkStruct_0201fa34::func_0201fcec() {
     data_020b617c.func_020220ac(0xed, 0);
     func_02020ed0();
     NopReleaseRenderer(&gRenderer);
-    mUnk_34e8.func_02012868();
+    mUnk_34e8.ReleaseActors();
     mUnk_34a4.Release();
 }
 

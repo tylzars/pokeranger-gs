@@ -26,7 +26,7 @@ public:
     void func_ov003_020f9fd4(CCaptureContext *a1);
     void func_ov003_020f99f0(CCaptureContext *a1);
     CActor *func_ov003_020f9fd4_inline(u32 a1) {
-        return func_02012dd0(a1);
+        return GetActor(a1);
     }
 
     /* 28 */ CActorDataManage mUnk_28;

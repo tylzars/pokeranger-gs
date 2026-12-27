@@ -184,11 +184,11 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 if (func_ov003_020d1634() == 0) {
                     return 0;
                 }
-                Unk02012f04_2 c;
+                ActorIterator c;
                 class CCaptureCommandManage *d = data_ov003_0211e234;
-                c.func_02012f04(b);
+                c.Init(b);
                 CActor *e;
-                while ((e = c.func_02012f54()) != 0) {
+                while ((e = c.Next()) != 0) {
                     s32 f = e->mUnk_08 & 0xff;
                     if (a2->mUnk_00_3[2] & (1 << f)) {
                         d->func_ov003_020d14b4(f, mUnk_44c0->mUnk_20->mUnk_08);

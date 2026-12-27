@@ -55,7 +55,7 @@ void CDemoContext::func_ov028_020d2410() {
     }
     data_020b617c.func_020220ec(0);
     v2 = mUnk_1d8;
-    v2->func_02012868();
+    v2->ReleaseActors();
     mUnk_17c.Release();
     mUnk_1b4.func_ov028_020d57a4();
     mUnk_1e0.func_ov028_020d78b8();

@@ -50,18 +50,18 @@ void CCapturePokeAssistMaelstrom::func_v3() {}
 
 s32 CCapturePokeAssistMaelstrom::func_v7(s32 a1) {
     struct Unkov003_020e99d0Z *v1;
-    Unk02012f04_2 *v2;
-    Unk02012f04_2 b0;
+    ActorIterator *v2;
+    ActorIterator b0;
 
-    b0.func_02012f04(data_ov003_0211e22c);
-    v1 = (Unkov003_020e99d0Z *) b0.func_02012f54();
+    b0.Init(data_ov003_0211e22c);
+    v1 = (Unkov003_020e99d0Z *) b0.Next();
     if (v1) {
         v2 = &b0;
         do {
             if (v1->mUnk_04_0) {
                 v1->mUnk_4000 = v1->mUnk_4000 | 1;
             }
-            v1 = (Unkov003_020e99d0Z *) v2->func_02012f54();
+            v1 = (Unkov003_020e99d0Z *) v2->Next();
         } while (v1);
     }
     return 1;
@@ -80,18 +80,18 @@ s32 CCapturePokeAssistMaelstrom::func_v4() {
 
 void CCapturePokeAssistMaelstrom::func_v6() {
     struct Unkov003_020e99d0Z *v1;
-    Unk02012f04_2 *v2;
-    Unk02012f04_2 sp0;
+    ActorIterator *v2;
+    ActorIterator sp0;
 
-    sp0.func_02012f04(data_ov003_0211e22c);
-    v1 = (Unkov003_020e99d0Z *) sp0.func_02012f54();
+    sp0.Init(data_ov003_0211e22c);
+    v1 = (Unkov003_020e99d0Z *) sp0.Next();
     if (v1) {
         v2 = &sp0;
         do {
             if (v1->mUnk_04_0) {
                 v1->mUnk_4000 = v1->mUnk_4000 & ~1;
             }
-            v1 = (Unkov003_020e99d0Z *) v2->func_02012f54();
+            v1 = (Unkov003_020e99d0Z *) v2->Next();
         } while (v1);
     }
     data_020b6468.func_020266dc(0xf0, -1);

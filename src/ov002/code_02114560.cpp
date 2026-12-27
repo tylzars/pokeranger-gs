@@ -175,7 +175,7 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     v7 = &mUnk_1e6c;
     *v6 = *v7;
     for (v3 = 0; v3 < 4; v3++) {
-        v1->func_02012934(0, 1);
+        v1->AddActor(0, 1);
         data_020b874c.mUnk_1180[v3] = 0;
     }
     v8 = &data_020b874c.mUnk_12c[v2];
@@ -206,8 +206,8 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
 typedef s32 (*FN)(...);
 
 void CCommuWaitingRoomContext::func_v3() {
-    data_ov002_0212c838.func_02012868();
-    mUnk_237c->func_02012868();
+    data_ov002_0212c838.ReleaseActors();
+    mUnk_237c->ReleaseActors();
     func_ov002_020d4f3c();
     mUnk_128 = 0;
 }
@@ -236,7 +236,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
         v4 = param_2->func_020449d8();
     }
     for (v5 = 0; v5 < 4; v5 = (v5 + 1) & 0xff) {
-        v6 = (CCommuPlayer *) data_ov002_0212c838.func_02012dd0(v5);
+        v6 = (CCommuPlayer *) data_ov002_0212c838.GetActor(v5);
         if (v6) {
             v7 = v3;
             v6->mUnk_884 = data_020b874c_inline3(v5)->mUnk_01 & 0xf;
@@ -266,7 +266,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
         CCommuPlayerManage *m = &data_ov002_0212c838;
         m->func_v9(a1, param_2);
         for (v13 = 0; v13 < 4; v13 = (v13 + 1) & 0xff) {
-            if (data_ov002_0212c838.func_02012dd0(v13)->mEnabled != 0) {
+            if (data_ov002_0212c838.GetActor(v13)->mEnabled != 0) {
                 (func_v39(v13))->func_ov002_020eab1c(a1);
             }
         }
@@ -293,7 +293,7 @@ void CCommuWaitingRoomContext::func_v5() {
     CCommuPlayerManage *m = &data_ov002_0212c838;
     m->func_v3();
     for (v1 = 0; v1 < 4; v1 = (v1 + 1) & 0xff) {
-        if (data_ov002_0212c838.func_02012dd0(v1)->mEnabled != 0) {
+        if (data_ov002_0212c838.GetActor(v1)->mEnabled != 0) {
             func_v39(v1)->func_v3();
         }
     }
@@ -334,8 +334,8 @@ void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
     switch (v4) {
         case 1:
             v2->mUnk_08 = v1->mFacingAngle;
-            v2->mUnk_04[0] = v1->mMover.mUnk_14.mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->mMover.mUnk_14.mUnk_04 >> 0xc;
+            v2->mUnk_04[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
             break;
         case 0:
             v2->mUnk_08 = v1->mFacingAngle;
@@ -344,8 +344,8 @@ void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
             break;
         default:
             data_020b874c_inline3(a2)->mUnk_08 = v1->mFacingAngle;
-            v2->mUnk_04[0] = v1->mMover.mUnk_14.mUnk_00 >> 0xc;
-            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mMover.mUnk_14.mUnk_04 >> 0xc;
+            v2->mUnk_04[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
+            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
@@ -382,7 +382,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
             v6->func_0204c1e4();
         }
         if (v5 != 0 && (v7 = (struct UnkS16x2 *) func_02040068((CMapPlacementDataLayerActor *) v2, 0))) {
-            v8 = (UnkStruct_021100d8 *) mUnk_237c->func_02012934(0, 1);
+            v8 = (UnkStruct_021100d8 *) mUnk_237c->AddActor(0, 1);
             v8->mUnk_7f4 = 2;
             v8->SetPositionXY(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
             v8->SetData(v5, 0);
@@ -428,7 +428,7 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     if (a2 < 0) {
         return;
     }
-    v6 = v5->func_02012934(0, 1);
+    v6 = v5->AddActor(0, 1);
     if (v6) {
         func_v13(a1)->func_ov002_020ea39c(v6);
         func_v13(a1)->func_ov002_020ea380(v6);
@@ -497,7 +497,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     }
     mUnk_5798[a1] = r;
 
-    CCommuPlayer *q = (CCommuPlayer *) data_ov002_0212c838.func_02012dd0(a1);
+    CCommuPlayer *q = (CCommuPlayer *) data_ov002_0212c838.GetActor(a1);
     struct Unk020031ac v;
 
     struct Unk020422a4B *t = &data_020b874c.mUnk_12c[a1].mUnk_21a;
@@ -546,7 +546,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
 
     f->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
     f->mUnk_838 = h;
-    f->mHeightMotion.mUnk_04 = h->mUnk_53 << 12;
+    f->mHeightMotion.mBaseHeight = h->mUnk_53 << 12;
     f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);
     f->mUnk_85c = d;
     mUnk_57b4 |= 1 << a1;

@@ -170,7 +170,7 @@ s32 func_ov028_020d36e8(s32 *a0) {
 
     v1 = func_ov028_020d3228(*a0);
     if (v1) {
-        v2 = v1->mAnimPlayer.mUnk_04 == 0;
+        v2 = v1->mAnimPlayer.mCommandPos == 0;
         return v2 != 1;
     }
     return 0;
@@ -551,50 +551,50 @@ void CDemoObjectManage::func_ov028_020d3e2c() {
     CDemoObject *v4;
     u32 v5;
 
-    if (mUnk_08 == 0) {
+    if (mActors == 0) {
         return;
     }
-    v2 = mUnk_04;
+    v2 = mCapacity;
     v3 = 0;
     if (v3 >= v2) {
         return;
     }
     do {
-        v4 = (CDemoObject *) func_02012934(0, 1);
+        v4 = (CDemoObject *) AddActor(0, 1);
         v4->func_ov028_020d4788();
         v4->Disable();
         v4->mUnk_08 = v3 | 0x10000000;
         v4->mUnk_49c.mUnk_20 = 1;
         v4->mDrawImp.mPolygonId = 1;
         v4->mUsesFixedSortKey = 1;
-        v5 = mUnk_04;
+        v5 = mCapacity;
         v3++;
     } while (v3 < v5);
 }
 
 void CDemoObjectManage::func_v6(s32 a1) {
-    if (mUnk_08) {
+    if (mActors) {
         for (u32 v2 = 0; v2 < 0x20; v2++) {
-            CActor *v3 = (mUnk_08)[v2];
+            CActor *v3 = (mActors)[v2];
             if (v3 && v3->mEnabled) {
                 mUnk_14 = (u16) v3->mUnk_08;
-                (mUnk_08)[v2]->func_v2(1);
+                (mActors)[v2]->func_v2(1);
             }
         }
         CDemoContext *v6 = data_ov028_020dd700;
         Unk020031ac pos = *&v6->mUnk_04.mUnk_04.mPos;
         s32 limit = pos.mUnk_04 - 0x60000;
         for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
-            CActor *v11 = (mUnk_08)[v5];
+            CActor *v11 = (mActors)[v5];
             if (v11 && v11->mEnabled) {
-                CActor *v12 = func_02012dd0(v5 + 5);
+                CActor *v12 = GetActor(v5 + 5);
                 if (v12->GetPosition()->mUnk_04 < limit) {
                     s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
                     s32 x = pos.mUnk_00 + (r << 0xc);
                     func_ov028_020d4300(x, pos.mUnk_04 + 0x120000, v12->GetSortKey(), v5);
                 } else {
                     for (s32 v17 = 0; v17 < 6; v17++) {
-                        CActor *v18 = func_02012dd0(v5 + v17);
+                        CActor *v18 = GetActor(v5 + v17);
                         v18->func_v2(a1);
                         if (v18->GetPosition()->mUnk_04 < limit) {
                             s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
@@ -619,17 +619,17 @@ void CDemoObjectManage::func_v3() {
     u32 v7;
     CActor *v8;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
     v1 = (data_ov028_020dd700);
-    v2 = mUnk_04;
+    v2 = mCapacity;
     struct Unk020031ac w = *&v1->mUnk_04.mUnk_04.mPos;
-    for (v7 = 0; v7 < mUnk_04; v7++) {
-        v8 = (mUnk_08)[v7];
+    for (v7 = 0; v7 < mCapacity; v7++) {
+        v8 = (mActors)[v7];
         if (v8 && v8->mEnabled && AbsValue(w.mUnk_00 - v8->GetPosition()->mUnk_00) < 0xc0000) {
-            if (AbsValue(w.mUnk_04 - (mUnk_08)[v7]->GetPosition()->mUnk_04) < 0xa0000) {
-                (mUnk_08)[v7]->func_v3();
+            if (AbsValue(w.mUnk_04 - (mActors)[v7]->GetPosition()->mUnk_04) < 0xa0000) {
+                (mActors)[v7]->func_v3();
             }
         }
     }
@@ -639,7 +639,7 @@ CDemoObject *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 
     CDemoObject *v1;
     struct ActorData *v2;
 
-    v1 = (CDemoObject *) func_02012dd0(a1);
+    v1 = (CDemoObject *) GetActor(a1);
     if (v1) {
         v2 = data_ov028_020dd700->mUnk_17c.FindOrLoadData(a2, a3, a4, 0, 0, 0, 0, 0, 0);
         v1->func_ov028_020d4788();
@@ -656,8 +656,8 @@ s32 CDemoObjectManage::func_ov028_020d4268() {
     u32 v2;
 
     v2 = 0;
-    for (; v2 < mUnk_04; v2++) {
-        if (mUnk_08[v2]->mEnabled == 0) {
+    for (; v2 < mCapacity; v2++) {
+        if (mActors[v2]->mEnabled == 0) {
             return v2;
         }
     }
@@ -669,9 +669,9 @@ void CDemoObjectManage::func_ov028_020d42a8() {
     CActor *v2;
 
     v1 = 0;
-    for (; v1 < mUnk_04; v1++) {
-        (mUnk_08)[v1]->SetData(0, 0);
-        v2 = (mUnk_08)[v1];
+    for (; v1 < mCapacity; v1++) {
+        (mActors)[v1]->SetData(0, 0);
+        v2 = (mActors)[v1];
         v2->Disable();
     }
 }
@@ -680,7 +680,7 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
     CDemoObjectManage *a0 = this;
     if (a4 < 0) {
         for (u32 i = 0x20; i < 0x44; i += 6) {
-            if (!(a0->mUnk_08)[i]->mEnabled) {
+            if (!(a0->mActors)[i]->mEnabled) {
                 a4 = i;
                 break;
             }
@@ -712,7 +712,7 @@ CDemoObject *CDemoObjectManage::func_ov028_020d44ec(s32 a1, s32 a2) {
     Unkov028_020d59a0Z *v2;
     s32 v3;
 
-    v1 = (CDemoObject *) func_02012dd0(a1);
+    v1 = (CDemoObject *) GetActor(a1);
     if (v1) {
         v2 = data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
         v1->func_ov028_020d4788();

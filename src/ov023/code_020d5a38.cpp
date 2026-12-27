@@ -91,7 +91,7 @@ s32 CWaterActor::func_ov023_020d5b18(s32 a1) {
 }
 
 static inline s32 func_ov023_020d5b84_inline(CWaterActor *a0) {
-    return a0->mAnimPlayer.mUnk_2c;
+    return a0->mAnimPlayer.mHeight;
 }
 
 void CWaterActor::func_v3() {
@@ -112,16 +112,16 @@ void CWaterActor::func_v3() {
     if (!v1) {
         return;
     }
-    v2 = a0->mAnimPlayer.mUnk_22;
+    v2 = a0->mAnimPlayer.mCellIndex;
     v4 = v1->mCells[v2];
     v5 = v1->mPlainCells ? v1->mPlainCells[v2] : 0;
     if (!v4) {
         return;
     }
     v6 = a0->GetPosition();
-    v7 = v6->mUnk_00 + a0->mAnimPlayer.mUnk_24.mUnk_00 >> 0xc;
-    v8 = v6->mUnk_04 + a0->mAnimPlayer.mUnk_24.mUnk_04 -
-             (a0->mHeightMotion.mUnk_04 + a0->mHeightMotion.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
+    v7 = v6->mUnk_00 + a0->mAnimPlayer.mOffset.mUnk_00 >> 0xc;
+    v8 = v6->mUnk_04 + a0->mAnimPlayer.mOffset.mUnk_04 -
+             (a0->mHeightMotion.mBaseHeight + a0->mHeightMotion.mOffset + func_ov023_020d5b84_inline(a0)) >>
          0xc;
     func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, a0->CActor::GetSortKey(), v5);
     gRenderer.AddDrawable(&a0->mUnk_214);

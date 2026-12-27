@@ -119,7 +119,7 @@ void CSkyPlayer::func_v2(s32 a1) {
     if (mUnk_6b8.mEnabled != 0) {
         v2 = &mUnk_6b8;
         v2->func_v2(a1);
-        v3 = mUnk_6b8.mAnimPlayer.mUnk_04 == 0;
+        v3 = mUnk_6b8.mAnimPlayer.mCommandPos == 0;
         if (v3 == 1) {
             v4 = &mUnk_6b8;
             v4->Disable();
@@ -281,7 +281,7 @@ void CSkyPlayer::func_ov003_0210c534() {
         if (v1 != 0x100000 && v1 != 0x400000) {
             return;
         }
-        if (mAnimPlayer.mUnk_88 != 0x12000) {
+        if (mAnimPlayer.mElapsedTime != 0x12000) {
             return;
         }
         data_020b617c.func_0202208c(0x1c5);
@@ -403,7 +403,7 @@ void CSkyPlayer::func_ov003_0210c724() {
     if ((mUnk_1e8 & 0x1000000) == 0) {
         v2 = mUnk_8a8 + 1;
         if (((u32) (v1[v2].mUnk_01 << 0x1d) >> 0x1d & 1) != 0) {
-            if ((mAnimPlayer.mUnk_0c == 1 ? mAnimPlayer.mUnk_8c : mAnimPlayer.mUnk_04 == 0) == 1) {
+            if ((mAnimPlayer.mLoops == TRUE ? mAnimPlayer.mLooped : mAnimPlayer.mCommandPos == NULL) == TRUE) {
                 (mUnk_8a8)++;
             }
         } else {
@@ -418,7 +418,7 @@ void CSkyPlayer::func_ov003_0210c724() {
     }
     v4 = v8[v3];
     if (((u32) (v4->mUnk_01 << 0x1d) >> 0x1d & 1) != 0) {
-        if ((mAnimPlayer.mUnk_0c == 1 ? mAnimPlayer.mUnk_8c : mAnimPlayer.mUnk_04 == 0) == 0) {
+        if ((mAnimPlayer.mLoops == TRUE ? mAnimPlayer.mLooped : mAnimPlayer.mCommandPos == NULL) == FALSE) {
             return;
         }
     }
@@ -567,7 +567,7 @@ s32 CSkyPlayer::func_ov003_0210cbb4() {
     s32 v10;
 
     v1 = mUnk_2bc;
-    v2 = v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
+    v2 = v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
     v4 = v1->GetPosition()->mUnk_04;
     v3 = mUnk_2a4 + 1;
     mUnk_2a4 = v3;
@@ -631,12 +631,12 @@ void CSkyPlayer::func_ov003_0210ccd8() {
             v1 = 0;
         }
     }
-    if ((mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08) >> 12 == 0) {
+    if ((mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 12 == 0) {
         mUnk_268 = mUnk_25c > 0 ? 0x4333 : 0x2000;
     }
     u16 v2 = (mUnk_8ac << 0x10) / 0x1b0;
     mUnk_264 = v2;
-    mHeightMotion.mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_268, FX_SinCosTable_[(v2 >> 4) * 2 + 1]);
+    mHeightMotion.mBaseHeight = MUL_FIXED12_ROUNDED(mUnk_268, FX_SinCosTable_[(v2 >> 4) * 2 + 1]);
     if (mUnk_898 != 0 || mUnk_89c != 0) {
         return;
     }
@@ -759,7 +759,7 @@ void CSkyPlayer::func_ov003_0210d198(UnkS32x3 *a1, s32 a2) {
     v1 = a1->mUnk_04;
     b0.mUnk_00 = a1->mUnk_00;
     b0.mUnk_04 = v1;
-    mMover.func_020139a0(&b0, a2);
+    mMover.StartMoveByFrames(&b0, a2);
     mUnk_b14 = mUnk_22c;
     mUnk_b18 = a1->mUnk_08;
     mUnk_2a8 = a2;
@@ -923,7 +923,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
     if (!v3) {
         return;
     }
-    v4 = v3->mCells[mAnimPlayer.mUnk_22];
+    v4 = v3->mCells[mAnimPlayer.mCellIndex];
     if (!v4) {
         return;
     }
@@ -1096,7 +1096,7 @@ void CSkyPlayer::func_ov003_0210dbcc(s32 a1) {
     if ((mUnk_1e8 & 0x40000000) != 0) {
         return;
     }
-    v1 = mAnimPlayer.func_020126e4(0);
+    v1 = mAnimPlayer.GetPoint(0);
     if (v1) {
         mUnk_2c0.func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
@@ -1228,7 +1228,7 @@ void CSkyPlayer::func_ov003_0210dea8() {
     }
     v2 = FX_SinCosTable_[(a0->mUnk_b38 >> 4) * 2];
     v3 = a0->mUnk_b34;
-    a0->mHeightMotion.mUnk_04 = FX_Mul(v2, v3);
+    a0->mHeightMotion.mBaseHeight = FX_Mul(v2, v3);
 }
 
 void CSkyPlayer::func_ov003_0210df34(s32 a1, s32 a2) {

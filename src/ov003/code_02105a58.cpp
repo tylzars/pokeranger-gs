@@ -291,7 +291,7 @@ void CSkyCaptureState::func_v5(CSkyContext *a1) {}
 
 s32 CSkyCaptureState::func_ov003_021062b0(CSkyContext *a1) {
     s32 v1 = 1;
-    s32 v3 = func_ov003_020d0b9c()->mUnk_0c;
+    s32 v3 = func_ov003_020d0b9c()->mActorCount;
     struct Unkov003_02126550 *const v2 = &data_ov003_02126550;
 
     if (mUnk_10 != 0) {
@@ -354,7 +354,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     s32 v26;
     s32 v27;
     class CCaptureUpperNormalScreen *v28;
-    Unk02012f04_2 sp14;
+    ActorIterator sp14;
     struct Unkov003_020f3968Z sp1c;
 
     mUnk_10 = 0x14;
@@ -365,12 +365,12 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     v3 = &data_ov003_02126550;
     CSkyCapturePokemon *v4 = new CSkyCapturePokemon;
     v5 = func_ov003_020d0b9c();
-    sp14.func_02012f04(v5);
+    sp14.Init(v5);
     v6 = 0;
-    v7 = sp14.func_02012f54();
+    v7 = sp14.Next();
     while (v7) {
         v6 |= 1 << v7->mUnk_08;
-        v7 = sp14.func_02012f54();
+        v7 = sp14.Next();
     }
     for (v9 = 0; v9 < 8; v9++) {
         if ((v6 & (1 << v9)) == 0) {

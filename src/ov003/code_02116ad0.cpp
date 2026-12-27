@@ -109,7 +109,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
             to.mUnk_00 = px - 0x100000;
             to.mUnk_04 = py;
             SetPosition(&to);
-            mHeightMotion.func_02013d90(0x8000, 0x1e, 0);
+            mHeightMotion.StartJump(0x8000, 0x1e, 0);
         } else if (v7 >= 0x3c) {
             mUnk_3ffc = 0;
             mUnk_21a = 0;
@@ -147,9 +147,9 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     if (IsMoveDone() == 0) {
         s32 y = to.mUnk_04;
         s32 x = to.mUnk_00;
-        mMover.mUnk_00 = 1;
-        mMover.mUnk_14.mUnk_00 = x;
-        mMover.mUnk_14.mUnk_04 = y;
+        mMover.mMoveKind = MOVER_KIND_INSTANT;
+        mMover.mGoal.mUnk_00 = x;
+        mMover.mGoal.mUnk_04 = y;
     } else {
         SetPosition(&to);
     }

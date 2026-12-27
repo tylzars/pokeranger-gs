@@ -64,9 +64,9 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                 }
                 for (unsigned long j = 0; j < bank->mNumCells; j++) {
                     NNSG2dCellDataWithBR *cellData = NNS_G2dGetCellDataByIdx(bank, (u16) j);
-                    u32 listSize = func_02012fe8(cellData->mNumOAMAttrs, 1, (loadFlags & 0x20) != 0);
+                    u32 listSize = MeasureCellCommandList(cellData->mNumOAMAttrs, 1, (loadFlags & 0x20) != 0);
                     if (!(loadFlags & 0x40)) {
-                        listSize += func_02012fe8(cellData->mNumOAMAttrs, 1, 0);
+                        listSize += MeasureCellCommandList(cellData->mNumOAMAttrs, 1, 0);
                     }
                     if (loadFlags & 0x40) {
                         cellBytes += sizeof(CActorDLCell);
@@ -108,7 +108,7 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
             for (unsigned long j = 0; j < cellBank->mNumCells; j++) {
                 NNSG2dCellDataWithBR *cellData = NNS_G2dGetCellDataByIdx(cellBank, (u16) j);
                 s32 startWord;
-                s32 size = func_02012fe8(cellData->mNumOAMAttrs, 1, (loadFlags & 0x20) != 0);
+                s32 size = MeasureCellCommandList(cellData->mNumOAMAttrs, 1, (loadFlags & 0x20) != 0);
                 CActorDLCell *cell =
                     new (cursor) CActorDLCell(cursor + sizeof(CActorDLCell), size, cellData->mNumOAMAttrs);
                 data->mCellBanks[bankIndex].mCells[j] = cell;
@@ -117,22 +117,22 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                 if ((loadFlags & 8) && extBlocks[bankIndex] != NULL) {
                     usesExtBlock = 1;
                 }
-                func_02013018(cellData, data->mChars[charsSlot].mTexture,
-                              (loadFlags & 0x20) == 0 ? data->mPalette.mPalette : NULL, &cell->mCommandList,
-                              usesExtBlock, &startWord);
+                BuildCellCommandList(cellData, data->mChars[charsSlot].mTexture,
+                                     (loadFlags & 0x20) == 0 ? data->mPalette.mPalette : NULL, &cell->mCommandList,
+                                     usesExtBlock, &startWord);
                 cursor += size + sizeof(CActorDLCell);
                 cell->mOamStartWord = startWord;
                 cell->mOmitsPalette = (loadFlags & 0x20) != 0;
                 if (!(loadFlags & 0x40)) {
-                    size = func_02012fe8(cellData->mNumOAMAttrs, 1, 1);
+                    size = MeasureCellCommandList(cellData->mNumOAMAttrs, 1, 1);
                     cell = new (cursor) CActorDLCell(cursor + sizeof(CActorDLCell), size, cellData->mNumOAMAttrs);
                     struct ActorCellBank *z = &data->mCellBanks[bankIndex];
                     if (z->mPlainCells != NULL) {
                         z->mPlainCells[j] = cell;
                     }
                     charsSlot = charsSlots[infos[i].mCharsIndex];
-                    func_02013018(cellData, data->mChars[charsSlot].mTexture, NULL, &cell->mCommandList,
-                                  (loadFlags & 8) && extBlocks[bankIndex] != NULL, &startWord);
+                    BuildCellCommandList(cellData, data->mChars[charsSlot].mTexture, NULL, &cell->mCommandList,
+                                         (loadFlags & 8) && extBlocks[bankIndex] != NULL, &startWord);
                     cursor += size + sizeof(CActorDLCell);
                     cell->mOamStartWord = startWord;
                     cell->mOmitsPalette = TRUE;
@@ -152,12 +152,12 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                         s32 isFirstUsed = 0;
                         u16 *firstTransfers = charTransfers;
                         if (cell != NULL) {
-                            cell->func_0201366c(charTransfers);
+                            cell->SetCharTransfers(charTransfers);
                             charTransfers += cell->mOamCount;
                             isFirstUsed = 1;
                         }
                         if (plainCell != NULL) {
-                            plainCell->func_0201366c(firstTransfers);
+                            plainCell->SetCharTransfers(firstTransfers);
                             if (isFirstUsed == 0) {
                                 charTransfers += cell->mOamCount;
                             }

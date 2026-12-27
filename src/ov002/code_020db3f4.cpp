@@ -10,9 +10,9 @@ void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
     CFieldPlayer *v3;
 
     v1 = a1;
-    if (mUnk_04) {
+    if (mPlayerControl) {
         v3 = v1->func_v11(-1);
-        v2 = mUnk_04;
+        v2 = mPlayerControl;
         v2->mUnk_24.mUnk_10 = 0;
         v2->mUnk_40 = 0;
         v2->mUnk_08 = v3;
@@ -27,12 +27,12 @@ void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
 void CFieldNormalStateBase::func_v5(CFieldContext *a1, s32 a2) {
     CFieldPlayerControl *v1;
 
-    v1 = mUnk_04;
+    v1 = mPlayerControl;
     if (v1 == 0) {
         return;
     }
     v1->func_ov002_02101680();
-    mUnk_04->func_ov002_02101b8c(a1);
+    mPlayerControl->func_ov002_02101b8c(a1);
 }
 
 void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
@@ -46,7 +46,7 @@ void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
     CPlayerGauge *v8;
     s32 v9;
 
-    v1 = mUnk_04;
+    v1 = mPlayerControl;
     if (v1) {
         v1->func_v9(a1);
     }
@@ -84,7 +84,7 @@ void CFieldNormalStateBase::func_v4(CFieldContext *a1) {
 }
 
 CFieldNormalState::CFieldNormalState() {
-    mUnk_04 = &mUnk_08;
+    mPlayerControl = &mOwnPlayerControl;
 }
 
 void CFieldNormalState::func_v0(CFieldContext *a1) {
@@ -105,7 +105,7 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
 
     v1 = (a1->mUnk_1f24 & 2) ? 0 : 1;
     if (v1 == 0 && a1->mUnk_1f18 != 0x16) {
-        mUnk_08.func_ov002_021048f4();
+        mOwnPlayerControl.func_ov002_021048f4();
     }
     CFieldNormalStateBase::func_v4(a1);
     data_020b6468.mUnk_7ec = 0;
@@ -157,7 +157,7 @@ void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
                     a1->mUnk_1f18 = 2;
                     a1->mUnk_1f1c = 0;
                 } else if (a1->mUnk_2334.mUnk_00_0 && data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 == 0 &&
-                           data_ov002_0212981c.mUnk_0c != 0) {
+                           data_ov002_0212981c.mActorCount != 0) {
                     a1->mUnk_1f18 = 0x15;
                     a1->mUnk_1f1c = 0;
                 }

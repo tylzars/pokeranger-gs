@@ -32,12 +32,12 @@ CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
     CActor *v3;
     CActor *v1;
     s32 v2;
-    Unk02012f04_2 sp8;
+    ActorIterator sp8;
 
-    sp8.func_02012f04((*&data_ov003_0211e22c));
+    sp8.Init((*&data_ov003_0211e22c));
     v1 = 0;
     v2 = 0x400000;
-    for (v3 = sp8.func_02012f54(); v3; v3 = sp8.func_02012f54()) {
+    for (v3 = sp8.Next(); v3; v3 = sp8.Next()) {
         Unk020031ac p = *v3->GetPosition();
         if (InArea980(p)) {
             s32 dy = p.mUnk_04 - a1->mUnk_04;

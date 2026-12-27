@@ -159,7 +159,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     s8 *v12 = &data_020b874c.mUnk_1199;
     for (s32 i = 0; i < 4; i++) {
         func_v39(i)->func_v3(1);
-        CCommuPlayer *p = (CCommuPlayer *) data_ov002_0212c838.func_02012934(NULL, 1);
+        CCommuPlayer *p = (CCommuPlayer *) data_ov002_0212c838.AddActor(NULL, 1);
         p->mUnk_8aa = i;
         p->func_ov002_0210b994(i);
         if (mUnk_5698 != NULL) {
@@ -245,11 +245,11 @@ void CFieldContext::func_ov002_0210dc4c(CCommuDataManager *a1) {
 void CCommuContext::func_v3() {
     CActorManage *v1;
 
-    data_ov002_0212c838.func_02012868();
+    data_ov002_0212c838.ReleaseActors();
     mUnk_56a0.Unload();
     v1 = mUnk_237c;
     if (v1) {
-        v1->func_02012868();
+        v1->ReleaseActors();
     }
     func_ov002_020d4f3c();
     mUnk_128 = 0;
@@ -307,10 +307,10 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
     func_ov002_0210fa18();
     s32 *v3 = &data_020b874c.mUnk_1178;
     if (*v3 == 0) {
-        Unk02012f04_2 v4;
-        v4.func_02012f04(&data_ov002_0212c838);
+        ActorIterator v4;
+        v4.Init(&data_ov002_0212c838);
         for (u8 i = 0; i < 4; i++) {
-            CCommuPlayer *p = (CCommuPlayer *) v4.func_02012f54();
+            CCommuPlayer *p = (CCommuPlayer *) v4.Next();
             if (p == NULL) {
                 continue;
             }
@@ -351,7 +351,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                 p->Disable();
             }
         }
-        CCommuPlayer *o = (CCommuPlayer *) data_ov002_0212c838.func_02012dd0(v1);
+        CCommuPlayer *o = (CCommuPlayer *) data_ov002_0212c838.GetActor(v1);
         if (func_ov002_0210dccc_inline4()) {
             o->mUnk_7fc = 0x1e66;
         }
@@ -364,10 +364,10 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
     CFieldPokemon *p;
     u32 v7 = data_020b874c.mUnk_c4.mUnk_00;
     u32 v8 = data_020b874c.mUnk_c4.mUnk_08;
-    Unk02012f04_2 v9;
-    v9.func_02012f04(v6);
-    for (j = 0; j < v6->mUnk_0c; j++) {
-        p = v6->func_02012dd0(j);
+    ActorIterator v9;
+    v9.Init(v6);
+    for (j = 0; j < v6->mActorCount; j++) {
+        p = v6->GetActor(j);
         if (p == NULL) {
             continue;
         }
@@ -406,7 +406,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                 for (; i < data_020b874c.mUnk_f88; i++) {
                     if (data_020b874c.mUnk_f58[i].mUnk_00 == func_ov002_0210dccc_inline(q)) {
                         if (!func_ov002_0210dccc_inline8(data_020b874c.mUnk_f58[i].mUnk_01)) {
-                            mUnk_1f3c->func_02012dd0(data_020b874c.mUnk_f58[i].mUnk_02)->Disable();
+                            mUnk_1f3c->GetActor(data_020b874c.mUnk_f58[i].mUnk_02)->Disable();
                         } else if (b->func_02043e98(data_020b874c.mUnk_f58[i].mUnk_03) != 2) {
                             func_ov002_0210f8fc(i, 1);
                         }
@@ -417,8 +417,8 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         u32 i = 0;
         if (v2) {
             mUnk_1f3c->func_ov002_020ed6c0(a, this, b);
-            for (; i < mUnk_1f3c->mUnk_0c; i++) {
-                CFieldTargetObject *p = mUnk_1f3c->func_02012dd0(i);
+            for (; i < mUnk_1f3c->mActorCount; i++) {
+                CFieldTargetObject *p = mUnk_1f3c->GetActor(i);
                 if (p->mUnk_876 == 26) {
                     ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
                 }
@@ -427,8 +427,8 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
             }
         } else {
             mUnk_1f3c->func_ov002_020ed750(a, this, b);
-            for (; i < mUnk_1f3c->mUnk_0c; i++) {
-                CFieldTargetObject *p = mUnk_1f3c->func_02012dd0(i);
+            for (; i < mUnk_1f3c->mActorCount; i++) {
+                CFieldTargetObject *p = mUnk_1f3c->GetActor(i);
                 if (p->mUnk_876 == 26) {
                     ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
                 }
@@ -541,13 +541,13 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
             break;
         case 3:
             v2->mUnk_08 = v1->mFacingAngle;
-            v2->mUnk_04[0] = v1->mMover.mUnk_14.mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->mMover.mUnk_14.mUnk_04 >> 0xc;
+            v2->mUnk_04[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
             break;
         case 1:
             v2->mUnk_08 = v1->mFacingAngle;
-            v2->mUnk_04[0] = v1->mMover.mUnk_14.mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->mMover.mUnk_14.mUnk_04 >> 0xc;
+            v2->mUnk_04[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
             break;
         case 0xa:
             v2->mUnk_08 = v1->mFacingAngle;
@@ -567,8 +567,8 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
         case 8:
         default:
             v2->mUnk_08 = v1->mFacingAngle;
-            data_020b874c_inline3(a2)->mUnk_04[0] = v1->mMover.mUnk_14.mUnk_00 >> 0xc;
-            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mMover.mUnk_14.mUnk_04 >> 0xc;
+            data_020b874c_inline3(a2)->mUnk_04[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
+            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
@@ -767,7 +767,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             if (u == NULL) {
                 continue;
             }
-            CActor *p = mUnk_237c->func_02012934(NULL, 1);
+            CActor *p = mUnk_237c->AddActor(NULL, 1);
             ((UnkStruct_021100d8 *) p)->mUnk_7f4 = type;
             p->SetPositionXY(u->mUnk_00 << 12, u->mUnk_02 << 12);
             p->SetData(r, 0);
@@ -793,7 +793,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     CFieldTargetObjectManage *o = func_v9_inline();
     struct ActorData *r = mUnk_1e6c.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     m = data_020b874c.mUnk_f88;
-    x = a->mUnk_48 + o->mUnk_0c;
+    x = a->mUnk_48 + o->mActorCount;
     Unk0205f2b4 *d = data_020bd3a4.func_0205f2b4(0x10c);
 
     for (s32 i = 0; i < m; i++) {
@@ -830,8 +830,8 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     CFieldWildPokemon *p;
     u32 v7 = data_020b874c.mUnk_c4.mUnk_00;
     u32 v8 = data_020b874c.mUnk_c4.mUnk_08;
-    for (j = 0; j < v6->mUnk_0c; j++) {
-        p = (CFieldWildPokemon *) v6->CActorManage::func_02012dd0(j);
+    for (j = 0; j < v6->mActorCount; j++) {
+        p = (CFieldWildPokemon *) v6->CActorManage::GetActor(j);
         if (p == NULL) {
             continue;
         }
@@ -851,7 +851,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
 }
 
 void CCommuContext::func_v10() {
-    mUnk_237c->func_02012ae0();
+    mUnk_237c->RemoveAllActors();
     CFieldContext::func_v10();
 }
 
@@ -937,7 +937,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     if (a2 < 0) {
         return;
     }
-    CFieldPokemon *f = (CFieldPokemon *) o->func_02012934(NULL, 1);
+    CFieldPokemon *f = (CFieldPokemon *) o->AddActor(NULL, 1);
     if (f != NULL) {
         func_v13(a1)->func_ov002_020ea39c(f);
         func_v13(a1)->func_ov002_020ea380(f);
@@ -956,7 +956,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
 
     f->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
     f->mUnk_838 = h;
-    f->mHeightMotion.mUnk_04 = h->mUnk_53 << 12;
+    f->mHeightMotion.mBaseHeight = h->mUnk_53 << 12;
     f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);
     f->mUnk_85c = a2;
 
@@ -973,7 +973,7 @@ CFieldWildPokemon *CCommuContext::func_v34() {
 }
 
 CFieldPlayer *CCommuContext::func_v11(s32 a1) {
-    data_ov002_0212c838.func_02012dd0(func_ov002_0210f358(a1));
+    data_ov002_0212c838.GetActor(func_ov002_0210f358(a1));
 }
 
 CActor *CCommuContext::func_v12(s32 a1) {
@@ -989,8 +989,8 @@ CActor *CCommuContext::func_v12(s32 a1) {
     if (v2 < 0) {
         v2 = 0;
     }
-    for (v4 = 0; v4 < v1->mUnk_0c; v4++) {
-        v5 = v1->func_02012dd0(v4);
+    for (v4 = 0; v4 < v1->mActorCount; v4++) {
+        v5 = v1->GetActor(v4);
         if (v5 && v5->mEnabled != 0) {
             if (v3 == v2) {
                 return v5;
@@ -1020,11 +1020,11 @@ CActor *CCommuContext::func_v32(s32 a1) {
     }
     v3 = 0;
     v5 = 0;
-    for (v6 = 0; v6 < v2->mUnk_0c; v6++) {
-        v7 = v2->func_02012dd0(v6);
+    for (v6 = 0; v6 < v2->mActorCount; v6++) {
+        v7 = v2->GetActor(v6);
         if (v7 && v7->mEnabled != 0) {
             if (v3 == v1) {
-                v5 = func_v39(v6)->func_02012dd0(0);
+                v5 = func_v39(v6)->GetActor(0);
                 break;
             }
             v3++;
@@ -1081,7 +1081,7 @@ void CCommuContext::func_ov002_0210f8fc(s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
     struct Unk020b96a4 *e = &data_020b874c.mUnk_f58[a1];
-    v1 = mUnk_1f3c->func_02012dd0(e->mUnk_02);
+    v1 = mUnk_1f3c->GetActor(e->mUnk_02);
     v2 = e->mUnk_01;
     v3 = v1->mUnk_08 & 0xff;
     u32 v4 = v2 / 3;
@@ -1144,7 +1144,7 @@ void CCommuContext::func_ov002_0210fa18() {
             *&v6->mUnk_04 |= 1ULL << 48;
         }
     }
-    v11 = v7->func_02012dd0(v1->mUnk_fc.mUnk_04);
+    v11 = v7->GetActor(v1->mUnk_fc.mUnk_04);
     if (Has64_(&v6->mUnk_04, 1ULL << 48)) {
         v11->Enable();
         v11->func_v5(4, 0);

@@ -11,7 +11,7 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CCommuWaitingRoomState::CCommuWaitingRoomState() {
-    mUnk_04 = &mUnk_08;
+    mPlayerControl = &mUnk_08;
     mUnk_88 = 0;
     mUnk_8c = 0;
     mUnk_90 = 0;
@@ -78,8 +78,8 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
     v4 = &data_020b874c.mUnk_117c;
     a1->mUnk_b0.mUnk_34 = 0;
     if (!*v4) {
-        if (mUnk_04) {
-            mUnk_04->func_v9(a1);
+        if (mPlayerControl) {
+            mPlayerControl->func_v9(a1);
         }
     } else {
         v2->func_ov002_021005e0();
@@ -294,20 +294,20 @@ s32 CCommuWaitingRoomState::func_ov002_0211635c(CCommuContext *a1) {
     CActor *v3;
     Unk020031ac *v4;
     s32 v5;
-    Unk02012f04_2 sp4;
-    sp4.func_02012f04(a1->mUnk_237c);
+    ActorIterator sp4;
+    sp4.Init(a1->mUnk_237c);
 
-    v1 = sp4.mUnk_04 >= 0;
+    v1 = sp4.mIndex >= 0;
     if (v1 != 0) {
         do {
-            v3 = sp4.func_02012f54();
+            v3 = sp4.Next();
             if (v3->mEnabled != 0) {
                 v4 = v3->GetPosition();
                 if (func_ov002_02116294(*v4, 0x18000, 0x10000) != 0) {
                     return 1;
                 }
             }
-            v5 = sp4.mUnk_04 >= 0;
+            v5 = sp4.mIndex >= 0;
         } while (v5 != 0);
     }
     return 0;

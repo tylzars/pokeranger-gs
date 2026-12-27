@@ -123,7 +123,7 @@ void CSkyEnvEffect::func_v3() {
     if (!v1) {
         return;
     }
-    v2 = mAnimPlayer.mUnk_22;
+    v2 = mAnimPlayer.mCellIndex;
     v4 = v1->mCells[v2];
     v3 = v1->mPlainCells;
     v5 = v3 != 0 ? v3[v2] : 0;

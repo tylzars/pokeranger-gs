@@ -246,12 +246,12 @@ CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ecf5c(s32 a1) {
 CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ed510(s32 a1) {
     CFieldTargetObject *v1 = 0;
 
-    if (mUnk_08 != 0) {
-        for (u32 i = 0; i < mUnk_04; i++) {
-            if (mUnk_08[i] == 0) {
-                mUnk_08[i] = func_ov002_020ecf5c(a1);
+    if (mActors != 0) {
+        for (u32 i = 0; i < mCapacity; i++) {
+            if (mActors[i] == 0) {
+                mActors[i] = func_ov002_020ecf5c(a1);
                 v1 = GetUnk08(i);
-                mUnk_0c++;
+                mActorCount++;
                 break;
             }
         }
@@ -269,14 +269,14 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
     struct Unk0204df28 *v8;
     s32 v9;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
     v1 = 0;
     v2 = 0;
     CCommuFieldUpper *v3 = data_020b99f4;
-    for (; v2 < mUnk_04; v2++) {
-        v4 = (CFieldTargetObject *) mUnk_08[v2];
+    for (; v2 < mCapacity; v2++) {
+        v4 = (CFieldTargetObject *) mActors[v2];
         if (v4 && v4->mEnabled != 0) {
             v5 = v4->mUnk_08;
             v4->func_v29(a1->func_02043e98(v5));
@@ -303,8 +303,8 @@ void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, CFieldContext *a2, CC
     u32 v1;
     CFieldTargetObject *v2;
 
-    if (mUnk_08) {
-        for (v1 = 0; v1 < mUnk_04; v1++) {
+    if (mActors) {
+        for (v1 = 0; v1 < mCapacity; v1++) {
             v2 = GetUnk08(v1);
             if (v2 && v2->mEnabled != 0) {
                 v2->func_v49(a2, a3);
@@ -320,8 +320,8 @@ void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, CFieldContext *a2, CC
     u32 v1;
     CFieldTargetObject *v2;
 
-    if (mUnk_08) {
-        for (v1 = 0; v1 < mUnk_04; v1++) {
+    if (mActors) {
+        for (v1 = 0; v1 < mCapacity; v1++) {
             v2 = GetUnk08(v1);
             if (v2 && v2->mEnabled != 0) {
                 v2->func_v50(a2, a3->func_02043e98((u16) v2->mUnk_08), a3);
@@ -337,11 +337,11 @@ void CFieldTargetObjectManage::func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1
     u32 v1;
     CFieldTargetObject *v2;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
     v1 = 0;
-    while (v1 < mUnk_04) {
+    while (v1 < mCapacity) {
         v2 = GetUnk08(v1);
         v1++;
         if (v2) {

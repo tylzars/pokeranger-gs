@@ -218,7 +218,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
         case 26:
             return v1->GetPosition()->mUnk_04;
         case 27:
-            return v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
+            return v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
         case 28:
             return v1->GetPosition()->mUnk_00;
         case 29:
@@ -294,21 +294,21 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             s32 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
             v1->SetPositionXY(p1, p2);
-            v1->mHeightMotion.mUnk_04 = p3;
+            v1->mHeightMotion.mBaseHeight = p3;
             break;
         }
         case 56: {
             s32 p1 = a0->mUnk_08;
-            s32 v10 = v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
-            v1->mHeightMotion.mUnk_04 = 0;
-            v1->mHeightMotion.func_02013e58(v10, p1);
+            s32 v10 = v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
+            v1->mHeightMotion.mBaseHeight = 0;
+            v1->mHeightMotion.StartFall(v10, p1);
             v1->CActor::func_v2(0);
             break;
         }
         case 57: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->mHeightMotion.func_02013d90(p1, p2, 0);
+            v1->mHeightMotion.StartJump(p1, p2, 0);
             break;
         }
     }

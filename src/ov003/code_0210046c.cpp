@@ -358,9 +358,9 @@ void CSkyContext::func_v5() {
     if (v1) {
         v1->func_v5(this);
     }
-    mUnk_e54->func_02012868();
-    mUnk_e58->func_02012868();
-    mUnk_e5c->func_02012868();
+    mUnk_e54->ReleaseActors();
+    mUnk_e58->ReleaseActors();
+    mUnk_e5c->ReleaseActors();
     mUnk_e08.Release();
     mUnk_d24.func_ov003_0210bc7c();
     v5 = &mUnk_df4;
@@ -507,7 +507,7 @@ void CSkyContext::InitBase(CScene *a1) {
     mUnk_23b0 = new CSkyCaptureContext();
     mUnk_23b0->Init((struct Unk01ff8050B **) a1);
     data_020b6468.func_02022f5c();
-    ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
+    ((CTutorialManage *) &data_020c15a8)->Setup();
     mUnk_d24.mUnk_00 = data_ov003_02122cd8;
     CActorDataManage *v5 = &mUnk_e08;
     mUnk_e54->func_ov003_0210ec64(v5);

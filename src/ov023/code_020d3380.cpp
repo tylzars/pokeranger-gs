@@ -55,13 +55,13 @@ void CWaterEnemyObjectManage::func_ov023_020d33a0() {
     u32 v2;
     CActor *v3;
 
-    if (mUnk_08 == 0) {
+    if (mActors == 0) {
         return;
     }
     v1 = 4;
     v2 = 0;
-    while (v2 < mUnk_04) {
-        v3 = func_02012934(0, 1);
+    while (v2 < mCapacity) {
+        v3 = AddActor(0, 1);
         v3->Disable();
         v3->mUnk_08 = v2 | 0x10000000;
         v3->mDrawImp.mPolygonId = v1;
@@ -78,12 +78,12 @@ void CWaterEnemyObjectManage::func_v6(s32 a1) {
     CActor *v2;
     CActor *v3;
 
-    if (mUnk_08) {
-        for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = mUnk_08[v1];
+    if (mActors) {
+        for (v1 = 0; v1 < mCapacity; v1++) {
+            v2 = mActors[v1];
             if (v2 && v2->mEnabled != 0) {
                 mUnk_14 = (u16) v2->mUnk_08;
-                v3 = mUnk_08[v1];
+                v3 = mActors[v1];
                 v3->func_v2(1);
             }
         }
@@ -94,7 +94,7 @@ void CWaterEnemyObjectManage::func_v6(s32 a1) {
 CWaterEnemyObject *CWaterEnemyObjectManage::func_ov023_020d34ac(s32 a1, s32 a2) {
     CWaterEnemyObject *v1;
 
-    v1 = (CWaterEnemyObject *) func_02012dd0(a1);
+    v1 = (CWaterEnemyObject *) GetActor(a1);
     if (v1) {
         v1->SetData(data_ov023_020d9470.mUnk_1814.FindOrLoadData(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
         v1->Enable();

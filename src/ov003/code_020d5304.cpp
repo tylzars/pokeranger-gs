@@ -94,11 +94,11 @@ void UnkStruct_020d5304::func_ov003_020d56f4(s32 a1) {
     v8->func_v2(a1);
     v1 = &mUnk_1d4;
     v1->func_v2(a1);
-    v2 = mUnk_00.mHeightMotion.mUnk_04 + mUnk_00.mHeightMotion.mUnk_08;
+    v2 = mUnk_00.mHeightMotion.mBaseHeight + mUnk_00.mHeightMotion.mOffset;
     v3 = &mUnk_1d4;
     v3->SetPositionXY(mUnk_97f << 0xc, v8->GetPosition()->mUnk_04 - v2 + 0x6000);
     mUnk_3a8.func_0205b08c(a1);
-    v4 = mUnk_00.mHeightMotion.mUnk_04 + mUnk_00.mHeightMotion.mUnk_08;
+    v4 = mUnk_00.mHeightMotion.mBaseHeight + mUnk_00.mHeightMotion.mOffset;
     mUnk_3a8.func_0205b1f8(mUnk_97e << 0xc, v8->GetPosition()->mUnk_04 - v4 + 0x6000, 8);
     v5 = mUnk_980;
     switch (v5) {
@@ -106,15 +106,15 @@ void UnkStruct_020d5304::func_ov003_020d56f4(s32 a1) {
         default:
             return;
         case 0:
-            v6 = (mUnk_00.mHeightMotion.mUnk_00 & 0x80000000) != 0;
+            v6 = (mUnk_00.mHeightMotion.mFlags & 0x80000000) != 0;
             if (v6 != 0) {
                 return;
             }
             mUnk_980 = 1;
-            mUnk_00.mHeightMotion.func_02013d90(0x4000, 4, 0);
+            mUnk_00.mHeightMotion.StartJump(0x4000, 4, 0);
             break;
         case 1:
-            v7 = (mUnk_00.mHeightMotion.mUnk_00 & 0x80000000) != 0;
+            v7 = (mUnk_00.mHeightMotion.mFlags & 0x80000000) != 0;
             if (v7 != 0) {
                 return;
             }
@@ -155,7 +155,7 @@ void UnkStruct_020d5304::func_ov003_020d5860(s32 a1) {
     mUnk_3a8.func_0205b2d0(a1, 0);
     mUnk_3a8.func_0205b1f8(0x7c000, -0x40000, 8);
     mUnk_00.SetPositionXY(0x60000, 0x5a000);
-    mUnk_00.mHeightMotion.func_02013e78(0x80000, 0, 0, 0xccc);
+    mUnk_00.mHeightMotion.StartAccelerated(0x80000, 0, 0, 0xccc);
     mUnk_00.func_v5(1, 1);
     v2 = &mUnk_1d4;
     v2->SetPositionXY(mUnk_97e << 0xc, -0x40000);

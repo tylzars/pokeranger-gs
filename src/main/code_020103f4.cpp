@@ -57,12 +57,12 @@ void CActor::func_v2(s32 frames) {
     s32 animSpeed;
     s32 framesFx;
 
-    struct Unk020031ac oldPosition = mMover.mUnk_04;
-    if (mMover.mUnk_00 != 0) {
-        mMover.func_02013794(frames);
+    struct Unk020031ac oldPosition = mMover.mPosition;
+    if (mMover.mMoveKind != MOVER_KIND_NONE) {
+        mMover.AdvanceMove(frames);
     }
-    deltaX = mMover.mUnk_04.mUnk_00 - oldPosition.mUnk_00;
-    deltaY = mMover.mUnk_04.mUnk_04 - oldPosition.mUnk_04;
+    deltaX = mMover.mPosition.mUnk_00 - oldPosition.mUnk_00;
+    deltaY = mMover.mPosition.mUnk_04 - oldPosition.mUnk_04;
     if (deltaX != 0 || deltaY != 0) {
         angle = FX_Atan2Idx(deltaY, deltaX);
         mMoveDirection.mUnk_00 = FX_SinCosTable_[(angle >> 4 << 1) + 1];
@@ -86,7 +86,7 @@ void CActor::func_v2(s32 frames) {
                         angle = 0x7ff0;
                     }
                 }
-                mAnimPlayer.func_02012214(angle);
+                mAnimPlayer.SetDirection(angle);
                 mFacingAngle = angle;
             }
         }
@@ -96,17 +96,17 @@ void CActor::func_v2(s32 frames) {
     if (mFacingMode == 2 && (target = mFacingTarget)) {
         SetFacingToPoint(target->GetPosition());
     }
-    if ((mHeightMotion.mUnk_00 & 0x80000000) != 0) {
-        mHeightMotion.func_02013b3c(frames);
+    if ((mHeightMotion.mFlags & 0x80000000) != 0) {
+        mHeightMotion.Advance(frames);
     }
     framesFx = frames << 0xc;
     animSpeed = mAnimSpeed;
-    mAnimPlayer.func_02011948(FX_Mul(animSpeed, framesFx), 0);
+    mAnimPlayer.Advance(FX_Mul(animSpeed, framesFx), 0);
     mElapsedFrames = frames;
 }
 
 Unk020031ac *CActor::GetPosition() {
-    return &mMover.mUnk_04;
+    return &mMover.mPosition;
 }
 
 void CActor::SetData(ActorData *data, CTextureVramBlock *vramBlock) {
@@ -149,7 +149,7 @@ static inline CActorDLCell *GetCell(struct ActorCellBank *a, s32 i) {
 }
 
 static inline s32 func_0201071c_inline(CActor *a0) {
-    return a0->mAnimPlayer.mUnk_2c;
+    return a0->mAnimPlayer.mHeight;
 }
 
 void CActor::func_v3() {
@@ -177,20 +177,20 @@ void CActor::func_v3() {
     if (anim != NULL) {
         bank = data->GetCellBank(anim);
         if (bank) {
-            cellIndex = mAnimPlayer.mUnk_22;
+            cellIndex = mAnimPlayer.mCellIndex;
             cell = GetCell(bank, cellIndex);
             plainCell = GetFrame(bank, cellIndex);
             if (!cell) {
                 return;
             }
             position = (GetPosition());
-            s32 x = (position->mUnk_00 + mAnimPlayer.mUnk_24.mUnk_00) >> 0xc;
-            s32 y = (position->mUnk_04 + mAnimPlayer.mUnk_24.mUnk_04 -
-                     (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 + func_0201071c_inline(this))) >>
+            s32 x = (position->mUnk_00 + mAnimPlayer.mOffset.mUnk_00) >> 0xc;
+            s32 y = (position->mUnk_04 + mAnimPlayer.mOffset.mUnk_04 -
+                     (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_0201071c_inline(this))) >>
                     0xc;
             mDrawImp.UpdateDrawParams(x, y, GetSortKey(), cell, plainCell, mElapsedFrames);
             alpha = mAlpha;
-            drawAlpha = mAnimPlayer.mUnk_48;
+            drawAlpha = mAnimPlayer.mAlpha;
             if (alpha < 0x1f) {
                 scaledAlpha = drawAlpha * alpha;
                 drawAlpha = scaledAlpha / 0x1f;
@@ -232,14 +232,14 @@ void CActor::func_v5(s32 animId, s32 restart) {
         a0->mAnim = data->FindAnim(animId);
         anim = a0->mAnim;
         if (anim) {
-            a0->mAnimPlayer.func_02011884(anim);
+            a0->mAnimPlayer.StartAnim(anim);
             a0->mTransferredCellIndex = -1;
         }
     } else {
         a0->mAnim = NULL;
     }
     if (!a0->mAnim) {
-        a0->mAnimPlayer.func_02011884(NULL);
+        a0->mAnimPlayer.StartAnim(NULL);
         a0->mTransferredCellIndex = -1;
     }
     a0->mAnimId = animId;
@@ -251,13 +251,13 @@ void CActor::RestartAnim() {
     if (mData == NULL || (v2 = mAnim) == NULL) {
         return;
     }
-    mAnimPlayer.func_02011884(v2);
+    mAnimPlayer.StartAnim(v2);
     mTransferredCellIndex = -1;
 }
 
 void CActor::SetFacingAngle(s32 angle) {
     mFacingAngle = angle;
-    mAnimPlayer.func_02012214(angle);
+    mAnimPlayer.SetDirection(angle);
 }
 
 void CActor::SetFacingToPoint(Unk020031ac *point) {
@@ -273,7 +273,7 @@ void CActor::SetFacingToPoint(Unk020031ac *point) {
         return;
     }
     angle = FX_Atan2Idx(deltaY, deltaX);
-    mAnimPlayer.func_02012214(angle);
+    mAnimPlayer.SetDirection(angle);
     mFacingAngle = angle;
 }
 
@@ -297,30 +297,30 @@ void CActor::SetFacingMode(s32 mode, CActor *target) {
 }
 
 void CActor::SaveState(struct Unk02010a20T *state) {
-    state->mUnk_7c = mAnimPlayer.mUnk_88;
+    state->mUnk_7c = mAnimPlayer.mElapsedTime;
     state->mUnk_78 = mAnimId;
     state->mUnk_74 = mFacingAngle;
     state->mUnk_70 = mFacingMode;
-    state->mUnk_40 = mHeightMotion.mUnk_00;
-    state->mUnk_44 = mHeightMotion.mUnk_04;
-    state->mUnk_48 = mHeightMotion.mUnk_08;
-    state->mUnk_4c = mHeightMotion.mUnk_0c;
-    state->mUnk_50 = mHeightMotion.mUnk_10;
-    state->mUnk_54 = mHeightMotion.mUnk_14;
-    state->mUnk_58 = mHeightMotion.mUnk_18;
-    state->mUnk_5c = mHeightMotion.mUnk_1c;
+    state->mUnk_40 = mHeightMotion.mFlags;
+    state->mUnk_44 = mHeightMotion.mBaseHeight;
+    state->mUnk_48 = mHeightMotion.mOffset;
+    state->mUnk_4c = mHeightMotion.mFrameCount;
+    state->mUnk_50 = mHeightMotion.mFrames;
+    state->mUnk_54 = mHeightMotion.mStartOrPeakHeight;
+    state->mUnk_58 = mHeightMotion.mEndHeight;
+    state->mUnk_5c = mHeightMotion.mSweepAngle;
     state->mUnk_60 = mHeightMotion.mUnk_20;
     state->mUnk_64 = mHeightMotion.mUnk_24;
-    state->mUnk_68 = mHeightMotion.mUnk_28;
-    state->mUnk_6c = mHeightMotion.mUnk_2c;
-    state->mUnk_00 = mMover.mUnk_00;
-    state->mUnk_04 = *(struct Unk02010a20Z *) &mMover.mUnk_04;
-    state->mUnk_0c = *(struct Unk02010a20Y *) &mMover.mUnk_0c;
-    state->mUnk_14 = *(struct Unk02010a20X *) &mMover.mUnk_14;
-    state->mUnk_1c = *(struct Unk02010a20W *) &mMover.mUnk_1c;
-    state->mUnk_24 = *(struct Unk02010a20V *) &mMover.mUnk_24;
-    state->mUnk_38 = mMover.mUnk_38;
-    state->mUnk_3c = mMover.mUnk_3c;
+    state->mUnk_68 = mHeightMotion.mSpeed;
+    state->mUnk_6c = mHeightMotion.mAcceleration;
+    state->mUnk_00 = mMover.mMoveKind;
+    state->mUnk_04 = *(struct Unk02010a20Z *) &mMover.mPosition;
+    state->mUnk_0c = *(struct Unk02010a20Y *) &mMover.mStartX;
+    state->mUnk_14 = *(struct Unk02010a20X *) &mMover.mGoal;
+    state->mUnk_1c = *(struct Unk02010a20W *) &mMover.mVelocityX;
+    state->mUnk_24 = *(struct Unk02010a20V *) &mMover.mCenterX;
+    state->mUnk_38 = mMover.mMoveFrameCount;
+    state->mUnk_3c = mMover.mMoveFrames;
     state->mUnk_80 = mEnabled;
     state->mUnk_84 = mAlpha;
 }
@@ -332,26 +332,26 @@ void CActor::RestoreState(struct Unk02010a20T *state) {
     func_v5(state->mUnk_78, 1);
     SetFacingAngle(state->mUnk_74);
     SetFacingMode(state->mUnk_70, NULL);
-    mHeightMotion.mUnk_00 = state->mUnk_40;
-    mHeightMotion.mUnk_04 = state->mUnk_44;
-    mHeightMotion.mUnk_08 = state->mUnk_48;
-    mHeightMotion.mUnk_0c = state->mUnk_4c;
-    mHeightMotion.mUnk_10 = state->mUnk_50;
-    mHeightMotion.mUnk_14 = state->mUnk_54;
-    mHeightMotion.mUnk_18 = state->mUnk_58;
-    mHeightMotion.mUnk_1c = state->mUnk_5c;
+    mHeightMotion.mFlags = state->mUnk_40;
+    mHeightMotion.mBaseHeight = state->mUnk_44;
+    mHeightMotion.mOffset = state->mUnk_48;
+    mHeightMotion.mFrameCount = state->mUnk_4c;
+    mHeightMotion.mFrames = state->mUnk_50;
+    mHeightMotion.mStartOrPeakHeight = state->mUnk_54;
+    mHeightMotion.mEndHeight = state->mUnk_58;
+    mHeightMotion.mSweepAngle = state->mUnk_5c;
     mHeightMotion.mUnk_20 = state->mUnk_60;
     mHeightMotion.mUnk_24 = state->mUnk_64;
-    mHeightMotion.mUnk_28 = state->mUnk_68;
-    mHeightMotion.mUnk_2c = state->mUnk_6c;
-    mMover.mUnk_00 = state->mUnk_00;
-    *(struct Unk02010a20Z *) &mMover.mUnk_04 = state->mUnk_04;
-    *(struct Unk02010a20Y *) &mMover.mUnk_0c = state->mUnk_0c;
-    *(struct Unk02010a20X *) &mMover.mUnk_14 = state->mUnk_14;
-    *(struct Unk02010a20W *) &mMover.mUnk_1c = state->mUnk_1c;
-    *(struct Unk02010a20V *) &mMover.mUnk_24 = state->mUnk_24;
-    mMover.mUnk_38 = state->mUnk_38;
-    mMover.mUnk_3c = state->mUnk_3c;
+    mHeightMotion.mSpeed = state->mUnk_68;
+    mHeightMotion.mAcceleration = state->mUnk_6c;
+    mMover.mMoveKind = state->mUnk_00;
+    *(struct Unk02010a20Z *) &mMover.mPosition = state->mUnk_04;
+    *(struct Unk02010a20Y *) &mMover.mStartX = state->mUnk_0c;
+    *(struct Unk02010a20X *) &mMover.mGoal = state->mUnk_14;
+    *(struct Unk02010a20W *) &mMover.mVelocityX = state->mUnk_1c;
+    *(struct Unk02010a20V *) &mMover.mCenterX = state->mUnk_24;
+    mMover.mMoveFrameCount = state->mUnk_38;
+    mMover.mMoveFrames = state->mUnk_3c;
     elapsedTime = state->mUnk_7c;
     while (TRUE) {
         if (elapsedTime <= 0) {
@@ -361,7 +361,7 @@ void CActor::RestoreState(struct Unk02010a20T *state) {
         if (elapsedTime >= 0x1000) {
             step = 0x1000;
         }
-        mAnimPlayer.func_02011948(step, 1);
+        mAnimPlayer.Advance(step, 1);
         elapsedTime -= step;
     }
     mAlpha = state->mUnk_84;
@@ -601,7 +601,7 @@ void CActor::CDrawImp::ReleaseTexture() {
 }
 
 s32 CActor::CDrawImp::TransferCellChars(void *cell, CTextureBase *texture) {
-    return ((struct Unk020136c4 *) cell)->func_020136c4(texture, (struct Unk0200beb4 *) mVramBlock);
+    return ((struct Unk020136c4 *) cell)->TransferChars(texture, (struct Unk0200beb4 *) mVramBlock);
 }
 
 void CActor::CDrawImp::StartAfterimages(s32 interval, s32 count, s32 color, s32 isFlat) {
@@ -746,7 +746,7 @@ void CActor::SetSolidColor(s32 color) {
 }
 
 s32 CActor::IsMoveDone() {
-    return mMover.mUnk_3c >= mMover.mUnk_38;
+    return mMover.mMoveFrames >= mMover.mMoveFrameCount;
 }
 
 s32 CActor::IsMoving() {
@@ -754,31 +754,31 @@ s32 CActor::IsMoving() {
     s32 moving;
 
     moving = 0;
-    if (a0->mMover.mUnk_00 != 0 && a0->mMover.mUnk_00 != 6) {
+    if (a0->mMover.mMoveKind != MOVER_KIND_NONE && a0->mMover.mMoveKind != 6) {
         moving = 1;
     }
     return moving;
 }
 
 void CActor::StartMoveBySpeed(struct Unk020031ac *goal, s32 speed) {
-    mMover.func_020139d8(goal, speed);
+    mMover.StartMoveBySpeed(goal, speed);
 }
 
 void CActor::SetPositionAndHeight(s32 x, s32 y, s32 height) {
-    mMover.mUnk_00 = 0;
-    mMover.mUnk_04.mUnk_00 = x;
-    mMover.mUnk_04.mUnk_04 = y;
-    mMover.mUnk_3c = 0;
-    mMover.mUnk_38 = 0;
-    mHeightMotion.mUnk_04 = height;
+    mMover.mMoveKind = MOVER_KIND_NONE;
+    mMover.mPosition.mUnk_00 = x;
+    mMover.mPosition.mUnk_04 = y;
+    mMover.mMoveFrames = 0;
+    mMover.mMoveFrameCount = 0;
+    mHeightMotion.mBaseHeight = height;
 }
 
 void CActor::SetPositionXY(s32 x, s32 y) {
-    mMover.mUnk_00 = 0;
-    mMover.mUnk_04.mUnk_00 = x;
-    mMover.mUnk_04.mUnk_04 = y;
-    mMover.mUnk_3c = 0;
-    mMover.mUnk_38 = 0;
+    mMover.mMoveKind = MOVER_KIND_NONE;
+    mMover.mPosition.mUnk_00 = x;
+    mMover.mPosition.mUnk_04 = y;
+    mMover.mMoveFrames = 0;
+    mMover.mMoveFrameCount = 0;
 }
 
 void CActor::SetPosition(Unk020031ac *position) {
@@ -788,9 +788,9 @@ void CActor::SetPosition(Unk020031ac *position) {
 
     y = position->mUnk_04;
     x = position->mUnk_00;
-    a0->mMover.mUnk_00 = 0;
-    a0->mMover.mUnk_04.mUnk_00 = x;
-    a0->mMover.mUnk_04.mUnk_04 = y;
-    a0->mMover.mUnk_3c = 0;
-    a0->mMover.mUnk_38 = 0;
+    a0->mMover.mMoveKind = MOVER_KIND_NONE;
+    a0->mMover.mPosition.mUnk_00 = x;
+    a0->mMover.mPosition.mUnk_04 = y;
+    a0->mMover.mMoveFrames = 0;
+    a0->mMover.mMoveFrameCount = 0;
 }

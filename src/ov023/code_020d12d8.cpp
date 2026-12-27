@@ -5,7 +5,7 @@
 #include "ov002/code_020e6f90.h"
 
 CWaterEnemyObject *func_ov023_020d12d8(s32 a0) {
-    return (CWaterEnemyObject *) data_ov023_020d9470.mUnk_1864->func_02012e2c(a0 | 0x10000000);
+    return (CWaterEnemyObject *) data_ov023_020d9470.mUnk_1864->FindActor(a0 | 0x10000000);
 }
 
 s32 func_ov023_020d12f8(s32 *a0) {
@@ -230,7 +230,7 @@ s32 func_ov023_020d16a4(UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov023_020d12d8(v1);
     if (v4) {
-        v4->mMover.func_020139a0(&b0, v3);
+        v4->mMover.StartMoveByFrames(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;
@@ -316,9 +316,9 @@ s32 func_ov023_020d17fc(UnkS32x3 *a0) {
     v3 = func_ov023_020d12d8(a0->mUnk_00);
     if (v3) {
         v3->SetPositionXY(v1, v2);
-        v3->mMover.mUnk_00 = 1;
-        v3->mMover.mUnk_14.mUnk_00 = v1;
-        v3->mMover.mUnk_14.mUnk_04 = v2;
+        v3->mMover.mMoveKind = MOVER_KIND_INSTANT;
+        v3->mMover.mGoal.mUnk_00 = v1;
+        v3->mMover.mGoal.mUnk_04 = v2;
     }
     return 0;
 }
@@ -367,7 +367,7 @@ s32 func_ov023_020d1910(s32 *a0) {
 
     v1 = func_ov023_020d12d8(*a0);
     if (v1) {
-        v2 = !v1->mAnimPlayer.mUnk_04;
+        v2 = !v1->mAnimPlayer.mCommandPos;
         return v2 != 1;
     }
     return 0;

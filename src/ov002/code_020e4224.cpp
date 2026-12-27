@@ -140,7 +140,7 @@ void CFieldTeleportState::func_v4(CFieldContext *a1) {
         a1->mUnk_1e34.DeleteData(v3);
     }
     mUnk_58 = 0;
-    data_ov002_02126138.func_02012ae0();
+    data_ov002_02126138.RemoveAllActors();
     a1->mUnk_1ea4.DeleteAllData();
     if (mUnk_6c != 0) {
         data_020b6468.func_02028fb4(0x7e);
@@ -175,7 +175,7 @@ static inline s32 func_ov002_020e457c_inline4(s32 a) {
 }
 
 static inline BOOL func_ov002_020e457c_inline5(CFieldActor *a) {
-    return a->mAnimPlayer.mUnk_04 == 0;
+    return a->mAnimPlayer.mCommandPos == 0;
 }
 
 static inline BOOL func_ov002_020e457c_inline6(CFieldActor *a) {
@@ -239,9 +239,9 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 4;
             break;
         case 4:
-            mUnk_54 = data_ov002_02126138.func_02012934(NULL, 1);
+            mUnk_54 = data_ov002_02126138.AddActor(NULL, 1);
             mUnk_54->SetPosition(a->func_v11(-1)->GetPosition());
-            mUnk_54->mHeightMotion.mUnk_04 = mUnk_58->mHeightMotion.mUnk_04 + mUnk_58->mHeightMotion.mUnk_08;
+            mUnk_54->mHeightMotion.mBaseHeight = mUnk_58->mHeightMotion.mBaseHeight + mUnk_58->mHeightMotion.mOffset;
             mUnk_54->SetData(mUnk_50, 0);
             mUnk_54->func_v5(1, 0);
             mUnk_54->SetFacingAngle(0x6000);
@@ -315,7 +315,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 7;
             break;
         case 7:
-            if (!func_ov002_020e457c_inline5(mUnk_54) && mUnk_54->mAnimPlayer.mUnk_8c == 0) {
+            if (!func_ov002_020e457c_inline5(mUnk_54) && mUnk_54->mAnimPlayer.mLooped == FALSE) {
                 return;
             }
             mUnk_54->func_v5(0x10, 0);
@@ -365,12 +365,12 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
 
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(0, "FieldTeleportState.cpp", 0x1f3, __FUNCTION__);
-            data_ov002_02126138.func_02012ae0();
+            data_ov002_02126138.RemoveAllActors();
             a->mUnk_1ea4.DeleteAllData();
             a->func_v7(mUnk_5c, mUnk_60, 0);
             mUnk_50 = a->mUnk_1ea4.FindOrLoadData(mUnk_58->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0);
-            mUnk_54 = data_ov002_02126138.func_02012934(NULL, 1);
-            mUnk_54->mHeightMotion.mUnk_04 = mUnk_58->mHeightMotion.mUnk_04 + mUnk_58->mHeightMotion.mUnk_08;
+            mUnk_54 = data_ov002_02126138.AddActor(NULL, 1);
+            mUnk_54->mHeightMotion.mBaseHeight = mUnk_58->mHeightMotion.mBaseHeight + mUnk_58->mHeightMotion.mOffset;
             mUnk_54->SetData(mUnk_50, 0);
             mUnk_54->func_v5(0x10, 0);
             mUnk_54->SetFacingMode(1, 0);

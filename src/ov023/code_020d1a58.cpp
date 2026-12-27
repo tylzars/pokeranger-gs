@@ -226,7 +226,7 @@ s32 func_ov023_020d1cc8(UnkS32x5 *a0) {
     v4 = func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != NULL && v5 != NULL) {
         v4->GetPosition();
-        v6 = v4->mAnimPlayer.func_020126e4(1);
+        v6 = v4->mAnimPlayer.GetPoint(1);
         v2.mUnk_00 = 0;
         v2.mUnk_04 = 0;
         if (v6 != NULL) {
@@ -309,7 +309,7 @@ s32 func_ov023_020d1e60(s32 *a0) {
 s32 func_ov023_020d1e88(s32 *a0) {
     CActor *v1;
 
-    v1 = data_ov023_020d9470.mUnk_1868->func_02012dd0(a0[0]);
+    v1 = data_ov023_020d9470.mUnk_1868->GetActor(a0[0]);
     if (v1 != 0) {
         ((CWaterActor *) v1)->mUnk_1d4 = 7;
     }
@@ -369,7 +369,7 @@ s32 func_ov023_020d1f38(UnkS32x3 *a0) {
     sp0.mUnk_04 = v2;
     v3 = a0->mUnk_08;
     if (v1) {
-        v1->mMover.func_020139a0(&sp0, v3);
+        v1->mMover.StartMoveByFrames(&sp0, v3);
         v1->mUnk_33c = 4;
         v1->func_v5(1, 0);
         v1->mAnimSpeed = 0x1000;
@@ -583,7 +583,7 @@ s32 CWaterNormalState::func_ov023_020d2464(CWaterContext *a1) {
             a1->func_ov023_020d0eec();
             return 1;
         }
-        v2 = (CWaterEnemyObject *) a1->mUnk_1864->func_02012e2c(0x10000000);
+        v2 = (CWaterEnemyObject *) a1->mUnk_1864->FindActor(0x10000000);
         v3 = v2->mUnk_1dc.mUnk_04 - a1->mUnk_18.mUnk_1dc.mUnk_04;
         v4 = a1->mUnk_1ad0;
         if (a1->mUnk_1860 != 0) {

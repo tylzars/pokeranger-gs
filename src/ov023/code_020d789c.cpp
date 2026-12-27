@@ -48,22 +48,22 @@ void CWaterEnvEffectManage::func_ov023_020d7a78(CActorDataManage *a1) {
     CActor *v4;
     s32 v6;
 
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
     v1 = a1->FindOrLoadData(0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    for (v2 = 0; v2 < mUnk_04; v2++) {
-        func_02012934(0, 1);
-        mUnk_08[v2]->SetData(v1, 0);
-        mUnk_08[v2]->mUsesFixedSortKey = 1;
-        mUnk_08[v2]->mFixedSortKey = 0x300;
-        mUnk_08[v2]->func_v5(1, 0);
-        v4 = mUnk_08[v2];
+    for (v2 = 0; v2 < mCapacity; v2++) {
+        AddActor(0, 1);
+        mActors[v2]->SetData(v1, 0);
+        mActors[v2]->mUsesFixedSortKey = 1;
+        mActors[v2]->mFixedSortKey = 0x300;
+        mActors[v2]->func_v5(1, 0);
+        v4 = mActors[v2];
         v4->func_02053858_inline2(0xc000);
-        mUnk_08[v2]->mDrawImp.mPolygonId = 2;
-        mUnk_08[v2]->Disable();
+        mActors[v2]->mDrawImp.mPolygonId = 2;
+        mActors[v2]->Disable();
         v6 = v2 | 0x30000000;
-        mUnk_08[v2]->mUnk_08 = v6;
+        mActors[v2]->mUnk_08 = v6;
     }
 }
 
@@ -71,9 +71,9 @@ void CWaterEnvEffectManage::func_v6(s32 a1) {
     if (--mUnk_14 <= 0) {
         CWaterEnvEffect *v2 = 0;
         mUnk_14 = MATH_Rand16_i(&gRandContext, 8);
-        for (u32 i = 0; i < mUnk_04; i++) {
-            if (!mUnk_08[i]->mEnabled) {
-                v2 = (CWaterEnvEffect *) mUnk_08[i];
+        for (u32 i = 0; i < mCapacity; i++) {
+            if (!mActors[i]->mEnabled) {
+                v2 = (CWaterEnvEffect *) mActors[i];
                 break;
             }
         }

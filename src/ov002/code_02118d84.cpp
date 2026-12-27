@@ -427,9 +427,9 @@ s32 func_ov002_02119284(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v1->mMover.mUnk_00 = 6;
-        v1->mMover.mUnk_3c = 0;
-        v1->mMover.mUnk_38 = 0;
+        v1->mMover.mMoveKind = 6;
+        v1->mMover.mMoveFrames = 0;
+        v1->mMover.mMoveFrameCount = 0;
     }
     return 0;
 }
@@ -622,9 +622,9 @@ s32 func_ov002_02119644(struct Unkov002_02119644 *a0) {
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04 << 0xc;
     if (v1) {
-        v1->mHeightMotion.mUnk_08 = 0;
-        v1->mHeightMotion.mUnk_00 = v1->mHeightMotion.mUnk_00 & -0x80000001;
-        v1->mHeightMotion.mUnk_04 = v2;
+        v1->mHeightMotion.mOffset = 0;
+        v1->mHeightMotion.mFlags = v1->mHeightMotion.mFlags & -0x80000001;
+        v1->mHeightMotion.mBaseHeight = v2;
     }
     return 0;
 }
@@ -636,7 +636,7 @@ s32 func_ov002_02119688(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08 >> 0xc;
+    return v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset >> 0xc;
 }
 
 s32 func_ov002_021196b8(s32 *a0) {
@@ -709,7 +709,7 @@ s32 func_ov002_02119794(struct UnkS32x7 *a0) {
     if (v1) {
         sp8.mUnk_00 = v2 << 0xc;
         sp8.mUnk_04 = v3 << 0xc;
-        v1->mMover.func_02013af8(&sp8, v4 << 0xc, v5 << 0xc, v6, v7);
+        v1->mMover.StartEllipseMove(&sp8, v4 << 0xc, v5 << 0xc, v6, v7);
     }
     return 0;
 }
@@ -774,7 +774,7 @@ s32 func_ov002_0211993c(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v2 = v1->mAnimPlayer.mUnk_04 == 0;
+        v2 = v1->mAnimPlayer.mCommandPos == 0;
         return v2 == 0;
     }
     return 0;
@@ -811,9 +811,9 @@ s32 func_ov002_021199e0(struct Unkov002_02119644 *a0) {
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04;
     if (v1) {
-        v3 = v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
-        v1->mHeightMotion.mUnk_04 = 0;
-        v1->mHeightMotion.func_02013e24(v3, 0, AbsValue((s32) ((((s64) v3 << 0xc) / v2)) >> 0xc));
+        v3 = v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
+        v1->mHeightMotion.mBaseHeight = 0;
+        v1->mHeightMotion.StartLinear(v3, 0, AbsValue((s32) ((((s64) v3 << 0xc) / v2)) >> 0xc));
     }
     return 0;
 }
@@ -829,9 +829,9 @@ s32 func_ov002_02119a50(struct Unkov002_02119644 *a0) {
     v2 = a0->mUnk_04 << 0xc;
     v3 = a0->mUnk_08;
     if (v1) {
-        v4 = v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
+        v4 = v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
         v5 = v2 - v4;
-        v1->mHeightMotion.func_02013e24(v4, v2, AbsValue((s32) ((((s64) v5 << 0xc) / v3)) >> 0xc));
+        v1->mHeightMotion.StartLinear(v4, v2, AbsValue((s32) ((((s64) v5 << 0xc) / v3)) >> 0xc));
     }
     return 0;
 }
@@ -847,7 +847,7 @@ s32 func_ov002_02119ac4(struct Unkov002_02119644 *a0) {
     v3 = a0->mUnk_04 << 0xc;
     v4 = a0->mUnk_08 << 0xc;
     if (v1) {
-        v1->mHeightMotion.func_02013ea8(v3, v4, v2);
+        v1->mHeightMotion.StartEase(v3, v4, v2);
     }
     return 0;
 }
@@ -868,8 +868,8 @@ s32 func_ov002_02119afc(struct Unkov002_02119644 *a0) {
     if (v5) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
-        v5->mMover.func_020139a0(&b0, v3);
-        v5->mHeightMotion.func_02013d90(v4 << 0xc, v3, 0);
+        v5->mMover.StartMoveByFrames(&b0, v3);
+        v5->mHeightMotion.StartJump(v4 << 0xc, v3, 0);
     }
     return 0;
 }
@@ -882,7 +882,7 @@ s32 func_ov002_02119b58(s32 *a0) {
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
         v2 = 1;
-        v3 = (v1->mHeightMotion.mUnk_00 & 0x80000000) != 0;
+        v3 = (v1->mHeightMotion.mFlags & 0x80000000) != 0;
         if (v3 == 0 && v1->IsMoving() == 0) {
             v2 = 0;
         }
@@ -918,11 +918,11 @@ s32 func_ov002_02119bec(s32 *a0) {
 
     v1 = *a0;
     v2 = &data_ov002_02129858;
-    v3 = v2->func_02012e2c(v1);
+    v3 = v2->FindActor(v1);
     if (v3) {
         v4 = v3->mData;
         v2->func_v5(v3);
-        if (v4 && func_02012eb4(v2, v4) == 0 && (v5 = data_ov002_021260e0)) {
+        if (v4 && IsActorDataUsed(v2, v4) == FALSE && (v5 = data_ov002_021260e0)) {
             v5->mUnk_1e34.DeleteData(v4);
         }
     }
@@ -1034,10 +1034,10 @@ s32 func_ov002_02119dd8(struct Unkov002_02119644 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v2) {
-        v3 = v2->mHeightMotion.mUnk_04;
-        v4 = v2->mHeightMotion.mUnk_08;
-        v2->mHeightMotion.mUnk_04 = 0;
-        v2->mHeightMotion.func_02013e78(v3 + v4, 0, 0, v1);
+        v3 = v2->mHeightMotion.mBaseHeight;
+        v4 = v2->mHeightMotion.mOffset;
+        v2->mHeightMotion.mBaseHeight = 0;
+        v2->mHeightMotion.StartAccelerated(v3 + v4, 0, 0, v1);
     }
     return 0;
 }
@@ -1060,8 +1060,8 @@ s32 func_ov002_02119e28(struct Unkov002_02119644 *a0) {
     if (v6) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
-        v6->mMover.func_020139a0(&b0, v4);
-        v6->mHeightMotion.func_02013d90(v5 << 0xc, v4, v3 << 0xc);
+        v6->mMover.StartMoveByFrames(&b0, v4);
+        v6->mHeightMotion.StartJump(v5 << 0xc, v4, v3 << 0xc);
     }
     return 0;
 }
@@ -1338,10 +1338,10 @@ s32 func_ov002_0211a3c8(void) {
     v1 = 0;
     v2 = 0;
     v3 = data_ov002_021260e0;
-    v4 = v3->mUnk_1f38->mUnk_0c;
+    v4 = v3->mUnk_1f38->mActorCount;
     if (v4 > 0) {
         do {
-            v5 = v3->mUnk_1f38->func_02012dd0(v2);
+            v5 = v3->mUnk_1f38->GetActor(v2);
             if (v5 && v5->mEnabled) {
                 v1++;
             }
@@ -1667,7 +1667,7 @@ s32 func_ov002_0211ab24(void) {
         v2->mUnk_83c = -1;
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
-        v2->mHeightMotion.mUnk_04 = 0;
+        v2->mHeightMotion.mBaseHeight = 0;
         v1->mUnk_1dfc.DeleteData(v2->mUnk_820);
         v2->mUnk_820 = 0;
         v3 = v2->mUnk_824;
@@ -1724,7 +1724,7 @@ s32 func_ov002_0211ad20(void) {
         v2->mUnk_83c = -1;
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
-        v2->mHeightMotion.mUnk_04 = 0;
+        v2->mHeightMotion.mBaseHeight = 0;
         v1->mUnk_1dfc.DeleteData(v2->mUnk_820);
         v2->mUnk_820 = 0;
         v3 = v2->mUnk_824;
@@ -2420,9 +2420,9 @@ s32 func_ov002_0211bfe4(struct Unk020031ac *a0) {
     CFieldPartyManage *v1 = &data_ov002_0212981c;
     v2 = a0->mUnk_00;
     v3 = a0->mUnk_04;
-    if (v1->mUnk_0c != 0) {
+    if (v1->mActorCount != 0) {
         v4 = v1->func_ov002_020ea8c0(v2, v3);
-        if (v4 != -1 && (v5 = v1->func_02012e2c(v4))) {
+        if (v4 != -1 && (v5 = v1->FindActor(v4))) {
             v6 = data_ov002_021260e0;
             v7 = v5->mData;
             v6->func_v13(-1)->func_ov002_020ea54c(v5);
@@ -2454,8 +2454,8 @@ s32 func_ov002_0211c11c(s32 *a0) {
     s32 v1 = *a0;
     v2 = &data_ov002_0212981c;
     if (v1 != 0) {
-        if (v2->mUnk_0c != 0) {
-            v3 = v2->func_02012e2c(v1);
+        if (v2->mActorCount != 0) {
+            v3 = v2->FindActor(v1);
             if (v3) {
                 v4 = data_ov002_021260e0;
                 v5 = v3->mData;

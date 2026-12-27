@@ -1288,11 +1288,11 @@ void UnkStruct_0205aec4::func_0205b08c(s32 a1) {
             v2++;
         } while (v1 < mUnk_04);
     }
-    if (mUnk_10.mUnk_00 != 0) {
-        mUnk_10.func_02013794(a1);
+    if (mUnk_10.mMoveKind != MOVER_KIND_NONE) {
+        mUnk_10.AdvanceMove(a1);
     }
     v5 = 0;
-    if (mUnk_10.mUnk_00 != 0 && mUnk_10.mUnk_00 != 6) {
+    if (mUnk_10.mMoveKind != MOVER_KIND_NONE && mUnk_10.mMoveKind != 6) {
         v5 = 1;
     }
     if (v5 == 0) {
@@ -1306,7 +1306,7 @@ void UnkStruct_0205aec4::func_0205b08c(s32 a1) {
     v8 = mUnk_58;
     do {
         v9 = v8;
-        v9->SetPositionXY(mUnk_10.mUnk_04.mUnk_00 + (mUnk_54 * (v6 - 1 - v7) << 0xc), mUnk_10.mUnk_04.mUnk_04);
+        v9->SetPositionXY(mUnk_10.mPosition.mUnk_00 + (mUnk_54 * (v6 - 1 - v7) << 0xc), mUnk_10.mPosition.mUnk_04);
         v6 = mUnk_04;
         v7++;
         v8++;
@@ -1344,11 +1344,11 @@ void UnkStruct_0205aec4::func_0205b1f8(s32 a1, s32 a2, s32 a3) {
 
     mUnk_54 = a3;
     v1 = 0;
-    mUnk_10.mUnk_00 = v1;
-    mUnk_10.mUnk_04.mUnk_00 = a1;
-    mUnk_10.mUnk_04.mUnk_04 = a2;
-    mUnk_10.mUnk_3c = v1;
-    mUnk_10.mUnk_38 = v1;
+    mUnk_10.mMoveKind = v1;
+    mUnk_10.mPosition.mUnk_00 = a1;
+    mUnk_10.mPosition.mUnk_04 = a2;
+    mUnk_10.mMoveFrames = v1;
+    mUnk_10.mMoveFrameCount = v1;
     v2 = mUnk_04;
     if (v2 <= 0) {
         return;
@@ -1356,7 +1356,7 @@ void UnkStruct_0205aec4::func_0205b1f8(s32 a1, s32 a2, s32 a3) {
     v3 = mUnk_58;
     do {
         v4 = v3;
-        v4->SetPositionXY(mUnk_10.mUnk_04.mUnk_00 + (mUnk_54 * (v2 - 1 - v1) << 0xc), mUnk_10.mUnk_04.mUnk_04);
+        v4->SetPositionXY(mUnk_10.mPosition.mUnk_00 + (mUnk_54 * (v2 - 1 - v1) << 0xc), mUnk_10.mPosition.mUnk_04);
         v2 = mUnk_04;
         v1++;
         v3++;
@@ -1364,7 +1364,7 @@ void UnkStruct_0205aec4::func_0205b1f8(s32 a1, s32 a2, s32 a3) {
 }
 
 void UnkStruct_0205aec4::func_0205b270(Unk020031ac a1, s32 a2) {
-    mUnk_10.func_020139a0(&a1, a2);
+    mUnk_10.StartMoveByFrames(&a1, a2);
 }
 
 void UnkStruct_0205aec4::func_0205b294(s32 a1) {

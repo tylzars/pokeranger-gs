@@ -156,7 +156,7 @@ s32 func_ov002_0211f558(void) {
     v1 = 0;
     v2 = func_ov002_0211ec84();
     if (v2) {
-        v3 = v2->mAnimPlayer.mUnk_04 == 0;
+        v3 = v2->mAnimPlayer.mCommandPos == 0;
         if (v3 == 0) {
             v1 = 1;
         }
@@ -239,7 +239,7 @@ s32 func_ov002_0211f6c4(void) {
     if (!v1) {
         return 0;
     }
-    v2 = data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c);
+    v2 = data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c);
     v2->SetPosition(v1->GetPosition());
     v2->func_v48(0);
     v2->func_v5(0x4000000, 0);
@@ -259,8 +259,8 @@ s32 func_ov002_0211f788(void) {
     if (!v1) {
         return 0;
     }
-    v2 = data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c);
-    v3 = v2->mAnimPlayer.mUnk_04 == 0;
+    v2 = data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c);
+    v3 = v2->mAnimPlayer.mCommandPos == 0;
     if (v3 == 0) {
         return 1;
     }
@@ -275,7 +275,7 @@ s32 func_ov002_0211f7ec(s32 *a0) {
     if (v1 == 0) {
         return 0;
     }
-    (data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c))->mSortOffsetY = *a0;
+    (data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c))->mSortOffsetY = *a0;
     return 0;
 }
 

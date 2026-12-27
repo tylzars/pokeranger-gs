@@ -425,9 +425,9 @@ void CFieldWildPokemon::func_ov002_020fbb40(s32 a1) {
         case 7:
             break;
         case 0:
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             v5 = mUnk_838;
             v6 = v5->mUnk_23;
             if (v6 >= 0) {
@@ -533,9 +533,9 @@ void CFieldWildPokemon::func_ov002_020fbddc(s32 a1) {
     }
     switch (mUnk_bc5) {
         case 0: {
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             mUnk_bc5 = 1;
             mUnk_bc8 = mUnk_838->mUnk_26;
             if (mUnk_838->mUnk_1a == 5) {
@@ -583,8 +583,8 @@ void CFieldWildPokemon::func_ov002_020fbddc(s32 a1) {
             }
             mUnk_bc8 = mUnk_838->mUnk_28;
             mUnk_bc5 = 7;
-            mHeightMotion.func_02013d90(FX_Mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, 0x199), mUnk_bc8, 0);
-            mMover.func_020139a0(&to, mUnk_bc8);
+            mHeightMotion.StartJump(FX_Mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, 0x199), mUnk_bc8, 0);
+            mMover.StartMoveByFrames(&to, mUnk_bc8);
             s32 k = mUnk_838->mUnk_24;
             if (k >= 0) {
                 func_v5(8 << k, 0);
@@ -612,16 +612,16 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
         case 0:
             mUnk_bc8 = mUnk_838->mUnk_28;
             mUnk_bc5 = 2;
-            mHeightMotion.func_02013d90(FX_Mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, mUnk_838->mUnk_38), mUnk_bc8, 0);
-            mMover.func_020139a0(&mUnk_bac, mUnk_bc8);
+            mHeightMotion.StartJump(FX_Mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, mUnk_838->mUnk_38), mUnk_bc8, 0);
+            mMover.StartMoveByFrames(&mUnk_bac, mUnk_bc8);
         case 2:
             if (func_ov002_020e9be0_inline(0x10)) {
                 mUnk_bc8 = 10;
-                mHeightMotion.func_02013df8();
+                mHeightMotion.ReverseJump();
                 mUnk_bc5 = 6;
                 func_ov002_020fc0fc_inline(mUnk_838->mUnk_24, 2);
                 SetFacingMode(0, 0);
-                mMover.func_020139a0_inline();
+                mMover.StartMoveByFrames_inline();
                 break;
             }
             for (s32 i = 0; i < v1->func_ov002_020da0e0(); i++) {
@@ -636,7 +636,7 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
             if (func_ov002_020fe7b8() == 0) {
                 break;
             }
-            mMover.func_020139a0_inline();
+            mMover.StartMoveByFrames_inline();
             mUnk_bc5 = 3;
             mUnk_bc8 = mUnk_838->mUnk_2a;
             if (mUnk_838->mUnk_1a == 5) {
@@ -651,12 +651,12 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
             func_ov002_020fc0fc_inline(mUnk_838->mUnk_25, 2);
             break;
         case 6:
-            mMover.func_02013a88(mFacingAngle + 0x8000, mUnk_838->mUnk_1c);
+            mMover.StartAngleMove(mFacingAngle + 0x8000, mUnk_838->mUnk_1c);
             if (mHeightMotion.func_ov002_020e71a8_inline()) {
                 break;
             }
             func_v39();
-            mMover.func_020139a0_inline();
+            mMover.StartMoveByFrames_inline();
             mUnk_bc5 = 3;
             mUnk_bc8 = mUnk_838->mUnk_2a;
             if (mUnk_838->mUnk_1a == 5) {
@@ -734,9 +734,9 @@ void CFieldWildPokemon::func_ov002_020fc528(s32 a1) {
             v9 = GetPosition();
             v10 = v4->GetPosition();
             SetFacingAngle(FX_Atan2Idx(v10->mUnk_04 - v9->mUnk_04, v10->mUnk_00 - v9->mUnk_00));
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             SetFacingMode(1, 0);
             break;
         case 1:
@@ -797,7 +797,7 @@ void CFieldWildPokemon::func_ov002_020fc708(s32 a1) {
                 mUnk_bc8 = n;
                 s32 h = n / 2;
                 h = h * h;
-                mHeightMotion.func_02013d90(MUL_FIXED12_ROUNDED(h << 0xc, mUnk_838->mUnk_38), n, 0);
+                mHeightMotion.StartJump(MUL_FIXED12_ROUNDED(h << 0xc, mUnk_838->mUnk_38), n, 0);
                 mUnk_bc5 = 6;
                 v9 = mUnk_838->mUnk_24;
                 if (v9 >= 0) {
@@ -806,9 +806,9 @@ void CFieldWildPokemon::func_ov002_020fc708(s32 a1) {
                     func_v5(2, 0);
                 }
                 SetFacingMode(0, 0);
-                mMover.mUnk_00 = 6;
-                mMover.mUnk_3c = 0;
-                mMover.mUnk_38 = 0;
+                mMover.mMoveKind = 6;
+                mMover.mMoveFrames = 0;
+                mMover.mMoveFrameCount = 0;
                 return;
             }
             for (v11 = 0; v11 < v1->func_ov002_020da0e0(); v11++) {
@@ -817,9 +817,9 @@ void CFieldWildPokemon::func_ov002_020fc708(s32 a1) {
             if ((mUnk_838->mUnk_1c == 0 ? mUnk_bc8 <= 0 : IsMoving() == 0) == 0) {
                 return;
             }
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             mUnk_bc5 = 3;
             mUnk_bc8 = mUnk_838->mUnk_2a;
             v12 = mUnk_838->mUnk_25;
@@ -830,12 +830,12 @@ void CFieldWildPokemon::func_ov002_020fc708(s32 a1) {
             func_v5(1, 0);
             break;
         case 6:
-            mMover.func_02013a88(mFacingAngle + 0x8000, mUnk_838->mUnk_1c);
-            s32 f = (mHeightMotion.mUnk_00 & 0x80000000) != 0;
+            mMover.StartAngleMove(mFacingAngle + 0x8000, mUnk_838->mUnk_1c);
+            s32 f = (mHeightMotion.mFlags & 0x80000000) != 0;
             if (!f) {
-                mMover.mUnk_00 = 6;
-                mMover.mUnk_3c = 0;
-                mMover.mUnk_38 = 0;
+                mMover.mMoveKind = 6;
+                mMover.mMoveFrames = 0;
+                mMover.mMoveFrameCount = 0;
                 mUnk_bc5 = 3;
                 mUnk_bc8 = mUnk_838->mUnk_2a;
                 v4 = mUnk_838->mUnk_25;
@@ -899,9 +899,9 @@ void CFieldWildPokemon::func_ov002_020fca70(s32 a1) {
     v3 = mUnk_bc5;
     switch (v3) {
         case 0:
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             v4 = mUnk_838;
             v5 = v4->mUnk_23;
             if (v5 >= 0) {
@@ -1070,9 +1070,9 @@ void CFieldWildPokemon::func_ov002_020fce4c(s32 a1) {
     v3 = mUnk_bc5;
     switch (v3) {
         case 0:
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             mUnk_bc5 = 1;
             mUnk_bc8 = 0;
             func_v5(2, 0);
@@ -1094,21 +1094,21 @@ void CFieldWildPokemon::func_ov002_020fce4c(s32 a1) {
             v5 = mUnk_bc8;
             v6 = v5 / 2;
             v7 = v6 * v6 * 0x1000;
-            mHeightMotion.func_02013d90(FX_Mul(v7, 0x199), v5, 0);
+            mHeightMotion.StartJump(FX_Mul(v7, 0x199), v5, 0);
             v8 = mUnk_bac.mUnk_00;
             sp0.mUnk_04 = mUnk_bac.mUnk_04;
             sp0.mUnk_00 = v8;
-            mMover.func_020139a0(&sp0, mUnk_bc8);
+            mMover.StartMoveByFrames(&sp0, mUnk_bc8);
             break;
         case 2:
-            v9 = (mHeightMotion.mUnk_00 & 0x80000000) != 0;
+            v9 = (mHeightMotion.mFlags & 0x80000000) != 0;
             if (v9 != 0) {
                 return;
             }
             func_v39();
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             mUnk_bc5 = 3;
             mUnk_bc8 = mUnk_838->mUnk_2a;
             break;
@@ -1142,9 +1142,9 @@ void CFieldWildPokemon::func_ov002_020fd02c(s32 a1) {
     }
     switch (mUnk_bc5) {
         case 0:
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             mUnk_bc5 = 1;
             mUnk_bc8 = 0;
             func_v5(2, 0);
@@ -1160,14 +1160,14 @@ void CFieldWildPokemon::func_ov002_020fd02c(s32 a1) {
             break;
         case 2:
             func_ov002_020ff110(0, mUnk_838->mUnk_44);
-            s32 v4 = (mHeightMotion.mUnk_00 & 0x80000000) != 0;
+            s32 v4 = (mHeightMotion.mFlags & 0x80000000) != 0;
             if (v4 != 0) {
                 return;
             }
             func_v39();
-            mMover.mUnk_00 = 6;
-            mMover.mUnk_3c = 0;
-            mMover.mUnk_38 = 0;
+            mMover.mMoveKind = 6;
+            mMover.mMoveFrames = 0;
+            mMover.mMoveFrameCount = 0;
             mUnk_bc5 = 7;
             mUnk_bc8 = 0;
             break;
@@ -1232,7 +1232,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
             v6 = func_ov002_020fd168_add(*v7, v6);
             Unk020031acB v10 = Sub2bd(v6, *GetPosition());
             SetFacingAngle(FX_Atan2Idx(v10.mUnk_04, v10.mUnk_00));
-            mMover.func_020139a0_inline();
+            mMover.StartMoveByFrames_inline();
             mUnk_7dc &= ~2;
             SetFacingMode(0, 0);
             mUnk_bc5 = 1;
@@ -1256,7 +1256,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
                 break;
             }
             if (mUnk_bc8 > 0) {
-                mHeightMotion.mUnk_04 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 + 0x2000;
+                mHeightMotion.mBaseHeight = mHeightMotion.mBaseHeight + mHeightMotion.mOffset + 0x2000;
             } else if (mUnk_bc8 == 0) {
                 mUnk_bc8 = mUnk_838->mUnk_28;
                 mUnk_bc5 = 2;
@@ -1269,18 +1269,18 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
             }
             break;
         case 2: {
-            mMover.func_02013a88(mFacingAngle, mUnk_838->mUnk_1c);
-            v2 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 - 0x2000;
+            mMover.StartAngleMove(mFacingAngle, mUnk_838->mUnk_1c);
+            v2 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset - 0x2000;
             if (v2 < 0x1000) {
                 v2 = 0x1000;
             }
-            mHeightMotion.mUnk_04 = v2;
+            mHeightMotion.mBaseHeight = v2;
             func_ov002_020ff110(0, mUnk_838->mUnk_44);
             Unk020031acB v9 = Sub2bd(*GetPosition(), *&data_ov002_021260e0->mUnk_b0.mUnk_70);
             if (v9.mUnk_00 >= -0xa0000 && v9.mUnk_00 <= 0xa0000 && v9.mUnk_04 >= -0x80000 && v9.mUnk_00 <= 0x80000) {
                 break;
             }
-            mMover.func_020139a0_inline();
+            mMover.StartMoveByFrames_inline();
             mUnk_bc5 = 3;
             mUnk_bc8 = mUnk_838->mUnk_2a;
             if (mUnk_838->mUnk_25 >= 0) {
@@ -1314,9 +1314,9 @@ static inline BOOL func_ov002_020fd5d4_inline2(CFieldWildPokemon *a) {
 }
 
 static inline void func_ov002_020fd5d4_inline3(CFieldWildPokemon *a, s32 b) {
-    a->mMover.mUnk_00 = b;
-    a->mMover.mUnk_3c = 0;
-    a->mMover.mUnk_38 = 0;
+    a->mMover.mMoveKind = b;
+    a->mMover.mMoveFrames = 0;
+    a->mMover.mMoveFrameCount = 0;
 }
 
 static inline s32 func_ov002_020fd5d4_inline5(Unk020031ac *a, Unk020031ac *b) {
@@ -1522,8 +1522,8 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
             break;
         case 4: {
             struct Unk020031ac *c = (b->func_v11(mUnk_bc4))->GetPosition();
-            s32 d = c->mUnk_00 - mMover.mUnk_04.mUnk_00;
-            s32 e = c->mUnk_04 - mMover.mUnk_04.mUnk_04;
+            s32 d = c->mUnk_00 - mMover.mPosition.mUnk_00;
+            s32 e = c->mUnk_04 - mMover.mPosition.mUnk_04;
             s32 f = ComputeApproxLength(d, e);
             if (f < mUnk_838->mUnk_10 << 12) {
                 if (f < mUnk_838->mUnk_0c << 12) {
@@ -1546,8 +1546,8 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
             s32 f;
             s32 c = mUnk_bc4;
             struct Unk020031ac *d = (b->func_v11(c))->GetPosition();
-            e = d->mUnk_00 - mMover.mUnk_04.mUnk_00;
-            f = d->mUnk_04 - mMover.mUnk_04.mUnk_04;
+            e = d->mUnk_00 - mMover.mPosition.mUnk_00;
+            f = d->mUnk_04 - mMover.mPosition.mUnk_04;
             ComputeApproxLength(e, f);
             struct Unk020031ac g;
             if (mUnk_bd4 < 120 && func_ov002_020fe1ec(&g)) {

@@ -51,7 +51,7 @@ void CSkyDirectionActor::func_v2(s32 a1) {
 extern "C" s32 SetScaleMatrix2x2(void *a0, s32 a1, s32 a2);
 
 static inline s32 func_ov003_0210b824_inline(CActor *a0) {
-    return a0->mAnimPlayer.mUnk_2c;
+    return a0->mAnimPlayer.mHeight;
 }
 
 void CSkyDirectionActor::func_v3() {
@@ -78,14 +78,14 @@ void CSkyDirectionActor::func_v3() {
     if (!v1) {
         return;
     }
-    v2 = mAnimPlayer.mUnk_22;
+    v2 = mAnimPlayer.mCellIndex;
     CActorDLCell *v4 = v1->mCells[v2];
     v5 = v1->mPlainCells ? v1->mPlainCells[v2] : 0;
     if (!v4) {
         return;
     }
     v6 = mAlpha;
-    v7 = mAnimPlayer.mUnk_48;
+    v7 = mAnimPlayer.mAlpha;
     if (v6 < 0x1f) {
         v8 = v7 * v6;
         v7 = v8 / 0x1f;
@@ -95,9 +95,9 @@ void CSkyDirectionActor::func_v3() {
     }
     mDrawImp.mAlpha = v7 >> 0xc;
     v9 = GetPosition();
-    v10 = v9->mUnk_00 + mAnimPlayer.mUnk_24.mUnk_00 >> 0xc;
-    v11 = v9->mUnk_04 + mAnimPlayer.mUnk_24.mUnk_04 -
-              (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 + func_ov003_0210b824_inline(this)) >>
+    v10 = v9->mUnk_00 + mAnimPlayer.mOffset.mUnk_00 >> 0xc;
+    v11 = v9->mUnk_04 + mAnimPlayer.mOffset.mUnk_04 -
+              (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov003_0210b824_inline(this)) >>
           0xc;
     SetScaleMatrix2x2(spc, mDrawImp.mScaleX, mDrawImp.mScaleY);
     v12 = v11 - 0x60;

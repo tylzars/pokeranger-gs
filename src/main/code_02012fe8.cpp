@@ -14,77 +14,78 @@
 extern "C" void AddCommandListNop(struct CommandListWriter *a0);
 extern "C" void AddCommandListVertexDiff(struct CommandListWriter *a0, s16 a1, s16 a2, s32 a3);
 
-void CActorManage::func_02012fe4() {}
+void CActorManage::Setup() {}
 
-s32 func_02012fe8(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
+s32 MeasureCellCommandList(s32 oamCount, s32 hasTexture, s32 omitsPalette) {
+    s32 bytesPerOam;
 
-    if (a1 != 0) {
-        v1 = a2 != 0 ? 0x38 : 0x3c;
-        return a0 * v1 + 0x10;
+    if (hasTexture != 0) {
+        bytesPerOam = omitsPalette != 0 ? 0x38 : 0x3c;
+        return oamCount * bytesPerOam + 0x10;
     }
-    return a0 * 0x28 + 0x24;
+    return oamCount * 0x28 + 0x24;
 }
 
-struct Unk02013018S {
-    /* 00 */ u32 mUnk_00_0 : 8;
+struct OamAttrBits {
+    /* 00 */ u32 mY : 8;
     /* 01 */ u32 mUnk_00_8 : 8;
-    /* 02 */ u32 mUnk_00_16 : 9;
+    /* 02 */ u32 mX : 9;
     /* 03 */ u32 mUnk_00_25 : 3;
-    /* 03 */ u32 mUnk_00_28 : 1;
-    /* 03 */ u32 mUnk_00_29 : 1;
-    /* 03 */ u32 mUnk_00_30 : 2;
-    /* 04 */ u32 mUnk_04_0 : 10;
+    /* 03 */ u32 mFlipX : 1;
+    /* 03 */ u32 mFlipY : 1;
+    /* 03 */ u32 mSize : 2;
+    /* 04 */ u32 mCharName : 10;
     /* 05 */ u32 mUnk_04_10 : 2;
-    /* 05 */ u32 mUnk_04_12 : 4;
+    /* 05 */ u32 mPlttIndex : 4;
 };
 
-union Unk02013018R {
+// One OAM entry read as attributes, as bit fields or as a word.
+union OamAttrView {
     /* 00 */ NNSG2dCellOAMAttrData a;
-    /* 00 */ struct Unk02013018S b;
+    /* 00 */ struct OamAttrBits b;
     /* 00 */ u32 c;
 };
 
-static inline u32 func_02013018_shape(const union Unk02013018R *a0) {
-    return a0->c & 0xc000c000;
+static inline u32 func_02013018_shape(const union OamAttrView *oam) {
+    return oam->c & 0xc000c000;
 }
 
-static inline s32 func_02013018_inline(u32 a0) {
-    s32 shape = (s32) (a0 & 0xc000) >> 14;
-    s32 size = (a0 & 0xc0000000) >> 30;
+static inline s32 BuildCellCommandList_inline(u32 attributes) {
+    s32 shape = (s32) (attributes & 0xc000) >> 14;
+    s32 size = (attributes & 0xc0000000) >> 30;
     return data_0209c9d8[shape][size];
 }
 
-static inline s32 func_02013018_inline2(u32 a0) {
-    s32 shape = (s32) (a0 & 0xc000) >> 14;
-    s32 size = (a0 & 0xc0000000) >> 30;
+static inline s32 BuildCellCommandList_inline2(u32 attributes) {
+    s32 shape = (s32) (attributes & 0xc000) >> 14;
+    s32 size = (attributes & 0xc0000000) >> 30;
     return data_0209c9c0[shape][size];
 }
 
-static inline u32 func_02013018_inline3(const union Unk02013018R *a0) {
-    return (a0->c & 0x1ff0000) >> 16;
+static inline u32 BuildCellCommandList_inline3(const union OamAttrView *oam) {
+    return (oam->c & 0x1ff0000) >> 16;
 }
 
-static inline u32 func_02013018_inline4(const union Unk02013018R *a0) {
-    return a0->c & 0xff;
+static inline u32 BuildCellCommandList_inline4(const union OamAttrView *oam) {
+    return oam->c & 0xff;
 }
 
-static inline s16 func_02013018_inline7(s16 a0) {
-    if (a0 > 0xff) {
-        a0 |= 0xff00;
+static inline s16 BuildCellCommandList_inline7(s16 value) {
+    if (value > 0xff) {
+        value |= 0xff00;
     }
-    return a0;
+    return value;
 }
 
-static inline s16 func_02013018_inline8(s16 a0) {
-    if (a0 > 0x7f) {
-        a0 |= 0xff00;
+static inline s16 BuildCellCommandList_inline8(s16 value) {
+    if (value > 0x7f) {
+        value |= 0xff00;
     }
-    return a0;
+    return value;
 }
 
-static inline s32 func_02013018_inline5(s32 a0) {
-    switch (a0) {
+static inline s32 BuildCellCommandList_inline5(s32 pixels) {
+    switch (pixels) {
         case 8:
             return 0;
         case 16:
@@ -97,215 +98,216 @@ static inline s32 func_02013018_inline5(s32 a0) {
     return 0;
 }
 
-static inline void func_02013018_inline6(struct CommandListWriter *a0) {
-    switch ((s32) a0->mCurrent & 3) {
+static inline void BuildCellCommandList_inline6(struct CommandListWriter *list) {
+    switch ((s32) list->mCurrent & 3) {
         case 0:
             break;
         case 1:
-            AddCommandListNop(a0);
+            AddCommandListNop(list);
         case 2:
-            AddCommandListNop(a0);
+            AddCommandListNop(list);
         case 3:
-            AddCommandListNop(a0);
+            AddCommandListNop(list);
     }
 }
 
-s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct TexturePalette *a2, struct CommandListBuffer *a3,
-                  s32 a4, s32 *a5) {
-    if (a0 != NULL && a3 != NULL) {
-        a3->InitWriter();
-        if (a1 == NULL) {
-            AddCommandListTexImage(a3, 0, 0, 0, 0, 0, 0, 1, 0);
+s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, struct TexturePalette *palette,
+                         struct CommandListBuffer *list, s32 usesCharTransfers, s32 *oamStartWord) {
+    if (cell != NULL && list != NULL) {
+        list->InitWriter();
+        if (texture == NULL) {
+            AddCommandListTexImage(list, 0, 0, 0, 0, 0, 0, 1, 0);
         }
-        AddCommandListPolygonAttr(a3, 0, 0, 3, 0, 0x1f, 0);
-        AddCommandListColor(a3, 0x7fff);
-        func_02013018_inline6(a3);
-        if (a5 != NULL) {
-            *a5 = (a3->mCurrent - a3->mStart) / 4;
+        AddCommandListPolygonAttr(list, 0, 0, 3, 0, 0x1f, 0);
+        AddCommandListColor(list, 0x7fff);
+        BuildCellCommandList_inline6(list);
+        if (oamStartWord != NULL) {
+            *oamStartWord = (list->mCurrent - list->mStart) / 4;
         }
 
         s32 px = 0;
         s32 py = 0;
         u32 offset = 0;
 
-        for (u16 i = 0; i < a0->mNumOAMAttrs; i++) {
-            union Unk02013018R oam;
+        for (u16 i = 0; i < cell->mNumOAMAttrs; i++) {
+            union OamAttrView oam;
 
-            oam.a = a0->mPOamAttrArray[i];
+            oam.a = cell->mPOamAttrArray[i];
 
             s32 s0 = 0;
             s32 t0 = 0;
             u32 shape = func_02013018_shape(&oam);
-            s32 w = func_02013018_inline(shape);
-            s32 h = func_02013018_inline2(shape);
+            s32 w = BuildCellCommandList_inline(shape);
+            s32 h = BuildCellCommandList_inline2(shape);
             s32 s1 = w << 12;
             s32 t1 = h << 12;
 
-            if (oam.b.mUnk_00_28) {
+            if (oam.b.mFlipX) {
                 s0 = s1 - 0x1000;
                 s1 = -0x1000;
             }
-            if (oam.b.mUnk_00_29) {
+            if (oam.b.mFlipY) {
                 t0 = t1 - 0x1000;
                 t1 = -0x1000;
             }
 
-            u32 x0 = func_02013018_inline3(&oam);
-            u32 y0 = func_02013018_inline4(&oam);
-            s32 x = func_02013018_inline7(x0);
-            s32 y = func_02013018_inline8(y0);
+            u32 x0 = BuildCellCommandList_inline3(&oam);
+            u32 y0 = BuildCellCommandList_inline4(&oam);
+            s32 x = BuildCellCommandList_inline7(x0);
+            s32 y = BuildCellCommandList_inline8(y0);
 
-            if (a1 != NULL) {
+            if (texture != NULL) {
                 u32 addr;
-                s32 base = a1->mVramKey;
+                s32 base = texture->mVramKey;
 
-                if (a4 != 0) {
+                if (usesCharTransfers != 0) {
                     u32 size = w * h;
 
                     addr = offset + ((u16) base << 3);
-                    if (a1->mFormat == 3) {
+                    if (texture->mFormat == 3) {
                         size >>= 1;
                     }
                     offset += size;
                 } else {
-                    addr = (oam.b.mUnk_04_0 + (oam.b.mUnk_04_10 << 10)) << 5;
+                    addr = (oam.b.mCharName + (oam.b.mUnk_04_10 << 10)) << 5;
                     addr += (u16) base << 3;
                 }
-                AddCommandListTexImage(a3, a1->mFormat, 0, func_02013018_inline5(w), func_02013018_inline5(h), 0, 0, 1,
-                                       addr);
-                if (a2 != NULL) {
-                    AddCommandListTexPalette(a3, (((oam.a.mAttr2 & 0xf000) >> 12) << 5) + ((u16) a2->mVramKey << 3),
-                                             a1->mFormat);
+                AddCommandListTexImage(list, texture->mFormat, 0, BuildCellCommandList_inline5(w),
+                                       BuildCellCommandList_inline5(h), 0, 0, 1, addr);
+                if (palette != NULL) {
+                    AddCommandListTexPalette(list,
+                                             (((oam.a.mAttr2 & 0xf000) >> 12) << 5) + ((u16) palette->mVramKey << 3),
+                                             texture->mFormat);
                 }
             }
-            AddCommandListBegin(a3, 1);
-            AddCommandListTexCoord(a3, s0, t0);
+            AddCommandListBegin(list, 1);
+            AddCommandListTexCoord(list, s0, t0);
             if (i == 0) {
-                AddCommandListVertex(a3, (s16) x, y, 0);
+                AddCommandListVertex(list, (s16) x, y, 0);
             } else {
-                AddCommandListVertexDiff(a3, x - px, y - py, -0x1000 >> 12);
+                AddCommandListVertexDiff(list, x - px, y - py, -0x1000 >> 12);
             }
-            AddCommandListTexCoord(a3, s0, t1);
-            AddCommandListVertexXy(a3, x, y + h);
-            AddCommandListTexCoord(a3, s1, t1);
-            AddCommandListVertexXy(a3, x + w, y + h);
-            AddCommandListTexCoord(a3, s1, t0);
-            AddCommandListVertexXy(a3, x + w, y);
-            AddCommandListEnd(a3);
-            func_02013018_inline6(a3);
+            AddCommandListTexCoord(list, s0, t1);
+            AddCommandListVertexXy(list, x, y + h);
+            AddCommandListTexCoord(list, s1, t1);
+            AddCommandListVertexXy(list, x + w, y + h);
+            AddCommandListTexCoord(list, s1, t0);
+            AddCommandListVertexXy(list, x + w, y);
+            AddCommandListEnd(list);
+            BuildCellCommandList_inline6(list);
             px = x + w;
             py = y;
         }
-        a3->Finish();
-        s32 end = (s32) a3->mCurrent;
+        list->Finish();
+        s32 end = (s32) list->mCurrent;
         if ((end & 3) != 0) {
-            end = (s32) a3->mNextWord;
+            end = (s32) list->mNextWord;
         }
-        return end - (s32) a3->mStart;
+        return end - (s32) list->mStart;
     }
     return 0;
 }
 
-void CommandListBuffer::func_02013568(Unk02013568Y *a1, CCellData *a2, s32 a3) {
-    s32 v10;
-    s32 v9;
-    s32 v8;
-    s32 v7;
-    u32 v5;
-    u32 v4;
-    u16 *v3;
-    u32 *v1;
-    s32 v2;
+void CommandListBuffer::SetTextureAddresses(Unk02013568Y *textureBlock, CCellData *cell, s32 omitsPalette) {
+    s32 unused1;
+    s32 unused2;
+    s32 unused3;
+    s32 unused4;
+    u32 count;
+    u32 key;
+    u16 *transfer;
+    u32 *command;
+    s32 offset;
 
-    v1 = mBuffer + 4;
-    v2 = 0;
-    v3 = a2->mCharTransfers;
-    v4 = a1->mUnk_0c << 0x10;
-    v5 = a2->mOamCount;
-    if (a3 != 0) {
-        for (u32 v6 = 0; v6 < v5; v6++, v3++) {
-            *v1 = (*v1 & ~0xffff) | (v2 + (v4 >> 0xd)) >> 3;
-            v2 += 1 << ((*v3 >> 0xc) + 5);
-            v1 += v6 == 0 ? 0xf : 0xe;
+    command = mBuffer + 4;
+    offset = 0;
+    transfer = cell->mCharTransfers;
+    key = textureBlock->mVramKey << 0x10;
+    count = cell->mOamCount;
+    if (omitsPalette != 0) {
+        for (u32 index = 0; index < count; index++, transfer++) {
+            *command = (*command & ~0xffff) | (offset + (key >> 0xd)) >> 3;
+            offset += 1 << ((*transfer >> 0xc) + 5);
+            command += index == 0 ? 0xf : 0xe;
         }
     } else {
-        for (u32 v6 = 0; v6 < v5; v6++, v3++) {
-            *v1 = (*v1 & ~0xffff) | (v2 + (v4 >> 0xd)) >> 3;
-            v2 += 1 << ((*v3 >> 0xc) + 5);
-            v1 += v6 == 0 ? 0x10 : 0xf;
+        for (u32 index = 0; index < count; index++, transfer++) {
+            *command = (*command & ~0xffff) | (offset + (key >> 0xd)) >> 3;
+            offset += 1 << ((*transfer >> 0xc) + 5);
+            command += index == 0 ? 0x10 : 0xf;
         }
     }
     DC_StoreRange(mBuffer, mBufferSize);
 }
 
-CCellData *CCellData::func_0201366c(u16 *a1) {
-    s32 v3;
-    u16 *v2;
-    u32 v1;
+CCellData *CCellData::SetCharTransfers(u16 *transfers) {
+    s32 value;
+    u16 *transfer;
+    u32 index;
 
-    mCharTransfers = a1;
-    v1 = 0;
-    mCharSize = v1;
-    v2 = mCharTransfers;
-    if (!v2) {
+    mCharTransfers = transfers;
+    index = 0;
+    mCharSize = index;
+    transfer = mCharTransfers;
+    if (!transfer) {
         return this;
     }
-    if (v1 >= mOamCount) {
+    if (index >= mOamCount) {
         return this;
     }
     do {
-        v3 = *v2;
-        v2++;
-        v1++;
-        mCharSize = mCharSize + (1 << (v3 >> 0xc) + 5);
-    } while (v1 < mOamCount);
+        value = *transfer;
+        transfer++;
+        index++;
+        mCharSize = mCharSize + (1 << (value >> 0xc) + 5);
+    } while (index < mOamCount);
     return this;
 }
 
-s32 Unk020136c4::func_020136c4(CTextureBase *a1, struct Unk0200beb4 *a2) {
-    u16 *v3;
-    s32 v1;
-    s32 v5;
-    s32 v6;
-    u8 *v4;
-    u32 v2;
+BOOL Unk020136c4::TransferChars(CTextureBase *texture, struct Unk0200beb4 *block) {
+    u16 *transfer;
+    s32 offset;
+    s32 value;
+    s32 shift;
+    u8 *chars;
+    u32 index;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = mUnk_08;
-    v4 = (u8 *) a1->mData;
-    for (; v2 < mUnk_04; v2++) {
-        v5 = *v3;
-        v3++;
-        v6 = (v5 >> 0xc) + 5;
-        a2->TransferToVram(v4 + ((u32) (v5 << 0x14) >> 0xf), 1 << v6, v1);
-        v1 += 1 << v6;
+    offset = 0;
+    index = 0;
+    transfer = mCharTransfers;
+    chars = (u8 *) texture->mData;
+    for (; index < mOamCount; index++) {
+        value = *transfer;
+        transfer++;
+        shift = (value >> 0xc) + 5;
+        block->TransferToVram(chars + ((u32) (value << 0x14) >> 0xf), 1 << shift, offset);
+        offset += 1 << shift;
     }
-    return 1;
+    return TRUE;
 }
 
-UnkStruct_020139a0::UnkStruct_020139a0() {
-    mUnk_24 = 0;
-    mUnk_28 = 0;
-    mUnk_2c = 0;
-    mUnk_30 = 0;
-    mUnk_34 = 0;
-    mUnk_36 = 0;
-    func_02013760();
+Mover::Mover() {
+    mCenterX = 0;
+    mCenterY = 0;
+    mRadiusX = 0;
+    mRadiusY = 0;
+    mOrbitAngle = 0;
+    mOrbitAnglePerCall = 0;
+    Reset();
 }
 
-void UnkStruct_020139a0::func_02013760() {
-    mUnk_00 = 0;
-    mUnk_04.mUnk_00 = 0;
-    mUnk_04.mUnk_04 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14.mUnk_00 = 0;
-    mUnk_14.mUnk_04 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_38 = 0;
-    mUnk_3c = 0;
+void Mover::Reset() {
+    mMoveKind = MOVER_KIND_NONE;
+    mPosition.mUnk_00 = 0;
+    mPosition.mUnk_04 = 0;
+    mStartX = 0;
+    mStartY = 0;
+    mGoal.mUnk_00 = 0;
+    mGoal.mUnk_04 = 0;
+    mVelocityX = 0;
+    mVelocityY = 0;
+    mMoveFrameCount = 0;
+    mMoveFrames = 0;
 }
 
 static inline s32 LerpClamped(s32 from, s32 to, s32 t, s32 max) {
@@ -313,101 +315,101 @@ static inline s32 LerpClamped(s32 from, s32 to, s32 t, s32 max) {
         if (t >= max) {
             from = to;
         } else {
-            s32 d = to - from;
-            from += (s32) (((s64) FX_Mul(d, t << 0xc) << 0xc) / (max << 0xc));
+            s32 delta = to - from;
+            from += (s32) (((s64) FX_Mul(delta, t << 0xc) << 0xc) / (max << 0xc));
         }
     }
     return from;
 }
 
-void UnkStruct_020139a0::func_02013794(s32 a1) {
-    if (mUnk_38 > 0) {
-        mUnk_3c += a1;
-        if (mUnk_3c > mUnk_38) {
-            mUnk_3c = mUnk_38;
+void Mover::AdvanceMove(s32 elapsed) {
+    if (mMoveFrameCount > 0) {
+        mMoveFrames += elapsed;
+        if (mMoveFrames > mMoveFrameCount) {
+            mMoveFrames = mMoveFrameCount;
         }
     }
-    switch (mUnk_00) {
-        case 1:
-            mUnk_04.mUnk_00 = mUnk_14.mUnk_00;
-            mUnk_04.mUnk_04 = mUnk_14.mUnk_04;
-            mUnk_00 = 0;
+    switch (mMoveKind) {
+        case MOVER_KIND_INSTANT:
+            mPosition.mUnk_00 = mGoal.mUnk_00;
+            mPosition.mUnk_04 = mGoal.mUnk_04;
+            mMoveKind = MOVER_KIND_NONE;
             break;
-        case 2:
-            mUnk_04.mUnk_00 = LerpClamped(mUnk_0c, mUnk_14.mUnk_00, mUnk_3c, mUnk_38);
-            mUnk_04.mUnk_04 = LerpClamped(mUnk_10, mUnk_14.mUnk_04, mUnk_3c, mUnk_38);
+        case MOVER_KIND_LINEAR:
+            mPosition.mUnk_00 = LerpClamped(mStartX, mGoal.mUnk_00, mMoveFrames, mMoveFrameCount);
+            mPosition.mUnk_04 = LerpClamped(mStartY, mGoal.mUnk_04, mMoveFrames, mMoveFrameCount);
             break;
-        case 3:
-            mUnk_04.mUnk_00 += mUnk_1c * a1;
-            mUnk_04.mUnk_04 += mUnk_20 * a1;
+        case MOVER_KIND_ANGLE:
+            mPosition.mUnk_00 += mVelocityX * elapsed;
+            mPosition.mUnk_04 += mVelocityY * elapsed;
             break;
-        case 4:
-            mUnk_34 += mUnk_36;
-            mUnk_04.mUnk_00 = mUnk_24 + FX_Mul(FX_CosIdx(mUnk_34), mUnk_2c);
-            mUnk_04.mUnk_04 = mUnk_28 + FX_Mul(FX_SinIdx(mUnk_34), mUnk_30);
+        case MOVER_KIND_ELLIPSE:
+            mOrbitAngle += mOrbitAnglePerCall;
+            mPosition.mUnk_00 = mCenterX + FX_Mul(FX_CosIdx(mOrbitAngle), mRadiusX);
+            mPosition.mUnk_04 = mCenterY + FX_Mul(FX_SinIdx(mOrbitAngle), mRadiusY);
             break;
         case 5:
         case 6:
             break;
     }
-    if (mUnk_38 > 0 && mUnk_3c >= mUnk_38) {
-        mUnk_00 = 0;
+    if (mMoveFrameCount > 0 && mMoveFrames >= mMoveFrameCount) {
+        mMoveKind = MOVER_KIND_NONE;
     }
 }
 
-void UnkStruct_020139a0::func_020139a0(Unk020031ac *a1, s32 a2) {
-    mUnk_00 = 2;
-    mUnk_0c = mUnk_04.mUnk_00;
-    mUnk_10 = mUnk_04.mUnk_04;
-    mUnk_14.mUnk_00 = a1->mUnk_00;
-    mUnk_14.mUnk_04 = a1->mUnk_04;
-    mUnk_38 = a2;
-    mUnk_3c = 0;
+void Mover::StartMoveByFrames(Unk020031ac *goal, s32 frameCount) {
+    mMoveKind = MOVER_KIND_LINEAR;
+    mStartX = mPosition.mUnk_00;
+    mStartY = mPosition.mUnk_04;
+    mGoal.mUnk_00 = goal->mUnk_00;
+    mGoal.mUnk_04 = goal->mUnk_04;
+    mMoveFrameCount = frameCount;
+    mMoveFrames = 0;
 }
 
-void UnkStruct_020139a0::func_020139d8(Unk020031ac *a1, s32 a2) {
-    s32 v2;
+void Mover::StartMoveBySpeed(Unk020031ac *goal, s32 speed) {
+    s32 frames;
 
-    if (a2 == 0) {
-        mUnk_00 = 0;
+    if (speed == 0) {
+        mMoveKind = MOVER_KIND_NONE;
         return;
     }
-    mUnk_00 = 2;
-    mUnk_0c = mUnk_04.mUnk_00;
-    mUnk_10 = mUnk_04.mUnk_04;
-    mUnk_14.mUnk_00 = a1->mUnk_00;
-    mUnk_14.mUnk_04 = a1->mUnk_04;
-    v2 = ((((s64) ComputeApproxLength(mUnk_14.mUnk_00 - mUnk_0c, mUnk_14.mUnk_04 - mUnk_10) << 0xc) / a2));
-    if (v2 >= 0x1000) {
-        mUnk_38 = v2 >> 0xc;
-        mUnk_3c = 0;
+    mMoveKind = MOVER_KIND_LINEAR;
+    mStartX = mPosition.mUnk_00;
+    mStartY = mPosition.mUnk_04;
+    mGoal.mUnk_00 = goal->mUnk_00;
+    mGoal.mUnk_04 = goal->mUnk_04;
+    frames = ((((s64) ComputeApproxLength(mGoal.mUnk_00 - mStartX, mGoal.mUnk_04 - mStartY) << 0xc) / speed));
+    if (frames >= 0x1000) {
+        mMoveFrameCount = frames >> 0xc;
+        mMoveFrames = 0;
         return;
     }
-    mUnk_00 = 1;
-    mUnk_14.mUnk_00 = a1->mUnk_00;
-    mUnk_14.mUnk_04 = a1->mUnk_04;
+    mMoveKind = MOVER_KIND_INSTANT;
+    mGoal.mUnk_00 = goal->mUnk_00;
+    mGoal.mUnk_04 = goal->mUnk_04;
 }
 
-void UnkStruct_020139a0::func_02013a88(u16 a1, s32 a2) {
-    s32 v2 = a1 >> 4;
-    s32 v3 = FX_SinCosTable_[v2 << 1];
-    s32 v4 = FX_SinCosTable_[(v2 << 1) + 1];
+void Mover::StartAngleMove(u16 angle, s32 speed) {
+    s32 index = angle >> 4;
+    s32 sine = FX_SinCosTable_[index << 1];
+    s32 cosine = FX_SinCosTable_[(index << 1) + 1];
 
-    mUnk_00 = 3;
-    mUnk_1c = FX_Mul(v4, a2);
-    mUnk_20 = FX_Mul(v3, a2);
-    mUnk_38 = 0;
-    mUnk_3c = 0;
+    mMoveKind = MOVER_KIND_ANGLE;
+    mVelocityX = FX_Mul(cosine, speed);
+    mVelocityY = FX_Mul(sine, speed);
+    mMoveFrameCount = 0;
+    mMoveFrames = 0;
 }
 
-void UnkStruct_020139a0::func_02013af8(Unk020031ac *a1, s32 a2, s32 a3, u16 a4, s16 a5) {
-    mUnk_00 = 4;
-    mUnk_24 = a1->mUnk_00;
-    mUnk_28 = a1->mUnk_04;
-    mUnk_2c = a2;
-    mUnk_30 = a3;
-    mUnk_34 = a4;
-    mUnk_36 = a5;
-    mUnk_38 = 0;
-    mUnk_3c = 0;
+void Mover::StartEllipseMove(Unk020031ac *center, s32 radiusX, s32 radiusY, u16 angle, s16 anglePerCall) {
+    mMoveKind = MOVER_KIND_ELLIPSE;
+    mCenterX = center->mUnk_00;
+    mCenterY = center->mUnk_04;
+    mRadiusX = radiusX;
+    mRadiusY = radiusY;
+    mOrbitAngle = angle;
+    mOrbitAnglePerCall = anglePerCall;
+    mMoveFrameCount = 0;
+    mMoveFrames = 0;
 }

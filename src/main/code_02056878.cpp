@@ -142,7 +142,7 @@ void CActorEffectPokemonSkill::func_02056a44() {
     }
     if (v1 == 1) {
         mUnk_218 = GetPosition()->mUnk_00 + (mUnk_26c->mUnk_1a * 0x1000);
-        v3 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
+        v3 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
         mUnk_21c = GetPosition()->mUnk_04 - v3 + (mUnk_26c->mUnk_1c * 0x1000);
         v4 = mUnk_26c->mUnk_14 * 0x1000;
         v5 = mDrawImp.mScaleX;
@@ -155,7 +155,7 @@ void CActorEffectPokemonSkill::func_02056a44() {
         return;
     }
     mUnk_218 = GetPosition()->mUnk_00 + (mUnk_26c->mUnk_1b * 0x1000);
-    v8 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
+    v8 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     mUnk_21c = GetPosition()->mUnk_04 - v8 + (mUnk_26c->mUnk_1d << 0xc);
     v9 = mUnk_26c->mUnk_15 << 0xc;
     v10 = mDrawImp.mScaleX;
@@ -306,7 +306,7 @@ void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
     a1->mUnk_12 = mUnk_271;
     v2 = mEnabled != 0;
     a1->mUnk_13 = v2;
-    a1->mUnk_1c = mAnimPlayer.mUnk_88;
+    a1->mUnk_1c = mAnimPlayer.mElapsedTime;
 }
 
 void CActorEffectPokemonSkill::func_02056fa4(Unk02056f20B *a1) {
@@ -328,10 +328,10 @@ void CActorEffectPokemonSkill::func_02056fa4(Unk02056f20B *a1) {
         v2 = a1->mUnk_1c;
         while (v2 > 0) {
             if (v2 >= 0x1000) {
-                mAnimPlayer.func_02011948(0x1000, 1);
+                mAnimPlayer.Advance(0x1000, 1);
                 v2 -= 0x1000;
             } else {
-                mAnimPlayer.func_02011948(v2, 1);
+                mAnimPlayer.Advance(v2, 1);
                 v2 = 0;
             }
         }

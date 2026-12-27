@@ -59,7 +59,7 @@ static inline BOOL func_0201fd68_inline3(StrokePointList *a0) {
 }
 
 static inline BOOL func_0201fd68_inline4(CActor *a0) {
-    return a0->mAnimPlayer.mUnk_04 == 0;
+    return a0->mAnimPlayer.mCommandPos == 0;
 }
 
 void UnkStruct_0201fa34::func_0201fd68() {
@@ -585,14 +585,14 @@ void UnkStruct_0201fa34::func_02021070() {
     CActor *v5;
     CActor *v7;
 
-    mUnk_34e8.func_02012868();
+    mUnk_34e8.ReleaseActors();
     mUnk_34a4.Release();
     mUnk_34a4.Init(0x20);
     mUnk_34e8.func_v3(0x20);
     MI_CpuFill8(&mUnk_34dc, 0, 0xc);
     MI_CpuFill8(&mUnk_34fc, 0, 0x30);
     mUnk_34dc = func_020212f8(0x18fc, 0xf);
-    v3 = mUnk_34e8.func_02012934(0, 1);
+    v3 = mUnk_34e8.AddActor(0, 1);
     if (v3) {
         v3->SetData(mUnk_34dc, 0);
         v3->SetPositionXY(0x80000, 0x60000);
@@ -604,7 +604,7 @@ void UnkStruct_0201fa34::func_02021070() {
     mUnk_34fc.mUnk_00 = v3;
     mUnk_34fc.func_0201fd68_inline(0);
     mUnk_34e0 = func_020212f8(0x1900, 0xf);
-    v5 = mUnk_34e8.func_02012934(0, 1);
+    v5 = mUnk_34e8.AddActor(0, 1);
     if (v5) {
         v5->SetData(mUnk_34e0, 0);
         v5->SetPositionXY(0x80000, 0x60000);
@@ -616,7 +616,7 @@ void UnkStruct_0201fa34::func_02021070() {
     mUnk_350c.mUnk_00 = v5;
     mUnk_350c.func_0201fd68_inline(1);
     mUnk_34e4 = func_020212f8(0x1901, 0xf);
-    v7 = mUnk_34e8.func_02012934(0, 1);
+    v7 = mUnk_34e8.AddActor(0, 1);
     if (v7) {
         v7->SetData(mUnk_34e4, 0);
         v7->SetPositionXY(0x80000, 0x60000);

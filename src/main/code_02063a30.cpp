@@ -160,9 +160,9 @@ void CTutorialObject::func_02063f00() {
     v15 = mUnk_26c;
     v14 += MUL_FIXED12_ROUNDED(v10, v7) + MUL_FIXED12_ROUNDED(v11, v8);
     v15 += MUL_FIXED12_ROUNDED(v12, v7) + MUL_FIXED12_ROUNDED(v13, v8);
-    mMover.mUnk_00 = 1;
-    mMover.mUnk_14.mUnk_00 = v14;
-    mMover.mUnk_14.mUnk_04 = v15;
+    mMover.mMoveKind = MOVER_KIND_INSTANT;
+    mMover.mGoal.mUnk_00 = v14;
+    mMover.mGoal.mUnk_04 = v15;
     v16 = mUnk_284;
     if (mUnk_280 >= v16) {
         mUnk_280 = v16;
@@ -190,15 +190,15 @@ void CTutorialObject::func_02064068(struct Unk020031ac *a1, s32 a2, s32 a3) {
     v3 = GetPosition();
     v5 = v3->mUnk_04;
     v4 = v3->mUnk_00;
-    mMover.mUnk_00 = 1;
-    mMover.mUnk_14.mUnk_00 = v4;
-    mMover.mUnk_14.mUnk_04 = v5;
+    mMover.mMoveKind = MOVER_KIND_INSTANT;
+    mMover.mGoal.mUnk_00 = v4;
+    mMover.mGoal.mUnk_04 = v5;
 }
 
 static inline void SetTarget(CTutorialObject *a0, s32 x, s32 y) {
-    a0->mMover.mUnk_00 = 1;
-    a0->mMover.mUnk_14.mUnk_00 = x;
-    a0->mMover.mUnk_14.mUnk_04 = y;
+    a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    a0->mMover.mGoal.mUnk_00 = x;
+    a0->mMover.mGoal.mUnk_04 = y;
 }
 
 static inline s32 SinIdx(u16 angle) {

@@ -8,7 +8,7 @@ class CCapturePokemon;
 
 struct Unkov003_020f26f4B;
 struct Unk020108b8;
-UnkStruct_020139a0;
+Mover;
 struct Unk020a1e78;
 struct Unk02057ec8D;
 struct Unk02057ec8E;

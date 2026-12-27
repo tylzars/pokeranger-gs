@@ -94,7 +94,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     data_ov003_0211e4a4.Release();
     v1 = &mUnk_1c;
     v1->func_v3(2);
-    mUnk_30 = mUnk_1c.func_02012934(0, 1);
+    mUnk_30 = mUnk_1c.AddActor(0, 1);
     mUnk_38 = data_020b7c78.func_02041f5c((u16) mUnk_14);
     mUnk_3c = data_020bd37c.func_0205f25c((u16) mUnk_14);
     v2 = mUnk_38;
@@ -283,7 +283,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
         case 0:
             mUnk_10++;
             if (mUnk_10 == 1) {
-                mUnk_34 = mUnk_1c.func_02012934(0, 1);
+                mUnk_34 = mUnk_1c.AddActor(0, 1);
                 mUnk_34->SetData(data_ov003_0211e4dc.FindData(0x1940, 1, 0x45), 0);
             }
             if (mUnk_10 == 5) {
@@ -377,7 +377,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
             case 1:
                 v6 = mUnk_30;
                 if (AbsValue(v6->GetPosition()->mUnk_00 - 0x80000) >= 0x60000) {
-                    mUnk_30->mHeightMotion.func_02013d90(0x40000, 0x20, 0x40000);
+                    mUnk_30->mHeightMotion.StartJump(0x40000, 0x20, 0x40000);
                     mUnk_18 = 2;
                 }
                 break;
@@ -386,8 +386,8 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
                 if (v7->IsMoving() == 0) {
                     mUnk_30->mDrawImp.StopAfterimages(1);
                     v8 = mUnk_30;
-                    v8->mHeightMotion.mUnk_08 = 0;
-                    v8->mHeightMotion.mUnk_00 = v8->mHeightMotion.mUnk_00 & -0x80000001;
+                    v8->mHeightMotion.mOffset = 0;
+                    v8->mHeightMotion.mFlags = v8->mHeightMotion.mFlags & -0x80000001;
                     mUnk_30->mFixedSortKey = 0;
                     mUnk_30->mUsesFixedSortKey = 0;
                     mUnk_18 = 3;
@@ -405,7 +405,7 @@ void CCaptureCheckReleaseState::func_v4(CCaptureContext *a1) {
     CActorManage *v1;
 
     v1 = &mUnk_1c;
-    v1->func_02012868();
+    v1->ReleaseActors();
 }
 
 void CCaptureCheckReleaseState::func_v3() {

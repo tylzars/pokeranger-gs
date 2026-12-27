@@ -51,14 +51,14 @@ void CWaterLaser::func_v2(s32 a1) {
             func_ov023_020d54e8();
         default:
             v2 = mUnk_2d5c;
-            v3 = v2->mAnimPlayer.mUnk_24.mUnk_00;
+            v3 = v2->mAnimPlayer.mOffset.mUnk_00;
             {
                 s32 p = v2->GetPosition()->mUnk_00;
                 p += v3;
                 mUnk_2d68 = p;
             }
             v5 = mUnk_2d5c;
-            v6 = v5->mAnimPlayer.mUnk_24.mUnk_04;
+            v6 = v5->mAnimPlayer.mOffset.mUnk_04;
             {
                 s32 q = v5->GetPosition()->mUnk_04;
                 q += v6;
@@ -66,8 +66,8 @@ void CWaterLaser::func_v2(s32 a1) {
             }
             {
                 CActor *o = mUnk_2d5c;
-                s32 s = o->mHeightMotion.mUnk_04 + o->mHeightMotion.mUnk_08;
-                mUnk_2d70 = s + o->mAnimPlayer.mUnk_2c;
+                s32 s = o->mHeightMotion.mBaseHeight + o->mHeightMotion.mOffset;
+                mUnk_2d70 = s + o->mAnimPlayer.mHeight;
             }
             break;
         case 7:
@@ -149,14 +149,14 @@ void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct Unkov023_020d5214
     self->mUnk_2b74.mFixedSortKey = -0x100;
     self->mUnk_2b74.func_v5(4, 0);
     self->mUnk_2b74.Enable();
-    s32 x = self->mUnk_2d5c->mAnimPlayer.mUnk_24.mUnk_00;
+    s32 x = self->mUnk_2d5c->mAnimPlayer.mOffset.mUnk_00;
     s32 px = self->mUnk_2d5c->GetPosition()->mUnk_00;
     self->mUnk_2d68 = px + x;
-    s32 y = self->mUnk_2d5c->mAnimPlayer.mUnk_24.mUnk_04;
+    s32 y = self->mUnk_2d5c->mAnimPlayer.mOffset.mUnk_04;
     s32 py = self->mUnk_2d5c->GetPosition()->mUnk_04;
     self->mUnk_2d6c = py + y;
-    s32 z = self->mUnk_2d5c->mHeightMotion.mUnk_04 + self->mUnk_2d5c->mHeightMotion.mUnk_08;
-    self->mUnk_2d70 = z + self->mUnk_2d5c->mAnimPlayer.mUnk_2c;
+    s32 z = self->mUnk_2d5c->mHeightMotion.mBaseHeight + self->mUnk_2d5c->mHeightMotion.mOffset;
+    self->mUnk_2d70 = z + self->mUnk_2d5c->mAnimPlayer.mHeight;
     self->func_ov023_020d58a8();
     self->mUnk_1d4 = 2;
 }
@@ -251,7 +251,7 @@ static inline struct Unk020031ac mk_(s32 x, s32 y) {
 
 inline void CWaterLaser::func_ov023_020d57e8_put(struct Unk020031ac q) {
     mUnk_1dc.mUnk_00 = q.mUnk_00;
-    mUnk_1dc.mUnk_04 = q.mUnk_04 + (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08);
+    mUnk_1dc.mUnk_04 = q.mUnk_04 + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
 }
 
 void CWaterLaser::func_ov023_020d57e8() {

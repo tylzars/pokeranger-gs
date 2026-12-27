@@ -277,7 +277,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
 void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
     a1->mUnk_28 = a1->mUnk_28 | 4;
     mUnk_28.Release();
-    CActorManage::func_02012868();
+    CActorManage::ReleaseActors();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_SetBankForBG(mUnk_60);
@@ -306,7 +306,7 @@ void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
 }
 
 static inline s32 done967c(CActor *p) {
-    return p->mAnimPlayer.mUnk_04 == 0;
+    return p->mAnimPlayer.mCommandPos == 0;
 }
 void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
     CCaptureContext *p1 = a1;
@@ -336,11 +336,11 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             } else {
                 mUnk_06 = mUnk_06 + 1;
                 if (mUnk_06 >= 0x28) {
-                    v4 = func_02012dd0(2);
+                    v4 = GetActor(2);
                     v4->Enable();
                     sp8.mUnk_00 = 0x30000;
                     sp8.mUnk_04 = 0x90000;
-                    (func_02012dd0(2))->mMover.func_020139a0(&sp8, 0xf);
+                    (GetActor(2))->mMover.StartMoveByFrames(&sp8, 0xf);
                     mUnk_06 = 0;
                     CCaptureState::mUnk_04 = 2;
                     mUnk_06 = 0;
@@ -348,20 +348,20 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             }
             break;
         case 2:
-            if ((func_02012dd0(2))->mAnimPlayer.mUnk_88 >= 0x2c000) {
+            if ((GetActor(2))->mAnimPlayer.mElapsedTime >= 0x2c000) {
                 data_020b617c.func_020220dc(0x21a, 0x40);
-                ((func_02012dd0(0)))->Enable();
+                ((GetActor(0)))->Enable();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
-                (func_02012dd0(0))->mMover.func_020139a0(&sp0, 3);
+                (GetActor(0))->mMover.StartMoveByFrames(&sp0, 3);
                 CCaptureState::mUnk_04 = 3;
                 mUnk_06 = 0;
             }
             break;
         case 3:
-            if (((func_02012dd0(0)))->IsMoving() == 0) {
-                ((func_02012dd0(1)))->Enable();
-                (func_02012dd0(1))->mAlpha = 0x1f;
+            if (((GetActor(0)))->IsMoving() == 0) {
+                ((GetActor(1)))->Enable();
+                (GetActor(1))->mAlpha = 0x1f;
                 mUnk_06 = 0;
                 CCaptureState::mUnk_04 = 5;
                 mUnk_06 = 0;
@@ -373,14 +373,14 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             v10 = 0x1f - ((v8 << 5) - v8) / 8;
             if (v10 <= 0) {
                 v10 = 0;
-                ((func_02012dd0(1)))->Disable();
+                ((GetActor(1)))->Disable();
                 CCaptureState::mUnk_04 = 6;
                 mUnk_06 = v10;
             }
-            (func_02012dd0(1))->mAlpha = v10;
+            (GetActor(1))->mAlpha = v10;
             break;
         case 6:
-            if (done967c(func_02012dd0(2)) == 1) {
+            if (done967c(GetActor(2)) == 1) {
                 CCaptureState::mUnk_04 = 7;
                 mUnk_06 = 0;
             }
@@ -455,7 +455,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     a->InitBoxes(1);
     a->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = data_ov003_0211e22c;
-    c = data_020bd37c.func_0205f25c((b->func_02012dd0(0))->mUnk_1e6)->mUnk_2e;
+    c = data_020bd37c.func_0205f25c((b->GetActor(0))->mUnk_1e6)->mUnk_2e;
     g = &gMessageFiles;
     h = &data_020b797c.mUnk_13c;
     d = g->GetMessage(0x1000000, h->mUnk_18);
@@ -526,7 +526,7 @@ static inline void func_ov003_020f9fd4_inline2(CActor *a0, s32 a1) {
 }
 
 static inline s32 func_ov003_020f9fd4_inline3(CActor *a0) {
-    return a0->mHeightMotion.mUnk_04 + a0->mHeightMotion.mUnk_08;
+    return a0->mHeightMotion.mBaseHeight + a0->mHeightMotion.mOffset;
 }
 
 void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
@@ -538,7 +538,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     mUnk_28.Init(8);
     CActorManage::func_v3(20);
     for (s32 i = 0; i < 20; i++) {
-        ((&(CActorManage &) *this))->func_02012934(NULL, 1);
+        ((&(CActorManage &) *this))->AddActor(NULL, 1);
     }
     b = mUnk_28.FindOrLoadData(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(0)->SetData(b, 0);
@@ -573,7 +573,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     s32 i = 0;
     if (d > 0) {
         for (; i < d; i++) {
-            CCapturePokemon *e = c->func_02012dd0(i);
+            CCapturePokemon *e = c->GetActor(i);
             Unkov003_020f26f4B *f = e->mUnk_248;
             Unk0205f25c *g = e->mUnk_24c;
             CActor *k;
@@ -584,7 +584,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
             func_ov003_020f9fd4_inline(i + 4)->func_v5(1, 1);
             func_ov003_020f9fd4_inline(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
             h = f->mUnk_4a << 12;
-            func_ov003_020f9fd4_inline(i + 4)->mHeightMotion.mUnk_04 = h;
+            func_ov003_020f9fd4_inline(i + 4)->mHeightMotion.mBaseHeight = h;
             func_ov003_020f9fd4_inline(i + 4)->Enable();
             if (e->mUnk_1e6 == 0x68) {
                 func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(i + 4), 0x2000);

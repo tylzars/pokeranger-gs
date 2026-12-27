@@ -134,7 +134,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
         case 0:
             data_020b617c.func_02021b98();
             data_020b617c.func_02021bd0(0);
-            param_1->func_v11(-1)->mHeightMotion.mUnk_04 = 0x80000;
+            param_1->func_v11(-1)->mHeightMotion.mBaseHeight = 0x80000;
             param_1->func_v11(-1)->SetFacingAngle(0x4000);
             v2 = param_1->func_v11(-1);
             v2->Disable();
@@ -152,7 +152,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             }
             break;
         case 3:
-            mUnk_0c[0] = data_ov002_02126138.func_02012934(0, 1);
+            mUnk_0c[0] = data_ov002_02126138.AddActor(0, 1);
             v3 = param_1->func_v11(-1);
             v4 = v3->GetPosition();
             v5 = param_1->func_v11(-1);
@@ -179,12 +179,12 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             }
             break;
         case 6:
-            mUnk_0c[1] = data_ov002_02126138.func_02012934(0, 1);
+            mUnk_0c[1] = data_ov002_02126138.AddActor(0, 1);
             v10 = param_1->func_v11(-1);
             v11 = v10->GetPosition();
             v12 = param_1->func_v11(-1);
             mUnk_0c[1]->SetPositionXY(v11->mUnk_00, v12->GetPosition()->mUnk_04);
-            mUnk_0c[1]->mHeightMotion.mUnk_04 = mUnk_6e << 0xc;
+            mUnk_0c[1]->mHeightMotion.mBaseHeight = mUnk_6e << 0xc;
             mUnk_0c[1]->SetData(mUnk_04[1], 0);
             mUnk_0c[1]->SetFacingAngle(0);
             mUnk_0c[1]->SetFacingMode(1, 0);
@@ -213,7 +213,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             break;
         case 9:
             v18 = mUnk_0c[1];
-            v19 = v18->mAnimPlayer.mUnk_04 == 0;
+            v19 = v18->mAnimPlayer.mCommandPos == 0;
             if (v19 != 0) {
                 v18->Disable();
                 mUnk_69 = 0x14;
@@ -236,8 +236,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             break;
         case 0xc:
             v22 = param_1->func_v11(-1);
-            v23 = v22->mHeightMotion.mUnk_04 + v22->mHeightMotion.mUnk_08;
-            param_1->func_v11(-1)->mHeightMotion.mUnk_04 = v23 - 0x4000;
+            v23 = v22->mHeightMotion.mBaseHeight + v22->mHeightMotion.mOffset;
+            param_1->func_v11(-1)->mHeightMotion.mBaseHeight = v23 - 0x4000;
             if (v23 - 0x4000 < 0x10000) {
                 mUnk_68 = 0xf;
             }
@@ -246,7 +246,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             param_1->func_v11(-1)->func_ov002_021010e4();
             v25 = param_1->func_v11(-1);
             v25->func_v5(1, 1);
-            param_1->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
+            param_1->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
             param_1->func_v11(-1)->SetFacingAngle(0x2000);
             param_1->mUnk_2184->func_0205a4f4(1);
             mUnk_68 = 0x10;

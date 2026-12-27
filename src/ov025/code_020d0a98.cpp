@@ -4,7 +4,7 @@
 #include "main/code_0206149c.h"
 
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0) {
-    return (CDoubleScreenObject *) data_ov025_020d2b10.mUnk_12c.mUnk_1c->func_02012e2c(a0 | 0x10000000);
+    return (CDoubleScreenObject *) data_ov025_020d2b10.mUnk_12c.mUnk_1c->FindActor(a0 | 0x10000000);
 }
 
 s32 func_ov025_020d0ab8(s32 *a0) {
@@ -123,7 +123,7 @@ s32 func_ov025_020d0c84(UnkS32x5 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov025_020d0a98(v1);
     if (v4) {
-        v4->mMover.func_020139a0(&b0, v3);
+        v4->mMover.StartMoveByFrames(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;

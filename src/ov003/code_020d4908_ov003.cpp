@@ -78,10 +78,10 @@ void UnkStruct_020d4908::func_ov003_020d4908(s32 a1) {
             mUnk_00[0].func_0205b270(v, 10);
             w.mUnk_00 = -0x2b000;
             w.mUnk_04 = 0xb000;
-            mUnk_117c.mMover.func_020139a0(&w, 10);
+            mUnk_117c.mMover.StartMoveByFrames(&w, 10);
             x.mUnk_00 = -0x4a000;
             x.mUnk_04 = 0x18000;
-            mUnk_1350.mMover.func_020139a0(&x, 10);
+            mUnk_1350.mMover.StartMoveByFrames(&x, 10);
             mUnk_1528 = 0;
         }
     }
@@ -120,7 +120,7 @@ void UnkStruct_020d4908::func_ov003_020d4d38(s32 a1, s32 a2) {
         v1->SetPositionXY(-0x4a000, 0x18000);
         sp0.mUnk_00 = 0;
         sp0.mUnk_04 = 0x18000;
-        mUnk_1350.mMover.func_020139a0(&sp0, 7);
+        mUnk_1350.mMover.StartMoveByFrames(&sp0, 7);
         mUnk_117c.mAlpha = 0;
         mUnk_1524 = 0x18;
         mUnk_1530 = 0;

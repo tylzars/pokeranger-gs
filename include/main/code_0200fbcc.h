@@ -63,7 +63,7 @@ public:
     virtual ~CCellData() {}
     virtual void Draw(class IDrawableListener *a1, s32 a2) = 0;
     virtual void SetTextureAddress(class CTextureVramBlock *a1) = 0;
-    CCellData *func_0201366c(u16 *a1);
+    CCellData *SetCharTransfers(u16 *a1);
 
     /* 04 */ u32 mOamCount;
     /* 08 */ u16 *mCharTransfers;

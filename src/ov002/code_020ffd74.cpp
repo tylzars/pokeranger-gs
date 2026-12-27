@@ -50,12 +50,12 @@ void CFieldWildPokemonManage::func_v3() {
     CFieldWildPokemon *v2;
 
     CFieldActorManage::func_v3();
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
     v1 = 0;
-    for (; v1 < mUnk_04; v1++) {
-        v2 = (CFieldWildPokemon *) mUnk_08[v1];
+    for (; v1 < mCapacity; v1++) {
+        v2 = (CFieldWildPokemon *) mActors[v1];
         if (v2 && v2->mEnabled != 0) {
             v2->mUnk_c08.func_v12();
         }

@@ -104,9 +104,9 @@ void CWaterShotObject::func_ov023_020d4798() {
         v10 = (s64) v4 * v8;
         v3 = mUnk_284.mUnk_04 + (s32) ((v10 / v6));
     }
-    mMover.mUnk_00 = 1;
-    mMover.mUnk_14.mUnk_00 = v2;
-    mMover.mUnk_14.mUnk_04 = v3;
+    mMover.mMoveKind = MOVER_KIND_INSTANT;
+    mMover.mGoal.mUnk_00 = v2;
+    mMover.mGoal.mUnk_04 = v3;
 }
 
 void CWaterShotObject::func_ov023_020d48bc() {
@@ -185,7 +185,7 @@ void CWaterShotObject::func_ov023_020d4a74() {
                 func_v5(8, 0);
             }
         } else {
-            v5 = mAnimPlayer.mUnk_04 == 0;
+            v5 = mAnimPlayer.mCommandPos == 0;
             if (v5 == 1) {
                 Disable();
             }

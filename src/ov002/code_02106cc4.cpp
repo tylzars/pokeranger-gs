@@ -607,12 +607,12 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
     if (v5 == 0) {
         return;
     }
-    count = v5->mUnk_0c;
+    count = v5->mActorCount;
     v7 = func_ov002_02108184();
     v1->func_v11(-1)->GetPosition();
     v10 = 0;
     for (i = 0; i < count; i++) {
-        v12 = (CFieldActor *) v5->func_02012dd0(i);
+        v12 = (CFieldActor *) v5->GetActor(i);
         if (v12 != 0 && v12->mEnabled != 0) {
             v13 = v12->mUnk_1d8.mUnk_3b4;
             switch (v13) {

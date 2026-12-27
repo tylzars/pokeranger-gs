@@ -36,13 +36,13 @@ s32 CFieldTargetObjectMine::func_v30(s32 a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 1:
-            v2 = mAnimPlayer.mUnk_04 == 0;
+            v2 = mAnimPlayer.mCommandPos == 0;
             if (v2 != 0) {
                 func_v34(0);
             }
             break;
         case 3:
-            v3 = mAnimPlayer.mUnk_04 == 0;
+            v3 = mAnimPlayer.mCommandPos == 0;
             if (v3 != 0) {
                 func_v5(0x10, 0);
                 mUnk_858 = 4;
@@ -109,7 +109,7 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
     s32 v3;
     CActor *v5;
     s32 v6;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
     v1 = func_v52();
     switch (v1) {
@@ -118,17 +118,17 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
             if (v2 == 0) {
                 return;
             }
-            sp0.func_02012f04(v2);
-            v3 = sp0.mUnk_04 >= 0;
+            sp0.Init(v2);
+            v3 = sp0.mIndex >= 0;
             if (v3 == 0) {
                 return;
             }
             do {
-                v5 = sp0.func_02012f54();
+                v5 = sp0.Next();
                 if (v5 != 0 && func_ov002_020f07b4(a1, mUnk_7f4.mUnk_00 << 0xc, (CFieldPlayer *) v5) != 0) {
                     func_v33(0x198);
                 }
-                v6 = sp0.mUnk_04 >= 0;
+                v6 = sp0.mIndex >= 0;
             } while (v6 != 0);
             break;
         case 2:

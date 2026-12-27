@@ -108,7 +108,7 @@ void func_ov028_020d31b0(Unkov028_020dd714 *a0) {
 }
 
 CDemoObject *func_ov028_020d3228(s32 a0) {
-    return (CDemoObject *) (data_ov028_020dd700->mUnk_1d8)->func_02012e2c(a0 | 0x10000000);
+    return (CDemoObject *) (data_ov028_020dd700->mUnk_1d8)->FindActor(a0 | 0x10000000);
 }
 
 s32 func_ov028_020d3248(s32 *a0) {
@@ -234,7 +234,7 @@ s32 func_ov028_020d3438(s32 *a0) {
     v3 = a0[3];
     v4 = func_ov028_020d3228(v1);
     if (v4) {
-        v4->mMover.func_020139a0(&b0, v3);
+        v4->mMover.StartMoveByFrames(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;

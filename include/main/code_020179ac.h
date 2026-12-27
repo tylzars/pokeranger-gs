@@ -13,7 +13,7 @@
 #include "main/code_0201ab68.h"
 
 struct Unk01ff8050B;
-UnkStruct_020139a0;
+Mover;
 struct Unk02016538;
 struct Unk02016e8c;
 struct Unk02019f44B;
@@ -83,7 +83,7 @@ struct Unkov026_020de274 {
 
 struct Unkov026_020e1f38 {
     /* 0000 */ u8 pad_00[0x3c];
-    /* 003c */ UnkStruct_020139a0 mUnk_3c;
+    /* 003c */ Mover mUnk_3c;
     /* 007c */ s32 mUnk_7c;
     /* 0080 */ s32 mUnk_80;
     /* 0084 */ s32 mUnk_84;

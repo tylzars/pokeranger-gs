@@ -18,10 +18,10 @@ struct Unk020136c4;
 struct Unk020a1e78;
 
 struct Unk020136c4 {
-    s32 func_020136c4(CTextureBase *a1, struct Unk0200beb4 *a2);
+    BOOL TransferChars(CTextureBase *a1, struct Unk0200beb4 *a2);
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u32 mUnk_04;
-    /* 8 */ u16 *mUnk_08;
+    /* 4 */ u32 mOamCount;
+    /* 8 */ u16 *mCharTransfers;
 };
 
 struct Unk0205f25c;

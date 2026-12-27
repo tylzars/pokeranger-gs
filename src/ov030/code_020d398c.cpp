@@ -143,7 +143,7 @@ void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
                 return;
             }
             GX_SetBankForSubOBJ(8);
-            v7 = a0->mUnk_10.func_02012dd0(1);
+            v7 = a0->mUnk_10.GetActor(1);
             v7->Disable();
             a0->func_v14();
             a0->mUnk_0c->func_02020abc();

@@ -140,8 +140,8 @@ static inline s32 func_ov002_020ef150_dist(CActor *a0, CActor *obj) {
     return ComputeApproxLength(d.mUnk_00, d.mUnk_04);
 }
 
-static inline BOOL func_ov002_020ef150_valid(Unk02012f04_2 *it) {
-    return it->mUnk_04 >= 0;
+static inline BOOL func_ov002_020ef150_valid(ActorIterator *it) {
+    return it->mIndex >= 0;
 }
 
 void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(CFieldContext *ctx) {
@@ -151,10 +151,10 @@ void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(CFieldContext *ctx) {
     }
     BOOL v2 = 0;
     if (ctx->mUnk_1f40 != 0) {
-        Unk02012f04_2 sp18;
-        sp18.func_02012f04(ctx->mUnk_1f40);
+        ActorIterator sp18;
+        sp18.Init(ctx->mUnk_1f40);
         while (func_ov002_020ef150_valid(&sp18)) {
-            CActor *v5 = sp18.func_02012f54();
+            CActor *v5 = sp18.Next();
             if (v5 && v5->mEnabled && func_ov002_020ef150_dist(obj, v5) <= 0xc000) {
                 v2 = 1;
                 break;

@@ -79,9 +79,9 @@ void MenuManager::Init(u32 menuCount, s32 keepsBgRegisters) {
 
     mKeepsBgRegisters = keepsBgRegisters;
     Release();
-    mComponentFactories[MENU_KIND_BUTTON] = func_02016040;
-    mComponentFactories[MENU_KIND_LABEL] = func_0201605c;
-    mComponentFactories[MENU_KIND_EXT_OBJ] = func_02016078;
+    mComponentFactories[MENU_KIND_BUTTON] = CreateMenuButton;
+    mComponentFactories[MENU_KIND_LABEL] = CreateMenuLabel;
+    mComponentFactories[MENU_KIND_EXT_OBJ] = CreateMenuExtObj;
     reg_G2S_DB_WIN0H = 0;
     reg_G2S_DB_WIN0V = 0xc0;
     reg_G2S_DB_WIN1H = 0;

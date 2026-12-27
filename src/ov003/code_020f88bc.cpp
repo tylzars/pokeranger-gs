@@ -115,5 +115,5 @@ void CCaptureActor::func_ov003_020f8dd4(s32 a1, s32 a2) {
     mUnk_1d4.mUnk_00 = v1->mUnk_00;
     mUnk_1d4.mUnk_04 = v1->mUnk_04;
     mUnk_1d4.mUnk_00 = mUnk_1d4.mUnk_00 + a1;
-    mUnk_1d4.mUnk_04 = mUnk_1d4.mUnk_04 + (a2 - (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08));
+    mUnk_1d4.mUnk_04 = mUnk_1d4.mUnk_04 + (a2 - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset));
 }

@@ -139,8 +139,8 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 2:
                     mUnk_134 += a1;
                     if (mUnk_134 <= a2->mUnk_838->mUnk_26 ||
-                        !((a2->mAnimPlayer.mUnk_0c == 0 && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
-                          (a2->mAnimPlayer.mUnk_0c != 0 && a2->mAnimPlayer.mUnk_8c != 0))) {
+                        !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
                     if (a2->mUnk_838->mUnk_24 >= 0 && a2->HasAnim(8 << a2->mUnk_838->mUnk_24)) {
@@ -154,8 +154,8 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 3:
                     mUnk_134 += a1;
                     if (mUnk_134 <= a2->mUnk_838->mUnk_28 ||
-                        !((a2->mAnimPlayer.mUnk_0c == 0 && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
-                          (a2->mAnimPlayer.mUnk_0c != 0 && a2->mAnimPlayer.mUnk_8c != 0))) {
+                        !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
                     if (a2->mUnk_838->mUnk_25 >= 0 && a2->HasAnim(8 << a2->mUnk_838->mUnk_25)) {
@@ -168,8 +168,8 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 4:
                     mUnk_134 += a1;
                     if (mUnk_134 <= a2->mUnk_838->mUnk_2a ||
-                        !((a2->mAnimPlayer.mUnk_0c == 0 && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
-                          (a2->mAnimPlayer.mUnk_0c != 0 && a2->mAnimPlayer.mUnk_8c != 0))) {
+                        !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
                     a2->func_v5(1, 0);

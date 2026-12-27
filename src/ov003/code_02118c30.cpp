@@ -35,9 +35,9 @@
 void CStaffrollContext::func_v5() {
     s32 v4;
 
-    mUnk_e54->func_02012868();
-    mUnk_e58->func_02012868();
-    mUnk_e5c->func_02012868();
+    mUnk_e54->ReleaseActors();
+    mUnk_e58->ReleaseActors();
+    mUnk_e5c->ReleaseActors();
     mUnk_e08.Release();
     mUnk_d24.func_ov003_0210bc7c();
     mUnk_1fd0.func_ov003_02105708();

@@ -76,7 +76,7 @@ void Unkov003_020ea56cV::func_ov003_020eaed4() {
     }
     mUnk_24 = 0x32;
     data_020b617c.func_020220cc(mUnk_4f0->mUnk_2e, 0x40);
-    mUnk_2dc->mHeightMotion.func_02013d90(0x14000, 0x1e, 0);
+    mUnk_2dc->mHeightMotion.StartJump(0x14000, 0x1e, 0);
     mUnk_2e0.func_v5(1, 1);
     mUnk_26 = 5;
     mUnk_28 = 1;

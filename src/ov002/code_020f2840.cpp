@@ -60,13 +60,13 @@ void CFieldTargetObjectFlyingPlate::func_ov002_020f28bc(CFieldContext *a1) {
             func_v53(1, 0x1e3);
             break;
         case 1:
-            v2 = !mAnimPlayer.mUnk_04;
+            v2 = !mAnimPlayer.mCommandPos;
             if (v2 == 0) {
                 return;
             }
             v3 = a1->func_v11(-1);
             v4 = v3->GetPosition();
-            mMover.func_02013a88(FX_Atan2Idx(v4->mUnk_04 - mUnk_92c, v4->mUnk_00 - mUnk_928), mUnk_860 << 0xc);
+            mMover.StartAngleMove(FX_Atan2Idx(v4->mUnk_04 - mUnk_92c, v4->mUnk_00 - mUnk_928), mUnk_860 << 0xc);
             func_v53(2, -1);
             break;
         case 2:
@@ -76,7 +76,7 @@ void CFieldTargetObjectFlyingPlate::func_ov002_020f28bc(CFieldContext *a1) {
             func_v53(3, 0x1e4);
             break;
         case 3:
-            v5 = !mAnimPlayer.mUnk_04;
+            v5 = !mAnimPlayer.mCommandPos;
             if (v5 == 0) {
                 return;
             }
@@ -128,7 +128,7 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
     v7 = v4->mUnk_04 - v3->mUnk_04;
     v8 = v2->mUnk_800 + v5 / 2;
     if (ComputeApproxLength(v6, v7) <= v8) {
-        mMover.func_020139a0_inline();
+        mMover.StartMoveByFrames_inline();
         if (v2->mUnk_7f4 != 3) {
             v9 = mUnk_864;
             if (v2->func_v34(v6, v7, 0x14, v9, 0x1e, 0x10) != 0) {

@@ -188,10 +188,10 @@ s32 func_ov003_021033c4(s32 *a0) {
 
     v1 = func_ov003_0210227c(*a0);
     if (v1) {
-        if (v1->mAnimPlayer.mUnk_0c == 1) {
-            return v1->mAnimPlayer.mUnk_8c;
+        if (v1->mAnimPlayer.mLoops == TRUE) {
+            return v1->mAnimPlayer.mLooped;
         }
-        return v1->mAnimPlayer.mUnk_04 == 0;
+        return v1->mAnimPlayer.mCommandPos == 0;
     }
     return 0;
 }

@@ -134,13 +134,13 @@ void CActorEffect::func_02050c00(s32 a1) {
                     func_02051a1c();
                 }
             } else if (v4 == -2) {
-                v6 = mAnimPlayer.mUnk_04 == 0;
+                v6 = mAnimPlayer.mCommandPos == 0;
                 if (v6 != 0) {
                     func_02051a1c();
                 }
                 func_v26();
             } else if (v4 == -3) {
-                v5 = (mHeightMotion.mUnk_00 & 0x80000000) != 0;
+                v5 = (mHeightMotion.mFlags & 0x80000000) != 0;
                 if (v5 == 0) {
                     func_02051a1c();
                 }
@@ -157,13 +157,13 @@ void CActorEffect::func_02050c00(s32 a1) {
                     func_v23(mUnk_1dc);
                 }
             } else if (v7 == -2) {
-                v9 = mAnimPlayer.mUnk_04 == 0;
+                v9 = mAnimPlayer.mCommandPos == 0;
                 if (v9 != 0) {
                     mUnk_1e0 = 0;
                     func_v23(mUnk_1dc);
                 }
             } else if (v7 == -3) {
-                v8 = (mHeightMotion.mUnk_00 & 0x80000000) != 0;
+                v8 = (mHeightMotion.mFlags & 0x80000000) != 0;
                 if (v8 == 0) {
                     func_v23(mUnk_1dc);
                 }
@@ -173,7 +173,7 @@ void CActorEffect::func_02050c00(s32 a1) {
             break;
         case 3:
             if (mUnk_1dc == -2) {
-                v10 = mAnimPlayer.mUnk_04 == 0;
+                v10 = mAnimPlayer.mCommandPos == 0;
                 if (v10 != 0) {
                     mUnk_1e0 = 0;
                     mUnk_1e6 = 4;
@@ -194,7 +194,7 @@ void CActorEffect::func_02050c00(s32 a1) {
     if ((u32) ((mUnk_1e6 + 0xff) & 0xff) <= 2) {
         CActor::func_v2(a1);
         mUnk_218 = GetPosition()->mUnk_00;
-        v12 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
+        v12 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
         mUnk_21c = GetPosition()->mUnk_04 - v12;
     }
     func_02050f2c();
@@ -273,7 +273,7 @@ static inline void func_0205103c_inline(CActorEffect *a, u16 b) {
 }
 
 static inline BOOL func_0205103c_inline2(CActorEffect *a) {
-    return (a->mHeightMotion.mUnk_00 & 0x80000000) != 0;
+    return (a->mHeightMotion.mFlags & 0x80000000) != 0;
 }
 
 static inline void func_0205103c_inline3(CActorEffect *a, u16 b, s32 c) {
@@ -316,13 +316,13 @@ void CActorEffect::func_v25(s32 a1) {
             break;
         case 1:
             if (a->mUnk_24c == 1) {
-                a->mMover.func_02013a88(a->mFacingAngle, a->mUnk_1f0);
+                a->mMover.StartAngleMove(a->mFacingAngle, a->mUnk_1f0);
             }
             break;
         case 4: {
             struct Unk0205f634 *b = &a->mUnk_224.mUnk_00_7;
             b->mUnk_04 += b->mUnk_06;
-            a->mMover.func_02013a88(b->mUnk_04, a->mUnk_1f0);
+            a->mMover.StartAngleMove(b->mUnk_04, a->mUnk_1f0);
             if (a->mUnk_240 != 0) {
                 func_0205103c_inline(a, b->mUnk_04 - 0x4000);
             }
@@ -336,8 +336,8 @@ void CActorEffect::func_v25(s32 a1) {
                 }
                 s32 b = a->mUnk_1fc;
                 s32 c = FX_Mul(b, a->mUnk_224.mUnk_00_10.mUnk_14);
-                a->mMover.mUnk_2c = b;
-                a->mMover.mUnk_30 = c;
+                a->mMover.mRadiusX = b;
+                a->mMover.mRadiusY = c;
             }
             break;
         case 10: {
@@ -360,7 +360,7 @@ void CActorEffect::func_v25(s32 a1) {
             case 5: {
                 struct Unk0205103cC *b = &a->mUnk_224.mUnk_00_8;
                 if (!func_0205103c_inline2(a)) {
-                    a->mMover.func_02013a88(b->mUnk_08, 0);
+                    a->mMover.StartAngleMove(b->mUnk_08, 0);
                 }
                 break;
             }
@@ -395,7 +395,7 @@ void CActorEffect::func_v25(s32 a1) {
         switch (a->mUnk_242) {
             case 7: {
                 struct Unk0205103cD *b = &a->mUnk_224.mUnk_00_9;
-                a->mMover.func_02013a88(b->mUnk_14, b->mUnk_08);
+                a->mMover.StartAngleMove(b->mUnk_14, b->mUnk_08);
                 a->mUnk_208 = *GetPosition();
                 func_0205103c_inline3(a, a->mFacingAngle, a->mDrawImp.mScaleX << 7);
                 break;
@@ -497,7 +497,7 @@ void CActorEffect::func_020517cc(void *a1) {
 
 void func_020517e8(CActorEffect *a0, s32 a1) {
     a0->SetFacingAngle(a1);
-    if (a0->mUnk_240 != 0 && a0->mAnimPlayer.mUnk_08 == 0) {
+    if (a0->mUnk_240 != 0 && a0->mAnimPlayer.mDirectionKind == 0) {
         a0->func_02053858_inline2(a1 - 0x4000);
         return;
     }
@@ -547,7 +547,7 @@ s32 CActorEffect::func_v23(s32 a1) {
     v1 = a1 != 0 ? 3 : 4;
     mUnk_1e6 = v1;
     if (mUnk_242 == 3) {
-        mMover.func_020139a0_inline();
+        mMover.StartMoveByFrames_inline();
     }
     if (mUnk_242 == 7) {
         mUnk_1f4 = 0x1000;
@@ -661,7 +661,7 @@ void CActorEffect::func_02051c24() {
     switch (mUnk_242) {
         case 1: {
             UnkStruct_020507c0B *v1 = &mUnk_224.mUnk_00_1;
-            mMover.func_02013a88(v1->mUnk_04, v1->mUnk_00);
+            mMover.StartAngleMove(v1->mUnk_04, v1->mUnk_00);
             func_02051c24_inline(this, v1->mUnk_04);
             mUnk_1f0 = v1->mUnk_00;
             break;
@@ -679,15 +679,15 @@ void CActorEffect::func_02051c24() {
         }
         case 4: {
             UnkStruct_020507c0B *v1 = &mUnk_224.mUnk_00_1;
-            mMover.func_02013a88(v1->mUnk_04, v1->mUnk_00);
+            mMover.StartAngleMove(v1->mUnk_04, v1->mUnk_00);
             func_02051c24_inline(this, v1->mUnk_04);
             mUnk_1f0 = v1->mUnk_00;
             break;
         }
         case 5: {
             UnkStruct_020507c0D *v1 = &mUnk_224.mUnk_00_3;
-            mMover.func_02013a88(v1->mUnk_08, v1->mUnk_00);
-            mHeightMotion.func_02013d90(v1->mUnk_04, v1->mUnk_0a, 0);
+            mMover.StartAngleMove(v1->mUnk_08, v1->mUnk_00);
+            mHeightMotion.StartJump(v1->mUnk_04, v1->mUnk_0a, 0);
             func_02051c24_inline(this, v1->mUnk_08);
             mUnk_1f0 = v1->mUnk_00;
             break;
@@ -696,7 +696,7 @@ void CActorEffect::func_02051c24() {
             UnkStruct_020507c0B *v1 = &mUnk_224.mUnk_00_1;
             s32 v2 = v1->mUnk_00;
             s32 v3 = (v1->mUnk_04 + 1) * v1->mUnk_04 / 2;
-            mHeightMotion.func_02013e78(v2, 0, 0, ((s64) v2 << 12) / (v3 << 12));
+            mHeightMotion.StartAccelerated(v2, 0, 0, ((s64) v2 << 12) / (v3 << 12));
             break;
         }
         case 8: {
@@ -706,8 +706,8 @@ void CActorEffect::func_02051c24() {
             s32 v3 = v1->mUnk_04;
             b8.mUnk_00 = v1->mUnk_00;
             b8.mUnk_04 = v3;
-            mMover.func_020139a0(&b8, v2);
-            mHeightMotion.func_02013e58(v1->mUnk_0c, v1->mUnk_10);
+            mMover.StartMoveByFrames(&b8, v2);
+            mHeightMotion.StartFall(v1->mUnk_0c, v1->mUnk_10);
             break;
         }
         case 7:
@@ -725,7 +725,7 @@ void CActorEffect::func_02051c24() {
             s32 v2 = v1->mUnk_04;
             b16.mUnk_00 = v1->mUnk_00;
             b16.mUnk_04 = v2;
-            mMover.func_02013af8(&b16, mUnk_1fc, FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18, v1->mUnk_1a);
+            mMover.StartEllipseMove(&b16, mUnk_1fc, FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18, v1->mUnk_1a);
             break;
         }
         case 10:
@@ -755,6 +755,6 @@ void CActorEffect::func_v24() {
     s32 v1;
 
     mUnk_218 = GetPosition()->mUnk_00;
-    v1 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
+    v1 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     mUnk_21c = GetPosition()->mUnk_04 - v1;
 }

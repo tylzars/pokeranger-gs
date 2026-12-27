@@ -35,7 +35,7 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     CCapturePokemon *v9;
     s32 v10;
     s32 v11;
-    Unk02012f04_2 spc;
+    ActorIterator spc;
 
     v1 = args[0];
     v2 = -1;
@@ -64,8 +64,8 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
         return 0;
     }
     v8 = data_ov003_0211e234;
-    spc.func_02012f04(data_ov003_0211e22c);
-    v9 = CCapturePokemonManage::func_02012f54(&spc);
+    spc.Init(data_ov003_0211e22c);
+    v9 = CCapturePokemonManage::Next(&spc);
     if (v9 != 0) {
         do {
             v10 = v9->mUnk_08 & 0xff;
@@ -76,7 +76,7 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
                 }
                 v8->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
             }
-            v9 = CCapturePokemonManage::func_02012f54(&spc);
+            v9 = CCapturePokemonManage::Next(&spc);
         } while (v9 != 0);
     }
     return 1;
@@ -112,7 +112,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
     s32 v17;
     u16 v18;
     CCaptureCommandManage *v19;
-    Unk02012f04_2 spc;
+    ActorIterator spc;
 
     if (func_ov003_020d1634()) {
         v1 = a1->mUnk_00;
@@ -138,8 +138,8 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
         } else {
             v9 = func_ov003_020e2908(a1);
         }
-        spc.func_02012f04(v3);
-        v11 = CCapturePokemonManage::func_02012f54(&spc);
+        spc.Init(v3);
+        v11 = CCapturePokemonManage::Next(&spc);
         if (v11) {
             do {
                 v13 = v11->mUnk_08 & 0xff;
@@ -161,7 +161,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
                     v19 = v2;
                     v19->func_v5(v13, (s16) v18, v16, v6);
                 }
-                v11 = CCapturePokemonManage::func_02012f54(&spc);
+                v11 = CCapturePokemonManage::Next(&spc);
             } while (v11);
         }
     }
@@ -184,15 +184,15 @@ s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
     CActor *v5;
     s16 v6;
     s32 v8;
-    Unk02012f04_2 sp4;
+    ActorIterator sp4;
 
     if (func_ov003_020d1634()) {
         v1 = (*&data_ov003_0211e234);
         v2 = a1->mUnk_07;
         v3 = a1->mUnk_04;
         v4 = a1->mUnk_02;
-        sp4.func_02012f04((*&data_ov003_0211e22c));
-        v5 = sp4.func_02012f54();
+        sp4.Init((*&data_ov003_0211e22c));
+        v5 = sp4.Next();
         if (v5) {
             v6 = v4;
             do {
@@ -200,7 +200,7 @@ s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
                 if ((a1->mUnk_06 & (1 << v8)) != 0) {
                     v1->func_v5(v8, v6, v2, v3);
                 }
-                v5 = sp4.func_02012f54();
+                v5 = sp4.Next();
             } while (v5);
         }
     }
@@ -242,7 +242,7 @@ void CCapturePlayer::func_ov003_020e43ec() {
             v6 = &mUnk_3764;
             v6->mDrawImp.mScaleX = 0x1000;
             v6->mDrawImp.mScaleY = 0x1000;
-            v7 = mUnk_3590.mAnimPlayer.mUnk_04 == 0;
+            v7 = mUnk_3590.mAnimPlayer.mCommandPos == 0;
             if (v7 != 0) {
                 mUnk_44b9 = 3;
                 mUnk_44ba = 0;

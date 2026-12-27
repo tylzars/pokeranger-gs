@@ -32,7 +32,7 @@
 #include "main/code_02062d28.h"
 
 CCommuFieldState::CCommuFieldState() {
-    mUnk_04 = &mUnk_08;
+    mPlayerControl = &mUnk_08;
     mUnk_88 = 0;
     mUnk_8c = 0;
 }
@@ -50,7 +50,7 @@ void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
         return;
     }
     a1->mUnk_1f64 = 0xffefcfff;
-    v3 = mUnk_04;
+    v3 = mPlayerControl;
     if (v3) {
         v3->func_v9(a1);
     }

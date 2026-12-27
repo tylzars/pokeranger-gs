@@ -1481,7 +1481,7 @@ void CCapturePlayer::func_ov003_020dfc9c() {
     mUnk_33bc.SetData(data_ov003_0211e4dc.FindData(0x18fd, 0xf, 0x45), 0);
     v1 = &mUnk_33bc;
     v1->func_v5(1, 1);
-    mUnk_33bc.mMover.func_020139a0_inline();
+    mUnk_33bc.mMover.StartMoveByFrames_inline();
     v2 = &mUnk_33bc;
     v2->func_v2(1);
     mUnk_2730 = 1;
@@ -1959,22 +1959,22 @@ s32 CCapturePlayer::func_ov003_020e0990() {
     struct Unkov003_020eb7c4 *v1;
     s32 v3;
     struct Unkov003_020ea56cV *v2;
-    Unk02012f04_2 v6;
+    ActorIterator v6;
 
     v1 = mUnk_33ac;
     if (v1) {
         v2 = v1->mUnk_ed0;
         if (v2) {
             v3 = v2->mUnk_4f8->mUnk_06;
-            v6.func_02012f04(data_ov003_0211e22c);
-            v4 = CCapturePokemonManage::func_02012f54(&v6);
+            v6.Init(data_ov003_0211e22c);
+            v4 = CCapturePokemonManage::Next(&v6);
             if (v4) {
                 do {
                     if (func_ov003_020edb24(v3, v4->mUnk_24c->mUnk_3e) >= 2) {
                         mUnk_98.mUnk_50 = 1;
                         return 1;
                     }
-                    v4 = CCapturePokemonManage::func_02012f54(&v6);
+                    v4 = CCapturePokemonManage::Next(&v6);
                 } while (v4);
             }
         }
@@ -2304,11 +2304,11 @@ s32 CCapturePlayer::func_ov003_020e13e4() {
     u8 v2 = 0;
     BOOL v4 = TRUE;
     struct Unkov003_020d1578B sp28;
-    Unk02012f04_2 it;
+    ActorIterator it;
     CCapturePokemon *p;
 
-    it.func_02012f04(v5);
-    while ((p = CCapturePokemonManage::func_02012f54(&it)) != NULL) {
+    it.Init(v5);
+    while ((p = CCapturePokemonManage::Next(&it)) != NULL) {
         if (p->func_ov003_020e16d0_inline() && p->mUnk_1e0 != 0) {
             struct Unkov003_020e16d0V pos = p->mUnk_1d4;
             struct Unk020031ac b = pos;
@@ -2396,11 +2396,11 @@ s32 CCapturePlayer::func_ov003_020e16d0() {
     u8 v4 = 0;
     BOOL v5 = TRUE;
     struct Unkov003_020d1578B w;
-    Unk02012f04_2 it;
+    ActorIterator it;
     CCapturePokemon *p;
 
-    it.func_02012f04(v1);
-    while ((p = CCapturePokemonManage::func_02012f54(&it)) != NULL) {
+    it.Init(v1);
+    while ((p = CCapturePokemonManage::Next(&it)) != NULL) {
         if (p->func_ov003_020e16d0_inline() && p->mUnk_1e0 != 0) {
             struct Unkov003_020e16d0V pos = p->mUnk_1d4;
             struct Unk020031ac b = pos;
@@ -2539,7 +2539,7 @@ s32 CCapturePlayer::func_ov003_020e1b34() {
     s32 v8;
     s32 v9;
     struct Unkov003_020d1578B sp14;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
     if (func_ov003_020e20b8() != 0) {
         return 0;
@@ -2550,8 +2550,8 @@ s32 CCapturePlayer::func_ov003_020e1b34() {
     if (mUnk_170.mUnk_48 == 3) {
         return v2;
     }
-    sp0.func_02012f04(v3);
-    v4 = CCapturePokemonManage::func_02012f54(&sp0);
+    sp0.Init(v3);
+    v4 = CCapturePokemonManage::Next(&sp0);
     if (v4) {
         do {
             if (v4->mUnk_21a == 0 && v4->mUnk_1e0 != 0) {
@@ -2570,7 +2570,7 @@ s32 CCapturePlayer::func_ov003_020e1b34() {
                     break;
                 }
             }
-            v4 = CCapturePokemonManage::func_02012f54(&sp0);
+            v4 = CCapturePokemonManage::Next(&sp0);
         } while (v4);
     }
     return v2;
@@ -2593,7 +2593,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
     s32 v14;
     s32 v15;
     CCapturePokemonManage *v16;
-    Unk02012f04_2 b14;
+    ActorIterator b14;
     struct Unkov003_020d1578B b38;
     struct Vec3 b2c;
     Unkov003_020e5758B b1c;
@@ -2608,8 +2608,8 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
     if (v2 > 3) {
         v2 = 3;
     }
-    b14.func_02012f04(v16);
-    while ((v5 = CCapturePokemonManage::func_02012f54(&b14)) != 0) {
+    b14.Init(v16);
+    while ((v5 = CCapturePokemonManage::Next(&b14)) != 0) {
         if (v5->mUnk_21b == 2) {
             v14 = func_ov003_020e29a8((s16) v5->mUnk_2c38->mUnk_0c[2], v2);
             b38.mUnk_00 = mUnk_158;
@@ -2742,7 +2742,7 @@ void CCapturePlayer::func_ov003_020e20c0(Unk020031ac *a1, s32 a2, s32 a3, s32 a4
         pos.mUnk_04 -= cur->mUnk_04;
         u16 ang = FX_Atan2Idx(pos.mUnk_04, pos.mUnk_00);
         s32 len = ComputeApproxLength(pos.mUnk_00, pos.mUnk_04) / 0xf;
-        o->mMover.func_02013a88(ang, len);
+        o->mMover.StartAngleMove(ang, len);
     }
     p->mUnk_23f = 0xf;
 }
@@ -2764,7 +2764,7 @@ void CCapturePlayer::func_ov003_020e21c8(Unk020031ac *a1, CCaptureCircle *a2, s3
         diff.mUnk_04 -= pos->mUnk_04;
         u16 angle = FX_Atan2Idx(diff.mUnk_04, diff.mUnk_00);
         s32 length = ComputeApproxLength(diff.mUnk_00, diff.mUnk_04) / 0xf;
-        actors[i].mMover.func_02013a88(angle, length);
+        actors[i].mMover.StartAngleMove(angle, length);
     }
     mUnk_23f = 0xf;
 }
@@ -2789,7 +2789,7 @@ void CCapturePlayer::func_ov003_020e22d4() {
             sp0.mUnk_04 -= 0x40000;
             v2->mUnk_240[0].mDrawImp.mScaleX = 0x1000;
             v2->mUnk_240[0].mDrawImp.mScaleY = 0x1000;
-            v3->mMover.func_020139a0(&sp0, 0xf);
+            v3->mMover.StartMoveByFrames(&sp0, 0xf);
         }
         v4++;
         v3++;
@@ -2909,14 +2909,14 @@ s32 CCapturePlayer::func_ov003_020e25d4() {
     CCapturePokemon *v6;
     s32 v7;
     class CCaptureCommandManage *v8;
-    Unk02012f04_2 sp4;
+    ActorIterator sp4;
     struct Unkov003_020d1578B spc;
 
     v1 = 0;
     v2 = 0;
     v3 = data_ov003_0211e234;
-    sp4.func_02012f04((*&data_ov003_0211e22c));
-    for (v4 = CCapturePokemonManage::func_02012f54(&sp4); v4; v4 = CCapturePokemonManage::func_02012f54(&sp4)) {
+    sp4.Init((*&data_ov003_0211e22c));
+    for (v4 = CCapturePokemonManage::Next(&sp4); v4; v4 = CCapturePokemonManage::Next(&sp4)) {
         v5 = v4->mUnk_1ea != 0;
         if (v5 != 0) {
             v6 = v4;

@@ -318,7 +318,7 @@ void UnkStruct_020edb9cC::func_ov003_020f8770(CCapturePokemon *a1, u16 a2) {
     func_ov003_020f8770_put(&mUnk_00[1], func_ov003_020f8770_xy(w));
     mUnk_00[1].SetPositionXY(a1->GetPosition()->mUnk_00, a1->GetPosition()->mUnk_04 + 0x199);
     mUnk_00[1].mSortOffsetY = 0x10;
-    mUnk_00[1].mHeightMotion.mUnk_04 = a1->mHeightMotion.mUnk_04 + a1->mHeightMotion.mUnk_08 + 0x8000;
+    mUnk_00[1].mHeightMotion.mBaseHeight = a1->mHeightMotion.mBaseHeight + a1->mHeightMotion.mOffset + 0x8000;
     mUnk_00[1].mDrawImp.mPolygonId = 0x26;
     mUnk_00[1].mAlpha = 0x10;
     mUnk_52c = 0;

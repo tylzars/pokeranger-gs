@@ -17,27 +17,28 @@ public:
     using CActorManage::func_v3;
     virtual ~CFieldWildPokemonManage() {}
     virtual void func_v3();
-    class CFieldWildPokemon *func_02012934(CActor *a1, s32 a2) {
-        return (class CFieldWildPokemon *) CActorManage::func_02012934(a1, a2);
+    class CFieldWildPokemon *AddActor(CActor *actor, s32 isOwned) {
+        return (class CFieldWildPokemon *) CActorManage::AddActor(actor, isOwned);
     }
-    class CFieldWildPokemon *func_02012dd0(u32 a1) {
-        return (class CFieldWildPokemon *) CActorManage::func_02012dd0(a1);
+    class CFieldWildPokemon *GetActor(u32 slot) {
+        return (class CFieldWildPokemon *) CActorManage::GetActor(slot);
     }
-    class CFieldWildPokemon *func_02012e2c(s32 a1) {
-        return (class CFieldWildPokemon *) CActorManage::func_02012e2c(a1);
+    class CFieldWildPokemon *FindActor(s32 actorId) {
+        return (class CFieldWildPokemon *) CActorManage::FindActor(actorId);
     }
-    static class CFieldWildPokemon *func_02012f54(Unk02012f04_2 *it) {
-        return (class CFieldWildPokemon *) it->func_02012f54();
+    static class CFieldWildPokemon *Next(ActorIterator *iterator) {
+        return (class CFieldWildPokemon *) iterator->Next();
     }
 };
 
 s32 func_ov002_020ffbb0(s32 a0);
 s32 func_ov002_020ffbc8(s32 a0);
 
-struct UnkStruct_020ffbc8 {
-    UnkStruct_020ffbc8();
-    ~UnkStruct_020ffbc8() {}
+// One script file held by CFieldPokemonScriptManage.
+struct PokemonScriptSlot {
+    PokemonScriptSlot();
+    ~PokemonScriptSlot() {}
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CScriptData mUnk_04;
+    /* 00 */ BOOL mIsUsed;
+    /* 04 */ CScriptData mScript;
 };

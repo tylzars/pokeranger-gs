@@ -104,19 +104,19 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 1:
-            v2 = mAnimPlayer.mUnk_04 == 0;
+            v2 = mAnimPlayer.mCommandPos == 0;
             if (v2 != 0) {
                 func_v53(2, -1);
             }
             break;
         case 3:
-            v3 = mAnimPlayer.mUnk_04 == 0;
+            v3 = mAnimPlayer.mCommandPos == 0;
             if (v3 != 0) {
                 func_v53(4, -1);
             }
             break;
         case 5:
-            v4 = mAnimPlayer.mUnk_04 == 0;
+            v4 = mAnimPlayer.mCommandPos == 0;
             if (v4 != 0) {
                 func_v53(6, -1);
             }
@@ -200,7 +200,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
         v3 = 0;
     }
     v5 = ((CCommuContext *) v2)->mUnk_5698;
-    v7 = v5->func_02012dd0(v1->func_v29());
+    v7 = v5->GetActor(v1->func_v29());
     v7->SetPosition(GetPosition());
     v7->func_v33(v3);
     if (mEnabled != 0) {
@@ -486,11 +486,11 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     e = b->mUnk_1f40;
     c = b->func_v11(-1);
     if (e != NULL) {
-        f = e->mUnk_0c;
+        f = e->mActorCount;
         s32 g = (a->func_020441a8() >> 4) % a->func_02044e28();
         for (i = 0; i < f; i++) {
             s32 j = (i + g) % f;
-            CActor *k = e->func_02012de8(j);
+            CActor *k = e->GetActorTwin(j);
             if (k != NULL && k->mEnabled) {
                 Unk020031ac l = *k->GetPosition();
                 func_ov002_020f4d20_inline(l, *GetPosition());
@@ -703,8 +703,8 @@ s32 CActor::func_ov002_020f5544() {
 
     v1 = 0;
     v2 = data_ov002_021260e0->mUnk_1f40;
-    for (; v1 < v2->mUnk_0c; v1++) {
-        v3 = (CCommuPlayer *) v2->func_02012dd0(v1);
+    for (; v1 < v2->mActorCount; v1++) {
+        v3 = (CCommuPlayer *) v2->GetActor(v1);
         if (v3 && v3->mEnabled != 0) {
             v4 = v3->mUnk_7f4;
             if (v4 == 9) {

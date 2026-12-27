@@ -154,7 +154,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 3;
             break;
         case 3:
-            mUnk_10 = data_ov002_02126138.func_02012934(NULL, 1);
+            mUnk_10 = data_ov002_02126138.AddActor(NULL, 1);
             mUnk_10->SetPosition(a->func_v11(-1)->GetPosition());
             mUnk_10->SetData(mUnk_0c, 0);
             mUnk_10->func_ov002_020e71a8_inline(mUnk_60);
@@ -194,7 +194,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             mUnk_10->func_v5(2, 0);
             (a->func_v11(-1))->func_ov002_0210107c();
             a->func_v11(-1)->func_v5(1, 1);
-            a->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
+            a->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
             a->func_v11(-1)->SetFacingAngle(0x4000);
             data_ov002_0212981c.func_ov002_020ea78c(a->func_v11(-1)->GetPosition());
             data_ov002_02129858.func_ov002_020eb454(a->func_v11(-1)->GetPosition());
@@ -205,7 +205,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             a->mUnk_2184->func_0205a4f4(0);
             a->func_v11(-1)->mDrawImp.ClearAfterimages();
             a->func_v11(-1)->mDrawImp.ClearOutline();
-            a->func_v11(-1)->mHeightMotion.func_02013e78(0x1a000, 0, -0x3000, 0x333);
+            a->func_v11(-1)->mHeightMotion.StartAccelerated(0x1a000, 0, -0x3000, 0x333);
             a->func_v11(-1)->func_v5(0x100, 0);
             data_020b617c.func_0202208c(8);
             CFieldPlayer *v1 = a->func_v11(-1);
@@ -231,7 +231,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             if (a->func_v11(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            a->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
+            a->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
             a->func_v11(-1)->func_v5(0x200, 0);
             mUnk_08 = 0;
             mUnk_04 = 8;

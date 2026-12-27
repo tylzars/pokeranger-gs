@@ -72,7 +72,7 @@ s32 func_ov002_0211e628(s32 *a0) {
     if (v3 < 0) {
         return -1;
     }
-    return ((CFieldPlayer *) v2->func_02012dd0(v3))->mUnk_884;
+    return ((CFieldPlayer *) v2->GetActor(v3))->mUnk_884;
 }
 
 s32 func_ov002_0211e680(void) {
@@ -258,16 +258,16 @@ s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->mMover.mUnk_00 = 6;
-    v1->mMover.mUnk_3c = 0;
-    v1->mMover.mUnk_38 = 0;
+    v1->mMover.mMoveKind = 6;
+    v1->mMover.mMoveFrames = 0;
+    v1->mMover.mMoveFrameCount = 0;
     v1->func_v48(0);
     v1->func_v5(a0->mUnk_04, 0);
     return 0;
 }
 
 s32 func_ov002_0211ea54(CActor **a0) {
-    return (*a0)->mAnimPlayer.mUnk_04 == 0;
+    return (*a0)->mAnimPlayer.mCommandPos == 0;
 }
 
 s32 func_ov002_0211ea6c(struct Unkov002_0211e80c *a0) {
@@ -343,29 +343,29 @@ CActor *func_ov002_0211eb58(u32 a0) {
                 case 1:
                     v4 = v2->mUnk_1f38;
                     if (v4 != 0) {
-                        v1 = v4->func_02012e2c(a0);
+                        v1 = v4->FindActor(a0);
                     }
                     break;
                 case 2:
                     v5 = v2->mUnk_1f3c;
                     if (v5 != 0) {
-                        v1 = v5->func_02012e2c(a0);
+                        v1 = v5->FindActor(a0);
                     }
                     break;
                 case 3:
                     v6 = v2->mUnk_1f44;
                     if (v6 != 0) {
-                        v1 = v6->func_02012e2c(a0);
+                        v1 = v6->FindActor(a0);
                     }
                     break;
                 case 6:
-                    v1 = data_ov002_02129858.func_02012e2c(a0);
+                    v1 = data_ov002_02129858.FindActor(a0);
                     break;
                 case 0:
                 case 4:
                 case 5:
                 default:
-                    v1 = data_ov002_02126138.func_02012e2c((u16) a0 | 0x40000000);
+                    v1 = data_ov002_02126138.FindActor((u16) a0 | 0x40000000);
                     break;
             }
             break;
@@ -406,7 +406,7 @@ s32 func_ov002_0211ecd4(void) {
     s32 r = 0;
     CFieldTargetObject *v2 = v1->mUnk_7ac;
     if (v2) {
-        r = v1->func_ov002_020de514(data_ov002_021260e0->mUnk_1f38->func_02012dd0(v2->mUnk_85c));
+        r = v1->func_ov002_020de514(data_ov002_021260e0->mUnk_1f38->GetActor(v2->mUnk_85c));
     }
     return r;
 }
@@ -416,7 +416,7 @@ s32 func_ov002_0211ed1c(void) {
 
     v1 = data_ov002_021261ec.mUnk_7ac;
     if (v1 != 0) {
-        ((data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c)))->func_ov002_020fa110();
+        ((data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c)))->func_ov002_020fa110();
     }
     return 0;
 }

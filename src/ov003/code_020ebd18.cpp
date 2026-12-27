@@ -98,7 +98,7 @@ void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
 }
 
 static inline s32 func_ov003_020ebe90_inline(CActor *a0) {
-    return a0->mAnimPlayer.mUnk_2c;
+    return a0->mAnimPlayer.mHeight;
 }
 
 void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
@@ -141,18 +141,18 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
     }
     v5 = v4;
     v5->GetPosition();
-    if (v4->mHeightMotion.mUnk_04 + v4->mHeightMotion.mUnk_08 + func_ov003_020ebe90_inline(v4) < 0x60000) {
+    if (v4->mHeightMotion.mBaseHeight + v4->mHeightMotion.mOffset + func_ov003_020ebe90_inline(v4) < 0x60000) {
         v6 = v4;
         v7 = v6->GetPosition();
         v8 = v7->mUnk_00;
         v9 = v7->mUnk_04;
         sp0.mUnk_00 = v8;
         sp0.mUnk_04 = v9;
-        sp0.mUnk_00 = v8 + v4->mAnimPlayer.mUnk_24.mUnk_00;
-        sp0.mUnk_04 = v9 + v4->mAnimPlayer.mUnk_24.mUnk_04;
+        sp0.mUnk_00 = v8 + v4->mAnimPlayer.mOffset.mUnk_00;
+        sp0.mUnk_04 = v9 + v4->mAnimPlayer.mOffset.mUnk_04;
         v10 = mUnk_ec4;
         v10->SetPosition(&sp0);
-        v11 = 0x60000 - (v4->mHeightMotion.mUnk_04 + v4->mHeightMotion.mUnk_08 + func_ov003_020ebe90_inline(v4));
+        v11 = 0x60000 - (v4->mHeightMotion.mBaseHeight + v4->mHeightMotion.mOffset + func_ov003_020ebe90_inline(v4));
         v13 = mUnk_ed0->mUnk_4f0->mUnk_4e * 0x1000 >> 6;
         v14 = (((s64) v11 * 0x1000) / 0x60000);
         v15 = FX_Mul(v13, v14);
@@ -201,7 +201,7 @@ void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
 
 void Unkov003_020eb7c4::func_ov003_020ec0c0() {
     mUnk_eda = 0x1e;
-    mUnk_ec0->mHeightMotion.mUnk_04 = 0x100000;
+    mUnk_ec0->mHeightMotion.mBaseHeight = 0x100000;
     data_020b617c.func_0202208c(0x124);
 }
 
@@ -211,7 +211,7 @@ void Unkov003_020eb7c4::func_ov003_020ec0f0(s32 a1) {
     s32 v1;
 
     v1 = mUnk_eda;
-    mUnk_ec0->mHeightMotion.mUnk_04 = v1 * (v1 * v1) * 0x333;
+    mUnk_ec0->mHeightMotion.mBaseHeight = v1 * (v1 * v1) * 0x333;
     v2 = mUnk_ec0;
     v3 = 0xa - mUnk_eda;
     if (v3 < 0) {
@@ -388,7 +388,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec630(s32 a1) {
     mUnk_ec0 = v5;
     v5->mDrawImp.mScaleX = 0x1000;
     v5->mDrawImp.mScaleY = 0x1000;
-    mUnk_ec0->mHeightMotion.mUnk_04 = 0;
+    mUnk_ec0->mHeightMotion.mBaseHeight = 0;
     mUnk_ec0->mDrawImp.mPolygonId = 0x25;
     mUnk_ec0->mAlpha = 0x10;
     mUnk_ed9 = 1;
@@ -466,7 +466,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec814() {
         return 0;
     }
     if (mUnk_ed9 != 3) {
-        mUnk_ec0->mHeightMotion.mUnk_04 = 0;
+        mUnk_ec0->mHeightMotion.mBaseHeight = 0;
         v1 = mUnk_ec0;
         v1->mDrawImp.mScaleX = 0x1000;
         v1->mDrawImp.mScaleY = 0x1000;

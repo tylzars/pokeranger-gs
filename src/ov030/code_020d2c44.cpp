@@ -196,7 +196,7 @@ void CSignMemoInputState::func_v5(CSignMemoContext *a1) {
     }
     data_020b7b38.func_02041adc();
     v2 = &mUnk_10;
-    v2->func_02012868();
+    v2->ReleaseActors();
     a1->mUnk_18.DeleteData(mUnk_c80);
     data_020b4da4.func_0201da34();
     data_020bd32c.func_0205c43c(0xf, mUnk_c88);
@@ -287,7 +287,7 @@ s32 CSignMemoInputState::func_v9() {
     s32 v7;
 
     v1 = 0;
-    v2 = mUnk_10.func_02012dd0(1);
+    v2 = mUnk_10.GetActor(1);
     if (v2->mEnabled != 0) {
         v3 = gTouchInput.GetTouchPanel();
         v4 = gKeyInput.GetPadKey();
@@ -324,9 +324,9 @@ void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
     v1 = &mUnk_10;
     v1->func_v3(a2);
     for (v2 = 0; v2 < a2; v2++) {
-        mUnk_10.func_02012934(0, 1);
+        mUnk_10.AddActor(0, 1);
     }
-    v3 = mUnk_10.func_02012dd0(0);
+    v3 = mUnk_10.GetActor(0);
     if (v3) {
         v3->SetData((a1->mUnk_18.FindOrLoadData(0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
         v3->func_v5(1, 0);
@@ -338,7 +338,7 @@ void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
     }
     mUnk_28 = 0;
     mUnk_2c = 0;
-    v4 = mUnk_10.func_02012dd0(1);
+    v4 = mUnk_10.GetActor(1);
     if (!v4) {
         return;
     }
@@ -372,7 +372,7 @@ void CSignMemoInputState::func_v12() {
     if (v1 % 8 != 0) {
         return;
     }
-    v2 = mUnk_10.func_02012dd0(0);
+    v2 = mUnk_10.GetActor(0);
     v3 = v2->mAlpha;
     if (mUnk_28 == 0) {
         v4 = v3 + 1;
@@ -456,7 +456,7 @@ void CSignMemoInputState::func_v14() {
         return;
     }
     v3 = data_020bd37c.func_0205f25c(v2);
-    v4 = mUnk_10.func_02012dd0(2);
+    v4 = mUnk_10.GetActor(2);
     if (!v4) {
         return;
     }
@@ -478,14 +478,14 @@ void CSignMemoInputState::func_v15() {
     CActor *v5;
     Unk020031ac sp0;
 
-    v1 = mUnk_10.func_02012dd0(2);
+    v1 = mUnk_10.GetActor(2);
     v2 = v1->GetPosition();
     v3 = v2->mUnk_00;
     v4 = v2->mUnk_04;
     sp0.mUnk_00 = v3;
     sp0.mUnk_04 = v4;
-    sp0.mUnk_00 = v3 + v1->mAnimPlayer.mUnk_24.mUnk_00;
-    sp0.mUnk_04 = v4 + v1->mAnimPlayer.mUnk_24.mUnk_04;
-    v5 = mUnk_10.func_02012dd0(3);
+    sp0.mUnk_00 = v3 + v1->mAnimPlayer.mOffset.mUnk_00;
+    sp0.mUnk_04 = v4 + v1->mAnimPlayer.mOffset.mUnk_04;
+    v5 = mUnk_10.GetActor(3);
     v5->SetPosition(&sp0);
 }

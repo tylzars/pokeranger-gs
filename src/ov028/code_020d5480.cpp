@@ -12,9 +12,9 @@ void CDemoActor::func_ov028_020d548c(s32 a1) {
     v1 = mFacingAngle;
     func_v5(a1, 0);
     SetFacingAngle(v1);
-    mMover.mUnk_00 = 6;
-    mMover.mUnk_3c = 0;
-    mMover.mUnk_38 = 0;
+    mMover.mMoveKind = 6;
+    mMover.mMoveFrames = 0;
+    mMover.mMoveFrameCount = 0;
     mUnk_1d4 = 1;
 }
 
@@ -23,7 +23,7 @@ static inline CActorDLCell *func_ov028_020d54d8_inline2(struct ActorCellBank *a0
 }
 
 static inline s32 func_ov028_020d54d8_inline(CDemoActor *a0) {
-    return a0->mAnimPlayer.mUnk_2c;
+    return a0->mAnimPlayer.mHeight;
 }
 
 void CDemoActor::func_v3() {
@@ -52,22 +52,22 @@ void CDemoActor::func_v3() {
         if (!v2) {
             return;
         }
-        v3 = mAnimPlayer.mUnk_22;
+        v3 = mAnimPlayer.mCellIndex;
         v5 = func_ov028_020d54d8_inline2(v2, v3);
         v6 = v2->mPlainCells ? v2->mPlainCells[v3] : 0;
         if (!v5) {
             return;
         }
         v7 = GetPosition();
-        v8 = v7->mUnk_00 + mAnimPlayer.mUnk_24.mUnk_00 >> 0xc;
-        v9 = v7->mUnk_04 + mAnimPlayer.mUnk_24.mUnk_04 -
-                 (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 + func_ov028_020d54d8_inline(this)) >>
+        v8 = v7->mUnk_00 + mAnimPlayer.mOffset.mUnk_00 >> 0xc;
+        v9 = v7->mUnk_04 + mAnimPlayer.mOffset.mUnk_04 -
+                 (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov028_020d54d8_inline(this)) >>
              0xc;
         mDrawImp.UpdateDrawParams(v8, v9, GetSortKey(), v5, v6, mElapsedFrames);
         v10 = mDrawImp.mScaleX;
         func_ov028_020d5664(&mUnk_200, v8, v9, v10, v5, GetSortKey());
         v11 = mAlpha;
-        v12 = mAnimPlayer.mUnk_48;
+        v12 = mAnimPlayer.mAlpha;
         if (v11 < 0x1f) {
             v13 = v12 * v11;
             v12 = v13 / 0x1f;

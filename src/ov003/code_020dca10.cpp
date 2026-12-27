@@ -107,7 +107,7 @@ void CCapturePichuSupportBigIcon::func_ov003_020dca24() {
     if (v1 == 0) {
         return;
     }
-    v2 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
+    v2 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     v3 = mUnk_1e4 - v1;
     mUnk_1e4 = v3;
     v4 = v2 + v3;
@@ -117,7 +117,7 @@ void CCapturePichuSupportBigIcon::func_ov003_020dca24() {
     } else if (v4 > 0x28000) {
         v4 = (v4 - 0x28000 >> 1) + 0x28000;
     }
-    mHeightMotion.mUnk_04 = v4;
+    mHeightMotion.mBaseHeight = v4;
 }
 
 s32 CCapturePichuSupportBigIcon::func_ov003_020dca70() {
@@ -137,7 +137,7 @@ void CCapturePichuSupportBigIcon::Disable() {
     a0->SetPositionAndHeight(0xc0000, 0xf0000, 0);
     a0->mDrawImp.mScaleX = 0x1000;
     a0->mDrawImp.mScaleY = 0x1000;
-    a0->mHeightMotion.func_02013d90(0, 0, 0);
+    a0->mHeightMotion.StartJump(0, 0, 0);
     a0->mUnk_1e8 = 0;
     a0->mUnk_1d8 = 0;
     a0->CActor::func_v2(1);

@@ -78,17 +78,17 @@ s32 CSkyShotObjectManage::func_ov003_02111d68() {
     CSkyShotObject *v4;
     u32 v5;
 
-    v1 = (s32) mUnk_08;
+    v1 = (s32) mActors;
     if (v1 == 0) {
         return v1;
     }
-    v2 = mUnk_04;
+    v2 = mCapacity;
     v3 = 0;
     if (v3 >= v2) {
         return v2;
     }
     do {
-        v4 = (CSkyShotObject *) func_02012934(0, 1);
+        v4 = (CSkyShotObject *) AddActor(0, 1);
         v4->mUsesFixedSortKey = 1;
         v4->mFixedSortKey = 0xb80;
         v4->mDrawImp.mPolygonId = 2;
@@ -96,7 +96,7 @@ s32 CSkyShotObjectManage::func_ov003_02111d68() {
         v4->Disable();
         v4->mUnk_08 = v3 | 0x20000000;
         v4->mUnk_1d8 = &data_ov003_02122cd8[2];
-        v5 = mUnk_04;
+        v5 = mCapacity;
         v3++;
     } while (v3 < v5);
     return v5;
@@ -110,8 +110,8 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e08() {
     u32 v2;
     CSkyShotObject *v4;
 
-    for (v2 = 0; v2 < mUnk_04; v2++) {
-        v4 = (CSkyShotObject *) mUnk_08[v2];
+    for (v2 = 0; v2 < mCapacity; v2++) {
+        v4 = (CSkyShotObject *) mActors[v2];
         if (v4 && !v4->mEnabled) {
             return v4;
         }
@@ -150,9 +150,9 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
     struct Unk020031ac sp4;
 
     v2 = a2.mUnk_04;
-    if (mUnk_08) {
-        for (v4 = 0; v4 < mUnk_04; v4++) {
-            v5 = (CSkyShotObject *) mUnk_08[v4];
+    if (mActors) {
+        for (v4 = 0; v4 < mCapacity; v4++) {
+            v5 = (CSkyShotObject *) mActors[v4];
             if (v5 && !v5->mEnabled) {
                 v6 = &mUnk_18[a4];
                 v5->func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);

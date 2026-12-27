@@ -88,19 +88,19 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
     CFieldCompanionState *v5;
     s32 v6;
     s32 v7;
-    Unk02012f04_2 sp8;
+    ActorIterator sp8;
     Unk020031ac sp0;
 
     func_ov002_020eab28(a1);
     mUnk_14 = 1;
     mUnk_28 = 1;
-    sp8.func_02012f04(this);
-    v1 = sp8.mUnk_04 >= 0;
+    sp8.Init(this);
+    v1 = sp8.mIndex >= 0;
     if (v1 == 0) {
         return v1;
     }
     do {
-        v4 = (CFieldPokemon *) sp8.func_02012f54();
+        v4 = (CFieldPokemon *) sp8.Next();
         v5 = (CFieldCompanionState *) v4->mUnk_804;
         v4->func_ov002_020fb074();
         v4->SetPosition(a1);
@@ -116,7 +116,7 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
                 v4->func_v5(2, 0);
             }
         }
-        v7 = sp8.mUnk_04 >= 0;
+        v7 = sp8.mIndex >= 0;
     } while (v7 != 0);
     return v7;
 }
@@ -131,15 +131,15 @@ s32 CActorManage::func_ov002_020ea8c0(s32 a1, s32 a2) {
     s32 v3;
     CFieldPokemon *v5;
     s32 v6;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
     v1 = a2;
     v2 = -1;
-    sp0.func_02012f04(this);
-    v3 = sp0.mUnk_04 >= 0;
+    sp0.Init(this);
+    v3 = sp0.mIndex >= 0;
     if (v3 != 0) {
         do {
-            v5 = CFieldPartyManage::func_02012f54(&sp0);
+            v5 = CFieldPartyManage::Next(&sp0);
             if (a1 == v5->mUnk_85c) {
                 if (v1 <= 0) {
                     v2 = v5->mUnk_08;
@@ -147,7 +147,7 @@ s32 CActorManage::func_ov002_020ea8c0(s32 a1, s32 a2) {
                 }
                 v1--;
             }
-            v6 = sp0.mUnk_04 >= 0;
+            v6 = sp0.mIndex >= 0;
         } while (v6 != 0);
     }
     return v2;
@@ -195,17 +195,17 @@ s32 CFieldPartyManage::func_ov002_020eaa3c(s32 a1) {
     s32 v6;
     u32 v7;
 
-    v1 = (s32) mUnk_08;
+    v1 = (s32) mActors;
     if (v1 == 0) {
         return v1;
     }
-    v2 = mUnk_04;
+    v2 = mCapacity;
     v3 = 0;
     if (v3 >= v2) {
         return v2;
     }
     do {
-        v4 = ((CFieldPokemon **) mUnk_08)[v3];
+        v4 = ((CFieldPokemon **) mActors)[v3];
         if (v4 && v4->mEnabled != 0) {
             v5 = (CFieldCompanionState *) v4->mUnk_804;
             v6 = (v5->mUnk_130 & 0x10) != 0;
@@ -218,7 +218,7 @@ s32 CFieldPartyManage::func_ov002_020eaa3c(s32 a1) {
                 v4->func_v2(a1);
             }
         }
-        v7 = mUnk_04;
+        v7 = mCapacity;
         v3++;
     } while (v3 < v7);
     return v7;
@@ -238,7 +238,7 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
     s32 w;
     s32 n;
     u16 a;
-    s32 c = mUnk_0c;
+    s32 c = mActorCount;
 
     if (c == 0) {
         return;
@@ -304,11 +304,11 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
     l = n;
     w = 0;
 
-    Unk02012f04_2 it;
+    ActorIterator it;
 
-    it.func_02012f04(this);
-    while (it.func_02012f04_inline()) {
-        CFieldCompanionState *e = (CFieldCompanionState *) (CFieldPartyManage::func_02012f54(&it))->mUnk_804;
+    it.Init(this);
+    while (it.Init_inline()) {
+        CFieldCompanionState *e = (CFieldCompanionState *) (CFieldPartyManage::Next(&it))->mUnk_804;
 
         if (e == NULL) {
             continue;
@@ -416,17 +416,17 @@ void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
     CFieldPokemon *v8;
     CFieldCompanionState *v9;
     CActor *v10;
-    Unk02012f04_2 sp4;
+    ActorIterator sp4;
 
     mUnk_18 = a1;
     v1 = a1;
     mUnk_1c = a2;
     if ((a2 & 1) != 0) {
-        sp4.func_02012f04(this);
-        v2 = sp4.mUnk_04 >= 0;
+        sp4.Init(this);
+        v2 = sp4.mIndex >= 0;
         if (v2 != 0) {
             do {
-                v4 = CFieldPartyManage::func_02012f54(&sp4);
+                v4 = CFieldPartyManage::Next(&sp4);
                 v5 = (CFieldCompanionState *) v4->mUnk_804;
                 if (v5) {
                     v5->mUnk_12c = mUnk_18;
@@ -439,7 +439,7 @@ void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
                         v4->func_ov002_020fb074();
                     }
                 }
-                v7 = sp4.mUnk_04 >= 0;
+                v7 = sp4.mIndex >= 0;
             } while (v7 != 0);
         }
         if (mUnk_18 == 0) {
@@ -477,8 +477,8 @@ s32 CFieldPartyManage::func_ov002_020eb1e8() {
     CFieldCompanionState *v9;
     s32 v10;
     CFieldCompanionState *v11;
-    Unk02012f04_2 sp8;
-    Unk02012f04_2 sp0;
+    ActorIterator sp8;
+    ActorIterator sp0;
 
     v1 = mUnk_1c;
     if (v1 == 0) {
@@ -486,15 +486,15 @@ s32 CFieldPartyManage::func_ov002_020eb1e8() {
     }
     if (mUnk_18 == 1) {
         if ((v1 & 1) != 0) {
-            sp8.func_02012f04(this);
-            v2 = sp8.mUnk_04 >= 0;
+            sp8.Init(this);
+            v2 = sp8.mIndex >= 0;
             if (v2 != 0) {
                 do {
-                    v4 = (CFieldCompanionState *) (CFieldPartyManage::func_02012f54(&sp8))->mUnk_804;
+                    v4 = (CFieldCompanionState *) (CFieldPartyManage::Next(&sp8))->mUnk_804;
                     if (v4 && (v4->mUnk_130 & 2) == 0) {
                         return 1;
                     }
-                    v5 = sp8.mUnk_04 >= 0;
+                    v5 = sp8.mIndex >= 0;
                 } while (v5 != 0);
             }
         }
@@ -507,15 +507,15 @@ s32 CFieldPartyManage::func_ov002_020eb1e8() {
         }
     } else {
         if ((v1 & 1) != 0) {
-            sp0.func_02012f04(this);
-            v7 = sp0.mUnk_04 >= 0;
+            sp0.Init(this);
+            v7 = sp0.mIndex >= 0;
             if (v7 != 0) {
                 do {
-                    v9 = (CFieldCompanionState *) (CFieldPartyManage::func_02012f54(&sp0))->mUnk_804;
+                    v9 = (CFieldCompanionState *) (CFieldPartyManage::Next(&sp0))->mUnk_804;
                     if (v9 && (v9->mUnk_130 & 1) == 0) {
                         return 1;
                     }
-                    v10 = sp0.mUnk_04 >= 0;
+                    v10 = sp0.mIndex >= 0;
                 } while (v10 != 0);
             }
         }

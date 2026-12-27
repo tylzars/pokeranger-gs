@@ -81,7 +81,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
                 if (ComputeApproxLength(v7->mUnk_00 - v5->mUnk_00, v7->mUnk_04 - v5->mUnk_04) <= mUnk_86c << 0xc) {
                     mUnk_924 = 0;
                     mUnk_928 = 1;
-                    mHeightMotion.mUnk_04 = mUnk_864 << 0xc;
+                    mHeightMotion.mBaseHeight = mUnk_864 << 0xc;
                     func_v35(-1);
                     pD->func_0202208c(0x1c2);
                 }
@@ -94,13 +94,13 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     if (func_v38() != 0) {
         return;
     }
-    v8 = (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 >> 0xc) - mUnk_868 * v2;
+    v8 = (mHeightMotion.mBaseHeight + mHeightMotion.mOffset >> 0xc) - mUnk_868 * v2;
     if (v8 <= 0) {
-        mHeightMotion.mUnk_04 = 0;
+        mHeightMotion.mBaseHeight = 0;
         func_v33(0x1e5);
         return;
     }
-    mHeightMotion.mUnk_04 = v8 << 0xc;
+    mHeightMotion.mBaseHeight = v8 << 0xc;
     if (v8 >= 0x20) {
         return;
     }

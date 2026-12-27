@@ -359,7 +359,7 @@ CActor *UnkStruct_02029a00::func_0202a30c() {
         mUnk_2ac = v1 + 1;
         return v2;
     }
-    return mUnk_298.func_02012934(0, 1);
+    return mUnk_298.AddActor(0, 1);
 }
 
 s32 UnkStruct_02029a00::func_0202a34c(s32 a1, s32 a2) {

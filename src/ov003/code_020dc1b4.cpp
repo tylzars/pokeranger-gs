@@ -102,13 +102,13 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
             }
             break;
         case 3:
-            if (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 >= 0x28000) {
+            if (mHeightMotion.mBaseHeight + mHeightMotion.mOffset >= 0x28000) {
                 func_v5(2, 0);
             }
             if (!func_ov003_020dc3b0_inline()) {
                 b8.mUnk_00 = GetPosition()->mUnk_00;
                 b8.mUnk_04 = 0xb0000;
-                mMover.func_020139a0(&b8, 0xa);
+                mMover.StartMoveByFrames(&b8, 0xa);
                 mUnk_1dc = 0xc;
             }
             break;
@@ -122,7 +122,7 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
         case 4:
             if (func_ov003_020dc96c(GetPosition()) == 1) {
                 func_v5(1, 0);
-                mHeightMotion.func_02013d90(0x8000, 0x14, 0);
+                mHeightMotion.StartJump(0x8000, 0x14, 0);
                 data_020b617c.func_020220cc(0xac, 0x40);
                 mUnk_1d8 |= 2;
                 mUnk_1e0 = 0;
@@ -163,9 +163,9 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
             if (mAnimPlayer.func_ov003_020efebc_inline() == 1) {
                 b0.mUnk_00 = 0x80000;
                 b0.mUnk_04 = 0x60000;
-                mMover.func_020139a0(&b0, 0x2d);
+                mMover.StartMoveByFrames(&b0, 0x2d);
                 data_020b617c.func_0202208c(0x171);
-                mHeightMotion.func_02013d90(0x40000, 0x2d, 0);
+                mHeightMotion.StartJump(0x40000, 0x2d, 0);
                 mUnk_1e0 = 0;
                 mUnk_1dc = 8;
             }

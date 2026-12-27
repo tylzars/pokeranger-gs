@@ -125,11 +125,11 @@ void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {
     }
     v1 = b0.mUnk_04;
     v2 = b0.mUnk_00;
-    mMover.mUnk_00 = 0;
-    mMover.mUnk_04.mUnk_00 = v2;
-    mMover.mUnk_04.mUnk_04 = v1;
-    mMover.mUnk_3c = 0;
-    mMover.mUnk_38 = 0;
+    mMover.mMoveKind = MOVER_KIND_NONE;
+    mMover.mPosition.mUnk_00 = v2;
+    mMover.mPosition.mUnk_04 = v1;
+    mMover.mMoveFrames = 0;
+    mMover.mMoveFrameCount = 0;
     func_ov003_02115e80(&b0);
 }
 
@@ -149,7 +149,7 @@ void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
     if (a3 != 0) {
         b0.mUnk_00 = v1 - (mUnk_22c >> 1 << 0xc);
     }
-    mMover.func_020139a0(&b0, a2);
+    mMover.StartMoveByFrames(&b0, a2);
 }
 
 s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {

@@ -75,7 +75,7 @@ void CFieldPlayer::func_v2(s32 a1) {
                 func_v5(8, 0);
                 mUnk_830 = 0;
             }
-        } else if (mAnimId == 8 && func_ov002_020fffb4_inline_j(mAnimPlayer.mUnk_04)) {
+        } else if (mAnimId == 8 && func_ov002_020fffb4_inline_j(mAnimPlayer.mCommandPos)) {
             func_v5(1, 0);
         } else {
             mUnk_830 = 0;
@@ -152,9 +152,9 @@ static inline s32 abs0210026c(s32 a) {
     return a < 0 ? -a : a;
 }
 inline void CFieldPlayer::func_ov002_0210026c_set(s32 a1, s32 a2) {
-    mMover.mUnk_00 = 1;
-    mMover.mUnk_14.mUnk_00 = a1;
-    mMover.mUnk_14.mUnk_04 = a2;
+    mMover.mMoveKind = MOVER_KIND_INSTANT;
+    mMover.mGoal.mUnk_00 = a1;
+    mMover.mGoal.mUnk_04 = a2;
 }
 
 void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, s32 a3, s32 a4, s32 a5) {
@@ -273,7 +273,7 @@ s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
     Unk020031ac *p = GetPosition();
 
     d = mUnk_83c;
-    y = p->mUnk_04 - (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08);
+    y = p->mUnk_04 - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     x = p->mUnk_00;
     switch (d) {
         case 0:
@@ -296,7 +296,7 @@ s32 CFieldPlayer::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if (mUnk_83c < 0) {
             if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
-                a1->mUnk_22b8 != 11 && data_ov002_0212981c.mUnk_0c != 0) {
+                a1->mUnk_22b8 != 11 && data_ov002_0212981c.mActorCount != 0) {
                 switch (mUnk_7f4) {
                     case 0:
                     case 1:
@@ -354,7 +354,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
         if (d > 0) {
             mUnk_1d8.func_0204f3a8(d + 100);
         }
-        mHeightMotion.mUnk_04 = 0;
+        mHeightMotion.mBaseHeight = 0;
         CMapPlacementDataLayerFloorAttribute *m =
             (CMapPlacementDataLayerFloorAttribute *) g->mUnk_1f74.func_0203fdd8(8);
         s32 n = 0;
@@ -486,7 +486,7 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
         }
     }
     SetPositionXY(GetPosition()->mUnk_00, sp1c.mUnk_04);
-    mHeightMotion.mUnk_04 = a7;
+    mHeightMotion.mBaseHeight = a7;
     sp14.mUnk_00 = 0;
     sp14.mUnk_04 = -a7;
     v4->mUnk_b0.func_ov002_020d3bb0(sp14, 0x200000);

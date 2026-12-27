@@ -202,7 +202,7 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
 
 void CCommuPlayer::StartMoveBySpeed(struct Unk020031ac *param_1, s32 a2) {
     CCommuPlayer *a0 = this;
-    a0->mMover.func_020139d8(param_1, a2);
+    a0->mMover.StartMoveBySpeed(param_1, a2);
     a0->func_v5(2, 0);
     a0->mUnk_7f4 = 0xa;
 }

@@ -123,10 +123,10 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
                 mUnk_00.func_v5(1, 0);
             }
             if (v2.mUnk_04 != mUnk_00.GetPosition()->mUnk_04) {
-                mUnk_00.mMover.func_020139a0(&v2, 5);
+                mUnk_00.mMover.StartMoveByFrames(&v2, 5);
                 v2.mUnk_00 = v2.mUnk_00 - 0x8000;
                 v2.mUnk_04 = v2.mUnk_04 + 0x8000;
-                mUnk_1d4.mMover.func_020139a0(&v2, 5);
+                mUnk_1d4.mMover.StartMoveByFrames(&v2, 5);
             }
         }
         mUnk_00.func_v2(a1);
@@ -146,9 +146,9 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
                 v8 = mUnk_750.GetPosition()->mUnk_04;
                 v5.mUnk_00 = v3;
                 v5.mUnk_04 = v8;
-                mUnk_750.mMover.func_020139a0(&v5, 5);
+                mUnk_750.mMover.StartMoveByFrames(&v5, 5);
                 v5.mUnk_00 = v4;
-                mUnk_924.mMover.func_020139a0(&v5, 5);
+                mUnk_924.mMover.StartMoveByFrames(&v5, 5);
             }
         }
         mUnk_750.func_v2(a1);
@@ -173,7 +173,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
             mUnk_af8.func_v5(1, 0);
         }
         if (v6.mUnk_04 != mUnk_af8.GetPosition()->mUnk_04) {
-            mUnk_af8.mMover.func_020139a0(&v6, 5);
+            mUnk_af8.mMover.StartMoveByFrames(&v6, 5);
         }
     }
     mUnk_af8.func_v2(a1);

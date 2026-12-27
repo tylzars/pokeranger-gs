@@ -84,7 +84,7 @@ struct CommandListBuffer : public CommandListWriter {
     void InitWriter();
     void Finish();
     void Send(s32 a1);
-    void func_02013568(struct Unk02013568Y *a1, class CCellData *a2, s32 a3);
+    void SetTextureAddresses(struct Unk02013568Y *a1, class CCellData *a2, s32 a3);
     /* 14 */ u32 *mBuffer;
     /* 18 */ s32 mBufferSize;
     /* 1c */ s32 mListSize;

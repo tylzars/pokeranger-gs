@@ -74,7 +74,7 @@ struct Unk02012934 {
     /* 008 */ s32 mUnk_08;
     /* 00c */ u8 pad_0c[0x10];
     /* 01c */ s32 mUnk_1c;
-    /* 020 */ UnkStruct_020126e4 mUnk_20;
+    /* 020 */ CellAnimPlayer mUnk_20;
     /* 0b0 */ u8 pad_b0[0x74];
     /* 124 */ u16 mUnk_124;
     /* 126 */ u8 pad_126[0x2];

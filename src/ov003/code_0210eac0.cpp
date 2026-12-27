@@ -48,15 +48,15 @@ void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
     mUnk_48 = 0;
     mUnk_40 = 0;
     mUnk_b0 = 0;
-    if (!mUnk_08) {
+    if (!mActors) {
         return;
     }
     v1 = a1->FindOrLoadData(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
     mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mPalette.mPalette, 0);
     v2 = 0;
-    for (; v2 < mUnk_04; v2++) {
-        func_02012934(0, 1);
-        v3 = (CSkyEnvEffect *) mUnk_08[v2];
+    for (; v2 < mCapacity; v2++) {
+        AddActor(0, 1);
+        v3 = (CSkyEnvEffect *) mActors[v2];
         v3->SetData(v1, 0);
         v3->mUsesFixedSortKey = 1;
         v3->func_v5(1, 0);
@@ -133,9 +133,9 @@ void CSkyEnvEffectManage::func_ov003_0210ee84() {
 CSkyEnvEffect *CSkyEnvEffectManage::func_ov003_0210eee4() {
     u32 v2;
 
-    for (v2 = 0; v2 < mUnk_04; v2++) {
-        if (mUnk_08[v2]->mEnabled == 0) {
-            return (((CSkyEnvEffect **) mUnk_08)[v2]);
+    for (v2 = 0; v2 < mCapacity; v2++) {
+        if (mActors[v2]->mEnabled == 0) {
+            return (((CSkyEnvEffect **) mActors)[v2]);
         }
     }
     return 0;

@@ -100,11 +100,11 @@ void CWaterContext::func_ov023_020d09d8() {
         v1->func_v4(this);
     }
     v2 = mUnk_1864;
-    v2->func_02012868();
+    v2->ReleaseActors();
     v3 = mUnk_1868;
-    v3->func_02012868();
+    v3->ReleaseActors();
     v4 = mUnk_186c;
-    v4->func_02012868();
+    v4->ReleaseActors();
     mUnk_1814.Release();
     mUnk_1878.func_ov023_020d7ea8();
     mUnk_994.func_ov023_020d5f94();

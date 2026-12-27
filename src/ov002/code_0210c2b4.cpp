@@ -67,19 +67,19 @@ void CCommuPokemonManage::func_ov002_0210c334(s32 a1, CCommuDataManager *a2) {
     CCommuPokemon *v6;
     s32 v8;
     s32 v9;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
     v1 = data_020b874c.mUnk_01;
-    sp0.func_02012f04(&data_ov002_0212c590);
+    sp0.Init(&data_ov002_0212c590);
     v2 = 0;
-    if (v2 >= mUnk_0c) {
+    if (v2 >= mActorCount) {
         return;
     }
     s32 v3 = v1 * 3;
     v4 = v1 + 1;
     s32 v5 = v4 * 3;
     do {
-        v6 = (CCommuPokemon *) sp0.func_02012f54();
+        v6 = (CCommuPokemon *) sp0.Next();
         if (v6 && v6->mEnabled != 0) {
             v8 = (u16) v6->mUnk_08;
             if (v3 <= v8 && v8 < v5) {
@@ -95,7 +95,7 @@ void CCommuPokemonManage::func_ov002_0210c334(s32 a1, CCommuDataManager *a2) {
             v6->func_ov002_020fb5a0(a1);
         }
         v2++;
-    } while (v2 < mUnk_0c);
+    } while (v2 < mActorCount);
 }
 
 void CCommuPokemonManage::func_ov002_0210c444(s32 a1, CCommuDataManager *a2) {
@@ -103,12 +103,12 @@ void CCommuPokemonManage::func_ov002_0210c444(s32 a1, CCommuDataManager *a2) {
     CFieldWildPokemon *v2;
     u16 v3;
     s32 v4;
-    Unk02012f04_2 sp0;
+    ActorIterator sp0;
 
-    sp0.func_02012f04(&data_ov002_0212c590);
+    sp0.Init(&data_ov002_0212c590);
     v1 = 0;
-    for (; v1 < mUnk_0c; v1++) {
-        v2 = CFieldWildPokemonManage::func_02012f54(&sp0);
+    for (; v1 < mActorCount; v1++) {
+        v2 = CFieldWildPokemonManage::Next(&sp0);
         if (v2) {
             v3 = v2->mUnk_08;
             if (data_020b874c.mUnk_9bc[v3 / 3].mUnk_04 != 0) {
@@ -257,7 +257,7 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
 
             v.mUnk_00 = q->mUnk_08 << 12;
             v.mUnk_04 = y;
-            a2->mMover.func_020139a0(&v, 180);
+            a2->mMover.StartMoveByFrames(&v, 180);
             a2->mUnk_80c = 2;
             a2->func_v48(2);
             break;
