@@ -61,22 +61,16 @@
 #include "main/code_0200e724.h"
 #include "main/code_0204fea8.h"
 #include "ov003/code_020da4c8.h"
-
 #include "fx_sincos.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02010668.h"
 
-CNCGRFile data_ov003_0211e5bc;
-
-typedef s32 (*FN)(...);
-
-const s32 data_ov003_0211966c[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
-const s32 data_ov003_02119688[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
 struct Unkov003_020e6be4Z data_ov003_0211e57c;
+CNCGRFile data_ov003_0211e5bc;
 u8 data_ov003_0211e5d8[128];
 CNCLRFile data_ov003_0211e5a0;
 
-extern u8 data_ov003_0211e5d8[];
+typedef s32 (*FN)(...);
 
 static inline void func_ov003_020e69f0_inline(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
                                               s32 a6, s32 a7, u32 a8) {
@@ -136,159 +130,3 @@ void func_ov003_020e6be4(void) {
     data_ov003_0211e5a0.func_02002150();
     data_ov003_0211e57c.mUnk_08 = 0;
 }
-
-void CCaptureStylerChargePoint::func_ov003_020e6c58(s32 a1) {
-    u32 v1;
-
-    mUnk_04 = 0x801;
-    v1 = mUnk_1c + 1;
-    mUnk_1c = v1;
-    if (v1 >= 7) {
-        mUnk_1c = 0;
-    }
-    mUnk_18 = 0x1000;
-    if (a1 == 1) {
-        mUnk_18 = data_ov003_0211966c[mUnk_1c];
-    } else if (a1 >= 2) {
-        mUnk_18 = data_ov003_02119688[mUnk_1c];
-    }
-    data_020ab4a0.func_0200ce9c(this);
-}
-
-s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020031ac *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    G3_RestoreMtx(0);
-    v1 = mUnk_10;
-    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
-    v2 = mUnk_18;
-    v3 = mUnk_14;
-    v4 = (s32) (((s64) v2 * v3 + 0x800) >> 12);
-    G3_Scale(v4, v4, 0x1000);
-    return 1;
-}
-
-void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
-    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
-    MI_SendGXCommand(3, data_ov003_0211e5d8, data_ov003_0211e57c.mUnk_00);
-    if (!a1) {
-        return;
-    }
-    a1->func_v0();
-}
-
-void CCaptureDeltaChargePoint::func_ov003_020e6d94() {
-    s32 v1;
-
-    mUnk_04 = 0x801;
-    mUnk_1c += 0x800;
-    mUnk_14 = FX_SinCosTable_[(mUnk_1c >> 4) * 2];
-    v1 = FX_SinCosTable_[(mUnk_1c >> 4) * 2 + 1];
-    mUnk_18 = v1;
-    data_020ab4a0.func_0200ce9c(this);
-}
-
-s32 CCaptureDeltaChargePoint::func_v2(s32 a1, Unk020031ac *a2) {
-    s32 v1;
-
-    G3_RestoreMtx(0);
-    v1 = mUnk_10;
-    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
-    G3_Scale(0x1000, 0x800, 0x1000);
-    return 3;
-}
-
-void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
-    s32 v4;
-    s32 v5;
-    s32 v2;
-
-    reg_G3_TEXIMAGE_PARAM = 0x40000000;
-    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
-    v2 = mUnk_1c >> 4 << 1;
-    G3_RotZ(FX_SinCosTable_[v2], FX_SinCosTable_[v2 + 1]);
-    v4 = SIN_OF_ANGLE(0x5300);
-    v5 = COS_OF_ANGLE(0x5300);
-    for (s32 v3 = 0; v3 < 3; v3++) {
-        G3_Begin(0);
-        G3_Color(0x7fff);
-        G3_Vtx(0, 0, 1);
-        G3_Color(0x3ff);
-        G3_VtxXY(0x18, 6);
-        reg_G3_VTX_XY = -0x5ffe8;
-        G3_End();
-        G3_RotZ(v4, v5);
-    }
-    G3_PopMtx(0);
-    if (!a1) {
-        return;
-    }
-    a1->func_v0();
-}
-
-void UnkStruct_020dce30::func_ov003_020e6f5c(Unk02010668 *a1) {
-    mUnk_10.func_02010668(a1, 0);
-    mUnk_10.func_v5(2, 1);
-    mUnk_10.mUnk_128 = 1;
-    mUnk_10.mUnk_130 = 0x801;
-}
-
-void UnkStruct_020dce30::func_ov003_020e6f9c(s32 a1) {
-    mUnk_0c = a1;
-    mUnk_10.mUnk_148.mUnk_21 = a1;
-}
-
-void UnkStruct_020dce30::func_ov003_020e6fa8(s32 a1, s32 a2) {
-    mUnk_04 = a1;
-    mUnk_08 = a2;
-}
-
-void UnkStruct_020dce30::func_ov003_020e6fb0(s32 a1) {
-    mUnk_10.func_v2(a1);
-}
-
-void UnkStruct_020dce30::func_ov003_020e6fc4(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-
-    v1 = mUnk_00;
-    mUnk_10.mUnk_148.mUnk_18 = v1;
-    mUnk_10.mUnk_148.mUnk_1c = v1;
-    v2 = a1;
-    mUnk_1e4.mUnk_14 = mUnk_00;
-    if (!data_ov003_0211e224->func_ov003_020d40cc()) {
-        v2 = 0;
-    }
-    switch (v2) {
-        case 0:
-            mUnk_10.func_v9(mUnk_04, mUnk_08);
-            mUnk_10.func_v3();
-            break;
-        case 1:
-            v5 = mUnk_08;
-            mUnk_1e4.mUnk_0c = mUnk_04;
-            mUnk_1e4.mUnk_10 = v5;
-            mUnk_1e4.func_ov003_020e6c58(v2);
-            break;
-        case 2:
-            v6 = mUnk_08;
-            mUnk_1e4.mUnk_0c = mUnk_04;
-            mUnk_1e4.mUnk_10 = v6;
-            mUnk_1e4.func_ov003_020e6c58(v2);
-            break;
-        case 3:
-            v7 = mUnk_08;
-            mUnk_1e4.mUnk_0c = mUnk_04;
-            mUnk_1e4.mUnk_10 = v7;
-            mUnk_1e4.func_ov003_020e6c58(v2);
-            break;
-    }
-}
-
-typedef s32 (*FN)(...);

@@ -1952,7 +1952,7 @@ _ZN17Unkov003_0211926419func_ov003_0211929cEP11Unk02009064 kind:function(arm,siz
 _ZN17Unkov003_0211926419func_ov003_021193dcEv kind:function(arm,size=0x18) addr:0x021193dc
 _ZN17Unkov003_0211926419func_ov003_021193f4Ei kind:function(arm,size=0x194) addr:0x021193f4
 _ZN17Unkov003_0211926419func_ov003_02119588Ev kind:function(arm,size=0x30) addr:0x02119588
-@6279 kind:data(any) addr:0x021195b8 local
+@6792 kind:data(any) addr:0x021195b8 local
 @8443 kind:data(any) addr:0x021195d0 local
 data_ov003_021195e0 kind:data(any) addr:0x021195e0
 data_ov003_021195e8 kind:data(any) addr:0x021195e8
@@ -2002,7 +2002,7 @@ __sinit_code_021199f4.cpp kind:function(arm,size=0x130) addr:0x021199f4 local
 __sinit_ov003_02119b24 kind:function(arm,size=0x2c) addr:0x02119b24
 __sinit_code_020dcb38.cpp kind:function(arm,size=0x2c) addr:0x02119b50 local
 __sinit_code_020e3fb4.cpp kind:function(arm,size=0x2c) addr:0x02119b7c local
-__sinit_ov003_02119ba8 kind:function(arm,size=0x50) addr:0x02119ba8
+__sinit_code_020e69f0.cpp kind:function(arm,size=0x50) addr:0x02119ba8 local
 __sinit_code_020e9740.cpp kind:function(arm,size=0x94) addr:0x02119bf8 local
 __sinit_code_020ec980.cpp kind:function(arm,size=0x2c) addr:0x02119c8c local
 __sinit_code_020f3408.cpp kind:function(arm,size=0x29c) addr:0x02119cb8 local
@@ -2045,7 +2045,7 @@ __sinit_code_0211a6a8.cpp kind:function(arm,size=0x4) addr:0x0211a6a8 local
 .p__sinit_ov003_02119b24 kind:data(word) addr:0x0211a6c0
 .p__sinit_code_020dcb38.cpp kind:data(word) addr:0x0211a6c4 local
 .p__sinit_code_020e3fb4.cpp kind:data(word) addr:0x0211a6c8 local
-.p__sinit_ov003_02119ba8 kind:data(word) addr:0x0211a6cc
+.p__sinit_code_020e69f0.cpp kind:data(word) addr:0x0211a6cc local
 .p__sinit_code_020e9740.cpp kind:data(word) addr:0x0211a6d0 local
 .p__sinit_code_020ec980.cpp kind:data(word) addr:0x0211a6d4 local
 .p__sinit_code_020f3408.cpp kind:data(word) addr:0x0211a6d8 local
@@ -2082,10 +2082,10 @@ __sinit_code_0211a6a8.cpp kind:function(arm,size=0x4) addr:0x0211a6a8 local
 .p__sinit_code_0211a6a8.cpp kind:data(word) addr:0x0211a754 local
 _ZTI13CCaptureScene kind:data(any) addr:0x0211a760 weak
 _ZTS13CCaptureScene kind:data(any) addr:0x0211a76c weak
-__FUNCTION__$6833 kind:data(any) addr:0x0211a77c local
-__FUNCTION__$6814 kind:data(byte[17]) addr:0x0211a78c local
+__FUNCTION__$6839 kind:data(any) addr:0x0211a77c local
+__FUNCTION__$6820 kind:data(byte[17]) addr:0x0211a78c local
 _ZTV13CCaptureScene kind:data(any) addr:0x0211a7a0
-@7038 kind:data(byte[17]) addr:0x0211a7e4 local
+@7041 kind:data(byte[17]) addr:0x0211a7e4 local
 _ZTI25CCaptureCommandManageData kind:data(any) addr:0x0211a7f8 weak
 _ZTI21CCaptureCommandManage kind:data(any) addr:0x0211a800 weak
 _ZTV25CCaptureCommandManageData kind:data(any) addr:0x0211a80c weak
@@ -2440,7 +2440,7 @@ _ZTV17CStaffrollContext kind:data(any) addr:0x0211dd98
 data_ov003_0211dde0 kind:bss addr:0x0211dde0
 @6787 kind:bss addr:0x0211dde4 local
 data_ov003_0211ddf0 kind:bss addr:0x0211ddf0
-data_ov003_0211de04 kind:bss addr:0x0211de04
+data_ov003_0211de04 kind:bss(size=0x2c) addr:0x0211de04
 data_ov003_0211de30 kind:bss(size=0x100) addr:0x0211de30
 @6550 kind:bss addr:0x0211df30 local
 data_ov003_0211df3c kind:bss(size=0x1ec) addr:0x0211df3c
@@ -2467,8 +2467,8 @@ data_ov003_0211e538 kind:bss addr:0x0211e538
 @6687 kind:bss addr:0x0211e54c local
 data_ov003_0211e558 kind:bss(size=0x24) addr:0x0211e558
 data_ov003_0211e57c kind:bss addr:0x0211e57c
-@6613 kind:bss addr:0x0211e588 local
-@6612 kind:bss addr:0x0211e594 local
+@6612 kind:bss addr:0x0211e588 local
+@6613 kind:bss addr:0x0211e594 local
 data_ov003_0211e5a0 kind:bss addr:0x0211e5a0
 data_ov003_0211e5bc kind:bss addr:0x0211e5bc
 data_ov003_0211e5d8 kind:bss(size=0x80) addr:0x0211e5d8
