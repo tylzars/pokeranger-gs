@@ -134,7 +134,7 @@ static inline u8 GetSavedPlayerSex(SaveData *saveData) {
     return saveData->GetBlock()->mPlayerSex;
 }
 
-static inline s32 HasQueuedLoad(CBinaryFileLoadManage *manage) {
+static inline s32 HasQueuedLoad(const CBinaryFileLoadManage *manage) {
     return manage->mQueueReadIndex != manage->mQueueWriteIndex;
 }
 
