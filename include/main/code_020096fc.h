@@ -36,7 +36,7 @@ struct Unk020ab234;
 struct Unkov002_02113460Y;
 struct Unk02009dfc {
     Unk02009dfc();
-    ~Unk02009dfc() {}
+    ~Unk02009dfc();
     void func_02009e14();
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;

@@ -21,15 +21,15 @@ _ZN15CNameEntryScene19func_ov020_020d1fe4Eiii kind:function(arm,size=0x11c) addr
 _ZN15CNameEntryScene19func_ov020_020d2100Ev kind:function(arm,size=0x78) addr:0x020d2100
 _ZN15CNameEntryScene19func_ov020_020d2178Ev kind:function(arm,size=0x1b0) addr:0x020d2178
 _ZN15CNameEntryScene19func_ov020_020d2328Ev kind:function(arm,size=0x298) addr:0x020d2328
-@5105 kind:data(any) addr:0x020d25c0 local
-@5096 kind:data(any) addr:0x020d25d8 local
-@4743 kind:data(any) addr:0x020d25f0 local
-@5010 kind:data(any) addr:0x020d2610 local
-@5008 kind:data(any) addr:0x020d2678 local
-@4653 kind:data(any) addr:0x020d276c local
+@5036 kind:data(any) addr:0x020d25c0 local
+@5027 kind:data(any) addr:0x020d25d8 local
+@4674 kind:data(any) addr:0x020d25f0 local
+@4941 kind:data(any) addr:0x020d2610 local
+@4939 kind:data(any) addr:0x020d2678 local
+@4584 kind:data(any) addr:0x020d276c local
 _ZTI15CNameEntryScene kind:data(any) addr:0x020d2b40 weak
-__FUNCTION__$4644 kind:data(byte[13]) addr:0x020d2b4c local
+__FUNCTION__$4575 kind:data(byte[13]) addr:0x020d2b4c local
 _ZTS15CNameEntryScene kind:data(byte[18]) addr:0x020d2b5c weak
 _ZTV15CNameEntryScene kind:data(any) addr:0x020d2b70
-@5581 kind:data(byte[19]) addr:0x020d2bb0 local
-@5980 kind:data(byte[5]) addr:0x020d2bc4 local
+@5512 kind:data(byte[19]) addr:0x020d2bb0 local
+@5911 kind:data(byte[5]) addr:0x020d2bc4 local

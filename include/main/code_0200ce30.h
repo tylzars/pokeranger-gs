@@ -97,7 +97,7 @@ class CRenderer : public IDrawableListener {
 public:
     CRenderer() : mUnk_04(0), mUnk_08(NULL), mUnk_0c(1), mUnk_10(0), mUnk_14(0) {}
     virtual void func_v0();
-    ~CRenderer() {}
+    ~CRenderer();
     void func_0200ce64();
     CRenderer *func_0200ce88();
     void func_0200ce9c(class CDrawable *a1);

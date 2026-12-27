@@ -149,6 +149,8 @@ void CRenderer::func_v0() {
     v2->mUnk_00->mUnk_0c(v2, this);
 }
 
+CRenderer::~CRenderer() {}
+
 Unk0200d07c::~Unk0200d07c() {}
 
 Unk0200d080::Unk0200d080() {

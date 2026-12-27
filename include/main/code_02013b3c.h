@@ -344,7 +344,7 @@ struct UnkStruct_02016148B {
 
 struct UnkStruct_02016148 {
     UnkStruct_02016148();
-    ~UnkStruct_02016148() {}
+    ~UnkStruct_02016148();
 
     /* 0000 */ class COBJText *mUnk_00;
     /* 0004 */ class CBGText *mUnk_04;
