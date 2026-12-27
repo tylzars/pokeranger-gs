@@ -119,7 +119,7 @@ void CCommuField::InitGraphics() {
     data_020aa7a0.func_02009de4(0x40);
     GX_SetBankForOBJ(0x10);
     GX_SetVisiblePlane(1);
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;

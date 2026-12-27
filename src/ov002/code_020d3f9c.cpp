@@ -717,7 +717,7 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
                 v6 = -16;
                 mUnk_22fc.mUnk_24 = 2;
             }
-            G2x_SetBlendBrightness_((vu16 *) 0x4000050, 1, v6);
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 1, v6);
             break;
         case 3:
             v7 = mUnk_22fc.mUnk_28 + 1;
@@ -729,7 +729,7 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
             } else {
                 v9 = -(v8 - v7 << 4) / v8;
             }
-            G2x_SetBlendBrightness_((vu16 *) 0x4000050, 1, v9);
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 1, v9);
             break;
     }
     mUnk_c50.func_020153b8(a1, mUnk_b0.mUnk_70.mUnk_00 >> 0xc, mUnk_b0.mUnk_70.mUnk_04 >> 0xc);

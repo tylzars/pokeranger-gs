@@ -133,21 +133,21 @@ static inline BOOL func_ov003_02113f94_inline(UnkStruct_02113da0 *a0) {
 }
 
 void UnkStruct_02113da0::func_ov003_02113f94(s32 a1) {
-    u8 *b = (u8 *) &data_ov003_02123148->mUnk_128c;
+    UnkStruct_ov003_02114138 *b = &data_ov003_02123148->mUnk_128c;
     Unk020031ac p = *mUnk_1d4.func_v11();
 
     if (!func_ov003_02113f94_inline(this)) {
-        *(s32 *) (b + 0xcdc) = -1;
-        *(s32 *) (b + 0xcd0) &= ~0x800;
+        b->mUnk_cdc = -1;
+        b->mUnk_cd0 &= ~0x800;
         p.mUnk_04 = -0x12000;
         mUnk_1d4.func_v12(&p, 0x1000);
         mUnk_424 = -1;
     } else {
         s32 c = mUnk_428;
 
-        *(s32 *) (b + 0xcdc) = c;
+        b->mUnk_cdc = c;
         if (c >= 0) {
-            *(s32 *) (b + 0xcd0) |= 0x800;
+            b->mUnk_cd0 |= 0x800;
         }
         p.mUnk_04 = 0;
         mUnk_1d4.func_v12(&p, 0x1000);

@@ -361,7 +361,7 @@ void CSkyMenuState::func_v4() {
         SetMainWnd0Position(0, mUnk_96c, 0xff, mUnk_970);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
         v3 = mUnk_360;
-        WaitAndStartDmaTransfer(2, mUnk_364[v3], (void *) 0x400001c, 4);
+        WaitAndStartDmaTransfer(2, mUnk_364[v3], (void *) &reg_G2_BG3OFS, 4);
         mUnk_360 = mUnk_360 ^ 1;
     } else {
         GX_SetVisibleWnd(0);

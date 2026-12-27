@@ -532,12 +532,11 @@ s32 func_ov002_0211ef40(struct UnkS32x3 *a0) {
 
     struct Unk020031ac w0;
 
-    v1 = a0->mUnk_00 * 0x14;
+    v1 = a0->mUnk_00;
     w0.mUnk_00 = a0->mUnk_04 * 0x1000;
     w0.mUnk_04 = a0->mUnk_08 * 0x1000;
     struct Unk020031ac w1 = w0;
-    *(volatile s32 *) ((u8 *) &data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_00[0].mUnk_04.mUnk_00 + v1) = w1.mUnk_00;
-    *(volatile s32 *) ((u8 *) &data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_00[0].mUnk_04.mUnk_04 + v1) = w1.mUnk_04;
+    data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_00[v1].mUnk_04 = w1;
     return 0;
 }
 

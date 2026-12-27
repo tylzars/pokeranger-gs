@@ -106,9 +106,7 @@ void CFieldFollowTrail::func_ov002_020ec2b4(struct Unk020031ac *a1) {
         if ((u32) v1 >= 0x20) {
             return;
         }
-        v7 = v4 << 0x1b;
-        *(s32 *) ((u8 *) this + (v7 >> 0x18)) = a1->mUnk_00;
-        *(s32 *) ((u8 *) this + (v7 >> 0x18) + 4) = a1->mUnk_04;
+        mUnk_00[v4 & 0x1f] = *a1;
         mUnk_100 = mUnk_100 + 1;
         return;
     }

@@ -1187,7 +1187,8 @@ void CCommuContext::func_ov002_0210fc08() {
         return;
     }
     if (data_020b874c.mUnk_34[v2].mUnk_00 == 0xf) {
-        v3 = (*(struct Unk020b8780 *) ((u8 *) data_020b874c.mUnk_34 + v2 * 12)).mUnk_02;
+        struct Unk020b8780 *e = data_020b874c.mUnk_34;
+        v3 = e[v2].mUnk_02;
         mUnk_1f68 = (v3 >> 8) & 0xff;
         mUnk_1f6a = v3 & 0xff;
         mUnk_1f6c = 0;

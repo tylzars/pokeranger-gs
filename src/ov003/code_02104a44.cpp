@@ -430,7 +430,7 @@ s32 func_ov003_0210533c(UnkS32x7 *a0) {
 }
 
 s32 func_ov003_0210535c(s32 *a0) {
-    return *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x1c96 + *a0);
+    return data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[*a0];
 }
 
 s32 func_ov003_02105384(Unk020031ac *a0) {
