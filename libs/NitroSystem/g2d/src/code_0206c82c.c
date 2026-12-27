@@ -7,7 +7,7 @@
 void EndSleep(void);
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 void NNSi_SndCaptureInit(void);
-struct SndSystemWork data_020c2240;
+struct SndSystemWork data_020c2240 __attribute__((aligned(32)));
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
 
 void NNS_SndInit(void) {

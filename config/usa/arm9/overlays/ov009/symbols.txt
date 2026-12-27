@@ -31,14 +31,14 @@ _ZN16CDictionaryScene19func_ov009_020d29ccEi kind:function(arm,size=0x78) addr:0
 _ZN16CDictionaryScene19func_ov009_020d2a44Ev kind:function(arm,size=0xa4) addr:0x020d2a44
 _ZN16CDictionaryScene19func_ov009_020d2ae8EiiPKcii kind:function(arm,size=0x290) addr:0x020d2ae8
 _ZTI16CDictionaryScene kind:data(any) addr:0x020d2d80 weak
-__FUNCTION__$4849 kind:data(byte[13]) addr:0x020d2d8c local
+__FUNCTION__$4853 kind:data(byte[13]) addr:0x020d2d8c local
 _ZTS16CDictionaryScene kind:data(byte[19]) addr:0x020d2d9c weak
 _ZTV16CDictionaryScene kind:data(any) addr:0x020d2db0
 data_ov009_020d2df0 kind:data(any) addr:0x020d2df0
 data_ov009_020d2fe0 kind:data(any) addr:0x020d2fe0
 data_ov009_020d31d0 kind:data(any) addr:0x020d31d0
 data_ov009_020d33c0 kind:data(any) addr:0x020d33c0
-data_ov009_020d35b0$5225 kind:data(any) addr:0x020d35b0 local
+data_ov009_020d35b0$5229 kind:data(any) addr:0x020d35b0 local
 data_ov009_020d37a0 kind:data(any) addr:0x020d37a0
 data_ov009_020d3990 kind:data(any) addr:0x020d3990
 data_ov009_020d3b80 kind:data(any) addr:0x020d3b80
@@ -46,5 +46,5 @@ data_ov009_020d3d70 kind:data(any) addr:0x020d3d70
 data_ov009_020d3fd4 kind:data(any) addr:0x020d3fd4
 data_ov009_020d4238 kind:data(any) addr:0x020d4238
 data_ov009_020d449c kind:data(any) addr:0x020d449c
-@5588 kind:data(any) addr:0x020d4920 local
-@5826 kind:data(byte[3]) addr:0x020d4934 local
+@5592 kind:data(any) addr:0x020d4920 local
+@5830 kind:data(byte[3]) addr:0x020d4934 local
