@@ -21,14 +21,14 @@
 #include "main/code_0201d73c.h"
 #include "gx_inlines.h"
 
-void CBGText::ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct TextBox *v1;
+void CBGText::ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height) {
+    struct TextBox *box;
 
-    if (a1 >= mBoxCount) {
+    if (index >= mBoxCount) {
         return;
     }
-    v1 = &mBoxes[a1];
-    v1->mCharCanvas.mVtable->mPClearArea(&v1->mCharCanvas, a2, a3, a4, a5, a6);
+    box = &mBoxes[index];
+    box->mCharCanvas.mVtable->mPClearArea(&box->mCharCanvas, color, left, top, width, height);
 }
 
 void *CBGText::GetBgCharPtr(s32 bgNumber) {
@@ -95,15 +95,15 @@ u16 *CBGText::GetBgScrPtr(s32 bgNumber) {
     return ret;
 }
 
-void CBGText::SetInsertId(s32 a1, s32 a2) {
-    mPrinter.SetInsertId(a1, a2);
+void CBGText::SetInsertId(s32 slot, s32 insertId) {
+    mPrinter.SetInsertId(slot, insertId);
 }
 
 void CBGText::GetInsertId(s32 slot) {
     mPrinter.GetInsertId(slot);
 }
 
-void CBGText::ArrangeBox(s32 a1) {}
+void CBGText::ArrangeBox(s32 index) {}
 
 s32 CBGText::func_v9(s32 a1) {
     return 0;
@@ -137,13 +137,13 @@ COBJText::~COBJText() {
     Release();
 }
 
-void COBJText::InitBoxes(s32 a1) {
+void COBJText::InitBoxes(s32 count) {
     if (mBoxes != NULL) {
         return;
     }
-    mBoxes = new struct TextBox[a1];
-    mObjBoxes = new struct ObjTextBox[a1];
-    mBoxCount = a1;
+    mBoxes = new struct TextBox[count];
+    mObjBoxes = new struct ObjTextBox[count];
+    mBoxCount = count;
 }
 
 void COBJText::Release() {
@@ -222,53 +222,53 @@ void InitObjTextBox(COBJText *objText, s32 index, s32 screen, s32 oam, s32 width
     objText->ClearBox(index, objText->mObjBoxes[index].mClearColor);
 }
 
-void COBJText::ClearBox(s32 a1, s32 a2) {
-    struct TextBox *v1;
+void COBJText::ClearBox(s32 index, s32 color) {
+    struct TextBox *box;
 
-    if (a1 >= mBoxCount) {
+    if (index >= mBoxCount) {
         return;
     }
-    v1 = &mBoxes[a1];
-    v1->mCharCanvas.mVtable->mPClear(&v1->mCharCanvas, a2);
+    box = &mBoxes[index];
+    box->mCharCanvas.mVtable->mPClear(&box->mCharCanvas, color);
 }
 
-void COBJText::ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct TextBox *v1;
+void COBJText::ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height) {
+    struct TextBox *box;
 
-    if (a1 >= mBoxCount) {
+    if (index >= mBoxCount) {
         return;
     }
-    v1 = &mBoxes[a1];
-    v1->mCharCanvas.mVtable->mPClearArea(&v1->mCharCanvas, a2, a3, a4, a5, a6);
+    box = &mBoxes[index];
+    box->mCharCanvas.mVtable->mPClearArea(&box->mCharCanvas, color, left, top, width, height);
 }
 
-void COBJText::PrintText(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {
-    struct TextBox *v1;
+void COBJText::PrintText(s32 index, s32 left, s32 top, s32 color, const void *text, s32 centered) {
+    struct TextBox *box;
 
-    if (a1 >= mBoxCount) {
+    if (index >= mBoxCount) {
         return;
     }
-    v1 = &mBoxes[a1];
-    if (v1->mVertical == FALSE) {
-        PrintHorizontalText(&mPrinter, &v1->mTextCanvas, v1->mWidth << 3, a2, a3, a4, (u8 *) a5, a6);
+    box = &mBoxes[index];
+    if (box->mVertical == FALSE) {
+        PrintHorizontalText(&mPrinter, &box->mTextCanvas, box->mWidth << 3, left, top, color, (u8 *) text, centered);
         return;
     }
-    PrintVerticalText(&mPrinter, &v1->mTextCanvas, v1->mHeight << 3, a2, a3, a4, (u8 *) a5, a6);
+    PrintVerticalText(&mPrinter, &box->mTextCanvas, box->mHeight << 3, left, top, color, (u8 *) text, centered);
 }
 
-void COBJText::PrintChar(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7) {
-    if (a1 >= mBoxCount) {
+void COBJText::PrintChar(s32 index, s32 left, s32 top, s32 color, const void *text, s32 charIndex, s32 centered) {
+    if (index >= mBoxCount) {
         return;
     }
-    mPrinter.PrintChar(&mBoxes[a1].mTextCanvas, a2, a3, a4, (const s8 *) a5, a6, a7);
+    mPrinter.PrintChar(&mBoxes[index].mTextCanvas, left, top, color, (const s8 *) text, charIndex, centered);
 }
 
-u8 *COBJText::GetChar(s32 a1, const void *a2, s32 a3) {
-    return mPrinter.GetChar(&mBoxes[a1].mTextCanvas, (const s8 *) a2, a3);
+u8 *COBJText::GetChar(s32 index, const void *text, s32 charIndex) {
+    return mPrinter.GetChar(&mBoxes[index].mTextCanvas, (const s8 *) text, charIndex);
 }
 
-s32 COBJText::GetStringWidth(s32 a1, void *a2) {
-    return NNSi_G2dFontGetStringWidth(gFonts.FindFont(a1), 0, (u8 *) a2, NULL);
+s32 COBJText::GetStringWidth(s32 fontId, void *text) {
+    return NNSi_G2dFontGetStringWidth(gFonts.FindFont(fontId), 0, (u8 *) text, NULL);
 }
 
 void COBJText::SetBoxPosition(s32 index, s32 x, s32 y) {
@@ -299,12 +299,13 @@ static inline void OamEntry_inline(OamEntry *oam, s32 pa, s32 pb, s32 pc, s32 pd
     oam[3].mAffineParam = pd;
 }
 
-void COBJText::ArrangeBox(s32 a1) {
-    struct TextBox *v1 = &mBoxes[a1];
+void COBJText::ArrangeBox(s32 index) {
+    struct TextBox *box = &mBoxes[index];
 
-    mObjBoxes[a1].mOamCount = NNS_G2dArrangeOBJ1D(mObjBoxes[a1].mOamEntries, v1->mWidth, v1->mHeight, v1->mX, v1->mY, 0,
-                                                  mObjBoxes[a1].mCharIndex, mObjBoxes[a1].mMappingMode);
-    if (mObjBoxes[a1].mIsDoubleSize == TRUE) {
+    mObjBoxes[index].mOamCount =
+        NNS_G2dArrangeOBJ1D(mObjBoxes[index].mOamEntries, box->mWidth, box->mHeight, box->mX, box->mY, 0,
+                            mObjBoxes[index].mCharIndex, mObjBoxes[index].mMappingMode);
+    if (mObjBoxes[index].mIsDoubleSize == TRUE) {
         struct ObjWidthTable widths = {8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32};
         s32 x = 0;
         s32 i;
@@ -312,25 +313,26 @@ void COBJText::ArrangeBox(s32 a1) {
         s32 scale[2];
         u32 oam;
 
-        for (i = 0; i < mObjBoxes[a1].mOamCount; i++) {
-            mObjBoxes[a1].mOamEntries[i].mUnk_00_16 += x;
-            x += widths.mWidths[mObjBoxes[a1].mOamEntries[i].mUnk_00_14][mObjBoxes[a1].mOamEntries[i].mUnk_00_30];
+        for (i = 0; i < mObjBoxes[index].mOamCount; i++) {
+            mObjBoxes[index].mOamEntries[i].mUnk_00_16 += x;
+            x += widths.mWidths[mObjBoxes[index].mOamEntries[i].mUnk_00_14][mObjBoxes[index].mOamEntries[i].mUnk_00_30];
         }
         scale[0] = 0x1000;
         scale[1] = 0x800;
-        oam = mObjBoxes[a1].mScreen == 0 ? 0x7000000 : 0x7000400;
+        oam = mObjBoxes[index].mScreen == 0 ? 0x7000000 : 0x7000400;
         for (j = 0; j < 2; j++) {
             OamEntry_inline(&((OamEntry *) oam)[j * 4], scale[j] >> 4, 0, 0, scale[j] >> 4);
         }
-        SetOamAttributes(mObjBoxes[a1].mOamEntries, mObjBoxes[a1].mOamCount, 0, 0, 0, 0x300,
-                         mObjBoxes[a1].mPaletteIndex, 1);
+        SetOamAttributes(mObjBoxes[index].mOamEntries, mObjBoxes[index].mOamCount, 0, 0, 0, 0x300,
+                         mObjBoxes[index].mPaletteIndex, 1);
         return;
     }
-    SetOamAttributes(mObjBoxes[a1].mOamEntries, mObjBoxes[a1].mOamCount, 0, 0, 0, 0, mObjBoxes[a1].mPaletteIndex, 0);
+    SetOamAttributes(mObjBoxes[index].mOamEntries, mObjBoxes[index].mOamCount, 0, 0, 0, 0,
+                     mObjBoxes[index].mPaletteIndex, 0);
 }
 
-void COBJText::SetInsertId(s32 a1, s32 a2) {
-    mPrinter.SetInsertId(a1, a2);
+void COBJText::SetInsertId(s32 slot, s32 insertId) {
+    mPrinter.SetInsertId(slot, insertId);
 }
 
 void COBJText::GetInsertId(s32 slot) {

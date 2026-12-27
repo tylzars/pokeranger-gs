@@ -350,9 +350,9 @@ s32 MessagePrinter::GetMessageParam(s32 index) {
 TextFont::TextFont() {}
 
 TextFont::~TextFont() {
-    CBinaryFile *v1 = &mFile;
+    CBinaryFile *file = &mFile;
 
-    v1->OnLoad();
+    file->OnLoad();
 }
 
 void LoadFontFile(struct TextFont *entry, s32 fileId) {
