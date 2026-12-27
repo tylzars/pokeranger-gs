@@ -152,7 +152,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
     struct Unkov002_02112ea8C *v1;
     s32 v2;
     s32 v3;
-    s32 v4;
+    const void *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -173,16 +173,16 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
             } else if (v3 == 2) {
                 mUnk_0c = 1;
             } else {
-                v4 = 0;
+                v4 = NULL;
                 if (v3 == 3) {
-                    v1->mUnk_16 = v4;
+                    v1->mUnk_16 = 0;
                     if (mUnk_74 != 0) {
-                        v4 = (s32) mUnk_78;
+                        v4 = mUnk_78;
                     }
                 } else {
                     v5 = data_ov002_0211fbc4[v3 - 4];
                     v1->mUnk_16 = 0x3c;
-                    v4 = (s32) data_020aa770.func_0200918c(0x1000112, v5);
+                    v4 = data_020aa770.func_0200918c(0x1000112, v5);
                 }
                 func_ov002_02113628(v4);
                 func_ov002_02113778();

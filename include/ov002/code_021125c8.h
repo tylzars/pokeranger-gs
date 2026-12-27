@@ -52,7 +52,7 @@ public:
     void func_ov002_021131b0(struct Unkov002_021131dc *a1);
     void func_ov002_021131dc(struct Unkov002_021131dc *a1);
     void func_ov002_02113304(struct Unkov002_02113304 *a1);
-    void func_ov002_02113628(s32 a1);
+    void func_ov002_02113628(const void *a1);
     void func_ov002_02113778();
     virtual ~CCommuTextPrimitive();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);

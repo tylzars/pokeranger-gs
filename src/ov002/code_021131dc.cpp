@@ -174,7 +174,7 @@ struct Unk02113628 {
     s8 mUnk_01;
 };
 
-void CCommuTextPrimitive::func_ov002_02113628(s32 a1) {
+void CCommuTextPrimitive::func_ov002_02113628(const void *a1) {
     s32 v7;
     s32 v5;
     s32 v6;

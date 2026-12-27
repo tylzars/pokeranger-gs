@@ -1420,7 +1420,7 @@ _ZN19CCommuTextPrimitive19func_ov002_021131dcEP17Unkov002_021131dc kind:function
 _ZN19CCommuTextPrimitive19func_ov002_02113304EP17Unkov002_02113304 kind:function(arm,size=0x104) addr:0x02113304
 _ZN19CCommuTextPrimitive19func_ov002_02113408Ev kind:function(arm,size=0x58) addr:0x02113408
 _ZN19CCommuTextPrimitive19func_ov002_02113460Ev kind:function(arm,size=0x1c8) addr:0x02113460
-_ZN19CCommuTextPrimitive19func_ov002_02113628Ei kind:function(arm,size=0x150) addr:0x02113628
+_ZN19CCommuTextPrimitive19func_ov002_02113628EPKv kind:function(arm,size=0x150) addr:0x02113628
 _ZN19CCommuTextPrimitive19func_ov002_02113778Ev kind:function(arm,size=0x2c) addr:0x02113778
 _ZN19CCommuTextPrimitive8func_v10E11Unk020031ac kind:function(arm,size=0x1c) addr:0x021137a4
 _ZN22CCommuFieldPlayerGaugeC1Ev kind:function(arm,size=0xc8) addr:0x021137c0
