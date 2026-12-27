@@ -225,25 +225,6 @@ public:
     /* 200 */ BOOL mShowsResultBG;
 };
 
-struct CaptureParentPlayer {
-    /* 0 */ u8 mIndex;
-    /* 1 */ u8 mKind;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u16 mGaugeValue;
-};
-
-struct CaptureParentPokemon {
-    /* 0 */ u8 mObjectId;
-    /* 1 */ u8 mStatus;
-// set, never read
-    /* 2 */ u8 mUnused02;
-    /* 3 */ u8 pad_03[0x1];
-    /* 4 */ u16 mPokemonId;
-    /* 6 */ u16 mPoints;
-    /* 8 */ s16 mX;
-    /* a */ s16 mY;
-};
-
 struct CaptureParentSnapshot {
     void Clear();
     /* 00 */ s32 mPlayerCount;

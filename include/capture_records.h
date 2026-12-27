@@ -26,10 +26,29 @@ struct CapturePlayerRecord {
     /* 4 */ union CaptureCommandArgs mArgs;
 };
 
+struct CaptureParentPlayer {
+    /* 0 */ u8 mIndex;
+    /* 1 */ u8 mKind;
+    /* 2 */ u8 pad_02[0x2];
+    /* 4 */ u16 mGaugeValue;
+};
+
+struct CaptureParentPokemon {
+    /* 0 */ u8 mObjectId;
+    /* 1 */ u8 mStatus;
+// set, never read
+    /* 2 */ u8 mUnused02;
+    /* 3 */ u8 pad_03[0x1];
+    /* 4 */ u16 mPokemonId;
+    /* 6 */ u16 mPoints;
+    /* 8 */ s16 mX;
+    /* a */ s16 mY;
+};
+
 // Start of the capture snapshot of the leader, sent to the other players
 struct CaptureParentInfo {
     /* 00 */ s32 mPlayerCount;
-    /* 04 */ s32 mUnk_04[6];
+    /* 04 */ struct CaptureParentPlayer mPlayers[4];
     /* 1c */ s32 mPokemonCount;
-    /* 20 */ s32 mUnk_20[3];
+    /* 20 */ struct CaptureParentPokemon mPokemon[1];
 };
