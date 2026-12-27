@@ -930,7 +930,7 @@ public:
 class CFieldScene : public CScene {
 public:
     CFieldScene();
-    void InitData(s32 a1, s32 a2);
+    void InitData(struct Unk02113de0 *a1, s32 a2);
     s32 func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2);
     void func_ov002_020d3660();
     virtual ~CFieldScene();

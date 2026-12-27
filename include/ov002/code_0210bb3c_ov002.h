@@ -90,7 +90,7 @@ public:
     virtual void func_v40(s32 a1, s32 a2);
     virtual CCommuFieldPartnerPokemonState *func_v41(s32 a1);
     virtual void func_v42(CCommuDataManager *a1, s32 a2);
-    s32 func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, s32 a3);
+    s32 func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, class CCommuDataManager *a3);
     struct Unk02010668 *func_ov002_0210f864(s32 a1, s32 a2, s32 a3);
     void func_ov002_0210fc08();
 

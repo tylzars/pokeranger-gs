@@ -271,7 +271,7 @@ void CFieldScene::LoadResource() {
     m->mUnk_5e = data_020bd32c.func_0205c3a4_inline()->mUnk_2f << 8;
     m->mUnk_48 = (m->mUnk_54 << 16) | 0x20000000;
     m->mUnk_4c = (m->mUnk_54 << 16) | 0x30000000;
-    InitData((s32) m, TRUE);
+    InitData(m, TRUE);
 
     CFieldWildPokemonManage *n;
     CFieldActorManage *p;
@@ -359,7 +359,7 @@ static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
     p->mUnk_24.mUnk_04 = a0.mUnk_04;
 }
 
-void CFieldScene::InitData(s32 a1, s32 a2) {
+void CFieldScene::InitData(Unk02113de0 *a1, s32 a2) {
     Unk0203f4a8 *v1;
     CFieldContext *v3;
 

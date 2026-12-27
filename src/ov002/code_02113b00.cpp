@@ -189,7 +189,7 @@ void CCommuWaitingRoom::LoadResource() {
     a.mUnk_40 = NULL;
     a.mUnk_44 = 0;
     a.mUnk_48 = 0x20000000;
-    InitData((s32) &a, TRUE);
+    InitData(&a, TRUE);
     data_020b617c.func_02021968(0x4a);
     data_020b617c.func_02021b1c(0x49, 0);
     mUnk_1c = mUnk_14->func_v11(-1);
