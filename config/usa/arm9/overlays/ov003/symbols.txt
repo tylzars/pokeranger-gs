@@ -525,11 +525,11 @@ _ZN18CCaptureStylerLine19func_ov003_020e5cecEP18Unkov003_020e5758Bi kind:functio
 _ZN18CCaptureStylerLine19func_ov003_020e5decEv kind:function(arm,size=0x84) addr:0x020e5dec
 _ZN18CCaptureStylerLine19func_ov003_020e5e70EP11Unk020031ac kind:function(arm,size=0x78) addr:0x020e5e70
 _ZN18CCaptureStylerLine19func_ov003_020e5ee8EP18Unkov003_020e5758Bi kind:function(arm,size=0x9c) addr:0x020e5ee8
-_ZN18CCaptureStylerLine19func_ov003_020e5f84Ei kind:function(arm,size=0x74) addr:0x020e5f84
+_ZN18CCaptureStylerLine19func_ov003_020e5f84EP18Unkov003_020e5758B kind:function(arm,size=0x74) addr:0x020e5f84
 _ZN18CCaptureStylerLine19func_ov003_020e5ff8EP11Unk020031ac kind:function(arm,size=0x64) addr:0x020e5ff8
 _ZN18CCaptureStylerLine19func_ov003_020e605cEv kind:function(arm,size=0x14) addr:0x020e605c
 _ZN18CCaptureStylerLine19func_ov003_020e6070EP11Unk020031ac kind:function(arm,size=0x6c) addr:0x020e6070
-_Z19func_ov003_020e60dci kind:function(arm,size=0x1c) addr:0x020e60dc
+_Z19func_ov003_020e60dcP18CCaptureStylerLine kind:function(arm,size=0x1c) addr:0x020e60dc
 _ZN18CCaptureStylerLine7func_v2EiP11Unk020031ac kind:function(arm,size=0x48) addr:0x020e60f8
 _ZN18CCaptureStylerLine7func_v3EP17IDrawableListener kind:function(arm,size=0xc0) addr:0x020e6140
 _ZN18CCaptureStylerLine19func_ov003_020e6200Ev kind:function(arm,size=0x350) addr:0x020e6200

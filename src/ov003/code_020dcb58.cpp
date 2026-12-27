@@ -1231,10 +1231,10 @@ void CCapturePlayer::func_ov003_020df1a8() {
                 }
             }
         } else {
-            func_ov003_020e60dc((s32) &mUnk_170);
+            func_ov003_020e60dc(&mUnk_170);
         }
     } else {
-        func_ov003_020e60dc((s32) &mUnk_170);
+        func_ov003_020e60dc(&mUnk_170);
     }
     if (mUnk_15a != 0) {
         if (mUnk_159 == 1) {

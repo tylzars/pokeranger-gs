@@ -664,9 +664,9 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     *(s32 *) ((u8 *) v10 + (v3 << 3) + 4) = (*(s16 *) ((u8 *) FX_SinCosTable_ + (v8 + 1 << 1)));
     v12 = CLineBase::mUnk_0c;
     if (v1 != v12) {
-        v9 = *(s32 *) &mUnk_60;
-        if (v9 != 0) {
-            ((CCaptureStylerLine *) v9)->mUnk_60 = 0;
+        CCaptureStylerLine *v11 = mUnk_60;
+        if (v11 != 0) {
+            v11->mUnk_60 = 0;
             mUnk_60 = 0;
         }
     }
@@ -772,7 +772,7 @@ void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
         MIi_CpuCopyFast(mUnk_24, v3 + v5, (v1 - v5) * sizeof(struct Unk020031ac));
     }
     v4 = mUnk_60->mUnk_44;
-    mUnk_60->func_ov003_020e5f84((s32) b0);
+    mUnk_60->func_ov003_020e5f84(b0);
     if (v1 != 0) {
         v2[v1].mUnk_00 = (&v2[v1])[-1].mUnk_08;
         v2[v1].mUnk_08 = (&b0[v4])[-1].mUnk_08;
@@ -988,7 +988,7 @@ s32 CCaptureStylerLine::func_ov003_020e5ee8(struct Unkov003_020e5758B *a1, s32 a
     return 0;
 }
 
-void CCaptureStylerLine::func_ov003_020e5f84(s32 a1) {
+void CCaptureStylerLine::func_ov003_020e5f84(Unkov003_020e5758B *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     u32 v3;
@@ -998,11 +998,11 @@ void CCaptureStylerLine::func_ov003_020e5f84(s32 a1) {
     v2 = mUnk_0c;
     v3 = CLineBase::mUnk_04;
     if ((v2 + v1) <= v3) {
-        MIi_CpuCopyFast(&mUnk_20[v2], (void *) a1, v1 << 4);
+        MIi_CpuCopyFast(&mUnk_20[v2], a1, v1 << 4);
     } else {
         v5 = v3 - v2;
-        MIi_CpuCopyFast(&mUnk_20[v2], (void *) a1, v5 << 4);
-        MIi_CpuCopyFast(mUnk_20, (void *) (a1 + (v5 << 4)), v1 - v5 << 4);
+        MIi_CpuCopyFast(&mUnk_20[v2], a1, v5 << 4);
+        MIi_CpuCopyFast(mUnk_20, a1 + v5, v1 - v5 << 4);
     }
     func_v5(mUnk_44);
 }
@@ -1044,14 +1044,8 @@ s32 CCaptureStylerLine::func_ov003_020e6070(struct Unk020031ac *a1) {
     return 0;
 }
 
-void func_ov003_020e60dc(s32 a0) {
-    s32 v1;
-
-    v1 = a0;
-    if (v1 != 0) {
-        v1 += 0x30;
-    }
-    data_020ab4a0.func_0200ce9c((CDrawable *) v1);
+void func_ov003_020e60dc(CCaptureStylerLine *a0) {
+    data_020ab4a0.func_0200ce9c(a0);
 }
 
 s32 CCaptureStylerLine::func_v2(s32 a1, struct Unk020031ac *a2) {
