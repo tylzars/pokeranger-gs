@@ -106,12 +106,12 @@ public:
     /* 87c */ s32 mFileMissionIndices[12];
     /* 8ac */ s32 mFileCount;
     /* 8b0 */ u16 mStep;
-    /* 8b2 */ u16 mReturnStep;
+    /* 8b2 */ u16 mReturnStep; // set, never read
     /* 8b4 */ BOOL mConnected;
     /* 8b8 */ s32 mFileIndex;
     /* 8bc */ void *mFileData;
     /* 8c0 */ s32 mTimer;
-    /* 8c4 */ s32 mNoInputTimer;
+    /* 8c4 */ s32 mNoInputTimer; // set, never read
     /* 8c8 */ s32 mSaveSlot;
     /* 8cc */ s32 mStallFrames;
     /* 8d0 */ s32 mPrevProgress;
