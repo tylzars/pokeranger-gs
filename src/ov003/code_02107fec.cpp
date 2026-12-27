@@ -73,7 +73,7 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
     mUnk_10 = 0;
 }
 
-void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
+void CSkyEventFlightState::Proc(CSkyContext *a1, s32 a2) {
     CSkyEventFlightState *state = this;
     CSkyContext *ctx = a1;
     s32 v1;

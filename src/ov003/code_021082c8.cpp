@@ -200,7 +200,7 @@ s32 CSkyMenuState::func_ov003_02108580() {
     return 1;
 }
 
-void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
+void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
     CSkyContext *p1 = a1;
     UnkStruct_0201c520 *a = &data_020b4da4;
     s32 b;

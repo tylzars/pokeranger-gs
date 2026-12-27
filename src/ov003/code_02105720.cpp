@@ -129,7 +129,7 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
     a0->mUnk_04 = 0;
 }
 
-void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
+void CSkyNormalState::Proc(CSkyContext *param_1, s32 a2) {
     CSkyContext *a1 = param_1;
     switch (mUnk_04) {
         case 0:

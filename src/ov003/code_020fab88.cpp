@@ -74,7 +74,7 @@ void CCaptureWinState::func_v1(CCaptureContext *a1, s32 a2) {
     func_ov003_020fac58(a1, a2, data_ov003_0211e234, b4);
 }
 
-s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4) {
+s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     s32 v1;
     UnkStruct_020d5304 *v2;
 

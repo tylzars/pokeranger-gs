@@ -56,7 +56,7 @@ void CSkyExitState::func_v0(CStaffrollContext *a1) {
     a1->mUnk_e48 = a1->mUnk_e48 & ~1;
 }
 
-void CSkyExitState::Proc(class CSkyContext *a1, s32 a2) {
+void CSkyExitState::Proc(CSkyContext *a1, s32 a2) {
     s32 v1;
 
     if (data_020b61b0.func_02022664(0) != 0) {

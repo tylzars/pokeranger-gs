@@ -299,7 +299,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
     v3->func_0204c234(v1);
 }
 
-void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3) {
+void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, CFieldContext *a2, CCommuDataManager *a3) {
     u32 v1;
     CFieldTargetObject *v2;
 
@@ -316,7 +316,7 @@ void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *
 
 void CFieldTargetObject::func_v49(CFieldContext *a1, s32 a2) {}
 
-void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, class CFieldContext *a2, CCommuDataManager *a3) {
+void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, CFieldContext *a2, CCommuDataManager *a3) {
     u32 v1;
     CFieldTargetObject *v2;
 

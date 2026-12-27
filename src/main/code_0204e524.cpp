@@ -33,7 +33,7 @@ UnkStruct_0204e5d0::UnkStruct_0204e5d0() {}
 
 UnkStruct_0204e5d0::~UnkStruct_0204e5d0() {}
 
-void UnkStruct_0204e5d0::func_0204e5d8(class UnkStruct_02016094 *a1, CCommuDataManager *a2) {
+void UnkStruct_0204e5d0::func_0204e5d8(UnkStruct_02016094 *a1, CCommuDataManager *a2) {
     mUnk_04 = a1;
     mUnk_08 = a2;
     mUnk_00 = 0;

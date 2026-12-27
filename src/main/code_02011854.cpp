@@ -861,7 +861,7 @@ CActor *CActorManage::func_02012e2c(s32 a1) {
     return 0;
 }
 
-s32 func_02012e70(CActorManage *a0, class CActorEffect *a1) {
+s32 func_02012e70(CActorManage *a0, CActorEffect *a1) {
     u32 v2;
     CActor *v91;
 

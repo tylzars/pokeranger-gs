@@ -126,7 +126,7 @@ static inline CCapturePlayer *func_ov003_02105c30_inline() {
     return 0;
 }
 
-void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
+void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
     CCaptureContext *v1;
 
     switch (mUnk_04) {
@@ -289,7 +289,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
 
 void CSkyCaptureState::func_v5(CSkyContext *a1) {}
 
-s32 CSkyCaptureState::func_ov003_021062b0(class CSkyContext *a1) {
+s32 CSkyCaptureState::func_ov003_021062b0(CSkyContext *a1) {
     s32 v1 = 1;
     s32 v3 = func_ov003_020d0b9c()->mUnk_0c;
     struct Unkov003_02126550 *const v2 = &data_ov003_02126550;
@@ -410,7 +410,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     v28->func_ov003_020d6b74();
 }
 
-void CSkyCaptureState::func_ov003_021065f4(class CSkyContext *a1) {
+void CSkyCaptureState::func_ov003_021065f4(CSkyContext *a1) {
     CCapturePlayer *v1;
     CSkyCaptureContext *v2;
     s32 v3;

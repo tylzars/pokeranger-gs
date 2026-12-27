@@ -51,7 +51,7 @@ void CEnvEffectEmitter::func_v4(struct Unk0202ef24V *a1) {
     mUnk_cc = 0;
 }
 
-void CEnvEffectEmitter::func_v5(class UnkStruct_02023088 *a1, struct Unk020268d4 *a2) {
+void CEnvEffectEmitter::func_v5(UnkStruct_02023088 *a1, Unk020268d4 *a2) {
     Unk0202f5f4 *v1;
     s32 v2 __attribute__((aligned(4)));
     s32 v3;

@@ -179,7 +179,7 @@ void CMapPlacementDataLayerRunawayPoint::func_020403d0(s32 a1, s32 a2) {
     v1[a1].mUnk_00[a2] = 0;
 }
 
-void func_020403f8(class CMapPlacementDataLayerActor *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
+void func_020403f8(CMapPlacementDataLayerActor *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
     struct Unk020400f8B *v1;
     s32 v3;
     struct Unk020403f8Y b0;

@@ -204,7 +204,7 @@ s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02
     return 0;
 }
 
-void Unk0200cdd8::func_02013568(struct Unk02013568Y *a1, class CCellData *a2, s32 a3) {
+void Unk0200cdd8::func_02013568(Unk02013568Y *a1, CCellData *a2, s32 a3) {
     s32 v10;
     s32 v9;
     s32 v8;

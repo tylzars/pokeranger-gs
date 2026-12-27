@@ -129,7 +129,7 @@ struct Unkov003_0211e228 *func_ov003_02107e10(void) {
     return data_ov003_0211e228;
 }
 
-void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
+void CSkyCaptureAfterState::Proc(CSkyContext *param_1, s32 a2) {
     CSkyContext *ctx = param_1;
     s32 v1;
     CPlayerGauge *v2;

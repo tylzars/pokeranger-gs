@@ -82,7 +82,7 @@ void CDemoActor::func_v3() {
     CActor::func_v3();
 }
 
-void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, class CActorDLCell *a4, s32 a5) {
+void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDLCell *a4, s32 a5) {
     a0->mUnk_04 = a5;
     a0->mUnk_10 = a1;
     a0->mUnk_14 = a2;

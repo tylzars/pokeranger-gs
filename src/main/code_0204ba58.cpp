@@ -20,7 +20,7 @@ CCommuIcon::~CCommuIcon() {
     }
 }
 
-void CCommuIcon::func_0204baec(class CFieldStationedActorDataManage *a1) {
+void CCommuIcon::func_0204baec(CFieldStationedActorDataManage *a1) {
     mUnk_04 = a1;
     mUnk_28 = 0;
     mUnk_2c = 0;

@@ -233,7 +233,7 @@ static inline BOOL IsActorSlotActive(struct Unkov003_02122cd8 *a) {
     return a->mUnk_20 != 0;
 }
 
-void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
+void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
     CSkyObjMessage *p;
 
     for (u32 i = 0; i < 2; i++) {
