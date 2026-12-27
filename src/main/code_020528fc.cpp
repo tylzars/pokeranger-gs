@@ -1021,8 +1021,8 @@ void CPokemonSkill::StartScript() {
 }
 #pragma opt_propagation reset
 
-BOOL IsSkillScriptRunning(struct Unk02054708 *skill) {
-    return skill->mUnk_85;
+BOOL IsSkillScriptRunning(CPokemonSkill *skill) {
+    return skill->mIsScriptRunning;
 }
 
 void CPokemonSkill::FinishLaunch(CActorEffectPokemonSkill *effect, Vec2 *position) {

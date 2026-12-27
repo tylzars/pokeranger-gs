@@ -358,7 +358,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
             v2->StartAtAngle(this, 0);
             mUnk_1f4 = 2;
         case 2: {
-            if (IsSkillScriptRunning((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != FALSE) {
+            if (IsSkillScriptRunning(&mUnk_3d0[mUnk_1f0]) != FALSE) {
                 v4 = 0x400000;
                 sp0.Init(data_ov003_0211e22c);
                 v5 = CCapturePokemonManage::Next(&sp0);
@@ -426,7 +426,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
             v2->StartAtAngle(this, 0);
             mUnk_1f4 = 2;
         case 2: {
-            if (IsSkillScriptRunning((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != FALSE) {
+            if (IsSkillScriptRunning(&mUnk_3d0[mUnk_1f0]) != FALSE) {
                 return;
             }
             gSoundManager.StopSeqArc(0x1ab, 0);
@@ -473,7 +473,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
             v2->Start(this, mFacingAngle);
             mUnk_1f4 = 2;
         case 2: {
-            if (IsSkillScriptRunning((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != FALSE) {
+            if (IsSkillScriptRunning(&mUnk_3d0[mUnk_1f0]) != FALSE) {
                 return;
             }
             gSoundManager.StopSeqArc(0x1ac, 0);
@@ -518,7 +518,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
             mUnk_1f4 = 2;
             break;
         case 2:
-            if (IsSkillScriptRunning((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != FALSE) {
+            if (IsSkillScriptRunning(&mUnk_3d0[mUnk_1f0]) != FALSE) {
                 return;
             }
             mUnk_1424 = data_ov003_0211e538.mUnk_00[mUnk_1f0].mUnk_0c;

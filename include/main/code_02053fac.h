@@ -13,7 +13,6 @@ struct Unk01ff8050B;
 struct Unk0200e61cY;
 struct Unk02010a20T;
 struct ScriptBlock;
-struct Unk02054708;
 class CActorEffectPokemonSkill;
 class ScriptRunner;
 class SoundManager;
@@ -21,14 +20,6 @@ class CPokemonSkill;
 class CSkyCapturePokemon;
 
 struct Unk02056f20B;
-
-struct Unk02054708 {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x7d];
-    /* 85 */ u8 mUnk_85;
-    /* 86 */ u8 pad_86[0x386];
-};
 
 class CSkyCapturePokemon : public CCapturePokemon {
 public:
@@ -45,4 +36,4 @@ public:
     /* 4000 */ s32 mUnk_4000;
 };
 
-BOOL IsSkillScriptRunning(struct Unk02054708 *skill);
+BOOL IsSkillScriptRunning(CPokemonSkill *skill);
