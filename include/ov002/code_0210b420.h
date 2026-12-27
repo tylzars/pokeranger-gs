@@ -29,7 +29,7 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
-    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v35();
     void func_ov002_0210ba14(s32 a1);

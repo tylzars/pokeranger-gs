@@ -60,7 +60,7 @@ static inline s32 func_ov002_0210173c_inline2(Vec2 a) {
     return ComputeApproxLength(a.mX, a.mY);
 }
 
-s32 CFieldPlayerControl::func_v0(s32 a1, s32 a2) {
+s32 CFieldPlayerControl::IsTouchHit(s32 a1, s32 a2) {
     s32 x;
     s32 y;
     s32 d;
@@ -81,7 +81,7 @@ s32 CFieldPlayerControl::func_v0(s32 a1, s32 a2) {
     }
 }
 
-s32 CFieldPlayerControl::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayerControl::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     CFieldPlayer *v1;
     CFieldPlayer *v2;
     s32 v3;
@@ -121,7 +121,7 @@ s32 CFieldPlayerControl::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayerControl::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayerControl::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
     if (mUnk_08 != NULL) {
         Vec2 p = *mUnk_08->GetPosition();
         s32 dx = a2 - p.mX;
@@ -136,7 +136,7 @@ s32 CFieldPlayerControl::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayerControl::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayerControl::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
     mUnk_24.mUnk_10 = 0;
     gFieldTouchManage.SetExclusiveTouchable(0);
     mUnk_60 = 0;

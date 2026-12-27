@@ -124,7 +124,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                     v18 = n != 0;
                     v1->mUnk_18 = v1->mUnk_18 | 1;
                     if (v16 && v3 != 0) {
-                        v16->func_v0(v3, v18);
+                        v16->OnCollision(v3, v18);
                     }
                     v1->mUnk_18 = v1->mUnk_18 | 4;
                     return 1;
@@ -133,7 +133,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                 if (lit != 0) {
                     v15 = v1->mUnk_04;
                     if (v15 && v3 != 0) {
-                        v15->func_v0(v3, 2);
+                        v15->OnCollision(v3, 2);
                     }
                     v1->mUnk_18 = v1->mUnk_18 & ~1;
                 }

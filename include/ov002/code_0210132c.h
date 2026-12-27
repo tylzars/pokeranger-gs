@@ -39,10 +39,10 @@ public:
     void func_ov002_0210496c(CFieldContext *a);
     void func_ov002_02104704(CFieldContext *a1, struct Vec2 *a2, s32 a3);
     void func_ov002_02104cdc(class CFieldContext *a1);
-    virtual s32 func_v0(s32 a1, s32 a2);
-    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 IsTouchHit(s32 a1, s32 a2);
+    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
     virtual u16 func_v0(u16 a1);
     virtual u16 func_v2(CFieldContext *a1, u16 a2);
     virtual u16 func_v1(CFieldContext *a1, u16 a2);

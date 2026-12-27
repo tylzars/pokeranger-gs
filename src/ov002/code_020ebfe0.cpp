@@ -335,11 +335,11 @@ void Unkov002_020ec7a8::Update(CFieldContext *context) {
             IFieldTouchInputListener *listener = mUnk_14->mUnk_04;
             if (listener) {
                 if (touchPanel->mPressed != 0) {
-                    listener->func_v1(context, x, y);
+                    listener->OnTouchPressed(context, x, y);
                 } else if (touchPanel->mDown != 0) {
-                    listener->func_v2(context, x, y);
+                    listener->OnTouchHeld(context, x, y);
                 } else if (touchPanel->mReleased != 0 || isLifted != 0) {
-                    listener->func_v3(context, x, y);
+                    listener->OnTouchReleased(context, x, y);
                 }
             }
             mUnk_18 = mUnk_14;
@@ -349,19 +349,19 @@ void Unkov002_020ec7a8::Update(CFieldContext *context) {
             while (touchable) {
                 IFieldTouchInputListener *listener = touchable->mUnk_04;
                 if (listener) {
-                    if (listener->func_v0(x, y) != 0) {
+                    if (listener->IsTouchHit(x, y) != 0) {
                         s32 result = 0;
                         if (listener) {
                             if (touchPanel->mPressed != 0 && !touchPanel->mHeldSinceReset) {
-                                result = listener->func_v1(context, x, y);
+                                result = listener->OnTouchPressed(context, x, y);
                             } else if (touchPanel->mDown != 0 &&
                                        (!touchPanel->mHeldSinceReset || touchable->mUnk_10 != 0)) {
-                                result = listener->func_v2(context, x, y);
+                                result = listener->OnTouchHeld(context, x, y);
                                 if (hovered == NULL || result != 0) {
                                     hovered = touchable;
                                 }
                             } else if ((touchPanel->mReleased != 0 || isLifted != 0) && !touchPanel->mHeldSinceReset) {
-                                result = listener->func_v3(context, x, y);
+                                result = listener->OnTouchReleased(context, x, y);
                                 if (touchable == mUnk_18) {
                                     mUnk_18 = NULL;
                                 }
@@ -376,11 +376,11 @@ void Unkov002_020ec7a8::Update(CFieldContext *context) {
             }
             if (hovered != mUnk_18) {
                 if (mUnk_18) {
-                    mUnk_18->mUnk_04->func_v5(context, x, y);
+                    mUnk_18->mUnk_04->OnTouchExited(context, x, y);
                 }
                 mUnk_18 = hovered;
                 if (hovered) {
-                    hovered->mUnk_04->func_v4(context, x, y);
+                    hovered->mUnk_04->OnTouchEntered(context, x, y);
                 }
             }
         }

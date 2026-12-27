@@ -278,7 +278,7 @@ static inline BOOL func_ov002_020f9d40_inline(const UnkS32x4 &a, const struct Ve
     return FALSE;
 }
 
-s32 CFieldPokemon::func_v0(s32 a1, s32 a2) {
+s32 CFieldPokemon::IsTouchHit(s32 a1, s32 a2) {
     UnkS32x4 v1 = *&mUnk_814;
     s32 v2;
 
@@ -288,27 +288,27 @@ s32 CFieldPokemon::func_v0(s32 a1, s32 a2) {
     return func_ov002_020f9d40_inline(v1, Unk020031acB(a1, a2));
 }
 
-s32 CFieldPokemon::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPokemon::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     if (mState) {
         mState->OnTouchPress(a1, this);
     }
     return 1;
 }
 
-s32 CFieldPokemon::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPokemon::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
     if (mState) {
         mState->OnTouchRelease(a1, this);
     }
     return 0;
 }
 
-void CFieldPokemon::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
+void CFieldPokemon::OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {
     if (mState) {
         mState->OnTouchLeave(a1, this);
     }
 }
 
-void CFieldPokemon::func_v0(CFieldActor *a1, s32 a2) {
+void CFieldPokemon::OnCollision(CFieldActor *a1, s32 a2) {
     if (mState) {
         mState->OnCollision(a1, a2);
     }

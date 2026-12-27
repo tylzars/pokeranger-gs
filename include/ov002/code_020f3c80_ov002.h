@@ -22,7 +22,7 @@ public:
     virtual s32 ResetState(s32 a1);
     virtual s32 IsOnState(s32 a1);
     virtual s32 HasTurnedOn();
-    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     virtual s32 GetCommuState();

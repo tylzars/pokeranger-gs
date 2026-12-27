@@ -719,7 +719,7 @@ s32 CActor::func_ov002_020f5544() {
     return -1;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldTargetObjectTreasureBox::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 

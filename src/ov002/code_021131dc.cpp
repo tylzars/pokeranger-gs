@@ -238,7 +238,7 @@ void CCommuFieldPlayerGauge::UpdateGauge(s32 a1) {
     gFieldButtonManage.Add(&mUnk_2de0, TRUE);
 }
 
-s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
+s32 CCommuFieldPlayerGauge::IsTouchHit(s32 a1, s32 a2) {
     struct Vec2 v2;
     struct Vec2 v1;
 
@@ -253,7 +253,7 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
     return 0;
 }
 
-s32 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuFieldPlayerGauge::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
 
     if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 &&
         mUnk_2de0.mUnk_10 == PLAYER_GAUGE_BUTTON_RIGHT) {
@@ -267,13 +267,13 @@ s32 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CCommuFieldPlayerGauge::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuFieldPlayerGauge::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-void CCommuFieldPlayerGauge::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
+void CCommuFieldPlayerGauge::OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
 
-s32 CCommuFieldPlayerGauge::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuFieldPlayerGauge::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 

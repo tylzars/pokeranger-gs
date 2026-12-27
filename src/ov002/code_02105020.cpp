@@ -77,7 +77,7 @@ static inline BOOL func_ov002_021051b4_inline(CFieldContext *a1) {
     return b;
 }
 
-s32 CFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
+s32 CFieldPlayerGauge::IsTouchHit(s32 a1, s32 a2) {
     struct Vec2 v2;
     struct Vec2 v1;
 
@@ -94,7 +94,7 @@ s32 CFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
     return 0;
 }
 
-s32 CFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayerGauge::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     if (func_ov002_021051b4_inline(a1)) {
         PressButton(mButtonable.mUnk_10);
         switch (mButtonable.mUnk_10) {
@@ -113,13 +113,13 @@ s32 CFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayerGauge::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayerGauge::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-void CFieldPlayerGauge::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldPlayerGauge::OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
 
-s32 CFieldPlayerGauge::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayerGauge::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 

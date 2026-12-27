@@ -148,7 +148,7 @@ void CFieldNpc::Disable() {
     }
 }
 
-s32 CFieldPartyNpc::func_v1(CFieldContext *context, s32 x, s32 y) {
+s32 CFieldPartyNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     if (mUnk_a1c == 1) {
         return 1;
     }

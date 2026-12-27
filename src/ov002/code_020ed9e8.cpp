@@ -202,8 +202,8 @@ s32 CFieldTargetObject::GetCommuState() {
     }
 }
 
-void CFieldTargetObject::func_v0(CFieldActor *other, s32 arg) {
-    other->func_v0(this, arg);
+void CFieldTargetObject::OnCollision(CFieldActor *other, s32 arg) {
+    other->OnCollision(this, arg);
 }
 
 void CFieldTargetObject::SetPlacementData(s32 kind, s32 a2, s32 value2, u16 value3, u16 value4, u16 value5) {
@@ -319,7 +319,7 @@ s32 CFieldTargetObject::SetState(s32 state, s32 seqArcIndex) {
     return 0;
 }
 
-s32 CFieldTargetObject::func_v0(s32 x, s32 y) {
+s32 CFieldTargetObject::IsTouchHit(s32 x, s32 y) {
     BOOL isInside = FALSE;
     BOOL isBelowTop = FALSE;
     BOOL isInsideX = FALSE;
@@ -349,7 +349,7 @@ s32 CFieldTargetObject::func_v0(s32 x, s32 y) {
     return isInside;
 }
 
-s32 CFieldTargetObject::func_v1(CFieldContext *context, s32 x, s32 y) {
+s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     if (context->mStateId == 1 && context->mNextStateId == 0 &&
         (context->GetPlayer(-1)->mUnk_7f4 == 0 || context->GetPlayer(-1)->mUnk_7f4 == 1 ||
          context->GetPlayer(-1)->mUnk_7f4 == 2) &&
@@ -392,7 +392,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *context, s32 x, s32 y) {
     return 0;
 }
 
-s32 CFieldTargetObject::func_v2(CFieldContext *context, s32 a2, s32 a3) {
+s32 CFieldTargetObject::OnTouchHeld(CFieldContext *context, s32 a2, s32 a3) {
     struct TargetObjectParam *param;
     CFieldPokemon *pokemon;
     struct PokeParam *pokeParam;
@@ -405,7 +405,7 @@ s32 CFieldTargetObject::func_v2(CFieldContext *context, s32 a2, s32 a3) {
     return 0;
 }
 
-void CFieldTargetObject::func_v4(CFieldContext *context, s32 x, s32 y) {
+void CFieldTargetObject::OnTouchEntered(CFieldContext *context, s32 x, s32 y) {
     s32 state;
 
     state = mState;
@@ -415,14 +415,14 @@ void CFieldTargetObject::func_v4(CFieldContext *context, s32 x, s32 y) {
     ReportFieldEvent(&context->mEventListener, 1, this);
 }
 
-void CFieldTargetObject::func_v5(CFieldContext *context, s32 x, s32 y) {
+void CFieldTargetObject::OnTouchExited(CFieldContext *context, s32 x, s32 y) {
     if (gFieldTouchManage.mUnk_14 != &mTouchable) {
         return;
     }
     gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
-s32 CFieldTargetObject::func_v3(CFieldContext *context, s32 x, s32 y) {
+s32 CFieldTargetObject::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
     if (gFieldTouchManage.mUnk_14 != &mTouchable) {
         return 0;
     }

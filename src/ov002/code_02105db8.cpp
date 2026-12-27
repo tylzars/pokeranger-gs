@@ -167,7 +167,7 @@ static inline BOOL func_ov002_021061a4_inline(s32 a, s32 b, s32 c, s32 d, const 
     return FALSE;
 }
 
-s32 CFieldNpc::func_v0(s32 a1, s32 a2) {
+s32 CFieldNpc::IsTouchHit(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -181,7 +181,7 @@ s32 CFieldNpc::func_v0(s32 a1, s32 a2) {
     return func_ov002_021061a4_inline(v1, v2, v3, v4, Unk020031acB(a1, a2));
 }
 
-s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldNpc::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mStateId == 1 && a1->mNextStateId == 0) {
         if ((a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 ||
              a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
@@ -207,11 +207,11 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldNpc::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldNpc::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-void CFieldNpc::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldNpc::OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
 
 s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
     struct ScriptBlock *v1;

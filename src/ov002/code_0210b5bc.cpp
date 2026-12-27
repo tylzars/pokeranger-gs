@@ -271,6 +271,6 @@ void CCommuPlayer::func_v35() {
     }
 }
 
-s32 CCommuPlayer::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuPlayer::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }

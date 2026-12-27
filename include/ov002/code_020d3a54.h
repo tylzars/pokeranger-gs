@@ -13,18 +13,18 @@ class CFieldContext;
 struct Vec2;
 class IFieldTouchInputListener {
 public:
-    virtual s32 func_v0(s32 a1, s32 a2) = 0;
-    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+    virtual s32 IsTouchHit(s32 a1, s32 a2) = 0;
+    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
         return 0;
     }
-    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3) {
+    virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
         return 0;
     }
-    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
         return 0;
     }
-    virtual void func_v4(CFieldContext *a1, s32 a2, s32 a3) {}
-    virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
+    virtual void OnTouchEntered(CFieldContext *a1, s32 a2, s32 a3) {}
+    virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
 };
 
 class CFieldTouchable {
@@ -100,10 +100,10 @@ public:
         }
     }
     void UpdateActors();
-    virtual s32 func_v0(s32 a1, s32 a2);
-    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 IsTouchHit(s32 a1, s32 a2);
+    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
     void AddTouchable();
     void ClearActors();
     void DrawFrom(Vec2 *a1);

@@ -266,7 +266,7 @@ void CFieldPlayer::func_ov002_0210069c() {
     mUnk_84c = 0x10;
 }
 
-s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
+s32 CFieldPlayer::IsTouchHit(s32 a1, s32 a2) {
     s32 x;
     s32 y;
     s32 d;
@@ -292,7 +292,7 @@ s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
     }
 }
 
-s32 CFieldPlayer::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayer::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mStateId == 1 && a1->mNextStateId == 0) {
         if (mRideKind < 0) {
             if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden && a1->mMapKind != 6 && a1->mMapKind != 5 &&
@@ -313,15 +313,15 @@ s32 CFieldPlayer::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayer::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayer::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayer::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayer::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-void CFieldPlayer::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldPlayer::OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
 
 static inline BOOL func_ov002_02100890_inline(s32 a) {
     return a != 0;
