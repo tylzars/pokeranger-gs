@@ -5154,8 +5154,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@8526 kind:data(byte[17]) addr:0x020a2a98 local
-@8613 kind:data(any) addr:0x020a2aac local
+@8530 kind:data(byte[17]) addr:0x020a2a98 local
+@8617 kind:data(any) addr:0x020a2aac local
 data_020a2ab8 kind:data(any) addr:0x020a2ab8
 data_020a2bec kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak

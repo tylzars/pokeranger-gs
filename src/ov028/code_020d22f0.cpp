@@ -190,7 +190,7 @@ void CDemoContext::func_ov028_020d27fc(void *a1) {
 }
 
 void CDemoContext::func_ov028_020d2838() {
-    MI_CpuFill8((void *) ((s32) this + 0x674), 0, 0x20);
+    MI_CpuFill8(mUnk_674, 0, 0x20);
 }
 
 s32 CDemoContext::func_ov028_020d2854(s32 a1) {

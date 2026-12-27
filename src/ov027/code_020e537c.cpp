@@ -1948,12 +1948,11 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {
 }
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e89ec(s32 a1, char *ba2) {
-    s32 a2 = (s32) ba2;
     s32 v1;
     char b20[100];
 
     v1 = func_ov027_020e8a70(a1);
-    OS_SPrintf(b20, "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d), a2);
+    OS_SPrintf(b20, "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d), ba2);
     mUnk_00->func_02016750(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
     func_ov027_020e8b88();
 }

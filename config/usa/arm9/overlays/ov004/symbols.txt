@@ -2226,7 +2226,7 @@ sModulus kind:data(any) addr:0x022b1610 local
 @21 kind:data(byte[37]) addr:0x022b1710 local
 @22 kind:data(any) addr:0x022b1738 local
 @23 kind:data(any) addr:0x022b175c local
-@825 kind:data(byte[5]) addr:0x022b177c local
+@819 kind:data(byte[5]) addr:0x022b177c local
 @448 kind:data(byte[1]) addr:0x022b1784 local
 @794 kind:data(byte[18]) addr:0x022b1788 local
 @795 kind:data(any) addr:0x022b179c local
@@ -2424,22 +2424,22 @@ data_ov004_022b29f8 kind:data(byte[33]) addr:0x022b29f8
 data_ov004_022b2a1c kind:data(byte[34]) addr:0x022b2a1c
 data_ov004_022b2a40 kind:data(any) addr:0x022b2a40
 gWhStateNames kind:data(any) addr:0x022b2a64
-@958 kind:data(byte[7]) addr:0x022b2a8c local
-@959 kind:data(any) addr:0x022b2a94 local
-@1030 kind:data(any) addr:0x022b2a98 local
-@1031 kind:data(byte[43]) addr:0x022b2ac4 local
-@1032 kind:data(byte[30]) addr:0x022b2af0 local
-@1073 kind:data(byte[47]) addr:0x022b2b10 local
-@1096 kind:data(byte[37]) addr:0x022b2b40 local
-@1139 kind:data(byte[23]) addr:0x022b2b68 local
-@1140 kind:data(byte[23]) addr:0x022b2b80 local
-@1182 kind:data(any) addr:0x022b2b98 local
-@1195 kind:data(byte[22]) addr:0x022b2bb0 local
-@1258 kind:data(byte[25]) addr:0x022b2bc8 local
-@1286 kind:data(any) addr:0x022b2be4 local
-@1287 kind:data(byte[50]) addr:0x022b2c14 local
-@1320 kind:data(byte[35]) addr:0x022b2c48 local
-@1321 kind:data(byte[34]) addr:0x022b2c6c local
+@1019 kind:data(byte[7]) addr:0x022b2a8c local
+@1020 kind:data(any) addr:0x022b2a94 local
+@1091 kind:data(any) addr:0x022b2a98 local
+@1092 kind:data(byte[43]) addr:0x022b2ac4 local
+@1093 kind:data(byte[30]) addr:0x022b2af0 local
+@1134 kind:data(byte[47]) addr:0x022b2b10 local
+@1157 kind:data(byte[37]) addr:0x022b2b40 local
+@1200 kind:data(byte[23]) addr:0x022b2b68 local
+@1201 kind:data(byte[23]) addr:0x022b2b80 local
+@1243 kind:data(any) addr:0x022b2b98 local
+@1256 kind:data(byte[22]) addr:0x022b2bb0 local
+@1319 kind:data(byte[25]) addr:0x022b2bc8 local
+@1347 kind:data(any) addr:0x022b2be4 local
+@1348 kind:data(byte[50]) addr:0x022b2c14 local
+@1381 kind:data(byte[35]) addr:0x022b2c48 local
+@1382 kind:data(byte[34]) addr:0x022b2c6c local
 @410 kind:data(byte[21]) addr:0x022b2c90 local
 @411 kind:data(byte[5]) addr:0x022b2ca8 local
 @413 kind:data(byte[6]) addr:0x022b2cb0 local

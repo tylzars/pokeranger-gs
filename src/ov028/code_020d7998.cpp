@@ -285,7 +285,7 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
                 v13 += FX_Mul(v20, v10);
                 s64 v21 = func_ov028_020d7cac_inline4(FX_Mul(v14 - v6, v17) - FX_Mul(v15 - v7, v18), v19);
                 v14 += (s32) (((v21 << 32 >> 32) * v11 + 0x800) >> 0xc);
-                v15 += (s32) ((v21 * v10 + 0x800) >> 0xc);
+                v15 += FX_Mul(v21, v10);
             }
             reg_G3_TEXCOORD = 0x200;
             G3_Vtx(v12 >> 0xc, v13 >> 0xc, v8);

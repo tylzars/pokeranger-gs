@@ -45,5 +45,5 @@ struct LinkHeaderPair *GetBeaconTags(void) {
 }
 
 s32 GetConnectSsid(void) {
-    return (s32) ((u8 *) GetWirelessLink() + 0x78);
+    return (s32) &GetWirelessLink()->mSsid;
 }

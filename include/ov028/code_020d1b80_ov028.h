@@ -112,8 +112,7 @@ public:
     /* 668 */ s32 mUnk_668;
     /* 66c */ s32 mUnk_66c;
     /* 670 */ s32 mUnk_670;
-    /* 674 */ u8 mUnk_674[0x4];
-    /* 678 */ u8 pad_678[0x1c];
+    /* 674 */ u8 mUnk_674[0x20];
 };
 
 extern CDemoContext data_ov028_020dd710;

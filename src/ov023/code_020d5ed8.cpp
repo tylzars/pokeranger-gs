@@ -1,3 +1,4 @@
+#include "fx_mtx44.h"
 #include "ov023/code_020d59f4.h"
 #include "registers.h"
 #include "code_020793dc.h"
@@ -87,7 +88,7 @@ void Unkov023_020d5ed8::func_ov023_020d5f94() {
 void Unkov023_020d5ed8::func_ov023_020d5fc8() {}
 
 static inline s32 func_ov023_020d5fcc_inline(long x, s32 sine, s32 amplitude) {
-    return x + (s32) (((s64) sine * amplitude + 0x800) >> 12);
+    return x + FX_Mul(sine, amplitude);
 }
 
 void Unkov023_020d5ed8::func_ov023_020d5fcc() {
