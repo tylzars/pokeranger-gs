@@ -137,8 +137,32 @@ struct Unkov028_020dbf40 {
     /* 1 */ u8 pad_01[0x3];
 };
 
+// The first words read bit by bit, one word per slot.
+struct Unkov026_020df464F {
+    u32 mUnk_00_0 : 1;
+    u32 mUnk_00_1 : 1;
+    u32 mUnk_00_2 : 1;
+    u32 mUnk_00_3 : 1;
+    u32 mUnk_00_4 : 1;
+    u32 mUnk_00_5 : 1;
+    u32 mUnk_00_6 : 1;
+    u32 mUnk_00_7 : 1;
+    u32 mUnk_00_8 : 1;
+    u32 mUnk_00_9 : 1;
+    u32 mUnk_00_10 : 1;
+    u32 mUnk_00_11 : 1;
+    u32 mUnk_00_12 : 1;
+    u32 mUnk_00_13 : 1;
+    u32 mUnk_00_14 : 1;
+    u32 mUnk_00_15 : 1;
+    u32 mUnk_00_16 : 1;
+};
+
 struct Unkov026_020df464 {
-    /* 0000 */ s32 mUnk_00[1];
+    union {
+        /* 0000 */ s32 mUnk_00[1];
+        /* 0000 */ struct Unkov026_020df464F mUnk_00F[1];
+    };
     /* 0004 */ u8 pad_04[0x2a];
     /* 002e */ struct Unkov002_020d4140F mUnk_2e[1];
     /* 0032 */ struct Unkov002_020d4140G mUnk_32[1];

@@ -302,14 +302,10 @@ s32 func_ov002_0211d054(s32 *a0) {
     return 0;
 }
 
-static inline u8 Bit0(s32 v) {
-    return (u32) (v << 31) >> 31;
-}
-
 s32 func_ov002_0211d084(struct Unk020031ac *a0) {
     s32 state = a0->mUnk_04;
     Unk020bd320A *slot = data_020bd32c.func_0205c3a4_inline();
-    s32 bit = Bit0(*(s32 *) slot);
+    u8 bit = slot->mUnk_00_0;
     s32 id = a0->mUnk_00;
     s32 value = state + bit * 2;
     if (state == 0) {
@@ -375,7 +371,7 @@ s32 func_ov002_0211d190(void) {
 }
 
 s32 func_ov002_0211d1d4(void) {
-    return (u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x12) >> 0x1f;
+    return data_020bd32c.func_0205c3a4_inline()->mUnk_00_13;
 }
 
 s32 func_ov002_0211d1f4(void) {
@@ -438,7 +434,7 @@ static inline s32 twice(u8 v) {
     return v << 1;
 }
 s32 func_ov002_0211d34c(s32 *a0) {
-    s32 b = Bit0(data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04]);
+    s32 b = data_020bd32c.func_0205c3a4_inline2();
     s32 v = (b << 1) + *a0;
     s32 a = data_020bd508.mUnk_00;
     s32 b1 = data_020bd508.mUnk_04;
@@ -527,7 +523,7 @@ s32 func_ov002_0211d514(void) {
 }
 
 s32 func_ov002_0211d538(void) {
-    return (u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1a) >> 0x1f == 0;
+    return data_020bd32c.func_0205c3a4_inline()->mUnk_00_5 == 0;
 }
 
 s32 func_ov002_0211d560(void) {
@@ -551,7 +547,7 @@ s32 func_ov002_0211d584(void) {
 }
 
 s32 func_ov002_0211d5a8(void) {
-    if ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1b) >> 0x1f == 0 &&
+    if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_4 == 0 &&
         data_ov002_021260e0->mUnk_22b8 == 0) {
         return 1;
     }

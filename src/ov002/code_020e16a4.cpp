@@ -605,13 +605,13 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     } else {
         a1->mUnk_2184->func_0205a6a4(1, 0);
     }
-    if ((u32) (mUnk_3a0 << 0x1f) >> 0x1f != 0) {
+    if (mUnk_3a0_0 != 0) {
         data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 1;
     }
-    if ((u32) (mUnk_3a0 << 0x1e) >> 0x1f != 0) {
+    if (mUnk_3a0_1 != 0) {
         data_020bd32c.func_0205c3a4_inline()->mUnk_00_15 = 1;
     }
-    if ((u32) (mUnk_3a0 << 0x1d) >> 0x1f != 0) {
+    if (mUnk_3a0_2 != 0) {
         data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 = 1;
     }
     CFieldUpper *p = &data_ov002_02129980;

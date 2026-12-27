@@ -338,7 +338,7 @@ s32 func_ov003_021024f0(s32 *a0) {
 }
 
 s32 func_ov003_02102524(void) {
-    return (u32) ((*&data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff;
+    return data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 & 0xff;
 }
 
 s32 func_ov003_02102548(UnkS32x7 *a0) {

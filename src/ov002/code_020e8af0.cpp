@@ -49,7 +49,7 @@ void CFieldPartyAbsorbState::func_v0(CFieldContext *param_1) {
     mUnk_04 = 0;
     mUnk_0c = 0;
     param_1->mUnk_1f64 = 0xcbaff;
-    if ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x17) >> 0x1f == 0) {
+    if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_8 == 0) {
         data_ov002_0212981c.func_ov002_020eb058(1, 1);
         mUnk_08 = 0;
         return;

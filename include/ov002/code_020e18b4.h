@@ -45,7 +45,14 @@ public:
     /* 178 */ s32 mUnk_178;
     /* 17c */ class ScriptRunner mUnk_17c;
     /* 1a0 */ u8 mUnk_1a0[0x200];
-    /* 3a0 */ s32 mUnk_3a0;
+    union {
+        /* 3a0 */ s32 mUnk_3a0;
+        struct {
+            u32 mUnk_3a0_0 : 1;
+            u32 mUnk_3a0_1 : 1;
+            u32 mUnk_3a0_2 : 1;
+        };
+    };
 };
 
 extern struct Unk020031ac data_ov002_02128bfc;

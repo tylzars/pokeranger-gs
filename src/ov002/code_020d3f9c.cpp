@@ -784,7 +784,7 @@ void CFieldContext::func_ov002_020d5b44() {
         }
     }
     if ((func_v16() & 0x80000) != 0 &&
-        (u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0xf) >> 0x1f == 0) {
+        data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 == 0) {
         data_ov002_02129858.func_v3();
     }
     if ((func_v16() & 0x800) != 0) {
@@ -957,10 +957,10 @@ void CFieldContext::func_v9(Unk0203f4a8 *a1) {
             mUnk_21b8 = 0;
         }
     }
-    v11 = a1->mUnk_72 != 1 ? ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0
+    v11 = a1->mUnk_72 != 1 ? (data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 & 0xff) != 0
                                  ? 0x6ac
                                  : 0x6a1
-          : ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0 ? 0x6ad
+          : (data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 & 0xff) != 0 ? 0x6ad
                                                                                                         : 0x6a2;
     v12 = mUnk_128->mUnk_81c;
     if (v12) {

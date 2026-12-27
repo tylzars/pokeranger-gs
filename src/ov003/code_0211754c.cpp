@@ -206,8 +206,7 @@ s32 CSkyRatiButton::func_ov003_02117930() {
                 v4 = 0;
             }
             if (v4 == 1) {
-                v5 = (*(struct Unkov002_020d31d4C *) &data_020bd32c).mUnk_00;
-                if (((u32) (v5[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
+                if (data_020bd32c.func_0205c3a4_inline2() != 0) {
                     v5 = (s32 *) 0xfb;
                 } else {
                     v5 = (s32 *) 0xfd;
