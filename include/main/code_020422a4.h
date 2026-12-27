@@ -483,9 +483,9 @@ extern s32 data_020b7cc0;
 extern s32 gHostCount;
 extern BOOL gIsAcceptingEntry;
 extern struct Unk020b874c gCommuData;
-extern class CCommuFieldUpper *data_020b99f4;
+extern class CCommuFieldUpper *gCommuFieldUpper;
 extern class CCommuDataManager *gCommuDataManager;
-extern class CCommuField *data_020b99fc;
+extern class CCommuField *gCommuField;
 
 static inline CCommuDataManager *GetCommuDataManager() {
     return gCommuDataManager;

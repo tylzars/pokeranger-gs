@@ -2190,7 +2190,7 @@ _ZN17CCommuDataManager17UpdateDataSharingEv kind:function(arm,size=0x4) addr:0x0
 _ZN10CCommuMenuC1Ev kind:function(arm,size=0x2c) addr:0x02044be0
 _ZN10CCommuMenuD1Ev kind:function(arm,size=0x4) addr:0x02044c0c
 _ZN10CCommuMenuD0Ev kind:function(arm,size=0x14) addr:0x02044c10
-_ZN10CCommuMenu7func_v2Ev kind:function(arm,size=0x16c) addr:0x02044c24
+_ZN10CCommuMenu13AdvanceChoiceEv kind:function(arm,size=0x16c) addr:0x02044c24
 _ZN17CCommuConnectBaseC2Ev kind:function(arm,size=0x34) addr:0x02044d90
 _ZN17CCommuConnectBaseD1Ev kind:function(arm,size=0x18) addr:0x02044dc4
 _ZN17CCommuConnectBaseD0Ev kind:function(arm,size=0x20) addr:0x02044ddc
@@ -2199,8 +2199,8 @@ _ZN17CCommuConnectBase6UpdateEv kind:function(arm,size=0x14) addr:0x02044e14
 _ZN17CCommuDataManager14CountConnectedEv kind:function(arm,size=0x40) addr:0x02044e28
 _ZN17CCommuConnectBase11IsConnectedEi kind:function(arm,size=0x28) addr:0x02044e68
 _ZN17CCommuConnectBase7StartUpEv kind:function(arm,size=0x38) addr:0x02044e90
-_Z13func_02044ec8ii kind:function(arm,size=0x34) addr:0x02044ec8
-_Z13func_02044efcP15WirelessMessage kind:function(arm,size=0x4) addr:0x02044efc
+_Z12OnWvrStartUpii kind:function(arm,size=0x34) addr:0x02044ec8
+_Z18NopCommuIndicationP15WirelessMessage kind:function(arm,size=0x4) addr:0x02044efc
 _ZN17CCommuConnectBase7IsReadyEv kind:function(arm,size=0x28) addr:0x02044f00
 _ZN17CCommuConnectBase12GetHostCountEv kind:function(arm,size=0x8) addr:0x02044f28
 _ZN17CCommuConnectBase12StartHostingEv kind:function(arm,size=0x4) addr:0x02044f30
@@ -2212,52 +2212,52 @@ _ZN11CCommuScene12InitGraphicsEv kind:function(arm,size=0x1d4) addr:0x020451a8
 _ZN11CCommuScene12LoadResourceEv kind:function(arm,size=0x13c) addr:0x0204537c
 _ZN11CCommuScene15ReleaseResourceEv kind:function(arm,size=0x60) addr:0x020454b8
 _ZN11CCommuScene7func_v2Ev kind:function(arm,size=0x198) addr:0x02045518
-_ZN11CCommuScene13func_02047974Ev kind:function(arm,size=0x4) addr:0x020456b0
-_ZN11CCommuScene13func_020456b4Ev kind:function(arm,size=0x2a0) addr:0x020456b4
+_ZN11CCommuScene15BuildSendPacketEv kind:function(arm,size=0x4) addr:0x020456b0
+_ZN11CCommuScene17UpdateSceneChangeEv kind:function(arm,size=0x2a0) addr:0x020456b4
 _ZN11CCommuScene7func_v3Ev kind:function(arm,size=0x28) addr:0x02045954
 _ZN11CCommuScene7func_v4Ev kind:function(arm,size=0x34) addr:0x0204597c
 _ZN11CCommuScene7func_v6Ev kind:function(arm,size=0x28) addr:0x020459b0
-_ZN11CCommuScene13func_020459d8Ev kind:function(arm,size=0x64) addr:0x020459d8
-_ZN11CCommuScene13func_02045a3cEi kind:function(arm,size=0x38) addr:0x02045a3c
-_ZN11CCommuScene13func_02045a74Ev kind:function(arm,size=0x58) addr:0x02045a74
-_ZN11CCommuScene13func_02045accEv kind:function(arm,size=0x3c) addr:0x02045acc
-_ZN11CCommuScene13func_02045b08Ev kind:function(arm,size=0xac) addr:0x02045b08
-_ZN11CCommuScene13func_02045bb4Ei kind:function(arm,size=0x178) addr:0x02045bb4
-_ZN11CCommuScene13func_02045d2cEi kind:function(arm,size=0x17c) addr:0x02045d2c
-_ZN11CCommuScene13func_02045ea8Ei kind:function(arm,size=0x9c) addr:0x02045ea8
-_ZN11CCommuScene13func_02045f44Ev kind:function(arm,size=0x18) addr:0x02045f44
-_ZN11CCommuScene13func_02045f5cEv kind:function(arm,size=0xc0) addr:0x02045f5c
-_ZN11CCommuScene13func_0204601cEv kind:function(arm,size=0x240) addr:0x0204601c
-_ZN11CCommuScene13func_0204625cEv kind:function(arm,size=0x80) addr:0x0204625c
-_ZN11CCommuScene13func_020462dcEv kind:function(arm,size=0xf0) addr:0x020462dc
-_Z13func_020463ccv kind:function(arm,size=0x78) addr:0x020463cc
-_ZN11CCommuScene13func_02046444Ei kind:function(arm,size=0xbc) addr:0x02046444
-_ZN11CCommuScene13func_02046500Ei kind:function(arm,size=0x10) addr:0x02046500
-_Z13func_02046510v kind:function(arm,size=0x520) addr:0x02046510
-_ZN11CCommuScene13func_02046a30Ev kind:function(arm,size=0xf8) addr:0x02046a30
-_ZN11CCommuScene13func_02046b28Ev kind:function(arm,size=0x13c) addr:0x02046b28
-_ZN11CCommuScene13func_02046c64Ev kind:function(arm,size=0x54) addr:0x02046c64
+_ZN11CCommuScene14ResetCommuDataEv kind:function(arm,size=0x64) addr:0x020459d8
+_ZN11CCommuScene10SetSysModeEi kind:function(arm,size=0x38) addr:0x02045a3c
+_ZN11CCommuScene17UpdateWaitingRoomEv kind:function(arm,size=0x58) addr:0x02045a74
+_ZN11CCommuScene11UpdateQuestEv kind:function(arm,size=0x3c) addr:0x02045acc
+_ZN11CCommuScene17UpdateFieldReturnEv kind:function(arm,size=0xac) addr:0x02045b08
+_ZN11CCommuScene21UpdateQuestDisconnectEi kind:function(arm,size=0x178) addr:0x02045bb4
+_ZN11CCommuScene15UpdateErrorExitEi kind:function(arm,size=0x17c) addr:0x02045d2c
+_ZN11CCommuScene23UpdateMemberSelectRetryEi kind:function(arm,size=0x9c) addr:0x02045ea8
+_ZN11CCommuScene14UpdateEndSceneEv kind:function(arm,size=0x18) addr:0x02045f44
+_ZN11CCommuScene18UpdateLeaderSelectEv kind:function(arm,size=0xc0) addr:0x02045f5c
+_ZN11CCommuScene18UpdateMemberSelectEv kind:function(arm,size=0x240) addr:0x0204601c
+_ZN11CCommuScene10UpdateMenuEv kind:function(arm,size=0x80) addr:0x0204625c
+_ZN11CCommuScene12TryStartExitEv kind:function(arm,size=0xf0) addr:0x020462dc
+_Z16UpdateDisconnectv kind:function(arm,size=0x78) addr:0x020463cc
+_ZN11CCommuScene13UpdateSysModeEi kind:function(arm,size=0xbc) addr:0x02046444
+_ZN11CCommuScene22UpdateSceneAfterVBlankEi kind:function(arm,size=0x10) addr:0x02046500
+_Z13OnCommuVBlankv kind:function(arm,size=0x520) addr:0x02046510
+_ZN11CCommuScene14OpenFirstSceneEv kind:function(arm,size=0xf8) addr:0x02046a30
+_ZN11CCommuScene14UpdateRoomJoinEv kind:function(arm,size=0x13c) addr:0x02046b28
+_ZN11CCommuScene17StartMemberSelectEv kind:function(arm,size=0x54) addr:0x02046c64
 _ZN11CCommuScene7func_v7Ei kind:function(arm,size=0xc) addr:0x02046cb8
-_ZN11CCommuScene13func_02046cc4Ev kind:function(arm,size=0xa4) addr:0x02046cc4
-_ZN11CCommuScene13func_02046d68Ev kind:function(arm,size=0x44) addr:0x02046d68
-_ZN11CCommuScene13func_02046dacEP25CMultiPlayQuestStartScene kind:function(arm,size=0xd0) addr:0x02046dac
-_ZN11CCommuScene13func_02046e7cEP27CMultiPlayQuestFailureScene kind:function(arm,size=0xa0) addr:0x02046e7c
-_ZN11CCommuScene13func_02046f1cEP26CMultiPlayQuestResultScene kind:function(arm,size=0x348) addr:0x02046f1c
-_ZN11CCommuScene13func_02047264EP20CMultiPlayTradeScene kind:function(arm,size=0x88) addr:0x02047264
-_ZN11CCommuScene13func_020472ecEv kind:function(arm,size=0x1d4) addr:0x020472ec
-_Z13func_020474c0PKcz kind:function(arm,size=0xc) addr:0x020474c0
-_ZN11Unk020474ccC1Ev kind:function(arm,size=0x14) addr:0x020474cc
-_ZN11Unk020474ccD1Ev kind:function(arm,size=0x4) addr:0x020474e0
-_ZN11Unk020474cc13func_020474e4Eiii kind:function(arm,size=0x38) addr:0x020474e4
-_ZN11Unk020474cc13func_0204751cEv kind:function(arm,size=0x27c) addr:0x0204751c
-_Z13func_02047798t kind:function(arm,size=0x10) addr:0x02047798
-_ZN11Unk020474cc13func_020477a8Ei kind:function(arm,size=0x38) addr:0x020477a8
-_ZN11Unk020474cc13func_020477e0Ei kind:function(arm,size=0x7c) addr:0x020477e0
-_ZN11Unk020474cc13func_0204785cEv kind:function(arm,size=0x84) addr:0x0204785c
+_ZN11CCommuScene18SetOwnPlayerRecordEv kind:function(arm,size=0xa4) addr:0x02046cc4
+_ZN11CCommuScene16ShouldSendPacketEv kind:function(arm,size=0x44) addr:0x02046d68
+_ZN11CCommuScene20SetupQuestStartSceneEP25CMultiPlayQuestStartScene kind:function(arm,size=0xd0) addr:0x02046dac
+_ZN11CCommuScene22SetupQuestFailureSceneEP27CMultiPlayQuestFailureScene kind:function(arm,size=0xa0) addr:0x02046e7c
+_ZN11CCommuScene21SetupQuestResultSceneEP26CMultiPlayQuestResultScene kind:function(arm,size=0x348) addr:0x02046f1c
+_ZN11CCommuScene18TrySetupTradeSceneEP20CMultiPlayTradeScene kind:function(arm,size=0x88) addr:0x02047264
+_ZN11CCommuScene16WriteQuestResultEv kind:function(arm,size=0x1d4) addr:0x020472ec
+_Z8NopPrintPKcz kind:function(arm,size=0xc) addr:0x020474c0
+_ZN18CommuChunkTransferC1Ev kind:function(arm,size=0x14) addr:0x020474cc
+_ZN18CommuChunkTransferD1Ev kind:function(arm,size=0x4) addr:0x020474e0
+_ZN18CommuChunkTransfer5SetupEiii kind:function(arm,size=0x38) addr:0x020474e4
+_ZN18CommuChunkTransfer6UpdateEv kind:function(arm,size=0x27c) addr:0x0204751c
+_Z13SetRequestArgt kind:function(arm,size=0x10) addr:0x02047798
+_ZN18CommuChunkTransfer16SetChunkReceivedEi kind:function(arm,size=0x38) addr:0x020477a8
+_ZN18CommuChunkTransfer12HasAllChunksEi kind:function(arm,size=0x7c) addr:0x020477e0
+_ZN18CommuChunkTransfer17IsChildInTransferEv kind:function(arm,size=0x84) addr:0x0204785c
 _ZN19CCommuWirelessSceneC1Ev kind:function(arm,size=0x4c) addr:0x020478e0
 _ZN19CCommuWirelessSceneD1Ev kind:function(arm,size=0x20) addr:0x0204792c
 _ZN19CCommuWirelessSceneD0Ev kind:function(arm,size=0x28) addr:0x0204794c
-_ZN19CCommuWirelessScene13func_02047974Ev kind:function(arm,size=0xb9c) addr:0x02047974
+_ZN19CCommuWirelessScene15BuildSendPacketEv kind:function(arm,size=0xb9c) addr:0x02047974
 _Z13func_02048510v kind:function(arm,size=0xc) addr:0x02048510
 _ZN14CCommuWirelessC1Ev kind:function(arm,size=0x20) addr:0x0204851c
 _ZN14CCommuWirelessD1Ev kind:function(arm,size=0x14) addr:0x0204853c
@@ -5368,26 +5368,26 @@ gCommandGroups kind:data(any) addr:0x020a4c40
 gCommandSubgroupStarts kind:data(any) addr:0x020a4c6c
 gCommandSubgroups kind:data(any) addr:0x020a4ca0
 _ZTV17CCommuDataManager kind:data(any) addr:0x020a4cd4
-@6390 kind:data(byte[14]) addr:0x020a4d68 local
-@6391 kind:data(byte[27]) addr:0x020a4d78 local
+@6388 kind:data(byte[14]) addr:0x020a4d68 local
+@6389 kind:data(byte[27]) addr:0x020a4d78 local
 _ZTI10CCommuMenu kind:data(any) addr:0x020a4d94 weak
 _ZTS10CCommuMenu kind:data(byte[13]) addr:0x020a4d9c weak
 _ZTV10CCommuMenu kind:data(any) addr:0x020a4dac
 _ZTV17CCommuConnectBase kind:data(any) addr:0x020a4dc0
-@2482 kind:data(byte[19]) addr:0x020a4e14 local
-data_020a4e28 kind:data(any) addr:0x020a4e28
+@2480 kind:data(byte[19]) addr:0x020a4e14 local
+gSoloQuestId kind:data(any) addr:0x020a4e28
 _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
-__FUNCTION__$5756 kind:data(byte[13]) addr:0x020a4e38 local
+__FUNCTION__$5754 kind:data(byte[13]) addr:0x020a4e38 local
 _ZTS11CCommuScene kind:data(byte[14]) addr:0x020a4e48 weak
 _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
-@7033 kind:data(byte[15]) addr:0x020a4e9c local
-@7106 kind:data(byte[14]) addr:0x020a4eac local
+@7031 kind:data(byte[15]) addr:0x020a4e9c local
+@7104 kind:data(byte[14]) addr:0x020a4eac local
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
-@6389 kind:data(byte[42]) addr:0x020a4f24 local
-@6390 kind:data(any) addr:0x020a4f50 local
-@6391 kind:data(byte[14]) addr:0x020a4f60 local
+@6387 kind:data(byte[42]) addr:0x020a4f24 local
+@6388 kind:data(any) addr:0x020a4f50 local
+@6389 kind:data(byte[14]) addr:0x020a4f60 local
 _ZTI14CCommuWireless kind:data(any) addr:0x020a4f70 weak
 _ZTS14CCommuWireless kind:data(byte[17]) addr:0x020a4f7c weak
 _ZTV14CCommuWireless kind:data(any) addr:0x020a4f90
@@ -5874,10 +5874,10 @@ gHostList kind:bss addr:0x020b7ccc
 gCommuData kind:bss addr:0x020b874c
 gHostUnseenFrames kind:bss(size=0x38) addr:0x020b99b8
 gWirelessState kind:bss(size=0x4) addr:0x020b99f0
-data_020b99f4 kind:bss addr:0x020b99f4
+gCommuFieldUpper kind:bss addr:0x020b99f4
 gCommuDataManager kind:bss addr:0x020b99f8
-data_020b99fc kind:bss addr:0x020b99fc
-data_020b9a00 kind:bss(size=0xc0) addr:0x020b9a00
+gCommuField kind:bss addr:0x020b99fc
+gCommuThread kind:bss(size=0xc0) addr:0x020b9a00
 data_020b9ac0 kind:bss(size=0x1) addr:0x020b9ac0
 data_020b9ac2 kind:bss addr:0x020b9ac2
 data_020b9ac4 kind:bss(size=0x2) addr:0x020b9ac4

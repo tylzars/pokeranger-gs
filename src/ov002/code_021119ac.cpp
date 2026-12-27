@@ -81,7 +81,7 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
         case 7:
             if (gCommuDataManager->GetPlayerMode(v3) != 7) {
                 SetRequest(7, 0);
-                func_02047798(1);
+                SetRequestArg(1);
                 break;
             }
             mUnk_04 = 8;

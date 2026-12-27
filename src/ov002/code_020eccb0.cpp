@@ -274,7 +274,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
     }
     v1 = 0;
     v2 = 0;
-    CCommuFieldUpper *v3 = data_020b99f4;
+    CCommuFieldUpper *v3 = gCommuFieldUpper;
     for (; v2 < mCapacity; v2++) {
         v4 = (CFieldTargetObject *) mActors[v2];
         if (v4 && v4->mEnabled != 0) {

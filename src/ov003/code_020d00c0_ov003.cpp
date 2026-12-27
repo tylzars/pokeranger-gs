@@ -307,4 +307,4 @@ void CCaptureScene::func_v7(s32 a1) {
 }
 
 /* the result of the capture */
-struct Unkov003_0211de04 data_ov003_0211de04;
+struct CaptureParentInfo data_ov003_0211de04;

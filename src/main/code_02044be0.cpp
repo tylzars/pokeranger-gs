@@ -3,57 +3,57 @@
 #include "main/code_02001000.h"
 #include "code_0208d024.h"
 
-CCommuMenu::CCommuMenu() : mUnk_04(0), mUnk_2d8(0), mUnk_2dc(0), mUnk_540(1), mUnk_544(1) {}
+CCommuMenu::CCommuMenu() : mSelectedIndex(0), mItemCount(0), mUnk_2dc(0), mIsEnabled(TRUE), mUnk_544(1) {}
 
 CCommuMenu::~CCommuMenu() {}
 
-s32 CCommuMenu::func_v2() {
-    CPadKey *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CTouchPanel *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+s32 CCommuMenu::AdvanceChoice() {
+    CPadKey *padKey;
+    s32 upIndex;
+    s32 downIndex;
+    s32 pressed;
+    CTouchPanel *touchPanel;
+    s32 touchY;
+    s32 touchX;
+    s32 row;
 
-    if (mUnk_540 != 0 && &mUnk_08[0] != 0 && mUnk_2d8 > 0) {
-        v1 = gKeyInput.GetPadKey();
-        if ((u16) (v1->mPressed & 4) != 0) {
+    if (mIsEnabled != 0 && &mItems[0] != NULL && mItemCount > 0) {
+        padKey = gKeyInput.GetPadKey();
+        if ((u16) (padKey->mPressed & 4) != 0) {
             return -3;
         }
-        if ((u16) (v1->mRepeat & 0x40) != 0) {
-            v2 = mUnk_04 - 1;
-            mUnk_04 = v2;
-            if (v2 < 0) {
-                mUnk_04 = mUnk_2d8 - 1;
+        if ((u16) (padKey->mRepeat & 0x40) != 0) {
+            upIndex = mSelectedIndex - 1;
+            mSelectedIndex = upIndex;
+            if (upIndex < 0) {
+                mSelectedIndex = mItemCount - 1;
             }
         }
-        if ((u16) (v1->mRepeat & 0x80) != 0) {
-            v3 = mUnk_04 + 1;
-            mUnk_04 = v3;
-            if (v3 >= mUnk_2d8) {
-                mUnk_04 = 0;
+        if ((u16) (padKey->mRepeat & 0x80) != 0) {
+            downIndex = mSelectedIndex + 1;
+            mSelectedIndex = downIndex;
+            if (downIndex >= mItemCount) {
+                mSelectedIndex = 0;
             }
         }
-        v4 = v1->mPressed;
-        if ((u16) (v4 & 1) != 0) {
-            mUnk_2e0 = mUnk_08[mUnk_04].mUnk_20;
-            return mUnk_08[mUnk_04].mUnk_20;
+        pressed = padKey->mPressed;
+        if ((u16) (pressed & 1) != 0) {
+            mResult = mItems[mSelectedIndex].mValue;
+            return mItems[mSelectedIndex].mValue;
         }
-        if ((u16) (v4 & 2) != 0) {
-            mUnk_2e0 = -1;
+        if ((u16) (pressed & 2) != 0) {
+            mResult = -1;
             return -1;
         }
-        v5 = gTouchInput.GetTouchPanel();
-        if (v5->mPressed != 0) {
-            v6 = v5->mY;
-            v7 = v5->mX;
-            v6 = v6 / 8 - 2;
-            v8 = v6;
-            if (v8 < mUnk_2d8 && v7 > 0x18) {
-                if (v7 < GetStringLength(&mUnk_08[v8]) + 3 << 3) {
-                    return mUnk_08[v8].mUnk_20;
+        touchPanel = gTouchInput.GetTouchPanel();
+        if (touchPanel->mPressed != 0) {
+            touchY = touchPanel->mY;
+            touchX = touchPanel->mX;
+            touchY = touchY / 8 - 2;
+            row = touchY;
+            if (row < mItemCount && touchX > 0x18) {
+                if (touchX < GetStringLength(&mItems[row]) + 3 << 3) {
+                    return mItems[row].mValue;
                 }
             }
         }

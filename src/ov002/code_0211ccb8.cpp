@@ -696,7 +696,7 @@ s32 func_ov002_0211d904(void) {
     return 0;
 }
 
-extern s32 data_020a4e28;
+extern s32 gSoloQuestId;
 
 s32 func_ov002_0211d91c(s32 *a0) {
     s32 v1;
@@ -705,7 +705,7 @@ s32 func_ov002_0211d91c(s32 *a0) {
     v1 = *a0;
     v2 = data_ov002_021260e0;
     if (v2) {
-        data_020a4e28 = v1;
+        gSoloQuestId = v1;
         if (v2->mUnk_1f2c < 0) {
             v2->mUnk_1f2c = 3;
         }

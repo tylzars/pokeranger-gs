@@ -9,24 +9,24 @@ class CCommuDataManager;
 struct Unk01ff8050B;
 class CCommuDataManager;
 
-struct Unk02044c24Z {
+struct CommuMenuItem {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mValue;
 };
 
 class CCommuMenu {
 public:
     CCommuMenu();
     virtual ~CCommuMenu();
-    virtual s32 func_v2();
+    virtual s32 AdvanceChoice();
 
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ struct Unk02044c24Z mUnk_08[20];
-    /* 2d8 */ s32 mUnk_2d8;
+    /* 004 */ s32 mSelectedIndex;
+    /* 008 */ struct CommuMenuItem mItems[20];
+    /* 2d8 */ s32 mItemCount;
     /* 2dc */ s32 mUnk_2dc;
-    /* 2e0 */ s32 mUnk_2e0;
+    /* 2e0 */ s32 mResult;
     /* 2e4 */ u8 pad_2e4[0x25c];
-    /* 540 */ s32 mUnk_540;
+    /* 540 */ BOOL mIsEnabled;
     /* 544 */ s32 mUnk_544;
 };
 
@@ -38,5 +38,5 @@ s32 func_020445e0(void *manager, s32 aid);
 s8 *GetHostBssid(void *manager, s32 host);
 u8 *SetOwnName(CCommuDataManager *manager, s8 *name);
 s32 HasQuestMark(void *manager, s32 mark);
-void func_02044ec8(s32 a0, s32 a1);
-void func_02044efc(WirelessMessage *a0);
+void OnWvrStartUp(s32 arg, s32 result);
+void NopCommuIndication(WirelessMessage *message);

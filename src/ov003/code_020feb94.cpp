@@ -82,7 +82,7 @@ extern u8 data_ov003_0212282c[];
 
 extern CCommuCaptureCommandManage data_ov003_02122ae0;
 
-extern struct Unkov003_0211de04 data_ov003_0211de04;
+extern struct CaptureParentInfo data_ov003_0211de04;
 
 void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     CCommuDataManager *v1;
@@ -212,7 +212,7 @@ void CCommuCaptureContext::Term() {
         mUnk_204 = 0;
     }
     CCaptureContext::Term();
-    func_020474c0("TERM_END!\n");
+    NopPrint("TERM_END!\n");
 }
 
 static inline CCommuDataManager *func_ov003_020fefb4_inline(CCommuCaptureContext *a0) {
@@ -501,7 +501,7 @@ void CCommuCaptureContext::func_ov003_020ff8a8(s32 a1) {
     struct Unkov003_020ffa44 *v1;
     struct Unkov003_020ffa44 *v2;
 
-    func_020474c0("Add Child!! no:%d\n");
+    NopPrint("Add Child!! no:%d\n");
     v1 = (Unkov003_020ffa44 *) func_ov003_020ffa44(this);
     func_ov003_020d36c0(a1, v1->mUnk_00->mUnk_74(v1));
     func_ov003_020ffa44(this);

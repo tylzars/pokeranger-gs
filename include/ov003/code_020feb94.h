@@ -6,7 +6,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 
 class CCommuCaptureContext;
-struct Unkov003_0211de04;
+struct CaptureParentInfo;
 struct Unkov003_0211de30;
 
 struct Unkov003_020fefb4B {
@@ -61,7 +61,7 @@ public:
     /* 22c */ s32 mUnk_22c;
 };
 
-extern struct Unkov003_0211de04 data_ov003_0211de04;
+extern struct CaptureParentInfo data_ov003_0211de04;
 
 s32 func_ov003_020ff4a0(s32 a0);
 

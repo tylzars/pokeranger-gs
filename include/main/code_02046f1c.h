@@ -4,9 +4,7 @@
 
 #include "main/code_020422a4.h"
 
-struct Unk020474cc;
+struct CommuChunkTransfer;
 
-void func_020474c0(const char *a0, ...);
-void func_020474cc(struct Unk020474cc *a0);
-void func_020474e0(s32 a0);
-void func_02047798(u16 a0);
+void NopPrint(const char *format, ...);
+void SetRequestArg(u16 arg);

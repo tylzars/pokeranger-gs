@@ -474,8 +474,8 @@ void CCommuDataManager::UpdateCommands() {
             s32 requestCode = requests[i];
             s32 newCommand;
             if (requestCode != 0) {
-                func_020474c0("TimeCount:%d\n", GetTimeLeft());
-                func_020474c0("request num = %d aid = %d\n", requestCode, i);
+                NopPrint("TimeCount:%d\n", GetTimeLeft());
+                NopPrint("request num = %d aid = %d\n", requestCode, i);
             }
             switch (requestCode) {
                 case 4:

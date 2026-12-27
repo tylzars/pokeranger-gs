@@ -102,7 +102,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     CCommuDataManager *b = gCommuDataManager;
     mUnk_128 = NULL;
     mUnk_1f48 = NULL;
-    mUnk_2434 = data_020b99f4;
+    mUnk_2434 = gCommuFieldUpper;
     mUnk_1f38 = &data_ov002_0212c590;
     mUnk_1f3c = &data_ov002_021298fc;
     mUnk_1f40 = &data_ov002_0212c838;
@@ -204,7 +204,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         if (v4 == i) {
             mUnk_128 = p;
             p->mUnk_7c0 = &mUnk_b0;
-            if (data_020b99fc != NULL && *v10 == 0 && data_020b99fc->mPrevSceneId == 4) {
+            if (gCommuField != NULL && *v10 == 0 && gCommuField->mPrevSceneId == 4) {
                 p->mUnk_848 = 120;
             }
         } else {

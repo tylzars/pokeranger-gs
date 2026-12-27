@@ -44,7 +44,7 @@ struct Unk0201620cY;
 struct Unk02016538;
 struct ObjFiles;
 struct Unk02046dac;
-struct Unk020474cc;
+struct CommuChunkTransfer;
 struct Unk02062474;
 struct Unk020a1e78;
 class CActor;
@@ -78,22 +78,29 @@ class CDoubleScreenContext;
 struct Unk02046dac {
     /* 0 */ s32 mUnk_00[4];
 };
+// States of CommuChunkTransfer::mState
+#define CHUNK_TRANSFER_WAIT 0
+#define CHUNK_TRANSFER_SEND 2
+#define CHUNK_TRANSFER_DONE 3
+// Bytes of data in one CommuChunk
+#define COMMU_CHUNK_SIZE 0x30
 
-struct Unk020474cc {
-    Unk020474cc();
-    ~Unk020474cc();
-    Unk020474cc *func_020474e4(s32 a1, s32 a2, s32 a3);
-    s32 func_0204751c();
-    void func_020477a8(s32 a1);
-    s32 func_020477e0(s32 a1);
-    s32 func_0204785c();
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[0x2a];
+// Sends one block of data from the parent to the children in chunks
+struct CommuChunkTransfer {
+    CommuChunkTransfer();
+    ~CommuChunkTransfer();
+    CommuChunkTransfer *Setup(s32 transferId, s32 data, s32 size);
+    BOOL Update();
+    void SetChunkReceived(s32 chunkIndex);
+    BOOL HasAllChunks(s32 chunkCount);
+    BOOL IsChildInTransfer();
+    /* 00 */ s32 mState;
+    /* 04 */ s32 mChunkIndex;
+    /* 08 */ u8 mReceivedBits[0x2a];
     /* 32 */ u8 pad_32[0x2];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 34 */ s32 mData;
+    /* 38 */ s32 mSize;
+    /* 3c */ s32 mTransferId;
 };
 
 class CSkyToFieldScene : public CScene {
@@ -1109,7 +1116,7 @@ public:
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ struct MapPlacementData mUnk_24;
-    /* 48 */ struct Unk020474cc mUnk_48;
+    /* 48 */ struct CommuChunkTransfer mUnk_48;
 };
 
 class CCommuErrorMessageScene : public CScene {

@@ -89,7 +89,7 @@ void CCommuIcon::func_v0(s32 a1) {
                     v4 = 0xe;
                     break;
             }
-            CCommuFieldUpper *v5 = data_020b99f4;
+            CCommuFieldUpper *v5 = gCommuFieldUpper;
             if (v5) {
                 v5->mUnk_04->mUnk_16c->func_0204ef0c(v4);
             }

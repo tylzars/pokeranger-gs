@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02041f14.h"
 
-struct Unk0212282c;
+struct CaptureTouchData;
 
 class CCommuWireless : public CCommuDataManager {
 public:
@@ -54,4 +54,4 @@ struct Unk02048ce0 {
 
 extern u8 data_ov003_0212282c[];
 
-struct Unk0212282c *func_02048510(void);
+struct CaptureTouchData *func_02048510(void);

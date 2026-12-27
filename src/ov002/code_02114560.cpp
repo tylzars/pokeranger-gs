@@ -139,7 +139,7 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     struct CommuPlayer *v8;
 
     mUnk_128 = 0;
-    mUnk_2434 = data_020b99f4;
+    mUnk_2434 = gCommuFieldUpper;
     mUnk_1f38 = &data_ov002_0212c590;
     mUnk_1f3c = &data_ov002_021298fc;
     mUnk_1f40 = &data_ov002_0212c838;

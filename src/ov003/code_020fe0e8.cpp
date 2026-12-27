@@ -255,7 +255,7 @@ void CCommuCaptureScene::InitGraphics() {
 }
 
 void CCommuCaptureScene::LoadResource() {
-    mUnk_18 = data_020b99f4;
+    mUnk_18 = gCommuFieldUpper;
     CCaptureScene::LoadResource();
 }
 
@@ -411,7 +411,7 @@ s32 CCommuCaptureScene::func_v2() {
     data_ov003_0212282c.mUnk_02 = GetCaptureMemberData(v5)->mUnk_02;
     if (func_ov003_020feb84()->GetPlayerMode(func_ov003_020feb84()->GetAid()) == 1) {
         CaptureData *state = &gCaptureData;
-        func_020474c0("DMODE : Field!\n");
+        NopPrint("DMODE : Field!\n");
         if (state->mOutcome.mResult == 1) {
             func_ov003_020feb84();
             v8 = gCommuData.mUnk_f94 + 1;
@@ -427,7 +427,7 @@ s32 CCommuCaptureScene::func_v2() {
         func_ov003_020feb84();
         v11 = GetPlayerState(v10)->mAreaAndIcons & 0xf;
         func_ov003_020feb84();
-        ((s32(*)(s32))(s32) func_02047798)(v11);
+        ((s32(*)(s32))(s32) SetRequestArg)(v11);
         v1 = -2;
     }
     if (mUnk_18) {

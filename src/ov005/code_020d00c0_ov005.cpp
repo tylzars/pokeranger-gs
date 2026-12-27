@@ -325,10 +325,10 @@ s32 CCommuAreaChangeScene::FieldInit() {
             break;
         }
         case 6:
-            mUnk_48.func_020474e4(2, (s32) &data_ov005_020d13a0, 0x374);
+            mUnk_48.Setup(2, (s32) &data_ov005_020d13a0, 0x374);
             mUnk_10 = 7;
         case 7:
-            if (mUnk_48.func_0204751c() && (v3 != 0 || !mUnk_48.func_0204785c())) {
+            if (mUnk_48.Update() && (v3 != 0 || !mUnk_48.IsChildInTransfer())) {
                 mUnk_10 = 5;
             }
             break;

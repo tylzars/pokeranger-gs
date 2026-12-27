@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02046510(void);
+void OnCommuVBlank(void);

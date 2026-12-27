@@ -12,7 +12,7 @@ class CCommuContext;
 
 struct Unk01ff8050B;
 struct Unk020114d4;
-struct Unk020474cc;
+struct CommuChunkTransfer;
 struct Unk0204f2c4;
 class CCommuWarpPoint;
 struct Unkov002_020dd0dcB;
@@ -43,7 +43,7 @@ public:
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x10];
     /* 18 */ struct MapPlacementData mUnk_18;
-    /* 3c */ struct Unk020474cc mUnk_3c;
+    /* 3c */ struct CommuChunkTransfer mUnk_3c;
 };
 
 class CCommuWarpPoint : public CFieldActor {

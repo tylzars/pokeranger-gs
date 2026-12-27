@@ -6,4 +6,4 @@
 struct Unk01ff8050B;
 class CCommuDataManager;
 
-s32 func_020463cc(void);
+BOOL UpdateDisconnect(void);

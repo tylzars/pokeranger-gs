@@ -11,6 +11,18 @@ class CMultiPlayQuestFailureScene;
 class CMultiPlayQuestStartScene;
 class CMultiPlayQuestResultScene;
 class CMultiPlayTradeScene;
+// Modes of CCommuScene::mSysMode
+#define COMMU_SYS_MODE_MENU 0
+#define COMMU_SYS_MODE_MEMBER_SELECT 1
+#define COMMU_SYS_MODE_END_SCENE 2
+#define COMMU_SYS_MODE_QUEST 3
+#define COMMU_SYS_MODE_LEADER_SELECT 5
+#define COMMU_SYS_MODE_WAITING_ROOM 6
+#define COMMU_SYS_MODE_ROOM_JOIN 7
+#define COMMU_SYS_MODE_FIELD_RETURN 8
+#define COMMU_SYS_MODE_QUEST_DISCONNECT 9
+#define COMMU_SYS_MODE_ERROR_EXIT 0xa
+#define COMMU_SYS_MODE_MEMBER_SELECT_RETRY 0xb
 
 class CCommuScene : public CScene {
 public:
@@ -20,53 +32,54 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v6();
-    virtual void func_v7(s32 a1);
+    virtual void func_v7(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual void func_02047974();
-    s32 func_02046d68();
-    s32 func_020456b4();
-    void func_020459d8();
-    s32 func_02045a3c(s32 a1);
-    void func_02045a74();
-    void func_02045acc();
-    void func_02045b08();
-    void func_02045bb4(s32 a1);
-    void func_02045d2c(s32 a1);
-    void func_02045ea8(s32 a1);
-    void func_02045f44();
-    void func_02045f5c();
-    void func_0204601c();
-    s32 func_0204625c();
-    s32 func_020462dc();
-    s32 func_02046444(s32 a1);
-    void func_02046500(s32 a1);
-    void func_02046a30();
-    void func_02046b28();
-    void func_02046c64();
-    void func_02046cc4();
-    void func_02046dac(CMultiPlayQuestStartScene *a1);
-    void func_02046e7c(CMultiPlayQuestFailureScene *a1);
-    void func_02046f1c(CMultiPlayQuestResultScene *a1);
-    s32 func_02047264(CMultiPlayTradeScene *a1);
-    void func_020472ec();
+    virtual void BuildSendPacket();
+    BOOL ShouldSendPacket();
+    s32 UpdateSceneChange();
+    void ResetCommuData();
+    s32 SetSysMode(s32 sysMode);
+    void UpdateWaitingRoom();
+    void UpdateQuest();
+    void UpdateFieldReturn();
+    void UpdateQuestDisconnect(s32 unused);
+    void UpdateErrorExit(s32 unused);
+    void UpdateMemberSelectRetry(s32 unused);
+    void UpdateEndScene();
+    void UpdateLeaderSelect();
+    void UpdateMemberSelect();
+    s32 UpdateMenu();
+    BOOL TryStartExit();
+    s32 UpdateSysMode(s32 nextSceneId);
+    void UpdateSceneAfterVBlank(s32 unused);
+    void OpenFirstScene();
+    void UpdateRoomJoin();
+    void StartMemberSelect();
+    void SetOwnPlayerRecord();
+    void SetupQuestStartScene(CMultiPlayQuestStartScene *scene);
+    void SetupQuestFailureScene(CMultiPlayQuestFailureScene *scene);
+    void SetupQuestResultScene(CMultiPlayQuestResultScene *scene);
+    BOOL TrySetupTradeScene(CMultiPlayTradeScene *scene);
+    void WriteQuestResult();
 
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ ObjFiles mUnk_14[2];
-    /* 104 */ struct CG2DCell mUnk_104[4];
+// Only ever set to 0 in this build
+    /* 010 */ BOOL mSkipsAfterDraw;
+    /* 014 */ ObjFiles mObjFiles[2];
+    /* 104 */ struct CG2DCell mCells[4];
     /* 324 */ u8 pad_324[0xc];
-    /* 330 */ s32 mUnk_330;
-    /* 334 */ CSceneManage mUnk_334;
-    /* 33c */ CScene *mUnk_33c;
-    /* 340 */ CScene *mUnk_340;
-    /* 344 */ CCommuMenu mUnk_344;
-    /* 88c */ s32 mUnk_88c;
+    /* 330 */ s32 mNextSceneId;
+    /* 334 */ CSceneManage mSceneManage;
+    /* 33c */ CScene *mCaptureScene;
+    /* 340 */ CScene *mWaitingRoom;
+    /* 344 */ CCommuMenu mMenu;
+    /* 88c */ BOOL mIsSceneLoading;
     /* 890 */ s32 mUnk_890;
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ s32 mUnk_898;
-    /* 89c */ s32 mUnk_89c;
-    /* 8a0 */ s32 mUnk_8a0;
-    /* 8a4 */ s32 mUnk_8a4;
+    /* 894 */ BOOL mIsFrameSynced;
+    /* 898 */ BOOL mIsMemberSelectRetry;
+    /* 89c */ s32 mSysMode;
+    /* 8a0 */ BOOL mHasRunSysMode;
+    /* 8a4 */ s32 mLinkWaitFrames;
     /* 8a8 */ u8 pad_8a8[0x4];
 };

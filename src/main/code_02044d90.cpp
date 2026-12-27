@@ -19,45 +19,45 @@ void CCommuConnectBase::Update() {
 }
 
 s32 CCommuDataManager::CountConnected() {
-    s32 v1 = 0;
+    s32 count = 0;
     s32 i;
 
     for (i = 0; i < 4; i++) {
         if (IsConnected(i) != 0) {
-            v1++;
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
-s32 CCommuConnectBase::IsConnected(s32 a1) {
-    return (GetConnectedMask() & (1 << a1)) ? 1 : 0;
+s32 CCommuConnectBase::IsConnected(s32 aid) {
+    return (GetConnectedMask() & (1 << aid)) ? 1 : 0;
 }
 
 void CCommuConnectBase::StartUp() {
-    OSOwnerInfo b0;
+    OSOwnerInfo ownerInfo;
 
-    OS_GetOwnerInfo(&b0);
-    WVR_StartUpAsync(4, (s32(*)()) func_02044ec8, 0);
-    func_0204b440(func_02044efc);
+    OS_GetOwnerInfo(&ownerInfo);
+    WVR_StartUpAsync(4, (s32(*)()) OnWvrStartUp, 0);
+    func_0204b440(NopCommuIndication);
 }
 
-void func_02044ec8(s32 a0, s32 a1) {
-    if (a1 != 0) {
+void OnWvrStartUp(s32 arg, s32 result) {
+    if (result != 0) {
         OS_Terminate();
     } else {
-        func_020474c0("WVR Trans VRAM-C.\n");
+        NopPrint("WVR Trans VRAM-C.\n");
     }
     gWirelessState = 3;
 }
 
-void func_02044efc(WirelessMessage *a0) {}
+void NopCommuIndication(WirelessMessage *message) {}
 
 s32 CCommuConnectBase::IsReady() {
-    s32 v1;
+    s32 state;
 
-    v1 = gWirelessState;
-    switch (v1) {
+    state = gWirelessState;
+    switch (state) {
         case 1:
         case 5:
             return 1;

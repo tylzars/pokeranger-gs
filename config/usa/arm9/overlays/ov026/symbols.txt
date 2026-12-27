@@ -573,19 +573,19 @@ _ZTV32CMultiPlayQuestSelectLeaderScene kind:data(any) addr:0x020e684c
 _ZTI32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e68e8 weak
 _ZTS32CMultiPlayQuestSelectMemberScene kind:data(byte[35]) addr:0x020e68f4 weak
 _ZTV32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e6918
-@6333 kind:data(byte[3]) addr:0x020e69b4 local
+@6331 kind:data(byte[3]) addr:0x020e69b4 local
 _ZTI25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69b8 weak
 data_ov026_020e69c4 kind:data(any) addr:0x020e69c4
 _ZTS25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69e0 weak
 _ZTV25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69fc
-@6752 kind:data(byte[13]) addr:0x020e6a74 local
-@6753 kind:data(byte[13]) addr:0x020e6a84 local
-@6754 kind:data(byte[2]) addr:0x020e6a94 local
-@6755 kind:data(byte[2]) addr:0x020e6a98 local
-@6756 kind:data(byte[15]) addr:0x020e6a9c local
-@6757 kind:data(byte[11]) addr:0x020e6aac local
-@6758 kind:data(byte[3]) addr:0x020e6ab8 local
-@6759 kind:data(byte[11]) addr:0x020e6abc local
+@6750 kind:data(byte[13]) addr:0x020e6a74 local
+@6751 kind:data(byte[13]) addr:0x020e6a84 local
+@6752 kind:data(byte[2]) addr:0x020e6a94 local
+@6753 kind:data(byte[2]) addr:0x020e6a98 local
+@6754 kind:data(byte[15]) addr:0x020e6a9c local
+@6755 kind:data(byte[11]) addr:0x020e6aac local
+@6756 kind:data(byte[3]) addr:0x020e6ab8 local
+@6757 kind:data(byte[11]) addr:0x020e6abc local
 _ZTI21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ac8 weak
 _ZTV21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ad0
 _ZTS21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ae0 weak
@@ -595,8 +595,8 @@ _ZTS25CMultiPlayQuestExperience kind:data(any) addr:0x020e6b10 weak
 _ZTI27CMultiPlayQuestFailureScene kind:data(any) addr:0x020e6b2c weak
 _ZTS27CMultiPlayQuestFailureScene kind:data(byte[30]) addr:0x020e6b38 weak
 _ZTV27CMultiPlayQuestFailureScene kind:data(any) addr:0x020e6b58
-@6402 kind:data(byte[7]) addr:0x020e6bd0 local
-@6403 kind:data(byte[2]) addr:0x020e6bd8 local
+@6400 kind:data(byte[7]) addr:0x020e6bd0 local
+@6401 kind:data(byte[2]) addr:0x020e6bd8 local
 _ZTI26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6bdc weak
 _ZTS26CMultiPlayQuestResultScene kind:data(byte[29]) addr:0x020e6be8 weak
 _ZTV26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6c08
