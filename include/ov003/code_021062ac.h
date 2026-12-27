@@ -8,7 +8,6 @@ class CSkyCaptureState;
 class CStaffrollContext;
 class CSkyContext;
 
-struct Unkov003_02106360Y;
 class CSkyCaptureState : public CSkyState {
 public:
     CSkyCaptureState();

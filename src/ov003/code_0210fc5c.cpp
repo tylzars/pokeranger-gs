@@ -361,11 +361,6 @@ s32 CSkyEnemyObject::func_ov003_02110478() {
     return 1;
 }
 
-struct Unkov003_021105c4Y {
-    /* 000 */ u8 pad_00[0x27a];
-    /* 27a */ u16 mUnk_27a;
-};
-
 void CSkyEnemyObject::func_ov003_021105c4() {
     s32 v1;
     s32 v2;
@@ -374,7 +369,7 @@ void CSkyEnemyObject::func_ov003_021105c4() {
     mUnk_74c.y = mUnk_1dc.y;
     mUnk_74c.z = mUnk_1dc.z;
     v1 = mUnk_76c * 0x1e;
-    v2 = (*(Unkov003_021105c4Y **) &data_ov003_02123148)->mUnk_27a >> 4 << 1;
+    v2 = (u16) data_ov003_02123148->mUnk_18.mUnk_262 >> 4 << 1;
     mUnk_758.x = mUnk_1dc.x - MUL_FIXED12_ROUNDED(v1, FX_SinCosTable_[v2]);
     mUnk_758.y = mUnk_1dc.y - 0x80000;
     mUnk_758.z = mUnk_1dc.z - MUL_FIXED12_ROUNDED(v1, FX_SinCosTable_[v2 + 1]);

@@ -93,6 +93,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_02010000.h"
 #include "main/code_0201071c.h"
+#include "main/code_02029ac4.h"
 
 struct Unkov003_020f26f4B;
 
@@ -138,12 +139,12 @@ static inline Unk0200da64C *CSkyCaptureBeforeState_func_v0_entry(Unkov003_021265
 }
 
 void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
-    struct Unkov003_02106744 *a = (struct Unkov003_02106744 *) a1;
+    CSkyContext *a = (CSkyContext *) a1;
     a->mUnk_222c &= ~0x80000000;
     mUnk_1c = 0;
     a->mUnk_e54->mUnk_18 = 0x1000;
     CActorManage::func_v3(4);
-    struct Unk0200e61cY *o = &a->mUnk_e08;
+    struct Unk0200e61cY *o = (struct Unk0200e61cY *) &a->mUnk_e08;
     Unk02010668 *b = ((CActorDataManage *) o)->func_0200e61c(0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *c = new CSkyDirectionActor;
@@ -170,8 +171,8 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     e->mUnk_04 = h->func_0205d804();
     e->mUnk_06 = h->func_0205d860();
     e->mUnk_08 = func_v0_inline3(h);
-    e->mUnk_09 = a->mUnk_2c4;
-    e->mUnk_0a = a->mUnk_2c8;
+    e->mUnk_09 = a->mUnk_18.mUnk_2ac;
+    e->mUnk_0a = a->mUnk_18.mUnk_2b0;
     e->mUnk_0b = func_v0_inline4(h);
     e->mUnk_0c = h->func_0205d7fc();
     e->mUnk_0d = func_v0_inline5(h);

@@ -318,11 +318,6 @@ s32 CSkyCaptureState::func_ov003_021062b0(class CSkyContext *a1) {
     return v1;
 }
 
-struct Unkov003_02106360Y {
-    /* 000 */ s32 pad_00[896];
-    /* e00 */ s32 mUnk_e00;
-};
-
 struct Unkov003_02106360_108;
 
 struct Unkov003_02106360_109 {
@@ -419,7 +414,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
             mUnk_20 = v3->mUnk_14[mUnk_0c].mUnk_04;
         }
     }
-    v28 = (CCaptureUpperNormalScreen *) ((Unkov003_02106360Y *) a1)->mUnk_e00;
+    v28 = (CCaptureUpperNormalScreen *) a1->mUnk_df4.mUnk_0c;
     v28->func_ov003_020d6958();
     v28->func_ov003_020d6b74();
 }

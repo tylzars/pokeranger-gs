@@ -34,24 +34,7 @@ void CSkyEnvEffect::func_v2(s32 a1) {
     func_ov003_0210f248();
 }
 
-struct Unkov003_0210f248W {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 pad_1c[5];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
-
-struct Unkov003_0210f248V {
-    /* 0000 */ s32 pad_00[914];
-    /* 0e48 */ s32 mUnk_e48;
-    /* 0e4c */ s32 pad_e4c[2];
-    /* 0e54 */ struct Unkov003_0210f248W *mUnk_e54;
-    /* 0e58 */ s32 pad_e58[1278];
-    /* 2250 */ s32 mUnk_2250;
-};
-
-static inline BOOL func_ov003_0210f248_flag(Unkov003_0210f248V *a0) {
+static inline BOOL func_ov003_0210f248_flag(CSkyContext *a0) {
     return (a0->mUnk_e48 & 0x2000) != 0;
 }
 
@@ -63,7 +46,7 @@ static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct UnkS32x3
 
 void CSkyEnvEffect::func_ov003_0210f248() {
     s32 v14;
-    struct Unkov003_0210f248V *v1 = *(Unkov003_0210f248V **) &data_ov003_02123148;
+    CSkyContext *v1 = data_ov003_02123148;
     struct UnkS32x3 pos __attribute__((aligned(4))) = *(UnkS32x3 *) &mUnk_1e4;
     u16 angle = v1->mUnk_e54->mUnk_34;
 
@@ -83,7 +66,7 @@ void CSkyEnvEffect::func_ov003_0210f248() {
             pos.mUnk_00 += limit * 2;
         }
     }
-    struct Unkov003_0210f248W *v2 = v1->mUnk_e54;
+    CSkyEnvEffectManage *v2 = v1->mUnk_e54;
     pos.mUnk_08 += v2->mUnk_18;
     pos.mUnk_04 = mUnk_1d8 + v2->mUnk_30;
     func_ov003_0210f248_inline(this, pos);
