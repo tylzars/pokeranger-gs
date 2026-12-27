@@ -780,7 +780,7 @@ public:
     virtual void SetGraphicsModes();
     virtual void SetupVram();
     virtual void SetSubBgControls();
-    virtual void func_v19();
+    virtual void SetDisplaySwap();
     virtual void SetVisiblePlanes();
     virtual void LoadMenuResource();
     virtual void ReleaseMenuResource();

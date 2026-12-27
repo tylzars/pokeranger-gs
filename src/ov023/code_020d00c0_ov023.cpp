@@ -43,7 +43,7 @@ void CWaterScene::InitGraphics() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
 }

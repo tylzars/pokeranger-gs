@@ -19,6 +19,14 @@ static inline void GX_SetOBJVRamModeChar(s32 mode) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | mode;
 }
 
+// which screen the main engine draws to: the lower one or the upper one
+#define GX_DISP_SELECT_SUB_MAIN 0
+#define GX_DISP_SELECT_MAIN_SUB 1
+
+static inline void GX_SetDispSelect(s32 select) {
+    reg_GX_POWCNT = (reg_GX_POWCNT & ~0x8000) | (select << 15);
+}
+
 static inline void GXS_SetVisiblePlane(s32 plane) {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (plane << 8);
 }

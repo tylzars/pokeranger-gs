@@ -74,7 +74,7 @@ void CFieldMenuSuspendScene::InitGraphics() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
     SetBgPriority(1, 1);
 }

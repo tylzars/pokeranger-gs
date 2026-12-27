@@ -134,7 +134,7 @@ void CReleaseScene::InitGraphics() {
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gRenderer.Init();
     gMessageWindow.Init(1, 1, 1);
     gDisplaySystem.EnableDisplays();

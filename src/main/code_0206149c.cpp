@@ -99,7 +99,6 @@ const struct SkyToFieldEntry gSkyToFieldTable[59] = {{8, 0x280, 0xc0, "sGetOffFl
 
 s32 gSkyToFieldIndex;
 
-#include "main/code_0205c3a4.h"
 #include "main/scene_ids.h"
 s32 CSkyToFieldScene::Update() {
     const struct SkyToFieldEntry *entry = &gSkyToFieldTable[*&gSkyToFieldIndex];

@@ -108,7 +108,7 @@ void CMapScene::InitGraphics() {
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
     GX_SetVisiblePlane(0x1d);
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     if (mUnk_2458 == 0) {
         GXS_SetGraphicsMode(0);
         GX_SetBankForSubBG(0x80);

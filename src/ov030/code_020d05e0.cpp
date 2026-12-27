@@ -81,7 +81,7 @@ void CSignMemoContext::func_ov030_020d0790() {
     v1 = mUnk_90 ^ 1;
     mUnk_90 = v1;
     if (v1 != 0) {
-        reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+        GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
         GX_ResetBankForSubBG();
         GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
@@ -89,7 +89,7 @@ void CSignMemoContext::func_ov030_020d0790() {
         GXS_SetVisiblePlane(0x10);
         return;
     }
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);

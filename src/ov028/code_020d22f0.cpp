@@ -144,7 +144,7 @@ void CDemoContext::UpdateAfterVBlank() {
     swapped = mUnk_65c ^ 1;
     mUnk_65c = swapped;
     if (swapped != 0) {
-        reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+        GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
         GX_ResetBankForSubBG();
         GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
@@ -152,7 +152,7 @@ void CDemoContext::UpdateAfterVBlank() {
         GXS_SetVisiblePlane(0x10);
         return;
     }
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);

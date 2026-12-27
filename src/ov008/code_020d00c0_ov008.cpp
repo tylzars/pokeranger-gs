@@ -115,7 +115,7 @@ void CBrowserScene::InitGraphics() {
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
     GX_SetVisiblePlane(0x17);
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     InitPokemonDetailSubScreen(&mUnk_2b98);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();

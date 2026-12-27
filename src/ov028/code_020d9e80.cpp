@@ -106,7 +106,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     s32 v1 = 0;
     *(vu16 *) HW_BG_PLTT = v1;
     *(vu16 *) HW_DB_BG_PLTT = v1;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GX_SetVisiblePlane(0x18);
     GXS_SetVisiblePlane(0);
     p = &gMessageWindow;

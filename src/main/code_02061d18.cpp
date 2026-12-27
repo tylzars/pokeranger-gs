@@ -84,7 +84,7 @@ void CMultiPlayMenuScene::InitGraphics() {
     SetSubBgControls();
     SetBgPriorities();
     SetVisiblePlanes();
-    func_v19();
+    SetDisplaySwap();
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
     StartFadeIn();
@@ -344,8 +344,8 @@ void CMultiPlayMenuScene::UpdateAfterVBlank(s32 a1) {
 
 void CMultiPlayMenuScene::OnPromptEvent(s32 event) {}
 
-void CMultiPlayMenuScene::func_v19() {
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+void CMultiPlayMenuScene::SetDisplaySwap() {
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
 }
 
 void CRangerNetScene::SetUsesBlackFade(s32 isBlack) {

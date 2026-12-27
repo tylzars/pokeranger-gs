@@ -192,7 +192,7 @@ void CDemoSignState::func_v4() {
     GX_SetBankForSubOBJ(0x100);
     GX_SetVisiblePlane(0x1);
     GXS_SetVisiblePlane(0x11);
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     reg_G2_BG2OFS = 0;
     ((vu16 *) HW_BG_PLTT)[0] = 0;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0;

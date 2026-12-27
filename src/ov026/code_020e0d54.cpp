@@ -240,8 +240,8 @@ void CMultiPlayQuestResultScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0x1d);
 }
 
-void CMultiPlayQuestResultScene::func_v19() {
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+void CMultiPlayQuestResultScene::SetDisplaySwap() {
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
 }
 
 extern "C" s32 _Znwm(...);

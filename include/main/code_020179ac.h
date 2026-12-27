@@ -248,7 +248,7 @@ public:
     virtual void SetupVram();
     virtual void SetMainBgControls();
     virtual void SetSubBgControls();
-    virtual void func_v19();
+    virtual void SetDisplaySwap();
     virtual void SetBgPriorities();
     virtual void SetVisiblePlanes();
     virtual void LoadMenuResource();

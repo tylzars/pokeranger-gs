@@ -90,7 +90,7 @@ void CDemoLogoState::func_v0(CDemoContext *param_1) {
     param_1->mUnk_65c = 0;
     param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
     GXS_SetVisiblePlane(0x2);
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GX_SetVisiblePlane(0x3);
     param_1->StartBackup(1, FALSE, TRUE);
     v1 = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;

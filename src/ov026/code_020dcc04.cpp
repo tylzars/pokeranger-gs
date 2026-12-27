@@ -118,7 +118,7 @@ void CMultiPlayQuestStartScene::InitGraphics() {
     SetMainBgControls();
     SetBgPriorities();
     SetVisiblePlanes();
-    func_v19();
+    SetDisplaySwap();
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);

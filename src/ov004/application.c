@@ -168,7 +168,7 @@ s32 InitGraphics(void) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xf00;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     InitTextCanvases();
     InitOamBuffers();
     InitObjCharRanges();

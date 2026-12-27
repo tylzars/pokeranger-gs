@@ -132,7 +132,7 @@ void DisplaySystem::Init() {
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
 }
 
 s32 DisplaySystem::ResetDisplay() {

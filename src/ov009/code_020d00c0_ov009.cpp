@@ -16,6 +16,7 @@
 #include "main/code_020096fc.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
+#include "gx_inlines.h"
 #include "main/code_02009488.h"
 #include "code_020744a4.h"
 #include "os_reset.h"
@@ -100,7 +101,7 @@ void CDictionaryScene::InitGraphics() {
     SetBgPriority(2, 3);
     SetBgPriority(3, 3);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GXS_SetGraphicsMode(3);
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(0x100);
@@ -821,11 +822,6 @@ void CDictionaryScene::func_ov009_020d219c() {
     }
 }
 
-#include "main/code_0205c3a4.h"
-#include "gx_inlines.h"
-
-#include "main/code_0205c3a4.h"
-#include "gx_inlines.h"
 s32 data_ov009_020d3fd4[153] = {
     0,         0x13b4,    0x13b5,    0x13b6,    0x13b7,    0x13b8,    0x13b9,    0x13ba,    0x13bb,    0x13bc,
     0x13bd,    0x13be,    0x13bf,    0x13c0,    0x13c1,    0x13c2,    0x13c3,    0x13c3,    0x13c4,    0x13c5,

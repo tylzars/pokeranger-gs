@@ -1071,8 +1071,6 @@ s32 CCommuContext::GetFramesPerUpdate() {
     return (u16) (frames * 0xa);
 }
 
-#include "unk_virtuals.h"
-
 static inline struct CommuAreaPokemon *PlaceTreasureBox_inline2(s32 a, s32 b) {
     struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a].mPokemon;
 

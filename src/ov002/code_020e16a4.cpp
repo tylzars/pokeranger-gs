@@ -567,9 +567,6 @@ void CFieldActor::ClearSolidColor() {
 void CFieldAuthoringEventState::DrawState() {}
 
 #include "main/code_0205c3a4.h"
-#include "main/code_02059f14.h"
-#include "main/code_0205c000.h"
-#include "ov002/code_020dcee0.h"
 
 void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     CFieldContext *context = contextArg;
