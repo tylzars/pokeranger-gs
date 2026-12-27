@@ -692,7 +692,7 @@ s32 GetPokemonYSyscall(CFieldWildPokemon **args) {
 }
 
 s32 SetPokemonTargetPlayerSyscall(struct PokemonTargetSyscallArgs *args) {
-    args->mPokemon->mUnk_bc4 = args->mPlayerIndex;
+    args->mPokemon->mTargetPlayerIndex = args->mPlayerIndex;
     return 0;
 }
 

@@ -6,12 +6,10 @@
 class CFieldWildPokemon;
 
 struct Unk020108b8;
-struct Unk01ff8050B;
 struct PokemonActKindSyscallArgs;
 struct PokemonAngleSyscallArgs;
 struct PokemonValueSyscallArgs;
 struct PokemonTargetSyscallArgs;
-struct Unkov002_0211e608Z;
 
 struct PokemonActKindSyscallArgs {
     /* 0 */ CFieldWildPokemon *mPokemon;
@@ -30,13 +28,8 @@ struct PokemonValueSyscallArgs {
 };
 
 struct PokemonTargetSyscallArgs {
-    /* 0 */ struct Unkov002_0211e608Z *mPokemon;
+    /* 0 */ CFieldWildPokemon *mPokemon;
     /* 4 */ s32 mPlayerIndex;
-};
-
-struct Unkov002_0211e608Z {
-    /* 000 */ s32 pad_00[753];
-    /* bc4 */ u8 mUnk_bc4;
 };
 
 s32 GetOtherScriptByteSyscall(void);
