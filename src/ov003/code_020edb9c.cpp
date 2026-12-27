@@ -485,7 +485,7 @@ void CCapturePokemon::func_ov003_020efc34(s32 a1) {
             v6 = 0;
             do {
                 v7 = v5;
-                ((UnkVirtuals *) v7)->func_v4(a1);
+                v7->Update(a1);
                 v6++;
                 v5++;
             } while (v6 < 8);

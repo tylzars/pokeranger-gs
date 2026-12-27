@@ -5154,8 +5154,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@8523 kind:data(byte[17]) addr:0x020a2a98 local
-@8610 kind:data(any) addr:0x020a2aac local
+@8524 kind:data(byte[17]) addr:0x020a2a98 local
+@8611 kind:data(any) addr:0x020a2aac local
 gLocalizedObjSourceIds kind:data(any) addr:0x020a2ab8
 gLocalizedBgSourceIds kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5587,7 +5587,7 @@ gRepeatedSeqArcIndices kind:data(any) addr:0x020a833c
 gPokemonSkillScriptFileIds kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@10330 kind:data(byte[5]) addr:0x020a8688 local
+@10331 kind:data(byte[5]) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5683,19 +5683,19 @@ _ZTS15CTouchEmulation kind:data(byte[18]) addr:0x020a9424 weak
 _ZTV15CTouchEmulation kind:data(any) addr:0x020a9438
 gTutorialSyscalls kind:data(any) addr:0x020a9498
 gPrintSettings kind:data(any) addr:0x020a957c
-@4125 kind:data(byte[2]) addr:0x020a9584 local
+@4126 kind:data(byte[2]) addr:0x020a9584 local
 gScriptNameChars kind:data(any) addr:0x020a9588
-@4866 kind:data(byte[25]) addr:0x020a95b0 local
-@4867 kind:data(byte[31]) addr:0x020a95cc local
-@5423 kind:data(byte[25]) addr:0x020a95ec local
-@5688 kind:data(byte[27]) addr:0x020a9608 local
-@5689 kind:data(byte[42]) addr:0x020a9624 local
-@5747 kind:data(byte[34]) addr:0x020a9650 local
-@5757 kind:data(byte[23]) addr:0x020a9674 local
-@5758 kind:data(byte[33]) addr:0x020a968c local
+@4867 kind:data(byte[25]) addr:0x020a95b0 local
+@4868 kind:data(byte[31]) addr:0x020a95cc local
+@5424 kind:data(byte[25]) addr:0x020a95ec local
+@5689 kind:data(byte[27]) addr:0x020a9608 local
+@5690 kind:data(byte[42]) addr:0x020a9624 local
+@5748 kind:data(byte[34]) addr:0x020a9650 local
+@5758 kind:data(byte[23]) addr:0x020a9674 local
+@5759 kind:data(byte[33]) addr:0x020a968c local
 gSyscallPage0 kind:data(any) addr:0x020a96b0
-@4430 kind:data(byte[3]) addr:0x020a97f0 local
-@4574 kind:data(byte[5]) addr:0x020a97f4 local
+@4431 kind:data(byte[3]) addr:0x020a97f0 local
+@4575 kind:data(byte[5]) addr:0x020a97f4 local
 gPtrSectionName kind:data(any) addr:0x020a97fc
 NNS_GfdDefaultFuncAllocTexVram kind:data(any) addr:0x020a9800
 NNS_GfdDefaultFuncFreeTexVram kind:data(any) addr:0x020a9804
@@ -5863,7 +5863,7 @@ gFieldMapDataManage kind:bss(size=0x28) addr:0x020b7954
 gCaptureData kind:bss(size=0x1b0) addr:0x020b797c
 @4897 kind:bss addr:0x020b7b2c local
 gCaptureBG kind:bss(size=0x134) addr:0x020b7b38
-@3605 kind:bss addr:0x020b7c6c local
+@3606 kind:bss addr:0x020b7c6c local
 gCapturePokemonTable kind:bss(size=0x20) addr:0x020b7c78
 @3337 kind:bss addr:0x020b7c98 local
 gPokemonSkillTable kind:bss(size=0x1c) addr:0x020b7ca4
@@ -5930,7 +5930,7 @@ gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2145 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
-@7703 kind:bss addr:0x020bd2b8 local
+@7704 kind:bss addr:0x020bd2b8 local
 gPokemonSkillDataTables kind:bss(size=0x54) addr:0x020bd2c4
 gStubSaveFrames kind:bss(size=0x4) addr:0x020bd318
 gPlayerGauge kind:bss(size=0x4) addr:0x020bd31c
@@ -5966,9 +5966,9 @@ data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
 @6103 kind:bss addr:0x020bd520 local
 gBackupSlotBuffer kind:bss addr:0x020bd52c
 gChapterArchive kind:bss(size=0x68) addr:0x020c1534
-@7427 kind:bss addr:0x020c159c local
+@7428 kind:bss addr:0x020c159c local
 gTutorialManage kind:bss(size=0x6c0) addr:0x020c15a8
-@4020 kind:bss addr:0x020c1c68 local
+@4021 kind:bss addr:0x020c1c68 local
 gMultiQuestResult kind:bss(size=0x34) addr:0x020c1c74
 gPrintOutputState kind:bss addr:0x020c1ca8
 gPrintFileBuffer kind:bss(size=0x400) addr:0x020c1cbc

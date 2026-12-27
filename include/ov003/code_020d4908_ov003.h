@@ -18,7 +18,7 @@ public:
     virtual ~CCaptureParticle() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void Update();
+    virtual void Update(s32 unused);
     virtual void Draw();
 
     /* 0c */ s32 mX;

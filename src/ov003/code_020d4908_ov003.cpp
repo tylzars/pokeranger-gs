@@ -147,7 +147,7 @@ void CaptureComboCounter::Hide() {
     ShowCount(1, FALSE);
 }
 
-void CCaptureParticle::Update() {
+void CCaptureParticle::Update(s32 unused) {
     s32 velocityY;
     s32 positionY;
 
