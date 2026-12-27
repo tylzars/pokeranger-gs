@@ -10,15 +10,14 @@ class CCaptureCheckReleaseState;
 struct CG2DCell;
 class CCaptureContext;
 struct Unkov003_020f8eacT;
-struct Unkov003_020fc174B;
 struct Unkov003_020fd260;
 
 class CCaptureCheckReleaseState : public CCaptureState {
 public:
     CCaptureCheckReleaseState();
     ~CCaptureCheckReleaseState() {}
-    s32 ProcMain(struct Unkov003_020fc174B *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
-    s32 func_ov003_020fc6b8(struct Unkov003_020fc174B *a1);
+    s32 ProcMain(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
+    s32 func_ov003_020fc6b8(CCaptureContext *a1);
     s32 func_ov003_020fc9fc();
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
@@ -62,16 +61,6 @@ public:
     /* 19 */ u8 pad_19[0x3];
     /* 1c */ struct Unkov003_020fd260 *mUnk_1c;
     /* 20 */ s32 mUnk_20;
-};
-
-struct Unkov003_020fc174C {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov003_020fc174B {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unkov003_020fc174C *mUnk_08;
 };
 
 struct Unkov003_020fd260 {

@@ -568,7 +568,6 @@ void CFieldTargetObject::func_v9(s32 a1, s32 a2) {
 
 void CFieldTargetObject::func_v10(struct Unk020031ac *a1) {
     CFieldTargetObject *a0 = this;
-    s32 p1 = (s32) a1;
     s32 v2;
     s32 v3;
     struct func_ov002_020eeb10_R sp0;

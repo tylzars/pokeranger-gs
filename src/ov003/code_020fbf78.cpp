@@ -1,5 +1,6 @@
 #include "unk_plain_types.h"
 #include "ov003/code_020fb4a8.h"
+#include "ov003/code_020d5974.h"
 #include "main/code_02000b98.h"
 #include "main/code_02001000.h"
 #include "main/code_0200191c.h"
@@ -115,11 +116,10 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
 }
 
 void CCaptureCheckReleaseState::func_v1(CCaptureContext *p1, s32 p2) {
-    s32 a1 = (s32) p1;
     CActorManage *v1;
     u8 sp4[12];
 
-    ProcMain((Unkov003_020fc174B *) a1, p2, data_ov003_0211e234, sp4);
+    ProcMain(p1, p2, data_ov003_0211e234, sp4);
     v1 = &mUnk_1c;
     v1->func_v6(p2);
 }
@@ -137,7 +137,7 @@ static inline CCapturePlayer *func_ov003_020fc174_inline() {
     return NULL;
 }
 
-s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
+s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     CCapturePlayer *a;
     BOOL b;
     struct Unkov003_020d1d38T *c;
@@ -249,7 +249,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
     return 0;
 }
 
-s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(struct Unkov003_020fc174B *a1) {
+s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
     s32 v11;
     s32 v2;
     CCapturePlayer *v3;

@@ -270,7 +270,6 @@ s32 CFieldTargetObjectTreasureBox::func_v35(s32 a1) {
 }
 
 void CFieldTargetObjectTreasureBox::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
-    s32 p1 = (s32) a1;
     s32 v1;
 
     v1 = mUnk_858;

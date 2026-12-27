@@ -883,7 +883,6 @@ void CFieldPokemon::func_v9(s32 a1, s32 a2) {
 }
 
 void CFieldPokemon::func_v10(struct Unk020031ac *a1) {
-    s32 p1 = (s32) a1;
     struct Unk0205f25c *v1;
 
     CFieldActor::func_v10(a1);
