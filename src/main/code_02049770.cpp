@@ -1479,6 +1479,6 @@ void WhClearSendBuffer(void) {
     DC_FlushRange(gWhSendBuffer, 0x1c0);
 }
 
-void func_0204b478(UnkStruct_0204b7b4 *areaMap) {
-    areaMap->func_0204b7ec();
+void ResetEntriesWrapper(CommuAreaMap *areaMap) {
+    areaMap->ResetEntries();
 }

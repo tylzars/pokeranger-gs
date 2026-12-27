@@ -60,7 +60,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     mUnk_2394 = a3;
     mUnk_1f18 = 3;
     mUnk_1f1c = 0;
-    v3 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_68;
+    v3 = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_68;
     v4 = 0;
     if (a3 != 0) {
         switch (v3) {
@@ -86,7 +86,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
                 v3 = 0x40;
                 break;
         }
-        v5 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_69;
+        v5 = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_69;
         switch (v5) {
             default:
                 if (v5 == 2) {
@@ -184,7 +184,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 break;
             case 0xfd:
                 if (c == 0) {
-                    s32 k = func_ov002_021100d8_inline6(data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_69);
+                    s32 k = func_ov002_021100d8_inline6(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_69);
                     if (func_ov002_0211050c(*h->GetPosition(), 0xa8000, k)) {
                         gCommuData.mIsTimerRunning = 0;
                         GetPlayerStatus(c)->mFlags |= 1ULL << 49;

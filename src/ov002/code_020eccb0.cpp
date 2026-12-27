@@ -265,8 +265,8 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
     CFieldTargetObject *v4;
     u16 v5;
     s32 v6;
-    struct Unk0204df28 *v7;
-    struct Unk0204df28 *v8;
+    struct CommuMapMarker *v7;
+    struct CommuMapMarker *v8;
     s32 v9;
 
     if (!mActors) {
@@ -282,21 +282,21 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
             v4->func_v29(a1->GetActorState(v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
-                v7 = v3->func_0204c220(v1);
-                v7->mUnk_00 = v4->GetPosition()->mX >> 0xc;
-                v8 = v3->func_0204c220(v1);
-                v8->mUnk_02 = v4->GetPosition()->mY >> 0xc;
+                v7 = v3->GetObjectMarker(v1);
+                v7->mX = v4->GetPosition()->mX >> 0xc;
+                v8 = v3->GetObjectMarker(v1);
+                v8->mY = v4->GetPosition()->mY >> 0xc;
                 v9 = v1;
                 if (v4->mUnk_876 == 0x20) {
-                    v3->func_0204c220(v9)->mUnk_04 = 0x1000;
+                    v3->GetObjectMarker(v9)->mKind = COMMU_MARKER_ALWAYS_SHOWN;
                 } else {
-                    v3->func_0204c220(v9)->mUnk_04 = v5;
+                    v3->GetObjectMarker(v9)->mKind = v5;
                 }
                 v1++;
             }
         }
     }
-    v3->func_0204c234(v1);
+    v3->SetObjectMarkerCount(v1);
 }
 
 void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, CFieldContext *a2, CCommuDataManager *a3) {

@@ -189,8 +189,8 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
         v4 = gHeaps.mCurrentIndex;
         gHeaps.SetCurrent(1);
         v5 = func_v11(-1);
-        mUnk_2434->func_0204c1c8();
-        mUnk_2434->func_0204c16c(v5->GetPosition()->mX >> 0xc, v5->GetPosition()->mY >> 0xc);
+        mUnk_2434->ReloadMapScreen();
+        mUnk_2434->ScrollMapTo(v5->GetPosition()->mX >> 0xc, v5->GetPosition()->mY >> 0xc);
         gHeaps.SetCurrent(v4);
     }
     mUnk_2184->func_0205a6a4(1, 0);
@@ -273,7 +273,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
         mUnk_237c->func_v6(a1);
         v15 = mUnk_2434;
         if (v15) {
-            v15->func_v5();
+            v15->Update();
         }
         func_ov002_020d5920(a1);
     }
@@ -300,7 +300,7 @@ void CCommuWaitingRoomContext::func_v5() {
     func_ov002_020d5b44();
     v3 = mUnk_2434;
     if (v3) {
-        v3->func_v6();
+        v3->Draw();
     }
     mUnk_237c->func_v3();
 }
@@ -320,7 +320,7 @@ void CCommuWaitingRoomContext::func_v17() {
     if (!v3) {
         return;
     }
-    v3->func_v8();
+    v3->UpdateBeforeVBlank();
 }
 
 void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
@@ -370,7 +370,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d6408(a1, 0, 1);
     v1 = a1->mUnk_7c;
-    v1->mAreaMap.func_0204b7b4(a1->mUnk_54);
+    v1->mAreaMap.GetArea(a1->mUnk_54);
     v2 = mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
     u8 y = mUnk_1f30;
     v4 = &gCommuData.mPlayers[v1->GetAid()].mPlayerState;
@@ -379,7 +379,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
         v5 = data_ov002_021260f0.FindData(0x8a5, -1, 5);
         v6 = mUnk_2434;
         if (v6 != 0) {
-            v6->func_0204c1e4();
+            v6->ClearMarkers();
         }
         if (v5 != 0 && (v7 = (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) v2, 0))) {
             v8 = (UnkStruct_021100d8 *) mUnk_237c->AddActor(0, 1);
@@ -392,10 +392,10 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
             v8->mUnk_7f1 = 0;
             v9 = mUnk_2434;
             if (v9 != 0) {
-                v9->func_0204c1fc(0)->mUnk_00 = v7->mUnk_00;
-                mUnk_2434->func_0204c1fc(0)->mUnk_02 = v7->mUnk_02;
-                mUnk_2434->func_0204c1fc(0)->mUnk_04 = 2;
-                mUnk_2434->func_0204c210(1);
+                v9->GetExitMarker(0)->mX = v7->mUnk_00;
+                mUnk_2434->GetExitMarker(0)->mY = v7->mUnk_02;
+                mUnk_2434->GetExitMarker(0)->mKind = 2;
+                mUnk_2434->SetExitMarkerCount(1);
             }
         }
     }

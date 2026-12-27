@@ -111,9 +111,9 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     v2 = data_020bd31c->mUnk_2218;
     if (v2 && func_ov003_020d40fc() == 0) {
         v2->mUnk_520 = 1;
-        v2->mUnk_51c = v1->mAreaMap.mUnk_08;
+        v2->mUnk_51c = v1->mAreaMap.mAreaCount;
         v2->mUnk_51d = v1->GetAid();
-        v2->mUnk_521 = v1->mAreaMap.mUnk_03;
+        v2->mUnk_521 = v1->mAreaMap.mLockedExitArea;
     }
     if (func_ov003_020d40fc() != 0) {
         gCommuData.mIsTimerRunning = 1;
@@ -147,9 +147,9 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
             break;
     }
     mUnk_204 = new CCommuIcon;
-    mUnk_204->func_0204baec(&data_ov003_0211e4dc);
-    mUnk_204->func_0204bbf4();
-    mUnk_204->func_0204bb5c();
+    mUnk_204->Init(&data_ov003_0211e4dc);
+    mUnk_204->CreateActors();
+    mUnk_204->RestoreShownIcons();
     mUnk_21c = 1;
     mUnk_20 = 1;
 }
@@ -310,8 +310,8 @@ void CCommuCaptureContext::func_v5(s32 a1) {
             }
         }
         if (mUnk_204 != 0) {
-            mUnk_204->func_0204bb00(0, 0);
-            mUnk_204->func_v0(a1);
+            mUnk_204->SetPosition(0, 0);
+            mUnk_204->Update(a1);
         }
     }
     if (func_ov003_020d1634() != 0) {
@@ -343,8 +343,8 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         gCommuData.mQuestState = 2;
     }
     func_ov003_020fefb4_inline(this);
-    struct Unk0204b8b8 *q = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
-    CountAndFindNewCatch(func_ov003_020fefb4_inline(this), q->mUnk_08);
+    struct CommuQuest *q = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+    CountAndFindNewCatch(func_ov003_020fefb4_inline(this), q->mTargetPokemonId);
 }
 
 s32 func_ov003_020ff4a0(s32 a0) {
@@ -480,7 +480,7 @@ void CCommuCaptureContext::func_v8() {
     if (v1 == 0) {
         return;
     }
-    func_0204bf30(v1);
+    DrawCommuIcons(v1);
 }
 
 void CCommuCaptureContext::func_v10() {

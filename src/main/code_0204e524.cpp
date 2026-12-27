@@ -141,10 +141,10 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     s32 v7;
     s32 v5;
     s32 v6;
-    struct Unk0204b8b8 *v8;
+    struct CommuQuest *v8;
     s32 v9;
     s32 v10;
-    struct Unk0204b8b8 *v12;
+    struct CommuQuest *v12;
     s32 v13;
     s32 v14;
 
@@ -167,14 +167,14 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     v5 = 0;
     v6 = (*&v4->mFlags & 0x1000000000000ULL) != 0;
     if (v6 == 0) {
-        v8 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
-        v5 = v8->mUnk_0a - gCommuData.mQuestCatchCount;
+        v8 = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+        v5 = v8->mTargetCount - gCommuData.mQuestCatchCount;
         if (v5 <= 0) {
             v7 = 1;
             v5 = 0;
         } else {
-            v9 = v8->mUnk_16;
-            if (v8->mUnk_08 == 0) {
+            v9 = v8->mTargetKind;
+            if (v8->mTargetPokemonId == 0) {
                 v7 = v9 + 5;
             } else {
                 v7 = v9 + 2;
@@ -204,8 +204,8 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     if (v7 == 1) {
         CopyString(mUnk_0c, v11->GetMessage(0x1000112, 1));
     } else {
-        v12 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
-        func_0204e650(mUnk_0c, v12->mUnk_16, v12->mUnk_08, (u16) v5);
+        v12 = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+        func_0204e650(mUnk_0c, v12->mTargetKind, v12->mTargetPokemonId, (u16) v5);
     }
     v13 = 1;
     if (v7 != 2 && v7 != 3 && v7 != 4) {

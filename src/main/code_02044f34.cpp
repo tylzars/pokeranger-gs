@@ -112,12 +112,12 @@ void CCommuScene::LoadResource() {
     SetOwnName(gCommuDataManager, (s8 *) func_0205c3a4_inline7()->mUnk_04);
     heap = GetCurrentHeap();
     SetCurrentHeap(1);
-    data_020bcf0c.func_0204b820(0x24e6);
-    data_020bcf34.func_0204b884(0x24e7);
-    data_020bcf5c.func_0204b974(0x24e8);
+    gCommuAreaChoiceTable.Load(0x24e6);
+    gCommuQuestTable.Load(0x24e7);
+    gCommuAreaObjectTable.Load(0x24e8);
     OpenFirstScene();
     SetCurrentHeap(heap);
-    data_020bcf0c.func_0204b810();
+    gCommuAreaChoiceTable.NopCommuAreaChoiceTable();
     gBinaryFileLoadManage->SetAsync(wasAsync, "CommuScene.cpp", 0x113, __FUNCTION__);
 }
 
@@ -126,10 +126,10 @@ void CCommuScene::ReleaseResource() {
 
     gIrqControl.SetVBlankHandler(OnVBlank);
     KillThread(&gCommuThread, 0);
-    data_020bcf0c.func_0204b814();
+    gCommuAreaChoiceTable.Unload();
     fieldUpper = gCommuFieldUpper;
     if (fieldUpper) {
-        fieldUpper->func_v4();
+        fieldUpper->Release();
     }
     SetPowerManageMode(POWER_MANAGE_SLEEP);
 }
@@ -865,14 +865,14 @@ void CCommuScene::OpenFirstScene() {
     SetOwnPlayerRecord();
     v3 = gCommuFieldUpper;
     if (v3) {
-        v3->func_v4();
+        v3->Release();
     }
     v4 = gCommuFieldUpper;
     if (v4) {
-        v4->func_v2();
+        v4->Init();
         do {
             v5 = gCommuFieldUpper;
-        } while (v5->func_v3() == 0);
+        } while (v5->Load() == 0);
     }
     mNextSceneId = -2;
     SetSysMode(COMMU_SYS_MODE_QUEST);
@@ -910,14 +910,14 @@ void CCommuScene::UpdateRoomJoin() {
     SetOwnPlayerRecord();
     releasedUpper = gCommuFieldUpper;
     if (releasedUpper) {
-        releasedUpper->func_v4();
+        releasedUpper->Release();
     }
     loadedUpper = gCommuFieldUpper;
     if (loadedUpper) {
-        loadedUpper->func_v2();
+        loadedUpper->Init();
         do {
             pendingUpper = gCommuFieldUpper;
-        } while (pendingUpper->func_v3() == 0);
+        } while (pendingUpper->Load() == 0);
     }
     mNextSceneId = SCENE_ID_COMMU_WAITING_ROOM;
     SetSysMode(COMMU_SYS_MODE_WAITING_ROOM);
@@ -968,7 +968,7 @@ BOOL CCommuScene::ShouldSendPacket() {
 
 void CCommuScene::SetupQuestStartScene(CMultiPlayQuestStartScene *scene) {
     CCommuDataManager *manager;
-    struct Unk0204b8b8 *quest;
+    struct CommuQuest *quest;
     Unkov026_020d201c playerSexes;
 
     if (scene == NULL) {
@@ -982,8 +982,8 @@ void CCommuScene::SetupQuestStartScene(CMultiPlayQuestStartScene *scene) {
     }
     scene->func_ov026_020dcec8(playerSexes);
     scene->func_ov026_020dce88(manager->GetConnectedMask());
-    quest = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
-    scene->func_ov026_020dcee8(quest->mUnk_16, quest->mUnk_08, quest->mUnk_0a);
+    quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+    scene->func_ov026_020dcee8(quest->mTargetKind, quest->mTargetPokemonId, quest->mTargetCount);
 }
 
 void CCommuScene::SetupQuestFailureScene(CMultiPlayQuestFailureScene *scene) {
@@ -1048,7 +1048,7 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
     scene->func_ov026_020e0fc4(gCommuData.mUnk_f94);
     scene->func_ov026_020e0fdc(gCommuData.mQuestId);
     scene->func_ov026_020e1034(gCommuData.mUnk_fac[timeRank]);
-    scene->func_ov026_020e101c(data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_04);
+    scene->func_ov026_020e101c(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId);
     resultKind = 3;
     switch (timeRank) {
         case 0:
@@ -1064,7 +1064,7 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
             break;
     }
     scene->func_ov026_020e0ff4(resultKind);
-    points = data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_0e[timeRank];
+    points = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mRankPoints[timeRank];
     if (clearTimeLeft <= 0) {
         points = 0;
     }
@@ -1165,7 +1165,7 @@ void CCommuScene::WriteQuestResult() {
                 i++;
             } while (i < gCommuData.mPlayerPokemon[loopManager->GetAid()].mCount);
         }
-        s32 points = data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_0e[timeRank];
+        s32 points = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mRankPoints[timeRank];
         data_020c1c74.mUnk_2c = points + gCommuData.mBonusPoints;
     }
     parentManager = gCommuDataManager;

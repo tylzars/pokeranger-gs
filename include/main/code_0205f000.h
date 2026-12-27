@@ -6,7 +6,7 @@
 
 struct Unk02055da8C;
 
-struct Unk0204b9a8;
+struct CommuAreaObjectEntry;
 struct Unk0205f2b4;
 
 struct Unk0205f4b0;
@@ -238,64 +238,64 @@ public:
     /* 00 */ CCsv2BinData mFile;
 };
 
-class UnkStruct_020bcf0c {
+class CommuAreaChoiceTable {
 public:
-    ~UnkStruct_020bcf0c() {}
-    void func_0204b810();
-    void func_0204b814();
-    void func_0204b820(s32 a1);
-    s32 *func_0204b854(s32 a1);
-    s32 func_0204b860();
+    ~CommuAreaChoiceTable() {}
+    void NopCommuAreaChoiceTable();
+    void Unload();
+    void Load(s32 a1);
+    s32 *GetRow(s32 a1);
+    s32 GetRowCount();
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
-struct Unk0204b8c4Z {
-    /* 00 */ u16 mUnk_00[8];
+struct CommuRankWeights {
+    /* 00 */ u16 mWeights[8];
 };
 
-struct Unk0204b8b8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
+struct CommuQuest {
+    /* 00 */ u16 mSeqGroup;
+    /* 02 */ u16 mSeqIndex;
+    /* 04 */ u16 mFinalPokemonId;
+    /* 06 */ u16 mTimeLimit;
+    /* 08 */ u16 mTargetPokemonId;
+    /* 0a */ u16 mTargetCount;
+    /* 0c */ u8 mRating;
     /* 0d */ u8 pad_0d;
-    /* 0e */ u16 mUnk_0e[4];
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ s16 mUnk_18[8];
-    /* 28 */ struct Unk0204b8c4Z mUnk_28[4];
+    /* 0e */ u16 mRankPoints[4];
+    /* 16 */ u8 mTargetKind;
+    /* 17 */ u8 mAreaVariantCount;
+    /* 18 */ s16 mRankPokemonIds[8];
+    /* 28 */ struct CommuRankWeights mRankWeights[4];
     /* 68 */ u8 mUnk_68;
     /* 69 */ u8 mUnk_69;
 };
 
-class UnkStruct_020bcf34 {
+class CommuQuestTable {
 public:
-    ~UnkStruct_020bcf34() {}
-    void func_0204b880();
-    void func_0204b884(s32 a1);
-    struct Unk0204b8b8 *func_0204b8b8(s32 a1);
-    s32 func_0204b8c4(s32 a1, s32 a2);
+    ~CommuQuestTable() {}
+    void NopCommuQuestTable();
+    void Load(s32 a1);
+    struct CommuQuest *GetQuest(s32 a1);
+    s32 PickRankPokemonId(s32 a1, s32 a2);
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
-class UnkStruct_020bcf5c {
+class CommuAreaObjectTable {
 public:
-    ~UnkStruct_020bcf5c() {}
-    void func_0204b974(s32 a1);
-    s32 func_0204b9b4(s32 a1);
-    struct Unk0204b9a8 *func_0204b9a8(s32 a1);
+    ~CommuAreaObjectTable() {}
+    void Load(s32 a1);
+    s32 PickPokemonId(s32 a1);
+    struct CommuAreaObjectEntry *GetEntry(s32 a1);
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 extern PokemonSkillTable gPokemonSkillTable;
-extern UnkStruct_020bcf34 data_020bcf34;
-extern UnkStruct_020bcf5c data_020bcf5c;
+extern CommuQuestTable gCommuQuestTable;
+extern CommuAreaObjectTable gCommuAreaObjectTable;
 
 struct Unkov003_020f26f4B;
 

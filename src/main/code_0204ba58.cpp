@@ -5,106 +5,106 @@
 
 CCommuIcon::CCommuIcon() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_08[i] = 0;
+        mActors[i] = NULL;
     }
-    mUnk_04 = 0;
+    mActorDataManage = NULL;
 }
 
 CCommuIcon::~CCommuIcon() {
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_08[i]) {
-            delete mUnk_08[i];
-            mUnk_08[i] = 0;
+        if (mActors[i]) {
+            delete mActors[i];
+            mActors[i] = NULL;
         }
-        mUnk_18[i] = 0;
+        mIsShown[i] = FALSE;
     }
 }
 
-void CCommuIcon::func_0204baec(CActorDataManage *a1) {
-    mUnk_04 = a1;
-    mUnk_28 = 0;
-    mUnk_2c = 0;
+void CCommuIcon::Init(CActorDataManage *manager) {
+    mActorDataManage = manager;
+    mX = 0;
+    mY = 0;
 }
 
-void CCommuIcon::func_0204bb00(s32 a1, s32 a2) {
-    mUnk_28 = a1;
-    mUnk_2c = a2;
-    func_0204bb14();
+void CCommuIcon::SetPosition(s32 x, s32 y) {
+    mX = x;
+    mY = y;
+    UpdateActorPositions();
 }
 
-void CCommuIcon::func_0204bb14() {
+void CCommuIcon::UpdateActorPositions() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_08[i]->SetPositionXY(mUnk_28 + ((i * 0x10 + 0x10) << 0xc), mUnk_2c + 0x10000);
+        mActors[i]->SetPositionXY(mX + ((i * 0x10 + 0x10) << 0xc), mY + 0x10000);
     }
 }
 
-void CCommuIcon::func_0204bb5c() {
+void CCommuIcon::RestoreShownIcons() {
     gCommuDataManager->GetAid();
-    u8 *v1 = &gCommuData.mIconBits;
+    u8 *iconBits = &gCommuData.mIconBits;
     for (s32 i = 0; i < 4; i++) {
-        mUnk_18[i] = (*v1 & (1 << i)) != 0;
-        if (mUnk_18[i] != 0) {
-            mUnk_08[i]->func_v5(2, 0);
-            mUnk_08[i]->SetFacingAngle(0);
+        mIsShown[i] = (*iconBits & (1 << i)) != 0;
+        if (mIsShown[i] != FALSE) {
+            mActors[i]->func_v5(2, 0);
+            mActors[i]->SetFacingAngle(0);
         }
     }
 }
 
-void CCommuIcon::func_0204bbf4() {
-    static s32 data_020a7c74[4] = {6409, 6410, 6411, 6412};
+void CCommuIcon::CreateActors() {
+    static s32 sCommuIconDataIds[4] = {6409, 6410, 6411, 6412};
 
-    if (mUnk_04 == 0) {
+    if (mActorDataManage == NULL) {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        struct ActorData *v1 = mUnk_04->FindOrLoadData(data_020a7c74[i], -1, 5, 0, 0, 0, 0, 0, 0);
-        if (mUnk_08[i] != 0) {
-            delete mUnk_08[i];
-            mUnk_08[i] = 0;
+        struct ActorData *data = mActorDataManage->FindOrLoadData(sCommuIconDataIds[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        if (mActors[i] != NULL) {
+            delete mActors[i];
+            mActors[i] = NULL;
         }
-        mUnk_08[i] = new CActor;
-        mUnk_08[i]->SetData(v1, 0);
-        mUnk_08[i]->mUsesFixedSortKey = 1;
-        mUnk_08[i]->mFixedSortKey = 0x1400;
+        mActors[i] = new CActor;
+        mActors[i]->SetData(data, 0);
+        mActors[i]->mUsesFixedSortKey = TRUE;
+        mActors[i]->mFixedSortKey = 0x1400;
     }
 }
 
-void CCommuIcon::func_v0(s32 a1) {
+void CCommuIcon::Update(s32 elapsedFrames) {
     gCommuDataManager->GetAid();
-    u8 *mask = &gCommuData.mIconBits;
+    u8 *iconBits = &gCommuData.mIconBits;
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_18[i] == 0 && (*mask & (1 << i) ? 1 : 0)) {
-            s32 v4 = 0xb;
+        if (mIsShown[i] == FALSE && (*iconBits & (1 << i) ? TRUE : FALSE)) {
+            s32 messageId = 0xb;
             switch (i) {
                 case 0:
-                    v4 = 0xb;
+                    messageId = 0xb;
                     break;
                 case 1:
-                    v4 = 0xd;
+                    messageId = 0xd;
                     break;
                 case 2:
-                    v4 = 0xc;
+                    messageId = 0xc;
                     break;
                 case 3:
-                    v4 = 0xe;
+                    messageId = 0xe;
                     break;
             }
-            CCommuFieldUpper *v5 = gCommuFieldUpper;
-            if (v5) {
-                v5->mUnk_04->mUnk_16c->func_0204ef0c(v4);
+            CCommuFieldUpper *fieldUpper = gCommuFieldUpper;
+            if (fieldUpper) {
+                fieldUpper->mNormalScreen->mMessageBar->func_0204ef0c(messageId);
             }
-            mUnk_08[i]->func_v5(1, 1);
-            mUnk_08[i]->SetFacingAngle(0);
-            mUnk_18[i] = 1;
+            mActors[i]->func_v5(1, 1);
+            mActors[i]->SetFacingAngle(0);
+            mIsShown[i] = TRUE;
         }
-        mUnk_08[i]->func_v2(1);
+        mActors[i]->func_v2(1);
     }
 }
 
-void func_0204bf30(CCommuIcon *a0) {
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        if (a0->mUnk_18[v1] != 0) {
-            a0->mUnk_08[v1]->func_v3();
+void DrawCommuIcons(CCommuIcon *icon) {
+    for (s32 i = 0; i < 4; i++) {
+        if (icon->mIsShown[i] != FALSE) {
+            icon->mActors[i]->func_v3();
         }
     }
 }

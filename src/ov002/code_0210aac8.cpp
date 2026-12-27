@@ -185,18 +185,18 @@ void CCommuField::LoadResource() {
     b.mUnk_7c = mUnk_20;
     struct CommuPlayerState *t = &gCommuData.mPlayers[mUnk_20->GetAid()].mPlayerState;
     u16 n = t->mAreaAndIcons & 0xf;
-    struct Unk0204b7b4 *q = mUnk_20->mAreaMap.func_0204b7b4(n);
+    struct CommuArea *q = mUnk_20->mAreaMap.GetArea(n);
     b.mUnk_54 = n;
     b.mUnk_56 = 1;
-    b.mUnk_57 = q->mUnk_00;
-    b.mUnk_58 = q->mUnk_01;
+    b.mUnk_57 = q->mMapNumber;
+    b.mUnk_58 = q->mMapSubNumber;
     b.mUnk_60 = q->mUnk_08;
-    b.mUnk_62 = q->mUnk_0c;
+    b.mUnk_62 = q->mPlacementFileNumber;
     b.mUnk_64 = 0xffff;
     b.mUnk_66 = 0xffff;
     b.mUnk_68 = 0xffff;
     b.mUnk_6a = 0xffff;
-    b.mUnk_50 = q->mUnk_04;
+    b.mUnk_50 = q->mScreenFileId;
     b.mUnk_6c = 0xffff;
     b.mUnk_6e = 0xffff;
     b.mUnk_70 = 0xffff;
@@ -219,12 +219,12 @@ void CCommuField::LoadResource() {
     }
     b.mUnk_44 = ((CCommuContext *) data_ov002_021260e0)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, mUnk_20);
     b.mUnk_40 = data_ov002_0212c268;
-    b.mUnk_48 = q->mUnk_02 + 0x20000000;
+    b.mUnk_48 = q->mFirstActorIndex + 0x20000000;
     InitData(&b, 1);
 
-    struct Unk0204b8b8 *r = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
-    gSoundManager.LoadSeqGroupTwin(r->mUnk_00);
-    gSoundManager.StartSeq(r->mUnk_02, 0);
+    struct CommuQuest *r = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+    gSoundManager.LoadSeqGroupTwin(r->mSeqGroup);
+    gSoundManager.StartSeq(r->mSeqIndex, 0);
     mUnk_1c = mUnk_14->func_v11(-1);
     gScreenFaders.StartFadeIn(0, 30, 1);
     gScreenFaders.StartFadeIn(1, 30, 1);

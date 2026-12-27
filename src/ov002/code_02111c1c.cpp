@@ -147,7 +147,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     if (v13 != 0) {
         return;
     }
-    if (v12->mAreaMap.mUnk_05 != (GetPlayerState(v13)->mAreaAndIcons & 0xf)) {
+    if (v12->mAreaMap.mGoalArea != (GetPlayerState(v13)->mAreaAndIcons & 0xf)) {
         return;
     }
     p1->func_ov002_021100d8(a2);

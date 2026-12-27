@@ -432,7 +432,7 @@ s32 CCommuCaptureScene::func_v2() {
         v1 = -2;
     }
     if (mUnk_18) {
-        mUnk_18->func_v5();
+        mUnk_18->Update();
     }
     return v1;
 }
@@ -444,7 +444,7 @@ void CCommuCaptureScene::func_v3() {
     if (!mUnk_18) {
         return;
     }
-    mUnk_18->func_v6();
+    mUnk_18->Draw();
 }
 
 void CCommuCaptureScene::func_v4() {
@@ -465,7 +465,7 @@ void CCommuCaptureScene::func_v7(s32 a1) {
     if (v3 == 0) {
         return;
     }
-    v3->func_v8();
+    v3->UpdateBeforeVBlank();
 }
 
 CCommuDataManager *func_ov003_020feb84(void) {

@@ -153,7 +153,7 @@ BOOL CommuChunkTransfer::IsChildInTransfer() {
 
 CCommuWirelessScene::CCommuWirelessScene() {
     gCommuDataManager = &mWireless;
-    gCommuDataManager->mQuestTable = &data_020bcf34;
+    gCommuDataManager->mQuestTable = &gCommuQuestTable;
     mSendPokemonGroupIndex = 0;
 }
 

@@ -8,47 +8,47 @@
 #include "code_020865dc.h"
 #include "main/code_020422a4.h"
 
-class UnkStruct_0204b7b4;
-struct Unk0204b7b4;
-struct Unk0204b8c4Z;
-struct Unk020a5ff4;
+class CommuAreaMap;
+struct CommuArea;
+struct CommuRankWeights;
+struct CommuAreaLayout;
 struct WhMacAddress;
 
-struct Unk020a5ff4 {
-    /* 0 */ struct UnkS16x2 (*mUnk_00)[9];
-    /* 4 */ s32 mUnk_04;
+struct CommuAreaLayout {
+    /* 0 */ struct UnkS16x2 (*mExits)[9];
+    /* 4 */ s32 mAreaCount;
 };
 
-extern struct UnkS16x2 data_020a5a9c[2][9];
-extern struct UnkS16x2 data_020a5ae4[4][9];
-extern struct UnkS16x2 data_020a5b74[4][9];
-extern struct UnkS16x2 data_020a5c04[4][9];
-extern struct UnkS16x2 data_020a5c94[4][9];
-extern struct UnkS16x2 data_020a5d24[5][9];
-extern struct UnkS16x2 data_020a5dd8[5][9];
-extern struct UnkS16x2 data_020a5e8c[5][9];
-extern struct UnkS16x2 data_020a5f40[5][9];
-extern struct UnkS16x2 data_020a60bc[6][9];
-extern struct UnkS16x2 data_020a6194[6][9];
-extern struct UnkS16x2 data_020a626c[6][9];
-extern struct UnkS16x2 data_020a6344[6][9];
-extern struct UnkS16x2 data_020a641c[6][9];
-extern struct UnkS16x2 data_020a64f4[7][9];
-extern struct UnkS16x2 data_020a65f0[7][9];
-extern struct UnkS16x2 data_020a66ec[7][9];
-extern struct UnkS16x2 data_020a67e8[8][9];
-extern struct UnkS16x2 data_020a6908[8][9];
-extern struct UnkS16x2 data_020a6a28[9][9];
-extern struct UnkS16x2 data_020a6b6c[9][9];
-extern struct UnkS16x2 data_020a6cb0[10][9];
-extern struct UnkS16x2 data_020a6e18[10][9];
-extern struct UnkS16x2 data_020a6f80[10][9];
-extern struct UnkS16x2 data_020a70e8[10][9];
-extern struct Unk020a5ff4 data_020a5ff4[25];
-extern struct UnkS32x5 data_020a7250[];
+extern struct UnkS16x2 gCommuExits1[2][9];
+extern struct UnkS16x2 gCommuExits6[4][9];
+extern struct UnkS16x2 gCommuExits5[4][9];
+extern struct UnkS16x2 gCommuExits3[4][9];
+extern struct UnkS16x2 gCommuExits4[4][9];
+extern struct UnkS16x2 gCommuExits2[5][9];
+extern struct UnkS16x2 gCommuExits11[5][9];
+extern struct UnkS16x2 gCommuExits8[5][9];
+extern struct UnkS16x2 gCommuExits10[5][9];
+extern struct UnkS16x2 gCommuExits19[6][9];
+extern struct UnkS16x2 gCommuExits14[6][9];
+extern struct UnkS16x2 gCommuExits16[6][9];
+extern struct UnkS16x2 gCommuExits20[6][9];
+extern struct UnkS16x2 gCommuExits9[6][9];
+extern struct UnkS16x2 gCommuExits7[7][9];
+extern struct UnkS16x2 gCommuExits17[7][9];
+extern struct UnkS16x2 gCommuExits22[7][9];
+extern struct UnkS16x2 gCommuExits13[8][9];
+extern struct UnkS16x2 gCommuExits24[8][9];
+extern struct UnkS16x2 gCommuExits12[9][9];
+extern struct UnkS16x2 gCommuExits0[9][9];
+extern struct UnkS16x2 gCommuExits23[10][9];
+extern struct UnkS16x2 gCommuExits15[10][9];
+extern struct UnkS16x2 gCommuExits21[10][9];
+extern struct UnkS16x2 gCommuExits18[10][9];
+extern struct CommuAreaLayout gCommuAreaLayouts[25];
+extern struct UnkS32x5 gCommuAreaFiles[];
 extern WMDataSet gWhDataSharingRecv;
 extern u8 gWhWmSystemBuffer[];
-extern class UnkStruct_020bcf0c data_020bcf0c;
+extern class CommuAreaChoiceTable gCommuAreaChoiceTable;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -78,4 +78,4 @@ s32 WhGetAidTwin(void);
 struct WhMacAddress *WhGetChildMacAddress(u8 aid);
 void WhSetIndicationCallback(WirelessMessageCallback callback);
 void WhClearSendBuffer(void);
-void func_0204b478(UnkStruct_0204b7b4 *areaMap);
+void ResetEntriesWrapper(CommuAreaMap *areaMap);

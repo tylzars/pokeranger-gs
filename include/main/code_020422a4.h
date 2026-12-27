@@ -327,14 +327,14 @@ struct Unk020b874c {
     /* 126b */ s8 mIsDisconnected;
 };
 
-struct Unk0204b7b4 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ s32 mUnk_04;
+struct CommuArea {
+    /* 0 */ u8 mMapNumber;
+    /* 1 */ u8 mMapSubNumber;
+    /* 2 */ u8 mFirstActorIndex;
+    /* 3 */ u8 mActorCount;
+    /* 4 */ s32 mScreenFileId;
     /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mPlacementFileNumber;
 };
 
 struct Unk0204b7b4Z {
@@ -342,26 +342,26 @@ struct Unk0204b7b4Z {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_0204b7b4 {
+class CommuAreaMap {
 public:
-    ~UnkStruct_0204b7b4();
-    struct Unk0204b7b4 *func_0204b7b4(s32 a);
-    void func_0204b484(s32 a1, s32 a2, u16 *a3);
-    s32 func_0204b698(s32 a1, s32 a2);
-    s32 func_0204b72c(s32 a1);
-    struct UnkS16x2 *func_0204b7cc(s32 a1, s32 a2);
-    UnkStruct_0204b7b4 *func_0204b7ec();
+    ~CommuAreaMap();
+    struct CommuArea *GetArea(s32 a);
+    void Setup(s32 a1, s32 a2, u16 *a3);
+    s32 FindAreaHeaderRow(s32 a1, s32 a2);
+    s32 CountAreaChoices(s32 a1);
+    struct UnkS16x2 *GetExits(s32 a1, s32 a2);
+    CommuAreaMap *ResetEntries();
 
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
+    /* 00 */ u8 mQuestId;
+    /* 01 */ u8 mStartArea;
+    /* 02 */ u8 mStartIndex;
+    /* 03 */ u8 mLockedExitArea;
+    /* 04 */ u8 mLockedExitIndex;
+    /* 05 */ u8 mGoalArea;
+    /* 06 */ u8 mGoalIndex;
     /* 07 */ u8 pad_07[0x1];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk0204b7b4 mUnk_0c[10];
+    /* 08 */ s32 mAreaCount;
+    /* 0c */ struct CommuArea mAreas[10];
     /* ac */ struct Unk0204b7b4Z mUnk_ac[4];
 };
 
@@ -472,11 +472,11 @@ public:
     /* 024 */ s32 mCommandSubgroups[22];
     /* 07c */ s32 mCommandGroups[22];
     /* 0d4 */ s32 mGroupModes[10];
-    /* 0fc */ UnkStruct_0204b7b4 mAreaMap;
+    /* 0fc */ CommuAreaMap mAreaMap;
     /* 1c8 */ BOOL mIsReceiving;
     /* 1cc */ s32 mSendBufferIndex;
     /* 1d0 */ s32 mReceiveBufferIndex;
-    /* 1d4 */ class UnkStruct_020bcf34 *mQuestTable;
+    /* 1d4 */ class CommuQuestTable *mQuestTable;
 };
 
 extern s32 data_020b7cc0;

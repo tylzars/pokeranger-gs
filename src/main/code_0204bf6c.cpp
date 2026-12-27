@@ -3,143 +3,143 @@
 #include "main/code_0204d88c.h"
 #include "ov002/code_0210bb3c_ov002.h"
 
-CCommuFieldUpper::CCommuFieldUpper() : mUnk_04(0), mUnk_08(0) {}
+CCommuFieldUpper::CCommuFieldUpper() : mNormalScreen(NULL), mIsLoaded(FALSE) {}
 
 CCommuFieldUpper::~CCommuFieldUpper() {
-    func_v4();
+    Release();
 }
 
-void CCommuFieldUpper::func_v2() {
-    s32 v1;
+void CCommuFieldUpper::Init() {
+    s32 heapIndex;
 
-    v1 = gHeaps.mCurrentIndex;
+    heapIndex = gHeaps.mCurrentIndex;
     gHeaps.SetCurrent(1);
-    if (!mUnk_04) {
-        mUnk_04 = new CCommuFieldUpperNormal;
+    if (!mNormalScreen) {
+        mNormalScreen = new CCommuFieldUpperNormal;
     }
-    mUnk_04->func_v4();
-    gHeaps.SetCurrent(v1);
+    mNormalScreen->InitScreen();
+    gHeaps.SetCurrent(heapIndex);
 }
 
-s32 CCommuFieldUpper::func_v3() {
-    return mUnk_04->func_v5();
+s32 CCommuFieldUpper::Load() {
+    return mNormalScreen->LoadScreen();
 }
 
-void CCommuFieldUpper::func_v4() {
-    if (mUnk_04) {
-        mUnk_04->func_v6();
-        if (mUnk_04) {
-            delete mUnk_04;
-            mUnk_04 = 0;
+void CCommuFieldUpper::Release() {
+    if (mNormalScreen) {
+        mNormalScreen->ReleaseScreen();
+        if (mNormalScreen) {
+            delete mNormalScreen;
+            mNormalScreen = NULL;
         }
     }
-    mUnk_08 = 0;
+    mIsLoaded = FALSE;
 }
 
-s32 CCommuFieldUpper::func_v5() {
-    s32 v2;
+s32 CCommuFieldUpper::Update() {
+    BOOL isLoaded;
 
-    if (mUnk_04) {
-        v2 = func_0204decc(mUnk_04);
-        mUnk_08 = v2;
-        if (v2 != 0) {
-            return mUnk_04->func_v7();
+    if (mNormalScreen) {
+        isLoaded = LoadScreenWrapper(mNormalScreen);
+        mIsLoaded = isLoaded;
+        if (isLoaded != FALSE) {
+            return mNormalScreen->UpdateScreen();
         }
     }
     return 0;
 }
 
-void CCommuFieldUpper::func_v6() {
-    s32 v2;
+void CCommuFieldUpper::Draw() {
+    BOOL isLoaded;
 
-    if (!mUnk_04 || (v2 = mUnk_08) == 0) {
+    if (!mNormalScreen || (isLoaded = mIsLoaded) == FALSE) {
         return;
     }
-    mUnk_04->func_v8();
+    mNormalScreen->DrawScreen();
 }
 
 void CCommuFieldUpper::func_v7() {
-    s32 v2;
+    BOOL isLoaded;
 
-    if (!mUnk_04 || (v2 = mUnk_08) == 0) {
+    if (!mNormalScreen || (isLoaded = mIsLoaded) == FALSE) {
         return;
     }
-    mUnk_04->func_v9();
+    mNormalScreen->func_v9();
 }
 
-void CCommuFieldUpper::func_v8() {
-    s32 v2;
+void CCommuFieldUpper::UpdateBeforeVBlank() {
+    BOOL isLoaded;
 
-    if (!mUnk_04 || (v2 = mUnk_08) == 0) {
+    if (!mNormalScreen || (isLoaded = mIsLoaded) == FALSE) {
         return;
     }
-    mUnk_04->func_v10();
+    mNormalScreen->UpdateBeforeVBlank();
 }
 
-void CCommuFieldUpper::func_0204c16c(s32 a1, s32 a2) {
-    CCommuFieldUpperNormal *v1;
-    s32 v2;
+void CCommuFieldUpper::ScrollMapTo(s32 x, s32 y) {
+    CCommuFieldUpperNormal *normalScreen;
+    s32 scale;
 
-    v1 = mUnk_04;
-    if (!v1) {
+    normalScreen = mNormalScreen;
+    if (!normalScreen) {
         return;
     }
-    v2 = v1->func_0204df20();
-    mUnk_04->func_v12(a1 / v2, a2 / v2);
+    scale = normalScreen->GetMapScale();
+    mNormalScreen->ScrollMap(x / scale, y / scale);
 }
 
-void CCommuFieldUpper::func_0204c1c8() {
-    CCommuFieldUpperNormal *v1;
+void CCommuFieldUpper::ReloadMapScreen() {
+    CCommuFieldUpperNormal *normalScreen;
 
-    v1 = mUnk_04;
-    if (v1 == 0) {
+    normalScreen = mNormalScreen;
+    if (normalScreen == NULL) {
         return;
     }
-    v1->func_0204de5c(-1);
+    normalScreen->LoadMapScreen(-1);
 }
 
-void CCommuFieldUpper::func_0204c1e4() {
-    CCommuFieldUpperNormal *v1;
+void CCommuFieldUpper::ClearMarkers() {
+    CCommuFieldUpperNormal *normalScreen;
 
-    v1 = mUnk_04;
-    if (v1 == 0) {
+    normalScreen = mNormalScreen;
+    if (normalScreen == NULL) {
         return;
     }
-    v1->func_0204df28();
+    normalScreen->ClearMarkers();
 }
 
-struct Unk0204df28 *CCommuFieldUpper::func_0204c1fc(s32 a1) {
-    return &mUnk_04->mUnk_70[a1];
+struct CommuMapMarker *CCommuFieldUpper::GetExitMarker(s32 index) {
+    return &mNormalScreen->mExitMarkers[index];
 }
 
-void CCommuFieldUpper::func_0204c210(s32 a1) {
-    CCommuFieldUpperNormal *v1;
+void CCommuFieldUpper::SetExitMarkerCount(s32 count) {
+    CCommuFieldUpperNormal *normalScreen;
 
-    v1 = mUnk_04;
-    if (v1) {
-        v1->mUnk_d8 = a1;
+    normalScreen = mNormalScreen;
+    if (normalScreen) {
+        normalScreen->mExitMarkerCount = count;
     }
 }
 
-struct Unk0204df28 *CCommuFieldUpper::func_0204c220(s32 a1) {
-    return &mUnk_04->mUnk_a6[a1];
+struct CommuMapMarker *CCommuFieldUpper::GetObjectMarker(s32 index) {
+    return &mNormalScreen->mObjectMarkers[index];
 }
 
-void CCommuFieldUpper::func_0204c234(s32 a1) {
-    CCommuFieldUpperNormal *v1;
+void CCommuFieldUpper::SetObjectMarkerCount(s32 count) {
+    CCommuFieldUpperNormal *normalScreen;
 
-    v1 = mUnk_04;
-    if (v1) {
-        v1->mUnk_dc = a1;
+    normalScreen = mNormalScreen;
+    if (normalScreen) {
+        normalScreen->mObjectMarkerCount = count;
     }
 }
 
-void CCommuFieldUpper::func_0204c244() {
-    CCommuFieldUpperNormal *v1;
+void CCommuFieldUpper::SetupWindows() {
+    CCommuFieldUpperNormal *normalScreen;
 
-    v1 = mUnk_04;
-    if (!v1) {
+    normalScreen = mNormalScreen;
+    if (!normalScreen) {
         return;
     }
-    v1->func_v11();
+    normalScreen->SetupWindows();
 }

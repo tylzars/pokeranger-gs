@@ -21,63 +21,63 @@
 #include "unk_virtuals.h"
 #include "main/code_02019218.h"
 
-s32 data_020a7cd4 = 254;
-s32 data_020a7ce0 = 105;
-s32 data_020a7cd0 = 174;
-s32 data_020a7cd8 = 179;
-s32 data_020a7cdc = 41;
-s32 data_020a7ccc = 107;
-s32 data_020a7ce4[3] = {0x12, 0x13, 0x14};
-s32 data_020a7cf0[3] = {7, 8, 9};
-s32 data_020a7cfc[3] = {0x10, 0x11, 0x12};
+s32 gCommuMapRight = 254;
+s32 gCommuMapLeft = 105;
+s32 gCommuMapBottom = 174;
+s32 gCommuMapCenterX = 179;
+s32 gCommuMapTop = 41;
+s32 gCommuMapCenterY = 107;
+s32 gCommuStateButtonIds[3] = {0x12, 0x13, 0x14};
+s32 gCommuEmptySlotCopies[3] = {7, 8, 9};
+s32 gCommuUsedSlotCopies[3] = {0x10, 0x11, 0x12};
 s32 data_020a7d28[4] = {4, 5, 6, 7};
-s32 data_020a7d08[4] = {6, 7, 8, 9};
-s32 data_020a7d18[4] = {0x1b, 0x1d, 0x1f, 0x21};
-s32 data_020a7d38[4] = {0x15, 0x17, 0x18, 0x19};
-s32 data_020a7d48[4] = {0x3b, 0x3e, 0x41, 0x44};
-s32 data_020a7d58[4] = {0x1a, 0x1c, 0x1e, 0x20};
-s32 data_020a7d68[4] = {0x27, 0x47, 0x4a, 0x4d};
-s32 data_020a7d78[8] = {0x25, 0x26, 0, 1, 2, 3, 4, 5};
-s32 data_020a7d98[9] = {0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x22};
-s32 data_020a7dbc[4][4] = {{0, 1, 2, 3}, {4, 0xe, 0xa, 0xb}, {-1, 5, 0xd, 0xc}, {-1, -1, 6, 0xf}};
+s32 gCommuPlayerMapIconIds[4] = {6, 7, 8, 9};
+s32 gCommuKindIconIds[4] = {0x1b, 0x1d, 0x1f, 0x21};
+s32 gCommuNameLabelIds[4] = {0x15, 0x17, 0x18, 0x19};
+s32 gCommuValueMarkIds[4] = {0x3b, 0x3e, 0x41, 0x44};
+s32 gCommuPokemonIconIds[4] = {0x1a, 0x1c, 0x1e, 0x20};
+s32 gCommuLevelButtonIds[4] = {0x27, 0x47, 0x4a, 0x4d};
+s32 gCommuGaugeButtonIds[8] = {0x25, 0x26, 0, 1, 2, 3, 4, 5};
+s32 gCommuExitMarkerIds[9] = {0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x22};
+s32 gCommuSlotCopies[4][4] = {{0, 1, 2, 3}, {4, 0xe, 0xa, 0xb}, {-1, 5, 0xd, 0xc}, {-1, -1, 6, 0xf}};
 
-CCommuFieldUpperNormal data_020bcf84;
+CCommuFieldUpperNormal gCommuFieldUpperNormal;
 
 CCommuFieldUpperNormal::CCommuFieldUpperNormal() {
-    mUnk_304 = 0;
-    mUnk_29c = 0;
-    mUnk_08 = 0;
+    mLoadStep = 0;
+    mMenuManager = NULL;
+    mLinkLevelButton = NULL;
 }
 
 CCommuFieldUpperNormal::~CCommuFieldUpperNormal() {
-    if (mUnk_29c) {
-        delete mUnk_29c;
-        mUnk_29c = 0;
+    if (mMenuManager) {
+        delete mMenuManager;
+        mMenuManager = NULL;
     }
 }
 
-void CCommuFieldUpperNormal::func_v4() {
+void CCommuFieldUpperNormal::InitScreen() {
     s32 i;
     s32 j;
 
-    func_v1();
+    InitDisplay();
     for (i = 0; i < 4; i++) {
-        mUnk_e0[i] = 0;
-        mUnk_f0[i] = 0;
-        mUnk_118[i] = -1;
-        mUnk_128[i] = -1;
+        mPokemonIconFiles[i] = NULL;
+        mIconFiles[i] = NULL;
+        mPokemonIconNumbers[i] = -1;
+        mKindIconNumbers[i] = -1;
         for (j = 0; j < 6; j++) {
             mUnk_284[i][j] = 0xff;
         }
     }
-    mUnk_f0[4] = 0;
-    mUnk_144 = 0;
-    mUnk_148 = 0;
-    mUnk_149 = 0;
-    mUnk_04 = gCommuDataManager;
+    mIconFiles[4] = NULL;
+    mLoadedConnectedMask = 0;
+    mPendingIconMask = 0;
+    mLoadedIconMask = 0;
+    mCommuDataManager = gCommuDataManager;
 }
 
-void CCommuFieldUpperNormal::func_v1() {
+void CCommuFieldUpperNormal::InitDisplay() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
@@ -125,7 +125,7 @@ void CCommuFieldUpperNormal::func_v1() {
     OS_WaitVBlankIntr();
 }
 
-void CCommuFieldUpperNormal::func_v11() {
+void CCommuFieldUpperNormal::SetupWindows() {
     reg_G2S_DB_WIN0H = 0x6dfa;
     reg_G2S_DB_WIN0V = 0x2daa;
     reg_G2S_DB_WIN1H = 0x6500;
@@ -140,165 +140,166 @@ static inline BOOL func_0204c5f8_inline3(ObjFiles *a) {
     return a->mPaletteFile.mUnk_14 == 5;
 }
 
-s32 CCommuFieldUpperNormal::func_v5() {
-    s32 b;
-    CMenuButton *d;
+s32 CCommuFieldUpperNormal::LoadScreen() {
+    s32 buttonId;
+    CMenuButton *button;
     class MenuManager *e;
-    ObjFiles *g;
-    CCommuDataManager *f;
+    ObjFiles *files;
+    CCommuDataManager *manager;
 
-    switch (mUnk_304) {
+    switch (mLoadStep) {
         case 0: {
             mUnk_30c = -1;
             mUnk_310 = -1;
             DC_StoreAll();
-            s32 a = gHeaps.mCurrentIndex;
+            s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            if (!mUnk_29c) {
-                mUnk_29c = new MenuManager();
+            if (!mMenuManager) {
+                mMenuManager = new MenuManager();
             }
-            if (mUnk_16c) {
-                delete mUnk_16c;
-                mUnk_16c = 0;
+            if (mMessageBar) {
+                delete mMessageBar;
+                mMessageBar = NULL;
             }
-            mUnk_16c = new UnkStruct_0204e5d0;
-            gHeaps.SetCurrent(a);
+            mMessageBar = new UnkStruct_0204e5d0;
+            gHeaps.SetCurrent(heapIndex);
         }
         case 1: {
-            s32 a = gHeaps.mCurrentIndex;
+            s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            mUnk_128[4] = (s32) gMessageFiles.FindOrLoad(0x1000112);
-            mUnk_304 = 2;
-            gHeaps.SetCurrent(a);
+            mKindIconNumbers[4] = (s32) gMessageFiles.FindOrLoad(0x1000112);
+            mLoadStep = 2;
+            gHeaps.SetCurrent(heapIndex);
         }
         case 2: {
-            if (((LoadedMessageFile *) mUnk_128[4])->TryFinishLoad() == 0) {
+            if (((LoadedMessageFile *) mKindIconNumbers[4])->TryFinishLoad() == 0) {
                 break;
             }
-            mUnk_304 = 3;
-            s32 a = gHeaps.mCurrentIndex;
+            mLoadStep = 3;
+            s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            mUnk_29c->Init(1, 0);
-            mUnk_29c->StartLoadMenu(1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
-            gHeaps.SetCurrent(a);
-            g = new ObjFiles;
-            mUnk_180 = g;
-            LoadBinaryFile(&mUnk_180->mPaletteFile, 0xac8);
+            mMenuManager->Init(1, 0);
+            mMenuManager->StartLoadMenu(1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
+            gHeaps.SetCurrent(heapIndex);
+            files = new ObjFiles;
+            mPaletteFiles = files;
+            LoadBinaryFile(&mPaletteFiles->mPaletteFile, 0xac8);
         }
         case 3: {
-            if (mUnk_29c->AdvanceMenuLoad() == 0) {
+            if (mMenuManager->AdvanceMenuLoad() == 0) {
                 break;
             }
-            s32 a = gHeaps.mCurrentIndex;
+            s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            mUnk_16c->func_0204e5d8(mUnk_29c, mUnk_04);
-            mUnk_304 = 4;
-            if (mUnk_2f8) {
-                delete mUnk_2f8;
-                mUnk_2f8 = 0;
+            mMessageBar->func_0204e5d8(mMenuManager, mCommuDataManager);
+            mLoadStep = 4;
+            if (mMap) {
+                delete mMap;
+                mMap = NULL;
             }
-            mUnk_2f8 = new CCommuFieldUpperMap();
-            mUnk_2f8->InitShownArea(99, 35, 160, 144);
-            gHeaps.SetCurrent(a);
+            mMap = new CCommuFieldUpperMap();
+            mMap->InitShownArea(99, 35, 160, 144);
+            gHeaps.SetCurrent(heapIndex);
         }
         case 4: {
-            if (mUnk_2f8 && mUnk_2f8->Load(1, 2, 8) == 0) {
+            if (mMap && mMap->Load(1, 2, 8) == 0) {
                 break;
             }
-            g = mUnk_180;
-            if (!func_0204c5f8_inline3(g)) {
+            files = mPaletteFiles;
+            if (!func_0204c5f8_inline3(files)) {
                 break;
             }
-            DC_FlushRange(g->mPaletteFile.GetRawData(), g->mPaletteFile.GetDataSize());
-            MIi_CpuCopy16(mUnk_180->mPaletteFile.GetRawData(), mUnk_184, 0x100);
-            mUnk_180->UnloadPaletteFile();
-            if (mUnk_180) {
-                delete mUnk_180;
-                mUnk_180 = 0;
+            DC_FlushRange(files->mPaletteFile.GetRawData(), files->mPaletteFile.GetDataSize());
+            MIi_CpuCopy16(mPaletteFiles->mPaletteFile.GetRawData(), mStateIconPalettes, 0x100);
+            mPaletteFiles->UnloadPaletteFile();
+            if (mPaletteFiles) {
+                delete mPaletteFiles;
+                mPaletteFiles = NULL;
             }
-            s32 a = gHeaps.mCurrentIndex;
+            s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             s32 i;
-            CMenu *c = mUnk_29c->mScreens[1].mCurrentMenu;
-            mUnk_08 = (CMenuButton *) c->FindComponent(55);
-            if (mUnk_04) {
+            CMenu *menu = mMenuManager->mScreens[1].mCurrentMenu;
+            mLinkLevelButton = (CMenuButton *) menu->FindComponent(55);
+            if (mCommuDataManager) {
                 for (i = 0; i < 4; i++) {
                     if (i > 0) {
-                        mUnk_0c[i] = (CMenuButton *) c->FindComponent(data_020a7ce4[i - 1]);
-                        mUnk_0c[i]->mVisible = 0;
+                        mStateButtons[i] = (CMenuButton *) menu->FindComponent(gCommuStateButtonIds[i - 1]);
+                        mStateButtons[i]->mVisible = FALSE;
                     }
-                    mUnk_170[i] = 0;
-                    mUnk_1c[i] = (CMenuButton *) c->FindComponent(data_020a7d78[i * 2]);
-                    mUnk_2c[i] = (CMenuButton *) c->FindComponent(data_020a7d78[i * 2 + 1]);
-                    mUnk_1c[i]->mCell.mPriority = 2;
-                    mUnk_2c[i]->mCell.mPriority = 2;
-                    mUnk_29c->InitLabelTextBox(1, data_020a7d38[i], i, 0x1000115, -1, -1);
-                    mUnk_3c[i] = (CMenuButton *) c->FindComponent(data_020a7d08[i]);
-                    mUnk_3c[i]->mCell.mPriority = 2;
-                    mUnk_3c[i]->mVisible = 0;
-                    mUnk_15c[i] = -2;
+                    mShownPlayerSexes[i] = 0;
+                    mGaugeButtons[i] = (CMenuButton *) menu->FindComponent(gCommuGaugeButtonIds[i * 2]);
+                    mGaugeEndButtons[i] = (CMenuButton *) menu->FindComponent(gCommuGaugeButtonIds[i * 2 + 1]);
+                    mGaugeButtons[i]->mCell.mPriority = 2;
+                    mGaugeEndButtons[i]->mCell.mPriority = 2;
+                    mMenuManager->InitLabelTextBox(1, gCommuNameLabelIds[i], i, 0x1000115, -1, -1);
+                    mMapButtons[i] = (CMenuButton *) menu->FindComponent(gCommuPlayerMapIconIds[i]);
+                    mMapButtons[i]->mCell.mPriority = 2;
+                    mMapButtons[i]->mVisible = FALSE;
+                    mShownSlotAids[i] = -2;
                 }
                 for (i = 0; i < 9; i++) {
-                    mUnk_3c[i + 4] = (CMenuButton *) c->FindComponent(data_020a7d98[i]);
-                    mUnk_3c[i + 4]->mCell.mPriority = 2;
+                    mMapButtons[i + 4] = (CMenuButton *) menu->FindComponent(gCommuExitMarkerIds[i]);
+                    mMapButtons[i + 4]->mCell.mPriority = 2;
                 }
                 for (i = 0; i < 3; i++) {
-                    mUnk_29c->SetButtonVisible(1, i + 43, 0);
+                    mMenuManager->SetButtonVisible(1, i + 43, FALSE);
                 }
                 for (s32 i = 0; i < 8; i++) {
-                    d = (CMenuButton *) c->FindComponent(i + 46);
-                    d->mCell.mPriority = 2;
-                    d->mVisible = 0;
+                    button = (CMenuButton *) menu->FindComponent(i + 46);
+                    button->mCell.mPriority = 2;
+                    button->mVisible = FALSE;
                 }
                 for (s32 i = 0; i < 4; i++) {
-                    b = data_020a7d48[i];
+                    buttonId = gCommuValueMarkIds[i];
                     for (s32 j = 0; j < 3; j++) {
-                        mUnk_29c->SetButtonPriority(1, b + j, 2);
+                        mMenuManager->SetButtonPriority(1, buttonId + j, 2);
                     }
                 }
             }
-            func_0204dbd0();
-            mUnk_304 = 501;
-            gHeaps.SetCurrent(a);
+            LoadTargetPokemonIcon();
+            mLoadStep = 501;
+            gHeaps.SetCurrent(heapIndex);
         }
         case 501: {
             s32 i;
-            s32 a = gHeaps.mCurrentIndex;
+            s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            if (func_0204dc60()) {
-                f = mUnk_04;
+            if (TryShowTargetIcon()) {
+                manager = mCommuDataManager;
                 for (i = 0; i < 4; i++) {
-                    if (f->IsConnected(i) && (gCommuData.mPlayers[i].mIsReceived != 0 || i == f->GetAid())) {
-                        func_0204dcd0(i);
+                    if (manager->IsConnected(i) &&
+                        (gCommuData.mPlayers[i].mIsReceived != 0 || i == manager->GetAid())) {
+                        LoadPlayerIcons(i);
                     }
                 }
-                mUnk_304 = 511;
+                mLoadStep = 511;
             }
-            gHeaps.SetCurrent(a);
+            gHeaps.SetCurrent(heapIndex);
             break;
         }
         case 511: {
-            s32 a = gHeaps.mCurrentIndex;
+            s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            if (func_0204da44()) {
-                func_v11();
-                mUnk_304 = 6;
-                func_0204dfac();
-                func_0204d550();
+            if (TryFinishIconLoads()) {
+                SetupWindows();
+                mLoadStep = 6;
+                AssignSlotAids();
+                UpdatePlayerSlots();
             }
-            gHeaps.SetCurrent(a);
+            gHeaps.SetCurrent(heapIndex);
             break;
         }
         case 5: {
-            s32 a = gHeaps.mCurrentIndex;
+            s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            if (mUnk_2f8->TryLocateScreen() == 0) {
+            if (mMap->TryLocateScreen() == 0) {
                 break;
             }
             Vec2 *pos = data_ov002_021260e0->func_v11(-1)->GetPosition();
-            func_v12(pos->mX >> 15, pos->mY >> 15);
-            mUnk_304 = 6;
-            gHeaps.SetCurrent(a);
+            ScrollMap(pos->mX >> 15, pos->mY >> 15);
+            mLoadStep = 6;
+            gHeaps.SetCurrent(heapIndex);
         }
         case 6:
             return 1;
@@ -306,144 +307,144 @@ s32 CCommuFieldUpperNormal::func_v5() {
     return 0;
 }
 
-CFieldPlayer *CFieldContext::func_v11(s32 a1) {
+CFieldPlayer *CFieldContext::func_v11(s32 index) {
     return mUnk_128;
 }
 
-void CCommuFieldUpperNormal::func_v6() {
+void CCommuFieldUpperNormal::ReleaseScreen() {
     gMessageFiles.Unload(0x1000112);
-    if (mUnk_2f8) {
-        mUnk_2f8->Release();
+    if (mMap) {
+        mMap->Release();
     }
-    if (mUnk_2f8) {
-        delete mUnk_2f8;
-        mUnk_2f8 = 0;
+    if (mMap) {
+        delete mMap;
+        mMap = NULL;
     }
-    if (mUnk_16c != 0) {
-        delete mUnk_16c;
-        mUnk_16c = 0;
+    if (mMessageBar != NULL) {
+        delete mMessageBar;
+        mMessageBar = NULL;
     }
-    mUnk_304 = 0;
-    mUnk_29c->Release();
+    mLoadStep = 0;
+    mMenuManager->Release();
 }
 
-s32 CCommuFieldUpperNormal::func_v7() {
-    struct CommuPlayer *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+s32 CCommuFieldUpperNormal::UpdateScreen() {
+    struct CommuPlayer *player;
+    s32 x;
+    s32 y;
+    s32 scale;
+    s32 heapIndex;
 
-    v1 = &gCommuData.mPlayers[mUnk_04->GetAid()];
-    v3 = v1->mSavedY << 0xc;
-    v2 = v1->mSavedX << 0xc;
-    v4 = func_0204df20();
-    func_0204df14((v2 >> 0xc) / v4, (v3 >> 0xc) / v4, v4);
-    v5 = gHeaps.mCurrentIndex;
+    player = &gCommuData.mPlayers[mCommuDataManager->GetAid()];
+    y = player->mSavedY << 0xc;
+    x = player->mSavedX << 0xc;
+    scale = GetMapScale();
+    SetMapPosition((x >> 0xc) / scale, (y >> 0xc) / scale, scale);
+    heapIndex = gHeaps.mCurrentIndex;
     gHeaps.SetCurrent(1);
-    mUnk_29c->Update(0x1000);
-    gHeaps.SetCurrent(v5);
-    if (mUnk_2f8 != 0) {
+    mMenuManager->Update(0x1000);
+    gHeaps.SetCurrent(heapIndex);
+    if (mMap != NULL) {
         NopFieldUpperMapUpdate();
     }
-    func_0204d668(mUnk_04);
-    func_0204e2d8(mUnk_04);
-    func_0204e45c(mUnk_04);
-    if (mUnk_16c != 0) {
-        mUnk_16c->func_0204e620();
+    UpdateExitMarkers(mCommuDataManager);
+    UpdateObjectMarkers(mCommuDataManager);
+    UpdateSharedCaptureMarks(mCommuDataManager);
+    if (mMessageBar != NULL) {
+        mMessageBar->func_0204e620();
     }
-    func_0204da00();
-    v5 = gHeaps.mCurrentIndex;
+    UpdateLinkLevelIcon();
+    heapIndex = gHeaps.mCurrentIndex;
     gHeaps.SetCurrent(1);
-    func_0204cf2c();
-    gHeaps.SetCurrent(v5);
+    UpdatePlayers();
+    gHeaps.SetCurrent(heapIndex);
     return -2;
 }
 
-void CCommuFieldUpperNormal::func_v8() {
-    s32 v1;
-    CCommuFieldUpperMap *v2;
+void CCommuFieldUpperNormal::DrawScreen() {
+    s32 heapIndex;
+    CCommuFieldUpperMap *map;
 
-    v1 = gHeaps.mCurrentIndex;
+    heapIndex = gHeaps.mCurrentIndex;
     gHeaps.SetCurrent(1);
-    mUnk_29c->Draw();
-    gHeaps.SetCurrent(v1);
-    v2 = mUnk_2f8;
-    if (!v2) {
+    mMenuManager->Draw();
+    gHeaps.SetCurrent(heapIndex);
+    map = mMap;
+    if (!map) {
         return;
     }
-    v2->ScrollAndCopyNewTiles(mUnk_2fc, mUnk_300);
-    NopFieldUpperMap(mUnk_2f8);
+    map->ScrollAndCopyNewTiles(mMapX, mMapY);
+    NopFieldUpperMap(mMap);
 }
 
 void CCommuFieldUpperNormal::func_v9() {}
 
-void CCommuFieldUpperNormal::func_v10() {
-    struct UnkStruct_0204e5d0 *v1;
-    CFieldUpperMap *v2;
+void CCommuFieldUpperNormal::UpdateBeforeVBlank() {
+    struct UnkStruct_0204e5d0 *messageBar;
+    CFieldUpperMap *map;
 
-    v1 = mUnk_16c;
-    if (v1 != 0) {
-        v1->func_0204e640();
+    messageBar = mMessageBar;
+    if (messageBar != NULL) {
+        messageBar->func_0204e640();
     }
-    v2 = mUnk_2f8;
-    if (v2 == 0) {
+    map = mMap;
+    if (map == NULL) {
         return;
     }
-    v2->SetViewBgOffsetWrapper();
+    map->SetViewBgOffsetWrapper();
 }
 
-s32 CCommuFieldUpperNormal::func_0204cf2c() {
-    CCommuDataManager *v1;
-    s32 v2;
-    s32 v3;
+s32 CCommuFieldUpperNormal::UpdatePlayers() {
+    CCommuDataManager *manager;
+    s32 slot;
+    s32 aid;
 
-    v1 = mUnk_04;
-    v1->GetAid();
-    func_0204dfac();
-    v1->GetConnectedMask();
-    for (v2 = 0; v2 < 4; v2++) {
-        v3 = func_0204e0f8(v2);
-        if (v3 != -1) {
-            func_0204dcd0(v3);
+    manager = mCommuDataManager;
+    manager->GetAid();
+    AssignSlotAids();
+    manager->GetConnectedMask();
+    for (slot = 0; slot < 4; slot++) {
+        aid = GetSlotAid(slot);
+        if (aid != -1) {
+            LoadPlayerIcons(aid);
         }
     }
-    if (mUnk_148 != 0) {
-        func_0204da44();
+    if (mPendingIconMask != 0) {
+        TryFinishIconLoads();
     }
-    func_0204d550();
+    UpdatePlayerSlots();
     return 0;
 }
 
 // non-matching: regs, order
-void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
+void CCommuFieldUpperNormal::SetupPlayerSlot(s32 a1, s32 a2) {
     s32 v2;
-    CMenu *v3 = mUnk_29c->mScreens[1].mCurrentMenu;
-    if (v3 == 0) {
+    CMenu *v3 = mMenuManager->mScreens[1].mCurrentMenu;
+    if (v3 == NULL) {
         return;
     }
     if (a2 < 0) {
         if (a1 > 0) {
-            mUnk_29c->ClearLabel(1, data_020a7d38[a1], 0);
-            v3->QueueScreenCopy(data_020a7cf0[a1 - 1]);
-            s32 v4 = data_020a7d48[a1];
+            mMenuManager->ClearLabel(1, gCommuNameLabelIds[a1], 0);
+            v3->QueueScreenCopy(gCommuEmptySlotCopies[a1 - 1]);
+            s32 v4 = gCommuValueMarkIds[a1];
             for (s32 i = 0; i < 3; i++) {
-                mUnk_29c->SetButtonVisible(1, v4 + i, 0);
+                mMenuManager->SetButtonVisible(1, v4 + i, 0);
             }
-            v4 = data_020a7d68[a1];
+            v4 = gCommuLevelButtonIds[a1];
             for (s32 j = 0; j < 3; j++) {
-                mUnk_29c->SetButtonVisible(1, v4 + j, 0);
+                mMenuManager->SetButtonVisible(1, v4 + j, 0);
             }
             return;
         }
     } else if (a1 > 0) {
-        v3->QueueScreenCopy(data_020a7cfc[a1 - 1]);
-        func_0204e110(a2, data_020a7d68[a1], 0x1e);
+        v3->QueueScreenCopy(gCommuUsedSlotCopies[a1 - 1]);
+        ShowPlayerLevel(a2, gCommuLevelButtonIds[a1], 0x1e);
     } else {
-        func_0204e110(a2, 0x27, 0xf);
+        ShowPlayerLevel(a2, 0x27, 0xf);
     }
-    func_0204e1cc(a2, data_020a7d48[a1]);
-    s32 v5 = mUnk_04->GetAid();
+    PlacePlayerValueMarks(a2, gCommuValueMarkIds[a1]);
+    s32 v5 = mCommuDataManager->GetAid();
     s32 v6 = -1;
     v2 = -1;
     switch (a1) {
@@ -459,19 +460,19 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
             break;
     }
     if (v6 >= 0) {
-        s32 v7 = data_020a7dbc[0][v6];
+        s32 v7 = gCommuSlotCopies[0][v6];
         if (v7 >= 0) {
             v3->QueueScreenCopy(v7);
         }
     }
     if (a1 > 0 && v2 >= 0) {
         struct CommuPlayer *v8 = &gCommuData.mPlayers[(u8) a2];
-        mUnk_0c[a1]->mCell.mPaletteNumber = v2;
+        mStateButtons[a1]->mCell.mPaletteNumber = v2;
         s32 v9 = v8->mPlayerSex;
-        if (v9 != mUnk_170[a1]) {
-            mUnk_170[a1] = v9;
+        if (v9 != mShownPlayerSexes[a1]) {
+            mShownPlayerSexes[a1] = v9;
             s32 v10 = (v2 + 2) << 5;
-            NNS_GfdRegisterNewVramTransferTask(0x1e, v10, mUnk_184 + ((v9 == 0 ? v2 : v2 + 4) << 5), 0x20);
+            NNS_GfdRegisterNewVramTransferTask(0x1e, v10, mStateIconPalettes + ((v9 == 0 ? v2 : v2 + 4) << 5), 0x20);
         }
     }
     if (v2 < 0) {
@@ -490,10 +491,10 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
     if (a1 == 0) {
         v12 = 2;
     }
-    CCommuDataManager *v13 = mUnk_04;
-    mUnk_29c->ClearLabel(1, data_020a7d38[a1], 0);
+    CCommuDataManager *v13 = mCommuDataManager;
+    mMenuManager->ClearLabel(1, gCommuNameLabelIds[a1], 0);
     char *v14 = a1 == 0 ? v13->GetOwnName() : v13->GetPlayerName(v2);
-    mUnk_29c->PrintLabelText(1, data_020a7d38[a1], v14, v11, v12, 0xb, 0, 0);
+    mMenuManager->PrintLabelText(1, gCommuNameLabelIds[a1], v14, v11, v12, 0xb, 0, 0);
 }
 
 static inline s32 data_020b974c_isFlag178() {
@@ -502,490 +503,497 @@ static inline s32 data_020b974c_isFlag178() {
     }
     return 0;
 }
-void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
-    CCommuDataManager *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
+void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, u16 originX, u16 originY) {
+    CCommuDataManager *manager;
+    s32 scale;
+    s32 mapOriginX;
+    s32 mapOriginY;
+    s32 playerState;
     s32 v7;
-    s32 v8;
+    s32 state;
     s32 v9;
 
-    v1 = mUnk_04;
-    if (mUnk_2f8 == 0 || !v1) {
+    manager = mCommuDataManager;
+    if (mMap == NULL || !manager) {
         return;
     }
-    if (mUnk_29c->mScreens[1].mCurrentMenu == 0) {
+    if (mMenuManager->mScreens[1].mCurrentMenu == NULL) {
         return;
     }
-    v1->GetAid();
-    v2 = func_0204df20();
-    v3 = a4 / v2;
-    v4 = a5 / v2;
-    if (a2 >= 0) {
-        func_0204d45c(a1, gCommuData.mPlayers[a2].mPlayerState.mState & 0x7f, a2, GetPlayerState(a2)->mPosition[0] / v2,
-                      GetPlayerState(a2)->mPosition[1] / v2, v3, v4, a3, v1);
-        if (a1 > 0) {
-            v6 = gCommuData.mPlayers[a2].mPlayerState.mState;
-            v8 = v6 & 0x7f;
+    manager->GetAid();
+    scale = GetMapScale();
+    mapOriginX = originX / scale;
+    mapOriginY = originY / scale;
+    if (aid >= 0) {
+        UpdatePlayerMapIcon(slot, gCommuData.mPlayers[aid].mPlayerState.mState & 0x7f, aid,
+                            GetPlayerState(aid)->mPosition[0] / scale, GetPlayerState(aid)->mPosition[1] / scale,
+                            mapOriginX, mapOriginY, area, manager);
+        if (slot > 0) {
+            playerState = gCommuData.mPlayers[aid].mPlayerState.mState;
+            state = playerState & 0x7f;
             if (data_020b974c_isFlag178()) {
-                v8 = 0;
+                state = 0;
             }
-            if (v1->GetPlayerMode(((u8) a2)) == 2) {
-                v8 = 4;
+            if (manager->GetPlayerMode(((u8) aid)) == 2) {
+                state = 4;
             }
-            func_0204d800(a1, v8, GetPlayer(a2 & 0xff)->mPlayerSex);
-            func_0204d88c(a1, GetPlayerGauge(a2)[0], GetPlayerGauge(a2)[1]);
+            UpdateStateIcon(slot, state, GetPlayer(aid & 0xff)->mPlayerSex);
+            UpdateGauge(slot, GetPlayerGauge(aid)[0], GetPlayerGauge(aid)[1]);
             return;
         }
-        func_0204d88c(a1, GetPlayerGauge(a2)[0], GetPlayerGauge(a2)[1]);
+        UpdateGauge(slot, GetPlayerGauge(aid)[0], GetPlayerGauge(aid)[1]);
         return;
     }
-    if (a1 <= 0) {
+    if (slot <= 0) {
         return;
     }
-    mUnk_0c[a1]->mVisible = 0;
-    mUnk_1c[a1]->mVisible = 0;
-    mUnk_2c[a1]->mVisible = 0;
+    mStateButtons[slot]->mVisible = FALSE;
+    mGaugeButtons[slot]->mVisible = FALSE;
+    mGaugeEndButtons[slot]->mVisible = FALSE;
 }
 
-static inline u8 func_0204d45c_inline(s32 a0) {
+static inline u8 UpdatePlayerMapIcon_inline(s32 a0) {
     return GetPlayerState(a0)->mAreaAndIcons & 0xf;
 }
 
-void CCommuFieldUpperNormal::func_0204d45c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, void *a9) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CMenuButton *v4;
+void CCommuFieldUpperNormal::UpdatePlayerMapIcon(s32 slot, s32 state, s32 aid, s32 x, s32 y, s32 originX, s32 originY,
+                                                 s32 area, void *manager) {
+    s32 mapX;
+    s32 mapY;
+    BOOL isShown;
+    CMenuButton *button;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0;
-    v4 = mUnk_3c[a3];
-    if (a8 == func_0204d45c_inline(a3)) {
-        v1 = data_020a7cd8 + (a4 - a6) - 8;
-        v2 = data_020a7ccc + (a5 - a7) - 8;
-        v3 = 1;
+    mapX = 0;
+    mapY = 0;
+    isShown = FALSE;
+    button = mMapButtons[aid];
+    if (area == UpdatePlayerMapIcon_inline(aid)) {
+        mapX = gCommuMapCenterX + (x - originX) - 8;
+        mapY = gCommuMapCenterY + (y - originY) - 8;
+        isShown = TRUE;
     }
-    if (v3 == 0 || v1 <= data_020a7ce0 - 4 || v1 >= data_020a7cd4 + 4 || v2 <= data_020a7cdc - 4 ||
-        v2 >= data_020a7cd0 + 4) {
-        v4->mVisible = 0;
+    if (isShown == FALSE || mapX <= gCommuMapLeft - 4 || mapX >= gCommuMapRight + 4 || mapY <= gCommuMapTop - 4 ||
+        mapY >= gCommuMapBottom + 4) {
+        button->mVisible = FALSE;
         return;
     }
-    v4->mVisible = 1;
-    v4->mX = v1;
-    if (a2 == 4) {
-        a3 += 4;
+    button->mVisible = TRUE;
+    button->mX = mapX;
+    if (state == 4) {
+        aid += 4;
     }
-    v4->mY = v2;
-    v4->SetAnimation(a3);
+    button->mY = mapY;
+    button->SetAnimation(aid);
 }
 
-void CCommuFieldUpperNormal::func_0204d550() {
-    CCommuDataManager *v1;
-    s32 v2;
-    struct CommuPlayer *v3;
-    s32 v6;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    CMenuButton *v9;
-    s32 v10;
+void CCommuFieldUpperNormal::UpdatePlayerSlots() {
+    CCommuDataManager *manager;
+    s32 ownAid;
+    struct CommuPlayer *player;
+    s32 area;
+    s32 x;
+    s32 y;
+    s32 i;
+    CMenuButton *button;
+    s32 aid;
 
-    v1 = mUnk_04;
-    v2 = v1->GetAid();
-    v3 = GetPlayer(v2);
-    v4 = v3->mSavedX;
-    v5 = v3->mSavedY;
-    v6 = GetPlayerState(v2)->mAreaAndIcons & 0xf;
-    v7 = 0;
+    manager = mCommuDataManager;
+    ownAid = manager->GetAid();
+    player = GetPlayer(ownAid);
+    x = player->mSavedX;
+    y = player->mSavedY;
+    area = GetPlayerState(ownAid)->mAreaAndIcons & 0xf;
+    i = 0;
     do {
-        v9 = mUnk_3c[v7];
-        v7++;
-        v9->mVisible = 0;
-    } while (v7 < 4);
-    for (s32 v8 = 0; v8 < 4; v8++) {
-        v10 = func_0204e0f8(v8);
-        if (mUnk_148 == 0) {
-            if (v10 != mUnk_15c[v8]) {
-                func_0204d638(v8, v10, v6, v4, v5);
+        button = mMapButtons[i];
+        i++;
+        button->mVisible = FALSE;
+    } while (i < 4);
+    for (s32 slot = 0; slot < 4; slot++) {
+        aid = GetSlotAid(slot);
+        if (mPendingIconMask == 0) {
+            if (aid != mShownSlotAids[slot]) {
+                ChangePlayerSlot(slot, aid, area, x, y);
             }
-            ((UnkVirtuals *) this)->func_v0(v8, v10, v6, v4, v5);
+// Slot 0 is UpdatePlayerSlot; a direct call would truncate the u16 arguments and not match.
+            ((UnkVirtuals *) this)->func_v0(slot, aid, area, x, y);
         }
     }
 }
 
-void CCommuFieldUpperNormal::func_0204d638(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_0204cfb8(a1, a2);
-    func_0204daa0(a1, a2);
-    mUnk_15c[a1] = a2;
+void CCommuFieldUpperNormal::ChangePlayerSlot(s32 slot, s32 aid, s32 area, s32 originX, s32 originY) {
+    SetupPlayerSlot(slot, aid);
+    SetSlotIcons(slot, aid);
+    mShownSlotAids[slot] = aid;
 }
 
-static inline s32 func_0204d668_inline0(CommuPlayer *a0) {
+static inline s32 UpdateExitMarkers_inline0(CommuPlayer *a0) {
     return a0->mSavedY << 0xc;
 }
 
-static inline s32 func_0204d668_inline1(CCommuFieldUpperNormal *a0) {
-    return a0->mUnk_d8;
+static inline s32 UpdateExitMarkers_inline1(CCommuFieldUpperNormal *a0) {
+    return a0->mExitMarkerCount;
 }
 
-void CCommuFieldUpperNormal::func_0204d668(CCommuDataManager *a1) {
-    CommuPlayer *v1 = &gCommuData.mPlayers[a1->GetAid()];
-    s32 v2 = func_0204d668_inline0(v1);
-    s32 v3 = v1->mSavedX << 0xc;
-    s32 v4 = func_0204df20();
-    s32 v5 = (v3 >> 0xc) / v4;
-    s32 v7 = (v2 >> 0xc) / v4;
-    s32 n = func_0204d668_inline1(this);
+void CCommuFieldUpperNormal::UpdateExitMarkers(CCommuDataManager *manager) {
+    CommuPlayer *player = &gCommuData.mPlayers[manager->GetAid()];
+    s32 playerY = UpdateExitMarkers_inline0(player);
+    s32 playerX = player->mSavedX << 0xc;
+    s32 scale = GetMapScale();
+    s32 originX = (playerX >> 0xc) / scale;
+    s32 originY = (playerY >> 0xc) / scale;
+    s32 markerCount = UpdateExitMarkers_inline1(this);
     s32 i;
-    for (i = 0; i < n; i++) {
-        s32 x = data_020a7cd8 + ((s16) mUnk_70[i].mUnk_00 / v4 - v5) - 4;
-        s32 y = data_020a7ccc + ((s16) mUnk_70[i].mUnk_02 / v4 - v7) - 4;
-        if (!(x > data_020a7ce0 - 4 && x < data_020a7cd4 && y > data_020a7cdc - 4 && y < data_020a7cd0)) {
-            mUnk_3c[4 + i]->mVisible = 0;
+    for (i = 0; i < markerCount; i++) {
+        s32 x = gCommuMapCenterX + ((s16) mExitMarkers[i].mX / scale - originX) - 4;
+        s32 y = gCommuMapCenterY + ((s16) mExitMarkers[i].mY / scale - originY) - 4;
+        if (!(x > gCommuMapLeft - 4 && x < gCommuMapRight && y > gCommuMapTop - 4 && y < gCommuMapBottom)) {
+            mMapButtons[4 + i]->mVisible = FALSE;
         } else {
-            mUnk_3c[4 + i]->mVisible = 1;
-            CMenuButton *p = mUnk_3c[4 + i];
-            p->mX = x;
-            p->mY = y;
-            s32 v6 = 8;
-            switch (mUnk_70[i].mUnk_04) {
+            mMapButtons[4 + i]->mVisible = TRUE;
+            CMenuButton *button = mMapButtons[4 + i];
+            button->mX = x;
+            button->mY = y;
+            s32 animation = 8;
+            switch (mExitMarkers[i].mKind) {
                 case 1:
                 case 3:
-                    v6 = 9;
+                    animation = 9;
                     break;
                 case 2:
-                    v6 = 0x29;
+                    animation = 0x29;
                     break;
             }
-            mUnk_3c[4 + i]->SetAnimation(v6);
+            mMapButtons[4 + i]->SetAnimation(animation);
         }
     }
     for (; i < 9; i++) {
-        mUnk_3c[4 + i]->mVisible = 0;
+        mMapButtons[4 + i]->mVisible = FALSE;
     }
 }
 
-void CCommuFieldUpperNormal::func_0204d800(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    CMenuButton *v2;
+void CCommuFieldUpperNormal::UpdateStateIcon(s32 slot, s32 state, s32 sex) {
+    s32 animation;
+    CMenuButton *button;
 
-    v1 = -1;
-    switch (a2) {
+    animation = -1;
+    switch (state) {
         case 4:
-            v1 = 4;
+            animation = 4;
             break;
         case 0:
         case 5:
-            v1 = 0;
+            animation = 0;
             break;
         case 1:
         case 3:
         case 0xa:
-            v1 = 2;
+            animation = 2;
             break;
     }
-    if (v1 < 0) {
+    if (animation < 0) {
         return;
     }
-    v2 = mUnk_0c[a1];
-    if (a3 != 0) {
-        v1++;
+    button = mStateButtons[slot];
+    if (sex != 0) {
+        animation++;
     }
-    v2->SetAnimation(v1);
-    mUnk_0c[a1]->mVisible = 1;
+    button->SetAnimation(animation);
+    mStateButtons[slot]->mVisible = TRUE;
 }
 
-void CCommuFieldUpperNormal::func_0204d88c(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CMenuButton *v5;
-    s32 v6;
-    CMenuButton *v7;
-    s32 v8;
-    CMenuButton *v9;
-    s32 v10;
+void CCommuFieldUpperNormal::UpdateGauge(s32 slot, s32 value, s32 maxValue) {
+    s32 valueFx;
+    s32 maxFx;
+    s32 ratio;
+    s32 barLength;
+    CMenuButton *button;
+    s32 buttonY;
+    CMenuButton *endButton;
+    s32 endY;
+    CMenuButton *gaugeButton;
+    s32 gaugeY;
 
-    if (a2 > 0) {
-        v1 = a2 << 0xc;
-        v2 = a3 << 0xc;
-        v3 = (((s64) v1 << 0xc) / v2);
-        v4 = ((((s64) v3 * 0x38000) + 0x800) >> 12);
-        if (v3 <= 0x333) {
-            mUnk_2c[a1]->mVisible = 0;
-            mUnk_1c[a1]->SetAnimation(0xd);
-        } else if (v3 <= 0x666) {
-            mUnk_2c[a1]->mVisible = 0;
-            mUnk_1c[a1]->SetAnimation(0xc);
-        } else if (v4 <= 0x18000) {
-            mUnk_2c[a1]->mVisible = 0;
-            mUnk_1c[a1]->SetAnimation(0xb);
+    if (value > 0) {
+        valueFx = value << 0xc;
+        maxFx = maxValue << 0xc;
+        ratio = (((s64) valueFx << 0xc) / maxFx);
+        barLength = ((((s64) ratio * 0x38000) + 0x800) >> 12);
+        if (ratio <= 0x333) {
+            mGaugeEndButtons[slot]->mVisible = FALSE;
+            mGaugeButtons[slot]->SetAnimation(0xd);
+        } else if (ratio <= 0x666) {
+            mGaugeEndButtons[slot]->mVisible = FALSE;
+            mGaugeButtons[slot]->SetAnimation(0xc);
+        } else if (barLength <= 0x18000) {
+            mGaugeEndButtons[slot]->mVisible = FALSE;
+            mGaugeButtons[slot]->SetAnimation(0xb);
         } else {
-            mUnk_1c[a1]->SetAnimation(0xb);
-            mUnk_2c[a1]->mVisible = 1;
+            mGaugeButtons[slot]->SetAnimation(0xb);
+            mGaugeEndButtons[slot]->mVisible = TRUE;
         }
-        mUnk_1c[a1]->mVisible = 1;
-        if (v4 < 0x18000) {
-            mUnk_2c[a1]->mVisible = 0;
-            v5 = mUnk_1c[a1];
-            v6 = v5->mY;
-            v5->mX = (v4 >> 0xc) + 0x10;
-            v5->mY = v6;
+        mGaugeButtons[slot]->mVisible = TRUE;
+        if (barLength < 0x18000) {
+            mGaugeEndButtons[slot]->mVisible = FALSE;
+            button = mGaugeButtons[slot];
+            buttonY = button->mY;
+            button->mX = (barLength >> 0xc) + 0x10;
+            button->mY = buttonY;
             return;
         }
-        v7 = mUnk_2c[a1];
-        v8 = v7->mY;
-        v7->mX = v4 + 0x10000 >> 0xc;
-        v7->mY = v8;
-        v9 = mUnk_1c[a1];
-        v10 = v9->mY;
-        v9->mX = 0x28;
-        v9->mY = v10;
+        endButton = mGaugeEndButtons[slot];
+        endY = endButton->mY;
+        endButton->mX = barLength + 0x10000 >> 0xc;
+        endButton->mY = endY;
+        gaugeButton = mGaugeButtons[slot];
+        gaugeY = gaugeButton->mY;
+        gaugeButton->mX = 0x28;
+        gaugeButton->mY = gaugeY;
         return;
     }
-    mUnk_1c[a1]->mVisible = 0;
-    mUnk_2c[a1]->mVisible = 0;
+    mGaugeButtons[slot]->mVisible = FALSE;
+    mGaugeEndButtons[slot]->mVisible = FALSE;
 }
 
-void CCommuFieldUpperNormal::func_0204da00() {
+void CCommuFieldUpperNormal::UpdateLinkLevelIcon() {
     if (gCommuData.mUseWireless == 0) {
-        mUnk_08->mVisible = 0;
+        mLinkLevelButton->mVisible = FALSE;
         return;
     }
-    if (!mUnk_08) {
+    if (!mLinkLevelButton) {
         return;
     }
-    mUnk_08->SetAnimation(GetLinkLevel());
+    mLinkLevelButton->SetAnimation(GetLinkLevel());
 }
 
-s32 CCommuFieldUpperNormal::func_0204da44() {
-    CCommuDataManager *v1;
+BOOL CCommuFieldUpperNormal::TryFinishIconLoads() {
+    CCommuDataManager *manager;
 
-    if (mUnk_148 == 0) {
-        return 1;
+    if (mPendingIconMask == 0) {
+        return TRUE;
     }
-    if (mUnk_29c->AdvanceSlotObjLoads() == 0) {
-        return 0;
+    if (mMenuManager->AdvanceSlotObjLoads() == 0) {
+        return FALSE;
     }
-    mUnk_149 = mUnk_149 | mUnk_148;
-    mUnk_148 = 0;
-    v1 = mUnk_04;
-    mUnk_144 = v1->GetConnectedMask();
-    return 1;
+    mLoadedIconMask = mLoadedIconMask | mPendingIconMask;
+    mPendingIconMask = 0;
+    manager = mCommuDataManager;
+    mLoadedConnectedMask = manager->GetConnectedMask();
+    return TRUE;
 }
 
-void CCommuFieldUpperNormal::func_0204daa0(s32 a1, s32 a2) {
-    MenuManager *v1;
-    void *v2;
-    void *v3;
-    s32 v4 = data_020a7d28[a1];
+void CCommuFieldUpperNormal::SetSlotIcons(s32 slot, s32 aid) {
+    MenuManager *menuManager;
+    void *pokemonFiles;
+    void *kindFiles;
+    s32 v4 = data_020a7d28[slot];
 
-    v1 = mUnk_29c;
-    if (a2 < 0) {
-        v1->SetExtObjVisible(1, data_020a7d58[a1], 0);
-        mUnk_29c->SetExtObjVisible(1, data_020a7d18[a1], 0);
-        mUnk_29c->ClearComponentCell(1, data_020a7d58[a1]);
-        mUnk_29c->ClearComponentCell(1, data_020a7d18[a1]);
+    menuManager = mMenuManager;
+    if (aid < 0) {
+        menuManager->SetExtObjVisible(1, gCommuPokemonIconIds[slot], FALSE);
+        mMenuManager->SetExtObjVisible(1, gCommuKindIconIds[slot], FALSE);
+        mMenuManager->ClearComponentCell(1, gCommuPokemonIconIds[slot]);
+        mMenuManager->ClearComponentCell(1, gCommuKindIconIds[slot]);
         return;
     }
-    v2 = mUnk_e0[a2];
-    if (v2 != 0) {
-        v1->SetExtObjAnimation(1, data_020a7d58[a1], v2, 0);
-        mUnk_29c->SetExtObjVisible(1, data_020a7d58[a1], 1);
-        mUnk_149 = mUnk_149 | (1 << a2);
+    pokemonFiles = mPokemonIconFiles[aid];
+    if (pokemonFiles != NULL) {
+        menuManager->SetExtObjAnimation(1, gCommuPokemonIconIds[slot], pokemonFiles, 0);
+        mMenuManager->SetExtObjVisible(1, gCommuPokemonIconIds[slot], 1);
+        mLoadedIconMask = mLoadedIconMask | (1 << aid);
     }
-    v3 = mUnk_f0[a2];
-    if (v3 == 0) {
+    kindFiles = mIconFiles[aid];
+    if (kindFiles == NULL) {
         return;
     }
-    mUnk_29c->SetExtObjAnimation(1, data_020a7d18[a1], v3, 0);
-    mUnk_29c->SetExtObjVisible(1, data_020a7d18[a1], 1);
-    mUnk_149 = mUnk_149 | (1 << a2);
+    mMenuManager->SetExtObjAnimation(1, gCommuKindIconIds[slot], kindFiles, 0);
+    mMenuManager->SetExtObjVisible(1, gCommuKindIconIds[slot], 1);
+    mLoadedIconMask = mLoadedIconMask | (1 << aid);
 }
 
-void CCommuFieldUpperNormal::func_0204dbd0() {
+void CCommuFieldUpperNormal::LoadTargetPokemonIcon() {
+    s32 fileOffset;
+
+    fileOffset =
+        (data_020bd37c.func_0205f25c(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mTargetPokemonId))->mUnk_3c << 2;
+    mIconFiles[4] = mMenuManager->LoadObjFilesAt(1, 0, fileOffset + 0xe7a, fileOffset + 0xe79, fileOffset + 0xe7b,
+                                                 fileOffset + 0xe7c, 0x1d1);
+}
+
+BOOL CCommuFieldUpperNormal::TryShowTargetIcon() {
+    if (mMenuManager->AdvanceSlotObjLoads() == 0) {
+        return FALSE;
+    }
+    mMenuManager->SetExtObjAnimation(1, 0x3a, mIconFiles[4], 0);
+    mMenuManager->SetExtObjVisible(1, 0x3a, 1);
+    mIconFiles[5] = (struct ObjFiles *) mMenuManager->GetExtObjX(1, 0x3a);
+    return TRUE;
+}
+
+void CCommuFieldUpperNormal::LoadPlayerIcons(s32 aid) {
     s32 v1;
-
-    v1 = (data_020bd37c.func_0205f25c(data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_08))->mUnk_3c << 2;
-    mUnk_f0[4] = mUnk_29c->LoadObjFilesAt(1, 0, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 0x1d1);
-}
-
-s32 CCommuFieldUpperNormal::func_0204dc60() {
-    if (mUnk_29c->AdvanceSlotObjLoads() == 0) {
-        return 0;
-    }
-    mUnk_29c->SetExtObjAnimation(1, 0x3a, mUnk_f0[4], 0);
-    mUnk_29c->SetExtObjVisible(1, 0x3a, 1);
-    mUnk_f0[5] = (struct ObjFiles *) mUnk_29c->GetExtObjX(1, 0x3a);
-    return 1;
-}
-
-void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
-    s32 v1;
-    CCommuDataManager *v3;
-    ObjFiles *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct Unk0205f25c *v11;
-    s32 v12;
-    ObjFiles *v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
+    CCommuDataManager *manager;
+    ObjFiles *kindFiles;
+    s32 kindCellId;
+    s32 kindAnimId;
+    s32 kindCharId;
+    s32 kindPaletteId;
+    struct Unk0205f25c *pokemon;
+    s32 iconNumber;
+    ObjFiles *pokemonFiles;
+    s32 cellId;
+    s32 animId;
+    s32 charId;
+    s32 paletteId;
+    s32 paletteSpec;
 
     v1 = 1;
-    s32 v2 = v1 << a1;
-    if ((v2 & mUnk_148) == 0) {
+    s32 aidBit = v1 << aid;
+    if ((aidBit & mPendingIconMask) == 0) {
         v1 = 0;
     }
-    v3 = mUnk_04;
+    manager = mCommuDataManager;
     if (v1 != 0) {
         return;
     }
-    struct CommuPlayer *v4 = &gCommuData.mPlayers[a1];
-    s32 v5 = v3->func_020443e8((s16) v4->mPokemonId);
-    if (v5 != mUnk_128[a1]) {
-        mUnk_148 = mUnk_148 | v2;
-        v6 = mUnk_f0[a1];
-        v7 = (v5 << 2) + 0x4a;
-        v8 = (v5 << 2) + 0xe49;
-        v9 = (v5 << 2) + 0xe4b;
-        v10 = (v5 << 2) + 0xe4c;
-        if (v6) {
-            v6->Unload();
+    struct CommuPlayer *player = &gCommuData.mPlayers[aid];
+    s32 kind = manager->func_020443e8((s16) player->mPokemonId);
+    if (kind != mKindIconNumbers[aid]) {
+        mPendingIconMask = mPendingIconMask | aidBit;
+        kindFiles = mIconFiles[aid];
+        kindCellId = (kind << 2) + 0x4a;
+        kindAnimId = (kind << 2) + 0xe49;
+        kindCharId = (kind << 2) + 0xe4b;
+        kindPaletteId = (kind << 2) + 0xe4c;
+        if (kindFiles) {
+            kindFiles->Unload();
         }
-        mUnk_f0[a1] = mUnk_29c->LoadObjFilesAt(1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
-        mUnk_128[a1] = v5;
+        mIconFiles[aid] = mMenuManager->LoadObjFilesAt(1, (aid << 2) + 1, kindCellId + 0xe00, kindAnimId, kindCharId,
+                                                       kindPaletteId, 0x172);
+        mKindIconNumbers[aid] = kind;
     }
-    v11 = data_020bd37c.func_0205f25c(v4->mPokemonId);
-    if (!v11) {
+    pokemon = data_020bd37c.func_0205f25c(player->mPokemonId);
+    if (!pokemon) {
         return;
     }
-    v12 = v11->mUnk_3c;
-    if (v12 == mUnk_118[a1]) {
+    iconNumber = pokemon->mUnk_3c;
+    if (iconNumber == mPokemonIconNumbers[aid]) {
         return;
     }
-    mUnk_148 = mUnk_148 | v2;
-    v13 = mUnk_e0[a1];
-    v14 = (v12 << 2) + 0x7a;
-    v15 = (v12 << 2) + 0xe79;
-    v16 = (v12 << 2) + 0xe7b;
-    v17 = (v12 << 2) + 0xe7c;
-    v18 = (a1 + 9 << 4) + 0x101;
-    if (v13) {
-        v13->Unload();
+    mPendingIconMask = mPendingIconMask | aidBit;
+    pokemonFiles = mPokemonIconFiles[aid];
+    cellId = (iconNumber << 2) + 0x7a;
+    animId = (iconNumber << 2) + 0xe79;
+    charId = (iconNumber << 2) + 0xe7b;
+    paletteId = (iconNumber << 2) + 0xe7c;
+    paletteSpec = (aid + 9 << 4) + 0x101;
+    if (pokemonFiles) {
+        pokemonFiles->Unload();
     }
-    mUnk_e0[a1] = mUnk_29c->LoadObjFilesAt(1, (a1 << 2) + 2, v14 + 0xe00, v15, v16, v17, v18);
-    mUnk_118[a1] = v12;
+    mPokemonIconFiles[aid] =
+        mMenuManager->LoadObjFilesAt(1, (aid << 2) + 2, cellId + 0xe00, animId, charId, paletteId, paletteSpec);
+    mPokemonIconNumbers[aid] = iconNumber;
 }
 
-void CCommuFieldUpperNormal::func_0204de5c(s32 a1) {
-    CCommuFieldUpperMap *v1;
+void CCommuFieldUpperNormal::LoadMapScreen(s32 fileId) {
+    CCommuFieldUpperMap *map;
 
-    if (a1 < 0) {
-        a1 = data_ov002_021260e0->mUnk_1f34;
+    if (fileId < 0) {
+        fileId = data_ov002_021260e0->mUnk_1f34;
     }
-    func_v13(a1);
-    mUnk_128[5] = 0;
-    v1 = mUnk_2f8;
-    v1->TryLocateScreen();
+    LoadMapScreenFile(fileId);
+    mKindIconNumbers[5] = 0;
+    map = mMap;
+    map->TryLocateScreen();
 }
 
-void CCommuFieldUpperNormal::func_v13(s32 a1) {
-    CCommuFieldUpperMap *v1;
+void CCommuFieldUpperNormal::LoadMapScreenFile(s32 fileId) {
+    CCommuFieldUpperMap *map;
 
-    v1 = mUnk_2f8;
-    if (!v1) {
+    map = mMap;
+    if (!map) {
         return;
     }
-    v1->LoadScreenFile(a1);
+    map->LoadScreenFile(fileId);
 }
 
-s32 func_0204decc(CCommuFieldUpperNormal *a0) {
-    return a0->func_v5();
+s32 LoadScreenWrapper(CCommuFieldUpperNormal *screen) {
+    return screen->LoadScreen();
 }
 
-void CCommuFieldUpperNormal::func_v12(s32 a1, s32 a2) {
-    CCommuFieldUpperMap *v1;
+void CCommuFieldUpperNormal::ScrollMap(s32 x, s32 y) {
+    CCommuFieldUpperMap *map;
 
-    mUnk_2fc = a1;
-    mUnk_300 = a2;
-    v1 = mUnk_2f8;
-    if (!v1) {
+    mMapX = x;
+    mMapY = y;
+    map = mMap;
+    if (!map) {
         return;
     }
-    v1->ScrollAndCopyView(mUnk_2fc, mUnk_300);
+    map->ScrollAndCopyView(mMapX, mMapY);
 }
 
-void CCommuFieldUpperNormal::func_0204df14(s32 a1, s32 a2, s32 a3) {
-    mUnk_2fc = a1;
-    mUnk_300 = a2;
+void CCommuFieldUpperNormal::SetMapPosition(s32 x, s32 y, s32 scale) {
+    mMapX = x;
+    mMapY = y;
 }
 
-s32 CCommuFieldUpperNormal::func_0204df20() {
+s32 CCommuFieldUpperNormal::GetMapScale() {
     return 8;
 }
 
-void CCommuFieldUpperNormal::func_0204df28() {
-    s32 v3;
+void CCommuFieldUpperNormal::ClearMarkers() {
+    s32 j;
 
-    for (s32 v1 = 0; v1 < 9; v1++) {
-        mUnk_70[v1].mUnk_00 = 0;
-        mUnk_70[v1].mUnk_02 = 0;
-        mUnk_70[v1].mUnk_04 = -1;
+    for (s32 i = 0; i < 9; i++) {
+        mExitMarkers[i].mX = 0;
+        mExitMarkers[i].mY = 0;
+        mExitMarkers[i].mKind = -1;
     }
-    mUnk_d8 = 0;
-    for (v3 = 0; v3 < 8; v3++) {
-        mUnk_a6[v3].mUnk_00 = 0;
-        mUnk_a6[v3].mUnk_02 = 0;
-        mUnk_a6[v3].mUnk_04 = -1;
-        mUnk_29c->SetButtonVisible(1, v3 + 0x2e, 0);
+    mExitMarkerCount = 0;
+    for (j = 0; j < 8; j++) {
+        mObjectMarkers[j].mX = 0;
+        mObjectMarkers[j].mY = 0;
+        mObjectMarkers[j].mKind = -1;
+        mMenuManager->SetButtonVisible(1, j + 0x2e, FALSE);
     }
-    mUnk_dc = 0;
+    mObjectMarkerCount = 0;
 }
 
-static inline s32 func_0204dfac_inline(u8 a0, s32 a1) {
+static inline s32 AssignSlotAids_inline(u8 a0, s32 a1) {
     return (a0 & (1 << a1)) ? 1 : 0;
 }
 
-void CCommuFieldUpperNormal::func_0204dfac() {
-    s32 v2;
-    s32 v3;
+void CCommuFieldUpperNormal::AssignSlotAids() {
+    s32 ownAid;
+    s32 ownMode;
     s32 j;
-    s32 v4;
-    CCommuDataManager *v1;
+    s32 order;
+    CCommuDataManager *manager;
     s32 i;
 
-    v1 = mUnk_04;
+    manager = mCommuDataManager;
     switch (gCommuData.mQuestState) {
         case 2:
         case 3:
             return;
     }
-    v2 = v1->GetAid();
-    mUnk_14c[0] = v2;
-    v3 = v1->GetPlayerMode(v2 & 0xff);
+    ownAid = manager->GetAid();
+    mSlotAids[0] = ownAid;
+    ownMode = manager->GetPlayerMode(ownAid & 0xff);
     for (j = 1; j < 4; j++) {
-        v4 = 1;
+        order = 1;
         for (i = 0; i < 4; i++) {
-            if (i == v2) {
+            if (i == ownAid) {
                 continue;
             }
-            if (v1->IsConnected(i) == 0) {
+            if (manager->IsConnected(i) == 0) {
                 continue;
             }
-            if (func_0204dfac_inline(mUnk_148, i)) {
+            if (AssignSlotAids_inline(mPendingIconMask, i)) {
                 continue;
             }
-            switch (v1->GetPlayerMode(i & 0xff)) {
+            switch (manager->GetPlayerMode(i & 0xff)) {
                 case 4:
                     if (gCommuData.mPlayers[i].mIsReceived == 0) {
                         continue;
@@ -996,7 +1004,7 @@ void CCommuFieldUpperNormal::func_0204dfac() {
                 case 7:
                     break;
                 default:
-                    switch (v3) {
+                    switch (ownMode) {
                         case 1:
                         case 2:
                         case 3:
@@ -1007,107 +1015,111 @@ void CCommuFieldUpperNormal::func_0204dfac() {
                     }
                     break;
             }
-            if (v4 == j) {
+            if (order == j) {
                 break;
             }
-            v4++;
+            order++;
         }
-        mUnk_14c[j] = i < 4 ? i : -1;
+        mSlotAids[j] = i < 4 ? i : -1;
     }
 }
 
-s32 CCommuFieldUpperNormal::func_0204e0f8(s32 a1) {
-    return mUnk_14c[a1 % 4];
+s32 CCommuFieldUpperNormal::GetSlotAid(s32 slot) {
+    return mSlotAids[slot % 4];
 }
 
-void CCommuFieldUpperNormal::func_0204e110(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+void CCommuFieldUpperNormal::ShowPlayerLevel(s32 aid, s32 componentId, s32 animationBase) {
+    s32 level;
 
-    mUnk_29c->SetButtonVisible(1, a2, 1);
-    v1 = gCommuData.mUnk_10a0[a1].mUnk_02;
-    if (v1 > 0x63) {
-        v1 = 0x63;
+    mMenuManager->SetButtonVisible(1, componentId, 1);
+    level = gCommuData.mUnk_10a0[aid].mUnk_02;
+    if (level > 0x63) {
+        level = 0x63;
     }
-    mUnk_29c->SetButtonAnimation(1, a2 + 1, v1 / 0xa + a3);
-    mUnk_29c->SetButtonVisible(1, a2 + 1, 1);
-    mUnk_29c->SetButtonAnimation(1, a2 + 2, v1 % 0xa + a3);
-    mUnk_29c->SetButtonVisible(1, a2 + 2, 1);
+    mMenuManager->SetButtonAnimation(1, componentId + 1, level / 0xa + animationBase);
+    mMenuManager->SetButtonVisible(1, componentId + 1, 1);
+    mMenuManager->SetButtonAnimation(1, componentId + 2, level % 0xa + animationBase);
+    mMenuManager->SetButtonVisible(1, componentId + 2, 1);
 }
 
-void CCommuFieldUpperNormal::func_0204e1cc(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CCommuFieldUpperNormal::PlacePlayerValueMarks(s32 aid, s32 componentId) {
+    s32 firstValue;
+    s32 secondValue;
+    s32 thirdValue;
+    s32 homeX;
 
-    v1 = func_020445a8(mUnk_04, a1);
-    v2 = func_020445c4(mUnk_04, a1);
-    v3 = func_020445e0(mUnk_04, a1);
-    v4 = mUnk_29c->mScreens[1].mCurrentMenu->FindComponent(a2)->mHomeX;
-    mUnk_29c->SetComponentPosition(1, a2, v4 + (v1 << 1), mUnk_29c->GetComponentY(1, a2));
-    mUnk_29c->SetButtonVisible(1, a2, 1);
-    mUnk_29c->SetComponentPosition(1, a2 + 1, v4 + (v2 << 1), mUnk_29c->GetComponentY(1, a2 + 1));
-    mUnk_29c->SetButtonVisible(1, a2 + 1, 1);
-    mUnk_29c->SetComponentPosition(1, a2 + 2, v4 + (v3 << 1), mUnk_29c->GetComponentY(1, a2 + 2));
-    mUnk_29c->SetButtonVisible(1, a2 + 2, 1);
+    firstValue = func_020445a8(mCommuDataManager, aid);
+    secondValue = func_020445c4(mCommuDataManager, aid);
+    thirdValue = func_020445e0(mCommuDataManager, aid);
+    homeX = mMenuManager->mScreens[1].mCurrentMenu->FindComponent(componentId)->mHomeX;
+    mMenuManager->SetComponentPosition(1, componentId, homeX + (firstValue << 1),
+                                       mMenuManager->GetComponentY(1, componentId));
+    mMenuManager->SetButtonVisible(1, componentId, 1);
+    mMenuManager->SetComponentPosition(1, componentId + 1, homeX + (secondValue << 1),
+                                       mMenuManager->GetComponentY(1, componentId + 1));
+    mMenuManager->SetButtonVisible(1, componentId + 1, 1);
+    mMenuManager->SetComponentPosition(1, componentId + 2, homeX + (thirdValue << 1),
+                                       mMenuManager->GetComponentY(1, componentId + 2));
+    mMenuManager->SetButtonVisible(1, componentId + 2, 1);
 }
 
-void CCommuFieldUpperNormal::func_0204e2d8(CCommuDataManager *a1) {
-    CommuPlayer *v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+void CCommuFieldUpperNormal::UpdateObjectMarkers(CCommuDataManager *manager) {
+    CommuPlayer *player;
+    s32 x;
+    s32 scale;
+    s32 originX;
+    s32 originY;
+    s32 i;
+    s32 actorIndex;
+    s32 mapX;
+    s32 mapY;
 
-    v1 = &gCommuData.mPlayers[a1->GetAid()];
-    s32 v2 = v1->mSavedY * 0x1000;
-    v3 = v1->mSavedX * 0x1000;
-    v4 = func_0204df20();
-    v5 = (v3 >> 0xc) / v4;
-    v6 = (v2 >> 0xc) / v4;
-    v7 = 0;
-    if (mUnk_dc <= 0) {
+    player = &gCommuData.mPlayers[manager->GetAid()];
+    s32 y = player->mSavedY * 0x1000;
+    x = player->mSavedX * 0x1000;
+    scale = GetMapScale();
+    originX = (x >> 0xc) / scale;
+    originY = (y >> 0xc) / scale;
+    i = 0;
+    if (mObjectMarkerCount <= 0) {
         return;
     }
     do {
-        v9 = mUnk_a6[v7].mUnk_04;
-        if (v9 == 0x1000 || (a1)->GetActorState(v9) != 0) {
-            v10 = data_020a7cd8 + ((s16) mUnk_a6[v7].mUnk_00 / v4 - v5) - 4;
-            v11 = data_020a7ccc + ((s16) mUnk_a6[v7].mUnk_02 / v4 - v6) - 4;
-            if (!(v10 > data_020a7ce0 - 4 && v10 < data_020a7cd4 && v11 > data_020a7cdc - 4 && v11 < data_020a7cd0)) {
-                mUnk_29c->SetButtonVisible(1, v7 + 0x2e, 0);
+        actorIndex = mObjectMarkers[i].mKind;
+        if (actorIndex == COMMU_MARKER_ALWAYS_SHOWN || (manager)->GetActorState(actorIndex) != 0) {
+            mapX = gCommuMapCenterX + ((s16) mObjectMarkers[i].mX / scale - originX) - 4;
+            mapY = gCommuMapCenterY + ((s16) mObjectMarkers[i].mY / scale - originY) - 4;
+            if (!(mapX > gCommuMapLeft - 4 && mapX < gCommuMapRight && mapY > gCommuMapTop - 4 &&
+                  mapY < gCommuMapBottom)) {
+                mMenuManager->SetButtonVisible(1, i + 0x2e, 0);
             } else {
-                mUnk_29c->SetButtonVisible(1, v7 + 0x2e, 1);
-                mUnk_29c->SetComponentPosition(1, v7 + 0x2e, v10, v11);
+                mMenuManager->SetButtonVisible(1, i + 0x2e, 1);
+                mMenuManager->SetComponentPosition(1, i + 0x2e, mapX, mapY);
             }
         }
-        v7++;
-    } while (v7 < mUnk_dc);
+        i++;
+    } while (i < mObjectMarkerCount);
 }
 
-void CCommuFieldUpperNormal::func_0204e45c(CCommuDataManager *a1) {
-    s32 v1;
-    s32 v2;
+void CCommuFieldUpperNormal::UpdateSharedCaptureMarks(CCommuDataManager *manager) {
+    s32 ownAid;
+    s32 target;
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        mUnk_29c->SetButtonVisible(1, i + 0x2b, 0);
+        mMenuManager->SetButtonVisible(1, i + 0x2b, 0);
     }
-    v1 = a1->GetAid();
-    if ((gCommuData.mPlayers[v1].mPlayerState.mState & 0x7f) != 4) {
+    ownAid = manager->GetAid();
+    if ((gCommuData.mPlayers[ownAid].mPlayerState.mState & 0x7f) != 4) {
         return;
     }
-    v2 = a1->GetCaptureTarget(v1);
-    if (v2 < 0) {
+    target = manager->GetCaptureTarget(ownAid);
+    if (target < 0) {
         return;
     }
     for (i = 1; i < 4; i++) {
-        if (v2 == a1->GetCaptureTarget(func_0204e0f8(i))) {
-            mUnk_29c->SetButtonVisible(1, i + 0x2a, 1);
+        if (target == manager->GetCaptureTarget(GetSlotAid(i))) {
+            mMenuManager->SetButtonVisible(1, i + 0x2a, 1);
         }
     }
 }

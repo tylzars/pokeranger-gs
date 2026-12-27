@@ -191,8 +191,8 @@ void CMultiPlayQuestStartScene::func_v22() {
     s32 a;
 
     SetCurrentHeap(1);
-    data_020bcf34.func_0204b884(0x24e7);
-    data_020bcf34.func_0204b880();
+    gCommuQuestTable.Load(0x24e7);
+    gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(v1);
     func_020624e4(0x111);
     func_020624e4(0x112);
@@ -205,7 +205,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     mUnk_10.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
     mUnk_10.SetComponentPosition(0, 5, 0x28, 0x39);
     mUnk_10.PrintLabelText(0, 5, mUnk_2398->GetMessage(0x10000f4, mUnk_23cc), 0x58, 0, 1, 1, 0);
-    s32 v2 = ((u16 *) data_020bcf34.func_0204b8b8(mUnk_23cc))[3];
+    s32 v2 = ((u16 *) gCommuQuestTable.GetQuest(mUnk_23cc))[3];
     s32 v3 = v2 / 100 * 60 + v2 % 100;
     mUnk_2428 = new CAnimatedTimeCounter(&mUnk_10, 0, 0, 1, 0, 2, 3, 0, v3, 60);
     mUnk_2428->func_ov026_020d1458();

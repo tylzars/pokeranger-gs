@@ -1,42 +1,42 @@
 #include "main/code_0204ac88.h"
 #include "main/code_0202271c.h"
 
-void UnkStruct_020bcf34::func_0204b880() {}
+void CommuQuestTable::NopCommuQuestTable() {}
 
-void UnkStruct_020bcf34::func_0204b884(s32 a1) {
-    gBinaryFileLoadManage->Load(&mUnk_00, a1, 0, 0);
+void CommuQuestTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(&mFile, fileId, 0, 0);
 }
 
-struct Unk0204b8b8 *UnkStruct_020bcf34::func_0204b8b8(s32 a1) {
-    return (struct Unk0204b8b8 *) mUnk_00.GetRow(a1);
+struct CommuQuest *CommuQuestTable::GetQuest(s32 questId) {
+    return (struct CommuQuest *) mFile.GetRow(questId);
 }
 
-s32 UnkStruct_020bcf34::func_0204b8c4(s32 a1, s32 a2) {
-    struct Unk0204b8b8 *v1;
-    s32 v3;
-    s32 v4;
+s32 CommuQuestTable::PickRankPokemonId(s32 questId, s32 timeRank) {
+    struct CommuQuest *quest;
+    s32 i;
+    s32 weight;
     u16 v5;
     s32 v7;
-    s32 v8;
-    u16 v9;
-    s32 v10;
+    s32 sum;
+    u16 roll;
+    s32 pick;
 
-    v1 = func_0204b8b8(a1);
-    s32 v2 = 0;
-    v3 = 0;
-    for (; v3 < 8; v3++) {
-        v4 = v1->mUnk_28[a2].mUnk_00[v3];
-        v2 += v4;
+    quest = GetQuest(questId);
+    s32 total = 0;
+    i = 0;
+    for (; i < 8; i++) {
+        weight = quest->mRankWeights[timeRank].mWeights[i];
+        total += weight;
     }
-    v9 = MATH_Rand16_i(&gRandContext, v2);
-    v8 = 0;
-    for (v10 = 0; v10 < 7; v10++) {
-        v8 += v1->mUnk_28[a2].mUnk_00[v10];
-        if (v9 < v8) {
+    roll = MATH_Rand16_i(&gRandContext, total);
+    sum = 0;
+    for (pick = 0; pick < 7; pick++) {
+        sum += quest->mRankWeights[timeRank].mWeights[pick];
+        if (roll < sum) {
             break;
         }
     }
-    return v1->mUnk_18[v10];
+    return quest->mRankPokemonIds[pick];
 }
 
-UnkStruct_020bcf34 data_020bcf34;
+CommuQuestTable gCommuQuestTable;

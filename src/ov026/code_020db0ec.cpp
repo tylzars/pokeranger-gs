@@ -104,8 +104,8 @@ void CMultiPlayQuestSelectScene::func_v22() {
 
     v1 = GetCurrentHeap();
     SetCurrentHeap(1);
-    data_020bcf34.func_0204b884(0x24e7);
-    data_020bcf34.func_0204b880();
+    gCommuQuestTable.Load(0x24e7);
+    gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(v1);
     func_020624e4(0xe5);
     mUnk_2398->FindOrLoad(0x10000f2);
@@ -183,7 +183,7 @@ void CMultiPlayQuestSelectScene::func_ov026_020db858(s32 a1) {
     s32 v2;
     s32 v3;
     MenuManager *v4;
-    struct Unk0204b8b8 *v5;
+    struct CommuQuest *v5;
     s32 v6;
     s32 v7;
     s32 v9;
@@ -216,11 +216,11 @@ void CMultiPlayQuestSelectScene::func_ov026_020db858(s32 a1) {
     }
     v4->ClearLabel(1, 4, 0);
     mUnk_10.PrintLabelText(1, 4, (mUnk_2398->GetMessage(0x10000f2, v3 + a1)), 0, 0, 0xb, 0, 0);
-    v5 = data_020bcf34.func_0204b8b8(a1);
-    v6 = v5->mUnk_06;
+    v5 = gCommuQuestTable.GetQuest(a1);
+    v6 = v5->mTimeLimit;
     mUnk_23e4.func_ov026_020d065c(v6 / 0x64, 0);
     mUnk_23fc.func_ov026_020d065c(v6 % 0x64, 0);
-    v7 = v5->mUnk_0c;
+    v7 = v5->mRating;
     v9 = (u32) v7 >> 1;
     v10 = v7 % 2 == 1;
     for (v8 = 0; v8 < v9; v8++) {

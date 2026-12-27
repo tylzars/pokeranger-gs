@@ -140,9 +140,9 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     }
     CPlayerMapLocation *v3 = mUnk_2184->mUnk_2218;
     v3->mUnk_520 = 0;
-    v3->mUnk_51c = b->mAreaMap.mUnk_08;
+    v3->mUnk_51c = b->mAreaMap.mAreaCount;
     v3->mUnk_51d = b->GetAid();
-    v3->mUnk_521 = b->mAreaMap.mUnk_03;
+    v3->mUnk_521 = b->mAreaMap.mLockedExitArea;
     mUnk_1f30 = a->mUnk_54;
     mUnk_1f34 = a->mUnk_50;
     func_ov002_020d4ae8(&v1);
@@ -220,16 +220,16 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         s32 v13 = gHeaps.mCurrentIndex;
         gHeaps.SetCurrent(1);
         CFieldActor *p = func_v11(-1);
-        mUnk_2434->func_0204c1c8();
-        mUnk_2434->func_0204c244();
-        mUnk_2434->func_0204c16c(p->GetPosition()->mX >> 12, p->GetPosition()->mY >> 12);
+        mUnk_2434->ReloadMapScreen();
+        mUnk_2434->SetupWindows();
+        mUnk_2434->ScrollMapTo(p->GetPosition()->mX >> 12, p->GetPosition()->mY >> 12);
         gHeaps.SetCurrent(v13);
     }
     func_02052d50();
     gBinaryFileLoadManage->Load(&mUnk_56a0, gCommuData.mQuestId + 0x464, 0, 0);
-    mUnk_569c->func_0204baec(&data_ov002_021260f0);
-    mUnk_569c->func_0204bbf4();
-    mUnk_569c->func_0204bb5c();
+    mUnk_569c->Init(&data_ov002_021260f0);
+    mUnk_569c->CreateActors();
+    mUnk_569c->RestoreShownIcons();
     mUnk_2184->func_0205a6a4(1, 0);
     gHeaps.GetHeap(2)->SetGroupId(0);
     mUnk_2184->mUnk_2228 = 1;
@@ -440,12 +440,12 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         }
         mUnk_237c->func_v6(a);
         if (mUnk_2434 != NULL) {
-            mUnk_2434->func_v5();
+            mUnk_2434->Update();
         }
         func_ov002_020d5920(a);
         if (mUnk_569c != NULL) {
-            mUnk_569c->func_0204bb00(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
-            mUnk_569c->func_v0(a);
+            mUnk_569c->SetPosition(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
+            mUnk_569c->Update(a);
         }
     }
     struct CPlayerGauge *v11 = mUnk_2184;
@@ -500,11 +500,11 @@ void CCommuContext::func_v5() {
     func_ov002_020d5b44();
     v4 = mUnk_2434;
     if (v4) {
-        v4->func_v6();
+        v4->Draw();
     }
     v5 = mUnk_569c;
     if (v5) {
-        func_0204bf30(v5);
+        DrawCommuIcons(v5);
     }
     v6 = mUnk_5698;
     v6->func_v3();
@@ -519,7 +519,7 @@ void CCommuContext::func_v17() {
     if (!v1) {
         return;
     }
-    v1->func_v8();
+    v1->UpdateBeforeVBlank();
 }
 
 void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
@@ -588,7 +588,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     s32 v4;
     s32 v3;
     s32 v2;
-    Unk0204b7b4 *v1;
+    CommuArea *v1;
     Unk02113de0 sp0;
 
     data_ov002_021298b0.func_ov002_020ec858();
@@ -597,19 +597,19 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     MIi_CpuClearFast(0, &sp0, sizeof(sp0));
     sp0.mUnk_7c = a3;
     sp0.mUnk_80 = a3->GetAid();
-    v1 = a3->mAreaMap.func_0204b7b4(a1);
+    v1 = a3->mAreaMap.GetArea(a1);
     sp0.mUnk_54 = a1;
     sp0.mUnk_56 = 1;
-    sp0.mUnk_57 = v1->mUnk_00;
-    sp0.mUnk_58 = v1->mUnk_01;
+    sp0.mUnk_57 = v1->mMapNumber;
+    sp0.mUnk_58 = v1->mMapSubNumber;
     sp0.mUnk_60 = v1->mUnk_08;
-    sp0.mUnk_62 = v1->mUnk_0c;
+    sp0.mUnk_62 = v1->mPlacementFileNumber;
     sp0.mUnk_64 = 0xffff;
     sp0.mUnk_66 = 0xffff;
     sp0.mUnk_68 = 0xffff;
     sp0.mUnk_6a = 0xffff;
     sp0.mUnk_59 = a2;
-    sp0.mUnk_50 = v1->mUnk_04;
+    sp0.mUnk_50 = v1->mScreenFileId;
     sp0.mUnk_72 = 0;
     sp0.mUnk_74 = 0;
     sp0.mUnk_5a = 0;
@@ -623,7 +623,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     }
     sp0.mUnk_44 = func_ov002_0210ea5c(sp0.mUnk_54, data_ov002_0212c5ac, a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
-    sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;
+    sp0.mUnk_48 = v1->mFirstActorIndex + 0x20000000;
     func_v9((Unk0203f4a8 *) &sp0);
     for (v5 = 0; v5 < 4; v5++) {
         if (a3->IsConnected(v5) != 0) {
@@ -716,7 +716,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     func_ov002_020d6408(a, 0x1fffe0, 1);
 
     CCommuDataManager *g = a->mUnk_7c;
-    g->mAreaMap.func_0204b7b4(a->mUnk_54);
+    g->mAreaMap.GetArea(a->mUnk_54);
     void *l = mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
     u8 k = mUnk_1f30;
     struct CommuPlayerState *q = &gCommuData.mPlayers[g->GetAid()].mPlayerState;
@@ -728,31 +728,31 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
         struct ActorData *r3 = data_ov002_021260f0.FindData(0x8a6, -1, 5);
 
         if (mUnk_2434 != NULL) {
-            mUnk_2434->func_0204c1e4();
+            mUnk_2434->ClearMarkers();
         }
         s32 n = 0;
         for (s32 i = 0; i < 9; i++) {
-            struct UnkS16x2 *t = &(g->mAreaMap.func_0204b7cc(mUnk_1f30, -1))[i];
+            struct UnkS16x2 *t = &(g->mAreaMap.GetExits(mUnk_1f30, -1))[i];
             struct ActorData *r;
             s32 type;
 
             switch (t->mUnk_00) {
-                case -1:
+                case COMMU_EXIT_NONE:
                     continue;
-                case -2:
+                case COMMU_EXIT_START:
                     r = r2;
                     type = 2;
                     break;
-                case -4:
+                case COMMU_EXIT_LOCKED:
                     r = r3;
                     type = 1;
                     break;
-                case -3:
+                case COMMU_EXIT_GOAL:
                     r = r3;
                     type = 3;
                     break;
                 default:
-                    if (a->mUnk_54 == g->mAreaMap.mUnk_05) {
+                    if (a->mUnk_54 == g->mAreaMap.mGoalArea) {
                         r = r3;
                         type = 1;
                     } else {
@@ -780,11 +780,11 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             p->func_v5(4, 0);
             ((UnkStruct_021100d8 *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
             if (mUnk_2434 != NULL) {
-                mUnk_2434->func_0204c1fc(n)->mUnk_00 = u->mUnk_00;
-                mUnk_2434->func_0204c1fc(n)->mUnk_02 = u->mUnk_02;
-                mUnk_2434->func_0204c1fc(n)->mUnk_04 = type;
+                mUnk_2434->GetExitMarker(n)->mX = u->mUnk_00;
+                mUnk_2434->GetExitMarker(n)->mY = u->mUnk_02;
+                mUnk_2434->GetExitMarker(n)->mKind = type;
                 n++;
-                mUnk_2434->func_0204c210(n);
+                mUnk_2434->SetExitMarkerCount(n);
             }
         }
     }
@@ -1105,7 +1105,7 @@ template <class T> static inline T *At_(T *p, s32 i) {
     return &p[i];
 }
 void CCommuContext::func_ov002_0210fa18() {
-    struct Unk0204b8b8 *v2;
+    struct CommuQuest *v2;
     s32 v3;
     CCommuDataManager *v1;
     s32 v4;
@@ -1115,8 +1115,8 @@ void CCommuContext::func_ov002_0210fa18() {
     s32 v9;
     CActor *v11;
     v1 = gCommuDataManager;
-    v2 = data_020bcf34.func_0204b8b8(gCommuData.mQuestId);
-    v3 = CountAndFindNewCatch(v1, v2->mUnk_08);
+    v2 = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+    v3 = CountAndFindNewCatch(v1, v2->mTargetPokemonId);
     v4 = gCommuData.mQuestCatchCount;
     if (gScreenFaders.IsFading(0) == 0) {
         if (gCommuData.mIsTimerStarted == 0) {
@@ -1134,18 +1134,18 @@ void CCommuContext::func_ov002_0210fa18() {
         }
     }
     v5 = v1->GetAid();
-    if (v1->mAreaMap.mUnk_03 != (GetPlayerState(v5)->mAreaAndIcons & 0xf)) {
+    if (v1->mAreaMap.mLockedExitArea != (GetPlayerState(v5)->mAreaAndIcons & 0xf)) {
         return;
     }
     v6 = &gCommuData.mPlayerStatuses[v5];
     v7 = mUnk_237c;
     if (!Has64_(&v6->mFlags, 1ULL << 48)) {
-        v9 = v2->mUnk_0a;
+        v9 = v2->mTargetCount;
         if (v4 >= v9) {
             *&v6->mFlags |= 1ULL << 48;
         }
     }
-    v11 = v7->GetActor(v1->mAreaMap.mUnk_04);
+    v11 = v7->GetActor(v1->mAreaMap.mLockedExitIndex);
     if (Has64_(&v6->mFlags, 1ULL << 48)) {
         v11->Enable();
         v11->func_v5(4, 0);
@@ -1223,7 +1223,7 @@ void CCommuContext::func_ov002_0210fc08() {
         v6 = &gCommuData.mPlayers[v2];
         if (!(v6->mUnk_210 & 1)) {
             v6->mUnk_210 |= 1;
-            func_ov002_0210ff64(data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_04, 0, 1);
+            func_ov002_0210ff64(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId, 0, 1);
             mUnk_2384 = 1;
             return;
         }

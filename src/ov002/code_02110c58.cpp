@@ -83,9 +83,9 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             v1->mMover.mGoal.mY = v6->mY;
             v7 = ((CCommuContext *) a1)->mUnk_2434;
             if (v7 != 0) {
-                v7->func_0204c1c8();
+                v7->ReloadMapScreen();
                 v8 = (int *) (v1->GetPosition());
-                v7->func_0204c16c(*v8 >> 0xc, v1->GetPosition()->mY >> 0xc);
+                v7->ScrollMapTo(*v8 >> 0xc, v1->GetPosition()->mY >> 0xc);
             }
             gBinaryFileLoadManage->SetAsync(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
             mUnk_10 = 3;

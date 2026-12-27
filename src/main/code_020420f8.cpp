@@ -19,7 +19,7 @@ s32 UnkStruct_020420f8::func_02042100() {
 }
 
 CCommuDataManager::CCommuDataManager() {
-    mAreaMap.mUnk_08 = 0;
+    mAreaMap.mAreaCount = 0;
     InitCommandSubgroups();
     InitCommandGroups();
     InitGroupModes();
@@ -185,12 +185,12 @@ void CCommuDataManager::UnpackPackets() {
                 gCommuData.mPlayerCommands[i].mArg = packet->mUnk_00.mCommandArg;
                 if (group == 1) {
                     s32 area = packet->mUnk_28_I.mPlayerState.mAreaAndIcons & 0xf;
-                    struct Unk0204b7b4 *areaInfo = mAreaMap.func_0204b7b4(area);
+                    struct CommuArea *areaInfo = mAreaMap.GetArea(area);
                     s32 j;
                     s32 actorIndex;
                     s32 actorCount;
-                    actorCount = areaInfo->mUnk_03;
-                    actorIndex = areaInfo->mUnk_02;
+                    actorCount = areaInfo->mActorCount;
+                    actorIndex = areaInfo->mFirstActorIndex;
                     for (j = 0; j < actorCount; j++, actorIndex++) {
                         u8 actorState = GetPackedValueTwin(packet->mUnk_28_I.mActorStates, actorIndex);
                         SetActorState(actorIndex, actorState);
@@ -943,7 +943,7 @@ static inline s32 *GetGroupPokemonId(s32 i) {
 s32 CountAndFindNewCatch(CCommuDataManager *manager, s32 pokemonId) {
     s32 count;
     s32 unmarked;
-    struct Unk0204b8b8 *quest;
+    struct CommuQuest *quest;
     s32 pokemonIndex;
 
     count = 0;
@@ -952,10 +952,11 @@ s32 CountAndFindNewCatch(CCommuDataManager *manager, s32 pokemonId) {
         gCommuData.mQuestCatchCount = count;
         return unmarked;
     }
-    quest = manager->mQuestTable->func_0204b8b8(gCommuData.mQuestId);
+    quest = manager->mQuestTable->GetQuest(gCommuData.mQuestId);
     for (pokemonIndex = 0; pokemonIndex < gCommuData.mAreaPokemonCount; pokemonIndex++) {
         if (IsCaughtBit(pokemonIndex)) {
-            if (quest->mUnk_16 == 0 || quest->mUnk_16 == (u16) ((GetAreaPokemon(pokemonIndex)->mX >> 0xe) & 3)) {
+            if (quest->mTargetKind == 0 ||
+                quest->mTargetKind == (u16) ((GetAreaPokemon(pokemonIndex)->mX >> 0xe) & 3)) {
                 if (pokemonId == 0 || pokemonId == *GetGroupPokemonId(pokemonIndex)) {
                     if (HasQuestMark(manager, pokemonIndex) == 0) {
                         unmarked = pokemonIndex;
@@ -1110,7 +1111,7 @@ s32 CCommuDataManager::ClaimQuestCountMet() {
     if (HasQuestMark(this, 0x20) != 0) {
         return 0;
     }
-    if ((count = gCommuData.mQuestCatchCount) < (mQuestTable->func_0204b8b8(gCommuData.mQuestId)->mUnk_0a)) {
+    if ((count = gCommuData.mQuestCatchCount) < (mQuestTable->GetQuest(gCommuData.mQuestId)->mTargetCount)) {
         return 0;
     }
     SetQuestMark(0x20);
