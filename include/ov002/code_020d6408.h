@@ -16,10 +16,10 @@
 #include "main/code_0202271c.h"
 
 extern const s32 gPokemonScriptNumbers[];
-extern UnkStruct_020f80d0 data_ov002_02129914;
+extern FieldCollisionList gTargetBlockCollisions;
 extern CFieldContext *gFieldContext;
-extern struct Unkov002_02129918 data_ov002_02129918;
-extern UnkStruct_020f80d0 data_ov002_0212991c;
+extern struct FieldCollisionListTwin gTargetAreaCollisions;
+extern FieldCollisionList gNpcCollisions;
 
 void operator delete(void *a) throw();
 s32 RandomBelow(s32 a);

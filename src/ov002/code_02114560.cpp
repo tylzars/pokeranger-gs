@@ -544,7 +544,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
 
     struct PokeParam *h = gPokeParamTable.GetEntry(d);
 
-    f->func_ov002_020f9d0c(h->mBodyX, h->mBodyY, h->mBodyWidth, h->mBodyHeight);
+    f->SetTouchRect(h->mBodyX, h->mBodyY, h->mBodyWidth, h->mBodyHeight);
     f->mPokeParam = h;
     f->mHeightMotion.mBaseHeight = h->mBaseHeight << 12;
     f->func_ov002_020e71a8_inline((h->mShadowScale << 12) / 64);

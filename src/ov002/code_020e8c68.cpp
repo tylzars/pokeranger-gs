@@ -77,9 +77,9 @@ void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
             player->mUnk_7f8 = 0xe00;
         }
         if (player->HasAnim(player->mUnk_84c) != 0) {
-            player->func_ov002_0210026c(context->mUnk_1df4, &goal, player->mUnk_84c, 1, 1);
+            player->func_ov002_0210026c(context->mMapCollision, &goal, player->mUnk_84c, 1, 1);
         } else {
-            player->func_ov002_0210026c(context->mUnk_1df4, &goal, 1, 1, 1);
+            player->func_ov002_0210026c(context->mMapCollision, &goal, 1, 1, 1);
         }
         player->mUnk_7f4 = 3;
     }

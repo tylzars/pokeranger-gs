@@ -105,7 +105,7 @@ struct Unkov002_0211e6b8 {
 s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     CFieldPokemon *v1 = a0->mUnk_00;
     CActor *target = func_ov002_0211da90(a0->mUnk_04);
-    Vec2 *pos = &v1->mUnk_7f4;
+    Vec2 *pos = &v1->mRoamCenter;
     Vec2 *to = target->GetPosition();
     s32 dist = ComputeApproxLength(to->mX - pos->mX, to->mY - pos->mY);
     return dist < v1->mPokeParam->mTargetRadius << 0xc;
@@ -176,13 +176,13 @@ s32 func_ov002_0211e80c(struct Unkov002_0211e80c *a0) {
 
     v1 = a0->mUnk_00;
     v3 = a0->mUnk_04;
-    Vec2 *pos = &v1->mUnk_7f4;
+    Vec2 *pos = &v1->mRoamCenter;
     v1->func_v5(2, 0);
     v1->SetFacingMode(1, 0);
     v1->StartMoveBySpeed(pos, v3);
     v1->mUnk_bac.mX = pos->mX;
     v1->mUnk_bac.mY = pos->mY;
-    v1->mUnk_80c = 2;
+    v1->mMoveCommand = 2;
     v1->func_v48(2);
     return 0;
 }
@@ -236,7 +236,7 @@ s32 func_ov002_0211e948(struct Unkov002_0211e948Y *a0) {
 }
 
 s32 func_ov002_0211e958(CFieldPokemon **a0) {
-    ((*a0))->func_ov002_020fa110();
+    ((*a0))->StartPokemonStream();
     return 0;
 }
 
@@ -255,7 +255,7 @@ void func_ov002_0211e9a4(s32 *a0) {
 }
 
 s32 func_ov002_0211e9b8(CFieldPokemon **a0) {
-    return (*a0)->mUnk_85f;
+    return (*a0)->mBehaviorIndex;
 }
 
 void func_ov002_0211e9c8(CFieldPokemon **a0) {
@@ -304,7 +304,7 @@ s32 func_ov002_0211ead4(CFieldPokemon **a0) {
     CFieldPokemon *v1;
 
     v1 = *a0;
-    v1->func_ov002_020fa070((u8) v1->mUnk_85f);
+    v1->ShowIconForCode((u8) v1->mBehaviorIndex);
     return 0;
 }
 
@@ -318,7 +318,7 @@ s32 func_ov002_0211eaec(struct Unkov002_0211eaecY *a0) {
 }
 
 s32 func_ov002_0211eb10(struct Unkov002_0211eb10Y *a0) {
-    a0->mUnk_00->mUnk_844 = a0->mUnk_04;
+    a0->mUnk_00->mShownMoveState = a0->mUnk_04;
     return 0;
 }
 
@@ -427,7 +427,7 @@ s32 func_ov002_0211ed1c(void) {
 
     v1 = gFieldTargetClearState.mTargetObject;
     if (v1 != 0) {
-        ((gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c)))->func_ov002_020fa110();
+        ((gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c)))->StartPokemonStream();
     }
     return 0;
 }

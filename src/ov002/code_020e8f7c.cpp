@@ -114,7 +114,7 @@ void CFieldEnemyPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon
     if (!pokemon->mEnabled) {
         return;
     }
-    if (pokemon->func_v38() == 0) {
+    if (pokemon->IsShown() == 0) {
         return;
     }
     context->ClearActorOutlines();
@@ -128,7 +128,7 @@ void CFieldEnemyPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon
     gFieldTouchManage.SetExclusiveTouchable(&pokemon->mTouchable);
 }
 
-s32 CFieldPokemon::func_v38() {
+s32 CFieldPokemon::IsShown() {
     return (s8) mEnabled;
 }
 

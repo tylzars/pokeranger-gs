@@ -54,14 +54,14 @@ s32 CFieldTargetObjectStayRock::SetState(s32 newState, s32 seqArcIndex) {
     switch (mState) {
         case 0:
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 |= 2;
+                mBlockShape.mUnk_18 |= FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = TRUE;
             return changed;
         case 1:
         case 2:
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 &= ~2;
+                mBlockShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = FALSE;
             return changed;

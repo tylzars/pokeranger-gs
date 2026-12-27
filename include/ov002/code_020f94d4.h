@@ -3,7 +3,7 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-class UnkStruct_020f8854;
+class FieldMapCollision;
 
-s32 func_ov002_020f95cc(UnkStruct_020f8854 *a0, struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3, s32 a4, s32 *a5,
-                        struct Vec2 *a6);
+BOOL IntersectCircleFraction(FieldMapCollision *collision, struct Vec2 *origin, struct Vec2 *direction,
+                             struct Vec2 *center, s32 radius, s32 *outFraction, struct Vec2 *outPoint);

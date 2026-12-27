@@ -13,288 +13,295 @@
 #include "ov002/code_020d6408.h"
 #include "fx_mtx44.h"
 
-UnkStruct_020f8854::~UnkStruct_020f8854() {
+FieldMapCollision::~FieldMapCollision() {
     if (mUnk_34) {
         delete[] mUnk_34;
-        mUnk_34 = 0;
+        mUnk_34 = NULL;
     }
     if (mUnk_30) {
         delete[] mUnk_30;
-        mUnk_30 = 0;
+        mUnk_30 = NULL;
     }
-    if (mUnk_0c) {
-        delete[] mUnk_0c;
-        mUnk_0c = 0;
+    if (mLineData) {
+        delete[] mLineData;
+        mLineData = NULL;
     }
 }
 
-static inline s32 func_ov002_020f88ac_inline(s32 a, s32 b) {
+static inline s32 SweepCircle_inline(s32 a, s32 b) {
     return ((s64) a << 12) / b;
 }
 
-static inline void func_ov002_020f88ac_inline3(Vec2 &c, s32 a, s32 b) {
+static inline void SweepCircle_inline3(Vec2 &c, s32 a, s32 b) {
     c.mX = a;
     c.mY = b;
 }
 
-static inline void func_ov002_020f88ac_inline4(Vec2 &c, const Vec2 &a, const Vec2 &b) {
+static inline void SweepCircle_inline4(Vec2 &c, const Vec2 &a, const Vec2 &b) {
     c.mX = a.mX - b.mX;
     c.mY = a.mY - b.mY;
 }
 
-static inline void func_ov002_020f88ac_inline5(Vec2 &c, const Vec2 &a, s32 b) {
+static inline void SweepCircle_inline5(Vec2 &c, const Vec2 &a, s32 b) {
     c.mX = MUL_FIXED12_ROUNDED(a.mX, b);
     c.mY = MUL_FIXED12_ROUNDED(a.mY, b);
 }
 
-static inline void func_ov002_020f88ac_inline6(Vec2 &c, const Vec2 &a, const Vec2 &b) {
+static inline void SweepCircle_inline6(Vec2 &c, const Vec2 &a, const Vec2 &b) {
     c.mX = a.mX + b.mX;
     c.mY = a.mY + b.mY;
 }
 
-static inline void func_ov002_020f88ac_inline7(Vec2 &c, const Vec2 &a) {
+static inline void SweepCircle_inline7(Vec2 &c, const Vec2 &a) {
     c = a;
 }
 
-static inline s32 func_ov002_020f88ac_inline8(s32 a, s32 b, s32 c, s32 d) {
+static inline s32 SweepCircle_inline8(s32 a, s32 b, s32 c, s32 d) {
     return FX_Mul(a, -d) + FX_Mul(b, c);
 }
 
-BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Vec2 *a, const Vec2 *b, s32 c, s32 d, Vec2 *e, s32 *f, Vec2 *g,
-                                             s32 h) {
-    struct UnkU16x2 *v1[64];
-    s32 v2[64];
-    struct Unk020f88acC v3;
-    Vec2 v4;
-    Vec2 v5;
-    s32 v6;
-    s32 t;
-    s32 m;
+BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 radius, s32 sweepFlags,
+                                    Vec2 *outPosition, s32 *outFraction, Vec2 *outNormal, s32 maxSlides) {
+    struct UnkU16x2 *cells[64];
+    s32 cellCursors[64];
+    struct FieldCollisionSegment move;
+    Vec2 endPosition;
+    Vec2 hitNormal;
+    BOOL hasHit;
+    s32 hitFraction;
+    s32 maxLineLevel;
     s32 i;
+// Moves a circle from start toward target, sliding along what it meets at most maxSlides times.
 
-    if (a->mX == b->mX && a->mY == b->mY) {
+    if (start->mX == target->mX && start->mY == target->mY) {
         return FALSE;
     }
-    m = 3;
-    if (d & 1) {
-        m = 1;
-    } else if (d & 2) {
-        m = 2;
+    maxLineLevel = 3;
+    if (sweepFlags & FIELD_SWEEP_MAX_LEVEL_1) {
+        maxLineLevel = 1;
+    } else if (sweepFlags & FIELD_SWEEP_MAX_LEVEL_2) {
+        maxLineLevel = 2;
     }
-    Vec2 v7 = *b;
-    v6 = 0;
-    t = 0x7fffffff;
-    data_ov002_02129914.func_ov002_020f8558();
-    data_ov002_0212991c.func_ov002_020f8558();
-    for (i = 0; i < h; i++) {
-        s32 x0, x1, y0, y1;
-        s32 v8;
-        func_ov002_020f88ac_inline7(v4, v7);
-        if (a->mX <= v7.mX) {
-            x0 = a->mX - c;
-            x1 = v7.mX + c;
+    Vec2 moveTarget = *target;
+    hasHit = FALSE;
+    hitFraction = 0x7fffffff;
+    gTargetBlockCollisions.ClearHitFlags();
+    gNpcCollisions.ClearHitFlags();
+    for (i = 0; i < maxSlides; i++) {
+        s32 boxLeft, boxRight, boxTop, boxBottom;
+        s32 cellCount;
+        SweepCircle_inline7(endPosition, moveTarget);
+        if (start->mX <= moveTarget.mX) {
+            boxLeft = start->mX - radius;
+            boxRight = moveTarget.mX + radius;
         } else {
-            x0 = v7.mX - c;
-            x1 = a->mX + c;
+            boxLeft = moveTarget.mX - radius;
+            boxRight = start->mX + radius;
         }
-        if (a->mY <= v7.mY) {
-            y0 = a->mY - c;
-            y1 = v7.mY + c;
+        if (start->mY <= moveTarget.mY) {
+            boxTop = start->mY - radius;
+            boxBottom = moveTarget.mY + radius;
         } else {
-            y0 = v7.mY - c;
-            y1 = a->mY + c;
+            boxTop = moveTarget.mY - radius;
+            boxBottom = start->mY + radius;
         }
-        mUnk_1c = x0 >> mUnk_00->mUnk_08 >> 12;
-        mUnk_24 = y0 >> mUnk_00->mUnk_08 >> 12;
-        mUnk_20 = x1 >> mUnk_00->mUnk_08 >> 12;
-        mUnk_28 = y1 >> mUnk_00->mUnk_08 >> 12;
-        t = 0x7fffffff;
-        v8 = 0;
-        for (s32 y = mUnk_24; y <= mUnk_28; y++) {
-            for (s32 x = mUnk_1c; x <= mUnk_20; x++) {
-                s32 k = func_ov002_020f97a4(x, y);
-                if (mUnk_00->mUnk_1c->mUnk_0c[k].mUnk_00 != 0) {
-                    v1[v8] = &mUnk_00->mUnk_1c->mUnk_0c[k];
-                    v2[v8] = v1[v8]->mUnk_02;
-                    v8++;
+        mMinCellX = boxLeft >> mData->mCellShift >> 12;
+        mMinCellY = boxTop >> mData->mCellShift >> 12;
+        mMaxCellX = boxRight >> mData->mCellShift >> 12;
+        mMaxCellY = boxBottom >> mData->mCellShift >> 12;
+        hitFraction = 0x7fffffff;
+        cellCount = 0;
+        for (s32 y = mMinCellY; y <= mMaxCellY; y++) {
+            for (s32 x = mMinCellX; x <= mMaxCellX; x++) {
+                s32 cellIndex = GetCellIndex(x, y);
+                if (mData->mGrid->mCells[cellIndex].mUnk_00 != 0) {
+                    cells[cellCount] = &mData->mGrid->mCells[cellIndex];
+                    cellCursors[cellCount] = cells[cellCount]->mUnk_02;
+                    cellCount++;
                 }
             }
         }
-        Vec2 v9;
-        func_ov002_020f88ac_inline4(v9, v7, *a);
-        if (v8 > 0) {
-            u16 *v10 = mUnk_00->mUnk_1c->mUnk_14;
+        Vec2 movement;
+        SweepCircle_inline4(movement, moveTarget, *start);
+        if (cellCount > 0) {
+            u16 *lineIndices = mData->mGrid->mLineIndices;
             while (TRUE) {
-                u32 v11 = 0xffff;
-                for (s32 j = 0; j < v8; j++) {
-                    if (v2[j] < v1[j]->mUnk_02 + v1[j]->mUnk_00) {
-                        if (v10[v2[j]] < v11) {
-                            v11 = v10[v2[j]];
+                u32 lineIndex = 0xffff;
+                for (s32 j = 0; j < cellCount; j++) {
+                    if (cellCursors[j] < cells[j]->mUnk_02 + cells[j]->mUnk_00) {
+                        if (lineIndices[cellCursors[j]] < lineIndex) {
+                            lineIndex = lineIndices[cellCursors[j]];
                         }
                     }
                 }
-                if (v11 == 0xffff) {
-                    if (t != 0x7fffffff) {
+                if (lineIndex == 0xffff) {
+                    if (hitFraction != 0x7fffffff) {
                         Vec2 u;
-                        func_ov002_020f88ac_inline5(u, v9, t);
-                        func_ov002_020f88ac_inline6(u, *a, u);
-                        v4 = u;
+                        SweepCircle_inline5(u, movement, hitFraction);
+                        SweepCircle_inline6(u, *start, u);
+                        endPosition = u;
                     }
                     break;
                 }
-                for (s32 j = 0; j < v8; j++) {
-                    if (v11 == v10[v2[j]]) {
-                        v2[j]++;
+                for (s32 j = 0; j < cellCount; j++) {
+                    if (lineIndex == lineIndices[cellCursors[j]]) {
+                        cellCursors[j]++;
                     }
                 }
-                struct UnkU16x3 *v12 = &mUnk_00->mUnk_18[v11];
-                if (v12->mUnk_04 > m) {
+                struct UnkU16x3 *line = &mData->mLines[lineIndex];
+                if (line->mUnk_04 > maxLineLevel) {
                     continue;
                 }
-                struct UnkU16x2 *v13 = &mUnk_00->mUnk_10[v12->mUnk_00];
-                struct UnkU16x2 *v14 = &mUnk_00->mUnk_10[v12->mUnk_02];
-                struct Unk020f88acH *v15 = &mUnk_0c[v11];
-                s32 v16 = v15->mUnk_0c;
-                s32 v17 = FX_Mul(v15->mUnk_00.mX, a->mX) + FX_Mul(v15->mUnk_00.mY, a->mY) - v15->mUnk_08;
-                if (v17 <= c) {
-                    if (v17 < 0) {
+                struct UnkU16x2 *startPoint = &mData->mPoints[line->mUnk_00];
+                struct UnkU16x2 *endPoint = &mData->mPoints[line->mUnk_02];
+                struct FieldCollisionLine *lineData = &mLineData[lineIndex];
+                s32 lineLength = lineData->mLength;
+                s32 distance = FX_Mul(lineData->mNormal.mX, start->mX) + FX_Mul(lineData->mNormal.mY, start->mY) -
+                               lineData->mNormalOffset;
+                if (distance <= radius) {
+                    if (distance < 0) {
                         continue;
                     }
-                    if (FX_Mul(v15->mUnk_00.mX, v9.mX) + FX_Mul(v15->mUnk_00.mY, v9.mY) >= -4) {
+                    if (FX_Mul(lineData->mNormal.mX, movement.mX) + FX_Mul(lineData->mNormal.mY, movement.mY) >= -4) {
                         continue;
                     }
-                    s32 s = func_ov002_020f88ac_inline8(a->mX - (v13->mUnk_00 << 12), a->mY - (v13->mUnk_02 << 12),
-                                                        v15->mUnk_00.mX, v15->mUnk_00.mY);
-                    if (s >= 0 && s <= v16) {
-                        t = 0;
-                        v5.mX = v15->mUnk_00.mX;
-                        v5.mY = v15->mUnk_00.mY;
-                    } else if (s < 0 && s >= -c) {
-                        Vec2 p;
-                        s32 v24;
-                        Vec2 v23;
-                        func_ov002_020f88ac_inline3(p, v13->mUnk_00 << 12, v13->mUnk_02 << 12);
-                        if (func_ov002_020f94d4(&p, (Vec2 *) a, c, &v9, &v24, &v23)) {
-                            if (v24 < t) {
-                                t = v24;
-                                v5 = v23;
+                    s32 alongLine = SweepCircle_inline8(start->mX - (startPoint->mUnk_00 << 12),
+                                                        start->mY - (startPoint->mUnk_02 << 12), lineData->mNormal.mX,
+                                                        lineData->mNormal.mY);
+                    if (alongLine >= 0 && alongLine <= lineLength) {
+                        hitFraction = 0;
+                        hitNormal.mX = lineData->mNormal.mX;
+                        hitNormal.mY = lineData->mNormal.mY;
+                    } else if (alongLine < 0 && alongLine >= -radius) {
+                        Vec2 cornerA;
+                        s32 fractionA;
+                        Vec2 normalA;
+                        SweepCircle_inline3(cornerA, startPoint->mUnk_00 << 12, startPoint->mUnk_02 << 12);
+                        if (SweepCircleToPoint(&cornerA, (Vec2 *) start, radius, &movement, &fractionA, &normalA)) {
+                            if (fractionA < hitFraction) {
+                                hitFraction = fractionA;
+                                hitNormal = normalA;
                             }
                         }
-                    } else if (s > v16 && s <= v16 + c) {
-                        Vec2 p;
-                        s32 v24;
-                        Vec2 v23;
-                        func_ov002_020f88ac_inline3(p, v14->mUnk_00 << 12, v14->mUnk_02 << 12);
-                        if (func_ov002_020f94d4(&p, (Vec2 *) a, c, &v9, &v24, &v23)) {
-                            if (v24 < t) {
-                                t = v24;
-                                v5 = v23;
+                    } else if (alongLine > lineLength && alongLine <= lineLength + radius) {
+                        Vec2 cornerB;
+                        s32 fractionB;
+                        Vec2 normalB;
+                        SweepCircle_inline3(cornerB, endPoint->mUnk_00 << 12, endPoint->mUnk_02 << 12);
+                        if (SweepCircleToPoint(&cornerB, (Vec2 *) start, radius, &movement, &fractionB, &normalB)) {
+                            if (fractionB < hitFraction) {
+                                hitFraction = fractionB;
+                                hitNormal = normalB;
                             }
                         }
                     }
                 } else {
-                    s32 q = FX_Mul(v15->mUnk_00.mX, v9.mX) + FX_Mul(v15->mUnk_00.mY, v9.mY);
-                    if (q >= -4) {
+                    s32 approach =
+                        FX_Mul(lineData->mNormal.mX, movement.mX) + FX_Mul(lineData->mNormal.mY, movement.mY);
+                    if (approach >= -4) {
                         continue;
                     }
-                    s32 v25 = func_ov002_020f88ac_inline(c - v17, q);
-                    if (v25 > 0x1000) {
+                    s32 lineFraction = SweepCircle_inline(radius - distance, approach);
+                    if (lineFraction > 0x1000) {
                         continue;
                     }
-                    s32 s = func_ov002_020f88ac_inline8(a->mX + FX_Mul(v25, v9.mX) - (v13->mUnk_00 << 12),
-                                                        a->mY + FX_Mul(v25, v9.mY) - (v13->mUnk_02 << 12),
-                                                        v15->mUnk_00.mX, v15->mUnk_00.mY);
-                    if (s >= 0 && s <= v16) {
-                        if (v25 < t) {
-                            t = v25;
-                            v5 = v15->mUnk_00;
+                    s32 contactAlong =
+                        SweepCircle_inline8(start->mX + FX_Mul(lineFraction, movement.mX) - (startPoint->mUnk_00 << 12),
+                                            start->mY + FX_Mul(lineFraction, movement.mY) - (startPoint->mUnk_02 << 12),
+                                            lineData->mNormal.mX, lineData->mNormal.mY);
+                    if (contactAlong >= 0 && contactAlong <= lineLength) {
+                        if (lineFraction < hitFraction) {
+                            hitFraction = lineFraction;
+                            hitNormal = lineData->mNormal;
                         }
-                    } else if (s < 0 && s >= -c) {
-                        Vec2 p;
-                        s32 v24;
-                        Vec2 v23;
-                        func_ov002_020f88ac_inline3(p, v13->mUnk_00 << 12, v13->mUnk_02 << 12);
-                        if (func_ov002_020f94d4(&p, (Vec2 *) a, c, &v9, &v24, &v23)) {
-                            if (v24 < t) {
-                                t = v24;
-                                v5 = v23;
+                    } else if (contactAlong < 0 && contactAlong >= -radius) {
+                        Vec2 cornerC;
+                        s32 fractionC;
+                        Vec2 normalC;
+                        SweepCircle_inline3(cornerC, startPoint->mUnk_00 << 12, startPoint->mUnk_02 << 12);
+                        if (SweepCircleToPoint(&cornerC, (Vec2 *) start, radius, &movement, &fractionC, &normalC)) {
+                            if (fractionC < hitFraction) {
+                                hitFraction = fractionC;
+                                hitNormal = normalC;
                             }
                         }
-                    } else if (s > v16 && s <= v16 + c) {
-                        Vec2 p;
-                        s32 v24;
-                        Vec2 v23;
-                        func_ov002_020f88ac_inline3(p, v14->mUnk_00 << 12, v14->mUnk_02 << 12);
-                        if (func_ov002_020f94d4(&p, (Vec2 *) a, c, &v9, &v24, &v23)) {
-                            if (v24 < t) {
-                                t = v24;
-                                v5 = v23;
+                    } else if (contactAlong > lineLength && contactAlong <= lineLength + radius) {
+                        Vec2 cornerD;
+                        s32 fractionD;
+                        Vec2 normalD;
+                        SweepCircle_inline3(cornerD, endPoint->mUnk_00 << 12, endPoint->mUnk_02 << 12);
+                        if (SweepCircleToPoint(&cornerD, (Vec2 *) start, radius, &movement, &fractionD, &normalD)) {
+                            if (fractionD < hitFraction) {
+                                hitFraction = fractionD;
+                                hitNormal = normalD;
                             }
                         }
                     }
                 }
             }
         }
-        Vec2 v20;
-        Vec2 v21;
-        s32 v22;
-        v3.mUnk_00 = *a;
-        v3.mUnk_08 = v4;
-        if (data_ov002_02129914.func_ov002_020f80d0((UnkS32x4 *) &v3, c, 0, &v20, (UnkS32x4 *) &v21, &v22)) {
-            if (v22 < t) {
+        Vec2 shapePosition;
+        Vec2 shapeNormal;
+        s32 shapeFraction;
+        move.mStart = *start;
+        move.mEnd = endPosition;
+        if (gTargetBlockCollisions.CollideCircle((UnkS32x4 *) &move, radius, 0, &shapePosition,
+                                                 (UnkS32x4 *) &shapeNormal, &shapeFraction)) {
+            if (shapeFraction < hitFraction) {
                 Vec2 w;
                 Vec2 u;
-                func_ov002_020f88ac_inline4(w, v3.mUnk_08, v3.mUnk_00);
-                func_ov002_020f88ac_inline5(u, w, v22);
-                func_ov002_020f88ac_inline6(u, *a, u);
-                v4 = u;
-                t = v22;
-                func_ov002_020f88ac_inline7(v5, v21);
+                SweepCircle_inline4(w, move.mEnd, move.mStart);
+                SweepCircle_inline5(u, w, shapeFraction);
+                SweepCircle_inline6(u, *start, u);
+                endPosition = u;
+                hitFraction = shapeFraction;
+                SweepCircle_inline7(hitNormal, shapeNormal);
             }
         }
-        v3.mUnk_08 = v4;
-        if (d & 4) {
-            if (data_ov002_0212991c.func_ov002_020f80d0((UnkS32x4 *) &v3, c, 0, &v20, (UnkS32x4 *) &v21, &v22)) {
-                if (v22 < t) {
+        move.mEnd = endPosition;
+        if (sweepFlags & FIELD_SWEEP_NPC_SHAPES) {
+            if (gNpcCollisions.CollideCircle((UnkS32x4 *) &move, radius, 0, &shapePosition, (UnkS32x4 *) &shapeNormal,
+                                             &shapeFraction)) {
+                if (shapeFraction < hitFraction) {
                     Vec2 w;
                     Vec2 u;
-                    func_ov002_020f88ac_inline4(w, v3.mUnk_08, v3.mUnk_00);
-                    func_ov002_020f88ac_inline5(u, w, v22);
-                    func_ov002_020f88ac_inline6(u, *a, u);
-                    v4 = u;
-                    t = v22;
-                    func_ov002_020f88ac_inline7(v5, v21);
+                    SweepCircle_inline4(w, move.mEnd, move.mStart);
+                    SweepCircle_inline5(u, w, shapeFraction);
+                    SweepCircle_inline6(u, *start, u);
+                    endPosition = u;
+                    hitFraction = shapeFraction;
+                    SweepCircle_inline7(hitNormal, shapeNormal);
                 }
             }
         }
-        if (t > 0x800) {
-            v6 = v6 || t != 0x7fffffff;
+        if (hitFraction > 0x800) {
+            hasHit = hasHit || hitFraction != 0x7fffffff;
             break;
         }
-        v6 = 1;
-        s32 s = FX_Mul(-v5.mY, v9.mX) + FX_Mul(v5.mX, v9.mY);
-        if (s == 0) {
+        hasHit = TRUE;
+        s32 slide = FX_Mul(-hitNormal.mY, movement.mX) + FX_Mul(hitNormal.mX, movement.mY);
+        if (slide == 0) {
             break;
         }
         Vec2 w;
-        func_ov002_020f88ac_inline3(w, FX_Mul(-v5.mY, s), FX_Mul(v5.mX, s));
-        func_ov002_020f88ac_inline6(v4, *a, w);
-        v7 = v4;
+        SweepCircle_inline3(w, FX_Mul(-hitNormal.mY, slide), FX_Mul(hitNormal.mX, slide));
+        SweepCircle_inline6(endPosition, *start, w);
+        moveTarget = endPosition;
     }
-    if (v6) {
-        if (e != NULL) {
-            if (t < 0x800) {
-                t = 0;
-                *e = *a;
+    if (hasHit) {
+        if (outPosition != NULL) {
+            if (hitFraction < 0x800) {
+                hitFraction = 0;
+                *outPosition = *start;
             } else {
-                *e = v4;
+                *outPosition = endPosition;
             }
         }
-        if (f != NULL) {
-            *f = t;
+        if (outFraction != NULL) {
+            *outFraction = hitFraction;
         }
-        if (g != NULL) {
-            *g = v5;
+        if (outNormal != NULL) {
+            *outNormal = hitNormal;
         }
         return TRUE;
     }

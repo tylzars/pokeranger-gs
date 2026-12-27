@@ -204,7 +204,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 6:
-            mPokemon->func_ov002_020fa110();
+            mPokemon->StartPokemonStream();
             mPokemon->Disable();
             mActor->Enable();
             mActor->func_v5(8, 0);

@@ -117,7 +117,7 @@ public:
 };
 
 struct TexVramManagerWork;
-struct UnkStruct_020f8854;
+struct FieldMapCollision;
 struct ActorData;
 
 struct LoadedMessageFile;
@@ -132,7 +132,7 @@ public:
     s32 func_ov002_021005e0();
     void func_ov002_0210069c();
     s32 func_ov002_02100c18();
-    void func_ov002_0210026c(struct UnkStruct_020f8854 *a1, struct Vec2 *a2, s32 a3, s32 a4, s32 a5);
+    void func_ov002_0210026c(struct FieldMapCollision *a1, struct Vec2 *a2, s32 a3, s32 a4, s32 a5);
     s32 func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     void func_ov002_0210107c();
     void func_ov002_021010e4();
@@ -294,18 +294,18 @@ struct Unkov002_020fe7dcC {
 struct Unk0200bb78;
 class CFieldPokemon : public CFieldActor, public IFieldTouchInputListener {
 public:
-    s32 func_ov002_020fa070(s32 a1);
-    void func_ov002_020fa0f4(s32 a1);
+    BOOL ShowIconForCode(s32 a1);
+    void ShowIcon(s32 a1);
     CFieldPokemon();
     virtual ~CFieldPokemon() {}
-    void func_ov002_020f99b4();
-    s32 func_ov002_020f9ff8();
-    void func_ov002_020fa138(s32 a1);
-    void func_ov002_020fa14c(s32 a1);
-    void func_ov002_020fa160(s32 a1);
-    void func_ov002_020fa338(s32 a1);
-    void func_ov002_020fa5ac(s32 a1);
-    void func_ov002_020fa76c(s32 a1);
+    void ResetPokemonFields();
+    BOOL func_ov002_020f9ff8();
+    void UpdateShownPosition(s32 a1);
+    void UpdateShownPositionTwin(s32 a1);
+    void UpdateFadeMove(s32 a1);
+    void UpdateStretchMove(s32 a1);
+    void UpdateAnimMove(s32 a1);
+    void UpdateHopMove(s32 a1);
     s32 func_ov002_020feddc(Vec2 pos, s32 angle, s32 range, u32 spread, Vec2 *center, s32 radius);
     s32 func_ov002_020ff014(s32 a1, s32 a2, Vec2 *a3, s32 a4);
     void func_ov002_020ff078(s32 a1, s32 a2, struct Vec2 *a3, s32 a4);
@@ -327,37 +327,37 @@ public:
     virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
     virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3);
     virtual void OnCollision(CFieldActor *a1, s32 a2);
-    virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
+    virtual void SetupAtPosition(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
     virtual void func_v35(s32 a1);
-    virtual void func_v36(s32 a1);
-    virtual void func_v37(struct Vec2 *a1, s32 a2);
-    virtual s32 func_v38();
-    virtual void func_v39();
-    void func_ov002_020f9d0c(s32 b, s32 c, s32 d, s32 e);
-    void func_ov002_020fa110();
-    s32 func_ov002_020f9f84();
-    void func_ov002_020fb074();
+    virtual void SetBehaviorIndex(s32 a1);
+    virtual void SetRoamCenter(struct Vec2 *a1, s32 a2);
+    virtual s32 IsShown();
+    virtual void SpawnFloorEffect();
+    void SetTouchRect(s32 b, s32 c, s32 d, s32 e);
+    void StartPokemonStream();
+    BOOL func_ov002_020f9f84();
+    void ResetShownPosition();
 
-    /* 07f4 */ struct Vec2 mUnk_7f4;
+    /* 07f4 */ struct Vec2 mRoamCenter;
     /* 07fc */ s32 mUnk_7fc;
     /* 0800 */ s32 mUnk_800;
     /* 0804 */ class CFieldPokemonState *mState;
-    /* 0808 */ s32 mUnk_808;
-    /* 080c */ s32 mUnk_80c;
-    /* 0810 */ s32 mUnk_810;
-    /* 0814 */ struct UnkS32x4 mUnk_814;
+    /* 0808 */ s32 mActionState;
+    /* 080c */ s32 mMoveCommand;
+    /* 0810 */ s32 mMoveSpeed;
+    /* 0814 */ struct UnkS32x4 mTouchRect;
     /* 0824 */ CFieldTouchable mTouchable;
     /* 0838 */ struct PokeParam *mPokeParam;
-    /* 083c */ Vec2 mUnk_83c;
-    /* 0844 */ s32 mUnk_844;
-    /* 0848 */ s32 mUnk_848;
-    /* 084c */ Vec2 mUnk_84c;
-    /* 0854 */ s32 mUnk_854;
-    /* 0858 */ s32 mUnk_858;
+    /* 083c */ Vec2 mShownPosition;
+    /* 0844 */ s32 mShownMoveState;
+    /* 0848 */ s32 mShownMoveFrames;
+    /* 084c */ Vec2 mHopPosition;
+    /* 0854 */ s32 mHopXPerFrame;
+    /* 0858 */ s32 mHopYPerFrame;
     /* 085c */ u16 mPokemonId;
     /* 085e */ u8 mUnk_85e;
-    /* 085f */ s8 mUnk_85f;
-    /* 0860 */ u32 mUnk_860_0 : 1;
+    /* 085f */ s8 mBehaviorIndex;
+    /* 0860 */ u32 mIsStateSuspended : 1;
     /* 0860 */ u32 mIsPartyMember : 1;
     /* 0860 */ u32 mIsPartnerShown : 1;
     /* 0860 */ u32 mIsPartner : 1;
@@ -872,7 +872,7 @@ public:
     /* 0130 */ struct FieldCompanionManage mCompanions;
     /* 0c50 */ struct CLargeBmpMapBase mMap;
     /* 1dcc */ CFieldColorFilter mColorFilter;
-    /* 1df4 */ struct UnkStruct_020f8854 *mUnk_1df4;
+    /* 1df4 */ struct FieldMapCollision *mMapCollision;
     /* 1df8 */ class IFieldSystemEventListener *mEventListener;
     /* 1dfc */ struct CActorDataManage mPlayerDataManage;
     /* 1e34 */ struct CActorDataManage mPartyDataManage;
@@ -962,7 +962,7 @@ public:
 };
 
 inline CFieldContext::CFieldContext()
-    : mPlayer(0), mUnk_1df4(0), mEventListener(0), mStateId(0), mNextStateId(0), mTargetClearPokemon(0),
+    : mPlayer(0), mMapCollision(0), mEventListener(0), mStateId(0), mNextStateId(0), mTargetClearPokemon(0),
       mUpdateFlags(-1), mNextSceneId(-1), mWildPokemonManage(0), mTargetObjectManage(0), mCommuPlayerManage(0),
       mNpcManage(0), mPlayerGauge(0), mChapterMessageFileId(-1), mFramesPerUpdate(1), mIsRide0JumpPointsClear(FALSE),
       mIsRide2JumpPointsClear(FALSE), mTouchedChargePokemon(0), mTouchedTeleportPokemon(0), mTouchedRideObjectId(0),
@@ -972,17 +972,18 @@ inline CFieldContext::CFieldContext()
     }
 }
 
-struct Unk020f88acC;
+struct FieldCollisionSegment;
 
 struct UnkS32x4;
 struct Vec2;
-class UnkStruct_020f80d0 {
+// A list of collision shapes, each linked to the next.
+class FieldCollisionList {
 public:
-    UnkStruct_020f80d0();
-    s32 func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Vec2 *a4, struct UnkS32x4 *a5, s32 *a6);
-    void func_ov002_020f8558();
-    void func_ov002_020f80bc(struct Unkov002_020f83c4D *a1);
-    s32 func_ov002_020f83c4(struct Vec2 *a1, s32 a2, struct Vec2 *a3);
+    FieldCollisionList();
+    BOOL CollideCircle(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Vec2 *a4, struct UnkS32x4 *a5, s32 *a6);
+    void ClearHitFlags();
+    void AddShape(struct Unkov002_020f83c4D *a1);
+    BOOL PushCircleOut(struct Vec2 *a1, s32 a2, struct Vec2 *a3);
 
-    /* 0 */ struct Unkov002_020f83c4D *mUnk_00;
+    /* 0 */ struct Unkov002_020f83c4D *mFirst;
 };

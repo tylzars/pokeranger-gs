@@ -144,7 +144,13 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-// A line or box that actors collide with, linked into one of the field's lists.
+// Bit of a collision shape: it is tested.
+#define FIELD_SHAPE_ENABLED 2
+// Bit of a collision shape: the last sweep that tested it hit it.
+#define FIELD_SHAPE_TOUCHING 1
+// Bit of a collision shape: hit in this sweep, not tested again.
+#define FIELD_SHAPE_HIT 4
+// A rectangle or capsule that actors collide with, linked into one of the field's lists.
 struct Unkov002_020f83c4D {
     Unkov002_020f83c4D() : mUnk_00(0), mUnk_04(0), mUnk_18(0), mUnk_1c(0) {}
 

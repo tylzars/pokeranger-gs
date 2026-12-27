@@ -4,19 +4,24 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
-struct Unkov002_020f8580B;
+// Tags of the two blocks after the collision data.
+#define FIELD_COLLISION_OBCL_TAG 0x4c43424f
+#define FIELD_COLLISION_ERCL_TAG 0x4c435245
+struct FieldCollisionBlock;
 
-struct Unkov002_020f8580B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+// A tagged block after the collision data: magic, size and three offsets.
+struct FieldCollisionBlock {
+    /* 00 */ s32 mMagic;
+    /* 04 */ s32 mSize;
     /* 08 */ u8 pad_08[0x8];
     /* 10 */ u32 mUnk_10;
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
 };
 
-struct Unk020f80d0 : public UnkS32x4 {
-    Unk020f80d0();
+// The empty-constructed form of FieldCollisionLine that the array is allocated with.
+struct FieldCollisionLineInit : public UnkS32x4 {
+    FieldCollisionLineInit();
 };
 
-class UnkStruct_020f8854 *func_ov002_020f8580(s32 a0, s32 a1);
+class FieldMapCollision *CreateFieldMapCollision(s32 address, s32 fileSize);

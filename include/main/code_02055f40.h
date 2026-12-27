@@ -58,19 +58,19 @@ struct Unk02056f20B {
 class CFieldWildPokemon : public CFieldPokemon {
 public:
     void RestoreFirstEffect(struct Unkov002_020fe91cU *a1);
-    void func_ov002_020fbb40(s32 a1);
-    void func_ov002_020fc0fc(s32 a1);
-    void func_ov002_020fc0fc_inline(s32 a1, s32 a2) {
+    void UpdateAnimSequence(s32 a1);
+    void UpdateJumpAttack(s32 a1);
+    void UpdateJumpAttack_inline(s32 a1, s32 a2) {
         if (a1 >= 0) {
             func_v5(8 << a1, 0);
         } else {
             func_v5(a2, 0);
         }
     }
-    void func_ov002_020fca70(s32 a1);
-    void func_ov002_020fd02c(s32 a1);
-    void func_ov002_020fd168(s32 a1);
-    s32 func_ov002_020fd5d4(s32 a);
+    void UpdateAngleAnim(s32 a1);
+    void UpdateFallAttack(s32 a1);
+    void UpdateFlyByAttack(s32 a1);
+    s32 UpdateRunaway(s32 a);
     void func_ov002_020fe060(s32 a1, s32 a2);
     BOOL func_ov002_020fe1ec(struct Vec2 *a);
     s32 func_ov002_020ff110(s32 a1, s32 a2);
@@ -87,8 +87,8 @@ public:
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual void SaveState(struct ActorSaveState *a1);
     virtual void RestoreState(struct ActorSaveState *a1);
-    virtual void func_v36(s32 a1);
-    virtual s32 func_v38();
+    virtual void SetBehaviorIndex(s32 a1);
+    virtual s32 IsShown();
     virtual void func_v48(s32 a1);
     virtual void func_v49(struct Vec2 *a1, s32 a2);
     virtual void func_v50(s32 a);
@@ -108,21 +108,21 @@ public:
     virtual void func_v64(s32 a1);
     s32 func_ov002_020fe7b8();
     void func_ov002_020ff234(s32 a1);
-    void func_ov002_020fb354();
-    void func_ov002_020fb3f8();
-    void func_ov002_020fb42c();
-    s32 func_ov002_020fb4dc(struct ScriptBlock *a1);
-    s32 func_ov002_020fb4f0(struct ScriptBlock *a1);
-    void func_ov002_020fb5a0(s32 a1);
-    void func_ov002_020fb808();
-    void func_ov002_020fb938();
-    s32 func_ov002_020fba30();
-    s32 func_ov002_020fbab8();
-    void func_ov002_020fbddc(s32 a1);
-    void func_ov002_020fc528(s32 a1);
-    void func_ov002_020fc708(s32 a1);
-    void func_ov002_020fcc00(s32 a1);
-    void func_ov002_020fce4c(s32 a1);
+    void ResetScriptAndParam();
+    void ApplyPokeParam();
+    void CreateAttachedSkill();
+    BOOL SetActScript(struct ScriptBlock *a1);
+    BOOL SetHideScript(struct ScriptBlock *a1);
+    void UpdateAction(s32 a1);
+    void CheckSkillHitPlayer();
+    void CallActScript();
+    BOOL CallActScriptInit();
+    BOOL CallHideScriptInit();
+    void UpdateJumpToTarget(s32 a1);
+    void UpdateAimAnim(s32 a1);
+    void UpdateChargeAttack(s32 a1);
+    void UpdateSkillAttack(s32 a1);
+    void UpdateShortJump(s32 a1);
     void func_ov002_020fe6f0(s32 a1);
     s32 func_ov002_020fe73c();
     void func_ov002_020febf0(Vec2 *a1, s32 a2);
@@ -187,9 +187,9 @@ public:
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual void func_v50(s32 a1);
     virtual void func_v51(s32 a1);
-    virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
+    virtual void SetupAtPosition(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
     virtual void func_v35(s32 a1);
-    virtual void func_v39() {}
+    virtual void SpawnFloorEffect() {}
     virtual void func_v48(s32 a1);
     virtual void func_v49(struct Vec2 *a1, s32 a2);
     virtual void func_v52(s32 a1);

@@ -13,266 +13,270 @@
 #include "main/code_02012fe8.h"
 #include "ov002/code_020ed988.h"
 
-UnkStruct_020f80d0::UnkStruct_020f80d0() {
-    mUnk_00 = 0;
+FieldCollisionList::FieldCollisionList() {
+    mFirst = NULL;
 }
 
-Unkov002_02129918::Unkov002_02129918() {
-    mUnk_00 = 0;
+FieldCollisionListTwin::FieldCollisionListTwin() {
+    mFirst = NULL;
 }
 
-void UnkStruct_020f80d0::func_ov002_020f80bc(struct Unkov002_020f83c4D *a1) {
-    if (a1) {
-        a1->mUnk_00 = mUnk_00;
-        mUnk_00 = a1;
+void FieldCollisionList::AddShape(struct Unkov002_020f83c4D *shape) {
+    if (shape) {
+        shape->mUnk_00 = mFirst;
+        mFirst = shape;
     }
 }
 
-Unkov002_02129918 data_ov002_02129918;
-UnkStruct_020f80d0 data_ov002_02129914;
-UnkStruct_020f80d0 data_ov002_0212991c;
+FieldCollisionListTwin gTargetAreaCollisions;
+FieldCollisionList gTargetBlockCollisions;
+FieldCollisionList gNpcCollisions;
 
-s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Vec2 *a4, struct UnkS32x4 *a5,
-                                            s32 *a6) {
-    struct Unkov002_020f83c4D *v1;
-    s32 v2;
-    CFieldActor *v3;
-    struct Vec3 *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    IFieldCollisionListener *v15;
-    IFieldCollisionListener *v16;
-    s32 v18;
-    struct Vec2 b16;
-    struct Vec2 b8;
-    struct Vec3 b24;
+BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32 actorAddress, struct Vec2 *outPosition,
+                                       struct UnkS32x4 *outNormal, s32 *outFraction) {
+    struct Unkov002_020f83c4D *shape;
+    s32 circleRadius;
+    CFieldActor *fieldActor;
+    struct Vec3 *circlePtr;
+    BOOL hit;
+    s32 startX;
+    s32 startY;
+    s32 fractionX;
+    s32 fractionY;
+    s32 capStartX;
+    s32 capStartY;
+    s32 capFractionX;
+    s32 capFractionY;
+    IFieldCollisionListener *oldListener;
+    IFieldCollisionListener *listener;
+    s32 contactState;
+    struct Vec2 rectPosition;
+    struct Vec2 capsulePosition;
+    struct Vec3 circle;
 
-    v2 = a2;
-    v3 = (CFieldActor *) a3;
-    for (v1 = mUnk_00; v1; v1 = v1->mUnk_00) {
-        s32 on = (v1->mUnk_18 & 2) != 0;
-        if (on != 0) {
-            s32 off = (v1->mUnk_18 & 4) != 0;
-            if (off == 0) {
-                b24.x = a1->mUnk_08;
-                b24.y = a1->mUnk_0c;
-                b24.z = v2;
-                v5 = &b24;
-                if (v1->mUnk_1c == 0) {
-                    if (a4 || a6) {
-                        v6 = CollideCircleRect(v5, &v1->mUnk_08, &b16, a5);
+    circleRadius = radius;
+    fieldActor = (CFieldActor *) actorAddress;
+    for (shape = mFirst; shape; shape = shape->mUnk_00) {
+        BOOL isEnabled = (shape->mUnk_18 & FIELD_SHAPE_ENABLED) != 0;
+        if (isEnabled != 0) {
+            BOOL isAlreadyHit = (shape->mUnk_18 & FIELD_SHAPE_HIT) != 0;
+            if (isAlreadyHit == 0) {
+                circle.x = segment->mUnk_08;
+                circle.y = segment->mUnk_0c;
+                circle.z = circleRadius;
+                circlePtr = &circle;
+                if (shape->mUnk_1c == 0) {
+                    if (outPosition || outFraction) {
+                        hit = CollideCircleRect(circlePtr, &shape->mUnk_08, &rectPosition, outNormal);
                     } else {
-                        v6 = CollideCircleRect(v5, &v1->mUnk_08, 0, a5);
+                        hit = CollideCircleRect(circlePtr, &shape->mUnk_08, NULL, outNormal);
                     }
-                    if (v6 != 0) {
-                        if (a4) {
-                            a4->mX = b16.mX;
-                            a4->mY = b16.mY;
+                    if (hit != 0) {
+                        if (outPosition) {
+                            outPosition->mX = rectPosition.mX;
+                            outPosition->mY = rectPosition.mY;
                         }
-                        if (a6) {
-                            v7 = a1->mUnk_00;
-                            v8 = a1->mUnk_04;
-                            v9 = (((s64) (b16.mX - v7) << 0xc) / (a1->mUnk_08 - v7));
-                            v10 = (((s64) (b16.mY - v8) << 0xc) / (a1->mUnk_0c - v8));
-                            if (v9 <= 0 || v10 <= 0) {
-                                *a6 = 0;
+                        if (outFraction) {
+                            startX = segment->mUnk_00;
+                            startY = segment->mUnk_04;
+                            fractionX = (((s64) (rectPosition.mX - startX) << 0xc) / (segment->mUnk_08 - startX));
+                            fractionY = (((s64) (rectPosition.mY - startY) << 0xc) / (segment->mUnk_0c - startY));
+                            if (fractionX <= 0 || fractionY <= 0) {
+                                *outFraction = 0;
                             } else {
-                                if (v9 >= v10) {
-                                    v9 = v10;
+                                if (fractionX >= fractionY) {
+                                    fractionX = fractionY;
                                 }
-                                *a6 = v9;
+                                *outFraction = fractionX;
                             }
                         }
                     }
                 } else {
-                    if (a4 || a6) {
-                        v6 = CollideCircleCapsule(v5, &v1->mUnk_08, &b8, a5);
+                    if (outPosition || outFraction) {
+                        hit = CollideCircleCapsule(circlePtr, &shape->mUnk_08, &capsulePosition, outNormal);
                     } else {
-                        v6 = CollideCircleCapsule(v5, &v1->mUnk_08, 0, a5);
+                        hit = CollideCircleCapsule(circlePtr, &shape->mUnk_08, NULL, outNormal);
                     }
-                    if (v6 != 0) {
-                        if (a4) {
-                            a4->mX = b8.mX;
-                            a4->mY = b8.mY;
+                    if (hit != 0) {
+                        if (outPosition) {
+                            outPosition->mX = capsulePosition.mX;
+                            outPosition->mY = capsulePosition.mY;
                         }
-                        if (a6) {
-                            v11 = a1->mUnk_00;
-                            v12 = a1->mUnk_04;
-                            v13 = (((s64) (b8.mX - v11) << 0xc) / (a1->mUnk_08 - v11));
-                            v14 = (((s64) (b8.mY - v12) << 0xc) / (a1->mUnk_0c - v12));
-                            if (v13 <= 0 || v14 <= 0) {
-                                *a6 = 0;
+                        if (outFraction) {
+                            capStartX = segment->mUnk_00;
+                            capStartY = segment->mUnk_04;
+                            capFractionX =
+                                (((s64) (capsulePosition.mX - capStartX) << 0xc) / (segment->mUnk_08 - capStartX));
+                            capFractionY =
+                                (((s64) (capsulePosition.mY - capStartY) << 0xc) / (segment->mUnk_0c - capStartY));
+                            if (capFractionX <= 0 || capFractionY <= 0) {
+                                *outFraction = 0;
                             } else {
-                                if (v13 >= v14) {
-                                    v13 = v14;
+                                if (capFractionX >= capFractionY) {
+                                    capFractionX = capFractionY;
                                 }
-                                *a6 = v13;
+                                *outFraction = capFractionX;
                             }
                         }
                     }
                 }
-                if (v6 != 0) {
-                    v16 = v1->mUnk_04;
-                    s32 n = (v1->mUnk_18 & 1) == 0;
-                    v18 = n != 0;
-                    v1->mUnk_18 = v1->mUnk_18 | 1;
-                    if (v16 && v3 != 0) {
-                        v16->OnCollision(v3, v18);
+                if (hit != 0) {
+                    listener = shape->mUnk_04;
+                    BOOL isNewContact = (shape->mUnk_18 & FIELD_SHAPE_TOUCHING) == 0;
+                    contactState = isNewContact != 0;
+                    shape->mUnk_18 = shape->mUnk_18 | FIELD_SHAPE_TOUCHING;
+                    if (listener && fieldActor != NULL) {
+                        listener->OnCollision(fieldActor, contactState);
                     }
-                    v1->mUnk_18 = v1->mUnk_18 | 4;
-                    return 1;
+                    shape->mUnk_18 = shape->mUnk_18 | FIELD_SHAPE_HIT;
+                    return TRUE;
                 }
-                s32 lit = (v1->mUnk_18 & 1) != 0;
-                if (lit != 0) {
-                    v15 = v1->mUnk_04;
-                    if (v15 && v3 != 0) {
-                        v15->OnCollision(v3, 2);
+                BOOL wasTouching = (shape->mUnk_18 & FIELD_SHAPE_TOUCHING) != 0;
+                if (wasTouching != 0) {
+                    oldListener = shape->mUnk_04;
+                    if (oldListener && fieldActor != NULL) {
+                        oldListener->OnCollision(fieldActor, 2);
                     }
-                    v1->mUnk_18 = v1->mUnk_18 & ~1;
+                    shape->mUnk_18 = shape->mUnk_18 & ~FIELD_SHAPE_TOUCHING;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline s32 func_ov002_020f83c4_len(struct Vec2 v) {
     return ComputeApproxLength(v.mX, v.mY);
 }
 
-s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Vec2 *a1, s32 a2, struct Vec2 *a3) {
-    s32 hit = 0;
-    if (a3) {
-        struct Vec2 pt;
-        struct Vec2 acc;
-        struct Vec2 n;
-        struct Vec3 b32;
-        b32.x = a1->mX;
-        b32.y = a1->mY;
-        acc.mX = 0;
-        acc.mY = 0;
-        b32.z = a2;
-        for (struct Unkov002_020f83c4D *v4 = mUnk_00; v4; v4 = v4->mUnk_00) {
-            s32 v8 = (v4->mUnk_18 & 2) != 0;
-            if (v8 != 0) {
-                s32 v9 = v4->mUnk_1c == 0 ? CollideCircleRect(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n)
-                                          : CollideCircleCapsule(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n);
-                if (v9 != 0) {
-                    hit = 1;
-                    acc.mX = acc.mX + n.mX;
-                    acc.mY = acc.mY + n.mY;
+BOOL FieldCollisionList::PushCircleOut(struct Vec2 *position, s32 radius, struct Vec2 *outPosition) {
+    BOOL hit = FALSE;
+    if (outPosition) {
+        struct Vec2 contactPosition;
+        struct Vec2 normalSum;
+        struct Vec2 normal;
+        struct Vec3 circle;
+        circle.x = position->mX;
+        circle.y = position->mY;
+        normalSum.mX = 0;
+        normalSum.mY = 0;
+        circle.z = radius;
+        for (struct Unkov002_020f83c4D *shape = mFirst; shape; shape = shape->mUnk_00) {
+            BOOL isEnabled = (shape->mUnk_18 & FIELD_SHAPE_ENABLED) != 0;
+            if (isEnabled != 0) {
+                BOOL overlaps =
+                    shape->mUnk_1c == 0
+                        ? CollideCircleRect(&circle, &shape->mUnk_08, &contactPosition, (struct UnkS32x4 *) &normal)
+                        : CollideCircleCapsule(&circle, &shape->mUnk_08, &contactPosition, (struct UnkS32x4 *) &normal);
+                if (overlaps != 0) {
+                    hit = TRUE;
+                    normalSum.mX = normalSum.mX + normal.mX;
+                    normalSum.mY = normalSum.mY + normal.mY;
                 }
             }
         }
         if (hit != 0) {
-            s32 len = func_ov002_020f83c4_len(acc);
+            s32 len = func_ov002_020f83c4_len(normalSum);
             if (len > 0) {
-                acc.mX = (((s64) acc.mX << 0xc) / len);
-                acc.mY = (((s64) acc.mY << 0xc) / len);
-                s32 ny = b32.y + acc.mY;
-                a3->mX = b32.x + acc.mX;
-                a3->mY = ny;
+                normalSum.mX = (((s64) normalSum.mX << 0xc) / len);
+                normalSum.mY = (((s64) normalSum.mY << 0xc) / len);
+                s32 ny = circle.y + normalSum.mY;
+                outPosition->mX = circle.x + normalSum.mX;
+                outPosition->mY = ny;
             } else {
-                a3->mX = b32.x;
-                a3->mY = b32.y;
+                outPosition->mX = circle.x;
+                outPosition->mY = circle.y;
             }
         } else {
-            a3->mX = b32.x;
-            a3->mY = b32.y;
+            outPosition->mX = circle.x;
+            outPosition->mY = circle.y;
         }
     }
     return hit;
 }
 
-void UnkStruct_020f80d0::func_ov002_020f8558() {
-    struct Unkov002_020f83c4D *v1;
+void FieldCollisionList::ClearHitFlags() {
+    struct Unkov002_020f83c4D *shape;
 
-    v1 = mUnk_00;
-    if (!v1) {
+    shape = mFirst;
+    if (!shape) {
         return;
     }
     do {
-        v1->mUnk_18 = v1->mUnk_18 & ~4;
-        v1 = v1->mUnk_00;
-    } while (v1);
+        shape->mUnk_18 = shape->mUnk_18 & ~FIELD_SHAPE_HIT;
+        shape = shape->mUnk_00;
+    } while (shape);
 }
 
-UnkStruct_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
-    u32 v1;
-    struct Unk020f88acG *v6;
-    struct Unkov002_020f8580B *v7;
+FieldMapCollision *CreateFieldMapCollision(s32 address, s32 fileSize) {
+    u32 fileEnd;
+    struct FieldCollisionData *collisionData;
+    struct FieldCollisionBlock *erclBlock;
 
-    v6 = (struct Unk020f88acG *) a0;
-    v6->mUnk_10 = OFFSET_PTR(struct UnkU16x2, v6->mUnk_10, a0);
-    v1 = a0 + a1;
-    v6->mUnk_18 = OFFSET_PTR(struct UnkU16x3, v6->mUnk_18, a0);
-    struct Unk020f88acE *x = OFFSET_PTR(struct Unk020f88acE, v6->mUnk_1c, a0);
-    v6->mUnk_1c = x;
-    x->mUnk_0c = OFFSET_PTR(struct UnkU16x2, x->mUnk_0c, a0);
-    x->mUnk_14 = OFFSET_PTR(u16, x->mUnk_14, a0);
-    a0 += v6->mUnk_04;
-    struct Unkov002_020f8580B *v4 = (struct Unkov002_020f8580B *) a0;
-    if (a0 >= v1 || v4->mUnk_00 != 0x4c43424f) {
-        v4 = 0;
+    collisionData = (struct FieldCollisionData *) address;
+    collisionData->mPoints = OFFSET_PTR(struct UnkU16x2, collisionData->mPoints, address);
+    fileEnd = address + fileSize;
+    collisionData->mLines = OFFSET_PTR(struct UnkU16x3, collisionData->mLines, address);
+    struct FieldCollisionGrid *grid = OFFSET_PTR(struct FieldCollisionGrid, collisionData->mGrid, address);
+    collisionData->mGrid = grid;
+    grid->mCells = OFFSET_PTR(struct UnkU16x2, grid->mCells, address);
+    grid->mLineIndices = OFFSET_PTR(u16, grid->mLineIndices, address);
+    address += collisionData->mSize;
+    struct FieldCollisionBlock *obclBlock = (struct FieldCollisionBlock *) address;
+    if (address >= fileEnd || obclBlock->mMagic != FIELD_COLLISION_OBCL_TAG) {
+        obclBlock = NULL;
     } else {
-        v4->mUnk_10 += a0;
-        v4->mUnk_14 += a0;
-        v4->mUnk_18 += a0;
-        a0 += v4->mUnk_04;
+        obclBlock->mUnk_10 += address;
+        obclBlock->mUnk_14 += address;
+        obclBlock->mUnk_18 += address;
+        address += obclBlock->mSize;
     }
-    v7 = (struct Unkov002_020f8580B *) a0;
-    if (a0 >= v1 || v7->mUnk_00 != 0x4c435245) {
-        v7 = 0;
+    erclBlock = (struct FieldCollisionBlock *) address;
+    if (address >= fileEnd || erclBlock->mMagic != FIELD_COLLISION_ERCL_TAG) {
+        erclBlock = NULL;
     } else {
-        v7->mUnk_10 += a0;
-        v7->mUnk_14 += a0;
-        v7->mUnk_18 += a0;
+        erclBlock->mUnk_10 += address;
+        erclBlock->mUnk_14 += address;
+        erclBlock->mUnk_18 += address;
     }
-    return new UnkStruct_020f8854(v6, v4, v7);
+    return new FieldMapCollision(collisionData, obclBlock, erclBlock);
 }
 
-UnkStruct_020f8854::UnkStruct_020f8854(struct Unk020f88acG *a1, struct Unkov002_020f8580B *a2,
-                                       struct Unkov002_020f8580B *a3) {
+FieldMapCollision::FieldMapCollision(struct FieldCollisionData *data, struct FieldCollisionBlock *obclBlock,
+                                     struct FieldCollisionBlock *erclBlock) {
     u32 i;
 
-    mUnk_00 = a1;
-    mUnk_04 = a2;
-    mUnk_08 = a3;
-    mUnk_0c = 0;
+    mData = data;
+    mObclBlock = obclBlock;
+    mErclBlock = erclBlock;
+    mLineData = NULL;
     mUnk_38 = 0;
-    if (a1) {
-        mUnk_10 = a1->mUnk_1c->mUnk_00;
-        mUnk_14 = a1->mUnk_1c->mUnk_04;
-        mUnk_18 = a1->mUnk_1c->mUnk_08;
-        if (a1->mUnk_14 != 0) {
-            mUnk_0c = (struct Unk020f88acH *) new Unk020f80d0[a1->mUnk_14];
-            for (i = 0; i < a1->mUnk_14; i++) {
-                struct UnkU16x2 *pts = a1->mUnk_10;
-                struct UnkU16x2 *q0 = &pts[a1->mUnk_18[i].mUnk_00];
-                struct UnkU16x2 *q1 = &pts[a1->mUnk_18[i].mUnk_02];
-                s32 dx = q1->mUnk_00 - q0->mUnk_00;
-                s32 dy = q1->mUnk_02 - q0->mUnk_02;
-                s32 idx = FX_Atan2Idx(dy, dx) >> 4;
-                s32 sn = FX_SinCosTable_[idx * 2];
-                s32 c = -FX_SinCosTable_[idx * 2 + 1];
-                s32 dot = q0->mUnk_00 * sn + q0->mUnk_02 * c;
-                s32 len = FX_Sqrt(dx * dx + dy * dy << 0xc);
-                struct UnkS32x4 *e = (struct UnkS32x4 *) &mUnk_0c[i];
-                e->mUnk_00 = sn;
-                e->mUnk_04 = c;
-                e->mUnk_08 = dot;
-                e->mUnk_0c = len;
+    if (data) {
+        mCellTableSize = data->mGrid->mCellTableSize;
+        mHashFactorX = data->mGrid->mHashFactorX;
+        mHashFactorY = data->mGrid->mHashFactorY;
+        if (data->mLineCount != 0) {
+            mLineData = (struct FieldCollisionLine *) new FieldCollisionLineInit[data->mLineCount];
+            for (i = 0; i < data->mLineCount; i++) {
+                struct UnkU16x2 *points = data->mPoints;
+                struct UnkU16x2 *startPoint = &points[data->mLines[i].mUnk_00];
+                struct UnkU16x2 *endPoint = &points[data->mLines[i].mUnk_02];
+                s32 dx = endPoint->mUnk_00 - startPoint->mUnk_00;
+                s32 dy = endPoint->mUnk_02 - startPoint->mUnk_02;
+                s32 angleIndex = FX_Atan2Idx(dy, dx) >> 4;
+                s32 normalX = FX_SinCosTable_[angleIndex * 2];
+                s32 normalY = -FX_SinCosTable_[angleIndex * 2 + 1];
+                s32 normalOffset = startPoint->mUnk_00 * normalX + startPoint->mUnk_02 * normalY;
+                s32 length = FX_Sqrt(dx * dx + dy * dy << 0xc);
+                struct UnkS32x4 *lineData = (struct UnkS32x4 *) &mLineData[i];
+                lineData->mUnk_00 = normalX;
+                lineData->mUnk_04 = normalY;
+                lineData->mUnk_08 = normalOffset;
+                lineData->mUnk_0c = length;
             }
         }
     }
-    if (mUnk_08 != 0) {
+    if (mErclBlock != NULL) {
         mUnk_2c = 2;
         mUnk_30 = new s32[mUnk_2c];
         MI_CpuFill8(mUnk_30, 0, mUnk_2c * 4);
@@ -280,9 +284,9 @@ UnkStruct_020f8854::UnkStruct_020f8854(struct Unk020f88acG *a1, struct Unkov002_
         MI_CpuFill8(mUnk_34, 0, mUnk_2c * 4);
     } else {
         mUnk_2c = 0;
-        mUnk_30 = 0;
-        mUnk_34 = 0;
+        mUnk_30 = NULL;
+        mUnk_34 = NULL;
     }
 }
 
-Unk020f80d0::Unk020f80d0() {}
+FieldCollisionLineInit::FieldCollisionLineInit() {}

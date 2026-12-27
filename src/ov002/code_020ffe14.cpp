@@ -157,7 +157,7 @@ inline void CFieldPlayer::func_ov002_0210026c_set(s32 a1, s32 a2) {
     mMover.mGoal.mY = a2;
 }
 
-void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Vec2 *a2, s32 a3, s32 a4, s32 a5) {
+void CFieldPlayer::func_ov002_0210026c(FieldMapCollision *a1, Vec2 *a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     Vec2 *v2;
     s32 v5;
@@ -178,7 +178,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Vec2 *a2, s32 a3,
     target.mX = v2->mX + FX_Mul(v6, FX_SinCosTable_[(v5 >> 4 << 1) + 1]);
     target.mY = v2->mY + FX_Mul(v6, FX_SinCosTable_[v5 >> 4 << 1]);
     v10 = 0;
-    if ((((&data_ov002_02129914)))->func_ov002_020f83c4(v2, mIsRiding != 0 ? 0xe000 : 0x7000, (&hit)) != 0) {
+    if ((((&gTargetBlockCollisions)))->PushCircleOut(v2, mIsRiding != 0 ? 0xe000 : 0x7000, (&hit)) != 0) {
         delta.mX = hit.mX - v2->mX;
         delta.mY = hit.mY - v2->mY;
         Vec2 d = delta;
@@ -201,7 +201,8 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Vec2 *a2, s32 a3,
         delta.mY = target.mY - v2->mY;
     } else {
         if (a1 != 0) {
-            if (a1->func_ov002_020f88ac(v2, &target, mIsRiding != 0 ? 0xe000 : 0x7000, 2, &hit, &angle, 0, 2) != 0) {
+            if (a1->SweepCircle(v2, &target, mIsRiding != 0 ? 0xe000 : 0x7000, FIELD_SWEEP_MAX_LEVEL_2, &hit, &angle, 0,
+                                2) != 0) {
                 target = hit;
                 v1 = 1;
             }

@@ -336,9 +336,9 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     s32 scriptSlotBase;
     s32 scriptNoEnd;
 
-    data_ov002_02129918.mUnk_00 = NULL;
-    data_ov002_02129914.mUnk_00 = NULL;
-    data_ov002_0212991c.mUnk_00 = NULL;
+    gTargetAreaCollisions.mFirst = NULL;
+    gTargetBlockCollisions.mFirst = NULL;
+    gNpcCollisions.mFirst = NULL;
     mPlayerDataManage.Init(info->mCapacities[0]);
     mPartyDataManage.Init(info->mCapacities[1] + info->mCapacities[2]);
     mStateDataManage.Init(info->mCapacities[3]);
@@ -646,7 +646,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         s32 n;
 
         InitCaptureData(q);
-        n = mContactPokemon->mUnk_85f;
+        n = mContactPokemon->mBehaviorIndex;
         if (gSaveData.func_0205e3f8()) {
             n = 2;
         }
@@ -865,7 +865,7 @@ CFieldWildPokemon *CFieldContext::FindWildPokemonAtPlayer() {
 }
 
 Vec2 *CFieldPokemon::GetPosition() {
-    return &mUnk_83c;
+    return &mShownPosition;
 }
 
 Unk0203f4a8;
@@ -920,9 +920,9 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
 
     mapRow = params->mUnk_a4;
     v2 = 0;
-    data_ov002_02129918.mUnk_00 = NULL;
-    data_ov002_02129914.mUnk_00 = NULL;
-    data_ov002_0212991c.mUnk_00 = NULL;
+    gTargetAreaCollisions.mFirst = NULL;
+    gTargetBlockCollisions.mFirst = NULL;
+    gNpcCollisions.mFirst = NULL;
     oldMapKind = mMapKind;
     if (oldMapKind == 0xffff || !(conv020d5f14(oldMapKind) == conv020d5f14(params->mUnk_72) && mUnk_21b8 == 0)) {
         if (GetPlayer(-1)->mRideKind < 0) {
@@ -1109,8 +1109,8 @@ static inline s32 LoadMapContents_inline9(s32 a) {
     return LoadMapContents_inline7(&gRandContext, a);
 }
 
-static inline void LoadMapContents_inline10(struct UnkStruct_020f8854 **a) {
-    struct UnkStruct_020f8854 *b = *a;
+static inline void LoadMapContents_inline10(struct FieldMapCollision **a) {
+    struct FieldMapCollision *b = *a;
 
     if (b != NULL) {
         delete b;
@@ -1144,7 +1144,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
     s32 x1;
     s32 y1;
 
-    data_ov002_0212991c.mUnk_00 = data_ov002_02129914.mUnk_00 = data_ov002_02129918.mUnk_00 = NULL;
+    gNpcCollisions.mFirst = gTargetBlockCollisions.mFirst = gTargetAreaCollisions.mFirst = NULL;
     mMapKind = params->mUnk_72;
     mHasPlayerSpot = params->mUnk_74;
     if (params->mUnk_62 != 0xffff) {
@@ -1245,14 +1245,14 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
         mMapEventScript.Load(params->mUnk_6a + 0x1e6);
     }
     if (params->mUnk_60 != 0xffff) {
-        struct UnkStruct_020f8854 *f;
+        struct FieldMapCollision *f;
 
         loadManage->Load(&mUnk_1f4c, params->mUnk_60 + (params->mUnk_56 == 0 ? 0x1ac0 : 0x1c2e), NULL, 0);
-        f = func_ov002_020f8580((s32) mUnk_1f4c.mData, mUnk_1f4c.mDataSize);
-        LoadMapContents_inline10(&mUnk_1df4);
-        mUnk_1df4 = f;
+        f = CreateFieldMapCollision((s32) mUnk_1f4c.mData, mUnk_1f4c.mDataSize);
+        LoadMapContents_inline10(&mMapCollision);
+        mMapCollision = f;
     } else {
-        LoadMapContents_inline10(&mUnk_1df4);
+        LoadMapContents_inline10(&mMapCollision);
     }
     dataManage = &mMapActorDataManage;
     {
@@ -1338,7 +1338,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 s32 z;
                 s32 v2;
 
-                p->func_ov002_020fb354();
+                p->ResetScriptAndParam();
                 loadFlags = 3;
                 j = 1;
                 k = 0;
@@ -1364,8 +1364,8 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->func_ov002_020ff26c(1, d->mSecondBehavior);
                 p->func_ov002_020ff26c(2, d->mThirdBehavior);
                 p->mUnk_a9c = &mPokemonScriptManage;
-                p->func_ov002_020fa070(0);
-                p->func_v36(k);
+                p->ShowIconForCode(0);
+                p->SetBehaviorIndex(k);
                 p->mUnk_c08.Init(1, &mSkillDataManage);
                 p->mUnk_c08.mFlags |= SKILL_FLAG_SORT_LOWER;
                 p->mUnk_1014 = e->mUnk_0e;
@@ -1461,9 +1461,9 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                     z = 0;
                     v2 = 0x10000000 | params->mUnk_54 << 16 | i;
                 }
-                p->func_v34(x, y, z, e->mUnk_00 << 12, e->mUnk_02 << 12, r, j);
+                p->SetupAtPosition(x, y, z, e->mUnk_00 << 12, e->mUnk_02 << 12, r, j);
                 p->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
-                p->func_ov002_020f9d0c(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
+                p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                 p->mUnk_08 = v2;
                 p->mPokemonId = e->mUnk_06;
                 p->mPokeParam = d;
@@ -1475,21 +1475,21 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                     p->ShowShadow();
                 }
                 p->mDrawImp.mPolygonId = 6;
-                p->func_ov002_020fb42c();
-                p->func_ov002_020fb3f8();
-                p->func_ov002_020fba30();
+                p->CreateAttachedSkill();
+                p->ApplyPokeParam();
+                p->CallActScriptInit();
                 p->mUnk_ba4 = p->mUnk_ba8;
                 x = gPokemonScriptNumbers[e->mUnk_05];
                 if (x < 0) {
-                    p->func_ov002_020fb4f0(p->mUnk_864);
+                    p->SetHideScript(p->mUnk_864);
                     p->mUnk_bd1 = 1;
                 } else if (isMultiPlay != 0) {
-                    p->func_ov002_020fb4f0(p->mUnk_864);
+                    p->SetHideScript(p->mUnk_864);
                     p->mUnk_bd1 = 0;
                 } else {
-                    p->func_ov002_020fb4f0(mPokemonScriptManage.func_ov002_020ffd3c(x));
+                    p->SetHideScript(mPokemonScriptManage.func_ov002_020ffd3c(x));
                     p->mUnk_bd1 = 0;
-                    p->func_ov002_020fbab8();
+                    p->CallHideScriptInit();
                 }
                 if (mHasPlayerSpot == 1) {
                     s32 f = RandomBelow(0x20);
@@ -1651,14 +1651,14 @@ void CFieldTargetObject::Enable() {
     s32 v4;
 
     mEnabled = 1;
-    v2 = mIsAreaShapeEnabled ? mAreaShape.mUnk_18 | 2 : mAreaShape.mUnk_18 & ~2;
+    v2 = mIsAreaShapeEnabled ? mAreaShape.mUnk_18 | FIELD_SHAPE_ENABLED : mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     mAreaShape.mUnk_18 = v2;
-    v4 = mIsBlockShapeEnabled ? mBlockShape.mUnk_18 | 2 : mBlockShape.mUnk_18 & ~2;
+    v4 = mIsBlockShapeEnabled ? mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED : mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     mBlockShape.mUnk_18 = v4;
 }
 
 void CFieldNpc::Enable() {
-    mUnk_81c.mUnk_18 |= 2;
+    mUnk_81c.mUnk_18 |= FIELD_SHAPE_ENABLED;
     mEnabled = 1;
 }
 
@@ -1666,7 +1666,7 @@ extern class FieldEnemyStateManage gFieldEnemyStateManage;
 
 void CFieldContext::UnloadMap() {
     CFieldActorManage *npcs;
-    UnkStruct_020f8854 *mapCollision;
+    FieldMapCollision *mapCollision;
     s32 messageFileId;
 
     mSkillDataManage.DeleteAllData();
@@ -1685,10 +1685,10 @@ void CFieldContext::UnloadMap() {
     mWildPokemonManage->RemoveAllActors();
     ReleaseEnemyStates(&gFieldEnemyStateManage);
     mMapActorDataManage.DeleteAllData();
-    mapCollision = mUnk_1df4;
+    mapCollision = mMapCollision;
     if (mapCollision != NULL) {
         delete mapCollision;
-        mUnk_1df4 = NULL;
+        mMapCollision = NULL;
     }
     mUnk_1f4c.Unload();
     mMapEventScript.Unload();
@@ -1704,9 +1704,9 @@ void CFieldContext::UnloadMap() {
     mMapScript.Unload();
     mMap.ReleaseDataWrapper();
     mPlacementData.Release();
-    data_ov002_02129918.mUnk_00 = NULL;
-    data_ov002_02129914.mUnk_00 = NULL;
-    data_ov002_0212991c.mUnk_00 = NULL;
+    gTargetAreaCollisions.mFirst = NULL;
+    gTargetBlockCollisions.mFirst = NULL;
+    gNpcCollisions.mFirst = NULL;
     gEnvEffectManage.ReleaseAll();
     mCamera.ResetOffset();
     gFieldNormalState.mOwnPlayerControl.func_ov002_021048f4();
@@ -2123,7 +2123,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
         CFieldPokemon *p = mPartnerPokemon;
 
         if (p != NULL) {
-            p->func_ov002_020f99b4();
+            p->ResetPokemonFields();
             GetCompanions(-1)->AddFollower(p);
             GetCompanions(-1)->SetPartner(p);
         }
@@ -2159,7 +2159,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->func_v5(1, 0);
             p->SetFacingMode(1, NULL);
             p->SetFacingAngle(0x4000);
-            p->func_ov002_020f9d0c(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
+            p->SetTouchRect(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
             p->mPokemonId = partnerId;
             p->mDrawImp.mPolygonId = 2;
             p->mIsPartner = 1;
@@ -2183,7 +2183,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             s32 d = gSaveData.GetPartyPokemonId(i, party);
             PokeParam *c = gPokeParamTable.GetEntry(d);
 
-            p->func_ov002_020f99b4();
+            p->ResetPokemonFields();
             p->mIsPartyMember = 1;
             struct ActorData *r = mPartyDataManage.FindOrLoadData(c->mActorNumber + 0x6b7, 3, 12,
                                                                   GetPartyActorBuffer(k), 0xac00, 0, 0, 0, 0);
@@ -2196,7 +2196,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->func_v5(1, 0);
             p->SetFacingMode(1, NULL);
             p->SetFacingAngle(0x4000);
-            p->func_ov002_020f9d0c(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
+            p->SetTouchRect(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
             p->mPokemonId = d;
             p->mDrawImp.mPolygonId = 4;
             p->mTouchable.mUnk_0c = 0x4000;
@@ -2234,7 +2234,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->SetFacingAngle(0x4000);
             ((CFieldNpc *) p)->SetTouchRect(-0x10, -0x20, 0x20, 0x30);
             p->mDrawImp.mPolygonId = 3;
-            p->mUnk_814.mUnk_00 = 0x7000;
+            p->mTouchRect.mUnk_00 = 0x7000;
             if (party == 1) {
                 p->mUnk_5e0.Disable();
             } else {
@@ -2289,7 +2289,7 @@ s32 CFieldContext::UpdatePartyLoad() {
             if (mPartyLoader.UpdateLoad()) {
                 PokeParam *a = gPokeParamTable.GetEntry(mPartyLoadPartnerId);
                 struct ActorData *b = mPartyLoader.mData;
-                mPartnerPokemon->func_ov002_020f99b4();
+                mPartnerPokemon->ResetPokemonFields();
                 GetCompanions(-1)->AddFollower(mPartnerPokemon);
                 GetCompanions(-1)->SetPartner(mPartnerPokemon);
                 mPartnerPokemon->SetData(b, GetPartnerVramBlock());
@@ -2299,7 +2299,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 mPartnerPokemon->func_v5(1, 0);
                 mPartnerPokemon->SetFacingMode(1, NULL);
                 mPartnerPokemon->SetFacingAngle(0x4000);
-                mPartnerPokemon->func_ov002_020f9d0c(a->mBodyX, a->mBodyY, a->mBodyWidth, a->mBodyHeight);
+                mPartnerPokemon->SetTouchRect(a->mBodyX, a->mBodyY, a->mBodyWidth, a->mBodyHeight);
                 mPartnerPokemon->mPokemonId = mPartyLoadPartnerId;
                 mPartnerPokemon->mDrawImp.mPolygonId = 2;
                 mPartnerPokemon->mIsPartner = 1;
@@ -2344,7 +2344,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 PokeParam *b = gPokeParamTable.GetEntry(a);
                 struct ActorData *c = mPartyLoader.mData;
                 CFieldPokemon *d = gFieldPartyManage.AddActor(GetPartyPokemon(mPartyLoadSlot), 0);
-                d->func_ov002_020f99b4();
+                d->ResetPokemonFields();
                 d->mIsPartyMember = 1;
                 d->SetData(c, GetPartyVramBlock(mPartyLoadSlot));
                 d->mUnk_08 = gSaveData.GetPartyObjectId(mPartyLoadIndex, mPartyLoadParty);
@@ -2354,7 +2354,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 d->func_v5(1, 0);
                 d->SetFacingMode(1, NULL);
                 d->SetFacingAngle(0x4000);
-                d->func_ov002_020f9d0c(b->mBodyX, b->mBodyY, b->mBodyWidth, b->mBodyHeight);
+                d->SetTouchRect(b->mBodyX, b->mBodyY, b->mBodyWidth, b->mBodyHeight);
                 d->mPokemonId = a;
                 d->mDrawImp.mPolygonId = 4;
                 GetCompanions(-1)->AddFollower(d);
@@ -2498,8 +2498,8 @@ void CFieldTargetObject::Disable() {
             v2->StopEffect(0);
         }
     }
-    mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
-    mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
+    mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+    mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
 }
 
 s32 CFieldContext::GetPlayerCount() {

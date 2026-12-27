@@ -329,9 +329,9 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
                 mUnk_08->mUnk_7f8 = 0x3800;
             }
             if (mUnk_08->HasAnim(mUnk_08->mUnk_84c)) {
-                mUnk_08->func_ov002_0210026c(a->mUnk_1df4, &k, mUnk_08->mUnk_84c, f, 1);
+                mUnk_08->func_ov002_0210026c(a->mMapCollision, &k, mUnk_08->mUnk_84c, f, 1);
             } else {
-                mUnk_08->func_ov002_0210026c(a->mUnk_1df4, &k, 1, f, 1);
+                mUnk_08->func_ov002_0210026c(a->mMapCollision, &k, 1, f, 1);
             }
             mUnk_08->mUnk_7f4 = 3;
             break;
@@ -686,7 +686,7 @@ void CFieldPlayerControl::func_ov002_02102c8c(BOOL a1, CFieldContext *a2, Vec2 *
         v6 = mUnk_08->GetPosition();
         b8.mX = a3->mX + v6->mX;
         b8.mY = a3->mY + v6->mY;
-        mUnk_08->func_ov002_0210026c(a2->mUnk_1df4, &b8, v5, v1, 1);
+        mUnk_08->func_ov002_0210026c(a2->mMapCollision, &b8, v5, v1, 1);
         mUnk_4c.mX = a3->mX;
         mUnk_4c.mY = a3->mY;
     } else {
@@ -712,7 +712,7 @@ void CFieldPlayerControl::func_ov002_02102d74(BOOL a1, CFieldContext *a2, Vec2 *
         v3 = mUnk_08->GetPosition();
         b8.mX = a3->mX + v3->mX;
         b8.mY = a3->mY + v3->mY;
-        mUnk_08->func_ov002_0210026c(a2->mUnk_1df4, &b8, 0x40000, v1, 1);
+        mUnk_08->func_ov002_0210026c(a2->mMapCollision, &b8, 0x40000, v1, 1);
         mUnk_08->mAnimSpeed = 0x1000;
         mUnk_4c.mX = a3->mX;
         mUnk_4c.mY = a3->mY;
@@ -1191,7 +1191,7 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Vec2 *
 
             u.mX = v.mX + q->mX;
             u.mY = v.mY + q->mY;
-            mUnk_08->func_ov002_0210026c(g->mUnk_1df4, &u, a7, d, a9);
+            mUnk_08->func_ov002_0210026c(g->mMapCollision, &u, a7, d, a9);
             mUnk_08->GetPosition();
         } else {
             h += a5 * d;
@@ -1206,7 +1206,7 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Vec2 *
 
             u.mX = p->mX + q->mX;
             u.mY = p->mY + q->mY;
-            mUnk_08->func_ov002_0210026c(g->mUnk_1df4, &u, a7, d, a9);
+            mUnk_08->func_ov002_0210026c(g->mMapCollision, &u, a7, d, a9);
             q = mUnk_08->GetPosition();
 
             CFieldPlayer *o = mUnk_08;
@@ -1234,7 +1234,7 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Vec2 *
             s32 x = q->mX;
             s32 y = q->mY;
 
-            mUnk_08->func_ov002_0210026c(mUnk_08->mUnk_87c != 0 ? NULL : g->mUnk_1df4, &r, a7, d, a9);
+            mUnk_08->func_ov002_0210026c(mUnk_08->mUnk_87c != 0 ? NULL : g->mMapCollision, &r, a7, d, a9);
 
             CFieldPlayer *o = mUnk_08;
             s32 w = o->mMover.mGoal.mY;

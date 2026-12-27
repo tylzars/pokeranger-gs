@@ -79,7 +79,7 @@ void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokem
     if (pokemon->mPokemonId == 0x6b && gSaveData.GetSaveValue_inline()->mShowsPartner != 0) {
         if (mAnimFrames < 0x1fa) {
             mAnimFrames = 0x1fa;
-            pokemon->func_ov002_020fa110();
+            pokemon->StartPokemonStream();
         }
     } else if (mAnimState == PARTNER_ANIM_STATE_IDLE) {
         mAnimState = PARTNER_ANIM_STATE_REQUESTED;
@@ -150,7 +150,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                     } else {
                         mAnimFrames = pokemon->mPokeParam->mMainFrameCount;
                     }
-                    pokemon->func_ov002_020fa110();
+                    pokemon->StartPokemonStream();
                     mAnimState = PARTNER_ANIM_STATE_MAIN;
                 case PARTNER_ANIM_STATE_MAIN:
                     mAnimFrames += frameStep;

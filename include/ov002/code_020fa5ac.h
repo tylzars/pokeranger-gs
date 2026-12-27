@@ -18,16 +18,16 @@ class CFieldContext;
 // The save record of a field Pokemon; a wild Pokemon fills the part from 0xb0.
 struct FieldPokemonSaveState {
     /* 000 */ u8 pad_00[0x88];
-    /* 088 */ s32 mUnk_88;
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ s32 mUnk_94;
-    /* 098 */ s32 mUnk_98;
-    /* 09c */ s32 mUnk_9c;
-    /* 0a0 */ s32 mUnk_a0;
-    /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ s32 mUnk_a8;
-    /* 0ac */ s32 mUnk_ac;
+    /* 088 */ s32 mShownPositionX;
+    /* 08c */ s32 mShownPositionY;
+    /* 090 */ s32 mShownMoveState;
+    /* 094 */ s32 mShownMoveFrames;
+    /* 098 */ s32 mHopPositionX;
+    /* 09c */ s32 mHopPositionY;
+    /* 0a0 */ s32 mHopXPerFrame;
+    /* 0a4 */ s32 mHopYPerFrame;
+    /* 0a8 */ s32 mActionState;
+    /* 0ac */ s32 mMoveCommand;
     /* 0b0 */ struct UnkU8x2 mSkillEffects[0x82];
     /* 1b4 */ s32 mUnk_1b4;
     /* 1b8 */ s32 mUnk_1b8;

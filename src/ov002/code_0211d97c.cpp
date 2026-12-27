@@ -301,7 +301,7 @@ s32 func_ov002_0211ddd0(struct Unkov002_0211ddd0 *a0) {
 }
 
 s32 func_ov002_0211de58(struct Unkov002_0211de58 *a0) {
-    a0->mUnk_00->func_ov002_020fa070(a0->mUnk_04 & 0xff);
+    a0->mUnk_00->ShowIconForCode(a0->mUnk_04 & 0xff);
     return 0;
 }
 
@@ -319,7 +319,7 @@ s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {
         return 0;
     }
     s32 v5 = v1->mPokeParam->mRoamRadius;
-    Unk020031acB sp0(v1->mUnk_7f4);
+    Unk020031acB sp0(v1->mRoamCenter);
     if (v5 != 0) {
         sp0.mX += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
         sp0.mY += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
@@ -511,7 +511,7 @@ void func_ov002_0211e350(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v2 = v1->mPokeParam;
-    v1->func_ov002_020ff014(v2->mSightRange << 0xc, v2->mSightAngle, &v1->mUnk_7f4, v2->mTargetRadius << 0xc);
+    v1->func_ov002_020ff014(v2->mSightRange << 0xc, v2->mSightAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e384(CFieldWildPokemon **a0) {
@@ -543,7 +543,7 @@ void func_ov002_0211e414(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v2 = v1->mPokeParam;
-    v1->func_ov002_020ff014(v2->mNearRange << 0xc, v2->mNearAngle, &v1->mUnk_7f4, v2->mTargetRadius << 0xc);
+    v1->func_ov002_020ff014(v2->mNearRange << 0xc, v2->mNearAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e448(CFieldWildPokemon **a0) {
@@ -552,7 +552,7 @@ void func_ov002_0211e448(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v2 = v1->mPokeParam;
-    v1->func_ov002_020ff014(v2->mUnk_20 << 0xc, v2->mNearAngle, &v1->mUnk_7f4, v2->mTargetRadius << 0xc);
+    v1->func_ov002_020ff014(v2->mUnk_20 << 0xc, v2->mNearAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e47c(CFieldWildPokemon **a0) {
@@ -561,7 +561,7 @@ void func_ov002_0211e47c(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v2 = v1->mPokeParam;
-    v1->func_ov002_020ff014(v2->mSightRange << 0xc, 0, &v1->mUnk_7f4, v2->mTargetRadius << 0xc);
+    v1->func_ov002_020ff014(v2->mSightRange << 0xc, 0, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e4b0(void) {

@@ -69,7 +69,7 @@ void CCommuPokemon::func_v35(s32 a1) {
     v3->mArg = a1;
 }
 
-void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7) {
+void CCommuPokemon::SetupAtPosition(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7) {
     Vec2 sp0;
 
     SetPositionXY(a1, a2);
@@ -82,7 +82,7 @@ void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Acto
     mUnk_bb6 = mFacingAngle;
     sp0.mX = a4;
     sp0.mY = a5;
-    func_v37(&sp0, 0x10000);
+    SetRoamCenter(&sp0, 0x10000);
 }
 
 void CCommuPokemon::func_v48(s32 a1) {
@@ -165,5 +165,5 @@ void CCommuPokemon::func_ov002_0210c23c() {
     if (v1->GetPlayerCommandGroup(v1->GetAid()) != 2) {
         return;
     }
-    this->func_ov002_020fa110();
+    this->StartPokemonStream();
 }

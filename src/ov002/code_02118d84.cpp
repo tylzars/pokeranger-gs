@@ -1152,7 +1152,7 @@ s32 func_ov002_02119f00(s32 *a0) {
     v1 = *a0;
     v2 = -2;
     if ((v1 == v2 || (v2 = (v1 >> 0x1c) & 0xf) == 1 || v2 == 5) && (v3 = func_ov002_02118414(v1, 1))) {
-        ((CFieldPokemon *) v3)->func_ov002_020fa110();
+        ((CFieldPokemon *) v3)->StartPokemonStream();
     }
     return 0;
 }
@@ -2405,7 +2405,7 @@ s32 func_ov002_0211be7c(s32 *a0) {
             break;
     }
     if ((v2 != 0 || ((v1 >> 0x1c) & 0xf) == 5) && (v4 = func_ov002_02118414(v1, 1))) {
-        ((CFieldPokemon *) v4)->mUnk_860_0 = 1;
+        ((CFieldPokemon *) v4)->mIsStateSuspended = 1;
     }
     return 0;
 }
@@ -2429,7 +2429,7 @@ s32 func_ov002_0211bf00(s32 *a0) {
             break;
     }
     if ((v2 != 0 || ((v1 >> 0x1c) & 0xf) == 5) && (v4 = func_ov002_02118414(v1, 1))) {
-        ((CFieldPokemon *) v4)->mUnk_860_0 = 0;
+        ((CFieldPokemon *) v4)->mIsStateSuspended = 0;
     }
     return 0;
 }

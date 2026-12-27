@@ -7,7 +7,7 @@
 
 class CFieldPlayer;
 
-class UnkStruct_020f80d0;
+class FieldCollisionList;
 
 struct ScriptBlock;
 struct CFieldPokemonScriptManage;

@@ -117,7 +117,7 @@ void CFieldActor::func_ov002_02106004() {
     v2->mUnk_81c.mUnk_08.mUnk_08 = 0x10000;
     v2->mUnk_81c.mUnk_08.mUnk_0c = 0x10000;
     v2->mUnk_81c.mUnk_1c = 1;
-    data_ov002_0212991c.func_ov002_020f80bc(&v2->mUnk_81c);
+    gNpcCollisions.AddShape(&v2->mUnk_81c);
 }
 
 void CFieldNpc::func_v2(s32 a1) {

@@ -102,7 +102,7 @@ s32 CFieldPartyManage::PlaceAt(struct Vec2 *position) {
     do {
         pokemon = (CFieldPokemon *) iterator.Next();
         state = (CFieldCompanionState *) pokemon->mState;
-        pokemon->func_ov002_020fb074();
+        pokemon->ResetShownPosition();
         pokemon->SetPosition(position);
         if (state) {
             state->mFollowTrail.mPointCount = 0;
@@ -386,9 +386,9 @@ BOOL CFieldPartyManage::IsPathBlocked(Vec2 *start, Vec2 *goal, s32 radius, Vec2 
         next.mY = current.mY + stepY;
         BOOL isHit = FALSE;
         CFieldContext *const context = gFieldContext;
-        if (context->mUnk_1df4 != NULL) {
-            if (context->mUnk_1df4->func_ov002_020f88ac(&current, &next, radius, 0, hitPosition, NULL, NULL,
-                                                        passCount) != 0) {
+        if (context->mMapCollision != NULL) {
+            if (context->mMapCollision->SweepCircle(&current, &next, radius, 0, hitPosition, NULL, NULL, passCount) !=
+                0) {
                 isHit = TRUE;
             }
         }
@@ -437,7 +437,7 @@ void CFieldPartyManage::SetAbsorbing(s32 isAbsorbing, s32 absorbMask) {
                         pokemon->Enable();
                         leader = state->mFollowTrail.mLeader;
                         pokemon->SetPosition(leader->GetPosition());
-                        pokemon->func_ov002_020fb074();
+                        pokemon->ResetShownPosition();
                     }
                 }
                 hasNext = iterator.mIndex >= 0;

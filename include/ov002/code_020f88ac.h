@@ -4,59 +4,70 @@
 #include "ov002/code_020d6408_types.h"
 #include "types.h"
 
-struct Unk020f88acC {
-    /* 0 */ Vec2 mUnk_00;
-    /* 8 */ Vec2 mUnk_08;
+// Sweep flag: lines above level 1 are passed through.
+#define FIELD_SWEEP_MAX_LEVEL_1 1
+// Sweep flag: lines above level 2 are passed through.
+#define FIELD_SWEEP_MAX_LEVEL_2 2
+// Sweep flag: npc shapes block too.
+#define FIELD_SWEEP_NPC_SHAPES 4
+// A move from start to end.
+struct FieldCollisionSegment {
+    /* 0 */ Vec2 mStart;
+    /* 8 */ Vec2 mEnd;
 };
 
-struct Unk020f88acE {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct UnkU16x2 *mUnk_0c;
+// Hashed cells; each cell is a count and a first index into mLineIndices.
+struct FieldCollisionGrid {
+    /* 00 */ s32 mCellTableSize;
+    /* 04 */ s32 mHashFactorX;
+    /* 08 */ s32 mHashFactorY;
+    /* 0c */ struct UnkU16x2 *mCells;
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ u16 *mUnk_14;
+    /* 14 */ u16 *mLineIndices;
 };
 
-struct Unk020f88acG {
+// The loaded collision file.
+struct FieldCollisionData {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mSize;
+    /* 08 */ s32 mCellShift;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct UnkU16x2 *mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ struct UnkU16x3 *mUnk_18;
-    /* 1c */ struct Unk020f88acE *mUnk_1c;
+    /* 10 */ struct UnkU16x2 *mPoints;
+    /* 14 */ u32 mLineCount;
+    /* 18 */ struct UnkU16x3 *mLines;
+    /* 1c */ struct FieldCollisionGrid *mGrid;
 };
 
-struct Unk020f88acH {
-    /* 0 */ Vec2 mUnk_00;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+// A line as mNormal . p = mNormalOffset.
+struct FieldCollisionLine {
+    /* 0 */ Vec2 mNormal;
+    /* 8 */ s32 mNormalOffset;
+    /* c */ s32 mLength;
 };
 
 struct Vec2;
-struct Unkov002_020f8580B;
+struct FieldCollisionBlock;
 
-class UnkStruct_020f8854 {
+// The collision lines of the map and the circle sweep over them.
+class FieldMapCollision {
 public:
-    UnkStruct_020f8854(struct Unk020f88acG *a1, struct Unkov002_020f8580B *a2, struct Unkov002_020f8580B *a3);
-    ~UnkStruct_020f8854();
-    BOOL func_ov002_020f88ac(const Vec2 *a, const Vec2 *b, s32 c, s32 d, Vec2 *e, s32 *f, Vec2 *g, s32 h);
-    s32 func_ov002_020f94d4(struct Vec2 *a1, struct Vec2 *a2, s32 a3, struct Vec2 *a4, s32 *a5, struct Vec2 *a6);
-    s32 func_ov002_020f97a4(s32 a1, s32 a2);
+    FieldMapCollision(struct FieldCollisionData *a1, struct FieldCollisionBlock *a2, struct FieldCollisionBlock *a3);
+    ~FieldMapCollision();
+    BOOL SweepCircle(const Vec2 *a, const Vec2 *b, s32 c, s32 d, Vec2 *e, s32 *f, Vec2 *g, s32 h);
+    BOOL SweepCircleToPoint(struct Vec2 *a1, struct Vec2 *a2, s32 a3, struct Vec2 *a4, s32 *a5, struct Vec2 *a6);
+    s32 GetCellIndex(s32 a1, s32 a2);
 
-    /* 00 */ struct Unk020f88acG *mUnk_00;
-    /* 04 */ struct Unkov002_020f8580B *mUnk_04;
-    /* 08 */ struct Unkov002_020f8580B *mUnk_08;
-    /* 0c */ struct Unk020f88acH *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 00 */ struct FieldCollisionData *mData;
+    /* 04 */ struct FieldCollisionBlock *mObclBlock;
+    /* 08 */ struct FieldCollisionBlock *mErclBlock;
+    /* 0c */ struct FieldCollisionLine *mLineData;
+    /* 10 */ s32 mCellTableSize;
+    /* 14 */ s32 mHashFactorX;
+    /* 18 */ s32 mHashFactorY;
+    /* 1c */ s32 mMinCellX;
+    /* 20 */ s32 mMaxCellX;
+    /* 24 */ s32 mMinCellY;
+    /* 28 */ s32 mMaxCellY;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 *mUnk_30;
     /* 34 */ s32 *mUnk_34;

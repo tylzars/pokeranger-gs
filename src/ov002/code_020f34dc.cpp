@@ -86,7 +86,7 @@ void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *context, CCommuDa
 }
 
 BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
-    class UnkStruct_020f8854 *collision;
+    class FieldMapCollision *collision;
     s32 width;
     s32 radius;
     Vec2 *position;
@@ -100,14 +100,14 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
     Vec2 nextPosition;
     Vec2 hitPosition;
 
-    collision = context->mUnk_1df4;
+    collision = context->mMapCollision;
     width = mAreaShape.mUnk_08.mUnk_08;
     radius = width / 2;
     if (collision != NULL) {
         position = GetPosition();
         nextPosition.mX = position->mX + mMoveDirection.mX;
         nextPosition.mY = position->mY + mMoveDirection.mY;
-        if (collision->func_ov002_020f88ac(GetPosition(), &nextPosition, radius, 0, &hitPosition, NULL, NULL, 1) != 0) {
+        if (collision->SweepCircle(GetPosition(), &nextPosition, radius, 0, &hitPosition, NULL, NULL, 1) != 0) {
             SetPosition(&hitPosition);
             return TRUE;
         }

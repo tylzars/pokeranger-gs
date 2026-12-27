@@ -92,7 +92,7 @@ void CCommuPokemonManage::func_ov002_0210c334(s32 a1, CCommuDataManager *a2) {
                 }
                 func_ov002_0210c5e8(a2, v6, v8);
             }
-            v6->func_ov002_020fb5a0(a1);
+            v6->UpdateAction(a1);
         }
         v2++;
     } while (v2 < mActorCount);
@@ -118,7 +118,7 @@ void CCommuPokemonManage::func_ov002_0210c444(s32 a1, CCommuDataManager *a2) {
                     func_ov002_0210c520(v2);
                 }
             }
-            v2->func_ov002_020fb5a0(a1);
+            v2->UpdateAction(a1);
         }
     }
 }
@@ -130,7 +130,7 @@ void CCommuPokemonManage::func_ov002_0210c520(CFieldWildPokemon *a1) {
     a1->func_v50(0);
     a1->func_ov002_020febf0(a1->GetPosition(), 1);
     a1->func_v48(3);
-    a1->mUnk_80c = 3;
+    a1->mMoveCommand = 3;
     a1->mUnk_1d8.Show(4);
 }
 
@@ -149,7 +149,7 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
     u8 v3;
 
     func_ov002_0210c5e8_inline(a3)->mUnk_02 = a2->mUnk_ba8;
-    func_ov002_0210c5e8_inline(a3)->mUnk_00 = a2->mUnk_80c;
+    func_ov002_0210c5e8_inline(a3)->mUnk_00 = a2->mMoveCommand;
     v2 = a2->GetPosition()->mX >> 0xc;
     func_ov002_0210c5e8_inline(a3)->mX &= 0xc000;
     func_ov002_0210c5e8_inline(a3)->mX |= (u16) (v2 & 0x3fff);
@@ -258,7 +258,7 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
             v.mX = q->mUnk_08 << 12;
             v.mY = y;
             a2->mMover.StartMoveByFrames(&v, 180);
-            a2->mUnk_80c = 2;
+            a2->mMoveCommand = 2;
             a2->func_v48(2);
             break;
         }
@@ -364,7 +364,7 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
 }
 
 void CCommuPokemonManage::func_ov002_0210cd4c(s32 a1, CFieldWildPokemon *a2) {
-    a2->func_ov002_020fb938();
+    a2->CallActScript();
 }
 
 CCommuPokemonManage data_ov002_0212c590;

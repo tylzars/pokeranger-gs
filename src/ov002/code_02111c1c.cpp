@@ -185,7 +185,7 @@ void CCommuFieldTargetClearState::func_ov002_02112024() {
 
     v1 = mUnk_08;
     if (v1 != 0) {
-        v1->mUnk_860_0 = 0;
+        v1->mIsStateSuspended = 0;
         v2 = mUnk_08;
         v2->func_v5(1, 0);
     }
@@ -243,9 +243,9 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
     switch (v1) {
         case 1:
             v3 = mUnk_08;
-            v4 = v3->mUnk_860_0 == 0;
+            v4 = v3->mIsStateSuspended == 0;
             if (v4 == 1) {
-                v3->mUnk_860_0 = 1;
+                v3->mIsStateSuspended = 1;
             }
             v5 = mUnk_08;
             v6 = v5->GetPosition();
@@ -267,7 +267,7 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
             if (v11->IsOn() != 0 || mUnk_0c->mEnabled == 0) {
                 mUnk_2cc = 5;
                 v12 = mUnk_08;
-                v12->mUnk_860_0 = 0;
+                v12->mIsStateSuspended = 0;
                 v13 = mUnk_08;
                 v13->func_v5(1, 0);
             }

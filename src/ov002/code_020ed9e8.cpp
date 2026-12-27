@@ -168,8 +168,8 @@ void CFieldTargetObject::InitAreaCollision(s32 offsetX, s32 offsetY, s32 width, 
     mBlockShape.mUnk_08.mUnk_08 = fixedWidth;
     mBlockShape.mUnk_08.mUnk_0c = fixedHeight;
     mBlockShape.mUnk_1c = isEllipse;
-    ((UnkStruct_020f80d0 *) &data_ov002_02129918)->func_ov002_020f80bc(&mAreaShape);
-    data_ov002_02129914.func_ov002_020f80bc(&mBlockShape);
+    ((FieldCollisionList *) &gTargetAreaCollisions)->AddShape(&mAreaShape);
+    gTargetBlockCollisions.AddShape(&mBlockShape);
 }
 
 s32 CFieldTargetObject::IsOnState(s32 state) {
@@ -222,9 +222,9 @@ void CFieldTargetObject::SetPlacementData(s32 kind, s32 a2, s32 value2, u16 valu
     if (mEnabled != 0) {
         flags = mAreaShape.mUnk_18;
         if (a2 != 0) {
-            mAreaShape.mUnk_18 = flags | 2;
+            mAreaShape.mUnk_18 = flags | FIELD_SHAPE_ENABLED;
         } else {
-            mAreaShape.mUnk_18 = flags & ~2;
+            mAreaShape.mUnk_18 = flags & ~FIELD_SHAPE_ENABLED;
         }
     }
     mIsAreaShapeEnabled = a2;
@@ -237,9 +237,9 @@ void CFieldTargetObject::SetPlacementData(s32 kind, s32 a2, s32 value2, u16 valu
     if (mEnabled != 0) {
         secondFlags = mBlockShape.mUnk_18;
         if (a2 != 0) {
-            mBlockShape.mUnk_18 = secondFlags | 2;
+            mBlockShape.mUnk_18 = secondFlags | FIELD_SHAPE_ENABLED;
         } else {
-            mBlockShape.mUnk_18 = secondFlags & ~2;
+            mBlockShape.mUnk_18 = secondFlags & ~FIELD_SHAPE_ENABLED;
         }
     }
     mIsBlockShapeEnabled = a2;

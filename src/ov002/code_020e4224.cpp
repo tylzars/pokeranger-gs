@@ -163,8 +163,9 @@ static inline void func_ov002_020e457c_inline2(CFieldActor *a, struct Vec2 b) {
 
 static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Vec2 *b) {
     CFieldPlayer *c = a->GetPlayer(-1);
-    UnkStruct_020f8854 *d = a->mUnk_1df4;
-    return d->func_ov002_020f88ac(a->GetPlayer(-1)->GetPosition(), b, c->mUnk_800, 6, NULL, NULL, NULL, 1);
+    FieldMapCollision *d = a->mMapCollision;
+    return d->SweepCircle(a->GetPlayer(-1)->GetPosition(), b, c->mUnk_800,
+                          FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 
 static inline s32 func_ov002_020e457c_inline4(s32 a) {
@@ -321,7 +322,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             mActor->func_v5(0x10, 0);
-            mPokemon->func_ov002_020fa110();
+            mPokemon->StartPokemonStream();
             mWaitFrames = 0;
             mState = 8;
             break;
@@ -475,7 +476,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             }
             messageWindow->CloseMessageWindow();
             mActor->func_v22(context->mCamera.mCenter);
-            mPokemon->func_ov002_020fa110();
+            mPokemon->StartPokemonStream();
             mState = 20;
             break;
         case 20:

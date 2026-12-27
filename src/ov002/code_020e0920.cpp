@@ -44,8 +44,9 @@
 
 static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Vec2 *a1) {
     CFieldPlayer *v1 = a0->GetPlayer(-1);
-    UnkStruct_020f8854 *v2 = a0->mUnk_1df4;
-    return v2->func_ov002_020f88ac(a0->GetPlayer(-1)->GetPosition(), a1, v1->mUnk_800, 6, NULL, NULL, NULL, 1);
+    FieldMapCollision *v2 = a0->mMapCollision;
+    return v2->SweepCircle(a0->GetPlayer(-1)->GetPosition(), a1, v1->mUnk_800,
+                           FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 
 void CFieldGetoffPokemonState::Enter(CFieldContext *context) {

@@ -123,8 +123,9 @@ static inline BOOL func_ov002_020e71a8_inline() {
 }
 
 static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Vec2 *c) {
-    UnkStruct_020f8854 *d = a->mUnk_1df4;
-    return d->func_ov002_020f88ac(a->GetPlayer(-1)->GetPosition(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
+    FieldMapCollision *d = a->mMapCollision;
+    return d->SweepCircle(a->GetPlayer(-1)->GetPosition(), c, b->mUnk_800,
+                          FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 
 void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frameStep) {
@@ -150,7 +151,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             struct ActorData *partnerData = mActorDataLoader.mData;
             CFieldPokemon *partner = gFieldPartyManage.AddActor(context->GetPartyPokemon(mPartySlot), 0);
-            partner->func_ov002_020f99b4();
+            partner->ResetPokemonFields();
             partner->mIsPartyMember = 1;
             partner->mUnk_08 = 0x58010fff;
             partner->mPokeParam = partnerParam;
@@ -162,8 +163,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             partner->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
             partner->func_v5(1, 0);
             partner->SetFacingMode(1, NULL);
-            partner->func_ov002_020f9d0c(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
-                                         partnerParam->mBodyHeight);
+            partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
+                                  partnerParam->mBodyHeight);
             context->GetCompanions(-1)->AddFollower(partner);
             partner->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(partnerParam->mShadowScale));
             partner->ShowShadow();

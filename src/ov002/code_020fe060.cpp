@@ -44,5 +44,5 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
         return;
     }
     mUnk_1020 = 1;
-    func_ov002_020fa110();
+    StartPokemonStream();
 }

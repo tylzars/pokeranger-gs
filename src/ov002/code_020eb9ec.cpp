@@ -138,7 +138,7 @@ void CFieldPartyNpc::func_v2(s32 frames) {
 void CFieldNpc::Disable() {
     CActorEffect *effect;
 
-    mUnk_81c.mUnk_18 = mUnk_81c.mUnk_18 & ~2;
+    mUnk_81c.mUnk_18 = mUnk_81c.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     mEnabled = FALSE;
     for (s32 i = 0; i < 4; i++) {
         effect = mUnk_5b0[i];

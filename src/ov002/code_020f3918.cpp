@@ -105,7 +105,7 @@ void CFieldTargetObjectMagmaFloor::SetPlacementData(s32 kind, s32 width, s32 hei
     mBlockShape.mUnk_08.mUnk_0c = newHeight;
     mBlockShape.mUnk_1c = 0;
     if (mEnabled != 0) {
-        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
+        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED;
     }
     mIsBlockShapeEnabled = 1;
 }

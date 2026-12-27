@@ -404,7 +404,7 @@ void CFieldTargetClearState::StartTargetClear(s32 needsSeveral) {
 }
 
 static inline BOOL UpdateSingleClear_inline(CFieldPokemon *a) {
-    return a->mUnk_860_0 == 0;
+    return a->mIsStateSuspended == 0;
 }
 
 static inline BOOL UpdateSingleClear_inline2(s32 a) {
@@ -427,7 +427,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
             mScriptNumber = mTargetObject->mParam->mUnk_16;
             LoadClearScript(mScriptNumber);
             if (UpdateSingleClear_inline(mPokemon[0]) == 1) {
-                mPokemon[0]->mUnk_860_0 = 1;
+                mPokemon[0]->mIsStateSuspended = 1;
             }
             InitSpots();
             mClearStep = TARGET_CLEAR_STEP_WAIT_FILE;
@@ -547,7 +547,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             LoadClearScript(mScriptNumber);
             for (i = 0; i < mPokemonCount; i++) {
                 if (UpdateSingleClear_inline(mPokemon[i]) == 1) {
-                    mPokemon[i]->mUnk_860_0 = 1;
+                    mPokemon[i]->mIsStateSuspended = 1;
                 }
             }
             break;

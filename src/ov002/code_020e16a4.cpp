@@ -325,7 +325,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
                         CFieldPokemon *s =
                             (CFieldPokemon *) (&gFieldPartyManage)->CActorManage::AddActor(a1->GetPartyPokemon(n), 0);
-                        s->func_ov002_020f99b4();
+                        s->ResetPokemonFields();
                         s->mIsPartyMember = 1;
                         s->mUnk_08 = mPartyObjectIds[i];
                         s->mPokeParam = d;
@@ -341,7 +341,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
                         s->func_v5(1, 0);
                         s->SetFacingMode(1, NULL);
-                        s->func_ov002_020f9d0c(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
+                        s->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                         s->mDrawImp.mPolygonId = 4;
                         a1->GetCompanions(-1)->AddFollower(s);
                         if (a1->mMapKind == 1) {
@@ -401,7 +401,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
                             CFieldPokemon *s = (CFieldPokemon *) (&gFieldPartyManage)
                                                    ->CActorManage::AddActor(a1->GetPartyPokemon(n), 0);
-                            s->func_ov002_020f99b4();
+                            s->ResetPokemonFields();
                             s->mIsPartyMember = 1;
                             s->mUnk_08 = mPartyObjectIds[i];
                             s->mPokeParam = d;
@@ -464,7 +464,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
                     s->func_v5(1, 0);
                     s->SetFacingMode(1, NULL);
-                    s->func_ov002_020f9d0c(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
+                    s->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                     s->mDrawImp.mPolygonId = 4;
                     a1->GetCompanions(-1)->AddFollower(s);
                     if (a1->mMapKind == 1) {

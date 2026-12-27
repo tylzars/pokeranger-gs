@@ -38,7 +38,7 @@ void CFieldTargetObjectFallVertical::UpdateFromCommuState(CFieldContext *context
                                                           CCommuDataManager *commuData) {}
 
 static inline BOOL func_ov002_020f5d08_inline(s32 a) {
-    return (a & 2) != 0;
+    return (a & FIELD_SHAPE_ENABLED) != 0;
 }
 
 void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
@@ -75,7 +75,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             if (area.mUnk_08 == 0) {
                 return;
             }
-            mAreaShape.mUnk_18 |= 2;
+            mAreaShape.mUnk_18 |= FIELD_SHAPE_ENABLED;
             StartSeqArcByDistance(0xa1);
             break;
         }
@@ -85,7 +85,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             Vec2 viewPosition = gFieldContext->mCamera.mCenter;
             if (GetPosition()->mY - viewPosition.mY > 0xa0000) {
                 mIsDropped = FALSE;
-                mAreaShape.mUnk_18 &= ~2;
+                mAreaShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
                 SetState(0, -1);
                 return;
             }
@@ -105,7 +105,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             if (distance > rect.mUnk_08 >> 1) {
                 return;
             }
-            mAreaShape.mUnk_18 &= ~2;
+            mAreaShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
             if (fieldContext->GetPlayer(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
@@ -142,10 +142,10 @@ void CFieldTargetObjectFallVertical::SetPlacementData(s32 kind, s32 dropDelay, s
     mStartPosition.mY = position->mY;
     shadow->Disable();
     if (mEnabled != 0) {
-        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
+        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     }
     mIsBlockShapeEnabled = 0;
-    mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
+    mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     mDropTimer = 0;
     mRepeatTimer = 0;
     mIsDropped = FALSE;

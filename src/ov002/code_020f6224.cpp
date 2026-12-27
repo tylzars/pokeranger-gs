@@ -242,10 +242,10 @@ void CFieldActor::func_v2(s32 frames) {
     }
     CActor::func_v2(frames);
     mUnk_7dc &= ~0x10;
-    if (func_ov002_020e9be0_inline(2) && context->mUnk_1df4 != NULL) {
+    if (func_ov002_020e9be0_inline(2) && context->mMapCollision != NULL) {
         Vec2 hitPosition;
-        if ((context->mUnk_1df4)
-                ->func_ov002_020f88ac(&oldPosition, &mMover.mPosition, 0x7000, 0, &hitPosition, NULL, NULL, 1)) {
+        if ((context->mMapCollision)
+                ->SweepCircle(&oldPosition, &mMover.mPosition, 0x7000, 0, &hitPosition, NULL, NULL, 1)) {
             SetPosition(&hitPosition);
             mUnk_7dc |= 0x10;
         }

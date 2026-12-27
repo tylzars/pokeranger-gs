@@ -45,9 +45,9 @@ extern struct Vec2 *gStationedFileTables[2];
 inline CFieldColorFilter::~CFieldColorFilter() {}
 
 inline CFieldContext::~CFieldContext() {
-    if (mUnk_1df4) {
-        delete mUnk_1df4;
-        mUnk_1df4 = 0;
+    if (mMapCollision) {
+        delete mMapCollision;
+        mMapCollision = 0;
     }
 }
 

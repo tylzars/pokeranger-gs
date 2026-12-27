@@ -29,7 +29,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::UpdateTargetObject(s32 frames) {
     CFieldTargetObject *obj = this;
     if (obj->CFieldTargetObject::UpdateTargetObject(frames) != 0) {
         if (obj->mEnabled != 0) {
-            obj->mBlockShape.mUnk_18 = obj->mBlockShape.mUnk_18 & ~2;
+            obj->mBlockShape.mUnk_18 = obj->mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
         }
         obj->mIsBlockShapeEnabled = FALSE;
         return 1;
@@ -152,11 +152,11 @@ void CFieldTargetObjectDoorCoupledWithSwitch::SetPlacementData(s32 kind, s32 val
 
     obj->CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
     if (obj->mEnabled != 0) {
-        obj->mBlockShape.mUnk_18 = obj->mBlockShape.mUnk_18 | 2;
+        obj->mBlockShape.mUnk_18 = obj->mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED;
     }
     obj->mIsBlockShapeEnabled = TRUE;
     if (obj->mEnabled != 0) {
-        obj->mAreaShape.mUnk_18 = obj->mAreaShape.mUnk_18 & ~2;
+        obj->mAreaShape.mUnk_18 = obj->mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     }
     obj->mIsAreaShapeEnabled = FALSE;
     if (kind != 0x21) {
@@ -179,7 +179,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::SetState(s32 newState, s32 seqArcIn
         state = mState;
         if (state == 2 || state == 4) {
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
+                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = FALSE;
             if (mKind == 0x21) {
@@ -189,7 +189,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::SetState(s32 newState, s32 seqArcIn
             }
         } else {
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
+                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = TRUE;
             if (mKind == 0x21) {

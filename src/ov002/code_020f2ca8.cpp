@@ -77,7 +77,7 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
             }
             TurnOff(-1);
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
+                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = 1;
             player = fieldContext->GetPlayer(-1);
@@ -94,7 +94,7 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
             break;
         case 4:
             if (mEnabled != 0) {
-                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
+                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = 1;
             break;

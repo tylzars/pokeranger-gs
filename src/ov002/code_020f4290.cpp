@@ -55,7 +55,7 @@
 
 CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     if (mEnabled) {
-        mAreaShape.mUnk_18 &= ~2;
+        mAreaShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
     }
     mIsAreaShapeEnabled = 0;
     mHasNothingToTake = TRUE;
@@ -147,11 +147,11 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
     }
     if (oldState != mState) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
+            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
         }
         mIsBlockShapeEnabled = 0;
         return 1;
@@ -203,11 +203,11 @@ void CFieldTargetObjectTreasureBox::StartTreasureEffect(s32 playerIndex) {
     effect->SetPosition(GetPosition());
     effect->TurnOn(effectKind);
     if (mEnabled != 0) {
-        mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
+        mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     }
     mIsAreaShapeEnabled = 0;
     if (mEnabled != 0) {
-        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
+        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     }
     mIsBlockShapeEnabled = 0;
 }
@@ -241,11 +241,11 @@ s32 CFieldTargetObjectTreasureBox::HasTurnedOn() {
 s32 CFieldTargetObjectTreasureBox::TurnOff(s32 seqArcIndex) {
     if (CFieldTargetObject::TurnOff(-1) != 0) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
+            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
         }
         mIsBlockShapeEnabled = 0;
         return 1;
@@ -256,11 +256,11 @@ s32 CFieldTargetObjectTreasureBox::TurnOff(s32 seqArcIndex) {
 s32 CFieldTargetObjectTreasureBox::ResetState(s32 seqArcIndex) {
     if (CFieldTargetObject::ResetState(-1) != 0) {
         if (mEnabled != 0) {
-            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
         }
         mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
+            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
         }
         mIsBlockShapeEnabled = 0;
         return 1;

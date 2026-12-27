@@ -444,7 +444,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                             s32 newObjectId = mPokemons[j].mPokePortId | 0x58000000;
                             PokeParam *joinParam = gPokeParamTable.GetEntry(joinPokemonId);
                             if (pokemon) {
-                                pokemon->func_ov002_020f99b4();
+                                pokemon->ResetPokemonFields();
                                 struct ActorData *partyData = context->mPartyDataManage.FindOrLoadData(
                                     joinParam->mActorNumber + 0x6b7, 3, 12, context->GetPartyActorBuffer(partySlot),
                                     context->GetPartyActorBufferSize(), 0, 0, 0, 0);
@@ -455,8 +455,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                 pokemon->mHeightMotion.mBaseHeight = joinParam->mBaseHeight << 12;
                                 pokemon->func_v5(1, 0);
                                 pokemon->SetFacingMode(1, NULL);
-                                pokemon->func_ov002_020f9d0c(joinParam->mBodyX, joinParam->mBodyY,
-                                                             joinParam->mBodyWidth, joinParam->mBodyHeight);
+                                pokemon->SetTouchRect(joinParam->mBodyX, joinParam->mBodyY, joinParam->mBodyWidth,
+                                                      joinParam->mBodyHeight);
                                 pokemon->mPokemonId = joinPokemonId;
                                 pokemon->mDrawImp.mPolygonId = 4;
                                 pokemon->mTouchable.mUnk_0c = 0x4000;
