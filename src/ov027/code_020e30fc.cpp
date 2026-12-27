@@ -15,87 +15,88 @@
 #include "ov027/code_020db65c_types.h"
 #include "ov002/code_02108724.h"
 
-void RangerNetMessageWindow::func_ov027_020e30fc() {
-    s32 v1;
-    char b20[100];
+void RangerNetMessageWindow::PrintPeerIdForm() {
+    s32 headerY;
+    char text[100];
 
-    v1 = func_ov027_020e3254(mPeerNumber, 1);
-    OS_SPrintf(b20, "%s%04d%s%04d", mMessageFiles->GetMessage(0x10000f9, 0x3b), mPeerIdLow, "-", mPeerIdHigh);
-    mMenuManager->PrintLabelText(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
-    if (mUnk_20 != 0) {
-        func_ov027_020e3384(5, 1);
+    headerY = PrintPeerHeader(mPeerNumber, TRUE);
+    OS_SPrintf(text, "%s%04d%s%04d", mMessageFiles->GetMessage(0x10000f9, 0x3b), mPeerIdLow, "-", mPeerIdHigh);
+    mMenuManager->PrintLabelText(0, 0x16, text, 2, headerY + 0x10, 0xd, 0, 0);
+    if (mIsConfirming != FALSE) {
+        PrintFooter(5, TRUE);
         return;
     }
-    func_ov027_020e3384(0, 1);
+    PrintFooter(0, TRUE);
 }
 
-void RangerNetMessageWindow::func_ov027_020e31c0() {
-    s32 v1;
-    char b20[100];
+void RangerNetMessageWindow::PrintPeerNameForm() {
+    s32 headerY;
+    char text[100];
 
-    v1 = func_ov027_020e3254(mPeerNumber, 0);
-    OS_SPrintf(b20, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), mNameText);
-    mMenuManager->PrintLabelText(0, 0x16, b20, 0x14, v1 + 0x10, 0xd, 0, 0);
-    func_ov027_020e3384(mFooterIndex, 0);
+    headerY = PrintPeerHeader(mPeerNumber, FALSE);
+    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), mNameText);
+    mMenuManager->PrintLabelText(0, 0x16, text, 0x14, headerY + 0x10, 0xd, 0, 0);
+    PrintFooter(mFooterIndex, FALSE);
 }
 
-s32 RangerNetMessageWindow::func_ov027_020e3254(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    MessageFiles *v3;
-    char b20[52];
+s32 RangerNetMessageWindow::PrintPeerHeader(s32 peerNumber, s32 isIdForm) {
+    s32 left;
+    s32 headingOffset;
+    MessageFiles *messageFiles;
+    char text[52];
 
     mMenuManager->ClearLabel(0, 0x16, 0);
-    v1 = a2 != 0 ? 2 : 0x14;
-    v2 = 0x50;
-    v3 = mMessageFiles;
-    if (a2 != 0) {
-        v2 += 0x12;
+    left = isIdForm != 0 ? 2 : 0x14;
+    headingOffset = 0x50;
+    messageFiles = mMessageFiles;
+    if (isIdForm != 0) {
+        headingOffset += 0x12;
     }
-    mMenuManager->PrintLabelText(0, 0x16, v3->GetMessage(0x10000f9, 0x39), v1 + v2, 5, 3, 1, 0);
-    mMenuManager->PrintLabelText(0, 0x16, mMessageFiles->GetMessage(0x10000f9, 0x3a), v1, 0x15, 0xd, 0, 0);
-    OS_SPrintf(b20, "%s %05d", mMessageFiles->GetMessage(0x10000f9, 0x3c), a1);
-    mMenuManager->PrintLabelText(0, 0x16, b20, v1, 0x25, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, messageFiles->GetMessage(0x10000f9, 0x39), left + headingOffset, 5, 3, 1, 0);
+    mMenuManager->PrintLabelText(0, 0x16, mMessageFiles->GetMessage(0x10000f9, 0x3a), left, 0x15, 0xd, 0, 0);
+    OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(0x10000f9, 0x3c), peerNumber);
+    mMenuManager->PrintLabelText(0, 0x16, text, left, 0x25, 0xd, 0, 0);
     return 0x25;
 }
 
-void RangerNetMessageWindow::func_ov027_020e3384(s32 a1, s32 a2) {
-    s32 v1;
-    const char *v2;
-    class MessageFiles *v3;
+void RangerNetMessageWindow::PrintFooter(s32 footerIndex, s32 isIdForm) {
+    s32 left;
+    const char *footer;
+    class MessageFiles *messageFiles;
 
-    v1 = 0x14;
-    if (a2 != 0) {
-        v1 = 2;
+    left = 0x14;
+    if (isIdForm != 0) {
+        left = 2;
     }
-    if (a1 == 0) {
-        v2 = mMessageFiles->GetMessage(0x10000f9, 0x3e);
-    } else if (a1 == 1) {
-        v2 = mMessageFiles->GetMessage(0x10000f9, 0x3f);
-    } else if (a1 == 2) {
-        v2 = mMessageFiles->GetMessage(0x10000f9, 0x40);
+    if (footerIndex == 0) {
+        footer = mMessageFiles->GetMessage(0x10000f9, 0x3e);
+    } else if (footerIndex == 1) {
+        footer = mMessageFiles->GetMessage(0x10000f9, 0x3f);
+    } else if (footerIndex == 2) {
+        footer = mMessageFiles->GetMessage(0x10000f9, 0x40);
     } else {
-        v3 = mMessageFiles;
-        v2 = a1 == 3 ? v3->GetMessage(0x10000f9, 0x54) : v3->GetMessage(0x10000f9, 0x41);
+        messageFiles = mMessageFiles;
+        footer =
+            footerIndex == 3 ? messageFiles->GetMessage(0x10000f9, 0x54) : messageFiles->GetMessage(0x10000f9, 0x41);
     }
-    mMenuManager->PrintLabelText(0, 0x16, v2, v1, 0x55, 0xd, 0, 0);
+    mMenuManager->PrintLabelText(0, 0x16, footer, left, 0x55, 0xd, 0, 0);
 }
 
 RangerNetPageButtons::RangerNetPageButtons() {
-    mState = 4;
+    mState = RANGER_NET_PAGE_BUTTONS_INIT;
     mPressFrames = 0;
-    mScene = 0;
-    mMenuManager = 0;
+    mScene = NULL;
+    mMenuManager = NULL;
     mPageIndex = 0;
     mAction = 0xd9;
 }
 
 RangerNetPageButtons::~RangerNetPageButtons() {}
 
-void RangerNetPageButtons::func_ov027_020e348c(CRangerNetScene *a1, MenuManager *a2) {
-    mScene = a1;
-    mMenuManager = a2;
-    a2->SetButtonPriority(0, 0x21, 1);
+void RangerNetPageButtons::Init(CRangerNetScene *scene, MenuManager *menuManager) {
+    mScene = scene;
+    mMenuManager = menuManager;
+    menuManager->SetButtonPriority(0, 0x21, 1);
     mMenuManager->SetButtonPriority(0, 0x22, 1);
-    func_ov027_020e3550();
+    Hide();
 }

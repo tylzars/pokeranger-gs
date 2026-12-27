@@ -19,80 +19,80 @@
 #include "main/code_02062d28.h"
 #include "ov002/code_020d2f50.h"
 
-void RangerNetPageButtons::func_ov027_020e34d0() {
+void RangerNetPageButtons::ResetPage() {
     mPageIndex = 0;
 }
 
-s32 RangerNetPageButtons::func_ov027_020e34dc() {
+s32 RangerNetPageButtons::GetPage() {
     return mPageIndex;
 }
 
-void RangerNetPageButtons::func_ov027_020e34e4(s32 a1, s32 a2, s32 a3) {
-    mAction = a3;
-    mMenuManager->SetButtonVisible(0, 0x21, a1);
+void RangerNetPageButtons::Show(s32 showPrev, s32 showNext, s32 action) {
+    mAction = action;
+    mMenuManager->SetButtonVisible(0, 0x21, showPrev);
     mMenuManager->SetButtonAnimation(0, 0x21, 0xc);
-    mMenuManager->SetButtonVisible(0, 0x22, a2);
+    mMenuManager->SetButtonVisible(0, 0x22, showNext);
     mMenuManager->SetButtonAnimation(0, 0x22, 0xe);
-    mState = 0;
+    mState = RANGER_NET_PAGE_BUTTONS_READY;
 }
 
-const s32 data_ov027_020ea2ec[28] = {
+const s32 gRangerNetButtonPositions[28] = {
     -240, 40,  -240, 72, -240, 104, -240, 136, 256, 40,  256, 72,  256, 104,
     256,  136, 16,   40, 16,   72,  16,   104, 16,  136, 16,  -24, 16,  192,
 };
 
-void RangerNetPageButtons::func_ov027_020e3550() {
+void RangerNetPageButtons::Hide() {
     mMenuManager->SetButtonVisible(0, 0x21, 0);
     mMenuManager->SetButtonAnimation(0, 0x21, 0xc);
     mMenuManager->SetButtonVisible(0, 0x22, 0);
     mMenuManager->SetButtonAnimation(0, 0x22, 0xe);
-    mState = 2;
+    mState = RANGER_NET_PAGE_BUTTONS_HIDDEN;
     mScene->HidePromptCursor();
 }
 
-s32 RangerNetPageButtons::func_ov027_020e35bc() {
-    return mState != 2;
+BOOL RangerNetPageButtons::IsShown() {
+    return mState != RANGER_NET_PAGE_BUTTONS_HIDDEN;
 }
 
-s32 RangerNetPageButtons::func_ov027_020e35d0() {
+BOOL RangerNetPageButtons::IsPrevButtonShown() {
     return mMenuManager->IsButtonVisible(0, 0x21);
 }
 
-s32 RangerNetPageButtons::func_ov027_020e35e8() {
+BOOL RangerNetPageButtons::IsNextButtonShown() {
     return mMenuManager->IsButtonVisible(0, 0x22);
 }
 
-void RangerNetPageButtons::func_ov027_020e3600() {
-    s32 v1;
-    s32 v2;
+void RangerNetPageButtons::Update() {
+    s32 state;
+    s32 frames;
 
-    v1 = mState;
-    if (v1 == 0) {
+    state = mState;
+    if (state == RANGER_NET_PAGE_BUTTONS_READY) {
         return;
     }
-    switch (v1) {
-        case 1:
-            v2 = mPressFrames;
-            if (v2 < 0x1e) {
-                mPressFrames = v2 + 1;
+    switch (state) {
+        case RANGER_NET_PAGE_BUTTONS_PRESSED:
+            frames = mPressFrames;
+            if (frames < 0x1e) {
+                mPressFrames = frames + 1;
                 return;
             }
             mScene->RequestAction(mAction, 0);
-            func_ov027_020e3550();
+            Hide();
             break;
-        case 2:
+        case RANGER_NET_PAGE_BUTTONS_HIDDEN:
             break;
     }
 }
 
-s32 RangerNetPageButtons::func_ov027_020e3654(s32 a1) {
+BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
     s32 v1;
 
-    if (mState != 0) {
-        return 0;
+    if (mState != RANGER_NET_PAGE_BUTTONS_READY) {
+        return FALSE;
     }
     v1 = 1;
-    switch (a1) {
+    switch (buttonId) {
         case 0x21:
             mScene->StartSeqArcWrapper(0xf1);
             mScene->RequestAction(v1, 0);
@@ -106,7 +106,7 @@ s32 RangerNetPageButtons::func_ov027_020e3654(s32 a1) {
             mScene->StartSeqArcWrapper(0xf1);
             mScene->RequestAction(v1, 0);
             mMenuManager->SetButtonAnimation(0, 0x22, 0xf);
-            mScene->ShowPromptCursor(0);
+            mScene->ShowPromptCursor(FALSE);
             mPageIndex = mPageIndex + 1;
             mState = v1;
             mPressFrames = 0;
@@ -119,59 +119,59 @@ s32 RangerNetPageButtons::func_ov027_020e3654(s32 a1) {
 }
 
 RangerNetBackButton::RangerNetBackButton() {
-    mScene = 0;
-    mMenuManager = 0;
+    mScene = NULL;
+    mMenuManager = NULL;
     mAction = 0xd9;
-    mShownButton = 0;
+    mShownButton = RANGER_NET_SHOW_NONE;
 }
 
 RangerNetBackButton::~RangerNetBackButton() {}
 
-void RangerNetBackButton::func_ov027_020e3768(CRangerNetScene *a1, MenuManager *a2) {
-    mScene = a1;
-    mMenuManager = a2;
+void RangerNetBackButton::Init(CRangerNetScene *scene, MenuManager *menuManager) {
+    mScene = scene;
+    mMenuManager = menuManager;
 }
 
-void RangerNetBackButton::func_ov027_020e3770(s32 a1, s32 a2) {
-    mAction = a2;
-    mShownButton = a1;
-    if (a1 == 1) {
+void RangerNetBackButton::Show(s32 shownButton, s32 action) {
+    mAction = action;
+    mShownButton = shownButton;
+    if (shownButton == RANGER_NET_SHOW_BACK) {
         mMenuManager->SetButtonVisible(0, 4, 1);
         mMenuManager->SetButtonVisible(0, 0x19, 0);
         return;
     }
-    if (a1 == 2) {
+    if (shownButton == RANGER_NET_SHOW_CANCEL) {
         mMenuManager->SetButtonVisible(0, 4, 0);
         mMenuManager->SetButtonVisible(0, 0x19, 1);
         return;
     }
-    if (a1 != 0) {
+    if (shownButton != RANGER_NET_SHOW_NONE) {
         return;
     }
     mMenuManager->SetButtonVisible(0, 4, 0);
     mMenuManager->SetButtonVisible(0, 0x19, 0);
 }
 
-void RangerNetBackButton::func_ov027_020e381c() {
-    func_ov027_020e3770(0, 0xd9);
+void RangerNetBackButton::Hide() {
+    Show(RANGER_NET_SHOW_NONE, 0xd9);
 }
 
-void RangerNetBackButton::func_ov027_020e3830() {
+void RangerNetBackButton::SetNormalAnim() {
     mMenuManager->SetButtonAnimation(0, 4, 0);
     mMenuManager->SetButtonAnimation(0, 0x19, 0);
 }
 
-void RangerNetBackButton::func_ov027_020e3864() {
+void RangerNetBackButton::SetPressedAnim() {
     mMenuManager->SetButtonAnimation(0, 4, 1);
     mMenuManager->SetButtonAnimation(0, 0x19, 1);
 }
 
-s32 RangerNetBackButton::func_ov027_020e3898(s32 a1) {
-    if (func_ov027_020e393c() == 0) {
-        return 0;
+BOOL RangerNetBackButton::OnButtonPressed(s32 buttonId) {
+    if (IsShown() == FALSE) {
+        return FALSE;
     }
     s32 v1 = 1;
-    switch (a1) {
+    switch (buttonId) {
         case 0x19:
             mScene->StartSeqArcWrapper(6);
             mMenuManager->SetButtonAnimation(0, 0x19, v1);
@@ -189,261 +189,261 @@ s32 RangerNetBackButton::func_ov027_020e3898(s32 a1) {
     return v1;
 }
 
-s32 RangerNetBackButton::func_ov027_020e393c() {
-    if (mMenuManager->IsButtonVisible(0, 0x19) != 0 || mMenuManager->IsButtonVisible(0, 4) != 0) {
-        return 1;
+BOOL RangerNetBackButton::IsShown() {
+    if (mMenuManager->IsButtonVisible(0, 0x19) != FALSE || mMenuManager->IsButtonVisible(0, 4) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 RangerNetButton::RangerNetButton()
-    : mScene(0), mMenuManager(0), mMessageFiles(0), mButtonId(0), mLabelId(0), mFirstMarkerId(0), mSecondMarkerId(0),
-      mThirdMarkerId(0), mAction(0xd9), mCommands(0), mCommand(9), mDelayTimer(0), mArg0(0), mArg1(0), mArg2(0),
-      mIsWaiting(FALSE) {}
+    : mScene(NULL), mMenuManager(NULL), mMessageFiles(NULL), mButtonId(0), mLabelId(0), mFirstMarkerId(0),
+      mSecondMarkerId(0), mThirdMarkerId(0), mAction(0xd9), mCommands(0), mCommand(RANGER_NET_COMMAND_NONE),
+      mDelayTimer(0), mArg0(0), mArg1(0), mArg2(0), mIsWaiting(FALSE) {}
 
 RangerNetButton::~RangerNetButton() {
     mCommands.func_ov027_020e4a28();
 }
 
-void RangerNetButton::func_ov027_020e3a00(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3, s32 a4) {
-    s32 v1;
+void RangerNetButton::Init(CRangerNetScene *scene, MenuManager *menuManager, MessageFiles *messageFiles, s32 buttonId) {
+    s32 columnOffset;
 
-    mScene = a1;
-    mMenuManager = a2;
-    mMessageFiles = a3;
-    mButtonId = a4;
-    mLabelId = a4 + 5;
-    mFirstMarkerId = a4 + 0xa;
-    mSecondMarkerId = a4 + 0xe;
-    mThirdMarkerId = a4 + 0x12;
-    mAction = a4 + 0xd9;
-    v1 = a4 % 2 == 0 ? 0 : 4;
-    func_ov027_020e41d4(a4 + v1, 1);
-    func_ov027_020e4220(a4 + v1, 1);
+    mScene = scene;
+    mMenuManager = menuManager;
+    mMessageFiles = messageFiles;
+    mButtonId = buttonId;
+    mLabelId = buttonId + 5;
+    mFirstMarkerId = buttonId + 0xa;
+    mSecondMarkerId = buttonId + 0xe;
+    mThirdMarkerId = buttonId + 0x12;
+    mAction = buttonId + 0xd9;
+    columnOffset = buttonId % 2 == 0 ? 0 : 4;
+    MoveLabel(buttonId + columnOffset, 1);
+    func_ov027_020e4220(buttonId + columnOffset, 1);
     while (mCommands.mSize != 0) {
         mCommands.func_ov027_020e4984(1, Unkov027_020e3a00E());
     }
-    mCommand = 9;
+    mCommand = RANGER_NET_COMMAND_NONE;
     mDelayTimer = 0;
 }
 
-static inline Unkov027_020e3ac0 &func_ov027_020e3ac0_inline(Deque *v1) {
+static inline Unkov027_020e3ac0 &Update_inline(Deque *v1) {
     return ((Unkov027_020e3ac0 *) v1->mBlocks.func_ov027_020dec64_inline(v1->mStart / 0x33u))[v1->mStart % 0x33u];
 }
 
-void RangerNetButton::func_ov027_020e3ac0() {
-    s32 v1;
+void RangerNetButton::Update() {
+    s32 delay;
 
-    v1 = mDelayTimer;
-    if (v1 == 0) {
-        mCommand = 9;
+    delay = mDelayTimer;
+    if (delay == 0) {
+        mCommand = RANGER_NET_COMMAND_NONE;
         if (mCommands.mSize == 0) {
             return;
         }
         if (mIsWaiting != FALSE) {
             return;
         }
-        Unkov027_020e3ac0 item = func_ov027_020e3ac0_inline(&mCommands);
+        Unkov027_020e3ac0 item = Update_inline(&mCommands);
         mCommands.func_ov027_020e4984(1, Unkov027_020e3a00E());
         mCommand = item.mUnk_00;
         mDelayTimer = item.mUnk_04;
         mArg0 = item.mUnk_08;
         mArg1 = item.mUnk_0c;
         mArg2 = item.mUnk_10;
-        func_ov027_020e4100();
+        RunCommand();
         return;
     }
-    mDelayTimer = v1 - 1;
+    mDelayTimer = delay - 1;
 }
 
-s32 RangerNetButton::func_ov027_020e3bd8() {
+BOOL RangerNetButton::IsWaiting() {
     return mIsWaiting;
 }
 
-void RangerNetButton::func_ov027_020e3be0() {
+void RangerNetButton::ClearWaiting() {
     mIsWaiting = FALSE;
 }
 
-s32 RangerNetButton::func_ov027_020e3bec() {
+s32 RangerNetButton::GetAction() {
     return mAction;
 }
 
-s32 RangerNetButton::func_ov027_020e3bf4() {
+s32 RangerNetButton::GetButtonId() {
     return mButtonId;
 }
 
-s32 RangerNetButton::func_ov027_020e3bfc() {
+BOOL RangerNetButton::IsInBottomRow() {
     if (mMenuManager->GetComponentX(0, mButtonId) == 0x10 && mMenuManager->GetComponentY(0, mButtonId) == 0x88) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 RangerNetButton::func_ov027_020e3c40() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 RangerNetButton::GetPositionIndex() {
+    s32 x;
+    s32 y;
+    s32 positionIndex;
 
-    v1 = mMenuManager->GetComponentX(0, mButtonId);
-    v2 = mMenuManager->GetComponentY(0, mButtonId);
-    v3 = 0xf;
-    switch (v1) {
+    x = mMenuManager->GetComponentX(0, mButtonId);
+    y = mMenuManager->GetComponentY(0, mButtonId);
+    positionIndex = 0xf;
+    switch (x) {
         case 0xf0:
-            switch (v2) {
+            switch (y) {
                 case 0x28:
-                    v3 = 0;
+                    positionIndex = 0;
                     break;
                 case 0x68:
-                    v3 = 2;
+                    positionIndex = 2;
                     break;
                 case 0x88:
-                    v3 = 3;
+                    positionIndex = 3;
                     break;
                 case 0x48:
-                    v3 = 1;
+                    positionIndex = 1;
                     break;
             }
             break;
         case 0x100:
-            switch (v2) {
+            switch (y) {
                 case 0x28:
-                    v3 = 4;
+                    positionIndex = 4;
                     break;
                 case 0x68:
-                    v3 = 6;
+                    positionIndex = 6;
                     break;
                 case 0x88:
-                    v3 = 7;
+                    positionIndex = 7;
                     break;
                 case 0x48:
-                    v3 = 5;
+                    positionIndex = 5;
                     break;
             }
             break;
         case 0x10:
-            switch (v2) {
+            switch (y) {
                 case -0x18:
-                    v3 = 0xc;
+                    positionIndex = 0xc;
                     break;
                 case 0x28:
-                    v3 = 8;
+                    positionIndex = 8;
                     break;
                 case 0x48:
-                    v3 = 9;
+                    positionIndex = 9;
                     break;
                 case 0x68:
-                    v3 = 0xa;
+                    positionIndex = 0xa;
                     break;
                 case 0x88:
-                    v3 = 0xb;
+                    positionIndex = 0xb;
                     break;
                 case 0xc0:
-                    v3 = 0xd;
+                    positionIndex = 0xd;
                     break;
             }
             break;
     }
-    return v3;
+    return positionIndex;
 }
 
-s32 RangerNetButton::func_ov027_020e3d68() {
+BOOL RangerNetButton::IsNormal() {
     return mMenuManager->GetButtonAnimation(0, mButtonId) == 0;
 }
 
-s32 RangerNetButton::func_ov027_020e3d90() {
+BOOL RangerNetButton::IsSelected() {
     return mMenuManager->GetButtonAnimation(0, mButtonId) == 1;
 }
 
-void RangerNetButton::func_ov027_020e3db8(s32 a1) {
-    mMenuManager->SetButtonAnimation(0, mButtonId, a1 != 0);
+void RangerNetButton::SetSelected(s32 isSelected) {
+    mMenuManager->SetButtonAnimation(0, mButtonId, isSelected != 0);
 }
 
-enum Unk020e3de0Kind { UNK020E3DE0_KIND_0 };
+enum RangerNetCommandKind { RANGER_NET_COMMAND_SET_CONTENT };
 
-void RangerNetButton::func_ov027_020e3de0(s32 a1, s32 a2, s32 a3) {
-    struct UnkS32x3 sp8;
+void RangerNetButton::QueueSetContent(s32 messageIndex, s32 action, s32 marker) {
+    struct UnkS32x3 args;
 
-    sp8.mUnk_08 = a3;
-    sp8.mUnk_00 = a1;
-    sp8.mUnk_04 = a2;
-    enum Unk020e3de0Kind v1 = UNK020E3DE0_KIND_0;
-    s32 v2 = v1;
+    args.mUnk_08 = marker;
+    args.mUnk_00 = messageIndex;
+    args.mUnk_04 = action;
+    enum RangerNetCommandKind commandKind = RANGER_NET_COMMAND_SET_CONTENT;
+    s32 type = commandKind;
 
-    func_ov027_020e40a4(v2, 1, sp8);
+    QueueCommand(type, 1, args);
 }
 
-void RangerNetButton::func_ov027_020e3e24() {
-    struct UnkS32x3 sp8;
+void RangerNetButton::QueueWait() {
+    struct UnkS32x3 args;
 
-    sp8.mUnk_00 = 0;
-    sp8.mUnk_04 = 0;
-    sp8.mUnk_08 = 0;
-    func_ov027_020e40a4(1, 0, sp8);
+    args.mUnk_00 = 0;
+    args.mUnk_04 = 0;
+    args.mUnk_08 = 0;
+    QueueCommand(RANGER_NET_COMMAND_WAIT, 0, args);
 }
 
-void RangerNetButton::func_ov027_020e3e6c(s32 a1) {
-    struct UnkS32x3 sp8;
+void RangerNetButton::QueueDelay(s32 frames) {
+    struct UnkS32x3 args;
 
-    sp8.mUnk_00 = 0;
-    sp8.mUnk_04 = 0;
-    sp8.mUnk_08 = 0;
-    func_ov027_020e40a4(2, a1, sp8);
+    args.mUnk_00 = 0;
+    args.mUnk_04 = 0;
+    args.mUnk_08 = 0;
+    QueueCommand(RANGER_NET_COMMAND_DELAY, frames, args);
 }
 
-void RangerNetButton::func_ov027_020e3eb8(s32 a1) {
-    struct UnkS32x3 sp8;
+void RangerNetButton::QueuePlace(s32 position) {
+    struct UnkS32x3 args;
 
-    sp8.mUnk_04 = 0;
-    sp8.mUnk_08 = 0;
-    sp8.mUnk_00 = a1;
-    func_ov027_020e40a4(3, 1, sp8);
+    args.mUnk_04 = 0;
+    args.mUnk_08 = 0;
+    args.mUnk_00 = position;
+    QueueCommand(RANGER_NET_COMMAND_PLACE, 1, args);
 }
 
-void RangerNetButton::func_ov027_020e3f00(s32 a1, s32 a2) {
-    struct UnkS32x3 sp8;
+void RangerNetButton::QueueMove(s32 position, s32 frames) {
+    struct UnkS32x3 args;
 
-    sp8.mUnk_08 = 0;
-    sp8.mUnk_04 = a2;
-    sp8.mUnk_00 = a1;
-    func_ov027_020e40a4(4, 0, sp8);
-    func_ov027_020e40a4(5, a2, sp8);
+    args.mUnk_08 = 0;
+    args.mUnk_04 = frames;
+    args.mUnk_00 = position;
+    QueueCommand(RANGER_NET_COMMAND_MOVE_LABEL, 0, args);
+    QueueCommand(RANGER_NET_COMMAND_MOVE_BUTTON, frames, args);
 }
 
-void RangerNetButton::func_ov027_020e3f70() {
-    func_ov027_020e3fb0(0);
+void RangerNetButton::QueueNormalAnim() {
+    QueueSetAnim(0);
 }
 
-void RangerNetButton::func_ov027_020e3f80() {
-    func_ov027_020e3fb0(2);
+void RangerNetButton::QueueAnim2() {
+    QueueSetAnim(2);
 }
 
-void RangerNetButton::func_ov027_020e3f90() {
-    func_ov027_020e3fb0(1);
+void RangerNetButton::QueueSelectedAnim() {
+    QueueSetAnim(1);
 }
 
-void RangerNetButton::func_ov027_020e3fa0() {
-    func_ov027_020e3fb0(3);
+void RangerNetButton::QueueAnim3() {
+    QueueSetAnim(3);
 }
 
-void RangerNetButton::func_ov027_020e3fb0(s32 a1) {
-    struct UnkS32x3 sp8;
+void RangerNetButton::QueueSetAnim(s32 anim) {
+    struct UnkS32x3 args;
 
-    sp8.mUnk_04 = 0;
-    sp8.mUnk_08 = 0;
-    sp8.mUnk_00 = a1;
-    func_ov027_020e40a4(6, 0, sp8);
+    args.mUnk_04 = 0;
+    args.mUnk_08 = 0;
+    args.mUnk_00 = anim;
+    QueueCommand(RANGER_NET_COMMAND_SET_ANIM, 0, args);
 }
 
-void RangerNetButton::func_ov027_020e3ff8(s32 a1) {
-    struct UnkS32x3 sp8;
+void RangerNetButton::QueueAction(s32 action) {
+    struct UnkS32x3 args;
 
-    sp8.mUnk_04 = 0;
-    sp8.mUnk_08 = 0;
-    sp8.mUnk_00 = a1;
-    func_ov027_020e40a4(7, 0, sp8);
+    args.mUnk_04 = 0;
+    args.mUnk_08 = 0;
+    args.mUnk_00 = action;
+    QueueCommand(RANGER_NET_COMMAND_ACTION, 0, args);
 }
 
-void RangerNetButton::func_ov027_020e4040() {
+void RangerNetButton::Hide() {
     func_ov027_020e42c0(0);
     mMenuManager->SetButtonVisible(0, mButtonId, 0);
     mMenuManager->SetButtonVisible(0, mFirstMarkerId, 0);
@@ -451,66 +451,66 @@ void RangerNetButton::func_ov027_020e4040() {
     mMenuManager->SetButtonVisible(0, mThirdMarkerId, 0);
 }
 
-struct Unkov027_020e40a4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ UnkS32x3 mUnk_08;
+struct RangerNetCommand {
+    /* 00 */ s32 mType;
+    /* 04 */ s32 mDelay;
+    /* 08 */ UnkS32x3 mArgs;
 };
 
 struct Unkov027_020e40a4E {};
 
 // non-matching: sched
-void RangerNetButton::func_ov027_020e40a4(s32 a1, s32 a2, struct UnkS32x3 a3) {
+void RangerNetButton::QueueCommand(s32 a1, s32 a2, struct UnkS32x3 a3) {
     const Unkov027_020e40a4E &tag = Unkov027_020e40a4E();
-    struct Unkov027_020e40a4Z sp4;
+    struct RangerNetCommand sp4;
 
-    sp4.mUnk_08 = a3;
-    sp4.mUnk_00 = a1;
-    sp4.mUnk_04 = a2;
+    sp4.mArgs = a3;
+    sp4.mType = a1;
+    sp4.mDelay = a2;
     ((void (*)(...)) func_ov027_020e4408)(&mCommands, &sp4, tag);
 }
 
-void RangerNetButton::func_ov027_020e4100() {
-    s32 v1;
-    s32 v2;
+void RangerNetButton::RunCommand() {
+    s32 command;
+    s32 position;
 
-    v1 = mCommand;
-    switch (v1) {
-        case 2:
+    command = mCommand;
+    switch (command) {
+        case RANGER_NET_COMMAND_DELAY:
             break;
-        case 0:
+        case RANGER_NET_COMMAND_SET_CONTENT:
             func_ov027_020e42c0(mArg0);
             mAction = mArg1;
             func_ov027_020e4350(mArg2);
             break;
-        case 1:
+        case RANGER_NET_COMMAND_WAIT:
             mIsWaiting = TRUE;
             break;
-        case 3:
-            v2 = mArg0;
-            func_ov027_020e41d4(v2, 1);
-            func_ov027_020e4220(v2, 1);
+        case RANGER_NET_COMMAND_PLACE:
+            position = mArg0;
+            MoveLabel(position, 1);
+            func_ov027_020e4220(position, 1);
             break;
-        case 4:
-            func_ov027_020e41d4(mArg0, mArg1);
+        case RANGER_NET_COMMAND_MOVE_LABEL:
+            MoveLabel(mArg0, mArg1);
             break;
-        case 5:
+        case RANGER_NET_COMMAND_MOVE_BUTTON:
             func_ov027_020e4220(mArg0, mArg1);
             break;
-        case 6:
+        case RANGER_NET_COMMAND_SET_ANIM:
             mMenuManager->SetButtonAnimation(0, mButtonId, mArg0);
             break;
-        case 7:
+        case RANGER_NET_COMMAND_ACTION:
             mScene->RequestAction(mArg0, 0);
             break;
     }
 }
 
-extern const s32 data_ov027_020ea2ec[];
+extern const s32 gRangerNetButtonPositions[];
 
-void RangerNetButton::func_ov027_020e41d4(s32 a1, s32 a2) {
-    s32 v1;
+void RangerNetButton::MoveLabel(s32 position, s32 frames) {
+    s32 top;
 
-    v1 = data_ov027_020ea2ec[(a1 << 1) + 1] + 5;
-    mMenuManager->StartComponentMove(0, mLabelId, data_ov027_020ea2ec[a1 << 1] + 8, v1, a2);
+    top = gRangerNetButtonPositions[(position << 1) + 1] + 5;
+    mMenuManager->StartComponentMove(0, mLabelId, gRangerNetButtonPositions[position << 1] + 8, top, frames);
 }

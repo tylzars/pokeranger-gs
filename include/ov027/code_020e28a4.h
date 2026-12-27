@@ -9,5 +9,5 @@ class RangerNetPromptCursor;
 
 class MenuManager;
 
-/* pairs of a message and the number that goes with it */
-extern const s32 data_ov027_020ea004[6];
+/* message file and entry of each title */
+extern const s32 gRangerNetTitleMessages[6];

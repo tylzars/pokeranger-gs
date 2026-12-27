@@ -336,17 +336,17 @@ void CRangerNetScene::RequestAction(s32 action, s32 isNow) {
 void CRangerNetScene::RunAction(s32 action) {
     switch (action) {
         case 0:
-            mBackButton->func_ov027_020e3830();
+            mBackButton->SetNormalAnim();
             mIsInputEnabled = TRUE;
             return;
         case 1:
-            mBackButton->func_ov027_020e3864();
+            mBackButton->SetPressedAnim();
             mIsInputEnabled = FALSE;
             return;
         case 2:
             RequestAction(1, 0);
             mButtons->func_ov027_020e5870();
-            mBackButton->func_ov027_020e3770(1, 3);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 3);
             SetState(1);
             return;
         case 3:
@@ -357,23 +357,23 @@ void CRangerNetScene::RunAction(s32 action) {
         case 4:
             RequestAction(1, 0);
             mButtons->func_ov027_020e5a3c();
-            mBackButton->func_ov027_020e3770(1, 8);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 8);
             return;
         case 5:
             RequestAction(1, 0);
             mButtons->func_ov027_020e6764();
             mButtons->func_ov027_020e6860();
-            mBackButton->func_ov027_020e3770(1, 9);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 9);
             return;
         case 6: {
             s32 entries[3];
 
             RequestAction(1, 0);
-            mPageButtons->func_ov027_020e34d0();
-            ListResultsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            mPageButtons->ResetPage();
+            ListResultsOnPage(entries, mPageButtons->GetPage());
             mButtons->func_ov027_020e79d0();
             mButtons->func_ov027_020e7acc(entries, 1);
-            mBackButton->func_ov027_020e3770(1, 10);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 10);
             return;
         }
         case 7:
@@ -383,37 +383,37 @@ void CRangerNetScene::RunAction(s32 action) {
         case 8:
             RequestAction(1, 0);
             mButtons->func_ov027_020e5c74();
-            mBackButton->func_ov027_020e3770(1, 3);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 3);
             return;
         case 9:
             RequestAction(1, 0);
             mButtons->func_ov027_020e69e8();
-            mBackButton->func_ov027_020e3770(1, 3);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 3);
             return;
         case 10:
             RequestAction(1, 0);
             mButtons->func_ov027_020e7c50();
-            mBackButton->func_ov027_020e3770(1, 3);
-            mPageButtons->func_ov027_020e3550();
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 3);
+            mPageButtons->Hide();
             SetState(1);
             return;
         case 11:
-            mBackButton->func_ov027_020e381c();
-            mMessageWindow->func_ov027_020e2c8c(61);
+            mBackButton->Hide();
+            mMessageWindow->RequestMessage(61);
             SetState(0);
             return;
         case 12:
-            mBackButton->func_ov027_020e381c();
-            mMessageWindow->func_ov027_020e2c8c(62);
-            mTitle->func_ov027_020e2ae8(0);
+            mBackButton->Hide();
+            mMessageWindow->RequestMessage(62);
+            mTitle->Show(0);
             mDelayTimer = 180;
             mSlotIndex = 0;
             SetState(6);
             return;
         case 13:
             RequestAction(0, 0);
-            mMessageWindow->func_ov027_020e2c8c(63);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(63);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 14:
@@ -422,21 +422,21 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case 15:
             StartSeqArcWrapper(56);
-            mMessageWindow->func_ov027_020e2c8c(1);
+            mMessageWindow->RequestMessage(1);
             StartWvr();
             mMissionDownload->func_ov027_020e931c();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_WCM);
-            mBackButton->func_ov027_020e3770(2, 17);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 17);
             SetState(9);
             RequestAction(0, 0);
             return;
         case 16:
             StopSeqArcWrapper(56);
             RequestAction(0, 0);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mBanner->StopScroll();
-            mMessageWindow->func_ov027_020e2c8c(8);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(8);
+            mTitle->Show(1);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             SetState(2);
             return;
@@ -445,23 +445,23 @@ void CRangerNetScene::RunAction(s32 action) {
                 return;
             }
             StopSeqArcWrapper(56);
-            mTitle->func_ov027_020e2b78();
-            mBackButton->func_ov027_020e381c();
+            mTitle->Hide();
+            mBackButton->Hide();
             mPrompt->Show(18, 19);
-            mMessageWindow->func_ov027_020e2c8c(2);
+            mMessageWindow->RequestMessage(2);
             SetState(4);
             return;
         case 18:
             RequestAction(1, 0);
             RequestAction(20, 0);
-            mMessageWindow->func_ov027_020e2efc();
+            mMessageWindow->Hide();
             SetState(9);
             return;
         case 19:
             StartSeqArcWrapper(56);
             RequestAction(0, 0);
-            mMessageWindow->func_ov027_020e2c8c(1);
-            mBackButton->func_ov027_020e3770(2, 17);
+            mMessageWindow->RequestMessage(1);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 17);
             SetState(9);
             return;
         case 20:
@@ -476,11 +476,11 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case 22:
             RequestAction(0, 0);
-            mTitle->func_ov027_020e2b78();
-            mPageButtons->func_ov027_020e3550();
-            mBackButton->func_ov027_020e381c();
+            mTitle->Hide();
+            mPageButtons->Hide();
+            mBackButton->Hide();
             mPrompt->Show(23, 24);
-            mMessageWindow->func_ov027_020e2c8c(2);
+            mMessageWindow->RequestMessage(2);
             SetState(11);
             return;
         case 23:
@@ -490,8 +490,8 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 entries[3];
 
             RequestAction(1, 0);
-            mMessageWindow->func_ov027_020e2efc();
-            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->func_ov027_020e34dc());
+            mMessageWindow->Hide();
+            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->GetPage());
             mButtons->func_ov027_020e5f80(entries, 1, 34);
             SetState(1);
             return;
@@ -502,15 +502,15 @@ void CRangerNetScene::RunAction(s32 action) {
             RequestAction(26, 0);
             mMissionDownload->func_ov027_020e9358();
             mMissionDownload->func_ov027_020e9d9c();
-            mPageButtons->func_ov027_020e3550();
+            mPageButtons->Hide();
             StopIdleTimeout();
             SetState(1);
             return;
         case 27:
-            mTitle->func_ov027_020e2b78();
+            mTitle->Hide();
             mPrompt->Show(28, 29);
-            mBackButton->func_ov027_020e381c();
-            mMessageWindow->func_ov027_020e2c8c(2);
+            mBackButton->Hide();
+            mMessageWindow->RequestMessage(2);
             StartIdleTimeout(7200, 52);
             mMissionDownload->func_ov027_020e9d90();
             SetState(11);
@@ -522,9 +522,9 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case 29:
             RequestAction(0, 0);
-            mBackButton->func_ov027_020e3770(2, 27);
-            mMessageWindow->func_ov027_020e2c8c(3);
-            mTitle->func_ov027_020e2ae8(0);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 27);
+            mMessageWindow->RequestMessage(3);
+            mTitle->Show(0);
             mMissionDownload->func_ov027_020e9d9c();
             StopIdleTimeout();
             SetState(9);
@@ -533,26 +533,26 @@ void CRangerNetScene::RunAction(s32 action) {
             StopSeqArcWrapper(156);
             RequestAction(1, 0);
             mMissionDownload->func_ov027_020e9358();
-            mTitle->func_ov027_020e2b78();
+            mTitle->Hide();
             mBanner->StopScroll();
             mButtons->func_ov027_020e62f8(31);
             SetState(1);
             return;
         case 31:
-            mMessageWindow->func_ov027_020e2c8c(5);
+            mMessageWindow->RequestMessage(5);
             SetState(9);
             return;
         case 26:
-            mMessageWindow->func_ov027_020e2c8c(5);
+            mMessageWindow->RequestMessage(5);
             SetState(9);
             return;
         case 32:
             TerminateWvr();
             mMissionDownload->func_ov027_020e92e0();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mBackButton->func_ov027_020e381c();
-            mMessageWindow->func_ov027_020e2c8c(0);
-            mTitle->func_ov027_020e2ae8(1);
+            mBackButton->Hide();
+            mMessageWindow->RequestMessage(0);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 33: {
@@ -561,9 +561,9 @@ void CRangerNetScene::RunAction(s32 action) {
             StopSeqArcWrapper(56);
             StartSeqArcWrapper(57);
             RequestAction(1, 0);
-            mMessageWindow->func_ov027_020e2efc();
-            mPageButtons->func_ov027_020e34d0();
-            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->func_ov027_020e34dc());
+            mMessageWindow->Hide();
+            mPageButtons->ResetPage();
+            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->GetPage());
             mButtons->func_ov027_020e5f80(entries, 1, 34);
             SetState(1);
             return;
@@ -572,10 +572,10 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 missionCount;
             s32 page;
 
-            mBackButton->func_ov027_020e3770(2, 21);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 21);
             missionCount = mMissionDownload->func_ov027_020e9370();
-            page = mPageButtons->func_ov027_020e34dc();
-            mPageButtons->func_ov027_020e34e4(page > 0, page < (missionCount - 1) / 3, 35);
+            page = mPageButtons->GetPage();
+            mPageButtons->Show(page > 0, page < (missionCount - 1) / 3, 35);
             StartIdleTimeout(7200, 48);
             SetState(10);
             RequestAction(0, 0);
@@ -585,9 +585,9 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 entries[3];
 
             mButtons->func_ov027_020e6238(217, 0);
-            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->func_ov027_020e34dc());
+            mMissionDownload->func_ov027_020e93a4(entries, mPageButtons->GetPage());
             mButtons->func_ov027_020e5f80(entries, 0, 34);
-            mPageButtons->func_ov027_020e3550();
+            mPageButtons->Hide();
             SetState(1);
             return;
         }
@@ -604,8 +604,8 @@ void CRangerNetScene::RunAction(s32 action) {
         case 46:
         case 47:
             RequestAction(1, 0);
-            mBackButton->func_ov027_020e3770(2, 27);
-            mPageButtons->func_ov027_020e3550();
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 27);
+            mPageButtons->Hide();
             mMissionDownload->func_ov027_020e939c(action - 36);
             mMissionDownload->func_ov027_020e9d9c();
             mButtons->func_ov027_020e6144(action);
@@ -617,25 +617,25 @@ void CRangerNetScene::RunAction(s32 action) {
             mMissionDownload->func_ov027_020e9364();
             mMissionDownload->func_ov027_020e9d9c();
             mPrompt->Hide();
-            mPageButtons->func_ov027_020e3550();
-            mBackButton->func_ov027_020e381c();
+            mPageButtons->Hide();
+            mBackButton->Hide();
             mButtons->func_ov027_020e6238(49, 1);
             SetState(1);
             return;
         case 49:
-            mMessageWindow->func_ov027_020e2c8c(21);
+            mMessageWindow->RequestMessage(21);
             SetState(9);
             return;
         case 50:
-            mMessageWindow->func_ov027_020e2c8c(6);
+            mMessageWindow->RequestMessage(6);
             return;
         case 51:
             RequestAction(1, 0);
             StopSeqArcWrapper(156);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mBanner->StopScroll();
-            mTitle->func_ov027_020e2b78();
-            mMessageWindow->func_ov027_020e2c8c(37);
+            mTitle->Hide();
+            mMessageWindow->RequestMessage(37);
             return;
         case 52:
             StopSeqArcWrapper(156);
@@ -643,8 +643,8 @@ void CRangerNetScene::RunAction(s32 action) {
             mMissionDownload->func_ov027_020e9d9c();
             mPrompt->Hide();
             mBanner->StopScroll();
-            mTitle->func_ov027_020e2b78();
-            mMessageWindow->func_ov027_020e2c8c(21);
+            mTitle->Hide();
+            mMessageWindow->RequestMessage(21);
             SetState(9);
             return;
         case 53:
@@ -654,19 +654,19 @@ void CRangerNetScene::RunAction(s32 action) {
         case 54:
             StartSeqArcWrapper(156);
             mBanner->StartScroll();
-            mTitle->func_ov027_020e2ae8(0);
-            mMessageWindow->func_ov027_020e2c8c(3);
+            mTitle->Show(0);
+            mMessageWindow->RequestMessage(3);
             return;
         case 55:
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->func_ov027_020e2c8c(4);
+            mMessageWindow->RequestMessage(4);
             return;
         case 56:
-            mBackButton->func_ov027_020e381c();
-            mMessageWindow->func_ov027_020e2c8c(5);
+            mBackButton->Hide();
+            mMessageWindow->RequestMessage(5);
             return;
         case 57:
-            mMessageWindow->func_ov027_020e2c8c(7);
+            mMessageWindow->RequestMessage(7);
             return;
         case 58:
         case 59:
@@ -687,8 +687,8 @@ void CRangerNetScene::RunAction(s32 action) {
         case 70:
             StopSeqArcWrapper(156);
             mBanner->StopScroll();
-            mMessageWindow->func_ov027_020e2c8c(mMissionIndex + 9);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(mMissionIndex + 9);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 71:
@@ -700,15 +700,15 @@ void CRangerNetScene::RunAction(s32 action) {
             RequestAction(0, 0);
             mButtons->func_ov027_020e8240();
             mPrompt->Hide();
-            mPageButtons->func_ov027_020e3550();
-            mBackButton->func_ov027_020e381c();
+            mPageButtons->Hide();
+            mBackButton->Hide();
             mBanner->StopScroll();
-            mTitle->func_ov027_020e2ae8(1);
+            mTitle->Show(1);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             if (mMissionDownload->func_ov027_020e9da8() == 1) {
-                mMessageWindow->func_ov027_020e2c8c(36);
+                mMessageWindow->RequestMessage(36);
             } else {
-                mMessageWindow->func_ov027_020e2e14(mMissionDownload->func_ov027_020e9db0(),
+                mMessageWindow->RequestErrorMessage(mMissionDownload->func_ov027_020e9db0(),
                                                     mMissionDownload->func_ov027_020e9db8());
             }
             SetState(2);
@@ -718,22 +718,22 @@ void CRangerNetScene::RunAction(s32 action) {
             StopSeqArcWrapper(156);
             StartSeqArcWrapper(163);
             RequestAction(0, 0);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mBanner->StopScroll();
-            mTitle->func_ov027_020e2ae8(1);
+            mTitle->Show(1);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->func_ov027_020e2c8c(22);
+            mMessageWindow->RequestMessage(22);
             SetState(2);
             return;
         case 73:
             StopSeqArcWrapper(56);
             StopSeqArcWrapper(156);
             StartSeqArcWrapper(163);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mBanner->StopScroll();
-            mTitle->func_ov027_020e2b78();
+            mTitle->Hide();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->func_ov027_020e2c8c(35);
+            mMessageWindow->RequestMessage(35);
             SetState(0);
             return;
         case 74:
@@ -742,11 +742,11 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case 75:
             StartSeqArcWrapper(56);
-            mMessageWindow->func_ov027_020e2c8c(38);
+            mMessageWindow->RequestMessage(38);
             StartWvr();
             mWireless->SetState(WIRELESS_STATE_SCAN);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_BEACON);
-            mBackButton->func_ov027_020e3770(2, 76);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 76);
             SetState(13);
             RequestAction(0, 0);
             return;
@@ -769,7 +769,7 @@ void CRangerNetScene::RunAction(s32 action) {
             StopSeqArcWrapper(156);
             RequestAction(1, 0);
             mWireless->RequestCancel(81);
-            mTitle->func_ov027_020e2b78();
+            mTitle->Hide();
             mBanner->StopScroll();
             mButtons->func_ov027_020e669c(80);
             SetState(1);
@@ -780,21 +780,21 @@ void CRangerNetScene::RunAction(s32 action) {
         case 81:
             TerminateWvr();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mBackButton->func_ov027_020e381c();
-            mMessageWindow->func_ov027_020e2c8c(0);
-            mTitle->func_ov027_020e2ae8(1);
+            mBackButton->Hide();
+            mMessageWindow->RequestMessage(0);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 82:
             StopSeqArcWrapper(56);
             StartSeqArcWrapper(57);
             RequestAction(1, 0);
-            mMessageWindow->func_ov027_020e2efc();
+            mMessageWindow->Hide();
             mButtons->func_ov027_020e6460(mWireless->GetMissionIndex(), 83);
             SetState(1);
             return;
         case 83:
-            mBackButton->func_ov027_020e3770(2, 77);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 77);
             SetState(15);
             RequestAction(0, 0);
             return;
@@ -811,7 +811,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 94:
         case 95:
             RequestAction(1, 0);
-            mBackButton->func_ov027_020e3770(2, 79);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 79);
             mButtons->func_ov027_020e6554();
             SetState(1);
             return;
@@ -822,13 +822,13 @@ void CRangerNetScene::RunAction(s32 action) {
         case 97:
             StartSeqArcWrapper(156);
             mBanner->StartScroll();
-            mTitle->func_ov027_020e2ae8(0);
-            mMessageWindow->func_ov027_020e2c8c(39);
+            mTitle->Show(0);
+            mMessageWindow->RequestMessage(39);
             return;
         case 98:
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mBackButton->func_ov027_020e381c();
-            mMessageWindow->func_ov027_020e2c8c(40);
+            mBackButton->Hide();
+            mMessageWindow->RequestMessage(40);
             return;
         case 99:
         case 100:
@@ -849,8 +849,8 @@ void CRangerNetScene::RunAction(s32 action) {
         case 111:
             StopSeqArcWrapper(156);
             mBanner->StopScroll();
-            mMessageWindow->func_ov027_020e2c8c(mMissionIndex + 41);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(mMissionIndex + 41);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 112:
@@ -858,56 +858,56 @@ void CRangerNetScene::RunAction(s32 action) {
             StopSeqArcWrapper(156);
             StartSeqArcWrapper(163);
             RequestAction(0, 0);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mBanner->StopScroll();
-            mTitle->func_ov027_020e2ae8(1);
+            mTitle->Show(1);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             if (action == 113) {
-                mMessageWindow->func_ov027_020e2c8c(54);
+                mMessageWindow->RequestMessage(54);
             } else {
-                mMessageWindow->func_ov027_020e2c8c(53);
+                mMessageWindow->RequestMessage(53);
             }
             SetState(2);
             return;
         case 114:
             StopSeqArcWrapper(156);
             StartSeqArcWrapper(163);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mBanner->StopScroll();
-            mTitle->func_ov027_020e2b78();
+            mTitle->Hide();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->func_ov027_020e2c8c(55);
+            mMessageWindow->RequestMessage(55);
             SetState(0);
             return;
         case 115:
-            mMessageWindow->func_ov027_020e2c8c(39);
+            mMessageWindow->RequestMessage(39);
             return;
         case 116:
-            mMessageWindow->func_ov027_020e2c8c(56);
+            mMessageWindow->RequestMessage(56);
             return;
         case 117: {
             s32 entries[3];
 
             RequestAction(1, 0);
-            mPageButtons->func_ov027_020e34d0();
-            ListSlotsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            mPageButtons->ResetPage();
+            ListSlotsOnPage(entries, mPageButtons->GetPage());
             mButtons->func_ov027_020e6c10();
             mButtons->func_ov027_020e6cf8(entries, 1);
-            mBackButton->func_ov027_020e3770(1, 118);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 118);
             return;
         }
         case 118:
             RequestAction(1, 0);
-            mPageButtons->func_ov027_020e3550();
+            mPageButtons->Hide();
             mButtons->func_ov027_020e6e70();
-            mBackButton->func_ov027_020e3770(1, 9);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 9);
             SetState(1);
             return;
         case 119: {
             s32 slotCount = CountListedSlots();
-            s32 slotPage = mPageButtons->func_ov027_020e34dc();
+            s32 slotPage = mPageButtons->GetPage();
 
-            mPageButtons->func_ov027_020e34e4(slotPage > 0, slotPage < (slotCount - 1) / 3, 120);
+            mPageButtons->Show(slotPage > 0, slotPage < (slotCount - 1) / 3, 120);
             SetState(3);
             RequestAction(0, 0);
             return;
@@ -916,21 +916,21 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 entries[3];
 
             mButtons->func_ov027_020e7060(217, 0);
-            ListSlotsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            ListSlotsOnPage(entries, mPageButtons->GetPage());
             mButtons->func_ov027_020e6cf8(entries, 0);
-            mPageButtons->func_ov027_020e3550();
+            mPageButtons->Hide();
             SetState(1);
             return;
         }
         case 121:
             RequestAction(1, 0);
             mButtons->func_ov027_020e72f4();
-            mBackButton->func_ov027_020e3770(1, 122);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 122);
             return;
         case 122:
             RequestAction(1, 0);
             mButtons->func_ov027_020e74b4();
-            mBackButton->func_ov027_020e3770(1, 9);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 9);
             return;
         case 123:
         case 124:
@@ -943,7 +943,7 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 messageIndex;
 
             RequestAction(1, 0);
-            mPageButtons->func_ov027_020e3550();
+            mPageButtons->Hide();
             if (IsSlotUnlocked(action - 123) && action != 129) {
                 if (action >= 126) {
                     mButtons->func_ov027_020e7710(action);
@@ -963,7 +963,7 @@ void CRangerNetScene::RunAction(s32 action) {
             } else if (action == 129) {
                 messageIndex = 60;
             }
-            mMessageWindow->func_ov027_020e2c8c(messageIndex);
+            mMessageWindow->RequestMessage(messageIndex);
             mButtons->func_ov027_020e5564(action);
             mReturnsToPages = action < 126 || action > 128;
             SetState(16);
@@ -977,10 +977,10 @@ void CRangerNetScene::RunAction(s32 action) {
         case 135: {
             s32 slot;
 
-            mMessageWindow->func_ov027_020e2c8c(57);
+            mMessageWindow->RequestMessage(57);
             slot = action - 130;
             mPrompt->Show(slot + 136, slot + 148);
-            mBackButton->func_ov027_020e3770(1, slot + 148);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, slot + 148);
             mInfoPanel->func_ov027_020e8598(slot);
             SetState(4);
             return;
@@ -992,7 +992,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 140:
         case 141:
             RequestAction(1, 0);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mPrompt->Hide();
             mSlotIndex = action - 136;
             gBackupSlotBuffer.ResetState();
@@ -1016,15 +1016,15 @@ void CRangerNetScene::RunAction(s32 action) {
             RequestAction(1, 0);
             if (action >= 151) {
                 mButtons->func_ov027_020e7884(action);
-                mBackButton->func_ov027_020e3770(1, 122);
+                mBackButton->Show(RANGER_NET_SHOW_BACK, 122);
             } else {
                 s32 entries[3];
 
-                ListSlotsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+                ListSlotsOnPage(entries, mPageButtons->GetPage());
                 mButtons->func_ov027_020e71a0(action, entries);
-                mBackButton->func_ov027_020e3770(1, 118);
+                mBackButton->Show(RANGER_NET_SHOW_BACK, 118);
             }
-            mMessageWindow->func_ov027_020e2efc();
+            mMessageWindow->Hide();
             mPrompt->Hide();
             mInfoPanel->func_ov027_020e8588();
             SetState(1);
@@ -1042,15 +1042,15 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case 160:
             mInfoPanel->func_ov027_020e8588();
-            mMessageWindow->func_ov027_020e2c8c(63);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(63);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 161: {
             s32 kindCount = CountResultKinds();
-            s32 kindPage = mPageButtons->func_ov027_020e34dc();
+            s32 kindPage = mPageButtons->GetPage();
 
-            mPageButtons->func_ov027_020e34e4(kindPage > 0, kindPage < (kindCount - 1) / 3, 162);
+            mPageButtons->Show(kindPage > 0, kindPage < (kindCount - 1) / 3, 162);
             SetState(3);
             RequestAction(0, 0);
             return;
@@ -1059,9 +1059,9 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 entries[3];
 
             mButtons->func_ov027_020e7ea8(217, 0);
-            ListResultsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            ListResultsOnPage(entries, mPageButtons->GetPage());
             mButtons->func_ov027_020e7acc(entries, 0);
-            mPageButtons->func_ov027_020e3550();
+            mPageButtons->Hide();
             SetState(1);
             return;
         }
@@ -1075,7 +1075,7 @@ void CRangerNetScene::RunAction(s32 action) {
             RequestAction(1, 0);
             if (HasUnsentResult(mSendKind)) {
                 mButtons->func_ov027_020e7ea8(action, 1);
-                mPageButtons->func_ov027_020e3550();
+                mPageButtons->Hide();
                 SetState(1);
                 return;
             }
@@ -1083,7 +1083,7 @@ void CRangerNetScene::RunAction(s32 action) {
             if (sendButton != NULL) {
                 sendButton->func_ov027_020e42c0(0);
             }
-            mMessageWindow->func_ov027_020e2c8c(64);
+            mMessageWindow->RequestMessage(64);
             mButtons->func_ov027_020e5564(action);
             SetState(19);
             return;
@@ -1094,8 +1094,8 @@ void CRangerNetScene::RunAction(s32 action) {
         case 170: {
             s32 variant;
 
-            mBackButton->func_ov027_020e3770(1, mSendKind + 171);
-            mMessageWindow->func_ov027_020e2c8c(mSendKind + 65);
+            mBackButton->Show(RANGER_NET_SHOW_BACK, mSendKind + 171);
+            mMessageWindow->RequestMessage(mSendKind + 65);
             mConfirmButton->func_ov027_020e82c8(0, mSendKind + 175, 1);
             variant = 0;
             if (mSendKind == 3) {
@@ -1112,9 +1112,9 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 entries[3];
 
             RequestAction(1, 0);
-            mBackButton->func_ov027_020e3770(1, 10);
-            mMessageWindow->func_ov027_020e2efc();
-            ListResultsOnPage(entries, mPageButtons->func_ov027_020e34dc());
+            mBackButton->Show(RANGER_NET_SHOW_BACK, 10);
+            mMessageWindow->Hide();
+            ListResultsOnPage(entries, mPageButtons->GetPage());
             mButtons->func_ov027_020e7fe0(action, entries);
             mConfirmButton->func_ov027_020e839c();
             mInfoPanel->func_ov027_020e8588();
@@ -1128,8 +1128,8 @@ void CRangerNetScene::RunAction(s32 action) {
             mWireless->SetState(WIRELESS_STATE_LINK_CONNECT);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_WM);
             mConfirmButton->func_ov027_020e839c();
-            mMessageWindow->func_ov027_020e2c8c(69);
-            mBackButton->func_ov027_020e3770(2, 179);
+            mMessageWindow->RequestMessage(69);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, 179);
             mWaitAnim->Start();
             mInfoPanel->func_ov027_020e8778(0);
             SetState(21);
@@ -1146,8 +1146,8 @@ void CRangerNetScene::RunAction(s32 action) {
             mSendBinSender->Start(fileIndex);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_WM);
             mConfirmButton->func_ov027_020e839c();
-            mMessageWindow->func_ov027_020e2c8c(fileIndex + 70);
-            mBackButton->func_ov027_020e3770(2, fileIndex + 180);
+            mMessageWindow->RequestMessage(fileIndex + 70);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, fileIndex + 180);
             mWaitAnim->Start();
             mInfoPanel->func_ov027_020e8778(mSendKind);
             SetState(22);
@@ -1168,11 +1168,11 @@ void CRangerNetScene::RunAction(s32 action) {
         case 183:
             RequestAction(0, 0);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mWaitAnim->Stop();
             mInfoPanel->func_ov027_020e8588();
-            mMessageWindow->func_ov027_020e2c8c(73);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(73);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 184:
@@ -1180,21 +1180,21 @@ void CRangerNetScene::RunAction(s32 action) {
             StopSeqArcWrapper(56);
             StartSeqArcWrapper(163);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mWaitAnim->Stop();
             mInfoPanel->func_ov027_020e8588();
-            mMessageWindow->func_ov027_020e2c8c(75);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(75);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 186:
             StopSeqArcWrapper(56);
             StartSeqArcWrapper(57);
             mWaitAnim->Stop();
-            mBackButton->func_ov027_020e3770(2, mSendKind + 187);
+            mBackButton->Show(RANGER_NET_SHOW_CANCEL, mSendKind + 187);
             if (mSendKind == 0) {
-                mMessageWindow->func_ov027_020e2c8c(74);
-                mTitle->func_ov027_020e2ae8(2);
+                mMessageWindow->RequestMessage(74);
+                mTitle->Show(2);
                 StartIdleTimeout(3600, mSendKind + 187);
                 SetState(23);
                 return;
@@ -1204,7 +1204,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 187:
             RequestAction(1, 0);
             mWireless->RequestCancel(191);
-            mTitle->func_ov027_020e2b78();
+            mTitle->Hide();
             SetState(21);
             return;
         case 188:
@@ -1212,7 +1212,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 190:
             RequestAction(1, 0);
             mSendBinSender->RequestCancel(191);
-            mTitle->func_ov027_020e2b78();
+            mTitle->Hide();
             SetState(22);
             return;
         case 191:
@@ -1220,19 +1220,19 @@ void CRangerNetScene::RunAction(s32 action) {
             StartSeqArcWrapper(163);
             RequestAction(0, 0);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mPrompt->Hide();
             mConfirmButton->func_ov027_020e839c();
             mInfoPanel->func_ov027_020e8588();
-            mMessageWindow->func_ov027_020e2c8c(76);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(76);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 192:
             mWireless->ClearWaiting();
             StopIdleTimeout();
-            mTitle->func_ov027_020e2b78();
-            mMessageWindow->func_ov027_020e2efc();
+            mTitle->Hide();
+            mMessageWindow->Hide();
             SetState(21);
             return;
         case 193:
@@ -1240,8 +1240,8 @@ void CRangerNetScene::RunAction(s32 action) {
         case 195:
             mSendBinSender->ClearWaiting();
             StopIdleTimeout();
-            mTitle->func_ov027_020e2b78();
-            mMessageWindow->func_ov027_020e2efc();
+            mTitle->Hide();
+            mMessageWindow->Hide();
             SetState(22);
             return;
         case 196: {
@@ -1249,13 +1249,13 @@ void CRangerNetScene::RunAction(s32 action) {
 
             StartIdleTimeout(3600, mSendKind + 187);
             if (mSendKind == 0) {
-                mMessageWindow->func_ov027_020e2e80(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
-                                                    mWireless->GetPeerIdHigh(), 0);
+                mMessageWindow->RequestPeerId(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
+                                              mWireless->GetPeerIdHigh(), FALSE);
             } else {
                 s32 peerNumber = mSendBinSender->GetReceiverNumber();
                 char *peerName = mSendBinSender->GetReceiverName();
 
-                mMessageWindow->func_ov027_020e2eac(peerNumber, peerName, mSendKind);
+                mMessageWindow->RequestPeerName(peerNumber, peerName, mSendKind);
             }
             mConfirmButton->func_ov027_020e82c8(1, mSendKind + 197, 0);
             infoVariant = 0;
@@ -1284,11 +1284,11 @@ void CRangerNetScene::RunAction(s32 action) {
             RequestAction(0, 0);
             StartIdleTimeout(3600, mSendKind + 187);
             if (mSendKind == 0) {
-                mMessageWindow->func_ov027_020e2e80(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
-                                                    mWireless->GetPeerIdHigh(), 1);
+                mMessageWindow->RequestPeerId(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
+                                              mWireless->GetPeerIdHigh(), TRUE);
             } else {
-                mMessageWindow->func_ov027_020e2eac(mSendBinSender->GetReceiverNumber(),
-                                                    mSendBinSender->GetReceiverName(), 5);
+                mMessageWindow->RequestPeerName(mSendBinSender->GetReceiverNumber(), mSendBinSender->GetReceiverName(),
+                                                5);
             }
             mPrompt->Show(mSendKind + 202, mSendKind + 187);
             SetState(25);
@@ -1296,10 +1296,10 @@ void CRangerNetScene::RunAction(s32 action) {
         case 202:
             StopIdleTimeout();
             mWireless->ClearWaiting();
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mPrompt->Hide();
-            mMessageWindow->func_ov027_020e2c8c(77);
-            mTitle->func_ov027_020e2ae8(0);
+            mMessageWindow->RequestMessage(77);
+            mTitle->Show(0);
             mInfoPanel->func_ov027_020e8958(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(),
                                             mWireless->GetPeerIdHigh());
             SetState(21);
@@ -1309,10 +1309,10 @@ void CRangerNetScene::RunAction(s32 action) {
         case 205:
             StopIdleTimeout();
             mSendBinSender->ClearWaiting();
-            mBackButton->func_ov027_020e381c();
+            mBackButton->Hide();
             mPrompt->Hide();
-            mMessageWindow->func_ov027_020e2c8c(77);
-            mTitle->func_ov027_020e2ae8(0);
+            mMessageWindow->RequestMessage(77);
+            mTitle->Show(0);
             mInfoPanel->func_ov027_020e89ec(mSendBinSender->GetReceiverNumber(), mSendBinSender->GetReceiverName());
             SetState(22);
             return;
@@ -1339,8 +1339,8 @@ void CRangerNetScene::RunAction(s32 action) {
             StartSeqArcWrapper(156);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             mBanner->ClearBanner();
-            mTitle->func_ov027_020e2b78();
-            mMessageWindow->func_ov027_020e2c8c(79);
+            mTitle->Hide();
+            mMessageWindow->RequestMessage(79);
             SetState(0);
             return;
         case 209:
@@ -1348,21 +1348,21 @@ void CRangerNetScene::RunAction(s32 action) {
             StartSeqArcWrapper(156);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             mBanner->StartBannerDown(mSendKind);
-            mMessageWindow->func_ov027_020e2efc();
-            mTitle->func_ov027_020e2b78();
-            mMessageWindow->func_ov027_020e2c8c(78);
+            mMessageWindow->Hide();
+            mTitle->Hide();
+            mMessageWindow->RequestMessage(78);
             SetState(27);
             return;
         case 211:
             StopSeqArcWrapper(156);
-            mTitle->func_ov027_020e2ae8(1);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 212:
             StartSeqArcWrapper(157);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->func_ov027_020e2c8c(80);
-            mTitle->func_ov027_020e2ae8(1);
+            mMessageWindow->RequestMessage(80);
+            mTitle->Show(1);
             SetState(2);
             return;
         case 213:
@@ -1397,11 +1397,11 @@ BOOL CRangerNetScene::IsBroadcastFound() {
 }
 
 void CRangerNetScene::ShowPromptCursor(s32 isLeft) {
-    mPromptCursor->func_ov027_020e29a4(isLeft);
+    mPromptCursor->Show(isLeft);
 }
 
 void CRangerNetScene::HidePromptCursor() {
-    mPromptCursor->func_ov027_020e29e0();
+    mPromptCursor->Hide();
 }
 
 void CRangerNetScene::StartResultSave() {
@@ -1490,20 +1490,20 @@ void CRangerNetScene::LoadMenuResource() {
     struct BackupManager *backupManager = new BackupManager(1);
     mBackupManager = backupManager;
     mPromptCursor = new RangerNetPromptCursor();
-    mPromptCursor->func_ov027_020e2994(&mMenuManager);
+    mPromptCursor->Init(&mMenuManager);
     mBackButton = new RangerNetBackButton();
-    mBackButton->func_ov027_020e3768(this, &mMenuManager);
-    mBackButton->func_ov027_020e3864();
+    mBackButton->Init(this, &mMenuManager);
+    mBackButton->SetPressedAnim();
     mButtons = new RangerNetButtonGroup();
     mButtons->func_ov027_020e53f0(this, &mMenuManager, mMessages);
     mMessageWindow = new RangerNetMessageWindow();
-    mMessageWindow->func_ov027_020e2bf0(this, &mMenuManager, mMessages);
+    mMessageWindow->Init(this, &mMenuManager, mMessages);
     mTitle = new RangerNetTitle();
-    mTitle->func_ov027_020e2ae0(&mMenuManager, mMessages);
+    mTitle->Init(&mMenuManager, mMessages);
     mPrompt = new RangerNetPrompt();
     mPrompt->Init(this, &mMenuManager, mMessages);
     mPageButtons = new RangerNetPageButtons();
-    mPageButtons->func_ov027_020e348c(this, &mMenuManager);
+    mPageButtons->Init(this, &mMenuManager);
     mInfoPanel = new RangerNetInfoPanel();
     mInfoPanel->func_ov027_020e84f8(&mMenuManager, mMessages);
     mBanner = new RangerNetBanner();
@@ -1644,7 +1644,7 @@ static inline BOOL func_ov027_020dec64_inline() {
 }
 
 void CRangerNetScene::UpdateMenu() {
-    mMessageWindow->func_ov027_020e2bf8();
+    mMessageWindow->Update();
     if (mActions.mSize != 0) {
         u32 head;
         CircularDeque *blocks = &mActions.mBlocks;
@@ -1673,7 +1673,7 @@ void CRangerNetScene::UpdateMenu() {
             }
             break;
         case 3:
-            mPageButtons->func_ov027_020e3600();
+            mPageButtons->Update();
             break;
         case 4:
             mPrompt->Update();
@@ -1734,7 +1734,7 @@ void CRangerNetScene::UpdateMenu() {
             break;
         case 10:
             mMissionDownload->func_ov027_020e8e48();
-            mPageButtons->func_ov027_020e3600();
+            mPageButtons->Update();
             break;
         case 11:
             mMissionDownload->func_ov027_020e8e48();
@@ -1757,9 +1757,9 @@ void CRangerNetScene::UpdateMenu() {
             if (func_ov027_020dec64_inline()) {
                 RangerNetButton *button = mButtons->func_ov027_020e551c();
                 if (button) {
-                    button->func_ov027_020e42c0(button->func_ov027_020e3bec() - 0x61);
+                    button->func_ov027_020e42c0(button->GetAction() - 0x61);
                 }
-                mMessageWindow->func_ov027_020e2efc();
+                mMessageWindow->Hide();
                 if (mReturnsToPages) {
                     RequestAction(0x77, 0);
                 } else {
@@ -1774,12 +1774,12 @@ void CRangerNetScene::UpdateMenu() {
                 RequestAction(mSlotIndex + 0x8e, 0);
                 SetState(1);
             } else if (loadResult == BACKUP_SLOT_RESULT_NO_DATA) {
-                mMessageWindow->func_ov027_020e2c8c(0x3d);
-                mTitle->func_ov027_020e2b78();
+                mMessageWindow->RequestMessage(0x3d);
+                mTitle->Hide();
                 SetState(0);
             } else if (loadResult == BACKUP_SLOT_RESULT_ERROR) {
-                mMessageWindow->func_ov027_020e2c8c(0x3e);
-                mTitle->func_ov027_020e2ae8(0);
+                mMessageWindow->RequestMessage(0x3e);
+                mTitle->Show(0);
                 RequestAction(mSlotIndex + 0x9a, 0);
                 SetState(1);
             }
@@ -1796,9 +1796,9 @@ void CRangerNetScene::UpdateMenu() {
             if (func_ov027_020dec64_inline()) {
                 RangerNetButton *sendButton = mButtons->func_ov027_020e551c();
                 if (sendButton) {
-                    sendButton->func_ov027_020e42c0(sendButton->func_ov027_020e3bec() - 0x99);
+                    sendButton->func_ov027_020e42c0(sendButton->GetAction() - 0x99);
                 }
-                mMessageWindow->func_ov027_020e2efc();
+                mMessageWindow->Hide();
                 SetState(3);
                 RequestAction(0, 0);
             }
@@ -1878,25 +1878,25 @@ s32 CRangerNetScene::UpdateKeyInput() {
         if (buttonId != -1) {
             OnButtonPressed(buttonId);
         } else if (mPrompt->IsShown() != FALSE) {
-            if (mPromptCursor->func_ov027_020e2aa8() != 0) {
-                mPrompt->func_ov027_020e28a4(0x1f);
+            if (mPromptCursor->IsOnLeft() != FALSE) {
+                mPrompt->OnButtonPressed(0x1f);
             } else {
-                mPrompt->func_ov027_020e28a4(0x20);
+                mPrompt->OnButtonPressed(0x20);
             }
         } else if (mConfirmButton->func_ov027_020e8400() != 0) {
             mConfirmButton->func_ov027_020e8414(0x23);
         }
     } else if ((u16) (pressed & 0x20) != 0) {
         if (mPrompt->IsShown() != FALSE) {
-            mPromptCursor->func_ov027_020e2a08();
-        } else if (mPageButtons->func_ov027_020e35bc() != 0 && mPageButtons->func_ov027_020e35d0() != 0) {
-            mPageButtons->func_ov027_020e3654(0x21);
+            mPromptCursor->MoveLeft();
+        } else if (mPageButtons->IsShown() != FALSE && mPageButtons->IsPrevButtonShown() != FALSE) {
+            mPageButtons->OnButtonPressed(0x21);
         }
     } else if ((u16) (pressed & 0x10) != 0) {
         if (mPrompt->IsShown() != FALSE) {
-            mPromptCursor->func_ov027_020e2a58();
-        } else if (mPageButtons->func_ov027_020e35bc() != 0 && mPageButtons->func_ov027_020e35e8() != 0) {
-            mPageButtons->func_ov027_020e3654(0x22);
+            mPromptCursor->MoveRight();
+        } else if (mPageButtons->IsShown() != FALSE && mPageButtons->IsNextButtonShown() != FALSE) {
+            mPageButtons->OnButtonPressed(0x22);
         }
     } else if ((u16) (pressed & 0x40) != 0) {
         if (mButtons->func_ov027_020e55e4() != 0) {
@@ -1913,8 +1913,8 @@ s32 CRangerNetScene::UpdateKeyInput() {
 }
 
 s32 CRangerNetScene::OnButtonPressed(s32 buttonId) {
-    if (mBackButton->func_ov027_020e3898(buttonId) != 0 || mButtons->func_ov027_020e549c(buttonId) != 0 ||
-        mPrompt->func_ov027_020e28a4(buttonId) != 0 || mPageButtons->func_ov027_020e3654(buttonId) != 0 ||
+    if (mBackButton->OnButtonPressed(buttonId) != FALSE || mButtons->func_ov027_020e549c(buttonId) != 0 ||
+        mPrompt->OnButtonPressed(buttonId) != FALSE || mPageButtons->OnButtonPressed(buttonId) != FALSE ||
         mConfirmButton->func_ov027_020e8414(buttonId) != 0) {
         return 1;
     }
@@ -2852,7 +2852,7 @@ void RangerNetWaitAnim::ApplyAnimation() {
 }
 
 RangerNetPrompt::RangerNetPrompt() {
-    mState = 5;
+    mState = RANGER_NET_PROMPT_INIT;
     mPressFrames = 0;
     mScene = NULL;
     mMenuManager = NULL;
@@ -2881,8 +2881,8 @@ void RangerNetPrompt::Show(s32 firstAction, s32 secondAction) {
     mMenuManager->SetButtonVisible(0, 0x20, 1);
     mMenuManager->SetButtonAnimation(0, 0x20, 8);
     mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, 0);
-    mState = 0;
-    mScene->ShowPromptCursor(0);
+    mState = RANGER_NET_PROMPT_READY;
+    mScene->ShowPromptCursor(FALSE);
 }
 
 void RangerNetPrompt::Hide() {
@@ -2891,12 +2891,12 @@ void RangerNetPrompt::Hide() {
     mMenuManager->SetButtonVisible(0, 0x20, 0);
     mMenuManager->SetButtonAnimation(0, 0x20, 8);
     mMenuManager->ClearLabel(0, 0x1a, 0);
-    mState = 3;
+    mState = RANGER_NET_PROMPT_HIDDEN;
     mScene->HidePromptCursor();
 }
 
 BOOL RangerNetPrompt::IsShown() {
-    return mState != 3;
+    return mState != RANGER_NET_PROMPT_HIDDEN;
 }
 
 void RangerNetPrompt::Update() {
@@ -2905,11 +2905,11 @@ void RangerNetPrompt::Update() {
 
     state = mState;
     switch (state) {
-        case 1:
-        case 2:
+        case RANGER_NET_PROMPT_FIRST_PRESSED:
+        case RANGER_NET_PROMPT_SECOND_PRESSED:
             frames = mPressFrames;
             if (frames >= 0x1e) {
-                state = state == 1 ? mFirstAction : mSecondAction;
+                state = state == RANGER_NET_PROMPT_FIRST_PRESSED ? mFirstAction : mSecondAction;
                 mScene->RequestAction(state, 0);
                 Hide();
                 return;
@@ -2918,9 +2918,9 @@ void RangerNetPrompt::Update() {
             break;
         default:
             break;
-        case 0:
+        case RANGER_NET_PROMPT_READY:
             break;
-        case 3:
+        case RANGER_NET_PROMPT_HIDDEN:
             break;
     }
 }

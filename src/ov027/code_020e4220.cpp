@@ -23,7 +23,7 @@ s32 data_ov027_020eadd4;
 u32 data_ov027_020eabdc = 0;
 #pragma explicit_zero_data reset
 
-extern const s32 data_ov027_020ea2ec[];
+extern const s32 gRangerNetButtonPositions[];
 
 const s32 data_ov027_020ea35c[66] = {
     0x10000f9, 0, 0x10000f9, 0,    0x10000f9, 2,    0x10000f9, 3,    0x10000f9, 4,    0x10000f9, 5,    0x10000f9, 6,
@@ -36,8 +36,8 @@ void RangerNetButton::func_ov027_020e4220(s32 a1, s32 a2) {
     s32 v2;
     s32 v1;
 
-    v2 = data_ov027_020ea2ec[a1 << 1];
-    v1 = data_ov027_020ea2ec[(a1 << 1) + 1];
+    v2 = gRangerNetButtonPositions[a1 << 1];
+    v1 = gRangerNetButtonPositions[(a1 << 1) + 1];
     mMenuManager->StartComponentMove(0, mButtonId, v2, v1, a2);
     mMenuManager->StartComponentMove(0, mFirstMarkerId, v2 + 0xc0, v1 + 4, a2);
     mMenuManager->StartComponentMove(0, mSecondMarkerId, v2 + 0xc0, v1 + 4, a2);

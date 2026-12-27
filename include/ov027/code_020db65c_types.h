@@ -21,39 +21,48 @@ class UnkStruct_ov027_020e8de0;
 struct PlayerProfile;
 class RangerNetPromptCursor;
 
+// RangerNetButton::mCommand, 0 is RANGER_NET_COMMAND_SET_CONTENT
+#define RANGER_NET_COMMAND_WAIT 1
+#define RANGER_NET_COMMAND_DELAY 2
+#define RANGER_NET_COMMAND_PLACE 3
+#define RANGER_NET_COMMAND_MOVE_LABEL 4
+#define RANGER_NET_COMMAND_MOVE_BUTTON 5
+#define RANGER_NET_COMMAND_SET_ANIM 6
+#define RANGER_NET_COMMAND_ACTION 7
+#define RANGER_NET_COMMAND_NONE 9
 class RangerNetButton {
 public:
     RangerNetButton();
     ~RangerNetButton();
-    s32 func_ov027_020e3bec();
+    s32 GetAction();
     void func_ov027_020e42c0(s32 a);
-    void func_ov027_020e3ac0();
-    s32 func_ov027_020e3bd8();
-    void func_ov027_020e3be0();
-    s32 func_ov027_020e3bf4();
-    s32 func_ov027_020e3bfc();
-    s32 func_ov027_020e3c40();
-    s32 func_ov027_020e3d68();
-    s32 func_ov027_020e3d90();
-    void func_ov027_020e3db8(s32 a1);
-    void func_ov027_020e3de0(s32 a1, s32 a2, s32 a3);
-    void func_ov027_020e3e24();
-    void func_ov027_020e3e6c(s32 a1);
-    void func_ov027_020e3eb8(s32 a1);
-    void func_ov027_020e3f00(s32 a1, s32 a2);
-    void func_ov027_020e3f70();
-    void func_ov027_020e3f80();
-    void func_ov027_020e3f90();
-    void func_ov027_020e3fa0();
-    void func_ov027_020e3fb0(s32 a1);
-    void func_ov027_020e3ff8(s32 a1);
-    void func_ov027_020e4040();
-    void func_ov027_020e40a4(s32 a1, s32 a2, struct UnkS32x3 a3);
-    void func_ov027_020e4100();
-    void func_ov027_020e41d4(s32 a1, s32 a2);
+    void Update();
+    BOOL IsWaiting();
+    void ClearWaiting();
+    s32 GetButtonId();
+    BOOL IsInBottomRow();
+    s32 GetPositionIndex();
+    BOOL IsNormal();
+    BOOL IsSelected();
+    void SetSelected(s32 a1);
+    void QueueSetContent(s32 a1, s32 a2, s32 a3);
+    void QueueWait();
+    void QueueDelay(s32 a1);
+    void QueuePlace(s32 a1);
+    void QueueMove(s32 a1, s32 a2);
+    void QueueNormalAnim();
+    void QueueAnim2();
+    void QueueSelectedAnim();
+    void QueueAnim3();
+    void QueueSetAnim(s32 a1);
+    void QueueAction(s32 a1);
+    void Hide();
+    void QueueCommand(s32 a1, s32 a2, struct UnkS32x3 a3);
+    void RunCommand();
+    void MoveLabel(s32 a1, s32 a2);
     void func_ov027_020e4220(s32 a1, s32 a2);
     void func_ov027_020e4350(s32 a1);
-    void func_ov027_020e3a00(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3, s32 a4);
+    void Init(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3, s32 a4);
 
     /* 00 */ CRangerNetScene *mScene;
     /* 04 */ class MenuManager *mMenuManager;
@@ -307,6 +316,12 @@ public:
     /* 8 */ s32 mLitFrames;
 };
 
+// RangerNetPrompt::mState
+#define RANGER_NET_PROMPT_READY 0
+#define RANGER_NET_PROMPT_FIRST_PRESSED 1
+#define RANGER_NET_PROMPT_SECOND_PRESSED 2
+#define RANGER_NET_PROMPT_HIDDEN 3
+#define RANGER_NET_PROMPT_INIT 5
 class RangerNetPrompt {
 public:
     RangerNetPrompt();
@@ -316,7 +331,7 @@ public:
     void Hide();
     void Init(CRangerNetScene *a1, class MenuManager *a2, class MessageFiles *a3);
     BOOL IsShown();
-    s32 func_ov027_020e28a4(s32 a1);
+    BOOL OnButtonPressed(s32 a1);
 
     /* 00 */ s32 mState;
     /* 04 */ s32 mPressFrames;
@@ -327,16 +342,20 @@ public:
     /* 18 */ s32 mSecondAction;
 };
 
+// RangerNetPromptCursor::mSide
+#define RANGER_NET_SIDE_LEFT 0
+#define RANGER_NET_SIDE_RIGHT 1
+#define RANGER_NET_SIDE_NONE 3
 class RangerNetPromptCursor {
 public:
     RangerNetPromptCursor();
     ~RangerNetPromptCursor();
-    void func_ov027_020e2994(class MenuManager *a1);
-    void func_ov027_020e29a4(s32 a1);
-    void func_ov027_020e29e0();
-    void func_ov027_020e2a08();
-    void func_ov027_020e2a58();
-    s32 func_ov027_020e2aa8();
+    void Init(class MenuManager *a1);
+    void Show(s32 a1);
+    void Hide();
+    void MoveLeft();
+    void MoveRight();
+    BOOL IsOnLeft();
     /* 0 */ class MenuManager *mMenuManager;
     /* 4 */ BOOL mIsShown;
     /* 8 */ s32 mSide;
@@ -346,32 +365,34 @@ class RangerNetTitle {
 public:
     RangerNetTitle();
     ~RangerNetTitle();
-    void func_ov027_020e2ae8(s32 a);
-    void func_ov027_020e2b78();
-    void func_ov027_020e2ae0(class MenuManager *a1, class MessageFiles *a2);
+    void Show(s32 a);
+    void Hide();
+    void Init(class MenuManager *a1, class MessageFiles *a2);
 
     /* 0 */ class MenuManager *mMenuManager;
     /* 4 */ class MessageFiles *mMessageFiles;
 };
 
+// RangerNetMessageWindow::mMessageIndex when nothing is requested
+#define RANGER_NET_MESSAGE_NONE 0x52
 class RangerNetMessageWindow {
 public:
     RangerNetMessageWindow();
     ~RangerNetMessageWindow();
-    void func_ov027_020e2bf8();
-    void func_ov027_020e2c8c(s32 a);
-    void func_ov027_020e2e14(s32 a, s32 b);
-    void func_ov027_020e2e80(s32 a, s32 b, s32 c, s32 d);
-    void func_ov027_020e2eac(s32 a, char *b, s32 c);
-    void func_ov027_020e2efc();
-    void func_ov027_020e2bf0(CRangerNetScene *a1, class MenuManager *a2, class MessageFiles *a3);
-    void func_ov027_020e2f2c(s32 a1);
-    void func_ov027_020e2f6c(s32 a1);
-    void func_ov027_020e3000(s32 a1, s32 a2);
-    void func_ov027_020e30fc();
-    void func_ov027_020e31c0();
-    s32 func_ov027_020e3254(s32 a1, s32 a2);
-    void func_ov027_020e3384(s32 a1, s32 a2);
+    void Update();
+    void RequestMessage(s32 a);
+    void RequestErrorMessage(s32 a, s32 b);
+    void RequestPeerId(s32 a, s32 b, s32 c, s32 d);
+    void RequestPeerName(s32 a, char *b, s32 c);
+    void Hide();
+    void Init(CRangerNetScene *a1, class MenuManager *a2, class MessageFiles *a3);
+    void SetLayout(s32 a1);
+    void PrintMessage(s32 a1);
+    void PrintErrorMessage(s32 a1, s32 a2);
+    void PrintPeerIdForm();
+    void PrintPeerNameForm();
+    s32 PrintPeerHeader(s32 a1, s32 a2);
+    void PrintFooter(s32 a1, s32 a2);
 
     /* 00 */ CRangerNetScene *mScene;
     /* 04 */ class MenuManager *mMenuManager;
@@ -381,26 +402,31 @@ public:
     /* 14 */ s32 mPeerNumber;
     /* 18 */ s32 mPeerIdLow;
     /* 1c */ s32 mPeerIdHigh;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ BOOL mIsConfirming;
     /* 24 */ char *mNameText;
     /* 28 */ s32 mFooterIndex;
     /* 2c */ s32 mLayout;
 };
 
+// RangerNetPageButtons::mState
+#define RANGER_NET_PAGE_BUTTONS_READY 0
+#define RANGER_NET_PAGE_BUTTONS_PRESSED 1
+#define RANGER_NET_PAGE_BUTTONS_HIDDEN 2
+#define RANGER_NET_PAGE_BUTTONS_INIT 4
 class RangerNetPageButtons {
 public:
     RangerNetPageButtons();
     ~RangerNetPageButtons();
-    void func_ov027_020e3600();
-    void func_ov027_020e34d0();
-    s32 func_ov027_020e34dc();
-    void func_ov027_020e34e4(BOOL a, BOOL b, s32 c);
-    void func_ov027_020e3550();
-    void func_ov027_020e348c(CRangerNetScene *a1, class MenuManager *a2);
-    s32 func_ov027_020e35bc();
-    s32 func_ov027_020e35d0();
-    s32 func_ov027_020e35e8();
-    s32 func_ov027_020e3654(s32 a1);
+    void Update();
+    void ResetPage();
+    s32 GetPage();
+    void Show(BOOL a, BOOL b, s32 c);
+    void Hide();
+    void Init(CRangerNetScene *a1, class MenuManager *a2);
+    BOOL IsShown();
+    BOOL IsPrevButtonShown();
+    BOOL IsNextButtonShown();
+    BOOL OnButtonPressed(s32 a1);
 
     /* 00 */ s32 mState;
     /* 04 */ s32 mPressFrames;
@@ -410,17 +436,21 @@ public:
     /* 14 */ s32 mAction;
 };
 
+// RangerNetBackButton::mShownButton
+#define RANGER_NET_SHOW_NONE 0
+#define RANGER_NET_SHOW_BACK 1
+#define RANGER_NET_SHOW_CANCEL 2
 class RangerNetBackButton {
 public:
     RangerNetBackButton();
     ~RangerNetBackButton();
-    void func_ov027_020e3770(s32 a, s32 b);
-    void func_ov027_020e381c();
-    void func_ov027_020e3830();
-    void func_ov027_020e3864();
-    void func_ov027_020e3768(CRangerNetScene *a1, class MenuManager *a2);
-    s32 func_ov027_020e3898(s32 a1);
-    s32 func_ov027_020e393c();
+    void Show(s32 a, s32 b);
+    void Hide();
+    void SetNormalAnim();
+    void SetPressedAnim();
+    void Init(CRangerNetScene *a1, class MenuManager *a2);
+    BOOL OnButtonPressed(s32 a1);
+    BOOL IsShown();
 
     /* 0 */ CRangerNetScene *mScene;
     /* 4 */ class MenuManager *mMenuManager;

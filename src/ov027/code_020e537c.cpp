@@ -47,7 +47,7 @@ void RangerNetButtonGroup::func_ov027_020e53f0(CRangerNetScene *a1, MenuManager 
     mMenuManager = a2;
     mMessageFiles = a3;
     for (v2 = 0; v2 < 4; v2++) {
-        mButtons[v2].func_ov027_020e3a00(mScene, mMenuManager, mMessageFiles, v2);
+        mButtons[v2].Init(mScene, mMenuManager, mMessageFiles, v2);
     }
 }
 
@@ -61,8 +61,8 @@ void RangerNetButtonGroup::func_ov027_020e5430() {
     v2 = mButtons;
     v3 = 1;
     for (v1 = 0; v1 < 4; v1++) {
-        v2->func_ov027_020e3ac0();
-        if (v2->func_ov027_020e3bd8() == 0) {
+        v2->Update();
+        if (v2->IsWaiting() == FALSE) {
             v3 = 0;
         }
         v2++;
@@ -73,7 +73,7 @@ void RangerNetButtonGroup::func_ov027_020e5430() {
     v4 = mButtons;
     v5 = 0;
     do {
-        v4->func_ov027_020e3be0();
+        v4->ClearWaiting();
         v5++;
         v4++;
     } while (v5 < 4);
@@ -90,9 +90,9 @@ s32 RangerNetButtonGroup::func_ov027_020e549c(s32 a1) {
         case 2:
         case 3:
             v2 = func_ov027_020e5824(a1);
-            if (v2->func_ov027_020e3d68() != 0 || v2->func_ov027_020e3d90() != 0) {
+            if (v2->IsNormal() != FALSE || v2->IsSelected() != FALSE) {
                 mScene->StartSeqArcWrapper(5);
-                mScene->RequestAction(v2->func_ov027_020e3bec(), 0);
+                mScene->RequestAction(v2->GetAction(), 0);
             }
             break;
         default:
@@ -109,7 +109,7 @@ RangerNetButton *RangerNetButtonGroup::func_ov027_020e551c() {
     v1 = mButtons;
     v2 = 0;
     do {
-        if (v1->func_ov027_020e3bfc() != 0) {
+        if (v1->IsInBottomRow() != FALSE) {
             return &mButtons[v2];
         }
         v2++;
@@ -127,10 +127,10 @@ void RangerNetButtonGroup::func_ov027_020e5564(s32 a1) {
     v2 = mButtons;
     do {
         v3 = v2;
-        if (a1 == v2->func_ov027_020e3bec()) {
-            v3->func_ov027_020e3db8(1);
-        } else if (v3->func_ov027_020e3d90() != 0) {
-            v2->func_ov027_020e3db8(0);
+        if (a1 == v2->GetAction()) {
+            v3->SetSelected(TRUE);
+        } else if (v3->IsSelected() != FALSE) {
+            v2->SetSelected(FALSE);
         }
         v1++;
         v2++;
@@ -144,7 +144,7 @@ s32 RangerNetButtonGroup::func_ov027_020e55c8() {
     if (v1 == 0) {
         return -1;
     }
-    return v1->func_ov027_020e3bf4();
+    return v1->GetButtonId();
 }
 
 s32 RangerNetButtonGroup::func_ov027_020e55e4() {
@@ -157,7 +157,7 @@ s32 RangerNetButtonGroup::func_ov027_020e55e4() {
     if (v1 == 0) {
         return 0;
     }
-    v2 = v1->func_ov027_020e3c40() - 1;
+    v2 = v1->GetPositionIndex() - 1;
     v3 = 0;
     if (v2 >= 8) {
         v3 = func_ov027_020e5724(v2);
@@ -165,12 +165,12 @@ s32 RangerNetButtonGroup::func_ov027_020e55e4() {
     if (v3 == 0) {
         v4 = func_ov027_020e57a4();
         if (v4 != 0 && v4 != v1) {
-            func_ov027_020e5564(v4->func_ov027_020e3bec());
+            func_ov027_020e5564(v4->GetAction());
         } else {
             return 0;
         }
     } else {
-        func_ov027_020e5564(v3->func_ov027_020e3bec());
+        func_ov027_020e5564(v3->GetAction());
     }
     return 1;
 }
@@ -185,7 +185,7 @@ s32 RangerNetButtonGroup::func_ov027_020e5668() {
     if (v1 == 0) {
         return 0;
     }
-    v2 = v1->func_ov027_020e3c40() + 1;
+    v2 = v1->GetPositionIndex() + 1;
     v3 = 0;
     if (v2 <= 0xb) {
         v3 = func_ov027_020e5724(v2);
@@ -193,12 +193,12 @@ s32 RangerNetButtonGroup::func_ov027_020e5668() {
     if (v3 == 0) {
         v4 = func_ov027_020e5770();
         if (v4 != 0 && v4 != v1) {
-            func_ov027_020e5564(v4->func_ov027_020e3bec());
+            func_ov027_020e5564(v4->GetAction());
         } else {
             return 0;
         }
     } else {
-        func_ov027_020e5564(v3->func_ov027_020e3bec());
+        func_ov027_020e5564(v3->GetAction());
     }
     return 1;
 }
@@ -210,7 +210,7 @@ RangerNetButton *RangerNetButtonGroup::func_ov027_020e56ec() {
     v1 = mButtons;
     v2 = 0;
     do {
-        if (v1->func_ov027_020e3d90() != 0) {
+        if (v1->IsSelected() != FALSE) {
             return v1;
         }
         v2++;
@@ -226,7 +226,7 @@ RangerNetButton *RangerNetButtonGroup::func_ov027_020e5724(s32 a1) {
     v1 = mButtons;
     v2 = 0;
     do {
-        if (v1->func_ov027_020e3d68() != 0 && a1 == v1->func_ov027_020e3c40()) {
+        if (v1->IsNormal() != FALSE && a1 == v1->GetPositionIndex()) {
             return v1;
         }
         v2++;
@@ -268,7 +268,7 @@ RangerNetButton *RangerNetButtonGroup::func_ov027_020e57d8(s32 a1) {
     v1 = mButtons;
     v2 = 0;
     do {
-        if (a1 == v1->func_ov027_020e3bec()) {
+        if (a1 == v1->GetAction()) {
             return &mButtons[v2];
         }
         v2++;
@@ -284,7 +284,7 @@ RangerNetButton *RangerNetButtonGroup::func_ov027_020e5824(s32 a1) {
     v1 = mButtons;
     v2 = 0;
     do {
-        if (a1 == v1->func_ov027_020e3bf4()) {
+        if (a1 == v1->GetButtonId()) {
             return &mButtons[v2];
         }
         v2++;
@@ -311,30 +311,30 @@ void RangerNetButtonGroup::func_ov027_020e5870() {
     v4 = func_ov027_020e57d8(0xda);
     v5 = func_ov027_020e57d8(0xdb);
     v6 = func_ov027_020e57d8(0xdc);
-    v3->func_ov027_020e3f70();
-    v3->func_ov027_020e3eb8(4);
-    v3->func_ov027_020e3de0(2, 4, 0);
-    v3->func_ov027_020e3f00(8, 0xa);
-    v3->func_ov027_020e3f90();
-    v3->func_ov027_020e3e24();
+    v3->QueueNormalAnim();
+    v3->QueuePlace(4);
+    v3->QueueSetContent(2, 4, 0);
+    v3->QueueMove(8, 0xa);
+    v3->QueueSelectedAnim();
+    v3->QueueWait();
     v7 = 1;
     v8 = 9;
-    v4->func_ov027_020e3f70();
-    v4->func_ov027_020e3eb8(v7);
+    v4->QueueNormalAnim();
+    v4->QueuePlace(v7);
     v9 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    v4->func_ov027_020e3de0(3, 5, v9);
+    v4->QueueSetContent(3, 5, v9);
     if (v1 != FALSE) {
-        v4->func_ov027_020e3f00(9, 0xa);
+        v4->QueueMove(9, 0xa);
         v7 = 6;
         v8 = 0xa;
     }
-    v4->func_ov027_020e3e24();
-    v5->func_ov027_020e3f70();
-    v5->func_ov027_020e3eb8(v7);
+    v4->QueueWait();
+    v5->QueueNormalAnim();
+    v5->QueuePlace(v7);
     v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    v5->func_ov027_020e3de0(4, 6, v10);
+    v5->QueueSetContent(4, 6, v10);
     if (v2 != FALSE) {
-        v5->func_ov027_020e3f00(v8, 0xa);
+        v5->QueueMove(v8, 0xa);
         if (v1 != FALSE) {
             v7 = 3;
             v8 = 0xb;
@@ -343,13 +343,13 @@ void RangerNetButtonGroup::func_ov027_020e5870() {
             v8 = 0xa;
         }
     }
-    v5->func_ov027_020e3e24();
-    v6->func_ov027_020e3f70();
-    v6->func_ov027_020e3eb8(v7);
-    v6->func_ov027_020e3de0(5, 7, 2);
-    v6->func_ov027_020e3f00(v8, 0xa);
-    v6->func_ov027_020e3e24();
-    v6->func_ov027_020e3ff8(0);
+    v5->QueueWait();
+    v6->QueueNormalAnim();
+    v6->QueuePlace(v7);
+    v6->QueueSetContent(5, 7, 2);
+    v6->QueueMove(v8, 0xa);
+    v6->QueueWait();
+    v6->QueueAction(0);
 }
 
 void RangerNetButtonGroup::func_ov027_020e5a3c() {
@@ -367,27 +367,27 @@ void RangerNetButtonGroup::func_ov027_020e5a3c() {
     v4 = func_ov027_020e57d8(5);
     v5 = func_ov027_020e57d8(6);
     v6 = func_ov027_020e57d8(7);
-    v3->func_ov027_020e3f80();
-    v3->func_ov027_020e3e6c(0x1e);
-    v3->func_ov027_020e3e24();
-    v3->func_ov027_020e3fa0();
+    v3->QueueAnim2();
+    v3->QueueDelay(0x1e);
+    v3->QueueWait();
+    v3->QueueAnim3();
     v7 = 1;
     if (v1 != FALSE) {
-        v4->func_ov027_020e3f70();
-        v4->func_ov027_020e3f00(v7, 0xa);
+        v4->QueueNormalAnim();
+        v4->QueueMove(v7, 0xa);
         v7 = 6;
     }
-    v4->func_ov027_020e3e24();
+    v4->QueueWait();
     if (v2 != FALSE) {
-        v5->func_ov027_020e3f70();
-        v5->func_ov027_020e3f00(v7, 0xa);
+        v5->QueueNormalAnim();
+        v5->QueueMove(v7, 0xa);
         v7 = v1 != FALSE ? 3 : 6;
     }
-    v5->func_ov027_020e3e24();
-    v6->func_ov027_020e3f70();
-    v6->func_ov027_020e3f00(v7, 0xa);
-    v6->func_ov027_020e3e24();
-    v3->func_ov027_020e3ff8(0xd6);
+    v5->QueueWait();
+    v6->QueueNormalAnim();
+    v6->QueueMove(v7, 0xa);
+    v6->QueueWait();
+    v3->QueueAction(0xd6);
 }
 
 void RangerNetButtonGroup::func_ov027_020e5b54() {
@@ -400,23 +400,23 @@ void RangerNetButtonGroup::func_ov027_020e5b54() {
     v2 = func_ov027_020e57d8(5);
     v3 = func_ov027_020e57d8(6);
     v4 = func_ov027_020e57d8(7);
-    v1->func_ov027_020e3de0(1, 0xd9, 0);
-    v1->func_ov027_020e3e24();
-    v2->func_ov027_020e3eb8(0xd);
-    v2->func_ov027_020e3de0(6, 0xe, 2);
-    v2->func_ov027_020e3f00(9, 0xa);
-    v2->func_ov027_020e3e24();
-    v2->func_ov027_020e3f90();
-    v3->func_ov027_020e3eb8(0xd);
-    v3->func_ov027_020e3de0(7, 0x4a, 1);
+    v1->QueueSetContent(1, 0xd9, 0);
+    v1->QueueWait();
+    v2->QueuePlace(0xd);
+    v2->QueueSetContent(6, 0xe, 2);
+    v2->QueueMove(9, 0xa);
+    v2->QueueWait();
+    v2->QueueSelectedAnim();
+    v3->QueuePlace(0xd);
+    v3->QueueSetContent(7, 0x4a, 1);
     if (mScene->IsBroadcastFound() != FALSE) {
-        v3->func_ov027_020e3e6c(5);
-        v3->func_ov027_020e3f00(0xa, 0xa);
+        v3->QueueDelay(5);
+        v3->QueueMove(0xa, 0xa);
     }
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3de0(1, 0xda, 0);
-    v4->func_ov027_020e3e24();
-    v4->func_ov027_020e3ff8(0);
+    v3->QueueWait();
+    v4->QueueSetContent(1, 0xda, 0);
+    v4->QueueWait();
+    v4->QueueAction(0);
 }
 
 void RangerNetButtonGroup::func_ov027_020e5c74() {
@@ -437,41 +437,41 @@ void RangerNetButtonGroup::func_ov027_020e5c74() {
     v4 = func_ov027_020e57d8(0xe);
     v5 = func_ov027_020e57d8(0x4a);
     v6 = func_ov027_020e57d8(0xda);
-    v3->func_ov027_020e3e6c(0xa);
-    v3->func_ov027_020e3f70();
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3f70();
-    v4->func_ov027_020e3f00(1, 0xa);
-    v4->func_ov027_020e3e24();
+    v3->QueueDelay(0xa);
+    v3->QueueNormalAnim();
+    v3->QueueWait();
+    v4->QueueNormalAnim();
+    v4->QueueMove(1, 0xa);
+    v4->QueueWait();
     if (mScene->IsBroadcastFound() != FALSE) {
-        v5->func_ov027_020e3f70();
-        v5->func_ov027_020e3f00(6, 0xa);
+        v5->QueueNormalAnim();
+        v5->QueueMove(6, 0xa);
     }
-    v5->func_ov027_020e3e24();
-    v6->func_ov027_020e3de0(5, 7, 2);
-    v6->func_ov027_020e3e24();
-    v3->func_ov027_020e3e6c(0xa);
-    v3->func_ov027_020e3de0(1, 4, 0);
-    v3->func_ov027_020e3f90();
-    v3->func_ov027_020e3e24();
+    v5->QueueWait();
+    v6->QueueSetContent(5, 7, 2);
+    v6->QueueWait();
+    v3->QueueDelay(0xa);
+    v3->QueueSetContent(1, 4, 0);
+    v3->QueueSelectedAnim();
+    v3->QueueWait();
     v7 = 1;
     v8 = 9;
-    v4->func_ov027_020e3f70();
-    v4->func_ov027_020e3eb8(v7);
+    v4->QueueNormalAnim();
+    v4->QueuePlace(v7);
     v9 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    v4->func_ov027_020e3de0(3, 5, v9);
+    v4->QueueSetContent(3, 5, v9);
     if (v1 != FALSE) {
-        v4->func_ov027_020e3f00(9, 0xa);
+        v4->QueueMove(9, 0xa);
         v7 = 6;
         v8 = 0xa;
     }
-    v4->func_ov027_020e3e24();
-    v5->func_ov027_020e3f70();
-    v5->func_ov027_020e3eb8(v7);
+    v4->QueueWait();
+    v5->QueueNormalAnim();
+    v5->QueuePlace(v7);
     v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    v5->func_ov027_020e3de0(4, 6, v10);
+    v5->QueueSetContent(4, 6, v10);
     if (v2 != FALSE) {
-        v5->func_ov027_020e3f00(v8, 0xa);
+        v5->QueueMove(v8, 0xa);
         if (v1 != FALSE) {
             v7 = 3;
             v8 = 0xb;
@@ -480,13 +480,13 @@ void RangerNetButtonGroup::func_ov027_020e5c74() {
             v8 = 0xa;
         }
     }
-    v5->func_ov027_020e3e24();
-    v6->func_ov027_020e3f70();
-    v6->func_ov027_020e3eb8(v7);
-    v6->func_ov027_020e3de0(5, 7, 2);
-    v6->func_ov027_020e3f00(v8, 0xa);
-    v6->func_ov027_020e3e24();
-    v6->func_ov027_020e3ff8(0);
+    v5->QueueWait();
+    v6->QueueNormalAnim();
+    v6->QueuePlace(v7);
+    v6->QueueSetContent(5, 7, 2);
+    v6->QueueMove(v8, 0xa);
+    v6->QueueWait();
+    v6->QueueAction(0);
 }
 
 void RangerNetButtonGroup::func_ov027_020e5eb0() {
@@ -499,19 +499,19 @@ void RangerNetButtonGroup::func_ov027_020e5eb0() {
     v2 = func_ov027_020e57d8(0xe);
     v3 = func_ov027_020e57d8(0x4a);
     v4 = func_ov027_020e57d8(0xda);
-    v1->func_ov027_020e3f00(0, 0xa);
-    v1->func_ov027_020e3e24();
-    v2->func_ov027_020e3f80();
-    v2->func_ov027_020e3e6c(0xa);
-    v2->func_ov027_020e3f00(0xc, 0xa);
-    v2->func_ov027_020e3e24();
+    v1->QueueMove(0, 0xa);
+    v1->QueueWait();
+    v2->QueueAnim2();
+    v2->QueueDelay(0xa);
+    v2->QueueMove(0xc, 0xa);
+    v2->QueueWait();
     if (mScene->IsBroadcastFound() != FALSE) {
-        v3->func_ov027_020e3f70();
-        v3->func_ov027_020e3f00(6, 0xa);
+        v3->QueueNormalAnim();
+        v3->QueueMove(6, 0xa);
     }
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3e24();
-    v4->func_ov027_020e3ff8(0xf);
+    v3->QueueWait();
+    v4->QueueWait();
+    v4->QueueAction(0xf);
 }
 
 void RangerNetButtonGroup::func_ov027_020e5f80(s32 *ba1, s32 a2, s32 a3) {
@@ -529,42 +529,42 @@ void RangerNetButtonGroup::func_ov027_020e5f80(s32 *ba1, s32 a2, s32 a3) {
     v3 = func_ov027_020e5824(2);
     v4 = func_ov027_020e5824(3);
     if (a2 != 0) {
-        v1->func_ov027_020e3eb8(4);
-        v1->func_ov027_020e3fa0();
-        v1->func_ov027_020e3de0(6, 0xd9, 0);
-        v1->func_ov027_020e3f00(8, 0xa);
+        v1->QueuePlace(4);
+        v1->QueueAnim3();
+        v1->QueueSetContent(6, 0xd9, 0);
+        v1->QueueMove(8, 0xa);
     }
-    v1->func_ov027_020e3e24();
-    v2->func_ov027_020e3eb8(0xd);
-    v2->func_ov027_020e3f70();
+    v1->QueueWait();
+    v2->QueuePlace(0xd);
+    v2->QueueNormalAnim();
     v5 = a1->mUnk_00;
-    v2->func_ov027_020e3de0(v5 + 0xe, v5 + 0x24, 0);
-    v2->func_ov027_020e3f00(9, 0xa);
-    v2->func_ov027_020e3e24();
-    v2->func_ov027_020e3f90();
-    v3->func_ov027_020e3eb8(0xd);
-    v3->func_ov027_020e3f70();
+    v2->QueueSetContent(v5 + 0xe, v5 + 0x24, 0);
+    v2->QueueMove(9, 0xa);
+    v2->QueueWait();
+    v2->QueueSelectedAnim();
+    v3->QueuePlace(0xd);
+    v3->QueueNormalAnim();
     v6 = a1->mUnk_04;
     if (v6 >= 0) {
-        v3->func_ov027_020e3de0(v6 + 0xe, v6 + 0x24, 0);
-        v3->func_ov027_020e3e6c(5);
-        v3->func_ov027_020e3f00(0xa, 0xa);
+        v3->QueueSetContent(v6 + 0xe, v6 + 0x24, 0);
+        v3->QueueDelay(5);
+        v3->QueueMove(0xa, 0xa);
     } else {
-        v3->func_ov027_020e3de0(1, 0xda, 0);
+        v3->QueueSetContent(1, 0xda, 0);
     }
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3eb8(0xd);
-    v4->func_ov027_020e3f70();
+    v3->QueueWait();
+    v4->QueuePlace(0xd);
+    v4->QueueNormalAnim();
     v7 = a1->mUnk_08;
     if (v7 >= 0) {
-        v4->func_ov027_020e3de0(v7 + 0xe, v7 + 0x24, 0);
-        v4->func_ov027_020e3e6c(0xa);
-        v4->func_ov027_020e3f00(0xb, 0xa);
+        v4->QueueSetContent(v7 + 0xe, v7 + 0x24, 0);
+        v4->QueueDelay(0xa);
+        v4->QueueMove(0xb, 0xa);
     } else {
-        v4->func_ov027_020e3de0(1, 0xdb, 0);
+        v4->QueueSetContent(1, 0xdb, 0);
     }
-    v4->func_ov027_020e3e24();
-    v4->func_ov027_020e3ff8(a3);
+    v4->QueueWait();
+    v4->QueueAction(a3);
 }
 
 void RangerNetButtonGroup::func_ov027_020e6144(s32 a1) {
@@ -578,26 +578,26 @@ void RangerNetButtonGroup::func_ov027_020e6144(s32 a1) {
 
     v1 = func_ov027_020e57d8(0xd9);
     v2 = func_ov027_020e57d8(a1);
-    v1->func_ov027_020e3f00(0, 0xa);
-    v1->func_ov027_020e3e24();
-    v1->func_ov027_020e3ff8(0x35);
-    v2->func_ov027_020e3f80();
-    v2->func_ov027_020e3e6c(0xa);
-    v2->func_ov027_020e3f00(0xc, 0xa);
-    v2->func_ov027_020e3e24();
+    v1->QueueMove(0, 0xa);
+    v1->QueueWait();
+    v1->QueueAction(0x35);
+    v2->QueueAnim2();
+    v2->QueueDelay(0xa);
+    v2->QueueMove(0xc, 0xa);
+    v2->QueueWait();
     v3 = &mButtons[1];
     v4 = 4;
     v5 = 1;
     do {
-        v6 = v3->func_ov027_020e3bec();
+        v6 = v3->GetAction();
         if (v6 != a1) {
             v7 = v3;
             if ((u32) (v6 - 0xd9) <= 3) {
-                v7->func_ov027_020e3e24();
+                v7->QueueWait();
             } else {
-                v7->func_ov027_020e3f70();
-                v3->func_ov027_020e3f00(v4 + v5, 0xa);
-                v3->func_ov027_020e3e24();
+                v7->QueueNormalAnim();
+                v3->QueueMove(v4 + v5, 0xa);
+                v3->QueueWait();
                 v4 = v4 == 4 ? 0 : 4;
             }
         }
@@ -615,20 +615,20 @@ void RangerNetButtonGroup::func_ov027_020e6238(s32 a1, s32 a2) {
 
     v1 = func_ov027_020e57d8(0xd9);
     if (a2 != 0) {
-        v1->func_ov027_020e3f00(0, 0xa);
+        v1->QueueMove(0, 0xa);
     }
-    v1->func_ov027_020e3e24();
+    v1->QueueWait();
     v2 = 4;
     v3 = &mButtons[1];
     v4 = 1;
     do {
         v5 = v3;
-        if ((u32) (v3->func_ov027_020e3bec() - 0xd9) <= 3) {
-            v5->func_ov027_020e3e24();
+        if ((u32) (v3->GetAction() - 0xd9) <= 3) {
+            v5->QueueWait();
         } else {
-            v5->func_ov027_020e3f70();
-            v3->func_ov027_020e3f00(v2 + v4, 0xa);
-            v3->func_ov027_020e3e24();
+            v5->QueueNormalAnim();
+            v3->QueueMove(v2 + v4, 0xa);
+            v3->QueueWait();
             v2 = v2 == 4 ? 0 : 4;
         }
         v4++;
@@ -650,11 +650,11 @@ void RangerNetButtonGroup::func_ov027_020e62f8(s32 a1) {
     v2 = func_ov027_020e5824(1);
     v3 = func_ov027_020e5824(2);
     v4 = func_ov027_020e5824(3);
-    v1->func_ov027_020e3de0(1, 0xd9, 0);
-    v2->func_ov027_020e3de0(6, 0xe, 2);
-    v3->func_ov027_020e3de0(7, 0x4a, 1);
-    v4->func_ov027_020e3de0(1, 0xda, 0);
-    v4->func_ov027_020e3ff8(a1);
+    v1->QueueSetContent(1, 0xd9, 0);
+    v2->QueueSetContent(6, 0xe, 2);
+    v3->QueueSetContent(7, 0x4a, 1);
+    v4->QueueSetContent(1, 0xda, 0);
+    v4->QueueAction(a1);
 }
 
 void RangerNetButtonGroup::func_ov027_020e63a0() {
@@ -667,17 +667,17 @@ void RangerNetButtonGroup::func_ov027_020e63a0() {
     v2 = func_ov027_020e57d8(0xe);
     v3 = func_ov027_020e57d8(0x4a);
     v4 = func_ov027_020e57d8(0xda);
-    v1->func_ov027_020e3f00(0, 0xa);
-    v1->func_ov027_020e3e24();
-    v2->func_ov027_020e3f70();
-    v2->func_ov027_020e3f00(5, 0xa);
-    v2->func_ov027_020e3e24();
-    v3->func_ov027_020e3f80();
-    v3->func_ov027_020e3e6c(0xa);
-    v3->func_ov027_020e3f00(0xc, 0xa);
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3e24();
-    v4->func_ov027_020e3ff8(0x4b);
+    v1->QueueMove(0, 0xa);
+    v1->QueueWait();
+    v2->QueueNormalAnim();
+    v2->QueueMove(5, 0xa);
+    v2->QueueWait();
+    v3->QueueAnim2();
+    v3->QueueDelay(0xa);
+    v3->QueueMove(0xc, 0xa);
+    v3->QueueWait();
+    v4->QueueWait();
+    v4->QueueAction(0x4b);
 }
 
 void RangerNetButtonGroup::func_ov027_020e6460(s32 a1, s32 a2) {
@@ -690,20 +690,20 @@ void RangerNetButtonGroup::func_ov027_020e6460(s32 a1, s32 a2) {
     v2 = func_ov027_020e5824(1);
     v3 = func_ov027_020e5824(2);
     v4 = func_ov027_020e5824(3);
-    v1->func_ov027_020e3de0(1, 0xd9, 0);
-    v1->func_ov027_020e3fa0();
-    v1->func_ov027_020e3eb8(4);
-    v1->func_ov027_020e3f00(8, 0xa);
-    v1->func_ov027_020e3e24();
-    v2->func_ov027_020e3f70();
-    v2->func_ov027_020e3de0(a1 + 0xe, a1 + 0x54, 0);
-    v2->func_ov027_020e3eb8(0xd);
-    v2->func_ov027_020e3f00(9, 0xa);
-    v2->func_ov027_020e3f90();
-    v2->func_ov027_020e3e24();
-    v2->func_ov027_020e3ff8(a2);
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3e24();
+    v1->QueueSetContent(1, 0xd9, 0);
+    v1->QueueAnim3();
+    v1->QueuePlace(4);
+    v1->QueueMove(8, 0xa);
+    v1->QueueWait();
+    v2->QueueNormalAnim();
+    v2->QueueSetContent(a1 + 0xe, a1 + 0x54, 0);
+    v2->QueuePlace(0xd);
+    v2->QueueMove(9, 0xa);
+    v2->QueueSelectedAnim();
+    v2->QueueWait();
+    v2->QueueAction(a2);
+    v3->QueueWait();
+    v4->QueueWait();
 }
 
 void RangerNetButtonGroup::func_ov027_020e6554() {
@@ -716,15 +716,15 @@ void RangerNetButtonGroup::func_ov027_020e6554() {
     v2 = func_ov027_020e5824(1);
     v3 = func_ov027_020e5824(2);
     v4 = func_ov027_020e5824(3);
-    v1->func_ov027_020e3f00(0, 0xa);
-    v1->func_ov027_020e3e24();
-    v1->func_ov027_020e3ff8(0x60);
-    v2->func_ov027_020e3f80();
-    v2->func_ov027_020e3e6c(0xa);
-    v2->func_ov027_020e3f00(0xc, 0xa);
-    v2->func_ov027_020e3e24();
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3e24();
+    v1->QueueMove(0, 0xa);
+    v1->QueueWait();
+    v1->QueueAction(0x60);
+    v2->QueueAnim2();
+    v2->QueueDelay(0xa);
+    v2->QueueMove(0xc, 0xa);
+    v2->QueueWait();
+    v3->QueueWait();
+    v4->QueueWait();
 }
 
 void RangerNetButtonGroup::func_ov027_020e65fc(s32 a1) {
@@ -737,13 +737,13 @@ void RangerNetButtonGroup::func_ov027_020e65fc(s32 a1) {
     v2 = func_ov027_020e5824(1);
     v3 = func_ov027_020e5824(2);
     v4 = func_ov027_020e5824(3);
-    v1->func_ov027_020e3f00(0, 0xa);
-    v1->func_ov027_020e3e24();
-    v2->func_ov027_020e3f70();
-    v2->func_ov027_020e3f00(5, 0xa);
-    v2->func_ov027_020e3e24();
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3e24();
+    v1->QueueMove(0, 0xa);
+    v1->QueueWait();
+    v2->QueueNormalAnim();
+    v2->QueueMove(5, 0xa);
+    v2->QueueWait();
+    v3->QueueWait();
+    v4->QueueWait();
     func_ov027_020e669c(a1);
 }
 
@@ -757,15 +757,15 @@ void RangerNetButtonGroup::func_ov027_020e669c(s32 a1) {
     v2 = func_ov027_020e5824(1);
     v3 = func_ov027_020e5824(2);
     v4 = func_ov027_020e5824(3);
-    v1->func_ov027_020e3de0(2, 0xd9, 0);
-    v1->func_ov027_020e3e24();
-    v2->func_ov027_020e3de0(6, 0xe, 0);
-    v2->func_ov027_020e3e24();
-    v3->func_ov027_020e3de0(7, 0x4a, 0);
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3de0(1, 0xda, 0);
-    v4->func_ov027_020e3e24();
-    v4->func_ov027_020e3ff8(a1);
+    v1->QueueSetContent(2, 0xd9, 0);
+    v1->QueueWait();
+    v2->QueueSetContent(6, 0xe, 0);
+    v2->QueueWait();
+    v3->QueueSetContent(7, 0x4a, 0);
+    v3->QueueWait();
+    v4->QueueSetContent(1, 0xda, 0);
+    v4->QueueWait();
+    v4->QueueAction(a1);
 }
 
 void RangerNetButtonGroup::func_ov027_020e6764() {
@@ -781,24 +781,24 @@ void RangerNetButtonGroup::func_ov027_020e6764() {
     v3 = func_ov027_020e57d8(5);
     v4 = func_ov027_020e57d8(6);
     v5 = func_ov027_020e57d8(7);
-    v2->func_ov027_020e3f70();
-    v2->func_ov027_020e3f00(0, 0xa);
-    v2->func_ov027_020e3e24();
-    v3->func_ov027_020e3f80();
-    v3->func_ov027_020e3e6c(0x28);
-    v3->func_ov027_020e3f00(8, 0xa);
-    v3->func_ov027_020e3fa0();
-    v3->func_ov027_020e3e24();
+    v2->QueueNormalAnim();
+    v2->QueueMove(0, 0xa);
+    v2->QueueWait();
+    v3->QueueAnim2();
+    v3->QueueDelay(0x28);
+    v3->QueueMove(8, 0xa);
+    v3->QueueAnim3();
+    v3->QueueWait();
     v6 = 6;
     if (v1 != FALSE) {
-        v4->func_ov027_020e3f70();
-        v4->func_ov027_020e3f00(v6, 0xa);
+        v4->QueueNormalAnim();
+        v4->QueueMove(v6, 0xa);
         v6 = 3;
     }
-    v4->func_ov027_020e3e24();
-    v5->func_ov027_020e3f70();
-    v5->func_ov027_020e3f00(v6, 0xa);
-    v5->func_ov027_020e3e24();
+    v4->QueueWait();
+    v5->QueueNormalAnim();
+    v5->QueueMove(v6, 0xa);
+    v5->QueueWait();
 }
 
 void RangerNetButtonGroup::func_ov027_020e6860() {
@@ -816,40 +816,40 @@ void RangerNetButtonGroup::func_ov027_020e6860() {
     v2 = func_ov027_020e57d8(5);
     v3 = func_ov027_020e57d8(6);
     v4 = func_ov027_020e57d8(7);
-    v2->func_ov027_020e3de0(1, 0xd9, 0);
-    v2->func_ov027_020e3e24();
+    v2->QueueSetContent(1, 0xd9, 0);
+    v2->QueueWait();
     v5 = 9;
     v6 = 0;
     v7 = 1;
-    v1->func_ov027_020e3eb8(0xd);
+    v1->QueuePlace(0xd);
     v8 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    v1->func_ov027_020e3de0(8, 0x75, v8);
+    v1->QueueSetContent(8, 0x75, v8);
     if (mScene->HasAnyListedSlotData() != FALSE) {
-        v1->func_ov027_020e3f00(9, 0xa);
-        v1->func_ov027_020e3e24();
-        v1->func_ov027_020e3f90();
+        v1->QueueMove(9, 0xa);
+        v1->QueueWait();
+        v1->QueueSelectedAnim();
         v7 = 0;
         v5 = 0xa;
         v6 = 5;
     } else {
-        v1->func_ov027_020e3e24();
+        v1->QueueWait();
     }
-    v3->func_ov027_020e3eb8(0xd);
+    v3->QueuePlace(0xd);
     v9 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    v3->func_ov027_020e3de0(9, 0x79, v9);
+    v3->QueueSetContent(9, 0x79, v9);
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
-        v3->func_ov027_020e3e6c(v6);
-        v3->func_ov027_020e3f00(v5, 0xa);
-        v3->func_ov027_020e3e24();
+        v3->QueueDelay(v6);
+        v3->QueueMove(v5, 0xa);
+        v3->QueueWait();
         if (v7 != 0) {
-            v3->func_ov027_020e3f90();
+            v3->QueueSelectedAnim();
         }
     } else {
-        v3->func_ov027_020e3e24();
+        v3->QueueWait();
     }
-    v4->func_ov027_020e3de0(1, 0xda, 0);
-    v4->func_ov027_020e3e24();
-    v4->func_ov027_020e3ff8(0);
+    v4->QueueSetContent(1, 0xda, 0);
+    v4->QueueWait();
+    v4->QueueAction(0);
 }
 
 void RangerNetButtonGroup::func_ov027_020e69e8() {
@@ -869,51 +869,51 @@ void RangerNetButtonGroup::func_ov027_020e69e8() {
     v3 = func_ov027_020e57d8(0x75);
     v4 = func_ov027_020e57d8(0x79);
     v5 = func_ov027_020e57d8(0xda);
-    v2->func_ov027_020e3e6c(0xa);
-    v2->func_ov027_020e3f70();
-    v2->func_ov027_020e3f00(9, 0xa);
-    v2->func_ov027_020e3e24();
+    v2->QueueDelay(0xa);
+    v2->QueueNormalAnim();
+    v2->QueueMove(9, 0xa);
+    v2->QueueWait();
     v6 = 1;
     if (mScene->HasAnyListedSlotData() != FALSE) {
-        v3->func_ov027_020e3f70();
-        v3->func_ov027_020e3f00(v6, 0xa);
+        v3->QueueNormalAnim();
+        v3->QueueMove(v6, 0xa);
         v6 = 6;
     }
-    v3->func_ov027_020e3e24();
+    v3->QueueWait();
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
-        v4->func_ov027_020e3f70();
-        v4->func_ov027_020e3f00(v6, 0xa);
+        v4->QueueNormalAnim();
+        v4->QueueMove(v6, 0xa);
     }
-    v4->func_ov027_020e3e24();
-    v5->func_ov027_020e3e24();
-    v3->func_ov027_020e3f70();
-    v3->func_ov027_020e3eb8(0);
-    v3->func_ov027_020e3de0(2, 4, 0);
-    v3->func_ov027_020e3f00(8, 0xa);
-    v3->func_ov027_020e3e24();
+    v4->QueueWait();
+    v5->QueueWait();
+    v3->QueueNormalAnim();
+    v3->QueuePlace(0);
+    v3->QueueSetContent(2, 4, 0);
+    v3->QueueMove(8, 0xa);
+    v3->QueueWait();
     v7 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    v2->func_ov027_020e3de0(1, 5, v7);
-    v2->func_ov027_020e3e6c(0xa);
-    v2->func_ov027_020e3f90();
-    v2->func_ov027_020e3e24();
+    v2->QueueSetContent(1, 5, v7);
+    v2->QueueDelay(0xa);
+    v2->QueueSelectedAnim();
+    v2->QueueWait();
     v8 = 6;
     v9 = 0xa;
-    v4->func_ov027_020e3f70();
-    v4->func_ov027_020e3eb8(v8);
+    v4->QueueNormalAnim();
+    v4->QueuePlace(v8);
     v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    v4->func_ov027_020e3de0(4, 6, v10);
+    v4->QueueSetContent(4, 6, v10);
     if (v1 != FALSE) {
-        v4->func_ov027_020e3f00(0xa, 0xa);
+        v4->QueueMove(0xa, 0xa);
         v8 = 3;
         v9 = 0xb;
     }
-    v4->func_ov027_020e3e24();
-    v5->func_ov027_020e3f70();
-    v5->func_ov027_020e3eb8(v8);
-    v5->func_ov027_020e3de0(5, 7, 2);
-    v5->func_ov027_020e3f00(v9, 0xa);
-    v5->func_ov027_020e3e24();
-    v5->func_ov027_020e3ff8(0);
+    v4->QueueWait();
+    v5->QueueNormalAnim();
+    v5->QueuePlace(v8);
+    v5->QueueSetContent(5, 7, 2);
+    v5->QueueMove(v9, 0xa);
+    v5->QueueWait();
+    v5->QueueAction(0);
 }
 
 void RangerNetButtonGroup::func_ov027_020e6c10() {
@@ -926,21 +926,21 @@ void RangerNetButtonGroup::func_ov027_020e6c10() {
     v2 = func_ov027_020e57d8(0x75);
     v3 = func_ov027_020e57d8(0x79);
     v4 = func_ov027_020e57d8(0xda);
-    v1->func_ov027_020e3f00(0, 0xa);
-    v1->func_ov027_020e3f70();
-    v1->func_ov027_020e3e24();
-    v2->func_ov027_020e3de0(1, 0xdb, 0);
-    v2->func_ov027_020e3f80();
-    v2->func_ov027_020e3e6c(0xa);
-    v2->func_ov027_020e3f00(8, 0xa);
-    v2->func_ov027_020e3fa0();
-    v2->func_ov027_020e3e24();
+    v1->QueueMove(0, 0xa);
+    v1->QueueNormalAnim();
+    v1->QueueWait();
+    v2->QueueSetContent(1, 0xdb, 0);
+    v2->QueueAnim2();
+    v2->QueueDelay(0xa);
+    v2->QueueMove(8, 0xa);
+    v2->QueueAnim3();
+    v2->QueueWait();
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
-        v3->func_ov027_020e3f70();
-        v3->func_ov027_020e3f00(6, 0xa);
+        v3->QueueNormalAnim();
+        v3->QueueMove(6, 0xa);
     }
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3e24();
+    v3->QueueWait();
+    v4->QueueWait();
 }
 
 void RangerNetButtonGroup::func_ov027_020e6cf8(s32 *a1, s32 a2) {
@@ -978,30 +978,30 @@ void RangerNetButtonGroup::func_ov027_020e6cf8(s32 *a1, s32 a2) {
             v5++;
         } while (v4 < 4);
     }
-    v2->func_ov027_020e3e24();
-    v2->func_ov027_020e3ff8(0x77);
+    v2->QueueWait();
+    v2->QueueAction(0x77);
     v7 = 0;
     v9 = 9;
     v10 = 1;
     for (v8 = 0; v8 < 3; v8++) {
         v11 = v1[v8];
         v12 = b4.mUnk_00[v8];
-        v12->func_ov027_020e3eb8(0xd);
+        v12->QueuePlace(0xd);
         if (v11 != -1) {
             v13 = mScene->IsSlotDone(v11) != FALSE ? 4 : 3;
-            v12->func_ov027_020e3de0(v11 + 0x1a, v11 + 0x7b, v13);
-            v12->func_ov027_020e3e6c(v7);
-            v12->func_ov027_020e3f00(v9, 0xa);
-            v12->func_ov027_020e3e24();
+            v12->QueueSetContent(v11 + 0x1a, v11 + 0x7b, v13);
+            v12->QueueDelay(v7);
+            v12->QueueMove(v9, 0xa);
+            v12->QueueWait();
             if (v10 != 0) {
-                v12->func_ov027_020e3f90();
+                v12->QueueSelectedAnim();
                 v10 = 0;
             }
             v9++;
             v7 += 5;
         } else {
-            v12->func_ov027_020e3de0(1, v8 + 0xda, 0);
-            v12->func_ov027_020e3e24();
+            v12->QueueSetContent(1, v8 + 0xda, 0);
+            v12->QueueWait();
         }
     }
 }
@@ -1033,48 +1033,48 @@ void RangerNetButtonGroup::func_ov027_020e6e70() {
         }
         v4++;
     } while (v3 < 4);
-    v1->func_ov027_020e3e6c(0xa);
-    v1->func_ov027_020e3f70();
-    v1->func_ov027_020e3f00(9, 0xa);
-    v1->func_ov027_020e3e24();
+    v1->QueueDelay(0xa);
+    v1->QueueNormalAnim();
+    v1->QueueMove(9, 0xa);
+    v1->QueueWait();
     v6 = 1;
     for (v7 = 0; v7 < 3; v7++) {
         v9 = b0.mUnk_00[v7];
-        v10 = v9->func_ov027_020e3bec();
+        v10 = v9->GetAction();
         if (v10 >= 0x7b && v10 <= 0x81) {
-            v9->func_ov027_020e3f70();
-            v9->func_ov027_020e3f00(v6, 0xa);
+            v9->QueueNormalAnim();
+            v9->QueueMove(v6, 0xa);
             if (v6 == 1) {
                 v6 = 6;
             } else if (v6 == 6) {
                 v6 = 3;
             }
         }
-        v9->func_ov027_020e3e24();
+        v9->QueueWait();
     }
     v11 = b0.mUnk_04;
     v12 = b0.mUnk_08;
-    b0.mUnk_00[0]->func_ov027_020e3eb8(4);
-    b0.mUnk_00[0]->func_ov027_020e3fa0();
-    b0.mUnk_00[0]->func_ov027_020e3de0(3, 0xd9, 0);
-    b0.mUnk_00[0]->func_ov027_020e3f00(8, 0xa);
-    b0.mUnk_00[0]->func_ov027_020e3e24();
+    b0.mUnk_00[0]->QueuePlace(4);
+    b0.mUnk_00[0]->QueueAnim3();
+    b0.mUnk_00[0]->QueueSetContent(3, 0xd9, 0);
+    b0.mUnk_00[0]->QueueMove(8, 0xa);
+    b0.mUnk_00[0]->QueueWait();
     v13 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    v1->func_ov027_020e3de0(1, 0x75, v13);
-    v1->func_ov027_020e3f90();
-    v1->func_ov027_020e3e24();
-    v11->func_ov027_020e3eb8(2);
+    v1->QueueSetContent(1, 0x75, v13);
+    v1->QueueSelectedAnim();
+    v1->QueueWait();
+    v11->QueuePlace(2);
     v14 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    v11->func_ov027_020e3de0(9, 0x79, v14);
+    v11->QueueSetContent(9, 0x79, v14);
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
-        v11->func_ov027_020e3f00(0xa, 0xa);
-        v11->func_ov027_020e3e24();
+        v11->QueueMove(0xa, 0xa);
+        v11->QueueWait();
     } else {
-        v11->func_ov027_020e3e24();
+        v11->QueueWait();
     }
-    v12->func_ov027_020e3de0(1, 0xda, 0);
-    v12->func_ov027_020e3e24();
-    v12->func_ov027_020e3ff8(0);
+    v12->QueueSetContent(1, 0xda, 0);
+    v12->QueueWait();
+    v12->QueueAction(0);
 }
 
 void RangerNetButtonGroup::func_ov027_020e7060(s32 a1, s32 a2) {
@@ -1093,33 +1093,33 @@ void RangerNetButtonGroup::func_ov027_020e7060(s32 a1, s32 a2) {
     }
     v2 = func_ov027_020e57d8(0xdb);
     if (a2 != 0) {
-        v2->func_ov027_020e3f00(0, 0xa);
+        v2->QueueMove(0, 0xa);
     }
-    v2->func_ov027_020e3e24();
+    v2->QueueWait();
     if (a1 != 0xd9) {
-        v2->func_ov027_020e3ff8(0);
+        v2->QueueAction(0);
     }
     if (v1) {
-        v1->func_ov027_020e3f80();
-        v1->func_ov027_020e3e6c(0xa);
-        v1->func_ov027_020e3f00(0xc, 0xa);
-        v1->func_ov027_020e3e24();
-        v1->func_ov027_020e3ff8(a1 + 7);
+        v1->QueueAnim2();
+        v1->QueueDelay(0xa);
+        v1->QueueMove(0xc, 0xa);
+        v1->QueueWait();
+        v1->QueueAction(a1 + 7);
     }
     v3 = 0;
     v4 = 0;
     v5 = mButtons;
     do {
         if (v5 != v2 && v5 != v1) {
-            v5->func_ov027_020e3f70();
-            v6 = v5->func_ov027_020e3bec();
+            v5->QueueNormalAnim();
+            v6 = v5->GetAction();
             if ((v6 >= 0x7b && v6 <= 0x7d) || v6 == 0x81) {
-                v7 = v5->func_ov027_020e3c40();
+                v7 = v5->GetPositionIndex();
                 v8 = v3 != 0 ? 0 : 4;
                 v3 = v3 == 0;
-                v5->func_ov027_020e3f00(v7 - 8 + v8, 0xa);
+                v5->QueueMove(v7 - 8 + v8, 0xa);
             }
-            v5->func_ov027_020e3e24();
+            v5->QueueWait();
         }
         v4++;
         v5++;
@@ -1153,31 +1153,31 @@ void RangerNetButtonGroup::func_ov027_020e71a0(s32 a1, s32 *a2) {
         }
         v5++;
     } while (v4 < 4);
-    v2->func_ov027_020e3eb8(4);
-    v2->func_ov027_020e3f00(8, 0xa);
-    v2->func_ov027_020e3e24();
-    v2->func_ov027_020e3ff8(0x77);
+    v2->QueuePlace(4);
+    v2->QueueMove(8, 0xa);
+    v2->QueueWait();
+    v2->QueueAction(0x77);
     v7 = 0;
     v9 = 9;
     for (v8 = 0; v8 < 3; v8++) {
         v11 = v1[v8];
         v12 = b4[v8];
-        v12->func_ov027_020e3eb8(0xd);
-        v12->func_ov027_020e3f70();
+        v12->QueuePlace(0xd);
+        v12->QueueNormalAnim();
         if (v11 != -1) {
             v13 = mScene->IsSlotDone(v11) != FALSE ? 4 : 3;
-            v12->func_ov027_020e3de0(v11 + 0x1a, v11 + 0x7b, v13);
-            v12->func_ov027_020e3e6c(v7);
-            v12->func_ov027_020e3f00(v9, 0xa);
-            v12->func_ov027_020e3e24();
+            v12->QueueSetContent(v11 + 0x1a, v11 + 0x7b, v13);
+            v12->QueueDelay(v7);
+            v12->QueueMove(v9, 0xa);
+            v12->QueueWait();
             if (v11 == (a1 - 0x94)) {
-                v12->func_ov027_020e3f90();
+                v12->QueueSelectedAnim();
             }
             v9++;
             v7 += 5;
         } else {
-            v12->func_ov027_020e3de0(1, v8 + 0xda, 0);
-            v12->func_ov027_020e3e24();
+            v12->QueueSetContent(1, v8 + 0xda, 0);
+            v12->QueueWait();
         }
     }
 }
@@ -1199,23 +1199,23 @@ void RangerNetButtonGroup::func_ov027_020e72f4() {
     v2 = func_ov027_020e57d8(0x75);
     v3 = func_ov027_020e57d8(0x79);
     v4 = func_ov027_020e57d8(0xda);
-    v1->func_ov027_020e3f00(0, 0xa);
-    v1->func_ov027_020e3f70();
-    v1->func_ov027_020e3e24();
+    v1->QueueMove(0, 0xa);
+    v1->QueueNormalAnim();
+    v1->QueueWait();
     if (mScene->HasAnyListedSlotData() != FALSE) {
-        v2->func_ov027_020e3f70();
-        v2->func_ov027_020e3f00(5, 0xa);
+        v2->QueueNormalAnim();
+        v2->QueueMove(5, 0xa);
     }
-    v2->func_ov027_020e3e24();
-    v3->func_ov027_020e3de0(1, 0xdb, 0);
-    v3->func_ov027_020e3f80();
-    v3->func_ov027_020e3e6c(0xa);
-    v3->func_ov027_020e3f00(8, 0xa);
-    v3->func_ov027_020e3fa0();
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3e24();
-    v3->func_ov027_020e3e24();
-    v3->func_ov027_020e3ff8(0);
+    v2->QueueWait();
+    v3->QueueSetContent(1, 0xdb, 0);
+    v3->QueueAnim2();
+    v3->QueueDelay(0xa);
+    v3->QueueMove(8, 0xa);
+    v3->QueueAnim3();
+    v3->QueueWait();
+    v4->QueueWait();
+    v3->QueueWait();
+    v3->QueueAction(0);
     b0.mUnk_04 = v2;
     v5 = 0;
     b0.mUnk_00[0] = v1;
@@ -1224,20 +1224,20 @@ void RangerNetButtonGroup::func_ov027_020e72f4() {
     v7 = 0;
     for (v8 = 0; v8 < 3; v8++) {
         v10 = b0.mUnk_00[v8];
-        v10->func_ov027_020e3eb8(0xd);
+        v10->QueuePlace(0xd);
         v11 = mScene->IsSlotDone(v8 + 3) != FALSE ? 4 : 3;
-        v10->func_ov027_020e3de0(v8 + 0x1d, v8 + 0x7e, v11);
+        v10->QueueSetContent(v8 + 0x1d, v8 + 0x7e, v11);
         if (mScene->HasSlotData(v8 + 3) != FALSE) {
-            v10->func_ov027_020e3e6c(v7);
-            v10->func_ov027_020e3f00(v6, 0xa);
+            v10->QueueDelay(v7);
+            v10->QueueMove(v6, 0xa);
             if (v5 == 0) {
-                v10->func_ov027_020e3f90();
+                v10->QueueSelectedAnim();
                 v5 = 1;
             }
             v6++;
             v7 += 5;
         }
-        v10->func_ov027_020e3e24();
+        v10->QueueWait();
     }
 }
 
@@ -1264,47 +1264,47 @@ void RangerNetButtonGroup::func_ov027_020e74b4() {
     v6 = func_ov027_020e57d8(0x7e);
     v7 = func_ov027_020e57d8(0x7f);
     v8 = func_ov027_020e57d8(0x80);
-    v5->func_ov027_020e3e6c(0xa);
-    v5->func_ov027_020e3f70();
+    v5->QueueDelay(0xa);
+    v5->QueueNormalAnim();
     v9 = v1 != FALSE ? 0xa : 9;
-    v5->func_ov027_020e3f00(v9, 0xa);
-    v5->func_ov027_020e3e24();
+    v5->QueueMove(v9, 0xa);
+    v5->QueueWait();
     if (v2 != FALSE) {
-        v6->func_ov027_020e3f70();
-        v6->func_ov027_020e3f00(1, 0xa);
+        v6->QueueNormalAnim();
+        v6->QueueMove(1, 0xa);
     }
-    v6->func_ov027_020e3e24();
+    v6->QueueWait();
     if (v3 != FALSE) {
         v10 = v2 != FALSE ? 6 : 1;
-        v7->func_ov027_020e3f70();
-        v7->func_ov027_020e3f00(v10, 0xa);
+        v7->QueueNormalAnim();
+        v7->QueueMove(v10, 0xa);
     }
-    v7->func_ov027_020e3e24();
+    v7->QueueWait();
     if (v4 != FALSE) {
         v11 = v2 != FALSE ? v3 != FALSE ? 3 : 6 : v3 != FALSE ? 6 : 1;
-        v8->func_ov027_020e3f70();
-        v8->func_ov027_020e3f00(v11, 0xa);
+        v8->QueueNormalAnim();
+        v8->QueueMove(v11, 0xa);
     }
-    v8->func_ov027_020e3e24();
-    v5->func_ov027_020e3e24();
-    v5->func_ov027_020e3f90();
+    v8->QueueWait();
+    v5->QueueWait();
+    v5->QueueSelectedAnim();
     v12 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    v5->func_ov027_020e3de0(1, 0x79, v12);
-    v6->func_ov027_020e3de0(3, 0xd9, 0);
-    v6->func_ov027_020e3eb8(4);
-    v6->func_ov027_020e3fa0();
-    v6->func_ov027_020e3f00(8, 0xa);
-    v6->func_ov027_020e3e24();
+    v5->QueueSetContent(1, 0x79, v12);
+    v6->QueueSetContent(3, 0xd9, 0);
+    v6->QueuePlace(4);
+    v6->QueueAnim3();
+    v6->QueueMove(8, 0xa);
+    v6->QueueWait();
     v13 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    v7->func_ov027_020e3de0(8, 0x75, v13);
+    v7->QueueSetContent(8, 0x75, v13);
     if (mScene->HasAnyListedSlotData() != FALSE) {
-        v7->func_ov027_020e3eb8(1);
-        v7->func_ov027_020e3f00(9, 0xa);
+        v7->QueuePlace(1);
+        v7->QueueMove(9, 0xa);
     }
-    v7->func_ov027_020e3e24();
-    v8->func_ov027_020e3de0(1, 0xda, 0);
-    v8->func_ov027_020e3e24();
-    v8->func_ov027_020e3ff8(0);
+    v7->QueueWait();
+    v8->QueueSetContent(1, 0xda, 0);
+    v8->QueueWait();
+    v8->QueueAction(0);
 }
 
 void RangerNetButtonGroup::func_ov027_020e7710(s32 a1) {
@@ -1323,22 +1323,22 @@ void RangerNetButtonGroup::func_ov027_020e7710(s32 a1) {
     v3 = mScene->HasSlotData(5);
     v4 = func_ov027_020e57d8(0xdb);
     v5 = func_ov027_020e57d8(a1);
-    v4->func_ov027_020e3f00(0, 0xa);
-    v4->func_ov027_020e3e24();
-    v4->func_ov027_020e3ff8(0);
-    v5->func_ov027_020e3f80();
-    v5->func_ov027_020e3e6c(0xa);
-    v5->func_ov027_020e3f00(0xc, 0xa);
-    v5->func_ov027_020e3e24();
-    v5->func_ov027_020e3ff8(a1 + 7);
+    v4->QueueMove(0, 0xa);
+    v4->QueueWait();
+    v4->QueueAction(0);
+    v5->QueueAnim2();
+    v5->QueueDelay(0xa);
+    v5->QueueMove(0xc, 0xa);
+    v5->QueueWait();
+    v5->QueueAction(a1 + 7);
     v7 = mButtons;
     for (v6 = 0; v6 < 4; v6++) {
         if (v7 != v4 && v7 != v5) {
-            v7->func_ov027_020e3f70();
-            if (v7->func_ov027_020e3bec() == 0x7e) {
+            v7->QueueNormalAnim();
+            if (v7->GetAction() == 0x7e) {
                 v8 = 5;
                 v9 = v1;
-            } else if (v7->func_ov027_020e3bec() == 0x7f) {
+            } else if (v7->GetAction() == 0x7f) {
                 v8 = a1 == 0x7e ? 6 : v1 != FALSE ? 2 : 5;
                 v9 = v2;
             } else {
@@ -1346,9 +1346,9 @@ void RangerNetButtonGroup::func_ov027_020e7710(s32 a1) {
                 v9 = v3;
             }
             if (v9 != 0) {
-                v7->func_ov027_020e3f00(v8, 0xa);
+                v7->QueueMove(v8, 0xa);
             }
-            v7->func_ov027_020e3e24();
+            v7->QueueWait();
         }
         v7++;
     }
@@ -1372,10 +1372,10 @@ void RangerNetButtonGroup::func_ov027_020e7884(s32 a1) {
     v2 = func_ov027_020e57d8(0x7e);
     v3 = func_ov027_020e57d8(0x7f);
     v4 = func_ov027_020e57d8(0x80);
-    v1->func_ov027_020e3eb8(4);
-    v1->func_ov027_020e3f00(8, 0xa);
-    v1->func_ov027_020e3e24();
-    v1->func_ov027_020e3ff8(0);
+    v1->QueuePlace(4);
+    v1->QueueMove(8, 0xa);
+    v1->QueueWait();
+    v1->QueueAction(0);
     b0.mUnk_00[0] = v2;
     v5 = 0;
     b0.mUnk_04 = v3;
@@ -1383,18 +1383,18 @@ void RangerNetButtonGroup::func_ov027_020e7884(s32 a1) {
     v6 = 9;
     for (v8 = 0; v8 < 3; v8++) {
         v10 = b0.mUnk_00[v8];
-        v10->func_ov027_020e3eb8(0xd);
-        v10->func_ov027_020e3f70();
+        v10->QueuePlace(0xd);
+        v10->QueueNormalAnim();
         if (mScene->HasSlotData(v8 + 3) != FALSE) {
-            v10->func_ov027_020e3e6c(v5);
-            v10->func_ov027_020e3f00(v6, 0xa);
-            if ((a1 - 0x19) == v10->func_ov027_020e3bec()) {
-                v10->func_ov027_020e3f90();
+            v10->QueueDelay(v5);
+            v10->QueueMove(v6, 0xa);
+            if ((a1 - 0x19) == v10->GetAction()) {
+                v10->QueueSelectedAnim();
             }
             v6++;
             v5 += 5;
         }
-        v10->func_ov027_020e3e24();
+        v10->QueueWait();
     }
 }
 
@@ -1411,25 +1411,25 @@ void RangerNetButtonGroup::func_ov027_020e79d0() {
     v3 = func_ov027_020e57d8(5);
     v4 = func_ov027_020e57d8(6);
     v5 = func_ov027_020e57d8(7);
-    v2->func_ov027_020e3f70();
-    v2->func_ov027_020e3f00(0, 0xa);
-    v2->func_ov027_020e3e24();
-    v3->func_ov027_020e3f70();
+    v2->QueueNormalAnim();
+    v2->QueueMove(0, 0xa);
+    v2->QueueWait();
+    v3->QueueNormalAnim();
     if (v1 == FALSE) {
         v6 = 6;
     } else {
-        v3->func_ov027_020e3f00(5, 0xa);
+        v3->QueueMove(5, 0xa);
         v6 = 3;
     }
-    v3->func_ov027_020e3e24();
-    v4->func_ov027_020e3f80();
-    v4->func_ov027_020e3e6c(0x28);
-    v4->func_ov027_020e3f00(8, 0xa);
-    v4->func_ov027_020e3fa0();
-    v4->func_ov027_020e3e24();
-    v5->func_ov027_020e3f70();
-    v5->func_ov027_020e3f00(v6, 0xa);
-    v5->func_ov027_020e3e24();
+    v3->QueueWait();
+    v4->QueueAnim2();
+    v4->QueueDelay(0x28);
+    v4->QueueMove(8, 0xa);
+    v4->QueueAnim3();
+    v4->QueueWait();
+    v5->QueueNormalAnim();
+    v5->QueueMove(v6, 0xa);
+    v5->QueueWait();
 }
 
 void RangerNetButtonGroup::func_ov027_020e7acc(s32 *a1, s32 a2) {
@@ -1464,31 +1464,31 @@ void RangerNetButtonGroup::func_ov027_020e7acc(s32 *a1, s32 a2) {
             }
         }
     }
-    v1->func_ov027_020e3de0(1, 0xd9, 0);
-    v1->func_ov027_020e3e24();
-    v1->func_ov027_020e3ff8(0xa1);
+    v1->QueueSetContent(1, 0xd9, 0);
+    v1->QueueWait();
+    v1->QueueAction(0xa1);
     v6 = 0;
     v8 = 9;
     v9 = 1;
     for (v7 = 0; v7 < 3; v7++) {
         v11 = a1[v7];
         v10 = b0.mUnk_00[v7];
-        v10->func_ov027_020e3eb8(0xd);
+        v10->QueuePlace(0xd);
         if (v11 != 5) {
             v12 = mScene->HasUnsentResult(v11) != FALSE ? 3 : 0;
-            v10->func_ov027_020e3de0(v11 + 0xa, v11 + 0xa3, v12);
-            v10->func_ov027_020e3e6c(v6);
-            v10->func_ov027_020e3f00(v8, 0xa);
-            v10->func_ov027_020e3e24();
+            v10->QueueSetContent(v11 + 0xa, v11 + 0xa3, v12);
+            v10->QueueDelay(v6);
+            v10->QueueMove(v8, 0xa);
+            v10->QueueWait();
             if (v9 != 0) {
-                v10->func_ov027_020e3f90();
+                v10->QueueSelectedAnim();
                 v9 = 0;
             }
             v8++;
             v6 += 5;
         } else {
-            v10->func_ov027_020e3de0(1, v7 + 0xda, 0);
-            v10->func_ov027_020e3e24();
+            v10->QueueSetContent(1, v7 + 0xda, 0);
+            v10->QueueWait();
         }
     }
 }
@@ -1537,60 +1537,60 @@ void RangerNetButtonGroup::func_ov027_020e7c50() {
             v3++;
         }
     }
-    v2->func_ov027_020e3e6c(0xa);
-    v2->func_ov027_020e3f70();
+    v2->QueueDelay(0xa);
+    v2->QueueNormalAnim();
     if (v1 != FALSE) {
-        v2->func_ov027_020e3f00(0xa, 0xa);
+        v2->QueueMove(0xa, 0xa);
     } else {
-        v2->func_ov027_020e3f00(9, 0xa);
+        v2->QueueMove(9, 0xa);
     }
-    v2->func_ov027_020e3e24();
+    v2->QueueWait();
     v7 = 1;
     for (v8 = 0; v8 < 3; v8++) {
         v10 = sp4.mUnk_00[v8];
-        v11 = v10->func_ov027_020e3bec();
+        v11 = v10->GetAction();
         if (v11 >= 0xa3 && v11 <= 0xa6) {
-            v10->func_ov027_020e3f70();
-            v10->func_ov027_020e3f00(v7, 0xa);
+            v10->QueueNormalAnim();
+            v10->QueueMove(v7, 0xa);
             if (v7 == 1) {
                 v7 = 6;
             } else if (v7 == 6) {
                 v7 = 3;
             }
         }
-        v10->func_ov027_020e3e24();
+        v10->QueueWait();
     }
     v12 = sp4.mUnk_04;
     v13 = sp4.mUnk_08;
-    sp4.mUnk_00[0]->func_ov027_020e3f70();
-    sp4.mUnk_00[0]->func_ov027_020e3eb8(4);
-    sp4.mUnk_00[0]->func_ov027_020e3de0(2, 4, 0);
-    sp4.mUnk_00[0]->func_ov027_020e3f00(8, 0xa);
-    sp4.mUnk_00[0]->func_ov027_020e3e24();
-    v12->func_ov027_020e3f70();
-    v12->func_ov027_020e3eb8(1);
+    sp4.mUnk_00[0]->QueueNormalAnim();
+    sp4.mUnk_00[0]->QueuePlace(4);
+    sp4.mUnk_00[0]->QueueSetContent(2, 4, 0);
+    sp4.mUnk_00[0]->QueueMove(8, 0xa);
+    sp4.mUnk_00[0]->QueueWait();
+    v12->QueueNormalAnim();
+    v12->QueuePlace(1);
     v14 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    v12->func_ov027_020e3de0(3, 5, v14);
+    v12->QueueSetContent(3, 5, v14);
     if (v1 == FALSE) {
         v15 = 2;
         v16 = 0xa;
     } else {
-        v12->func_ov027_020e3f00(9, 0xa);
+        v12->QueueMove(9, 0xa);
         v15 = 7;
         v16 = 0xb;
     }
-    v12->func_ov027_020e3e24();
+    v12->QueueWait();
     v17 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    v2->func_ov027_020e3de0(1, 6, v17);
-    v2->func_ov027_020e3e6c(0xa);
-    v2->func_ov027_020e3f90();
-    v2->func_ov027_020e3e24();
-    v13->func_ov027_020e3f70();
-    v13->func_ov027_020e3eb8(v15);
-    v13->func_ov027_020e3de0(5, 7, 2);
-    v13->func_ov027_020e3f00(v16, 0xa);
-    v13->func_ov027_020e3e24();
-    v13->func_ov027_020e3ff8(0);
+    v2->QueueSetContent(1, 6, v17);
+    v2->QueueDelay(0xa);
+    v2->QueueSelectedAnim();
+    v2->QueueWait();
+    v13->QueueNormalAnim();
+    v13->QueuePlace(v15);
+    v13->QueueSetContent(5, 7, 2);
+    v13->QueueMove(v16, 0xa);
+    v13->QueueWait();
+    v13->QueueAction(0);
 }
 
 void RangerNetButtonGroup::func_ov027_020e7ea8(s32 a1, s32 a2) {
@@ -1609,33 +1609,33 @@ void RangerNetButtonGroup::func_ov027_020e7ea8(s32 a1, s32 a2) {
     }
     v2 = func_ov027_020e57d8(0xd9);
     if (a2 != 0) {
-        v2->func_ov027_020e3f00(0, 0xa);
+        v2->QueueMove(0, 0xa);
     }
-    v2->func_ov027_020e3e24();
+    v2->QueueWait();
     if (a1 != 0xd9) {
-        v2->func_ov027_020e3ff8(0);
+        v2->QueueAction(0);
     }
     if (v1) {
-        v1->func_ov027_020e3f80();
-        v1->func_ov027_020e3e6c(0xa);
-        v1->func_ov027_020e3f00(0xc, 0xa);
-        v1->func_ov027_020e3e24();
-        v1->func_ov027_020e3ff8(a1 + 4);
+        v1->QueueAnim2();
+        v1->QueueDelay(0xa);
+        v1->QueueMove(0xc, 0xa);
+        v1->QueueWait();
+        v1->QueueAction(a1 + 4);
     }
     v3 = 0;
     v4 = 0;
     v5 = &mButtons[0];
     do {
         if (v5 != v2 && v5 != v1) {
-            v5->func_ov027_020e3f70();
-            v6 = v5->func_ov027_020e3bec();
+            v5->QueueNormalAnim();
+            v6 = v5->GetAction();
             if (v6 >= 0xa3 && v6 <= 0xa6) {
-                v7 = v5->func_ov027_020e3c40();
+                v7 = v5->GetPositionIndex();
                 v8 = v3 != 0 ? 0 : 4;
                 v3 = v3 == 0;
-                v5->func_ov027_020e3f00(v7 - 8 + v8, 0xa);
+                v5->QueueMove(v7 - 8 + v8, 0xa);
             }
-            v5->func_ov027_020e3e24();
+            v5->QueueWait();
         }
         v4++;
         v5++;
@@ -1666,30 +1666,30 @@ void RangerNetButtonGroup::func_ov027_020e7fe0(s32 a1, s32 *a2) {
         }
         v4++;
     } while (v3 < 4);
-    v1->func_ov027_020e3eb8(4);
-    v1->func_ov027_020e3f00(8, 0xa);
-    v1->func_ov027_020e3e24();
-    v1->func_ov027_020e3ff8(0xa1);
+    v1->QueuePlace(4);
+    v1->QueueMove(8, 0xa);
+    v1->QueueWait();
+    v1->QueueAction(0xa1);
     v6 = 0;
     v8 = 9;
     for (v7 = 0; v7 < 3; v7++) {
         v10 = sp0[v7];
         v11 = a2[v7];
-        v10->func_ov027_020e3eb8(0xd);
-        v10->func_ov027_020e3f70();
+        v10->QueuePlace(0xd);
+        v10->QueueNormalAnim();
         if (v11 != 5) {
-            v10->func_ov027_020e3de0(v11 + 0xa, v11 + 0xa3, (mScene->HasUnsentResult(v11) != FALSE ? 3 : 0));
-            v10->func_ov027_020e3e6c(v6);
-            v10->func_ov027_020e3f00(v8, 0xa);
-            v10->func_ov027_020e3e24();
+            v10->QueueSetContent(v11 + 0xa, v11 + 0xa3, (mScene->HasUnsentResult(v11) != FALSE ? 3 : 0));
+            v10->QueueDelay(v6);
+            v10->QueueMove(v8, 0xa);
+            v10->QueueWait();
             if (v11 == (a1 - 0xab)) {
-                v10->func_ov027_020e3f90();
+                v10->QueueSelectedAnim();
             }
             v8++;
             v6 += 5;
         } else {
-            v10->func_ov027_020e3de0(1, v7 + 0xda, 0);
-            v10->func_ov027_020e3e24();
+            v10->QueueSetContent(1, v7 + 0xda, 0);
+            v10->QueueWait();
         }
     }
 }
@@ -1709,26 +1709,26 @@ void RangerNetButtonGroup::func_ov027_020e812c() {
     v4 = func_ov027_020e57d8(5);
     v5 = func_ov027_020e57d8(6);
     v6 = func_ov027_020e57d8(7);
-    v3->func_ov027_020e3f70();
-    v3->func_ov027_020e3f00(0, 0xa);
-    v3->func_ov027_020e3e24();
+    v3->QueueNormalAnim();
+    v3->QueueMove(0, 0xa);
+    v3->QueueWait();
     v7 = 5;
     if (v1 != FALSE) {
-        v4->func_ov027_020e3f70();
-        v4->func_ov027_020e3f00(v7, 0xa);
+        v4->QueueNormalAnim();
+        v4->QueueMove(v7, 0xa);
         v7 = 2;
     }
-    v4->func_ov027_020e3e24();
+    v4->QueueWait();
     if (v2 != FALSE) {
-        v5->func_ov027_020e3f70();
-        v5->func_ov027_020e3f00(v7, 0xa);
+        v5->QueueNormalAnim();
+        v5->QueueMove(v7, 0xa);
     }
-    v5->func_ov027_020e3e24();
-    v6->func_ov027_020e3f80();
-    v6->func_ov027_020e3e24();
-    v6->func_ov027_020e3e6c(0x1e);
-    v6->func_ov027_020e3f00(0xc, 0xa);
-    v6->func_ov027_020e3ff8(0xd5);
+    v5->QueueWait();
+    v6->QueueAnim2();
+    v6->QueueWait();
+    v6->QueueDelay(0x1e);
+    v6->QueueMove(0xc, 0xa);
+    v6->QueueAction(0xd5);
 }
 
 void RangerNetButtonGroup::func_ov027_020e8240() {
@@ -1738,7 +1738,7 @@ void RangerNetButtonGroup::func_ov027_020e8240() {
     v1 = mButtons;
     v2 = 0;
     do {
-        v1->func_ov027_020e4040();
+        v1->Hide();
         v2++;
         v1++;
     } while (v2 < 4);

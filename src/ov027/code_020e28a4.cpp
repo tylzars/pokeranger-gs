@@ -15,11 +15,11 @@
 #include "ov027/code_020db65c_types.h"
 #include "ov002/code_02108724.h"
 
-const s32 data_ov027_020ea004[6] = {0x10000f9, 0xa, 0x10000f9, 0xb, 0x10000f9, 0x10};
+const s32 gRangerNetTitleMessages[6] = {0x10000f9, 0xa, 0x10000f9, 0xb, 0x10000f9, 0x10};
 
-const s32 data_ov027_020ea01c[6] = {0, 0x10, 0x20, 0x20, 0x30, 0x40};
-const s32 data_ov027_020ea034[12] = {0x14, 5, 0x14, 0x55, 0x14, 0x6d, 0x14, 0x67, 0x14, 5, 0x14, 5};
-const s32 data_ov027_020ea064[162] = {
+const s32 gRangerNetWindowCopyStarts[6] = {0, 0x10, 0x20, 0x20, 0x30, 0x40};
+const s32 gRangerNetWindowTextPositions[12] = {0x14, 5, 0x14, 0x55, 0x14, 0x6d, 0x14, 0x67, 0x14, 5, 0x14, 5};
+const s32 gRangerNetWindowMessages[162] = {
     0x10000f9, 0xd,  0x10000f8, 2,    0x10000f8, 3,    0x10000f9, 0x13, 0x10000f9, 0x14, 0x10000f8, 4,
     0x10000f8, 4,    0x10000f8, 5,    0x10000f8, 5,    0x10000f9, 0x15, 0x10000f9, 0x16, 0x10000f9, 0x17,
     0x10000f9, 0x18, 0x10000f9, 0x19, 0x10000f9, 0,    0x10000f9, 0x1a, 0x10000f9, 0x1d, 0x10000f9, 0x1e,
@@ -34,29 +34,29 @@ const s32 data_ov027_020ea064[162] = {
     0x10000f9, 0x47, 0x10000f9, 0x48, 0x10000f9, 0x52, 0x10000f9, 0x31, 0x10000f9, 0x32, 0x10000f9, 0x33,
     0x10000f9, 0x53, 0x10000f9, 0x35, 0x10000f9, 0x34, 0x10000f9, 0x35, 0x10000f9, 0x49, 0x10000f9, 0x42,
     0x10000f9, 0x45, 0x10000f9, 0x59, 0x10000f9, 0x43};
-s32 RangerNetPrompt::func_ov027_020e28a4(s32 a1) {
+BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
     s32 v1;
 
-    if (mState != 0) {
-        return 0;
+    if (mState != RANGER_NET_PROMPT_READY) {
+        return FALSE;
     }
     v1 = 1;
-    switch (a1) {
+    switch (buttonId) {
         case 0x1f:
             mScene->StartSeqArcWrapper(5);
             mScene->RequestAction(v1, 0);
             mMenuManager->SetButtonAnimation(0, 0x1f, 7);
-            mState = 1;
+            mState = RANGER_NET_PROMPT_FIRST_PRESSED;
             mPressFrames = 0;
-            mScene->ShowPromptCursor(1);
+            mScene->ShowPromptCursor(TRUE);
             break;
         case 0x20:
             mScene->StartSeqArcWrapper(6);
             mScene->RequestAction(v1, 0);
             mMenuManager->SetButtonAnimation(0, 0x20, 9);
-            mState = 2;
+            mState = RANGER_NET_PROMPT_SECOND_PRESSED;
             mPressFrames = 0;
-            mScene->ShowPromptCursor(0);
+            mScene->ShowPromptCursor(FALSE);
             break;
         default:
             v1 = 0;
@@ -66,138 +66,139 @@ s32 RangerNetPrompt::func_ov027_020e28a4(s32 a1) {
 }
 
 RangerNetPromptCursor::RangerNetPromptCursor() {
-    mMenuManager = 0;
+    mMenuManager = NULL;
     mIsShown = FALSE;
-    mSide = 3;
+    mSide = RANGER_NET_SIDE_NONE;
 }
 
 RangerNetPromptCursor::~RangerNetPromptCursor() {}
 
-void RangerNetPromptCursor::func_ov027_020e2994(MenuManager *a1) {
-    mMenuManager = a1;
-    func_ov027_020e29e0();
+void RangerNetPromptCursor::Init(MenuManager *menuManager) {
+    mMenuManager = menuManager;
+    Hide();
 }
 
-void RangerNetPromptCursor::func_ov027_020e29a4(s32 a1) {
+void RangerNetPromptCursor::Show(s32 isLeft) {
     mIsShown = TRUE;
-    if (a1 != 0) {
-        func_ov027_020e2a08();
+    if (isLeft != 0) {
+        MoveLeft();
     } else {
-        func_ov027_020e2a58();
+        MoveRight();
     }
     mMenuManager->SetButtonVisible(0, 0x2e, 1);
 }
 
-void RangerNetPromptCursor::func_ov027_020e29e0() {
+void RangerNetPromptCursor::Hide() {
     mMenuManager->SetButtonVisible(0, 0x2e, 0);
     mIsShown = FALSE;
 }
 
-void RangerNetPromptCursor::func_ov027_020e2a08() {
+void RangerNetPromptCursor::MoveLeft() {
     if (mIsShown == FALSE) {
         return;
     }
     mMenuManager->StartComponentMove(0, 0x2e, 0x36, 0xa8, 1);
-    mSide = 0;
+    mSide = RANGER_NET_SIDE_LEFT;
 }
 
-void RangerNetPromptCursor::func_ov027_020e2a58() {
+void RangerNetPromptCursor::MoveRight() {
     if (mIsShown == FALSE) {
         return;
     }
     mMenuManager->StartComponentMove(0, 0x2e, 0x96, 0xa8, 1);
-    mSide = 1;
+    mSide = RANGER_NET_SIDE_RIGHT;
 }
 
-s32 RangerNetPromptCursor::func_ov027_020e2aa8() {
-    if (mIsShown != FALSE && mSide == 0) {
-        return 1;
+BOOL RangerNetPromptCursor::IsOnLeft() {
+    if (mIsShown != FALSE && mSide == RANGER_NET_SIDE_LEFT) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 RangerNetTitle::RangerNetTitle() {
-    mMenuManager = 0;
-    mMessageFiles = 0;
+    mMenuManager = NULL;
+    mMessageFiles = NULL;
 }
 
 RangerNetTitle::~RangerNetTitle() {}
 
-void RangerNetTitle::func_ov027_020e2ae0(MenuManager *a1, MessageFiles *a2) {
-    mMenuManager = a1;
-    mMessageFiles = a2;
+void RangerNetTitle::Init(MenuManager *menuManager, MessageFiles *messageFiles) {
+    mMenuManager = menuManager;
+    mMessageFiles = messageFiles;
 }
 
-void RangerNetTitle::func_ov027_020e2ae8(s32 a1) {
+void RangerNetTitle::Show(s32 titleIndex) {
     mMenuManager->ClearLabel(0, 0x1a, 0);
-    mMenuManager->PrintLabelText(
-        0, 0x1a, (mMessageFiles->GetMessage(data_ov027_020ea004[a1 << 1], data_ov027_020ea004[(a1 << 1) + 1])), 0x5c, 1,
-        3, 1, 0);
+    mMenuManager->PrintLabelText(0, 0x1a,
+                                 (mMessageFiles->GetMessage(gRangerNetTitleMessages[titleIndex << 1],
+                                                            gRangerNetTitleMessages[(titleIndex << 1) + 1])),
+                                 0x5c, 1, 3, 1, 0);
     mMenuManager->QueueScreenCopy(0, 0x51);
 }
 
-void RangerNetTitle::func_ov027_020e2b78() {
+void RangerNetTitle::Hide() {
     mMenuManager->QueueScreenCopy(0, 0x50);
     mMenuManager->ClearLabel(0, 0x1a, 0);
 }
 
 RangerNetMessageWindow::RangerNetMessageWindow() {
-    mScene = 0;
-    mMenuManager = 0;
-    mMessageFiles = 0;
-    mMessageIndex = 0x52;
+    mScene = NULL;
+    mMenuManager = NULL;
+    mMessageFiles = NULL;
+    mMessageIndex = RANGER_NET_MESSAGE_NONE;
     mErrorCode = -1;
     mPeerNumber = -1;
     mPeerIdLow = 0;
     mPeerIdHigh = 0;
-    mUnk_20 = 0;
-    mNameText = 0;
+    mIsConfirming = FALSE;
+    mNameText = NULL;
     mFooterIndex = 0;
     mLayout = 5;
 }
 
 RangerNetMessageWindow::~RangerNetMessageWindow() {}
 
-void RangerNetMessageWindow::func_ov027_020e2bf0(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
-    mScene = a1;
-    mMenuManager = a2;
-    mMessageFiles = a3;
+void RangerNetMessageWindow::Init(CRangerNetScene *scene, MenuManager *menuManager, MessageFiles *messageFiles) {
+    mScene = scene;
+    mMenuManager = menuManager;
+    mMessageFiles = messageFiles;
 }
 
-void RangerNetMessageWindow::func_ov027_020e2bf8() {
-    s32 v1;
-    s32 v2;
+void RangerNetMessageWindow::Update() {
+    s32 messageIndex;
+    s32 errorCode;
 
-    v1 = mMessageIndex;
-    if (v1 != 0x52) {
-        v2 = mErrorCode;
-        if (v2 != -1) {
-            func_ov027_020e3000(v1, v2);
+    messageIndex = mMessageIndex;
+    if (messageIndex != RANGER_NET_MESSAGE_NONE) {
+        errorCode = mErrorCode;
+        if (errorCode != -1) {
+            PrintErrorMessage(messageIndex, errorCode);
         } else {
-            func_ov027_020e2f6c(v1);
+            PrintMessage(messageIndex);
         }
     }
     if (mPeerNumber != -1) {
         if (mFooterIndex != 0) {
-            func_ov027_020e31c0();
+            PrintPeerNameForm();
         } else {
-            func_ov027_020e30fc();
+            PrintPeerIdForm();
         }
     }
-    mMessageIndex = 0x52;
+    mMessageIndex = RANGER_NET_MESSAGE_NONE;
     mErrorCode = -1;
     mPeerNumber = -1;
     mPeerIdLow = 0;
     mPeerIdHigh = 0;
-    mUnk_20 = 0;
-    mNameText = 0;
+    mIsConfirming = FALSE;
+    mNameText = NULL;
     mFooterIndex = 0;
     mLayout = 5;
 }
 
-void RangerNetMessageWindow::func_ov027_020e2c8c(s32 a1) {
-    mMessageIndex = a1;
-    switch (a1) {
+void RangerNetMessageWindow::RequestMessage(s32 messageIndex) {
+    mMessageIndex = messageIndex;
+    switch (messageIndex) {
         case 0:
         case 6:
         case 8:
@@ -254,7 +255,7 @@ void RangerNetMessageWindow::func_ov027_020e2c8c(s32 a1) {
         case 0x43:
         case 0x44:
         case 0x4f:
-            func_ov027_020e2f2c(0);
+            SetLayout(0);
             break;
         case 1:
         case 2:
@@ -270,7 +271,7 @@ void RangerNetMessageWindow::func_ov027_020e2c8c(s32 a1) {
         case 0x4a:
         case 0x4b:
         case 0x4c:
-            func_ov027_020e2f2c(1);
+            SetLayout(1);
             break;
         case 3:
         case 4:
@@ -280,25 +281,25 @@ void RangerNetMessageWindow::func_ov027_020e2c8c(s32 a1) {
         case 0x4d:
         case 0x4e:
         case 0x50:
-            func_ov027_020e2f2c(2);
+            SetLayout(2);
             break;
         case 0x3a:
         case 0x3b:
         case 0x3c:
-            func_ov027_020e2f2c(3);
+            SetLayout(3);
             break;
     }
 }
 
-void RangerNetMessageWindow::func_ov027_020e2e14(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+void RangerNetMessageWindow::RequestErrorMessage(s32 errorCode, s32 errorType) {
+    s32 messageIndex;
+    s32 errorIndex;
 
-    mErrorCode = a1;
-    v1 = func_ov027_020e8d48(a1, a2);
-    v2 = v1 - 0x17;
-    mMessageIndex = v1;
-    switch (v2) {
+    mErrorCode = errorCode;
+    messageIndex = func_ov027_020e8d48(errorCode, errorType);
+    errorIndex = messageIndex - 0x17;
+    mMessageIndex = messageIndex;
+    switch (errorIndex) {
         case 0:
         case 1:
         case 2:
@@ -311,74 +312,79 @@ void RangerNetMessageWindow::func_ov027_020e2e14(s32 a1, s32 a2) {
         case 9:
         case 0xa:
         case 0xb:
-            func_ov027_020e2f2c(0);
+            SetLayout(0);
             break;
     }
 }
 
-void RangerNetMessageWindow::func_ov027_020e2e80(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mPeerNumber = a1;
-    mPeerIdLow = a2;
-    mPeerIdHigh = a3;
-    mUnk_20 = a4;
+void RangerNetMessageWindow::RequestPeerId(s32 peerNumber, s32 idLow, s32 idHigh, s32 isConfirming) {
+    mPeerNumber = peerNumber;
+    mPeerIdLow = idLow;
+    mPeerIdHigh = idHigh;
+    mIsConfirming = isConfirming;
     mFooterIndex = 0;
-    func_ov027_020e2f2c(4);
+    SetLayout(4);
 }
 
-void RangerNetMessageWindow::func_ov027_020e2eac(s32 a1, char *a2, s32 a3) {
-    u32 v1;
+void RangerNetMessageWindow::RequestPeerName(s32 peerNumber, char *name, s32 footerIndex) {
+    u32 i;
 
-    mPeerNumber = a1;
-    mNameText = a2;
-    mFooterIndex = a3;
-    for (v1 = 0; v1 < strlen(a2); v1++) {
+    mPeerNumber = peerNumber;
+    mNameText = name;
+    mFooterIndex = footerIndex;
+    for (i = 0; i < strlen(name); i++) {
     }
-    func_ov027_020e2f2c(4);
+    SetLayout(4);
 }
 
-void RangerNetMessageWindow::func_ov027_020e2efc() {
-    func_ov027_020e2f2c(5);
-    mMessageIndex = 0x52;
+void RangerNetMessageWindow::Hide() {
+    SetLayout(5);
+    mMessageIndex = RANGER_NET_MESSAGE_NONE;
     mMenuManager->ClearLabel(0, 0x16, 0);
 }
 
-extern const s32 data_ov027_020ea01c[];
+extern const s32 gRangerNetWindowCopyStarts[];
 
-void RangerNetMessageWindow::func_ov027_020e2f2c(s32 a1) {
-    s32 v2;
+void RangerNetMessageWindow::SetLayout(s32 layout) {
+    s32 firstCopy;
 
-    v2 = data_ov027_020ea01c[a1];
-    mLayout = a1;
-    for (s32 v1 = 0; v1 < 0x10; v1++) {
-        mMenuManager->QueueScreenCopy(0, v2 + v1);
+    firstCopy = gRangerNetWindowCopyStarts[layout];
+    mLayout = layout;
+    for (s32 i = 0; i < 0x10; i++) {
+        mMenuManager->QueueScreenCopy(0, firstCopy + i);
     }
 }
 
-extern const s32 data_ov027_020ea034[];
-extern const s32 data_ov027_020ea064[];
+extern const s32 gRangerNetWindowTextPositions[];
+extern const s32 gRangerNetWindowMessages[];
 
-void RangerNetMessageWindow::func_ov027_020e2f6c(s32 a1) {
-    s32 v1;
+void RangerNetMessageWindow::PrintMessage(s32 messageIndex) {
+    s32 positionIndex;
 
     mMenuManager->ClearLabel(0, 0x16, 0);
-    v1 = mLayout << 1;
-    mMenuManager->PrintLabelText(
-        0, 0x16, (mMessageFiles->GetMessage(data_ov027_020ea064[a1 << 1], data_ov027_020ea064[(a1 << 1) + 1])),
-        data_ov027_020ea034[v1], data_ov027_020ea034[v1 + 1], 0xd, 0, 0);
+    positionIndex = mLayout << 1;
+    mMenuManager->PrintLabelText(0, 0x16,
+                                 (mMessageFiles->GetMessage(gRangerNetWindowMessages[messageIndex << 1],
+                                                            gRangerNetWindowMessages[(messageIndex << 1) + 1])),
+                                 gRangerNetWindowTextPositions[positionIndex],
+                                 gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, 0);
 }
 
-void RangerNetMessageWindow::func_ov027_020e3000(s32 a1, s32 a2) {
-    s32 v1;
-    const char *v2;
-    const char *v3;
-    const char *v4;
-    char sp14[512];
+void RangerNetMessageWindow::PrintErrorMessage(s32 messageIndex, s32 errorCode) {
+    s32 positionIndex;
+    const char *message;
+    const char *firstPrefix;
+    const char *secondPrefix;
+    char text[512];
 
     mMenuManager->ClearLabel(0, 0x16, 0);
-    v1 = mLayout << 1;
-    v2 = mMessageFiles->GetMessage((data_ov027_020ea064[a1 << 1]), data_ov027_020ea064[(a1 << 1) + 1]);
-    v3 = mMessageFiles->GetMessage(0x10000f7, 0xc);
-    v4 = mMessageFiles->GetMessage(0x10000f7, 0xd);
-    OS_SPrintf(sp14, "%s%s%s%05d%s", v2, v3, v4, a2, mMessageFiles->GetMessage(0x10000f7, 0xe));
-    mMenuManager->PrintLabelText(0, 0x16, sp14, data_ov027_020ea034[v1], data_ov027_020ea034[v1 + 1], 0xd, 0, 0);
+    positionIndex = mLayout << 1;
+    message = mMessageFiles->GetMessage((gRangerNetWindowMessages[messageIndex << 1]),
+                                        gRangerNetWindowMessages[(messageIndex << 1) + 1]);
+    firstPrefix = mMessageFiles->GetMessage(0x10000f7, 0xc);
+    secondPrefix = mMessageFiles->GetMessage(0x10000f7, 0xd);
+    OS_SPrintf(text, "%s%s%s%05d%s", message, firstPrefix, secondPrefix, errorCode,
+               mMessageFiles->GetMessage(0x10000f7, 0xe));
+    mMenuManager->PrintLabelText(0, 0x16, text, gRangerNetWindowTextPositions[positionIndex],
+                                 gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, 0);
 }
