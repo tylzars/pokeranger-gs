@@ -746,22 +746,6 @@ class CMultiPlayQuestResultScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayQuestResultScene();
     void func_ov026_020e0f3c(s32 a1, s32 a2);
-    void func_ov026_020de274(struct Unk0201620cY *a1, s32 a2);
-    void func_ov026_020de3ec();
-    s32 func_ov026_020de4c0();
-    void func_ov026_020de60c();
-    void func_ov026_020de66c();
-    void func_ov026_020de84c();
-    s32 func_ov026_020df074();
-    void func_ov026_020df208();
-    void func_ov026_020df284();
-    s32 func_ov026_020df6a0();
-    void func_ov026_020df740();
-    void func_ov026_020df870();
-    void func_ov026_020df88c();
-    void func_ov026_020df89c();
-    void func_ov026_020df8b0();
-    void func_ov026_020dfa80(s32 a1);
     void func_ov026_020e2b54();
     void func_ov026_020e17d4();
     void func_ov026_020e19e8();
