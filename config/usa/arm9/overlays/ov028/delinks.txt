@@ -145,7 +145,7 @@ src/ov028/code_020da290.cpp:
     .text       start:0x020da290 end:0x020da970
     .init       start:0x020dcd60 end:0x020dcd8c
     .ctor       start:0x020dcdb8 end:0x020dcdbc
-    .bss        start:0x020ecddc end:0x020ee9f4
+    .bss        start:0x020ecddc end:0x020eea00
     .rodata     start:0x020dc938 end:0x020dc970
 
 // provisional: file name and boundaries

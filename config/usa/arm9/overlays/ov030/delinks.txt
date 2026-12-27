@@ -66,7 +66,7 @@ src/ov030/code_020d48c4.cpp:
     .init       start:0x020d5948 end:0x020d5974
     .ctor       start:0x020d5988 end:0x020d598c
     .data       start:0x020d5c1c end:0x020d5c8c
-    .bss        start:0x020f366c end:0x020f4308
+    .bss        start:0x020f366c end:0x020f4320
 
 // provisional: file name and boundaries
 src/ov030/code_020d4eb4.cpp:

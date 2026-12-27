@@ -144,9 +144,9 @@ __FUNCTION__$5446 kind:data(any) addr:0x020d59bc local
 _ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc weak
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
 @5551 kind:data(byte[18]) addr:0x020d5a2c local
-_ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40
+_ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40 weak
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
-_ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54
+_ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54 weak
 _ZTI14CSignMemoState kind:data(any) addr:0x020d5a68 weak
 _ZTI18CSignMemoListState kind:data(any) addr:0x020d5a70 weak
 _ZTS14CSignMemoState kind:data(byte[17]) addr:0x020d5a7c weak
@@ -161,8 +161,8 @@ _ZTV17CSignMemoNewState kind:data(any) addr:0x020d5b54
 _ZTI23CSignMemoOverwriteState kind:data(any) addr:0x020d5ba4 weak
 _ZTS23CSignMemoOverwriteState kind:data(byte[26]) addr:0x020d5bb0 weak
 _ZTV23CSignMemoOverwriteState kind:data(any) addr:0x020d5bcc
-_ZTI22CSignMemoRegisterState kind:data(any) addr:0x020d5c1c
-_ZTS22CSignMemoRegisterState kind:data(byte[25]) addr:0x020d5c28
+_ZTI22CSignMemoRegisterState kind:data(any) addr:0x020d5c1c weak
+_ZTS22CSignMemoRegisterState kind:data(byte[25]) addr:0x020d5c28 weak
 _ZTV22CSignMemoRegisterState kind:data(any) addr:0x020d5c44
 _ZTI15CSignMemoObject kind:data(any) addr:0x020d5c8c
 _ZTS15CSignMemoObject kind:data(byte[18]) addr:0x020d5c98
@@ -179,15 +179,15 @@ _ZTS18CSignRegisterScene kind:data(byte[21]) addr:0x020d5d98 weak
 _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
 @5499 kind:data(byte[22]) addr:0x020d5dfc local
 data_ov030_020d5e20 kind:bss addr:0x020d5e20
-@5414 kind:bss addr:0x020d5e24 local
+@5404 kind:bss addr:0x020d5e24 local
 data_ov030_020d5e30 kind:bss(size=0xa0) addr:0x020d5e30
 data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
-@5567 kind:bss(size=0xc) addr:0x020d5ed4 local
-@7818 kind:bss addr:0x020d5ee0 local
+@5557 kind:bss(size=0xc) addr:0x020d5ed4 local
+@7808 kind:bss addr:0x020d5ee0 local
 data_ov030_020d5eec kind:bss(size=0x1b208) addr:0x020d5eec
-@6424 kind:bss addr:0x020f10f4 local
+@6414 kind:bss addr:0x020f10f4 local
 data_ov030_020f1100 kind:bss(size=0xc90) addr:0x020f1100
-@5743 kind:bss addr:0x020f1d90 local
+@5733 kind:bss addr:0x020f1d90 local
 data_ov030_020f1d9c kind:bss(size=0x18d0) addr:0x020f1d9c
-@5716 kind:bss addr:0x020f366c local
+@5706 kind:bss addr:0x020f366c local
 data_ov030_020f3678 kind:bss(size=0xc90) addr:0x020f3678

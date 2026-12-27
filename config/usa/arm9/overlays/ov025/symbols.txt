@@ -140,9 +140,9 @@ __FUNCTION__$5597 kind:data(any) addr:0x020d27bc local
 _ZTS18CDoubleScreenScene kind:data(byte[21]) addr:0x020d27cc weak
 _ZTV18CDoubleScreenScene kind:data(any) addr:0x020d27e4
 @5690 kind:data(byte[22]) addr:0x020d2824 local
-_ZTI20CDoubleScreenContext kind:data(any) addr:0x020d283c
+_ZTI20CDoubleScreenContext kind:data(any) addr:0x020d283c weak
 _ZTV20CDoubleScreenContext kind:data(any) addr:0x020d2844
-_ZTS20CDoubleScreenContext kind:data(byte[23]) addr:0x020d2850
+_ZTS20CDoubleScreenContext kind:data(byte[23]) addr:0x020d2850 weak
 _ZTI24CDoubleScreenColorFilter kind:data(any) addr:0x020d2868
 _ZTV24CDoubleScreenColorFilter kind:data(any) addr:0x020d2874
 _ZTS24CDoubleScreenColorFilter kind:data(byte[27]) addr:0x020d288c
@@ -159,8 +159,8 @@ _ZTV18CDoubleScreenActor kind:data(any) addr:0x020d2a7c
 @4400 kind:data(byte[5]) addr:0x020d2adc local
 @4401 kind:data(byte[5]) addr:0x020d2ae4 local
 data_ov025_020d2b00 kind:bss addr:0x020d2b00
-@5542 kind:bss addr:0x020d2b04 local
+@5532 kind:bss addr:0x020d2b04 local
 data_ov025_020d2b10 kind:bss(size=0x3e0) addr:0x020d2b10
 data_ov025_020d2ef0 kind:bss addr:0x020d2ef0
-@4428 kind:bss addr:0x020d2f10 local
+@4416 kind:bss addr:0x020d2f10 local
 data_ov025_020d2f1c kind:bss(size=0x18) addr:0x020d2f1c

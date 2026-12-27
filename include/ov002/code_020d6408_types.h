@@ -65,7 +65,6 @@ public:
     s32 func_0202272c();
     s32 func_02022740();
     void *func_02022754(s32 a1);
-    virtual ~CCsv2BinData() {}
     virtual s32 func_v2();
 
     /* 18 */ struct Unk02022754B *mUnk_18;

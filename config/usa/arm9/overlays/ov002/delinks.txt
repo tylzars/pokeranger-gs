@@ -104,7 +104,7 @@ src/ov002/code_020e16a4.cpp:
     .text       start:0x020e16a4 end:0x020e3004
     .init       start:0x0211ffdc end:0x0212003c
     .ctor       start:0x021207d4 end:0x021207d8
-    .data       start:0x02121140 end:0x021211b0
+    .data       start:0x02121140 end:0x02121188
     .bss        start:0x02128bfc end:0x02128fb4
 
 // provisional: file name and boundaries

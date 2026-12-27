@@ -339,8 +339,8 @@ _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
-@5785 kind:data(byte[6]) addr:0x020d8c34 local
-@5790 kind:data(byte[9]) addr:0x020d8c3c local
+@5775 kind:data(byte[6]) addr:0x020d8c34 local
+@5780 kind:data(byte[9]) addr:0x020d8c3c local
 _ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48 weak
 _ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
@@ -401,18 +401,18 @@ _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4
 _ZTS14CWaterObjTitle kind:data(byte[17]) addr:0x020d93d0
 _ZTV14CWaterObjTitle kind:data(byte[96]) addr:0x020d93e4
 data_ov023_020d9460 kind:bss addr:0x020d9460
-@5570 kind:bss addr:0x020d9464 local
+@5560 kind:bss addr:0x020d9464 local
 data_ov023_020d9470 kind:bss(size=0x1b24) addr:0x020d9470
 data_ov023_020daf94 kind:bss(size=0x38) addr:0x020daf94
 data_ov023_020dafcc kind:bss addr:0x020dafcc
-@7498 kind:bss(size=0xc) addr:0x020dafd0 local
-@7454 kind:bss addr:0x020dafdc local
+@7488 kind:bss(size=0xc) addr:0x020dafd0 local
+@7444 kind:bss addr:0x020dafdc local
 data_ov023_020dafe8 kind:bss(size=0x27c) addr:0x020dafe8
-@7499 kind:bss addr:0x020db264 local
+@7489 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss(size=0x58) addr:0x020db270
-@7722 kind:bss addr:0x020db2c8 local
+@7712 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss(size=0x18) addr:0x020db2d4
-@3992 kind:bss addr:0x020db2ec local
+@3980 kind:bss addr:0x020db2ec local
 data_ov023_020db2f8 kind:bss(size=0x17c) addr:0x020db2f8
-@7486 kind:bss addr:0x020db474 local
+@7476 kind:bss addr:0x020db474 local
 data_ov023_020db480 kind:bss(size=0x1c) addr:0x020db480
