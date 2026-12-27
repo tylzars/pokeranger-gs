@@ -10,8 +10,8 @@ struct CPlayerGauge;
 extern s32 gStubSaveFrames;
 extern struct CPlayerGauge *gPlayerGauge;
 
-s32 StartBottomEndIconMessageSyscall(struct MessageSyscallArgs *args);
-s32 StartPosition2EndIconMessageSyscall(struct MessageSyscallArgs *args);
+s32 StartBottomEndIconTwinSyscall(struct MessageSyscallArgs *args);
+s32 StartBottomEndIconOtherTwinSyscall(struct MessageSyscallArgs *args);
 void IsMessageActiveSyscall(void);
 s32 CloseMessageWindowSyscall(void);
 s32 SetMessageParamSyscall(struct MessageSyscallArgs *args);

@@ -301,22 +301,22 @@ s32 SetMessageNameSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 StartTopMessageSyscall(struct MessageSyscallArgs *args) {
+s32 StartBottomMessageSyscall(struct MessageSyscallArgs *args) {
     gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 0, 1, 1, 0);
     return 0;
 }
 
-s32 StartBottomMessageSyscall(struct MessageSyscallArgs *args) {
+s32 StartBottomMessageTwinSyscall(struct MessageSyscallArgs *args) {
     gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 1, 1, 1, 0);
     return 0;
 }
 
-s32 StartPosition2MessageSyscall(struct MessageSyscallArgs *args) {
+s32 StartBottomMessageOtherTwinSyscall(struct MessageSyscallArgs *args) {
     gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 2, 1, 1, 0);
     return 0;
 }
 
-s32 StartTopEndIconMessageSyscall(struct MessageSyscallArgs *args) {
+s32 StartBottomEndIconMessageSyscall(struct MessageSyscallArgs *args) {
     gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 0, 1, 1, 1);
     return 0;
 }

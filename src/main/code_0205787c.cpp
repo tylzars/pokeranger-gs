@@ -38,12 +38,12 @@
 
 s32 gStubSaveFrames;
 
-s32 StartBottomEndIconMessageSyscall(struct MessageSyscallArgs *args) {
+s32 StartBottomEndIconTwinSyscall(struct MessageSyscallArgs *args) {
     gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 1, 1, 1, 1);
     return 0;
 }
 
-s32 StartPosition2EndIconMessageSyscall(struct MessageSyscallArgs *args) {
+s32 StartBottomEndIconOtherTwinSyscall(struct MessageSyscallArgs *args) {
     gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 2, 1, 1, 1);
     return 0;
 }
