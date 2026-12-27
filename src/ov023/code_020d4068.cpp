@@ -235,7 +235,7 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
                 v2->mUnk_1e4 = v1->mUnk_08;
                 v2->mUnk_1f0 = v1->mUnk_0c;
                 v2->mUnk_2d4c = v1->mUnk_14;
-                func_ov023_020d5214((s32) v2, (s32) a1, (s32) v1, *(Unk020031ac *) &a2);
+                func_ov023_020d5214(v2, a1, v1, *(Unk020031ac *) &a2);
                 return (u16) v2->mUnk_08;
             }
         } else {

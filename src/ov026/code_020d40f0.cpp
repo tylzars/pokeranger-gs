@@ -594,13 +594,6 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5314() {
     data_ov026_020e6d60 = 0;
 }
 
-struct Unkov026_020d54d0X {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 pad_31[0x1];
-    /* 32 */ u8 mUnk_32;
-};
-
 void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
     CMultiPlayPartnerSelectScene *v1;
     s32 v2;
@@ -608,7 +601,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
     s32 v4;
     s32 v8;
     s32 v9;
-    struct Unkov026_020d54d0X *v10;
+    Unk0205f25c *v10;
     s32 v18;
 
     v1 = this;
@@ -622,7 +615,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
         struct UnkU16x3 *v7 = (struct UnkU16x3 *) data_ov026_020e6d70.func_ov026_020da454(v4);
         v8 = (a1 != -1 && v1->mUnk_2400 == 1) ? v7->mUnk_02 : v7->mUnk_00;
         v9 = func_02062858(v8);
-        v10 = (struct Unkov026_020d54d0X *) data_020bd37c.func_0205f25c(v8);
+        v10 = data_020bd37c.func_0205f25c(v8);
         v18 = (a1 == -1 || (v1->mUnk_2400 == 1 && a1 == v7->mUnk_04) || (v1->mUnk_2400 == 3 && a1 == v10->mUnk_32) ||
                (v1->mUnk_2400 == 2 && a1 + 1 == v10->mUnk_30))
                   ? 1

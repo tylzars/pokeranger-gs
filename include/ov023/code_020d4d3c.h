@@ -30,4 +30,4 @@ public:
     /* 2d70 */ s32 mUnk_2d70;
 };
 
-void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3);
+void func_ov023_020d5214(class CWaterLaser *self, class CActor *a1, struct Unkov023_020d5214 *a2, Unk020031ac a3);

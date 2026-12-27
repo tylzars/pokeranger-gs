@@ -171,7 +171,7 @@ public:
     s32 func_ov027_020d8840(struct Unkov027_020d8090Z *a1);
     void func_ov027_020d8860(u8 *a1, u8 *a2);
     void func_ov027_020d8940();
-    UnkStruct_ov027_020d801c(CRangerNetScene *a1, void *a2);
+    UnkStruct_ov027_020d801c(CRangerNetScene *a1, class UnkStruct_020aa770 *a2);
     ~UnkStruct_ov027_020d801c();
     void func_ov027_020d8090();
 
@@ -181,7 +181,7 @@ public:
     /* 3b0 */ s32 mUnk_3b0;
     /* 3b4 */ struct PlayerProfile *mUnk_3b4;
     /* 3b8 */ CRangerNetScene *mUnk_3b8;
-    /* 3bc */ void *mUnk_3bc;
+    /* 3bc */ class UnkStruct_020aa770 *mUnk_3bc;
     /* 3c0 */ s32 mUnk_3c0;
     /* 3c4 */ s32 mUnk_3c4;
     /* 3c8 */ s32 mUnk_3c8;

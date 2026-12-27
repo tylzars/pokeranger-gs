@@ -110,12 +110,11 @@ void CWaterLaser::func_v3() {
     v4->func_v3();
 }
 
-void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3) {
-    CWaterLaser *self = (CWaterLaser *) a0;
+void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct Unkov023_020d5214 *a2, Unk020031ac a3) {
     u16 angle;
 
-    self->mUnk_2d5c = (CActor *) a1;
-    self->mUnk_2d48 = (struct Unkov023_020d5214 *) a2;
+    self->mUnk_2d5c = a1;
+    self->mUnk_2d48 = a2;
     self->mUnk_204 = a3;
     self->func_v10(&a3);
     self->mUnk_2d60 = 0;

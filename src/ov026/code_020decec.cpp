@@ -252,14 +252,6 @@ void CMultiPlayQuestExperience::func_ov026_020df3c4() {
     mUnk_08->func_02016750(mUnk_10, 5, mUnk_0c->func_0200918c(0x10000e9, 0x20), 0, 0, 3, 0, 0);
 }
 
-struct Unkov026_020df464Y {
-    /* 0000 */ s32 pad_00[1725];
-    /* 1af4 */ s32 mUnk_1af4[1];
-    /* 1af8 */ s32 mUnk_1af8[176];
-    /* 1db8 */ s32 mUnk_1db8[1];
-    /* 1dbc */ s32 mUnk_1dbc[1];
-};
-
 void CMultiPlayQuestExperience::func_ov026_020df464() {
     Unk020bd32c *v1;
     UnkStruct_020bd4e8 *v2;
@@ -281,9 +273,9 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
 
     v1 = (&data_020bd32c);
     v2 = &data_020bd4e8;
-    struct Unkov026_020df464Y *b = (struct Unkov026_020df464Y *) ((s32) v1->mUnk_00 + (v1->mUnk_04 << 2));
-    v3 = b->mUnk_1af4[0] ^ b->mUnk_1dbc[0];
-    v4 = b->mUnk_1af8[0] ^ b->mUnk_1db8[0];
+    struct Unkov026_020df464 *b = (struct Unkov026_020df464 *) ((s32 *) v1->mUnk_00 + v1->mUnk_04);
+    v3 = b->mUnk_1af4 ^ b->mUnk_1dbc;
+    v4 = b->mUnk_1af8 ^ b->mUnk_1db8;
     v5 = v2->func_0205f698(v4);
     if (v3 >= v5) {
         v3 = v5 > 0 ? v5 - 1 : 0;
