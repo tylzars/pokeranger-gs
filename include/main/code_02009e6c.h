@@ -36,25 +36,25 @@ struct Unk02009e6c {
 class CNCGRFile : public CBinaryFile {
 public:
     CNCGRFile();
-    s32 func_0200d218(NNSG2dCharacterData **a1);
+    BOOL UnpackObjCharsFile(NNSG2dCharacterData **a1);
     virtual ~CNCGRFile();
     virtual s32 OnLoad();
-    u8 *func_0200d2e4();
-    s32 func_0200d2f8();
+    u8 *GetRawData();
+    s32 GetDataSize();
 
     /* 18 */ NNSG2dCharacterData *mUnk_18;
 };
 
-void func_0200d30c(NNSG2dPaletteData *a0);
+void RelocatePaletteData(NNSG2dPaletteData *plttData);
 
 class CNCLRFile : public CBinaryFile {
 public:
     CNCLRFile();
-    s32 func_0200d31c(NNSG2dPaletteData **a1);
+    BOOL UnpackPaletteData(NNSG2dPaletteData **a1);
     virtual ~CNCLRFile();
     virtual s32 OnLoad();
-    u8 *func_0200d3f4();
-    s32 func_0200d408();
+    u8 *GetRawData();
+    s32 GetDataSize();
 
     /* 18 */ NNSG2dPaletteData *mUnk_18;
 };

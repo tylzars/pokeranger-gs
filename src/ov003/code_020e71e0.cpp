@@ -108,7 +108,7 @@ s32 CCaptureCircle::func_ov003_020e7380(struct Unk020031ac *a1) {
 }
 
 void CCaptureCircle::func_ov003_020e7448() {
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CCaptureCircle::func_v2(s32 a1, Unk020031ac *a2) {
@@ -142,7 +142,7 @@ void CCaptureCircle::func_v3(IDrawableListener *a1) {
     }
     G3_End();
     if (a1) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }
 
@@ -223,5 +223,5 @@ void CCaptureDeltaLine::func_ov003_020e78c8() {
 }
 
 void CDrawable::func_ov003_020e78f4() {
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }

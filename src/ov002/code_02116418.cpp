@@ -134,7 +134,7 @@ void CReleaseScene::InitGraphics() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020ab4a0.func_0200ce64();
+    gRenderer.Init();
     data_020b4da4.Init(1, 1, 1);
     data_020aa7a0.func_02009db0();
     func_0205f6dc(&mUnk_23ec);
@@ -362,16 +362,16 @@ void CReleaseScene::func_v3() {
 
     mUnk_64.func_020182e8();
     data_020b4da4.func_0201dd18();
-    data_020ab4a0.func_0200ce88();
+    gRenderer.Reset();
     G3X_Reset();
-    data_020ab4a0.func_0200cf88();
+    gRenderer.SetupMatrices();
     G3_PushMtx();
     v1 = &mUnk_25e8;
     v1->func_v3();
     data_020bd31c->func_02059f14();
     data_020b7b38.func_02041d28();
-    data_020ab4a0.func_0200cf7c();
-    data_020ab4a0.func_0200d018();
+    gRenderer.DrawWrapper();
+    gRenderer.NopRenderer();
     G3_PopMtx(1);
     reg_G3_SWAP_BUFFERS = 1;
 }
@@ -757,7 +757,7 @@ static inline void func_ov002_021180a8_inline(UnkStruct_02013d90 *a0) {
 
 void CReleaseScene::func_ov002_021180a8() {
     s32 i;
-    struct Unk020031ac pos = *(struct Unk020031ac *) data_020ab4a0.mUnk_14;
+    struct Unk020031ac pos = *(struct Unk020031ac *) gRenderer.mCamera;
 
     mUnk_2574 = pos;
     for (i = 0; i < mUnk_18; i++) {

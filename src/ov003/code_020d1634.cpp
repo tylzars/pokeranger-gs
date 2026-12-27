@@ -151,7 +151,7 @@ void Unkov003_0211e14c::func_ov003_020d188c() {
 
     v1 = mUnk_08;
     if (v1 != 0) {
-        data_020ab014.func_0200c37c(v1);
+        gTexturePool.DeleteTexture(v1);
         mUnk_08 = 0;
     }
     v2 = mUnk_00;

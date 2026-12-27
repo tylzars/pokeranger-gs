@@ -72,12 +72,12 @@ void CMenuExtObj::func_v3() {
     mUnk_18 = v3 >> 0xc;
 }
 
-inline void CG2DCell::func_0201af9c_draw(s32 x, s32 y, struct Unk0200b91c *anim) {
+inline void CG2DCell::func_0201af9c_draw(s32 x, s32 y, struct OamBuffer *anim) {
     struct Unk020031ac pos;
 
     pos.mUnk_00 = x;
     pos.mUnk_04 = y;
-    func_0200b95c(GX_GetOBJVRamModeChar(), anim, &pos);
+    DrawToOamBuffer(GX_GetOBJVRamModeChar(), anim, &pos);
 }
 
 void CMenuExtObj::func_v4() {
@@ -85,14 +85,14 @@ void CMenuExtObj::func_v4() {
         return;
     }
     mUnk_34.func_0201af9c_draw(mUnk_14 * 0x1000, mUnk_18 * 0x1000,
-                               mUnk_2c->mUnk_2c == 0 ? data_020aa7d4 : &data_020aa7d4[1]);
+                               mUnk_2c->mUnk_2c == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1]);
 }
 
 void CMenuExtObj::func_v8(s32 a1, s32 a2) {}
 
 void CMenuExtObj::func_0201b014(struct UnkStruct_0200ab40 *a1, s32 a2) {
     mUnk_34.mUnk_00 = a1;
-    mUnk_34.func_0200b888(a2, 0x1000, 0);
+    mUnk_34.SetAnimation(a2, 0x1000, 0);
 }
 
 void CMenuExtObj::func_0201b034(s32 a1) {

@@ -206,7 +206,7 @@ void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
         case 2:
             v3 = func_ov030_020d226c(a1);
             if (v3 < 0) {
-                mUnk_1adb0[3].mUnk_04.func_0200b888(1, 0x1000, 0);
+                mUnk_1adb0[3].mUnk_04.SetAnimation(1, 0x1000, 0);
                 data_020b617c.func_0202208c(0xe7);
                 s32 v5 = (a1->mUnk_58 & 8) != 0;
                 if (v5 == 1) {
@@ -303,7 +303,7 @@ struct Unk020d1480Pos {
 };
 
 void CSignMemoListState::func_v3() {
-    struct Unk0200b91c *h;
+    struct OamBuffer *h;
     s32 v2;
     u32 v7;
 
@@ -314,7 +314,7 @@ void CSignMemoListState::func_v3() {
         mUnk_10.func_0203ed2c();
         return;
     }
-    h = (struct Unk0200b91c *) &data_020aa7d4;
+    h = (struct OamBuffer *) &gScreenOamBuffers;
     for (v2 = 0; v2 < mUnk_1b1ec; v2++) {
         func_ov030_020d51f0(&mUnk_c50[v2], &mUnk_1b1ac.mUnk_04);
     }
@@ -322,7 +322,7 @@ void CSignMemoListState::func_v3() {
         if (mUnk_1adb0[v7].mUnk_00 == 1) {
             UnkStruct_020139a0 *v5 = &mUnk_1adb0[v7].mUnk_8c;
             Unk020d1480Pos pos = *(Unk020d1480Pos *) &v5->mUnk_04;
-            func_0200b91c(&mUnk_1adb0[v7].mUnk_04, reg_GX_DISPCNT & 0x300010, h, &pos);
+            DrawOamsToOamBuffer(&mUnk_1adb0[v7].mUnk_04, reg_GX_DISPCNT & 0x300010, h, &pos);
         }
     }
 }
@@ -495,26 +495,26 @@ void CSignMemoListState::func_ov030_020d1ad0() {
     mUnk_1adb0[1].mUnk_00 = 1;
     if (mUnk_1b200 != 0) {
         mUnk_1adb0[2].mUnk_04.mUnk_00 = &mUnk_1a900[0];
-        mUnk_1adb0[2].mUnk_04.func_0200b888(6, 0x1000, 0);
+        mUnk_1adb0[2].mUnk_04.SetAnimation(6, 0x1000, 0);
         func_ov030_020d1ad0_inline(&mUnk_1adb0[2], 0xec000,
                                    (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000);
         mUnk_1adb0[2].mUnk_8c.mUnk_3c = 0;
         mUnk_1adb0[2].mUnk_8c.mUnk_38 = 0;
         mUnk_1adb0[2].mUnk_00 = 1;
-        mUnk_1adb0[0].mUnk_04.func_0200b888(1, 0x1000, 0);
-        mUnk_1adb0[1].mUnk_04.func_0200b888(4, 0x1000, 0);
+        mUnk_1adb0[0].mUnk_04.SetAnimation(1, 0x1000, 0);
+        mUnk_1adb0[1].mUnk_04.SetAnimation(4, 0x1000, 0);
     } else {
-        mUnk_1adb0[0].mUnk_04.func_0200b888(0, 0x1000, 0);
-        mUnk_1adb0[1].mUnk_04.func_0200b888(3, 0x1000, 0);
+        mUnk_1adb0[0].mUnk_04.SetAnimation(0, 0x1000, 0);
+        mUnk_1adb0[1].mUnk_04.SetAnimation(3, 0x1000, 0);
     }
     mUnk_1adb0[3].mUnk_04.mUnk_00 = &mUnk_1a900[1];
-    mUnk_1adb0[3].mUnk_04.func_0200b888(0, 0x1000, 0);
+    mUnk_1adb0[3].mUnk_04.SetAnimation(0, 0x1000, 0);
     func_ov030_020d1ad0_inline(&mUnk_1adb0[3], 0xe6000, 0x2000);
     mUnk_1adb0[3].mUnk_8c.mUnk_3c = 0;
     mUnk_1adb0[3].mUnk_8c.mUnk_38 = 0;
     mUnk_1adb0[3].mUnk_00 = 1;
     mUnk_1adb0[4].mUnk_04.mUnk_00 = &mUnk_1a900[2];
-    mUnk_1adb0[4].mUnk_04.func_0200b888(0, 0x1000, 0);
+    mUnk_1adb0[4].mUnk_04.SetAnimation(0, 0x1000, 0);
     func_ov030_020d1ad0_inline(&mUnk_1adb0[4], mUnk_1b1f4 * 0x30000 + 0x17000, mUnk_1b1f8 * 0x38000 + 0x27000);
     mUnk_1adb0[4].mUnk_8c.mUnk_3c = 0;
     mUnk_1adb0[4].mUnk_8c.mUnk_38 = 0;
@@ -658,18 +658,18 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
             }
             switch (v11) {
                 case 0:
-                    mUnk_1adb0[3].mUnk_04.func_0200b888(1, 0x1000, 0);
+                    mUnk_1adb0[3].mUnk_04.SetAnimation(1, 0x1000, 0);
                     v3 = -1;
                     break;
                 case 1:
                     if (mUnk_1b200 != 0) {
-                        mUnk_1adb0[0].mUnk_04.func_0200b888(2, 0x1000, 0);
+                        mUnk_1adb0[0].mUnk_04.SetAnimation(2, 0x1000, 0);
                         func_ov030_020d27dc(3, -1, 1, 8);
                     }
                     break;
                 case 2:
                     if (mUnk_1b200 != 0) {
-                        mUnk_1adb0[1].mUnk_04.func_0200b888(5, 0x1000, 0);
+                        mUnk_1adb0[1].mUnk_04.SetAnimation(5, 0x1000, 0);
                         func_ov030_020d27dc(3, 1, 1, 8);
                     }
                     break;
@@ -733,8 +733,8 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
     } else if (v1->mReleased != 0) {
         mUnk_1b204 = v3 - 1;
         if (mUnk_1b200 != 0) {
-            mUnk_1adb0[0].mUnk_04.func_0200b888(1, 0x1000, v3);
-            mUnk_1adb0[1].mUnk_04.func_0200b888(4, 0x1000, v3);
+            mUnk_1adb0[0].mUnk_04.SetAnimation(1, 0x1000, v3);
+            mUnk_1adb0[1].mUnk_04.SetAnimation(4, 0x1000, v3);
         }
     }
     if (mUnk_1b1f0 == v6) {

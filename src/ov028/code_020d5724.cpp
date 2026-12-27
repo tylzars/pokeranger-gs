@@ -98,11 +98,11 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
     gBinaryFileLoadManage->Load(&v1->mUnk_04, a1, 0, 0);
     v3->Load(&v1->mUnk_20, a1 + 1, 0, 0);
     DC_StoreAll();
-    v1->mUnk_3c = data_020ab014.func_0200bff4(v1->mUnk_04.mUnk_18, 0, 1);
-    v1->mUnk_40 = data_020ab234.func_0200c9e4(v1->mUnk_20.mUnk_18, 1);
+    v1->mUnk_3c = gTexturePool.CreateTexture(v1->mUnk_04.mUnk_18, 0, 1);
+    v1->mUnk_40 = gPalettePool.CreatePalette(v1->mUnk_20.mUnk_18, 1);
     v4 = v1->mUnk_3c;
-    v4->func_v2(&data_020ab014.mUnk_0c, 1, 0, 0);
-    func_0200c738(v1->mUnk_40, &data_020ab234.mUnk_0c, 1, 0, 0);
+    v4->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
+    LoadPaletteVram(v1->mUnk_40, &gPalettePool.mVramManagerWork, 1, 0, 0);
     return v1;
 }
 
@@ -123,9 +123,9 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5954(s32 a1) {
 }
 
 void CDemoTextureDataManage::func_ov028_020d59a0(struct Unkov028_020d59a0Z *a1) {
-    data_020ab014.func_0200c37c(a1->mUnk_3c);
+    gTexturePool.DeleteTexture(a1->mUnk_3c);
     a1->mUnk_04.Unload();
-    data_020ab234.func_0200cbb0(a1->mUnk_40);
+    gPalettePool.DeletePalette(a1->mUnk_40);
     a1->mUnk_20.Unload();
     delete a1;
 }

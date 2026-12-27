@@ -31,62 +31,63 @@
 #include "ov002/code_02112bc8.h"
 #include "unk_virtuals.h"
 
-void Unk0200c6a8::func_0200c6a4() {}
+void TexVramManagerWork::NopTexVramManagerWork() {}
 
-void Unk0200c6a8::func_0200c6a8() {
-    mUnk_200 = NNS_GfdGetLnkTexVramManagerWorkSize(0x20);
+void TexVramManagerWork::ComputeWorkSize() {
+    mWorkSize = NNS_GfdGetLnkTexVramManagerWorkSize(0x20);
 }
 
-void Unk0200c6a8::func_0200c6c0(s32 a1) {
-    s32 v1;
+void TexVramManagerWork::InitManager(s32 banks) {
+    s32 size;
 
-    v1 = 0;
-    if ((a1 & 1) != 0) {
-        v1 += 0x20000;
+    size = 0;
+    if ((banks & 1) != 0) {
+        size += 0x20000;
     }
-    if ((a1 & 2) != 0) {
-        v1 += 0x20000;
+    if ((banks & 2) != 0) {
+        size += 0x20000;
     }
-    if ((a1 & 4) != 0) {
-        v1 += 0x20000;
+    if ((banks & 4) != 0) {
+        size += 0x20000;
     }
-    if ((a1 & 8) != 0) {
-        v1 += 0x20000;
+    if ((banks & 8) != 0) {
+        size += 0x20000;
     }
-    NNS_GfdInitLnkTexVramManager(v1, 0, this, mUnk_200, 1);
+    NNS_GfdInitLnkTexVramManager(size, 0, this, mWorkSize, 1);
 }
 
-void func_0200c704(struct Unk0200c6a8 *a0) {
+void SumTexVramBlockSizesWrapper(TexVramManagerWork *work) {
     SumTexVramBlockSizes();
 }
 
-void func_0200c710(struct Unkov002_02113460Y *a0, NNSG2dPaletteData *a1) {
-    a0->mUnk_00 = a1->mFmt;
-    a0->mUnk_08 = a1->mRawData;
-    a0->mUnk_0c = a1->mSzByte;
-    a0->mUnk_04 = 0;
-    a0->mUnk_12 = 0;
+void SetPaletteData(struct TexturePalette *palette, NNSG2dPaletteData *plttData) {
+    palette->mFormat = plttData->mFmt;
+    palette->mData = plttData->mRawData;
+    palette->mSize = plttData->mSzByte;
+    palette->mVramKey = 0;
+    palette->mUnk_12 = 0;
 }
 
-void func_0200c738(struct Unkov002_02113460Y *a0, void *a1, s32 a2, s32 a3, s32 a4) {
-    if (a0->mUnk_04 != 0) {
+void LoadPaletteVram(struct TexturePalette *palette, PlttVramManagerWork *work, s32 useTransferTask, s32 vramKey,
+                     s32 a4) {
+    if (palette->mVramKey != 0) {
         return;
     }
-    if (a3 != 0) {
-        a0->mUnk_14 = 0;
+    if (vramKey != 0) {
+        palette->mOwnsVram = FALSE;
     } else {
-        a3 = NNS_GfdDefaultFuncAllocPlttVram(a0->mUnk_0c, 0, 0);
-        a0->mUnk_14 = 1;
+        vramKey = NNS_GfdDefaultFuncAllocPlttVram(palette->mSize, 0, 0);
+        palette->mOwnsVram = TRUE;
     }
-    if (a3 != 0) {
-        DC_StoreRange(a0->mUnk_08, a0->mUnk_0c);
-        if (a2 != 0) {
-            NNS_GfdRegisterNewVramTransferTask(1, (u16) a3 << 3, a0->mUnk_08, a0->mUnk_0c);
+    if (vramKey != 0) {
+        DC_StoreRange(palette->mData, palette->mSize);
+        if (useTransferTask != 0) {
+            NNS_GfdRegisterNewVramTransferTask(1, (u16) vramKey << 3, palette->mData, palette->mSize);
         } else {
             GX_BeginLoadTexPltt();
-            GX_LoadTexPltt(a0->mUnk_08, (u16) a3 << 3, a0->mUnk_0c);
+            GX_LoadTexPltt(palette->mData, (u16) vramKey << 3, palette->mSize);
             GX_EndLoadTexPltt();
         }
     }
-    a0->mUnk_04 = a3;
+    palette->mVramKey = vramKey;
 }

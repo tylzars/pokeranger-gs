@@ -111,7 +111,7 @@ public:
     void func_ov003_02101c50();
     void func_ov003_02101d48(s32 a1);
 
-    /* 0004 */ struct Unk0200d080 mUnk_04;
+    /* 0004 */ struct Camera mUnk_04;
     /* 0018 */ CSkyPlayer mUnk_18;
     /* 0cfc */ CSkyColorFilter mUnk_cfc;
     /* 0d24 */ struct Unkov003_0210baec mUnk_d24;

@@ -76,7 +76,7 @@ void CDemoActor::func_v3() {
         if (v12 < 0x1000) {
             return;
         }
-        data_020ab4a0.func_0200ce9c(&mUnk_200);
+        gRenderer.AddDrawable(&mUnk_200);
         return;
     }
     CActor::func_v3();

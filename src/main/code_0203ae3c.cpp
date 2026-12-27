@@ -214,7 +214,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
     if (!v14) {
         return;
     }
-    v14->func_v0();
+    v14->OnDrawDone();
 }
 
 void CEnvEffectPokemonTeleport::func_v20() {

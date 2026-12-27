@@ -322,7 +322,7 @@ void *func_0201025c(struct AcfHeader **a0, u32 a1) {
 }
 
 void func_0201027c(CTextureBase **a0, NNSG2dCharacterData *a1, s32 a2) {
-    *a0 = data_020ab014.func_0200c0a4(a1, a2, 0);
+    *a0 = gTexturePool.CreateTexture1D(a1, a2, 0);
 }
 
 void func_0201029c(CTextureBase **a0) {
@@ -332,21 +332,21 @@ void func_0201029c(CTextureBase **a0) {
     if (v1 == 0) {
         return;
     }
-    data_020ab014.func_0200c37c(v1);
+    gTexturePool.DeleteTexture(v1);
     *a0 = 0;
 }
 
 void func_020102c8(struct Unk0200f478 *a0, NNSG2dPaletteData *a1) {
-    a0->mUnk_00 = data_020ab234.func_0200c9e4(a1, 0);
+    a0->mUnk_00 = gPalettePool.CreatePalette(a1, 0);
 }
 
 void Unk0200f478::func_020102e8() {
-    struct Unkov002_02113460Y *v1;
+    struct TexturePalette *v1;
 
     v1 = mUnk_00;
     if (v1 == 0) {
         return;
     }
-    data_020ab234.func_0200cbb0(v1);
+    gPalettePool.DeletePalette(v1);
     mUnk_00 = 0;
 }

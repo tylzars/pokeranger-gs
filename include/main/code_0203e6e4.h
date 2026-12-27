@@ -39,7 +39,7 @@ struct Unk0200a910;
 struct CG2DCell;
 class CRenderer;
 struct Unk0200cef8;
-struct Unk0200d080;
+struct Camera;
 struct Unk02010668;
 struct Unk0201620cY;
 struct Unk02016538;
@@ -560,7 +560,7 @@ public:
     /* 2424 */ u16 mUnk_2424;
     /* 2426 */ u8 pad_2426[0x2];
     /* 2428 */ CAnimatedTimeCounter *mUnk_2428;
-    /* 242c */ struct Unk0200d080 mUnk_242c;
+    /* 242c */ struct Camera mUnk_242c;
     /* 2440 */ CActorDataManage mUnk_2440;
     /* 2478 */ CActor *mUnk_2478[4];
     /* 2488 */ struct UnkStruct_0200ab40 *mUnk_2488;
@@ -701,7 +701,7 @@ public:
     /* 2478 */ s32 mUnk_2478[3];
     /* 2484 */ s32 mUnk_2484[4];
     /* 2494 */ UnkStruct_020dfbb0B mUnk_2494;
-    /* 24a4 */ struct Unk0200d080 mUnk_24a4;
+    /* 24a4 */ struct Camera mUnk_24a4;
     /* 24b8 */ CActorDataManage mUnk_24b8;
     /* 24f0 */ CActor *mUnk_24f0[4];
     /* 2500 */ s32 mUnk_2500;
@@ -776,7 +776,7 @@ public:
     /* 2430 */ CActor *mUnk_2430[4];
     /* 2440 */ s32 mUnk_2440[8];
     /* 2460 */ s32 mUnk_2460[4];
-    /* 2470 */ struct Unk0200d080 mUnk_2470;
+    /* 2470 */ struct Camera mUnk_2470;
     /* 2484 */ CMultiPlayCaptureInfo mUnk_2484;
     /* 253c */ CMultiPlayQuestExperience mUnk_253c;
     /* 25c0 */ s32 mUnk_25c0;
@@ -1444,7 +1444,7 @@ public:
     /* 4238 */ struct Unk0200a910 mUnk_4238;
 };
 
-extern class CRenderer data_020ab4a0;
+extern class CRenderer gRenderer;
 
 void func_0203e6e4(s32 a0);
 s32 func_0203e714(s32 a0, void **a1, void **a2, s32 a3);

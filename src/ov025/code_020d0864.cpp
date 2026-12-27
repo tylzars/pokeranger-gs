@@ -92,7 +92,7 @@ void CDoubleScreenColorFilter::func_ov025_020d0994() {
     if ((mUnk_0c & 1) == 0) {
         return;
     }
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CDoubleScreenColorFilter::func_v2(s32 a1, Unk020031ac *a2) {
@@ -119,7 +119,7 @@ void CDoubleScreenColorFilter::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 Unk020c20cc data_ov025_020d28a8[54] = {

@@ -59,7 +59,7 @@ void UnkStruct_0201e44c::func_0201e4f0() {
 }
 
 void UnkStruct_0201e44c::func_0201e56c() {
-    Unk0200b91c *gp;
+    OamBuffer *gp;
     s32 v3;
 
     if (mUnk_af0 == 0) {
@@ -68,9 +68,9 @@ void UnkStruct_0201e44c::func_0201e56c() {
     struct Unk020031ac *v1 = mUnk_a70;
     CG2DCell *v2 = &mUnk_1f0[0];
     v3 = 0;
-    gp = data_020aa7d4;
+    gp = gScreenOamBuffers;
     for (; v3 < 0x10; v3++) {
-        v2->func_0200b95c(reg_GX_DISPCNT & 0x300010, gp, v1);
+        v2->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, gp, v1);
         v1++;
         v2++;
     }
@@ -255,7 +255,7 @@ void UnkStruct_0201e44c::func_0201ea34() {
     mUnk_a70[3].mUnk_04 = 0xc0000;
     v11 = &mUnk_1f0[0];
     do {
-        v11->func_0200b888(0, 0x1000, 0);
+        v11->SetAnimation(0, 0x1000, 0);
         v10++;
         v11++;
     } while (v10 < 4);
@@ -331,33 +331,33 @@ void UnkStruct_0201e44c::func_0201eb90() {
     mUnk_a70[10].mUnk_04 = 0x18000;
     mUnk_a70[11].mUnk_00 = 0x70000;
     mUnk_a70[11].mUnk_04 = 0x18000;
-    mUnk_1f0[0].func_0200b888(1, 0x1000, 0);
-    mUnk_1f0[1].func_0200b888(0, 0x1000, 0);
-    mUnk_1f0[2].func_0200b888(0, 0x1000, 0);
-    mUnk_1f0[3].func_0200b888(1, 0x1000, 0);
-    mUnk_1f0[4].func_0200b888(0, 0x1000, 0);
-    mUnk_1f0[5].func_0200b888(1, 0x1000, 0);
-    mUnk_1f0[6].func_0200b888(2, 0x1000, 0);
-    mUnk_1f0[7].func_0200b888(2, 0x1000, 0);
-    mUnk_1f0[8].func_0200b888(2, 0x1000, 0);
-    mUnk_1f0[9].func_0200b888(2, 0x1000, 0);
-    mUnk_1f0[10].func_0200b888(2, 0x1000, 0);
-    mUnk_1f0[11].func_0200b888(2, 0x1000, 0);
+    mUnk_1f0[0].SetAnimation(1, 0x1000, 0);
+    mUnk_1f0[1].SetAnimation(0, 0x1000, 0);
+    mUnk_1f0[2].SetAnimation(0, 0x1000, 0);
+    mUnk_1f0[3].SetAnimation(1, 0x1000, 0);
+    mUnk_1f0[4].SetAnimation(0, 0x1000, 0);
+    mUnk_1f0[5].SetAnimation(1, 0x1000, 0);
+    mUnk_1f0[6].SetAnimation(2, 0x1000, 0);
+    mUnk_1f0[7].SetAnimation(2, 0x1000, 0);
+    mUnk_1f0[8].SetAnimation(2, 0x1000, 0);
+    mUnk_1f0[9].SetAnimation(2, 0x1000, 0);
+    mUnk_1f0[10].SetAnimation(2, 0x1000, 0);
+    mUnk_1f0[11].SetAnimation(2, 0x1000, 0);
     mUnk_1f0[0].mUnk_70 = 0x1000;
     mUnk_1f0[0].mUnk_74 = 0x1000;
     mUnk_1f0[1].mUnk_70 = 0x1400;
     mUnk_1f0[1].mUnk_74 = 0x1400;
-    mUnk_1f0[0].func_0200b8f8();
-    mUnk_1f0[2].func_0200b8f8();
-    mUnk_1f0[3].func_0200b8f8();
-    mUnk_1f0[4].func_0200b8f8();
-    mUnk_1f0[5].func_0200b8f8();
-    mUnk_1f0[6].func_0200b8f8();
-    mUnk_1f0[7].func_0200b8f8();
-    mUnk_1f0[8].func_0200b8f8();
-    mUnk_1f0[9].func_0200b8f8();
-    mUnk_1f0[10].func_0200b8f8();
-    mUnk_1f0[11].func_0200b8f8();
+    mUnk_1f0[0].ClearCell();
+    mUnk_1f0[2].ClearCell();
+    mUnk_1f0[3].ClearCell();
+    mUnk_1f0[4].ClearCell();
+    mUnk_1f0[5].ClearCell();
+    mUnk_1f0[6].ClearCell();
+    mUnk_1f0[7].ClearCell();
+    mUnk_1f0[8].ClearCell();
+    mUnk_1f0[9].ClearCell();
+    mUnk_1f0[10].ClearCell();
+    mUnk_1f0[11].ClearCell();
     data_020b617c.func_02021968(0x54);
     data_020b617c.func_02021b1c(0x53, 0);
     mUnk_04 = 2;
@@ -380,8 +380,8 @@ void UnkStruct_0201e44c::func_0201eea0() {
     mUnk_a70[0].mUnk_04 = -0x40000;
     mUnk_a70[1].mUnk_00 = 0x80000;
     mUnk_a70[1].mUnk_04 = -0x40000;
-    mUnk_1f0[0].func_0200b888(1, 0x1000, 0);
-    mUnk_1f0[1].func_0200b888(0, 0x1000, 0);
+    mUnk_1f0[0].SetAnimation(1, 0x1000, 0);
+    mUnk_1f0[1].SetAnimation(0, 0x1000, 0);
     data_020b617c.func_02021968(0x6b);
     mUnk_04 = 2;
 }

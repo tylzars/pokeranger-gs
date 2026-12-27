@@ -448,11 +448,11 @@ s32 func_ov028_020d3bcc(s32 *a0) {
 }
 
 s32 func_ov028_020d3bfc(s32 *a0) {
-    return data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00.mUnk_00;
+    return data_ov028_020dd700->mUnk_04.mUnk_04.mPos.mUnk_00;
 }
 
 s32 func_ov028_020d3c10(s32 *a0) {
-    return data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00.mUnk_04;
+    return data_ov028_020dd700->mUnk_04.mUnk_04.mPos.mUnk_04;
 }
 
 s32 func_ov028_020d3c24(Unk020031ac *a0) {
@@ -461,8 +461,8 @@ s32 func_ov028_020d3c24(Unk020031ac *a0) {
 
     v1 = (data_ov028_020dd700);
     v2 = a0->mUnk_04;
-    v1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = a0->mUnk_00;
-    v1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = v2;
+    v1->mUnk_04.mUnk_04.mPos.mUnk_00 = a0->mUnk_00;
+    v1->mUnk_04.mUnk_04.mPos.mUnk_04 = v2;
     return 0;
 }
 
@@ -582,7 +582,7 @@ void CDemoObjectManage::func_v6(s32 a1) {
             }
         }
         CDemoContext *v6 = data_ov028_020dd700;
-        Unk020031ac pos = *&v6->mUnk_04.mUnk_04.mUnk_00;
+        Unk020031ac pos = *&v6->mUnk_04.mUnk_04.mPos;
         s32 limit = pos.mUnk_04 - 0x60000;
         for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
             CActor *v11 = (mUnk_08)[v5];
@@ -624,7 +624,7 @@ void CDemoObjectManage::func_v3() {
     }
     v1 = (data_ov028_020dd700);
     v2 = mUnk_04;
-    struct Unk020031ac w = *&v1->mUnk_04.mUnk_04.mUnk_00;
+    struct Unk020031ac w = *&v1->mUnk_04.mUnk_04.mPos;
     for (v7 = 0; v7 < mUnk_04; v7++) {
         v8 = (mUnk_08)[v7];
         if (v8 && v8->mUnk_04_0 && AbsValue(w.mUnk_00 - v8->func_v11()->mUnk_00) < 0xc0000) {

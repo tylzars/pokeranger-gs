@@ -84,7 +84,7 @@ static inline s32 func_ov003_020e9924_inline2() {
 }
 
 void Unkov003_020e92ac::func_ov003_020e9924() {
-    Unk0200b91c *ga7d4 = data_020aa7d4;
+    OamBuffer *ga7d4 = gScreenOamBuffers;
     s32 v2 __attribute__((aligned(4)));
     struct Unkov003_020e97c8 *v3;
     CActorManage *v1;
@@ -101,7 +101,7 @@ void Unkov003_020e92ac::func_ov003_020e9924() {
         sp0.mUnk_00 = data_ov003_0211e65c[v2].mUnk_00 - 0x30000;
         sp0.mUnk_04 = data_ov003_0211e65c[v2].mUnk_04 - 0x30000;
         Unk020031ac *q = &sp0;
-        v3->mUnk_84.func_0200b95c(func_ov003_020e9924_inline2(), ga7d4, q);
+        v3->mUnk_84.DrawToOamBuffer(func_ov003_020e9924_inline2(), ga7d4, q);
         v2++;
         v3++;
     } while (v2 < mUnk_108);

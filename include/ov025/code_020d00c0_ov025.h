@@ -69,7 +69,7 @@ public:
     void func_ov025_020d06a0();
     void func_ov025_020d07b8();
 
-    /* 004 */ struct Unk0200d080 mUnk_04;
+    /* 004 */ struct Camera mUnk_04;
     /* 018 */ CDoubleScreenColorFilter mUnk_18;
     /* 040 */ struct Unkov025_020d1fc8 mUnk_40;
     /* 0f4 */ CActorDataManage mUnk_f4;

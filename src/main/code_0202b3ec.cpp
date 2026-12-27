@@ -147,8 +147,8 @@ void CEnvEffectEncounter::func_v7(void *a1) {
     mUnk_9a = mUnk_94;
     v2 = p1->mUnk_00;
     v3 = p1->mUnk_04;
-    mUnk_80 = 8 << v2->mUnk_20;
-    mUnk_84 = 8 << v2->mUnk_24;
+    mUnk_80 = 8 << v2->mWidthCode;
+    mUnk_84 = 8 << v2->mHeightCode;
     mUnk_a8.mUnk_00 = v2;
     mUnk_a8.mUnk_04 = v3;
     mUnk_a8.mUnk_14 = p1->mUnk_20 + 0x10;
@@ -375,7 +375,7 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
     if (!v15) {
         return;
     }
-    v15->func_v0();
+    v15->OnDrawDone();
 }
 
 void CEnvEffectEncounter::func_v19() {

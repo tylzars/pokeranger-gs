@@ -434,7 +434,7 @@ _Z13func_02009820ii kind:function(arm,size=0x14) addr:0x02009820
 _Z13func_02009834iPKvii kind:function(arm,size=0x24) addr:0x02009834
 _Z13func_02009858iPKvii kind:function(arm,size=0x24) addr:0x02009858
 _Z13func_0200987ciPKvii kind:function(arm,size=0x24) addr:0x0200987c
-_Z13func_020098a0iP11Unk0200b91cii kind:function(arm,size=0x24) addr:0x020098a0
+_Z13func_020098a0iP9OamBufferii kind:function(arm,size=0x24) addr:0x020098a0
 _Z13func_020098c4iPKvii kind:function(arm,size=0x24) addr:0x020098c4
 _Z13func_020098e8iPKvii kind:function(arm,size=0x24) addr:0x020098e8
 _Z13func_0200990cPKvjj kind:function(arm,size=0xc) addr:0x0200990c
@@ -497,118 +497,118 @@ _ZN8CG2DCellD2Ev kind:function(arm,size=0x4) addr:0x0200b298
 _ZN8CG2DCell13func_0200b29cEv kind:function(arm,size=0x24) addr:0x0200b29c
 _ZN8CG2DCell13func_0200b2c0Ev kind:function(arm,size=0x40) addr:0x0200b2c0
 _ZN8CG2DCell13func_0200b300EiP9GXOamAttriiP11Unk020031ac kind:function(arm,size=0x1c0) addr:0x0200b300
-_ZN8CG2DCell13func_0200b4c0EiP11Unk0200b91ciiP11Unk020031aci kind:function(arm,size=0x3b4) addr:0x0200b4c0
-_ZN8CG2DCell13func_0200b874Ei kind:function(arm,size=0x14) addr:0x0200b874
-_ZN8CG2DCell13func_0200b888Eiii kind:function(arm,size=0x70) addr:0x0200b888
-_ZN8CG2DCell13func_0200b8f8Ev kind:function(arm,size=0x10) addr:0x0200b8f8
-_ZN8CG2DCell13func_0200b908Ev kind:function(arm,size=0x14) addr:0x0200b908
-_Z13func_0200b91cPviP11Unk0200b91cS_ kind:function(arm,size=0x40) addr:0x0200b91c
-_ZN8CG2DCell13func_0200b95cEiP11Unk0200b91cPv kind:function(arm,size=0x60) addr:0x0200b95c
-_ZN11Unk0200b91cC1Ev kind:function(arm,size=0x24) addr:0x0200b9bc
-_ZN11Unk0200b91cD1Ev kind:function(arm,size=0x18) addr:0x0200b9e0
-_ZN11Unk0200b91c13func_0200b9f8Ei kind:function(arm,size=0x10) addr:0x0200b9f8
-_ZN11Unk0200b91c13func_0200ba08Ev kind:function(arm,size=0x1c) addr:0x0200ba08
-_ZN11Unk0200b91c13func_0200ba24Ei kind:function(arm,size=0x4c) addr:0x0200ba24
-_ZN11Unk0200b91c13func_0200ba70Ei kind:function(arm,size=0x1c) addr:0x0200ba70
-_ZN11Unk0200b91c13func_0200ba8cEi kind:function(arm,size=0x1c) addr:0x0200ba8c
-_ZN11Unk0200b91c13func_0200baa8Ev kind:function(arm,size=0x34) addr:0x0200baa8
-_ZN11Unk0200b91c13func_0200badcEv kind:function(arm,size=0x1c) addr:0x0200badc
-_ZN11Unk0200b91c13func_0200baf8EP7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
-_ZN11Unk0200b91c13func_0200bb40Ev kind:function(arm,size=0x10) addr:0x0200bb40
+_ZN8CG2DCell19DrawTransformedOamsEiP9OamBufferiiP11Unk020031aci kind:function(arm,size=0x3b4) addr:0x0200b4c0
+_ZN8CG2DCell7SetCellEi kind:function(arm,size=0x14) addr:0x0200b874
+_ZN8CG2DCell12SetAnimationEiii kind:function(arm,size=0x70) addr:0x0200b888
+_ZN8CG2DCell9ClearCellEv kind:function(arm,size=0x10) addr:0x0200b8f8
+_ZN8CG2DCell16ClearDrawResultsEv kind:function(arm,size=0x14) addr:0x0200b908
+_Z19DrawOamsToOamBufferPviP9OamBufferS_ kind:function(arm,size=0x40) addr:0x0200b91c
+_ZN8CG2DCell15DrawToOamBufferEiP9OamBufferPv kind:function(arm,size=0x60) addr:0x0200b95c
+_ZN9OamBufferC1Ev kind:function(arm,size=0x24) addr:0x0200b9bc
+_ZN9OamBufferD1Ev kind:function(arm,size=0x18) addr:0x0200b9e0
+_ZN9OamBuffer4InitEi kind:function(arm,size=0x10) addr:0x0200b9f8
+_ZN9OamBuffer5ResetEv kind:function(arm,size=0x1c) addr:0x0200ba08
+_ZN9OamBuffer5ClearEi kind:function(arm,size=0x4c) addr:0x0200ba24
+_ZN9OamBuffer11AddOamCountEi kind:function(arm,size=0x1c) addr:0x0200ba70
+_ZN9OamBuffer14AddAffineCountEi kind:function(arm,size=0x1c) addr:0x0200ba8c
+_ZN9OamBuffer6UploadEv kind:function(arm,size=0x34) addr:0x0200baa8
+_ZN9OamBuffer10StoreCacheEv kind:function(arm,size=0x1c) addr:0x0200badc
+_ZN9OamBuffer14ReserveEntriesEP7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
+_ZN9OamBuffer17ClearReservationsEv kind:function(arm,size=0x10) addr:0x0200bb40
 __arraydtor$5577 kind:function(arm,size=0x28) addr:0x0200bb50 local
-_ZN12CTextureBase13func_0200bb78EP19NNSG2dCharacterDatai kind:function(arm,size=0x44) addr:0x0200bb78
-_Z13func_0200bbbcP8CTextureP19NNSG2dCharacterDatai kind:function(arm,size=0x11c) addr:0x0200bbbc
-_ZN8CTexture7func_v2EP11Unk0200c6a8iii kind:function(arm,size=0xb8) addr:0x0200bcd8
-_Z13func_0200bd90P12CTextureBaseP19NNSG2dCharacterDatai kind:function(arm,size=0xc) addr:0x0200bd90
-_ZN10CTexture1D7func_v2EP11Unk0200c6a8iii kind:function(arm,size=0xb0) addr:0x0200bd9c
-_ZN17CTextureVramBlock13func_0200be4cEii kind:function(arm,size=0x1c) addr:0x0200be4c
-_ZN17CTextureVramBlock7func_v2EP11Unk0200c6a8iii kind:function(arm,size=0x4c) addr:0x0200be68
-_ZN11Unk0200beb413func_0200beb4EPvii kind:function(arm,size=0x2c) addr:0x0200beb4
+_ZN12CTextureBase11SetCharDataEP19NNSG2dCharacterDatai kind:function(arm,size=0x44) addr:0x0200bb78
+_Z18SetTextureCharDataP8CTextureP19NNSG2dCharacterDatai kind:function(arm,size=0x11c) addr:0x0200bbbc
+_ZN8CTexture9SetupVramEP18TexVramManagerWorkiii kind:function(arm,size=0xb8) addr:0x0200bcd8
+_Z20SetTexture1DCharDataP12CTextureBaseP19NNSG2dCharacterDatai kind:function(arm,size=0xc) addr:0x0200bd90
+_ZN10CTexture1D9SetupVramEP18TexVramManagerWorkiii kind:function(arm,size=0xb0) addr:0x0200bd9c
+_ZN17CTextureVramBlock7SetSizeEii kind:function(arm,size=0x1c) addr:0x0200be4c
+_ZN17CTextureVramBlock9SetupVramEP18TexVramManagerWorkiii kind:function(arm,size=0x4c) addr:0x0200be68
+_ZN11Unk0200beb414TransferToVramEPvii kind:function(arm,size=0x2c) addr:0x0200beb4
 _ZN17CTextureVramBlockD0Ev kind:function(arm,size=0x14) addr:0x0200bee0 weak
-_ZN17CTextureVramBlock7func_v3Ev kind:function(arm,size=0x8) addr:0x0200bef4 weak
+_ZN17CTextureVramBlock7GetSizeEv kind:function(arm,size=0x8) addr:0x0200bef4 weak
 _ZN17CTextureVramBlockD1Ev kind:function(arm,size=0x4) addr:0x0200befc weak
-_ZN12CTextureBase7func_v3Ev kind:function(arm,size=0x8) addr:0x0200bf00 weak
+_ZN12CTextureBase7GetSizeEv kind:function(arm,size=0x8) addr:0x0200bf00 weak
 _ZN10CTexture1DD0Ev kind:function(arm,size=0x14) addr:0x0200bf08 weak
 _ZN10CTexture1DD1Ev kind:function(arm,size=0x4) addr:0x0200bf1c weak
 _ZN8CTextureD1Ev kind:function(arm,size=0x4) addr:0x0200bf20 weak
 _ZN8CTextureD0Ev kind:function(arm,size=0x14) addr:0x0200bf24 weak
-_ZN11Unk020ab014C1Ev kind:function(arm,size=0x18) addr:0x0200bf38
-_ZN11Unk020ab014D1Ev kind:function(arm,size=0x40) addr:0x0200bf50
-_ZN11Unk020ab01413func_0200bf90Ei kind:function(arm,size=0x24) addr:0x0200bf90
-_ZN11Unk020ab01413func_0200bfb4Ev kind:function(arm,size=0x40) addr:0x0200bfb4
-_ZN11Unk020ab01413func_0200bff4EP19NNSG2dCharacterDataii kind:function(arm,size=0xb0) addr:0x0200bff4
-_ZN11Unk020ab01413func_0200c0a4EP19NNSG2dCharacterDataii kind:function(arm,size=0xa8) addr:0x0200c0a4
-_ZN11Unk020ab01413func_0200c14cEiii kind:function(arm,size=0xac) addr:0x0200c14c
-_ZN11Unk020ab01413func_0200c1f8Eiii kind:function(arm,size=0x184) addr:0x0200c1f8
-_ZN11Unk020ab01413func_0200c37cEP12CTextureBase kind:function(arm,size=0x144) addr:0x0200c37c
+_ZN11TexturePoolC1Ev kind:function(arm,size=0x18) addr:0x0200bf38
+_ZN11TexturePoolD1Ev kind:function(arm,size=0x40) addr:0x0200bf50
+_ZN11TexturePool15InitVramManagerEi kind:function(arm,size=0x24) addr:0x0200bf90
+_ZN11TexturePool7ReleaseEv kind:function(arm,size=0x40) addr:0x0200bfb4
+_ZN11TexturePool13CreateTextureEP19NNSG2dCharacterDataii kind:function(arm,size=0xb0) addr:0x0200bff4
+_ZN11TexturePool15CreateTexture1DEP19NNSG2dCharacterDataii kind:function(arm,size=0xa8) addr:0x0200c0a4
+_ZN11TexturePool15CreateVramBlockEiii kind:function(arm,size=0xac) addr:0x0200c14c
+_ZN11TexturePool9AllocSlotEiii kind:function(arm,size=0x184) addr:0x0200c1f8
+_ZN11TexturePool13DeleteTextureEP12CTextureBase kind:function(arm,size=0x144) addr:0x0200c37c
 _ZN12CTextureBaseD1Ev kind:function(arm,size=0x4) addr:0x0200c4c0 weak
-_ZN11Unk020ab01413func_0200c4c4EP12CTextureBaseiii kind:function(arm,size=0x30) addr:0x0200c4c4
-_ZN11Unk020ab01413func_0200c4f4EP12CTextureBase kind:function(arm,size=0x3c) addr:0x0200c4f4
-_ZN11Unk020ab01413func_0200c530Ev kind:function(arm,size=0x1c) addr:0x0200c530
-_ZN11Unk020ab01413func_0200c54cEi kind:function(arm,size=0xec) addr:0x0200c54c
-_ZN11Unk0200c638C1Ev kind:function(arm,size=0x2c) addr:0x0200c638
-_ZN11Unk020ab01413func_0200c664Ev kind:function(arm,size=0x2c) addr:0x0200c664
+_ZN11TexturePool16SetupTextureVramEP12CTextureBaseiii kind:function(arm,size=0x30) addr:0x0200c4c4
+_ZN11TexturePool15FreeTextureVramEP12CTextureBase kind:function(arm,size=0x3c) addr:0x0200c4f4
+_ZN11TexturePool13NopWalkBlocksEv kind:function(arm,size=0x1c) addr:0x0200c530
+_ZN11TexturePool4InitEi kind:function(arm,size=0xec) addr:0x0200c54c
+_ZN16TexturePoolBlockC1Ev kind:function(arm,size=0x2c) addr:0x0200c638
+_ZN11TexturePool17DeleteRampTextureEv kind:function(arm,size=0x2c) addr:0x0200c664
 _ZN12CTextureBaseD0Ev kind:function(arm,size=0x14) addr:0x0200c690 weak
-_ZN11Unk0200c6a813func_0200c6a4Ev kind:function(arm,size=0x4) addr:0x0200c6a4
-_ZN11Unk0200c6a813func_0200c6a8Ev kind:function(arm,size=0x18) addr:0x0200c6a8
-_ZN11Unk0200c6a813func_0200c6c0Ei kind:function(arm,size=0x44) addr:0x0200c6c0
-_Z13func_0200c704P11Unk0200c6a8 kind:function(arm,size=0xc) addr:0x0200c704
-_Z13func_0200c710P18Unkov002_02113460YP17NNSG2dPaletteData kind:function(arm,size=0x28) addr:0x0200c710
-_Z13func_0200c738P18Unkov002_02113460YPviii kind:function(arm,size=0xb0) addr:0x0200c738
-_ZN11Unk020ab234C1Ev kind:function(arm,size=0x18) addr:0x0200c7e8
-_ZN11Unk020ab234D1Ev kind:function(arm,size=0x40) addr:0x0200c800
-_ZN11Unk020ab23413func_0200c840Ei kind:function(arm,size=0x24) addr:0x0200c840
-_ZN11Unk020ab23413func_0200c864Ev kind:function(arm,size=0x4c) addr:0x0200c864
-_ZN11Unk020ab23413func_0200c8b0Ei kind:function(arm,size=0xd8) addr:0x0200c8b0
-_ZN12Unk0200c988BC1Ev kind:function(arm,size=0x5c) addr:0x0200c988
-_ZN11Unk020ab23413func_0200c9e4EP17NNSG2dPaletteDatai kind:function(arm,size=0x1cc) addr:0x0200c9e4
-_ZN11Unk020ab23413func_0200cbb0EP18Unkov002_02113460Y kind:function(arm,size=0x134) addr:0x0200cbb0
-_ZN11Unk020ab23413func_0200cce4EP18Unkov002_02113460Yiii kind:function(arm,size=0x28) addr:0x0200cce4
-_ZN11Unk020ab23413func_0200cd0cEP18Unkov002_02113460Y kind:function(arm,size=0x3c) addr:0x0200cd0c
-_ZN11Unk020ab23413func_0200cd48Ev kind:function(arm,size=0x2c) addr:0x0200cd48
-_Z13func_0200cd74Pv kind:function(arm,size=0x4) addr:0x0200cd74
-_ZN11Unk0200cd7813func_0200cd78Ev kind:function(arm,size=0x18) addr:0x0200cd78
-_ZN11Unk0200cd7813func_0200cd90Ev kind:function(arm,size=0x4) addr:0x0200cd90
-_ZN11Unk0200cd7813func_0200cd94Ei kind:function(arm,size=0x38) addr:0x0200cd94
-_Z13func_0200cdccP11Unk0200cd78 kind:function(arm,size=0xc) addr:0x0200cdcc
-_ZN11Unk0200cdd813func_0200cdd8Ev kind:function(arm,size=0x14) addr:0x0200cdd8
-_ZN11Unk0200cdd813func_0200cdecEv kind:function(arm,size=0x20) addr:0x0200cdec
-_ZN11Unk0200cdd813func_0200ce0cEi kind:function(arm,size=0x24) addr:0x0200ce0c
+_ZN18TexVramManagerWork21NopTexVramManagerWorkEv kind:function(arm,size=0x4) addr:0x0200c6a4
+_ZN18TexVramManagerWork15ComputeWorkSizeEv kind:function(arm,size=0x18) addr:0x0200c6a8
+_ZN18TexVramManagerWork11InitManagerEi kind:function(arm,size=0x44) addr:0x0200c6c0
+_Z27SumTexVramBlockSizesWrapperP18TexVramManagerWork kind:function(arm,size=0xc) addr:0x0200c704
+_Z14SetPaletteDataP14TexturePaletteP17NNSG2dPaletteData kind:function(arm,size=0x28) addr:0x0200c710
+_Z15LoadPaletteVramP14TexturePaletteP19PlttVramManagerWorkiii kind:function(arm,size=0xb0) addr:0x0200c738
+_ZN11PalettePoolC1Ev kind:function(arm,size=0x18) addr:0x0200c7e8
+_ZN11PalettePoolD1Ev kind:function(arm,size=0x40) addr:0x0200c800
+_ZN11PalettePool15InitVramManagerEi kind:function(arm,size=0x24) addr:0x0200c840
+_ZN11PalettePool7ReleaseEv kind:function(arm,size=0x4c) addr:0x0200c864
+_ZN11PalettePool4InitEi kind:function(arm,size=0xd8) addr:0x0200c8b0
+_ZN16PalettePoolBlockC1Ev kind:function(arm,size=0x5c) addr:0x0200c988
+_ZN11PalettePool13CreatePaletteEP17NNSG2dPaletteDatai kind:function(arm,size=0x1cc) addr:0x0200c9e4
+_ZN11PalettePool13DeletePaletteEP14TexturePalette kind:function(arm,size=0x134) addr:0x0200cbb0
+_ZN11PalettePool16SetupPaletteVramEP14TexturePaletteiii kind:function(arm,size=0x28) addr:0x0200cce4
+_ZN11PalettePool15FreePaletteVramEP14TexturePalette kind:function(arm,size=0x3c) addr:0x0200cd0c
+_ZN11PalettePool18DeleteWhitePaletteEv kind:function(arm,size=0x2c) addr:0x0200cd48
+_Z30NopDestructPlttVramManagerWorkP19PlttVramManagerWork kind:function(arm,size=0x4) addr:0x0200cd74
+_ZN19PlttVramManagerWork15ComputeWorkSizeEv kind:function(arm,size=0x18) addr:0x0200cd78
+_ZN19PlttVramManagerWork22NopPlttVramManagerWorkEv kind:function(arm,size=0x4) addr:0x0200cd90
+_ZN19PlttVramManagerWork11InitManagerEi kind:function(arm,size=0x38) addr:0x0200cd94
+_Z28SumPlttVramBlockSizesWrapperP19PlttVramManagerWork kind:function(arm,size=0xc) addr:0x0200cdcc
+_ZN17CommandListBuffer10InitWriterEv kind:function(arm,size=0x14) addr:0x0200cdd8
+_ZN17CommandListBuffer6FinishEv kind:function(arm,size=0x20) addr:0x0200cdec
+_ZN17CommandListBuffer4SendEi kind:function(arm,size=0x24) addr:0x0200ce0c
 _ZN17CDLChainProcessorD1Ev kind:function(arm,size=0x34) addr:0x0200ce30
-_ZN9CRenderer13func_0200ce64Ev kind:function(arm,size=0x20) addr:0x0200ce64
-_Z13func_0200ce84Pv kind:function(arm,size=0x4) addr:0x0200ce84
-_ZN9CRenderer13func_0200ce88Ev kind:function(arm,size=0x14) addr:0x0200ce88
-_ZN9CRenderer13func_0200ce9cEP9CDrawable kind:function(arm,size=0x48) addr:0x0200ce9c
-_ZN9CRenderer13func_0200cee4EP11Unk0200d080 kind:function(arm,size=0x14) addr:0x0200cee4
-_ZN9CRenderer13func_0200cef8Ev kind:function(arm,size=0x84) addr:0x0200cef8
-_ZN9CRenderer13func_0200cf7cEv kind:function(arm,size=0xc) addr:0x0200cf7c
-_ZN9CRenderer13func_0200cf88Ev kind:function(arm,size=0x90) addr:0x0200cf88
-_ZN9CRenderer13func_0200d018Ev kind:function(arm,size=0x4) addr:0x0200d018
-_ZN9CRenderer7func_v0Ev kind:function(arm,size=0x5c) addr:0x0200d01c
+_ZN9CRenderer4InitEv kind:function(arm,size=0x20) addr:0x0200ce64
+_Z18NopReleaseRendererPv kind:function(arm,size=0x4) addr:0x0200ce84
+_ZN9CRenderer5ResetEv kind:function(arm,size=0x14) addr:0x0200ce88
+_ZN9CRenderer11AddDrawableEP9CDrawable kind:function(arm,size=0x48) addr:0x0200ce9c
+_ZN9CRenderer9SetCameraEP6Camera kind:function(arm,size=0x14) addr:0x0200cee4
+_ZN9CRenderer4DrawEv kind:function(arm,size=0x84) addr:0x0200cef8
+_ZN9CRenderer11DrawWrapperEv kind:function(arm,size=0xc) addr:0x0200cf7c
+_ZN9CRenderer13SetupMatricesEv kind:function(arm,size=0x90) addr:0x0200cf88
+_ZN9CRenderer11NopRendererEv kind:function(arm,size=0x4) addr:0x0200d018
+_ZN9CRenderer10OnDrawDoneEv kind:function(arm,size=0x5c) addr:0x0200d01c
 _ZN9CRendererD1Ev kind:function(arm,size=0x4) addr:0x0200d078
-_ZN11Unk0200d07cD1Ev kind:function(arm,size=0x4) addr:0x0200d07c
-_ZN11Unk0200d080C1Ev kind:function(arm,size=0x28) addr:0x0200d080
-_Z13func_0200d0a8P11Unk0200d080 kind:function(arm,size=0x6c) addr:0x0200d0a8
-_Z13func_0200d114P11Unk020031acS0_S0_ kind:function(arm,size=0x2c) addr:0x0200d114
-_Z13func_0200d140P11Unk020031acS0_S0_ kind:function(arm,size=0x2c) addr:0x0200d140
-_Z13func_0200d16cP11Unk020031acS0_i kind:function(arm,size=0x68) addr:0x0200d16c
-_ZN11Unk0200d08013func_0200d1d4Et kind:function(arm,size=0x34) addr:0x0200d1d4
-_Z13func_0200d208P19NNSG2dCharacterData kind:function(arm,size=0x10) addr:0x0200d208
-_ZN9CNCGRFile13func_0200d218EPP19NNSG2dCharacterData kind:function(arm,size=0x3c) addr:0x0200d218
+_ZN12CameraHolderD1Ev kind:function(arm,size=0x4) addr:0x0200d07c
+_ZN6CameraC1Ev kind:function(arm,size=0x28) addr:0x0200d080
+_Z20MultCameraViewMatrixP6Camera kind:function(arm,size=0x6c) addr:0x0200d0a8
+_Z13ScreenToWorldP11Unk020031acS0_S0_ kind:function(arm,size=0x2c) addr:0x0200d114
+_Z13WorldToScreenP11Unk020031acS0_S0_ kind:function(arm,size=0x2c) addr:0x0200d140
+_Z16IsSquareOnScreenP11Unk020031acS0_i kind:function(arm,size=0x68) addr:0x0200d16c
+_ZN6Camera8SetAngleEt kind:function(arm,size=0x34) addr:0x0200d1d4
+_Z16NNS_G2dUnpackNCGP19NNSG2dCharacterData kind:function(arm,size=0x10) addr:0x0200d208
+_ZN9CNCGRFile18UnpackObjCharsFileEPP19NNSG2dCharacterData kind:function(arm,size=0x3c) addr:0x0200d218
 _ZN9CNCGRFileC1Ev kind:function(arm,size=0x28) addr:0x0200d254
 _ZN9CNCGRFileD1Ev kind:function(arm,size=0x14) addr:0x0200d27c
 _ZN9CNCGRFileD0Ev kind:function(arm,size=0x1c) addr:0x0200d290
 _ZN9CNCGRFile6OnLoadEv kind:function(arm,size=0x38) addr:0x0200d2ac
-_ZN9CNCGRFile13func_0200d2e4Ev kind:function(arm,size=0x14) addr:0x0200d2e4
-_ZN9CNCGRFile13func_0200d2f8Ev kind:function(arm,size=0x14) addr:0x0200d2f8
-_Z13func_0200d30cP17NNSG2dPaletteData kind:function(arm,size=0x10) addr:0x0200d30c
-_ZN9CNCLRFile13func_0200d31cEPP17NNSG2dPaletteData kind:function(arm,size=0x3c) addr:0x0200d31c
+_ZN9CNCGRFile10GetRawDataEv kind:function(arm,size=0x14) addr:0x0200d2e4
+_ZN9CNCGRFile11GetDataSizeEv kind:function(arm,size=0x14) addr:0x0200d2f8
+_Z19RelocatePaletteDataP17NNSG2dPaletteData kind:function(arm,size=0x10) addr:0x0200d30c
+_ZN9CNCLRFile17UnpackPaletteDataEPP17NNSG2dPaletteData kind:function(arm,size=0x3c) addr:0x0200d31c
 _ZN9CNCLRFileC1Ev kind:function(arm,size=0x28) addr:0x0200d358
 _ZN9CNCLRFileD1Ev kind:function(arm,size=0x14) addr:0x0200d380
 _ZN9CNCLRFileD0Ev kind:function(arm,size=0x1c) addr:0x0200d394
 _ZN9CNCLRFile6OnLoadEv kind:function(arm,size=0x44) addr:0x0200d3b0
-_ZN9CNCLRFile13func_0200d3f4Ev kind:function(arm,size=0x14) addr:0x0200d3f4
-_ZN9CNCLRFile13func_0200d408Ev kind:function(arm,size=0x14) addr:0x0200d408
+_ZN9CNCLRFile10GetRawDataEv kind:function(arm,size=0x14) addr:0x0200d3f4
+_ZN9CNCLRFile11GetDataSizeEv kind:function(arm,size=0x14) addr:0x0200d408
 _ZN9CNCERFileC1Ev kind:function(arm,size=0x28) addr:0x0200d41c
 _ZN9CNCERFileD1Ev kind:function(arm,size=0x14) addr:0x0200d444
 _ZN9CNCERFileD0Ev kind:function(arm,size=0x1c) addr:0x0200d458
@@ -784,8 +784,8 @@ _ZN9CDrawableD0Ev kind:function(arm,size=0x14) addr:0x02012fcc weak
 _ZN9CDrawableD1Ev kind:function(arm,size=0x4) addr:0x02012fe0 weak
 _ZN12CActorManage13func_02012fe4Ev kind:function(arm,size=0x4) addr:0x02012fe4
 _Z13func_02012fe8iii kind:function(arm,size=0x30) addr:0x02012fe8
-_Z13func_02013018P20NNSG2dCellDataWithBRP12CTextureBaseP18Unkov002_02113460YP11Unk0200cdd8iPi kind:function(arm,size=0x550) addr:0x02013018
-_ZN11Unk0200cdd813func_02013568EP12Unk02013568YP9CCellDatai kind:function(arm,size=0x104) addr:0x02013568
+_Z13func_02013018P20NNSG2dCellDataWithBRP12CTextureBaseP14TexturePaletteP17CommandListBufferiPi kind:function(arm,size=0x550) addr:0x02013018
+_ZN17CommandListBuffer13func_02013568EP12Unk02013568YP9CCellDatai kind:function(arm,size=0x104) addr:0x02013568
 _ZN9CCellData13func_0201366cEPt kind:function(arm,size=0x58) addr:0x0201366c
 _ZN11Unk020136c413func_020136c4EP12CTextureBaseP11Unk0200beb4 kind:function(arm,size=0x6c) addr:0x020136c4
 _ZN18UnkStruct_020139a0C1Ev kind:function(arm,size=0x30) addr:0x02013730
@@ -5073,8 +5073,8 @@ _ZTV17CTextureVramBlock kind:data(any) addr:0x020a2308
 _ZTV8CTexture kind:data(any) addr:0x020a2320
 _ZTV10CTexture1D kind:data(any) addr:0x020a2338
 _ZTV12CTextureBase kind:data(any) addr:0x020a2350 weak
-data_020a2368 kind:data(any) addr:0x020a2368
-data_020a2568 kind:data(any) addr:0x020a2568
+gRampTexels kind:data(any) addr:0x020a2368
+gWhitePaletteColors kind:data(any) addr:0x020a2568
 _ZTI17IDrawableListener kind:data(any) addr:0x020a2588
 _ZTV17CDLChainProcessor kind:data(any) addr:0x020a2590
 _ZTI17CDLChainProcessor kind:data(any) addr:0x020a259c weak
@@ -5821,19 +5821,19 @@ data_020aa7a0 kind:bss addr:0x020aa7a0
 data_020aa7b0 kind:bss(size=0x9) addr:0x020aa7b0
 @2575 kind:bss(size=0xc) addr:0x020aa7bc local
 @5578 kind:bss addr:0x020aa7c8 local
-data_020aa7d4 kind:bss(size=0x830) addr:0x020aa7d4
-data_020ab004 kind:bss addr:0x020ab004
+gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
+gRampTexture kind:bss addr:0x020ab004
 @5470 kind:bss addr:0x020ab008 local
-data_020ab014 kind:bss(size=0x210) addr:0x020ab014
-data_020ab224 kind:bss addr:0x020ab224
+gTexturePool kind:bss(size=0x210) addr:0x020ab014
+gWhitePalette kind:bss addr:0x020ab224
 @2488 kind:bss addr:0x020ab228 local
-data_020ab234 kind:bss(size=0x210) addr:0x020ab234
+gPalettePool kind:bss(size=0x210) addr:0x020ab234
 @2403 kind:bss addr:0x020ab444 local
 gDLChainProcessor kind:bss(size=0x24) addr:0x020ab450
 @4149 kind:bss addr:0x020ab474 local
 @4150 kind:bss addr:0x020ab480 local
-data_020ab48c kind:bss addr:0x020ab48c
-data_020ab4a0 kind:bss(size=0x18) addr:0x020ab4a0
+gDefaultCamera kind:bss addr:0x020ab48c
+gRenderer kind:bss(size=0x18) addr:0x020ab4a0
 data_020ab4b8 kind:bss addr:0x020ab4b8
 @4310 kind:bss addr:0x020ab4bc local
 data_020ab4c8 kind:bss addr:0x020ab4c8

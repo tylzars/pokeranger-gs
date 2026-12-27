@@ -92,8 +92,8 @@ void CEnvEffectEmitPrim::func_v7(void *a1) {
     if (b1->mUnk_00) {
         mUnk_a0 = b1->mUnk_00;
         mUnk_a4 = b1->mUnk_04;
-        mUnk_80 = 8 << mUnk_a0->mUnk_20;
-        mUnk_84 = 8 << mUnk_a0->mUnk_24;
+        mUnk_80 = 8 << mUnk_a0->mWidthCode;
+        mUnk_84 = 8 << mUnk_a0->mHeightCode;
     } else {
         mUnk_80 = mUnk_84 = 0x10;
     }
@@ -309,7 +309,7 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CEnvEffectEmitPrim::func_v10(struct Unk020031ac *a1, s32 a2) {

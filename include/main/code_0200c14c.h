@@ -8,92 +8,93 @@
 
 class CTextureBase;
 
-struct Unk0200c638;
-struct Unk0200c6a8;
-struct Unk0200cd78;
-struct Unk0200cdd8;
+struct TexturePoolBlock;
+struct TexVramManagerWork;
+struct PlttVramManagerWork;
+struct CommandListBuffer;
 struct Unk020a2310;
-struct Unk020ab014;
-struct Unk020ab234;
-struct Unkov002_02113460Y;
+struct TexturePool;
+struct PalettePool;
+struct TexturePalette;
 
 // A slot of the texture pool.
-struct Unk0200c1f8I {
+struct TextureSlot {
     u8 pad_00[0x28];
 };
 
-struct Unk0200c638 {
-    Unk0200c638();
+struct TexturePoolBlock {
+    TexturePoolBlock();
 
-    /* 000 */ struct Unk0200c1f8I mUnk_00[0x40];
-    /* a00 */ struct Unk0200c638 *mUnk_a00;
-    /* a04 */ struct Unk0200c638 *mUnk_a04;
-    /* a08 */ u32 mUnk_a08[2];
+    /* 000 */ struct TextureSlot mSlots[0x40];
+    /* a00 */ struct TexturePoolBlock *mNext;
+    /* a04 */ struct TexturePoolBlock *mPrev;
+    /* a08 */ u32 mUsedMask[2];
 };
 
 // A slot of the palette pool.
-struct Unkov002_02113460Y {
-    Unkov002_02113460Y() {
-        mUnk_00 = 0;
-        mUnk_04 = 0;
-        mUnk_08 = 0;
-        mUnk_0c = 0;
+struct TexturePalette {
+    TexturePalette() {
+        mFormat = 0;
+        mVramKey = 0;
+        mData = 0;
+        mSize = 0;
         mUnk_10 = 0;
         mUnk_12 = 0;
-        mUnk_14 = 0;
+        mOwnsVram = 0;
     }
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mFormat;
+    /* 04 */ s32 mVramKey;
+    /* 08 */ void *mData;
+    /* 0c */ s32 mSize;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mOwnsVram;
 };
 
-struct Unk0200c988B {
-    Unk0200c988B();
+struct PalettePoolBlock {
+    PalettePoolBlock();
 
-    /* 000 */ struct Unkov002_02113460Y mUnk_00[0x40];
-    /* 600 */ struct Unk0200c988B *mUnk_600;
-    /* 604 */ struct Unk0200c988B *mUnk_604;
-    /* 608 */ u32 mUnk_608[2];
+    /* 000 */ struct TexturePalette mSlots[0x40];
+    /* 600 */ struct PalettePoolBlock *mNext;
+    /* 604 */ struct PalettePoolBlock *mPrev;
+    /* 608 */ u32 mUsedMask[2];
 };
 
-struct Unk0200c6a8 {
-    void func_0200c6a4();
-    void func_0200c6a8();
-    void func_0200c6c0(s32 a1);
+struct TexVramManagerWork {
+    void NopTexVramManagerWork();
+    void ComputeWorkSize();
+    void InitManager(s32 a1);
     /* 000 */ u8 pad_00[0x200];
-    /* 200 */ s32 mUnk_200;
+    /* 200 */ s32 mWorkSize;
 };
 
-struct Unk0200cd78 {
-    void func_0200cd78();
-    void func_0200cd90();
-    void func_0200cd94(s32 a1);
+struct PlttVramManagerWork {
+    void ComputeWorkSize();
+    void NopPlttVramManagerWork();
+    void InitManager(s32 a1);
     /* 000 */ u8 pad_00[0x200];
-    /* 200 */ s32 mUnk_200;
+    /* 200 */ s32 mWorkSize;
 };
 
 struct Unk02013568Y;
 
 // A command list together with its buffer.
-struct Unk0200cdd8 : public CommandListWriter {
-    void func_0200cdd8();
-    void func_0200cdec();
-    void func_0200ce0c(s32 a1);
+struct CommandListBuffer : public CommandListWriter {
+    void InitWriter();
+    void Finish();
+    void Send(s32 a1);
     void func_02013568(struct Unk02013568Y *a1, class CCellData *a2, s32 a3);
-    /* 14 */ u32 *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 14 */ u32 *mBuffer;
+    /* 18 */ s32 mBufferSize;
+    /* 1c */ s32 mListSize;
 };
 
-extern struct Unkov002_02113460Y *data_020ab224;
+extern struct TexturePalette *gWhitePalette;
 
-void func_0200c704(struct Unk0200c6a8 *a0);
-void func_0200c710(struct Unkov002_02113460Y *a0, NNSG2dPaletteData *a1);
-void func_0200c738(struct Unkov002_02113460Y *a0, void *a1, s32 a2, s32 a3, s32 a4);
-void func_0200cd74(void *a0);
-void func_0200cdcc(struct Unk0200cd78 *a0);
+void SumTexVramBlockSizesWrapper(TexVramManagerWork *work);
+void SetPaletteData(struct TexturePalette *palette, NNSG2dPaletteData *plttData);
+void LoadPaletteVram(struct TexturePalette *palette, PlttVramManagerWork *work, s32 useTransferTask, s32 vramKey,
+                     s32 a4);
+void NopDestructPlttVramManagerWork(PlttVramManagerWork *work);
+void SumPlttVramBlockSizesWrapper(PlttVramManagerWork *work);

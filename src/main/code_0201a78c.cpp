@@ -67,24 +67,24 @@ void CMenuButton::func_v4() {
     if (mUnk_04 == 0) {
         return;
     }
-    Unk0200b91c *d = mUnk_2c->mUnk_2c == 0 ? data_020aa7d4 : &data_020aa7d4[1];
+    OamBuffer *d = mUnk_2c->mUnk_2c == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1];
     Unk020031acB sp0(mUnk_14 << 0xc, mUnk_18 << 0xc);
     s32 m = reg_GX_DISPCNT & 0x300010;
-    mUnk_34.func_0200b95c(m, d, &sp0);
+    mUnk_34.DrawToOamBuffer(m, d, &sp0);
 }
 
 void CMenuButton::func_v8(s32 a1, s32 a2) {}
 
 void CMenuButton::func_0201a940(s32 a1, s32 a2) {
     mUnk_34.mUnk_00 = mUnk_2c->mUnk_3c[a1];
-    mUnk_34.func_0200b888(a2, 0x1000, 0);
+    mUnk_34.SetAnimation(a2, 0x1000, 0);
 }
 
 void CMenuButton::func_0201a96c(s32 a1) {
     if (a1 == mUnk_34.mUnk_08) {
         return;
     }
-    mUnk_34.func_0200b888(a1, 0x1000, 0);
+    mUnk_34.SetAnimation(a1, 0x1000, 0);
 }
 
 void CMenuButton::func_0201a990(s32 a1, s32 a2) {

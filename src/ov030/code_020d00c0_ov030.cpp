@@ -113,16 +113,16 @@ void CSignMemoScene::func_v3() {
 void CSignMemoScene::func_v16() {
     class CRenderer *v1;
 
-    v1 = &data_020ab4a0;
+    v1 = &gRenderer;
     G3X_Reset();
-    v1->func_0200ce88();
-    v1->func_0200cee4(&mUnk_14->mUnk_04);
+    v1->Reset();
+    v1->SetCamera(&mUnk_14->mUnk_04);
     func_ov030_020d06d8(mUnk_14);
     if (mUnk_10) {
         mUnk_10->func_v3();
     }
-    v1->func_0200cf88();
-    v1->func_0200cef8();
+    v1->SetupMatrices();
+    v1->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

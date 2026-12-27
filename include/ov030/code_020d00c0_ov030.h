@@ -24,7 +24,7 @@ public:
     void func_ov030_020d0790();
     s32 func_ov030_020d08a8(s32 a1);
 
-    /* 04 */ struct Unk0200d080 mUnk_04;
+    /* 04 */ struct Camera mUnk_04;
     /* 18 */ CActorDataManage mUnk_18;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;

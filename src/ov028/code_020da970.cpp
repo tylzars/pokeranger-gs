@@ -110,7 +110,7 @@ void CDemoWave::func_v5() {
     if (data_ov028_020dd700->mUnk_65c != 0) {
         return;
     }
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CDemoWave::func_v2(s32 a1, Unk020031ac *a2) {
@@ -128,11 +128,11 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
     if (!v1) {
         return;
     }
-    struct Unkov002_02113460Y *v2 = v1->mUnk_40;
-    reg_G3_TEXPLTT_BASE = ((u32) (v2->mUnk_04 << 0x10) >> 0xd) >> 4 - (v2->mUnk_00 == 2);
+    struct TexturePalette *v2 = v1->mUnk_40;
+    reg_G3_TEXPLTT_BASE = ((u32) (v2->mVramKey << 0x10) >> 0xd) >> 4 - (v2->mFormat == 2);
     CTexture *v4 = mUnk_8dc->mUnk_3c;
-    reg_G3_TEXIMAGE_PARAM = (u16) v4->mUnk_0c & -0xe0000001 | (v4->mUnk_04 << 0x1a) | 0x40000000 |
-                            (v4->mUnk_20 << 0x14) | (v4->mUnk_24 << 0x17) | 0x30000;
+    reg_G3_TEXIMAGE_PARAM = (u16) v4->mVramKey & -0xe0000001 | (v4->mFormat << 0x1a) | 0x40000000 |
+                            (v4->mWidthCode << 0x14) | (v4->mHeightCode << 0x17) | 0x30000;
     G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);
     G3_Color(0x7fff);
     s32 s, t, x, z, i, j;
@@ -153,6 +153,6 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
         G3_End();
     }
     if (a1) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }

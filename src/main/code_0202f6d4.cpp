@@ -112,8 +112,8 @@ void CEnvEfParamPrim::func_v7(void *a1) {
     if (v2) {
         mUnk_a0 = v2;
         mUnk_a4 = b1->mUnk_04;
-        mUnk_80 = 8 << mUnk_a0->mUnk_20;
-        mUnk_84 = 8 << mUnk_a0->mUnk_24;
+        mUnk_80 = 8 << mUnk_a0->mWidthCode;
+        mUnk_84 = 8 << mUnk_a0->mHeightCode;
     } else {
         mUnk_84 = 0x10;
         mUnk_80 = 0x10;
@@ -367,7 +367,7 @@ void CEnvEfParamPrim::func_v3(IDrawableListener *a1) {
         MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
     }
     if (a1 != 0) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }
 

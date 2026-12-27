@@ -115,11 +115,11 @@ void CCommuTextPrimitive::func_v6() {
     void *v5;
     void *v6;
 
-    v1 = mUnk_fc->mUnk_0c;
+    v1 = mUnk_fc->mVramKey;
     if (v1 != 0) {
         NNS_GfdDefaultFuncFreeTexVram(v1);
     }
-    v2 = mUnk_100->mUnk_04;
+    v2 = mUnk_100->mVramKey;
     if (v2 != 0) {
         NNS_GfdFreeLnkPlttVram(v2);
     }
@@ -223,7 +223,7 @@ s32 CCommuTextPrimitive::func_v2(s32 a1, struct Unk020031ac *a2) {
 }
 
 void CCommuTextPrimitive::func_ov002_02113020() {
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
@@ -255,7 +255,7 @@ void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CCommuTextPrimitive::func_v7(s32 a1, s32 a2) {

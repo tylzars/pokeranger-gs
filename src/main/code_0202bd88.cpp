@@ -438,7 +438,7 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
     if (v19 == 0) {
         return;
     }
-    v19->func_v0();
+    v19->OnDrawDone();
 }
 
 void CEnvEffectLenzFlare::func_0202ca08() {

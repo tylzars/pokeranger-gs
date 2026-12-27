@@ -52,9 +52,9 @@ static inline void func_ov028_020d7418_inline(struct Unkov028_020d7404B *a0, s16
 extern "C" void MTX_Identity44_(void *a0);
 
 s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *a2) {
-    struct Unk0200d080 *p2 = (struct Unk0200d080 *) a2;
+    struct Camera *p2 = (struct Camera *) a2;
     mUnk_10 = a1 + 1;
-    Unk020031ac v1 = p2->mUnk_00;
+    Unk020031ac v1 = p2->mPos;
     v1.mUnk_00 -= 0x80000;
     v1.mUnk_04 -= 0x60000;
     mUnk_14 = v1.mUnk_00 >> 12;
@@ -63,14 +63,14 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *a2) {
     G3_PushMtx();
     G3_Identity();
     G3_Translate(0x80000, 0x60000, mUnk_10);
-    if (p2->mUnk_10) {
-        G3_RotZ(p2->mUnk_08, p2->mUnk_0c);
+    if (p2->mAngle) {
+        G3_RotZ(p2->mSin, p2->mCos);
     }
     G3_Translate(-0x80000, -0x60000, 0);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Color(0x7fff);
-    v1.mUnk_00 = p2->mUnk_00.mUnk_00 - 0xa0000;
-    v1.mUnk_04 = p2->mUnk_00.mUnk_04 - 0x100000;
+    v1.mUnk_00 = p2->mPos.mUnk_00 - 0xa0000;
+    v1.mUnk_04 = p2->mPos.mUnk_04 - 0x100000;
     s16 x = v1.mUnk_00 >> 12;
     s16 y = v1.mUnk_04 >> 12;
     func_ov028_020d7418_inline(mUnk_0c, x, y);
@@ -117,7 +117,7 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     if (a1 == 0) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CDemoLargeBmpMapLayerPlane::func_ov028_020d76f0(s32 a1, s32 a2, s32 a3) {

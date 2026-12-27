@@ -332,7 +332,7 @@ void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
         s32 v9 = v1->mY << 0xc;
         spc.mUnk_00 = v1->mX << 0xc;
         spc.mUnk_04 = v9;
-        func_0200d114(&a1->mUnk_b0.mUnk_00.mUnk_00, &spc, (struct Unk020031ac *) &sp4);
+        ScreenToWorld(&a1->mUnk_b0.mUnk_00.mPos, &spc, (struct Unk020031ac *) &sp4);
         s32 x = sp4.mUnk_00;
         s32 y = sp4.mUnk_04;
         if (mUnk_14) {

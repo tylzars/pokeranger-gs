@@ -125,7 +125,7 @@ void CPlayerSelectScene::LoadResource() {
     data_020b617c.func_02021d6c(0x112);
     data_020b61b0.func_020224f0(0, 0x1e, 1);
     data_020b61b0.func_020224f0(1, 0x1e, 1);
-    data_020ab4a0.func_0200cee4(0);
+    gRenderer.SetCamera(0);
     data_020aa7a0.func_02009db0();
 }
 
@@ -316,11 +316,11 @@ s32 CPlayerSelectScene::func_v2() {
 
 void CPlayerSelectScene::func_v3() {
     G3X_Reset();
-    data_020ab4a0.func_0200ce88();
+    gRenderer.Reset();
     CActorManage::func_v3();
     data_020b4da4.func_0201dd18();
-    data_020ab4a0.func_0200cf88();
-    data_020ab4a0.func_0200cef8();
+    gRenderer.SetupMatrices();
+    gRenderer.Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

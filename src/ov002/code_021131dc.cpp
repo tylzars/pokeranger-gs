@@ -59,21 +59,21 @@
 
 void CCommuTextPrimitive::func_ov002_021131dc(struct Unkov002_021131dc *a1) {
     CTexture *v1 __attribute__((aligned(4)));
-    struct Unkov002_02113460Y *v2;
+    struct TexturePalette *v2;
     struct CommandListWriter sp14;
 
     InitCommandList(&sp14, mUnk_10, 0x20);
     AddCommandListColor(&sp14, a1->mUnk_20);
     v1 = a1->mUnk_00;
     if (v1) {
-        u32 format = (u32) (v1->mUnk_0c << 0x10) >> 0x10;
-        s32 height = v1->mUnk_24;
-        s32 width = v1->mUnk_20;
-        s32 address = v1->mUnk_04;
+        u32 format = (u32) (v1->mVramKey << 0x10) >> 0x10;
+        s32 height = v1->mHeightCode;
+        s32 width = v1->mWidthCode;
+        s32 address = v1->mFormat;
         AddCommandListTexImage(&sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, format << 3);
         v2 = a1->mUnk_04;
-        AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
-                                 v2->mUnk_00);
+        AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mVramKey << 0x10) >> 0x10) << 3),
+                                 v2->mFormat);
     } else {
         AddCommandListTexImage(&sp14, 0, 0, 0, 0, 0, 0, 0, 0);
     }
@@ -132,7 +132,7 @@ void CCommuTextPrimitive::func_ov002_02113460() {
     CTexture *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
-    Unkov002_02113460Y *v4;
+    TexturePalette *v4;
     NNSG2dCharacterData sp14;
     NNSG2dPaletteData sp4;
 
@@ -144,8 +144,8 @@ void CCommuTextPrimitive::func_ov002_02113460() {
     sp14.mCharacterFmt = 0;
     sp14.mSzByte = 0x400;
     sp14.mRawData = mUnk_904;
-    func_0200bbbc(v1, &sp14, 0);
-    v1->func_v2(&data_020ab014.mUnk_0c, 0, 0, 0);
+    SetTextureCharData(v1, &sp14, 0);
+    v1->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
     mUnk_fc = v1;
     for (v2 = 1; v2 < 0x10; v2++) {
         v3 = v2 % 3;
@@ -158,13 +158,13 @@ void CCommuTextPrimitive::func_ov002_02113460() {
         }
     }
     DC_FlushAll();
-    v4 = new Unkov002_02113460Y;
+    v4 = new TexturePalette;
     sp4.mFmt = 3;
     sp4.mExtendedPlt = 0;
     sp4.mSzByte = 0x20;
     sp4.mRawData = mUnk_1104;
-    func_0200c710(v4, &sp4);
-    func_0200c738(v4, &data_020ab234.mUnk_0c, 0, 0, 0);
+    SetPaletteData(v4, &sp4);
+    LoadPaletteVram(v4, &gPalettePool.mVramManagerWork, 0, 0, 0);
     mUnk_100 = v4;
     SumTexVramBlockSizes();
 }
@@ -218,7 +218,7 @@ void CCommuTextPrimitive::func_ov002_02113628(const void *a1) {
 }
 
 void CCommuTextPrimitive::func_ov002_02113778() {
-    NNS_GfdRegisterNewVramTransferTask(0, (u16) mUnk_fc->mUnk_0c << 3, &mUnk_904, 0x400);
+    NNS_GfdRegisterNewVramTransferTask(0, (u16) mUnk_fc->mVramKey << 3, &mUnk_904, 0x400);
 }
 
 void CCommuTextPrimitive::func_v10(struct Unk020031ac a1) {
@@ -244,7 +244,7 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 
     v2.mUnk_00 = a1;
     v2.mUnk_04 = a2;
-    func_0200d140(&data_ov002_021260e0->mUnk_b0.mUnk_00.mUnk_00, &v2, &v1);
+    WorldToScreen(&data_ov002_021260e0->mUnk_b0.mUnk_00.mPos, &v2, &v1);
     mUnk_2de0.mUnk_10 = func_0205adb4(v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
     switch (mUnk_2de0.mUnk_10) {
         case 2:

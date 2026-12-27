@@ -116,7 +116,7 @@ public:
     /* 38 */ Unk02010668 *mUnk_38;
 };
 
-struct Unk0200c6a8;
+struct TexVramManagerWork;
 struct UnkStruct_020f8854;
 struct Unk02010668;
 
@@ -568,7 +568,7 @@ struct UnkStruct_020d3894 {
     void func_ov002_020d3bc8();
     void func_ov002_020d3be8(s32 a1, s32 a2, s32 a3);
 
-    /* 00 */ Unk0200d080 mUnk_00;
+    /* 00 */ Camera mUnk_00;
     /* 14 */ CActor *mUnk_14;
     /* 18 */ struct Unk020031ac mUnk_18;
     /* 20 */ s32 mUnk_20;

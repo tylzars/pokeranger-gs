@@ -199,7 +199,7 @@ void MessagePrinter::ClearBoxAndIcons(s32 color) {
     box = mCanvasBox;
     box->mCharCanvas.mVtable->mPClear(&box->mCharCanvas, color);
     for (i = 0; i < 4; i++) {
-        mIconCells[i].func_0200b8f8();
+        mIconCells[i].ClearCell();
     }
 }
 

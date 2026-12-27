@@ -39,7 +39,7 @@ static inline BOOL func_ov003_020ed44c_inline(struct UnkStruct_0200ab40 *a0) {
 }
 
 static inline void func_ov003_020ed44c_inline2(struct UnkStruct_0200ab40 *a0) {
-    DC_FlushRange(a0->mUnk_00.func_0200d2e4(), a0->mUnk_00.func_0200d2f8());
+    DC_FlushRange(a0->mUnk_00.GetRawData(), a0->mUnk_00.GetDataSize());
 }
 
 s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
@@ -88,22 +88,22 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
         s32 k = i * 0xc0;
         func_ov003_020ed44c_inline2(&g->mUnk_04);
         g->mUnk_04.func_0200ac1c(0, 0, a + k, 0);
-        DC_FlushRange(g->mUnk_04.mUnk_1c.func_0200d3f4(), 0x20);
+        DC_FlushRange(g->mUnk_04.mUnk_1c.GetRawData(), 0x20);
         g->mUnk_04.func_0200aca8(0, 0, (e + i) * 0x20, 0x20);
         g->mUnk_04.func_0200abe0();
         g->mUnk_04.func_0200abec();
         g->mUnk_7c.mUnk_00 = &g->mUnk_04;
-        g->mUnk_7c.func_0200b888(0, 0x1000, 0);
+        g->mUnk_7c.SetAnimation(0, 0x1000, 0);
         func_ov003_020ed44c_inline2(&g->mUnk_104);
         g->mUnk_104.func_0200ac1c(0, 0, b + k, 0);
-        ((s32(*)(...)) DC_FlushRange)(g->mUnk_104.mUnk_1c.func_0200d3f4(), 0x20);
+        ((s32(*)(...)) DC_FlushRange)(g->mUnk_104.mUnk_1c.GetRawData(), 0x20);
         g->mUnk_104.func_0200aca8(0, 0, f * 0x20, 0x40);
         g->mUnk_104.func_0200abe0();
         g->mUnk_104.func_0200abec();
         g->mUnk_17c.mUnk_00 = &g->mUnk_104;
-        g->mUnk_17c.func_0200b888(0, 0x1000, 0);
+        g->mUnk_17c.SetAnimation(0, 0x1000, 0);
         g->mUnk_204.mUnk_00 = &mUnk_08;
-        g->mUnk_204.func_0200b888(0, 0x1000, 0);
+        g->mUnk_204.SetAnimation(0, 0x1000, 0);
         struct Unk02010668 *h = data_ov003_0211e4dc.func_0200e61c(0x1000162, 0xf, 0x45);
         for (s32 j = 0; j < 2; j++) {
             g->mUnk_2a4[j].func_02010668(h, 0);

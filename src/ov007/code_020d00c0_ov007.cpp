@@ -576,9 +576,9 @@ void CSignScene::func_ov007_020d1554() {
 void CSignScene::func_v3() {
     CActorManage *v1;
 
-    data_020ab4a0.func_0200ce88();
+    gRenderer.Reset();
     G3X_Reset();
-    data_020ab4a0.func_0200cf88();
+    gRenderer.SetupMatrices();
     G3_PushMtx();
     v1 = &mUnk_5a24;
     v1->func_v3();
@@ -586,8 +586,8 @@ void CSignScene::func_v3() {
     mUnk_3558.func_020182e8();
     data_020b4da4.func_0201dd18();
     data_020b7b38.func_02041d28();
-    data_020ab4a0.func_0200cf7c();
-    data_020ab4a0.func_0200d018();
+    gRenderer.DrawWrapper();
+    gRenderer.NopRenderer();
     G3_PopMtx(1);
     reg_G3_SWAP_BUFFERS = 1;
 }

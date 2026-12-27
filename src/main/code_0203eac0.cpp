@@ -149,7 +149,7 @@ void CFieldCaptureLine::func_0203ed2c() {
     if (mUnk_c08 < 2) {
         return;
     }
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CFieldCaptureLine::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -171,8 +171,8 @@ static inline CTextureBase *func_0203ed84_inline(struct Unk02010668 *a0, u32 a1)
     return 0;
 }
 
-static inline u32 func_0203ed84_inline2(struct Unkov002_02113460Y *a0) {
-    return (u16) a0->mUnk_04 << 3;
+static inline u32 func_0203ed84_inline2(struct TexturePalette *a0) {
+    return (u16) a0->mVramKey << 3;
 }
 
 static inline void func_0203ed84_inline5(u32 a0, s32 a1) {
@@ -203,9 +203,9 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
         v1[mUnk_c08 - 1] = v1[mUnk_c08 - 2];
         v7 = mUnk_c20;
         v3 = func_0203ed84_inline(v7, 0);
-        struct Unkov002_02113460Y *palette = v7->mUnk_18.mUnk_00;
-        reg_G3_TEXIMAGE_PARAM = ((u16) v3->mUnk_0c & ~0xe0000000) | (v3->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
-        func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mUnk_c24 << 5), palette->mUnk_00);
+        struct TexturePalette *palette = v7->mUnk_18.mUnk_00;
+        reg_G3_TEXIMAGE_PARAM = ((u16) v3->mVramKey & ~0xe0000000) | (v3->mFormat << 0x1a) | 0x230000 | 0x61000000;
+        func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mUnk_c24 << 5), palette->mFormat);
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
         G3_Color(mUnk_c14);
         G3_Begin(3);
@@ -230,7 +230,7 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
         G3_End();
     }
     if (a1) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }
 

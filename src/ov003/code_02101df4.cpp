@@ -137,7 +137,7 @@ void CSkyColorFilter::func_ov003_02101ef8() {
     if ((mUnk_0c & 1) == 0) {
         return;
     }
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CSkyColorFilter::func_v2(s32 a1, Unk020031ac *a2) {
@@ -164,5 +164,5 @@ void CSkyColorFilter::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }

@@ -123,7 +123,7 @@ void CDemoCloud::func_v5() {
     if (data_ov028_020dd700->mUnk_65c != 1) {
         return;
     }
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CDemoCloud::func_v2(s32 a1, Unk020031ac *a2) {
@@ -144,11 +144,11 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_MtxMode(1);
     struct Unkov028_020d59a0Z *v2 = mUnk_10d0;
     if (v2) {
-        struct Unkov002_02113460Y *v3 = v2->mUnk_40;
-        reg_G3_TEXPLTT_BASE = (u32) ((u16) v3->mUnk_04 << 3) >> (4 - (v3->mUnk_00 == 2));
+        struct TexturePalette *v3 = v2->mUnk_40;
+        reg_G3_TEXPLTT_BASE = (u32) ((u16) v3->mVramKey << 3) >> (4 - (v3->mFormat == 2));
         CTexture *v6 = mUnk_10d0->mUnk_3c;
-        reg_G3_TEXIMAGE_PARAM = (u16) v6->mUnk_0c & ~0xe0000000 | (v6->mUnk_04 << 0x1a) | 0x40000000 |
-                                (v6->mUnk_20 << 0x14) | (v6->mUnk_24 << 0x17) | 0x30000 | 0x20000000;
+        reg_G3_TEXIMAGE_PARAM = (u16) v6->mVramKey & ~0xe0000000 | (v6->mFormat << 0x1a) | 0x40000000 |
+                                (v6->mWidthCode << 0x14) | (v6->mHeightCode << 0x17) | 0x30000 | 0x20000000;
         G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);
         G3_Color(0x7fff);
         s32 u = 0;
@@ -168,6 +168,6 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_Identity();
     G3_MtxMode(1);
     if (a1) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }

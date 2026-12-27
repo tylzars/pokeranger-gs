@@ -52,165 +52,165 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-CRenderer data_020ab4a0;
-Unk0200d07c data_020ab48c;
+CRenderer gRenderer;
+CameraHolder gDefaultCamera;
 
-void CRenderer::func_0200ce64() {
-    mUnk_14 = &data_020ab48c.mUnk_00;
-    mUnk_0c = 1;
-    func_0200ce88();
+void CRenderer::Init() {
+    mCamera = &gDefaultCamera.mCamera;
+    mIsChainDone = TRUE;
+    Reset();
 }
 
-void func_0200ce84(void *a0) {}
+void NopReleaseRenderer(void *renderer) {}
 
-class CRenderer *CRenderer::func_0200ce88() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_10 = 0;
+class CRenderer *CRenderer::Reset() {
+    mFirstDrawable = NULL;
+    mChainDrawable = NULL;
+    mChainMatrixIndex = 0;
     return this;
 }
 
-void CRenderer::func_0200ce9c(CDrawable *a1) {
-    CDrawable *v1;
-    CDrawable *v2;
+void CRenderer::AddDrawable(CDrawable *drawable) {
+    CDrawable *next;
+    CDrawable *prev;
 
-    v1 = mUnk_04;
-    v2 = 0;
-    if (v1) {
-        for (; v1;) {
-            if (v1->mUnk_04 > a1->mUnk_04) {
+    next = mFirstDrawable;
+    prev = NULL;
+    if (next) {
+        for (; next;) {
+            if (next->mUnk_04 > drawable->mUnk_04) {
                 break;
             }
-            v2 = v1;
-            v1 = v1->mUnk_08;
+            prev = next;
+            next = next->mUnk_08;
         }
     }
-    a1->mUnk_08 = v1;
-    if (!v2) {
-        mUnk_04 = a1;
+    drawable->mUnk_08 = next;
+    if (!prev) {
+        mFirstDrawable = drawable;
     } else {
-        v2->mUnk_08 = a1;
+        prev->mUnk_08 = drawable;
     }
 }
 
-void CRenderer::func_0200cee4(struct Unk0200d080 *a1) {
-    if (!a1) {
-        a1 = &data_020ab48c.mUnk_00;
+void CRenderer::SetCamera(struct Camera *camera) {
+    if (!camera) {
+        camera = &gDefaultCamera.mCamera;
     }
-    mUnk_14 = a1;
+    mCamera = camera;
 }
 
-void CRenderer::func_0200cef8() {
-    CDrawable *v2;
-    CDrawable *v3;
-    CDrawable *v4;
+void CRenderer::Draw() {
+    CDrawable *drawable;
+    CDrawable *current;
+    CDrawable *drawn;
 
-    if (!mUnk_04) {
+    if (!mFirstDrawable) {
         return;
     }
-    s32 v1 = 0;
-    reg_G3_MTX_PUSH = v1;
-    for (v2 = mUnk_04; v2; v2 = v2->mUnk_08) {
-        v3 = v2;
-        v1 += v3->func_v2(v1, (struct Unk020031ac *) mUnk_14);
-        v4 = v2;
-        v4->func_v3(0);
+    s32 matrixIndex = 0;
+    reg_G3_MTX_PUSH = matrixIndex;
+    for (drawable = mFirstDrawable; drawable; drawable = drawable->mUnk_08) {
+        current = drawable;
+        matrixIndex += current->func_v2(matrixIndex, (struct Unk020031ac *) mCamera);
+        drawn = drawable;
+        drawn->func_v3(NULL);
     }
     G3_PopMtx(1);
 }
 
-void CRenderer::func_0200cf7c() {
-    func_0200cef8();
+void CRenderer::DrawWrapper() {
+    Draw();
 }
 
-void CRenderer::func_0200cf88() {
-    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
+void CRenderer::SetupMatrices() {
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, NULL);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    func_0200d0a8(mUnk_14);
+    MultCameraViewMatrix(mCamera);
     reg_G3_MTX_STORE = 0;
 }
 
-void CRenderer::func_0200d018() {}
+void CRenderer::NopRenderer() {}
 
-void CRenderer::func_v0() {
-    struct Unk0200d01cB *v1;
-    struct Unk0200d01cB *v2;
+void CRenderer::OnDrawDone() {
+    struct DrawableView *next;
+    struct DrawableView *drawable;
 
-    v1 = mUnk_08->mUnk_08;
-    mUnk_08 = v1;
-    if (!v1) {
-        mUnk_0c = 1;
+    next = mChainDrawable->mNext;
+    mChainDrawable = next;
+    if (!next) {
+        mIsChainDone = TRUE;
         return;
     }
-    mUnk_10 = mUnk_10 - v1->mUnk_00->mUnk_08(v1, mUnk_10, mUnk_14);
-    v2 = mUnk_08;
-    v2->mUnk_00->mUnk_0c(v2, this);
+    mChainMatrixIndex = mChainMatrixIndex - next->mFuncs->mUnk_08(next, mChainMatrixIndex, mCamera);
+    drawable = mChainDrawable;
+    drawable->mFuncs->mUnk_0c(drawable, this);
 }
 
 CRenderer::~CRenderer() {}
 
-Unk0200d07c::~Unk0200d07c() {}
+CameraHolder::~CameraHolder() {}
 
-Unk0200d080::Unk0200d080() {
-    mUnk_00.mUnk_00 = 0x80000;
-    mUnk_00.mUnk_04 = 0x60000;
-    mUnk_08 = 0;
-    mUnk_0c = 0x1000;
-    mUnk_10 = 0;
+Camera::Camera() {
+    mPos.mUnk_00 = 0x80000;
+    mPos.mUnk_04 = 0x60000;
+    mSin = 0;
+    mCos = 0x1000;
+    mAngle = 0;
 }
 
-void func_0200d0a8(struct Unk0200d080 *a0) {
-    s32 v1;
+void MultCameraViewMatrix(struct Camera *camera) {
+    s32 posY;
 
     G3_Translate(0x80, 0x60, 0);
-    if (a0->mUnk_10 != 0) {
-        G3_RotZ(a0->mUnk_08, a0->mUnk_0c);
+    if (camera->mAngle != 0) {
+        G3_RotZ(camera->mSin, camera->mCos);
     }
-    v1 = a0->mUnk_00.mUnk_04 >> 0xc;
-    G3_Translate(-(a0->mUnk_00.mUnk_00 >> 0xc), -v1, 0);
+    posY = camera->mPos.mUnk_04 >> 0xc;
+    G3_Translate(-(camera->mPos.mUnk_00 >> 0xc), -posY, 0);
 }
 
-void func_0200d114(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2) {
-    a2->mUnk_00 = a1->mUnk_00 + a0->mUnk_00 - 0x80000;
-    a2->mUnk_04 = a1->mUnk_04 + a0->mUnk_04 - 0x60000;
+void ScreenToWorld(struct Unk020031ac *cameraPos, struct Unk020031ac *screenPos, struct Unk020031ac *worldPos) {
+    worldPos->mUnk_00 = screenPos->mUnk_00 + cameraPos->mUnk_00 - 0x80000;
+    worldPos->mUnk_04 = screenPos->mUnk_04 + cameraPos->mUnk_04 - 0x60000;
 }
 
-void func_0200d140(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2) {
-    a2->mUnk_00 = a1->mUnk_00 - a0->mUnk_00 + 0x80000;
-    a2->mUnk_04 = a1->mUnk_04 - a0->mUnk_04 + 0x60000;
+void WorldToScreen(struct Unk020031ac *cameraPos, struct Unk020031ac *worldPos, struct Unk020031ac *screenPos) {
+    screenPos->mUnk_00 = worldPos->mUnk_00 - cameraPos->mUnk_00 + 0x80000;
+    screenPos->mUnk_04 = worldPos->mUnk_04 - cameraPos->mUnk_04 + 0x60000;
 }
 
-s32 func_0200d16c(struct Unk020031ac *a0, struct Unk020031ac *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    struct Unk020031ac b0;
+BOOL IsSquareOnScreen(struct Unk020031ac *cameraPos, struct Unk020031ac *worldPos, s32 halfSize) {
+    s32 x;
+    s32 y;
+    struct Unk020031ac screenPos;
 
-    func_0200d140(a0, a1, &b0);
-    v1 = b0.mUnk_00;
-    v2 = b0.mUnk_04;
-    if (v1 + a2 < 0) {
-        return 0;
+    WorldToScreen(cameraPos, worldPos, &screenPos);
+    x = screenPos.mUnk_00;
+    y = screenPos.mUnk_04;
+    if (x + halfSize < 0) {
+        return FALSE;
     }
-    if (v1 - a2 >= 0x100000) {
-        return 0;
+    if (x - halfSize >= 0x100000) {
+        return FALSE;
     }
-    if (v2 + a2 < 0) {
-        return 0;
+    if (y + halfSize < 0) {
+        return FALSE;
     }
-    return v2 - a2 < 0xc0000;
+    return y - halfSize < 0xc0000;
 }
 
-void Unk0200d080::func_0200d1d4(u16 a1) {
-    s32 v1;
+void Camera::SetAngle(u16 angle) {
+    s32 index;
 
-    mUnk_10 = a1;
-    v1 = a1 >> 4;
-    mUnk_08 = FX_SinCosTable_[v1 << 1];
-    mUnk_0c = FX_SinCosTable_[(v1 << 1) + 1];
+    mAngle = angle;
+    index = angle >> 4;
+    mSin = FX_SinCosTable_[index << 1];
+    mCos = FX_SinCosTable_[(index << 1) + 1];
 }
 
-void func_0200d208(NNSG2dCharacterData *a0) {
-    a0->mRawData = (void *) ((s32) a0->mRawData + (s32) a0);
+void NNS_G2dUnpackNCG(NNSG2dCharacterData *charData) {
+    charData->mRawData = (void *) ((s32) charData->mRawData + (s32) charData);
 }

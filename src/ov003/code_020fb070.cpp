@@ -205,7 +205,7 @@ void CCaptureResultState::func_ov003_020fb4a8() {
     mUnk_10.func_0200abe0();
     mUnk_10.func_0200abec();
     mUnk_88.mUnk_00 = &mUnk_10;
-    mUnk_88.func_0200b888(0, 0x1000, 0);
+    mUnk_88.SetAnimation(0, 0x1000, 0);
     if (((data_ov003_0211e224))->func_ov003_020d4088() == 0) {
         func_020097c4(1, 0, 0);
     }
@@ -256,7 +256,7 @@ static inline s32 GetObjCharVramMode(void) {
 
 void CCaptureResultState::func_v3() {
     struct Unkov003_020fb6d0Z sp0;
-    struct Unk0200b91c *pD = data_020aa7d4;
+    struct OamBuffer *pD = gScreenOamBuffers;
 
     if (mUnk_04 < 2) {
         return;
@@ -266,7 +266,7 @@ void CCaptureResultState::func_v3() {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    mUnk_88.func_0200b95c(GetObjCharVramMode(), pD, &sp0);
+    mUnk_88.DrawToOamBuffer(GetObjCharVramMode(), pD, &sp0);
 }
 
 CCaptureResultState::~CCaptureResultState() {}

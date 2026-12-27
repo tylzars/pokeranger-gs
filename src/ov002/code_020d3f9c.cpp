@@ -166,24 +166,24 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     mUnk_2348 = AllocMemory(0x67800, 4);
     mUnk_234c = new CFieldPokemon[7];
     mUnk_2350 = new CFieldPartyNpc[2];
-    mUnk_235c = data_020ab014.func_0200c14c(0xc00, 0, 1);
-    mUnk_2360 = data_020ab014.func_0200c14c(0xc00, 0, 1);
-    mUnk_2364 = data_020ab014.func_0200c14c(0x5400, 0, 1);
+    mUnk_235c = gTexturePool.CreateVramBlock(0xc00, 0, 1);
+    mUnk_2360 = gTexturePool.CreateVramBlock(0xc00, 0, 1);
+    mUnk_2364 = gTexturePool.CreateVramBlock(0x5400, 0, 1);
     mUnk_2368 = new CTextureVramBlock[7];
     {
-        u32 e = (mUnk_2364->mUnk_0c & 0xffff) << 3;
+        u32 e = (mUnk_2364->mVramKey & 0xffff) << 3;
 
         s32 i;
         s32 f;
 
         for (i = 0, f = 0; i < 7; f += 0xc00, i++) {
-            mUnk_2368[i].func_0200be4c(0xc00, 0);
-            mUnk_2368[i].func_v2(&data_020ab014.mUnk_0c, 0, (u16) ((f + e) >> 3) | 0xc00000, 0xc00);
+            mUnk_2368[i].SetSize(0xc00, 0);
+            mUnk_2368[i].SetupVram(&gTexturePool.mVramManagerWork, 0, (u16) ((f + e) >> 3) | 0xc00000, 0xc00);
         }
     }
     mUnk_236c = (CTextureVramBlock **) AllocMemory(8, 4);
     for (s32 i = 0; i < 2; i++) {
-        mUnk_236c[i] = data_020ab014.func_0200c14c(0xc00, 0, 1);
+        mUnk_236c[i] = gTexturePool.CreateVramBlock(0xc00, 0, 1);
     }
     mUnk_2370 = (struct Unk0200bb78 **) AllocMemory(0xf000, 4);
     mUnk_2374 = (struct Unk0200bb78 **) AllocMemory(0x9000, 4);
@@ -262,7 +262,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
             CTextureVramBlock *e = func_ov002_020da3fc(6);
 
             mUnk_128->mUnk_824 =
-                mUnk_1dfc.func_0200e724(0x18dd, 1, 5, func_ov002_020da130(6), 0x15800, e->mUnk_0c, 0x1800, 0, 0);
+                mUnk_1dfc.func_0200e724(0x18dd, 1, 5, func_ov002_020da130(6), 0x15800, e->mVramKey, 0x1800, 0, 0);
         }
     }
     {
@@ -437,7 +437,7 @@ void CFieldContext::func_v3() {
     }
     if (mUnk_236c) {
         for (v7 = 0; v7 < 2; v7++) {
-            data_020ab014.func_0200c37c(mUnk_236c[v7]);
+            gTexturePool.DeleteTexture(mUnk_236c[v7]);
         }
         v8 = mUnk_236c;
         if (v8) {
@@ -450,9 +450,9 @@ void CFieldContext::func_v3() {
         delete[] v9;
         mUnk_2368 = 0;
     }
-    data_020ab014.func_0200c37c(mUnk_2364);
-    data_020ab014.func_0200c37c(mUnk_2360);
-    data_020ab014.func_0200c37c(mUnk_235c);
+    gTexturePool.DeleteTexture(mUnk_2364);
+    gTexturePool.DeleteTexture(mUnk_2360);
+    gTexturePool.DeleteTexture(mUnk_235c);
     v10 = mUnk_2350;
     if (v10) {
         delete[] v10;
@@ -693,8 +693,7 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
             data_020b6468.func_020232c8(a1);
         }
         if (mUnk_22b8 != 0xa) {
-            mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00.mUnk_00 - 0x80000,
-                                     mUnk_b0.mUnk_00.mUnk_00.mUnk_04 - 0x60000);
+            mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mPos.mUnk_04 - 0x60000);
             v2 = mUnk_2184;
             v2->func_v0(a1);
         }
@@ -1195,7 +1194,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     mUnk_b0.mUnk_14 = func_v11(-1);
     mUnk_b0.mUnk_34 = 0;
     mUnk_b0.func_ov002_020d3894(0);
-    mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mUnk_00.mUnk_04 - 0x60000);
+    mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mPos.mUnk_04 - 0x60000);
     if (a->mUnk_74 == 1) {
         data_020b6468.func_02023608(4, 0);
         data_020b6468.func_020261c8(0xe8, 1, 0);
@@ -1636,8 +1635,8 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     } else if (mUnk_1f48 != NULL) {
         mUnk_1f48->func_ov002_021068a8(5, 0, 1, 1);
     }
-    func_0200c704(&data_020ab014.mUnk_0c);
-    func_0200cdcc(&data_020ab234.mUnk_0c);
+    SumTexVramBlockSizesWrapper(&gTexturePool.mVramManagerWork);
+    SumPlttVramBlockSizesWrapper(&gPalettePool.mVramManagerWork);
 }
 
 void CFieldTargetObject::func_v6() {

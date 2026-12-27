@@ -113,7 +113,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 mUnk_1c.func_0200abe0();
                 mUnk_1c.func_0200abec();
                 mUnk_94.mUnk_00 = &mUnk_1c;
-                mUnk_94.func_0200b888(0, 0x1000, 0);
+                mUnk_94.SetAnimation(0, 0x1000, 0);
                 mUnk_08 = data_020aa770.func_0200910c(0x10000e9);
                 data_020b617c.func_0202208c(0x15a);
                 func_ov003_020fb8a8_inline(2);
@@ -223,7 +223,7 @@ s32 CCaptureAddBrowserState::func_v2() {
 
 void CCaptureAddBrowserState::func_v3() {
     struct Unkov003_020fb6d0Z sp0;
-    struct Unk0200b91c *pD = data_020aa7d4;
+    struct OamBuffer *pD = gScreenOamBuffers;
 
     if (mUnk_04 < 3) {
         return;
@@ -233,7 +233,7 @@ void CCaptureAddBrowserState::func_v3() {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    mUnk_94.func_0200b95c(GetObjCharVramMode(), pD, &sp0);
+    mUnk_94.DrawToOamBuffer(GetObjCharVramMode(), pD, &sp0);
 }
 
 CCaptureAddBrowserState::~CCaptureAddBrowserState() {}

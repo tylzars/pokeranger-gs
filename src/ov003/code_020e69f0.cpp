@@ -79,7 +79,7 @@ static inline void func_ov003_020e69f0_inline(struct CommandListWriter *a0, s32 
 
 void func_ov003_020e69f0(void) {
     CTexture *v2;
-    struct Unkov002_02113460Y *v3;
+    struct TexturePalette *v3;
     s32 v4;
     struct CommandListWriter sp14 __attribute__((aligned(4)));
 
@@ -87,14 +87,14 @@ void func_ov003_020e69f0(void) {
     CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
     v1->Load(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
     v1->Load(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
-    data_ov003_0211e57c.mUnk_04 = (&data_020ab014)->func_0200bff4(data_ov003_0211e5bc.mUnk_18, 0, 1);
-    data_ov003_0211e57c.mUnk_08 = data_020ab234.func_0200c9e4(data_ov003_0211e5a0.mUnk_18, 1);
+    data_ov003_0211e57c.mUnk_04 = (&gTexturePool)->CreateTexture(data_ov003_0211e5bc.mUnk_18, 0, 1);
+    data_ov003_0211e57c.mUnk_08 = gPalettePool.CreatePalette(data_ov003_0211e5a0.mUnk_18, 1);
     InitCommandList(&sp14, data_ov003_0211e5d8, 0x80);
     v2 = data_ov003_0211e57c.mUnk_04;
-    func_ov003_020e69f0_inline(&sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
-                               (u16) v2->mUnk_0c * 0x8);
+    func_ov003_020e69f0_inline(&sp14, v2->mFormat, 1, v2->mWidthCode, v2->mHeightCode, 0, 0, v2->mUnk_08,
+                               (u16) v2->mVramKey * 0x8);
     v3 = data_ov003_0211e57c.mUnk_08;
-    AddCommandListTexPalette(&sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
+    AddCommandListTexPalette(&sp14, (u16) v3->mVramKey * 0x8, v3->mFormat);
     AddCommandListBegin(&sp14, 1);
     AddCommandListColor(&sp14, 0x7fff);
     AddCommandListTexCoord(&sp14, 0, 0);
@@ -113,11 +113,11 @@ void func_ov003_020e69f0(void) {
 
 void func_ov003_020e6be4(void) {
     CTexture *v1;
-    struct Unkov002_02113460Y *v2;
+    struct TexturePalette *v2;
 
     v1 = data_ov003_0211e57c.mUnk_04;
     if (v1 != 0) {
-        data_020ab014.func_0200c37c(v1);
+        gTexturePool.DeleteTexture(v1);
         data_ov003_0211e5bc.Unload();
         data_ov003_0211e57c.mUnk_04 = 0;
     }
@@ -125,7 +125,7 @@ void func_ov003_020e6be4(void) {
     if (v2 == 0) {
         return;
     }
-    data_020ab234.func_0200cbb0(v2);
+    gPalettePool.DeletePalette(v2);
     data_ov003_0211e5a0.Unload();
     data_ov003_0211e57c.mUnk_08 = 0;
 }

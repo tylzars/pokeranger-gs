@@ -62,8 +62,8 @@ void CEnvEffectStormEdge::func_v7(void *p) {
     mUnk_a4 = (a1->mUnk_04);
     mUnk_ec = MATH_Rand16_i(&gRandContext, 0x20) << 11;
     mUnk_70 = 0;
-    mUnk_80 = 8 << v1->mUnk_20;
-    mUnk_84 = 8 << v1->mUnk_24;
+    mUnk_80 = 8 << v1->mWidthCode;
+    mUnk_84 = 8 << v1->mHeightCode;
     v3 = a1->mUnk_0c;
     mUnk_f0 = (UnkS16x2 *) (a1->mUnk_08);
     v4 = a1->mUnk_0c;
@@ -127,7 +127,7 @@ void CEnvEffectStormEdge::func_0202ea08() {
     v1 = mUnk_a4;
     AddCommandListTexPalette(&sp18, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
     v2 = mUnk_a0;
-    AddCommandListTexImage(&sp18, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 3, 0, 1, (u16) v2->mUnk_0c << 3);
+    AddCommandListTexImage(&sp18, v2->mFormat, 1, v2->mWidthCode, v2->mHeightCode, 3, 0, 1, (u16) v2->mVramKey << 3);
     AddCommandListBegin(&sp18, 3);
     AddCommandListTexCoord(&sp18, 0, 0);
     v3 = (((s64) (mUnk_84 << 0xc) << 0xc) / (mUnk_f4 / 2));
@@ -206,7 +206,7 @@ void CEnvEffectStormEdge::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CEnvEffectStormEdge::func_0202ed8c(s32 a1, struct Unk0202ed8c *a2) {

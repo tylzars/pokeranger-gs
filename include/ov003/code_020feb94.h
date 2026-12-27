@@ -81,7 +81,7 @@ class CCaptureContext;
 class CCapturePokemon;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
-struct Unk0200d080;
+struct Camera;
 class CStaffrollContext;
 struct Unkov003_020ffa44;
 class CSkyContext;
@@ -148,7 +148,7 @@ struct Unkov003_02122cd8 {
     void func_ov003_02100378(s32 a1, s32 a2, struct Vec3 *a3);
 
     /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unk0200d080 mUnk_04;
+    /* 004 */ struct Camera mUnk_04;
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 mUnk_20;

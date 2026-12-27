@@ -31,10 +31,10 @@
 #include "ov002/code_02112bc8.h"
 #include "unk_virtuals.h"
 
-Unk020ab014 data_020ab014;
-CTexture *data_020ab004;
+TexturePool gTexturePool;
+CTexture *gRampTexture;
 
-u8 data_020a2368[512] = {
+u8 gRampTexels[512] = {
     0,    0, 0,    0, 0,    0, 0,    0, 0,    0, 0,    0, 0,    0, 0,    0, 9,    0, 9,    0, 9,    0, 9,    0, 9,    0,
     9,    0, 9,    0, 9,    0, 0x11, 0, 0x11, 0, 0x11, 0, 0x11, 0, 0x11, 0, 0x11, 0, 0x11, 0, 0x11, 0, 0x19, 0, 0x19, 0,
     0x19, 0, 0x19, 0, 0x19, 0, 0x19, 0, 0x19, 0, 0x19, 0, 0x21, 0, 0x21, 0, 0x21, 0, 0x21, 0, 0x21, 0, 0x21, 0, 0x21, 0,
@@ -56,98 +56,98 @@ u8 data_020a2368[512] = {
     0xe9, 0, 0xe9, 0, 0xe9, 0, 0xe9, 0, 0xe9, 0, 0xe9, 0, 0xf1, 0, 0xf1, 0, 0xf1, 0, 0xf1, 0, 0xf1, 0, 0xf1, 0, 0xf1, 0,
     0xf1, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0};
 
-Unk020ab014::Unk020ab014() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c.mUnk_200 = 0;
+TexturePool::TexturePool() {
+    mFirstBlock = NULL;
+    mBlocks = NULL;
+    mUsedBlockMask = 0;
+    mVramManagerWork.mWorkSize = 0;
 }
 
-Unk020ab014::~Unk020ab014() {
-    mUnk_0c.func_0200c6a4();
-    mUnk_08 = 0;
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+TexturePool::~TexturePool() {
+    mVramManagerWork.NopTexVramManagerWork();
+    mUsedBlockMask = 0;
+    if (mBlocks != NULL) {
+        delete[] mBlocks;
+        mBlocks = NULL;
     }
-    mUnk_00 = 0;
+    mFirstBlock = NULL;
 }
 
-void Unk020ab014::func_0200bf90(s32 a1) {
-    mUnk_0c.func_0200c6a8();
-    mUnk_0c.func_0200c6c0(a1);
+void TexturePool::InitVramManager(s32 banks) {
+    mVramManagerWork.ComputeWorkSize();
+    mVramManagerWork.InitManager(banks);
 }
 
-void Unk020ab014::func_0200bfb4() {
-    mUnk_08 = 0;
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+void TexturePool::Release() {
+    mUsedBlockMask = 0;
+    if (mBlocks != NULL) {
+        delete[] mBlocks;
+        mBlocks = NULL;
     }
-    mUnk_00 = 0;
-    data_020ab004 = 0;
+    mFirstBlock = NULL;
+    gRampTexture = 0;
 }
 
-CTexture *Unk020ab014::func_0200bff4(NNSG2dCharacterData *a1, s32 a2, s32 a3) {
-    CTexture *v1;
-    CTexture *v2;
-    void *p;
+CTexture *TexturePool::CreateTexture(NNSG2dCharacterData *charData, s32 a2, s32 isUpload) {
+    CTexture *texture;
+    CTexture *newTexture;
+    void *slot;
 
-    v1 = 0;
-    if (a1 != 0 && (p = func_0200c1f8((s32) a1, a2, a3))) {
-        v2 = new (p) CTexture;
-        v1 = v2;
-        func_0200bbbc(v2, a1, a2);
-        if (a3 != 0) {
-            func_0200c4c4(v2, 0, 0, 0);
+    texture = NULL;
+    if (charData != NULL && (slot = AllocSlot((s32) charData, a2, isUpload))) {
+        newTexture = new (slot) CTexture;
+        texture = newTexture;
+        SetTextureCharData(newTexture, charData, a2);
+        if (isUpload != 0) {
+            SetupTextureVram(newTexture, 0, 0, 0);
         }
     }
-    return v1;
+    return texture;
 }
 
-CTexture1D *Unk020ab014::func_0200c0a4(NNSG2dCharacterData *a1, s32 a2, s32 a3) {
-    CTexture1D *v1;
-    CTexture1D *v2;
-    void *p;
+CTexture1D *TexturePool::CreateTexture1D(NNSG2dCharacterData *charData, s32 a2, s32 isUpload) {
+    CTexture1D *texture;
+    CTexture1D *newTexture;
+    void *slot;
 
-    v1 = 0;
-    if (a1 != 0 && (p = func_0200c1f8((s32) a1, a2, a3))) {
-        v2 = new (p) CTexture1D;
-        v1 = v2;
-        func_0200bd90(v2, a1, a2);
-        if (a3 != 0) {
-            func_0200c4c4(v2, 0, 0, 0);
+    texture = NULL;
+    if (charData != NULL && (slot = AllocSlot((s32) charData, a2, isUpload))) {
+        newTexture = new (slot) CTexture1D;
+        texture = newTexture;
+        SetTexture1DCharData(newTexture, charData, a2);
+        if (isUpload != 0) {
+            SetupTextureVram(newTexture, 0, 0, 0);
         }
     }
-    return v1;
+    return texture;
 }
 
-CTextureVramBlock *Unk020ab014::func_0200c14c(s32 a1, s32 a2, s32 a3) {
-    CTextureVramBlock *v1;
-    CTextureVramBlock *v2;
-    void *p;
+CTextureVramBlock *TexturePool::CreateVramBlock(s32 size, s32 a2, s32 isAlloc) {
+    CTextureVramBlock *result;
+    CTextureVramBlock *vramBlock;
+    void *slot;
 
-    v1 = 0;
-    if (a1 != 0 && (p = func_0200c1f8(a1, a2, a3)) != 0) {
-        v2 = new (p) CTextureVramBlock;
-        v1 = v2;
-        v2->func_0200be4c(a1, a2);
-        if (a3 != 0) {
-            func_0200c4c4(v2, 0, 0, 0);
+    result = 0;
+    if (size != 0 && (slot = AllocSlot(size, a2, isAlloc)) != NULL) {
+        vramBlock = new (slot) CTextureVramBlock;
+        result = vramBlock;
+        vramBlock->SetSize(size, a2);
+        if (isAlloc != 0) {
+            SetupTextureVram(vramBlock, 0, 0, 0);
         }
     }
-    return v1;
+    return result;
 }
 
-static inline void *func_0200c1f8_inline(struct Unk0200c638 *b) {
+static inline void *AllocSlot_inline(struct TexturePoolBlock *b) {
     for (s32 i = 0; i < 2; i++) {
-        u32 free = ~b->mUnk_a08[i];
+        u32 free = ~b->mUsedMask[i];
         if (free != 0) {
             u32 bit = 1;
-            struct Unk0200c1f8I *p = &b->mUnk_00[i * 32];
+            struct TextureSlot *p = &b->mSlots[i * 32];
             while (free != 0) {
                 if ((free & 1) != 0) {
-                    b->mUnk_a08[i] |= bit;
+                    b->mUsedMask[i] |= bit;
                     return p;
                 }
                 free >>= 1;
@@ -156,171 +156,171 @@ static inline void *func_0200c1f8_inline(struct Unk0200c638 *b) {
             }
         }
     }
-    return 0;
+    return NULL;
 }
-static inline struct Unk0200c638 *func_0200c1f8_inline2(struct Unk020ab014 *a0) {
-    struct Unk0200c638 *n = 0;
+static inline struct TexturePoolBlock *AllocSlot_inline2(struct TexturePool *a0) {
+    struct TexturePoolBlock *n = NULL;
     for (s32 i = 0; i < 4; i++) {
-        if ((a0->mUnk_08 & (1 << i)) == 0) {
-            n = &a0->mUnk_04[i];
-            a0->mUnk_08 |= 1 << i;
+        if ((a0->mUsedBlockMask & (1 << i)) == 0) {
+            n = &a0->mBlocks[i];
+            a0->mUsedBlockMask |= 1 << i;
             break;
         }
     }
     return n;
 }
-void *Unk020ab014::func_0200c1f8(s32 a1, s32 a2, s32 a3) {
-    void *r = 0;
-    for (struct Unk0200c638 *b = mUnk_00; b != 0; b = b->mUnk_a00) {
-        r = func_0200c1f8_inline(b);
-        if (r != 0) {
+void *TexturePool::AllocSlot(s32 a1, s32 a2, s32 a3) {
+    void *slot = NULL;
+    for (struct TexturePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
+        slot = AllocSlot_inline(block);
+        if (slot != NULL) {
             break;
         }
     }
-    if (r == 0) {
-        struct Unk0200c638 *n = func_0200c1f8_inline2(this);
-        if (n != 0) {
-            n->mUnk_a00 = mUnk_00;
-            if (mUnk_00 != 0) {
-                mUnk_00->mUnk_a04 = n;
+    if (slot == NULL) {
+        struct TexturePoolBlock *newBlock = AllocSlot_inline2(this);
+        if (newBlock != NULL) {
+            newBlock->mNext = mFirstBlock;
+            if (mFirstBlock != NULL) {
+                mFirstBlock->mPrev = newBlock;
             }
-            mUnk_00 = n;
+            mFirstBlock = newBlock;
         }
-        if (n != 0) {
-            r = func_0200c1f8_inline(n);
+        if (newBlock != NULL) {
+            slot = AllocSlot_inline(newBlock);
         }
     }
-    return r;
+    return slot;
 }
 
-static inline s32 func_0200c37c_inline(struct Unk0200c638 *b, struct Unk0200c1f8I *p) {
-    if ((u32) p >= (u32) b && p < (b->mUnk_00 + 0x40)) {
-        s32 i = p - b->mUnk_00;
-        b->mUnk_a08[i >> 5] &= ~(1 << (i & 0x1f));
+static inline s32 DeleteTexture_inline(struct TexturePoolBlock *b, struct TextureSlot *p) {
+    if ((u32) p >= (u32) b && p < (b->mSlots + 0x40)) {
+        s32 i = p - b->mSlots;
+        b->mUsedMask[i >> 5] &= ~(1 << (i & 0x1f));
         return 1;
     }
     return 0;
 }
-static inline s32 func_0200c37c_inline2(struct Unk0200c638 *b) {
+static inline s32 DeleteTexture_inline2(struct TexturePoolBlock *b) {
     for (s32 i = 0; i < 2; i++) {
-        if (b->mUnk_a08[i] != 0) {
+        if (b->mUsedMask[i] != 0) {
             return 0;
         }
     }
     return 1;
 }
-static inline void func_0200c37c_inline3(struct Unk020ab014 *a0, struct Unk0200c638 *b) {
-    struct Unk0200c638 *p = b->mUnk_a04;
-    struct Unk0200c638 *n = b->mUnk_a00;
-    if (p != 0) {
-        p->mUnk_a00 = n;
+static inline void DeleteTexture_inline3(struct TexturePool *a0, struct TexturePoolBlock *b) {
+    struct TexturePoolBlock *p = b->mPrev;
+    struct TexturePoolBlock *n = b->mNext;
+    if (p != NULL) {
+        p->mNext = n;
     }
-    if (n != 0) {
-        n->mUnk_a04 = p;
+    if (n != NULL) {
+        n->mPrev = p;
     }
-    if (b == a0->mUnk_00) {
-        a0->mUnk_00 = n;
+    if (b == a0->mFirstBlock) {
+        a0->mFirstBlock = n;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (&a0->mUnk_04[i] == b) {
-            a0->mUnk_08 &= ~(1 << i);
+        if (&a0->mBlocks[i] == b) {
+            a0->mUsedBlockMask &= ~(1 << i);
             break;
         }
     }
 }
-s32 Unk020ab014::func_0200c37c(CTextureBase *a1) {
-    s32 r = 0;
-    CTextureBase *v1 = a1;
-    func_0200c4f4(v1);
-    if (a1 != 0) {
-        for (struct Unk0200c638 *b = mUnk_00; b != 0; b = b->mUnk_a00) {
-            if (func_0200c37c_inline(b, (struct Unk0200c1f8I *) a1)) {
-                v1->~CTextureBase();
-                r = 1;
-                if (func_0200c37c_inline2(b) && b != 0) {
-                    func_0200c37c_inline3(this, b);
+BOOL TexturePool::DeleteTexture(CTextureBase *handle) {
+    BOOL result = 0;
+    CTextureBase *texture = handle;
+    FreeTextureVram(texture);
+    if (handle != 0) {
+        for (struct TexturePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
+            if (DeleteTexture_inline(block, (struct TextureSlot *) handle)) {
+                texture->~CTextureBase();
+                result = TRUE;
+                if (DeleteTexture_inline2(block) && block != NULL) {
+                    DeleteTexture_inline3(this, block);
                 }
                 break;
             }
         }
     }
-    return r;
+    return result;
 }
 
-void Unk020ab014::func_0200c4c4(CTextureBase *a1, s32 a2, s32 a3, s32 a4) {
-    if (!a1) {
+void TexturePool::SetupTextureVram(CTextureBase *texture, s32 useTransferTask, s32 vramKey, s32 a4) {
+    if (!texture) {
         return;
     }
-    a1->func_v2(&mUnk_0c, a2, a3, a4);
+    texture->SetupVram(&mVramManagerWork, useTransferTask, vramKey, a4);
 }
 
-void Unk020ab014::func_0200c4f4(CTextureBase *a1) {
-    s32 key;
+void TexturePool::FreeTextureVram(CTextureBase *texture) {
+    s32 vramKey;
 
-    if (!a1 || (key = a1->mUnk_0c) == 0) {
+    if (!texture || (vramKey = texture->mVramKey) == 0) {
         return;
     }
-    if (a1->mUnk_1c != 0) {
-        NNS_GfdDefaultFuncFreeTexVram(key);
+    if (texture->mOwnsVram != 0) {
+        NNS_GfdDefaultFuncFreeTexVram(vramKey);
     }
-    a1->mUnk_0c = 0;
+    texture->mVramKey = 0;
 }
 
-void Unk020ab014::func_0200c530() {
-    struct Unk0200c638 *v1;
+void TexturePool::NopWalkBlocks() {
+    struct TexturePoolBlock *block;
 
-    v1 = mUnk_00;
-    if (v1 == 0) {
+    block = mFirstBlock;
+    if (block == NULL) {
         return;
     }
     do {
-        v1 = v1->mUnk_a00;
-    } while (v1 != 0);
+        block = block->mNext;
+    } while (block != NULL);
 }
 
-extern u8 data_020a2368[];
+extern u8 gRampTexels[];
 
-void Unk020ab014::func_0200c54c(s32 a1) {
-    s32 v2;
-    NNSG2dCharacterData sp4;
+void TexturePool::Init(s32 banks) {
+    s32 prevHeap;
+    NNSG2dCharacterData charData;
 
-    GX_SetBankForTex(a1);
-    mUnk_0c.func_0200c6c0(a1);
-    mUnk_08 = 0;
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+    GX_SetBankForTex(banks);
+    mVramManagerWork.InitManager(banks);
+    mUsedBlockMask = 0;
+    if (mBlocks != NULL) {
+        delete[] mBlocks;
+        mBlocks = NULL;
     }
-    mUnk_00 = 0;
-    v2 = GetCurrentHeap();
+    mFirstBlock = NULL;
+    prevHeap = GetCurrentHeap();
     SetCurrentHeap(0);
-    mUnk_04 = new Unk0200c638[4];
-    SetCurrentHeap(v2);
-    mUnk_00 = mUnk_04;
-    mUnk_08 = 1;
-    sp4.mPixelFmt = 6;
-    sp4.mRawData = data_020a2368;
-    sp4.mSzByte = 0x200;
-    sp4.mW = 0;
-    sp4.mMappingType = 0;
-    sp4.mCharacterFmt = 0;
-    sp4.mH = 2;
-    (*&data_020ab004) = func_0200bff4(&sp4, 1, 1);
+    mBlocks = new TexturePoolBlock[4];
+    SetCurrentHeap(prevHeap);
+    mFirstBlock = mBlocks;
+    mUsedBlockMask = 1;
+    charData.mPixelFmt = 6;
+    charData.mRawData = gRampTexels;
+    charData.mSzByte = 0x200;
+    charData.mW = 0;
+    charData.mMappingType = 0;
+    charData.mCharacterFmt = 0;
+    charData.mH = 2;
+    (*&gRampTexture) = CreateTexture(&charData, 1, 1);
 }
 
-Unk0200c638::Unk0200c638() {
-    mUnk_a00 = 0;
-    mUnk_a04 = 0;
-    MI_CpuFill8(mUnk_a08, 0, 8);
+TexturePoolBlock::TexturePoolBlock() {
+    mNext = NULL;
+    mPrev = NULL;
+    MI_CpuFill8(mUsedMask, 0, 8);
 }
 
-void Unk020ab014::func_0200c664() {
-    CTexture *v1;
+void TexturePool::DeleteRampTexture() {
+    CTexture *texture;
 
-    v1 = data_020ab004;
-    if (v1 == 0) {
+    texture = gRampTexture;
+    if (texture == 0) {
         return;
     }
-    func_0200c37c(v1);
-    data_020ab004 = 0;
+    DeleteTexture(texture);
+    gRampTexture = 0;
 }

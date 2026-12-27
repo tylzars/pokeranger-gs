@@ -75,7 +75,7 @@ void func_0200987c(s32 a0, const void *a1, s32 a2, s32 a3) {
     data_020a2144.mObj[a0](a1, a2, a3);
 }
 
-void func_020098a0(s32 a0, struct Unk0200b91c *a1, s32 a2, s32 a3) {
+void func_020098a0(s32 a0, struct OamBuffer *a1, s32 a2, s32 a3) {
     data_020a2144.mOam[a0](a1, a2, a3);
 }
 
@@ -127,8 +127,8 @@ void UnkStruct_02009df8::func_0200998c() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
     mUnk_00 = OS_AllocFromArenaLo((OSArenaId) 4, 0xc00, 4);
     NNS_GfdInitVramTransferManager(mUnk_00, 0xc0);
-    data_020ab014.func_0200bf90(0xf);
-    data_020ab234.func_0200c840(0x40);
+    gTexturePool.InitVramManager(0xf);
+    gPalettePool.InitVramManager(0x40);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
@@ -260,9 +260,9 @@ void UnkStruct_02009df8::func_02009db0() {
 }
 
 void UnkStruct_02009df8::func_02009dd0(s32 a1) {
-    data_020ab014.func_0200c54c(a1);
+    gTexturePool.Init(a1);
 }
 
 void UnkStruct_02009df8::func_02009de4(s32 a1) {
-    data_020ab234.func_0200c8b0(a1);
+    gPalettePool.Init(a1);
 }

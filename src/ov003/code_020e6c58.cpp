@@ -86,7 +86,7 @@ void CCaptureStylerChargePoint::func_ov003_020e6c58(s32 a1) {
     } else if (a1 >= 2) {
         mUnk_18 = data_ov003_02119688[mUnk_1c];
     }
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -111,7 +111,7 @@ void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CCaptureDeltaChargePoint::func_ov003_020e6d94() {
@@ -122,7 +122,7 @@ void CCaptureDeltaChargePoint::func_ov003_020e6d94() {
     mUnk_14 = FX_SinCosTable_[(mUnk_1c >> 4) * 2];
     v1 = FX_SinCosTable_[(mUnk_1c >> 4) * 2 + 1];
     mUnk_18 = v1;
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CCaptureDeltaChargePoint::func_v2(s32 a1, Unk020031ac *a2) {
@@ -160,7 +160,7 @@ void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void UnkStruct_020dce30::func_ov003_020e6f5c(Unk02010668 *a1) {

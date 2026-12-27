@@ -76,8 +76,8 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
     s16 i = func_0203c828_inline(c);
     s32 e = mUnk_ec;
     s32 f = mUnk_f0;
-    s32 g = func_02033c38(mUnk_a0->mUnk_20);
-    s32 h = func_02033c38(mUnk_a0->mUnk_24);
+    s32 g = func_02033c38(mUnk_a0->mWidthCode);
+    s32 h = func_02033c38(mUnk_a0->mHeightCode);
     mUnk_28[1] = AllocMemory(i, 4);
     struct Unk0203d030B *d = a1->mUnk_48->mUnk_10;
     struct CommandListWriter b __attribute__((aligned(4)));
@@ -112,8 +112,8 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
     mUnk_154.mUnk_00 = p;
     mUnk_154.mUnk_18 = mUnk_ec;
     mUnk_154.mUnk_1c = mUnk_f0;
-    mUnk_154.mUnk_10 = func_02033c38(mUnk_a0->mUnk_20);
-    mUnk_154.mUnk_14 = func_02033c38(mUnk_a0->mUnk_24);
+    mUnk_154.mUnk_10 = func_02033c38(mUnk_a0->mWidthCode);
+    mUnk_154.mUnk_14 = func_02033c38(mUnk_a0->mHeightCode);
     mUnk_154.mUnk_58 = AllocMemory(p, 4);
     mUnk_154.mUnk_44 = a1->mUnk_48;
     s32 k = mUnk_154.mUnk_04 * sizeof(struct Unk0203d030B);
@@ -237,7 +237,7 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     G3_Translate(t0, t1, 0);
     MI_SendGXCommand(3, mUnk_154.mUnk_58, mUnk_3c[0]);
     if (a1) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
     mUnk_a8.mUnk_14 = v1;
     reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfef;

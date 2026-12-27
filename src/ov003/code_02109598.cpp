@@ -104,7 +104,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                 mUnk_18.func_0200abe0();
                 mUnk_18.func_0200abec();
                 mUnk_90->mUnk_00 = &mUnk_18;
-                mUnk_90->func_0200b888(0, 0x1000, 0);
+                mUnk_90->SetAnimation(0, 0x1000, 0);
                 mUnk_04 = data_020aa770.func_0200910c(0x10000e9);
                 data_020b617c.func_0202208c(0x15a);
                 func_ov003_02109744_inline(2);
@@ -210,14 +210,14 @@ void CSkyCaptureAddBrowserState::func_v4() {
 void CSkyCaptureAddBrowserState::func_v3() {
     COBJText *v1;
     struct Unk020031ac sp0;
-    Unk0200b91c *pD = data_020aa7d4;
+    OamBuffer *pD = gScreenOamBuffers;
 
     if (mUnk_10 == 0) {
         return;
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    mUnk_90->func_0200b95c(reg_GX_DISPCNT & 0x300010, pD, &sp0);
+    mUnk_90->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, pD, &sp0);
     v1 = mUnk_94;
     v1->ArrangeBox(0);
 }

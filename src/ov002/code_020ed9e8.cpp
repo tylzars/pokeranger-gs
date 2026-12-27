@@ -355,7 +355,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
         (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
         struct Unk020031ac v1;
 
-        func_0200d140(&a1->mUnk_b0.mUnk_00.mUnk_00, func_v11(), &v1);
+        WorldToScreen(&a1->mUnk_b0.mUnk_00.mPos, func_v11(), &v1);
         struct UnkS32x4 v3 = mUnk_7f4;
         v3.mUnk_00 += v1.mUnk_00;
         v3.mUnk_04 += v1.mUnk_04;

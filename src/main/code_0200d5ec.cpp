@@ -108,8 +108,8 @@ void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     data_020aa7a0.func_02009aa0();
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa7d4->func_0200b9f8(0);
-    data_020aa7d4[1].func_0200b9f8(1);
+    gScreenOamBuffers->Init(0);
+    gScreenOamBuffers[1].Init(1);
     gTouchInput.Init(1);
     func_02021678(&data_020b6160);
     mUnk_97f8 = 0;
@@ -258,8 +258,8 @@ void CGameSystem::func_0200dc70() {
         self->mUnk_97f0->func_0200e320();
     }
     data_020b61b0.func_020224ac(1);
-    data_020aa7d4->func_0200badc();
-    data_020aa7d4[1].func_0200badc();
+    gScreenOamBuffers->StoreCache();
+    gScreenOamBuffers[1].StoreCache();
     self->mUnk_97f0->func_0200e348();
     if (self->mUnk_97fc.mUnk_00_1) {
         self->mUnk_97fc.mUnk_00_2 = 1;
@@ -271,15 +271,15 @@ void CGameSystem::func_0200dc70() {
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
-        data_020aa7d4->func_0200baa8();
-        data_020aa7d4[1].func_0200baa8();
+        gScreenOamBuffers->Upload();
+        gScreenOamBuffers[1].Upload();
     }
     v5 = self->mUnk_97f8;
     if (v5 == 0) {
         self->mUnk_97f0->func_0200e370(v5);
         self->mUnk_97f0->func_0200e398();
-        data_020aa7d4->func_0200ba24(0);
-        data_020aa7d4[1].func_0200ba24(0);
+        gScreenOamBuffers->Clear(0);
+        gScreenOamBuffers[1].Clear(0);
     }
     data_020b617c.func_02021840();
 }
@@ -310,8 +310,8 @@ void func_0200dec4(void) {
     while (TRUE) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
-        data_020aa7d4->func_0200baa8();
-        data_020aa7d4[1].func_0200baa8();
+        gScreenOamBuffers->Upload();
+        gScreenOamBuffers[1].Upload();
         OS_SleepThread(0);
     }
 }

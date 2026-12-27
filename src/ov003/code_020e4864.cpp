@@ -1047,7 +1047,7 @@ s32 CCaptureStylerLine::func_ov003_020e6070(struct Unk020031ac *a1) {
 }
 
 void func_ov003_020e60dc(CCaptureStylerLine *a0) {
-    data_020ab4a0.func_0200ce9c(a0);
+    gRenderer.AddDrawable(a0);
 }
 
 s32 CCaptureStylerLine::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -1073,7 +1073,7 @@ void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
 
     if (CLineBase::mUnk_08 < 2) {
         if (a1 != 0) {
-            a1->func_v0();
+            a1->OnDrawDone();
         }
         return;
     }
@@ -1099,7 +1099,7 @@ void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
             break;
     }
     if (a1 != 0) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }
 

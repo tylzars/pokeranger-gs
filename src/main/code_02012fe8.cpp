@@ -110,10 +110,10 @@ static inline void func_02013018_inline6(struct CommandListWriter *a0) {
     }
 }
 
-s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02113460Y *a2, struct Unk0200cdd8 *a3,
+s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct TexturePalette *a2, struct CommandListBuffer *a3,
                   s32 a4, s32 *a5) {
     if (a0 != NULL && a3 != NULL) {
-        a3->func_0200cdd8();
+        a3->InitWriter();
         if (a1 == NULL) {
             AddCommandListTexImage(a3, 0, 0, 0, 0, 0, 0, 1, 0);
         }
@@ -157,13 +157,13 @@ s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02
 
             if (a1 != NULL) {
                 u32 addr;
-                s32 base = a1->mUnk_0c;
+                s32 base = a1->mVramKey;
 
                 if (a4 != 0) {
                     u32 size = w * h;
 
                     addr = offset + ((u16) base << 3);
-                    if (a1->mUnk_04 == 3) {
+                    if (a1->mFormat == 3) {
                         size >>= 1;
                     }
                     offset += size;
@@ -171,11 +171,11 @@ s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02
                     addr = (oam.b.mUnk_04_0 + (oam.b.mUnk_04_10 << 10)) << 5;
                     addr += (u16) base << 3;
                 }
-                AddCommandListTexImage(a3, a1->mUnk_04, 0, func_02013018_inline5(w), func_02013018_inline5(h), 0, 0, 1,
+                AddCommandListTexImage(a3, a1->mFormat, 0, func_02013018_inline5(w), func_02013018_inline5(h), 0, 0, 1,
                                        addr);
                 if (a2 != NULL) {
-                    AddCommandListTexPalette(a3, (((oam.a.mAttr2 & 0xf000) >> 12) << 5) + ((u16) a2->mUnk_04 << 3),
-                                             a1->mUnk_04);
+                    AddCommandListTexPalette(a3, (((oam.a.mAttr2 & 0xf000) >> 12) << 5) + ((u16) a2->mVramKey << 3),
+                                             a1->mFormat);
                 }
             }
             AddCommandListBegin(a3, 1);
@@ -196,7 +196,7 @@ s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02
             px = x + w;
             py = y;
         }
-        a3->func_0200cdec();
+        a3->Finish();
         s32 end = (s32) a3->mCurrent;
         if ((end & 3) != 0) {
             end = (s32) a3->mNextWord;
@@ -206,7 +206,7 @@ s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02
     return 0;
 }
 
-void Unk0200cdd8::func_02013568(Unk02013568Y *a1, CCellData *a2, s32 a3) {
+void CommandListBuffer::func_02013568(Unk02013568Y *a1, CCellData *a2, s32 a3) {
     s32 v10;
     s32 v9;
     s32 v8;
@@ -217,7 +217,7 @@ void Unk0200cdd8::func_02013568(Unk02013568Y *a1, CCellData *a2, s32 a3) {
     u32 *v1;
     s32 v2;
 
-    v1 = mUnk_14 + 4;
+    v1 = mBuffer + 4;
     v2 = 0;
     v3 = a2->mUnk_08;
     v4 = a1->mUnk_0c << 0x10;
@@ -235,7 +235,7 @@ void Unk0200cdd8::func_02013568(Unk02013568Y *a1, CCellData *a2, s32 a3) {
             v1 += v6 == 0 ? 0x10 : 0xf;
         }
     }
-    DC_StoreRange(mUnk_14, mUnk_18);
+    DC_StoreRange(mBuffer, mBufferSize);
 }
 
 CCellData *CCellData::func_0201366c(u16 *a1) {
@@ -273,12 +273,12 @@ s32 Unk020136c4::func_020136c4(CTextureBase *a1, struct Unk0200beb4 *a2) {
     v1 = 0;
     v2 = 0;
     v3 = mUnk_08;
-    v4 = (u8 *) a1->mUnk_10;
+    v4 = (u8 *) a1->mData;
     for (; v2 < mUnk_04; v2++) {
         v5 = *v3;
         v3++;
         v6 = (v5 >> 0xc) + 5;
-        a2->func_0200beb4(v4 + ((u32) (v5 << 0x14) >> 0xf), 1 << v6, v1);
+        a2->TransferToVram(v4 + ((u32) (v5 << 0x14) >> 0xf), 1 << v6, v1);
         v1 += 1 << v6;
     }
     return 1;

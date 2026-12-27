@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk0200cdd8;
+struct CommandListBuffer;
 class CDLChainProcessor;
 
 struct DLChainEntry {
     /* 0 */ s32 mKind;
-    /* 4 */ struct Unk0200cdd8 *mList;
+    /* 4 */ struct CommandListBuffer *mList;
     /* 8 */ s32 pad_08[1];
     /* c */ s32 mCallbackArg;
 };
@@ -16,5 +16,5 @@ struct DLChainCallback {
     /* 0 */ s32 (**mFuncs)(...);
 };
 
-void SendDisplayList(struct Unk0200cdd8 *list, s32 callbackArg, s32 offset, s32 useFast);
+void SendDisplayList(struct CommandListBuffer *list, s32 callbackArg, s32 offset, s32 useFast);
 void NotifyDisplayListSent(s32 (***listener)(...));

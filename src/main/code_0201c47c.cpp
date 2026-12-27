@@ -328,8 +328,8 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
         mUnk_8b8 = v20;
         if (v20 == 0) {
             data_020b617c.func_0201cfa4_se(mUnk_3d8, 0x24, 0xf5, 0x14f);
-            mUnk_780[0].func_0200b874(0);
-            mUnk_780[1].func_0200b874(2);
+            mUnk_780[0].SetCell(0);
+            mUnk_780[1].SetCell(2);
             mUnk_8a8 = 2;
         }
     } else if (v3 == 2) {
@@ -342,7 +342,7 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
             mUnk_8b0 = 1;
             mUnk_8b8 = 5;
             mUnk_8ac = 0x14;
-            mUnk_780[0].func_0200b874(1);
+            mUnk_780[0].SetCell(1);
         } else if (v8 == 0 && (u16) (v1->mPressed & 2) != 0) {
             if (mUnk_3c0 == 1) {
                 data_020b617c.func_0201cfa4_se(mUnk_3d8, 6, 0xe4, 0x173);
@@ -351,15 +351,15 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
             mUnk_8b0 = 2;
             mUnk_8b8 = 5;
             mUnk_8ac = 0x14;
-            mUnk_780[1].func_0200b874(3);
+            mUnk_780[1].SetCell(3);
         } else if (v2->mPressed != 0) {
             v15 = v2->mX;
             if (v15 < 0x68 && (v17 = v2->mY) >= 0x40 && v17 < 0x80) {
                 mUnk_8b4 = 1;
-                mUnk_780[0].func_0200b874(1);
+                mUnk_780[0].SetCell(1);
             } else if (v15 >= 0x98 && v15 < 0x100 && (v16 = v2->mY) >= 0x40 && v16 < 0x80) {
                 mUnk_8b4 = 2;
-                mUnk_780[1].func_0200b874(3);
+                mUnk_780[1].SetCell(3);
             }
         } else if (v8 != 0) {
             v9 = v2->mReleased;
@@ -384,8 +384,8 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
                     mUnk_8b4 = 0;
                 } else {
                     mUnk_8b4 = 0;
-                    mUnk_780[0].func_0200b874(0);
-                    mUnk_780[1].func_0200b874(2);
+                    mUnk_780[0].SetCell(0);
+                    mUnk_780[1].SetCell(2);
                 }
             }
         }
@@ -421,8 +421,8 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
                 if (mUnk_8b8 == 0) {
                     mUnk_8a0 = -0x68000;
                     mUnk_8a8 = 0;
-                    mUnk_780[0].func_0200b874(1);
-                    mUnk_780[1].func_0200b874(3);
+                    mUnk_780[0].SetCell(1);
+                    mUnk_780[1].SetCell(3);
                 } else {
                     mUnk_8a0 -= 0x14000;
                 }
@@ -432,8 +432,8 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
                 if (mUnk_8b8 == 0) {
                     mUnk_8a4 = 0x100000;
                     mUnk_8a8 = 0;
-                    mUnk_780[0].func_0200b874(1);
-                    mUnk_780[1].func_0200b874(3);
+                    mUnk_780[0].SetCell(1);
+                    mUnk_780[1].SetCell(3);
                 } else {
                     mUnk_8a4 += 0x14000;
                 }
@@ -614,16 +614,16 @@ void UnkStruct_0201c520::func_0201dad8() {
     mUnk_538 = 0xf1000;
     mUnk_53c = v2 << 0xc;
     if (mUnk_13b0 == 0) {
-        mUnk_4b0.func_0200b888(4, 0x1000, 0);
+        mUnk_4b0.SetAnimation(4, 0x1000, 0);
     }
     mUnk_8a0 = -0x68000;
     mUnk_8a4 = 0x100000;
     mUnk_890 = mUnk_8a0;
     mUnk_894 = 0x40000;
-    mUnk_780[0].func_0200b874(1);
+    mUnk_780[0].SetCell(1);
     mUnk_898 = mUnk_8a4;
     mUnk_89c = 0x40000;
-    mUnk_780[1].func_0200b874(3);
+    mUnk_780[1].SetCell(3);
     v3 = mUnk_3b0;
     if (v3 != 1 && mUnk_3b4 == 0) {
         func_0201de40(0, 0x1b, 0x20, 5, 0, 0);
@@ -670,7 +670,7 @@ static inline s32 GetObjCharVramMode() {
     return reg_GX_DISPCNT & 0x300010;
 }
 void UnkStruct_0201c520::func_0201dd18() {
-    Unk0200b91c *v1;
+    OamBuffer *v1;
     s32 v4;
     s32 v5;
 
@@ -681,16 +681,16 @@ void UnkStruct_0201c520::func_0201dd18() {
     if (mUnk_3d4 == 0) {
         return;
     }
-    v1 = data_020aa7d4;
+    v1 = gScreenOamBuffers;
     if (mUnk_8a8 != 0) {
-        mUnk_780[0].func_0200b95c(GetObjCharVramMode(), v1, &mUnk_890);
-        mUnk_780[1].func_0200b95c(GetObjCharVramMode(), v1, &mUnk_898);
+        mUnk_780[0].DrawToOamBuffer(GetObjCharVramMode(), v1, &mUnk_890);
+        mUnk_780[1].DrawToOamBuffer(GetObjCharVramMode(), v1, &mUnk_898);
     }
     struct Unk020031ac *v2 = &mUnk_760[0];
     CG2DCell *v3 = &mUnk_540[0];
     v4 = 0;
     for (; v4 < 4; v4++) {
-        v3->func_0200b95c(GetObjCharVramMode(), v1, v2);
+        v3->DrawToOamBuffer(GetObjCharVramMode(), v1, v2);
         v2++;
         v3++;
     }
@@ -706,7 +706,7 @@ void UnkStruct_0201c520::func_0201dd18() {
             return;
         }
     }
-    mUnk_4b0.func_0200b95c(GetObjCharVramMode(), v1, &mUnk_538);
+    mUnk_4b0.DrawToOamBuffer(GetObjCharVramMode(), v1, &mUnk_538);
 }
 
 void UnkStruct_0201c520::func_0201de40(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {

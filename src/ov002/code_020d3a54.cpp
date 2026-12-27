@@ -71,8 +71,8 @@ void UnkStruct_020d3894::func_ov002_020d3a54(struct Unk020031ac a1) {
             }
         }
     }
-    mUnk_00.mUnk_00.mUnk_00 = v3;
-    mUnk_00.mUnk_00.mUnk_04 = v8;
+    mUnk_00.mPos.mUnk_00 = v3;
+    mUnk_00.mPos.mUnk_04 = v8;
     mUnk_70.mUnk_00 = v3;
     mUnk_70.mUnk_04 = v8 + 0x8000;
 }
@@ -92,7 +92,7 @@ void UnkStruct_020d3894::func_ov002_020d3bc8() {
 }
 
 void UnkStruct_020d3894::func_ov002_020d3be8(s32 a1, s32 a2, s32 a3) {
-    mUnk_64 = mUnk_00.mUnk_10;
+    mUnk_64 = mUnk_00.mAngle;
     mUnk_66 = a2;
     mUnk_68 = a1;
     mUnk_6c = a3;

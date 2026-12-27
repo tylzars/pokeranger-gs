@@ -178,7 +178,7 @@ void Unkov025_020d1fc8::func_ov025_020d21f8(s32 a1, s32 a2, s32 a3) {
                             (mUnk_b0 << 2);
             break;
     }
-    mUnk_b0 = mUnk_b0 + (b0.mUnk_04.func_0200d2f8() + 0x3fff >> 0xe);
+    mUnk_b0 = mUnk_b0 + (b0.mUnk_04.GetDataSize() + 0x3fff >> 0xe);
     a1 &= 3;
     b0.mUnk_00 = a1 | (a3 << 2);
     b0.func_0200a910(0, 0, 0);

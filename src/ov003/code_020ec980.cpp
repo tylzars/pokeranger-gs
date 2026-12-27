@@ -125,16 +125,16 @@ void Unkov003_020ecb40::func_ov003_020ecba4(s32 a1) {
         }
         func_ov003_020ece40(v4 << 0xc, 0x94000);
     }
-    mUnk_204.func_0200b888(v1, 0x1000, 0);
+    mUnk_204.SetAnimation(v1, 0x1000, 0);
     mUnk_204.func_0200b2c0();
     v5 = mUnk_28c;
     if (v5 != 0) {
         if (v1 < 9) {
-            v5->func_0200b888(0xb, 0x1000, 0);
+            v5->SetAnimation(0xb, 0x1000, 0);
         } else if (v1 == 9) {
-            v5->func_0200b888(0xc, 0x1000, 0);
+            v5->SetAnimation(0xc, 0x1000, 0);
         } else {
-            v5->func_0200b888(0xd, 0x1000, 0);
+            v5->SetAnimation(0xd, 0x1000, 0);
         }
         mUnk_28c->func_0200b2c0();
     }
@@ -150,7 +150,7 @@ void Unkov003_020ecb40::func_ov003_020ecba4(s32 a1) {
 }
 
 void Unkov003_020ecb40::func_ov003_020ecd08() {
-    Unk0200b91c *v1;
+    OamBuffer *v1;
     s32 v2;
     CG2DCell *v3;
     s32 v4;
@@ -159,23 +159,23 @@ void Unkov003_020ecb40::func_ov003_020ecd08() {
     struct Unk020031ac sp8;
     struct Unk020031ac sp0;
 
-    v1 = data_020aa7d4;
+    v1 = gScreenOamBuffers;
     v2 = mUnk_294;
     sp10.mUnk_00 = mUnk_290;
     sp10.mUnk_04 = v2;
     v3 = mUnk_28c;
     if (v3 != 0) {
-        v3->func_0200b95c(GX_GetOBJVRamModeChar(), v1, &sp10);
+        v3->DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp10);
     }
     v4 = mUnk_294 + 0x3000;
     sp8.mUnk_00 = mUnk_290 + 0x3000;
     sp8.mUnk_04 = v4;
-    mUnk_7c.func_0200b95c(GX_GetOBJVRamModeChar(), v1, &sp8);
+    mUnk_7c.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp8);
     v5 = mUnk_294 + 0x16000;
     sp0.mUnk_00 = mUnk_290 + 0x3000;
     sp0.mUnk_04 = v5;
-    mUnk_17c.func_0200b95c(GX_GetOBJVRamModeChar(), v1, &sp0);
-    mUnk_204.func_0200b95c(GX_GetOBJVRamModeChar(), v1, &sp10);
+    mUnk_17c.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp0);
+    mUnk_204.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp10);
     if ((mUnk_2a1 & 1) != 0) {
         mUnk_2a4[0].func_v3();
     }

@@ -48,7 +48,7 @@ void CSignMemoWindow::func_ov030_020d5294(s32 a1, s32 a2, s32 a3) {
     mUnk_cd4.func_0200abe0();
     CG2DCell::mUnk_7c = mUnk_cc8 = a2;
     CG2DCell::mUnk_00 = &mUnk_cd4;
-    func_0200b874(0);
+    SetCell(0);
     CG2DCell::mUnk_80 = 3;
 }
 
@@ -56,7 +56,7 @@ void CSignMemoWindow::func_ov030_020d5384() {
     s32 v1;
 
     v1 = mUnk_cc8 << 5;
-    NNS_GfdRegisterNewVramTransferTask(0xe, v1, mUnk_cd4.mUnk_1c.func_0200d3f4(), 0x20);
+    NNS_GfdRegisterNewVramTransferTask(0xe, v1, mUnk_cd4.mUnk_1c.GetRawData(), 0x20);
 }
 
 CSignListScene::CSignListScene() {}

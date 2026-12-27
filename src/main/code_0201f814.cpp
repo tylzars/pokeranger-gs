@@ -121,8 +121,8 @@ void UnkStruct_0201e44c::func_0201f838() {
             if (v11 != 0x13) {
                 return;
             }
-            mUnk_1f0[0].func_0200b8f8();
-            mUnk_1f0[1].func_0200b8f8();
+            mUnk_1f0[0].ClearCell();
+            mUnk_1f0[1].ClearCell();
             mUnk_08 = 0;
             mUnk_0c = 0;
             mUnk_04 = 5;
@@ -168,7 +168,7 @@ void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
     mUnk_32dc = 0;
     mUnk_32e0 = 0;
     mUnk_32e4 = 0;
-    data_020ab4a0.func_0200ce64();
+    gRenderer.Init();
     data_020b6d20.func_0203eac0();
     data_020b6d20.mUnk_04 = 0x1000;
     data_020b6d20.mUnk_c14 = 0x7fff;
@@ -186,7 +186,7 @@ void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
 void UnkStruct_0201fa34::func_0201fcec() {
     data_020b617c.func_020220ac(0xed, 0);
     func_02020ed0();
-    func_0200ce84(&data_020ab4a0);
+    NopReleaseRenderer(&gRenderer);
     mUnk_34e8.func_02012868();
     mUnk_34a4.func_0200e588();
 }

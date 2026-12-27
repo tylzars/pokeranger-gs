@@ -50,43 +50,43 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-s32 CNCLRFile::func_0200d31c(NNSG2dPaletteData **a1) {
-    NNSG2dBinaryBlockHeader *v1;
+BOOL CNCLRFile::UnpackPaletteData(NNSG2dPaletteData **outData) {
+    NNSG2dBinaryBlockHeader *header;
 
-    v1 = FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x504c5454);
-    if (v1 == 0) {
-        *a1 = 0;
-        return 0;
+    header = FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x504c5454);
+    if (header == NULL) {
+        *outData = NULL;
+        return FALSE;
     }
-    func_0200d30c((NNSG2dPaletteData *) (v1 + 1));
-    *a1 = (NNSG2dPaletteData *) (v1 + 1);
-    return 1;
+    RelocatePaletteData((NNSG2dPaletteData *) (header + 1));
+    *outData = (NNSG2dPaletteData *) (header + 1);
+    return TRUE;
 }
 
-CNCLRFile::CNCLRFile() : mUnk_18(0) {}
+CNCLRFile::CNCLRFile() : mUnk_18(NULL) {}
 
 CNCLRFile::~CNCLRFile() {}
 
 s32 CNCLRFile::OnLoad() {
     DC_StoreRange(mUnk_0c, mUnk_04);
-    if (((CNCLRFile *) mUnk_0c)->func_0200d31c(&mUnk_18) != 0) {
+    if (((CNCLRFile *) mUnk_0c)->UnpackPaletteData(&mUnk_18) != 0) {
         return 1;
     }
-    mUnk_18 = 0;
+    mUnk_18 = NULL;
     Unload();
     return 0;
 }
 
-u8 *CNCLRFile::func_0200d3f4() {
-    NNSG2dPaletteData *v1;
+u8 *CNCLRFile::GetRawData() {
+    NNSG2dPaletteData *data;
 
-    v1 = mUnk_18;
-    return v1 ? (u8 *) v1->mRawData : 0;
+    data = mUnk_18;
+    return data ? (u8 *) data->mRawData : NULL;
 }
 
-s32 CNCLRFile::func_0200d408() {
-    NNSG2dPaletteData *v1;
+s32 CNCLRFile::GetDataSize() {
+    NNSG2dPaletteData *data;
 
-    v1 = mUnk_18;
-    return v1 ? v1->mSzByte : 0;
+    data = mUnk_18;
+    return data ? data->mSzByte : 0;
 }

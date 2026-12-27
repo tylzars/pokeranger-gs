@@ -235,7 +235,7 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
         G3_MtxMode(1);
     }
     if (v3) {
-        v3->func_v0();
+        v3->OnDrawDone();
     }
 }
 

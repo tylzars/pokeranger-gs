@@ -204,18 +204,18 @@ void CSkyScene::func_ov003_0210029c() {
     CSkyContext *v2;
     CSkyState *v3;
 
-    v1 = (&data_020ab4a0);
+    v1 = (&gRenderer);
     v2 = mUnk_14;
     G3X_Reset();
-    v1->func_0200ce88();
-    v1->func_0200cee4(&v2->mUnk_04);
+    v1->Reset();
+    v1->SetCamera(&v2->mUnk_04);
     v2->func_v2();
     v3 = mUnk_10;
     if (v3) {
         v3->func_v3();
     }
-    v1->func_0200cf88();
-    v1->func_0200cef8();
+    v1->SetupMatrices();
+    v1->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

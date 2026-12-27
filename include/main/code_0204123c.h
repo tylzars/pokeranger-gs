@@ -10,7 +10,7 @@
 class IDrawableListener;
 
 class CFieldUpperMap;
-struct Unkov002_02113460Y;
+struct TexturePalette;
 
 class CCaptureBG;
 struct Unk020b797c;
@@ -31,7 +31,7 @@ public:
     /* 00c */ CNCGRFile mUnk_0c;
     /* 028 */ CNCLRFile mUnk_28;
     /* 044 */ class CTexture *mUnk_44;
-    /* 048 */ struct Unkov002_02113460Y *mUnk_48;
+    /* 048 */ struct TexturePalette *mUnk_48;
     /* 04c */ s32 mUnk_4c;
     /* 050 */ s32 mUnk_50;
     /* 054 */ u8 mUnk_54[0x50];

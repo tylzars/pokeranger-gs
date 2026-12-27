@@ -124,7 +124,7 @@ void CWaterActor::func_v3() {
              (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
          0xc;
     func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, a0->CActor::func_v21(), v5);
-    data_020ab4a0.func_0200ce9c(&a0->mUnk_214);
+    gRenderer.AddDrawable(&a0->mUnk_214);
 }
 
 void func_ov023_020d5c4c(CWaterActor::CDrawBlur *a0, s32 a1, s32 a2, s32 a3) {
@@ -185,20 +185,20 @@ s32 CWaterActor::CDrawBlur::func_v2(s32 a1, Unk020031ac *a2) {
     return v1;
 }
 
-static inline u32 func_ov023_020d5d88_inline(struct Unkov002_02113460Y *a0) {
-    return (a0->mUnk_04 & 0xffff) << 3;
+static inline u32 func_ov023_020d5d88_inline(struct TexturePalette *a0) {
+    return (a0->mVramKey & 0xffff) << 3;
 }
 
-static inline s32 func_ov023_020d5d88_inline2(struct Unkov002_02113460Y *a0) {
-    return a0->mUnk_00 == 2;
+static inline s32 func_ov023_020d5d88_inline2(struct TexturePalette *a0) {
+    return a0->mFormat == 2;
 }
 
-static inline void func_ov023_020d5d88_inline3(struct Unkov002_02113460Y *a0) {
+static inline void func_ov023_020d5d88_inline3(struct TexturePalette *a0) {
     reg_G3_TEXPLTT_BASE = func_ov023_020d5d88_inline(a0) >> (4 - func_ov023_020d5d88_inline2(a0));
 }
 
 void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
-    struct Unkov002_02113460Y *v2;
+    struct TexturePalette *v2;
     s32 i;
 
     if (mUnk_118 <= 1) {
@@ -209,7 +209,7 @@ void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
             G3_RestoreMtx(0);
             s32 v1 = mUnk_10[i].mUnk_08->mUnk_04;
             G3_Translate(mUnk_10[i].mUnk_00, mUnk_10[i].mUnk_04, -i * v1);
-            v2 = data_020ab224;
+            v2 = gWhitePalette;
             if (v2 != NULL) {
                 func_ov023_020d5d88_inline3(v2);
             }

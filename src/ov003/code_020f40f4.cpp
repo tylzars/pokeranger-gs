@@ -95,7 +95,7 @@ void CCapturePokemonHPBar::func_v3(IDrawableListener *param_1) {
     G3_End();
     G3_PopMtx(0);
     if (param_1) {
-        param_1->func_v0();
+        param_1->OnDrawDone();
     }
 }
 
@@ -297,7 +297,7 @@ void UnkStruct_020edb9cB::func_ov003_020f4768() {
         }
         mUnk_28.func_ov003_020f40f4(mUnk_18, mUnk_1c, mUnk_10, data_ov003_0211bcf4[v3]);
     }
-    data_020ab4a0.func_0200ce9c(&mUnk_28);
+    gRenderer.AddDrawable(&mUnk_28);
 }
 
 void UnkStruct_020edb9cB::func_ov003_020f4810(s32 a1, s32 a2) {

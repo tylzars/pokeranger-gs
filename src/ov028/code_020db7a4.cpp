@@ -145,13 +145,13 @@ void Unkov028_020db9d8::func_ov028_020dbaf0() {
     if ((mUnk_00 & 1) == 0) {
         return;
     }
-    struct Unk0200b91c *tex = data_020aa7d4;
+    struct OamBuffer *tex = gScreenOamBuffers;
     if (data_ov028_020dd700->mUnk_65c != 0) {
         return;
     }
     for (u32 i = 0; i < 2; i++) {
         if (mUnk_f4[i].mUnk_00 == 1) {
-            func_0200b91c(&mUnk_f4[i].mUnk_04, reg_GX_DISPCNT & 0x300010, tex, &mUnk_f4[i].mUnk_8c);
+            DrawOamsToOamBuffer(&mUnk_f4[i].mUnk_04, reg_GX_DISPCNT & 0x300010, tex, &mUnk_f4[i].mUnk_8c);
         }
     }
 }
@@ -267,7 +267,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
 void Unkov028_020db9d8::func_ov028_020dbef0() {
     mUnk_f4[0].mUnk_8c = mUnk_21c[mUnk_28c].mUnk_04->mUnk_00 << 0xc;
     mUnk_f4[0].mUnk_90 = mUnk_21c[mUnk_28c].mUnk_04->mUnk_02 << 0xc;
-    mUnk_f4[0].mUnk_04.func_0200b888(mUnk_28c, 0x1000, 0);
+    mUnk_f4[0].mUnk_04.SetAnimation(mUnk_28c, 0x1000, 0);
 }
 
 void Unkov028_020db9d8::func_ov028_020dbf40(char *a1) {
@@ -300,7 +300,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
     mUnk_04[0].func_0200abe0();
     mUnk_04[0].func_0200abec();
     mUnk_f4[0].mUnk_04.mUnk_00 = &mUnk_04[0];
-    mUnk_f4[0].mUnk_04.func_0200b888(0, 0x1000, 0);
+    mUnk_f4[0].mUnk_04.SetAnimation(0, 0x1000, 0);
     mUnk_f4[0].mUnk_00 = 1;
     mUnk_f4[0].mUnk_8c = 0x130000;
     mUnk_f4[0].mUnk_90 = 0;
@@ -319,7 +319,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
         mUnk_04[1].func_0200abe0();
         mUnk_04[1].func_0200abec();
         mUnk_f4[1].mUnk_04.mUnk_00 = &mUnk_04[1];
-        mUnk_f4[1].mUnk_04.func_0200b888(data_020bd32c.func_0205c3a4_inline2(), 0x1000, 0);
+        mUnk_f4[1].mUnk_04.SetAnimation(data_020bd32c.func_0205c3a4_inline2(), 0x1000, 0);
         mUnk_f4[1].mUnk_00 = 1;
         mUnk_f4[1].mUnk_8c = 0x50000;
         mUnk_f4[1].mUnk_90 = 0x20000;
@@ -346,7 +346,7 @@ void Unkov028_020db9d8::func_ov028_020dc1f0() {
     mUnk_234.func_0200a8b8(&mUnk_234.mUnk_3c, 0x2573, 0);
     mUnk_234.func_0200a8b8(&mUnk_234.mUnk_20, (mUnk_00 & 4) != 0 ? 0x2574 : 0x2575, 0);
     DC_StoreAll();
-    v1 = mUnk_234.mUnk_3c.func_0200d3f4();
+    v1 = mUnk_234.mUnk_3c.GetRawData();
     MIi_CpuCopy16(v1 + 0x60, v1 + 0x20, 0x20);
     v2 = mUnk_234.mUnk_20.func_0200d52c();
     for (v3 = 0; v3 < 0x300; v3++) {

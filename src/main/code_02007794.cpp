@@ -261,7 +261,7 @@ s32 MessagePrinter::UpdateMessage() {
                     if (mIconCells[i].mUnk_04 != 0) {
                         y = mIconPositions[i].mUnk_04;
                         if (y == mStartY + mBox->mY << 0xc) {
-                            mIconCells[i].func_0200b8f8();
+                            mIconCells[i].ClearCell();
                         } else {
                             y = (s32) y - 0x8000;
                             v3 = mIconPositions[i].mUnk_00;
@@ -483,7 +483,7 @@ BOOL MessagePrinter::InsertIcon() {
     for (i = 0; i < 4; i++) {
         if (mIconCells[i].mUnk_04 == 0) {
             InsertIcon_inline(mIconPositions, i, (mPenX + 5) << 0xc, (mPenY + mBox->mY) << 0xc);
-            mIconCells[i].func_0200b874(iconNumber + 7);
+            mIconCells[i].SetCell(iconNumber + 7);
             break;
         }
     }

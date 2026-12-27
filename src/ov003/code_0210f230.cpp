@@ -145,7 +145,7 @@ void CSkyEnvEffect::func_v3() {
     mUnk_1e0->func_ov003_021007a8(&mUnk_1e4, &sp10, &spc);
     mUnk_148.func_02011598(sp10, spc, CActor::func_v21(), v4, v5, 1);
     mUnk_1f4.func_ov003_0210f5f0(sp10, spc, v7, CActor::func_v21(), v4, 0);
-    data_020ab4a0.func_0200ce9c(&mUnk_1f4);
+    gRenderer.AddDrawable(&mUnk_1f4);
 }
 
 s32 CSkyEnvEffect::func_ov003_0210f5c8(Vec3 *a1) {

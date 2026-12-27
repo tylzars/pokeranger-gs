@@ -73,7 +73,7 @@ void CTutorialObject::func_v2(s32 a1) {
     }
     if ((mUnk_260 & 8) != 0 && (v5 = data_020c15a8.func_02063570(mUnk_2ac)) != 0) {
         CG2DCell::mUnk_00 = v5;
-        func_0200b888(mUnk_2a8, 0x1000, 0);
+        SetAnimation(mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;
     }
     CActor::func_v2(b1);
@@ -119,7 +119,7 @@ void CTutorialObject::func_v3() {
         return;
     }
     struct Unk020031ac sp0 = *func_v11();
-    func_0200b91c(&this->CG2DCell::mUnk_00, GetObjCharVramMode(), data_020aa7d4, &sp0);
+    DrawOamsToOamBuffer(&this->CG2DCell::mUnk_00, GetObjCharVramMode(), gScreenOamBuffers, &sp0);
 }
 
 void CTutorialObject::func_02063f00() {
@@ -313,7 +313,7 @@ void CTutorialObject::func_02064434(s32 a1, s32 a2) {
     if ((mUnk_260 & 0x20) == 0) {
         return;
     }
-    func_0200b888(mUnk_2a8, 0x1000, 0);
+    SetAnimation(mUnk_2a8, 0x1000, 0);
 }
 
 struct Unk020a20ec_24 {

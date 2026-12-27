@@ -277,9 +277,9 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_24a4.mUnk_00.mUnk_00 = 0;
-    mUnk_24a4.mUnk_00.mUnk_04 = 0;
-    data_020ab4a0.func_0200cee4(&mUnk_24a4);
+    mUnk_24a4.mPos.mUnk_00 = 0;
+    mUnk_24a4.mPos.mUnk_04 = 0;
+    gRenderer.SetCamera(&mUnk_24a4);
     mUnk_24b8.func_0200e4f0(4);
     v2 = mUnk_246c;
     if (mUnk_2458 == 2) {
@@ -425,16 +425,16 @@ void CMultiPlayQuestFailureScene::func_v3() {
         return;
     }
     G3X_Reset();
-    class CRenderer *v1 = &data_020ab4a0;
-    v1->func_0200ce88();
-    v1->func_0200cf88();
+    class CRenderer *v1 = &gRenderer;
+    v1->Reset();
+    v1->SetupMatrices();
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_24f0[i]) {
             mUnk_24f0[i]->mUnk_13c = mUnk_2500;
             mUnk_24f0[i]->func_v3();
         }
     }
-    v1->func_0200cef8();
+    v1->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

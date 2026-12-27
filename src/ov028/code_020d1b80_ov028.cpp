@@ -170,25 +170,25 @@ static inline s32 func_ov028_020d21cc_inline(CDemoContext *v) {
     return (v->mUnk_1c8 & 4) != 0;
 }
 void CDemoScene::func_ov028_020d21cc() {
-    CRenderer *v1 = &data_020ab4a0;
+    CRenderer *v1 = &gRenderer;
     CDemoContext *v2 = mUnk_14;
     G3X_Reset();
-    v1->func_0200ce88();
-    v1->func_0200cee4(&v2->mUnk_04.mUnk_04);
-    Unk020031ac saved = *&v2->mUnk_04.mUnk_04.mUnk_00;
+    v1->Reset();
+    v1->SetCamera(&v2->mUnk_04.mUnk_04);
+    Unk020031ac saved = *&v2->mUnk_04.mUnk_04.mPos;
     Unk020031ac pos = saved;
     if (func_ov028_020d21cc_inline(mUnk_14) == 1 && mUnk_14->mUnk_65c == 0) {
         pos.mUnk_04 += 0xc0000;
     }
-    *&v2->mUnk_04.mUnk_04.mUnk_00 = pos;
-    v1->func_0200cf88();
+    *&v2->mUnk_04.mUnk_04.mPos = pos;
+    v1->SetupMatrices();
     v2->func_ov028_020d257c();
     CDemoState *v12 = mUnk_10;
     if (v12) {
         v12->func_v3();
     }
-    v1->func_0200cef8();
-    *&v2->mUnk_04.mUnk_04.mUnk_00 = saved;
+    v1->Draw();
+    *&v2->mUnk_04.mUnk_04.mPos = saved;
     reg_G3_SWAP_BUFFERS = 1;
 }
 

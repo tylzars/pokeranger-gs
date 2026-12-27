@@ -194,9 +194,9 @@ s32 CSkyMenuState::func_ov003_02108580() {
     mUnk_100[1].func_0200abe0();
     mUnk_100[1].func_0200abec();
     mUnk_1f0[0].mUnk_00 = &mUnk_100[0];
-    mUnk_1f0[0].func_0200b888(0, 0x1000, 0);
+    mUnk_1f0[0].SetAnimation(0, 0x1000, 0);
     mUnk_1f0[1].mUnk_00 = &mUnk_100[1];
-    mUnk_1f0[1].func_0200b888(0, 0x1000, 0);
+    mUnk_1f0[1].SetAnimation(0, 0x1000, 0);
     return 1;
 }
 
@@ -230,7 +230,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
                     mUnk_04 = 7;
                     break;
                 case -1:
-                    mUnk_1f0[0].func_0200b888(1, 0x1000, 0);
+                    mUnk_1f0[0].SetAnimation(1, 0x1000, 0);
                     mUnk_978 = 4;
                     mUnk_04 = 5;
                     break;
@@ -339,8 +339,8 @@ void CSkyMenuState::func_v3() {
 
     a.mUnk_00 = 0xe6000;
     a.mUnk_04 = 0x2000;
-    func_0200b91c(&mUnk_1f0[0], func_ov003_02108d38_inline(), data_020aa7d4, &a);
-    func_0200b91c(&mUnk_1f0[1], func_ov003_02108d38_inline(), data_020aa7d4, &mUnk_358);
+    DrawOamsToOamBuffer(&mUnk_1f0[0], func_ov003_02108d38_inline(), gScreenOamBuffers, &a);
+    DrawOamsToOamBuffer(&mUnk_1f0[1], func_ov003_02108d38_inline(), gScreenOamBuffers, &mUnk_358);
 }
 
 static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {

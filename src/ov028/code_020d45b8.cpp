@@ -204,7 +204,7 @@ void CDemoObject::func_v3() {
         v3 = v1->mUnk_00 >> 0xc;
         v4 = v1->mUnk_04 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08) >> 0xc;
         func_ov028_020d5238(&mUnk_49c, v3, v4, v2, func_v21());
-        data_020ab4a0.func_0200ce9c(&mUnk_49c);
+        gRenderer.AddDrawable(&mUnk_49c);
         return;
     }
     CDemoActor::func_v3();
@@ -463,7 +463,7 @@ s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
 // non-matching: regs, sched
 void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d59a0Z *v1;
-    struct Unkov002_02113460Y *v2;
+    struct TexturePalette *v2;
     s32 v3;
     CTexture *v5;
     CTexture *v6;
@@ -481,16 +481,16 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
         return;
     }
     v2 = v1->mUnk_40;
-    v3 = v2->mUnk_04;
-    G3_TexPlttBase((u16) v3 << 3, v2->mUnk_00);
+    v3 = v2->mVramKey;
+    G3_TexPlttBase((u16) v3 << 3, v2->mFormat);
     v5 = mUnk_18->mUnk_3c;
-    reg_G3_TEXIMAGE_PARAM = (u16) v5->mUnk_0c & -0xe0000001 | (v5->mUnk_04 << 0x1a) | 0x40000000 |
-                            (v5->mUnk_20 << 0x14) | (v5->mUnk_24 << 0x17) | 0x30000;
+    reg_G3_TEXIMAGE_PARAM = (u16) v5->mVramKey & -0xe0000001 | (v5->mFormat << 0x1a) | 0x40000000 |
+                            (v5->mWidthCode << 0x14) | (v5->mHeightCode << 0x17) | 0x30000;
     G3_PolygonAttr(0, 0, 3, mUnk_20, mUnk_0c->mUnk_13c, 0);
     G3_Color(0x7fff);
     v6 = mUnk_18->mUnk_3c;
-    v7 = 8 << v6->mUnk_20;
-    v9 = 8 << v6->mUnk_24;
+    v7 = 8 << v6->mWidthCode;
+    v9 = 8 << v6->mHeightCode;
     G3_Begin(1);
     reg_G3_TEXCOORD = 0;
     v13 = -(v7 >> 1);
@@ -510,5 +510,5 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }

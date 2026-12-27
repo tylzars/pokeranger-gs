@@ -317,7 +317,7 @@ void CEnvEffectAvalanche::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CEnvEffectAvalanche::func_v19() {

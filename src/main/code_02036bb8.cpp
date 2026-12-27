@@ -271,7 +271,7 @@ void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
         G3_MtxMode(1);
     }
     if (a1 != 0) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }
 

@@ -103,8 +103,8 @@ void CEnvEffectSpot::func_v7(void *a1) {
     mUnk_100[1] = v3;
     mUnk_f8[0] = p1->mUnk_24;
     mUnk_100[0] = p1->mUnk_28;
-    mUnk_80 = n << v2->mUnk_20;
-    mUnk_84 = n << v2->mUnk_24;
+    mUnk_80 = n << v2->mWidthCode;
+    mUnk_84 = n << v2->mHeightCode;
     mUnk_ec = 0x1000;
     mUnk_e8 = 0x800;
     mUnk_f4 = 0x3f;
@@ -208,7 +208,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
     if (!v12) {
         return;
     }
-    v12->func_v0();
+    v12->OnDrawDone();
 }
 
 s32 CEnvEffectSpot::func_v2(s32 a1, struct Unk020031ac *a2) {

@@ -575,19 +575,19 @@ void CFieldScene::func_ov002_020d3660() {
     CFieldContext *v2;
     CFieldState *v3;
 
-    v1 = &data_020ab4a0;
+    v1 = &gRenderer;
     v2 = mUnk_14;
     G3X_Reset();
-    v1->func_0200ce88();
-    v1->func_0200cee4(&v2->mUnk_b0.mUnk_00);
-    v2->mUnk_c50.func_020153d4(&v2->mUnk_b0.mUnk_00.mUnk_00);
+    v1->Reset();
+    v1->SetCamera(&v2->mUnk_b0.mUnk_00);
+    v2->mUnk_c50.func_020153d4(&v2->mUnk_b0.mUnk_00.mPos);
     v2->func_v5();
     v3 = mUnk_10;
     if (v3) {
         v3->func_v3();
     }
-    v1->func_0200cf88();
-    v1->func_0200cef8();
+    v1->SetupMatrices();
+    v1->Draw();
 }
 
 void CFieldScene::func_v4() {
@@ -725,5 +725,5 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
     } else {
         mUnk_64 = mUnk_66;
     }
-    mUnk_00.func_0200d1d4(mUnk_64);
+    mUnk_00.SetAngle(mUnk_64);
 }

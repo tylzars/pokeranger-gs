@@ -495,7 +495,7 @@ void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CDemoLargeBmpMap::func_ov028_020d692c() {}
@@ -635,11 +635,11 @@ void CDemoLargeBmpMap::func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3) {
         v1++;
         v2 = (CDemoLargeBmpMap *) ((s32) v2 + sizeof(struct Unkov028_020d7404B));
     } while ((u32) v3 < 0xa0);
-    data_020ab4a0.func_0200ce9c(&mUnk_a8);
-    data_020ab4a0.func_0200ce9c(&mUnk_d208[0]);
-    data_020ab4a0.func_0200ce9c(&mUnk_d208[1]);
-    data_020ab4a0.func_0200ce9c(&mUnk_d208[2]);
-    data_020ab4a0.func_0200ce9c(&mUnk_d208[3]);
+    gRenderer.AddDrawable(&mUnk_a8);
+    gRenderer.AddDrawable(&mUnk_d208[0]);
+    gRenderer.AddDrawable(&mUnk_d208[1]);
+    gRenderer.AddDrawable(&mUnk_d208[2]);
+    gRenderer.AddDrawable(&mUnk_d208[3]);
     func_ov028_020d692c();
 }
 
@@ -648,15 +648,15 @@ CDemoLargeBmpMapLayerPlane::CDemoLargeBmpMapLayerPlane() {}
 CDemoLargeBmpMapLayerPlane::~CDemoLargeBmpMapLayerPlane() {}
 
 s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *a2) {
-    struct Unk0200d080 *p2 = (struct Unk0200d080 *) a2;
+    struct Camera *p2 = (struct Camera *) a2;
     u8 spc[48];
 
-    Unk020031ac rp = *&p2->mUnk_00;
+    Unk020031ac rp = *&p2->mPos;
     rp.mUnk_00 -= 0x80000;
     rp.mUnk_04 -= 0x60000;
     MTX_Identity43_(&mUnk_d130);
-    if (p2->mUnk_10 != 0) {
-        MTX_RotZ43_(spc, p2->mUnk_08, p2->mUnk_0c);
+    if (p2->mAngle != 0) {
+        MTX_RotZ43_(spc, p2->mSin, p2->mCos);
         TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, 0x80000, 0x60000, 0);
         MTX_Concat43((const MtxFx43 *) spc, &mUnk_d130, &mUnk_d130);
         TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 + 0x80 << 0xc),
@@ -681,7 +681,7 @@ void CDemoLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
     G3_PopMtx(1);
     if (a1 != 0) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }
 

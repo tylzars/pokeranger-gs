@@ -127,7 +127,7 @@ struct Unk02029a00B {
 
 struct Unk02029a00C {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unkov002_02113460Y *mUnk_04;
+    /* 4 */ struct TexturePalette *mUnk_04;
 };
 
 struct Unk02029a00D {

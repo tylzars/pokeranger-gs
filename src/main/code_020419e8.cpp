@@ -42,8 +42,8 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     if (v5 == 0) {
         return v5;
     }
-    mUnk_44 = data_020ab014.func_0200bff4(mUnk_0c.mUnk_18, 0, 1);
-    mUnk_48 = data_020ab234.func_0200c9e4(mUnk_28.mUnk_18, 1);
+    mUnk_44 = gTexturePool.CreateTexture(mUnk_0c.mUnk_18, 0, 1);
+    mUnk_48 = gPalettePool.CreatePalette(mUnk_28.mUnk_18, 1);
     func_02041b64();
     mUnk_12e = 3;
     return 3;
@@ -55,13 +55,13 @@ void CCaptureBG::func_02041adc() {
 
     v1 = mUnk_44;
     if (v1 != 0) {
-        data_020ab014.func_0200c37c(v1);
+        gTexturePool.DeleteTexture(v1);
         mUnk_0c.Unload();
         mUnk_44 = 0;
     }
-    struct Unkov002_02113460Y *v5 = mUnk_48;
+    struct TexturePalette *v5 = mUnk_48;
     if (v5 != 0) {
-        data_020ab234.func_0200cbb0(v5);
+        gPalettePool.DeletePalette(v5);
         mUnk_28.Unload();
         mUnk_48 = 0;
     }
@@ -75,7 +75,7 @@ void CCaptureBG::func_02041adc() {
 }
 
 void CCaptureBG::func_02041b64() {
-    struct Unkov002_02113460Y *v1;
+    struct TexturePalette *v1;
     CTexture *v2;
     struct CommandListWriter b20;
 
@@ -89,9 +89,9 @@ void CCaptureBG::func_02041b64() {
     DC_StoreRange(mUnk_54, mUnk_124);
     InitCommandList(&b20, mUnk_a4, 0x80);
     v1 = mUnk_48;
-    AddCommandListTexPalette(&b20, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
+    AddCommandListTexPalette(&b20, (u16) v1->mVramKey << 3, v1->mFormat);
     v2 = mUnk_44;
-    AddCommandListTexImage(&b20, v2->mUnk_04, 0, v2->mUnk_20, v2->mUnk_24, 3, 0, 0, (u16) v2->mUnk_0c << 3);
+    AddCommandListTexImage(&b20, v2->mFormat, 0, v2->mWidthCode, v2->mHeightCode, 3, 0, 0, (u16) v2->mVramKey << 3);
     AddCommandListBegin(&b20, 1);
     AddCommandListColor(&b20, mUnk_132);
     AddCommandListTexCoord(&b20, 0, 0);
@@ -125,8 +125,8 @@ void CCaptureBG::func_02041d28() {
             if (!v3) {
                 return;
             }
-            mUnk_44 = data_020ab014.func_0200bff4(mUnk_0c.mUnk_18, 0, 1);
-            mUnk_48 = data_020ab234.func_0200c9e4(mUnk_28.mUnk_18, 1);
+            mUnk_44 = gTexturePool.CreateTexture(mUnk_0c.mUnk_18, 0, 1);
+            mUnk_48 = gPalettePool.CreatePalette(mUnk_28.mUnk_18, 1);
             mUnk_12e = 2;
             return;
         case 2:
@@ -134,7 +134,7 @@ void CCaptureBG::func_02041d28() {
             mUnk_12e = 3;
             return;
         case 3:
-            data_020ab4a0.func_0200ce9c(this);
+            gRenderer.AddDrawable(this);
             return;
     }
 }
@@ -158,7 +158,7 @@ void CCaptureBG::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CCaptureBG::func_02041e98(s32 a1) {

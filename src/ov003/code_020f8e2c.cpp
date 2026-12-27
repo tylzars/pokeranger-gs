@@ -146,7 +146,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     for (v7 = 0; v7 < 3; v7++) {
         mUnk_78[v7].func_0200b29c();
         mUnk_78[v7].mUnk_00 = (UnkStruct_0200ab40 *) this;
-        mUnk_78[v7].func_0200b874(0);
+        mUnk_78[v7].SetCell(0);
     }
     v10 = &mUnk_210;
     v10->InitBoxes(3);
@@ -404,7 +404,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
 
 void CCaptureBeforeState::func_v3() {
     if (mUnk_70 != 0) {
-        data_020ab4a0.func_0200ce9c(this);
+        gRenderer.AddDrawable(this);
     }
     CActorManage::func_v3();
 }
@@ -630,6 +630,6 @@ void CCaptureBeforeState::func_v3(IDrawableListener *a1) {
     reg_G3_VTX_XY = (u16) (s16) (0xc0 - mUnk_70) << 0x10 | 0x100;
     G3_End();
     if (a1 != 0) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }

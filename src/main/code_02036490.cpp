@@ -96,7 +96,7 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CEnvEffectSnowFilter::func_v24(s32 a1) {

@@ -75,7 +75,7 @@ Unkov003_0212281c data_ov003_0212281c;
 struct Unkov003_020fefb4B data_ov003_0212282c;
 struct Unkov003_020fefb4B data_ov003_02122840;
 Unkov003_02122868 data_ov003_02122868;
-Unk0200d07c data_ov003_02122854;
+CameraHolder data_ov003_02122854;
 
 s32 func_ov003_020fe0e8(s32 *a0) {
     CCapturePokemonManage *v1;

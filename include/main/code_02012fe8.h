@@ -6,8 +6,8 @@
 
 class CTextureBase;
 
-struct Unkov002_02113460Y;
-struct Unk0200cdd8;
+struct TexturePalette;
+struct CommandListBuffer;
 #include "code_02069f44.h"
 #include "code_0206a700.h"
 #include "code_02072fbc.h"
@@ -17,8 +17,8 @@ struct Unk020031ac;
 struct Unk02013568Y;
 struct Unk020136c4;
 
-s32 func_02013018(struct NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02113460Y *a2,
-                  struct Unk0200cdd8 *a3, s32 a4, s32 *a5);
+s32 func_02013018(struct NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct TexturePalette *a2,
+                  struct CommandListBuffer *a3, s32 a4, s32 *a5);
 
 struct Unk02013568Y {
     /* 0 */ s32 pad_00[3];

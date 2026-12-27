@@ -39,9 +39,9 @@
 #include "code_02079d64.h"
 
 CActorDLCell::CActorDLCell(void *a1, s32 a2, u16 a3) {
-    mUnk_10.mUnk_14 = (u32 *) a1;
-    mUnk_10.mUnk_18 = a2;
-    mUnk_10.mUnk_1c = 0;
+    mUnk_10.mBuffer = (u32 *) a1;
+    mUnk_10.mBufferSize = a2;
+    mUnk_10.mListSize = 0;
     mUnk_34 = 0;
     mUnk_04 = a3;
 }
@@ -56,7 +56,7 @@ void CActorDLCell::func_v2(IDrawableListener *a1, s32 a2) {
         SendDisplayList(&mUnk_10, (s32) a1, v1, 1);
         return;
     }
-    mUnk_10.func_0200ce0c(v1);
+    mUnk_10.Send(v1);
 }
 
 void CActorDLCell::func_v3(CTextureVramBlock *a1) {

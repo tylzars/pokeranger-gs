@@ -747,7 +747,7 @@ void CLargeBmpMapBase::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CLargeBmpMapBase::func_02014fac() {}
@@ -908,11 +908,11 @@ void CLargeBmpMapBase::func_02015418(s32 a1, s32 a2, s32 a3) {
         }
         v2++;
     }
-    data_020ab4a0.func_0200ce9c(&mUnk_58);
-    data_020ab4a0.func_0200ce9c(&mUnk_148[0]);
-    data_020ab4a0.func_0200ce9c(&mUnk_148[1]);
-    data_020ab4a0.func_0200ce9c(&mUnk_148[2]);
-    data_020ab4a0.func_0200ce9c(&mUnk_148[3]);
+    gRenderer.AddDrawable(&mUnk_58);
+    gRenderer.AddDrawable(&mUnk_148[0]);
+    gRenderer.AddDrawable(&mUnk_148[1]);
+    gRenderer.AddDrawable(&mUnk_148[2]);
+    gRenderer.AddDrawable(&mUnk_148[3]);
     func_02014fac();
 }
 
@@ -1008,7 +1008,7 @@ void CLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 extern "C" void MTX_Identity44_(void *a0);
@@ -1197,7 +1197,7 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     if (a1 == 0) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CLargeBmpMapLayerPlane::func_02015ef4(s32 a1, s32 a2, s32 a3) {

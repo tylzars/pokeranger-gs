@@ -31,11 +31,11 @@ struct Unkov002_02112ea8C {
 };
 
 class CTexture;
-struct Unkov002_02113460Y;
+struct TexturePalette;
 
 struct Unkov002_021131dc {
     /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct Unkov002_02113460Y *mUnk_04;
+    /* 04 */ struct TexturePalette *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -93,7 +93,7 @@ public:
     /* 00d4 */ NNSG2dCharCanvas mUnk_d4;
     /* 00ec */ TextCanvas mUnk_ec;
     /* 00fc */ CTexture *mUnk_fc;
-    /* 0100 */ struct Unkov002_02113460Y *mUnk_100;
+    /* 0100 */ struct TexturePalette *mUnk_100;
     /* 0104 */ u8 mUnk_104[0x800];
     /* 0904 */ u8 mUnk_904[0x800];
     /* 1104 */ u16 mUnk_1104[1];

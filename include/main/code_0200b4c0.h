@@ -8,30 +8,30 @@
 #include "main/code_02001de8.h"
 #include "code_020697b0.h"
 
-struct Unk0200b4c0B;
-struct Unk0200b91c;
+struct OamAffineEntry;
+struct OamBuffer;
 struct CG2DCell;
 struct Unk0200beb4;
 struct Unk020a2310;
 struct Unk020aa7d4;
-struct Unk020ab014;
+struct TexturePool;
 struct Unk0200bb78;
 
-struct Unk0200b4c0B {
+struct OamAffineEntry {
     /* 00 */ u8 pad_00[0x6];
-    /* 06 */ s16 mUnk_06;
+    /* 06 */ s16 mElement0;
     /* 08 */ u8 pad_08[0x6];
-    /* 0e */ s16 mUnk_0e;
+    /* 0e */ s16 mElement1;
     /* 10 */ u8 pad_10[0x6];
-    /* 16 */ s16 mUnk_16;
+    /* 16 */ s16 mElement2;
     /* 18 */ u8 pad_18[0x6];
-    /* 1e */ s16 mUnk_1e;
+    /* 1e */ s16 mElement3;
 };
 
 struct Unk0200beb4 {
-    void func_0200beb4(void *a1, s32 a2, s32 a3);
+    void TransferToVram(void *a1, s32 a2, s32 a3);
     /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mVramKey;
 };
 
 struct Unk020aa7d4 {
@@ -40,62 +40,62 @@ struct Unk020aa7d4 {
     /* 6 */ u8 pad_06[0x2];
 };
 
-struct Unk0200c6a8;
+struct TexVramManagerWork;
 
 class CTextureBase {
 public:
-    CTextureBase() : mUnk_04(0), mUnk_08(1), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1a(0), mUnk_1c(0) {}
+    CTextureBase() : mFormat(0), mUnk_08(1), mVramKey(0), mData(0), mSize(0), mUnk_18(0), mUnk_1a(0), mOwnsVram(0) {}
     virtual ~CTextureBase() {}
-    void func_0200bb78(NNSG2dCharacterData *a1, s32 a2);
-    virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) = 0;
-    virtual s32 func_v3() {
-        return mUnk_14;
+    void SetCharData(NNSG2dCharacterData *a1, s32 a2);
+    virtual void SetupVram(struct TexVramManagerWork *a1, s32 a2, s32 a3, s32 a4) = 0;
+    virtual s32 GetSize() {
+        return mSize;
     }
 
     void *operator new(unsigned long a, void *p) {
         return p;
     }
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mFormat;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 0c */ s32 mVramKey;
+    /* 10 */ void *mData;
+    /* 14 */ s32 mSize;
     /* 18 */ u16 mUnk_18;
     /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mOwnsVram;
 };
 
 class CTexture : public CTextureBase {
 public:
-    CTexture() : mUnk_20(0), mUnk_24(0) {}
-    virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
+    CTexture() : mWidthCode(0), mHeightCode(0) {}
+    virtual void SetupVram(struct TexVramManagerWork *a1, s32 a2, s32 a3, s32 a4);
 
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 20 */ s32 mWidthCode;
+    /* 24 */ s32 mHeightCode;
 };
 
 class CTexture1D : public CTextureBase {
 public:
     virtual ~CTexture1D() {}
-    virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
+    virtual void SetupVram(struct TexVramManagerWork *a1, s32 a2, s32 a3, s32 a4);
 };
 
 class CTextureVramBlock : public CTextureBase {
 public:
-    CTextureVramBlock() : mUnk_20(0) {}
-    void func_0200be4c(s32 a, s32 b);
+    CTextureVramBlock() : mBlockSize(0) {}
+    void SetSize(s32 a, s32 b);
     virtual ~CTextureVramBlock() {}
-    virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
-    virtual s32 func_v3() {
-        return mUnk_20;
+    virtual void SetupVram(struct TexVramManagerWork *a1, s32 a2, s32 a3, s32 a4);
+    virtual s32 GetSize() {
+        return mBlockSize;
     }
 
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mBlockSize;
 };
 
-extern struct Unk0200b91c data_020aa7d4[2];
-extern CTexture *data_020ab004;
+extern struct OamBuffer gScreenOamBuffers[2];
+extern CTexture *gRampTexture;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -104,8 +104,8 @@ void DC_StoreRange(const void *, u32);
 }
 #endif
 
-s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
-struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);
-struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0);
-void func_0200bbbc(CTexture *a0, NNSG2dCharacterData *a1, s32 a2);
-void func_0200bd90(CTextureBase *a0, NNSG2dCharacterData *a1, s32 a2);
+s32 DrawOamsToOamBuffer(void *cell, s32 vramMode, struct OamBuffer *buffer, void *position);
+struct OamBuffer *func_0200b9bc(struct OamBuffer *a0);
+struct OamBuffer *func_0200b9e0(struct OamBuffer *a0);
+void SetTextureCharData(CTexture *texture, NNSG2dCharacterData *charData, s32 a2);
+void SetTexture1DCharData(CTextureBase *texture, NNSG2dCharacterData *charData, s32 a2);

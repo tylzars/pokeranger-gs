@@ -213,7 +213,7 @@ public:
 
     /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ Unk0200d080 mUnk_08;
+    /* 08 */ Camera mUnk_08;
     /* 1c */ CActorDataManage mUnk_1c;
     /* 54 */ CActor *mUnk_54;
     /* 58 */ s32 mUnk_58;

@@ -70,7 +70,7 @@ public:
     s32 func_ov023_020d0f40(s32 a1);
     void func_ov023_020d0d94();
 
-    /* 0004 */ struct Unk0200d080 mUnk_04;
+    /* 0004 */ struct Camera mUnk_04;
     /* 0018 */ CWaterPlayer mUnk_18;
     /* 096c */ CWaterColorFilter mUnk_96c;
     /* 0994 */ struct Unkov023_020d5ed8 mUnk_994;

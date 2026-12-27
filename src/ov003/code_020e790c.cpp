@@ -100,7 +100,7 @@ void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 s32 CCaptureDeltaLine::func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2) {
@@ -234,7 +234,7 @@ void func_ov003_020e7e10(CCaptureDeltaPolygon *a0) {
             }
             break;
     }
-    data_020ab4a0.func_0200ce9c(a0);
+    gRenderer.AddDrawable(a0);
 }
 
 static inline void func_ov003_020e8028_inline3(int a1, int a2, int a3, int a4, int a5, int a6) {
@@ -278,7 +278,7 @@ void CCaptureDeltaPolygon::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CCaptureDeltaPolygon::func_ov003_020e8028() {

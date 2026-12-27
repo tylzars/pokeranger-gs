@@ -109,7 +109,7 @@ void CPlayerMapLocation::func_0205b624() {
         return;
     }
     func_0205b680();
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CPlayerMapLocation::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -149,7 +149,7 @@ void CPlayerMapLocation::func_0205b680() {
 void CPlayerMapLocation::func_v3(IDrawableListener *a1) {
     MI_SendGXCommand(3, mUnk_0c, mUnk_50c);
     if (a1 != 0) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }
 

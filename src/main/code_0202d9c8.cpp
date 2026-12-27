@@ -128,8 +128,8 @@ void CEnvEffectStormSmoke::func_v7(void *p) {
     mUnk_a0 = v4;
     mUnk_a4 = v5;
     n = 8;
-    mUnk_80 = n << v4->mUnk_20;
-    mUnk_84 = n << v4->mUnk_24;
+    mUnk_80 = n << v4->mWidthCode;
+    mUnk_84 = n << v4->mHeightCode;
     mUnk_58 = 2;
     mUnk_a8.mUnk_00 = mUnk_a0;
     mUnk_a8.mUnk_04 = mUnk_a4;
@@ -334,7 +334,7 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
         }
     }
     if (a1) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }
 

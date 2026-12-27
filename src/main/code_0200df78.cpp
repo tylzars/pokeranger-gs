@@ -58,10 +58,10 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
 
     v1 = -1;
     if (mUnk_04) {
-        data_020ab014.func_0200c664();
-        data_020ab234.func_0200cd48();
-        data_020ab014.func_0200bfb4();
-        data_020ab234.func_0200c864();
+        gTexturePool.DeleteRampTexture();
+        gPalettePool.DeleteWhitePalette();
+        gTexturePool.Release();
+        gPalettePool.Release();
         if (a1 == -3) {
             a1 = mUnk_04->mUnk_04;
         }
@@ -84,8 +84,8 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
         }
     }
     gHeaps.ReleaseHeap(2);
-    data_020aa7d4->func_0200ba08();
-    data_020aa7d4[1].func_0200ba08();
+    gScreenOamBuffers->Reset();
+    gScreenOamBuffers[1].Reset();
     lo = 0;
     s32 (**arenaHook)(s32, void **, void **) = data_020b4d88.mUnk_08;
     hi = 0;

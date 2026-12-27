@@ -149,8 +149,8 @@ void CEnvEffectStorm::func_v7(void *a1) {
     v4 = p1->mUnk_30;
     mUnk_a0 = v3;
     mUnk_a4 = v4;
-    mUnk_80 = count << v3->mUnk_20;
-    mUnk_84 = count << v3->mUnk_24;
+    mUnk_80 = count << v3->mWidthCode;
+    mUnk_84 = count << v3->mHeightCode;
     mUnk_58 = 2;
     mUnk_a8.mUnk_00 = mUnk_a0;
     mUnk_a8.mUnk_04 = mUnk_a4;
@@ -247,7 +247,7 @@ void CEnvEffectStorm::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CEnvEffectStorm::func_v19() {}

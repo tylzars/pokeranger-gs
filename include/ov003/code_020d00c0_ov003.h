@@ -248,7 +248,7 @@ struct Unkov003_0211de30 {
 };
 
 extern class CCaptureContext *data_ov003_0211dde0;
-extern struct Unk0200d07c data_ov003_0211ddf0;
+extern struct CameraHolder data_ov003_0211ddf0;
 extern class CCapturePokemonManage *data_ov003_0211e22c;
 
 static inline class CCapturePokemonManage *data_ov003_0211e22c_inline(void) {

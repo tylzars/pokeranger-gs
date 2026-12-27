@@ -13,8 +13,8 @@
 struct Unk01ff8050B;
 class CDrawable;
 struct Unk0200cef8;
-struct Unk0200d01cB;
-struct Unk0200d080;
+struct DrawableView;
+struct Camera;
 class CNCGRFile;
 class CNCLRFile;
 class CNCERFile;
@@ -56,80 +56,81 @@ struct Unk0200cef8 {
     /* cd4 */ s32 pad_cd4[31];
 };
 
-struct Unk0200d01cB {
-    /* 0 */ struct Unk01ff8050B *mUnk_00;
+struct DrawableView {
+    /* 0 */ struct Unk01ff8050B *mFuncs;
     /* 4 */ u8 pad_04[0x4];
-    /* 8 */ struct Unk0200d01cB *mUnk_08;
+    /* 8 */ struct DrawableView *mNext;
 };
 
-struct Unk0200d07c {
-    Unk0200d07c() {}
-    ~Unk0200d07c();
+struct CameraHolder {
+    CameraHolder() {}
+    ~CameraHolder();
 
-    /* 00 */ Unk0200d080 mUnk_00;
+    /* 00 */ Camera mCamera;
 };
 
 class IDrawableListener {
 public:
     IDrawableListener() {}
-    virtual void func_v0() = 0;
+    virtual void OnDrawDone() = 0;
 };
 
 class CDLChainProcessor : public IDrawableListener {
 public:
-    CDLChainProcessor() : mUnk_04(0), mUnk_08(NULL), mUnk_10(0), mUnk_18(0), mUnk_1c(1), mUnk_20(NULL) {}
+    CDLChainProcessor()
+        : mUnk_04(0), mUnk_08(NULL), mEntriesRemaining(0), mUnk_18(0), mSendStartWord(1), mCallback(NULL) {}
     ~CDLChainProcessor();
-    virtual void func_v0();
+    virtual void OnDrawDone();
     void SendCurrentList(s32 a1);
     void AdvanceChain();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct DLChainEntry *mUnk_14;
+    /* 10 */ s32 mEntriesRemaining;
+    /* 14 */ struct DLChainEntry *mCurrentEntry;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct DLChainCallback *mUnk_20;
+    /* 1c */ s32 mSendStartWord;
+    /* 20 */ struct DLChainCallback *mCallback;
 };
 
 class CRenderer : public IDrawableListener {
 public:
-    CRenderer() : mUnk_04(0), mUnk_08(NULL), mUnk_0c(1), mUnk_10(0), mUnk_14(0) {}
-    virtual void func_v0();
+    CRenderer() : mFirstDrawable(0), mChainDrawable(NULL), mIsChainDone(1), mChainMatrixIndex(0), mCamera(0) {}
+    virtual void OnDrawDone();
     ~CRenderer();
-    void func_0200ce64();
-    CRenderer *func_0200ce88();
-    void func_0200ce9c(class CDrawable *a1);
-    void func_0200cef8();
-    void func_0200cf88();
-    void func_0200d018();
-    void func_0200cee4(struct Unk0200d080 *a1);
-    void func_0200cf7c();
+    void Init();
+    CRenderer *Reset();
+    void AddDrawable(class CDrawable *a1);
+    void Draw();
+    void SetupMatrices();
+    void NopRenderer();
+    void SetCamera(struct Camera *a1);
+    void DrawWrapper();
 
-    /* 04 */ class CDrawable *mUnk_04;
-    /* 08 */ struct Unk0200d01cB *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk0200d080 *mUnk_14;
+    /* 04 */ class CDrawable *mFirstDrawable;
+    /* 08 */ struct DrawableView *mChainDrawable;
+    /* 0c */ s32 mIsChainDone;
+    /* 10 */ s32 mChainMatrixIndex;
+    /* 14 */ struct Camera *mCamera;
 };
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
-extern struct Unk0200d07c data_020ab48c;
+extern struct CameraHolder gDefaultCamera;
 extern void *data_020ab4b8;
 extern OSThread data_020ab4c8;
 extern CGameSystem data_020ab588;
 class UnkStruct_02021694;
 extern UnkStruct_02021694 data_020b6160;
-void func_0200ce84(void *a0);
+void NopReleaseRenderer(void *renderer);
 void func_0200d078(void);
-void func_0200d080(struct Unk0200d080 *a0);
-void func_0200d0a8(struct Unk0200d080 *a0);
-void func_0200d114(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
-void func_0200d140(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
-s32 func_0200d16c(struct Unk020031ac *a0, struct Unk020031ac *a1, s32 a2);
-void func_0200d208(NNSG2dCharacterData *a0);
+void func_0200d080(struct Camera *a0);
+void MultCameraViewMatrix(struct Camera *camera);
+void ScreenToWorld(struct Unk020031ac *cameraPos, struct Unk020031ac *screenPos, struct Unk020031ac *worldPos);
+void WorldToScreen(struct Unk020031ac *cameraPos, struct Unk020031ac *worldPos, struct Unk020031ac *screenPos);
+BOOL IsSquareOnScreen(struct Unk020031ac *cameraPos, struct Unk020031ac *worldPos, s32 halfSize);
+void NNS_G2dUnpackNCG(NNSG2dCharacterData *charData);
 CNCGRFile *func_0200d254(CNCGRFile *a0);
 void *func_0200d27c(void *a0);
 CNCLRFile *func_0200d358(CNCLRFile *a0);

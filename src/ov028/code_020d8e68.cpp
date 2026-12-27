@@ -87,8 +87,8 @@ void CDemoSkyState::func_v0(CDemoContext *param_1) {
     u32 pl0;
 
     a1->mUnk_1dc = 0x3f;
-    a1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = 0x80000;
-    a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = 0x60000;
+    a1->mUnk_04.mUnk_04.mPos.mUnk_00 = 0x80000;
+    a1->mUnk_04.mUnk_04.mPos.mUnk_04 = 0x60000;
     a1->mUnk_168.func_ov028_020d5a64();
     v1 = a1->mUnk_178;
     v1->mUnk_00 = v1->mUnk_00 | 8;

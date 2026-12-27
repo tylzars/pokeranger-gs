@@ -214,7 +214,7 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
     if (!v8) {
         return;
     }
-    v8->func_v0();
+    v8->OnDrawDone();
 }
 
 void CEnvEffectEventSign::func_v20() {

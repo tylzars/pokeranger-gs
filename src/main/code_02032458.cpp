@@ -85,8 +85,8 @@ void CEnvEffectGimickStorm::func_v7(void *a1) {
     if (v5) {
         mUnk_a0 = v5;
         mUnk_a4 = p1->mUnk_04;
-        mUnk_80 = 8 << mUnk_a0->mUnk_20;
-        mUnk_84 = 8 << mUnk_a0->mUnk_24;
+        mUnk_80 = 8 << mUnk_a0->mWidthCode;
+        mUnk_84 = 8 << mUnk_a0->mHeightCode;
     } else {
         mUnk_84 = 0x10;
         mUnk_80 = 0x10;
@@ -279,7 +279,7 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
     if (!v8) {
         return;
     }
-    v8->func_v0();
+    v8->OnDrawDone();
 }
 
 void CEnvEffectGimickStorm::func_02032b74(s32 a1) {
@@ -417,8 +417,8 @@ void CEnvEffMassPrimBase::func_02032f8c(s32 a1, CTexture *a2, struct Unk020031ac
     if (a2) {
         mUnk_1a0[a1] = a2;
         mUnk_1b4[a1] = a3;
-        mUnk_1c8[a1] = 8 << mUnk_1a0[a1]->mUnk_20;
-        mUnk_1dc[a1] = 8 << mUnk_1a0[a1]->mUnk_24;
+        mUnk_1c8[a1] = 8 << mUnk_1a0[a1]->mWidthCode;
+        mUnk_1dc[a1] = 8 << mUnk_1a0[a1]->mHeightCode;
         return;
     }
     mUnk_1a0[a1] = 0;

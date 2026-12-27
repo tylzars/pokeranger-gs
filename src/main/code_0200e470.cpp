@@ -447,7 +447,7 @@ s32 Unk02010668::func_0200ee10(struct AcfHeader **a1, s32 a2, s32 a3, s32 a4, s3
         mUnk_18.mUnk_04 = e;
         func_020102c8(&mUnk_18, f);
         if (a4 & 9) {
-            data_020ab234.func_0200cce4(mUnk_18.mUnk_00, (a4 & 0x10) != 0, a9, a10);
+            gPalettePool.SetupPaletteVram(mUnk_18.mUnk_00, (a4 & 0x10) != 0, a9, a10);
         }
         if (!(a4 & 2) && !(a4 & 0x10)) {
             FreeMemory(e);
@@ -475,7 +475,7 @@ s32 Unk02010668::func_0200ee10(struct AcfHeader **a1, s32 a2, s32 a3, s32 a4, s3
                 mUnk_20[g].mUnk_04 = e;
                 func_0201027c(&mUnk_20[g].mUnk_00, m, 0);
                 if ((a4 & 1) && !(a4 & 8)) {
-                    data_020ab014.func_0200c4c4(mUnk_20[g].mUnk_00, (a4 & 0x10) != 0, a7, a8);
+                    gTexturePool.SetupTextureVram(mUnk_20[g].mUnk_00, (a4 & 0x10) != 0, a7, a8);
                 }
                 if (!(a4 & 0xa) && !(a4 & 0x10)) {
                     FreeMemory(e);

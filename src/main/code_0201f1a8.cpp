@@ -40,9 +40,9 @@ void UnkStruct_0201e44c::func_0201f1a8() {
             }
             mUnk_08 = 1;
             mUnk_0c = 0;
-            mUnk_1f0[2].func_0200b888(0, 0x1000, 0);
-            mUnk_1f0[3].func_0200b888(1, 0x1000, 0);
-            mUnk_1f0[1].func_0200b8f8();
+            mUnk_1f0[2].SetAnimation(0, 0x1000, 0);
+            mUnk_1f0[3].SetAnimation(1, 0x1000, 0);
+            mUnk_1f0[1].ClearCell();
             mUnk_a70[1].mUnk_00 = 0x81000;
             mUnk_a70[1].mUnk_04 = 0x2c000;
             mUnk_1f0[1].mUnk_70 = 0x2000;
@@ -56,8 +56,8 @@ void UnkStruct_0201e44c::func_0201f1a8() {
             }
             mUnk_08 = 2;
             mUnk_0c = 0;
-            mUnk_1f0[4].func_0200b888(0, 0x1000, 0);
-            mUnk_1f0[5].func_0200b888(1, 0x1000, 0);
+            mUnk_1f0[4].SetAnimation(0, 0x1000, 0);
+            mUnk_1f0[5].SetAnimation(1, 0x1000, 0);
             break;
         case 2:
             mUnk_0c++;
@@ -70,12 +70,12 @@ void UnkStruct_0201e44c::func_0201f1a8() {
                 mUnk_a70[5].mUnk_00 = 0xd8000;
             }
             if (mUnk_0c == 1) {
-                mUnk_1f0[6].func_0200b888(2, 0x1000, 0);
-                mUnk_1f0[7].func_0200b888(2, 0x1000, 0);
-                mUnk_1f0[8].func_0200b888(2, 0x1000, 0);
-                mUnk_1f0[9].func_0200b888(2, 0x1000, 0);
-                mUnk_1f0[10].func_0200b888(2, 0x1000, 0);
-                mUnk_1f0[11].func_0200b888(2, 0x1000, 0);
+                mUnk_1f0[6].SetAnimation(2, 0x1000, 0);
+                mUnk_1f0[7].SetAnimation(2, 0x1000, 0);
+                mUnk_1f0[8].SetAnimation(2, 0x1000, 0);
+                mUnk_1f0[9].SetAnimation(2, 0x1000, 0);
+                mUnk_1f0[10].SetAnimation(2, 0x1000, 0);
+                mUnk_1f0[11].SetAnimation(2, 0x1000, 0);
             }
             if (mUnk_0c > 1) {
                 mUnk_a70[6].mUnk_00 -= 0xc000;
@@ -108,7 +108,7 @@ void UnkStruct_0201e44c::func_0201f1a8() {
             }
             mUnk_08 = 3;
             mUnk_0c = 0;
-            mUnk_1f0[1].func_0200b888(0, 0x1000, 0);
+            mUnk_1f0[1].SetAnimation(0, 0x1000, 0);
             break;
         case 3:
             mUnk_0c++;
@@ -128,7 +128,7 @@ void UnkStruct_0201e44c::func_0201f1a8() {
             }
             mUnk_08 = 4;
             mUnk_0c = 0;
-            mUnk_1f0[0].func_0200b888(1, 0x1000, 0);
+            mUnk_1f0[0].SetAnimation(1, 0x1000, 0);
             data_020b61b0.func_02022538(0, 10, 2);
             break;
         case 4:
@@ -144,7 +144,7 @@ void UnkStruct_0201e44c::func_0201f1a8() {
             }
             mUnk_08 = 5;
             mUnk_0c = 0;
-            mUnk_1f0[0].func_0200b8f8();
+            mUnk_1f0[0].ClearCell();
             mUnk_1f0[0].mUnk_84 = 0;
             break;
         case 5:
@@ -180,17 +180,17 @@ void UnkStruct_0201e44c::func_0201f1a8() {
             if (mUnk_a70[2].mUnk_00 <= 0x120000) {
                 return;
             }
-            mUnk_1f0[1].func_0200b8f8();
-            mUnk_1f0[2].func_0200b8f8();
-            mUnk_1f0[3].func_0200b8f8();
-            mUnk_1f0[4].func_0200b8f8();
-            mUnk_1f0[5].func_0200b8f8();
-            mUnk_1f0[6].func_0200b8f8();
-            mUnk_1f0[7].func_0200b8f8();
-            mUnk_1f0[8].func_0200b8f8();
-            mUnk_1f0[9].func_0200b8f8();
-            mUnk_1f0[10].func_0200b8f8();
-            mUnk_1f0[11].func_0200b8f8();
+            mUnk_1f0[1].ClearCell();
+            mUnk_1f0[2].ClearCell();
+            mUnk_1f0[3].ClearCell();
+            mUnk_1f0[4].ClearCell();
+            mUnk_1f0[5].ClearCell();
+            mUnk_1f0[6].ClearCell();
+            mUnk_1f0[7].ClearCell();
+            mUnk_1f0[8].ClearCell();
+            mUnk_1f0[9].ClearCell();
+            mUnk_1f0[10].ClearCell();
+            mUnk_1f0[11].ClearCell();
             mUnk_1f0[1].mUnk_84 = 0;
             mUnk_1f0[4].mUnk_84 = 0;
             mUnk_1f0[5].mUnk_84 = 0;

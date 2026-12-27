@@ -425,12 +425,12 @@ void UnkStruct_020287f4::func_0202359c() {
 
     for (i = 0; i < 0x20; i++) {
         if (mUnk_00[i] != 0) {
-            data_020ab4a0.func_0200ce9c(mUnk_00[i]);
+            gRenderer.AddDrawable(mUnk_00[i]);
         }
     }
     for (i = 0; i < 0x54; i++) {
         if (mUnk_250[i] != 0 && mUnk_100[i]) {
-            data_020ab4a0.func_0200ce9c(mUnk_100[i]);
+            gRenderer.AddDrawable(mUnk_100[i]);
         }
     }
 }

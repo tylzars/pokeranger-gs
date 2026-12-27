@@ -82,7 +82,7 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct AcfHeader **a1, stru
                             a0->mUnk_2c = ((u32 *) p)[2];
                         }
                     } else {
-                        data_020ab014.func_0200c4c4(a0->mUnk_20[m].mUnk_00, (a5 & 0x10) != 0, 0, 0);
+                        gTexturePool.SetupTextureVram(a0->mUnk_20[m].mUnk_00, (a5 & 0x10) != 0, 0, 0);
                     }
                 }
                 g += GetAcfFileSize(a1, b + i);

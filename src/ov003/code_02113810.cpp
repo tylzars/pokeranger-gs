@@ -56,7 +56,7 @@ CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
 static inline void setup02113940(CG2DCell *cell, UnkStruct_0200ab40 *res) {
     cell->mUnk_00 = res;
-    cell->func_0200b888(0, 0x1000, 0);
+    cell->SetAnimation(0, 0x1000, 0);
 }
 s32 CSkyUpperEventFlight::func_v5() {
     switch (mUnk_630) {

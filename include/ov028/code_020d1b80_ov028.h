@@ -46,7 +46,7 @@ struct Unkov028_020dd714 {
     void func_ov028_020d2f10(s32 a1);
 
     /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unk0200d080 mUnk_04;
+    /* 004 */ struct Camera mUnk_04;
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 mUnk_20;

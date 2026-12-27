@@ -2527,9 +2527,9 @@ void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, UnkStruc
 
     mUnk_00 = a1;
     mUnk_04 = a2;
-    mUnk_08.mUnk_00.mUnk_00 = 0;
-    mUnk_08.mUnk_00.mUnk_04 = 0;
-    data_020ab4a0.func_0200cee4(&mUnk_08);
+    mUnk_08.mPos.mUnk_00 = 0;
+    mUnk_08.mPos.mUnk_04 = 0;
+    gRenderer.SetCamera(&mUnk_08);
     func_ov027_020e2194();
     mUnk_1c.func_0200e4f0(8);
     v2 = mUnk_1c.func_0200e724(data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
@@ -2664,9 +2664,9 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
 
 void UnkStruct_ov027_020e1754::func_ov027_020e2194() {
     G3X_Reset();
-    data_020ab4a0.func_0200ce88();
-    data_020ab4a0.func_0200cf88();
-    data_020ab4a0.func_0200cef8();
+    gRenderer.Reset();
+    gRenderer.SetupMatrices();
+    gRenderer.Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
@@ -2675,15 +2675,15 @@ void UnkStruct_ov027_020e1754::func_ov027_020e21cc() {
         return;
     }
     G3X_Reset();
-    ((CRenderer *) ((s32) &data_020ab4a0))->func_0200ce88();
-    data_020ab4a0.func_0200cf88();
+    ((CRenderer *) ((s32) &gRenderer))->Reset();
+    gRenderer.SetupMatrices();
     if (func_ov027_020e24ac(1)) {
         mUnk_54->func_v3();
     }
     if (func_ov027_020e24ac(8)) {
         mUnk_78->func_v3();
     }
-    ((CRenderer *) ((s32) &data_020ab4a0))->func_0200cef8();
+    ((CRenderer *) ((s32) &gRenderer))->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

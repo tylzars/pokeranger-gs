@@ -51,8 +51,8 @@
 #include "g3_inlines.h"
 
 CDLChainProcessor::~CDLChainProcessor() {
-    if (mUnk_08 != 0) {
+    if (mUnk_08 != NULL) {
         delete[] mUnk_08;
-        mUnk_08 = 0;
+        mUnk_08 = NULL;
     }
 }

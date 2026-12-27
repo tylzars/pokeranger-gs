@@ -172,7 +172,7 @@ void CFieldColorFilter::func_ov002_020daca0() {
     if ((mUnk_0c & 1) == 0) {
         return;
     }
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CFieldColorFilter::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -197,5 +197,5 @@ void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
     if (!param_1) {
         return;
     }
-    param_1->func_v0();
+    param_1->OnDrawDone();
 }

@@ -160,7 +160,7 @@ void CCaptureParticle::func_v4() {
 }
 
 void CCaptureParticle::func_v5() {
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CCaptureParticle::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -188,5 +188,5 @@ void CCaptureParticle::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }

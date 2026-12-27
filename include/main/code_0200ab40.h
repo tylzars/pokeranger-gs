@@ -14,21 +14,21 @@ struct Unk01ff8050B;
 struct CG2DCell;
 struct Unk0200b300D;
 
-struct Unk0200b91c;
+struct OamBuffer;
 
 struct CG2DCell {
     CG2DCell();
     ~CG2DCell();
     s32 func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct Unk020031ac *a5);
-    s32 func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk020031ac *a5, s32 a6);
-    void func_0200b908();
-    s32 func_0200b874(s32 a1);
-    s32 func_0200b888(s32 a1, s32 a2, s32 a3);
-    s32 func_0200b8f8();
-    s32 func_0200b95c(s32 a1, struct Unk0200b91c *a2, void *a3);
+    s32 DrawTransformedOams(s32 a1, struct OamBuffer *a2, s32 a3, s32 a4, struct Unk020031ac *a5, s32 a6);
+    void ClearDrawResults();
+    BOOL SetCell(s32 a1);
+    BOOL SetAnimation(s32 a1, s32 a2, s32 a3);
+    BOOL ClearCell();
+    s32 DrawToOamBuffer(s32 a1, struct OamBuffer *a2, void *a3);
     void func_0200b29c();
     void func_0200b2c0();
-    void func_0201af9c_draw(s32 x, s32 y, struct Unk0200b91c *anim);
+    void func_0201af9c_draw(s32 x, s32 y, struct OamBuffer *anim);
 
     /* 00 */ struct UnkStruct_0200ab40 *mUnk_00;
     /* 04 */ s32 mUnk_04;

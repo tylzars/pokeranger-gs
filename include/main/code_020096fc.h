@@ -5,6 +5,7 @@
 #include "code_0206a008.h"
 #include "main/code_0200c14c.h"
 #include "code_0206a700.h"
+#include "main/code_0200b4c0.h" // CTextureVramBlock
 
 // The settings of one background, handed to the hardware by func_02009e6c.
 class UnkStruct_02009e34 {
@@ -28,12 +29,12 @@ public:
 };
 
 struct Unk02009dfc;
-struct Unk0200b91c;
+struct OamBuffer;
 struct UnkU8x4;
-struct Unk020ab014;
-struct Unk020ab234;
+struct TexturePool;
+struct PalettePool;
 
-struct Unkov002_02113460Y;
+struct TexturePalette;
 struct Unk02009dfc {
     Unk02009dfc();
     ~Unk02009dfc();
@@ -46,64 +47,64 @@ struct Unk02009dfc {
     /* 5 */ u8 pad_05[0x4];
 };
 
-struct Unk0200b91c {
-    Unk0200b91c();
-    ~Unk0200b91c();
-    void func_0200b9f8(s32 a1);
-    void func_0200ba08();
-    void func_0200ba24(s32 a1);
-    s32 func_0200ba70(s32 a1);
-    s32 func_0200ba8c(s32 a1);
-    void func_0200baa8();
-    void func_0200badc();
-    void func_0200bb40();
-    s32 func_0200baf8(struct UnkU8x4 *a1, s32 a2, s32 a3);
+struct OamBuffer {
+    OamBuffer();
+    ~OamBuffer();
+    void Init(s32 a1);
+    void Reset();
+    void Clear(s32 a1);
+    s32 AddOamCount(s32 a1);
+    s32 AddAffineCount(s32 a1);
+    void Upload();
+    void StoreCache();
+    void ClearReservations();
+    BOOL ReserveEntries(struct UnkU8x4 *a1, s32 a2, s32 a3);
 
-    /* 000 */ GXOamAttr mUnk_00[0x80];
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ s32 mUnk_408;
-    /* 40c */ s32 mUnk_40c;
-    /* 410 */ s32 mUnk_410;
-    /* 414 */ s32 mUnk_414;
+    /* 000 */ GXOamAttr mOam[0x80];
+    /* 400 */ s32 mOamCount;
+    /* 404 */ s32 mAffineCount;
+    /* 408 */ s32 mScreen;
+    /* 40c */ s32 mIsDirty;
+    /* 410 */ s32 mReservedOamCount;
+    /* 414 */ s32 mReservedAffineCount;
 };
 
-struct Unk020ab014 {
-    Unk020ab014();
-    ~Unk020ab014();
-    s32 func_0200c37c(class CTextureBase *a1);
-    class CTextureVramBlock *func_0200c14c(s32 a1, s32 a2, s32 a3);
-    void func_0200c530();
-    void func_0200c4f4(class CTextureBase *a1);
-    void func_0200c4c4(CTextureBase *a1, s32 a2, s32 a3, s32 a4);
-    void func_0200bf90(s32 a1);
-    void func_0200c54c(s32 a1);
-    void func_0200c664();
-    void func_0200bfb4();
-    class CTexture *func_0200bff4(NNSG2dCharacterData *a1, s32 a2, s32 a3);
-    class CTexture1D *func_0200c0a4(NNSG2dCharacterData *a1, s32 a2, s32 a3);
-    void *func_0200c1f8(s32 a1, s32 a2, s32 a3);
-    /* 0 */ struct Unk0200c638 *mUnk_00;
-    /* 4 */ struct Unk0200c638 *mUnk_04;
-    /* 8 */ u32 mUnk_08;
-    /* c */ struct Unk0200c6a8 mUnk_0c;
+struct TexturePool {
+    TexturePool();
+    ~TexturePool();
+    BOOL DeleteTexture(class CTextureBase *a1);
+    CTextureVramBlock *CreateVramBlock(s32 a1, s32 a2, s32 a3);
+    void NopWalkBlocks();
+    void FreeTextureVram(class CTextureBase *a1);
+    void SetupTextureVram(CTextureBase *a1, s32 a2, s32 a3, s32 a4);
+    void InitVramManager(s32 a1);
+    void Init(s32 a1);
+    void DeleteRampTexture();
+    void Release();
+    class CTexture *CreateTexture(NNSG2dCharacterData *a1, s32 a2, s32 a3);
+    class CTexture1D *CreateTexture1D(NNSG2dCharacterData *a1, s32 a2, s32 a3);
+    void *AllocSlot(s32 a1, s32 a2, s32 a3);
+    /* 0 */ struct TexturePoolBlock *mFirstBlock;
+    /* 4 */ struct TexturePoolBlock *mBlocks;
+    /* 8 */ u32 mUsedBlockMask;
+    /* c */ struct TexVramManagerWork mVramManagerWork;
 };
 
-struct Unk020ab234 {
-    Unk020ab234();
-    ~Unk020ab234();
-    s32 func_0200cbb0(struct Unkov002_02113460Y *a1);
-    s32 func_0200cd0c(struct Unkov002_02113460Y *a1);
-    void func_0200cce4(struct Unkov002_02113460Y *a1, s32 a2, s32 a3, s32 a4);
-    void func_0200c840(s32 a1);
-    void func_0200c8b0(s32 a1);
-    void func_0200cd48();
-    void func_0200c864();
-    struct Unkov002_02113460Y *func_0200c9e4(NNSG2dPaletteData *a1, s32 a2);
-    /* 0 */ struct Unk0200c988B *mUnk_00;
-    /* 4 */ struct Unk0200c988B *mUnk_04;
-    /* 8 */ u32 mUnk_08;
-    /* c */ struct Unk0200cd78 mUnk_0c;
+struct PalettePool {
+    PalettePool();
+    ~PalettePool();
+    BOOL DeletePalette(struct TexturePalette *a1);
+    s32 FreePaletteVram(struct TexturePalette *a1);
+    void SetupPaletteVram(struct TexturePalette *a1, s32 a2, s32 a3, s32 a4);
+    void InitVramManager(s32 a1);
+    void Init(s32 a1);
+    void DeleteWhitePalette();
+    void Release();
+    struct TexturePalette *CreatePalette(NNSG2dPaletteData *a1, s32 a2);
+    /* 0 */ struct PalettePoolBlock *mFirstBlock;
+    /* 4 */ struct PalettePoolBlock *mBlocks;
+    /* 8 */ u32 mUsedBlockMask;
+    /* c */ struct PlttVramManagerWork mVramManagerWork;
 };
 
 class UnkStruct_02009df8 {
@@ -121,8 +122,8 @@ public:
 
 extern UnkStruct_02009df8 data_020aa7a0;
 
-extern struct Unk020ab014 data_020ab014;
-extern struct Unk020ab234 data_020ab234;
+extern struct TexturePool gTexturePool;
+extern struct PalettePool gPalettePool;
 
 void func_020096fc(s32 a0, s32 a1);
 void func_02009724(s32 a0, s32 a1);
@@ -137,7 +138,7 @@ void func_02009820(s32 a0, s32 a1);
 void func_02009834(s32 a0, const void *a1, s32 a2, s32 a3);
 void func_02009858(s32 a0, const void *a1, s32 a2, s32 a3);
 void func_0200987c(s32 a0, const void *a1, s32 a2, s32 a3);
-void func_020098a0(s32 a0, struct Unk0200b91c *a1, s32 a2, s32 a3);
+void func_020098a0(s32 a0, struct OamBuffer *a1, s32 a2, s32 a3);
 void func_020098c4(s32 a0, const void *a1, s32 a2, s32 a3);
 void func_020098e8(s32 a0, const void *a1, s32 a2, s32 a3);
 void func_0200990c(const void *a0, u32 a1, u32 a2);

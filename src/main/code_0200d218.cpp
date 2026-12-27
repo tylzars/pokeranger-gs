@@ -50,46 +50,46 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-s32 CNCGRFile::func_0200d218(NNSG2dCharacterData **a1) {
-    NNSG2dBinaryBlockHeader *v1;
+BOOL CNCGRFile::UnpackObjCharsFile(NNSG2dCharacterData **outData) {
+    NNSG2dBinaryBlockHeader *header;
 
-    v1 = FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x43484152);
-    if (v1 == 0) {
-        *a1 = 0;
-        return 0;
+    header = FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x43484152);
+    if (header == NULL) {
+        *outData = NULL;
+        return FALSE;
     }
-    func_0200d208((NNSG2dCharacterData *) (v1 + 1));
-    *a1 = (NNSG2dCharacterData *) (v1 + 1);
-    return 1;
+    NNS_G2dUnpackNCG((NNSG2dCharacterData *) (header + 1));
+    *outData = (NNSG2dCharacterData *) (header + 1);
+    return TRUE;
 }
 
-CNCGRFile::CNCGRFile() : mUnk_18(0) {}
+CNCGRFile::CNCGRFile() : mUnk_18(NULL) {}
 
 CNCGRFile::~CNCGRFile() {}
 
 s32 CNCGRFile::OnLoad() {
-    if (((CNCGRFile *) mUnk_0c)->func_0200d218(&mUnk_18) != 0) {
+    if (((CNCGRFile *) mUnk_0c)->UnpackObjCharsFile(&mUnk_18) != 0) {
         return 1;
     }
-    mUnk_18 = 0;
+    mUnk_18 = NULL;
     Unload();
     return 0;
 }
 
-u8 *CNCGRFile::func_0200d2e4() {
-    NNSG2dCharacterData *v1;
+u8 *CNCGRFile::GetRawData() {
+    NNSG2dCharacterData *data;
 
-    v1 = mUnk_18;
-    return v1 ? (u8 *) v1->mRawData : 0;
+    data = mUnk_18;
+    return data ? (u8 *) data->mRawData : NULL;
 }
 
-s32 CNCGRFile::func_0200d2f8() {
-    NNSG2dCharacterData *v1;
+s32 CNCGRFile::GetDataSize() {
+    NNSG2dCharacterData *data;
 
-    v1 = mUnk_18;
-    return v1 ? v1->mSzByte : 0;
+    data = mUnk_18;
+    return data ? data->mSzByte : 0;
 }
 
-void func_0200d30c(NNSG2dPaletteData *a0) {
-    a0->mRawData = (void *) ((s32) a0->mRawData + (s32) a0);
+void RelocatePaletteData(NNSG2dPaletteData *plttData) {
+    plttData->mRawData = (void *) ((s32) plttData->mRawData + (s32) plttData);
 }

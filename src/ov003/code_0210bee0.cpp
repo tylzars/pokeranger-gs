@@ -928,7 +928,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
         return;
     }
     mUnk_b3c.func_ov003_0210dfd4(v4, &mUnk_1dc);
-    data_020ab4a0.func_0200ce9c(&mUnk_b3c);
+    gRenderer.AddDrawable(&mUnk_b3c);
 }
 
 extern const s32 data_ov003_0211982c[];

@@ -59,6 +59,6 @@ void CFieldTargetLine::func_v3(IDrawableListener *a1) {
     G3_VtxXY((mUnk_10 + dx) >> 12, (mUnk_14 - dy) >> 12);
     G3_End();
     if (a1 != 0) {
-        a1->func_v0();
+        a1->OnDrawDone();
     }
 }

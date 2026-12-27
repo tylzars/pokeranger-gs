@@ -138,7 +138,7 @@ void func_ov025_020d07c4(void) {
     s32 j;
 
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
-    v1 = (Unk020aa7d4 *) &data_020aa7d4[1];
+    v1 = (Unk020aa7d4 *) &gScreenOamBuffers[1];
     n = 0;
     for (i = 0; i < 0xc0; i += 0x40) {
         for (j = 0; j < 0x100; j += 0x40, n++) {

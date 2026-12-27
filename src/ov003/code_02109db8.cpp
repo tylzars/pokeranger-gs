@@ -119,9 +119,9 @@ void CSkyActor::func_v3() {
             l += MUL_FIXED12_ROUNDED(m[1], g) + MUL_FIXED12_ROUNDED(m[3], h);
         }
         mUnk_234.func_ov003_0210a974(k, l, n, CActor::func_v21(), c, 0);
-        data_020ab4a0.func_0200ce9c(&mUnk_234);
+        gRenderer.AddDrawable(&mUnk_234);
     } else {
-        data_020ab4a0.func_0200ce9c(&mUnk_148);
+        gRenderer.AddDrawable(&mUnk_148);
     }
     if (b != mUnk_18) {
         if (c->func_ov003_0210a200_inline()) {

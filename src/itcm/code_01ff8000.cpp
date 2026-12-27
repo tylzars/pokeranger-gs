@@ -12,13 +12,13 @@
 
 CDLChainProcessor gDLChainProcessor;
 
-void SendDisplayList(struct Unk0200cdd8 *list, s32 callbackArg, s32 offset, s32 useFast) {
+void SendDisplayList(struct CommandListBuffer *list, s32 callbackArg, s32 offset, s32 useFast) {
     if (useFast != 0) {
-        MI_SendGXCommandAsyncFast(3, list->mUnk_14 + offset, list->mUnk_1c - (offset << 2),
+        MI_SendGXCommandAsyncFast(3, list->mBuffer + offset, list->mListSize - (offset << 2),
                                   (void (*)(u32)) NotifyDisplayListSent, callbackArg);
         return;
     }
-    MI_SendGXCommandAsync(3, (s32) list->mUnk_14, list->mUnk_1c - (offset << 2), (s32(*)()) NotifyDisplayListSent,
+    MI_SendGXCommandAsync(3, (s32) list->mBuffer, list->mListSize - (offset << 2), (s32(*)()) NotifyDisplayListSent,
                           callbackArg);
 }
 
@@ -31,10 +31,10 @@ void NotifyDisplayListSent(s32 (***listener)(...)) {
 
 void CDLChainProcessor::SendCurrentList(s32 async) {
     struct DLChainEntry *entry;
-    struct Unk0200cdd8 *list;
+    struct CommandListBuffer *list;
     struct DLChainCallback *callback;
 
-    entry = mUnk_14;
+    entry = mCurrentEntry;
     if (entry == NULL || entry->mKind == 0) {
         return;
     }
@@ -45,35 +45,35 @@ void CDLChainProcessor::SendCurrentList(s32 async) {
     if (list == NULL) {
         return;
     }
-    callback = mUnk_20;
+    callback = mCallback;
     if (callback != NULL) {
         callback->mFuncs[0](callback, entry->mCallbackArg);
     }
     if (async != 0) {
-        SendDisplayList(list, (s32) this, mUnk_1c, 1);
+        SendDisplayList(list, (s32) this, mSendStartWord, 1);
         return;
     }
-    list->func_0200ce0c(0);
+    list->Send(0);
 }
 
 void CDLChainProcessor::AdvanceChain() {
     s32 count;
     s32 remaining;
 
-    count = mUnk_10;
+    count = mEntriesRemaining;
     if (count == 0) {
         return;
     }
     remaining = count - 1;
-    mUnk_10 = remaining;
+    mEntriesRemaining = remaining;
     if (remaining == 0) {
         mUnk_18 = 0;
         return;
     }
-    mUnk_14 = mUnk_14 + 1;
+    mCurrentEntry = mCurrentEntry + 1;
     SendCurrentList(1);
 }
 
-void CDLChainProcessor::func_v0() {
+void CDLChainProcessor::OnDrawDone() {
     AdvanceChain();
 }

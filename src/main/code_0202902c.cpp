@@ -165,7 +165,7 @@ void CEnvEffectBase::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CEnvEffectBase::func_v18(s32 a1, s32 a2) {
@@ -190,10 +190,10 @@ void CEnvEffectBase::func_020292c4(struct Unk02029298B *a1) {
     AddCommandListColor(&sp14, a1->mUnk_20);
     v1 = a1->mUnk_00;
     if (v1) {
-        u32 format = ((u32) (v1->mUnk_0c << 16) >> 16);
-        s32 height = v1->mUnk_24;
-        s32 width = v1->mUnk_20;
-        s32 address = v1->mUnk_04;
+        u32 format = ((u32) (v1->mVramKey << 16) >> 16);
+        s32 height = v1->mHeightCode;
+        s32 width = v1->mWidthCode;
+        s32 address = v1->mFormat;
         AddCommandListTexImage(&sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, format << 3);
         v2 = a1->mUnk_04;
         AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
@@ -263,8 +263,8 @@ void CEnvEffectBase::func_02029624(CTexture *a1, struct Unk020031ac *a2) {
     if (a1) {
         mUnk_a0 = a1;
         mUnk_a4 = a2;
-        mUnk_80 = 8 << mUnk_a0->mUnk_20;
-        mUnk_84 = 8 << mUnk_a0->mUnk_24;
+        mUnk_80 = 8 << mUnk_a0->mWidthCode;
+        mUnk_84 = 8 << mUnk_a0->mHeightCode;
         return;
     }
     mUnk_a0 = 0;

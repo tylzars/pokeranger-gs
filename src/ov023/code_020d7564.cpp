@@ -71,7 +71,7 @@ void CWaterGauge::func_ov023_020d7668(s32 a1, s32 a2, s32 a3) {
 }
 
 void CDrawable::func_ov023_020d76e4() {
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CWaterGauge::func_v2(s32 a1, Unk020031ac *a2) {

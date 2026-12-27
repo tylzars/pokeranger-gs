@@ -39,7 +39,7 @@
 #include "ov003/code_020fcd54.h"
 
 class CCaptureContext *data_ov003_0211dde0;
-Unk0200d07c data_ov003_0211ddf0;
+CameraHolder data_ov003_0211ddf0;
 
 struct T6 {
     struct UnkU16x2 p[6];
@@ -274,17 +274,17 @@ void CCaptureScene::func_ov003_020d05c4() {
 void CCaptureScene::func_v3() {
     class CRenderer *v1;
 
-    v1 = &data_020ab4a0;
+    v1 = &gRenderer;
     G3X_Reset();
-    v1->func_0200ce88();
-    v1->func_0200cee4(&data_ov003_0211ddf0.mUnk_00);
-    v1->func_0200cf88();
+    v1->Reset();
+    v1->SetCamera(&data_ov003_0211ddf0.mCamera);
+    v1->SetupMatrices();
     data_ov003_0211dde0->func_v8();
     if (mUnk_14) {
         mUnk_14->func_v3();
     }
-    v1->func_0200cf7c();
-    v1->func_0200d018();
+    v1->DrawWrapper();
+    v1->NopRenderer();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

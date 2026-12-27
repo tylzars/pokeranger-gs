@@ -199,7 +199,7 @@ void CActor::func_v3() {
             if (v12 < 0x1000) {
                 return;
             }
-            data_020ab4a0.func_0200ce9c(&mUnk_148);
+            gRenderer.AddDrawable(&mUnk_148);
             if (v4 != mUnk_18) {
                 v14 = v6->mUnk_08 != 0;
                 if (v14 != 0) {
@@ -430,19 +430,19 @@ u8 data_020a28b0[8] = {0x1c, 0x1a, 0x12, 0x11, 0x0f, 0x0a, 0x06, 0x02};
 u8 *data_020a2904[8] = {data_020a2878, data_020a287c, data_020a2880, data_020a2884,
                         data_020a2888, data_020a2890, data_020a2898, data_020a28b0};
 
-static inline u32 func_v3_inline5(struct Unkov002_02113460Y *a) {
-    return (a->mUnk_04 & 0xffff) << 3;
+static inline u32 func_v3_inline5(struct TexturePalette *a) {
+    return (a->mVramKey & 0xffff) << 3;
 }
 
-static inline s32 func_v3_inline7(struct Unkov002_02113460Y *a) {
-    return a->mUnk_00 == 2 ? 1 : 0;
+static inline s32 func_v3_inline7(struct TexturePalette *a) {
+    return a->mFormat == 2 ? 1 : 0;
 }
 
-static inline void func_v3_inline(struct Unkov002_02113460Y *a) {
+static inline void func_v3_inline(struct TexturePalette *a) {
     reg_G3_TEXPLTT_BASE = func_v3_inline5(a) >> (4 - func_v3_inline7(a));
 }
 
-static inline void func_v3_inline6(struct Unkov002_02113460Y *a, s32 b) {
+static inline void func_v3_inline6(struct TexturePalette *a, s32 b) {
     reg_G3_TEXPLTT_BASE = (func_v3_inline5(a) + (b << 5)) >> (4 - func_v3_inline7(a));
 }
 
@@ -462,13 +462,13 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     s32 v3 = v1 + 1 + b1;
     G3_PushMtx();
     if ((mUnk_3c & 0x10) && mUnk_30 != 0) {
-        struct Unkov002_02113460Y *p1 = data_020ab224;
+        struct TexturePalette *p1 = gWhitePalette;
         if (p1 != 0) {
             func_v3_inline(p1);
         }
     } else {
         if (mUnk_21 >= 0) {
-            struct Unkov002_02113460Y *p2 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
+            struct TexturePalette *p2 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
             if (p2 != 0) {
                 func_v3_inline6(p2, mUnk_21);
             }
@@ -490,7 +490,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     }
     G3_PopMtx(1);
     if ((mUnk_3c & 1) && mUnk_30 != 0) {
-        struct Unkov002_02113460Y *p3 = data_020ab224;
+        struct TexturePalette *p3 = gWhitePalette;
         if (p3 != 0) {
             func_v3_inline(p3);
         }
@@ -520,13 +520,13 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     }
     if (mUnk_3c & 4) {
         if ((mUnk_3c & 8) && mUnk_30 != 0) {
-            struct Unkov002_02113460Y *p4 = data_020ab224;
+            struct TexturePalette *p4 = gWhitePalette;
             if (p4 != 0) {
                 func_v3_inline(p4);
             }
         } else {
             if (mUnk_21 >= 0) {
-                struct Unkov002_02113460Y *p5 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
+                struct TexturePalette *p5 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
                 if (p5 != 0) {
                     func_v3_inline6(p5, mUnk_21);
                 }
@@ -534,7 +534,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         }
         for (i = 0; i < mUnk_82; i++) {
             G3_PushMtx();
-            struct Unkov002_02113460Y *p6 = data_020ab224;
+            struct TexturePalette *p6 = gWhitePalette;
             if (p6 != 0) {
                 func_v3_inline(p6);
             }
@@ -553,7 +553,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     }
     if ((mUnk_3c & 2) && mUnk_30 != 0) {
         G3_PushMtx();
-        struct Unkov002_02113460Y *p7 = data_020ab224;
+        struct TexturePalette *p7 = gWhitePalette;
         if (p7 != 0) {
             func_v3_inline(p7);
         }
@@ -569,14 +569,14 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
 void CActor::CDrawImp::func_02011414(u32 a1, CTextureVramBlock *a2) {
     u32 v1;
     s32 v2;
-    Unk020ab014 *v3;
+    TexturePool *v3;
 
     v1 = a1;
     v2 = mUnk_89;
-    v3 = &data_020ab014;
+    v3 = &gTexturePool;
     CTextureVramBlock *v4;
     if (v2 != 0 && (v4 = mUnk_34)) {
-        v3->func_0200c37c(v4);
+        v3->DeleteTexture(v4);
     }
     mUnk_89 = 0;
     if (a2) {
@@ -584,17 +584,17 @@ void CActor::CDrawImp::func_02011414(u32 a1, CTextureVramBlock *a2) {
         mUnk_89 = 0;
         return;
     }
-    mUnk_34 = (v3->func_0200c14c(v1, 0, 1));
+    mUnk_34 = (v3->CreateVramBlock(v1, 0, 1));
     mUnk_89 = 1;
 }
 
 void CActor::CDrawImp::func_02011480() {
     CTextureVramBlock *v1;
 
-    struct Unk020ab014 *pD = &data_020ab014;
+    struct TexturePool *pD = &gTexturePool;
 
     if (mUnk_89 != 0 && (v1 = mUnk_34) != 0) {
-        pD->func_0200c37c(v1);
+        pD->DeleteTexture(v1);
     }
     mUnk_34 = 0;
     mUnk_89 = 0;

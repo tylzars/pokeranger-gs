@@ -58,10 +58,10 @@ s32 UnkStruct_0200ab40::func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4) {
         v1 = 0;
     }
     if (v1 != 0) {
-        if (a4 <= 0 || a4 > mUnk_00.func_0200d2f8() - a2) {
-            a4 = mUnk_00.func_0200d2f8() - a2;
+        if (a4 <= 0 || a4 > mUnk_00.GetDataSize() - a2) {
+            a4 = mUnk_00.GetDataSize() - a2;
         }
-        func_0200987c(a1, (const void *) (a2 + (s32) mUnk_00.func_0200d2e4()), a3, a4);
+        func_0200987c(a1, (const void *) (a2 + (s32) mUnk_00.GetRawData()), a3, a4);
         mUnk_70 = a3;
         return a4;
     }
@@ -77,10 +77,10 @@ s32 UnkStruct_0200ab40::func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4) {
         v1 = 0;
     }
     if (v1 != 0) {
-        if (a4 <= 0 || a4 > mUnk_1c.func_0200d408() - a2) {
-            a4 = mUnk_1c.func_0200d408() - a2;
+        if (a4 <= 0 || a4 > mUnk_1c.GetDataSize() - a2) {
+            a4 = mUnk_1c.GetDataSize() - a2;
         }
-        func_020098e8(a1, (const void *) (a2 + (s32) mUnk_1c.func_0200d3f4()), a3, a4);
+        func_020098e8(a1, (const void *) (a2 + (s32) mUnk_1c.GetRawData()), a3, a4);
         mUnk_74 = a3;
         return a4;
     }
@@ -308,7 +308,7 @@ CG2DCell::CG2DCell() {
     mUnk_04 = 0;
     mUnk_08 = 0;
     mUnk_6c = 0;
-    func_0200b908();
+    ClearDrawResults();
     mUnk_70 = 0x1000;
     mUnk_74 = 0x1000;
     mUnk_78 = 0;
@@ -358,7 +358,7 @@ s32 CG2DCell::func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct Unk020
     s32 v12;
 
     v1 = 0;
-    func_0200b908();
+    ClearDrawResults();
     if (mUnk_00 != 0) {
         Unk020031ac sp14 = *a5;
         v4 = mUnk_04;

@@ -60,10 +60,10 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
             v5 = &v4[v2];
             v6 = ::new CTexture;
             v5->mUnk_04 = v6;
-            func_0200bbbc(v6, mUnk_00.mUnk_18, 0);
-            v5->mUnk_04->func_v2(&data_020ab014.mUnk_0c, 0, 0, 0);
+            SetTextureCharData(v6, mUnk_00.mUnk_18, 0);
+            v5->mUnk_04->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
             mUnk_00.Unload();
-            if (mUnk_38[v2].mUnk_04->mUnk_0c == 0) {
+            if (mUnk_38[v2].mUnk_04->mVramKey == 0) {
                 func_0202a1d0(v2);
                 v1 = 0;
             }
@@ -90,9 +90,9 @@ s32 UnkStruct_02029a00::func_02029c04(s32 a1) {
         v4[v2].mUnk_00 = a1;
         v6 = ::new CTexture;
         v5->mUnk_04 = v6;
-        func_0200bbbc(v6, mUnk_00.mUnk_18, 0);
+        SetTextureCharData(v6, mUnk_00.mUnk_18, 0);
         v6 = v5->mUnk_04;
-        v6->func_v2(&data_020ab014.mUnk_0c, 1, 0, 0);
+        v6->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
         v1 = v2;
     }
     return v1;
@@ -107,7 +107,7 @@ s32 UnkStruct_02029a00::func_02029d1c(s32 a1) {
     if (v2 != -1) {
         if (GetVramTransferTotalSize() == 0) {
             mUnk_00.Unload();
-            if (mUnk_38[v2].mUnk_04->mUnk_0c == 0) {
+            if (mUnk_38[v2].mUnk_04->mVramKey == 0) {
                 func_0202a1d0(v2);
             }
             v1 = 1;
@@ -124,7 +124,7 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
     CBinaryFileLoadManage *v3 __attribute__((aligned(4)));
     struct Unk02029a00C *v4;
     struct Unk02029a00C *v5;
-    struct Unkov002_02113460Y *v6;
+    struct TexturePalette *v6;
 
     v1 = 1;
     if (func_0202a34c(v1, a1) == -1) {
@@ -136,12 +136,12 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
             v4 = mUnk_100;
             v4[v2].mUnk_00 = a1;
             v5 = &v4[v2];
-            v6 = new Unkov002_02113460Y;
+            v6 = new TexturePalette;
             v5->mUnk_04 = v6;
-            func_0200c710(v6, mUnk_1c.mUnk_18);
-            func_0200c738(v5->mUnk_04, &data_020ab234.mUnk_0c, 0, 0, 0);
+            SetPaletteData(v6, mUnk_1c.mUnk_18);
+            LoadPaletteVram(v5->mUnk_04, &gPalettePool.mVramManagerWork, 0, 0, 0);
             mUnk_1c.Unload();
-            if (mUnk_100[v2].mUnk_04->mUnk_04 == 0) {
+            if (mUnk_100[v2].mUnk_04->mVramKey == 0) {
                 func_0202a23c(v2);
                 v1 = 0;
             }
@@ -158,7 +158,7 @@ s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
     struct Unk02029a00C *v3;
     CBinaryFileLoadManage *v4 __attribute__((aligned(4)));
     struct Unk02029a00C *v5;
-    struct Unkov002_02113460Y *v6;
+    struct TexturePalette *v6;
 
     v1 = -1;
     if (func_0202a34c(1, a1) == -1 && (v2 = func_0202a34c(1, -1)) != -1) {
@@ -168,10 +168,10 @@ s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
         v4->Load(&mUnk_1c, a1, 0, 0);
         DC_FlushAll();
         v3[v2].mUnk_00 = a1;
-        v6 = new Unkov002_02113460Y;
+        v6 = new TexturePalette;
         v5->mUnk_04 = v6;
-        func_0200c710(v6, mUnk_1c.mUnk_18);
-        func_0200c738(v5->mUnk_04, &data_020ab234.mUnk_0c, 1, 0, 0);
+        SetPaletteData(v6, mUnk_1c.mUnk_18);
+        LoadPaletteVram(v5->mUnk_04, &gPalettePool.mVramManagerWork, 1, 0, 0);
         v1 = v2;
     }
     return v1;
@@ -186,7 +186,7 @@ s32 UnkStruct_02029a00::func_02029f84(s32 a1) {
     if (v2 != -1) {
         if (GetVramTransferTotalSize() == 0) {
             mUnk_1c.Unload();
-            if (mUnk_100[v2].mUnk_04->mUnk_04 == 0) {
+            if (mUnk_100[v2].mUnk_04->mVramKey == 0) {
                 func_0202a23c(v2);
             }
             v1 = 1;
@@ -284,7 +284,7 @@ void UnkStruct_02029a00::func_0202a1d0(s32 a1) {
     if (v1[a1].mUnk_00 == -1) {
         return;
     }
-    v3 = v2->mUnk_04->mUnk_0c;
+    v3 = v2->mUnk_04->mVramKey;
     if (v3 != 0) {
         NNS_GfdDefaultFuncFreeTexVram(v3);
     }
@@ -306,7 +306,7 @@ void UnkStruct_02029a00::func_0202a23c(s32 a1) {
     if (v1[a1].mUnk_00 == -1) {
         return;
     }
-    v3 = v2->mUnk_04->mUnk_04;
+    v3 = v2->mUnk_04->mVramKey;
     if (v3 != 0) {
         NNS_GfdFreeLnkPlttVram(v3);
     }
@@ -544,7 +544,7 @@ void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
     if (!v9) {
         return;
     }
-    v9->func_v0();
+    v9->OnDrawDone();
 }
 
 extern const struct Unk0202a830V data_0209bcf0[12];

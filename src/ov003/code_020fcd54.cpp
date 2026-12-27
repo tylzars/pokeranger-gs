@@ -227,10 +227,10 @@ void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1) {
     v6 = v3 + -v5;
     v7 = a0->mUnk_0c;
     if (v4 != 0) {
-        v7->func_0200b874(0);
+        v7->SetCell(0);
         a0->mUnk_0c->mUnk_7c = v6;
     } else {
-        v7->func_0200b874(1);
+        v7->SetCell(1);
         a0->mUnk_0c->mUnk_7c = v6 + 3;
     }
     func_ov003_020fd494(a0, 1);
@@ -270,7 +270,7 @@ void Unkov003_020fd260::func_ov003_020fd454() {
     if (mUnk_00 == 0) {
         return;
     }
-    mUnk_0c->func_0200b95c(reg_GX_DISPCNT & 0x300010, data_020aa7d4, &mUnk_20);
+    mUnk_0c->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, gScreenOamBuffers, &mUnk_20);
 }
 
 void func_ov003_020fd494(Unkov003_020fd260 *a0, s32 a1) {

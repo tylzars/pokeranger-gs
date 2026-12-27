@@ -56,7 +56,7 @@ void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CEnvEffectFilterBase::func_v8(u32 a1) {

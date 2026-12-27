@@ -192,7 +192,7 @@ void CDemoLine::func_ov028_020d7c40() {
     if (mUnk_a1c == 0) {
         return;
     }
-    data_020ab4a0.func_0200ce9c(this);
+    gRenderer.AddDrawable(this);
 }
 
 s32 CDemoLine::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -301,7 +301,7 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CDemoLine::func_ov028_020d82a0(s32 a1, s32 a2) {

@@ -133,7 +133,7 @@ void Unkov003_020d18d8::func_ov003_020d18d8(s32 a1) {
     for (v1 = 0; v1 < 3; v1++) {
         v2 = mUnk_0c[v1];
         if (v2 != 0) {
-            mUnk_00[v1] = data_020ab014.func_0200c14c(v2, 0, 1);
+            mUnk_00[v1] = gTexturePool.CreateVramBlock(v2, 0, 1);
         }
     }
 }
@@ -141,7 +141,7 @@ void Unkov003_020d18d8::func_ov003_020d18d8(s32 a1) {
 void Unkov003_020d18d8::func_ov003_020d19c8() {
     for (s32 i = 0; i < 3; i++) {
         if (mUnk_00[i] != 0) {
-            data_020ab014.func_0200c37c(mUnk_00[i]);
+            gTexturePool.DeleteTexture(mUnk_00[i]);
             mUnk_00[i] = 0;
         }
         mUnk_0c[i] = 0;
@@ -220,7 +220,7 @@ void Unkov003_0211e134::func_ov003_020d1ac4() {
 
 void Unkov003_0211e134::func_ov003_020d1b64() {
     mUnk_00.func_ov003_020d185c(0x32000);
-    mUnk_00.mUnk_08 = data_020ab014.func_0200c14c(0x4000, 0, 1);
+    mUnk_00.mUnk_08 = gTexturePool.CreateVramBlock(0x4000, 0, 1);
 }
 
 void Unkov003_0211e134::func_ov003_020d1b94() {
@@ -234,7 +234,7 @@ void Unkov003_0211e134::func_ov003_020d1b94() {
         v2++;
         v1++;
     } while (v2 < 7);
-    mUnk_0c.mUnk_08 = data_020ab014.func_0200c14c(0x4000, 0, 1);
+    mUnk_0c.mUnk_08 = gTexturePool.CreateVramBlock(0x4000, 0, 1);
 }
 
 void Unkov003_0211e134::func_ov003_020d1be4(s32 a1) {

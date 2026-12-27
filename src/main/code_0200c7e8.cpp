@@ -19,87 +19,88 @@
 #include "code_02076170.h"
 #include "unk_virtuals.h"
 
-struct Unkov002_02113460Y *data_020ab224;
-Unk020ab234 data_020ab234;
+struct TexturePalette *gWhitePalette;
+PalettePool gPalettePool;
 
-u8 data_020a2568[32] = {0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f,
-                        0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f};
+u8 gWhitePaletteColors[32] = {0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff,
+                              0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f,
+                              0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f};
 
-Unk020ab234::Unk020ab234() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c.mUnk_200 = 0;
+PalettePool::PalettePool() {
+    mFirstBlock = NULL;
+    mBlocks = NULL;
+    mUsedBlockMask = 0;
+    mVramManagerWork.mWorkSize = 0;
 }
 
-Unk020ab234::~Unk020ab234() {
-    func_0200cd74(&mUnk_0c);
-    mUnk_08 = 0;
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+PalettePool::~PalettePool() {
+    NopDestructPlttVramManagerWork(&mVramManagerWork);
+    mUsedBlockMask = 0;
+    if (mBlocks != NULL) {
+        delete[] mBlocks;
+        mBlocks = NULL;
     }
-    mUnk_00 = 0;
+    mFirstBlock = NULL;
 }
 
-void Unk020ab234::func_0200c840(s32 a1) {
-    mUnk_0c.func_0200cd78();
-    mUnk_0c.func_0200cd94(a1);
+void PalettePool::InitVramManager(s32 banks) {
+    mVramManagerWork.ComputeWorkSize();
+    mVramManagerWork.InitManager(banks);
 }
 
-void Unk020ab234::func_0200c864() {
-    mUnk_08 = 0;
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+void PalettePool::Release() {
+    mUsedBlockMask = 0;
+    if (mBlocks != NULL) {
+        delete[] mBlocks;
+        mBlocks = NULL;
     }
-    mUnk_00 = 0;
-    mUnk_0c.func_0200cd90();
-    data_020ab224 = 0;
+    mFirstBlock = NULL;
+    mVramManagerWork.NopPlttVramManagerWork();
+    gWhitePalette = NULL;
 }
 
-extern u8 data_020a2568[];
+extern u8 gWhitePaletteColors[];
 
-void Unk020ab234::func_0200c8b0(s32 a1) {
-    s32 v2;
-    NNSG2dPaletteData sp4;
+void PalettePool::Init(s32 banks) {
+    s32 prevHeap;
+    NNSG2dPaletteData plttData;
 
-    GX_SetBankForTexPltt(a1);
-    mUnk_0c.func_0200cd94(a1);
-    mUnk_08 = 0;
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+    GX_SetBankForTexPltt(banks);
+    mVramManagerWork.InitManager(banks);
+    mUsedBlockMask = 0;
+    if (mBlocks != NULL) {
+        delete[] mBlocks;
+        mBlocks = NULL;
     }
-    mUnk_00 = 0;
-    v2 = GetCurrentHeap();
+    mFirstBlock = NULL;
+    prevHeap = GetCurrentHeap();
     SetCurrentHeap(0);
-    mUnk_04 = new Unk0200c988B[4];
-    SetCurrentHeap(v2);
-    mUnk_00 = mUnk_04;
-    mUnk_08 = 1;
-    sp4.mExtendedPlt = 0;
-    sp4.mFmt = 3;
-    sp4.mRawData = data_020a2568;
-    sp4.mSzByte = 0x20;
-    data_020ab224 = func_0200c9e4(&sp4, 1);
+    mBlocks = new PalettePoolBlock[4];
+    SetCurrentHeap(prevHeap);
+    mFirstBlock = mBlocks;
+    mUsedBlockMask = 1;
+    plttData.mExtendedPlt = 0;
+    plttData.mFmt = 3;
+    plttData.mRawData = gWhitePaletteColors;
+    plttData.mSzByte = 0x20;
+    gWhitePalette = CreatePalette(&plttData, 1);
 }
 
-Unk0200c988B::Unk0200c988B() {
-    mUnk_600 = 0;
-    mUnk_604 = 0;
-    MI_CpuFill8(mUnk_608, 0, 8);
+PalettePoolBlock::PalettePoolBlock() {
+    mNext = NULL;
+    mPrev = NULL;
+    MI_CpuFill8(mUsedMask, 0, 8);
 }
 
-static inline struct Unkov002_02113460Y *func_0200c9e4_inline(struct Unk0200c988B *b) {
+static inline struct TexturePalette *CreatePalette_inline(struct PalettePoolBlock *b) {
     for (s32 i = 0; i < 2; i++) {
-        u32 free = ~b->mUnk_608[i];
+        u32 free = ~b->mUsedMask[i];
         if (free != 0) {
             u32 bit = 1;
-            struct Unkov002_02113460Y *p = &b->mUnk_00[i * 32];
+            struct TexturePalette *p = &b->mSlots[i * 32];
             while (free != 0) {
                 if ((free & 1) != 0) {
-                    b->mUnk_608[i] |= bit;
+                    b->mUsedMask[i] |= bit;
                     return p;
                 }
                 free >>= 1;
@@ -108,174 +109,174 @@ static inline struct Unkov002_02113460Y *func_0200c9e4_inline(struct Unk0200c988
             }
         }
     }
-    return 0;
+    return NULL;
 }
-static inline struct Unk0200c988B *func_0200c9e4_inline2(struct Unk020ab234 *a0) {
-    struct Unk0200c988B *n = 0;
+static inline struct PalettePoolBlock *CreatePalette_inline2(struct PalettePool *a0) {
+    struct PalettePoolBlock *n = NULL;
     for (s32 i = 0; i < 4; i++) {
-        if ((a0->mUnk_08 & (1 << i)) == 0) {
-            n = &a0->mUnk_04[i];
-            a0->mUnk_08 |= 1 << i;
+        if ((a0->mUsedBlockMask & (1 << i)) == 0) {
+            n = &a0->mBlocks[i];
+            a0->mUsedBlockMask |= 1 << i;
             break;
         }
     }
     return n;
 }
-struct Unkov002_02113460Y *Unk020ab234::func_0200c9e4(NNSG2dPaletteData *a1, s32 a2) {
-    struct Unkov002_02113460Y *r = 0;
-    if (a1 != 0) {
-        for (struct Unk0200c988B *b = mUnk_00; b != 0; b = b->mUnk_600) {
-            r = func_0200c9e4_inline(b);
-            if (r != 0) {
+struct TexturePalette *PalettePool::CreatePalette(NNSG2dPaletteData *plttData, s32 isUpload) {
+    struct TexturePalette *palette = NULL;
+    if (plttData != NULL) {
+        for (struct PalettePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
+            palette = CreatePalette_inline(block);
+            if (palette != NULL) {
                 break;
             }
         }
-        if (r == 0) {
-            struct Unk0200c988B *n = func_0200c9e4_inline2(this);
-            if (n != 0) {
-                n->mUnk_600 = mUnk_00;
-                if (mUnk_00 != 0) {
-                    mUnk_00->mUnk_604 = n;
+        if (palette == NULL) {
+            struct PalettePoolBlock *newBlock = CreatePalette_inline2(this);
+            if (newBlock != NULL) {
+                newBlock->mNext = mFirstBlock;
+                if (mFirstBlock != NULL) {
+                    mFirstBlock->mPrev = newBlock;
                 }
-                mUnk_00 = n;
+                mFirstBlock = newBlock;
             }
-            if (n != 0) {
-                r = func_0200c9e4_inline(n);
+            if (newBlock != NULL) {
+                palette = CreatePalette_inline(newBlock);
             }
         }
-        if (r != 0) {
-            func_0200c710(r, a1);
-            if (a2 != 0) {
-                func_0200cce4(r, 0, 0, 0);
+        if (palette != NULL) {
+            SetPaletteData(palette, plttData);
+            if (isUpload != 0) {
+                SetupPaletteVram(palette, 0, 0, 0);
             }
         }
     }
-    return r;
+    return palette;
 }
 
-static inline s32 func_0200cbb0_inline(struct Unk0200c988B *b, struct Unkov002_02113460Y *p) {
-    if ((u32) p >= (u32) b && p < (b->mUnk_00 + 0x40)) {
-        s32 i = p - b->mUnk_00;
-        b->mUnk_608[i >> 5] &= ~(1 << (i & 0x1f));
+static inline s32 DeletePalette_inline(struct PalettePoolBlock *b, struct TexturePalette *p) {
+    if ((u32) p >= (u32) b && p < (b->mSlots + 0x40)) {
+        s32 i = p - b->mSlots;
+        b->mUsedMask[i >> 5] &= ~(1 << (i & 0x1f));
         return 1;
     }
     return 0;
 }
-static inline s32 func_0200cbb0_inline2(struct Unk0200c988B *b) {
+static inline s32 DeletePalette_inline2(struct PalettePoolBlock *b) {
     for (s32 i = 0; i < 2; i++) {
-        if (b->mUnk_608[i] != 0) {
+        if (b->mUsedMask[i] != 0) {
             return 0;
         }
     }
     return 1;
 }
-static inline void func_0200cbb0_inline3(struct Unk020ab234 *a0, struct Unk0200c988B *b) {
-    struct Unk0200c988B *p = b->mUnk_604;
-    struct Unk0200c988B *n = b->mUnk_600;
-    if (p != 0) {
-        p->mUnk_600 = n;
+static inline void DeletePalette_inline3(struct PalettePool *a0, struct PalettePoolBlock *b) {
+    struct PalettePoolBlock *p = b->mPrev;
+    struct PalettePoolBlock *n = b->mNext;
+    if (p != NULL) {
+        p->mNext = n;
     }
-    if (n != 0) {
-        n->mUnk_604 = p;
+    if (n != NULL) {
+        n->mPrev = p;
     }
-    if (b == a0->mUnk_00) {
-        a0->mUnk_00 = n;
+    if (b == a0->mFirstBlock) {
+        a0->mFirstBlock = n;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (&a0->mUnk_04[i] == b) {
-            a0->mUnk_08 &= ~(1 << i);
+        if (&a0->mBlocks[i] == b) {
+            a0->mUsedBlockMask &= ~(1 << i);
             break;
         }
     }
 }
-s32 Unk020ab234::func_0200cbb0(struct Unkov002_02113460Y *a1) {
-    s32 r = 0;
-    func_0200cd0c(a1);
-    if (a1 != 0) {
-        for (struct Unk0200c988B *b = mUnk_00; b != 0; b = b->mUnk_600) {
-            if (func_0200cbb0_inline(b, a1)) {
-                r = 1;
-                if (func_0200cbb0_inline2(b) && b != 0) {
-                    func_0200cbb0_inline3(this, b);
+BOOL PalettePool::DeletePalette(struct TexturePalette *palette) {
+    BOOL result = 0;
+    FreePaletteVram(palette);
+    if (palette != NULL) {
+        for (struct PalettePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
+            if (DeletePalette_inline(block, palette)) {
+                result = TRUE;
+                if (DeletePalette_inline2(block) && block != NULL) {
+                    DeletePalette_inline3(this, block);
                 }
                 break;
             }
         }
     }
-    return r;
+    return result;
 }
 
-void Unk020ab234::func_0200cce4(struct Unkov002_02113460Y *a1, s32 a2, s32 a3, s32 a4) {
-    if (a1 == 0) {
+void PalettePool::SetupPaletteVram(struct TexturePalette *palette, s32 useTransferTask, s32 vramKey, s32 a4) {
+    if (palette == NULL) {
         return;
     }
-    func_0200c738(a1, &mUnk_0c, a2, a3, a4);
+    LoadPaletteVram(palette, &mVramManagerWork, useTransferTask, vramKey, a4);
 }
 
-s32 Unk020ab234::func_0200cd0c(struct Unkov002_02113460Y *a1) {
-    s32 key;
+s32 PalettePool::FreePaletteVram(struct TexturePalette *palette) {
+    s32 vramKey;
 
-    if (a1) {
-        key = a1->mUnk_04;
-        if (key != 0) {
-            if (a1->mUnk_14 != 0) {
-                NNS_GfdDefaultFuncFreePlttVram(key);
+    if (palette) {
+        vramKey = palette->mVramKey;
+        if (vramKey != 0) {
+            if (palette->mOwnsVram != 0) {
+                NNS_GfdDefaultFuncFreePlttVram(vramKey);
             }
-            a1->mUnk_04 = 0;
+            palette->mVramKey = 0;
             return 0;
         }
     }
-    return key;
+    return vramKey;
 }
 
-void Unk020ab234::func_0200cd48() {
-    struct Unkov002_02113460Y *v1;
+void PalettePool::DeleteWhitePalette() {
+    struct TexturePalette *palette;
 
-    v1 = data_020ab224;
-    if (v1 == 0) {
+    palette = gWhitePalette;
+    if (palette == NULL) {
         return;
     }
-    func_0200cbb0(v1);
-    data_020ab224 = 0;
+    DeletePalette(palette);
+    gWhitePalette = NULL;
 }
 
-void func_0200cd74(void *a0) {}
+void NopDestructPlttVramManagerWork(PlttVramManagerWork *work) {}
 
-void Unk0200cd78::func_0200cd78() {
-    mUnk_200 = NNS_GfdGetLnkPlttVramManagerWorkSize(0x20);
+void PlttVramManagerWork::ComputeWorkSize() {
+    mWorkSize = NNS_GfdGetLnkPlttVramManagerWorkSize(0x20);
 }
 
-void Unk0200cd78::func_0200cd90() {}
+void PlttVramManagerWork::NopPlttVramManagerWork() {}
 
-void Unk0200cd78::func_0200cd94(s32 a1) {
-    s32 v1;
+void PlttVramManagerWork::InitManager(s32 banks) {
+    s32 size;
 
-    v1 = 0;
-    if ((a1 & 0x10) != 0) {
-        v1 += 0x10000;
+    size = 0;
+    if ((banks & 0x10) != 0) {
+        size += 0x10000;
     }
-    if ((a1 & 0x20) != 0) {
-        v1 += 0x4000;
+    if ((banks & 0x20) != 0) {
+        size += 0x4000;
     }
-    if ((a1 & 0x40) != 0) {
-        v1 += 0x4000;
+    if ((banks & 0x40) != 0) {
+        size += 0x4000;
     }
-    NNS_GfdInitLnkPlttVramManager(v1, this, mUnk_200, 1);
+    NNS_GfdInitLnkPlttVramManager(size, this, mWorkSize, 1);
 }
 
-void func_0200cdcc(struct Unk0200cd78 *a0) {
+void SumPlttVramBlockSizesWrapper(PlttVramManagerWork *work) {
     SumPlttVramBlockSizes();
 }
 
-void Unk0200cdd8::func_0200cdd8() {
-    InitCommandList(this, mUnk_14, mUnk_18);
+void CommandListBuffer::InitWriter() {
+    InitCommandList(this, mBuffer, mBufferSize);
 }
 
-void Unk0200cdd8::func_0200cdec() {
-    mUnk_1c = FinishCommandList(this);
-    DC_FlushRange(mStart, mUnk_1c);
+void CommandListBuffer::Finish() {
+    mListSize = FinishCommandList(this);
+    DC_FlushRange(mStart, mListSize);
 }
 
-void Unk0200cdd8::func_0200ce0c(s32 a1) {
-    MI_SendGXCommand(3, mUnk_14 + a1, mUnk_1c - (a1 << 2));
+void CommandListBuffer::Send(s32 startWord) {
+    MI_SendGXCommand(3, mBuffer + startWord, mListSize - (startWord << 2));
 }

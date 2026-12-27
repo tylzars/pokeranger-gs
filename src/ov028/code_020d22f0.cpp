@@ -119,7 +119,7 @@ void func_ov028_020d25e4(void) {
     s32 n = 0;
     s32 y, x;
 
-    p = (struct Unk020aa7d4 *) &data_020aa7d4[1];
+    p = (struct Unk020aa7d4 *) &gScreenOamBuffers[1];
 
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     for (y = 0; y < 192; y += 64) {

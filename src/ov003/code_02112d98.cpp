@@ -97,16 +97,16 @@ s32 CSkyUpperFreeFlight::func_v5() {
                 mUnk_174[0].mUnk_00 = 1;
                 UnkStruct_0200ab40 *v2 = &mUnk_0c[0];
                 mUnk_174[0].mUnk_04.mUnk_00 = v2;
-                mUnk_174[0].mUnk_04.func_0200b888(1, 0x1000, 0);
+                mUnk_174[0].mUnk_04.SetAnimation(1, 0x1000, 0);
                 mUnk_174[1].mUnk_00 = 1;
                 mUnk_174[1].mUnk_04.mUnk_00 = &mUnk_0c[0];
-                mUnk_174[1].mUnk_04.func_0200b888(0, 0x1000, 0);
+                mUnk_174[1].mUnk_04.SetAnimation(0, 0x1000, 0);
                 mUnk_174[2].mUnk_04.mUnk_00 = &mUnk_0c[1];
-                mUnk_174[2].mUnk_04.func_0200b888(0, 0x1000, 0);
+                mUnk_174[2].mUnk_04.SetAnimation(0, 0x1000, 0);
                 CSkyContext *d = data_ov003_02123148;
                 for (s32 i = 0; i < 4; i++) {
                     mUnk_174[3 + i].mUnk_04.mUnk_00 = &mUnk_0c[2];
-                    mUnk_174[3 + i].mUnk_04.func_0200b888(0, 0x1000, 0);
+                    mUnk_174[3 + i].mUnk_04.SetAnimation(0, 0x1000, 0);
                     Unk020031ac p = d->mUnk_2310[i];
                     mUnk_174[3 + i].mUnk_8c = p;
                     if (mUnk_174[3 + i].mUnk_8c.mUnk_00 > 0) {
@@ -151,7 +151,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
     v1 = (data_ov003_02123148);
     if (v1->mUnk_23b4 >= 0) {
         if (mUnk_174[1].mUnk_04.mUnk_04 == 2) {
-            mUnk_174[1].mUnk_04.func_0200b874(0);
+            mUnk_174[1].mUnk_04.SetCell(0);
             mUnk_174[2].mUnk_00 = 1;
         }
         v3 = func_ov003_0210beb8(&data_ov003_02126308, (u16) v1->mUnk_23b4);
@@ -159,7 +159,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
         mUnk_174[2].mUnk_8c.mUnk_00 = v3->mUnk_02 << 0xc;
         mUnk_174[2].mUnk_8c.mUnk_04 = v4 << 0xc;
     } else if (mUnk_174[1].mUnk_04.mUnk_04 == 1) {
-        mUnk_174[1].mUnk_04.func_0200b888(0, 0x1000, 0);
+        mUnk_174[1].mUnk_04.SetAnimation(0, 0x1000, 0);
         mUnk_174[2].mUnk_00 = 0;
     }
     v5 = mUnk_08->mUnk_104;
@@ -174,15 +174,15 @@ s32 CSkyUpperFreeFlight::func_v7() {
     for (v11 = 0; v11 < 7; v11++) {
         mUnk_174[v11].mUnk_04.func_0200b2c0();
     }
-    mUnk_174[0].mUnk_04.func_0200b888((((mUnk_08->mUnk_58.y + 0x800) & 0xf000) >> 0xc) + 1, 0x1000, 0);
+    mUnk_174[0].mUnk_04.SetAnimation((((mUnk_08->mUnk_58.y + 0x800) & 0xf000) >> 0xc) + 1, 0x1000, 0);
     return 0;
 }
 
 void CSkyUpperFreeFlight::func_v8() {
-    struct Unk0200b91c *anim = &data_020aa7d4[1];
+    struct OamBuffer *anim = &gScreenOamBuffers[1];
     for (s32 i = 0; i < 7; i++) {
         if (mUnk_174[i].mUnk_00 == 1) {
-            func_0200b91c(&mUnk_174[i].mUnk_04, reg_GX_DISPCNT & 0x300010, anim, &mUnk_174[i].mUnk_8c);
+            DrawOamsToOamBuffer(&mUnk_174[i].mUnk_04, reg_GX_DISPCNT & 0x300010, anim, &mUnk_174[i].mUnk_8c);
         }
     }
 }

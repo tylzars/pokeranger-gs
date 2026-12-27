@@ -12,8 +12,8 @@ CSignMemoContext *data_ov030_020d5e20;
 
 void CSignMemoContext::func_ov030_020d05e0() {
     data_ov030_020d5e20 = this;
-    mUnk_04.mUnk_00.mUnk_00 = 0x80000;
-    mUnk_04.mUnk_00.mUnk_04 = 0x60000;
+    mUnk_04.mPos.mUnk_00 = 0x80000;
+    mUnk_04.mPos.mUnk_04 = 0x60000;
     mUnk_18.func_0200e4f0(0x10);
     mUnk_60 = -1;
     mUnk_58 = 0;
@@ -61,7 +61,7 @@ void CSignMemoContext::func_ov030_020d0700() {
     s32 n = 0;
     s32 y, x;
 
-    p = (struct Unk020aa7d4 *) &data_020aa7d4[1];
+    p = (struct Unk020aa7d4 *) &gScreenOamBuffers[1];
 
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     for (y = 0; y < 192; y += 64) {

@@ -99,10 +99,10 @@ void CEnvEffectPrimTri::func_v7(void *p) {
     v9 = a1->mUnk_04;
     mUnk_a0 = v1;
     mUnk_a4 = v9;
-    mUnk_80 = 8 << v1->mUnk_20;
-    mUnk_84 = 8 << v1->mUnk_24;
-    v2 = func_02033c38(v1->mUnk_20);
-    v3 = func_02033c38(v1->mUnk_24);
+    mUnk_80 = 8 << v1->mWidthCode;
+    mUnk_84 = 8 << v1->mHeightCode;
+    v2 = func_02033c38(v1->mWidthCode);
+    v3 = func_02033c38(v1->mHeightCode);
     struct Unk02029298B *b = &mUnk_a8;
     b->mUnk_00 = mUnk_a0;
     b->mUnk_04 = mUnk_a4;
@@ -262,7 +262,7 @@ void CEnvEffectPrimTri::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    a1->func_v0();
+    a1->OnDrawDone();
 }
 
 void CEnvEffectPrimTri::func_v27() {

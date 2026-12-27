@@ -194,8 +194,8 @@ void CCaptureContext::func_ov003_020d1d38() {
         data_ov003_02122160 = 1;
         data_ov003_0211e22c->func_v3(1);
     }
-    data_020aa7d4->func_0200ba08();
-    data_020aa7d4[1].func_0200ba08();
+    gScreenOamBuffers->Reset();
+    gScreenOamBuffers[1].Reset();
     data_020aa770.func_0200910c(0x1000001);
     data_020aa770.func_0200910c(0x10000e4);
     if (func_ov003_020d40cc() != 0) {

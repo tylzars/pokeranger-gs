@@ -443,8 +443,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         }
         func_ov002_020d5920(a);
         if (mUnk_569c != NULL) {
-            mUnk_569c->func_0204bb00(mUnk_b0.mUnk_00.mUnk_00.mUnk_00 - 0x80000,
-                                     mUnk_b0.mUnk_00.mUnk_00.mUnk_04 - 0x60000);
+            mUnk_569c->func_0204bb00(mUnk_b0.mUnk_00.mPos.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mPos.mUnk_04 - 0x60000);
             mUnk_569c->func_v0(a);
         }
     }

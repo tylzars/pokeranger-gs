@@ -100,7 +100,7 @@ public:
         return mUnk_08 != 0;
     }
 
-    /* 10 */ struct Unk0200cdd8 mUnk_10;
+    /* 10 */ struct CommandListBuffer mUnk_10;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
 };

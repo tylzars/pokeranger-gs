@@ -106,7 +106,7 @@ void CSkyDirectionActor::func_v3() {
     v15 = spc[1] * v13 + spc[3] * v12 >> 0xc;
     s32 y = v15 + 0x60;
     mUnk_148.func_02011598(v14 + 0x80, y, func_v21(), v4, v5, mUnk_144);
-    data_020ab4a0.func_0200ce9c(&mUnk_148);
+    gRenderer.AddDrawable(&mUnk_148);
 }
 
 void CSkyDirectionActor::func_ov003_0210b998(s32 a1, s32 a2) {

@@ -136,21 +136,21 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
     s32 v9;
     s32 v10;
 
-    v1 = &data_020ab4a0;
+    v1 = &gRenderer;
     v2 = mUnk_14;
     G3X_Reset();
-    v1->func_0200ce88();
-    v1->func_0200cee4(&v2->mUnk_04);
+    v1->Reset();
+    v1->SetCamera(&v2->mUnk_04);
     v2->func_ov025_020d0788();
-    Unk020031ac old = v2->mUnk_04.mUnk_00;
+    Unk020031ac old = v2->mUnk_04.mPos;
     Unk020031ac tmp = old;
     if (mUnk_18 != 0) {
         tmp.mUnk_04 -= 0xc0000;
     }
-    v2->mUnk_04.mUnk_00 = tmp;
-    v1->func_0200cf88();
-    v2->mUnk_04.mUnk_00 = old;
-    v1->func_0200cef8();
+    v2->mUnk_04.mPos = tmp;
+    v1->SetupMatrices();
+    v2->mUnk_04.mPos = old;
+    v1->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
