@@ -21,20 +21,10 @@
 #include "gx_inlines.h"
 #include "main/code_02005e20.h"
 
-struct Unk020b9a00 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x5c];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 pad_68[0x2c];
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ u8 pad_98[0x28];
-};
-
 CCommuFieldUpper *gCommuFieldUpper;
 CCommuDataManager *gCommuDataManager;
 CCommuField *gCommuField;
-struct Unk020b9a00 gCommuThread;
+OSThread gCommuThread;
 
 CCommuScene::CCommuScene() {
     mNextSceneId = -1;
@@ -133,7 +123,7 @@ void CCommuScene::ReleaseResource() {
     CCommuFieldUpper *fieldUpper;
 
     gIrqControl.SetVBlankHandler(OnVBlank);
-    KillThread((OSThread *) &gCommuThread, 0);
+    KillThread(&gCommuThread, 0);
     data_020bcf0c.func_0204b814();
     fieldUpper = gCommuFieldUpper;
     if (fieldUpper) {
@@ -341,7 +331,7 @@ s32 CCommuScene::SetSysMode(s32 sysMode) {
     if (current == sysMode) {
         return current;
     }
-    NopPrint((const char *) "sysmode = %d\n");
+    NopPrint("sysmode = %d\n");
     mSysMode = sysMode;
     mHasRunSysMode = FALSE;
     mLinkWaitFrames = 0;
