@@ -246,6 +246,6 @@ public:
     /* 1028 */ s32 mUnk_1028;
 };
 
-CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct UnkS32x3 *circle);
+CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct Circle *circle);
 void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage);
 void **func_02056704(void **a0);

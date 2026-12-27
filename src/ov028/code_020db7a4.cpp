@@ -30,12 +30,12 @@
 #include "registers.h"
 #include "ov026/code_020d787c.h"
 
-const struct UnkS16x4 gDemoMenuRects[2] = {
+const struct RectS16 gDemoMenuRects[2] = {
     {48, 56, 160, 32},
     {48, 88, 160, 40},
 };
 
-const struct UnkS16x4 gDemoSaveMenuRects[3] = {
+const struct RectS16 gDemoSaveMenuRects[3] = {
     {48, 8, 160, 88},
     {48, 96, 160, 32},
     {48, 128, 160, 40},
@@ -188,9 +188,8 @@ void DemoMenu::UpdateAfterVBlank() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (idleUpperPlanes & ~4 | 0x18) << 8;
 }
 
-static inline BOOL IsInDemoMenuRect(const UnkS16x4 *rect, s16 x, s16 y) {
-    if (x >= rect->mUnk_00 && x < (s16) (rect->mUnk_00 + rect->mUnk_04) && y >= rect->mUnk_02 &&
-        y < (s16) (rect->mUnk_02 + rect->mUnk_06)) {
+static inline BOOL IsInDemoMenuRect(const RectS16 *rect, s16 x, s16 y) {
+    if (x >= rect->mX && x < (s16) (rect->mX + rect->mWidth) && y >= rect->mY && y < (s16) (rect->mY + rect->mHeight)) {
         return TRUE;
     }
     return FALSE;
@@ -200,8 +199,8 @@ static inline s32 GetDemoMenuSelectedIndex(DemoMenu *menu) {
     return menu->mSelectedIndex;
 }
 
-static inline s32 GetDemoMenuRectX(const UnkS16x4 *rect) {
-    return rect->mUnk_00;
+static inline s32 GetDemoMenuRectX(const RectS16 *rect) {
+    return rect->mX;
 }
 
 BOOL DemoMenu::UpdateInput() {
@@ -249,10 +248,10 @@ BOOL DemoMenu::UpdateInput() {
     if (isTaken == TRUE) {
         sound->StartSeqArc(0xe3);
         u16 *screenData = mBgFiles.mScreenFile.GetRawData();
-        const struct UnkS16x4 *rect = mItems[mSelectedIndex].mRect;
-        screenData += (GetDemoMenuRectX(rect) >> 3) + rect->mUnk_02 * 4;
-        for (s32 i = 0; i < mItems[mSelectedIndex].mRect->mUnk_06 >> 3; i++) {
-            for (s32 j = 0; j < mItems[mSelectedIndex].mRect->mUnk_04 >> 3; j++) {
+        const struct RectS16 *rect = mItems[mSelectedIndex].mRect;
+        screenData += (GetDemoMenuRectX(rect) >> 3) + rect->mY * 4;
+        for (s32 i = 0; i < mItems[mSelectedIndex].mRect->mHeight >> 3; i++) {
+            for (s32 j = 0; j < mItems[mSelectedIndex].mRect->mWidth >> 3; j++) {
                 screenData[j] = (screenData[j] & 0xfff) + 0xb000;
             }
             screenData += 0x20;
@@ -265,8 +264,8 @@ BOOL DemoMenu::UpdateInput() {
 }
 
 void DemoMenu::MoveCursor() {
-    mSprites[0].mX = mItems[mSelectedIndex].mRect->mUnk_00 << 0xc;
-    mSprites[0].mY = mItems[mSelectedIndex].mRect->mUnk_02 << 0xc;
+    mSprites[0].mX = mItems[mSelectedIndex].mRect->mX << 0xc;
+    mSprites[0].mY = mItems[mSelectedIndex].mRect->mY << 0xc;
     mSprites[0].mCell.SetAnimation(mSelectedIndex, 0x1000, 0);
 }
 
@@ -328,7 +327,7 @@ void DemoMenu::LoadSprites() {
         mItems[0].mIsShown = FALSE;
         for (i = 1; i < 3; i++) {
             mItems[i].mIsShown = TRUE;
-            mItems[i].mRect = (UnkS16x4 *) &gDemoMenuRects[i - 1];
+            mItems[i].mRect = (RectS16 *) &gDemoMenuRects[i - 1];
         }
         mSelectedIndex = DEMO_MENU_ITEM_PLAYER_SELECT;
     }

@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "ov009/code_020d00c0_ov009.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
@@ -62,7 +63,7 @@ void CDictionaryScene::InitGraphics() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    struct UnkS32x4 affine;
+    struct MtxFx22 affine;
 
     bgControl.SetBg(0);
     bgParams.SetControl_inline();
@@ -121,10 +122,10 @@ void CDictionaryScene::InitGraphics() {
     SetBgPriority(7, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
     reg_G2S_DB_BG3OFS = 0;
-    affine.mUnk_00 = 0x1000;
-    affine.mUnk_0c = 0x1000;
-    affine.mUnk_04 = 0;
-    affine.mUnk_08 = 0;
+    affine._[0] = 0x1000;
+    affine._[3] = 0x1000;
+    affine._[1] = 0;
+    affine._[2] = 0;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) (&affine), 0x80, 0x60, 0, 0);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();

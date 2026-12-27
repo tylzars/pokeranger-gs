@@ -173,11 +173,11 @@ void CCapturePichuSupport::Update(s32 frames) {
         if (mSkills[i].mIsRunning != FALSE) {
             mSkills[i].Update(frames);
             if (i != 3) {
-                UnkS32x4 r;
-                r.mUnk_00 = 0;
-                r.mUnk_04 = 0;
-                r.mUnk_08 = 0x100000;
-                r.mUnk_0c = 0xc0000;
+                RectS32 r;
+                r.mX = 0;
+                r.mY = 0;
+                r.mWidth = 0x100000;
+                r.mHeight = 0xc0000;
                 mSkills[i].RemoveEffectsOutside(&r);
             }
         }

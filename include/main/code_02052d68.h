@@ -154,7 +154,7 @@ public:
     void Init(u32 a1, class CActorDataManage *a2);
     void LoadFilesIntoBlocks(class CTextureVramBlock *a1, class CTextureVramBlock *a2, class CTextureVramBlock *a3);
     void DeleteSkillFiles();
-    void RemoveEffectsOutside(struct UnkS32x4 *a1);
+    void RemoveEffectsOutside(struct RectS32 *a1);
     void SaveFirstEffect(struct UnkU8x2 *a1);
     void RestoreFirstEffect(struct UnkU8x2 *a1);
     void SaveEffects(struct UnkU8x2 *a1);

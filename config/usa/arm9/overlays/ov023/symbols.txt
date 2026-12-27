@@ -222,7 +222,7 @@ _ZN11CWaterLaserD1Ev kind:function(arm,size=0x3c) addr:0x020d59b8
 _ZN11CWaterLaserD0Ev kind:function(arm,size=0x44) addr:0x020d59f4
 _ZN11CWaterActor6UpdateEi kind:function(arm,size=0xc) addr:0x020d5a38
 _ZN17CWaterEnemyObject12StopWithAnimEi kind:function(arm,size=0x38) addr:0x020d5a44
-_ZN11CWaterActor9IsHittingEP8UnkS32x3 kind:function(arm,size=0x9c) addr:0x020d5a7c
+_ZN11CWaterActor9IsHittingEP6Circle kind:function(arm,size=0x9c) addr:0x020d5a7c
 _ZN11CWaterActor11HasLeftAreaEi kind:function(arm,size=0x6c) addr:0x020d5b18
 _ZN11CWaterActor4DrawEv kind:function(arm,size=0xc8) addr:0x020d5b84
 _Z21StartWaterAfterimagesPN11CWaterActor9CDrawBlurEiii kind:function(arm,size=0x40) addr:0x020d5c4c
@@ -350,7 +350,7 @@ _ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
 _ZTS11CWaterState kind:data(byte[14]) addr:0x020d8e18 weak
 _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
-@8168 kind:data(byte[5]) addr:0x020d8e58 local
+@8195 kind:data(byte[5]) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
 _ZTS16CWaterEventState kind:data(byte[19]) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80

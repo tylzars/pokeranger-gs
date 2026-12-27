@@ -108,17 +108,17 @@ struct CapturePlayerManage *gCapturePlayerManage;
 // non-matching: sched
 CCaptureContext gCaptureContextObject;
 
-UnkS32x3 gSinglePlayActorDataList[4] = {
+ActorDataRow gSinglePlayActorDataList[4] = {
     {0x1000160, -1, 0x45},
     {0x100016f, 7, 0x45},
     {0x1aae, 0xff, 0x4c},
     {0x71a, 0x49b, 0x4c},
 };
-UnkS32x3 gCommuCaptureActorDataList[6] = {
+ActorDataRow gCommuCaptureActorDataList[6] = {
     {0x18da, 1, 0x45},    {0x18fe, 0xff, 0x45}, {0x1000163, 1, 0x45},
     {0x1000164, 1, 0x45}, {0x1921, 1, 0x65},    {0x197c, 1, 0x65},
 };
-UnkS32x3 gCaptureActorDataList[23] = {
+ActorDataRow gCaptureActorDataList[23] = {
     {0x18e2, 0xff, 0x45}, {0x18df, 0xff, 0x45},   {0x18d9, 0xff, 0x45}, {0x18dc, 1, 0x45},    {0x18dd, 1, 0x45},
     {0x18fb, 0x1f, 0x45}, {0x18fd, 0xf, 0x45},    {0x18ff, 0xff, 0x65}, {0x18e0, 1, 0x45},    {0x18d5, 1, 0x45},
     {0x18d6, 1, 0x45},    {0x18d8, 1, 0x45},      {0x18f3, 7, 0x45},    {0x100016d, 3, 0x45}, {0x1000161, -1, 0x45},
@@ -1315,9 +1315,9 @@ void CCaptureContext::RequestRunawayTwin() {
     RequestState(CAPTURE_STATE_RUNAWAY);
 }
 
-void CCaptureContext::LoadActorDataList(struct UnkS32x3 *list, s32 count) {
+void CCaptureContext::LoadActorDataList(struct ActorDataRow *list, s32 count) {
     CActorDataManage *actorDataManage = &gCaptureActorDataManage;
-    struct UnkS32x3 *entry;
+    struct ActorDataRow *entry;
     s32 i;
 
     entry = list;
@@ -1327,7 +1327,7 @@ void CCaptureContext::LoadActorDataList(struct UnkS32x3 *list, s32 count) {
     }
     do {
         gHeaps.GetFreeSize(2);
-        RequestActorData(actorDataManage, entry->mUnk_00, entry->mUnk_04, entry->mUnk_08, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, entry->mFileId, entry->mKindMask, entry->mLoadFlags, 0, 0, 0, 0, 0, 0);
         gHeaps.GetFreeSize(2);
         entry++;
         i++;

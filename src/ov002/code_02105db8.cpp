@@ -112,10 +112,10 @@ void CFieldActor::AddCollisionShape() {
 
     npc = (CFieldNpc *) this;
     npc->mCollisionShape.mListener = this;
-    npc->mCollisionShape.mRect.mUnk_00 = -0x8000;
-    npc->mCollisionShape.mRect.mUnk_04 = -0x8000;
-    npc->mCollisionShape.mRect.mUnk_08 = 0x10000;
-    npc->mCollisionShape.mRect.mUnk_0c = 0x10000;
+    npc->mCollisionShape.mRect.mX = -0x8000;
+    npc->mCollisionShape.mRect.mY = -0x8000;
+    npc->mCollisionShape.mRect.mWidth = 0x10000;
+    npc->mCollisionShape.mRect.mHeight = 0x10000;
     npc->mCollisionShape.mIsCapsule = 1;
     gNpcCollisions.AddShape(&npc->mCollisionShape);
 }
@@ -126,10 +126,10 @@ void CFieldNpc::Update(s32 elapsedFrames) {
 
     CFieldActor::Update(elapsedFrames);
     positionY = GetPosition()->mY;
-    mCollisionShape.mRect.mUnk_00 = GetPosition()->mX - 0x8000;
-    mCollisionShape.mRect.mUnk_04 = positionY - 0x8000;
-    mCollisionShape.mRect.mUnk_08 = 0x10000;
-    mCollisionShape.mRect.mUnk_0c = 0x10000;
+    mCollisionShape.mRect.mX = GetPosition()->mX - 0x8000;
+    mCollisionShape.mRect.mY = positionY - 0x8000;
+    mCollisionShape.mRect.mWidth = 0x10000;
+    mCollisionShape.mRect.mHeight = 0x10000;
     mCollisionShape.mIsCapsule = 0x1;
     context = gFieldContext;
     if (context->mStateId != 1) {
@@ -187,18 +187,18 @@ s32 CFieldNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
              context->GetPlayer(-1)->mMoveState == 2) &&
             (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
             struct Vec2 screenPosition;
-            struct UnkS32x4 touchRect;
-            struct UnkS32x4 screenArea;
+            struct RectS32 touchRect;
+            struct RectS32 screenArea;
 
             WorldToScreen(&context->mCamera.mCamera.mPos, GetPosition(), &screenPosition);
-            touchRect.mUnk_00 = screenPosition.mX + (mTouchOffsetX << 0xc);
-            touchRect.mUnk_04 = screenPosition.mY + (mTouchOffsetY << 0xc);
-            touchRect.mUnk_08 = mTouchWidth << 0xc;
-            touchRect.mUnk_0c = mTouchHeight << 0xc;
-            screenArea.mUnk_00 = 0x10000;
-            screenArea.mUnk_04 = 0x18000;
-            screenArea.mUnk_08 = 0xe0000;
-            screenArea.mUnk_0c = 0x98000;
+            touchRect.mX = screenPosition.mX + (mTouchOffsetX << 0xc);
+            touchRect.mY = screenPosition.mY + (mTouchOffsetY << 0xc);
+            touchRect.mWidth = mTouchWidth << 0xc;
+            touchRect.mHeight = mTouchHeight << 0xc;
+            screenArea.mX = 0x10000;
+            screenArea.mY = 0x18000;
+            screenArea.mWidth = 0xe0000;
+            screenArea.mHeight = 0x98000;
             if (DoRectsOverlap(&touchRect, &screenArea) != 0) {
                 RunTouchScript(context);
             }

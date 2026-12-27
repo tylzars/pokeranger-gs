@@ -331,11 +331,11 @@ void CPlayerSelectScene::UpdateAfterVBlank(s32 a1) {
     gMessageWindow.ArrangeText();
 }
 
-const struct UnkS16x4 gPlayerSelectTouchRects[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
+const struct RectS16 gPlayerSelectTouchRects[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
 
-static inline BOOL UpdateSelectInput_inline(const struct UnkS16x4 *r, s16 x, s16 y) {
-    if (x >= r->mUnk_00 && x < (s16) (r->mUnk_00 + r->mUnk_04)) {
-        if (y >= r->mUnk_02 && y < (s16) (r->mUnk_02 + r->mUnk_06)) {
+static inline BOOL UpdateSelectInput_inline(const struct RectS16 *r, s16 x, s16 y) {
+    if (x >= r->mX && x < (s16) (r->mX + r->mWidth)) {
+        if (y >= r->mY && y < (s16) (r->mY + r->mHeight)) {
             return TRUE;
         }
     }

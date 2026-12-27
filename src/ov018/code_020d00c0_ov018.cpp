@@ -585,11 +585,11 @@ void CStylerCustomScene::SetCursor(s32 column, s32 row) {
 }
 
 struct UpgradeRowRects {
-    struct UnkS32x4 mRects[7];
+    struct RectS32 mRects[7];
 };
 
-static inline BOOL UpdateCursorInput_inline(const struct UnkS32x4 *a0, s32 x, s32 y) {
-    if (x >= a0->mUnk_00 && x < a0->mUnk_00 + a0->mUnk_08 && y >= a0->mUnk_04 && y < a0->mUnk_04 + a0->mUnk_0c) {
+static inline BOOL UpdateCursorInput_inline(const struct RectS32 *a0, s32 x, s32 y) {
+    if (x >= a0->mX && x < a0->mX + a0->mWidth && y >= a0->mY && y < a0->mY + a0->mHeight) {
         return TRUE;
     }
     return FALSE;
@@ -683,7 +683,7 @@ struct StylerButtonRects {
     RectS32 mRects[8][2];
 };
 static inline BOOL IsStylerRectHit(RectS32 *rect, s32 x, s32 y) {
-    if (x >= rect->x && x < rect->x + rect->w && y >= rect->y && y < rect->y + rect->h) {
+    if (x >= rect->mX && x < rect->mX + rect->mWidth && y >= rect->mY && y < rect->mY + rect->mHeight) {
         return TRUE;
     }
     return FALSE;

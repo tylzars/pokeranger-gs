@@ -856,19 +856,19 @@ s32 MoveSkyEnemySyscall(EnemyMoveSyscallArgs *args) {
 s32 MoveSkyEnemyToDepthSyscall(MoveSkyEnemyToDepthSyscallArgs *args) {
     s32 frames;
     CSkyEnemyObject *enemy;
-    struct UnkS32x3 goal;
+    struct Vec3 goal;
 
     frames = args->mFrames;
     enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         if ((enemy->mFlags & SKY_ACTOR_IN_WORLD) != 0) {
-            goal.mUnk_00 = (args->mX << 0xc) - 0x80000;
-            goal.mUnk_04 = 0x60000 - (args->mY << 0xc);
+            goal.x = (args->mX << 0xc) - 0x80000;
+            goal.y = 0x60000 - (args->mY << 0xc);
         } else {
-            goal.mUnk_00 = (args->mX << 0xc);
-            goal.mUnk_04 = args->mY << 0xc;
+            goal.x = (args->mX << 0xc);
+            goal.y = args->mY << 0xc;
         }
-        goal.mUnk_08 = -(args->mDepth << 0xc);
+        goal.z = -(args->mDepth << 0xc);
         enemy->StartScreenMove((Vec3 *) &goal, frames);
     }
     return 0;

@@ -27,7 +27,7 @@ public:
     void AddToActorDataList(s32 a1, s32 a2);
 
     /* 204 */ s32 mActorDataCount;
-    /* 208 */ struct UnkS32x3 mActorDataList[32];
+    /* 208 */ struct ActorDataRow mActorDataList[32];
     /* 388 */ CSkyRatiButton mRatiButton;
     /* 564 */ CActorDataManage mSkillActorDataManage;
 };
@@ -44,4 +44,4 @@ struct SkyPlaceRow {
 struct SkyPlaceTable;
 extern struct SkyPlaceTable gSkyPlaceTable;
 
-extern struct UnkS32x3 gSkyRatiActorDataList[2];
+extern struct ActorDataRow gSkyRatiActorDataList[2];

@@ -200,31 +200,31 @@ void DemoScenery::Draw() {
     gEnvEffectManage.AddDrawables();
 }
 
-void DemoScenery::StartValueChange(UnkS32x4 *change, s32 start, s32 goal, s32 frameCount) {
+void DemoScenery::StartValueChange(ValueRamp *change, s32 start, s32 goal, s32 frameCount) {
     if (frameCount != 0) {
-        change->mUnk_00 = 0;
-        change->mUnk_04 = frameCount;
-        change->mUnk_08 = start;
+        change->mElapsedFrames = 0;
+        change->mFrameCount = frameCount;
+        change->mStart = start;
     } else {
-        change->mUnk_04 = 0;
+        change->mFrameCount = 0;
     }
-    change->mUnk_0c = goal;
+    change->mGoal = goal;
 }
 
-s32 DemoScenery::UpdateValueChange(UnkS32x4 *change) {
+s32 DemoScenery::UpdateValueChange(ValueRamp *change) {
     s32 elapsed;
     s32 nextElapsed;
     s32 start;
 
-    elapsed = change->mUnk_00;
-    if (elapsed < change->mUnk_04) {
+    elapsed = change->mElapsedFrames;
+    if (elapsed < change->mFrameCount) {
         nextElapsed = elapsed + 1;
-        change->mUnk_00 = nextElapsed;
-        start = change->mUnk_08;
-        return start + nextElapsed * (change->mUnk_0c - start) / change->mUnk_04;
+        change->mElapsedFrames = nextElapsed;
+        start = change->mStart;
+        return start + nextElapsed * (change->mGoal - start) / change->mFrameCount;
     }
-    change->mUnk_04 = 0;
-    return change->mUnk_0c;
+    change->mFrameCount = 0;
+    return change->mGoal;
 }
 
 void CDemoWave::Init() {

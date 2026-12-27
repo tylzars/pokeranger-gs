@@ -318,8 +318,8 @@ _ZN11DemoScenery4LoadEv kind:function(arm,size=0x1b8) addr:0x020da564
 _ZN11DemoScenery6UpdateEi kind:function(arm,size=0xc4) addr:0x020da71c
 _ZN11DemoScenery7ReleaseEv kind:function(arm,size=0x3c) addr:0x020da7e0
 _ZN11DemoScenery4DrawEv kind:function(arm,size=0x70) addr:0x020da81c
-_ZN11DemoScenery16StartValueChangeEP8UnkS32x4iii kind:function(arm,size=0x20) addr:0x020da88c
-_ZN11DemoScenery17UpdateValueChangeEP8UnkS32x4 kind:function(arm,size=0x48) addr:0x020da8ac
+_ZN11DemoScenery16StartValueChangeEP9ValueRampiii kind:function(arm,size=0x20) addr:0x020da88c
+_ZN11DemoScenery17UpdateValueChangeEP9ValueRamp kind:function(arm,size=0x48) addr:0x020da8ac
 _ZN9CDemoWave4InitEv kind:function(arm,size=0x70) addr:0x020da8f4
 _ZN9CDemoWave7ReleaseEv kind:function(arm,size=0xc) addr:0x020da964
 _ZN9CDemoWave6UpdateEi kind:function(arm,size=0x204) addr:0x020da970
@@ -376,7 +376,7 @@ gDemoMenuRects kind:data(any) addr:0x020dc970
 gDemoSaveMenuRects kind:data(any) addr:0x020dc980
 gDemoMenuLines kind:data(any) addr:0x020dc998 local
 gDemoSaveMenuLines kind:data(any) addr:0x020dc9b0 local
-@7028 kind:data(any) addr:0x020dc9e0 local
+@7055 kind:data(any) addr:0x020dc9e0 local
 __sinit_code_020d22f0.cpp kind:function(arm,size=0xf4) addr:0x020dca80 local
 __sinit_code_020d34e4.cpp kind:function(arm,size=0x60) addr:0x020dcb74 local
 __sinit_code_020d83c0.cpp kind:function(arm,size=0x2c) addr:0x020dcbd4 local
@@ -403,10 +403,10 @@ __sinit_code_020da290.cpp kind:function(arm,size=0x2c) addr:0x020dcd60 local
 .p__sinit_code_020da290.cpp kind:data(word) addr:0x020dcdb8 local
 _ZTI10CDemoScene kind:data(any) addr:0x020dcdc0 weak
 _ZTS10CDemoScene kind:data(byte[13]) addr:0x020dcdcc weak
-__FUNCTION__$7271 kind:data(byte[13]) addr:0x020dcddc local
-__FUNCTION__$7282 kind:data(byte[16]) addr:0x020dcdec local
+__FUNCTION__$7298 kind:data(byte[13]) addr:0x020dcddc local
+__FUNCTION__$7309 kind:data(byte[16]) addr:0x020dcdec local
 _ZTV10CDemoScene kind:data(any) addr:0x020dcdfc
-@7455 kind:data(byte[14]) addr:0x020dce40 local
+@7482 kind:data(byte[14]) addr:0x020dce40 local
 _ZTI12CDemoContext kind:data(any) addr:0x020dce50 weak
 _ZTV12CDemoContext kind:data(any) addr:0x020dce58
 _ZTS12CDemoContext kind:data(byte[15]) addr:0x020dce64 weak
@@ -441,8 +441,8 @@ _ZTV28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd1fc
 _ZTV16CDemoLargeBmpMap kind:data(any) addr:0x020dd214
 _ZTS26CDemoLargeBmpMapLayerPlane kind:data(byte[29]) addr:0x020dd22c weak
 _ZTS28CDemoLargeBmpMapLayerObjects kind:data(byte[31]) addr:0x020dd24c weak
-@7975 kind:data(byte[17]) addr:0x020dd26c local
-@8054 kind:data(any) addr:0x020dd280 local
+@8002 kind:data(byte[17]) addr:0x020dd26c local
+@8081 kind:data(any) addr:0x020dd280 local
 _ZTS9CDemoLine kind:data(byte[11]) addr:0x020dd28c weak
 _ZTI9CDemoLine kind:data(any) addr:0x020dd298 weak
 _ZTV9CDemoLine kind:data(any) addr:0x020dd2a4
@@ -489,16 +489,16 @@ _ZTV10CDemoCloud kind:data(any) addr:0x020dd5a4
 _ZTS8CDemoSky kind:data(byte[10]) addr:0x020dd5c4 weak
 _ZTI8CDemoSky kind:data(any) addr:0x020dd5d0 weak
 _ZTV8CDemoSky kind:data(any) addr:0x020dd5dc
-@7497 kind:data(byte[10]) addr:0x020dd63c local
+@7524 kind:data(byte[10]) addr:0x020dd63c local
 _ZTI15CGameTitleScene kind:data(any) addr:0x020dd648 weak
-__FUNCTION__$7067 kind:data(byte[13]) addr:0x020dd654 local
+__FUNCTION__$7094 kind:data(byte[13]) addr:0x020dd654 local
 _ZTS15CGameTitleScene kind:data(byte[18]) addr:0x020dd664 weak
 _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
-@7168 kind:data(byte[19]) addr:0x020dd6bc local
-@7169 kind:data(byte[11]) addr:0x020dd6d0 local
-@7170 kind:data(byte[11]) addr:0x020dd6dc local
+@7195 kind:data(byte[19]) addr:0x020dd6bc local
+@7196 kind:data(byte[11]) addr:0x020dd6d0 local
+@7197 kind:data(byte[11]) addr:0x020dd6dc local
 gCurrentDemoContext kind:bss addr:0x020dd700
-@7139 kind:bss addr:0x020dd704 local
+@7166 kind:bss addr:0x020dd704 local
 gDemoContextObject kind:bss(size=0x694) addr:0x020dd710
 @7617 kind:bss addr:0x020ddda4 local
 gDemoObjectManage kind:bss(size=0x18) addr:0x020dddb0

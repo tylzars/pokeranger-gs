@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "ov026/code_020d1898_ov026.h"
 #include "code_02073038.h"
 #include "code_0208d04c.h"
@@ -103,7 +104,7 @@ void CMultiPlayQuestDictionaryScene::SetSubBgControls() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    struct UnkS32x4 affine __attribute__((aligned(4)));
+    struct MtxFx22 affine __attribute__((aligned(4)));
     bgControl.SetBg(7);
     bgParams.mColorMode = 0;
     bgParams.mExtPlttSlot = 0;
@@ -116,10 +117,10 @@ void CMultiPlayQuestDictionaryScene::SetSubBgControls() {
     bgParams.mCharBase = 0;
     bgControl.SetControl(&bgParams);
     reg_G2S_DB_BG3OFS = 0;
-    affine.mUnk_04 = 0;
-    affine.mUnk_08 = 0;
-    affine.mUnk_00 = 0x1000;
-    affine.mUnk_0c = 0x1000;
+    affine._[1] = 0;
+    affine._[2] = 0;
+    affine._[0] = 0x1000;
+    affine._[3] = 0x1000;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) &affine, 0x80, 0x60, 0, 0);
 }
 

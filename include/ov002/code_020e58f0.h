@@ -11,7 +11,7 @@ struct FieldCamera;
 
 struct PokePortPokemon {
     /* 00 */ BOOL mIsWaiting;
-    /* 04 */ struct UnkS32x4 mTouchRect;
+    /* 04 */ struct RectS32 mTouchRect;
     /* 14 */ s16 mPokePortId;
     /* 16 */ s16 mPokemonId;
     /* 18 */ s16 mBrowserNumber;

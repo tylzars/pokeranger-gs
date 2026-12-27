@@ -43,6 +43,13 @@ struct ActorAnimBlock {
 
 struct ActorData *LoadNewData(CActorDataManage *manage, s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer,
                               s32 bufferSize, s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
+// The arguments of one RequestActorData call
+struct ActorDataRow {
+    /* 0 */ s32 mFileId;
+    /* 4 */ s32 mKindMask;
+    /* 8 */ s32 mLoadFlags;
+};
+
 struct ActorData *RequestActorData(void *managePtr, s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer, s32 bufferSize,
                                    s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
 struct ActorData *ConstructActorData(struct ActorData *data, s32 charsCount, s32 cellBankCount, s32 animCount,

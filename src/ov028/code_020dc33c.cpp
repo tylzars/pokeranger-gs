@@ -37,7 +37,7 @@ const DemoMenuLine gDemoSaveMenuLines[6] = {{0, 0xe, 5, 1},  {0x3c, 0x4b, 7, 1},
 void DemoMenu::PrintTexts() {
     CBGText *text __attribute__((aligned(4)));
     s32 index;
-    const UnkS16x4 *rect;
+    const RectS16 *rect;
     s32 charOffset;
     const void *string;
     char timeString[32];

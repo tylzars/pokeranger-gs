@@ -86,10 +86,10 @@ void CWaterPlayer::Update(s32 frames) {
     }
     UpdateFacing();
     CWaterActor::Update(frames);
-    mHitCircle.mUnk_00 = mHitOffsetX + GetPosition()->mX;
+    mHitCircle.mX = mHitOffsetX + GetPosition()->mX;
     height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     s32 y = mHitOffsetY + GetPosition()->mY;
-    mHitCircle.mUnk_04 = y + height;
+    mHitCircle.mY = y + height;
     UpdateHitTimer();
     icon = &mIcon;
     icon->Update(frames);
@@ -319,7 +319,7 @@ void CWaterPlayer::Init(s32 x, s32 y) {
     mGaugeValue = gSaveData.GetSaveValue_inline4() & 0xff;
     mGaugeMax = gSaveData.GetGaugeMax();
     mDrawImp.mPolygonId = 1;
-    mHitCircle.mUnk_08 = 0x7000;
+    mHitCircle.mRadius = 0x7000;
     mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x100;
     mIcon.Setup(&gWaterContextObject.mActorDataManage, this, 0, 0, 0x20000);

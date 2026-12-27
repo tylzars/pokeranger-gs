@@ -156,7 +156,7 @@ BOOL IsWaterDoubleTapSyscall(void) {
 s32 GetWaterEnemyDistanceSyscall(void) {
     s32 distance;
 
-    distance = (FindWaterEnemyObject(0))->mHitCircle.mUnk_04 - gWaterContextObject.mPlayer.mHitCircle.mUnk_04;
+    distance = (FindWaterEnemyObject(0))->mHitCircle.mY - gWaterContextObject.mPlayer.mHitCircle.mY;
     if (distance < 0) {
         distance = -distance;
     }
@@ -384,7 +384,7 @@ s32 SpawnWaterEnemySyscall(SpawnWaterEnemySyscallArgs *args) {
     offsetY = args->mOffsetY << 0xc;
     enemy = gWaterContextObject.mEnemyObjectManage->SpawnEnemy(args->mEnemyId, args->mDataFileId);
     if (enemy != NULL) {
-        enemy->mHitCircle.mUnk_08 = radius;
+        enemy->mHitCircle.mRadius = radius;
         enemy->mHitOffsetX = 0;
         enemy->mHitOffsetY = offsetY;
     }

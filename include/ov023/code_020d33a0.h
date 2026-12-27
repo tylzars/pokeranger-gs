@@ -49,18 +49,18 @@ public:
     CWaterActor()
         : mState(WATER_ACTOR_STATE_IDLE), mFlags(0), mHitOffsetX(0), mHitOffsetY(0), mDrawBlur(this), mUnused338(0) {
         MI_CpuFill8(mDrawBlur.mAfterimages, 0, sizeof(mDrawBlur.mAfterimages));
-        mHitCircle.mUnk_00 = 0;
-        mHitCircle.mUnk_04 = 0;
-        mHitCircle.mUnk_08 = 0;
+        mHitCircle.mX = 0;
+        mHitCircle.mY = 0;
+        mHitCircle.mRadius = 0;
     }
     virtual void Update(s32 frames);
     virtual void Draw();
-    BOOL IsHitting(struct UnkS32x3 *circle);
+    BOOL IsHitting(struct Circle *circle);
     BOOL HasLeftArea(s32 margin);
 
     /* 1d4 */ s32 mState;
     /* 1d8 */ s32 mFlags;
-    /* 1dc */ UnkS32x3 mHitCircle;
+    /* 1dc */ Circle mHitCircle;
     /* 1e8 */ s32 mHitOffsetX;
     /* 1ec */ s32 mHitOffsetY;
 // Distance added per call: along x for the player and enemy moves, along y for a swaying enemy and an env effect

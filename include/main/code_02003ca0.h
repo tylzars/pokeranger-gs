@@ -107,9 +107,9 @@ extern struct BackupRegion *gBackupRegionTables[9];
 extern BOOL gBackupIdentified;
 extern struct RangerNetMissionFlags gRangerNetMissionFlags;
 
-BOOL IntersectSegmentCircle(struct Vec2 *outPoint, s32 segment, s32 margin, struct UnkS32x4 *circle);
-s32 GetPointSideOfLine(struct UnkS32x4 *line, struct UnkS32x4 *point);
-BOOL IntersectSegments(struct UnkS32x4 *segmentA, struct UnkS32x4 *segmentB, struct Vec2 *outPoint);
+BOOL IntersectSegmentCircle(struct Vec2 *outPoint, s32 segment, s32 margin, struct Circle *circle);
+s32 GetPointSideOfLine(struct Segment *line, struct Vec2 *point);
+BOOL IntersectSegments(struct Segment *segmentA, struct Segment *segmentB, struct Vec2 *outPoint);
 BOOL TryIdentifyBackup(struct BackupScript *owner);
 void *func_020042c0(void);
 void *func_020042cc(void);

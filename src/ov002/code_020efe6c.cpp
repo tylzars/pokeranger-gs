@@ -93,9 +93,9 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     BOOL isNegativeSide;
     s32 acrossDistance;
     s32 absAcross;
-    struct UnkS32x3 *endOffset;
+    struct Vec3 *endOffset;
     s32 sideY;
-    struct UnkS32x3 *startOffset;
+    struct Vec3 *startOffset;
     s32 sinCosIndex;
     MtxFx33 rotation;
 
@@ -103,27 +103,27 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     if (player->mMoveState == 3) {
         return FALSE;
     }
-    barLength = mTouchRect.mUnk_00 - GetPosition()->mX;
-    barRadius = mTouchRect.mUnk_04 - GetPosition()->mY;
+    barLength = mTouchRect.mX - GetPosition()->mX;
+    barRadius = mTouchRect.mY - GetPosition()->mY;
     reverseDegrees = (0x168 - mRotationDegrees) % 0x168;
     u16 angle = reverseDegrees * 0xffff / 0x168;
     position = GetPosition();
     playerPosition = player->GetPosition();
     diffX = playerPosition->mX - position->mX;
     diffY = playerPosition->mY - position->mY;
-    struct UnkS32x3 offset = {0, 0, 0};
-    offset.mUnk_00 = diffX;
-    offset.mUnk_04 = diffY;
-    struct UnkS32x3 rotated;
-    struct UnkS32x3 normal;
+    struct Vec3 offset = {0, 0, 0};
+    offset.x = diffX;
+    offset.y = diffY;
+    struct Vec3 rotated;
+    struct Vec3 normal;
     MTX_RotZ33_(&rotation, FX_SinIdx(angle), FX_CosIdx(angle));
     MTX_MultVec33((const Vec3 *) &offset, &rotation, (Vec3 *) &rotated);
-    alongDistance = rotated.mUnk_00;
+    alongDistance = rotated.x;
     isNegativeSide = FALSE;
     if (alongDistance < -barRadius || alongDistance > barLength + barRadius) {
         return FALSE;
     }
-    acrossDistance = rotated.mUnk_04;
+    acrossDistance = rotated.y;
     absAcross = acrossDistance;
     if (acrossDistance < 0) {
         absAcross = -acrossDistance;
@@ -134,29 +134,29 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     }
     if (alongDistance < 0) {
         startOffset = &normal;
-        normal.mUnk_00 = alongDistance;
-        normal.mUnk_04 = acrossDistance;
-        normal.mUnk_08 = 0;
+        normal.x = alongDistance;
+        normal.y = acrossDistance;
+        normal.z = 0;
         VEC_Normalize((const Vec3 *) startOffset, (Vec3 *) startOffset);
     } else if (alongDistance > barLength) {
         endOffset = &normal;
-        normal.mUnk_00 = alongDistance - barLength;
-        normal.mUnk_04 = acrossDistance;
-        normal.mUnk_08 = 0;
+        normal.x = alongDistance - barLength;
+        normal.y = acrossDistance;
+        normal.z = 0;
         VEC_Normalize((const Vec3 *) endOffset, (Vec3 *) endOffset);
     } else {
         sideY = 0x1000;
         if (isNegativeSide != FALSE) {
             sideY -= 0x2000;
         }
-        normal.mUnk_00 = 0;
-        normal.mUnk_04 = sideY;
-        normal.mUnk_08 = 0;
+        normal.x = 0;
+        normal.y = sideY;
+        normal.z = 0;
     }
     sinCosIndex = mDrawImp.mAngle >> 4 << 1;
     MTX_RotZ33_(&rotation, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
     MTX_MultVec33((const Vec3 *) &normal, &rotation, (Vec3 *) &rotated);
-    if (player->KnockBack(rotated.mUnk_00, rotated.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {
+    if (player->KnockBack(rotated.x, rotated.y, 0x14, 3, 0x1e, 0x10) != 0) {
         StartSeqArcByDistance(0x1d);
     }
     return TRUE;

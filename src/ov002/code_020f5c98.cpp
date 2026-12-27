@@ -71,8 +71,8 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             mIsDropped = TRUE;
             SetPositionXY(mStartPosition.mX, mStartPosition.mY - mDropHeight);
             SetState(2, -1);
-            UnkS32x4 area = mAreaShape.mRect;
-            if (area.mUnk_08 == 0) {
+            RectS32 area = mAreaShape.mRect;
+            if (area.mWidth == 0) {
                 return;
             }
             mAreaShape.mFlags |= FIELD_SHAPE_ENABLED;
@@ -101,8 +101,8 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             diff.mX -= position->mX;
             diff.mY -= position->mY;
             s32 distance = ComputeApproxLength(diff.mX, diff.mY);
-            UnkS32x4 rect = mAreaShape.mRect;
-            if (distance > rect.mUnk_08 >> 1) {
+            RectS32 rect = mAreaShape.mRect;
+            if (distance > rect.mWidth >> 1) {
                 return;
             }
             mAreaShape.mFlags &= ~FIELD_SHAPE_ENABLED;

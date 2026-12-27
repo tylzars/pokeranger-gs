@@ -92,9 +92,9 @@ void CMenuLabel::InitTextBox(s32 boxIndex, s32 fontId, s32 x, s32 y) {
         mY = newY;
     }
     if (mTextKind == MENU_TEXT_BG) {
-        mText = mManager->AddBgTextBox(mMenu->mScreen, boxIndex, (struct UnkS32x4 *) &mX, fontId);
+        mText = mManager->AddBgTextBox(mMenu->mScreen, boxIndex, (struct RectS32 *) &mX, fontId);
     } else {
-        mText = mManager->AddObjTextBox(mMenu->mScreen, boxIndex, (struct UnkS32x4 *) &mX, fontId);
+        mText = mManager->AddObjTextBox(mMenu->mScreen, boxIndex, (struct RectS32 *) &mX, fontId);
     }
 }
 

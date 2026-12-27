@@ -30,7 +30,7 @@ void FieldCamera::SetViewPosition(struct Vec2 position) {
     s32 targetY;
     s32 viewY;
 
-    boundsLeft = mBounds.mUnk_00;
+    boundsLeft = mBounds.mX;
     x = position.mX;
     viewX = boundsLeft + 0x80000;
     y = position.mY;
@@ -39,7 +39,7 @@ void FieldCamera::SetViewPosition(struct Vec2 position) {
             viewX += RandomBelow((mShakeRange << 1) + 1) << 0xc;
         }
     } else {
-        viewX = boundsLeft + mBounds.mUnk_08 - 0x80000;
+        viewX = boundsLeft + mBounds.mWidth - 0x80000;
         if (x > viewX) {
             if (mIsShaking != 0) {
                 viewX -= RandomBelow((mShakeRange << 1) + 1) << 0xc;
@@ -51,7 +51,7 @@ void FieldCamera::SetViewPosition(struct Vec2 position) {
             }
         }
     }
-    boundsTop = mBounds.mUnk_04;
+    boundsTop = mBounds.mY;
     targetY = y - 0x8000;
     viewY = boundsTop + 0x60000;
     if (targetY < viewY) {
@@ -59,7 +59,7 @@ void FieldCamera::SetViewPosition(struct Vec2 position) {
             viewY += RandomBelow((mShakeRange << 1) + 1) << 0xc;
         }
     } else {
-        viewY = boundsTop + mBounds.mUnk_0c - 0x60000;
+        viewY = boundsTop + mBounds.mHeight - 0x60000;
         if (targetY > viewY) {
             if (mIsShaking != 0) {
                 viewY -= RandomBelow((mShakeRange << 1) + 1) << 0xc;

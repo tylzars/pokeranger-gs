@@ -106,19 +106,19 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
     return ((UnkVirtuals *) this)->func_v38(seqKind);
 }
 
-static inline BOOL UpdateWarpPoints_inline(const UnkS32x4 &a, const Vec2 &b) {
-    if (b.mX >= a.mUnk_00 && b.mX < a.mUnk_00 + a.mUnk_08 && b.mY >= a.mUnk_04 && b.mY < a.mUnk_04 + a.mUnk_0c) {
+static inline BOOL UpdateWarpPoints_inline(const RectS32 &a, const Vec2 &b) {
+    if (b.mX >= a.mX && b.mX < a.mX + a.mWidth && b.mY >= a.mY && b.mY < a.mY + a.mHeight) {
         return TRUE;
     }
     return FALSE;
 }
 
 static inline BOOL UpdateWarpPoints_inline5(CActor *a, s32 x, s32 y, s32 w, s32 h) {
-    UnkS32x4 b;
-    b.mUnk_00 = x - w / 2;
-    b.mUnk_04 = y - h / 2;
-    b.mUnk_08 = w;
-    b.mUnk_0c = h;
+    RectS32 b;
+    b.mX = x - w / 2;
+    b.mY = y - h / 2;
+    b.mWidth = w;
+    b.mHeight = h;
     return UpdateWarpPoints_inline(b, *a->GetPosition());
 }
 

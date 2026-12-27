@@ -114,8 +114,8 @@ s32 CCaptureDeltaLine::SetEnds(Vec2 *start, Vec2 *end) {
 
 void CCaptureDeltaPolygon::Setup(Vec2 *corners, s32 count) {
     s32 i;
-    struct UnkS32x4 first;
-    struct UnkS32x4 second;
+    struct Segment first;
+    struct Segment second;
 
     mCornerCount = count;
     mCenterX = mCenterY = i = 0;
@@ -136,39 +136,39 @@ void CCaptureDeltaPolygon::Setup(Vec2 *corners, s32 count) {
     mState = CAPTURE_DELTA_POLYGON_SHRINKING;
     mShapeBits = 0;
     if (mCornerCount == 4) {
-        first.mUnk_00 = mCorners[0].mX;
-        first.mUnk_04 = mCorners[0].mY;
-        first.mUnk_08 = mCorners[1].mX;
-        first.mUnk_0c = mCorners[1].mY;
-        second.mUnk_00 = mCorners[2].mX;
-        second.mUnk_04 = mCorners[2].mY;
-        second.mUnk_08 = mCorners[3].mX;
-        second.mUnk_0c = mCorners[3].mY;
+        first.mStart.mX = mCorners[0].mX;
+        first.mStart.mY = mCorners[0].mY;
+        first.mEnd.mX = mCorners[1].mX;
+        first.mEnd.mY = mCorners[1].mY;
+        second.mStart.mX = mCorners[2].mX;
+        second.mStart.mY = mCorners[2].mY;
+        second.mEnd.mX = mCorners[3].mX;
+        second.mEnd.mY = mCorners[3].mY;
         if (IntersectSegments(&first, &second, &mCrossPoint) != FALSE) {
             mShapeBits = mShapeBits | CAPTURE_DELTA_SHAPE_CROSSED_FIRST;
         }
         if (mShapeBits == 0) {
-            first.mUnk_00 = mCorners[1].mX;
-            first.mUnk_04 = mCorners[1].mY;
-            first.mUnk_08 = mCorners[2].mX;
-            first.mUnk_0c = mCorners[2].mY;
-            second.mUnk_00 = mCorners[3].mX;
-            second.mUnk_04 = mCorners[3].mY;
-            second.mUnk_08 = mCorners[0].mX;
-            second.mUnk_0c = mCorners[0].mY;
+            first.mStart.mX = mCorners[1].mX;
+            first.mStart.mY = mCorners[1].mY;
+            first.mEnd.mX = mCorners[2].mX;
+            first.mEnd.mY = mCorners[2].mY;
+            second.mStart.mX = mCorners[3].mX;
+            second.mStart.mY = mCorners[3].mY;
+            second.mEnd.mX = mCorners[0].mX;
+            second.mEnd.mY = mCorners[0].mY;
             if (IntersectSegments(&first, &second, &mCrossPoint) != FALSE) {
                 mShapeBits = mShapeBits | CAPTURE_DELTA_SHAPE_CROSSED_SECOND;
             }
         }
         if (mShapeBits == 0) {
-            first.mUnk_00 = mCorners[0].mX;
-            first.mUnk_04 = mCorners[0].mY;
-            first.mUnk_08 = mCorners[2].mX;
-            first.mUnk_0c = mCorners[2].mY;
-            second.mUnk_00 = mCorners[1].mX;
-            second.mUnk_04 = mCorners[1].mY;
-            second.mUnk_08 = mCorners[3].mX;
-            second.mUnk_0c = mCorners[3].mY;
+            first.mStart.mX = mCorners[0].mX;
+            first.mStart.mY = mCorners[0].mY;
+            first.mEnd.mX = mCorners[2].mX;
+            first.mEnd.mY = mCorners[2].mY;
+            second.mStart.mX = mCorners[1].mX;
+            second.mStart.mY = mCorners[1].mY;
+            second.mEnd.mX = mCorners[3].mX;
+            second.mEnd.mY = mCorners[3].mY;
             if (IntersectSegments(&first, &second, NULL) == FALSE) {
                 mShapeBits = mShapeBits | CAPTURE_DELTA_SHAPE_CONCAVE;
                 mInnerCorner = FindInnerCorner(mCorners);

@@ -1,0 +1,41 @@
+#pragma once
+
+#include "types.h"
+
+struct CapturePokemonParam;
+
+struct Vec2 {
+#ifdef __cplusplus
+    s32 LengthSquared();
+    BOOL PickMoveTarget(Vec2 *a1, CapturePokemonParam *a2, s32 a3, s32 a4, BOOL a5);
+#endif
+
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+};
+
+struct Circle {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mRadius;
+};
+
+struct RectS32 {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mWidth;
+    /* c */ s32 mHeight;
+};
+
+struct RectS16 {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+    /* 4 */ s16 mWidth;
+    /* 6 */ s16 mHeight;
+};
+
+/* a segment: its two ends */
+struct Segment {
+    /* 0 */ struct Vec2 mStart;
+    /* 8 */ struct Vec2 mEnd;
+};

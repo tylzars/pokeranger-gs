@@ -583,18 +583,18 @@ void CMultiPlayLevelUpScene::InitRowRects() {
     i = 0;
     y = 0x40;
     do {
-        mRowRects[i].mUnk_00 = 8;
-        mRowRects[i].mUnk_04 = y;
-        mRowRects[i].mUnk_08 = 0xb8;
-        mRowRects[i].mUnk_0c = 0x10;
+        mRowRects[i].mX = 8;
+        mRowRects[i].mY = y;
+        mRowRects[i].mWidth = 0xb8;
+        mRowRects[i].mHeight = 0x10;
         i++;
         y += 0x10;
     } while (i < 3);
 }
 
 static inline s32 IsInRowRect(u16 x, u16 y, CMultiPlayLevelUpScene *scene, s32 i) {
-    if (x >= scene->mRowRects[i].mUnk_00 && x < scene->mRowRects[i].mUnk_00 + scene->mRowRects[i].mUnk_08) {
-        if (y >= scene->mRowRects[i].mUnk_04 && y < scene->mRowRects[i].mUnk_04 + scene->mRowRects[i].mUnk_0c) {
+    if (x >= scene->mRowRects[i].mX && x < scene->mRowRects[i].mX + scene->mRowRects[i].mWidth) {
+        if (y >= scene->mRowRects[i].mY && y < scene->mRowRects[i].mY + scene->mRowRects[i].mHeight) {
             return 1;
         }
     }
@@ -759,10 +759,10 @@ void CMultiPlayLevelUpScene::InitLevelButtonRects() {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        mLevelButtonRects[i].mUnk_00 = i % 2 == 0 ? 0xc0 : 0xdd;
-        mLevelButtonRects[i].mUnk_04 = i / 2 * 16 + 0x40;
-        mLevelButtonRects[i].mUnk_08 = 0x20;
-        mLevelButtonRects[i].mUnk_0c = 0x10;
+        mLevelButtonRects[i].mX = i % 2 == 0 ? 0xc0 : 0xdd;
+        mLevelButtonRects[i].mY = i / 2 * 16 + 0x40;
+        mLevelButtonRects[i].mWidth = 0x20;
+        mLevelButtonRects[i].mHeight = 0x10;
     }
 }
 
@@ -796,10 +796,10 @@ s32 CMultiPlayLevelUpScene::GetTouchedHiddenButton() {
         i = 0;
         touchX = panel->mX;
         for (; i < 6; i++) {
-            left = mLevelButtonRects[i].mUnk_00;
-            isInside = touchX >= left && touchX < left + mLevelButtonRects[i].mUnk_08 &&
-                       touchY >= mLevelButtonRects[i].mUnk_04 &&
-                       touchY < mLevelButtonRects[i].mUnk_04 + mLevelButtonRects[i].mUnk_0c;
+            left = mLevelButtonRects[i].mX;
+            isInside = touchX >= left && touchX < left + mLevelButtonRects[i].mWidth &&
+                       touchY >= mLevelButtonRects[i].mY &&
+                       touchY < mLevelButtonRects[i].mY + mLevelButtonRects[i].mHeight;
             if (isInside != 0 && mMenuManager.IsButtonVisible(0, i) == 0) {
                 return i;
             }
@@ -861,22 +861,19 @@ s32 CMultiPlayLevelUpScene::GetThirdCost(s32 level) {
 }
 
 void CMultiPlayLevelUpScene::InitBottomButtonRects() {
-    mBottomButtonRects[0].x = 0x20;
-    mBottomButtonRects[0].y = 0x88;
-    mBottomButtonRects[0].w = 0x58;
-    mBottomButtonRects[0].h = 0x10;
-    mBottomButtonRects[1].x = 0x90;
-    mBottomButtonRects[1].y = 0x88;
-    mBottomButtonRects[1].w = 0x58;
-    mBottomButtonRects[1].h = 0x10;
+    mBottomButtonRects[0].mX = 0x20;
+    mBottomButtonRects[0].mY = 0x88;
+    mBottomButtonRects[0].mWidth = 0x58;
+    mBottomButtonRects[0].mHeight = 0x10;
+    mBottomButtonRects[1].mX = 0x90;
+    mBottomButtonRects[1].mY = 0x88;
+    mBottomButtonRects[1].mWidth = 0x58;
+    mBottomButtonRects[1].mHeight = 0x10;
 }
 
-struct TouchPosition {
-    s32 x, y;
-};
-static inline s32 IsInBottomButtonRect(struct TouchPosition *pos, struct RectS32 *rect) {
-    if (pos->x >= rect->x && pos->x < rect->x + rect->w) {
-        if (pos->y >= rect->y && pos->y < rect->y + rect->h) {
+static inline s32 IsInBottomButtonRect(struct Vec2 *pos, struct RectS32 *rect) {
+    if (pos->mX >= rect->mX && pos->mX < rect->mX + rect->mWidth) {
+        if (pos->mY >= rect->mY && pos->mY < rect->mY + rect->mHeight) {
             return 1;
         }
     }
@@ -897,9 +894,9 @@ s32 CMultiPlayLevelUpScene::GetTouchedBottomButton() {
     }
     panel = gTouchInput.GetTouchPanel();
     if (panel->mPressed != 0) {
-        struct TouchPosition pos;
-        pos.x = panel->mX;
-        pos.y = panel->mY;
+        struct Vec2 pos;
+        pos.mX = panel->mX;
+        pos.mY = panel->mY;
         for (i = 0; i < 2; i++) {
             if (IsInBottomButtonRect(&pos, &mBottomButtonRects[i])) {
                 return i;

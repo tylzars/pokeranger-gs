@@ -140,49 +140,49 @@ s32 LookupShuffledByte(s32 index) {
     return gShuffledBytes[index];
 }
 
-BOOL CollideCircleRect(Vec3 *circle, struct UnkS32x4 *rect, struct Vec2 *outPosition, struct UnkS32x4 *outNormal) {
+BOOL CollideCircleRect(struct Circle *circle, struct RectS32 *rect, struct Vec2 *outPosition, struct Vec2 *outNormal) {
     s32 weightX = 0;
     s32 weightY = 0;
-    s32 left = rect->mUnk_00;
-    s32 x = circle->x;
+    s32 left = rect->mX;
+    s32 x = circle->mX;
     s32 top;
     s32 y;
 
     if (x < left) {
         s32 leftDelta = x - left;
-        if (-leftDelta > circle->z) {
+        if (-leftDelta > circle->mRadius) {
             return FALSE;
         }
         weightX = MUL_FIXED12_ROUNDED(leftDelta, leftDelta);
     } else {
-        s32 right = left + rect->mUnk_08;
+        s32 right = left + rect->mWidth;
         if (x > right) {
             s32 rightDelta = x - right;
-            if (rightDelta > circle->z) {
+            if (rightDelta > circle->mRadius) {
                 return FALSE;
             }
             weightX = MUL_FIXED12_ROUNDED(rightDelta, rightDelta);
         }
     }
-    top = rect->mUnk_04;
-    y = circle->y;
+    top = rect->mY;
+    y = circle->mY;
     if (y < top) {
         s32 topDelta = y - top;
-        if (-topDelta > circle->z) {
+        if (-topDelta > circle->mRadius) {
             return FALSE;
         }
         weightY = MUL_FIXED12_ROUNDED(topDelta, topDelta);
     } else {
-        s32 bottom = top + rect->mUnk_0c;
+        s32 bottom = top + rect->mHeight;
         if (y > bottom) {
             s32 bottomDelta = y - bottom;
-            if (bottomDelta > circle->z) {
+            if (bottomDelta > circle->mRadius) {
                 return FALSE;
             }
             weightY = MUL_FIXED12_ROUNDED(bottomDelta, bottomDelta);
         }
     }
-    s32 radius = circle->z;
+    s32 radius = circle->mRadius;
     if (weightX + weightY > MUL_FIXED12_ROUNDED(radius, radius)) {
         return FALSE;
     }
@@ -190,48 +190,48 @@ BOOL CollideCircleRect(Vec3 *circle, struct UnkS32x4 *rect, struct Vec2 *outPosi
         s32 normalX;
         s32 normalY;
         if (weightX == 0 && weightY == 0) {
-            if (x <= left + (rect->mUnk_08 >> 1)) {
+            if (x <= left + (rect->mWidth >> 1)) {
                 weightY = x - left;
             } else {
-                weightY = left + rect->mUnk_08 - x;
+                weightY = left + rect->mWidth - x;
             }
-            if (y <= top + (rect->mUnk_0c >> 1)) {
+            if (y <= top + (rect->mHeight >> 1)) {
                 weightX = y - top;
             } else {
-                weightX = top + rect->mUnk_0c - y;
+                weightX = top + rect->mHeight - y;
             }
         }
         if (weightX >= weightY) {
-            if (x < left + (rect->mUnk_08 >> 1)) {
+            if (x < left + (rect->mWidth >> 1)) {
                 x = left - radius;
                 normalX = -0x1000;
             } else {
                 normalX = 0x1000;
-                x = radius + (left + rect->mUnk_08);
+                x = radius + (left + rect->mWidth);
             }
             normalY = 0;
         } else if (weightX < weightY) {
-            if (y < top + (rect->mUnk_0c >> 1)) {
+            if (y < top + (rect->mHeight >> 1)) {
                 y = top - radius;
                 normalY = -0x1000;
             } else {
-                y = radius + (top + rect->mUnk_0c);
+                y = radius + (top + rect->mHeight);
                 normalY = 0x1000;
             }
             normalX = 0;
         } else {
-            if (x < left + (rect->mUnk_08 >> 1)) {
+            if (x < left + (rect->mWidth >> 1)) {
                 x = left - radius;
                 normalX = -0xb50;
             } else {
                 normalX = 0xb50;
-                x = radius + (left + rect->mUnk_08);
+                x = radius + (left + rect->mWidth);
             }
-            if (y < top + (rect->mUnk_0c >> 1)) {
+            if (y < top + (rect->mHeight >> 1)) {
                 y = top - radius;
                 normalY = -0xb50;
             } else {
-                y = radius + (top + rect->mUnk_0c);
+                y = radius + (top + rect->mHeight);
                 normalY = 0xb50;
             }
         }
@@ -240,14 +240,14 @@ BOOL CollideCircleRect(Vec3 *circle, struct UnkS32x4 *rect, struct Vec2 *outPosi
             outPosition->mY = y;
         }
         if (outNormal) {
-            outNormal->mUnk_00 = normalX;
-            outNormal->mUnk_04 = normalY;
+            outNormal->mX = normalX;
+            outNormal->mY = normalY;
         }
     }
     return TRUE;
 }
 
-BOOL CollideCircleEllipse(struct UnkS32x3 *circle, struct UnkS32x4 *rect, struct Vec2 *outPosition,
+BOOL CollideCircleEllipse(struct Circle *circle, struct RectS32 *rect, struct Vec2 *outPosition,
                           struct Vec2 *outNormal) {
     s32 offsetX;
     s32 offsetY;
@@ -273,11 +273,11 @@ BOOL CollideCircleEllipse(struct UnkS32x3 *circle, struct UnkS32x4 *rect, struct
     s32 radiusY;
     s32 edgeDistance;
 
-    offsetX = circle->mUnk_00 - (rect->mUnk_00 + (rect->mUnk_08 >> 1));
-    offsetY = circle->mUnk_04 - (rect->mUnk_04 + (rect->mUnk_0c >> 1));
+    offsetX = circle->mX - (rect->mX + (rect->mWidth >> 1));
+    offsetY = circle->mY - (rect->mY + (rect->mHeight >> 1));
     angleIndex = FX_Atan2Idx(offsetY, offsetX) >> 4 << 1;
-    width = rect->mUnk_08;
-    height = rect->mUnk_0c;
+    width = rect->mWidth;
+    height = rect->mHeight;
     halfWidth = width / 2;
     cosine = FX_SinCosTable_[angleIndex + 1];
     halfHeight = height / 2;
@@ -287,7 +287,7 @@ BOOL CollideCircleEllipse(struct UnkS32x3 *circle, struct UnkS32x4 *rect, struct
     edgeY = (scaledSine + 0x800) >> 12;
     distance = ComputeApproxLength(offsetX, offsetY);
     edgeDistance = ComputeApproxLength(edgeX, edgeY);
-    reach = edgeDistance + (radius = circle->mUnk_08);
+    reach = edgeDistance + (radius = circle->mRadius);
     savedRadius = radius;
     if (distance <= reach) {
         if (outPosition || outNormal) {
@@ -297,9 +297,9 @@ BOOL CollideCircleEllipse(struct UnkS32x3 *circle, struct UnkS32x4 *rect, struct
             normalY = (((s64) offsetY * 0x1000) / distance);
             if (outPosition) {
                 radiusX = savedRadius;
-                outPosition->mX = edgeX + (rect->mUnk_00 + (rect->mUnk_08 >> 1)) + FX_Mul(radiusX, normalX);
-                radiusY = circle->mUnk_08;
-                outPosition->mY = edgeY + (rect->mUnk_04 + (rect->mUnk_0c >> 1)) + FX_Mul(radiusY, normalY);
+                outPosition->mX = edgeX + (rect->mX + (rect->mWidth >> 1)) + FX_Mul(radiusX, normalX);
+                radiusY = circle->mRadius;
+                outPosition->mY = edgeY + (rect->mY + (rect->mHeight >> 1)) + FX_Mul(radiusY, normalY);
             }
             if (outNormal) {
                 outNormal->mX = normalX;
@@ -311,70 +311,71 @@ BOOL CollideCircleEllipse(struct UnkS32x3 *circle, struct UnkS32x4 *rect, struct
     return FALSE;
 }
 
-BOOL CollideCircles(Vec3 *circle, struct UnkS32x3 other, struct Vec2 *outPosition, struct Vec2 *outNormal);
+BOOL CollideCircles(struct Circle *circle, struct Circle other, struct Vec2 *outPosition, struct Vec2 *outNormal);
 
-BOOL CollideCircleCapsule(Vec3 *circle, struct UnkS32x4 *rect, struct Vec2 *outPosition, struct UnkS32x4 *outNormal) {
-    if (AbsValue(rect->mUnk_08 - rect->mUnk_0c) < 0x2000) {
-        struct UnkS32x3 round = {rect->mUnk_00 + (rect->mUnk_08 >> 1), rect->mUnk_04 + (rect->mUnk_0c >> 1),
-                                 rect->mUnk_08 >= rect->mUnk_0c ? rect->mUnk_08 / 2 : rect->mUnk_0c / 2};
+BOOL CollideCircleCapsule(struct Circle *circle, struct RectS32 *rect, struct Vec2 *outPosition,
+                          struct Vec2 *outNormal) {
+    if (AbsValue(rect->mWidth - rect->mHeight) < 0x2000) {
+        struct Circle round = {rect->mX + (rect->mWidth >> 1), rect->mY + (rect->mHeight >> 1),
+                               rect->mWidth >= rect->mHeight ? rect->mWidth / 2 : rect->mHeight / 2};
 
-        return CollideCircles(circle, round, outPosition, (struct Vec2 *) outNormal);
+        return CollideCircles(circle, round, outPosition, outNormal);
     }
-    if (rect->mUnk_08 > rect->mUnk_0c) {
-        s32 halfSpanX = (rect->mUnk_08 - rect->mUnk_0c) / 2;
-        s32 centerX = rect->mUnk_00 + (rect->mUnk_08 >> 1);
+    if (rect->mWidth > rect->mHeight) {
+        s32 halfSpanX = (rect->mWidth - rect->mHeight) / 2;
+        s32 centerX = rect->mX + (rect->mWidth >> 1);
         s32 leftX = centerX - halfSpanX;
         s32 rightX = centerX + halfSpanX;
-        if (circle->x < leftX) {
-            struct UnkS32x3 leftCap;
+        if (circle->mX < leftX) {
+            struct Circle leftCap;
 
-            leftCap.mUnk_04 = rect->mUnk_04 + (rect->mUnk_0c >> 1);
-            leftCap.mUnk_00 = leftX;
-            leftCap.mUnk_08 = rect->mUnk_0c / 2;
-            return CollideCircles(circle, leftCap, outPosition, (struct Vec2 *) outNormal);
+            leftCap.mY = rect->mY + (rect->mHeight >> 1);
+            leftCap.mX = leftX;
+            leftCap.mRadius = rect->mHeight / 2;
+            return CollideCircles(circle, leftCap, outPosition, outNormal);
         }
-        if (circle->x > rightX) {
-            struct UnkS32x3 rightCap;
+        if (circle->mX > rightX) {
+            struct Circle rightCap;
 
-            rightCap.mUnk_04 = rect->mUnk_04 + (rect->mUnk_0c >> 1);
-            rightCap.mUnk_00 = rightX;
-            rightCap.mUnk_08 = rect->mUnk_0c / 2;
-            return CollideCircles(circle, rightCap, outPosition, (struct Vec2 *) outNormal);
+            rightCap.mY = rect->mY + (rect->mHeight >> 1);
+            rightCap.mX = rightX;
+            rightCap.mRadius = rect->mHeight / 2;
+            return CollideCircles(circle, rightCap, outPosition, outNormal);
         }
         return CollideCircleRect(circle, rect, outPosition, outNormal);
     } else {
-        s32 halfSpanY = (rect->mUnk_0c - rect->mUnk_08) / 2;
-        s32 centerY = rect->mUnk_04 + (rect->mUnk_0c >> 1);
+        s32 halfSpanY = (rect->mHeight - rect->mWidth) / 2;
+        s32 centerY = rect->mY + (rect->mHeight >> 1);
         s32 topY = centerY - halfSpanY;
         s32 bottomY = centerY + halfSpanY;
-        if (circle->y < topY) {
-            struct UnkS32x3 topCap;
+        if (circle->mY < topY) {
+            struct Circle topCap;
 
-            topCap.mUnk_00 = rect->mUnk_00 + (rect->mUnk_08 >> 1);
-            topCap.mUnk_04 = topY;
-            topCap.mUnk_08 = rect->mUnk_08 / 2;
-            return CollideCircles(circle, topCap, outPosition, (struct Vec2 *) outNormal);
+            topCap.mX = rect->mX + (rect->mWidth >> 1);
+            topCap.mY = topY;
+            topCap.mRadius = rect->mWidth / 2;
+            return CollideCircles(circle, topCap, outPosition, outNormal);
         }
-        if (circle->y > bottomY) {
-            struct UnkS32x3 bottomCap;
+        if (circle->mY > bottomY) {
+            struct Circle bottomCap;
 
-            bottomCap.mUnk_00 = rect->mUnk_00 + (rect->mUnk_08 >> 1);
-            bottomCap.mUnk_04 = bottomY;
-            bottomCap.mUnk_08 = rect->mUnk_08 / 2;
-            return CollideCircles(circle, bottomCap, outPosition, (struct Vec2 *) outNormal);
+            bottomCap.mX = rect->mX + (rect->mWidth >> 1);
+            bottomCap.mY = bottomY;
+            bottomCap.mRadius = rect->mWidth / 2;
+            return CollideCircles(circle, bottomCap, outPosition, outNormal);
         }
         return CollideCircleRect(circle, rect, outPosition, outNormal);
     }
 }
 
-BOOL DoRectsOverlap(struct UnkS32x4 *rectA, struct UnkS32x4 *rectB) {
-    s32 left = rectA->mUnk_00 < rectB->mUnk_00 ? rectA->mUnk_00 : rectB->mUnk_00;
-    s32 right = rectA->mUnk_00 + rectA->mUnk_08 > rectB->mUnk_00 + rectB->mUnk_08 ? rectA->mUnk_00 + rectA->mUnk_08
-                                                                                  : rectB->mUnk_00 + rectB->mUnk_08;
-    s32 top = rectA->mUnk_04 < rectB->mUnk_04 ? rectA->mUnk_04 : rectB->mUnk_04;
-    s32 bottom = rectA->mUnk_04 + rectA->mUnk_0c > rectB->mUnk_04 + rectB->mUnk_0c ? rectA->mUnk_04 + rectA->mUnk_0c
-                                                                                   : rectB->mUnk_04 + rectB->mUnk_0c;
-    if (right - left < rectA->mUnk_08 + rectB->mUnk_08 && bottom - top < rectA->mUnk_0c + rectB->mUnk_0c) {
+BOOL DoRectsOverlap(struct RectS32 *rectA, struct RectS32 *rectB) {
+    s32 left = rectA->mX < rectB->mX ? rectA->mX : rectB->mX;
+    s32 right =
+        rectA->mX + rectA->mWidth > rectB->mX + rectB->mWidth ? rectA->mX + rectA->mWidth : rectB->mX + rectB->mWidth;
+    s32 top = rectA->mY < rectB->mY ? rectA->mY : rectB->mY;
+    s32 bottom = rectA->mY + rectA->mHeight > rectB->mY + rectB->mHeight ? rectA->mY + rectA->mHeight
+                                                                         : rectB->mY + rectB->mHeight;
+    if (right - left < rectA->mWidth + rectB->mWidth && bottom - top < rectA->mHeight + rectB->mHeight) {
         return TRUE;
     }
     return FALSE;
@@ -392,19 +393,19 @@ static inline s32 func_02003908_div(s32 a, s32 b) {
     return ((s64) a << 0xc) / b;
 }
 
-BOOL CollideCircles(Vec3 *circle, struct UnkS32x3 other, struct Vec2 *outPosition, struct Vec2 *outNormal) {
+BOOL CollideCircles(struct Circle *circle, struct Circle other, struct Vec2 *outPosition, struct Vec2 *outNormal) {
     struct Vec2 offset;
     s32 length;
     s32 reach;
-    s32 y = other.mUnk_04;
-    offset.mY = circle->y - y;
-    offset.mX = circle->x - other.mUnk_00;
+    s32 y = other.mY;
+    offset.mY = circle->mY - y;
+    offset.mX = circle->mX - other.mX;
     length = func_02003908_len(offset);
-    reach = circle->z + other.mUnk_08;
+    reach = circle->mRadius + other.mRadius;
     if (length < reach) {
         if (length != 0) {
             if (outPosition) {
-                outPosition->mX = other.mUnk_00 + func_02003908_div(FX_Mul(offset.mX, reach), length);
+                outPosition->mX = other.mX + func_02003908_div(FX_Mul(offset.mX, reach), length);
                 outPosition->mY = y + func_02003908_div(FX_Mul(offset.mY, reach), length);
             }
             if (outNormal) {
@@ -413,7 +414,7 @@ BOOL CollideCircles(Vec3 *circle, struct UnkS32x3 other, struct Vec2 *outPositio
             }
         } else {
             if (outPosition) {
-                outPosition->mX = other.mUnk_00;
+                outPosition->mX = other.mX;
                 outPosition->mY = y;
             }
             if (outNormal) {
@@ -426,7 +427,7 @@ BOOL CollideCircles(Vec3 *circle, struct UnkS32x3 other, struct Vec2 *outPositio
     return FALSE;
 }
 
-void ComputeNearestPointOnSegment(struct Vec2 *outPoint, struct UnkS32x4 *segment, struct Vec3 *point) {
+void ComputeNearestPointOnSegment(struct Vec2 *outPoint, struct Segment *segment, struct Vec2 *point) {
     s32 startX;
     s32 endX;
     s32 startY;
@@ -438,39 +439,39 @@ void ComputeNearestPointOnSegment(struct Vec2 *outPoint, struct UnkS32x4 *segmen
     s32 lengthSquared;
     s32 ratio;
 
-    startX = segment->mUnk_00;
-    endX = segment->mUnk_08;
-    startY = segment->mUnk_04;
+    startX = segment->mStart.mX;
+    endX = segment->mEnd.mX;
+    startY = segment->mStart.mY;
     segmentX = endX - startX;
-    segmentY = segment->mUnk_0c - startY;
-    pointX = point->x - startX;
-    pointY = point->y - startY;
+    segmentY = segment->mEnd.mY - startY;
+    pointX = point->mX - startX;
+    pointY = point->mY - startY;
     dot = FX_Mul(segmentX, pointX) + FX_Mul(segmentY, pointY);
     if ((0) >= ((s64) dot)) {
         outPoint->mX = startX;
-        outPoint->mY = segment->mUnk_04;
+        outPoint->mY = segment->mStart.mY;
         return;
     }
     lengthSquared = FX_Mul(segmentX, segmentX) + FX_Mul(segmentY, segmentY);
     if (lengthSquared < ((s64) dot)) {
         outPoint->mX = endX;
-        outPoint->mY = segment->mUnk_0c;
+        outPoint->mY = segment->mEnd.mY;
         return;
     }
     ratio = (((s64) dot << 0xc) / lengthSquared);
     outPoint->mX = startX + FX_Mul(segmentX, ratio);
-    outPoint->mY = segment->mUnk_04 + FX_Mul(segmentY, ratio);
+    outPoint->mY = segment->mStart.mY + FX_Mul(segmentY, ratio);
 }
 
 // The squared-distance test adds dx * dy and dy * dy.
-BOOL DoesCircleOverlapSegment(void *segment, struct UnkS32x3 *circle) {
+BOOL DoesCircleOverlapSegment(void *segment, struct Circle *circle) {
     Vec2 nearest;
 
-    ComputeNearestPointOnSegment(&nearest, (struct UnkS32x4 *) segment, (struct Vec3 *) circle);
-    s32 deltaX = circle->mUnk_00 - nearest.mX;
-    s32 deltaY = circle->mUnk_04 - nearest.mY;
-    if (circle->mUnk_08 < AbsValue(deltaX) || circle->mUnk_08 < AbsValue(deltaY) ||
-        MUL_FIXED12_ROUNDED(circle->mUnk_08, circle->mUnk_08) <
+    ComputeNearestPointOnSegment(&nearest, (struct Segment *) segment, (struct Vec2 *) circle);
+    s32 deltaX = circle->mX - nearest.mX;
+    s32 deltaY = circle->mY - nearest.mY;
+    if (circle->mRadius < AbsValue(deltaX) || circle->mRadius < AbsValue(deltaY) ||
+        MUL_FIXED12_ROUNDED(circle->mRadius, circle->mRadius) <
             MUL_FIXED12_ROUNDED(deltaX, deltaY) + MUL_FIXED12_ROUNDED(deltaY, deltaY)) {
         return FALSE;
     }

@@ -64,7 +64,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                                     Vec2 *outPosition, s32 *outFraction, Vec2 *outNormal, s32 maxSlides) {
     struct UnkU16x2 *cells[64];
     s32 cellCursors[64];
-    struct FieldCollisionSegment move;
+    struct Segment move;
     Vec2 endPosition;
     Vec2 hitNormal;
     BOOL hasHit;
@@ -245,8 +245,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
         s32 shapeFraction;
         move.mStart = *start;
         move.mEnd = endPosition;
-        if (gTargetBlockCollisions.CollideCircle((UnkS32x4 *) &move, radius, 0, &shapePosition,
-                                                 (UnkS32x4 *) &shapeNormal, &shapeFraction)) {
+        if (gTargetBlockCollisions.CollideCircle(&move, radius, 0, &shapePosition, &shapeNormal, &shapeFraction)) {
             if (shapeFraction < hitFraction) {
                 Vec2 w;
                 Vec2 u;
@@ -260,8 +259,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
         }
         move.mEnd = endPosition;
         if (sweepFlags & FIELD_SWEEP_NPC_SHAPES) {
-            if (gNpcCollisions.CollideCircle((UnkS32x4 *) &move, radius, 0, &shapePosition, (UnkS32x4 *) &shapeNormal,
-                                             &shapeFraction)) {
+            if (gNpcCollisions.CollideCircle(&move, radius, 0, &shapePosition, &shapeNormal, &shapeFraction)) {
                 if (shapeFraction < hitFraction) {
                     Vec2 w;
                     Vec2 u;

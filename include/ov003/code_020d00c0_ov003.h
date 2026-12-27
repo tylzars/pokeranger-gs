@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200e724.h"
 #include "unk_plain_types.h"
 #include "capture_records.h"
 #include "main/code_02008470.h"
@@ -169,7 +170,7 @@ public:
     void LoadOwnPlayer();
     void StartScriptedMode();
     void RequestRunawayTwin();
-    void LoadActorDataList(struct UnkS32x3 *a1, s32 a2);
+    void LoadActorDataList(struct ActorDataRow *a1, s32 a2);
     void SetBlinkMode(s32 a1);
     BOOL IsBlinkLit();
     void EndScriptedMode();

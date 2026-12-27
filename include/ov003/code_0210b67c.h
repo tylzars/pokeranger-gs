@@ -162,7 +162,7 @@ public:
     virtual void Draw();
     void StartFadeMove(Unk020031acB a1, Unk020031acB a2, s32 a3);
     BOOL UpdateFadeMove();
-    void StartMoveWithDepth(struct UnkS32x3 *a1, s32 a2);
+    void StartMoveWithDepth(struct Vec3 *a1, s32 a2);
     void UpdateMoveWithDepth();
     void StartArcMove(struct Vec2 *a1, s32 a2, s32 a3);
     void UpdateArcMove();

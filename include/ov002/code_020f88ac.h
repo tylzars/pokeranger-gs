@@ -10,12 +10,6 @@
 #define FIELD_SWEEP_MAX_LEVEL_2 2
 // Sweep flag: npc shapes block too.
 #define FIELD_SWEEP_NPC_SHAPES 4
-// A move from start to end.
-struct FieldCollisionSegment {
-    /* 0 */ Vec2 mStart;
-    /* 8 */ Vec2 mEnd;
-};
-
 // Hashed cells; each cell is a count and a first index into mLineIndices.
 struct FieldCollisionGrid {
     /* 00 */ s32 mCellTableSize;

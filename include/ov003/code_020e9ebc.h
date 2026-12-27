@@ -11,7 +11,6 @@
 
 struct CapturePokemonParam;
 
-struct UnkS32x4;
 class CPokemonSkill;
 class CCaptureActorDataManage;
 struct PokeParam;

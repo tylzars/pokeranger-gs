@@ -244,7 +244,7 @@ BOOL CWaterShotObject::IsHittingPlayer() {
     if ((mFlags & WATER_SHOT_HIT_ON) == 0) {
         return FALSE;
     }
-    return gCurrentWaterContext->mPlayer.IsHitting((struct UnkS32x3 *) &mHitX);
+    return gCurrentWaterContext->mPlayer.IsHitting((struct Circle *) &mHitX);
 }
 
 CWaterShotObject::~CWaterShotObject() {}

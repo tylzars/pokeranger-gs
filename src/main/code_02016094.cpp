@@ -1648,38 +1648,38 @@ BOOL MenuManager::AdvanceMenuObjLoads() {
     return TRUE;
 }
 
-COBJText *MenuManager::AddObjTextBox(s32 screen, s32 boxIndex, struct UnkS32x4 *rect, s32 fontId) {
+COBJText *MenuManager::AddObjTextBox(s32 screen, s32 boxIndex, struct RectS32 *rect, s32 fontId) {
     COBJText *objText;
     struct UnkU8x4 reserved;
 
     objText = mScreens[screen].mObjText;
     (screen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1])
-        ->ReserveEntries(&reserved, NNSi_G2dCalcRequiredOBJ(rect->mUnk_08 >> 3, rect->mUnk_0c >> 3), 0);
+        ->ReserveEntries(&reserved, NNSi_G2dCalcRequiredOBJ(rect->mWidth >> 3, rect->mHeight >> 3), 0);
     if (objText != NULL) {
         if (screen == 0) {
-            InitObjTextBox(objText, boxIndex, 0, (reserved.mUnk_00 << 3) + 0x7000000, rect->mUnk_08 >> 3,
-                           rect->mUnk_0c >> 3, rect->mUnk_00, rect->mUnk_04, (u32) mScreens[screen].mObjTextOffset >> 5,
-                           -1, 2, 0xe, fontId, 0, 0);
+            InitObjTextBox(objText, boxIndex, 0, (reserved.mUnk_00 << 3) + 0x7000000, rect->mWidth >> 3,
+                           rect->mHeight >> 3, rect->mX, rect->mY, (u32) mScreens[screen].mObjTextOffset >> 5, -1, 2,
+                           0xe, fontId, 0, 0);
         } else {
-            InitObjTextBox(objText, boxIndex, 1, (reserved.mUnk_00 << 3) + 0x7000400, rect->mUnk_08 >> 3,
-                           rect->mUnk_0c >> 3, rect->mUnk_00, rect->mUnk_04, (u32) mScreens[screen].mObjTextOffset >> 5,
-                           -1, 2, 0xe, fontId, 0, 0);
+            InitObjTextBox(objText, boxIndex, 1, (reserved.mUnk_00 << 3) + 0x7000400, rect->mWidth >> 3,
+                           rect->mHeight >> 3, rect->mX, rect->mY, (u32) mScreens[screen].mObjTextOffset >> 5, -1, 2,
+                           0xe, fontId, 0, 0);
         }
     }
-    mScreens[screen].mObjTextOffset += (rect->mUnk_08 >> 3) * (rect->mUnk_0c >> 3) << 5;
+    mScreens[screen].mObjTextOffset += (rect->mWidth >> 3) * (rect->mHeight >> 3) << 5;
     return objText;
 }
 
-CBGText *MenuManager::AddBgTextBox(s32 screen, s32 boxIndex, struct UnkS32x4 *rect, s32 fontId) {
+CBGText *MenuManager::AddBgTextBox(s32 screen, s32 boxIndex, struct RectS32 *rect, s32 fontId) {
     CBGText *bgText;
 
     bgText = mScreens[screen].mBgText;
     if (bgText != NULL) {
-        bgText->InitBox(boxIndex, rect->mUnk_08 >> 3, rect->mUnk_0c >> 3, rect->mUnk_00 >> 3, rect->mUnk_04 >> 3,
+        bgText->InitBox(boxIndex, rect->mWidth >> 3, rect->mHeight >> 3, rect->mX >> 3, rect->mY >> 3,
                         (u32) mScreens[screen].mBgTextOffset >> 5, -1, 2, 0xe, fontId, 0);
     }
     if (mAdvancesBgTextOffset == TRUE) {
-        mScreens[screen].mBgTextOffset += (rect->mUnk_08 >> 3) * (rect->mUnk_0c >> 3) << 5;
+        mScreens[screen].mBgTextOffset += (rect->mWidth >> 3) * (rect->mHeight >> 3) << 5;
     }
     return bgText;
 }

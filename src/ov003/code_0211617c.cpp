@@ -112,14 +112,14 @@ SkyAreaTrigger::SkyAreaTrigger() {
     struct RectS32 rect;
 
     rectPointer = (RectS32 *) (s32) &rect;
-    rectPointer->x = 0;
-    rectPointer->y = 0;
-    rectPointer->w = 0;
-    rectPointer->h = 0;
+    rectPointer->mX = 0;
+    rectPointer->mY = 0;
+    rectPointer->mWidth = 0;
+    rectPointer->mHeight = 0;
     mX = 0;
-    mY = rect.y;
-    mWidth = rect.w;
-    mHeight = rect.h;
+    mY = rect.mY;
+    mWidth = rect.mWidth;
+    mHeight = rect.mHeight;
     mIsEnabled = FALSE;
     mState = SKY_AREA_TRIGGER_STATE_NONE;
     mScriptResult = 2;

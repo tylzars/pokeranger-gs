@@ -149,10 +149,10 @@ s32 SkyAreaTrigger::Update(CSkyContext *context, Vec2 *position) {
 
 void SkyAreaTrigger::SetupRect(s32 index, RectS32 rect, BOOL isInverted, s32 functionName) {
     mIsEnabled = TRUE;
-    mX = rect.x;
-    mY = rect.y;
-    mWidth = rect.w;
-    mHeight = rect.h;
+    mX = rect.mX;
+    mY = rect.mY;
+    mWidth = rect.mWidth;
+    mHeight = rect.mHeight;
     mIndex = index;
     mFunctionName = functionName;
     mState = SKY_AREA_TRIGGER_STATE_SCRIPT_WAIT;

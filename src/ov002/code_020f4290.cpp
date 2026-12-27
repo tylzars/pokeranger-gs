@@ -90,8 +90,8 @@ void CFieldTargetObjectTreasureBox::Update(s32 frames) {
     UpdateTargetObject(frames);
 }
 
-static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct RectS32 &box, BOOL isEllipse) {
-    *(struct RectS32 *) area = box;
+static inline void setArea020f4380(struct RectS32 *area, s32 *depth, const struct RectS32 &box, BOOL isEllipse) {
+    *area = box;
     *depth = isEllipse;
 }
 s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
@@ -133,10 +133,10 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
     y = GetPosition()->mY + (size->mAreaY << 0xc) - (size->mAreaHeight << 0xc) / 2;
     areaParam = mParam;
     x = GetPosition()->mX + (areaParam->mAreaX << 0xc) - (areaParam->mAreaWidth << 0xc) / 2;
-    box.x = x;
-    box.y = y;
-    box.w = w;
-    box.h = h;
+    box.mX = x;
+    box.mY = y;
+    box.mWidth = w;
+    box.mHeight = h;
     setArea020f4380(&mAreaShape.mRect, &mAreaShape.mIsCapsule, box, areaParam->mIsEllipse);
     setArea020f4380(&mBlockShape.mRect, &mBlockShape.mIsCapsule, box, mParam->mIsEllipse);
     struct Vec2 pos = gFieldContext->mCamera.mCenter;

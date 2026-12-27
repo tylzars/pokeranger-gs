@@ -198,11 +198,11 @@ void CWaterLaser::UpdateExtend() {
     mHitPosition.mX = position.mX;
     mHitPosition.mY = position.mY + direction * -0x8000;
     if (direction < 0) {
-        if (mHitPosition.mY < player->mHitCircle.mUnk_04) {
+        if (mHitPosition.mY < player->mHitCircle.mY) {
             mFlags |= WATER_LASER_HIT_AT_PLAYER_Y;
         }
     } else {
-        if (mHitPosition.mY > player->mHitCircle.mUnk_04) {
+        if (mHitPosition.mY > player->mHitCircle.mY) {
             mFlags |= WATER_LASER_HIT_AT_PLAYER_Y;
         }
     }
@@ -232,11 +232,11 @@ void CWaterLaser::UpdateLeave() {
     CWaterPlayer *player = &gWaterContextObject.mPlayer;
     s32 y = mHitPosition.mY;
     if (mParams->mSpeed < 0) {
-        if (y < player->mHitCircle.mUnk_04) {
+        if (y < player->mHitCircle.mY) {
             *(volatile s32 *) &mFlags &= ~WATER_LASER_HIT_AT_PLAYER_Y;
         }
     } else {
-        if (y > player->mHitCircle.mUnk_04) {
+        if (y > player->mHitCircle.mY) {
             *(volatile s32 *) &mFlags &= ~WATER_LASER_HIT_AT_PLAYER_Y;
         }
     }
@@ -250,8 +250,8 @@ static inline struct Vec2 mk_(s32 x, s32 y) {
 }
 
 inline void CWaterLaser::SetHitCircleCenter(struct Vec2 position) {
-    mHitCircle.mUnk_00 = position.mX;
-    mHitCircle.mUnk_04 = position.mY + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+    mHitCircle.mX = position.mX;
+    mHitCircle.mY = position.mY + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
 }
 
 void CWaterLaser::UpdatePlayerHit() {
@@ -260,7 +260,7 @@ void CWaterLaser::UpdatePlayerHit() {
 
     player = &gWaterContextObject.mPlayer;
     if ((mFlags & WATER_LASER_HIT_AT_PLAYER_Y) != 0) {
-        y = player->mHitCircle.mUnk_04;
+        y = player->mHitCircle.mY;
         SetHitCircleCenter(mk_(GetPosition()->mX, y));
     } else {
         SetHitCircleCenter(mHitPosition);

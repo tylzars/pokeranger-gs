@@ -38,39 +38,39 @@ static inline BOOL func_ov003_0210f248_flag(CSkyContext *a0) {
     return (a0->mFlags & 0x2000) != 0;
 }
 
-static inline void UpdatePositionAndAlpha_inline(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
-    a0->mWorldPosition.x = a1.mUnk_00;
-    a0->mWorldPosition.y = a1.mUnk_04;
-    a0->mWorldPosition.z = a1.mUnk_08;
+static inline void UpdatePositionAndAlpha_inline(CSkyEnvEffect *a0, struct Vec3 a1) {
+    a0->mWorldPosition.x = a1.x;
+    a0->mWorldPosition.y = a1.y;
+    a0->mWorldPosition.z = a1.z;
 }
 
 void CSkyEnvEffect::UpdatePositionAndAlpha() {
     s32 depth;
     CSkyContext *context = gCurrentSkyContext;
-    struct UnkS32x3 pos __attribute__((aligned(4))) = *(UnkS32x3 *) &mWorldPosition;
+    struct Vec3 pos __attribute__((aligned(4))) = *(Vec3 *) &mWorldPosition;
     u16 turnAngle = context->mEnvEffectManage->mAngle;
 
     if (turnAngle != 0) {
         s32 z;
         s32 xLimit;
 
-        pos.mUnk_00 += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), FX_SinCosTable_[turnAngle >> 4 << 1]);
-        z = pos.mUnk_08;
+        pos.x += MUL_FIXED12_ROUNDED(-(pos.z + 0x40000), FX_SinCosTable_[turnAngle >> 4 << 1]);
+        z = pos.z;
         if (z < 0) {
             z = -z;
         }
         xLimit = (((z >> 0xc) << 7) / 0x200 + 0x180) << 0xc;
-        if (pos.mUnk_00 > xLimit) {
-            pos.mUnk_00 -= xLimit * 2;
-        } else if (pos.mUnk_00 < -xLimit) {
-            pos.mUnk_00 += xLimit * 2;
+        if (pos.x > xLimit) {
+            pos.x -= xLimit * 2;
+        } else if (pos.x < -xLimit) {
+            pos.x += xLimit * 2;
         }
     }
     CSkyEnvEffectManage *effectManage = context->mEnvEffectManage;
-    pos.mUnk_08 += effectManage->mSpeed;
-    pos.mUnk_04 = mSpawnPosY + effectManage->mOffsetY;
+    pos.z += effectManage->mSpeed;
+    pos.y = mSpawnPosY + effectManage->mOffsetY;
     UpdatePositionAndAlpha_inline(this, pos);
-    if (func_ov003_0210f248_flag(context) && pos.mUnk_08 > 0x80000) {
+    if (func_ov003_0210f248_flag(context) && pos.z > 0x80000) {
         Disable();
         return;
     }
@@ -95,7 +95,7 @@ void CSkyEnvEffect::UpdatePositionAndAlpha() {
         if (context->mMode != SKY_MODE_SKY && !func_ov003_0210f248_flag(context)) {
             return;
         }
-        if (AbsValue(pos.mUnk_00) - 0x20000 > depth) {
+        if (AbsValue(pos.x) - 0x20000 > depth) {
             mFlags = mFlags | SKY_ENV_EFFECT_OUT_OF_VIEW;
             return;
         }

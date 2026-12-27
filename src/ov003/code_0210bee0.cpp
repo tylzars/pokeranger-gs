@@ -1,4 +1,5 @@
 #include "ov003/code_0211a514.h"
+#include "code_02070e08.h"
 #include "unk_plain_types.h"
 #include "ov003/code_0210b67c.h"
 #include "main/code_02000b98.h"
@@ -753,16 +754,16 @@ BOOL CSkyPlayer::UpdateFadeMove() {
     return isDone;
 }
 
-void CSkyPlayer::StartMoveWithDepth(UnkS32x3 *goal, s32 frameCount) {
+void CSkyPlayer::StartMoveWithDepth(Vec3 *goal, s32 frameCount) {
     s32 goalY;
     Vec2 goalPos;
 
-    goalY = goal->mUnk_04;
-    goalPos.mX = goal->mUnk_00;
+    goalY = goal->y;
+    goalPos.mX = goal->x;
     goalPos.mY = goalY;
     mMover.StartMoveByFrames(&goalPos, frameCount);
     mStartViewDepth = mViewDepth;
-    mGoalViewDepth = goal->mUnk_08;
+    mGoalViewDepth = goal->z;
     mMoveFrameCount = frameCount;
     mMoveFrames = 0;
     mMoveState = SKY_PLAYER_MOVE_DEPTH;
@@ -815,7 +816,7 @@ void CSkyPlayer::StartArcMove(Vec2 *goal, s32 arcHeight, s32 frameCount) {
 // non-matching: regs, sched
 void CSkyPlayer::UpdateArcMove() {
     struct Vec2 pos;
-    struct UnkS32x4 mtx;
+    struct MtxFx22 mtx;
 
     mMoveFrames++;
     if (mMoveFrames >= mMoveFrameCount) {
@@ -827,13 +828,13 @@ void CSkyPlayer::UpdateArcMove() {
     fx32 y = FX_Mul(FX_SinCosTable_[phase], mArcHeight);
     s32 angle = FX_Atan2Idx(mArcGoalY - mArcCenterY, mArcGoalX - mArcCenterX) >> 4 << 1;
     func_02070dfc(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
-    s32 dx = FX_Mul(mtx.mUnk_00, x);
-    dx += FX_Mul(mtx.mUnk_08, y);
+    s32 dx = FX_Mul(mtx._[0], x);
+    dx += FX_Mul(mtx._[2], y);
     s32 centreX = mArcCenterX;
     s32 centreY = mArcCenterY;
     centreX += dx;
     pos.mX = centreX;
-    s32 dy = FX_Mul(mtx.mUnk_04, x) + FX_Mul(mtx.mUnk_0c, y);
+    s32 dy = FX_Mul(mtx._[1], x) + FX_Mul(mtx._[3], y);
     pos.mY = centreY + dy;
     SetPosition(&pos);
 }

@@ -101,7 +101,7 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
     Vec2 hitPosition;
 
     collision = context->mMapCollision;
-    width = mAreaShape.mRect.mUnk_08;
+    width = mAreaShape.mRect.mWidth;
     radius = width / 2;
     if (collision != NULL) {
         position = GetPosition();

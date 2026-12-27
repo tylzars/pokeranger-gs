@@ -1,4 +1,5 @@
 #include "registers.h"
+#include "code_02070e08.h"
 #include "unk_plain_types.h"
 #include "ov007/code_020d00c0_ov007.h"
 #include "code_02073038.h"
@@ -607,7 +608,7 @@ s32 CSignScene::LoadSignPicture(s32 signIndex) {
     s32 picture;
     s32 score;
     BOOL skipsEffect;
-    struct UnkS32x4 matrix;
+    struct MtxFx22 matrix;
 
     picture = signIndex;
     mSkipsHoldEffect = FALSE;
@@ -655,10 +656,10 @@ s32 CSignScene::LoadSignPicture(s32 signIndex) {
     mBgFiles.UnloadCharFile();
     mBgFiles.UnloadScreenFile();
     mBgFiles.UnloadPaletteFile();
-    matrix.mUnk_00 = 0x1000;
-    matrix.mUnk_0c = 0x1000;
-    matrix.mUnk_04 = 0;
-    matrix.mUnk_08 = 0;
+    matrix._[0] = 0x1000;
+    matrix._[3] = 0x1000;
+    matrix._[1] = 0;
+    matrix._[2] = 0;
     G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &matrix, 0x80, 0x60, 0, 0);
     return picture;
 }
@@ -737,15 +738,15 @@ struct ActorData *CSignScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {
 }
 
 void CSignScene::DrawTimeGauge() {
-    struct UnkS32x4 matrix;
+    struct MtxFx22 matrix;
 
     s32 timer = mDrawTimer;
     s32 width = timer * 0xa8 / mDrawTimeLimit;
     mShownDrawTimer = timer;
-    matrix.mUnk_00 = 0x1000;
-    matrix.mUnk_0c = 0x1000;
-    matrix.mUnk_04 = 0;
-    matrix.mUnk_08 = 0;
+    matrix._[0] = 0x1000;
+    matrix._[3] = 0x1000;
+    matrix._[1] = 0;
+    matrix._[2] = 0;
     G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &matrix, 0x80, 0x60, -(width - 1), 0);
     for (s32 column = 0; column < 0x15; column++) {
         s32 columnWidth;

@@ -3,6 +3,7 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020ed988.h"
+#include "ov002/code_020f88ac.h"
 
 // Tags of the two blocks after the collision data.
 #define FIELD_COLLISION_OBCL_TAG 0x4c43424f
@@ -20,7 +21,7 @@ struct FieldCollisionBlock {
 };
 
 // The empty-constructed form of FieldCollisionLine that the array is allocated with.
-struct FieldCollisionLineInit : public UnkS32x4 {
+struct FieldCollisionLineInit : public FieldCollisionLine {
     FieldCollisionLineInit();
 };
 

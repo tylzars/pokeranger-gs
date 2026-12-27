@@ -5,7 +5,6 @@
 
 class CFieldActor;
 struct Vec2;
-struct UnkS32x4;
 
 // The ring of points a follower walks, with its leader, the actor whose positions it records and the offset from the
 // leader

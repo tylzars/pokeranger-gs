@@ -35,12 +35,12 @@
 #include "ov002/code_020d6408_types.h"
 
 FieldEventRect::FieldEventRect() {
-    struct UnkS32x4 emptyRect = {0, 0, 0, 0};
+    struct RectS32 emptyRect = {0, 0, 0, 0};
 
     mLeft = 0;
-    mTop = emptyRect.mUnk_04;
-    mWidth = emptyRect.mUnk_08;
-    mHeight = emptyRect.mUnk_0c;
+    mTop = emptyRect.mY;
+    mWidth = emptyRect.mWidth;
+    mHeight = emptyRect.mHeight;
     mIsEnabled = TRUE;
     mState = EVENT_RECT_STATE_OUTSIDE;
     mScriptWork = NULL;
@@ -139,12 +139,12 @@ BOOL UpdateEventRect(FieldEventRect *rect, CFieldContext *context, Vec2 *point) 
 }
 
 void FieldEventRect::Init() {
-    struct UnkS32x4 emptyRect = {0, 0, 0, 0};
+    struct RectS32 emptyRect = {0, 0, 0, 0};
 
     mLeft = 0;
-    mTop = emptyRect.mUnk_04;
-    mWidth = emptyRect.mUnk_08;
-    mHeight = emptyRect.mUnk_0c;
+    mTop = emptyRect.mY;
+    mWidth = emptyRect.mWidth;
+    mHeight = emptyRect.mHeight;
     mIsEnabled = FALSE;
     mScriptNumber = 0;
     mRunState = 2;
@@ -156,19 +156,19 @@ void FieldEventRect::Init() {
 }
 
 void FieldEventRect::Release() {
-    struct UnkS32x4 *rectPointer __attribute__((aligned(4)));
+    struct RectS32 *rectPointer __attribute__((aligned(4)));
     u8 *work;
-    struct UnkS32x4 emptyRect;
+    struct RectS32 emptyRect;
 
     rectPointer = &emptyRect;
-    rectPointer->mUnk_00 = 0;
-    rectPointer->mUnk_04 = 0;
-    rectPointer->mUnk_08 = 0;
-    rectPointer->mUnk_0c = 0;
+    rectPointer->mX = 0;
+    rectPointer->mY = 0;
+    rectPointer->mWidth = 0;
+    rectPointer->mHeight = 0;
     mLeft = 0;
-    mTop = emptyRect.mUnk_04;
-    mWidth = emptyRect.mUnk_08;
-    mHeight = emptyRect.mUnk_0c;
+    mTop = emptyRect.mY;
+    mWidth = emptyRect.mWidth;
+    mHeight = emptyRect.mHeight;
     mIsEnabled = FALSE;
     mState = EVENT_RECT_STATE_OUTSIDE;
     work = mScriptWork;

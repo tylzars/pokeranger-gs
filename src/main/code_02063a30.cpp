@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "main/code_02062d28.h"
 #include "registers.h"
 #include "main/code_02000b98.h"
@@ -140,7 +141,7 @@ void CTutorialObject::UpdateArcMove() {
     s32 x;
     s32 y;
     s32 frameCount;
-    struct UnkS32x4 matrix;
+    struct MtxFx22 matrix;
 
     frames = mMoveFrames + 1;
     mMoveFrames = frames;
@@ -153,10 +154,10 @@ void CTutorialObject::UpdateArcMove() {
     acrossLine = FX_Mul(sine, height);
     lineIndex = FX_Atan2Idx(mGoalY - mCenterY, mGoalX - mCenterX) >> 4 << 1;
     func_02070dfc(&matrix, FX_SinCosTable_[lineIndex], FX_SinCosTable_[lineIndex + 1]);
-    xFromAlong = matrix.mUnk_00;
-    xFromAcross = matrix.mUnk_08;
-    yFromAlong = matrix.mUnk_04;
-    yFromAcross = matrix.mUnk_0c;
+    xFromAlong = matrix._[0];
+    xFromAcross = matrix._[2];
+    yFromAlong = matrix._[1];
+    yFromAcross = matrix._[3];
     x = mCenterX;
     y = mCenterY;
     x += MUL_FIXED12_ROUNDED(xFromAlong, alongLine) + MUL_FIXED12_ROUNDED(xFromAcross, acrossLine);

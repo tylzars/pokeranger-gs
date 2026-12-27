@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "main/code_0200b4c0.h"
 #include "ov003/code_02109db8.h"
 #include "main/code_02000b98.h"
@@ -189,7 +190,7 @@ void CSkyActor::GetPointOnScreen(Vec2 *offset, Vec2 *screenPos) {
     s32 offsetY;
     s32 angle;
     SkyCamera *camera;
-    struct UnkS32x4 matrix;
+    struct MtxFx22 matrix;
     s32 screenX;
     s32 screenY;
 
@@ -218,11 +219,11 @@ void CSkyActor::GetPointOnScreen(Vec2 *offset, Vec2 *screenPos) {
         offsetX = FX_Mul(offsetX, scale);
         offsetY = FX_Mul(offsetY, scale);
     }
-    xFromX = matrix.mUnk_00;
-    xFromY = matrix.mUnk_08;
+    xFromX = matrix._[0];
+    xFromY = matrix._[2];
     screenPos->mX = screenPos->mX + (FX_Mul(xFromX, offsetX) + FX_Mul(xFromY, offsetY));
-    yFromX = matrix.mUnk_04;
-    yFromY = matrix.mUnk_0c;
+    yFromX = matrix._[1];
+    yFromY = matrix._[3];
     screenPos->mY = screenPos->mY + (FX_Mul(yFromX, offsetX) + FX_Mul(yFromY, offsetY));
 }
 

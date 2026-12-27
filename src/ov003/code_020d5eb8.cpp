@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "ov003/code_020d55cc.h"
 #include "ov003/code_020dd640.h"
 #include "code_02073038.h"
@@ -296,15 +297,15 @@ void CCaptureUpperNormalScreen::UpdateAfterVBlank() {
     s32 sinIndex;
     s32 sine;
     s32 cosine;
-    struct UnkS32x4 matrix;
+    struct MtxFx22 matrix;
 
     sinIndex = mSpinBgAngle >> 4 << 1;
     sine = FX_SinCosTable_[sinIndex];
     cosine = FX_SinCosTable_[sinIndex + 1];
-    matrix.mUnk_08 = -sine;
-    matrix.mUnk_00 = cosine;
-    matrix.mUnk_0c = cosine;
-    matrix.mUnk_04 = sine;
+    matrix._[2] = -sine;
+    matrix._[0] = cosine;
+    matrix._[3] = cosine;
+    matrix._[1] = sine;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (s32 *) (&matrix), 0x80, 0x60, mSpinBgX, mSpinBgY);
     mMenuManager.ArrangeText();
 }

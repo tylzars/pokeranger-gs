@@ -115,25 +115,25 @@ void CMultiPlayPartnerSelectScene::LoadMenuResource() {
 }
 
 void CMultiPlayPartnerSelectScene::InitTouchRects() {
-    mTouchRects[0].mUnk_00 = 8;
-    mTouchRects[0].mUnk_04 = 0xa0;
-    mTouchRects[0].mUnk_08 = 0x60;
-    mTouchRects[0].mUnk_0c = 0x18;
-    mTouchRects[1].mUnk_00 = 0x98;
-    mTouchRects[1].mUnk_04 = 0xa0;
-    mTouchRects[1].mUnk_08 = 0x60;
-    mTouchRects[1].mUnk_0c = 0x18;
+    mTouchRects[0].mX = 8;
+    mTouchRects[0].mY = 0xa0;
+    mTouchRects[0].mWidth = 0x60;
+    mTouchRects[0].mHeight = 0x18;
+    mTouchRects[1].mX = 0x98;
+    mTouchRects[1].mY = 0xa0;
+    mTouchRects[1].mWidth = 0x60;
+    mTouchRects[1].mHeight = 0x18;
     for (s32 i = 0; i <= 8; i++) {
-        mTouchRects[i + 2].mUnk_00 = i % 5 * 0x20 + 0x2c;
-        mTouchRects[i + 2].mUnk_04 = i / 5 * 0x20 + 0x44;
-        mTouchRects[i + 2].mUnk_08 = 0x18;
-        mTouchRects[i + 2].mUnk_0c = 0x18;
+        mTouchRects[i + 2].mX = i % 5 * 0x20 + 0x2c;
+        mTouchRects[i + 2].mY = i / 5 * 0x20 + 0x44;
+        mTouchRects[i + 2].mWidth = 0x18;
+        mTouchRects[i + 2].mHeight = 0x18;
     }
     for (s32 i = 0; i <= 0x11; i++) {
-        mTouchRects[i + 12].mUnk_00 = i % 6 * 0x20 + 0x1c;
-        mTouchRects[i + 12].mUnk_04 = i / 6 * 0x18 + 0x3c;
-        mTouchRects[i + 12].mUnk_08 = 0x18;
-        mTouchRects[i + 12].mUnk_0c = 0x14;
+        mTouchRects[i + 12].mX = i % 6 * 0x20 + 0x1c;
+        mTouchRects[i + 12].mY = i / 6 * 0x18 + 0x3c;
+        mTouchRects[i + 12].mWidth = 0x18;
+        mTouchRects[i + 12].mHeight = 0x14;
     }
 }
 
@@ -178,10 +178,9 @@ s32 CMultiPlayPartnerSelectScene::GetTouchedRect() {
         touchX = panel->mX;
         touchY = panel->mY;
         while (first <= last) {
-            left = mTouchRects[first].mUnk_00;
-            isInside = touchX >= left && touchX < left + mTouchRects[first].mUnk_08 &&
-                       touchY >= mTouchRects[first].mUnk_04 &&
-                       touchY < mTouchRects[first].mUnk_04 + mTouchRects[first].mUnk_0c;
+            left = mTouchRects[first].mX;
+            isInside = touchX >= left && touchX < left + mTouchRects[first].mWidth && touchY >= mTouchRects[first].mY &&
+                       touchY < mTouchRects[first].mY + mTouchRects[first].mHeight;
             if (isInside != FALSE) {
                 return first;
             }

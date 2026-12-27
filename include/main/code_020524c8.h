@@ -10,12 +10,6 @@ struct LinePoint : public Vec2 {
     LinePoint();
 };
 
-/* a segment: its two ends */
-struct Segment {
-    /* 0 */ Vec2 mStart;
-    /* 8 */ Vec2 mEnd;
-};
-
 struct LineSegment : public Segment {
     LineSegment();
 };

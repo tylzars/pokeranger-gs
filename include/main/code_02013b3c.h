@@ -266,7 +266,6 @@ struct LargeBmpMapView {
 };
 
 struct ScrollList;
-struct UnkS32x4;
 class COBJText;
 class CBGText;
 struct ObjFiles;
@@ -397,8 +396,8 @@ public:
     class CMenuComponent *CreateComponent(s32 a1, s32 a2);
     struct ObjFiles *LoadMenuObjFiles(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     BOOL AdvanceMenuObjLoads();
-    class COBJText *AddObjTextBox(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
-    CBGText *AddBgTextBox(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
+    class COBJText *AddObjTextBox(s32 a1, s32 a2, struct RectS32 *a3, s32 a4);
+    CBGText *AddBgTextBox(s32 a1, s32 a2, struct RectS32 *a3, s32 a4);
     struct ObjFiles *LoadObjFilesAt(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     BOOL AdvanceSlotObjLoads();
 

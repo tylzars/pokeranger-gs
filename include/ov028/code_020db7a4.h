@@ -10,8 +10,8 @@ struct DemoMenuItem;
 
 struct DemoMenuItem {
     /* 0 */ BOOL mIsShown;
-    /* 4 */ const struct UnkS16x4 *mRect;
+    /* 4 */ const struct RectS16 *mRect;
 };
 
-extern const struct UnkS16x4 gDemoMenuRects[];
-extern const struct UnkS16x4 gDemoSaveMenuRects[];
+extern const struct RectS16 gDemoMenuRects[];
+extern const struct RectS16 gDemoSaveMenuRects[];

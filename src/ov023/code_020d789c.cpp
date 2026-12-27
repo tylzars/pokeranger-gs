@@ -84,7 +84,7 @@ void CWaterEnvEffectManage::UpdateActors(s32 frames) {
             effect->SetPositionXY(x, y);
             effect->mSpeed = mSpeed;
             effect->SetAnim(1 << MATH_Rand16_i(&gRandContext, 3), 0);
-            effect->mHitCircle.mUnk_08 = 0x4000;
+            effect->mHitCircle.mRadius = 0x4000;
         }
     }
     CActorManage::UpdateActors(frames);

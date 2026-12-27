@@ -173,7 +173,7 @@ struct FieldCollisionShape {
 
     /* 00 */ struct FieldCollisionShape *mNext;
     /* 04 */ IFieldCollisionListener *mListener;
-    /* 08 */ struct UnkS32x4 mRect;
+    /* 08 */ struct RectS32 mRect;
     /* 18 */ u32 mFlags;
     /* 1c */ s32 mIsCapsule;
 };

@@ -1,4 +1,5 @@
 #include "main/code_02053858.h"
+#include "code_02070e08.h"
 #include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "ov002/code_020f94d4.h"
@@ -275,14 +276,14 @@ void CFieldWildPokemon::CheckSkillHitPlayer() {
     Vec2 *effectPosition;
     Vec2 *playerPosition;
     Vec2 knockback;
-    struct UnkS32x3 playerCircle;
+    struct Circle playerCircle;
 
     context = gFieldContext;
     player = context->GetPlayer(-1);
     playerPoint = player->GetPosition();
-    playerCircle.mUnk_00 = playerPoint->mX;
-    playerCircle.mUnk_04 = playerPoint->mY;
-    playerCircle.mUnk_08 = player->mCollisionRadius;
+    playerCircle.mX = playerPoint->mX;
+    playerCircle.mY = playerPoint->mY;
+    playerCircle.mRadius = player->mCollisionRadius;
     effect = FindHitSkillEffect(&mSkill, &playerCircle);
     if (!effect) {
         skill = mAttachedSkill;
@@ -1193,9 +1194,9 @@ static inline s32 func_ov002_020fd168_mul(s32 a0, s64 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
-static inline s32 UpdateFlyByAttack_inline2(const struct UnkS32x4 &a0, u32 a1, s32 a2) {
-    s32 v1 = func_ov002_020fd168_mul(a0.mUnk_0c, a1);
-    s32 v2 = FX_Mul(a2, a0.mUnk_04);
+static inline s32 UpdateFlyByAttack_inline2(const struct MtxFx22 &a0, u32 a1, s32 a2) {
+    s32 v1 = func_ov002_020fd168_mul(a0._[3], a1);
+    s32 v2 = FX_Mul(a2, a0._[1]);
     return v2 + v1;
 }
 
@@ -1220,7 +1221,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
         case 0: {
             s32 distance;
             u16 angle;
-            struct UnkS32x4 rotation;
+            struct MtxFx22 rotation;
             Vec2 ahead;
             Vec2 *playerPosition;
 

@@ -208,12 +208,12 @@ void CapturePokemonSkillSet::Update(s32 frames) {
     CPokemonSkill *updatedSkill;
     CCaptureContext *context;
     CPokemonSkill *current;
-    struct UnkS32x4 area;
+    struct RectS32 area;
 
-    area.mUnk_00 = -0x40000;
-    area.mUnk_04 = -0x40000;
-    area.mUnk_08 = 0x180000;
-    area.mUnk_0c = 0x180000;
+    area.mX = -0x40000;
+    area.mY = -0x40000;
+    area.mWidth = 0x180000;
+    area.mHeight = 0x180000;
     for (i = 0; i < CAPTURE_SKILL_SET_SLOT_COUNT; i++) {
         loadingSkill = mSlotSkills[i];
         if (loadingSkill) {

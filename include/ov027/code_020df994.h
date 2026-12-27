@@ -209,10 +209,16 @@ struct DequeElementRef {
     /* 10 */ s32 *mElement;
 };
 
+struct RangerNetCommandArgs {
+    /* 0 */ s32 mArg0;
+    /* 4 */ s32 mArg1;
+    /* 8 */ s32 mArg2;
+};
+
 // one queued step of a Ranger Net button
 struct RangerNetCommand {
-    RangerNetCommand(s32 type, s32 delay, const UnkS32x3 &args)
-        : mType(type), mDelay(delay), mArg0(args.mUnk_00), mArg1(args.mUnk_04), mArg2(args.mUnk_08) {}
+    RangerNetCommand(s32 type, s32 delay, const RangerNetCommandArgs &args)
+        : mType(type), mDelay(delay), mArg0(args.mArg0), mArg1(args.mArg1), mArg2(args.mArg2) {}
     RangerNetCommand(const RangerNetCommand &a)
         : mType(a.mType), mDelay(a.mDelay), mArg0(a.mArg0), mArg1(a.mArg1), mArg2(a.mArg2) {}
     ~RangerNetCommand() {}

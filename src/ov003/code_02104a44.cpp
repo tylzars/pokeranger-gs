@@ -114,10 +114,10 @@ struct SkyRectTriggerSyscallArgs {
 };
 
 static inline void AddSkyRectTriggerSyscall_inline(RectS32 *r, s32 x, s32 y, s32 w, s32 h) {
-    r->x = x - (w >> 1);
-    r->y = y - (h >> 1);
-    r->w = w;
-    r->h = h;
+    r->mX = x - (w >> 1);
+    r->mY = y - (h >> 1);
+    r->mWidth = w;
+    r->mHeight = h;
 }
 
 s32 AddSkyRectTriggerSyscall(SkyRectTriggerSyscallArgs *args) {

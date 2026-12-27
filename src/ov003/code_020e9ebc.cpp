@@ -244,7 +244,7 @@ void CapturePartyAssist::UnloadFiles() {
 }
 
 void CapturePartyAssist::Update(s32 frames) {
-    struct UnkS32x4 area;
+    struct RectS32 area;
 
     if (mState == CAPTURE_PARTY_ASSIST_STATE_INACTIVE) {
         return;
@@ -255,10 +255,10 @@ void CapturePartyAssist::Update(s32 frames) {
     mActor.Update(frames);
     if (mSkill) {
         mSkill->Update(frames);
-        area.mUnk_00 = -0x40000;
-        area.mUnk_04 = -0x40000;
-        area.mUnk_08 = 0x180000;
-        area.mUnk_0c = 0x180000;
+        area.mX = -0x40000;
+        area.mY = -0x40000;
+        area.mWidth = 0x180000;
+        area.mHeight = 0x180000;
         mSkill->RemoveEffectsOutside(&area);
     }
     UpdateRecovery();

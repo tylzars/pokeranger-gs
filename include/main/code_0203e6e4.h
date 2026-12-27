@@ -390,7 +390,7 @@ public:
     /* 23c4 */ s32 mPokemonId;
     /* 23c8 */ s32 mPartnerIndex;
     /* 23cc */ struct CMultiPlayPartnerInfo mPartnerInfo;
-    /* 2404 */ struct UnkS32x4 mRowRects[3];
+    /* 2404 */ struct RectS32 mRowRects[3];
     /* 2434 */ s32 mSelectedRow;
     /* 2438 */ struct RectS32 mBottomButtonRects[2];
     /* 2458 */ BOOL mIsResetPressed;
@@ -409,7 +409,7 @@ public:
     /* 249c */ struct TwoButtonPrompt *mPrompt;
     /* 24a0 */ s32 mPromptKind;
     /* 24a4 */ s32 mButtonPressTimers[6];
-    /* 24bc */ struct UnkS32x4 mLevelButtonRects[6];
+    /* 24bc */ struct RectS32 mLevelButtonRects[6];
     /* 251c */ s32 mCursorIndex;
     /* 2520 */ s32 mResetTimer;
 };
@@ -890,7 +890,7 @@ public:
     /* 24dc */ struct CatchList mSentCatches;
     /* 2500 */ BOOL mNeedsListRedraw;
     /* 2504 */ s32 mSelectedMemberIndex;
-    /* 2508 */ struct UnkS32x4 mTouchRects[8];
+    /* 2508 */ struct RectS32 mTouchRects[8];
     /* 2588 */ BOOL mIsFinished;
     /* 258c */ BOOL mIsCancelPending;
     /* 2590 */ s32 mCursorIndex;

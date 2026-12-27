@@ -106,7 +106,7 @@ void CSkyMenuState::Enter(CStaffrollContext *context) {
     StartLoad();
     context->mFlags &= ~1;
     ListPlaces();
-    context->mSelectedPlaceId = mPlaces[0].mUnk_00;
+    context->mSelectedPlaceId = mPlaces[0].mPlaceId;
     context->LoadMessageFile(0x100010e);
     mSelectedIndex = 0;
     mListCenterY = (mPlaceCount << 4) + 0x20 >> 1;
@@ -145,7 +145,7 @@ static inline BOOL IsFileLoaded(s32 fileLoadState) {
 
 BOOL CSkyMenuState::TryFinishLoad() {
     class MessageFiles *messageFiles;
-    struct UnkS32x4 *places;
+    struct SkyMenuPlace *places;
     s32 charOffset;
     s32 paletteOffset;
 
@@ -182,7 +182,7 @@ BOOL CSkyMenuState::TryFinishLoad() {
     messageFiles = &gMessageFiles;
     places = mPlaces;
     for (s32 i = 0; i < mPlaceCount; i++) {
-        mText.PrintText(0, 0, i * 16 + 1, 1, messageFiles->GetMessage(0x100010a, places[i].mUnk_04), 0);
+        mText.PrintText(0, 0, i * 16 + 1, 1, messageFiles->GetMessage(0x100010a, places[i].mNameIndex), 0);
     }
     charOffset = 0x2000;
     paletteOffset = 0x100;
@@ -226,7 +226,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             switch (UpdateInput()) {
                 case SKY_MENU_INPUT_DECIDE:
                     mText.PrintText(0, 0, mSelectedIndex * 16 + 1, 5,
-                                    gMessageFiles.GetMessage(0x100010a, mPlaces[mSelectedIndex].mUnk_04), 0);
+                                    gMessageFiles.GetMessage(0x100010a, mPlaces[mSelectedIndex].mNameIndex), 0);
                     mWaitTimer = 20;
                     mState = SKY_MENU_STATE_DECIDE_WAIT;
                     break;
@@ -239,7 +239,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             if (mSelectedIndex != lastIndex) {
                 gSoundManager.StartSeqArc(0x1c);
             }
-            skyContext->mSelectedPlaceId = mPlaces[mSelectedIndex].mUnk_00;
+            skyContext->mSelectedPlaceId = mPlaces[mSelectedIndex].mPlaceId;
             break;
         case SKY_MENU_STATE_CANCEL_WAIT:
             mWaitTimer--;
@@ -271,7 +271,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
         case SKY_MENU_STATE_DECIDE_WAIT:
             mWaitTimer--;
             if (mWaitTimer <= 0) {
-                messageWindow->SetMessageParam(0, mPlaces[mSelectedIndex].mUnk_04);
+                messageWindow->SetMessageParam(0, mPlaces[mSelectedIndex].mNameIndex);
                 messageWindow->StartMessage(0x100010e, 0x15, 0, 1, 0, TRUE, 1, FALSE);
                 mResizeFrames = 0;
                 mState = SKY_MENU_STATE_CONFIRM;
@@ -289,7 +289,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
                     mState = SKY_MENU_STATE_DESCEND;
                 } else {
                     mText.PrintText(0, 0, mSelectedIndex * 16 + 1, 1,
-                                    gMessageFiles.GetMessage(0x100010a, mPlaces[mSelectedIndex].mUnk_04), 0);
+                                    gMessageFiles.GetMessage(0x100010a, mPlaces[mSelectedIndex].mNameIndex), 0);
                     mResizeFrames = 0;
                     mState = SKY_MENU_STATE_REOPEN;
                 }
@@ -407,8 +407,8 @@ void CSkyMenuState::ListPlaces() {
             if (placeRow->mAreaIndex != 0x20 || saveData->GetSaveValue(0x24)) {
                 Unkov003_02108ee0Stage areaIndex = (Unkov003_02108ee0Stage) placeRow->mAreaIndex;
                 if (saveData->GetSaveValue_inline()->mAreaFlags[areaIndex] == 1) {
-                    mPlaces[mPlaceCount].mUnk_00 = placeId;
-                    mPlaces[mPlaceCount].mUnk_04 = placeRow->mNameMessageIndex;
+                    mPlaces[mPlaceCount].mPlaceId = placeId;
+                    mPlaces[mPlaceCount].mNameIndex = placeRow->mNameMessageIndex;
                     mPlaces[mPlaceCount].mUnk_08 = trigger->mFieldIndex;
                     mPlaces[mPlaceCount].mUnk_0c = placeRow->mIconKind;
                     mPlaceCount++;

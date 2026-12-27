@@ -50,15 +50,15 @@ void CWaterEnemyObject::StopWithAnim(s32 animId) {
     mState = WATER_ACTOR_STATE_IDLE;
 }
 
-BOOL CWaterActor::IsHitting(struct UnkS32x3 *circle) {
+BOOL CWaterActor::IsHitting(struct Circle *circle) {
     s32 distanceX __attribute__((aligned(4)));
     s32 distanceY;
     s32 radiusSum;
     BOOL isHitting;
 
-    distanceX = circle->mUnk_00 - mHitCircle.mUnk_00;
-    distanceY = circle->mUnk_04 - mHitCircle.mUnk_04;
-    radiusSum = circle->mUnk_08 + mHitCircle.mUnk_08;
+    distanceX = circle->mX - mHitCircle.mX;
+    distanceY = circle->mY - mHitCircle.mY;
+    radiusSum = circle->mRadius + mHitCircle.mRadius;
     isHitting = FALSE;
     if ((distanceX < 0 ? -distanceX : distanceX) > radiusSum) {
         return isHitting;
@@ -81,10 +81,10 @@ BOOL CWaterActor::HasLeftArea(s32 margin) {
     current = (GetPosition());
     struct Vec2 position = *current;
     if (mSpeed > 0) {
-        if (position.mY - mHitCircle.mUnk_08 > margin + 0x100000) {
+        if (position.mY - mHitCircle.mRadius > margin + 0x100000) {
             hasLeft = TRUE;
         }
-    } else if (position.mY + mHitCircle.mUnk_08 < -margin) {
+    } else if (position.mY + mHitCircle.mRadius < -margin) {
         hasLeft = TRUE;
     }
     return hasLeft;

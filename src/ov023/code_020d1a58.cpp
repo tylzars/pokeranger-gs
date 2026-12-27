@@ -585,7 +585,7 @@ BOOL CWaterNormalState::UpdatePlay(CWaterContext *context) {
             return TRUE;
         }
         enemy = (CWaterEnemyObject *) context->mEnemyObjectManage->FindActor(0x10000000);
-        distance = enemy->mHitCircle.mUnk_04 - context->mPlayer.mHitCircle.mUnk_04;
+        distance = enemy->mHitCircle.mY - context->mPlayer.mHitCircle.mY;
         speedY = context->mPlayerSpeedY;
         if (context->mIsUpward != FALSE) {
             distance = -distance;

@@ -9,10 +9,10 @@
 #include "code_02076ecc.h"
 
 CFieldTargetObject::CFieldTargetObject() : mState(0), mParamFlags(0) {
-    mTouchRect.mUnk_00 = 0;
-    mTouchRect.mUnk_04 = 0;
-    mTouchRect.mUnk_08 = 0;
-    mTouchRect.mUnk_0c = 0;
+    mTouchRect.mX = 0;
+    mTouchRect.mY = 0;
+    mTouchRect.mWidth = 0;
+    mTouchRect.mHeight = 0;
     mTouchable.mListener = this;
     mTouchable.mPriority = 0x5000;
     mAreaShape.mListener = this;
@@ -60,16 +60,16 @@ s32 CFieldTargetObject::UpdateTargetObject(s32 frames) {
     areaTop = GetPosition()->mY + (param->mAreaY << 0xc) - param->mAreaHeight * 0x1000 / 2;
     areaLeft = GetPosition()->mX + (mParam->mAreaX << 0xc) - (mParam->mAreaWidth << 0xc) / 2;
     isEllipse = mParam->mIsEllipse;
-    mAreaShape.mRect.mUnk_00 = areaLeft;
-    mAreaShape.mRect.mUnk_04 = areaTop;
-    mAreaShape.mRect.mUnk_08 = areaWidth;
-    mAreaShape.mRect.mUnk_0c = areaHeight;
+    mAreaShape.mRect.mX = areaLeft;
+    mAreaShape.mRect.mY = areaTop;
+    mAreaShape.mRect.mWidth = areaWidth;
+    mAreaShape.mRect.mHeight = areaHeight;
     mAreaShape.mIsCapsule = isEllipse;
     isEllipseForSecond = mParam->mIsEllipse;
-    mBlockShape.mRect.mUnk_00 = areaLeft;
-    mBlockShape.mRect.mUnk_04 = areaTop;
-    mBlockShape.mRect.mUnk_08 = areaWidth;
-    mBlockShape.mRect.mUnk_0c = areaHeight;
+    mBlockShape.mRect.mX = areaLeft;
+    mBlockShape.mRect.mY = areaTop;
+    mBlockShape.mRect.mWidth = areaWidth;
+    mBlockShape.mRect.mHeight = areaHeight;
     mBlockShape.mIsCapsule = isEllipseForSecond;
     context = gFieldContext;
     Vec2 cameraCenter = context->mCamera.mCenter;
@@ -132,21 +132,21 @@ void CFieldTargetObject::JumpToCommuState(s32 commuState) {
 void CFieldTargetObject::SetTouchSquare(s32 x, s32 y, s32 radius) {
     s32 size;
 
-    mTouchRect.mUnk_00 = x - radius << 0xc;
-    mTouchRect.mUnk_04 = y - radius << 0xc;
+    mTouchRect.mX = x - radius << 0xc;
+    mTouchRect.mY = y - radius << 0xc;
     size = radius << 0xd;
-    mTouchRect.mUnk_08 = size;
-    mTouchRect.mUnk_0c = size;
+    mTouchRect.mWidth = size;
+    mTouchRect.mHeight = size;
 }
 
 void CFieldTargetObject::SetTouchRect(s32 x, s32 y, s32 width, s32 height) {
     s32 fixedWidth;
 
     fixedWidth = width << 0xc;
-    mTouchRect.mUnk_00 = (x << 0xc) - fixedWidth / 2;
-    mTouchRect.mUnk_04 = (y << 0xc) - (height << 0xc) / 2;
-    mTouchRect.mUnk_08 = fixedWidth;
-    mTouchRect.mUnk_0c = (height << 0xc);
+    mTouchRect.mX = (x << 0xc) - fixedWidth / 2;
+    mTouchRect.mY = (y << 0xc) - (height << 0xc) / 2;
+    mTouchRect.mWidth = fixedWidth;
+    mTouchRect.mHeight = (height << 0xc);
 }
 
 void CFieldTargetObject::InitAreaCollision(s32 offsetX, s32 offsetY, s32 width, s32 height, BOOL isEllipse) {
@@ -158,15 +158,15 @@ void CFieldTargetObject::InitAreaCollision(s32 offsetX, s32 offsetY, s32 width, 
     fixedWidth = width << 0xc;
     x = GetPosition()->mX + (offsetX << 0xc) - FX_Mul(fixedWidth, 0x800);
 
-    mAreaShape.mRect.mUnk_00 = x;
-    mAreaShape.mRect.mUnk_04 = y;
-    mAreaShape.mRect.mUnk_08 = fixedWidth;
-    mAreaShape.mRect.mUnk_0c = fixedHeight;
+    mAreaShape.mRect.mX = x;
+    mAreaShape.mRect.mY = y;
+    mAreaShape.mRect.mWidth = fixedWidth;
+    mAreaShape.mRect.mHeight = fixedHeight;
     mAreaShape.mIsCapsule = isEllipse;
-    mBlockShape.mRect.mUnk_00 = x;
-    mBlockShape.mRect.mUnk_04 = y;
-    mBlockShape.mRect.mUnk_08 = fixedWidth;
-    mBlockShape.mRect.mUnk_0c = fixedHeight;
+    mBlockShape.mRect.mX = x;
+    mBlockShape.mRect.mY = y;
+    mBlockShape.mRect.mWidth = fixedWidth;
+    mBlockShape.mRect.mHeight = fixedHeight;
     mBlockShape.mIsCapsule = isEllipse;
     ((FieldCollisionList *) &gTargetAreaCollisions)->AddShape(&mAreaShape);
     gTargetBlockCollisions.AddShape(&mBlockShape);
@@ -323,25 +323,25 @@ s32 CFieldTargetObject::IsTouchHit(s32 x, s32 y) {
     BOOL isInside = FALSE;
     BOOL isBelowTop = FALSE;
     BOOL isInsideX = FALSE;
-    s32 left = mTouchRect.mUnk_00;
+    s32 left = mTouchRect.mX;
     s32 right;
     s32 top;
     s32 bottom;
 
     if (x >= left + GetPosition()->mX) {
-        right = mTouchRect.mUnk_00 + mTouchRect.mUnk_08;
+        right = mTouchRect.mX + mTouchRect.mWidth;
         if (x < right + GetPosition()->mX) {
             isInsideX = TRUE;
         }
     }
     if (isInsideX != 0) {
-        top = mTouchRect.mUnk_04;
+        top = mTouchRect.mY;
         if (y >= top + GetPosition()->mY) {
             isBelowTop = TRUE;
         }
     }
     if (isBelowTop != 0) {
-        bottom = mTouchRect.mUnk_04 + mTouchRect.mUnk_0c;
+        bottom = mTouchRect.mY + mTouchRect.mHeight;
         if (y < bottom + GetPosition()->mY) {
             isInside = TRUE;
         }
@@ -357,14 +357,14 @@ s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
         struct Vec2 screenPosition;
 
         WorldToScreen(&context->mCamera.mCamera.mPos, GetPosition(), &screenPosition);
-        struct UnkS32x4 touchRect = mTouchRect;
-        touchRect.mUnk_00 += screenPosition.mX;
-        touchRect.mUnk_04 += screenPosition.mY;
-        struct UnkS32x4 screenBounds;
-        screenBounds.mUnk_00 = 0x10000;
-        screenBounds.mUnk_04 = 0x18000;
-        screenBounds.mUnk_08 = 0xe0000;
-        screenBounds.mUnk_0c = 0x98000;
+        struct RectS32 touchRect = mTouchRect;
+        touchRect.mX += screenPosition.mX;
+        touchRect.mY += screenPosition.mY;
+        struct RectS32 screenBounds;
+        screenBounds.mX = 0x10000;
+        screenBounds.mY = 0x18000;
+        screenBounds.mWidth = 0xe0000;
+        screenBounds.mHeight = 0x98000;
         if (DoRectsOverlap(&touchRect, &screenBounds) != 0) {
             if (mTouchScriptNumber == 0) {
                 if (mState == 0) {
@@ -431,9 +431,9 @@ s32 CFieldTargetObject::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
 }
 
 s32 CFieldTargetObject::GetTouchRadius() {
-    s32 longerSide = mTouchRect.mUnk_08;
+    s32 longerSide = mTouchRect.mWidth;
     if (longerSide) {
-        s32 height = mTouchRect.mUnk_0c;
+        s32 height = mTouchRect.mHeight;
         if (height) {
             if (longerSide <= height) {
                 longerSide = height;

@@ -98,7 +98,7 @@ BOOL CCaptureActor::IsHitBySegment(void *segment, s32 margin) {
     }
     CaptureHitCircle circle((const Vec2 &) mHitCircle);
     circle.mRadius = mHitCircle.mRadius + margin;
-    return DoesCircleOverlapSegment(segment, (UnkS32x3 *) &circle);
+    return DoesCircleOverlapSegment(segment, (Circle *) &circle);
 }
 
 BOOL CCaptureActor::IntersectSegment(Vec2 *outPoint, HitSegment *segment, s32 margin) {
@@ -107,7 +107,7 @@ BOOL CCaptureActor::IntersectSegment(Vec2 *outPoint, HitSegment *segment, s32 ma
     }
     CaptureHitCircle circle((const Vec2 &) mHitCircle);
     circle.mRadius = mHitCircle.mRadius;
-    return IntersectSegmentCircle(outPoint, (s32) segment, margin, (UnkS32x4 *) &circle);
+    return IntersectSegmentCircle(outPoint, (s32) segment, margin, (Circle *) &circle);
 }
 
 void CCaptureActor::UpdateHitCircle(s32 offsetX, s32 offsetY) {

@@ -141,28 +141,28 @@ CSkyEnvEffect *CSkyEnvEffectManage::FindFreeEffect() {
     return NULL;
 }
 
-static inline void func_ov003_0210ef20_inline_a(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
-    a0->mWorldPosition.x = a1.mUnk_00;
-    a0->mWorldPosition.y = a1.mUnk_04;
-    a0->mWorldPosition.z = a1.mUnk_08;
+static inline void func_ov003_0210ef20_inline_a(CSkyEnvEffect *a0, struct Vec3 a1) {
+    a0->mWorldPosition.x = a1.x;
+    a0->mWorldPosition.y = a1.y;
+    a0->mWorldPosition.z = a1.z;
 }
-static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
-    a0->mSpawnPosX = a1.mUnk_00;
-    a0->mSpawnPosY = a1.mUnk_04;
-    a0->mSpawnPosZ = a1.mUnk_08;
+static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct Vec3 a1) {
+    a0->mSpawnPosX = a1.x;
+    a0->mSpawnPosY = a1.y;
+    a0->mSpawnPosZ = a1.z;
 }
 
 void CSkyEnvEffectManage::SpawnEffects() {
     CSkyContext *context = gCurrentSkyContext;
     CSkyEnvEffect *effect = FindFreeEffect();
     s32 randomX = data_020c20bc_inline(0x41) - 0x20;
-    struct UnkS32x3 pos;
+    struct Vec3 pos;
     s32 y = mSpawnY;
     s32 z = -mNextSpawnDistance;
 
-    pos.mUnk_00 = mSpawnX + (randomX << 0xc);
-    pos.mUnk_04 = y;
-    pos.mUnk_08 = z;
+    pos.x = mSpawnX + (randomX << 0xc);
+    pos.y = y;
+    pos.z = z;
     if (effect) {
         func_ov003_0210ef20_inline_a(effect, pos);
         func_ov003_0210ef20_inline_b(effect, pos);
@@ -176,9 +176,9 @@ void CSkyEnvEffectManage::SpawnEffects() {
             s32 secondY = mSecondSpawnY;
             s32 secondZ = -mNextSpawnDistance;
 
-            pos.mUnk_00 = mSpawnX + (secondRandomX << 0xc);
-            pos.mUnk_04 = secondY;
-            pos.mUnk_08 = secondZ;
+            pos.x = mSpawnX + (secondRandomX << 0xc);
+            pos.y = secondY;
+            pos.z = secondZ;
             func_ov003_0210ef20_inline_a(secondEffect, pos);
             func_ov003_0210ef20_inline_b(secondEffect, pos);
             secondEffect->Enable();

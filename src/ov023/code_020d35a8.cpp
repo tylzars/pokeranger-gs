@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "ov023/code_020d33a0.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -82,8 +83,8 @@ void CWaterEnemyObject::Update(s32 frames) {
     CActor::Update(frames);
     icon = &mIcon;
     icon->Update(frames);
-    mHitCircle.mUnk_00 = mHitOffsetX + GetPosition()->mX;
-    mHitCircle.mUnk_04 =
+    mHitCircle.mX = mHitOffsetX + GetPosition()->mX;
+    mHitCircle.mY =
         func_ov023_020d37d4_inline2(mHitOffsetY + GetPosition()->mY, mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     UpdatePlayerHit();
     UpdateScaleChange();
@@ -168,7 +169,7 @@ void CWaterEnemyObject::UpdateArcMove() {
     s32 x;
     s32 y;
     s32 unused;
-    struct UnkS32x4 rotation;
+    struct MtxFx22 rotation;
 
     moveFrames = mMoveFrames + 1;
     mMoveFrames = moveFrames;
@@ -188,8 +189,8 @@ void CWaterEnemyObject::UpdateArcMove() {
     func_02070dfc(&rotation, FX_SinCosTable_[directionIndex], FX_SinCosTable_[directionIndex + 1]);
     x = mMoveCenter.mX;
     y = mMoveCenter.mY;
-    x += (FX_Mul(rotation.mUnk_00, along) + FX_Mul(rotation.mUnk_08, across));
-    y += (FX_Mul(rotation.mUnk_04, along) + FX_Mul(rotation.mUnk_0c, across));
+    x += (FX_Mul(rotation._[0], along) + FX_Mul(rotation._[2], across));
+    y += (FX_Mul(rotation._[1], along) + FX_Mul(rotation._[3], across));
     s3a60(this, x, y);
 }
 
@@ -213,10 +214,10 @@ void CWaterEnemyObject::UpdatePlayerHit() {
     if ((mFlags & WATER_ENEMY_HITS_PLAYER) == 0) {
         return;
     }
-    if (IsHitting((struct UnkS32x3 *) ((s32) &gWaterContextObject.mPlayer + 0x1dc)) != TRUE) {
-        return;
+    CWaterPlayer *player = &gWaterContextObject.mPlayer;
+    if (IsHitting(&player->mHitCircle) == TRUE) {
+        player->TakeDamage(0x30000, 1);
     }
-    ((CWaterPlayer *) (((s32) &gWaterContextObject.mPlayer)))->TakeDamage(0x30000, 1);
 }
 
 void CWaterEnemyObject::UpdateFacing() {

@@ -1074,16 +1074,16 @@ static inline s32 LoadMapContents_inline6(struct CLargeBmpMapBase *a) {
     return a->mHeader != NULL ? a->mHeader->mHeight : 0;
 }
 
-static inline struct UnkS32x4 LoadMapContents_inline8(struct CLargeBmpMapBase *a) {
-    struct UnkS32x4 b;
+static inline struct RectS32 LoadMapContents_inline8(struct CLargeBmpMapBase *a) {
+    struct RectS32 b;
     s32 *c = (s32 *) &b;
 
     c[0] = 0;
     c[1] = 0;
     c[2] = 0;
     c[3] = 0;
-    b.mUnk_08 = LoadMapContents_inline5(a) << 12;
-    b.mUnk_0c = LoadMapContents_inline6(a) << 12;
+    b.mWidth = LoadMapContents_inline5(a) << 12;
+    b.mHeight = LoadMapContents_inline6(a) << 12;
     return b;
 }
 
@@ -1176,12 +1176,12 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                  (position.mY >> 12) - 8, params->mIsTallMap);
     mMap.SetSortKeys(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     {
-        struct UnkS32x4 r = LoadMapContents_inline8(&mMap);
+        struct RectS32 r = LoadMapContents_inline8(&mMap);
 
-        mCamera.mBounds.mUnk_00 = r.mUnk_00;
-        mCamera.mBounds.mUnk_04 = r.mUnk_04;
-        mCamera.mBounds.mUnk_08 = r.mUnk_08;
-        mCamera.mBounds.mUnk_0c = r.mUnk_0c;
+        mCamera.mBounds.mX = r.mX;
+        mCamera.mBounds.mY = r.mY;
+        mCamera.mBounds.mWidth = r.mWidth;
+        mCamera.mBounds.mHeight = r.mHeight;
     }
     shadowData = mEffectDataManage.FindOrLoadData(0x18dc, 1, 5, 0, 0, 0, 0, 0, 0);
     mCamera.mTargetActor = GetPlayer(-1);
@@ -2224,7 +2224,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->SetFacingAngle(0x4000);
             ((CFieldNpc *) p)->SetTouchRect(-0x10, -0x20, 0x20, 0x30);
             p->mDrawImp.mPolygonId = 3;
-            p->mTouchRect.mUnk_00 = 0x7000;
+            p->mTouchRect.mX = 0x7000;
             if (party == 1) {
                 p->mShadow.Disable();
             } else {

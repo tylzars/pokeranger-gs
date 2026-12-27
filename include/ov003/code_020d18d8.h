@@ -11,9 +11,9 @@ struct CaptureBuffers;
 class CPokemonSkill;
 
 extern ScriptSyscallFunc gTutorialSyscalls[57];
-extern struct UnkS32x3 gSinglePlayActorDataList[];
-extern struct UnkS32x3 gCommuCaptureActorDataList[];
-extern struct UnkS32x3 gCaptureActorDataList[];
+extern struct ActorDataRow gSinglePlayActorDataList[];
+extern struct ActorDataRow gCommuCaptureActorDataList[];
+extern struct ActorDataRow gCaptureActorDataList[];
 extern class CCapturePokemonSkillActorDataManage gCapturePokemonSkillActorDataManage;
 extern class CCaptureBeforeEventActorDataManage gCaptureBeforeEventActorDataManage;
 extern class CCaptureUpper gCaptureUpper;

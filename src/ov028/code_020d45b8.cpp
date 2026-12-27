@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "ov028/code_020d34e4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -125,7 +126,7 @@ void CDemoObject::UpdateArcMove() {
     s32 lineIndex;
     s32 x;
     s32 y;
-    struct UnkS32x4 axes;
+    struct MtxFx22 axes;
 
     s32 frames = mMoveFrames + 1;
     mMoveFrames = frames;
@@ -145,8 +146,8 @@ void CDemoObject::UpdateArcMove() {
     func_02070dfc(&axes, FX_SinCosTable_[lineIndex], FX_SinCosTable_[lineIndex + 1]);
     x = mCenterX;
     y = mCenterY;
-    x += (FX_Mul(axes.mUnk_00, alongOffset) + FX_Mul(axes.mUnk_08, acrossOffset));
-    y += (FX_Mul(axes.mUnk_04, alongOffset) + FX_Mul(axes.mUnk_0c, acrossOffset));
+    x += (FX_Mul(axes._[0], alongOffset) + FX_Mul(axes._[2], acrossOffset));
+    y += (FX_Mul(axes._[1], alongOffset) + FX_Mul(axes._[3], acrossOffset));
     CDemoObject_SetPosition(this, x, y);
 }
 

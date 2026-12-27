@@ -632,10 +632,10 @@ void RestoreSceneCreator(s32 a0, CScene *(*a1)(s32)) {
 void FieldCamera::Init() {
     mTargetActor = NULL;
     s32 bounds[4] = {0, 0, 8388608, 8388608};
-    mBounds.mUnk_00 = bounds[0];
-    mBounds.mUnk_04 = bounds[1];
-    mBounds.mUnk_08 = bounds[2];
-    mBounds.mUnk_0c = bounds[3];
+    mBounds.mX = bounds[0];
+    mBounds.mY = bounds[1];
+    mBounds.mWidth = bounds[2];
+    mBounds.mHeight = bounds[3];
     ResetOffset();
 }
 

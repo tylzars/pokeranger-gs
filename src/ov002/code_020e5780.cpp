@@ -84,16 +84,15 @@ static inline s32 func_ov002_020e58f0_inline(CFieldContext *a) {
     return a->mCamera.mMoveFrameCount == 0;
 }
 
-static inline void func_ov002_020e58f0_inline2(struct UnkS32x4 *a, s32 x, s32 y, s32 w, s32 h) {
-    a->mUnk_00 = x - (w >> 1);
-    a->mUnk_04 = y - (h >> 1);
-    a->mUnk_08 = w;
-    a->mUnk_0c = h;
+static inline void func_ov002_020e58f0_inline2(struct RectS32 *a, s32 x, s32 y, s32 w, s32 h) {
+    a->mX = x - (w >> 1);
+    a->mY = y - (h >> 1);
+    a->mWidth = w;
+    a->mHeight = h;
 }
 
-static inline s32 func_ov002_020e58f0_inline3(struct UnkS32x4 *a, struct Vec2 *b) {
-    if (b->mX >= a->mUnk_00 && b->mX < a->mUnk_00 + a->mUnk_08 && b->mY >= a->mUnk_04 &&
-        b->mY < a->mUnk_04 + a->mUnk_0c) {
+static inline s32 func_ov002_020e58f0_inline3(struct RectS32 *a, struct Vec2 *b) {
+    if (b->mX >= a->mX && b->mX < a->mX + a->mWidth && b->mY >= a->mY && b->mY < a->mY + a->mHeight) {
         return 1;
     }
     return 0;

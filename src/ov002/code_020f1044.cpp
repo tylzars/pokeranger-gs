@@ -26,7 +26,7 @@ void CFieldTargetObjectStayRock::UpdateLocally(CFieldContext *context, CCommuDat
     CFieldContext *fieldContext = context;
     CFieldPlayer *player;
     Vec2 *playerPosition;
-    struct UnkS32x3 playerCircle;
+    struct Circle playerCircle;
 
     if (HasTurnedOn() != 0) {
         return;
@@ -36,11 +36,11 @@ void CFieldTargetObjectStayRock::UpdateLocally(CFieldContext *context, CCommuDat
         return;
     }
     playerPosition = player->GetPosition();
-    playerCircle.mUnk_00 = playerPosition->mX;
-    playerCircle.mUnk_04 = playerPosition->mY;
-    playerCircle.mUnk_08 = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
+    playerCircle.mX = playerPosition->mX;
+    playerCircle.mY = playerPosition->mY;
+    playerCircle.mRadius = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
-                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
+                                 : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xb);
@@ -77,7 +77,7 @@ void CFieldTargetObjectStayRockForAction::UpdateLocally(CFieldContext *context, 
     CFieldContext *fieldContext = context;
     CFieldPlayer *player;
     Vec2 *playerPosition;
-    struct UnkS32x3 playerCircle;
+    struct Circle playerCircle;
 
     if (HasTurnedOn() != 0) {
         return;
@@ -90,11 +90,11 @@ void CFieldTargetObjectStayRockForAction::UpdateLocally(CFieldContext *context, 
         return;
     }
     playerPosition = player->GetPosition();
-    playerCircle.mUnk_00 = playerPosition->mX;
-    playerCircle.mUnk_04 = playerPosition->mY;
-    playerCircle.mUnk_08 = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
+    playerCircle.mX = playerPosition->mX;
+    playerCircle.mY = playerPosition->mY;
+    playerCircle.mRadius = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
-                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
+                                 : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xc);
@@ -105,7 +105,7 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
     CFieldPlayer *player;
     Vec2 *playerPosition;
     Vec2 *pushedPosition;
-    struct UnkS32x3 playerCircle;
+    struct Circle playerCircle;
 
     if (HasTurnedOn() != 0) {
         return;
@@ -118,17 +118,17 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
         return;
     }
     playerPosition = player->GetPosition();
-    playerCircle.mUnk_00 = playerPosition->mX;
-    playerCircle.mUnk_04 = playerPosition->mY;
-    playerCircle.mUnk_08 = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
+    playerCircle.mX = playerPosition->mX;
+    playerCircle.mY = playerPosition->mY;
+    playerCircle.mRadius = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
-                                 : CollideCircleRect((Vec3 *) &playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
+                                 : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xc);
     pushedPosition = player->GetPosition();
     Vec2 offset = *pushedPosition;
-    offset.mX -= ((mBlockShape.mRect.mUnk_00 + (mBlockShape.mRect.mUnk_08 >> 1)));
-    offset.mY -= ((mBlockShape.mRect.mUnk_04 + (mBlockShape.mRect.mUnk_0c >> 1)));
+    offset.mX -= ((mBlockShape.mRect.mX + (mBlockShape.mRect.mWidth >> 1)));
+    offset.mY -= ((mBlockShape.mRect.mY + (mBlockShape.mRect.mHeight >> 1)));
     player->KnockBack(offset.mX, offset.mY, 0x14, mPlacementValue1, 0x1e, 0x10);
 }

@@ -361,11 +361,11 @@ void RangerNetButton::SetSelected(BOOL isSelected) {
 enum RangerNetCommandKind { RANGER_NET_COMMAND_SET_CONTENT };
 
 void RangerNetButton::QueueSetContent(s32 messageIndex, s32 action, s32 marker) {
-    struct UnkS32x3 args;
+    struct RangerNetCommandArgs args;
 
-    args.mUnk_08 = marker;
-    args.mUnk_00 = messageIndex;
-    args.mUnk_04 = action;
+    args.mArg2 = marker;
+    args.mArg0 = messageIndex;
+    args.mArg1 = action;
     enum RangerNetCommandKind commandKind = RANGER_NET_COMMAND_SET_CONTENT;
     s32 type = commandKind;
 
@@ -373,38 +373,38 @@ void RangerNetButton::QueueSetContent(s32 messageIndex, s32 action, s32 marker) 
 }
 
 void RangerNetButton::QueueWait() {
-    struct UnkS32x3 args;
+    struct RangerNetCommandArgs args;
 
-    args.mUnk_00 = 0;
-    args.mUnk_04 = 0;
-    args.mUnk_08 = 0;
+    args.mArg0 = 0;
+    args.mArg1 = 0;
+    args.mArg2 = 0;
     QueueCommand(RANGER_NET_COMMAND_WAIT, 0, args);
 }
 
 void RangerNetButton::QueueDelay(s32 frames) {
-    struct UnkS32x3 args;
+    struct RangerNetCommandArgs args;
 
-    args.mUnk_00 = 0;
-    args.mUnk_04 = 0;
-    args.mUnk_08 = 0;
+    args.mArg0 = 0;
+    args.mArg1 = 0;
+    args.mArg2 = 0;
     QueueCommand(RANGER_NET_COMMAND_DELAY, frames, args);
 }
 
 void RangerNetButton::QueuePlace(s32 position) {
-    struct UnkS32x3 args;
+    struct RangerNetCommandArgs args;
 
-    args.mUnk_04 = 0;
-    args.mUnk_08 = 0;
-    args.mUnk_00 = position;
+    args.mArg1 = 0;
+    args.mArg2 = 0;
+    args.mArg0 = position;
     QueueCommand(RANGER_NET_COMMAND_PLACE, 1, args);
 }
 
 void RangerNetButton::QueueMove(s32 position, s32 frames) {
-    struct UnkS32x3 args;
+    struct RangerNetCommandArgs args;
 
-    args.mUnk_08 = 0;
-    args.mUnk_04 = frames;
-    args.mUnk_00 = position;
+    args.mArg2 = 0;
+    args.mArg1 = frames;
+    args.mArg0 = position;
     QueueCommand(RANGER_NET_COMMAND_MOVE_LABEL, 0, args);
     QueueCommand(RANGER_NET_COMMAND_MOVE_BUTTON, frames, args);
 }
@@ -426,20 +426,20 @@ void RangerNetButton::QueueAnim3() {
 }
 
 void RangerNetButton::QueueSetAnim(s32 anim) {
-    struct UnkS32x3 args;
+    struct RangerNetCommandArgs args;
 
-    args.mUnk_04 = 0;
-    args.mUnk_08 = 0;
-    args.mUnk_00 = anim;
+    args.mArg1 = 0;
+    args.mArg2 = 0;
+    args.mArg0 = anim;
     QueueCommand(RANGER_NET_COMMAND_SET_ANIM, 0, args);
 }
 
 void RangerNetButton::QueueAction(s32 action) {
-    struct UnkS32x3 args;
+    struct RangerNetCommandArgs args;
 
-    args.mUnk_04 = 0;
-    args.mUnk_08 = 0;
-    args.mUnk_00 = action;
+    args.mArg1 = 0;
+    args.mArg2 = 0;
+    args.mArg0 = action;
     QueueCommand(RANGER_NET_COMMAND_ACTION, 0, args);
 }
 
@@ -452,7 +452,7 @@ void RangerNetButton::Hide() {
 }
 
 // non-matching: regs
-void RangerNetButton::QueueCommand(s32 a1, s32 a2, struct UnkS32x3 a3) {
+void RangerNetButton::QueueCommand(s32 a1, s32 a2, struct RangerNetCommandArgs a3) {
     mCommands.PushBackCommand(RangerNetCommand(a1, a2, a3), Unkov027_020e40a4E());
 }
 

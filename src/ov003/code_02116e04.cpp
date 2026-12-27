@@ -186,14 +186,14 @@ void CSkyCaptureContext::Draw() {
     mRatiButton.Draw();
 }
 
-struct UnkS32x3 gSkyCaptureActorDataList[18] = {
+struct ActorDataRow gSkyCaptureActorDataList[18] = {
     {0x18e2, 255, 0x45},   {0x18df, 255, 0x45}, {0x18d9, 255, 0x45},   {0x18dc, 1, 0x45}, {0x18dd, 1, 0x45},
     {0x18fb, 31, 0x45},    {0x18fd, 15, 0x45},  {0x18ff, 255, 0x65},   {0x18e0, 1, 0x45}, {0x18d5, 1, 0x45},
     {0x18d6, 1, 0x45},     {0x18d8, 1, 0x45},   {0x100016f, 7, 0x45},  {0x18f3, 7, 0x45}, {0x100016d, 3, 0x45},
     {0x1000161, -1, 0x45}, {0x18f9, -1, 0x65},  {0x1000160, -1, 0x45},
 };
 
-struct UnkS32x3 gSkyRatiActorDataList[2] = {
+struct ActorDataRow gSkyRatiActorDataList[2] = {
     {0x1ab0, 1, 0x45},
     {0x1aaf, 1, 0x45},
 };
@@ -237,9 +237,9 @@ void LoadCapturePokemon(CSkyCaptureContext *skyCapture) {
     loadManage->SetAsync(TRUE, "SkyCaptureContext.cpp", 0x11a, __FUNCTION__);
     actorDataManage = &gCaptureActorDataManage;
     for (index = 0; index < skyCapture->mActorDataCount; index++) {
-        RequestActorData(actorDataManage, skyCapture->mActorDataList[index].mUnk_00,
-                         skyCapture->mActorDataList[index].mUnk_04, skyCapture->mActorDataList[index].mUnk_08, 0, 0, 0,
-                         0, 0, 0);
+        RequestActorData(actorDataManage, skyCapture->mActorDataList[index].mFileId,
+                         skyCapture->mActorDataList[index].mKindMask, skyCapture->mActorDataList[index].mLoadFlags, 0,
+                         0, 0, 0, 0, 0);
     }
     gBinaryFileLoadManage->SetAsync(wasAsync, "SkyCaptureContext.cpp", 0x123, __FUNCTION__);
 }
@@ -250,7 +250,7 @@ void CSkyCaptureContext::DeleteActorDataList() {
 
     for (index = 0; index < mActorDataCount; index++) {
         actorDataManage->DeleteData(actorDataManage->FindData(
-            mActorDataList[index].mUnk_00, mActorDataList[index].mUnk_04, mActorDataList[index].mUnk_08));
+            mActorDataList[index].mFileId, mActorDataList[index].mKindMask, mActorDataList[index].mLoadFlags));
     }
     mActorDataCount = 0;
 }
@@ -258,16 +258,16 @@ void CSkyCaptureContext::DeleteActorDataList() {
 void CSkyCaptureContext::AddToActorDataList(s32 fileId, s32 loadFlags) {
     u32 count = mActorDataCount;
     for (s32 index = 0; index < (s32) count; index++) {
-        if (fileId == mActorDataList[index].mUnk_00) {
+        if (fileId == mActorDataList[index].mFileId) {
             return;
         }
     }
     if (count >= 0x20) {
         return;
     }
-    mActorDataList[count].mUnk_00 = fileId;
-    mActorDataList[mActorDataCount].mUnk_04 = -1;
-    mActorDataList[mActorDataCount].mUnk_08 = loadFlags;
+    mActorDataList[count].mFileId = fileId;
+    mActorDataList[mActorDataCount].mKindMask = -1;
+    mActorDataList[mActorDataCount].mLoadFlags = loadFlags;
     mActorDataCount++;
 }
 

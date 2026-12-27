@@ -135,8 +135,8 @@ s32 FieldMapCollision::GetCellIndex(s32 cellX, s32 cellY) {
     return index;
 }
 
-static inline struct UnkS32x4 func_ov002_020f97d4_inline() {
-    struct UnkS32x4 a;
+static inline struct RectS32 func_ov002_020f97d4_inline() {
+    struct RectS32 a;
     s32 *b = (s32 *) &a;
 
     b[0] = 0;
@@ -156,20 +156,20 @@ CFieldPokemon::CFieldPokemon()
 }
 
 void CFieldPokemon::ResetPokemonFields() {
-    UnkS32x4 *clearedRectPointer __attribute__((aligned(4)));
-    UnkS32x4 clearedRect;
+    RectS32 *clearedRectPointer __attribute__((aligned(4)));
+    RectS32 clearedRect;
 
     mState = NULL;
     mMoveSpeed = 0x1ccc;
     clearedRectPointer = &clearedRect;
-    clearedRectPointer->mUnk_00 = 0;
-    clearedRectPointer->mUnk_04 = 0;
-    clearedRectPointer->mUnk_08 = 0;
-    clearedRectPointer->mUnk_0c = 0;
-    mTouchRect.mUnk_00 = 0;
-    mTouchRect.mUnk_04 = clearedRect.mUnk_04;
-    mTouchRect.mUnk_08 = clearedRect.mUnk_08;
-    mTouchRect.mUnk_0c = clearedRect.mUnk_0c;
+    clearedRectPointer->mX = 0;
+    clearedRectPointer->mY = 0;
+    clearedRectPointer->mWidth = 0;
+    clearedRectPointer->mHeight = 0;
+    mTouchRect.mX = 0;
+    mTouchRect.mY = clearedRect.mY;
+    mTouchRect.mWidth = clearedRect.mWidth;
+    mTouchRect.mHeight = clearedRect.mHeight;
     mPokemonId = 0;
     mActionState = POKEMON_ACTION_WAIT;
     mMoveCommand = 1;
@@ -266,26 +266,26 @@ void CFieldPokemon::Update(s32 elapsedFrames) {
 }
 
 void CFieldPokemon::SetTouchRect(s32 centerX, s32 centerY, s32 width, s32 height) {
-    mTouchRect.mUnk_00 = (centerX << 12) - ((width << 12) >> 1);
-    mTouchRect.mUnk_04 = (centerY << 12) - ((height << 12) >> 1);
-    mTouchRect.mUnk_08 = width << 12;
-    mTouchRect.mUnk_0c = height << 12;
+    mTouchRect.mX = (centerX << 12) - ((width << 12) >> 1);
+    mTouchRect.mY = (centerY << 12) - ((height << 12) >> 1);
+    mTouchRect.mWidth = width << 12;
+    mTouchRect.mHeight = height << 12;
 }
 
-static inline BOOL func_ov002_020f9d40_inline(const UnkS32x4 &a, const struct Vec2 &b) {
-    if (b.mX >= a.mUnk_00 && b.mX < a.mUnk_00 + a.mUnk_08 && b.mY >= a.mUnk_04 && b.mY < a.mUnk_04 + a.mUnk_0c) {
+static inline BOOL func_ov002_020f9d40_inline(const RectS32 &a, const struct Vec2 &b) {
+    if (b.mX >= a.mX && b.mX < a.mX + a.mWidth && b.mY >= a.mY && b.mY < a.mY + a.mHeight) {
         return TRUE;
     }
     return FALSE;
 }
 
 s32 CFieldPokemon::IsTouchHit(s32 x, s32 y) {
-    UnkS32x4 touchRect = *&mTouchRect;
+    RectS32 touchRect = *&mTouchRect;
     s32 height;
 
-    touchRect.mUnk_00 += GetPosition()->mX;
+    touchRect.mX += GetPosition()->mX;
     height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    touchRect.mUnk_04 += GetPosition()->mY - height;
+    touchRect.mY += GetPosition()->mY - height;
     return func_ov002_020f9d40_inline(touchRect, Unk020031acB(x, y));
 }
 

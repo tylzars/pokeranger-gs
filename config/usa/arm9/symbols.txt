@@ -165,16 +165,16 @@ _Z15NormalizeVectorP4Vec2 kind:function(arm,size=0x44) addr:0x020031e4
 _Z8AbsValuei kind:function(arm,size=0xc) addr:0x02003228
 _Z11RandomBelowi kind:function(arm,size=0x38) addr:0x02003234
 _Z18LookupShuffledBytei kind:function(arm,size=0x10) addr:0x0200326c
-_Z17CollideCircleRectP4Vec3P8UnkS32x4P4Vec2S2_ kind:function(arm,size=0x234) addr:0x0200327c
-_Z20CollideCircleEllipseP8UnkS32x3P8UnkS32x4P4Vec2S4_ kind:function(arm,size=0x1c0) addr:0x020034b0
-_Z20CollideCircleCapsuleP4Vec3P8UnkS32x4P4Vec2S2_ kind:function(arm,size=0x210) addr:0x02003670
-_Z14DoRectsOverlapP8UnkS32x4S0_ kind:function(arm,size=0x88) addr:0x02003880
-_Z14CollideCirclesP4Vec38UnkS32x3P4Vec2S3_ kind:function(arm,size=0x188) addr:0x02003908
-_Z28ComputeNearestPointOnSegmentP4Vec2P8UnkS32x4P4Vec3 kind:function(arm,size=0x154) addr:0x02003a90
-_Z24DoesCircleOverlapSegmentPvP8UnkS32x3 kind:function(arm,size=0xbc) addr:0x02003be4
-_Z22IntersectSegmentCircleP4Vec2iiP8UnkS32x4 kind:function(arm,size=0x138) addr:0x02003ca0
-_Z18GetPointSideOfLineP8UnkS32x4S0_ kind:function(arm,size=0x78) addr:0x02003dd8
-_Z17IntersectSegmentsP8UnkS32x4S0_P4Vec2 kind:function(arm,size=0x19c) addr:0x02003e50
+_Z17CollideCircleRectP6CircleP7RectS32P4Vec2S4_ kind:function(arm,size=0x234) addr:0x0200327c
+_Z20CollideCircleEllipseP6CircleP7RectS32P4Vec2S4_ kind:function(arm,size=0x1c0) addr:0x020034b0
+_Z20CollideCircleCapsuleP6CircleP7RectS32P4Vec2S4_ kind:function(arm,size=0x210) addr:0x02003670
+_Z14DoRectsOverlapP7RectS32S0_ kind:function(arm,size=0x88) addr:0x02003880
+_Z14CollideCirclesP6CircleS_P4Vec2S2_ kind:function(arm,size=0x188) addr:0x02003908
+_Z28ComputeNearestPointOnSegmentP4Vec2P7SegmentS0_ kind:function(arm,size=0x154) addr:0x02003a90
+_Z24DoesCircleOverlapSegmentPvP6Circle kind:function(arm,size=0xbc) addr:0x02003be4
+_Z22IntersectSegmentCircleP4Vec2iiP6Circle kind:function(arm,size=0x138) addr:0x02003ca0
+_Z18GetPointSideOfLineP7SegmentP4Vec2 kind:function(arm,size=0x78) addr:0x02003dd8
+_Z17IntersectSegmentsP7SegmentS0_P4Vec2 kind:function(arm,size=0x19c) addr:0x02003e50
 _ZN11CBackupBaseC2Ev kind:function(arm,size=0x24) addr:0x02003fec
 _ZN11CBackupBaseD1Ev kind:function(arm,size=0x28) addr:0x02004010
 _ZN11CBackupBaseD0Ev kind:function(arm,size=0x30) addr:0x02004038
@@ -936,8 +936,8 @@ _ZN11MenuManager10CreateMenuEii kind:function(arm,size=0xb0) addr:0x02018574
 _ZN11MenuManager15CreateComponentEii kind:function(arm,size=0x2c) addr:0x02018624
 _ZN11MenuManager16LoadMenuObjFilesEiiiiii kind:function(arm,size=0x26c) addr:0x02018650
 _ZN11MenuManager19AdvanceMenuObjLoadsEv kind:function(arm,size=0x180) addr:0x020188bc
-_ZN11MenuManager13AddObjTextBoxEiiP8UnkS32x4i kind:function(arm,size=0x1a0) addr:0x02018a3c
-_ZN11MenuManager12AddBgTextBoxEiiP8UnkS32x4i kind:function(arm,size=0xd4) addr:0x02018bdc
+_ZN11MenuManager13AddObjTextBoxEiiP7RectS32i kind:function(arm,size=0x1a0) addr:0x02018a3c
+_ZN11MenuManager12AddBgTextBoxEiiP7RectS32i kind:function(arm,size=0xd4) addr:0x02018bdc
 _ZN11MenuManager12LoadObjFilesEiiiiiii kind:function(arm,size=0x314) addr:0x02018cb0
 _ZN11MenuManager15AdvanceObjLoadsEv kind:function(arm,size=0x254) addr:0x02018fc4
 _ZN11MenuManager14ReloadObjFilesEiP8ObjFilesiiiii kind:function(arm,size=0x130) addr:0x02019218
@@ -2662,10 +2662,10 @@ _ZN13CPokemonSkill18LaunchWavingEffectEiiit kind:function(arm,size=0x158) addr:0
 _ZN13CPokemonSkill20StartWithOrbitEffectEP6CActoriiiitth kind:function(arm,size=0x64) addr:0x02055d44
 _ZN13CPokemonSkill18SetEffectSortOrderEP24CActorEffectPokemonSkill kind:function(arm,size=0x90) addr:0x02055da8
 _Z17DoesSkillMoveUserP13CPokemonSkill kind:function(arm,size=0x24) addr:0x02055e38
-_ZN13CPokemonSkill20RemoveEffectsOutsideEP8UnkS32x4 kind:function(arm,size=0xe4) addr:0x02055e5c
+_ZN13CPokemonSkill20RemoveEffectsOutsideEP7RectS32 kind:function(arm,size=0xe4) addr:0x02055e5c
 _ZN13CPokemonSkill14GetLaunchPointEP4Vec2 kind:function(arm,size=0x194) addr:0x02055f40
 _ZN13CPokemonSkill18GetJumpLaunchPointEP4Vec2 kind:function(arm,size=0x22c) addr:0x020560d4
-_Z18FindHitSkillEffectP13CPokemonSkillP8UnkS32x3 kind:function(arm,size=0x128) addr:0x02056300
+_Z18FindHitSkillEffectP13CPokemonSkillP6Circle kind:function(arm,size=0x128) addr:0x02056300
 _ZN13CPokemonSkill12GetSkillDataEi kind:function(arm,size=0x18) addr:0x02056428
 _ZN13CPokemonSkill15SaveFirstEffectEP7UnkU8x2 kind:function(arm,size=0x2c) addr:0x02056440
 _ZN13CPokemonSkill18RestoreFirstEffectEP7UnkU8x2 kind:function(arm,size=0x54) addr:0x0205646c
@@ -5154,8 +5154,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@8498 kind:data(byte[17]) addr:0x020a2a98 local
-@8585 kind:data(any) addr:0x020a2aac local
+@8525 kind:data(byte[17]) addr:0x020a2a98 local
+@8612 kind:data(any) addr:0x020a2aac local
 gLocalizedObjSourceIds kind:data(any) addr:0x020a2ab8
 gLocalizedBgSourceIds kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak

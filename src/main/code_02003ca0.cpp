@@ -20,7 +20,7 @@ BOOL gBackupIdentified;
 s32 gBackupPageSize;
 u32 gBackupTotalSize;
 
-BOOL IntersectSegmentCircle(struct Vec2 *outPoint, s32 segment, s32 margin, struct UnkS32x4 *circle) {
+BOOL IntersectSegmentCircle(struct Vec2 *outPoint, s32 segment, s32 margin, struct Circle *circle) {
     s32 reach;
     s32 deltaX;
     s32 deltaY;
@@ -29,23 +29,23 @@ BOOL IntersectSegmentCircle(struct Vec2 *outPoint, s32 segment, s32 margin, stru
     s64 scaledY;
     struct Vec2 closest;
 
-    reach = circle->mUnk_08 + margin;
-    ComputeNearestPointOnSegment(&closest, (struct UnkS32x4 *) segment, (struct Vec3 *) circle);
-    deltaX = closest.mX - circle->mUnk_00;
-    deltaY = closest.mY - circle->mUnk_04;
+    reach = circle->mRadius + margin;
+    ComputeNearestPointOnSegment(&closest, (struct Segment *) segment, (struct Vec2 *) circle);
+    deltaX = closest.mX - circle->mX;
+    deltaY = closest.mY - circle->mY;
     if (reach < AbsValue(deltaX) || reach < AbsValue(deltaY) ||
         FX_Mul(reach, reach) < FX_Mul(deltaX, deltaY) + FX_Mul(deltaY, deltaY)) {
         return FALSE;
     }
-    radius = circle->mUnk_08;
+    radius = circle->mRadius;
     scale = (((s64) radius << 0xc) / reach);
     scaledY = (s64) deltaY * scale;
-    outPoint->mX = circle->mUnk_00 + FX_Mul(deltaX, scale);
-    outPoint->mY = circle->mUnk_04 + (s32) ((scaledY + 0x800) >> 12);
+    outPoint->mX = circle->mX + FX_Mul(deltaX, scale);
+    outPoint->mY = circle->mY + (s32) ((scaledY + 0x800) >> 12);
     return TRUE;
 }
 
-s32 GetPointSideOfLine(struct UnkS32x4 *line, struct UnkS32x4 *point) {
+s32 GetPointSideOfLine(struct Segment *line, struct Vec2 *point) {
     s32 startX;
     s32 startY;
     s32 dirX;
@@ -55,12 +55,12 @@ s32 GetPointSideOfLine(struct UnkS32x4 *line, struct UnkS32x4 *point) {
     s32 cross;
     s32 side;
 
-    startX = line->mUnk_00;
-    startY = line->mUnk_04;
-    dirX = line->mUnk_08 - startX;
-    pointDy = point->mUnk_04 - startY;
-    dirY = line->mUnk_0c - startY;
-    pointDx = point->mUnk_00 - startX;
+    startX = line->mStart.mX;
+    startY = line->mStart.mY;
+    dirX = line->mEnd.mX - startX;
+    pointDy = point->mY - startY;
+    dirY = line->mEnd.mY - startY;
+    pointDx = point->mX - startX;
     cross = FX_Mul(dirX, pointDy) - FX_Mul(dirY, pointDx);
     side = 0;
     if (cross < 0) {
@@ -72,7 +72,7 @@ s32 GetPointSideOfLine(struct UnkS32x4 *line, struct UnkS32x4 *point) {
     return (s8) side;
 }
 
-BOOL IntersectSegments(struct UnkS32x4 *segmentA, struct UnkS32x4 *segmentB, struct Vec2 *outPoint) {
+BOOL IntersectSegments(struct Segment *segmentA, struct Segment *segmentB, struct Vec2 *outPoint) {
     s32 dirYA;
     s32 startXA;
     s32 totalArea;
@@ -87,34 +87,34 @@ BOOL IntersectSegments(struct UnkS32x4 *segmentA, struct UnkS32x4 *segmentB, str
     s32 sideOfB;
     s32 sideOfA;
 
-    sideOfA = GetPointSideOfLine(segmentA, segmentB);
-    if ((s8) (sideOfA * GetPointSideOfLine(segmentA, (struct UnkS32x4 *) (&segmentB->mUnk_08))) > 0) {
+    sideOfA = GetPointSideOfLine(segmentA, &segmentB->mStart);
+    if ((s8) (sideOfA * GetPointSideOfLine(segmentA, &segmentB->mEnd)) > 0) {
         return FALSE;
     }
-    sideOfB = GetPointSideOfLine(segmentB, segmentA);
-    if ((s8) (sideOfB * GetPointSideOfLine(segmentB, (struct UnkS32x4 *) (&segmentA->mUnk_08))) > 0) {
+    sideOfB = GetPointSideOfLine(segmentB, &segmentA->mStart);
+    if ((s8) (sideOfB * GetPointSideOfLine(segmentB, &segmentA->mEnd)) > 0) {
         return FALSE;
     }
     if (outPoint) {
-        startXB = segmentB->mUnk_00;
-        startYB = segmentB->mUnk_04;
-        dirYB = segmentB->mUnk_0c;
+        startXB = segmentB->mStart.mX;
+        startYB = segmentB->mStart.mY;
+        dirYB = segmentB->mEnd.mY;
         dirYB -= startYB;
-        dirXB = segmentB->mUnk_08 - startXB;
-        startYOffset = segmentA->mUnk_04 - startYB;
-        endXOffset = segmentA->mUnk_08 - startXB;
-        endYOffset = segmentA->mUnk_0c - startYB;
-        startArea =
-            AbsValue((s32) (((s64) dirYB * (segmentA->mUnk_00 - startXB) + 0x800) >> 12) - FX_Mul(dirXB, startYOffset));
+        dirXB = segmentB->mEnd.mX - startXB;
+        startYOffset = segmentA->mStart.mY - startYB;
+        endXOffset = segmentA->mEnd.mX - startXB;
+        endYOffset = segmentA->mEnd.mY - startYB;
+        startArea = AbsValue((s32) (((s64) dirYB * (segmentA->mStart.mX - startXB) + 0x800) >> 12) -
+                             FX_Mul(dirXB, startYOffset));
         totalArea = startArea + AbsValue(FX_Mul(dirYB, endXOffset) - FX_Mul(dirXB, endYOffset));
         if (totalArea == 0) {
-            outPoint->mX = segmentA->mUnk_00;
-            outPoint->mY = segmentA->mUnk_04;
+            outPoint->mX = segmentA->mStart.mX;
+            outPoint->mY = segmentA->mStart.mY;
         } else {
-            startXA = segmentA->mUnk_00;
-            dirYA = segmentA->mUnk_0c - segmentA->mUnk_04;
-            outPoint->mX = startXA + FX_Mul(segmentA->mUnk_08 - startXA, (((s64) startArea << 0xc) / totalArea));
-            outPoint->mY = segmentA->mUnk_04 + FX_Mul(dirYA, (((s64) startArea << 0xc) / totalArea));
+            startXA = segmentA->mStart.mX;
+            dirYA = segmentA->mEnd.mY - segmentA->mStart.mY;
+            outPoint->mX = startXA + FX_Mul(segmentA->mEnd.mX - startXA, (((s64) startArea << 0xc) / totalArea));
+            outPoint->mY = segmentA->mStart.mY + FX_Mul(dirYA, (((s64) startArea << 0xc) / totalArea));
         }
     }
     return TRUE;

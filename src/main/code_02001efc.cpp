@@ -181,7 +181,7 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
     s32 entrySize;
     u8 *table;
     CBinaryFile *loadedFile;
-    struct UnkS32x3 entry;
+    struct AcfEntry entry;
     struct UncompStream stream;
 
     slot = fileId >> 0x18;
@@ -205,14 +205,14 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
         FS_ReadFile(&archive->mFsFile, &entry, 0xc);
     }
     if (hasCompression == 0) {
-        entry.mUnk_08 = 0;
+        entry.mCompressedSize = 0;
     }
-    if (entry.mUnk_08 != 0) {
+    if (entry.mCompressedSize != 0) {
         if (data == NULL) {
-            data = (flags & 1) != 0 ? AllocMemory(entry.mUnk_04, -4) : AllocMemory(entry.mUnk_04, 4);
+            data = (flags & 1) != 0 ? AllocMemory(entry.mSize, -4) : AllocMemory(entry.mSize, 4);
         }
-        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mUnk_00, 0);
-        stream.Start(&archive->mFsFile, entry.mUnk_08, (struct Unk0200bb78 **) data, 0x400);
+        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mOffset, 0);
+        stream.Start(&archive->mFsFile, entry.mCompressedSize, (struct Unk0200bb78 **) data, 0x400);
         switch (stream.mCompressionType) {
             case COMPRESSION_TYPE_LZ:
                 while (stream.mStatus == UNCOMP_STATUS_READING) {
@@ -233,15 +233,15 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
     } else {
         if (data == NULL) {
             if ((flags & 1) != 0) {
-                data = AllocMemory(entry.mUnk_04, -4);
+                data = AllocMemory(entry.mSize, -4);
             } else {
-                data = AllocMemory(entry.mUnk_04, 4);
+                data = AllocMemory(entry.mSize, 4);
             }
         }
-        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mUnk_00, 0);
-        FS_ReadFile(&archive->mFsFile, data, entry.mUnk_04);
+        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mOffset, 0);
+        FS_ReadFile(&archive->mFsFile, data, entry.mSize);
     }
-    file->SetData(data, entry.mUnk_04, isExternal);
+    file->SetData(data, entry.mSize, isExternal);
     loadedFile = file;
     loadedFile->OnLoad();
     file->mFileLoadState = 5;
@@ -251,12 +251,6 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
 s32 CBinaryFile::OnLoad() {
     return 1;
 }
-
-struct AcfEntry {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mSize;
-    /* 08 */ s32 mCompression;
-};
 
 static inline struct AcfArchive *func_02002618_inline0(CBinaryFileLoadManage *a0, s32 a1) {
     return &a0->mArchives[a1];
@@ -309,7 +303,7 @@ s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 fl
             FS_ReadFile(&archive->mFsFile, &entry, 0xc);
         }
         if (hasCompression == 0) {
-            entry.mCompression = 0;
+            entry.mCompressedSize = 0;
         }
         if (data == NULL) {
             data = (flags & 1) != 0 ? AllocMemory(entry.mSize, -4) : AllocMemory(entry.mSize, 4);

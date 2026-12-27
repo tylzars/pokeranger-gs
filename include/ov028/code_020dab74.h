@@ -68,6 +68,14 @@ public:
 #define DEMO_SCENERY_INITIALIZED 2
 #define DEMO_SCENERY_LOADED 4
 #define DEMO_SCENERY_HAS_EFFECT 8
+// A value going from start to goal in a number of frames
+struct ValueRamp {
+    /* 0 */ s32 mElapsedFrames;
+    /* 4 */ s32 mFrameCount;
+    /* 8 */ s32 mStart;
+    /* c */ s32 mGoal;
+};
+
 class DemoScenery {
 public:
     DemoScenery();
@@ -77,15 +85,15 @@ public:
     s32 Update(s32 a1);
     void Release();
     void Draw();
-    void StartValueChange(struct UnkS32x4 *a1, s32 a2, s32 a3, s32 a4);
-    s32 UpdateValueChange(struct UnkS32x4 *a1);
+    void StartValueChange(struct ValueRamp *a1, s32 a2, s32 a3, s32 a4);
+    s32 UpdateValueChange(struct ValueRamp *a1);
 
     /* 0000 */ s32 mFlags;
     /* 0004 */ CDemoWave mWave;
     /* 08f0 */ CDemoCloud mCloud;
     /* 19c8 */ CDemoSky mSky;
-    /* 1be8 */ struct UnkS32x4 mWaveSpeedChange;
-    /* 1bf8 */ struct UnkS32x4 mEffectAngleChange;
+    /* 1be8 */ struct ValueRamp mWaveSpeedChange;
+    /* 1bf8 */ struct ValueRamp mEffectAngleChange;
     /* 1c08 */ s32 mEffectAngle;
 };
 

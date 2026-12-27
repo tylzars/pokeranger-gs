@@ -352,7 +352,7 @@ public:
     /* 0808 */ s32 mActionState;
     /* 080c */ s32 mMoveCommand;
     /* 0810 */ s32 mMoveSpeed;
-    /* 0814 */ struct UnkS32x4 mTouchRect;
+    /* 0814 */ struct RectS32 mTouchRect;
     /* 0824 */ CFieldTouchable mTouchable;
     /* 0838 */ struct PokeParam *mPokeParam;
     /* 083c */ Vec2 mShownPosition;
@@ -606,7 +606,7 @@ struct FieldCamera {
     /* 3c */ s32 mGoalOffsetY;
     /* 40 */ struct Unk020031acB mOffset;
     /* 48 */ s32 mOffsetSpeed;
-    /* 4c */ struct UnkS32x4 mBounds;
+    /* 4c */ struct RectS32 mBounds;
     /* 5c */ BOOL mIsShaking;
     /* 60 */ s32 mShakeRange;
     /* 64 */ u16 mRotationAngle;
@@ -992,15 +992,12 @@ inline CFieldContext::CFieldContext()
     }
 }
 
-struct FieldCollisionSegment;
-
-struct UnkS32x4;
 struct Vec2;
 // A list of collision shapes, each linked to the next.
 class FieldCollisionList {
 public:
     FieldCollisionList();
-    BOOL CollideCircle(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Vec2 *a4, struct UnkS32x4 *a5, s32 *a6);
+    BOOL CollideCircle(struct Segment *a1, s32 a2, s32 a3, struct Vec2 *a4, struct Vec2 *a5, s32 *a6);
     void ClearHitFlags();
     void AddShape(struct FieldCollisionShape *a1);
     BOOL PushCircleOut(struct Vec2 *a1, s32 a2, struct Vec2 *a3);

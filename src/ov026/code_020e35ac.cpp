@@ -333,10 +333,10 @@ void CMultiPlayTradeScene::InitTouchRects() {
     for (s32 i = 0; i < 8; i++) {
         rectX = i % 2 * 0x70 + 0x10;
         row = i / 2 + 1;
-        mTouchRects[i].mUnk_00 = rectX;
-        mTouchRects[i].mUnk_04 = row * 0x18;
-        mTouchRects[i].mUnk_08 = 0x70;
-        mTouchRects[i].mUnk_0c = 0x18;
+        mTouchRects[i].mX = rectX;
+        mTouchRects[i].mY = row * 0x18;
+        mTouchRects[i].mWidth = 0x70;
+        mTouchRects[i].mHeight = 0x18;
     }
 }
 
@@ -807,8 +807,8 @@ void CMultiPlayTradeScene::ToggleCatch(s32 catchIndex) {
     RefreshButtonsAndGuide();
 }
 
-static inline s32 func_ov026_020e54a8_inl(UnkS32x4 *r, s32 x, s32 y) {
-    if (x >= r->mUnk_00 && x < r->mUnk_00 + r->mUnk_08 && y >= r->mUnk_04 && y < r->mUnk_04 + r->mUnk_0c) {
+static inline s32 func_ov026_020e54a8_inl(RectS32 *r, s32 x, s32 y) {
+    if (x >= r->mX && x < r->mX + r->mWidth && y >= r->mY && y < r->mY + r->mHeight) {
         return 1;
     }
     return 0;

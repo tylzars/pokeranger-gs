@@ -136,7 +136,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
         if (params->mKind == WATER_SHOT_KIND_LASER) {
             laser = (CWaterLaser *) manage->FindFreeShot(WATER_SHOT_TYPE_LASER);
             if (laser) {
-                laser->mHitCircle.mUnk_08 = params->mHitRadius;
+                laser->mHitCircle.mRadius = params->mHitRadius;
                 laser->mSpeed = params->mSpeed;
                 laser->mDamage = params->mDamage;
                 StartWaterLaser(laser, shooter, params, *(Vec2 *) &request);

@@ -397,16 +397,16 @@ s32 MoveSkyPlayerByFramesSyscall(TimedPositionSyscallArgs *args) {
     goal.y = args->mY << 0xc;
     context = gCurrentSkyContext;
     goal.z = context->mPlayer.mViewDepth;
-    context->mPlayer.StartMoveWithDepth((UnkS32x3 *) &goal, frames);
+    context->mPlayer.StartMoveWithDepth(&goal, frames);
     return 0;
 }
 
 s32 MoveSkyPlayerWithDepthSyscall(MoveSkyPlayerWithDepthSyscallArgs *args) {
-    struct UnkS32x3 goal;
+    struct Vec3 goal;
 
-    goal.mUnk_00 = args->mX << 0xc;
-    goal.mUnk_04 = args->mY << 0xc;
-    goal.mUnk_08 = (args->mDepth << 0xc) + 0xa646e;
+    goal.x = args->mX << 0xc;
+    goal.y = args->mY << 0xc;
+    goal.z = (args->mDepth << 0xc) + 0xa646e;
     gCurrentSkyContext->mPlayer.StartMoveWithDepth(&goal, args->mFrames);
     return 0;
 }

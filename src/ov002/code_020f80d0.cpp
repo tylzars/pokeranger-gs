@@ -32,12 +32,12 @@ FieldCollisionListTwin gTargetAreaCollisions;
 FieldCollisionList gTargetBlockCollisions;
 FieldCollisionList gNpcCollisions;
 
-BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32 actorAddress, struct Vec2 *outPosition,
-                                       struct UnkS32x4 *outNormal, s32 *outFraction) {
+BOOL FieldCollisionList::CollideCircle(struct Segment *segment, s32 radius, s32 actorAddress, struct Vec2 *outPosition,
+                                       struct Vec2 *outNormal, s32 *outFraction) {
     struct FieldCollisionShape *shape;
     s32 circleRadius;
     CFieldActor *fieldActor;
-    struct Vec3 *circlePtr;
+    struct Circle *circlePtr;
     BOOL hit;
     s32 startX;
     s32 startY;
@@ -52,7 +52,7 @@ BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32
     s32 contactState;
     struct Vec2 rectPosition;
     struct Vec2 capsulePosition;
-    struct Vec3 circle;
+    struct Circle circle;
 
     circleRadius = radius;
     fieldActor = (CFieldActor *) actorAddress;
@@ -61,9 +61,9 @@ BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32
         if (isEnabled != 0) {
             BOOL isAlreadyHit = (shape->mFlags & FIELD_SHAPE_HIT) != 0;
             if (isAlreadyHit == 0) {
-                circle.x = segment->mUnk_08;
-                circle.y = segment->mUnk_0c;
-                circle.z = circleRadius;
+                circle.mX = segment->mEnd.mX;
+                circle.mY = segment->mEnd.mY;
+                circle.mRadius = circleRadius;
                 circlePtr = &circle;
                 if (shape->mIsCapsule == 0) {
                     if (outPosition || outFraction) {
@@ -77,10 +77,10 @@ BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32
                             outPosition->mY = rectPosition.mY;
                         }
                         if (outFraction) {
-                            startX = segment->mUnk_00;
-                            startY = segment->mUnk_04;
-                            fractionX = (((s64) (rectPosition.mX - startX) << 0xc) / (segment->mUnk_08 - startX));
-                            fractionY = (((s64) (rectPosition.mY - startY) << 0xc) / (segment->mUnk_0c - startY));
+                            startX = segment->mStart.mX;
+                            startY = segment->mStart.mY;
+                            fractionX = (((s64) (rectPosition.mX - startX) << 0xc) / (segment->mEnd.mX - startX));
+                            fractionY = (((s64) (rectPosition.mY - startY) << 0xc) / (segment->mEnd.mY - startY));
                             if (fractionX <= 0 || fractionY <= 0) {
                                 *outFraction = 0;
                             } else {
@@ -103,12 +103,12 @@ BOOL FieldCollisionList::CollideCircle(struct UnkS32x4 *segment, s32 radius, s32
                             outPosition->mY = capsulePosition.mY;
                         }
                         if (outFraction) {
-                            capStartX = segment->mUnk_00;
-                            capStartY = segment->mUnk_04;
+                            capStartX = segment->mStart.mX;
+                            capStartY = segment->mStart.mY;
                             capFractionX =
-                                (((s64) (capsulePosition.mX - capStartX) << 0xc) / (segment->mUnk_08 - capStartX));
+                                (((s64) (capsulePosition.mX - capStartX) << 0xc) / (segment->mEnd.mX - capStartX));
                             capFractionY =
-                                (((s64) (capsulePosition.mY - capStartY) << 0xc) / (segment->mUnk_0c - capStartY));
+                                (((s64) (capsulePosition.mY - capStartY) << 0xc) / (segment->mEnd.mY - capStartY));
                             if (capFractionX <= 0 || capFractionY <= 0) {
                                 *outFraction = 0;
                             } else {
@@ -155,19 +155,18 @@ BOOL FieldCollisionList::PushCircleOut(struct Vec2 *position, s32 radius, struct
         struct Vec2 contactPosition;
         struct Vec2 normalSum;
         struct Vec2 normal;
-        struct Vec3 circle;
-        circle.x = position->mX;
-        circle.y = position->mY;
+        struct Circle circle;
+        circle.mX = position->mX;
+        circle.mY = position->mY;
         normalSum.mX = 0;
         normalSum.mY = 0;
-        circle.z = radius;
+        circle.mRadius = radius;
         for (struct FieldCollisionShape *shape = mFirst; shape; shape = shape->mNext) {
             BOOL isEnabled = (shape->mFlags & FIELD_SHAPE_ENABLED) != 0;
             if (isEnabled != 0) {
-                BOOL overlaps =
-                    shape->mIsCapsule == 0
-                        ? CollideCircleRect(&circle, &shape->mRect, &contactPosition, (struct UnkS32x4 *) &normal)
-                        : CollideCircleCapsule(&circle, &shape->mRect, &contactPosition, (struct UnkS32x4 *) &normal);
+                BOOL overlaps = shape->mIsCapsule == 0
+                                    ? CollideCircleRect(&circle, &shape->mRect, &contactPosition, &normal)
+                                    : CollideCircleCapsule(&circle, &shape->mRect, &contactPosition, &normal);
                 if (overlaps != 0) {
                     hit = TRUE;
                     normalSum.mX = normalSum.mX + normal.mX;
@@ -180,16 +179,16 @@ BOOL FieldCollisionList::PushCircleOut(struct Vec2 *position, s32 radius, struct
             if (len > 0) {
                 normalSum.mX = (((s64) normalSum.mX << 0xc) / len);
                 normalSum.mY = (((s64) normalSum.mY << 0xc) / len);
-                s32 ny = circle.y + normalSum.mY;
-                outPosition->mX = circle.x + normalSum.mX;
+                s32 ny = circle.mY + normalSum.mY;
+                outPosition->mX = circle.mX + normalSum.mX;
                 outPosition->mY = ny;
             } else {
-                outPosition->mX = circle.x;
-                outPosition->mY = circle.y;
+                outPosition->mX = circle.mX;
+                outPosition->mY = circle.mY;
             }
         } else {
-            outPosition->mX = circle.x;
-            outPosition->mY = circle.y;
+            outPosition->mX = circle.mX;
+            outPosition->mY = circle.mY;
         }
     }
     return hit;
@@ -268,11 +267,11 @@ FieldMapCollision::FieldMapCollision(struct FieldCollisionData *data, struct Fie
                 s32 normalY = -FX_SinCosTable_[angleIndex * 2 + 1];
                 s32 normalOffset = startPoint->mUnk_00 * normalX + startPoint->mUnk_02 * normalY;
                 s32 length = FX_Sqrt(dx * dx + dy * dy << 0xc);
-                struct UnkS32x4 *lineData = (struct UnkS32x4 *) &mLineData[i];
-                lineData->mUnk_00 = normalX;
-                lineData->mUnk_04 = normalY;
-                lineData->mUnk_08 = normalOffset;
-                lineData->mUnk_0c = length;
+                struct FieldCollisionLine *lineData = &mLineData[i];
+                lineData->mNormal.mX = normalX;
+                lineData->mNormal.mY = normalY;
+                lineData->mNormalOffset = normalOffset;
+                lineData->mLength = length;
             }
         }
     }

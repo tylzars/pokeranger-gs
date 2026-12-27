@@ -169,9 +169,9 @@ struct Quad_b4f4 {
     struct V_b4f4 xy;
     struct V_b4f4 zw;
 };
-static inline void set_xy_b4f4(struct UnkS32x3 *d, s32 x, s32 y) {
-    d->mUnk_04 = y;
-    d->mUnk_00 = x;
+static inline void set_xy_b4f4(struct Circle *d, s32 x, s32 y) {
+    d->mY = y;
+    d->mX = x;
 }
 BOOL CapturePartyAssist::CheckHitsTaken() {
     CCapturePokemonManage *pokemonManage;
@@ -239,11 +239,11 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
                                 }
                             } else {
                                 Quad_b4f4 segment;
-                                struct UnkS32x3 circle;
+                                struct Circle circle;
                                 *&segment = *(struct Quad_b4f4 *) &effect->mRayStart;
                                 radius = effect->GetMainHitRadius();
                                 set_xy_b4f4(&circle, mActor.mHitCircle.mX, mActor.mHitCircle.mY);
-                                circle.mUnk_08 = mActor.mHitCircle.mRadius + radius;
+                                circle.mRadius = mActor.mHitCircle.mRadius + radius;
                                 if (DoesCircleOverlapSegment(&segment, &circle) != FALSE) {
                                     mHitBlockTimer = 0x1e;
                                     return dec_b4f4(this);

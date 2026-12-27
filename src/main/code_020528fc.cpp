@@ -1701,15 +1701,14 @@ BOOL DoesSkillMoveUser(CPokemonSkill *skill) {
     return FALSE;
 }
 
-static inline BOOL RemoveEffectsOutside_inline(struct UnkS32x4 *a, struct Vec2 *p) {
-    if (p->mX >= a->mUnk_00 && p->mX < a->mUnk_00 + a->mUnk_08 && p->mY >= a->mUnk_04 &&
-        p->mY < a->mUnk_04 + a->mUnk_0c) {
+static inline BOOL RemoveEffectsOutside_inline(struct RectS32 *a, struct Vec2 *p) {
+    if (p->mX >= a->mX && p->mX < a->mX + a->mWidth && p->mY >= a->mY && p->mY < a->mY + a->mHeight) {
         return TRUE;
     }
     return FALSE;
 }
 
-void CPokemonSkill::RemoveEffectsOutside(struct UnkS32x4 *rect) {
+void CPokemonSkill::RemoveEffectsOutside(struct RectS32 *rect) {
     for (s32 i = 0; i < mEffectCount; i++) {
         CActorEffectPokemonSkill *effect = &mEffects[i];
         if (effect->mEnabled != 0 && effect->mEffectState != EFFECT_STATE_START) {
@@ -1822,7 +1821,7 @@ struct SkillHitCircle {
     /* 8 */ s32 mRadius;
 };
 
-CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct UnkS32x3 *circle) {
+CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct Circle *circle) {
     s32 i;
     s32 effectCount;
     CActorEffectPokemonSkill *effect;
@@ -1852,17 +1851,17 @@ CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct UnkS32
                     if (motionKind != EFFECT_MOTION_RAY) {
                         hitCircle = *(struct SkillHitCircle *) &effect->mHitX;
                         if (hitCircle.mRadius != 0) {
-                            distanceX = hitCircle.mCenter.mX - circle->mUnk_00;
+                            distanceX = hitCircle.mCenter.mX - circle->mX;
                             if (distanceX < 0) {
                                 distanceX = -distanceX;
                             }
                             difference.mX = distanceX;
-                            distanceY = hitCircle.mCenter.mY - circle->mUnk_04;
+                            distanceY = hitCircle.mCenter.mY - circle->mY;
                             if (distanceY < 0) {
                                 distanceY = -distanceY;
                             }
                             difference.mY = distanceY;
-                            reach = circle->mUnk_08 + hitCircle.mRadius;
+                            reach = circle->mRadius + hitCircle.mRadius;
                             if (difference.mX <= reach && distanceY <= reach &&
                                 difference.LengthSquared() <= FX_Mul(reach, reach)) {
                                 return effect;

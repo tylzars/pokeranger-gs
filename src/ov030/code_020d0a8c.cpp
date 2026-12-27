@@ -601,14 +601,13 @@ void CSignMemoListState::SetupPreviewLine() {
     LoadMemoImage(&mPreviewLine, gSaveData.GetSaveValue_inline(), slot, pos);
 }
 
-const struct UnkS16x4 gSignMemoTouchRects[12] = {
+const struct RectS16 gSignMemoTouchRects[12] = {
     {230, 2, 24, 24},  {236, 40, 16, 16}, {236, 136, 16, 16}, {80, 166, 96, 18}, {24, 40, 40, 48},  {72, 40, 40, 56},
     {120, 40, 40, 56}, {168, 40, 40, 56}, {24, 96, 40, 56},   {72, 96, 40, 56},  {120, 96, 40, 56}, {168, 96, 40, 56},
 };
 
-static inline s32 Contains020d226c(const struct UnkS16x4 *r, s32 x, s32 y) {
-    if (x >= r->mUnk_00 && x < (s16) (r->mUnk_00 + r->mUnk_04) && y >= r->mUnk_02 &&
-        y < (s16) (r->mUnk_02 + r->mUnk_06)) {
+static inline s32 Contains020d226c(const struct RectS16 *r, s32 x, s32 y) {
+    if (x >= r->mX && x < (s16) (r->mX + r->mWidth) && y >= r->mY && y < (s16) (r->mY + r->mHeight)) {
         return 1;
     }
     return 0;

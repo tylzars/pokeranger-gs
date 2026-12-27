@@ -19,10 +19,11 @@ s32 NormalizeVector(struct Vec2 *vector);
 s32 AbsValue(s32 value);
 s32 RandomBelow(s32 bound);
 s32 LookupShuffledByte(s32 index);
-BOOL CollideCircleRect(Vec3 *circle, struct UnkS32x4 *rect, struct Vec2 *outPosition, struct UnkS32x4 *outNormal);
-BOOL CollideCircleEllipse(struct UnkS32x3 *circle, struct UnkS32x4 *rect, struct Vec2 *outPosition,
+BOOL CollideCircleRect(struct Circle *circle, struct RectS32 *rect, struct Vec2 *outPosition, struct Vec2 *outNormal);
+BOOL CollideCircleEllipse(struct Circle *circle, struct RectS32 *rect, struct Vec2 *outPosition,
                           struct Vec2 *outNormal);
-BOOL CollideCircleCapsule(Vec3 *circle, struct UnkS32x4 *rect, struct Vec2 *outPosition, struct UnkS32x4 *outNormal);
-BOOL DoRectsOverlap(struct UnkS32x4 *rectA, struct UnkS32x4 *rectB);
-void ComputeNearestPointOnSegment(struct Vec2 *outPoint, struct UnkS32x4 *segment, struct Vec3 *point);
-BOOL DoesCircleOverlapSegment(void *segment, struct UnkS32x3 *circle);
+BOOL CollideCircleCapsule(struct Circle *circle, struct RectS32 *rect, struct Vec2 *outPosition,
+                          struct Vec2 *outNormal);
+BOOL DoRectsOverlap(struct RectS32 *rectA, struct RectS32 *rectB);
+void ComputeNearestPointOnSegment(struct Vec2 *outPoint, struct Segment *segment, struct Vec2 *point);
+BOOL DoesCircleOverlapSegment(void *segment, struct Circle *circle);

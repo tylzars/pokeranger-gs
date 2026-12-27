@@ -54,17 +54,17 @@ s32 CFieldTargetObjectMine::UpdateTargetObject(s32 frames) {
 }
 
 void CFieldTargetObjectMine::SetTouchSquare(s32 x, s32 y, s32 radius) {
-    mTouchRect.mUnk_00 = x;
-    mTouchRect.mUnk_04 = y;
-    mTouchRect.mUnk_08 = radius;
-    mTouchRect.mUnk_0c = radius;
+    mTouchRect.mX = x;
+    mTouchRect.mY = y;
+    mTouchRect.mWidth = radius;
+    mTouchRect.mHeight = radius;
 }
 
 void CFieldTargetObjectMine::SetTouchRect(s32 x, s32 y, s32 width, s32 height) {
-    mTouchRect.mUnk_00 = x;
-    mTouchRect.mUnk_04 = y;
-    mTouchRect.mUnk_08 = width;
-    mTouchRect.mUnk_0c = height;
+    mTouchRect.mX = x;
+    mTouchRect.mY = y;
+    mTouchRect.mWidth = width;
+    mTouchRect.mHeight = height;
 }
 
 s32 CFieldTargetObjectMine::TurnOn(s32 seqArcIndex) {
@@ -126,8 +126,7 @@ void CFieldTargetObjectMine::TurnOnIfPlayerNear(CFieldContext *context) {
             }
             do {
                 actor = iterator.Next();
-                if (actor != NULL &&
-                    IsPlayerInRange(context, mTouchRect.mUnk_00 << 0xc, (CFieldPlayer *) actor) != FALSE) {
+                if (actor != NULL && IsPlayerInRange(context, mTouchRect.mX << 0xc, (CFieldPlayer *) actor) != FALSE) {
                     TurnOn(0x198);
                 }
                 hasMore = iterator.mIndex >= 0;
@@ -155,7 +154,7 @@ void CFieldTargetObjectMine::UpdateShownAndHit(CFieldContext *context) {
     if (mState != 3) {
         return;
     }
-    if (IsPlayerInRange(context, (player = context->GetPlayer(-1))->mCollisionRadius + (mTouchRect.mUnk_08 << 0xc),
+    if (IsPlayerInRange(context, (player = context->GetPlayer(-1))->mCollisionRadius + (mTouchRect.mWidth << 0xc),
                         player) == FALSE) {
         return;
     }

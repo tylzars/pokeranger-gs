@@ -102,6 +102,13 @@ public:
 #define SKY_MENU_SHOWN 2
 // CSkyMenuState.mFlags: window 0 shows only the open part of the list
 #define SKY_MENU_WINDOW_ON 4
+struct SkyMenuPlace {
+    /* 0 */ s32 mPlaceId;
+    /* 4 */ s32 mNameIndex;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
+};
+
 class CSkyMenuState : public CSkyState {
 public:
     CSkyMenuState();
@@ -122,7 +129,7 @@ public:
     /* 004 */ s32 mState;
     /* 008 */ s32 mFlags;
     /* 00c */ s32 mPlaceCount;
-    /* 010 */ struct UnkS32x4 mPlaces[10];
+    /* 010 */ struct SkyMenuPlace mPlaces[10];
     /* 0b0 */ CBGText mText;
     /* 0fc */ s32 mSelectedIndex;
     /* 100 */ ObjFiles mObjFiles[2];

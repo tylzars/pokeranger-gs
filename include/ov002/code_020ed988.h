@@ -55,7 +55,7 @@ public:
     void TurnOnIfActorNear(CFieldContext *a1);
     BOOL IsInArea(Vec2 *p);
 
-    /* 7f4 */ struct UnkS32x4 mTouchRect;
+    /* 7f4 */ struct RectS32 mTouchRect;
     /* 804 */ CFieldTouchable mTouchable;
     /* 818 */ FieldCollisionShape mAreaShape;
     /* 838 */ FieldCollisionShape mBlockShape;

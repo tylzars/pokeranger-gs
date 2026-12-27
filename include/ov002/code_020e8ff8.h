@@ -67,7 +67,6 @@ public:
     /* 130 */ s32 mFollowFlags;
 };
 
-struct UnkS32x4;
 // values of CFieldPartnerPokemonState::mAnimState
 #define PARTNER_ANIM_STATE_IDLE 0
 #define PARTNER_ANIM_STATE_REQUESTED 1

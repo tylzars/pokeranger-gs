@@ -2532,7 +2532,7 @@ s32 CCapturePlayer::IsPenNearSegment(void *segment, s32 radius) {
     pen.x = mTouchPos.mX << 0xc;
     pen.y = mTouchPos.mY << 0xc;
     pen.z = radius + 0x4000;
-    return DoesCircleOverlapSegment(segment, (UnkS32x3 *) &pen);
+    return DoesCircleOverlapSegment(segment, (Circle *) &pen);
 }
 
 s32 CCapturePlayer::CheckBodyHit() {

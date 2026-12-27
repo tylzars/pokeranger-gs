@@ -58,6 +58,12 @@ struct UncompStream {
     /* 230 */ s32 mStatus;
 };
 
+struct AcfEntry {
+    /* 0 */ s32 mOffset;
+    /* 4 */ s32 mSize;
+    /* 8 */ s32 mCompressedSize; // 0 when stored plain
+};
+
 struct AcfArchive {
     /* 00 */ FSFileID mArchiveFileId;
     /* 08 */ FSFile mFsFile;

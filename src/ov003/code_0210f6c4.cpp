@@ -90,10 +90,10 @@ void CSkyEnemyObjectManage::UpdateActors(s32 frames) {
     mUpdatingEnemyId = -1;
 }
 
-static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct UnkS32x3 a1) {
-    a0->mWorldPosition.x = a1.mUnk_00;
-    a0->mWorldPosition.y = a1.mUnk_04;
-    a0->mWorldPosition.z = a1.mUnk_08;
+static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct Vec3 a1) {
+    a0->mWorldPosition.x = a1.x;
+    a0->mWorldPosition.y = a1.y;
+    a0->mWorldPosition.z = a1.z;
 }
 
 CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, s32 x, s32 y, s32 z, s32 addPattern,
@@ -101,7 +101,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, 
     CSkyEnemyObject *enemy;
     CSkyContext *context;
     s32 scaledZ;
-    struct UnkS32x3 *unused;
+    struct Vec3 *unused;
     s32 viewDepth;
     s32 baseScale;
     s32 perspectiveScale;
@@ -110,8 +110,8 @@ CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, 
     s32 appearBaseScale;
     s32 appearPerspectiveScale;
     s32 appearScale;
-    struct UnkS32x3 position;
-    struct UnkS32x3 unusedPosition;
+    struct Vec3 position;
+    struct Vec3 unusedPosition;
 
     enemy = (CSkyEnemyObject *) GetActor(enemyId);
     if (enemy) {
@@ -125,19 +125,19 @@ CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, 
         enemy->mUnusedA00 = 0xb00;
         if (context->mMode == SKY_MODE_SKY) {
             scaledZ = (z >> 0xc) * 0x1980;
-            position.mUnk_00 = x / 0x100 * 0x2200 - 0x1100000;
-            position.mUnk_04 = y;
-            position.mUnk_08 = scaledZ / 0xc0 - 0xcc0 << 0xc;
+            position.x = x / 0x100 * 0x2200 - 0x1100000;
+            position.y = y;
+            position.z = scaledZ / 0xc0 - 0xcc0 << 0xc;
         } else {
             enemy->mShadow.mFlags = enemy->mShadow.mFlags | SKY_SHADOW_FROM_SCREEN;
             enemy->mFlags = enemy->mFlags | SKY_ACTOR_DEPTH_FROM_Z;
-            position.mUnk_00 = x - 0x80000;
-            position.mUnk_04 = 0x60000 - y;
-            position.mUnk_08 = -z;
+            position.x = x - 0x80000;
+            position.y = 0x60000 - y;
+            position.z = -z;
         }
-        enemy->mHomePos.x = position.mUnk_00;
-        enemy->mHomePos.y = position.mUnk_04;
-        enemy->mHomePos.z = position.mUnk_08;
+        enemy->mHomePos.x = position.x;
+        enemy->mHomePos.y = position.y;
+        enemy->mHomePos.z = position.z;
         func_ov003_0210f810_inline_b(enemy, position);
         enemy->mViewDepth = enemy->mCamera->GetViewDepth((Vec3 *) &position);
         switch (addPattern) {

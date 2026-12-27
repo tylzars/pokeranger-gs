@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "ov022/code_020d00c0_ov022.h"
 #include "registers.h"
 #include "code_020744a4.h"
@@ -97,8 +98,8 @@ void CBossProduceScene::InitGraphics() {
 
 void CBossProduceScene::LoadResource() {
     CBossProduceScene *scene = this;
-    struct UnkS32x4 affine;
-    struct UnkS32x4 zoomAffine;
+    struct MtxFx22 affine;
+    struct MtxFx22 zoomAffine;
 
     scene->mState = BOSS_PRODUCE_STATE_SLIDE;
     scene->mBossIndex = gSaveData.GetSceneArg(0);
@@ -112,10 +113,10 @@ void CBossProduceScene::LoadResource() {
         scene->mMenuManager.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
         scene->mScrollY = -0xc0;
         scene->mFrames = 0;
-        affine.mUnk_04 = 0;
-        affine.mUnk_08 = 0;
-        affine.mUnk_00 = 0x1000;
-        affine.mUnk_0c = 0x1000;
+        affine._[1] = 0;
+        affine._[2] = 0;
+        affine._[0] = 0x1000;
+        affine._[3] = 0x1000;
         G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &affine, 0x80, 0xa0, 0, scene->mScrollY);
         G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &affine, 0x80, 0xa0, 0, 0x40);
         gScreenFaders.SetMinBrightness(0);
@@ -130,10 +131,10 @@ void CBossProduceScene::LoadResource() {
     scene->mMenuManager.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
     scene->mScrollY = 0;
     scene->mFrames = 0;
-    zoomAffine.mUnk_00 = scene->mScale = 0x2000;
-    zoomAffine.mUnk_04 = 0;
-    zoomAffine.mUnk_08 = 0;
-    zoomAffine.mUnk_0c = scene->mScale;
+    zoomAffine._[0] = scene->mScale = 0x2000;
+    zoomAffine._[1] = 0;
+    zoomAffine._[2] = 0;
+    zoomAffine._[3] = scene->mScale;
     G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &zoomAffine, 0x80, 0x60, 0, 0);
     GX_SetVisiblePlane(0xc);
     gScreenFaders.SetMinBrightness(0);

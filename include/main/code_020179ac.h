@@ -254,7 +254,7 @@ public:
     /* 23f8 */ s32 mRestoreScroll;
     /* 23fc */ s32 mRestoreRow;
     /* 2400 */ s32 mViewKind;
-    /* 2404 */ struct UnkS32x4 mTouchRects[30];
+    /* 2404 */ struct RectS32 mTouchRects[30];
     /* 25e4 */ s32 mCursorIndex;
     /* 25e8 */ s32 mChosenTimer;
     /* 25ec */ BOOL mKeepsViewTabs;

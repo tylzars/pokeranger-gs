@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "geometry.h"
 
 struct ActorAnim {
     /* 0 */ s32 mId;
@@ -60,10 +61,6 @@ struct ChapterStartRow {
     /* 8 */ u8 mStartNo;
 };
 
-struct RectS32 {
-    s32 x, y, w, h;
-};
-
 struct UnkS16x2 {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
@@ -73,13 +70,6 @@ struct UnkS16x3 {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
-};
-
-struct UnkS16x4 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
 };
 
 struct ArcMotion {
@@ -112,18 +102,6 @@ struct UnkS32x12 {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-};
-
-struct CapturePokemonParam;
-
-struct Vec2 {
-#ifdef __cplusplus
-    s32 LengthSquared();
-    BOOL PickMoveTarget(Vec2 *a1, CapturePokemonParam *a2, s32 a3, s32 a4, BOOL a5);
-#endif
-
-    /* 0 */ s32 mX;
-    /* 4 */ s32 mY;
 };
 
 struct UnkS32x3 {

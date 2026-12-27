@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_02070e08.h"
 #include "ov003/code_0210fc5c.h"
 #include "ov003/code_0210f6c4.h"
 #include "ov003/code_0210eac0.h"
@@ -238,7 +239,7 @@ void CSkyEnemyObject::UpdateMove() {
 
 void CSkyEnemyObject::UpdateArcMove() {
     struct Vec2 pos;
-    struct UnkS32x4 mtx;
+    struct MtxFx22 mtx;
 
     mMoveFrames++;
     if (mMoveFrames >= mMoveFrameCount) {
@@ -257,13 +258,13 @@ void CSkyEnemyObject::UpdateArcMove() {
     fx32 y = FX_Mul(FX_SinCosTable_[phase], mArcHeight);
     s32 angle = FX_Atan2Idx(mMoveGoalPos.y - mMoveStartPos.y, mMoveGoalPos.x - mMoveStartPos.x) >> 4 << 1;
     func_02070dfc(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
-    s32 dx = FX_Mul(mtx.mUnk_00, x) + FX_Mul(mtx.mUnk_08, y);
+    s32 dx = FX_Mul(mtx._[0], x) + FX_Mul(mtx._[2], y);
     s32 centreY = mMoveStartPos.y;
     s32 centreX = mMoveStartPos.x;
     centreX += dx;
     pos.mX = centreX;
-    s32 dy = FX_Mul(mtx.mUnk_04, x);
-    dy += FX_Mul(mtx.mUnk_0c, y);
+    s32 dy = FX_Mul(mtx._[1], x);
+    dy += FX_Mul(mtx._[3], y);
     centreY += dy;
     pos.mY = centreY;
     SetPosition(&pos);
