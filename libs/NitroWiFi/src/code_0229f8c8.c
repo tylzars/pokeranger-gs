@@ -8,7 +8,7 @@
 
 s32 CPS_CalmDown(void);
 s32 SOCL_Close(SOCLSocket *a0);
-SOCLSocket *SOCLiUDPSendSocket;
+extern SOCLSocket *SOCLiUDPSendSocket;
 
 s32 SOCL_CalmDown(void) {
     s32 result;

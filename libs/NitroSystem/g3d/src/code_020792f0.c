@@ -5,7 +5,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02077a90.h"
 
-vu64 gTickOverflowCount;
+extern vu64 gTickOverflowCount;
 
 void OS_GetLowEntropyData(void *a0) {
     u16 v1;
@@ -18,7 +18,8 @@ void OS_GetLowEntropyData(void *a0) {
     v1 = reg_GX_VCOUNT;
     v5->mTickAndVcount = OS_GetTickLo() | (v1 << 0x10);
     v5->mMacAddressAndTickOverflow = (*(u16 *) (v4 + 4) << 0x10) ^ gTickOverflowCount;
-    v5->mTickOverflowMacAddressVblankAndGxStat = *(u32 *) &v2->mVblankCount ^ ((gTickOverflowCount >> 32) ^ *(u32 *) v4);
+    v5->mTickOverflowMacAddressVblankAndGxStat =
+        *(u32 *) &v2->mVblankCount ^ ((gTickOverflowCount >> 32) ^ *(u32 *) v4);
     v5->mTickOverflowMacAddressVblankAndGxStat = v5->mTickOverflowMacAddressVblankAndGxStat ^ reg_G3X_GXSTAT;
     v5->mRealTimeClockFirstWord = v2->mRealTimeClock.mWords[0];
     v5->mClockSecond = v2->mRealTimeClock.mWords[1];

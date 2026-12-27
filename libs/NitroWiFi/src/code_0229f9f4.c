@@ -7,7 +7,7 @@ BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *a0);
 s32 SOCLi_GetReadBufferOccpiedSize(SOCLSocket *socket);
 extern u32 SOCLiRequestedIP;
-u32 SOCLiDhcpState;
+extern u32 SOCLiDhcpState;
 u32 OS_GetProcMode(void);
 
 s32 SOCL_InetAtoH(const char *hostname) {

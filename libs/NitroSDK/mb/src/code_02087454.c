@@ -1,7 +1,7 @@
 #include "code_02087454.h"
 #include "code_020892e8.h"
 
-struct MB_CommPWork *mbc;
+extern struct MB_CommPWork *mbc;
 
 u32 IsChildAidValid(u32 a);
 OSIntrMode OS_DisableInterrupts(void);
