@@ -213,16 +213,16 @@ void Unkov003_0210baec::func_ov003_0210be38(s32 a1, s32 a2) {
 
 typedef s32 (*FN)(...);
 
-void func_ov003_0210be70(u8 *a0) {
-    data_020aa2d4->func_v0(a0 + 4, 0x253a, 0, 0);
+void func_ov003_0210be70(Unkov003_0210bec8 *a0) {
+    data_020aa2d4->func_v0(&a0->mUnk_04, 0x253a, 0, 0);
 }
 
-void func_ov003_0210bea8(s32 a0) {
-    ((CBinaryFile *) (a0 + 4))->func_02002150();
+void func_ov003_0210bea8(Unkov003_0210bec8 *a0) {
+    a0->mUnk_04.func_02002150();
 }
 
-struct Unkov003_0210beb8 *func_ov003_0210beb8(s32 a0, s32 a1) {
-    return (struct Unkov003_0210beb8 *) ((CCsv2BinData *) (a0 + 4))->func_02022754(a1);
+struct Unkov003_0210beb8 *func_ov003_0210beb8(Unkov003_0210bec8 *a0, s32 a1) {
+    return (struct Unkov003_0210beb8 *) a0->mUnk_04.func_02022754(a1);
 }
 
 typedef s32 (*FN)(...);

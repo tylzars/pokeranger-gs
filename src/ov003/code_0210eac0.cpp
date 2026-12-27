@@ -153,7 +153,7 @@ static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct UnkS32
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ef20() {
-    struct Unkov003_02100a38_2 *v1 = (*(Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
+    CSkyContext *v1 = data_ov003_02123148;
     CSkyEnvEffect *v2 = func_ov003_0210eee4();
     s32 x = data_020c20bc_inline(0x41) - 0x20;
     struct UnkS32x3 pos;

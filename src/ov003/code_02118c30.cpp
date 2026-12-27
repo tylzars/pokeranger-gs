@@ -116,7 +116,7 @@ void CStaffrollContext::InitBase(s32 a1) {
     mUnk_d24.func_ov003_0210bb3c();
     v3 = &mUnk_e08;
     mUnk_e54->func_ov003_0210ec64(v3);
-    mUnk_23d0.func_ov003_0211929c((Unk02009064 *) func_ov003_021019e8(0x25d8));
+    mUnk_23d0.func_ov003_0211929c(func_ov003_021019e8(0x25d8));
     data_ov003_02122cd8->func_ov003_02100378(3, 0, 0);
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
     v5->mUnk_00 |= 0xa;

@@ -401,7 +401,7 @@ void CSkyMenuState::func_ov003_02108ee0() {
             struct Unkov003_0210beb8 *c;
             s32 b = e->mUnk_1c;
 
-            c = func_ov003_0210beb8((s32) &data_ov003_02126308, b);
+            c = func_ov003_0210beb8(&data_ov003_02126308, b);
 
             if (c->mUnk_0a != 0x20 || d->func_0205c3a4(0x24)) {
                 Unkov003_02108ee0Stage k = (Unkov003_02108ee0Stage) c->mUnk_0a;

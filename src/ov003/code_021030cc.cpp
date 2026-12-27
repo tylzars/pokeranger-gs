@@ -152,18 +152,12 @@ s32 func_ov003_021032ec(s32 *a0) {
     return 0;
 }
 
-struct Unkov003_02123148_12 {
-    /* 00 */ class CSkyContext *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ struct Unkov003_0211c94c *mUnk_10;
-};
-
 s32 func_ov003_0210333c(s32 *a0) {
     CSkyActor *v1;
 
     v1 = func_ov003_0210227c(*a0);
     if (v1) {
-        if ((*(Unkov003_02123148_12 *) &data_ov003_02123148).mUnk_00->mUnk_2250 != 0) {
+        if (data_ov003_02123148->mUnk_2250 != 0) {
             return -v1->mUnk_1dc.z >> 0xc;
         }
         return v1->mUnk_1dc.z >> 0xc;

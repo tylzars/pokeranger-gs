@@ -222,12 +222,6 @@ struct Unkov003_021118c8Z {
 struct Unkov003_02100a38;
 struct Unkov003_0211c94c;
 
-struct Unkov003_02123148 {
-    /* 00 */ struct Unkov003_02100a38 *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ struct Unkov003_0211c94c *mUnk_10;
-};
-
 #include "ov003/code_020d55cc.h"
 #include "ov003/code_0210aa8c.h"
 

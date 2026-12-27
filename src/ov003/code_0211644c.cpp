@@ -183,7 +183,7 @@ void Unkov003_0211644c::func_ov003_021166b8(s32 a1, s32 a2, s32 a3) {
     mUnk_10 = 1;
     mUnk_18 = a1;
     mUnk_1c = a2;
-    v1 = func_ov003_0210beb8((s32) &data_ov003_02126308, a2);
+    v1 = func_ov003_0210beb8(&data_ov003_02126308, a2);
     mUnk_00 = v1->mUnk_02;
     mUnk_04 = v1->mUnk_04;
     mUnk_08 = v1->mUnk_06;

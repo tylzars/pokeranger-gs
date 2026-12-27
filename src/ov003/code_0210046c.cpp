@@ -91,6 +91,9 @@
 #include "ov003/code_020d0c58.h"
 #include "code_02069274.h"
 #include "registers.h"
+#include "ov003/code_02107b10.h"
+#include "ov003/code_021062ac.h"
+#include "ov003/code_0210919c.h"
 
 CSkyContext *data_ov003_02123148;
 CSkyContext data_ov003_02123158;
@@ -323,7 +326,7 @@ void CSkyContext::func_v0(s32 a1) {
     mUnk_2274 = v4;
     mUnk_2304 = v4;
     mUnk_222c = v4;
-    mUnk_2278 = (struct Unk02009064 *) v4;
+    mUnk_2278 = 0;
     mUnk_2334 = 0x2531;
     mUnk_23b4 = -1;
     mUnk_23b8 = 0x12345678;
@@ -385,8 +388,8 @@ void CSkyContext::func_v5() {
     }
     func_ov003_02101c50();
     data_020c15a8.func_02063264();
-    func_ov003_0210bea8((s32) &data_ov003_02126308);
-    (*(Unkov003_02123148 *) &data_ov003_02123148).mUnk_00 = 0;
+    func_ov003_0210bea8(&data_ov003_02126308);
+    data_ov003_02123148 = 0;
 }
 
 static inline BOOL func_ov003_02100de4_inline(CActorDataManage *a0) {
@@ -513,22 +516,22 @@ void CSkyContext::InitBase(s32 a1) {
     data_020bd31c->func_0205a4dc(0, 0);
     data_020bd31c->func_0205a6a4(1, 0);
     data_020bd31c->func_0205a6a4(2, 0);
-    struct Unk020bd31c *v2 = (struct Unk020bd31c *) data_020bd31c;
+    CPlayerGauge *v2 = data_020bd31c;
     s32 v4 = mUnk_18.mUnk_2b0;
-    v2->mUnk_1000.mUnk_638 = v4;
-    ((UnkStruct_0205aec4 *) &v2->mUnk_1c44)->func_0205b2d0(v4, 1);
+    v2->mUnk_1638 = v4;
+    v2->mUnk_1c44.func_0205b2d0(v4, 1);
     data_020bd31c->func_0205a2a8(mUnk_18.mUnk_2ac, 0);
-    struct Unk020bd31c *v6 = (struct Unk020bd31c *) data_020bd31c;
+    CPlayerGauge *v6 = data_020bd31c;
     v6->mUnk_1650 = mUnk_18.mUnk_2b8;
     func_0205a38c(data_020bd31c, mUnk_18.mUnk_2b4);
-    struct Unk020bd31c *v3 = (struct Unk020bd31c *) data_020bd31c;
-    v3->mUnk_1000.mUnk_618 = 0;
-    ((CPlayerGauge *) v3)->func_0205a3a4(1);
-    ((CPlayerGauge *) v3)->func_0205a828(1);
+    CPlayerGauge *v3 = data_020bd31c;
+    v3->mUnk_1618 = 0;
+    v3->func_0205a3a4(1);
+    v3->func_0205a828(1);
     data_020bd31c->func_0205a400(0x2000);
     func_ov003_02101bc8();
     func_ov003_02101c00();
-    func_ov003_0210be70((u8 *) &data_ov003_02126308);
+    func_ov003_0210be70(&data_ov003_02126308);
     for (u32 i = 0; i < 2; i++) {
         v5->func_0200e724(data_ov003_02119788[i], -1, 5, 0, 0, 0, 0, 0, 0);
     }
@@ -602,21 +605,21 @@ class CSkyState *CSkyContext::func_v6(s32 a1) {
         case 1:
             return &data_ov003_02125534;
         case 5:
-            return (CSkyState *) &data_ov003_02125870;
+            return &data_ov003_02125870;
         case 3:
             return &data_ov003_021255cc;
         case 4:
             mUnk_23b0->func_ov003_020d3a5c();
-            return (CSkyState *) &data_ov003_02125858;
+            return &data_ov003_02125858;
         case 2:
             mUnk_23b0->mUnk_1c = 0;
-            return (CSkyState *) &data_ov003_02125564;
+            return &data_ov003_02125564;
         case 6:
-            return (CSkyState *) &data_ov003_021258bc;
+            return &data_ov003_021258bc;
         case 7:
-            return (CSkyState *) &data_ov003_021258dc;
+            return &data_ov003_021258dc;
         case 8:
-            return (CSkyState *) &data_ov003_02126264;
+            return &data_ov003_02126264;
     }
     return 0;
 }
@@ -630,12 +633,11 @@ void CSkyContext::func_ov003_021019cc() {
     MI_CpuFill8(mUnk_2230, 0, 0x20);
 }
 
-struct Unk020b617c_52;
 
-struct Unk020b617c_52 *CStaffrollContext::func_ov003_021019e8(s32 a1) {
+struct Unk02009064 *CStaffrollContext::func_ov003_021019e8(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk020b617c_52 *v3;
+    struct Unk02009064 *v3;
 
     v1 = mUnk_2274;
     if (v1 < 8 && !mUnk_2278) {
@@ -646,11 +648,11 @@ struct Unk020b617c_52 *CStaffrollContext::func_ov003_021019e8(s32 a1) {
         }
         mUnk_2274 = mUnk_2274 + 1;
         mUnk_2254[v1] = a1;
-        v3 = (Unk020b617c_52 *) data_020aa770.func_0200910c(a1);
-        if (((Unk02009064 *) v3)->func_0200937c() == 1) {
+        v3 = data_020aa770.func_0200910c(a1);
+        if (v3->func_0200937c() == 1) {
             return v3;
         }
-        mUnk_2278 = (Unk02009064 *) v3;
+        mUnk_2278 = v3;
     }
     return 0;
 }

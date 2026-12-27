@@ -168,7 +168,7 @@ public:
     virtual void InitBase(s32 a1);
     void func_ov003_02101c74();
     void func_ov003_02101ce0();
-    struct Unk020b617c_52 *func_ov003_021019e8(s32 a1);
+    struct Unk02009064 *func_ov003_021019e8(s32 a1);
 
     /* 23d0 */ struct Unkov003_02119264 mUnk_23d0;
 };

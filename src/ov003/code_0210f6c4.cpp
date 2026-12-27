@@ -102,7 +102,7 @@ static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct Unko
 
 CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     CSkyEnemyObject *v1;
-    struct Unkov003_02100a38_2 *v2;
+    CSkyContext *v2;
     s32 v3;
     struct Unkov003_0210f810Y *v4;
     s32 v5;
@@ -118,8 +118,8 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
 
     v1 = (CSkyEnemyObject *) func_02012dd0(a1);
     if (v1) {
-        v2 = (*(Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
-        v1->func_ov003_0210a90c(&v2->mUnk_18.mUnk_274.mUnk_b7c, a2, a7, 5);
+        v2 = data_ov003_02123148;
+        v1->func_ov003_0210a90c(&v2->mUnk_e08, a2, a7, 5);
         v1->mUnk_1e8 = 0;
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x88 | 0x2000000;
         v1->func_v5(1, 0);
