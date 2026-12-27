@@ -152,11 +152,11 @@ void CFieldPlayerControl::AddTouchable() {
     gFieldTouchManage.Add(&mTouchable, TRUE);
 }
 
-u16 CFieldPlayerControl::func_v0(u16 keys) {
+u16 CFieldPlayerControl::GetWantedKeys(u16 keys) {
     return keys & 0x8f1;
 }
 
-u16 CFieldPlayerControl::func_v2(CFieldContext *context, u16 heldKeys) {
+u16 CFieldPlayerControl::OnKeyHeld(CFieldContext *context, u16 heldKeys) {
     s32 moveX;
     s32 hasDirection;
     s32 moveY;
@@ -189,7 +189,7 @@ u16 CFieldPlayerControl::func_v2(CFieldContext *context, u16 heldKeys) {
     return 0;
 }
 
-u16 CFieldPlayerControl::func_v1(CFieldContext *context, u16 pressedKeys) {
+u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
     if (context->mStateId == 1 && context->mNextStateId == 0) {
         if ((pressedKeys & 1) &&
             (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||

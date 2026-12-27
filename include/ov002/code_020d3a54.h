@@ -40,17 +40,17 @@ public:
 
 class IFieldButtonInputListener {
 public:
-    virtual u16 func_v0(u16 a1) = 0;
-    virtual u16 func_v1(CFieldContext *a1, u16 a2) {
+    virtual u16 GetWantedKeys(u16 a1) = 0;
+    virtual u16 OnKeyPressed(CFieldContext *a1, u16 a2) {
         return 0;
     }
-    virtual u16 func_v2(CFieldContext *a1, u16 a2) {
+    virtual u16 OnKeyHeld(CFieldContext *a1, u16 a2) {
         return 0;
     }
-    virtual u16 func_v3(CFieldContext *a1, u16 a2) {
+    virtual u16 OnKeyReleased(CFieldContext *a1, u16 a2) {
         return 0;
     }
-    virtual u16 func_v4(CFieldContext *a1, u16 a2) {
+    virtual u16 OnKeyRepeated(CFieldContext *a1, u16 a2) {
         return 0;
     }
 };

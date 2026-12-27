@@ -141,20 +141,20 @@ void FieldButtonManage::Update(CFieldContext *context) {
         for (buttonable = self->mListHead; buttonable && activeKeys != 0; buttonable = buttonable->mUnk_08) {
             listener = buttonable->mUnk_04;
             if (listener) {
-                wantedKeys = listener->func_v0(activeKeys);
+                wantedKeys = listener->GetWantedKeys(activeKeys);
                 if (wantedKeys != 0) {
                     if ((pressedKeys & wantedKeys) != 0) {
-                        pressedKeys &= ~listener->func_v1(context, pressedKeys);
+                        pressedKeys &= ~listener->OnKeyPressed(context, pressedKeys);
                     }
                     if ((downKeys & wantedKeys) != 0) {
-                        downKeys = (downKeys & ~listener->func_v2(context, downKeys));
+                        downKeys = (downKeys & ~listener->OnKeyHeld(context, downKeys));
                     }
                     if ((releasedKeys & wantedKeys) != 0) {
-                        listener->func_v3(context, downKeys);
+                        listener->OnKeyReleased(context, downKeys);
                         releasedKeys = releasedKeys & ~wantedKeys;
                     }
                     if ((repeatKeys & wantedKeys) != 0) {
-                        repeatKeys = (repeatKeys & ~listener->func_v4(context, downKeys));
+                        repeatKeys = (repeatKeys & ~listener->OnKeyRepeated(context, downKeys));
                     }
                 }
                 activeKeys = pressedKeys | downKeys | releasedKeys | repeatKeys;

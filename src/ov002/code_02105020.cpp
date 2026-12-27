@@ -123,11 +123,11 @@ s32 CFieldPlayerGauge::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-u16 CFieldPlayerGauge::func_v0(u16 a1) {
+u16 CFieldPlayerGauge::GetWantedKeys(u16 a1) {
     return 0x300;
 }
 
-u16 CFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
+u16 CFieldPlayerGauge::OnKeyPressed(CFieldContext *a1, u16 a2) {
     if (mState == PLAYER_GAUGE_STATE_SHOWN && func_ov002_021051b4_inline(a1)) {
         if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (a2 & 0x100)) {
             PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
@@ -147,14 +147,14 @@ u16 CFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 CFieldPlayerGauge::func_v2(CFieldContext *a1, u16 a2) {
+u16 CFieldPlayerGauge::OnKeyHeld(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 CFieldPlayerGauge::func_v3(CFieldContext *a1, u16 a2) {
+u16 CFieldPlayerGauge::OnKeyReleased(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 CFieldPlayerGauge::func_v4(CFieldContext *a1, u16 a2) {
+u16 CFieldPlayerGauge::OnKeyRepeated(CFieldContext *a1, u16 a2) {
     return 0;
 }

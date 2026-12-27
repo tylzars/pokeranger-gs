@@ -277,11 +277,11 @@ s32 CCommuFieldPlayerGauge::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-u16 CCommuFieldPlayerGauge::func_v0(u16 a1) {
+u16 CCommuFieldPlayerGauge::GetWantedKeys(u16 a1) {
     return a1 & 0x100;
 }
 
-u16 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::OnKeyPressed(CFieldContext *a1, u16 a2) {
     if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (a2 & 0x100)) {
         if (mButtonVariant == 0) {
             gCommuData.mUnk_1199 = 0;
@@ -294,14 +294,14 @@ u16 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 CCommuFieldPlayerGauge::func_v2(CFieldContext *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::OnKeyHeld(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 CCommuFieldPlayerGauge::func_v3(CFieldContext *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::OnKeyReleased(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 CCommuFieldPlayerGauge::func_v4(CFieldContext *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::OnKeyRepeated(CFieldContext *a1, u16 a2) {
     return 0;
 }

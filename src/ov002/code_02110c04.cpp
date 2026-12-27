@@ -44,11 +44,11 @@ s32 CCommuPlayerControl::UpdateMovement(CFieldContext *a1) {
     return CFieldPlayerControl::UpdateMovement(a1);
 }
 
-u16 CCommuPlayerControl::func_v0(u16 a1) {
+u16 CCommuPlayerControl::GetWantedKeys(u16 a1) {
     return a1 & 0xf0;
 }
 
-u16 CCommuPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
+u16 CCommuPlayerControl::OnKeyPressed(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
