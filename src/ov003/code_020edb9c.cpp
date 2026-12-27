@@ -1836,7 +1836,7 @@ s32 CCapturePokemon::func_ov003_020f235c(s32 a1, s32 a2, s32 a3) {
     return v2;
 }
 
-s32 Unkov003_020f24c0::func_ov003_020f24c0(s32 a1) {
+s32 CCapturePokemon::func_ov003_020f24c0(s32 a1) {
     if (mUnk_1ea == 0) {
         return 0;
     }

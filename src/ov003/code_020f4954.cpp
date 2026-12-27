@@ -73,26 +73,13 @@ s32 func_ov003_020f49f0(void *a0, Unkov003_020f49f0Z **a1, CCaptureCommandManage
 
 void CCapturePokemonState::func_v2() {}
 
-struct Unkov003_020f4a14 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ Unkov003_020f26f4 mUnk_0c;
-};
-
 struct Unkov003_020f4a14P {
     u16 x, y;
 };
 struct Unkov003_020f4a14Q {
     struct Unkov003_020f4a14P p, q;
 };
-void CCapturePokemon::func_ov003_020f4a14(Unkov003_020f4a14 *a1) {
+void CCapturePokemon::func_ov003_020f4a14(Unkov003_020d11d4D *a1) {
     s32 v1;
     s32 v2;
     s32 v3;

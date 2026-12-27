@@ -41,8 +41,19 @@ struct Unkov003_020d11d4C {
     /* 4 */ u8 mUnk_04[0x8];
 };
 
+union Unkov003_020f26f4 {
+    struct {
+        /* 0 */ s16 mUnk_00;
+        /* 2 */ s16 mUnk_02;
+        /* 4 */ s16 mUnk_04;
+        /* 6 */ s16 mUnk_06;
+    } mUnk_00;
+    /* 0 */ u16 mUnk_00_2[4];
+    /* 0 */ u8 mUnk_00_3[8];
+};
+
 struct Unkov003_020d11d4D {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ s16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 mUnk_06;
@@ -51,7 +62,7 @@ struct Unkov003_020d11d4D {
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c[0x8];
+    /* 0c */ union Unkov003_020f26f4 mUnk_0c;
 };
 
 class CCaptureCommandManageData {
