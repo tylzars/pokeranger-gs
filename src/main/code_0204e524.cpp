@@ -263,7 +263,7 @@ void UnkStruct_0204e5d0::func_0204ed38() {
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
+    const void *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -279,14 +279,14 @@ void UnkStruct_0204e5d0::func_0204ed38() {
             v4 = (v1 & 0x20) != 0;
             if (v4 != 0) {
                 mUnk_4c = 0;
-                v5 = (s32) mUnk_0c;
+                v5 = mUnk_0c;
             } else {
                 v6 = (v1 & 0x80) != 0;
                 if (v6 != 0) {
                     mUnk_4c = 0;
-                    v5 = (s32) data_020b874c.mUnk_1214;
+                    v5 = data_020b874c.mUnk_1214;
                 } else {
-                    v5 = (s32) data_020aa770.func_0200918c(0x1000112, mUnk_58);
+                    v5 = data_020aa770.func_0200918c(0x1000112, mUnk_58);
                     mUnk_4c = 0xb4;
                 }
             }
@@ -318,7 +318,7 @@ void UnkStruct_0204e5d0::func_0204ef0c(s32 a1) {
     mUnk_00 = (mUnk_00 & ~0x20) | 1;
 }
 
-void UnkStruct_0204e5d0::func_0204ef24(s32 a1) {
+void UnkStruct_0204e5d0::func_0204ef24(const void *a1) {
     s32 v1;
     s32 v2;
     s32 v3;

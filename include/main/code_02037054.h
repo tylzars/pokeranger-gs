@@ -161,7 +161,7 @@ public:
     /* 418 */ struct Unk020398bcC *mUnk_418;
     /* 41c */ struct Unk02037244X *mUnk_41c;
     /* 420 */ u8 pad_420[0x4];
-    /* 424 */ s32 mUnk_424;
+    /* 424 */ void *mUnk_424;
     /* 428 */ struct Unk020398bcC *mUnk_428;
     /* 42c */ u8 pad_42c[0xc];
     /* 438 */ struct Unk02037244X *mUnk_438;

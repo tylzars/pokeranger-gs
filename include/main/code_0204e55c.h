@@ -23,7 +23,7 @@ public:
     void func_0204ec14();
     void func_0204ed38();
     void func_0204ef0c(s32 a1);
-    void func_0204ef24(s32 a1);
+    void func_0204ef24(const void *a1);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;

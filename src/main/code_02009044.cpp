@@ -160,7 +160,7 @@ void Unk02009064::func_0200925c(s32 a1, struct Unk0200bb78 **a2) {
     }
     CBinaryFileLoadManage *v0 = data_020aa2d4;
     if (v0->mUnk_08 == 0) {
-        v0->func_v0(&mUnk_0c, a1, (s32) a2, 0);
+        v0->func_v0(&mUnk_0c, a1, a2, 0);
         mUnk_24 = (struct Unk02009354B *) mUnk_0c.mUnk_0c;
         for (u32 i = 0; i < mUnk_24->mUnk_04; i++) {
             mUnk_24->mUnk_08[i] += (s32) mUnk_24;
@@ -169,7 +169,7 @@ void Unk02009064::func_0200925c(s32 a1, struct Unk0200bb78 **a2) {
         mUnk_08 = 1;
         return;
     }
-    v0->func_v0(&mUnk_0c, a1, (s32) a2, 0);
+    v0->func_v0(&mUnk_0c, a1, a2, 0);
     mUnk_04 = a1;
     mUnk_08 = 0;
 }

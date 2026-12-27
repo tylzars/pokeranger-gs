@@ -56,7 +56,7 @@ public:
     CPokemonSkill();
     s32 func_02053fac();
     void func_02054900(s32 a1);
-    void func_02054710(class CActorEffectPokemonSkill *a1, void *a2);
+    void func_02054710(class CActorEffectPokemonSkill *a1, struct Unk020031ac *a2);
     void func_02054cbc(s32 a1);
     void func_02054830(CActorEffectPokemonSkill *a1);
     void func_02054fc4(s32 a1);

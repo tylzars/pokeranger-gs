@@ -486,7 +486,7 @@ void Unk0200a910::func_0200a894() {
 }
 
 void Unk0200a910::func_0200a8b8(void *a1, s32 a2, u8 *a3) {
-    data_020aa2d4->func_v0(a1, a2, (s32) a3, 0);
+    data_020aa2d4->func_v0(a1, a2, a3, 0);
 }
 
 void Unk0200a910::func_0200a8e0() {

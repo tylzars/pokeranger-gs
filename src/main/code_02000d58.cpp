@@ -88,13 +88,13 @@ s32 CHeap::func_02000e68(void *a1) {
 }
 
 s32 CHeap::func_02000e94() {
-    s32 v1;
+    NNSFndHeapHandle v1;
 
-    v1 = (s32) mUnk_04;
+    v1 = mUnk_04;
     if (v1 == 0) {
         return 0;
     }
-    return NNS_FndGetTotalFreeSizeForExpHeap((NNSFndHeapHandle) v1);
+    return NNS_FndGetTotalFreeSizeForExpHeap(v1);
 }
 
 s32 CHeap::func_02000eb0() {
@@ -102,17 +102,17 @@ s32 CHeap::func_02000eb0() {
 }
 
 s32 CHeap::func_02000eb8(s32 a1) {
-    s32 v1;
+    NNSFndHeapHandle v1;
 
-    v1 = (s32) mUnk_04;
+    v1 = mUnk_04;
     if (v1 == 0) {
         return 0;
     }
-    return NNS_FndSetGroupIDForExpHeap((NNSFndHeapHandle) v1, a1);
+    return NNS_FndSetGroupIDForExpHeap(v1, a1);
 }
 
 void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
-    return (void *) func_02000fb4(mUnk_1c, a1, a2);
+    return func_02000fb4(mUnk_1c, a1, a2);
 }
 
 s32 Unk020011cc::func_02000ef8(void *a1) {
@@ -157,14 +157,14 @@ s32 Unk020011cc::func_02000f98(s32 a1) {
     return v1->func_02000dec();
 }
 
-s32 Unk020011cc::func_02000fb4(s32 a1, s32 a2, s32 a3) {
+void *Unk020011cc::func_02000fb4(s32 a1, s32 a2, s32 a3) {
     CHeap *v1;
-    s32 v2;
+    void *v2;
 
     v1 = func_0200104c(a1);
     v2 = 0;
     if (v1) {
-        v2 = (s32) v1->func_v1(a2, a3);
+        v2 = v1->func_v1(a2, a3);
     }
     return v2;
 }

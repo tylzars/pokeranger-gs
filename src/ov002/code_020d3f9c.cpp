@@ -1900,7 +1900,7 @@ void CFieldContext::func_ov002_020d85e8(s32 a1) {
     mUnk_22b0 = a1;
     v1 = data_020aa2d4;
     v2 = data_020bd3f4.func_0205f364(a1);
-    v1->func_v0(&mUnk_1fd0, v2->mUnk_02 + 0x47d, (s32) mUnk_2370, 0);
+    v1->func_v0(&mUnk_1fd0, v2->mUnk_02 + 0x47d, mUnk_2370, 0);
     mUnk_2378->func_0200925c(v2->mUnk_03 + 0x1000003, mUnk_2374);
     data_020aa770.func_0200916c(mUnk_2378);
     mUnk_2188 = v2->mUnk_03 + 0x1000003;

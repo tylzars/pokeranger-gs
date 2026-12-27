@@ -233,7 +233,7 @@ public:
     ~CBinaryFileLoadManage();
     void func_0200236c();
     void func_02002ea4();
-    virtual s32 func_v0(void *a1, s32 a2, s32 a3, s32 a4);
+    virtual s32 func_v0(void *a1, s32 a2, void *a3, s32 a4);
     virtual s32 func_v1();
     virtual s32 func_v2();
     void func_02002218();
@@ -246,8 +246,8 @@ public:
     s32 func_02002254(u32 a1, char *a2, s32 a3);
     void func_02002800(class CBinaryFile *a1);
     s32 func_020029a0(s32 a1);
-    s32 func_020023ac(class CBinaryFile *a1, u32 a2, s32 a3, s32 a4);
-    s32 func_020029bc(s32 a1, s32 a2, s32 a3);
+    s32 func_020023ac(class CBinaryFile *a1, u32 a2, void *a3, s32 a4);
+    s32 func_020029bc(FSFile *a1, void *a2, s32 a3);
 
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ s32 mUnk_08;
@@ -258,7 +258,7 @@ public:
     /* 0424 */ s32 mUnk_424;
     /* 0428 */ s32 mUnk_428;
     /* 042c */ s32 mUnk_42c;
-    /* 0430 */ s32 mUnk_430;
+    /* 0430 */ u8 *mUnk_430;
     /* 0434 */ struct Unk02002ea8Z mUnk_434;
     /* 0668 */ u16 mUnk_668;
     /* 066a */ u16 mUnk_66a;

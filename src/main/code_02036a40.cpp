@@ -85,7 +85,6 @@ void CEnvEffectPrimTriSurfaceWater::func_v19() {
 }
 
 void CEnvEffectPrimTriSurfaceWater::func_v3(IDrawableListener *a1) {
-    s32 a0 = (s32) this;
     CEnvEffectPrimTri::func_v3(a1);
 }
 

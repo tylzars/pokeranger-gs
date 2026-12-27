@@ -118,7 +118,6 @@ s32 CEnvEffectFilter::func_v2(s32 a1, struct Unk020031ac *a2) {
 }
 
 void CEnvEffectFilter::func_v3(IDrawableListener *a1) {
-    s32 a0 = (s32) this;
     CEnvEffectFilterBase::func_v3(a1);
 }
 

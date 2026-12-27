@@ -619,7 +619,7 @@ struct UnkStruct_0203f8b4 {
     s32 func_0203f8b4(s32 a1);
     s32 func_0203f8f4();
     void func_0203fa74();
-    class CMapPlacementDataLayerBase *func_0203fb18(s32 a1);
+    class CMapPlacementDataLayerBase *func_0203fb18(u8 *a1);
     void *func_0203fdd8(s32 a1);
 
     /* 00 */ s32 mUnk_00;

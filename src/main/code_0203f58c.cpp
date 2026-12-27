@@ -164,7 +164,7 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
     s32 v3;
     void *v2;
     s32 v4;
-    s32 v7;
+    u8 *v7;
     s32 v8;
     s32 v9;
     NNSFndArchive b212;
@@ -179,11 +179,11 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
                 v2 = 0;
                 v3 = b212.mFatData->mNumFiles;
                 for (v4 = 0; v4 < v3; v4++) {
-                    v7 = (s32) NNS_FndGetArchiveFileByIndex(&b212, v4);
+                    v7 = (u8 *) NNS_FndGetArchiveFileByIndex(&b212, v4);
                     if (v7 != 0) {
-                        MIi_CpuCopyFast((void *) v7, (&b0), 4);
+                        MIi_CpuCopyFast(v7, (&b0), 4);
                         if (b0 == 0x52594c) {
-                            v2 = (void *) (v7 + 4);
+                            v2 = v7 + 4;
                         }
                     }
                 }
@@ -195,7 +195,7 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
                             mUnk_04 = new class CMapPlacementDataLayerBase *[v8];
                             v9 = 0;
                             for (; v9 < mUnk_08; v9++) {
-                                mUnk_04[v9] = func_0203fb18((s32) NNS_FndGetArchiveFileByIndex(&b4, v9));
+                                mUnk_04[v9] = func_0203fb18((u8 *) NNS_FndGetArchiveFileByIndex(&b4, v9));
                             }
                             ArchiveUnload(&b4.mFsArchive);
                         }
@@ -235,7 +235,7 @@ void UnkStruct_0203f8b4::func_0203fa74() {
     mUnk_00 = 0;
 }
 
-class CMapPlacementDataLayerBase *UnkStruct_0203f8b4::func_0203fb18(s32 a1) {
+class CMapPlacementDataLayerBase *UnkStruct_0203f8b4::func_0203fb18(u8 *a1) {
     class CMapPlacementDataLayerBase *v1;
     s32 v2;
     class CMapPlacementDataLayerBase *v3;
@@ -251,53 +251,53 @@ class CMapPlacementDataLayerBase *UnkStruct_0203f8b4::func_0203fb18(s32 a1) {
 
     v1 = 0;
     if (a1 != 0) {
-        MIi_CpuCopyFast((void *) a1, &b0, 4);
+        MIi_CpuCopyFast(a1, &b0, 4);
         v2 = b0;
         switch (v2) {
             case 2:
                 v1 = new CMapPlacementDataLayerNpc;
                 v3 = v1;
-                v3->func_v3((u8 *) (a1 + 4));
+                v3->func_v3(a1 + 4);
                 break;
             case 1:
                 v1 = new CMapPlacementDataLayerEnemy;
                 v4 = v1;
-                v4->func_v3((u8 *) (a1 + 4));
+                v4->func_v3(a1 + 4);
                 break;
             case 3:
                 v1 = new CMapPlacementDataLayerObject;
                 v5 = v1;
-                v5->func_v3((u8 *) (a1 + 4));
+                v5->func_v3(a1 + 4);
                 break;
             case 4:
                 v1 = new CMapPlacementDataLayerEventRect;
                 v6 = v1;
-                v6->func_v3((u8 *) (a1 + 4));
+                v6->func_v3(a1 + 4);
                 break;
             case 5:
                 v1 = new CMapPlacementDataLayerStartPoint;
                 v7 = v1;
-                v7->func_v3((u8 *) (a1 + 4));
+                v7->func_v3(a1 + 4);
                 break;
             case 6:
                 v1 = new CMapPlacementDataLayerRunawayPoint;
                 v9 = v1;
-                v9->func_v3((u8 *) (a1 + 4));
+                v9->func_v3(a1 + 4);
                 break;
             case 9:
                 v1 = new CMapPlacementDataLayerWallAttribute;
                 v10 = v1;
-                v10->func_v3((u8 *) (a1 + 4));
+                v10->func_v3(a1 + 4);
                 break;
             case 8:
                 v1 = new CMapPlacementDataLayerFloorAttribute;
                 v11 = v1;
-                v11->func_v3((u8 *) (a1 + 4));
+                v11->func_v3(a1 + 4);
                 break;
             case 0xa:
                 v1 = new CMapPlacementDataLayerShadow;
                 v12 = v1;
-                v12->func_v3((u8 *) (a1 + 4));
+                v12->func_v3(a1 + 4);
                 break;
         }
     }

@@ -188,8 +188,8 @@ struct Unk0201ccccZ {
 void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     UnkStruct_0201c520 *a0 = this;
     COBJText *v1;
-    s32 v3;
-    s32 v5;
+    const char *v3;
+    const char *v5;
     s32 v6;
 
     a0->mUnk_3d0 = 0;
@@ -220,15 +220,15 @@ void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
                 break;
         }
     }
-    v3 = (s32) data_020aa770.func_0200918c(a1, a2);
+    v3 = data_020aa770.func_0200918c(a1, a2);
     struct Unk0201ccccZ spc = {4, 4, 4, 156, 172, 156};
     a0->mUnk_50.func_02007228(a0->mUnk_3b0, 8, spc.mUnk_00[a0->mUnk_3b4][a0->mUnk_3b0]);
     if (a0->mUnk_3c4 == 1) {
         v1 = &a0->mUnk_00;
         v1->func_v7(0, 0);
         a0->mUnk_00.func_02007228(0, 8, 0x8a);
-        v5 = (s32) data_020aa770.func_0200918c(a0->mUnk_48, a0->mUnk_4c);
-        v1->func_v3(0, 0x24, 0, 1, (const void *) v5, 1);
+        v5 = data_020aa770.func_0200918c(a0->mUnk_48, a0->mUnk_4c);
+        v1->func_v3(0, 0x24, 0, 1, v5, 1);
     } else {
         a0->mUnk_00.func_02007228(0, 8, 0xc0);
     }

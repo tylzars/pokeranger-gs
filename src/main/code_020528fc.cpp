@@ -1021,7 +1021,7 @@ s32 func_02054708(struct Unk02054708 *a0) {
     return a0->mUnk_85;
 }
 
-void CPokemonSkill::func_02054710(CActorEffectPokemonSkill *a1, void *a2) {
+void CPokemonSkill::func_02054710(CActorEffectPokemonSkill *a1, Unk020031ac *a2) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -1050,12 +1050,12 @@ void CPokemonSkill::func_02054710(CActorEffectPokemonSkill *a1, void *a2) {
     mUnk_19 |= 1;
     mUnk_6c = v3;
     if (a2) {
-        v3 = (s32) mUnk_184;
-        if (v3 != 0) {
-            v4 = ((struct Unk02055da8C *) v3)->mUnk_12;
+        struct Unk02055da8C *entry = mUnk_184;
+        if (entry != 0) {
+            v4 = entry->mUnk_12;
             if (v4 != 0) {
                 v5 = &mUnk_1a0;
-                v5->func_v9(((Unk020031ac *) a2)->mUnk_00, ((Unk020031ac *) a2)->mUnk_04);
+                v5->func_v9(a2->mUnk_00, a2->mUnk_04);
                 v6 = &mUnk_1a0;
                 v6->func_v22(0, 0xa, 0);
             }
