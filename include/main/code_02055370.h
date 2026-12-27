@@ -27,4 +27,4 @@ struct Unk02055da8C {
     /* 23 */ u8 mUnk_23;
 };
 
-s32 func_02055e38(class CPokemonSkill *a0);
+s32 func_02055e38(CPokemonSkill *a0);
