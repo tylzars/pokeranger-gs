@@ -36,10 +36,7 @@
 
 typedef s32 (*FN)(...);
 
-const u8 data_0209bff8[4] = {1, 0, 0, 0};
-const u8 data_0209bffc[2] = {0, 0};
-const u8 data_0209bffe[2] = {0x80, 0};
-const u8 data_0209c000[12] = {0, 0x10, 2, 0, 0, 0, 0, 0x10, 0xc0, 0xff, 0, 0};
+const struct Unk0209bf7c data_0209bff8[2] = {{1, 0, 0, 0x80, 0x1000}, {2, 0, 0x1000, -0x40, 0}};
 
 CEnvEffectStormEdge::CEnvEffectStormEdge() {
     mUnk_70 = 0;
@@ -212,24 +209,19 @@ void CEnvEffectStormEdge::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-extern const u8 data_0209bff8[];
-extern const u8 data_0209bffc[];
-extern const u8 data_0209bffe[];
-extern const u8 data_0209c000[];
-
 void CEnvEffectStormEdge::func_0202ed8c(s32 a1, struct Unk0202ed8c *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = *(u16 *) (data_0209bff8 + a1 * 0xa);
+    v1 = data_0209bff8[a1].mUnk_00;
     a2->mUnk_00 = a1;
-    v2 = *(s16 *) (data_0209bffc + a1 * 0xa);
+    v2 = data_0209bff8[a1].mUnk_04;
     a2->mUnk_01 = v1;
-    v3 = *(s16 *) (data_0209bffe + a1 * 0xa);
+    v3 = data_0209bff8[a1].mUnk_06;
     a2->mUnk_08 = v2;
-    v4 = *(s16 *) (data_0209c000 + a1 * 0xa);
+    v4 = data_0209bff8[a1].mUnk_08;
     a2->mUnk_0a = v3;
     a2->mUnk_06 = v4;
 }

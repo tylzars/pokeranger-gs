@@ -10171,3 +10171,6 @@ alias _ZN15CCaptureContext19func_ov003_020d40e0Ev _Z19func_ov003_020d40e0P15CCap
 alias data_ov004_022ef38c data_ov004_022ef388 4
 alias data_ov004_022ef3bc data_ov004_022ef388 0x34
 alias data_ov004_022af554 gEditKeyboardRowTextAreaSize 60
+# The list of memory blocks that BuildInfo points at: in the image it follows the static data, one 12-byte entry per block. The .bss lies over it.
+alias data_020aa880 data_020aa7d4 0xac
+alias data_020aa898 data_020aa7d4 0xc4

@@ -34,20 +34,11 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-const u8 data_0209bf76[1] = {0};
-const u8 data_0209bf75[1] = {0x50};
-const u8 data_0209bf74[1] = {0};
-const u8 data_0209bf77[5] = {0, 0, 0x28, 1, 1};
-const u8 data_0209bf90[32] = {0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff,
-                              0xff, 0xfb, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xe5, 0xff,
-                              0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xfb, 0xff, 0xff, 0xff};
-const u8 data_0209bfb0[32] = {0,    2, 0, 0, 0,    2, 0, 0, 0,    2, 0, 0, 0x99, 3, 0, 0,
-                              0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x99, 3, 0, 0};
-const u8 data_0209bfd8[4] = {0, 0xa, 0, 0};
-const u8 data_0209bfd0[4] = {0, 0xa, 0, 0};
-const u8 data_0209bfdc[4] = {0x1b, 0, 0, 0};
-const u8 data_0209bf7c[4] = {1, 0, 0, 0};
-const u8 data_0209bfe0[24] = {0, 0, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0x1b, 0, 0, 0, 0, 0, 0, 0};
+const struct Unk0209bf74 data_0209bf74[2] = {{0, 0x50, 0, 0}, {0, 0x28, 1, 1}};
+const struct Unk0209bf7c data_0209bf7c[2] = {{1, 0, 0, 0x80, 0xaaa}, {2, 0, 0xaaa, -0x200, 0}};
+const struct UnkS32x4 data_0209bf90[2] = {{-0xc, -0xc, -0xc, -5}, {-0x1b, -0x1b, -0x1b, -5}};
+const struct Unk0209bfb0 data_0209bfb0[2] = {{0x200, 0x200, 0x200, 0x399}, {0x866, 0x866, 0x866, 0x399}};
+const struct Unk0209bfd0 data_0209bfd0[2] = {{0xa00, 0xa00, 0xa00, 0x1b, 0}, {0x1000, 0x1000, 0x1000, 0x1b, 0}};
 
 // non-matching: sched
 CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
@@ -353,50 +344,23 @@ void CEnvEffectStormSmoke::func_v20() {
     mUnk_74 = 0x3c;
 }
 
-extern const u8 data_0209bf74[];
-extern const u8 data_0209bf75[];
-extern const u8 data_0209bf76[];
-extern const u8 data_0209bf77[];
-extern const u8 data_0209bf90[];
-extern const u8 data_0209bfb0[];
-extern const u8 data_0209bfd0[];
-extern const u8 data_0209bfd4[];
-extern const u8 data_0209bfd8[];
-extern const u8 data_0209bfdc[];
-extern const u8 data_0209bfe0[];
-
-struct Unk0202e3fcWord {
-    s32 mUnk_00;
-    s32 pad_04[4];
-};
-
-struct Unk0202e3fcByte {
-    u8 mUnk_00;
-    u8 pad_01[3];
-};
-
 void CEnvEffectStormSmoke::func_0202e3fc(s32 a1, struct Unk0203068c *a2, s32 a3) {
-    u8 v1 = ((struct Unk0202e3fcByte *) data_0209bf74)[a1].mUnk_00;
-    u8 v2 = ((struct Unk0202e3fcByte *) data_0209bf75)[a1].mUnk_00;
+    u8 v1 = data_0209bf74[a1].mUnk_00;
+    u8 v2 = data_0209bf74[a1].mUnk_01;
     a2->mUnk_00 = a1;
     a2->mUnk_01 = v1;
     a2->mUnk_03 = v2;
     a2->mUnk_02 = 0;
     if (a3 == 1) {
-        a2->mUnk_0c = ((struct Unk0202e3fcWord *) data_0209bfd0)[a1].mUnk_00;
-        a2->mUnk_10 = ((struct Unk0202e3fcWord *) data_0209bfd4)[a1].mUnk_00;
-        a2->mUnk_14 = ((struct Unk0202e3fcWord *) data_0209bfd8)[a1].mUnk_00;
+        a2->mUnk_0c = data_0209bfd0[a1].mUnk_00;
+        a2->mUnk_10 = data_0209bfd0[a1].mUnk_04;
+        a2->mUnk_14 = data_0209bfd0[a1].mUnk_08;
     }
-    a2->mUnk_18 = ((struct Unk0202e3fcWord *) data_0209bfdc)[a1].mUnk_00;
-    a2->mUnk_1c = ((struct Unk0202e3fcWord *) data_0209bfe0)[a1].mUnk_00;
-    a2->mUnk_04 = (struct UnkS32x4 *) &data_0209bf90[((struct Unk0202e3fcByte *) data_0209bf76)[a1].mUnk_00 << 4];
-    a2->mUnk_08 = (struct Unk0209bfb0 *) &data_0209bfb0[((struct Unk0202e3fcByte *) data_0209bf77)[a1].mUnk_00 << 4];
+    a2->mUnk_18 = data_0209bfd0[a1].mUnk_0c;
+    a2->mUnk_1c = data_0209bfd0[a1].mUnk_10;
+    a2->mUnk_04 = (struct UnkS32x4 *) &data_0209bf90[data_0209bf74[a1].mUnk_02];
+    a2->mUnk_08 = (struct Unk0209bfb0 *) &data_0209bfb0[data_0209bf74[a1].mUnk_03];
 }
-
-const u8 data_0209bfd4[4] = {0, 0xa, 0, 0};
-const u8 data_0209bf80[2] = {0, 0};
-const u8 data_0209bf82[2] = {0x80, 0};
-const u8 data_0209bf84[12] = {0xaa, 0xa, 2, 0, 0, 0, 0xaa, 0xa, 0, 0xfe, 0, 0};
 
 s32 CEnvEffectBase::func_0202e4d0(struct Unk0203068c *a1) {
     s32 v1;
@@ -496,24 +460,19 @@ s32 CEnvEffectBase::func_0202e4d0(struct Unk0203068c *a1) {
     return v1;
 }
 
-extern const u8 data_0209bf7c[];
-extern const u8 data_0209bf80[];
-extern const u8 data_0209bf82[];
-extern const u8 data_0209bf84[];
-
 void CEnvEffectStormSmoke::func_0202e69c(s32 a1, struct Unk0202ed8c *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = *(u16 *) (data_0209bf7c + a1 * 0xa);
+    v1 = data_0209bf7c[a1].mUnk_00;
     a2->mUnk_00 = a1;
-    v2 = *(s16 *) (data_0209bf80 + a1 * 0xa);
+    v2 = data_0209bf7c[a1].mUnk_04;
     a2->mUnk_01 = v1;
-    v3 = *(s16 *) (data_0209bf82 + a1 * 0xa);
+    v3 = data_0209bf7c[a1].mUnk_06;
     a2->mUnk_08 = v2;
-    v4 = *(s16 *) (data_0209bf84 + a1 * 0xa);
+    v4 = data_0209bf7c[a1].mUnk_08;
     a2->mUnk_0a = v3;
     a2->mUnk_06 = v4;
 }

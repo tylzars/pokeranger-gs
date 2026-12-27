@@ -4736,8 +4736,8 @@ _Z9ExitBySwii kind:function(arm,size=0xc) addr:0x02095618
 @EX@020954ac kind:data(word[3]) addr:0x020959c8
 @EX@0209556c kind:data(word[3]) addr:0x020959d4
 @EX@02095618 kind:data(word[3]) addr:0x020959e0
-__sinit_020959ec kind:function(arm,size=0x24) addr:0x020959ec
-__sinit_02095a10 kind:function(arm,size=0x48) addr:0x02095a10
+__sinit_code_02000ba0.cpp kind:function(arm,size=0x24) addr:0x020959ec
+__sinit_code_020010ec.cpp kind:function(arm,size=0x48) addr:0x02095a10
 __sinit_code_02001420.cpp kind:function(arm,size=0x2c) addr:0x02095a58 local
 __sinit_code_020014bc.cpp kind:function(arm,size=0x2c) addr:0x02095a84 local
 __sinit_code_02001de8.cpp kind:function(arm,size=0x2c) addr:0x02095ab0 local
@@ -4836,25 +4836,12 @@ data_0209bee4 kind:data(any) addr:0x0209bee4 local
 data_0209bf10 kind:data(any) addr:0x0209bf10 local
 data_0209bf3c kind:data(any) addr:0x0209bf3c local
 data_0209bf68 kind:data(byte[10]) addr:0x0209bf68 local
-data_0209bf74 kind:data(any) addr:0x0209bf74
-data_0209bf75 kind:data(any) addr:0x0209bf75
-data_0209bf76 kind:data(any) addr:0x0209bf76
-data_0209bf77 kind:data(any) addr:0x0209bf77
-data_0209bf7c kind:data(any) addr:0x0209bf7c
-data_0209bf80 kind:data(any) addr:0x0209bf80
-data_0209bf82 kind:data(any) addr:0x0209bf82
-data_0209bf84 kind:data(any) addr:0x0209bf84
-data_0209bf90 kind:data(any) addr:0x0209bf90
-data_0209bfb0 kind:data(any) addr:0x0209bfb0
-data_0209bfd0 kind:data(any) addr:0x0209bfd0
-data_0209bfd4 kind:data(any) addr:0x0209bfd4
-data_0209bfd8 kind:data(any) addr:0x0209bfd8
-data_0209bfdc kind:data(any) addr:0x0209bfdc
-data_0209bfe0 kind:data(any) addr:0x0209bfe0
-data_0209bff8 kind:data(any) addr:0x0209bff8
-data_0209bffc kind:data(any) addr:0x0209bffc
-data_0209bffe kind:data(any) addr:0x0209bffe
-data_0209c000 kind:data(any) addr:0x0209c000
+data_0209bf74 kind:data(any) addr:0x0209bf74 local
+data_0209bf7c kind:data(any) addr:0x0209bf7c local
+data_0209bf90 kind:data(any) addr:0x0209bf90 local
+data_0209bfb0 kind:data(any) addr:0x0209bfb0 local
+data_0209bfd0 kind:data(any) addr:0x0209bfd0 local
+data_0209bff8 kind:data(any) addr:0x0209bff8 local
 data_0209c00c kind:data(any) addr:0x0209c00c
 data_0209c01c kind:data(byte[10]) addr:0x0209c01c
 data_0209c026 kind:data(any) addr:0x0209c026
@@ -4947,8 +4934,8 @@ data_020a1954 kind:data(any) addr:0x020a1954
 data_020a196c kind:data(any) addr:0x020a196c
 data_020a19ec kind:data(any) addr:0x020a19ec
 data_020a1a6c kind:data(any) addr:0x020a1a6c
-.p__sinit_020959ec kind:data(word) addr:0x020a1b6c
-.p__sinit_02095a10 kind:data(word) addr:0x020a1b70
+.p__sinit_code_02000ba0.cpp kind:data(word) addr:0x020a1b6c
+.p__sinit_code_020010ec.cpp kind:data(word) addr:0x020a1b70
 .p__sinit_code_02001420.cpp kind:data(word) addr:0x020a1b74 local
 .p__sinit_code_020014bc.cpp kind:data(word) addr:0x020a1b78 local
 .p__sinit_code_02001de8.cpp kind:data(word) addr:0x020a1b7c local
@@ -5003,10 +4990,10 @@ data_020a1a6c kind:data(any) addr:0x020a1a6c
 .p__sinit_code_02062d28.cpp kind:data(word) addr:0x020a1c40 local
 .p__sinit_code_02064f0c.cpp kind:data(word) addr:0x020a1c44 local
 data_020a1c60 kind:data(any) addr:0x020a1c60
-@3291 kind:data(byte[13]) addr:0x020a1c6c local
-@3292 kind:data(byte[17]) addr:0x020a1c7c local
-@3326 kind:data(byte[5]) addr:0x020a1c90 local
-_ZTS5CHeap kind:data(any) addr:0x020a1c98
+@3336 kind:data(byte[13]) addr:0x020a1c6c local
+@3337 kind:data(byte[17]) addr:0x020a1c7c local
+@3360 kind:data(byte[5]) addr:0x020a1c90 local
+_ZTS5CHeap kind:data(byte[7]) addr:0x020a1c98
 _ZTI5CHeap kind:data(any) addr:0x020a1ca0
 _ZTS6CHeapP kind:data(any) addr:0x020a1ca8
 _ZTI6CHeapP kind:data(any) addr:0x020a1cb0
@@ -5807,7 +5794,7 @@ _ZTSN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020aa054
 data_020aa07c kind:data(any) addr:0x020aa07c
 data_020aa084 kind:data(any) addr:0x020aa084
 data_020aa0a0 kind:bss(size=0x1c) addr:0x020aa0a0
-@3363 kind:bss addr:0x020aa0bc local
+@3291 kind:bss addr:0x020aa0bc local
 data_020aa0c8 kind:bss(size=0x20) addr:0x020aa0c8
 @3405 kind:bss addr:0x020aa0e8 local
 gChapterProgress kind:bss(size=0x98) addr:0x020aa0f4

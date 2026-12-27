@@ -111,8 +111,6 @@ s32 CHeap::func_02000eb8(s32 a1) {
     return NNS_FndSetGroupIDForExpHeap((NNSFndHeapHandle) v1, a1);
 }
 
-Unk020011cc data_020aa0c8;
-
 void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
     return (void *) func_02000fb4(mUnk_1c, a1, a2);
 }
@@ -234,37 +232,4 @@ void *CHeapP::func_v1(s32 a1, s32 a2) {
     v1 = CHeap::func_v1(a1, a2);
     CHeap::func_v1(0x40, a2);
     return v1;
-}
-
-void *func_020010ec(s32 a0, s32 a1) {
-    data_020aa0c8.func_02001018(data_020aa0c8.mUnk_1c);
-    return data_020aa0c8.func_02000edc(a0, a1);
-}
-
-void func_02001124(void *a0) {
-    data_020aa0c8.func_02000ef8(a0);
-}
-
-void func_0200113c(s32 a0) {
-    data_020aa0c8.func_02000ff0(a0);
-}
-
-s32 func_02001154(void) {
-    return data_020aa0c8.mUnk_1c;
-}
-
-void *operator new(unsigned long a0) {
-    return data_020aa0c8.func_02000edc(a0, 4);
-}
-
-void *operator new[](unsigned long a0) {
-    return data_020aa0c8.func_02000edc(a0, 4);
-}
-
-void operator delete(void *a0) throw() {
-    data_020aa0c8.func_02000ef8(a0);
-}
-
-void operator delete[](void *a0) throw() {
-    data_020aa0c8.func_02000ef8(a0);
 }

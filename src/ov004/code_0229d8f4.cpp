@@ -22,7 +22,7 @@ CPSConfig SOCLiCPSConfig;
 const SOCLConfig *SOCLiConfigPtr;
 
 s32 SOCL_Startup(struct SOCLConfig *config) {
-    OSi_ReferSymbol(BuildInfo.mWifi + 0xc);
+    OSi_ReferSymbol(BuildInfo.mWifi);
     if (SOCLiConfigPtr != NULL) {
         return 0;
     }

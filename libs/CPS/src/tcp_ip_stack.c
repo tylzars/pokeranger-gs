@@ -121,7 +121,7 @@ u32 default_link_is_on(void) {
 }
 
 void CPS_Startup(CPSConfig *config) {
-    OSi_ReferSymbol(BuildInfo.mSsl + 0xc);
+    OSi_ReferSymbol(BuildInfo.mCps);
     if (config->mRandomSeed != 0) {
         MATH_InitRand32(&data_ov004_022f2ce4, config->mRandomSeed);
     } else {

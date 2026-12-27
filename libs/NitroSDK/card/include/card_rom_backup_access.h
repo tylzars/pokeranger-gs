@@ -22,15 +22,21 @@ typedef enum RomAccessResult {
 } RomAccessResult;
 
 typedef struct BuildInfoLayout {
-    // Start and end of the block list, the source of the copied words, then the start of the range of words to clear
-    // and its end.
-    void *mWords[9];
-    char mBackup[24];
-    char mDwc[52];
-    char mWifi[40];
-    char mSsl[24];
-    char mCps[1028];
-} BuildInfoLayout;
+    /* 00 */ void *mAutoloadListStart;
+    /* 04 */ void *mAutoloadListEnd;
+    /* 08 */ void *mAutoloadSource;
+    /* 0c */ void *mBssStart;
+    /* 10 */ void *mBssEnd;
+    /* 14 */ void *mCompressedEnd;
+    /* 18 */ u32 mVersion;
+    /* 1c */ u32 mUnk_1c;
+    /* 20 */ u32 mUnk_20;
+    /* 24 */ char mBackup[0x18];
+    /* 3c */ char mDwc[0x40];
+    /* 7c */ char mWifi[0x28];
+    /* a4 */ char mCps[0x18];
+    /* bc */ char mSsl[0x18];
+} BuildInfoLayout; /* 0xd4 */
 
 extern BuildInfoLayout BuildInfo;
 

@@ -23,6 +23,30 @@ struct Unk0202ed8c {
     /* a */ s16 mUnk_0a;
 };
 
+// One row for each kind, with the values that Unk0202ed8c is filled with.
+struct Unk0209bf7c {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
+    /* 6 */ s16 mUnk_06;
+    /* 8 */ s16 mUnk_08;
+};
+
+struct Unk0209bf74 {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u8 mUnk_02;
+    /* 3 */ u8 mUnk_03;
+};
+
+struct Unk0209bfd0 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
 struct Unk0202da6cB {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u16 mUnk_04;
@@ -68,7 +92,7 @@ struct Unk0202dbbc {
 struct Unk0209bfb0 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x4];
+    /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };
 

@@ -62,8 +62,6 @@
 #include "ov003/code_020d68d4.h"
 #include "ov003/code_021198c8.h"
 
-CSkyNormalState data_ov003_02125534;
-
 u8 data_ov003_0211cd98[5] = "init";
 u8 data_ov003_0211cda0[5] = "main";
 
@@ -104,52 +102,3 @@ s32 Unkov003_0210566c::func_ov003_02105838() {
     mUnk_254 = v2;
     return v2;
 }
-
-CSkyNormalState::CSkyNormalState() {}
-
-void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
-    CSkyNormalState *a0 = this;
-    CStaffrollContext *a1 = param_1;
-    class UnkStruct_020b617c *v1;
-
-    a0->mUnk_08.func_ov003_0210e2d0(a1);
-    a1->mUnk_128c.func_ov003_02114a94();
-    data_ov003_02126550.func_ov003_0211671c();
-    v1 = &data_020b617c;
-    if (a1->mUnk_18.mUnk_2ac > 0 && v1->func_02021c7c(0x1b) == 0) {
-        v1->func_020219e4(0x1c);
-        v1->func_02021b1c(0x1b, 0);
-    }
-    if ((a1->mUnk_e48 & 0x200) == 0) {
-        v1->func_02021c8c();
-        v1->func_02021d6c(0x1a9);
-        v1->func_02021e8c();
-    }
-    a1->mUnk_e48 = a1->mUnk_e48 & ~0x200;
-    a0->mUnk_04 = 0;
-}
-
-void CSkyNormalState::Proc(CSkyContext *param_1, s32 a2) {
-    CSkyContext *a1 = param_1;
-    switch (mUnk_04) {
-        case 0:
-            a1->mUnk_222c = 0x8000ffff;
-            mUnk_04 = 1;
-        case 1:
-            if (a1->mUnk_1fd0.func_ov003_02105838() == 2) {
-                a1->mUnk_e44 = 6;
-            }
-            break;
-    }
-    a1->mUnk_e54->mUnk_18 = *(s32 *) ((u8 *) a1 + 0x274) * 5 + 0x199;
-    mUnk_08.func_v0(a1);
-
-    struct Vec3 b0 = *(Vec3 *) &data_ov003_02122cd8[0].mUnk_58.x;
-    data_020b6468.func_02026408(5, (u16) b0.x, -1);
-    data_020b6468.func_02026428(5, (u16) b0.y, -1);
-    data_020b6468.func_02026448(5, (u16) b0.z, -1);
-}
-
-void CSkyNormalState::func_v5(CSkyContext *a1) {}
-
-void CSkyNormalState::func_v3() {}

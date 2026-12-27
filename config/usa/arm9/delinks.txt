@@ -40,7 +40,12 @@ src/main/cp15_init.s:
 // provisional: file name and boundaries
 src/main/code_02000b98.cpp:
     complete
-    .text       start:0x02000b98 end:0x02000d58
+    .text       start:0x02000b98 end:0x02000ba0
+
+// provisional: file name and boundaries
+src/main/code_02000ba0.cpp:
+    complete
+    .text       start:0x02000ba0 end:0x02000d58
     .init       start:0x020959ec end:0x02095a10
     .ctor       start:0x020a1b6c end:0x020a1b70
     .data       start:0x020a1c60 end:0x020a1c98
@@ -48,7 +53,14 @@ src/main/code_02000b98.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02000d58.cpp:
-    .text       start:0x02000d58 end:0x020011e4
+    complete
+    .text       start:0x02000d58 end:0x020010ec
+    .data       start:0x020a1c98 end:0x020a1cdc
+
+// provisional: file name and boundaries
+src/main/code_020010ec.cpp:
+    complete
+    .text       start:0x020010ec end:0x020011e4
     .init       start:0x02095a10 end:0x02095a58
     .ctor       start:0x020a1b70 end:0x020a1b74
     .bss        start:0x020aa0bc end:0x020aa0e8
@@ -560,6 +572,7 @@ src/main/code_0202d9c8.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0202e7b0.cpp:
+    complete
     .text       start:0x0202e7b0 end:0x0202ee94
     .rodata     start:0x0209bff8 end:0x0209c00c
     .data       start:0x020a36e0 end:0x020a3778

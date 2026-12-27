@@ -217,7 +217,7 @@ s32 ResetHttpsState(CPSSoc *connection) {
 void CPS_SetSsl(s32 a0) {
     CPSSoc *v1;
 
-    OSi_ReferSymbol(BuildInfo.mCps + 0xc);
+    OSi_ReferSymbol(BuildInfo.mSsl);
     v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     if (v1) {
         v1->mUseHttps = a0;
@@ -254,8 +254,8 @@ void CPSi_SslPeriodical(s32 a0) {
             v6 = v5->mThread;
             if (v6 != 0) {
                 v7 = v5->mUseHttps;
-                if (v7 != 0 && v5->mState == 4 && v5->mHttpsState->mSetupState < 8 && (s32) (a0 - v5->mHandshakeStartTime) > 0xef &&
-                    v5->mBlockType == 2) {
+                if (v7 != 0 && v5->mState == 4 && v5->mHttpsState->mSetupState < 8 &&
+                    (s32) (a0 - v5->mHandshakeStartTime) > 0xef && v5->mBlockType == 2) {
                     v5->mState = 0;
                     v5->mBlockType = 0;
                     OS_WakeupThreadDirect(v5->mThread);
