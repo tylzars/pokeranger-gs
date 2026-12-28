@@ -385,6 +385,4 @@ CActor *CCommuPlayerManage::CreateActor() {
     return new CCommuPlayer();
 }
 
-void CCommuPlayerManage::UpdateActors(s32 elapsedFrames) {}
-
 CCommuPlayerManage gCommuPlayerManage;

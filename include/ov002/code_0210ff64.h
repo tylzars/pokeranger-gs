@@ -9,7 +9,7 @@ class CCommuDataManager;
 class CCommuPlayerManage : public CActorManage {
 public:
     virtual ~CCommuPlayerManage() {}
-    virtual void UpdateActors(s32 elapsedFrames);
+    virtual void UpdateActors(s32 elapsedFrames) {}
     virtual CActor *CreateActor();
     virtual void UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData);
 };
