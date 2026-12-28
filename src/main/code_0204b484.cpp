@@ -3,6 +3,7 @@
 #include "main/code_0204b960.h"
 #include "main/code_0200191c.h"
 #include "main/code_020023ac.h"
+#include "main/code_0205b768.h"
 
 struct CommuExit gCommuExits1[2][9] = {
     {{-2, -1}, {-4, 1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}},
@@ -273,14 +274,14 @@ void CommuAreaMap::Setup(s32 questId, s32 variant, u16 *customAreas) {
 
     ResetEntries();
     mQuestId = questId;
-    if (questId == 0x18) {
+    if (questId == MULTI_QUEST_DEOXYS) {
         mAreaCount = customAreas[10];
     } else {
         mAreaCount = gCommuAreaLayouts[mQuestId].mAreaCount;
     }
     choiceTable = &gCommuAreaChoiceTable;
     for (i = 0; i < mAreaCount; i++) {
-        if (questId == 0x18) {
+        if (questId == MULTI_QUEST_DEOXYS) {
             areaNumber = customAreas[i];
         } else {
             headerRow = FindAreaHeaderRow(mQuestId, i);

@@ -217,7 +217,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         if (enemyEntry->mStartsShown != 0) {
                             gCommuAreaPacket.mShownBits |= 1 << gCommuAreaPacket.mPokemonCount;
                         }
-                        if (gCommuData.mQuestId != 0x18) {
+                        if (gCommuData.mQuestId != MULTI_QUEST_DEOXYS) {
                             s32 pickRoll = RandomBelow(10000);
                             struct CommuAreaObjectEntry *pickInfo =
                                 gCommuAreaObjectTable.GetEntry(enemyEntry->mParamId);

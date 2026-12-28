@@ -120,7 +120,7 @@ void CMultiPlayQuestSelectLeaderScene::CollectListedQuests() {
     slotLoadedFlag = &gCommuData.mHasCustomAreas;
     do {
         isListed = FALSE;
-        if (questId == 0x18) {
+        if (questId == MULTI_QUEST_DEOXYS) {
             gBackupSlotBuffer.ResetState();
             isListed = *slotLoadedFlag == 1;
         } else if (saveData->GetMultiQuestState(questId) != MULTI_QUEST_STATE_LOCKED) {

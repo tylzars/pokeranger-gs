@@ -70,7 +70,7 @@ void CFieldActorManage::ShowQuestIcons() {
         return;
     }
     mapId = gFieldContext->mMapId;
-    for (questNo = 0; questNo < 0x3c; questNo++) {
+    for (questNo = 0; questNo < QUEST_COUNT; questNo++) {
         quest = GetQuestEntry(questNo);
         if (quest->mMapId == mapId) {
             questValue = gSaveData.GetQuestValue(questNo, 0);

@@ -61,6 +61,20 @@ struct MapActorPlacement {
 #define MAP_KIND_HOUSE 6
 #define MAP_KIND_LOBBY 10
 #define MAP_KIND_SLOW_WALK 11
+// Rows of the field map table the code names itself: the places of the region map, and the lobby before and after
+// quest 23.
+#define MAP_ID_COCONA_VILLAGE 12
+#define MAP_ID_TILT_VILLAGE 78
+#define MAP_ID_OLD_MANSION 99
+#define MAP_ID_UNDERSEA_CAVERN 166
+#define MAP_ID_FALDERA_VOLCANO 178
+#define MAP_ID_AQUA_RESORT 207
+#define MAP_ID_MOUNT_LAYUDA 287
+#define MAP_ID_RAINBOW_DAIS 299
+#define MAP_ID_TILIKULE_MONUMENT 300
+#define MAP_ID_SKY_FORTRESS 301
+#define MAP_ID_LOBBY 353
+#define MAP_ID_LOBBY_AFTER_ARCEUS 357
 // mWeather of a field map or a capture. 3, 0xa, 0xb and 0xf are snow and 0xc and 0xd the volcano with a filter over
 // the screen; 7 does the same as 6; 9 (no map has it) and 0xe pick another preset of the volcano and of snow.
 #define WEATHER_NONE 0

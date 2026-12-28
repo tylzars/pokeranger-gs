@@ -5920,7 +5920,7 @@ gWhSsid kind:bss(size=0x18) addr:0x020bba60
 gWhSendBuffer kind:bss addr:0x020bba80
 gWhRecvBuffer kind:bss addr:0x020bbc40
 gWhWmSystemBuffer kind:bss(size=0xf00) addr:0x020bc000
-@2668 kind:bss addr:0x020bcf00 local
+@3293 kind:bss addr:0x020bcf00 local
 gCommuAreaChoiceTable kind:bss(size=0x1c) addr:0x020bcf0c
 @2500 kind:bss addr:0x020bcf28 local
 gCommuQuestTable kind:bss(size=0x1c) addr:0x020bcf34
@@ -5947,7 +5947,7 @@ gTargetObjectParamTable kind:bss(size=0x1c) addr:0x020bd3a4
 gPartyNpcParamTable kind:bss(size=0x1c) addr:0x020bd3cc
 @3012 kind:bss addr:0x020bd3e8 local
 gChapterStartTable kind:bss(size=0x1c) addr:0x020bd3f4
-@3023 kind:bss addr:0x020bd410 local
+@3180 kind:bss addr:0x020bd410 local
 gLevelTable kind:bss(size=0x1c) addr:0x020bd41c
 @3012 kind:bss addr:0x020bd438 local
 gBrowserTable kind:bss(size=0x1c) addr:0x020bd444

@@ -101,7 +101,7 @@ static inline void SetSavedFieldPositionXY(s32 x, s32 y) {
 
 static inline void ApplyQuestReturn(SaveData *saveData, const struct QuestReturnRow *rows, u32 questIndex,
                                     BOOL *hasNewMap) {
-    if (questIndex < 25) {
+    if (questIndex < MULTI_QUEST_COUNT) {
         const struct QuestReturnRow *returnRow = &rows[questIndex];
         if (returnRow->mMapId >= 0 && returnRow->mScriptName != NULL) {
             if (returnRow->mMapId >= 0) {
@@ -129,7 +129,8 @@ void CMultiPlayToFieldScene::LoadResource() {
     GetSaveBlockWrapper()->mStoredMultiQuestState = result->mQuestState;
     if (result->mQuestId >= 0) {
         s32 questState = saveData->GetMultiQuestState(result->mQuestId);
-        if (result->mQuestId == 24 && result->mIsParent != FALSE && questState < MULTI_QUEST_STATE_OPEN) {
+        if (result->mQuestId == MULTI_QUEST_DEOXYS && result->mIsParent != FALSE &&
+            questState < MULTI_QUEST_STATE_OPEN) {
             questState = MULTI_QUEST_STATE_OPEN;
         }
         if (questState >= MULTI_QUEST_STATE_OPEN) {
@@ -163,12 +164,12 @@ void CMultiPlayToFieldScene::LoadResource() {
             ApplyQuestReturn(saveData, gQuestFailReturns, result->mQuestId, &returnSet);
         } else if (result->mQuestState >= MULTI_QUEST_STATE_CLEARED) {
             if (questState >= MULTI_QUEST_STATE_OPEN) {
-                if (result->mQuestId == 24) {
+                if (result->mQuestId == MULTI_QUEST_DEOXYS) {
                     if (result->mIsParent != FALSE) {
                         ApplyQuestReturn(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
                     }
                 } else if (questState <= MULTI_QUEST_STATE_FAILED) {
-                    for (u32 i = 0; i < 25; i++) {
+                    for (u32 i = 0; i < MULTI_QUEST_COUNT; i++) {
                         if (gQuestClearReturns[i].mNeededQuestIds != NULL) {
                             BOOL allCleared = TRUE;
                             for (s32 j = 0; gQuestClearReturns[i].mNeededQuestIds[j] >= 0; j++) {
@@ -186,7 +187,7 @@ void CMultiPlayToFieldScene::LoadResource() {
                     ApplyQuestReturn(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
                 }
             }
-            if (result->mQuestId == 24 && result->mIsParent != FALSE) {
+            if (result->mQuestId == MULTI_QUEST_DEOXYS && result->mIsParent != FALSE) {
                 switch (result->mQuestState) {
                     case MULTI_QUEST_STATE_CLEARED:
                         gRangerNetMissionFlags.SetHasResult(3, TRUE);
@@ -206,14 +207,14 @@ void CMultiPlayToFieldScene::LoadResource() {
         }
     }
     if (!returnSet) {
-        GetSaveBlockWrapper()->mMapId = 0x161;
+        GetSaveBlockWrapper()->mMapId = MAP_ID_LOBBY;
         SetSavedFieldPositionXY(300, 330);
         GetSaveBlockWrapper()->mFacingAngle = 0xc0;
     }
-    if (saveData->GetMultiQuestState(23) >= MULTI_QUEST_STATE_CLEARED) {
+    if (saveData->GetMultiQuestState(MULTI_QUEST_ARCEUS) >= MULTI_QUEST_STATE_CLEARED) {
         SaveBlock *mapSave = GetSaveBlockWrapper();
-        if (mapSave->mMapId == 0x161) {
-            mapSave->mMapId = 0x165;
+        if (mapSave->mMapId == MAP_ID_LOBBY) {
+            mapSave->mMapId = MAP_ID_LOBBY_AFTER_ARCEUS;
         }
     }
     if (result->mQuestState == MULTI_QUEST_STATE_OPEN) {

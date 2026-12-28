@@ -2166,7 +2166,7 @@ s32 CheckQuestValueTotalSyscall(void) {
     s32 total;
 
     total = 0;
-    for (s32 quest = 0; quest < 0x3c; quest++) {
+    for (s32 quest = 0; quest < QUEST_COUNT; quest++) {
         if (gSaveData.GetQuestValue(quest, 0) == QUEST_VALUE_DONE) {
             total++;
         }

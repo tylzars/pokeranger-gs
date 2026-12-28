@@ -5,6 +5,7 @@
 #include "main/code_0200191c.h"
 #include "main/code_020023ac.h"
 #include "code_02068e10.h"
+#include "main/code_0205b768.h"
 
 LevelTable gLevelTable;
 
@@ -45,5 +46,5 @@ struct LevelRow *LevelTable::GetEntry(s32 level) {
 LevelTable::~LevelTable() {}
 
 struct QuestEntry *GetQuestEntry(u32 questNo) {
-    return questNo < 0x3c ? &gQuestEntries[questNo] : NULL;
+    return questNo < QUEST_COUNT ? &gQuestEntries[questNo] : NULL;
 }

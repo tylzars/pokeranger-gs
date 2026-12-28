@@ -565,7 +565,7 @@ BOOL SaveData::IsMapStateStored(s32 mapId) {
 void SetTargetObjectState(SaveData *save, s32 mapId, s32 target, s32 state) {
     s32 shift;
 
-    if (mapId >= 0x188 || target >= 0x20) {
+    if (mapId >= SAVED_MAP_COUNT || target >= 0x20) {
         return;
     }
     shift = (u32) (target << 0x1e) >> 0x1d;
@@ -575,7 +575,7 @@ void SetTargetObjectState(SaveData *save, s32 mapId, s32 target, s32 state) {
 
 s32 SaveData::GetTargetObjectState(s32 mapId, s32 target) {
     s32 state = 0;
-    if (mapId < 0x188 && target < 0x20) {
+    if (mapId < SAVED_MAP_COUNT && target < 0x20) {
         state = (GetSaveBlock()->mTargetObjectStates[mapId][target >> 2] >> ((u32) (target << 0x1e) >> 0x1d)) & 3;
     }
     return state;
@@ -584,7 +584,7 @@ s32 SaveData::GetTargetObjectState(s32 mapId, s32 target) {
 void SaveData::SetTargetObjectDisabled(s32 mapId, s32 target, BOOL isDisabled) {
     s32 bit;
 
-    if (mapId >= 0x188 || target >= 0x20) {
+    if (mapId >= SAVED_MAP_COUNT || target >= 0x20) {
         return;
     }
     bit = target & 7;
@@ -606,7 +606,7 @@ BOOL SaveData::IsTargetObjectDisabled(s32 mapId, s32 target) {
     s32 isDisabled;
 
     isDisabled = 0;
-    if (mapId < 0x188 && target < 0x20) {
+    if (mapId < SAVED_MAP_COUNT && target < 0x20) {
         isDisabled = IsTargetObjectBitSet(mapId, target);
     }
     return isDisabled;
@@ -658,7 +658,7 @@ void SaveData::SetDictionaryQuestState(s32 quest, s32 state) {
     if (quest < 0) {
         return;
     }
-    if (quest >= 0x3c) {
+    if (quest >= QUEST_COUNT) {
         return;
     }
     if (state < 0) {
@@ -673,7 +673,7 @@ void SaveData::SetDictionaryQuestState(s32 quest, s32 state) {
 }
 
 s32 SaveData::GetDictionaryQuestState(s32 quest) {
-    if (quest < 0 || quest >= 0x3c) {
+    if (quest < 0 || quest >= QUEST_COUNT) {
         return 0;
     }
     return (GetSaveBlock()->mDictionaryQuestStates[quest >> 1] >> ((u32) (quest << 0x1f) >> 0x1d)) & 0xf;

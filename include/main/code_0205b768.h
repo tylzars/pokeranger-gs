@@ -6,6 +6,12 @@
 // A multi play quest's state: SaveBlock.mMultiQuestStates (low four bits), mStoredMultiQuestState and
 // MultiQuestResult.mQuestState
 #define MULTI_QUEST_STATE_NONE (-1)
+#define SAVED_MAP_COUNT 0x188 // maps with saved target object states
+// Numbers of the quests a player accepts, and of the multiplayer quests.
+#define QUEST_COUNT 0x3c
+#define MULTI_QUEST_ARCEUS 23 // "At Last, Arceus and the Light", the last one of the story
+#define MULTI_QUEST_DEOXYS 24 // "Deoxys and the Odd Temple", its areas come with the download
+#define MULTI_QUEST_COUNT 25
 #define MULTI_QUEST_STATE_LOCKED 0
 #define MULTI_QUEST_STATE_OPEN 1
 #define MULTI_QUEST_STATE_FAILED 2
@@ -114,8 +120,8 @@ struct SaveBlock {
     /* 01a8 */ s32 mScriptTimerFrames;
     /* 01ac */ s32 mScriptTimerMode;
     /* 01b0 */ s32 mScriptTimerLength;
-    /* 01b4 */ u8 mTargetObjectStates[0x188][8];
-    /* 0df4 */ u8 mTargetObjectDisabledBits[0x188][4];
+    /* 01b4 */ u8 mTargetObjectStates[SAVED_MAP_COUNT][8];
+    /* 0df4 */ u8 mTargetObjectDisabledBits[SAVED_MAP_COUNT][4];
     /* 1414 */ u8 mMapStateStoredBits[0x31];
     /* 1445 */ struct BrowserEntry mBrowserEntries[0x1f4];
     /* 182d */ u8 pad_182d[0x3];
@@ -140,7 +146,7 @@ struct SaveBlock {
     /* 1b02 */ s16 mScriptTripleThird;
     /* 1b04 */ u8 mSaveValues[0x32];
     /* 1b36 */ u8 mChapterValues[0x28];
-    /* 1b5e */ u8 mQuestValues[0x3c][5];
+    /* 1b5e */ u8 mQuestValues[QUEST_COUNT][5];
     union {
         /* 1c8a */ s16 mSceneArgs[0x2f];
         struct {
