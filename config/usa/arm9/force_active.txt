@@ -1,7 +1,6 @@
 # Data symbols the original link kept although nothing references them.
 OS_DisableProtectionUnit
 SoftFloatNan
-sMonthStartDay
 # Objects no code refers to, between the ranges of two files: here until a file holds them.
 gChapterArchive
 data_ov003_0211e04c

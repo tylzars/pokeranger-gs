@@ -2,7 +2,8 @@
 #include "code_02081158.h"
 #include "code_0207b834.h"
 
-extern u32 gPowerLockWaitFunc[13];
+// The days of the year before each month, without a leap day.
+s32 sMonthStartDay[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
 
 BOOL SendReadDateTimeCommand(void) {
     return RtcSendPxiCommand(0x10);
@@ -35,7 +36,7 @@ s32 RTC_ConvertDateToDay(const RTCDate *date) {
         return -1;
     }
     days = date->day - 1;
-    days += gPowerLockWaitFunc[date->month];
+    days += *(sMonthStartDay + date->month - 1);
     if (date->month >= CLOCK_MARCH && (date->year & CLOCK_LEAP_YEAR_MASK) == 0) {
         days++;
     }

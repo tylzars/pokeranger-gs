@@ -86,7 +86,7 @@ int PMi_SendSleepStart(u32 trigger, u32 keyIntrData);
 extern "C" {
 #endif
 
-extern s32 (*gPowerLockWaitFunc[])(...);
+extern s32 (*gPowerLockWaitFunc[1])(...);
 
 int SendPmCommandAsync(u32 command, u32 data, u16 *resultPtr, void (*callback)(u32, u32 *), u32 *callbackArg);
 int SendPmCommand(u32 command, u32 data, u16 *resultPtr);
