@@ -97,14 +97,14 @@ s32 CMapPlacementDataLayerWallAttribute::GetTileIndexAtPosition(struct Vec2 *pos
     return GetTileIndex(&tile);
 }
 
-BOOL IsLowSolidTile(s32 tile) {
+BOOL IsLowRangeSolidTile(s32 tile) {
     if (tile >= 1 && tile <= 0x19) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsHighSolidTile(s32 tile) {
+BOOL IsHighRangeSolidTile(s32 tile) {
     if (tile >= 0x1a && tile <= 0x32) {
         return TRUE;
     }
@@ -118,8 +118,8 @@ BOOL IsSolidTile(s32 tile) {
     return FALSE;
 }
 
-BOOL IsHighSolidOrLastTile(s32 tile) {
-    if (tile == 0x3f || IsHighSolidTile(tile) != FALSE) {
+BOOL IsHighRangeSolidOrExtraTile(s32 tile) {
+    if (tile == 0x3f || IsHighRangeSolidTile(tile) != FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -147,13 +147,13 @@ BOOL CMapPlacementDataLayerWallAttribute::IsSquareBlocked(Vec2 position, s32 hal
             s32 value = GetTile(GetTileIndex(&cell));
             hit = FALSE;
             if (mask & 1) {
-                hit |= IsLowSolidTile(value);
+                hit |= IsLowRangeSolidTile(value);
             }
             if (mask & 2) {
-                hit |= IsHighSolidTile(value);
+                hit |= IsHighRangeSolidTile(value);
             }
             if (mask & 4) {
-                hit |= IsHighSolidOrLastTile(value);
+                hit |= IsHighRangeSolidOrExtraTile(value);
             }
             if (hit != FALSE) {
                 return TRUE;

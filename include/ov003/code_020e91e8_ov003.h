@@ -22,12 +22,12 @@ public:
     void InitData();
     virtual void Setup() = 0;
     virtual void Release() = 0;
-    virtual s32 NopAfterRelease() = 0;
+    virtual s32 ReturnZeroAfterRelease() = 0;
     virtual void Start() = 0;
     virtual void Stop() = 0;
     virtual s32 Update(s32 frames) = 0;
     virtual void Draw() = 0;
-    virtual s32 NopAfterDraw() = 0;
+    virtual s32 ReturnZeroAfterDraw() = 0;
     virtual s32 GetKind() {
         return 0;
     }
@@ -46,12 +46,12 @@ public:
     virtual ~CCapturePokeAssistMaelstrom() {}
     virtual void Setup();
     virtual void Release();
-    virtual s32 NopAfterRelease();
+    virtual s32 ReturnZeroAfterRelease();
     virtual void Start();
     virtual void Stop();
     virtual s32 Update(s32 frames);
     virtual void Draw();
-    virtual s32 NopAfterDraw();
+    virtual s32 ReturnZeroAfterDraw();
     virtual s32 GetKind() {
         return CAPTURE_POKE_ASSIST_MAELSTROM;
     }

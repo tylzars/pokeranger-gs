@@ -56,7 +56,7 @@ void CCapturePokeAssistMaelstrom::Start() {
     gSoundManager.StartSeqArc(SE_ASS_HIKOU01);
 }
 
-s32 CCapturePokeAssistMaelstrom::NopAfterRelease() {
+s32 CCapturePokeAssistMaelstrom::ReturnZeroAfterRelease() {
     return 0;
 }
 
@@ -80,6 +80,6 @@ void CCapturePokeAssistMaelstrom::Stop() {
     gSoundManager.StopSeqArc(SE_ASS_HIKOU01, 0xb4);
 }
 
-s32 CCapturePokeAssistMaelstrom::NopAfterDraw() {
+s32 CCapturePokeAssistMaelstrom::ReturnZeroAfterDraw() {
     return 0;
 }

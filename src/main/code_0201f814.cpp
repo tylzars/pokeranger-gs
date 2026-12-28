@@ -61,9 +61,9 @@ void MessageBanner::UpdateKind25() {
     }
     state = mState;
     switch (state) {
-        case BANNER25_STATE_IDLE:
+        case BANNER_PICHU_STATE_IDLE:
             break;
-        case BANNER25_STATE_DROP:
+        case BANNER_PICHU_STATE_DROP:
             mStateFrames = mStateFrames + 1;
             mCellPositions[0].mY = mCellPositions[0].mY + 0x8000;
             if (mStateFrames >= 7) {
@@ -74,9 +74,9 @@ void MessageBanner::UpdateKind25() {
                 return;
             }
             mStateFrames = 0;
-            mState = BANNER25_STATE_BOUNCE;
+            mState = BANNER_PICHU_STATE_BOUNCE;
             return;
-        case BANNER25_STATE_BOUNCE:
+        case BANNER_PICHU_STATE_BOUNCE:
             mStateFrames = mStateFrames + 1;
             mCellPositions[0].mY = mCellPositions[0].mY - 0x1000;
             mCellPositions[1].mY = mCellPositions[1].mY - 0x1000;
@@ -86,18 +86,18 @@ void MessageBanner::UpdateKind25() {
             }
             gSoundManager.StartSeq(SEQ_FAN_PICHU_01, 0);
             mStateFrames = 0;
-            mState = BANNER25_STATE_HOLD;
+            mState = BANNER_PICHU_STATE_HOLD;
             return;
-        case BANNER25_STATE_HOLD:
+        case BANNER_PICHU_STATE_HOLD:
             waitFrames = mStateFrames + 1;
             mStateFrames = waitFrames;
             if (waitFrames != 0x1e0) {
                 return;
             }
             mStateFrames = 0;
-            mState = BANNER25_STATE_LEAVE;
+            mState = BANNER_PICHU_STATE_LEAVE;
             return;
-        case BANNER25_STATE_LEAVE:
+        case BANNER_PICHU_STATE_LEAVE:
             mStateFrames = mStateFrames + 1;
             firstY = mCellPositions[0].mY;
             if (firstY > -0x38000) {
@@ -113,7 +113,7 @@ void MessageBanner::UpdateKind25() {
             }
             mCells[0].ClearCell();
             mCells[1].ClearCell();
-            mState = BANNER25_STATE_IDLE;
+            mState = BANNER_PICHU_STATE_IDLE;
             mStateFrames = 0;
             mStatus = BANNER_STATUS_DONE;
             return;

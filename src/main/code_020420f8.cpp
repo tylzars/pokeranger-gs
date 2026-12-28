@@ -16,7 +16,7 @@ CommuConnectStub::CommuConnectStub() {}
 
 CommuConnectStub::~CommuConnectStub() {}
 
-s32 CommuConnectStub::NopCommuConnect() {
+s32 CommuConnectStub::ReturnTrueCommuConnect() {
     return 1;
 }
 

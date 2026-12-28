@@ -46,7 +46,7 @@ public:
     virtual s32 UpdateAfterVBlank() {}
     virtual void Draw() = 0;
     virtual void Leave(class CCaptureContext *context) = 0;
-    virtual s32 NopCaptureState() {
+    virtual s32 ReturnTrueCaptureState() {
         return 1;
     }
 

@@ -119,7 +119,7 @@ void CCommuWireless::UpdateConnection() {
             if (NopCommuWirelessCheck() == 0) {
                 return;
             }
-            mStub.NopCommuConnect();
+            mStub.ReturnTrueCommuConnect();
             SetConnectState(0xa);
             break;
     }

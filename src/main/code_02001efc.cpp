@@ -378,7 +378,7 @@ BOOL CBinaryFileLoadManage::SetAsync(s32 async, const char *file, s32 line, cons
     return TRUE;
 }
 
-s32 CBinaryFileLoadManage::NopLoadManage() {
+s32 CBinaryFileLoadManage::ReturnTrueLoadManage() {
     return 1;
 }
 

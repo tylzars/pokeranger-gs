@@ -351,9 +351,9 @@ alias func_0203e990 _ZN15CFieldMenuScene10GetSceneIdEv 0
 alias func_0203e9d8 _ZN15CNameEntryScene10GetSceneIdEv 0
 alias func_0203f3fc _ZN19CFieldMapDataManageD1Ev 0
 alias func_0203f898 _ZN16MapPlacementDataD1Ev 0
-alias IsLowSolidTile _Z14IsLowSolidTilei 0
-alias IsHighSolidTile _Z15IsHighSolidTilei 0
-alias IsHighSolidOrLastTile _Z21IsHighSolidOrLastTilei 0
+alias IsLowRangeSolidTile _Z19IsLowRangeSolidTilei 0
+alias IsHighRangeSolidTile _Z20IsHighRangeSolidTilei 0
+alias IsHighRangeSolidOrExtraTile _Z27IsHighRangeSolidOrExtraTilei 0
 alias func_02041f6c _ZN19CapturePokemonTableD1Ev 0
 alias func_020420e4 _ZN17PokemonSkillTableD1Ev 0
 alias func_020420f8 _ZN16CommuConnectStubC1Ev 0

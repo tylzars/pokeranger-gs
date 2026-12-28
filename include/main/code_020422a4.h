@@ -445,7 +445,7 @@ public:
 struct CommuConnectStub {
     CommuConnectStub();
     ~CommuConnectStub();
-    s32 NopCommuConnect();
+    s32 ReturnTrueCommuConnect();
 
     /* 0 */ u8 pad_00[0x2];
 };

@@ -134,7 +134,7 @@ void MessageBanner::LoadDefaultKind() {
 void MessageBanner::LoadKind22() {
     s32 isAsync;
 
-    mState = BANNER22_STATE_ENTER;
+    mState = BANNER_MISSION_CLEAR_STATE_ENTER;
     mStateFrames = 0;
     isAsync = gBinaryFileLoadManage->mIsAsync;
     if (mKind == 0x16) {
@@ -187,7 +187,7 @@ s32 MessageBanner::InitKind24() {
 void MessageBanner::LoadKind25() {
     s32 isAsync;
 
-    mState = BANNER25_STATE_DROP;
+    mState = BANNER_PICHU_STATE_DROP;
     mStateFrames = 0;
     isAsync = gBinaryFileLoadManage->mIsAsync;
     LoadBinaryFile(&mObjFiles[0], 0x100017d);

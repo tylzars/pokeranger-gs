@@ -171,7 +171,7 @@ public:
     void CloseAllArchives();
     void NopOnVBlank();
     virtual s32 Load(void *object, s32 packedId, void *buffer, s32 flags);
-    virtual s32 NopLoadManage();
+    virtual s32 ReturnTrueLoadManage();
     virtual s32 AdvanceQueue();
     void Init();
     void CloseArchive(s32 slot);

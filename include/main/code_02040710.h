@@ -3,7 +3,7 @@
 #include "types.h"
 
 class CMapPlacementDataLayerWallAttribute;
-BOOL IsLowSolidTile(s32 tile);
-BOOL IsHighSolidTile(s32 tile);
+BOOL IsLowRangeSolidTile(s32 tile);
+BOOL IsHighRangeSolidTile(s32 tile);
 BOOL IsSolidTile(s32 tile);
-BOOL IsHighSolidOrLastTile(s32 tile);
+BOOL IsHighRangeSolidOrExtraTile(s32 tile);
