@@ -33,6 +33,7 @@
 #include "sound_ids.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "ov003/code_020feb94.h"
 
 struct CapturePokemonParam;
 
@@ -1036,8 +1037,6 @@ void CCapturePokemon::SetBigSize(BOOL isBig) {
     }
     SetSizeScale(0x2000);
 }
-
-class CCommuDataManager *GetCommuDataManagerOtherTwin(CCaptureContext *context);
 
 void CCapturePokemon::SetGuardState(s32 guardState, BOOL skipsOnEffect) {
     s32 prevState;

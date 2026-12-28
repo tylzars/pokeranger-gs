@@ -164,3 +164,4 @@ struct SkyCameraSet {
 };
 
 class CCommuDataManager *GetCommuDataManagerOtherTwin(CCaptureContext *context);
+extern CCommuCaptureCommandManage gCommuCaptureCommandManageObject;

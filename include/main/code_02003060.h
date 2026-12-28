@@ -24,3 +24,4 @@ BOOL CollideCircleCapsule(struct Circle *circle, struct RectS32 *rect, struct Ve
 BOOL DoRectsOverlap(struct RectS32 *rectA, struct RectS32 *rectB);
 void ComputeNearestPointOnSegment(struct Vec2 *outPoint, struct Segment *segment, struct Vec2 *point);
 BOOL DoesCircleOverlapSegment(void *segment, struct Circle *circle);
+BOOL CollideCircles(struct Circle *circle, struct Circle other, struct Vec2 *outPosition, struct Vec2 *outNormal);

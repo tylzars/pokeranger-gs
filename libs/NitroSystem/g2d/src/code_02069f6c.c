@@ -36,8 +36,6 @@ void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank) {
     RelocateExtendedCellBlock(extendedBlock);
 }
 
-void NNS_G2dUnpackBGNCG(NNSG2dCharacterData *charData);
-
 s32 UnpackBgCharsFile(NNSG2dBinaryFileHeader *file, NNSG2dCharacterData **charData) {
     NNSG2dBinaryBlockHeader *block;
 
@@ -50,8 +48,6 @@ s32 UnpackBgCharsFile(NNSG2dBinaryFileHeader *file, NNSG2dCharacterData **charDa
     *charData = (NNSG2dCharacterData *) (block + 1);
     return 1;
 }
-
-void NNS_G2dUnpackNCL(NNSG2dPaletteData *pPlttData);
 
 void NNS_G2dUnpackBGNCG(NNSG2dCharacterData *charData) {
     charData->mRawData = OFFSET_PTR(void, charData->mRawData, (u32) charData);

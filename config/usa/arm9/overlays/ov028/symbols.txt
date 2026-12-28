@@ -500,7 +500,7 @@ _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
 gCurrentDemoContext kind:bss addr:0x020dd700
 @6929 kind:bss addr:0x020dd704 local
 gDemoContextObject kind:bss(size=0x694) addr:0x020dd710
-@6359 kind:bss addr:0x020ddda4 local
+@6363 kind:bss addr:0x020ddda4 local
 gDemoObjectManage kind:bss(size=0x18) addr:0x020dddb0
 @6282 kind:bss addr:0x020dddc8 local
 gDemoLogoState kind:bss(size=0xc) addr:0x020dddd4

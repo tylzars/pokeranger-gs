@@ -5,9 +5,6 @@
 #include "code_0207e930.h"
 #include "digest_hash_block.h"
 
-extern struct Hash2TestTable gHash2TestTable;
-extern char gHash2TestTextA[2];
-
 char gHash2TestTextA[2] = "a";
 struct Hash2TestTable gHash2TestTable = {
     DGTi_hash2_arm4_small,
@@ -143,8 +140,6 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     ctx->mBufferLen = 0;
     MIi_CpuClear32(0, &ctx, sizeof(ctx));
 }
-
-extern const HmacHashFuncs gHmacHashFuncsTemplates[3];
 
 const HmacHashFuncs gHmacHashFuncsTemplates[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
                                                   {0x14, 0x40, NULL, NULL, NULL, NULL, NULL},

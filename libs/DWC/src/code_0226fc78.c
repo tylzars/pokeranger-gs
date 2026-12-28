@@ -301,8 +301,6 @@ s32 ParseAuthHttpResult(void) {
     return DWC_AUTH_ERROR_SERVER_ERROR;
 }
 
-extern s32 gNetcheckRedirected;
-
 s32 DWCi_Auth_FillResult(void) {
     char *text = NULL;
     s32 resultCode;

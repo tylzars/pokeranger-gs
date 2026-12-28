@@ -148,3 +148,6 @@ void FreeMemory(void *block);
 
 extern CTouchPanelDirect *gTouchPanelDirect;
 extern const s32 gRangerNetButtonPositions[];
+// The list of the blocks do_autoload copies and clears; the image has it behind the static data.
+extern u8 gAutoloadList[];
+extern u8 gAutoloadListEnd[];

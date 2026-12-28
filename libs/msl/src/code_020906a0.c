@@ -38,7 +38,6 @@ int ScanStringSourceOp(void *context, int character, int operation) {
 }
 
 typedef s32 (*FN)();
-extern void (*gSignalHandlers[7])(int);
 
 void (*gSignalHandlers[7])(int);
 

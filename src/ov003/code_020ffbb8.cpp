@@ -15,8 +15,6 @@
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
 
-extern CCommuCaptureCommandManage gCommuCaptureCommandManageObject;
-
 CCommuCapturePokemonNormalState::CCommuCapturePokemonNormalState() {}
 
 void CCommuCapturePokemonNormalState::Update(s32 frames, CCapturePokemon *pokemon) {

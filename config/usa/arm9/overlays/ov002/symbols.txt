@@ -2046,7 +2046,7 @@ _Z29GetOwnStartMemberIndexSyscallv kind:function(arm,size=0x58) addr:0x0211f93c
 _Z29StopPlayerAndSetFacingSyscallPi kind:function(arm,size=0x4c) addr:0x0211f994
 @6491 kind:data(any) addr:0x0211f9e0 local
 gPokemonScriptNumbers kind:data(any) addr:0x0211f9f0
-@7732 kind:data(any) addr:0x0211fa00 local
+@7736 kind:data(any) addr:0x0211fa00 local
 gStationedFileCounts kind:data(any) addr:0x0211fa30 local
 gClearSkillStepFrameCounts kind:data(any) addr:0x0211fa38
 gClearSkillStepAnims kind:data(any) addr:0x0211fa40
@@ -2064,25 +2064,25 @@ gLevelPointsBarLayout kind:data(any) addr:0x0211fb88
 @7466 kind:data(any) addr:0x0211fb94 local
 gCommuPlayerTextMessageNumbers kind:data(byte[5]) addr:0x0211fbc4
 @6107 kind:data(any) addr:0x0211fbcc local
-@6657 kind:data(any) addr:0x0211fbfc local
-@6682 kind:data(any) addr:0x0211fc00 local
-@6684 kind:data(any) addr:0x0211fc04 local
-@6659 kind:data(any) addr:0x0211fc0c local
-@6563 kind:data(any) addr:0x0211fc14 local
-@6539 kind:data(any) addr:0x0211fc1c local
-@6686 kind:data(any) addr:0x0211fc24 local
-@6661 kind:data(any) addr:0x0211fc30 local
-@6688 kind:data(any) addr:0x0211fc3c local
-@6663 kind:data(any) addr:0x0211fc4c local
-@6690 kind:data(any) addr:0x0211fc5c local
-@6665 kind:data(any) addr:0x0211fc70 local
-@6692 kind:data(any) addr:0x0211fc84 local
-@6667 kind:data(any) addr:0x0211fc9c local
-@6669 kind:data(any) addr:0x0211fcb4 local
-@6694 kind:data(any) addr:0x0211fcd0 local
-@6671 kind:data(any) addr:0x0211fcec local
-@6696 kind:data(any) addr:0x0211fd0c local
-@6622 kind:data(any) addr:0x0211fd2c local
+@6661 kind:data(any) addr:0x0211fbfc local
+@6686 kind:data(any) addr:0x0211fc00 local
+@6688 kind:data(any) addr:0x0211fc04 local
+@6663 kind:data(any) addr:0x0211fc0c local
+@6567 kind:data(any) addr:0x0211fc14 local
+@6543 kind:data(any) addr:0x0211fc1c local
+@6690 kind:data(any) addr:0x0211fc24 local
+@6665 kind:data(any) addr:0x0211fc30 local
+@6692 kind:data(any) addr:0x0211fc3c local
+@6667 kind:data(any) addr:0x0211fc4c local
+@6694 kind:data(any) addr:0x0211fc5c local
+@6669 kind:data(any) addr:0x0211fc70 local
+@6696 kind:data(any) addr:0x0211fc84 local
+@6671 kind:data(any) addr:0x0211fc9c local
+@6673 kind:data(any) addr:0x0211fcb4 local
+@6698 kind:data(any) addr:0x0211fcd0 local
+@6675 kind:data(any) addr:0x0211fcec local
+@6700 kind:data(any) addr:0x0211fd0c local
+@6626 kind:data(any) addr:0x0211fd2c local
 __sinit_code_020dad98.cpp kind:function(arm,size=0x70) addr:0x0211fd8c local
 __sinit_code_020dae90.cpp kind:function(arm,size=0x58) addr:0x0211fdfc local
 __sinit_code_020db3f4.cpp kind:function(arm,size=0x2c) addr:0x0211fe54 local
@@ -2199,7 +2199,7 @@ _ZTS13CFieldContext kind:data(any) addr:0x021209ec weak
 _ZTS14CFieldContextP kind:data(byte[17]) addr:0x021209fc weak
 _ZTV13CFieldContext kind:data(any) addr:0x02120a10
 _ZTV14CFieldContextP kind:data(any) addr:0x02120aa8
-@11155 kind:data(byte[11]) addr:0x02120b40 local
+@11159 kind:data(byte[11]) addr:0x02120b40 local
 _ZTI17CFieldColorFilter kind:data(any) addr:0x02120b4c weak
 _ZTS17CFieldColorFilter kind:data(any) addr:0x02120b58 weak
 _ZTV17CFieldColorFilter kind:data(any) addr:0x02120b6c
@@ -2367,7 +2367,7 @@ _ZTV28CFieldTargetObjectDropItem5P kind:data(any) addr:0x02121a80 weak
 _ZTV28CFieldTargetObjectDropItem3P kind:data(any) addr:0x02121b80 weak
 _ZTV28CFieldTargetObjectDropItem1P kind:data(any) addr:0x02121c80 weak
 _ZTV18CFieldTargetObject kind:data(any) addr:0x02121d80
-@6168 kind:data(byte[10]) addr:0x02121e80 local
+@6172 kind:data(byte[10]) addr:0x02121e80 local
 _ZTI28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121e8c weak
 _ZTS28CFieldTargetObjectSwitchOnce kind:data(byte[31]) addr:0x02121ea4 weak
 _ZTV28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121ec4
@@ -2462,15 +2462,15 @@ gRunawaySettings kind:data(any) addr:0x021241c4
 _ZTI17CFieldWildPokemon kind:data(any) addr:0x021241cc weak
 _ZTS17CFieldWildPokemon kind:data(any) addr:0x021241d8 weak
 _ZTV17CFieldWildPokemon kind:data(any) addr:0x021241ec
-@6006 kind:data(any) addr:0x021242f8 local
-@6007 kind:data(byte[10]) addr:0x02124300 local
-@6008 kind:data(byte[10]) addr:0x0212430c local
-@6009 kind:data(byte[10]) addr:0x02124318 local
-@6010 kind:data(byte[9]) addr:0x02124324 local
-@6011 kind:data(any) addr:0x02124330 local
-@6012 kind:data(any) addr:0x02124338 local
-@6013 kind:data(byte[10]) addr:0x02124340 local
-@6023 kind:data(byte[5]) addr:0x0212434c local
+@6010 kind:data(any) addr:0x021242f8 local
+@6011 kind:data(byte[10]) addr:0x02124300 local
+@6012 kind:data(byte[10]) addr:0x0212430c local
+@6013 kind:data(byte[10]) addr:0x02124318 local
+@6014 kind:data(byte[9]) addr:0x02124324 local
+@6015 kind:data(any) addr:0x02124330 local
+@6016 kind:data(any) addr:0x02124338 local
+@6017 kind:data(byte[10]) addr:0x02124340 local
+@6027 kind:data(byte[5]) addr:0x0212434c local
 _ZTI25CFieldPokemonScriptManage kind:data(any) addr:0x02124354 weak
 _ZTV25CFieldPokemonScriptManage kind:data(any) addr:0x0212435c
 _ZTS25CFieldPokemonScriptManage kind:data(any) addr:0x0212436c weak
@@ -2497,7 +2497,7 @@ _ZTI15CFieldNpcManage kind:data(any) addr:0x0212464c weak
 _ZTS15CFieldNpcManage kind:data(byte[18]) addr:0x02124658 weak
 _ZTV15CFieldNpcManage kind:data(any) addr:0x0212466c
 _ZTV9CFieldNpc kind:data(any) addr:0x02124698
-@6732 kind:data(byte[10]) addr:0x02124744 local
+@6736 kind:data(byte[10]) addr:0x02124744 local
 _ZTI11CFieldUpper kind:data(any) addr:0x02124750 weak
 _ZTS11CFieldUpper kind:data(byte[14]) addr:0x02124758 weak
 _ZTV11CFieldUpper kind:data(any) addr:0x02124768
@@ -2607,15 +2607,15 @@ _ZTI22CCommuWaitingRoomState kind:data(any) addr:0x0212577c weak
 _ZTS22CCommuWaitingRoomState kind:data(byte[25]) addr:0x02125788 weak
 _ZTV22CCommuWaitingRoomState kind:data(any) addr:0x021257a4
 _ZTI13CReleaseScene kind:data(any) addr:0x021257c4 weak
-__FUNCTION__$6262 kind:data(byte[13]) addr:0x021257d0 local
+__FUNCTION__$6266 kind:data(byte[13]) addr:0x021257d0 local
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
-@7469 kind:data(byte[17]) addr:0x02125830 local
-__FUNCTION__$8963 kind:data(any) addr:0x02125844 local
+@7473 kind:data(byte[17]) addr:0x02125830 local
+__FUNCTION__$8967 kind:data(any) addr:0x02125844 local
 gFieldSyscalls kind:data(any) addr:0x02125860
-@10136 kind:data(byte[23]) addr:0x02125d00 local
-@10137 kind:data(byte[1]) addr:0x02125d18 local
-@10672 kind:data(byte[31]) addr:0x02125d1c local
+@10140 kind:data(byte[23]) addr:0x02125d00 local
+@10141 kind:data(byte[1]) addr:0x02125d18 local
+@10676 kind:data(byte[31]) addr:0x02125d1c local
 gSyscallPage4 kind:data(any) addr:0x02125d3c
 gWildPokemonSyscalls kind:data(any) addr:0x02125e74
 gTargetClearSyscalls kind:data(any) addr:0x02125fdc
@@ -2662,15 +2662,15 @@ gFieldToGameOverState kind:bss(size=0x4) addr:0x02129244
 gFieldEnemyStateManage kind:bss(size=0x584) addr:0x02129248
 _ZGVsSpotDirections$5850 kind:bss addr:0x021297cc local
 sSpotDirections$5850 kind:bss(size=0x40) addr:0x021297d0 local
-@5337 kind:bss addr:0x02129810 local
+@5341 kind:bss addr:0x02129810 local
 gFieldPartyManage kind:bss(size=0x2c) addr:0x0212981c
-_ZGVoffsets$5187 kind:bss addr:0x02129848 local
-@5175 kind:bss addr:0x0212984c local
+_ZGVoffsets$5191 kind:bss addr:0x02129848 local
+@5179 kind:bss addr:0x0212984c local
 gFieldPartyNpcManage kind:bss addr:0x02129858
-offsets$5187 kind:bss(size=0x38) addr:0x0212986c local
-@4681 kind:bss addr:0x021298a4 local
+offsets$5191 kind:bss(size=0x38) addr:0x0212986c local
+@4685 kind:bss addr:0x021298a4 local
 gFieldTouchManage kind:bss(size=0x20) addr:0x021298b0
-@4030 kind:bss addr:0x021298d0 local
+@4034 kind:bss addr:0x021298d0 local
 gFieldButtonManage kind:bss(size=0x14) addr:0x021298dc
 @5216 kind:bss addr:0x021298f0 local
 gFieldTargetObjectManage kind:bss(size=0x18) addr:0x021298fc
@@ -2683,7 +2683,7 @@ gFieldEventRectManage kind:bss addr:0x02129940
 @6577 kind:bss(size=0xc) addr:0x02129948 local
 @6449 kind:bss addr:0x02129954 local
 gFieldNpcManage kind:bss(size=0x14) addr:0x02129960
-@6475 kind:bss addr:0x02129974 local
+@6479 kind:bss addr:0x02129974 local
 gFieldUpper kind:bss(size=0x20) addr:0x02129980
 gUnusedQuestMarkerWord kind:bss(size=0x4) addr:0x021299a0
 @2903 kind:bss addr:0x021299a4 local
@@ -2697,7 +2697,7 @@ gCommuPokemonManage kind:bss(size=0x14) addr:0x0212c590
 gUnusedCommuJumpWord kind:bss addr:0x0212c5a4
 gCommuJumpPokemonPlacementsGuard kind:bss addr:0x0212c5a8
 gCommuJumpPokemonPlacements kind:bss(size=0x280) addr:0x0212c5ac
-@6048 kind:bss addr:0x0212c82c local
+@6052 kind:bss addr:0x0212c82c local
 gCommuPlayerManage kind:bss(size=0x14) addr:0x0212c838
 @5863 kind:bss addr:0x0212c84c local
 gCommuFieldMapJumpState kind:bss(size=0x14) addr:0x0212c858
@@ -2717,6 +2717,6 @@ gUnusedCommuActorLoadCount kind:bss addr:0x0212cc64
 @5251 kind:bss addr:0x0212cc6c local
 gCommuFieldAuthoringEventState kind:bss addr:0x0212cc78
 gCommuScriptStackRest kind:bss(size=0x1fc) addr:0x0212ccf8
-@5550 kind:bss addr:0x0212cef4 local
+@5554 kind:bss addr:0x0212cef4 local
 gCommuWaitingRoomState kind:bss(size=0xa0) addr:0x0212cf00
 gIsRidePartyLoadPending kind:bss(size=0x4) addr:0x0212cfa0

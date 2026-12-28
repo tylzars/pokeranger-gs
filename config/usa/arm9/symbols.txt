@@ -5099,11 +5099,11 @@ _ZTS9CNANRFile kind:data(byte[11]) addr:0x020a26a4 weak
 _ZTI9CNANRFile kind:data(any) addr:0x020a26b0 weak
 _ZTV9CNANRFile kind:data(any) addr:0x020a26bc
 _ZTI11CGameSystem kind:data(any) addr:0x020a26d0 weak
-__FUNCTION__$3678 kind:data(byte[11]) addr:0x020a26d8 local
+__FUNCTION__$3682 kind:data(byte[11]) addr:0x020a26d8 local
 _ZTS11CGameSystem kind:data(byte[14]) addr:0x020a26e4 weak
 _ZTV11CGameSystem kind:data(any) addr:0x020a26f4
-@3889 kind:data(byte[10]) addr:0x020a2704 local
-@3890 kind:data(byte[15]) addr:0x020a2710 local
+@3893 kind:data(byte[10]) addr:0x020a2704 local
+@3894 kind:data(byte[15]) addr:0x020a2710 local
 _ZTS6CScene kind:data(any) addr:0x020a2720 weak
 _ZTI6CScene kind:data(any) addr:0x020a2728 weak
 _ZTV6CScene kind:data(any) addr:0x020a2730 weak
@@ -5111,10 +5111,10 @@ _ZTI12CSceneManage kind:data(any) addr:0x020a2770 weak
 _ZTS12CSceneManage kind:data(byte[15]) addr:0x020a2778 weak
 _ZTV12CSceneManage kind:data(any) addr:0x020a2788
 _ZTI16CActorDataManage kind:data(any) addr:0x020a2798 weak
-__FUNCTION__$3168 kind:data(any) addr:0x020a27a0 local
+__FUNCTION__$3172 kind:data(any) addr:0x020a27a0 local
 _ZTV16CActorDataManage kind:data(any) addr:0x020a27ac
 _ZTS16CActorDataManage kind:data(byte[19]) addr:0x020a27bc weak
-@3558 kind:data(any) addr:0x020a27d0 local
+@3562 kind:data(any) addr:0x020a27d0 local
 _ZTI9CCellData kind:data(any) addr:0x020a27e4 weak
 _ZTS9CCellData kind:data(byte[11]) addr:0x020a27ec weak
 _ZTV9CCellData kind:data(any) addr:0x020a27f8 weak
@@ -5154,8 +5154,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@6200 kind:data(byte[17]) addr:0x020a2a98 local
-@6287 kind:data(any) addr:0x020a2aac local
+@6204 kind:data(byte[17]) addr:0x020a2a98 local
+@6291 kind:data(any) addr:0x020a2aac local
 gLocalizedObjSourceIds kind:data(any) addr:0x020a2ab8
 gLocalizedBgSourceIds kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5602,7 +5602,7 @@ _ZTS18CPlayerMapLocation kind:data(byte[21]) addr:0x020a8860 weak
 _ZTV18CPlayerMapLocation kind:data(any) addr:0x020a8878
 gDefaultNames kind:data(any) addr:0x020a8890
 gStationedParamInitName kind:data(byte[5]) addr:0x020a8898
-@3783 kind:data(byte[29]) addr:0x020a88a0 local
+@3787 kind:data(byte[29]) addr:0x020a88a0 local
 gQuestEntries kind:data(any) addr:0x020a88c0
 recoveries$1952 kind:data(any) addr:0x020a8c80 local
 sNumberFormat kind:data(byte[5]) addr:0x020a8c88 local
@@ -5820,7 +5820,7 @@ gDisplaySystem kind:bss addr:0x020aa7a0
 @2445 kind:bss(size=0xc) addr:0x020aa7a4 local
 gUnusedSceneState kind:bss(size=0x9) addr:0x020aa7b0
 @2208 kind:bss(size=0xc) addr:0x020aa7bc local
-@2829 kind:bss addr:0x020aa7c8 local
+@2831 kind:bss addr:0x020aa7c8 local
 gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
 gRampTexture kind:bss addr:0x020ab004
 @2328 kind:bss addr:0x020ab008 local
@@ -5835,7 +5835,7 @@ gDLChainProcessor kind:bss(size=0x24) addr:0x020ab450
 gDefaultCamera kind:bss addr:0x020ab48c
 gRenderer kind:bss(size=0x18) addr:0x020ab4a0
 gVramThreadStack kind:bss addr:0x020ab4b8
-@3699 kind:bss addr:0x020ab4bc local
+@3703 kind:bss addr:0x020ab4bc local
 gVramThread kind:bss addr:0x020ab4c8
 gGameSystem kind:bss(size=0x9800) addr:0x020ab588
 gSceneCallbacks kind:bss addr:0x020b4d88
@@ -5856,7 +5856,7 @@ gBackupScript kind:bss(size=0x254) addr:0x020b6208
 gEnvEffectManage kind:bss(size=0x8a4) addr:0x020b6468
 gEnvAnimStepCount kind:bss(size=0x4) addr:0x020b6d0c
 gIsWifiOverlayLoaded kind:bss(size=0x4) addr:0x020b6d10
-@4566 kind:bss addr:0x020b6d14 local
+@4570 kind:bss addr:0x020b6d14 local
 gFieldCaptureLine kind:bss(size=0xc28) addr:0x020b6d20
 @3283 kind:bss addr:0x020b7948 local
 gFieldMapDataManage kind:bss(size=0x28) addr:0x020b7954
@@ -5934,10 +5934,10 @@ gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
 gPokemonSkillDataTables kind:bss(size=0x54) addr:0x020bd2c4
 gStubSaveFrames kind:bss(size=0x4) addr:0x020bd318
 gPlayerGauge kind:bss(size=0x4) addr:0x020bd31c
-@3563 kind:bss addr:0x020bd320 local
+@3567 kind:bss addr:0x020bd320 local
 gSaveData kind:bss(size=0x2c) addr:0x020bd32c
 gRangerNetMissionFlags kind:bss addr:0x020bd358
-@3433 kind:bss(size=0xc) addr:0x020bd360 local
+@3437 kind:bss(size=0xc) addr:0x020bd360 local
 gStationedParamDataManage kind:bss addr:0x020bd36c
 @3011 kind:bss addr:0x020bd370 local
 gPokeParamTable kind:bss(size=0x1c) addr:0x020bd37c

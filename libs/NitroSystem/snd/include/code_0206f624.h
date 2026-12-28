@@ -50,6 +50,7 @@ extern "C" {
 
 BOOL SetupStrmPlayers(NNSSndHeap *heap);
 
+void InitStrmHandle(NNSSndStrmPlayer **handle);
 #ifdef __cplusplus
 }
 #endif

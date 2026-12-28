@@ -4,6 +4,9 @@
 #include "code_02069ec0.h"
 #include "screen_data_unpack.h"
 
+struct NNSG2dCharacterData;
+struct NNSG2dPaletteData;
+
 struct ExtendedCellAttrBank {
     /* 0 */ u16 mNumEntries;
     /* 2 */ u8 pad_02[0x2];
@@ -21,6 +24,8 @@ extern "C" {
 
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank);
 
+void NNS_G2dUnpackBGNCG(struct NNSG2dCharacterData *charData);
+void NNS_G2dUnpackNCL(struct NNSG2dPaletteData *pPlttData);
 #ifdef __cplusplus
 }
 #endif

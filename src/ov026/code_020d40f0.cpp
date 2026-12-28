@@ -701,8 +701,6 @@ void CMultiPlayPartnerSelectScene::RefreshChoiceButtons() {
     mCanChoose = canChoose;
 }
 
-void SetListShown(CMultiPlayPartnerSelectScene *scene, s32 isShown);
-
 BOOL CMultiPlayPartnerSelectScene::SetView(s32 viewKind) {
     BOOL isChanged;
 

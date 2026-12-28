@@ -32,13 +32,12 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_020620e8.h"
 #include "sound_ids.h"
+#include "code_0206f624.h"
 
 void CPowerManage::Init() {
     mBlockFlags = 0;
     mMode = 0;
 }
-
-extern "C" void InitStrmHandle(u8 *handle);
 
 u8 gSoundDataPath[28] = "/data/sound/sound_data.sdat";
 
@@ -130,7 +129,7 @@ void SoundSystem::Init() {
     mArchiveHeap = NNS_SndHeapCreate(mArchiveHeapMemory, 0xf000);
     NNS_SndArcInit((NNSSndArc *) mArchive, gSoundDataPath, mArchiveHeap, 0);
     InitStrmPlayers(0xa, (s32) mArchiveHeap);
-    InitStrmHandle((u8 *) &mStreamHandle);
+    InitStrmHandle((NNSSndStrmPlayer **) &mStreamHandle);
     NNS_SndHandleInit(&mSeqHandle);
     NNS_SndHandleInit(&mSeqArcHandle);
     NNS_SndHandleInit(&mPitchedSeqArcHandle);

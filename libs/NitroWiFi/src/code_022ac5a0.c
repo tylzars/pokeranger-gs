@@ -26,8 +26,6 @@ void WCMi_InitCpsif(void) {
     }
 }
 
-s32 recv(s32 sock, void *buf, s32 len, s32 flags);
-
 void WCMi_CpsifRecvCallback(struct WMDcfRecvBuf *recv) {
     WCMRecvInd callback;
 

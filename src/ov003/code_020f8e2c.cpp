@@ -180,8 +180,6 @@ CG2DCell *CaptureCommuNotice::GetIconCell(s32 index) {
     return &mIconCells[index];
 }
 
-extern char gCommuNoticeNameFormat[];
-
 void CaptureCommuNotice::PrintPlayerMessage(s32 box, s32 playerIndex) {
     void *playerName;
     COBJText *text;

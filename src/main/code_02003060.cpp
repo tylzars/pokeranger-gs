@@ -309,8 +309,6 @@ BOOL CollideCircleEllipse(struct Circle *circle, struct RectS32 *rect, struct Ve
     return FALSE;
 }
 
-BOOL CollideCircles(struct Circle *circle, struct Circle other, struct Vec2 *outPosition, struct Vec2 *outNormal);
-
 BOOL CollideCircleCapsule(struct Circle *circle, struct RectS32 *rect, struct Vec2 *outPosition,
                           struct Vec2 *outNormal) {
     if (AbsValue(rect->mWidth - rect->mHeight) < 0x2000) {

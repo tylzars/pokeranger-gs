@@ -3,9 +3,6 @@
 #include "code_0226f034.h"
 #include "code_0226ee18.h"
 
-extern const u8 gWepKeyByteOrder[];
-extern const u8 gWepKeyNibbleMap[];
-
 const u8 gWepKeyByteOrder[16] = {5, 1, 0xc, 4, 2, 3, 0xa, 0, 0xb, 7, 9, 8, 6, 0, 0, 0};
 const u8 gWepKeyNibbleMap[16] = {0xa, 0xd, 0xe, 8, 9, 3, 6, 0, 0xc, 5, 2, 7, 0xb, 1, 0xf, 4};
 

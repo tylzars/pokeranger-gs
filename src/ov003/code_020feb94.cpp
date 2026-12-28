@@ -31,8 +31,6 @@
 
 CCommuCaptureContext gCommuCaptureContextObject;
 
-extern CCommuCaptureCommandManage gCommuCaptureCommandManageObject;
-
 void CCommuCaptureContext::Init(CScene *scene) {
     CCommuDataManager *commuData;
     CPlayerMapLocation *mapLocation;

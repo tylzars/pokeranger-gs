@@ -10,6 +10,8 @@ extern "C" {
 extern struct DWCHttpParam gAuthHttpParam;
 extern char *gConnectionTestUrl;
 extern struct NetcheckGlobals gNetcheckGlobals;
+// gNetcheckGlobals.mRedirected under a name of its own: DWCi_Auth_FillResult loads its address directly.
+extern s32 gNetcheckRedirected;
 extern struct AuthCreateParams gNetcheckAuthParam;
 s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data, s32 dataSize);
 
