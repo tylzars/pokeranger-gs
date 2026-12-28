@@ -15,7 +15,7 @@
 void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCommand *recvCommand) {
     RunCommandHandler(aid, command, size, data);
     recvCommand->mCommand = SESSION_COMMAND_NONE;
-    recvCommand->mSize = RECV_COMMAND_SIZE_UNKNOWN;
+    recvCommand->mSize = RECV_COMMAND_SIZE_NOT_READ;
     recvCommand->mBuf = 0;
     recvCommand->mReceivedSize = 0;
 }
@@ -36,7 +36,7 @@ void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 unused, s
             readPos = ring->mReadPos;
             recvCommand->mCommand = command;
             size = recvCommand->mSize;
-            if (size == RECV_COMMAND_SIZE_UNKNOWN) {
+            if (size == RECV_COMMAND_SIZE_NOT_READ) {
                 size = GetCommandSize(command);
                 if (gTransferState.mWork->mHasError != 0) {
                     return;
