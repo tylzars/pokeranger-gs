@@ -10,6 +10,7 @@
 #include "main/code_02040e90.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CFieldUpperNormal::CFieldUpperNormal() {
     mMap = NULL;
@@ -120,7 +121,7 @@ s32 CFieldUpperNormal::LoadScreen() {
                 mMenu = NULL;
             }
             SetupWindows();
-            mMenuManager.StartLoadMenu(1, 0x1358, 0, 0x1c00, 0xc, 0, 0);
+            mMenuManager.StartLoadMenu(1, FILE_FIELD_UPPER_NORMAL_MENU, 0, 0x1c00, 0xc, 0, 0);
             mLoadStep = NORMAL_SCREEN_LOAD_MENU;
             mUnused240C = 0;
         }

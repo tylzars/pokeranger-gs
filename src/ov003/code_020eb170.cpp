@@ -5,6 +5,7 @@
 #include "ov003/code_020dd640.h"
 #include "main/code_02003060.h"
 #include "ov003/code_020da4c8.h"
+#include "game_files.h"
 
 static inline CCaptureActor *FindPokemonWrapper(s32 pokemonManage, s32 index) {
     return ((CCapturePokemonManage *) pokemonManage)->FindPokemon(index);
@@ -328,14 +329,14 @@ BOOL CapturePartyAssistManage::SetupEffectActors() {
     if (mIsEffectReady != FALSE) {
         return TRUE;
     }
-    if (mActorDataManage->FindData(0x18df, 0xff, 0x45) == NULL) {
+    if (mActorDataManage->FindData(FILE_CAPTURED_EFFECT_ACTOR, 0xff, 0x45) == NULL) {
         return FALSE;
     }
-    shadowData = mActorDataManage->FindData(0x18dc, 1, 0x45);
+    shadowData = mActorDataManage->FindData(FILE_SHADOW_ACTOR, 1, 0x45);
     if (shadowData == NULL) {
         return FALSE;
     }
-    hitData = mActorDataManage->FindData(0x18d9, 0xff, 0x45);
+    hitData = mActorDataManage->FindData(FILE_CAPTURE_HIT_EFFECT_ACTOR, 0xff, 0x45);
     if (hitData == NULL) {
         return FALSE;
     }

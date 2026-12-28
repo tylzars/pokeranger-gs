@@ -6,6 +6,7 @@
 #include "gx_inlines.h"
 #include "ov003/code_02102428.h"
 #include "mi_memory.h"
+#include "game_files.h"
 
 CSkyUpperFreeFlight::CSkyUpperFreeFlight() {
     mCamera = gSkyCameras;
@@ -41,7 +42,7 @@ void CSkyUpperFreeFlight::InitScreen() {
 s32 CSkyUpperFreeFlight::LoadScreen() {
     switch (mLoadStep) {
         case SKY_FLIGHT_LOAD_STEP_START:
-            LoadScreenFiles(0x251c);
+            LoadScreenFiles(FILE_SKY_FREE_FLIGHT_PLAYER_MARKER_ANIMS);
             mLoadStep = SKY_FLIGHT_LOAD_STEP_UPLOAD;
         case SKY_FLIGHT_LOAD_STEP_UPLOAD:
             if (AreFilesLoaded() == FALSE) {
@@ -149,14 +150,14 @@ void CSkyUpperFreeFlight::UpdateAfterVBlank() {}
 
 void CSkyUpperFreeFlight::LoadScreenFiles(s32 markerFileId) {
     mBgFiles[1].mBg = 5;
-    mBgFiles[1].LoadFile(&mBgFiles[1].mCharFile, 0x2515, NULL);
-    mBgFiles[1].LoadFile(&mBgFiles[1].mPaletteFile, 0x2516, NULL);
-    mBgFiles[1].LoadFile(&mBgFiles[1].mScreenFile, 0x2517, NULL);
+    mBgFiles[1].LoadFile(&mBgFiles[1].mCharFile, FILE_SKY_FREE_FLIGHT_BG_CHARS, NULL);
+    mBgFiles[1].LoadFile(&mBgFiles[1].mPaletteFile, FILE_SKY_FREE_FLIGHT_BG_PALETTE, NULL);
+    mBgFiles[1].LoadFile(&mBgFiles[1].mScreenFile, FILE_SKY_FREE_FLIGHT_BG_SCREEN, NULL);
     mBgFiles[0].mBg = 4;
-    mBgFiles[0].LoadFile(&mBgFiles[0].mScreenFile, 0x2518, NULL);
+    mBgFiles[0].LoadFile(&mBgFiles[0].mScreenFile, FILE_SKY_FREE_FLIGHT_OVERLAY_SCREEN, NULL);
     LoadObjFileSet(0, markerFileId);
-    LoadObjFileSet(1, 0x2520);
-    LoadObjFileSet(2, 0x2528);
+    LoadObjFileSet(1, FILE_SKY_FREE_FLIGHT_PLACE_MARKER_ANIMS);
+    LoadObjFileSet(2, FILE_SKY_FREE_FLIGHT_SCRIPT_MARKER_ANIMS);
 }
 
 void CSkyUpperFreeFlight::LoadObjFileSet(s32 index, s32 firstFileId) {

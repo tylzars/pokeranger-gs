@@ -3,6 +3,7 @@
 #include "main/code_020096fc.h"
 #include "ov025/code_020d0d88.h"
 #include "main/scene_ids.h"
+#include "game_files.h"
 
 class CDoubleScreenContext *gCurrentDoubleScreenContext;
 
@@ -26,11 +27,11 @@ void CDoubleScreenContext::LoadResources() {
     s32 i;
 
     for (i = 0; i <= 0xa; i++) {
-        mActorDataManage.FindOrLoadData(i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        mActorDataManage.FindOrLoadData(i + FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    mActorDataManage.FindOrLoadData(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
+    mActorDataManage.FindOrLoadData(FILE_WATER_HIT_EFFECT_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
     mSceneControl.mObjectManage->InitObjects();
-    LoadBinaryFileTwin(&mScriptPlayer, gDoubleScreenSceneParams.mScriptIndex + 0x69a);
+    LoadBinaryFileTwin(&mScriptPlayer, gDoubleScreenSceneParams.mScriptIndex + FILE_DOUBLE_SCREEN_SCRIPT_FIRST);
     mScriptPlayer.Start();
 }
 

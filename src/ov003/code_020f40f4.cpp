@@ -3,6 +3,7 @@
 #include "ov003/code_020da4c8.h"
 #include "g3_inlines.h"
 #include "fx_mtx44.h"
+#include "game_files.h"
 
 void CCapturePokemonHPBar::SetBar(s32 x, s32 y, s32 ratio, u16 color) {
     u32 unused1;
@@ -59,7 +60,7 @@ struct CaptureHPBarSize *GetCaptureHPBarSize(s32 barKind) {
 }
 
 void CaptureDamageNumber::InitActors() {
-    struct ActorData *data = gCaptureActorDataManage.FindData(0x18f9, 0x3ff, 0x65);
+    struct ActorData *data = gCaptureActorDataManage.FindData(FILE_CAPTURE_NUMBER_ACTOR, 0x3ff, 0x65);
     for (s32 i = 0; i < 4; i++) {
         mDigitActors[i].SetData(data, NULL);
         mDigitActors[i].Disable();
@@ -174,7 +175,7 @@ void CapturePokemonHPDisplay::SetupActors() {
 
     manage = &gCaptureActorDataManage;
     if (mBarKind < 3) {
-        mBackActor.SetData(manage->FindData(0x18f3, 7, 0x45), NULL);
+        mBackActor.SetData(manage->FindData(FILE_CAPTURE_HP_BAR_ACTOR, 7, 0x45), NULL);
         backActor = &mBackActor;
         backActor->Enable();
         animActor = &mBackActor;
@@ -188,7 +189,7 @@ void CapturePokemonHPDisplay::SetupActors() {
     }
     mBackActor.mUsesFixedSortKey = TRUE;
     mBackActor.mFixedSortKey = 0x849;
-    manage->FindData(0x18f9, 0x3ff, 0x65);
+    manage->FindData(FILE_CAPTURE_NUMBER_ACTOR, 0x3ff, 0x65);
     CaptureDamageNumber *number = mDamageNumbers;
     i = 0;
     do {

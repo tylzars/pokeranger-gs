@@ -8,6 +8,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02079c48.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CSignMemoOverwriteState gSignMemoOverwriteState;
 
@@ -138,7 +139,7 @@ void CSignMemoOverwriteState::InitLines(CSignMemoContext *context) {
     struct ActorData *lineData;
     s32 signIndex;
 
-    lineData = context->mActorDataManage.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    lineData = context->mActorDataManage.FindOrLoadData(FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, 5, 0, 0, 0, 0, 0, 0);
     mOldLine.Reset();
     mOldLine.SetData(lineData);
     mOldLine.mScale = 0x666;
@@ -158,7 +159,7 @@ void CSignMemoOverwriteState::InitLines(CSignMemoContext *context) {
 void CSignMemoOverwriteState::LoadResultScreenMap() {
     struct BgFiles bgFiles;
     bgFiles.mBg = 1;
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x259c, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_SIGN_MEMO_OVERWRITE_SCREEN, NULL);
     DC_StoreAll();
     bgFiles.UploadScreenMap(0, 0, 0);
     bgFiles.UnloadScreenFile();

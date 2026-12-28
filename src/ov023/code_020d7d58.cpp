@@ -1,5 +1,6 @@
 #include "ov023/code_020d7d58.h"
 #include "ov023/code_020d33a0.h"
+#include "game_files.h"
 
 void CWaterEnvEffect::Update(s32 frames) {
     struct Vec2 *position;
@@ -27,7 +28,7 @@ void WaterScriptPlayer::Load(s32 fileId) {
 
     fileLoadManage = GetLoadManage();
     gBinaryFileLoadManage->Load(&mScript, fileId, NULL, 0);
-    fileLoadManage->Load(&mCommonScript, 0x512, NULL, 0);
+    fileLoadManage->Load(&mCommonScript, FILE_WATER_COMMON_SCRIPT, NULL, 0);
     mRunner.Init(mStack, 0x80);
 }
 

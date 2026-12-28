@@ -3,6 +3,7 @@
 #include "ov003/code_020e91e8_ov003.h"
 #include "ov003/code_020f06f8.h"
 #include "main/code_02001000.h"
+#include "game_files.h"
 
 void CapturePartyAssist::Release() {
     CPokemonSkill *skill;
@@ -116,11 +117,12 @@ void CapturePartyAssist::RequestFiles() {
     struct ActorData *shadowData;
     struct PokemonSkillParam *skill;
 
-    shadowData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
+    shadowData = gCaptureActorDataManage.FindData(FILE_SHADOW_ACTOR, 1, 0x45);
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
         gSoundManager.LoadSeventhHeapState();
         gHeaps.SetCurrent(3);
-        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
+        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38, 0x4c, 0, 0, 0, 0,
+                         0, 0);
         skill = mSkillParam;
         if (skill) {
             mSkill->SetSkill(skill->mSkillId);
@@ -129,7 +131,8 @@ void CapturePartyAssist::RequestFiles() {
             mSkill->CreateShadows(shadowData, 0xb, 0);
         }
     } else {
-        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
+        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38, 0x4c, 0, 0, 0, 0,
+                         0, 0);
         skill = mSkillParam;
         if (skill) {
             mSkill->LoadSkill(skill->mSkillId);
@@ -157,7 +160,7 @@ BOOL CapturePartyAssist::UpdateLoading() {
             if (mActorDataManage.UpdateRequests() == 0) {
                 return FALSE;
             }
-            data = mActorDataManage.FindData(mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c);
+            data = mActorDataManage.FindData(mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38, 0x4c);
             if (data == NULL) {
                 return FALSE;
             }
@@ -180,7 +183,7 @@ BOOL CapturePartyAssist::UpdateLoading() {
             }
             mScriptBlock = mScript->GetScriptBlock();
             mScriptRunner.Reset();
-            effectData = gCaptureActorDataManage.FindData(0x18e3, 1, 0x45);
+            effectData = gCaptureActorDataManage.FindData(FILE_CAPTURE_ASSIST_EXIT_EFFECT_ACTOR, 1, 0x45);
             if (effectData != NULL) {
                 mExitEffect.SetData(effectData, NULL);
             }

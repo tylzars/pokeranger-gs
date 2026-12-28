@@ -26,6 +26,7 @@
 #include "ov003/code_02111cf8.h"
 #include "ov003/code_02114a34_ov003.h"
 #include "cache_flush_and_invalidate.h"
+#include "game_files.h"
 
 CSkyContext *gCurrentSkyContext;
 CSkyContext gSkyContextObject;
@@ -475,7 +476,7 @@ void CSkyContext::InitBase(CScene *scene) {
         gEnvEffectManage.SetEffectAngleY(5, 0, -1);
         gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
         mAreaTriggers->Init(0x40);
-        mScriptPlayer.Load(gSkyStartParams.mScriptIndex + 0x533);
+        mScriptPlayer.Load(gSkyStartParams.mScriptIndex + FILE_SKY_FREE_FLIGHT_SCRIPT_FIRST);
         mScriptPlayer.Start();
         if (gSkyStartParams.mRunsStartFunction == 1) {
             mScriptPlayer.StartFunction("start");
@@ -495,9 +496,9 @@ void CSkyContext::InitBase(CScene *scene) {
         InitSkyCaption(&mCaption);
         mMapFileId = 0;
         if (mMode == SKY_MODE_GAME) {
-            mScriptPlayer.Load(gSkyStartParams.mScriptIndex + 0x514);
+            mScriptPlayer.Load(gSkyStartParams.mScriptIndex + FILE_SKY_GAME_SCRIPT_FIRST);
         } else {
-            mScriptPlayer.Load(gSkyStartParams.mScriptIndex + 0x534);
+            mScriptPlayer.Load(gSkyStartParams.mScriptIndex + FILE_SKY_OTHER_MODE_SCRIPT_FIRST);
         }
         mScriptPlayer.Start();
         mEnvEffectManage->FillEffects();
@@ -512,7 +513,7 @@ void CSkyContext::InitBase(CScene *scene) {
     mBackground.Load();
     gBinaryFileLoadManage->SetAsync(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
     for (s32 i = 0; i <= 10; i++) {
-        RequestActorData(dataManage, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(dataManage, i + FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     for (u32 i = 0; i < 2; i++) {
         AddActorDataId(gSkyRequestActorDataIds[i]);

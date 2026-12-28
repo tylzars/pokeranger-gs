@@ -9,6 +9,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02079c48.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CSignMemoRegisterState gSignMemoRegisterState;
 
@@ -141,9 +142,9 @@ void CSignMemoRegisterState::LoadBackgrounds() {
     struct BgFiles bgFiles;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     bgFiles.mBg = 1;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0x2599, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x259a, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x259b, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_SIGN_MEMO_DETAIL_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_SIGN_MEMO_DETAIL_PALETTE, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_SIGN_MEMO_DETAIL_SCREEN, NULL);
     DC_StoreAll();
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);

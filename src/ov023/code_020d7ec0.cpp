@@ -4,6 +4,7 @@
 #include "ov023/code_020d0d98.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 u8 gWaterInitFunctionName[5] = "init";
 
@@ -53,9 +54,9 @@ void CWaterUpper::Load() {
 
     struct BgFiles bgFiles;
     bgFiles.mBg = 4;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0xb30, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0xb2f, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0xb31, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_WATER_UPPER_BG_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_WATER_UPPER_BG_SCREEN, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_WATER_UPPER_BG_PALETTE, NULL);
     DC_StoreAll();
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x700;
     bgFiles.UploadChars(0, 0, 0);
@@ -132,9 +133,9 @@ void LoadWaterInfoText(s32 *messageId) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x304 | 0xc00;
     struct BgFiles bgFiles;
     bgFiles.mBg = 7;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0x250e, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2510, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x250f, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_WATER_INFO_BG_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_WATER_INFO_BG_SCREEN, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_WATER_INFO_BG_PALETTE, NULL);
     DC_StoreAll();
     u16 *screenData = GetScreenRawData(&bgFiles.mScreenFile);
     i = 0;

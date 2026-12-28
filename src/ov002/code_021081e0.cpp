@@ -5,6 +5,7 @@
 #include "main/code_020096fc.h"
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
+#include "game_files.h"
 
 CFieldUpperSingle::CFieldUpperSingle() {}
 
@@ -54,7 +55,7 @@ s32 CFieldUpperSingle::LoadScreen() {
     switch (mLoadStep) {
         case SINGLE_SCREEN_LOAD_START:
             mMenuManager.Init(1, 0);
-            mMenuManager.StartLoadMenu(1, mMenuNumber + 0x135c, 0, 0, 0, 1, 0);
+            mMenuManager.StartLoadMenu(1, mMenuNumber + FILE_FIELD_UPPER_SINGLE_MENU_FIRST, 0, 0, 0, 1, 0);
             mLoadStep = SINGLE_SCREEN_LOAD_MENU;
             return 0;
         case SINGLE_SCREEN_LOAD_MENU:

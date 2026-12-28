@@ -13,6 +13,7 @@
 #include "main/code_0201f814.h"
 #include "main/alloc_memory.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 static inline void AddStrokePoint(StrokePointList *stroke, u16 x, u16 y) {
     stroke->mPoints[stroke->mCount].mX = x;
@@ -564,7 +565,7 @@ void SignRecognizer::InitMarkers() {
     mActorManage.InitActors(0x20);
     MI_CpuFill8(&mPenMarkerData, 0, 0xc);
     MI_CpuFill8(&mPenMarker, 0, 0x30);
-    mPenMarkerData = LoadMarkerData(0x18fc, 0xf);
+    mPenMarkerData = LoadMarkerData(FILE_SIGN_RECOGNIZER_PEN_MARKER_ACTOR, 0xf);
     penMarker = mActorManage.AddActor(0, TRUE);
     if (penMarker) {
         penMarker->SetData(mPenMarkerData, 0);
@@ -576,7 +577,7 @@ void SignRecognizer::InitMarkers() {
     }
     mPenMarker.mMarkerActor = penMarker;
     mPenMarker.SetAnim(0);
-    mStartMarkerData = LoadMarkerData(0x1900, 0xf);
+    mStartMarkerData = LoadMarkerData(FILE_FIELD_CAPTURE_LINE_ACTOR, 0xf);
     startMarker = mActorManage.AddActor(0, TRUE);
     if (startMarker) {
         startMarker->SetData(mStartMarkerData, 0);
@@ -588,7 +589,7 @@ void SignRecognizer::InitMarkers() {
     }
     mStartMarker.mMarkerActor = startMarker;
     mStartMarker.SetAnim(1);
-    mHoldMarkerData = LoadMarkerData(0x1901, 0xf);
+    mHoldMarkerData = LoadMarkerData(FILE_FIELD_CAPTURE_LINE_CHARGE_ACTOR, 0xf);
     holdMarker = mActorManage.AddActor(0, TRUE);
     if (holdMarker) {
         holdMarker->SetData(mHoldMarkerData, 0);

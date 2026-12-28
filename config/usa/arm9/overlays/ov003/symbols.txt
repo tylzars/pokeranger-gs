@@ -2442,7 +2442,7 @@ gCaptureContext kind:bss addr:0x0211dde0
 gCaptureCamera kind:bss addr:0x0211ddf0
 gCaptureParentInfo kind:bss(size=0x2c) addr:0x0211de04
 gCaptureParentSnapshot kind:bss(size=0x100) addr:0x0211de30
-@5773 kind:bss addr:0x0211df30 local
+@5120 kind:bss addr:0x0211df30 local
 gCaptureCommandManageObject kind:bss(size=0x1ec) addr:0x0211df3c
 @4160 kind:bss addr:0x0211e128 local
 gCaptureBuffers kind:bss(size=0xf0) addr:0x0211e134

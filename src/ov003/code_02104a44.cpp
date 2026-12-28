@@ -6,6 +6,7 @@
 #include "ov003/code_02116654.h"
 #include "main/code_0205787c.h"
 #include "gx_inlines.h"
+#include "game_files.h"
 
 s32 SetSkyPlayerMapPositionSyscall(SetSkyPlayerMapPositionSyscallArgs *args) {
     struct Vec3 position;
@@ -517,7 +518,7 @@ void SkyScriptPlayer::Load(s32 fileId) {
 
     fileLoadManage = GetLoadManage();
     gBinaryFileLoadManage->Load(&mScript, fileId, 0, 0);
-    fileLoadManage->Load(&mCommonScript, 0x513, 0, 0);
+    fileLoadManage->Load(&mCommonScript, FILE_SKY_COMMON_SCRIPT, 0, 0);
 }
 
 void SkyScriptPlayer::Unload() {

@@ -15,6 +15,7 @@
 #include "main/scene_ids.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CFieldMenuScene::CFieldMenuScene() {
     SoundManager *sound = &gSoundManager;
@@ -97,7 +98,7 @@ void CFieldMenuScene::LoadResource() {
     self->mState = FIELD_MENU_SCENE_STATE_INPUT;
     self->mChosenItem = FIELD_MENU_ITEM_NONE;
     self->mMenuManager.Init(1, 0);
-    self->mMenuManager.StartLoadMenu(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
+    self->mMenuManager.StartLoadMenu(0, FILE_FIELD_MENU, 0x1900, 0x1000, 0, 3, 0);
     self->mMenuManager.SetButtonAnimation(0, 1, gSaveData.GetPlayerSex());
     self->mMenuManager.SetButtonVisible(0, 2, gSaveData.GetBlock()->mShowsPartner);
     if (self->mCanOpenStylerCustom == 0) {

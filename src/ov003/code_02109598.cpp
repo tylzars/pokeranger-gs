@@ -9,6 +9,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CSkyCaptureAddBrowserState::CSkyCaptureAddBrowserState() : mText(NULL) {}
 
@@ -17,17 +18,17 @@ void CSkyCaptureAddBrowserState::Enter(CSkyContext *context) {
     COBJText *text;
 
     gBrowserTable.NopBrowserTable();
-    gBrowserTable.Load(0x9b5);
+    gBrowserTable.Load(FILE_BROWSER_TABLE);
     mAddList = &context->mCaptureContext->mBrowserAddList;
     gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[0]);
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
     context->LoadMessageFile(MESSAGE_FILE_BROWSER_LABELS);
     context->mUpper.ChangeScreen(SKY_UPPER_SCREEN_CAPTURE_POKEMON);
-    LoadBinaryFile(&mObjFiles.mCellFile, 0xa55);
-    LoadBinaryFile(&mObjFiles.mAnimFile, 0xa56);
-    LoadBinaryFile(&mObjFiles.mCharFile, 0xa57);
-    LoadBinaryFile(&mObjFiles.mPaletteFile, 0xa58);
+    LoadBinaryFile(&mObjFiles.mCellFile, FILE_CAPTURE_ADD_BROWSER_CELLS);
+    LoadBinaryFile(&mObjFiles.mAnimFile, FILE_CAPTURE_ADD_BROWSER_ANIMS);
+    LoadBinaryFile(&mObjFiles.mCharFile, FILE_CAPTURE_ADD_BROWSER_CHARS);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_CAPTURE_ADD_BROWSER_PALETTE);
     cell = new CG2DCell;
     mCell = cell;
     text = new COBJText;

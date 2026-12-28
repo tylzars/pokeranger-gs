@@ -8,6 +8,7 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 #include "message_files.h"
+#include "game_files.h"
 
 void PartyListBase::Init() {
     MessageFiles *messages = &gMessageFiles;
@@ -38,7 +39,7 @@ void PartyListBase::Init() {
         }
         mPokemonCount++;
     }
-    mMenuManager->StartLoadMenu(1, 0x136d, 0x3740, 0x1400, 0, 1, 0);
+    mMenuManager->StartLoadMenu(1, FILE_PARTY_LIST_MENU, 0x3740, 0x1400, 0, 1, 0);
     mMenuManager->SetButtonPriority(1, 0, 3);
     mMenuManager->SetButtonPriority(1, 1, 3);
     mMenuManager->SetButtonPriority(1, 2, 3);
@@ -216,13 +217,13 @@ void PokemonDetail::Init() {
     isAsync = gBinaryFileLoadManage->mIsAsync;
     mIsReloadPending = FALSE;
     if (isAsync == 0) {
-        mMenuManager->StartLoadMenu(1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
+        mMenuManager->StartLoadMenu(1, FILE_POKEMON_DETAIL_MENU, 0x1800, 0x1800, 0, 1, 0);
         InitTextBoxes();
         return;
     }
     mPokemonId = gSaveData.GetSceneArg(0);
     ReadPokemonData();
-    mMenuManager->StartLoadMenu(1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
+    mMenuManager->StartLoadMenu(1, FILE_POKEMON_DETAIL_MENU, 0x1800, 0x1800, 0, 1, 0);
     mLoadStep = POKEMON_DETAIL_STEP_WAIT_MENU;
 }
 
@@ -237,8 +238,9 @@ BOOL PokemonDetail::AdvanceLoad() {
         case POKEMON_DETAIL_STEP_WAIT_MENU:
             if (mMenuManager->AdvanceMenuLoad() != 0) {
                 imageOffset = mImageIndex << 1;
-                mImageFiles =
-                    (mMenuManager->LoadObjFiles(1, 0x143a, 0x1439, imageOffset + 0x143b, imageOffset + 0x143c, 1, 1));
+                mImageFiles = (mMenuManager->LoadObjFiles(1, 0x143a, FILE_POKEMON_IMAGE_ANIMS,
+                                                          imageOffset + FILE_POKEMON_IMAGE_CHARS_FIRST,
+                                                          imageOffset + 0x143c, 1, 1));
                 secondOffset = mAssistKind << 2;
                 mAssistFiles = (mMenuManager->LoadObjFiles(1, secondOffset + 0xe02, secondOffset + 0xe01,
                                                            secondOffset + 0xe03, secondOffset + 0xe04, 2, 1));
@@ -273,7 +275,8 @@ BOOL PokemonDetail::AdvanceLoad() {
 void NopPokemonDetail(PokemonDetail *detail, s32 unused) {}
 
 void PokemonDetail::InitContents() {
-    mImageFiles = mMenuManager->LoadObjFiles(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 1);
+    mImageFiles =
+        mMenuManager->LoadObjFiles(1, 0x143a, FILE_POKEMON_IMAGE_ANIMS, FILE_POKEMON_IMAGE_CHARS_FIRST, 0x143c, 1, 1);
     mAssistFiles = mMenuManager->LoadObjFiles(1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
     mFieldMoveFiles = mMenuManager->LoadObjFiles(1, 0xe4a, 0xe49, 0xe4b, 0xe4c, 2, 1);
     mMenuManager->SetExtObjAnimation(1, 0xe, mImageFiles, 0);
@@ -313,7 +316,8 @@ void PokemonDetail::ReloadPokemon() {
     }
     ReadPokemonData();
     imageOffset = mImageIndex << 1;
-    mMenuManager->ReloadObjFiles(1, mImageFiles, 0x143a, 0x1439, imageOffset + 0x143b, imageOffset + 0x143c, 1);
+    mMenuManager->ReloadObjFiles(1, mImageFiles, 0x143a, FILE_POKEMON_IMAGE_ANIMS,
+                                 imageOffset + FILE_POKEMON_IMAGE_CHARS_FIRST, imageOffset + 0x143c, 1);
     secondOffset = mAssistKind << 2;
     mMenuManager->ReloadObjFiles(1, mAssistFiles, secondOffset + 0xe02, secondOffset + 0xe01, secondOffset + 0xe03,
                                  secondOffset + 0xe04, 2);

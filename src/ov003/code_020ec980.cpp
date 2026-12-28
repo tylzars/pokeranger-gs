@@ -3,6 +3,7 @@
 #include "ov003/code_020ec980.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020e9ebc.h"
+#include "game_files.h"
 
 static inline s32 InArea980(const Vec2 &position) {
     return position.mX >= -0x40000 && position.mX < 0x140000 && position.mY >= -0x40000 && position.mY < 0x140000;
@@ -237,15 +238,15 @@ void PartyAssistMenu::LoadFiles() {
         return;
     }
     if (gCurrentCaptureContext->IsSinglePlay()) {
-        LoadBinaryFile(&mFiles.mCellFile, 0x1ab6);
-        LoadBinaryFile(&mFiles.mAnimFile, 0x1ab7);
-        LoadBinaryFile(&mFiles.mCharFile, 0x1ab8);
-        LoadBinaryFile(&mFiles.mPaletteFile, 0x1ab9);
+        LoadBinaryFile(&mFiles.mCellFile, FILE_PARTY_ASSIST_MENU_SINGLE_CELLS);
+        LoadBinaryFile(&mFiles.mAnimFile, FILE_PARTY_ASSIST_MENU_SINGLE_ANIMS);
+        LoadBinaryFile(&mFiles.mCharFile, FILE_PARTY_ASSIST_MENU_SINGLE_CHARS);
+        LoadBinaryFile(&mFiles.mPaletteFile, FILE_PARTY_ASSIST_MENU_SINGLE_PALETTE);
     } else {
-        LoadBinaryFile(&mFiles.mCellFile, 0x1aba);
-        LoadBinaryFile(&mFiles.mAnimFile, 0x1abb);
-        LoadBinaryFile(&mFiles.mCharFile, 0x1abc);
-        LoadBinaryFile(&mFiles.mPaletteFile, 0x1abd);
+        LoadBinaryFile(&mFiles.mCellFile, FILE_PARTY_ASSIST_MENU_MULTI_CELLS);
+        LoadBinaryFile(&mFiles.mAnimFile, FILE_PARTY_ASSIST_MENU_MULTI_ANIMS);
+        LoadBinaryFile(&mFiles.mCharFile, FILE_PARTY_ASSIST_MENU_MULTI_CHARS);
+        LoadBinaryFile(&mFiles.mPaletteFile, FILE_PARTY_ASSIST_MENU_MULTI_PALETTE);
     }
     i = 0;
     if (i < mItemCount) {
@@ -258,14 +259,18 @@ void PartyAssistMenu::LoadFiles() {
                 if (!gCurrentCaptureContext->IsSinglePlay() && assistKind == POKE_ASSIST_RECOVER) {
                     assistKind = 3;
                 }
-                LoadBinaryFile(&item->mIconFiles.mCellFile, (iconNumber << 2) + 0xe7a);
-                LoadBinaryFile(&item->mIconFiles.mAnimFile, (iconNumber << 2) + 0xe79);
-                LoadBinaryFile(&item->mIconFiles.mCharFile, (iconNumber << 2) + 0xe7b);
-                LoadBinaryFile(&item->mIconFiles.mPaletteFile, (iconNumber << 2) + 0xe7c);
-                LoadBinaryFile(&item->mAssistKindFiles.mCellFile, (assistKind << 2) + 0xe02);
-                LoadBinaryFile(&item->mAssistKindFiles.mAnimFile, (assistKind << 2) + 0xe01);
-                LoadBinaryFile(&item->mAssistKindFiles.mCharFile, (assistKind << 2) + 0xe03);
-                LoadBinaryFile(&item->mAssistKindFiles.mPaletteFile, (assistKind << 2) + 0xe04);
+                LoadBinaryFile(&item->mIconFiles.mCellFile, (iconNumber << 2) + FILE_POKEMON_ICON_CELLS_FIRST);
+                LoadBinaryFile(&item->mIconFiles.mAnimFile, (iconNumber << 2) + FILE_POKEMON_ICON_ANIMS_FIRST);
+                LoadBinaryFile(&item->mIconFiles.mCharFile, (iconNumber << 2) + FILE_POKEMON_ICON_CHARS_FIRST);
+                LoadBinaryFile(&item->mIconFiles.mPaletteFile, (iconNumber << 2) + FILE_POKEMON_ICON_PALETTE_FIRST);
+                LoadBinaryFile(&item->mAssistKindFiles.mCellFile,
+                               (assistKind << 2) + FILE_ASSIST_KIND_ICON_CELLS_FIRST);
+                LoadBinaryFile(&item->mAssistKindFiles.mAnimFile,
+                               (assistKind << 2) + FILE_ASSIST_KIND_ICON_ANIMS_FIRST);
+                LoadBinaryFile(&item->mAssistKindFiles.mCharFile,
+                               (assistKind << 2) + FILE_ASSIST_KIND_ICON_CHARS_FIRST);
+                LoadBinaryFile(&item->mAssistKindFiles.mPaletteFile,
+                               (assistKind << 2) + FILE_ASSIST_KIND_ICON_PALETTE_FIRST);
             }
             i++;
             item++;

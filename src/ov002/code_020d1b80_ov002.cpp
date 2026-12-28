@@ -27,6 +27,7 @@
 #include "code_02079c48.h"
 #include "code_02076ecc.h"
 #include "message_files.h"
+#include "game_files.h"
 
 s32 RunAndInvert(s32 func) {
     if (func != 0) {
@@ -94,7 +95,7 @@ void CFieldScene::LoadResource() {
     gMessageFiles.FindOrLoad(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     gBrowserTable.NopBrowserTable();
-    gBrowserTable.Load(0x9b5);
+    gBrowserTable.Load(FILE_BROWSER_TABLE);
     s32 mapId = gSaveData.GetBlock()->mMapId;
     FieldMapDataRow *mapRow = gFieldMapDataManage.GetRow(mapId);
     CFieldContext *context;
@@ -195,13 +196,16 @@ void CFieldScene::LoadResource() {
     if (isRideAfterSign) {
         switch (gSignSceneData.GetSignIndex()) {
             case 0:
-                params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6ae : 0x6a3;
+                params->mRideFileId =
+                    gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_RAIKOU_GIRL_ACTOR : FILE_FIELD_RIDE_RAIKOU_BOY_ACTOR;
                 break;
             case 1:
-                params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6af : 0x6a4;
+                params->mRideFileId =
+                    gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_ENTEI_GIRL_ACTOR : FILE_FIELD_RIDE_ENTEI_BOY_ACTOR;
                 break;
             case 2:
-                params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6b0 : 0x6a5;
+                params->mRideFileId =
+                    gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_SUIKUN_GIRL_ACTOR : FILE_FIELD_RIDE_SUIKUN_BOY_ACTOR;
                 break;
             default:
                 params->mRideFileId = -1;
@@ -210,13 +214,16 @@ void CFieldScene::LoadResource() {
     } else {
         switch (gSaveData.GetBlock()->mRideKind) {
             case PLAYER_RIDE_RAIKOU:
-                params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6ae : 0x6a3;
+                params->mRideFileId =
+                    gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_RAIKOU_GIRL_ACTOR : FILE_FIELD_RIDE_RAIKOU_BOY_ACTOR;
                 break;
             case PLAYER_RIDE_ENTEI:
-                params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6af : 0x6a4;
+                params->mRideFileId =
+                    gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_ENTEI_GIRL_ACTOR : FILE_FIELD_RIDE_ENTEI_BOY_ACTOR;
                 break;
             case PLAYER_RIDE_SUIKUN:
-                params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6b0 : 0x6a5;
+                params->mRideFileId =
+                    gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_SUIKUN_GIRL_ACTOR : FILE_FIELD_RIDE_SUIKUN_BOY_ACTOR;
                 break;
             default:
                 params->mRideFileId = -1;

@@ -3,6 +3,7 @@
 #include "ov003/code_020d8cc8_ov003.h"
 #include "ov003/code_020d9970.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 BonusPointsDisplay::BonusPointsDisplay() {}
 
@@ -26,7 +27,7 @@ void BonusPointsDisplay::Load() {
         mBackActor.mUsesFixedSortKey = TRUE;
         mBackActor.mFixedSortKey = 0x1000;
     }
-    symbolData = gCaptureActorDataManage.FindData(0x18f9, -1, 0x65);
+    symbolData = gCaptureActorDataManage.FindData(FILE_CAPTURE_NUMBER_ACTOR, -1, 0x65);
     if (symbolData) {
         mSymbolActor.SetData(symbolData, 0);
         mSymbolActor.mDrawImp.mPaletteNumber = 1;

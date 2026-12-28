@@ -5,6 +5,7 @@
 #include "fx_mtx44.h"
 #include "ov003/code_020e7934.h"
 #include "main/code_02001000.h"
+#include "game_files.h"
 
 CDemoLine::CDemoLine() : mColorFrame(0), mColor(0x7fff) {}
 
@@ -21,8 +22,8 @@ void CDemoLine::Reset() {
 }
 
 void CDemoLine::FindActorData() {
-    mActorData =
-        (struct ActorDataView *) gCurrentDemoContext->mActorDataManage.FindOrLoadData(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
+    mActorData = (struct ActorDataView *) gCurrentDemoContext->mActorDataManage.FindOrLoadData(FILE_STYLER_LINE_ACTOR,
+                                                                                               -1, 5, 0, 0, 0, 0, 0, 0);
 }
 
 void CDemoLine::Update(s32 frames) {

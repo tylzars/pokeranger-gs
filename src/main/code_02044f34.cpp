@@ -22,6 +22,7 @@
 #include "main/code_0200148c.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02079c48.h"
+#include "game_files.h"
 
 CCommuFieldUpper *gCommuFieldUpper;
 CCommuDataManager *gCommuDataManager;
@@ -112,9 +113,9 @@ void CCommuScene::LoadResource() {
     SetOwnName(gCommuDataManager, (s8 *) GetSaveBlock()->mPlayerName);
     heap = GetCurrentHeap();
     SetCurrentHeap(1);
-    gCommuAreaChoiceTable.Load(0x24e6);
-    gCommuQuestTable.Load(0x24e7);
-    gCommuAreaObjectTable.Load(0x24e8);
+    gCommuAreaChoiceTable.Load(FILE_COMMU_AREA_CHOICE_TABLE);
+    gCommuQuestTable.Load(FILE_COMMU_QUEST_TABLE);
+    gCommuAreaObjectTable.Load(FILE_COMMU_AREA_OBJECT_TABLE);
     OpenFirstScene();
     SetCurrentHeap(heap);
     gCommuAreaChoiceTable.NopCommuAreaChoiceTable();

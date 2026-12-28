@@ -1,4 +1,5 @@
 #include "main/code_02022580.h"
+#include "game_files.h"
 
 BackupScript::BackupScript() {}
 
@@ -25,7 +26,7 @@ void BackupScript::Init() {
     TryIdentifyBackup(this);
     mIsRunning = FALSE;
     mRunner.Init(mStack, 0x80);
-    gBinaryFileLoadManage->Load(&mScriptFile, 0x699, 0, 0);
+    gBinaryFileLoadManage->Load(&mScriptFile, FILE_BACKUP_SCRIPT, 0, 0);
     mScriptBlock = mScriptFile.GetScriptBlock();
     mUseAsync = TRUE;
 }

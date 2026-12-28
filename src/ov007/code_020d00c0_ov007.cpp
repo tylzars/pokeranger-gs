@@ -18,6 +18,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 u8 gLoadResourceString[16] = "LoadResource";
 
@@ -126,7 +127,7 @@ void CSignScene::LoadResource() {
     }
     LoadModeMenu();
     gSignSceneData.SetSignIndex(mSignIndex);
-    gCaptureBG.Load(0x1a04, 0x1a05);
+    gCaptureBG.Load(FILE_CAPTURE_BG_INDEX_2_CHARS, FILE_CAPTURE_BG_INDEX_2_PALETTE);
     switch (mMode) {
         case 0:
             gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
@@ -156,9 +157,9 @@ void CSignScene::LoadResource() {
     }
     CreateActors(0);
     mBgFiles.mBg = 2;
-    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x233a, 0);
-    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x233c, 0);
-    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x233b, 0);
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_SIGN_BG2_CHARS, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_SIGN_BG2_SCREEN, 0);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_SIGN_BG2_PALETTE, 0);
     DC_StoreAll();
     mBgFiles.UploadChars(0, 0, 0);
     mBgFiles.UploadScreenMap(0, 0, 0);
@@ -167,9 +168,9 @@ void CSignScene::LoadResource() {
     mBgFiles.UnloadScreenFile();
     mBgFiles.UnloadPaletteFile();
     mBgFiles.mBg = 3;
-    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x233d, 0);
-    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x233f, 0);
-    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x233e, 0);
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_SIGN_BG3_CHARS, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_SIGN_BG3_SCREEN, 0);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_SIGN_BG3_PALETTE, 0);
     DC_StoreAll();
     mBgFiles.UploadChars(0, 0, 0);
     mBgFiles.UploadScreenMap(0, 0, 0);
@@ -601,9 +602,9 @@ s32 CSignScene::LoadSignPicture(s32 signIndex) {
         }
     }
     mBgFiles.mBg = 3;
-    mBgFiles.LoadFile(&mBgFiles.mCharFile, picture + (picture << 1) + 0x2311, 0);
-    mBgFiles.LoadFile(&mBgFiles.mScreenFile, picture + (picture << 1) + 0x2313, 0);
-    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, picture + (picture << 1) + 0x2312, 0);
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, picture + (picture << 1) + FILE_SIGN_PICTURE_CHARS_FIRST, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, picture + (picture << 1) + FILE_SIGN_PICTURE_SCREEN_FIRST, 0);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, picture + (picture << 1) + FILE_SIGN_PICTURE_PALETTE_FIRST, 0);
     DC_StoreAll();
     mBgFiles.UploadChars(0, 0, 0);
     mBgFiles.UploadScreenMap(0, 0, 0);
@@ -723,7 +724,7 @@ void CSignScene::LoadModeMenu() {
         case 2:
         case 4:
         case 5:
-            mMenuFileId = 0x1366;
+            mMenuFileId = FILE_SIGN_UPPER_MENU;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             break;
         case 1:
@@ -731,7 +732,7 @@ void CSignScene::LoadModeMenu() {
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             break;
         case 3:
-            mMenuFileId = 0x136f;
+            mMenuFileId = FILE_SIGN_UPPER_MODE3_MENU;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             mMenuManager.SetButtonVisible(1, 0, FALSE);
             mMenuManager.SetButtonVisible(1, 1, FALSE);
@@ -748,7 +749,7 @@ void CSignScene::LoadModeMenu() {
             break;
         case 6: {
             s32 clearedBits = 1;
-            mMenuFileId = 0x1370;
+            mMenuFileId = FILE_SIGN_UPPER_MODE6_MENU;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0, 0x6000, 0, 1, 0);
             u16 chapter = gSaveData.GetBlock()->mChapter;
             if (chapter == 0x21) {

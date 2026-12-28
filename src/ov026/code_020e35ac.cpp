@@ -12,6 +12,7 @@
 #include "ov026/code_020e2a08_ov026.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 #define TRADE_CURSOR_LAST_CATCH 0xa
 #define TRADE_CURSOR_SEND 0xb
@@ -221,7 +222,7 @@ void CMultiPlayTradeScene::LoadMenuResource() {
     StartSeqIfStopped(GRP_BGM_RANGERNET, SEQ_BGM_RANGERNET);
     mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_SCORE);
-    mMenuManager.StartLoadMenu(0, 0x1388, 0x3000, 0x1000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_TRADE_MENU, 0x3000, 0x1000, 0, 1, 0);
     InitTextBoxes();
     LoadIconObjects();
     InitMemberButtons();

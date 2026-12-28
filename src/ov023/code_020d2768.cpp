@@ -8,6 +8,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CWaterInfoState gWaterInfoState;
 
@@ -19,7 +20,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
 
     context->mEnableFlags = 0;
     GXS_SetVisiblePlane(1);
-    mActor.SetData(context->mActorDataManage.FindOrLoadData(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), NULL);
+    mActor.SetData(context->mActorDataManage.FindOrLoadData(FILE_WATER_INFO_ACTOR, 0xffff, 5, 0, 0, 0, 0, 0, 0), NULL);
     mActor.Enable();
     context->mBackground.Reset();
     context->LoadMessageFile(MESSAGE_FILE_SIGN_INPUT);

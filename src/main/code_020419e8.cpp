@@ -9,6 +9,7 @@
 #include "g3_inlines.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0207638c.h"
+#include "game_files.h"
 
 CCaptureBG gCaptureBG;
 
@@ -159,7 +160,7 @@ void CCaptureBG::SubmitDraw(IDrawableListener *listener) {
 }
 
 void CCaptureBG::LoadByIndex(s32 index) {
-    Load((index << 1) + 0x1a00, (index << 1) + 0x1a01);
+    Load((index << 1) + FILE_CAPTURE_BG_CHARS_FIRST, (index << 1) + FILE_CAPTURE_BG_PALETTE_FIRST);
 }
 
 void CCaptureBG::SetPosition(s32 xPos, s32 yPos) {

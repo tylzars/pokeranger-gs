@@ -11,6 +11,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 void ScrollList::SetScrollAndRow(s32 scroll, s32 row) {
     s32 i;
@@ -102,9 +103,9 @@ void MessageWindow::InitGraphics(s32 bgNumber, s32 setsPriority) {
     isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0xa2, __FUNCTION__);
     mBgFiles.mBg = mBg;
-    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x1902, NULL);
-    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x1904, NULL);
-    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x1903, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_MESSAGE_WINDOW_CHARS, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_MESSAGE_WINDOW_SCREEN, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_MESSAGE_WINDOW_PALETTE, NULL);
     DC_StoreAll();
     mBgFiles.UploadChars(0, 0, 0);
     mBgFiles.UploadScreenMap(0, 0, 0);
@@ -531,8 +532,8 @@ void MessageWindow::WindowInit() {
     WindowCharInit();
     isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x34c, __FUNCTION__);
-    LoadBinaryFile(&mObjFiles.mCellFile, 0x1000167);
-    LoadBinaryFile(&mObjFiles.mAnimFile, 0x1000168);
+    LoadBinaryFile(&mObjFiles.mCellFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_CELLS);
+    LoadBinaryFile(&mObjFiles.mAnimFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_ANIMS);
     DC_StoreAll();
     files = &mObjFiles;
     mWaitIconCell.mFiles = files;
@@ -560,8 +561,8 @@ void MessageWindow::WindowCharInit() {
 
     isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x37a, __FUNCTION__);
-    LoadBinaryFile(&mObjFiles.mCharFile, 0x1000165);
-    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1000166);
+    LoadBinaryFile(&mObjFiles.mCharFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_CHARS);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_PALETTE);
     DC_StoreAll();
     mObjFiles.UploadChars(0, 0, 0, 0);
     mObjFiles.UploadPalette(0, 0, 0, 0x60);
@@ -774,15 +775,15 @@ void MessageWindow::LoadYesNoButton() {
     mObjFiles.UnloadAnimFile();
     isAsync = gBinaryFileLoadManage->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x4a8, __FUNCTION__);
-    LoadBinaryFile(&mObjFiles.mCharFile, 0x1000165);
-    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1000166);
+    LoadBinaryFile(&mObjFiles.mCharFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_CHARS);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_PALETTE);
     DC_StoreAll();
     mObjFiles.UploadChars(0, 0, 0, 0);
     mObjFiles.UploadPalette(0, 0, 0, 0x60);
     mObjFiles.UnloadCharFile();
     mObjFiles.UnloadPaletteFile();
-    LoadBinaryFile(&mObjFiles.mCellFile, 0x1000167);
-    LoadBinaryFile(&mObjFiles.mAnimFile, 0x1000168);
+    LoadBinaryFile(&mObjFiles.mCellFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_CELLS);
+    LoadBinaryFile(&mObjFiles.mAnimFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_ANIMS);
     files = &mObjFiles;
     mWaitIconCell.mFiles = files;
     i = 0;
@@ -808,15 +809,15 @@ void MessageWindow::LoadReleaseButton() {
     mObjFiles.UnloadAnimFile();
     isAsync = gBinaryFileLoadManage->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x4d6, __FUNCTION__);
-    LoadBinaryFile(&mObjFiles.mCharFile, 0x1000169);
-    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x100016a);
+    LoadBinaryFile(&mObjFiles.mCharFile, FILE_MESSAGE_WINDOW_RELEASE_BUTTON_CHARS);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_MESSAGE_WINDOW_RELEASE_BUTTON_PALETTE);
     DC_StoreAll();
     mObjFiles.UploadChars(0, 0, 0, 0);
     mObjFiles.UploadPalette(0, 0, 0, 0x60);
     mObjFiles.UnloadCharFile();
     mObjFiles.UnloadPaletteFile();
-    LoadBinaryFile(&mObjFiles.mCellFile, 0x100016b);
-    LoadBinaryFile(&mObjFiles.mAnimFile, 0x100016c);
+    LoadBinaryFile(&mObjFiles.mCellFile, FILE_MESSAGE_WINDOW_RELEASE_BUTTON_CELLS);
+    LoadBinaryFile(&mObjFiles.mAnimFile, FILE_MESSAGE_WINDOW_RELEASE_BUTTON_ANIMS);
     files = &mObjFiles;
     mWaitIconCell.mFiles = files;
     i = 0;
@@ -842,15 +843,15 @@ void MessageWindow::LoadSaveButton() {
     mObjFiles.UnloadAnimFile();
     isAsync = gBinaryFileLoadManage->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x503, __FUNCTION__);
-    LoadBinaryFile(&mObjFiles, 0x1905);
-    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1906);
+    LoadBinaryFile(&mObjFiles, FILE_MESSAGE_WINDOW_SAVE_BUTTON_CHARS);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_MESSAGE_WINDOW_SAVE_BUTTON_PALETTE);
     DC_StoreAll();
     mObjFiles.UploadChars(0, 0, 0, 0);
     mObjFiles.UploadPalette(0, 0, 0, 0x60);
     mObjFiles.UnloadCharFile();
     mObjFiles.UnloadPaletteFile();
-    LoadBinaryFile(&mObjFiles.mCellFile, 0x1907);
-    LoadBinaryFile(&mObjFiles.mAnimFile, 0x1908);
+    LoadBinaryFile(&mObjFiles.mCellFile, FILE_MESSAGE_WINDOW_SAVE_BUTTON_CELLS);
+    LoadBinaryFile(&mObjFiles.mAnimFile, FILE_MESSAGE_WINDOW_SAVE_BUTTON_ANIMS);
     files = &mObjFiles;
     mWaitIconCell.mFiles = files;
     i = 0;

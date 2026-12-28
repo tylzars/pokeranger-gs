@@ -5,6 +5,7 @@
 #include "main/code_0205c43c.h"
 #include "main/code_0205d0e8.h"
 #include "main/alloc_memory.h"
+#include "game_files.h"
 
 RangerNetMissionFlags gRangerNetMissionFlags;
 
@@ -178,23 +179,23 @@ void InitStationedParamData(u8 *manage) {
     wasAsync = loadManage->mIsAsync;
     loadManage->SetAsync(0, "StationedParamDataManage.cpp", 0x23, gStationedParamInitName);
     gPokeParamTable.NopPokeParamTable();
-    gPokeParamTable.Load(0x9b0);
+    gPokeParamTable.Load(FILE_POKE_PARAM_TABLE);
     gTargetObjectParamTable.NopTargetObjectParamTable();
-    gTargetObjectParamTable.Load(0x9af);
+    gTargetObjectParamTable.Load(FILE_TARGET_OBJECT_PARAM_TABLE);
     gPartyNpcParamTable.NopPartyNpcParamTable();
-    gPartyNpcParamTable.Load(0x9b1);
+    gPartyNpcParamTable.Load(FILE_PARTY_NPC_PARAM_TABLE);
     gChapterStartTable.NopChapterStartTable();
-    gChapterStartTable.Load(0x9b3);
+    gChapterStartTable.Load(FILE_CHAPTER_START_TABLE);
     gLevelTable.Unload();
-    gLevelTable.Load(0x9b4);
+    gLevelTable.Load(FILE_LEVEL_TABLE);
     gPokemonSkillDataTables.NopPokemonSkillTables();
     gPokemonSkillDataTables.LoadTables();
     gPokePortTable.Unload();
     gPokePortTable.Load();
     gMultiPartnerTable.NopMultiPartnerTable();
-    gMultiPartnerTable.Load(0x9b8);
+    gMultiPartnerTable.Load(FILE_MULTI_PARTNER_TABLE);
     gMultiPlayLevelTable.NopMultiPlayLevelTable();
-    gMultiPlayLevelTable.Load(0x9b9);
+    gMultiPlayLevelTable.Load(FILE_MULTI_PLAY_LEVEL_TABLE);
     gFieldMapDataManage.Load();
     gBinaryFileLoadManage->SetAsync(wasAsync, "StationedParamDataManage.cpp", 0x4b, gStationedParamInitName);
 }

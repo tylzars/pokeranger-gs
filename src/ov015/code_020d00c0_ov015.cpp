@@ -14,6 +14,7 @@
 #include "main/scene_ids.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CQuestScene::CQuestScene() {
     gSoundManager.ResetToMenuGroup();
@@ -139,11 +140,12 @@ void CQuestScene::LoadResource() {
     mRegionNumber = 0;
     mNeedsListRebuild = FALSE;
     mMenuManager.Init(1, 0);
-    mMenuManager.StartLoadMenu(0, 0x1377, 0x1500, 0x800, 0, 1, 0);
-    mMenuManager.StartLoadMenu(1, 0x1376, 0x300, 0x1800, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_QUEST_LOWER_MENU, 0x1500, 0x800, 0, 1, 0);
+    mMenuManager.StartLoadMenu(1, FILE_QUEST_UPPER_MENU, 0x300, 0x1800, 0, 1, 0);
     s32 iconFileOffset = GetQuestEntry(mSelectedQuest)->mIconNumber * 4;
-    mIconFiles = mMenuManager.LoadObjFiles(1, iconFileOffset + 0xd96, iconFileOffset + 0xd95, iconFileOffset + 0xd97,
-                                           iconFileOffset + 0xd98, 1, 1);
+    mIconFiles = mMenuManager.LoadObjFiles(
+        1, iconFileOffset + FILE_QUEST_ICON_CELLS_FIRST, iconFileOffset + FILE_QUEST_ICON_ANIMS_FIRST,
+        iconFileOffset + FILE_QUEST_ICON_CHARS_FIRST, iconFileOffset + FILE_QUEST_ICON_PALETTE_FIRST, 1, 1);
     mMenuManager.SetExtObjAnimation(1, 1, mIconFiles, 0);
     mMenuManager.InitLabelTextBox(0, 14, 0, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, 9, 0, FONT_FILE_15, -1, -1);
@@ -447,8 +449,9 @@ void CQuestScene::ReloadQuest() {
     s32 iconFileOffset;
 
     iconFileOffset = GetQuestEntry(mSelectedQuest)->mIconNumber << 2;
-    mMenuManager.ReloadObjFiles(1, mIconFiles, iconFileOffset + 0xd96, iconFileOffset + 0xd95, iconFileOffset + 0xd97,
-                                iconFileOffset + 0xd98, 1);
+    mMenuManager.ReloadObjFiles(
+        1, mIconFiles, iconFileOffset + FILE_QUEST_ICON_CELLS_FIRST, iconFileOffset + FILE_QUEST_ICON_ANIMS_FIRST,
+        iconFileOffset + FILE_QUEST_ICON_CHARS_FIRST, iconFileOffset + FILE_QUEST_ICON_PALETTE_FIRST, 1);
     PrintQuestDetails();
     mIsQuestReloadPending = FALSE;
 }

@@ -8,6 +8,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "mi_memory.h"
+#include "game_files.h"
 
 const struct RectS16 gDemoMenuRects[2] = {
     {48, 56, 160, 32},
@@ -266,10 +267,10 @@ void DemoMenu::LoadSprites() {
     s32 palOfs;
     s32 i;
 
-    LoadBinaryFile(&mObjFiles[0].mCellFile, 0x2578);
-    LoadBinaryFile(&mObjFiles[0].mAnimFile, 0x2577);
-    LoadBinaryFile(&mObjFiles[0], 0x2579);
-    LoadBinaryFile(&mObjFiles[0].mPaletteFile, 0x257a);
+    LoadBinaryFile(&mObjFiles[0].mCellFile, FILE_DEMO_MENU_CURSOR_CELLS);
+    LoadBinaryFile(&mObjFiles[0].mAnimFile, FILE_DEMO_MENU_CURSOR_ANIMS);
+    LoadBinaryFile(&mObjFiles[0], FILE_DEMO_MENU_CURSOR_CHARS);
+    LoadBinaryFile(&mObjFiles[0].mPaletteFile, FILE_DEMO_MENU_CURSOR_PALETTE);
     DC_StoreAll();
     charOfs = 0x1800;
     palOfs = 0x60;
@@ -287,10 +288,10 @@ void DemoMenu::LoadSprites() {
             mItems[i].mIsShown = TRUE;
             mItems[i].mRect = &gDemoSaveMenuRects[i];
         }
-        LoadBinaryFile(&mObjFiles[1].mCellFile, 0x9fd);
-        LoadBinaryFile(&mObjFiles[1].mAnimFile, 0x9fe);
-        LoadBinaryFile(&mObjFiles[1], 0x9ff);
-        LoadBinaryFile(&mObjFiles[1].mPaletteFile, 0xa00);
+        LoadBinaryFile(&mObjFiles[1].mCellFile, FILE_DEMO_MENU_PLAYER_CELLS);
+        LoadBinaryFile(&mObjFiles[1].mAnimFile, FILE_DEMO_MENU_PLAYER_ANIMS);
+        LoadBinaryFile(&mObjFiles[1], FILE_DEMO_MENU_PLAYER_CHARS);
+        LoadBinaryFile(&mObjFiles[1].mPaletteFile, FILE_DEMO_MENU_PLAYER_PALETTE);
         DC_StoreAll();
         mObjFiles[1].UploadChars(0, 0, charOfs, 0x3c0);
         mObjFiles[1].UploadPalette(0, 0, palOfs, 0x140);
@@ -320,9 +321,12 @@ void DemoMenu::LoadBg() {
 
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x208 | 0x4400;
     mBgFiles.mBg = 3;
-    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x2572, NULL);
-    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x2573, NULL);
-    mBgFiles.LoadFile(&mBgFiles.mScreenFile, (mFlags & DEMO_MENU_FLAG_HAS_SAVE) != 0 ? 0x2574 : 0x2575, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_DEMO_MENU_BG_CHARS, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_DEMO_MENU_BG_PALETTE, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile,
+                      (mFlags & DEMO_MENU_FLAG_HAS_SAVE) != 0 ? FILE_DEMO_MENU_BG_SAVE_SCREEN
+                                                              : FILE_DEMO_MENU_BG_NO_SAVE_SCREEN,
+                      NULL);
     DC_StoreAll();
     paletteData = mBgFiles.mPaletteFile.GetRawData();
     MIi_CpuCopy16(paletteData + 0x60, paletteData + 0x20, 0x20);

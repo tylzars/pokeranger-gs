@@ -5,6 +5,7 @@
 #include "gx_inlines.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 void CStaffrollContext::Term() {
     s32 index;
@@ -88,22 +89,22 @@ void CStaffrollContext::InitBase(CScene *scene) {
     mBackground.Load();
     actorDataManage = &mActorDataManage;
     mEnvEffectManage->InitEffects(actorDataManage);
-    mRollText.Init(LoadMessageFile(0x25d8));
+    mRollText.Init(LoadMessageFile(FILE_STAFFROLL_MESSAGES));
     gSkyCameras->InitCamera(3, 0, NULL);
     struct SkyCamera *camera = &gSkyCameras[3];
     camera->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
     mEnemyObjectManage->InitEnemies(camera);
     mShotObjectManage->InitShots();
     mMapFileId = 0;
-    mScriptPlayer.Load(0x536);
+    mScriptPlayer.Load(FILE_STAFFROLL_SCRIPT);
     mScriptPlayer.Start();
     mEnvEffectManage->FillEffects();
     {
         struct BgFiles bgFiles;
         bgFiles.mBg = 4;
-        bgFiles.LoadFile(&bgFiles.mCharFile, 0x2535, NULL);
-        bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x2536, NULL);
-        bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2537, NULL);
+        bgFiles.LoadFile(&bgFiles.mCharFile, FILE_STAFFROLL_BG_CHARS, NULL);
+        bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_STAFFROLL_BG_PALETTE, NULL);
+        bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_STAFFROLL_BG_SCREEN, NULL);
         DC_StoreAll();
         bgFiles.UploadChars(0, 0, 0);
         bgFiles.UploadScreenMap(0, 0, 0);
@@ -127,10 +128,10 @@ void CStaffrollContext::InitBase(CScene *scene) {
     }
     gEnvEffectManage.AddEffect(7);
     gEnvEffectManage.AddEffect(0xb);
-    actorDataManage->FindOrLoadData(0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
+    actorDataManage->FindOrLoadData(FILE_SKY_SHADOW_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
     gBinaryFileLoadManage->SetAsync(TRUE, "StaffrollContext.cpp", 0x106, __FUNCTION__);
     for (index = 0; index <= 0xa; index++) {
-        RequestActorData(actorDataManage, index + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, index + FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     for (index = 0; index < mActorDataIdCount; index++) {
         RequestActorData(actorDataManage, mActorDataIds[index], -1, 5, 0, 0, 0, 0, 0, 0);

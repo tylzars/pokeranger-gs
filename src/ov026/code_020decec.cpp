@@ -5,6 +5,7 @@
 #include "main/code_02001000.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
     mScene = NULL;
@@ -37,7 +38,7 @@ void CMultiPlayQuestExperience::Init(CMultiPlayMenuScene *scene, MenuManager *me
     mMessages->FindOrLoad(MESSAGE_FILE_CAPTURE_RESULT);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_SCORE);
     mMessages->FindOrLoad(MESSAGE_FILE_QUEST_FAILURE);
-    mMenuManager->StartLoadMenu(mScreen, 0x13b1, 0x3500, 0x400, 0, 1, 0);
+    mMenuManager->StartLoadMenu(mScreen, FILE_MULTI_PLAY_QUEST_EXPERIENCE_MENU, 0x3500, 0x400, 0, 1, 0);
     levelCounter = new CDoubleDigitCounter();
     mLevelCounter = levelCounter;
     mLevelCounter->Init(mMenuManager, mScreen, 8, 9, 0);

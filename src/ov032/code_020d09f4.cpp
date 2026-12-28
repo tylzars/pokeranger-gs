@@ -13,6 +13,7 @@
 #include "main/code_0202271c.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 void CDownloadMissionEndScene::LoadResource() {
     SaveData *saveData = &gSaveData;
@@ -53,9 +54,9 @@ void CDownloadMissionEndScene::LoadResource() {
     gScreenFaders.SetMinBrightness(1);
     mBgFiles.Unload();
     mBgFiles.mBg = 4;
-    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0xb72, NULL);
-    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0xb71, NULL);
-    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0xb73, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, NULL);
     DC_StoreAll();
     mBgFiles.UploadChars(0, 0, 0);
     mBgFiles.UploadScreenMap(0, 0, 0);

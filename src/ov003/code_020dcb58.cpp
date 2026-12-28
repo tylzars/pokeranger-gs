@@ -21,6 +21,7 @@
 #include "fx_mtx44.h"
 #include "main/code_02001000.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 struct CapturePokemonParam;
 
@@ -227,7 +228,7 @@ void CCapturePlayer::LoadActors() {
 
     dataManage = &gCaptureActorDataManage;
     SetStylerTipData(0);
-    lineData = dataManage->FindData(0x18ff, 0xff, 0x65);
+    lineData = dataManage->FindData(FILE_STYLER_LINE_ACTOR, 0xff, 0x65);
     mLineStartPoint.SetActorData(lineData);
     mPenPoint.SetActorData(lineData);
     playerIndex = mPlayerIndex;
@@ -249,7 +250,7 @@ void CCapturePlayer::LoadActors() {
         mChargeUpActor.SetData(chargeData, NULL);
         mChargeUpActor.mSortOffsetY = -1;
     }
-    ActorData *particleData = dataManage->FindData(0x18e0, 1, 0x45);
+    ActorData *particleData = dataManage->FindData(FILE_CAPTURE_LINE_PARTICLE_ACTOR, 1, 0x45);
     particle = mLineParticles;
     for (index = 0; index < 0x14; index++) {
         particle->SetData(particleData, NULL);
@@ -275,8 +276,8 @@ void CCapturePlayer::LoadActors() {
         counter->Init();
     }
     if (!mContext->IsSinglePlay()) {
-        mChargeEffectData = dataManage->FindData(0x18da, 1, 0x45);
-        mLinkEffect.SetData(dataManage->FindData(0x18e1, 1, 0x45), NULL);
+        mChargeEffectData = dataManage->FindData(FILE_CAPTURE_CHARGE_EFFECT_ACTOR, 1, 0x45);
+        mLinkEffect.SetData(dataManage->FindData(FILE_CAPTURE_LINK_EFFECT_ACTOR, 1, 0x45), NULL);
         linkActor = &mLinkEffect;
         linkActor->SetAnim(1, 1);
         mLinkEffect.mUsesFixedSortKey = TRUE;
@@ -1281,10 +1282,10 @@ void CCapturePlayer::SetStylerTipData(s32 tipKind) {
     tipData = NULL;
     switch (tipKind) {
         case 0:
-            tipData = dataManage->FindData(0x18fb, 0x1f, 0x45);
+            tipData = dataManage->FindData(FILE_CAPTURE_STYLER_TIP_ACTOR, 0x1f, 0x45);
             break;
         case 1:
-            tipData = dataManage->FindData(0x18fe, 0x1f, 0x45);
+            tipData = dataManage->FindData(FILE_CAPTURE_STYLER_TIP_CHARGED_ACTOR, 0x1f, 0x45);
             break;
     }
     mStylerTip.SetData(tipData, NULL);
@@ -1408,7 +1409,7 @@ void CCapturePlayer::StartGaugeEmpty() {
     CActor *tipAlias;
 
     StartSeqArcIfOwn(SE_CAP_DAMAGE_03);
-    mStylerTip.SetData(gCaptureActorDataManage.FindData(0x18fd, 0xf, 0x45), NULL);
+    mStylerTip.SetData(gCaptureActorDataManage.FindData(FILE_CAPTURE_STYLER_TIP_EMPTY_ACTOR, 0xf, 0x45), NULL);
     stylerTip = &mStylerTip;
     stylerTip->SetAnim(1, 1);
     mStylerTip.mMover.HoldPosition();

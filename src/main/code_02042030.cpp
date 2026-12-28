@@ -1,5 +1,6 @@
 #include "main/code_02041f14.h"
 #include "main/code_0200191c.h"
+#include "game_files.h"
 
 void PokemonSkillTable::NopPokemonSkillTable() {}
 
@@ -8,7 +9,7 @@ void PokemonSkillTable::Unload() {
 }
 
 void PokemonSkillTable::Load() {
-    gBinaryFileLoadManage->Load(&mFile, 0x1abf, NULL, 0);
+    gBinaryFileLoadManage->Load(&mFile, FILE_POKEMON_SKILL_TABLE, NULL, 0);
 }
 
 struct PokemonSkillParam *PokemonSkillTable::GetEntry(s32 index) {

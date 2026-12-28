@@ -1,6 +1,7 @@
 #include "ov003/code_021018e4.h"
 #include "gx_inlines.h"
 #include "cache_flush_and_invalidate.h"
+#include "game_files.h"
 
 SkyPlaceTable gSkyPlaceTable;
 
@@ -148,7 +149,7 @@ void SkyBackground::StartScroll(s32 x, s32 frameCount) {
 }
 
 void LoadSkyPlaceTable(SkyPlaceTable *table) {
-    gBinaryFileLoadManage->Load(&table->mCsv, 0x253a, 0, 0);
+    gBinaryFileLoadManage->Load(&table->mCsv, FILE_SKY_PLACE_TABLE, 0, 0);
 }
 
 void UnloadSkyPlaceTable(SkyPlaceTable *table) {

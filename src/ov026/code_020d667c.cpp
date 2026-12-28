@@ -7,6 +7,7 @@
 #include "fx_mtx44.h"
 #include "code_02079d64.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
     mMenuManager = NULL;
@@ -40,7 +41,7 @@ void CMultiPlayPartnerInfo::Init(MenuManager *menuManager, s32 isLevelUp) {
     mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     mMessages->FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
     mMessages->FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
-    mMenuManager->StartLoadMenu(1, 0x1386, 0x3500, 0x1000, 0, 1, 0);
+    mMenuManager->StartLoadMenu(1, FILE_MULTI_PLAY_PARTNER_INFO_MENU, 0x3500, 0x1000, 0, 1, 0);
     InitTextBoxes();
     LoadImages();
     PrintHeadings();
@@ -99,10 +100,10 @@ void CMultiPlayPartnerInfo::InitTextBoxes() {
 }
 
 void CMultiPlayPartnerInfo::LoadImages() {
-    mCurrentImageFiles = mMenuManager->LoadObjFiles(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
+    mCurrentImageFiles = mMenuManager->LoadObjFiles(1, 0x143a, FILE_POKEMON_IMAGE_ANIMS, 0x143b, 0x143c, 1, 0);
     mMenuManager->SetExtObjAnimation(1, 0xb, mCurrentImageFiles, 0);
     mMenuManager->EnableExtObjBlend(1, 0xb);
-    mSelectedImageFiles = mMenuManager->LoadObjFiles(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
+    mSelectedImageFiles = mMenuManager->LoadObjFiles(1, 0x143a, FILE_POKEMON_IMAGE_ANIMS, 0x143b, 0x143c, 1, 0);
     mMenuManager->SetExtObjAnimation(1, 0xc, mSelectedImageFiles, 0);
     mCurrentAssistFiles = mMenuManager->LoadObjFiles(1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
     mMenuManager->SetExtObjAnimation(1, 0xd, mCurrentAssistFiles, 0);
@@ -142,7 +143,7 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
     if (imageIndex == 0xffff) {
         imageIndex = 0;
     }
-    mMenuManager->ReloadObjFiles(1, mCurrentImageFiles, 0x143a, 0x1439, imageIndex * 2 + 0x143b,
+    mMenuManager->ReloadObjFiles(1, mCurrentImageFiles, 0x143a, FILE_POKEMON_IMAGE_ANIMS, imageIndex * 2 + 0x143b,
                                  imageIndex * 2 + 0x143c, 1);
     mMenuManager->ReloadObjFiles(1, mCurrentAssistFiles, assistKind * 4 + 0xe02, assistKind * 4 + 0xe01,
                                  assistKind * 4 + 0xe03, assistKind * 4 + 0xe04, -2);
@@ -159,8 +160,8 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
         if (selectedImage == 0xffff) {
             selectedImage = 0;
         }
-        mMenuManager->ReloadObjFiles(1, mSelectedImageFiles, 0x143a, 0x1439, selectedImage * 2 + 0x143b,
-                                     selectedImage * 2 + 0x143c, 1);
+        mMenuManager->ReloadObjFiles(1, mSelectedImageFiles, 0x143a, FILE_POKEMON_IMAGE_ANIMS,
+                                     selectedImage * 2 + 0x143b, selectedImage * 2 + 0x143c, 1);
         mMenuManager->ReloadObjFiles(1, mSelectedAssistFiles, selectedAssist * 4 + 0xe02, selectedAssist * 4 + 0xe01,
                                      selectedAssist * 4 + 0xe03, selectedAssist * 4 + 0xe04, -2);
         mMenuManager->ReloadObjFiles(1, mSelectedFieldMoveFiles, selectedFieldMove * 4 + 0xe4a,

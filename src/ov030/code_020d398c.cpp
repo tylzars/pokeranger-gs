@@ -10,6 +10,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02079c48.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CSignMemoNewState::CSignMemoNewState() {}
 
@@ -145,7 +146,7 @@ void CSignMemoNewState::Draw() {
 void CSignMemoNewState::LoadResultScreenMap() {
     struct BgFiles bgFiles;
     bgFiles.mBg = 1;
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x259b, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_SIGN_MEMO_DETAIL_SCREEN, NULL);
     DC_StoreAll();
     bgFiles.UploadScreenMap(0, 0, 0);
     bgFiles.UnloadScreenFile();

@@ -14,6 +14,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
+#include "game_files.h"
 
 CPlayerSelectScene::CPlayerSelectScene() {
     mSelectedIndex = -1;
@@ -56,9 +57,9 @@ void CPlayerSelectScene::LoadResource() {
     struct BgFiles bgFiles;
     gBinaryFileLoadManage->SetAsync(0, "PlayerSelectScene.cpp", 0x8f, __FUNCTION__);
     bgFiles.mBg = 2;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0x253c, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x253e, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x253d, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_PLAYER_SELECT_BG_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_PLAYER_SELECT_BG_SCREEN, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_PLAYER_SELECT_BG_PALETTE, NULL);
     DC_StoreAll();
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
@@ -67,9 +68,9 @@ void CPlayerSelectScene::LoadResource() {
     bgFiles.UnloadScreenFile();
     bgFiles.UnloadPaletteFile();
     bgFiles.mBg = 5;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0xb72, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0xb71, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0xb73, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, NULL);
     DC_StoreAll();
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0xc00;
     bgFiles.UploadChars(0, 0, 0);

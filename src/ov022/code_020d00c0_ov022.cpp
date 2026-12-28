@@ -8,6 +8,7 @@
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 CBossProduceScene::CBossProduceScene() {}
 
@@ -91,8 +92,8 @@ void CBossProduceScene::LoadResource() {
         gSoundManager.ResetToMenuGroup();
         gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_01);
         gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_02);
-        scene->mMenuManager.StartLoadMenu(0, scene->mBossIndex + 0x1395, 0, 0, 0, 0, 0);
-        scene->mMenuManager.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
+        scene->mMenuManager.StartLoadMenu(0, scene->mBossIndex + FILE_BOSS_PRODUCE_MENU_FIRST, 0, 0, 0, 0, 0);
+        scene->mMenuManager.StartLoadMenu(1, FILE_BOSS_PRODUCE_UPPER_MENU, 0, 0, 0, 1, 0);
         scene->mScrollY = -0xc0;
         scene->mFrames = 0;
         affine._[1] = 0;
@@ -109,8 +110,8 @@ void CBossProduceScene::LoadResource() {
         return;
     }
     GX_SetVisiblePlane(0xc);
-    scene->mMenuManager.StartLoadMenu(0, 0x13af, 0, 0, 0, 0, 0);
-    scene->mMenuManager.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
+    scene->mMenuManager.StartLoadMenu(0, FILE_BOSS_PRODUCE_ZOOM_MENU, 0, 0, 0, 0, 0);
+    scene->mMenuManager.StartLoadMenu(1, FILE_BOSS_PRODUCE_UPPER_MENU, 0, 0, 0, 1, 0);
     scene->mScrollY = 0;
     scene->mFrames = 0;
     zoomAffine._[0] = scene->mScale = 0x2000;

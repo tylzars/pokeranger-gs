@@ -1,5 +1,6 @@
 #include "ov003/code_020f37b8.h"
 #include "ov003/code_020da4c8.h"
+#include "game_files.h"
 
 s32 gCapturePokemonScriptFileIds[157] = {
     0x53d, 0x53e, 0x53f, 0x540, 0x541, 0x542, 0x543, 0x544, 0x545, 0x546, 0x547, 0x548, 0x549, 0x54a, 0x54b, 0x54c,
@@ -230,7 +231,7 @@ void CapturePokemonSkillSet::SetSkill(s32 slot, u16 skillId, s32 loadFiles) {
     }
     mSlotSkills[slot] = gCapturePokemonSkillManageObject.AllocSkill();
     mSkillIds[slot] = skillId;
-    shadowData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
+    shadowData = gCaptureActorDataManage.FindData(FILE_SHADOW_ACTOR, 1, 0x45);
     if (loadFiles != FALSE) {
         mSlotSkills[slot]->LoadSkill(skillId);
         loadedSkill = mSlotSkills[slot];

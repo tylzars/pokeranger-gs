@@ -7,6 +7,7 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_020f3408.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 u16 gPichuSupportSkillIds[4] = {0x369, 0x36a, 0x36b, 0x36c};
 
@@ -51,15 +52,15 @@ void CCapturePichuSupport::LoadActors() {
     struct ActorData *actorData;
     s32 shadowScale;
 
-    actorData = gCaptureActorDataManage.FindData(0x71a, 0x49b, 0x4c);
+    actorData = gCaptureActorDataManage.FindData(FILE_CAPTURE_PICHU_SUPPORT_ACTOR, 0x49b, 0x4c);
     if (actorData != NULL) {
         SetData(actorData, NULL);
         mAnimSpeed = 0x1000;
         SetAnim(1, 0);
         SetPositionXY(0x80000, 0xf0000);
     }
-    mHitEffect.SetData(gCaptureActorDataManage.FindData(0x18d9, 0xff, 0x45), NULL);
-    mShadow.SetData(gCaptureActorDataManage.FindData(0x18dc, 1, 0x45), NULL);
+    mHitEffect.SetData(gCaptureActorDataManage.FindData(FILE_CAPTURE_HIT_EFFECT_ACTOR, 0xff, 0x45), NULL);
+    mShadow.SetData(gCaptureActorDataManage.FindData(FILE_SHADOW_ACTOR, 1, 0x45), NULL);
     mShadow.SetAnim(1, 0);
     mShadow.mSortOffsetY = -0x100;
     mShadow.mDrawImp.mPolygonId = 0xb;

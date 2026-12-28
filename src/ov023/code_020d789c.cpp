@@ -1,5 +1,6 @@
 #include "ov023/code_020d70bc.h"
 #include "main/code_02023f64.h"
+#include "game_files.h"
 
 CWaterEnvEffectManage gWaterEnvEffectManage;
 
@@ -16,7 +17,7 @@ void CWaterEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
     if (!mActors) {
         return;
     }
-    data = dataManage->FindOrLoadData(0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    data = dataManage->FindOrLoadData(FILE_WATER_ENV_EFFECT_ACTOR, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     for (index = 0; index < mCapacity; index++) {
         AddActor(NULL, TRUE);
         mActors[index]->SetData(data, NULL);

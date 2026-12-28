@@ -11,6 +11,7 @@
 #include "main/code_0205c000.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CCaptureUpperResultScreen::CCaptureUpperResultScreen() {}
 
@@ -86,13 +87,13 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                 mLevelUp = (struct CaptureLevelUpValues *) &mPlayer->mIsSkipRequested;
                 InitValues();
                 mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
-                mMenuManager.StartLoadMenu(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
+                mMenuManager.StartLoadMenu(1, FILE_CAPTURE_RESULT_UPPER_MENU, 0x2000, 0x2000, 7, 0, 0);
                 mLoadStep = CAPTURE_RESULT_LOAD_STEP_FIRST_MENU;
             }
             return 0;
         case CAPTURE_RESULT_LOAD_STEP_FIRST_MENU:
             if (mMenuManager.AdvanceMenuLoad() != 0) {
-                mMenuManager.StartLoadMenu(0, 0x1375, 0x4000, 0x2000, 7, 0, 0);
+                mMenuManager.StartLoadMenu(0, FILE_CAPTURE_RESULT_LOWER_MENU, 0x4000, 0x2000, 7, 0, 0);
                 mLoadStep = CAPTURE_RESULT_LOAD_STEP_SECOND_MENU;
             }
             return 0;
@@ -101,8 +102,10 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                 SetupBonusRows();
                 InitTextBoxes();
                 rankFileBase = mRank * 0x4;
-                mRankObjFiles = mMenuManager.LoadObjFiles(1, rankFileBase + 0xa45, rankFileBase + 0xa46,
-                                                          rankFileBase + 0xa47, rankFileBase + 0xa48, 3, 1);
+                mRankObjFiles = mMenuManager.LoadObjFiles(1, rankFileBase + FILE_CAPTURE_RESULT_RANK_CELLS_FIRST,
+                                                          rankFileBase + FILE_CAPTURE_RESULT_RANK_ANIMS_FIRST,
+                                                          rankFileBase + FILE_CAPTURE_RESULT_RANK_CHARS_FIRST,
+                                                          rankFileBase + FILE_CAPTURE_RESULT_RANK_PALETTE_FIRST, 3, 1);
                 mLoadStep = CAPTURE_RESULT_LOAD_STEP_RANK_FILES;
             }
             return 0;

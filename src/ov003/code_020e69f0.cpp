@@ -5,6 +5,7 @@
 #include "ov003/code_020e6140.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0207638c.h"
+#include "game_files.h"
 
 struct ChargePointGraphics gChargePointGraphics;
 CNCGRFile gChargePointNcgr;
@@ -26,8 +27,8 @@ void LoadChargePointGraphics(void) {
 
     ReleaseChargePointGraphics();
     CBinaryFileLoadManage *fileManage = gBinaryFileLoadManage;
-    fileManage->Load(&gChargePointNcgr, 0x1ab1, NULL, 0);
-    fileManage->Load(&gChargePointNclr, 0x1ab2, NULL, 0);
+    fileManage->Load(&gChargePointNcgr, FILE_CAPTURE_CHARGE_POINT_CHARS, NULL, 0);
+    fileManage->Load(&gChargePointNclr, FILE_CAPTURE_CHARGE_POINT_PALETTE, NULL, 0);
     gChargePointGraphics.mTexture = (&gTexturePool)->CreateTexture(gChargePointNcgr.mCharData, 0, 1);
     gChargePointGraphics.mTexturePalette = gPalettePool.CreatePalette(gChargePointNclr.mPaletteData, TRUE);
     InitCommandList(&writer, gChargePointCommandList, 0x80);

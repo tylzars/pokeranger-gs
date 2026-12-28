@@ -4,6 +4,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(TRUE) {}
 
@@ -20,8 +21,8 @@ void CMultiPlayModeSelectScene::LoadMenuResource() {
     self->LoadSoundGroup(GRP_MENU_SYSTEM);
     self->StartSeqIfStopped(GRP_BGM_RANGERNET, SEQ_BGM_RANGERNET);
     self->mMessages->FindOrLoad(MESSAGE_FILE_WIRELESS_CHOICES);
-    self->mMenuManager.StartLoadMenu(0, 0x137f, 0x1500, 0x6000, 0, 1, 0);
-    self->mMenuManager.StartLoadMenu(1, 0x1380, 0x300, 0x8000, 0, 1, 0);
+    self->mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_MODE_SELECT_LOWER_MENU, 0x1500, 0x6000, 0, 1, 0);
+    self->mMenuManager.StartLoadMenu(1, FILE_MULTI_PLAY_MODE_SELECT_UPPER_MENU, 0x300, 0x8000, 0, 1, 0);
     self->mMenuManager.SetButtonPriority(0, 1, 3);
     self->mMenuManager.SetButtonPriority(0, 2, 3);
     self->mMenuManager.InitLabelTextBox(0, 4, 0, FONT_FILE_15, -1, -1);

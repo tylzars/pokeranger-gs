@@ -15,6 +15,7 @@
 #include "sound_ids.h"
 #include "code_02079c48.h"
 #include "message_files.h"
+#include "game_files.h"
 
 // CMultiPlayQuestStartScene::mState
 #define QUEST_START_STATE_START 0
@@ -129,14 +130,14 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     s32 paletteSrc;
 
     SetCurrentHeap(1);
-    gCommuQuestTable.Load(0x24e7);
+    gCommuQuestTable.Load(FILE_COMMU_QUEST_TABLE);
     gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(heap);
     LoadSoundGroup(GRP_EVE_POSEBOY_01);
     LoadSoundGroup(GRP_EVE_POSEGIRL_01);
     mMessages->FindOrLoad(MESSAGE_FILE_COMMU_FIELD);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TITLES);
-    mMenuManager.StartLoadMenu(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_QUEST_START_MENU, 0x1500, 0x1800, 0, 1, 0);
     paletteSrc = ((GetMultiQuestKind(mQuestId) << 1) * 4 << 2) + HW_BG_PLTT;
     MIi_CpuCopy32((void *) paletteSrc, (void *) HW_BG_PLTT, 0x20);
     mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);

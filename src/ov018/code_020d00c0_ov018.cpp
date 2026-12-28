@@ -10,6 +10,7 @@
 #include "main/code_0201c000.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CStylerCustomScene::CStylerCustomScene() {
     mSoundManager = &gSoundManager;
@@ -161,8 +162,8 @@ void CStylerCustomScene::LoadResource() {
     mNewLevels[5] = mLevels[5];
     mNewLevels[6] = mLevels[6];
     mMenuManager.Init(1, 0);
-    mMenuManager.StartLoadMenu(0, 0x1381, 0x3320, 0x1000, 0x10, 1, 1);
-    mMenuManager.StartLoadMenu(1, 0x1382, 0x800, 0x1000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_STYLER_CUSTOM_LOWER_MENU, 0x3320, 0x1000, 0x10, 1, 1);
+    mMenuManager.StartLoadMenu(1, FILE_STYLER_CUSTOM_UPPER_MENU, 0x800, 0x1000, 0, 1, 0);
     if (mIsTutorial == TRUE) {
         mMessageFiles->FindOrLoad(MESSAGE_FILE_STYLER_UPGRADE_HELP);
         mSavedPoints = mPoints;

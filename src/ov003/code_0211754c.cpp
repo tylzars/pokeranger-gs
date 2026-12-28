@@ -3,6 +3,7 @@
 #include "ov002/code_0211ccb8.h"
 #include "main/code_02001000.h"
 #include "ov003/code_02117324.h"
+#include "game_files.h"
 
 CSkyRatiButton::CSkyRatiButton() {}
 
@@ -24,7 +25,7 @@ void CSkyRatiButton::Setup() {
     if ((playerKind & 1) != 0) {
         return;
     }
-    s32 fileId = playerKind == 0 ? 0x1ab0 : 0x1aaf;
+    s32 fileId = playerKind == 0 ? FILE_SKY_RATI_BUTTON_BOY_ACTOR : FILE_SKY_RATI_BUTTON_GIRL_ACTOR;
     SetData(gCaptureActorDataManage.FindData(fileId, 1, 0x45), NULL);
     SetAnim(1, 0);
     SetPositionXY(0x100000, 0xc0000);

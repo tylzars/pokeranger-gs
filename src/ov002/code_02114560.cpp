@@ -7,6 +7,7 @@
 #include "main/code_02049388.h"
 #include "ov002/code_0210b420.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
@@ -46,8 +47,8 @@ void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
     gCommuPlayerManage.InitActors(4);
     mWarpPointManage->InitActors(1);
     playerDataManage = &mPlayerDataManage;
-    mSexZeroActorData = playerDataManage->FindOrLoadData(0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
-    mSexOneActorData = playerDataManage->FindOrLoadData(0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
+    mSexZeroActorData = playerDataManage->FindOrLoadData(FILE_FIELD_PLAYER_BOY_ACTOR, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
+    mSexOneActorData = playerDataManage->FindOrLoadData(FILE_FIELD_PLAYER_GIRL_ACTOR, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     playerManage = (CSkyEnvEffectManage *) &gCommuPlayerManage;
     aid = gCommuDataManager->GetAid();
     for (i = 0; i < 4; i++) {
@@ -257,7 +258,7 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
     state = &gCommuData.mPlayers[dataManager->GetAid()].mPlayerState;
     state->mAreaAndIcons = (state->mAreaAndIcons & 0xf0) | (mapId & 0xf);
     if (startLayer != NULL) {
-        actorData = gFieldStationedActorDataManage.FindData(0x8a5, -1, 5);
+        actorData = gFieldStationedActorDataManage.FindData(FILE_COMMU_START_MARKER_ACTOR, -1, 5);
         upper = mCommuUpper;
         if (upper != NULL) {
             upper->ClearMarkers();
@@ -343,7 +344,8 @@ struct ActorData *CCommuWaitingRoomContext::LoadPartnerData(s32 aid, s32 pokemon
     if (isAsync != FALSE) {
         return RequestActorData(&manages[aid], mPartnerFileIds[aid], kindMask, loadFlags, 0, 0, 0, 0, 0, 0);
     }
-    data = manages[aid].FindOrLoadData(param->mActorNumber + 0x6b7, kindMask, loadFlags, 0, 0, 0, 0, 0, 0);
+    data = manages[aid].FindOrLoadData(param->mActorNumber + FILE_POKEMON_ACTOR_FIRST, kindMask, loadFlags, 0, 0, 0, 0,
+                                       0, 0);
     mLoadingPlayerMask = mLoadingPlayerMask & ~(1 << aid);
     return data;
 }

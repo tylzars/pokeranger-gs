@@ -5,6 +5,7 @@
 #include "code_02069274.h"
 #include "main/code_0200910c.h"
 #include "cache_flush_and_invalidate.h"
+#include "game_files.h"
 
 CFieldUpperMap::CFieldUpperMap() {
     mIsViewCopied = FALSE;
@@ -57,13 +58,13 @@ BOOL CFieldUpperMap::Load(s32 screen, s32 bgNo, s32 paletteNo) {
     switch (step) {
         case FIELD_UPPER_MAP_STEP_START:
             mBgFiles.mBg = bgNo | (screen * 0x4);
-            mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x234d, NULL);
+            mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_FIELD_UPPER_MAP_CHARS, NULL);
             mLoadStep = FIELD_UPPER_MAP_STEP_WAIT_CHARS;
         case FIELD_UPPER_MAP_STEP_WAIT_CHARS:
             if (!IsLoadStateLoaded(mBgFiles.mCharFile.mFileLoadState)) {
                 break;
             }
-            mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x234c, NULL);
+            mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_FIELD_UPPER_MAP_PALETTE, NULL);
             mLoadStep = FIELD_UPPER_MAP_STEP_WAIT_PALETTE;
         case FIELD_UPPER_MAP_STEP_WAIT_PALETTE:
             if (!IsLoadStateLoaded(mBgFiles.mPaletteFile.mFileLoadState)) {

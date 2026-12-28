@@ -11,6 +11,7 @@
 #include "sound_ids.h"
 #include "code_02079c48.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlayPartnerSelectScene::CMultiPlayPartnerSelectScene()
     : CMultiPlayScrollMenuScene(0), mSelectedIndex(0), mListedPokemonIds(NULL), mEntryCount(0), mListedCount(0),
@@ -47,7 +48,7 @@ void CMultiPlayPartnerSelectScene::LoadMenuResource() {
     mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     mMessages->FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
     mMessages->FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
-    mMenuManager.StartLoadMenu(0, 0x1385, 0x3000, 0x4000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_PARTNER_SELECT_MENU, 0x3000, 0x4000, 0, 1, 0);
     InitTextBoxes();
     InitTouchRects();
     mPartnerInfo.Init(&mMenuManager, 0);

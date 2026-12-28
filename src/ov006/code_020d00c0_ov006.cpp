@@ -9,6 +9,7 @@
 #include "gx_inlines.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CCommuErrorMessageScene::CCommuErrorMessageScene() {
     mState = COMMU_ERROR_STATE_START;
@@ -63,9 +64,9 @@ void CCommuErrorMessageScene::LoadResource() {
     fileLoader->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
     mBgFiles.Unload();
     mBgFiles.mBg = 4;
-    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0xb72, 0);
-    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0xb71, 0);
-    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0xb73, 0);
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, 0);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, 0);
     DC_StoreAll();
     mBgFiles.UploadChars(0, 0, 0);
     mBgFiles.UploadScreenMap(0, 0, 0);

@@ -12,6 +12,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 // CMultiPlayQuestFailureScene::mState
 #define QUEST_FAILURE_STATE_START 0
@@ -142,7 +143,7 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
     LoadSoundGroup(GRP_CAP_RESULT);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_SCORE);
     mMessages->FindOrLoad(MESSAGE_FILE_QUEST_FAILURE);
-    mMenuManager.StartLoadMenu(1, 0x13ae, 0x3000, 0x4000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(1, FILE_MULTI_PLAY_QUEST_FAILURE_MENU, 0x3000, 0x4000, 0, 1, 0);
     mMenuManager.InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(1, 1, 1, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(1, 3, 2, FONT_FILE_15, -1, -1);
@@ -216,7 +217,7 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
     }
     mSecondMenuManager = new MenuManager();
     mSecondMenuManager->Init(1, 0);
-    mSecondMenuManager->StartLoadMenu(0, 0x13ad, 0x3000, 0x4000, 0, 1, 0);
+    mSecondMenuManager->StartLoadMenu(0, FILE_MULTI_PLAY_QUEST_FAILURE_MEMBER_MENU, 0x3000, 0x4000, 0, 1, 0);
     mSecondMenuManager->InitLabelTextBox(0, 1, 0, FONT_FILE_15, -1, -1);
     mSecondMenuManager->SetButtonPriority(0, 0, 1);
     mSecondMenuManager->SetButtonVisible(0, 0, FALSE);
@@ -243,8 +244,9 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
         struct ActorData *actorData;
         s32 actorX;
 
-        actorData = mActorDataManage.FindOrLoadData(mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x40,
-                                                    0x2c, 0, 0, 0, 0, 0, 0);
+        actorData = mActorDataManage.FindOrLoadData(
+            mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? FILE_FIELD_PLAYER_BOY_ACTOR : FILE_FIELD_PLAYER_GIRL_ACTOR, 0x40,
+            0x2c, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
         mMemberActors[i]->SetAnim(0x40, 0);

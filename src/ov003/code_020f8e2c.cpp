@@ -17,6 +17,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 struct PokeParam;
 
@@ -45,9 +46,9 @@ void CaptureCommuNotice::Init() {
     struct BgFiles bgFiles;
     bgFiles.Unload();
     bgFiles.mBg = 1;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0x2546, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2548, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x2547, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_CAPTURE_COMMU_NOTICE_BG_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_CAPTURE_COMMU_NOTICE_BG_SCREEN, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_CAPTURE_COMMU_NOTICE_BG_PALETTE, NULL);
     DC_StoreAll();
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
@@ -56,10 +57,10 @@ void CaptureCommuNotice::Init() {
     bgFiles.UnloadScreenFile();
     bgFiles.UnloadPaletteFile();
     mObjFiles.Unload();
-    LoadBinaryFile(&mObjFiles.mCellFile, 0x254a);
-    LoadBinaryFile(&mObjFiles.mAnimFile, 0x2549);
-    LoadBinaryFile(&mObjFiles, 0x254b);
-    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x254c);
+    LoadBinaryFile(&mObjFiles.mCellFile, FILE_CAPTURE_COMMU_NOTICE_OBJ_CELLS);
+    LoadBinaryFile(&mObjFiles.mAnimFile, FILE_CAPTURE_COMMU_NOTICE_OBJ_ANIMS);
+    LoadBinaryFile(&mObjFiles, FILE_CAPTURE_COMMU_NOTICE_OBJ_CHARS);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_CAPTURE_COMMU_NOTICE_OBJ_PALETTE);
     DC_StoreAll();
     mObjFiles.UploadChars(0, 0, 0x4000, 0);
     aid = gCommuDataManager->GetAid();
@@ -356,9 +357,9 @@ void CCaptureBeforeState::LoadBackground(CCaptureContext *context) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc;
     struct BgFiles bgFiles;
     bgFiles.mBg = 1;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0x255b, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x255c, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x255d, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_CAPTURE_BEFORE_BG_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_CAPTURE_BEFORE_BG_PALETTE, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_CAPTURE_BEFORE_BG_SCREEN, NULL);
     DC_StoreAll();
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadPalette(0, 0, 0);
@@ -490,15 +491,16 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     GetStateActor(1)->SetPositionXY(0xa8000, 0x88000);
     GetStateActor(1)->SetSolidColor(0x7fff);
     if (context->IsCaptureUndersea() != 0) {
-        idOrCount = !gSaveData.GetPlayerSex() ? 0x2559 : 0x255a;
+        idOrCount = !gSaveData.GetPlayerSex() ? FILE_CAPTURE_BEFORE_UNDERSEA_BOY_ACTOR
+                                              : FILE_CAPTURE_BEFORE_UNDERSEA_GIRL_ACTOR;
     } else {
-        idOrCount = !gSaveData.GetPlayerSex() ? 0x2557 : 0x2558;
+        idOrCount = !gSaveData.GetPlayerSex() ? FILE_CAPTURE_BEFORE_BOY_ACTOR : FILE_CAPTURE_BEFORE_GIRL_ACTOR;
     }
     stateData = mActorDataManage.FindOrLoadData(idOrCount, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     GetStateActor(2)->SetData(stateData, NULL);
     GetStateActor(2)->SetAnim(1, 0);
     GetStateActor(2)->SetPositionXY(0x120000, 0x90000);
-    stateData = mActorDataManage.FindOrLoadData(0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    stateData = mActorDataManage.FindOrLoadData(FILE_CAPTURE_STYLER_TIP_ACTOR, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     GetStateActor(3)->SetData(stateData, NULL);
     GetStateActor(3)->SetAnim(1, 0);
     SetActorDrawScale(GetStateActor(3), 0x800);
@@ -516,7 +518,8 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
             CActor *shadow;
             s32 heightOrScale;
 
-            actorData = gCaptureActorDataManage.FindData(param->mActorNumber + 0x6b7, 1, pokemon->mLoadFlags);
+            actorData = gCaptureActorDataManage.FindData(param->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1,
+                                                         pokemon->mLoadFlags);
             GetStateActor(i + 4)->SetData(actorData, NULL);
             GetStateActor(i + 4)->SetAnim(1, 1);
             GetStateActor(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
@@ -526,7 +529,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
             if (pokemon->mPokemonId == POKEMON_ID_CROBAT) {
                 SetActorDrawScale(GetStateActor(i + 4), 0x2000);
             }
-            actorData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
+            actorData = gCaptureActorDataManage.FindData(FILE_SHADOW_ACTOR, 1, 0x45);
             GetStateActor(i + 12)->SetData(actorData, NULL);
             GetStateActor(i + 12)->SetAnim(1, 1);
             shadow = GetStateActor(i + 12);

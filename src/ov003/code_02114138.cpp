@@ -7,6 +7,7 @@
 #include "gx_inlines.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 SkyControls::SkyControls() {
     mFlags = 0;
@@ -36,7 +37,7 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
     enableFlags = parts | SKY_CONTROL_PART_LOADED | SKY_CONTROL_PART_INPUT;
     mEnableFlags = enableFlags;
     if ((enableFlags & SKY_CONTROL_PART_DESCENT) != 0) {
-        descentData = dataManage->FindOrLoadData(0x2512, -1, 5, 0, 0, 0, 0, 0, 0);
+        descentData = dataManage->FindOrLoadData(FILE_SKY_DESCENT_BUTTON_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
         mDescentButton.SetData(descentData, NULL);
         mDescentButton.mUsesFixedSortKey = TRUE;
         mDescentButton.mFixedSortKey = 0x2000;
@@ -52,7 +53,7 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
         mDescentButtonShadow.Enable();
     }
     if ((mEnableFlags & SKY_CONTROL_PART_STEER) != 0) {
-        steerButtonData = dataManage->FindOrLoadData(0x2513, -1, 5, 0, 0, 0, 0, 0, 0);
+        steerButtonData = dataManage->FindOrLoadData(FILE_SKY_STEER_BUTTON_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
         mLeftSteerButton.SetData(steerButtonData, NULL);
         mLeftSteerButton.mUsesFixedSortKey = TRUE;
         mLeftSteerButton.mFixedSortKey = 0x2000;
@@ -73,7 +74,7 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
     if ((mEnableFlags & SKY_CONTROL_PART_MENU) == 0) {
         return;
     }
-    mMenuButton.SetData(dataManage->FindOrLoadData(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), NULL);
+    mMenuButton.SetData(dataManage->FindOrLoadData(FILE_SKY_MENU_BUTTON_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0), NULL);
     mMenuButton.mUsesFixedSortKey = TRUE;
     mMenuButton.mFixedSortKey = 0x2000;
     mMenuButton.SetPositionXY(0xde000, 0xc0000);

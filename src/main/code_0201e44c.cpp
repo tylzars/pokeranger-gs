@@ -2,6 +2,7 @@
 #include "main/code_02022000.h"
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
+#include "game_files.h"
 
 MessageBanner::MessageBanner() {}
 
@@ -104,18 +105,18 @@ void MessageBanner::LoadDefaultKind() {
     mState = BANNER_STATE_MOVE_IN_Y;
     mStateFrames = 0;
     isAsync = gBinaryFileLoadManage->mIsAsync;
-    LoadBinaryFile(&mObjFiles[0], 0x1000171);
-    LoadBinaryFile(&mObjFiles[0].mPaletteFile, 0x1000172);
-    LoadBinaryFile(&mObjFiles[0].mCellFile, 0x1000173);
-    LoadBinaryFile(&mObjFiles[0].mAnimFile, 0x1000174);
-    LoadBinaryFile(&mObjFiles[1], (mKind << 2) + 0x1000181);
-    LoadBinaryFile(&mObjFiles[1].mPaletteFile, (mKind << 2) + 0x1000182);
-    LoadBinaryFile(&mObjFiles[1].mCellFile, (mKind << 2) + 0x1000183);
-    LoadBinaryFile(&mObjFiles[1].mAnimFile, (mKind << 2) + 0x1000184);
-    LoadBinaryFile(&mObjFiles[2], 0x24d2);
-    LoadBinaryFile(&mObjFiles[2].mPaletteFile, 0x24d3);
-    LoadBinaryFile(&mObjFiles[2].mCellFile, 0x24d4);
-    LoadBinaryFile(&mObjFiles[2].mAnimFile, 0x24d5);
+    LoadBinaryFile(&mObjFiles[0], FILE_MESSAGE_BANNER_START_TOP_CHARS);
+    LoadBinaryFile(&mObjFiles[0].mPaletteFile, FILE_MESSAGE_BANNER_START_TOP_PALETTE);
+    LoadBinaryFile(&mObjFiles[0].mCellFile, FILE_MESSAGE_BANNER_START_TOP_CELLS);
+    LoadBinaryFile(&mObjFiles[0].mAnimFile, FILE_MESSAGE_BANNER_START_TOP_ANIMS);
+    LoadBinaryFile(&mObjFiles[1], (mKind << 2) + FILE_MESSAGE_BANNER_KIND_CHARS_FIRST);
+    LoadBinaryFile(&mObjFiles[1].mPaletteFile, (mKind << 2) + FILE_MESSAGE_BANNER_KIND_PALETTE_FIRST);
+    LoadBinaryFile(&mObjFiles[1].mCellFile, (mKind << 2) + FILE_MESSAGE_BANNER_KIND_CELLS_FIRST);
+    LoadBinaryFile(&mObjFiles[1].mAnimFile, (mKind << 2) + FILE_MESSAGE_BANNER_KIND_ANIMS_FIRST);
+    LoadBinaryFile(&mObjFiles[2], FILE_MESSAGE_BANNER_START_TOP_BOTTOM_CHARS);
+    LoadBinaryFile(&mObjFiles[2].mPaletteFile, FILE_MESSAGE_BANNER_START_TOP_BOTTOM_PALETTE);
+    LoadBinaryFile(&mObjFiles[2].mCellFile, FILE_MESSAGE_BANNER_START_TOP_BOTTOM_CELLS);
+    LoadBinaryFile(&mObjFiles[2].mAnimFile, FILE_MESSAGE_BANNER_START_TOP_BOTTOM_ANIMS);
     if (isAsync != 0) {
         mIsLoaded = FALSE;
         return;
@@ -183,10 +184,10 @@ void MessageBanner::LoadPichuBanner() {
     mState = BANNER_PICHU_STATE_DROP;
     mStateFrames = 0;
     isAsync = gBinaryFileLoadManage->mIsAsync;
-    LoadBinaryFile(&mObjFiles[0], 0x100017d);
-    LoadBinaryFile(&mObjFiles[0].mPaletteFile, 0x100017e);
-    LoadBinaryFile(&mObjFiles[0].mCellFile, 0x100017f);
-    LoadBinaryFile(&mObjFiles[0].mAnimFile, 0x1000180);
+    LoadBinaryFile(&mObjFiles[0], FILE_MESSAGE_BANNER_PICHU_CHARS);
+    LoadBinaryFile(&mObjFiles[0].mPaletteFile, FILE_MESSAGE_BANNER_PICHU_PALETTE);
+    LoadBinaryFile(&mObjFiles[0].mCellFile, FILE_MESSAGE_BANNER_PICHU_CELLS);
+    LoadBinaryFile(&mObjFiles[0].mAnimFile, FILE_MESSAGE_BANNER_PICHU_ANIMS);
     if (isAsync != 0) {
         mIsLoaded = FALSE;
         return;

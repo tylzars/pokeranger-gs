@@ -16,6 +16,7 @@
 #include "code_02079c48.h"
 #include "code_02079d64.h"
 #include "message_files.h"
+#include "game_files.h"
 
 // CMultiPlayQuestDictionaryScene::mState
 #define DICTIONARY_STATE_LIST 0
@@ -101,7 +102,7 @@ void CMultiPlayQuestDictionaryScene::LoadMenuResource() {
     mMessages->FindOrLoad(MESSAGE_FILE_MISSION_HELP_MENU);
     mMessages->FindOrLoad(MESSAGE_FILE_WIRELESS_HELP);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TITLES);
-    mMenuManager.StartLoadMenu(0, 0x1389, 0x3000, 0x800, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_QUEST_DICTIONARY_MENU, 0x3000, 0x800, 0, 1, 0);
     pictureText = new COBJText();
     mPictureText = pictureText;
     mPictureText->InitBoxes(0xa);

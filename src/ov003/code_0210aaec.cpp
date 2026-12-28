@@ -1,4 +1,5 @@
 #include "ov003/code_0210aa8c.h"
+#include "game_files.h"
 
 CSkyActorIcon::CSkyActorIcon() {
     for (s32 i = 0; i < 2; i++) {
@@ -98,7 +99,8 @@ void CSkyActorIcon::Update(s32 elapsedFrames) {
     if (kind == -1) {
         return;
     }
-    if (mIcons[0].mData == NULL && (data = mActorDataManage->FindData(kind + 0x2340, -1, 5)) != NULL) {
+    if (mIcons[0].mData == NULL &&
+        (data = mActorDataManage->FindData(kind + FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5)) != NULL) {
         mIcons[0].SetData(data, NULL);
         firstIcon = &mIcons[0];
         firstIcon->SetAnim(1, 0);

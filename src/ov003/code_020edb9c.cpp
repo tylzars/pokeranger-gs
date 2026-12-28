@@ -7,6 +7,7 @@
 #include "ov003/code_021198c8.h"
 #include "sound_ids.h"
 #include "ov003/code_020feb94.h"
+#include "game_files.h"
 
 struct CapturePokemonParam;
 
@@ -721,7 +722,8 @@ BOOL CCapturePokemon::UpdateSetup() {
     switch (step) {
         case 0: {
             manage = &gCaptureActorDataManage;
-            data = manage->FindData(pokemon->mCaptureParam->mActorNumber + 0x6b7, -1, pokemon->mLoadFlags);
+            data = manage->FindData(pokemon->mCaptureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, -1,
+                                    pokemon->mLoadFlags);
             if (!data) {
                 return FALSE;
             }
@@ -740,15 +742,15 @@ BOOL CCapturePokemon::UpdateSetup() {
                     pokemon->mScriptRunners[0].StartNamedFunction(pokemon->mScriptBlock, "proc_AI");
                 }
                 pokemon->mSetupStep = 1;
-                effectData = manage->FindData(0x18e2, 0xff, 0x45);
+                effectData = manage->FindData(FILE_CAPTURE_POKEMON_STATUS_ACTOR, 0xff, 0x45);
                 pokemon->mStatusActor.SetData(effectData, NULL);
                 pokemon->mStatusActor.Enable();
                 pokemon->mSkillMarkActor.SetData(effectData, NULL);
                 pokemon->mSkillMarkActor.Enable();
                 pokemon->mCapturedEffect.SetupActors(&gCaptureActorDataManage);
-                pokemon->mUnusedActor.SetData(manage->FindData(0x18d9, 0xff, 0x45), NULL);
-                shadowData = context->IsSkyCapture() != 0 ? manage->FindData(0x18dd, 1, 0x45)
-                                                          : manage->FindData(0x18dc, 1, 0x45);
+                pokemon->mUnusedActor.SetData(manage->FindData(FILE_CAPTURE_HIT_EFFECT_ACTOR, 0xff, 0x45), NULL);
+                shadowData = context->IsSkyCapture() != 0 ? manage->FindData(FILE_SKY_SHADOW_ACTOR, 1, 0x45)
+                                                          : manage->FindData(FILE_SHADOW_ACTOR, 1, 0x45);
                 pokemon->mShadowActor.SetData(shadowData, NULL);
                 pokemon->mShadowActor.Enable();
                 pokemon->mShadowActor.SetAnim(1, 1);
@@ -1032,7 +1034,7 @@ void CCapturePokemon::SetGuardState(s32 guardState, BOOL skipsOnEffect) {
         mMaxGuardPoints = guardPoints;
         mGuardPoints = guardPoints;
         if (skipsOnEffect == 0) {
-            mGuardEffectActor.SetData(manage->FindData(0x18e4, 1, 0x65), NULL);
+            mGuardEffectActor.SetData(manage->FindData(FILE_CAPTURE_GUARD_EFFECT_ACTOR, 1, 0x65), NULL);
             mGuardEffectActor.mDrawImp.mPaletteNumber = 0;
             effect = &mGuardEffectActor;
             effect->SetAnim(1, 1);
@@ -1060,7 +1062,7 @@ void CCapturePokemon::SetGuardState(s32 guardState, BOOL skipsOnEffect) {
     if (state != CAPTURE_GUARD_STATE_NONE || prevState != CAPTURE_GUARD_STATE_GUARD) {
         return;
     }
-    mGuardEffectActor.SetData(manage->FindData(0x18e4, 1, 0x65), NULL);
+    mGuardEffectActor.SetData(manage->FindData(FILE_CAPTURE_GUARD_EFFECT_ACTOR, 1, 0x65), NULL);
     mGuardEffectActor.mDrawImp.mPaletteNumber = 1;
     offEffect = &mGuardEffectActor;
     offEffect->SetAnim(1, 1);
@@ -1102,7 +1104,7 @@ void RequestCapturePokemonFiles(s32 pokemonId, CCaptureActorDataManage *dataMana
             break;
         }
     }
-    RequestActorData(dataManage, captureParam->mActorNumber + 0x6b7, -1, color, 0, 0, 0, 0, 0, 0);
+    RequestActorData(dataManage, captureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, -1, color, 0, 0, 0, 0, 0, 0);
     for (s32 i = 0; i < 4; i++) {
         if (captureParam->mSkillIds[i] != 0) {
             RequestCaptureSkillFiles(captureParam->mSkillIds[i], dataManage);

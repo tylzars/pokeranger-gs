@@ -8,6 +8,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "mi_memory.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(FALSE), mState(0xc) {}
 
@@ -31,9 +32,9 @@ void CMultiPlayDeokisisCheckScene::LoadMenuResource() {
     gSoundManager.ResetToCommonGroup();
     self->mBgFiles.Unload();
     self->mBgFiles.mBg = 4;
-    self->mBgFiles.LoadFile(&self->mBgFiles.mCharFile, 0xb72, 0);
-    self->mBgFiles.LoadFile(&self->mBgFiles.mScreenFile, 0xb71, 0);
-    self->mBgFiles.LoadFile(&self->mBgFiles.mPaletteFile, 0xb73, 0);
+    self->mBgFiles.LoadFile(&self->mBgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, 0);
+    self->mBgFiles.LoadFile(&self->mBgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, 0);
+    self->mBgFiles.LoadFile(&self->mBgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, 0);
     DC_StoreAll();
     self->mBgFiles.UploadChars(0, 0, 0);
     self->mBgFiles.UploadScreenMap(0, 0, 0);

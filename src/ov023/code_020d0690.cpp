@@ -8,6 +8,7 @@
 #include "main/code_0205c000.h"
 #include "ov023/code_020d7ec0.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CWaterContext *gCurrentWaterContext;
 const u8 gWaterInfoMessageIds[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
@@ -70,14 +71,14 @@ void CWaterContext::LoadResources() {
     mUpper.Load();
     dataManage = &mActorDataManage;
     for (s32 i = 0; i <= 0xa; i++) {
-        dataManage->FindOrLoadData(i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        dataManage->FindOrLoadData(i + FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    dataManage->FindOrLoadData(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
+    dataManage->FindOrLoadData(FILE_WATER_HIT_EFFECT_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
     mEnemyObjectManage->InitEnemies();
     mShotObjectManage->InitShots();
     mEnvEffectManage->InitEffects(dataManage);
     course = gWaterSceneParams.mCourse;
-    mScriptPlayer.Load(course + 0x508);
+    mScriptPlayer.Load(course + FILE_WATER_COURSE_SCRIPT_FIRST);
     LoadMessageFile(MESSAGE_FILE_SIGN_INPUT);
     mInfoText.mMessageId = gWaterInfoMessageIds[course];
     LoadWaterInfoText(&mInfoText.mMessageId);

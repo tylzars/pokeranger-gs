@@ -5,6 +5,7 @@
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020d8cc8_ov003.h"
 #include "message_files.h"
+#include "game_files.h"
 
 void CCaptureUpperPokemonScreen::InitScreen() {
     mNameMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
@@ -107,7 +108,7 @@ s32 CapturePartyList::AdvanceLoad() {
     switch (mLoadStep) {
         case CAPTURE_PARTY_LIST_LOAD_MESSAGES:
             if (mListMessages->TryFinishLoad() != 0 && mNameMessages->TryFinishLoad() != 0) {
-                mMenuManager->StartLoadMenu(1, 0x136d, 0x3900, 0x1400, 0, 1, 0);
+                mMenuManager->StartLoadMenu(1, FILE_PARTY_LIST_MENU, 0x3900, 0x1400, 0, 1, 0);
                 mLoadStep = CAPTURE_PARTY_LIST_LOAD_MENU;
             }
             break;

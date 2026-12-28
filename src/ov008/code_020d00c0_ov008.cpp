@@ -12,6 +12,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CBrowserScene::CBrowserScene() {
     gSoundManager.ResetToMenuGroup();
@@ -88,11 +89,11 @@ void CBrowserScene::LoadResource() {
 
     gBrowserTable.NopBrowserTable();
     if (gSaveData.GetSaveValue(0x25) == 1) {
-        gBrowserTable.Load(0x9b6);
+        gBrowserTable.Load(FILE_BROWSER_ALTERNATE_TABLE);
     } else {
-        gBrowserTable.Load(0x9b5);
+        gBrowserTable.Load(FILE_BROWSER_TABLE);
     }
-    gBrowserNameOrderTable.Load(0x9b7);
+    gBrowserNameOrderTable.Load(FILE_BROWSER_NAME_ORDER_TABLE);
     mState = BROWSER_SCENE_STATE_FADE_IN;
     mListedViewKind = BROWSER_VIEW_LIST;
     mFilterValue = 0;
@@ -116,7 +117,7 @@ void CBrowserScene::LoadResource() {
     messageFiles->FindOrLoad(MESSAGE_FILE_ASSIST_RATES);
     messageFiles->FindOrLoad(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
     mMenuManager.Init(1, 0);
-    mMenuManager.StartLoadMenu(0, 0x1378, 0x2b00, 0x4000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_BROWSER_MENU, 0x2b00, 0x4000, 0, 1, 0);
     mMenuManager.InitLabelTextBox(0, 29, 0, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, 30, 1, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, 13, 0, FONT_FILE_15, -1, -1);

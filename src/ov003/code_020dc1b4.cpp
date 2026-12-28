@@ -3,6 +3,7 @@
 #include "main/code_02001000.h"
 #include "ov003/code_020dd640.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 CCapturePichuSupportBigIcon::CCapturePichuSupportBigIcon() {}
 
@@ -17,7 +18,7 @@ void CCapturePichuSupportBigIcon::ResetIcon() {
 void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *bigIcon) {}
 
 void CCapturePichuSupportBigIcon::Load() {
-    SetData(gCaptureActorDataManage.FindData(0x1aae, 0xff, 0x4c), NULL);
+    SetData(gCaptureActorDataManage.FindData(FILE_CAPTURE_PICHU_BIG_ICON_ACTOR, 0xff, 0x4c), NULL);
     mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x1028;
 }

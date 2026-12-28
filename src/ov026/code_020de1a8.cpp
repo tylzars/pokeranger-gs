@@ -6,6 +6,7 @@
 #include "main/code_02001000.h"
 #include "main/code_020620e8.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() : mMenuManager(NULL) {
     mRankPokemon.mX = FALSE;
@@ -27,7 +28,7 @@ void CMultiPlayCaptureInfo::Init(MenuManager *menuManager, s32 hasRankPokemon) {
     mRankPokemon.mX = hasRankPokemon;
     mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_SCORE);
-    mMenuManager->StartLoadMenu(1, 0x1387, 0x1500, 0x800, 0, 1, 0);
+    mMenuManager->StartLoadMenu(1, FILE_MULTI_PLAY_CAPTURE_INFO_MENU, 0x1500, 0x800, 0, 1, 0);
     SetVisiblePlanes();
     InitTextBoxes();
     LoadIconObjects();

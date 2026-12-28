@@ -1,13 +1,14 @@
 #include "ov003/code_020edb9c.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0205f000.h"
+#include "game_files.h"
 
 void CapturePokemonTable::Init() {
     mUnused00 = 0;
 }
 
 void CapturePokemonTable::Load(s32 unused) {
-    gBinaryFileLoadManage->Load(&mFile, 0x1abe, NULL, 0);
+    gBinaryFileLoadManage->Load(&mFile, FILE_CAPTURE_POKEMON_TABLE, NULL, 0);
 }
 
 void CapturePokemonTable::Unload() {

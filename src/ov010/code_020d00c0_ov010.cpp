@@ -15,6 +15,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMapScene::CMapScene() {
     gSoundManager.ResetToMenuGroup();
@@ -142,7 +143,7 @@ void CMapScene::LoadResource() {
     messages->FindOrLoad(MESSAGE_FILE_STYLER_UPGRADE);
     messages->FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
     mMenuManager.Init(1, 0);
-    mMenuManager.StartLoadMenu(0, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_MAP_MENU, 0x2220, 0x2c00, 0, 1, 0);
     mMenuManager.SetButtonPriority(0, 0, 2);
     mMenuManager.SetButtonPriority(0, 1, 2);
     mMenuManager.SetButtonPriority(0, 2, 2);
@@ -229,14 +230,14 @@ void CMapScene::LoadResource() {
                                     FALSE);
     }
     if (mShowsPokemonDetail == FALSE) {
-        mMenuManager.StartLoadMenu(1, 0x135d, 0, 0, 0, 1, 0);
+        mMenuManager.StartLoadMenu(1, FILE_COMMON_UPPER_MENU, 0, 0, 0, 1, 0);
         mAreaButtonCount = 1;
     } else {
         gBrowserTable.NopBrowserTable();
         if (gSaveData.GetSaveValue(37) == 1) {
-            gBrowserTable.Load(0x9b6);
+            gBrowserTable.Load(FILE_BROWSER_ALTERNATE_TABLE);
         } else {
-            gBrowserTable.Load(0x9b5);
+            gBrowserTable.Load(FILE_BROWSER_TABLE);
         }
         messages->FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
         messages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);

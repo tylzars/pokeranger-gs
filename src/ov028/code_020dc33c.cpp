@@ -4,6 +4,7 @@
 #include "ov028/code_020d9310.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 const DemoMenuLine gDemoMenuLines[3] = {{0, 0x42, 4, 1}, {0, 0x66, 6, 1}, {0, 0xaa, 8, 1}};
 const DemoMenuLine gDemoSaveMenuLines[6] = {{0, 0xe, 5, 1},  {0x3c, 0x4b, 7, 1}, {0, 0x69, 4, 1},
@@ -124,7 +125,7 @@ void CGameTitleScene::LoadResource() {
     mState = (CDemoState *) context->GetState(DEMO_STATE_GAME_TITLE);
     mContext->mState = DEMO_STATE_GAME_TITLE;
     InitContext();
-    mContext->mScriptPlayer.Load(0x69f);
+    mContext->mScriptPlayer.Load(FILE_DEMO_SCRIPT);
     mContext->mScriptPlayer.Init();
     mContext->mScriptPlayer.RunFunction((s8 *) "title_init");
     mContext->mScriptPlayer.StartFunction((s8 *) "title_main");

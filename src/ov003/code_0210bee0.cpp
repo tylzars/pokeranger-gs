@@ -10,6 +10,7 @@
 #include "g3_inlines.h"
 #include "code_0206cc18.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 typedef enum { GX_BG_COLORMODE_16 = 0, GX_BG_COLORMODE_256 = 1 } GXBGColorMode;
 
@@ -1130,7 +1131,7 @@ void CSkyPlayer::UpdateHitTimer() {
 void CSkyPlayer::StartHitEffect() {
     struct ActorData *data;
 
-    data = gCurrentSkyContext->mActorDataManage.FindData(0x18d7, -1, 5);
+    data = gCurrentSkyContext->mActorDataManage.FindData(FILE_SKY_PLAYER_HIT_EFFECT_ACTOR, -1, 5);
     if (data == NULL) {
         return;
     }

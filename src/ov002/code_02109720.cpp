@@ -9,6 +9,7 @@
 #include "ov002/code_02109980.h"
 #include "main/code_020620e8.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CFieldUpperLobby::CFieldUpperLobby() {}
 
@@ -76,18 +77,22 @@ s32 CFieldUpperLobby::LoadScreen() {
     switch (mLoadStep) {
         case LOBBY_SCREEN_LOAD_START:
             mMenuManager.Init(1, 0);
-            mMenuManager.StartLoadMenu(1, 0x135a, 0x1000, 0x2000, 0, 1, 0);
+            mMenuManager.StartLoadMenu(1, FILE_FIELD_UPPER_LOBBY_MENU, 0x1000, 0x2000, 0, 1, 0);
             mLoadStep = LOBBY_SCREEN_LOAD_MENU;
             return 0;
         case LOBBY_SCREEN_LOAD_MENU:
             if (mMenuManager.AdvanceMenuLoad()) {
-                mPartnerImageFiles = mMenuManager.LoadObjFiles(1, 0x143a, 0x1439, mImageIndex * 2 + 0x143b,
-                                                               mImageIndex * 2 + 0x143c, 1, 1);
+                mPartnerImageFiles =
+                    mMenuManager.LoadObjFiles(1, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
+                                              mImageIndex * 2 + FILE_POKEMON_IMAGE_CHARS_FIRST,
+                                              mImageIndex * 2 + FILE_POKEMON_IMAGE_PALETTE_FIRST, 1, 1);
                 mAssistIconFiles = mMenuManager.LoadObjFiles(1, mAssistKind * 4 + 0xe02, mAssistKind * 4 + 0xe01,
                                                              mAssistKind * 4 + 0xe03, mAssistKind * 4 + 0xe04, 2, 1);
                 mFieldMoveIconFiles =
-                    mMenuManager.LoadObjFiles(1, mFieldMoveKind * 4 + 0xe4a, mFieldMoveKind * 4 + 0xe49,
-                                              mFieldMoveKind * 4 + 0xe4b, mFieldMoveKind * 4 + 0xe4c, 2, 1);
+                    mMenuManager.LoadObjFiles(1, mFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
+                                              mFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
+                                              mFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
+                                              mFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, 2, 1);
                 mLoadStep = LOBBY_SCREEN_LOAD_OBJECTS;
             }
             return 0;

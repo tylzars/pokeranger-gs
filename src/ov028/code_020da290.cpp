@@ -2,6 +2,7 @@
 #include "code_02079d64.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "mi_memory.h"
+#include "game_files.h"
 
 const s32 gDemoSceneryActorDataIds[2] = {0x2576, 0x257b};
 const s32 gDemoSceneryTextureIds[2] = {0x257f, 0x257d};
@@ -54,8 +55,8 @@ void DemoScenery::Load() {
     for (textureIndex = 0; textureIndex < 2; textureIndex++) {
         context->mTextureDataManage.FindOrLoadData(gDemoSceneryTextureIds[textureIndex]);
     }
-    mWave.mTextureData = context->mTextureDataManage.FindData(0x257f);
-    mCloud.mTextureData = context->mTextureDataManage.FindData(0x257d);
+    mWave.mTextureData = context->mTextureDataManage.FindData(FILE_DEMO_WAVE_CHARS);
+    mCloud.mTextureData = context->mTextureDataManage.FindData(FILE_DEMO_CLOUD_CHARS);
     hasEffect = (mFlags & DEMO_SCENERY_HAS_EFFECT) != 0;
     if (hasEffect == TRUE) {
         gEnvEffectManage.SetSlotDrawOrder(5, gEnvEffectManage.AddEffect(5), 0);

@@ -13,6 +13,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "mi_memory.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CSkyMenuState gSkyMenuState;
 
@@ -49,17 +50,17 @@ void CSkyMenuState::StartLoad() {
     text->InitBoxes(1);
     menu->mText.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, FONT_FILE_15, 0);
     menu->mBgFiles.mBg = 3;
-    menu->mBgFiles.LoadFile(&menu->mBgFiles.mCharFile, 0x2519, NULL);
-    menu->mBgFiles.LoadFile(&menu->mBgFiles.mPaletteFile, 0x251a, NULL);
-    menu->mBgFiles.LoadFile(&menu->mBgFiles.mScreenFile, 0x251b, NULL);
-    LoadBinaryFile(&menu->mObjFiles[0].mAnimFile, 0xa02);
-    LoadBinaryFile(&menu->mObjFiles[0].mCellFile, 0xa01);
-    LoadBinaryFile(&menu->mObjFiles[0].mCharFile, 0xa03);
-    LoadBinaryFile(&menu->mObjFiles[0].mPaletteFile, 0xa04);
-    ((void (*)(void *, u16)) LoadBinaryFile)(&menu->mObjFiles[1].mAnimFile, 0x252d);
-    LoadBinaryFile(&menu->mObjFiles[1].mCellFile, 0x252e);
-    LoadBinaryFile(&menu->mObjFiles[1].mCharFile, 0x252f);
-    LoadBinaryFile(&menu->mObjFiles[1].mPaletteFile, 0x2530);
+    menu->mBgFiles.LoadFile(&menu->mBgFiles.mCharFile, FILE_SKY_MENU_BG_CHARS, NULL);
+    menu->mBgFiles.LoadFile(&menu->mBgFiles.mPaletteFile, FILE_SKY_MENU_BG_PALETTE, NULL);
+    menu->mBgFiles.LoadFile(&menu->mBgFiles.mScreenFile, FILE_SKY_MENU_BG_SCREEN, NULL);
+    LoadBinaryFile(&menu->mObjFiles[0].mAnimFile, FILE_BACK_BUTTON_ANIMS);
+    LoadBinaryFile(&menu->mObjFiles[0].mCellFile, FILE_BACK_BUTTON_CELLS);
+    LoadBinaryFile(&menu->mObjFiles[0].mCharFile, FILE_BACK_BUTTON_CHARS);
+    LoadBinaryFile(&menu->mObjFiles[0].mPaletteFile, FILE_BACK_BUTTON_PALETTE);
+    ((void (*)(void *, u16)) LoadBinaryFile)(&menu->mObjFiles[1].mAnimFile, FILE_SKY_MENU_CURSOR_ANIMS);
+    LoadBinaryFile(&menu->mObjFiles[1].mCellFile, FILE_SKY_MENU_CURSOR_CELLS);
+    LoadBinaryFile(&menu->mObjFiles[1].mCharFile, FILE_SKY_MENU_CURSOR_CHARS);
+    LoadBinaryFile(&menu->mObjFiles[1].mPaletteFile, FILE_SKY_MENU_CURSOR_PALETTE);
 }
 
 static inline BOOL IsFileLoaded(s32 fileLoadState) {

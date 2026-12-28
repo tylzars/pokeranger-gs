@@ -17,6 +17,7 @@
 #include "code_0208cfc4.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CNameEntryScene::CNameEntryScene() {
     gSoundManager.ResetToMenuGroup();
@@ -151,8 +152,8 @@ void CNameEntryScene::LoadResource() {
         }
     }
     mMenuManager.Init(1, 0);
-    mMenuManager.StartLoadMenu(0, 0x1379, 0x2c00, 0x1000, 0, 1, 0);
-    mMenuManager.StartLoadMenu(1, 0x135d, 0, 0, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_NAME_ENTRY_MENU, 0x2c00, 0x1000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(1, FILE_COMMON_UPPER_MENU, 0, 0, 0, 1, 0);
     for (s32 i = 0; i < 0x4e; i++) {
         mMenuManager.SetButtonPriority(0, i, 3);
     }

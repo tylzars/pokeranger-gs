@@ -10,6 +10,7 @@
 #include "main/scene_ids.h"
 #include "main/code_02055f40.h"
 #include "code_02079c48.h"
+#include "game_files.h"
 
 CCommuAreaChangeScene::CCommuAreaChangeScene() {
     mState = COMMU_AREA_CHANGE_SCENE_STATE_WAIT_PLAYERS;
@@ -176,7 +177,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 s32 fileNumber = areaMap->GetArea(mAreaIndex)->mPlacementFileNumber;
 
                 if (fileNumber != -1) {
-                    file->Load(fileNumber + 0x1e1b);
+                    file->Load(fileNumber + FILE_MAP_PLACEMENT_N_FIRST);
                     mState = COMMU_AREA_CHANGE_SCENE_STATE_READ_FILE;
                     break;
                 }

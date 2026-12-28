@@ -10,6 +10,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CPlayerStatusScene::CPlayerStatusScene() {
     gSoundManager.ResetToMenuGroup();
@@ -120,9 +121,9 @@ void CPlayerStatusScene::InitGraphics() {
 void CPlayerStatusScene::LoadResource() {
     gBrowserTable.NopBrowserTable();
     if (gSaveData.GetSaveValue(0x25) == 1) {
-        gBrowserTable.Load(0x9b6);
+        gBrowserTable.Load(FILE_BROWSER_ALTERNATE_TABLE);
     } else {
-        gBrowserTable.Load(0x9b5);
+        gBrowserTable.Load(FILE_BROWSER_TABLE);
     }
     MessageFiles *messages = &gMessageFiles;
     messages->FindOrLoad(MESSAGE_FILE_STYLER_STATUS);
@@ -144,7 +145,7 @@ void CPlayerStatusScene::LoadResource() {
     mShownChapter = chapter;
     mChapter = chapter;
     mMenuManager.Init(1, 0);
-    mMenuManager.StartLoadMenu(0, 0x1372, 0x540, 0x400, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_PLAYER_STATUS_LOWER_MENU, 0x540, 0x400, 0, 1, 0);
     if (mHidesPageButtons == TRUE) {
         mMenuManager.SetButtonVisible(0, 1, FALSE);
         mMenuManager.SetButtonVisible(0, 0, FALSE);
@@ -183,7 +184,7 @@ void CPlayerStatusScene::LoadResource() {
     mMenuManager.PrintLabelText(
         0, 5, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, mTextVariant)), 0, 6,
         11, 0, FALSE);
-    mMenuManager.StartLoadMenu(1, 0x1371, 0xe40, 0x2c00, 0, 1, 0);
+    mMenuManager.StartLoadMenu(1, FILE_PLAYER_STATUS_UPPER_MENU, 0xe40, 0x2c00, 0, 1, 0);
     s32 sex = gSaveData.GetPlayerSex();
     s32 level = gSaveData.GetLevel();
     s32 gauge = gSaveData.GetGauge();

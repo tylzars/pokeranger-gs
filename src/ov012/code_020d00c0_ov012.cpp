@@ -14,6 +14,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CSubMap002Scene::CSubMap002Scene() {
     gSoundManager.ResetToMenuGroup();
@@ -102,7 +103,7 @@ void CSubMap002Scene::LoadResource() {
     messages->FindOrLoad(MESSAGE_FILE_STYLER_UPGRADE);
     messages->FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
     mMenuManager.Init(1, 0);
-    mMenuManager.StartLoadMenu(0, 0x137c, 0x2220, 0x3000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_SUB_MAP_002_MENU, 0x2220, 0x3000, 0, 1, 0);
     mHidesFirstAreas = gSaveData.GetSaveValue(1);
     mAreaFiveValue = gSaveData.GetSaveValue(2);
     mAreaSevenValue = gSaveData.GetSaveValue(3);
@@ -154,9 +155,9 @@ void CSubMap002Scene::LoadResource() {
     } else {
         gBrowserTable.NopBrowserTable();
         if (gSaveData.GetSaveValue(37) == 1) {
-            gBrowserTable.Load(0x9b6);
+            gBrowserTable.Load(FILE_BROWSER_ALTERNATE_TABLE);
         } else {
-            gBrowserTable.Load(0x9b5);
+            gBrowserTable.Load(FILE_BROWSER_TABLE);
         }
         messages->FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
         messages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);

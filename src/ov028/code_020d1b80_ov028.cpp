@@ -13,6 +13,7 @@
 #include "ov002/code_020d2f50.h"
 #include "sound_ids.h"
 #include "code_0207df7c.h"
+#include "game_files.h"
 
 s32 RunAndInvertTwin(s32 (*func)()) {
     if (func != NULL) {
@@ -83,7 +84,7 @@ void CDemoScene::LoadResource() {
     InitContext();
     creator *= RunUnlessListedConsole((void (*)()) RunAndInvertTwin, (void (*)()) RestoreSceneHeapCallback, 0) ==
                ~(s32) RestoreSceneHeapCallback;
-    mContext->mScriptPlayer.Load(0x69f);
+    mContext->mScriptPlayer.Load(FILE_DEMO_SCRIPT);
     mContext->mScriptPlayer.Init();
     creator += ((s32) RunIfRomReadsDiffer((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
     FS_UnloadOverlay(0, overlayId);

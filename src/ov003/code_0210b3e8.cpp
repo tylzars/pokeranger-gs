@@ -1,5 +1,6 @@
 #include "ov003/code_021018e4.h"
 #include "fx_mtx44.h"
+#include "game_files.h"
 
 CSkyShadow::CSkyShadow() : mOwner(NULL), mSizeScale(0x1000) {}
 
@@ -7,7 +8,7 @@ CSkyShadow::~CSkyShadow() {}
 
 void CSkyShadow::Setup(CSkyActor *owner, struct SkyCamera *camera) {
     mOwner = owner;
-    RequestData(&gCurrentSkyContext->mActorDataManage, 0x18dd, -1, 5);
+    RequestData(&gCurrentSkyContext->mActorDataManage, FILE_SKY_SHADOW_ACTOR, -1, 5);
     SetAnim(1, 0);
     mAlpha = 0x10;
     mDrawImp.mPolygonId = 6;

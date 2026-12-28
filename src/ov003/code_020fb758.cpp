@@ -8,6 +8,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CCaptureAddBrowserState gCaptureAddBrowserState;
 
@@ -25,10 +26,10 @@ void CCaptureAddBrowserState::Init(CCaptureContext *context) {
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, (s16) (u16) context->mResultBonus.GetBrowserState());
     context->mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
-    LoadBinaryFile(&mObjFiles.mCellFile, 0xa55);
-    LoadBinaryFile(&mObjFiles.mAnimFile, 0xa56);
-    LoadBinaryFile(&mObjFiles.mCharFile, 0xa57);
-    LoadBinaryFile(&mObjFiles.mPaletteFile, 0xa58);
+    LoadBinaryFile(&mObjFiles.mCellFile, FILE_CAPTURE_ADD_BROWSER_CELLS);
+    LoadBinaryFile(&mObjFiles.mAnimFile, FILE_CAPTURE_ADD_BROWSER_ANIMS);
+    LoadBinaryFile(&mObjFiles.mCharFile, FILE_CAPTURE_ADD_BROWSER_CHARS);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_CAPTURE_ADD_BROWSER_PALETTE);
     mCell.ResetDrawParams();
     text = new COBJText;
     mText = text;

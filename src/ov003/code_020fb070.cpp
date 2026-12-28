@@ -9,6 +9,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CCaptureResultState gCaptureResultState;
 
@@ -43,7 +44,7 @@ void CCaptureResultState::Init(CCaptureContext *context) {
     player->InitResultValues();
     if (context->mBrowserAddList.mCount != 0) {
         gBrowserTable.NopBrowserTable();
-        gBrowserTable.Load(0x9b5);
+        gBrowserTable.Load(FILE_BROWSER_TABLE);
     }
     text = new COBJText;
     mText = text;
@@ -93,10 +94,10 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                             gSoundManager.StartSeqArc(SE_CAP_YES_01);
                             context->mResultBonus.mIsMenuReleaseRequested = TRUE;
                             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
-                            LoadBinaryFile(&mObjFiles.mCellFile, 0xa55);
-                            LoadBinaryFile(&mObjFiles.mAnimFile, 0xa56);
-                            LoadBinaryFile(&mObjFiles.mCharFile, 0xa57);
-                            LoadBinaryFile(&mObjFiles.mPaletteFile, 0xa58);
+                            LoadBinaryFile(&mObjFiles.mCellFile, FILE_CAPTURE_ADD_BROWSER_CELLS);
+                            LoadBinaryFile(&mObjFiles.mAnimFile, FILE_CAPTURE_ADD_BROWSER_ANIMS);
+                            LoadBinaryFile(&mObjFiles.mCharFile, FILE_CAPTURE_ADD_BROWSER_CHARS);
+                            LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_CAPTURE_ADD_BROWSER_PALETTE);
                             mCell.ResetDrawParams();
                             mState = CAPTURE_SHOW_RESULT_IMPROVED_DELAY;
                             mStateFrames = 0;

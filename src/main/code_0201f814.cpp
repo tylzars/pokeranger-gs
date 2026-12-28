@@ -3,6 +3,7 @@
 #include "main/code_0203e6e4.h"
 #include "sound_ids.h"
 #include "code_020697b0.h"
+#include "game_files.h"
 
 s32 MessageBanner::UpdateEmptyBanner() {
     if (mIsLoaded != FALSE) {
@@ -153,8 +154,8 @@ void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
     SumTexVramBlockSizes();
     Stop();
     InitMarkers();
-    mLineData[0] = mActorDataManage.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
-    mLineData[1] = mActorDataManage.FindOrLoadData(0x1901, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    mLineData[0] = mActorDataManage.FindOrLoadData(FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    mLineData[1] = mActorDataManage.FindOrLoadData(FILE_FIELD_CAPTURE_LINE_CHARGE_ACTOR, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
     SetLineData(0);
     mHoldStatus = SIGN_HOLD_NONE;
     mHoldFrames = 0;

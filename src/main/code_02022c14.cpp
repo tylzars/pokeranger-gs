@@ -20,6 +20,7 @@
 #include "main/code_0203ce5c.h"
 #include "sound_ids.h"
 #include "mi_memory.h"
+#include "game_files.h"
 
 struct MapEffectCount {
     /* 0 */ u16 mMapId;
@@ -89,11 +90,11 @@ void EnvEffectManage::LoadMapEffects(FieldMapParams *mapData) {
     createActors = mapData && mapData->mMapLetterIndex == 1;
     mCache.Setup(TRUE, createActors);
     LoadEffectFiles(0x10e);
-    mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(0x211e);
-    mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(0x211f);
-    mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(0x2120);
-    mMapParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(0x2121);
-    mMapAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(0x2122);
+    mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_PARAM_TABLE);
+    mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_ANIM_TABLE);
+    mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_EMITTER_TABLE);
+    mMapParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_MAP_PARAM_TABLE);
+    mMapAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_MAP_ANIM_TABLE);
     if (createActors == 0) {
         InitPools();
     }
@@ -122,9 +123,9 @@ void EnvEffectManage::LoadWeatherEffects(s32 weather, s32 drawOrder) {
     ReleaseAll();
     mCache.Setup(TRUE, FALSE);
     LoadEffectFiles(0x10f);
-    mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(0x211e);
-    mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(0x211f);
-    mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(0x2120);
+    mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_PARAM_TABLE);
+    mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_ANIM_TABLE);
+    mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_EMITTER_TABLE);
     gEnvEffectManage.AddWeather(weather, drawOrder, 0);
     SetupEffectTexture(0xa2, 0);
     SetupEffectTexture(0xa4, 0);
@@ -134,9 +135,9 @@ void EnvEffectManage::LoadBaseEffects() {
     ReleaseAll();
     mCache.Setup(TRUE, FALSE);
     LoadEffectFiles(0x110);
-    mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(0x211e);
-    mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(0x211f);
-    mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(0x2120);
+    mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_PARAM_TABLE);
+    mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_ANIM_TABLE);
+    mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_EMITTER_TABLE);
     InitPools();
     SetupEffectTexture(0xa2, 0);
     SetupEffectTexture(0xa4, 0);
@@ -147,8 +148,8 @@ void EnvEffectManage::LoadWaterEffects() {
     mCache.Setup(TRUE, FALSE);
     LoadEffectFiles(0x10f);
     LoadEffectFiles(0x111);
-    mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(0x211e);
-    mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(0x211f);
+    mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_PARAM_TABLE);
+    mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_ANIM_TABLE);
     InitPools();
     AddEffectInstance(0x1e, 0);
 }
@@ -865,8 +866,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             encounterSetup.mUnused24 = 0x1f;
             encounterSetup.mWidth = 0x20;
             encounterSetup.mHeight = 0x40;
-            encounterSetup.mTexture = mCache.GetTexture(0x2019);
-            encounterSetup.mTexturePalette = mCache.GetPalette(0x201a);
+            encounterSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_ENCOUNTER_CHARS);
+            encounterSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_ENCOUNTER_PALETTE);
             encounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
@@ -885,8 +886,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             secondEncounterSetup.mUnused24 = 0x1f;
             secondEncounterSetup.mWidth = 0x60;
             secondEncounterSetup.mHeight = 0x20;
-            secondEncounterSetup.mTexture = mCache.GetTexture(0x2059);
-            secondEncounterSetup.mTexturePalette = mCache.GetPalette(0x205a);
+            secondEncounterSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_ENCOUNTER_WIDE_CHARS);
+            secondEncounterSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_ENCOUNTER_WIDE_PALETTE);
             secondEncounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
@@ -1061,10 +1062,10 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
     switch (effectId) {
         case 0xe8: {
             SpotSetup spotSetup;
-            spotSetup.mTexture = mCache.GetTexture(0x1fca);
-            spotSetup.mTexturePalette = mCache.GetPalette(0x1fcb);
-            spotSetup.mPulseTexture = mCache.GetTexture(0x1fd0);
-            spotSetup.mPulseTexturePalette = mCache.GetPalette(0x1fd1);
+            spotSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_SPOT_CHARS);
+            spotSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_SPOT_PALETTE);
+            spotSetup.mPulseTexture = mCache.GetTexture(FILE_ENV_EFFECT_SPOT_PULSE_CHARS);
+            spotSetup.mPulseTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_SPOT_PULSE_PALETTE);
             spotSetup.mX = spotSetup.mY = -64;
             spotSetup.mAlpha = 1;
             spotSetup.mUnusedSpotFlag = spotSetup.mUnused1C = 0;
@@ -1085,8 +1086,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             encounterSetup.mUnused24 = 31;
             encounterSetup.mWidth = 32;
             encounterSetup.mHeight = 64;
-            encounterSetup.mTexture = mCache.GetTexture(0x2019);
-            encounterSetup.mTexturePalette = mCache.GetPalette(0x201a);
+            encounterSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_ENCOUNTER_CHARS);
+            encounterSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_ENCOUNTER_PALETTE);
             encounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
@@ -1105,8 +1106,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             secondEncounterSetup.mUnused24 = 31;
             secondEncounterSetup.mWidth = 32;
             secondEncounterSetup.mHeight = 64;
-            secondEncounterSetup.mTexture = mCache.GetTexture(0x2019);
-            secondEncounterSetup.mTexturePalette = mCache.GetPalette(0x201a);
+            secondEncounterSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_ENCOUNTER_CHARS);
+            secondEncounterSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_ENCOUNTER_PALETTE);
             secondEncounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
@@ -1125,8 +1126,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             thirdEncounterSetup.mUnused24 = 31;
             thirdEncounterSetup.mWidth = 96;
             thirdEncounterSetup.mHeight = 32;
-            thirdEncounterSetup.mTexture = mCache.GetTexture(0x2059);
-            thirdEncounterSetup.mTexturePalette = mCache.GetPalette(0x205a);
+            thirdEncounterSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_ENCOUNTER_WIDE_CHARS);
+            thirdEncounterSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_ENCOUNTER_WIDE_PALETTE);
             thirdEncounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
@@ -1142,10 +1143,10 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         }
         case 0xf0: {
             StormSetup stormSetup;
-            stormSetup.mTexture = mCache.GetTexture(0x2039);
-            stormSetup.mTexturePalette = mCache.GetPalette(0x203a);
-            stormSetup.mSecondTexture = mCache.GetTexture(0x2035);
-            stormSetup.mSecondTexturePalette = mCache.GetPalette(0x2036);
+            stormSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_STORM_CHARS);
+            stormSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_STORM_PALETTE);
+            stormSetup.mSecondTexture = mCache.GetTexture(FILE_ENV_EFFECT_STORM_EDGE_CHARS);
+            stormSetup.mSecondTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_STORM_EDGE_PALETTE);
             stormSetup.mX = 128;
             stormSetup.mY = 96;
             stormSetup.mPolygonIdOffset = 15;
@@ -1162,8 +1163,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         case 0xff:
         case 0x101: {
             StormSmokeSetup smokeSetup;
-            smokeSetup.mTexture = mCache.GetTexture(0x1fde);
-            smokeSetup.mTexturePalette = mCache.GetPalette(0x1fdf);
+            smokeSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_STORM_SMOKE_CHARS);
+            smokeSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_STORM_SMOKE_PALETTE);
             smokeSetup.mX = 128;
             smokeSetup.mY = 96;
             smokeSetup.mUnused24 = 15;
@@ -1180,11 +1181,11 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         }
         case 0x100: {
             StormEdgeSetup edgeSetup;
-            edgeSetup.mTexture = mCache.GetTexture(0x2035);
-            edgeSetup.mTexturePalette = mCache.GetPalette(0x2036);
+            edgeSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_STORM_EDGE_CHARS);
+            edgeSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_STORM_EDGE_PALETTE);
             edgeSetup.mPolygonId = 32;
             edgeSetup.mUnused1C = 20;
-            edgeSetup.mPoints = mCache.GetFileData(0x211d);
+            edgeSetup.mPoints = mCache.GetFileData(FILE_ENV_EFFECT_STORM_EDGE_POINTS);
             edgeSetup.mPointCount = 48;
             effect = new CEnvEffectStormEdge();
             effect->Reset();
@@ -1245,8 +1246,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             AvalancheSetup avalancheSetup;
             s32 recordIndex;
             s32 textureIndex;
-            avalancheSetup.mTexture = mCache.GetTexture(0x2033);
-            avalancheSetup.mTexturePalette = mCache.GetPalette(0x2034);
+            avalancheSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_AVALANCHE_CHARS);
+            avalancheSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_AVALANCHE_PALETTE);
             avalancheSetup.mX = avalancheSetup.mY = 0;
             for (textureIndex = 0; textureIndex < 2; textureIndex++) {
                 avalancheSetup.mTextures[textureIndex] = avalancheSetup.mTexture;
@@ -1335,73 +1336,73 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
 s32 EnvEffectManage::LoadEffectFiles(s32 effectId) {
     switch (effectId) {
         case 0xe9:
-            mCache.LoadTexture(0x1fcc);
-            mCache.LoadPalette(0x1fcd);
+            mCache.LoadTexture(FILE_ENV_EFFECT_FILTER_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_FILTER_PALETTE);
             break;
         case 0xe8:
-            mCache.LoadTexture(0x1fca);
-            mCache.LoadPalette(0x1fcb);
-            mCache.LoadTexture(0x1fd0);
-            mCache.LoadPalette(0x1fd1);
+            mCache.LoadTexture(FILE_ENV_EFFECT_SPOT_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_SPOT_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_SPOT_PULSE_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_SPOT_PULSE_PALETTE);
             break;
         case 0xf1:
-            mCache.LoadTexture(0x2019);
-            mCache.LoadPalette(0x201a);
-            mCache.LoadTexture(0x2059);
-            mCache.LoadPalette(0x205a);
-            mCache.LoadBinaryFile(0x211d);
+            mCache.LoadTexture(FILE_ENV_EFFECT_ENCOUNTER_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_ENCOUNTER_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_ENCOUNTER_WIDE_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_ENCOUNTER_WIDE_PALETTE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_STORM_EDGE_POINTS);
             break;
         case 0x24:
         case 0x25:
         case 0x26:
-            mCache.LoadTexture(0x2031);
-            mCache.LoadPalette(0x2032);
+            mCache.LoadTexture(FILE_ENV_EFFECT_SKY_RAY_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_SKY_RAY_PALETTE);
             break;
         case 0xef:
-            mCache.LoadTexture(0x2019);
-            mCache.LoadPalette(0x201a);
-            mCache.LoadTexture(0x1fde);
-            mCache.LoadPalette(0x1fdf);
-            mCache.LoadTexture(0x2035);
-            mCache.LoadPalette(0x2036);
-            mCache.LoadTexture(0x2039);
-            mCache.LoadPalette(0x203a);
-            mCache.LoadTexture(0x205b);
-            mCache.LoadPalette(0x205c);
-            mCache.LoadTexture(0x205d);
-            mCache.LoadPalette(0x205e);
+            mCache.LoadTexture(FILE_ENV_EFFECT_ENCOUNTER_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_ENCOUNTER_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_STORM_SMOKE_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_STORM_SMOKE_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_STORM_EDGE_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_STORM_EDGE_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_STORM_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_STORM_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_FLARE_GLOW_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_FLARE_GLOW_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_FLARE_GLOW_SPINNING_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_FLARE_GLOW_SPINNING_PALETTE);
             break;
     }
     switch (effectId) {
         case 0x10f:
         case 0x110:
-            mCache.LoadBinaryFile(0x211e);
-            mCache.LoadBinaryFile(0x211f);
-            mCache.LoadBinaryFile(0x2120);
-            mCache.LoadBinaryFile(0x230e);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_PARAM_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_ANIM_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_EMITTER_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_MODEL_TABLE);
             break;
         case 0x10e:
-            mCache.LoadActorData(0x2125);
-            mCache.LoadBinaryFile(0x211e);
-            mCache.LoadBinaryFile(0x211f);
-            mCache.LoadBinaryFile(0x2120);
-            mCache.LoadBinaryFile(0x230e);
-            mCache.LoadBinaryFile(0x2121);
-            mCache.LoadBinaryFile(0x2122);
-            mCache.LoadBinaryFile(0x2123);
-            mCache.LoadBinaryFile(0x2124);
-            mCache.LoadTexture(0x2029);
-            mCache.LoadPalette(0x202a);
-            mCache.LoadTexture(0x2087);
-            mCache.LoadPalette(0x2088);
+            mCache.LoadActorData(FILE_ENV_EFFECT_LINE_ACTOR);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_PARAM_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_ANIM_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_EMITTER_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_MODEL_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_MAP_PARAM_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_MAP_ANIM_TABLE);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_EMITTER_45_POINTS);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_EMITTER_46_POINTS);
+            mCache.LoadTexture(FILE_ENV_EFFECT_ROAR_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_ROAR_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_ROAR_SECOND_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_ROAR_SECOND_PALETTE);
             mCache.LoadTexture(0x1fd2);
             mCache.LoadPalette(0x1fd3);
             mCache.LoadTexture(0x1fd4);
             mCache.LoadPalette(0x1fd5);
             mCache.LoadTexture(0x1fd6);
             mCache.LoadPalette(0x1fd7);
-            mCache.LoadTexture(0x1fd8);
-            mCache.LoadPalette(0x1fd9);
+            mCache.LoadTexture(FILE_ENV_EFFECT_ACTOR_EMITTER_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_ACTOR_EMITTER_PALETTE);
             mCache.LoadTexture(0x1fda);
             mCache.LoadPalette(0x1fdb);
             mCache.LoadTexture(0x1fe4);
@@ -1412,12 +1413,12 @@ s32 EnvEffectManage::LoadEffectFiles(s32 effectId) {
             mCache.LoadPalette(0x1fef);
             break;
         case 0x111:
-            mCache.LoadTexture(0x2029);
-            mCache.LoadPalette(0x202a);
+            mCache.LoadTexture(FILE_ENV_EFFECT_ROAR_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_ROAR_PALETTE);
             mCache.LoadTexture(0x207b);
             mCache.LoadPalette(0x207c);
-            mCache.LoadTexture(0x207d);
-            mCache.LoadPalette(0x207e);
+            mCache.LoadTexture(FILE_ENV_EFFECT_WATER_GAME_FILTER_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_WATER_GAME_FILTER_PALETTE);
             break;
     }
     return 1;
@@ -1534,7 +1535,7 @@ void EnvEffectManage::SetEffectScale(s32 effectId, struct Vec2 *scale, s32 insta
     }
 }
 
-const u16 gTextureGroupFileIds[5] = {0x1fca, 0x1fca, 0x2117, 0x1ff3, 0x2126};
+const u16 gTextureGroupFileIds[5] = {0x1fca, 0x1fca, 0x2117, 0x1ff3, FILE_ENV_EFFECT_MODEL_TEXTURE_CHARS_FIRST};
 
 void EnvEffectManage::SetEffectAlpha(s32 effectId, s32 alpha, s32 instanceIndex) {
     s32 i;
@@ -2052,8 +2053,8 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
         case 0xa:
         case 0xb:
         case 0xf:
-            mCache.LoadTexture(0x2115);
-            mCache.LoadPalette(0x2116);
+            mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
             AddEffectInstance(0x106, -1);
             if (weather == 3) {
                 params.mEffectId = 0x14;
@@ -2075,10 +2076,10 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             params.mEffectId = 0x13;
             break;
         case WEATHER_RECOLLECTION:
-            mCache.LoadTexture(0x201b);
-            mCache.LoadPalette(0x201c);
-            mCache.LoadTexture(0x201d);
-            mCache.LoadPalette(0x201e);
+            mCache.LoadTexture(FILE_ENV_EFFECT_RECOLLECTION_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_RECOLLECTION_PALETTE);
+            mCache.LoadTexture(FILE_ENV_EFFECT_RECOLLECTION_SECOND_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_RECOLLECTION_SECOND_PALETTE);
             params.mEffectId = 0x108;
             break;
         case WEATHER_RAIN:
@@ -2086,8 +2087,8 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             break;
         case WEATHER_VOLCANO:
         case 0xc:
-            mCache.LoadTexture(0x2115);
-            mCache.LoadPalette(0x2116);
+            mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
             if (weather == 0xc) {
                 AddEffectInstance(0x105, -1);
             }
@@ -2095,8 +2096,8 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             params.mWeather = weather;
             break;
         case 0xd:
-            mCache.LoadTexture(0x2115);
-            mCache.LoadPalette(0x2116);
+            mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
+            mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
             params.mEffectId = 0x15;
             AddEffectInstance(0x104, -1);
             break;
@@ -3048,25 +3049,26 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
 
     for (i = 0; i < 0x1b4; i++) {
         if (mapId == gMapModelPlacements[i].mMapId) {
-            modelFile = mCache.GetFileData(0x230e);
+            modelFile = mCache.GetFileData(FILE_ENV_EFFECT_MODEL_TABLE);
             rowIndex = gMapModelPlacements[i].mModelRowIndex;
             if (rowIndex < modelFile->mRowCount) {
                 modelRow = &modelFile->mRows[rowIndex];
-                modelFileId = modelRow->mModelIndex + 0x21fd;
+                modelFileId = modelRow->mModelIndex + FILE_ENV_EFFECT_MODEL_FIRST;
                 description.mModelFileId = modelFileId;
                 mCache.LoadBinaryFile(modelFileId);
                 secondRowIndex = gMapModelPlacements[i].mSecondModelRowIndex;
                 if (secondRowIndex != 0) {
-                    description.mGoalFileId = GetModelRow(modelFile, secondRowIndex)->mModelIndex + 0x21fd;
+                    description.mGoalFileId =
+                        GetModelRow(modelFile, secondRowIndex)->mModelIndex + FILE_ENV_EFFECT_MODEL_FIRST;
                     mCache.LoadBinaryFile(description.mGoalFileId);
                     animFileId = gMapModelPlacements[i].mAnimFileNo - 1;
-                    animFileId += 0x22fc;
+                    animFileId += FILE_ENV_EFFECT_MODEL_ANIM_FIRST;
                     description.mWeightFileId = animFileId;
                     mCache.LoadBinaryFile(animFileId);
                     secondAnimFileNo = gMapModelPlacements[i].mSecondAnimFileNo;
                     if (secondAnimFileNo != 0) {
                         secondAnimFileId = secondAnimFileNo - 1;
-                        secondAnimFileId += 0x22fc;
+                        secondAnimFileId += FILE_ENV_EFFECT_MODEL_ANIM_FIRST;
                         description.mScrollFileId = secondAnimFileId;
                         mCache.LoadBinaryFile(secondAnimFileId);
                     } else {
@@ -3075,7 +3077,7 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                 } else {
                     description.mGoalFileId = 0;
                 }
-                textureFileId = modelRow->mTextureIndex + 0x2126;
+                textureFileId = modelRow->mTextureIndex + FILE_ENV_EFFECT_MODEL_TEXTURE_CHARS_FIRST;
                 description.mTextureFileId = textureFileId;
                 mCache.LoadTexture(textureFileId);
                 mCache.LoadPalette(textureFileId + 1);
@@ -3108,9 +3110,9 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
     for (j = 0; j < 0xf6; j++) {
         if (mapId == gMapEmitPrimPlacements[j].mMapId) {
             primPlacement = &gMapEmitPrimPlacements[j];
-            primPositionFileId = primPlacement->mPositionFileNo + 0x219a;
+            primPositionFileId = primPlacement->mPositionFileNo + FILE_ENV_EFFECT_POSITION_FIRST;
             mCache.LoadBinaryFile(primPositionFileId);
-            mCache.LoadBinaryFile(0x2122);
+            mCache.LoadBinaryFile(FILE_ENV_EFFECT_MAP_ANIM_TABLE);
             primPositionFile = mCache.GetFileData(primPositionFileId);
             if (primPositionFile) {
                 AddEmitPrim(primPlacement, (struct PointS16 *) &primPositionFile->mRows[0]);
@@ -3121,7 +3123,7 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
     for (k = 0; k < 0x96; k++) {
         if (mapId == gMapEmitterPlacements[k].mMapId) {
             emitterPlacement = &gMapEmitterPlacements[k];
-            emitterPositionFileId = emitterPlacement->mPositionFileNo + 0x219a;
+            emitterPositionFileId = emitterPlacement->mPositionFileNo + FILE_ENV_EFFECT_POSITION_FIRST;
             mCache.LoadBinaryFile(emitterPositionFileId);
             emitterPositionFile = mCache.GetFileData(emitterPositionFileId);
             if (emitterPositionFile) {
@@ -3538,7 +3540,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mY = 0xb0;
             firstParamIndex = 0x40;
             paramCount = 3;
-            setup.mPointFile = mCache.GetFileData(0x2123);
+            setup.mPointFile = mCache.GetFileData(FILE_ENV_EFFECT_EMITTER_45_POINTS);
             setup.mKind = EMITTER_KIND_POINTS;
             setup.mPartParticleCount = 0x18;
             setup.mPartCapacity = 0x1c;
@@ -3549,7 +3551,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mY = 0x8c;
             firstParamIndex = 0x40;
             paramCount = 3;
-            setup.mPointFile = mCache.GetFileData(0x2124);
+            setup.mPointFile = mCache.GetFileData(FILE_ENV_EFFECT_EMITTER_46_POINTS);
             setup.mKind = EMITTER_KIND_POINTS;
             setup.mPartParticleCount = 0x14;
             setup.mPartCapacity = 0x16;

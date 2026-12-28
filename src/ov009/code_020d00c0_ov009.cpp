@@ -14,6 +14,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02079c48.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CDictionaryScene::CDictionaryScene() {
     gSoundManager.ResetToMenuGroup();
@@ -122,7 +123,7 @@ void CDictionaryScene::LoadResource() {
     mStep = DICTIONARY_STEP_INPUT;
     mMenuManager.Init(1, 0);
     mMenuManager.mAdvancesBgTextOffset = FALSE;
-    mMenuManager.StartLoadMenu(0, 0x137e, 0x19c0, 0x800, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_DICTIONARY_MENU, 0x19c0, 0x800, 0, 1, 0);
     mMenuManager.InitLabelTextBox(0, 0xa, 0, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, 0xb, 0, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, 0xc, 1, FONT_FILE_15, -1, -1);

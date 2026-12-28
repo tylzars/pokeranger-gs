@@ -6,6 +6,7 @@
 #include "main/code_0205f000.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene()
     : CMultiPlayScrollMenuScene(1), mSelectedIndex(0), mNeedsDetailsRedraw(FALSE) {}
@@ -61,15 +62,15 @@ void CMultiPlayQuestSelectScene::LoadMenuResource() {
 
     heap = GetCurrentHeap();
     SetCurrentHeap(1);
-    gCommuQuestTable.Load(0x24e7);
+    gCommuQuestTable.Load(FILE_COMMU_QUEST_TABLE);
     gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(heap);
     LoadSoundGroup(GRP_COM_SYSTEM);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TEXTS);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_MENU);
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TITLES);
-    mMenuManager.StartLoadMenu(0, 0x1383, 0x1500, 0x1000, 0, 1, 0);
-    mMenuManager.StartLoadMenu(1, 0x1384, 0x1500, 0x800, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_QUEST_SELECT_LOWER_MENU, 0x1500, 0x1000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(1, FILE_MULTI_PLAY_QUEST_SELECT_UPPER_MENU, 0x1500, 0x800, 0, 1, 0);
     mMenuManager.SetButtonPriority(0, 1, 1);
     mMinuteCounter.Init(&mMenuManager, 1, 0x10, 0x11, 0);
     mSecondCounter.Init(&mMenuManager, 1, 0x13, 0x14, 0);

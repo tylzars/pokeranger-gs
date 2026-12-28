@@ -24,6 +24,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CReleaseScene::CReleaseScene() {
     SoundManager *soundManager = &gSoundManager;
@@ -68,7 +69,7 @@ void CReleaseScene::LoadResource() {
     s32 gaugeMax;
     CPlayerGauge *playerGauge;
 
-    gCaptureBG.Load(0x1a04, 0x1a05);
+    gCaptureBG.Load(FILE_CAPTURE_BG_INDEX_2_CHARS, FILE_CAPTURE_BG_INDEX_2_PALETTE);
     gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
     gCaptureBG.mColor = 0x4a52;
     if (gCaptureBG.mLoadState == CAPTURE_BG_STATE_READY) {
@@ -537,7 +538,7 @@ void CReleaseScene::CreateUiActors() {
     s32 effectSlot;
     s32 effectIndex;
 
-    mActorData[8] = FindOrLoadActorData(0x18fa, 0xffff);
+    mActorData[8] = FindOrLoadActorData(FILE_RELEASE_SELECT_MARK_ACTOR, 0xffff);
     for (slot = 0; slot < 8; slot++) {
         CreateUiActor(8, slot + 8, 0, 0xc);
     }
@@ -547,14 +548,14 @@ void CReleaseScene::CreateUiActors() {
     mActorData[9] = FindOrLoadActorData(0x100016e, 0xffff);
     CreateUiActor(9, 0x10, 0, 0x1f);
     mActors[16].mSlotActor->Disable();
-    mActorData[10] = FindOrLoadActorData(0x18f7, 0xffff);
+    mActorData[10] = FindOrLoadActorData(FILE_RELEASE_COUNT_ACTOR, 0xffff);
     CreateUiActor(0xa, 0x11, mPartyCount, 0x1f);
-    mActorData[11] = FindOrLoadActorData(0x18ef, 0xffff);
+    mActorData[11] = FindOrLoadActorData(FILE_BACK_BUTTON_ACTOR, 0xffff);
     CreateUiActor(0xb, 0x13, 0, 0x1f);
     if (mPartyCount == 8) {
         mActors[19].mSlotActor->Disable();
     }
-    mActorData[12] = FindOrLoadActorData(0x1940, 0xffff);
+    mActorData[12] = FindOrLoadActorData(FILE_GAUGE_RECOVERY_EFFECT_ACTOR, 0xffff);
     for (effectSlot = 0; effectSlot < 8; effectSlot++) {
         CreateUiActor(0xc, effectSlot + 0x14, 0, 0x1f);
     }

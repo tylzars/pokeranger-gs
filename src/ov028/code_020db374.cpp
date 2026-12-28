@@ -2,6 +2,7 @@
 #include "main/code_02016094.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 DemoBlinkingMessage::DemoBlinkingMessage() {}
 
@@ -31,9 +32,9 @@ void LoadDemoBlinkingMessage(DemoBlinkingMessage *message) {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
     struct BgFiles bgFiles;
     bgFiles.mBg = 2;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0x256f, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x2570, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2571, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_DEMO_BLINKING_MESSAGE_BG_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_DEMO_BLINKING_MESSAGE_BG_PALETTE, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_DEMO_BLINKING_MESSAGE_BG_SCREEN, NULL);
     DC_StoreAll();
     screenData = bgFiles.mScreenFile.GetRawData();
     for (i = 0; i < 0x300; i++) {

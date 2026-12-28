@@ -22,13 +22,14 @@
 #include "main/alloc_memory.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020697b0.h"
+#include "game_files.h"
 
 void DemoBackground::LoadBg() {
     struct BgFiles bgFiles;
 
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0x256c, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x256d, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x256e, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_DEMO_BACKGROUND_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_DEMO_BACKGROUND_PALETTE, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_DEMO_BACKGROUND_SCREEN, NULL);
     DC_StoreAll();
     bgFiles.mBg = 1;
     bgFiles.UploadChars(0, 0, 0);

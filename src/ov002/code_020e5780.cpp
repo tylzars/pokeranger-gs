@@ -8,6 +8,7 @@
 #include "ov002/code_020dcee0.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CFieldPokePortState gFieldPokePortState;
 
@@ -170,7 +171,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 mPokemons[i].mPickOrder = -1;
                 actor->SetPositionXY(position.mX + ((i * 0x10 + 0x20) << 12), position.mY - ((i * 8 + 0x40) << 12));
             }
-            struct ActorData *backData = context->mStateDataManage.FindOrLoadData(0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
+            struct ActorData *backData =
+                context->mStateDataManage.FindOrLoadData(FILE_BACK_BUTTON_ACTOR, 3, 5, 0, 0, 0, 0, 0, 0);
             mBackButton = gFieldEventActorManage.AddActor(NULL, TRUE);
             mBackButton->SetData(backData, NULL);
             mBackButton->SetPositionXY(0x200000, 0x1c000);

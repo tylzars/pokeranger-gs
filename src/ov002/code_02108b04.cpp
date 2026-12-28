@@ -7,6 +7,7 @@
 #include "main/code_0205ea50.h"
 #include "gx_inlines.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CFieldUpperTarget::CFieldUpperTarget() {}
 
@@ -105,20 +106,23 @@ s32 CFieldUpperTarget::LoadScreen() {
     switch (mLoadStep) {
         case TARGET_SCREEN_LOAD_START:
             mMenuManager.Init(1, 0);
-            mMenuManager.StartLoadMenu(1, 0x136c, 0x1000, 0x2000, 0, 1, 0);
+            mMenuManager.StartLoadMenu(1, FILE_FIELD_UPPER_TARGET_MENU, 0x1000, 0x2000, 0, 1, 0);
             mLoadStep = TARGET_SCREEN_LOAD_MENU;
             return 0;
         case TARGET_SCREEN_LOAD_MENU:
             if (mMenuManager.AdvanceMenuLoad()) {
-                mIconFiles[0] = mMenuManager.LoadObjFiles(1, 0x143a, 0x1439, mTargetIconNumber * 2 + 0x16ab,
-                                                          mTargetIconNumber * 2 + 0x16ac, 1, 1);
+                mIconFiles[0] = mMenuManager.LoadObjFiles(1, 0x143a, FILE_POKEMON_IMAGE_ANIMS,
+                                                          mTargetIconNumber * 2 + FILE_TARGET_ICON_CHARS_FIRST,
+                                                          mTargetIconNumber * 2 + FILE_TARGET_ICON_PALETTE_FIRST, 1, 1);
                 for (s32 i = 0; i < 7; i++) {
                     mMenuManager.SetButtonVisible(1, i + 2, FALSE);
                     mMenuManager.SetButtonVisible(1, i + 16, FALSE);
                 }
                 mIconFiles[1] =
-                    mMenuManager.LoadObjFiles(1, mTargetFieldMoveKind * 4 + 0xe4a, mTargetFieldMoveKind * 4 + 0xe49,
-                                              mTargetFieldMoveKind * 4 + 0xe4b, mTargetFieldMoveKind * 4 + 0xe4c, 2, 1);
+                    mMenuManager.LoadObjFiles(1, mTargetFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
+                                              mTargetFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
+                                              mTargetFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
+                                              mTargetFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, 2, 1);
                 for (s32 i = 0; i < mTargetPokemonCount; i++) {
                     mMenuManager.SetButtonAnimation(1, i + 16, mTargetFieldMoveLevel);
                     mMenuManager.SetButtonVisible(1, i + 2, TRUE);
@@ -130,8 +134,10 @@ s32 CFieldUpperTarget::LoadScreen() {
                 }
                 for (s32 i = 0; i < mPartyCount; i++) {
                     mIconFiles[i + 2] = mMenuManager.LoadObjFiles(
-                        1, mPartyFieldMoveKinds[i] * 4 + 0xe4a, mPartyFieldMoveKinds[i] * 4 + 0xe49,
-                        mPartyFieldMoveKinds[i] * 4 + 0xe4b, mPartyFieldMoveKinds[i] * 4 + 0xe4c, -2, 1);
+                        1, mPartyFieldMoveKinds[i] * 4 + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
+                        mPartyFieldMoveKinds[i] * 4 + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
+                        mPartyFieldMoveKinds[i] * 4 + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
+                        mPartyFieldMoveKinds[i] * 4 + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, -2, 1);
                     mMenuManager.SetButtonAnimation(1, i + 23, mPartyFieldMoveLevels[i]);
                     mMenuManager.SetButtonVisible(1, i + 9, TRUE);
                     mMenuManager.SetButtonVisible(1, i + 23, TRUE);

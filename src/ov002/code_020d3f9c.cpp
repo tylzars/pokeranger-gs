@@ -21,6 +21,7 @@
 #include "sound_ids.h"
 #include "code_02079c48.h"
 #include "message_files.h"
+#include "game_files.h"
 
 void CFieldContext::SetFieldContext() {
     gFieldContext = this;
@@ -115,7 +116,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mPlayer = new CFieldPlayer();
     mPlayer->mPlayerVramBlock = GetPlayerVramBlock();
     mPlayer->mSharedVramBlock = GetSharedVramBlock();
-    loadManage->Load(&mCommonScript, 0x507, NULL, 0);
+    loadManage->Load(&mCommonScript, FILE_FIELD_COMMON_SCRIPT, NULL, 0);
     mUpper = &gFieldUpper;
     if (mUpper != NULL) {
         mUpper->Init();
@@ -133,13 +134,15 @@ void CFieldContext::InitField(FieldMapParams *params) {
     effects = &gFieldEventActorManage;
     effects->InitActors(16);
     if (params->mMapKind != MAP_KIND_UNDERSEA) {
-        actorData =
-            mPlayerDataManage.FindOrLoadData(gSaveData.GetPlayerSex() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0, 0, 0, 0, 0, 0);
+        actorData = mPlayerDataManage.FindOrLoadData(gSaveData.GetPlayerSex() ? FILE_FIELD_PLAYER_GIRL_ACTOR
+                                                                              : FILE_FIELD_PLAYER_BOY_ACTOR,
+                                                     0x40b9b, 12, 0, 0, 0, 0, 0, 0);
         mPlayer->EnableFootSteps(0x1cc, 24);
         mPlayer->SetFootStepEffectPosition(0, 0);
     } else {
-        actorData =
-            mPlayerDataManage.FindOrLoadData(gSaveData.GetPlayerSex() ? 0x6ad : 0x6a2, 0x40b9b, 12, 0, 0, 0, 0, 0, 0);
+        actorData = mPlayerDataManage.FindOrLoadData(gSaveData.GetPlayerSex() ? FILE_FIELD_PLAYER_UNDERSEA_GIRL_ACTOR
+                                                                              : FILE_FIELD_PLAYER_UNDERSEA_BOY_ACTOR,
+                                                     0x40b9b, 12, 0, 0, 0, 0, 0, 0);
         mPlayer->EnableFootSteps(0x1cc, 64);
         mPlayer->SetFootStepEffectPosition(0, -24);
     }
@@ -147,11 +150,12 @@ void CFieldContext::InitField(FieldMapParams *params) {
     if (params->mRideFileId != -1) {
         mPlayer->mRideData = mPlayerDataManage.FindOrLoadData(params->mRideFileId, 0x60e003, 12, GetPartyActorBuffer(0),
                                                               0x40800, 0, 0, 0, 0);
-        if (params->mRideFileId == 0x6a5 || params->mRideFileId == 0x6b0) {
+        if (params->mRideFileId == FILE_FIELD_RIDE_SUIKUN_BOY_ACTOR ||
+            params->mRideFileId == FILE_FIELD_RIDE_SUIKUN_GIRL_ACTOR) {
             CTextureVramBlock *rideVramBlock = GetPartyVramBlock(6);
 
-            mPlayer->mRide2ShadowData = mPlayerDataManage.FindOrLoadData(0x18dd, 1, 5, GetPartyActorBuffer(6), 0x15800,
-                                                                         rideVramBlock->mVramKey, 0x1800, 0, 0);
+            mPlayer->mRide2ShadowData = mPlayerDataManage.FindOrLoadData(
+                FILE_SKY_SHADOW_ACTOR, 1, 5, GetPartyActorBuffer(6), 0x15800, rideVramBlock->mVramKey, 0x1800, 0, 0);
         }
     }
     {
@@ -1029,7 +1033,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     mMapKind = params->mMapKind;
     mWeather = params->mWeather;
     if (params->mPlacementFileNumber != FIELD_MAP_FILE_NONE) {
-        mPlacementData.Load(params->mPlacementFileNumber + (params->mMapLetterIndex == 0 ? 0x1cad : 0x1e1b));
+        mPlacementData.Load(params->mPlacementFileNumber +
+                            (params->mMapLetterIndex == 0 ? FILE_MAP_PLACEMENT_M_FIRST : FILE_MAP_PLACEMENT_N_FIRST));
         mPlacementData.CreateLayers();
     } else {
         mPlacementData.Release();
@@ -1077,7 +1082,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         mCamera.mBounds.mWidth = mapBounds.mWidth;
         mCamera.mBounds.mHeight = mapBounds.mHeight;
     }
-    shadowData = mEffectDataManage.FindOrLoadData(0x18dc, 1, 5, 0, 0, 0, 0, 0, 0);
+    shadowData = mEffectDataManage.FindOrLoadData(FILE_SHADOW_ACTOR, 1, 5, 0, 0, 0, 0, 0, 0);
     mCamera.mTargetActor = GetPlayer(-1);
     mCamera.mMoveFrameCount = 0;
     mCamera.Update(0);
@@ -1085,32 +1090,39 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     if (params->mWeather == WEATHER_DARK) {
         gEnvEffectManage.AddEffectWrapper(4, 0);
         gEnvEffectManage.SetEffectVisible(0xe8, 1, 0);
-        mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0);
+        mEffectDataManage.FindOrLoadData(FILE_FIELD_OUTSIDE_SPOT_ACTOR, 1, 5, 0, 0, 0, 0, 0, 0);
     }
     loadManage = gBinaryFileLoadManage;
     if (params->mMapScriptNumber != FIELD_MAP_FILE_NONE) {
-        loadManage->Load(&mMapScript, params->mMapScriptNumber + (params->mMapLetterIndex == 0 ? 8 : 0xee), NULL, 0);
+        loadManage->Load(&mMapScript,
+                         params->mMapScriptNumber +
+                             (params->mMapLetterIndex == 0 ? FILE_MAP_SCRIPT_M_FIRST : FILE_MAP_SCRIPT_N_FIRST),
+                         NULL, 0);
     } else {
         mMapScript.Unload();
     }
     if (params->mEventRectScriptNumber != FIELD_MAP_FILE_NONE) {
         loadManage->Load(&mEventRectScript,
-                         params->mEventRectScriptNumber + (params->mMapLetterIndex == 0 ? 0xef : 0x1e5), NULL, 0);
+                         params->mEventRectScriptNumber + (params->mMapLetterIndex == 0
+                                                               ? FILE_EVENT_RECT_SCRIPT_M_FIRST
+                                                               : FILE_EVENT_RECT_SCRIPT_N_FIRST),
+                         NULL, 0);
     } else {
         mEventRectScript.Unload();
     }
     if (params->mNpcTalkScriptNumber != FIELD_MAP_FILE_NONE) {
-        loadManage->Load(&mNpcTalkScript, params->mNpcTalkScriptNumber + 0x4b0, NULL, 0);
+        loadManage->Load(&mNpcTalkScript, params->mNpcTalkScriptNumber + FILE_NPC_TALK_SCRIPT_FIRST, NULL, 0);
     } else {
         mNpcTalkScript.Unload();
     }
     if (params->mNpcScriptNumber != FIELD_MAP_FILE_NONE) {
-        loadManage->Load(&mNpcScript, params->mNpcScriptNumber + 0x2dc, NULL, 0);
+        loadManage->Load(&mNpcScript, params->mNpcScriptNumber + FILE_NPC_SCRIPT_FIRST, NULL, 0);
     } else {
         mNpcScript.Unload();
     }
     if (params->mTargetObjectScriptNumber != FIELD_MAP_FILE_NONE) {
-        loadManage->Load(&mTargetObjectScript, params->mTargetObjectScriptNumber + 0x38b, NULL, 0);
+        loadManage->Load(&mTargetObjectScript, params->mTargetObjectScriptNumber + FILE_TARGET_OBJECT_SCRIPT_FIRST,
+                         NULL, 0);
     } else {
         mTargetObjectScript.Unload();
     }
@@ -1124,13 +1136,15 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         mMapMessageFileId = params->mMessageFileNumber + MESSAGE_FILE_FIELD_EMPTY;
     }
     if (params->mEventScriptNumber != FIELD_MAP_FILE_NONE) {
-        mMapEventScript.Load(params->mEventScriptNumber + 0x1e6);
+        mMapEventScript.Load(params->mEventScriptNumber + FILE_MAP_EVENT_SCRIPT_FIRST);
     }
     if (params->mCollisionFileNumber != FIELD_MAP_FILE_NONE) {
         struct FieldMapCollision *collision;
 
         loadManage->Load(&mCollisionFile,
-                         params->mCollisionFileNumber + (params->mMapLetterIndex == 0 ? 0x1ac0 : 0x1c2e), NULL, 0);
+                         params->mCollisionFileNumber +
+                             (params->mMapLetterIndex == 0 ? FILE_MAP_COLLISION_M_FIRST : FILE_MAP_COLLISION_N_FIRST),
+                         NULL, 0);
         collision = CreateFieldMapCollision((s32) mCollisionFile.mData, mCollisionFile.mDataSize);
         DeleteMapCollision(&mMapCollision);
         mMapCollision = collision;
@@ -1155,8 +1169,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 if (objectParam->mBodyWidth == 0 || objectParam->mBodyHeight == 0) {
                     loadFlags |= 0x40;
                 }
-                objectData = dataManage->FindOrLoadData(objectParam->mActorNumber + 0x89a, kindMask | 0x1f, loadFlags,
-                                                        0, 0, 0, 0, 0, 0);
+                objectData = dataManage->FindOrLoadData(objectParam->mActorNumber + FILE_TARGET_OBJECT_ACTOR_FIRST,
+                                                        kindMask | 0x1f, loadFlags, 0, 0, 0, 0, 0, 0);
                 targetObject = manage->AddTargetObject(objectParam->mKind);
                 targetObject->SetPositionXY(objectEntry->mX << 12, objectEntry->mY << 12);
                 targetObject->SetData(objectData, NULL);
@@ -1188,7 +1202,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 if (mWeather == WEATHER_DARK && (objectParam->mFlags & TARGET_PARAM_DARK_SPOT) != 0) {
                     CActorEffect *spotEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
-                    spotEffect->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                    spotEffect->SetStateData(
+                        1, mEffectDataManage.FindOrLoadData(FILE_FIELD_OUTSIDE_SPOT_ACTOR, 1, 5, 0, 0, 0, 0, 0, 0));
                     targetObject->mEffects[0] = spotEffect;
                     targetObject->mEffectKinds[0] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
                     targetObject->mEffectPointIndices[0] = -1;
@@ -1340,8 +1355,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                         loadFlags |= 0x5000000;
                         break;
                 }
-                pokemonData =
-                    dataManage->FindOrLoadData(pokeParam->mActorNumber + 0x6b7, loadFlags, 5, 0, 0, 0, 0, 0, 0);
+                pokemonData = dataManage->FindOrLoadData(pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, loadFlags,
+                                                         5, 0, 0, 0, 0, 0, 0);
                 if (savedPlacements != NULL) {
                     x = savedPlacements[i].mX;
                     y = savedPlacements[i].mY;
@@ -1396,8 +1411,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                             struct AnimPointPosition *firstPoint;
                             CActorEffect *outsideEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
-                            outsideEffect->SetStateData(
-                                1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                            outsideEffect->SetStateData(1, mEffectDataManage.FindOrLoadData(
+                                                               FILE_FIELD_OUTSIDE_SPOT_ACTOR, 1, 5, 0, 0, 0, 0, 0, 0));
                             wildPokemon->mEffects[0] = outsideEffect;
                             wildPokemon->mEffectKinds[0] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
                             wildPokemon->mEffectPointIndices[0] = 1;
@@ -1422,8 +1437,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                                 struct AnimPointPosition *pairPoint;
                                 CActorEffect *pairEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
-                                pairEffect->SetStateData(
-                                    1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                                pairEffect->SetStateData(1, mEffectDataManage.FindOrLoadData(
+                                                                FILE_FIELD_OUTSIDE_SPOT_ACTOR, 1, 5, 0, 0, 0, 0, 0, 0));
                                 wildPokemon->mEffects[pairIndex] = pairEffect;
                                 wildPokemon->mEffectKinds[pairIndex] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
                                 wildPokemon->mEffectPointIndices[pairIndex] = pairIndex + 1;
@@ -1469,12 +1484,12 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
 
                 if (npcEntry->mIsPokemon == 0) {
                     PartyNpcParam *npcParam = gPartyNpcParamTable.GetEntry(npcEntry->mParamIndex);
-                    npcData =
-                        dataManage->FindOrLoadData(npcParam->mActorNumber + 0x82c, loadFlags, 5, 0, 0, 0, 0, 0, 0);
+                    npcData = dataManage->FindOrLoadData(npcParam->mActorNumber + FILE_PARTY_NPC_ACTOR_FIRST, loadFlags,
+                                                         5, 0, 0, 0, 0, 0, 0);
                 } else {
                     PokeParam *npcPokeParam = gPokeParamTable.GetEntry(npcEntry->mParamIndex);
-                    npcData = dataManage->FindOrLoadData(npcPokeParam->mActorNumber + 0x6b7, pokemonLoadFlags, 5, 0, 0,
-                                                         0, 0, 0, 0);
+                    npcData = dataManage->FindOrLoadData(npcPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST,
+                                                         pokemonLoadFlags, 5, 0, 0, 0, 0, 0, 0);
                     shadowScale = (npcPokeParam->mShadowScale << 12) / 64;
                     baseHeight = npcPokeParam->mBaseHeight << 12;
                 }
@@ -1795,7 +1810,7 @@ void CFieldContext::LoadChapterFiles(s32 chapter) {
     mChapter = chapter;
     loadManage = gBinaryFileLoadManage;
     chapterRow = gChapterStartTable.GetEntry(chapter);
-    loadManage->Load(&mChapterScript, chapterRow->mScriptNumber + 0x47d, mChapterScriptBuffer, 0);
+    loadManage->Load(&mChapterScript, chapterRow->mScriptNumber + FILE_CHAPTER_SCRIPT_FIRST, mChapterScriptBuffer, 0);
     mChapterMessageFile->Load(chapterRow->mMessageFileNumber + MESSAGE_FILE_CHAPTER_FIRST, mChapterMessageBuffer);
     gMessageFiles.Add(mChapterMessageFile);
     mChapterMessageFileId = chapterRow->mMessageFileNumber + MESSAGE_FILE_CHAPTER_FIRST;
@@ -2113,9 +2128,9 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
 
             if (gSaveData.GetBlock()->mPartyNpcIds[i] != 0x7fff) {
                 PartyNpcParam *npcParam = gPartyNpcParamTable.GetEntry(gSaveData.GetBlock()->mPartyNpcIds[i]);
-                npcData =
-                    mPartyDataManage.FindOrLoadData(npcParam->mActorNumber + 0x82c, 3, 12, GetPartyNpcActorBuffer(i),
-                                                    GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
+                npcData = mPartyDataManage.FindOrLoadData(npcParam->mActorNumber + FILE_PARTY_NPC_ACTOR_FIRST, 3, 12,
+                                                          GetPartyNpcActorBuffer(i), GetPartyNpcActorBufferSize(i), 0,
+                                                          0, 0, 0);
             } else {
                 s32 playerFileId = gSaveData.GetPlayerSex() == 0 ? 0x6ac : 0x6a1;
                 npcData = mPartyDataManage.FindOrLoadData(playerFileId, 3, 12, GetPartyNpcActorBuffer(i),

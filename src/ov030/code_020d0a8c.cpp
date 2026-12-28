@@ -12,6 +12,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "mi_memory.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CSignMemoListState gSignMemoListState;
 
@@ -67,7 +68,7 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
     mTouchedRectIndex = -1;
     SetMoverPosition(&mScrollMover, MOVER_KIND_NONE, 0, mScroll * -0x38000);
     context->mFlags |= SIGN_MEMO_FLAG_DUAL_CAPTURE;
-    lineData = context->mActorDataManage.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    lineData = context->mActorDataManage.FindOrLoadData(FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
     mSignCount = 0;
     paletteNo = 3;
     iconCharOffset = 0x2000;
@@ -294,7 +295,7 @@ void CSignMemoListState::LoadBackgrounds() {
     bgControl = (reg_G2_BG3CNT & 0x43) | 0x204 | 0x400;
     reg_G2_BG3CNT = bgControl;
     mBgFiles.mBg = bgNo;
-    LoadBgFiles(&mBgFiles, 0x2595, 0x2596, 0x2597);
+    LoadBgFiles(&mBgFiles, FILE_SIGN_MEMO_LIST_BG_CHARS, FILE_SIGN_MEMO_LIST_BG_PALETTE, FILE_SIGN_MEMO_LIST_BG_SCREEN);
     UploadBgFiles(&mBgFiles);
     canEdit = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
     if (canEdit == FALSE) {
@@ -302,7 +303,7 @@ void CSignMemoListState::LoadBackgrounds() {
     }
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
     bgFiles.mBg = 1;
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2598, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_SIGN_MEMO_LIST_SLOTS_SCREEN, NULL);
     DC_StoreAll();
     canEditAgain = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
     if (canEditAgain == TRUE) {
@@ -320,7 +321,7 @@ void CSignMemoListState::LoadBackgrounds() {
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
     UnloadBgFiles(&bgFiles);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x259d, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_SIGN_MEMO_DETAIL_EMPTY_SCREEN, NULL);
     DC_StoreAll();
     bgFiles.UploadScreenMap(0, 0x800, 0);
     bgFiles.UnloadScreenFile();
@@ -392,18 +393,18 @@ void CSignMemoListState::InitSprites() {
     s32 unused;
     s32 unusedSecond;
 
-    LoadBinaryFile(&mSpriteFiles[0].mCellFile, 0xa69);
-    LoadBinaryFile(&mSpriteFiles[0].mAnimFile, 0xa6a);
-    LoadBinaryFile(&mSpriteFiles[0], 0xa6b);
-    LoadBinaryFile(&mSpriteFiles[0].mPaletteFile, 0xa6c);
-    LoadBinaryFile(&mSpriteFiles[1].mCellFile, 0xa01);
-    LoadBinaryFile(&mSpriteFiles[1].mAnimFile, 0xa02);
-    LoadBinaryFile(&mSpriteFiles[1], 0xa03);
-    LoadBinaryFile(&mSpriteFiles[1].mPaletteFile, 0xa04);
-    LoadBinaryFile(&mSpriteFiles[2].mCellFile, 0x259f);
-    LoadBinaryFile(&mSpriteFiles[2].mAnimFile, 0x259e);
-    LoadBinaryFile(&mSpriteFiles[2], 0x25a0);
-    LoadBinaryFile(&mSpriteFiles[2].mPaletteFile, 0x25a1);
+    LoadBinaryFile(&mSpriteFiles[0].mCellFile, FILE_SIGN_MEMO_SCROLL_CELLS);
+    LoadBinaryFile(&mSpriteFiles[0].mAnimFile, FILE_SIGN_MEMO_SCROLL_ANIMS);
+    LoadBinaryFile(&mSpriteFiles[0], FILE_SIGN_MEMO_SCROLL_CHARS);
+    LoadBinaryFile(&mSpriteFiles[0].mPaletteFile, FILE_SIGN_MEMO_SCROLL_PALETTE);
+    LoadBinaryFile(&mSpriteFiles[1].mCellFile, FILE_BACK_BUTTON_CELLS);
+    LoadBinaryFile(&mSpriteFiles[1].mAnimFile, FILE_BACK_BUTTON_ANIMS);
+    LoadBinaryFile(&mSpriteFiles[1], FILE_BACK_BUTTON_CHARS);
+    LoadBinaryFile(&mSpriteFiles[1].mPaletteFile, FILE_BACK_BUTTON_PALETTE);
+    LoadBinaryFile(&mSpriteFiles[2].mCellFile, FILE_SIGN_MEMO_CURSOR_CELLS);
+    LoadBinaryFile(&mSpriteFiles[2].mAnimFile, FILE_SIGN_MEMO_CURSOR_ANIMS);
+    LoadBinaryFile(&mSpriteFiles[2], FILE_SIGN_MEMO_CURSOR_CHARS);
+    LoadBinaryFile(&mSpriteFiles[2].mPaletteFile, FILE_SIGN_MEMO_CURSOR_PALETTE);
     DC_StoreAll();
     charOffset = 0;
     paletteOffset = 0;

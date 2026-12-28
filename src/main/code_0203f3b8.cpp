@@ -1,4 +1,5 @@
 #include "main/code_02022580.h"
+#include "game_files.h"
 
 CFieldMapDataManage::CFieldMapDataManage() : mRows(0), mRowCount(0) {}
 
@@ -8,7 +9,7 @@ CFieldMapDataManage::~CFieldMapDataManage() {
 }
 
 void CFieldMapDataManage::Load() {
-    gBinaryFileLoadManage->Load(&mFile, 0x9b2, NULL, 0);
+    gBinaryFileLoadManage->Load(&mFile, FILE_FIELD_MAP_DATA_TABLE, NULL, 0);
     mRows = mFile.GetRows();
     mRowCount = mFile.GetRowCount();
 }

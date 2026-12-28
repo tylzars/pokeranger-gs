@@ -10,6 +10,7 @@
 #include "ov002/code_021131dc.h"
 #include "sound_ids.h"
 #include "code_02079c48.h"
+#include "game_files.h"
 
 CCommuContext::~CCommuContext() {
     if (mTreasureEffectManage) {
@@ -82,9 +83,12 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
     mWarpPointManage->InitActors(9);
     s32 ownIndex = mapParams->mAid;
     struct CActorDataManage *playerDataManage = &mPlayerDataManage;
-    struct ActorData *treasureEffectData = playerDataManage->FindOrLoadData(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
-    struct ActorData *firstSexData = playerDataManage->FindOrLoadData(0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct ActorData *otherSexData = playerDataManage->FindOrLoadData(0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct ActorData *treasureEffectData =
+        playerDataManage->FindOrLoadData(FILE_COMMU_TREASURE_EFFECT_ACTOR, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
+    struct ActorData *firstSexData =
+        playerDataManage->FindOrLoadData(FILE_FIELD_PLAYER_BOY_ACTOR, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct ActorData *otherSexData =
+        playerDataManage->FindOrLoadData(FILE_FIELD_PLAYER_GIRL_ACTOR, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
     struct CActorDataManage *mapDataManage = &mMapActorDataManage;
     *playerDataManage = *mapDataManage;
     s32 *questState = &gCommuData.mQuestState;
@@ -160,7 +164,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         gHeaps.SetCurrent(heapIndex);
     }
     RegisterPokemonSkillSyscalls();
-    gBinaryFileLoadManage->Load(&mQuestScript, gCommuData.mQuestId + 0x464, NULL, 0);
+    gBinaryFileLoadManage->Load(&mQuestScript, gCommuData.mQuestId + FILE_COMMU_QUEST_SCRIPT_FIRST, NULL, 0);
     mCommuIcon->Init(&gFieldStationedActorDataManage);
     mCommuIcon->CreateActors();
     mCommuIcon->RestoreShownIcons();
@@ -658,9 +662,10 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
     playerState->mAreaAndIcons = (playerState->mAreaAndIcons & 0xf0) | (mapId & 0xf);
 
     if (startLayer != NULL) {
-        struct ActorData *exitData = gFieldStationedActorDataManage.FindData(0x8a4, -1, 5);
-        struct ActorData *startData = gFieldStationedActorDataManage.FindData(0x8a5, -1, 5);
-        struct ActorData *lockedOrGoalData = gFieldStationedActorDataManage.FindData(0x8a6, -1, 5);
+        struct ActorData *exitData = gFieldStationedActorDataManage.FindData(FILE_COMMU_EXIT_MARKER_ACTOR, -1, 5);
+        struct ActorData *startData = gFieldStationedActorDataManage.FindData(FILE_COMMU_START_MARKER_ACTOR, -1, 5);
+        struct ActorData *lockedOrGoalData =
+            gFieldStationedActorDataManage.FindData(FILE_COMMU_LOCKED_GOAL_MARKER_ACTOR, -1, 5);
 
         if (mCommuUpper != NULL) {
             mCommuUpper->ClearMarkers();
@@ -727,7 +732,8 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
     s32 objectCount;
     s32 nextObjectId;
     CFieldTargetObjectManage *targetObjects = GetTargetObjectManage();
-    struct ActorData *boxData = mMapActorDataManage.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
+    struct ActorData *boxData =
+        mMapActorDataManage.FindOrLoadData(FILE_COMMU_TREASURE_BOX_ACTOR, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     objectCount = gCommuData.mAreaObjectCount;
     nextObjectId = params->mFirstObjectId + targetObjects->mActorCount;
     TargetObjectParam *boxParam = gTargetObjectParamTable.GetEntry(0x10c);
@@ -984,8 +990,8 @@ CCommuFieldPartnerPokemonState *CCommuContext::GetPartnerState(s32 playerIndex) 
 }
 
 struct ActorData *CCommuContext::FindOrLoadPokemonData(s32 pokemonId, s32 kindMask, s32 loadFlags) {
-    return mPartyDataManage.FindOrLoadData(gPokeParamTable.GetEntry(pokemonId)->mActorNumber + 0x6b7, kindMask,
-                                           loadFlags, 0, 0, 0, 0, 0, 0);
+    return mPartyDataManage.FindOrLoadData(gPokeParamTable.GetEntry(pokemonId)->mActorNumber + FILE_POKEMON_ACTOR_FIRST,
+                                           kindMask, loadFlags, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::GetFramesPerUpdate() {

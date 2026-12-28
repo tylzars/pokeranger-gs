@@ -15,6 +15,7 @@
 #include "main/code_0200148c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 struct CapturePokemonParam;
 
@@ -261,14 +262,15 @@ void CCaptureContext::LoadGraphics() {
     {
         CActorDataManage *actorDataManage = &gCaptureActorDataManage;
 
-        RequestActorData(actorDataManage, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
-        RequestActorData(actorDataManage, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, FILE_ACTOR_ICON_PULSING_PAIR_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, FILE_ACTOR_ICON_DRIFTING_PAIR_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     LoadActorDataList(gCaptureActorDataList, 0x17);
     if (IsSinglePlay() != 0) {
         LoadActorDataList(gSinglePlayActorDataList, 4);
-        RequestActorData(&gCaptureBeforeEventActorDataManage, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
-        (&mResultBG)->Load(0x1aac, 0x1aad);
+        RequestActorData(&gCaptureBeforeEventActorDataManage, FILE_CAPTURE_BEFORE_EVENT_ACTOR, 1, 0x45, 0, 0, 0, 0, 0,
+                         0);
+        (&mResultBG)->Load(FILE_CAPTURE_RESULT_BG_CHARS, FILE_CAPTURE_RESULT_BG_PALETTE);
         return;
     }
     LoadActorDataList(gCommuCaptureActorDataList, 6);

@@ -6,6 +6,7 @@
 #include "ov003/code_020f06f8.h"
 #include "fx_mtx44.h"
 #include "sound_ids.h"
+#include "game_files.h"
 
 void CapturePartyAssistManage::Update(s32 frames) {
     s32 i;
@@ -264,9 +265,10 @@ BOOL CapturePartyAssistManage::AddPartyAssist(s32 pokemonId, s32 upgrade) {
     bufferSize = buffer->mSize;
     hasBuffer = bufferSize != 0;
     requested = hasBuffer != FALSE
-                    ? RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, (s32) buffer->mData,
-                                       bufferSize, 0, 0, 0, 0)
-                    : RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+                    ? RequestActorData(mActorDataManage, pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1, 0x4c,
+                                       (s32) buffer->mData, bufferSize, 0, 0, 0, 0)
+                    : RequestActorData(mActorDataManage, pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1, 0x4c, 0,
+                                       0, 0, 0, 0, 0);
     data = requested;
     if (data != NULL) {
         mEntryActors[mAssistCount].SetData(data, NULL);
@@ -300,9 +302,10 @@ BOOL CapturePartyAssistManage::AddPartnerAssist(s32 pokemonId, s32 power, s32 sk
     bufferSize = buffer->mSize;
     hasBuffer = bufferSize != 0;
     requested = hasBuffer != FALSE
-                    ? RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, (s32) buffer->mData,
-                                       bufferSize, 0, 0, 0, 0)
-                    : RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+                    ? RequestActorData(mActorDataManage, pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1, 0x4c,
+                                       (s32) buffer->mData, bufferSize, 0, 0, 0, 0)
+                    : RequestActorData(mActorDataManage, pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1, 0x4c, 0,
+                                       0, 0, 0, 0, 0);
     data = requested;
     if (data != NULL) {
         mEntryActors[mAssistCount].SetData(data, NULL);
@@ -328,7 +331,8 @@ BOOL CapturePartyAssistManage::AddMultiPlayAssist(s32 pokemonId, s32 power, s32 
     pokeParam = gPokeParamTable.GetEntry(pokemonId);
     gCapturePokemonTable.GetEntry(pokemonId);
     assist->SetMultiPlayPokemon(pokemonId, power, skillNumber, 1);
-    data = RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    data = RequestActorData(mActorDataManage, pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1, 0x4c, 0, 0, 0, 0,
+                            0, 0);
     if (data != NULL) {
         mEntryActors[mAssistCount].SetData(data, NULL);
         actor = &mEntryActors[mAssistCount];

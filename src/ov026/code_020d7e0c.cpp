@@ -9,6 +9,7 @@
 #include "sound_ids.h"
 #include "code_02079d64.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlayLevelUpScene::CMultiPlayLevelUpScene() : CMultiPlayMenuScene(TRUE), mPokemonId(-1), mPartnerIndex(0) {
     mSelectedRow = LEVEL_UP_ROW_NONE;
@@ -91,7 +92,7 @@ void CMultiPlayLevelUpScene::LoadMenuResource() {
     self->LoadSoundGroup(GRP_MENU_SYSTEM);
     self->StartSeqIfStopped(GRP_BGM_MENU, SEQ_BGM_MENU);
     self->mMessages->FindOrLoad(MESSAGE_FILE_PARTNER_MENU);
-    self->mMenuManager.StartLoadMenu(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
+    self->mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_LEVEL_UP_MENU, 0x3350, 0x1000, 0, 1, 0);
     pokemonId = gSaveData.GetSceneArg(0);
     self->mPokemonId = pokemonId;
     self->mPartnerIndex = FindMultiPartnerIndex(pokemonId);

@@ -15,6 +15,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "mi_memory.h"
 #include "message_files.h"
+#include "game_files.h"
 
 s32 gCommuMapRight = 254;
 s32 gCommuMapLeft = 105;
@@ -174,11 +175,11 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             mMenuManager->Init(1, 0);
-            mMenuManager->StartLoadMenu(1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
+            mMenuManager->StartLoadMenu(1, FILE_COMMU_FIELD_UPPER_NORMAL_MENU, 0x3800, 0x1c00, 7, 0, 0);
             gHeaps.SetCurrent(heapIndex);
             files = new ObjFiles;
             mPaletteFiles = files;
-            LoadBinaryFile(&mPaletteFiles->mPaletteFile, 0xac8);
+            LoadBinaryFile(&mPaletteFiles->mPaletteFile, FILE_COMMU_UPPER_STATE_ICON_PALETTE);
         }
         case COMMU_UPPER_STEP_WAIT_MENU: {
             if (mMenuManager->AdvanceMenuLoad() == 0) {
@@ -812,8 +813,9 @@ void CCommuFieldUpperNormal::LoadTargetPokemonIcon() {
 
     fileOffset =
         (gPokeParamTable.GetEntry(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mTargetPokemonId))->mIconNumber << 2;
-    mIconFiles[4] = mMenuManager->LoadObjFilesAt(1, 0, fileOffset + 0xe7a, fileOffset + 0xe79, fileOffset + 0xe7b,
-                                                 fileOffset + 0xe7c, 0x1d1);
+    mIconFiles[4] = mMenuManager->LoadObjFilesAt(1, 0, fileOffset + FILE_POKEMON_ICON_CELLS_FIRST,
+                                                 fileOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
+                                                 fileOffset + FILE_POKEMON_ICON_CHARS_FIRST, fileOffset + 0xe7c, 0x1d1);
 }
 
 BOOL CCommuFieldUpperNormal::TryShowTargetIcon() {

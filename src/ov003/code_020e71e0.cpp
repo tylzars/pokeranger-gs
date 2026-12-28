@@ -4,6 +4,7 @@
 #include "ov003/code_020da4c8.h"
 #include "fx_mtx44.h"
 #include "main/code_0203e6e4.h"
+#include "game_files.h"
 
 CCaptureCircle::CCaptureCircle() {
     mSegments = NULL;
@@ -195,7 +196,7 @@ void CCaptureDeltaLine::Clear() {
 }
 
 void CCaptureDeltaLine::FindActorData() {
-    mActorData = (ActorDataView *) gCaptureActorDataManage.FindData(0x18ff, 0xff, 0x65);
+    mActorData = (ActorDataView *) gCaptureActorDataManage.FindData(FILE_STYLER_LINE_ACTOR, 0xff, 0x65);
 }
 
 void CDrawable::AddToRendererTwin() {

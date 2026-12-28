@@ -6,6 +6,7 @@
 #include "ov026/code_020e2a08_ov026.h"
 #include "main/code_020620e8.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
     mOtherMemberCount = 0;
@@ -37,7 +38,7 @@ void CMultiPlaySealInfo::Init(MenuManager *menuManager, s32 *memberAids, s32 mem
         } while (i < memberCount);
     }
     mOtherMemberCount = memberCount;
-    mMenuManager->StartLoadMenu(1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
+    mMenuManager->StartLoadMenu(1, FILE_MULTI_PLAY_SEAL_INFO_MENU, 0x3000, 0x1000, 0, 1, 0);
     InitTextBoxes();
     LoadIconObjects();
     PrintFixedLabels();

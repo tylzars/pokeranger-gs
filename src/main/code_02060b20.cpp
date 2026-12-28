@@ -10,6 +10,7 @@
 #include "gx_inlines.h"
 #include "main/code_0205f000.h"
 #include "message_files.h"
+#include "game_files.h"
 
 static char sNumberFormat[] = "%03d";
 
@@ -204,7 +205,7 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     for (i = 0; i < 35; i++) {
         mAreaFlags[i] = GetSaveBlock()->mAreaFlags[i];
     }
-    mMenuManager->StartLoadMenu(1, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
+    mMenuManager->StartLoadMenu(1, FILE_MAP_MENU, 0x2220, 0x2c00, 0, 1, 0);
     if (mHidesFirstAreas == 1) {
         mMenuManager->QueueScreenCopy(1, 0);
         mMenuManager->SetButtonAnimation(1, 0, 12);

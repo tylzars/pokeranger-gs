@@ -1,5 +1,6 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02013b3c.h"
+#include "game_files.h"
 
 PokePortTable gPokePortTable;
 
@@ -8,7 +9,7 @@ void PokePortTable::Unload() {
 }
 
 void PokePortTable::Load() {
-    gBinaryFileLoadManage->Load(&mFile, 0x2539, 0, 0);
+    gBinaryFileLoadManage->Load(&mFile, FILE_POKE_PORT_TABLE, 0, 0);
 }
 
 struct PokePortRow *PokePortTable::GetEntry(u16 pokePortId) {

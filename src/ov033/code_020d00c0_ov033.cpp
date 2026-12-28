@@ -12,6 +12,7 @@
 #include "main/code_02005188.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 void CRetryScene::LoadResource() {
     CRetryScene *scene = this;
@@ -32,9 +33,9 @@ void CRetryScene::LoadResource() {
     struct BgFiles bgFiles;
     bgFiles.Unload();
     bgFiles.mBg = 4;
-    bgFiles.LoadFile(&bgFiles.mCharFile, 0xb72, NULL);
-    bgFiles.LoadFile(&bgFiles.mScreenFile, 0xb71, NULL);
-    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0xb73, NULL);
+    bgFiles.LoadFile(&bgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, NULL);
     DC_StoreAll();
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);

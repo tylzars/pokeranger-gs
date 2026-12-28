@@ -3,6 +3,7 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 #include "main/code_02022000.h"
+#include "game_files.h"
 
 // the gauge in use (see CreatePlayerGauge)
 CPlayerGauge *gPlayerGauge;
@@ -103,30 +104,31 @@ void CPlayerGauge::StartLoad() {
 }
 
 void CPlayerGauge::RequestFiles() {
-    RequestActorData(mActorDataManage, 0x18f4, 0xffff, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mActorDataManage, 0x18f5, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mActorDataManage, 0x18f8, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    mValueEffectData = RequestActorData(mActorDataManage, 0x19d2, 1, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_FRAME_ACTOR, 0xffff, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_DIGITS_ACTOR, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_TIME_DIGITS_ACTOR, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    mValueEffectData =
+        RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_VALUE_EFFECT_ACTOR, 1, 0x45, 0, 0, 0, 0, 0, 0);
     if (mTimeIcon != NULL) {
-        RequestActorData(mActorDataManage, 0x1000164, 1, 0x45, 0, 0, 0, 0, 0, 0);
+        RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_TIME_ICON_ACTOR, 1, 0x45, 0, 0, 0, 0, 0, 0);
     }
     ArrangeParts();
 }
 
 void CPlayerGauge::RequestFieldFiles() {
-    RequestActorData(mActorDataManage, 0x18e8, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mActorDataManage, 0x18ea, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mActorDataManage, 0x18eb, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_FIELD_RIGHT_ACTOR, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_FIELD_LEFT_ACTOR, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_FIELD_LEFT_VARIANT_ACTOR, -1, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
 void CPlayerGauge::RequestCaptureFiles() {
-    RequestActorData(mActorDataManage, 0x18e9, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mActorDataManage, 0x18ec, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_CAPTURE_RIGHT_ACTOR, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_CAPTURE_LEFT_ACTOR, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
 void CPlayerGauge::RequestCommuFiles() {
-    RequestActorData(mActorDataManage, 0x18ed, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mActorDataManage, 0x18ee, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_COMMU_RIGHT_ACTOR, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_COMMU_RIGHT_VARIANT_ACTOR, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
 void CPlayerGauge::UpdateGauge(s32 frames) {
@@ -228,7 +230,8 @@ BOOL CPlayerGauge::TryFinishLoad() {
         return FALSE;
     }
     if (mTimeIcon != NULL) {
-        ActorData *timeIconData = RequestActorData(mActorDataManage, 0x1000164, 1, 0x45, 0, 0, 0, 0, 0, 0);
+        ActorData *timeIconData =
+            RequestActorData(mActorDataManage, FILE_PLAYER_GAUGE_TIME_ICON_ACTOR, 1, 0x45, 0, 0, 0, 0, 0, 0);
         if (timeIconData == NULL) {
             return FALSE;
         }
@@ -237,51 +240,51 @@ BOOL CPlayerGauge::TryFinishLoad() {
         mTimeIcon->mUsesFixedSortKey = TRUE;
         mTimeIcon->mDrawImp.mPolygonId = 0x26;
     }
-    ActorData *frameData = mActorDataManage->FindData(0x18f4, 0xffff, 0x45);
+    ActorData *frameData = mActorDataManage->FindData(FILE_PLAYER_GAUGE_FRAME_ACTOR, 0xffff, 0x45);
     if (frameData == NULL) {
         return FALSE;
     }
     switch (mKind) {
         case PLAYER_GAUGE_KIND_FIELD:
-            mButtonData[0] = mActorDataManage->FindData(0x18e8, 0xff, 0x45);
+            mButtonData[0] = mActorDataManage->FindData(FILE_PLAYER_GAUGE_FIELD_RIGHT_ACTOR, 0xff, 0x45);
             if (mButtonData[0] == NULL) {
                 return FALSE;
             }
-            mButtonData[1] = mActorDataManage->FindData(0x18ea, 0xff, 0x45);
+            mButtonData[1] = mActorDataManage->FindData(FILE_PLAYER_GAUGE_FIELD_LEFT_ACTOR, 0xff, 0x45);
             if (mButtonData[1] == NULL) {
                 return FALSE;
             }
-            mButtonData[2] = mActorDataManage->FindData(0x18eb, 0xff, 0x45);
+            mButtonData[2] = mActorDataManage->FindData(FILE_PLAYER_GAUGE_FIELD_LEFT_VARIANT_ACTOR, 0xff, 0x45);
             if (mButtonData[2] == NULL) {
                 return FALSE;
             }
             break;
         case PLAYER_GAUGE_KIND_COMMU:
-            mButtonData[0] = mActorDataManage->FindData(0x18ed, 0xff, 0x45);
+            mButtonData[0] = mActorDataManage->FindData(FILE_PLAYER_GAUGE_COMMU_RIGHT_ACTOR, 0xff, 0x45);
             if (mButtonData[0] == NULL) {
                 return FALSE;
             }
-            mButtonData[1] = mActorDataManage->FindData(0x18ee, 0xff, 0x45);
+            mButtonData[1] = mActorDataManage->FindData(FILE_PLAYER_GAUGE_COMMU_RIGHT_VARIANT_ACTOR, 0xff, 0x45);
             if (mButtonData[1] == NULL) {
                 return FALSE;
             }
             break;
         case PLAYER_GAUGE_KIND_CAPTURE:
-            mButtonData[0] = mActorDataManage->FindData(0x18e9, 0xff, 0x45);
+            mButtonData[0] = mActorDataManage->FindData(FILE_PLAYER_GAUGE_CAPTURE_RIGHT_ACTOR, 0xff, 0x45);
             if (mButtonData[0] == NULL) {
                 return FALSE;
             }
-            mButtonData[1] = mActorDataManage->FindData(0x18ec, 0xff, 0x45);
+            mButtonData[1] = mActorDataManage->FindData(FILE_PLAYER_GAUGE_CAPTURE_LEFT_ACTOR, 0xff, 0x45);
             if (mButtonData[1] == NULL) {
                 return FALSE;
             }
             break;
     }
-    ActorData *separatorData = mActorDataManage->FindData(0x18f5, -1, 0x45);
+    ActorData *separatorData = mActorDataManage->FindData(FILE_PLAYER_GAUGE_DIGITS_ACTOR, -1, 0x45);
     if (separatorData == NULL) {
         return FALSE;
     }
-    ActorData *timeDigitData = mActorDataManage->FindData(0x18f8, -1, 0x45);
+    ActorData *timeDigitData = mActorDataManage->FindData(FILE_PLAYER_GAUGE_TIME_DIGITS_ACTOR, -1, 0x45);
     if (timeDigitData == NULL) {
         return FALSE;
     }

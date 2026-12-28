@@ -11,6 +11,7 @@
 #include "ov003/code_021198c8.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 
@@ -87,16 +88,16 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 CollectPokemonRows();
                 mSpinBgFiles.Unload();
                 mSpinBgFiles.mBg = 7;
-                mSpinBgFiles.LoadFile(&mSpinBgFiles.mCharFile, 0x1ab4, 0);
-                mSpinBgFiles.LoadFile(&mSpinBgFiles.mScreenFile, 0x1ab3, 0);
-                mSpinBgFiles.LoadFile(&mSpinBgFiles.mPaletteFile, 0x1ab5, 0);
+                mSpinBgFiles.LoadFile(&mSpinBgFiles.mCharFile, FILE_CAPTURE_SPIN_BG_CHARS, 0);
+                mSpinBgFiles.LoadFile(&mSpinBgFiles.mScreenFile, FILE_CAPTURE_SPIN_BG_SCREEN, 0);
+                mSpinBgFiles.LoadFile(&mSpinBgFiles.mPaletteFile, FILE_CAPTURE_SPIN_BG_PALETTE, 0);
                 mBackBgFiles.Unload();
                 mBackBgFiles.mBg = 5;
                 mBackBgFiles.LoadFile(&mBackBgFiles.mCharFile, 0x1000238, 0);
                 mBackBgFiles.LoadFile(&mBackBgFiles.mScreenFile, 0x100023a, 0);
                 mBackBgFiles.LoadFile(&mBackBgFiles.mPaletteFile, 0x1000239, 0);
                 mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
-                mMenuManager.StartLoadMenu(1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
+                mMenuManager.StartLoadMenu(1, FILE_CAPTURE_UPPER_NORMAL_MENU, 0x2000, 0x2000, 7, 0, 0);
                 mLoadStep = CAPTURE_NORMAL_LOAD_STEP_MENU;
             }
             return 0;

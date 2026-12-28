@@ -28,6 +28,7 @@
 #include "ov027/code_020e03e4.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 CRangerNetScene::CRangerNetScene()
     : CMultiPlayMenuScene(TRUE), mBackupManager(NULL), mState(RANGER_NET_SCENE_INIT), mIsInputEnabled(FALSE),
@@ -1416,8 +1417,8 @@ void CRangerNetScene::LoadMenuResource() {
     mMessages->FindOrLoad(0x010000f1);
     mMessages->FindOrLoad(0x0100010b);
     mMessages->FindOrLoad(0x01000041);
-    mMenuManager.StartLoadMenu(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
-    mMenuManager.StartLoadMenu(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
+    mMenuManager.StartLoadMenu(1, FILE_RANGER_NET_UPPER_MENU, 0x300, 0x2000, 0, 1, 0);
+    mMenuManager.StartLoadMenu(0, FILE_RANGER_NET_LOWER_MENU, 0x36e0, 0x800, 0, 1, 1);
     InitRangerNetLabels();
     InitBlendClearAndViewport();
     for (s32 i = 0; i < 4; i++) {
@@ -2472,7 +2473,9 @@ void RangerNetBanner::Init(CRangerNetScene *scene, MenuManager *menuManager) {
     gRenderer.SetCamera(&mCamera);
     ClearScreen();
     mActorData.Init(8);
-    scrollData = mActorData.FindOrLoadData(gSaveData.GetPlayerSex() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
+    scrollData = mActorData.FindOrLoadData(gSaveData.GetPlayerSex() == 0 ? FILE_FIELD_PLAYER_BOY_ACTOR
+                                                                         : FILE_FIELD_PLAYER_GIRL_ACTOR,
+                                           0x22, 0xc, 0, 0, 0, 0, 0, 0);
     mScrollActor = new CActor();
     mScrollActor->SetData(scrollData, NULL);
     for (i = 0; i < 7; i++) {

@@ -14,6 +14,7 @@
 #include "main/code_020620e8.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "game_files.h"
 
 // CMultiPlayQuestResultScene::mState
 #define QUEST_RESULT_STATE_RESET 0
@@ -220,7 +221,8 @@ void CMultiPlayQuestResultScene::LoadMenuResource() {
     self->mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     self->mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_RESULTS);
     self->mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_SCORE);
-    self->mMenuManager.StartLoadMenu(0, GetMultiQuestKind(self->mQuestId) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
+    self->mMenuManager.StartLoadMenu(0, GetMultiQuestKind(self->mQuestId) + FILE_MULTI_PLAY_QUEST_RESULT_MENU_FIRST,
+                                     0x4500, 0x4800, 0, 1, 0);
     self->mExperience.Init(self, self->mSecondMenuManager, 1);
     self->LoadActors();
     InitQuestResultTextBoxes(self);
@@ -313,8 +315,9 @@ void CMultiPlayQuestResultScene::LoadMemberActors() {
     for (i = 0; i < mMemberCount; i++) {
         struct ActorData *actorData;
 
-        actorData = mActorDataManage.FindOrLoadData(mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x20,
-                                                    0x2c, 0, 0, 0, 0, 0, 0);
+        actorData = mActorDataManage.FindOrLoadData(
+            mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? FILE_FIELD_PLAYER_BOY_ACTOR : FILE_FIELD_PLAYER_GIRL_ACTOR, 0x20,
+            0x2c, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
         mMemberActors[i]->SetAnim(0x20, 0);
