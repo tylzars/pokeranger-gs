@@ -177,6 +177,7 @@ src/main/code_02007794.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02008470.cpp:
+    complete
     .text       start:0x02008470 end:0x02008f0c
     .init       start:0x02095b24 end:0x02095b50
     .ctor       start:0x020a1b84 end:0x020a1b88

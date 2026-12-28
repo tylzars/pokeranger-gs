@@ -4721,7 +4721,7 @@ __sinit_code_02001420.cpp kind:function(arm,size=0x2c) addr:0x02095a58 local
 __sinit_code_020014bc.cpp kind:function(arm,size=0x2c) addr:0x02095a84 local
 __sinit_code_02001de8.cpp kind:function(arm,size=0x2c) addr:0x02095ab0 local
 __sinit_code_02005e10.cpp kind:function(arm,size=0x48) addr:0x02095adc local
-__sinit_02095b24 kind:function(arm,size=0x2c) addr:0x02095b24
+__sinit_code_02008470.cpp kind:function(arm,size=0x2c) addr:0x02095b24 local
 __sinit_code_02008f0c.cpp kind:function(arm,size=0x2c) addr:0x02095b50 local
 __sinit_code_02009044.cpp kind:function(arm,size=0x2c) addr:0x02095b7c local
 __sinit_code_020096fc.cpp kind:function(arm,size=0x24) addr:0x02095ba8 local
@@ -4919,7 +4919,7 @@ gCharTypeMap kind:data(any) addr:0x020a1a6c
 .p__sinit_code_020014bc.cpp kind:data(word) addr:0x020a1b78 local
 .p__sinit_code_02001de8.cpp kind:data(word) addr:0x020a1b7c local
 .p__sinit_code_02005e10.cpp kind:data(word) addr:0x020a1b80 local
-.p__sinit_02095b24 kind:data(word) addr:0x020a1b84
+.p__sinit_code_02008470.cpp kind:data(word) addr:0x020a1b84 local
 .p__sinit_code_02008f0c.cpp kind:data(word) addr:0x020a1b88 local
 .p__sinit_code_02009044.cpp kind:data(word) addr:0x020a1b8c local
 .p__sinit_code_020096fc.cpp kind:data(word) addr:0x020a1b90 local
@@ -5036,8 +5036,8 @@ _ZTS8COBJText kind:data(byte[10]) addr:0x020a20cc weak
 _ZTI8COBJText kind:data(any) addr:0x020a20d8 weak
 _ZTV8COBJText kind:data(any) addr:0x020a20e4
 gNumberFormat kind:data(byte[3]) addr:0x020a2120
-__FUNCTION__$2868 kind:data(byte[13]) addr:0x020a2124 local
-@3222 kind:data(byte[13]) addr:0x020a2134 local
+__FUNCTION__$2881 kind:data(byte[13]) addr:0x020a2124 local
+@3133 kind:data(byte[13]) addr:0x020a2134 local
 gScreenFuncs kind:data(any) addr:0x020a2144
 gBgControlSetters kind:data(any) addr:0x020a227c
 _ZTI12CTextureBase kind:data(any) addr:0x020a229c weak
