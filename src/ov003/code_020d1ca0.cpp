@@ -1303,7 +1303,7 @@ BOOL CCaptureContext::IsSinglePlay() {
     return mIsCommu == FALSE;
 }
 
-BOOL IsCaptureUndersea(CCaptureContext *context) {
+BOOL CCaptureContext::IsCaptureUndersea() {
     return gCaptureData.mSetup.mMapKind == MAP_KIND_UNDERSEA;
 }
 
