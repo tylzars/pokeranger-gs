@@ -183,8 +183,8 @@ s32 RunSkillCommandSyscall(struct SkillCommand *args) {
             skill->mShakeHeight = shakeHeight;
             skill->mShakeFrames = shakeFrames;
             break;
-        case 6:
-            return skill->mSkillData->mUnk_04;
+        case SKILL_COMMAND_GET_LAUNCH_COUNT:
+            return skill->mSkillData->mLaunchCount;
         case SKILL_COMMAND_GET_EFFECT:
             effectIndex = args->mArg1;
             if (effectIndex < skill->mEffectCount) {

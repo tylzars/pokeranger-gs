@@ -28,7 +28,7 @@ struct CPokemonSkillScriptManage {
 struct PokemonSkillData {
     /* 00 */ u16 mSpeed;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mLaunchCount; // how many effects a launch script sends out
     /* 06 */ u16 mEffectDataIndex;
     /* 08 */ u16 mSoundGroup;
     /* 0a */ u16 mSecondSoundGroup;
