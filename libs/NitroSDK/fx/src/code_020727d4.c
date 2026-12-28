@@ -2,9 +2,9 @@
 
 // result = base + vector * scale, with scale in 20.12.
 void VEC_MultAdd(s32 scale, const Vec3 *vector, const Vec3 *base, Vec3 *result) {
-    result->x = base->x + MUL_FIXED12_NO_ROUND(scale, vector->x);
-    result->y = base->y + MUL_FIXED12_NO_ROUND(scale, vector->y);
-    result->z = base->z + MUL_FIXED12_NO_ROUND(scale, vector->z);
+    result->x = base->x + MUL_FIXED12(scale, vector->x);
+    result->y = base->y + MUL_FIXED12(scale, vector->y);
+    result->z = base->z + MUL_FIXED12(scale, vector->z);
 }
 
 // Distance between two points, from the square root coprocessor.

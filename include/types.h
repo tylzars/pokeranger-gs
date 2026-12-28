@@ -1,6 +1,7 @@
 #pragma once
 
 #define FROM_FIXED12(x) ((x) >> 12)
+#define MUL_FIXED12(a, b) ((s32) (((s64) (a) * (b)) >> 12))
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 #define MUL_FIXED12_ROUNDED_S64(a, b) ((s32) (((s64) (a) * (s64) (b) + 0x800) >> 12))
 #define DOT3_FIXED12(leftFirst, rightFirst, leftSecond, rightSecond, leftThird, rightThird)                            \

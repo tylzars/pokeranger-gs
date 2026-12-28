@@ -257,7 +257,7 @@ void CWaterEnemyObject::HideIcon() {
     if ((mFlags & WATER_ENEMY_ICON_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~WATER_ENEMY_ICON_SHOWN;
+    mFlags = *(u32 *) &mFlags & ~WATER_ENEMY_ICON_SHOWN;
     mIcon.Hide();
 }
 

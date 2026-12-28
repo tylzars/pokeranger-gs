@@ -163,7 +163,7 @@ void CSkyEnemyObject::UpdateMove() {
         mWorldPosition.z = startZ + mMoveFrames * (mMoveGoalPos.z - startZ) / mMoveFrameCount;
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~SKY_ENEMY_HIDDEN;
+    mFlags = *(u32 *) &mFlags & ~SKY_ENEMY_HIDDEN;
     if (mMoveGoalPos.z != mWorldPosition.z) {
         depthFrames = mMoveFrames + 1;
         mMoveFrames = depthFrames;
@@ -784,7 +784,7 @@ void CSkyEnemyObject::HideIcon() {
     if ((mFlags & SKY_ENEMY_ICON_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~SKY_ENEMY_ICON_SHOWN;
+    mFlags = *(u32 *) &mFlags & ~SKY_ENEMY_ICON_SHOWN;
     mIcon.Hide();
 }
 

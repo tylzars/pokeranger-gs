@@ -291,7 +291,7 @@ ScriptSyscallFunc gSkySyscalls[241] = {
 };
 
 struct SkyTargetWords {
-    /* 00 */ s32 pad_00[3];
+    /* 00 */ s32 mCoords[3];
 };
 
 struct SkyTargetCopy {
@@ -312,14 +312,14 @@ s32 RequestSkyGameSceneSyscall(s32 *args) {
     context = gCurrentSkyContext;
     context->mExitSceneId = SCENE_ID_SKY_GAME;
     target.mWords = ((SkyTargetCopy *) gSkyCameras[0].mTarget)->mWords;
-    startX = *(s32 *) (&target) + 0x1100000;
-    startZ = *(s32 *) ((u8 *) &target + 8) + 0xcc0000;
+    startX = target.mWords.mCoords[0] + 0x1100000;
+    startZ = target.mWords.mCoords[2] + 0xcc0000;
     playerKind = gSkyStartParams.mPlayerKind;
     gSkyStartParams.mScriptIndex = scriptIndex;
     gSkyStartParams.mPlayerKind = playerKind;
     gSkyStartParams.mStartX = startX / 0x2200 << 8 >> 0xc;
-    *(s32 *) (&target) = startX;
-    *(s32 *) ((u8 *) &target + 8) = startZ;
+    target.mWords.mCoords[0] = startX;
+    ((Vec3 *) &target)->z = startZ;
     gSkyStartParams.mStartY = startZ / 0x1980 * 0xc0 >> 0xc;
     gSkyStartParams.mRunsStartFunction = 1;
     context->mNextState = SKY_STATE_EXIT;

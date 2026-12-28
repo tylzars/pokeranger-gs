@@ -382,7 +382,7 @@ void CWaterPlayer::HideIcon() {
     if ((mFlags & WATER_PLAYER_ICON_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~(WATER_PLAYER_ICON_SHOWN | WATER_PLAYER_ICON_REQUESTED);
+    mFlags = *(u32 *) &mFlags & ~(WATER_PLAYER_ICON_SHOWN | WATER_PLAYER_ICON_REQUESTED);
     mIcon.Hide();
 }
 
@@ -403,7 +403,7 @@ void CWaterPlayer::HideGauge() {
     if ((mFlags & WATER_PLAYER_GAUGE_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~WATER_PLAYER_GAUGE_SHOWN;
+    mFlags = *(u32 *) &mFlags & ~WATER_PLAYER_GAUGE_SHOWN;
     mGauge.NopWaterGaugeHide();
 }
 

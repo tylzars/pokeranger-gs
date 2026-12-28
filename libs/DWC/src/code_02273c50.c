@@ -84,7 +84,7 @@ s32 ParseSvcLocResponse(void) {
         DWCi_SetError(0x10, 0xffffa240 - returnCode);
         return 0;
     }
-    if (DWC_Http_GetBase64DecodedResult(&work->mHttp, (const char *) "svchost", (u8 *) gSvcLocWork->mResult + 4, 0x40) <
+    if (DWC_Http_GetBase64DecodedResult(&work->mHttp, (const char *) "svchost", gSvcLocWork->mResult->mSvcHost, 0x40) <
             0 ||
         DWC_Http_GetBase64DecodedResult(&work->mHttp, (const char *) "servicetoken",
                                         gSvcLocWork->mResult->mServiceToken, 0x12c) < 0 ||

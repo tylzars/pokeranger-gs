@@ -39,7 +39,7 @@ void CCommuPlayer::Update(s32 frames) {
         return;
     }
     position = GetPosition();
-    mTextPrimitive.SetPositionFx(*(Vec2 *) &position->mX);
+    mTextPrimitive.SetPositionFx(*position);
     mTextPrimitive.Update(frames);
 }
 

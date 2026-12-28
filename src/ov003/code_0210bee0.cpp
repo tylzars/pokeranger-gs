@@ -807,7 +807,7 @@ BOOL CSkyPlayer::TakeDamage(s32 unused1, s32 unused2, s32 unused3, s32 damage) {
         if ((context->mFlags & SKY_CONTEXT_SHAKE) != 0) {
             mFlags = (mFlags | SKY_PLAYER_SHAKE_WAS_ON);
         } else {
-            *(u32 *) &context->mFlags = *(u32 *) &context->mFlags | SKY_CONTEXT_SHAKE;
+            context->mFlags = *(u32 *) &context->mFlags | SKY_CONTEXT_SHAKE;
             context->mShakeRange = 8;
             mFlags = (mFlags & ~SKY_PLAYER_SHAKE_WAS_ON);
         }
@@ -1056,7 +1056,7 @@ void CSkyPlayer::HideIcon() {
     if ((mFlags & SKY_PLAYER_ICON_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~(SKY_PLAYER_ICON_SHOWN | SKY_PLAYER_ICON_REQUESTED);
+    mFlags = *(u32 *) &mFlags & ~(SKY_PLAYER_ICON_SHOWN | SKY_PLAYER_ICON_REQUESTED);
     mIcon.Hide();
 }
 
@@ -1206,7 +1206,7 @@ void CSkyPlayer::CDrawBlur::StopAfterimages() {
 
     player = mPlayer;
     if ((player->mFlags & SKY_PLAYER_AFTERIMAGES) != 0) {
-        *(u32 *) &player->mFlags = *(u32 *) &player->mFlags | SKY_PLAYER_AFTERIMAGES_ENDING;
+        player->mFlags = *(u32 *) &player->mFlags | SKY_PLAYER_AFTERIMAGES_ENDING;
     }
 }
 

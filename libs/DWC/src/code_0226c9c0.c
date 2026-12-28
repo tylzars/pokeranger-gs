@@ -6,6 +6,7 @@
 #include "code_0226ebe8.h"
 #include "code_02079d64.h"
 #include "code_0226c9c0.h"
+#include "code_0226c57c.h"
 
 s32 DWCi_AC_GetError(void) {
     return gAutoConnectMemoryBlocks.mHold->mError;
@@ -33,7 +34,7 @@ void SetAcHoldApType(u8 apType) {
     holdAddress = (s32) gAutoConnectMemoryBlocks.mHold;
     cursor = holdAddress;
     do {
-        character = *(s8 *) ((u8 *) cursor + 0x18);
+        character = (s8) ((struct ACHOLD *) cursor)->mPostalCode[0];
         if (character < 0x20 || character > 0x7e) {
             MI_CpuFill8(holdAddress + 0x18, 0, 0xa);
             return;

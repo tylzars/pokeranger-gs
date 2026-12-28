@@ -323,7 +323,7 @@ void DemoMenu::LoadSprites() {
         mItems[0].mIsShown = FALSE;
         for (i = 1; i < 3; i++) {
             mItems[i].mIsShown = TRUE;
-            mItems[i].mRect = (RectS16 *) &gDemoMenuRects[i - 1];
+            mItems[i].mRect = &gDemoMenuRects[i - 1];
         }
         mSelectedIndex = DEMO_MENU_ITEM_PLAYER_SELECT;
     }

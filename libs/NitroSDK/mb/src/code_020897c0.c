@@ -148,7 +148,7 @@ void MBi_InitSendFixedBeacon(void) {
         mbss.mSrcp = (u8 *) entry;
     } else {
         mbss.mFlagmentMaxNum = MULTIBOOT_FIXED_BLOCK_COUNT_NO_ICON;
-        mbss.mSrcp = (u8 *) entry + 0x220;
+        mbss.mSrcp = (u8 *) &entry->mParent;
     }
     mbss.mState = 3;
 }

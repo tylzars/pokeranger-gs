@@ -54,7 +54,7 @@ s32 GetAcfFileCompression(struct AcfHeader **acf, s32 index) {
     }
     hasCompression = header->mFlags & ACF_COMPRESSION_FLAG;
     result = (s32) header + (index * GetAcfEntrySize(acf) + header->mTableOffset);
-    if (hasCompression == 0 || (result = *(s32 *) ((u8 *) result + 8)) == 0) {
+    if (hasCompression == 0 || (result = ((AcfEntry *) result)->mCompressedSize) == 0) {
         result = 0;
     }
     return result;

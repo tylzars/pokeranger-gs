@@ -152,7 +152,7 @@ s32 CFieldPartyNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
 }
 
 void CFieldActor::SetTouchFunction(char *name) {
-    CopyStringUpToSize((char *) this + 0x8e4, name, 0x20);
+    CopyStringUpToSize(((CFieldPartyNpc *) this)->mTouchFunction, name, 0x20);
 }
 
 void CFieldPartyNpc::Reset() {

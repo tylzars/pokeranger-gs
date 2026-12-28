@@ -44,7 +44,7 @@ s32 GetSndHeapSize(s32 heap) {
     s32 start;
 
     start = *(s32 *) (heap);
-    return *(s32 *) ((u8 *) start + 0x1c) - start;
+    return (s32) ((struct NNSiFndHeapHead *) start)->mHeapEnd - start;
 }
 
 s32 GetSndHeapFreeSize(s32 heap) {

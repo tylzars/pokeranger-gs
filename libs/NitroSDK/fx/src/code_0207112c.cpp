@@ -44,18 +44,18 @@ s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     minor7 = (s32) (((s64) src->mRows[0].x * src->mRows[1].z - (s64) src->mRows[1].x * src->mRows[0].z) >> 12);
 
     det = FX_GetDivResult();
-    out->mRows[0].x = MUL_FIXED12_NO_ROUND(det, minor0);
-    out->mRows[0].y = -MUL_FIXED12_NO_ROUND(det, minor3);
-    out->mRows[0].z = MUL_FIXED12_NO_ROUND(det, minor6);
+    out->mRows[0].x = MUL_FIXED12(det, minor0);
+    out->mRows[0].y = -MUL_FIXED12(det, minor3);
+    out->mRows[0].z = MUL_FIXED12(det, minor6);
 
-    out->mRows[1].x = -MUL_FIXED12_NO_ROUND(det, minor1);
-    out->mRows[1].y = MUL_FIXED12_NO_ROUND(det, minor4);
-    out->mRows[1].z = -MUL_FIXED12_NO_ROUND(det, minor7);
+    out->mRows[1].x = -MUL_FIXED12(det, minor1);
+    out->mRows[1].y = MUL_FIXED12(det, minor4);
+    out->mRows[1].z = -MUL_FIXED12(det, minor7);
 
-    out->mRows[2].x = MUL_FIXED12_NO_ROUND(det, minor2);
-    out->mRows[2].y = -MUL_FIXED12_NO_ROUND(
+    out->mRows[2].x = MUL_FIXED12(det, minor2);
+    out->mRows[2].y = -MUL_FIXED12(
         det, (s32) (((s64) src->mRows[0].x * src->mRows[2].y - (s64) src->mRows[2].x * src->mRows[0].y) >> 12));
-    out->mRows[2].z = MUL_FIXED12_NO_ROUND(
+    out->mRows[2].z = MUL_FIXED12(
         det, (s32) (((s64) src->mRows[0].x * src->mRows[1].y - (s64) src->mRows[1].x * src->mRows[0].y) >> 12));
 
     out->mRows[3].x = -(s32) (((s64) out->mRows[0].x * src->mRows[3].x + (s64) out->mRows[1].x * src->mRows[3].y +
