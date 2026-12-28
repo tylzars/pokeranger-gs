@@ -112,7 +112,7 @@ s32 CFieldUpperTarget::LoadScreen() {
             return 0;
         case TARGET_SCREEN_LOAD_MENU:
             if (mMenuManager.AdvanceMenuLoad()) {
-                mIconFiles[0] = mMenuManager.LoadObjFiles(1, 0x143a, FILE_POKEMON_IMAGE_ANIMS,
+                mIconFiles[0] = mMenuManager.LoadObjFiles(1, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
                                                           mTargetIconNumber * 2 + FILE_TARGET_ICON_CHARS_FIRST,
                                                           mTargetIconNumber * 2 + FILE_TARGET_ICON_PALETTE_FIRST, 1, 1);
                 for (s32 i = 0; i < 7; i++) {
@@ -146,9 +146,11 @@ s32 CFieldUpperTarget::LoadScreen() {
                     mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_PARTY_LEVEL_FIRST, TRUE);
                 }
                 for (s32 i = 0; i < mPartyCount; i++) {
-                    mIconFiles[i + 9] = mMenuManager.LoadObjFiles(
-                        1, mPartyIconNumbers[i] * 4 + 0xe7a, mPartyIconNumbers[i] * 4 + 0xe79,
-                        mPartyIconNumbers[i] * 4 + 0xe7b, mPartyIconNumbers[i] * 4 + 0xe7c, 1, 1);
+                    mIconFiles[i + 9] =
+                        mMenuManager.LoadObjFiles(1, mPartyIconNumbers[i] * 4 + FILE_POKEMON_ICON_CELLS_FIRST,
+                                                  mPartyIconNumbers[i] * 4 + FILE_POKEMON_ICON_ANIMS_FIRST,
+                                                  mPartyIconNumbers[i] * 4 + FILE_POKEMON_ICON_CHARS_FIRST,
+                                                  mPartyIconNumbers[i] * 4 + FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
                 }
                 mLoadStep = TARGET_SCREEN_LOAD_OBJECTS;
             }

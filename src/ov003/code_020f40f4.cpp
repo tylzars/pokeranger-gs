@@ -186,9 +186,9 @@ void CapturePokemonHPDisplay::SetupActors() {
         animActor = &mBackActor;
         animActor->SetAnim(1 << mBarKind, 1);
     } else {
-        mBackActor.SetData(
-            manage->FindData(0x100016d, 3, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
-            NULL);
+        mBackActor.SetData(manage->FindData(FILE_CAPTURE_BOSS_GAUGE_ACTOR, 3,
+                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
+                           NULL);
         largeActor = &mBackActor;
         largeActor->Enable();
         largeAnimActor = &mBackActor;

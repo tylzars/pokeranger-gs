@@ -3,6 +3,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "game_files.h"
 
 struct EffectivenessRow gEffectivenessTable[18] = {
     {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1}}, {{1, 0, 0, 1, 2, 2, 1, 1, 1, 1, 1, 2, 0, 1, 0, 1, 2, 1}},
@@ -85,8 +86,9 @@ BOOL PartyAssistMenu::UpdateSetup() {
         item->mAssistKindCell.SetAnimation(0, FIXED12_UNIT, 0);
         item->mGaugeCell.mFiles = &mFiles;
         item->mGaugeCell.SetAnimation(0, FIXED12_UNIT, 0);
-        struct ActorData *markData = gCaptureActorDataManage.FindData(
-            0x1000162, 0xf, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
+        struct ActorData *markData =
+            gCaptureActorDataManage.FindData(FILE_PARTY_ASSIST_MARK_ACTOR, 0xf,
+                                             ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
         for (s32 j = 0; j < 2; j++) {
             item->mMarks[j].SetData(markData, NULL);
             if (j == 0) {

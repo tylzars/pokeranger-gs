@@ -129,15 +129,16 @@ s32 CapturePartyList::AdvanceLoad() {
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     fileBase = mIconIndices[i] * 4;
-                    mIconFiles[i] = mMenuManager->LoadObjFiles(1, fileBase + 0xe7a, fileBase + 0xe79, fileBase + 0xe7b,
-                                                               fileBase + 0xe7c, 1, 1);
+                    mIconFiles[i] = mMenuManager->LoadObjFiles(
+                        1, fileBase + FILE_POKEMON_ICON_CELLS_FIRST, fileBase + FILE_POKEMON_ICON_ANIMS_FIRST,
+                        fileBase + FILE_POKEMON_ICON_CHARS_FIRST, fileBase + FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     fileBase = mFieldMoveKinds[i] * 4;
-                    s32 cellId = fileBase + 0xe4a;
-                    s32 animId = fileBase + 0xe49;
-                    s32 charId = fileBase + 0xe4b;
-                    s32 paletteId = fileBase + 0xe4c;
+                    s32 cellId = fileBase + FILE_FIELD_MOVE_ICON_CELLS_FIRST;
+                    s32 animId = fileBase + FILE_FIELD_MOVE_ICON_ANIMS_FIRST;
+                    s32 charId = fileBase + FILE_FIELD_MOVE_ICON_CHARS_FIRST;
+                    s32 paletteId = fileBase + FILE_FIELD_MOVE_ICON_PALETTE_FIRST;
                     s32 paletteSpec = i == 0 ? 2 : -2;
                     mFieldMoveFiles[i] =
                         mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
@@ -145,10 +146,10 @@ s32 CapturePartyList::AdvanceLoad() {
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     fileBase = mAssistKinds[i] * 4;
-                    s32 cellId = fileBase + 0xe02;
-                    s32 animId = fileBase + 0xe01;
-                    s32 charId = fileBase + 0xe03;
-                    s32 paletteId = fileBase + 0xe04;
+                    s32 cellId = fileBase + FILE_ASSIST_KIND_ICON_CELLS_FIRST;
+                    s32 animId = fileBase + FILE_ASSIST_KIND_ICON_ANIMS_FIRST;
+                    s32 charId = fileBase + FILE_ASSIST_KIND_ICON_CHARS_FIRST;
+                    s32 paletteId = fileBase + FILE_ASSIST_KIND_ICON_PALETTE_FIRST;
                     s32 paletteSpec = i == 0 ? 2 : -2;
                     mAssistFiles[i] = mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
                 }

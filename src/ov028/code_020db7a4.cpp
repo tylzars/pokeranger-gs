@@ -10,6 +10,7 @@
 #include "mi_memory.h"
 #include "game_files.h"
 #include "gx_blend_planes.h"
+#include "message_files.h"
 
 const struct RectS16 gDemoMenuRects[2] = {
     {48, 56, 160, 32},
@@ -85,7 +86,7 @@ void DemoMenu::Init() {
 }
 
 void DemoMenu::Load() {
-    gCurrentDemoContext->LoadMessageFile(0x10000e8);
+    gCurrentDemoContext->LoadMessageFile(MESSAGE_FILE_NEW_GAME);
     if (gCurrentDemoContext->mSaveState == DEMO_SAVE_LOADED) {
         mFlags = mFlags | DEMO_MENU_FLAG_HAS_SAVE;
     }
@@ -263,7 +264,7 @@ void DemoMenu::FormatPlayTime(char *buffer) {
         hours = 0x3e7;
         minutes = 0x3b;
     }
-    OS_SPrintf(buffer, "%3d%s%02d", hours, gMessageFiles.GetMessage(0x10000e8, 0xa), minutes);
+    OS_SPrintf(buffer, "%3d%s%02d", hours, gMessageFiles.GetMessage(MESSAGE_FILE_NEW_GAME, 0xa), minutes);
 }
 
 void DemoMenu::LoadSprites() {

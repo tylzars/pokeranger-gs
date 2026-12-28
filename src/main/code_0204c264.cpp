@@ -814,9 +814,9 @@ void CCommuFieldUpperNormal::LoadTargetPokemonIcon() {
 
     fileOffset =
         (gPokeParamTable.GetEntry(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mTargetPokemonId))->mIconNumber << 2;
-    mIconFiles[4] = mMenuManager->LoadObjFilesAt(1, 0, fileOffset + FILE_POKEMON_ICON_CELLS_FIRST,
-                                                 fileOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
-                                                 fileOffset + FILE_POKEMON_ICON_CHARS_FIRST, fileOffset + 0xe7c, 0x1d1);
+    mIconFiles[4] = mMenuManager->LoadObjFilesAt(
+        1, 0, fileOffset + FILE_POKEMON_ICON_CELLS_FIRST, fileOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
+        fileOffset + FILE_POKEMON_ICON_CHARS_FIRST, fileOffset + FILE_POKEMON_ICON_PALETTE_FIRST, 0x1d1);
 }
 
 BOOL CCommuFieldUpperNormal::TryShowTargetIcon() {
@@ -861,9 +861,9 @@ void CCommuFieldUpperNormal::LoadPlayerIcons(s32 aid) {
         mPendingIconMask = mPendingIconMask | aidBit;
         kindFiles = mIconFiles[aid];
         kindCellId = (kind << 2) + 0x4a;
-        kindAnimId = (kind << 2) + 0xe49;
-        kindCharId = (kind << 2) + 0xe4b;
-        kindPaletteId = (kind << 2) + 0xe4c;
+        kindAnimId = (kind << 2) + FILE_FIELD_MOVE_ICON_ANIMS_FIRST;
+        kindCharId = (kind << 2) + FILE_FIELD_MOVE_ICON_CHARS_FIRST;
+        kindPaletteId = (kind << 2) + FILE_FIELD_MOVE_ICON_PALETTE_FIRST;
         if (kindFiles) {
             kindFiles->Unload();
         }
@@ -882,9 +882,9 @@ void CCommuFieldUpperNormal::LoadPlayerIcons(s32 aid) {
     mPendingIconMask = mPendingIconMask | aidBit;
     pokemonFiles = mPokemonIconFiles[aid];
     cellId = (iconNumber << 2) + 0x7a;
-    animId = (iconNumber << 2) + 0xe79;
-    charId = (iconNumber << 2) + 0xe7b;
-    paletteId = (iconNumber << 2) + 0xe7c;
+    animId = (iconNumber << 2) + FILE_POKEMON_ICON_ANIMS_FIRST;
+    charId = (iconNumber << 2) + FILE_POKEMON_ICON_CHARS_FIRST;
+    paletteId = (iconNumber << 2) + FILE_POKEMON_ICON_PALETTE_FIRST;
     paletteSpec = (aid + 9 << 4) + 0x101;
     if (pokemonFiles) {
         pokemonFiles->Unload();

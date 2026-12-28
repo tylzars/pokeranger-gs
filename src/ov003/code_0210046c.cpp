@@ -430,7 +430,7 @@ void CSkyContext::UpdateAfterVBlank() {
 }
 
 const s32 gSkyInitActorDataIds[2] = {0x18dd, 0x252c};
-const s32 gSkyRequestActorDataIds[2] = {0x100011b, 0x18d7};
+const s32 gSkyRequestActorDataIds[2] = {FILE_CAPTURE_ON_ACTOR, 0x18d7};
 void CSkyContext::InitBase(CScene *scene) {
     CreatePlayerGauge(NULL);
     gPokemonSkillDataTables.LoadCaptureSkillTable();
@@ -630,8 +630,8 @@ void CSkyContext::StoreGaugeValue() {
 }
 
 void CSkyContext::LoadObjFiles() {
-    LoadBinaryFile(&mObjFiles, 0x1000165);
-    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1000166);
+    LoadBinaryFile(&mObjFiles, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_CHARS);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, FILE_MESSAGE_WINDOW_YES_NO_BUTTON_PALETTE);
     DC_StoreAll();
 }
 

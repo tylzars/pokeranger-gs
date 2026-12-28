@@ -54,7 +54,7 @@ void CCaptureUpperResultScreen::InitScreen() {
     gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
     mBgFiles.Unload();
     mBgFiles.mBg = 5;
-    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x1000271, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_CAPTURE_RESULT_BG_SCREEN, 0);
     mState = CAPTURE_RESULT_STATE_FADE;
     mIsBonusSkipped = FALSE;
     mIsMenuReleased = FALSE;

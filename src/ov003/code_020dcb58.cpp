@@ -248,7 +248,7 @@ void CCapturePlayer::LoadActors() {
         mChargeMarker.mUsesFixedSortKey = TRUE;
         mChargeMarker.mFixedSortKey = 0x845;
     } else {
-        chargeData = dataManage->FindData(0x100016f, 7,
+        chargeData = dataManage->FindData(FILE_CAPTURE_LINE_CHARGE_ACTOR, 7,
                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
         mChargeMarker.SetData(chargeData, NULL);
         mChargeMarker.mUsesFixedSortKey = TRUE;
@@ -267,9 +267,9 @@ void CCapturePlayer::LoadActors() {
     }
     mDamageEffect.mUsesFixedSortKey = TRUE;
     mDamageEffect.mFixedSortKey = 0x841;
-    mDamageNumber->TryFinishLoad(0x1000161, &gCaptureActorDataManage, 0);
+    mDamageNumber->TryFinishLoad(FILE_CAPTURE_DAMAGE_NUMBER_ACTOR, &gCaptureActorDataManage, 0);
     mDamageNumber->SetSortKey(0x8a8);
-    mDamageSign.SetData(dataManage->FindData(0x1000161, 0x3ff,
+    mDamageSign.SetData(dataManage->FindData(FILE_CAPTURE_DAMAGE_NUMBER_ACTOR, 0x3ff,
                                              ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
                         NULL);
     mDamageSign.mUsesFixedSortKey = TRUE;
@@ -298,8 +298,8 @@ void CCapturePlayer::LoadActors() {
         mLinkEffect.mFixedSortKey = 0x841;
         return;
     }
-    mChargeEffectData =
-        dataManage->FindData(0x100016f, 7, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
+    mChargeEffectData = dataManage->FindData(FILE_CAPTURE_LINE_CHARGE_ACTOR, 7,
+                                             ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
 }
 
 static inline BOOL IsPartyMenuLoadStarted(struct PartyAssistMenu *menu) {
@@ -1383,7 +1383,9 @@ void CCapturePlayer::ShowDamage(s32 damage, s32 hitX, s32 hitY) {
 
     drawX = hitX;
     drawY = hitY;
-    effectId = damage == 0 ? 0x18d8 : damage < 0xa ? 0x18d5 : 0x18d6;
+    effectId = damage == 0    ? FILE_DAMAGE_BLOCKED_EFFECT_ACTOR
+               : damage < 0xa ? FILE_DAMAGE_WEAK_EFFECT_ACTOR
+                              : FILE_DAMAGE_STRONG_EFFECT_ACTOR;
     effectData = gCaptureActorDataManage.FindData(
         effectId, 1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (effectData) {

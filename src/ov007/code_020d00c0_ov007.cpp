@@ -732,7 +732,7 @@ void CSignScene::LoadModeMenu() {
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             break;
         case 1:
-            mMenuFileId = 0x135d;
+            mMenuFileId = FILE_COMMON_UPPER_MENU;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             break;
         case 3:

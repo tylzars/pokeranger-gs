@@ -3,6 +3,7 @@
 #include "code_02090620.h"
 #include "ov027/code_020e03e4.h"
 #include "ov027/code_020db65c_types.h"
+#include "message_files.h"
 
 s32 gCommandDequeMaxSizeGuard;
 
@@ -10,12 +11,72 @@ s32 gCommandDequeMaxSizeGuard;
 u32 gCommandDequeMaxSize = 0;
 #pragma explicit_zero_data reset
 
-const s32 gRangerNetButtonMessages[66] = {
-    0x10000f9, 0, 0x10000f9, 0,    0x10000f9, 2,    0x10000f9, 3,    0x10000f9, 4,    0x10000f9, 5,    0x10000f9, 6,
-    0x10000f9, 7, 0x10000f9, 0x24, 0x10000f9, 0x25, 0x10000f9, 0x28, 0x10000f9, 0x29, 0x10000f9, 0x2a, 0x10000f9, 0x4d,
-    0x10000f1, 1, 0x10000f1, 2,    0x10000f1, 3,    0x10000f1, 4,    0x10000f1, 5,    0x10000f1, 0,    0x10000f1, 6,
-    0x10000f1, 7, 0x10000f1, 8,    0x10000f1, 0,    0x10000f1, 0,    0x10000f1, 0,    0x10000f1, 1,    0x10000f1, 2,
-    0x10000f1, 3, 0x10000f1, 4,    0x10000f1, 5,    0x10000f1, 6,    0x10000f1, 6};
+const s32 gRangerNetButtonMessages[66] = {MESSAGE_FILE_RANGER_NET_MENU,
+                                          0,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          0,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          2,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          3,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          4,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          5,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          6,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          7,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          0x24,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          0x25,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          0x28,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          0x29,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          0x2a,
+                                          MESSAGE_FILE_RANGER_NET_MENU,
+                                          0x4d,
+                                          0x10000f1,
+                                          1,
+                                          0x10000f1,
+                                          2,
+                                          0x10000f1,
+                                          3,
+                                          0x10000f1,
+                                          4,
+                                          0x10000f1,
+                                          5,
+                                          0x10000f1,
+                                          0,
+                                          0x10000f1,
+                                          6,
+                                          0x10000f1,
+                                          7,
+                                          0x10000f1,
+                                          8,
+                                          0x10000f1,
+                                          0,
+                                          0x10000f1,
+                                          0,
+                                          0x10000f1,
+                                          0,
+                                          0x10000f1,
+                                          1,
+                                          0x10000f1,
+                                          2,
+                                          0x10000f1,
+                                          3,
+                                          0x10000f1,
+                                          4,
+                                          0x10000f1,
+                                          5,
+                                          0x10000f1,
+                                          6,
+                                          0x10000f1,
+                                          6};
 
 void RangerNetButton::MoveButton(s32 positionIndex, s32 frames) {
     s32 x;

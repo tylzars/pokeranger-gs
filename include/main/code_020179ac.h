@@ -95,7 +95,7 @@ struct ScrollList {
 #define LINK_LEVEL_SOURCE_NONE 5
 class CMultiPlayMenuScene : public CScene {
 public:
-    void StopSeq(s32 seqIndex);
+    void StopSeq(s32 fadeFrames);
     void LoadSoundGroup(s32 groupId);
     void StartFadeIn();
     void StartFadeOut();

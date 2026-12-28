@@ -17,6 +17,7 @@
 #include "main/code_0201c000.h"
 #include "env_effect_ids.h"
 #include "actor_anims.h"
+#include "sound_ids.h"
 
 ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) RequestEventActorSyscall,
@@ -1818,7 +1819,7 @@ s32 EndRideSyscall(void) {
             gSoundManager.RestoreMapSeqGroup();
             gSoundManager.StartMapSeq(0);
         }
-        context->GetPlayer(-1)->EnableFootSteps(0x1cc, 0x18);
+        context->GetPlayer(-1)->EnableFootSteps(SE_FLD_STEP_01, 0x18);
         context->mCamera.ResetOffset();
         player->mSpeed = 0x1ccc;
         player->mSpeed = player->mMaxSpeed;
@@ -1884,7 +1885,7 @@ s32 EndRideStagedLoadSyscall(void) {
             gSoundManager.RestoreMapSeqGroup();
             gSoundManager.StartMapSeq(0);
         }
-        context->GetPlayer(-1)->EnableFootSteps(0x1cc, 0x18);
+        context->GetPlayer(-1)->EnableFootSteps(SE_FLD_STEP_01, 0x18);
         context->mCamera.ResetOffset();
         player->mSpeed = 0x1ccc;
         player->mSpeed = player->mMaxSpeed;

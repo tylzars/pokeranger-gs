@@ -55,25 +55,26 @@ void PartyListBase::Init() {
     }
     for (s32 i = 0; i < mPokemonCount; i++) {
         s32 iconOffset = mIconIndices[i] * 4;
-        mIconFiles[i] = mMenuManager->LoadObjFiles(1, iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
-                                                   iconOffset + 0xe7c, 1, 1);
+        mIconFiles[i] = mMenuManager->LoadObjFiles(
+            1, iconOffset + FILE_POKEMON_ICON_CELLS_FIRST, iconOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
+            iconOffset + FILE_POKEMON_ICON_CHARS_FIRST, iconOffset + FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
     }
     for (s32 i = 0; i < mPokemonCount; i++) {
         s32 secondOffset = mFieldMoveKinds[i] * 4;
-        s32 cellId = secondOffset + 0xe4a;
-        s32 animId = secondOffset + 0xe49;
-        s32 charId = secondOffset + 0xe4b;
-        s32 paletteId = secondOffset + 0xe4c;
+        s32 cellId = secondOffset + FILE_FIELD_MOVE_ICON_CELLS_FIRST;
+        s32 animId = secondOffset + FILE_FIELD_MOVE_ICON_ANIMS_FIRST;
+        s32 charId = secondOffset + FILE_FIELD_MOVE_ICON_CHARS_FIRST;
+        s32 paletteId = secondOffset + FILE_FIELD_MOVE_ICON_PALETTE_FIRST;
         s32 paletteSpec = i == 0 ? 2 : -2;
         mFieldMoveFiles[i] = mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
         mMenuManager->SetButtonAnimation(1, i + 8, mRowAnims[i]);
     }
     for (s32 i = 0; i < mPokemonCount; i++) {
         s32 thirdOffset = mAssistKinds[i] * 4;
-        s32 nextCellId = thirdOffset + 0xe02;
-        s32 nextAnimId = thirdOffset + 0xe01;
-        s32 nextCharId = thirdOffset + 0xe03;
-        s32 nextPaletteId = thirdOffset + 0xe04;
+        s32 nextCellId = thirdOffset + FILE_ASSIST_KIND_ICON_CELLS_FIRST;
+        s32 nextAnimId = thirdOffset + FILE_ASSIST_KIND_ICON_ANIMS_FIRST;
+        s32 nextCharId = thirdOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST;
+        s32 nextPaletteId = thirdOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST;
         s32 nextPaletteSpec = i == 0 ? 2 : -2;
         mAssistFiles[i] =
             mMenuManager->LoadObjFiles(1, nextCellId, nextAnimId, nextCharId, nextPaletteId, nextPaletteSpec, 1);
@@ -243,15 +244,19 @@ BOOL PokemonDetail::AdvanceLoad() {
         case POKEMON_DETAIL_STEP_WAIT_MENU:
             if (mMenuManager->AdvanceMenuLoad() != 0) {
                 imageOffset = mImageIndex << 1;
-                mImageFiles = (mMenuManager->LoadObjFiles(1, 0x143a, FILE_POKEMON_IMAGE_ANIMS,
+                mImageFiles = (mMenuManager->LoadObjFiles(1, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
                                                           imageOffset + FILE_POKEMON_IMAGE_CHARS_FIRST,
-                                                          imageOffset + 0x143c, 1, 1));
+                                                          imageOffset + FILE_POKEMON_IMAGE_PALETTE_FIRST, 1, 1));
                 secondOffset = mAssistKind << 2;
-                mAssistFiles = (mMenuManager->LoadObjFiles(1, secondOffset + 0xe02, secondOffset + 0xe01,
-                                                           secondOffset + 0xe03, secondOffset + 0xe04, 2, 1));
+                mAssistFiles = (mMenuManager->LoadObjFiles(1, secondOffset + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+                                                           secondOffset + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
+                                                           secondOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
+                                                           secondOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, 2, 1));
                 thirdOffset = mFieldMoveKind << 2;
-                mFieldMoveFiles = (mMenuManager->LoadObjFiles(1, thirdOffset + 0xe4a, thirdOffset + 0xe49,
-                                                              thirdOffset + 0xe4b, thirdOffset + 0xe4c, 2, 1));
+                mFieldMoveFiles = (mMenuManager->LoadObjFiles(1, thirdOffset + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
+                                                              thirdOffset + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
+                                                              thirdOffset + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
+                                                              thirdOffset + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, 2, 1));
                 mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_FIELD_MOVE_LEVEL_ICON, mButtonAnim);
                 mLoadStep = POKEMON_DETAIL_STEP_WAIT_FILES;
             }
@@ -280,10 +285,14 @@ BOOL PokemonDetail::AdvanceLoad() {
 void NopPokemonDetail(PokemonDetail *detail, s32 unused) {}
 
 void PokemonDetail::InitContents() {
-    mImageFiles =
-        mMenuManager->LoadObjFiles(1, 0x143a, FILE_POKEMON_IMAGE_ANIMS, FILE_POKEMON_IMAGE_CHARS_FIRST, 0x143c, 1, 1);
-    mAssistFiles = mMenuManager->LoadObjFiles(1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
-    mFieldMoveFiles = mMenuManager->LoadObjFiles(1, 0xe4a, 0xe49, 0xe4b, 0xe4c, 2, 1);
+    mImageFiles = mMenuManager->LoadObjFiles(1, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
+                                             FILE_POKEMON_IMAGE_CHARS_FIRST, FILE_POKEMON_IMAGE_PALETTE_FIRST, 1, 1);
+    mAssistFiles =
+        mMenuManager->LoadObjFiles(1, FILE_ASSIST_KIND_ICON_CELLS_FIRST, FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
+                                   FILE_ASSIST_KIND_ICON_CHARS_FIRST, FILE_ASSIST_KIND_ICON_PALETTE_FIRST, 2, 1);
+    mFieldMoveFiles =
+        mMenuManager->LoadObjFiles(1, FILE_FIELD_MOVE_ICON_CELLS_FIRST, FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
+                                   FILE_FIELD_MOVE_ICON_CHARS_FIRST, FILE_FIELD_MOVE_ICON_PALETTE_FIRST, 2, 1);
     mMenuManager->SetExtObjAnimation(1, POKEMON_DETAIL_MENU_POKEMON_IMAGE, mImageFiles, 0);
     mMenuManager->SetExtObjAnimation(1, POKEMON_DETAIL_MENU_ASSIST_ICON, mAssistFiles, 0);
     mMenuManager->SetExtObjAnimation(1, POKEMON_DETAIL_MENU_FIELD_MOVE_ICON, mFieldMoveFiles, 0);
@@ -321,14 +330,19 @@ void PokemonDetail::ReloadPokemon() {
     }
     ReadPokemonData();
     imageOffset = mImageIndex << 1;
-    mMenuManager->ReloadObjFiles(1, mImageFiles, 0x143a, FILE_POKEMON_IMAGE_ANIMS,
-                                 imageOffset + FILE_POKEMON_IMAGE_CHARS_FIRST, imageOffset + 0x143c, 1);
+    mMenuManager->ReloadObjFiles(1, mImageFiles, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
+                                 imageOffset + FILE_POKEMON_IMAGE_CHARS_FIRST,
+                                 imageOffset + FILE_POKEMON_IMAGE_PALETTE_FIRST, 1);
     secondOffset = mAssistKind << 2;
-    mMenuManager->ReloadObjFiles(1, mAssistFiles, secondOffset + 0xe02, secondOffset + 0xe01, secondOffset + 0xe03,
-                                 secondOffset + 0xe04, 2);
+    mMenuManager->ReloadObjFiles(1, mAssistFiles, secondOffset + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+                                 secondOffset + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
+                                 secondOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
+                                 secondOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, 2);
     thirdOffset = mFieldMoveKind << 2;
-    mMenuManager->ReloadObjFiles(1, mFieldMoveFiles, thirdOffset + 0xe4a, thirdOffset + 0xe49, thirdOffset + 0xe4b,
-                                 thirdOffset + 0xe4c, 2);
+    mMenuManager->ReloadObjFiles(1, mFieldMoveFiles, thirdOffset + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
+                                 thirdOffset + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
+                                 thirdOffset + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
+                                 thirdOffset + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, 2);
     RefreshVisibility();
     PrintPokemonText();
     SetBrowserStateButton(mBrowserState);

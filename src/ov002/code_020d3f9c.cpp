@@ -141,13 +141,13 @@ void CFieldContext::InitField(FieldMapParams *params) {
         actorData = mPlayerDataManage.FindOrLoadData(
             gSaveData.GetPlayerSex() ? FILE_FIELD_PLAYER_GIRL_ACTOR : FILE_FIELD_PLAYER_BOY_ACTOR, 0x40b9b,
             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
-        mPlayer->EnableFootSteps(0x1cc, 24);
+        mPlayer->EnableFootSteps(SE_FLD_STEP_01, 24);
         mPlayer->SetFootStepEffectPosition(0, 0);
     } else {
         actorData = mPlayerDataManage.FindOrLoadData(
             gSaveData.GetPlayerSex() ? FILE_FIELD_PLAYER_UNDERSEA_GIRL_ACTOR : FILE_FIELD_PLAYER_UNDERSEA_BOY_ACTOR,
             0x40b9b, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
-        mPlayer->EnableFootSteps(0x1cc, 64);
+        mPlayer->EnableFootSteps(SE_FLD_STEP_01, 64);
         mPlayer->SetFootStepEffectPosition(0, -24);
     }
     mPlayer->mPlayerData = actorData;
@@ -874,12 +874,12 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
         loadedPlayer = mPlayer;
         loadedPlayer->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         if (params->mMapKind == MAP_KIND_UNDERSEA) {
-            mPlayer->EnableFootSteps(0x1cc, 0x40);
+            mPlayer->EnableFootSteps(SE_FLD_STEP_01, 0x40);
             footStepPlayer = mPlayer;
             footStepPlayer->mFootStepEffectX = 0;
             footStepPlayer->mFootStepEffectY = -0x18;
         } else {
-            mPlayer->EnableFootSteps(0x1cc, 0x18);
+            mPlayer->EnableFootSteps(SE_FLD_STEP_01, 0x18);
             otherFootStepPlayer = mPlayer;
             otherFootStepPlayer->mFootStepEffectX = 0;
             otherFootStepPlayer->mFootStepEffectY = 0;
@@ -1324,7 +1324,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                         break;
                     case 6:
                     case 7: {
-                        s32 effectFileId = 0x18e6;
+                        s32 effectFileId = FILE_FIELD_RIPPLE_QUARTER_ACTOR;
                         CActorEffect *skillEffect;
 
                         if (wildPokemon->mBehavior == 7) {

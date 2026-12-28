@@ -171,8 +171,8 @@ void CSignMemoOverwriteState::PrintResultTexts() {
     MessageFiles *messageFiles;
     CBGText *text;
     const void *signMessage;
-    const void *oldCaption;
     const void *newCaption;
+    const void *oldCaption;
 
     messageFiles = &gMessageFiles;
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
@@ -185,10 +185,10 @@ void CSignMemoOverwriteState::PrintResultTexts() {
                                            gSignMemoParamTable.GetMessageIndex((*&gSignMemoContextObject).mSignIndex));
     text->PrintText(0, 0x80, 0, 1, signMessage, 1);
     text->InitBox(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, FONT_FILE_15, 0);
-    oldCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x27);
-    text->PrintText(0, 0x40, 2, 1, oldCaption, 1);
-    text->InitBox(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, FONT_FILE_15, 0);
-    newCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x2a);
+    newCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x27);
     text->PrintText(0, 0x40, 2, 1, newCaption, 1);
+    text->InitBox(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, FONT_FILE_15, 0);
+    oldCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x2a);
+    text->PrintText(0, 0x40, 2, 1, oldCaption, 1);
     delete text;
 }

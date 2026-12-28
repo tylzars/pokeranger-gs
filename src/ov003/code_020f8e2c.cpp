@@ -481,8 +481,8 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     for (s32 i = 0; i < 20; i++) {
         ((&(CActorManage &) *this))->AddActor(NULL, TRUE);
     }
-    stateData = mActorDataManage.FindOrLoadData(0x100011b, 0xffff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0,
-                                                0, 0, 0, 0);
+    stateData = mActorDataManage.FindOrLoadData(FILE_CAPTURE_ON_ACTOR, 0xffff,
+                                                ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     GetStateActor(0)->SetData(stateData, NULL);
     GetStateActor(0)->SetAnim(1, 0);
     GetStateActor(0)->mUsesFixedSortKey = TRUE;

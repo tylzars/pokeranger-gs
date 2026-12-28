@@ -12,6 +12,7 @@
 #include "message_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "game_files.h"
 
 struct CapturePokemonParam;
 
@@ -63,7 +64,8 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     skyContext->mEnvEffectManage->mSpeed = FIXED12_UNIT;
     CActorManage::InitActors(4);
     CActorDataManage *actorDataManage = &skyContext->mActorDataManage;
-    ActorData *actorData = actorDataManage->FindData(0x100011b, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
+    ActorData *actorData =
+        actorDataManage->FindData(FILE_CAPTURE_ON_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *actor = new CSkyDirectionActor;
         (&(CActorManage &) *this)->AddActor(actor, TRUE);

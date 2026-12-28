@@ -94,9 +94,9 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 mSpinBgFiles.LoadFile(&mSpinBgFiles.mPaletteFile, FILE_CAPTURE_SPIN_BG_PALETTE, 0);
                 mBackBgFiles.Unload();
                 mBackBgFiles.mBg = 5;
-                mBackBgFiles.LoadFile(&mBackBgFiles.mCharFile, 0x1000238, 0);
-                mBackBgFiles.LoadFile(&mBackBgFiles.mScreenFile, 0x100023a, 0);
-                mBackBgFiles.LoadFile(&mBackBgFiles.mPaletteFile, 0x1000239, 0);
+                mBackBgFiles.LoadFile(&mBackBgFiles.mCharFile, FILE_CAPTURE_TIME_BG_CHARS, 0);
+                mBackBgFiles.LoadFile(&mBackBgFiles.mScreenFile, FILE_CAPTURE_TIME_BG_SCREEN, 0);
+                mBackBgFiles.LoadFile(&mBackBgFiles.mPaletteFile, FILE_CAPTURE_TIME_BG_PALETTE, 0);
                 mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
                 mMenuManager.StartLoadMenu(1, FILE_CAPTURE_UPPER_NORMAL_MENU, 0x2000, 0x2000, 7, 0, 0);
                 mLoadStep = CAPTURE_NORMAL_LOAD_STEP_MENU;
@@ -123,10 +123,14 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 for (i = 0; i < 4; i++) {
                     if (mPokemonIds[i] != POKEMON_ID_NONE) {
                         s32 iconFileBase = gPokeParamTable.GetEntry(mPokemonIds[i])->mIconNumber * 4;
-                        mIconObjFiles[i] = mMenuManager.LoadObjFiles(1, iconFileBase + 0xe7a, iconFileBase + 0xe79,
-                                                                     iconFileBase + 0xe7b, iconFileBase + 0xe7c, 1, 1);
+                        mIconObjFiles[i] = mMenuManager.LoadObjFiles(
+                            1, iconFileBase + FILE_POKEMON_ICON_CELLS_FIRST,
+                            iconFileBase + FILE_POKEMON_ICON_ANIMS_FIRST, iconFileBase + FILE_POKEMON_ICON_CHARS_FIRST,
+                            iconFileBase + FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
                     } else {
-                        mIconObjFiles[i] = mMenuManager.LoadObjFiles(1, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
+                        mIconObjFiles[i] = mMenuManager.LoadObjFiles(
+                            1, FILE_POKEMON_ICON_CELLS_FIRST, FILE_POKEMON_ICON_ANIMS_FIRST,
+                            FILE_POKEMON_ICON_CHARS_FIRST, FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
                     }
                 }
                 isSecondIcon = FALSE;
@@ -140,15 +144,15 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                     if (mPokemonIds[i] != POKEMON_ID_NONE) {
                         gPokeParamTable.GetEntry(mPokemonIds[i]);
                         k = mAssistRateIndexes[i] * 4;
-                        cellId = k + 0xe02;
-                        animId = k + 0xe01;
-                        charId = k + 0xe03;
-                        paletteId = k + 0xe04;
+                        cellId = k + FILE_ASSIST_KIND_ICON_CELLS_FIRST;
+                        animId = k + FILE_ASSIST_KIND_ICON_ANIMS_FIRST;
+                        charId = k + FILE_ASSIST_KIND_ICON_CHARS_FIRST;
+                        paletteId = k + FILE_ASSIST_KIND_ICON_PALETTE_FIRST;
                     } else {
-                        cellId = 0xe02;
-                        animId = 0xe01;
-                        charId = 0xe03;
-                        paletteId = 0xe04;
+                        cellId = FILE_ASSIST_KIND_ICON_CELLS_FIRST;
+                        animId = FILE_ASSIST_KIND_ICON_ANIMS_FIRST;
+                        charId = FILE_ASSIST_KIND_ICON_CHARS_FIRST;
+                        paletteId = FILE_ASSIST_KIND_ICON_PALETTE_FIRST;
                     }
                     if (isSecondIcon == FALSE) {
                         k = 2;
@@ -369,8 +373,8 @@ void CCaptureUpperNormalScreen::LoadIconFiles() {
         s32 pokemonId = mPokemonIds[i];
         if (pokemonId != POKEMON_ID_NONE) {
             s32 iconFileBase = gPokeParamTable.GetEntry(pokemonId)->mIconNumber * 4;
-            s32 iconCharId = iconFileBase + 0xe7b;
-            s32 iconPaletteId = iconFileBase + 0xe7c;
+            s32 iconCharId = iconFileBase + FILE_POKEMON_ICON_CHARS_FIRST;
+            s32 iconPaletteId = iconFileBase + FILE_POKEMON_ICON_PALETTE_FIRST;
             if (mIconObjFiles[i] == NULL || mIconObjFiles[i]->mCharFile.mFileId != iconCharId) {
                 LoadBinaryFile(mIconObjFiles[i], iconCharId);
                 LoadBinaryFile(&mIconObjFiles[i]->mPaletteFile, iconPaletteId);
@@ -382,9 +386,9 @@ void CCaptureUpperNormalScreen::LoadIconFiles() {
         if (pokemonId != POKEMON_ID_NONE) {
             gPokeParamTable.GetEntry(pokemonId);
             s32 assistFileBase = mAssistRateIndexes[i] * 4;
-            s32 cellId = assistFileBase + 0xe02;
-            s32 charId = assistFileBase + 0xe03;
-            s32 paletteId = assistFileBase + 0xe04;
+            s32 cellId = assistFileBase + FILE_ASSIST_KIND_ICON_CELLS_FIRST;
+            s32 charId = assistFileBase + FILE_ASSIST_KIND_ICON_CHARS_FIRST;
+            s32 paletteId = assistFileBase + FILE_ASSIST_KIND_ICON_PALETTE_FIRST;
             if (mIconObjFiles[i + 4] == NULL || mIconObjFiles[i + 4]->mCharFile.mFileId != charId) {
                 LoadBinaryFile(mIconObjFiles[i + 4], charId);
                 LoadBinaryFile(&mIconObjFiles[i + 4]->mPaletteFile, paletteId);

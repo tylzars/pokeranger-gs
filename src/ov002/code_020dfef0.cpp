@@ -6,6 +6,7 @@
 #include "sound_ids.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "game_files.h"
 
 CFieldRidePokemonState gFieldRidePokemonState;
 
@@ -35,45 +36,48 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
     switch (rideKind) {
         case PLAYER_RIDE_RAIKOU:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_RAIKOU);
-            mPokemonFileId = 0x761;
-            kindZeroFileId = gSaveData.GetPlayerSex() != 0 ? 0x6ae : 0x6a3;
+            mPokemonFileId = FILE_POKEMON_RAIKOU_ACTOR;
+            kindZeroFileId =
+                gSaveData.GetPlayerSex() != 0 ? FILE_FIELD_RIDE_RAIKOU_GIRL_ACTOR : FILE_FIELD_RIDE_RAIKOU_BOY_ACTOR;
             mRideFileId = kindZeroFileId;
-            mSecondFileId = 0x9de;
+            mSecondFileId = FILE_RIDE_LIGHTNING_ACTOR;
             mTimer = 0x12;
-            mStreamIndex = 0xf3;
-            mSeqArcIndex = 0xe;
+            mStreamIndex = STRM_PV_243;
+            mSeqArcIndex = SE_COM_RAIKOU_01;
             mSecondActorHeight = 0x20;
             pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_RAIKOU);
             break;
         case PLAYER_RIDE_ENTEI:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_ENTEI);
-            mPokemonFileId = 0x766;
-            kindOneFileId = gSaveData.GetPlayerSex() != 0 ? 0x6af : 0x6a4;
+            mPokemonFileId = FILE_POKEMON_ENTEI_ACTOR;
+            kindOneFileId =
+                gSaveData.GetPlayerSex() != 0 ? FILE_FIELD_RIDE_ENTEI_GIRL_ACTOR : FILE_FIELD_RIDE_ENTEI_BOY_ACTOR;
             mRideFileId = kindOneFileId;
-            mSecondFileId = 0x9df;
+            mSecondFileId = FILE_RIDE_FIRE_ACTOR;
             mTimer = 6;
-            mStreamIndex = 0xf4;
-            mSeqArcIndex = 9;
+            mStreamIndex = STRM_PV_244;
+            mSeqArcIndex = SE_COM_ENTEI_01;
             pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_ENTEI);
             break;
         case PLAYER_RIDE_SUIKUN:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_SUIKUN);
-            mPokemonFileId = 0x767;
-            kindTwoFileId = gSaveData.GetPlayerSex() != 0 ? 0x6b0 : 0x6a5;
+            mPokemonFileId = FILE_POKEMON_SUICUNE_ACTOR;
+            kindTwoFileId =
+                gSaveData.GetPlayerSex() != 0 ? FILE_FIELD_RIDE_SUIKUN_GIRL_ACTOR : FILE_FIELD_RIDE_SUIKUN_BOY_ACTOR;
             mRideFileId = kindTwoFileId;
-            mSecondFileId = 0x9e0;
+            mSecondFileId = FILE_RIDE_WATER_ACTOR;
             mTimer = 0xa;
-            mStreamIndex = 0xf5;
-            mSeqArcIndex = 0x13;
+            mStreamIndex = STRM_PV_245;
+            mSeqArcIndex = SE_COM_SUIKUN_01;
             pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_SUICUNE);
             break;
         case PLAYER_RIDE_RATYS:
-            mPokemonFileId = 0x7a9;
-            mRideFileId = 0x7a9;
-            mSecondFileId = 0x9de;
+            mPokemonFileId = FILE_POKEMON_LATIOS_ACTOR;
+            mRideFileId = FILE_POKEMON_LATIOS_ACTOR;
+            mSecondFileId = FILE_RIDE_LIGHTNING_ACTOR;
             mTimer = 0x12;
-            mStreamIndex = 0x17d;
-            mSeqArcIndex = 0;
+            mStreamIndex = STRM_PV_381;
+            mSeqArcIndex = SE_COM_TGTCLEAR_01;
             pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_LATIAS);
             break;
     }
@@ -246,19 +250,19 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->mNextStateArg = 0;
             pokemonFileId = mPokemonFileId;
             switch (pokemonFileId) {
-                case 0x761:
-                    context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
+                case FILE_POKEMON_RAIKOU_ACTOR:
+                    context->GetPlayer(-1)->EnableFootSteps(SE_COM_KIJOU_STEP_01, 0x18);
                     context->GetPlayer(-1)->mSpeed = 0;
                     break;
-                case 0x766:
-                    context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
+                case FILE_POKEMON_ENTEI_ACTOR:
+                    context->GetPlayer(-1)->EnableFootSteps(SE_COM_KIJOU_STEP_01, 0x18);
                     context->GetPlayer(-1)->mSpeed = 0;
                     break;
-                case 0x767:
-                    context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
+                case FILE_POKEMON_SUICUNE_ACTOR:
+                    context->GetPlayer(-1)->EnableFootSteps(SE_COM_KIJOU_STEP_01, 0x18);
                     context->GetPlayer(-1)->mSpeed = 0;
                     break;
-                case 0x7a9:
+                case FILE_POKEMON_LATIOS_ACTOR:
                 default:
                     (context->GetPlayer(-1))->DisableFootSteps();
                     context->GetPlayer(-1)->mSpeed = 0;

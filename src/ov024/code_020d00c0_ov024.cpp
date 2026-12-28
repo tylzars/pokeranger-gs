@@ -17,6 +17,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_files.h"
 
 CPlayerSelectScene::CPlayerSelectScene() {
     mSelectedIndex = -1;
@@ -82,7 +83,7 @@ void CPlayerSelectScene::LoadResource() {
     bgFiles.UnloadCharFile();
     bgFiles.UnloadScreenFile();
     bgFiles.UnloadPaletteFile();
-    gMessageFiles.FindOrLoad(0x10000e8);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_NEW_GAME);
     CreateActors();
     gSoundManager.LoadSeqGroupTwin(GRP_BGM_RANGERNET);
     gSoundManager.StartSeq(SEQ_BGM_RANGERNET, 0);
@@ -134,7 +135,7 @@ void CPlayerSelectScene::CreateActors() {
         j++;
         outline->mAlpha = 0;
     } while (j <= 6);
-    gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, TRUE, 1, FALSE);
+    gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, 1, 0, 1, 0, TRUE, 1, FALSE);
 }
 
 const struct PlayerSelectActor gPlayerSelectActors[9] = {
@@ -146,7 +147,7 @@ const struct PlayerSelectActor gPlayerSelectActors[9] = {
 void CPlayerSelectScene::ReleaseResource() {
     NopRandom();
     mActorDataManage.Release();
-    gMessageFiles.Unload(0x10000e8);
+    gMessageFiles.Unload(MESSAGE_FILE_NEW_GAME);
     gMessageWindow.ReleaseMessageWindow();
 }
 
@@ -164,7 +165,8 @@ s32 CPlayerSelectScene::Update() {
                 mFrames = 0;
                 mDuration = 30;
                 mState = PLAYER_SELECT_STATE_TURN;
-                gMessageWindow.StartMessage(0x10000e8, mSelectedIndex != 0 ? 3 : 2, 0, 1, 0, TRUE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, mSelectedIndex != 0 ? 3 : 2, 0, 1, 0, TRUE, 1,
+                                            FALSE);
             }
             break;
         case PLAYER_SELECT_STATE_TURN:
@@ -184,7 +186,7 @@ s32 CPlayerSelectScene::Update() {
                         ShowOutlineActors();
                         mState = PLAYER_SELECT_STATE_FADE_OTHERS;
                     } else {
-                        gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, TRUE, 1, FALSE);
+                        gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, 1, 0, 1, 0, TRUE, 1, FALSE);
                         mStartAngle = mAngle;
                         mEndAngle = 0;
                         mFrames = 0;

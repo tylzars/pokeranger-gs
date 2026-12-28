@@ -77,8 +77,8 @@ void CWaterContext::LoadResources() {
         dataManage->FindOrLoadData(i + FILE_ACTOR_ICON_ACTOR_FIRST, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS,
                                    0, 0, 0, 0, 0, 0);
     }
-    dataManage->FindOrLoadData(FILE_WATER_HIT_EFFECT_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0,
-                               0, 0, 0);
+    dataManage->FindOrLoadData(FILE_DAMAGE_STRONG_EFFECT_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0,
+                               0, 0, 0, 0);
     mEnemyObjectManage->InitEnemies();
     mShotObjectManage->InitShots();
     mEnvEffectManage->InitEffects(dataManage);

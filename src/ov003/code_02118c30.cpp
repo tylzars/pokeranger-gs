@@ -115,9 +115,9 @@ void CStaffrollContext::InitBase(CScene *scene) {
         bgFiles.UnloadScreenFile();
         bgFiles.UnloadPaletteFile();
         bgFiles.mBg = 5;
-        bgFiles.LoadFile(&bgFiles.mCharFile, 0x100011d, NULL);
-        bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x100011e, NULL);
-        bgFiles.LoadFile(&bgFiles.mScreenFile, 0x100011f, NULL);
+        bgFiles.LoadFile(&bgFiles.mCharFile, FILE_STAFFROLL_LOGO_CHARS, NULL);
+        bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_STAFFROLL_LOGO_PALETTE, NULL);
+        bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_STAFFROLL_LOGO_SCREEN, NULL);
         DC_StoreAll();
         bgFiles.UploadChars(0, 0, 0xc000);
         bgFiles.UploadScreenMap(0, 0, 0);

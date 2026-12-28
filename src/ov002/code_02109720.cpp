@@ -87,8 +87,11 @@ s32 CFieldUpperLobby::LoadScreen() {
                     mMenuManager.LoadObjFiles(1, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
                                               mImageIndex * 2 + FILE_POKEMON_IMAGE_CHARS_FIRST,
                                               mImageIndex * 2 + FILE_POKEMON_IMAGE_PALETTE_FIRST, 1, 1);
-                mAssistIconFiles = mMenuManager.LoadObjFiles(1, mAssistKind * 4 + 0xe02, mAssistKind * 4 + 0xe01,
-                                                             mAssistKind * 4 + 0xe03, mAssistKind * 4 + 0xe04, 2, 1);
+                mAssistIconFiles =
+                    mMenuManager.LoadObjFiles(1, mAssistKind * 4 + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+                                              mAssistKind * 4 + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
+                                              mAssistKind * 4 + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
+                                              mAssistKind * 4 + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, 2, 1);
                 mFieldMoveIconFiles =
                     mMenuManager.LoadObjFiles(1, mFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
                                               mFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,

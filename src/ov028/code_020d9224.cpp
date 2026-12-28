@@ -4,6 +4,7 @@
 #include "code_020744a4.h"
 #include "main/code_0201c000.h"
 #include "main/scene_ids.h"
+#include "message_files.h"
 
 CDemoMenuState::CDemoMenuState() {}
 
@@ -68,7 +69,7 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
                                    GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
                                        GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD,
                                    0x1d, 2);
-                gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, TRUE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, 0x14, 0, 1, 0, TRUE, 1, FALSE);
                 mShowsMessageWindow = TRUE;
                 gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
                 gScreenFaders.StartFadeIn(1, 8, FADE_COLOR_LAST);

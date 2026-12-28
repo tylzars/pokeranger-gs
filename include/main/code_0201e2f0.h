@@ -4,6 +4,11 @@
 #include "main/code_0200ab40.h"
 #include "main/code_0200b4c0.h"
 
+// MessageBanner.mKind; the kinds below these show the banner of a mission
+#define BANNER_KIND_MISSION_CLEAR 0x16
+#define BANNER_KIND_QUEST_CLEAR 0x17
+#define BANNER_KIND_EMPTY 0x18
+#define BANNER_KIND_PICHU 0x19
 // MessageBanner.mStatus
 #define BANNER_STATUS_NONE 0
 #define BANNER_STATUS_LOADING 1

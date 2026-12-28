@@ -9,6 +9,7 @@
 #include "ov002/code_020d4140.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
+#include "game_files.h"
 
 static inline BOOL IsNullCommand(const u16 *commandPos) {
     return !commandPos;
@@ -517,17 +518,17 @@ void CFieldPlayer::ApplyRideData() {
     SetData(mRideData, mSharedVramBlock);
     fileId = mRideData->mFileId;
     switch (fileId) {
-        case 0x6a3:
-        case 0x6ae:
+        case FILE_FIELD_RIDE_RAIKOU_BOY_ACTOR:
+        case FILE_FIELD_RIDE_RAIKOU_GIRL_ACTOR:
         default:
             pokeParam = gPokeParamTable.GetEntry(POKEMON_ID_RAIKOU);
             break;
-        case 0x6a4:
-        case 0x6af:
+        case FILE_FIELD_RIDE_ENTEI_BOY_ACTOR:
+        case FILE_FIELD_RIDE_ENTEI_GIRL_ACTOR:
             pokeParam = gPokeParamTable.GetEntry(POKEMON_ID_ENTEI);
             break;
-        case 0x6a5:
-        case 0x6b0:
+        case FILE_FIELD_RIDE_SUIKUN_BOY_ACTOR:
+        case FILE_FIELD_RIDE_SUIKUN_GIRL_ACTOR:
             pokeParam = gPokeParamTable.GetEntry(POKEMON_ID_SUICUNE);
             break;
     }

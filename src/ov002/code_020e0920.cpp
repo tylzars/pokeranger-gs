@@ -7,6 +7,7 @@
 #include "message_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "game_files.h"
 
 static inline BOOL IsPlayerPathBlocked(CFieldContext *context, Vec2 *goal) {
     CFieldPlayer *player = context->GetPlayer(-1);
@@ -28,22 +29,22 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
     soundManager = &gSoundManager;
     switch (context->GetPlayer(-1)->mRideKind) {
         case PLAYER_RIDE_RAIKOU:
-            mPokemonFileId = 0x761;
-            mStreamIndex = 0xf3;
+            mPokemonFileId = FILE_POKEMON_RAIKOU_ACTOR;
+            mStreamIndex = STRM_PV_243;
             pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_RAIKOU);
             break;
         case PLAYER_RIDE_ENTEI:
-            mPokemonFileId = 0x766;
-            mStreamIndex = 0xf4;
+            mPokemonFileId = FILE_POKEMON_ENTEI_ACTOR;
+            mStreamIndex = STRM_PV_244;
             pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_ENTEI);
             break;
         case PLAYER_RIDE_SUIKUN:
-            mPokemonFileId = 0x767;
-            mStreamIndex = 0xf5;
+            mPokemonFileId = FILE_POKEMON_SUICUNE_ACTOR;
+            mStreamIndex = STRM_PV_245;
             pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_SUICUNE);
             break;
         case PLAYER_RIDE_RATYS:
-            mPokemonFileId = 0x7a9;
+            mPokemonFileId = FILE_POKEMON_LATIOS_ACTOR;
             soundManager->StartStreamTwin(STRM_PV_381, 0x40);
             pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_LATIAS);
             break;
@@ -260,7 +261,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
                 gSoundManager.RestoreMapSeqGroup();
                 gSoundManager.StartMapSeq(0);
             }
-            (context->GetPlayer(-1))->EnableFootSteps(0x1cc, 0x18);
+            (context->GetPlayer(-1))->EnableFootSteps(SE_FLD_STEP_01, 0x18);
             context->mCamera.ResetOffset();
             break;
     }

@@ -4,6 +4,7 @@
 #include "main/alloc_memory.h"
 #include "code_02079c48.h"
 #include "menu_parts.h"
+#include "message_files.h"
 
 CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
     mListedQuestIds = NULL;
@@ -36,7 +37,7 @@ void CMultiPlayQuestSelectLeaderScene::InitList() {
     s32 questCount;
     s32 listSize;
 
-    questCount = self->mMessages->GetMessageCount(0x10000f4);
+    questCount = self->mMessages->GetMessageCount(MESSAGE_FILE_MULTI_QUEST_TITLES);
     self->mQuestCount = questCount;
     listSize = questCount << 2;
     self->mListedQuestIds = (s32 *) AllocMemory(listSize, 4);
@@ -52,10 +53,10 @@ void CMultiPlayQuestSelectLeaderScene::InitButtons() {
 }
 
 void CMultiPlayQuestSelectLeaderScene::PrintModeLabels() {
-    mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL, mMessages->GetMessage(0x10000f3, 5), 0x34, 0,
-                                3, 1, FALSE);
-    mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL, mMessages->GetMessage(0x10000f3, 6), 0x48, 0,
-                                1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 5), 0x34, 0, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 6), 0x48, 0, 1, 1, FALSE);
 }
 
 void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
@@ -72,8 +73,9 @@ void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
         if (isCleared != FALSE) {
             QueueClearedMark(kind, row);
         }
-        mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL, mMessages->GetMessage(0x10000f4, questId), 3,
-                                    (row << 4) + 1, 1, 0, FALSE);
+        mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL,
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, questId), 3, (row << 4) + 1,
+                                    1, 0, FALSE);
         return;
     }
     QueueQuestKindIcon(8, row);
@@ -87,7 +89,7 @@ void CMultiPlayQuestSelectLeaderScene::SetQuestMessageText() {
     const char *questName;
     CCommuDataManager *commuDataManager;
 
-    questName = mMessages->GetMessage(0x10000f4, GetSelectedQuestId());
+    questName = mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, GetSelectedQuestId());
     commuDataManager = gCommuDataManager;
     if (!commuDataManager) {
         return;

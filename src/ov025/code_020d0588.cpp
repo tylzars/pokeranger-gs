@@ -31,8 +31,8 @@ void CDoubleScreenContext::LoadResources() {
         mActorDataManage.FindOrLoadData(i + FILE_ACTOR_ICON_ACTOR_FIRST, -1,
                                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     }
-    mActorDataManage.FindOrLoadData(FILE_WATER_HIT_EFFECT_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0,
-                                    0, 0, 0, 0, 0);
+    mActorDataManage.FindOrLoadData(FILE_DAMAGE_STRONG_EFFECT_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS,
+                                    0, 0, 0, 0, 0, 0);
     mSceneControl.mObjectManage->InitObjects();
     LoadBinaryFileTwin(&mScriptPlayer, gDoubleScreenSceneParams.mScriptIndex + FILE_DOUBLE_SCREEN_SCRIPT_FIRST);
     mScriptPlayer.Start();

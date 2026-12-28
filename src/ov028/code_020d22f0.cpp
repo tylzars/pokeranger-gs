@@ -15,6 +15,7 @@
 #include "main/code_0202271c.h"
 #include "sound_ids.h"
 #include "code_02079d64.h"
+#include "message_files.h"
 
 CDemoContext *gCurrentDemoContext;
 CDemoContext gDemoContextObject;
@@ -49,7 +50,7 @@ void CDemoContext::LoadResources() {
     InitDemoBlinkingMessage(&mBlinkingMessage);
     LoadDemoBlinkingMessage(&mBlinkingMessage);
     mBackground.NopLoad();
-    LoadMessageFile(0x10000e8);
+    LoadMessageFile(MESSAGE_FILE_NEW_GAME);
 }
 
 void CDemoContext::Term() {

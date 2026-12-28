@@ -15,7 +15,7 @@ void MessageBanner::Update() {
     struct CG2DCell *cell;
     s32 kindOffset;
 
-    kindOffset = mKind - 0x16;
+    kindOffset = mKind - BANNER_KIND_MISSION_CLEAR;
     switch (kindOffset) {
         case 0:
         case 1:
@@ -66,7 +66,7 @@ void MessageBanner::Start(s32 kind) {
 
     mKind = kind;
     mStatus = BANNER_STATUS_LOADING;
-    kindOffset = mKind - 0x16;
+    kindOffset = mKind - BANNER_KIND_MISSION_CLEAR;
     switch (kindOffset) {
         case 0:
         case 1:
@@ -131,32 +131,32 @@ void MessageBanner::LoadMissionClearBanner() {
     mState = BANNER_MISSION_CLEAR_STATE_ENTER;
     mStateFrames = 0;
     isAsync = gBinaryFileLoadManage->mIsAsync;
-    if (mKind == 0x16) {
-        LoadBinaryFile(&mObjFiles[0], 0x1000175);
-        LoadBinaryFile(&mObjFiles[0].mPaletteFile, 0x1000176);
-        LoadBinaryFile(&mObjFiles[0].mCellFile, 0x1000177);
-        LoadBinaryFile(&mObjFiles[0].mAnimFile, 0x1000178);
-        LoadBinaryFile(&mObjFiles[1], 0x24d6);
-        LoadBinaryFile(&mObjFiles[1].mPaletteFile, 0x24d7);
-        LoadBinaryFile(&mObjFiles[1].mCellFile, 0x24d8);
-        LoadBinaryFile(&mObjFiles[1].mAnimFile, 0x24d9);
-        LoadBinaryFile(&mObjFiles[2], 0x24da);
-        LoadBinaryFile(&mObjFiles[2].mPaletteFile, 0x24db);
-        LoadBinaryFile(&mObjFiles[2].mCellFile, 0x24dc);
-        LoadBinaryFile(&mObjFiles[2].mAnimFile, 0x24dd);
+    if (mKind == BANNER_KIND_MISSION_CLEAR) {
+        LoadBinaryFile(&mObjFiles[0], FILE_MESSAGE_BANNER_MISSION_CLEAR_CHARS);
+        LoadBinaryFile(&mObjFiles[0].mPaletteFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_PALETTE);
+        LoadBinaryFile(&mObjFiles[0].mCellFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_CELLS);
+        LoadBinaryFile(&mObjFiles[0].mAnimFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_ANIMS);
+        LoadBinaryFile(&mObjFiles[1], FILE_MESSAGE_BANNER_MISSION_CLEAR_LINE_CHARS);
+        LoadBinaryFile(&mObjFiles[1].mPaletteFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_LINE_PALETTE);
+        LoadBinaryFile(&mObjFiles[1].mCellFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_LINE_CELLS);
+        LoadBinaryFile(&mObjFiles[1].mAnimFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_LINE_ANIMS);
+        LoadBinaryFile(&mObjFiles[2], FILE_MESSAGE_BANNER_MISSION_CLEAR_BAND_CHARS);
+        LoadBinaryFile(&mObjFiles[2].mPaletteFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_BAND_PALETTE);
+        LoadBinaryFile(&mObjFiles[2].mCellFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_BAND_CELLS);
+        LoadBinaryFile(&mObjFiles[2].mAnimFile, FILE_MESSAGE_BANNER_MISSION_CLEAR_BAND_ANIMS);
     } else {
-        LoadBinaryFile(&mObjFiles[0], 0x1000179);
-        LoadBinaryFile(&mObjFiles[0].mPaletteFile, 0x100017a);
-        LoadBinaryFile(&mObjFiles[0].mCellFile, 0x100017b);
-        LoadBinaryFile(&mObjFiles[0].mAnimFile, 0x100017c);
-        LoadBinaryFile(&mObjFiles[1], 0x24de);
-        LoadBinaryFile(&mObjFiles[1].mPaletteFile, 0x24df);
-        LoadBinaryFile(&mObjFiles[1].mCellFile, 0x24e0);
-        LoadBinaryFile(&mObjFiles[1].mAnimFile, 0x24e1);
-        LoadBinaryFile(&mObjFiles[2], 0x24e2);
-        LoadBinaryFile(&mObjFiles[2].mPaletteFile, 0x24e3);
-        LoadBinaryFile(&mObjFiles[2].mCellFile, 0x24e4);
-        LoadBinaryFile(&mObjFiles[2].mAnimFile, 0x24e5);
+        LoadBinaryFile(&mObjFiles[0], FILE_MESSAGE_BANNER_QUEST_CLEAR_CHARS);
+        LoadBinaryFile(&mObjFiles[0].mPaletteFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_PALETTE);
+        LoadBinaryFile(&mObjFiles[0].mCellFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_CELLS);
+        LoadBinaryFile(&mObjFiles[0].mAnimFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_ANIMS);
+        LoadBinaryFile(&mObjFiles[1], FILE_MESSAGE_BANNER_QUEST_CLEAR_LINE_CHARS);
+        LoadBinaryFile(&mObjFiles[1].mPaletteFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_LINE_PALETTE);
+        LoadBinaryFile(&mObjFiles[1].mCellFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_LINE_CELLS);
+        LoadBinaryFile(&mObjFiles[1].mAnimFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_LINE_ANIMS);
+        LoadBinaryFile(&mObjFiles[2], FILE_MESSAGE_BANNER_QUEST_CLEAR_BAND_CHARS);
+        LoadBinaryFile(&mObjFiles[2].mPaletteFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_BAND_PALETTE);
+        LoadBinaryFile(&mObjFiles[2].mCellFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_BAND_CELLS);
+        LoadBinaryFile(&mObjFiles[2].mAnimFile, FILE_MESSAGE_BANNER_QUEST_CLEAR_BAND_ANIMS);
     }
     if (isAsync != 0) {
         mIsLoaded = FALSE;

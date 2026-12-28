@@ -3,6 +3,7 @@
 #include "ov030/code_020d0b7c_ov030.h"
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
+#include "game_files.h"
 
 void CSignMemoWindow::LoadIcon(s32 charOffset, s32 paletteNo, s32 signIndex) {
     s32 pokemonId;
@@ -15,7 +16,7 @@ void CSignMemoWindow::LoadIcon(s32 charOffset, s32 paletteNo, s32 signIndex) {
     }
     pokeParam = gPokeParamTable.GetEntry(pokemonId);
     mSignIndex = signIndex;
-    iconFileId = (pokeParam->mIconNumber << 2) + 0xe79;
+    iconFileId = (pokeParam->mIconNumber << 2) + FILE_POKEMON_ICON_ANIMS_FIRST;
     LoadBinaryFile(&mIconFiles.mAnimFile, iconFileId);
     LoadBinaryFile(&mIconFiles.mCellFile, iconFileId + 1);
     LoadBinaryFile(&mIconFiles, iconFileId + 2);

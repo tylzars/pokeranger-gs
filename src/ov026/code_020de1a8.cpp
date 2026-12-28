@@ -91,17 +91,19 @@ s32 CMultiPlayCaptureInfo::LoadIconObjects() {
     for (s32 i = 0; i < 9; i++) {
         s32 iconFileOffset = i * 4;
 
-        mIconFiles[i] = mMenuManager->LoadObjFiles(1, iconFileOffset + 0xe7a, iconFileOffset + 0xe79,
-                                                   iconFileOffset + 0xe7b, iconFileOffset + 0xe7c, 1, 1);
+        mIconFiles[i] = mMenuManager->LoadObjFiles(
+            1, iconFileOffset + FILE_POKEMON_ICON_CELLS_FIRST, iconFileOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
+            iconFileOffset + FILE_POKEMON_ICON_CHARS_FIRST, iconFileOffset + FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
         mMenuManager->SetExtObjAnimation(1, i + 0x15, mIconFiles[i], 0);
         mMenuManager->SetExtObjVisible(1, i + 0x15, FALSE);
     }
     for (s32 i = 0; i < 9; i++) {
         s32 assistFileOffset = i * 4;
 
-        mAssistIconFiles[i] =
-            mMenuManager->LoadObjFiles(1, assistFileOffset + 0xe02, assistFileOffset + 0xe01, assistFileOffset + 0xe03,
-                                       assistFileOffset + 0xe04, i == 0 ? 2 : -2, 1);
+        mAssistIconFiles[i] = mMenuManager->LoadObjFiles(
+            1, assistFileOffset + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+            assistFileOffset + FILE_ASSIST_KIND_ICON_ANIMS_FIRST, assistFileOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
+            assistFileOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, i == 0 ? 2 : -2, 1);
         mMenuManager->SetExtObjAnimation(1, i + 0x1e, mAssistIconFiles[i], 0);
         mMenuManager->SetExtObjVisible(1, i + 0x1e, FALSE);
     }
@@ -127,11 +129,14 @@ void CMultiPlayCaptureInfo::ShowRankPokemon() {
     mMenuManager->SetExtObjVisible(1, CAPTURE_INFO_MENU_POKEMON_ICON_FIRST, TRUE);
     mMenuManager->SetExtObjVisible(1, CAPTURE_INFO_MENU_ASSIST_ICON_FIRST, TRUE);
     iconOffset = pokeParam->mIconNumber << 2;
-    mMenuManager->ReloadObjFiles(1, mIconFiles[0], iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
-                                 iconOffset + 0xe7c, 1);
+    mMenuManager->ReloadObjFiles(1, mIconFiles[0], iconOffset + FILE_POKEMON_ICON_CELLS_FIRST,
+                                 iconOffset + FILE_POKEMON_ICON_ANIMS_FIRST, iconOffset + FILE_POKEMON_ICON_CHARS_FIRST,
+                                 iconOffset + FILE_POKEMON_ICON_PALETTE_FIRST, 1);
     assistOffset = pokeParam->mAssistKind << 2;
-    mMenuManager->ReloadObjFiles(1, mAssistIconFiles[0], assistOffset + 0xe02, assistOffset + 0xe01,
-                                 assistOffset + 0xe03, assistOffset + 0xe04, -2);
+    mMenuManager->ReloadObjFiles(1, mAssistIconFiles[0], assistOffset + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+                                 assistOffset + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
+                                 assistOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
+                                 assistOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, -2);
     mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_POKEMON_NAME_LABEL_FIRST,
                                  mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber), 3, 1, 1,
                                  0, TRUE);
@@ -178,11 +183,15 @@ void CMultiPlayCaptureInfo::ShowCatches() {
                 mMenuManager->SetExtObjVisible(1, row + 0x15, TRUE);
                 mMenuManager->SetExtObjVisible(1, row + 0x1e, TRUE);
                 iconOffset = pokeParam->mIconNumber * 0x4;
-                mMenuManager->ReloadObjFiles(1, mIconFiles[row], iconOffset + 0xe7a, iconOffset + 0xe79,
-                                             iconOffset + 0xe7b, iconOffset + 0xe7c, 1);
+                mMenuManager->ReloadObjFiles(1, mIconFiles[row], iconOffset + FILE_POKEMON_ICON_CELLS_FIRST,
+                                             iconOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
+                                             iconOffset + FILE_POKEMON_ICON_CHARS_FIRST,
+                                             iconOffset + FILE_POKEMON_ICON_PALETTE_FIRST, 1);
                 assistOffset = pokeParam->mAssistKind << 2;
-                mMenuManager->ReloadObjFiles(1, mAssistIconFiles[row], assistOffset + 0xe02, assistOffset + 0xe01,
-                                             assistOffset + 0xe03, assistOffset + 0xe04, -2);
+                mMenuManager->ReloadObjFiles(1, mAssistIconFiles[row], assistOffset + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+                                             assistOffset + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
+                                             assistOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
+                                             assistOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, -2);
                 mMenuManager->PrintLabelText(
                     1, row + 3, mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber), 3, 1, 1,
                     0, TRUE);

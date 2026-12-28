@@ -256,8 +256,8 @@ BOOL CMultiPlayMenuScene::IsSeqPlaying(s32 seqIndex) {
     return mSoundManager->IsSeqPlaying(seqIndex);
 }
 
-void CMultiPlayMenuScene::StopSeq(s32 seqIndex) {
-    mSoundManager->StopSeq(seqIndex);
+void CMultiPlayMenuScene::StopSeq(s32 fadeFrames) {
+    mSoundManager->StopSeq(fadeFrames);
 }
 
 void CMultiPlayMenuScene::LoadSoundGroup(s32 groupId) {

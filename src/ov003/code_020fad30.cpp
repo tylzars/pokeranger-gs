@@ -1,6 +1,7 @@
 #include "ov003/code_020fa7c8.h"
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_021198c8.h"
+#include "message_files.h"
 
 CCaptureLoseState gCaptureLoseState;
 
@@ -58,7 +59,7 @@ BOOL CCaptureLoseState::ProcMain(CCaptureContext *context, s32 frames, CCaptureC
 }
 
 void CCaptureLoseState::Leave(CCaptureContext *context) {
-    gMessageFiles.Unload(0x10000e9);
+    gMessageFiles.Unload(MESSAGE_FILE_CAPTURE_RESULT);
 }
 
 void CCaptureLoseState::Draw() {}

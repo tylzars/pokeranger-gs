@@ -548,7 +548,7 @@ void CReleaseScene::CreateUiActors() {
     for (markIndex = 8; markIndex < 0x10; markIndex++) {
         mActors[markIndex].mSlotActor->Disable();
     }
-    mActorData[9] = FindOrLoadActorData(0x100016e, 0xffff);
+    mActorData[9] = FindOrLoadActorData(FILE_RELEASE_BUTTON_ACTOR, 0xffff);
     CreateUiActor(9, 0x10, 0, 0x1f);
     mActors[16].mSlotActor->Disable();
     mActorData[10] = FindOrLoadActorData(FILE_RELEASE_COUNT_ACTOR, 0xffff);

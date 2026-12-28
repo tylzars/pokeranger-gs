@@ -3,6 +3,7 @@
 #include "code_020792f0.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "game_files.h"
 
 s32 gUnusedComboCounterValue;
 
@@ -31,7 +32,7 @@ void CaptureComboCounter::Init() {
     numbers = mNumbers;
     do {
         numbers->Init(2);
-        numbers->Load(0x1000160, dataManage, 0);
+        numbers->Load(FILE_CAPTURE_LOOP_NUMBER_ACTOR, dataManage, 0);
         numbers->SetSortKey(0x8a8);
         numbers->SetPosition(0, 0x2000, 0xd);
         numbers++;
@@ -40,8 +41,8 @@ void CaptureComboCounter::Init() {
     mNumbers[1].SetPolygonId(0x28, TRUE);
     mNumbers[2].SetPolygonId(0x28, TRUE);
     mNumbers[2].SetSolidColor(0x7fff);
-    actorData =
-        dataManage->FindData(0x1000160, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
+    actorData = dataManage->FindData(FILE_CAPTURE_LOOP_NUMBER_ACTOR, -1,
+                                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (actorData != NULL) {
         mSymbolActor.SetData(actorData, 0);
         symbolActor = &mSymbolActor;

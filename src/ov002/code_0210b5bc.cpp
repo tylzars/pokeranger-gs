@@ -6,7 +6,7 @@
 #include "actor_anims.h"
 
 CCommuPlayer::CCommuPlayer() {
-    EnableFootSteps(0x1cc, 0x18);
+    EnableFootSteps(SE_FLD_STEP_01, 0x18);
     mFieldFlags |= FIELD_ACTOR_FIXED_FOOT_SOUND;
     mTextPrimitive.Init();
 }

@@ -270,15 +270,19 @@ void CMultiPlayTradeScene::LoadIconObjects() {
     s32 assistOffset;
 
     for (i = 0, j = 0; i < 8; i++) {
-        mIconFiles[i] = mMenuManager.LoadObjFiles(0, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
+        mIconFiles[i] =
+            mMenuManager.LoadObjFiles(0, j + FILE_POKEMON_ICON_CELLS_FIRST, j + FILE_POKEMON_ICON_ANIMS_FIRST,
+                                      j + FILE_POKEMON_ICON_CHARS_FIRST, j + FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
         mMenuManager.SetExtObjAnimation(0, i + TRADE_MENU_CATCH_ICON_FIRST, mIconFiles[i], 0);
         mMenuManager.SetExtObjVisible(0, i + TRADE_MENU_CATCH_ICON_FIRST, FALSE);
         mMenuManager.EnableExtObjBlend(0, i + TRADE_MENU_CATCH_ICON_FIRST);
         j += 4;
     }
     for (k = 0, assistOffset = 0; k < 8; k++) {
-        mAssistIconFiles[k] = mMenuManager.LoadObjFiles(0, assistOffset + 0xe02, assistOffset + 0xe01,
-                                                        assistOffset + 0xe03, assistOffset + 0xe04, k == 0 ? 2 : -2, 1);
+        mAssistIconFiles[k] = mMenuManager.LoadObjFiles(
+            0, assistOffset + FILE_ASSIST_KIND_ICON_CELLS_FIRST, assistOffset + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
+            assistOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST, assistOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST,
+            k == 0 ? 2 : -2, 1);
         mMenuManager.SetExtObjAnimation(0, k + TRADE_MENU_ASSIST_ICON_FIRST, mAssistIconFiles[k], 0);
         mMenuManager.SetExtObjVisible(0, k + TRADE_MENU_ASSIST_ICON_FIRST, FALSE);
         mMenuManager.EnableExtObjBlend(0, k + TRADE_MENU_ASSIST_ICON_FIRST);
@@ -348,11 +352,14 @@ void CMultiPlayTradeScene::ShowCatches() {
         mMenuManager.SetExtObjVisible(0, i + TRADE_MENU_CATCH_ICON_FIRST, TRUE);
         mMenuManager.SetExtObjVisible(0, i + TRADE_MENU_ASSIST_ICON_FIRST, TRUE);
         s32 iconOffset = pokeParam->mIconNumber << 2;
-        mMenuManager.ReloadObjFiles(0, mIconFiles[i], iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
-                                    iconOffset + 0xe7c, 1);
+        mMenuManager.ReloadObjFiles(
+            0, mIconFiles[i], iconOffset + FILE_POKEMON_ICON_CELLS_FIRST, iconOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
+            iconOffset + FILE_POKEMON_ICON_CHARS_FIRST, iconOffset + FILE_POKEMON_ICON_PALETTE_FIRST, 1);
         s32 assistOffset = pokeParam->mAssistKind << 2;
-        mMenuManager.ReloadObjFiles(0, mAssistIconFiles[i], assistOffset + 0xe02, assistOffset + 0xe01,
-                                    assistOffset + 0xe03, assistOffset + 0xe04, -2);
+        mMenuManager.ReloadObjFiles(0, mAssistIconFiles[i], assistOffset + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+                                    assistOffset + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
+                                    assistOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
+                                    assistOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, -2);
         mMenuManager.PrintLabelText(0, i + TRADE_MENU_CATCH_NAME_LABEL_FIRST,
                                     mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber),
                                     mLabelPositions[j], mLabelPositions[j + 1], 1, 1, TRUE);

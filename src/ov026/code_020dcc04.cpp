@@ -184,7 +184,8 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
         mMemberActors[i]->SetPositionXY(memberX[i] << 12, 0x30000);
         mMemberActors[i]->mDrawImp.mPaletteNumber = mMemberAids[i];
     }
-    mTargetIconFiles = mMenuManager.LoadObjFiles(0, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
+    mTargetIconFiles = mMenuManager.LoadObjFiles(0, FILE_POKEMON_ICON_CELLS_FIRST, FILE_POKEMON_ICON_ANIMS_FIRST,
+                                                 FILE_POKEMON_ICON_CHARS_FIRST, FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
     mMenuManager.SetExtObjAnimation(0, QUEST_START_MENU_TARGET_POKEMON_ICON, mTargetIconFiles, 0);
     BuildTargetText(targetText, mTargetKind, mTargetPokemonId, mTargetCount);
     mMenuManager.ClearLabel(0, QUEST_START_MENU_TARGET_LABEL, 0);
@@ -367,8 +368,9 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
         mMenuManager.SetExtObjVisible(0, QUEST_START_MENU_TARGET_POKEMON_ICON, TRUE);
         mMenuManager.SetButtonVisible(0, QUEST_START_MENU_TARGET_ICON_MARK, TRUE);
         iconOffset = gPokeParamTable.GetEntry(pokemonId)->mIconNumber << 2;
-        mMenuManager.ReloadObjFiles(0, mTargetIconFiles, iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
-                                    iconOffset + 0xe7c, 1);
+        mMenuManager.ReloadObjFiles(
+            0, mTargetIconFiles, iconOffset + FILE_POKEMON_ICON_CELLS_FIRST, iconOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
+            iconOffset + FILE_POKEMON_ICON_CHARS_FIRST, iconOffset + FILE_POKEMON_ICON_PALETTE_FIRST, 1);
     }
     switch (gSaveData.GetLanguage()) {
         case 0:

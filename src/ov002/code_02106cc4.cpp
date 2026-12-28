@@ -297,8 +297,9 @@ void CFieldUpperNormal::LoadIconFiles() {
     if (sex) {
         sex = 1;
     }
-    mPlayerIconFiles = mMenuManager.LoadObjFiles(1, (sex << 2) + 0xd8e, (sex << 2) + 0xd8d, (sex << 2) + 0xd8f,
-                                                 (sex << 2) + 0xd90, 1, 1);
+    mPlayerIconFiles = mMenuManager.LoadObjFiles(
+        1, (sex << 2) + FILE_PLAYER_ICON_CELLS_FIRST, (sex << 2) + FILE_PLAYER_ICON_ANIMS_FIRST,
+        (sex << 2) + FILE_PLAYER_ICON_CHARS_FIRST, (sex << 2) + FILE_PLAYER_ICON_PALETTE_FIRST, 1, 1);
     LoadPartyIconFiles();
 }
 
@@ -351,17 +352,19 @@ void CFieldUpperNormal::LoadPartyIconFiles() {
         PokeParam *param = (paramTable->GetEntry(saveData->GetPartyPokemonId(i, -1)));
         if (param) {
             s32 iconFileOffset = param->mIconNumber * 0x4;
-            mPartyIconFiles[i] = mMenuManager.LoadObjFiles(1, iconFileOffset + 0xe7a, iconFileOffset + 0xe79,
-                                                           iconFileOffset + 0xe7b, iconFileOffset + 0xe7c, 1, 1);
+            mPartyIconFiles[i] = mMenuManager.LoadObjFiles(
+                1, iconFileOffset + FILE_POKEMON_ICON_CELLS_FIRST, iconFileOffset + FILE_POKEMON_ICON_ANIMS_FIRST,
+                iconFileOffset + FILE_POKEMON_ICON_CHARS_FIRST, iconFileOffset + FILE_POKEMON_ICON_PALETTE_FIRST, 1, 1);
         }
     }
     s32 paletteSpec = 3;
     s32 j;
     for (j = 0; j < saveData->GetPartyCount(-1); j++) {
         s32 moveFileOffset = (paramTable->GetEntry(saveData->GetPartyPokemonId(j, -1)))->mFieldMoveKind * 0x4;
-        mFieldMoveIconFiles[j] =
-            mMenuManager.LoadObjFiles(1, moveFileOffset + 0xe4a, moveFileOffset + 0xe49, moveFileOffset + 0xe4b,
-                                      moveFileOffset + 0xe4c, paletteSpec, 1);
+        mFieldMoveIconFiles[j] = mMenuManager.LoadObjFiles(
+            1, moveFileOffset + FILE_FIELD_MOVE_ICON_CELLS_FIRST, moveFileOffset + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
+            moveFileOffset + FILE_FIELD_MOVE_ICON_CHARS_FIRST, moveFileOffset + FILE_FIELD_MOVE_ICON_PALETTE_FIRST,
+            paletteSpec, 1);
         paletteSpec = -3;
     }
     for (; j < 7; j++) {

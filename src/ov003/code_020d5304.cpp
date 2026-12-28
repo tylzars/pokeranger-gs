@@ -20,11 +20,11 @@ void BonusPointsDisplay::Load() {
     ActorData *symbolData;
 
     mNumber.SetDigitCount(3);
-    mNumber.TryFinishLoad(0x18f9, &gCaptureActorDataManage, 0x65);
+    mNumber.TryFinishLoad(FILE_CAPTURE_NUMBER_ACTOR, &gCaptureActorDataManage, 0x65);
     mNumber.SetPaletteNumber(1);
     mNumber.SetSortKey(0x1001);
     backData = gCaptureActorDataManage.FindData(
-        0x1000163, 1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
+        FILE_BONUS_POINTS_BACK_ACTOR, 1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (backData) {
         mBackActor.SetData(backData, 0);
         mBackActor.mUsesFixedSortKey = TRUE;
