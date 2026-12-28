@@ -5,22 +5,22 @@
 BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin) {
     switch (origin) {
         case FS_SEEK_FROM_START:
-            offset += p_file->mProp.w.mUnk_04;
+            offset += p_file->mProp.file.mStart;
             break;
         case FS_SEEK_FROM_CURRENT:
             offset += p_file->mPosition;
             break;
         case FS_SEEK_FROM_END:
-            offset += p_file->mProp.w.mUnk_08;
+            offset += p_file->mProp.file.mEnd;
             break;
         default:
             return FALSE;
     }
-    if (offset < (int) p_file->mProp.w.mUnk_04) {
-        offset = p_file->mProp.w.mUnk_04;
+    if (offset < (int) p_file->mProp.file.mStart) {
+        offset = p_file->mProp.file.mStart;
     }
-    if (offset > (int) p_file->mProp.w.mUnk_08) {
-        offset = p_file->mProp.w.mUnk_08;
+    if (offset > (int) p_file->mProp.file.mEnd) {
+        offset = p_file->mProp.file.mEnd;
     }
     p_file->mPosition = offset;
     return TRUE;

@@ -131,9 +131,9 @@ void FSi_SeekDirDirect(FSFile *dir, u32 id) {
 // File read command: advances FSFile position and calls FSArchive.mRead.
 FSResult FSi_ReadFileCommand(FSFile *p_file) {
     u32 pos = p_file->mPosition;
-    u32 len = p_file->mArg.p.mUnk_08;
+    u32 len = p_file->mArg.transfer.mLength;
     FSArchive *arc = p_file->mArc;
-    void *dst = p_file->mArg.p.mUnk_00;
+    void *dst = p_file->mArg.transfer.mBuffer;
     p_file->mPosition = pos + len;
     return arc->mRead(arc, dst, pos, len);
 }
@@ -141,9 +141,9 @@ FSResult FSi_ReadFileCommand(FSFile *p_file) {
 // File write command: advances FSFile position and calls FSArchive.mWrite.
 FSResult FSi_WriteFileCommand(FSFile *p_file) {
     u32 pos = p_file->mPosition;
-    u32 len = p_file->mArg.p.mUnk_08;
+    u32 len = p_file->mArg.transfer.mLength;
     FSArchive *arc = p_file->mArc;
-    const void *src = p_file->mArg.p.mUnk_00;
+    const void *src = p_file->mArg.transfer.mBuffer;
     p_file->mPosition = pos + len;
     return arc->mWrite(arc, src, pos, len);
 }
@@ -296,7 +296,7 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
         dir = p_file->mProp.h.mOwnId;
         target = FS_NO_DIR;
     } else {
-        target = p_file->mProp.w.mUnk_00;
+        target = p_file->mProp.file.mFileId;
         if (p_file->mArg.b.mTotalLen != 0) {
             dir = p_file->mArg.b.mDirId;
         } else {
@@ -444,17 +444,17 @@ FSResult FSi_OpenFileFastCommand(FSFile *file) {
     if (result != ARCHIVE_RESULT_SUCCESS) {
         return result;
     }
-    file->mArg.w.mUnk_00 = entry.mTop;
-    file->mArg.w.mUnk_04 = entry.mBottom;
-    file->mArg.w.mUnk_08 = index;
+    file->mArg.range.mStart = entry.mTop;
+    file->mArg.range.mEnd = entry.mBottom;
+    file->mArg.range.mFileId = index;
     return FSi_TranslateCommand(file, ARCHIVE_COMMAND_OPEN_BY_RANGE);
 }
 
 // Open command by byte range: sets the file range and position.
 FSResult FSi_OpenFileDirectCommand(FSFile *p_file) {
-    p_file->mProp.w.mUnk_04 = p_file->mArg.w.mUnk_00;
-    p_file->mPosition = p_file->mArg.w.mUnk_00;
-    p_file->mProp.w.mUnk_08 = p_file->mArg.w.mUnk_04;
-    p_file->mProp.w.mUnk_00 = p_file->mArg.w.mUnk_08;
+    p_file->mProp.file.mStart = p_file->mArg.range.mStart;
+    p_file->mPosition = p_file->mArg.range.mStart;
+    p_file->mProp.file.mEnd = p_file->mArg.range.mEnd;
+    p_file->mProp.file.mFileId = p_file->mArg.range.mFileId;
     return ARCHIVE_RESULT_SUCCESS;
 }

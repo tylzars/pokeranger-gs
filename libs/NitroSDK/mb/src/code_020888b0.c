@@ -42,7 +42,7 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
         writePos += 0x160;
         remaining -= 0x160;
         if (file != NULL) {
-            basePosition = file->mPosition - file->mProp.w.mUnk_04;
+            basePosition = file->mPosition - file->mProp.file.mStart;
             if (FS_ReadFile(file, buffer, 0x160) < 0x160) {
                 remaining = 0;
             }
@@ -61,7 +61,7 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
             FS_InitFile(&openedFile);
             FS_OpenFileDirect(&openedFile, FS_FindArchive(gSegmentRomArchiveName, 3), 0, romSize + 0x88, -1);
             file = &openedFile;
-            basePosition = openedFile.mPosition - openedFile.mProp.w.mUnk_04;
+            basePosition = openedFile.mPosition - openedFile.mProp.file.mStart;
             MI_CpuCopy8(systemHeader, buffer, 0x160);
             buffer->mRomCtrl |= 0x406000;
         }
@@ -100,13 +100,13 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
         } else {
             offsetTable = writePos;
             offsetTable[0] = 0;
-            offsetTable[1] = buffer->mMainRomOffset + (basePosition + file->mProp.w.mUnk_04);
-            offsetTable[2] = buffer->mSubRomOffset + (basePosition + file->mProp.w.mUnk_04);
+            offsetTable[1] = buffer->mMainRomOffset + (basePosition + file->mProp.file.mStart);
+            offsetTable[2] = buffer->mSubRomOffset + (basePosition + file->mProp.file.mStart);
             writePos += 16;
             remaining -= 16;
         }
         if (remaining >= buffer->mMainRamRange[1] + buffer->mSubRamRange[1]) {
-            u32 fileStart = file->mProp.w.mUnk_04;
+            u32 fileStart = file->mProp.file.mStart;
 
             FS_SeekFile(file, offsetTable[1] - fileStart, FS_SEEK_FROM_START);
             FS_ReadFile(file, writePos, buffer->mMainRamRange[1]);
@@ -121,7 +121,7 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
             u32 mainOffset;
             u32 fileStart;
 
-            fileStart = file->mProp.w.mUnk_04;
+            fileStart = file->mProp.file.mStart;
             mainOffset = offsetTable[1];
             FS_SeekFile(file, mainOffset - fileStart, FS_SEEK_FROM_START);
             FS_ReadFile(file, writePos, 0x4400);

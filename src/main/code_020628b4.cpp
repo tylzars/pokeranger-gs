@@ -194,7 +194,7 @@ BOOL ReadChapterExFile(s32 buffer, s32 fileIndex, void *archiveData) {
         ArchiveUnload((FSArchive *) (buffer + 0x4008));
         return FALSE;
     }
-    readSize = FS_ReadFile(&file, (void *) buffer, file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+    readSize = FS_ReadFile(&file, (void *) buffer, file.mProp.file.mEnd - file.mProp.file.mStart);
     ArchiveUnload((FSArchive *) (buffer + 0x4008));
     return readSize >= 0;
 }

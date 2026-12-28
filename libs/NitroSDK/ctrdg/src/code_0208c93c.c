@@ -12,7 +12,7 @@ void CTRDGi_InitTaskThread(CTRDGTaskWork *work) {
     if (gCtrdgGlobal.work == 0) {
         gCtrdgGlobal.work = work;
         CTRDGi_InitTaskInfo(&work->mTask);
-        CTRDGi_InitTaskInfo(gCtrdgGlobal.mTask);
+        CTRDGi_InitTaskInfo(&gCtrdgGlobal.mTask);
         work->mCurrentTask = 0;
         OS_CreateThread(&work->mThread, (void *) CTRDGi_TaskThread, work, gCtrdgThreadStack + 0x400, 0x400, 0x14);
         OS_WakeupThreadDirect(&work->mThread);
@@ -20,8 +20,8 @@ void CTRDGi_InitTaskThread(CTRDGTaskWork *work) {
     OS_RestoreInterrupts(enabled);
 }
 
-void CTRDGi_InitTaskInfo(void *task) {
-    MI_CpuFill8(task, 0, 0x24);
+void CTRDGi_InitTaskInfo(CTRDGTask *task) {
+    MI_CpuFill8(task, 0, sizeof(*task));
 }
 
 void CTRDGi_TaskThread(void *arg) {
@@ -43,7 +43,7 @@ void CTRDGi_TaskThread(void *arg) {
         }
         enabled = OS_DisableInterrupts();
         cb = task.cb;
-        gCtrdgGlobal.mUnk_26 = 0;
+        gCtrdgGlobal.mTask.mUnk_22 = 0;
         if (cb) {
             cb(&task);
         }

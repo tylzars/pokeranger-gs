@@ -80,28 +80,28 @@ void QueueLoadCommand(s32 status, s32 channelCount, void *buffers[], u32 length,
 }
 
 void SwitchToNextStrm(NNSSndStrmPlayer *player) {
-    struct NextStrmParam current;
+    struct CurrentStrmParam current;
     struct NextStrmParam next;
-    s32 *info;
+    StrmInfo *info;
     u8 format;
     u16 sampleRate;
 
-    current.mUnk_00 = player->mPlayerNo;
-    current.mUnk_04 = player->mStrmNo;
-    next.mUnk_00 = player->mStrmNo;
-    next.mUnk_04 = 0;
+    current.mPlayerNo = player->mPlayerNo;
+    current.mStrmNo = player->mStrmNo;
+    next.mStrmNo = player->mStrmNo;
+    next.mOffsetMs = 0;
     if (!player->mNextStrmCallback(0, &current, &next, player->mNextStrmArg)) {
         return;
     }
-    info = (s32 *) GetStrmInfo(next.mUnk_00);
+    info = GetStrmInfo(next.mStrmNo);
     if (!info) {
         return;
     }
     format = player->mSampleFormat;
     sampleRate = player->mSampleRate;
     player->mCloseFunc(player);
-    SetStrmSourceFuncs(player, *info);
-    if (!player->mOpenFunc(player, *info)) {
+    SetStrmSourceFuncs(player, info->mFileId);
+    if (!player->mOpenFunc(player, info->mFileId)) {
         return;
     }
     if (sampleRate != player->mSampleRate) {
@@ -113,8 +113,8 @@ void SwitchToNextStrm(NNSSndStrmPlayer *player) {
     if (format && !player->mSampleFormat) {
         return;
     }
-    player->mStrmNo = next.mUnk_00;
-    player->mPlayPosition = (u64) player->mSampleRate * next.mUnk_04 / 1000;
+    player->mStrmNo = next.mStrmNo;
+    player->mPlayPosition = (u64) player->mSampleRate * next.mOffsetMs / 1000;
     if (player->mPlayPosition != 0 && player->mSampleFormat == STRM_SAMPLE_4BIT) {
         player->mSkipPending = TRUE;
     } else {

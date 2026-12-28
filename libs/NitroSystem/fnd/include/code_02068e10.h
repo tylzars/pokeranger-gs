@@ -26,17 +26,26 @@ typedef struct FSFileID {
 } FSFileID;
 
 // A 12-byte area that FSFile.mProp, FSFile.mArg and the lookups through FSFile.mResult read in a different layout for
-// each command: h directory position, d file id, e directory entry, b path buffer, w three words, p pointer and two
-// sizes or positions.
+// each command: file an open file, range the part of the archive to open, transfer a read or a write, d file id,
+// h directory position, e directory entry, b path buffer.
 typedef union FileCommandData {
     struct {
-        /* 00 */ u32 mUnk_00;
-        /* 04 */ u32 mUnk_04;
-        /* 08 */ u32 mUnk_08;
-    } w;
+        /* 00 */ u32 mFileId;
+        /* 04 */ u32 mStart;
+        /* 08 */ u32 mEnd;
+    } file;
+    struct {
+        /* 00 */ u32 mStart;
+        /* 04 */ u32 mEnd;
+        /* 08 */ u32 mFileId;
+    } range;
+    struct {
+        /* 00 */ void *mBuffer;
+        /* 04 */ u32 mRequestedLength;
+        /* 08 */ u32 mLength;
+    } transfer;
     struct {
         /* 00 */ FSFileID mId;
-        /* 08 */ u32 mUnk_08;
     } d;
     struct {
         /* 00 */ FSArchive *mArc;
@@ -47,7 +56,6 @@ typedef union FileCommandData {
     struct {
         /* 00 */ struct FSDirEntry *mEntry;
         /* 04 */ u32 mSkipString;
-        /* 08 */ u32 mUnk_08;
     } e;
     struct {
         /* 00 */ u8 *mBuf;
@@ -55,11 +63,6 @@ typedef union FileCommandData {
         /* 08 */ u16 mTotalLen;
         /* 0a */ u16 mDirId;
     } b;
-    struct {
-        /* 00 */ void *mUnk_00;
-        /* 04 */ s32 mUnk_04;
-        /* 08 */ s32 mUnk_08;
-    } p;
 } FileCommandData;
 
 typedef struct FSFileLink {

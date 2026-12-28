@@ -12,7 +12,7 @@ u32 MB_GetSegmentLength(FSFile *file) {
     hdr = 0;
     length = 0;
     if (file != 0) {
-        off = file->mPosition - file->mProp.w.mUnk_04;
+        off = file->mPosition - file->mProp.file.mStart;
         if ((u32) FS_ReadFile(file, &buf, 96) >= 96) {
             hdr = &buf;
         }

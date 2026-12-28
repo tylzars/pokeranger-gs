@@ -31,14 +31,14 @@ _ZN16CDictionaryScene11LoadPictureEi kind:function(arm,size=0x78) addr:0x020d29c
 _ZN16CDictionaryScene12DrawCaptionsEv kind:function(arm,size=0xa4) addr:0x020d2a44
 _ZN16CDictionaryScene10AddCaptionEiiPKcii kind:function(arm,size=0x290) addr:0x020d2ae8
 _ZTI16CDictionaryScene kind:data(any) addr:0x020d2d80 weak
-__FUNCTION__$4194 kind:data(byte[13]) addr:0x020d2d8c local
+__FUNCTION__$4195 kind:data(byte[13]) addr:0x020d2d8c local
 _ZTS16CDictionaryScene kind:data(byte[19]) addr:0x020d2d9c weak
 _ZTV16CDictionaryScene kind:data(any) addr:0x020d2db0
 gPrevButtonPageRanges kind:data(any) addr:0x020d2df0
 gPrevPageRanges kind:data(any) addr:0x020d2fe0
 gFirstPageRanges kind:data(any) addr:0x020d31d0
 gOpenPageRanges kind:data(any) addr:0x020d33c0
-gUnusedPageRanges$4539 kind:data(any) addr:0x020d35b0 local
+gUnusedPageRanges$4540 kind:data(any) addr:0x020d35b0 local
 gNextPageRanges kind:data(any) addr:0x020d37a0
 gLastPageRanges kind:data(any) addr:0x020d3990
 gViewPageRanges kind:data(any) addr:0x020d3b80
@@ -46,5 +46,5 @@ gPrevPagePictureIds kind:data(any) addr:0x020d3d70
 gOpenPagePictureIds kind:data(any) addr:0x020d3fd4
 gNextPagePictureIds kind:data(any) addr:0x020d4238
 gPictureCaptions kind:data(any) addr:0x020d449c
-@4922 kind:data(any) addr:0x020d4920 local
-@5180 kind:data(byte[3]) addr:0x020d4934 local
+@4923 kind:data(any) addr:0x020d4920 local
+@5181 kind:data(byte[3]) addr:0x020d4934 local

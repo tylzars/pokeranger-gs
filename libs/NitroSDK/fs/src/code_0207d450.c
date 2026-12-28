@@ -12,9 +12,9 @@ BOOL FS_ConvertPathToFileID(FSFileID *fileID, const char *path) {
 
 s32 FS_OpenFileDirect(FSFile *file, FSArchive *archive, s32 imageTop, s32 imageBottom, s32 fileIndex) {
     file->mArc = archive;
-    file->mArg.w.mUnk_08 = fileIndex;
-    file->mArg.w.mUnk_00 = imageTop;
-    file->mArg.w.mUnk_04 = imageBottom;
+    file->mArg.range.mFileId = fileIndex;
+    file->mArg.range.mStart = imageTop;
+    file->mArg.range.mEnd = imageBottom;
     if (FSi_SendCommand(file, ARCHIVE_COMMAND_OPEN_BY_RANGE) == 0) {
         return 0;
     }

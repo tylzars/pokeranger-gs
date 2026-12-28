@@ -34,7 +34,7 @@ struct AvalancheSetup {
     /* 50 */ CTexture *mTextures[4];
     /* 60 */ struct TexturePalette *mTexturePalettes[4];
     /* 70 */ u8 pad_70[0x4];
-    /* 74 */ s32 mUnk_74 __attribute__((aligned(4)));
+    /* 74 */ u8 pad_74[0x4];
 };
 
 // The block of CEnvEffectStorm.

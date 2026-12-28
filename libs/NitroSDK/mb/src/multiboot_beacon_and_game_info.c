@@ -45,7 +45,7 @@ u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge) {
     if (FS_OpenFile(&file, path) == 0) {
         return 0;
     }
-    if (iconSize != file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04) {
+    if (iconSize != file.mProp.file.mEnd - file.mProp.file.mStart) {
         FS_CloseFile(&file);
         return 0;
     }

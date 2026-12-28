@@ -11,9 +11,15 @@ struct ActorAnim {
     /* c */ s32 mCommands;
 };
 
+struct CurrentStrmParam {
+    /* 0 */ s32 mPlayerNo;
+    /* 4 */ s32 mStrmNo;
+};
+
+// The stream to go on with; the callback may change it. The offset is in milliseconds.
 struct NextStrmParam {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
+    /* 0 */ s32 mStrmNo;
+    /* 4 */ u32 mOffsetMs;
 };
 
 // Added to the scales and the acceleration of a ScaleAnimState at every step

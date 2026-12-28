@@ -35,7 +35,7 @@ void InitDwcArchive(void) {
         OS_Terminate();
     }
     gDwcArchive->mLockId = OS_GetLockID();
-    base = file.mProp.w.mUnk_04;
+    base = file.mProp.file.mStart;
     FS_ReadFile(&file, fntRegion, sizeof(fntRegion));
     FS_ReadFile(&file, fatRegion, sizeof(fatRegion));
     FS_CloseFile(&file);

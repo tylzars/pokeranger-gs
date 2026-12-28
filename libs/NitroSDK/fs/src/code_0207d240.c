@@ -78,17 +78,17 @@ BOOL FSi_FindPath(FSFile *p_dir, const u8 *path, FSFileID *fileID, FileCommandDa
 // Reads up to len bytes from the file position; waits for the result unless async is set.
 s32 FSi_ReadFileCore(FSFile *p_file, void *dst, s32 len, BOOL async) {
     u32 start = p_file->mPosition;
-    int remain = p_file->mProp.w.mUnk_08 - start;
+    int remain = p_file->mProp.file.mEnd - start;
     int requested = len;
-    p_file->mArg.p.mUnk_00 = dst;
+    p_file->mArg.transfer.mBuffer = dst;
     if (len > remain) {
         len = remain;
     }
     if (len < 0) {
         len = 0;
     }
-    p_file->mArg.p.mUnk_04 = requested;
-    p_file->mArg.p.mUnk_08 = len;
+    p_file->mArg.transfer.mRequestedLength = requested;
+    p_file->mArg.transfer.mLength = len;
     if (!async) {
         p_file->mStat |= FILE_STAT_SYNC;
     }

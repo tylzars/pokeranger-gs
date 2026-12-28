@@ -23,7 +23,7 @@ void *LoadFile(const u8 *path, u32 *outSize, s32 alignment) {
     if (FS_OpenFile(&file, path) == FALSE) {
         OS_Terminate();
     }
-    size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+    size = file.mProp.file.mEnd - file.mProp.file.mStart;
     if (outSize != NULL) {
         *outSize = size;
     }

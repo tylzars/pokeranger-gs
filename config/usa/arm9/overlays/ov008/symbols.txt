@@ -35,14 +35,14 @@ _ZN13CBrowserScene21DrawFieldMoveViewTextEv kind:function(arm,size=0x168) addr:0
 _ZN13CBrowserScene16RefreshMapButtonEv kind:function(arm,size=0x128) addr:0x020d3e74
 _ZN13CBrowserScene10TryOpenMapEv kind:function(arm,size=0x22c) addr:0x020d3f9c
 _ZN13CBrowserScene18PrintCompleteCountEv kind:function(arm,size=0xdc) addr:0x020d41c8
-@5084 kind:data(any) addr:0x020d42a4 local
-@5086 kind:data(any) addr:0x020d42cc local
-@5058 kind:data(any) addr:0x020d42f4 local
-@5091 kind:data(any) addr:0x020d4320 local
-@5089 kind:data(any) addr:0x020d4368 local
+@5085 kind:data(any) addr:0x020d42a4 local
+@5087 kind:data(any) addr:0x020d42cc local
+@5059 kind:data(any) addr:0x020d42f4 local
+@5092 kind:data(any) addr:0x020d4320 local
+@5090 kind:data(any) addr:0x020d4368 local
 _ZTI13CBrowserScene kind:data(any) addr:0x020d43c0 weak
-__FUNCTION__$4844 kind:data(byte[13]) addr:0x020d43cc local
+__FUNCTION__$4845 kind:data(byte[13]) addr:0x020d43cc local
 _ZTS13CBrowserScene kind:data(any) addr:0x020d43dc weak
 _ZTV13CBrowserScene kind:data(any) addr:0x020d43ec
-@6063 kind:data(byte[17]) addr:0x020d442c local
-@6133 kind:data(byte[5]) addr:0x020d4440 local
+@6064 kind:data(byte[17]) addr:0x020d442c local
+@6134 kind:data(byte[5]) addr:0x020d4440 local
