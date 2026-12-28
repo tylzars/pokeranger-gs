@@ -131,9 +131,9 @@ _ZN24DoubleScreenScriptPlayer6UpdateEv kind:function(arm,size=0x3c) addr:0x020d2
 gDoubleScreenBackgroundScreenSizes kind:data(any) addr:0x020d2634 local
 gDoubleScreenBackgroundSquareSizes kind:data(any) addr:0x020d264c local
 __sinit_code_020d0588.cpp kind:function(arm,size=0xc4) addr:0x020d2664 local
-__sinit_ov025_020d2728 kind:function(arm,size=0x60) addr:0x020d2728
+__sinit_code_020d0d88.cpp kind:function(arm,size=0x60) addr:0x020d2728 local
 .p__sinit_code_020d0588.cpp kind:data(word) addr:0x020d2788 local
-.p__sinit_ov025_020d2728 kind:data(word) addr:0x020d278c
+.p__sinit_code_020d0d88.cpp kind:data(word) addr:0x020d278c local
 _ZTI18CDoubleScreenScene kind:data(any) addr:0x020d27a0 weak
 __FUNCTION__$4180 kind:data(byte[13]) addr:0x020d27ac local
 __FUNCTION__$4188 kind:data(any) addr:0x020d27bc local

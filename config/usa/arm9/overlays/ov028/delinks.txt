@@ -99,6 +99,7 @@ src/ov028/code_020d8864.cpp:
 
 // provisional: file name and boundaries
 src/ov028/code_020d8c10.cpp:
+    complete
     .text       start:0x020d8c10 end:0x020d8e68
     .init       start:0x020dcc2c end:0x020dcc58
     .ctor       start:0x020dcd9c end:0x020dcda0
