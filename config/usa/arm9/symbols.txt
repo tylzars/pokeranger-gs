@@ -4799,8 +4799,8 @@ gMessageIconSpaces kind:data(any) addr:0x02096b60
 @3052 kind:data(any) addr:0x02096b7c local
 gBgVramTransferTypes kind:data(any) addr:0x02096bac
 gBgControlOffsets kind:data(any) addr:0x02096c0c
-@3645 kind:data(any) addr:0x02096c28 local
-@3418 kind:data(any) addr:0x02096c40 local
+@3647 kind:data(any) addr:0x02096c28 local
+@3420 kind:data(any) addr:0x02096c40 local
 gEffectParts06 kind:data(any) addr:0x02096c58
 gTextureGroupFileIds kind:data(byte[10]) addr:0x02096c60
 gEffectParts04 kind:data(any) addr:0x02096c6a
@@ -5154,8 +5154,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@5966 kind:data(byte[17]) addr:0x020a2a98 local
-@6053 kind:data(any) addr:0x020a2aac local
+@5968 kind:data(byte[17]) addr:0x020a2a98 local
+@6055 kind:data(any) addr:0x020a2aac local
 gLocalizedObjSourceIds kind:data(any) addr:0x020a2ab8
 gLocalizedBgSourceIds kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5170,14 +5170,14 @@ _ZTV10CMenuLabel kind:data(any) addr:0x020a2dfc
 _ZTI11CMenuExtObj kind:data(any) addr:0x020a2e28 weak
 _ZTS11CMenuExtObj kind:data(byte[14]) addr:0x020a2e34 weak
 _ZTV11CMenuExtObj kind:data(any) addr:0x020a2e44
-__FUNCTION__$3342 kind:data(byte[5]) addr:0x020a2e70 local
-__FUNCTION__$3618 kind:data(byte[11]) addr:0x020a2e78 local
-__FUNCTION__$3371 kind:data(byte[13]) addr:0x020a2e84 local
-__FUNCTION__$3631 kind:data(byte[15]) addr:0x020a2e94 local
-__FUNCTION__$3787 kind:data(byte[15]) addr:0x020a2ea4 local
-__FUNCTION__$3763 kind:data(any) addr:0x020a2eb4 local
-__FUNCTION__$3775 kind:data(byte[18]) addr:0x020a2ec4 local
-@4116 kind:data(byte[18]) addr:0x020a2ed8 local
+__FUNCTION__$3344 kind:data(byte[5]) addr:0x020a2e70 local
+__FUNCTION__$3620 kind:data(byte[11]) addr:0x020a2e78 local
+__FUNCTION__$3373 kind:data(byte[13]) addr:0x020a2e84 local
+__FUNCTION__$3633 kind:data(byte[15]) addr:0x020a2e94 local
+__FUNCTION__$3789 kind:data(byte[15]) addr:0x020a2ea4 local
+__FUNCTION__$3765 kind:data(any) addr:0x020a2eb4 local
+__FUNCTION__$3777 kind:data(byte[18]) addr:0x020a2ec4 local
+@4118 kind:data(byte[18]) addr:0x020a2ed8 local
 gLoadPatNameString kind:data(any) addr:0x020a2eec
 gLoadPatternsString kind:data(byte[13]) addr:0x020a2ef8
 gPatternsFileName kind:data(any) addr:0x020a2f08
@@ -5814,7 +5814,7 @@ gPowerManage kind:bss(size=0x10) addr:0x020aa6f8
 gPaletteFiles kind:bss(size=0x3c) addr:0x020aa714
 gFonts kind:bss addr:0x020aa750
 @2394 kind:bss(size=0xc) addr:0x020aa758 local
-@2445 kind:bss addr:0x020aa764 local
+@2451 kind:bss addr:0x020aa764 local
 gMessageFiles kind:bss(size=0x30) addr:0x020aa770
 gDisplaySystem kind:bss addr:0x020aa7a0
 @2345 kind:bss(size=0xc) addr:0x020aa7a4 local
@@ -5841,7 +5841,7 @@ gGameSystem kind:bss(size=0x9800) addr:0x020ab588
 gSceneCallbacks kind:bss addr:0x020b4d88
 gSceneHeapCallbackPtr kind:bss addr:0x020b4d90
 gSceneCreatorPtr kind:bss addr:0x020b4d94
-@3659 kind:bss addr:0x020b4d98 local
+@3661 kind:bss addr:0x020b4d98 local
 gMessageWindow kind:bss(size=0x13b4) addr:0x020b4da4
 gSignThreadArg kind:bss(size=0x8) addr:0x020b6158
 gUnusedScriptData kind:bss addr:0x020b6160
@@ -5926,7 +5926,7 @@ gCommuAreaChoiceTable kind:bss(size=0x1c) addr:0x020bcf0c
 gCommuQuestTable kind:bss(size=0x1c) addr:0x020bcf34
 @2503 kind:bss addr:0x020bcf50 local
 gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
-@4383 kind:bss addr:0x020bcf78 local
+@4385 kind:bss addr:0x020bcf78 local
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2064 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac

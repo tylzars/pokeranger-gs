@@ -195,6 +195,7 @@ struct MorphState {
 #define PRIM_TRI_STATE_FADED_OUT 5
 #define PRIM_TRI_STATE_FADE_IN_HOLD 6
 #define PRIM_TRI_STATE_FADING_OUT 7
+#define PRIM_TRI_STATE_MORPHING 8
 
 class CEnvEffectPrimTri : public CEnvEffectBase {
 public:

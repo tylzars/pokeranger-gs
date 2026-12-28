@@ -159,7 +159,7 @@ void CFieldTargetObjectSpout::AddEffect(s32 duration) {
     variant = mPlacementValue4;
     switch (variant) {
         case SPOUT_KIND_STEAM:
-            mSeqArcIndex = 0x1e2;
+            mSeqArcIndex = SE_FLD_STEAM;
             params.mEffectId = ENV_EFFECT_SPOUT_STEAM;
             break;
         case SPOUT_KIND_SILENT:
@@ -167,7 +167,7 @@ void CFieldTargetObjectSpout::AddEffect(s32 duration) {
             params.mEffectId = ENV_EFFECT_SPOUT_SILENT;
             break;
         case SPOUT_KIND_STEAM_STRONG:
-            mSeqArcIndex = 0x1e2;
+            mSeqArcIndex = SE_FLD_STEAM;
             params.mEffectId = ENV_EFFECT_SPOUT_STEAM_STRONG;
             break;
     }

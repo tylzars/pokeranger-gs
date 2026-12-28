@@ -36,7 +36,7 @@ void CSignMemoInputState::Enter(CSignMemoContext *context) {
     mSignStatus = SIGN_STATUS_STOPPED;
     mPrevSignStatus = SIGN_STATUS_STOPPED;
     mPokemonActorData = NULL;
-    mCaptureBank = 3;
+    mCaptureBank = SIGN_CAPTURE_BLOCK_VRAM_D;
     context->mShowsLowerHalf = FALSE;
     context->mFlags &= ~SIGN_MEMO_FLAG_DUAL_CAPTURE;
     mSignRecognizer = new SignRecognizer();

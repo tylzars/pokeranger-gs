@@ -714,7 +714,7 @@ void RangerNetWireless::UpdateBroadcastChooseState() {
                 mMissionFlags[j] = -1;
             }
             if (mMissionIndex < 0) {
-                mMissionIndex = 0xb;
+                mMissionIndex = RANGER_NET_MISSION_OTHER;
             }
             mMissionFlags[mMissionIndex] = 1;
             mScene->RequestAction(RANGER_NET_ACTION_SHOW_BEACON_MISSION, FALSE);

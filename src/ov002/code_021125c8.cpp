@@ -38,7 +38,8 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
     CCommuContext *commuContext = (CCommuContext *) context;
 
     commuContext->GetPlayer(-1)->GetPosition();
-    if (mState >= 2 && mState < COMMU_EVENT_STATE_WAIT_FADE_OUT && mScriptRunner.ExecInstructions(0xfffff) == 2) {
+    if (mState >= 2 && mState < COMMU_EVENT_STATE_WAIT_FADE_OUT &&
+        mScriptRunner.ExecInstructions(0xfffff) == SCRIPT_RUN_ENDED) {
         if (mState != COMMU_EVENT_STATE_TO_CAPTURE) {
             mState = COMMU_EVENT_STATE_FINISH;
         }

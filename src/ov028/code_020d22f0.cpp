@@ -16,6 +16,7 @@
 #include "sound_ids.h"
 #include "code_02079d64.h"
 #include "message_files.h"
+#include "main/scene_ids.h"
 
 CDemoContext *gCurrentDemoContext;
 CDemoContext gDemoContextObject;
@@ -37,7 +38,7 @@ void CDemoContext::Init() {
     mActorDataManage.Init(0x20);
     mTextureDataManage.Init(0x10);
     mObjectManage->InitActors(DEMO_OBJECT_COUNT);
-    mNextSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
     mFlags = 0;
     mNoInputFrames = 0;
     mEnableFlags = DEMO_ENABLE_OBJECTS;

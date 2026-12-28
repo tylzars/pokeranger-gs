@@ -507,7 +507,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     GetStateActor(1)->mUsesFixedSortKey = TRUE;
     GetStateActor(1)->mFixedSortKey = 0x201;
     GetStateActor(1)->SetPositionXY(0xa8000, 0x88000);
-    GetStateActor(1)->SetSolidColor(0x7fff);
+    GetStateActor(1)->SetSolidColor(COLOR15_WHITE);
     if (context->IsCaptureUndersea() != 0) {
         idOrCount = !gSaveData.GetPlayerSex() ? FILE_CAPTURE_BEFORE_UNDERSEA_BOY_ACTOR
                                               : FILE_CAPTURE_BEFORE_UNDERSEA_GIRL_ACTOR;

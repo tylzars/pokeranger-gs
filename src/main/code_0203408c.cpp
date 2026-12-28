@@ -15,18 +15,18 @@ void CEnvEffectFilter::Setup(void *data) {
     mState = setup->mState;
     mEffectId = setup->mEffectId;
     state = mState;
-    if (state == 1) {
+    if (state == FILTER_STATE_FADING_IN) {
         InitAlphaRamp(&gFilterFadeInRamp, &mAlphaRamp);
         mMaterial.mColor = 0;
         mMaterial.mAlpha = 1;
-    } else if (state == 3) {
+    } else if (state == FILTER_STATE_PULSING) {
         InitAlphaRamp(&gFilterPulseRamp, &mAlphaRamp);
         mMaterial.mColor = 0x109f;
         mMaterial.mAlpha = 1;
-    } else if (state == 4) {
+    } else if (state == FILTER_STATE_STATIC_RED) {
         mMaterial.mColor = 0x211f;
         mMaterial.mAlpha = setup->mAlpha;
-    } else if (state == 7) {
+    } else if (state == FILTER_STATE_SLOW_FADING_IN) {
         InitAlphaRamp(&gFilterSlowFadeInRamp, &mAlphaRamp);
         mMaterial.mColor = setup->mColor;
         mMaterial.mAlpha = setup->mAlpha;
@@ -54,12 +54,13 @@ void CEnvEffectFilter::Advance() {
     s32 state;
 
     state = mState;
-    if (state == 1 || state == 3 || state == 7 || state == 2) {
+    if (state == FILTER_STATE_FADING_IN || state == FILTER_STATE_PULSING || state == FILTER_STATE_SLOW_FADING_IN ||
+        state == FILTER_STATE_STOPPING) {
         CEnvEffectBase::SetVisible(TRUE, -1);
         mAlphaRamp.Advance(0);
         mMaterial.mAlpha = mAlphaRamp.mAlpha;
         BuildMaterial(&mMaterial);
-        if (mState == 2 && mMaterial.mAlpha <= 1) {
+        if (mState == FILTER_STATE_STOPPING && mMaterial.mAlpha <= 1) {
             mIsDone = TRUE;
         }
     }
@@ -68,7 +69,7 @@ void CEnvEffectFilter::Advance() {
 
 void CEnvEffectFilter::Stop() {
     InitAlphaRamp(&gFilterStopRamp, &mAlphaRamp);
-    mState = 2;
+    mState = FILTER_STATE_STOPPING;
 }
 
 void CEnvEffectFilter::FadeOut(s32 frameCount) {

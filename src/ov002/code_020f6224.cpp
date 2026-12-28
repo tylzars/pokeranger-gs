@@ -9,6 +9,7 @@
 #include "ov002/code_020f88ac.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "sound_ids.h"
 
 void ResetActorDataLoader(struct ActorDataAsyncLoad *loader) {
     loader->mState = ACTOR_LOAD_IDLE;
@@ -73,7 +74,7 @@ BOOL ActorDataAsyncLoad::UpdateLoad() {
 CFieldActor::CFieldActor() {
     mFieldFlags = 0;
     mUsesAngleSnap = TRUE;
-    mBaseColor = 0x7fff;
+    mBaseColor = COLOR15_WHITE;
     mIcon.Setup(&gFieldStationedActorDataManage, this, 0, 0, 0x20000);
     mFootStepSeqArc = 0;
     mFootStepInterval = 0x18;
@@ -113,7 +114,7 @@ void CFieldActor::Reset() {
     CActor::Reset();
     mUsesAngleSnap = TRUE;
     mFieldFlags = 0;
-    mBaseColor = 0x7fff;
+    mBaseColor = COLOR15_WHITE;
     mFootStepSeqArc = 0;
     mFootStepInterval = 0x18;
     mFootStepEffectIdOffset = 0;
@@ -416,7 +417,7 @@ void CFieldActor::EnableFootSteps(s32 seqArcIndex, s32 interval) {
 
 void CFieldActor::DisableFootSteps() {
     mFieldFlags = mFieldFlags & ~FIELD_ACTOR_FOOTSTEPS;
-    mFootStepSeqArc = 0x1cc;
+    mFootStepSeqArc = SE_FLD_STEP_01;
     mFootStepInterval = 0x18;
 }
 

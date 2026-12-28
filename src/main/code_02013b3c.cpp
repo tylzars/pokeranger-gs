@@ -27,6 +27,7 @@
 #include "code_0207638c.h"
 #include "code_02079c48.h"
 #include "code_020697b0.h"
+#include "vram_transfer_queue.h"
 
 // HeightMotion kinds, the low bits of mFlags
 #define HEIGHT_MOTION_JUMP 0x1
@@ -780,7 +781,7 @@ void CLargeBmpMapBase::LoadBlock(s32 column, s32 rowIndex, u8 **buffer, BOOL isD
                 if (isDirect) {
                     GX_LoadTex(data, dest, 0x200);
                 } else {
-                    NNS_GfdRegisterNewVramTransferTask(0, dest, data, 0x200);
+                    NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE, dest, data, 0x200);
                 }
                 bits[slot >> 5] |= 1 << (slot & 0x1f);
                 LargeBmpMapObject *entry = &mObjects[slot];
@@ -804,7 +805,8 @@ void CLargeBmpMapBase::LoadBlock(s32 column, s32 rowIndex, u8 **buffer, BOOL isD
             if (isDirect) {
                 GX_LoadTex(head->mPixels + src, mTexAddress + dest, bytes);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0, mTexAddress + dest, head->mPixels + src, bytes);
+                NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE, mTexAddress + dest, head->mPixels + src,
+                                                   bytes);
             }
             u32 byteIndex = k * 2 + i + 4;
             mPlane.SetTilePalette(x * mTileRows + y, mPlttAddress + (head->bytes[byteIndex] << 5),

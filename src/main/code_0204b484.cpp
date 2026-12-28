@@ -298,12 +298,12 @@ void CommuAreaMap::Setup(s32 questId, s32 variant, u16 *customAreas) {
         mAreas[i].mScreenFileId = gCommuAreaFiles[k - 1].mScreenFileId;
         mAreas[i].mPlacementFileNumber -= 0x1e1b;
     }
-    mStartArea = 0xff;
-    mStartIndex = 0xff;
-    mGoalArea = 0xff;
-    mGoalIndex = 0xff;
-    mLockedExitArea = 0xff;
-    mLockedExitIndex = 0xff;
+    mStartArea = COMMU_AREA_NONE;
+    mStartIndex = COMMU_AREA_INDEX_NONE;
+    mGoalArea = COMMU_AREA_NONE;
+    mGoalIndex = COMMU_AREA_INDEX_NONE;
+    mLockedExitArea = COMMU_AREA_NONE;
+    mLockedExitIndex = COMMU_AREA_INDEX_NONE;
     for (i = 0; i < mAreaCount; i++) {
         for (j = 0; j < 9; j++) {
             if (GetExits(i, -1)[j].mTargetArea == COMMU_EXIT_START) {

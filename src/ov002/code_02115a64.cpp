@@ -11,7 +11,7 @@ CCommuWaitingRoomState::CCommuWaitingRoomState() {
     mUnused88 = 0;
     mUnused8C = 0;
     mIsExiting = FALSE;
-    mExitSceneId = -2;
+    mExitSceneId = SCENE_ID_NONE;
 }
 
 void CCommuWaitingRoomState::Proc(CFieldContext *context, s32 frames) {

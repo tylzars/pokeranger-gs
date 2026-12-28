@@ -268,7 +268,7 @@ s32 CBossProduceScene::Update() {
             }
         }
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CBossProduceScene::Draw() {

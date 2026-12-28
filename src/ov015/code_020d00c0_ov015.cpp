@@ -228,7 +228,7 @@ s32 CQuestScene::Update() {
     if (mState == QUEST_SCENE_STATE_FADE_IN) {
         if (gScreenFaders.IsFading(0) != FALSE) {
             mMenuManager.Update(FIXED12_UNIT);
-            return -2;
+            return SCENE_ID_NONE;
         }
         mState = QUEST_SCENE_STATE_INPUT;
         mMenuManager.SetScrollListEnabled(TRUE);
@@ -236,7 +236,7 @@ s32 CQuestScene::Update() {
     if (mNeedsListRebuild == TRUE) {
         RebuildList();
         mNeedsListRebuild = FALSE;
-        return -2;
+        return SCENE_ID_NONE;
     }
     mMenuManager.Update(FIXED12_UNIT);
     UpdateScrollRows();
@@ -245,14 +245,14 @@ s32 CQuestScene::Update() {
         quest = mListedQuests[mMenuManager.GetScrollSelectedIndex()];
         if (mSelectedQuest != quest) {
             SelectQuest(quest);
-            return -2;
+            return SCENE_ID_NONE;
         }
     } else if (isPending == TRUE) {
         ReloadQuest();
     }
     if (mState == QUEST_SCENE_STATE_INPUT) {
         if (mMenuManager.IsScreenMoving(0) == TRUE) {
-            return -2;
+            return SCENE_ID_NONE;
         }
         buttonId = mMenuManager.GetPressedButtonId(1);
         switch (buttonId) {
@@ -260,21 +260,21 @@ s32 CQuestScene::Update() {
                 if (mListKind != QUEST_LIST_ALL) {
                     mListKind = QUEST_LIST_ALL;
                     RequestListRebuild();
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case QUEST_LOWER_MENU_ACCEPTED_BUTTON:
                 if (mListKind != QUEST_LIST_ONGOING) {
                     mListKind = QUEST_LIST_ONGOING;
                     RequestListRebuild();
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case QUEST_LOWER_MENU_CLEARED_BUTTON:
                 if (mListKind != QUEST_LIST_DONE) {
                     mListKind = QUEST_LIST_DONE;
                     RequestListRebuild();
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case QUEST_LOWER_MENU_CLOSE_BUTTON:
@@ -284,7 +284,7 @@ s32 CQuestScene::Update() {
                 gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mState = QUEST_SCENE_STATE_FADE_OUT;
                 mMenuManager.SetScrollListEnabled(FALSE);
-                return -2;
+                return SCENE_ID_NONE;
         }
         pressed = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (pressed & PAD_KEY_B) != 0) {
@@ -294,7 +294,7 @@ s32 CQuestScene::Update() {
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = QUEST_SCENE_STATE_FADE_OUT;
             mMenuManager.SetScrollListEnabled(FALSE);
-            return -2;
+            return SCENE_ID_NONE;
         }
         if ((u16) (pressed & PAD_KEY_L) != 0) {
             kind = mListKind;
@@ -304,7 +304,7 @@ s32 CQuestScene::Update() {
                 mListKind = kind - 1;
             }
             RequestListRebuild();
-            return -2;
+            return SCENE_ID_NONE;
         }
         if ((u16) (pressed & PAD_KEY_R) != 0) {
             currentKind = mListKind;
@@ -314,14 +314,14 @@ s32 CQuestScene::Update() {
                 mListKind = currentKind + 1;
             }
             RequestListRebuild();
-            return -2;
+            return SCENE_ID_NONE;
         }
     }
     if (mState == QUEST_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
         gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_QUEST);
         return SCENE_ID_FIELD_MENU;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CQuestScene::Draw() {

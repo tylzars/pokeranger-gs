@@ -9,7 +9,7 @@
 void CCapturePokemonHPBar::SetBar(s32 x, s32 y, s32 ratio, u16 color) {
     u32 unused1;
 
-    if (mBarKind >= 3) {
+    if (mBarKind >= CAPTURE_HP_BAR_KIND_FIRST_LARGE) {
         mX = x;
         mY = y - 0x2000;
     } else {
@@ -177,7 +177,7 @@ void CapturePokemonHPDisplay::SetupActors() {
     s32 i;
 
     manage = &gCaptureActorDataManage;
-    if (mBarKind < 3) {
+    if (mBarKind < CAPTURE_HP_BAR_KIND_FIRST_LARGE) {
         mBackActor.SetData(manage->FindData(FILE_CAPTURE_HP_BAR_ACTOR, 7,
                                             ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
                            NULL);
@@ -192,7 +192,7 @@ void CapturePokemonHPDisplay::SetupActors() {
         largeActor = &mBackActor;
         largeActor->Enable();
         largeAnimActor = &mBackActor;
-        largeAnimActor->SetAnim(1 << mBarKind - 3, 1);
+        largeAnimActor->SetAnim(1 << mBarKind - CAPTURE_HP_BAR_KIND_FIRST_LARGE, 1);
     }
     mBackActor.mUsesFixedSortKey = TRUE;
     mBackActor.mFixedSortKey = 0x849;
@@ -264,7 +264,7 @@ void CapturePokemonHPDisplay::DrawBar() {
 void CapturePokemonHPDisplay::SetPosition(s32 x, s32 y) {
     s32 barY;
 
-    if (mBarKind < 3) {
+    if (mBarKind < CAPTURE_HP_BAR_KIND_FIRST_LARGE) {
         barY = y + 0x8000;
         mBarX = x;
     } else {

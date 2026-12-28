@@ -10,7 +10,7 @@ void UncompStream::Start(FSFile *file, s32 compression, void *dest, s32 chunkSiz
     mDest = dest;
     mChunkSize = chunkSize;
     FS_ReadFile(mFile, &mHeader, 4);
-    type = mHeaderWord & 0xf0;
+    type = mHeaderWord & COMPRESSION_TYPE_MASK;
     mCompressionType = type;
     switch (type) {
         case COMPRESSION_TYPE_LZ:

@@ -30,7 +30,7 @@ CCommuField *gCommuField;
 OSThread gCommuThread;
 
 CCommuScene::CCommuScene() {
-    mNextSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
     gCommuField = NULL;
     mCaptureScene = NULL;
     mWaitingRoom = NULL;
@@ -160,16 +160,16 @@ s32 CCommuScene::Update() {
     gCommuData.mRunsActScripts = FALSE;
     updateManager->Update();
     requestedScene = mNextSceneId;
-    if (requestedScene == -4) {
+    if (requestedScene == SCENE_ID_FINISHED) {
         endManager = gCommuDataManager;
         if (endManager->IsIdle() == 0) {
-            return -2;
+            return SCENE_ID_NONE;
         }
         mSceneManage.ReleaseScene();
         WriteQuestResult();
         return SCENE_ID_MULTI_PLAY_TO_FIELD;
     }
-    if (UpdateSysMode(requestedScene) != -2) {
+    if (UpdateSysMode(requestedScene) != SCENE_ID_NONE) {
         mSceneManage.ReleaseScene();
         return SCENE_ID_FIELD;
     }
@@ -184,7 +184,7 @@ s32 CCommuScene::Update() {
             SetRequest(COMMU_REQUEST_NONE, 0);
         }
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CCommuScene::BuildSendPacket() {}
@@ -205,15 +205,15 @@ s32 CCommuScene::UpdateSceneChange() {
     if (pendingScene && pendingScene->mIsLoaded == FALSE) {
         mIsSceneLoading = TRUE;
         mSceneManage.LoadScene();
-        return -2;
+        return SCENE_ID_NONE;
     }
     requestedScene = mNextSceneId;
-    if (requestedScene != -2 && requestedScene != -1) {
+    if (requestedScene != SCENE_ID_NONE && requestedScene != SCENE_ID_UNSET) {
         gCommuField = NULL;
         mCaptureScene = NULL;
         mWaitingRoom = NULL;
         sceneId = mNextSceneId;
-        if (sceneId != -3) {
+        if (sceneId != SCENE_ID_PREVIOUS) {
             mSceneManage.ChangeScene(sceneId);
             changedId = mNextSceneId;
             newScene = mSceneManage.mScene;
@@ -278,15 +278,15 @@ s32 CCommuScene::UpdateSceneChange() {
                     manager->Disconnect();
                 }
                 mSceneManage.ReleaseScene();
-                mNextSceneId = -4;
+                mNextSceneId = SCENE_ID_FINISHED;
                 break;
         }
-        return -2;
+        return SCENE_ID_NONE;
     done:
-        mNextSceneId = -2;
-        return -2;
+        mNextSceneId = SCENE_ID_NONE;
+        return SCENE_ID_NONE;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CCommuScene::Draw() {
@@ -349,7 +349,7 @@ void CCommuScene::UpdateWaitingRoom() {
     mNextSceneId = mSceneManage.Update();
     if (mNextSceneId != SCENE_ID_COMMU_AREA_CHANGE) {
         if (mNextSceneId == SCENE_ID_COMMU_WAITING_ROOM) {
-            mNextSceneId = -3;
+            mNextSceneId = SCENE_ID_PREVIOUS;
         }
         return;
     }
@@ -421,7 +421,7 @@ void CCommuScene::UpdateQuestDisconnect(s32 unused) {
             sceneId = scene->GetSceneId();
             if (sceneId == SCENE_ID_COMMU_CAPTURE) {
                 requestedScene = mNextSceneId;
-                if (requestedScene == -2) {
+                if (requestedScene == SCENE_ID_NONE) {
                     gCommuData.mCaptureCount++;
                 }
             }
@@ -527,10 +527,10 @@ void CCommuScene::UpdateLeaderSelect() {
                 mNextSceneId = result;
             }
             break;
-        case -3:
+        case SCENE_ID_PREVIOUS:
             OpenFirstScene();
             break;
-        case -4:
+        case SCENE_ID_FINISHED:
             selectScene = (CMultiPlayQuestSelectScene *) mSceneManage.mScene;
             if (!selectScene) {
                 OpenFirstScene();
@@ -574,13 +574,13 @@ void CCommuScene::UpdateMemberSelect() {
     }
     selectScene->UpdateHostList(&hostList);
     switch (mSceneManage.Update()) {
-        case -3:
+        case SCENE_ID_PREVIOUS:
             if (gCommuData.mUseWireless != 0) {
                 gCommuDataManager->Disconnect();
             }
             OpenFirstScene();
             break;
-        case -4: {
+        case SCENE_ID_FINISHED: {
             CMultiPlayQuestSelectMemberScene *chosenScene = (CMultiPlayQuestSelectMemberScene *) mSceneManage.mScene;
             if (chosenScene == NULL) {
                 OpenFirstScene();
@@ -613,8 +613,8 @@ s32 CCommuScene::UpdateMenu() {
     switch (result) {
         default:
             return result;
-        case -3:
-            return -3;
+        case SCENE_ID_PREVIOUS:
+            return SCENE_ID_PREVIOUS;
         case SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK:
             ResetCommuData();
             mNextSceneId = result;
@@ -626,7 +626,7 @@ s32 CCommuScene::UpdateMenu() {
             StartMemberSelect();
             break;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 BOOL CCommuScene::TryStartExit() {
@@ -682,7 +682,7 @@ s32 CCommuScene::UpdateSysMode(s32 nextSceneId) {
     s32 sysMode;
 
     sysMode = mSysMode;
-    result = -2;
+    result = SCENE_ID_NONE;
     switch (sysMode) {
         case COMMU_SYS_MODE_MENU:
             result = UpdateMenu();
@@ -875,7 +875,7 @@ void CCommuScene::OpenFirstScene() {
             loadingUpper = gCommuFieldUpper;
         } while (loadingUpper->Load() == 0);
     }
-    mNextSceneId = -2;
+    mNextSceneId = SCENE_ID_NONE;
     SetSysMode(COMMU_SYS_MODE_QUEST);
 }
 

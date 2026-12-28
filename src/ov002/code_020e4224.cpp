@@ -218,31 +218,31 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             goal.mY = y;
             goal.mX = x;
             mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
-            mSideIndex = 0;
+            mSideIndex = TELEPORT_SIDE_DOWN_RIGHT;
             if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                 goal = *context->GetPlayer(-1)->GetPosition();
                 goal.mX -= 0x18000;
                 goal.mY += 0x10000;
                 mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
-                mSideIndex = 1;
+                mSideIndex = TELEPORT_SIDE_DOWN_LEFT;
                 if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                     goal = *context->GetPlayer(-1)->GetPosition();
                     goal.mX += 0x18000;
                     goal.mY -= 0x10000;
                     mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
-                    mSideIndex = 2;
+                    mSideIndex = TELEPORT_SIDE_UP_RIGHT;
                     if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                         goal = *context->GetPlayer(-1)->GetPosition();
                         goal.mX -= 0x18000;
                         goal.mY -= 0x10000;
                         mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
-                        mSideIndex = 3;
+                        mSideIndex = TELEPORT_SIDE_UP_LEFT;
                         if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                             goal = *context->GetPlayer(-1)->GetPosition();
                             goal.mX += 0x18000;
                             goal.mY += 0x10000;
                             mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
-                            mSideIndex = 0;
+                            mSideIndex = TELEPORT_SIDE_DOWN_RIGHT;
                         }
                     }
                 }
@@ -337,31 +337,31 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             startPosition.mY = y;
             startPosition.mX = x;
             mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
-            mSideIndex = 0;
+            mSideIndex = TELEPORT_SIDE_DOWN_RIGHT;
             if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                 startPosition = *context->GetPlayer(-1)->GetPosition();
                 startPosition.mX -= 0x18000;
                 startPosition.mY += 0x10000;
                 mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
-                mSideIndex = 1;
+                mSideIndex = TELEPORT_SIDE_DOWN_LEFT;
                 if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                     startPosition = *context->GetPlayer(-1)->GetPosition();
                     startPosition.mX += 0x18000;
                     startPosition.mY -= 0x10000;
                     mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
-                    mSideIndex = 2;
+                    mSideIndex = TELEPORT_SIDE_UP_RIGHT;
                     if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                         startPosition = *context->GetPlayer(-1)->GetPosition();
                         startPosition.mX -= 0x18000;
                         startPosition.mY -= 0x10000;
                         mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
-                        mSideIndex = 3;
+                        mSideIndex = TELEPORT_SIDE_UP_LEFT;
                         if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                             startPosition = *context->GetPlayer(-1)->GetPosition();
                             startPosition.mX += 0x18000;
                             startPosition.mY += 0x10000;
                             mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
-                            mSideIndex = 0;
+                            mSideIndex = TELEPORT_SIDE_DOWN_RIGHT;
                         }
                     }
                 }

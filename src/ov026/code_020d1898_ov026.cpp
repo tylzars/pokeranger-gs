@@ -33,7 +33,7 @@ void TwoButtonPrompt::Update() {
         case TWO_BUTTON_STATE_INPUT: {
             CPadKey *padKey = gKeyInput.GetPadKey();
             CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
-            if (mTouchedIndex == 3) {
+            if (mTouchedIndex == TWO_BUTTON_TOUCHED_NONE) {
                 if (padKey->GetPressedKeys(PAD_KEY_A)) {
                     Choose(TRUE);
                 } else if (padKey->GetPressedKeys(PAD_KEY_B)) {
@@ -44,22 +44,23 @@ void TwoButtonPrompt::Update() {
                     if (mFirstButtonRect.ContainsPoint(touchX, touchY)) {
                         mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId,
                                                          LEVEL_UP_MENU_ANIM_YES_BUTTON_PRESSED);
-                        mTouchedIndex = 0;
+                        mTouchedIndex = TWO_BUTTON_TOUCHED_FIRST;
                     } else if (mSecondButtonRect.ContainsPoint(touchX, touchY)) {
                         mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId,
                                                          LEVEL_UP_MENU_ANIM_NO_BUTTON_PRESSED);
-                        mTouchedIndex = 1;
+                        mTouchedIndex = TWO_BUTTON_TOUCHED_SECOND;
                     }
                 }
             } else if (touchPanel->mDown == 0) {
                 s32 touchY = touchPanel->mY;
                 s32 touchX = touchPanel->mX;
-                if (mTouchedIndex == 0 && mFirstButtonRect.ContainsPoint(touchX, touchY)) {
+                if (mTouchedIndex == TWO_BUTTON_TOUCHED_FIRST && mFirstButtonRect.ContainsPoint(touchX, touchY)) {
                     Choose(TRUE);
-                } else if (mTouchedIndex == 1 && mSecondButtonRect.ContainsPoint(touchX, touchY)) {
+                } else if (mTouchedIndex == TWO_BUTTON_TOUCHED_SECOND &&
+                           mSecondButtonRect.ContainsPoint(touchX, touchY)) {
                     Choose(FALSE);
                 } else {
-                    mTouchedIndex = 3;
+                    mTouchedIndex = TWO_BUTTON_TOUCHED_NONE;
                     mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, LEVEL_UP_MENU_ANIM_YES_BUTTON_RELEASED);
                     mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_RELEASED);
                 }

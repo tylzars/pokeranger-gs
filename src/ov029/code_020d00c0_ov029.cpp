@@ -283,7 +283,7 @@ s32 CMultiPlayToFieldScene::Update() {
             }
             break;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CMultiPlayToFieldScene::Draw() {

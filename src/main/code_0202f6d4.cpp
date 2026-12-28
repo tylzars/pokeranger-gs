@@ -282,7 +282,7 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
                 mTexOffsetT -= 0x200000;
             }
             if (mEffectId == ENV_EFFECT_THUNDER_STRIKE || mEffectId == ENV_EFFECT_THUNDER_UNDERLAY) {
-                mQuad.mFlipFlags = mCounter & 2;
+                mQuad.mFlipFlags = mCounter & ENV_QUAD_FLIP_S;
             }
         }
         if (mEffectId != ENV_EFFECT_MAP_PAIR_STRETCHED && mEffectId != ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
@@ -292,7 +292,7 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
             mRotationAngle = mRotationAngle + mRotationPerFrame;
         }
         if (mEffectId == ENV_EFFECT_FLARE_GLOW_SPINNING || mEffectId == ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING) {
-            mQuad.mFlipFlags = mCounter & 6;
+            mQuad.mFlipFlags = mCounter & (ENV_QUAD_FLIP_S | ENV_QUAD_FLIP_T);
         }
         mCounter++;
         i++;

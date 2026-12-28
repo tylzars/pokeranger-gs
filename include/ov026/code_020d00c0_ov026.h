@@ -173,6 +173,10 @@ public:
 #define TWO_BUTTON_STATE_INPUT 3
 #define TWO_BUTTON_STATE_CHOSEN 4
 #define TWO_BUTTON_STATE_CLOSING 5
+// mTouchedIndex of the two button choice: the button the stylus went down on
+#define TWO_BUTTON_TOUCHED_FIRST 0
+#define TWO_BUTTON_TOUCHED_SECOND 1
+#define TWO_BUTTON_TOUCHED_NONE 3
 // events TwoButtonPrompt passes to its scene
 #define TWO_BUTTON_EVENT_FIRST_CHOSEN 0
 #define TWO_BUTTON_EVENT_SECOND_CHOSEN 1

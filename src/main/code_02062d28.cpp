@@ -9,7 +9,7 @@ CTutorialManage gTutorialManage;
 
 CTutorialManage::CTutorialManage()
     : mTouchEmulation(0), mFlags(0), mUnused24(-1), mActorDataManage(NULL), mCharVramOffset(0), mPaletteVramOffset(0),
-      mMessageFileCount(0), mLoadingMessageFile(NULL), mScriptResult(0x10) {}
+      mMessageFileCount(0), mLoadingMessageFile(NULL), mScriptResult(SCRIPT_RUN_WAITING) {}
 
 TutorialFileSlot::TutorialFileSlot() {}
 
@@ -82,7 +82,7 @@ s32 CTutorialManage::UpdateScript() {
     }
     result = mScriptRunner.ExecInstructions(0xfffff);
     mScriptResult = result;
-    if (result == 2) {
+    if (result == SCRIPT_RUN_ENDED) {
         result = mFlags & ~TUTORIAL_FLAG_RUNS_SCRIPT;
         mFlags = result;
     }

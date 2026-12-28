@@ -111,7 +111,7 @@ void CCommuPlayer::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
 void CCommuPlayer::ResetColorAndTimers() {
     mMoveStateTimer = 0;
     mInvincibleTimer = 0;
-    SetColor(0x7fff);
+    SetColor(COLOR15_WHITE);
     mAlpha = 0x1f;
     ClearSolidColor();
 }
@@ -162,7 +162,7 @@ void CCommuPlayer::ResetMoveState() {
 
     player->mMoveStateTimer = 0;
     player->mInvincibleTimer = 0;
-    player->SetColor(0x7fff);
+    player->SetColor(COLOR15_WHITE);
     player->mAlpha = 0x1f;
     player->mIcon.Hide();
     player->ClearSolidColor();

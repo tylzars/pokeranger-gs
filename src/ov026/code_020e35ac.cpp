@@ -17,6 +17,7 @@
 #include "menu_anims.h"
 #include "message_ids.h"
 #include "text_colors.h"
+#include "main/scene_ids.h"
 
 #define TRADE_CURSOR_LAST_CATCH 0xa
 #define TRADE_CURSOR_SEND 0xb
@@ -591,7 +592,7 @@ BOOL CMultiPlayTradeScene::UpdateSync() {
         if (*syncSteps == COMMU_SYNC_STEP_FINISH) {
             syncSteps[commuDataManager->GetAid()] = COMMU_SYNC_STEP_FINISH_ACK;
             gCommuData.mQuestState = COMMU_QUEST_STATE_ENDED;
-            RequestScene(-3);
+            RequestScene(SCENE_ID_PREVIOUS);
             PrintCancelFinishLabel();
             return TRUE;
         }
@@ -622,7 +623,7 @@ BOOL CMultiPlayTradeScene::UpdateSync() {
                 }
             }
             if (memberAid >= 4) {
-                RequestScene(-3);
+                RequestScene(SCENE_ID_PREVIOUS);
                 PrintCancelFinishLabel();
                 return TRUE;
             }

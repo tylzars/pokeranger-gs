@@ -3,6 +3,7 @@
 #include "main/code_020096fc.h"
 #include "ov030/code_020d4640_ov030.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 CSignMemoContext gSignMemoContextObject;
 
@@ -13,7 +14,7 @@ void CSignMemoContext::Init() {
     mCamera.mPos.mX = 0x80000;
     mCamera.mPos.mY = 0x60000;
     mActorDataManage.Init(0x10);
-    mNextSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
     mFlags = 0;
     mUnused68 = 3;
     mSignIndex = -1;

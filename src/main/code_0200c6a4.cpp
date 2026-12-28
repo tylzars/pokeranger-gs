@@ -5,6 +5,7 @@
 #include "code_02069274.h"
 #include "code_02076170.h"
 #include "code_0207638c.h"
+#include "vram_transfer_queue.h"
 
 void TexVramManagerWork::NopTexVramManagerWork() {}
 
@@ -57,7 +58,8 @@ void LoadPaletteVram(struct TexturePalette *palette, PlttVramManagerWork *work, 
     if (vramKey != 0) {
         DC_StoreRange(palette->mData, palette->mSize);
         if (useTransferTask != 0) {
-            NNS_GfdRegisterNewVramTransferTask(1, (u16) vramKey << 3, palette->mData, palette->mSize);
+            NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE_PALETTE, (u16) vramKey << 3, palette->mData,
+                                               palette->mSize);
         } else {
             GX_BeginLoadTexPltt();
             GX_LoadTexPltt(palette->mData, (u16) vramKey << 3, palette->mSize);

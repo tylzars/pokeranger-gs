@@ -4,6 +4,7 @@
 #include "code_020792f0.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020697b0.h"
+#include "vram_transfer_queue.h"
 
 void CTextureBase::SetCharData(NNSG2dCharacterData *charData, s32 unused) {
     u8 *size;
@@ -96,7 +97,8 @@ void CTexture::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s
     if (vramKey != 0) {
         DC_StoreRange(texture->mData, texture->mSize);
         if (useTransferTask != 0) {
-            NNS_GfdRegisterNewVramTransferTask(0, (u16) vramKey << 3, texture->mData, texture->mSize);
+            NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE, (u16) vramKey << 3, texture->mData,
+                                               texture->mSize);
         } else {
             GX_BeginLoadTex();
             GX_LoadTex(texture->mData, (u16) vramKey << 3, texture->mSize);
@@ -129,7 +131,7 @@ void CTexture1D::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask,
     if (key != 0) {
         DC_StoreRange(texture->mData, texture->mSize);
         if (useTransferTask != 0) {
-            NNS_GfdRegisterNewVramTransferTask(0, (u16) key << 3, texture->mData, texture->mSize);
+            NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE, (u16) key << 3, texture->mData, texture->mSize);
         } else {
             GX_BeginLoadTex();
             GX_LoadTex(texture->mData, (u16) key << 3, texture->mSize);
@@ -157,5 +159,5 @@ void CTextureVramBlock::SetupVram(struct TexVramManagerWork *work, s32 useTransf
 }
 
 void CTextureVramBlock::TransferToVram(void *data, s32 size, s32 offset) {
-    NNS_GfdRegisterNewVramTransferTask(0, offset + ((u16) mVramKey << 3), data, size);
+    NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE, offset + ((u16) mVramKey << 3), data, size);
 }

@@ -49,6 +49,8 @@ struct PartyAssistMenuItem {
 #define PARTY_MENU_ITEM_MAX 7
 // added to the index of a touched item that still recharges
 #define PARTY_MENU_ITEM_RECHARGING 10
+// PartyAssistMenu.mPartnerItemIndex: no item is the partner's
+#define PARTY_ASSIST_ITEM_NONE 0xff
 struct PartyAssistMenu {
     PartyAssistMenu();
     ~PartyAssistMenu();

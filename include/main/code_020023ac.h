@@ -15,6 +15,8 @@ class CBinaryFileLoadManage;
 #define COMPRESSION_TYPE_LZ 0x10
 #define COMPRESSION_TYPE_HUFFMAN 0x20
 #define COMPRESSION_TYPE_RUN_LENGTH 0x30
+// The bits of the header word that hold the compression type.
+#define COMPRESSION_TYPE_MASK 0xf0
 // UncompStream.mStatus
 #define UNCOMP_STATUS_ERROR 0
 #define UNCOMP_STATUS_READING 1

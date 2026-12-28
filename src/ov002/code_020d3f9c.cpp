@@ -26,6 +26,7 @@
 #include "actor_load_flags.h"
 #include "gx_blend_planes.h"
 #include "actor_anims.h"
+#include "main/scene_ids.h"
 
 void CFieldContext::SetFieldContext() {
     gFieldContext = this;
@@ -260,7 +261,7 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     mUpdateFlags = -1;
     mContactPokemon = NULL;
     mColorFilter.mDrawSortKey = -1;
-    mNextSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
     mActiveFlags = -1;
     mIsGameOver = FALSE;
     mMapMessageFileId = FIELD_MAP_FILE_NONE;
@@ -2201,7 +2202,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 s32 loadFlags = 3;
                 s32 bufferAddress;
                 s32 bufferSize;
-                if (mPartyLoadPartnerId == 107) {
+                if (mPartyLoadPartnerId == POKEMON_ID_PICHU) {
                     loadFlags |= 0x1c0000;
                     bufferAddress = GetPartnerActorBuffer();
                     bufferSize = 0xb400;

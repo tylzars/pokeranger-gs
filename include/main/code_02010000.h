@@ -88,8 +88,8 @@ public:
     public:
         CDrawImp(CActor *actor)
             : mActor(actor), mX(0), mY(0), mScaleX(0x1000), mScaleY(0x1000), mAlpha(0x1f), mPaletteNumber(-1), mCell(0),
-              mPlainCell(0), mVramBlock(0), mColor(0x7fff), mOutlineColor(0x7fff), mDrawFlags(0), mOwnsTexture(0),
-              mPolygonId(0) {
+              mPlainCell(0), mVramBlock(0), mColor(COLOR15_WHITE), mOutlineColor(COLOR15_WHITE), mDrawFlags(0),
+              mOwnsTexture(0), mPolygonId(0) {
             mAngle = 0;
             mSin = FX_SinCosTable_[(mAngle >> 4) * 2];
             mCos = FX_SinCosTable_[(mAngle >> 4) * 2 + 1];

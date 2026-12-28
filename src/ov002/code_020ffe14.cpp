@@ -470,7 +470,7 @@ void CFieldPlayer::ResetMoveState() {
     mIsDashing = FALSE;
     mInvincibleTimer = 0;
     mRideActionTimer = 0;
-    SetColor(0x7fff);
+    SetColor(COLOR15_WHITE);
     mAlpha = 0x1f;
     mIcon.Hide();
     ClearSolidColor();
@@ -480,7 +480,7 @@ void CFieldPlayer::ResetMoveState() {
 void CFieldPlayer::ClearInvincibility() {
     mMoveStateTimer = 0;
     mInvincibleTimer = 0;
-    SetColor(0x7fff);
+    SetColor(COLOR15_WHITE);
     mAlpha = 0x1f;
     mIcon.Hide();
     ClearSolidColor();

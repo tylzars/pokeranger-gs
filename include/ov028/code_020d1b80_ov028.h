@@ -9,6 +9,7 @@
 #include "ov028/code_020d2854.h"
 #include "ov028/code_020d4e70.h"
 #include "ov028/code_020dab74.h"
+#include "main/scene_ids.h"
 
 class IDrawableListener;
 class CDemoScene;
@@ -89,8 +90,9 @@ struct DemoCamera {
 class CDemoContext {
 public:
     CDemoContext()
-        : mState(DEMO_STATE_NONE), mNextState(DEMO_STATE_NONE), mFlags(3), mUnusedFlags(0), mNextSceneId(-1),
-          mExitSceneId(-1), mObjectManage(NULL), mMessageFileCount(0), mShowsLowerHalf(FALSE) {}
+        : mState(DEMO_STATE_NONE), mNextState(DEMO_STATE_NONE), mFlags(3), mUnusedFlags(0),
+          mNextSceneId(SCENE_ID_UNSET), mExitSceneId(SCENE_ID_UNSET), mObjectManage(NULL), mMessageFileCount(0),
+          mShowsLowerHalf(FALSE) {}
     virtual CDemoState *GetState(s32 stateId);
     void Init();
     void LoadResources();

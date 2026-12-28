@@ -102,11 +102,11 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
 
     if (mWaitTimer != 0) {
         mWaitTimer--;
-        return 0x10;
+        return SCRIPT_RUN_WAITING;
     }
     while (count-- != 0) {
         if (mCode == NULL) {
-            return 2;
+            return SCRIPT_RUN_ENDED;
         }
         instruction.mWord = *mCode++;
         switch (instruction.mFields.mOpcode) {
@@ -116,19 +116,19 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
                 switch (instruction.mFields.mModifier) {
                     case SCRIPT_CONTROL_WAIT:
                         mWaitTimer = instruction.mFields.mOperand;
-                        return 4;
+                        return SCRIPT_RUN_YIELDED;
                     case SCRIPT_CONTROL_HALT:
-                        return 1;
+                        return SCRIPT_RUN_HALTED;
                     case SCRIPT_CONTROL_RESET:
                         Reset();
                         break;
                     case SCRIPT_CONTROL_WAIT_POPPED:
                         mWaitTimer = *mStackTop++;
-                        return 4;
+                        return SCRIPT_RUN_YIELDED;
                     case SCRIPT_CONTROL_WAIT_IF:
                         if (*mStackTop++) {
                             mWaitTimer = *mStackTop++ - 1;
-                            return 4;
+                            return SCRIPT_RUN_YIELDED;
                         }
                         break;
                 }
@@ -148,13 +148,13 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
                     case SCRIPT_JUMP_IF_TRUE_YIELD:
                         if (*mStackTop++) {
                             mCode += instruction.mFields.mOperand;
-                            return 4;
+                            return SCRIPT_RUN_YIELDED;
                         }
                         break;
                     case SCRIPT_JUMP_IF_FALSE_YIELD:
                         if (!*mStackTop++) {
                             mCode += instruction.mFields.mOperand;
-                            return 4;
+                            return SCRIPT_RUN_YIELDED;
                         }
                         break;
                     case SCRIPT_JUMP_IF_TRUE_KEEP:
@@ -486,13 +486,13 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
                 break;
             default:
                 ReportError("fsc:unknown opcode %x\n", instruction.mWord);
-                return 1;
+                return SCRIPT_RUN_HALTED;
         }
         if ((s32) mStackTop <= (s32) mCallStackTop) {
             ReportError("fsc:stack overflow stacksize=%d\n", mStackSize);
         }
     }
-    return 8;
+    return SCRIPT_RUN_BUSY;
 }
 
 void ScriptRunner::PushCall(struct ScriptBlock *block, s32 code) {

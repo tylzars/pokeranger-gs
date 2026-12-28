@@ -19,6 +19,7 @@
 #include "menu_anims.h"
 #include "message_ids.h"
 #include "text_colors.h"
+#include "main/scene_ids.h"
 
 // CMultiPlayQuestFailureScene::mState
 #define QUEST_FAILURE_STATE_START 0
@@ -387,7 +388,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
                 mSecondMenuManager->SetButtonAnimation(0, QUEST_FAILURE_MEMBER_MENU_BACK_BUTTON,
                                                        QUEST_FAILURE_MEMBER_MENU_ANIM_BUTTON_PRESSED);
                 mSecondMenuManager->SetComponentPosition(0, QUEST_FAILURE_MEMBER_MENU_BACK_LABEL, 0x48, 0xaa);
-                RequestScene(-3);
+                RequestScene(SCENE_ID_PREVIOUS);
             }
             break;
     }

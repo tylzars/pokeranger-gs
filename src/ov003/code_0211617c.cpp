@@ -88,7 +88,7 @@ SkyAreaTrigger::SkyAreaTrigger() {
     mHeight = rect.mHeight;
     mIsEnabled = FALSE;
     mState = SKY_AREA_TRIGGER_STATE_NONE;
-    mScriptResult = 2;
+    mScriptResult = SCRIPT_RUN_ENDED;
     mFlags = 0;
 }
 

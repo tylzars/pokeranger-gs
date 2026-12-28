@@ -346,7 +346,7 @@ s32 CCommuCaptureScene::Update() {
     if (GetCommuDataManagerTwin()->IsDisconnected() != 0) {
         GetCommuDataManagerTwin();
         gCommuData.mExitKind = COMMU_EXIT_KIND_QUEST_LOST;
-        return -2;
+        return SCENE_ID_NONE;
     }
     gCaptureCommandManage->StorePokemonRecords();
     ReceiveHostAndPlayerStates();
@@ -381,7 +381,7 @@ s32 CCommuCaptureScene::Update() {
         area = GetPlayerState(ownAid)->mAreaAndIcons & 0xf;
         GetCommuDataManagerTwin();
         ((s32(*)(s32))(s32) SetRequestArg)(area);
-        sceneId = -2;
+        sceneId = SCENE_ID_NONE;
     }
     if (mFieldUpper) {
         mFieldUpper->Update();

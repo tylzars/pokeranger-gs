@@ -10,6 +10,7 @@
 #include "ov003/code_02114138.h"
 #include "ov003/code_02114dc4.h"
 #include "ov003/code_02118c30.h"
+#include "main/scene_ids.h"
 
 class IDrawableListener;
 struct TexturePaletteView;
@@ -100,8 +101,10 @@ class CSkyContext {
 public:
     void StoreGaugeValue();
     CSkyContext()
-        : mState(SKY_STATE_NONE), mNextState(SKY_STATE_NONE), mFlags(0x4bd), mNextSceneId(-1), mExitSceneId(-1),
-          mMessageFileCount(0), mCaptureContext(NULL) {}
+        : mState(SKY_STATE_NONE), mNextState(SKY_STATE_NONE),
+          mFlags(SKY_CONTEXT_RATI_BUTTON_ENABLED | SKY_CONTEXT_PLAYER_HITTABLE | SKY_CONTEXT_AUTO_ROLL |
+                 SKY_CONTEXT_AUTO_YAW | SKY_CONTEXT_AUTO_PITCH | SKY_CONTEXT_GAUGE_SHOWN | SKY_CONTEXT_PARTS_UPDATE),
+          mNextSceneId(SCENE_ID_UNSET), mExitSceneId(SCENE_ID_UNSET), mMessageFileCount(0), mCaptureContext(NULL) {}
     ~CSkyContext();
     void UpdateShake();
     virtual void Init(class CScene *scene);

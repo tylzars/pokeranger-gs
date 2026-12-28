@@ -49,6 +49,8 @@
 #define BACKUP_STATE_LOAD_DONE 20
 #define BACKUP_STATE_LOAD_FAILED 21
 #define BACKUP_ERROR_DATA_CHECKSUM 11
+// BackupManager.mTableIndex: no table of gBackupRegionTables is chosen.
+#define BACKUP_TABLE_NONE 9
 typedef s32 (*BackupCallback)(...);
 
 class CBackup : public CBackupBase {

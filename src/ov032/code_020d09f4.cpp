@@ -210,7 +210,7 @@ s32 CDownloadMissionEndScene::Update() {
             }
             break;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CDownloadMissionEndScene::Draw() {

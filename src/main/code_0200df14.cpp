@@ -6,7 +6,7 @@ class CUnusedScene : public CScene {
 public:
     virtual ~CUnusedScene() {}
     virtual s32 Update() {
-        return -2;
+        return SCENE_ID_NONE;
     }
     virtual void Draw() {}
     virtual void OnDrawFinished() {}

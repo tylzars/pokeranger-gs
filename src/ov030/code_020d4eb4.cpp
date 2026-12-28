@@ -11,7 +11,7 @@ CSignMemoObject::~CSignMemoObject() {}
 
 void CSignMemoObject::Reset() {
     Clear();
-    mColor = 0x7fff;
+    mColor = COLOR15_WHITE;
     mDrawSortKey = 0x1000;
 }
 

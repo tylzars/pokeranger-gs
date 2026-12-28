@@ -135,6 +135,8 @@ extern struct Vec2 gPlayerIconPosition;
 #define SINGLE_SCREEN_LOAD_MENU 1
 #define SINGLE_SCREEN_LOAD_DONE 2
 
+// CFieldUpperSingle.mMenuNumber: the menu that shows the chapter marks
+#define FIELD_UPPER_SINGLE_MENU_CHAPTER 6
 class CFieldUpperSingle : public CUpperScreenBase {
 public:
     CFieldUpperSingle();

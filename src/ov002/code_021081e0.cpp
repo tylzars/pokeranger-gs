@@ -62,7 +62,7 @@ s32 CFieldUpperSingle::LoadScreen() {
             return 0;
         case SINGLE_SCREEN_LOAD_MENU:
             if (mMenuManager.AdvanceMenuLoad() != FALSE) {
-                if (mMenuNumber == 6) {
+                if (mMenuNumber == FIELD_UPPER_SINGLE_MENU_CHAPTER) {
                     mMarkedButtonMask = 0;
                     chapter = gSaveData.GetBlock()->mChapter;
                     if (chapter == 0x21) {

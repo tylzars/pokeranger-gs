@@ -557,7 +557,7 @@ CCaptureStylerLine::CCaptureStylerLine() {
     mColorIndex = 0;
     mIsOwnLine = FALSE;
     mMaxLength = 0x400000;
-    mColor = 0x7fff;
+    mColor = COLOR15_WHITE;
     mPaletteNumber = 0;
     mLinkedLine = NULL;
     CDrawable::mDrawSortKey = 0x60000000;
@@ -572,7 +572,7 @@ void CCaptureStylerLine::Init(s32 capacity) {
     CLineBase::Init(capacity);
     mChargeLevel = 0;
     CDrawable::mDrawSortKey = -1;
-    mColor = 0x7fff;
+    mColor = COLOR15_WHITE;
 }
 
 void CCaptureStylerLine::Release() {

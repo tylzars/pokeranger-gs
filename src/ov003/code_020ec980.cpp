@@ -203,7 +203,7 @@ void PartyAssistMenu::Init() {
         item++;
     } while (i < PARTY_MENU_ITEM_MAX);
     mItemCount = 0;
-    mPartnerItemIndex = 0xff;
+    mPartnerItemIndex = PARTY_ASSIST_ITEM_NONE;
     mState = PARTY_MENU_STATE_NONE;
 }
 

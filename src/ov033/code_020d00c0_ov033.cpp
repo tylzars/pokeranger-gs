@@ -160,7 +160,7 @@ s32 CRetryScene::Update() {
             mState = RETRY_STATE_HALT;
             break;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CRetryScene::Draw() {

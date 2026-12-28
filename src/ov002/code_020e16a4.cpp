@@ -151,7 +151,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
     struct Vec2 playerPosition = *context->GetPlayer(-1)->GetPosition();
 
     if (mState >= AUTHORING_STATE_LOAD_ACTORS && mState < AUTHORING_STATE_WAIT_FADE_OUT &&
-        mScriptRunner.ExecInstructions(0xfffff) == 2 && mState != AUTHORING_STATE_TO_CAPTURE &&
+        mScriptRunner.ExecInstructions(0xfffff) == SCRIPT_RUN_ENDED && mState != AUTHORING_STATE_TO_CAPTURE &&
         mState != AUTHORING_STATE_START_SCRIPT) {
         if (!mUsesFade) {
             mState = AUTHORING_STATE_END;
@@ -173,7 +173,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             mState = AUTHORING_STATE_WAIT_UPPER;
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->mAlpha = 0x1f;
-            context->GetPlayer(-1)->SetColor(0x7fff);
+            context->GetPlayer(-1)->SetColor(COLOR15_WHITE);
             context->GetPlayer(-1)->ClearSolidColor();
             if (mUsesFade) {
                 context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
@@ -213,7 +213,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
         case AUTHORING_STATE_RESET_PLAYER:
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->mAlpha = 0x1f;
-            context->GetPlayer(-1)->SetColor(0x7fff);
+            context->GetPlayer(-1)->SetColor(COLOR15_WHITE);
             context->GetPlayer(-1)->ClearSolidColor();
         case AUTHORING_STATE_START_SCRIPT: {
             struct ScriptBlock *scriptBlock;
@@ -543,7 +543,7 @@ void CFieldActor::SetColor(s32 color) {
 void CFieldActor::ClearSolidColor() {
     CFieldActor *actor = this;
     (&actor->mDrawImp)->ClearSolidColor();
-    actor->SetColor(0x7fff);
+    actor->SetColor(COLOR15_WHITE);
 }
 
 void CFieldAuthoringEventState::DrawState() {}

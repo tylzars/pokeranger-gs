@@ -162,18 +162,18 @@ void CommuMessageBar::UpdateStatusText() {
     manager = mCommuDataManager;
     aid = manager->GetAid();
     if (mCommuDataManager->GetPlayerMode(aid & 0xff) == COMMU_MODE_WAITING) {
-        if ((mFlags & 0x80) != 0) {
+        if ((mFlags & COMMU_MESSAGE_BAR_ALERT) != 0) {
             isAlertSet = TRUE;
         } else {
             isAlertSet = FALSE;
         }
         if (isAlertSet == FALSE) {
-            mFlags = mFlags | 0x81;
+            mFlags = mFlags | (COMMU_MESSAGE_BAR_REQUESTED | COMMU_MESSAGE_BAR_ALERT);
         }
         return;
     }
     status = &gCommuData.mPlayerStatuses[aid];
-    mFlags = mFlags & ~0x80;
+    mFlags = mFlags & ~COMMU_MESSAGE_BAR_ALERT;
     messageIndex = -1;
     remaining = 0;
     isTargetReached = (*&status->mFlags & 0x1000000000000ULL) != 0;
@@ -195,7 +195,8 @@ void CommuMessageBar::UpdateStatusText() {
         isQuestEnded = (gCommuData.mPlayerStatuses[0].mFlags & 0x2000000000000ULL) != 0;
         if (isQuestEnded != FALSE) {
             if (mStatusText[0] != 0) {
-                mFlags = (mFlags | 0x21) & ~0x52;
+                mFlags = (mFlags | (COMMU_MESSAGE_BAR_REQUESTED | COMMU_MESSAGE_BAR_STATUS_TEXT)) &
+                         ~(COMMU_MESSAGE_BAR_SHOWN | COMMU_MESSAGE_BAR_HAS_ICON | COMMU_MESSAGE_BAR_STATUS_HAS_ICON);
                 mStatusText[0] = 0;
             }
         } else {
@@ -208,7 +209,7 @@ void CommuMessageBar::UpdateStatusText() {
     if (messageIndex == mStatusMessageIndex && (messageIndex != mStatusMessageIndex || mRemainingCount == remaining)) {
         return;
     }
-    mFlags = mFlags | 0x21;
+    mFlags = mFlags | (COMMU_MESSAGE_BAR_REQUESTED | COMMU_MESSAGE_BAR_STATUS_TEXT);
     mStatusMessageIndex = messageIndex;
     mRemainingCount = remaining;
     MessageFiles *messages = &gMessageFiles;
@@ -225,9 +226,9 @@ void CommuMessageBar::UpdateStatusText() {
     }
     flags = mFlags;
     if (hasTargetIcon != FALSE) {
-        mFlags = flags | 0x40;
+        mFlags = flags | COMMU_MESSAGE_BAR_STATUS_HAS_ICON;
     } else {
-        mFlags = flags & ~0x40;
+        mFlags = flags & ~COMMU_MESSAGE_BAR_STATUS_HAS_ICON;
     }
 }
 
@@ -242,16 +243,16 @@ void CommuMessageBar::UpdateSlideOut() {
         x = mMenuManager->GetComponentX(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL);
         y = mMenuManager->GetComponentY(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL);
         if (x == -0x100) {
-            mFlags = mFlags & ~0x12;
+            mFlags = mFlags & ~(COMMU_MESSAGE_BAR_SHOWN | COMMU_MESSAGE_BAR_HAS_ICON);
             return;
         }
-        isRequested = (mFlags & 1) != 0;
+        isRequested = (mFlags & COMMU_MESSAGE_BAR_REQUESTED) != 0;
         if (isRequested == TRUE) {
-            mFlags = mFlags | 4;
+            mFlags = mFlags | COMMU_MESSAGE_BAR_MOVING;
             mMenuManager->StartComponentMove(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, -0x100, y, 0x1e);
             return;
         }
-        mFlags = mFlags & ~4;
+        mFlags = mFlags & ~COMMU_MESSAGE_BAR_MOVING;
         timer = mHideTimer;
         if (timer == 0) {
             return;
@@ -262,10 +263,10 @@ void CommuMessageBar::UpdateSlideOut() {
             return;
         }
         mMenuManager->StartComponentMove(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, -0x100, y, 0x1e);
-        mFlags = mFlags | 0x25;
+        mFlags = mFlags | (COMMU_MESSAGE_BAR_REQUESTED | COMMU_MESSAGE_BAR_MOVING | COMMU_MESSAGE_BAR_STATUS_TEXT);
         return;
     }
-    mFlags = mFlags | 4;
+    mFlags = mFlags | COMMU_MESSAGE_BAR_MOVING;
 }
 
 void CommuMessageBar::UpdateSlideIn() {
@@ -282,16 +283,16 @@ void CommuMessageBar::UpdateSlideIn() {
     s32 iconY;
 
     flags = mFlags;
-    isRequested = (flags & 1) != 0;
+    isRequested = (flags & COMMU_MESSAGE_BAR_REQUESTED) != 0;
     if (isRequested == TRUE) {
-        isShown = (flags & 2) != 0;
+        isShown = (flags & COMMU_MESSAGE_BAR_SHOWN) != 0;
         if (isShown == FALSE) {
-            hasStatusText = (flags & 0x20) != 0;
+            hasStatusText = (flags & COMMU_MESSAGE_BAR_STATUS_TEXT) != 0;
             if (hasStatusText != FALSE) {
                 mHideTimer = 0;
                 text = mStatusText;
             } else {
-                isAlert = (flags & 0x80) != 0;
+                isAlert = (flags & COMMU_MESSAGE_BAR_ALERT) != 0;
                 if (isAlert != FALSE) {
                     mHideTimer = 0;
                     text = gCommuData.mMessageText;
@@ -301,13 +302,13 @@ void CommuMessageBar::UpdateSlideIn() {
                 }
             }
             PrintText(text);
-            mFlags |= 6;
+            mFlags |= COMMU_MESSAGE_BAR_SHOWN | COMMU_MESSAGE_BAR_MOVING;
             y = mMenuManager->GetComponentY(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL);
             mMenuManager->SetComponentPosition(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 0x100, y);
             mMenuManager->StartComponentMove(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 8, y, 0x1e);
         }
     }
-    hasIcon = (mFlags & 0x10) != 0;
+    hasIcon = (mFlags & COMMU_MESSAGE_BAR_HAS_ICON) != 0;
     menuManager = mMenuManager;
     if (hasIcon != FALSE) {
         iconX = menuManager->GetComponentX(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL);
@@ -325,7 +326,7 @@ void CommuMessageBar::UpdateSlideIn() {
 
 void CommuMessageBar::RequestMessage(s32 messageIndex) {
     mMessageIndex = messageIndex;
-    mFlags = (mFlags & ~0x20) | 1;
+    mFlags = (mFlags & ~COMMU_MESSAGE_BAR_STATUS_TEXT) | COMMU_MESSAGE_BAR_REQUESTED;
 }
 
 void CommuMessageBar::PrintText(const void *text) {
@@ -334,15 +335,15 @@ void CommuMessageBar::PrintText(const void *text) {
     s32 shownFlags;
     BOOL hasTargetIcon;
 
-    flags = mFlags & ~1;
+    flags = mFlags & ~COMMU_MESSAGE_BAR_REQUESTED;
     mFlags = flags;
-    hasStatusText = (flags & 0x20) != 0;
+    hasStatusText = (flags & COMMU_MESSAGE_BAR_STATUS_TEXT) != 0;
     if (hasStatusText != FALSE) {
-        shownFlags = mFlags | 8;
+        shownFlags = mFlags | COMMU_MESSAGE_BAR_STATUS_PRINTED;
         mFlags = shownFlags;
-        hasTargetIcon = (shownFlags & 0x40) != 0;
+        hasTargetIcon = (shownFlags & COMMU_MESSAGE_BAR_STATUS_HAS_ICON) != 0;
         if (hasTargetIcon != FALSE) {
-            mFlags = mFlags | 0x10;
+            mFlags = mFlags | COMMU_MESSAGE_BAR_HAS_ICON;
         }
     }
     mMenuManager->ClearLabel(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 0);

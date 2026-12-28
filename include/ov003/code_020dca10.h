@@ -42,7 +42,7 @@ public:
 
 struct CaptureStylerPoint {
     CaptureStylerPoint() {
-        mScale = 0x1000;
+        mScale = FIXED12_UNIT;
     }
     void SetPaletteNumber(s32 paletteNumber);
     void SetPosition(s32 x, s32 y);

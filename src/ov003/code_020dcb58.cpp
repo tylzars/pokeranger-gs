@@ -330,7 +330,7 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
     s32 gaugeMax;
 
     mPlayerIndex = playerIndex;
-    mJoinPlayerIndex = 0xff;
+    mJoinPlayerIndex = CAPTURE_PLAYER_INDEX_NONE;
     mUnused15c = 0xff;
     mKind = kind;
     switch (kind & 0xff) {
@@ -2698,7 +2698,7 @@ void CCapturePlayer::LeaveDelta() {
     if (mContext->IsSinglePlay() != 0) {
         return;
     }
-    mJoinPlayerIndex = 0xff;
+    mJoinPlayerIndex = CAPTURE_PLAYER_INDEX_NONE;
     mPlayerManage->mDeltaManage->UnlinkPlayer(mPlayerIndex);
 }
 
@@ -2774,10 +2774,10 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
             }
             ownIndex = ownPlayer->mPlayerIndex;
             if (ownIndex == 0) {
-                if (delta->GetNextPlayer(ownIndex) != 0xff) {
+                if (delta->GetNextPlayer(ownIndex) != CAPTURE_PLAYER_INDEX_NONE) {
                     mPlayerManage->CloseDeltaAndHit();
                 }
-            } else if (ownIndex == 1 && delta->GetNextPlayer(0) == 0xff) {
+            } else if (ownIndex == 1 && delta->GetNextPlayer(0) == CAPTURE_PLAYER_INDEX_NONE) {
                 mPlayerManage->CloseDeltaAndHit();
             }
             LeaveDelta();

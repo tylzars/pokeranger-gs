@@ -689,6 +689,12 @@
 #define NAME_ENTRY_MENU_COPY_YES_CHOICE_PRESSED 2
 #define NAME_ENTRY_MENU_COPY_NO_CHOICE 3
 #define NAME_ENTRY_MENU_COPY_NO_CHOICE_PRESSED 4
+// mCursorIndex of the name entry scenes on the buttons beside and below the keys; the button is 12 above
+#define NAME_KEY_CURSOR_VOICED_MARK 60
+#define NAME_KEY_CURSOR_SEMI_VOICED_MARK 61
+#define NAME_KEY_CURSOR_ERASE 62
+#define NAME_KEY_CURSOR_SPACE 63
+#define NAME_KEY_CURSOR_FINISH 64
 
 // FILE_PARTY_LIST_MENU
 #define PARTY_LIST_MENU_ROW_IMAGE_1 0

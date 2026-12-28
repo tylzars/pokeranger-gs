@@ -29,6 +29,7 @@
 #include "game_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "main/scene_ids.h"
 
 CSkyContext *gCurrentSkyContext;
 CSkyContext gSkyContextObject;
@@ -248,10 +249,11 @@ void CSkyContext::Init(CScene *scene) {
     enemies->InitActors(0x20);
     shots = mShotObjectManage;
     shots->InitActors(0x20);
-    mFlags = 0x4bd;
+    mFlags = SKY_CONTEXT_RATI_BUTTON_ENABLED | SKY_CONTEXT_PLAYER_HITTABLE | SKY_CONTEXT_AUTO_ROLL |
+             SKY_CONTEXT_AUTO_YAW | SKY_CONTEXT_AUTO_PITCH | SKY_CONTEXT_GAUGE_SHOWN | SKY_CONTEXT_PARTS_UPDATE;
     mColorFilter.mDrawSortKey = -1;
-    mNextSceneId = -1;
-    mExitSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
+    mExitSceneId = SCENE_ID_UNSET;
     index = 0;
     mMessageFileCount = index;
     mActorDataIdCount = index;

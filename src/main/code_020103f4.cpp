@@ -442,7 +442,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
         }
     }
     BOOL hasOwnAttr = mAlpha != 31 || mScaleX != FIXED12_UNIT || mScaleY != FIXED12_UNIT || mPolygonId != 0 ||
-                      mColor != 0x7fff || mAngle != 0;
+                      mColor != COLOR15_WHITE || mAngle != 0;
     if (hasOwnAttr) {
         G3_RotZ(mSin, mCos);
         G3_Scale(mScaleX, mScaleY, FIXED12_UNIT);
@@ -615,7 +615,7 @@ void CActor::CDrawImp::SetSolidColor(s32 color) {
 
 void CActor::CDrawImp::ClearSolidColor() {
     mDrawFlags = mDrawFlags & ~ACTOR_DRAW_SOLID_COLOR;
-    mColor = 0x7fff;
+    mColor = COLOR15_WHITE;
 }
 
 void CActor::CDrawImp::UpdateDrawParams(s32 x, s32 y, s32 sortKey, CActorDLCell *cell, CActorDLCell *plainCell,
@@ -686,7 +686,7 @@ void CActor::Reset() {
     actor->mDrawImp.mDrawFlags = 0;
     actor->mDrawImp.mPolygonId = 0;
     actor->mDrawImp.mColor = COLOR15_WHITE;
-    actor->mDrawImp.mOutlineColor = 0x7fff;
+    actor->mDrawImp.mOutlineColor = COLOR15_WHITE;
     actor->mDrawImp.mOwnsTexture = 0;
     actor->mDrawImp.mAngle = 0;
     actor->mDrawImp.mSin = FX_SinCosTable_[(actor->mDrawImp.mAngle >> 4) * 2];

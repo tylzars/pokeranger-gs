@@ -32,7 +32,7 @@ struct ZeroedEnvParticleSetup : public EnvParticleSetup {
             mTextures[i] = 0;
             mTexturePalettes[i] = 0;
         }
-        mColor = 0x7fff;
+        mColor = COLOR15_WHITE;
     }
 };
 

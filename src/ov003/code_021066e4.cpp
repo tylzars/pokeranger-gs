@@ -85,7 +85,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     CActor *secondActor = GetActor(1);
     secondActor->mDrawImp.mScaleX = 0x3000;
     secondActor->mDrawImp.mScaleY = 0x3000;
-    GetActor(0)->SetSolidColor(0x7fff);
+    GetActor(0)->SetSolidColor(COLOR15_WHITE);
 
     SaveData *saveData = &gSaveData;
     struct CapturePlayerEntry *playerEntry = gCaptureData.mPlayers;
@@ -312,7 +312,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                     actor->SetPositionXY(0x80000, 0x40000);
                 }
                 CActorManage::GetActor(2)->mDrawImp.mPolygonId = 2;
-                CActorManage::GetActor(2)->SetSolidColor(0x7fff);
+                CActorManage::GetActor(2)->SetSolidColor(COLOR15_WHITE);
                 CActorManage::GetActor(2)->Enable();
                 CActorManage::GetActor(2)->SetPositionXY(0x80000, 0x120000);
                 mStateFrames = 0;

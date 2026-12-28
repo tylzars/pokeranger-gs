@@ -6,6 +6,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "model_texture_bind.h"
 #include "graphics_hardware_startup.h"
+#include "lock_id_allocate.h"
 
 // the command in the upper half of a message to and from the other processor
 #define WIRELESS_COMMAND_START_UP 0x10000
@@ -42,7 +43,7 @@ s32 WVR_StartUpAsync(s32 vram, s32 (*callback)(), s32 arg) {
     }
     while (gWvrState.mLockId == 0) {
         lockId = OS_GetLockID();
-        if (lockId == -3) {
+        if (lockId == OS_LOCK_ID_ERROR) {
             return 7;
         }
         gWvrState.mLockId = lockId;

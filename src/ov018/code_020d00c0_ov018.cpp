@@ -201,7 +201,7 @@ s32 CStylerCustomScene::Update() {
 
     if (mState == STYLER_CUSTOM_STATE_INPUT && gScreenFaders.IsFading(0) != FALSE) {
         mMenuManager.Update(FIXED12_UNIT);
-        return -2;
+        return SCENE_ID_NONE;
     }
     mMenuManager.Update(FIXED12_UNIT);
     if (mIsTutorial == TRUE) {
@@ -211,10 +211,10 @@ s32 CStylerCustomScene::Update() {
     switch (state) {
         case STYLER_CUSTOM_STATE_INPUT:
             if (mIsTutorial == FALSE && UpdateCursorInput() == TRUE) {
-                return -2;
+                return SCENE_ID_NONE;
             }
             UpdateButtonInput();
-            return -2;
+            return SCENE_ID_NONE;
         case STYLER_CUSTOM_STATE_BUTTON_WAIT:
             UpdateButtonWait();
             break;
@@ -242,7 +242,7 @@ s32 CStylerCustomScene::Update() {
             }
             break;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CStylerCustomScene::Draw() {
@@ -632,27 +632,27 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
 
     if (keys->GetPressedKeys(PAD_KEY_DIRECTION_UP) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_UP)) {
         if (mCursorRow > 0) {
-            if (mUpgradeSet == 0 && mCursorRow == 7) {
+            if (mUpgradeSet == 0 && mCursorRow == STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
                 column = mCursorColumn;
-                row = 2;
+                row = STYLER_CUSTOM_ROW_LAST_OF_FIRST_SET;
             } else {
                 column = mCursorColumn;
                 row = mCursorRow - 1;
             }
-            if (mCursorRow == 7) {
+            if (mCursorRow == STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
                 column = 0;
             }
         }
     } else if (keys->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) {
-        if (mCursorRow < 7) {
-            if (mUpgradeSet == 0 && mCursorRow == 2) {
+        if (mCursorRow < STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
+            if (mUpgradeSet == 0 && mCursorRow == STYLER_CUSTOM_ROW_LAST_OF_FIRST_SET) {
                 column = mCursorColumn;
-                row = 7;
+                row = STYLER_CUSTOM_ROW_BOTTOM_BUTTONS;
             } else {
                 column = mCursorColumn;
                 row = mCursorRow + 1;
             }
-            if (row == 7) {
+            if (row == STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
                 if (mHasSpending == TRUE) {
                     column = 1;
                 } else {
@@ -688,7 +688,7 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
         for (i = 0; i < rowCount; i++) {
             if (RectContainsXY(&rowRects.mRects[i], x, y)) {
                 if (i != mCursorRow) {
-                    if (mCursorRow == 7) {
+                    if (mCursorRow == STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
                         column = 0;
                     } else {
                         column = mCursorColumn;
@@ -721,7 +721,7 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
     CTouchPanel *touch = gTouchInput.GetTouchPanel();
     if (mIsTutorial == FALSE) {
         if ((u16) (keys->mPressed & PAD_KEY_A)) {
-            if (mCursorRow < 7) {
+            if (mCursorRow < STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
                 ChangeUpgradeLevel();
                 return TRUE;
             }
@@ -766,16 +766,17 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
         for (s32 i = 0; i < 8; i++) {
             for (s32 j = 0; j < 2; j++) {
                 if (IsStylerRectHit(&rects.mRects[i][j], x, y)) {
-                    if (mUpgradeSet == 0 && i > 2 && i < 7) {
+                    if (mUpgradeSet == 0 && i > STYLER_CUSTOM_ROW_LAST_OF_FIRST_SET &&
+                        i < STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
                         return FALSE;
                     }
-                    if (mHasSpending == FALSE && i == 7) {
+                    if (mHasSpending == FALSE && i == STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
                         return FALSE;
                     }
                     if (mCursorColumn != j || mCursorRow != i) {
                         SetCursor(j, i);
                     }
-                    if (mCursorRow < 7) {
+                    if (mCursorRow < STYLER_CUSTOM_ROW_BOTTOM_BUTTONS) {
                         ChangeUpgradeLevel();
                         return TRUE;
                     }
@@ -1437,31 +1438,31 @@ void CStylerCustomScene::UpdateTutorial() {
             gMessageWindow.CloseMessageWindow();
             mTutorialFrames = 0;
             mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_FIRST;
-            mTutorialStep = 0;
+            mTutorialStep = STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR;
             return;
         case STYLER_CUSTOM_TUTORIAL_DEMO_FIRST:
             switch (mTutorialStep) {
-                case 0:
+                case STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR:
                     mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, TRUE);
                     mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 128, 96);
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 60);
-                    mTutorialStep = 1;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR;
                     return;
-                case 1:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 2;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS;
                     return;
-                case 2:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 44, 10);
-                    mTutorialStep = 3;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS;
                     return;
-                case 3:
+                case STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
@@ -1469,23 +1470,23 @@ void CStylerCustomScene::UpdateTutorial() {
                     mDemoPressX = 208;
                     mDemoPressY = 44;
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 10);
-                    mTutorialStep = 4;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT;
                     return;
-                case 4:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 5;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS;
                     return;
-                case 5:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS:
                     if (++mTutorialFrames != 30) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 44, 10);
-                    mTutorialStep = 6;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_SECOND_PRESS;
                     return;
-                case 6:
+                case STYLER_CUSTOM_DEMO_STEP_SECOND_PRESS:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
@@ -1493,16 +1494,16 @@ void CStylerCustomScene::UpdateTutorial() {
                     mDemoPressX = 208;
                     mDemoPressY = 44;
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 10);
-                    mTutorialStep = 7;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_SECOND_LIFT;
                     return;
-                case 7:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_SECOND_LIFT:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 8;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_END_PAUSE;
                     return;
-                case 8:
+                case STYLER_CUSTOM_DEMO_STEP_END_PAUSE:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
@@ -1530,29 +1531,29 @@ void CStylerCustomScene::UpdateTutorial() {
             gMessageWindow.CloseMessageWindow();
             mTutorialFrames = 0;
             mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_SECOND;
-            mTutorialStep = 0;
+            mTutorialStep = STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR;
             return;
         case STYLER_CUSTOM_TUTORIAL_DEMO_SECOND:
             switch (mTutorialStep) {
-                case 0:
+                case STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR:
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 40, 40);
-                    mTutorialStep = 1;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR;
                     return;
-                case 1:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 2;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS;
                     return;
-                case 2:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 44, 10);
-                    mTutorialStep = 3;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS;
                     return;
-                case 3:
+                case STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
@@ -1560,23 +1561,23 @@ void CStylerCustomScene::UpdateTutorial() {
                     mDemoPressX = 238;
                     mDemoPressY = 44;
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 40, 10);
-                    mTutorialStep = 4;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT;
                     return;
-                case 4:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 5;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS;
                     return;
-                case 5:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS:
                     if (++mTutorialFrames != 30) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 44, 10);
-                    mTutorialStep = 6;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_SECOND_PRESS;
                     return;
-                case 6:
+                case STYLER_CUSTOM_DEMO_STEP_SECOND_PRESS:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
@@ -1584,16 +1585,16 @@ void CStylerCustomScene::UpdateTutorial() {
                     mDemoPressX = 238;
                     mDemoPressY = 44;
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 40, 10);
-                    mTutorialStep = 7;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_SECOND_LIFT;
                     return;
-                case 7:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_SECOND_LIFT:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 8;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_END_PAUSE;
                     return;
-                case 8:
+                case STYLER_CUSTOM_DEMO_STEP_END_PAUSE:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
@@ -1617,29 +1618,29 @@ void CStylerCustomScene::UpdateTutorial() {
             gMessageWindow.CloseMessageWindow();
             mTutorialFrames = 0;
             mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_THIRD;
-            mTutorialStep = 0;
+            mTutorialStep = STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR;
             return;
         case STYLER_CUSTOM_TUTORIAL_DEMO_THIRD:
             switch (mTutorialStep) {
-                case 0:
+                case STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR:
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 40);
-                    mTutorialStep = 1;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR;
                     return;
-                case 1:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 2;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS;
                     return;
-                case 2:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 44, 10);
-                    mTutorialStep = 3;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS;
                     return;
-                case 3:
+                case STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
@@ -1651,37 +1652,37 @@ void CStylerCustomScene::UpdateTutorial() {
                     mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK,
                                                     STYLER_CUSTOM_LOWER_MENU_ANIM_DEMO_POINT_MARK);
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 10);
-                    mTutorialStep = 4;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT;
                     return;
-                case 4:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 5;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS;
                     return;
-                case 5:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS:
                     if (++mTutorialFrames != 40) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 56, 40);
-                    mTutorialStep = 6;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_THIRD_STEP_WAIT_CURSOR;
                     return;
-                case 6:
+                case STYLER_CUSTOM_DEMO_THIRD_STEP_WAIT_CURSOR:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 7;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_THIRD_STEP_PAUSE_BEFORE_SECOND_PRESS;
                     return;
-                case 7:
+                case STYLER_CUSTOM_DEMO_THIRD_STEP_PAUSE_BEFORE_SECOND_PRESS:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 60, 10);
-                    mTutorialStep = 8;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_THIRD_STEP_SECOND_PRESS;
                     return;
-                case 8:
+                case STYLER_CUSTOM_DEMO_THIRD_STEP_SECOND_PRESS:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
@@ -1689,46 +1690,46 @@ void CStylerCustomScene::UpdateTutorial() {
                     mDemoPressX = 208;
                     mDemoPressY = 60;
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 56, 10);
-                    mTutorialStep = 9;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_THIRD_STEP_WAIT_SECOND_LIFT;
                     return;
-                case 9:
+                case STYLER_CUSTOM_DEMO_THIRD_STEP_WAIT_SECOND_LIFT:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 10;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_THIRD_STEP_END_PAUSE;
                     return;
-                case 10:
+                case STYLER_CUSTOM_DEMO_THIRD_STEP_END_PAUSE:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
                     mTutorialFrames = 0;
                     mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_FOURTH;
-                    mTutorialStep = 0;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR;
                     return;
             }
             break;
         case STYLER_CUSTOM_TUTORIAL_DEMO_FOURTH:
             switch (mTutorialStep) {
-                case 0:
+                case STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR:
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 184, 152, 120);
-                    mTutorialStep = 1;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR;
                     return;
-                case 1:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 2;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS;
                     return;
-                case 2:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 184, 156, 10);
-                    mTutorialStep = 3;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS;
                     return;
-                case 3:
+                case STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
@@ -1736,47 +1737,47 @@ void CStylerCustomScene::UpdateTutorial() {
                     mDemoPressX = 184;
                     mDemoPressY = 156;
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 184, 152, 10);
-                    mTutorialStep = 4;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT;
                     return;
-                case 4:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 5;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS;
                     return;
-                case 5:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
                     mTutorialFrames = 0;
                     mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_FIFTH;
-                    mTutorialStep = 0;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR;
                     mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, FALSE);
                     return;
             }
             break;
         case STYLER_CUSTOM_TUTORIAL_DEMO_FIFTH:
             switch (mTutorialStep) {
-                case 0:
+                case STYLER_CUSTOM_DEMO_STEP_MOVE_CURSOR:
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 48, 88, 120);
-                    mTutorialStep = 1;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR;
                     return;
-                case 1:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_CURSOR:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 2;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS;
                     return;
-                case 2:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_BEFORE_PRESS:
                     if (++mTutorialFrames != 60) {
                         return;
                     }
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 48, 92, 10);
-                    mTutorialStep = 3;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS;
                     return;
-                case 3:
+                case STYLER_CUSTOM_DEMO_STEP_FIRST_PRESS:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
@@ -1784,16 +1785,16 @@ void CStylerCustomScene::UpdateTutorial() {
                     mDemoPressX = 48;
                     mDemoPressY = 92;
                     mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 48, 88, 10);
-                    mTutorialStep = 4;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT;
                     return;
-                case 4:
+                case STYLER_CUSTOM_DEMO_STEP_WAIT_FIRST_LIFT:
                     if (mMenuManager.IsScreenMoving(0) != FALSE) {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialStep = 5;
+                    mTutorialStep = STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS;
                     return;
-                case 5:
+                case STYLER_CUSTOM_DEMO_STEP_PAUSE_AFTER_FIRST_PRESS:
                     if (++mTutorialFrames != 60) {
                         return;
                     }

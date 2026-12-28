@@ -93,6 +93,8 @@ struct ScrollList {
 #define LINK_LEVEL_SOURCE_WIFI 2
 #define LINK_LEVEL_SOURCE_SCENE 3
 #define LINK_LEVEL_SOURCE_NONE 5
+// CMultiPlayMenuScene.mNextSceneId: reset the game instead of changing the scene
+#define MULTI_PLAY_NEXT_RESET (-2)
 class CMultiPlayMenuScene : public CScene {
 public:
     void StopSeq(s32 fadeFrames);

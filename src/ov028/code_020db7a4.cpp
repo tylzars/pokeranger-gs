@@ -12,6 +12,7 @@
 #include "gx_blend_planes.h"
 #include "message_files.h"
 #include "message_ids.h"
+#include "vram_transfer_queue.h"
 
 const struct RectS16 gDemoMenuRects[2] = {
     {48, 56, 160, 32},
@@ -244,7 +245,8 @@ BOOL DemoMenu::UpdateInput() {
         }
         s32 size = mBgFiles.mScreenFile.GetDataSize();
         DC_FlushRange(mBgFiles.mScreenFile.GetRawData(), size);
-        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, mBgFiles.mScreenFile.GetRawData(), 0x600);
+        NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_MAIN_BG3_SCREEN, 0x800, mBgFiles.mScreenFile.GetRawData(),
+                                           0x600);
     }
     return isTaken;
 }

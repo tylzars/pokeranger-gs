@@ -4,6 +4,7 @@
 #include "script_args.h"
 #include "ov025/code_020d1a34_ov025.h"
 #include "main/code_0200ce30.h"
+#include "main/scene_ids.h"
 
 class IDrawableListener;
 class CDoubleScreenObject;
@@ -38,8 +39,8 @@ public:
 struct DoubleScreenSceneControl {
     DoubleScreenSceneControl() : mUnused00(0), mUnused04(0), mUnused14(0), mObjectManage(NULL) {
         mUnused08 = 7;
-        mNextSceneId = -1;
-        mExitSceneId = -1;
+        mNextSceneId = SCENE_ID_UNSET;
+        mExitSceneId = SCENE_ID_UNSET;
     }
 
     /* 00 */ s32 mUnused00;

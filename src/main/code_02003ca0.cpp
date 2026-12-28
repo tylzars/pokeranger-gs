@@ -10,6 +10,7 @@
 #include "main/code_02005188.h"
 #include "main/code_02274d3c_types.h"
 #include "main/code_0205c000.h"
+#include "lock_id_allocate.h"
 
 BOOL gBackupIdentified;
 s32 gBackupPageSize;
@@ -118,7 +119,7 @@ BOOL IntersectSegments(struct Segment *segmentA, struct Segment *segmentB, struc
 CBackupBase::CBackupBase() {
     mIsOpen = FALSE;
     mResultCode = 0;
-    mLockId = -3;
+    mLockId = OS_LOCK_ID_ERROR;
 }
 
 CBackupBase::~CBackupBase() {
@@ -135,7 +136,7 @@ s32 CBackupBase::Open() {
         CARD_Init();
         lockId = OS_GetLockID();
         mLockId = lockId;
-        if (lockId == -3) {
+        if (lockId == OS_LOCK_ID_ERROR) {
             return 0;
         }
         mIsOpen = TRUE;
@@ -151,7 +152,7 @@ s32 CBackupBase::Close() {
     if (mIsOpen != FALSE) {
         OS_ReleaseLockID((u16) mLockId);
         mIsOpen = FALSE;
-        mLockId = -3;
+        mLockId = OS_LOCK_ID_ERROR;
     }
     return 1;
 }
@@ -186,7 +187,7 @@ BOOL TryIdentifyBackup(struct BackupScript *owner) {
 
     lockId = OS_GetLockID();
     gBackupIdentified = FALSE;
-    if (lockId == -3) {
+    if (lockId == OS_LOCK_ID_ERROR) {
         return FALSE;
     }
     CARD_Init();
@@ -232,7 +233,7 @@ BackupManager::BackupManager(s32 useAsync) {
     mDataSize = 0;
     mHeaderOnly = FALSE;
     mPrevCopyRequested = FALSE;
-    mTableIndex = 9;
+    mTableIndex = BACKUP_TABLE_NONE;
     if (useAsync != 0) {
         mCurrentBackup = &mBackup;
     } else {

@@ -192,7 +192,7 @@ s32 CDictionaryScene::Update() {
     if (mState == DICTIONARY_SCENE_STATE_FADE_IN) {
         if (gScreenFaders.IsFading(0) != FALSE) {
             mMenuManager.Update(FIXED12_UNIT);
-            return -2;
+            return SCENE_ID_NONE;
         }
         mState = DICTIONARY_SCENE_STATE_INPUT;
         mMenuManager.SetScrollListEnabled(TRUE);
@@ -208,7 +208,7 @@ s32 CDictionaryScene::Update() {
             if (mStep == DICTIONARY_STEP_INPUT) {
                 UpdateRowSelect();
                 if (mStep == DICTIONARY_STEP_SWITCH_VIEW) {
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 UpdateScrollRows();
                 return UpdateListInput();
@@ -216,7 +216,7 @@ s32 CDictionaryScene::Update() {
             mIsEntryOpen = TRUE;
             SetupEntryView();
             mStep = DICTIONARY_STEP_INPUT;
-            return -2;
+            return SCENE_ID_NONE;
         }
         mMenuManager.Update(FIXED12_UNIT);
         return UpdateEntryView();
@@ -225,7 +225,7 @@ s32 CDictionaryScene::Update() {
         gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_DICTIONARY);
         return SCENE_ID_FIELD_MENU;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CDictionaryScene::Draw() {
@@ -392,7 +392,7 @@ static inline void RefreshList(CDictionaryScene *scene) {
 
 s32 CDictionaryScene::UpdateListInput() {
     if (mMenuManager.IsScreenMoving(0) == TRUE) {
-        return -2;
+        return SCENE_ID_NONE;
     }
     SoundManager *sound = &gSoundManager;
     switch (mMenuManager.GetPressedButtonId(1)) {
@@ -402,7 +402,7 @@ s32 CDictionaryScene::UpdateListInput() {
                 RefreshList(this);
                 sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
-                return -2;
+                return SCENE_ID_NONE;
             }
             break;
         case DICTIONARY_BUTTON_LIST_SECOND:
@@ -411,7 +411,7 @@ s32 CDictionaryScene::UpdateListInput() {
                 RefreshList(this);
                 sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
-                return -2;
+                return SCENE_ID_NONE;
             }
             break;
         case DICTIONARY_BUTTON_LIST_THIRD:
@@ -420,7 +420,7 @@ s32 CDictionaryScene::UpdateListInput() {
                 RefreshList(this);
                 sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
-                return -2;
+                return SCENE_ID_NONE;
             }
             break;
         case DICTIONARY_BUTTON_CLOSE:
@@ -430,7 +430,7 @@ s32 CDictionaryScene::UpdateListInput() {
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = DICTIONARY_SCENE_STATE_FADE_OUT;
             mMenuManager.SetScrollListEnabled(FALSE);
-            return -2;
+            return SCENE_ID_NONE;
     }
     CPadKey *keys = gKeyInput.GetPadKey();
     if (keys->GetPressedKeys(PAD_KEY_B)) {
@@ -440,7 +440,7 @@ s32 CDictionaryScene::UpdateListInput() {
         gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
         mState = DICTIONARY_SCENE_STATE_FADE_OUT;
         mMenuManager.SetScrollListEnabled(FALSE);
-        return -2;
+        return SCENE_ID_NONE;
     }
     if (keys->GetPressedKeys(PAD_KEY_L)) {
         if (mListKind == 0) {
@@ -451,7 +451,7 @@ s32 CDictionaryScene::UpdateListInput() {
         RefreshList(this);
         sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
         ShowListKind(mListKind);
-        return -2;
+        return SCENE_ID_NONE;
     }
     if (keys->GetPressedKeys(PAD_KEY_R)) {
         if (mListKind == 2) {
@@ -462,9 +462,9 @@ s32 CDictionaryScene::UpdateListInput() {
         RefreshList(this);
         sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
         ShowListKind(mListKind);
-        return -2;
+        return SCENE_ID_NONE;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CDictionaryScene::UpdateRowSelect() {
@@ -513,15 +513,15 @@ s32 CDictionaryScene::UpdateEntryView() {
                                                     DICTIONARY_MENU_ANIM_CLOSE_BUTTON_PRESSED);
                     CloseEntry();
                     mStep = DICTIONARY_STEP_SWITCH_VIEW;
-                    return -2;
+                    return SCENE_ID_NONE;
                 case DICTIONARY_BUTTON_PREV_PAGE:
                     PressPrevPageButton();
                     mStep = DICTIONARY_STEP_PREV_PAGE;
-                    return -2;
+                    return SCENE_ID_NONE;
                 case DICTIONARY_BUTTON_NEXT_PAGE:
                     PressNextPageButton();
                     mStep = DICTIONARY_STEP_NEXT_PAGE;
-                    return -2;
+                    return SCENE_ID_NONE;
                 default:
                     keys = gKeyInput.GetPadKey();
                     pressed = keys->mPressed;
@@ -531,19 +531,19 @@ s32 CDictionaryScene::UpdateEntryView() {
                                                         DICTIONARY_MENU_ANIM_CLOSE_BUTTON_PRESSED);
                         CloseEntry();
                         mStep = DICTIONARY_STEP_SWITCH_VIEW;
-                        return -2;
+                        return SCENE_ID_NONE;
                     }
                     if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0 &&
                         mMenuManager.IsButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE) != FALSE) {
                         PressPrevPageButton();
                         mStep = DICTIONARY_STEP_PREV_PAGE;
-                        return -2;
+                        return SCENE_ID_NONE;
                     }
                     if ((u16) (keys->mPressed & PAD_KEY_DIRECTION_RIGHT) != 0 &&
                         mMenuManager.IsButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE) != FALSE) {
                         PressNextPageButton();
                         mStep = DICTIONARY_STEP_NEXT_PAGE;
-                        return -2;
+                        return SCENE_ID_NONE;
                     }
                     break;
             }
@@ -571,7 +571,7 @@ s32 CDictionaryScene::UpdateEntryView() {
             mStep = DICTIONARY_STEP_INPUT;
             break;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CDictionaryScene::PressNextPageButton() {
@@ -1014,7 +1014,7 @@ void CDictionaryScene::DrawCaptions() {
     class MessageFiles *messages = &gMessageFiles;
     s32 i = 0;
 
-    mNextOamAddr = 0x7000400;
+    mNextOamAddr = HW_DB_OAM;
     mNextCharIndex = i;
     mCaptionBoxCount = i;
     for (;;) {

@@ -55,7 +55,7 @@ void CCapturePokemon::InitPokemon() {
     mSkillMarkTimer = 0;
     mHeightTimer = 0;
     mFlags = CAPTURE_POKEMON_FLAG_SHADOW;
-    mLoadFlags = 0x4c;
+    mLoadFlags = ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_NO_PLAIN_CELLS;
     mCapturedEffect.Reset();
     mCaptureChargeLevel = 0;
     mChangeRequestFlags = 0;
@@ -813,7 +813,8 @@ void CCapturePokemon::RefreshForNewAction(s32 frames) {
         mDrawImp.mScaleY = FIXED12_UNIT;
         mAlpha = 0x1f;
         mIsHittable = TRUE;
-        if (mLoadFlags == 0x6c) {
+        if (mLoadFlags == (ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE |
+                           ACTOR_LOAD_NO_PLAIN_CELLS)) {
             mDrawImp.mPaletteNumber = 0;
         }
         skillSet = mSkillSet;
@@ -865,7 +866,8 @@ void CCapturePokemon::Draw() {
         Vec2 *yPosition = GetPosition();
         mHPDisplay.SetPosition(xPosition->mX, yPosition->mY + (captureParam->mBarOffsetY << 12));
         mHPDisplay.Draw();
-        if ((mStatus & 0xf) != 0) {
+        if ((mStatus & (CAPTURE_POKEMON_STATUS_STOPPED | CAPTURE_POKEMON_STATUS_SLOWED |
+                        CAPTURE_POKEMON_STATUS_NO_RECOVERY | CAPTURE_POKEMON_STATUS_SKILLS_SEALED)) != 0) {
             struct AnimPointPosition *point = mAnimPlayer.GetPoint(0);
 
             if (point != NULL) {
@@ -971,7 +973,8 @@ void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
     }
     for (s32 i = 0; i < 4; i++) {
         if (mCaptureParam->mSkillKinds[i] >= CAPTURE_SKILL_ANIM_FLASHING) {
-            mLoadFlags = 0x6c;
+            mLoadFlags = ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE |
+                         ACTOR_LOAD_NO_PLAIN_CELLS;
             break;
         }
     }

@@ -5,6 +5,7 @@
 
 #include "main/code_0200b4c0.h"
 #include "main/code_02010668.h"
+#include "main/scene_ids.h"
 
 class CCaptureActorDataManage;
 
@@ -66,7 +67,7 @@ class CScene {
 public:
     virtual ~CScene() {}
     virtual s32 Update() {
-        return -2;
+        return SCENE_ID_NONE;
     }
 
     virtual void Draw() {}

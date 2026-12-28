@@ -634,7 +634,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
                     }
                     RequestScene(SCENE_ID_MULTI_PLAY_TRADE);
                 } else {
-                    RequestScene(-3);
+                    RequestScene(SCENE_ID_PREVIOUS);
                 }
             }
             break;

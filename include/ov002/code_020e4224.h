@@ -29,6 +29,11 @@ class Mover;
 #define TELEPORT_STATE_WAIT_LEAVE 20
 #define TELEPORT_STATE_END 21
 
+// mSideIndex of the teleport state: the side of the player where the pokemon is placed
+#define TELEPORT_SIDE_DOWN_RIGHT 0
+#define TELEPORT_SIDE_DOWN_LEFT 1
+#define TELEPORT_SIDE_UP_RIGHT 2
+#define TELEPORT_SIDE_UP_LEFT 3
 class CFieldTeleportState : public CFieldState {
 public:
     CFieldTeleportState();

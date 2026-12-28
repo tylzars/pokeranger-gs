@@ -566,7 +566,7 @@ TwoButtonPrompt::TwoButtonPrompt() {
     mChosenButtonId = 0;
     mState = TWO_BUTTON_STATE_CLOSED;
     mStateFrames = 0;
-    mTouchedIndex = 3;
+    mTouchedIndex = TWO_BUTTON_TOUCHED_NONE;
     mFirstButtonRect.mX = 0;
     mFirstButtonRect.mY = 0x40;
     mFirstButtonRect.mWidth = 0x68;
@@ -597,7 +597,7 @@ void TwoButtonPrompt::Open() {
     mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_PRESSED);
     mMenuManager->StartComponentMove(mScreen, mFirstButtonId, 0, mFirstButtonY, 0xa);
     mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x98, mSecondButtonY, 0xa);
-    mTouchedIndex = 3;
+    mTouchedIndex = TWO_BUTTON_TOUCHED_NONE;
     SetState(TWO_BUTTON_STATE_OPENING);
 }
 

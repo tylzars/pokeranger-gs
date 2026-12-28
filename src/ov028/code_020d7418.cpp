@@ -123,7 +123,7 @@ BOOL CDemoLargeBmpMap::ReadEntry(s32 index, void *dest) {
         compression = GetAcfFileCompression(&acf, index);
         size = GetAcfFileSize(&acf, index);
         if (compression != 0) {
-            if ((*data & 0xf0) == COMPRESSION_TYPE_LZ) {
+            if ((*data & COMPRESSION_TYPE_MASK) == COMPRESSION_TYPE_LZ) {
                 MI_UncompressLZ8(data, dest);
             }
         } else {

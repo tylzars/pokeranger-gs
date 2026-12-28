@@ -18,6 +18,8 @@ struct Vec2;
 #define DEMO_OBJECT_STATE_MOVING_BY_SPEED 9
 #define DEMO_OBJECT_STATE_CIRCLING 0xa
 #define DEMO_OBJECT_ID_FLAG 0x10000000
+// CDemoObjectManage.mUpdatingObjectId: no object is being updated
+#define DEMO_OBJECT_ID_NONE (-1)
 #define DEMO_OBJECT_SCRIPT_RUNNING 0x80000000
 #define DEMO_OBJECT_TEXTURE_DRAW 0x40000000
 #define DEMO_OBJECT_SINGLE_COUNT 0x20
@@ -26,7 +28,7 @@ struct Vec2;
 #define DEMO_RISING_GROUP_LAST 5
 class CDemoObjectManage : public CActorManage {
 public:
-    CDemoObjectManage() : mUpdatingObjectId(-1) {}
+    CDemoObjectManage() : mUpdatingObjectId(DEMO_OBJECT_ID_NONE) {}
     virtual ~CDemoObjectManage() {}
     virtual void UpdateActors(s32 frames);
     virtual void Draw();

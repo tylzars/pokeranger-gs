@@ -6,6 +6,7 @@
 #include "ov023/code_020d59f4.h"
 #include "ov023/code_020d70bc.h"
 #include "ov023/code_020d7d58.h"
+#include "main/scene_ids.h"
 
 class IDrawableListener;
 class CWaterContext;
@@ -78,9 +79,9 @@ public:
     void ClearEventFunctionName();
     CWaterContext()
         : mState(WATER_STATE_NONE), mNextState(WATER_STATE_NONE),
-          mFlags(WATER_FLAG_UPDATE | WATER_FLAG_GAUGE_SHOWN | 1), mNextSceneId(-1), mProgress(WATER_PROGRESS_START),
-          mEnemyObjectManage(NULL), mShotObjectManage(NULL), mPlayerGauge(NULL), mNearDistance(0x40000),
-          mMessageFileCount(0) {}
+          mFlags(WATER_FLAG_UPDATE | WATER_FLAG_GAUGE_SHOWN | 1), mNextSceneId(SCENE_ID_UNSET),
+          mProgress(WATER_PROGRESS_START), mEnemyObjectManage(NULL), mShotObjectManage(NULL), mPlayerGauge(NULL),
+          mNearDistance(0x40000), mMessageFileCount(0) {}
     virtual void UpdateAfterVBlank();
     virtual void *GetState(s32 stateId);
     void Init();

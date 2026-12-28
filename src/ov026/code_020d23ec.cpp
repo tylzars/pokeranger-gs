@@ -704,7 +704,7 @@ void CMultiPlayQuestDictionaryScene::AddPictureLabels() {
     s32 offset;
     s32 fileId;
 
-    mPictureTextOam = 0x7000400;
+    mPictureTextOam = HW_DB_OAM;
     offset = 0;
     mPictureTextCharIndex = offset;
     mPictureTextBoxCount = offset;

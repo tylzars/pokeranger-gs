@@ -13,6 +13,7 @@
 #include "code_02074f54.h"
 #include "main/code_0203e6e4.h"
 #include "sound_ids.h"
+#include "main/scene_ids.h"
 
 CWaterScene::CWaterScene() {}
 
@@ -97,7 +98,7 @@ s32 CWaterScene::UpdateContext(CWaterContext *context, s32 unused) {
     s32 sceneId;
 
     procState = mState;
-    nextSceneId = -2;
+    nextSceneId = SCENE_ID_NONE;
     if (procState) {
         procState->Proc(context, 1);
     }

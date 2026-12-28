@@ -40,7 +40,7 @@ void CaptureComboCounter::Init() {
     } while (index < 3);
     mNumbers[1].SetPolygonId(0x28, TRUE);
     mNumbers[2].SetPolygonId(0x28, TRUE);
-    mNumbers[2].SetSolidColor(0x7fff);
+    mNumbers[2].SetSolidColor(COLOR15_WHITE);
     actorData = dataManage->FindData(FILE_CAPTURE_LOOP_NUMBER_ACTOR, -1,
                                      ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (actorData != NULL) {

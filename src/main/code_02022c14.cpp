@@ -177,7 +177,7 @@ void EnvEffectParamsBase::Init() {
     mFlipFlags = 0;
     mTravelFrames = 0x3c;
     mInstanceIndex = 0;
-    mColor = 0x7fff;
+    mColor = COLOR15_WHITE;
     mActor = NULL;
     mEffectId = ENV_EFFECT_DEFAULT_PRIM;
 }
@@ -301,7 +301,7 @@ void EnvEffectManage::Update(s32 elapsed) {
     for (j = 0; j < 0x14; j++) {
         emitterId = self->mEmitterIds[j];
         if (emitterId != 0) {
-            self->mEmitters[j]->Update(emitterId == 0x10c ? particleElapsed : elapsed);
+            self->mEmitters[j]->Update(emitterId == ENV_EFFECT_HAZARD_PARTICLE_EMITTER ? particleElapsed : elapsed);
             if (self->mEmitters[j]->IsDone() == 1) {
                 self->mEmitters[j]->Deactivate();
                 self->mEmitterIds[j] = 0;
@@ -317,7 +317,8 @@ void EnvEffectManage::Update(s32 elapsed) {
         paramPrimId = *paramPrimIds;
         if (paramPrimId != 0) {
             if (self->mParamPrims[i]) {
-                self->mParamPrims[i]->Update(paramPrimId == 0x10b ? particleElapsed : elapsed);
+                self->mParamPrims[i]->Update(paramPrimId == ENV_EFFECT_HAZARD_PARTICLE_PRIM ? particleElapsed
+                                                                                            : elapsed);
                 checkedPrim = self->mParamPrims[i];
                 if (checkedPrim->IsDone() == 1) {
                     CEnvEfParamPrim *donePrim = self->mParamPrims[i];
@@ -526,9 +527,9 @@ s32 EnvEffectManage::AddParamPrim(EnvEffectParams *params, s32 returnsIndex) {
             CEnvEffectBase *paramPrim;
 
             if (params->mEffectId == ENV_EFFECT_NONE) {
-                *ids = 3;
+                *ids = ENV_EFFECT_DEFAULT_PRIM;
             } else if (params->mEffectId == ENV_EFFECT_SPOUT_SILENT) {
-                *ids = 0x10b;
+                *ids = ENV_EFFECT_HAZARD_PARTICLE_PRIM;
             } else {
                 *ids = params->mEffectId;
             }
@@ -680,7 +681,7 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
                 s32 effectId = params->mEffectId;
                 if (effectId == ENV_EFFECT_SPOUT_STEAM_STRONG || effectId == ENV_EFFECT_SPOUT_SILENT ||
                     effectId == ENV_EFFECT_ELECTRIC_FLOOR || effectId == ENV_EFFECT_SPOUT_STEAM) {
-                    mEmitterIds[slot] = 0x10c;
+                    mEmitterIds[slot] = ENV_EFFECT_HAZARD_PARTICLE_EMITTER;
                 } else {
                     mEmitterIds[slot] = effectId;
                 }
@@ -3290,7 +3291,7 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
         emitPrim->mDrawSortKey = drawOrder;
     }
     mEffects[slot] = emitPrim;
-    mEffectIds[slot] = 3;
+    mEffectIds[slot] = ENV_EFFECT_DEFAULT_PRIM;
 }
 
 void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement, struct PointS16 *positions) {
@@ -3518,17 +3519,18 @@ s32 EnvEffectManage::FindFreeSlot() {
     return result;
 }
 
-const struct FilterRow gFilterRows[11] = {{0x106, 4, 0xc, 0x2115, 0, 0x7fff, 0x805, 0x800, 0x800},
-                                          {0x104, 4, 0xa, 0x2115, 0, 0x8d6, 0x805, 0x800, 0x800},
-                                          {0x21, 3, 0x1e, 0, 0, 0x421, 0x800, 0x1000, 0x1000},
-                                          {0x102, 1, 0x1e, 0, 0, 0, 0x810, 0x1000, 0x1000},
-                                          {0x108, 4, 0x1f, 0x201b, 0x201d, 0x7fff, 0x805, 0x1000, 0x1600},
-                                          {0x1d, 5, 0x1e, 0, 0, 0x7fff, 0x800, 0x1000, 0x1000},
-                                          {0x1e, 6, 0x10, 0x207d, 0x207d, 0x7fff, 0x800, 0x1000, 0x1000},
-                                          {0x7d, 7, 0x18, 0, 0, 0x1084, 0x760, 0x1000, 0x1000},
-                                          {0xe9, 0, 0x1e, 0x1fcc, 0, 0x7fff, 0x80d, 0x1000, 0x1000},
-                                          {0x107, 4, 7, 0x2115, 0, 0x7fff, 0x805, 0x800, 0x800},
-                                          {0x105, 4, 0xe, 0x2115, 0, 0x8d6, 0x805, 0x800, 0x800}};
+const struct FilterRow gFilterRows[11] = {
+    {0x106, 4, 0xc, 0x2115, 0, 0x7fff, 0x805, 0x800, 0x800},
+    {0x104, 4, 0xa, 0x2115, 0, 0x8d6, 0x805, 0x800, 0x800},
+    {0x21, FILTER_STATE_PULSING, 0x1e, 0, 0, 0x421, 0x800, 0x1000, 0x1000},
+    {0x102, FILTER_STATE_FADING_IN, 0x1e, 0, 0, 0, 0x810, 0x1000, 0x1000},
+    {0x108, 4, 0x1f, 0x201b, 0x201d, 0x7fff, 0x805, 0x1000, 0x1600},
+    {0x1d, 5, 0x1e, 0, 0, 0x7fff, 0x800, 0x1000, 0x1000},
+    {0x1e, 6, 0x10, 0x207d, 0x207d, 0x7fff, 0x800, 0x1000, 0x1000},
+    {0x7d, FILTER_STATE_SLOW_FADING_IN, 0x18, 0, 0, 0x1084, 0x760, 0x1000, 0x1000},
+    {0xe9, 0, 0x1e, 0x1fcc, 0, 0x7fff, 0x80d, 0x1000, 0x1000},
+    {0x107, 4, 7, 0x2115, 0, 0x7fff, 0x805, 0x800, 0x800},
+    {0x105, 4, 0xe, 0x2115, 0, 0x8d6, 0x805, 0x800, 0x800}};
 
 const struct MassEmitterRow gMassEmitterRows[20] = {
     {0x4a, 0x43, 2, 0xc, {0}, 0x37, 0x40, 0x24, 0x2c, 8, 8, -4096, 0x4000, -16384, 0x31, 0x80},

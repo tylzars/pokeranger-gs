@@ -8,6 +8,7 @@
 #include "sound_ids.h"
 #include "actor_anims.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 void CCapturePokemon::StoreWaitCommand(s32 frames) {
     class CCaptureCommandManage *commandManage;
@@ -62,7 +63,8 @@ void CCapturePokemon::StoreRandomMoveCommand(s32 frames) {
     command.mCommand = CAPTURE_POKEMON_COMMAND_MOVE;
     speed >>= isSlowed;
     moveSpeed = speed;
-    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE) {
+    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                            mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE) {
         do {
             moveFrames >>= 1;
             if (moveFrames < 4) {
@@ -70,7 +72,8 @@ void CCapturePokemon::StoreRandomMoveCommand(s32 frames) {
                 goal.mY = GetPosition()->mY >> 0xc;
                 break;
             }
-        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
+        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                                     mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE);
     }
     goalY = goal.mY;
     command.mArgs.mHalves[0] = goal.mX;
@@ -100,7 +103,8 @@ void CCapturePokemon::StoreRandomMoveAtSpeedCommand(s32 speed, s32 frames) {
     isSlowed = (mStatus & CAPTURE_POKEMON_STATUS_SLOWED) != 0;
     speed >>= isSlowed;
     moveSpeed = speed;
-    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE) {
+    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                            mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE) {
         goalPtr = &goal;
         do {
             moveFrames >>= 1;
@@ -109,7 +113,8 @@ void CCapturePokemon::StoreRandomMoveAtSpeedCommand(s32 speed, s32 frames) {
                 goal.mY = GetPosition()->mY >> 0xc;
                 break;
             }
-        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
+        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                                     mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE);
     }
     goalY = goal.mY;
     command.mArgs.mHalves[0] = goal.mX;
@@ -257,7 +262,8 @@ void CCapturePokemon::StoreRandomHeightMoveCommand(s32 frames, s16 height) {
     command.mTarget = target;
     command.mCommand = CAPTURE_POKEMON_COMMAND_HEIGHT_MOVE;
     moveSpeed = speed >> isSlowed;
-    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE) {
+    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                            mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE) {
         goalPtr = &goal;
         do {
             moveFrames >>= 1;
@@ -266,7 +272,8 @@ void CCapturePokemon::StoreRandomHeightMoveCommand(s32 frames, s16 height) {
                 goal.mY = GetPosition()->mY >> 0xc;
                 break;
             }
-        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
+        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                                     mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE);
     }
     goalY = goal.mY;
     command.mArgs.mHalves[0] = goal.mX;
@@ -297,7 +304,8 @@ void CCapturePokemon::StoreRandomHeightMoveAtSpeedCommand(s32 speed, s32 frames,
     isSlowed = (mStatus & CAPTURE_POKEMON_STATUS_SLOWED) != 0;
     speed >>= isSlowed;
     moveSpeed = speed;
-    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE) {
+    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                            mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE) {
         goalPtr = &goal;
         do {
             moveFrames >>= 1;
@@ -306,7 +314,8 @@ void CCapturePokemon::StoreRandomHeightMoveAtSpeedCommand(s32 speed, s32 frames,
                 goal.mY = GetPosition()->mY >> 0xc;
                 break;
             }
-        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
+        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                                     mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE);
     }
     goalY = goal.mY;
     command.mArgs.mHalves[0] = goal.mX;
@@ -461,7 +470,8 @@ void CCapturePokemon::StoreRandomJumpCommand(s32 frames, s32 height) {
     command.mTarget = target;
     command.mCommand = CAPTURE_POKEMON_COMMAND_JUMP;
     moveSpeed = speed >> isSlowed;
-    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE) {
+    if (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                            mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE) {
         goalPtr = &goal;
         do {
             moveFrames >>= 1;
@@ -470,7 +480,8 @@ void CCapturePokemon::StoreRandomJumpCommand(s32 frames, s32 height) {
                 goal.mY = GetPosition()->mY >> 0xc;
                 break;
             }
-        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
+        } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed,
+                                     mStatus & CAPTURE_POKEMON_STATUS_WIDE_MARGIN) == FALSE);
     }
     goalY = goal.mY;
     command.mArgs.mHalves[0] = goal.mX;
@@ -887,7 +898,7 @@ void CCapturePokemon::StartSpecialAction(u8 specialKind) {
     mAction = CAPTURE_POKEMON_ACTION_SPECIAL;
     mActionArg = specialKind;
     mActionTimer = 0xa;
-    mActionStep = 0;
+    mActionStep = CAPTURE_SPECIAL_STEP_FIRST_ANIM;
     SetFacingMode(ACTOR_FACING_MOVE, NULL);
     switch (specialKind) {
         case CAPTURE_SPECIAL_KIND_NONE:
@@ -958,7 +969,7 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
             switch (mActionStep) {
                 default:
                     return;
-                case 0:
+                case CAPTURE_SPECIAL_STEP_FIRST_ANIM:
                     isFirstStartDone = TRUE;
                     mActionTimer = isFirstStartDone;
                     if (mAnimPlayer.mLooped == FALSE) {
@@ -970,9 +981,9 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                         }
                     }
                     SetAnim(POKEMON_ANIM_SKILL_4_USE, 1);
-                    mActionStep = 1;
+                    mActionStep = CAPTURE_SPECIAL_STEP_SECOND_ANIM;
                     return;
-                case 1:
+                case CAPTURE_SPECIAL_STEP_SECOND_ANIM:
                     isFirstNextDone = TRUE;
                     mActionTimer = isFirstNextDone;
                     if (mAnimPlayer.mLooped == FALSE) {
@@ -989,10 +1000,10 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                     skill->mFollowPointKind = SKILL_FOLLOW_ANIM_POINT_1;
                     (mSkillSet ? mSkillSet->mSlotSkills[3] : NULL)
                         ->StartWithOrbitEffect(this, 0, 0, 0x800, 0x1000, 0, 0, 0);
-                    mActionStep = 2;
+                    mActionStep = CAPTURE_SPECIAL_STEP_DONE;
                     mActionTimer = 0xa;
                     return;
-                case 2:
+                case CAPTURE_SPECIAL_STEP_DONE:
                     break;
             }
             break;
@@ -1001,9 +1012,9 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                 return;
             }
             switch (mActionStep) {
-                case 0:
+                case CAPTURE_SPECIAL_STEP_FIRST_ANIM:
                     break;
-                case 1:
+                case CAPTURE_SPECIAL_STEP_SECOND_ANIM:
                     return;
                 default:
                     return;
@@ -1021,7 +1032,7 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
             mSpecialKind = mActionArg;
             SetAnim(POKEMON_ANIM_SKILL_3_USE, 1);
             SetPositionXY(0x80000, 0x100000);
-            mActionStep = 1;
+            mActionStep = CAPTURE_SPECIAL_STEP_SECOND_ANIM;
             mActionTimer = 0xa;
             break;
         case 3:
@@ -1031,7 +1042,7 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
             switch (mActionStep) {
                 default:
                     return;
-                case 0:
+                case CAPTURE_SPECIAL_STEP_FIRST_ANIM:
                     isThirdStartDone = TRUE;
                     mActionTimer = isThirdStartDone;
                     if (mAnimPlayer.mLooped == FALSE) {
@@ -1043,9 +1054,9 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                         }
                     }
                     SetAnim(POKEMON_ANIM_SKILL_2_USE, 1);
-                    mActionStep = 1;
+                    mActionStep = CAPTURE_SPECIAL_STEP_SECOND_ANIM;
                     return;
-                case 1:
+                case CAPTURE_SPECIAL_STEP_SECOND_ANIM:
                     isThirdNextDone = TRUE;
                     mActionTimer = isThirdNextDone;
                     if (mAnimPlayer.mLooped == FALSE) {
@@ -1057,10 +1068,10 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                         }
                     }
                     mSpecialKind = mActionArg;
-                    mActionStep = 2;
+                    mActionStep = CAPTURE_SPECIAL_STEP_DONE;
                     mActionTimer = 0xa;
                     return;
-                case 2:
+                case CAPTURE_SPECIAL_STEP_DONE:
                     return;
             }
             break;
@@ -1308,7 +1319,8 @@ void CCapturePokemon::LoadBufferedResources() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mCaptureParam->mSkillKinds[i] >= CAPTURE_SKILL_ANIM_FLASHING) {
-            mLoadFlags = 0x6c;
+            mLoadFlags = ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE |
+                         ACTOR_LOAD_NO_PLAIN_CELLS;
             break;
         }
     }

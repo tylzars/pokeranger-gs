@@ -125,7 +125,7 @@ void CSignScene::LoadResource() {
     }
     MessageFiles *messageFiles = &gMessageFiles;
     messageFiles->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
-    if (mMode == 5) {
+    if (mMode == SIGN_MODE_PRACTICE) {
         messageFiles->FindOrLoad(MESSAGE_FILE_SIGN_PRACTICE);
         messageFiles->FindOrLoad(MESSAGE_FILE_NPC_NAMES);
     }
@@ -208,7 +208,7 @@ void CSignScene::ReleaseResource() {
 
     messageFiles = &gMessageFiles;
     messageFiles->Unload(MESSAGE_FILE_POKEMON_NAMES);
-    if (mMode == 5) {
+    if (mMode == SIGN_MODE_PRACTICE) {
         messageFiles->Unload(MESSAGE_FILE_SIGN_PRACTICE);
         messageFiles->Unload(MESSAGE_FILE_NPC_NAMES);
     }
@@ -251,7 +251,7 @@ s32 CSignScene::Update() {
     }
     mActorManage.UpdateActors(1);
     if (mState == SIGN_SCENE_STATE_INTRO) {
-        if (mMode == 5) {
+        if (mMode == SIGN_MODE_PRACTICE) {
             if (mTimer > 0) {
                 if (mTimer == 30) {
                     if (!gScreenFaders.IsFading(0)) {
@@ -276,7 +276,7 @@ s32 CSignScene::Update() {
                 soundManager->StopSeq(30);
                 gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
                 gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
-                return -2;
+                return SCENE_ID_NONE;
             }
         } else if (mTimer > 0) {
             mTimer--;
@@ -284,7 +284,7 @@ s32 CSignScene::Update() {
             mSignRecognizer.Start();
             mState = SIGN_SCENE_STATE_DRAW;
         }
-        return -2;
+        return SCENE_ID_NONE;
     } else if (mState == SIGN_SCENE_STATE_DRAW) {
         mColorCycle = (mColorCycle + 1) % 16;
         if (mColorCycle >= 8) {
@@ -324,7 +324,7 @@ s32 CSignScene::Update() {
             if (mTimer > 150) {
                 return mReturnSceneId;
             }
-            return -2;
+            return SCENE_ID_NONE;
         }
         if (mTimer == 100) {
             gScreenFaders.StartFadeOut(0, 10, FADE_COLOR_WHITE);
@@ -344,7 +344,7 @@ s32 CSignScene::Update() {
                 154, 376, 445, 150, 393, 133, 2,   418, -1,  427, 37, 56,  190, 304, 453,
             };
             s32 streamIndex = mSignIndex;
-            if (streamIndex == 3) {
+            if (streamIndex == PLAYER_RIDE_RATYS) {
                 streamIndex += gSaveData.GetPlayerSex();
             }
             if (streamIds[streamIndex] > 0) {
@@ -356,7 +356,7 @@ s32 CSignScene::Update() {
         }
         if (mTimer > 110 && mSignScore == 1000 && mSkipsHoldEffect == FALSE) {
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG3, ++mFlashFrames % 8);
-        } else if (mTimer > 110 && mSignIndex == 5) {
+        } else if (mTimer > 110 && mSignIndex == SIGN_INDEX_HO_OH) {
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG3, ++mFlashFrames % 8);
         }
         if (mTimer == 190) {
@@ -372,7 +372,7 @@ s32 CSignScene::Update() {
             G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 128, 96, 0, 0);
         }
         if (mTimer == 210) {
-            if (mSignIndex <= 3) {
+            if (mSignIndex <= PLAYER_RIDE_RATYS) {
                 gSaveData.SetSaveValue(SAVE_VALUE_KEEPS_SEQ, 1);
             }
             gScreenFaders.StartFadeOut(0, 10, FADE_COLOR_WHITE);
@@ -381,7 +381,7 @@ s32 CSignScene::Update() {
         if (mTimer > 220) {
             return mReturnSceneId;
         }
-        return -2;
+        return SCENE_ID_NONE;
     }
     if (mState == SIGN_SCENE_STATE_LEAVE) {
         mTimer--;
@@ -393,11 +393,11 @@ s32 CSignScene::Update() {
             return SCENE_ID_SIGN_LIST;
         }
     }
-    if (UpdateButtons() == -2) {
-        return -2;
+    if (UpdateButtons() == SCENE_ID_NONE) {
+        return SCENE_ID_NONE;
     }
     UpdateDrawing();
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 s32 CSignScene::UpdateButtons() {
@@ -429,7 +429,7 @@ s32 CSignScene::UpdateButtons() {
                 soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
                 gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
                 gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
-                return -2;
+                return SCENE_ID_NONE;
             }
             if (touchPanel->mPressed != 0) {
                 backX = touchPanel->mX;
@@ -446,7 +446,7 @@ s32 CSignScene::UpdateButtons() {
                     soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
                     gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
                     gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
             }
         }
@@ -465,7 +465,7 @@ s32 CSignScene::UpdateButtons() {
                 gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
                 gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mOpensSignList = TRUE;
-                return -2;
+                return SCENE_ID_NONE;
             }
         }
     }
@@ -573,13 +573,13 @@ s32 CSignScene::LoadSignPicture(s32 signIndex) {
 
     picture = signIndex;
     mSkipsHoldEffect = FALSE;
-    if (picture == 3) {
+    if (picture == PLAYER_RIDE_RATYS) {
         picture += gSaveData.GetPlayerSex();
     } else {
         if (picture == 4) {
             return -1;
         }
-        if (picture == 5) {
+        if (picture == SIGN_INDEX_HO_OH) {
             picture = 0xc;
         } else if (picture == 6) {
             mSkipsHoldEffect = TRUE;

@@ -87,6 +87,9 @@ public:
 #define SIGN_LINE_COLOR_RAINBOW 1
 #define SIGN_LINE_COLOR_FAST_PULSE 2
 
+// mCaptureBank: the VRAM block the display capture writes to, as in the register field
+#define SIGN_CAPTURE_BLOCK_VRAM_C 2
+#define SIGN_CAPTURE_BLOCK_VRAM_D 3
 class CSignMemoInputState : public CSignMemoState {
 public:
     CSignMemoInputState();
@@ -163,6 +166,8 @@ struct SignMemoListSprite {
     /* 8c */ Mover mMover;
 };
 
+// mTouchedRectIndex of the sign memo list: the knob of the scroll bar
+#define SIGN_MEMO_RECT_SCROLL_KNOB 0x63
 class CSignMemoListState : public CSignMemoState {
 public:
     CSignMemoListState();

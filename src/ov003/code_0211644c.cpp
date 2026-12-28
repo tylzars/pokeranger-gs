@@ -2,6 +2,7 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_0211a6a8.h"
 #include "message_ids.h"
+#include "game_files.h"
 
 s32 SkyAreaTrigger::Update(CSkyContext *context, Vec2 *position) {
     s32 scriptResult;
@@ -56,7 +57,7 @@ s32 SkyAreaTrigger::Update(CSkyContext *context, Vec2 *position) {
         case SKY_AREA_TRIGGER_STATE_SCRIPT_RUN:
             scriptResult = mScriptRunner.ExecInstructions(0xfffff);
             mScriptResult = scriptResult;
-            if (scriptResult == 2) {
+            if (scriptResult == SCRIPT_RUN_ENDED) {
                 mState = SKY_AREA_TRIGGER_STATE_SCRIPT_WAIT;
             }
             break;
@@ -119,7 +120,7 @@ void SkyCaptureGroupTable::Reset() {
     mGroupCount = 0;
     mMessageIndex = MSG_CAPTURE_OPENING_WILD;
     mSeqKind = CAPTURE_SEQ_KIND_NORMAL;
-    mActorDataId = 0x255e;
+    mActorDataId = FILE_SKY_CAPTURE_DEFAULT_ACTOR;
     MI_CpuFill8(mGroups, 0, sizeof(mGroups));
     for (i = 0; i < 10; i++) {
         mGroups[i].mSpawnLimit = -1;

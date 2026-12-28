@@ -28,11 +28,12 @@
 #include "main/code_0200df78.h"
 #include "main/code_0205b768.h"
 #include "message_files.h"
+#include "main/scene_ids.h"
 
 void *gVramThreadStack;
 
 CGameSystem::CGameSystem() {
-    mNextSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
     *(s32 *) &mFlags = ((*(s32 *) &mFlags & ~1) | 3) & ~4;
 }
 
@@ -212,10 +213,10 @@ void CGameSystem::Update() {
             self->mFlags.mUpdatesInput = 1;
         }
         nextSceneId = self->mNextSceneId;
-        if (nextSceneId != -2 && nextSceneId != -1) {
+        if (nextSceneId != SCENE_ID_NONE && nextSceneId != SCENE_ID_UNSET) {
             gTouchInput.mDirect.Reset(-1);
             self->mSceneManage->ChangeScene(self->mNextSceneId);
-            self->mNextSceneId = -2;
+            self->mNextSceneId = SCENE_ID_NONE;
         }
         self->mSceneManage->LoadScene();
         self->mNextSceneId = self->mSceneManage->Update();
@@ -267,7 +268,7 @@ s32 CGameSystem::GetSceneId() {
 
     scene = mSceneManage->mScene;
     if (!scene) {
-        return -1;
+        return SCENE_ID_UNSET;
     }
     return scene->GetSceneId();
 }

@@ -11,7 +11,7 @@ class CCaptureParticle : public CDrawable {
 public:
     CCaptureParticle()
         : mAccelerationX(0), mAccelerationY(0), mVelocityX(0), mVelocityY(0), mScaleX(0x1000), mScaleY(0x1000),
-          mColor(0x7fff) {}
+          mColor(COLOR15_WHITE) {}
     virtual ~CCaptureParticle() {}
     virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
     virtual void SubmitDraw(IDrawableListener *listener);

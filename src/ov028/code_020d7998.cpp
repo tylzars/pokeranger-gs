@@ -8,7 +8,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 
-CDemoLine::CDemoLine() : mColorFrame(0), mColor(0x7fff) {}
+CDemoLine::CDemoLine() : mColorFrame(0), mColor(COLOR15_WHITE) {}
 
 CDemoLine::~CDemoLine() {}
 

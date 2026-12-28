@@ -353,7 +353,7 @@ s32 CPlayerStatusScene::Update() {
     sound = &gSoundManager;
     if (mState == PLAYER_STATUS_SCENE_STATE_INPUT && gScreenFaders.IsFading(0) != FALSE) {
         mMenuManager.Update(FIXED12_UNIT);
-        return -2;
+        return SCENE_ID_NONE;
     }
     mMenuManager.Update(FIXED12_UNIT);
     state = mState;
@@ -368,21 +368,21 @@ s32 CPlayerStatusScene::Update() {
                     gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
                     gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                     mState = PLAYER_STATUS_SCENE_STATE_FADE_OUT;
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON:
                 if (mHidesPageButtons == FALSE) {
                     PressPrevButton();
                     mState = PLAYER_STATUS_SCENE_STATE_PREV_CHAPTER;
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON:
                 if (mHidesPageButtons == FALSE) {
                     PressNextButton();
                     mState = PLAYER_STATUS_SCENE_STATE_NEXT_CHAPTER;
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
         }
@@ -395,21 +395,21 @@ s32 CPlayerStatusScene::Update() {
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = PLAYER_STATUS_SCENE_STATE_FADE_OUT;
-            return -2;
+            return SCENE_ID_NONE;
         }
         if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0 &&
             mMenuManager.IsButtonVisible(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON) != FALSE &&
             mHidesPageButtons == FALSE) {
             PressPrevButton();
             mState = PLAYER_STATUS_SCENE_STATE_PREV_CHAPTER;
-            return -2;
+            return SCENE_ID_NONE;
         }
         if ((u16) (keys->mPressed & PAD_KEY_DIRECTION_RIGHT) != 0 &&
             mMenuManager.IsButtonVisible(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON) != FALSE &&
             mHidesPageButtons == FALSE) {
             PressNextButton();
             mState = PLAYER_STATUS_SCENE_STATE_NEXT_CHAPTER;
-            return -2;
+            return SCENE_ID_NONE;
         }
     } else if (state == PLAYER_STATUS_SCENE_STATE_PREV_CHAPTER) {
         ShowPrevChapter();
@@ -419,7 +419,7 @@ s32 CPlayerStatusScene::Update() {
         gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_PLAYER_STATUS);
         return SCENE_ID_FIELD_MENU;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CPlayerStatusScene::Draw() {

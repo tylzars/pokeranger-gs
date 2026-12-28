@@ -2,6 +2,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_020096fc.h"
 #include "main/alloc_memory.h"
+#include "main/scene_ids.h"
 
 struct SceneCallbacks gSceneCallbacks;
 
@@ -20,13 +21,13 @@ CScene *CSceneManage::ChangeScene(s32 sceneId) {
     void *lo;
     void *hi;
 
-    prevSceneId = -1;
+    prevSceneId = SCENE_ID_UNSET;
     if (mScene) {
         gTexturePool.DeleteRampTexture();
         gPalettePool.DeleteWhitePalette();
         gTexturePool.Release();
         gPalettePool.Release();
-        if (sceneId == -3) {
+        if (sceneId == SCENE_ID_PREVIOUS) {
             sceneId = mScene->mPrevSceneId;
         }
         prevSceneId = mScene->GetSceneId();
@@ -107,7 +108,7 @@ s32 CSceneManage::Update() {
             return scene->Update();
         }
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CSceneManage::Draw() {

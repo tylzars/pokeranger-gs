@@ -15,7 +15,7 @@ BOOL BackupScript::Update() {
     s32 isRunning;
 
     isRunning = mIsRunning;
-    if (isRunning != 0 && isRunning == 1 && mRunner.ExecInstructions(0xfffff) == 2) {
+    if (isRunning != 0 && isRunning == 1 && mRunner.ExecInstructions(0xfffff) == SCRIPT_RUN_ENDED) {
         mIsRunning = FALSE;
         return FALSE;
     }

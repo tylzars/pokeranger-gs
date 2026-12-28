@@ -4,6 +4,7 @@
 #include "code_02069274.h"
 #include "main/scene_ids.h"
 #include "mi_memory.h"
+#include "vram_transfer_queue.h"
 
 PaletteCrossFade::PaletteCrossFade() {}
 
@@ -77,10 +78,10 @@ void PaletteCrossFade::Transfer() {
 
     colors = mColors;
     if (mTransferKind == 1) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, mVramOffset, colors, 0x20);
+        NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_MAIN_BG_PALETTE, mVramOffset, colors, 0x20);
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(1, mVramOffset, colors, 0x20);
+    NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE_PALETTE, mVramOffset, colors, 0x20);
 }
 
 CSkyEnemyObject *FindSkyEnemyObject(s32 enemyId) {

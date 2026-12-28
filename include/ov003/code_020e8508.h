@@ -10,6 +10,8 @@
 #define CAPTURE_DELTA_LINK_REFUSED 0
 #define CAPTURE_DELTA_LINK_ADDED 1
 #define CAPTURE_DELTA_LINK_CLOSED 2
+// CaptureDeltaManage.mPlayerOrder, also the order of Form: the delta has four sides, else three
+#define CAPTURE_DELTA_ORDER_FOUR_SIDES 0x80
 struct CaptureDeltaManage {
     ~CaptureDeltaManage() {
         Reset();

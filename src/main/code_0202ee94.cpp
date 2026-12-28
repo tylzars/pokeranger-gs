@@ -24,7 +24,7 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *setup) {
     mElapsedFrames = 0;
     color = setup->mColor;
     if (color == 0) {
-        mColor = 0x7fff;
+        mColor = COLOR15_WHITE;
     } else {
         mColor = color;
     }

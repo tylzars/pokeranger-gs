@@ -226,27 +226,27 @@ s32 CNameEntryScene::Update() {
         if (mPressTimer == 0 && mPressedButtonId == -1) {
             UpdatePageSelect();
             if (UpdateKeyInput()) {
-                return -2;
+                return SCENE_ID_NONE;
             }
             if (UpdateTouchInput()) {
-                return -2;
+                return SCENE_ID_NONE;
             }
         } else {
             UpdatePressedButton();
-            return -2;
+            return SCENE_ID_NONE;
         }
         if (mMenuManager.GetPressedButtonId(1) == NAME_ENTRY_BUTTON_FINISH) {
             TryOpenConfirm();
-            return -2;
+            return SCENE_ID_NONE;
         }
         if (padKey->GetPressedKeys(PAD_KEY_A)) {
-            if (mCursorIndex == 0x40) {
+            if (mCursorIndex == NAME_KEY_CURSOR_FINISH) {
                 TryOpenConfirm();
-                return -2;
+                return SCENE_ID_NONE;
             }
         } else if (padKey->GetPressedKeys(PAD_KEY_START)) {
             TryOpenConfirm();
-            return -2;
+            return SCENE_ID_NONE;
         } else if (padKey->GetPressedKeys(PAD_KEY_B)) {
             mMenuManager.SetButtonAnimation(0, NAME_ENTRY_BUTTON_ERASE, NAME_ENTRY_MENU_ANIM_ERASE_PRESSED);
             mPressedButtonId = NAME_ENTRY_BUTTON_ERASE;
@@ -362,7 +362,7 @@ s32 CNameEntryScene::Update() {
     } else if (mState == NAME_ENTRY_STATE_FADE_OUT && !gScreenFaders.IsFading(0)) {
         return SCENE_ID_FIELD;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CNameEntryScene::Draw() {
@@ -501,13 +501,13 @@ BOOL CNameEntryScene::UpdateKeyInput() {
         } else {
             switch (mCursorIndex + 12) {
                 case NAME_ENTRY_BUTTON_VOICED_MARK:
-                    mCursorIndex = 62;
+                    mCursorIndex = NAME_KEY_CURSOR_ERASE;
                     break;
                 case NAME_ENTRY_BUTTON_SEMI_VOICED_MARK:
-                    mCursorIndex = 60;
+                    mCursorIndex = NAME_KEY_CURSOR_VOICED_MARK;
                     break;
                 case NAME_ENTRY_BUTTON_SPACE:
-                    mCursorIndex = 61;
+                    mCursorIndex = NAME_KEY_CURSOR_SEMI_VOICED_MARK;
                     break;
                 case NAME_ENTRY_BUTTON_FINISH:
                     mCursorIndex = 54;
@@ -518,20 +518,20 @@ BOOL CNameEntryScene::UpdateKeyInput() {
         if (mCursorIndex < 48) {
             mCursorIndex += 12;
         } else if (mCursorIndex < 60) {
-            mCursorIndex = 64;
+            mCursorIndex = NAME_KEY_CURSOR_FINISH;
         } else {
             switch (mCursorIndex + 12) {
                 case NAME_ENTRY_BUTTON_ERASE:
-                    mCursorIndex = 60;
+                    mCursorIndex = NAME_KEY_CURSOR_VOICED_MARK;
                     break;
                 case NAME_ENTRY_BUTTON_VOICED_MARK:
-                    mCursorIndex = 61;
+                    mCursorIndex = NAME_KEY_CURSOR_SEMI_VOICED_MARK;
                     break;
                 case NAME_ENTRY_BUTTON_SEMI_VOICED_MARK:
-                    mCursorIndex = 63;
+                    mCursorIndex = NAME_KEY_CURSOR_SPACE;
                     break;
                 case NAME_ENTRY_BUTTON_SPACE:
-                    mCursorIndex = 64;
+                    mCursorIndex = NAME_KEY_CURSOR_FINISH;
                     break;
             }
         }
@@ -542,16 +542,16 @@ BOOL CNameEntryScene::UpdateKeyInput() {
             } else {
                 switch (mCursorIndex + 12) {
                     case NAME_ENTRY_MENU_KEY_ROW_1_END_BUTTON:
-                        mCursorIndex = 62;
+                        mCursorIndex = NAME_KEY_CURSOR_ERASE;
                         break;
                     case NAME_ENTRY_MENU_KEY_ROW_3_END_BUTTON:
-                        mCursorIndex = 60;
+                        mCursorIndex = NAME_KEY_CURSOR_VOICED_MARK;
                         break;
                     case NAME_ENTRY_MENU_KEY_ROW_4_END_BUTTON:
-                        mCursorIndex = 61;
+                        mCursorIndex = NAME_KEY_CURSOR_SEMI_VOICED_MARK;
                         break;
                     case NAME_ENTRY_MENU_KEY_ROW_5_END_BUTTON:
-                        mCursorIndex = 63;
+                        mCursorIndex = NAME_KEY_CURSOR_SPACE;
                         break;
                 }
             }
@@ -942,7 +942,7 @@ void CNameEntryScene::TryOpenConfirm() {
     if (charCount > 0 || mNameChars[0].mY == -1) {
         sound->StartSeqArc(SE_MEN_TOUCH_01);
         mMenuManager.SetButtonAnimation(0, NAME_ENTRY_BUTTON_FINISH, NAME_ENTRY_MENU_ANIM_FINISH_PRESSED);
-        mCursorIndex = 0x40;
+        mCursorIndex = NAME_KEY_CURSOR_FINISH;
         UpdateCursor();
         x = mMenuManager.GetComponentX(0, NAME_ENTRY_MENU_KEY_CURSOR);
         mMenuManager.SetComponentPosition(0, NAME_ENTRY_MENU_KEY_CURSOR, x, mMenuManager.GetComponentY(0, 0x4d) + 1);

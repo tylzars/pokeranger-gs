@@ -382,7 +382,7 @@ s32 CFieldScene::Update() {
     s32 angle;
     u16 mapId;
 
-    nextSceneId = -2;
+    nextSceneId = SCENE_ID_NONE;
     saveData = &gSaveData;
     mContext->mUpdateCount++;
     context = mContext;
@@ -407,7 +407,7 @@ s32 CFieldScene::Update() {
     if (nextSceneId == SCENE_ID_COMMU_WIRELESS) {
         gMultiQuestResult.Reset();
     }
-    if (nextSceneId != -2) {
+    if (nextSceneId != SCENE_ID_NONE) {
         mContext->SaveWildPokemonStates();
     }
     return nextSceneId;
@@ -433,7 +433,7 @@ s32 CFieldScene::UpdateContext(CFieldContext *context, CCommuDataManager *commuD
     s32 sceneId;
 
     s32 frames = context->mFramesPerUpdate;
-    nextSceneId = -2;
+    nextSceneId = SCENE_ID_NONE;
     context->SetContactPokemon(NULL);
     context->mTouchFlags.mStartsPartyAbsorb = 0;
     context->mTouchFlags.mStartsMenu = 0;

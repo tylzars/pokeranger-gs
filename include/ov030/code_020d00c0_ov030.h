@@ -2,6 +2,7 @@
 
 #include "main/code_0200da64.h"
 #include "main/code_0200ce30.h"
+#include "main/scene_ids.h"
 
 // CSignMemoContext.mFlags
 #define SIGN_MEMO_FLAG_DUAL_CAPTURE 4
@@ -20,8 +21,8 @@ class CSignMemoState;
 class CSignMemoContext {
 public:
     CSignMemoContext()
-        : mState(SIGN_MEMO_STATE_NONE), mNextState(SIGN_MEMO_STATE_NONE), mFlags(3), mUnused5C(0), mNextSceneId(-1),
-          mMessageFileCount(0) {}
+        : mState(SIGN_MEMO_STATE_NONE), mNextState(SIGN_MEMO_STATE_NONE), mFlags(3), mUnused5C(0),
+          mNextSceneId(SCENE_ID_UNSET), mMessageFileCount(0) {}
     virtual CSignMemoState *GetState(s32 stateId);
     void SetupCaptureOamsOtherTwin();
     void UpdateAfterDraw();

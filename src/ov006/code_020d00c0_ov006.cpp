@@ -11,6 +11,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "message_ids.h"
+#include "main/scene_ids.h"
 
 CCommuErrorMessageScene::CCommuErrorMessageScene() {
     mState = COMMU_ERROR_STATE_START;
@@ -124,9 +125,9 @@ s32 CCommuErrorMessageScene::Update() {
             }
             break;
         case COMMU_ERROR_STATE_END:
-            return -3;
+            return SCENE_ID_PREVIOUS;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CCommuErrorMessageScene::Draw() {

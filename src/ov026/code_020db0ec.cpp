@@ -11,6 +11,7 @@
 #include "menu_anims.h"
 #include "message_ids.h"
 #include "text_colors.h"
+#include "main/scene_ids.h"
 
 CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene()
     : CMultiPlayScrollMenuScene(1), mSelectedIndex(0), mNeedsDetailsRedraw(FALSE) {}
@@ -250,13 +251,13 @@ BOOL CMultiPlayQuestSelectScene::OnButtonPressed(s32 buttonId) {
             mMenuManager.SetButtonAnimation(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON,
                                             QUEST_SELECT_LOWER_MENU_ANIM_DECIDE_BUTTON_PRESSED);
             SetQuestMessageText();
-            RequestScene(-4);
+            RequestScene(SCENE_ID_FINISHED);
         }
     } else {
         StartSeqArc(SE_COM_NO_01);
         mMenuManager.SetButtonAnimation(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON,
                                         QUEST_SELECT_LOWER_MENU_ANIM_CLOSE_BUTTON_PRESSED);
-        RequestScene(-3);
+        RequestScene(SCENE_ID_PREVIOUS);
     }
     return TRUE;
 }

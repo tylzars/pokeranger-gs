@@ -209,14 +209,14 @@ s32 CFieldMenuScene::Update() {
 
     if (mState == FIELD_MENU_SCENE_STATE_INPUT && gScreenFaders.IsFading(0)) {
         mMenuManager.Update(FIXED12_UNIT);
-        return -2;
+        return SCENE_ID_NONE;
     }
     mMenuManager.Update(FIXED12_UNIT);
     mPartyList.NopPartyList();
     if (mState == FIELD_MENU_SCENE_STATE_INPUT) {
         s32 nextIndex = -1;
         mChosenItem = FIELD_MENU_ITEM_NONE;
-        mNextSceneId = -2;
+        mNextSceneId = SCENE_ID_NONE;
         s32 upItems[9] = {-1, -1, 0, 1, 2, 3, 4, 5, 6};
         s32 downItems[9] = {2, 3, 4, 5, 6, 7, 8, 8, -1};
         s32 leftItems[9] = {-1, 0, -1, 2, -1, 4, -1, 6, -1};
@@ -243,7 +243,7 @@ s32 CFieldMenuScene::Update() {
             mPrevCursorIndex = mCursorIndex;
             mCursorIndex = nextIndex;
             SetCursor();
-            return -2;
+            return SCENE_ID_NONE;
         }
         struct TouchRect rects[9] = {
             {0x08, 0x10, 0x78, 0x30}, {0x80, 0x20, 0x78, 0x20}, {0x08, 0x40, 0x78, 0x20},
@@ -408,20 +408,20 @@ s32 CFieldMenuScene::Update() {
                 mNextSceneId = SCENE_ID_FIELD;
                 break;
         }
-        if (mNextSceneId != -2) {
+        if (mNextSceneId != SCENE_ID_NONE) {
             if (mNextSceneId == SCENE_ID_FIELD) {
                 sound->StopSeq(30);
             }
             gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = FIELD_MENU_SCENE_STATE_FADE_OUT;
-            return -2;
+            return SCENE_ID_NONE;
         }
     }
     if (mState == FIELD_MENU_SCENE_STATE_FADE_OUT && !gScreenFaders.IsFading(0)) {
         return mNextSceneId;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CFieldMenuScene::Draw() {

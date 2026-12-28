@@ -6,6 +6,7 @@
 #include "gx_inlines.h"
 #include "code_02073038.h"
 #include "sound_ids.h"
+#include "main/scene_ids.h"
 
 CSignMemoScene::CSignMemoScene() {}
 
@@ -76,7 +77,7 @@ s32 CSignMemoScene::Update() {
 }
 
 s32 CSignMemoScene::UpdateContext(CSignMemoContext *context, s32 unused) {
-    s32 nextScene = -2;
+    s32 nextScene = SCENE_ID_NONE;
     CSignMemoState *state;
     s32 stateId;
 

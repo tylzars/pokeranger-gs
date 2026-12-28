@@ -12,7 +12,7 @@ s32 CFieldUpperSingle::UpdateScreen() {
     s32 markedMask;
 
     mMenuManager.Update(FIXED12_UNIT);
-    if (mMenuNumber == 6) {
+    if (mMenuNumber == FIELD_UPPER_SINGLE_MENU_CHAPTER) {
         if (mNewButtonFrames == 0 && gScreenFaders.IsFading(1) == FALSE) {
             newIndex = mNewButtonIndex;
             if (newIndex >= 0) {

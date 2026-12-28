@@ -92,6 +92,8 @@ struct CommuMapMarker {
     /* 4 */ s16 mKind;
 };
 
+// CCommuFieldUpperNormal.mShownSlotAids: no aid is equal to it, so the slot is drawn again
+#define SHOWN_SLOT_AID_NOT_SET (-2)
 class CCommuFieldUpperNormal {
 public:
     CCommuFieldUpperNormal();

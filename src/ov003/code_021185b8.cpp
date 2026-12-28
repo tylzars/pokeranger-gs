@@ -5,6 +5,7 @@
 #include "code_020744a4.h"
 #include "code_02074f54.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 CStaffrollScene::CStaffrollScene() {}
 
@@ -95,7 +96,7 @@ s32 CStaffrollScene::UpdateContext(CStaffrollContext *context, s32 unused) {
     s32 sceneId;
 
     actState = mState;
-    nextSceneId = -2;
+    nextSceneId = SCENE_ID_NONE;
     if (actState) {
         actState->UpdateBeforeProc(context, 1);
     }

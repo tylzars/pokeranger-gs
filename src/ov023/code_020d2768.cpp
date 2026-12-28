@@ -49,7 +49,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         mActor.SetAnim(WATER_INFO_ANIM_START, 0);
         mActor.SetPositionXY(0x50000, 0x80000);
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
-        mNextVisiblePlanes = 5;
+        mNextVisiblePlanes = GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2;
     } else {
         message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, MSG_SIGN_INPUT_ONCE_READY);
         mTexts[0].PrintText(0, 0x80, 0, TEXT_GRAY_COLOR_DARK, message, 1);
@@ -60,7 +60,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         mActor.SetAnim(WATER_INFO_ANIM_CLEAR, 0);
         mActor.SetPositionXY(0x60000, 0x70000);
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2);
-        mNextVisiblePlanes = 3;
+        mNextVisiblePlanes = GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1;
     }
     *(vu16 *) HW_BG_PLTT = 0;
     mWaitFrames = 0;

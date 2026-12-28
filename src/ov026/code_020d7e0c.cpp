@@ -68,7 +68,7 @@ void CMultiPlayLevelUpScene::OnPromptEvent(s32 event) {
                 self->PrintGuide();
                 return;
             }
-            self->RequestScene(-3);
+            self->RequestScene(SCENE_ID_PREVIOUS);
             break;
     }
 }
@@ -255,14 +255,14 @@ BOOL CMultiPlayLevelUpScene::UpdateKeyInput() {
                 mMenuManager.SetButtonVisible(0, LEVEL_UP_MENU_BOTTOM_BUTTON_CURSOR, FALSE);
             }
             SetCursor(LEVEL_UP_CURSOR_THIRD_RAISE, TRUE);
-            SelectRow(2, TRUE, 0);
-        } else if (mSelectedRow == 1) {
-            SelectRow(0, TRUE, 0);
+            SelectRow(LEVEL_UP_ROW_THIRD, TRUE, 0);
+        } else if (mSelectedRow == LEVEL_UP_ROW_SECOND) {
+            SelectRow(LEVEL_UP_ROW_FIRST, TRUE, 0);
             if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
                 SetCursor(mCursorIndex - 2, TRUE);
             }
-        } else if (mSelectedRow == 2) {
-            SelectRow(1, TRUE, 0);
+        } else if (mSelectedRow == LEVEL_UP_ROW_THIRD) {
+            SelectRow(LEVEL_UP_ROW_SECOND, TRUE, 0);
             if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
                 SetCursor(mCursorIndex - 2, TRUE);
             }
@@ -272,19 +272,19 @@ BOOL CMultiPlayLevelUpScene::UpdateKeyInput() {
     } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_DOWN) || (u16) (padKey->mRepeat & PAD_KEY_DIRECTION_DOWN)) {
         if (mSelectedRow == LEVEL_UP_ROW_NONE) {
             if (mCursorIndex == LEVEL_UP_CURSOR_NONE) {
-                SelectRow(0, TRUE, 0);
+                SelectRow(LEVEL_UP_ROW_FIRST, TRUE, 0);
             }
-        } else if (mSelectedRow == 0) {
-            SelectRow(1, TRUE, 0);
+        } else if (mSelectedRow == LEVEL_UP_ROW_FIRST) {
+            SelectRow(LEVEL_UP_ROW_SECOND, TRUE, 0);
             if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
                 SetCursor(mCursorIndex + 2, TRUE);
             }
-        } else if (mSelectedRow == 1) {
-            SelectRow(2, TRUE, 0);
+        } else if (mSelectedRow == LEVEL_UP_ROW_SECOND) {
+            SelectRow(LEVEL_UP_ROW_THIRD, TRUE, 0);
             if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
                 SetCursor(mCursorIndex + 2, TRUE);
             }
-        } else if (mSelectedRow == 2) {
+        } else if (mSelectedRow == LEVEL_UP_ROW_THIRD) {
             if (HasSpentPoints() != FALSE) {
                 ClearSelectedRow();
                 SetCursor(LEVEL_UP_CURSOR_APPLY, TRUE);
@@ -347,7 +347,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
                 mMenuManager.SetButtonAnimation(0, LEVEL_UP_MENU_CLOSE_BUTTON, LEVEL_UP_MENU_ANIM_CLOSE_BUTTON_PRESSED);
                 BOOL isCurrentPartner = mPartnerIndex == gSaveData.GetMultiPartnerIndex();
                 if (isCurrentPartner != FALSE) {
-                    RequestScene(-3);
+                    RequestScene(SCENE_ID_PREVIOUS);
                 } else {
                     mPrompt->Open();
                     PrintPromptMessage(LEVEL_UP_PROMPT_PARTNER);
@@ -367,7 +367,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
                 StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(LEVEL_UP_CURSOR_FIRST_RAISE, FALSE);
-            SelectRow(0, FALSE, 0);
+            SelectRow(LEVEL_UP_ROW_FIRST, FALSE, 0);
             break;
         case LEVEL_UP_MENU_FIRST_LOWER_BUTTON:
             if (CanLowerLevel(0)) {
@@ -382,7 +382,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
                 StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(LEVEL_UP_CURSOR_FIRST_LOWER, FALSE);
-            SelectRow(0, FALSE, 0);
+            SelectRow(LEVEL_UP_ROW_FIRST, FALSE, 0);
             break;
         case LEVEL_UP_MENU_SECOND_RAISE_BUTTON:
             if (CanRaiseLevel(1)) {
@@ -397,7 +397,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
                 StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(LEVEL_UP_CURSOR_SECOND_RAISE, FALSE);
-            SelectRow(1, FALSE, 0);
+            SelectRow(LEVEL_UP_ROW_SECOND, FALSE, 0);
             break;
         case LEVEL_UP_MENU_SECOND_LOWER_BUTTON:
             if (CanLowerLevel(1)) {
@@ -412,7 +412,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
                 StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(LEVEL_UP_CURSOR_SECOND_LOWER, FALSE);
-            SelectRow(1, FALSE, 0);
+            SelectRow(LEVEL_UP_ROW_SECOND, FALSE, 0);
             break;
         case LEVEL_UP_MENU_THIRD_RAISE_BUTTON:
             if (CanRaiseLevel(2)) {
@@ -427,7 +427,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
                 StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(LEVEL_UP_CURSOR_THIRD_RAISE, FALSE);
-            SelectRow(2, FALSE, 0);
+            SelectRow(LEVEL_UP_ROW_THIRD, FALSE, 0);
             break;
         case LEVEL_UP_MENU_THIRD_LOWER_BUTTON:
             if (CanLowerLevel(2)) {
@@ -442,7 +442,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
                 StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(LEVEL_UP_CURSOR_THIRD_LOWER, FALSE);
-            SelectRow(2, FALSE, 0);
+            SelectRow(LEVEL_UP_ROW_THIRD, FALSE, 0);
             break;
         default:
             isHandled = FALSE;
@@ -634,7 +634,7 @@ void CMultiPlayLevelUpScene::ClearSelectedRow() {
 
 void CMultiPlayLevelUpScene::ResetSelection() {
     SetCursor(LEVEL_UP_CURSOR_FIRST_RAISE, FALSE);
-    mSelectedRow = 0;
+    mSelectedRow = LEVEL_UP_ROW_FIRST;
     mPartnerInfo.HighlightRow(0);
 }
 

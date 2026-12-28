@@ -238,7 +238,7 @@ public:
 class CFieldTargetLine : public CDrawable {
 public:
     CFieldTargetLine() : mUnused0C(0) {
-        mColor = 0x7fff;
+        mColor = COLOR15_WHITE;
         mDrawSortKey = 0x7fffffff;
     }
     virtual s32 SetupDraw(s32 depth, struct Vec2 *position);

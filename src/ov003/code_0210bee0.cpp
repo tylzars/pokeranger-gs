@@ -20,7 +20,7 @@ CSkyPlayer::CSkyPlayer()
     : mMoveState(SKY_PLAYER_MOVE_IDLE), mSpeed(0), mYaw(0), mHoverAngle(ANGLE_MINUS_QUARTER_TURN), mMoveFrames(0),
       mMoveFrameCount(0), mTargetEnemy(NULL), mFadeInEndPos(0x80000, 0x78000), mFadeInStartPos(0x80000, 0xc0000),
       mRotationFrameCount(0), mTurnInPlace(SKY_PLAYER_TURN_NONE), mNearEnemySide(SKY_PLAYER_SIDE_NONE),
-      mRequestedAnimSequence(-1), mDrawBlur(this) {
+      mRequestedAnimSequence(SKY_PLAYER_SEQUENCE_NONE), mDrawBlur(this) {
     mHitTimer = 0;
     mDrawImp.mPolygonId = 1;
     mHitRadius = 0x7000;
@@ -260,63 +260,64 @@ void CSkyPlayer::UpdateRequestedAnimSequence() {
         if (mRequestedAnimId == SKY_PLAYER_ANIM_FLY) {
             turnSequence = mAnimSequence;
             if (turnDirection == SKY_PLAYER_TURN_YAW_PLUS) {
-                if (turnSequence != 3) {
-                    mRequestedAnimSequence = 3;
+                if (turnSequence != SKY_PLAYER_SEQUENCE_TURN_YAW_PLUS_START) {
+                    mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_TURN_YAW_PLUS_START;
                 }
                 return;
             }
-            if (turnSequence != 5) {
-                mRequestedAnimSequence = 5;
+            if (turnSequence != SKY_PLAYER_SEQUENCE_TURN_YAW_MINUS_START) {
+                mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_TURN_YAW_MINUS_START;
             }
             return;
         }
         sequence = mAnimSequence;
-        if (sequence != 3 && sequence != 5 && sequence != 0) {
-            mRequestedAnimSequence = 0;
+        if (sequence != SKY_PLAYER_SEQUENCE_TURN_YAW_PLUS_START &&
+            sequence != SKY_PLAYER_SEQUENCE_TURN_YAW_MINUS_START && sequence != SKY_PLAYER_SEQUENCE_HOVER) {
+            mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_HOVER;
         }
         return;
     }
     enemySide = mNearEnemySide;
     if (enemySide != 0) {
-        if (mRequestedAnimId != 0x80000) {
+        if (mRequestedAnimId != SKY_PLAYER_ANIM_HOVER) {
             return;
         }
         sideSequence = mAnimSequence;
         if (enemySide == SKY_PLAYER_SIDE_PLUS) {
-            if (sideSequence != 7) {
-                mRequestedAnimSequence = 7;
+            if (sideSequence != SKY_PLAYER_SEQUENCE_SIDE_PLUS_START) {
+                mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_SIDE_PLUS_START;
             }
             return;
         }
-        if (sideSequence != 9) {
-            mRequestedAnimSequence = 9;
+        if (sideSequence != SKY_PLAYER_SEQUENCE_SIDE_MINUS_START) {
+            mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_SIDE_MINUS_START;
         }
         return;
     }
     current = mAnimSequence;
-    if (current == 3) {
-        if (current != 4) {
-            mRequestedAnimSequence = 4;
+    if (current == SKY_PLAYER_SEQUENCE_TURN_YAW_PLUS_START) {
+        if (current != SKY_PLAYER_SEQUENCE_TURN_YAW_PLUS_END) {
+            mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_TURN_YAW_PLUS_END;
         }
         return;
     }
-    if (current == 5) {
-        if (current != 6) {
-            mRequestedAnimSequence = 6;
+    if (current == SKY_PLAYER_SEQUENCE_TURN_YAW_MINUS_START) {
+        if (current != SKY_PLAYER_SEQUENCE_TURN_YAW_MINUS_END) {
+            mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_TURN_YAW_MINUS_END;
         }
         return;
     }
-    if (current == 7) {
-        if (current != 8) {
-            mRequestedAnimSequence = 8;
+    if (current == SKY_PLAYER_SEQUENCE_SIDE_PLUS_START) {
+        if (current != SKY_PLAYER_SEQUENCE_SIDE_PLUS_END) {
+            mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_SIDE_PLUS_END;
         }
         return;
     }
-    if (current != 9) {
+    if (current != SKY_PLAYER_SEQUENCE_SIDE_MINUS_START) {
         return;
     }
-    if (current != 0xa) {
-        mRequestedAnimSequence = 0xa;
+    if (current != SKY_PLAYER_SEQUENCE_SIDE_MINUS_END) {
+        mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_SIDE_MINUS_END;
     }
 }
 
@@ -324,7 +325,7 @@ void CSkyPlayer::StartAnimSequence(s32 sequence) {
     const SkyAnimStep **table = mIsVariant == TRUE ? gSkyVariantAnimSequences : gSkyPlayerAnimSequences;
     mAnimSequence = sequence;
     mAnimSequenceIndex = 0;
-    mRequestedAnimSequence = -1;
+    mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_NONE;
     SetAnimSequenceEntry(table[mAnimSequence]);
 }
 
@@ -364,7 +365,7 @@ void CSkyPlayer::UpdateAnimSequence() {
     }
     mFlags &= ~SKY_PLAYER_ANIM_SEQUENCE_DONE;
     mAnimSequence = mRequestedAnimSequence;
-    mRequestedAnimSequence = -1;
+    mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_NONE;
     index = 0;
     mAnimSequenceIndex = index;
     animId = mRequestedAnimId;
@@ -531,8 +532,9 @@ void CSkyPlayer::UpdateHover() {
     s32 sequence = mAnimSequence;
 
     if (mMoveState == SKY_PLAYER_MOVE_BOOST) {
-        if (sequence != 2 && mNearEnemySide == SKY_PLAYER_SIDE_NONE && sequence != 2) {
-            mRequestedAnimSequence = 2;
+        if (sequence != SKY_PLAYER_SEQUENCE_BOOST && mNearEnemySide == SKY_PLAYER_SIDE_NONE &&
+            sequence != SKY_PLAYER_SEQUENCE_BOOST) {
+            mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_BOOST;
         }
         if (mHoverProgress != 0) {
             if (mHoverProgress > 0xd8) {
@@ -552,20 +554,20 @@ void CSkyPlayer::UpdateHover() {
         if (mSpeed > 0) {
             if (mHoverAngle >= ANGLE_HALF_TURN) {
                 mHoverProgressPerCall = 6;
-                sequence = 0;
+                sequence = SKY_PLAYER_SEQUENCE_HOVER;
             } else {
-                sequence = 1;
+                sequence = SKY_PLAYER_SEQUENCE_FLY;
                 mHoverProgressPerCall = 1;
             }
             if (mIsVariant == FALSE) {
-                sequence = 1;
+                sequence = SKY_PLAYER_SEQUENCE_FLY;
             }
         } else {
-            if (mIsVariant == TRUE && mHoverProgress == 0 && mRequestedAnimId == 0x80000) {
-                StartAnimSequence(1);
+            if (mIsVariant == TRUE && mHoverProgress == 0 && mRequestedAnimId == SKY_PLAYER_ANIM_HOVER) {
+                StartAnimSequence(SKY_PLAYER_SEQUENCE_FLY);
             }
             mHoverProgressPerCall = 0xc;
-            sequence = 0;
+            sequence = SKY_PLAYER_SEQUENCE_HOVER;
         }
     }
     if ((mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 12 == 0) {
@@ -1173,7 +1175,7 @@ void CSkyPlayer::StartBob(s32 height, s32 frameCount) {
     mFlags = (mFlags | SKY_PLAYER_BOBBING) & ~SKY_PLAYER_BOB_ENDING;
     mBobAmplitude = height >> 1;
     mBobAngle = 0;
-    mBobAnglePerCall = 0x10000 / frameCount;
+    mBobAnglePerCall = ANGLE_FULL_TURN / frameCount;
 }
 
 void CSkyPlayer::CDrawBlur::StartAfterimages(s32 interval, s32 count, s32 color) {

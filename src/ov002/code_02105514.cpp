@@ -13,7 +13,7 @@ FieldEventRect::FieldEventRect() {
     mIsEnabled = TRUE;
     mState = EVENT_RECT_STATE_OUTSIDE;
     mScriptWork = NULL;
-    mRunState = 2;
+    mRunState = SCRIPT_RUN_ENDED;
     Init();
 }
 
@@ -116,7 +116,7 @@ void FieldEventRect::Init() {
     mHeight = emptyRect.mHeight;
     mIsEnabled = FALSE;
     mScriptNumber = 0;
-    mRunState = 2;
+    mRunState = SCRIPT_RUN_ENDED;
     if (mScriptWork == NULL) {
         mScriptWork = (u8 *) AllocMemory(0x100, 4);
         return;
@@ -145,7 +145,7 @@ void FieldEventRect::Release() {
         FreeMemory(work);
         mScriptWork = NULL;
     }
-    mRunState = 2;
+    mRunState = SCRIPT_RUN_ENDED;
 }
 
 void FieldEventRect::Setup(s32 left, s32 top, s32 width, s32 height, s32 index, s32 scriptNumber) {
@@ -165,7 +165,7 @@ BOOL FieldEventRect::StartScript(s8 *functionName, ScriptBlock *block) {
         if (mScriptRunner.StartNamedFunction(block, functionName) == 0) {
             return FALSE;
         }
-        mRunState = 8;
+        mRunState = SCRIPT_RUN_BUSY;
     } else {
         return FALSE;
     }

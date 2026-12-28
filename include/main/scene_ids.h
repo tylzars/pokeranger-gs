@@ -59,6 +59,15 @@
 #define SCENE_ID_DOWNLOAD_MISSION_END 0x37
 #define SCENE_ID_COMMU_ERROR_MESSAGE 0x38
 #define SCENE_ID_RETRY 0x39
+// Values that stand in place of a scene id
+// the child scene of the multiplayer scene is done with its choice, or the multiplayer scene leaves the quest
+#define SCENE_ID_FINISHED (-4)
+// go back to the scene before the current one
+#define SCENE_ID_PREVIOUS (-3)
+// no change of scene is asked for
+#define SCENE_ID_NONE (-2)
+// no scene has been chosen yet
+#define SCENE_ID_UNSET (-1)
 // The items of the field menu: CFieldMenuScene.mChosenItem and mCursorIndex, and scene argument 0 when the menu opens
 #define FIELD_MENU_ITEM_NONE -1
 #define FIELD_MENU_ITEM_PLAYER_STATUS 0

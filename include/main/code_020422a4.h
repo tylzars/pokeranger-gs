@@ -437,6 +437,10 @@ struct CommuAreaUnusedEntry {
     /* 4 */ s32 mUnused04;
 };
 
+// CommuAreaMap.mStartArea, mGoalArea and mLockedExitArea: no area has that exit
+#define COMMU_AREA_NONE 0xff
+// CommuAreaMap.mStartIndex, mGoalIndex and mLockedExitIndex: that exit was not found
+#define COMMU_AREA_INDEX_NONE 0xff
 class CommuAreaMap {
 public:
     ~CommuAreaMap();

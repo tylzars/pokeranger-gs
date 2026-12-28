@@ -179,6 +179,13 @@ struct ScriptImport {
     /* c */ struct ScriptFunction *mFunction;
 };
 
+// What ScriptRunner::ExecInstructions returns, kept in FieldEventRect.mRunState
+#define SCRIPT_RUN_HALTED 1
+#define SCRIPT_RUN_ENDED 2
+#define SCRIPT_RUN_YIELDED 4
+// the instructions of one call are used up
+#define SCRIPT_RUN_BUSY 8
+#define SCRIPT_RUN_WAITING 0x10
 class ScriptRunner {
 public:
     ScriptRunner() {}

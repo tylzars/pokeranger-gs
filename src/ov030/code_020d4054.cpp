@@ -23,7 +23,7 @@ void CSignMemoOverwriteState::Enter(CSignMemoContext *context) {
     GX_SetBankForSubOBJ(VRAM_BANK_D);
     GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
     CSignMemoInputState::Enter(context);
-    mCaptureBank = 2;
+    mCaptureBank = SIGN_CAPTURE_BLOCK_VRAM_C;
     gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, gSignMemoParamTable.GetSignMode(context->mSignIndex));
     gScreenFaders.StartFadeIn(0, 0xf, FADE_COLOR_BLACK);
     gScreenFaders.StartFadeIn(1, 0xf, FADE_COLOR_BLACK);

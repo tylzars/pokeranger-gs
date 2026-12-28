@@ -9,9 +9,10 @@
 #include "gx_inlines.h"
 #include "ov027/code_020db65c_types.h"
 #include "mi_memory.h"
+#include "main/scene_ids.h"
 
 CMultiPlayMenuScene::CMultiPlayMenuScene(BOOL usesFade) {
-    mNextSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
     mIsClosing = FALSE;
     mIsResourceLoaded = FALSE;
     mLinkLevelScreen = 0;
@@ -154,7 +155,7 @@ s32 CMultiPlayMenuScene::Update() {
 
     mMenuManager.Update(FIXED12_UNIT);
     if (IsFading()) {
-        return -2;
+        return SCENE_ID_NONE;
     }
     if (mLinkLevelButtonId != -1) {
         linkLevel = 0;
@@ -181,17 +182,17 @@ s32 CMultiPlayMenuScene::Update() {
         }
         UpdateMenu();
     }
-    if (mNextSceneId != -1 && !IsFading()) {
+    if (mNextSceneId != SCENE_ID_UNSET && !IsFading()) {
         if (mIsClosing != FALSE) {
-            if (mNextSceneId != -2) {
+            if (mNextSceneId != MULTI_PLAY_NEXT_RESET) {
                 return mNextSceneId;
             }
-            ResetGame(-2);
+            ResetGame(MULTI_PLAY_NEXT_RESET);
         } else {
             StartFadeOut();
         }
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CMultiPlayMenuScene::OnFirstUpdate() {}
@@ -241,7 +242,7 @@ void CMultiPlayMenuScene::RequestScene(s32 nextSceneId) {
 
 void CRangerNetScene::RequestReset() {
     ClearLinkLevelButton();
-    mNextSceneId = -2;
+    mNextSceneId = MULTI_PLAY_NEXT_RESET;
 }
 
 void CMultiPlayMenuScene::StartSeqIfStopped(s32 groupId, s32 seqIndex) {
@@ -273,7 +274,7 @@ void CMultiPlayMenuScene::StopSeqArc(s32 seqArcIndex) {
 }
 
 BOOL CMultiPlayMenuScene::IsSceneChangeRequested() {
-    return mNextSceneId != -1;
+    return mNextSceneId != SCENE_ID_UNSET;
 }
 
 BOOL CMultiPlayMenuScene::IsResourceLoaded() {

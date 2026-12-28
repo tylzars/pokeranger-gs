@@ -6,6 +6,7 @@
 #include "code_020744a4.h"
 #include "code_02074f54.h"
 #include "gx_inlines.h"
+#include "main/scene_ids.h"
 
 CDoubleScreenScene::CDoubleScreenScene() {}
 
@@ -73,7 +74,7 @@ s32 CDoubleScreenScene::UpdateContext(CDoubleScreenContext *context, s32 unused)
     s32 nextSceneId;
     s32 requestedSceneId;
 
-    nextSceneId = -2;
+    nextSceneId = SCENE_ID_NONE;
     context->Update(1);
     requestedSceneId = context->mSceneControl.mNextSceneId;
     if (requestedSceneId >= 0) {

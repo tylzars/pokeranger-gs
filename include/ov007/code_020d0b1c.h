@@ -13,6 +13,8 @@ class CActor;
 #define SIGN_SCENE_STATE_DRAW 1
 #define SIGN_SCENE_STATE_CLEAR 2
 #define SIGN_SCENE_STATE_LEAVE 3
+// CSignScene.mMode, saved as SAVE_VALUE_SIGN_MODE: a practice drawing
+#define SIGN_MODE_PRACTICE 5
 class CSignScene : public CScene {
 public:
     CSignScene();

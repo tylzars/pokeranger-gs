@@ -13,6 +13,7 @@ class CActorEffect;
 #include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
 #include "ov002/code_020d2f50_types.h"
+#include "main/scene_ids.h"
 class CMapPlacementDataLayerBase;
 
 class IDrawableListener;
@@ -1202,9 +1203,9 @@ public:
 
 inline CFieldContext::CFieldContext()
     : mPlayer(0), mMapCollision(0), mEventListener(0), mStateId(FIELD_STATE_NONE), mNextStateId(FIELD_STATE_NONE),
-      mTargetClearPokemon(0), mUpdateFlags(-1), mNextSceneId(-1), mWildPokemonManage(0), mTargetObjectManage(0),
-      mCommuPlayerManage(0), mNpcManage(0), mPlayerGauge(0), mChapterMessageFileId(-1), mFramesPerUpdate(1),
-      mIsRide0JumpPointsClear(FALSE), mIsRide2JumpPointsClear(FALSE), mTouchedChargePokemon(0),
+      mTargetClearPokemon(0), mUpdateFlags(-1), mNextSceneId(SCENE_ID_UNSET), mWildPokemonManage(0),
+      mTargetObjectManage(0), mCommuPlayerManage(0), mNpcManage(0), mPlayerGauge(0), mChapterMessageFileId(-1),
+      mFramesPerUpdate(1), mIsRide0JumpPointsClear(FALSE), mIsRide2JumpPointsClear(FALSE), mTouchedChargePokemon(0),
       mTouchedTeleportPokemon(0), mTouchedRideObjectId(0), mTouchedPokemon(0), mChapterScriptBuffer(0),
       mChapterMessageBuffer(0) {
     for (s32 i = 0; i < 32; i++) {

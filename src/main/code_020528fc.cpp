@@ -827,7 +827,7 @@ BOOL CPokemonSkill::ExecScript(s32 elapsedFrames) {
     if (mScriptBlock == NULL) {
         return 0;
     }
-    if (mRunner.ExecInstructions(0xfffff) == 2) {
+    if (mRunner.ExecInstructions(0xfffff) == SCRIPT_RUN_ENDED) {
         running = FALSE;
         mIsScriptRunning = running;
     } else {

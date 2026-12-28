@@ -148,6 +148,12 @@ struct TargetClearWork {
     /* 160 */ struct TargetClearEffects mEffects;
 };
 
+// CFieldTargetClearState.mScriptFuncIndex, the index into gTargetClearFuncNames
+#define TARGET_CLEAR_FUNC_INIT 0
+#define TARGET_CLEAR_FUNC_BEFORE_ACT 1
+#define TARGET_CLEAR_FUNC_TARGET_CLEAR 2
+#define TARGET_CLEAR_FUNC_AFTER_ACT 3
+#define TARGET_CLEAR_FUNC_TERMINATE 4
 // field state for clearing a target object with Pokemon skills
 class CFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
 public:

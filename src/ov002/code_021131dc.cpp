@@ -14,6 +14,7 @@
 #include "code_0207638c.h"
 #include "code_020697b0.h"
 #include "g3_inlines.h"
+#include "vram_transfer_queue.h"
 
 void CCommuTextPrimitive::BuildMaterialCommands(struct EnvEffectMaterial *material) {
     CTexture *texture __attribute__((aligned(4)));
@@ -113,7 +114,7 @@ void CCommuTextPrimitive::CreateTexture() {
         if (remainder == 0) {
             mPaletteColors[i] = 0;
         } else if (remainder == 1) {
-            mPaletteColors[i] = 0x7fff;
+            mPaletteColors[i] = COLOR15_WHITE;
         } else {
             mPaletteColors[i] = 0;
         }
@@ -175,7 +176,7 @@ void CCommuTextPrimitive::DrawText(const void *text) {
 }
 
 void CCommuTextPrimitive::QueueTextureTransfer() {
-    NNS_GfdRegisterNewVramTransferTask(0, (u16) mTexture->mVramKey << 3, &mTextureData, 0x400);
+    NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE, (u16) mTexture->mVramKey << 3, &mTextureData, 0x400);
 }
 
 void CCommuTextPrimitive::SetScale(struct Vec2 scale) {

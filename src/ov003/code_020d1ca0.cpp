@@ -218,7 +218,7 @@ void CCaptureContext::InitResources() {
     mKeepsRunning = FALSE;
     mIsInputEnabled = FALSE;
     mProgress = CAPTURE_PROGRESS_LOADED;
-    mNextSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
 }
 
 void CCaptureContext::StorePokemonInfo() {

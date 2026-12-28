@@ -147,6 +147,8 @@ struct LinkTextAndNumber;
 #define RANGER_NET_CONNECT_NOTICE_RECEIVED 5
 #define RANGER_NET_CONNECT_NO_PEER 6
 #define RANGER_NET_CONNECT_FAILED 7
+// mMissionIndex of the wireless link: no mission matches the chapter file
+#define RANGER_NET_MISSION_OTHER 0xb
 class RangerNetWireless {
 public:
     void RequestCancel(s32 action);
@@ -342,6 +344,9 @@ public:
     /* 88 */ s32 mFlags;
 };
 
+// RangerNetWaitAnim.mLitIndex: 0 to 2 are the lit mark
+#define RANGER_NET_WAIT_MARK_NONE_LIT 3
+#define RANGER_NET_WAIT_MARK_STOPPED 5
 class RangerNetWaitAnim {
 public:
     RangerNetWaitAnim();
@@ -420,6 +425,8 @@ public:
 #define RANGER_NET_FOOTER_CONFIRM 5
 // RangerNetMessageWindow::mMessageIndex when nothing is requested
 #define RANGER_NET_MESSAGE_NONE 0x52
+// RangerNetMessageWindow.mLayout
+#define RANGER_NET_LAYOUT_HIDDEN 5
 class RangerNetMessageWindow {
 public:
     RangerNetMessageWindow();

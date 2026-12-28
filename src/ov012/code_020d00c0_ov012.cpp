@@ -260,7 +260,7 @@ s32 CSubMap002Scene::Update() {
     sound = &gSoundManager;
     if (mState == SUB_MAP_SCENE_STATE_INPUT && gScreenFaders.IsFading(0) != FALSE) {
         mMenuManager.Update(FIXED12_UNIT);
-        return -2;
+        return SCENE_ID_NONE;
     }
     mMenuManager.Update(FIXED12_UNIT);
     if (mState == SUB_MAP_SCENE_STATE_INPUT) {
@@ -271,7 +271,7 @@ s32 CSubMap002Scene::Update() {
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
-            return -2;
+            return SCENE_ID_NONE;
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
@@ -279,13 +279,13 @@ s32 CSubMap002Scene::Update() {
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
-            return -2;
+            return SCENE_ID_NONE;
         }
     }
     if (mState == SUB_MAP_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
         return SCENE_ID_MAP;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CSubMap002Scene::Draw() {

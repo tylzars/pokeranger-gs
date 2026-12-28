@@ -121,6 +121,8 @@ struct CapturedEffect {
 #define CAPTURE_PARAM_FLAG_EXTRA_BUFFERS 8
 
 /* the data record of a pokemon */
+// mBarKind of a HP bar: the kinds from this one on use the large bar
+#define CAPTURE_HP_BAR_KIND_FIRST_LARGE 3
 struct CapturePokemonParam {
     /* 00 */ s32 mFlagBits;
     /* 04 */ s32 mSpeed;
@@ -161,6 +163,8 @@ struct Vec2;
 #define CAPTURE_POKEMON_STATUS_SLOWED 2
 #define CAPTURE_POKEMON_STATUS_NO_RECOVERY 4
 #define CAPTURE_POKEMON_STATUS_SKILLS_SEALED 8
+// move targets are picked inside a wider screen margin
+#define CAPTURE_POKEMON_STATUS_WIDE_MARGIN 0x80
 // bits of CCapturePokemon mFlags
 #define CAPTURE_POKEMON_FLAG_SHADOW 1
 #define CAPTURE_POKEMON_FLAG_COMMAND_RECEIVED 2
@@ -229,6 +233,10 @@ struct Vec2;
 // CCapturePokemon.mActionStep of a skill use: the skill animation
 #define CAPTURE_SKILL_USE_STEP_ANIM 0
 #define CAPTURE_SKILL_USE_STEP_END_ANIM 1
+// CCapturePokemon.mActionStep of a special action: its first animation
+#define CAPTURE_SPECIAL_STEP_FIRST_ANIM 0
+#define CAPTURE_SPECIAL_STEP_SECOND_ANIM 1
+#define CAPTURE_SPECIAL_STEP_DONE 2
 // CCapturePokemon.mSpecialKind, also the specialKind of a special action: none
 #define CAPTURE_SPECIAL_KIND_NONE 0
 #define CAPTURE_SPECIAL_KIND_RESISTS_ASSIST 1

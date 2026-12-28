@@ -142,7 +142,7 @@ s32 CReleaseScene::Update() {
         mMenuManager.Update(FIXED12_UNIT);
         gMessageWindow.Update();
         mActorManage.UpdateActors(1);
-        return -2;
+        return SCENE_ID_NONE;
     }
     gPlayerGauge->UpdateGauge(1);
     mMenuManager.Update(FIXED12_UNIT);
@@ -158,7 +158,7 @@ s32 CReleaseScene::Update() {
             gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = RELEASE_STATE_FADE_OUT;
-            return -2;
+            return SCENE_ID_NONE;
         }
         if (IsReleaseButtonPressed()) {
             mActors[16].mSlotActor->Disable();
@@ -272,7 +272,7 @@ s32 CReleaseScene::Update() {
             gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = RELEASE_STATE_FADE_OUT;
-            return -2;
+            return SCENE_ID_NONE;
         }
     }
     if (mState == RELEASE_STATE_FADE_OUT && !gScreenFaders.IsFading(0)) {
@@ -282,7 +282,7 @@ s32 CReleaseScene::Update() {
         gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_RELEASE);
         return SCENE_ID_FIELD_MENU;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CReleaseScene::Draw() {

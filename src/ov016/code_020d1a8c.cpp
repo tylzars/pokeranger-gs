@@ -77,24 +77,24 @@ s32 CFieldMenuSuspendScene::Update() {
     if (state == FIELD_MENU_SUSPEND_STATE_FADE_IN) {
         if (gScreenFaders.IsFading(0) == FALSE) {
             mState = FIELD_MENU_SUSPEND_STATE_SAVE;
-            return -2;
+            return SCENE_ID_NONE;
         }
     } else {
         if (state == FIELD_MENU_SUSPEND_STATE_SAVE) {
             if (GetBackupScript()->Update() != 0) {
-                return -2;
+                return SCENE_ID_NONE;
             }
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = FIELD_MENU_SUSPEND_STATE_FADE_OUT;
-            return -2;
+            return SCENE_ID_NONE;
         }
         if (state == FIELD_MENU_SUSPEND_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
             gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_SUSPEND);
             return SCENE_ID_FIELD_MENU;
         }
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CFieldMenuSuspendScene::Draw() {

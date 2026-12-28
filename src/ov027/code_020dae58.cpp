@@ -302,7 +302,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case RANGER_NET_ACTION_EXIT_SCENE:
             SetUsesBlackFade(FALSE);
             StopSeq(25);
-            RequestScene(-3);
+            RequestScene(SCENE_ID_PREVIOUS);
             return;
         case RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU:
             RequestAction(RANGER_NET_ACTION_DISABLE_INPUT, FALSE);
@@ -2738,7 +2738,7 @@ BOOL RangerNetBanner::HasAnyFlag() {
 
 RangerNetWaitAnim::RangerNetWaitAnim() {
     mMenuManager = NULL;
-    mLitIndex = 5;
+    mLitIndex = RANGER_NET_WAIT_MARK_STOPPED;
     mLitFrames = 0;
 }
 
@@ -2752,19 +2752,19 @@ void RangerNetWaitAnim::Init(MenuManager *menuManager) {
 void RangerNetWaitAnim::Start() {
     SetVisible(1);
     mLitFrames = 0;
-    mLitIndex = 3;
+    mLitIndex = RANGER_NET_WAIT_MARK_NONE_LIT;
     ApplyAnimation();
 }
 
 void RangerNetWaitAnim::Stop() {
     SetVisible(0);
-    mLitIndex = 5;
+    mLitIndex = RANGER_NET_WAIT_MARK_STOPPED;
 }
 
 void RangerNetWaitAnim::Update() {
     s32 frames;
 
-    if (mLitIndex == 5) {
+    if (mLitIndex == RANGER_NET_WAIT_MARK_STOPPED) {
         return;
     }
     frames = mLitFrames;

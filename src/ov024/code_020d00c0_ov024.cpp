@@ -128,7 +128,7 @@ void CPlayerSelectScene::CreateActors() {
     secondPlayer = GetActor(1);
     secondPlayer->Enable();
     frontOutline = GetActor(2);
-    frontOutline->SetSolidColor(0x7fff);
+    frontOutline->SetSolidColor(COLOR15_WHITE);
     j = 3;
     do {
         outline = GetActor(j);
@@ -289,7 +289,7 @@ s32 CPlayerSelectScene::Update() {
     }
     CActorManage::UpdateActors(1);
     gMessageWindow.Update();
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CPlayerSelectScene::Draw() {

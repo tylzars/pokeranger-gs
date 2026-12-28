@@ -39,6 +39,8 @@ struct BrowserNameOrderRow;
 #define POKEMON_ID_MEWTWO_BOSS 0x19b
 #define POKEMON_ID_CROBAT_BOSS 0x1a0
 #define POKEMON_ID_RAIKOU_BOSS 0x1a1
+// numbers from this one on are partners of another player
+#define POKEMON_ID_FIRST_MULTI_PARTNER 0x1f4
 #define POKEMON_ID_PIPLUP 0x2a4
 #define POKEMON_ID_DEOXYS 0x301
 #define POKEMON_ID_NONE 0xffff

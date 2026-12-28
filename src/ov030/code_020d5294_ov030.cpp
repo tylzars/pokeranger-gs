@@ -4,6 +4,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "game_files.h"
+#include "vram_transfer_queue.h"
 
 void CSignMemoWindow::LoadIcon(s32 charOffset, s32 paletteNo, s32 signIndex) {
     s32 pokemonId;
@@ -34,7 +35,8 @@ void CSignMemoWindow::QueueIconPalette() {
     s32 offset;
 
     offset = mIconPaletteNo << 5;
-    NNS_GfdRegisterNewVramTransferTask(0xe, offset, mIconFiles.mPaletteFile.GetRawData(), 0x20);
+    NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_MAIN_OBJ_PALETTE, offset, mIconFiles.mPaletteFile.GetRawData(),
+                                       0x20);
 }
 
 CSignListScene::CSignListScene() {}

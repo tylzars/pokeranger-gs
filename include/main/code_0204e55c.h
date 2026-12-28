@@ -5,6 +5,17 @@
 
 class MenuManager;
 struct SignSceneDataBase;
+// CommuMessageBar.mFlags
+#define COMMU_MESSAGE_BAR_REQUESTED 1
+#define COMMU_MESSAGE_BAR_SHOWN 2
+#define COMMU_MESSAGE_BAR_MOVING 4
+// set when the status text is printed
+#define COMMU_MESSAGE_BAR_STATUS_PRINTED 8
+#define COMMU_MESSAGE_BAR_HAS_ICON 0x10
+#define COMMU_MESSAGE_BAR_STATUS_TEXT 0x20
+// the status text goes with the icon of the target pokemon
+#define COMMU_MESSAGE_BAR_STATUS_HAS_ICON 0x40
+#define COMMU_MESSAGE_BAR_ALERT 0x80
 // Prints one line of text into a menu label and slides it on and off the screen.
 class CommuMessageBar {
 public:
@@ -32,7 +43,9 @@ public:
     /* 60 */ s32 mIconOffsetX;
 };
 
-// SignSceneData.mSignIndex: the sign that adds a partner
+// SignSceneData.mSignIndex; 0 to 3 are the PLAYER_RIDE_ kinds
+#define SIGN_INDEX_HO_OH 5
+// the sign that adds a partner
 #define SIGN_INDEX_PARTNER_ADD 24
 
 // The values passed to and from the sign scene; the release scene loads the background index too.

@@ -57,11 +57,11 @@ void CSkyGamePlayerControl::UpdateGameControl(CSkyContext *context, BOOL isMovin
         }
         player = mPlayer;
         if (mAnimCycleFrames >= 0x90) {
-            if (player->mAnimSequence != 0) {
-                player->mRequestedAnimSequence = 0;
+            if (player->mAnimSequence != SKY_PLAYER_SEQUENCE_HOVER) {
+                player->mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_HOVER;
             }
-        } else if (player->mAnimSequence != 1) {
-            player->mRequestedAnimSequence = 1;
+        } else if (player->mAnimSequence != SKY_PLAYER_SEQUENCE_FLY) {
+            player->mRequestedAnimSequence = SKY_PLAYER_SEQUENCE_FLY;
         }
     }
     UpdateCamera(context, TRUE);

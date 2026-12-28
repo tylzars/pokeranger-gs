@@ -145,7 +145,7 @@ s32 CDownloadMissionRestartScene::Update() {
             }
             break;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CDownloadMissionRestartScene::Draw() {

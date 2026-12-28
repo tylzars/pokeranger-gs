@@ -9,6 +9,7 @@
 #include "ov002/code_0210bb3c_ov002.h"
 #include "ov002/code_0210e584.h"
 #include "code_02079c48.h"
+#include "main/scene_ids.h"
 
 CCommuField::CCommuField() : mPlayer(NULL) {}
 
@@ -157,7 +158,7 @@ s32 CCommuField::Update() {
         questState = gCommuData.mQuestState;
         if (questState != COMMU_QUEST_STATE_CLEARED && questState != COMMU_QUEST_STATE_ENDED) {
             gCommuData.mExitKind = COMMU_EXIT_KIND_QUEST_LOST;
-            return -2;
+            return SCENE_ID_NONE;
         }
         gCommuData.mExitKind = COMMU_EXIT_KIND_LOST_AFTER_END;
     }

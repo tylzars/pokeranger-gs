@@ -257,7 +257,7 @@ void CFieldWildPokemon::CallActScript() {
     if (mActScript == NULL) {
         return;
     }
-    if (mScriptRunner.ExecInstructions(0xfffff) != 2) {
+    if (mScriptRunner.ExecInstructions(0xfffff) != SCRIPT_RUN_ENDED) {
         return;
     }
     act = mActKind;
@@ -302,7 +302,7 @@ BOOL CFieldWildPokemon::CallActScriptInit() {
     if (mActScript == NULL) {
         return FALSE;
     }
-    if (mScriptRunner.ExecInstructions(0xfffff) == 2) {
+    if (mScriptRunner.ExecInstructions(0xfffff) == SCRIPT_RUN_ENDED) {
         script = mActScript;
         *--mScriptRunner.mStackTop = (s32) this;
         if (mScriptRunner.StartNamedFunction(script, "init") == 0) {
@@ -320,7 +320,7 @@ BOOL CFieldWildPokemon::CallHideScriptInit() {
     if (mHideScript == NULL) {
         return FALSE;
     }
-    if (mScriptRunner.ExecInstructions(0xfffff) == 2) {
+    if (mScriptRunner.ExecInstructions(0xfffff) == SCRIPT_RUN_ENDED) {
         script = mHideScript;
         *--mScriptRunner.mStackTop = (s32) this;
         if (mScriptRunner.StartNamedFunction(script, "init") == 0) {

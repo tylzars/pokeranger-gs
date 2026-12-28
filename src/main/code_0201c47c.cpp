@@ -14,6 +14,7 @@
 #include "game_files.h"
 #include "gx_blend_planes.h"
 #include "text_colors.h"
+#include "vram_transfer_queue.h"
 
 void ScrollList::SetScrollAndRow(s32 scroll, s32 row) {
     s32 i;
@@ -701,19 +702,19 @@ void MessageWindow::QueueScreenCopy(s32 srcX, s32 srcY, s32 width, u16 height, u
 
     switch (mBg) {
         case BG_MAIN_0:
-            type = 8;
+            type = VRAM_TRANSFER_MAIN_BG0_SCREEN;
             base = (s32) G2_GetBG0ScrPtr();
             break;
         case BG_MAIN_1:
-            type = 9;
+            type = VRAM_TRANSFER_MAIN_BG1_SCREEN;
             base = (s32) G2_GetBG1ScrPtr();
             break;
         case BG_MAIN_2:
-            type = 0xa;
+            type = VRAM_TRANSFER_MAIN_BG2_SCREEN;
             base = G2_GetBG2ScrPtr();
             break;
         case BG_MAIN_3:
-            type = 0xb;
+            type = VRAM_TRANSFER_MAIN_BG3_SCREEN;
             base = G2_GetBG3ScrPtr();
             break;
     }

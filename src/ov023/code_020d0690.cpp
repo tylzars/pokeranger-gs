@@ -11,6 +11,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "message_ids.h"
+#include "main/scene_ids.h"
 
 CWaterContext *gCurrentWaterContext;
 const u8 gWaterInfoMessageIds[12] = {MSG_SIGN_INPUT_CATCH_UP_POKEMON,
@@ -50,7 +51,7 @@ void CWaterContext::Init() {
     effects->InitActors(0x40);
     mFlags = WATER_FLAG_UPDATE | WATER_FLAG_GAUGE_SHOWN | 1;
     mColorFilter.mDrawSortKey = -1;
-    mNextSceneId = -1;
+    mNextSceneId = SCENE_ID_UNSET;
     mEnableFlags = -1;
     dataId = 0x6aa;
     if (gSaveData.GetPlayerSex() != 0) {

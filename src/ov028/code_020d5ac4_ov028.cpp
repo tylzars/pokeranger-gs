@@ -23,6 +23,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020697b0.h"
 #include "game_files.h"
+#include "vram_transfer_queue.h"
 
 void DemoBackground::LoadBg() {
     struct BgFiles bgFiles;
@@ -522,7 +523,7 @@ void CDemoLargeBmpMap::LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuff
                 if (isDirect) {
                     GX_LoadTex(data, dest, 0x200);
                 } else {
-                    NNS_GfdRegisterNewVramTransferTask(0, dest, data, 0x200);
+                    NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE, dest, data, 0x200);
                 }
                 bits[slot >> 5] |= 1 << (slot & 0x1f);
                 struct DemoLargeBmpMapObject *entry = &mObjects[slot];
@@ -546,8 +547,8 @@ void CDemoLargeBmpMap::LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuff
             if (isDirect) {
                 GX_LoadTex(block->mPixels + sourceOffset, mTexAddress + destOffset, mTileRowSize * 16);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0, mTexAddress + destOffset, block->mPixels + sourceOffset,
-                                                   mTileRowSize * 16);
+                NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_TEXTURE, mTexAddress + destOffset,
+                                                   block->mPixels + sourceOffset, mTileRowSize * 16);
             }
             mPlane.SetTilePalette(tileY + tileX * 32,
                                   mPlttAddress + ((u8 *) block)[(u32) ((tileRow << 1) + k + 4)] * 32,

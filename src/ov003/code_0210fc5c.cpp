@@ -466,14 +466,14 @@ void CSkyEnemyObject::UpdateBaseHeight() {
             if ((flags & SKY_ENEMY_BOB_REPEATS) != 0) {
                 *(u32 *) &mFlags &= ~SKY_ENEMY_BOB_CYCLE_DONE;
                 mBobFrames = 0;
-                if (mBobGoalValue == 0x8000) {
+                if (mBobGoalValue == ANGLE_HALF_TURN) {
                     mBobFrameCount = mBobSecondHalfFrameCount;
-                    mBobStartValue = 0x8000;
-                    mBobGoalValue = 0x10000;
+                    mBobStartValue = ANGLE_HALF_TURN;
+                    mBobGoalValue = ANGLE_FULL_TURN;
                 } else {
                     mBobFrameCount = mBobFirstHalfFrameCount;
                     mBobStartValue = 0;
-                    mBobGoalValue = 0x8000;
+                    mBobGoalValue = ANGLE_HALF_TURN;
                     mFlags = mFlags | SKY_ENEMY_BOB_CYCLE_DONE;
                 }
             } else {
@@ -509,7 +509,7 @@ void CSkyEnemyObject::StartBob(s32 amplitude, s32 firstFrames, s32 totalFrames) 
     mBobSecondHalfFrameCount = totalFrames - firstFrames;
     mBobFrameCount = mBobFirstHalfFrameCount;
     mBobStartValue = 0;
-    mBobGoalValue = 0x8000;
+    mBobGoalValue = ANGLE_HALF_TURN;
 }
 
 void CSkyEnemyObject::RestartBob() {
@@ -518,7 +518,7 @@ void CSkyEnemyObject::RestartBob() {
     mBobFrames = 0;
     mBobFrameCount = mBobFirstHalfFrameCount;
     mBobStartValue = 0;
-    mBobGoalValue = 0x8000;
+    mBobGoalValue = ANGLE_HALF_TURN;
 }
 
 void CSkyEnemyObject::StartBobSweep(s32 amplitude, s32 frames, s32 startAngle, s32 goalAngle) {

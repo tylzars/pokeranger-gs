@@ -131,7 +131,7 @@ s32 CDemoScene::UpdateContext(CDemoContext *context, s32 unused) {
     s32 sceneId;
 
     state = mState;
-    nextSceneId = -2;
+    nextSceneId = SCENE_ID_NONE;
     if (state) {
         state->Proc(context, 1);
     }

@@ -4,6 +4,7 @@
 #include "code_02069274.h"
 #include "code_020744a4.h"
 #include "cache_flush_and_invalidate.h"
+#include "vram_transfer_queue.h"
 
 #pragma optimization_level 3
 
@@ -199,7 +200,7 @@ BOOL BgFileSet::AdvanceLoads() {
 }
 
 ScreenCopy::ScreenCopy() {
-    mTransferType = 8;
+    mTransferType = VRAM_TRANSFER_MAIN_BG0_SCREEN;
     mScrPtr = NULL;
     mSrcX = 0;
     mSrcY = 0;
@@ -217,38 +218,38 @@ void ScreenCopy::Init(s32 screen, s32 bgNumber, s32 srcX, u16 srcY, u16 width, u
     if (screen == 0) {
         switch (bgNumber) {
             case 0:
-                mTransferType = 8;
+                mTransferType = VRAM_TRANSFER_MAIN_BG0_SCREEN;
                 mScrPtr = (u8 *) G2_GetBG0ScrPtr();
                 break;
             case 1:
-                mTransferType = 9;
+                mTransferType = VRAM_TRANSFER_MAIN_BG1_SCREEN;
                 mScrPtr = (u8 *) G2_GetBG1ScrPtr();
                 break;
             case 2:
-                mTransferType = 0xa;
+                mTransferType = VRAM_TRANSFER_MAIN_BG2_SCREEN;
                 mScrPtr = (u8 *) G2_GetBG2ScrPtr();
                 break;
             case 3:
-                mTransferType = 0xb;
+                mTransferType = VRAM_TRANSFER_MAIN_BG3_SCREEN;
                 mScrPtr = (u8 *) G2_GetBG3ScrPtr();
                 break;
         }
     } else {
         switch (bgNumber) {
             case 0:
-                mTransferType = 0x18;
+                mTransferType = VRAM_TRANSFER_SUB_BG0_SCREEN;
                 mScrPtr = (u8 *) G2S_GetBG0ScrPtr();
                 break;
             case 1:
-                mTransferType = 0x19;
+                mTransferType = VRAM_TRANSFER_SUB_BG1_SCREEN;
                 mScrPtr = (u8 *) G2S_GetBG1ScrPtr();
                 break;
             case 2:
-                mTransferType = 0x1a;
+                mTransferType = VRAM_TRANSFER_SUB_BG2_SCREEN;
                 mScrPtr = (u8 *) G2S_GetBG2ScrPtr();
                 break;
             case 3:
-                mTransferType = 0x1b;
+                mTransferType = VRAM_TRANSFER_SUB_BG3_SCREEN;
                 mScrPtr = (u8 *) G2S_GetBG3ScrPtr();
                 break;
         }

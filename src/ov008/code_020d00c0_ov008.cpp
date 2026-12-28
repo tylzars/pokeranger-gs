@@ -256,7 +256,7 @@ s32 CBrowserScene::Update() {
             } else if (mPokemonDetail.mIsReloadPending == TRUE) {
                 mPokemonDetail.ReloadPokemon();
             }
-            return -2;
+            return SCENE_ID_NONE;
         }
         mState = BROWSER_SCENE_STATE_INPUT;
         mMenuManager.SetScrollListEnabled(TRUE);
@@ -274,7 +274,7 @@ s32 CBrowserScene::Update() {
     RedrawRows();
     if (mNeedsViewDraw == TRUE) {
         DrawViewText();
-        return -2;
+        return SCENE_ID_NONE;
     }
     if (mState == BROWSER_SCENE_STATE_INPUT) {
         switch (mViewKind) {
@@ -294,10 +294,10 @@ s32 CBrowserScene::Update() {
     }
     if (mState == BROWSER_SCENE_STATE_INPUT && isBusy == FALSE) {
         if (TryOpenMap() == TRUE) {
-            return -2;
+            return SCENE_ID_NONE;
         }
         if (mMenuManager.IsScreenMoving(0) == TRUE) {
-            return -2;
+            return SCENE_ID_NONE;
         }
         switch (mMenuManager.GetPressedButtonId(1)) {
             case BROWSER_BUTTON_VIEW_LIST:
@@ -312,7 +312,7 @@ s32 CBrowserScene::Update() {
                         DrawRow(i, i);
                     }
                     SetupView();
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case BROWSER_BUTTON_VIEW_GROUP:
@@ -323,7 +323,7 @@ s32 CBrowserScene::Update() {
                     mPokemonDetail.SetPokemonId(-1);
                     PrintCompleteCount();
                     SetupView();
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case BROWSER_BUTTON_VIEW_ASSIST:
@@ -334,7 +334,7 @@ s32 CBrowserScene::Update() {
                     mPokemonDetail.SetPokemonId(-1);
                     PrintCompleteCount();
                     SetupView();
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case BROWSER_BUTTON_VIEW_FIELD_MOVE:
@@ -345,7 +345,7 @@ s32 CBrowserScene::Update() {
                     mPokemonDetail.SetPokemonId(-1);
                     PrintCompleteCount();
                     SetupView();
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 break;
             case BROWSER_BUTTON_CLOSE:
@@ -356,7 +356,7 @@ s32 CBrowserScene::Update() {
                 mState = BROWSER_SCENE_STATE_FADE_OUT;
                 mNextSceneId = SCENE_ID_FIELD_MENU;
                 mMenuManager.SetScrollListEnabled(FALSE);
-                return -2;
+                return SCENE_ID_NONE;
         }
         pressed = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (pressed & PAD_KEY_B)) {
@@ -367,7 +367,7 @@ s32 CBrowserScene::Update() {
             mState = BROWSER_SCENE_STATE_FADE_OUT;
             mNextSceneId = SCENE_ID_FIELD_MENU;
             mMenuManager.SetScrollListEnabled(FALSE);
-            return -2;
+            return SCENE_ID_NONE;
         }
         if ((u16) (pressed & PAD_KEY_L)) {
             soundManager->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
@@ -389,7 +389,7 @@ s32 CBrowserScene::Update() {
                 PrintCompleteCount();
             }
             SetupView();
-            return -2;
+            return SCENE_ID_NONE;
         }
         if ((u16) (pressed & PAD_KEY_R)) {
             soundManager->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
@@ -411,7 +411,7 @@ s32 CBrowserScene::Update() {
                 PrintCompleteCount();
             }
             SetupView();
-            return -2;
+            return SCENE_ID_NONE;
         }
     }
     if (mState == BROWSER_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
@@ -427,7 +427,7 @@ s32 CBrowserScene::Update() {
         }
         return mNextSceneId;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 BOOL CBrowserScene::UpdateListView() {

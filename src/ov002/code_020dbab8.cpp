@@ -406,7 +406,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
         case TARGET_CLEAR_STEP_LOAD_ACTORS:
             if (LoadEventActors(context) == TRUE) {
                 mFadeLevel = 0;
-                mScriptFuncIndex = 0;
+                mScriptFuncIndex = TARGET_CLEAR_FUNC_INIT;
                 mClearStep = TARGET_CLEAR_STEP_RUN_SCRIPT;
             }
             break;
@@ -424,7 +424,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
                 UpdateSkillStates();
                 if (mUsesSingleScreenFade == TRUE) {
                     if (mIsOthersSwitchPending == TRUE) {
-                        if (mScriptFuncIndex > 2) {
+                        if (mScriptFuncIndex > TARGET_CLEAR_FUNC_TARGET_CLEAR) {
                             SetOtherActorsEnabled(TRUE);
                             context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE |
                                                     FIELD_ACTIVE_WILD_UPDATE | FIELD_ACTIVE_WILD_PAUSED |
@@ -524,7 +524,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             if (row >= 10) {
                 loader->SetAsync(mSavedIsAsync, "BinaryFileLoadManage.h", 0x18a, "");
                 mFadeLevel = 0;
-                mScriptFuncIndex = 0;
+                mScriptFuncIndex = TARGET_CLEAR_FUNC_INIT;
                 mClearStep = TARGET_CLEAR_STEP_GROUP_RUN_SCRIPT;
             } else {
                 mTextureRowIndex = row;
@@ -565,7 +565,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
                     }
                 }
                 if (mIsOthersSwitchPending == TRUE) {
-                    if (mScriptFuncIndex > 2) {
+                    if (mScriptFuncIndex > TARGET_CLEAR_FUNC_TARGET_CLEAR) {
                         SetOtherActorsEnabled(TRUE);
                         context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE |
                                                 FIELD_ACTIVE_WILD_UPDATE | FIELD_ACTIVE_WILD_PAUSED |
@@ -774,12 +774,12 @@ BOOL CFieldTargetClearState::UpdateClearScript() {
     isRunning = TRUE;
     isLoaded = mScriptData.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded != 0) {
-        if (mScriptRunner.ExecInstructions(0xfffff) == 2) {
-            if (mScriptFuncIndex >= 4 && AreSkillsDone() == FALSE) {
+        if (mScriptRunner.ExecInstructions(0xfffff) == SCRIPT_RUN_ENDED) {
+            if (mScriptFuncIndex >= TARGET_CLEAR_FUNC_TERMINATE && AreSkillsDone() == FALSE) {
                 return TRUE;
             }
             script = &mScriptData;
-            if (mScriptFuncIndex <= 4) {
+            if (mScriptFuncIndex <= TARGET_CLEAR_FUNC_TERMINATE) {
                 block = script->GetScriptBlock();
                 if (block) {
                     mScriptRunner.Init(mScriptStack, 0x80);

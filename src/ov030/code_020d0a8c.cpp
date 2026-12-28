@@ -16,6 +16,7 @@
 #include "actor_load_flags.h"
 #include "message_ids.h"
 #include "text_colors.h"
+#include "vram_transfer_queue.h"
 
 CSignMemoListState gSignMemoListState;
 
@@ -165,7 +166,7 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
                 }
 // the next step (SIGN_MEMO_LIST_STEP_DECIDE) and the row count of the copied rectangle
                 s32 nextStep = 3;
-                QueueScreenRect(0xb, 0xc, 0x18, 0xa, 0x14, 0xc, nextStep);
+                QueueScreenRect(VRAM_TRANSFER_MAIN_BG3_SCREEN, 0xc, 0x18, 0xa, 0x14, 0xc, nextStep);
                 fader->StartFadeOut(0, 0xf, FADE_COLOR_BLACK);
                 fader->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
                 mState = nextStep;
@@ -306,7 +307,7 @@ void CSignMemoListState::LoadBackgrounds() {
     UploadBgFiles(&mBgFiles);
     canEdit = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
     if (canEdit == FALSE) {
-        QueueScreenRect(0xb, 0, 0x1b, 0xa, 0x14, 0xc, 3);
+        QueueScreenRect(VRAM_TRANSFER_MAIN_BG3_SCREEN, 0, 0x1b, 0xa, 0x14, 0xc, 3);
     }
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
     bgFiles.mBg = 1;
@@ -638,7 +639,7 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
         if (rectIndex < 0) {
             scrollMax = mScrollMax;
             if (scrollMax != 0) {
-                if (mTouchedRectIndex != 0x63) {
+                if (mTouchedRectIndex != SIGN_MEMO_RECT_SCROLL_KNOB) {
                     s16 knobX = mSprites[2].mMover.mPosition.mX >> 12;
                     s16 knobY = mSprites[2].mMover.mPosition.mY >> 12;
                     if (touchX >= knobX && touchX < (s16) (knobX + 0x10) && touchY >= knobY &&
@@ -648,7 +649,7 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
                         isOnKnob = FALSE;
                     }
                     if (isOnKnob == TRUE) {
-                        mTouchedRectIndex = 0x63;
+                        mTouchedRectIndex = SIGN_MEMO_RECT_SCROLL_KNOB;
                     }
                 } else {
                     fixedScrollMax = scrollMax << 0xc;

@@ -26,7 +26,7 @@ s32 CCaptureBG::Load(s32 charFileId, s32 paletteFileId) {
     isCharDone = FALSE;
     mTexture = NULL;
     mTexturePalette = NULL;
-    mColor = 0x7fff;
+    mColor = COLOR15_WHITE;
     mLoadState = isCharDone;
     charState = mCharFile.mFileLoadState;
     if (charState == FILE_LOAD_LOADED) {

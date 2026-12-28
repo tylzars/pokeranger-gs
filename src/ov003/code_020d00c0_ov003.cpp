@@ -16,6 +16,7 @@
 #include "ov003/code_020f81fc.h"
 #include "sound_ids.h"
 #include "code_02079c48.h"
+#include "main/scene_ids.h"
 
 class CCaptureContext *gCaptureContext;
 CameraHolder gCaptureCamera;
@@ -146,7 +147,7 @@ s32 CCaptureScene::UpdateCapture() {
     s32 nextSceneId;
 
     state = mState;
-    result = -2;
+    result = SCENE_ID_NONE;
     if (state) {
         state->Proc(gCaptureContext, 1);
     }

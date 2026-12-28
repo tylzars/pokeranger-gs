@@ -309,6 +309,9 @@ public:
 #define LEVEL_UP_PROMPT_PARTNER 1
 #define LEVEL_UP_PROMPT_NONE 3
 // CMultiPlayLevelUpScene::mSelectedRow
+#define LEVEL_UP_ROW_FIRST 0
+#define LEVEL_UP_ROW_SECOND 1
+#define LEVEL_UP_ROW_THIRD 2
 #define LEVEL_UP_ROW_NONE 4
 // CMultiPlayLevelUpScene::mCursorIndex
 #define LEVEL_UP_CURSOR_FIRST_RAISE 0

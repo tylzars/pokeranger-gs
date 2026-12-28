@@ -126,7 +126,7 @@ s32 CSaveBetweenChaptersScene::Update() {
             }
             break;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 void CSaveBetweenChaptersScene::Draw() {

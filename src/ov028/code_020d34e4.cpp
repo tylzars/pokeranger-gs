@@ -571,7 +571,7 @@ void CDemoObjectManage::UpdateActors(s32 frames) {
             }
         }
     }
-    mUpdatingObjectId = 0xffffffff;
+    mUpdatingObjectId = DEMO_OBJECT_ID_NONE;
 }
 
 s32 CDemoObject::GetSortKey() {

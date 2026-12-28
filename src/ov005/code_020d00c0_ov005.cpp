@@ -93,7 +93,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
 
     if (mState != COMMU_AREA_CHANGE_SCENE_STATE_END && commuDataManager->IsDisconnected()) {
         gCommuData.mExitKind = COMMU_EXIT_KIND_QUEST_LOST;
-        return -2;
+        return SCENE_ID_NONE;
     }
     switch (mState) {
         case COMMU_AREA_CHANGE_SCENE_STATE_WAIT_PLAYERS: {
@@ -190,7 +190,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             place = areaMap->mStartIndex;
             while (mAreaIndex < areaMap->mAreaCount) {
                 if (!file->CreateLayers()) {
-                    return -2;
+                    return SCENE_ID_NONE;
                 }
                 struct PlacementLayerView *enemyLayer = (struct PlacementLayerView *) file->FindLayer(MAP_LAYER_ENEMY);
                 if (enemyLayer != NULL) {
@@ -261,7 +261,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     break;
                 }
                 mState = COMMU_AREA_CHANGE_SCENE_STATE_LOAD_FILE;
-                return -2;
+                return SCENE_ID_NONE;
             }
             if (mPickedCount > 8) {
                 MATH_QSort(gCommuPickEntries, mPickedCount, 12, (s32(*)(...)) CompareCommuPickEntries, 0);
@@ -393,7 +393,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             gCommuData.mIsTimerStarted = FALSE;
             return SCENE_ID_MULTI_PLAY_QUEST_START;
     }
-    return -2;
+    return SCENE_ID_NONE;
 }
 
 s32 CompareCommuPickEntries(struct CommuPickEntry *left, struct CommuPickEntry *right) {

@@ -106,7 +106,7 @@ void CEnvEffectMorpthPrimTri::Setup(void *data) {
                 goalTriangles[j].mVertices[vertex].mY - startTriangles[j].mVertices[vertex].mY;
         }
     }
-    mState = 8;
+    mState = PRIM_TRI_STATE_MORPHING;
     mAlpha = mMaterial.mAlpha;
     InitAlphaRampFromAlpha(gMorpthPrimTriAlphaRamps, &mAlphaRamp, mAlpha);
     if (mFades == FALSE) {

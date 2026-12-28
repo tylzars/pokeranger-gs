@@ -12,7 +12,7 @@ void TextPrinter::InsertNpcNameText() {
     s32 messageIndex;
 
     mText++;
-    messageIndex = GetInsertId(*mText & 0xf);
+    messageIndex = GetInsertId(*mText & MESSAGE_TAG_DIGIT_MASK);
     mText++;
     mText++;
     mReturnText = mText;
@@ -429,7 +429,7 @@ BOOL MessagePrinter::ReadColorTag() {
     mText++;
     s32 colors[6] = {TEXT_GRAY_COLOR_DARK, TEXT_GRAY_COLOR_DARK, TEXT_GRAY_COLOR_LIGHT,
                      TEXT_GRAY_COLOR_RED,  TEXT_GRAY_COLOR_BLUE, TEXT_GRAY_COLOR_GREEN};
-    mColor = colors[*mText & 0xf];
+    mColor = colors[*mText & MESSAGE_TAG_DIGIT_MASK];
     mText++;
     mText++;
     return TRUE;
@@ -442,7 +442,7 @@ BOOL MessagePrinter::ReadIntervalTag() {
     tensText = mText;
     mText++;
     onesText = mText;
-    interval = (*tensText & 0xf) * 0xa + (*onesText++ & 0xf);
+    interval = (*tensText & MESSAGE_TAG_DIGIT_MASK) * 0xa + (*onesText++ & MESSAGE_TAG_DIGIT_MASK);
     mText = onesText;
     mText++;
     SetCharInterval(interval);
@@ -468,9 +468,9 @@ BOOL MessagePrinter::InsertIcon() {
     s32 i;
 
     mText++;
-    iconNumber = (*mText & 0xf) * 0xa;
+    iconNumber = (*mText & MESSAGE_TAG_DIGIT_MASK) * 0xa;
     mText++;
-    iconNumber += *mText & 0xf;
+    iconNumber += *mText & MESSAGE_TAG_DIGIT_MASK;
     mText++;
     mText++;
     mReturnText = mText;
@@ -499,7 +499,7 @@ BOOL MessagePrinter::InsertPokemonName() {
     s32 messageIndex;
 
     mText++;
-    messageIndex = GetMessageParam(*mText & 0xf);
+    messageIndex = GetMessageParam(*mText & MESSAGE_TAG_DIGIT_MASK);
     mText++;
     mText++;
     mReturnText = mText;
@@ -512,7 +512,7 @@ BOOL MessagePrinter::InsertNpcName() {
     s32 messageIndex;
 
     mText++;
-    messageIndex = GetMessageParam(*mText & 0xf);
+    messageIndex = GetMessageParam(*mText & MESSAGE_TAG_DIGIT_MASK);
     mText++;
     mText++;
     mReturnText = mText;

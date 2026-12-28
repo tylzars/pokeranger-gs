@@ -6,6 +6,8 @@
 
 struct NNSG2dCharCanvas;
 struct CG2DCell;
+// The bits of a digit character of a tag in a message that hold its value.
+#define MESSAGE_TAG_DIGIT_MASK 0xf
 // MessagePrinter.mState, returned by UpdateMessage
 #define MESSAGE_STATE_STOPPED 0
 #define MESSAGE_STATE_TYPING 1

@@ -45,7 +45,7 @@ void PokemonDetail::ReadPokemonData() {
         mBrowserState = gSaveData.GetSceneArg(2);
         gSaveData.SetSceneArg(1, -1);
         gSaveData.SetSceneArg(2, -1);
-    } else if (mPokemonId >= 0x1f4) {
+    } else if (mPokemonId >= POKEMON_ID_FIRST_MULTI_PARTNER) {
         mBrowserState = BROWSER_ENTRY_PARTNER;
     } else {
         mBrowserState = *(u8 *) gSaveData.GetBrowserEntry(pokemonRow->mBrowserNumber);
@@ -104,7 +104,7 @@ void PokemonDetail::PrintPokemonText() {
                                      TEXT_COLOR_WHITE, 1, TRUE);
     }
     number = LookupShownNumber(mPokemonId);
-    if (mPokemonId >= 0x1f4) {
+    if (mPokemonId >= POKEMON_ID_FIRST_MULTI_PARTNER) {
         number = gSaveData.GetMultiPartnerIndex() + 1;
         if (number == 0xdf) {
             number = 1;
@@ -128,7 +128,7 @@ void PokemonDetail::PrintPokemonText() {
     }
     OS_SPrintf(numberText, sNumberFormat, number);
     mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL, numberText, 0x1b, 0, TEXT_COLOR_TAN, 0, FALSE);
-    if (mPokemonId >= 0x1f4) {
+    if (mPokemonId >= POKEMON_ID_FIRST_MULTI_PARTNER) {
         mMenuManager->PrintLabelText(
             1, POKEMON_DETAIL_MENU_CAPTURE_HINT_LABEL,
             messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, MSG_BROWSER_CAPTURE_HINTS_TIME_TRAVELER), 4, 1,

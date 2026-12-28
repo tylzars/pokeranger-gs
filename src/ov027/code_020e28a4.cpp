@@ -222,7 +222,7 @@ RangerNetMessageWindow::RangerNetMessageWindow() {
     mIsConfirming = FALSE;
     mNameText = NULL;
     mFooterIndex = 0;
-    mLayout = 5;
+    mLayout = RANGER_NET_LAYOUT_HIDDEN;
 }
 
 RangerNetMessageWindow::~RangerNetMessageWindow() {}
@@ -261,7 +261,7 @@ void RangerNetMessageWindow::Update() {
     mIsConfirming = FALSE;
     mNameText = NULL;
     mFooterIndex = 0;
-    mLayout = 5;
+    mLayout = RANGER_NET_LAYOUT_HIDDEN;
 }
 
 void RangerNetMessageWindow::RequestMessage(s32 messageIndex) {

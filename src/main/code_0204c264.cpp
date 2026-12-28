@@ -19,6 +19,7 @@
 #include "menu_parts.h"
 #include "menu_anims.h"
 #include "text_colors.h"
+#include "vram_transfer_queue.h"
 
 s32 gCommuMapRight = 254;
 s32 gCommuMapLeft = 105;
@@ -235,7 +236,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
                     mMapButtons[i] = (CMenuButton *) menu->FindComponent(gCommuPlayerMapIconIds[i]);
                     mMapButtons[i]->mCell.mPriority = 2;
                     mMapButtons[i]->mVisible = FALSE;
-                    mShownSlotAids[i] = -2;
+                    mShownSlotAids[i] = SHOWN_SLOT_AID_NOT_SET;
                 }
                 for (i = 0; i < 9; i++) {
                     mMapButtons[i + 4] = (CMenuButton *) menu->FindComponent(gCommuExitMarkerIds[i]);
@@ -470,7 +471,7 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 slot, s32 aid) {
         if (sex != mShownPlayerSexes[slot]) {
             mShownPlayerSexes[slot] = sex;
             s32 paletteOffset = (shownAid + 2) << 5;
-            NNS_GfdRegisterNewVramTransferTask(0x1e, paletteOffset,
+            NNS_GfdRegisterNewVramTransferTask(VRAM_TRANSFER_SUB_OBJ_PALETTE, paletteOffset,
                                                mStateIconPalettes + ((sex == 0 ? shownAid : shownAid + 4) << 5), 0x20);
         }
     }

@@ -14,7 +14,7 @@ BOOL MessagePrinter::InsertTagF() {
     s32 messageIndex;
 
     mText++;
-    messageIndex = GetMessageParam(*mText & 0xf);
+    messageIndex = GetMessageParam(*mText & MESSAGE_TAG_DIGIT_MASK);
     mText++;
     mText++;
     mReturnText = mText;
@@ -27,7 +27,7 @@ BOOL MessagePrinter::InsertTagT() {
     s32 messageIndex;
 
     mText++;
-    messageIndex = GetMessageParam(*mText & 0xf);
+    messageIndex = GetMessageParam(*mText & MESSAGE_TAG_DIGIT_MASK);
     mText++;
     mText++;
     mReturnText = mText;
@@ -40,7 +40,7 @@ BOOL MessagePrinter::InsertTagZ() {
     s32 messageIndex;
 
     mText++;
-    messageIndex = GetMessageParam(*mText & 0xf);
+    messageIndex = GetMessageParam(*mText & MESSAGE_TAG_DIGIT_MASK);
     mText++;
     mText++;
     mReturnText = mText;
@@ -53,7 +53,7 @@ BOOL MessagePrinter::InsertTagX() {
     s32 messageIndex;
 
     mText++;
-    messageIndex = GetMessageParam(*mText & 0xf);
+    messageIndex = GetMessageParam(*mText & MESSAGE_TAG_DIGIT_MASK);
     mText++;
     mText++;
     mReturnText = mText;
@@ -66,7 +66,7 @@ BOOL MessagePrinter::InsertNumber() {
     s32 number;
 
     mText++;
-    number = GetMessageParam(*mText & 0xf);
+    number = GetMessageParam(*mText & MESSAGE_TAG_DIGIT_MASK);
     mText++;
     mText++;
     OS_SPrintf(mNumberText, gNumberFormat, number);
@@ -79,7 +79,7 @@ BOOL MessagePrinter::InsertNumber() {
 static inline u8 ReadScriptNibble(u8 **cursor) {
     u8 nextByte = **cursor;
     (*cursor)++;
-    return nextByte & 0xf;
+    return nextByte & MESSAGE_TAG_DIGIT_MASK;
 }
 
 // non-matching: regs
