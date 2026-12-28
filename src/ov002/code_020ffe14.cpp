@@ -32,7 +32,7 @@ void CFieldPlayer::Update(s32 frames) {
 
     UpdateActorAndTimers(frames);
     fileId = mData->mFileId;
-    if (fileId == 0x6a1 || fileId == 0x6ac) {
+    if (fileId == FILE_FIELD_PLAYER_BOY_ACTOR || fileId == FILE_FIELD_PLAYER_GIRL_ACTOR) {
         if (mAnimId == FIELD_ACTOR_ANIM_STAND) {
             mIdleFrames += frames;
             if (mIdleFrames >= 0x1e0) {
@@ -556,8 +556,8 @@ BOOL CFieldPlayer::IsFootStepAnim() {
     if (data) {
         fileId = data->mFileId;
         switch (fileId) {
-            case 0x6a1:
-            case 0x6ac:
+            case FILE_FIELD_PLAYER_BOY_ACTOR:
+            case FILE_FIELD_PLAYER_GIRL_ACTOR:
                 animMask |= 0x40000;
                 break;
             case 0x6a2:

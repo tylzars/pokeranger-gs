@@ -7,6 +7,7 @@
 #include "main/code_020096fc.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
+#include "game_files.h"
 
 void CCapturePokemon::StoreWaitCommand(s32 frames) {
     class CCaptureCommandManage *commandManage;
@@ -1311,7 +1312,7 @@ void CCapturePokemon::LoadBufferedResources() {
             break;
         }
     }
-    RequestPokemonActorData(mCaptureParam->mActorNumber + 0x6b7);
+    RequestPokemonActorData(mCaptureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST);
     mScriptManage.LoadScript(0, mScriptNumber);
     for (s32 j = 0; j < 4; j++) {
         if (mCaptureParam->mSkillIds[j] != 0) {

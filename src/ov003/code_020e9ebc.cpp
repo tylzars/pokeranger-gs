@@ -144,7 +144,7 @@ void CapturePartyAssist::RequestFiles() {
             mSkill->CreateShadows(shadowData, 0xb, 0);
         }
     }
-    mScriptFileId = 0x5e0;
+    mScriptFileId = FILE_PARTY_ASSIST_SCRIPT;
     gBinaryFileLoadManage->Load(mScript, mScriptFileId, NULL, 0);
     mLoadState = CAPTURE_PARTY_ASSIST_LOAD_REQUESTED;
     mState = CAPTURE_PARTY_ASSIST_STATE_LOADING;

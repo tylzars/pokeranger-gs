@@ -347,7 +347,7 @@ void CReleaseScene::CreatePokemonActors() {
             return;
         }
         param = gPokeParamTable.GetEntry(pokemonId);
-        CreatePokemonActor(slot, param->mActorNumber + 0x6b7, param);
+        CreatePokemonActor(slot, param->mActorNumber + FILE_POKEMON_ACTOR_FIRST, param);
         slot++;
     } while (slot < mSlotCount);
 }

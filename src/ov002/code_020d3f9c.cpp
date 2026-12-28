@@ -855,8 +855,9 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             mForcesPartyReload = 0;
         }
     }
-    playerFileId = params->mMapKind != MAP_KIND_UNDERSEA
-                       ? (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0 ? 0x6ac : 0x6a1
+    playerFileId = params->mMapKind != MAP_KIND_UNDERSEA            ? (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0
+                                                                          ? FILE_FIELD_PLAYER_GIRL_ACTOR
+                                                                          : FILE_FIELD_PLAYER_BOY_ACTOR
                    : (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0 ? 0x6ad
                                                                     : 0x6a2;
     playerData = mPlayer->mPlayerData;
@@ -2078,8 +2079,8 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
                 bufferSize = GetPartyActorBufferSize() * 4;
             }
             struct ActorData *partnerData = mPartyDataManage.FindOrLoadData(
-                partnerParam->mActorNumber + 0x6b7, loadFlags, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
-                bufferAddress, bufferSize, 0, 0, 0, 0);
+                partnerParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, loadFlags,
+                ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, bufferAddress, bufferSize, 0, 0, 0, 0);
             partner->SetData(partnerData, GetPartnerVramBlock());
             partner->mPokeParam = partnerParam;
             partner->Enable();
@@ -2116,9 +2117,10 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
 
             follower->ResetPokemonFields();
             follower->mIsPartyMember = TRUE;
-            struct ActorData *memberData = mPartyDataManage.FindOrLoadData(
-                memberParam->mActorNumber + 0x6b7, 3, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
-                GetPartyActorBuffer(partySlot), 0xac00, 0, 0, 0, 0);
+            struct ActorData *memberData =
+                mPartyDataManage.FindOrLoadData(memberParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 3,
+                                                ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
+                                                GetPartyActorBuffer(partySlot), 0xac00, 0, 0, 0, 0);
             follower->SetData(memberData, GetPartyVramBlock(partySlot));
             follower->mObjectId = gSaveData.GetPartyObjectId(i, party);
             follower->mPokeParam = memberParam;
@@ -2155,7 +2157,8 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
                                                           GetPartyNpcActorBuffer(i), GetPartyNpcActorBufferSize(i), 0,
                                                           0, 0, 0);
             } else {
-                s32 playerFileId = gSaveData.GetPlayerSex() == 0 ? 0x6ac : 0x6a1;
+                s32 playerFileId =
+                    gSaveData.GetPlayerSex() == 0 ? FILE_FIELD_PLAYER_GIRL_ACTOR : FILE_FIELD_PLAYER_BOY_ACTOR;
                 npcData = mPartyDataManage.FindOrLoadData(
                     playerFileId, 3, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, GetPartyNpcActorBuffer(i),
                     GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
@@ -2215,9 +2218,9 @@ s32 CFieldContext::UpdatePartyLoad() {
                     bufferAddress = GetPartyActorBuffer(0);
                     bufferSize = GetPartyActorBufferSize() * 4;
                 }
-                mPartyLoader.StartLoad(&mPartyDataManage, partnerParam->mActorNumber + 0x6b7, loadFlags,
-                                       ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, bufferAddress, bufferSize,
-                                       0, 0, 0, 0);
+                mPartyLoader.StartLoad(&mPartyDataManage, partnerParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST,
+                                       loadFlags, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, bufferAddress,
+                                       bufferSize, 0, 0, 0, 0);
                 mPartyLoadState = PARTY_LOAD_STATE_WAIT_PARTNER;
             } else {
                 mPartyLoadState = PARTY_LOAD_STATE_MEMBER;
@@ -2269,7 +2272,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 mPartyLoadSlot = AllocPartySlot();
                 PokeParam *memberParam =
                     gPokeParamTable.GetEntry(gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty));
-                mPartyLoader.StartLoad(&mPartyDataManage, memberParam->mActorNumber + 0x6b7, 3,
+                mPartyLoader.StartLoad(&mPartyDataManage, memberParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 3,
                                        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
                                        GetPartyActorBuffer(mPartyLoadSlot), 0xac00, 0, 0, 0, 0);
                 mPartyLoadState = PARTY_LOAD_STATE_WAIT_MEMBER;
@@ -2324,7 +2327,8 @@ s32 CFieldContext::UpdatePartyLoad() {
                                            ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, npcBuffer,
                                            GetPartyNpcActorBufferSize(mPartyLoadIndex), 0, 0, 0, 0);
                 } else {
-                    s32 fileId = (u8) saveBlock->mPlayerSex == 0 ? 0x6ac : 0x6a1;
+                    s32 fileId =
+                        (u8) saveBlock->mPlayerSex == 0 ? FILE_FIELD_PLAYER_GIRL_ACTOR : FILE_FIELD_PLAYER_BOY_ACTOR;
                     s32 playerBuffer = GetPartyNpcActorBuffer(mPartyLoadIndex);
                     mPartyLoader.StartLoad(&mPartyDataManage, fileId, 3,
                                            ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, playerBuffer,

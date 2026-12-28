@@ -110,7 +110,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
             skyContext->mCaptureContext->AddToActorDataList(
                 (gCapturePokemonTable.GetEntry(GetTableGroupEntry(table, k, entryIndex)->mDirectionKind))
                         ->mActorNumber +
-                    0x6b7,
+                    FILE_POKEMON_ACTOR_FIRST,
                 ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_NO_PLAIN_CELLS);
         }
     }

@@ -35,6 +35,7 @@
 #include "code_02074a94.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "game_files.h"
 
 void CFieldAuthoringEventState::Enter(CFieldContext *context) {
     for (s32 i = 0; i < 0x10; i++) {
@@ -137,10 +138,10 @@ static inline void GetPartyNpcActorFile(s32 npcId, s32 *fileId, s32 *kindMask) {
         *fileId = table->GetEntry(npcId)->mActorNumber + 0x82c;
         *kindMask = 3;
     } else if (!GetSavedPlayerSex(&gSaveData)) {
-        *fileId = 0x6ac;
+        *fileId = FILE_FIELD_PLAYER_GIRL_ACTOR;
         *kindMask = 3;
     } else {
-        *fileId = 0x6a1;
+        *fileId = FILE_FIELD_PLAYER_BOY_ACTOR;
         *kindMask = 3;
     }
 }
@@ -255,7 +256,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                             actorFileIndex = gPartyNpcParamTable.GetEntry(mPartyNpcIds[i])->mActorNumber + 0x82c;
                             kindMask = 3;
                         } else {
-                            actorFileIndex = GetSavedPlayerSex(&gSaveData) == 0 ? 0x6ac : 0x6a1;
+                            actorFileIndex = GetSavedPlayerSex(&gSaveData) == 0 ? FILE_FIELD_PLAYER_GIRL_ACTOR
+                                                                                : FILE_FIELD_PLAYER_BOY_ACTOR;
                             kindMask = 3;
                         }
                         struct ActorData *actorData = context->mPartyDataManage.FindOrLoadData(
@@ -288,7 +290,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         s32 partySlot = context->AllocPartySlot();
                         PokeParam *pokeParam = gPokeParamTable.GetEntry(mPartyPokemonIds[i]);
                         struct ActorData *actorData = context->mPartyDataManage.FindOrLoadData(
-                            pokeParam->mActorNumber + 0x6b7, 3, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
+                            pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 3,
+                            ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
                             context->GetPartyActorBuffer(partySlot), context->GetPartyActorBufferSize(), 0, 0, 0, 0);
                         gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
                         CFieldPokemon *partyPokemon =
@@ -369,7 +372,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                             s32 partySlot = context->AllocPartySlot();
                             PokeParam *pokeParam = gPokeParamTable.GetEntry(mPartyPokemonIds[i]);
                             s32 buffer = context->GetPartyActorBuffer(partySlot);
-                            mActorDataLoader.StartLoad(&context->mPartyDataManage, pokeParam->mActorNumber + 0x6b7, 3,
+                            mActorDataLoader.StartLoad(&context->mPartyDataManage,
+                                                       pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 3,
                                                        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, buffer,
                                                        context->GetPartyActorBufferSize(), 0, 0, 0, 0);
                             gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);

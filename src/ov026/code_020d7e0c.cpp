@@ -91,7 +91,7 @@ void CMultiPlayLevelUpScene::LoadMenuResource() {
     s32 unused;
 
     gPartnerListTable.NopPartnerListTable();
-    gPartnerListTable.Load(0x100011a);
+    gPartnerListTable.Load(FILE_PARTNER_LIST_TABLE);
     self->LoadSoundGroup(GRP_COM_SYSTEM);
     self->LoadSoundGroup(GRP_MENU_SYSTEM);
     self->StartSeqIfStopped(GRP_BGM_MENU, SEQ_BGM_MENU);

@@ -312,7 +312,7 @@ void CMultiPlayQuestResultScene::LoadActors() {
 
 void CMultiPlayQuestResultScene::LoadFinalPokemonActor() {
     struct ActorData *actorData = mActorDataManage.FindOrLoadData(
-        gPokeParamTable.GetEntry(mFinalPokemonId)->mActorNumber + 0x6b7, 1,
+        gPokeParamTable.GetEntry(mFinalPokemonId)->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1,
         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
     mFinalPokemonActor = new CActor();
     mFinalPokemonActor->SetData(actorData, 0);

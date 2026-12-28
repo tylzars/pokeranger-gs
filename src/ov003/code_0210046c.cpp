@@ -257,7 +257,7 @@ void CSkyContext::Init(CScene *scene) {
     mActorDataIdCount = index;
     mEnableFlags = index;
     mLoadingMessageFile = NULL;
-    mBackgroundFileId = 0x2531;
+    mBackgroundFileId = FILE_SKY_BG_CHARS;
     mSelectedPlaceId = -1;
     mUnused23B8 = 0x12345678;
     mUnused23BC = index;

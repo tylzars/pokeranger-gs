@@ -39,7 +39,7 @@ void CMultiPlayPartnerSelectScene::LoadMenuResource() {
     s32 listSize;
 
     gPartnerListTable.NopPartnerListTable();
-    gPartnerListTable.Load(0x100011a);
+    gPartnerListTable.Load(FILE_PARTNER_LIST_TABLE);
     LoadSoundGroup(GRP_COM_SYSTEM);
     LoadSoundGroup(GRP_MENU_SYSTEM);
     StartSeqIfStopped(GRP_BGM_MENU, SEQ_BGM_MENU);

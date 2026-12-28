@@ -975,7 +975,7 @@ void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
             break;
         }
     }
-    RequestPokemonActorData(captureParam->mActorNumber + 0x6b7);
+    RequestPokemonActorData(captureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST);
     SetHitCircleNoSpare(this, MakeVector(0, 0), captureParam->mHitDiameter >> 1 << 12);
     mHeightMotion.mBaseHeight = mCaptureParam->mBaseHeight << 12;
     for (s32 i = 0; i < 4; i++) {

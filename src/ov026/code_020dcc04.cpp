@@ -179,7 +179,7 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     }
     for (s32 i = 0; i < mMemberCount; i++) {
         struct ActorData *actorData = mActorDataManage.FindOrLoadData(
-            mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x21,
+            mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? FILE_FIELD_PLAYER_BOY_ACTOR : FILE_FIELD_PLAYER_GIRL_ACTOR, 0x21,
             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);

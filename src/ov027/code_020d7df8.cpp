@@ -22,6 +22,7 @@
 #include "code_020da6f8.h"
 #include "code_02079d64.h"
 #include "message_files.h"
+#include "game_files.h"
 
 BroadcastSearch::~BroadcastSearch() {
     if (mWork != NULL) {
@@ -34,7 +35,8 @@ BroadcastSearch::~BroadcastSearch() {
     }
 }
 
-s32 gSendBinFileIds[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
+s32 gSendBinFileIds[6] = {FILE_SEND_BIN_FIRST,     FILE_SEND_BIN_FIRST + 1, FILE_SEND_BIN_FIRST + 2,
+                          FILE_SEND_BIN_FIRST + 3, FILE_SEND_BIN_FIRST + 4, FILE_SEND_BIN_FIRST + 5};
 struct CharCodeRange gRangerNetCharCodeRanges[11] = {{1, 0x51},      {0x52, 0xa1},   {0xa2, 0xdf},  {0xe1, 0x111},
                                                      {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
 

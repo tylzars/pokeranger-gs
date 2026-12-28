@@ -342,7 +342,7 @@ struct ActorData *CCommuWaitingRoomContext::LoadPartnerData(s32 aid, s32 pokemon
     manages[aid].DeleteAllData();
     kindMask = 3;
     mLoadingPlayerMask = mLoadingPlayerMask | (1 << aid);
-    mPartnerFileIds[aid] = param->mActorNumber + 0x6b7;
+    mPartnerFileIds[aid] = param->mActorNumber + FILE_POKEMON_ACTOR_FIRST;
     loadFlags = 5;
     if (aid == GetOwnAid()) {
         kindMask |= 0x18;

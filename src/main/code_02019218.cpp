@@ -2,6 +2,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "main/code_020179ac.h"
 #include "code_02079c48.h"
+#include "game_files.h"
 
 s32 gLocalizedObjSourceIds[77] = {
     0xa86, 0xa85, 0xa87, 0xa88, 0xa76, 0xa75, 0xa77, 0xa78, 0xa2e, 0xa2d, 0xa2f, 0xa30, 0xa1e, 0xa1d, 0xa1f, 0xa20,
@@ -242,7 +243,7 @@ s32 GetLocalizedBgFileId(s32 fileId) {
     }
     do {
         if (fileId == gLocalizedBgSourceIds[i]) {
-            return i + 0x1000233;
+            return i + FILE_LOCALIZED_MENU_BG_FIRST;
         }
         i++;
     } while (gLocalizedBgSourceIds[i] != 0);
@@ -254,7 +255,7 @@ s32 GetLocalizedObjFileId(s32 fileId) {
 
     for (i = 0; gLocalizedObjSourceIds[i] != 0; i++) {
         if (fileId == gLocalizedObjSourceIds[i]) {
-            return i + 0x10001e7;
+            return i + FILE_LOCALIZED_MENU_OBJ_FIRST;
         }
     }
     return fileId;
@@ -549,10 +550,10 @@ void CMenu::LoadObjFilesChunk(struct ObjFilesChunk *chunk) {
         paletteNumber = ((struct ObjFilesEntry *) cursor)->mPaletteNumber;
         paletteCount = ((struct ObjFilesEntry *) cursor)->mPaletteCount;
         cursor += 2;
-        s32 cellId = GetLocalizedObjFileId((cellNumber << 2) + 0x9e1);
-        s32 animId = GetLocalizedObjFileId((cellNumber << 2) + 0x9e2);
-        s32 charId = GetLocalizedObjFileId((charNumber << 2) + 0x9e3);
-        s32 paletteId = GetLocalizedObjFileId((paletteNumber << 2) + 0x9e4);
+        s32 cellId = GetLocalizedObjFileId((cellNumber << 2) + FILE_MENU_OBJ_CELLS_FIRST);
+        s32 animId = GetLocalizedObjFileId((cellNumber << 2) + FILE_MENU_OBJ_ANIMS_FIRST);
+        s32 charId = GetLocalizedObjFileId((charNumber << 2) + FILE_MENU_OBJ_CHARS_FIRST);
+        s32 paletteId = GetLocalizedObjFileId((paletteNumber << 2) + FILE_MENU_OBJ_PALETTE_FIRST);
         mObjFiles[i] = mManager->LoadMenuObjFiles(mScreen, cellId, animId, charId, paletteId, paletteCount);
     }
 }

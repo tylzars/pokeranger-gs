@@ -154,8 +154,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 s32 pokemonId = gPokePortTable.GetEntry(portId)->mPokemonId;
                 PokeParam *pokemonParam = gPokeParamTable.GetEntry(pokemonId);
                 struct ActorData *actorData = context->mStateDataManage.FindOrLoadData(
-                    pokemonParam->mActorNumber + 0x6b7, 3, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0,
-                    0);
+                    pokemonParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 3,
+                    ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
                 CFieldActor *actor = gFieldEventActorManage.AddActor(NULL, TRUE);
                 struct Vec2WithConstructors position((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c)
                                                                                                       << 12);
@@ -423,7 +423,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                             if (pokemon) {
                                 pokemon->ResetPokemonFields();
                                 struct ActorData *partyData = context->mPartyDataManage.FindOrLoadData(
-                                    joinParam->mActorNumber + 0x6b7, 3,
+                                    joinParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 3,
                                     ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
                                     context->GetPartyActorBuffer(partySlot), context->GetPartyActorBufferSize(), 0, 0,
                                     0, 0);

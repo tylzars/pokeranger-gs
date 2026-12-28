@@ -3,6 +3,7 @@
 #include "ov003/code_0210eac0.h"
 #include "code_02076ecc.h"
 #include "ov002/code_0211ccb8.h"
+#include "game_files.h"
 
 char gSkyEnemyFunctionNameFormat[10] = "enemy%03d";
 
@@ -20,8 +21,8 @@ s32 AddSkyPokePortEnemySyscall(AddSkyPokePortEnemySyscallArgs *args) {
     y = args->mY << 0xc;
     enemyManage = gCurrentSkyContext->mEnemyObjectManage;
     row = gPokePortTable.GetEntry(pokePortId);
-    enemy = enemyManage->SpawnEnemy(enemyId, row->mActorNumber + 0x6b7, row->mEnemyX << 0xc, y, row->mEnemyZ << 0xc,
-                                    SKY_ENEMY_ADD_POKE_PORT, -1);
+    enemy = enemyManage->SpawnEnemy(enemyId, row->mActorNumber + FILE_POKEMON_ACTOR_FIRST, row->mEnemyX << 0xc, y,
+                                    row->mEnemyZ << 0xc, SKY_ENEMY_ADD_POKE_PORT, -1);
     enemy->mPokemonId = row->mPokemonId;
     enemy->mPokePortId = pokePortId;
     OS_SPrintf((char *) functionName, gSkyEnemyFunctionNameFormat, row->mEnemyScriptNumber);

@@ -10,6 +10,7 @@
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "message_ids.h"
+#include "game_files.h"
 
 void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     SaveData *saveData;
@@ -82,10 +83,10 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
     switch (mState) {
         case PARTNER_ADD_STATE_LOAD_PARTNER:
             mPartySlot = context->AllocPartySlot();
-            if (mActorDataLoader.StartLoad(&context->mPartyDataManage, partnerParam->mActorNumber + 0x6b7, 3,
-                                           ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
-                                           context->GetPartyActorBuffer(mPartySlot), context->GetPartyActorBufferSize(),
-                                           0, 0, 0, 0)) {
+            if (mActorDataLoader.StartLoad(
+                    &context->mPartyDataManage, partnerParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 3,
+                    ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, context->GetPartyActorBuffer(mPartySlot),
+                    context->GetPartyActorBufferSize(), 0, 0, 0, 0)) {
                 gSaveData.AddPartyPokemon(mPartnerPokemonId, MULTI_PARTNER_OBJECT_ID, -1);
                 BOOL hasFullScore = gSignSceneData.GetSignScore() == 1000;
                 gSaveData.GetBlock()->mHasFullSignScore = hasFullScore;
@@ -122,7 +123,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             context->GetPlayer(-1)->SetAnim(PLAYER_ANIM_JUMP, 0);
             context->GetPlayer(-1)->SetFacingAngle(ANGLE_DOWN);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x78000;
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, partnerParam->mActorNumber + 0x6b7, 1,
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage,
+                                           partnerParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1,
                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0)) {
                 mState = PARTNER_ADD_STATE_ADD_PARTNER_ACTOR;
             }
@@ -195,7 +197,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mAddResult == PARTNER_ADD_IN_PARTY) {
                 mPartnerActor->Enable();
             }
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, secondParam->mActorNumber + 0x6b7, 1,
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage,
+                                           secondParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1,
                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0)) {
                 mState = PARTNER_ADD_STATE_ADD_SECOND;
             }

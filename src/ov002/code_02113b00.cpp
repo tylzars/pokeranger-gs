@@ -11,6 +11,7 @@
 #include "main/code_0205ea50.h"
 #include "sound_ids.h"
 #include "code_02079c48.h"
+#include "game_files.h"
 
 CCommuWaitingRoom::CCommuWaitingRoom() {
     mPlayer = NULL;
@@ -94,7 +95,7 @@ void CCommuWaitingRoom::LoadResource() {
     sceneData.mEventRectScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mNpcTalkScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mEventScriptNumber = FIELD_MAP_FILE_NONE;
-    sceneData.mUpperScreenFileId = 0x24c6;
+    sceneData.mUpperScreenFileId = FILE_FIELD_UPPER_WAITING_ROOM_SCREEN;
     sceneData.mNpcScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mTargetObjectScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mMessageFileNumber = FIELD_MAP_FILE_NONE;

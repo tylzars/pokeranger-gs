@@ -49,7 +49,8 @@ void CFieldMapDataManage::ReadMapData(s32 mapId, s32 startPointNo, struct FieldM
     isFlagSet = (record->mFlags & 1) != 0;
     data->mIsTallMap = isFlagSet;
     screenNo = record->mUpperScreenFileNumber;
-    screenFileId = screenNo != 0xffff ? screenNo + 0x234e : 0x234e;
+    screenFileId =
+        screenNo != 0xffff ? screenNo + FILE_FIELD_UPPER_MAP_SCREEN_FIRST : FILE_FIELD_UPPER_MAP_SCREEN_FIRST;
     data->mUpperScreenFileId = screenFileId;
     data->mStartPointNumber = startPointNo;
     data->mMapDataRow = record;
