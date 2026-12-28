@@ -128,7 +128,7 @@ void CActorIcon::Show(s32 kind) {
         case ACTOR_ICON_POP_UP:
             SetupPopUp(baseHeight);
             break;
-        case 5:
+        case ACTOR_ICON_POP_UP_TWIN:
             SetupPopUpTwin(baseHeight);
             break;
         case ACTOR_ICON_OFFERED_QUEST:
@@ -203,7 +203,7 @@ void CActorIcon::Update(s32 elapsedFrames) {
         case ACTOR_ICON_POP_UP:
             UpdatePopUp(elapsedFrames);
             break;
-        case 5:
+        case ACTOR_ICON_POP_UP_TWIN:
             UpdatePopUpTwin(elapsedFrames);
             break;
         case ACTOR_ICON_OFFERED_QUEST:

@@ -144,7 +144,7 @@ void CSkyActorIcon::Update(s32 elapsedFrames) {
         case ACTOR_ICON_POP_UP:
             UpdatePopUp(elapsedFrames);
             break;
-        case 5:
+        case ACTOR_ICON_POP_UP_TWIN:
             UpdatePopUpTwin(elapsedFrames);
             break;
     }

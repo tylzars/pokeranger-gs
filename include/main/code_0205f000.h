@@ -19,6 +19,10 @@ struct BrowserNameOrderRow;
 #define FIELD_ACTOR_KIND_FADE 3
 #define FIELD_ACTOR_KIND_STRETCH 4
 #define FIELD_ACTOR_KIND_ANIM_MOVE 5
+// PokeParam.mFieldMoveKind and TargetObjectParam.mFieldMoveKind: the kinds named here set a field touch flag
+#define FIELD_MOVE_KIND_CHARGE 9
+#define FIELD_MOVE_KIND_TELEPORT 0xa
+#define FIELD_MOVE_KIND_RIDE 0xb
 struct PokeParam {
     /* 00 */ s32 mActorNumber;
     /* 04 */ s32 mMoveSpeed;

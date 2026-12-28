@@ -538,7 +538,8 @@ BOOL CBrowserScene::UpdateFieldMoveView() {
     s32 i;
     s32 buttonX;
     s32 keyButtonX;
-    struct FieldMoveKindsView kinds = {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11};
+    struct FieldMoveKindsView kinds = {
+        0, 1, 2, 3, 4, 5, 6, 7, FIELD_MOVE_KIND_CHARGE, FIELD_MOVE_KIND_TELEPORT, FIELD_MOVE_KIND_RIDE};
     SoundManager *soundManager = &gSoundManager;
 
     timer = mChosenTimer;

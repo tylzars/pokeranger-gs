@@ -66,30 +66,30 @@ s32 GetCapturePlayerSyscall(GetCapturePlayerSyscallArgs *args) {
     query = args->mQuery;
     playerManage = gCapturePlayerManage;
     switch (query) {
-        case 0:
+        case PLAYER_SYSCALL_GET_PLAYER_COUNT:
             return CountPlayers(playerManage->mPlayers);
-        case 1:
+        case PLAYER_SYSCALL_GET_PLAYER:
             return (s32) playerManage->mPlayers[args->mPlayerIndex];
-        case 2:
+        case PLAYER_SYSCALL_PICK_DRAWING_PLAYER:
             return playerManage->PickDrawingPlayer();
-        case 8:
+        case PLAYER_SYSCALL_PICK_ASSISTING_PLAYER:
             return playerManage->PickAssistingPlayer();
     }
     player = playerManage->mPlayers[args->mPlayerIndex];
     switch (query) {
-        case 3:
+        case PLAYER_SYSCALL_IS_PLAYER_PRESENT:
             return player->mKind != CAPTURE_PLAYER_KIND_NONE;
-        case 4:
+        case PLAYER_SYSCALL_GET_TOUCH_X:
             return player->mTouchPos.mX;
-        case 5:
+        case PLAYER_SYSCALL_GET_TOUCH_Y:
             return player->mTouchPos.mY;
-        case 6:
+        case PLAYER_SYSCALL_GET_GAUGE_VALUE:
             return player->GetGaugeValue();
-        case 7:
+        case PLAYER_SYSCALL_GET_COMBO_COUNT:
             return player->mComboCount;
-        case 0xc:
+        case PLAYER_SYSCALL_GET_MAX_CHARGE_LEVEL:
             return player->mMaxChargeLevel;
-        case 9:
+        case PLAYER_SYSCALL_GET_ASSIST_X:
             if (!player->GetActiveAssist()) {
                 return -0xff;
             }
@@ -103,7 +103,7 @@ s32 GetCapturePlayerSyscall(GetCapturePlayerSyscallArgs *args) {
                 }
             }
             return actor->GetPosition()->mX >> 0xc;
-        case 0xa:
+        case PLAYER_SYSCALL_GET_ASSIST_Y:
             if (!player->GetActiveAssist()) {
                 return -0xff;
             }
@@ -117,7 +117,7 @@ s32 GetCapturePlayerSyscall(GetCapturePlayerSyscallArgs *args) {
                 }
             }
             return actor->GetPosition()->mY >> 0xc;
-        case 0xb:
+        case PLAYER_SYSCALL_GET_ASSIST_SCRIPT_VALUE:
             valueIndex = args->mValueIndex;
             if (!player->GetActiveAssist()) {
                 return -0xff;

@@ -27,49 +27,49 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
     CCapturePokemon *pokemon = args->mPokemon;
     CCapturePlayer **players = gCapturePlayerManage->mPlayers;
     switch (command) {
-        case 0:
+        case POKEMON_SYSCALL_IS_ACTION_DONE:
             return pokemon->IsActionDone();
-        case 1: {
+        case POKEMON_SYSCALL_WAIT: {
             s32 firstArg = args->mFirstArg;
             pokemon->StoreWaitCommand(firstArg);
             return 0;
         }
-        case 44: {
+        case POKEMON_SYSCALL_FACE: {
             s32 firstArg = args->mFirstArg;
             pokemon->StoreFaceCommand(firstArg);
             return 0;
         }
-        case 2: {
+        case POKEMON_SYSCALL_RANDOM_MOVE: {
             s32 firstArg = args->mFirstArg;
             pokemon->StoreRandomMoveCommand(firstArg);
             return 0;
         }
-        case 6: {
+        case POKEMON_SYSCALL_RANDOM_MOVE_AT_SPEED: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreRandomMoveAtSpeedCommand(firstArg, secondArg);
             return 0;
         }
-        case 3: {
+        case POKEMON_SYSCALL_ANGLE_MOVE: {
             s32 firstArg = args->mFirstArg;
             u16 secondArg = args->mSecondArg;
             pokemon->StoreAngleMoveCommand(firstArg, secondArg);
             return 0;
         }
-        case 4: {
+        case POKEMON_SYSCALL_POINT_MOVE: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StorePointMoveCommand(firstArg, secondArg);
             return 0;
         }
-        case 5: {
+        case POKEMON_SYSCALL_POINT_MOVE_AT_SPEED: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             s32 thirdArg = args->mThirdArg;
             pokemon->StorePointMoveAtSpeedCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
-        case 7: {
+        case POKEMON_SYSCALL_STOP_AND_GO: {
             s32 firstArg = args->mFirstArg;
             u16 secondArg = args->mSecondArg;
             s32 thirdArg = args->mThirdArg;
@@ -77,27 +77,27 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
             pokemon->StoreStopAndGoCommand(firstArg, secondArg, thirdArg, fourthArg);
             return 0;
         }
-        case 8: {
+        case POKEMON_SYSCALL_RANDOM_HEIGHT_MOVE: {
             s32 firstArg = args->mFirstArg;
             s16 secondArg = args->mSecondArg >> 12;
             pokemon->StoreRandomHeightMoveCommand(firstArg, secondArg);
             return 0;
         }
-        case 13: {
+        case POKEMON_SYSCALL_RANDOM_HEIGHT_MOVE_AT_SPEED: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             s16 thirdArg = args->mThirdArg >> 12;
             pokemon->StoreRandomHeightMoveAtSpeedCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
-        case 9: {
+        case POKEMON_SYSCALL_ANGLE_HEIGHT_MOVE: {
             s32 firstArg = args->mFirstArg;
             u16 secondArg = args->mSecondArg;
             s16 thirdArg = args->mThirdArg >> 12;
             pokemon->StoreAngleHeightMoveCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
-        case 10: {
+        case POKEMON_SYSCALL_ANGLE_HEIGHT_MOVE_AT_SPEED: {
             s32 firstArg = args->mFirstArg;
             u16 secondArg = args->mSecondArg;
             s32 thirdArg = args->mThirdArg;
@@ -105,14 +105,14 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
             pokemon->StoreAngleHeightMoveAtSpeedCommand(firstArg, secondArg, thirdArg, fourthArg);
             return 0;
         }
-        case 11: {
+        case POKEMON_SYSCALL_POINT_HEIGHT_MOVE: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             s16 thirdArg = args->mThirdArg >> 12;
             pokemon->StorePointHeightMoveCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
-        case 12: {
+        case POKEMON_SYSCALL_POINT_HEIGHT_MOVE_AT_SPEED: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             s32 thirdArg = args->mThirdArg;
@@ -120,148 +120,148 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
             pokemon->StorePointHeightMoveAtSpeedCommand(firstArg, secondArg, thirdArg, fourthArg);
             return 0;
         }
-        case 14: {
+        case POKEMON_SYSCALL_HEIGHT_CHANGE: {
             s16 firstArg = args->mFirstArg >> 12;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreHeightChangeCommand(firstArg, secondArg);
             return 0;
         }
-        case 15: {
+        case POKEMON_SYSCALL_RANDOM_JUMP: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreRandomJumpCommand(firstArg, secondArg >> 12);
             return 0;
         }
-        case 16: {
+        case POKEMON_SYSCALL_POINT_JUMP: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             s32 thirdArg = args->mThirdArg;
             pokemon->StorePointJumpCommand(firstArg, secondArg, thirdArg >> 12);
             return 0;
         }
-        case 17: {
+        case POKEMON_SYSCALL_ANGLE_JUMP: {
             s32 firstArg = args->mFirstArg;
             u16 secondArg = args->mSecondArg;
             s32 thirdArg = args->mThirdArg;
             pokemon->StoreAngleJumpCommand(firstArg, secondArg, thirdArg >> 12);
             return 0;
         }
-        case 18: {
+        case POKEMON_SYSCALL_WARP: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreWarpCommand(firstArg, secondArg);
             return 0;
         }
-        case 19:
+        case POKEMON_SYSCALL_SKILL_POSE:
             pokemon->StoreSkillPoseCommand();
             return 0;
-        case 20: {
+        case POKEMON_SYSCALL_SKILL_START: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreSkillStartCommand(firstArg, secondArg);
             return 0;
         }
-        case 21: {
+        case POKEMON_SYSCALL_SKILL_START_FACING: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreSkillStartFacingCommand(firstArg, secondArg);
             return 0;
         }
-        case 22:
+        case POKEMON_SYSCALL_SKILL_USE:
             pokemon->StoreSkillUseCommand();
             return 0;
-        case 43: {
+        case POKEMON_SYSCALL_SKILL_AT: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreSkillAtCommand(firstArg, secondArg);
             return 0;
         }
-        case 23: {
+        case POKEMON_SYSCALL_SKILL_ANGLE_MOVE: {
             s32 firstArg = args->mFirstArg;
             u16 secondArg = args->mSecondArg;
             s32 thirdArg = args->mThirdArg;
             pokemon->StoreSkillAngleMoveCommand(firstArg, secondArg, thirdArg);
             return 0;
         }
-        case 49: {
+        case POKEMON_SYSCALL_SKILL_OFFSET_MOVE: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreSkillOffsetMoveCommand(firstArg, secondArg);
             return 0;
         }
-        case 46: {
+        case POKEMON_SYSCALL_SKILL_NOW: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreSkillNowCommand(firstArg, secondArg, 0);
             break;
         }
-        case 47: {
+        case POKEMON_SYSCALL_SKILL_NOW_IGNORING_SEAL: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StoreSkillNowCommand(firstArg, secondArg, 1);
             break;
         }
-        case 24: {
+        case POKEMON_SYSCALL_SPECIAL_ACTION: {
             s32 firstArg = args->mFirstArg;
             pokemon->StoreSpecialActionCommand(firstArg);
             break;
         }
-        case 53: {
+        case POKEMON_SYSCALL_DATA_CHANGE: {
             s32 firstArg = args->mFirstArg;
             pokemon->StoreDataChangeCommand(firstArg);
             break;
         }
-        case 54: {
+        case POKEMON_SYSCALL_BG_CHANGE: {
             s32 firstArg = args->mFirstArg;
             pokemon->StoreBgChangeCommand(firstArg);
             break;
         }
-        case 50: {
+        case POKEMON_SYSCALL_DIRECT_HEIGHT_CHANGE: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->StartHeightChange(firstArg, secondArg);
             break;
         }
-        case 25:
+        case POKEMON_SYSCALL_GET_X:
             return pokemon->GetPosition()->mX;
-        case 26:
+        case POKEMON_SYSCALL_GET_Y:
             return pokemon->GetPosition()->mY;
-        case 27:
+        case POKEMON_SYSCALL_GET_HEIGHT:
             return pokemon->mHeightMotion.mBaseHeight + pokemon->mHeightMotion.mOffset;
-        case 28:
+        case POKEMON_SYSCALL_GET_X_TWIN:
             return pokemon->GetPosition()->mX;
-        case 29:
+        case POKEMON_SYSCALL_GET_Y_TWIN:
             return pokemon->GetPosition()->mY;
-        case 30:
+        case POKEMON_SYSCALL_GET_FACING_ANGLE:
             return pokemon->mFacingAngle;
-        case 31:
+        case POKEMON_SYSCALL_GET_POINTS:
             return pokemon->mPoints;
-        case 32: {
+        case POKEMON_SYSCALL_GET_POINTS_PERCENT: {
             s32 points = pokemon->mPoints;
             return points * 100 / pokemon->GetMaxPoints();
         }
-        case 33:
+        case POKEMON_SYSCALL_GET_GUARD_STATE:
             return pokemon->mGuardState;
-        case 34:
+        case POKEMON_SYSCALL_GET_STATUS:
             return pokemon->mStatus;
-        case 35:
+        case POKEMON_SYSCALL_GET_SPECIAL_KIND:
             return pokemon->mSpecialKind;
-        case 42:
+        case POKEMON_SYSCALL_GET_SPEED:
             return pokemon->mCaptureParam->mSpeed;
-        case 36:
+        case POKEMON_SYSCALL_IS_HITTABLE:
             return pokemon->mIsHittable;
-        case 48: {
+        case POKEMON_SYSCALL_GET_SCRIPT_VALUE: {
             s32 firstArg = args->mFirstArg;
             return pokemon->GetScriptValue(firstArg);
         }
-        case 38:
+        case POKEMON_SYSCALL_IS_OWN_LINE_CHARGING:
             return IsOwnLineCharging(players);
-        case 39: {
+        case POKEMON_SYSCALL_SET_HITTABLE: {
             s32 firstArg = args->mFirstArg;
             pokemon->mIsHittable = firstArg;
             break;
         }
-        case 41: {
+        case POKEMON_SYSCALL_SET_SKILL: {
             s32 slotIndex = args->mFirstArg;
             s32 skillId = args->mSecondArg;
             s32 damage = args->mThirdArg;
@@ -278,27 +278,27 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
             }
             break;
         }
-        case 45: {
+        case POKEMON_SYSCALL_SET_GUARD_THRESHOLD: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->mGuardThresholds[firstArg] = secondArg;
             break;
         }
-        case 51: {
+        case POKEMON_SYSCALL_REQUEST_FADE_IN: {
             s32 pokemonWord = args->mPokemonWord;
             gEnvEffectManage.mIsFadeInRequested = TRUE;
             gEnvEffectManage.mFadeRequestValue = (CCapturePokemon *) pokemonWord;
             break;
         }
-        case 52: {
+        case POKEMON_SYSCALL_REQUEST_FADE_OUT: {
             s32 pokemonWord = args->mPokemonWord;
             gEnvEffectManage.mIsFadeOutRequested = TRUE;
             gEnvEffectManage.mFadeRequestValue = (CCapturePokemon *) pokemonWord;
             break;
         }
-        case 40:
+        case POKEMON_SYSCALL_GET_POKEMON_LEFT_COUNT:
             return gCapturePokemonManage->CountPokemonLeft();
-        case 55: {
+        case POKEMON_SYSCALL_SET_POSITION: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             s32 thirdArg = args->mThirdArg;
@@ -306,7 +306,7 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
             pokemon->mHeightMotion.mBaseHeight = thirdArg;
             break;
         }
-        case 56: {
+        case POKEMON_SYSCALL_FALL: {
             s32 firstArg = args->mFirstArg;
             s32 height = pokemon->mHeightMotion.mBaseHeight + pokemon->mHeightMotion.mOffset;
             pokemon->mHeightMotion.mBaseHeight = 0;
@@ -314,7 +314,7 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
             pokemon->CActor::Update(0);
             break;
         }
-        case 57: {
+        case POKEMON_SYSCALL_JUMP: {
             s32 firstArg = args->mFirstArg;
             s32 secondArg = args->mSecondArg;
             pokemon->mHeightMotion.StartJump(firstArg, secondArg, 0);

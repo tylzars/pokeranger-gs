@@ -276,17 +276,17 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
                     checkFieldMove:;
                         fieldMoveKind = pokemon->mPokeParam->mFieldMoveKind;
                         switch (fieldMoveKind) {
-                            case 9:
+                            case FIELD_MOVE_KIND_CHARGE:
                                 chargeContext = context;
                                 *(s32 *) &chargeContext->mTouchFlags |= FIELD_TOUCH_CHARGE;
                                 chargeContext->mTouchedChargePokemon = (s32) pokemon;
                                 break;
-                            case 0xa:
+                            case FIELD_MOVE_KIND_TELEPORT:
                                 teleportContext = context;
                                 *(s32 *) &teleportContext->mTouchFlags |= FIELD_TOUCH_TELEPORT;
                                 teleportContext->mTouchedTeleportPokemon = (s32) pokemon;
                                 break;
-                            case 0xb:
+                            case FIELD_MOVE_KIND_RIDE:
                                 rideContext = context;
                                 objectId = pokemon->mObjectId;
                                 *(s32 *) &rideContext->mTouchFlags |= FIELD_TOUCH_RIDE;
