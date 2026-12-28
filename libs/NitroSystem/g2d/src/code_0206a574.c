@@ -30,7 +30,7 @@ void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *cellAnim) {
     animResult = NNS_G2dGetAnimCtrlCurrentElement(&cellAnim->mAnimCtrl);
     cellBank = cellAnim->mPCellDataBank;
     cellAnim->mPCurrentCell = NNS_G2dGetCellDataByIdx(cellBank, animResult->mSrt.mIndex);
-    animType = cellAnim->mAnimCtrl.mPAnimSequence->mAnimType & 0xff;
+    animType = cellAnim->mAnimCtrl.mPAnimSequence->mAnimType & CELL_ANIM_TYPE_MASK;
     NNSi_G2dSrtcInitControl(&cellAnim->mSrtCtrl, 1);
     if (animType != 0) {
         if (animType == 2) {

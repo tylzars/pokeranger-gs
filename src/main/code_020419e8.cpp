@@ -144,7 +144,7 @@ void CCaptureBG::Update() {
 s32 CCaptureBG::SetupDraw(s32 depth, struct Vec2 *params) {
     s32 y;
 
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     G3_MtxMode(1);
     G3_Identity();
     y = mY;

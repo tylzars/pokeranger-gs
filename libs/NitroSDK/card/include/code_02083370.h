@@ -1,6 +1,14 @@
 #pragma once
 
 #include "types.h"
+// Sector size of the larger backup devices
+#define BACKUP_DEVICE_LARGE_SECTOR_SIZE 0x10000
+// Priority of the card worker thread
+#define ACCESS_TASK_THREAD_PRIORITY 4
+// Bytes of one page of a card read
+#define ROM_READ_PAGE_SIZE 0x200
+// The highest DMA channel a card read uses
+#define ROM_CARD_LAST_DMA_CHANNEL 3
 #include "code_02068e10.h"
 
 typedef struct CardCommandArg {

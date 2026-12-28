@@ -6,6 +6,7 @@
 #include "code_02076f40.h"
 #include "code_0208e190.h"
 #include "code_02090ba8.h"
+#include "unwind_action_code_read.h"
 
 int ScanStringSourceOp(void *context, int character, int operation) {
     const char *text;
@@ -58,13 +59,13 @@ s32 raise(s32 signalNumber) {
         gLockHoldCounts[7] = 1;
     }
     handler = gSignalHandlers[signalNumber - 1];
-    if (handler != (void (*)(int)) 1) {
+    if (handler != RAISE_HANDLER_IGNORE) {
         gSignalHandlers[signalNumber - 1] = 0;
     }
     if (--gLockHoldCounts[7] == 0) {
         OS_UnlockMutex(&gLockMutexes[7]);
     }
-    if (handler == (void (*)(int)) 1 || (handler == 0 && signalNumber == 1)) {
+    if (handler == RAISE_HANDLER_IGNORE || (handler == 0 && signalNumber == 1)) {
         return 0;
     }
     if (handler == 0) {

@@ -3,6 +3,7 @@
 #include "swi_runtime_support.h"
 #include "swi_runtime_support_3.h"
 #include "stream_write_and_wide_string_conversion.h"
+#include "code_02090620.h"
 
 u8 gStdinBuffer[0x100];
 u8 gStdoutBuffer[0x100];
@@ -11,13 +12,13 @@ u8 gStderrBuffer[0x100];
 FILE gStdioFiles[3] = {
     {0,
      0,
-     1,
-     1,
-     2,
+     FILE_MODE_READ,
+     FILE_BUFFER_MODE_LINE,
+     FILE_KIND_WITH_WRITE_HOOK,
      0,
      0,
      0,
-     0,
+     FILE_STATE_IDLE,
      0,
      0,
      0,
@@ -37,13 +38,13 @@ FILE gStdioFiles[3] = {
      0},
     {1,
      0,
-     2,
-     1,
-     2,
+     FILE_MODE_WRITE,
+     FILE_BUFFER_MODE_LINE,
+     FILE_KIND_WITH_WRITE_HOOK,
      0,
      0,
      0,
-     0,
+     FILE_STATE_IDLE,
      0,
      0,
      0,
@@ -63,13 +64,13 @@ FILE gStdioFiles[3] = {
      0},
     {2,
      0,
-     2,
-     0,
-     2,
-     0,
-     0,
+     FILE_MODE_WRITE,
+     FILE_BUFFER_MODE_NONE,
+     FILE_KIND_WITH_WRITE_HOOK,
      0,
      0,
+     0,
+     FILE_STATE_IDLE,
      0,
      0,
      0,

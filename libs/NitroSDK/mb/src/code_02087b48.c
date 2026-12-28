@@ -14,7 +14,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     u8 i;
     u8 playerCount;
 
-    if (child == 0 || child > 15) {
+    if (child == 0 || child > MULTIBOOT_MAX_CHILDREN) {
         return;
     }
     payload = MBi_SetRecvBufferFromChild(childData + 10, &message, child);
@@ -143,7 +143,7 @@ void MBi_CommParentRecvData(void *header) {
         }
     }
     gNextSendBlockSetMask = 0;
-    for (i = 1; i <= 15; i++) {
+    for (i = 1; i <= MULTIBOOT_MAX_CHILDREN; i++) {
         mpData = (u16 *) WM_ReadMPData(header, i);
         if (mpData != 0 && *mpData != 0xffff && *mpData != 0) {
             MBi_CommParentRecvDataPerChild(mpData, i);

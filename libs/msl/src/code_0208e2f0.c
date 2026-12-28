@@ -1,5 +1,6 @@
 #include "code_0208e2f0.h"
 #include "code_0208e438.h"
+#include "unwind_action_code_read.h"
 
 void *memchr(const void *source, s32 value, u32 total) {
     const u8 *bytes = source;
@@ -153,8 +154,8 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
             character = *++cursor;
         }
     }
-    if (spec.width > 509) {
-        spec.conv = 0xff;
+    if (spec.width > FORMAT_MAX_LENGTH) {
+        spec.conv = FORMAT_SPEC_INVALID;
         *out = spec;
         return cursor + 1;
     }
@@ -218,7 +219,7 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
         case 'x':
         case 'X':
             if (spec.len == 9) {
-                spec.conv = 0xff;
+                spec.conv = FORMAT_SPEC_INVALID;
             } else if (!spec.prec_set) {
                 spec.prec = 1;
             } else if (spec.justify == 2) {
@@ -228,18 +229,18 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
         case 'f':
         case 'F':
             if (spec.len == 2 || spec.len == 6 || spec.len == 7 || spec.len == 8 || spec.len == 4) {
-                spec.conv = 0xff;
+                spec.conv = FORMAT_SPEC_INVALID;
             } else if (!spec.prec_set) {
-                spec.prec = 6;
+                spec.prec = FORMAT_FLOAT_DEFAULT_PRECISION;
             }
             break;
         case 'a':
         case 'A':
             if (!spec.prec_set) {
-                spec.prec = 13;
+                spec.prec = FORMAT_HEX_FLOAT_DEFAULT_PRECISION;
             }
             if (spec.len == 2 || spec.len == 6 || spec.len == 7 || spec.len == 8 || spec.len == 4 || spec.len == 1) {
-                spec.conv = 0xff;
+                spec.conv = FORMAT_SPEC_INVALID;
             }
             break;
         case 'g':
@@ -251,38 +252,38 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
         case 'e':
         case 'E':
             if (spec.len == 2 || spec.len == 6 || spec.len == 7 || spec.len == 8 || spec.len == 4 || spec.len == 1) {
-                spec.conv = 0xff;
+                spec.conv = FORMAT_SPEC_INVALID;
             } else if (!spec.prec_set) {
-                spec.prec = 6;
+                spec.prec = FORMAT_FLOAT_DEFAULT_PRECISION;
             }
             break;
         case 'p':
             spec.conv = 'x';
             spec.alt = 1;
             spec.len = 3;
-            spec.prec = 8;
+            spec.prec = FORMAT_POINTER_DIGITS;
             break;
         case 'c':
             if (spec.len == 3) {
                 spec.len = 5;
             } else if (spec.prec_set != 0 || spec.len != 0) {
-                spec.conv = 0xff;
+                spec.conv = FORMAT_SPEC_INVALID;
             }
             break;
         case 's':
             if (spec.len == 3) {
                 spec.len = 5;
             } else if (spec.len != 0) {
-                spec.conv = 0xff;
+                spec.conv = FORMAT_SPEC_INVALID;
             }
             break;
         case 'n':
             if (spec.len == 9) {
-                spec.conv = 0xff;
+                spec.conv = FORMAT_SPEC_INVALID;
             }
             break;
         default:
-            spec.conv = 0xff;
+            spec.conv = FORMAT_SPEC_INVALID;
             break;
     }
     *out = spec;

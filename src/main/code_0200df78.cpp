@@ -57,9 +57,9 @@ CScene *CSceneManage::ChangeScene(s32 sceneId) {
     if (arenaHook && *arenaHook) {
         (*arenaHook)(sceneId, &lo, &hi);
     } else {
-        OS_GetArenaLo((OSArenaId) 0);
-        lo = (void *) (((u32) OS_GetArenaLo((OSArenaId) 0) + 15) & ~15);
-        hi = (void *) ((u32) OS_GetArenaHi((OSArenaId) 0) & ~15);
+        OS_GetArenaLo(ARENA_SLOT_MAIN_RAM);
+        lo = (void *) (((u32) OS_GetArenaLo(ARENA_SLOT_MAIN_RAM) + 15) & ~15);
+        hi = (void *) ((u32) OS_GetArenaHi(ARENA_SLOT_MAIN_RAM) & ~15);
     }
     gHeaps.CreateHeap(2, (s32) lo, (u8 *) hi - lo);
     gHeaps.SetCurrent(2);

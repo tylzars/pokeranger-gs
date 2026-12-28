@@ -96,24 +96,24 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
         if (!sending) {
             gNvramState.mIsDone = 0;
             switch (nv_state) {
-                case 1:
+                case NVRAM_STATE_READ:
                     sending = SendNvramReadCommand(addr, size, srcp);
                     break;
-                case 2:
+                case NVRAM_STATE_WRITE_ENABLE:
                     sending = SendNvramCommandWord(0x03002000);
                     break;
-                case 3:
+                case NVRAM_STATE_PAGE_WRITE:
                     sending = SendNvramWriteCommand(addr, size, srcp);
                     startTick = OS_GetTick();
                     break;
-                case 4:
-                case 5:
+                case NVRAM_STATE_CHECK_WRITE_ENABLED:
+                case NVRAM_STATE_WAIT_WRITE_DONE:
                     sending = SendNvramStatusCommand(status);
                     break;
-                case 6:
+                case NVRAM_STATE_WRITE_FAILED:
                     sending = SendNvramCommandWord(0x03002d00);
                     break;
-                case 7:
+                case NVRAM_STATE_WRITE_DISABLE:
                     sending = SendNvramCommandWord(0x03002100);
                     break;
             }
@@ -121,20 +121,20 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
             sending = FALSE;
             if (gNvramState.mResult == 0) {
                 switch (nv_state) {
-                    case 1:
+                    case NVRAM_STATE_READ:
                         return TRUE;
-                    case 2:
-                        nv_state = 4;
+                    case NVRAM_STATE_WRITE_ENABLE:
+                        nv_state = NVRAM_STATE_CHECK_WRITE_ENABLED;
                         break;
                     case 3:
-                        nv_state = 5;
+                        nv_state = NVRAM_STATE_WAIT_WRITE_DONE;
                         break;
-                    case 4:
-                    case 5:
+                    case NVRAM_STATE_CHECK_WRITE_ENABLED:
+                    case NVRAM_STATE_WAIT_WRITE_DONE:
                         DC_InvalidateRange(status, 1);
-                        if (nv_state == 4) {
+                        if (nv_state == NVRAM_STATE_CHECK_WRITE_ENABLED) {
                             if (status[0] & 2) {
-                                nv_state = 3;
+                                nv_state = NVRAM_STATE_PAGE_WRITE;
                             } else {
                                 return sending;
                             }
@@ -143,15 +143,15 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
                                 return TRUE;
                             }
                             if ((status[0] & 0x20) || (OS_GetTick() - startTick) * 64 / 0x82ea > 4000) {
-                                nv_state = 6;
+                                nv_state = NVRAM_STATE_WRITE_FAILED;
                             } else {
                                 WaitByLoop(0x4000);
                             }
                         }
                         break;
-                    case 6:
+                    case NVRAM_STATE_WRITE_FAILED:
                         return sending;
-                    case 7:
+                    case NVRAM_STATE_WRITE_DISABLE:
                         return TRUE;
                 }
             } else {

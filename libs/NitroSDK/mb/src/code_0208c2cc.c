@@ -8,6 +8,7 @@
 #include "main/bios_calls.h"
 #include "data_access_permissions.h"
 #include "lock_id_and_cartridge_unlock.h"
+#include "code_0208c5e4.h"
 
 CTRDGState gCartridgeWork;
 u32 gCtrdgEnabled;
@@ -45,7 +46,7 @@ int CTRDG_IsExisting(void) {
 
     result = 1;
     moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
-    if (moduleInfo->mIdHalfword == 0xffff) {
+    if (moduleInfo->mIdHalfword == CARTRIDGE_NO_ID_HALFWORD) {
         return 0;
     }
     if (moduleInfo->mDetectPullOut == 1) {
@@ -54,10 +55,12 @@ int CTRDG_IsExisting(void) {
     CTRDGi_LockByProcessor(gCartridgeWork.id, &lock);
     CTRDGi_ChangeLatestAccessCycle(&savedCycle);
     cartridge = (struct CartridgeHeaderCopy *) 0x08000000;
-    if (cartridge->pad_b2[0] == 0x96 && moduleInfo->mIdHalfword != cartridge->mModuleId) {
+    if (cartridge->pad_b2[0] == CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD &&
+        moduleInfo->mIdHalfword != cartridge->mModuleId) {
         goto bad;
     }
-    if (cartridge->pad_b2[0] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) 0x0801fffe) {
+    if (cartridge->pad_b2[0] != CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD &&
+        moduleInfo->mIdHalfword != *(u16 *) 0x0801fffe) {
         goto bad;
     }
     if (moduleInfo->mIdWord != cartridge->mGameCode && moduleInfo->mIsAgbCartridge != 0) {

@@ -30,13 +30,13 @@ BOOL RtcSendPxiCommand(u32 command) {
 s32 RTC_ConvertDateToDay(const RTCDate *date) {
     s32 days;
 
-    if (date->year >= 100 || date->month < 1 || date->month > 12 || date->day < 1 || date->day > 31 ||
-        date->week >= 7 || date->month < 1 || date->month > 12) {
+    if (date->year >= CLOCK_YEAR_COUNT || date->month < 1 || date->month > CLOCK_MONTH_MAX || date->day < 1 ||
+        date->day > CLOCK_DAY_MAX || date->week >= 7 || date->month < 1 || date->month > CLOCK_MONTH_MAX) {
         return -1;
     }
     days = date->day - 1;
     days += gPowerLockWaitFunc[date->month];
-    if (date->month >= 3 && (date->year & 3) == 0) {
+    if (date->month >= CLOCK_MARCH && (date->year & CLOCK_LEAP_YEAR_MASK) == 0) {
         days++;
     }
     days += date->year * 365;

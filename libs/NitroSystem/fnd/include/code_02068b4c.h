@@ -47,6 +47,11 @@ typedef struct NNSiFndArchiveHeader {
 
 #define ARCHIVE_HEADER_VERSION 0x100
 
+// Tags of the blocks of an archive file and the size of the header each starts with
+#define ARCHIVE_BLOCK_FAT 0x46415442
+#define ARCHIVE_BLOCK_FNT 0x464e5442
+#define ARCHIVE_BLOCK_IMAGE 0x46494d47
+#define ARCHIVE_BLOCK_HEADER_SIZE 8
 #ifdef __cplusplus
 extern "C" {
 #endif

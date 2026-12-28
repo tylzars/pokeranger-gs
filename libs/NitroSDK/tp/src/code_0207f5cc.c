@@ -84,15 +84,15 @@ void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
     coord = (s16) disp->x;
     if (coord < 0) {
         disp->x = 0;
-    } else if (coord > 0xff) {
-        disp->x = 0xff;
+    } else if (coord > TOUCH_SCREEN_MAX_X) {
+        disp->x = TOUCH_SCREEN_MAX_X;
     }
     disp->y = ((s64) calibration[5] * ((s64) (raw->y << 2) - calibration[3])) >> 22;
     coord = (s16) disp->y;
     if (coord < 0) {
         disp->y = 0;
-    } else if (coord > 0xbf) {
-        disp->y = 0xbf;
+    } else if (coord > TOUCH_SCREEN_MAX_Y) {
+        disp->y = TOUCH_SCREEN_MAX_Y;
     }
 }
 

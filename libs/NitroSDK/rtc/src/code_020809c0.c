@@ -95,8 +95,8 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
             }
             case 6: {
                 s32 *alarmStatus = gClockRequest.buffer;
-                switch (((RTCRawStatus2 *) 0x027ffdea)->mIntrMode) {
-                    case 4:
+                switch (RAW_STAT->mIntrMode) {
+                    case CLOCK_ALARM_INTR_MODE_ALARM1:
                         *alarmStatus = 1;
                         break;
                     default:
@@ -107,7 +107,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
             }
             case 7: {
                 s32 *alarmStatus = gClockRequest.buffer;
-                if (((RTCRawStatus2 *) 0x027ffdea)->mIntr2Mode) {
+                if (RAW_STAT->mIntr2Mode) {
                     *alarmStatus = 1;
                 } else {
                     *alarmStatus = res;
@@ -135,21 +135,21 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 u32 i = gClockRequest.index;
                 if (i == 0) {
                     if (*(s32 *) gClockRequest.buffer == 1) {
-                        if (((RTCRawStatus2 *) 0x027ffdea)->mIntrMode == 4) {
+                        if (RAW_STAT->mIntrMode == CLOCK_ALARM_INTR_MODE_ALARM1) {
                             break;
                         }
                         gClockRequest.index = i + 1;
-                        ((RTCRawStatus2 *) 0x027ffdea)->mIntrMode = 4;
+                        RAW_STAT->mIntrMode = CLOCK_ALARM_INTR_MODE_ALARM1;
                         if (!RTCi_WriteRawStatus2Async()) {
                             gClockRequest.index = 0;
                             res = 3;
                         }
                     } else {
-                        if (((RTCRawStatus2 *) 0x027ffdea)->mIntrMode == 0) {
+                        if (RAW_STAT->mIntrMode == CLOCK_ALARM_INTR_MODE_NONE) {
                             break;
                         }
                         gClockRequest.index = i + 1;
-                        ((RTCRawStatus2 *) 0x027ffdea)->mIntrMode = 0;
+                        RAW_STAT->mIntrMode = CLOCK_ALARM_INTR_MODE_NONE;
                         if (!RTCi_WriteRawStatus2Async()) {
                             gClockRequest.index = 0;
                             res = 3;
@@ -164,21 +164,21 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 u32 i = gClockRequest.index;
                 if (i == 0) {
                     if (*(s32 *) gClockRequest.buffer == 1) {
-                        if (((RTCRawStatus2 *) 0x027ffdea)->mIntr2Mode) {
+                        if (RAW_STAT->mIntr2Mode) {
                             break;
                         }
                         gClockRequest.index = i + 1;
-                        ((RTCRawStatus2 *) 0x027ffdea)->mIntr2Mode = 1;
+                        RAW_STAT->mIntr2Mode = 1;
                         if (!RTCi_WriteRawStatus2Async()) {
                             gClockRequest.index = 0;
                             res = 3;
                         }
                     } else {
-                        if (!((RTCRawStatus2 *) 0x027ffdea)->mIntr2Mode) {
+                        if (!RAW_STAT->mIntr2Mode) {
                             break;
                         }
                         gClockRequest.index = i + 1;
-                        ((RTCRawStatus2 *) 0x027ffdea)->mIntr2Mode = 0;
+                        RAW_STAT->mIntr2Mode = 0;
                         if (!RTCi_WriteRawStatus2Async()) {
                             gClockRequest.index = 0;
                             res = 3;

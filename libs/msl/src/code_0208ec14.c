@@ -7,6 +7,7 @@
 #include "string.h"
 #include "code_0208e190.h"
 #include "code_02090620.h"
+#include "unwind_action_code_read.h"
 
 /* the same for 64-bit values */
 char *FormatLongLong(long long val, char *end, FmtSpec spec) {
@@ -76,7 +77,7 @@ char *FormatLongLong(long long val, char *end, FmtSpec spec) {
             spec.prec -= 2;
         }
     }
-    if (end - cursor + spec.prec > 509) {
+    if (end - cursor + spec.prec > FORMAT_MAX_LENGTH) {
         return 0;
     }
     while (count < spec.prec) {
@@ -108,11 +109,11 @@ char *FormatHexFloat(double x, char *end, FmtSpec spec) {
     unsigned snum;
     char *valueBytes;
     ld = x;
-    if (spec.prec > 509) {
+    if (spec.prec > FORMAT_MAX_LENGTH) {
         return 0;
     }
     form.mode = 0;
-    form.ndigits = 32;
+    form.ndigits = DIGIT_RECORD_MAX_DIGITS;
     DoubleToAsciiDigits(&form, ld, &digits);
     if (0.0 == fabs(x)) {
         cursor = end - 6;
@@ -300,11 +301,11 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
     sign = spec.sign;
     prec = spec.prec;
     conv = spec.conv;
-    if (prec > 509) {
+    if (prec > FORMAT_MAX_LENGTH) {
         return 0;
     }
     form.mode = 0;
-    form.ndigits = 32;
+    form.ndigits = DIGIT_RECORD_MAX_DIGITS;
     DoubleToAsciiDigits(&form, x, &decDigits);
     digitPos = decDigits.text + decDigits.len;
     while (decDigits.len > 1 && *--digitPos == '0') {
@@ -402,7 +403,7 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
             }
             *--cursor = esign;
             *--cursor = spec.conv;
-            if ((end - cursor) + prec > 509) {
+            if ((end - cursor) + prec > FORMAT_MAX_LENGTH) {
                 return 0;
             }
             if (decDigits.len < prec + 1) {
@@ -444,7 +445,7 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
             if (whole < 0) {
                 whole = 0;
             }
-            if (whole + frac > 509) {
+            if (whole + frac > FORMAT_MAX_LENGTH) {
                 return 0;
             }
             digitPos = decDigits.text + decDigits.len;
@@ -691,7 +692,7 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
                 text = buf;
                 len = 1;
                 break;
-            case 0xff:
+            case FORMAT_SPEC_INVALID:
             default:
             bad:
                 runLength = strlen(pct);

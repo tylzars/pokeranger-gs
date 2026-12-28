@@ -3,9 +3,10 @@
 #include "code_0207a7c0.h"
 #include "code_0207aaf8.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_0206d518.h"
 
 void StrmAlarmCallback(void *stream) {
-    FillStrmBuffer(stream, 1);
+    FillStrmBuffer(stream, STRM_STATUS_INTERRUPT);
 }
 
 NNSSndStrmChannel sStrmChannel[16];
@@ -55,7 +56,7 @@ void RestartStrmAfterSleep(NNSSndStrm *stream) {
         default:
             do {
                 enabled = OS_DisableInterrupts();
-                FillStrmBuffer(stream, 1);
+                FillStrmBuffer(stream, STRM_STATUS_INTERRUPT);
                 OS_RestoreInterrupts(enabled);
             } while (stream->mCurBuffer != 0);
             break;

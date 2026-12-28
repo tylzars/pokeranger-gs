@@ -1,5 +1,14 @@
 #pragma once
 
+// Play modes of an animation sequence
+#define CELL_ANIM_PLAY_FROM_SEQUENCE 0
+#define CELL_ANIM_PLAY_REPEAT 2
+#define CELL_ANIM_PLAY_BOUNCE_ONCE 3
+#define CELL_ANIM_PLAY_BOUNCE_REPEAT 4
+// Bits of NNSG2dAnimSequenceData.mAnimType that give the kind of element
+#define CELL_ANIM_TYPE_MASK 0xff
+// Tag of a font file
+#define FONT_FILE_MAGIC 0x4e465452
 #include "types.h"
 
 // Element of an animation sequence: mPContent is the address of the record of the frame, mFrames how long it lasts.

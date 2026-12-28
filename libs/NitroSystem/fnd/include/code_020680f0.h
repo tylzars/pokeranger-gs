@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+// The smallest remainder of an Exp heap that becomes a free block of its own
+#define EXP_HEAP_MIN_FREE_BLOCK_SIZE 16
 
 typedef struct NNSiFndExpHeapHead NNSiFndExpHeapHead;
 

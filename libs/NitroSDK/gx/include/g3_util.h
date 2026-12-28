@@ -8,6 +8,7 @@ typedef struct {
 } MtxFx44;
 
 #define G3X_MTXMODE_PROJECTION 0
+#define G3X_MTXMODE_POSITION_VECTOR 2
 
 #ifdef __cplusplus
 extern "C" {

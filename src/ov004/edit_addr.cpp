@@ -27,6 +27,7 @@
 #include "code_02079d64.h"
 #include "code_0208e2f0.h"
 #include "code_02090ba8.h"
+#include "sprite_animation_control.h"
 
 u8 gEditAddrZeroGroupText[4] = "  0";
 
@@ -300,7 +301,7 @@ void PrintEditAddrText(void) {
         charXPosition = *charX++;
         charRect.mX = charXPosition;
         DrawCanvasTextRect(&gEditAddr->mBgTextCanvas->mCanvas, charXPosition, charRect.mY, charRect.mWidth,
-                           charRect.mHeight, 2, 0x480, charText);
+                           charRect.mHeight, 2, (TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER), charText);
     }
     RequestBgTextCanvasUpload(gEditAddr->mBgTextCanvas);
 }

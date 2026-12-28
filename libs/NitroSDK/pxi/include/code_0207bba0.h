@@ -1,6 +1,11 @@
 #pragma once
 
 #include "types.h"
+// The largest FSArchive.mName of one character and of two
+#define ARCHIVE_NAME_SINGLE_CHAR_MAX 0xff
+#define ARCHIVE_NAME_DOUBLE_CHAR_MAX 0xff00
+// The directory number bits of a directory id of the name table
+#define FILE_DIR_ID_MASK 0xfff
 #include "code_02068e10.h"
 
 #ifdef __cplusplus

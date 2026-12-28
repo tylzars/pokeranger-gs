@@ -13,6 +13,7 @@
 #include "ov004/message_box.h"
 #include "code_020757a8.h"
 #include "mi_memory.h"
+#include "sprite_animation_control.h"
 
 struct Jb5MoveState gJb5MoveState;
 
@@ -28,7 +29,8 @@ void SetupJb5Move(void) {
     LoadJb5MoveFileAndSetBgCnt();
     MIi_CpuClear16(0, childUserText, 0x16);
     MIi_CpuCopy16(childUser->mName, childUserText, childUser->mNameLength << 1);
-    DrawCanvasTextRect(&textCanvas->mCanvas, 8, 0x35, 0xf0, 0x1c, 2, 0x480, childUserText);
+    DrawCanvasTextRect(&textCanvas->mCanvas, 8, 0x35, 0xf0, 0x1c, 2,
+                       (TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER), childUserText);
     RequestBgTextCanvasUpload(textCanvas);
     SetChildWaitCallback(Jb5MoveChildWaitCallback);
     CreateMessageBox(0x1d, 4, 0, -1, 0);

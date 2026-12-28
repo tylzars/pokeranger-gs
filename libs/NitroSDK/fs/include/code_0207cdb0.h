@@ -4,6 +4,8 @@
 #include "code_0207c77c.h"
 
 #define ARCHIVE_FLAG_LOADED 0x002
+// Bit of FSArchive.mFlag: the archive tables are in memory
+#define ARCHIVE_FLAG_BIT_TABLES_IN_MEMORY 4
 
 #ifdef __cplusplus
 extern "C" {

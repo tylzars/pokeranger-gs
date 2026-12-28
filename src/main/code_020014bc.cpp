@@ -208,8 +208,8 @@ s32 CTouchPanelDirect::ReadSample(TPData *sample) {
 void CTouchPanelDirect::StartAutoSampling() {
     if (mIsAutoSampling != TRUE) {
         TP_RequestAutoSamplingStartAsync(0, 4, &mSampleX, 9);
-        TP_WaitBusy(2);
-        TP_CheckError(2);
+        TP_WaitBusy(TOUCH_FLAG_AUTO_ON);
+        TP_CheckError(TOUCH_FLAG_AUTO_ON);
     }
     mIsAutoSampling = TRUE;
 }
@@ -217,8 +217,8 @@ void CTouchPanelDirect::StartAutoSampling() {
 BOOL CTouchPanelDirect::StopAutoSampling() {
     if (mIsAutoSampling == TRUE) {
         TP_RequestAutoSamplingStopAsync();
-        TP_WaitBusy(4);
-        TP_CheckError(4);
+        TP_WaitBusy(TOUCH_FLAG_AUTO_OFF);
+        TP_CheckError(TOUCH_FLAG_AUTO_OFF);
     }
     mIsAutoSampling = FALSE;
     return TRUE;

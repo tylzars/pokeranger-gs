@@ -1885,9 +1885,9 @@ gEditKeyboardExtraKeyImages kind:data(any) addr:0x022af514
 gEditKeyboardRowTextAreaSize kind:data(any) addr:0x022af518
 gEditKeyboardRow4KeySize kind:data(any) addr:0x022af51c
 gEditKeyboardKeySize kind:data(any) addr:0x022af520
-@756 kind:data(byte[5]) addr:0x022af524 local
-@752 kind:data(byte[5]) addr:0x022af529 local
-@754 kind:data(byte[5]) addr:0x022af52e local
+@759 kind:data(byte[5]) addr:0x022af524 local
+@755 kind:data(byte[5]) addr:0x022af529 local
+@757 kind:data(byte[5]) addr:0x022af52e local
 gEditKeyboardRow4KeyPositions kind:data(any) addr:0x022af534
 gEditKeyboardExtraKeyPositions kind:data(any) addr:0x022af53c
 gEditKeyboardExtraKeySizes kind:data(any) addr:0x022af54c
@@ -1905,10 +1905,10 @@ gEditAddrKeyboardDigitKeySize kind:data(any) addr:0x022af7e0
 gEditAddrKeyboardRowTextAreaSize kind:data(any) addr:0x022af7e4
 gEditAddrKeyboardExtraKeySize kind:data(any) addr:0x022af7e8
 gEditAddrKeyboardRow4KeySize kind:data(any) addr:0x022af7ec
-@751 kind:data(byte[5]) addr:0x022af7f0 local
-@747 kind:data(byte[5]) addr:0x022af7f5 local
-@749 kind:data(byte[5]) addr:0x022af7fa local
-@477 kind:data(any) addr:0x022af800 local
+@754 kind:data(byte[5]) addr:0x022af7f0 local
+@750 kind:data(byte[5]) addr:0x022af7f5 local
+@752 kind:data(byte[5]) addr:0x022af7fa local
+@480 kind:data(any) addr:0x022af800 local
 gEditAddrKeyboardExtraKeyPositions kind:data(any) addr:0x022af808
 gEditAddrKeyboardRow4KeyPositions kind:data(any) addr:0x022af810
 gEditAddrKeyboardKeyTexts kind:data(byte[26]) addr:0x022af818
@@ -1934,18 +1934,18 @@ gApListRowRects kind:data(any) addr:0x022af9b4
 gApListSelectionRects kind:data(any) addr:0x022af9dc
 gApListRowLeftImageIndices kind:data(byte[3]) addr:0x022afa04
 gApListRowRightImageIndices kind:data(any) addr:0x022afa08
-@784 kind:data(byte[2]) addr:0x022afa0c local
+@787 kind:data(byte[2]) addr:0x022afa0c local
 gEditCharSize kind:data(byte[4]) addr:0x022afa0e
-@858 kind:data(any) addr:0x022afa14 local
-@919 kind:data(any) addr:0x022afa1c local
+@861 kind:data(any) addr:0x022afa14 local
+@922 kind:data(any) addr:0x022afa1c local
 gEditLineY kind:data(byte[2]) addr:0x022afa24
 gEditColumnX kind:data(any) addr:0x022afa28
-@866 kind:data(any) addr:0x022afa38 local
+@869 kind:data(any) addr:0x022afa38 local
 gEditAddrCharSize kind:data(any) addr:0x022afa3c
-@673 kind:data(byte[5]) addr:0x022afa40 local
-@806 kind:data(byte[8]) addr:0x022afa46 local
-@671 kind:data(any) addr:0x022afa50 local
-@834 kind:data(any) addr:0x022afa64 local
+@676 kind:data(byte[5]) addr:0x022afa40 local
+@809 kind:data(byte[8]) addr:0x022afa46 local
+@674 kind:data(any) addr:0x022afa50 local
+@837 kind:data(any) addr:0x022afa64 local
 gEditAddrCharX kind:data(any) addr:0x022afa78
 gJb4ErrorFontIndices kind:data(any) addr:0x022afa84
 gJb4ErrorCodePositions kind:data(any) addr:0x022afa94
@@ -2274,9 +2274,9 @@ gHlNscNames kind:data(any) addr:0x022b1b0c
 gEditKeyboardPageInputs kind:data(any) addr:0x022b1b70
 gEditKeyboardPageKeyTexts kind:data(any) addr:0x022b1b7c
 gEditKeyboardExtraKeySoundSeqs kind:data(any) addr:0x022b1b88
-@416 kind:data(any) addr:0x022b1b98 local
-@417 kind:data(any) addr:0x022b1bc8 local
-@415 kind:data(any) addr:0x022b1bf8 local
+@419 kind:data(any) addr:0x022b1b98 local
+@420 kind:data(any) addr:0x022b1bc8 local
+@418 kind:data(any) addr:0x022b1bf8 local
 gEditKeyboardPage0KeyTexts kind:data(byte[98]) addr:0x022b1c28
 gEditKeyboardPage1KeyTexts kind:data(byte[98]) addr:0x022b1c8c
 gEditKeyboardPage2KeyTexts kind:data(byte[98]) addr:0x022b1cf0
@@ -2311,34 +2311,34 @@ gLanguageBmgNames kind:data(any) addr:0x022b1e44
 @471 kind:data(byte[19]) addr:0x022b1fa8 local
 @414 kind:data(any) addr:0x022b1fbc local
 @368 kind:data(any) addr:0x022b1fd0 local
-@518 kind:data(byte[19]) addr:0x022b1fe4 local
-@531 kind:data(byte[30]) addr:0x022b1ff8 local
-@536 kind:data(any) addr:0x022b2018 local
-@537 kind:data(any) addr:0x022b202c local
+@521 kind:data(byte[19]) addr:0x022b1fe4 local
+@534 kind:data(byte[30]) addr:0x022b1ff8 local
+@539 kind:data(any) addr:0x022b2018 local
+@540 kind:data(any) addr:0x022b202c local
 @600 kind:data(byte[22]) addr:0x022b2040 local
 @601 kind:data(byte[22]) addr:0x022b2058 local
 @485 kind:data(any) addr:0x022b2070 local
 @407 kind:data(any) addr:0x022b2084 local
 @365 kind:data(any) addr:0x022b2098 local
 @437 kind:data(any) addr:0x022b20ac local
-@458 kind:data(byte[19]) addr:0x022b20c0 local
+@461 kind:data(byte[19]) addr:0x022b20c0 local
 @455 kind:data(any) addr:0x022b20d4 local
 @950 kind:data(byte[21]) addr:0x022b20e8 local
 @951 kind:data(byte[21]) addr:0x022b2100 local
 @952 kind:data(any) addr:0x022b2118 local
 gValueRecordsNextXb4MultiNscName kind:data(any) addr:0x022b212c
 @1327 kind:data(byte[21]) addr:0x022b2140 local
-@1046 kind:data(byte[19]) addr:0x022b2158 local
-@1047 kind:data(byte[21]) addr:0x022b216c local
-@1048 kind:data(byte[21]) addr:0x022b2184 local
-@1049 kind:data(byte[19]) addr:0x022b219c local
-@1112 kind:data(byte[21]) addr:0x022b21b0 local
+@1049 kind:data(byte[19]) addr:0x022b2158 local
+@1050 kind:data(byte[21]) addr:0x022b216c local
+@1051 kind:data(byte[21]) addr:0x022b2184 local
+@1052 kind:data(byte[19]) addr:0x022b219c local
+@1115 kind:data(byte[21]) addr:0x022b21b0 local
 gEditAddrZeroGroupText kind:data(any) addr:0x022b21c8
-@1006 kind:data(byte[19]) addr:0x022b21cc local
-@1007 kind:data(byte[21]) addr:0x022b21e0 local
-@1008 kind:data(byte[21]) addr:0x022b21f8 local
-@1009 kind:data(byte[23]) addr:0x022b2210 local
-@1159 kind:data(byte[21]) addr:0x022b2228 local
+@1009 kind:data(byte[19]) addr:0x022b21cc local
+@1010 kind:data(byte[21]) addr:0x022b21e0 local
+@1011 kind:data(byte[21]) addr:0x022b21f8 local
+@1012 kind:data(byte[23]) addr:0x022b2210 local
+@1162 kind:data(byte[21]) addr:0x022b2228 local
 @448 kind:data(any) addr:0x022b2240 local
 @713 kind:data(byte[3]) addr:0x022b2254 local
 @1685 kind:data(byte[19]) addr:0x022b2258 local

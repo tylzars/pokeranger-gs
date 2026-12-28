@@ -16,6 +16,7 @@
 #include "code_02274288.h"
 #include "code_020757a8.h"
 #include "code_020790cc.h"
+#include "sprite_animation_control.h"
 
 void SetupJb5Info(void) {
     LoadJb5InfoFileAndSetBgCnt();
@@ -49,7 +50,8 @@ void PrintJb5Info(void) {
     OS_SNPrintf(narrowText, 20, "%02X-%02X-%02X-%02X-%02X-%02X", macAddress[0], macAddress[1], macAddress[2],
                 macAddress[3], macAddress[4], macAddress[5]);
     CopyNarrowToWideString(text, narrowText, 20);
-    DrawCanvasTextRect(&canvas->mCanvas, 8, 0x40, 0xf0, 0x1c, 2, 0x480, text);
+    DrawCanvasTextRect(&canvas->mCanvas, 8, 0x40, 0xf0, 0x1c, 2, (TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER),
+                       text);
     DWCi_BM_GetWiFiInfo(&wifiInfo);
     userId = wifiInfo.mAttestedUserId;
     if (userId != 0) {
@@ -65,7 +67,8 @@ void PrintJb5Info(void) {
         OS_SNPrintf(narrowText, 20, "-------------------", 0);
         CopyNarrowToWideString(text, narrowText, 20);
     }
-    DrawCanvasTextRect(&canvas->mCanvas, 8, 0x78, 0xf0, 0x1c, 2, 0x480, text);
+    DrawCanvasTextRect(&canvas->mCanvas, 8, 0x78, 0xf0, 0x1c, 2, (TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER),
+                       text);
     RequestBgTextCanvasUpload(canvas);
 }
 

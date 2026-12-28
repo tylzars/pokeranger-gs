@@ -43,7 +43,7 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
                 break;
             case CELL_SOURCE_ANIM:
                 cellIndex = **mAnimFrame;
-                switch (mAnimSequence->mAnimType & 0xff) {
+                switch (mAnimSequence->mAnimType & CELL_ANIM_TYPE_MASK) {
                     case 0:
                         break;
                     case 1:

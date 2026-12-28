@@ -25,6 +25,7 @@
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
+#include "sprite_animation_control.h"
 
 void CreateEdit(void) {
     OamEntry *oamEntry;
@@ -265,7 +266,7 @@ void PrintEditText(void) {
         }
         charRect.mX = gEditColumnX[column];
         DrawCanvasTextRect(&gEdit->mBgTextCanvas->mCanvas, charRect.mX, charRect.mY, charRect.mWidth, charRect.mHeight,
-                           2, 0x480, &charText);
+                           2, (TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER), &charText);
     }
     RequestBgTextCanvasUpload(gEdit->mBgTextCanvas);
 }

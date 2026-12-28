@@ -18,7 +18,7 @@ s32 WM_StartScanEx(WirelessMessageCallback callback, ScanExParam *param) {
     if (param->mScanBuf == 0) {
         return 6;
     }
-    if (param->mScanBufSize > 0x400) {
+    if (param->mScanBufSize > WIRELESS_SCAN_BUFFER_MAX_SIZE) {
         return 6;
     }
     if (param->mSsidLength > WIRELESS_SSID_MAX_LENGTH) {

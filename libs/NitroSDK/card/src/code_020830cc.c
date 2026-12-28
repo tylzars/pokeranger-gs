@@ -68,7 +68,7 @@ void CARDi_InitCommon(void) {
     if (!IsBootTypeMultiboot()) {
         MI_CpuCopy8(&SYSTEM_WORK_PTR->mRomHeader, (void *) 0x27ffa80, sizeof(SYSTEM_WORK_PTR->mRomHeader));
     }
-    common->mPriority = 4;
+    common->mPriority = ACCESS_TASK_THREAD_PRIORITY;
     common->mLockQueue.mTail = 0;
     common->mLockQueue.mHead = 0;
     common->mBusyQ.mTail = 0;

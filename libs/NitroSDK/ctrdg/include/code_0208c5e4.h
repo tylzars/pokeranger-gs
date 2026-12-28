@@ -1,5 +1,9 @@
 #pragma once
 
+// The id halfword when no cartridge id was read
+#define CARTRIDGE_NO_ID_HALFWORD 0xffff
+// Header byte 0xb2 of a cartridge whose id halfword is in the header
+#define CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD 0x96
 #include "code_0208c93c.h"
 
 #ifdef __cplusplus

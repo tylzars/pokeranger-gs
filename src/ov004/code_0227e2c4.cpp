@@ -20,6 +20,7 @@
 #include "ov004/edit_keyboard_touch.h"
 #include "ov004/code_0227fe90.h"
 #include "code_020724c8.h"
+#include "sprite_animation_control.h"
 
 const struct ObjectPosition gEditKeyboardRow4KeyPositions[2] = {{4, 0xaa}, {0x84, 0xaa}};
 u16 gEditKeyboardPage0KeyTexts[49] = {'1', '2', '3', '4', '5', '6', '7', '8',  '9',  '0', '-', '=', 'q',
@@ -146,7 +147,8 @@ void CreateEditKeyboard(void) {
             do {
                 text.mChar = gEditKeyboardPageKeyTexts[index][charIndex];
                 DrawCanvasTextRect(&gEditKeyboard->mRowTexts[index][rowIndex]->mCanvas, textRect.mX, textRect.mY,
-                                   textRect.mWidth, textRect.mHeight, 2, 0x480, &text);
+                                   textRect.mWidth, textRect.mHeight, 2,
+                                   (TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER), &text);
                 columnIndex++;
                 charIndex++;
                 textRect.mX = textRect.mX + 0x12;

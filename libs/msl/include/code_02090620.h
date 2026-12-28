@@ -1,6 +1,18 @@
 #pragma once
 
 #include "types.h"
+// Bits of FILE.mWriteMode
+#define FILE_MODE_READ 1
+#define FILE_MODE_WRITE 2
+// FILE.mBufferMode
+#define FILE_BUFFER_MODE_NONE 0
+#define FILE_BUFFER_MODE_LINE 1
+#define FILE_BUFFER_MODE_FULL 2
+// FILE.mWriteState
+#define FILE_STATE_IDLE 0
+#define FILE_STATE_WRITING 1
+#define FILE_STATE_READING 2
+#define FILE_STATE_READING_EXTRA_FIRST 3
 #include "formatted_text_to_buffer.h"
 
 typedef struct FormatPutTarget {

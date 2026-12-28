@@ -8,9 +8,10 @@
 #include "lock_id_allocate.h"
 #include "os_interrupt.h"
 #include "reset_request_and_mac_address.h"
+#include "code_020830cc.h"
 
 static inline BOOL IsBootedFromMultiboot(void) {
-    return *(vu16 *) 0x027ffc40 == 2;
+    return *(vu16 *) 0x027ffc40 == BOOT_TYPE_MULTIBOOT;
 }
 
 // Stops everything that runs, tells the other processor and starts the game again with a parameter.

@@ -9,12 +9,17 @@
 #include "ov004/slide_buttons.h"
 #include "cache_flush_and_invalidate.h"
 #include "string.h"
+#include "sprite_animation_control.h"
 
 const OriginSizeRect gPrintMessageAndTextRect = {0xd, 0x3c, 0xe6, 0x5e};
 const OriginSizeRect gPrintMessageRect = {0xd, 0x28, 0xe6, 0x70};
 const u16 gPrintMessageTextPositions[7][2] = {{0x6b, 0x22}, {0x6c, 0x22}, {0x7c, 0x22}, {0x5d, 0x22},
                                               {0x5f, 0x22}, {0x7d, 0x22}, {0x50, 0x22}};
-const u32 gLanguageTextFlags[7] = {0x480, 0x280, 0x280, 0x280, 0x280, 0x280, 0x280};
+const u32 gLanguageTextFlags[7] = {
+    TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER, TEXT_CANVAS_FLAG_LEFT | TEXT_CANVAS_FLAG_MIDDLE,
+    TEXT_CANVAS_FLAG_LEFT | TEXT_CANVAS_FLAG_MIDDLE,   TEXT_CANVAS_FLAG_LEFT | TEXT_CANVAS_FLAG_MIDDLE,
+    TEXT_CANVAS_FLAG_LEFT | TEXT_CANVAS_FLAG_MIDDLE,   TEXT_CANVAS_FLAG_LEFT | TEXT_CANVAS_FLAG_MIDDLE,
+    TEXT_CANVAS_FLAG_LEFT | TEXT_CANVAS_FLAG_MIDDLE};
 const u8 gLanguagePathLetters[8] = "jefgisk";
 u8 gLanguagePathBuffer[64];
 

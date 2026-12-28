@@ -9,6 +9,7 @@
 #include "locale_data.h"
 #include "code_02090ba8.h"
 #include "string.h"
+#include "code_02090620.h"
 
 u32 fwrite(const void *source, u32 size, u32 count, FILE *file) {
     s32 slot;
@@ -67,15 +68,16 @@ u32 FwriteBody(const char *source, u32 size, u32 count, FILE *file) {
         fwide(file, -1);
     }
     remaining = elementSize * count;
-    if (remaining == 0 || file->mFailed != 0 || file->mKind == 0) {
+    if (remaining == 0 || file->mFailed != 0 || file->mKind == FILE_KIND_NONE) {
         return 0;
     }
-    buffered = !file->mNoNewlineConversion || file->mBufferMode == 2 || file->mBufferMode == 1;
-    if (file->mWriteState == 0 && (file->mWriteMode & 2) != 0) {
-        file->mWriteState = 1;
+    buffered = !file->mNoNewlineConversion || file->mBufferMode == FILE_BUFFER_MODE_FULL ||
+               file->mBufferMode == FILE_BUFFER_MODE_LINE;
+    if (file->mWriteState == FILE_STATE_IDLE && (file->mWriteMode & FILE_MODE_WRITE) != 0) {
+        file->mWriteState = FILE_STATE_WRITING;
         FileResetBuffer(file);
     }
-    if (file->mWriteState != 1) {
+    if (file->mWriteState != FILE_STATE_WRITING) {
         file->mFailed = 1;
         file->mBufferRemaining = 0;
         return 0;
@@ -93,7 +95,7 @@ u32 FwriteBody(const char *source, u32 size, u32 count, FILE *file) {
                 if (space > remaining) {
                     chunk = remaining;
                 }
-                if (file->mBufferMode == 1 && (scanLength = chunk) != 0 &&
+                if (file->mBufferMode == FILE_BUFFER_MODE_LINE && (scanLength = chunk) != 0 &&
                     (newline = MemChrBackward(sourceCursor, 0xa, scanLength))) {
                     chunk = newline + 1 - sourceCursor;
                 }
@@ -106,7 +108,7 @@ u32 FwriteBody(const char *source, u32 size, u32 count, FILE *file) {
                     remaining -= copied;
                     file->mBufferRemaining = file->mBufferRemaining - chunk;
                 }
-                if ((file->mBufferRemaining == 0 || newline || file->mBufferMode == 0) &&
+                if ((file->mBufferRemaining == 0 || newline || file->mBufferMode == FILE_BUFFER_MODE_NONE) &&
                     FileFlushBuffer(file, 0) != 0) {
                     file->mFailed = 1;
                     remaining = 0;
@@ -134,7 +136,7 @@ u32 FwriteBody(const char *source, u32 size, u32 count, FILE *file) {
         FileResetBuffer(file);
         file->mBufferRemaining = 0;
     }
-    if (file->mBufferMode != 2) {
+    if (file->mBufferMode != FILE_BUFFER_MODE_FULL) {
         file->mBufferRemaining = 0;
     }
     return written / elementSize;
@@ -144,20 +146,20 @@ int fflush(FILE *stream) {
     if (!stream) {
         return FflushAll();
     }
-    if (stream->mFailed != 0 || stream->mKind == 0) {
+    if (stream->mFailed != 0 || stream->mKind == FILE_KIND_NONE) {
         return -1;
     }
-    if (stream->mWriteMode == 1) {
+    if (stream->mWriteMode == FILE_MODE_READ) {
         return 0;
     }
-    if (stream->mWriteState >= 3) {
-        stream->mWriteState = 2;
+    if (stream->mWriteState >= FILE_STATE_READING_EXTRA_FIRST) {
+        stream->mWriteState = FILE_STATE_READING;
     }
-    if (stream->mWriteState == 2) {
+    if (stream->mWriteState == FILE_STATE_READING) {
         stream->mBufferRemaining = 0;
     }
-    if (stream->mWriteState != 1) {
-        stream->mWriteState = 0;
+    if (stream->mWriteState != FILE_STATE_WRITING) {
+        stream->mWriteState = FILE_STATE_IDLE;
         return 0;
     }
     if (FileFlushBuffer(stream, 0) != 0) {
@@ -165,7 +167,7 @@ int fflush(FILE *stream) {
         stream->mBufferRemaining = 0;
         return -1;
     }
-    stream->mWriteState = 0;
+    stream->mWriteState = FILE_STATE_IDLE;
     stream->mPosition = 0;
     stream->mBufferRemaining = 0;
     return 0;

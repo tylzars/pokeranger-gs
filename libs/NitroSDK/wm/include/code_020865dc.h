@@ -1,13 +1,19 @@
 #pragma once
 
 #include "types.h"
+// The most bytes of station data in one data set
+#define WIRELESS_DATA_SHARING_MAX_SET_LENGTH 0x1fc
+// Last index of the ring of data sets, also the mask that wraps an index
+#define WIRELESS_DATA_SHARING_RING_LAST_INDEX 3
+// Sequence number of a data set that was not sent
+#define WIRELESS_SEQ_NO_NONE 0xffff
 #include "code_02085048.h"
 
 // Buffer of 0x820 bytes handed to the data-sharing calls: four 0x200-byte sets, then the session state.
 typedef struct {
     /* 00 */ u16 mAidBitmap;
     /* 02 */ u16 mArrivedMembers;
-    /* 04 */ u8 mData[0x1fc];
+    /* 04 */ u8 mData[WIRELESS_DATA_SHARING_MAX_SET_LENGTH];
 } WMDataSet;
 
 typedef struct {

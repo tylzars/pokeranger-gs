@@ -114,7 +114,7 @@ void CARDi_IdentifyBackupCore(s32 id) {
             default:
                 goto fail;
         }
-        commandArg->mSectSize = 0x10000;
+        commandArg->mSectSize = BACKUP_DEVICE_LARGE_SECTOR_SIZE;
         commandArg->mAddrWidth = 0x100;
         commandArg->mProgramPage = 3;
         commandArg->mWritePage = 5;

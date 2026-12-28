@@ -93,8 +93,8 @@ void MBi_SetChildMPMaxSize(s32 packetSize) {
 
     pieceSize = packetSize - 2;
     gPieceState.mPieceSize = pieceSize;
-    gPieceState.mPieceCount = 0x1e / pieceSize;
-    gPieceState.mBufSize = 0x1e;
+    gPieceState.mPieceCount = MULTIBOOT_CHILD_PIECE_BUFFER_SIZE / pieceSize;
+    gPieceState.mBufSize = MULTIBOOT_CHILD_PIECE_BUFFER_SIZE;
 }
 
 void MBi_SetParentPieceBuffer(MbRequestPieceBuf *buffer) {
@@ -109,6 +109,6 @@ void MBi_ClearParentPieceBuffer(s32 child) {
         return;
     }
     childIndex = child - 1;
-    MI_CpuFill8(gPieceState.mPieceBuffer->mDataBuf + childIndex * 32, 0, 30);
+    MI_CpuFill8(gPieceState.mPieceBuffer->mDataBuf + childIndex * 32, 0, MULTIBOOT_CHILD_PIECE_BUFFER_SIZE);
     gPieceState.mPieceBuffer->mDataBmp[childIndex] = 0;
 }

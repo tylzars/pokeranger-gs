@@ -5,6 +5,8 @@
 #include "main/code_0200c14c.h"
 #include "code_0206a700.h"
 #include "main/code_0200b4c0.h" // CTextureVramBlock
+// reg_G3_VIEWPORT value that covers the whole screen
+#define VIEWPORT_WHOLE_SCREEN 0xbfff0000
 
 // The settings of one background, handed to the hardware by SetControl.
 class BgControl {

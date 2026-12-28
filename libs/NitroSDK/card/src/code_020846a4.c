@@ -60,7 +60,7 @@ s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     DC_InvalidateRange(wmSysBuf, size);
     MI_DmaFill32(dmaNo, wmSysBuf, 0, size);
     wmInitialized.work = wmSysBuf;
-    wmSysBuf->mWM7 = (u32) wmSysBuf + 0x200;
+    wmSysBuf->mWM7 = (u32) wmSysBuf + WIRELESS_ARM9_BUF_AREA_SIZE;
     wmInitialized.work->st = (WMStatus *) (wmInitialized.work->mWM7 + 0x300);
     wmInitialized.work->mRequestArea = (u8 *) wmInitialized.work->st + 0x800;
     wmInitialized.work->mMessageArea = (u8 *) wmInitialized.work->mRequestArea + 0x100;
@@ -74,7 +74,7 @@ s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     }
     OS_InitMessageQueue(&bufMsgQ, gWirelessRequestSlots, 10);
     for (j = 0; j < 10; j++) {
-        gWirelessRequestBuffers[j][0] = 0x8000;
+        gWirelessRequestBuffers[j][0] = WIRELESS_FREE_FLAG;
         DC_StoreRange(gWirelessRequestBuffers[j], 2);
         OS_SendMessage(&bufMsgQ, gWirelessRequestBuffers[j], 1);
     }
@@ -116,7 +116,7 @@ void *WmGetCommandBuffer4Arm7(void) {
         return NULL;
     }
     DC_InvalidateRange(msg, 2);
-    if (*msg & 0x8000) {
+    if (*msg & WIRELESS_FREE_FLAG) {
         return msg;
     }
     OS_JamMessage(&bufMsgQ, msg, 1);
@@ -346,7 +346,7 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
     if (message == work->mMessageArea) {
         return;
     }
-    message->mCommand |= 0x8000;
+    message->mCommand |= WIRELESS_FREE_FLAG;
     DC_StoreRange(message, 0x100);
 }
 

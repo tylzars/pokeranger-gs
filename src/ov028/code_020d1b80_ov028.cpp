@@ -71,7 +71,7 @@ void CDemoScene::InitGraphics() {
     GXS_SetVisiblePlane(0);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1a, 6);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     if (GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0) {
         gScreenFaders.SetMaxBrightness(0);

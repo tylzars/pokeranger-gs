@@ -36,14 +36,14 @@ void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, void *samplingB
     }
     if ((u8) sent == 0) {
         OS_RestoreInterrupts(enabled);
-        gTouchPanelState.err |= 2;
+        gTouchPanelState.err |= TOUCH_FLAG_AUTO_ON;
         callback = gTouchPanelState.callback;
         if (callback != 0) {
             callback(1, 4, 0);
         }
     } else {
-        gTouchPanelState.busy |= 2;
-        gTouchPanelState.err &= ~2;
+        gTouchPanelState.busy |= TOUCH_FLAG_AUTO_ON;
+        gTouchPanelState.err &= ~TOUCH_FLAG_AUTO_ON;
         OS_RestoreInterrupts(enabled);
     }
 }
@@ -57,7 +57,7 @@ void TP_RequestAutoSamplingStopAsync(void) {
     sent = PXI_SendWordByFifo(6, 0x3000200, 0) >= 0;
     if (sent == 0) {
         OS_RestoreInterrupts(enabled);
-        gTouchPanelState.err = gTouchPanelState.err | 4;
+        gTouchPanelState.err = gTouchPanelState.err | TOUCH_FLAG_AUTO_OFF;
         callback = gTouchPanelState.callback;
         if (callback == 0) {
             return;
@@ -65,8 +65,8 @@ void TP_RequestAutoSamplingStopAsync(void) {
         callback(2, 4, 0);
         return;
     }
-    gTouchPanelState.busy = gTouchPanelState.busy | 4;
-    gTouchPanelState.err = gTouchPanelState.err & ~4;
+    gTouchPanelState.busy = gTouchPanelState.busy | TOUCH_FLAG_AUTO_OFF;
+    gTouchPanelState.err = gTouchPanelState.err & ~TOUCH_FLAG_AUTO_OFF;
     OS_RestoreInterrupts(enabled);
 }
 

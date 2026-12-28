@@ -41,7 +41,7 @@ struct GameInfoBlock {
             /* 10 */ MBUserInfo mMember[4];
             /* 68 */ u8 mUserVolatData[8];
         };
-        /* 0e */ u8 mData[0x62];
+        /* 0e */ u8 mData[MULTIBOOT_GAME_INFO_BLOCK_SIZE];
     };
 };
 
@@ -122,7 +122,7 @@ s32 MBi_ReadyBeaconSendStatus(void) {
     entry = mbss.mFirst;
     if (entry == 0) {
         ggid = MBi_GetGgid();
-        WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, MBi_GetTgid(), 8);
+        WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, MBi_GetTgid(), WIRELESS_ATTRIBUTE_CS_FLAG);
         return 0;
     }
     currentEntry = mbss.mCurrent;
@@ -144,10 +144,10 @@ void MBi_InitSendFixedBeacon(void) {
     }
     entry = mbss.mCurrent;
     if (entry->mDataAttr == 0) {
-        mbss.mFlagmentMaxNum = 9;
+        mbss.mFlagmentMaxNum = MULTIBOOT_FIXED_BLOCK_COUNT_WITH_ICON;
         mbss.mSrcp = (u8 *) entry;
     } else {
-        mbss.mFlagmentMaxNum = 4;
+        mbss.mFlagmentMaxNum = MULTIBOOT_FIXED_BLOCK_COUNT_NO_ICON;
         mbss.mSrcp = (u8 *) entry + 0x220;
     }
     mbss.mState = 3;
@@ -157,13 +157,13 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr) {
     u8 *dataEnd;
 
     dataEnd = &mbss.mCurrent->mNowPlayerNum;
-    if (mbss.mSrcp + 0x62 <= dataEnd) {
-        gGameInfoBlock.mSize = 0x62;
+    if (mbss.mSrcp + MULTIBOOT_GAME_INFO_BLOCK_SIZE <= dataEnd) {
+        gGameInfoBlock.mSize = MULTIBOOT_GAME_INFO_BLOCK_SIZE;
     } else {
         gGameInfoBlock.mSize = dataEnd - mbss.mSrcp;
         {
             u8 copiedSize = gGameInfoBlock.mSize;
-            MIi_CpuClear16(0, gGameInfoBlock.mData + copiedSize, 0x62 - copiedSize);
+            MIi_CpuClear16(0, gGameInfoBlock.mData + copiedSize, MULTIBOOT_GAME_INFO_BLOCK_SIZE - copiedSize);
         }
     }
     MIi_CpuCopy16(mbss.mSrcp, gGameInfoBlock.mData, gGameInfoBlock.mSize);
@@ -179,11 +179,12 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr) {
     gGameInfoBlock.mChecksum = MBi_calc_cksum(&gGameInfoBlock.mChecksum, 0x68);
     mbss.mFlagmentNo++;
     if (mbss.mFlagmentNo < mbss.mFlagmentMaxNum) {
-        mbss.mSrcp = mbss.mSrcp + 0x62;
+        mbss.mSrcp = mbss.mSrcp + MULTIBOOT_GAME_INFO_BLOCK_SIZE;
     } else {
         mbss.mState = 4;
     }
-    WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, tgid, attr | 3);
+    WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, tgid,
+                   attr | (WIRELESS_ATTRIBUTE_ENTRY | WIRELESS_ATTRIBUTE_MULTIBOOT));
 }
 
 void MBi_InitSendVolatBeacon(void) {
@@ -218,7 +219,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr) {
     MIi_CpuClear16(0, gGameInfoBlock.mMember, 0x58);
     recordCount = 0;
     pendingMask = mbss.mCurrent->mBroadcastedPlayerFlag ^ mbss.mCurrent->mNowPlayerFlag;
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < MULTIBOOT_MAX_CHILDREN; i++) {
         if (pendingMask & (2 << i)) {
             MIi_CpuCopy16(&mbss.mCurrent->mMember[i], &gGameInfoBlock.mMember[recordCount], sizeof(MBUserInfo));
             recordCount++;
@@ -236,7 +237,8 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr) {
     if (mbss.mCurrent->mBroadcastedPlayerFlag == mbss.mCurrent->mNowPlayerFlag) {
         mbss.mState = 1;
     }
-    WM_SetGameInfo(NULL, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, tgid, attr | 3);
+    WM_SetGameInfo(NULL, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, tgid,
+                   attr | (WIRELESS_ATTRIBUTE_ENTRY | WIRELESS_ATTRIBUTE_MULTIBOOT));
     if (mbss.mSendVolatCallbackTimming == 1 && mbss.mSendVolatCallback != NULL) {
         mbss.mSendVolatCallback(mbss.mCurrent->mGgid);
     }

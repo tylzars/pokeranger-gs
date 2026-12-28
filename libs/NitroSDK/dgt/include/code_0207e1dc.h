@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+// Offset of the bit count in the last message block
+#define HASH_BLOCK_BIT_COUNT_OFFSET 0x38
 #include "code_0207e01c.h"
 
 // The running state of a hash: five mWords, the bit count (mBitCountLow, mBitCountHigh), the number of buffered bytes

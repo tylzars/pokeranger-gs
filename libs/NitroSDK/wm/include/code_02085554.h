@@ -1,5 +1,16 @@
 #pragma once
 
+// Set in the command word of a request buffer that is free
+#define WIRELESS_FREE_FLAG 0x8000
+// Bits of the attribute byte of a parent's game info
+#define WIRELESS_ATTRIBUTE_ENTRY 1
+#define WIRELESS_ATTRIBUTE_MULTIBOOT 2
+#define WIRELESS_ATTRIBUTE_KS_FLAG 4
+#define WIRELESS_ATTRIBUTE_CS_FLAG 0x8
+// The largest scan buffer size accepted
+#define WIRELESS_SCAN_BUFFER_MAX_SIZE 0x400
+// Size of the ARM9 part of the wireless work buffer
+#define WIRELESS_ARM9_BUF_AREA_SIZE 0x200
 #include "types.h"
 
 typedef enum RTCResult {

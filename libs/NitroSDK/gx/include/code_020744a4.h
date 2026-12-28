@@ -1,5 +1,8 @@
 #pragma once
 
+// Geometry FIFO commands that load a matrix
+#define G3_CMD_LOAD_MTX44 0x16
+#define G3_CMD_LOAD_MTX43 0x17
 #include "registers.h"
 
 #define TO_FIXED12(x) ((x) << 12)

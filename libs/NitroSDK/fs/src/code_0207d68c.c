@@ -12,7 +12,7 @@ void FS_CancelFile(FSFile *file) {
     isBusy = (file->mStat & 1) != 0;
     if (isBusy != 0) {
         file->mStat |= 2;
-        file->mArc->mFlag |= 0x20;
+        file->mArc->mFlag |= ARCHIVE_FLAG_CANCEL_PENDING;
     }
     OS_RestoreInterrupts(savedInterrupts);
 }

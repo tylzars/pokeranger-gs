@@ -1,9 +1,11 @@
 #include "code_0207d898.h"
+#include "code_0207bba0.h"
+#include "code_0207d82c.h"
 
 FSResult FSi_ReadDummyCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
-    return 1;
+    return ARCHIVE_RESULT_FAILED;
 }
 
 FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command) {
-    return 4;
+    return ARCHIVE_RESULT_UNSUPPORTED;
 }

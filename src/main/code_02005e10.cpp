@@ -54,7 +54,7 @@ void CPowerManage::Update() {
     if (unblocked == 0) {
         return;
     }
-    if ((*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xf != 0) {
+    if ((*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0) {
         mode = mMode;
         switch (mode) {
             case POWER_MANAGE_SLEEP:
@@ -79,14 +79,14 @@ void CPowerManage::Update() {
                 if (PM_GetLCDPower() != 1) {
                     return;
                 }
-                PM_SetLCDPower(0);
+                PM_SetLCDPower(POWER_SWITCH_OFF);
                 break;
         }
     } else {
         if (PM_GetLCDPower() != 0) {
             return;
         }
-        PM_SetLCDPower(1);
+        PM_SetLCDPower(POWER_SWITCH_ON);
         lidCallback = mWakeCallback;
         if (lidCallback == NULL) {
             return;

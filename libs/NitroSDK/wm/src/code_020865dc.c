@@ -48,7 +48,7 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
     }
     dsInfo->mStationNumber = cnt;
     dsInfo->mDataSetLength = dataLength * cnt;
-    if (dsInfo->mDataSetLength > 0x1fc) {
+    if (dsInfo->mDataSetLength > WIRELESS_DATA_SHARING_MAX_SET_LENGTH) {
         dsInfo->mMemberMask = 0;
         return 6;
     }
@@ -62,12 +62,12 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
         WM_SetPortCallback(port, (WirelessMessageCallback) WmDataSharingReceiveCallback_Parent, dsInfo);
         cur = (u8 *) dsInfo;
         for (k = 0; k < (dsInfo->mDoubleMode == 1 ? 2 : 1); k++) {
-            dsInfo->mWriteIndex = (dsInfo->mWriteIndex + 1) & 3;
+            dsInfo->mWriteIndex = (dsInfo->mWriteIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             result = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, cur,
                                           dsInfo->mDataSetLength, dsInfo->mMemberMask & bm, dsInfo->mPort, 1);
             if (result == 7) {
-                dsInfo->mSeqNum[k] = 0xffff;
-                dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
+                dsInfo->mSeqNum[k] = WIRELESS_SEQ_NO_NONE;
+                dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             } else if (result != 0 && result != 2) {
                 dsInfo->mStatus = 5;
                 return 1;
@@ -75,7 +75,7 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
             cur += 0x200;
         }
     } else {
-        dsInfo->mSendIndex = 3;
+        dsInfo->mSendIndex = WIRELESS_DATA_SHARING_RING_LAST_INDEX;
         WM_SetPortCallback(port, (WirelessMessageCallback) WmDataSharingReceiveCallback_Child, dsInfo);
     }
     return 0;
@@ -134,13 +134,13 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
         late = 0;
         if (dsInfo->mStatus == 4) {
             dsInfo->mStatus = 1;
-            idx = (dsInfo->mWriteIndex + 3) & 3;
+            idx = (dsInfo->mWriteIndex + 3) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             apiResult = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo,
                                              (u8 *) dsInfo + (idx << 9), dsInfo->mDataSetLength,
                                              dsInfo->mMemberMask & bm, dsInfo->mPort, 1);
             if (apiResult == 7) {
-                dsInfo->mSeqNum[idx] = 0xffff;
-                dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
+                dsInfo->mSeqNum[idx] = WIRELESS_SEQ_NO_NONE;
+                dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             } else if (apiResult != 0 && apiResult != 2) {
                 dsInfo->mStatus = 5;
                 return 1;
@@ -153,7 +153,7 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
             got = 1;
             res = 0;
             dsInfo->mCurrentSeqNum = dsInfo->mSeqNum[dsInfo->mReadIndex];
-            dsInfo->mReadIndex = (dsInfo->mReadIndex + 1) & 3;
+            dsInfo->mReadIndex = (dsInfo->mReadIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             if (dsInfo->mDoubleMode == 0 && bm != 0 && *(u16 *) ((u8 *) dsInfo + (dsInfo->mWriteIndex << 9)) == 1) {
                 late = got;
             } else {
@@ -181,7 +181,7 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
                 dsInfo->mCurrentSeqNum = dsInfo->mSeqNum[dsInfo->mReadIndex];
                 got = 1;
                 res = 0;
-                dsInfo->mReadIndex = (dsInfo->mReadIndex + 1) & 3;
+                dsInfo->mReadIndex = (dsInfo->mReadIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             }
         }
         if (got != 0) {
@@ -190,7 +190,7 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
             apiResult =
                 WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, sendSlot + 0x20,
                                      dsInfo->mMemberDataSize, dsInfo->mMemberMask, dsInfo->mPort, 1);
-            dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
+            dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             if (apiResult != 2 && apiResult != 0) {
                 dsInfo->mStatus = 5;
                 res = 1;
@@ -223,12 +223,12 @@ void WmDataSharingSetDataCallback(PortSendCallbackMessage *callback) {
             return;
         }
         share->mSeqNum[share->mSendIndex] = callback->mSeqNo >> 1;
-        share->mSendIndex = (share->mSendIndex + 1) & 3;
+        share->mSendIndex = (share->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
         return;
     }
     if (callback->mResultCode == 10) {
         if (aid != 0) {
-            share->mSendIndex = (share->mSendIndex + 3) & 3;
+            share->mSendIndex = (share->mSendIndex + 3) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
         }
         share->mStatus = 4;
         return;
@@ -265,7 +265,7 @@ void WmDataSharingReceiveCallback_Parent(WMInd *indication) {
                 mask = ~bit;
                 buf->mDs[idx].mAidBitmap &= mask;
                 if (buf->mDoubleMode == 1) {
-                    j = (idx + 1) & 3;
+                    j = (idx + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
                     buf->mDs[j].mAidBitmap &= mask;
                 }
                 OS_RestoreInterrupts(enabled);
@@ -314,7 +314,7 @@ void WmDataSharingReceiveCallback_Child(WMInd *indication) {
                 }
                 MIi_CpuCopy16(data, &buf->mDs[buf->mWriteIndex], size);
                 buf->mSeqNum[buf->mWriteIndex] = indication->mSeqNo >> 1;
-                buf->mWriteIndex = (buf->mWriteIndex + 1) & 3;
+                buf->mWriteIndex = (buf->mWriteIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
                 return;
             case 7:
             case 9:
@@ -343,7 +343,7 @@ void WmDataSharingReceiveData(WMDataSharing *dsInfo, u32 aid, const void *data) 
         if (dsInfo->mDoubleMode != 1) {
             return;
         }
-        cur = (cur + 1) & 3;
+        cur = (cur + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
         if (!(dsInfo->mDs[cur].mAidBitmap & mask)) {
             return;
         }
@@ -371,9 +371,9 @@ void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
     if (*(u16 *) ((u8 *) dsInfo + (dsInfo->mWriteIndex << 9)) == 0) {
         ready = WM_GetConnectedAIDs();
         cur = dsInfo->mWriteIndex;
-        next = (cur + 1) & 3;
+        next = (cur + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
         if (dsInfo->mDoubleMode == 1) {
-            clr = (next + 1) & 3;
+            clr = (next + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
         } else {
             clr = next;
         }
@@ -389,8 +389,8 @@ void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
                                       (u8 *) dsInfo + (cur * 0x200), dsInfo->mDataSetLength,
                                       dsInfo->mMemberMask & ready, dsInfo->mPort, 1);
         if (result == 7) {
-            dsInfo->mSeqNum[cur] = 0xffff;
-            dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
+            dsInfo->mSeqNum[cur] = WIRELESS_SEQ_NO_NONE;
+            dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             return;
         }
         if (result != 0 && result != 2) {

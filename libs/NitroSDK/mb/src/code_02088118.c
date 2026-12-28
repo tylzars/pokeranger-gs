@@ -32,7 +32,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     candidateFile = -1;
     childMask = 0;
     MI_CpuFill8(requestCounts, 0, sizeof(requestCounts));
-    for (aid = 1; aid <= 15; aid++) {
+    for (aid = 1; aid <= MULTIBOOT_MAX_CHILDREN; aid++) {
         if (mbc->mPCommState[aid - 1] == 5) {
             requestCounts[mbc->mChildEntryIndex[aid - 1]]++;
         }
@@ -51,7 +51,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
         return 0x15;
     }
     prev_fid = candidateFile;
-    for (aid = 1; aid <= 15; aid++) {
+    for (aid = 1; aid <= MULTIBOOT_MAX_CHILDREN; aid++) {
         if (mbc->mPCommState[aid - 1] == 5) {
             if (candidateFile == mbc->mChildEntryIndex[aid - 1]) {
                 childMask |= 1 << aid;
@@ -178,7 +178,7 @@ s32 MBi_CommParentSendData(void) {
 
     MIi_CpuClear16(0, childMasks, sizeof(childMasks));
     work = mbc;
-    for (childNo = 1; childNo <= 15; childNo++) {
+    for (childNo = 1; childNo <= MULTIBOOT_MAX_CHILDREN; childNo++) {
         switch (work->mPCommState[childNo - 1]) {
             case 2:
                 childMasks[0] |= 1 << childNo;

@@ -5748,38 +5748,38 @@ sTwelveHourFormat kind:data(any) addr:0x020a9d8c
 sDateTimeFormat kind:data(byte[15]) addr:0x020a9d98
 sDayNames kind:data(byte[85]) addr:0x020a9da8
 sMonthNames kind:data(byte[134]) addr:0x020a9e00
-@1054 kind:data(byte[6]) addr:0x020a9e88 local
-@1055 kind:data(byte[5]) addr:0x020a9e90 local
-@1056 kind:data(byte[5]) addr:0x020a9e98 local
-@1057 kind:data(any) addr:0x020a9ea0 local
-@1058 kind:data(any) addr:0x020a9ea4 local
-@1059 kind:data(byte[5]) addr:0x020a9ea8 local
-@1060 kind:data(byte[5]) addr:0x020a9eb0 local
-@1061 kind:data(any) addr:0x020a9eb8 local
-@1062 kind:data(any) addr:0x020a9ebc local
-@1423 kind:data(byte[2]) addr:0x020a9ec0 local
-@1424 kind:data(byte[1]) addr:0x020a9ec4 local
-@1297 kind:data(byte[46]) addr:0x020a9ec8 local
-@1298 kind:data(byte[39]) addr:0x020a9ef8 local
-@1299 kind:data(any) addr:0x020a9f20 local
-@1300 kind:data(byte[13]) addr:0x020a9f38 local
-@1301 kind:data(byte[7]) addr:0x020a9f48 local
-@1302 kind:data(byte[6]) addr:0x020a9f50 local
-@1303 kind:data(byte[6]) addr:0x020a9f58 local
-@1304 kind:data(byte[5]) addr:0x020a9f60 local
-@1305 kind:data(any) addr:0x020a9f68 local
-@1306 kind:data(any) addr:0x020a9f6c local
-@1307 kind:data(byte[3]) addr:0x020a9f70 local
-@1308 kind:data(byte[2]) addr:0x020a9f74 local
-@1309 kind:data(byte[2]) addr:0x020a9f78 local
-@1310 kind:data(byte[2]) addr:0x020a9f7c local
-@1311 kind:data(byte[2]) addr:0x020a9f80 local
-@1312 kind:data(byte[2]) addr:0x020a9f84 local
-@1313 kind:data(byte[3]) addr:0x020a9f88 local
-@1314 kind:data(byte[3]) addr:0x020a9f8c local
-@1315 kind:data(byte[3]) addr:0x020a9f90 local
-@1316 kind:data(any) addr:0x020a9f94 local
-@1317 kind:data(any) addr:0x020a9f98 local
+@1055 kind:data(byte[6]) addr:0x020a9e88 local
+@1056 kind:data(byte[5]) addr:0x020a9e90 local
+@1057 kind:data(byte[5]) addr:0x020a9e98 local
+@1058 kind:data(any) addr:0x020a9ea0 local
+@1059 kind:data(any) addr:0x020a9ea4 local
+@1060 kind:data(byte[5]) addr:0x020a9ea8 local
+@1061 kind:data(byte[5]) addr:0x020a9eb0 local
+@1062 kind:data(any) addr:0x020a9eb8 local
+@1063 kind:data(any) addr:0x020a9ebc local
+@1424 kind:data(byte[2]) addr:0x020a9ec0 local
+@1425 kind:data(byte[1]) addr:0x020a9ec4 local
+@1310 kind:data(byte[46]) addr:0x020a9ec8 local
+@1311 kind:data(byte[39]) addr:0x020a9ef8 local
+@1312 kind:data(any) addr:0x020a9f20 local
+@1313 kind:data(byte[13]) addr:0x020a9f38 local
+@1314 kind:data(byte[7]) addr:0x020a9f48 local
+@1315 kind:data(byte[6]) addr:0x020a9f50 local
+@1316 kind:data(byte[6]) addr:0x020a9f58 local
+@1317 kind:data(byte[5]) addr:0x020a9f60 local
+@1318 kind:data(any) addr:0x020a9f68 local
+@1319 kind:data(any) addr:0x020a9f6c local
+@1320 kind:data(byte[3]) addr:0x020a9f70 local
+@1321 kind:data(byte[2]) addr:0x020a9f74 local
+@1322 kind:data(byte[2]) addr:0x020a9f78 local
+@1323 kind:data(byte[2]) addr:0x020a9f7c local
+@1324 kind:data(byte[2]) addr:0x020a9f80 local
+@1325 kind:data(byte[2]) addr:0x020a9f84 local
+@1326 kind:data(byte[3]) addr:0x020a9f88 local
+@1327 kind:data(byte[3]) addr:0x020a9f8c local
+@1328 kind:data(byte[3]) addr:0x020a9f90 local
+@1329 kind:data(any) addr:0x020a9f94 local
+@1330 kind:data(any) addr:0x020a9f98 local
 _ZTISt9type_info kind:data(any) addr:0x020a9f9c
 _ZTIN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020a9fa4
 _ZTIN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020a9fb0
@@ -6013,7 +6013,7 @@ gVramBankMasks kind:bss(size=0x1a) addr:0x020c64a4
 gSubBgExtPaletteLoadBankMask kind:bss(size=0x1c) addr:0x020c64c0
 gTexLoadState kind:bss(size=0x20) addr:0x020c64dc
 OSi_IrqCallbackInfo kind:bss(size=0x60) addr:0x020c64fc
-isInitialized$23 kind:bss(size=0x4) addr:0x020c655c local
+isInitialized$24 kind:bss(size=0x4) addr:0x020c655c local
 gThreadSystem kind:bss addr:0x020c6560
 OSi_IsThreadInitialized kind:bss addr:0x020c656c
 OSi_ThreadInfo kind:bss addr:0x020c6584

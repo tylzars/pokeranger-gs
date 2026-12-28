@@ -36,21 +36,21 @@ void PrepareLcdForPowerOff(void) {
     if (PM_GetLCDPower() == 1) {
         return;
     }
-    switch (PM_SetBackLight(2, 0)) {
+    switch (PM_SetBackLight(2, POWER_SWITCH_OFF)) {
         case 0:
             break;
         default:
             do {
                 OS_SpinWait(0xa3a47);
-            } while (PM_SetBackLight(2, 0) != 0);
+            } while (PM_SetBackLight(2, POWER_SWITCH_OFF) != 0);
             break;
     }
-    if (PM_SetLCDPower(1)) {
+    if (PM_SetLCDPower(POWER_SWITCH_ON)) {
         return;
     }
     do {
         OS_SpinWait(0xa);
-    } while (!PM_SetLCDPower(1));
+    } while (!PM_SetLCDPower(POWER_SWITCH_ON));
 }
 
 // Sets up the clock channel on the first call only.

@@ -22,6 +22,7 @@
 #include "ov004/code_02280b84.h"
 #include "ov004/code_02281094.h"
 #include "ov004/sound_data.h"
+#include "sprite_animation_control.h"
 
 const u16 gEditAddrKeyboardRow4KeySize[2] = {0x78, 0x12};
 const u16 gEditAddrKeyboardDigitKeySize[2] = {0x1c, 0x14};
@@ -106,7 +107,7 @@ void CreateEditAddrKeyboard(void) {
         for (j = 0; j < 3; j++, k++) {
             keyText.mChar = gEditAddrKeyboardKeyTexts[k];
             DrawCanvasTextRect(&gEditAddrKeyboard->mRowTexts[i]->mCanvas, textRect.mX, textRect.mY, textRect.mWidth,
-                               textRect.mHeight, 2, 0x480, &keyText);
+                               textRect.mHeight, 2, (TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER), &keyText);
             textRect.mX += 0x20;
         }
         gEditAddrKeyboard->mRowTextRanges[i] = CreateOamRange(0, entryCount, 0);

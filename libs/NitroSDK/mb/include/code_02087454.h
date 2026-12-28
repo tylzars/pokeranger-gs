@@ -1,6 +1,22 @@
 #pragma once
 
 #include "types.h"
+// Bytes of request pieces one child has in the piece buffer
+#define MULTIBOOT_CHILD_PIECE_BUFFER_SIZE 0x1e
+// Bytes of game description one beacon carries
+#define MULTIBOOT_GAME_INFO_BLOCK_SIZE 0x62
+// Number of fixed beacon blocks a game's description takes, with and without its icon
+#define MULTIBOOT_FIXED_BLOCK_COUNT_WITH_ICON 9
+#define MULTIBOOT_FIXED_BLOCK_COUNT_NO_ICON 4
+// Send and receive data sizes a parent starts with
+#define MULTIBOOT_PARENT_SEND_DATA_SIZE 0x100
+#define MULTIBOOT_PARENT_RECEIVE_DATA_SIZE 8
+// The most children of one parent
+#define MULTIBOOT_MAX_CHILDREN 15
+// Added to the random spread of a parent's beacon period
+#define MULTIBOOT_BEACON_PERIOD_BASE 0xc8
+// Longest time per channel of a scan that asks for none
+#define MULTIBOOT_SCAN_DEFAULT_MAX_CHANNEL_TIME 200
 #include "code_02068e10.h"
 
 // One cached data range of a multiboot file: its source mSrc, mLen, buffer mPtr and mState.
@@ -114,7 +130,7 @@ typedef struct DataRangeLoadJob {
 // The piece buffer of a multiboot request: mDataBuf and the bitmap (mDataBmp) of the pieces received.
 typedef struct MbRequestPieceBuf {
     /* 000 */ u8 mDataBuf[0x1e0];
-    /* 1e0 */ u32 mDataBmp[15];
+    /* 1e0 */ u32 mDataBmp[MULTIBOOT_MAX_CHILDREN];
 } MbRequestPieceBuf;
 
 // The worker thread and its task list: the OSThread, then the first and the last object of the list.
@@ -144,7 +160,7 @@ typedef struct GameInfoEntry {
     /* 359 */ u8 mUnk_359;
     /* 35a */ u16 mNowPlayerFlag;
     /* 35c */ u16 mChangePlayerFlag;
-    /* 35e */ MBUserInfo mMember[15];
+    /* 35e */ MBUserInfo mMember[MULTIBOOT_MAX_CHILDREN];
     /* 4a8 */ u8 mUserVolatData[8];
     /* 4b0 */ u16 mBroadcastedPlayerFlag;
     /* 4b2 */ u8 mDataAttr;
@@ -199,18 +215,18 @@ typedef struct MB_CommPWork {
     /* 131c */ u32 mStartMpBusy;
     /* 1320 */ u32 mIsStartedEx;
     /* 1324 */ u8 mPadding[0x1340 - 0x1324];
-    /* 1340 */ MBUserInfo mChildUser[15];
-    /* 148a */ u16 mChildversion[15];
-    /* 14a8 */ u32 mChildggid[15];
+    /* 1340 */ MBUserInfo mChildUser[MULTIBOOT_MAX_CHILDREN];
+    /* 148a */ u16 mChildversion[MULTIBOOT_MAX_CHILDREN];
+    /* 14a8 */ u32 mChildggid[MULTIBOOT_MAX_CHILDREN];
     /* 14e4 */ MBParentStateCallback mParentCallback;
-    /* 14e8 */ u32 mPCommState[15];
+    /* 14e8 */ u32 mPCommState[MULTIBOOT_MAX_CHILDREN];
     /* 1524 */ u8 mEntryCount;
     /* 1525 */ u8 mCurFileid;
-    /* 1526 */ s8 mChildEntryIndex[15];
+    /* 1526 */ s8 mChildEntryIndex[MULTIBOOT_MAX_CHILDREN];
     /* 1535 */ u8 mChildNum;
     /* 1536 */ u16 mChildEntryBmp;
     /* 1538 */ MbRequestPieceBuf mReqDataBuf;
-    /* 1754 */ u16 mReq2child[15];
+    /* 1754 */ u16 mReq2child[MULTIBOOT_MAX_CHILDREN];
     /* 1772 */ u8 mChildUserBuf[0x16];
     /* 1788 */ struct RegisteredFile mFiles[16];
     /* 74c8 */ s32 mUseWvrFlag;

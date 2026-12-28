@@ -246,7 +246,7 @@ void FS_ReleaseArchiveName(FSArchive *archive) {
     archive->mName = 0;
     archive->mPrev = 0;
     archive->mNext = 0;
-    archive->mFlag &= ~1;
+    archive->mFlag &= ~FS_ARCHIVE_REGISTERED;
     if (current_dir_pos.h.mArc == archive) {
         current_dir_pos.h.mArc = arc_list;
         current_dir_pos.h.mPos = 0;
@@ -332,7 +332,7 @@ u32 FS_LoadArchiveTables(FSArchive *archive, void *mem, u32 maxSize) {
         archive->mFnt = (u32) tableDst;
         archive->mLoadMem = (u32) mem;
         archive->mTable = FSi_ReadMemoryCore;
-        archive->mFlag |= 4;
+        archive->mFlag |= ARCHIVE_FLAG_BIT_TABLES_IN_MEMORY;
     }
     return totalSize;
 }
@@ -344,12 +344,12 @@ s32 FS_UnloadArchiveTables(FSArchive *archive) {
     s32 tablesInMemory;
 
     mem = 0;
-    isLoaded = (archive->mFlag & 2) != 0;
+    isLoaded = (archive->mFlag & ARCHIVE_FLAG_LOADED) != 0;
     if (isLoaded != 0) {
         suspendedHere = FS_SuspendArchive(archive);
-        tablesInMemory = (archive->mFlag & 4) != 0;
+        tablesInMemory = (archive->mFlag & ARCHIVE_FLAG_BIT_TABLES_IN_MEMORY) != 0;
         if (tablesInMemory != 0) {
-            archive->mFlag = archive->mFlag & ~4;
+            archive->mFlag = archive->mFlag & ~ARCHIVE_FLAG_BIT_TABLES_IN_MEMORY;
             mem = archive->mLoadMem;
             archive->mLoadMem = 0;
             archive->mFat = archive->mFatBak;

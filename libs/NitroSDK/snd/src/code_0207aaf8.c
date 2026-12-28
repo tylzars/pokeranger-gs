@@ -18,7 +18,7 @@ s32 sWaitingCommandListQueueWrite;
 s32 sWaitingCommandListCount;
 SNDCommand *sWaitingCommandListQueue[9];
 SNDSharedWork sSharedWork __attribute__((aligned(32)));
-SNDCommand sCommandArray[256] __attribute__((aligned(32)));
+SNDCommand sCommandArray[SND_COMMAND_POOL_SIZE] __attribute__((aligned(32)));
 
 void SNDi_LockMutex(void) {
     OS_LockMutex(&sSndMutex);
@@ -34,11 +34,11 @@ void SND_CommandInit(void) {
 
     InitPXI();
     sCommandFreeList = sCommandArray;
-    for (i = 0; i < 255; i++) {
+    for (i = 0; i < SND_COMMAND_POOL_SIZE - 1; i++) {
         sCommandArray[i].mNext = &sCommandArray[i + 1];
     }
-    sCommandArray[255].mNext = 0;
-    sCommandFreeListEnd = &sCommandArray[255];
+    sCommandArray[SND_COMMAND_POOL_SIZE - 1].mNext = 0;
+    sCommandFreeListEnd = &sCommandArray[SND_COMMAND_POOL_SIZE - 1];
     sReserveList = 0;
     sReserveListEnd = 0;
     sWaitingCommandListCount = 0;
@@ -52,7 +52,7 @@ void SND_CommandInit(void) {
     if (command == 0) {
         return;
     }
-    command->mId = 29;
+    command->mId = SOUND_COMMAND_ID_PASS_WORK_POINTER;
     command->mArg[0] = (u32) SNDi_SharedWork;
     SND_PushCommand(command);
     SND_FlushCommand(1);
@@ -273,7 +273,7 @@ u32 SND_CountWaitingCommand(void) {
     s32 free;
 
     free = SND_CountFreeCommand();
-    return 0x100 - free - SND_CountReservedCommand();
+    return SND_COMMAND_POOL_SIZE - free - SND_CountReservedCommand();
 }
 
 // Runs the alarm handler for data with interrupts off.
@@ -287,21 +287,21 @@ void PxiFifoCallback(int tag, u32 data, BOOL err) {
 
 // Sets the sound FIFO callback and, when the command channel is available, waits until the other side is ready.
 void InitPXI(void) {
-    PXI_SetFifoRecvCallback(7, PxiFifoCallback);
+    PXI_SetFifoRecvCallback(SND_FIFO_TAG, PxiFifoCallback);
     if (IsCommandAvailable() == FALSE) {
         return;
     }
-    if (PXI_IsCallbackReady(7, 1) != FALSE) {
+    if (PXI_IsCallbackReady(SND_FIFO_TAG, SND_PXI_PROC) != FALSE) {
         return;
     }
     do {
         OS_SpinWait(0x64);
-    } while (PXI_IsCallbackReady(7, 1) == FALSE);
+    } while (PXI_IsCallbackReady(SND_FIFO_TAG, SND_PXI_PROC) == FALSE);
 }
 
 // Sends the request-command-processing message until the FIFO takes it.
 void RequestCommandProc(void) {
-    while (PXI_SendWordByFifo(7, 0, 0) < 0) {
+    while (PXI_SendWordByFifo(SND_FIFO_TAG, 0, 0) < 0) {
     }
 }
 

@@ -26,7 +26,7 @@ BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
         merged.mStart = prev;
         prev = RemoveMBlock(expHeap, prev);
     }
-    if ((u32) merged.mEnd - (u32) merged.mStart < 16) {
+    if ((u32) merged.mEnd - (u32) merged.mStart < EXP_HEAP_MIN_FREE_BLOCK_SIZE) {
         return FALSE;
     }
     InsertMBlock(expHeap, InitMBlock(&merged, 0x4652), prev);

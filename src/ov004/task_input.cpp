@@ -22,8 +22,8 @@ void InitKeyTouchInput(void) {
     }
     TP_SetCalibrateParam(&calibration);
     TP_RequestAutoSamplingStartAsync(0, 4, gInputPowerState.mKeyTouchInput, TOUCH_SAMPLE_COUNT);
-    TP_WaitBusy(2);
-    if (TP_CheckError(2)) {
+    TP_WaitBusy(TOUCH_FLAG_AUTO_ON);
+    if (TP_CheckError(TOUCH_FLAG_AUTO_ON)) {
         OS_Terminate();
     }
     UpdateKeyTouchInput();
@@ -32,8 +32,8 @@ void InitKeyTouchInput(void) {
 void ReleaseKeyTouchInput(void) {
     do {
         TP_RequestAutoSamplingStopAsync();
-        TP_WaitBusy(4);
-    } while (TP_CheckError(4));
+        TP_WaitBusy(TOUCH_FLAG_AUTO_OFF);
+    } while (TP_CheckError(TOUCH_FLAG_AUTO_OFF));
     FreeExpHeapBlockAndClearPointer(&gInputPowerState.mKeyTouchInput);
 }
 

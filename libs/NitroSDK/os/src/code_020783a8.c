@@ -36,20 +36,20 @@ void *OS_GetInitArenaHi(OSArenaId id) {
 
 void *OS_GetInitArenaLo(OSArenaId arenaId) {
     switch (arenaId) {
-        case 0:
+        case ARENA_SLOT_MAIN_RAM:
             return (void *) (0x22f46a0);
-        case 2:
+        case ARENA_SLOT_MAIN_RAM_EXTRA:
             if (sArenaState.exArena == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return 0;
             }
             return (void *) (0x23e0000);
-        case 3:
+        case ARENA_SLOT_ITCM:
             return (void *) (0x1ff8780);
-        case 4:
+        case ARENA_SLOT_DTCM:
             return (void *) (0x27e0080);
-        case 5:
+        case ARENA_SLOT_SHARED:
             return (void *) (0x27ff000);
-        case 6:
+        case ARENA_SLOT_WRAM:
             return (void *) (0x37f8000);
     }
     return 0;

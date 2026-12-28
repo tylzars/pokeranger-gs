@@ -67,12 +67,12 @@ s32 LoadOverlayAndGetHeapRange(s32 overlayId, void **heapStart, void **heapEnd, 
         } else if (FS_LoadOverlayInfo(&info, 0, 0) != 0) {
             start = ((u32) info.mRamAddress + 0xf) & ~0xf;
         } else {
-            start = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
+            start = ((s32) OS_GetArenaLo(ARENA_SLOT_MAIN_RAM) + 0xf) & ~0xf;
         }
     } else if (FS_LoadOverlayInfo(&info, 0, 0) != 0) {
         start = ((u32) info.mRamAddress + 0xf) & ~0xf;
     } else {
-        start = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
+        start = ((s32) OS_GetArenaLo(ARENA_SLOT_MAIN_RAM) + 0xf) & ~0xf;
     }
     u32 wifiOverlayId = (u32) SDK_OVERLAY_OV004_ID;
     if (loadsWifiOverlay != FALSE) {
@@ -83,14 +83,14 @@ s32 LoadOverlayAndGetHeapRange(s32 overlayId, void **heapStart, void **heapEnd, 
         if (FS_LoadOverlayInfo(&wifiInfo, 0, wifiOverlayId) != 0) {
             end = (u32) wifiInfo.mRamAddress & ~0xf;
         } else {
-            end = (s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf;
+            end = (s32) OS_GetArenaHi(ARENA_SLOT_MAIN_RAM) & ~0xf;
         }
     } else {
         if (gIsWifiOverlayLoaded != FALSE) {
             FS_UnloadOverlay(0, wifiOverlayId);
             gIsWifiOverlayLoaded = FALSE;
         }
-        end = (s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf;
+        end = (s32) OS_GetArenaHi(ARENA_SLOT_MAIN_RAM) & ~0xf;
     }
     *heapStart = (void *) start;
     *heapEnd = (void *) end;

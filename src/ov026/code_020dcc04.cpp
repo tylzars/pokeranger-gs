@@ -175,7 +175,7 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     mMenuManager.SetButtonPriority(0, 4, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     mCamera.mPos.mX = 0;
     mCamera.mPos.mY = 0;
     gRenderer.SetCamera(&mCamera);

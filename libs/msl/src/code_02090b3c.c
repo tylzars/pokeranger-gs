@@ -4,6 +4,7 @@
 #include "code_022705fc.h"
 #include "errno.h"
 #include "code_020906a0.h"
+#include "code_0208e190.h"
 
 char *strstr(const char *haystack, const char *needle) {
     const u8 *cursor;
@@ -67,10 +68,10 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
     *negative = *overflow = 0;
     scanCount = spaceCount;
     result = spaceCount;
-    state = 1;
+    state = SCAN_INT_STATE_READ_SIGN;
     limit = spaceCount;
     if (base < 0 || base == 1 || base > 36 || maxChars < 1) {
-        state = 0x40;
+        state = SCAN_INT_STATE_FAILED;
     } else {
         scanCount++;
         curChar = readChar(source, 0, 0);
@@ -78,9 +79,9 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
     if (base != 0) {
         limit = 0xffffffffU / base;
     }
-    while (scanCount <= maxChars && curChar != -1 && !(state & 0x60)) {
+    while (scanCount <= maxChars && curChar != -1 && !(state & SCAN_INT_STATES_STOPPED)) {
         switch (state) {
-            case 1:
+            case SCAN_INT_STATE_READ_SIGN:
                 if (((curChar < 0 || curChar >= 128) ? 0 : (gCharTypeMap[curChar] & 0x100))) {
                     curChar = readChar(source, 0, 0);
                     spaceCount++;
@@ -93,33 +94,33 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
                         curChar = readChar(source, 0, 0);
                         *negative = 1;
                     }
-                    state = 2;
+                    state = SCAN_INT_STATE_AFTER_SIGN;
                 }
                 break;
-            case 2:
+            case SCAN_INT_STATE_AFTER_SIGN:
                 if ((base == 0 || base == 16) && curChar == '0') {
-                    state = 4;
+                    state = SCAN_INT_STATE_CHECK_RADIX_MARK;
                     scanCount++;
                     curChar = readChar(source, 0, 0);
                 } else {
-                    state = 8;
+                    state = SCAN_INT_STATE_FIRST_DIGIT;
                 }
                 break;
-            case 4:
+            case SCAN_INT_STATE_CHECK_RADIX_MARK:
                 if (curChar == 'X' || curChar == 'x') {
                     base = 16;
-                    state = 8;
+                    state = SCAN_INT_STATE_FIRST_DIGIT;
                     scanCount++;
                     curChar = readChar(source, 0, 0);
                 } else {
                     if (base == 0) {
                         base = 8;
                     }
-                    state = 0x10;
+                    state = SCAN_INT_STATE_DIGITS;
                 }
                 break;
-            case 8:
-            case 0x10:
+            case SCAN_INT_STATE_FIRST_DIGIT:
+            case SCAN_INT_STATE_DIGITS:
                 if (base == 0) {
                     base = 10;
                 }
@@ -129,10 +130,10 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
                 if (((curChar < 0 || curChar >= 128) ? 0 : (gCharTypeMap[curChar] & 8))) {
                     curChar -= '0';
                     if (curChar >= base) {
-                        if (state == 0x10) {
-                            state = 0x20;
+                        if (state == SCAN_INT_STATE_DIGITS) {
+                            state = SCAN_INT_STATE_ENDED;
                         } else {
-                            state = 0x40;
+                            state = SCAN_INT_STATE_FAILED;
                         }
                         curChar += '0';
                         break;
@@ -140,10 +141,10 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
                 } else {
                     if (!(((curChar < 0 || curChar >= 128) ? 0 : (gCharTypeMap[curChar] & 1)) &&
                           ((curChar < 0 || curChar >= 128) ? curChar : gUpperCaseMap[curChar]) - 0x37 < base)) {
-                        if (state == 0x10) {
-                            state = 0x20;
+                        if (state == SCAN_INT_STATE_DIGITS) {
+                            state = SCAN_INT_STATE_ENDED;
                         } else {
-                            state = 0x40;
+                            state = SCAN_INT_STATE_FAILED;
                         }
                         break;
                     }
@@ -158,13 +159,13 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
                     *overflow = 1;
                 }
                 result += curChar;
-                state = 0x10;
+                state = SCAN_INT_STATE_DIGITS;
                 scanCount++;
                 curChar = readChar(source, 0, 0);
                 break;
         }
     }
-    if (!(state & 0x34)) {
+    if (!(state & SCAN_INT_STATES_VALID)) {
         *usedCount = result = 0;
     } else {
         *usedCount = scanCount - 1 + spaceCount;
@@ -205,7 +206,7 @@ long StrtolBase10(const char *string) {
 }
 
 s32 fwide(FILE *stream, s32 mode) {
-    if (!stream || stream->mKind == 0) {
+    if (!stream || stream->mKind == FILE_KIND_NONE) {
         return 0;
     }
     return SetStreamWideMode(stream, mode);
@@ -266,14 +267,14 @@ double scalbn(double x, int power) {
     }
     hx = __HI(x);
     lx = __LO(x);
-    k = (hx & 0x7ff00000) >> 20;
+    k = (hx & DOUBLE_EXPONENT_MASK) >> 20;
     if (k == 0) {
         if ((lx | (hx & 0x7fffffff)) == 0) {
             return x;
         }
         x *= 18014398509481984.0;
         hx = __HI(x);
-        k = ((hx & 0x7ff00000) >> 20) - 54;
+        k = ((hx & DOUBLE_EXPONENT_MASK) >> 20) - 54;
         if (power < -50000) {
             return 1.0e-300 * x;
         }
@@ -429,7 +430,7 @@ void MultiplyDigits(DecDigits *res, const DecDigits *lhs, const DecDigits *rhs) 
         *--cursor = sum;
         res->exp++;
     }
-    for (k = 0; k < 32 && cursor < end; k++) {
+    for (k = 0; k < DIGIT_RECORD_MAX_DIGITS && cursor < end; k++) {
         res->text[k] = *cursor;
         cursor++;
     }
@@ -461,7 +462,7 @@ void SetDigitsFromString(DecDigits *record, const char *text, short exp) {
     int i;
     record->exp = exp;
     record->sign = 0;
-    for (i = 0; i < 32 && *text != 0; i++) {
+    for (i = 0; i < DIGIT_RECORD_MAX_DIGITS && *text != 0; i++) {
         record->text[i] = *text++ - '0';
     }
     record->len = i;
@@ -609,8 +610,8 @@ void DoubleToAsciiDigits(const DecForm *form, double x, DecDigits *record) {
     if (record->text[0] > 9) {
         return;
     }
-    if (digits > 32) {
-        digits = 32;
+    if (digits > DIGIT_RECORD_MAX_DIGITS) {
+        digits = DIGIT_RECORD_MAX_DIGITS;
     }
     RoundDigits(record, digits);
     while (record->len < digits) {
@@ -639,12 +640,12 @@ int DoubleSignBit(double x) {
 
 int DoubleFpClassify(double x) {
     int hx = __HI(x);
-    int exponentBits = hx & 0x7ff00000;
+    int exponentBits = hx & DOUBLE_EXPONENT_MASK;
     switch (exponentBits) {
-        case 0x7ff00000:
-            return ((hx & 0xfffff) != 0 || __LO(x) != 0) ? FP_NAN : FP_INFINITE;
+        case DOUBLE_EXPONENT_MASK:
+            return ((hx & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(x) != 0) ? FP_NAN : FP_INFINITE;
         case 0:
-            return ((hx & 0xfffff) != 0 || __LO(x) != 0) ? FP_SUBNORMAL : FP_ZERO;
+            return ((hx & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(x) != 0) ? FP_SUBNORMAL : FP_ZERO;
     }
     return FP_NORMAL;
 }

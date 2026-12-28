@@ -75,7 +75,7 @@ void CCaptureScene::InitDisplay() {
     SetBgPriority(3, 0);
     reg_G2_BLDCNT = 0;
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
 }

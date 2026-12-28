@@ -44,7 +44,7 @@ void CSignMemoScene::InitGraphics() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     GXS_SetVisiblePlane(0x4);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);

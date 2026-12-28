@@ -9,6 +9,8 @@
 #include "code_0206c42c.h"
 #include "code_020792f0.h"
 #include "code_0206af0c.h"
+#include "sprite_animation_control.h"
+#include "code_02069ec0.h"
 
 struct OamEntry;
 
@@ -153,8 +155,8 @@ void NNSi_G2dTextCanvasDrawTextAlign(TextCanvas *txn, s32 drawX, s32 drawY, s32 
     }
     offsetX = 0;
     offsetY = 0;
-    alignRight = flags & 0x800;
-    alignCenter = flags & 0x400;
+    alignRight = flags & TEXT_CANVAS_FLAG_RIGHT;
+    alignCenter = flags & TEXT_CANVAS_FLAG_CENTER;
     halfWidth = (areaWidth + 1) / 2;
     do {
         lineX = drawX + offsetX;
@@ -220,12 +222,12 @@ void NNSi_G2dTextCanvasDrawTextRect(TextCanvas *txn, s32 drawX, s32 drawY, s32 a
     s32 textHeight;
     s32 offset;
 
-    if (flags & 0x100) {
+    if (flags & TEXT_CANVAS_FLAG_BOTTOM) {
         textHeight = NNSi_G2dFontGetTextHeight(txn->mFont, txn->mLineSpacing, txt);
         offset = areaHeight - textHeight;
         drawX += offset * -direction.mY;
         drawY += offset * direction.mX;
-    } else if (flags & 0x80) {
+    } else if (flags & TEXT_CANVAS_FLAG_MIDDLE) {
         textHeight = NNSi_G2dFontGetTextHeight(txn->mFont, txn->mLineSpacing, txt);
         offset = (areaHeight + 1) / 2 - (textHeight + 1) / 2;
         drawX += offset * -direction.mY;
@@ -239,8 +241,8 @@ s32 NNSi_G2dGetUnpackedFont(NNSG2dBinaryFileHeader *file, NNSG2dFontInformation 
     NNSG2dBinaryBlockHeader *part;
 
     versionIndex = 0;
-    if (!IsBinFileValid(file, 0x4e465452, 0x101)) {
-        if (!IsBinFileValid(file, 0x4e465452, 0x100)) {
+    if (!IsBinFileValid(file, FONT_FILE_MAGIC, 0x101)) {
+        if (!IsBinFileValid(file, FONT_FILE_MAGIC, 0x100)) {
             OS_Terminate();
         }
         versionIndex = 1;

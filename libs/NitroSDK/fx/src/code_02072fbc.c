@@ -114,7 +114,7 @@ void GX_DispOn(void) {
     u16 mode;
     gDispOn = 1;
     mode = gSavedDispMode;
-    if (mode != 0) {
+    if (mode != GX_DISPCNT_MODE_OFF) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~GX_DISPCNT_MODE_MASK) | (mode << GX_DISPCNT_MODE_SHIFT);
         return;
     }
@@ -126,10 +126,10 @@ void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
     u32 cur = reg_GX_DISPCNT;
     gSavedDispMode = dispMode;
     if (isDispOn == 0) {
-        dispMode = 0;
+        dispMode = GX_DISPCNT_MODE_OFF;
     }
     reg_GX_DISPCNT = (cur & GX_DISPCNT_KEEP_MASK) | (dispMode << GX_DISPCNT_MODE_SHIFT) | bgMode | (bg0As << 3);
-    if (gSavedDispMode == 0) {
+    if (gSavedDispMode == GX_DISPCNT_MODE_OFF) {
         gDispOn = 0;
     }
 }

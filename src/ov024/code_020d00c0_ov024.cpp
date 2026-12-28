@@ -60,7 +60,7 @@ void CPlayerSelectScene::InitGraphics() {
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_MENU, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 3, 0xd, 0x1d, 2);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);

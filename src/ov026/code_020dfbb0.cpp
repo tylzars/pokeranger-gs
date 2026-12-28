@@ -245,7 +245,7 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     mCamera.mPos.mX = 0;
     mCamera.mPos.mY = 0;
     gRenderer.SetCamera(&mCamera);

@@ -59,7 +59,7 @@ void InitPlayer(NNSSndSeqPlayer *seq) {
     seq->mPauseFlag = 0;
     seq->mStartFlag = 0;
     seq->mPrepareFlag = 0;
-    seq->mSeqType = 0;
+    seq->mSeqType = SOUND_SEQ_TYPE_NONE;
     seq->mVolume = 0;
     seq->mInitVolume = 127;
     seq->mExtVolume = 127;

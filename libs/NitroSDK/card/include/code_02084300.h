@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "code_02083370.h"
+// Bit of CARDiCommon.mFlag set by CARD_Init
+#define ACCESS_FLAG_INITIALIZED 1
 #include "code_02083c0c.h"
 
 #define ACCESS_FLAG_REQUEST_SETUP_STARTED 0x2

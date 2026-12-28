@@ -5,6 +5,8 @@
 
 // Stream callback status: the first fill, before the stream starts.
 #define STRM_STATUS_SETUP 0
+// Status passed to a stream callback by the alarm and after sleep
+#define STRM_STATUS_INTERRUPT 1
 
 #ifdef __cplusplus
 extern "C" {

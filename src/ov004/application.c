@@ -179,7 +179,7 @@ void ReleaseApplication(void) {
     GX_DispOff();
     reg_GXS_DB_DISPCNT &= 0xfffeffff;
     SendLedPatternOn();
-    PM_SetLCDPower(1);
+    PM_SetLCDPower(POWER_SWITCH_ON);
     ReleaseKeyTouchInput();
     RestoreTaskVBlankIrq();
     ReleaseSoundData();

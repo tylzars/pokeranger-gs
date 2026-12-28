@@ -1,5 +1,7 @@
 #pragma once
 
+// The address the stacks in DTCM end at
+#define DTCM_STACKS_END (HW_DTCM + 0x3f80)
 #include "code_020766f0.h"
 
 #ifdef __cplusplus

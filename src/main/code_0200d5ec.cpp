@@ -75,7 +75,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     gHeaps.SetCurrent(0);
     mSceneManage = new CSceneManage();
     EnableDtcm();
-    gVramThreadStack = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
+    gVramThreadStack = OS_AllocFromArenaLo(ARENA_SLOT_DTCM, 0x200, 8);
     gHeaps.SetCurrent(0);
     gDisplaySystem.Init();
     gIrqControl.Init();
@@ -169,9 +169,9 @@ void CGameSystem::InitRandomAndHeaps(s32 firstHeapSize, s32 secondHeapSize, s32 
         stepCount++;
         gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     }
-    AllocFromArenaHi(0, RandomBelow(0x20) << 4, 0x10);
+    AllocFromArenaHi(ARENA_SLOT_MAIN_RAM, RandomBelow(0x20) << 4, 0x10);
     if (firstHeapSize != 0) {
-        gHeaps.CreateHeap(0, AllocFromArenaHi(0, firstHeapSize, 0x10), firstHeapSize);
+        gHeaps.CreateHeap(0, AllocFromArenaHi(ARENA_SLOT_MAIN_RAM, firstHeapSize, 0x10), firstHeapSize);
         SetCurrentHeap(0);
         heapId = 1;
         hasCheckValue = checkValue != 0;
@@ -192,10 +192,10 @@ void CGameSystem::InitRandomAndHeaps(s32 firstHeapSize, s32 secondHeapSize, s32 
     }
     size = secondSize;
     if (size != 0) {
-        gHeaps.CreateHeap(1, AllocFromArenaHi(0, size, 0x10), secondSize);
+        gHeaps.CreateHeap(1, AllocFromArenaHi(ARENA_SLOT_MAIN_RAM, size, 0x10), secondSize);
     }
-    arenaStart = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
-    gHeaps.CreateHeap(2, arenaStart, ((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - arenaStart);
+    arenaStart = ((s32) OS_GetArenaLo(ARENA_SLOT_MAIN_RAM) + 0xf) & ~0xf;
+    gHeaps.CreateHeap(2, arenaStart, ((s32) OS_GetArenaHi(ARENA_SLOT_MAIN_RAM) & ~0xf) - arenaStart);
 }
 
 void CGameSystem::SetSceneCreatorAndFirstScene(CScene *(*creator)(s32), s32 sceneId) {

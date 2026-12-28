@@ -1,4 +1,5 @@
 #include "printf.h"
+#include "unwind_action_code_read.h"
 
 /* integer to digits, written backwards from end; returns start (0 if too long) */
 char *FormatInt(int val, char *end, FmtSpec spec) {
@@ -68,7 +69,7 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
             spec.prec -= 2;
         }
     }
-    if (end - cursor + spec.prec > 509) {
+    if (end - cursor + spec.prec > FORMAT_MAX_LENGTH) {
         return 0;
     }
     while (count < spec.prec) {

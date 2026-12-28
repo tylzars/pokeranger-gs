@@ -3,6 +3,8 @@
 #include "types.h"
 
 #define FILE_KIND_NONE 0
+// FILE.mKind of the standard streams, which write through mWriteFunc
+#define FILE_KIND_WITH_WRITE_HOOK 2
 
 typedef int (*FileReadFunc)(s32 fileHandle, u8 *buffer, u32 *countPtr);
 

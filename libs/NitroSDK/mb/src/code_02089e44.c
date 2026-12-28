@@ -203,7 +203,7 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
             parentWork = mbc;
             if (parentWork->mUseWvrFlag != 0) {
                 activeCount = 0;
-                for (childIndex = 0; childIndex < 0xf; childIndex++) {
+                for (childIndex = 0; childIndex < MULTIBOOT_MAX_CHILDREN; childIndex++) {
                     if (parentWork->mPCommState[childIndex] != 0) {
                         activeCount++;
                         if (activeCount >= 2) {
@@ -356,7 +356,7 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                 gScanParams.mChannel = 1;
             }
             if (gScanParams.mMaxChannelTime == 0) {
-                gScanParams.mMaxChannelTime = 200;
+                gScanParams.mMaxChannelTime = MULTIBOOT_SCAN_DEFAULT_MAX_CHANNEL_TIME;
             }
             gScanParams.mBssid[0] = 0xff;
             gScanParams.mBssid[1] = 0xff;
@@ -597,8 +597,8 @@ s32 MB_Init(u8 *buffer, MBUserInfo *user, s32 ggid, s32 tgid, s32 dmaNo) {
     if (user->mNameLength < 10) {
         parentWork->mUser.mName[user->mNameLength] = 0;
     }
-    wirelessWork->mSendDataSize = 0x100;
-    wirelessWork->mReceiveDataSize = 8;
+    wirelessWork->mSendDataSize = MULTIBOOT_PARENT_SEND_DATA_SIZE;
+    wirelessWork->mReceiveDataSize = MULTIBOOT_PARENT_RECEIVE_DATA_SIZE;
     wirelessWork->mSendBufferSize = 0;
     wirelessWork->mReceiveBufferSize = 0;
     wirelessWork->mContSend = 1;
@@ -609,8 +609,8 @@ s32 MB_Init(u8 *buffer, MBUserInfo *user, s32 ggid, s32 tgid, s32 dmaNo) {
     wirelessWork->mParentParameter.mKsFlag = 0;
     wirelessWork->mParentParameter.mGgid = ggid;
     wirelessWork->mParentParameter.mTgid = tgid;
-    wirelessWork->mParentParameter.mBeaconPeriod = MBi_GetBeaconPeriodDispersion() + 0xc8;
-    wirelessWork->mParentParameter.mMaxEntry = 15;
+    wirelessWork->mParentParameter.mBeaconPeriod = MBi_GetBeaconPeriodDispersion() + MULTIBOOT_BEACON_PERIOD_BASE;
+    wirelessWork->mParentParameter.mMaxEntry = MULTIBOOT_MAX_CHILDREN;
     wirelessWork->mDataQueued = 0;
     wirelessWork->mMbIsStarted = 0;
     parentWork->mIsMbInitialized = 1;
@@ -642,13 +642,13 @@ s32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren) {
         OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
-    if (MBi_IsCommSizeValid(sendDataSize, 8, maxChildren) == 0) {
+    if (MBi_IsCommSizeValid(sendDataSize, MULTIBOOT_PARENT_RECEIVE_DATA_SIZE, maxChildren) == 0) {
         OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
     gWirelessWork->mParentParameter.mMaxEntry = maxChildren;
     gWirelessWork->mSendDataSize = sendDataSize;
-    gWirelessWork->mReceiveDataSize = 8;
+    gWirelessWork->mReceiveDataSize = MULTIBOOT_PARENT_RECEIVE_DATA_SIZE;
     OS_RestoreInterrupts(savedInterrupts);
     return 1;
 }
@@ -695,20 +695,21 @@ s32 MBi_StartParentCore(u16 channel) {
     mbc->mBlockSizeMax = gWirelessWork->mSendDataSize - 6;
     MBi_SetChildMPMaxSize(gWirelessWork->mReceiveDataSize);
     MBi_SetParentPieceBuffer(&mbc->mReqDataBuf);
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < MULTIBOOT_MAX_CHILDREN; i++) {
         mbc->mPCommState[i] = 0;
         mbc->mChildEntryIndex[i] = -1;
     }
     mbc->mEntryCount = 0;
     MIi_CpuClear16(0, mbc->mFiles, sizeof(mbc->mFiles));
-    MI_CpuFill8(mbc->mReq2child, 0, 30);
+    MI_CpuFill8(mbc->mReq2child, 0, MULTIBOOT_MAX_CHILDREN * 2);
     gWirelessWork->mMode = 1;
     gWirelessWork->mCallback = (void (*)(s32, void *)) MBi_CommParentCallback;
     gWirelessWork->mWirelessCallback = MBi_ParentCallback;
     gWirelessWork->mParentParameter.mParentMaxSize = gWirelessWork->mSendDataSize;
     gWirelessWork->mSendBufferSize = (gWirelessWork->mParentParameter.mParentMaxSize + 35) & ~31;
     gWirelessWork->mParentParameter.mChildMaxSize = gWirelessWork->mReceiveDataSize;
-    gWirelessWork->mReceiveBufferSize = (((gWirelessWork->mParentParameter.mChildMaxSize + 14) * 15 + 41) & ~31) << 1;
+    gWirelessWork->mReceiveBufferSize =
+        (((gWirelessWork->mParentParameter.mChildMaxSize + 14) * MULTIBOOT_MAX_CHILDREN + 41) & ~31) << 1;
     MB_InitSendGameInfoStatus();
     result = MBi_StartCommon();
     OS_RestoreInterrupts(savedInterrupts);
@@ -866,22 +867,22 @@ u8 MBi_GetAttribute(void) {
 
     work = gWirelessWork;
     if (work->mParentParameter.mMultiBootFlag != 0) {
-        multiBootBit = 2;
+        multiBootBit = WIRELESS_ATTRIBUTE_MULTIBOOT;
     } else {
         multiBootBit = 0;
     }
     if (work->mParentParameter.mEntryFlag != 0) {
-        entryBit = 1;
+        entryBit = WIRELESS_ATTRIBUTE_ENTRY;
     } else {
         entryBit = 0;
     }
     if (work->mParentParameter.mKsFlag != 0) {
-        ksBit = 4;
+        ksBit = WIRELESS_ATTRIBUTE_KS_FLAG;
     } else {
         ksBit = 0;
     }
     if (work->mParentParameter.mCsFlag != 0) {
-        csBit = 0x8;
+        csBit = WIRELESS_ATTRIBUTE_CS_FLAG;
     } else {
         csBit = 0;
     }

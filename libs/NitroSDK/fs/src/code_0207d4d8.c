@@ -28,7 +28,7 @@ BOOL FS_OpenFile(FSFile *file, const char *path) {
 }
 
 u32 FS_CloseFile(FSFile *file) {
-    if (FSi_SendCommand(file, 8) == FALSE) {
+    if (FSi_SendCommand(file, FS_COMMAND_CLOSE) == FALSE) {
         return 0;
     }
     file->mArc = 0;
@@ -58,5 +58,5 @@ BOOL FS_WaitAsync(FSFile *file) {
     if (needsRun) {
         return FSi_ExecuteSyncCommand(file);
     }
-    return file->mError == 0;
+    return file->mError == ARCHIVE_RESULT_SUCCESS;
 }

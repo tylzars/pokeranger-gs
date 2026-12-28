@@ -22,23 +22,23 @@ void SequenceEdgeHandle_(struct NNSG2dAnimController *animCtrl) {
     NNSG2dAnimFrameData *last;
 
     playMode = animCtrl->mOverriddenPlayMode;
-    if (playMode == 0) {
+    if (playMode == CELL_ANIM_PLAY_FROM_SEQUENCE) {
         playMode = animCtrl->mPAnimSequence->mPlayMode;
     }
     switch (playMode) {
-        case 3:
-        case 4:
+        case CELL_ANIM_PLAY_BOUNCE_ONCE:
+        case CELL_ANIM_PLAY_BOUNCE_REPEAT:
             animCtrl->mReverse ^= 1;
             sequence = animCtrl->mPAnimSequence;
             if (animCtrl->mPCurrent <= sequence->mPAnmFrameArray + sequence->mLoopStartFrameIdx - 1) {
-                if (animCtrl->mCallbackFunctor.mType == 1) {
+                if (animCtrl->mCallbackFunctor.mType == CELL_ANIM_CALLBACK_ON_END) {
                     animCtrl->mCallbackFunctor.mFunc(animCtrl->mCallbackFunctor.mParam, animCtrl->mCurrentTime);
                 }
                 bouncePlayMode = animCtrl->mOverriddenPlayMode;
-                if (bouncePlayMode == 0) {
+                if (bouncePlayMode == CELL_ANIM_PLAY_FROM_SEQUENCE) {
                     bouncePlayMode = animCtrl->mPAnimSequence->mPlayMode;
                 }
-                if (bouncePlayMode != 2 && bouncePlayMode != 4) {
+                if (bouncePlayMode != CELL_ANIM_PLAY_REPEAT && bouncePlayMode != CELL_ANIM_PLAY_BOUNCE_REPEAT) {
                     animCtrl->mActive = 0;
                 } else {
                     NNS_G2dResetAnimCtrlState(animCtrl);
@@ -46,14 +46,14 @@ void SequenceEdgeHandle_(struct NNSG2dAnimController *animCtrl) {
             }
             break;
         default:
-            if (animCtrl->mCallbackFunctor.mType == 1) {
+            if (animCtrl->mCallbackFunctor.mType == CELL_ANIM_CALLBACK_ON_END) {
                 animCtrl->mCallbackFunctor.mFunc(animCtrl->mCallbackFunctor.mParam, animCtrl->mCurrentTime);
             }
             oneWayPlayMode = animCtrl->mOverriddenPlayMode;
-            if (oneWayPlayMode == 0) {
+            if (oneWayPlayMode == CELL_ANIM_PLAY_FROM_SEQUENCE) {
                 oneWayPlayMode = animCtrl->mPAnimSequence->mPlayMode;
             }
-            if (oneWayPlayMode != 2 && oneWayPlayMode != 4) {
+            if (oneWayPlayMode != CELL_ANIM_PLAY_REPEAT && oneWayPlayMode != CELL_ANIM_PLAY_BOUNCE_REPEAT) {
                 animCtrl->mActive = 0;
             } else {
                 NNS_G2dResetAnimCtrlState(animCtrl);
@@ -102,15 +102,15 @@ s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *animCtrl, s32 frames) {
             animCtrl->mShownFrame = animCtrl->mPCurrent;
         }
         functor = &animCtrl->mCallbackFunctor;
-        if (animCtrl->mCallbackFunctor.mType != 0) {
+        if (animCtrl->mCallbackFunctor.mType != CELL_ANIM_CALLBACK_OFF) {
             frameIdx = ((u32) animCtrl->mPCurrent - (u32) animCtrl->mPAnimSequence->mPAnmFrameArray) >> 3;
             switch (functor->mType) {
-                case 2:
+                case CELL_ANIM_CALLBACK_ON_FRAME_INDEX:
                     if (frameIdx == functor->mFrameIdx) {
                         functor->mFunc(functor->mParam, frameIdx);
                     }
                     break;
-                case 3:
+                case CELL_ANIM_CALLBACK_EACH_FRAME:
                     functor->mFunc(functor->mParam, frameIdx);
                     break;
             }
@@ -127,6 +127,6 @@ void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *animCtrl) {
     animCtrl->mActive = 1;
     animCtrl->mCurrentTime = 0;
     animCtrl->mSpeed = 0x1000;
-    animCtrl->mOverriddenPlayMode = 0;
+    animCtrl->mOverriddenPlayMode = CELL_ANIM_PLAY_FROM_SEQUENCE;
     animCtrl->mPAnimSequence = 0;
 }

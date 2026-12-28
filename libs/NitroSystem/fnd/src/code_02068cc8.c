@@ -19,15 +19,15 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header
     block = (header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
     for (blockIndex = 0; blockIndex < ((NNSiFndArchiveHeader *) header)->mDataBlocks; blockIndex++) {
         switch (block->mKind) {
-            case 0x46415442:
+            case ARCHIVE_BLOCK_FAT:
                 fatBlock = block;
                 break;
 
-            case 0x464e5442:
+            case ARCHIVE_BLOCK_FNT:
                 fntBlock = block;
                 break;
 
-            case 0x46494d47:
+            case ARCHIVE_BLOCK_IMAGE:
                 image = (u8 *) block;
                 break;
         }
@@ -38,14 +38,15 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header
     FS_InitArchive(&archive->mFsArchive);
     archive->mArcBinary = header;
     archive->mFatData = fatBlock;
-    fileImage = image + 8;
+    fileImage = image + ARCHIVE_BLOCK_HEADER_SIZE;
     image = fileImage;
     archive->mFileImage = image;
     if (!FS_RegisterArchiveName(&archive->mFsArchive, name, strlen(name))) {
         return 0;
     }
     if (FS_LoadArchive(&archive->mFsArchive, image, (u8 *) fatBlock->mEntries - image, fatBlock->mSize - 12,
-                       (u8 *) fntBlock + 8 - image, fntBlock->mSize - 8, 0, 0)) {
+                       (u8 *) fntBlock + ARCHIVE_BLOCK_HEADER_SIZE - image, fntBlock->mSize - ARCHIVE_BLOCK_HEADER_SIZE,
+                       0, 0)) {
         return 1;
     }
     FS_ReleaseArchiveName(&archive->mFsArchive);

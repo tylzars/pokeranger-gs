@@ -1591,7 +1591,7 @@ void CMultiPlayMenuScene::InitRangerNetLabels() {
 void CRangerNetScene::InitBlendClearAndViewport() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
 }
 
 static inline BOOL IsTapOrAPressed() {
@@ -1661,8 +1661,8 @@ void CRangerNetScene::UpdateMenu() {
             if (gScreenFaders.IsFading(0) == 0) {
                 ReleaseMenuResource();
                 TP_RequestAutoSamplingStopAsync();
-                TP_WaitBusy(4);
-                TP_CheckError(4);
+                TP_WaitBusy(TOUCH_FLAG_AUTO_OFF);
+                TP_CheckError(TOUCH_FLAG_AUTO_OFF);
                 StartWvr();
                 OS_InitAlarm();
                 OSIrqMask irqMask = reg_OS_IE;

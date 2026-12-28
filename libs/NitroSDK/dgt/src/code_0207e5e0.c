@@ -92,7 +92,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
         blockBytes[len++] = 0;
     }
     wordIndex++;
-    if (ctx->mBufferLen >= 0x38) {
+    if (ctx->mBufferLen >= HASH_BLOCK_BIT_COUNT_OFFSET) {
         while (wordIndex < 0x10) {
             blockWords[wordIndex] = 0;
             wordIndex++;
@@ -113,7 +113,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     blockBytes[0x3b] = bitCountHigh;
     blockBytes[0x3a] = bitCountHigh >> 8;
     blockBytes[0x39] = bitCountHigh >> 0x10;
-    blockBytes[0x38] = bitCountHigh >> 0x18;
+    blockBytes[HASH_BLOCK_BIT_COUNT_OFFSET] = bitCountHigh >> 0x18;
     gHash2TestTable.mHashBlockFunc(ctx, blockWords, 0x40);
     stateWord0 = ctx->mWords[0];
     digest[0] = stateWord0 >> 0x18;

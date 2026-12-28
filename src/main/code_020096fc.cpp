@@ -119,7 +119,7 @@ void DisplaySystem::Init() {
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT | 0x800000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
-    mVramTransferTasks = OS_AllocFromArenaLo((OSArenaId) 4, 0xc00, 4);
+    mVramTransferTasks = OS_AllocFromArenaLo(ARENA_SLOT_DTCM, 0xc00, 4);
     NNS_GfdInitVramTransferManager(mVramTransferTasks, 0xc0);
     gTexturePool.InitVramManager(0xf);
     gPalettePool.InitVramManager(0x40);

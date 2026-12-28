@@ -12,6 +12,7 @@
 #include "code_0207d9f0.h"
 #include "code_0207d8a8.h"
 #include "main/backward_decompress_and_autoload.h"
+#include "code_020830cc.h"
 
 u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,
                             u8 *base1, u32 size1) {
@@ -144,7 +145,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
     void (**initEnd)(void);
 
     binarySize = FSi_GetOverlayBinarySize(info);
-    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT) {
         isValid = 0;
         if (info->mCompressedSizeAndFlags.f.mFlag & 2) {
             if (info->mId < (gOverlayDigestsEnd - gOverlayDigests)) {

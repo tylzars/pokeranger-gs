@@ -9,6 +9,8 @@
 #define FILE_STAT_IS_DIRECTORY 0x20
 
 #define FS_COMMAND_OPEN_BY_ID 6
+// Command of FSi_SendCommand that closes a file
+#define FS_COMMAND_CLOSE 8
 
 #ifdef __cplusplus
 extern "C" {

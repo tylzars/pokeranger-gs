@@ -181,7 +181,7 @@ int PMi_SendSleepStart(u32 trigger, u32 keyIntrData) {
     u32 cmd[2];
     cmd[0] = 0x3006000;
     SendPmPxiWordsAndWait(cmd, 1);
-    while (PMi_SetLCDPower(0, 2, 0, 1) != 1) {
+    while (PMi_SetLCDPower(POWER_SWITCH_OFF, 2, 0, 1) != 1) {
     }
     cmd[0] = (trigger & 0xff) | 0x6200 | 0x2000000;
     cmd[1] = 0x1010000 | (u16) keyIntrData;
@@ -257,24 +257,24 @@ int PMi_SetLED(u32 status) {
 int PM_SetBackLightAsync(u32 target, u32 sw, void (*cb)(u32, u32 *), u32 *arg) {
     u32 utilityCommand = 0;
     if (target == 0) {
-        if (sw == 1) {
+        if (sw == POWER_SWITCH_ON) {
             utilityCommand = 6;
         }
-        if (sw == 0) {
+        if (sw == POWER_SWITCH_OFF) {
             utilityCommand = 7;
         }
     } else if (target == 1) {
-        if (sw == 1) {
+        if (sw == POWER_SWITCH_ON) {
             utilityCommand = 4;
         }
-        if (sw == 0) {
+        if (sw == POWER_SWITCH_OFF) {
             utilityCommand = 5;
         }
     } else if (target == 2) {
-        if (sw == 1) {
+        if (sw == POWER_SWITCH_ON) {
             utilityCommand = 8;
         }
-        if (sw == 0) {
+        if (sw == POWER_SWITCH_OFF) {
             utilityCommand = 9;
         }
     }
@@ -408,7 +408,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     while (PM_GetBackLight(&topBacklight, &bottomBacklight)) {
         OS_SpinWait(PM_RETRY_WAIT);
     }
-    while (PM_SetBackLight(2, 0)) {
+    while (PM_SetBackLight(2, POWER_SWITCH_OFF)) {
         OS_SpinWait(PM_RETRY_WAIT);
     }
     tick = *PM_SHARED_FRAME_COUNT;
@@ -438,7 +438,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     }
     if (!ok) {
         if (lcd == 1) {
-            while (PMi_SetLCDPower(1, 1, 1, 1) != 1) {
+            while (PMi_SetLCDPower(POWER_SWITCH_ON, 1, 1, 1) != 1) {
             }
         } else {
             if (PMi_SetLED(1)) {
@@ -464,7 +464,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
 
 BOOL PMi_SetLCDPower(int sw, int led, int skip, int isSync) {
     switch (sw) {
-        case 1:
+        case POWER_SWITCH_ON:
             if (skip == 0) {
                 if (*PM_SHARED_FRAME_COUNT - gPowerCommand.mLcdOffFrame <= 7) {
                     return 0;
@@ -492,7 +492,7 @@ BOOL PMi_SetLCDPower(int sw, int led, int skip, int isSync) {
                 } while (PMi_WriteRegister(gPowerCommand.mLcdOnRegisterValue));
             }
             break;
-        case 0:
+        case POWER_SWITCH_OFF:
             if (PMi_WriteRegister(0)) {
                 do {
                     OS_SpinWait(PM_RETRY_WAIT);

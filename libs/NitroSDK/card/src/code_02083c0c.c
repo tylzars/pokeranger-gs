@@ -20,10 +20,10 @@ CARDRomHeader *gCardRomHeader = (CARDRomHeader *) 0x027ffe00;
 
 int CARDi_ReadFromCache(CARDRomStat *romStat) {
     CARDiCommon *common = &gAccessState;
-    u32 page = common->mSrc & ~0x1ff;
+    u32 page = common->mSrc & ~(ROM_READ_PAGE_SIZE - 1);
     if (page == romStat->mPage) {
         u32 off = common->mSrc - page;
-        u32 copySize = 0x200 - off;
+        u32 copySize = ROM_READ_PAGE_SIZE - off;
         if (copySize > common->mLen) {
             copySize = common->mLen;
         }
@@ -56,7 +56,7 @@ void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {
 void CARDi_SetCardDma(void) {
     CARDiCommon *common = &gAccessState;
     CARDRomStat *romStat = &gRomReadState;
-    MIi_CardDmaCopy32(common->mDma, (const void *) CARD_ROMDATA_ADDR, common->mDst, 0x200);
+    MIi_CardDmaCopy32(common->mDma, (const void *) CARD_ROMDATA_ADDR, common->mDst, ROM_READ_PAGE_SIZE);
     CARDi_SetRomOp((common->mSrc >> 8) | 0xb7000000, common->mSrc << 24);
     reg_MI_MCCNT1 = romStat->mCtrl;
 }
@@ -68,9 +68,9 @@ void CARDi_OnReadCard(void) {
     u32 more;
     MI_StopDma(gAccessState.mDma);
     accessState = (CARDiCommon *) (u8 *) &gAccessState;
-    accessState->mSrc += 0x200;
-    accessState->mDst += 0x200;
-    accessState->mLen -= 0x200;
+    accessState->mSrc += ROM_READ_PAGE_SIZE;
+    accessState->mDst += ROM_READ_PAGE_SIZE;
+    accessState->mLen -= ROM_READ_PAGE_SIZE;
     more = accessState->mLen != 0;
     if (!more) {
         void (*fn)(void *);
@@ -110,7 +110,7 @@ int CARDi_TryReadCardDma(CARDRomStat *romStat) {
     u32 misalign = dst & 0x1f;
     u32 dmaOk = 0;
     if (misalign == 0) {
-        dmaOk = common->mDma <= 3;
+        dmaOk = common->mDma <= ROM_CARD_LAST_DMA_CHANNEL;
     }
     if (dmaOk) {
         u32 dtcm = OS_GetDTCMAddress();
@@ -127,7 +127,7 @@ int CARDi_TryReadCardDma(CARDRomStat *romStat) {
         }
     }
     if (noTcm) {
-        if (((common->mSrc | len) & 0x1ff) == 0) {
+        if (((common->mSrc | len) & (ROM_READ_PAGE_SIZE - 1)) == 0) {
             dmaAligned = 1;
         }
     }
@@ -168,12 +168,12 @@ void CARDi_ReadCard(CARDRomStat *romStat) {
     CARDiCommon *common = &gAccessState;
     u32 newValue;
     for (;;) {
-        u32 page = common->mSrc & ~0x1ff;
+        u32 page = common->mSrc & ~(ROM_READ_PAGE_SIZE - 1);
         u32 *dst;
         u32 st;
         u32 i;
         u32 bytesRead;
-        if (page != common->mSrc || ((u32) (dst = common->mDst) & 3) || common->mLen < 0x200) {
+        if (page != common->mSrc || ((u32) (dst = common->mDst) & 3) || common->mLen < ROM_READ_PAGE_SIZE) {
             romStat->mPage = page;
             dst = romStat->mCache;
         }
@@ -185,7 +185,7 @@ void CARDi_ReadCard(CARDRomStat *romStat) {
             st = reg_MI_MCCNT1;
             if (st & CARD_ROMCNT_DATA_READY) {
                 u32 data = *(vu32 *) CARD_ROMDATA_ADDR;
-                if (bytesRead < 0x200) {
+                if (bytesRead < ROM_READ_PAGE_SIZE) {
                     dst[i] = data;
                     bytesRead += 4;
                     i++;
@@ -193,11 +193,11 @@ void CARDi_ReadCard(CARDRomStat *romStat) {
             }
         } while (st & CARD_ROMCNT_BUSY);
         if ((u8 *) dst == common->mDst) {
-            newValue = gAccessState.mSrc + 0x200;
+            newValue = gAccessState.mSrc + ROM_READ_PAGE_SIZE;
             gAccessState.mSrc = newValue;
-            newValue = (u32) gAccessState.mDst + 0x200;
+            newValue = (u32) gAccessState.mDst + ROM_READ_PAGE_SIZE;
             gAccessState.mDst = (u8 *) newValue;
-            newValue = gAccessState.mLen - 0x200;
+            newValue = gAccessState.mLen - ROM_READ_PAGE_SIZE;
             gAccessState.mLen = newValue;
             if (newValue == 0) {
                 break;
@@ -263,7 +263,7 @@ void CARDi_ReadRom(u32 dma, u32 src, void *dst, u32 len, void (*callback)(void *
     common->mDst = dst;
     common->mSrc = src + *(u32 *) gRomBaseOffset;
     common->mLen = len;
-    if (dma <= 3) {
+    if (dma <= ROM_CARD_LAST_DMA_CHANNEL) {
         MI_StopDma(dma);
     }
     if (CARDi_TryReadCardDma(romStat)) {
@@ -286,7 +286,7 @@ void CARD_Init(void) {
     if (common->mFlag != 0) {
         return;
     }
-    common->mFlag = 1;
+    common->mFlag = ACCESS_FLAG_INITIALIZED;
     common->mLen = 0;
     common->mDst = 0;
     common->mSrc = 0;

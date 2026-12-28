@@ -3,6 +3,7 @@
 #include "code_020793dc.h"
 #include "geometry_render_state.h"
 #include "mi_memory.h"
+#include "g3_util.h"
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the
 // clear color, depth, fog and BG0 registers, clears the tables and sets the default polygon attributes.
@@ -67,12 +68,12 @@ void G3X_InitMtxStack(void) {
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_MODE = 0;
+    reg_G3_MTX_MODE = G3X_MTXMODE_PROJECTION;
     if (pj != 0) {
         reg_G3_MTX_POP = pj;
     }
     reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_MODE = 2;
+    reg_G3_MTX_MODE = G3X_MTXMODE_POSITION_VECTOR;
     reg_G3_MTX_POP = positionLevel;
     reg_G3_MTX_IDENTITY = 0;
 }
@@ -88,11 +89,11 @@ void G3X_ResetMtxStack(void) {
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_MODE = 0;
+    reg_G3_MTX_MODE = G3X_MTXMODE_PROJECTION;
     if (pj != 0) {
         reg_G3_MTX_POP = pj;
     }
-    reg_G3_MTX_MODE = 2;
+    reg_G3_MTX_MODE = G3X_MTXMODE_POSITION_VECTOR;
     reg_G3_MTX_POP = positionLevel;
     reg_G3_MTX_IDENTITY = 0;
 }

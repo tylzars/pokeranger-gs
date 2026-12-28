@@ -33,6 +33,8 @@ s32 GX_HBlankIntr(s32 enable);
 
 #define GX_DISPCNT_MODE_SHIFT 16
 
+// Values of the display mode field of the display control register; OFF: the display is off
+#define GX_DISPCNT_MODE_OFF 0
 #define GX_DISPCNT_MODE_GRAPHICS 1
 
 #define GX_DISPCNT_KEEP_MASK 0xfff0fff0 // everything except the display mode and BG mode

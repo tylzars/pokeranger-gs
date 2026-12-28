@@ -2,6 +2,12 @@
 
 #include "types.h"
 #include "sound_main_init_and_channel_locks.h"
+// SNDCommand.mId of the command that gives the other processor the shared work
+#define SOUND_COMMAND_ID_PASS_WORK_POINTER 29
+// The processor PXI_IsCallbackReady asks about: the one that runs the sound
+#define SND_PXI_PROC 1
+// The number of command records
+#define SND_COMMAND_POOL_SIZE 256
 #include "code_0206ef2c.h"
 
 #define SND_FIFO_TAG 7

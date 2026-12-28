@@ -66,12 +66,14 @@ double fabs(double value);
 }
 #endif
 
+// The most digits a DecDigits holds
+#define DIGIT_RECORD_MAX_DIGITS 32
 typedef struct {
     /* 00 */ char sign;
     /* 01 */ char mUnk_01;
     /* 02 */ short exp;
     /* 04 */ unsigned char len;
-    /* 05 */ unsigned char text[32];
+    /* 05 */ unsigned char text[DIGIT_RECORD_MAX_DIGITS];
     /* 25 */ unsigned char mUnk_25;
 } DecDigits; /* 26 */
 
@@ -177,6 +179,8 @@ void DoubleToDigits(DecDigits *out, double value);
 }
 #endif
 
+// Fields of the high word of a double
+#define DOUBLE_HIGH_MANTISSA_MASK 0xfffff
 #define DOUBLE_EXPONENT_MASK 0x7ff00000
 
 #ifdef __cplusplus

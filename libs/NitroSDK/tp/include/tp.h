@@ -1,6 +1,12 @@
 #pragma once
 
 #include "registers.h"
+// Command flags of automatic sampling, on and off, for TP_WaitBusy and TP_CheckError
+#define TOUCH_FLAG_AUTO_ON 2
+#define TOUCH_FLAG_AUTO_OFF 4
+// The largest screen coordinates of a touch point
+#define TOUCH_SCREEN_MAX_X 0xff
+#define TOUCH_SCREEN_MAX_Y 0xbf
 #include "code_0207b834.h"
 
 #define TOUCH_VALIDITY_INVALID 3

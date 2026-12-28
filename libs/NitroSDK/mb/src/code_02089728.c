@@ -6,7 +6,7 @@ void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 reco
     s32 recordIndex;
     count = 1;
     MIi_CpuCopy16(records, entry->mMember, 0x14a);
-    for (recordIndex = 0; recordIndex < 15; recordIndex++) {
+    for (recordIndex = 0; recordIndex < MULTIBOOT_MAX_CHILDREN; recordIndex++) {
         if ((recordMask & (2 << recordIndex)) != 0) {
             count++;
         }

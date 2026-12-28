@@ -1,8 +1,20 @@
 #pragma once
 
 #include "types.h"
+// RTCRawStatus2.mIntrMode: no interrupt, and the interrupt of the first alarm
+#define CLOCK_ALARM_INTR_MODE_NONE 0
+#define CLOCK_ALARM_INTR_MODE_ALARM1 4
+// The ranges of an RTCDate
+#define CLOCK_YEAR_COUNT 100
+#define CLOCK_MONTH_MAX 12
+#define CLOCK_DAY_MAX 31
+// The low year bits that are all clear in a leap year
+#define CLOCK_LEAP_YEAR_MASK 3
+// The first month after February
+#define CLOCK_MARCH 3
 
 #define RAW_DATE ((RTCRawDate *) 0x027ffde8)
+#define RAW_STAT ((RTCRawStatus2 *) 0x027ffdea)
 #define RAW_TIME ((RTCRawTime *) 0x027ffdec)
 #define RAW_ALARM ((RTCRawAlarm *) 0x027ffdec)
 
