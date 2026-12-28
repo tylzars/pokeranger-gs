@@ -41,6 +41,7 @@
 #include "code_020da6f8.h"
 #include "code_02074a94.h"
 #include "code_02079d64.h"
+#include "code_020d05fc.h"
 
 BroadcastSearch::~BroadcastSearch() {
     if (mWork != NULL) {
@@ -106,23 +107,23 @@ s32 BroadcastSearch::Update() {
 
 void BroadcastSearchCallback(s32 event) {
     switch (event) {
-        case RANGER_NET_BEACON_EVENT_SCANNING:
+        case BEACON_DOWNLOAD_EVENT_SCANNING:
             gBroadcastStatus.mX = BROADCAST_STATUS_SCANNING;
             break;
-        case RANGER_NET_BEACON_EVENT_FOUND:
+        case BEACON_DOWNLOAD_EVENT_FOUND:
             gBroadcastStatus.mX = BROADCAST_STATUS_FOUND;
             break;
-        case RANGER_NET_BEACON_EVENT_RECEIVED:
+        case BEACON_DOWNLOAD_EVENT_RECEIVED:
             gBroadcastStatus.mX = BROADCAST_STATUS_RECEIVED;
             break;
-        case RANGER_NET_BEACON_EVENT_END:
+        case BEACON_DOWNLOAD_EVENT_ENDED:
             if (gBroadcastStatus.mX == BROADCAST_STATUS_RECEIVED) {
                 gBroadcastStatus.mX = BROADCAST_STATUS_RECEIVED_END;
             } else {
                 gBroadcastStatus.mX = BROADCAST_STATUS_ENDED;
             }
             break;
-        case RANGER_NET_BEACON_EVENT_ERROR:
+        case BEACON_DOWNLOAD_EVENT_FAILED:
             gBroadcastStatus.mX = BROADCAST_STATUS_ERROR;
             break;
     }

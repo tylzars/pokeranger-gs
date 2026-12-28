@@ -91,7 +91,7 @@ void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
                 case WIRELESS_RESULT_NOT_LISTED:
                 case WIRELESS_RESULT_LIST_FULL:
                 case WIRELESS_RESULT_EMPTY_STATION_MASK:
-                case 14:
+                case WIRELESS_RESULT_NO_DATA:
                 case WIRELESS_RESULT_TRANSMIT_ERROR:
                 default:
                     MBi_CommCallParentError(0, 8);

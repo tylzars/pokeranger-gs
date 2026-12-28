@@ -3,26 +3,26 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020892e8.h"
 
-s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
+s32 MB_CommResponseRequest(s32 child, s32 response) {
     s32 newRequest;
     s32 expectedState;
     s32 intr;
     s32 childIndex;
     intr = OS_DisableInterrupts();
-    switch (pairIndex) {
-        case 0:
+    switch (response) {
+        case MULTIBOOT_RESPONSE_REFUSE:
             expectedState = MULTIBOOT_PARENT_CHILD_REQUESTED;
             newRequest = MULTIBOOT_CHILD_REQUEST_REFUSE;
             break;
-        case 1:
+        case MULTIBOOT_RESPONSE_ACCEPT:
             expectedState = MULTIBOOT_PARENT_CHILD_REQUESTED;
             newRequest = MULTIBOOT_CHILD_REQUEST_ACCEPT;
             break;
-        case 2:
+        case MULTIBOOT_RESPONSE_SEND:
             expectedState = MULTIBOOT_PARENT_CHILD_WAITING;
             newRequest = MULTIBOOT_CHILD_REQUEST_SEND;
             break;
-        case 3:
+        case MULTIBOOT_RESPONSE_BOOT:
             expectedState = MULTIBOOT_PARENT_DOWNLOAD_DONE;
             newRequest = MULTIBOOT_CHILD_REQUEST_BOOT;
             break;

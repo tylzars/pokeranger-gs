@@ -205,12 +205,6 @@ public:
     /* 168 */ s32 mPeerNumber;
 };
 
-// events the beacon download gives its callback
-#define RANGER_NET_BEACON_EVENT_SCANNING 0
-#define RANGER_NET_BEACON_EVENT_FOUND 1
-#define RANGER_NET_BEACON_EVENT_RECEIVED 2
-#define RANGER_NET_BEACON_EVENT_END 3
-#define RANGER_NET_BEACON_EVENT_ERROR 4
 // BroadcastSearch::mState
 #define BROADCAST_SEARCH_STATE_INIT 0
 #define BROADCAST_SEARCH_STATE_START 1

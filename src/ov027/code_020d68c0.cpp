@@ -29,6 +29,7 @@
 #include "code_02074a94.h"
 #include "code_0206c0ec.h"
 #include "code_0206ca58.h"
+#include "code_020d05fc.h"
 
 RangerNetWireless::RangerNetWireless(CRangerNetScene *scene) {
     mScene = scene;
@@ -865,23 +866,23 @@ void RangerNetWireless::UpdateBroadcastSaveState() {
 
 void BroadcastReceiveCallback(s32 event) {
     switch (event) {
-        case RANGER_NET_BEACON_EVENT_SCANNING:
+        case BEACON_DOWNLOAD_EVENT_SCANNING:
             gBroadcastStatus.mY = BROADCAST_STATUS_SCANNING;
             break;
-        case RANGER_NET_BEACON_EVENT_FOUND:
+        case BEACON_DOWNLOAD_EVENT_FOUND:
             gBroadcastStatus.mY = BROADCAST_STATUS_FOUND;
             break;
-        case RANGER_NET_BEACON_EVENT_RECEIVED:
+        case BEACON_DOWNLOAD_EVENT_RECEIVED:
             gBroadcastStatus.mY = BROADCAST_STATUS_RECEIVED;
             break;
-        case RANGER_NET_BEACON_EVENT_END:
+        case BEACON_DOWNLOAD_EVENT_ENDED:
             if (gBroadcastStatus.mY == BROADCAST_STATUS_RECEIVED) {
                 gBroadcastStatus.mY = BROADCAST_STATUS_RECEIVED_END;
             } else {
                 gBroadcastStatus.mY = BROADCAST_STATUS_ENDED;
             }
             break;
-        case RANGER_NET_BEACON_EVENT_ERROR:
+        case BEACON_DOWNLOAD_EVENT_FAILED:
             gBroadcastStatus.mY = BROADCAST_STATUS_ERROR;
             break;
     }

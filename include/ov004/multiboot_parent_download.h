@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02087454.h"
+#include "multiboot_parent_callback_and_block_info.h"
 #include "ov004/code_02292d30_types.h"
 
 #ifdef __cplusplus
@@ -60,11 +61,6 @@ u16 GetChildAidByMacAddress(u8 *macAddress);
 #define MULTIBOOT_CHILD_STATE_SEND_COMPLETE 5
 #define MULTIBOOT_CHILD_STATE_CONNECTED 1
 #define MULTIBOOT_CHILD_STATE_BOOTED 6
-// The second argument of MB_CommResponseRequest: refuse the child, accept it, start sending the program, boot it.
-#define MULTIBOOT_RESPONSE_REFUSE 0
-#define MULTIBOOT_RESPONSE_ACCEPT 1
-#define MULTIBOOT_RESPONSE_SEND 2
-#define MULTIBOOT_RESPONSE_BOOT 3
 struct MultiBootChildEvent;
 struct MultiBootParent;
 typedef struct MultiBootParentHeader {
