@@ -267,3 +267,9 @@ asm void DecryptRunStubs(void) {
 } // clang-format on
 
 u8 DSProt_BSS[0x20] __attribute__((aligned(32)));
+
+// Run when the overlay is loaded, before anything calls into it.
+#pragma define_section LOAD_FUNCTION ".ctor" abs32 RW
+#pragma section LOAD_FUNCTION begin
+void (*DecryptRunStubsOnLoad)(void) = DecryptRunStubs;
+#pragma section LOAD_FUNCTION end

@@ -305,3 +305,9 @@ asm void DecryptStubCheckers(void) {
     dcd 0
 }
 // clang-format on
+
+// Run when the overlay is loaded, before anything calls into it.
+#pragma define_section LOAD_FUNCTION ".ctor" abs32 RW
+#pragma section LOAD_FUNCTION begin
+void (*DecryptStubCheckersOnLoad)(void) = DecryptStubCheckers;
+#pragma section LOAD_FUNCTION end

@@ -54,9 +54,9 @@ _Z14DecryptWithKeyPhS_S_j kind:function(arm,size=0x58,dsprot=0x58) addr:0x020d1a
 DecryptCipherFunctions kind:function(arm,size=0x4c) addr:0x020d1ac8
 gUnusedProtectionBytes kind:data(any) addr:0x020d1b14
 gListedMacInverted kind:data(any) addr:0x020d1b2c
-data_ov000_020d1b34 kind:data(word) addr:0x020d1b34
-data_ov000_020d1b38 kind:data(word) addr:0x020d1b38
-data_ov000_020d1b3c kind:data(word) addr:0x020d1b3c
-data_ov000_020d1b40 kind:data(word) addr:0x020d1b40
-data_ov000_020d1b44 kind:data(word) addr:0x020d1b44
+DecryptRunStubsOnLoad kind:data(any) addr:0x020d1b34
+DecryptStubCheckersOnLoad kind:data(any) addr:0x020d1b38
+DecryptCallRoutinesOnLoad kind:data(any) addr:0x020d1b3c
+DecryptHelperStubsOnLoad kind:data(any) addr:0x020d1b40
+DecryptCipherFunctionsOnLoad kind:data(any) addr:0x020d1b44
 DSProt_BSS kind:bss(size=0x20) addr:0x020d1b60

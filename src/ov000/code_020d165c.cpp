@@ -189,3 +189,9 @@ asm void DecryptCipherFunctions(void) {
     dcd 0
 }
 // clang-format on
+
+// Run when the overlay is loaded, before anything calls into it.
+#pragma define_section LOAD_FUNCTION ".ctor" abs32 RW
+#pragma section LOAD_FUNCTION begin
+void (*DecryptCipherFunctionsOnLoad)(void) = DecryptCipherFunctions;
+#pragma section LOAD_FUNCTION end
