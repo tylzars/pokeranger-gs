@@ -82,7 +82,7 @@ void CDemoScene::LoadResource() {
     creator += (RunNever((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
     gBinaryFileLoadManage->SetAsync(0, "DemoScene.cpp", 0xc5, __FUNCTION__);
     mContext = &gDemoContextObject;
-    mState = (CDemoState *) mContext->GetState(DEMO_STATE_LOGO);
+    mState = mContext->GetState(DEMO_STATE_LOGO);
     mContext->mState = DEMO_STATE_LOGO;
     InitContext();
     creator *= RunUnlessListedConsole((void (*)()) RunAndInvertTwin, (void (*)()) RestoreSceneHeapCallback, 0) ==
@@ -142,7 +142,7 @@ s32 CDemoScene::UpdateContext(CDemoContext *context, s32 unused) {
     }
     s32 nextStateId = context->mNextState;
     if (nextStateId != DEMO_STATE_NONE) {
-        newState = (CDemoState *) context->GetState(nextStateId);
+        newState = context->GetState(nextStateId);
         oldState = mState;
         if (newState != oldState) {
             if (oldState) {

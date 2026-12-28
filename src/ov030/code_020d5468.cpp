@@ -9,7 +9,7 @@ CSignRegisterScene::~CSignRegisterScene() {}
 void CSignRegisterScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "SignRegisterScene.cpp", 0x2f, __FUNCTION__);
     mContext = &gSignMemoContextObject;
-    mCurrentState = (CSignMemoState *) mContext->GetState(SIGN_MEMO_STATE_REGISTER);
+    mCurrentState = mContext->GetState(SIGN_MEMO_STATE_REGISTER);
     mContext->mState = SIGN_MEMO_STATE_REGISTER;
     InitContext();
 }

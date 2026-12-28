@@ -100,7 +100,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     struct Vec3 rotated;
     struct Vec3 normal;
     MTX_RotZ33_(&rotation, FX_SinIdx(angle), FX_CosIdx(angle));
-    MTX_MultVec33((const Vec3 *) &offset, &rotation, (Vec3 *) &rotated);
+    MTX_MultVec33(&offset, &rotation, &rotated);
     alongDistance = rotated.x;
     isNegativeSide = FALSE;
     if (alongDistance < -barRadius || alongDistance > barLength + barRadius) {
@@ -120,13 +120,13 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
         normal.x = alongDistance;
         normal.y = acrossDistance;
         normal.z = 0;
-        VEC_Normalize((const Vec3 *) startOffset, (Vec3 *) startOffset);
+        VEC_Normalize(startOffset, startOffset);
     } else if (alongDistance > barLength) {
         endOffset = &normal;
         normal.x = alongDistance - barLength;
         normal.y = acrossDistance;
         normal.z = 0;
-        VEC_Normalize((const Vec3 *) endOffset, (Vec3 *) endOffset);
+        VEC_Normalize(endOffset, endOffset);
     } else {
         sideY = FIXED12_UNIT;
         if (isNegativeSide != FALSE) {
@@ -138,7 +138,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     }
     sinCosIndex = mDrawImp.mAngle >> 4 << 1;
     MTX_RotZ33_(&rotation, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
-    MTX_MultVec33((const Vec3 *) &normal, &rotation, (Vec3 *) &rotated);
+    MTX_MultVec33(&normal, &rotation, &rotated);
     if (player->KnockBack(rotated.x, rotated.y, 0x14, 3, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
         StartSeqArcByDistance(SE_COM_DAMAGE_01);
     }

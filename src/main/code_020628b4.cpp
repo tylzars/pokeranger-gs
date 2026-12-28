@@ -180,8 +180,8 @@ BOOL ReadChapterExFile(s32 buffer, s32 fileIndex, void *archiveData) {
     if (!ArchiveLoadFromMemory((NNSFndArchive *) (buffer + 0x4008), "PRS", archiveData)) {
         return FALSE;
     }
-    OS_SPrintf(fileName, (char *) "chapterex05%d.fsz", fileIndex + 1);
-    OS_SPrintf(filePath, (char *) "PRS:%s", fileName);
+    OS_SPrintf(fileName, "chapterex05%d.fsz", fileIndex + 1);
+    OS_SPrintf(filePath, "PRS:%s", fileName);
     FS_InitFile(&file);
     if (FS_OpenFile(&file, filePath) == 0) {
         ArchiveUnload((FSArchive *) (buffer + 0x4008));

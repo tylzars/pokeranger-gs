@@ -59,7 +59,7 @@ void CDemoContext::Term() {
     CDemoObjectManage *manager;
     s32 i;
 
-    state = (CDemoState *) GetState(mState);
+    state = GetState(mState);
     if (state) {
         state->Leave(this);
     }

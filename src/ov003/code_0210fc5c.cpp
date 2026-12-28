@@ -877,7 +877,7 @@ BOOL CSkyEnemyObject::IsHittingPlayer() {
     s32 matrix[4];
 
     if ((mFlags & 6) != 0) {
-        context = (CSkyContext *) (void *) gCurrentSkyContext;
+        context = (CSkyContext *) gCurrentSkyContext;
         if ((context->mFlags & SKY_CONTEXT_PLAYER_HITTABLE) != 0) {
             playerPos = context->mPlayer.GetPosition();
             offsetX = playerPos->mX - mHitX;
@@ -908,7 +908,7 @@ void CSkyEnemyObject::UpdateTargetAndMapBounds() {
     if ((mFlags & (SKY_ENEMY_HIDDEN | SKY_ENEMY_BEING_CAPTURED | SKY_ENEMY_UNTARGETABLE)) != 0) {
         return;
     }
-    context = (CSkyContext *) (void *) gCurrentSkyContext;
+    context = (CSkyContext *) gCurrentSkyContext;
     target = context->mPlayer.mTargetEnemy;
     if (target == this) {
         context->mPlayer.ClearTarget(this);

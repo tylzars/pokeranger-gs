@@ -143,7 +143,7 @@ BOOL MapPlacementData::CreateLayers() {
                 layerData = NULL;
                 fileCount = mapArchive.mFatData->mNumFiles;
                 for (i = 0; i < fileCount; i++) {
-                    file = (u8 *) NNS_FndGetArchiveFileByIndex(&mapArchive, i);
+                    file = NNS_FndGetArchiveFileByIndex(&mapArchive, i);
                     if (file != NULL) {
                         MIi_CpuCopyFast(file, (&magic), 4);
                         if (magic == 0x52594c) {
@@ -160,7 +160,7 @@ BOOL MapPlacementData::CreateLayers() {
                             mLayers = new class CMapPlacementDataLayerBase *[layerCount];
                             j = 0;
                             for (; j < mLayerCount; j++) {
-                                mLayers[j] = CreateLayer((u8 *) NNS_FndGetArchiveFileByIndex(&groupArchive, j));
+                                mLayers[j] = CreateLayer(NNS_FndGetArchiveFileByIndex(&groupArchive, j));
                             }
                             ArchiveUnload(&groupArchive.mFsArchive);
                         }

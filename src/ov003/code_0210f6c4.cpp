@@ -104,7 +104,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, 
         enemy->mHomePos.y = position.y;
         enemy->mHomePos.z = position.z;
         SetEnemyPositionWords(enemy, position);
-        enemy->mViewDepth = enemy->mCamera->GetViewDepth((Vec3 *) &position);
+        enemy->mViewDepth = enemy->mCamera->GetViewDepth(&position);
         switch (addPattern) {
             case SKY_ENEMY_ADD_FLY_DEPTH:
                 enemy->mFlags = enemy->mFlags | SKY_ACTOR_IN_WORLD;

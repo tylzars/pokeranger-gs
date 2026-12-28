@@ -2615,7 +2615,7 @@ __FUNCTION__$6877 kind:data(any) addr:0x02125844 local
 gFieldSyscalls kind:data(any) addr:0x02125860
 @8050 kind:data(byte[23]) addr:0x02125d00 local
 @8051 kind:data(byte[1]) addr:0x02125d18 local
-@8586 kind:data(byte[31]) addr:0x02125d1c local
+@8588 kind:data(byte[31]) addr:0x02125d1c local
 gSyscallPage4 kind:data(any) addr:0x02125d3c
 gWildPokemonSyscalls kind:data(any) addr:0x02125e74
 gTargetClearSyscalls kind:data(any) addr:0x02125fdc

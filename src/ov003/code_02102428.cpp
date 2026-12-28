@@ -833,7 +833,7 @@ s32 MoveSkyEnemyToDepthSyscall(MoveSkyEnemyToDepthSyscallArgs *args) {
             goal.y = args->mY << 0xc;
         }
         goal.z = -(args->mDepth << 0xc);
-        enemy->StartScreenMove((Vec3 *) &goal, frames);
+        enemy->StartScreenMove(&goal, frames);
     }
     return 0;
 }

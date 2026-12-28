@@ -246,7 +246,7 @@ FieldMapCollision::FieldMapCollision(struct FieldCollisionData *data, struct Fie
         mHashFactorX = data->mGrid->mHashFactorX;
         mHashFactorY = data->mGrid->mHashFactorY;
         if (data->mLineCount != 0) {
-            mLineData = (struct FieldCollisionLine *) new FieldCollisionLineInit[data->mLineCount];
+            mLineData = new FieldCollisionLineInit[data->mLineCount];
             for (i = 0; i < data->mLineCount; i++) {
                 struct PointU16 *points = data->mPoints;
                 struct PointU16 *startPoint = &points[data->mLines[i].mStartPoint];

@@ -143,7 +143,7 @@ BOOL SkyCamera::ProjectToScreen(Vec3 *point, s32 *screenX, s32 *screenY) {
     struct Vec3 viewPos;
     s32 intermediate;
 
-    MTX_MultVec43(point, &mViewMtx, (Vec3 *) &viewPos);
+    MTX_MultVec43(point, &mViewMtx, &viewPos);
     viewY = viewPos.y;
     proj7 = mProjectionMtx._[7];
     viewX = viewPos.x;

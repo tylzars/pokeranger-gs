@@ -494,9 +494,9 @@ _ZTI15CGameTitleScene kind:data(any) addr:0x020dd648 weak
 __FUNCTION__$5850 kind:data(byte[13]) addr:0x020dd654 local
 _ZTS15CGameTitleScene kind:data(byte[18]) addr:0x020dd664 weak
 _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
-@5951 kind:data(byte[19]) addr:0x020dd6bc local
-@5952 kind:data(byte[11]) addr:0x020dd6d0 local
-@5953 kind:data(byte[11]) addr:0x020dd6dc local
+@5954 kind:data(byte[19]) addr:0x020dd6bc local
+@5955 kind:data(byte[11]) addr:0x020dd6d0 local
+@5956 kind:data(byte[11]) addr:0x020dd6dc local
 gCurrentDemoContext kind:bss addr:0x020dd700
 @6112 kind:bss addr:0x020dd704 local
 gDemoContextObject kind:bss(size=0x694) addr:0x020dd710

@@ -347,6 +347,6 @@ void CommuMessageBar::PrintText(const void *text) {
         }
     }
     mMenuManager->ClearLabel(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 0);
-    mMenuManager->PrintLabelText(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, (void *) text, 0, 1,
-                                 TEXT_COLOR_WHITE, 0, FALSE);
+    mMenuManager->PrintLabelText(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, text, 0, 1, TEXT_COLOR_WHITE, 0,
+                                 FALSE);
 }

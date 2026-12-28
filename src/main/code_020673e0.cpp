@@ -265,7 +265,7 @@ struct NameTableSection *FindNameTableSection(struct NameTable *table, const cha
             do {
                 middle = &sections[first + (count >> 1)];
                 half = count >> 1;
-                order = strcmp((const char *) middle->mName, (const char *) name);
+                order = strcmp((const char *) middle->mName, name);
                 if (order > 0) {
                     count = half;
                 } else {

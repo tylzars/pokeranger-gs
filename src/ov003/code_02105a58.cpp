@@ -206,9 +206,8 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             break;
         case SKY_CAPTURE_STATE_GAME_OVER:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                s32 wasAsync = (*(CBinaryFileLoadManage **) &gBinaryFileLoadManage)->mIsAsync;
-                (*(CBinaryFileLoadManage **) &gBinaryFileLoadManage)
-                    ->SetAsync(FALSE, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
+                s32 wasAsync = gBinaryFileLoadManage->mIsAsync;
+                gBinaryFileLoadManage->SetAsync(FALSE, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
                 CSkyUpper *upper = &context->mUpper;
                 if (context->mMode == SKY_MODE_SKY) {
                     upper->StartScreenWithoutFade(SKY_UPPER_SCREEN_FREE_FLIGHT);

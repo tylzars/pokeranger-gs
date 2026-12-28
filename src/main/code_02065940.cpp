@@ -93,7 +93,7 @@ struct ScriptImport *ScriptRunner::ResolveImport(s32 importIndex) {
         return import;
     }
     UnpackScriptName((s32 *) &name, nameText);
-    ReportError((const char *) "fsc:symbol not found %s\n", nameText);
+    ReportError("fsc:symbol not found %s\n", nameText);
     return NULL;
 }
 

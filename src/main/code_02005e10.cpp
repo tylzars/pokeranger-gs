@@ -119,7 +119,7 @@ void SoundSystem::Init() {
     mArchiveHeap = NNS_SndHeapCreate(mArchiveHeapMemory, 0xf000);
     NNS_SndArcInit((NNSSndArc *) mArchive, gSoundDataPath, mArchiveHeap, 0);
     InitStrmPlayers(0xa, (s32) mArchiveHeap);
-    InitStrmHandle((NNSSndStrmPlayer **) &mStreamHandle);
+    InitStrmHandle(&mStreamHandle);
     NNS_SndHandleInit(&mSeqHandle);
     NNS_SndHandleInit(&mSeqArcHandle);
     NNS_SndHandleInit(&mPitchedSeqArcHandle);

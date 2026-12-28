@@ -554,7 +554,7 @@ s32 BgFilesView::GetBgExtPlttOffset() {
     bgNumber = mBg;
     controlOffset = gBgControlOffsets[bgNumber];
     slot = bgNumber & 3;
-    if (controlOffset != 0 && (*(u16 *) ((u8 *) controlOffset + 0x4000000) & 0x2000) != 0) {
+    if (controlOffset != 0 && (*(u16 *) (controlOffset + 0x4000000) & 0x2000) != 0) {
         slot += 2;
     }
     return slot << 0xd;

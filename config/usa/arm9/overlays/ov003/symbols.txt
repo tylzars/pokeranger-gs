@@ -2289,8 +2289,8 @@ _ZTI11CSkyContext kind:data(any) addr:0x0211c920 weak
 __FUNCTION__$7062 kind:data(byte[9]) addr:0x0211c928 local
 _ZTS11CSkyContext kind:data(byte[14]) addr:0x0211c934 weak
 _ZTV11CSkyContext kind:data(any) addr:0x0211c944
-@7750 kind:data(byte[6]) addr:0x0211c970 local
-@7752 kind:data(byte[15]) addr:0x0211c978 local
+@7753 kind:data(byte[6]) addr:0x0211c970 local
+@7755 kind:data(byte[15]) addr:0x0211c978 local
 _ZTI15CSkyColorFilter kind:data(any) addr:0x0211c988 weak
 _ZTS15CSkyColorFilter kind:data(byte[18]) addr:0x0211c994 weak
 _ZTV15CSkyColorFilter kind:data(any) addr:0x0211c9a8
@@ -2310,8 +2310,8 @@ _ZTI16CSkyCaptureState kind:data(any) addr:0x0211ce2c weak
 _ZTS16CSkyCaptureState kind:data(byte[19]) addr:0x0211ce38 weak
 _ZTV16CSkyCaptureState kind:data(any) addr:0x0211ce4c
 @7188 kind:data(byte[5]) addr:0x0211ce70 local
-@7269 kind:data(any) addr:0x0211ce78 local
-@7270 kind:data(byte[9]) addr:0x0211ce8c local
+@7271 kind:data(any) addr:0x0211ce78 local
+@7272 kind:data(byte[9]) addr:0x0211ce8c local
 _ZTS22CSkyCaptureBeforeState kind:data(byte[25]) addr:0x0211ce98 weak
 _ZTI22CSkyCaptureBeforeState kind:data(any) addr:0x0211ceb4 weak
 _ZTV22CSkyCaptureBeforeState kind:data(any) addr:0x0211ced4

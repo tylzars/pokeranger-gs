@@ -128,7 +128,7 @@ void CGameTitleScene::LoadResource() {
     CDemoContext *context;
 
     context = mContext = &gDemoContextObject;
-    mState = (CDemoState *) context->GetState(DEMO_STATE_GAME_TITLE);
+    mState = context->GetState(DEMO_STATE_GAME_TITLE);
     mContext->mState = DEMO_STATE_GAME_TITLE;
     InitContext();
     mContext->mScriptPlayer.Load(FILE_DEMO_SCRIPT);
