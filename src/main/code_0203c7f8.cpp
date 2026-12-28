@@ -23,10 +23,6 @@
 #define MORPTH_STATE_NO_FADE_FIRST 0xa
 #define MORPTH_STATE_NO_FADE_SECOND 0xb
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CEnvEffectMorpthPrimTri::CEnvEffectMorpthPrimTri() {
     mCounter = 0;
     mTextureWidth = 0;
@@ -184,8 +180,6 @@ void CEnvEffectMorpthPrimTri::Update(u32 frameCount) {
 }
 
 void CEnvEffectMorpthPrimTri::Start() {}
-
-typedef s32 (*FN)(...);
 
 void CEnvEffectMorpthPrimTri::SubmitDraw(IDrawableListener *listener) {
     s32 polygonId;

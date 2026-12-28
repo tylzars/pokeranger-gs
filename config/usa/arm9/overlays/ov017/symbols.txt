@@ -15,11 +15,11 @@ _ZN18CPlayerStatusScene15PressNextButtonEv kind:function(arm,size=0x7c) addr:0x0
 _ZN18CPlayerStatusScene15ShowNextChapterEv kind:function(arm,size=0x2c4) addr:0x020d1b34
 _ZN18CPlayerStatusScene22GetHeadingMessageIndexEii kind:function(arm,size=0x3c) addr:0x020d1df8
 _ZN18CPlayerStatusScene19GetBodyMessageIndexEii kind:function(arm,size=0x40) addr:0x020d1e34
-@4904 kind:data(any) addr:0x020d1e74 local
+@4898 kind:data(any) addr:0x020d1e74 local
 _ZTI18CPlayerStatusScene kind:data(any) addr:0x020d1e80 weak
-__FUNCTION__$4854 kind:data(byte[13]) addr:0x020d1e8c local
+__FUNCTION__$4848 kind:data(byte[13]) addr:0x020d1e8c local
 _ZTS18CPlayerStatusScene kind:data(byte[21]) addr:0x020d1e9c weak
 _ZTV18CPlayerStatusScene kind:data(any) addr:0x020d1eb4
 gBodyMessageIndices kind:data(any) addr:0x020d1ef4
 gHeadingMessageIndices kind:data(any) addr:0x020d2224
-@5300 kind:data(byte[22]) addr:0x020d2554 local
+@5294 kind:data(byte[22]) addr:0x020d2554 local

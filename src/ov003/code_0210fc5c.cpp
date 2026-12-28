@@ -255,13 +255,13 @@ void CSkyEnemyObject::UpdateAppearOnAdd() {
     mState = SKY_ENEMY_STATE_IDLE;
 }
 
-struct P478 {
+struct GroundOffset {
     s32 x, y;
 };
-static inline s32 len478(struct P478 offset) {
+static inline s32 GetGroundOffsetLength(struct GroundOffset offset) {
     return ComputeApproxLength(offset.x, offset.y);
 }
-static inline void set478(Vec3 *destination, Vec3 vector) {
+static inline void SetVector(Vec3 *destination, Vec3 vector) {
     destination->x = vector.x;
     destination->y = vector.y;
     destination->z = vector.z;
@@ -286,8 +286,8 @@ s32 CSkyEnemyObject::UpdateReappear() {
     }
     mFlags = mFlags | SKY_ENEMY_AWAITING_REAPPEAR;
     camera = mCamera;
-    struct P478 offset = {mHomePos.x - camera->mPosition.x, mHomePos.z - camera->mPosition.z};
-    distance = len478(offset);
+    struct GroundOffset offset = {mHomePos.x - camera->mPosition.x, mHomePos.z - camera->mPosition.z};
+    distance = GetGroundOffsetLength(offset);
     angleDiff = (s16) ((s16) FX_Atan2Idx(-offset.x, -offset.y) - mCamera->mAngles.y);
     if (angleDiff < 0) {
         angleDiff = -angleDiff;
@@ -297,7 +297,7 @@ s32 CSkyEnemyObject::UpdateReappear() {
     }
     HideIcon();
     mFlags = mFlags | SKY_ACTOR_IN_WORLD;
-    set478(&mWorldPosition, mHomePos);
+    SetVector(&mWorldPosition, mHomePos);
     if ((*(u32 *) &mFlags & SKY_ENEMY_HAS_SCRIPT) == 0) {
         mFlags &= ~SKY_ENEMY_HIDDEN;
     } else {

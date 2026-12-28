@@ -76,7 +76,3 @@ void CCapturePichuSupportBigIcon::Disable() {
     self->mFlags = 0;
     self->CActor::Update(1);
 }
-
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);

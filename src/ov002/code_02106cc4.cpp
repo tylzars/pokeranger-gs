@@ -27,8 +27,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
 CFieldUpperNormal::CFieldUpperNormal() {
     mMap = NULL;
     mLoadStep = NORMAL_SCREEN_LOAD_START;
@@ -531,8 +529,6 @@ void CFieldUpperNormal::PlaceAreaMarker() {
 }
 /* nothing reads it */
 s32 gUnusedQuestMarkerWord;
-
-typedef s32 (*FN)(...);
 
 void CFieldUpperNormal::UpdateQuestMarkers() {
     CFieldContext *context;

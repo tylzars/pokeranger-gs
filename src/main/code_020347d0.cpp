@@ -17,10 +17,6 @@
 #include "main/code_0202f9c8.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CEnvEffectSnow::CEnvEffectSnow() {
     mSways = NULL;
     mSnowParticles = NULL;
@@ -226,8 +222,6 @@ void CEnvEffectSnow::SubmitDraw(IDrawableListener *listener) {
     }
     doneListener->OnDrawDone();
 }
-
-typedef s32 (*FN)(...);
 
 void CEnvEffectSnow::InitParticles(s32 unused) {
     switch (mEffectId) {

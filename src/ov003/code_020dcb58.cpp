@@ -1228,8 +1228,6 @@ void CCapturePlayer::Draw() {
     }
 }
 
-typedef s32 (*FN)(...);
-
 void CCapturePlayer::DrawDamageNumber() {
     u32 framesLeft;
     NumberActors *number;
@@ -2609,8 +2607,6 @@ s32 CCapturePlayer::CheckSkillHit() {
 BOOL IsHitCheckSkipped(void) {
     return FALSE;
 }
-
-typedef s32 (*FN)(...);
 
 void CCapturePlayer::StartParticlesToPoint(Vec2 *target, s32 unused, s32 scale, s32 unused4, u8 unused5) {
     CCapturePlayer *player = this;

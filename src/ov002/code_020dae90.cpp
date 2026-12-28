@@ -13,12 +13,6 @@
 
 CFieldEventActorManage gFieldEventActorManage;
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CActor *CFieldEventActorManage::CreateActor() {
     return new CFieldActor();
 }

@@ -245,8 +245,6 @@ void CCommuCaptureScene::SetContext() {
     gCaptureContext = &gCommuCaptureContextObject;
 }
 
-typedef s32 (*FN)(...);
-
 void CCommuCaptureScene::ReceiveHostAndPlayerStates() {
     CCaptureCommandManage *commandManage __attribute__((aligned(4)));
     s32 memberMask;

@@ -43,8 +43,6 @@ public:
     void RestoreHeap();
     void StartTouch();
     void StopTouch();
-    void SetTutorialCharVramOffsetSyscall();
-    void SetTutorialPaletteVramOffsetSyscall();
     virtual ~CTutorialManage();
     virtual void Setup();
     virtual void ReleaseActors();

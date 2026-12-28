@@ -20,7 +20,8 @@ struct MpStartParam {
 extern "C" {
 #endif
 
-s32 WM_StartMPEx(WirelessMessageCallback callback, s32 recvBuf, s32 recvBufSize, u8 *sendBuf, u16 sendBufSize, u16 mpFreq, u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
+s32 WM_StartMPEx(WirelessMessageCallback callback, s32 recvBuf, s32 recvBufSize, u8 *sendBuf, u16 sendBufSize,
+                 u16 mpFreq, u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
                  s32 ignoreFatalError);
 
 #ifdef __cplusplus

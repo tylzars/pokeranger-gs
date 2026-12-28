@@ -32,10 +32,6 @@
 #include "code_02074a94.h"
 #include "code_0206ca58.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 void CFieldMapJumpState::Enter(CFieldContext *context) {
     mState = MAP_JUMP_STATE_DELAY;
     context->mActiveFlags = 0xcbbff;

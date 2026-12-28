@@ -8,8 +8,6 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0202bfd0.h"
 
-typedef s32 (*FN)(...);
-
 CEnvEffectFilterBase::CEnvEffectFilterBase() {
     CEnvEffectBase::Reset();
     ResetFade();
@@ -146,5 +144,3 @@ s32 CEnvEffectFilterBase::AdvanceFade() {
 void CEnvEffectFilterBase::ResetFade() {
     SetAlphaRampLevel(0x1000, &mFade);
 }
-
-typedef s32 (*FN)(...);

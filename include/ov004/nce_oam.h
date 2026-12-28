@@ -34,7 +34,7 @@ OamEntry *GetOamRangeEntry(OamRange *range, int index);
 }
 #endif
 
-// SetOamRange*: an index that stands for every entry of the range.
+// SetOamRangeEffect and the other setters: an index that stands for every entry of the range.
 #define OAM_RANGE_ALL_ENTRIES -1
 u8 GetOamRangeEntryCount(OamRange *range);
 void SetOamRangeEffect(OamRange *range, s32 index, u32 effect, u32 affineIndex);

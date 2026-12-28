@@ -15,8 +15,6 @@
 #include "main/code_0202bfd0.h"
 #include "code_0207638c.h"
 
-typedef s32 (*FN)(...);
-
 const struct AlphaRampPreset gStormEdgeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0x1000}, {2, {0, 0}, 0x1000, -0x40, 0}};
 
 CEnvEffectStormEdge::CEnvEffectStormEdge() {
@@ -174,8 +172,6 @@ void CEnvEffectStormEdge::Update(u32 elapsed) {
     }
     mCounter = mCounter + 1;
 }
-
-typedef s32 (*FN)(...);
 
 void CEnvEffectStormEdge::SubmitDraw(IDrawableListener *listener) {
     G3_MtxMode(3);

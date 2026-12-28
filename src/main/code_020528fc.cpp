@@ -1409,7 +1409,7 @@ PokemonSkillEffectData *CPokemonSkill::LaunchRayEffect(s32 angleDegrees) {
     ((CActorEffectPokemonSkill *) (effects + offset))
         ->StartEffect(skillData->mStartDuration, skillData->mMainDuration, skillData->mEndDuration);
     SetEffectSortOrder((CActorEffectPokemonSkill *) (effects + offset));
-    FinishLaunch((effects + offset), NULL);
+    FinishLaunch((CActorEffectPokemonSkill *) (effects + offset), NULL);
     effectData = mEffectData;
     if (!effectData || !(effectData = (PokemonSkillEffectData *) (effectData->mLaunchGraphicNo))) {
         return effectData;

@@ -253,8 +253,6 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
     mCounter = mCounter + 1;
 }
 
-typedef s32 (*FN)(...);
-
 // non-matching: regs, sched
 void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *listenerCopy = listener;
@@ -401,9 +399,3 @@ s32 CEnvEffectEncounter::GetEffectId() {
 }
 
 CEnvEffectEncounter::~CEnvEffectEncounter() {}
-
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);

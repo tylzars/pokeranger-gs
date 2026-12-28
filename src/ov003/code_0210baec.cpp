@@ -161,8 +161,6 @@ void SkyBackground::StartScroll(s32 x, s32 frameCount) {
     mScrollX = mGoalScrollX;
 }
 
-typedef s32 (*FN)(...);
-
 void LoadSkyPlaceTable(SkyPlaceTable *table) {
     gBinaryFileLoadManage->Load(&table->mCsv, 0x253a, 0, 0);
 }
@@ -174,5 +172,3 @@ void UnloadSkyPlaceTable(SkyPlaceTable *table) {
 struct SkyPlaceRow *GetSkyPlaceRow(SkyPlaceTable *table, s32 placeId) {
     return (struct SkyPlaceRow *) table->mCsv.GetRow(placeId);
 }
-
-typedef s32 (*FN)(...);

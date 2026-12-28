@@ -8,8 +8,6 @@
 #include "main/code_0200ce30.h"
 #include "main/code_0200b4c0.h"
 
-typedef s32 (*FN)(...);
-
 CEnvEffectVolcanoFilter::CEnvEffectVolcanoFilter() {}
 
 void CEnvEffectVolcanoFilter::Setup(void *data) {
@@ -91,5 +89,3 @@ s32 CEnvEffectVolcanoFilter::SetupDraw(s32 depth, struct Vec2 *position) {
 }
 
 CEnvEffectVolcanoFilter::~CEnvEffectVolcanoFilter() {}
-
-typedef s32 (*FN)(...);

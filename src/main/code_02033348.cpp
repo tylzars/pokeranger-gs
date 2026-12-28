@@ -214,8 +214,6 @@ void CEnvEffectPrimTri::Stop() {
     self->mState = PRIM_TRI_STATE_HIDDEN;
 }
 
-typedef s32 (*FN)(...);
-
 void CEnvEffectPrimTri::SubmitDraw(IDrawableListener *listener) {
     CEnvEffectPrimTri *self = this;
     s32 scaleY;
@@ -344,5 +342,3 @@ s32 CEnvEffectPrimTri::SetupDraw(s32 depth, struct Vec2 *camera) {
 
 const struct AlphaRampPreset gPrimTriStopRamp = {2, {0, 0}, 0x1000, -16, 0};
 const struct AlphaRampPreset gPrimTriFadeInRamp = {1, {0, 0}, 0, 0x400, 0x1000};
-
-typedef s32 (*FN)(...);

@@ -152,7 +152,6 @@ struct TargetClearWork {
 class CFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
 public:
     CFieldTargetClearState();
-    void DrawFrom(s32 a1);
     void ClearSelection();
     void ClearOutlines();
     void StartTargetClear(s32 needsSeveral);

@@ -22,8 +22,6 @@
 #include "fx_sincos.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
 // MassEmitterParticle.mState
 #define MASS_PARTICLE_STATE_ORBIT 0
 #define MASS_PARTICLE_STATE_SPINNING 1
@@ -206,8 +204,6 @@ void CEnvEffMassEmitter::Advance() {
     }
     mUpdateFrames++;
 }
-
-typedef s32 (*FN)(...);
 
 static inline void DrawParticleGroup(CEnvEffMassEmitter *emitter, s32 group) {
     CEnvEffMassEmitter *draw = emitter;

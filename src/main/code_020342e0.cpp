@@ -8,8 +8,6 @@
 #include "main/code_0200b4c0.h"
 #include "cache_flush_and_invalidate.h"
 
-typedef s32 (*FN)(...);
-
 CEnvEffectSpot::CEnvEffectSpot() {
     mCounter = 0;
     mTextureWidth = 0;
@@ -120,8 +118,6 @@ void CEnvEffectSpot::Release() {
 void CEnvEffectSpot::Update(u32 frameCount) {
     mCounter = (u16) (++mCounter);
 }
-
-typedef s32 (*FN)(...);
 
 void CEnvEffectSpot::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));

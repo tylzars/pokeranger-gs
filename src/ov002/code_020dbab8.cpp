@@ -238,8 +238,6 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
 const struct FieldMoveTexture gFieldMoveKindTextures[10] = {{1, 8377}, {1, 8377}, {1, 8369}, {1, 8371}, {2, 8373},
                                                             {4, 8375}, {7, 8385}, {6, 8383}, {5, 8387}, {3, 8389}};
 
-typedef s32 (*FN)(...);
-
 void CFieldTargetClearState::DrawState() {
     s32 self __attribute__((aligned(4)));
     s32 state;
@@ -1433,8 +1431,6 @@ void CFieldTargetClearState::CreateLineActors() {
         mLineHandle.mActorCount = mLineHandle.mActorCount + 1;
     }
 }
-
-typedef s32 (*FN)(...);
 
 void CFieldTargetClearState::InitSpots() {
     TargetClearWork *work = &mWork;

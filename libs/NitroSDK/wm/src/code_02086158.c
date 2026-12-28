@@ -2,7 +2,8 @@
 #include "code_02085fe8.h"
 #include "mi_memory.h"
 
-s32 WM_StartMPEx(WirelessMessageCallback callback, s32 recvBuf, s32 recvBufSize, u8 *sendBuf, u16 sendBufSize, u16 mpFreq, u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
+s32 WM_StartMPEx(WirelessMessageCallback callback, s32 recvBuf, s32 recvBufSize, u8 *sendBuf, u16 sendBufSize,
+                 u16 mpFreq, u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
                  s32 ignoreFatalError) {
     struct MpStartParam startParam;
 

@@ -24,10 +24,6 @@
 #include "ov003/code_020eb170.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CapturePokemonSkillManage::CapturePokemonSkillManage() : mSkills(NULL) {}
 
 CapturePokemonSkillManage gCapturePokemonSkillManageObject;

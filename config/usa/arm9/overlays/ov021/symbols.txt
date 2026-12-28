@@ -21,12 +21,12 @@ _ZN17CNameEntryUsScene15UpdateNameSlotsEv kind:function(arm,size=0x78) addr:0x02
 _ZN17CNameEntryUsScene9StoreNameEv kind:function(arm,size=0x1cc) addr:0x020d1f2c
 _ZN17CNameEntryUsScene14TryOpenConfirmEv kind:function(arm,size=0x290) addr:0x020d20f8
 gShortDefaultName kind:data(any) addr:0x020d2388
-@4968 kind:data(any) addr:0x020d23a0 local
+@4962 kind:data(any) addr:0x020d23a0 local
 gLongDefaultName kind:data(any) addr:0x020d23c0
-@4878 kind:data(any) addr:0x020d23f0 local
+@4872 kind:data(any) addr:0x020d23f0 local
 _ZTI17CNameEntryUsScene kind:data(any) addr:0x020d26e0 weak
-__FUNCTION__$4866 kind:data(byte[13]) addr:0x020d26ec local
+__FUNCTION__$4860 kind:data(byte[13]) addr:0x020d26ec local
 _ZTS17CNameEntryUsScene kind:data(any) addr:0x020d26fc weak
 _ZTV17CNameEntryUsScene kind:data(any) addr:0x020d2710
-@5718 kind:data(byte[21]) addr:0x020d2750 local
-@6076 kind:data(byte[5]) addr:0x020d2768 local
+@5712 kind:data(byte[21]) addr:0x020d2750 local
+@6070 kind:data(byte[5]) addr:0x020d2768 local

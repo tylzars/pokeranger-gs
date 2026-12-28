@@ -20,8 +20,6 @@
 
 CFieldUpper gFieldUpper;
 
-typedef s32 (*FN)(...);
-
 CFieldNpc::CFieldNpc() {
     mTouchOffsetX = -0xe;
     mTouchOffsetY = -0x1e;
@@ -174,5 +172,3 @@ s32 CFieldNpc::RunTouchScript(CFieldContext *context) {
     }
     return 1;
 }
-
-typedef s32 (*FN)(...);

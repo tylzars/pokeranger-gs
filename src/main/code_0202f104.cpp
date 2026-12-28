@@ -14,10 +14,6 @@
 #include "main/code_0202f9c8.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CEnvEffectEmitter::CEnvEffectEmitter() {}
 
 CEnvEffectEmitter::~CEnvEffectEmitter() {

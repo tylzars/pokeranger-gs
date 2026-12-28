@@ -18,8 +18,6 @@
 #include "main/code_0202bfd0.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
 CEnvEffectGimickStorm::CEnvEffectGimickStorm() {
     mParticleSprites = NULL;
 }
@@ -217,8 +215,6 @@ void CEnvEffectGimickStorm::Update(u32 frameCount) {
     }
     mUpdateFrames = mUpdateFrames + 1;
 }
-
-typedef s32 (*FN)(...);
 
 void CEnvEffectGimickStorm::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));

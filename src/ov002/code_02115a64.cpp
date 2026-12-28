@@ -24,10 +24,6 @@
 #include "code_02074a94.h"
 #include "code_0206c0ec.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CCommuWaitingRoomState::CCommuWaitingRoomState() {
     mPlayerControl = &mCommuPlayerControl;
     mUnused88 = 0;

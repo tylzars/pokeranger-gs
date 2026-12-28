@@ -17,8 +17,6 @@
 #include "main/code_0201071c.h"
 #include "ov028/code_020d2854.h"
 
-typedef s32 (*FN)(...);
-
 CDemoLine::CDemoLine() : mColorFrame(0), mColor(0x7fff) {}
 
 CDemoLine::~CDemoLine() {}
@@ -296,5 +294,3 @@ void CDemoLine::UpdateAlphaChange() {
     }
     mAlpha = alpha;
 }
-
-typedef s32 (*FN)(...);

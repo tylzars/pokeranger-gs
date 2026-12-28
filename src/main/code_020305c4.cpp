@@ -2,10 +2,6 @@
 #include "main/code_02022580.h"
 #include "main/code_0202f9c8.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 void EnvEffectAnimRecord::InitScaleAnim(struct ScaleAnim *scaleAnim) {
     scaleAnim->mValues.mIsPingPong = FALSE;
     scaleAnim->mValues.mStepKind = SCALE_STEP_BOTH;

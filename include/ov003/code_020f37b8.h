@@ -7,6 +7,4 @@ class CaptureDamageNumber;
 
 struct CapturePokemonEntry;
 
-typedef s32 (*FN)(...);
-
 struct CaptureHitCircle;

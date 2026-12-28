@@ -22,8 +22,6 @@
 #include "main/code_0202bfd0.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
 CEnvEffectLenzFlare::CEnvEffectLenzFlare() {
     mTextureWidth = 0;
     mTextureHeight = 0;
@@ -526,9 +524,3 @@ s32 CEnvEffectLenzFlare::SetupDraw(s32 depth, struct Vec2 *camera) {
 void CEnvEffectLenzFlare::Advance() {}
 
 CEnvEffectLenzFlare::~CEnvEffectLenzFlare() {}
-
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);

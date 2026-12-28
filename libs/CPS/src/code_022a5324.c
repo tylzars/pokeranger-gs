@@ -343,7 +343,7 @@ s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *aut
     u16 *modulus;
     s32 savedPriority;
     s32 status;
-    enum { UNK_0 } padIndex;
+    enum { PAD_INDEX_START } padIndex;
 
     if (httpsState->mCheckedBytes == 0 || httpsState->mCheckedBytesLength == 0 || authority->mExponent == 0 ||
         authority->mExponentLen == 0 || authority->mModulus == 0 || authority->mModulusLen == 0) {

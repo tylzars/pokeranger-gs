@@ -19,8 +19,6 @@ CNCGRFile gChargePointNcgr;
 u8 gChargePointCommandList[128];
 CNCLRFile gChargePointNclr;
 
-typedef s32 (*FN)(...);
-
 static inline void AddCommandListTexImageWrapper(struct CommandListWriter *list, s32 format, s32 texGen, s32 widthCode,
                                                  s32 heightCode, s32 repeatMode, s32 flipMode, s32 isColor0Transparent,
                                                  u32 address) {

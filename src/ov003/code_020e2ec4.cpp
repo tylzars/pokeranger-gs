@@ -29,10 +29,6 @@
 #include "code_02074a94.h"
 #include "code_0206ca58.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 void CCapturePlayer::OnPokemonCaptured(CCapturePokemon *pokemon) {
     u32 chargeLevel;
     s32 browserNumber;

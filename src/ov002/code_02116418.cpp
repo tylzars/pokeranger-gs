@@ -46,8 +46,6 @@
 #include "sound_ids.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
 CReleaseScene::CReleaseScene() {
     SoundManager *soundManager = &gSoundManager;
 
@@ -585,8 +583,6 @@ void CReleaseScene::CreateUiActors() {
         mActors[effectIndex].mSlotActor->Disable();
     }
 }
-
-typedef s32 (*FN)(...);
 
 struct ReleaseUiPositions {
     Vec2 mPositions[12];

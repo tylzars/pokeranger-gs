@@ -110,8 +110,6 @@ void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
     }
 }
 
-typedef s32 (*FN)(...);
-
 void CCommuWaitingRoomContext::ReleaseField() {
     gCommuPlayerManage.ReleaseActors();
     mWarpPointManage->ReleaseActors();
@@ -510,8 +508,6 @@ void CCommuWaitingRoomContext::UpdateRoomPlayers() {
         }
     }
 }
-
-typedef s32 (*FN)(...);
 
 s32 CCommuWaitingRoomContext::CheckPresentPlayers() {
     CCommuDataManager *dataManager = gCommuDataManager;

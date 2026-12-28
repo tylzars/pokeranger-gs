@@ -7,7 +7,8 @@
 extern "C" {
 #endif
 
-void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode);
+void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight,
+                                   s32 colorMode);
 
 #ifdef __cplusplus
 }

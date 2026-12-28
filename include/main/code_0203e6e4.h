@@ -321,7 +321,6 @@ public:
 class CMultiPlayLevelUpScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayLevelUpScene();
-    void ShowLevels(s32 pokemonId, s32 firstLevel, s32 secondLevel, s32 thirdLevel);
     void PrintHeadings();
     BOOL UpdateKeyInput();
     BOOL OnButtonPressed(s32 buttonId);

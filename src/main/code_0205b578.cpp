@@ -13,10 +13,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_0207638c.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CPlayerMapLocation::CPlayerMapLocation() {
     ResetMapLocation();
 }

@@ -20,7 +20,3 @@ CapturePichuSupportSettings::CapturePichuSupportSettings() {
     mSkillSettings = gPichuSupportSkillSettings;
     mRollSettings = &gPichuSupportRollSettings;
 }
-
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);

@@ -25,8 +25,6 @@
 #include "sound_ids.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
 void CCapturePokemon::StoreWaitCommand(s32 frames) {
     class CCaptureCommandManage *commandManage;
     s32 target;
@@ -1188,7 +1186,6 @@ BOOL CCapturePokemon::IsLeavingScreen() {
     return action == CAPTURE_POKEMON_ACTION_SPECIAL && (specialKind = mActionArg) == CAPTURE_SPECIAL_KIND_HURTS_TOUCH;
 }
 
-typedef s32 (*FN)(...);
 struct CaptureChangeAnim gCaptureChangeAnims[8] = {
     {0x40, 88, 120, 0x8, 0},   {0x41, 20, 120, 0x8, 0x10}, {0x42, 20, 120, 0x8, 0x10},  {0x43, 20, 120, 0x8, 0x10},
     {0x149, 20, 40, 0x200, 0}, {0x14a, 20, 40, 0x40, 0},   {0x168, 20, 40, 0x40, 0x80}, {0xffff, 20, 40, 0x40, 0x80},
@@ -1375,8 +1372,6 @@ void CCapturePokemon::UpdateDataChange(s32 frames) {
             break;
     }
 }
-
-typedef s32 (*FN)(...);
 
 void CCapturePokemon::StartBgChange(u16 changeId) {
     CCapturePokemon *self = this;

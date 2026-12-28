@@ -179,5 +179,3 @@ void CaptureStylerPoint::Draw(s32 level) {
             break;
     }
 }
-
-typedef s32 (*FN)(...);

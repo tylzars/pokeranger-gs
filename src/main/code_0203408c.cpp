@@ -12,8 +12,6 @@ const struct AlphaRampPreset gFilterPulseRamp = {3, {0, 0}, 0, 0x40, 0x800};
 const struct AlphaRampPreset gFilterStopRamp = {2, {0, 0}, 0x1000, -0x800, 0};
 const struct AlphaRampPreset gFilterFadeInRamp = {1, {0, 0}, 1, 0x800, 0x1000};
 
-typedef s32 (*FN)(...);
-
 CEnvEffectFilter::CEnvEffectFilter() {}
 
 void CEnvEffectFilter::Setup(void *data) {
@@ -96,5 +94,3 @@ void CEnvEffectFilter::SubmitDraw(IDrawableListener *listener) {
 }
 
 CEnvEffectFilter::~CEnvEffectFilter() {}
-
-typedef s32 (*FN)(...);

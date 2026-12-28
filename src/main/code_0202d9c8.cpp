@@ -277,8 +277,6 @@ s32 CompareSmokeSortEntries(struct SmokeSortEntry **entryA, struct SmokeSortEntr
     return keyA != keyB;
 }
 
-typedef s32 (*FN)(...);
-
 void CEnvEffectStormSmoke::SubmitDraw(IDrawableListener *listener) {
     if (mQuadListSizes[0] != 0 && mVisible == 1) {
         s32 i __attribute__((aligned(4)));
@@ -502,5 +500,3 @@ s32 CEnvEffectStormSmoke::SetupDraw(s32 baseDepth, struct Vec2 *viewPosition) {
 }
 
 CEnvEffectStormSmoke::~CEnvEffectStormSmoke() {}
-
-typedef s32 (*FN)(...);

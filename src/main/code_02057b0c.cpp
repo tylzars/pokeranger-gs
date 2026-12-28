@@ -30,8 +30,6 @@ CPlayerGauge::~CPlayerGauge() {
     Release();
 }
 
-typedef s32 (*FN)(...);
-
 void CPlayerGauge::Init(s32 kind, CActorDataManage *actorDataManage, s32 createsExtras) {
     mKind = kind;
     mActorDataManage = actorDataManage;
@@ -1268,8 +1266,6 @@ void NumberActors::Update(s32 frames) {
         moved++;
     } while (place < count);
 }
-
-typedef s32 (*FN)(...);
 
 void NumberActors::Draw() {
     s32 drawCount;

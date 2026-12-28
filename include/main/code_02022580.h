@@ -609,7 +609,6 @@ public:
     ~CFieldMapDataManage();
     void Load();
     struct FieldMapDataRow *GetRow(s32 mapId);
-    void JumpToChapterStart(s32 chapter);
     virtual void ReadMapData(s32 mapId, s32 startPointNo, struct FieldMapParams *data);
 
     void ReadMapDataWrapper(s32 mapId, FieldMapParams *params) {

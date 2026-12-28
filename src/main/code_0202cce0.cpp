@@ -119,8 +119,6 @@ static inline s32 RandGlobal15() {
     return RandFromContext16(&gRandContext, 0) & 0x7fff;
 }
 
-typedef s32 (*FN)(...);
-
 void CEnvEffectRain::Advance() {
     s32 updatePhase = mWrapCheckFrames % 8;
     struct RainSprite *sprite;
@@ -383,7 +381,3 @@ void CEnvEffectRain::FadeIn(s32 frameCount) {
 }
 
 CEnvEffectRain::~CEnvEffectRain() {}
-
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);

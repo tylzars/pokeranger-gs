@@ -86,5 +86,3 @@ public:
     virtual s32 StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration);
     virtual s32 StopEffect(s32 endDuration);
 };
-
-void StartMotion(s32 a0);

@@ -17,10 +17,6 @@
 #include "ov002/code_020d6408.h"
 #include "ov003/code_020edb9c.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CFieldUpperSingle::CFieldUpperSingle() {}
 
 CFieldUpperSingle::~CFieldUpperSingle() {}

@@ -1076,8 +1076,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         BOOL isStartFound = FALSE;
 
         if (startLayer != NULL) {
-            for (s32 i1 = 0; i1 < startLayer->mEntryCount; i1++) {
-                struct MapActorPlacement *startEntry = GetActorEntryTwin(startLayer, i1);
+            for (s32 entryIndex = 0; entryIndex < startLayer->mEntryCount; entryIndex++) {
+                struct MapActorPlacement *startEntry = GetActorEntryTwin(startLayer, entryIndex);
                 if (startEntry != NULL && startEntry->mId == params->mStartPointNumber) {
                     position.mX += startEntry->mX << 12;
                     position.mY += startEntry->mY << 12;
@@ -1448,15 +1448,15 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                         }
                         case 0x69:
                         case 0x6a: {
-                            for (s32 i1 = 0; i1 < 2; i1++) {
+                            for (s32 pairIndex = 0; pairIndex < 2; pairIndex++) {
                                 struct AnimPointPosition *pairPoint;
                                 CActorEffect *pairEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
                                 pairEffect->SetStateData(
                                     1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
-                                wildPokemon->mEffects[i1] = pairEffect;
-                                wildPokemon->mEffectKinds[i1] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
-                                wildPokemon->mEffectPointIndices[i1] = i1 + 1;
+                                wildPokemon->mEffects[pairIndex] = pairEffect;
+                                wildPokemon->mEffectKinds[pairIndex] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
+                                wildPokemon->mEffectPointIndices[pairIndex] = pairIndex + 1;
                                 pairEffect->SetColor(0x3ff);
                                 pairEffect->StartEffect(startFrame, -1, 0);
                                 pairEffect->mFixedSortKey = 0x81f;
@@ -1464,7 +1464,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                                 mEffectManage.SetUpdating(pairEffect, 1);
                                 mEffectManage.SetDrawing(pairEffect, 0);
                                 struct Vec2 pairPosition = *wildPokemon->GetPosition();
-                                pairPoint = wildPokemon->mAnimPlayer.GetPoint(i1 + 1);
+                                pairPoint = wildPokemon->mAnimPlayer.GetPoint(pairIndex + 1);
                                 if (pairPoint != NULL) {
                                     pairPosition.mX += pairPoint->mX << 4;
                                     pairPosition.mY += pairPoint->mY << 4;
@@ -1665,8 +1665,6 @@ void CFieldContext::PrepareMapChange(s32 mapId) {
     gSaveData.GetBlock()->mMapId = mapId;
 }
 
-typedef s32 (*FN)(...);
-
 void CFieldContext::FinishMapChange() {
     CActor *wildPokemon;
     s32 i;
@@ -1818,8 +1816,6 @@ void CFieldContext::ClearScriptFunction() {
     MI_CpuFill8(mScriptFunction, 0, sizeof(mScriptFunction));
     mScriptUsesFade = TRUE;
 }
-
-typedef s32 (*FN)(...);
 
 void CFieldContext::LoadChapterFiles(s32 chapter) {
     CBinaryFileLoadManage *loadManage;

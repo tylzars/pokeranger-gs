@@ -32,10 +32,6 @@
 
 typedef enum { GX_BG_COLORMODE_16 = 0, GX_BG_COLORMODE_256 = 1 } GXBGColorMode;
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CSkyPlayer::CSkyPlayer()
     : mMoveState(SKY_PLAYER_MOVE_IDLE), mSpeed(0), mYaw(0), mHoverAngle(0xc000), mMoveFrames(0), mMoveFrameCount(0),
       mTargetEnemy(NULL), mFadeInEndPos(0x80000, 0x78000), mFadeInStartPos(0x80000, 0xc0000), mRotationFrameCount(0),

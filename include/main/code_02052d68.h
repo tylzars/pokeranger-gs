@@ -170,7 +170,6 @@ public:
     void RestoreEffects(struct SkillEffectSave *record);
     BOOL GetJumpLaunchPoint(Vec2 *out);
     BOOL GetLaunchPoint(Vec2 *out);
-    void FinishLaunch(void *a1, void *a2);
     void SetAngleMotionUnrotated(s32 speed, u16 angle);
     void SetWaveMotion(s32 speed, s32 amplitude, s32 amplitudePerCall, u16 angle, u16 waveAnglePerCall,
                        BOOL isRotatedToMotion);

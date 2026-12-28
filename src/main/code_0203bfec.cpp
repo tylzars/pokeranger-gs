@@ -19,10 +19,6 @@
 #include "main/code_0202bfd0.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 CEnvEffectRoar::CEnvEffectRoar() {
     mCenterParticles = NULL;
     mOutwardParticles = NULL;

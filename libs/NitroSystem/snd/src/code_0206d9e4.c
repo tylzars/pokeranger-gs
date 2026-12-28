@@ -83,7 +83,8 @@ void NNSi_SndCaptureBeginSleep(void) {
     if (gCaptureWork.mParam.mActiveFlag == 0) {
         return;
     }
-    SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
+    SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0,
+                  0);
     tag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(tag);
@@ -101,5 +102,6 @@ void NNSi_SndCaptureEndSleep(void) {
     MIi_CpuClear32(0, capture->mBufferR, capture->mBufLen);
     DC_FlushRange(capture->mBufferL, capture->mBufLen);
     DC_FlushRange(capture->mBufferR, capture->mBufLen);
-    SND_StartTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
+    SND_StartTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0,
+                   0);
 }

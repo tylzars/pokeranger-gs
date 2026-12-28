@@ -17,8 +17,6 @@
 #include "main/code_02025fc4.h"
 #include "code_02074a94.h"
 
-typedef s32 (*FN)(...);
-
 CEnvEffectEmitPrim::CEnvEffectEmitPrim() {
     mCounter = 0;
     mTextureWidth = 0;
@@ -256,8 +254,6 @@ void CEnvEffectEmitPrim::Update(u32 frameCount) {
         mCounter = mCounter + 1;
     }
 }
-
-typedef s32 (*FN)(...);
 
 void CEnvEffectEmitPrim::SubmitDraw(IDrawableListener *listener) {
     CEnvEffectEmitPrim *self = this;

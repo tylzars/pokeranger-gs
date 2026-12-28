@@ -11,5 +11,5 @@ _ZN23CCommuErrorMessageScene17UpdateAfterVBlankEv kind:function(arm,size=0x14) a
 _ZTI23CCommuErrorMessageScene kind:data(any) addr:0x020d05e0 weak
 _ZTS23CCommuErrorMessageScene kind:data(byte[26]) addr:0x020d05ec weak
 _ZTV23CCommuErrorMessageScene kind:data(any) addr:0x020d0608
-@4344 kind:data(byte[23]) addr:0x020d0648 local
-@4345 kind:data(byte[1]) addr:0x020d0660 local
+@4338 kind:data(byte[23]) addr:0x020d0648 local
+@4339 kind:data(byte[1]) addr:0x020d0660 local

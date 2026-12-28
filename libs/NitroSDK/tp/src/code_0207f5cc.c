@@ -31,7 +31,7 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
     quotient = reg_CP_DIV_RESULT_L;
     reg_CP_DIVCNT = 0;
     reg_CP_DIV_NUMER_L = ty << 8;
-    *(u64 *) 0x04000298 = (u32) dy;
+    REG_DIV_DENOM = (u32) dy;
     if (quotient >= 0x8000 || quotient < -0x8000) {
         OS_RestoreInterrupts(enabled);
         return 1;
